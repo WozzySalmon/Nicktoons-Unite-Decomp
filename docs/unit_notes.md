@@ -16893,3 +16893,11 @@ original's order. Not changed:
   x/z position is a `TFLOAT fX = 0.0f` local (the original keeps it in f31).
   TUnk7F1CF054's 0x68..0x74 are now typed (title box, its texts, the bar);
   the texts go on the stack with a cast to `TUnkGUIElement *const *`.
+- `TUnk7F1CF054::Tick` (0x7F1CF350, the open/fade/close states 0-5)
+  matches. The switch needs the empty `case 2:` and `case 5:` (5 is the
+  closed state case 4 sets): case 5 leaves no compare in the code but makes
+  4 the pivot of the upper half (`cmpwi 4; beq; blt case3`). The size while
+  opening/closing is an inline helper (`Unk7F1CF350Resize`, TSTRIPPED) with
+  the growth in locals (`fGrowX = (sin(a) - 0.9f) * w * 0.9f`, then
+  `SetDimensions(w + fGrowX, h + fGrowY)`); the comparisons are written
+  `!(x <= K)` / `!(x >= K)`.

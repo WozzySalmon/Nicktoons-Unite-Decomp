@@ -996,6 +996,78 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
     return TFALSE;
 }
 
+// The angle where the element is fully open (pi - 0.9, set up when the game
+// starts; defined at the end of the unit).
+extern TFLOAT g_fUnk80197494 __asm__("lbl_80197494");
+// The sine (main.dol's maths library).
+TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
+
+// The element's size while it opens or closes: grows with the sine of the
+// angle at 0xE4.
+
+inline void TUnk7F1CF054::Unk7F1CF350Resize()
+{
+    TFLOAT fGrowX = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk80 * 0.9f;
+    TFLOAT fGrowY = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk84 * 0.9f;
+    m_pUnk68->SetDimensions(m_fUnk80 + fGrowX, m_fUnk84 + fGrowY);
+    fGrowX = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk78 * 0.9f;
+    fGrowY = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk7C * 0.9f;
+    m_pUnk50->SetDimensions(m_fUnk78 + fGrowX, m_fUnk7C + fGrowY);
+}
+
+void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
+{
+    Unk7F1CFEBC();
+    switch (m_iUnk88) {
+    case 0:
+        m_fUnkE4 += a_fDeltaTime * 8.0f;
+        if (!(m_fUnkE4 <= g_fUnk80197494)) {
+            m_fUnkE4 = g_fUnk80197494;
+            m_iUnk88 = 1;
+            m_fUnkE8 = 0.0f;
+            m_pUnk68->SetDimensions(m_fUnk80, m_fUnk84);
+            m_pUnk50->SetDimensions(m_fUnk78, m_fUnk7C);
+        } else {
+            Unk7F1CF350Resize();
+            m_pUnk68->m_uiFlags |= 1;
+            m_pUnk50->m_uiFlags |= 1;
+        }
+        break;
+    case 1:
+        m_fUnkE8 += a_fDeltaTime * 4.0f;
+        if (!(m_fUnkE8 <= 1.0f)) {
+            m_fUnkE8 = 1.0f;
+            m_iUnk88 = 2;
+            m_fUnkE4 = 0.0f;
+        }
+        Unk7F1CFF98(m_fUnkE8);
+        break;
+    case 2:
+        break;
+    case 3:
+        m_fUnkE8 -= a_fDeltaTime * 4.0f;
+        if (!(m_fUnkE8 >= 0.0f)) {
+            m_fUnkE8 = 0.0f;
+            m_iUnk88 = 4;
+            m_fUnkE4 = g_fUnk80197494;
+        }
+        Unk7F1CFF98(m_fUnkE8);
+        break;
+    case 4:
+        m_fUnkE4 -= a_fDeltaTime * 8.0f;
+        if (!(m_fUnkE4 >= 0.0f)) {
+            m_fUnkE4 = 0.0f;
+            m_iUnk88 = 5;
+            m_fUnkE8 = 1.0f;
+        }
+        Unk7F1CF350Resize();
+        break;
+    case 5:
+        break;
+    }
+    TUnkGUIElement::Tick(a_fDeltaTime);
+}
+
 void TUnk7F1CF054::Unk7F1CF844()
 {
     TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();

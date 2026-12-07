@@ -34,7 +34,7 @@ class TUnk7F1CF054 : public TUnk7F1CEFE4 {
 public:
     TUnk7F1CF054(AWeaponUpgradeState *a_pState) __asm__("fn_7F1CF054");
     virtual ~TUnk7F1CF054();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1CF350");
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1CF6AC");
     virtual void Unk12();
     virtual TINT Unk13();
@@ -64,6 +64,8 @@ public:
     void Unk7F1CFB28();
     void Unk7F1CFEBC();
     void Unk7F1CFF98(TFLOAT a_fAlpha);
+    // Tick's resize while opening or closing (inline, no copy of its own).
+    void Unk7F1CF350Resize() TSTRIPPED;
 };
 
 // The two variants (vtables at 0x80099850 and 0x800997C8; code in
