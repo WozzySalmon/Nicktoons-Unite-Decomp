@@ -791,7 +791,7 @@ config.libs = [
             Object(NonMatching, "game/AWeaponCleftBoyWonder.cpp"),
             Object(NonMatching, "game/AWeaponDoodleBob.cpp"),
             Object(NonMatching, "game/ACrockerBehaviour.cpp"),
-            Object(NonMatching, "game/AJellyFishHarvesterBehaviour.cpp"),
+            Object(Matching, "game/AJellyFishHarvesterBehaviour.cpp"),
             Object(NonMatching, "game/AWeaponAirBlaster.cpp"),
             Object(NonMatching, "game/APickup2.cpp"),
             Object(NonMatching, "game/AWorldShaderHAL.cpp"),

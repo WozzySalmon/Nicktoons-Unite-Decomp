@@ -18102,3 +18102,7 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   own register across the `Unk7F1B93D4` call). Case 2 is
   `if (!(fMagnitude >= 1.4f)) { harvester path } else { 0x42 path }`
   (`cror un,eq,gt`; `bso` goes to the else path).
+- Linked as Matching: the source order must be GetClass, the create functions,
+  InitialiseClass/DeinitialiseClass, constructor, destructor, Unk7F1B7740,
+  Unk7F0E77A4, then Unk7F1B7760 (the earlier comment had the initialise
+  functions after the destructor).

@@ -14,11 +14,14 @@
 // (the entity at m_pUnk0C minus its 0x10-byte AEnemy list-node base) can be
 // harpooned.
 
-// Written out instead of TDEFINE_CLASS: the original puts the constructor,
-// the destructor and the create functions before the initialise functions.
+// Written out instead of TDEFINE_CLASS: the original puts the constructor
+// and the destructor after the initialise functions.
 TClass *AJellyFishHarvesterBehaviour::GetClass() const { return &ms_oClass; }
 TObject *AJellyFishHarvesterBehaviour::CreateTObject() { return new AJellyFishHarvesterBehaviour(); }
 TObject *AJellyFishHarvesterBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AJellyFishHarvesterBehaviour(); }
+
+void AJellyFishHarvesterBehaviour::InitialiseClass() {}
+void AJellyFishHarvesterBehaviour::DeinitialiseClass() {}
 
 AJellyFishHarvesterBehaviour::AJellyFishHarvesterBehaviour()
 {
@@ -26,9 +29,6 @@ AJellyFishHarvesterBehaviour::AJellyFishHarvesterBehaviour()
 }
 
 AJellyFishHarvesterBehaviour::~AJellyFishHarvesterBehaviour() {}
-
-void AJellyFishHarvesterBehaviour::InitialiseClass() {}
-void AJellyFishHarvesterBehaviour::DeinitialiseClass() {}
 
 TClass AJellyFishHarvesterBehaviour::ms_oClass("AJellyFishHarvesterBehaviour", &AEnemyBehaviour::ms_oClass,
                                                AJellyFishHarvesterBehaviour::CreateTObject,
@@ -40,6 +40,18 @@ TClass AJellyFishHarvesterBehaviour::ms_oClass("AJellyFishHarvesterBehaviour", &
 void AJellyFishHarvesterBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
 {
     AEnemyBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+}
+
+void AJellyFishHarvesterBehaviour::Unk7F0E77A4()
+{
+    TVector4 v = Unk7F1B93D4();
+    TVector4 *pV = &v;
+
+    TBOOL bSame = pV->IsEqual(TVector4::VEC_ZERO);
+    if (bSame)
+        Unk7F1B7F84(&m_vec130);
+    else
+        m_vec130 = *pV;
 }
 
 void AJellyFishHarvesterBehaviour::Unk7F1B7760()
@@ -112,18 +124,6 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
     }
 
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishHarvesterSchedule>()->Unk7F1C1548(iStateId);
-}
-
-void AJellyFishHarvesterBehaviour::Unk7F0E77A4()
-{
-    TVector4 v = Unk7F1B93D4();
-    TVector4 *pV = &v;
-
-    TBOOL bSame = pV->IsEqual(TVector4::VEC_ZERO);
-    if (bSame)
-        Unk7F1B7F84(&m_vec130);
-    else
-        m_vec130 = *pV;
 }
 
 TVector4 AJellyFishHarvesterBehaviour::Unk7F0E7C08()
