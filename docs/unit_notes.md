@@ -15306,13 +15306,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   counter and the zero in swapped registers. The destructor's
   `delete m_apCameras[i]` needs no null test of its own.
 
-### MemClear argument order (open)
+### MemClear argument order (solved)
 - Several originals load the size (`li r4`) before the address (`addi r3`)
-  for `TUtil::MemClear` (APropGoddard, TUnk7F1D517C, AFXMesh, ASkinMesh,
-  Unk7F0C4D80, Unk7F202744); others load the address first. Taking the
-  address of the first element, a `void *` local, a size local, swapping the
-  neighbouring store, and template or plain inline wrappers all keep the
-  address first.
+  for `TUtil::MemClear`. Solved by declaring `MemClear` as returning `void *`
+  (`return memset(...)`, same code in TUtil): the constructors of AFXMesh,
+  ASkinMesh, APropGoddard, ANTCharEntity (0x7F078DE0), TUnk7F03800C,
+  TUnk80195D1C and TUnk7F2029D8 now match, and no function of the 16 units
+  that call it got worse. TUnk7F1D517C and Unk7F0C4D80 still differ for other
+  reasons.
 
 ### AShieldVlad::Unk7F1ECAC4 (matched)
 - `lbl_80198384` (the shields' height-offset float in `.sdata2`) is
@@ -16766,3 +16767,4 @@ original's order. Not changed:
 - `game/Unk7F06A114.cpp` `Unk7F06AF1C` (reads the cameras and regions file) matches. Two unused `TDList<PProperty>::Iterator` locals come first, as in ASSeqController's loader: their constructors are the two zeroed stack words at 0x8/0xC that set the frame size. The region array's inlined constructor sets `m_iCamera` and the neighbour count before its `TVector4 m_avAxes[3]` loop, so they are an initialiser (`: m_iCamera(-1)`) and `TUnk7F06A114Neighbours`' own constructor; assignments in the region constructor's body come after the member loop.
 - `game/Unk7F06A114.cpp` `Unk7F06B528` (reads the regions) matches: `m_pRegions[i]` indexed per store, `Set((const TVector3 &)v)` (the reference read keeps each component load after the previous store; `Set(x, y, z, 1.0f)` lets GCC hoist all loads), and the `1.0f` comes from the inline, so the constant loads after the empty-list check. The frame has 0x20 unused bytes below the four vectors, exactly where the camera reader (fn_7F06B158) keeps its target and eye vectors: two unused `TVector4` locals reproduce it (leftovers from copying that reader, most likely).
 - `game/Unk7F06A114.cpp` `Unk7F06B158` (reads the cameras) matches with the regions reader's pattern (`m_pCameras[i]` per store, `Set((const TVector3 &)v)`), a plain else-if chain for the type names ("fixed" and the default both give 1; GCC merges the two stores and reuses `String8CompareNoCase`'s zero for "static"), and the field of view converted into a local first (`TFLOAT fRadians = fFov * 0.017453294f;`; written straight into the store, the load order and registers differ).
+- `game/Unk7F06A114.cpp` world constructor (0x7F06A114) matches. The world derives from `TUnkSingletonBaseD<TUnk7F06A114>` (the 4 bytes at 0x0 and the `lbl_80195918` store before everything; the destructor clears it after the members), has a virtual destructor (fn_7F06A950, not written) and `Unk7F06ADE0` as its second virtual (vtable `_vt.12TUnk7F06A114` at 0x800504C0; vptr at 0x560, after the fields). Its member at 0x218 is a `TUnk7F028174`, which derives from `TGenericDList::TNode`: the node's constructor stores the first self-pointer before the vptr (as a member or written in the constructor it comes after). That class's vtable is `_vt.12TUnk7F028174` (0x800482C8, 0x20; the next 0x10 bytes are the following unit's `"bad_alloc"`, `lbl_800482E8`). ALoadingScreenState allocates 0x568 bytes with a plain `new`; with the vptr at 0x560 that needs an 8-byte-aligned member, so a placeholder `TUINT64` sits at 0x548 (a guess: nothing in the unit uses 0x544-0x55F). The constructor clears only 33 words of the 33 eight-byte step entries.

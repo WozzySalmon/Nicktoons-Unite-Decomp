@@ -2,17 +2,20 @@
 #define GAME_TUNK7F028174_H
 
 #include "toshi/Defines.h"
+#include "toshi/TDList.h"
 
-// An otherwise unused 0x32C-byte polymorphic class whose key function and
-// virtual functions are retained in this unit.
-class TUnk7F028174 {
+// A 0x32C-byte polymorphic list node. Its key function and virtual
+// functions are in game/AInputMap.cpp; the loading world (TUnk7F06A114)
+// inlines the node's constructor and this class's empty destructor around
+// its member at 0x218.
+class TUnk7F028174 : public TGenericDList::TNode {
 public:
     TBOOL Unk7F028164();
     void Unk7F02816C();
     virtual void Unk7F028170();
-    virtual ~TUnk7F028174();
+    virtual ~TUnk7F028174() {}
 
-    TUINT8 m_aUnk00[0x328];
+    TUINT8 m_aUnk08[0x320];    // 0x8
 };
 
 #endif

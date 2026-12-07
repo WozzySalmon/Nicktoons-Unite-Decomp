@@ -280,6 +280,9 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   returns a value (ignored by the caller) gives `li r4,1; li r3,10`. Declare
   library functions with their real return type (FMOD's `FSOUND_SetReserved`
   and `FSOUND_SetPriority` return `signed char`; ASoundManager's constructor).
+  Toshi's `TUtil::MemClear` returns `void *` here (memset's result, unlike
+  OpenBarnyard's `void`): declared `void`, every `MemClear(&m_a, size)` call
+  set up the address before the size, which kept seven constructors off.
 - **Store scheduling:** ProDG's scheduler reorders independent stores, so source
   order doesn't always match emitted order (try permuting adjacent stores). A
   store overwritten later in the function is scheduled first — preserve

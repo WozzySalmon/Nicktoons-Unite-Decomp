@@ -7,7 +7,7 @@
 
 class TUnk80195D1C : public TUnkSingletonBase<TUnk80195D1C> { // 0x28 bytes, vtable at 0x24
 public:
-    TUnk80195D1C() __asm__("fn_7F1C76B4"); // fn_7F1C76B4
+    TUnk80195D1C();
     virtual ~TUnk80195D1C();
 
     TINT Unk7F1C77F8(TINT a_iIndex);

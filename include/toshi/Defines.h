@@ -10,6 +10,8 @@ typedef int TINT;
 typedef unsigned int TUINT;
 typedef long TINT32;
 typedef unsigned long TUINT32;
+typedef long long TINT64;
+typedef unsigned long long TUINT64;
 typedef float TFLOAT;
 typedef int TBOOL; // bool is 4 bytes with this compiler; the game uses an int type
 typedef char TCHAR;

@@ -32,8 +32,6 @@ TDEFINE_CLASS(APropGoddard, AWorldPropAnimated, 0x10000, 16);
 APropGoddard::APropGoddard()
     : AWorldPropAnimated(s_strAPropGoddard.m_oString)
 {
-    // 2 off: the original sets up MemClear's size before its pointer (as in
-    // AFXShader's AFXMesh constructor); not found yet.
     m_iState188 = 0;
     TUtil::MemClear(m_apAnimation170, sizeof(m_apAnimation170));
 

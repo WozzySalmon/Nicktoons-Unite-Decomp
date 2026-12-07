@@ -43,8 +43,6 @@ void ASkinMaterial::SetBlendMode(BLENDMODE a_eBlendMode)
         m_Flags |= FLAGS_BLENDING;
 }
 
-// NonMatching, as AFXMesh's (src/game/AFXShader.cpp), which lists what was
-// tried.
 ASkinMesh::ASkinMesh()
     : m_uiUnk10(0)
 {

@@ -129,9 +129,26 @@ TUnk7F06A114Camera::~TUnk7F06A114Camera()
     m_pChild = TNULL;
 }
 
-// The per-frame update of the world's systems.
-void Unk7F06ADE0(TFLOAT a_fDeltaTime) __asm__("fn_7F06ADE0");
-void Unk7F06ADE0(TFLOAT a_fDeltaTime)
+TUnk7F06A114::TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
+    : m_pTerrain(TNULL), m_pUnk58(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),
+      m_uiNumRegions(0), m_pRegions(TNULL), m_iUnkD4(0), m_iUnk1E0(a_iUnk), m_iUnk20C(0),
+      m_iUnk210(0), m_iUnk214(0)
+{
+    TUtil::MemCopy(&m_oParams, a_pParams, sizeof(m_oParams));
+    // Only the first 33 words: half the step table.
+    TUtil::MemClear(m_aSteps, 33 * sizeof(TFLOAT));
+    TUtil::MemClear(m_aPhases, sizeof(m_aPhases));
+    new TUnk80195C50();
+    if (m_oParams.m_szUnk04 != TNULL) {
+        m_pTRB = new TTRB();
+        TString8 strFileName;
+        strFileName.Format("%slevelnfo.trb", m_oParams.m_szUnk04);
+        if (m_pTRB->Load(strFileName.m_pBuffer, 0) == 0)
+            m_pUnk58 = m_pTRB->GetSymbolAddress("Main");
+    }
+}
+
+void TUnk7F06A114::Unk7F06ADE0(TFLOAT a_fDeltaTime)
 {
     TUnk80195C50 *pUnk80195C50 = TUnk80195C50::ms_pSingleton;
     pUnk80195C50->Unk7F1AC0D4(TUnk7F01FCE8::ms_pSingleton->GetUnk4());

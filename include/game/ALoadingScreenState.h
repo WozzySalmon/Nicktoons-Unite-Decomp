@@ -25,7 +25,7 @@ struct TUnk5C {
     TUINT32 m_aWords[0x14];
 };
 
-// The 0x568-byte world built by fn_7F06A114 is game/TUnk7F06A114.h's.
+// The 0x568-byte world (TUnk7F06A114) is in game/TUnk7F06A114.h.
 
 // The state created from the class at ALoadingScreenState+0xB0: its
 // constructor leaves +0x58 clear, and OnUpdate puts the old world there.
@@ -108,7 +108,6 @@ public:
 
 // TUnk7F2AE940 is in game/TUnk7F2AE940.h.
 
-void *Unk7F06A114(void *a_pWorld, void *a_pSource, TINT a_iUnk) __asm__("fn_7F06A114");
 TBOOL Unk7F06BFA4(void *a_pWorld, TFLOAT a_fUnk) __asm__("fn_7F06BFA4");
 void Unk7F06C644(void *a_pWorld) __asm__("Unk7F06C644__12TUnk7F06A114");
 void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");

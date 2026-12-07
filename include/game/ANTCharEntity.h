@@ -14,7 +14,7 @@ class TUnkTrailNode;
 
 // A character entity (0x2E0 bytes): the player entities, the enemies and
 // the other characters derive from it. Its unit, game/ANTCharEntity.cpp, is
-// partly decompiled; its constructor is fn_7F078DE0 and its destructor
+// partly decompiled; its constructor is at 0x7F078DE0 and its destructor
 // _._13ANTCharEntity (0x7F079338). Its main vtable is _vt.13ANTCharEntity: the first slots below are
 // the ones whose function differs from ANTWorldEntityAnimated's (slot
 // numbers as in ANTWorldEntity.h; tools/vtdiff.py lists them), then its new
@@ -28,7 +28,7 @@ public:
     // The one a run-time created class's inline default constructor calls
     // (AZombieBase::CreateTObject).
     TSTRIPPED ANTCharEntity();
-    ANTCharEntity(const TPString8 &a_rName) __asm__("fn_7F078DE0");
+    ANTCharEntity(const TPString8 &a_rName);
     // fn_7F080240 copies this character's vector at 0x2D0 into slot 14 and
     // clears the motor's vector; the death zones call it on entry and exit.
     void Unk7F080240();

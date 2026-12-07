@@ -8,6 +8,8 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F028174.h"
+#include "game/TUnkSingletonBase.h"
 
 class ATerrainInterface;
 class TUnk7F05A510;
@@ -132,10 +134,13 @@ struct TUnk7F06A114Step {
 
 // The world a level is loaded into (0x568 bytes, the object in lbl_80195918).
 // Its loader runs one step per call (Unk7F06BFA4) and times each step.
-class TUnk7F06A114 {
+class TUnk7F06A114 : public TUnkSingletonBaseD<TUnk7F06A114> {
 public:
-    TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk) __asm__("fn_7F06A114");
-    ~TUnk7F06A114();
+    TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk);
+    // fn_7F06A950 (not written yet).
+    virtual ~TUnk7F06A114();
+    // The per-frame update of the world's systems (fn_7F06ADE0).
+    virtual void Unk7F06ADE0(TFLOAT a_fDeltaTime);
 
     // The region that holds the point, or -1 (fn_7F06BE74).
     TUINT Unk7F06BE74(const TVector4 &a_rPoint);
@@ -162,7 +167,6 @@ public:
     // (fn_7F06CDB0).
     TUnk7F06A114CameraBase *Unk7F06CDB0(TINT a_iIndex, TINT a_iMode);
 
-    TUINT8 m_aUnk00[4];                // 0x0
     ATerrainInterface *m_pTerrain;     // 0x4
     TUnk7F06A114Params m_oParams;      // 0x8
     void *m_pUnk58;                    // 0x58: the "Main" symbol of levelnfo.trb
@@ -180,10 +184,16 @@ public:
     TINT m_iUnk20C;                    // 0x20C
     TINT m_iUnk210;                    // 0x210
     TINT m_iUnk214;                    // 0x214
-    TUINT8 m_aUnk218[0x32C];           // 0x218: a TUnk7F028174 (its vptr is at 0x540)
-    TUINT8 m_aUnk544[0x1C];            // 0x544
-    void *m_pUnk560;                   // 0x560
-    TUINT8 m_aUnk564[4];               // 0x564
+    TUnk7F028174 m_oUnk218;            // 0x218 (its vptr is at 0x540)
+    TUINT8 m_aUnk544[4];               // 0x544
+    // 0x548: a guess. The game allocates the world with 0x568 bytes, so
+    // some member needs 8-byte alignment; nothing in this unit uses 0x544
+    // to 0x55F.
+    TUINT64 m_uiUnk548;                // 0x548
+    TUINT8 m_aUnk550[0x10];            // 0x550
+    // 0x560: the vptr.
+
+    static TUnk7F06A114 *ms_pSingleton __asm__("lbl_80195918");
 };
 
 #endif

@@ -221,7 +221,7 @@ class TUnk7F2AE338;
 
 class TUnk7F03800C : public TUnkGUIElement {
 public:
-    TUnk7F03800C() __asm__("fn_7F03800C");
+    TUnk7F03800C();
     virtual ~TUnk7F03800C();
 
     void Unk7F038488();

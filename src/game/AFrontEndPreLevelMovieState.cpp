@@ -23,7 +23,7 @@
 // library and three of its materials.
 class TUnk7F2029D8 : public TUnkGUIElement {
 public:
-    TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive) __asm__("fn_7F2029D8");
+    TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive);
 
     TUINT8 m_aUnk4C[0x18];
 };

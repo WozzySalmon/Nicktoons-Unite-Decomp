@@ -62,7 +62,7 @@ void ALoadingScreenState::OnInsertion()
     m_iUnkD8 = g_oTheApp.GetUnkD0Flag();
     g_oTheApp.SetUnkD0Flag(iZero);
 
-    m_pUnk58 = (TUnk7F06A114 *)Unk7F06A114(TMalloc(0x568), &m_oUnk5C, m_iUnkAC);
+    m_pUnk58 = new TUnk7F06A114((const TUnk7F06A114Params *)&m_oUnk5C, m_iUnkAC);
     TUnk80195F10::ms_pSingleton->m_iUnk414 = iZero;
 
     pRoot = lbl_80196140->m_pRootElement;

@@ -10,7 +10,7 @@ class TUnk7F2AE338;
 // drifting round, one scrolling).
 class TUnk7F2029D8 : public TUnkGUIElement {
 public:
-    TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive) __asm__("fn_7F2029D8");
+    TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive);
     virtual ~TUnk7F2029D8();
     virtual void Tick(TFLOAT a_fDeltaTime);
 

@@ -81,9 +81,9 @@ void *TUtil::MemSet(void *a_pDst, TINT a_iValue, TUINT a_uiSize)
     return memset(a_pDst, a_iValue, a_uiSize);
 }
 
-void TUtil::MemClear(void *a_pDst, TUINT a_uiSize)
+void *TUtil::MemClear(void *a_pDst, TUINT a_uiSize)
 {
-    memset(a_pDst, 0, a_uiSize);
+    return memset(a_pDst, 0, a_uiSize);
 }
 
 TBOOL TUtil::LogInitialise()
