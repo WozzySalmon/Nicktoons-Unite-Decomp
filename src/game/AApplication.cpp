@@ -75,7 +75,7 @@ public:
     TINT Unk7F05A5E4(const TCHAR *a_szName) __asm__("Unk7F05A5E4__12TUnk7F05A498PCc");         // fn_7F05A5E4
     void Unk7F05A778(TINT a_iUnk) __asm__("fn_7F05A778");                   // fn_7F05A778
     void Init() __asm__("fn_7F05A864");                                     // fn_7F05A864
-    static TUnk7F05A498 *ms_pSingleton __asm__("lbl_80195874");              // lbl_80195874
+    static TUnk7F05A498 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F05A498.ms_pSingleton");
     TINT m_unk00[0x1C / 4];
 };
 

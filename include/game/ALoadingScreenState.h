@@ -3,6 +3,7 @@
 
 #include "toshi/TDList.h"
 #include "toshi/TSingleton.h"
+#include "toshi/T2DList.h"
 #include "game/ANTGameState.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk801956B4.h"
@@ -37,9 +38,13 @@ public:
 
 // The GUI system is ALetterBoxHudElement.h's TUnk801956D8.
 
-// The string manager (AApplication.cpp's TUnk7F05A498).
+// The texture record manager (AApplication.cpp's TUnk7F05A498, 0x1C bytes).
+// TSingleton is its base (the empty base takes the first 4 bytes): the
+// constructor stores the singleton before the lists are set up.
 class TUnk7F05A510;
-class TUnk7F05A498 {
+class TUnk7F05A510Node;
+class TTextureLibrary;
+class TUnk7F05A498 : public TSingleton<TUnk7F05A498> {
 public:
     TUnk7F05A498() __asm__("fn_7F05A498");
     ~TUnk7F05A498();
@@ -51,14 +56,9 @@ public:
     TUnk7F05A510 *Unk7F05A510(const TCHAR *a_szName) __asm__("fn_7F05A510");
     void *Unk7F05A644(TTRB *a_pTRB) __asm__("fn_7F05A644");
 
-    static TUnk7F05A498 *ms_pSingleton __asm__("lbl_80195874");
-
-    // The base is an empty singleton (like TSingleton) at 0x0; the three
-    // lists are circular two-pointer lists of 0x20-byte nodes.
-    TINT m_iUnk00;
-    TGenericDList m_oActive;    // 0x4: the texture records in use
-    TGenericDList m_oFree;      // 0xC: unused records (0x400 are made by Init)
-    TGenericDList m_oLibraries; // 0x14: the loaded texture libraries
+    T2DList<TUnk7F05A510Node> m_oActive;  // 0x4: the texture records in use
+    T2DList<TUnk7F05A510Node> m_oFree;    // 0xC: unused records (0x400 are made by Init)
+    T2DList<TTextureLibrary> m_oLibraries; // 0x14: the loaded texture libraries
 };
 
 // The font used for the loading messages.

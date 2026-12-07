@@ -1244,8 +1244,10 @@ void TUnk80195870::Unk7F05A07C()
 }
 
 // A texture record of TUnk7F05A498's lists (0x20 bytes).
-class TUnk7F05A510Node : public TGenericDList::TNode {
+class TUnk7F05A510Node : public T2GenericDList::Node {
 public:
+    TUnk7F05A510Node() : m_pUnk08(TNULL), m_iUnk18(0), m_iUnk1C(0) {}
+
     // Sets the record up from a library entry (fn_7F05AB00).
     void Unk7F05AB00(const void *a_pEntry);
     // Lets the texture go and clears the name (fn_7F05AB6C).
@@ -1259,53 +1261,36 @@ public:
 
 TUnk7F05A498::TUnk7F05A498()
 {
-    ms_pSingleton = this;
 }
 
 TUnk7F05A498::~TUnk7F05A498()
 {
     Unk7F05A8E0();
-    ms_pSingleton = TNULL;
 }
 
 // Deletes the unused records.
 void TUnk7F05A498::Unk7F05A8E0()
 {
-    while (!m_oFree.IsEmpty()) {
-        TUnk7F05A510Node *pNode = (TUnk7F05A510Node *)m_oFree.Begin();
-        pNode->Remove();
-        if (pNode) {
-            pNode->m_oName.~TString8();
-            TFree(pNode);
-        }
-    }
+    m_oFree.DeleteAll();
 }
 
 // Makes the 0x400 unused texture records.
 void TUnk7F05A498::Init()
 {
-    for (TINT i = 0x400; i != 0; i--) {
-        TUnk7F05A510Node *pNode = (TUnk7F05A510Node *)TMalloc(sizeof(TUnk7F05A510Node), TNULL, TNULL, -1);
-        pNode->m_pNext = pNode;
-        pNode->m_pPrev = pNode;
-        pNode->m_pUnk08 = TNULL;
-        new (&pNode->m_oName) TString8((T2Allocator *)TNULL);
-        pNode->m_iUnk18 = 0;
-        pNode->m_iUnk1C = 0;
-        m_oFree.InsertTail(pNode);
-    }
+    for (TINT i = 0; i < 0x400; i++)
+        m_oFree.PushBack(new TUnk7F05A510Node);
 }
 
 // Finds the record of the texture with a name (TNULL if there is none).
 TUnk7F05A510 *TUnk7F05A498::Unk7F05A510(const TCHAR *a_szName)
 {
-    if (TStringManager::String8Length(a_szName) > 0) {
-        TGenericDList::TNode *pNode = m_oActive.Begin();
-        while (pNode != m_oActive.End()) {
-            if (TStringManager::String8CompareNoCase(((TUnk7F05A510Node *)pNode)->m_oName, a_szName, -1) == 0)
-                return (TUnk7F05A510 *)pNode;
-            pNode = pNode->Next();
-        }
+    if (TStringManager::String8Length(a_szName) <= 0)
+        return TNULL;
+    T2DList<TUnk7F05A510Node>::Iterator it;
+    T2DList<TUnk7F05A510Node>::Iterator itEnd;
+    for (it = m_oActive.Begin(), itEnd = m_oActive.End(); it != itEnd; ++it) {
+        if (TStringManager::String8CompareNoCase(it->m_oName.m_pBuffer, a_szName, -1) == 0)
+            return (TUnk7F05A510 *)(TUnk7F05A510Node *)it;
     }
     return TNULL;
 }
@@ -1390,31 +1375,32 @@ public:
 
 // A loaded texture library: a list node, the stack of its records and the
 // file (0x30 bytes).
-class TTextureLibrary : public TGenericDList::TNode {
+class TTextureLibrary : public T2GenericDList::Node {
 public:
-    TUINT8 m_oRecords[0x24]; // 0x8: a TTextureStack
-    TTRB *m_pTRB;            // 0x2C
+    TTextureLibrary(TTRB *a_pTRB) : m_oRecords(&lbl_80197624, 0x40, 4), m_pTRB(a_pTRB) {}
+
+    TTextureStack m_oRecords; // 0x8
+    TTRB *m_pTRB;             // 0x2C
 };
+
+// The entry's name (defined at the end of this part, so it is called).
+const TCHAR *Unk7F05ABD4(const TTextureEntry *a_pEntry) __asm__("fn_7F05ABD4");
 
 // Registers every texture of a loaded library as a record.
 void *TUnk7F05A498::Unk7F05A644(TTRB *a_pTRB)
 {
     TTextureTable *pTable = (TTextureTable *)a_pTRB->GetSymbolAddress("TTL");
-    TTextureLibrary *pLibrary = (TTextureLibrary *)TMalloc(0x30, TNULL, TNULL, -1);
-    new (pLibrary) TGenericDList::TNode;
-    new (pLibrary->m_oRecords) TTextureStack(&lbl_80197624, 0x40, 4);
-    pLibrary->m_pTRB = a_pTRB;
-    m_oLibraries.InsertTail(pLibrary);
+    TTextureLibrary *pLibrary = new TTextureLibrary(a_pTRB);
+    m_oLibraries.PushBack(pLibrary);
     for (TINT i = 0; i < pTable->m_iCount; i++) {
         TTextureEntry *pEntry = &pTable->m_pEntries[i];
-        if (Unk7F05A510(pEntry->m_szName) == TNULL) {
+        if (Unk7F05A510(Unk7F05ABD4(pEntry)) == TNULL) {
             if (m_oFree.IsEmpty())
                 TDebug_FinalPrintf("out of ATextureLibraryManager::AT2TextureNodes\n");
-            TUnk7F05A510Node *pNode = (TUnk7F05A510Node *)m_oFree.Tail();
-            pNode->Remove();
+            TUnk7F05A510Node *pNode = m_oFree.PopBack();
             pNode->Unk7F05AB00(pEntry);
-            m_oActive.InsertTail(pNode);
-            ((TTextureStack *)pLibrary->m_oRecords)->Unk7F05A9F0(&pNode);
+            m_oActive.PushBack(pNode);
+            pLibrary->m_oRecords.Unk7F05A9F0(&pNode);
             pNode->m_iUnk18++;
         }
     }
@@ -1440,57 +1426,6 @@ void TUnk7F05A510Node::Unk7F05AB6C()
     m_oName.Remove(0, m_oName.Length());
 }
 
-// The out-of-line list helpers the texture manager's code uses (the lists
-// are T2GenericDList's: their node functions are out of line).
-typedef T2GenericDList::Node TListNode;
-void Unk7F05A904(TListNode **a_ppOut, TListNode *const *a_ppIn) __asm__("fn_7F05A904");
-void Unk7F05A914(TListNode **a_ppOut, TListNode *a_pNode) __asm__("fn_7F05A914");
-void Unk7F05A91C(T2GenericDList *a_pList, TListNode *a_pNode) __asm__("fn_7F05A91C");
-TBOOL Unk7F05A948(T2GenericDList *a_pList) __asm__("fn_7F05A948");
-TListNode *Unk7F05A95C(T2GenericDList *a_pList) __asm__("fn_7F05A95C");
-void Unk7F05A990(T2GenericDList *a_pList, TListNode *a_pNode) __asm__("fn_7F05A990");
-TListNode *Unk7F05AA6C(TListNode **a_ppNode) __asm__("fn_7F05AA6C");
-T2GenericDList *Unk7F05AAA0(T2GenericDList *a_pList) __asm__("fn_7F05AAA0");
-const TCHAR *Unk7F05ABD4(const TTextureEntry *a_pEntry) __asm__("fn_7F05ABD4");
-
-void Unk7F05A904(TListNode **a_ppOut, TListNode *const *a_ppIn) { *a_ppOut = *a_ppIn; }
-
-void Unk7F05A914(TListNode **a_ppOut, TListNode *a_pNode) { *a_ppOut = a_pNode; }
-
-void Unk7F05A91C(T2GenericDList *a_pList, TListNode *a_pNode) { a_pNode->InsertBefore(&a_pList->m_oRoot); }
-
-TBOOL Unk7F05A948(T2GenericDList *a_pList) { return a_pList->m_oRoot.m_pNext == &a_pList->m_oRoot; }
-
-// Takes the last node out of the list.
-TListNode *Unk7F05A95C(T2GenericDList *a_pList)
-{
-    TListNode *pNode = a_pList->m_oRoot.m_pPrev;
-    pNode->Remove();
-    return pNode;
-}
-
-void Unk7F05A990(T2GenericDList *a_pList, TListNode *a_pNode) { a_pNode->InsertBefore(&a_pList->m_oRoot); }
-
-// Takes the node out of its list and returns it.
-TListNode *Unk7F05AA6C(TListNode **a_ppNode)
-{
-    TListNode *pNode = *a_ppNode;
-    pNode->Remove();
-    return pNode;
-}
-
-// Deletes every record of a list.
-T2GenericDList *Unk7F05AAA0(T2GenericDList *a_pList)
-{
-    while (!Unk7F05A948(a_pList)) {
-        TUnk7F05A510Node *pNode = (TUnk7F05A510Node *)Unk7F05AA6C(&a_pList->m_oRoot.m_pNext);
-        if (pNode) {
-            pNode->m_oName.~TString8();
-            TFree(pNode);
-        }
-    }
-    return a_pList;
-}
 
 const TCHAR *Unk7F05ABD4(const TTextureEntry *a_pEntry) { return a_pEntry->m_szName; }
 
