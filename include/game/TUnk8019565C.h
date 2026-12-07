@@ -205,9 +205,24 @@ public:
     TUINT8 m_aUnk30[4];  // 0x30
     TFLOAT m_fUnk34;     // 0x34
     TFLOAT m_fUnk38;     // 0x38
-    TUINT8 m_aUnk3C[0x38]; // 0x3C..0x73
+    TFLOAT m_fUnk3C;     // 0x3C: the character HUD's name scale
+    // 0x40, 0x4C and 0x58: three colours, red, green and blue, 0 to 1 (the
+    // character HUD's bars).
+    TFLOAT m_fUnk40;     // 0x40
+    TFLOAT m_fUnk44;     // 0x44
+    TFLOAT m_fUnk48;     // 0x48
+    TFLOAT m_fUnk4C;     // 0x4C
+    TFLOAT m_fUnk50;     // 0x50
+    TFLOAT m_fUnk54;     // 0x54
+    TFLOAT m_fUnk58;     // 0x58
+    TFLOAT m_fUnk5C;     // 0x5C
+    TFLOAT m_fUnk60;     // 0x60
+    TFLOAT m_fUnk64;     // 0x64: the HUD arrow's bar colour
+    TFLOAT m_fUnk68;     // 0x68
+    TFLOAT m_fUnk6C;     // 0x6C
+    TFLOAT m_fUnk70;     // 0x70: the character HUD's bar width
     TFLOAT m_fUnk74;     // 0x74
-    TUINT8 m_aUnk78[0x4];  // 0x78..0x7B
+    TFLOAT m_fUnk78;     // 0x78: the character HUD's power width
     TFLOAT m_aafPlayerColours[4][3]; // 0x7C..0xAB: red, green and blue, 0 to 1 (TUnk80195D14's constructor)
     TFLOAT m_fUnkAC;     // 0xAC
     TFLOAT m_fUnkB0;     // 0xB0
@@ -226,7 +241,7 @@ public:
     TFLOAT m_fUnkE8;     // 0xE8: Timmy's
     TFLOAT m_fUnkEC;     // 0xEC: SpongeBob's
     TFLOAT m_fUnkF0;     // 0xF0: Danny's
-    TUINT8 m_aUnkF4[4];  // 0xF4..0xF7
+    TFLOAT m_fUnkF4;     // 0xF4
     TFLOAT m_fUnkF8;     // 0xF8
     TFLOAT m_fUnkFC;     // 0xFC: the weapon icon's colour, 0 to 1
     TFLOAT m_fUnk100;    // 0x100
@@ -238,13 +253,23 @@ public:
     TFLOAT m_fUnk118;    // 0x118
     TFLOAT m_fUnk11C;    // 0x11C
     TFLOAT m_fUnk120;    // 0x120
-    TUINT8 m_aUnk124[0x14]; // 0x124..0x137
+    TFLOAT m_fUnk124;    // 0x124: the HUD arrow's back colour
+    TFLOAT m_fUnk128;    // 0x128
+    TFLOAT m_fUnk12C;    // 0x12C
+    TFLOAT m_fUnk130;    // 0x130
+    TFLOAT m_fUnk134;    // 0x134
     TFLOAT m_fUnk138;    // 0x138: the HUD's scale
     TFLOAT m_fUnk13C;    // 0x13C: the size of the HUD's root
     TFLOAT m_fUnk140;    // 0x140
     TFLOAT m_fUnk144;    // 0x144: the HUD root's position
     TFLOAT m_fUnk148;    // 0x148
-    TUINT8 m_aUnk14C[0x1C]; // 0x14C..0x167
+    TFLOAT m_fUnk14C;    // 0x14C: the HUD arrow's circle size
+    TFLOAT m_fUnk150;    // 0x150: the HUD arrow's width
+    TFLOAT m_fUnk154;    // 0x154: the HUD arrow's bar width
+    TFLOAT m_fUnk158;    // 0x158: the HUD arrow's circle colour
+    TFLOAT m_fUnk15C;    // 0x15C
+    TFLOAT m_fUnk160;    // 0x160
+    TFLOAT m_fUnk164;    // 0x164: the HUD arrow's circle scale
     TFLOAT m_fUnk168;    // 0x168
     TFLOAT m_fUnk16C;    // 0x16C
     TUINT8 m_aUnk170[4]; // 0x170
@@ -288,7 +313,8 @@ public:
     TFLOAT m_fUnk21C;    // 0x21C: the size of the HUD's second root
     TFLOAT m_fUnk220;    // 0x220
     TFLOAT m_fUnk224;    // 0x224: the energy bars' flash interval
-    TUINT8 m_aUnk228[0x8]; // 0x228..0x22F
+    TFLOAT m_fUnk228;    // 0x228: the character HUD's name position
+    TFLOAT m_fUnk22C;    // 0x22C
     // 0x230: the players' HUD sizes (Jimmy, Timmy, Danny, SpongeBob).
     TFLOAT m_fUnk230;
     TFLOAT m_fUnk234;

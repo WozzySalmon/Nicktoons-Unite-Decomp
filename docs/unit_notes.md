@@ -17340,3 +17340,35 @@ original's order. Not changed:
   game/TUnk7F038FFC.h: a missing class definition only shows as
   "ProDG 3.7 failed:" in fncmp (the error is lost among the unit's
   warnings; compile by hand to see it).
+- `game/Unk7F202744.cpp`: the character HUD `TUnk7F204E20` (vtable
+  lbl_800A35D8). Its destructor (`_._12TUnk7F204E20`) verifies: it takes out
+  and deletes 0x5C, 0x58, 0x60, 0x64, 0x68, 0x54, 0x50 and the name (0x6C)
+  in that order. 0x50, 0x60 and 0x68 are pictures (`TUnk7F2AE5C0`) that
+  hold the others: 0x50 holds the arrow (0x54), the bar holder (0x60, with
+  the two bars `TUnk7F204C60`/`TUnk7F20B0CC`, named "Bar") and the power
+  holder (0x68, with `TUnk7F20CD9C`). The constructor (fn_7F204E20: owner,
+  name offset as a `TVector2` by value, width, height, angle, name anchor,
+  name pivot, bar index) is written but does not verify: the original
+  loads `lis r23, lbl_800A35CC@ha` (the 1.0f for `GetTextWidth`) at the
+  top and keeps it in a saved register, with 8 more bytes of frame; the
+  rest is the same code one register up. `fn_7F20A894` has the same
+  hoisted `lis` (see above), so it is a ProDG pattern not yet understood.
+  The two strings are locals (`szArrow`, `szBar`): the original computes
+  each address once in r30 before the `new`.
+- `game/Unk7F202744.cpp`: `TUnk7F20B2E8`'s constructor (fn_7F20B2E8: owner,
+  section name) is written but does not verify. The original keeps 0.0f in
+  f25 from the top (loaded with the 255.0f) and uses it for the circle's
+  `T2GUITransform::Scale`; the natural `Scale` call reloads 0.0f at the
+  end (2 instructions short). Writing the scale matrix by hand with a
+  `TFLOAT fZero` local gets f25 but swaps `this` and the owner (r29/r30)
+  and orders the stores differently, so it is not that either. The
+  owner type is `APlayerEntity` (the old `TUnk7F20B2E8Owner` stand-in is
+  gone).
+- `game/Unk7F202744.cpp`: `TUnk7F203F38::Unk7F204564` (fn_7F204564, the
+  icon's split between the frame and its copy by a 0-1 share) is written:
+  9 differing instructions, all the register choice for the second
+  picture's four corner pointers (r24-r26 rotated). The corners are
+  separate `TVector2` locals (an array gives a constructor loop), the
+  step is `(vC2 - vC1) * f` straight into the local, the
+  `SetDimensions` calls go through a `TUnkGUIElement *` (a member object
+  call is direct). The permuter found nothing.
