@@ -35,14 +35,18 @@
 #include "game/ASBL1SandyEscortState.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/T2SList.h"
+#include "game/AParticleEmitter.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
+#include "game/AParticleSystemGeneric.h"
 
 // Data of the earlier source files of this unit. Those files are still the
 // original's code, so their constants and vtables are named by address.
 
 void Unk7F0124B0(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("fn_7F0124B0");
 
-// Two words the rats' destructor clears.
-extern TINT lbl_80195DB0 __asm__("lbl_80195DB0");
+// The rats' shared particle emitter and how many rats use it.
+extern AParticleEmitter *lbl_80195DB0 __asm__("lbl_80195DB0");
 extern TINT lbl_80195DB4 __asm__("lbl_80195DB4");
 
 TDEFINE_CLASS(ADPL1RatCatchingState, AMiniGameState, 0, 4);
@@ -54,7 +58,44 @@ TUnk7F1FE320::TUnk7F1FE320()
 
 TUnk7F1FD720 *TUnk7F1FE320::Unk7F1FE384(void *a_pPlayer)
 {
-    // Not decompiled yet: the original is 0x120 bytes.
+    ANTWorldEntity *pPlayer = static_cast<ANTWorldEntity *>(a_pPlayer);
+    AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    if (pCamera == TNULL || !pCamera->IsPointInsideFrustum(pPlayer->m_vTranslation))
+        return TNULL;
+
+    TINT iNumType2 = 0;
+    TINT iNumType1 = 0;
+    TUnk7F1FD720 *pFree = TNULL;
+    for (TINT i = 0; i < 10; i++) {
+        TUnk7F1FD720 *pRat = &m_aRat[i];
+        if (pRat->m_iUnk10 == 0) {
+            if (pFree == TNULL)
+                pFree = pRat;
+        } else {
+            if (pRat->m_iUnk94 == 1)
+                iNumType1++;
+            if (pRat->m_iUnk94 == 2)
+                iNumType2++;
+        }
+    }
+    if (pFree == TNULL)
+        return TNULL;
+
+    // Near the camera a type 2 rat, a little farther a type 1, with at
+    // most two of each.
+    TFLOAT fDistSq = TVector4::DistanceSq(pCamera->GetMatrix().GetTranslation(), pPlayer->m_vTranslation);
+    TINT iType = 0;
+    if (!(fDistSq >= 100.0f)) {
+        if (iNumType2 <= 1)
+            iType = 2;
+        else if (iNumType1 <= 1)
+            iType = 1;
+    } else if (!(fDistSq >= 625.0f)) {
+        if (iNumType1 <= 1)
+            iType = 1;
+    }
+    pFree->Unk7F1FD9D0(pPlayer, iType);
+    return pFree;
 }
 
 void TUnk7F1FE320::Unk7F1FE4A4(TFLOAT a_fUnk)
@@ -86,7 +127,7 @@ TUnk7F1FE5D0::TUnk7F1FE5D0()
 
 TUnk7F1FE5D0::~TUnk7F1FE5D0()
 {
-    lbl_80195DB0 = 0;
+    lbl_80195DB0 = TNULL;
     lbl_80195DB4 = 0;
     Unk7F1FEFFC();
 }
@@ -105,7 +146,10 @@ void TUnk7F1FE5D0::Unk7F1FEDB0(TFLOAT a_fDeltaTime)
 
 void TUnk7F1FE5D0::Unk7F1FEF84()
 {
-    // Not decompiled yet: the original is 0x48 bytes.
+    for (TINT i = 0; i < 3; i++) {
+        if (m_aModels[i])
+            m_aModels[i]->Unk7F05D8B4();
+    }
 }
 
 TBOOL TUnk7F1FE5D0::Unk7F1FEFCC() const
@@ -115,7 +159,25 @@ TBOOL TUnk7F1FE5D0::Unk7F1FEFCC() const
 
 void TUnk7F1FE5D0::Unk7F1FEFFC()
 {
-    // Not decompiled yet: the original is 0x114 bytes.
+    for (TINT i = 0; i < 3; i++) {
+        if (m_aModels[i]) {
+            AModelInstance *pModel = m_aModels[i];
+            m_aModels[i] = TNULL;
+            TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+        }
+    }
+    TUnk7F1E8F14 *pShadow = &m_oUnk30;
+    TBOOL bActive = TTRUE;
+    if (pShadow->m_pParticle == TNULL)
+        bActive = TFALSE;
+    if (bActive)
+        pShadow->Unk7F1E8FDC();
+    if (--lbl_80195DB4 == 0 && lbl_80195DB0) {
+        lbl_80195DB0->m_pUnkC->m_pUnk0->Unk7F22CF78();
+        lbl_80195DB0 = TNULL;
+    }
+    m_iUnkA4 = 0;
+    m_pUnkB0 = TNULL;
 }
 
 void TUnk7F1FE5D0::Unk7F1FF110(void *a_pUnk)
@@ -246,12 +308,58 @@ void TUnk7F1FFB9C::Unk7F1FFC58(TINT a_iType)
 
 void TUnk7F1FFB9C::Unk7F1FFC94(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x134 bytes.
+    if (m_iUnk84) {
+        for (TINT i = 0; i < 15; i++) {
+            AParticleEmitter *pEmitter = m_aPair0C[i].m_pTarget;
+            if (pEmitter) {
+                if (pEmitter->m_pUnkC->m_iUnk8C == 1) {
+                    m_aPair0C[i].m_fTimer -= a_fDeltaTime;
+                    if (!(m_aPair0C[i].m_fTimer > 0.0f)) {
+                        m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk8C = 0;
+                        m_aPair0C[i].m_fTimer = 0.0f;
+                    }
+                } else if (!pEmitter->Unk7F233E20()) {
+                    m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk84 = 1;
+                    m_aPair0C[i].m_pTarget = TNULL;
+                }
+            }
+        }
+        m_fUnk04 += a_fDeltaTime;
+        if (!(m_fUnk04 < 1.0f)) {
+            Unk7F1FFE94();
+            m_fUnk04 -= 1.0f;
+        }
+        m_fUnk08 += a_fDeltaTime;
+        if (!(m_fUnk08 < 0.066f)) {
+            Unk7F1FFDC8();
+            m_fUnk08 -= 0.066f;
+        }
+    }
 }
 
 void TUnk7F1FFB9C::Unk7F1FFDC8()
 {
-    // Not decompiled yet: the original is 0xCC bytes.
+    for (TINT i = 0; i < 15; i++) {
+        AParticleEmitter *pEmitter = m_aPair0C[i].m_pTarget;
+        if (pEmitter) {
+            TNodeList<AParticle> *pList = &pEmitter->m_oParticleList;
+            TNodeList<AParticle>::Iterator it = TNULL;
+            for (it = pList->Begin(); it != pList->End(); it++) {
+                TINT iFrame = it->m_iUnk60;
+                if (!(it->m_fLifeTime - it->m_fAge > 0.198f)) {
+                    if (iFrame <= 5)
+                        iFrame = 6;
+                    else
+                        iFrame = 7;
+                } else if (iFrame > 4) {
+                    iFrame = 0;
+                } else {
+                    iFrame++;
+                }
+                it->m_iUnk60 = iFrame;
+            }
+        }
+    }
 }
 
 void TUnk7F1FFB9C::Unk7F1FFE94()
@@ -283,7 +391,10 @@ ADPL1RatCatchingState::ADPL1RatCatchingState() : AMiniGameState()
 
 void ADPL1RatCatchingState::OnInsertion()
 {
-    // Not decompiled yet: the original is 0x6C bytes.
+    TUnk80195958::ms_pSingleton->m_pUnk60->Show();
+    TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AEE8();
+    TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01A8DC(1);
+    AMiniGameState::OnInsertion();
 }
 
 ADPL1RatCatchingState::~ADPL1RatCatchingState() {}
