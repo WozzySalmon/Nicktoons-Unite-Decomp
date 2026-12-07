@@ -18163,3 +18163,17 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   `w`). Still differs only because the original keeps the high half of
   0.01f's address in r29 from right after the first call; `0.01f > x`, a
   local limit and `0.1f * 0.1f` did not change it.
+
+### AWalkerBehaviour (Unk7F1B7760 and Unk67 verified)
+
+- `Unk67`: same hash-query form as AFleabotBossBehaviour's (hash pointer,
+  position pointer and range read into locals first).
+- `Unk7F1B7760` (slot 21): the old source had the near test inverted. The
+  original gives task 0xD when `!(fDistSq <= r * r)` (beyond the first
+  radius) and runs the other tests otherwise. Case 1 is
+  `if (IsSet(0) && Unk7F1B9338()) { ... } else iTask = 0;`; 0x864 is tested
+  as a materialised bool (`TUnk7F0F5E48::IsUnk864()`). Case 3's failed paths
+  set `iTask = 1` explicitly and share that block with `default`; case 6 only
+  breaks. In case 3, `iTask = 0x55` comes before `m_iUnk128 = iRoll`
+  (the other order lets CSE store iTask's register, known to be 1). Source
+  case order: 1, 3, 2, 4, 5, 6, default.

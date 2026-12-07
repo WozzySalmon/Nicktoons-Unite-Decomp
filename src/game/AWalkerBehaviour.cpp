@@ -63,53 +63,56 @@ void AWalkerBehaviour::Unk7F1B7760()
     Unk7F1B9C64(Unk7F1B9C6C());
 
     switch (((TUnk7F0F5E48 *)m_pUnk0C)->m_iUnkAB8) {
+    case 1:
+        if (m_oFlags20.IsSet(0) && Unk7F1B9338() != TNULL) {
+            TVector4 oTarget;
+            Unk7F1B7F84(&oTarget);
+            TFLOAT fDX = oTarget.x - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x;
+            TFLOAT fDZ = oTarget.z - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.z;
+            TFLOAT fDistSq = fDX * fDX + fDZ * fDZ;
+            TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnk00;
+            if (!(fDistSq <= fRadius * fRadius)) {
+                iTask = 0xD;
+            } else {
+                TFLOAT fFar = g_pUnk80195B1C->m_pUnk8->m_fUnk8;
+                if (fDistSq < fFar * fFar || ((TUnk7F0F5E48 *)m_pUnk0C)->IsUnk864() || !Unk7F0F6200()) {
+                    iTask = 0x56;
+                } else {
+                    iTask = 0x58;
+                    if (((TUnk7F0F5E48 *)m_pUnk0C)->m_iUnkA5C >= g_pUnk80195B1C->m_pUnkC->m_iUnk00)
+                        iTask = 0x56;
+                }
+            }
+        } else {
+            iTask = 0;
+        }
+        break;
+    case 3:
+        if (Unk67() <= 2 && m_iUnk128 == 0) {
+            TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(2);
+            if (iRoll == 1) {
+                iTask = 0x55;
+                m_iUnk128 = iRoll;
+                break;
+            }
+        }
+        iTask = 1;
+        break;
     case 2:
+        iTask = 0x59;
+        m_iUnk128 = 0;
+        break;
+    case 4:
         iTask = 0x59;
         m_iUnk128 = 0;
         break;
     case 5:
         iTask = 0x57;
         break;
-    case 4:
-        iTask = 0x59;
-        m_iUnk128 = 0;
+    case 6:
         break;
-    case 1: {
-        TBOOL bFlag = (m_oFlags20.m_Values[0] & 1) != 0;
-        if (!bFlag || Unk7F1B9338() == TNULL) {
-            iTask = 0;
-            break;
-        }
-        TVector4 oTarget;
-        Unk7F1B7F84(&oTarget);
-        TFLOAT fDX = oTarget.x - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x;
-        TFLOAT fDZ = oTarget.z - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.z;
-        TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnk00;
-        TFLOAT fDistSq = fDX * fDX + fDZ * fDZ;
-        TBOOL bNear = fDistSq <= fRadius * fRadius;
-        if (!(bNear != 0)) {
-            TFLOAT fFar = g_pUnk80195B1C->m_pUnk8->m_fUnk8;
-            TBOOL bFar = ((TUnk7F0F5E48 *)m_pUnk0C)->m_iUnk864 != 0;
-            if (fDistSq < fFar * fFar || bFar || !Unk7F0F6200()) {
-                iTask = 0x56;
-            } else {
-                iTask = 0x58;
-                if (((TUnk7F0F5E48 *)m_pUnk0C)->m_iUnkA5C >= g_pUnk80195B1C->m_pUnkC->m_iUnk00)
-                    iTask = 0x56;
-            }
-        } else {
-            iTask = 0xD;
-        }
-        break;
-    }
-    case 3:
-        if (Unk67() <= 2 && m_iUnk128 == 0) {
-            TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(2);
-            if (iRoll == 1) {
-                m_iUnk128 = iRoll;
-                iTask = 0x55;
-            }
-        }
+    default:
+        iTask = 1;
         break;
     }
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AWalkerSchedule>()->Unk7F1C1548(iTask);
@@ -196,19 +199,17 @@ void AWalkerBehaviour::Unk68(TFLOAT a_fMin, TFLOAT a_fMax)
 
 TINT AWalkerBehaviour::Unk67()
 {
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    TUINT32 uiCount;
-    TUnk7F076068 oCallback(pOwner);
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &pOwner->m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0,
-        Unk7F1B9C14() + 4.0f);
     TINT iCount = 0;
-    TUINT32 i = 0;
-    while (i < uiCount) {
-        ANTWorldEntity *pFound = apFound[i].m_pEntity;
-        if (pFound->GetClass()->IsA(&AGhostGuard::ms_oClass))
+    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
+    TUnk7F076068 oCallback(pOwner);
+    TUINT32 uiCount;
+    AEntityHash *pHash = AEntityHash::ms_pSingleton;
+    const TVector4 *pPos = &pOwner->m_vTranslation;
+    TFLOAT fRange = Unk7F1B9C14() + 4.0f;
+    AEntityHashResult *apFound = pHash->Unk7F075B94(pPos, &uiCount, &oCallback, 0, 0x1F4, 0, fRange);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (apFound[i].m_pEntity->GetClass()->IsA(&AGhostGuard::ms_oClass))
             iCount++;
-        i++;
     }
     return iCount;
 }

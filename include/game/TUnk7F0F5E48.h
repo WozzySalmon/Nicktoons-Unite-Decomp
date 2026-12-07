@@ -17,6 +17,9 @@ public:
     TINT m_iUnkA5C;                  // 0xA5C: compared as an integer
     TUINT8 m_aUnkA60[0xAB8 - 0xA60]; // 0xA60..0xAB7
     TINT m_iUnkAB8;                  // 0xAB8: the task selector
+
+    // The behaviour's slot 21 tests 0x864 as a bool (a materialised 1/0).
+    TBOOL IsUnk864() const { return m_iUnk864 != 0; }
 };
 
 #endif
