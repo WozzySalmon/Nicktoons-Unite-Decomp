@@ -25,8 +25,8 @@ public:
     // a_pStyle is a table in .rodata (lbl_800A3048), a_pFont the debug font.
     TUnk7F203068(const void *a_pStyle, void *a_pFont);
     virtual ~TUnk7F203068();
-    // Slot 1 (fn_7F2032E4): follows the mouse and calls the callback.
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F2032E4");
+    // Slot 1: follows the mouse and calls the callback.
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
     void SetText(const TWCHAR *a_wszText) __asm__("fn_7F2031C8");
     void SetVisible(TBOOL a_bVisible);

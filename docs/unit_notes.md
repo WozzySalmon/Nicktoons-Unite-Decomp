@@ -17331,3 +17331,12 @@ original's order. Not changed:
   once per drop. Including game/ACamera.h makes ngccc fail on this unit
   without a message, so the existing free-function stand-ins for
   `TUnk7F01D234` are used.
+- `game/Unk7F202744.cpp`: the AI editor button's `TUnk7F203068::Tick`
+  (fn_7F2032E4) verifies: the pointer position from the GUI screen goes
+  through `lbl_80196140->GetUnk00()->Unk7F0391F8`, then the element's
+  translation comes out with `T2GUITransform::GetTranslation(vPoint)` into
+  the point vector itself (`vPoint.Set(fX, fY)` after the subtraction), and
+  the press state is a `switch` (case 0 / case 1). It needed
+  game/TUnk7F038FFC.h: a missing class definition only shows as
+  "ProDG 3.7 failed:" in fncmp (the error is lost among the unit's
+  warnings; compile by hand to see it).

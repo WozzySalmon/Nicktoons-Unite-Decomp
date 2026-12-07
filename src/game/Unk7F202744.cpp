@@ -51,6 +51,12 @@
 #include "game/TUnk80195D0C.h"
 #include "toshi/PPropertyReader.h"
 #include "game/TUnk7F21A4EC.h"
+#include "game/AGUISystem.h"
+#include "toshi/TGUIScreen.h"
+#include "toshi/TInputDeviceMouse.h"
+#include "toshi/TInputInterface.h"
+#include "toshi/T2GUITransform.h"
+#include "game/TUnk7F038FFC.h"
 
 // T2Vector copies this file defines out of line (with TUnk7F2034D0 and
 // TUnk7F20BF94).
@@ -345,6 +351,48 @@ void TUnk7F203068::SetVisible(TBOOL a_bVisible)
         return;
     }
     m_pText->m_iUnk3C = 0x7F7F7FFF;
+}
+
+// Follows the pointer: notes whether it is over the button, and while the
+// button is enabled calls the callback once per press of the left mouse
+// button over it.
+void TUnk7F203068::Tick(TFLOAT a_fDeltaTime)
+{
+    TGUIScreen *pScreen = AGUISystem::GetSingleton()->m_pScreen;
+    TFLOAT fX = (TFLOAT)pScreen->m_iPointerX;
+    TFLOAT fY = (TFLOAT)pScreen->m_iPointerY;
+    lbl_80196140->GetUnk00()->Unk7F0391F8(&fX, &fY);
+    T2GUITransform oTransform;
+    Unk7F2ACABC(oTransform);
+    TVector2 vPoint;
+    oTransform.GetTranslation(vPoint);
+    fX -= vPoint.x;
+    fY -= vPoint.y;
+    vPoint.Set(fX, fY);
+    m_bPressed = Unk10(&vPoint.x);
+    if (m_bUnkD4) {
+        switch (m_bUnkD0) {
+        case 0:
+            if (m_bPressed) {
+                TInputDeviceMouse *pMouse = (TInputDeviceMouse *)TInputInterface::GetSingleton()->GetDeviceByIndex(
+                    &TInputDeviceMouse::ms_oClass, 0);
+                if (pMouse && pMouse->IsDown(TInputDeviceMouse::BUTTON_1)) {
+                    m_bUnkD0 = 1;
+                    if (m_pfnCallback)
+                        m_pfnCallback(this, m_pUserData);
+                }
+            }
+            break;
+        case 1: {
+            TInputDeviceMouse *pMouse = (TInputDeviceMouse *)TInputInterface::GetSingleton()->GetDeviceByIndex(
+                &TInputDeviceMouse::ms_oClass, 0);
+            if (pMouse && !pMouse->IsDown(TInputDeviceMouse::BUTTON_1))
+                m_bUnkD0 = 0;
+            break;
+        }
+        }
+    }
+    TUnkGUIElement::Tick(a_fDeltaTime);
 }
 
 // ---- TUnk7F20DA24: the base of the animated front-end elements ----
