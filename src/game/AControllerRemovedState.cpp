@@ -17,7 +17,7 @@ extern TUnk7F013380 *lbl_80195FFC;
 
 void Unk7F2AC944(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("Unk7F2AC944__14TUnkGUIElementfff");
 void Unk7F012460(void *, TINT, TINT) __asm__("fn_7F012460");
-void Unk7F0124B0(void *, TINT, TINT, PPropertyValue *) __asm__("fn_7F0124B0");
+void Unk7F0124B0(void *, TINT, TINT, const PPropertyValue &) __asm__("fn_7F0124B0");
 void Unk7F1CAAEC(void *, TINT) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 
 // Data of the earlier source file of this unit (at addresses before this
@@ -83,7 +83,7 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
                 if (pRecord->m_pDevice != TNULL) {
                     TINT iArg = 0;
                     if (pRecord->m_iUnk04 != 0)
-                        iArg = Unk7F013E50(pRecord->m_pDevice);
+                        iArg = Unk7F013E48(pRecord->m_pDevice);
                     if (pRecord->m_pDevice->IsEnabled() == 0 || iArg > 0) {
                         bChanged = TTRUE;
                         pChosen = pRecord;
@@ -94,7 +94,7 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
             }
         }
         if (bChanged == TTRUE) {
-            TINT iValue = Unk7F013E48(pChosen->m_pDevice);
+            TINT iValue = Unk7F013E50(pChosen->m_pDevice);
             if (iState == 0 || Unk7F013E58(iValue) == 0)
                 Unk7F013E60(iValue);
             else
@@ -166,10 +166,8 @@ void AControllerRemovedState::Unk7F013E60(TINT a_iValue)
 
 void AControllerRemovedState::Unk7F013E98(TINT a_iValue, TINT a_iIndex, TINT a_iUnk)
 {
-    PPropertyValue oValue(a_iIndex + 1);
     void *pRecord = &m_uiUnk68;
-    Unk7F0124B0(pRecord, 0x12C, 0x3E8, &oValue);
-    oValue.~PPropertyValue();
+    Unk7F0124B0(pRecord, 0x12C, 0x3E8, PPropertyValue(a_iIndex + 1));
     m_pUnk58->Unk7F218894((const TWCHAR *)pRecord, 0);
 }
 
@@ -194,21 +192,20 @@ void AControllerRemovedState::Unk7F013AA0()
 
 TINT AControllerRemovedState::Unk7F013DD0(TInputDeviceController *a_pDevice)
 {
-    const TClass *pClass = &TInputGCDeviceController::ms_oClass;
-    if (!a_pDevice->GetClass()->IsA(pClass))
-        return 0;
-    return a_pDevice->GetPortIndex();
+    if (a_pDevice->IsA(&TInputGCDeviceController::ms_oClass))
+        return a_pDevice->GetPortIndex();
+    return 0;
 }
 
 void AControllerRemovedState::AddController(TInputDeviceController *a_pDevice)
 {
-    TINT iValue = Unk7F013E50(a_pDevice);
+    TINT iValue = Unk7F013E48(a_pDevice);
     TINT *pRecords = &m_iUnk2C8;
     TUnk7F013FCC *pRecord = (TUnk7F013FCC *)TMalloc(8);
     pRecord->m_iUnk04 = iValue;
     pRecord->m_pDevice = a_pDevice;
     Unk7F013FDC(pRecords, (void **)&pRecord);
-    Unk7F013E48(a_pDevice);
+    Unk7F013E50(a_pDevice);
 }
 
 TINT Unk7F013FC0(TINT *a_pCount)
