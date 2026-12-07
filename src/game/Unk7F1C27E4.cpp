@@ -185,6 +185,42 @@ TUnk80195D08::~TUnk80195D08()
 {
 }
 
+void TUnk80195D08::Unk7F1C305C()
+{
+    TUnk80195D08Info oInfo;
+
+    oInfo.m_pUnk0 = "GhostRat";
+    oInfo.m_uiUnk4 = 0x28E500FF;
+    m_oUnk4.Push(TUnk80195D08Entry(0, oInfo));
+    oInfo.m_pUnk0 = "GhostRat";
+    oInfo.m_uiUnk4 = 0xFFFFFFFF;
+    m_oUnk4.Push(TUnk80195D08Entry(1, oInfo));
+    oInfo.m_pUnk0 = "zombie";
+    oInfo.m_uiUnk4 = 0xFFFFFFFF;
+    m_oUnk4.Push(TUnk80195D08Entry(2, oInfo));
+    oInfo.m_pUnk0 = "fairy";
+    oInfo.m_uiUnk4 = 0xFFFFFFFF;
+    m_oUnk4.Push(TUnk80195D08Entry(3, oInfo));
+    oInfo.m_pUnk0 = "resistance_fighter";
+    oInfo.m_uiUnk4 = 0xFFFFFFFF;
+    m_oUnk4.Push(TUnk80195D08Entry(4, oInfo));
+    oInfo.m_pUnk0 = "prism";
+    oInfo.m_uiUnk4 = 0xFFFFFFFF;
+    m_oUnk4.Push(TUnk80195D08Entry(5, oInfo));
+    oInfo.m_pUnk0 = "generator";
+    oInfo.m_uiUnk4 = 0xFFFFFFFF;
+    m_oUnk4.Push(TUnk80195D08Entry(6, oInfo));
+    oInfo.m_pUnk0 = "ghost_pirate";
+    oInfo.m_uiUnk4 = 0xFFFFFFFF;
+    m_oUnk4.Push(TUnk80195D08Entry(7, oInfo));
+    oInfo.m_pUnk0 = "goddard";
+    oInfo.m_uiUnk4 = 0xFFFFFFFF;
+    m_oUnk4.Push(TUnk80195D08Entry(8, oInfo));
+    oInfo.m_pUnk0 = "lever";
+    oInfo.m_uiUnk4 = 0xFFFFFFFF;
+    m_oUnk4.Push(TUnk80195D08Entry(9, oInfo));
+}
+
 #include "game/APlayerEntity.h"
 #include "game/APlayerBehaviour.h"
 #include "game/TUnk80195D14.h"

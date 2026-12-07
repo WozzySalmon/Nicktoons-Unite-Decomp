@@ -3,6 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TArray.h"
+#include "toshi/TSortedArray.h"
 #include "toshi/TSingleton.h"
 
 // A name and a colour: the 8 bytes of a table entry.
@@ -16,16 +17,28 @@ struct TUnk80195D08Info {
 // An entry of the table (0xC bytes), sorted by its number.
 struct TUnk80195D08Entry {
     TUnk80195D08Entry() {}
+    TUnk80195D08Entry(TINT a_iNumber, const TUnk80195D08Info &a_rcInfo) : m_iUnk0(a_iNumber), m_oUnk4(a_rcInfo) {}
     ~TUnk80195D08Entry() {}
 
     TINT m_iUnk0;             // 0x0
     TUnk80195D08Info m_oUnk4; // 0x4
 };
 
+// Orders the entries by their numbers.
+struct TUnk80195D08EntrySort {
+    TINT operator()(const TUnk80195D08Entry &a_rcA, const TUnk80195D08Entry &a_rcB) const
+    {
+        return a_rcA.m_iUnk0 - a_rcB.m_iUnk0;
+    }
+};
+
 // The table: an array kept sorted by the entries' numbers.
-class TUnk80195D08Table : public TArray<TUnk80195D08Entry> {
+class TUnk80195D08Table : public TSortedArray<TUnk80195D08Entry, TUnk80195D08EntrySort> {
 public:
-    TUnk80195D08Table(TINT a_iGrowSize, TINT a_iSize) : TArray<TUnk80195D08Entry>(a_iGrowSize, a_iSize) {}
+    TUnk80195D08Table(TINT a_iGrowSize, TINT a_iSize)
+        : TSortedArray<TUnk80195D08Entry, TUnk80195D08EntrySort>(a_iGrowSize, a_iSize)
+    {
+    }
 
     // The first entry with a_rKey's number.
     Iterator Find(const TUnk80195D08Entry &a_rKey)

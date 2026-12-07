@@ -232,13 +232,16 @@ name is made up). Its destructor is emitted out of line for
 PPropertyReader's definition blocks (`fn_7F28A854`, now
 `_._t12TSortedArray2Z...`), and two Push copies are inlined:
 PPropertyReader::AddDefinitionBlock (by pooled name, as OpenBarnyard's
-`-strName.Compare(...)`) and AFloatHudElement::Unk7F01BE10 (by distance).
+`-strName.Compare(...)`), AFloatHudElement::Unk7F01BE10 (by distance) and
+the ten inserts of TUnk80195D08's table fill `fn_7F1C305C` (by number).
 - The search is T2SortedVector::FindInsertionPoint, but it calls
   `-SortResults()(stored, new)` (the comparators are written in natural
   order) and returns an iterator built with its default constructor, the
   array pointer set before the index.
-- Its iterator has a member-by-member copy constructor, like
-  TArray::Iterator's.
+- It uses TArray::Iterator itself (a typedef): since TArray's iterator
+  got its member-by-member copy constructor, the two compile the same.
+- Push keeps `TBOOL bNotUnique = TFALSE;` before the search: the table
+  fill stores 0 to the flag twice per insert.
 - Insert opens a gap: a full buffer is replaced by `new T[size +
   max(1, grow)]`, the items before the gap copied forward and the rest one
   place up, all three loops sharing one counter; otherwise the items move up

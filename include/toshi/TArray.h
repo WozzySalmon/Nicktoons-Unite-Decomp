@@ -20,6 +20,8 @@ public:
         // matches with it.
         Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_poArray(a_rOther.m_poArray) {}
 
+        TINT Index() const { return m_iIndex; }
+
         // TNULL once the iteration has ended (index -1).
         T *operator->() const { return (m_iIndex < 0) ? TNULL : &m_poArray->m_pData[m_iIndex]; }
         T &operator*() const { return m_poArray->m_pData[m_iIndex]; }

@@ -11,19 +11,7 @@
 template <class T, class SortResults>
 class TSortedArray : public TArray<T> {
 public:
-    // Like TArray's iterator, but copied member by member: the search's
-    // result goes straight into the by-value argument of Insert. (TArray's
-    // own iterator copies as a block; its users differ with this one.)
-    class Iterator {
-    public:
-        Iterator() : m_iIndex(0), m_poArray(TNULL) {}
-        Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_poArray(a_rOther.m_poArray) {}
-
-        TINT Index() const { return m_iIndex; }
-
-        TINT m_iIndex;            // 0x0
-        TSortedArray *m_poArray;  // 0x4
-    };
+    typedef typename TArray<T>::Iterator Iterator;
 
     TSortedArray(TINT a_iGrowSize, TINT a_iSize) : TArray<T>(a_iGrowSize, a_iSize) {}
 

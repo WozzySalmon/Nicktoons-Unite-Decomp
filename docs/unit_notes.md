@@ -17621,3 +17621,22 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - Left: the original copies `fX`/`fY` into the part's variables with
   `fmr` (12 instructions); ours uses them directly, so the float registers
   differ.
+
+### game/Unk7F1C27E4: TUnk80195D08 table fill fn_7F1C305C (near-miss, 2071 vs 2058)
+
+- Ten inserts into the sorted table (`TSortedArray<TUnk80195D08Entry, by
+  number>`): one named `TUnk80195D08Info` (name and colour, built once with
+  its zeroing constructor) is set and pushed as `TUnk80195D08Entry(n,
+  oInfo)` for ids 0-9: GhostRat (colour 0x28E500FF), GhostRat, zombie,
+  fairy, resistance_fighter, prism, generator, ghost_pirate, goddard, lever
+  (all others 0xFFFFFFFF).
+- Each insert is the same inlined Push; per insert the original keeps a
+  (bNotUnique, grow count) pair of stack slots (both have their address
+  taken: the flag by reference, the count by `TArrayMax`).
+- Left: the second insert gets two new iterator slots (0x28/0x30) instead
+  of reusing the first insert's (0x18/0x20, which the third insert onward
+  reuse), so the info and pairs sit 16 bytes higher, the frame is 0xE0
+  instead of 0xC8, and r14 is used. Copy loops also use `stwx` + `add` where
+  the original has `stwux`. Tried: uninitialised `bNotUnique`, a named
+  iterator in Push, OpenBarnyard's break-and-single-return search,
+  copy constructors on the info and entry, extra blocks around the inserts.
