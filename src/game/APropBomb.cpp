@@ -9,6 +9,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TMath.h"
 #include "toshi/TRef.h"
 #include "toshi/TArray.h"
 #include "game/APropBomb.h"
@@ -38,8 +39,8 @@ extern TPString8 g_strUnk80196BE4 __asm__("lbl_80196BE4");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
-extern TPString8Static g_strUnk80196E94 __asm__("lbl_80196E94");
-extern TPString8Static g_strUnk80196E98 __asm__("lbl_80196E98");
+extern TPString8 g_strUnk80196E94 __asm__("lbl_80196E94");
+extern TPString8 g_strUnk80196E98 __asm__("lbl_80196E98");
 
 static const TFLOAT s_fPickupScale0 = 0.9f;
 static const TFLOAT s_fPickupScale1 = 0.65f;
@@ -109,6 +110,10 @@ APropBomb::~APropBomb()
     }
 }
 
+// The bomb's update. States 1 and 2 grow the bomb (2 is the big bomb, 1.8
+// times the size) until it is armed; 4 and 5 tick and pulse the glow; 6
+// explodes (effects, the scorch decal under it, the players' rumble and the
+// sound); 7 fades the scorch rings; 8 hands the bomb back to its manager.
 void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk254 != 0)
@@ -118,135 +123,123 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     switch (m_iUnk254) {
     case 1: {
-        TFLOAT fScale = 1.0f;
-        if (m_fUnk258 < 7.8f) {
-            fScale = (8.0f - m_fUnk258) * 5.0000048f;
-            if (m_fUnk258 < 7.9f)
-                fScale = (8.0f - m_fUnk258) * 10.0000095f;
-        }
-        m_fUnk270 = fScale * 0.75f + 0.25f;
-        if (m_fUnk258 < 0.0f) {
-            Unk7F08461C(1);
-            m_oRef260->Unk7F05C010(1);
-            TRef<AModelInstance> ref;
-            ref = m_pAnimD0->GetModelRef();
-            TVector4 v(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
-            ref->Unk7F05BBDC(TMatrix44::IDENTITY);
-            ref = TNULL;
-            ref = m_pAnimD0->GetModelRef();
-            ref->Unk7F05C5A0(fScale);
-            ref = TNULL;
-            TVector4 oColour(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
-            m_oRef260->Unk7F05BBDC(TMatrix44::IDENTITY);
-            TVector4 vScaled = m_vUnk280 * m_fUnk270;
-            Unk7F084724(vScaled);
-            m_pUnk20->m_vUnk20 = vScaled;
-            m_oRef260->Unk7F05BEC0(TVector4::VEC_ZERO);
-            Unk7F08461C(1);
-            Unk7F08461C(0);
+        if (!(m_fUnk258 <= 7.8f)) {
+            TFLOAT fScale = 1.0f;
+            TFLOAT fAnim = 1.0f;
+            if (!(m_fUnk258 >= 8.0f)) {
+                fScale = (8.0f - m_fUnk258) * 5.000005f;
+                if (!(m_fUnk258 <= 7.9f))
+                    fAnim = (8.0f - m_fUnk258) * 10.00001f;
+            }
+            m_fUnk270 = fScale * 0.75f + 0.25f;
+            if (!(m_fUnk270 <= 0.0f)) {
+                Unk7F08461C(1);
+                m_oRef260->Unk7F05C010(1);
+                m_pAnimD0->GetModelRef()->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
+                m_pAnimD0->GetModelRef()->Unk7F05C5A0(fAnim);
+                m_oRef260->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
+                Unk7F082B04(m_vUnk280 * m_fUnk270);
+                m_pUnk20->m_vUnk20 = m_vUnk280 * m_fUnk270;
+            } else {
+                Unk7F08461C(0);
+            }
         } else {
-            Unk7F08461C(0);
-            m_oRef260->Unk7F05C010(0);
-            TRef<AModelInstance> ref;
-            ref = m_pAnimD0->GetModelRef();
-            ref->Unk7F05C5A0(fScale);
-            ref = TNULL;
-            TVector4 v(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
-            m_oRef260->Unk7F05BBDC(TMatrix44::IDENTITY);
-            m_pUnk20->m_vUnk20 = v;
+            Unk7F08461C(1);
+            m_pAnimD0->GetModelRef()->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+            m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
+            m_oRef260->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+            m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
+            m_iUnk254 = 4;
+            m_iUnk198 = 0;
+            m_fUnk270 = 1.0f;
         }
         break;
     }
     case 2: {
-        TFLOAT fScale = 1.0f;
-        if (m_fUnk258 < 10.0f) {
-            fScale = (10.0f - m_fUnk258) * 0.9090906f;
-            if (m_fUnk258 > 8.9f)
+        if (!(m_fUnk258 <= 7.8f)) {
+            TFLOAT fScale = 1.0f;
+            TFLOAT fAnim = 1.0f;
+            if (!(m_fUnk258 >= 10.0f)) {
                 fScale = (10.0f - m_fUnk258) * 0.4545455f;
-        }
-        m_fUnk270 = (fScale * 0.75f + 0.25f) * 1.8f;
-        if (m_fUnk258 < 0.0f) {
-            Unk7F08461C(1);
-            m_oRef260->Unk7F05C010(1);
-            TRef<AModelInstance> ref;
-            ref = m_pAnimD0->GetModelRef();
-            TVector4 v(m_fUnk270, 1.0f, m_fUnk270, m_fUnk270);
-            ref->Unk7F05BBDC(TMatrix44::IDENTITY);
-            ref = TNULL;
-            ref = m_pAnimD0->GetModelRef();
-            ref->Unk7F05C5A0(fScale);
-            ref = TNULL;
-            TVector4 vScaled = m_vUnk280 * 1.8f;
-            Unk7F084724(vScaled);
-            m_pUnk20->m_vUnk20 = vScaled;
+                if (!(m_fUnk258 <= 8.9f))
+                    fAnim = (10.0f - m_fUnk258) * 0.9090906f;
+            }
+            m_fUnk270 = (fScale * 0.75f + 0.25f) * 1.8f;
+            if (!(m_fUnk270 <= 0.0f)) {
+                Unk7F08461C(1);
+                m_oRef260->Unk7F05C010(1);
+                m_pAnimD0->GetModelRef()->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
+                m_pAnimD0->GetModelRef()->Unk7F05C5A0(fAnim);
+                m_oRef260->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
+                Unk7F082B04(m_vUnk280 * m_fUnk270);
+                m_pUnk20->m_vUnk20 = m_vUnk280 * m_fUnk270;
+            } else {
+                Unk7F08461C(0);
+            }
         } else {
-            Unk7F08461C(0);
-            m_oRef260->Unk7F05C010(0);
-            TRef<AModelInstance> ref;
-            ref = m_pAnimD0->GetModelRef();
-            ref->Unk7F05BBDC(TMatrix44::IDENTITY);
-            ref->Unk7F05C5A0(1.0f);
-            ref = TNULL;
-            TVector4 v(1.8f, 1.0f, 1.8f, 1.8f);
-            Unk7F084724(v);
-            m_pUnk20->m_vUnk20 = v;
+            Unk7F08461C(1);
+            m_pAnimD0->GetModelRef()->m_vUnk20 = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
+            m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
+            m_oRef260->m_vUnk20 = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
+            Unk7F082B04(m_vUnk280 * 1.8f);
+            m_pUnk20->m_vUnk20 = m_vUnk280 * 1.8f;
+            m_iUnk254 = 3;
+            m_fUnk270 = 1.8f;
         }
-        m_iUnk254 = 3;
-        m_fUnk270 = 1.8f;
         break;
     }
     case 4:
         Unk7F126804();
-        m_iUnk254 = 5;
+        if (!(m_fUnk258 >= 2.0f))
+            m_iUnk254 = 5;
         break;
-    case 5: {
+    case 5:
         Unk7F126804();
-        if (m_fUnk258 < 0.0f) {
+        if (!(m_fUnk258 <= 0.0f)) {
+            TFLOAT fAnim = 1.0f;
+            TFLOAT fScale;
+            if (!(m_fUnk258 <= 1.0f)) {
+                fAnim = 2.0f - m_fUnk258;
+                fScale = fAnim * 0.39999998f + 0.5f;
+            } else {
+                fScale = (Unk7F312518(m_fUnk258 * (lbl_801984D0 * 4.0f)) * 0.1f + 0.9f) * 0.9f;
+            }
+            if (m_iUnk278 == 1)
+                fScale *= 1.8f;
+            if (!(fScale <= 0.0f)) {
+                m_oRef264->Unk7F05C010(1);
+                m_oRef264->m_vUnk20 = TVector4(fScale, 0.13f, fScale, 1.0f);
+                m_oRef264->Unk7F05C5A0(fAnim);
+            } else {
+                m_oRef264->Unk7F05C010(0);
+            }
+        } else {
             m_iUnk254 = 6;
-            break;
-        }
-        TFLOAT fScale = 1.0f;
-        TFLOAT fForce = 0.0f;
-        TFLOAT fFade = 0.9f - m_fUnk258;
-        if (fFade < 0.0f) {
-            fFade = 0.0f;
-            fForce = (Unk7F312518(m_fUnk258 * (lbl_801984D0 * 4.0f)) * 0.1f + 0.9f) * 0.9f;
-        } else {
-            fForce = fFade * 0.4f + 0.5f;
-        }
-        if (m_iUnk278 == 1)
-            fForce *= 1.8f;
-        if (fFade >= 0.0f) {
-            m_oRef264->Unk7F05C010(1);
-            m_oRef264->Unk7F05BBDC(TMatrix44::IDENTITY);
-            m_oRef264->Unk7F05C5A0(fForce);
-        } else {
-            m_oRef264->Unk7F05C010(0);
         }
         break;
-    }
     case 6: {
-        TVector4 oPos(m_vTranslation);
         if (m_iUnk278 == 1) {
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(g_strUnk80196E98.m_oString, oPos, TVector4::VEC_NEGY, 1);
-            TVector4 v = TVector4::VEC_NEGY * 1.8f;
-            v.Multiply(v, 0.2f);
-            TVector4 vPos = oPos + v;
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(g_strUnk80196E94.m_oString, vPos, TVector4::VEC_NEGY, 1);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(g_strUnk80196E94, m_vTranslation + TVector4::VEC_NEGY * 1.8f * 0.2f,
+                                                     TVector4::VEC_NEGY, 1);
         } else {
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(g_strUnk80196E98.m_oString, oPos, TVector4::VEC_NEGY, 1);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
         }
-        TVector4 vDown = TVector4::VEC_NEGY * 1.8f;
-        TVector4 vStart = oPos + vDown;
-        TVector4 vHit;
-        TVector4 vScaled;
-        TFLOAT fDistance = 0.0f;
-        if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, m_pUnk20, &vStart, &vHit, &vScaled) == 1) {
-            TFLOAT fDot = vScaled.Unk7F299154(TVector4::VEC_POSZ);
-            if (fDot > 0.0f) {
-                TVector4 vNeg(vScaled.x * -1.0f, vScaled.y * -1.0f, vScaled.z * -1.0f, vScaled.w);
+        TVector4 vPos;
+        TVector4 vNormal;
+        TVector4 vStart = m_vTranslation + TVector4::VEC_NEGY;
+        TFLOAT fDistance = 3.0f;
+        if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, m_pUnk20, &vStart, &vPos, &vNormal) == 1) {
+            if (!(TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
+                vNormal.Negate3();
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
-                oMatrix.Unk7F2933F8(vNeg, TVector4::VEC_POSZ);
+                oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
+                TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
+                oMatrix.AsBasisVector4(BASISVECTOR_UP) = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+                vUp.Negate3();
+                oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = vUp;
+                vPos.y += -0.02f;
+                oMatrix.GetTranslation() = vPos;
                 m_aRefs268[0]->Unk7F05BBDC(oMatrix);
                 m_aRefs268[0]->Unk7F05C5A0(0.0f);
                 m_aRefs268[0]->Unk7F05C010(1);
@@ -255,7 +248,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     m_aRefs268[1]->Unk7F05C5A0(0.0f);
                     m_aRefs268[1]->Unk7F05C010(1);
                 }
-                m_fUnk274 = 1.0f - fDistance * 0.3333333f;
+                m_fUnk274 = 1.0f - fDistance * 0.33333334f;
             } else {
                 m_aRefs268[0]->Unk7F05C010(0);
                 m_aRefs268[1]->Unk7F05C010(0);
@@ -271,14 +264,15 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_iUnk198 = 0;
         m_iUnk254 = 7;
         Unk7F126EE8();
-        if (TUnk80195D14::ms_pSingleton) {
+        if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
+            TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
             for (TINT i = 0; i < 4; i++) {
-                APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers[i];
+                APlayerEntity *pPlayer = pManager->m_apPlayers[i];
                 if (pPlayer)
-                    TUnk801956B8::ms_pSingleton->Unk7F02F6F4(pPlayer->m_iUnk310, 0, 2, 1, 0);
+                    TUnk801956B8::ms_pSingleton->Unk7F02F6F4(pPlayer->m_pUnk318, 0, 2, 1, 0);
             }
         }
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x99, m_vTranslation.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->Unk7F03CE84(0x99, vPos.AsVector3(), -1.0f);
         break;
     }
     case 7: {
@@ -289,26 +283,28 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (m_iUnk278 == 1) {
             fStart *= 2.0f;
             fEnd *= 2.0f;
-            fStart2 *= 2.0f;
             fEnd2 *= 2.0f;
+            fStart2 *= 2.0f;
         }
-        TFLOAT fTime = m_fUnk258 - fStart;
-        if (fTime >= 0.0f) {
-            if (fTime <= fEnd - fStart)
-                m_aRefs268[0]->Unk7F05C5A0((fTime / (fEnd - fStart)) * m_fUnk274);
+        if (!(m_fUnk258 <= fStart)) {
+            TFLOAT fTime = m_fUnk258 - fStart;
+            if (!(m_fUnk258 >= fEnd))
+                m_aRefs268[0]->Unk7F05C5A0(fTime / (fEnd - fStart) * m_fUnk274);
             else
                 m_aRefs268[0]->Unk7F05C5A0(1.0f);
             TFLOAT fScale = (1.0f - fTime / -fStart) * 2.9f + 0.1f;
             if (m_iUnk278 == 1)
                 fScale *= 1.8f;
-            m_aRefs268[0]->Unk7F05BBDC(TMatrix44::IDENTITY);
-            m_aRefs268[0]->Unk7F05C5A0(fScale);
-            m_aRefs268[0]->Unk7F05C010(1);
-            if (m_iUnk278 == 1) {
-                m_aRefs268[1]->Unk7F05C5A0((fTime / (fEnd2 - fStart2)) * m_fUnk274);
-                m_aRefs268[1]->Unk7F05BBDC(TMatrix44::IDENTITY);
-                m_aRefs268[1]->Unk7F05C5A0(fScale);
-                m_aRefs268[1]->Unk7F05C010(1);
+            m_aRefs268[0]->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
+            if (m_iUnk278 != 0 && !(m_fUnk258 >= fStart2)) {
+                if (!(m_fUnk258 >= fEnd2))
+                    m_aRefs268[1]->Unk7F05C5A0(fTime / (fEnd2 - fStart) * m_fUnk274);
+                else
+                    m_aRefs268[1]->Unk7F05C5A0(1.0f);
+                TFLOAT fScale2 = (1.0f - fTime / (fStart2 - fStart)) * 2.9f + 0.1f;
+                if (m_iUnk278 == 1)
+                    fScale2 *= 1.8f;
+                m_aRefs268[1]->m_vUnk20 = TVector4(fScale2, fScale2, fScale2, 1.0f);
             }
         } else {
             m_aRefs268[0]->Unk7F05C010(0);

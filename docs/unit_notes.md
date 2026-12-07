@@ -19871,3 +19871,18 @@ copies differ and are not merged (75-85 instructions).
   in a register). The frame has 64 unused bytes at 0xC8 (`TMatrix44 mUnused`).
   Left: register choice for `this + 0x10` and scheduling in the
   `vTarget - (m_vTranslation + Unk7F084050())` and barrel-direction copies.
+- `game/APropBomb.cpp`: slot 11 (`Unk7F082B5C__9APropBombf`) was rewritten
+  from the asm: 1275 vs 1270 instructions, 95.3% fuzzy (was 42.8%). States 1
+  and 2 grow the bomb with `TVector4(s, s, s, 1.0f)` written to the models'
+  `m_vUnk20` and slot 66 (`Unk7F082B04`) given `m_vUnk280 * m_fUnk270`; their
+  `1.0f` initialisers sit inside the growing branch. State 6 passes the second
+  effect's position straight as the argument (`m_vTranslation +
+  VEC_NEGY * 1.8f * 0.2f`), and the hit position, normal and ray start are
+  declared after the effects so they reuse the freed temporary slots; the
+  scorch matrix swaps the up and forward rows (forward negated) and the hit
+  point is lowered by 0.02. The players' rumble loop caches
+  `TUnk80195D14::ms_pSingleton` in a local (the original walks the array
+  with a pointer). The effect names `lbl_80196E94`/`lbl_80196E98` are 4-byte
+  `TPString8` objects reached through r13 (not `TPString8Static`). Left: the
+  `TVector4(s, s, s, 1.0f)` temporaries are built through a base register,
+  the original saves one register fewer, and some copy scheduling.
