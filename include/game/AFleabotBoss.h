@@ -54,7 +54,8 @@ public:
     void Unk7F100E68();
     void Unk7F101F50();
 
-    TINT GetUnk410() const { return m_iUnk410; }
+    // Inline; the linker dropped the unit's out-of-line copy.
+    TINT GetUnk410() const TSTRIPPED;
 
     TINT m_iUnk410;      // 0x410
     TINT m_iUnk414;      // 0x414
@@ -82,5 +83,7 @@ public:
     TINT m_iUnk5A8;          // 0x5A8
     TINT m_iUnk5AC;          // 0x5AC
 };
+
+inline TINT AFleabotBoss::GetUnk410() const { return m_iUnk410; }
 
 #endif

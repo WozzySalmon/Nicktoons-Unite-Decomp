@@ -18936,3 +18936,23 @@ copies differ and are not merged (75-85 instructions).
   store w), and has one more 16-byte stack slot before the pooled string.
 - Unk7F0FF730 (36 off) has this/return-slot registers swapped; the
   permuter can't compile it (it returns a TVector4 by value).
+
+### AFleabotBoss slot 133 Unk7F07C2F0 (rewritten, 2 instructions short)
+- Rewritten from the original. The draft switched on m_iUnk41C instead of
+  m_iUnk410 in case 0x62, went through `AEnemy::Unk7F0BFAB4` instead of the
+  animation object's IsPlaying/PlayAnimation pair, and was missing the bomb
+  throw (case 0x65), the motor calls of cases 0x61/0x62/0x63 and the turn
+  vectors of case 0x64.
+- Matching parts: the turn test is `!(y < 0) && ...` then `!(y >= 0) && ...`;
+  case 0x61's vector sets w before y; case 0x62's state test is an `if`
+  chain (a `switch` merges the three `Unk7F100590` calls); the bomb's bone
+  goes through an inline `SetBone` that stores 0x50 before 0x54.
+- Still off: the original keeps 0.0f in f31 across the IsPlaying call;
+  both subtractions (`vTarget - m_vTranslation`, `vVelocity -=
+  m_vTranslation`) load all of m_vTranslation before storing. A
+  constructor-form `operator-` gives that, but breaks about 70 verified
+  functions in 36 units, so the header keeps the current form.
+- `AFleabotBoss::GetUnk410` and `AProjectileFleabotBossBomb::SetBone` are
+  `TSTRIPPED` inlines defined after their classes: both classes' vtables are
+  emitted by their own units, and `-fno-weak` would emit an out-of-line copy
+  there (the bomb's unit is linked; the copy made vmtext.bin 32 bytes longer).

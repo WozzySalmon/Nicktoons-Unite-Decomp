@@ -621,82 +621,127 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
 void AFleabotBoss::Unk7F07C2F0(TINT a_iUnk)
 {
     Unk7F101F50();
-    ANTCharEntity *pChar = this;
-    AEnemy *pEnemy = this;
     switch (a_iUnk) {
     case 0x64: {
-        TVector4 vTarget = Unk7F0FF730();
-        TVector4 vFacing = pChar->Unk7F084050();
-        vFacing.NormaliseXZ();
-        vTarget.NormaliseXZ();
-        TFLOAT fAngle = vFacing.GetAngleBetweenVector(vTarget);
+        // Turn towards the behaviour's target (or keep facing ahead): the
+        // turn animation depends on the side the target is on.
+        TUnk7F074AC0 &rComponents = m_oComponents;
+        ANTCharEntity *pChar = this;
+        TVector4 vToTarget;
+        TVector4 vTarget;
+        TVector4 vForward;
         TVector4 vCross;
-        vCross.CrossProduct(vFacing, vTarget);
-        if (vCross.z >= 0.0f) {
-            if (!pEnemy->Unk7F0BFAB4(lbl_80197290)) {
-                pChar->m_pAnimD0->PlayAnimation(lbl_80197290);
-                return;
-            }
-        } else if (!pEnemy->Unk7F0BFAB4(lbl_8019728C)) {
-            pChar->m_pAnimD0->PlayAnimation(lbl_8019728C);
-            return;
+        if (rComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
+            rComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+            vToTarget = vTarget - m_vTranslation;
+        } else {
+            vToTarget = pChar->Unk7F084050();
+        }
+        vToTarget.NormaliseXZ();
+        vForward = pChar->Unk7F084050();
+        vForward.NormaliseXZ();
+        TFLOAT fAngle = vForward.GetAngleBetweenVector(vToTarget);
+        vToTarget.NormaliseXZ();
+        vCross.CrossProduct(vToTarget, vForward);
+        if (!(vCross.y < 0.0f) && !m_pAnimD0->Unk7F020E64(lbl_80197290))
+            m_pAnimD0->PlayAnimation(lbl_80197290);
+        else if (!(vCross.y >= 0.0f) && !m_pAnimD0->Unk7F020E64(lbl_8019728C))
+            m_pAnimD0->PlayAnimation(lbl_8019728C);
+        break;
+    }
+    case 0x65: {
+        // Throw a bomb from the gun bone at the behaviour's target.
+        if (!m_pAnimD0->Unk7F020E64(lbl_80196FCC))
+            m_pAnimD0->PlayAnimation(lbl_80196FCC);
+        ANTCharEntity *pChar = this;
+        TVector4 vGun;
+        TVector4 vVelocity;
+        TMatrix44 oMatrix;
+        {
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C25C(m_iUnk424, oMatrix);
+        }
+        oMatrix.GetTranslation(vGun);
+        m_oComponents.GetBehaviour()->Unk7F1B7F84(&vVelocity);
+        vVelocity -= m_vTranslation;
+        vVelocity.NormaliseXZ();
+        vVelocity.y = -2.0f;
+        vVelocity.Multiply(3.5f);
+        m_pUnk510 = (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vVelocity);
+        if (m_pUnk510 != TNULL) {
+            m_fUnk438 = 0.0f;
+            m_pUnk510->m_pUnk40 = pChar;
+            m_pUnk510->SetBone(m_iUnk424);
         }
         break;
     }
-    case 0x65:
-        if (!pEnemy->Unk7F0BFAB4(lbl_80196FCC))
-            pChar->m_pAnimD0->PlayAnimation(lbl_80196FCC);
-        break;
     case 0x60:
-        if (!pEnemy->Unk7F0BFAB4(lbl_801970E4))
-            pChar->m_pAnimD0->PlayAnimation(lbl_801970E4);
+        if (!m_pAnimD0->Unk7F020E64(lbl_801970E4))
+            m_pAnimD0->PlayAnimation(lbl_801970E4);
         m_iUnk418 = 1;
-        return;
-    case 0x61:
-        if (!pEnemy->Unk7F0BFAB4(lbl_801970EC))
-            pChar->m_pAnimD0->PlayAnimation(lbl_801970EC);
-        if (m_iUnk41C != 5)
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE4, ((ANTWorldEntity *)this)->m_vTranslation, TVector4::VEC_NEGY, 1);
         break;
-    case 0x62:
-        switch (m_iUnk41C) {
-        case 1: Unk7F100590(2); break;
-        case 3: Unk7F100590(4); break;
-        case 5: Unk7F100590(m_fUnk44C > 0.0f ? 6 : 2); break;
-        }
-        {
-            TVector4 v = Unk7F0FF730();
-            ((ANTWorldEntity *)pChar)->Unk7F084790((void *)&TVector4::VEC_ZERO, 0);
-            TVector4 vPos = ((ANTWorldEntity *)this)->m_vTranslation;
-            ((ANTWorldEntity *)pChar)->Unk7F084790((void *)&vPos, 0);
-        }
+    case 0x61: {
+        if (!m_pAnimD0->Unk7F020E64(lbl_801970EC))
+            m_pAnimD0->PlayAnimation(lbl_801970EC);
+        if (m_iUnk410 != 5)
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, 1);
+        TVector4 vVelocity = TVector4::VEC_ZERO;
+        vVelocity.w = 1.0f;
+        vVelocity.y = -50.0f;
+        m_oComponents.GetMotor()->Unk7F0BB154(vVelocity, 1.0f, -50.0f);
         break;
-    case 0x63:
-        if (!pEnemy->Unk7F0BFAB4(lbl_801970D8))
-            pChar->m_pAnimD0->PlayAnimation(lbl_801970D8);
-        ((ANTWorldEntity *)pChar)->Unk7F084790((void *)&TVector4::VEC_ZERO, 0);
-        return;
+    }
+    case 0x62: {
+        if (m_iUnk410 == 1) {
+            Unk7F100590(2);
+        } else if (m_iUnk410 == 3) {
+            Unk7F100590(4);
+        } else if (m_iUnk410 == 5) {
+            if (!((TFLOAT)m_iUnk180 >= (TFLOAT)m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk68))
+                Unk7F100590(6);
+            else
+                Unk7F100590(2);
+        }
+        TVector4 vPosition = Unk7F0FF730();
+        m_oComponents.GetMotor()->Unk18(TVector4::VEC_ZERO);
+        vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fUnk54;
+        TVector4 vVelocity = TVector4::VEC_ZERO;
+        vVelocity.w = 1.0f;
+        vVelocity.y = 50.0f;
+        Unk7F084118(vPosition);
+        m_oComponents.GetMotor()->Unk7F0BB154(vVelocity, 0.0f, vVelocity.y);
+        m_oComponents.GetMotor()->Unk25(Unk7F0FF8CC());
+        if (!m_pAnimD0->Unk7F020E64(lbl_801970CC))
+            m_pAnimD0->PlayAnimation(lbl_801970CC);
+        break;
+    }
+    case 0x63: {
+        if (!m_pAnimD0->Unk7F020E64(lbl_801970D8))
+            m_pAnimD0->PlayAnimation(lbl_801970D8);
+        ANTCharEntity *pChar = this;
+        m_oComponents.GetMotor()->Unk18(TVector4::VEC_ZERO);
+        m_iUnk3BC = -1;
+        pChar->m_iUnk280 = 0;
+        break;
+    }
     case 0x66:
-        if (!pEnemy->Unk7F0BFAB4(lbl_80196FEC)) {
-            pChar->m_pAnimD0->PlayAnimation(lbl_80196FEC);
-            return;
-        }
+        if (!m_pAnimD0->Unk7F020E64(lbl_80196FEC))
+            m_pAnimD0->PlayAnimation(lbl_80196FEC);
         break;
     case 0x4E:
-        if (!pEnemy->Unk7F0BFAB4(lbl_80197278)) {
-            pChar->m_pAnimD0->PlayAnimation(lbl_80197278);
-            return;
-        }
+        if (!m_pAnimD0->Unk7F020E64(lbl_80197278))
+            m_pAnimD0->PlayAnimation(lbl_80197278);
         break;
     case 0x81:
     case 0x03:
-    case 0x0B:
+    case 0x0B: {
+        ANTCharEntity *pChar = this;
         if (!pChar->m_pAnimD0->Unk7F020E64(lbl_801971D8)) {
             pChar->m_pAnimD0->PlayAnimation(lbl_801971D8);
             Unk7F08462C(pChar->m_pAnimD0->Unk7F020F98(lbl_801971D8));
-            return;
         }
         break;
+    }
     default:
         AEnemy::Unk7F07C2F0(a_iUnk);
         break;

@@ -28,6 +28,8 @@ public:
 
     // Sets the second vector and the second effect (fn_7F17247C).
     void Unk7F17247C(const TVector4 &a_rUnk20);
+    // Inline; the linker dropped the unit's out-of-line copy.
+    void SetBone(TINT a_iBone) TSTRIPPED;
 
     // Stand-in for a function the original's linker removed. Its -1.0
     // constant stays in .rodata before the vtable.
@@ -42,5 +44,11 @@ public:
     AParticleSystemGeneric *m_pUnk5C;         // 0x5C
     TUnk7F1E16F0 m_oUnk60;             // 0x60..0x6F
 };
+
+inline void AProjectileFleabotBossBomb::SetBone(TINT a_iBone)
+{
+    m_iUnk50 = 1;
+    m_iUnk54 = a_iBone;
+}
 
 #endif
