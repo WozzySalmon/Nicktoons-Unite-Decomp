@@ -18494,3 +18494,17 @@ copies differ and are not merged (75-85 instructions).
   original keeps `&vDir` (from the `Unk7F095A74` argument) in r26 for the
   scaled-direction `Multiply` and the `operator+` loads. Passing the random
   radius inside the call, or `vDir *= *a_pfDistance`, moves the copy elsewhere.
+
+### APlayerBehaviour: slots 41, 47 and Unk7F0B192C verified
+
+- `Unk7F0B192C`: `for (i = 0; i < 4; i++)` over `pPlayers->m_apPlayers[i]`
+  with the singleton in a local (the pointer-walking do-while swapped r30/r31).
+- Slot 41 (`Unk7F1B9C6C`): `it = Begin(); while (it != End()) { pItem = it;
+  ++it; if (!pItem) break; ... }` (UNVERIFIED only for the list label).
+- Slot 47 (`Unk7F0B0E4C`) returns `TBOOL`: `if (m_iUnkF0 != 0) return
+  TFALSE;` then `if (slot13(2)) return slot12(2); return TFALSE;` (the draft
+  dropped both results).
+- `Unk7F0B1CB0`: returns 0 at once when there is no target (the original's
+  `li r3,0` before the test); the search object goes through a pointer taken
+  before the two `TUnk80195960` calls (`addi r30,r31,0x130` before the first
+  call). 6 differ: the original's frame is 16 bytes larger (an unused local).
