@@ -107,25 +107,23 @@ TUnk7F0AEBDCNode *APlanktonBehaviour::Unk7F1B9C6C()
     TFLOAT fBest = -1.0f;
     TFLOAT fAlternate = fBest;
 
-    T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin();
-    T2DList<TUnk7F0AEBDCNode>::Iterator end = m_pUnk24.End();
-    while (it != end) {
-        ANTCharEntity *pEntity = ((TUnk7F0AEBDCNode *)it.m_pNode)->m_pUnk08;
-        if (!pEntity->Unk7F084688()) {
-            TFLOAT fDistance = TVector4::DistanceSq(oPosition, pEntity->m_vTranslation);
-            if (pEntity->Unk7F080388()) {
-                if (fBest == -1.0f || !(fDistance >= fBest)) {
-                    fBest = fDistance;
-                    pBest = (TUnk7F0AEBDCNode *)it.m_pNode;
-                }
-            } else {
-                if (fAlternate == -1.0f || !(fDistance >= fAlternate)) {
-                    fAlternate = fDistance;
-                    pAlternate = (TUnk7F0AEBDCNode *)it.m_pNode;
-                }
+    for (T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
+        ANTCharEntity *pEntity = it->m_pUnk08;
+        if (pEntity->Unk7F084688())
+            continue;
+        if (pEntity->Unk7F080388()) {
+            TFLOAT fDistance = TVector4::DistanceSq(oPosition, it->m_pUnk08->m_vTranslation);
+            if (fBest == -1.0f || !(fDistance >= fBest)) {
+                fBest = fDistance;
+                pBest = it;
+            }
+        } else {
+            TFLOAT fDistance = TVector4::DistanceSq(oPosition, it->m_pUnk08->m_vTranslation);
+            if (fAlternate == -1.0f || !(fDistance >= fAlternate)) {
+                pAlternate = it;
+                fAlternate = fDistance;
             }
         }
-        ++it;
     }
 
     if (pBest != TNULL)
