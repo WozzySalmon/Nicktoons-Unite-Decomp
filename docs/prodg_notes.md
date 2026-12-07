@@ -1818,3 +1818,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   it (at 0xC4, built by the entry's constructor through `this`) needs plain
   fields to match. Here the record and the style are separate structs, and
   the style's `operator=` takes the record.
+
+## An inline helper's pointer parameters keep a local's address in a register
+
+- An inline helper that writes through pointer parameters
+  (`Parts(c, &fR, &fG, &fB, &fA)`) leaves `&fR` (`addi rN, r1, 8`) in a
+  pseudo; a later call taking `fR` by reference in both arms of an if/else
+  then reuses it, computed once before the branch. The original computes
+  the address in each arm: write the assignments in the function itself
+  (`TFLOAT fR = ...;`). Nicktoons Unite!'s front-end colour step
+  (Unk7F20A09C: one instruction more, 161 off, until the helper went).
