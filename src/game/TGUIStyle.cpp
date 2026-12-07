@@ -176,19 +176,20 @@ void TGUIStyle::InitialiseClass()
 
 void TGUIStyle::DeinitialiseClass()
 {
-    DestroyPropertySets(ms_oPropertySet, ms_oPropertySetOrdered);
-    str_marginbottom.~TPString8Static();
-    str_margintop.~TPString8Static();
-    str_marginright.~TPString8Static();
-    str_marginleft.~TPString8Static();
-    str_param.~TPString8Static();
-    str_element.~TPString8Static();
-    str_state.~TPString8Static();
-    str_component.~TPString8Static();
-    str_widgetprop.~TPString8Static();
-    str_name.~TPString8Static();
-    str_widget.~TPString8Static();
-    str_type.~TPString8Static();
+    PropertySet::Iterator it = ms_oPropertySet->Begin();
+    PropertySet::Iterator itEnd = ms_oPropertySet->End();
+    for (; it.Index() != itEnd.Index(); ++it) {
+        if (*it)
+            delete *it;
+    }
+
+    if (ms_oPropertySet)
+        delete ms_oPropertySet;
+    if (ms_oPropertySetOrdered)
+        delete ms_oPropertySetOrdered;
+
+    ms_oPropertySet = TNULL;
+    ms_oPropertySetOrdered = TNULL;
 }
 
 TGUIStyle *TGUIStyle::Clone() const

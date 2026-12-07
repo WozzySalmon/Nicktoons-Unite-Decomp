@@ -19342,3 +19342,7 @@ copies differ and are not merged (75-85 instructions).
   `fn_7F209A9C`, `fn_7F209C0C`) compare `it.Index() != itEnd.Index()`. They
   are still 94 vs 92: the original keeps the key's address in r4 for the
   inlined binary search (as `TUnk80195D08::Unk7F1C5104` does).
+- TGUIStyle `DeinitialiseClass` verifies, rewritten from the original as
+  TGUIWindow's: it only frees the two property sets. The draft also called
+  the destructor of every `str_*` pooled-string static, which the original
+  does not do (the static destructors already run at exit).
