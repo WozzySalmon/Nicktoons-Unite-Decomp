@@ -38,6 +38,7 @@ extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
 extern TINT lbl_801958B4 __asm__("lbl_801958B4");
 static const TUnk7F055258Colour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
 
+TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 void Unk7F05FF4C(void *, void (*)(TUnk7F05ABDC *)) __asm__("Unk7F05FF4C__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
 
 // The 0x20-byte camera descriptions.
@@ -134,7 +135,54 @@ void TUnk7F053798::Unk7F05393C()
 
 void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
 {
-    // Not decompiled yet: the original is 0x390 bytes.
+    TFLOAT fBestSun = lbl_801984EC;
+    TVector4 vPos;
+    TINT i = 0;
+    a_pObject->Unk7F05BF24Out(vPos);
+    TINT iAmbient = -1;
+    TINT iSun = -1;
+    TFLOAT fBestAmbient = fBestSun;
+
+    for (; i < m_iUnk20; i++) {
+        switch (m_pUnk1C[i].m_iUnk18) {
+        case 0: {
+            TFLOAT fDistSq = TVector4::DistanceSq(m_pUnk1C[i].m_vec00, vPos);
+            TFLOAT fRange = m_pUnk1C[i].m_fUnk10;
+            if (!(fDistSq > fRange * fRange) && !(fDistSq >= fBestAmbient)) {
+                fBestAmbient = fDistSq;
+                iAmbient = i;
+            }
+            break;
+        }
+        case 1: {
+            TFLOAT fDistSq = TVector4::DistanceSq(m_pUnk1C[i].m_vec00, vPos);
+            TFLOAT fRange = m_pUnk1C[i].m_fUnk10;
+            if (!(fDistSq > fRange * fRange) && !(fDistSq >= fBestSun)) {
+                fBestSun = fDistSq;
+                iSun = i;
+            }
+            break;
+        }
+        }
+    }
+
+    if (iAmbient >= 0) {
+        TUINT8 uiRed, uiGreen, uiBlue;
+        m_pUnk1C[iAmbient].Unk7F053E80(vPos, Unk7F312088(fBestAmbient), uiRed, uiGreen, uiBlue);
+        a_pObject->m_vUnk60 = TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f);
+    } else {
+        a_pObject->m_vUnk60 = TVector4::VEC_ZERO;
+    }
+    if (iSun >= 0) {
+        TVector4 vDir;
+        TUINT8 uiRed, uiGreen, uiBlue;
+        m_pUnk1C[iSun].Unk7F054054(vPos, Unk7F312088(fBestSun), uiRed, uiGreen, uiBlue, vDir);
+        a_pObject->m_vUnk70 = vDir;
+        a_pObject->m_vUnk80 = TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f);
+    } else {
+        a_pObject->m_vUnk70 = TVector4::VEC_ZERO;
+        a_pObject->m_vUnk80 = TVector4::VEC_ZERO;
+    }
 }
 
 extern TFLOAT lbl_80195848 __asm__("lbl_80195848");

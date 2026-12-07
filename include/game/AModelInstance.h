@@ -68,6 +68,10 @@ public:
     // calls it with just the model, leaving the caller's r4 in place.
     void Unk7F05BF24() __asm__("fn_7F05BF24");
     // (fn_7F05BF24 writes the translation row into r4; the callers above leave r4 alone.)
+    // The same function with its argument: the split-screen viewfinder
+    // passes a TVector4 for the model's position. (GCC 2.95 refuses two
+    // overloads with one assembler name, so this one has its own name.)
+    void Unk7F05BF24Out(TVector4 &a_rOut) __asm__("fn_7F05BF24");
     void Unk7F05BFBC(TVector4 &a_rOut);
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
