@@ -3,6 +3,7 @@
 
 #include "game/TUnkGUIElement.h"
 #include "toshi/TArray.h"
+#include "toshi/TSingleton.h"
 
 class TUnk7F2AECAC;
 
@@ -39,26 +40,42 @@ public:
     }
 };
 
-// The HUD's icon tables' items: a key and texture section names.
+// The HUD's icon tables' items: a key and texture section names. Their
+// empty constructor and destructor are needed: the destructor gives new[]
+// its count word and delete[] its (empty) loop over the items, and the
+// constructor makes the table constructor's new[] keep a branch that splits
+// the HUD manager's constructor into blocks.
 struct TUnk80195DE0Icon {
+    TUnk80195DE0Icon() {}
+    ~TUnk80195DE0Icon() {}
+
     TINT m_iKey;          // 0x0
     const TCHAR *m_szName; // 0x4
 };
 
 struct TUnk80195DE0Icon2 {
+    TUnk80195DE0Icon2() {}
+    ~TUnk80195DE0Icon2() {}
+
     TINT m_iKey;           // 0x0
     const TCHAR *m_szName;  // 0x4
     const TCHAR *m_szName2; // 0x8
 };
 
-// The object in lbl_80195DE0 (0x44 bytes, vtable at 0x40). AApplication
-// declares it locally; the front-end HUD code reaches the root GUI element
-// through its 0x4.
-class TUnk80195DE0 {
+// The in-game HUD's manager (0x44 bytes, constructor fn_7F205A24, code in
+// game/Unk7F202744.cpp; vtable lbl_800A37E8 after its data). AApplication
+// creates it. Its two roots (0x24 and 0x28) hang under the GUI system's
+// root element.
+class TUnk80195DE0 : public TSingleton<TUnk80195DE0> {
 public:
+    // 13 instructions off (the order of the member stores and the GUI
+    // system's load), so it keeps its label.
     TUnk80195DE0() __asm__("fn_7F205A24");
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F20A58C");
     virtual ~TUnk80195DE0();
+    // Fill the icon tables (not written yet).
+    void Unk7F205DE8() __asm__("fn_7F205DE8");
+    void Unk7F208C7C() __asm__("fn_7F208C7C");
     // TTRUE while a fly-through state is on.
     TBOOL Unk7F20A7EC();
     // Scales the HUD's root (0x24), and moves it.
@@ -70,17 +87,13 @@ public:
     TUnk7F2AECAC *Unk7F209A9C(TINT a_iKey) __asm__("fn_7F209A9C");
     TUnk7F2AECAC *Unk7F209C0C(TINT a_iKey) __asm__("fn_7F209C0C");
 
-    TUINT8 m_aUnk00[0x4];                         // 0x0
+    // 0x0: the singleton base
     TUnk80195DE0Table<TUnk80195DE0Icon> m_oUnk04;  // 0x4
     TUnk80195DE0Table<TUnk80195DE0Icon2> m_oUnk14; // 0x14
     TUnkGUIElement *m_pUnk24;        // 0x24: the HUD's root
     TUnkGUIElement *m_pUnk28;        // 0x28
     TFLOAT m_fUnk2C;                 // 0x2C: time to the next flash
     TINT m_aiUnk30[4];               // 0x30: each player's energy bar is flashing
-
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk80195DE0 *GetSingleton() { return ms_pSingleton; }
-    static TUnk80195DE0 *ms_pSingleton __asm__("lbl_80195DE0");
 };
 
 #endif

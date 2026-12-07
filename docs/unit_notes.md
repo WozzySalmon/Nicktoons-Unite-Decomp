@@ -17097,3 +17097,21 @@ original's order. Not changed:
   and picture registers are swapped in the first loop, and the original
   tests the index again at the top of the first loop (the permuter only
   gets that with an empty `do { } while (0)` at the end of the body).
+- `game/Unk7F202744.cpp`: the HUD manager `TUnk80195DE0` is a
+  `TSingleton<TUnk80195DE0>` (its constructor stores `this` in
+  lbl_80195DE0 before the vtable, its destructor clears it after the
+  member destructors; renamed `_t10TSingleton1Z12TUnk80195DE0.ms_pSingleton`,
+  vtable `_vt.12TUnk80195DE0`). Its destructor verifies: both icon tables'
+  `FreeData`, then the two roots removed and deleted. The icon items need
+  an empty constructor and destructor (without the destructor `delete[]`
+  has no count word or item loop; without the constructor the two table
+  constructors interleave). The constructor (fn_7F205A24, two GUI roots
+  sized from huddata block 0's 0x13C/0x140 and 0x21C/0x220, the table
+  fills fn_7F205DE8 and fn_7F208C7C, then scale 0x138 and position
+  0x144/0x148) is 13 off: the original stores 0x38, 0x30, 0x34, 0x3c,
+  0x2c, 0x24, 0x28 and only then loads the GUI system singleton; every
+  store order and member-initialiser form tried gives the same code.
+- `game/Unk7F202744.cpp`: `TUnk7F204E20::Unk7F20593C` (the player's name
+  from `Unk7F20A504(id at 0x314)`, its width with font 0x70, the player's
+  colour unless id 4, alpha 1, `Unk14(1, 0, 1)`) verifies; 0x4C is the
+  `APlayerEntity *` owner, 0x6C the name (`TUnk7F20E4B0 *`), 0x70 the font.

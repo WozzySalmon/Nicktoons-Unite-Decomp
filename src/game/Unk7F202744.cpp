@@ -1981,6 +1981,76 @@ void TUnk7F204E20::Unk7F205918(TFLOAT a_fScale)
     m_pUnk64->Unk7F20D5E4(a_fScale);
 }
 
+void TUnk7F204E20::Unk7F20593C()
+{
+    if (m_pOwner) {
+        TBOOL bCreated = TUnk80195D14::IsSingletonCreated();
+        if (bCreated == TTRUE) {
+            TINT iPlayer = m_pOwner->m_iUnk314;
+            const TWCHAR *wszName = Unk7F20A504(iPlayer);
+            m_pName->GetText()->SetText(wszName);
+            m_pName->GetText()->SetLayoutWidth(m_pFont->GetWidth(wszName, 1.0f));
+            if (iPlayer != 4)
+                m_pName->GetText()->m_iUnk3C = TUnk80195D14::ms_pSingleton->Unk7F1C7440(iPlayer);
+            m_pName->GetText()->SetAlpha(1.0f);
+            m_pName->Unk14(TTRUE, 0, TTRUE);
+        }
+    }
+}
+
+// ---- TUnk80195DE0: the in-game HUD's manager ----
+
+TUnk80195DE0::TUnk80195DE0()
+    : m_oUnk04(10, 0), m_oUnk14(10, 0)
+{
+    m_aiUnk30[0] = 0;
+    m_aiUnk30[1] = 0;
+    m_aiUnk30[2] = 0;
+    m_aiUnk30[3] = 0;
+    m_fUnk2C = 0.0f;
+    m_pUnk24 = TNULL;
+    m_pUnk28 = TNULL;
+
+    TUnkGUIElement *pRoot = AGUISystem::GetSingleton()->m_pRootElement;
+    TFLOAT fWidth, fHeight;
+    pRoot->GetDimensions(fWidth, fHeight);
+
+    m_pUnk24 = new TUnkGUIElement();
+    m_pUnk24->SetDimensions(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk13C, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk140);
+    m_pUnk24->SetAttachment(6, 6);
+    m_pUnk24->m_uiUnk44 = 1;
+    pRoot->AddChildTail(m_pUnk24);
+
+    m_pUnk28 = new TUnkGUIElement();
+    m_pUnk28->SetDimensions(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk21C, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk220);
+    m_pUnk28->SetAttachment(2, 2);
+    m_pUnk28->m_uiUnk44 = 1;
+    pRoot->AddChildTail(m_pUnk28);
+
+    Unk7F205DE8();
+    Unk7F208C7C();
+    Unk7F20A01C(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk138);
+    Unk7F20A088(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk144, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk148);
+}
+
+TUnk80195DE0::~TUnk80195DE0()
+{
+    m_oUnk04.FreeData();
+    m_oUnk14.FreeData();
+    if (m_pUnk24) {
+        m_pUnk24->RemoveFromParent();
+        if (m_pUnk24)
+            delete m_pUnk24;
+        m_pUnk24 = TNULL;
+    }
+    if (m_pUnk28) {
+        m_pUnk28->RemoveFromParent();
+        if (m_pUnk28)
+            delete m_pUnk28;
+        m_pUnk28 = TNULL;
+    }
+}
+
 // ---- TUnk7F20E668: a HUD icon with six children ----
 
 // ---- TUnk7F20E668: the constructor ----

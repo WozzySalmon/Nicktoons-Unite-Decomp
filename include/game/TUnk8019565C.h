@@ -238,7 +238,13 @@ public:
     TFLOAT m_fUnk118;    // 0x118
     TFLOAT m_fUnk11C;    // 0x11C
     TFLOAT m_fUnk120;    // 0x120
-    TUINT8 m_aUnk124[0x44]; // 0x124..0x167
+    TUINT8 m_aUnk124[0x14]; // 0x124..0x137
+    TFLOAT m_fUnk138;    // 0x138: the HUD's scale
+    TFLOAT m_fUnk13C;    // 0x13C: the size of the HUD's root
+    TFLOAT m_fUnk140;    // 0x140
+    TFLOAT m_fUnk144;    // 0x144: the HUD root's position
+    TFLOAT m_fUnk148;    // 0x148
+    TUINT8 m_aUnk14C[0x1C]; // 0x14C..0x167
     TFLOAT m_fUnk168;    // 0x168
     TFLOAT m_fUnk16C;    // 0x16C
     TUINT8 m_aUnk170[4]; // 0x170
@@ -279,7 +285,8 @@ public:
     TFLOAT m_fUnk210;
     TFLOAT m_fUnk214;
     TFLOAT m_fUnk218;    // 0x218: below this share of the maximum the energy bar flashes
-    TUINT8 m_aUnk21C[0x8]; // 0x21C..0x223
+    TFLOAT m_fUnk21C;    // 0x21C: the size of the HUD's second root
+    TFLOAT m_fUnk220;    // 0x220
     TFLOAT m_fUnk224;    // 0x224: the energy bars' flash interval
     TUINT8 m_aUnk228[0x8]; // 0x228..0x22F
     // 0x230: the players' HUD sizes (Jimmy, Timmy, Danny, SpongeBob).

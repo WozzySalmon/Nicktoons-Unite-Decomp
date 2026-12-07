@@ -4,6 +4,10 @@
 #include "game/TUnk7F20B2E8.h"
 #include "game/TUnk7F203F38.h"
 #include "game/TUnk7F20CD9C.h"
+#include "game/TUnk7F20E4B0.h"
+
+class APlayerEntity;
+class TUnk801956C0;
 
 // The HUD of a character (constructor fn_7F204E20, code in
 // game/Unk7F202744.cpp; vtable lbl_800A35D8): the icons of TUnk7F20B2E8,
@@ -23,14 +27,20 @@ public:
     void Unk7F205814(TFLOAT a_fUnk);
     void Unk7F2058F4(TINT a_iAnchor, TINT a_iPivot);
     void Unk7F205918(TFLOAT a_fScale);
+    // Shows the player's name (from its id at 0x314) in the player's
+    // colour.
+    void Unk7F20593C();
 
-    void *m_pUnk4C;            // 0x4C
+    APlayerEntity *m_pOwner;   // 0x4C
     TINT m_iUnk50;             // 0x50
     TUnk7F20B2E8 *m_pUnk54;    // 0x54
     TUnk7F203F38 *m_pUnk58;    // 0x58
     TUnk7F203F38 *m_pUnk5C;    // 0x5C
     TINT m_iUnk60;             // 0x60
     TUnk7F20CD9C *m_pUnk64;    // 0x64
+    TUnkGUIElement *m_pUnk68;  // 0x68
+    TUnk7F20E4B0 *m_pName;     // 0x6C: the player's name
+    TUnk801956C0 *m_pFont;     // 0x70
 };
 
 #endif

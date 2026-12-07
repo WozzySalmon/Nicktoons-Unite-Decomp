@@ -112,7 +112,7 @@ When replacing a stub with real source:
   `TObject`) is the empty base. Converted so far: ANTEntityManager,
   TUnk80195F10, TUnk80195C40, TUnk7F1FE320, TUnk80195DB8, TUnk7F02132C,
   TUnk7F1F9CB0, TUnk801956B4/B8, TUnk7F14BA28, TUnk7F1FFB9C, TUnk7F1FBFBC,
-  TUnk7F0C8CD0, TUnk801956A0, ANickToonsWorldState. Rename the pointer's label to
+  TUnk7F0C8CD0, TUnk801956A0, ANickToonsWorldState, TUnk80195DE0. Rename the pointer's label to
   `_t10TSingleton1Z<len><Class>.ms_pSingleton` and update every
   `__asm__` alias first: ngcld fails silently on a missing one.
 - **As a second base:** when the store comes right *after* the first base's

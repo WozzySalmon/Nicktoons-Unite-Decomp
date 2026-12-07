@@ -121,7 +121,7 @@ public:
     void Unk7F2058F4(TINT a_iAnchor, TINT a_iPivot) __asm__("Unk7F2058F4__12TUnk7F204E20ii");
     void Unk7F205918(TFLOAT a_fScale) __asm__("Unk7F205918__12TUnk7F204E20f");
     // Refreshes the element from its player's id (0x4C->0x314).
-    void Unk7F20593C() __asm__("fn_7F20593C");
+    void Unk7F20593C() __asm__("Unk7F20593C__12TUnk7F204E20");
     TUINT8 m_aUnk4C[0xC];  // 0x4C..0x57
     TINT m_iUnk58;         // 0x58
     TUINT8 m_aUnk5C[0x8];  // 0x5C..0x63
