@@ -17946,3 +17946,9 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   multiply stays), then `TVector4 s_afCameraTuning(1339, -10, 1495, 1)` (was a
   `TFLOAT[4]` with made-up values) and `TVector4 s_oCameraDirection(0, -1, 0, 1)`; the
   .rodata constants put the field of view first.
+
+### game/AMiniFleabot — Unk7F07BE88 (0 differ, unverified labels only)
+- The function-local static is a plain four-float aggregate with a brace initialiser
+  whose first member is the variable `lbl_801984C8`: the guarded initialiser clears it
+  with `memset` and then stores the members; the result is copied word by word into
+  the `TVector4`. A `TFLOAT[4]` static or a static `TVector4` gives different code.

@@ -256,8 +256,13 @@ void AMiniFleabot::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void AMiniFleabot::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 {
-    static TVector4 s_vUnk(lbl_801984C8, 0.5f, 3.5f, 9.0f);
-    a_rOut = s_vUnk;
+    // A plain four-float aggregate: its brace initialiser has a non-constant
+    // member, so the guarded initialiser clears it with memset first.
+    struct Values {
+        TFLOAT x, y, z, w;
+    };
+    static Values s_oValues = { lbl_801984C8, 0.5f, 3.5f, 9.0f };
+    a_rOut = reinterpret_cast<TVector4 &>(s_oValues);
 }
 
 void AMiniFleabot::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
