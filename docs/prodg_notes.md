@@ -1674,3 +1674,9 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - `new Block[n]` where `Block` is a struct of 32 elements with a
   constructor builds with two nested loops (one per block, a `bdnz` over 32
   inside); `new T[n][32]` builds with one flat loop of `n * 32`.
+- **Duplicated tails merge only with one variable:** a jump from inside a
+  loop to a block after the loop's fall-through code, the two ending the
+  same way, is `for (...) if (found) { p = A(); Tail(p); return x; } p =
+  B(); Tail(p); return x;`. With `p` one variable for both paths
+  (`mr r8,r10` on the found path), GCC merges the tails; two variables
+  leave two copies (particle manager's `Unk7F21E884`).
