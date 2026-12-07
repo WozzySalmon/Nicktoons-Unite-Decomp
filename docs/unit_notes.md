@@ -17850,3 +17850,9 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   slot 180 (`Unk7F0D76A4(0)`) on `Unk7F0DAF60()`, which the old source left
   out. VERIFIED. Found by scanning near-misses for a first difference in a
   `cmpwi` immediate.
+
+### game/APhaseSoldier — Unk7F084690 (verified)
+- Death explosion: the original reads `TUnk80195DB8::ms_pSingleton` into a local before
+  the `Unk7F0847A8` virtual call (early `lwz r26`, `stmw r26`). Colour is
+  `(0.607843, 0.607843, 1, 1)`, the int flag argument is `1`, the two effect
+  strings live in an inner block, and the base call is the qualified `AEnemy::Unk7F084690()`.

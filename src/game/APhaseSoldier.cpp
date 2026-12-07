@@ -165,15 +165,16 @@ void APhaseSoldier::Unk7F084690()
 {
     Unk7F0EC3C0();
     Unk7F0EC950(3);
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     static_cast<AEnemy *>(this)->Unk7F08461C(0);
-    TVector4 vTransform = static_cast<AEnemy *>(this)->Unk7F0847A8();
-    TString8 sEffect1("fx_phasesoldierexplosion");
-    TString8 sEffect2("fx_phasesoldierexplosionadd");
-    TVector4 oColour(0.607843f, 1.0f, 1.0f, 0.607843f);
-    TUnk80195DB8::ms_pSingleton->Unk7F1FF90C(vTransform, lbl_80197150, lbl_8019714C,
-                                               sEffect1, sEffect2, 0, oColour, 0, 0.6f);
-    pChar->Unk7F084690();
+    {
+        TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
+        TVector4 vTransform = static_cast<AEnemy *>(this)->Unk7F0847A8();
+        TString8 sEffect1("fx_phasesoldierexplosion");
+        TString8 sEffect2("fx_phasesoldierexplosionadd");
+        TVector4 oColour(0.607843f, 0.607843f, 1.0f, 1.0f);
+        pEffects->Unk7F1FF90C(vTransform, lbl_80197150, lbl_8019714C, sEffect1, sEffect2, 0, oColour, 1, 0.6f);
+    }
+    AEnemy::Unk7F084690();
 }
 
 void APhaseSoldier::Unk7F0EC274()
