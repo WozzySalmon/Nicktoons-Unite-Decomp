@@ -19035,3 +19035,9 @@ copies differ and are not merged (75-85 instructions).
   `oMatrix.GetTranslation()` directly (a `const TVector4 &` local changes
   the register order); the bomb's bone goes through the projectile view's
   inline `TUnk7F16D7CC::SetBone` (0x50 = 1, then 0x54).
+- ASyndicateGrunt: all 41 functions verify, but the unit is not linked. Its
+  .rodata gap (0x8005E348-0x8005EBB0) has two `"bad_alloc"` blocks, at
+  0x8005E348 and 0x8005E400: the original had two units here, a
+  TUnk7F0C8CD0 file (its vtable at 0x8005E3E8 holds `_._12TUnk7F0C8CD0`)
+  followed by ASyndicateGrunt. Linking needs the .vmtext split at the
+  boundary and the TUnk7F0C8CD0 code moved to its own source file first.
