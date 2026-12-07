@@ -16720,3 +16720,15 @@ original's order. Not changed:
   builds both of `Find`'s results in one return slot; a key temporary
   (`Find(TUnk80195D08Entry(m_iUnk14))`) and an iterator assigned after its
   declaration don't do it.
+- Player manager: `Unk7F1C5EB0` (takes a player's device away) and
+  `Unk7F1C6110` (moves a device from one player to another) match.
+  `Unk7F1C5EB0`'s search of `m_aUnk2DC` is the inline `ReplaceUnk2DC`
+  (a `return` inside it; a `break` written in the function makes GCC peel
+  the first test). `Unk7F1C6110` writes its two "play sound 1 and return"
+  exits separately (GCC merges them), declares the vector after the
+  schedule check (it gets the slot above the component iterator), and
+  copies the device words one by one (a struct copy loads them through a
+  computed address). `fn_7F1C5B08` (gives a device to a free player) is
+  written but keeps the original's label: the original holds the 0 it
+  stores in the input component's 0x64 in a saved register (`li r20,0`
+  before the loop); decomp-permuter can't read it (`FindComponent<T>`).

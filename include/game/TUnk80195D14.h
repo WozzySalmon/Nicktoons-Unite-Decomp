@@ -25,6 +25,8 @@ class TUnk80195D14 : public TUnkSingletonBaseD<TUnk80195D14> {
 public:
     TUnk80195D14() __asm__("fn_7F1C55BC");
     virtual ~TUnk80195D14();
+    // Gives a_pDevice to the first player in the world that has none
+    // (TFALSE when the device already has a player or none is free).
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
     // Returns TTRUE when a player was told (fn_7F0A2758).
     TBOOL Unk7F1C7358();
@@ -57,7 +59,9 @@ public:
     TINT Unk7F1C69C4(void *a_pController);
     // Sets the controller of slot a_iIndex (and its two input words from the device).
     void Unk7F1C6060(TINT a_iIndex, TInputDevice *a_pDevice);
-    void Unk7F1C6110(TINT a_iPlayer, TINT a_iValue) __asm__("fn_7F1C6110");
+    // Moves player a_iFrom's device to player a_iTo (a sound when a_iTo
+    // can't take it).
+    void Unk7F1C6110(TINT a_iFrom, TINT a_iTo);
     // The average of the players' positions, in a_rOut.
     static TVector4 &Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers);
     // The claim slot of a player nearest a position (-1 without the player).
@@ -82,7 +86,8 @@ public:
     // Sets the players that are not null (slots 0 to 3).
     void Unk7F1C5AD4(APlayerEntity *a_pUnk0, APlayerEntity *a_pUnk1, APlayerEntity *a_pUnk2,
                      APlayerEntity *a_pUnk3);
-    void Unk7F1C5EB0(TINT a_iIndex) __asm__("fn_7F1C5EB0");
+    // Takes player a_iIndex's device away (Unk7F1C5B08 in reverse).
+    void Unk7F1C5EB0(TINT a_iIndex);
     // Gives out the first free slot of m_aiUnk2A0 (4 when there is none).
     TINT Unk7F1C6A7C();
     void Unk7F1C6AD0(TINT a_iSlot);
@@ -93,6 +98,31 @@ public:
 
     // The index of the m_aUnk2DC entry holding a_iPlayer, or 4 (inline: the
     // destructor truncates the result once, after the loop).
+    // Stores a_uiPlayer in the first free (4) m_aUnk2DC entry and returns
+    // its index, or 4 when there is none.
+    TUINT8 ClaimUnk2DC(TUINT8 a_uiPlayer)
+    {
+        for (TUINT8 i = 0; i <= 3; i++) {
+            if (m_aUnk2DC[i] == 4) {
+                m_aUnk2DC[i] = a_uiPlayer;
+                return i;
+            }
+        }
+        return 4;
+    }
+
+    // Puts a_uiNew in the m_aUnk2DC entry holding a_iPlayer (inline: a
+    // `break` in Unk7F1C5EB0 itself makes GCC peel the loop's first test).
+    void ReplaceUnk2DC(TINT a_iPlayer, TUINT8 a_uiNew)
+    {
+        for (TUINT8 i = 0; i <= 3; i++) {
+            if (m_aUnk2DC[i] == a_iPlayer) {
+                m_aUnk2DC[i] = a_uiNew;
+                return;
+            }
+        }
+    }
+
     TUINT8 FindUnk2DC(TINT a_iPlayer) const
     {
         for (TUINT8 i = 0; i <= 3; i++) {

@@ -190,6 +190,8 @@ TUnk80195D08::~TUnk80195D08()
 #include "game/TUnk80195D14.h"
 #include "game/AAINetwork.h"
 #include "game/TUnk801956B4.h"
+#include "game/ASoundManager.h"
+#include "game/AAISchedule.h"
 #include "game/TUnk8019565C.h"
 #include "game/APlayerInputComponent.h"
 
@@ -804,6 +806,85 @@ TUnk80195D14::~TUnk80195D14()
             TUnk801956B4::GetSingleton()->Unk7F02EA28(&oCommand, i, iCharacter, uiSlot);
         }
     }
+}
+
+// Near miss: the original keeps the 0 it stores in the input component's
+// 0x64 in a saved register set before the loop (li r20,0).
+TBOOL TUnk80195D14::Unk7F1C5B08(TInputDevice *a_pDevice)
+{
+    for (TINT i = 0; i < 4; i++) {
+        if (m_aiControllers[i] == (TINT)a_pDevice)
+            return TFALSE;
+    }
+    for (TINT i = 0; i <= 3; i++) {
+        if (m_apPlayers[i] == TNULL || m_apPlayers[i]->Unk7F080388())
+            continue;
+        TVector4 vPosition;
+        if (m_apPlayers[i]->Unk7F0A6A28(vPosition) == 2)
+            continue;
+        TUINT8 uiSlot = ClaimUnk2DC(i);
+        m_apPlayers[i]->Unk7F0A7040(ms_pSingleton->Unk7F1C6A7C());
+        m_apPlayers[i]->Unk7F084118(vPosition);
+        m_apPlayers[i]->Unk7F09FC4C(1);
+        m_apPlayers[i]->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+        m_aDevices[i].m_iUnk4 = TUnk801956A0::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
+        m_aDevices[i].m_iUnk0 = TUnk801956A0::ms_pSingleton->Unk7F027DA8(a_pDevice);
+        m_aiControllers[i] = (TINT)a_pDevice;
+        m_Unk2B0.Unk7F1DF754(i, m_apPlayers[i], uiSlot);
+        m_Unk2B0.Unk7F1DFDFC(m_apPlayers[i], 1);
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void TUnk80195D14::Unk7F1C5EB0(TINT a_iIndex)
+{
+    TINT iCharacter = m_apPlayers[a_iIndex]->m_iUnk314;
+    m_apPlayers[a_iIndex]->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+    m_apPlayers[a_iIndex]->Unk7F09FC4C(0);
+    if (iCharacter != 4)
+        TUnk80195D1C::ms_pSingleton->Unk7F1C7808(iCharacter);
+    Unk7F1C6AD0(GetPlayer(a_iIndex)->m_iUnk314);
+    m_apPlayers[a_iIndex]->Unk7F0A7040(4);
+    m_aDevices[a_iIndex].m_iUnk0 = -1;
+    m_aDevices[a_iIndex].m_iUnk4 = -1;
+    m_aiControllers[a_iIndex] = 0;
+    m_Unk2B0.Unk7F1DF864(a_iIndex);
+    ReplaceUnk2DC(a_iIndex, 4);
+}
+
+void TUnk80195D14::Unk7F1C6110(TINT a_iFrom, TINT a_iTo)
+{
+    if (a_iFrom == a_iTo)
+        return;
+    if (m_apPlayers[a_iTo]->FindComponent<AAISchedule>()->m_iUnk10 == 0) {
+        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+        return;
+    }
+    if (m_apPlayers[a_iTo]->Unk7F084688() == 1 || m_apPlayers[a_iTo] == TNULL ||
+        m_apPlayers[a_iTo]->Unk7F080388() != TFALSE)
+        return;
+    TVector4 vPosition;
+    if (m_apPlayers[a_iTo]->Unk7F0A6A28(vPosition) == 2) {
+        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+        return;
+    }
+    m_apPlayers[a_iTo]->Unk7F084118(vPosition);
+    m_apPlayers[a_iFrom]->Unk7F09FC4C(0);
+    TINT iCharacter = GetPlayer(a_iFrom)->m_iUnk314;
+    m_apPlayers[a_iFrom]->Unk7F0A7040(GetPlayer(a_iTo)->m_iUnk314);
+    TUINT8 uiSlot = FindUnk2DC(a_iFrom);
+    m_apPlayers[a_iTo]->Unk7F0A7040(iCharacter);
+    m_apPlayers[a_iTo]->Unk7F09FC4C(1);
+    m_aiControllers[a_iTo] = m_aiControllers[a_iFrom];
+    m_aiControllers[a_iFrom] = 0;
+    m_aDevices[a_iTo].m_iUnk0 = m_aDevices[a_iFrom].m_iUnk0;
+    m_aDevices[a_iTo].m_iUnk4 = m_aDevices[a_iFrom].m_iUnk4;
+    m_aDevices[a_iFrom].m_iUnk0 = -1;
+    m_aDevices[a_iFrom].m_iUnk4 = -1;
+    m_Unk2B0.Unk7F1DF864(a_iFrom);
+    ReplaceUnk2DC(a_iFrom, a_iTo);
+    m_Unk2B0.Unk7F1DF754(a_iTo, m_apPlayers[a_iTo], uiSlot);
 }
 
 TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
