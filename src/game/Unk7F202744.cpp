@@ -3448,16 +3448,14 @@ void TUnk7F215A70::Unk7F216604(TUnk7F215A70Piece *a_pPiece)
 {
     if (a_pPiece->m_pElement == TNULL) {
         a_pPiece->m_pElement = new TUnk7F038C88();
-        TUnk7F2AECAC *pSection = a_pPiece->m_pSection;
-        a_pPiece->m_pElement->SetSize(pSection->m_iUnk10 - pSection->m_iUnk08, pSection->m_iUnk14 - pSection->m_iUnk0C);
+        a_pPiece->m_pElement->SetSize(a_pPiece->m_pSection->GetWidth(), a_pPiece->m_pSection->GetHeight());
         a_pPiece->m_pElement->SetSection(a_pPiece->m_pSection);
         a_pPiece->m_pElement->SetEnabled(TTRUE);
 
         TVector2 vMin, vMax, vUnk3, vUnk4;
         a_pPiece->m_pElement->m_oPicture.Unk7F2AE748(&vMin, &vMax, &vUnk3, &vUnk4);
         a_pPiece->m_vUnk3C = TVector2(vMax.x - vMin.x, vMax.y - vMin.y);
-        pSection = a_pPiece->m_pSection;
-        a_pPiece->m_fUnk44 = pSection->m_iUnk10 - pSection->m_iUnk08;
+        a_pPiece->m_fUnk44 = a_pPiece->m_pSection->GetWidth();
         Unk7F2171B4(*a_pPiece);
     }
 }
@@ -3467,10 +3465,9 @@ void TUnk7F215A70::Unk7F2167FC(TUnk7F215A70Back *a_pBack)
     if (a_pBack->m_pElement == TNULL) {
         a_pBack->m_pElement = new TUnk7F2AE338();
         a_pBack->m_pElement->Unk7F2AE3F0(4);
-        a_pBack->m_pElement->m_pUnk4C = a_pBack->m_pSection->m_pUnk18;
-        TUnk7F2AECAC *pSection = a_pBack->m_pSection;
-        a_pBack->m_fUnk44 = pSection->m_iUnk10 - pSection->m_iUnk08;
-        a_pBack->m_fUnk44 = pSection->m_iUnk14 - pSection->m_iUnk0C;
+        a_pBack->m_pElement->m_pUnk4C = a_pBack->m_pSection->GetMaterial();
+        a_pBack->m_fUnk44 = a_pBack->m_pSection->GetWidth();
+        a_pBack->m_fUnk44 = a_pBack->m_pSection->GetHeight();
         Unk7F217220(*a_pBack);
     }
 }

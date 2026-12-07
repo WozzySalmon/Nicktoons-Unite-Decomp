@@ -24,6 +24,11 @@ public:
 // (Unk7F2AECAC). The four corners' texture coordinates are at 0x1C.
 class TUnk7F2AECAC {
 public:
+    // OpenBarnyard's (without its Abs).
+    T2GUIMaterial *GetMaterial() const { return m_pUnk18; }
+    TFLOAT GetWidth() const { return m_iUnk10 - m_iUnk08; }
+    TFLOAT GetHeight() const { return m_iUnk14 - m_iUnk0C; }
+
     const TCHAR *m_szName;        // 0x0
     const TCHAR *m_szTextureFile; // 0x4
     TINT m_iUnk08;

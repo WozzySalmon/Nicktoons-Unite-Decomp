@@ -156,8 +156,8 @@ public:
     void SetColours(TColor a_oText, TColor a_oBack) TSTRIPPED;
     void SetVisible(TBOOL a_bVisible);
     void Unk7F216430(TBOOL a_bVisible);
-    void Unk7F216604(TUnk7F215A70Piece *a_pPiece) __asm__("fn_7F216604");
-    void Unk7F2167FC(TUnk7F215A70Back *a_pBack) __asm__("fn_7F2167FC");
+    void Unk7F216604(TUnk7F215A70Piece *a_pPiece);
+    void Unk7F2167FC(TUnk7F215A70Back *a_pBack);
     void Unk7F2168E8() __asm__("fn_7F2168E8");
     void Unk7F21712C(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale);
     void Unk7F2171B4(TUnk7F215A70Piece a_oPiece);
