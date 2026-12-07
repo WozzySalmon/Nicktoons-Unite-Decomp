@@ -23,8 +23,8 @@ public:
     virtual TFLOAT Unk7F0C7600(); // slot 19
     virtual TBOOL Unk7F0CCEA0(); // slot 27
 
-    // The unused 0.5f between the slot-19 constant and the vtable.
-    static TSTRIPPED TFLOAT StrippedHalf();
+    // The unused -1.0f between the slot-19 constant and the vtable.
+    static TSTRIPPED TFLOAT StrippedNegOne();
 };
 
 extern TUnk7F1C27E4Table<6> g_oUnk80128100;

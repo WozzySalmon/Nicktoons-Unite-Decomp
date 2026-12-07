@@ -18275,3 +18275,11 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 ### game/AGhostRatSchedule.cpp: Unk7F1C0358 (NonMatching, 18 differ)
 
 - The original lays out case 0xF as: the timer test, the decrement, then falling into the 0x6C-0x6E body (`Unk7F1C0C58(a_iUnk)`), with 0xF's `AEnemySchedule::Unk7F1C0358` call placed after that body. Every natural form puts the AEnemySchedule call first (`beq` instead of `bne`). The only form found that matches puts the `case 0x6C/0x6D/0x6E:` labels inside 0xF's `if (Unk7F0E8424() == 0.0f) { ... }` block (a jump into the block), so it is left out under the no-unnatural-goto rule (/dev/shm candidate `gr5.cpp`, VERIFIED).
+
+### game/ASyndicateGruntSchedule.cpp (linked as Matching)
+
+- Constant fixes found from the `$$` marks: slot 16 sets the task time to 0.0f (not 0.01f) and passes 0.01f (not -1.0f) to `Unk7F1BD1FC`; slot 19 (`Unk7F0C7600`) returns 0.5f by default (not -1.0f), so the unused stripped constant after it is -1.0f (`StrippedNegOne`, was `StrippedHalf` returning 0.5f).
+- `InitialiseClass`: `lbl_80197DE0` is unsized (`lis`/`addi`); the follow list and the knock list are two `const void *` locals (four saved registers).
+- Slot 16: case 0x38 nests its tests and breaks to one `return TFALSE` at the end; case 0x3A uses `static_cast` (null check).
+- Slot 17: case 0xF computes `bInRange = TFALSE; if (!(fDistance > r*r)) bInRange = fDistance >= 0.0f;` (cror + mfcr), then the usual timer test, then `Unk7F1C0C58(m_pUnk18->GetCurrentTask())`.
+- Slot 19: each inner switch has `default: return 0.5f;` and the outer switch has its own `default: return 0.5f;`.

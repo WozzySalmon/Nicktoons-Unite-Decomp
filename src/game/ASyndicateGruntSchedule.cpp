@@ -14,7 +14,7 @@
 #include "game/TUnk80195B7C.h"
 
 // The follow schedule uses a task list built by another unit.
-extern const TUnk7F1C2378Pair lbl_80197DE0[1] __asm__("lbl_80197DE0");
+extern const TUnk7F1C2378Pair lbl_80197DE0[] __asm__("lbl_80197DE0");
 
 // The two interrupt lists after the class name.
 static const TINT s_aiASyndicateGruntScheduleFollowTasks[11] = {
@@ -60,43 +60,45 @@ void ASyndicateGruntSchedule::InitialiseClass()
     g_oUnk80128100.Get(0x23)->Unk7F1C27E4(0x23, s_aASyndicateGruntScheduleFleeTasks, 5, pList, 0xB, "GruntSchedule_FleeSequence");
     g_oUnk80128100.Get(0x24)->Unk7F1C27E4(0x24, s_aASyndicateGruntScheduleShockTasks, 4, pList, 0xB, "GruntSchedule_ShockSequence");
     g_oUnk80128100.Get(0x25)->Unk7F1C27E4(0x25, s_aASyndicateGruntScheduleSparkTasks, 4, pList, 0xB, "GruntSchedule_SparkSequence");
-    g_oUnk80128100.Get(0x26)->Unk7F1C27E4(0x26, s_aASyndicateGruntScheduleRecoilTasks, 2, s_aiASyndicateGruntScheduleKnockTasks, 9, "GruntSchedule_Recoil");
-    g_oUnk80128100.Get(0x27)->Unk7F1C27E4(0x27, s_aASyndicateGruntScheduleKnockDownTasks, 2, s_aiASyndicateGruntScheduleKnockTasks, 9, "GruntSchedule_KnockDown");
+    const void *pKnockList = s_aiASyndicateGruntScheduleKnockTasks;
+    g_oUnk80128100.Get(0x26)->Unk7F1C27E4(0x26, s_aASyndicateGruntScheduleRecoilTasks, 2, pKnockList, 9, "GruntSchedule_Recoil");
+    g_oUnk80128100.Get(0x27)->Unk7F1C27E4(0x27, s_aASyndicateGruntScheduleKnockDownTasks, 2, pKnockList, 9, "GruntSchedule_KnockDown");
 }
 
 void ASyndicateGruntSchedule::DeinitialiseClass() {}
 
 TBOOL ASyndicateGruntSchedule::Unk7F1C0EC0(TINT a_iUnk)
 {
-    m_pUnk18->m_fUnkC = 0.01f;
+    m_pUnk18->m_fUnkC = 0.0f;
     switch (a_iUnk) {
-    case 0x38: {
-        if (Unk7F0CCEA0())
-            return TFALSE;
-        TVector4 oPoint;
-        ((ASyndicateGruntBehaviour *)m_pUnk20)->Unk67(&oPoint, 0);
-        if (((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oPoint, TNULL, -1.0f, 0))
-            return TFALSE;
-        ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
-        ((ASyndicateGrunt *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C = 1;
-        return TTRUE;
+    case 0x38:
+        if (!Unk7F0CCEA0()) {
+            TVector4 oPoint;
+            ((ASyndicateGruntBehaviour *)m_pUnk20)->Unk67(&oPoint, 0);
+            if (!m_pUnk24->Unk7F1BD1FC(oPoint, TNULL, 0.01f, 0)) {
+                m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0x38);
+                ((ASyndicateGrunt *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C = 1;
+                return TTRUE;
+            }
+        }
+        break;
+    case 0x39: {
+        TBOOL bResult = AEnemySchedule::Unk7F1C0EC0(5);
+        if (bResult == TTRUE)
+            m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0x39);
+        return bResult;
     }
-    case 0x3A: {
-        ((ASyndicateGrunt *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C = 0;
+    case 0x3A:
+        static_cast<ASyndicateGrunt *>((ANTCharEntity *)m_pUnk0C)->m_iUnk40C = 0;
         return TTRUE;
-    }
     case 0x3B:
     case 0x3C:
-        ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+        m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk);
         return TTRUE;
-    case 0x39: {
-        TINT iResult = AEnemySchedule::Unk7F1C0EC0(5);
-        if (iResult == 1)
-            ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
-        return iResult;
+    default:
+        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
     }
-    }
-    return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+    return TFALSE;
 }
 
 void ASyndicateGruntSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
@@ -105,42 +107,40 @@ void ASyndicateGruntSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x38:
     case 0x3A:
         Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
+        break;
     case 0x9:
     case 0x3C:
         if (Unk7F0C7660())
-            Unk7F1C0C58(a_iUnk, 0);
+            Unk7F1C0C58(a_iUnk, TFALSE);
         else
             ((AEnemyBehaviour *)m_pUnk20)->Unk7F0C15AC(0);
-        return;
+        break;
     case 0x3B: {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-        if (pEntity->Unk7F084624() != 0x21 || (pEntity->m_ucUnkB8 & 1))
+        if (pEntity->Unk7F084624() != 0x21 || (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1))
             Unk7F1C0C58(0x3B, TFALSE);
-        return;
+        break;
     }
     case 0x39:
         if (Unk7F0C7660())
-            Unk7F1C0C58(a_iUnk, 0);
+            Unk7F1C0C58(a_iUnk, TFALSE);
         // Fall through: both tasks hand the delta time to the base class.
     case 0x37:
-        AEnemySchedule::Unk7F1C1A70(a_fDeltaTime);
-        return;
+        AAISchedule::Unk7F1C1A70(a_fDeltaTime);
+        break;
     case 0xF: {
-        TFLOAT fTime = ((AEnemyBehaviour *)m_pUnk20)->Unk7F0C3568();
-        TFLOAT fLimit = g_pUnk80195B7C->m_pUnkC->m_fUnk4;
-        TBOOL bDone = (fTime <= fLimit * fLimit && fTime >= 0.5f);
-        if (!bDone) {
-            TUnk7F1C2810 *pManager = m_pUnk18;
-            if (!(pManager->Unk7F0E8424() > 0.5f && pManager->m_fUnkC > pManager->Unk7F0E8424()))
-                return;
-        }
-        TINT iTask = m_pUnk18->m_pUnk4 ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1;
-        Unk7F1C0C58(iTask, 0);
-        return;
+        TFLOAT fDistance = ((AEnemyBehaviour *)m_pUnk20)->Unk7F0C3568();
+        TFLOAT fRange = g_pUnk80195B7C->m_pUnkC->m_fUnk4;
+        TBOOL bInRange = TFALSE;
+        if (!(fDistance > fRange * fRange))
+            bInRange = fDistance >= 0.0f;
+        if (bInRange || (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())))
+            Unk7F1C0C58(m_pUnk18->GetCurrentTask(), TFALSE);
+        break;
     }
     default:
         AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        break;
     }
 }
 
@@ -176,26 +176,30 @@ TFLOAT ASyndicateGruntSchedule::Unk7F0C7600()
             return g_pUnk80195B7C->m_pUnk8->m_fUnk4;
         case 7:
             return g_pUnk80195B7C->m_pUnk8->m_fUnk0;
+        default:
+            return 0.5f;
         }
-        break;
     case 1:
         switch (pChar->m_iUnk174) {
         case 6:
             return g_pUnk80195B7C->m_pUnk8->m_fUnk14;
         case 7:
             return g_pUnk80195B7C->m_pUnk8->m_fUnk0;
+        default:
+            return 0.5f;
         }
-        break;
     case 2:
         switch (pChar->m_iUnk174) {
         case 6:
             return g_pUnk80195B7C->m_pUnk8->m_fUnk4;
         case 7:
             return g_pUnk80195B7C->m_pUnk8->m_fUnk8;
+        default:
+            return 0.5f;
         }
-        break;
+    default:
+        return 0.5f;
     }
-    return -1.0f;
 }
 
 void *ASyndicateGruntSchedule::Unk7F1C1D6C(TINT a_iUnk)
@@ -208,7 +212,7 @@ void *ASyndicateGruntSchedule::Unk7F1C1D6C(TINT a_iUnk)
     return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
 }
 
-TFLOAT ASyndicateGruntSchedule::StrippedHalf() { return 0.5f; }
+TFLOAT ASyndicateGruntSchedule::StrippedNegOne() { return -1.0f; }
 
 TUnk7F1C27E4Table<6> g_oUnk80128100;
 
