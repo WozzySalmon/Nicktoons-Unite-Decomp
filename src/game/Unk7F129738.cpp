@@ -371,9 +371,13 @@ TUnk7F12AB08::TUnk7F12AB08(TUnk7F12AA80 *a_pList, TUnk7F12AAE0 *a_pIndex)
     m_pList = a_pList;
 }
 
+// The stack's Push and Pop are written out after the manager's functions.
+template<> void TUnk7F12AD64List::Push(TUnk7F129738 *const &a_rItem);
+template<> TUnk7F129738 *&TUnk7F12AD64List::Pop();
+
 TUnk7F12AB84::TUnk7F12AB84()
+    : m_oList(-1)
 {
-    m_oList.m_iCount = -1;
     Unk7F12AC20();
 }
 
@@ -386,9 +390,8 @@ void TUnk7F12AB84::Unk7F12AC20()
 {
     TUINT32 i = 0;
     do {
-        TUnk7F129738 *pObj = new (TMalloc(0x90, TNULL, TNULL, -1)) TUnk7F129738(&lbl_80196C24, 0, TVector4::VEC_ZERO);
-        TUnk7F129738 **ppObj = &pObj;
-        m_oList.Unk7F12AD64(ppObj);
+        TUnk7F129738 *pObj = new TUnk7F129738(&lbl_80196C24, TNULL, TVector4::VEC_ZERO);
+        m_oList.Push(pObj);
         i++;
     } while (i <= 0x17);
 }
@@ -397,35 +400,32 @@ void TUnk7F12AB84::Unk7F12AC94()
 {
     TUINT32 i = 0;
     do {
-        TUnk7F129738 **ppObj = m_oList.Unk7F12AD8C();
-        if (*ppObj != TNULL)
-            delete *ppObj;
+        TUnk7F129738 *&rpObj = m_oList.Pop();
+        if (rpObj != TNULL)
+            delete rpObj;
         i++;
     } while (i <= 0x17);
 }
 
 TUnk7F129738 *TUnk7F12AB84::Unk7F12ACFC()
 {
-    return *m_oList.Unk7F12AD8C();
+    return m_oList.Pop();
 }
 
 void TUnk7F12AB84::Unk7F12AD24(TUnk7F129738 *a_pObj)
 {
     a_pObj->Unk7F129E50();
-    m_oList.Unk7F12AD64(&a_pObj);
+    m_oList.Push(a_pObj);
 }
 
-void TUnk7F12AD64List::Unk7F12AD64(TUnk7F129738 *const *a_ppItem)
+template<> void TUnk7F12AD64List::Push(TUnk7F129738 *const &a_rItem)
 {
-    TINT i = ++m_iCount;
-    if (i <= 0x17)
-        m_apItems[i] = *a_ppItem;
+    m_iTop++;
+    if (m_iTop <= 0x17)
+        m_aItems[m_iTop] = a_rItem;
 }
 
-TUnk7F129738 **TUnk7F12AD64List::Unk7F12AD8C()
+template<> TUnk7F129738 *&TUnk7F12AD64List::Pop()
 {
-    TINT i = m_iCount;
-    TUnk7F129738 **ppResult = &m_apItems[i];
-    m_iCount = i - 1;
-    return ppResult;
+    return m_aItems[m_iTop--];
 }

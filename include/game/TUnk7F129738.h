@@ -27,7 +27,7 @@ public:
     TUnk7F022F6C *m_pUnk0C;   // 0xC: the named animation sets
     TUnk7F022F6C *m_pUnk10;   // 0x10
     TUINT8 m_aUnk14[0xC];     // 0x14..0x1F
-    TMatrix44 m_oMatrix20;    // 0x20..0x5F; its translation row is at 0x50
+    TMatrix44 m_oMatrix20 __attribute__((aligned(16))); // 0x20..0x5F (the original's matrix is 16-aligned, so the class is 0x90 bytes); its translation row is at 0x50
     TUnk8019599CInner *m_pUnk60; // 0x60: the level settings
     TFLOAT m_fUnk64;          // 0x64: time left before the enemies are gathered
     TFLOAT m_fUnk68;          // 0x68: time since the last gathering

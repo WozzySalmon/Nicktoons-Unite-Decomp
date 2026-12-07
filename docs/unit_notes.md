@@ -17688,3 +17688,14 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   for (it = Begin(); it != End(); ++it) it->Unk04();` then the clear, and
   `Unk7F015F14` is `m_apNodes[i]->Unk7F015C28(); delete m_apNodes[i];`:
   all VERIFIED.
+
+### game/Unk7F129738: the DoodleBob pool is a TStack
+
+- The manager's 24-entry list at +8 is `TStack<TUnk7F129738 *, 24>`
+  (constructed with -1); the unit holds its `Push` (bound 0x17) and `Pop`
+  (renamed from `TUnk7F12AD64List::Unk7F12AD64`/`Unk7F12AD8C`; `Pop` now
+  verifies). The fill loop uses a plain `new TUnk7F129738(...)` (no null
+  test) and matches once `m_oMatrix20` is 16-aligned (the class is 0x90
+  bytes, its vptr at 0x88). Its call still names the constructor with an
+  owner pointer while symbols.txt has `__12TUnk7F129738P9TPString8iRC8TVector4`
+  (the constructor does not verify yet, so the name stays).
