@@ -18190,3 +18190,20 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   implicit one was emitted at the end), source order 7760, Unk9, 6200, 7858,
   Unk68, Unk67, 7F64, a `-1.0f` stripped stand-in, then `Unk7F1B9C14` as an
   `inline` (the original emits it after the static initialiser).
+
+### AZombieBehaviour (Unk7F1B7760, Unk7F1B833C and Unk7F1B9C20 verified)
+
+- Slot 21 (`Unk7F1B7760`): the schedule is found with the usual
+  `FindComponent<AAISchedule>()`; the old hand-written list walk compiled to
+  different code.
+- Slot 66 (`Unk7F1B833C`): the enemy flag is `static_cast<AEnemy *>(entity)
+  ->m_iUnk2B4` (0x2C4 on the entity, with the null-checked -0x10 cast); the old
+  source read 0x2B4 straight from the ANTCharEntity pointer. The class tests
+  are the inline `IsA(&X::ms_oClass)`.
+- Slot 39 (`Unk7F1B9C20`): every case calls `m_pUnk0C->Unk7F084810(state,
+  -1.0f)` itself (six of the tails are cross-jumped together; case 4 keeps its
+  own call). Case 4's value is `fDistance <= fRange * fRange` (a plain
+  comparison value: `cror` + `mfcr`).
+- `Unk7F1A69F4` still differs only by where `li r3,0x84` is scheduled
+  (before the range load here, after the `fcmpu` in the original); moving the
+  assignment or splitting the test did not change it.

@@ -41,20 +41,7 @@ void AZombieBehaviour::Unk7F1B7760()
         else
             iUnk = Unk7F1A69F4();
 
-        // The owner's component list contains schedules; the first schedule
-        // gets the value computed above.
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-        T2GenericSList::Node *pNode = pEntity->m_oComponentList.m_oRoot.Next();
-        T2GenericSList::Node *pEnd = &pEntity->m_oComponentList.m_oRoot;
-        AAISchedule *pFound = TNULL;
-        TClass *pClass = &AAISchedule::ms_oClass;
-        while (pNode != pEnd) {
-            pFound = static_cast<AAISchedule *>(pNode);
-            if (pFound->GetClass()->IsA(pClass))
-                break;
-            pNode = pNode->Next();
-        }
-        pFound->Unk7F1C1548(iUnk);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(iUnk);
     }
 }
 
@@ -95,45 +82,31 @@ TINT AZombieBehaviour::Unk7F1A69F4()
 }
 TINT AZombieBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
 {
-    ANTWorldEntity *pOwner;
-    TINT iState;
-    TFLOAT fTime;
     switch (a_iArg2) {
     case 0x26:
     case 0xF:
-        pOwner = (ANTWorldEntity *)m_pUnk0C;
-        iState = 2;
-        fTime = -1.0f;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(2, -1.0f);
         break;
     case 0x6:
     case 0x9:
-        pOwner = (ANTWorldEntity *)m_pUnk0C;
-        iState = 3;
-        fTime = -1.0f;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(3, -1.0f);
         break;
     case 0x95:
-        pOwner = (ANTWorldEntity *)m_pUnk0C;
-        iState = 0x72;
-        fTime = -1.0f;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x72, -1.0f);
         break;
     case 0x96:
-        pOwner = (ANTWorldEntity *)m_pUnk0C;
-        iState = 0x71;
-        fTime = -1.0f;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x71, -1.0f);
         break;
     case 0x98:
-        pOwner = (ANTWorldEntity *)m_pUnk0C;
-        iState = 0x4E;
-        fTime = -1.0f;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x4E, -1.0f);
         break;
     case 0x97:
-        pOwner = (ANTWorldEntity *)m_pUnk0C;
-        iState = 0x73;
-        fTime = -1.0f;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x73, -1.0f);
         break;
     case 0x4: {
         AZombieBase *pZombie = Unk7F1A67DC();
         TBOOL bBusy = pZombie->m_oSpawn.m_iType != -1 || pZombie->m_pGhost != TNULL;
+        TINT iState;
         if (bBusy) {
             iState = 0;
         } else {
@@ -144,14 +117,10 @@ TINT AZombieBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
                 iState = fDistance <= fRange * fRange;
             }
         }
-        pOwner = (ANTWorldEntity *)m_pUnk0C;
-        fTime = -1.0f;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(iState, -1.0f);
         break;
     }
-    default:
-        return 1;
     }
-    pOwner->Unk7F084810(iState, fTime);
     return 1;
 }
 
@@ -179,19 +148,14 @@ TINT AZombieBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)
 {
     AZombieBase *pOwner = Unk7F1A67DC();
     TBOOL bBusy = pOwner->m_oSpawn.m_iType != -1 || pOwner->m_pGhost != TNULL;
-    TObject *pObject = static_cast<TObject *>(a_pEntity);
-    TClass *pClass;
     if (bBusy) {
-        pClass = &APlayerEntity::ms_oClass;
-        if (pObject->GetClass()->IsA(pClass))
+        if (a_pEntity->IsA(&APlayerEntity::ms_oClass))
             return 1;
-        pClass = &AEnemy::ms_oClass;
-        if (pObject->GetClass()->IsA(pClass))
-            return a_pEntity->m_iUnk2B4;
+        if (a_pEntity->IsA(&AEnemy::ms_oClass))
+            return static_cast<AEnemy *>(a_pEntity)->m_iUnk2B4;
     } else {
-        pClass = &AEnemy::ms_oClass;
-        if (pObject->GetClass()->IsA(pClass))
-            return a_pEntity->m_iUnk2B4 ^ 1;
+        if (a_pEntity->IsA(&AEnemy::ms_oClass))
+            return static_cast<AEnemy *>(a_pEntity)->m_iUnk2B4 ^ 1;
     }
     return 0;
 }
