@@ -55,7 +55,7 @@ public:
         TINT iEnd = Size() - 1;
         while (iStart <= iEnd) {
             TINT iMiddle = (iStart + iEnd) / 2;
-            TINT iResult = SortResults()(a_rcValue, m_pData[iMiddle]);
+            TINT iResult = -SortResults()(m_pData[iMiddle], a_rcValue);
             if (iResult < 0) {
                 iEnd = iMiddle - 1;
             } else if (iResult > 0) {
@@ -64,8 +64,8 @@ public:
                 for (iMiddle--; iMiddle >= iStart && SortResults()(m_pData[iMiddle], a_rcValue) == 0; iMiddle--)
                     ;
                 Iterator oFound;
-                oFound.m_iIndex = iMiddle + 1;
                 oFound.m_poArray = this;
+                oFound.m_iIndex = iMiddle + 1;
                 return oFound;
             }
         }

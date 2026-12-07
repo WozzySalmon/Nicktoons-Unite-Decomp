@@ -19471,3 +19471,12 @@ copies differ and are not merged (75-85 instructions).
   its own statement (`pSpec = new ...; AddPropertySpec(...)`, so the name
   string is released before the insert) and counts the sort hint from 0
   with `iSortHint++`.
+- `TSortedArray::Find` compares like `FindInsertionPoint`:
+  `-SortResults()(m_pData[iMiddle], a_rcValue)` (with integer keys both forms
+  compile the same, so the verified users did not tell them apart), and the
+  found iterator sets `m_poArray` before `m_iIndex`.
+  `TGUIDeserialisable::FindPropertyInfo` verifies (was 72%): a key
+  `TGUIPropertySpecSimple`, `Find(&oKey)` on the ordered set, then
+  `PropertySet::Iterator end = GetPropertyInfoSet()->End();
+  if (it.Index() != end.Index()) return *it; return TNULL;`. AAbilityPod's
+  `Unk7F11FFF4` and `fn_7F1C5104`/`fn_7F1C5268` moved closer.

@@ -33,37 +33,11 @@ TBOOL TGUIDeserialisable::SetProperty(const TPString8 &a_rName, const PPropertyV
 const TGUIPropertySpec *TGUIDeserialisable::FindPropertyInfo(const TPString8 &a_rName) const
 {
     TGUIPropertySpecSimple oKey(a_rName);
-    PropertySet *pOrderedSet = GetPropertyInfoOrderedSet();
-    TGUIPropertySpec::Comparator oComparator;
-
-    TINT iLow = 0;
-    TINT iHigh = pOrderedSet->Size() - 1;
-    TINT iIndex = -1;
-
-    while (iLow <= iHigh) {
-        TINT iMiddle = (iLow + iHigh) / 2;
-        TINT iCompare = oComparator((*pOrderedSet)[iMiddle], &oKey);
-
-        if (iCompare < 0) {
-            iHigh = iMiddle - 1;
-        }
-        else if (iCompare > 0) {
-            iLow = iMiddle + 1;
-        }
-        else {
-            iIndex = iMiddle - 1;
-            while (iIndex >= iLow && oComparator((*pOrderedSet)[iIndex], &oKey) == 0)
-                iIndex--;
-            iIndex++;
-            break;
-        }
-    }
-
-    PropertySet::Iterator it = PropertySet::Iterator(iIndex, pOrderedSet);
+    OrderedPropertySet::Iterator it =
+        static_cast<OrderedPropertySet *>(GetPropertyInfoOrderedSet())->Find(&oKey);
     PropertySet::Iterator end = GetPropertyInfoSet()->End();
-    if (it != end)
+    if (it.Index() != end.Index())
         return *it;
-
     return TNULL;
 }
 
