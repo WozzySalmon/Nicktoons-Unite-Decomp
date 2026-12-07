@@ -33,10 +33,8 @@ public:
     TUINT32 m_uiUnk50;    // 0x50: flags (world) / skeleton pointer (skin)
     TMaterial *m_pUnk54;  // 0x54
     TVector3 m_oUnk58;     // 0x58: ambient/skin colour
-    TFLOAT m_afUnk64[3];  // 0x64: the renderer's light colour, first row
-    TFLOAT m_fUnk70;      // 0x70
-    TFLOAT m_fUnk74;      // 0x74
-    TFLOAT m_fUnk78;      // 0x78
+    TVector3 m_oUnk64;    // 0x64: the renderer's light colour, first row
+    TVector3 m_oUnk70;    // 0x70: the light direction's first row (effects meshes)
     TUINT8 m_auiUnk7C;    // 0x7C: a single alpha byte (stb/lbz in both users)
 };
 

@@ -355,17 +355,17 @@ TBOOL AWorldMeshHAL::Render()
 
     pPacket->m_uiUnk50 = pContext->m_eFlags;
     pPacket->m_oUnk58.Set(pContext->m_AmbientColor.x, pContext->m_AmbientColor.y, pContext->m_AmbientColor.z);
-    pPacket->m_afUnk64[0] = pRenderer->m_LightColour.m_f11;
-    pPacket->m_afUnk64[1] = pRenderer->m_LightColour.m_f12;
-    pPacket->m_afUnk64[2] = pRenderer->m_LightColour.m_f13;
+    pPacket->m_oUnk64.x = pRenderer->m_LightColour.m_f11;
+    pPacket->m_oUnk64.y = pRenderer->m_LightColour.m_f12;
+    pPacket->m_oUnk64.z = pRenderer->m_LightColour.m_f13;
 
     if (iClip == 0) {
-        pPacket->m_fUnk70 = 1.0f;
+        pPacket->m_oUnk70.x = 1.0f;
     } else {
-        pPacket->m_fUnk70 = 0.0f;
+        pPacket->m_oUnk70.x = 0.0f;
     }
-    pPacket->m_fUnk74 = 0.0f;
-    pPacket->m_fUnk78 = 0.0f;
+    pPacket->m_oUnk70.y = 0.0f;
+    pPacket->m_oUnk70.z = 0.0f;
     pPacket->m_auiUnk7C = (TUINT8)(pContext->m_fUnk3B0 * 255.0f);
     return TTRUE;
 }
@@ -381,7 +381,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     TMutexLock oLock(lbl_801957EC);
 
     if (lbl_80195808 != 0) {
-        if (pPacket->m_fUnk70 != 0.0f)
+        if (pPacket->m_oUnk70.x != 0.0f)
             Unk8003E870(1);
         else
             Unk8003E870(0);

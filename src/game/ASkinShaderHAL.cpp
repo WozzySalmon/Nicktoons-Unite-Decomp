@@ -358,9 +358,9 @@ TBOOL ASkinMeshHAL::Render()
 
     pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
     pPacket->m_oUnk58.Set(pContext->m_AmbientColor.x, pContext->m_AmbientColor.y, pContext->m_AmbientColor.z);
-    pPacket->m_afUnk64[0] = pRenderer->m_LightColour.m_f11;
-    pPacket->m_afUnk64[1] = pRenderer->m_LightColour.m_f12;
-    pPacket->m_afUnk64[2] = pRenderer->m_LightColour.m_f13;
+    pPacket->m_oUnk64.x = pRenderer->m_LightColour.m_f11;
+    pPacket->m_oUnk64.y = pRenderer->m_LightColour.m_f12;
+    pPacket->m_oUnk64.z = pRenderer->m_LightColour.m_f13;
     pPacket->m_auiUnk7C = (TUINT8)(TINT)(pContext->m_fUnk3B0 * 255.0f);
 
     s_oSkinMatrix = pContext->m_oWorldViewMatrix;
@@ -412,7 +412,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
     // The packet's three floats at 0x70 are a direction here, rotated into
     // view space.
     TVector3 vDir;
-    TMatrix44::RotateVector(vDir, s_oSkinMatrix, *(const TVector3 *)&pOriginal->m_fUnk70);
+    TMatrix44::RotateVector(vDir, s_oSkinMatrix, pOriginal->m_oUnk70);
     vDir.x *= 1000000.0f;
     vDir.y = -vDir.y * 1000000.0f;
     vDir.z = -vDir.z * 1000000.0f;

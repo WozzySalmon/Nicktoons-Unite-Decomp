@@ -162,9 +162,30 @@ void AFXMaterialHAL::Unk7F050114(void *a_pUnk, TINT /*a_iUnk*/)
     }
 }
 
+// Puts the material in the shader's order table for its blend mode.
 void AFXMaterialHAL::SetBlendMode(AFXMaterial::BLENDMODE a_eBlendMode)
 {
-    // Not decompiled yet: the original is 0xCC bytes.
+    switch (a_eBlendMode) {
+    case 0:
+        Unk7F050114(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk34, 0);
+        break;
+    case 1:
+        Unk7F050114(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk48, 0);
+        break;
+    case 2:
+        Unk7F050114(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk5C, 0);
+        break;
+    case 3:
+        Unk7F050114(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk48, 0);
+        break;
+    case 4:
+        Unk7F050114(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk48, 0);
+        break;
+    case 5:
+        Unk7F050114(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk48, 0);
+        break;
+    }
+    AFXMaterial::SetBlendMode(a_eBlendMode);
 }
 
 void AFXMaterialHAL::Unk7F050240(TINT a_iUnk)
@@ -216,7 +237,21 @@ void Unk7F050810(TUnk7F050818 *p)
 
 TBOOL AFXMeshHAL::Render()
 {
-    // Not decompiled yet: the original is 0x168 bytes.
+    TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
+    TRenderContext *pContext = pRenderer->GetCurrentContext();
+    if (!(lbl_80195824 < pContext->m_fUnk3B0))
+        return TTRUE;
+
+    TRegMaterial *pReg = (TRegMaterial *)m_pMaterial->m_pRegMaterial;
+    TRenderPacket *pPacket = pReg->AddRenderPacket(this);
+    pPacket->SetModelViewMatrix(pContext->m_oModelViewMatrix);
+    pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
+    pPacket->m_oUnk58 = pContext->m_AmbientColor.AsVector3();
+    pPacket->m_oUnk64 = pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT);
+    pPacket->m_oUnk70 = pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT);
+    pPacket->m_auiUnk7C = (TUINT8)(pContext->m_fUnk3B0 * 255.0f);
+    s_aUnk800EF800 = pContext->m_oWorldViewMatrix;
+    return TTRUE;
 }
 
 void AFXShaderHAL::Render(void *a_pRenderPacket)

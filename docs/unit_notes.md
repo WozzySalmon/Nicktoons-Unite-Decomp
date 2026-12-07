@@ -17415,3 +17415,8 @@ original's order. Not changed:
   `fEnd`, `fFar` (TUnk7F055728's 0x14), then the `GXColor` aggregate, then
   the call with the locals. Reading them in the call's argument list
   schedules the loads after the colour code.
+
+### game/Unk7F04F9F8 (AFXMaterialHAL::SetBlendMode, AFXMeshHAL::Render)
+- `AFXMaterialHAL::SetBlendMode` matches as a `switch` with one case per mode (0..5), each calling `Unk7F050114(&AFXShaderHAL->m_oUnk34/48/5C, 0)` (0 uses 0x34, 2 uses 0x5C, 1/3/4/5 use 0x48), then `AFXMaterial::SetBlendMode`. Writing the cases separately lets ProDG cross-jump them into the original's layout.
+- `AFXMeshHAL::Render` is written (90 vs 90, 22 differ): only the registers of the three 12-byte vector copies (packet 0x58/0x64/0x70 from the context's ambient colour and the first rows of the renderer's light colour and light direction) and of the 255.0f load differ. Tried `AsVector3`/`AsBasisVector3`/`AsBasisVector4().AsVector3()`/casts, the alpha store before or after the world-view copy, and `255.0f * x`: no change. The permuter can't run on it (its only result was a broken file).
+- `TRenderPacket` 0x64 and 0x70 are now `TVector3` (`m_oUnk64`, `m_oUnk70`); the skin and world shaders' uses compile the same.
