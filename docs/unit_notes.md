@@ -16404,3 +16404,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `Unk5` ends `if (... != 2 || GetOwner() != Unk7F0892CC()) return 1; return 2;`:
   the original's block order (`li r3, 1; b end` then `li r3, 2`) comes from the
   early return of 1; `if (a && b) return 2; return 1;` puts the 2 first.
+
+## Unk7F1F6434
+
+- `Start` verifies once `config.yml` adds the `@ha` relocation at 0x7F1F6530
+  (both branches load `lbl_800A0688`'s high half; the shared `@l` is after the
+  join, so dtk left a raw `lis r9, 0x800a`).
+- `Update` (8 off): the shrinking-scale branch loads 0.75 before 1.0 and puts
+  1.0 in f0; operand orders of `(1 - (t - 0.25) * k) * 0.75 + 0.25` and a
+  permuter run did not change it.

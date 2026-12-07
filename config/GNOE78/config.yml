@@ -55,3 +55,8 @@ add_relocations:
 - source: .vmtext:0x7F0BE670
   type: ha
   target: lbl_8005C71C
+# TUnk7F1F6434::Start: both branches load lbl_800A0688's @ha into r9 and the
+# shared @l is after the join, so dtk misses the first one.
+- source: .vmtext:0x7F1F6530
+  type: ha
+  target: lbl_800A0688
