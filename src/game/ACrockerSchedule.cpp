@@ -13,8 +13,8 @@
 // The task table at 0x80197ECC is built by another unit; these two small
 // constants are defined here, as the original's sda21 accesses show.
 extern const TUnk7F1C2378Pair lbl_80197ECC[] __asm__("lbl_80197ECC");
-extern const TUnk7F1C2378Pair lbl_80197ED4[] __asm__("lbl_80197ED4");
-extern const TINT lbl_80197EDC[] __asm__("lbl_80197EDC");
+extern const TINT lbl_80197ED4[2] __asm__("lbl_80197ED4");
+extern const TINT lbl_80197EDC[1] __asm__("lbl_80197EDC");
 
 // The task tables for the fourteen schedules, in .rodata order.
 static const TUnk7F1C2378Pair s_aCrockerFallTasks[5] = {
@@ -70,18 +70,6 @@ static const TINT s_aCrockerInterruptTasks[13] = {
 
 // The schedule names, each with its original label so that the compiler
 // emits one address per name (not a common .rodata base register).
-static const char s_szCrockerFall[] = "Crocker_Fall";
-static const char s_szCrockerSpawnGrunts[] = "Crocker_SpawnGrunts";
-static const char s_szCrockerPattern1[] = "Crocker_Pattern1";
-static const char s_szCrockerPattern2[] = "Crocker_Pattern2";
-static const char s_szCrockerPattern3[] = "Crocker_Pattern3";
-static const char s_szCrockerRecoil[] = "Crocker_Recoil";
-static const char s_szCrockerStage1A[] = "Crocker_Stage1PatternA";
-static const char s_szCrockerStage1B[] = "Crocker_Stage1PatternB";
-static const char s_szCrockerStage2A[] = "Crocker_Stage2PatternA";
-static const char s_szCrockerStage2B[] = "Crocker_Stage2PatternB";
-static const char s_szCrockerStage3A[] = "Crocker_Stage3PatternA";
-static const char s_szCrockerStage3B[] = "Crocker_Stage3PatternB";
 
 TClass *ACrockerSchedule::GetClass() const { return &ms_oClass; }
 TObject *ACrockerSchedule::CreateTObject() { return new ACrockerSchedule(); }
@@ -89,21 +77,23 @@ TObject *ACrockerSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pP
 
 void ACrockerSchedule::InitialiseClass()
 {
+    const char *pszFall = "Crocker_Fall";
     g_oUnkCrockerScheduleTable.m_iUnk0 = 0x90;
-    g_oUnkCrockerScheduleTable.Get(0x90)->Unk7F1C27E4(0x90, s_aCrockerFallTasks, 5, TNULL, 0, s_szCrockerFall);
-    g_oUnkCrockerScheduleTable.Get(0x91)->Unk7F1C27E4(0x91, s_aCrockerFallTasks2, 3, TNULL, 0, s_szCrockerFall);
-    g_oUnkCrockerScheduleTable.Get(0x92)->Unk7F1C27E4(0x92, s_aCrockerSpawnTasks, 2, lbl_80197ED4, 2, s_szCrockerSpawnGrunts);
-    g_oUnkCrockerScheduleTable.Get(0x93)->Unk7F1C27E4(0x93, s_aCrockerPattern1Tasks, 8, lbl_80197ED4, 2, s_szCrockerPattern1);
-    g_oUnkCrockerScheduleTable.Get(0x94)->Unk7F1C27E4(0x94, s_aCrockerPattern3Tasks, 2, lbl_80197ED4, 2, s_szCrockerPattern1);
-    g_oUnkCrockerScheduleTable.Get(0x95)->Unk7F1C27E4(0x95, lbl_80197ECC, 1, TNULL, 0, s_szCrockerPattern2);
-    g_oUnkCrockerScheduleTable.Get(0x96)->Unk7F1C27E4(0x96, s_aCrockerStage1Tasks, 8, TNULL, 0, s_szCrockerPattern3);
-    g_oUnkCrockerScheduleTable.Get(0x97)->Unk7F1C27E4(0x97, s_aCrockerRecoilTasks, 2, lbl_80197EDC, 1, s_szCrockerRecoil);
-    g_oUnkCrockerScheduleTable.Get(0x98)->Unk7F1C27E4(0x98, s_aCrockerStage1Tasks2, 2, lbl_80197ED4, 2, s_szCrockerStage1A);
-    g_oUnkCrockerScheduleTable.Get(0x99)->Unk7F1C27E4(0x99, s_aCrockerStage1Tasks3, 6, lbl_80197ED4, 2, s_szCrockerStage1B);
-    g_oUnkCrockerScheduleTable.Get(0x9A)->Unk7F1C27E4(0x9A, s_aCrockerStage2Tasks, 6, lbl_80197ED4, 2, s_szCrockerStage2A);
-    g_oUnkCrockerScheduleTable.Get(0x9B)->Unk7F1C27E4(0x9B, s_aCrockerStage2Tasks2, 12, lbl_80197ED4, 2, s_szCrockerStage2B);
-    g_oUnkCrockerScheduleTable.Get(0x9C)->Unk7F1C27E4(0x9C, s_aCrockerStage3Tasks, 8, lbl_80197ED4, 2, s_szCrockerStage3A);
-    g_oUnkCrockerScheduleTable.Get(0x9D)->Unk7F1C27E4(0x9D, s_aCrockerStage3Tasks2, 2, lbl_80197ED4, 2, s_szCrockerStage3B);
+    g_oUnkCrockerScheduleTable.Get(0x90)->Unk7F1C27E4(0x90, s_aCrockerFallTasks, 5, TNULL, 0, pszFall);
+    g_oUnkCrockerScheduleTable.Get(0x91)->Unk7F1C27E4(0x91, s_aCrockerFallTasks2, 3, TNULL, 0, pszFall);
+    g_oUnkCrockerScheduleTable.Get(0x92)->Unk7F1C27E4(0x92, s_aCrockerSpawnTasks, 2, lbl_80197ED4, 2, "Crocker_SpawnGrunts");
+    const char *pszPattern1 = "Crocker_Pattern1";
+    g_oUnkCrockerScheduleTable.Get(0x93)->Unk7F1C27E4(0x93, s_aCrockerPattern1Tasks, 8, lbl_80197ED4, 2, pszPattern1);
+    g_oUnkCrockerScheduleTable.Get(0x94)->Unk7F1C27E4(0x94, s_aCrockerPattern3Tasks, 2, lbl_80197ED4, 2, pszPattern1);
+    g_oUnkCrockerScheduleTable.Get(0x95)->Unk7F1C27E4(0x95, lbl_80197ECC, 1, TNULL, 0, "Crocker_Pattern2");
+    g_oUnkCrockerScheduleTable.Get(0x96)->Unk7F1C27E4(0x96, s_aCrockerStage1Tasks, 8, TNULL, 0, "Crocker_Pattern3");
+    g_oUnkCrockerScheduleTable.Get(0x97)->Unk7F1C27E4(0x97, s_aCrockerRecoilTasks, 2, lbl_80197EDC, 1, "Crocker_Recoil");
+    g_oUnkCrockerScheduleTable.Get(0x98)->Unk7F1C27E4(0x98, s_aCrockerStage1Tasks2, 2, lbl_80197ED4, 2, "Crocker_Stage1PatternA");
+    g_oUnkCrockerScheduleTable.Get(0x99)->Unk7F1C27E4(0x99, s_aCrockerStage1Tasks3, 6, lbl_80197ED4, 2, "Crocker_Stage1PatternB");
+    g_oUnkCrockerScheduleTable.Get(0x9A)->Unk7F1C27E4(0x9A, s_aCrockerStage2Tasks, 6, lbl_80197ED4, 2, "Crocker_Stage2PatternA");
+    g_oUnkCrockerScheduleTable.Get(0x9B)->Unk7F1C27E4(0x9B, s_aCrockerStage2Tasks2, 12, lbl_80197ED4, 2, "Crocker_Stage2PatternB");
+    g_oUnkCrockerScheduleTable.Get(0x9C)->Unk7F1C27E4(0x9C, s_aCrockerStage3Tasks, 8, lbl_80197ED4, 2, "Crocker_Stage3PatternA");
+    g_oUnkCrockerScheduleTable.Get(0x9D)->Unk7F1C27E4(0x9D, s_aCrockerStage3Tasks2, 2, lbl_80197ED4, 2, "Crocker_Stage3PatternB");
 }
 
 void ACrockerSchedule::DeinitialiseClass() {}
