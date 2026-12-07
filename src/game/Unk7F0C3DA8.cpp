@@ -79,7 +79,6 @@ void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
 
 TUnk80195AE0::TUnk80195AE0()
 {
-    ms_pSingleton = this;
     m_iUnk1B4 = 0;
     new TUnk80195D50();
     new TUnk7F0C8CD0();

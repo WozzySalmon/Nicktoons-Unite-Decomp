@@ -30,7 +30,7 @@ public:
 // dry. AFlyThroughState sets m_iUnk1B4 to 1 on insertion and 0 on removal.
 class TUnk80195AE0 : public TSingleton<TUnk80195AE0> {
 public:
-    TUnk80195AE0() __asm__("fn_7F0C3DA8");
+    TUnk80195AE0();
     virtual ~TUnk80195AE0();
 
     // Loads the 9 TRB files the enemies' animations come from (fn_7F0C48FC), and frees them.

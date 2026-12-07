@@ -17798,3 +17798,6 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   into the entry's 0x10 word after building a default entry
   (`{-1, -1, 7, 0}, 5, 4, 0`) and copies the command through a temporary
   twice.
+- `TUnk80195AE0`'s constructor (game/Unk7F0C3DA8.cpp, `fn_7F0C3DA8`, now
+  `__12TUnk80195AE0`) doesn't set `ms_pSingleton` itself: the
+  `TSingleton` base constructor's store is the only one. VERIFIED.
