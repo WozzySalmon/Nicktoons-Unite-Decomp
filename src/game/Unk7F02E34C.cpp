@@ -617,12 +617,10 @@ TUnk7F02FA7C::~TUnk7F02FA7C()
 
 TBOOL TUnk7F02FA7C::Unk7F02FAC8()
 {
-    TUnk7F2ABEBCEntry *p = new TUnk7F2ABEBCEntry[4];
+    m_pEntries = new TUnk7F2ABEBCEntry[4];
     m_iCount = 4;
-    m_pEntries = p;
     m_iFlags = 1;
-    TBOOL b = (g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.m_bUnk9 ^ 1) != 0;
-    Unk7F02FCFC(b);
+    Unk7F02FCFC(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.m_bUnk9 == 1);
     return TTRUE;
 }
 

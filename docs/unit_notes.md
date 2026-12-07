@@ -17785,3 +17785,16 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   tree iterators 8 bytes apart in a 0x28 frame (by-value `Begin()`/`End()`
   temporaries of a real `T2RedBlackTree` iterator, likely); the stand-in
   pointer locals give 4 apart.
+- `APropTravelator::Unk7F1528A0` (game/Unk7F1522BC.cpp) reads its own
+  three-name table `lbl_800B81C0` (0xC bytes, after APropMiniGameTrigger's
+  `lbl_800B81B4`); indexing `lbl_800B81B4[3 + i]` gave the folded address
+  one instruction earlier. VERIFIED.
+- `TUnk7F02FA7C::Unk7F02FAC8` (game/Unk7F02E34C.cpp): `m_pEntries = new
+  TUnk7F2ABEBCEntry[4]; m_iCount = 4;` (the array pointer straight into the
+  member gives the original's register order) and
+  `Unk7F02FCFC(m_bUnk9 == 1)` (`xori; subfic; adde`). VERIFIED.
+- Left in game/Unk7F02E34C.cpp: `TUnk801956B4::Unk7F02E498` (31 vs 61)
+  never reads its `TINT` argument; the original stores the never-set r28
+  into the entry's 0x10 word after building a default entry
+  (`{-1, -1, 7, 0}, 5, 4, 0`) and copies the command through a temporary
+  twice.

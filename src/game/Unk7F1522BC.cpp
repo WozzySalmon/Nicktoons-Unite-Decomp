@@ -15,9 +15,9 @@
 
 extern T2GlobalAllocator lbl_80197624;
 
-// The travelator's "TriggerBy" names are entries 3..5 of the table
-// declared by APropMiniGameTrigger.
-extern const TCHAR *lbl_800B81B4[6];
+// The travelator's three "TriggerBy" names (the table after
+// APropMiniGameTrigger's).
+extern const TCHAR *lbl_800B81C0[3];
 
 // OPCODE's overlap test (its owner is in another unit).
 TBOOL Unk7F2913C4(TVector4 *a_p1, TVector4 *a_p2, TVector4 *a_p3, TVector4 *a_p4,
@@ -82,7 +82,7 @@ void APropTravelator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 TINT APropTravelator::Unk7F1528A0(const TCHAR *a_szName) const
 {
     for (TINT i = 0; i < 3; i++) {
-        if (TStringManager::String8CompareNoCase(lbl_800B81B4[3 + i], a_szName, -1) == 0)
+        if (TStringManager::String8CompareNoCase(lbl_800B81C0[i], a_szName, -1) == 0)
             return i;
     }
     return 0;
