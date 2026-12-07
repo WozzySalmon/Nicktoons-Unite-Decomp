@@ -43,8 +43,8 @@ public:
     TBOOL Unk7F1C6E40();
     // The per-frame update (Unk7F06ADE0 calls it).
     void Unk7F1C63F8(TFLOAT a_fDeltaTime) __asm__("fn_7F1C63F8");
-    TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1C653C");
-    void Unk7F1C7568() __asm__("fn_7F1C7568");
+    TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    void Unk7F1C7568();
     // Called with a controller when a device changes (game/AControllerRemovedState.cpp).
     void Unk7F1C5E64(TInputDeviceController *a_pController);
     void Unk7F1C60F4(TINT a_iValue);
@@ -68,6 +68,7 @@ public:
     static TVector4 &Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers);
     // The claim slot of a player nearest a position (-1 without the player).
     TINT Unk7F1C7450(TINT a_iPlayer, const TVector4 &a_rcPos);
+    void Unk7F1C7218(TINT a_iPlayer);
     // The player found near a_rPos (ACrocker aims its toy blast at it).
     APlayerEntity *Unk7F1C6644(const TVector4 &a_rPos, TBOOL a_bActive);
     // The number of players in play (unsigned: callers compare it with cmplwi).
@@ -80,7 +81,8 @@ public:
     // True when the player of controller a_iController has a_iUnk3A0 at 0x3A0 (5 means none).
     TBOOL Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0);
     // Tells controller a_iController that player a_iUnk3A0 is its choice.
-    void Unk7F1C6ED8(TINT a_iController, TINT a_iUnk3A0) __asm__("fn_7F1C6ED8");
+    void Unk7F1C6ED8(TINT a_iController, TINT a_iUnk3A0);
+    void Unk7F1C6ED4(TINT a_iPair);
     void Unk7F1C70C4();
     void Unk7F1C7650();
     // Sets the players that are not null (slots 0 to 3).

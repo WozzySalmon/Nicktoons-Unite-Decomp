@@ -188,6 +188,8 @@ TUnk80195D08::~TUnk80195D08()
 #include "game/APlayerEntity.h"
 #include "game/APlayerBehaviour.h"
 #include "game/TUnk80195D14.h"
+#include "game/AAINetwork.h"
+#include "game/APlayerInputComponent.h"
 
 TINT Unk7F1C5084() __asm__("fn_7F1C5084");
 
@@ -613,6 +615,93 @@ TINT TUnk80195D14::Unk7F1C7450(TINT a_iPlayer, const TVector4 &a_rcPos)
         iClosest = i;
     }
     return iClosest;
+}
+
+// Empty in the game (Unk7F1C6ED8 passes it which pair of players chose).
+void TUnk80195D14::Unk7F1C6ED4(TINT a_iPair)
+{
+}
+
+void TUnk80195D14::Unk7F1C6ED8(TINT a_iController, TINT a_iUnk3A0)
+{
+    if (a_iController == 5 || a_iUnk3A0 == 5)
+        return;
+    switch (a_iController) {
+    case 0:
+        if (a_iUnk3A0 == 1)
+            Unk7F1C6ED4(1);
+        else if (a_iUnk3A0 == 3)
+            Unk7F1C6ED4(2);
+        else
+            Unk7F1C6ED4(0);
+        break;
+    case 1:
+        if (a_iUnk3A0 == 0)
+            Unk7F1C6ED4(1);
+        else if (a_iUnk3A0 == 3)
+            Unk7F1C6ED4(4);
+        else
+            Unk7F1C6ED4(3);
+        break;
+    case 3:
+        if (a_iUnk3A0 == 0)
+            Unk7F1C6ED4(2);
+        else if (a_iUnk3A0 == 1)
+            Unk7F1C6ED4(4);
+        else
+            Unk7F1C6ED4(5);
+        break;
+    case 2:
+        if (a_iUnk3A0 == 0)
+            Unk7F1C6ED4(0);
+        else if (a_iUnk3A0 == 3)
+            Unk7F1C6ED4(5);
+        else
+            Unk7F1C6ED4(3);
+        break;
+    }
+    GetPlayer(a_iController)->Unk7F0A2E8C();
+    GetPlayer(a_iUnk3A0)->Unk7F0A2E8C();
+}
+
+extern TFLOAT lbl_80195D18 __asm__("lbl_80195D18");
+
+// Marks the AI nodes closest to a player (flag 0x80).
+void TUnk80195D14::Unk7F1C7218(TINT a_iPlayer)
+{
+    if (!AAINetwork::IsSingletonCreated())
+        return;
+    APlayerEntity *pPlayer = m_apPlayers[a_iPlayer];
+    if (pPlayer == TNULL)
+        return;
+    AAINetwork::ClosestNodes &rNodes =
+        AAINetwork::GetSingleton()->GetClosestNodes2(pPlayer->m_vTranslation, 5, lbl_80195D18, 0xFF);
+    AAINetwork::ClosestNodes::Iterator it;
+    AAINetwork::ClosestNodes::Iterator itEnd;
+    itEnd = rNodes.End();
+    for (it = rNodes.Begin(); it != itEnd; ++it)
+        it.Value().pNode->SetFlag(0x80);
+}
+
+void TUnk80195D14::Unk7F1C7568()
+{
+    for (TINT i = 0; i <= 3; i++) {
+        if (m_apPlayers[i] != TNULL)
+            m_apPlayers[i]->FindComponent<APlayerInputComponent>()->Unk7F0BC4B0();
+    }
+}
+
+// Passes an input event to the input component of the player whose
+// controller sent it.
+TBOOL TUnk80195D14::Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    TInputDevice *pSource = a_pEvent->m_pSource;
+    for (TINT i = 0; i <= 3; i++) {
+        if (pSource == (TInputDevice *)m_aiControllers[i])
+            return m_apPlayers[i]->FindComponent<APlayerInputComponent>()->Unk7F0BBD40(
+                a_iCommand, const_cast<TInputInterface::InputEvent *>(a_pEvent));
+    }
+    return TFALSE;
 }
 
 TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
