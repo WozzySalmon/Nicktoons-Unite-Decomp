@@ -2149,3 +2149,15 @@ m_p->F(g);` loads `g` before storing `m_p`, keeping the new pointer in a copy
 (`g_oColour.m_uiValue`), GCC 2.95 keeps the load after the store. A global
 set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
 .m_uiValue;`) keeps the dynamic initialiser and gives the scalar read.
+
+## An inline function's strings are written where it is defined
+
+A string literal in an inline member function goes into `.rodata` at the
+point where the compiler reads the function's definition, even when the
+function itself is emitted at the end of the file (an inline virtual that
+the unit's vtable needs). So the string's place among the other strings
+follows the `#include` order, while the function's place in the code
+follows the order of the out-of-class `inline` definitions. Every unit that
+includes the header gets the string, used or not. A function-local `static
+const` array is likewise written among that function's constants, while a
+file-level one is written at the end.
