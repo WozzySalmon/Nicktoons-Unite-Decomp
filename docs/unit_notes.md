@@ -19200,3 +19200,11 @@ copies differ and are not merged (75-85 instructions).
   the effect's height offset). The beam block has the same frame layout
   (and unused vector at 0x28) as the breakpoint handler's beam block, so
   both may be one inline in the original.
+- AWalker constructor (`__7AWalker`) verified, rewritten from the original.
+  The draft read three tuning values that are really constants:
+  `m_fUnk158 = 3.0f`, `m_fUnk15C = 6.0f`, and health `m_iUnk17C` comes from
+  `g_pUnk80195B1C->m_piUnk0[1]`. The seven counters and timers at
+  0xA50..0xA7C are init-list members (stored before `m_oUnkAD0` is built).
+  The AAIPathFinder lookup comes before the 0x158 block, the AMotorComponent
+  one after; bone lookups use the AFleabotBoss TRef + `TString8(name, TNULL)`
+  pattern.

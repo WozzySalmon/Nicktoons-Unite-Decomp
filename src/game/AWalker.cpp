@@ -82,74 +82,61 @@ static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 AWalker::AWalker()
     : AEnemyBoss(lbl_801972C8)
     , m_oUnk6F0(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), lbl_80197040, 1.5f, 2.5f, 0.57f)
+    , m_iUnkA50(0), m_iUnkA54(0), m_iUnkA6C(0), m_iUnkA70(0), m_iUnkA74(0), m_fUnkA78(-1.0f), m_fUnkA7C(-1.0f)
     , m_oUnkAD0(lbl_801972DC, g_pUnk80195B1C->m_pUnk10->m_fUnk04)
 {
-    m_iUnkA74 = 0;
-    m_iUnkA50 = 0;
-    m_iUnkA54 = 0;
-    m_iUnkA6C = 0;
-    m_iUnkA70 = 0;
-    m_fUnkA7C = -1.0f;
-    m_fUnkA78 = -1.0f;
-
-    static_cast<ANTCharEntity *>(this)->ANTWorldEntityAnimated::Unk7F08461C(1);
-    static_cast<ANTCharEntity *>(this)->Unk7F079494();
-    static_cast<ANTCharEntity *>(this)->Unk7F079564();
-    static_cast<ANTCharEntity *>(this)->Unk7F082720();
-    static_cast<ANTCharEntity *>(this)->Unk7F07A5C4(0);
-    TVector4 oColour(0.4f, 1.2f, 0.4f, 1.0f);
-    static_cast<ANTCharEntity *>(this)->Unk7F082B04(oColour);
-
-    T2GenericSList::Node *pNode = static_cast<ANTCharEntity *>(this)->m_oComponentList.m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &static_cast<ANTCharEntity *>(this)->m_oComponentList.m_oRoot;
-    AAIPathFinder *pFinder = TNULL;
-    while (pNode != pEnd) {
-        pFinder = static_cast<AAIPathFinder *>(static_cast<ANTEntityComponent *>(pNode));
-        if (pFinder->GetClass()->IsA(&AAIPathFinder::ms_oClass))
-            break;
-        pNode = pNode->Next();
+    ANTWorldEntityAnimated::Unk7F08461C(1);
+    Unk7F079494();
+    Unk7F079564();
+    Unk7F082720();
+    Unk7F07A5C4(0);
+    ANTCharEntity::Unk7F082B04(TVector4(0.4f, 1.2f, 0.4f, 1.0f));
+    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    {
+        ANTCharEntity *pChar = this;
+        pChar->m_fUnk158 = 3.0f;
+        pChar->m_fUnk15C = 6.0f;
+        pChar->m_iUnk17C = g_pUnk80195B1C->m_piUnk0[1];
+        m_iUnk180 = pChar->m_iUnk17C;
+        pChar->m_iUnk164 = 5;
     }
-    pFinder->m_iUnk1C = 4;
-
-    static_cast<ANTCharEntity *>(this)->m_fUnk158 = g_pUnk80195B1C->m_pUnk4->m_fUnk04;
-    static_cast<ANTCharEntity *>(this)->m_fUnk15C = g_pUnk80195B1C->m_pUnk4->m_fUnkC;
-    static_cast<ANTCharEntity *>(this)->m_iUnk17C = g_pUnk80195B1C->m_pUnk4->m_fUnk04;
-    m_iUnk180 = g_pUnk80195B1C->m_pUnk4->m_fUnk04;
-    static_cast<ANTCharEntity *>(this)->m_iUnk164 = 5;
-
-    pNode = static_cast<ANTCharEntity *>(this)->m_oComponentList.m_oRoot.Next();
-    AMotorComponent *pMotor = TNULL;
-    while (pNode != pEnd) {
-        pMotor = static_cast<AMotorComponent *>(static_cast<ANTEntityComponent *>(pNode));
-        if (pMotor->GetClass()->IsA(&AMotorComponent::ms_oClass))
-            break;
-        pNode = pNode->Next();
+    FindComponent<AMotorComponent>()->Unk13(0.6f);
+    ANTCharEntity *pChar = this;
+    m_oUnk84.Set(2, TFALSE);
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iBoneA58 = oModel->Unk7F05C1C0(TString8("c_r_foot", TNULL));
     }
-    pMotor->Unk13(0.6f);
-
-    m_iBoneA58 = GetBoneIndex(GetModel(static_cast<ANTCharEntity *>(this)).Get(), "c_r_foot");
-    m_iBoneA5C = GetBoneIndex(GetModel(static_cast<ANTCharEntity *>(this)).Get(), "c_l_finger0");
-    m_iBoneA60 = GetBoneIndex(GetModel(static_cast<ANTCharEntity *>(this)).Get(), "c_r_finger0");
-    m_iBoneA64 = GetBoneIndex(GetModel(static_cast<ANTCharEntity *>(this)).Get(), "c_l_hand");
-    m_iBoneA68 = GetBoneIndex(GetModel(static_cast<ANTCharEntity *>(this)).Get(), "c_head");
-
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iBoneA5C = oModel->Unk7F05C1C0(TString8("c_l_finger0", TNULL));
+    }
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iBoneA60 = oModel->Unk7F05C1C0(TString8("c_r_finger0", TNULL));
+    }
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iBoneA64 = oModel->Unk7F05C1C0(TString8("c_l_hand", TNULL));
+    }
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iBoneA68 = oModel->Unk7F05C1C0(TString8("c_head", TNULL));
+    }
     Unk7F0F5684();
     m_iStateAC8 = 0;
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(static_cast<ANTCharEntity *>(this), 1.5f);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 1.5f);
     {
-        TRef<AModelInstance> oModel(GetModel(static_cast<ANTCharEntity *>(this)));
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->Unk7F05D870();
     }
     {
-        TRef<AModelInstance> oModel(GetModel(static_cast<ANTCharEntity *>(this)));
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->Unk7F05D948(Unk7F5A44, this);
     }
-    static_cast<ANTCharEntity *>(this)->m_pUnk20->m_iUnk38 = 3;
-    static_cast<ANTCharEntity *>(this)->m_iUnk24 = lbl_80197CFC | 2;
-
-    void *pMem = TMalloc(0xB8, TNULL, TNULL, -1);
-    new (pMem) TUnk7F01F154(static_cast<ANTCharEntity *>(this));
-    Unk7F0C3B14(static_cast<TUnk7F01C4FC *>(pMem));
+    pChar->m_pUnk20->m_iUnk38 = 3;
+    pChar->m_iUnk24 = lbl_80197CFC | 2;
+    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01F154(pChar));
 }
 
 AWalker::~AWalker()
