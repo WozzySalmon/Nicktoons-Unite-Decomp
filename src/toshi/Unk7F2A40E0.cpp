@@ -95,14 +95,14 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     TVector3 vCentre(pBounding[0] * m_TransformObject.m_vScale.x, pBounding[1] * m_TransformObject.m_vScale.y,
                      pBounding[2] * m_TransformObject.m_vScale.z);
     TSphere oBounding;
-    *(TVector3 *)&oBounding = vCentre;
+    oBounding.m_Origin = vCentre;
     oBounding.m_fRadius = pBounding[3];
     oBounding.m_fRadius *= SceneMax(SceneMax(m_TransformObject.m_vScale.x, m_TransformObject.m_vScale.y),
                                     m_TransformObject.m_vScale.z);
 
     TMatrix44 oMatrix;
     pTransform->GetLocalMatrixImp(oMatrix);
-    TMatrix44::TransformVector(*(TVector3 *)&oBounding, oMatrix, *(TVector3 *)&oBounding);
+    TMatrix44::TransformVector(oBounding.m_Origin, oMatrix, oBounding.m_Origin);
 
     if (oBounding.m_fRadius > 0.0f) {
         iClipFlags = TRenderContext::CullSphereToFrustum(oBounding, pContext->GetWorldPlanes(), uiOldClipFlags, -1);
@@ -119,9 +119,9 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     TCameraObject *pCamera = pContext->m_pCamera;
     const TVector3 &rCameraPos = pCamera->GetTransformObject().GetTranslation();
     TVector3 vDiff;
-    vDiff.x = oBounding.x - rCameraPos.x;
-    vDiff.y = oBounding.y - rCameraPos.y;
-    vDiff.z = oBounding.z - rCameraPos.z;
+    vDiff.x = oBounding.m_Origin.x - rCameraPos.x;
+    vDiff.y = oBounding.m_Origin.y - rCameraPos.y;
+    vDiff.z = oBounding.m_Origin.z - rCameraPos.z;
     TFLOAT fDistance = vDiff.Magnitude();
 
     if (m_eFlags & FLAGS_OPACITY) {

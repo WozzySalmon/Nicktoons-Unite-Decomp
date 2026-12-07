@@ -22,6 +22,7 @@
 #include "game/TUnk7F05ABDC.h"
 #include "game/TUnk7F221854Batch.h"
 #include "game/TUnk7F221854.h"
+#include "toshi/TRenderInterface.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
 extern TPString8 g_strClassName __asm__("lbl_80196BF4");
@@ -658,6 +659,15 @@ void AParticleEmitter::Unk9()
             iDone = 1;
         pBatch->Unk7F21BF6C((i & 0x3FFF) << 2, pBatch->Unk7F21C12C(i));
     } while (!iDone);
+}
+
+// Was the emitter's sphere test: the sphere is built and the current render
+// context fetched, but the test itself is gone and every emitter is drawn.
+TINT AParticleEmitter::Unk7F233B20(const TVector4 *a_pCentre, TFLOAT a_fRadius)
+{
+    TSphere oSphere(a_pCentre->AsVector3(), a_fRadius);
+    TRenderInterface::ms_pSingleton->GetCurrentContext();
+    return 1;
 }
 
 // Gives every particle back to the particle manager.

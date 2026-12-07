@@ -13,10 +13,13 @@ class TRenderInterface;
 // tanf, in the C library at the end of vmtext.bin.
 extern "C" TFLOAT fn_7F3125F4(TFLOAT a_fValue);
 
-// A bounding sphere.
+// A bounding sphere (OpenBarnyard's TSphere: the origin and the radius).
 struct TSphere {
-    TFLOAT x, y, z;   // 0x0
-    TFLOAT m_fRadius; // 0xC
+    TSphere() {}
+    TSphere(const TVector3 &a_rOrigin, TFLOAT a_fRadius) : m_Origin(a_rOrigin), m_fRadius(a_fRadius) {}
+
+    TVector3 m_Origin; // 0x0
+    TFLOAT m_fRadius;  // 0xC
 };
 
 // The renderer's state for one view (0x3D0 bytes), as in OpenBarnyard's

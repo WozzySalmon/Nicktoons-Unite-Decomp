@@ -31,7 +31,7 @@ TBOOL TUnk7F28DF4C::IntersectsSphere(const TSphere &a_rcSphere) const
     TVector3 vOffset = TVector3::VEC_ZERO;
 
     for (TINT i = 0; i < 3; i++) {
-        TFLOAT fValue = (&a_rcSphere.x)[i];
+        TFLOAT fValue = (&a_rcSphere.m_Origin.x)[i];
         if (fValue <= (&vMin.x)[i])
             (&vOffset.x)[i] = fValue - (&vMin.x)[i];
         else if (!(fValue < (&vMax.x)[i]))

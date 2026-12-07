@@ -232,7 +232,7 @@ void TUnk80195C50::Unk7F1AC4F8(TUnk7F1ABBCCVisible *a_pVisible, const void *a_pU
     TSphere oSphere = rSrc;
     oSphere.m_fRadius = 0.1f;
     for (TINT i = 0; i < m_oAreas.Size(); i++) {
-        if (m_oAreas.At(i)->Unk7F1ACB20((const TVector3 *)&oSphere)) {
+        if (m_oAreas.At(i)->Unk7F1ACB20(&oSphere.m_Origin)) {
             TUnk7F1ACA78 *pArea = m_oAreas.At(i);
             a_pVisible->Push(pArea);
         }
