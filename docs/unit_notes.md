@@ -19513,3 +19513,10 @@ copies differ and are not merged (75-85 instructions).
     a_eDirection)));` (86%; left: stack slot order, `it` sits first in the
     original's frame) and `DeserialiseFocusMap` rose from 68% to 71% (the
     grown array now default-constructs its elements, as the original does).
+  - `DeserialiseFocusMap` (71% -> 85%, 544 of 564 words): the loop body is an
+    if/else chain (each error branch falls through to the end of the body;
+    `continue` repeats the two `TPString8` releases per branch), and the
+    entry is `FocusNeighbour oEntry(FocusKey(pWidget, eDirection));
+    oEntry.m_pNeighbour = pNeighbour; m_aFocusMap.Push(oEntry);`. The
+    original is 20 words longer than the all-if/else form and 39 shorter
+    than the all-`continue` form.

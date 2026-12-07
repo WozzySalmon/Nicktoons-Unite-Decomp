@@ -106,57 +106,31 @@ TBOOL TGUIWindow::DeserialiseFocusMap(const PProperties *a_pProperties)
         if (!pWidget) {
             TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Unknown widget '" +
                                strWidget + "' found in focusmap!");
-            continue;
         }
-
-        NeighbourDirection eDirection = GetDirectionEnum(strDirection);
-        if (eDirection == NeighbourDirection_NUMOF) {
-            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget +
-                               "' has illegal neighbour direction '" + strDirection + "' in focusmap!");
-            continue;
-        }
-
-        if (!rcValue.IsType(PPropertyValue::TYPE_TPSTRING8)) {
-            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget +
-                               "' has illegal neighbour type in focusmap!");
-            continue;
-        }
-
-        TGUIWidget *pNeighbour = FindNamedChild(rcValue.GetTPString8());
-        if (!pNeighbour) {
-            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget +
-                               "' has unkown neighbour '" + rcValue.GetTPString8() + "' in direction '" +
-                               strDirection + "' in focusmap!");
-            continue;
-        }
-
-        FocusNeighbour oEntry;
-        oEntry.m_pWidget = pWidget;
-        oEntry.m_eDirection = eDirection;
-        oEntry.m_pNeighbour = pNeighbour;
-        TINT iIndex = 0;
-        TINT iLow = 0;
-        TINT iHigh = m_aFocusMap.Size() - 1;
-        while (iLow <= iHigh) {
-            TINT iMiddle = (iLow + iHigh) >> 1;
-            const FocusNeighbour &rcEntry = m_aFocusMap[iMiddle];
-            TINT iCompare = (TINT)pWidget - (TINT)rcEntry.m_pWidget;
-            if (iCompare == 0)
-                iCompare = eDirection - rcEntry.m_eDirection;
-            if (iCompare < 0)
-                iHigh = iMiddle - 1;
+        else {
+            NeighbourDirection eDirection = GetDirectionEnum(strDirection);
+            if (eDirection == NeighbourDirection_NUMOF) {
+                TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget +
+                                   "' has illegal neighbour direction '" + strDirection + "' in focusmap!");
+            }
+            else if (!rcValue.IsType(PPropertyValue::TYPE_TPSTRING8)) {
+                TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget +
+                                   "' has illegal neighbour type in focusmap!");
+            }
             else {
-                iLow = iMiddle + 1;
-                if (iCompare == 0) {
-                    while (iLow <= iHigh && m_aFocusMap[iLow].m_pWidget == pWidget &&
-                           m_aFocusMap[iLow].m_eDirection == eDirection)
-                        iLow++;
-                    break;
+                TGUIWidget *pNeighbour = FindNamedChild(rcValue.GetTPString8());
+                if (!pNeighbour) {
+                    TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget +
+                                       "' has unkown neighbour '" + rcValue.GetTPString8() + "' in direction '" +
+                                       strDirection + "' in focusmap!");
+                }
+                else {
+                    FocusNeighbour oEntry(FocusKey(pWidget, eDirection));
+                    oEntry.m_pNeighbour = pNeighbour;
+                    m_aFocusMap.Push(oEntry);
                 }
             }
         }
-        iIndex = iLow;
-        m_aFocusMap.InsertBefore(TArray<FocusNeighbour>::Iterator(iIndex, &m_aFocusMap), oEntry);
     }
 
     return TTRUE;
