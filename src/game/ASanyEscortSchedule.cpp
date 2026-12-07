@@ -15,11 +15,11 @@ extern TUnk7F1C27E4Table<1> g_oUnk80127AB4;
 extern const TUnk7F1C2378Pair lbl_80197D70[1] __asm__("lbl_80197D70");
 extern const TINT lbl_80197D68[2] __asm__("lbl_80197D68");
 
-// The definition of the schedule ("Sandy_Escort_Flee"), the tasks of its
-// override and the task lists added by its constructor.
-static const TUnk7F1C2378Pair s_aTasks[6] = {
-    {9, 1.0f}, {0x90, 0.0f}, {4, 0.0f}, {0x91, 0.0f}, {4, 0.0f}, {0x92, 0.0f},
-};
+// Stand-in for a removed inline member whose empty string stays in the
+// original's .rodata right after "bad_alloc".
+static TSTRIPPED const TCHAR *StrippedEmpty() { return ""; }
+
+// The task list added by the constructor.
 static const TINT s_aiConstructorTasks[3] = {0x79, 0x78, 7};
 
 TClass *ASanyEscortSchedule::GetClass() const { return &ms_oClass; }
@@ -28,6 +28,10 @@ TObject *ASanyEscortSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a
 
 void ASanyEscortSchedule::InitialiseClass()
 {
+    // The tasks of the schedule "Sandy_Escort_Flee".
+    static const TUnk7F1C2378Pair s_aTasks[6] = {
+        {9, 1.0f}, {0x90, 0.0f}, {4, 0.0f}, {0x91, 0.0f}, {4, 0.0f}, {0x92, 0.0f},
+    };
     g_oUnk80127AB4.m_iUnk0 = 0x79;
     g_oUnk80127AB4.Get(0x79)->Unk7F1C27E4(0x79, s_aTasks, 6, lbl_80197D70, 1, "Sandy_Escort_Flee");
 }
@@ -93,31 +97,37 @@ void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     AAIBehaviour *pUnk20 = m_pUnk20;
     AFriendEntity *pFriend = 0;
 
-    if (((TObject *)((TUINT8 *)m_pUnk0C + 0x18))->GetClass()->IsA(&AFriendEntity::ms_oClass) == TTRUE)
+    if (((TObject *)((TUINT8 *)m_pUnk0C + 0x18))->IsA(&AFriendEntity::ms_oClass) == TTRUE)
         pFriend = (AFriendEntity *)m_pUnk0C;
 
     switch (a_iUnk) {
     case 0x10:
         break;
     case 0x90:
+        Unk7F1C0C58(0x90, 0);
+        break;
     case 0x92:
+        Unk7F1C0C58(0x92, 0);
+        break;
     case 0x91:
-        Unk7F1C0C58(a_iUnk, 0);
+        Unk7F1C0C58(0x91, 0);
         break;
     case 4: {
         TINT id = -1;
         if (m_pUnk18->m_pUnk4 != TNULL)
             id = m_pUnk18->m_iUnk8;
         if (id == 0x77) {
-            if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5534(0.0f) != 0 &&
+            if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5534() != 0 &&
                 ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 1) {
                 Unk7F1C1548(0x78);
                 if (pFriend != 0)
                     pFriend->Unk148();
-                break;
+            } else {
+                AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
             }
+        } else {
+            AAISchedule::Unk7F1C0358(4, a_fDeltaTime);
         }
-        AAISchedule::Unk7F1C0358(4, a_fDeltaTime);
         break;
     }
     case 0xF: {
@@ -126,13 +136,10 @@ void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             id = m_pUnk18->m_iUnk8;
         if (id == 0x78) {
             if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 0 &&
-                ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5594() == 0) {
+                ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5594() == 0)
                 Unk7F1C0C58(0xF, 0);
-                break;
-            }
         } else {
             AAISchedule::Unk7F1C0358(0xF, a_fDeltaTime);
-            break;
         }
         break;
     }

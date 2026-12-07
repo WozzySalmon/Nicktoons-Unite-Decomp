@@ -18253,3 +18253,9 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   constructor also uses; the two names were swapped.
 - `Unk7F1C0358` still differs (41): see the note above; `&&`, a result flag
   and `!(a > b)` forms of the timed test are further off.
+
+### game/ASanyEscortSchedule.cpp (linked as Matching)
+
+- `Unk7F1C0358`: cases 0x90/0x92/0x91 are separate (`Unk7F1C0C58(0x90, 0)` etc.); case 4 calls `AAISchedule::Unk7F1C0358(a_iUnk, ...)` when the escort checks fail and `(4, ...)` when the task id is not 0x77; the AFriendEntity test is the inline `TObject::IsA` (the class address is loaded before the virtual call).
+- `ASandyBehaviourEscort::Unk7F0B5534` takes no argument: the callee never reads `f1` and the caller never sets it. Renamed from `...Escortf`.
+- `.rodata`: the task table is a local static in `InitialiseClass` (emitted before `"Sandy_Escort_Flee"`); a stripped `""` stand-in fills +0xC after `"bad_alloc"`. The `ASandyBehaviourEscort` string stand-ins moved from its header to the top of its .cpp, so includers no longer get `"Sandy"`/`[ERROR]`/`TTexture*HAL` strings.

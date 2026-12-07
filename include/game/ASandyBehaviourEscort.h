@@ -26,7 +26,7 @@ public:
     TBOOL Unk7F0B5194(TVector4 &a_rOut);
     TBOOL Unk7F0B53A8(TVector4 &a_rOut);
     void Unk7F0B5524();
-    TBOOL Unk7F0B5534(TFLOAT a_fUnk);
+    TBOOL Unk7F0B5534();
     TBOOL Unk7F0B558C();
     void *Unk7F0B5594();
     void Unk7F0B559C();
@@ -49,12 +49,5 @@ public:
     TINT m_iUnkF4;            // 0xF4
     TUINT8 m_aUnkF8[8];       // 0xF8..0xFF: keeps the 16-byte alignment
 };
-
-inline const TCHAR *ASandyBehaviourEscort::UnkStripped1() { return ""; }
-inline const TCHAR *ASandyBehaviourEscort::UnkStripped2() { return "Sandy"; }
-inline const TCHAR *ASandyBehaviourEscort::UnkStripped3() { return "[ERROR] %s is to long, needs to be less then %d characters\n"; }
-inline const TCHAR *ASandyBehaviourEscort::UnkStripped4() { return "TTextureFactoryHAL"; }
-inline const TCHAR *ASandyBehaviourEscort::UnkStripped5() { return "TTextureResourceHAL"; }
-inline TINT ASandyBehaviourEscort::UnkStripped6() { return 0; }
 
 #endif

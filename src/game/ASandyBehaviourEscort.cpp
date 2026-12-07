@@ -16,6 +16,14 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "toshi/TMath.h"
 
+// Stand-ins defined here so that only this unit emits their strings.
+inline const TCHAR *ASandyBehaviourEscort::UnkStripped1() { return ""; }
+inline const TCHAR *ASandyBehaviourEscort::UnkStripped2() { return "Sandy"; }
+inline const TCHAR *ASandyBehaviourEscort::UnkStripped3() { return "[ERROR] %s is to long, needs to be less then %d characters\n"; }
+inline const TCHAR *ASandyBehaviourEscort::UnkStripped4() { return "TTextureFactoryHAL"; }
+inline const TCHAR *ASandyBehaviourEscort::UnkStripped5() { return "TTextureResourceHAL"; }
+inline TINT ASandyBehaviourEscort::UnkStripped6() { return 0; }
+
 // Free helpers in other units.
 TBOOL Unk7F077700(TINT a_iType) __asm__("fn_7F077700");
 TINT Unk7F0768D4(TINT a_iType) __asm__("fn_7F0768D4");
@@ -177,7 +185,7 @@ void ASandyBehaviourEscort::Unk7F0B5524()
     m_fUnkE4 = -1.0f;
 }
 
-TBOOL ASandyBehaviourEscort::Unk7F0B5534(TFLOAT a_fUnk)
+TBOOL ASandyBehaviourEscort::Unk7F0B5534()
 {
     TFLOAT f = TUnk80195D14::ms_pSingleton->Unk7F1C6710(
         ((ANTCharEntity *)m_pUnk0C)->m_vTranslation, 1);
