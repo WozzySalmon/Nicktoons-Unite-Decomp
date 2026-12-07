@@ -90,8 +90,19 @@ public:
     TINT m_iUnk430;             // 0x430: "ch_weapon_tip_locator" bone
     TINT m_iUnk434;             // 0x434: "ch_weapon_butt_locator" bone
     TINT m_iUnk438;             // 0x438: "c_r_forearm" bone
-    TFLOAT m_fUnk43C;           // 0x43C: the behaviour's timed stun value
-    TINT m_iUnk440;             // 0x440: its counter (owner pointer +0x430)
+    // 0x43C: the behaviour's timed stun value and its counter (owner
+    // pointer +0x430). The original clears both through the pair's address
+    // (`addi rN,this,0x43C; ...; stw 0,4(rN)`), as an inline on the pair.
+    struct TUnk43C {
+        TUnk43C() { Reset(); }
+        void Reset()
+        {
+            m_fTime = 0.0f;
+            m_iCount = 0;
+        }
+        TFLOAT m_fTime;         // 0x43C
+        TINT m_iCount;          // 0x440
+    } m_oUnk43C;
     TFLOAT m_fUnk444;           // 0x444
     TFLOAT m_fUnk448;           // 0x448
     TFLOAT m_fUnk44C;           // 0x44C

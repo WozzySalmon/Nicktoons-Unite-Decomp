@@ -107,12 +107,10 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
       m_oShield(&static_cast<ANTCharEntity &>(*this))
 {
     m_oUnk400.m_iUnk18 = 0;
-    m_fUnk43C = 0.0f;
     m_oUnk400.m_iUnk1C = 0;
     m_oUnk400.m_iUnk20 = 0;
     m_oUnk400.m_pUnk24 = 0;
     m_pModel428 = TNULL;
-    m_iUnk440 = 0;
     m_iUnk450 = -1;
     m_fUnk44C = 0.0f;
     m_fUnk448 = 0.0f;
@@ -208,24 +206,13 @@ void ADoomsdayTrooper::Unk7F0BCCC0(TINT a_iUnk)
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     m_iUnk600 = 0;
     m_fUnk444 = 0.0f;
-    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
-    TString8 sBone("c_spine");
-    m_iUnk5FC = oModel->Unk7F05C1C0(sBone);
-
-    AEnemy::Unk7F0BCCC0(a_iUnk);
-    m_fUnk43C = 0.0f;
-    m_iUnk440 = 0;
-
-    T2GenericSList::Node *pNode = m_oComponentList.m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &m_oComponentList.m_oRoot;
-    ADoomsdayTrooperSchedule *pSchedule = TNULL;
-    while (pNode != pEnd) {
-        pSchedule = static_cast<ADoomsdayTrooperSchedule *>(pNode);
-        if (pSchedule->GetClass()->IsA(&ADoomsdayTrooperSchedule::ms_oClass))
-            break;
-        pNode = pNode->Next();
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iUnk5FC = oModel->Unk7F05C1C0(TString8("c_spine"));
     }
-    pSchedule->Unk7F1C1548(1);
+    AEnemy::Unk7F0BCCC0(a_iUnk);
+    m_oUnk43C.Reset();
+    FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(1);
 }
 
 void ADoomsdayTrooper::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -233,11 +220,10 @@ void ADoomsdayTrooper::Unk7F082B5C(TFLOAT a_fDeltaTime)
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AEnemy::Unk7F082B5C(a_fDeltaTime);
 
-    if (!(m_fUnk43C <= 0.0f)) {
+    if (!(m_oUnk43C.m_fTime <= 0.0f)) {
         m_iUnk3BC = -1;
         pChar->m_iUnk280 = 0;
-        m_fUnk43C = 0.0f;
-        m_iUnk440 = 0;
+        m_oUnk43C.Reset();
     }
 
     TINT iState = Unk7F084624();
@@ -789,12 +775,11 @@ void ADoomsdayTrooper::Unk7F0D10E0(TINT a_iUnk)
 void ADoomsdayTrooper::Unk7F086BE8(TVector4 &a_rOut)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    // Near miss (18 of 77): the original's frame has 16 more bytes below
+    // Near miss (15 of 77): the original's frame has 16 more bytes below
     // the matrix (a leading unused TVector4 gives that layout).
     TMatrix44 mBone;
     {
-        TRef<AModelInstance> oModel;
-        oModel = pChar->m_pAnimD0->GetModelInstance();
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->Unk7F05C25C(m_iUnk5FC, mBone);
     }
     a_rOut = mBone.GetTranslation();

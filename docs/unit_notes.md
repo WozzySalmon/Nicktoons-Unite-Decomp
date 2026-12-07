@@ -18758,3 +18758,13 @@ copies differ and are not merged (75-85 instructions).
   (the draft declared it with no argument), the offset vector's y is set to
   0 (the draft cleared w), and the result goes to the motor's slot 25 (the
   draft turned the model instance with `Unk7F05BEC0`).
+- ADoomsdayTrooper slot `Unk7F0BCCC0` verified, rewritten from the
+  original. The model reference is `TRef<AModelInstance>
+  oModel(m_pAnimD0->GetModelRef())` in a block (the copy compares with the
+  null it starts from, and the release runs at the block's end, before
+  AEnemy's call); the bone name is a `TString8("c_spine")` temporary; the
+  schedule comes from `FindComponent`. The float/int pair at 0x43C is now a
+  small struct (`m_oUnk43C`, with a constructor and `Reset()`): the
+  original clears it through the pair's address (`addi rN,this,0x43C`) here,
+  in slot 11 and in the constructor. `Unk7F086BE8` with the same
+  `GetModelRef()` copy is 15 off (frame layout only).
