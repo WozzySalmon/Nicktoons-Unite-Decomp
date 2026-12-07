@@ -19517,6 +19517,7 @@ copies differ and are not merged (75-85 instructions).
     if/else chain (each error branch falls through to the end of the body;
     `continue` repeats the two `TPString8` releases per branch), and the
     entry is `FocusNeighbour oEntry(FocusKey(pWidget, eDirection));
-    oEntry.m_pNeighbour = pNeighbour; m_aFocusMap.Push(oEntry);`. The
-    original is 20 words longer than the all-if/else form and 39 shorter
-    than the all-`continue` form.
+    oEntry.m_pNeighbour = pNeighbour; m_aFocusMap.Push(oEntry);`. Of the 16
+    mixes of `continue` and `else` for the four checks, `continue` for the
+    unknown widget and nested if/else for the rest scores best (87.7%, 559
+    of 564 words); all-if/else gives 544 words, all-`continue` 603.
