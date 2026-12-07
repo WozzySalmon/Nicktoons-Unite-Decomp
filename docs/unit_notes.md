@@ -17324,3 +17324,10 @@ original's order. Not changed:
   destination pointer in r30 and the source in r6 and rebuilds `&mOwner`
   for the multiply; ours swaps them. `TMatrix44 mOwner = a_rOut;`,
   assignment and a temporary give the same code.
+- `game/Unk7F202744.cpp`: the health icon's `TUnk7F204C60::Tick`
+  (fn_7F204CDC) verifies: it sets the icon from health/max, and the
+  "below half" test is a `TBOOL` local (`mfcr; extrwi` reads cr7's lt bit),
+  with the player's HUD warning (`Unk7F01D4EC`, `Unk7F01D518(1)`) shown
+  once per drop. Including game/ACamera.h makes ngccc fail on this unit
+  without a message, so the existing free-function stand-ins for
+  `TUnk7F01D234` are used.

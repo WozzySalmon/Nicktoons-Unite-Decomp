@@ -12,7 +12,7 @@ class TUnk7F204C60 : public TUnk7F203F38 {
 public:
     TUnk7F204C60(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex);
     virtual ~TUnk7F204C60();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F204CDC");
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
     ANTCharEntity *m_pOwner; // 0xCC
     TINT m_iIndex;           // 0xD0

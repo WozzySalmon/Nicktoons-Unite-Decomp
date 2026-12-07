@@ -465,6 +465,10 @@ const TWCHAR *Unk7F20A504(TINT a_iPlayer)
 // The camera HUD element at a player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): its energy and second bars.
 TINT Unk7F01D5C8(TINT a_pHud) __asm__("Unk7F01D5C8__12TUnk7F01D234");
+// The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
+// this unit cannot include): flashes it.
+void Unk7F01D4EC(TINT a_pHud) __asm__("Unk7F01D4EC__12TUnk7F01D234");
+void Unk7F01D518(TINT a_pHud, TINT a_iFlag) __asm__("Unk7F01D518__12TUnk7F01D234i");
 TINT Unk7F01D5D4(TINT a_pHud) __asm__("Unk7F01D5D4__12TUnk7F01D234");
 
 // Starts or stops each player's energy bar flashing (below huddata block 0's
@@ -1118,6 +1122,26 @@ TUnk7F204C60::~TUnk7F204C60()
 {
 }
 
+// Sets the icon from the owner's health, and when the health drops below
+// half shows the player's HUD warning once (again after it has risen).
+void TUnk7F204C60::Tick(TFLOAT a_fDeltaTime)
+{
+    if (m_pOwner) {
+        Unk7F204564(m_iIndex, (TFLOAT)m_pOwner->m_iUnk180 / (TFLOAT)m_pOwner->m_iUnk17C);
+        TBOOL bLow = (TFLOAT)m_pOwner->m_iUnk180 < (TFLOAT)m_pOwner->m_iUnk17C * 0.5f;
+        if (m_iUnkD4 == 1) {
+            if (bLow == 1) {
+                Unk7F01D4EC(((APlayerEntity *)m_pOwner)->m_iUnk310);
+                Unk7F01D518(((APlayerEntity *)m_pOwner)->m_iUnk310, 1);
+                m_iUnkD4 = 0;
+            }
+        } else if (bLow == 0) {
+            m_iUnkD4 = 1;
+        }
+        TUnk7F203F38::Tick(a_fDeltaTime);
+    }
+}
+
 // ---- TUnk7F20A894: a HUD counter ----
 
 // ---- TUnk7F20A894: the constructor ----
@@ -1647,10 +1671,6 @@ TUnk7F20B0CC::TUnk7F20B0CC(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT 
     m_iIndex = a_iIndex;
 }
 
-// The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
-// this unit cannot include): flashes it.
-void Unk7F01D4EC(TINT a_pHud) __asm__("Unk7F01D4EC__12TUnk7F01D234");
-void Unk7F01D518(TINT a_pHud, TINT a_iFlag) __asm__("Unk7F01D518__12TUnk7F01D234i");
 
 void TUnk7F20B0CC::Tick(TFLOAT a_fDeltaTime)
 {
