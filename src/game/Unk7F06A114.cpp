@@ -18,6 +18,10 @@
 #include "game/ATerrainInterface.h"
 #include "toshi/TRenderInterface.h"
 #include "game/TUnk7F06A114.h"
+#include "toshi/TKernelInterface.h"
+#include "game/TUnk7F1FFB9C.h"
+#include "game/TUnk8019570C.h"
+#include "game/TUnk7F23FA40.h"
 #include "game/TUnk801956B4.h"
 #include "game/TUnk8019565C.h"
 #include "game/ACamera.h"
@@ -150,7 +154,7 @@ TUnk7F06A114Camera::~TUnk7F06A114Camera()
 TUnk7F06A114::TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
     : m_pTerrain(TNULL), m_pUnk58(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),
       m_uiNumRegions(0), m_pRegions(TNULL), m_iUnkD4(0), m_iUnk1E0(a_iUnk), m_iUnk20C(0),
-      m_iUnk210(0), m_iUnk214(0)
+      m_iUnk210(0), m_pLoader(TNULL)
 {
     TUtil::MemCopy(&m_oParams, a_pParams, sizeof(m_oParams));
     // Only the first 33 words: half the step table.
@@ -166,9 +170,7 @@ TUnk7F06A114::TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
     }
 }
 
-// Finds the four players among the entities (making any that is missing, at
-// a default position), then sets up their HUD (fn_7F06A2F8).
-void Unk7F06A2F8()
+void TUnk7F06A114::Unk7F06A2F8()
 {
     ANTEntityManager *pManager = ANTEntityManager::ms_pSingleton;
     APlayerEntity *pTimmy = TNULL;
@@ -240,10 +242,160 @@ void Unk7F06A2F8()
     TUnk801956B4::ms_pSingleton->Unk7F02ED38();
 }
 
-// Clears the global TRB and its symbol (fn_7F006BC0, game/Unk7F006B28.cpp).
-void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
+// The save-load unit's file reader (game/SaveLoad.cpp; its name lists four
+// arguments, the code reads five).
+void Unk7F23FA60(TUnk7F23FA40 *a_pLoader, const TCHAR *a_szFileName, TUnk7F06A114Lists *a_pLists, TBOOL a_bUnk,
+                 TBOOL a_bUnk2) __asm__("Unk7F23FA60__FPviii");
+TBOOL Unk7F23FBF0(void *a_pLoader);
+// Loads the global TRB and its symbol (fn_7F006B28, game/Unk7F006B28.cpp).
+void Unk7F006B28(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
 extern TTRB *lbl_80195A50 __asm__("lbl_80195A50");
 extern void *lbl_80195A54 __asm__("lbl_80195A54");
+extern const TCHAR *lbl_80195A58 __asm__("lbl_80195A58");
+extern TINT lbl_80195920 __asm__("lbl_80195920");
+
+TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
+{
+    TKernelInterface::ms_pSingleton->GetSystemTimer()->Update();
+    TMemory::MemInfo oInfo;
+    TMemory::GetMemInfo(oInfo, TNULL);
+    TUINT uiUsed = oInfo.m_uiTotalUsed;
+    switch (m_iUnkD4) {
+    case LOADINGSTATE_Collision:
+        m_oUnk218.Unk7F028164();
+        new TUnk801958E8();
+        PrintMemInfo("LOADINGSTATE_Collision", TNULL);
+        break;
+    case LOADINGSTATE_NTARead1a:
+    {
+        m_pLoader = new TUnk7F23FA40();
+        TBOOL bNoDirectory = m_oParams.m_szUnk04 == TNULL;
+        if (lbl_80195920 == 0)
+            Unk7F23FA60(m_pLoader, m_oParams.m_apszUnk0C[0], &m_oLists, bNoDirectory, TFALSE);
+        else
+            Unk7F23FA60(m_pLoader, m_oParams.m_apszUnk0C[1], &m_oLists, bNoDirectory, TFALSE);
+    }
+        break;
+    case LOADINGSTATE_NTARead2: {
+        TUnk7F23FA40 oLoader;
+        Unk7F23FA60(&oLoader, m_oParams.m_apszUnk0C[2], &m_oLists, m_oParams.m_szUnk04 == TNULL, TTRUE);
+        break;
+    }
+    case LOADINGSTATE_NTARead3a:
+        m_pLoader = new TUnk7F23FA40();
+        Unk7F23FA60(m_pLoader, m_oParams.m_apszUnk0C[3], &m_oLists, m_oParams.m_szUnk04 == TNULL, TFALSE);
+        break;
+    case LOADINGSTATE_NTARead1b:
+    case LOADINGSTATE_NTARead1c:
+    case LOADINGSTATE_NTARead1d:
+    case LOADINGSTATE_NTARead1e:
+    case LOADINGSTATE_NTARead1f:
+    case LOADINGSTATE_NTARead1g:
+    case LOADINGSTATE_NTARead1h:
+    case LOADINGSTATE_NTARead3b:
+    case LOADINGSTATE_NTARead3c:
+    case LOADINGSTATE_NTARead3d:
+    case LOADINGSTATE_NTARead3e:
+    case LOADINGSTATE_NTARead3f:
+    case LOADINGSTATE_NTARead3g:
+    case LOADINGSTATE_NTARead3h:
+        Unk7F23FBF0(m_pLoader);
+        break;
+    case LOADINGSTATE_NTARead1i:
+    case LOADINGSTATE_NTARead3i:
+        Unk7F23FBF0(m_pLoader);
+        delete m_pLoader;
+        m_pLoader = TNULL;
+        break;
+    case LOADINGSTATE_LoadPhaseMats:
+        m_iUnk20C = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/common/phasettl.ttl");
+        Unk7F06CAD4();
+        PrintMemInfo("LOADINGSTATE_LoadPhaseMats", TNULL);
+        break;
+    case LOADINGSTATE_LoadWorld:
+        Unk7F06AE7C(&m_oParams, m_oLists.m_oUnk48.Size() > 0 ? &m_oLists.m_oUnk48 : TNULL);
+        if (m_oParams.m_szUnk44 != TNULL)
+            TUnk7F055728::Unk7F0574E4(m_oParams.m_szUnk44);
+        if (m_oParams.m_szUnk08 != TNULL)
+            m_iUnk210 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(m_oParams.m_szUnk08);
+        if (m_pUnk58 != TNULL)
+            TUnk80195C50::ms_pSingleton->Unk7F1AC5BC(((const TCHAR **)m_pUnk58)[4]);
+        PrintMemInfo("LOADINGSTATE_LoadWorld", TNULL);
+        break;
+    case LOADINGSTATE_LoadCameras:
+        Unk7F06AF1C(TString8(m_oParams.m_szUnk20));
+        PrintMemInfo("LOADINGSTATE_LoadCameras", TNULL);
+        break;
+    case LOADINGSTATE_Particles:
+        TUnk7F21D4E8::ms_pSingleton->Unk7F21DF2C(m_oParams.m_szUnk28);
+        PrintMemInfo("LOADINGSTATE_Particles", TNULL);
+        break;
+    case LOADINGSTATE_CommonSound:
+        m_oUnk218.Unk7F02816C();
+        TUnk8019570C::ms_pSingleton->Unk7F039A84(1);
+        TUnk8019570C::ms_pSingleton->Unk7F039B20(1);
+        TUnk8019570C::ms_pSingleton->Unk7F0397A4(m_oParams.m_apszUnk30, m_oParams.m_iUnk34);
+        PrintMemInfo("LOADINGSTATE_CommonSound", TNULL);
+        break;
+    case LOADINGSTATE_LevelSound:
+        TUnk8019570C::ms_pSingleton->Unk7F039884(m_oParams.m_apszUnk38, m_oParams.m_iUnk3C);
+        PrintMemInfo("LOADINGSTATE_LevelSound", TNULL);
+        break;
+    case LOADINGSTATE_EntityManager:
+        m_oUnk218.Unk7F028164();
+        new ANTEntityManager();
+        new TUnk80195D30();
+        TUnk7F1FFB9C::ms_pSingleton->Unk7F1FFC58(m_oParams.m_iUnk00);
+        PrintMemInfo("LOADINGSTATE_EntityManager", TNULL);
+        break;
+    case LOADINGSTATE_SS:
+        new ASSeqController();
+        ASSeqController::ms_pSingleton->Unk7F23A89C(m_oParams.m_szUnk40);
+        PrintMemInfo("LOADINGSTATE_SS", TNULL);
+        break;
+    case LOADINGSTATE_PathFinding:
+        (new AAINetwork())->Load(TString8(m_oParams.m_szUnk1C));
+        PrintMemInfo("LOADINGSTATE_PathFinding", TNULL);
+        break;
+    case LOADINGSTATE_Projectile:
+        new TUnk80195C20(m_oParams.m_piUnk48);
+        PrintMemInfo("LOADINGSTATE_Projectile", TNULL);
+        break;
+    case LOADINGSTATE_EnemyFactory:
+        new TUnk80195AE0();
+        new TUnk7F14BA28();
+        PrintMemInfo("LOADINGSTATE_EnemyFactory", TNULL);
+        break;
+    case LOADINGSTATE_CreateEntities:
+        ANTEntityManager::ms_pSingleton->Unk7F080B88(TString8(m_oParams.m_szUnk24));
+        PrintMemInfo("LOADINGSTATE_CreateEntities", TNULL);
+        break;
+    case LOADINGSTATE_Misc:
+        new TUnk80195D14();
+        new TUnk7F015928();
+        if (m_iUnk1E0 != 0)
+            Unk7F06A2F8();
+        new AMultiViewportManager();
+        new TUnk80195D08();
+        TUnk7F055728::ms_pSingleton->Unk7F055F20(m_oParams.m_szUnk2C);
+        Unk7F006B28(&lbl_80195A50, &lbl_80195A54, lbl_80195A58);
+        (new TUnk7F14A874())->Unk7F14A8BC();
+        m_oUnk218.Unk7F02816C();
+        PrintMemInfo("LOADINGSTATE_Misc", TNULL);
+        break;
+    default:
+        return TFALSE;
+    }
+    TKernelInterface::ms_pSingleton->GetSystemTimer()->Update();
+    TMemory::GetMemInfo(oInfo, TNULL);
+    m_aSteps[m_iUnkD4].m_fTime = TKernelInterface::ms_pSingleton->GetSystemTimer()->GetDelta();
+    m_aSteps[m_iUnkD4].m_uiMem = oInfo.m_uiTotalUsed - uiUsed;
+    m_iUnkD4++;
+    return m_iUnkD4 > LOADINGSTATE_Misc;
+}
+
+// Clears the global TRB and its symbol (fn_7F006BC0, game/Unk7F006B28.cpp).
+void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
 
 TUnk7F06A114::~TUnk7F06A114()
 {

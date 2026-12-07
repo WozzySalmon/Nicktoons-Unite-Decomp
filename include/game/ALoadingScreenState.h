@@ -108,7 +108,6 @@ public:
 
 // TUnk7F2AE940 is in game/TUnk7F2AE940.h.
 
-TBOOL Unk7F06BFA4(void *a_pWorld, TFLOAT a_fUnk) __asm__("fn_7F06BFA4");
 void Unk7F06C644(void *a_pWorld) __asm__("Unk7F06C644__12TUnk7F06A114");
 void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");
 void Unk7F2AE640(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Unk7F2AE640__12TUnk7F2AE5C0ff");

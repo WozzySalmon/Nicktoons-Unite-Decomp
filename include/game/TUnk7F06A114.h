@@ -12,6 +12,7 @@
 #include "game/TUnkSingletonBase.h"
 
 class ATerrainInterface;
+struct TUnk7F23FA40;
 class TUnk7F05A510;
 extern T2GlobalAllocator lbl_80197624;
 
@@ -94,26 +95,63 @@ public:
 // The 0x50 bytes the loading screen hands to the world (its copy of the
 // state's request).
 struct TUnk7F06A114Params {
-    TINT m_iUnk00;              // 0x00
+    TINT m_iUnk00;              // 0x00: passed to TUnk7F1FFB9C::Unk7F1FFC58
     const TCHAR *m_szUnk04;     // 0x04: the level's directory ("%slevelnfo.trb")
-    TINT m_iUnk08;              // 0x08
-    TINT *m_piUnk0C;            // 0x0C
+    const TCHAR *m_szUnk08;     // 0x08: a texture file
+    const TCHAR **m_apszUnk0C;  // 0x0C: the four files of the NTA steps
     TINT m_iUnk10;              // 0x10
     TINT m_iUnk14;              // 0x14
     TINT m_iUnk18;              // 0x18
     const TCHAR *m_szUnk1C;     // 0x1C: the AI network
     const TCHAR *m_szUnk20;     // 0x20: levelnfo
     const TCHAR *m_szUnk24;     // 0x24: entity manager's file
-    TINT m_iUnk28;              // 0x28
-    TINT m_iUnk2C;              // 0x2C
-    TINT m_iUnk30;              // 0x30
-    TINT m_iUnk34;              // 0x34
-    TINT m_iUnk38;              // 0x38
-    TINT m_iUnk3C;              // 0x3C
-    TINT m_iUnk40;              // 0x40
-    TINT m_iUnk44;              // 0x44
-    TINT m_iUnk48;              // 0x48
+    const TCHAR *m_szUnk28;     // 0x28: the particles file
+    const TCHAR *m_szUnk2C;     // 0x2C
+    const TCHAR **m_apszUnk30;  // 0x30: the common sounds
+    TINT m_iUnk34;              // 0x34: their count
+    const TCHAR **m_apszUnk38;  // 0x38: the level's sounds
+    TINT m_iUnk3C;              // 0x3C: their count
+    const TCHAR *m_szUnk40;     // 0x40: the ASSeqController file
+    const TCHAR *m_szUnk44;     // 0x44
+    const TINT *m_piUnk48;      // 0x48: TUnk80195C20's counts
     TINT m_iUnk4C;              // 0x4C
+};
+
+// The loading steps, in order: the names Unk7F06C644 prints.
+enum {
+    LOADINGSTATE_Collision,
+    LOADINGSTATE_NTARead1a,
+    LOADINGSTATE_NTARead1b,
+    LOADINGSTATE_NTARead1c,
+    LOADINGSTATE_NTARead1d,
+    LOADINGSTATE_NTARead1e,
+    LOADINGSTATE_NTARead1f,
+    LOADINGSTATE_NTARead1g,
+    LOADINGSTATE_NTARead1h,
+    LOADINGSTATE_NTARead1i,
+    LOADINGSTATE_NTARead2,
+    LOADINGSTATE_NTARead3a,
+    LOADINGSTATE_NTARead3b,
+    LOADINGSTATE_NTARead3c,
+    LOADINGSTATE_NTARead3d,
+    LOADINGSTATE_NTARead3e,
+    LOADINGSTATE_NTARead3f,
+    LOADINGSTATE_NTARead3g,
+    LOADINGSTATE_NTARead3h,
+    LOADINGSTATE_NTARead3i,
+    LOADINGSTATE_LoadPhaseMats,
+    LOADINGSTATE_LoadWorld,
+    LOADINGSTATE_LoadCameras,
+    LOADINGSTATE_Particles,
+    LOADINGSTATE_CommonSound,
+    LOADINGSTATE_LevelSound,
+    LOADINGSTATE_EntityManager,
+    LOADINGSTATE_PathFinding,
+    LOADINGSTATE_Projectile,
+    LOADINGSTATE_EnemyFactory,
+    LOADINGSTATE_CreateEntities,
+    LOADINGSTATE_SS,
+    LOADINGSTATE_Misc,
 };
 
 // One phase material slot (0x14 bytes): two texture objects and three
@@ -140,6 +178,12 @@ public:
     virtual ~TUnk7F06A114();
     // The per-frame update of the world's systems (fn_7F06ADE0).
     virtual void Unk7F06ADE0(TFLOAT a_fDeltaTime);
+
+    // Runs the next loading step and times it; TTRUE once all are done.
+    TBOOL Unk7F06BFA4(TFLOAT a_fDeltaTime);
+    // Finds the four players (making any that is missing) and sets up their
+    // HUD. It doesn't use the world.
+    void Unk7F06A2F8();
 
     // The region that holds the point, or -1 (fn_7F06BE74).
     TUINT Unk7F06BE74(const TVector4 &a_rPoint);
@@ -182,7 +226,7 @@ public:
     TUnk7F06A114Phase m_aPhases[2];    // 0x1E4
     TINT m_iUnk20C;                    // 0x20C
     TINT m_iUnk210;                    // 0x210
-    TINT m_iUnk214;                    // 0x214
+    TUnk7F23FA40 *m_pLoader;          // 0x214: the NTA file being read
     TUnk7F028174 m_oUnk218;            // 0x218 (its vptr is at 0x540)
     TUINT8 m_aUnk544[4];               // 0x544
     // 0x548: a guess. The game allocates the world with 0x568 bytes, so

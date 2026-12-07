@@ -258,7 +258,7 @@ TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
 
     Unk7F009B24(fScale);
 
-    if (Unk7F06BFA4(m_pUnk58, a_fDeltaTime)) {
+    if (m_pUnk58->Unk7F06BFA4(a_fDeltaTime)) {
         Unk7F06C644(m_pUnk58);
         TUnk7F009CF8 *pNew = (TUnk7F009CF8 *)m_pClassB0->CreateObject();
         pNew->m_pUnk58 = m_pUnk58;
