@@ -61,7 +61,10 @@ public:
     TFLOAT m_fUnkA8;       // 0xA8: compared with a player's squared XZ distance
     TFLOAT m_fUnkAC;       // 0xAC: the freeze ray's model spin
     TFLOAT m_fUnkB0;       // 0xB0: the freeze ray's height gain
-    TINT m_iUnkB4;         // 0xB4: the number of shards it fires
+    union {                // 0xB4: the number of shards it fires; APlayerEntity's
+        TINT m_iUnkB4;     // slot 11 reads a float here
+        TFLOAT m_fUnkB4;
+    };
     TFLOAT m_fUnkB8;       // 0xB8: the offset added to the impact height
     TFLOAT m_fUnkBC;       // 0xBC: the shards' spread
     TFLOAT m_fUnkC0;       // 0xC0: the search radius

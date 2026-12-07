@@ -38,6 +38,11 @@ public:
     void Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg);
     void Unk7F1326CC();
 
+    // Sets m_vUnkD0 (APlayerEntity's slot 11 copies the controller's
+    // respawn position in). Taken by value: the copy goes through a
+    // temporary. TSTRIPPED and defined after the class, so that this
+    // class's unit doesn't emit a copy.
+    void SetRespawnPoint(TVector4 a_vPoint) TSTRIPPED;
     static TFLOAT UnkStrippedMinusOne() TSTRIPPED;
     static TFLOAT UnkStrippedZero() TSTRIPPED;
 
@@ -49,5 +54,7 @@ public:
     TFLOAT m_fUnk130;                             // 0x130, "Delay"
     TUINT8 m_aUnk134[0xC];                        // 0x134..0x13F
 };
+
+inline void APropPlayerTeleport::SetRespawnPoint(TVector4 a_vPoint) { m_vUnkD0 = a_vPoint; }
 
 #endif

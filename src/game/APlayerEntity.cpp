@@ -87,6 +87,9 @@
 #include "toshi/TPString8Static.h"
 #include "game/AConsoleVar.h"
 #include "game/TUnk80195AE0.h"
+#include "game/ASSeqController.h"
+#include "game/APropPlayerTeleport.h"
+#include "game/TUnk8019565C.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 
@@ -1264,6 +1267,296 @@ TBOOL APlayerEntity::Unk7F09D7D0(ANTWorldEntity *a_pEntity)
         bIgnore = TTRUE;
     }
     return bIgnore;
+}
+
+// The game's "PowerupData" (game/Unk7F18ADD0.cpp): the energy floats.
+extern TFLOAT *g_pfUnk80195C34 __asm__("lbl_80195C34");
+
+// Slot 11: the player's update.
+void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    if (m_pUnk4FC != TNULL) {
+        TINT iVisible = 0;
+        if (!ASSeqController::ms_pSingleton->Unk7F23AC40() && TUnk80195960::ms_pSingleton->m_iUnk160 != 4)
+            iVisible = 1;
+        m_pUnk4FC->m_iUnk6C = iVisible;
+    }
+    m_pUnk51C->Unk7F0A81DC();
+    if (!(m_fUnk534 <= 0.0f))
+        m_fUnk534 -= a_fDeltaTime;
+    Unk7F0A6600(a_fDeltaTime);
+
+    if (Unk7F084688() && Unk7F084624() != 0x83) {
+        if (m_iUnk310 != 0)
+            ((TUnk7F01D234 *)m_iUnk310)->Unk7F01D4C0();
+        TUnk80195958::ms_pSingleton->Unk7F06E690(5);
+        TUnk80195958::ms_pSingleton->Unk7F06E780();
+        FindComponent<AAISchedule>()->SetUnk10(1);
+        FindComponent<AAIBehaviour>()->SetUnk10(1);
+        FindComponent<AAINavigator>()->SetUnk10(1);
+        Unk7F082720();
+        FindComponent<APlayerSchedule>()->Unk7F1C1548(0x75);
+    }
+
+    if (Unk7F084688()) {
+        if (m_iUnk508 == 0) {
+            m_fUnk504 = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk5C;
+            m_iUnk508 = 1;
+        } else if (!(m_fUnk504 <= 0.0f)) {
+            m_fUnk504 -= a_fDeltaTime;
+        } else {
+            m_pUnk458->Unk7F01DFF4(0);
+            Unk7F0A2758(TNULL);
+        }
+    }
+    if (m_iUnk344 == 1)
+        Unk7F09F0B0(0);
+    m_fUnk38C += a_fDeltaTime;
+    if (m_iUnk294 != 0)
+        Unk7F07D8B4(a_fDeltaTime);
+    if (m_iUnk2F4 != 0)
+        Unk7F0A01F4(a_fDeltaTime);
+    if (Unk7F0803D4())
+        Unk7F0A76F8();
+
+    if (m_iUnk380 != 0) {
+        m_fUnk384 += a_fDeltaTime;
+        if (m_iUnk3B8 == 0 && !(m_fUnk384 <= 0.2f)) {
+            TINT iResult;
+            if (m_iUnk31C == 0 && Unk7F084624() != 0x84 &&
+                (iResult = m_oComponents.m_pMotor->Unk14(0.5f, TNULL)) == 1 && !Unk7F074A30(Unk7F084624())) {
+                Unk7F0A76E8();
+                m_iUnk3B8 = iResult;
+            } else {
+                m_fUnk384 = 0.0f;
+            }
+        }
+        if (m_iUnk3B8 == 1) {
+            m_fUnk3E8 += a_fDeltaTime;
+            if (!(m_fUnk384 <= 1.2f))
+                Unk7F09EE1C(1);
+            if (!(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkB4 + 1.2f >= m_fUnk3E8))
+                Unk7F09EE1C(0);
+        }
+    } else {
+        Unk7F09EE1C(0);
+        m_fUnk3E8 = 0.0f;
+    }
+
+    if (m_iUnk3A4 != 0) {
+        FindComponent<AGndMotorComponent>()->Unk37(1);
+        m_pUnk3A8->Unk7F082B5C(a_fDeltaTime);
+        if (IsEmpty() == TTRUE)
+            Unk7F09D14C(1, 1);
+    } else if (m_iUnk2F4 == 0) {
+        if (!(m_iUnk2E4 >= g_pfUnk80195C34[4] * 100.0f)) {
+            m_fUnk2EC -= a_fDeltaTime;
+            if (m_iUnk500 != 0 && !(m_fUnk2EC >= 0.0f)) {
+                m_fUnk2EC = g_pfUnk80195C34[5] * 0.01f + m_fUnk2EC;
+                Unk7F0A0190(1);
+            } else if (!(m_fUnk2EC >= -g_pfUnk80195C34[3])) {
+                m_iUnk500 = 1;
+                m_fUnk2EC = 0.0f;
+            }
+        } else if (m_iUnk500 != 0) {
+            m_iUnk500 = 0;
+        }
+    }
+
+    TBOOL bUnk294 = m_iUnk294 != 0;
+    if (!bUnk294 && !Unk7F084688()) {
+        if (!(m_iUnk180 >= m_iUnk17C * TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk218)) {
+            if (!(m_fUnk3E0 >= TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkB0)) {
+                m_fUnk3E0 += a_fDeltaTime;
+            } else {
+                m_fUnk3E0 = 0.0f;
+                TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 2, 2, 3, 0);
+            }
+            Unk7F0A428C();
+        } else {
+            m_iUnk3DC = 1;
+            m_fUnk3E0 = 0.0f;
+        }
+    }
+
+    if (m_iUnk3D4 != -1) {
+        if (!(m_fUnk3D8 <= 0.0f)) {
+            m_fUnk3D8 -= a_fDeltaTime;
+        } else {
+            ASoundManager *pSound = ASoundManager::ms_pSingleton;
+            if (!pSound->Unk7F03E3D0(m_iUnk3C8)) {
+                m_iUnk3C8 = pSound->Unk7F03CE84(m_iUnk3D4, m_vTranslation.AsVector3(), -1.0f);
+                pSound->Unk7F03CFA8(m_iUnk3C8, 1, Unk7F0A43C8, this);
+            }
+            m_fUnk3D8 = 0.0f;
+            m_iUnk3D4 = -1;
+        }
+    }
+    if (!(m_fUnk300 <= 0.0f)) {
+        m_fUnk300 -= a_fDeltaTime;
+    } else {
+        m_fUnk300 = 0.0f;
+        if (Unk7F0A0334(0) == 1 && m_iUnk440 != 0) {
+            ((TUnk7F1F8870 *)m_iUnk440)->Unk7F1F9684();
+            m_iUnk440 = 0;
+        }
+    }
+    if (!(m_fUnk30C <= 0.0f)) {
+        m_fUnk30C -= a_fDeltaTime;
+    } else {
+        m_fUnk30C = 0.0f;
+        if (Unk7F0A0374(0) == 1 && m_iUnk440 != 0) {
+            ((TUnk7F1F8870 *)m_iUnk440)->Unk7F1F9684();
+            m_iUnk440 = 0;
+        }
+    }
+    if (!(m_fUnk2AC <= 0.0f)) {
+        m_fUnk2AC -= a_fDeltaTime;
+    } else {
+        m_fUnk2AC = 0.0f;
+        Unk7F07DB44(0);
+    }
+    m_pUnk3B0->Unk7F1E6BA4(a_fDeltaTime);
+    m_pUnk3B4->Unk7F1E621C(a_fDeltaTime);
+    if (m_iUnk400 == 0)
+        Unk7F0A46B0(a_fDeltaTime);
+
+    TVector4 vRight = Unk7F083F24().AsBasisVector4(BASISVECTOR_RIGHT);
+    ANTCharEntity::Unk7F082B5C(a_fDeltaTime);
+
+    if (Unk7F084624() == 0x85) {
+        TVector4 vVelocity;
+        FindComponent<AGndMotorComponent>()->Unk17(vVelocity);
+        if (m_oComponents.m_pMotor->Unk15() || (m_oComponents.m_pMotor->Unk38() && !(vVelocity.y > 0.2f)))
+            Unk7F084810(0x86, -1.0f);
+    }
+
+    if (m_iUnk4F0 != 0 && Unk7F084624() != 0x92 && Unk7F09CFE4() == TTRUE) {
+        m_iUnk4F0 = 0;
+        if (Unk7F080388() == TTRUE) {
+            Unk7F084810(0x92, -1.0f);
+            Unk7F0A5668(1);
+            m_pUnk3A8->Unk7F1ECAC4();
+        }
+    }
+
+    if (m_iUnk3A4 != 0) {
+        TVector4 vForward = Unk7F084050();
+        TFLOAT fSide = vForward.x * vRight.x + vForward.z * vRight.z;
+        if (!(fSide >= -0.01f)) {
+            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendRight.m_oString);
+            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendLp.m_oString);
+            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDefendLeft.m_oString))
+                m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendLeft.m_oString);
+        } else if (!(fSide <= 0.01f)) {
+            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendLeft.m_oString);
+            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendLp.m_oString);
+            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDefendRight.m_oString))
+                m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendRight.m_oString);
+        } else {
+            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendRight.m_oString);
+            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendLeft.m_oString);
+            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDefendLp.m_oString))
+                m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendLp.m_oString);
+        }
+    }
+
+    if (m_iUnk4EC != 0) {
+        switch (m_iUnk4F8) {
+        case 2:
+            ANickToonsWorldState::ms_pSingleton->m_fUnk7C = 0.0f;
+            ANickToonsWorldState::ms_pSingleton->SetColourIndex(1);
+            ANickToonsWorldState::ms_pSingleton->m_iUnk80 = 2;
+            m_iUnk4F8 = 1;
+            break;
+        case 0:
+            ANickToonsWorldState::ms_pSingleton->m_iUnk80 = 1;
+            m_iUnk4F8 = 2;
+            m_iUnk4EC = 0;
+            break;
+        case 1:
+            if (ANickToonsWorldState::ms_pSingleton->m_iUnk80 == 0) {
+                APropPlayerTeleport oTeleport;
+                oTeleport.SetRespawnPoint(TUnk80195D14::ms_pSingleton->m_vecUnk2F0);
+                oTeleport.Unk7F1326CC();
+                TUnk80195D14::ms_pSingleton->Unk7F1C7358();
+                m_iUnk4F8 = 0;
+            }
+            break;
+        }
+    }
+
+    if (!(m_fUnk3C4 <= 0.0f)) {
+        m_fUnk3C4 -= a_fDeltaTime;
+    } else {
+        if (Unk7F0A3E30() == TTRUE && !ASSeqController::ms_pSingleton->Unk7F23AC40())
+            Unk7F0A3F30();
+        m_fUnk3C4 = Unk7F0A3E70();
+    }
+    if (!(m_fUnk168 <= TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk70))
+        Unk7F0804B0(1);
+    if (m_iUnk40C != 0)
+        Unk7F0A4FF4();
+    if (m_iUnk430 != 0) {
+        if (m_iUnk430 == 1) {
+            if (m_iUnk400 == 1) {
+                if (m_iUnk404 != 0) {
+                    Unk7F084810(6, -1.0f);
+                    m_iUnk430 = 0;
+                } else {
+                    m_iUnk430 = 0;
+                    m_pUnk434 = TNULL;
+                }
+            }
+        } else {
+            m_iUnk430 = 0;
+            m_pUnk434 = TNULL;
+        }
+    }
+    if (!(m_fUnk4F4 <= 0.0f))
+        m_fUnk4F4 -= a_fDeltaTime;
+    if (Unk7F07DB8C())
+        m_pUnk3AC->Unk7F082B5C(a_fDeltaTime);
+
+    for (T2DynamicVector<TUnk7F08861C *>::Iterator oIt = m_pUnk510->Begin(); oIt != m_pUnk510->End(); ++oIt)
+        oIt.Value()->Unk7F0887D8();
+
+    if (m_pUnk4E0 != TNULL) {
+        m_oComponents.m_pMotor->Unk37(1);
+        m_oComponents.m_pMotor->Unk7F0BB160(1);
+    } else {
+        m_oComponents.m_pMotor->Unk7F0BB160(0);
+    }
+
+    if (m_oComponents.GetUnk14()->m_iUnk10 == 0 && Unk7F084624() == 2 && m_iUnk524 == 0 && m_iUnk31C == 0) {
+        m_fUnk520 += a_fDeltaTime;
+        if (!(m_fUnk520 <= 10.0f)) {
+            TINT iCount = Unk7F0A771C();
+            if (iCount > 0) {
+                TINT iPick = ARandom::ms_pSingleton->m_oRandom.GetInt(iCount);
+                m_iUnk524 = Unk7F0A7724(iPick);
+            }
+            m_fUnk520 = 0.0f;
+        }
+    } else if (!(m_fUnk520 <= 0.0f)) {
+        m_fUnk520 = 0.0f;
+    }
+
+    if (!(m_fUnk530 <= 0.0f)) {
+        TBOOL bResult = Unk7F0A2B08();
+        if (bResult == TTRUE) {
+            m_oComponents.m_pMotor->Unk7F0BB150(0);
+            m_iUnk4E4 = bResult;
+            m_fUnk530 = 0.0f;
+        } else {
+            m_fUnk530 -= a_fDeltaTime;
+        }
+    }
+
+    if (TUnk80195C40::ms_pSingleton->Unk7F194FCC(m_pUnk318) != m_iUnk174 && Unk7F0A3BDC() == TTRUE)
+        Unk7F0803DC(TUnk80195C40::ms_pSingleton->Unk7F194FCC(m_pUnk318));
+    if (ASSeqController::ms_pSingleton->Unk7F23AC40() == TTRUE)
+        m_pUnk458->Unk7F01DFF4(0);
 }
 
 // Slot 55.

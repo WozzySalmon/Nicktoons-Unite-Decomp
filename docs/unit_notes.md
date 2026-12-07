@@ -19817,3 +19817,27 @@ copies differ and are not merged (75-85 instructions).
   default-constructs them, with no change in code). `Clear` tests
   `(pNode = m_oRoot.m_pNext) != &m_oRoot`: the `IsLinked()` inline makes a
   bool (`li r0,1` / `li r0,0` / `cmpwi`).
+
+## game/APlayerEntity.cpp: slot 11 (the update)
+
+- `APlayerEntity::Unk7F082B5C` (was `fn_7F09D9F8`, 1289 instructions,
+  slot 11) is written and verifies; the symbol is renamed, and the header's
+  duplicate non-virtual `Unk7F09D9F8` declaration is gone. What it took:
+  - every float test uses the unordered-aware form (`!(a <= b)` /
+    `!(a >= b)`), except the motor velocity test (`!(v.y > 0.2f)`, a lone
+    `bgt`);
+  - `m_fUnk504` is set before `m_iUnk508 = 1`;
+  - the random pick is read into a local before `Unk7F0A7724(iPick)` (the
+    original calls `GetInt` before it loads the virtual slot);
+  - the lever reset (`m_iUnk430`) writes `m_iUnk430 = 0` before
+    `m_pUnk434 = TNULL` in both zero tails, so the three tails cross-jump
+    as in the original;
+  - the respawn copy is `oTeleport.SetRespawnPoint(...)`, a new `TSTRIPPED`
+    inline on APropPlayerTeleport taking the `TVector4` by value: the
+    by-value temporary at 0x20 is stored as well as `m_vUnkD0` (a named
+    local or a plain assignment does not give the second store);
+  - `TUnk8019599CInner`'s 0xB4 is now a union (`m_iUnkB4` / `m_fUnkB4`):
+    this function reads a float there.
+- A local `TVector4 vRight = Unk7F083F24().AsBasisVector4(BASISVECTOR_RIGHT)`
+  is taken before the parent's update (`ANTCharEntity::Unk7F082B5C`) and
+  used afterwards for the defend animation's side.
