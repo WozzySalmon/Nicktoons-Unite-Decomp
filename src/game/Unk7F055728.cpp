@@ -1901,7 +1901,7 @@ TINT AModelInstance::Unk7F05C1C0(const TString8 &a_rName)
 // A bone's transform with the model's scale applied to its translation.
 void AModelInstance::Unk7F05C214(TINT a_iBone, TMatrix44 &a_rMatrix)
 {
-    Unk7F05BBC0()->GetBoneTransformCurrent(a_iBone, a_rMatrix);
+    ((TUnk7F2A40E0 *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, a_rMatrix);
     a_rMatrix.GetTranslation().Multiply(m_vUnk20);
 }
 
@@ -1910,7 +1910,7 @@ void AModelInstance::Unk7F05C214(TINT a_iBone, TMatrix44 &a_rMatrix)
 void AModelInstance::Unk7F05C25C(TINT a_iBone, TMatrix44 &a_rMatrix)
 {
     TMatrix44 mBone;
-    Unk7F05BBC0()->GetBoneTransformCurrent(a_iBone, mBone);
+    ((TUnk7F2A40E0 *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
     mBone.GetTranslation().Multiply(m_vUnk20);
     ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
     TMatrix44 mModel = a_rMatrix;
@@ -1920,20 +1920,16 @@ void AModelInstance::Unk7F05C25C(TINT a_iBone, TMatrix44 &a_rMatrix)
 // Keeps the angle at 0x30 in [0, 2 pi] after adding a turn.
 void AModelInstance::Unk7F05D520(TFLOAT a_fUnk)
 {
-    TFLOAT fAngle = m_fUnk30 + a_fUnk;
-    m_fUnk30 = fAngle;
-    if (!(fAngle <= lbl_801984D0)) {
+    m_fUnk30 += a_fUnk;
+    if (!(lbl_801984D0 >= m_fUnk30)) {
         do {
-            fAngle -= lbl_801984D0;
-        } while (lbl_801984D0 < fAngle);
-        m_fUnk30 = fAngle;
+            m_fUnk30 -= lbl_801984D0;
+        } while (lbl_801984D0 < m_fUnk30);
     }
-    TFLOAT fAngle2 = m_fUnk30;
-    if (fAngle2 < 0.0f) {
+    if (!(m_fUnk30 >= 0.0f)) {
         do {
-            fAngle2 += lbl_801984D0;
-        } while (fAngle2 < 0.0f);
-        m_fUnk30 = fAngle2;
+            m_fUnk30 += lbl_801984D0;
+        } while (m_fUnk30 < 0.0f);
     }
 }
 
@@ -2195,12 +2191,8 @@ void AModelInstance::Unk7F05D294(TFLOAT a_fScale)
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
-        if (pLOD->iNumMeshes > 0) {
-            TFLOAT fRadius = pLOD->m_aBoundingSphere[3];
-            for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++)
-                fRadius *= a_fScale;
-            pLOD->m_aBoundingSphere[3] = fRadius;
-        }
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++)
+            pLOD->m_aBoundingSphere[3] *= a_fScale;
     }
 }
 
