@@ -18820,3 +18820,19 @@ copies differ and are not merged (75-85 instructions).
   doomsday_blockstart plays blockloop and enters 0x25; blockend enters 2.
   AEnemy's handler always runs last. The draft's branches and calls were
   mostly different.
+- ADoomsdayTrooper slot 137 `Unk7F07C2F0` rewritten from the original (5 of
+  324 off). The state animations: 0x2B dash_charge, 0x2C doomsday_dash,
+  0x24 blockstart (and the 0.8 block time at 0x444), 0x25 blockloop, 0x26
+  drops the shield and enters state 2, 0x23 spin (with 0x2B4 == 1 the motor
+  stops with slots 26 and 37(1)), 0x27 missile_aim (same stop), 0x28
+  missile_charge (`m_oUnk400.Unk7F1E350C`), 0x29 missile_fire (fires
+  projectile type 4, the doomsday laser, from the weapon tip along the
+  facing at speed 10, on the ground aimed at the behaviour's target height
+  (slot 26); the shot gets `Unk12(slot 85)` and its owner at 0xA4; then
+  `Unk7F0D0550`), 0x2A missile_end, 0x7C knockDB_Hit, 0x7A knock_down_back,
+  0x81 knockBStart, 0x80 knockStand, 0x83 death, 0x1F/0x20/0x1E the stunned
+  set; others go to AEnemy. The draft had most names shifted by one case
+  and never fired the missile. Left: the original reads `m_pAnimD0` and
+  copies `this + 0x10` to r27 before the `TRef`'s null store (an
+  `ANTWorldEntityAnimated *` local in the block and `pChar` after it give
+  the closest result).

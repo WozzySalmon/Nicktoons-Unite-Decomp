@@ -22,6 +22,8 @@
 #include "game/AModelInstance.h"
 #include "game/AIceCube.h"
 #include "game/AEnemyBehaviour.h"
+#include "game/AProjectileDoomsdayLaser.h"
+#include "game/TUnk80195C20.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk80195AFC.h"
@@ -423,59 +425,109 @@ void ADoomsdayTrooper::Unk7F0BE470()
 
 void ADoomsdayTrooper::Unk7F07C2F0(TINT a_iUnk)
 {
+    // Slot 137: entering a state plays its animation (Unk7F0BFAB4 returns
+    // false when it starts it).
     m_oUnk400.Unk7F1E363C();
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(pChar->m_oComponents.m_pBehaviour));
     switch (a_iUnk) {
-    case 0x2B: Unk7F0BFAB4(s_strDashHold.m_oString); return;
-    case 0x2C: Unk7F0BFAB4(s_strDashCharge.m_oString); return;
+    case 0x2B:
+        Unk7F0BFAB4(s_strDashCharge.m_oString);
+        break;
+    case 0x2C:
+        Unk7F0BFAB4(s_strDoomsdayDash.m_oString);
+        break;
     case 0x24:
-        Unk7F0BFAB4(s_strMissileAim.m_oString);
+        Unk7F0BFAB4(s_strBlockStart.m_oString);
         m_fUnk444 = 0.8f;
-        return;
-    case 0x25: Unk7F0BFAB4(s_strMissileCharge.m_oString); return;
+        break;
+    case 0x25:
+        Unk7F0BFAB4(s_strBlockLoop.m_oString);
+        break;
     case 0x26:
         Unk7F0D10E0(0);
-        AEnemy::Unk7F084810(2, -1.0f);
-        return;
+        Unk7F084810(2, -1.0f);
+        break;
     case 0x23:
-        if (Unk7F0BFAB4(s_strRecoil.m_oString) == TFALSE) {
-            if (pChar->m_iUnk2B4 == 1) {
-                pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
-                pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
+        if (Unk7F0BFAB4(s_strSpin.m_oString) == TFALSE) {
+            if (m_iUnk2B4 == 1) {
+                m_oComponents.m_pMotor->Unk26();
+                m_oComponents.m_pMotor->Unk37(1);
             }
             Unk7F0D0548();
         }
-        return;
+        break;
     case 0x27:
-        if (Unk7F0BFAB4(s_strSpin.m_oString) == TFALSE && pChar->m_iUnk2B4 == 1) {
-            pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
-            pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
+        if (Unk7F0BFAB4(s_strMissileAim.m_oString) == TFALSE && m_iUnk2B4 == 1) {
+            m_oComponents.m_pMotor->Unk26();
+            m_oComponents.m_pMotor->Unk37(1);
         }
         break;
     case 0x28:
-        if (Unk7F0BFAB4(s_strDeath.m_oString) == TFALSE)
-            m_oUnk400.Unk7F1E363C();
+        if (Unk7F0BFAB4(s_strMissileCharge.m_oString) == TFALSE)
+            m_oUnk400.Unk7F1E350C();
         break;
     case 0x29:
-        if (Unk7F0BFAB4(s_strRestart.m_oString) == TFALSE) {
-            pChar->m_pAnimD0->PlayAnimation(s_strRestart.m_oString);
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+        if (Unk7F0BFAB4(s_strMissileFire.m_oString) == TFALSE) {
+            // Fires the missile (projectile type 4) from the weapon tip
+            // along the facing at speed 10; on the ground it also aims at
+            // the target's height.
+            m_pAnimD0->PlayAnimation(s_strMissileFire.m_oString);
+            // Near miss (5 of 324): the original reads m_pAnimD0 and copies
+            // this + 0x10 into r27 before the reference's null store.
+            TVector4 vStart;
+            TVector4 vVelocity;
             TMatrix44 mBone;
-            oModel->Unk7F05C25C(m_iUnk430, mBone);
+            {
+                ANTWorldEntityAnimated *pAnimated = this;
+                TRef<AModelInstance> oModel(pAnimated->m_pAnimD0->GetModelRef());
+                oModel->Unk7F05C25C(m_iUnk430, mBone);
+            }
+            ANTCharEntity *pChar = this;
+            vStart = mBone.GetTranslation();
+            TVector4 vTarget;
+            m_oComponents.m_pBehaviour->Unk7F1B7F84(&vTarget);
+            vVelocity = pChar->Unk7F084050();
+            vVelocity.Multiply(10.0f);
+            if (pChar->m_iUnk2B4 == 0)
+                vVelocity.y = vTarget.y - m_vTranslation.y;
+            AProjectileDoomsdayLaser *pShot =
+                (AProjectileDoomsdayLaser *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(4, vStart, vVelocity);
+            if (pShot != TNULL) {
+                pShot->Unk12((TINT)Unk7F0803B8());
+                pShot->m_pUnkA4 = pChar;
+            }
             Unk7F0D0550();
         }
         break;
-    case 0x2A: Unk7F0BFAB4(s_strKnockDown.m_oString); return;
-    case 0x7C: Unk7F0BFAB4(s_strKnockDBHit.m_oString); return;
-    case 0x7A: Unk7F0BFAB4(s_strKnockStand.m_oString); return;
-    case 0x81: Unk7F0BFAB4(s_strKnockDownBack.m_oString); return;
-    case 0x80: Unk7F0BFAB4(s_strImpactStart.m_oString); return;
-    case 0x83: Unk7F0BFAB4(s_strTriggerBack.m_oString); return;
-    case 0x1F: Unk7F0BFAB4(s_strStunned.m_oString); return;
-    case 0x20: Unk7F0BFAB4(s_strStunnedAwaken.m_oString); return;
-    case 0x1E: Unk7F0BFAB4(s_strStunnedFlinch.m_oString); return;
-    default: AEnemy::Unk7F07C2F0(a_iUnk); break;
+    case 0x2A:
+        Unk7F0BFAB4(s_strMissileEnd.m_oString);
+        break;
+    case 0x7C:
+        Unk7F0BFAB4(s_strKnockDBHit.m_oString);
+        break;
+    case 0x7A:
+        Unk7F0BFAB4(s_strKnockDownBack.m_oString);
+        break;
+    case 0x81:
+        Unk7F0BFAB4(s_strKnockBStart.m_oString);
+        break;
+    case 0x80:
+        Unk7F0BFAB4(s_strKnockStand.m_oString);
+        break;
+    case 0x83:
+        Unk7F0BFAB4(s_strDeath.m_oString);
+        break;
+    case 0x1F:
+        Unk7F0BFAB4(s_strStunned.m_oString);
+        break;
+    case 0x20:
+        Unk7F0BFAB4(s_strStunnedAwaken.m_oString);
+        break;
+    case 0x1E:
+        Unk7F0BFAB4(s_strStunnedFlinch.m_oString);
+        break;
+    default:
+        AEnemy::Unk7F07C2F0(a_iUnk);
+        break;
     }
 }
 
