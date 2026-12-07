@@ -595,9 +595,47 @@ void TUnk7F1FFB9C::Unk7F1FFDC8()
     }
 }
 
+// Up to three tries at a random spot 3 to 15 units ahead of the camera
+// and up to 5 to either side: casts a ray up from it and, on a hit, calls
+// Unk7F2002F0 at the end of the ray.
 void TUnk7F1FFB9C::Unk7F1FFE94()
 {
-    // Not decompiled yet: the original is 0x45C bytes.
+    AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
+    if (!pCamera)
+        return;
+
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    for (TINT i = 0; i < 3; i++) {
+        TFLOAT fSide = pRandom->GetFloatMinMax(-5.0f, 5.0f);
+        TFLOAT fAhead = pRandom->GetFloatMinMax(3.0f, 15.0f);
+        TMatrix44 &rMatrix = pCamera->GetMatrix();
+        TVector4 vForward = rMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+        vForward.w = 1.0f;
+        TVector4 vRight = rMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+        vForward.y = 0.0f;
+        vRight.w = 1.0f;
+        vRight.Multiply(fSide);
+        vForward.Multiply(fAhead);
+        TVector4 vPosition = vRight + vForward + rMatrix.GetTranslation();
+
+        TFLOAT fDistance = 50.0f;
+        TUnk7F063540Hits oHits;
+        oHits.m_iCount = 0;
+        TUnk7F0649Hit *pRecord = oHits.m_aHits;
+        for (TINT j = 0x100; j != 0; j--, pRecord++) {
+            pRecord->m_iUnk0 = 0;
+            pRecord->m_iUnk4 = -1;
+            pRecord->m_iUnk8 = -1;
+            pRecord->m_fUnkC = -1.0f;
+            pRecord->m_iUnk10 = 0;
+        }
+        if (TUnk801958E8::ms_pSingleton->Unk7F063540(vPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27) &&
+            oHits.Begin() != oHits.End()) {
+            vPosition = vPosition + TVector4::VEC_POSY * fDistance;
+            Unk7F2002F0(vPosition);
+            return;
+        }
+    }
 }
 
 void TUnk7F1FFB9C::Unk7F2002F0(const TVector4 &a_rPosition)

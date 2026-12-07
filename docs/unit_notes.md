@@ -17443,3 +17443,16 @@ original's order. Not changed:
 - `AMultiViewportManager::Unk7F055258` (renders each split-screen viewport: camera from the free camera, matrix stack reset, ambient colour 0.4 grey, terrain and particle passes) matches. The camera's matrix is copied, then the context's camera is set, then the translation row is copied again (`oMatrix.SetTranslation(GetMatrix().GetTranslation())`) — that order gives the original's registers. The renderer's current context is read once and not used. `lbl_80195DF0` is now typed as the particle manager (`TUnk7F21D4E8 *`).
 - `TUnk801959B8::Unk7F01AB70` (the counter HUD's fade-out) is written, 136 vs 138: the count's alpha goes down by the delta time times `TUnk8019565C`'s block speed (0x24 → 0x4), clipped to 0..1; at 0 it clears 0x5C and hides, otherwise it rebuilds the three grey colours (background, count, shadow) with the new alpha. The original converts the int 255 at run time (`li r10, 0xff; xoris`), so the source divides by an int variable or an inline's int parameter, and it copies an uninitialised register several times (likely the unused parts of an inline colour unpack). Not matched.
 - `TUnk7F053798::Unk7F053968` (per model: finds the nearest in-range ambient record (type 0) and sun record (type 1), then calls the two colour blends and stores the colours/direction at the model's 0x60/0x70/0x80) is written, 231 vs 228. The colour bytes and the vectors must be block-scoped (the ambient bytes at 0x18 come before the vector temporary at 0x20, which the sun branch's direction reuses). Still off: `this` and the loop index swap registers, and the original builds the colour vectors without keeping their address. `AModelInstance` has a second declaration of `fn_7F05BF24`, `Unk7F05BF24Out(TVector4 &)` (GCC 2.95 refuses two overloads with one assembler name).
+
+### ADPL1RatCatchingState: TUnk7F1FFB9C::Unk7F1FFE94 (near-miss, 24 of 279 differ)
+
+Written: three tries at a random spot ahead of the free camera (side
+offset in [-5, 5], forward offset in [3, 15], forward row flattened to
+y = 0), a 50-unit ray up (VEC_POSY) with the 0x100-record hit array set up
+as in AAINetworkCreationState::PickGround, flags `1, -0xB1, 0x27`, and on a
+hit Unk7F2002F0 at the ray's end. The ARandom pointer is loaded once before
+the loop. The copy of the forward row is followed by a dead `w = 1.0f`
+store (dropping the copy's w gives 277 instructions). What is left is
+register numbering: the original makes `&vForward` (r29) before the row
+pointers and writes the w through r29; six orders of the copies and field
+stores did not change that.
