@@ -776,7 +776,7 @@ void AFleabotBoss::Unk7F0BCCC0(TINT a_iUnk)
         Unk7F100590(2);
         AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
         pSchedule->Unk7F1C1548(0x13);
-        if (m_oUnk530.m_pParticle == 0) {
+        if (!m_oUnk530.HasParticle()) {
             AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             AParticle *pParticle = pSystem->GetEmitter(lbl_801971F8)->Unk7F233D80();

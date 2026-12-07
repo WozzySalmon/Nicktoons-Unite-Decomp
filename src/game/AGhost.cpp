@@ -834,14 +834,15 @@ void AGhost::Unk7F07FC00(TINT a_iUnk, TObject *a_pOther)
 void AGhost::Unk7F0D8EE0()
 {
     if (m_pUnk460 == TNULL) {
-        TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D3C0("bone_ribbon_particles", TNULL);
+        const TCHAR *szType = "bone_ribbon_particles";
+        TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D3C0(szType, TNULL);
         pEffect->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->Unk7F21D230("ghost_guard_batton"));
         m_pUnk460 = pEffect;
         pEffect->Unk7F22A928(0x64);
         m_pUnk460->Unk7F22B778(1, TTRUE);
         m_pUnk460->Unk7F22B778(4, TTRUE);
         TFLOAT fHalf = 0.5f;
-        m_pUnk460->m_fUnk60 = 1.0f / fHalf;
+        m_pUnk460->SetLifetime(fHalf);
         m_pUnk460->Unk7F2298EC(m_pUnk400->Unk7F18B468(), m_iUnk41C);
         m_pUnk460->m_fUnk64 = m_fUnk424 * fHalf;
         m_pUnk460->Unk7F229B7C(1.0f / 60.0f);

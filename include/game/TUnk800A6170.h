@@ -72,6 +72,8 @@ public:
 class TUnk800A6170Effect : public TUnk800A6170 {
 public:
     TUINT8 m_aUnk30[0x30];        // 0x30..0x5F
+    // m_fUnk60 is the points' age rate: one over their lifetime in seconds.
+    void SetLifetime(TFLOAT a_fLifetime) { m_fUnk60 = 1.0f / a_fLifetime; }
     TFLOAT m_fUnk60;              // 0x60
     TFLOAT m_fUnk64;              // 0x64
     TUINT8 m_aUnk68[0xC];         // 0x68..0x73

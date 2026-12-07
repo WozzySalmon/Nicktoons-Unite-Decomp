@@ -18893,3 +18893,29 @@ copies differ and are not merged (75-85 instructions).
   copies `this + 0x10` to r24 after the state call, tests the target in
   each branch (`mr.` twice), and allocates the loop's model reference after
   the start vector.
+
+### AFleabotBoss Unk7F0BCCC0 (verified)
+- The shadow-particle test is `!m_oUnk530.HasParticle()`, an inline
+  `TBOOL HasParticle() const { return m_pParticle != TNULL; }` on
+  TUnk7F1E8F14: the inlined bool gives the `li r9,1 / li r9,0 / cmpwi r9`
+  sequence and keeps `&m_oUnk530` in a saved register (r29).
+- Unk7F100E68 (summon loop) is 4 off: the loop-invariant 0 and 1 stack
+  arguments of fn_7F0C4380 take r23/r22 in the original and r22/r23 here.
+  Loop shapes and a 240 s permuter run found nothing.
+
+### AGhost Unk7F0D8EE0 (verified)
+- The effect type name is a local (`const TCHAR *szType =
+  "bone_ribbon_particles"`); passing the literal directly schedules the
+  `lis` after the singleton load.
+- `m_fUnk60 = 1.0f / fHalf` goes through the inline
+  `TUnk800A6170Effect::SetLifetime` (age rate = one over the lifetime); written
+  in place, the two constants load in the other order.
+
+### AZombieBase fn_7F1A4FF8 (2 off)
+- `pSpawned->Unk7F0D8158(this)`: the original sets r4 before r3. Casting the
+  argument (ANTCharEntity*, ANTWorldEntity*) changes nothing.
+
+### AMiniFleabot Unk7F080534 (2 off)
+- `lwz m_pAnimD0` is scheduled before the TRef's null store in the original.
+  The helper, `pChar->m_pAnimD0->GetModelRef()`, `=` initialisation and a
+  temporary call all give the same 2-instruction swap.

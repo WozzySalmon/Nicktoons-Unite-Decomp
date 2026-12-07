@@ -33,6 +33,9 @@ public:
     // Returns the particle's position.
     TVector4 *Unk7F1E9390();
 
+    // Whether a particle has been taken.
+    TBOOL HasParticle() const { return m_pParticle != TNULL; }
+
     AParticle *m_pParticle; // 0x00
     TUINT8 m_aUnk04[0xC];   // 0x04..0x0F
     TMatrix44 m_oMatrix;    // 0x10
