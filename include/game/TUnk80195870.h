@@ -11,6 +11,7 @@
 // function are named after the pointer/address, as there is no name for
 // either in a Toshi decompilation or in a string.
 class TUnk80195870;
+class TPlane;
 
 // An empty base like TSingleton, whose static keeps the name lbl_80195870.
 class TUnk80195870Singleton {
@@ -61,7 +62,7 @@ public:
 
     // fn_7F059F60 takes the model's name (r4) and the mesh to set up (r5).
     TBOOL Unk7F059F60(const TString8 *a_pName, TUnk7F059C10 *a_pNode);
-    void Unk7F05A320(void *a_pPlanes, TINT a_iNumPlanes) __asm__("fn_7F05A320");
+    void Unk7F05A320(const TPlane *a_pPlanes, TINT a_iNumPlanes) __asm__("fn_7F05A320");
     void Unk7F059FB8(TUnk7F059C10 *a_pNode) __asm__("fn_7F059FB8");
 };
 

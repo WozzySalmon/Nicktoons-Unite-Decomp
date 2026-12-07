@@ -820,6 +820,48 @@ TUnk80195870::~TUnk80195870()
 }
 
 // Finds the slot with a key (or TNULL).
+// The model an instance draws.
+static inline TModel *ModelOf(AModelInstance *a_pInstance)
+{
+    return ((TUnk7F2A40E0 *)a_pInstance->m_pUnk04)->m_pModelInstance->m_pModel;
+}
+
+// The signed distance of a point from a plane (as a vector: normal, then
+// distance).
+static inline TFLOAT PlaneDistance(const TVector4 &a_rPlane, const TVector4 &a_rPoint)
+{
+    return a_rPlane.x * a_rPoint.x + a_rPlane.y * a_rPoint.y + a_rPlane.z * a_rPoint.z - a_rPlane.w;
+}
+
+// Marks each placed model visible (0x54) when its first LOD's bounding
+// sphere (turned from the model's z-up frame), placed at the item's
+// position, is inside every plane.
+void TUnk80195870::Unk7F05A320(const TPlane *a_pPlanes, TINT a_iNumPlanes)
+{
+    TVector4 vCentre;
+    T2SList<TUnk80195870Item>::Iterator it = m_oList328.Begin();
+    T2SList<TUnk80195870Item>::Iterator end = m_oList328.End();
+    TVector4 vSphere;
+    for (; it != end; it++) {
+        TUnk80195870Item *pItem = it;
+        vCentre = pItem->m_oMatrix.GetTranslation();
+        vSphere = *(TVector4 *)ModelOf((AModelInstance *)pItem->m_iKey)->m_LODs[0].m_aBoundingSphere;
+        TFLOAT fY = vSphere.y;
+        vSphere.y = -vSphere.z;
+        vSphere.z = fY;
+        vCentre.Add(vSphere);
+        vCentre.w = 1.0f;
+        TBOOL bVisible = TTRUE;
+        for (TINT i = 0; i < a_iNumPlanes; i++) {
+            if (PlaneDistance(a_pPlanes[i].AsVector4(), vCentre) < -vSphere.w) {
+                bVisible = TFALSE;
+                break;
+            }
+        }
+        pItem->m_iUnk54 = bVisible;
+    }
+}
+
 TUnk80195870Entry *TUnk80195870::Unk7F05A2F0(TINT a_iKey)
 {
     for (TINT i = 0; i < 100; i++) {
@@ -1963,11 +2005,6 @@ void AModelInstance::Unk7F05D900(TFLOAT a_fDeltaTime)
 
 // The model behind an instance (instance -> scene object -> model instance
 // -> model).
-static inline TModel *ModelOf(AModelInstance *a_pInstance)
-{
-    return ((TUnk7F2A40E0 *)a_pInstance->m_pUnk04)->m_pModelInstance->m_pModel;
-}
-
 TBOOL AModelInstance::Unk7F05C628()
 {
     TMaterial *pMaterial = ModelOf(this)->m_LODs[0].ppMeshes[0]->m_pMaterial;

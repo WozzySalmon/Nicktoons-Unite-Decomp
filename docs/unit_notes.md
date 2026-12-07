@@ -17302,3 +17302,18 @@ original's order. Not changed:
   here) and the class addresses get other registers; the colour fade
   converts all four bytes (alpha first) before multiplying, ours converts
   and multiplies each byte in turn.
+
+## Unk7F055728: the model manager's visibility pass (fn_7F05A320)
+
+- `TUnk80195870::Unk7F05A320(const TPlane *, TINT)` (each placed model's
+  first-LOD bounding sphere, turned y/z and moved to the item's position,
+  tested against the frustum planes; the result goes to the item's 0x54) is
+  written: 16 of 94 instructions differ. What it needed: both vectors
+  declared before the loop and assigned in it (the original keeps their
+  addresses in r7/r5), the node read into a local `TUnk80195870Item *pItem
+  = it;`, a `T2SList<TUnk80195870Item>::Iterator` pair over the generic
+  list, and the plane test through an inline taking the centre by
+  reference. Left: the centre add: the original adds `sphere + centre`
+  (operand order) and stores `w = 1.0f` through the pointer between y and
+  z; `Add` plus `vCentre.w = 1.0f` is closest (`Set`, member stores and a
+  copied sum are further off).
