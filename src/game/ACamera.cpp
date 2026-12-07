@@ -6,6 +6,7 @@
 #include "game/ACamera.h"
 #include "game/ANTCharEntity.h"
 #include "game/ALoadingScreenState.h"
+#include "toshi/TRenderInterface.h"
 
 TDEFINE_CLASS_NORUNTIME(ACamera, TObject, 0x10001, 1);
 
@@ -677,21 +678,22 @@ void TUnk7F01DBCC::Unk7F01E048(TINT a_iUnk, TFLOAT a_fUnk)
 void TUnk7F01DBCC::Unk7F01E054(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = 0.0f;
-    if (m_iUnk30 == 1) {
+    if (m_iUnk30 == 1)
         fValue = Unk7F209F18(&m_pElement28->m_oText);
-    } else if (m_iUnk34 == 1) {
-        fValue = (TFLOAT)(TUINT8)m_pElement44->m_iUnk94;
-        fValue -= a_fDeltaTime * TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk2C;
-        TMath::Clip(fValue, 0.0f, 1.0f);
-        if (m_iUnk30 == 1)
-            Unk7F209E5C(&m_pElement28->m_oText, fValue);
-        if (m_iUnk34 == 1)
-            Unk7F01EC5C(fValue);
-        if (!(fValue > 0.0f)) {
-            m_iUnk24 = 0;
-            Unk7F01E7E4(0);
-            Unk7F01E840(0);
-        }
+    else if (m_iUnk34 == 1)
+        fValue = (TINT)(TUINT8)m_pElement44->m_iUnk94;
+    else
+        return;
+    fValue -= a_fDeltaTime * TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk2C;
+    TMath::Clip(fValue, 0.0f, 1.0f);
+    if (m_iUnk30 == 1)
+        Unk7F209E5C(&m_pElement28->m_oText, fValue);
+    if (m_iUnk34 == 1)
+        Unk7F01EC5C(fValue);
+    if (!(fValue > 0.0f)) {
+        m_iUnk18 = 0;
+        Unk7F01E7E4(0);
+        Unk7F01E840(0);
     }
 }
 
@@ -726,23 +728,25 @@ void TUnk7F01DBCC::Unk7F01E2D4(const TWCHAR *a_wszText)
     }
 }
 
-void TUnk7F01DBCC::Unk7F01E560(TVector4 &a_rOut)
+TUnkHudPair TUnk7F01DBCC::Unk7F01E560()
 {
-    TUnkGUIElement *p = m_pElement28->m_pUnk60;
-    TVector4 vPos(p->m_oTransform.m_aVectors[0].x, p->m_oTransform.m_aVectors[0].y, p->m_oTransform.m_aVectors[1].x, p->m_oTransform.m_aVectors[1].y);
-    TVector4 vAxis;
-    vAxis.Multiply(TVector4::VEC_NEGY, vPos.w);
-    TVector4 vSum = vPos + vAxis;
-    TVector4 vZero(0.0f, 0.0f, 0.0f, 0.0f);
-    if (Unk7F056B20((TINT)TUnk7F055728::ms_pSingleton, &vSum, &vZero, 0.0f, 0.0f, 0.0f, 0.0f) == 0)
+    ANTCharEntity *pChar = reinterpret_cast<ANTCharEntity *>(m_iUnk24);
+    TVector4 vPos = pChar->m_vTranslation;
+    TVector4 vOffset = TVector4::VEC_NEGY * (pChar->Unk7F084640()->y * m_fUnk20);
+    TUnkHudPair vScreen(0.0f, 0.0f);
+    TVector4 vTop = vPos + vOffset;
+    if (TUnk7F055728::ms_pSingleton->Unk7F056B20(&vTop, (TVector4 *)&vScreen, 0.0f, 0.0f, 0.0f, 0.0f) == 0)
         Unk7F01E7E4(1);
     else
         Unk7F01E7E4(0);
-    TFLOAT f0, f1;
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
-    pRoot->GetDimensions(f0, f1);
-    a_rOut.x = vSum.x * f0;
-    a_rOut.y = vSum.y * f1;
+    TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
+    TFLOAT fWidth, fHeight;
+    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    TFLOAT fScaleX = fWidth / pMode->m_iWidth;
+    TFLOAT fScaleY = fHeight / pMode->m_iHeight;
+    vScreen.x *= fScaleX;
+    vScreen.y *= fScaleY;
+    return vScreen;
 }
 
 void TUnk7F01DBCC::Unk7F01E788()
@@ -766,26 +770,23 @@ void TUnk7F01DBCC::Unk7F01E7E4(TINT a_iUnk)
 void TUnk7F01DBCC::Unk7F01E840(TINT a_iUnk)
 {
     m_iUnk34 = a_iUnk;
-    TUnk7F038C88 *p44 = m_pElement44;
-    if (p44 != TNULL) {
-        TUINT32 uiFlag = a_iUnk == 1 ? 1 : 0;
-        if (uiFlag)
-            p44->m_uiFlags |= uiFlag;
+    if (m_pElement44 != TNULL) {
+        if (a_iUnk == 1)
+            m_pElement44->m_uiFlags |= 1;
         else
-            p44->m_uiFlags &= ~1;
+            m_pElement44->m_uiFlags &= ~1;
         if (a_iUnk == 1) {
             Unk7F01E7E4(0);
-            p44->m_iUnk94 = -1;
+            m_pElement44->m_iUnk94 = -1;
         }
     }
-    TUnk7F038C88 *p48 = m_pElement48;
-    if (p48 != TNULL) {
+    if (m_pElement48 != TNULL) {
         if (a_iUnk == 1)
-            p48->m_uiFlags |= 1;
+            m_pElement48->m_uiFlags |= 1;
         else
-            p48->m_uiFlags &= ~1;
+            m_pElement48->m_uiFlags &= ~1;
         if (a_iUnk == 1)
-            p48->m_iUnk94 = -1;
+            m_pElement48->m_iUnk94 = -1;
     }
 }
 
@@ -884,34 +885,28 @@ TBOOL TUnk7F01DBCC::Unk7F01EF0C(TINT *a_pValue, TINT a_iUnk)
 
 void TUnk7F01DBCC::Update(TFLOAT a_fDeltaTime)
 {
-    TFLOAT f0, f1;
-    TVector4 v0, v1;
-    if (m_iUnk30 == 1) {
-        Unk7F01E054(a_fDeltaTime);
-        if (Unk7F01E2CC() == 1) {
-            v0 = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->Unk7F07E9D4();
-            f0 = 1.0f;
-            f1 = 0.0f;
-            TFLOAT fDot = v0.GetAngleBetweenVector(v1);
-            TFLOAT fScale = (fabs(fDot * (180.0f / lbl_801984C8)) * 0.011111f) + f0;
-            TFLOAT fX = TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk10 * fScale;
-            if (m_iUnk34 == 1)
-                fX = TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk14 * fScale;
-            TFLOAT fPlayer = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->Unk7F07E8F8();
-            TUnk8019599CInner *pInner = (TUnk8019599CInner *)TUnk8019599C::ms_pSingleton->GetUnk0C();
-            TMath::Clip(fPlayer, pInner->m_fUnk08, pInner->m_fUnk0C);
-            m_fUnk20 = ((pInner->m_fUnk1C - pInner->m_fUnk18) * (fPlayer / pInner->m_fUnk0C) + pInner->m_fUnk18 + fX) * 0.5f;
-            if (m_iUnk30 == 1) {
-                Unk7F01E560(v0);
-                Unk7F01E18C((TINT)v0.x);
-                Unk7F01E560(v0);
-                Unk7F01E22C((TINT)v0.y);
-            }
-            if (m_iUnk34 == 1) {
-                Unk7F01E560(v0);
-                Unk7F01E560(v1);
-                Unk7F01E8F4(v0.x, v1.x, a_fDeltaTime);
-            }
+    if (m_fUnk1C < 0.0f || !((m_fUnk1C -= a_fDeltaTime) >= 0.0f)) {
+        if (m_iUnk18 == 1)
+            Unk7F01E054(a_fDeltaTime);
+    }
+    if (Unk7F01E2CC() == 1) {
+        TVector4 vDir = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->Unk7F07E9D4();
+        TVector4 vFlat(vDir.x, 0.0f, vDir.z, 1.0f);
+        TFLOAT fAngle = vDir.GetAngleBetweenVector(vFlat);
+        TFLOAT fScale = TMath::Abs(fAngle * (180.0f / lbl_801984C8)) * 0.011111111f + 1.0f;
+        TFLOAT fX = TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk10 * fScale;
+        if (m_iUnk34 == 1)
+            fX = TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk14 * fScale;
+        TFLOAT fPlayer = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->Unk7F07E8F8();
+        TMath::Clip(fPlayer, ((TUnk8019599CInner *)TUnk8019599C::ms_pSingleton->GetUnk0C())->m_fUnk08,
+                    ((TUnk8019599CInner *)TUnk8019599C::ms_pSingleton->GetUnk0C())->m_fUnk0C);
+        TUnk8019599CInner *pInner = (TUnk8019599CInner *)TUnk8019599C::ms_pSingleton->GetUnk0C();
+        m_fUnk20 = ((pInner->m_fUnk1C - pInner->m_fUnk18) * (fPlayer / pInner->m_fUnk0C) + pInner->m_fUnk18 + fX) * 0.5f;
+        if (m_iUnk30 == 1) {
+            Unk7F01E18C((TINT)Unk7F01E560().x);
+            Unk7F01E22C((TINT)Unk7F01E560().y);
         }
+        if (m_iUnk34 == 1)
+            Unk7F01E8F4(Unk7F01E560().x, Unk7F01E560().y, a_fDeltaTime);
     }
 }

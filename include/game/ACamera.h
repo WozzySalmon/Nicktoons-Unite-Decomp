@@ -313,7 +313,9 @@ public:
     TINT Unk7F01E2CC();
     // Shows a_wszText, sized to the font at 0x58.
     void Unk7F01E2D4(const TWCHAR *a_wszText);
-    void Unk7F01E560(TVector4 &a_rOut);
+    // The character's head position on screen, scaled to the GUI's size
+    // (returned by value: r3 is the result, r4 this).
+    TUnkHudPair Unk7F01E560();
     void Unk7F01E788();
     void Unk7F01E7E4(TINT a_iUnk);
     void Unk7F01E840(TINT a_iUnk);

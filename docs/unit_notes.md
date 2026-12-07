@@ -17913,3 +17913,15 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   original keeps `&element->m_oTransform` in a register (`addi r9,r9,0xc;
   stfs f0,0x10(r9)`); direct member access, `GetTransform()`, a reference, and an
   inline helper all fold the offset.
+- `Unk7F01E560` returns the character's head point on screen **by value** (r3 the
+  result, r4 `this`); the old name `...R8TVector4` was wrong (renamed to
+  `Unk7F01E560__12TUnk7F01DBCC`). The result type is `TUnkHudPair` (its copy is
+  `*this = other`, word copies), not `TVector2` (float copies). Locals: `vOffset =
+  VEC_NEGY * f` (one copy from the operator's result), then `TUnkHudPair vScreen(0, 0)`
+  declared *before* `TVector4 vTop = vPos + vOffset` so it takes the freed 0x28 slot;
+  both scale factors are computed before the two multiplies.
+- `Update`: `if (m_fUnk1C < 0 || !((m_fUnk1C -= dt) >= 0)) { if (m_iUnk18 == 1)
+  Unk7F01E054(dt); }`; the character pointer (`m_iUnk24`) is reread for each call;
+  the four `Unk7F01E560()` results are temporaries. `Unk7F01E054` clears `m_iUnk18`
+  (not `m_iUnk24`) and reads the alpha byte as `(TINT)(TUINT8)` (signed conversion).
+- `Unk7F01E840` works on the members directly (each `m_iUnk94 = -1` rereads the member).
