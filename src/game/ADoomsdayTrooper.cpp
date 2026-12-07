@@ -399,19 +399,9 @@ void ADoomsdayTrooper::Unk7F084690()
 
 void ADoomsdayTrooper::Unk7F0BE470()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    m_iUnk190 = 0;
-    pChar->m_iUnk22C = 0;
-    T2GenericSList::Node *pNode = m_oComponentList.m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &m_oComponentList.m_oRoot;
-    ADoomsdayTrooperSchedule *pSchedule = TNULL;
-    while (pNode != pEnd) {
-        pSchedule = static_cast<ADoomsdayTrooperSchedule *>(pNode);
-        if (pSchedule->GetClass()->IsA(&ADoomsdayTrooperSchedule::ms_oClass))
-            break;
-        pNode = pNode->Next();
-    }
-    pSchedule->Unk7F1C1548(0x10);
+    m_iUnk294 = 0;
+    m_iUnk180 = 0;
+    FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(0x10);
 }
 
 void ADoomsdayTrooper::Unk7F07C2F0(TINT a_iUnk)
@@ -773,15 +763,15 @@ TINT ADoomsdayTrooper::Unk7F08470C()
 void ADoomsdayTrooper::Unk7F0D10E0(TINT a_iUnk)
 {
     if (a_iUnk != 0) {
-        if (m_oShield.m_iUnk15C == 0)
-            m_oShield.AShield::Unk7F1ECAC4();
+        if (!m_oShield.Unk7F1ED4DC())
+            m_oShield.Unk7F1ECAC4();
         if (m_iUnk600 != 0 && static_cast<ANTCharEntity *>(this)->m_pUnk38 != TNULL) {
             TBOOL bValid = static_cast<ANTCharEntity *>(this)->m_pUnk38->m_iUnk230 != -1;
             if (bValid)
                 static_cast<ANTCharEntity *>(this)->m_pUnk38->Unk7F1FD024();
         }
-    } else if (m_oShield.m_iUnk15C != 0) {
-        m_oShield.AShield::Unk7F1ECBF8();
+    } else if (m_oShield.Unk7F1ED4DC()) {
+        m_oShield.Unk7F1ECBF8();
     }
 }
 

@@ -18690,3 +18690,16 @@ copies differ and are not merged (75-85 instructions).
   then slot 25 with 0x23, -1); the draft passed 0 and called AEnemy's slot
   25 directly. Slot 154 starts from AEnemy's result and a switch on slot 24
   (0x23/0x2C clear it, 0x24/0x25 give `Unk7F0D0C60() ^ 1`).
+- ADoomsdayTrooper: `Unk7F0D10E0` verified: `m_oShield` is an
+  `AShieldDoomsday`, so slots 81/82 are called unqualified (direct calls to
+  AShieldDoomsday's overrides), and the shield-up tests use the inlined
+  `m_oShield.Unk7F1ED4DC()` (it computes `&m_oShield` first). `Unk7F0BE470`
+  verified: clears ANTCharEntity's 0x294 then 0x180 (the draft cleared 0x190
+  and 0x22C) and calls `FindComponent<ADoomsdayTrooperSchedule>()` slot with
+  0x10; written in the other order the stores swap. Still near: `Unk7F084810`
+  (9 of 78: the original hoists `this + 0x10` for the two slot-24 calls into
+  the first block; a `pChar` local, a `pChar`-based motor load, or a cached
+  state all made it worse) and `Unk7F0D0AF4` (21 of 91: the original loads
+  goal and position x/y/z before storing any sum; `Set(...)` with a position
+  reference or a two-vector `Add(a, b)` gets that but shifts the temporaries'
+  copy order, 30 differ).
