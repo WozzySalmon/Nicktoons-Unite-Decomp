@@ -1728,3 +1728,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   order.** `TFLOAT f = a * k; p[i].m_f = f;` loads `a` before the array
   pointer (`lfs; lwz; fmuls; add; stfs`); `p[i].m_f = a * k;` loads the
   pointer first and swaps later registers.
+- **Locals in `{ }` blocks share stack slots; locals declared one after
+  another at function scope don't.** When the original's frame grows with
+  each repeated section (each section's locals sitting where the previous
+  section's argument copies were), declare the locals at function scope with
+  different names instead of wrapping each section in a block.
+- **No anonymous structs in GCC 2.95 C++** (`anonymous class type not used to
+  declare any objects`). To give a word two names (a pointer in some blocks,
+  a float in another), use one anonymous union per word:
+  `union { void *m_pUnk00; TFLOAT m_fUnk00; };`. An inline accessor that
+  returns a reference to a reinterpreted view changes the scheduling.
