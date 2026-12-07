@@ -33,6 +33,5 @@ public:
 
 inline const TCHAR *AGiantClamBehaviour::UnkStrippedEmpty() { return ""; }
 
-inline TFLOAT AGiantClamBehaviour::UnkStrippedFloat() { return -1.0f; }
 
 #endif

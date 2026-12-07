@@ -74,55 +74,50 @@ TINT AGiantClamBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
 
 void AGiantClamBehaviour::Unk7F1B7760()
 {
-    AGiantClam *pOwner = static_cast<AGiantClam *>(static_cast<ANTCharEntity *>(m_pUnk0C));
-    TVector4 sPos, sDelta;
     if (m_fUnk18 > 0.0f)
         return;
 
-    if (pOwner->m_pUnk430 != TNULL) {
+    if (((AGiantClam *)((TUINT8 *)m_pUnk0C - 0x10))->m_pUnk430 != TNULL) {
         Unk7F1B9C64(Unk7F1B9C6C());
     }
 
     TINT iSchedule = 0x3F;
+    Unk7F1B8028();
     TBOOL bSkipChecks = TTRUE;
-    if ((pOwner->m_oUnk3D4.m_Values[0] & 8) == 0)
+    if ((((AGiantClam *)((TUINT8 *)m_pUnk0C - 0x10))->m_oUnk3D4.m_Values[0] & 8) == 0)
         bSkipChecks = TFALSE;
-    if (bSkipChecks == TFALSE) {
-        if (Unk7F1B9338() != TNULL) {
-            Unk7F1B7F84(&sPos);
-            TFLOAT fDistance = TVector4::DistanceXZ(sPos, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation);
-            TFLOAT fHeight = sPos.y - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.y;
+    if (bSkipChecks == TFALSE && Unk7F1B9338() != TNULL) {
+        TVector4 sPos;
+        TVector4 sDelta;
+        TVector4 sFacing;
+        Unk7F1B7F84(&sPos);
+        TFLOAT fDistance = TVector4::DistanceXZ(sPos, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation);
+        TFLOAT fHeight = sPos.y - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.y;
 
-            TClass *pCharClass = &ANTCharEntity::ms_oClass;
-            if (((ANTCharEntity *)Unk7F1B9338())->GetClass()->IsA(pCharClass)) {
-                if (((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != 0
-                    || ((ANTCharEntity *)Unk7F1B9338())->Unk7F07DB8C() != 0) {
-                    Unk7F1B9C64(Unk7F1B9C6C());
-                    return;
-                }
+        if (((ANTCharEntity *)Unk7F1B9338())->IsA(&ANTCharEntity::ms_oClass)) {
+            if (((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != 0
+                || ((ANTCharEntity *)Unk7F1B9338())->Unk7F07DB8C() != 0) {
+                Unk7F1B9C64(Unk7F1B9C6C());
+                return;
             }
+        }
 
-            TClass *pPlayerClass = &APlayerEntity::ms_oClass;
-            if (((ANTCharEntity *)Unk7F1B9338())->GetClass()->IsA(pPlayerClass)
-                && ((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != 0) {
-                iSchedule = 0x3F;
-            } else if (fHeight < -0.5f || fHeight > 1.0f
-                       || fDistance > TUnk8019599C::ms_pSingleton->m_pUnk44->m_fUnk04) {
-                iSchedule = 0x3C;
-            } else {
-                iSchedule = 0x3C;
-                Unk7F1B7F84(&sDelta);
-                sDelta.x -= ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x;
-                sDelta.y -= ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.y;
-                sDelta.z -= ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.z;
-                sDelta.NormaliseXZ();
-                TVector4 sForward = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
-                TVector4 sForwardN = sForward;
-                sForwardN.NormaliseXZ();
-                if (sForwardN.GetAngleBetweenVector(sDelta) <
-                    TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk9C * 0.5f * 0.01745329424738884f)
-                    iSchedule = 0x3D;
-            }
+        if (((ANTCharEntity *)Unk7F1B9338())->IsA(&APlayerEntity::ms_oClass)
+            && ((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != 0) {
+            iSchedule = 0x3F;
+        } else if (!(fHeight < -0.5f) && !(fHeight > 1.0f)
+                   && !(fDistance > TUnk8019599C::ms_pSingleton->m_pUnk44->m_fUnk04)) {
+            iSchedule = 0x3C;
+            Unk7F1B7F84(&sDelta);
+            sDelta -= ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+            sDelta.NormaliseXZ();
+            sFacing = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+            sFacing.NormaliseXZ();
+            if (!(sFacing.GetAngleBetweenVector(sDelta) >=
+                  TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk9C * 0.5f * 0.01745329424738884f))
+                iSchedule = 0x3D;
+        } else {
+            iSchedule = 0x3C;
         }
     }
 
@@ -140,32 +135,31 @@ T2GenericDList::Node *AGiantClamBehaviour::Unk7F1B9280()
 {
     TUnk7F0AEBDCNode *pBest = TNULL;
     TFLOAT fBest = TUnk8019599C::ms_pSingleton->m_pUnk40->m_fUnk04;
+    TVector4 vFacing;
+    TVector4 vDirection;
 
     T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin();
     T2DList<TUnk7F0AEBDCNode>::Iterator end = m_pUnk24.End();
-    TFLOAT fHalf = 0.5f;
-    TFLOAT fMaxAngle = 180.0f;
-    TFLOAT fRadians = 0.01745329424738884f;
     while (it != end) {
-        TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)it.m_pNode;
         TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
-                                                pNode->m_pUnk08->m_vTranslation);
-        if (fDistance < fBest) {
-            TVector4 sDir = pNode->m_pUnk08->m_vTranslation - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
-            sDir.NormaliseXZ();
-            TVector4 sForward = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
-            TVector4 sForwardN = sForward;
-            sForwardN.NormaliseXZ();
-            if (sForwardN.GetAngleBetweenVector(sDir) <
-                (fMaxAngle - TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA0 * fHalf) * fRadians) {
-                pBest = pNode;
-                fBest = fDistance;
-            }
+                                                it->m_pUnk08->m_vTranslation);
+        vDirection = it->m_pUnk08->m_vTranslation - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+        vDirection.NormaliseXZ();
+        vFacing = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+        vFacing.NormaliseXZ();
+        TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
+        if (!(fDistance >= fBest) &&
+            !(fAngle >= (180.0f - TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA0 * 0.5f) * 0.01745329424738884f)) {
+            pBest = &*it;
+            fBest = fDistance;
         }
         ++it;
     }
     return (T2GenericDList::Node *)pBest;
 }
+
+// Out of line so its -1.0f goes before the vtable, as in the original.
+TFLOAT AGiantClamBehaviour::UnkStrippedFloat() { return -1.0f; }
 
 inline TFLOAT AGiantClamBehaviour::Unk7F1B9C14()
 {

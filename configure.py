@@ -818,7 +818,7 @@ config.libs = [
             Object(Matching, "game/Unk7F14746C.cpp"),
             Object(Matching, "game/APickupSmall.cpp"),
             Object(NonMatching, "game/AKeyFrameLibraryManager.cpp"),
-            Object(NonMatching, "game/AGiantClamBehaviour.cpp"),
+            Object(Matching, "game/AGiantClamBehaviour.cpp"),
             Object(NonMatching, "game/APropBubblePlatform.cpp"),
             Object(NonMatching, "game/APropBomb.cpp"),
             Object(NonMatching, "game/AProjectilePopperMine.cpp"),

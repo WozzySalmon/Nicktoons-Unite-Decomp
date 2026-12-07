@@ -18113,3 +18113,23 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   m_pAnimD0->GetModelRef();` (copy-initialised in its own block). A
   default-constructed `TRef` assigned from `GetModelInstance()` takes its own
   stack slot (frame 0x40 instead of 0x38) and moves the saved registers.
+
+### AGiantClamBehaviour (Unk7F1B7760 and Unk7F1B9280 verified, unit linked as Matching)
+
+- `Unk7F1B7760` (slot 21): the old source had no call to slot 36
+  (`Unk7F1B8028()`, right after `iSchedule = 0x3F`) and read the owner
+  through a null-checked `static_cast`; the original reads `m_pUnk0C` at each
+  use (`((AGiantClam *)((TUINT8 *)m_pUnk0C - 0x10))->...`). The class tests
+  are the inline `IsA(&X::ms_oClass)`. The range test is
+  `!(fHeight < -0.5f) && !(fHeight > 1.0f) && !(fDistance > max)` with the
+  angle block as the then-branch (the original's 0x3C fallback is the last
+  block); the direction is `sDelta -= owner->m_vTranslation` (TVector4's
+  xyz-only `operator-=`, through the vector's address). The three vectors are
+  declared inside the `if` block: their stack space is reused by the final
+  `FindComponent` iterator at 0x8.
+- `Unk7F1B9280` (slot 41, nearest node in a cone): the vectors are declared
+  before the iterators and computed for every node; the test is
+  `!(fDistance >= fBest) && !(fAngle >= limit)` after the angle call.
+- Linking: the `-1.0f` stand-in (`UnkStrippedFloat`) must be out of line in
+  the .cpp after `Unk7F1B9280` (an inline one puts the constant after the
+  class name instead of before the vtable).
