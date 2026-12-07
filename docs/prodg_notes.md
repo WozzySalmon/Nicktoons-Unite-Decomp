@@ -533,6 +533,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   after it, the constant compared with the call's result). Seen in ADanny
   (three functions) and a HUD constructor. A local float or an inline helper
   taking the constant gets a saved FPR and loads the whole constant early.
+- **Int-to-float conversions through a getter:** when only an int-to-float
+  conversion's registers and order differ (`lis rN, 0x4330`, the `lfd` of
+  the 2^52 constant, the loads around them), the original likely converted
+  inside an inline getter that returns `TFLOAT` (`TFLOAT GetWidth() const
+  { return m_iX2 - m_iX1; }`, OpenBarnyard's `T2GUITextureSection`). Writing
+  the subtraction or the `short` read at the use site creates the registers
+  in another order. Three message box functions in game/Unk7F202744.cpp
+  matched this way.
 
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 
