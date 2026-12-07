@@ -17699,3 +17699,11 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   bytes, its vptr at 0x88). Its call still names the constructor with an
   owner pointer while symbols.txt has `__12TUnk7F129738P9TPString8iRC8TVector4`
   (the constructor does not verify yet, so the name stays).
+
+### game/Unk7F05EF50: Unk7F06139C verified
+
+- `TUnk7F0613D4::Unk7F06139C` keeps the region address in a local
+  (`TUINT8 *pRegion = lbl_80125780; Unk8003CA5C(pRegion); return
+  pRegion;`): the original builds the full address once in a saved
+  register; using the array name twice rebuilds the low half each time.
+  Renamed from `fn_7F06139C`.

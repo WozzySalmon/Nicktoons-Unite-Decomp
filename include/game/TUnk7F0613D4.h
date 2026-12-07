@@ -25,7 +25,7 @@ public:
     virtual void Unk06();
 
     // Resets the GX texture cache regions and returns them.
-    static TUINT8 *Unk7F06139C() __asm__("fn_7F06139C");
+    static TUINT8 *Unk7F06139C();
     // Sets the GX state for the piece drawing.
     void Unk7F061CC8() __asm__("fn_7F061CC8");
     // Draws piece a_iIndex with a colour.

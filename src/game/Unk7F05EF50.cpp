@@ -1303,6 +1303,7 @@ void Unk8003CA5C(TUINT8 *a_pRegion) __asm__("fn_8003CA5C");
 
 TUINT8 *TUnk7F0613D4::Unk7F06139C()
 {
-    Unk8003CA5C(lbl_80125780);
-    return lbl_80125780;
+    TUINT8 *pRegion = lbl_80125780;
+    Unk8003CA5C(pRegion);
+    return pRegion;
 }
