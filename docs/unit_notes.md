@@ -17115,3 +17115,20 @@ original's order. Not changed:
   from `Unk7F20A504(id at 0x314)`, its width with font 0x70, the player's
   colour unless id 4, alpha 1, `Unk14(1, 0, 1)`) verifies; 0x4C is the
   `APlayerEntity *` owner, 0x6C the name (`TUnk7F20E4B0 *`), 0x70 the font.
+- `game/Unk7F202744.cpp`: the HUD manager's two table fills are written,
+  still labelled: fn_7F205DE8 adds the 16 power-up icons (keys 0 to 15,
+  "GhostPunch" to "FreezeRay") to the 0x4 table, fn_7F208C7C the four
+  characters (Jimmy 0, Timmy 1, Danny 3, Bob 2, each with a "...Bad"
+  name) to the 0x14 table, whose items now hold a names struct
+  (`TUnk80195DE0Names`, copied from a temporary as in the original). Each
+  add is the table's sorted insert (`TUnk80195DE0Table::Insert`: a search
+  that ends after equal keys and sets a found flag, then room made for one
+  item with the count passed by address to the max helper, then the item
+  stored). fn_7F208C7C has the original's 812 instructions but other stack
+  slots: the original reuses two iterator slots (0x18, 0x20) for every
+  add, while the found flag, the names temporary and the count get fresh
+  slots. An explicit `TArray::Iterator` copy constructor gives the
+  original's iterator copies (stores of the known values instead of a
+  copy through memory) and a 184-byte frame against 160, but it changes a
+  header 38 files use, so it is not in. fn_7F205DE8 is 3052 instructions
+  against 2981.

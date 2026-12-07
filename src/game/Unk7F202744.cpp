@@ -553,7 +553,7 @@ TUnk7F2AECAC *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
     TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
     TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.Find(oKey);
     if (itEnd != it)
-        return T2GUITextureSectionManager::GetTextureSection(it->m_szName);
+        return T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName);
     return TNULL;
 }
 
@@ -564,7 +564,7 @@ TUnk7F2AECAC *TUnk80195DE0::Unk7F209C0C(TINT a_iKey)
     TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
     TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.Find(oKey);
     if (itEnd != it)
-        return T2GUITextureSectionManager::GetTextureSection(it->m_szName2);
+        return T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName2);
     return TNULL;
 }
 
@@ -2031,6 +2031,36 @@ TUnk80195DE0::TUnk80195DE0()
     Unk7F208C7C();
     Unk7F20A01C(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk138);
     Unk7F20A088(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk144, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk148);
+}
+
+// Fills the table of the power-up icons' texture section names.
+void TUnk80195DE0::Unk7F205DE8()
+{
+    m_oUnk04.Insert(TUnk80195DE0Icon(0, "GhostPunch"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(1, "OverShadow"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(2, "GhostThingy"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(3, "GhostWail"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(4, "BubbleBomb"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(5, "Soak"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(6, "DoodleBob"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(7, "KarateIcon"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(8, "VortexBlower"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(9, "ShrinkAScope"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(10, "FlareGun"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(11, "Helmet"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(12, "PocketPoofer"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(13, "Remedy"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(14, "CleftBoyWonder"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(15, "FreezeRay"));
+}
+
+// Fills the table of the characters' names and their "bad" variants.
+void TUnk80195DE0::Unk7F208C7C()
+{
+    m_oUnk14.Insert(TUnk80195DE0Icon2(0, TUnk80195DE0Names("Jimmy", "JimmyBad")));
+    m_oUnk14.Insert(TUnk80195DE0Icon2(1, TUnk80195DE0Names("Timmy", "TimmyBad")));
+    m_oUnk14.Insert(TUnk80195DE0Icon2(3, TUnk80195DE0Names("Danny", "DannyBad")));
+    m_oUnk14.Insert(TUnk80195DE0Icon2(2, TUnk80195DE0Names("Bob", "BobBad")));
 }
 
 TUnk80195DE0::~TUnk80195DE0()

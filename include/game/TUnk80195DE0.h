@@ -38,6 +38,72 @@ public:
         }
         return this->End();
     }
+
+    // Where an item with a_rItem's key goes: after the items with that key
+    // (a_rbFound set), else where it would be. The name is made up.
+    Iterator FindInsertPos(const T &a_rItem, TBOOL &a_rbFound)
+    {
+        a_rbFound = TFALSE;
+        TINT iLow = 0;
+        TINT iHigh = this->Size() - 1;
+        while (iLow <= iHigh) {
+            TINT iMiddle = (iLow + iHigh) / 2;
+            TINT iResult = a_rItem.m_iKey - (*this)[iMiddle].m_iKey;
+            if (iResult < 0) {
+                iHigh = iMiddle - 1;
+            } else if (iResult > 0) {
+                iLow = iMiddle + 1;
+            } else {
+                for (iMiddle++; iMiddle <= iHigh && (*this)[iMiddle].m_iKey == a_rItem.m_iKey; iMiddle++)
+                    ;
+                a_rbFound = TTRUE;
+                Iterator it;
+                it.m_iIndex = iMiddle;
+                it.m_poArray = this;
+                return it;
+            }
+        }
+        Iterator it;
+        it.m_iIndex = iLow;
+        it.m_poArray = this;
+        return it;
+    }
+
+    // Opens a_iCount items of room at a_iIndex (made-up name).
+    void MakeRoom(TINT a_iIndex, TINT a_iCount)
+    {
+        if (this->m_iNumElements + a_iCount > this->m_iNumAllocElements) {
+            TINT iNewSize = this->m_iNumAllocElements + TArray<T>::TArrayMax(a_iCount, this->m_iGrowSize);
+            T *pNewBuffer = new T[iNewSize];
+            if (this->m_pData) {
+                for (TINT i = 0; i < a_iIndex; i++)
+                    pNewBuffer[i] = this->m_pData[i];
+                for (TINT i = a_iIndex; i < this->m_iNumElements; i++)
+                    pNewBuffer[i + a_iCount] = this->m_pData[i];
+                delete[] this->m_pData;
+            }
+            this->m_iNumAllocElements = iNewSize;
+            this->m_pData = pNewBuffer;
+        } else if (a_iIndex < this->m_iNumElements) {
+            for (TINT i = this->m_iNumElements - 1; i >= a_iIndex; i--)
+                this->m_pData[i + a_iCount] = this->m_pData[i];
+        }
+        this->m_iNumElements += a_iCount;
+    }
+
+    void InsertBefore(const Iterator &a_rIt, const T &a_rItem)
+    {
+        MakeRoom(a_rIt.m_iIndex, 1);
+        (*this)[a_rIt.m_iIndex] = a_rItem;
+    }
+
+    // Adds an item after the ones with the same key.
+    void Insert(const T &a_rItem)
+    {
+        TBOOL bFound = TFALSE;
+        Iterator it = FindInsertPos(a_rItem, bFound);
+        InsertBefore(it, a_rItem);
+    }
 };
 
 // The HUD's icon tables' items: a key and texture section names. Their
@@ -47,19 +113,29 @@ public:
 // the HUD manager's constructor into blocks.
 struct TUnk80195DE0Icon {
     TUnk80195DE0Icon() {}
+    TUnk80195DE0Icon(TINT a_iKey, const TCHAR *a_szName) : m_iKey(a_iKey), m_szName(a_szName) {}
     ~TUnk80195DE0Icon() {}
 
     TINT m_iKey;          // 0x0
     const TCHAR *m_szName; // 0x4
 };
 
+// A character's two texture section names (the second is its "bad" look).
+struct TUnk80195DE0Names {
+    TUnk80195DE0Names() {}
+    TUnk80195DE0Names(const TCHAR *a_szName, const TCHAR *a_szName2) : m_szName(a_szName), m_szName2(a_szName2) {}
+
+    const TCHAR *m_szName;  // 0x0
+    const TCHAR *m_szName2; // 0x4
+};
+
 struct TUnk80195DE0Icon2 {
     TUnk80195DE0Icon2() {}
+    TUnk80195DE0Icon2(TINT a_iKey, const TUnk80195DE0Names &a_rNames) : m_iKey(a_iKey), m_oNames(a_rNames) {}
     ~TUnk80195DE0Icon2() {}
 
-    TINT m_iKey;           // 0x0
-    const TCHAR *m_szName;  // 0x4
-    const TCHAR *m_szName2; // 0x8
+    TINT m_iKey;                 // 0x0
+    TUnk80195DE0Names m_oNames;  // 0x4
 };
 
 // The in-game HUD's manager (0x44 bytes, constructor fn_7F205A24, code in
@@ -75,6 +151,7 @@ public:
     virtual ~TUnk80195DE0();
     // Fill the icon tables (not written yet).
     void Unk7F205DE8() __asm__("fn_7F205DE8");
+    // Written, not matching (see docs/unit_notes.md).
     void Unk7F208C7C() __asm__("fn_7F208C7C");
     // TTRUE while a fly-through state is on.
     TBOOL Unk7F20A7EC();
