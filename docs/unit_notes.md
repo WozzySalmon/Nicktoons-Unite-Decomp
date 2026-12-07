@@ -19346,3 +19346,16 @@ copies differ and are not merged (75-85 instructions).
   TGUIWindow's: it only frees the two property sets. The draft also called
   the destructor of every `str_*` pooled-string static, which the original
   does not do (the static destructors already run at exit).
+- TGUIStyle: `FindState`, `CreateState`, `GetState`, `GetParameterInfo(name)`
+  and `TGUIStyleState`'s copy constructor verify.
+  - `TGUIStateRule` is OpenBarnyard's (default constructor zeroing both
+    words, `Matches`, `operator==`) plus a member-by-member copy
+    constructor; `Matches` is `(m_uiMask & a_uiState) == m_uiValue`.
+    `TGUIStyleState` gains OpenBarnyard's `GetStateRule(TGUIStateRule &)`.
+  - The state lookups walk the list with named `Begin()`/`End()` iterators,
+    take the state as `TGUIStyleState *pState = it`, copy its rule into a
+    default-constructed local with `GetStateRule(oRule)` and test that.
+  - The copy constructor clones each component with `InsertTail(it->Clone())`
+    and copies the rule last.
+  - `GetParameterInfo(name)` is `if (iIndex == -1) return TNULL; return
+    &m_pParameters[iIndex];` (the `?:` form swaps two registers).

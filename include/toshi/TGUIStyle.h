@@ -112,6 +112,17 @@ inline TBOOL TGUIStyleParameterSpec::validate(const TGUIDeserialisable *a_pObjec
 // The rule of a state block: the bits of the widget's state the block needs,
 // and the values they must have. OpenBarnyard's TGUIDeserialisable/TGUIStateRule.h.
 struct TGUIStateRule {
+    TGUIStateRule() : m_uiMask(0), m_uiValue(0) {}
+    TGUIStateRule(TUINT a_uiMask, TUINT a_uiValue) : m_uiMask(a_uiMask), m_uiValue(a_uiValue) {}
+    // Member by member: FindState compares the copied fields in registers.
+    TGUIStateRule(const TGUIStateRule &a_rcOther) : m_uiMask(a_rcOther.m_uiMask), m_uiValue(a_rcOther.m_uiValue) {}
+
+    TBOOL Matches(TUINT a_uiState) const { return (m_uiMask & a_uiState) == m_uiValue; }
+    TBOOL operator==(const TGUIStateRule &a_rcOther) const
+    {
+        return m_uiMask == a_rcOther.m_uiMask && m_uiValue == a_rcOther.m_uiValue;
+    }
+
     TUINT m_uiMask;  // 0x0
     TUINT m_uiValue; // 0x4
 };
@@ -129,6 +140,7 @@ public:
     TGUIStyleState *Clone() const;
 
     void AddComponent(TGUIComponent *a_pComponent) { m_oComponents.InsertTail(a_pComponent); }
+    void GetStateRule(TGUIStateRule &a_rOutRule) const { a_rOutRule = m_oRule; }
     const TGUIStateRule &GetStateRule() const { return m_oRule; }
     TNodeList<TGUIComponent> &GetComponents() { return m_oComponents; }
     const TNodeList<TGUIComponent> &GetComponents() const { return m_oComponents; }

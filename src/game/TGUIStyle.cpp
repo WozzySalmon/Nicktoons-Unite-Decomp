@@ -56,17 +56,10 @@ TGUIStyleParameterInfo &TGUIStyleParameterInfo::operator=(const TGUIStyleParamet
 
 TGUIStyleState::TGUIStyleState(const TGUIStyleState &a_rcOther)
 {
-    TNodeList<TGUIComponent>::TNode *pEnd = &a_rcOther.m_oComponents.m_oRoot;
-    TNodeList<TGUIComponent>::TNode *pNode = pEnd->m_pNext;
-    while (pNode != pEnd) {
-        TGUIComponent *pClone = ((TGUIComponent *)pNode)->Clone();
-        pClone->m_pNext = (TGUIComponent *)&m_oComponents.m_oRoot;
-        pClone->m_pPrev = (TGUIComponent *)&m_oComponents.m_oRoot;
-        m_oComponents.m_oRoot.m_pNext->m_pPrev = (TGUIComponent *)pClone;
-        m_oComponents.m_oRoot.m_pNext = (TGUIComponent *)pClone;
-        m_oComponents.m_iCount++;
-        pNode = pNode->m_pNext;
-    }
+    TNodeList<TGUIComponent>::Iterator it = a_rcOther.m_oComponents.Begin();
+    TNodeList<TGUIComponent>::Iterator end = a_rcOther.m_oComponents.End();
+    for (; it != end; it++)
+        m_oComponents.InsertTail(it->Clone());
     m_oRule = a_rcOther.m_oRule;
 }
 
@@ -79,10 +72,12 @@ TGUIStyleState *TGUIStyleRootComponent::FindState(const TGUIStateRule &a_rcRule)
 {
     TNodeList<TGUIStyleState>::Iterator it = m_oStates.Begin();
     TNodeList<TGUIStyleState>::Iterator end = m_oStates.End();
-    while (it != end) {
-        if (it->m_oRule.m_uiMask == a_rcRule.m_uiMask && it->m_oRule.m_uiValue == a_rcRule.m_uiValue)
-            return it;
-        it++;
+    for (; it != end; it++) {
+        TGUIStyleState *pState = it;
+        TGUIStateRule oRule;
+        pState->GetStateRule(oRule);
+        if (oRule == a_rcRule)
+            return pState;
     }
     return TNULL;
 }
@@ -489,13 +484,14 @@ TBOOL TGUIStyle::SerialiseWidgetProps(PProperties *a_pProperties)
 
 TGUIStyleState *TGUIStyle::GetState(TINT a_iRootComponent, TUINT a_uiState) const
 {
-    TNodeList<TGUIStyleState> &rStates = m_pRootComponents[a_iRootComponent].m_oStates;
-    TNodeList<TGUIStyleState>::Iterator it = rStates.Begin();
-    TNodeList<TGUIStyleState>::Iterator end = rStates.End();
-    while (it != end) {
-        if ((it->m_oRule.m_uiMask & a_uiState) == it->m_oRule.m_uiValue)
-            return it;
-        it++;
+    TNodeList<TGUIStyleState>::Iterator it = m_pRootComponents[a_iRootComponent].m_oStates.Begin();
+    TNodeList<TGUIStyleState>::Iterator end = m_pRootComponents[a_iRootComponent].m_oStates.End();
+    for (; it != end; it++) {
+        TGUIStyleState *pState = it;
+        TGUIStateRule oRule;
+        pState->GetStateRule(oRule);
+        if (oRule.Matches(a_uiState))
+            return pState;
     }
     return TNULL;
 }
@@ -564,7 +560,9 @@ const TGUIStyleParameterInfo *TGUIStyle::GetParameterInfo(TINT a_iIndex) const
 const TGUIStyleParameterInfo *TGUIStyle::GetParameterInfo(const TPString8 &a_rstrName) const
 {
     TINT iIndex = FindParameter(a_rstrName);
-    return (iIndex == -1) ? TNULL : &m_pParameters[iIndex];
+    if (iIndex == -1)
+        return TNULL;
+    return &m_pParameters[iIndex];
 }
 
 void TGUIStyle::SetFixedWidgetProperty(const TPString8 &a_rstrName, const PPropertyValue &a_rcValue)
