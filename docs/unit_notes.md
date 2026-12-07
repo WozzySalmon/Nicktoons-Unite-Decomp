@@ -19555,3 +19555,27 @@ copies differ and are not merged (75-85 instructions).
   `addi r4,r1,..` key register (94.34% -> 94.39%). The key and return slots
   are still swapped. The same change on the `Icon2` lookups (fn_7F209A9C,
   fn_7F209C0C) drops them from 94.3% to 90.0%, so they keep a named key.
+
+- `game/Unk7F064A8C.cpp`: `fn_7F065644` (the sphere against a collision
+  mesh, 418 instructions) is written, 88.4% fuzzy. It is OPCODE's sphere
+  query: the collider at query+0xA4 (`TUnk7F25A8CC`, now with OPCODE's
+  `SphereCollider` fields: flags at 0, `mTouchedPrimitives` at 0x10 after
+  `Collider`'s vptr) clears flags 0x13, calls `Collide` (fn_7F25A954) with
+  the cache at +0xE8, and the touched faces are pushed into a
+  `T2SortedVector` over `T2Vector<TUnk7F065644Hit, 100>` sorted by
+  `|normal.z|` (`TMath::Compare`). The four stand-in helpers
+  (`TUnk7F0676CC`, `TUnk7F0676D4Iterator`, `TUnk7F0676E4Array`'s two) were
+  that vector's Size, iterator constructor, InsertGap and InsertBefore and
+  are renamed to the template names (explicit specialisations, all 100%).
+  The frame layout needs `oHit` and both planes at function scope, the
+  second loop's normal in the loop, `TVector4 vAverage = vSum * fScale;`,
+  and an untouched 16-byte local at 0xB8 (`vUnused`; the box test
+  fn_7F065F5C declares a `vNormal` there). The filter is a different class
+  from the ray tests' (`TUnk7F065644Filter`: slot 3 gets the world normal,
+  slot 6 the chosen collision group). Still off: the original keeps
+  `&oMatrix`/`&vCentre` in saved registers from the start, the binary
+  search keeps the items base with `lfs 0x18(rX)` (our `T2Vector::At`
+  folds the 0x18 into the base), and the second loop reloads the plane's
+  y/z after storing the normal's x.
+- `game/Unk7F062D44.cpp`: removed its unused declarations of those stand-in
+  helpers (no code change).

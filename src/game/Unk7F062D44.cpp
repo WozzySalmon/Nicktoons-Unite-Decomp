@@ -270,23 +270,10 @@ struct TUnk7F0649HitEmpty : public TUnk7F0649Hit {
 
 // Iterators and counters of the other arrays the unit uses (template copies
 // for other element types; each keeps an index and the array).
-struct TUnk7F0676D4Iterator {
-    TUnk7F0676D4Iterator(void *a_pArray, TINT a_iIndex) __asm__("__20TUnk7F0676D4IteratorPvi");
-    TINT m_iIndex;
-    void *m_pArray;
-};
-
-
 struct TUnk7F0678A0Iterator {
     TUnk7F0678A0Iterator(void *a_pArray, TINT a_iIndex) __asm__("__20TUnk7F0678A0IteratorPvi");
     TINT m_iIndex;
     void *m_pArray;
-};
-
-
-struct TUnk7F0676CC {
-    TINT Unk7F0676CC() __asm__("Unk7F0676CC__12TUnk7F0676CC");
-    TINT m_iCount;
 };
 
 
@@ -314,33 +301,8 @@ TUnk7F0649F4Iterator::TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList)
 {
 }
 
-// Two fixed arrays with 0x30-byte elements from 0x10 (template copies; the
-// first element type is copied as a block, the second member by member).
-struct TUnk7F0676E4Element {
-    TUINT8 m_aUnk00[0x30];
-};
-
-struct TUnk7F0676E4Array;
-struct TUnk7F0676E4Iterator {
-    TUnk7F0676E4Iterator(const TUnk7F0676E4Iterator &a_rOther)
-        : m_iIndex(a_rOther.m_iIndex), m_pArray(a_rOther.m_pArray)
-    {
-    }
-    TINT m_iIndex;
-    TUnk7F0676E4Array *m_pArray;
-};
-
-struct TUnk7F0676E4Array {
-    void Unk7F0676E4(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove) __asm__("Unk7F0676E4__17TUnk7F0676E4Arrayiii");
-    TUnk7F0676E4Iterator Unk7F0677D8(const TUnk7F0676E4Iterator &a_rIterator, const TUnk7F0676E4Element &a_rElement,
-                                     TBOOL a_bMove) __asm__("Unk7F0677D8__17TUnk7F0676E4ArrayRC20TUnk7F0676E4IteratorRC19TUnk7F0676E4Elementi");
-    TINT m_iCount;
-    TINT m_aUnk04[3];
-    TUnk7F0676E4Element m_aElements[1]; // 0x10
-};
-
-
-
+// A fixed array with 0x30-byte elements from 0x10 (a template copy; the
+// element type is copied member by member).
 struct TUnk7F0678B0Element {
     TUnk7F0678B0Element &operator=(const TUnk7F0678B0Element &a_rOther)
     {
