@@ -202,20 +202,20 @@ TBOOL TGUIWindow::Serialise(PProperties *a_pProperties)
     if (!SerialiseFocusMap(a_pProperties))
         return TFALSE;
 
+    PProperties *pStateSlaves = new PProperties(a_pProperties);
     SerialiseStateSlavesData oData;
     oData.pWindow = this;
-    oData.pProperties = new PProperties(a_pProperties);
+    oData.pProperties = pStateSlaves;
 
     RecurseTree(TNULL, TNULL, &TGUIWidget::serialise_stateslaves_callback, &oData);
 
-    if (oData.pProperties->GetProperties().IsEmpty()) {
-        delete oData.pProperties;
-        return TTRUE;
+    if (!pStateSlaves->GetProperties().IsEmpty()) {
+        pStateSlaves->Sort();
+        a_pProperties->AddProperty(str_stateslaves.m_oString, PPropertyValue(pStateSlaves));
     }
-
-    oData.pProperties->Sort();
-    a_pProperties->AddProperty(str_stateslaves.m_oString, PPropertyValue(oData.pProperties));
-
+    else {
+        delete pStateSlaves;
+    }
     return TTRUE;
 }
 
@@ -352,16 +352,16 @@ TGUIWidget *TGUIWindow::GetAutoFocus()
         pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_South);
         if (pWidget)
             return pWidget;
+        pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_North);
+        if (pWidget)
+            return pWidget;
+        pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_East);
+        if (pWidget)
+            return pWidget;
+        pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_West);
+        if (pWidget)
+            return pWidget;
     }
-    pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_North);
-    if (pWidget)
-        return pWidget;
-    pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_East);
-    if (pWidget)
-        return pWidget;
-    pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_West);
-    if (pWidget)
-        return pWidget;
 
     return this;
 }

@@ -19521,3 +19521,9 @@ copies differ and are not merged (75-85 instructions).
     mixes of `continue` and `else` for the four checks, `continue` for the
     unknown widget and nested if/else for the rest scores best (87.7%, 559
     of 564 words); all-if/else gives 544 words, all-`continue` 603.
+- TGUIWindow: `GetAutoFocus` and `Serialise` verify. `GetAutoFocus` has all
+  four `FindFocusNeighbour` tries (south, north, east, west) inside the
+  `if (m_pDefaultFocus)` block. `Serialise` keeps the new state-slaves
+  `PProperties` in a local (`pStateSlaves`) besides the callback data, and
+  ends `if (!pStateSlaves->GetProperties().IsEmpty()) { Sort; AddProperty }
+  else delete pStateSlaves; return TTRUE;`.
