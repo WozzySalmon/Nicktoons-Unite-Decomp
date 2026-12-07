@@ -15,6 +15,14 @@
 #include "game/TUnk7F063540.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
+#include "game/AEntityHash.h"
+#include "game/ANTCharEntity.h"
+#include "game/AGndMotorComponent.h"
+#include "game/TUnk7F074AB4.h"
+#include "game/AShield.h"
+#include "game/APropInteractable.h"
+#include "game/APropBreakable.h"
+#include "game/AIceCube.h"
 
 extern const TFLOAT lbl_801984CC;
 extern const TFLOAT lbl_801984C8;
@@ -105,4 +113,75 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     else
         oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_NEGY);
     m_oUnk20.Unk7F1E6E70(oMatrix);
+}
+
+// Runs the shot down: the ring grows (its speed rises over the shot's life
+// to at least 2), fades out over the last m_fUnk88 seconds, and hits each
+// entity near its edge and within one unit of its height once: characters of
+// the shot's side standing on the ground, shields of that side (pushed out
+// from the centre), and interactable, breakable or ice-cube props. TFALSE once
+// the shot has ended.
+TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
+{
+    if (!(m_fUnk0C > 0.0f))
+        return TFALSE;
+    m_fUnk0C -= a_fDeltaTime;
+    if (!(m_fUnk0C > 0.0f)) {
+        m_pParticle->Reset();
+        m_pParticle = TNULL;
+        return TFALSE;
+    }
+    m_oUnk20.Unk7F1E7084(a_fDeltaTime);
+    m_fUnk14 += (m_fUnk8C - m_fUnk0C) / m_fUnk8C * m_fUnk90 * a_fDeltaTime;
+    TFLOAT fMinSpeed = 2.0f;
+    m_fUnk14 = TMath::Max(m_fUnk14, fMinSpeed);
+    m_fUnk10 += m_fUnk14 * a_fDeltaTime;
+    m_pParticle->m_fUnk5C = m_fUnk84 * m_fUnk10;
+    if (!(m_fUnk88 <= m_fUnk0C)) {
+        TUINT32 uiColour = m_iUnk80;
+        TFLOAT fAlpha = m_fUnk0C / m_fUnk88;
+        TINT iA = (TINT)(fAlpha * (1.0f / 255.0f) * (TFLOAT)(TINT)(uiColour & 0xFF) * 255.0f);
+        TINT iR = (TINT)((TFLOAT)(TINT)(uiColour >> 24) * (1.0f / 255.0f) * 255.0f);
+        TINT iG = (TINT)((TFLOAT)(TINT)((uiColour >> 16) & 0xFF) * (1.0f / 255.0f) * 255.0f);
+        TINT iB = (TINT)((TFLOAT)(TINT)((uiColour >> 8) & 0xFF) * (1.0f / 255.0f) * 255.0f);
+        m_pParticle->m_uiColour = (iR << 24) | (iG << 16) | (iB << 8) | iA;
+    }
+    TVector4 vCentre = m_pParticle->m_vUnk10;
+    TFLOAT fRadius = m_fUnk84 * m_fUnk10 * 0.44f;
+    TUINT32 uiCount;
+    AEntityHashResult *aResults =
+        AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, &uiCount, TNULL, 0, 500, 0, fRadius);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        TFLOAT fHeight = m_fUnk94 - aResults[i].m_pEntity->m_vTranslation.y;
+        if ((!(fHeight >= 0.0f) && fHeight > -1.0f) || (!(fHeight <= 0.0f) && !(fHeight >= 1.0f))) {
+            if (aResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
+                ANTCharEntity *pChar = (ANTCharEntity *)aResults[i].m_pEntity;
+                if ((TINT)pChar->Unk7F0803B8() == m_iUnk18) {
+                    TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
+                    if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15())
+                        pChar->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                                           &m_pParticle->m_vUnk10);
+                }
+            } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass)) {
+                AShield *pShield = (AShield *)aResults[i].m_pEntity;
+                if (pShield->Unk7F1ED4D4() == m_iUnk18) {
+                    TVector4 vDir = pShield->m_vTranslation;
+                    vDir -= m_pParticle->m_vUnk10;
+                    vDir.w = 0.0f;
+                    vDir.Normalise();
+                    const TVector4 &rCentre = m_pParticle->m_vUnk10;
+                    TVector4 vHit = rCentre + vDir * fRadius;
+                    pShield->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04, &vHit);
+                }
+            } else if (aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass) ||
+                       aResults[i].m_pEntity->IsA(&APropBreakable::ms_oClass)) {
+                aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                                                   &m_pParticle->m_vUnk10);
+            } else if (aResults[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
+                aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                                                   &m_pParticle->m_vUnk10);
+            }
+        }
+    }
+    return TTRUE;
 }

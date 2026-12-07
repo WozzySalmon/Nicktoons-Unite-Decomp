@@ -17288,3 +17288,17 @@ original's order. Not changed:
   reverse. Loop forms (pointer, while, `< 0.0f`) and the direction's forms
   (`/=`, a separate delta, an if/else) did not help. The permuter can't parse
   the function (references).
+
+## Unk7F1DFF10 (the shot): fn_7F1E03A8 written
+
+- fn_7F1E03A8 (the shot's update: grows and fades the dust ring and hits
+  entities near its edge) is written: 155 of 424 instructions differ.
+  Found: the height window is `(!(d >= 0) && d > -1) || (!(d <= 0) &&
+  !(d >= 1))` (the original reuses one cr7 compare with two crors); the
+  shield's hit point is `rCentre + vDir * fRadius` with
+  `const TVector4 &rCentre = m_pParticle->m_vUnk10` (the particle is read
+  before the Multiply call); the minimum ring speed is `TMath::Max(m_fUnk14,
+  fMinSpeed)` with a local 2.0f. Left: `this` is r29 in the original (r31
+  here) and the class addresses get other registers; the colour fade
+  converts all four bytes (alpha first) before multiplying, ours converts
+  and multiplies each byte in turn.
