@@ -16942,3 +16942,15 @@ original's order. Not changed:
   AApplication.h has its own TUnk7F0115C4 stand-in, so the unit pushes the
   save state with its `Unk7F011918` (PushState); including
   game/TUnk7F0115C4.h as well makes ProDG write an empty object.
+- `game/ADanny.cpp`: every function now matches (59 VERIFIED, the static
+  initialiser pair UNVERIFIED only for unnamed targets). The three
+  near-misses compared the motor's speed (`Unk11()`) with a threshold whose
+  address the original loads before the call: the threshold is a `const
+  TFLOAT fMinSpeed = 0.1f;` (or `0.0f`) local declared in the same block
+  just before the test (in Unk7F07BB8C inside the `else` of the `<= 1`
+  test, so it is its own block); one more store order was fixed. Linking
+  the unit still needs its `.rodata` (0x80056AE8-0x80057588, 0xAA0 bytes;
+  ours is 0xA70): the original has "TTextureFactoryHAL"/"TTextureResourceHAL"
+  after the error string, then an 8-byte pool (1.0f, 0.0f) of some
+  function before "ch_r_locator", and three more strings at the end
+  ("ghostKick", "ReleaseGhostKick2", "phasejump").

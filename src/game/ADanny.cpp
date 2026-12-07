@@ -388,12 +388,15 @@ void ADanny::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_iUnk31C = 1;
             if (GetUnk174() == 0 || GetUnk174() == 1) {
                 TVector4 vDirection = Unk7F0A58D0(this, m_vTranslation);
-                if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1)
+                if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1) {
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
-                else if (!(m_oComponents.m_pMotor->Unk11() <= 0.1f))
-                    m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
-                else
-                    m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
+                } else {
+                    const TFLOAT fMinSpeed = 0.1f;
+                    if (!(m_oComponents.m_pMotor->Unk11() <= fMinSpeed))
+                        m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
+                    else
+                        m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
+                }
                 vDirection.Multiply(3.0f);
                 TVector4 vTarget = Unk7F0847A8() + vDirection * 0.15f;
                 if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, Unk7F084634(), 2, 1.0f) == TTRUE)
@@ -412,12 +415,15 @@ void ADanny::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             Unk7F084810(0x84, -1.0f);
             if (GetUnk174() == 0 || GetUnk174() == 1) {
                 TVector4 vDirection = Unk7F0A58D0(this, m_vTranslation);
-                if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1)
+                if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1) {
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
-                else if (!(m_oComponents.m_pMotor->Unk11() <= 0.1f))
-                    m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
-                else
-                    m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
+                } else {
+                    const TFLOAT fMinSpeed = 0.1f;
+                    if (!(m_oComponents.m_pMotor->Unk11() <= fMinSpeed))
+                        m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
+                    else
+                        m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
+                }
                 vDirection.Multiply(3.0f);
                 TVector4 vTarget = Unk7F0847A8() + vDirection * 0.15f;
                 if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, Unk7F084634(), 2, 1.0f) == TTRUE)
@@ -455,10 +461,10 @@ void ADanny::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                s_strComboRight2.m_oString == pEntry->m_strName) {
         bHandled = TTRUE;
     } else if (s_strComboRight2O.m_oString == pEntry->m_strName) {
+        m_iUnk31C = 0;
         m_iUnk56C = 0;
         m_iUnk570 = 0;
         m_fUnk574 = 0.25f;
-        m_iUnk31C = 0;
         if (!(m_oComponents.m_pMotor->Unk11() <= 0.0f))
             Unk7F084810(1, -1.0f);
         else
@@ -591,7 +597,8 @@ void ADanny::Unk7F0A76E4(TINT a_iUnk)
         switch (m_iUnk570) {
         case 0:
             if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) == 2 && a_iUnk != 0) {
-                if (!(m_oComponents.m_pMotor->Unk11() <= 0.1f))
+                const TFLOAT fMinSpeed = 0.1f;
+                if (!(m_oComponents.m_pMotor->Unk11() <= fMinSpeed))
                     m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
                 else
                     m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
@@ -691,7 +698,8 @@ void ADanny::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
     TBOOL bHandled = TFALSE;
     if (m_pAnimD0->Unk7F020E64(s_strComboRight2O.m_oString)) {
-        if (!(m_oComponents.m_pMotor->Unk11() <= 0.0f)) {
+        const TFLOAT fMinSpeed = 0.0f;
+        if (!(m_oComponents.m_pMotor->Unk11() <= fMinSpeed)) {
             if (!m_pAnimD0->Unk7F020E64(lbl_801971EC))
                 m_pAnimD0->PlayAnimation(lbl_801971EC);
         } else {
