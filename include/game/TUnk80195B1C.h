@@ -94,7 +94,10 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnk6C;      // 0x6C
     TFLOAT m_fUnk70;      // 0x70
     TFLOAT m_fUnk74;      // 0x74
-    TFLOAT m_fUnk78;      // 0x78: APlankton's beam length
+    union {
+        TFLOAT m_fUnk78;  // 0x78: APlankton's beam length
+        TINT m_iUnk78;    // 0x78: the fleabot boss's hit count before its phase change
+    };
     TINT m_iUnk7C;        // 0x7C
     TFLOAT m_fUnk80;      // 0x80
     TFLOAT m_fUnk84;      // 0x84

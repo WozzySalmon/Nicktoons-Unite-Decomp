@@ -18971,3 +18971,25 @@ copies differ and are not merged (75-85 instructions).
   `oTransform` is declared, so the TRef reuses its slot.
 - Remaining differences are register choices: the original keeps
   `&vVelocity` in a saved register and the behaviour pointer in r11.
+
+### AFleabotBoss slot 11 Unk7F082B5C and Unk7F0FF8CC (verified)
+- Slot 11 rewritten from the original: the draft called slot 0x174
+  (`Unk7F084714(0)`) instead of slot 46 (`Unk7F084690()`), read the
+  behaviour through `m_pUnk14`, compared the angle with 8 instead of
+  `g_fPi * 0.25f`, tested the timers without their `> 0` guards, missed the
+  state-0x62 fall (`!(m_fUnk444 >= 0)` moves the boss to the tuning height)
+  and the motor's wall flag, never called the leg's `Unk7F1E3FBC`, and
+  compared the hit count with tuning 0x7C instead of 0x78 (an int there:
+  `TUnk7F0F5E48Object` now has `m_fUnk78`/`m_iUnk78` in a union).
+- The legs' update is a loop (`for (i = 0; i < 2; i++)`), the state test
+  `GetUnk410() != 4 && GetUnk410() != 3` goes through the getter, and the
+  in-place subtraction is `vTarget -= GetTranslation()` (with
+  `m_vTranslation` the stores interleave with the loads). The same
+  `GetTranslation()` fix applies to Unk7F0FF8CC and both subtractions of
+  slot 133.
+- Unk7F0FF8CC's trigger branch has an untouched 16-byte local after the
+  name string (`vUnused`), as the breakpoint handlers have.
+- Slot 133 is now 1 instruction short: the original hoists the
+  this-to-ANTCharEntity conversion of case 0x64 into r28 before the
+  behaviour call (`addi r0,r31,16; mr r28,r0`); none of a pChar local at
+  the top, in the else branch, or a reference gives that.
