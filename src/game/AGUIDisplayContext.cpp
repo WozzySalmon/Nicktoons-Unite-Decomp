@@ -6,6 +6,7 @@
 #include "game/AGUITextureFactory.h"
 #include "game/ASpriteShader.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F038FFC.h"
 #include "toshi/TGUIFormattedText.h"
 #include "toshi/TRenderContext.h"
 #include "toshi/TGUITextureSection.h"
@@ -176,14 +177,92 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
 void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont *a_pFont,
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel)
 {
-    // Not decompiled yet: the original is 0x3D0 bytes.
+    if (a_wszLabel) {
+        TINT i = 0;
+        TGUIFontGlyph *pMissingGlyph = TNULL;
+        TUnk7F038FFC *pFactory = lbl_80196140->GetUnk00();
+        TINT iY = a_pRect->m_iY;
+        // The original fills this colour (opaque black) and never uses it.
+        TGUIColour oShadow(0, 0, 0, 255);
+        TINT iDepth = m_iDepth - 1;
+        TINT iX = a_pRect->m_iX;
+        m_pShader->SetColour(&a_rcColour);
+        m_pShader->SetMaterial((ASpriteMaterial *)a_pFont->m_pMaterial);
+
+        TINT iLength = TStringManager::String16Length(a_wszLabel);
+        for (; i < iLength; i++) {
+            TUINT16 wcChar = a_wszLabel[i];
+            TGUIFontGlyph *pGlyph;
+            if (a_pFont->IsCharacterDefined(wcChar)) {
+                pGlyph = a_pFont->GetGlyph(wcChar);
+            } else {
+                if (!pMissingGlyph || wcChar == '\r' || wcChar == '\n')
+                    continue;
+                pGlyph = pMissingGlyph;
+            }
+
+            TFLOAT fTexWidth = (TFLOAT)pFactory->GetWidth(a_pFont->m_pMaterial);
+            TFLOAT fTexHeight = (TFLOAT)pFactory->GetHeight(a_pFont->m_pMaterial);
+            TFLOAT fU1 = (TFLOAT)pGlyph->m_uiX / fTexWidth;
+            TFLOAT fV1 = (TFLOAT)pGlyph->m_uiY / fTexHeight;
+            TFLOAT fU2 = (TFLOAT)(pGlyph->m_uiX + pGlyph->m_uiWidth + 1) / fTexWidth;
+            TFLOAT fV2 = (TFLOAT)(pGlyph->m_uiY + pGlyph->m_uiHeight + 1) / fTexHeight;
+            TFLOAT fX1 = (TFLOAT)(iX + pGlyph->m_iKerningLeft);
+            TFLOAT fY1 = (TFLOAT)(iY + a_pFont->GetFontHeight() - pGlyph->m_uiHeight + pGlyph->m_iBaseline);
+            Unk7F032008(0, fX1, fY1, fX1 + (TFLOAT)pGlyph->m_uiWidth + 1.0f, fY1 + (TFLOAT)pGlyph->m_uiHeight + 1.0f,
+                        (TFLOAT)iDepth, fU1, fV1, fU2, fV2);
+            iX += pGlyph->m_uiWidth + a_pFont->GetSpacing() + pGlyph->m_iKerningLeft + pGlyph->m_iKerningRight;
+        }
+
+        m_iDepth -= 2;
+        m_pShader->SetMaterial(TNULL);
+    }
 }
 
 void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont *a_pFont,
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel,
                                    const TGUIRectangle *a_pOffset)
 {
-    // Not decompiled yet: the original is 0x4C0 bytes.
+    TINT i = 0;
+    TGUIFontGlyph *pMissingGlyph = TNULL;
+    TUnk7F038FFC *pFactory = lbl_80196140->GetUnk00();
+    TINT iY = a_pRect->m_iY;
+    TINT iOffsetX = a_pOffset->m_iX;
+    // The original fills this colour (opaque black) and never uses it.
+    TGUIColour oShadow(0, 0, 0, 255);
+    TINT iDepth = m_iDepth - 1;
+    TINT iX = a_pRect->m_iX;
+    TINT iOffsetY = a_pOffset->m_iY + a_pFont->GetFontHeight();
+    m_pShader->SetColour(&a_rcColour);
+    m_pShader->SetMaterial((ASpriteMaterial *)a_pFont->m_pMaterial);
+
+    for (; i < TStringManager::String16Length(a_wszLabel); i++) {
+        TUINT16 wcChar = a_wszLabel[i];
+        TGUIFontGlyph *pGlyph;
+        if (a_pFont->IsCharacterDefined(wcChar)) {
+            pGlyph = a_pFont->GetGlyph(wcChar);
+        } else {
+            if (!pMissingGlyph || wcChar == '\r' || wcChar == '\n')
+                continue;
+            pGlyph = pMissingGlyph;
+        }
+
+        TFLOAT fTexWidth = (TFLOAT)pFactory->GetWidth(a_pFont->m_pMaterial);
+        TFLOAT fTexHeight = (TFLOAT)pFactory->GetHeight(a_pFont->m_pMaterial);
+        TFLOAT fU1 = (TFLOAT)pGlyph->m_uiX / fTexWidth;
+        TFLOAT fV1 = (TFLOAT)pGlyph->m_uiY / fTexHeight;
+        TFLOAT fU2 = (TFLOAT)(pGlyph->m_uiX + pGlyph->m_uiWidth + 1) / fTexWidth;
+        TFLOAT fV2 = (TFLOAT)(pGlyph->m_uiY + pGlyph->m_uiHeight + 1) / fTexHeight;
+        TFLOAT fX1 = (TFLOAT)iX + (TFLOAT)iOffsetX + (TFLOAT)pGlyph->m_iKerningLeft;
+        TFLOAT fY1 = (TFLOAT)iY + (TFLOAT)iOffsetY - (TFLOAT)pGlyph->m_uiHeight + (TFLOAT)pGlyph->m_iBaseline;
+        Unk7F032008(0, fX1, fY1, fX1 + (TFLOAT)a_pOffset->m_iWidth + (TFLOAT)pGlyph->m_uiWidth + 1.0f,
+                    fY1 + (TFLOAT)a_pOffset->m_iHeight + (TFLOAT)pGlyph->m_uiHeight + 1.0f, (TFLOAT)iDepth, fU1, fV1,
+                    fU2, fV2);
+        iX += pGlyph->m_uiWidth + a_pFont->GetSpacing() + pGlyph->m_iKerningLeft + pGlyph->m_iKerningRight;
+    }
+
+    m_iDepth -= 2;
+    m_pShader->SetMaterial(TNULL);
 }
 
 void AGUIDisplayContext::Imp_DrawTextureSection(const TGUITextureSection *a_pTextureSection,

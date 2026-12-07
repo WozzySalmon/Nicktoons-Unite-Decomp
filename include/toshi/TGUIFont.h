@@ -14,12 +14,15 @@ class TGUIColour;
 // height and kerning of each character are used to lay out formatted text.
 // The offsets are those read by GetCharacterDimensions in this unit.
 struct TGUIFontGlyph {
-    TUINT8 m_aUnk00[6];    // 0x0
+    TUINT16 m_uiUnk00;     // 0x0
+    TUINT16 m_uiX;         // 0x2: where the glyph is in the font's texture
+    TUINT16 m_uiY;         // 0x4
     TUINT8 m_uiWidth;      // 0x6
     TUINT8 m_uiHeight;     // 0x7
     TINT8 m_iKerningLeft;  // 0x8
     TINT8 m_iKerningRight; // 0x9
-    TUINT8 m_aUnk0A[2];    // 0xA
+    TINT8 m_iBaseline;     // 0xA
+    TUINT8 m_uiUnk0B;      // 0xB
 };
 
 // The font data reached through TGUIFont::m_poData: the characters are
@@ -67,6 +70,9 @@ public:
                              TINT a_iMaxHeight) const;
 
     TGUIFontData *m_poData; // 0x0
+    // The material of the font's texture: DrawLabel sets it on the sprite
+    // shader and asks the GUI texture factory for its size.
+    void *m_pMaterial;      // 0x4
 };
 
 #endif
