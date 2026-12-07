@@ -48,7 +48,6 @@ public:
 
     // Non-virtual functions, in the order of the original unit, named after
     // their addresses.
-    void Unk7F1B75E4(TFLOAT a_fUnk);
     TINT Unk7F0B05B4();
     TBOOL Unk7F0B067C();
     TINT Unk7F0AFDF0();

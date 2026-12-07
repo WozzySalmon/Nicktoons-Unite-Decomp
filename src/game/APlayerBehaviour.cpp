@@ -305,52 +305,55 @@ TBOOL APlayerBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
 
 void APlayerBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
-    if (m_iUnkF0 != 0 || Unk7F077700(a_iId) == 0)
+    if (m_iUnkF0 != 0)
         return;
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    ANTCharEntity *pChar = (ANTCharEntity *)pOwner;
-    if (pChar->m_pUnk16C != TNULL)
+    if (Unk7F077700(a_iId) == 0)
         return;
-    if (Unk7F077700(a_iId) == 1 && a_pSender->GetClass()->IsA(&ANTCharEntity::ms_oClass) != 0)
+    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084688())
+        return;
+    if (Unk7F077700(a_iId) == 1 && a_pSender->IsA(&ANTCharEntity::ms_oClass))
         Unk7F1B75E4(5.0f);
-    if (Unk7F0B067C() == 0 || a_iId == 0x4A || a_iId == 0x42 || a_iId == 0x52)
+    TBOOL bAvoid = Unk7F0B067C();
+    if (a_iId == 0x4A || a_iId == 0x42 || a_iId == 0x52)
+        bAvoid = TFALSE;
+    if (bAvoid && ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C168C(0x73)) {
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0x73);
         return;
-    AAISchedule *pSchedule = pOwner->FindComponent<AAISchedule>();
-    if (pSchedule->Unk7F1C168C(0x73) == TFALSE)
+    }
+    if (!((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C168C(4))
         return;
-    pSchedule = pOwner->FindComponent<AAISchedule>();
-    pSchedule->Unk7F1C168C(4);
-    if (pChar->m_fUnk178 > 0.25f)
+    ANTCharEntity *pChar = (ANTCharEntity *)m_pUnk0C;
+    // The class test below goes through this reference: the original makes
+    // the TObject address here, with no null test.
+    TObject &rObject = *pChar;
+    if (pChar->m_fUnk178 > 0.0f)
         return;
     pChar->Unk7F07FAF0();
-    TVector4 vDir(a_rcUnk.x - pOwner->m_vTranslation.x, a_rcUnk.y - (pOwner->m_vTranslation.y + 4.0f),
-                  a_rcUnk.z - (pOwner->m_vTranslation.z + 8.0f), a_rcUnk.w);
+    TVector4 vDir = a_rcUnk - pChar->m_vTranslation;
     vDir.NormaliseXZ();
-    TVector4 vPos;
-    pOwner->Unk7F084724(vPos);
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, vPos, vDir, TTRUE);
+    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, pChar->Unk7F0847A8(), vDir, TTRUE);
     TUnk80195D48::ms_pSingleton->Unk7F1D9870(pChar);
-    if (pChar->Unk7F08466C() == 0) {
-        TINT iDir = Unk7F077784(a_iId);
-        if (iDir == 1) {
-            TVector4 vTarget;
-            pChar->Unk7F084724(vTarget);
-        } else if (iDir == 2 && pChar->GetClass()->IsA(&APlayerEntity::ms_oClass) != 0) {
-            ((APlayerEntity *)pChar)->Unk7F0A0190(-Unk7F0768D4(a_iId));
+    if (!((ANTCharEntity *)m_pUnk0C)->Unk7F0803B0()) {
+        switch (Unk7F077784(a_iId)) {
+        case 0:
+            break;
+        case 1:
+            pChar->Unk7F07DA44(-Unk7F0768D4(a_iId));
+            break;
+        case 2:
+            if (rObject.IsA(&APlayerEntity::ms_oClass))
+                ((APlayerEntity *)pChar)->Unk7F0A0190(-Unk7F0768D4(a_iId));
+            break;
         }
     }
-    if (pChar->Unk7F07EA70() != 0)
+    if (pChar->Unk7F07EA70())
         return;
     if (&a_rcUnk != TNULL) {
-        TVector4 vVec(pOwner->m_vTranslation.x - a_rcUnk.x, pOwner->m_vTranslation.y - a_rcUnk.y,
-                      pOwner->m_vTranslation.z - a_rcUnk.z, pOwner->m_vTranslation.w);
-        pChar->Unk7F07DD00(Unk7F077050(a_iId), &vVec);
-    }
-    else if (a_pSender != (TObject *)0x18) {
-        TVector4 *pSrc = (TVector4 *)((TUINT8 *)a_pSender + 0x48);
-        TVector4 vVec(pOwner->m_vTranslation.x - pSrc->x, pOwner->m_vTranslation.y - pSrc->y,
-                      pOwner->m_vTranslation.z - pSrc->z, pOwner->m_vTranslation.w);
-        pChar->Unk7F07DD00(Unk7F077050(a_iId), &vVec);
+        pChar->Unk7F07DD00(Unk7F077050(a_iId), &(pChar->m_vTranslation - a_rcUnk));
+    } else {
+        ANTWorldEntity *pSender = (ANTWorldEntity *)((TUINT8 *)a_pSender - 0x18);
+        if (pSender != TNULL)
+            pChar->Unk7F07DD00(Unk7F077050(a_iId), &(pChar->m_vTranslation - pSender->GetTranslation()));
     }
 }
 

@@ -18581,7 +18581,7 @@ copies differ and are not merged (75-85 instructions).
   others), not a local static; the `const` load lets the scheduler place it
   after the first stores. The unit's own `s_fAPlayerBehaviourMaxDistance`
   copy is gone.
-- `Unk7F0B1334` (the player AI's update, slot 9's caller) verified, rewritten
+- `Unk7F0B1334` (called by `Unk7F1B7760` when `m_iUnkF0` is 0) verified, rewritten
   from the original. `m_fUnk18 > 0` or owner state (slot 24) 0x83 returns;
   with `m_pUnk4E0` (new `APlayerEntity::HasUnk4E0()`, a TBOOL built in a
   register) the schedule gets 0x74 in state 2, else 1; an active target
@@ -18598,3 +18598,16 @@ copies differ and are not merged (75-85 instructions).
   known to hold 0 in place, and the flag reads change form. The draft's
   logic (two `Unk7F0B121C` calls, a `bFlag` from flags20 bit 2 only) was
   wrong.
+- Slot 35 override `Unk7F1B88AC` (a hit from a sender) verified, rewritten
+  from the original; it mirrors ANTCharEntity's slot-33 hit code. The owner's
+  slot 45 returns early; `Unk7F0B067C()` held in a TBOOL that ids 0x4A, 0x42
+  and 0x52 clear; schedule slot 13 with 0x73 then slot 12 with 0x73, else
+  slot 13 with 4 must pass; then `m_fUnk178 > 0` returns. The switch on
+  `fn_7F077784` lists an empty `case 0` (the `ble` to the default), case 1
+  is slot 122 with `-fn_7F0768D4`, case 2 the player's `Unk7F0A0190`. The
+  player-class test goes through `TObject &rObject = *pChar` declared right
+  after `pChar` (the original makes `pChar + 0x18` before the
+  `m_fUnk178` test). The sender path uses `pSender->GetTranslation()` (the
+  inline's reference gives the hoisted `addi r9,r23,0x48` and early loads).
+  APlayerBehaviour.h no longer declares its own `Unk7F1B75E4` (the call is
+  AAIBehaviour's).
