@@ -30,7 +30,7 @@ extern const TFLOAT lbl_80195CCC;
 extern const TINT lbl_801984F8;
 TBOOL Unk7F07768C(TINT a_iId) __asm__("fn_7F07768C");
 APlayerEntity *Unk7F1C68D4(TUnk80195D14 *a_pPlayers, TINT a_iUnk, TINT *a_piIndex, TINT a_iCandidate) __asm__("Unk7F1C68D4__12TUnk80195D14iPii");
-TINT Unk7F1C7450(TUnk80195D14 *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) __asm__("fn_7F1C7450");
+TINT Unk7F1C7450(TUnk80195D14 *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) __asm__("Unk7F1C7450__12TUnk80195D14iRC8TVector4");
 TFLOAT Unk7F1B6EEC(TVector4 &a_rvDirection) __asm__("fn_7F1B6EEC");
 void Unk7F1B6F5C(TVector4 &a_rvOut, TFLOAT a_fUnk) __asm__("fn_7F1B6F5C");
 TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk) __asm__("fn_7F1B6FD8");

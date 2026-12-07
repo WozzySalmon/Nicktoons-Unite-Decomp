@@ -64,7 +64,10 @@ public:
     // Sets the controller of slot a_iIndex (and its two input words from the device).
     void Unk7F1C6060(TINT a_iIndex, TInputDevice *a_pDevice) __asm__("fn_7F1C6060");
     void Unk7F1C6110(TINT a_iPlayer, TINT a_iValue) __asm__("fn_7F1C6110");
-    static void Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");
+    // The average of the players' positions, in a_rOut.
+    static TVector4 &Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers);
+    // The claim slot of a player nearest a position (-1 without the player).
+    TINT Unk7F1C7450(TINT a_iPlayer, const TVector4 &a_rcPos);
     // The player found near a_rPos (ACrocker aims its toy blast at it).
     APlayerEntity *Unk7F1C6644(const TVector4 &a_rPos, TBOOL a_bActive);
     // The number of players in play (unsigned: callers compare it with cmplwi).
@@ -100,7 +103,7 @@ public:
     TUINT8 m_aUnk24[0x60 - 0x24];
     // 0x60: per player, the slots around that player that enemies claim
     // (AAIBehaviour::Unk7F1B79E8).
-    TUnk80195D14Slots m_aUnk60[4];
+    T2Array<TUnk80195D14Slots, 4> m_aUnk60;
     T2Array<TINT, 4> m_aiUnk2A0;   // 0x2A0: which of the four slots Unk7F1C6A7C has given out
     TUnk80195D142B0 m_Unk2B0;      // 0x2B0
     TUINT8 m_aUnk2D8[0x2F0 - 0x2D8];

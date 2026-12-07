@@ -16664,3 +16664,11 @@ original's order. Not changed:
   or `if ((...) || (...)) return TFALSE;`: separate `if`s give separate
   `li r3,0` blocks); the 0x4E0 test goes through an inline that returns
   `!= TNULL` (the original materialises the bool).
+- Player manager: `Unk7F1C7134` (the players' average position) and
+  `Unk7F1C7450` (a player's claim slot nearest a position) match.
+  `Unk7F1C7134` is a static that fills and returns its output reference
+  (the callers have no `crclr`); its scale is `vSum *= 0.25f` (calling
+  `Multiply` directly loads the address again). `Unk7F1C7450` binds the
+  returned matrix to a `const TMatrix44 &`, declares the slot vector before
+  the loop and assigns it inside, and indexes the claim slots base first,
+  so `m_aUnk60` is now a `T2Array` (like `m_apPlayers`).

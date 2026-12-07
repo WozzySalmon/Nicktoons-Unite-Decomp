@@ -579,6 +579,42 @@ TBOOL TUnk80195D14::Unk7F1C6E40()
     return bAny;
 }
 
+// The middle of the players: the average of their positions.
+TVector4 &TUnk80195D14::Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers)
+{
+    TVector4 vSum = TVector4::VEC_ZERO;
+    for (TINT i = 0; i < 4; i++) {
+        APlayerEntity *pPlayer = a_pPlayers->m_apPlayers[i];
+        if (pPlayer)
+            vSum.Add(pPlayer->m_vTranslation);
+    }
+    vSum *= 0.25f;
+    a_rOut = vSum;
+    return a_rOut;
+}
+
+// The claim slot of player a_iPlayer nearest a_rcPos (-1 without that player).
+TINT TUnk80195D14::Unk7F1C7450(TINT a_iPlayer, const TVector4 &a_rcPos)
+{
+    if (m_apPlayers[a_iPlayer] == TNULL)
+        return -1;
+    const TMatrix44 &mWorld = m_apPlayers[a_iPlayer]->Unk7F083F24();
+    TFLOAT fClosest = lbl_801984EC;
+    TINT iClosest = -1;
+    TVector4 vSlot;
+    for (TINT i = 0; i <= 3; i++) {
+        vSlot = m_aUnk60[a_iPlayer].m_oSlots.Unk7F095B20(i)->m_vUnk00;
+        TMatrix44::RotateVector(vSlot, mWorld, vSlot);
+        vSlot.Add(mWorld.GetTranslation());
+        TFLOAT fDistance = TVector4::DistanceSq(a_rcPos, vSlot);
+        if (fDistance >= fClosest)
+            continue;
+        fClosest = fDistance;
+        iClosest = i;
+    }
+    return iClosest;
+}
+
 TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
 {
     if (a_iController == 5 || a_iUnk3A0 == 5)
