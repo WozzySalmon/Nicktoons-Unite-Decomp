@@ -13,6 +13,12 @@ public:
     {
     }
 
+    // Member by member (TGUIStyle::Paint copies a cache's box with it).
+    TGUIRectangle(const TGUIRectangle &a_rcOther)
+        : m_iX(a_rcOther.m_iX), m_iY(a_rcOther.m_iY), m_iWidth(a_rcOther.m_iWidth), m_iHeight(a_rcOther.m_iHeight)
+    {
+    }
+
     TGUIRectangle &operator=(const TGUIRectangle &a_rcOther)
     {
         m_iX = a_rcOther.m_iX;
@@ -32,6 +38,12 @@ public:
 
     TINT GetRight() const { return m_iX + m_iWidth; }
     TINT GetBottom() const { return m_iY + m_iHeight; }
+
+    // Whether the point is inside (TGUIStyle::HitTest; the name is made up).
+    TBOOL Contains(TINT a_iX, TINT a_iY) const
+    {
+        return a_iX >= m_iX && a_iY >= m_iY && a_iX < m_iX + m_iWidth && a_iY < m_iY + m_iHeight;
+    }
 
     TINT m_iX;      // 0x0
     TINT m_iY;      // 0x4

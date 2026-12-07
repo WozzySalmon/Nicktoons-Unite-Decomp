@@ -19359,3 +19359,36 @@ copies differ and are not merged (75-85 instructions).
     and copies the rule last.
   - `GetParameterInfo(name)` is `if (iIndex == -1) return TNULL; return
     &m_pParameters[iIndex];` (the `?:` form swaps two registers).
+- TGUIStyle, second round: `FindParameter`, `SerialiseStates`,
+  `SerialiseComponents`, `SerialiseWidgetProps`, `DeserialiseComponents`,
+  `DeserialiseWidgetProps`, `SetFixedWidgetProperty`,
+  `UpdateDependentWidgets` and `TGUIStyleState`'s destructor verify.
+  - Node-list loops take named `Begin()`/`End()` iterators and read the
+    element into a local pointer (`TGUIStyleState *pState = it;`).
+  - `TGUIStyleState::~TGUIStyleState` is empty (the component list's own
+    destructor deletes the components).
+  - `UpdateDependentWidgets` ends with `if (pList) delete pList;` (the
+    list's destructor deletes the entries; the draft also called
+    `DeleteAll()` first).
+  - `SerialiseWidgetProps` writes an enumerated value's name from
+    `GetEnumName(value.GetInteger())`: the fixed value holds the index (the
+    draft looked the name up from a string value).
+  - `DeserialiseComponents` and `DeserialiseWidgetProps` keep one
+    `const PPropertyValue *pValue` for every lookup in the function (the
+    original reuses one register for all of them), call the static
+    `GetOptionalProperty(properties, name, type)`, and re-read
+    `m_pWidgetInfo->m_pProperties` on each pass. `DeserialiseComponents`
+    loops `while ((pProperty = FindProperty(...)) != TNULL)`, passes
+    `strError.Format(...)` straight to `Error`, and builds the unknown-class
+    message in one expression.
+  - `TGUIStyleFixedWidgetProperty` takes its key and value by value
+    (`SetFixedWidgetProperty` copies both into temporaries first) and has a
+    member-by-member copy constructor (the style's copy constructor uses
+    `new FixedWidgetProperty(*it)`).
+  - `HitTest` and `Paint` copy the cache's box into a local `TGUIRectangle`
+    (new member-by-member copy constructor), add the margins to it, and
+    `HitTest` tests it with a new inline `TGUIRectangle::Contains` (made-up
+    name). Both re-read the component count on each pass. Each is still one
+    instruction off: the original adds the root-component offset to the
+    base (`add rD, rOffset, rBase`), this source gives the other order.
+  - `DeclareParameter` is 5 off by register choice.

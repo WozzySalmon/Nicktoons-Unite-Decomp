@@ -201,7 +201,11 @@ public:
 class TGUIStyleFixedWidgetProperty : public TNodeList<TGUIStyleFixedWidgetProperty>::TNode
 {
 public:
-    TSTRIPPED TGUIStyleFixedWidgetProperty(const TPString8 &a_rKey, const PPropertyValue &a_rValue) : m_oKey(a_rKey), m_oValue(a_rValue) {}
+    // The key and value are taken by value (SetFixedWidgetProperty copies both
+    // into temporaries before the node is built).
+    TSTRIPPED TGUIStyleFixedWidgetProperty(TPString8 a_strKey, PPropertyValue a_oValue) : m_oKey(a_strKey), m_oValue(a_oValue) {}
+    TSTRIPPED TGUIStyleFixedWidgetProperty(const TGUIStyleFixedWidgetProperty &a_rcOther)
+        : m_oKey(a_rcOther.m_oKey), m_oValue(a_rcOther.m_oValue) {}
 
     TPString8 m_oKey;        // 0xC
     PPropertyValue m_oValue; // 0x10

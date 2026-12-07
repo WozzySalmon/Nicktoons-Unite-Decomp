@@ -122,7 +122,7 @@ TGUIStyle::TGUIStyle(const TGUIStyle &a_rcOther)
 
     for (TNodeList<FixedWidgetProperty>::Iterator it = a_rcOther.m_oFixedWidgetProperties.Begin();
          it != a_rcOther.m_oFixedWidgetProperties.End(); it++)
-        m_oFixedWidgetProperties.InsertTail(new FixedWidgetProperty(it->m_oKey, it->m_oValue));
+        m_oFixedWidgetProperties.InsertTail(new FixedWidgetProperty(*it));
 
     TINT iNumRootComponents = m_pWidgetInfo->GetComponentCount();
     m_pRootComponents = new TGUIStyleRootComponent[iNumRootComponents];
@@ -326,60 +326,54 @@ TBOOL TGUIStyle::DeserialiseStates(const PProperties *a_pProperties, TGUIStyleRo
 
 TBOOL TGUIStyle::DeserialiseComponents(const PProperties *a_pProperties, TNodeList<TGUIComponent> &a_rComponents)
 {
-    TDList<PProperty> &rList = const_cast<PProperties *>(a_pProperties)->GetProperties();
-    TDList<PProperty>::Iterator itProperty = rList.Begin();
-    const PProperty *pProperty = a_pProperties->FindProperty(str_component.m_oString, itProperty);
+    TDList<PProperty>::Iterator itProperty = const_cast<PProperties *>(a_pProperties)->GetProperties().Begin();
+    const PProperty *pProperty;
 
-    while (pProperty) {
-        if (!pProperty->m_oValue.IsType(PPropertyValue::TYPE_PROPS)) {
+    while ((pProperty = a_pProperties->FindProperty(str_component.m_oString, itProperty)) != TNULL) {
+        const PPropertyValue *pValue = &pProperty->m_oValue;
+        if (!pValue->IsType(PPropertyValue::TYPE_PROPS)) {
             TString8 strError;
-            strError.Format("TGUIStyle: Incorrect type of 'component' property");
-            TGUIManager::Error(strError);
+            TGUIManager::Error(strError.Format("TGUIStyle: Incorrect type of 'component' property"));
             return TFALSE;
         }
 
-        const PProperties *pComponentProperties = pProperty->m_oValue.GetProperties();
-        const PPropertyValue *pType = pComponentProperties->GetOptionalProperty(str_type.m_oString, PPropertyValue::TYPE_TPSTRING8);
-        if (!pType) {
+        const PProperties *pComponentProperties = pValue->GetProperties();
+        pValue = pComponentProperties->GetOptionalProperty(str_type.m_oString, PPropertyValue::TYPE_TPSTRING8);
+        if (!pValue) {
             TGUIManager::Error(TString8("TGUIStyle: Unspecified component class!"));
             return TFALSE;
         }
 
-        const TClass *pClass = TClass::Find(pType->GetTPString8().GetString(), TNULL);
+        const TClass *pClass = TClass::Find(pValue->GetTPString8().GetString(), TNULL);
         if (!pClass) {
-            TString8 strError = TString8("TGUIStyle: Unknown component class '") + pType->GetTPString8();
-            strError = strError + "'";
-            TGUIManager::Error(strError);
+            TGUIManager::Error(TString8("TGUIStyle: Unknown component class '") + pValue->GetTPString8() + "'");
             return TFALSE;
         }
 
         TGUIComponent *pComponent = static_cast<TGUIComponent *>(pClass->CreateObject());
         pComponent->Deserialise(pComponentProperties, this);
         a_rComponents.InsertTail(pComponent);
-
-        pProperty = a_pProperties->FindProperty(str_component.m_oString, itProperty);
     }
     return TTRUE;
 }
 
 TBOOL TGUIStyle::DeserialiseWidgetProps(const PProperties *a_pProperties)
 {
-    const PPropertyValue *pWidgetProps = GetOptionalProperty(a_pProperties, str_widgetprop.m_oString, PPropertyValue::TYPE_PROPS);
-    if (!pWidgetProps)
+    const PPropertyValue *pValue = GetOptionalProperty(a_pProperties, str_widgetprop.m_oString, PPropertyValue::TYPE_PROPS);
+    if (!pValue)
         return TTRUE;
 
-    const PProperties *pProperties = pWidgetProps->GetProperties();
-    PropertySet *pSet = m_pWidgetInfo->m_pProperties;
+    const PProperties *pProperties = pValue->GetProperties();
 
-    for (TINT i = 0; i < pSet->Size(); i++) {
-        const TGUIPropertySpec *pSpec = (*pSet)[i];
+    for (TINT i = 0; i < m_pWidgetInfo->m_pProperties->Size(); i++) {
+        const TGUIPropertySpec *pSpec = (*m_pWidgetInfo->m_pProperties)[i];
         if (pSpec->IsEnumerated()) {
-            const PPropertyValue *pValue = pProperties->GetOptionalProperty(pSpec->GetName(), PPropertyValue::TYPE_TPSTRING8);
+            pValue = GetOptionalProperty(pProperties, pSpec->GetName(), PPropertyValue::TYPE_TPSTRING8);
             if (pValue)
                 SetFixedWidgetProperty(pSpec->GetName(), PPropertyValue(pSpec->GetEnumValue(pValue->GetTPString8())));
         }
         else {
-            const PPropertyValue *pValue = pProperties->GetOptionalProperty(pSpec->GetName(), pSpec->GetType());
+            pValue = GetOptionalProperty(pProperties, pSpec->GetName(), pSpec->GetType());
             if (pValue)
                 SetFixedWidgetProperty(pSpec->GetName(), *pValue);
         }
@@ -433,32 +427,38 @@ TBOOL TGUIStyle::SerialiseRootComponents(PProperties *a_pProperties)
 TBOOL TGUIStyle::SerialiseStates(PProperties *a_pProperties, TGUIStyleRootComponent *a_pRootComponent)
 {
     TINT iNumStateVars = m_pWidgetInfo->GetStateVarCount();
-    for (TNodeList<TGUIStyleState>::Iterator it = a_pRootComponent->GetStates().Begin();
-         it != a_pRootComponent->GetStates().End(); it++) {
-        if (it->GetComponents().IsEmpty())
+    TNodeList<TGUIStyleState>::Iterator it = a_pRootComponent->GetStates().Begin();
+    TNodeList<TGUIStyleState>::Iterator end = a_pRootComponent->GetStates().End();
+    for (; it != end; it++) {
+        TGUIStyleState *pState = it;
+        if (pState->GetComponents().IsEmpty())
             continue;
 
         PProperties *pStateProperties = new PProperties();
         a_pProperties->AddProperty(str_state.m_oString, PPropertyValue(pStateProperties));
 
-        const TGUIStateRule &rcRule = it->GetStateRule();
+        TGUIStateRule oRule;
+        pState->GetStateRule(oRule);
         for (TINT i = 0; i < iNumStateVars; i++) {
             const TGUIStateVarInfo *pStateVar = m_pWidgetInfo->GetStateVarInfo(i);
-            if (pStateVar->m_uiMask & rcRule.m_uiMask)
+            if (pStateVar->m_uiMask & oRule.m_uiMask)
                 pStateProperties->AddProperty(pStateVar->m_strName,
-                                               PPropertyValue((unsigned char)((pStateVar->m_uiMask & rcRule.m_uiValue) != 0)));
+                                               PPropertyValue((unsigned char)((pStateVar->m_uiMask & oRule.m_uiValue) != 0)));
         }
-        SerialiseComponents(pStateProperties, it->GetComponents());
+        SerialiseComponents(pStateProperties, pState->GetComponents());
     }
     return TTRUE;
 }
 
 TBOOL TGUIStyle::SerialiseComponents(PProperties *a_pProperties, TNodeList<TGUIComponent> &a_rComponents)
 {
-    for (TNodeList<TGUIComponent>::Iterator it = a_rComponents.Begin(); it != a_rComponents.End(); it++) {
+    TNodeList<TGUIComponent>::Iterator it = a_rComponents.Begin();
+    TNodeList<TGUIComponent>::Iterator end = a_rComponents.End();
+    for (; it != end; it++) {
+        TGUIComponent *pComponent = it;
         PProperties *pComponentProperties = new PProperties();
         a_pProperties->AddProperty(str_component.m_oString, PPropertyValue(pComponentProperties));
-        it->Serialise(pComponentProperties, this);
+        pComponent->Serialise(pComponentProperties, this);
     }
     return TTRUE;
 }
@@ -471,13 +471,15 @@ TBOOL TGUIStyle::SerialiseWidgetProps(PProperties *a_pProperties)
     PProperties *pWidgetProperties = new PProperties();
     a_pProperties->AddProperty(str_widgetprop.m_oString, PPropertyValue(pWidgetProperties));
 
-    for (TNodeList<FixedWidgetProperty>::Iterator it = m_oFixedWidgetProperties.Begin();
-         it != m_oFixedWidgetProperties.End(); it++) {
-        const TGUIPropertySpec *pSpec = m_pWidgetInfo->GetPropertyInfo(it->m_oKey);
+    TNodeList<FixedWidgetProperty>::Iterator it = m_oFixedWidgetProperties.Begin();
+    TNodeList<FixedWidgetProperty>::Iterator end = m_oFixedWidgetProperties.End();
+    for (; it != end; it++) {
+        FixedWidgetProperty *pProperty = it;
+        const TGUIPropertySpec *pSpec = m_pWidgetInfo->GetPropertyInfo(pProperty->m_oKey);
         if (pSpec->IsEnumerated())
-            pWidgetProperties->AddProperty(it->m_oKey, PPropertyValue(pSpec->GetEnumName(pSpec->GetEnumValue(it->m_oValue.GetTPString8()))));
+            pWidgetProperties->AddProperty(pProperty->m_oKey, PPropertyValue(pSpec->GetEnumName(pProperty->m_oValue.GetInteger())));
         else
-            pWidgetProperties->AddProperty(it->m_oKey, it->m_oValue);
+            pWidgetProperties->AddProperty(pProperty->m_oKey, pProperty->m_oValue);
     }
     return TTRUE;
 }
@@ -503,26 +505,25 @@ TINT TGUIStyle::DeclareParameter(const TPString8 &a_rstrName, const TClass *a_pT
         if (!SetParameterCount(m_uiNumParameters + 1))
             return -1;
         iIndex = m_uiNumParameters - 1;
-        m_pParameters[iIndex].m_strName = a_rstrName;
-        m_pParameters[iIndex].m_pSpec->SetName(a_rstrName);
+        TGUIStyleParameterInfo *pNewInfo = &m_pParameters[iIndex];
+        pNewInfo->m_strName = a_rstrName;
+        pNewInfo->m_pSpec->SetName(a_rstrName);
     }
-    m_pParameters[iIndex].m_pType = a_pType;
-    m_pParameters[iIndex].m_pSpec->SetType(a_pType);
+    TGUIStyleParameterInfo &rInfo = m_pParameters[iIndex];
+    rInfo.m_pType = a_pType;
+    rInfo.m_pSpec->SetType(a_pType);
     UpdateDependentWidgets();
     return iIndex;
 }
 
 TINT TGUIStyle::FindParameter(const TPString8 &a_rstrName) const
 {
-    TPooledString8 *pName = a_rstrName.m_pPtr;
     if (m_uiNumParameters == 0)
         return -1;
-    TINT i = 0;
-    do {
-        if (m_pParameters[i].m_strName.m_pPtr == pName)
+    for (TINT i = 0; i < m_uiNumParameters; i++) {
+        if (m_pParameters[i].m_strName == a_rstrName)
             return i;
-        i++;
-    } while (i < m_uiNumParameters);
+    }
     return -1;
 }
 
@@ -600,41 +601,38 @@ void TGUIStyle::ApplyFixedWidgetProperties(TGUIDeserialisable *a_pWidget)
 void TGUIStyle::Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget *a_pWidget, TUINT a_uiState,
                       PPropertyValue *a_pParameters, TGUIComponentCache *a_pCaches)
 {
-    TINT iNumRootComponents = m_pWidgetInfo->GetComponentCount();
-    for (TINT i = 0; i < iNumRootComponents; i++) {
+    for (TINT i = 0; i < m_pWidgetInfo->GetComponentCount(); i++) {
         TGUIStyleState *pState = GetState(i, a_uiState);
-        if (!pState)
-            continue;
+        if (pState) {
+            TGUIRectangle oRect = a_pCaches[i].GetBBox();
+            TGUIStyleRootComponent &rRootComponent = m_pRootComponents[i];
+            oRect.m_iX += rRootComponent.GetMarginLeft();
+            oRect.m_iY += rRootComponent.GetMarginTop();
+            oRect.m_iWidth -= rRootComponent.GetMarginLeft() + rRootComponent.GetMarginRight();
+            oRect.m_iHeight -= rRootComponent.GetMarginTop() + rRootComponent.GetMarginBottom();
 
-        TGUIStyleRootComponent &rRootComponent = m_pRootComponents[i];
-        const TGUIRectangle &rcBBox = a_pCaches[i].GetBBox();
-        TGUIRectangle oRect(rcBBox.m_iX + rRootComponent.GetMarginLeft(),
-                            rcBBox.m_iY + rRootComponent.GetMarginTop(),
-                            rcBBox.m_iWidth - (rRootComponent.GetMarginLeft() + rRootComponent.GetMarginRight()),
-                            rcBBox.m_iHeight - (rRootComponent.GetMarginTop() + rRootComponent.GetMarginBottom()));
-
-        for (TNodeList<TGUIComponent>::Iterator it = pState->GetComponents().Begin();
-             it != pState->GetComponents().End(); it++)
-            it->Paint(a_pDisplayContext, a_pParameters, oRect, &a_pCaches[i]);
+            TNodeList<TGUIComponent>::Iterator it = pState->GetComponents().Begin();
+            TNodeList<TGUIComponent>::Iterator end = pState->GetComponents().End();
+            for (; it != end; it++)
+                it->Paint(a_pDisplayContext, a_pParameters, oRect, &a_pCaches[i]);
+        }
     }
 }
 
 TBOOL TGUIStyle::HitTest(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TUINT a_uiState,
                          PPropertyValue *a_pParameters, TGUIComponentCache *a_pCaches)
 {
-    TINT iNumRootComponents = m_pWidgetInfo->GetComponentCount();
-    for (TINT i = 0; i < iNumRootComponents; i++) {
-        if (!GetState(i, a_uiState))
-            continue;
-
-        TGUIStyleRootComponent &rRootComponent = m_pRootComponents[i];
-        const TGUIRectangle &rcBBox = a_pCaches[i].GetBBox();
-        TINT iLeft = rcBBox.m_iX + rRootComponent.GetMarginLeft();
-        TINT iTop = rcBBox.m_iY + rRootComponent.GetMarginTop();
-        if (a_iX >= iLeft && a_iY >= iTop &&
-            a_iX < iLeft + rcBBox.m_iWidth - (rRootComponent.GetMarginLeft() + rRootComponent.GetMarginRight()) &&
-            a_iY < iTop + rcBBox.m_iHeight - (rRootComponent.GetMarginTop() + rRootComponent.GetMarginBottom()))
-            return TTRUE;
+    for (TINT i = 0; i < m_pWidgetInfo->GetComponentCount(); i++) {
+        if (GetState(i, a_uiState)) {
+            TGUIRectangle oRect = a_pCaches[i].GetBBox();
+            TGUIStyleRootComponent *pRootComponent = &m_pRootComponents[i];
+            oRect.m_iX += pRootComponent->GetMarginLeft();
+            oRect.m_iY += pRootComponent->GetMarginTop();
+            oRect.m_iWidth -= pRootComponent->GetMarginLeft() + pRootComponent->GetMarginRight();
+            oRect.m_iHeight -= pRootComponent->GetMarginTop() + pRootComponent->GetMarginBottom();
+            if (oRect.Contains(a_iX, a_iY))
+                return TTRUE;
+        }
     }
     return TFALSE;
 }
@@ -645,12 +643,15 @@ void TGUIStyle::UpdateDependentWidgets()
     if (!pList)
         return;
 
-    for (TNodeList<TGUIManager::TopLevelInfo>::Iterator it = pList->Begin(); it != pList->End(); it++) {
-        it->m_pWidget->NotifyStyleChanged();
-        ApplyFixedWidgetProperties(it->m_pWidget);
+    TNodeList<TGUIManager::TopLevelInfo>::Iterator it = pList->Begin();
+    TNodeList<TGUIManager::TopLevelInfo>::Iterator end = pList->End();
+    for (; it != end; it++) {
+        TGUIManager::TopLevelInfo *pInfo = it;
+        pInfo->m_pWidget->NotifyStyleChanged();
+        ApplyFixedWidgetProperties(pInfo->m_pWidget);
     }
-    pList->DeleteAll();
-    delete pList;
+    if (pList)
+        delete pList;
 }
 
 void TGUIStyle::Set_name_property(const PPropertyValue &a_rcValue) { m_strName = a_rcValue.GetTPString8(); }
@@ -688,17 +689,5 @@ TPString8Static TGUIStyle::str_marginbottom("marginbottom");
 
 TGUIStyleState::~TGUIStyleState()
 {
-    TNodeList<TGUIComponent>::TNode *pRoot = &m_oComponents.m_oRoot;
-    while (pRoot->m_pNext != pRoot) {
-        TGUIComponent *pNode = (TGUIComponent *)pRoot->m_pNext;
-        pNode->m_pList = TNULL;
-        pRoot->m_pNext->m_pNext->m_pPrev = pRoot->m_pNext->m_pPrev;
-        pNode->m_pPrev->m_pNext = pNode->m_pNext;
-        pNode->m_pNext = pNode;
-        pNode->m_pPrev = pNode;
-        m_oComponents.m_iCount--;
-        if (pNode)
-            pNode->Delete();
-    }
 }
 
