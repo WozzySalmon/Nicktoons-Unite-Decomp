@@ -964,7 +964,9 @@ TBOOL TUnk7F057970::Unk7F0592D4(TFLOAT a_fDeltaTime)
 void TUnk7F057970::Unk7F05949C()
 {
     TUINT16 uiVertices = m_iUnk08 * m_iUnk0C;
-    TUINT16 uiIndices = m_iUnk08 * 4 + m_iUnk0C * ((m_iUnk08 - 1) * 2) - 4;
+    // Each row but the last adds two indices per column.
+    TINT iPerRow = (m_iUnk08 - 1) * 2;
+    TUINT16 uiIndices = m_iUnk08 * 4 + m_iUnk0C * iPerRow - 4;
     ASysMesh *pMesh = ASysShader::ms_pSingleton->CreateMesh(TNULL);
     m_ppUnk120[0] = (TResource *)pMesh;
     pMesh = (ASysMesh *)m_ppUnk120[0];
@@ -976,7 +978,8 @@ void TUnk7F057970::Unk7F05949C()
 void TUnk7F057970::Unk7F059A40()
 {
     TUINT16 uiVertices = m_iUnk08 * m_iUnk0C;
-    TUINT16 uiIndices = m_iUnk08 * 4 + m_iUnk0C * ((m_iUnk08 - 1) * 2) - 4;
+    TINT iPerRow = (m_iUnk08 - 1) * 2;
+    TUINT16 uiIndices = m_iUnk08 * 4 + m_iUnk0C * iPerRow - 4;
     ASysMesh *pMesh = ASysShader::ms_pSingleton->CreateMesh(TNULL);
     m_pUnk124 = (TResource *)pMesh;
     if (pMesh != TNULL) {
@@ -986,13 +989,12 @@ void TUnk7F057970::Unk7F059A40()
 }
 
 // A model manager list item for a model with the given matrix.
-TUnk80195870Item::TUnk80195870Item(const TMatrix44 &a_rMatrix)
+TUnk80195870Item::TUnk80195870Item(const TCHAR *a_szName, const TMatrix44 &a_rMatrix)
 {
     m_oMatrix = a_rMatrix;
     TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
     m_iUnk54 = 0;
-    TString8 oName((const TCHAR *)TNULL, (T2Allocator *)TNULL);
-    TUnk80195870Entry *pEntry = pManager->Unk7F05A23C(oName);
+    TUnk80195870Entry *pEntry = pManager->Unk7F05A23C(TString8(a_szName, TNULL));
     pEntry->m_sUsers++;
     pManager->m_oList328.PushBack(this);
     m_iKey = pEntry->m_iKey;
@@ -1167,15 +1169,16 @@ TUnk80195870Entry *TUnk80195870::Unk7F05A23C(const TString8 &a_rName)
     TINT iFree = -1;
     for (TINT i = 0; i < 100; i++) {
         if (m_aEntries[i].m_iKey != 0) {
-            AModelInstance *pModel = (AModelInstance *)m_aEntries[i].m_iKey;
-            if (pModel->Unk7F05BBD0()->CompareNoCase(a_rName, -1) == 0)
+            if (((AModelInstance *)m_aEntries[i].m_iKey)->Unk7F05BBD0()->CompareNoCase(a_rName, -1) == 0)
                 return &m_aEntries[i];
         } else if (iFree == -1) {
             iFree = i;
         }
     }
-    m_aEntries[iFree].m_iKey = (TINT)TUnk801958A0::ms_pSingleton->Unk7F05F25C(a_rName);
-    return &m_aEntries[iFree];
+    TUnk80195870Entry *pEntries = m_aEntries;
+    TUnk80195870Entry *pEntry = &pEntries[iFree];
+    pEntry->m_iKey = (TINT)TUnk801958A0::ms_pSingleton->Unk7F05F25C(a_rName);
+    return pEntry;
 }
 
 // Registers a mesh under the model of the given name.

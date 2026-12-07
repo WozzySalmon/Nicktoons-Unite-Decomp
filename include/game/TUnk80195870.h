@@ -31,7 +31,9 @@ public:
 // A node of the list at 0x328 (0x54 bytes or more; its key is at 0x50).
 class TUnk80195870Item : public T2GenericSList::Node {
 public:
-    TUnk80195870Item(const TMatrix44 &a_rMatrix) __asm__("fn_7F059AFC");
+    // Takes a reference to the named model (the entity manager passes the
+    // name and the transform).
+    TUnk80195870Item(const TCHAR *a_szName, const TMatrix44 &a_rMatrix) __asm__("fn_7F059AFC");
     ~TUnk80195870Item() {}
 
     TUINT8 m_aUnk04[0xC];  // 0x4
