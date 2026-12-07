@@ -408,67 +408,57 @@ void AWalker::Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4
 
 void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    (void)a_pBreakpoint;
-    (void)a_pUnk;
-
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    AWalkerShockwave *pWaves = m_aShockwaves;
-    if (pChar->Unk7F084624() == 0x4E) {
-        Unk7F0F53E4();
+    const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    if (pFrame->GetClass() != pClass)
         return;
-    }
-    if (pChar->Unk7F084624() == 0x58) {
+    if (pFrame->m_strName == lbl_80196D9C && Unk7F084624() == 0x4E) {
+        Unk7F0F53E4();
+    } else if (pFrame->m_strName == lbl_80196C78 && Unk7F084624() == 0x58) {
+        // The beam starts between the two fingers, half a unit up.
+        ANTCharEntity *pChar = this;
+        TVector4 vFirst;
+        TVector4 vSecond;
+        TVector4 vUnused; // the original frame has an unused vector here (0x28)
         TMatrix44 mFirst;
-        {
-            TRef<AModelInstance> oModel(GetModel(static_cast<ANTCharEntity *>(this)));
-            oModel->Unk7F05C25C(m_iBoneA5C, mFirst);
-        }
         TMatrix44 mSecond;
         {
-            TRef<AModelInstance> oModel(GetModel(static_cast<ANTCharEntity *>(this)));
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C25C(m_iBoneA5C, mFirst);
+        }
+        {
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_iBoneA60, mSecond);
         }
-        TVector4 vDirection(mFirst.GetTranslation().x + mSecond.GetTranslation().x + 0.5f,
-                            mFirst.GetTranslation().y + mSecond.GetTranslation().y + 0.5f,
-                            mFirst.GetTranslation().z + mSecond.GetTranslation().z,
-                            mFirst.GetTranslation().w);
-        vDirection.Multiply(vDirection, mFirst.GetTranslation().w);
-        m_oUnk6F0.Unk7F1DBDFC(vDirection, 0.0f);
-        return;
-    }
-    TINT iFrame = 0;
-    if (pChar->Unk7F084624() == 0x5A) {
+        vFirst = mFirst.GetTranslation();
+        vSecond = mSecond.GetTranslation();
+        vFirst.y += 0.5f;
+        vSecond.y += 0.5f;
+        m_oUnk6F0.Unk7F1DBA54((vFirst + vSecond) * 0.5f, pChar);
+    } else if (pFrame->m_strName == lbl_80196D60) {
+        // A shockwave from the foot, in the first free one.
+        TVector4 vFoot;
         TMatrix44 mFoot;
-        {
-            TRef<AModelInstance> oModel(GetModel(static_cast<ANTCharEntity *>(this)));
-            oModel->Unk7F05C25C(m_iBoneA58, mFoot);
-        }
+        GetModel(this)->Unk7F05C25C(m_iBoneA58, mFoot);
+        ANTCharEntity *pChar = this;
+        vFoot = mFoot.GetTranslation();
         for (TINT i = 0; i < 2; i++) {
-            if (pWaves[i].m_fUnk158 != -1.0f)
-                continue;
-            TVector4 vPosition(mFoot.GetTranslation().x - pChar->m_vTranslation.x,
-                               mFoot.GetTranslation().y - pChar->m_vUnk70.y,
-                               mFoot.GetTranslation().z - pChar->m_vUnk70.z,
-                               mFoot.GetTranslation().w);
-            pWaves[i].Unk7F1EB610(pChar, vPosition, pChar->Unk7F084688());
-            return;
+            AWalkerShockwave &rWave = m_aShockwaves[i];
+            if (rWave.m_fUnk158 == -1.0f) {
+                rWave.Unk7F1EB610(pChar, vFoot, (TINT)Unk7F0803B8());
+                return;
+            }
         }
-    }
-    if (pChar->Unk7F084624() == 0x59) {
-        AWalkerShield *pShield = &m_oShield890;
-        pShield->Unk7F1F7B64();
-        return;
-    }
-    if (pChar->Unk7F084624() == 0x57) {
-        AWalkerShield *pShield = &m_oShield890;
-        pShield->Unk7F1F7BE0();
+    } else if (pFrame->m_strName == lbl_80196BEC) {
+        m_oShield890.Unk7F1F7B64();
+    } else if (pFrame->m_strName == lbl_80196C04) {
+        m_oShield890.Unk7F1F7BE0();
         m_oUnkAD0.Unk7F1E3988();
-        return;
-    }
-    if (pChar->Unk7F084624() == 0x4D) {
-        if (pChar->Unk7F084624() == 0x5A)
-            TUnk80195D48::ms_pSingleton->Unk7F1D9870(pChar);
-        else if (pChar->Unk7F084624() == 0x55) {
+    } else if (pFrame->m_strName == lbl_80196BE0) {
+        ANTCharEntity *pChar = this;
+        if (Unk7F084624() == 0x5A) {
+            TUnk80195D48::ms_pSingleton->Unk7F1D9818(pChar);
+        } else if (Unk7F084624() == 0x55) {
             m_iUnkA54 = 1;
             m_iUnkA6C = 0;
         }

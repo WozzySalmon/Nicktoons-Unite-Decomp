@@ -19174,3 +19174,13 @@ copies differ and are not merged (75-85 instructions).
   Left: the original keeps a dead `fcmpu` of the target distance against
   6.0f (a branch whose body was removed); an empty `if` drops the compare,
   and so do `fSpeed = fSpeed` or a dead local store.
+- AWalker breakpoint handler (`Unk7F080534`) rewritten from the original
+  (325 vs 327). The draft ignored the breakpoint names; the original is an
+  `else if` chain on six frame names (two also test the state), as in the
+  other enemies: 0x4E sweep, 0x58 beam from between two finger bones
+  (each raised 0.5, the midpoint passed to `m_oUnk6F0`'s fn_7F1DBA54), the
+  foot shockwave in the first free slot (`m_fUnk158 == -1`), the shield's
+  two calls, and the stomp. The beam block's frame has an unused 16-byte
+  vector at 0x28 (kept as `vUnused`). Left: the shockwave search loop keeps
+  a pointer where the original keeps the `i * 0x170` offset, and the
+  second finger's copy uses direct offsets in the original.
