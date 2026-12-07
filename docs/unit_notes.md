@@ -17882,3 +17882,9 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - `Unk7F0EC274` (closer, 41 differ): the zeroed component is `y`, and the matrix is a
   temporary passed straight to `Unk7F293890`. Left: `this` sits in r27 instead of r26
   and one more saved register (r24) is used.
+- `Unk7F080534` (202 vs 203, register numbering only): the breakpoint is the second
+  argument (`a_pUnk`) and the test is `IsExactly`. The two projectiles fire only on
+  the `"PunchImpact"` frame (then the name chain still runs); their direction is the
+  bone matrix's first row (`oDir.Set(oMatrix.AsBasisVector3(BASISVECTOR_RIGHT))`, w 1).
+  Left: the original computes `pChar` in r9 and copies it to r26 (`mr r26,r9`) where
+  ours puts it straight in r28.

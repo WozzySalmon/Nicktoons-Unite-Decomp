@@ -252,42 +252,36 @@ void APhaseSoldier::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 
 void APhaseSoldier::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    ANTCharEntity *pChar = this;
-    if (a_pBreakpoint->GetClass()->IsA(&AAnimationBreakpointFrame::ms_oClass)) {
-        AAnimationBreakpointFrame *a_pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
-        TRef<AModelInstance> oRef = pChar->m_pAnimD0->GetModelRef();
-        AModelInstance *pModel = oRef.Get();
-        TMatrix44 oMatrix;
-        pModel->Unk7F05C25C(m_iUnk400, oMatrix);
-        TVector4 oDir(oMatrix.m_f11, oMatrix.m_f21, oMatrix.m_f31, 1.0f);
-        oDir.NormaliseXZ();
-        oDir.Multiply(-5.0f);
-        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(5, oMatrix.GetTranslation(), oDir);
-        if (pProjectile != TNULL)
-            pProjectile->m_pUnkA4 = pChar;
-        pModel->Unk7F05C25C(m_iUnk404, oMatrix);
-        oDir.Set(oMatrix.m_f11, oMatrix.m_f21, oMatrix.m_f31, 1.0f);
-        oDir.NormaliseXZ();
-        oDir.Multiply(5.0f);
-        pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(5, oMatrix.GetTranslation(), oDir);
-        if (pProjectile != TNULL)
-            pProjectile->m_pUnkA4 = pChar;
-
-        if (a_pFrame->m_strName == s_strImpactStart.m_oString) {
+    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pUnk;
+    if (pFrame->IsExactly(&AAnimationBreakpointFrame::ms_oClass)) {
+        if (pFrame->m_strName == s_strPunchImpact.m_oString) {
+            ANTCharEntity *pChar = this;
+            TMatrix44 oMatrix;
+            TVector4 oDir;
+            pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk400, oMatrix);
+            oDir.Set(oMatrix.AsBasisVector3(BASISVECTOR_RIGHT));
+            oDir.NormaliseXZ();
+            oDir.Multiply(-5.0f);
+            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(5, oMatrix.GetTranslation(), oDir);
+            if (pProjectile != TNULL)
+                pProjectile->m_pUnkA4 = pChar;
+            pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk404, oMatrix);
+            oDir.Set(oMatrix.AsBasisVector3(BASISVECTOR_RIGHT));
+            oDir.NormaliseXZ();
+            oDir.Multiply(5.0f);
+            pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(5, oMatrix.GetTranslation(), oDir);
+            if (pProjectile != TNULL)
+                pProjectile->m_pUnkA4 = pChar;
+        }
+        if (pFrame->m_strName == s_strImpactStart.m_oString) {
             m_iUnk40C = 1;
-            return;
-        }
-        if (a_pFrame->m_strName == s_strImpactEnd.m_oString) {
+        } else if (pFrame->m_strName == s_strImpactEnd.m_oString) {
             m_iUnk40C = 0;
-            return;
-        }
-        if (a_pFrame->m_strName == s_strShockwave.m_oString) {
-            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(pChar, 0x4E, &this->m_vTranslation, 1,
-                                      1.0f, 16.0f, -90.0f, 0.35f);
-            return;
-        }
-        if (a_pFrame->m_strName == s_strSoundImpactPS.m_oString)
+        } else if (pFrame->m_strName == s_strShockwave.m_oString) {
+            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x4E, &m_vTranslation, 1, 1.0f, 16.0f, -90.0f, 0.35f);
+        } else if (pFrame->m_strName == s_strSoundImpactPS.m_oString) {
             Unk7F0BDF20(-1);
+        }
     }
 }
 
