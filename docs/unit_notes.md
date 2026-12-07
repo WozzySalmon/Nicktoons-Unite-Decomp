@@ -17222,3 +17222,15 @@ original's order. Not changed:
   helper looks like a free `operator==(T *, const TRef<T> &)`, so the
   "sets" helpers at 0x7F0228EC..0x7F0229A8 may be template instances of a
   small fixed TRef array.
+  Later: the entry's sets are `T2Vector<TRef<ANamedAnimationSet>, 4>`
+  (typedef TUnk7F021D50Sets): fn_7F006230 (AApplication's copies) is its
+  Size, 0x7F022900 its PushBack (verifies) and 0x7F0229A8 its Clear (63 vs
+  66: the original compares the slot with the `T()` temporary through a
+  register holding 0 and rereads the temporary through a pointer; ours folds
+  the compare into the null test). Unk7F0227B8 is an empty `Size()` loop
+  then `Clear()` (matches). Unk7F022838 (find by name) returns
+  `m_oSets.At(i)` (the copy constructor's compare) and `SetRef()`: 42 vs
+  45. The original also zeroes two stack words at 8 and 0xC on entry, as an
+  unused default-constructed 8-byte local (a T2Vector iterator) would;
+  declaring one gives 45 vs 45 with only the two `lwzx` operands swapped
+  (index first in the original), but an unused local isn't used here.

@@ -3,6 +3,7 @@
 
 #include "game/ANamedAnimationSet.h"
 #include "toshi/T2DList.h"
+#include "toshi/T2Vector.h"
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 
@@ -15,21 +16,14 @@ class PProperties;
 class TSkeleton;
 class TUnk7F05ABDC;
 
-// The counted-reference vector at an entry's +0xC: a count followed by four
-// TRef slots. Its three out-of-line helpers are the original functions named
-// fn_7F0228EC, fn_7F022900 and fn_7F0229A8.
-class TUnk7F021D50Sets {
-public:
-    TUnk7F021D50Sets() : m_iCount(0) {}
+// The entry's named animation sets (+0xC): a T2Vector of four TRefs. Its
+// PushBack and Clear are emitted in this unit; Size is AApplication's copy
+// (fn_7F006230).
+typedef T2Vector<TRef<ANamedAnimationSet>, 4> TUnk7F021D50Sets;
 
-    // TTRUE when a_rSets holds a_iCount sets (called as (0, sets)).
-    static TBOOL Unk7F0228EC(TINT a_iCount, const TUnk7F021D50Sets &a_rSets);
-    void Unk7F022900(const TRef<ANamedAnimationSet> &a_rSet);
-    void Unk7F0229A8();
-
-    TINT m_iCount;                            // 0x0
-    TRef<ANamedAnimationSet> m_aSets[4];      // 0x4
-};
+// TTRUE when a_rRef holds a_pSet (the properties loader calls it with
+// TNULL; it may be a free operator== of TRef).
+TBOOL Unk7F0228EC(ANamedAnimationSet *a_pSet, const TRef<ANamedAnimationSet> &a_rRef);
 
 class TUnk7F021D50 : public T2DList<TUnk7F021D50>::Node {
 public:

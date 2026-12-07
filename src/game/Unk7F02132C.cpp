@@ -288,48 +288,28 @@ TUnk7F021D50::~TUnk7F021D50()
 
 void TUnk7F021D50::Unk7F0227B8()
 {
-    m_oSets.Unk7F0229A8();
+    for (TINT i = 0; i < m_oSets.Size(); i++) {
+    }
+    m_oSets.Clear();
 }
 
 TRef<ANamedAnimationSet> TUnk7F021D50::Unk7F022808()
 {
-    return TRef<ANamedAnimationSet>(m_oSets.m_aSets[0]);
+    return TRef<ANamedAnimationSet>(m_oSets.m_aItems[0]);
 }
 
 TUnk7F021D50::SetRef TUnk7F021D50::Unk7F022838(const TPString8 *a_pName)
 {
-    TINT i = 0;
-    while (i < m_oSets.m_iCount) {
-        ANamedAnimationSet *pSet = m_oSets.m_aSets[i];
-        if (pSet->m_strName == *a_pName)
-            return SetRef(pSet);
-        i++;
+    for (TINT i = 0; i < m_oSets.Size(); i++) {
+        if (m_oSets.At(i)->m_strName == *a_pName)
+            return m_oSets.At(i);
     }
     return SetRef();
 }
 
-TBOOL TUnk7F021D50Sets::Unk7F0228EC(TINT a_iCount, const TUnk7F021D50Sets &a_rSets)
+TBOOL Unk7F0228EC(ANamedAnimationSet *a_pSet, const TRef<ANamedAnimationSet> &a_rRef)
 {
-    return a_rSets.m_iCount == a_iCount;
-}
-
-void TUnk7F021D50Sets::Unk7F022900(const TRef<ANamedAnimationSet> &a_rSet)
-{
-    TRef<ANamedAnimationSet> *pSlot = &m_aSets[m_iCount];
-    *pSlot = a_rSet;
-    m_iCount++;
-}
-
-void TUnk7F021D50Sets::Unk7F0229A8()
-{
-    TINT i = 0;
-    while (i < m_iCount) {
-        TRef<ANamedAnimationSet> ref;
-        ref = m_aSets[i];
-        m_aSets[i] = ref;
-        i++;
-    }
-    m_iCount = 0;
+    return a_rRef.Get() == a_pSet;
 }
 
 void TUnk7F021D50::Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName)
@@ -397,21 +377,19 @@ void TUnk7F021D50::Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName)
 
 TBOOL TUnk7F021D50::Unk7F022520(PProperties *a_pProperties)
 {
-    TUnk7F021D50Sets oSet;
     TSkeleton *pSkeleton = m_pUnk20->m_pModel->GetModel()->m_pSkeleton;
+    TRef<ANamedAnimationSet> oSet;
 
     if (a_pProperties != TNULL) {
         TPString8 strName;
         a_pProperties->GetRequiredPropertyValue(strName, g_strName);
-        SetRef oFound = Unk7F022838(&strName);
-        oSet.m_aSets[0] = oFound;
+        oSet = Unk7F022838(&strName);
     }
-    if (TUnk7F021D50Sets::Unk7F0228EC(0, oSet)) {
-        ANamedAnimationSet *pSet = new ANamedAnimationSet(&lbl_80197624);
-        oSet.m_aSets[0] = pSet;
-        m_oSets.Unk7F022900(oSet.m_aSets[0]);
+    if (Unk7F0228EC(TNULL, oSet)) {
+        oSet = new ANamedAnimationSet(&lbl_80197624);
+        m_oSets.PushBack(oSet);
     }
     if (a_pProperties != TNULL)
-        return oSet.m_aSets[0]->Unk7F023C48(a_pProperties, pSkeleton);
+        return oSet->Unk7F023C48(a_pProperties, pSkeleton);
     return TTRUE;
 }
