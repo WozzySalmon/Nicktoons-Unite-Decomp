@@ -25,7 +25,7 @@ public:
     static TUnk80195D1C *ms_pSingleton __asm__("lbl_80195D1C");
 
     T2Array<TINT, 4> m_aiOld; // 0x4..0x13: copied to 0x14 by fn_7F1D6084
-    TINT m_aiNew[4];      // 0x14..0x23: the current four controller words
+    T2Array<TINT, 4> m_aiNew; // 0x14..0x23: the current four controller words
 };
 
 #endif

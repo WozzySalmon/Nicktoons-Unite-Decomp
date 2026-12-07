@@ -19232,3 +19232,17 @@ copies differ and are not merged (75-85 instructions).
   - `Unk7F0D76A4` stays one instruction off: with a second `pOwner` pointer
     for the flag word and speed, the motor still loads through pOwner
     (0x9C) instead of `this` (0xAC); every other form tried was 7+ off.
+- AWeaponUpgradeState: all but `OnUpdate` verified (that one is 4 off: the
+  original schedules `slwi r9,r9,8` before the `oris`).
+  - Widgets are torn down with `RemoveFromParent(); delete p; p = TNULL;`
+    all inside one `if`, and created with plain `new` (placement new on
+    TMalloc adds a null check).
+  - `TUnk7F1D0750` is 0xA8 bytes (new allocates 0xA8): added `m_iUnkA4`.
+  - The controller words are two `T2Array<TINT, 4>` (`m_aiNew` was a plain
+    array); the copies are struct assignments.
+  - `Unk7F1D6B78` was rewritten from the original: command 10 falls through
+    to 7-9 (`Unk7F1D6930`), 3/4 pass `a_iUnk == 4`, 5 and 6 swapped bodies
+    compared with the draft, and the page is read once into a local.
+  - The quad tables (`m_pFloats54`/`58`) are written as `TVector2::Set`.
+  - Sound calls pass the `TPString8::Create(...)` temporary directly; the
+    0x80195678 test is `IsSingletonCreated()`.

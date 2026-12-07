@@ -55,6 +55,7 @@ public:
     TINT m_iUnk98;           // 0x98: the constructor's second argument
     AGoddardSaveState *m_pUnk9C; // 0x9C
     TINT m_iUnkA0;           // 0xA0: 1 or 2, set by Unk7F1D07F8
+    TINT m_iUnkA4;           // 0xA4: unknown (AWeaponUpgradeState allocates 0xA8)
 };
 
 class TUnk7F1D517C : public TUnk7F1CEFE4 {
