@@ -1192,12 +1192,6 @@ inline void TUnk7F057970::FillDome(const TVector4 *a_pRow0, const TVector4 *a_pR
     TFLOAT fColumnScale = 1.0f / (TFLOAT)(TINT)uiColumns;
     ASysMesh *pMesh = (ASysMesh *)m_pUnk124;
     ASysMesh::LockBuffer oLock;
-    oLock.VertexLock.uiNumStreams = 0;
-    oLock.VertexLock.uiOffset = 0;
-    for (TINT i = 0; i < 8; i++)
-        oLock.VertexLock.apStreams[i] = TNULL;
-    oLock.IndexLock.uiOffset = 0;
-    oLock.IndexLock.pBuffer = TNULL;
     pMesh->Lock(oLock);
     TVector3 *pPositions = (TVector3 *)oLock.VertexLock.apStreams[0];
     TUINT32 *pColours = (TUINT32 *)oLock.VertexLock.apStreams[1];

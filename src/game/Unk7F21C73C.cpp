@@ -32,6 +32,8 @@
 #include "toshi/TRenderContext.h"
 #include "game/AFreeCamera.h"
 #include "game/AApplication.h"
+#include "game/TUnk7F21C30C.h"
+#include "game/TUnk7F221854.h"
 
 
 // ---- The particle effect manager (TUnk7F21D4E8) ----
@@ -41,6 +43,11 @@ extern TPString8 lbl_80196DD4 __asm__("lbl_80196DD4");
 extern TPString8 lbl_80196CF8 __asm__("lbl_80196CF8");
 extern TPString8 lbl_80196B94 __asm__("lbl_80196B94");
 extern TPString8 lbl_80196D98 __asm__("lbl_80196D98");
+extern TPString8 lbl_80196D30 __asm__("lbl_80196D30"); // "ParticleMaterial"
+extern TPString8 lbl_80196CFC __asm__("lbl_80196CFC"); // "Name"
+extern TPString8 lbl_80196DC4 __asm__("lbl_80196DC4"); // "TextureFileName"
+extern TPString8 lbl_80196BD0 __asm__("lbl_80196BD0"); // "BlendMode"
+extern TPString8 lbl_80196C28 __asm__("lbl_80196C28"); // "DoubleSided"
 
 TINT TUnk7F21D4E8::Unk7F21C73C(const TPString8 &a_rName)
 {
@@ -71,13 +78,14 @@ class TUnkFxNodeC;
 class TUnkFxNodeE : public TNodeList<TUnkFxNodeE>::TNode {
 public:
     virtual ~TUnkFxNodeE();
-    virtual void V1() = 0;
+    virtual void V1(const PProperties *a_pProperties) = 0;
     virtual void V2(TUINT32 a_uiColour);
     TString8 m_strName; // 0xC
 };
 class TUnkFxObjC;
 class TUnkFxNodeB : public TNodeList<TUnkFxNodeB>::TNode {
 public:
+    inline TUnkFxNodeB();
     ~TUnkFxNodeB();
     TUnkFxNodeE *FindE(const TCHAR *a_szName);
     TString8 m_strName;           // 0xC
@@ -138,8 +146,13 @@ struct TUnkFxRef {
     TUINT8 m_aData[0x18];
     TINT m_iCount; // 0x18
 };
+inline TUnkFxNodeB::TUnkFxNodeB() : m_ppObjects(TNULL), m_iObjects(1) {}
+
+// A material of the effect library: its name, a batch, the material
+// (an ASysMaterial) and the texture record it holds a count on.
 class TUnkFxNodeD : public TNodeList<TUnkFxNodeD>::TNode {
 public:
+    TUnkFxNodeD() : m_pObj(TNULL), m_pRef(TNULL) {}
     ~TUnkFxNodeD();
     TString8 m_strName;   // 0xC
     TUnk7F221854Batch m_oBatch; // 0x18
@@ -260,6 +273,80 @@ TINT TUnk7F21D4E8::Unk7F21DF2C(const TCHAR *a_szFile)
         }
     }
     return 0;
+}
+
+// Reads an effect library: first its "ParticleMaterial" entries (only when
+// a_iUnk is set; each makes a material, textured when it names a
+// "TextureFileName"), then the effects, whose names are particle-system
+// types: one entry per type (with its objects) and a settings node per
+// effect.
+TINT TUnk7F21D4E8::Unk7F21E01C(PProperties &a_rProperties, TINT a_iUnk)
+{
+    TDList<PProperty>::Iterator it = a_rProperties.m_llProperties.IteratorBegin();
+    PProperty *pProperty;
+    for (; it != a_rProperties.m_llProperties.IteratorEnd(); ++it) {
+        pProperty = it;
+        TPString8 strType = pProperty->GetName().GetName();
+        if (strType != lbl_80196D30)
+            break;
+        if (!a_iUnk)
+            continue;
+        PProperties *pMaterialProperties = pProperty->GetValue().GetProperties();
+        TUnk7F05A510 *pTexture = TNULL;
+        TPString8 strName;
+        TPString8 strTexture;
+        pMaterialProperties->GetRequiredPropertyValue(strName, lbl_80196CFC);
+        ASysMaterial *pMaterial = TNULL;
+        if (pMaterialProperties->GetOptionalPropertyValue(strTexture, lbl_80196DC4)) {
+            pTexture = Unk7F21D2C8(&pMaterial, *(const TString8 *)strTexture);
+            TPString8 strBlendMode;
+            pMaterialProperties->GetRequiredPropertyValue(strBlendMode, lbl_80196BD0);
+            pMaterial->SetBlendMode(Unk7F21C73C(strBlendMode));
+            TBOOL bDoubleSided = TFALSE;
+            pMaterialProperties->GetRequiredPropertyBool(bDoubleSided, lbl_80196C28);
+            pMaterial->SetFlags(1, bDoubleSided);
+            pMaterial->SetFlags(2, 1);
+        } else {
+            pMaterial = ASysShader::ms_pSingleton->CreateMaterial(TNULL);
+            pMaterial->Create(0);
+        }
+        TUnkFxNodeD *pNode = new TUnkFxNodeD;
+        pNode->m_pObj = (TUnkFxObjD *)pMaterial;
+        pNode->m_strName.Copy(*(const TString8 *)strName);
+        pNode->m_pRef = (TUnkFxRef *)pTexture;
+        m_oListD68.InsertHead(pNode);
+    }
+
+    TUnk7F21C30C oTypes;
+    for (; it != a_rProperties.m_llProperties.IteratorEnd(); ++it) {
+        pProperty = it;
+        TPString8 strType = pProperty->GetName().GetName();
+        TUnk7F221854 *pType = oTypes.Find(strType.GetString8());
+        if (!pType)
+            continue;
+        TUnkFxNodeB *pEntry = Unk7F21D160(strType.GetString8());
+        if (!pEntry) {
+            pEntry = new TUnkFxNodeB;
+            pEntry->m_strName.Copy(strType.GetString8());
+            pEntry->m_iObjects = pType->GetType();
+            pEntry->m_ppObjects = new TUnkFxObjC *[pEntry->m_iObjects];
+            for (TINT i = 0; i < pEntry->m_iObjects; i++)
+                pEntry->m_ppObjects[i] = (TUnkFxObjC *)pType->Create();
+            m_oListB24.InsertTail(pEntry);
+        }
+        TUnkFxNodeE *pSettings = (TUnkFxNodeE *)pType->Unk7F2220EC();
+        if (pSettings) {
+            PProperties *pEffectProperties = pProperty->GetValue().GetProperties();
+            TPString8 strName;
+            pEffectProperties->GetRequiredPropertyValue(strName, lbl_80196CFC);
+            pSettings->m_strName.Copy(strName.GetString8());
+            pSettings->V1(pEffectProperties);
+            pEntry->m_oListE.InsertTail(pSettings);
+        }
+    }
+    Unk7F21F6BC(2);
+    Unk7F21D8F0();
+    return 1;
 }
 
 AParticleSystemGeneric *TUnk7F21D4E8::Unk7F21D4E8(const TPString8 &a_rName, const TVector4 &a_rcPosition,

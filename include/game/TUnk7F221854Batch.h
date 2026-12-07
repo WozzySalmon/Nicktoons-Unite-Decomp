@@ -5,6 +5,7 @@
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 #include "game/ASysMesh.h"
+#include "toshi/TNodeList.h"
 
 // The current view (the pointer lbl_80195E70): its clip planes and the four
 // corner offsets the particle quads are built from.
@@ -28,7 +29,15 @@ struct TUnk7F221854Index {
 // A block of quad vertices in a locked ASysMesh (OpenBarnyard's particle mesh
 // lock), handed out by fn_7F21E884, filled in and handed back with
 // fn_7F21BF6C. Four vertices per quad. The code is in game/Unk7F21BEE4.cpp.
-struct TUnk7F221854Batch {
+// The particle manager's material entries (TUnkFxNodeD) hold one at 0x18;
+// it starts as an unlinked list node with everything else cleared.
+struct TUnk7F221854Batch : public TNodeList<TUnk7F221854Batch>::TNode {
+    TUnk7F221854Batch()
+        : m_pMesh(TNULL), m_uiNumVertices(0), m_uiNumIndices(0), m_pIndices(TNULL), m_pPositions(TNULL),
+          m_pColours(TNULL), m_pUVs(TNULL)
+    {
+    }
+
     // Locks a_pMesh and starts writing at its first vertex and index.
     void Unk7F21BEE4(ASysMesh *a_pMesh, TMaterial *a_pMaterial) __asm__("fn_7F21BEE4");
     // Moves past a_uiNumVertices vertices and a_uiNumIndices indices; when
@@ -52,7 +61,6 @@ struct TUnk7F221854Batch {
         m_pIndices[a_iIndex].m_uiUV = GetMeshVertex(a_uiVertex);
     }
 
-    TUINT8 m_aUnk00[0xC];              // 0x0
     ASysMesh *m_pMesh;                 // 0xC
     TUINT m_uiNumVertices;             // 0x10
     TUINT m_uiNumIndices;              // 0x14

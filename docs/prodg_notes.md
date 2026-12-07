@@ -581,6 +581,12 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   worse" from nothing). `tools/prodg_cc.py` now fails when a unit with a code
   range compiles to an empty `.text`. To find the duplicate, preprocess with
   `ngccc -E` and count the `class NAME {` definitions.
+  In `tools/prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus`), the
+  same mistake can instead crash `cc1plus` with signal 11 (exit 245 or -11,
+  no output) while a plain `ngccc` compile of the file still works:
+  `include/game/TUnk7F21C30C.h` crashed `Unk7F21C30C.cpp` by including
+  `game/TUnk7F221854.h` next to `game/TUnk7F226548.h`, which declares the
+  same class.
 - **Missing symbols in `ngcld`:** SN's linker can silently resolve a missing
   symbol to `0` or exit with code `99` and no error message after reading all
   objects (e.g. when a symbol is renamed in `symbols.txt` while a `Matching`

@@ -19702,3 +19702,39 @@ copies differ and are not merged (75-85 instructions).
   ACrocker.cpp (its update is `Unk7F21F4C8`). The destructor's symbol was
   named after the stand-in; it is now `_._12TUnk7F21D4E8` and verifies in
   game/Unk7F21C73C.cpp (208/208). AApplication and ACrocker compile the same.
+
+### game/Unk7F21C73C: the effect library loader fn_7F21E01C (98.5%)
+- `fn_7F21E01C` (`Unk7F21E01C(PProperties &, TINT)`, 476 instructions) is
+  written. It walks the library's properties with one iterator in two
+  loops: first the leading "ParticleMaterial" entries (only when the second
+  argument is set): each makes an `ASysMaterial`, from "TextureFileName"
+  with "BlendMode" and "DoubleSided" when there is one, else a plain one,
+  and goes at the head of the list at 0x68 (a new `TUnkFxNodeD`). Then it
+  builds a `TUnk7F21C30C` on the stack and, for each entry whose name is a
+  particle-system type, makes the type's entry in the list at 0x24 (a
+  `TUnkFxNodeB` with `GetType()` objects from `Create()`) if needed, and
+  the type's settings node (slot 19, `Unk7F2220EC`, now `void *`) named by
+  the entry's "Name", which reads the entry's properties (`V1`).
+- `TUnkFxNodeD`'s `m_pObj`/`m_pRef` are really the `ASysMaterial` and the
+  `TUnk7F05A510` texture record (the loader casts; the destructor's calls
+  fit both). `TUnkFxNodeE::V1` takes the properties (as in
+  Unk7F21FFD0.cpp's copy of the class).
+- New inline constructors: `TUnkFxNodeB` (`m_iObjects` starts at 1),
+  `TUnkFxNodeD`, `TUnk7F221854Batch` (now a `TNodeList` node: its first
+  0xC bytes are a self-linked node) and `ASysMesh::LockBuffer` (the
+  pointer loop, then `pBuffer` before `uiOffset`, as in
+  `ASpriteMeshLockBuffer`). The sky dome fill in Unk7F055728 now uses that
+  constructor instead of clearing its lock by hand (fn_7F058B70 and
+  fn_7F05954C moved up slightly).
+- `TPString8::operator!=` is added (OpenBarnyard has it): the loop's
+  `strType != lbl_80196D30` keeps the result as a TBOOL (`li r29,1 ...`).
+- `TUnk7F21C30C` (the type list) moved to `include/game/TUnk7F21C30C.h`.
+  The header must not include `game/TUnk7F221854.h`: Unk7F21C30C.cpp uses
+  `game/TUnk7F226548.h`'s other declaration of `TUnk7F221854`, and with
+  both declared, ProDG's cc1plus crashes (signal 11, no message) instead of
+  reporting the redefinition. The node's destructor is inline in the .cpp.
+- Left: the `!=` result sits in `r9`, not `r29`; the original keeps it in a
+  saved register and reuses it as the zero for the released strings and
+  the material's fields, so every saved register is off by one.
+  An `operator!=` on `TDList::Iterator` changed nothing here and made
+  `AInputMapManager.cpp` ambiguous, so it was dropped.

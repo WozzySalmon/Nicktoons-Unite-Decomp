@@ -59,27 +59,13 @@ public:
     TUINT8 m_aUnk30[0xB0 - 0x30];
 };
 
-// A list node that owns one particle-system object (0x10 bytes).
-class TUnk7F21C30CNode : public TNodeList<TUnk7F21C30CNode>::TNode {
-public:
-    TUnk7F21C30CNode(TUnk7F221854 *a_pType) : m_pType(a_pType) {}
-    ~TUnk7F21C30CNode()
-    {
-        delete m_pType;
-        m_pType = TNULL;
-    }
+#include "game/TUnk7F21C30C.h"
 
-    TUnk7F221854 *m_pType; // 0xC
-};
-
-class TUnk7F21C30C : public TNodeList<TUnk7F21C30CNode> {
-public:
-    TUnk7F21C30C();
-    ~TUnk7F21C30C();
-
-    // The particle-system object whose IsType accepts a_rName (TNULL if none).
-    TUnk7F221854 *Find(const TString8 &a_rName);
-};
+inline TUnk7F21C30CNode::~TUnk7F21C30CNode()
+{
+    delete m_pType;
+    m_pType = TNULL;
+}
 
 TUnk7F21C30C::TUnk7F21C30C()
 {

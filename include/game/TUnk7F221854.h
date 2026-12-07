@@ -37,7 +37,9 @@ public:
     virtual TBOOL IsType(const TString8 &a_rName) = 0; // slot 16: the type's name
     virtual TUnk7F221854 *Create() = 0;           // slot 17: a new system of the type
     virtual TINT GetType() = 0;                   // slot 18
-    virtual TINT Unk7F2220EC();                   // slot 19
+    // Slot 19: a new TUnkFxNodeE of the type's settings (the effect loader
+    // fills it in; TNULL here).
+    virtual void *Unk7F2220EC();
     virtual void Unk7F2220F4();                   // slot 20
 
     // Tests the sphere at a_pCentre (radius a_fRadius) against the planes of

@@ -29,6 +29,19 @@ public:
     };
 
     struct LockBuffer {
+        // Inline: clears both locks (the particle manager's batches and
+        // the sky dome's fill build one).
+        LockBuffer()
+        {
+            VertexLock.uiNumStreams = 0;
+            VertexLock.uiOffset = 0;
+            TUINT8 **pStream = VertexLock.apStreams;
+            for (TINT i = 0; i < 8; i++)
+                *pStream++ = TNULL;
+            IndexLock.pBuffer = TNULL;
+            IndexLock.uiOffset = 0;
+        }
+
         TVertexPoolResourceInterface::LockBuffer VertexLock; // 0x0
         TIndexPoolResourceInterface::LockBuffer IndexLock;   // 0x28
     };

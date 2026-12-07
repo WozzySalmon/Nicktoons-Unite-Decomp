@@ -91,6 +91,7 @@ public:
     // Pooled strings are equal when they are the same pooled string
     // (AAnimationBreakpointAnimation::Create).
     TBOOL operator==(const TPString8 &a_rOther) const { return m_pPtr == a_rOther.m_pPtr; }
+    TBOOL operator!=(const TPString8 &a_rOther) const { return m_pPtr != a_rOther.m_pPtr; }
     // The pooled pointer itself, for comparisons against a pooled-name global.
     TPooledString8 *GetPtr() const { return m_pPtr; }
 
