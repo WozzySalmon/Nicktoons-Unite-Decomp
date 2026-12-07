@@ -270,6 +270,16 @@ the twelve hint inserts of AAbilityPod's constructor.
   in place. The count is added in both branches.
 - The new item is stored through `(*this)[index]`.
 
+## Fixed vectors (`T2Vector<T, N>`, `T2SortedVector`)
+
+- A `T2Vector` whose items start at 0x10 instead of 0x4 holds a 16-aligned
+  element (one with a `TVector4 __attribute__((aligned(16)))` member). The
+  collision unit's `T2Vector<TUnk7F065644Hit, 100>` (0x12D0 bytes, sorted
+  by a `T2SortedVector`) is one.
+- A unit's out-of-line T2Vector members can be written as explicit
+  specialisations (`template <> TINT T2Vector<T, N>::Size() const { ... }`);
+  ProDG emits them as ordinary functions in file order.
+
 ## GUI property sets
 
 `TGUIDeserialisable`'s ordered property set is a sorted array
