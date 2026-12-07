@@ -62,6 +62,7 @@ TINT TUnk7F21D4E8::Unk7F21C73C(const TPString8 &a_rName)
 // A particle mesh in the manager's free list (0x14) or used list (0x4).
 class TUnkFxNodeA : public TNodeList<TUnkFxNodeA>::TNode {
 public:
+    TUnkFxNodeA() : m_pMesh(TNULL) {}
     ~TUnkFxNodeA();
     ASysMesh *m_pMesh; // 0xC
 };
@@ -74,18 +75,13 @@ public:
     virtual void V2(TUINT32 a_uiColour);
     TString8 m_strName; // 0xC
 };
-// An object with its vtable pointer at 0x2C.
-class TUnkFxObjF {
-public:
-    TUINT8 m_aData[0x2C];
-    virtual ~TUnkFxObjF();
-};
+class TUnkFxObjC;
 class TUnkFxNodeB : public TNodeList<TUnkFxNodeB>::TNode {
 public:
     ~TUnkFxNodeB();
     TUnkFxNodeE *FindE(const TCHAR *a_szName);
     TString8 m_strName;           // 0xC
-    TUnkFxObjF **m_ppObjects;     // 0x18
+    TUnkFxObjC **m_ppObjects;     // 0x18: the effects
     TINT m_iObjects;              // 0x1C
     TNodeList<TUnkFxNodeC> m_oListC; // 0x20
     TNodeList<TUnkFxNodeE> m_oListE; // 0x30
@@ -98,7 +94,7 @@ public:
     TUINT8 m_aUnk20[0x4];
     TUnkFxObjD *m_pOwner;    // 0x24
     TUINT8 m_aUnk28[0x4];
-    virtual void V0();
+    virtual ~TUnkFxObjC();
     // Gives a_iCount particles to the effect's batch.
     virtual void V1(TINT a_iCount);
     // The most and the fewest particles the effect draws.
@@ -126,6 +122,7 @@ public:
 };
 class TUnkFxNodeC : public TNodeList<TUnkFxNodeC>::TNode {
 public:
+    TUnkFxNodeC() : m_pHome(TNULL), m_pObj(TNULL) {}
     ~TUnkFxNodeC();
     TNodeList<TUnkFxNodeC> *m_pHome; // 0xC
     TUnkFxObjC *m_pObj;              // 0x10
@@ -608,6 +605,67 @@ TUnk7F221854Batch *TUnk7F21D4E8::Unk7F21E884(TUINT a_uiMinVertices, TUINT a_uiVe
         return pBatch;
     }
     return TNULL;
+}
+
+// Makes the free list of meshes lbl_80195E00 long (one mesh for each
+// definition, with its material), then, the first time, the nodes of the
+// effects: one for each effect of each library entry, in the entry's list.
+// Not matched (193 lines differ, the same code in other registers): the
+// original keeps CreatePools' 64 and 96 in saved registers (hoisted out of
+// the loop) and the new node in two registers.
+void TUnk7F21D4E8::Unk7F21D8F0()
+{
+    ASysShader *pShader = ASysShader::ms_pSingleton;
+    if (m_oListA14.Count() > lbl_80195E00) {
+        while (m_oListA14.Count() > lbl_80195E00) {
+            TUnkFxNodeA *pNode = m_oListA14.RemoveHead();
+            if (pNode)
+                delete pNode;
+        }
+    } else {
+        for (TINT i = m_oListA14.Count(); i < lbl_80195E00; i++) {
+            TUnkFxNodeA *pNode = new TUnkFxNodeA;
+            pNode->m_pMesh = pShader->CreateMesh(TNULL);
+            if (pNode->m_pMesh) {
+                if (pNode->m_pMesh->CreatePools((ASysMesh::FLAGS)0x64, 64, 96) == TTRUE) {
+                    if (i >= m_oListD68.Count())
+                        pNode->m_pMesh->m_pMaterial = (TMaterial *)Unk7F21D120(0);
+                    else
+                        pNode->m_pMesh->m_pMaterial = (TMaterial *)Unk7F21D120(i);
+                    m_oListA14.InsertHead(pNode);
+                    continue;
+                }
+                ASysMesh *pMesh = pNode->m_pMesh;
+                if (pMesh) {
+                    pMesh->Invalidate();
+                    pMesh->OnDestroy();
+                    delete pMesh;
+                }
+                pNode->m_pMesh = TNULL;
+            }
+            delete pNode;
+        }
+    }
+    if (m_oUnk78.m_pValue == TNULL) {
+        TINT i;
+        TINT iTotal = 0;
+        for (i = 0; i < m_oListB24.Count(); i++)
+            iTotal += Unk7F21D1F4(i)->m_iObjects;
+        m_oUnk78.m_pValue = new TUnkFxNodeC[iTotal];
+        TINT iNode = 0;
+        for (i = 0; i < m_oListB24.Count(); i++) {
+            TUnkFxNodeB *pEntry = Unk7F21D1F4(i);
+            if (pEntry->m_iObjects != 0) {
+                for (TINT j = 0; j < pEntry->m_iObjects; j++) {
+                    TUnkFxNodeC *pNode = &((TUnkFxNodeC *)m_oUnk78.m_pValue)[iNode++];
+                    pNode->m_pObj = pEntry->m_ppObjects[j];
+                    pNode->m_pObj->V12();
+                    pEntry->m_oListC.InsertHead(pNode);
+                    pNode->m_pHome = &pEntry->m_oListC;
+                }
+            }
+        }
+    }
 }
 
 // Turns the quad's half width and half height to face the view and sets

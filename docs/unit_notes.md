@@ -16636,3 +16636,15 @@ original's order. Not changed:
   `Unk7F21BEE4`, `return`), the fall-back (`RemoveTail`, OpenBarnyard's,
   now in `TNodeList.h`) after it, and both assign one `pNode` variable so
   GCC merges the two tails (two variables leave two copies).
+- Particle manager `fn_7F21D8F0` (sizes the free mesh list to
+  `lbl_80195E00`, one mesh per definition, and builds the effects' nodes)
+  is written, 193 lines off, all registers: the original hoists
+  CreatePools' 64 and 96 into saved registers and keeps the new node in
+  two registers (an inline `Create` on the node gives the hoist but
+  materialises its bool, so worse). Shapes that did match: both lists are
+  filled with `InsertHead`; the material index is two calls,
+  `if (i >= Count()) Unk7F21D120(0); else Unk7F21D120(i);` (GCC merges the
+  calls; `?:` gives a conditional move); success leaves the loop body with
+  `continue` (a flag adds code). The effect class's slot 0 is its virtual
+  destructor (node B deletes through it), so `TUnkFxObjF` is gone and the
+  library entry's objects are `TUnkFxObjC *`.

@@ -70,6 +70,8 @@ public:
     void Unk7F21F6E0();
     // Turns the quad's half sizes to the view and sets its four corners.
     void Unk7F21D60C();
+    // Sizes the free mesh list and makes the effects' nodes.
+    void Unk7F21D8F0() __asm__("fn_7F21D8F0");
     // A batch with room for a_uiVertices vertices of the effects drawn with
     // a_pMaterial (the particle systems' render functions).
     TUnk7F221854Batch *Unk7F21E884(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial);
