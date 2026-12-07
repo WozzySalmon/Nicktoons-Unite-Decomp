@@ -13,6 +13,7 @@ class AWalkerBehaviour : public AEnemyBehaviour {
 
 public:
     AWalkerBehaviour();
+    ~AWalkerBehaviour();
 
     virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
     virtual void Unk7F1B7760(); // slot 14: choose a schedule

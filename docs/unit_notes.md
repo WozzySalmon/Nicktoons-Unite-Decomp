@@ -18177,3 +18177,16 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   breaks. In case 3, `iTask = 0x55` comes before `m_iUnk128 = iRoll`
   (the other order lets CSE store iTask's register, known to be 1). Source
   case order: 1, 3, 2, 4, 5, 6, default.
+- `Unk7F1B7858` (wander point): `oStep = owner->Unk7F084050()` (assigned),
+  both random numbers through `ARandom::GetSingleton()` at each use with the
+  min/max written inline (the singleton is read before the bounds), and
+  `return owner->m_vTranslation + oStep`.
+- `Unk68` (walk away from the target): `oDirection = oTarget - pos` (a
+  temporary, then assignment) and the navigator call takes `pos - oDirection`
+  as a temporary: both subtractions then share the same two stack slots.
+  `oDirection.y = 0.0f` comes after `NormaliseXZ`. Old source had the
+  direction's y cleared before normalising.
+- Linked as Matching: explicit destructor after the constructor (the
+  implicit one was emitted at the end), source order 7760, Unk9, 6200, 7858,
+  Unk68, Unk67, 7F64, a `-1.0f` stripped stand-in, then `Unk7F1B9C14` as an
+  `inline` (the original emits it after the static initialiser).

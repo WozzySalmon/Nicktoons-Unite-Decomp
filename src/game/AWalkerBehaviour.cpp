@@ -31,19 +31,14 @@ AWalkerBehaviour::AWalkerBehaviour()
     m_fUnk124 = -1.0f;
 }
 
+AWalkerBehaviour::~AWalkerBehaviour() {}
+
 TClass AWalkerBehaviour::ms_oClass("AWalkerBehaviour", &AEnemyBehaviour::ms_oClass,
                                    AWalkerBehaviour::CreateTObject,
                                    AWalkerBehaviour::CreateTObjectInPlace,
                                    AWalkerBehaviour::InitialiseClass,
                                    AWalkerBehaviour::DeinitialiseClass, 0x10000,
                                    sizeof(AWalkerBehaviour), 16);
-
-void AWalkerBehaviour::Unk9(TFLOAT a_fDeltaTime)
-{
-    if (!(m_fUnk124 <= 0.0f))
-        m_fUnk124 -= a_fDeltaTime;
-    AEnemyBehaviour::Unk9(a_fDeltaTime);
-}
 
 void AWalkerBehaviour::Unk7F1B7760()
 {
@@ -118,6 +113,13 @@ void AWalkerBehaviour::Unk7F1B7760()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AWalkerSchedule>()->Unk7F1C1548(iTask);
 }
 
+void AWalkerBehaviour::Unk9(TFLOAT a_fDeltaTime)
+{
+    if (!(m_fUnk124 <= 0.0f))
+        m_fUnk124 -= a_fDeltaTime;
+    AEnemyBehaviour::Unk9(a_fDeltaTime);
+}
+
 TBOOL AWalkerBehaviour::Unk7F0F6200()
 {
     if (m_fUnk124 > 0.0f)
@@ -148,53 +150,31 @@ TBOOL AWalkerBehaviour::Unk7F0F6200()
 
 TVector4 AWalkerBehaviour::Unk7F1B7858(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
     TVector4 oStep;
-    TVector4 oDirection = pOwner->Unk7F084050();
-    oStep = oDirection;
+    oStep = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
     oStep.NormaliseXZ();
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-    oStep.Multiply(a_fDeltaTime * pRandom->GetFloat());
-    TFLOAT fMax = lbl_801984CC * 0.5f;
-    TFLOAT fMin = -lbl_801984CC * 0.5f;
-    oStep.RotateY(pRandom->GetFloatMinMax(fMin, fMax));
-    TVector4 oPos = pOwner->m_vTranslation;
-    return TVector4(oPos.x + oStep.x, oPos.y + oStep.y, oPos.z + oStep.z, oPos.w);
-}
-
-TBOOL AWalkerBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
-{
-    *a_pf1 = g_pUnk80195B1C->m_pUnk8->m_fUnk8;
-    *a_pf2 = g_pUnk80195B1C->m_pUnk8->m_fUnk04;
-    return TTRUE;
-}
-
-TFLOAT AWalkerBehaviour::Unk7F1B9C14()
-{
-    return g_pUnk80195B1C->m_pUnk4->m_fUnk04;
+    oStep.Multiply(a_fDeltaTime * ARandom::GetSingleton()->m_oRandom.GetFloat());
+    oStep.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-lbl_801984CC * 0.5f,
+                                                                    lbl_801984CC * 0.5f));
+    return ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation + oStep;
 }
 
 void AWalkerBehaviour::Unk68(TFLOAT a_fMin, TFLOAT a_fMax)
 {
-    AWalkerBehaviour *pThis = this;
     TVector4 oTarget;
-    if (!pThis->Unk7F1B7F84(&oTarget))
+    if (!Unk7F1B7F84(&oTarget))
         return;
 
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)pThis->m_pUnk0C;
-    TVector4 oDelta(oTarget.x - pOwner->m_vTranslation.x, oTarget.y - pOwner->m_vTranslation.y,
-                    oTarget.z - pOwner->m_vTranslation.z, oTarget.w);
-    TVector4 oDirection(oDelta.x, 0.0f, oDelta.z, oDelta.w);
-    TVector4 *pDir = &oDirection;
-    pDir->NormaliseXZ();
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-    pDir->Multiply((a_fMax - a_fMin) * pRandom->GetFloat() + a_fMin);
-    TFLOAT fMax = lbl_801984CC * 0.5f;
-    TFLOAT fMin = -lbl_801984CC * 0.5f;
-    pDir->RotateY(pRandom->GetFloatMinMax(fMin, fMax));
-    TVector4 oGoal(pOwner->m_vTranslation.x - pDir->x, pOwner->m_vTranslation.y - pDir->y,
-                   pOwner->m_vTranslation.z - pDir->z, pOwner->m_vTranslation.w);
-    pOwner->m_oComponents.m_pNavigator->Unk7F1BD1FC(oGoal, 0, 0.01f, 0);
+    TVector4 oDirection;
+    oDirection = oTarget - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+    oDirection.NormaliseXZ();
+    oDirection.y = 0.0f;
+    oDirection.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(a_fMin, a_fMax));
+    oDirection.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-lbl_801984CC * 0.5f,
+                                                                         lbl_801984CC * 0.5f));
+    // Walk to a point away from the target.
+    ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pNavigator->Unk7F1BD1FC(
+        ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation - oDirection, 0, 0.01f, 0);
 }
 
 TINT AWalkerBehaviour::Unk67()
@@ -213,3 +193,20 @@ TINT AWalkerBehaviour::Unk67()
     }
     return iCount;
 }
+
+TBOOL AWalkerBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
+{
+    *a_pf1 = g_pUnk80195B1C->m_pUnk8->m_fUnk8;
+    *a_pf2 = g_pUnk80195B1C->m_pUnk8->m_fUnk04;
+    return TTRUE;
+}
+
+// Stand-in for a function the original linker removed: its -1.0f follows
+// Unk67's constants, before the vtable.
+static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
+
+inline TFLOAT AWalkerBehaviour::Unk7F1B9C14()
+{
+    return g_pUnk80195B1C->m_pUnk4->m_fUnk04;
+}
+
