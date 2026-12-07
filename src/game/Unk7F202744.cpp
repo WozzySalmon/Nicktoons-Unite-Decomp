@@ -3327,7 +3327,7 @@ TUnk7F215A70::TUnk7F215A70()
     m_pText = TNULL;
     m_pFont2C4 = TUnk801956C0::ms_pSingleton;
     m_pFont2C8 = TUnk801956C0::ms_pUnk801956C4;
-    m_fWidth = TUnk801956D8::ms_pSingleton->m_pUnk4->m_iUnk6C * TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk28;
+    m_fWidth = TUnk801956D8::ms_pSingleton->m_pUnk4->GetWidth() * TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk28;
 }
 
 TUnk7F215A70::~TUnk7F215A70()

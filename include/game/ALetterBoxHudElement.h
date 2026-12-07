@@ -48,6 +48,9 @@ public:
 // and the letterbox event emitter at 0xC0.
 class TUnk801956D8_4 {
 public:
+    // The screen's width as a float (the message box's constructor).
+    TFLOAT GetWidth() const { return m_iUnk6C; }
+
     TUINT8 m_aUnk00[0x6C];
     TINT16 m_iUnk6C;
     TINT16 m_iUnk6E;

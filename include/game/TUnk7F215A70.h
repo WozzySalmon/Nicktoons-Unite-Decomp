@@ -133,12 +133,12 @@ struct TUnk7F215A70Frame {
     TUnk7F215A70Piece m_oCorner3;  // 0x24C
 };
 
-// The message box (0x2F8 bytes, vtable lbl_800A4BD0; code at the end of
+// The message box (0x2F8 bytes, vtable at 0x800A4BD0; code at the end of
 // game/Unk7F202744.cpp): a HUD element that shows a title and a text over
 // a framed background. AGameState makes one and shows its messages in it.
 class TUnk7F215A70 : public AHudElement {
 public:
-    TUnk7F215A70() __asm__("fn_7F215A70");
+    TUnk7F215A70();
     virtual ~TUnk7F215A70();
 
     virtual TBOOL OnAttach();
