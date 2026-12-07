@@ -31,6 +31,8 @@ public:
     // Stretches the line models between the start and a_rTarget.
     void Unk7F1DC66C(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime) __asm__("fn_7F1DC66C");
     void Unk7F1DC84C() __asm__("fn_7F1DC84C");
+    // TTRUE while the beam is on (AWalker's slot 11 tests it).
+    TBOOL IsActive() const { return m_iUnk7C != 0; }
 
     TRef<AModelInstance> m_aoModels[2];  // 0x0
     TUnk7F1F6E64 m_aoValues[2];          // 0x8

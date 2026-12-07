@@ -19191,3 +19191,12 @@ copies differ and are not merged (75-85 instructions).
   `1.965f * distance` and sets the collision flags (`m_pUnk20->m_iUnk38`)
   rather than the motor's; state 0x55 calls slot 151 (`Unk7F0BFDC4`); state
   0x58 stores the behaviour's target (slot 21) in `m_pUnk16C`.
+- AWalker slot 11 (`Unk7F082B5C`) rewritten from the original (394 vs
+  393). Fixes: the beam, attack and shield are tested with their
+  `IsActive()` inlines (the original's `li r9,1 / li r9,0` flags; a new
+  `TUnk7F1DB3D8::IsActive`), states 3 and 6 call slot 151, the schedule is
+  found with `FindComponent<AWalkerSchedule>()` (slot 12 with 0x10), and
+  the time at 0xA7C counts down only while above 0 (not -0.2; the -0.2 is
+  the effect's height offset). The beam block has the same frame layout
+  (and unused vector at 0x28) as the breakpoint handler's beam block, so
+  both may be one inline in the original.

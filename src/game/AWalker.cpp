@@ -158,81 +158,66 @@ AWalker::~AWalker()
 
 void AWalker::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == TTRUE)
+    if (ASSeqController::ms_pSingleton->Unk7F23AC40() == TTRUE)
         return;
 
-    AWalkerShockwave *pWaves = m_aShockwaves;
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    TUnk7F1DB3D8 *pStates = &m_oUnk6F0;
-    TUnk7F1EA950 *pAttack = &m_oUnk780;
-    AWalkerShield *pShield = &m_oShield890;
-    TUnk7F1E37D8 *pEffect = &m_oUnkAD0;
-
     for (TINT i = 0; i < 2; i++)
-        pWaves[i].Unk7F082B5C(a_fDeltaTime);
+        m_aShockwaves[i].Unk7F082B5C(a_fDeltaTime);
 
-    if (pStates->m_iUnk7C != 0) {
+    ANTCharEntity *pChar = this;
+    if (m_oUnk6F0.IsActive()) {
+        // The beam follows the point between the two fingers.
+        TVector4 vFirst;
+        TVector4 vSecond;
+        TVector4 vUnused; // the original frame has an unused vector here (0x28)
         TMatrix44 mFirst;
-        {
-            TRef<AModelInstance> oModel(GetModel(static_cast<ANTCharEntity *>(this)));
-            oModel->Unk7F05C25C(m_iBoneA5C, mFirst);
-        }
         TMatrix44 mSecond;
         {
-            TRef<AModelInstance> oModel(GetModel(static_cast<ANTCharEntity *>(this)));
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C25C(m_iBoneA5C, mFirst);
+        }
+        {
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_iBoneA60, mSecond);
         }
-        TVector4 vDirection = (mFirst.GetTranslation() + mSecond.GetTranslation()) * 0.5f;
-        pStates->Unk7F1DBDFC(vDirection, a_fDeltaTime);
+        vFirst = mFirst.GetTranslation();
+        vSecond = mSecond.GetTranslation();
+        m_oUnk6F0.Unk7F1DBDFC((vFirst + vSecond) * 0.5f, a_fDeltaTime);
     }
 
     if (m_iUnkA50 == 1) {
-        if (pAttack->m_iUnkF4 == 0 && m_iUnkA90 != 0)
-            pAttack->Unk7F1EA9E4((APlayerEntity *)m_iUnkA90);
+        if (!m_oUnk780.IsActive() && m_iUnkA90 != 0)
+            m_oUnk780.Unk7F1EA9E4((APlayerEntity *)m_iUnkA90);
         Unk7F0F363C(0, 0);
     }
-    pAttack->Unk7F1EAA50(a_fDeltaTime);
-    if (pShield->m_iUnk150 != 0)
-        pShield->Unk7F082B5C(a_fDeltaTime);
+    m_oUnk780.Unk7F1EAA50(a_fDeltaTime);
+    if (m_oShield890.IsActive())
+        m_oShield890.Unk7F082B5C(a_fDeltaTime);
     Unk7F0F3648(a_fDeltaTime);
 
-    if (pChar->Unk7F084624() == 0x56) {
+    if (Unk7F084624() == 0x56) {
         Unk7F0F3AF4();
-    } else if (pChar->Unk7F084624() == 0x54) {
-        ANTWorldEntity *pPoint = m_aPointsAA8[m_iUnkA74];
-        TVector4 vDirection(pPoint->m_vTranslation.x - pChar->m_vTranslation.x,
-                            pPoint->m_vTranslation.y - pChar->m_vUnk70.y,
-                            pPoint->m_vTranslation.z - pChar->m_vUnk70.z,
-                            pPoint->m_vTranslation.w);
+    } else if (Unk7F084624() == 0x54) {
+        TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
-        pChar->m_oComponents.m_pMotor->Unk25(vDirection);
+        m_oComponents.m_pMotor->Unk25(vDirection);
     } else if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
-        Unk7F0BE1E4(0, TNULL, 0, TNULL);
+        Unk7F0BFDC4();
     }
 
-    if (pChar->Unk7F084688() != 0 && pChar->Unk7F084624() != 0x83) {
-        pChar->Unk7F084690();
-        if (pShield->m_iUnk150 != 0)
-            pShield->Unk7F1F7BE0();
-        pEffect->Unk7F1E3988();
-
-        T2GenericSList::Node *pNode = pChar->m_oComponentList.m_oRoot.Next();
-        T2GenericSList::Node *pEnd = &pChar->m_oComponentList.m_oRoot;
-        AWalkerSchedule *pSchedule = TNULL;
-        while (pNode != pEnd) {
-            pSchedule = static_cast<AWalkerSchedule *>(static_cast<ANTEntityComponent *>(pNode));
-            if (pSchedule->GetClass()->IsA(&AWalkerSchedule::ms_oClass))
-                break;
-            pNode = pNode->Next();
-        }
-        pSchedule->Unk7F1C1548(0x10);
+    if (Unk7F084688() != 0 && Unk7F084624() != 0x83) {
+        Unk7F084690();
+        if (m_oShield890.IsActive())
+            m_oShield890.Unk7F1F7BE0();
+        m_oUnkAD0.Unk7F1E3988();
+        FindComponent<AWalkerSchedule>()->Unk7F1C1548(0x10);
     }
 
-    if (m_fUnkA7C >= -0.2f)
+    if (!(m_fUnkA7C <= 0.0f))
         m_fUnkA7C -= a_fDeltaTime;
-    TVector4 vPosition(pChar->m_vTranslation.x, pChar->m_vUnk70.y, pChar->m_vUnk70.z, pChar->m_vUnk70.w);
-    vPosition.w += -0.2f;
-    pEffect->Unk7F1E39DC(vPosition, a_fDeltaTime);
+    TVector4 vPosition = GetTranslation();
+    vPosition.y += -0.2f;
+    m_oUnkAD0.Unk7F1E39DC(vPosition, a_fDeltaTime);
     AEnemyBoss::Unk7F082B5C(a_fDeltaTime);
 }
 
