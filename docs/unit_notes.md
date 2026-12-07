@@ -18474,3 +18474,23 @@ copies differ and are not merged (75-85 instructions).
   register issue for the second bit and the loop's `SetBit(4, TTRUE)`; the
   original keeps 5.0f in f30 and the AEnemyBoss class high half in r27 across
   the loop, ours keeps 5.0f's bits in a GPR.
+- Later in the same pass: slot 19 (`GetFloatMinMax(-dt, dt)` added to x and z
+  only; the draft also moved y), `Unk7F1B9520` (the end point is
+  `TMath::DistanceAlongSegment(owner, vStart, target + dir * fMax)` in its own
+  statement, then `out = vStart + dir * t`: one statement frees the temporaries
+  so the three expressions share 0x28-0x48; the old local `fn_7F28F958`
+  declaration had the wrong type) and slot 24 (write `pTarget->m_vTranslation`
+  at each use: the original's second copy of that pointer is CSE's copy of the
+  second evaluation) verify.
+- Slot 31 (`Unk7F1B854C`): the first test is `m_iUnk10 == 0` (0x10, not the
+  owner at 0xC), slot 13 is only asked while a schedule runs, the busy bit is
+  `Set(1, TTRUE)` (it reuses `IsSet`'s `this+0x20` register through `lwzx`),
+  the move probe is read into a local before the goal is built, `case 3: case
+  4: break;` is listed, and the result is a `bool` (`bFound &= slot12(3)`).
+  22 differ: the original ends with `(x != 0) & 1` (`clrlwi r28,r3,31` after
+  the call); `bool bStarted = true; bStarted &= x != 0;` gives it and leaves 9
+  register differences, but that is an extra variable, so it is not used.
+- Slot 20 (`Unk7F1B79E8`): 111 differ, all from one extra saved register: the
+  original keeps `&vDir` (from the `Unk7F095A74` argument) in r26 for the
+  scaled-direction `Multiply` and the `operator+` loads. Passing the random
+  radius inside the call, or `vDir *= *a_pfDistance`, moves the copy elsewhere.

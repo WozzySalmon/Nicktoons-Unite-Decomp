@@ -34,7 +34,6 @@ TINT Unk7F1C7450(TUnk80195D14 *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) _
 TFLOAT Unk7F1B6EEC(TVector4 &a_rvDirection) __asm__("fn_7F1B6EEC");
 void Unk7F1B6F5C(TVector4 &a_rvOut, TFLOAT a_fUnk) __asm__("fn_7F1B6F5C");
 TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk) __asm__("fn_7F1B6FD8");
-void Unk7F28F958(const TVector4 &a_rvStart, const TVector4 &a_rvDir, TVector4 &a_rvOut) __asm__("fn_7F28F958");
 ANTWorldEntity *Unk7F1C6644(TUnk80195D14 *a_pPlayers, const TVector4 &a_rvPosition, TINT a_iUnk) __asm__("Unk7F1C6644__12TUnk80195D14RC8TVector4i");
 TUnk7F063540Result *Unk7F063D0C(void *a_pWorld, TVector4 *a_pOld, TVector4 *a_pDirection, TFLOAT *a_pMagnitude,
                                 TINT a_iUnk, void *a_pCallback, TINT a_iFlags1, TINT a_iFlags2,
@@ -106,12 +105,8 @@ TVector4 AAIBehaviour::Unk7F1B7858(TFLOAT a_fDeltaTime)
 {
     TVector4 vOut;
     ((ANTWorldEntity *)m_pUnk0C)->Unk7F0840F0(vOut);
-    TFLOAT fRandom = ARandom::ms_pSingleton->m_oRandom.GetFloat();
-    vOut.x += a_fDeltaTime * 2.0f * fRandom - a_fDeltaTime;
-    fRandom = ARandom::ms_pSingleton->m_oRandom.GetFloat();
-    vOut.y += a_fDeltaTime * 2.0f * fRandom - a_fDeltaTime;
-    fRandom = ARandom::ms_pSingleton->m_oRandom.GetFloat();
-    vOut.z += a_fDeltaTime * 2.0f * fRandom - a_fDeltaTime;
+    vOut.x += ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(-a_fDeltaTime, a_fDeltaTime);
+    vOut.z += ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(-a_fDeltaTime, a_fDeltaTime);
     return vOut;
 }
 
@@ -259,24 +254,39 @@ void AAIBehaviour::Unk7F1B83D4(ANTWorldEntity *a_pEntity)
 
 TBOOL AAIBehaviour::Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius)
 {
+    if (m_iUnk10 == 0 || m_oFlags20.IsSet(1))
+        return TFALSE;
+    AAISchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>();
+    if (pSchedule->m_iUnk1C != 0 && !pSchedule->Unk7F1C168C(3))
+        return TFALSE;
+    m_oFlags20.Set(1, TTRUE);
+    AAINavigator *pNavigator = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAINavigator>();
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    if (pOwner == TNULL || m_oFlags20.IsSet(1))
-        return TFALSE;
-    AAISchedule *pSchedule = pOwner->FindComponent<AAISchedule>();
-    AAINavigator *pNavigator = pOwner->FindComponent<AAINavigator>();
-    if (pSchedule == TNULL || pNavigator == TNULL || pSchedule->m_iUnk1C == 0)
-        return TFALSE;
+    AAIMoveProbe *pProbe = pOwner->m_oComponents.m_pMoveProbe;
+    TVector4 vTarget;
     TVector4 vGoal = pOwner->m_vTranslation + a_rDirection;
-    TINT iResult = pOwner->m_oComponents.m_pMoveProbe->CheckGroundMove(pOwner->m_vTranslation, vGoal, 1);
-    TBOOL bFound = TFALSE;
-    if (iResult == 5 || (iResult >= 0 && iResult < 3 &&
-        !(TVector4::DistanceSq(pOwner->m_vTranslation, vGoal) < a_fRadius * a_fRadius)))
-        bFound = TTRUE;
-    if (!bFound || pNavigator->Unk7F1BD1FC(vGoal, TNULL, 0.01f, 0) != 0)
-        return TFALSE;
-    return pSchedule->Unk7F1C0EC0(3) != 0;
+    bool bFound = false;
+    switch (pProbe->CheckGroundMove(pOwner->m_vTranslation, vGoal, 1)) {
+    case 0:
+    case 1:
+    case 2:
+        if (TVector4::DistanceSq(pOwner->m_vTranslation, vGoal) < a_fRadius * a_fRadius)
+            break;
+    case 5:
+        vTarget = vGoal;
+        bFound = true;
+        break;
+    case 3:
+    case 4:
+        break;
+    }
+    if (bFound && pNavigator->Unk7F1BD1FC(vTarget, TNULL, 0.01f, 0) == 0)
+        bFound &= pSchedule->Unk7F1C1548(3);
+    else
+        bFound = false;
+    m_oFlags20.SetBit(1, TFALSE);
+    return bFound;
 }
-
 
 void AAIBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
@@ -376,24 +386,19 @@ TINT AAIBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
 void AAIBehaviour::Unk7F1B9520(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     TFLOAT fMin, fMax;
-    this->Unk7F1B7F64(&fMin, &fMax);
+    Unk7F1B7F64(&fMin, &fMax);
     fMin += a_fUnk2;
     fMax += a_fUnk2;
     TVector4 vDir;
     Unk7F1B6F5C(vDir, a_fUnk1);
-    TVector4 vStart = a_rvTarget;
-    if (fMin > 0.0f) {
-        TVector4 vStep;
-        vStep.Multiply(vDir, fMin);
-        vStart = a_rvTarget + vStep;
-    }
-    TVector4 vGoal;
-    Unk7F28F958(((ANTWorldEntity *)this->m_pUnk0C)->m_vTranslation, vStart, vGoal);
-    TVector4 vStep;
-    vStep.Multiply(vDir, fMax);
-    vGoal = vGoal + vStep;
-    vStep.Multiply(vDir, a_fUnk1);
-    a_rOut = vGoal + vStep;
+    TVector4 vStart;
+    if (!(fMin <= 0.0f))
+        vStart = a_rvTarget + vDir * fMin;
+    else
+        vStart = a_rvTarget;
+    TFLOAT fAlong = TMath::DistanceAlongSegment(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, vStart,
+                                                a_rvTarget + vDir * fMax);
+    a_rOut = vStart + vDir * fAlong;
 }
 
 TBOOL AAIBehaviour::Unk7F1B97F0(TVector4 *a_pOut)
@@ -403,10 +408,9 @@ TBOOL AAIBehaviour::Unk7F1B97F0(TVector4 *a_pOut)
         if (pTarget != TNULL) {
             TVector4 *pSize = pTarget->Unk7F084640();
             TFLOAT fDistance = TMath::Max(pSize->x, pSize->z) * 1.05f;
-            const TVector4 &rTargetPos = pTarget->m_vTranslation;
-            TVector4 vDir = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation - rTargetPos;
+            TVector4 vDir = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation - pTarget->m_vTranslation;
             vDir.NormaliseXZ();
-            Unk7F1B9520(rTargetPos, *a_pOut, Unk7F1B6EEC(vDir), fDistance);
+            Unk7F1B9520(pTarget->m_vTranslation, *a_pOut, Unk7F1B6EEC(vDir), fDistance);
             a_pOut->y -= ((ANTWorldEntity *)m_pUnk0C)->Unk7F082CE0();
             if (Unk7F1B6FD8((ANTWorldEntity *)m_pUnk0C, *a_pOut, pTarget, 0.1f))
                 return TTRUE;
@@ -418,7 +422,7 @@ TBOOL AAIBehaviour::Unk7F1B97F0(TVector4 *a_pOut)
                 fAngle += 360.0f;
             if (!(fAngle <= 360.0f))
                 fAngle -= 360.0f;
-            Unk7F1B9520(rTargetPos, *a_pOut, fAngle, fDistance);
+            Unk7F1B9520(pTarget->m_vTranslation, *a_pOut, fAngle, fDistance);
             a_pOut->y -= ((ANTWorldEntity *)m_pUnk0C)->Unk7F082CE0();
             if (Unk7F1B6FD8((ANTWorldEntity *)m_pUnk0C, *a_pOut, pTarget, 0.1f))
                 return TTRUE;
