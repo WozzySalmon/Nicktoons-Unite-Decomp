@@ -17601,3 +17601,23 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   variable, `/ 2.0f`, operand orders), which frees one float register, so
   the depth stays in a register instead of being reloaded from 0x48 and
   every register after it differs.
+
+### game/AGUIDisplayContext: Unk7F0330B4 (near-miss, 1291 vs 1303)
+
+- OpenBarnyard's PGUITRDisplayContext::RenderComplex (the tiled draw when
+  the size isn't a whole number of sections; Unk7F032BCC calls it), written
+  in the Nicktoons style of Unk7F032BCC: nothing is drawn without a
+  material; UVs are divided by the texture size; SetMaterial before
+  SetColour; strips through Unk7F032008/Unk7F032190; the whole sections go
+  in columns when `iNumX < iNumY`.
+- The offsets are tested `>= 0` first; the tile sizes are
+  `TMath::Min((TINT)uiWidth, a_iWidth)`.
+- Every part (whole sections, the four sides, the four corners) sets the
+  same `fX1, fY1, fX2, fY2` (as Unk7F032BCC does) and calls the strip
+  function with them. The sides' `TMath::Min` takes the expressions
+  (`fY1 + (TFLOAT)iTileHeight`), not the variables: the original keeps each
+  argument in its own stack temporary and the loop variables in registers.
+  The right/bottom edges are `fX + fWidth - iRight` (not JPOG's order).
+- Left: the original copies `fX`/`fY` into the part's variables with
+  `fmr` (12 instructions); ours uses them directly, so the float registers
+  differ.
