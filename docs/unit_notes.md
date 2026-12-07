@@ -18707,3 +18707,9 @@ copies differ and are not merged (75-85 instructions).
 - APlankton: slot 25 `Unk7F084810` verified: the position reference is
   `pChar->m_vTranslation` (an `ANTCharEntity *pChar = this` declared first),
   and case 0x16 calls `Unk7F084118` on `this`, not on `pChar`.
+- APopper: slot 114 `Unk7F080490` verified: each branch declares its own
+  `ANTCharEntity *pChar = this` and calls the motor's slot as
+  `pChar->m_oComponents.GetMotor()->Unk7F0BB174(...)`, which sets up
+  `this + 0x10` before the first motor call in both branches; the
+  `Unk7F084810` call is on `this` (loads the vtable through 0x24(this)).
+  One `pChar` before the `if` hoists the `addi` above the test (40 differ).

@@ -462,12 +462,16 @@ void APopper::Unk7F08048C()
 
 void APopper::Unk7F080490(TINT a_iUnk)
 {
+    // Each branch reads the motor through its own ANTCharEntity pointer, so
+    // this + 0x10 is set up before the first motor call in both.
     if (a_iUnk == 1) {
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        ANTCharEntity *pChar = this;
+        pChar->m_oComponents.GetMotor()->Unk7F0BB174(1);
         Unk7F084810(2, -1.0f);
         return;
     }
-    m_oComponents.m_pMotor->Unk7F0BB174(0);
+    ANTCharEntity *pChar = this;
+    pChar->m_oComponents.GetMotor()->Unk7F0BB174(0);
     m_oComponents.m_pMotor->Unk26();
     Unk7F0803DC(0x1B);
     Unk7F084810(0x68, -1.0f);
