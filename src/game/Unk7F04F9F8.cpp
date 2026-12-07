@@ -208,7 +208,122 @@ void AFXMaterialHAL::Unk7F050260(TINT a_iIndex, TINT a_iUnk)
 
 void AFXMaterialHAL::PreRender()
 {
-    // Not decompiled yet: the original is 0x59C bytes.
+    TTexture *pTexture1 = m_pTextures[1];
+    TTexture *pTexture = m_pTextures[0];
+
+    if (pTexture1 == TNULL && !(m_fUnk98 > 0.0f)) {
+        Unk8003D640(0, 0);
+        pTexture->Unk7F2B4AC8(0, 0);
+    } else {
+        TINT iFade = (TINT)(m_fUnk98 * 255.0f);
+        GXColor oFade = { (TUINT8)iFade, (TUINT8)iFade, (TUINT8)iFade, (TUINT8)iFade };
+        Unk8003D824(1, oFade);
+        pTexture->Unk7F2B4AC8(0, 0);
+        pTexture1->Unk7F2B4AC8(1, 0);
+        Unk8003D640(0, 0);
+        Unk8003D640(1, 0);
+        Unk8003D640(2, 0);
+        Unk8003DC70(3);
+        Unk8003D6CC(0, 0xF, 0xF, 0xF, 8);
+        Unk8003D754(0, 0, 0, 0, 1, 0);
+        Unk8003D6CC(1, 0, 8, 2, 0xF);
+        Unk8003D754(1, 0, 0, 0, 1, 0);
+        Unk8003D6CC(2, 0xF, 0, 0xA, 0xF);
+        Unk8003D754(2, 0, 0, 0, 1, 0);
+        Unk8003D710(0, 7, 7, 7, 4);
+        Unk8003D7BC(0, 0, 0, 0, 1, 0);
+        Unk8003D710(1, 0, 4, 1, 7);
+        Unk8003D7BC(1, 0, 0, 0, 1, 0);
+        Unk8003D710(2, 7, 0, 5, 7);
+        Unk8003D7BC(2, 0, 0, 0, 1, 0);
+    }
+
+    Unk8003BE80(1);
+    switch (m_iUnk94) {
+    case 0:
+        Unk8003BEBC(0, 0, 0, 1, 1, 0, 2);
+        Unk8003BEBC(2, 1, 0, 1, 1, 2, 2);
+        break;
+    case 1:
+        Unk8003BEBC(0, 1, 0, 0, 1, 2, 2);
+        Unk8003BEBC(2, 1, 0, 0, 1, 2, 2);
+        break;
+    case 2:
+        break;
+    }
+
+    TBOOL bAlpha = TTRUE;
+    if (!(m_Flags & 8))
+        bAlpha = TFALSE;
+    if (bAlpha) {
+        Unk8003BEBC(0, 0, 1, 1, 1, 0, 2);
+        Unk8003BEBC(2, 0, 1, 1, 1, 0, 2);
+    }
+
+    if (m_aUnk80[0] == 0) {
+        Unk8003A21C(1);
+        Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
+    } else {
+        TFLOAT afMatrix[3][4];
+        Unk8001FB64(&afMatrix[0][0], m_aUnk58[0].x, m_aUnk58[0].y, 0.0f);
+        Unk8003E58C(&afMatrix[0][0], 0x1E, 1);
+        Unk8003A21C(1);
+        Unk80039F9C(0, 1, 4, 0x1E, 0, 0x7D);
+    }
+
+    if (m_iUnk4C != 0)
+        Unk8003AD0C(1);
+    else
+        Unk8003AD0C(0);
+    Unk8003DAD4(0, 0, 0, 4);
+
+    switch (m_eBlendMode) {
+    case 0:
+        if (pTexture != TNULL) {
+            if (pTexture->GetGXFormat() == 5 || pTexture->GetGXFormat() == 6 || pTexture->GetGXFormat() == 14 ||
+                ((pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9) && (pTexture->GetGXTlutFormat() == 2 || pTexture->GetGXTlutFormat() == 0))) {
+                Unk8003E0B0(0);
+                Unk8003AD0C(0);
+                Unk8003DA04(6, 0x80, 1, 0, 0);
+                Unk8003E07C(1, 3, 1);
+                return;
+            }
+        }
+        Unk8003E0B0(1);
+        return;
+    case 4:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 1, 1, 0, 0);
+        Unk8003E07C(1, 3, 0);
+        Unk8003DFD0(1, 4, 1, 0xF);
+        return;
+    case 1:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 1, 1, 0, 0);
+        Unk8003E07C(1, 3, 0);
+        Unk8003DFD0(1, 4, 5, 0xF);
+        return;
+    case 2:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 1, 1, 0, 0);
+        Unk8003E07C(1, 3, 0);
+        Unk8003DFD0(1, 4, 5, 0xF);
+        return;
+    case 3:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 0x80, 1, 0, 0);
+        Unk8003E07C(1, 3, 0);
+        return;
+    case 5:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 0x80, 1, 0, 0);
+        Unk8003E07C(1, 3, 0);
+        return;
+    default:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 0x80, 1, 0, 0);
+        return;
+    }
 }
 
 void AFXMaterialHAL::PostRender()

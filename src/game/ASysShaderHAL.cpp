@@ -233,23 +233,9 @@ void ASysMaterialHAL::PreRender()
         break;
     case 0:
         if (pTexture) {
-            TINT iBlend = pTexture->m_iUnk70;
-            TBOOL bSpecial = TFALSE;
-
-            if (iBlend == 5)
-                bSpecial = TTRUE;
-            else if (iBlend == 6)
-                bSpecial = TTRUE;
-            else if (pTexture->m_iUnk74 == 2) {
-                if (iBlend == 8)
-                    bSpecial = TTRUE;
-                else if (iBlend == 9)
-                    bSpecial = TTRUE;
-                else if (iBlend == 10)
-                    bSpecial = TTRUE;
-            }
-
-            if (bSpecial) {
+            if (pTexture->GetGXFormat() == 5 || pTexture->GetGXFormat() == 6 ||
+                (pTexture->GetGXTlutFormat() == 2 &&
+                 (pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9 || pTexture->GetGXFormat() == 10))) {
                 if (ASysShaderHAL::ms_uiState != 4) {
                     Unk8003E07C(1, 3, 0);
                     Unk8003E0B0(0);

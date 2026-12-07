@@ -221,10 +221,9 @@ void AWorldMaterialHAL::PreRender()
     switch (m_eBlendMode) {
     case 0: {
         if (pTexture != TNULL) {
-            TINT uiFormat = (TINT)pTexture->m_iUnk70;
-            if (uiFormat == 5 || uiFormat == 6 || uiFormat == 14 ||
-                ((uiFormat == 8 || uiFormat == 9) &&
-                 (pTexture->m_iUnk74 == 2 || pTexture->m_iUnk74 == 0))) {
+            if (pTexture->GetGXFormat() == 5 || pTexture->GetGXFormat() == 6 || pTexture->GetGXFormat() == 14 ||
+                ((pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9) &&
+                 (pTexture->GetGXTlutFormat() == 2 || pTexture->GetGXTlutFormat() == 0))) {
                 if (lbl_801957F0 != 2) {
                     Unk8003E0B0(0);
                     Unk8003DA04(4, 0x7F, 1, 0, 0);
