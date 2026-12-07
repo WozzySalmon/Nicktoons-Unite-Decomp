@@ -19859,3 +19859,15 @@ copies differ and are not merged (75-85 instructions).
   original keeps `this + 0x10` (the ANTCharEntity base) in a register for the
   bone lookup and `Unk7F084050`; a base-pointer local, explicit casts and an
   inline helper did not reproduce it.
+- `game/AJellyFishHarvester.cpp`: the cannon-aim callback `Unk7F0E4AA8` was
+  rewritten from the asm: 612 vs 613 instructions, 95.1% fuzzy (was 24.5%).
+  The old draft had the wrong null checks (the original tests `m_pBottom`,
+  `m_pModel550` and `m_pModel554`), an `Unk7F084688` test the original lacks,
+  and non-inlined animation calls: the original blends through
+  `m_oUnk18.FindAnimationRef(...)->Unk7F024750`, turns `m_vec460` towards the
+  target by at most 0.15, leads the target by `Unk7F082C48` and clamps the
+  pitch in a `while (vFacing.y > PI_HALF * 0.5f)` loop. The behaviour is read
+  through `m_oComponents.GetBehaviour()` (the original keeps `&m_oComponents`
+  in a register). The frame has 64 unused bytes at 0xC8 (`TMatrix44 mUnused`).
+  Left: register choice for `this + 0x10` and scheduling in the
+  `vTarget - (m_vTranslation + Unk7F084050())` and barrel-direction copies.

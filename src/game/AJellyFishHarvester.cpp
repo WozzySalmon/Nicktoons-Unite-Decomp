@@ -57,6 +57,8 @@ extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
 extern void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+// Builds a_pOut looking along a_pUp with a_pDir as its up (Unk7F055728.cpp).
+void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("fn_7F05C418");
 
 static const TFLOAT s_fUnk80067B08 = 60.0f;
 static const TFLOAT s_fUnk80067B0C = 60.0f;
@@ -348,74 +350,113 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
     AEnemyBoss::Unk7F082B5C(a_fDeltaTime);
 }
 
+// Aims the water cannon (base, barrel and bubble models) at the target:
+// blends the aiming animation by the target's side and angle, turns the aim
+// direction (m_vec460) towards it by at most 0.15 a frame, leads it by its
+// velocity, keeps the pitch under 45 degrees and places the bubble in front
+// of the barrel.
 void AJellyFishHarvester::Unk7F0E4AA8()
 {
-    if (m_pModel550 == TNULL || m_pModel554 == TNULL || m_pModel558 == TNULL)
+    if (m_pBottom == TNULL || m_pModel550 == TNULL || m_pModel554 == TNULL)
         return;
-    APlayerBehaviour *pBehaviour = m_oComponents.m_pBehaviour;
-    void *pTarget = pBehaviour->Unk7F1B9338();
+    ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338();
     if (pTarget == TNULL) {
-        AAIBehaviour *pAI = (AAIBehaviour *)pBehaviour;
-        T2GenericDList::Node *pNode = pAI->Unk7F1B9280();
-        if (pNode != TNULL) {
-            TUnk7F0AEBDCNode *pTargetNode = static_cast<TUnk7F0AEBDCNode *>(pNode);
-            pTarget = pTargetNode->m_pUnk08;
-        }
+        T2GenericDList::Node *pNode = ((AAIBehaviour *)m_oComponents.GetBehaviour())->Unk7F1B9280();
+        if (pNode != TNULL)
+            pTarget = (ANTWorldEntity *)static_cast<TUnk7F0AEBDCNode *>(pNode)->m_pUnk08;
     }
-    TVector4 vFacing = Unk7F084050();
+    TVector4 vDelta;
+    TVector4 vTarget;
+    TVector4 vFacing;
+    TVector4 vCross;
+    vFacing = Unk7F084050();
+    vFacing.w = 1.0f;
     vFacing.NormaliseXZ();
-    if (Unk7F084688() == 0) {
-        if (pTarget != TNULL) {
-            TVector4 vTarget;
-            static_cast<ANTWorldEntity *>(pTarget)->Unk7F0840F0(vTarget);
-            TVector4 vDelta = vTarget - m_vTranslation;
-            vDelta.NormaliseXZ();
-            TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDelta);
-            TVector4 vCross;
-            vCross.CrossProduct(vDelta, vFacing);
-            if (m_pAnimD0->Unk7F020E64(lbl_80196F7C) == 0)
-                m_pAnimD0->PlayAnimation(lbl_80196F7C);
-            if (vCross.w > 0.0f) {
-                m_pAnimD0->Unk7F021050(lbl_80196F7C, 0.5f - (fAngle / 3.1415927f));
-            } else {
-                m_pAnimD0->Unk7F021050(lbl_80196F7C, 0.5f + (fAngle / 3.1415927f));
-            }
-        } else if (m_pAnimD0->Unk7F020E64(lbl_80196F7C) != 0) {
-            m_pAnimD0->Unk7F021050(lbl_80196F7C, 0.5f);
-        }
-    }
-    m_pBottom->Unk7F084118(m_vTranslation);
-    TMatrix44 oMatrix;
-    m_pModel554->Unk7F05BDBC(oMatrix);
-    oMatrix.RotateX(lbl_801984CC);
-    m_pModel554->Unk7F05BBDC(oMatrix);
     if (pTarget != TNULL) {
-        TVector4 vTarget;
-        static_cast<ANTWorldEntity *>(pTarget)->Unk7F0840F0(vTarget);
-        TVector4 vDelta = vTarget - m_vTranslation;
+        pTarget->Unk7F0840F0(vTarget);
+        vDelta = vTarget - (m_vTranslation + Unk7F084050());
         vDelta.NormaliseXZ();
-        m_pBottom->Unk7F08461C(1);
-        if (m_iUnk410 == 3) {
-            vDelta.RotateY(((m_fUnk434 - lbl_801984CC) /
-                            (TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk48 - lbl_801984CC)) * lbl_801984D0);
+        TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDelta);
+        vCross.CrossProduct(vDelta, vFacing);
+        if (m_pAnimD0->Unk7F020E64(lbl_80196F7C) == 0)
+            m_pAnimD0->PlayAnimation(lbl_80196F7C);
+        TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(lbl_80196F7C);
+        TFLOAT fBlend;
+        if (!(vCross.y > 0.0f)) {
+            if (!(fAngle >= lbl_801984CC))
+                fBlend = 0.5f - fAngle / lbl_801984C8;
+            else
+                fBlend = 0.0f;
+        } else {
+            if (!(fAngle >= lbl_801984CC))
+                fBlend = fAngle / lbl_801984C8 + 0.5f;
+            else
+                fBlend = 1.0f;
         }
-        m_pBottom->Unk7F084118(m_vTranslation);
+        pRef->Unk7F024750(fBlend);
     } else {
-        m_pBottom->Unk7F08461C(0);
+        if (m_pAnimD0->Unk7F020E64(lbl_80196F7C) == 1)
+            m_pAnimD0->m_oUnk18.FindAnimationRef(lbl_80196F7C)->Unk7F024750(0.5f);
+        vTarget = TVector4::VEC_POSX;
+        vDelta = TVector4::VEC_POSX;
     }
-    TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-    oAnim->Unk7F05C25C(m_iUnk414, oMatrix);
-    m_pModel558->Unk7F05BF78(vFacing);
-    m_pModel558->Unk7F05BDBC(oMatrix);
-    oMatrix.RotateY(0.1f);
-    oMatrix.RotateX(1.2f);
-    m_pModel554->Unk7F05BBDC(oMatrix);
-    TVector4 vTip;
-    Unk7F05BF24(m_pModel554, vTip);
-    TVector4 vScale;
-    vScale.Multiply(vFacing, -1.8f);
-    TVector4 vEnd = vTip + vScale;
-    m_pModel558->Unk7F05BEC0(vEnd);
+    TVector4 vPos = m_vTranslation;
+    if (Unk7F0C0840() == 0) {
+        m_pBottom->Unk7F084118(vPos);
+        m_pBottom->Unk7F085164(vFacing);
+    }
+    TMatrix44 oMatrix;
+    static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk414, oMatrix);
+    vPos = oMatrix.GetTranslation();
+    m_pModel550->Unk7F05BEC0(vPos);
+    vPos.y -= 0.5f;
+    // 0xC8..0x107 of the original frame: a matrix nothing uses.
+    TMatrix44 mUnused;
+    TMatrix44 oBase;
+    if (pTarget != TNULL) {
+        vFacing = pTarget->m_vTranslation - m_vTranslation;
+        vFacing.NormaliseXZ();
+        if (!(m_vec460.GetAngleBetweenVector(vFacing) <= 0.15f)) {
+            vCross.CrossProduct(vDelta, vFacing);
+            vFacing = m_vec460;
+            if (!(vCross.y > 0.0f))
+                vFacing.RotateY(0.15f);
+            else
+                vFacing.RotateY(-0.15f);
+        }
+        m_vec460 = vFacing;
+        if (m_iUnk410 == 3) {
+            TUnk7F0F5E48Object *pSettings = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC;
+            if (!(m_fUnk434 <= pSettings->m_fUnk40))
+                vFacing.RotateY((m_fUnk434 - pSettings->m_fUnk40) / (pSettings->m_fUnk48 - pSettings->m_fUnk40) *
+                                lbl_801984D0);
+        }
+        vDelta = (vTarget + pTarget->Unk7F082C48()) * 0.5f - vPos;
+        vFacing.y = vDelta.y;
+        vFacing.Normalise();
+        while (vFacing.y > lbl_801984CC * 0.5f) {
+            vFacing.y = 0.75f;
+            vFacing.Normalise();
+        }
+        Unk7F05C418(&oBase, &vFacing, &TVector4::VEC_NEGY);
+        vFacing.NormaliseXZ();
+        m_pModel550->Unk7F05BF78(vFacing);
+        oBase.GetTranslation() = vPos;
+        oBase.RotateY(0.1f);
+        oBase.RotateX(1.2f);
+        m_pModel554->Unk7F05BBDC(oBase);
+    } else {
+        m_pModel554->Unk7F05BEC0(vPos);
+    }
+    TMatrix44 oBarrel;
+    m_pModel554->Unk7F05C25C(m_iUnk42C, oBarrel);
+    Unk7F05BF24(m_pModel554, vPos);
+    vFacing = oBarrel.GetTranslation();
+    vFacing -= vPos;
+    vFacing.Normalise();
+    vPos.y += m_fUnk448 * 1.2f;
+    vPos.Add(vFacing * m_fUnk448 * -1.8f);
+    m_pModel558->Unk7F05BEC0(vPos);
 }
 
 void AJellyFishHarvester::Unk7F0E5A24(ANTWorldEntity *a_pEntity)
