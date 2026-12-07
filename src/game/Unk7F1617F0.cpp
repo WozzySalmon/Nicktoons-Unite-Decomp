@@ -34,6 +34,8 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 #include "toshi/TMath.h"
+#include "game/TUnk7F16C240.h"
+#include "game/ACameraCollisionEdge.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F022F6C.h"
 #include "game/ANamedAnimationSet.h"
@@ -256,10 +258,215 @@ APropInteractable::~APropInteractable()
     Unk7F13E4D0(m_pAnimation33C);
 }
 
+// Reads the prop's properties. Not matched (155 differ, same 983
+// instructions): the original keeps &m_oFlags1D0 in r29 (here r31), and its
+// first flag store also goes through it.
 void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
-    // Not decompiled yet: the original is 0xF5C bytes (it reads the prop's
-    // properties).
+    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    if (m_iUnkC4 != 0 || m_iUnkC8 > 0)
+        m_oFlags1D0.Set(7, TTRUE);
+    TUnk7F161D0 &rFlags = m_oFlags1D0;
+    m_pUnk1FC = m_pUnk20;
+    a_pProperties->Unk7F069C10(m_fUnk180, "ObjectWeight");
+    TBOOL bThrow;
+    a_pProperties->Unk7F069CC4(bThrow, "BreakOnThrow");
+    rFlags.SetFlag(0x02000000, (TUnk7F16810C)bThrow);
+    a_pProperties->Unk7F069CC4(bThrow, "DamageEnemies");
+    rFlags.SetFlag(0x01000000, (TUnk7F16810C)bThrow);
+    a_pProperties->Unk7F069E78(m_fUnk1A4, "Respawn");
+    m_fUnk1A8 = m_fUnk1A4;
+    if (!(m_fUnk1A4 < 0.0f))
+        rFlags.Set(3, TTRUE);
+    TBOOL bCanBeThrown;
+    if (a_pProperties->Unk7F069CC4(bCanBeThrown, "CanBeThrown"))
+        rFlags.SetFlag(0x4, (TUnk7F16810C)bCanBeThrown);
+    TBOOL bValue = TFALSE;
+    a_pProperties->Unk7F069CC4(bValue, "Freezeable");
+    rFlags.SetFlag(0x40, (TUnk7F16810C)bValue);
+    TINT iHitPoints;
+    a_pProperties->Unk7F069E58(iHitPoints, "HitPoints");
+    m_iUnk1B4 = iHitPoints;
+    m_iUnk1B6 = iHitPoints;
+    bValue = TFALSE;
+    a_pProperties->Unk7F069E98(bValue, "Pickupable");
+    rFlags.SetFlag(0x2, (TUnk7F16810C)bValue);
+    TPString8 strSize;
+    a_pProperties->Unk7F06A0D4(strSize, "PropSize");
+    m_iType1D4 = Unk7F166A9C(strSize.GetString());
+    bValue = TFALSE;
+    a_pProperties->Unk7F069E78(m_fUnk1C8, "DestructionDelay");
+    bValue = TFALSE;
+    a_pProperties->Unk7F069E98(bValue, "TriggerOnDestroy");
+    rFlags.SetFlag(0x10000, (TUnk7F16810C)bValue);
+    bValue = TFALSE;
+    a_pProperties->Unk7F069E98(bValue, "TriggerOnInteract");
+    rFlags.SetFlag(0x20000, (TUnk7F16810C)bValue);
+    bValue = TFALSE;
+    a_pProperties->Unk7F069E98(bValue, "TriggerOnTouch");
+    rFlags.SetFlag(0x40000, (TUnk7F16810C)bValue);
+    bValue = TFALSE;
+    a_pProperties->Unk7F069CC4(bValue, "TriggerOnShake");
+    rFlags.SetFlag(0x80000, (TUnk7F16810C)bValue);
+    bValue = TFALSE;
+    a_pProperties->Unk7F069CC4(bValue, "TriggerOnSpecialAttack");
+    rFlags.SetFlag(0x100000, (TUnk7F16810C)bValue);
+    bValue = TFALSE;
+    a_pProperties->Unk7F069CC4(bValue, "TriggerOnFrozen");
+    rFlags.SetFlag(0x200000, (TUnk7F16810C)bValue);
+    bValue = TFALSE;
+    a_pProperties->Unk7F069E98(bValue, "TriggerOnce");
+    rFlags.SetFlag(0x2000, (TUnk7F16810C)bValue);
+    bValue = TFALSE;
+    a_pProperties->Unk7F069CC4(bValue, "ShakeOnce");
+    rFlags.SetFlag(0x4000, (TUnk7F16810C)bValue);
+    bValue = TFALSE;
+    a_pProperties->Unk7F069CC4(bValue, "InteractOnce");
+    rFlags.SetFlag(0x8000, (TUnk7F16810C)bValue);
+    a_pProperties->Unk7F069F8C(m_strUnk1D8, "AnimationOnDestroy");
+    a_pProperties->Unk7F069F8C(m_strUnk1DC, "AnimationOnInteract");
+    a_pProperties->Unk7F069F8C(m_strUnk1E0, "AnimationOnTouch");
+    a_pProperties->Unk7F069F8C(m_strUnk1E4, "AnimationOnTrigger");
+    a_pProperties->Unk7F069F8C(m_strUnk338, "AnimationOnFrozen");
+    a_pProperties->Unk7F069F8C(m_strUnk1E8, "AnimationOnAttack");
+    bValue = TFALSE;
+    a_pProperties->Unk7F069CC4(bValue, "DestroyOnInteract");
+    rFlags.SetFlag(0x800000, (TUnk7F16810C)bValue);
+    bValue = TFALSE;
+    a_pProperties->Unk7F069CC4(bValue, "DestroyOnTrigger");
+    rFlags.SetFlag(0x400000, (TUnk7F16810C)bValue);
+    bValue = TFALSE;
+    a_pProperties->Unk7F069E98(bValue, "Shakable");
+    rFlags.SetFlag(0x20, (TUnk7F16810C)bValue);
+    if (rFlags.IsBitSet(5)) {
+        TPString8 strPickupType;
+        a_pProperties->Unk7F069F8C(strPickupType, "PickupType");
+        m_iUnk246 = Unk7F16C368(strPickupType.GetString());
+        TINT iCount;
+        a_pProperties->Unk7F069AA8(iCount, "NoOfPickups");
+        m_iUnk244 = iCount;
+        a_pProperties->Unk7F069F8C(m_strPickupTarget24C, "PickupTarget");
+    }
+    a_pProperties->Unk7F069CC4(m_iUnk2B4, "CauseDamageOnTouch");
+    {
+        TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanTriggerOnTouch");
+        if (pProperty) {
+            if (pProperty->m_iUnk08 == 7) {
+                const char **pNames = pProperty->m_pUnk10;
+                for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
+                    const TClass *pClass = TClass::Find(pNames[i], TNULL);
+                    if (pClass)
+                        m_oClasses254.PushBack(pClass);
+                }
+            } else {
+                const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+                if (pClass)
+                    m_oClasses254.PushBack(pClass);
+            }
+        }
+    }
+    {
+        TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanTriggerOnSpecialAttack");
+        if (pProperty) {
+            if (pProperty->m_iUnk08 == 7) {
+                const char **pNames = pProperty->m_pUnk10;
+                for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
+                    const TClass *pClass = TClass::Find(pNames[i], TNULL);
+                    if (pClass)
+                        m_oClasses26C.PushBack(pClass);
+                }
+            } else {
+                const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+                if (pClass)
+                    m_oClasses26C.PushBack(pClass);
+            }
+        }
+    }
+    {
+        TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanDamageOnAttack");
+        if (pProperty) {
+            if (pProperty->m_iUnk08 == 7) {
+                const char **pNames = pProperty->m_pUnk10;
+                for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
+                    const TClass *pClass = TClass::Find(pNames[i], TNULL);
+                    if (pClass)
+                        m_oClasses284.PushBack(pClass);
+                }
+            } else {
+                const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+                if (pClass)
+                    m_oClasses284.PushBack(pClass);
+            }
+        }
+    }
+    {
+        TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanAnimateOnAttack");
+        if (pProperty) {
+            if (pProperty->m_iUnk08 == 7) {
+                const char **pNames = pProperty->m_pUnk10;
+                for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
+                    const TClass *pClass = TClass::Find(pNames[i], TNULL);
+                    if (pClass)
+                        m_oClasses29C.PushBack(pClass);
+                }
+            } else {
+                const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+                if (pClass)
+                    m_oClasses29C.PushBack(pClass);
+            }
+        }
+    }
+    a_pProperties->Unk7F069E98(bValue, "Shrinkable");
+    rFlags.SetFlag(0x1, (TUnk7F16810C)bValue);
+    if (rFlags.IsBitSet(0)) {
+        TPString8 strModel;
+        a_pProperties->Unk7F06A0D4(strModel, "ShrukenModel");
+        m_pFilter1F4 = lbl_801958A0->Unk7F05F25C(TString8(strModel.GetString()));
+        m_pFilter1F4->Unk7F05C010(0);
+        TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)m_pFilter1F4->m_pUnk18->m_iUnk44;
+        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+        m_pFilter1F8->m_pList = pList;
+        TFLOAT fScale;
+        if (a_pProperties->Unk7F069C10(fScale, "ShrinkScale") == TTRUE && !(fScale <= 0.0f)) {
+            m_vUnk230.x = m_vUnk230.y = m_vUnk230.z = fScale * 0.01f;
+        } else {
+            a_pProperties->Unk7F069C10(m_vUnk230.x, "ShrinkScaleX");
+            a_pProperties->Unk7F069C10(m_vUnk230.y, "ShrinkScaleY");
+            a_pProperties->Unk7F069C10(m_vUnk230.z, "ShrinkScaleZ");
+            m_vUnk230.x *= 0.01f;
+            m_vUnk230.y *= 0.01f;
+            m_vUnk230.z *= 0.01f;
+        }
+        rFlags.Set(4, TTRUE);
+    }
+    {
+        TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("RandomAnimations");
+        if (pProperty) {
+            if (pProperty->m_iUnk08 == 7) {
+                const char **pNames = pProperty->m_pUnk10;
+                for (TINT i = 0; i < pProperty->m_iUnk0C && i <= 4; i++) {
+                    m_aAnimations2DC[i] = TPString8::Create(TUnk80196050::GetTPString8Pool(), pNames[i]);
+                    m_iUnk2BC++;
+                }
+            } else {
+                m_aAnimations2DC[0] = TPString8::Create(TUnk80196050::GetTPString8Pool(), (const char *)pProperty->m_pUnk10);
+                m_iUnk2BC++;
+            }
+        }
+    }
+    a_pProperties->Unk7F069C10(m_fUnk2CC, "MaxRandomAnimTime");
+    a_pProperties->Unk7F069C10(m_fUnk2D0, "MinRandomAnimTime");
+    a_pProperties->Unk7F069C10(m_fUnk2D4, "InitialDelayRandomAnim");
+    a_pProperties->Unk7F069C10(m_fUnk1B8, "SplashDamageRadius");
+    TINT iSplashDamage;
+    a_pProperties->Unk7F069AA8(iSplashDamage, "SplashDamage");
+    m_iUnk1BC = iSplashDamage;
+    {
+        TPString8 strType;
+        a_pProperties->Unk7F069F8C(strType, "ExplosionType");
+        Unk7F167048(strType.GetString());
+    }
 }
 
 void APropInteractable::Unk7F163144()

@@ -16572,3 +16572,13 @@ original's order. Not changed:
   both APropInteractable and APropPickupable use here. `TUnk7F168248` is the
   entity-hash callback with vtable `lbl_80088438` (the old comment named the
   other vtable). The 0x30C member is the entity the prop moves to.
+- `Unk7F0828CC` (the property reader, 983 instructions) is written and has
+  the original's exact shape; 155 lines differ only because the flags
+  reference (`TUnk7F161D0 &rFlags`, declared after the first `Set(7)`) gets
+  r31 where the original has r29, plus two store orders. Shapes: one
+  uninitialised `TBOOL` for "BreakOnThrow"/"DamageEnemies", a separate one
+  for "CanBeThrown" (set only when the read succeeds), and a shared
+  `bValue` reset to `TFALSE` before each other flag (twice around
+  "DestructionDelay", not before "Shrinkable"); `!(m_fUnk1A4 < 0.0f)`;
+  the four class lists like APropTrigger's; "RandomAnimations" loops while
+  `i < count && i <= 4`.
