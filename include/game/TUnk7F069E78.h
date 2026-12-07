@@ -65,6 +65,6 @@ public:
 // fn_7F0626F4 maps one collision group name to its bit mask; it is called
 // with a plain C string. lbl_80197CF8 in .sdata2 holds the default mask, 7.
 extern const TINT lbl_80197CF8;
-TINT Unk7F0626F4(const char *a_szName) __asm__("fn_7F0626F4");
+TINT Unk7F0626F4(const char *a_szName);
 
 #endif

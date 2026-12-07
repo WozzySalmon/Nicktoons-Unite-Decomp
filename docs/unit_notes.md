@@ -16755,3 +16755,9 @@ original's order. Not changed:
   Destructor, OnInsertion, OnRemoval, OnActivate, OnDeactivate and
   ProcessInput (returns TFALSE) match; OnUpdate (`fn_7F1B562C`) only swaps
   the saved registers holding `&fDistance` and `&oHits`.
+- `game/Unk7F05EF50.cpp`: `Unk7F0626F4` (collision group name to mask,
+  was `fn_7F0626F4`) is a counted loop over the five-entry table (the
+  original's `cmpw` on the pointer); `Unk7F062634` (fills the 0x50-byte
+  block pool, was `fn_7F062634`) is a plain `for` over 0x400 (GCC counts it
+  down itself; a written `do`/`while` count-down sets the counter first).
+  AApplication's and the collision header's declarations follow the names.

@@ -790,14 +790,12 @@ template<> TBOOL OwnerStack::IsFull() const
 
 void Unk7F062634()
 {
-    TINT i = 0x400;
-    do {
+    for (TINT i = 0; i < 0x400; i++) {
         TINT *piBlock = static_cast<TINT *>(TMalloc(0x50, TNULL, TNULL, -1));
         *piBlock = 2;
         TUnk7F062634Block *pBlock = reinterpret_cast<TUnk7F062634Block *>(piBlock);
         lbl_80125800.Push(pBlock);
-        i--;
-    } while (i != 0);
+    }
 }
 
 void Unk7F06269C()
@@ -816,14 +814,11 @@ extern TUnk7F0626F4Entry lbl_8004FAB4[] __asm__("lbl_8004FAB4");
 
 TINT Unk7F0626F4(const TCHAR *a_szName)
 {
-    TUnk7F0626F4Entry *pEntry = lbl_8004FAB4;
-    for (;;) {
-        if (TStringManager::String8CompareNoCase(a_szName, pEntry->m_szName, -1) == 0)
-            return pEntry->m_iValue;
-        pEntry++;
-        if (pEntry > lbl_8004FAB4 + 4)
-            return 0;
+    for (TINT i = 0; i <= 4; i++) {
+        if (TStringManager::String8CompareNoCase(a_szName, lbl_8004FAB4[i].m_szName, -1) == 0)
+            return lbl_8004FAB4[i].m_iValue;
     }
+    return 0;
 }
 
 TUnk7F062758::TUnk7F062758(TINT a_iUnk00)

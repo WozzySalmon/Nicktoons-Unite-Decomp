@@ -235,7 +235,7 @@ public:
 // Used by AApplication::CreateUnk5A60: three free lists grown to 0x40 items
 // (the third is TPooledString8's).
 extern TFreeList lbl_8012E274;
-extern "C" void fn_7F062634(void);
+void Unk7F062634();
 
 AApplication g_oTheApp;
 
@@ -732,7 +732,7 @@ TBOOL AApplication::CreateUnk5A60()
     lbl_8012E274.SetCapacity(0x40);
     TPooledString16::ms_oFreeList.SetCapacity(0x40);
     TPooledString8::ms_oFreeList.SetCapacity(0x40);
-    fn_7F062634();
+    Unk7F062634();
     return TTRUE;
 }
 
