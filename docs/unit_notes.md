@@ -16361,3 +16361,24 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `TVector4::operator/=(TFLOAT)`, now in `include/toshi/TVector4.h`): the call
   through the inline operator reuses the register already holding `&oAverage`
   (`mr r3, r28`); a direct `oAverage.Divide(...)` recomputes it (`addi r3, r1, 8`).
+
+## Near-miss pass (one function from linking): what was tried
+
+- `AParticleAlpha::Create` (fn_7F22D4C4, 1 off: `lbz r0, 3(r4)` vs `lbz r0, 0xb(r1)`):
+  the permuter's only VERIFIED form stores `iAlpha & 0xFF` through an extra
+  `int` variable (a dummy temporary); `m_uiInitAlpha = iAlpha & 0xFF;` and
+  `(TUINT8)iAlpha` alone don't change the load.
+- `PPropertyWriter::Put(TCHAR, TINT)` (1 off: `bne` vs `bgt`): the unsigned
+  counter gives the original's unrotated loop but an unsigned test; every
+  signed spelling (`TINT i`, `a_iCount--`, `for`, `>= 1`) gets the exit test
+  copied to the top (+2 instructions).
+- `AWeapon` fn_7F18B644 (`lwzx r30, r24, r27` operands swapped): `pResults[i]`,
+  `&pResults[i]`, `i[pResults]` give the same or worse.
+- `AFxGlow::Unk7F0828CC` (the call's `lwz r3` scheduled before the vector's
+  stores): no local, `m_oUnkD0.m_pUnk2C`, or `Set` change it.
+- `GCSaveLoadState` constructor (store order 0x70 before 0x58): moving
+  members into the body changes nothing and breaks `Unk7F2452BC`.
+- `TUnk7F015DB0::Unk7F015DB4` and `fn_7F05A904` (`mr r9, r3` missing): both
+  are called with `crclr`, so they return a one-word iterator by value (a
+  `Begin() const`), not copy helpers; needs the list types reworked.
+- The fn_7F05724C miss is `TCameraObject`'s size (0x84 vs 0x90), left alone.
