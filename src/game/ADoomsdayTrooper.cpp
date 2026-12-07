@@ -395,18 +395,19 @@ void ADoomsdayTrooper::Unk7F0CF504()
 
 void ADoomsdayTrooper::Unk7F084690()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    // Death: clears the flags, plays the trooper explosion at slot 29's
+    // centre, drops the shield and runs AEnemy's death handling.
+    ANTCharEntity *pChar = this;
     pChar->m_iUnk294 = 0;
-    m_iUnk190 = 0;
-    AEnemy::Unk7F084690();
-    TVector4 vPos;
-    pChar->Unk7F0840F0(vPos);
-    TUnk80195DB8::ms_pSingleton->Unk7F1FF90C(vPos, lbl_80196F18,
-        lbl_80196F14, TString8("doomsday_blockstart"), TString8("doomsday_blockend"),
-        1, TVector4(m_fUnk444, 0.0f, 0.0f, 0.0f), 0, 0.75f);
+    m_iUnk180 = 0;
+    Unk7F0BE268(0);
+    TUnk80195DB8::GetSingleton()->Unk7F1FF90C(Unk7F0847A8(), lbl_80196F18, lbl_80196F14,
+                                             TString8("fx_ddaytrooperexplosion"),
+                                             TString8("fx_ddaytrooperexplosionadd"), 0,
+                                             TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
     Unk7F0D10E0(0);
     AEnemy::Unk7F084690();
-    AEnemy::Unk7F084708();
+    Unk7F0C07D8();
 }
 
 void ADoomsdayTrooper::Unk7F0BE470()

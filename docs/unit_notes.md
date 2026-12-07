@@ -18736,3 +18736,12 @@ copies differ and are not merged (75-85 instructions).
   subtracted ANTWorldEntity's `m_vUnk70`. The original's frame has 16 more
   bytes below the matrix; only an unused leading `TVector4` reproduces it
   (4 differ), so it stays a near miss.
+- ADoomsdayTrooper slot 46 `Unk7F084690` (death) verified, rewritten from
+  the original: clears ANTCharEntity's 0x294 and 0x180, calls slot 172
+  (`Unk7F0BE268(0)`), plays `fx_ddaytrooperexplosion`/`...add` at slot 29's
+  centre with AJellyFishHarvester's colour and arguments (0, colour, 1,
+  0.75), drops the shield, runs `AEnemy::Unk7F084690` once and then slot 146
+  (`Unk7F0C07D8`). The draft ran AEnemy's handler twice, used the
+  `doomsday_block*` names, a colour from 0x444 and the ints swapped, and
+  called ANTWorldEntityAnimated's slot 55 directly. The singleton is read
+  with `TUnk80195DB8::GetSingleton()` (loaded before the slot-29 call).
