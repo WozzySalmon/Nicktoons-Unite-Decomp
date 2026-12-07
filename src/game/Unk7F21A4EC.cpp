@@ -232,6 +232,76 @@ void TUnk7F21A4EC::Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
         a_rfWidth = m_fUnkA8 * 10.0f + a_rfWidth;
 }
 
+// Lays the picture out in its size (the parent's, when it follows it): the
+// child element inside the corners, the glow's eight corners and its four
+// inner ones, then the side and corner icons.
+void TUnk7F21A4EC::Render()
+{
+    TFLOAT fWidth;
+    TFLOAT fHeight;
+    if (m_pParent && m_iUnkA0) {
+        m_pParent->GetDimensions(fWidth, fHeight);
+        SetDimensions(fWidth, fHeight);
+    } else {
+        GetDimensions(fWidth, fHeight);
+    }
+    TFLOAT fCornerW;
+    TFLOAT fCornerH;
+    Unk7F21AF44(fCornerW, fCornerH);
+    m_pUnk9C->SetDimensions(fWidth - 2.0f * fCornerW, fHeight - 2.0f * fCornerH);
+    TUnk7F2AECAC *pEntry = m_apEntry[4];
+    TFLOAT fIconW = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08);
+    TFLOAT fIconH = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
+    TINT iShift = m_iUnk98;
+    TFLOAT fShift;
+    if (iShift != 0)
+        fShift = m_fUnkA8 * 10.0f;
+    else
+        fShift = 0.0f;
+    TFLOAT fBorder = *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x48);
+    TFLOAT fInnerW = fWidth - 2.0f * fBorder;
+    TFLOAT fInnerH = fHeight - 2.0f * fBorder;
+    TFLOAT fRatio = fInnerH / fInnerW;
+    TFLOAT fHalfW = fIconW * 0.5f;
+    TFLOAT *pGlow = m_pUnk90->m_pFloats54;
+    pGlow[0] = fBorder + fHalfW;
+    pGlow[1] = fBorder;
+    pGlow[2] = fBorder + fInnerW - fHalfW;
+    pGlow[3] = fBorder;
+    pGlow[4] = fBorder;
+    pGlow[5] = fBorder + fIconH;
+    pGlow[6] = fBorder + fInnerW;
+    pGlow[7] = fBorder + fIconH;
+    pGlow[8] = fBorder + fShift;
+    pGlow[9] = fInnerH + fBorder - fIconH;
+    pGlow[10] = fBorder - fShift + fInnerW;
+    pGlow[11] = fInnerH + fBorder - fIconH;
+    pGlow[12] = fBorder + fShift + fHalfW;
+    pGlow[13] = fInnerH + fBorder;
+    pGlow[14] = fBorder - fShift + fInnerW - fHalfW;
+    pGlow[15] = fInnerH + fBorder;
+    if (!(fRatio >= 0.5f) && m_iUnkB0 == 0)
+        m_pUnk94->m_uiFlags &= ~1u;
+    TFLOAT *pInner = m_pUnk94->m_pFloats54;
+    pInner[0] = fBorder;
+    pInner[1] = fBorder + fIconH;
+    pInner[2] = fBorder + fInnerW;
+    pInner[3] = fBorder + fIconH;
+    pInner[4] = fBorder + fShift;
+    pInner[5] = fInnerH + fBorder - fIconH;
+    pInner[6] = fBorder - fShift + fInnerW;
+    pInner[7] = fInnerH + fBorder - fIconH;
+    Unk7F21A918(0, 4, 5, 1, 0, fWidth);
+    Unk7F21A918(1, 6, 7, 0, iShift, fWidth);
+    Unk7F21AAD4(2, 4, 6, 1, iShift, fHeight);
+    Unk7F21AAD4(3, 5, 7, 0, iShift, fHeight);
+    Unk7F21ACAC(4, 1, 1, 1, 0, 0);
+    Unk7F21ACAC(5, 0, 1, 0, 0, 0);
+    Unk7F21ACAC(7, 0, 0, 0, 1, iShift);
+    Unk7F21ACAC(6, 1, 0, 1, 1, iShift);
+    TUnkGUIElement::Render();
+}
+
 void TUnk7F21A4EC::SetColourA(TUINT32 a_uiColour)
 {
     for (TINT i = 0; i < 8; i++)
