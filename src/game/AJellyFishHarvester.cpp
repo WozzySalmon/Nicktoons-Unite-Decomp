@@ -611,22 +611,46 @@ void AJellyFishHarvester::Unk7F0E5F94()
         Unk7F0E5FD8();
 }
 
+// Lets go of the last character held: puts it at the nozzle facing away
+// from the harvester, gives back its collision, controls or schedule, knocks
+// it back (0x52) and drops it from the held list.
 void AJellyFishHarvester::Unk7F0E5FD8()
 {
-    if (m_vec480.Size() <= 0)
-        return;
-    ANTCharEntity *pEntity = m_vec480.Back();
-    TMatrix44 oMatrix;
-    TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-    oAnim->Unk7F05C25C(m_iUnk424, oMatrix);
-    TVector4 vDir = Unk7F084050();
-    vDir.Multiply(-1.0f);
-    TVector4 vPos = m_vTranslation + vDir;
-    pEntity->Unk7F083FF4(oMatrix);
-    pEntity->Unk7F08461C(1);
-    pEntity->m_oComponents.m_pMotor->Unk18(vPos);
-    m_vec480.PopBack();
-    m_afUnk498[m_vec480.Size()] = 0.0f;
+    if (m_vec480.Size() > 0) {
+        ANTCharEntity *pEntity = m_vec480.Back();
+        ANTWorldEntity *pController = TNULL;
+        TVector4 vDir;
+        TVector4 vNozzle;
+        TMatrix44 oMatrix;
+        static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
+        vNozzle = oMatrix.GetTranslation();
+        vDir = Unk7F084050() * -1.0f;
+        pEntity->Unk7F084118(vNozzle);
+        pEntity->m_oComponents.m_pMotor->Unk37(0);
+        pEntity->m_oComponents.m_pMotor->Unk25(vDir);
+        pEntity->Unk7F085164(vDir);
+        TVector4 vPos = m_vTranslation;
+        pEntity->Unk7F08461C(1);
+        pEntity->m_pUnk20->m_iUnk38 = lbl_80197CFC;
+        pEntity->m_iUnk24 = lbl_80197CFC | 0x108;
+        pEntity->m_oComponents.m_pMotor->SetUnk10(1);
+        if (pEntity->Unk7F080388()) {
+            if (pEntity->Unk7F0846BC() && pEntity->m_iUnk2B4) {
+                pController = reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8);
+                pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+            } else if (pEntity->Unk7F0846AC()) {
+                pController = pEntity;
+                pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+            }
+        } else {
+            pController = pEntity;
+            pController->FindComponent<AAISchedule>()->SetUnk10(1);
+        }
+        pEntity->Unk7F084650(static_cast<TObject *>(this), 0x52, &vPos);
+        TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pController, 1);
+        m_vec480.PopBack();
+        m_afUnk498[m_vec480.Size()] = 0.0f;
+    }
 }
 
 void AJellyFishHarvester::Unk7F0E652C(TINT a_iUnk)

@@ -19851,3 +19851,11 @@ copies differ and are not merged (75-85 instructions).
   `&m_afUnk498`, 1 and 0 in registers, with a 0x110 frame (ours 0x100), so the
   search-vector add and several copies are scheduled differently. Splitting the
   search vector into a named offset or assigning it later made it worse.
+- `game/AJellyFishHarvester.cpp`: `Unk7F0E5FD8` (releases the last held
+  character) was written from the asm: 340 vs 341 instructions, 97.4% fuzzy
+  (was 14.1%). The value passed to `Unk7F1DFDFC` is a separate controller
+  pointer (the possessing player `m_pUnk2B8`, the character itself, or TNULL
+  when neither input branch runs), not the held character. What is left: the
+  original keeps `this + 0x10` (the ANTCharEntity base) in a register for the
+  bone lookup and `Unk7F084050`; a base-pointer local, explicit casts and an
+  inline helper did not reproduce it.
