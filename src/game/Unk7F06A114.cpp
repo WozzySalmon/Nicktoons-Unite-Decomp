@@ -44,8 +44,6 @@ extern const TFLOAT lbl_8004FE6C[];
 extern const TFLOAT lbl_8004FFA0[];
 extern const TFLOAT lbl_80050094[];
 extern const TFLOAT lbl_801984F0;
-extern const TFLOAT lbl_80050088[];
-extern const TFLOAT lbl_8005008C[];
 extern const TFLOAT lbl_80050420[];
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
@@ -244,43 +242,37 @@ void TUnk7F06A114::Unk7F06B158(const PProperties *a_pCameras)
 {
     TDList<PProperty>::Iterator it = a_pCameras->m_llProperties.IteratorBegin();
     TDList<PProperty>::Iterator itEnd = (PProperty *)a_pCameras->m_llProperties.End();
-    TINT iOffset = 0;
-    for (; it != itEnd; ++it) {
+    for (TINT i = 0; it != itEnd; ++it, i++) {
         const PProperties *pProperties = it->GetValue().GetProperties();
         TVector4 vTarget;
         TVector4 vEye;
-        TFLOAT fFov;
         TPString8 strType;
+        TFLOAT fFov;
         TINT iId;
         pProperties->GetOptionalPropertyValue(vTarget, s_strTarget.m_oString);
         pProperties->GetOptionalPropertyValue(vEye, s_strEye.m_oString);
         pProperties->GetOptionalPropertyValue(fFov, s_strFov.m_oString);
         pProperties->GetOptionalPropertyValue(strType, s_strType.m_oString);
         pProperties->GetOptionalPropertyValue(iId, s_strRegion.m_oString);
-        TUnk7F06A114Camera *pCamera = (TUnk7F06A114Camera *)((TUINT8 *)m_pCameras + iOffset);
-        pCamera->m_vTarget.Set(vTarget.x, vTarget.y, vTarget.z, lbl_80050088[0]);
-        pCamera->m_vEye.Set(vEye.x, vEye.y, vEye.z, lbl_80050088[0]);
-        pCamera->m_fFov = fFov * lbl_8005008C[0];
-        pCamera->m_iId = iId;
-        if (TStringManager::String8CompareNoCase(strType.GetString(), "fixed", -1) != 0) {
-            if (TStringManager::String8CompareNoCase(strType.GetString(), "freeni", -1) == 0)
-                pCamera->m_iType = 4;
-            else if (TStringManager::String8CompareNoCase(strType.GetString(), "free", -1) == 0)
-                pCamera->m_iType = 2;
-            else if (TStringManager::String8CompareNoCase(strType.GetString(), "staticni", -1) == 0)
-                pCamera->m_iType = 3;
-            else {
-                TINT iCompare = TStringManager::String8CompareNoCase(strType.GetString(), "static", -1);
-                if (iCompare == 0)
-                    pCamera->m_iType = 0;
-                else if (TStringManager::String8CompareNoCase(strType.GetString(), "ni", -1) == 0)
-                    pCamera->m_iType = 5;
-                else
-                    pCamera->m_iType = 1;
-            }
-        } else {
-            pCamera->m_iType = 1;
-        }
+        m_pCameras[i].m_vTarget.Set((const TVector3 &)vTarget);
+        m_pCameras[i].m_vEye.Set((const TVector3 &)vEye);
+        TFLOAT fRadians = fFov * 0.017453294f;
+        m_pCameras[i].m_fFov = fRadians;
+        m_pCameras[i].m_iId = iId;
+        if (TStringManager::String8CompareNoCase(strType.GetString(), "fixed", -1) == 0)
+            m_pCameras[i].m_iType = 1;
+        else if (TStringManager::String8CompareNoCase(strType.GetString(), "freeni", -1) == 0)
+            m_pCameras[i].m_iType = 4;
+        else if (TStringManager::String8CompareNoCase(strType.GetString(), "free", -1) == 0)
+            m_pCameras[i].m_iType = 2;
+        else if (TStringManager::String8CompareNoCase(strType.GetString(), "staticni", -1) == 0)
+            m_pCameras[i].m_iType = 3;
+        else if (TStringManager::String8CompareNoCase(strType.GetString(), "static", -1) == 0)
+            m_pCameras[i].m_iType = 0;
+        else if (TStringManager::String8CompareNoCase(strType.GetString(), "ni", -1) == 0)
+            m_pCameras[i].m_iType = 5;
+        else
+            m_pCameras[i].m_iType = 1;
         if (pProperties->GetProperty(s_strMulticam.m_oString) != TNULL) {
             TUnk7F06A114CameraBase *pChild = new TUnk7F06A114CameraBase();
             const PProperties *pChildProperties = pProperties->GetProperty(s_strMulticam.m_oString)->GetProperties();
@@ -288,11 +280,10 @@ void TUnk7F06A114::Unk7F06B158(const PProperties *a_pCameras)
             pChildProperties->GetOptionalPropertyValue(*(TQuaternion *)&pChild->m_vEye, s_strEye.m_oString);
             pChildProperties->GetOptionalPropertyValue(fFov, s_strFov.m_oString);
             pChildProperties->GetOptionalPropertyValue(pChild->m_iType, s_strType.m_oString);
-            pChild->m_fFov = fFov * lbl_8005008C[0];
+            pChild->m_fFov = fFov * 0.017453294f;
             pChild->m_iId = iId;
-            ((TUnk7F06A114Camera *)((TUINT8 *)m_pCameras + iOffset))->m_pChild = pChild;
+            m_pCameras[i].m_pChild = pChild;
         }
-        iOffset += 0x40;
     }
 }
 
