@@ -6,6 +6,7 @@
 #include "toshi/TRefCounted.h"
 #include "toshi/TRef.h"
 #include "toshi/TArray.h"
+#include "toshi/TSortedArray.h"
 #include "toshi/TDList.h"
 #include "toshi/TFile.h"
 #include "toshi/TFileLexerUTF8.h"
@@ -448,8 +449,22 @@ public:
     // OpenBarnyard's DefinitionBlock: a pooled name, sorted by its pointer,
     // and a counted block handler.
     struct DefinitionBlock {
+        DefinitionBlock() {}
+        DefinitionBlock(const TPString8 &a_rName, const TRef<PPropertyBlock> &a_rBlock)
+            : strName(a_rName), pBlock(a_rBlock)
+        {
+        }
+
         TPString8 strName;       // 0x0
         TRef<PPropertyBlock> pBlock; // 0x4
+    };
+
+    // OpenBarnyard's order: by the pooled name pointers.
+    struct DefinitionBlockSort {
+        TINT operator()(const DefinitionBlock &a_rcFirst, const DefinitionBlock &a_rcSecond) const
+        {
+            return a_rcFirst.strName.Compare(a_rcSecond.strName);
+        }
     };
 
     typedef TEmitter<PPropertyReader, PPropertyReaderParseError> Emitter;
@@ -499,7 +514,7 @@ public:
     TString8 m_strFileName;                // 0x4
     TFile *m_pFile;                        // 0x10
     TFileLexerUTF8 *m_pLexer;              // 0x14
-    TArray<DefinitionBlock> m_aDefinitionBlocks; // 0x18
+    TSortedArray<DefinitionBlock, DefinitionBlockSort> m_aDefinitionBlocks; // 0x18
     TBOOL m_bLoadComments;                 // 0x28
     TBOOL m_bAssertOnError;                // 0x2C
     TArray<TINT> m_aBlockLines;            // 0x30

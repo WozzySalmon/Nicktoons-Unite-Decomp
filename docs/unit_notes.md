@@ -17524,3 +17524,13 @@ does not keep `&vDirection` in a register across Normalise (one `mr` more
 here); six forms of the direction copy and three declaration orders gave
 the same code. TUnk7F054764.h (a stand-in AFXMeshHAL) is gone: the unit
 includes the real mesh headers.
+
+### PPropertyReader: AddDefinitionBlock (near-miss, 3 of 468) and the definition array
+
+m_aDefinitionBlocks is a `TSortedArray<DefinitionBlock, DefinitionBlockSort>`
+(see docs/toshi_engine.md); with it the destructor and fn_7F28A854 (the
+array's out-of-line destructor, renamed) verify. AddDefinitionBlock takes a
+reference to the array, declares `bNotUnique = TFALSE` before building the
+record (DefinitionBlock now has a default and a (name, block) constructor),
+then calls `Insert(FindInsertionPoint(...))`. Left: in the final store of the
+record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).

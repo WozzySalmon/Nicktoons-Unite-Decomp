@@ -217,3 +217,23 @@ compiles to `li rN,0; lwzx; ori|rlwinm; stwx` even for a constant bit, which
 identifies it in the original. `TFileLexerUTF8`'s flags at 0xE8 are a
 `TBitField<32>` (bit numbers `FLAG_COMMENTS` 0 to `FLAG_LOWERCASE` 3).
 
+
+## Sorted arrays (`TSortedArray<T, SortResults>`, toshi/TSortedArray.h)
+
+The game has a TArray kept sorted that none of the reference decomps has (the
+name is made up). Its destructor is emitted out of line for
+PPropertyReader's definition blocks (`fn_7F28A854`, now
+`_._t12TSortedArray2Z...`), and two Push copies are inlined:
+PPropertyReader::AddDefinitionBlock (by pooled name, as OpenBarnyard's
+`-strName.Compare(...)`) and AFloatHudElement::Unk7F01BE10 (by distance).
+- The search is T2SortedVector::FindInsertionPoint, but it calls
+  `-SortResults()(stored, new)` (the comparators are written in natural
+  order) and returns an iterator built with its default constructor, the
+  array pointer set before the index.
+- Its iterator has a member-by-member copy constructor (TArray::Iterator
+  must not: six near-misses elsewhere get worse with one).
+- Insert opens a gap: a full buffer is replaced by `new T[size +
+  max(1, grow)]`, the items before the gap copied forward and the rest one
+  place up, all three loops sharing one counter; otherwise the items move up
+  in place. The count is added in both branches.
+- The new item is stored through `(*this)[index]`.

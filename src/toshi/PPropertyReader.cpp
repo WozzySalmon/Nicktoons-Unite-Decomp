@@ -101,9 +101,13 @@ void PPropertyReader::Close()
     }
 }
 
+// Adds the block to the ones sorted by name (after any of the same name).
 void PPropertyReader::AddDefinitionBlock(TRef<PPropertyBlock> a_pBlock)
 {
-    // Not decompiled yet: the original is 0x750 bytes.
+    TSortedArray<DefinitionBlock, DefinitionBlockSort> &rBlocks = m_aDefinitionBlocks;
+    TBOOL bNotUnique = TFALSE;
+    DefinitionBlock oBlock(a_pBlock->m_strName, a_pBlock);
+    rBlocks.Insert(rBlocks.FindInsertionPoint(oBlock, bNotUnique), oBlock);
 }
 
 TBOOL PPropertyReader::Load(const TString8 &a_rcFileName, PProperties &a_rProperties, TBOOL a_bLowerCase)
