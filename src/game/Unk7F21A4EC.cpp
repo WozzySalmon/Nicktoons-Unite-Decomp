@@ -4,6 +4,7 @@
 #include <new>
 #include "game/TUnk7F2AECAC.h"
 #include "toshi/TMemory.h"
+#include "toshi/Helpers.h"
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/ALetterBoxHudElement.h"
@@ -166,6 +167,61 @@ void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     ((TVector2 *)&pUV[2])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk1C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk1C)->y);
     ((TVector2 *)&pUV[4])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->y);
     ((TVector2 *)&pUV[6])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk24)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk24)->y);
+}
+
+void TUnk7F21A4EC::Unk7F21ACAC(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV,
+                               TINT a_iShift)
+{
+    TUnk7F2AECAC *pEntry = m_apEntry[a_iIcon];
+    TFLOAT fWidth = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08);
+    TFLOAT fHeight = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
+    TFLOAT fX0 = 0.0f;
+    TFLOAT fY0 = 0.0f;
+    TFLOAT fX1 = 0.0f;
+    TFLOAT fY1 = 0.0f;
+    if (a_iFlipX != 0)
+        fX1 = fWidth;
+    else
+        fX0 = -fWidth;
+    if (a_iFlipY != 0)
+        fY1 = fHeight;
+    else
+        fY0 = -fHeight;
+    if (m_iUnkAC == 1)
+        m_apIcon[a_iIcon]->m_uiFlags |= 1;
+    TFLOAT *pXY = m_apIcon[a_iIcon]->m_pFloats54;
+    TFLOAT *pUV = m_apIcon[a_iIcon]->m_pFloats58;
+    TFLOAT fShift;
+    if (a_iShift != 0) {
+        fShift = m_fUnkA8 * 10.0f;
+        if (a_iIcon != 6)
+            fShift = -fShift;
+    } else {
+        fShift = 0.0f;
+    }
+    pXY[0] = fX0 + fShift;
+    pXY[1] = fY0;
+    pXY[2] = fX1 + fShift;
+    pXY[5] = fY1;
+    pXY[4] = fX0 + fShift;
+    pXY[3] = fY0;
+    pXY[6] = fX1 + fShift;
+    pXY[7] = fY1;
+    TVector2 aUV[4];
+    aUV[0].Set(m_apEntry[a_iIcon]->m_fUnk1C, m_apEntry[a_iIcon]->m_fUnk20);
+    aUV[1].Set(m_apEntry[a_iIcon]->m_fUnk24, m_apEntry[a_iIcon]->m_fUnk28);
+    aUV[2].Set(m_apEntry[a_iIcon]->m_fUnk34, m_apEntry[a_iIcon]->m_fUnk38);
+    aUV[3].Set(m_apEntry[a_iIcon]->m_fUnk2C, m_apEntry[a_iIcon]->m_fUnk30);
+    if (a_iSwapU != 0) {
+        TSwapValues(aUV[0], aUV[1]);
+        TSwapValues(aUV[2], aUV[3]);
+    }
+    if (a_iSwapV != 0) {
+        TSwapValues(aUV[0], aUV[2]);
+        TSwapValues(aUV[1], aUV[3]);
+    }
+    for (TINT i = 0; i < 4; i++)
+        ((TVector2 *)pUV)[i] = aUV[i];
 }
 
 void TUnk7F21A4EC::Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
