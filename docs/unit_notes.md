@@ -18241,3 +18241,15 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   (!(fC >= fA)) vDir = v0; } else if (!(fCross <= 0)) { if (!(fD >= fB))
   vDir = v1; }`; the old source used `y` instead of `z` in the cross product.
   The end uses a result variable for the navigator/motor branches.
+
+### AJellyFishSchedule: InitialiseClass verified
+
+- The task tables were wrong: ZapAttack's second task lasts 0.4 (not 0.2),
+  Recoil's 0.7 (not 0.3), and MoveToEntity's table has three pairs
+  (0x42, 0x43, then 0x0F for 10.0; the old `{0, 0}` third pair was invented).
+  Recoil passes the shared three-entry schedule list like ZapAttack (the old
+  call passed the name string). MoveTo takes the four-entry list
+  (0x2A, 0x2B, 0x29, 0x2E) and MoveToEntity the five-entry one that the
+  constructor also uses; the two names were swapped.
+- `Unk7F1C0358` still differs (41): see the note above; `&&`, a result flag
+  and `!(a > b)` forms of the timed test are further off.

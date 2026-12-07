@@ -16,11 +16,12 @@
 // of this unit's schedules.
 extern const TUnk7F1C2378Pair lbl_80197DF0 __asm__("lbl_80197DF0");
 
-// The int tables after the class name. The first is the constructor's
-// interrupt list, the other two are the task lists of the last two schedules.
+// The int tables after the class name: the schedule lists of the first two
+// schedules, then the five-entry list (the constructor's and
+// MoveToEntity's) and MoveTo's four-entry list.
 static const TINT s_aiAJellyFishScheduleTasks[3] = { 0x2B, 0x2A, 0x29 };
-static const TINT s_aiAJellyFishScheduleMoveToTasks[5] = { 0x2A, 0x2B, 0x29, 0x2E, 0x2D };
-static const TINT s_aiAJellyFishScheduleMoveToEntityTasks[4] = { 0x2A, 0x2B, 0x29, 0x2E };
+static const TINT s_aiAJellyFishScheduleMoveToEntityTasks[5] = { 0x2A, 0x2B, 0x29, 0x2E, 0x2D };
+static const TINT s_aiAJellyFishScheduleMoveToTasks[4] = { 0x2A, 0x2B, 0x29, 0x2E };
 
 TClass *AJellyFishSchedule::GetClass() const { return &ms_oClass; }
 TObject *AJellyFishSchedule::CreateTObject() { return new AJellyFishSchedule(); }
@@ -34,13 +35,13 @@ AJellyFish *AJellyFishSchedule::Unk7F0D5D20() const
 
 AJellyFishSchedule::AJellyFishSchedule()
 {
-    Unk7F1C17FC(1, s_aiAJellyFishScheduleMoveToTasks, 5);
+    Unk7F1C17FC(1, s_aiAJellyFishScheduleMoveToEntityTasks, 5);
 }
 
 void AJellyFishSchedule::InitialiseClass()
 {
-    static const TUnk7F1C2378Pair s_aAJellyFishScheduleZapTasks[2] = { {7, 0.0f}, {0x3D, 0.2f} };
-    static const TUnk7F1C2378Pair s_aAJellyFishScheduleRecoilTasks[2] = { {7, 0.0f}, {9, 0.3f} };
+    static const TUnk7F1C2378Pair s_aAJellyFishScheduleZapTasks[2] = { {7, 0.0f}, {0x3D, 0.4f} };
+    static const TUnk7F1C2378Pair s_aAJellyFishScheduleRecoilTasks[2] = { {7, 0.0f}, {9, 0.7f} };
     static const TUnk7F1C2378Pair s_aAJellyFishScheduleStunTasks[6] = {
         {7, 0.0f}, {0x3E, 2.3f}, {0x3F, 8.0f}, {0x40, 1.5f}, {0x41, 1.5f}, {0x45, 0.2f},
     };
@@ -48,15 +49,14 @@ void AJellyFishSchedule::InitialiseClass()
         {7, 0.0f}, {0x44, 0.2f}, {0x3F, 3.0f}, {0x40, 1.5f}, {0x41, 1.5f}, {0x45, 0.2f},
     };
     static const TUnk7F1C2378Pair s_aAJellyFishScheduleMoveTasks[2] = { {0x42, 0.0f}, {0x43, 0.0f} };
-    // The third pair is unused; the fourth belongs to a stripped inline function.
-    static const TUnk7F1C2378Pair s_aAJellyFishScheduleMoveEntityTasks[4] = {
-        {0x42, 0.0f}, {0x43, 0.0f}, {0, 0.0f}, {0x0F, 10.0f},
+    static const TUnk7F1C2378Pair s_aAJellyFishScheduleMoveEntityTasks[3] = {
+        {0x42, 0.0f}, {0x43, 0.0f}, {0x0F, 10.0f},
     };
 
     const void *pList = s_aiAJellyFishScheduleTasks;
     g_oUnk801286BC.m_iUnk0 = 0x29;
     g_oUnk801286BC.Get(0x29)->Unk7F1C27E4(0x29, s_aAJellyFishScheduleZapTasks, 2, pList, 3, "JellySchedule_ZapAttack");
-    g_oUnk801286BC.Get(0x2A)->Unk7F1C27E4(0x2A, s_aAJellyFishScheduleRecoilTasks, 2, "JellySchedule_Recoil", 3, "JellySchedule_Recoil");
+    g_oUnk801286BC.Get(0x2A)->Unk7F1C27E4(0x2A, s_aAJellyFishScheduleRecoilTasks, 2, pList, 3, "JellySchedule_Recoil");
     g_oUnk801286BC.Get(0x2B)->Unk7F1C27E4(0x2B, s_aAJellyFishScheduleStunTasks, 6, &lbl_80197DF0, 1, "JellySchedule_Stun");
     g_oUnk801286BC.Get(0x2C)->Unk7F1C27E4(0x2C, s_aAJellyFishScheduleTrampolineTasks, 6, &lbl_80197DF0, 1, "JellySchedule_Trampoline");
     g_oUnk801286BC.Get(0x2D)->Unk7F1C27E4(0x2D, s_aAJellyFishScheduleMoveTasks, 2, s_aiAJellyFishScheduleMoveToTasks, 4, "JELLYSCHEDULE_MoveTo");
