@@ -16784,3 +16784,4 @@ original's order. Not changed:
   (the range end splits `lbl_8004C944`, a 0xA-byte string, from the next
   unit's `"bad_alloc"` block at 0x8004C950), `.bss` 0x800E9100–0x800E9190
   (the three `ms_oClass` objects).
+- `game/APropGoddard.cpp` links from source. Its `.rodata` was 0x20 too long: `AWeaponUpgradeState.h` included `TUnk7F1D4124.h`, whose stripped inline members return "Jimmy", "Danny", "Timmy" and "Bob", so every unit including the state header wrote those strings. Only `AWeaponUpgradeState.cpp` and `Unk7F1D41B4.cpp` have them in the original; the include now sits in those two files (no unit's match count changed).

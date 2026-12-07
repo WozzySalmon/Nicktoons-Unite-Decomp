@@ -104,7 +104,6 @@ public:
     TINT m_iUnk7C;                // 0x7C: 1 once the screen is being left
 };
 
-#include "game/TUnk7F1D4124.h"
 // Free helpers in other units, named after their addresses.
 void Unk7F0111E8() __asm__("Unk7F0111E8__10AGameState");
 void Unk7F28FBE8(TFLOAT *a_pfValue) __asm__("fn_7F28FBE8");

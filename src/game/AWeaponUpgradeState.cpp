@@ -7,6 +7,7 @@
 // class header, then TTextureFactory.h's two HAL names.
 #include "toshi/TRenderName.h"
 #include "game/AWeaponUpgradeState.h"
+#include "game/TUnk7F1D4124.h"
 #include "game/AGameLoader.h"
 #include "game/AWeaponUpgradeInfoState.h"
 #include "toshi/TTextureFactory.h"

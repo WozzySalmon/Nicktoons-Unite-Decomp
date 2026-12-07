@@ -6,6 +6,7 @@
 // original's .rodata.
 #include "toshi/TRenderName.h"
 #include "game/AWeaponUpgradeState.h"
+#include "game/TUnk7F1D4124.h"
 #include "game/TUnk7F1D3A94.h"
 #include "game/TUnk7F1E20F8.h"
 #include "game/TUnk7F2AE940.h"
