@@ -16547,3 +16547,13 @@ original's order. Not changed:
   - Left: 1.5f and the 2^-31 random scale swap f27/f28 (which constant is
     hoisted out of both loops), and the random-vector call's `mr r3` order.
     The permuter can't parse `TVector4(...)` casts in this function.
+- `Unk7F084654` (slot 35, setup; 431 instructions) verifies. It finds the
+  "explosion01".."explosion04" bones, fixes up flags, builds the random
+  animations, and reads two rotations from `Unk7F083F24()` into 0x320 and
+  0x310 (now `TQuaternion m_qUnk320/m_qUnk310`; the constructor's
+  `lbl_8012EEC0` is the identity quaternion). Flag tests and clears must use
+  the bit-number helpers (`IsBitSet(1)`, `Set(2, TFALSE)`): their word index
+  stays a register, so the original reuses whatever register is known to be
+  0 (`stwx r0, r28, r11`) and loads the word with `lwzu`; the mask helpers
+  give direct `lwz`/`stw` and ~350 differences. The name-length test is
+  `GetString8().Length() > 0` (`srawi.`, the empty string in the null path).

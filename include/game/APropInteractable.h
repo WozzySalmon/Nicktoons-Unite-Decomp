@@ -10,6 +10,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TRef.h"
 #include "toshi/T2Array.h"
+#include "toshi/TQuaternion.h"
 
 class TUnk7F022F6C;
 class TUnk7F069E78;
@@ -210,8 +211,8 @@ public:
     TUnk7F022F6C *m_pAnimation304; // 0x304
     TFLOAT m_fUnk308; // 0x308: ghost alpha timer
     TUINT8 m_aUnk30C[4]; // 0x30C
-    TVector4 m_vUnk310; // 0x310
-    TVector4 m_vUnk320; // 0x320
+    TQuaternion m_qUnk310; // 0x310: a rotation read from the transform (Unk7F084654)
+    TQuaternion m_qUnk320; // 0x320: the same, read first
     TFLOAT m_fUnk330; // 0x330
     TFLOAT m_fUnk334; // 0x334
     TPString8 m_strUnk338; // 0x338

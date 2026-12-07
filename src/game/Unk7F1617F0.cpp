@@ -34,12 +34,16 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 #include "toshi/TMath.h"
+#include "game/AApplication.h"
+#include "game/TUnk7F022F6C.h"
+#include "game/ANamedAnimationSet.h"
 #include "game/AProjectileDebris.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
-extern const TVector4 lbl_8012EEC0 __asm__("lbl_8012EEC0");
+extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern TPString8 lbl_80196E78 __asm__("lbl_80196E78");
 extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
 extern TPString8 lbl_80196F64 __asm__("lbl_80196F64");
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
@@ -209,8 +213,8 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
       m_iUnk2D8(0),
       m_pAnimation304(TNULL),
       m_fUnk308(0.0f),
-      m_vUnk310(lbl_8012EEC0),
-      m_vUnk320(lbl_8012EEC0),
+      m_qUnk310(lbl_8012EEC0),
+      m_qUnk320(lbl_8012EEC0),
       m_fUnk330(1.0f),
       m_fUnk334(0.0f),
       m_pAnimation33C(TNULL),
@@ -752,6 +756,53 @@ void APropInteractable::Unk84(TINT a_iUnk)
         m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         m_iUnk24 = TUnk80197CFC::ms_iFlags & ~0x10;
     }
+}
+
+// Finds the explosion bones ("explosion01".."explosion04"), sets up the
+// model, builds the random animations, and reads the starting rotation.
+void APropInteractable::Unk7F084654()
+{
+    TString8 strName;
+    for (TINT i = 0; i < 4; i++) {
+        strName.Format("explosion0%d", i + 1);
+        m_aiBones34C[i] = m_pAnimD0->GetModelRef()->Unk7F05C16C(strName);
+        if (m_aiBones34C[i] != -1)
+            m_iUnk35C++;
+    }
+    if (m_iUnk35C == 0)
+        m_iUnk35C = 1;
+    if (!m_oFlags1D0.IsBitSet(1))
+        m_oFlags1D0.Set(2, TFALSE);
+    if (m_oFlags1D0.IsBitSet(0) && m_iType1D4 == 0)
+        m_oFlags1D0.Set(0, TFALSE);
+    if (m_oFlags1D0.IsBitSet(1)) {
+        if (m_iType1D4 == 0)
+            m_pAnimD0->GetModelRef()->Unk7F05C628();
+        if (m_iType1D4 == 1 && m_oFlags1D0.IsBitSet(0))
+            m_pFilter1F4->Unk7F05C628();
+    }
+    m_pAnimD0->GetModelRef()->Unk7F05D870();
+    m_pAnimD0->GetModelRef()->m_uiUnk14 &= ~8;
+    m_vUnk190 = m_vTranslation;
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    for (TINT i = 0; i < m_iUnk2BC; i++) {
+        m_apAnimations2F0[i] = new TUnk7F022F6C(&lbl_80197624);
+        TUnk7F023748 oVec;
+        TBOOL bResult = m_apAnimations2F0[i]->Unk7F02322C(&m_aAnimations2DC[i],
+                                                         m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+        if (bResult) {
+            pSet->Unk7F023B34(m_apAnimations2F0[i]);
+        } else {
+            delete m_apAnimations2F0[i];
+            m_apAnimations2F0[i] = TNULL;
+        }
+    }
+    m_pAnimation304 = Unk7F13E2C0(lbl_80196E78, 1.0f, 0);
+    if (m_strUnk338.GetString8().Length() > 0)
+        m_pAnimation33C = Unk7F13E2C0(m_strUnk338, 1.0f, 0);
+    TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
+    m_qUnk320.Unk7F293890(Unk7F083F24());
+    m_qUnk310.Unk7F293890(Unk7F083F24());
 }
 
 // Plays one of the random animations when its timer runs out.
