@@ -44,6 +44,12 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 ## Constructors, destructors, and by-value ABI
 
+- **A destructor that loads 0 into a saved register before its first call**
+  (`li r30,0` ... calls ... `stw r30,singleton@sda21`) runs member
+  destructors before the base's `ms_pSingleton = TNULL`: list members that
+  clear themselves (`T2SList`, `~T2SList() { Clear(); }`), not `Clear()`
+  calls written in the body (those leave `li r0,0` next to the store).
+  (game/Unk7F055728.cpp `_._12TUnk80195870`, game/Unk7F037D6C.cpp.)
 - **Constructors return `this`:** `m_p = new T; if (!m_p->Init()) return;`
   reuses `r3`.
 - **Member initialisation order:** Members are initialised in declaration order;
