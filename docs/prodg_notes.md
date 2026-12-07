@@ -1702,3 +1702,26 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `bdnz` loop that starts at the last element and steps down
   (`addi r9,rBase,3; stb; subi r9,r9,1`); a loop written backwards gives an
   indexed store instead.
+- **Unexplained zeroed stack words or a gap in the frame can be unused locals.**
+  An unused local with an inline constructor keeps its stack slot and its
+  constructor's stores (two `TDList<T>::Iterator`s: `stw r0,0x8(r1)` and
+  `0xc(r1)` with nothing reading them); an unused `TVector4` (empty
+  constructor) leaves only 16 bytes of frame. Look at sibling functions of
+  the same unit: Nicktoons Unite!'s regions reader has two unused vectors
+  exactly where the cameras reader keeps its target and eye.
+- **Constants passed to inline functions inside a loop end up in saved
+  registers.** `mat->SetTextureNum(3); mat->SetTexture(1, TNULL);` puts 3
+  and 0 in callee-saved registers before the loop (`li r21,3; li r22,0`);
+  the same stores written as `mat->m_iNumTex = 3;` load each constant with
+  `li r0` at its use. The `SetTexture(1, ...)` store also goes through the
+  array's address (`addi r9,r9,0x14; stw r22,4(r9)`).
+- **Copying x, y and z of a local vector through a reference keeps each
+  load after the previous store.** `dst.Set((const TVector3 &)v)` (an inline
+  that reads `a_rcVec.x` etc. and sets w to `1.0f`) gives `lfs x; stfs x;
+  lfs y; stfs y; ...`, still addressing the local through `r1`;
+  `dst.Set(v.x, v.y, v.z, 1.0f)` loads all three first. Through a helper
+  such as `v.AsVector3()` GCC keeps `&v` in a saved register instead.
+- **A product stored to a member: through a named local or not changes the
+  order.** `TFLOAT f = a * k; p[i].m_f = f;` loads `a` before the array
+  pointer (`lfs; lwz; fmuls; add; stfs`); `p[i].m_f = a * k;` loads the
+  pointer first and swaps later registers.
