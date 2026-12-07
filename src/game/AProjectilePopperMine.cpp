@@ -310,37 +310,30 @@ void AProjectilePopperMine::Unk06()
 
 void AProjectilePopperMine::Unk7F18870C()
 {
-    TUnk80195B70Inner *pSettings = TUnk80195B70::ms_pSingleton->m_pUnk0;
-    TFLOAT fUnk = m_iUnk58 == 0 ? pSettings->m_fUnk8 : pSettings->m_fUnkC;
+    TFLOAT fRange = m_iUnk58 == 0 ? TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk8
+                                  : TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnkC;
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vUnk10, &uiCount, 0, 0, 500, 0, fUnk);
-
-    ANTCharEntity *pOwner = static_cast<ANTCharEntity *>(m_pUnk7C);
-    TUINT32 i = 0;
-    TUINT32 iByte = 0;
-    while (i < uiCount) {
-        ANTWorldEntity *pEntity = apFound[iByte >> 3].m_pEntity;
-        if (pEntity != pOwner &&
-            pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
-            ANTCharEntity *p = static_cast<ANTCharEntity *>(pEntity);
-            TBOOL bOwnerFlag = pOwner->m_iUnk2B4 != 0;
-            TBOOL bHit = p->Unk7F0846BC() != 0;
-            TBOOL bHitFlag = p->m_iUnk2B4 != 0;
-            if (!((!bOwnerFlag && (bHit || !bHitFlag)) ||
-                  (bOwnerFlag && !bHit && !bHitFlag))) {
-                ; // the other combinations do nothing
-            } else if (!p->Unk7F084688()) {
-                if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
-                    Unk7F188B00();
+        &m_vUnk10, &uiCount, TNULL, 0, 500, 0, fRange);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (apFound[i].m_pEntity != m_pUnk7C &&
+            apFound[i].m_pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
+            ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
+            if ((static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 == 0 &&
+                 ((pChar->Unk7F0846BC() && pChar->m_iUnk2B4 != 0) ||
+                  pChar->GetClass()->IsA(&APlayerEntity::ms_oClass))) ||
+                (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 != 0 && pChar->Unk7F0846BC() &&
+                 pChar->m_iUnk2B4 == 0)) {
+                if (!apFound[i].m_pEntity->Unk7F084688()) {
+                    if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
+                        Unk7F188B00();
+                        return;
+                    }
+                    Unk7F1888E0();
                     return;
                 }
-                Unk7F1888E0();
-                return;
             }
         }
-        i++;
-        iByte += 8;
     }
 }
 
@@ -374,11 +367,8 @@ void AProjectilePopperMine::Unk7F188B00()
     m_oUnk6C.Unk7F1E187C();
     m_iUnk5C = 4;
 
-    TVector4 v8;
-    TVector4 v18;
-    v18.Multiply(TVector4::VEC_NEGY, 8.0f);
-    m_vUnk20 = v18;
-    v8 = v18;
+    TVector4 vVelocity = TVector4::VEC_NEGY * 8.0f;
+    m_vUnk20 = vVelocity;
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196F44, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }

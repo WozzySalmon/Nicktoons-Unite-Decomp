@@ -18673,3 +18673,11 @@ copies differ and are not merged (75-85 instructions).
   registers), and the model's TRef is a temporary. `Unk7F1F18F4` and
   `TUnk7F1F0768::Unk7F1F0C58` are still off: the original keeps the field
   in `f1` (the return register) from the load on.
+- AProjectilePopperMine `Unk7F188B00` verified (`TVector4 vVelocity =
+  VEC_NEGY * 8.0f; m_vUnk20 = vVelocity;`). `Unk7F18870C` rewritten from
+  the original (117 vs 117, 55 differ): each hit entity is re-read from
+  the result array; it triggers when the owner's `m_iUnk2B4` is 0 and the
+  target (slot 52 and `m_iUnk2B4 != 0`) or is a player, or when the owner's
+  is set and the target passes slot 52 with `m_iUnk2B4 == 0`, and slot 45
+  is 0. The draft's flag logic was different. Left: the original hoists the
+  two class-address high halves and `pChar + 0x18` into saved registers.
