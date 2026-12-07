@@ -1044,15 +1044,6 @@ public:
     TUINT8 m_aUnk24[0xC];
 };
 
-// The state block of a trail (0x30 bytes, cleared when made).
-struct TUnkTrailState {
-    TINT m_iOn;          // 0x0
-    TFLOAT m_fTimer;     // 0x4: counts down to the next sample
-    TUINT8 m_aUnk08[8];  // 0x8
-    TVector4 m_vUnk10;   // 0x10: the weighted mean of the steps between the samples
-    TVector4 m_vUnk20;   // 0x20: the last one long enough, flattened
-};
-
 // Per trail: the time between two samples and the weight lost per step.
 static const TFLOAT s_aTrailTimes[2][2] = { { 0.25f, 0.0f }, { 0.1f, 0.05f } };
 

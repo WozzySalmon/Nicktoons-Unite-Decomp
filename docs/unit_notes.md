@@ -18546,3 +18546,29 @@ copies differ and are not merged (75-85 instructions).
   loop body: that gives the original's `mr r8,r11` copy of the owner and the
   `0x60(r8)` load of `x`. With `rPos` outside the loop the owner is not
   copied (58 differ).
+- `TUnk7F0B2034::Unk7F0B2070` verified: the closest node is dropped when it
+  is outside the camera's frustum (`GetUnk4()->IsPointInsideFrustum`) or has
+  flag 0x100 (two `if`s, two stores); the draft tested `a_pPosition`. The
+  four field stores are written `FD4, FD0, FBC, FB8` to get the original's
+  `FB8, FD4, FBC, FD0` order. `m_pUnkFAC` is now `AAINode *`.
+- `Unk7F1B8028` (slot 6 of the AI update) verified, rewritten from the
+  original: per player (`*ppPlayer++`, which gives the load-then-increment
+  pointer walk) slot 81, `m_pUnk16C`, behaviour slot 27 on it, slot 94 or
+  `!(m_fUnk168 > 4)`, slot 117 set `m_afUnkE0[i]`; else
+  `!(m_afUnkE0[i] <= 0) && slot 117` (that form gives `cror un,eq,lt`; `> 0`
+  gives `ble`). Then `SetBit(3, bFound)`, the base call, `m_fUnkCC = IsSet(4)
+  == TTRUE ? slot 29 : 2`, `m_fUnkD0 = slot 29 + 2`, and `m_pUnk12C` cleared
+  when its slot 45 is non-zero.
+- `TUnk7F0B2034::Unk7F0B21B0` (302 vs 302, 31 differ), rewritten from the
+  original: camera vectors copied as in APlayerEntity's leader search, a
+  path vector, `FindComponent<AAIPathFinder>()->m_iUnk1C` with no null
+  test, the target's `m_apUnk298[0]->m_vUnk20` flattened, then per candidate:
+  same segment and no flag 0x100, the flattened direction to the target dot
+  that `>= -0.3`, outside the frustum, a path cheaper than `m_fUnkFD4`, and no
+  hit from `fn_7F062DA0` with a `TUnk7F0B2760` filter (0, 0, 1) built once
+  before the loop. `vDelta` declared before the loop and assigned (`vDelta =
+  a - b`) gives the original's three-copy temporaries; the collision
+  singleton is a local before the loop. Left: the original does not keep
+  `&vDir` in a saved register in the loop (`addi r4,r1,0x50` each time), so
+  its frame is 8 bytes and one register smaller. `TUnkTrailState` moved from
+  ANTCharEntity.cpp to ANTCharEntity.h for it.

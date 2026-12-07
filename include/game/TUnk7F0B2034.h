@@ -26,7 +26,7 @@ public:
 
     AAINetwork::ClosestNodes m_oNodes; // 0x0: the candidates
     AAINetwork::ClosestNodes::Iterator m_itCandidate; // 0xFA4: the next candidate
-    void *m_pUnkFAC;        // 0xFAC
+    AAINode *m_pUnkFAC;     // 0xFAC: the owner's closest node
     void *m_pUnkFB0;        // 0xFB0
     void *m_pUnkFB4;        // 0xFB4
     TBOOL m_bUnkFB8;        // 0xFB8: a search is active

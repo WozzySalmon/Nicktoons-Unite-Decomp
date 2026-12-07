@@ -9,7 +9,14 @@ class TUnk7F0BF9E4;
 class TVector4;
 class TUnk7F069E78;
 class TUnkRecordArray;
-struct TUnkTrailState;
+// The state block of a trail (0x30 bytes, cleared when made).
+struct TUnkTrailState {
+    TINT m_iOn;          // 0x0
+    TFLOAT m_fTimer;     // 0x4: counts down to the next sample
+    TUINT8 m_aUnk08[8];  // 0x8
+    TVector4 m_vUnk10;   // 0x10: the weighted mean of the steps between the samples
+    TVector4 m_vUnk20;   // 0x20: the last one long enough, flattened
+};
 class TUnkTrailNode;
 
 // A character entity (0x2E0 bytes): the player entities, the enemies and
