@@ -1659,3 +1659,18 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Block order of a two-value tail:** `if (!a || !b) return 1; return 2;` puts
   `li r3, 1; b end` before `li r3, 2`; `if (a && b) return 2; return 1;` and the
   `?:` form put the 2 first and save an instruction.
+
+## An int constant converted to float at run time
+
+- `li r0,32; xoris r0,r0,0x8000; ... lfd; fsub; frsp` converts a constant
+  int at run time. A literal, or a variable whose value CSE can see in the
+  same block, is folded to a float constant (and a bit cast of it to an int
+  constant). The original's form is an int local set once (`TINT iPage =
+  32;`) before a loop and converted after it: CSE loses the value at the
+  loop, and the later constant propagation cannot simplify a conversion, so
+  reload rematerialises the `li`. Assigning one variable several times
+  keeps it in a saved register instead (no rematerialised `li`). Nicktoons
+  Unite!'s particle manager start-up (the page shift from `(TFLOAT)iPage`).
+- `new Block[n]` where `Block` is a struct of 32 elements with a
+  constructor builds with two nested loops (one per block, a `bdnz` over 32
+  inside); `new T[n][32]` builds with one flat loop of `n * 32`.
