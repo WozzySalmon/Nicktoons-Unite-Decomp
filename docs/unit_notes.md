@@ -17503,3 +17503,24 @@ test); each mesh loop has its own counter. Left: the loop registers are
 numbered one higher in the original (`lwzx r9,r8,r9` loads the mesh over
 the array base); a mesh temporary, a LOD pointer and an inline helper for
 the loops change nothing.
+
+### AMultiViewportManager: fn_7F054764 (near-miss, same code apart from registers)
+
+The normal custom render callback. It starts from lbl_80195864's colours
+blended `a + ((b - a) * (TINT)(1.0f * 255.0f) >> 8)` (a float blend amount:
+with a literal 255 GCC uses shift-and-subtract instead of `mulli`, and the
+`255.0f` load is what keeps f30 = 255.0 for the later conversions). The
+instance's ambient (m_vUnk60), sun (m_vUnk80, direction m_vUnk70 into the
+light direction matrix) and extra (m_vUnk50, added and clamped with
+TMath::Round and TMath::Clip) colours override them; then the light colour
+matrix, the context's ambient colour, the scaled model-view matrix, and a
+material pick per mesh: skin meshes take AModelInstance 0x98[4]'s material,
+effects meshes the same, with 0x98[5]'s first texture as their second
+texture and m_fUnkB0 as AFXMaterialHAL::m_fUnk98 when the two differ.
+Class tests are `IsExactly` (the class address loads before the call) and
+the world and skin flags are cleared before the first test. Left: the
+original keeps the model in r31 and the skeleton in r29 (swapped here), and
+does not keep `&vDirection` in a register across Normalise (one `mr` more
+here); six forms of the direction copy and three declaration orders gave
+the same code. TUnk7F054764.h (a stand-in AFXMeshHAL) is gone: the unit
+includes the real mesh headers.
