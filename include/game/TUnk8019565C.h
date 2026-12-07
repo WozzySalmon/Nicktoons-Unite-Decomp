@@ -231,7 +231,9 @@ public:
     TFLOAT m_fUnkFC;     // 0xFC: the weapon icon's colour, 0 to 1
     TFLOAT m_fUnk100;    // 0x100
     TFLOAT m_fUnk104;    // 0x104
-    TUINT8 m_aUnk108[0xC]; // 0x108..0x113
+    TFLOAT m_fUnk108;    // 0x108: the character icon's colour when the slot is empty
+    TFLOAT m_fUnk10C;    // 0x10C
+    TFLOAT m_fUnk110;    // 0x110
     TFLOAT m_fUnk114;    // 0x114
     TFLOAT m_fUnk118;    // 0x118
     TFLOAT m_fUnk11C;    // 0x11C

@@ -17,7 +17,7 @@ class TUnk7F20B2E8 : public TUnk7F20DA24 {
 public:
     TUnk7F20B2E8() __asm__("fn_7F20B2E8");
     virtual ~TUnk7F20B2E8();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F20BBBC");
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Unk13();
 
     void Unk7F20BBA8(TUINT32 a_uiColour);

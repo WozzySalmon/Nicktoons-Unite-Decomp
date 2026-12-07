@@ -1267,6 +1267,34 @@ TUnk7F20B2E8::~TUnk7F20B2E8()
     }
 }
 
+void TUnk7F20B2E8::Tick(TFLOAT a_fDeltaTime)
+{
+    if (m_pUnkB4) {
+        TINT iCharacter = m_pUnkB4->m_iUnk314;
+        if (iCharacter != 4) {
+            if (m_iUnkB8 != iCharacter) {
+                TUINT32 uiColour = TUnk80195D14::ms_pSingleton->Unk7F1C7440(iCharacter);
+                Unk7F20BBA8(uiColour);
+                if (m_pUnkC4->m_iUnk4C == 0)
+                    m_pUnkC4->Unk7F20DC74(1, uiColour, 0);
+            }
+            if (!m_pUnkD0->IsVisible())
+                m_pUnkD0->Show();
+            if (!m_pUnkC4->IsVisible())
+                m_pUnkC4->Show();
+            if (!m_pUnkC8->IsVisible())
+                m_pUnkC8->Show();
+        } else {
+            TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
+            m_pUnkBC->m_oPicture.SetRGB(pBlock->m_fUnk108, pBlock->m_fUnk10C, pBlock->m_fUnk110);
+            if (m_pUnkD0->IsVisible() == TTRUE)
+                m_pUnkD0->SetFlag(1, TFALSE);
+        }
+        m_iUnkB8 = iCharacter;
+    }
+    TUnk7F20DA24::Tick(a_fDeltaTime);
+}
+
 void TUnk7F20B2E8::Unk7F20BBA8(TUINT32 a_uiColour)
 {
     if (m_pUnkBC)
@@ -1560,8 +1588,43 @@ void TUnk7F20C4B8::Unk7F20CD88(TUINT32 a_uiColour)
 TUnk7F20B0CC::TUnk7F20B0CC(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex)
     : TUnk7F203F38((TINT)a_pOwner, a_szName)
 {
-    m_pOwner = a_pOwner;
+    m_pOwner = (APlayerEntity *)a_pOwner;
     m_iIndex = a_iIndex;
+}
+
+// The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
+// this unit cannot include): flashes it.
+void Unk7F01D4EC(TINT a_pHud) __asm__("Unk7F01D4EC__12TUnk7F01D234");
+void Unk7F01D518(TINT a_pHud, TINT a_iFlag) __asm__("Unk7F01D518__12TUnk7F01D234i");
+
+void TUnk7F20B0CC::Tick(TFLOAT a_fDeltaTime)
+{
+    if (m_pOwner) {
+        Unk7F204564(m_iIndex, (TFLOAT)m_pOwner->m_iUnk2E4 / (TFLOAT)m_pOwner->m_iUnk2E0);
+        TFLOAT fEnergy = (TFLOAT)m_pOwner->m_iUnk2E4;
+        TFLOAT fMax = (TFLOAT)m_pOwner->m_iUnk2E0;
+        TBOOL bBelowHalf = fEnergy < fMax * 0.5f;
+        TBOOL bBelowQuarter = fEnergy < fMax * 0.25f;
+        if (m_iUnkD8 == 1) {
+            if (bBelowHalf == TTRUE) {
+                Unk7F01D4EC(m_pOwner->m_iUnk310);
+                Unk7F01D518(m_pOwner->m_iUnk310, 1);
+                m_iUnkD8 = 0;
+            }
+        } else if (bBelowHalf == TFALSE) {
+            m_iUnkD8 = 1;
+        }
+        if (m_iUnkD4 == 1) {
+            if (bBelowQuarter == TTRUE) {
+                Unk7F01D4EC(m_pOwner->m_iUnk310);
+                Unk7F01D518(m_pOwner->m_iUnk310, 1);
+                m_iUnkD4 = 0;
+            }
+        } else if (bBelowQuarter == TFALSE) {
+            m_iUnkD4 = 1;
+        }
+        TUnk7F203F38::Tick(a_fDeltaTime);
+    }
 }
 
 TUnk7F20B0CC::~TUnk7F20B0CC()

@@ -17063,3 +17063,13 @@ original's order. Not changed:
   0x190) and `Unk7F20AF50` (the count from TUnk80195D0C, flashing when it
   changed) verify; the text goes through `m_pUnkB8->GetText()` (the
   address computed before the width call), as in TUnk7F20CD9C.
+- `game/Unk7F202744.cpp`: `TUnk7F20B0CC` (a player's energy icon, 0xDC
+  bytes; its owner is an `APlayerEntity`) Tick verifies: it sets the bar
+  to energy/max (0x2E4/0x2E0) and flashes the player's camera HUD element
+  (0x310, `TUnk7F01D234`, called by symbol: ACamera.h cannot be included
+  here) once each time the energy falls below half and below a quarter
+  (flags 0xD8, 0xD4). The "below half" flag is computed first (with the
+  quarter one first the two flags swap registers). `TUnk7F20B2E8`'s Tick
+  verifies too (the character's colour from TUnk80195D14 when it changes,
+  shows its pictures; for character 4 the empty-slot colour from huddata
+  block 0's 0x108).
