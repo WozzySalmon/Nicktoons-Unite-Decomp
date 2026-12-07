@@ -1,6 +1,7 @@
 // Unit 0x7F1948BC-0x7F1974E8: the weapon-state manager (the singleton at
 // lbl_80195C40) and AWeaponPhaseShift.
 #include <new>
+#include "game/TUnk80197CFC.h"
 #include "toshi/TString8.h"
 #include "toshi/T2RedBlackTree.h"
 #include "game/AWeaponPhaseShift.h"
@@ -19,7 +20,6 @@
 #include "toshi/TModel.h"
 #include "toshi/TStringManager.h"
 
-extern TINT lbl_80197CFC __asm__("lbl_80197CFC");
 
 TDEFINE_CLASS(AWeaponPhaseShift, AWeapon, 0x10000, 4);
 
@@ -129,7 +129,7 @@ void AWeaponPhaseShift::Unk7F19725C(TINT a_iMode)
         return;
     }
     ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-    ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = lbl_80197CFC | 0x188;
+    ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x188;
 }
 
 void AWeaponPhaseShift::Unk7F1972AC(TINT a_iMode)
