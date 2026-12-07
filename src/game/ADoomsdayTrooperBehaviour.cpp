@@ -7,16 +7,17 @@
 #include "game/TUnk80195AFC.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "toshi/Defines.h"
+#include "toshi/TTextureFactory.h"
 
 TClass *ADoomsdayTrooperBehaviour::GetClass() const { return &ms_oClass; }
 TObject *ADoomsdayTrooperBehaviour::CreateTObject() { return new ADoomsdayTrooperBehaviour(); }
 TObject *ADoomsdayTrooperBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ADoomsdayTrooperBehaviour(); }
 
-ADoomsdayTrooperBehaviour::ADoomsdayTrooperBehaviour() : m_iUnk120(0) {}
-ADoomsdayTrooperBehaviour::~ADoomsdayTrooperBehaviour() {}
-
 void ADoomsdayTrooperBehaviour::InitialiseClass() { g_oUnk801283F8.Unk7F1C296C(); }
 void ADoomsdayTrooperBehaviour::DeinitialiseClass() { g_oUnk801283F8.Unk7F1C29DC(); }
+
+ADoomsdayTrooperBehaviour::ADoomsdayTrooperBehaviour() : m_iUnk120(0) {}
+ADoomsdayTrooperBehaviour::~ADoomsdayTrooperBehaviour() {}
 
 void ADoomsdayTrooperBehaviour::Unk7F1B7760()
 {
@@ -53,8 +54,7 @@ void ADoomsdayTrooperBehaviour::Unk7F1B7760()
 
 TINT ADoomsdayTrooperBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->m_iUnk430++;
-    static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->m_fUnk42C = 1.5f;
+    static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->m_oUnk42C.Restart();
     GetEnemy()->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
     return 0;
 }
@@ -240,6 +240,8 @@ void ADoomsdayTrooperBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
         m_fUnk18 = 1.0f;
     }
 }
+
+TSTRIPPED TFLOAT ADoomsdayTrooperBehaviour::UnkStripped() { return -1.0f; }
 
 TUnk7F1C2928 g_oUnk801283F8;
 

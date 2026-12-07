@@ -859,7 +859,7 @@ config.libs = [
             Object(NonMatching, "game/APropSprinkler.cpp"),
             Object(NonMatching, "game/AWeaponGhostWail.cpp"),
             Object(NonMatching, "game/AWeaponPhaseShift.cpp"),
-            Object(NonMatching, "game/ADoomsdayTrooperBehaviour.cpp"),
+            Object(Matching, "game/ADoomsdayTrooperBehaviour.cpp"),
             Object(NonMatching, "game/APropShakable.cpp"),
             Object(NonMatching, "game/AJellyFish.cpp"),
             Object(NonMatching, "game/Unk7F129738.cpp"),

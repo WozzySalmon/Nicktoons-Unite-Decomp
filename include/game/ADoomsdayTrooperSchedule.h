@@ -8,6 +8,25 @@
 // are described beyond ANTWorldEntity's 0xD0 bytes.
 class TUnk7F0D2468Entity : public ANTWorldEntity {
 public:
+    // A timer and how many times it was restarted (ADoomsdayTrooper's
+    // m_fUnk43C/m_iUnk440, seen from 0x10 into the trooper).
+    struct TUnk42C {
+        TFLOAT m_fTime; // 0x0
+        TINT m_iCount;  // 0x4
+        void Clear()
+        {
+            m_fTime = 0.0f;
+            m_iCount = 0;
+        }
+        // ADoomsdayTrooperBehaviour::Unk7F0C1E2C: the constant inside the
+        // inline is loaded after the count's store, as in the original.
+        void Restart()
+        {
+            m_iCount++;
+            m_fTime = 1.5f;
+        }
+    };
+
     // The two resets of schedule id 0x35 (ADoomsdayTrooper's slot 11 clears
     // the same four fields). The original reads m_pUnk0C once for each.
     void ClearUnk3AC()
@@ -15,19 +34,14 @@ public:
         m_iUnk3AC = -1;
         m_iUnk280 = 0;
     }
-    void ClearUnk42C()
-    {
-        m_fUnk42C = 0.0f;
-        m_iUnk430 = 0;
-    }
+    void ClearUnk42C() { m_oUnk42C.Clear(); }
 
     TUINT8 m_aUnkD0[0x280 - 0xD0]; // 0xD0..0x27F
     TINT m_iUnk280;                // 0x280
     TUINT8 m_aUnk284[0x3AC - 0x284]; // 0x284..0x3AB
     TINT m_iUnk3AC;                // 0x3AC
     TUINT8 m_aUnk3B0[0x42C - 0x3B0]; // 0x3B0..0x42B
-    TFLOAT m_fUnk42C;              // 0x42C
-    TINT m_iUnk430;                // 0x430
+    TUnk42C m_oUnk42C;             // 0x42C
     TUINT8 m_aUnk434[0x440 - 0x434]; // 0x434..0x43F
     TINT m_iUnk440;                // 0x440
 };

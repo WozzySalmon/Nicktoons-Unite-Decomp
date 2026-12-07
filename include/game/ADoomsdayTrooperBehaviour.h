@@ -23,6 +23,9 @@ public:
 
     virtual void Unk7F1B7760(); // slot 14
     virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
+    // Stripped from the game; only its -1.0f is left at the end of the
+    // unit's float constants.
+    static TFLOAT UnkStripped() TSTRIPPED;
     virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual TBOOL Unk7F1B9CA0(); // slot 39
     virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget); // slot 40

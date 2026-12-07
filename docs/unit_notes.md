@@ -16382,3 +16382,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   are called with `crclr`, so they return a one-word iterator by value (a
   `Begin() const`), not copy helpers; needs the list types reworked.
 - The fn_7F05724C miss is `TCameraObject`'s size (0x84 vs 0x90), left alone.
+
+## ADoomsdayTrooperBehaviour (0x7F0D1874-0x7F0D2468) — linked
+
+- All 22 functions match; linked as Matching.
+- `Unk7F0C1E2C`: the two words at 0x42C/0x430 of the schedule's entity view
+  (`TUnk7F0D2468Entity`, i.e. ADoomsdayTrooper's `m_fUnk43C`/`m_iUnk440` seen
+  from 0x10 into it) are one struct, `TUnk42C {m_fTime, m_iCount}`, with
+  inline `Clear()` (the schedule's `ClearUnk42C`) and `Restart()` (count one,
+  timer 1.5). The call through the inline gives the original's
+  `addi r11, r10, 0x42c` and the late load of 1.5 (the permuter's hint was an
+  inline function returning the constant).
+- `.rodata`: needs `toshi/TTextureFactory.h` (the two texture HAL strings) and
+  a `TSTRIPPED` function returning -1.0f after `Unk7F1B7740` (the last float).
+  `InitialiseClass`/`DeinitialiseClass` come before the constructor.
