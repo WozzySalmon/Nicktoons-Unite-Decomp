@@ -12,6 +12,7 @@
 #include "game/TUnk80195864.h"
 #include "game/TUnk7F055258.h"
 #include "game/AApplication.h"
+#include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk80195670.h"
 #include "toshi/TMath.h"
 #include "toshi/TRenderInterface.h"
@@ -30,7 +31,7 @@ extern TINT lbl_80197304 __asm__("lbl_80197304");
 extern TINT lbl_80197308 __asm__("lbl_80197308");
 extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
-extern void *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
 extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
 extern TMatrix44 lbl_8010D9D0 __asm__("lbl_8010D9D0");
 extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
@@ -220,7 +221,33 @@ void AMultiViewportManager::Unk7F0551C0()
 
 void AMultiViewportManager::Unk7F055258()
 {
-    // Not decompiled yet: the original is 0x228 bytes.
+    TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
+    for (TINT i = 0; i < m_iUnk68; i++) {
+        TViewport *pViewport = m_apViewports[i];
+        TCameraObject *pCamera = m_apCameras[i];
+        pViewport->AllowDepthClear(TTRUE);
+        AFreeCamera *pFreeCamera = TUnk7F01FCE8::GetSingleton()->GetCamera(i);
+        TMatrix44 oMatrix = pFreeCamera->GetMatrix();
+        pViewport->m_pRenderCtx->m_pCamera = m_apCameras[i];
+        oMatrix.SetTranslation(pFreeCamera->GetMatrix().GetTranslation());
+        Unk7F055488(pCamera, oMatrix, *pFreeCamera);
+        TRenderContext *pOldContext = pRenderer->GetCurrentContext();
+        pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
+        pRenderer->m_oMatrixStack.Unk7F055528();
+        pRenderer->m_oMatrixStack.Top().Identity();
+        pViewport->m_pRenderCtx->m_AmbientColor.Set(s_oAMultiViewportManagerColour.x, s_oAMultiViewportManagerColour.y,
+                                                    s_oAMultiViewportManagerColour.z, 0.0f);
+        pViewport->Begin();
+        pCamera->Render();
+        pRenderer->m_oMatrixStack.Unk7F055548(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
+        pViewport->m_pRenderCtx->m_pCamera = pCamera;
+        lbl_801958A0->Unk7F05FE2C();
+        ATerrainInterface::GetSingleton()->Unk7F046804();
+        pRenderer->GetCurrentContext()->SetModelViewMatrix(pRenderer->GetCurrentContext()->m_oWorldViewMatrix);
+        lbl_80195DF0->Unk7F21F6E0();
+        pRenderer->m_oMatrixStack.Pop();
+        pViewport->End();
+    }
 }
 
 TINT AMultiViewportManager::Unk7F055480() const { return m_iUnk70; }
