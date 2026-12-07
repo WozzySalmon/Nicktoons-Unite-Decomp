@@ -5,42 +5,25 @@
 #include "toshi/TVector4.h"
 #include "toshi/T2Array.h"
 #include "game/TUnk7F0958F0.h"
+#include "game/TUnkSingletonBase.h"
+#include "game/TUnk7F1DF694.h"
+#include "toshi/TArray.h"
 
 class APlayerEntity;
 class ANTWorldEntity;
 
-// The object at the players' 0x2B0 (its size is unknown). It holds four
-// (flag, effect) pairs from 0x0 and a mode at 0x24; TUnk7F1DF694::Unk7F1DFD80 sets the
-// mode and, when it changes, passes each flagged effect one of two floats
-// (fn_7F22C340).
-class TUnk80195D142B0 {
-public:
-    void Unk7F1DFD80(TINT a_iMode) __asm__("Unk7F1DFD80__12TUnk7F1DF694i");
-    // AGiantClam passes the target and a grab/release flag.
-    void Unk7F1DFDFC(ANTWorldEntity *a_pTarget, TINT a_iUnk) __asm__("Unk7F1DFDFC__12TUnk7F1DF694ii");
-    // TUnk7F1DF694::Unk7F1DF8B0 (its per-frame update).
-    void Unk7F1DF8B0() __asm__("fn_7F1DF8B0");
-
-    TUINT8 m_aUnk00[0x24];
-    TINT m_iMode; // 0x24
-};
-
 // The players and their controllers: the object in lbl_80195D14 (its unit
 // is not decompiled yet). Only the members decompiled units use.
-// One player's claim slots, 0x90 bytes apart: TUnk7F0958F0 is 0x84 bytes
-// here and is followed by 0xC unknown bytes, as in AEnemy's copy at 0x310.
-struct TUnk80195D14Slots {
-    TUnk7F0958F0 m_oSlots;  // 0x00
-    TUINT8 m_aUnk84[0xC];   // 0x84..0x8F
-};
-
 struct TUnk80195D14Device {
     TINT m_iUnk0; // Unk7F027DA8
     TINT m_iUnk4; // Unk7F027DA0Dev
 };
 
-class TUnk80195D14 {
+// 0x320 bytes (16-aligned); its vtable pointer, at 0x310, holds only the
+// destructor.
+class TUnk80195D14 : public TUnkSingletonBaseD<TUnk80195D14> {
 public:
+    virtual ~TUnk80195D14();
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
     // Returns TTRUE when a player was told (fn_7F0A2758).
     TBOOL Unk7F1C7358();
@@ -60,8 +43,9 @@ public:
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     // Walks m_apPlayers and returns the first one whose slot 81 succeeds.
     APlayerEntity *Unk7F1C73CC();
-    void Unk7F1C5D64(TObject *a_pObject, TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2,
-                     void *a_pEntry, TINT a_iUnk3, TINT a_iIndex) __asm__("fn_7F1C5D64");
+    // Gives player a_iPlayer the device and slot a_iSlot (TUnk801956B4's
+    // command entries: 0x10, 0x14 and 0x18).
+    void Unk7F1C5D64(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_iSlot, TINT a_iUnk18);
     // The character (APlayerEntity's 0x314) of the player on a controller, or 4.
     TINT Unk7F1C6990(TINT a_iController);
     // The colour of a character (the table at 0x30C).
@@ -106,7 +90,17 @@ public:
     // index test is in AFlyThroughState::OnInsertion).
     APlayerEntity *GetPlayer(TINT a_iIndex) const { return (a_iIndex <= 3) ? m_apPlayers[a_iIndex] : TNULL; }
 
-    TUINT32 m_uiUnk00;
+    // The index of the m_aUnk2DC entry holding a_iPlayer, or 4 (inline: the
+    // destructor truncates the result once, after the loop).
+    TUINT8 FindUnk2DC(TINT a_iPlayer) const
+    {
+        for (TUINT8 i = 0; i <= 3; i++) {
+            if (m_aUnk2DC[i] == a_iPlayer)
+                return i;
+        }
+        return 4;
+    }
+
     // A T2Array: indexing it with a variable computes the array's address
     // before the index (lwzx base, index), unlike a plain array.
     T2Array<APlayerEntity *, 4> m_apPlayers; // 0x4
@@ -117,16 +111,15 @@ public:
     TUINT8 m_aUnk44[0x60 - 0x44];
     // 0x60: per player, the slots around that player that enemies claim
     // (AAIBehaviour::Unk7F1B79E8).
-    T2Array<TUnk80195D14Slots, 4> m_aUnk60;
+    T2Array<TUnk7F0958F0, 4> m_aUnk60;
     T2Array<TINT, 4> m_aiUnk2A0;   // 0x2A0: which of the four slots Unk7F1C6A7C has given out
-    TUnk80195D142B0 m_Unk2B0;      // 0x2B0
-    TUINT8 m_aUnk2D8[0x2E0 - 0x2D8];
+    TUnk7F1DF694 m_Unk2B0;        // 0x2B0
+    T2Array<TUINT8, 4> m_aUnk2DC;  // 0x2DC: Unk7F1C5D64 stores the player index here
     TINT m_iUnk2E0;                // 0x2E0: the player whose nearby AI nodes Unk7F1C63F8 marks next
     TFLOAT m_fUnk2E4;              // 0x2E4: time left before the next marking
     TUINT8 m_aUnk2E8[0x2F0 - 0x2E8];
     TVector4 m_vecUnk2F0;          // 0x2F0: APropSectionRespawnPoint's slot 43 copies its spawn position here
-    TUINT8 m_aUnk300[0xC];         // 0x300..0x30B
-    TINT *m_piUnk30C;              // 0x30C: the characters' colours (Unk7F1C7440)
+    TArray<TINT> m_aColours;       // 0x300: the characters' colours (Unk7F1C7440)
 
     static TUnk80195D14 *ms_pSingleton __asm__("lbl_80195D14");
 };

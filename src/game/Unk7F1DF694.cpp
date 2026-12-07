@@ -61,7 +61,7 @@ TUnk7F1DF694::TUnk7F1DF694()
     m_pEmitter = TNULL;
     TUnk7F1DF694Slot *pSlot = m_aSlots;
     for (TINT i = 0; i < 4; i++, pSlot++) {
-        pSlot->m_iId = 0;
+        pSlot->m_pEntity = TNULL;
         pSlot->m_pParticle = TNULL;
     }
 }
@@ -95,14 +95,14 @@ void TUnk7F1DF694::Unk7F1DF754(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_i
         pParticle->m_vUnk10 = vPosition;
         Unk7F1DF6DC(pParticle, a_iCharacter + 1);
     }
-    m_aSlots[a_iSlot].m_iId = (TINT)a_pEntity;
+    m_aSlots[a_iSlot].m_pEntity = a_pEntity;
 }
 
 void TUnk7F1DF694::Unk7F1DF864(TINT a_iSlot)
 {
     TUnk7F1DF694Slot *pSlot = &m_aSlots[a_iSlot];
-    if (pSlot->m_iId != 0) {
-        pSlot->m_iId = 0;
+    if (pSlot->m_pEntity != TNULL) {
+        pSlot->m_pEntity = TNULL;
         if (pSlot->m_pParticle != TNULL)
             Unk7F1DF6DC(pSlot->m_pParticle, 0);
     }
@@ -112,7 +112,7 @@ void TUnk7F1DF694::Unk7F1DF8B0()
 {
     TFLOAT fMaxTilt = s_fMaxTilt7F1D9410;
     for (TINT i = 0; i < 4; i++) {
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_aSlots[i].m_iId;
+        ANTWorldEntity *pEntity = m_aSlots[i].m_pEntity;
         if (pEntity == TNULL)
             continue;
         AParticle *pParticle = m_aSlots[i].m_pParticle;
@@ -203,19 +203,18 @@ void TUnk7F1DF694::Unk7F1DFD80(TINT a_iOn)
     if (a_iOn != m_iOn) {
         m_iOn = a_iOn;
         for (TINT i = 0; i < 4; i++) {
-            if (m_aSlots[i].m_iId != 0) {
+            if (m_aSlots[i].m_pEntity != TNULL) {
                 m_aSlots[i].m_pParticle->SetAlpha(m_iOn != 0 ? 1.0f : 0.0f);
             }
         }
     }
 }
 
-void TUnk7F1DF694::Unk7F1DFDFC(TINT a_iId, TINT a_iOn)
+void TUnk7F1DF694::Unk7F1DFDFC(ANTWorldEntity *a_pEntity, TINT a_iOn)
 {
     for (TINT i = 0; i < 4; i++) {
-        if (m_aSlots[i].m_iId != 0 && m_aSlots[i].m_iId == a_iId)
+        if (m_aSlots[i].m_pEntity != TNULL && m_aSlots[i].m_pEntity == a_pEntity)
             m_aSlots[i].m_pParticle->SetAlpha(a_iOn != 0 ? 1.0f : 0.0f);
     }
 }
 
-TUnk7F1DF694::~TUnk7F1DF694() {}

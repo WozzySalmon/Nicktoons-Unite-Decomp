@@ -294,7 +294,7 @@ void TUnk801956B4::Unk7F02ED38(TINT a_iUnk)
                 TObject *pObject = copy.m_pUnk0C;
                 TClass *pClass = pObject->GetClass();
                 if (pClass->IsA(&TInputDeviceController::ms_oClass) != 0) {
-                    TUnk80195D14::ms_pSingleton->Unk7F1C5D64(copy.m_pUnk0C, p->m_i10, p->m_i14, p->m_i18, p, copy.m_iCommand, it.m_iIndex);
+                    TUnk80195D14::ms_pSingleton->Unk7F1C5D64((TInputDevice *)copy.m_pUnk0C, p->m_i10, p->m_i14, p->m_i18);
                 }
             }
             p->m_i18 = 0;

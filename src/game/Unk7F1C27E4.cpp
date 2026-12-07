@@ -523,7 +523,7 @@ APlayerEntity *TUnk80195D14::Unk7F1C68D4(TBOOL a_bActive, TINT *a_piIndex, TINT 
             continue;
         if (a_bActive && !m_apPlayers[i]->Unk7F080388())
             continue;
-        TINT iClaimed = m_aUnk60[i].m_oSlots.Unk7F095B70();
+        TINT iClaimed = m_aUnk60[i].Unk7F095B70();
         if (iClaimed >= a_iFewest)
             continue;
         a_iFewest = iClaimed;
@@ -606,7 +606,7 @@ TINT TUnk80195D14::Unk7F1C7450(TINT a_iPlayer, const TVector4 &a_rcPos)
     TINT iClosest = -1;
     TVector4 vSlot;
     for (TINT i = 0; i <= 3; i++) {
-        vSlot = m_aUnk60[a_iPlayer].m_oSlots.Unk7F095B20(i)->m_vUnk00;
+        vSlot = m_aUnk60[a_iPlayer].Unk7F095B20(i)->m_vUnk00;
         TMatrix44::RotateVector(vSlot, mWorld, vSlot);
         vSlot.Add(mWorld.GetTranslation());
         TFLOAT fDistance = TVector4::DistanceSq(a_rcPos, vSlot);
@@ -710,7 +710,7 @@ void TUnk80195D14::Unk7F1C63F8(TFLOAT a_fDeltaTime)
     if (TUnk801956B4::IsSingletonCreated() != TTRUE || TUnk801956B4::GetSingleton()->m_iUnkEC != 0)
         return;
     for (TINT i = 0; i <= 3; i++)
-        m_aUnk60[i].m_oSlots.Unk7F095B2C(a_fDeltaTime);
+        m_aUnk60[i].Unk7F095B2C(a_fDeltaTime);
     m_Unk2B0.Unk7F1DF8B0();
     m_fUnk2E4 -= a_fDeltaTime;
     if (m_fUnk2E4 > 0.2f)
@@ -729,6 +729,36 @@ TBOOL TUnk80195D14::Unk7F1C64D0()
             return TTRUE;
     }
     return TFALSE;
+}
+
+void TUnk80195D14::Unk7F1C5D64(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_iSlot, TINT a_iUnk18)
+{
+    TVector4 vPosition;
+    if (m_apPlayers[a_iPlayer]->Unk7F0A6A28(vPosition) == 2)
+        return;
+    m_apPlayers[a_iPlayer]->Unk7F0A7040(a_iSlot);
+    m_aiUnk2A0[a_iSlot] = 1;
+    m_apPlayers[a_iPlayer]->Unk7F084118(vPosition);
+    m_apPlayers[a_iPlayer]->Unk7F09FC4C(1);
+    m_aDevices[a_iPlayer].m_iUnk4 = TUnk801956A0::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
+    m_aDevices[a_iPlayer].m_iUnk0 = TUnk801956A0::ms_pSingleton->Unk7F027DA8(a_pDevice);
+    m_aUnk2DC[a_iUnk18] = a_iPlayer;
+    m_aiControllers[a_iPlayer] = (TINT)a_pDevice;
+    m_Unk2B0.Unk7F1DF754(a_iPlayer, m_apPlayers[a_iPlayer], a_iUnk18);
+}
+
+// Before the players go, tells TUnk801956B4 which device, character and
+// slot each one in play had.
+TUnk80195D14::~TUnk80195D14()
+{
+    for (TINT i = 0; i <= 3; i++) {
+        if (m_apPlayers[i]->Unk7F080388() == TTRUE) {
+            TINT iCharacter = GetPlayer(i)->m_iUnk314;
+            TUINT8 uiSlot = FindUnk2DC(i);
+            TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->Unk7F027BF4((TInputDevice *)m_aiControllers[i]);
+            TUnk801956B4::GetSingleton()->Unk7F02EA28(&oCommand, i, iCharacter, uiSlot);
+        }
+    }
 }
 
 TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
@@ -773,7 +803,7 @@ TINT TUnk80195D14::Unk7F1C7440(TINT a_iCharacter)
 {
     // The element's address first (as an inline accessor returning a
     // reference would): the indexed load then takes the base first.
-    TINT *p = &m_piUnk30C[a_iCharacter];
+    TINT *p = &m_aColours[a_iCharacter];
     return *p;
 }
 

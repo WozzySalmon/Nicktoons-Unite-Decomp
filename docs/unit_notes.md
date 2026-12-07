@@ -16693,3 +16693,17 @@ original's order. Not changed:
   constructor (`li r4` and `addi r3` for `MemClear` in the other order) and
   `fn_7F1C7934` (the original loads each word and masks it with `clrlwi`;
   every form tried folds the mask into `lhz`).
+- Player manager destructor (`_._12TUnk80195D14`, was `fn_7F1C5968`) and
+  `Unk7F1C5D64` match. Layout facts behind them: `TUnk80195D14` derives
+  from `TUnkSingletonBaseD` (the singleton is cleared after the members'
+  destructors) and has a virtual destructor, vtable pointer at 0x310, size
+  0x320; 0x300 is a `TArray<TINT>` (the characters' colours, was
+  `m_piUnk30C`); 0x2B0 is a real `TUnk7F1DF694` (moved to its own header,
+  inline empty destructor, slot id typed as the `ANTWorldEntity *` it holds,
+  `Unk7F1DFDFC` renamed to take the entity); 0x2DC is a `T2Array<TUINT8, 4>`
+  searched by the inline `FindUnk2DC` (the original truncates its result
+  once after the loop). `TUnk7F0958F0`'s entry vectors are 16-byte aligned,
+  so the class is 0x90 bytes: the players' 0x60 array is
+  `T2Array<TUnk7F0958F0, 4>` (the destructor calls each element's
+  destructor through its vtable) and AEnemy's 0xC padding member after
+  0x310 is gone.

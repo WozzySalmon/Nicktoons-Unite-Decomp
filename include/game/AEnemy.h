@@ -135,8 +135,7 @@ public:
     // times of slot 157.
     TBitField<32> m_oUnk300;
     TUINT8 m_aUnk304[0xC];    // 0x304..0x30F
-    TUnk7F0958F0 m_oUnk310;   // 0x310
-    TUINT8 m_aUnk394[0xC];    // 0x394..0x39F
+    TUnk7F0958F0 m_oUnk310;   // 0x310..0x39F (0x90 bytes with its alignment)
     TINT m_iUnk3A0;           // 0x3A0: slot 158 returns it
     TFLOAT m_fUnk3A4;         // 0x3A4
     TFLOAT m_fUnk3A8;         // 0x3A8: the stun time (slot 157)

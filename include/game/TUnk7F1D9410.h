@@ -12,6 +12,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 #include "game/TUnk7F1F6E64.h"
+#include "game/TUnk7F1DF694.h"
 
 class ANTWorldEntity;
 class TString8;
@@ -197,31 +198,6 @@ public:
 };
 
 // One of the four slots of TUnk7F1DF694: an id (0 when free) and the particle.
-struct TUnk7F1DF694Slot {
-    TINT m_iId;           // 0x0
-    AParticle *m_pParticle; // 0x4
-
-    TUnk7F1DF694Slot() {}
-};
-
-// Four coloured particles that can be switched on and off by id (vtable
-// lbl_8009B488, inline destructor 0x7F1DFEB0).
-class TUnk7F1DF694 {
-public:
-    TUnk7F1DF694();
-    virtual ~TUnk7F1DF694();
-    void Unk7F1DF6DC(AParticle *a_pParticle, TINT a_iCharacter);
-    void Unk7F1DF754(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_iCharacter);
-    void Unk7F1DF8B0();
-    void Unk7F1DF864(TINT a_iSlot);
-    void Unk7F1DFD80(TINT a_iOn);
-    void Unk7F1DFDFC(TINT a_iId, TINT a_iOn);
-
-    TUnk7F1DF694Slot m_aSlots[4]; // 0x0
-    AParticleEmitter *m_pEmitter; // 0x20: the "Unk7F1DF754" emitter, made on first use
-    TINT m_iOn;                   // 0x24
-};
-
 // The aiming effect AWeaponShrinkGun keeps five of (include/game/TUnk7F1DDAA8.h
 // describes it by offsets): three rows of two models, two animated values, a
 // target at 0x40 and a particle effect at 0x44.

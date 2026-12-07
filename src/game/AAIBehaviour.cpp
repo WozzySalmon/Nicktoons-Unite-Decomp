@@ -130,7 +130,7 @@ TVector4 AAIBehaviour::Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDista
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     TINT iCandidate = lbl_801984F8;
     if (m_iUnkD4 != -1) {
-        iCandidate = pPlayers->m_aUnk60[m_iUnkD4].m_oSlots.Unk7F095B70();
+        iCandidate = pPlayers->m_aUnk60[m_iUnkD4].Unk7F095B70();
         if (iCandidate <= 1)
             iCandidate = 0;
     }
@@ -145,13 +145,13 @@ TVector4 AAIBehaviour::Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDista
             pPlayer = Unk7F1C68D4(pPlayers, 1, &iFound, lbl_801984F8);
     }
     if (m_iUnkD4 != -1)
-        pPlayers->m_aUnk60[m_iUnkD4].m_oSlots.Unk7F095BAC(m_pUnk0C);
+        pPlayers->m_aUnk60[m_iUnkD4].Unk7F095BAC(m_pUnk0C);
 
     if (pPlayer != TNULL) {
         TINT iRange = Unk7F1C7450(pPlayers, iFound, &((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x);
         TFLOAT fRadius = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(lbl_80195CC8, lbl_80195CCC);
         TVector4 vDir;
-        if (pPlayers->m_aUnk60[iFound].m_oSlots.Unk7F095A74(&vDir, iRange, m_pUnk0C, fRadius) != -1) {
+        if (pPlayers->m_aUnk60[iFound].Unk7F095A74(&vDir, iRange, m_pUnk0C, fRadius) != -1) {
             m_iUnkD4 = iFound;
             if (a_ppPlayer != TNULL)
                 *a_ppPlayer = pPlayers->GetPlayer(iFound);
