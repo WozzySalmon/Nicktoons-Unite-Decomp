@@ -62,8 +62,9 @@ public:
     // Moves player a_iFrom's device to player a_iTo (a sound when a_iTo
     // can't take it).
     void Unk7F1C6110(TINT a_iFrom, TINT a_iTo);
-    // The average of the players' positions, in a_rOut.
-    static TVector4 &Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers);
+    // The average of the players' positions (returned by value: the caller
+    // passes the result's address in r3 and this in r4).
+    TVector4 Unk7F1C7134();
     // The claim slot of a player nearest a position (-1 without the player).
     TINT Unk7F1C7450(TINT a_iPlayer, const TVector4 &a_rcPos);
     void Unk7F1C7218(TINT a_iPlayer);

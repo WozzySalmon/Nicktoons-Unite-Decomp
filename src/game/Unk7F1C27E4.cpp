@@ -622,17 +622,16 @@ TBOOL TUnk80195D14::Unk7F1C6E40()
 }
 
 // The middle of the players: the average of their positions.
-TVector4 &TUnk80195D14::Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers)
+TVector4 TUnk80195D14::Unk7F1C7134()
 {
     TVector4 vSum = TVector4::VEC_ZERO;
     for (TINT i = 0; i < 4; i++) {
-        APlayerEntity *pPlayer = a_pPlayers->m_apPlayers[i];
+        APlayerEntity *pPlayer = m_apPlayers[i];
         if (pPlayer)
             vSum.Add(pPlayer->m_vTranslation);
     }
     vSum *= 0.25f;
-    a_rOut = vSum;
-    return a_rOut;
+    return vSum;
 }
 
 // The claim slot of player a_iPlayer nearest a_rcPos (-1 without that player).

@@ -187,11 +187,7 @@ void ASandy::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (Unk7F084624() == 0x6C ||
         (Unk7F084624() == 2 && ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)) {
-        TVector4 vDiff;
-        TVector4 vec;
-        TUnk80195D14::Unk7F1C7134(vec, TUnk80195D14::ms_pSingleton);
-        vDiff = vec;
-        vDiff -= m_vTranslation;
+        TVector4 vDiff = TUnk80195D14::ms_pSingleton->Unk7F1C7134() - GetTranslation();
         vDiff.NormaliseXZ();
         m_oComponents.m_pMotor->Unk25(vDiff);
     }
@@ -243,11 +239,7 @@ void ASandy::Unk7F07C86C(TFLOAT a_fDeltaTime)
             m_iUnk308 == 0) {
             if (m_pAnimD0->Unk7F020E64(s_strFollowMe.m_oString) == 0) {
                 m_pAnimD0->PlayAnimation(s_strFollowMe.m_oString);
-                TVector4 vDiff;
-                TVector4 vec;
-                TUnk80195D14::Unk7F1C7134(vec, TUnk80195D14::ms_pSingleton);
-                vDiff = vec;
-                vDiff -= m_vTranslation;
+                TVector4 vDiff = TUnk80195D14::ms_pSingleton->Unk7F1C7134() - GetTranslation();
                 vDiff.NormaliseXZ();
                 m_oComponents.m_pMotor->Unk25(vDiff);
                 Unk149();

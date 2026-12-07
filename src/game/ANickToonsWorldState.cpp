@@ -55,7 +55,6 @@ void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
 // TUnk7F01D5E0's constructor (game/ACamera.cpp).
 void *Unk7F01D5E0(TVector4 *a_pVec, TFLOAT a_f1, TFLOAT a_f2) __asm__("__12TUnk7F01D5E0P8TVector4ff");
 void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("Unk7F03E060__13ASoundManagerRC9TPString8i");
-void Unk7F1C7134(TVector4 *a_pOut, TUnk80195D14 *a_pPlayers) __asm__("Unk7F1C7134__12TUnk80195D14R8TVector4P12TUnk80195D14");
 // The message box's Unk7F218080 (game/Unk7F202744.cpp). Its header can't be
 // included here: game/ACamera.h still has a stand-in of TUnk7F038C88.
 void Unk7F218080(TUnk7F215A70 *a_pMessageBox, TUnkGUIElement *a_pElement)
@@ -172,9 +171,7 @@ void ANickToonsWorldState::OnInsertion()
     AGameState::OnInsertion();
     g_oTheApp.SetUnk74(1);
     lbl_80195F34 = 1;
-    TVector4 oVec;
-    Unk7F1C7134(&oVec, TUnk80195D14::ms_pSingleton);
-    TUnk80195D14::ms_pSingleton->m_vecUnk2F0 = oVec;
+    TUnk80195D14::ms_pSingleton->m_vecUnk2F0 = TUnk80195D14::ms_pSingleton->Unk7F1C7134();
     Unk7F06EB10();
     TUnk801956B4::ms_pSingleton->m_iUnkEC = 0;
     Unk7F06EF64();

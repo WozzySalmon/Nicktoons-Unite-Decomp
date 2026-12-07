@@ -19048,3 +19048,12 @@ copies differ and are not merged (75-85 instructions).
   `TColor` member the load stays after the `m_pUnk2F0` store (struct access
   may alias); read as a plain `TINT` it is hoisted above it (`mr r0,r3` copy),
   as in the original. The static initialiser still matches.
+
+### TUnk80195D14 `Unk7F1C7134` returns the players' centre by value
+- It is a member function returning `TVector4` by value (`r3` = result
+  address, `r4` = `this`), not a static filling a reference: the code is
+  the same, but callers only match with the by-value form. In ASandy's
+  slot 11 and `Unk7F07C86C`, `TVector4 vDiff = ms_pSingleton->Unk7F1C7134()
+  - GetTranslation();` puts `vDiff` at `r1+8`, the call's return temporary
+  at `r1+24` and `operator-`'s result at `r1+40`, as in the original.
+  Renamed to `Unk7F1C7134__12TUnk80195D14` (constness unknown).
