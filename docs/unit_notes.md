@@ -19766,3 +19766,14 @@ copies differ and are not merged (75-85 instructions).
   `Unk7F0A5660()`, `Unk7F0A5668(0)`, state 2) and moves the character to
   the clam; releasing turns him along `GetTranslation() - m_vUnk420`
   (declared, then assigned: two copies) and sends him event 0x42.
+- The unit is now **linked (Matching)**. Needed for the bytes:
+  - slot 135 is the AStaticMotor maker (`Unk7F0DFD04` renamed
+    `Unk7F079814__10AGiantClam`); the header's extra slot-135 virtual left
+    the vtable pointing at an undefined function;
+  - `Unk145` and `Unk7F08470C` (inline virtuals) are defined before the
+    constructor, so they come before the vector's template destructor at
+    the end of the unit;
+  - the `{1, 0.1, 2.5, 9}` table is a function-local static of
+    `Unk7F07BE88` (a file-scope one goes to the end of `.rodata`);
+  - a `TSTRIPPED` `UnkStripped()` returning `-1.0f` after the grab fills
+    the word before the vtables (the next word is alignment).

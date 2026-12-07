@@ -872,7 +872,7 @@ config.libs = [
             Object(Matching, "game/AWeaponStarFlinger.cpp"),
             Object(NonMatching, "game/AProjectileFreezeRay.cpp"),
             Object(NonMatching, "game/AInputMap.cpp"),
-            Object(NonMatching, "game/AGiantClam.cpp"),
+            Object(Matching, "game/AGiantClam.cpp"),
             Object(Matching, "game/Unk7F076214.cpp"),
             Object(Matching, "game/AFriendEntity.cpp"),
             Object(NonMatching, "game/AWeaponFoamGloves.cpp"),

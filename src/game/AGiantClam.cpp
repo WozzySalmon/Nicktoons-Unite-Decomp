@@ -49,6 +49,9 @@ TObject *AGiantClam::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AG
 void AGiantClam::InitialiseClass() {}
 void AGiantClam::DeinitialiseClass() {}
 
+inline TINT AGiantClam::Unk145() { return 0xB; }
+inline TINT AGiantClam::Unk7F08470C() { return 0; }
+
 AGiantClam::AGiantClam()
     : AEnemy(lbl_80197058), m_vecPlayers(&lbl_80197624, 4, 4),
       m_aUnk418(), m_vUnk420(TVector4::VEC_ZERO), m_pUnk430(TNULL), m_aUnk434()
@@ -68,7 +71,7 @@ AGiantClam::~AGiantClam()
 {
 }
 
-AStaticMotor *AGiantClam::Unk7F0DFD04()
+void *AGiantClam::Unk7F079814()
 {
     AGiantClam *pThis = this;
     void *pOwner = &static_cast<ANTCharEntity &>(*this);
@@ -155,10 +158,9 @@ void AGiantClam::Unk7F0797A4()
     static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(p);
 }
 
-static const TFLOAT s_afUnk800667A8[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
-
 void AGiantClam::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 {
+    static const TFLOAT s_afUnk800667A8[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
     a_rOut = *(const TVector4 *)s_afUnk800667A8;
 }
 
@@ -264,6 +266,10 @@ void AGiantClam::Unk7F0E088C(ANTCharEntity *a_pTarget)
     }
 }
 
+// A function the linker dropped: its -1.0f stays after the grab's
+// constants, before the vtables.
+TFLOAT AGiantClam::UnkStripped() { return -1.0f; }
+
 void AGiantClam::Unk7F07C2F0(TINT a_iUnk)
 {
     switch (a_iUnk) {
@@ -319,8 +325,6 @@ TClass AGiantClam::ms_oClass("AGiantClam", &AEnemy::ms_oClass, AGiantClam::Creat
                              AGiantClam::CreateTObjectInPlace, AGiantClam::InitialiseClass,
                              AGiantClam::DeinitialiseClass, 0x10000, sizeof(AGiantClam), 16);
 
-inline TINT AGiantClam::Unk145() { return 0xB; }
-inline TINT AGiantClam::Unk7F08470C() { return 0; }
 
 // The vector's virtual destructor; the compiler's delete branch is the
 // original's fn_7F0E15F0.

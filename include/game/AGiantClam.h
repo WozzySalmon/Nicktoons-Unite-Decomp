@@ -33,7 +33,7 @@ public:
     virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
     virtual void *Unk7F079730(); // slot 134: returns the new behaviour
-    virtual void *Unk7F079814(); // slot 135
+    virtual void *Unk7F079814(); // slot 135: makes the AStaticMotor (fn_7F0DFD04)
     virtual void Unk7F0797A4(); // slot 136
     virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
@@ -41,8 +41,9 @@ public:
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
 
     // Non-virtual helpers.
-    AStaticMotor *Unk7F0DFD04();
     void Unk7F0E088C(ANTCharEntity *a_pTarget);
+    // Stripped in the original; only its -1.0f constant is left.
+    TFLOAT UnkStripped() TSTRIPPED;
 
     T2DynamicVector<ANTCharEntity *> m_vecPlayers; // 0x400: nearby players
     TUINT8 m_aUnk418[0x8];             // 0x418..0x41F
