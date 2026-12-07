@@ -531,10 +531,11 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **The high half of a float constant hoisted into a saved register**
   (`lis rN,K@ha` early, often before a call, and `lfs fX,K@l(rN)` at each
   later use; the constant also comes first in the function's `.rodata`).
-  Seen in ADanny (three functions) and a HUD constructor, unsolved there.
-  Solved in Nicktoons Unite!'s pause menu: the source names the constant
-  once before any real use, and the later uses share that address
-  (global CSE). Two forms matched:
+  The source names the constant once before any real use, and the later
+  uses share that address (CSE). Three forms matched:
+  - a `const` local: `const TFLOAT fMinSpeed = 0.1f;` declared in the same
+    block just before `if (!(pMotor->Speed() <= fMinSpeed))` (ADanny, three
+    functions: the `lis` then comes before the virtual call);
   - a dead store: `TFLOAT fWidth = 0.0f;` before a loop that sets
     `fWidth` each time round, with `0.0f` also used inside the loop (the
     loop's `0.0f` then loads through the saved `r16`);
