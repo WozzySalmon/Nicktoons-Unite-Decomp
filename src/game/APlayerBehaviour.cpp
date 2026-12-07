@@ -44,6 +44,7 @@
 #include "toshi/T2DList.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMath.h"
 #include <string.h>
 
 
@@ -261,45 +262,36 @@ void APlayerBehaviour::Unk7F1B8028()
 
 TINT APlayerBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
 {
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    if ((pOwner->m_ucUnkB8 & 0x10) == 0)
-        return 0;
-    TClass *pClass = pOwner->GetClass();
-    if (pClass->IsA(&ADoomsdayTrooper::ms_oClass) != 0) {
-        ADoomsdayTrooper *pTrooper = (ADoomsdayTrooper *)pOwner;
-        if (pTrooper->Unk7F0D0ADC() != 0)
-            return 0;
-        Unk7F1B91EC(a_pEntity);
-        return 0;
+    if (!(a_pEntity->m_ucUnkB8 & 0x10))
+        return 1;
+    if (a_pEntity->IsA(&ADoomsdayTrooper::ms_oClass)) {
+        if (static_cast<ADoomsdayTrooper *>(a_pEntity)->Unk7F0D0ADC() == 1)
+            return 1;
+    } else if (a_pEntity->IsA(&AEnemyBoss::ms_oClass)) {
+        ANTCharEntity &rEntity = *a_pEntity;
+        AEnemyBoss &rBoss = static_cast<AEnemyBoss &>(rEntity);
+        return rBoss.Unk7F0C0840() ^ 1;
+    } else {
+        if (a_pEntity->IsExactly(&AGiantClam::ms_oClass) || a_pEntity->IsExactly(&AJackFenton::ms_oClass))
+            return 1;
+        if (a_pEntity->IsA(&AEnemy::ms_oClass)) {
+            ANTCharEntity &rEntity = *a_pEntity;
+            AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
+            if (rEnemy.Unk7F0C0848() == 1 || rEnemy.Unk7F0C088C() == 1)
+                return 1;
+        }
     }
-    if (pClass->IsA(&AEnemyBoss::ms_oClass) != 0) {
-        // AEnemy's list node sits 0x10 bytes before its world entity.
-        AEnemyBoss *pBoss = (AEnemyBoss *)(((TUINT8 *)pOwner) - 0x10);
-        if (pBoss->Unk7F08470C() != 0)
-            return 0;
-        Unk7F1B91EC(a_pEntity);
-        return 0;
-    }
-    if (pClass->IsA(&AGiantClam::ms_oClass) != 0 || pClass->IsA(&AJackFenton::ms_oClass) != 0)
-        return 0;
-    if (pClass->IsA(&AEnemy::ms_oClass) != 0) {
-        // AEnemy's list node sits 0x10 bytes before its world entity.
-        AEnemy *pEnemy = (AEnemy *)(((TUINT8 *)pOwner) - 0x10);
-        if (pEnemy->Unk7F08470C() == 1)
-            return 0;
-    }
-    Unk7F1B91EC(a_pEntity);
-    return 0;
+    return AAIBehaviour::Unk7F1B91EC(a_pEntity);
 }
+
 TINT APlayerBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)
 {
-    TClass *pClass = a_pEntity->GetClass();
-    if (pClass->IsA(&ANTCharEntity::ms_oClass) != 0 && a_pEntity->m_iUnk2B4 == 0)
+    if (a_pEntity->IsA(&ANTCharEntity::ms_oClass) && a_pEntity->m_iUnk2B4 != 0)
         return 0;
-    if (pClass->IsA(&AGiantClam::ms_oClass) != 0 || pClass->IsA(&AJackFenton::ms_oClass) != 0)
+    if (a_pEntity->IsA(&AGiantClam::ms_oClass) || a_pEntity->IsA(&AJackFenton::ms_oClass))
         return 0;
     for (TINT i = 0; i < 1; i++) {
-        if (lbl_80195A68[i] != TNULL && pClass->IsA(lbl_80195A68[i]) != 0)
+        if (a_pEntity->IsA(lbl_80195A68[i]))
             return 1;
     }
     return 0;
@@ -482,35 +474,25 @@ TINT APlayerBehaviour::Unk7F0B10E8(TBOOL a_bUnk)
 {
     if (a_bUnk != 0)
         Unk7F1B8028();
-    TBOOL bUnk = TTRUE;
-    if (!m_oFlags1C.IsSet(4))
-        bUnk = TFALSE;
-    if (bUnk != TFALSE && m_pUnk24.IsEmpty() != 0)
+    if (m_oFlags1C.IsSet(4) && m_pUnk24.IsEmpty())
         return 1;
-    TUINT uiFlags = m_oFlags1C.m_Values[0];
-    TBOOL bCanMove = TFALSE;
-    if (!(uiFlags & 1)) {
-        if ((uiFlags & 0x20) != 0 && (uiFlags & 8) == 0)
-            bCanMove = TTRUE;
+    TBOOL bFree = TFALSE;
+    if (!m_oFlags1C.IsSet(0) && (!m_oFlags1C.IsSet(5) || !m_oFlags1C.IsSet(3)))
+        bFree = TTRUE;
+    TBOOL bResult = TFALSE;
+    if (bFree || m_oFlags1C.IsSet(1) || Unk7F0B192C() == 0) {
+        if (TUnk80195D14::ms_pSingleton->Unk7F1C6644(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1) != 0)
+            bResult = TTRUE;
     }
-    if (bCanMove == TFALSE && !(m_oFlags20.m_Values[0] & 4) && Unk7F0B192C() == 0)
-        return 0;
-    return TUnk80195D14::ms_pSingleton->Unk7F1C6644(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1) != 0;
+    return bResult;
 }
 
 TBOOL APlayerBehaviour::Unk7F0B121C()
 {
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    if (pOwner->m_oComponents.m_pMotor == TNULL)
-        return TFALSE;
-    if (pOwner->m_oComponents.m_pMotor->GetClass()->IsA(&AGndMotorComponent::ms_oClass) == 0)
-        return TFALSE;
-    ANTWorldEntity *pChild = ((AGndMotorComponent *)pOwner->m_oComponents.m_pMotor)->m_pUnk8C;
-    if (pChild == TNULL)
-        return TFALSE;
-    TClass *pClass = pChild->GetClass();
-    if (pClass->IsA(&APropSeesaw::ms_oClass) != 0 || pClass->IsA(&APropTramp::ms_oClass) != 0 ||
-        pClass->IsA(&AAbilityPod::ms_oClass) != 0)
+    AGndMotorComponent *pMotor = (AGndMotorComponent *)((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor;
+    if (pMotor != TNULL && pMotor->IsExactly(&AGndMotorComponent::ms_oClass) && pMotor->m_pUnk8C != TNULL &&
+        (pMotor->m_pUnk8C->IsA(&APropSeesaw::ms_oClass) || pMotor->m_pUnk8C->IsA(&APropTramp::ms_oClass) ||
+         pMotor->m_pUnk8C->IsA(&AAbilityPod::ms_oClass)))
         return TTRUE;
     return TFALSE;
 }
@@ -607,17 +589,7 @@ void APlayerBehaviour::Unk7F0B1A94() { m_iUnk124 = 1; }
 
 void APlayerBehaviour::Unk7F0B1AA0()
 {
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    T2SList<ANTEntityComponent>::Iterator end = &pOwner->m_oComponentList.m_oRoot;
-    T2SList<ANTEntityComponent>::Iterator it = pOwner->m_oComponentList.m_oRoot.Next();
-    while (it != end) {
-        if (it->GetClass()->IsA(&AAISchedule::ms_oClass) == 1) {
-            AAISchedule *pSchedule = static_cast<AAISchedule *>((ANTEntityComponent *)it);
-            pSchedule->Unk7F1C1548(0x72);
-            return;
-        }
-        it++;
-    }
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0x72);
 }
 
 void APlayerBehaviour::Unk7F0B1B84(const TVector4 &a_rStart, const TVector4 &a_rTarget)
@@ -679,18 +651,13 @@ TVector4 APlayerBehaviour::Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfD
 
 TFLOAT APlayerBehaviour::Unk7F1B9C50()
 {
-    TFLOAT fResult = 1.5f;
-    if (m_iUnkD4 != -1) {
-        APlayerEntity *pPlayer = (m_iUnkD4 <= 3)
-            ? TUnk80195D14::ms_pSingleton->m_apPlayers[m_iUnkD4] : TNULL;
-        if (pPlayer != TNULL) {
-            TClass *pClass = pPlayer->GetClass();
-            TVector4 oPos = pPlayer->m_vTranslation;
-            if (oPos.z > 0.15f)
-                fResult = oPos.z + 3.0f;
-        }
-    }
-    return fResult;
+    if (m_iUnkD4 == -1)
+        return 1.5f;
+    TVector4 vSize = *TUnk80195D14::ms_pSingleton->GetPlayer(m_iUnkD4)->Unk7F084640();
+    TFLOAT fSize = TMath::Max(vSize.x, vSize.z);
+    if (!(fSize > 0.15f))
+        return 1.5f;
+    return fSize + 3.0f;
 }
 
 void APlayerBehaviour::SetUnk10(TINT a_iUnk)
@@ -715,14 +682,9 @@ void APlayerBehaviour::Unk8()
 }
 
 TUnk7F0B2034::TUnk7F0B2034()
+    : m_pUnkFAC(TNULL), m_pUnkFB0(TNULL), m_pUnkFB4(TNULL), m_bUnkFB8(0), m_bUnkFBC(0), m_pUnkFD0(TNULL),
+      m_fUnkFD4(s_fAPlayerBehaviourMaxDistance)
 {
-    m_pUnkFD0 = TNULL;
-    m_fUnkFD4 = s_fAPlayerBehaviourMaxDistance;
-    m_pUnkFAC = TNULL;
-    m_pUnkFB0 = TNULL;
-    m_pUnkFB4 = TNULL;
-    m_bUnkFB8 = 0;
-    m_bUnkFBC = 0;
 }
 
 TUnk7F0B2034::~TUnk7F0B2034()
@@ -846,14 +808,14 @@ TClass APlayerBehaviour::ms_oClass("APlayerBehaviour", &AAIBehaviour::ms_oClass,
 TBOOL TUnk7F0B2760::Unk7F0B2760(ANTWorldEntity *a_pEntity)
 {
     // a_pEntity is a collision object: its owner is at 0x34.
-    TObject *pObject = ((TUnk7F068444 *)a_pEntity)->m_pUnk34;
-    if (pObject->GetClass()->IsA(&ATeleportBlocker::ms_oClass) == 0)
-        return TFALSE;
-    ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(static_cast<ANTWorldEntity *>(pObject));
-    if ((pBlocker->m_iUnkD0 != 0 && m_iUnk08 == 0) ||
-        (pBlocker->m_iUnkD4 != 0 && m_iUnk0C == 0)) {
-        m_bUnk04 = 1;
-        return TTRUE;
+    if (((TUnk7F068444 *)a_pEntity)->m_pUnk34->IsExactly(&ATeleportBlocker::ms_oClass)) {
+        ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(
+            static_cast<ANTWorldEntity *>(((TUnk7F068444 *)a_pEntity)->m_pUnk34));
+        if ((pBlocker->m_iUnkD0 != 0 && m_iUnk08 == 0) ||
+            (pBlocker->m_iUnkD4 != 0 && m_iUnk0C == 0)) {
+            m_bUnk04 = 1;
+            return TTRUE;
+        }
     }
     return TFALSE;
 }

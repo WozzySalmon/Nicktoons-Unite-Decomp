@@ -18508,3 +18508,24 @@ copies differ and are not merged (75-85 instructions).
   `li r3,0` before the test); the search object goes through a pointer taken
   before the two `TUnk80195960` calls (`addi r30,r31,0x130` before the first
   call). 6 differ: the original's frame is 16 bytes larger (an unused local).
+- Same pass, also verified: `TUnk7F0B2760::Unk7F0B2760` (`IsExactly(&ATeleportBlocker::ms_oClass)`, the
+  `TObject` inline that loads the class before `GetClass`), `Unk7F0B1AA0`
+  (one `FindComponent<AAISchedule>()->Unk7F1C1548(0x72)`, no null test),
+  `Unk7F0B10E8` (rewritten: flags 4/0/5/3/1 of `m_oFlags1C`, the draft read
+  other bits and `m_oFlags20`), `Unk7F0B121C` (the motor is tested with
+  `IsExactly`, the child with `TObject::IsA`, success path first), slot 27
+  (`IsA(ANTChar) && m_iUnk2B4 != 0` returns 0 (the draft had `== 0`), then a
+  `for (i = 0; i < 1; i++)` over the class table without a null test) and
+  slot 42 (rewritten: it tests the entity passed in, not the owner; bit 0x10
+  of `m_ucUnkB8` clear returns 1; trooper `Unk7F0D0ADC() == 1`, boss
+  `slot158 ^ 1`, clam/Jack Fenton by `IsExactly`, enemies slots 161/163; else
+  the base slot 42). The enemy casts go through named references
+  (`ANTCharEntity &rEntity = *a_pEntity; AEnemyBoss &rBoss = ...`) so there is
+  no null test, and `rBoss` makes the original's `subi r3,r31,0x10` before the
+  vtable load.
+- Slot 45 (`Unk7F1B9C50`): returns `Max(size.x, size.z) + 3` when that is over
+  0.15, else 1.5 (the draft read the position's z). 7 differ: the original
+  places the `return 1.5f` block before the `+ 3.0f` one.
+- `TUnk7F0B2034`'s constructor: every member in the initialiser list gives
+  the original's store order; 3 differ, the original loads the FLT_MAX float
+  after the first two stores.
