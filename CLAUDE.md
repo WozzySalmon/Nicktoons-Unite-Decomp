@@ -111,9 +111,10 @@ Leave Nintendo's SDK, `libsn`, FMOD, Bink, OPCODE, and the C runtime as
 original bytes unless game code strictly needs a minimal header/declaration.
 
 Middleware at the end of `.vmtext` (rough ranges, out of scope):
-- **OPCODE** (collision library): around `fn_7F251F84` (`"OPCODE WARNING"`).
-  Sits inside `game/Unk7F246108.cpp` rather than `lib/vmtext_libs` because it
-  precedes the last static constructor.
+- **OPCODE** (collision library) and the **Ice** library it uses: from
+  `0x7F2465C0` (Ice's `Container`), OPCODE around `fn_7F251F84`
+  (`"OPCODE WARNING"`). They sit in `game/Unk7F2465C0.cpp` rather than
+  `lib/vmtext_libs` because they precede the last static constructor.
 - **Bink video:** around `fn_7F2BEE78`.
 - **FMOD + Ogg Vorbis:** ~`0x7F2D4F18` to `0x7F30F40C`.
 - **`.ctors` / `.dtors`:** `0x7F314920` (`-1`, 568 entries `0x7F006394`–`0x7F2BA634`,

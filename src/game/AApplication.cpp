@@ -23,6 +23,7 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "toshi/TRenderInterface.h"
 #include "game/ASoundManager.h"
+#include "game/TUnk80195F48.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -51,13 +52,6 @@ public:
 };
 
 // Globals from other files, not identified yet.
-class TUnk80195F48 { // its constructor (fn_7F246144) sets lbl_80195F48
-public:
-    TUnk80195F48() __asm__("fn_7F246144"); // fn_7F246144, 0x18 bytes
-    ~TUnk80195F48();
-    TINT m_unk00[0x18 / 4];
-};
-extern TUnk80195F48 *lbl_80195F48;
 // In .bss, not .sbss: bigger than 8 bytes, so it is not reached through r13.
 // Declared incomplete so the compiler doesn't use small-data addressing.
 class TUnk800E86DC;
@@ -257,7 +251,7 @@ TUnk800E86DC *GetUnk800E86DC()
 
 AApplication::~AApplication()
 {
-    delete lbl_80195F48;
+    delete TUnk80195F48::ms_pSingleton;
     delete TUnk80196104::ms_pSingleton;
 }
 

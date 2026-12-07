@@ -810,6 +810,7 @@ config.libs = [
             Object(Matching, "game/AConsoleVar.cpp"),
             Object(Matching, "game/Unk7F2458BC.cpp"),
             Object(Matching, "game/Unk7F245D70.cpp"),
+            Object(Matching, "game/Unk7F246108.cpp"),
             Object(NonMatching, "game/ABikiniBottomRebelEntity.cpp"),
             Object(Matching, "game/AGhostRatBehaviour.cpp"),
             Object(NonMatching, "game/ADeathZone.cpp"),
