@@ -17263,3 +17263,15 @@ original's order. Not changed:
   the old asm-label declaration of it is gone). The list's push
   (fn_7F1D9580) is still 11 off: the original loads all of an entry's first
   words before storing them, and the address form doesn't change that.
+
+## Unk7F1D9EBC (phase glow)
+
+- Unk7F1DA328 (the per-frame update, returns TBOOL) matches. Its threshold
+  0.43400002 is `0.5f - 0.066f` folded in float (a plain `0.434f` is one bit
+  lower). Both scale vectors share one stack slot: one `TVector4` set twice
+  with `Set`, not two constructed vectors.
+- Unk7F1DA1A4 is still 12 instructions off: the original stores the scale
+  vector's x and z straight to the stack and copies it to the model with
+  direct stack loads, while ours goes through a pointer register. The
+  constructor, `Set`, a temporary, member stores and a model pointer local
+  all give the same result.

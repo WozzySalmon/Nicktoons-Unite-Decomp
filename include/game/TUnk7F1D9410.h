@@ -61,7 +61,7 @@ public:
     virtual ~TUnk7F1D9EBC();
     void Unk7F1DA1A4(TINT a_iKey);
     void Unk7F1DA2C8();
-    void Unk7F1DA328(TFLOAT a_fDeltaTime) __asm__("fn_7F1DA328");
+    TBOOL Unk7F1DA328(TFLOAT a_fDeltaTime);
     void Unk7F1DA56C();
 
     TINT m_iKey;                // 0x0

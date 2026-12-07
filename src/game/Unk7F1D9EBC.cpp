@@ -131,6 +131,57 @@ void TUnk7F1D9EBC::Unk7F1DA2C8()
     m_apModels[1]->Unk7F05C010(0);
 }
 
+// Runs the glow down by a_fDeltaTime: the first model follows the first two
+// curves and fades out over the last 0.225 seconds; the second shows 0.066
+// seconds in (the timer starts at 0.5) and follows the last two curves.
+// Returns TFALSE once the glow has run out.
+TBOOL TUnk7F1D9EBC::Unk7F1DA328(TFLOAT a_fDeltaTime)
+{
+    TFLOAT fOld = m_fTimer;
+    if (!(fOld > 0.0f)) {
+        return TFALSE;
+    }
+    m_fTimer = fOld - a_fDeltaTime;
+    if (!(m_fTimer > 0.0f)) {
+        m_apModels[0]->Unk7F05C010(0);
+        m_apModels[1]->Unk7F05C010(0);
+        return TFALSE;
+    }
+    TUnk7F1E4F50 *pFirst = &m_oUnk08;
+    pFirst->Unk7F1E504C(a_fDeltaTime);
+    TFLOAT fFirst = pFirst->m_fUnk38;
+    TMath::Clip(fFirst, 0.001f, 3.0f);
+    TUnk7F1E4F50 *pSecond = &m_oUnk4C;
+    pSecond->Unk7F1E504C(a_fDeltaTime);
+    TFLOAT fSecond = pSecond->m_fUnk38;
+    TMath::Clip(fSecond, 0.001f, 3.0f);
+    TVector4 vScale;
+    vScale.Set(fFirst, 1.0f, fSecond, 1.0f);
+    m_apModels[0]->m_vUnk20 = vScale;
+    TFLOAT fAlpha = 1.0f;
+    if (!(m_fTimer >= 0.225f)) {
+        fAlpha = m_fTimer * (1.0f / 0.225f);
+    }
+    m_apModels[0]->Unk7F05C5A0(fAlpha);
+    if (!(m_fTimer > 0.5f - 0.066f)) {
+        if (!(fOld <= 0.5f - 0.066f)) {
+            m_apModels[1]->Unk7F05C010(1);
+        }
+        TUnk7F1E4F50 *pThird = &m_oUnk90;
+        TUnk7F1E4F50 *pFourth = &m_oUnkD4;
+        pThird->Unk7F1E504C(a_fDeltaTime);
+        TFLOAT fThird = pThird->m_fUnk38;
+        TMath::Clip(fThird, 0.5f, 1.5f);
+        vScale.Set(fThird, 0.9f, fThird, 1.0f);
+        m_apModels[1]->m_vUnk20 = vScale;
+        pFourth->Unk7F1E504C(a_fDeltaTime);
+        TFLOAT fFourth = pFourth->m_fUnk38;
+        TMath::Clip(fFourth, 0.0f, 1.0f);
+        m_apModels[1]->Unk7F05C5A0(fFourth);
+    }
+    return TTRUE;
+}
+
 void TUnk7F1D9EBC::Unk7F1DA56C()
 {
     if (!(m_fTimer <= 0.0f)) {
