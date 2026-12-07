@@ -1326,6 +1326,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   pointer to a string goes with the file whose `.rodata` holds the string.
   `dtk` refuses a split inside a symbol: shrink the crossing `lbl_` and add
   a new label at the boundary.
+- **Where a constant array lands in `.rodata`:** a file `static const TFLOAT a[3]` is
+  written at the end of the unit's `.rodata` (after the vtables and the
+  static initialiser's constants); a class static member
+  (`const TFLOAT AClass::ms_afX[3] = {...};`) is written where it is defined,
+  among the functions' constants. Define it after `TDEFINE_CLASS`, or the
+  `_GLOBAL_.I/.D` pair takes the array's name (game/APropDoorElectric.cpp).
 - `_GLOBAL_.I/.D.<name>` is named after the file's first global, which for
   a class file is `GetClass__C<class>`; rename the pair after a split.
 - **A 1-byte stack temporary passed as `this` (`stb r27,0x20(r1)` with
