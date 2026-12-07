@@ -1897,3 +1897,9 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   counter shared with the function's other loops (`TINT i;` at the top,
   `for (i = 0; i < n; i++)`) is reversed into `subic. rN,rN,1; bne`
   instead.**
+- **`mulli rD,rA,255` means the factor was not a literal when the multiply
+  was expanded.** `x * 255` with a literal becomes `slwi rT,rA,8;
+  subf rD,rA,rT`; the same product with the 255 coming from an inline
+  function's argument (or `(TINT)(1.0f * 255.0f)`, folded later) stays a
+  `mulli`. A run of `mulli ...,0xff` points at an inline blend taking its
+  amount as a parameter (Nicktoons Unite!'s fn_7F054764 colour blend).
