@@ -19527,3 +19527,16 @@ copies differ and are not merged (75-85 instructions).
   `PProperties` in a local (`pStateSlaves`) besides the callback data, and
   ends `if (!pStateSlaves->GetProperties().IsEmpty()) { Sort; AddProperty }
   else delete pStateSlaves; return TTRUE;`.
+- `TArray::Iterator::operator->` is `if (m_iIndex < 0) return TNULL; return
+  &m_poArray->m_pData[m_iIndex];` (the `?:` form puts the null branch on the
+  other side). No function got worse; AFloatHudElement `OnDetach` 77% ->
+  90%, AAbilityPod `Unk7F11FFF4` 94% -> 97%, the three Unk7F202744 icon
+  lookups 90% -> 94%, TGUIWindow `GetFocusNeighbour` 86% -> 90%.
+- `TArray` gained `Erase(const Iterator &)` (moves the later elements down
+  by assignment, then `m_iNumElements--`) and `Iterator::operator--` (stops
+  at -1). TGUIWindow `NotifyDescendantRemoval` (53% -> 86%) walks the focus
+  map with named `Begin()`/`End()` iterators and, for an entry naming the
+  widget (`it->m_pWidget == a_pWidget || it->m_pNeighbour == a_pWidget`),
+  does `FocusMap::Iterator itPrev = it; --itPrev; m_aFocusMap.Erase(it);
+  it = itPrev;`. Left: the original copies an entry as three plain words
+  (ours goes through `FocusKey`'s assignment) and saves two fewer registers.

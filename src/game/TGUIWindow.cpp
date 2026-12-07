@@ -304,21 +304,14 @@ void TGUIWindow::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
     if (a_pWidget == m_pDefaultFocus)
         m_pDefaultFocus = TNULL;
 
-    TArray<FocusNeighbour>::Iterator it = m_aFocusMap.Begin();
-    TArray<FocusNeighbour>::Iterator itEnd = m_aFocusMap.End();
+    FocusMap::Iterator it = m_aFocusMap.Begin();
+    FocusMap::Iterator itEnd = m_aFocusMap.End();
     for (; it.Index() != itEnd.Index(); ++it) {
-        FocusNeighbour *pEntry = &(*it);
-        if (pEntry->m_pWidget == a_pWidget || pEntry->m_pNeighbour == a_pWidget) {
-            TINT iIndex = it.m_iIndex;
-            for (TINT j = iIndex; j < it.m_poArray->Size() - 1; j++) {
-                (*it.m_poArray)[j].m_pWidget = (*it.m_poArray)[j + 1].m_pWidget;
-                (*it.m_poArray)[j].m_eDirection = (*it.m_poArray)[j + 1].m_eDirection;
-                (*it.m_poArray)[j].m_pNeighbour = (*it.m_poArray)[j + 1].m_pNeighbour;
-            }
-            it.m_iIndex = iIndex - 1;
-            if (it.m_iIndex < -1)
-                it.m_iIndex = -1;
-            it.m_poArray->SetSize(it.m_poArray->Size() - 1);
+        if (it->m_pWidget == a_pWidget || it->m_pNeighbour == a_pWidget) {
+            FocusMap::Iterator itPrev = it;
+            --itPrev;
+            m_aFocusMap.Erase(it);
+            it = itPrev;
         }
     }
 

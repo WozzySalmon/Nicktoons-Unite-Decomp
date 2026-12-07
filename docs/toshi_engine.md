@@ -277,3 +277,8 @@ the twelve hint inserts of AAbilityPod's constructor.
 hand-written binary search: `AddPropertySpec` pushes to the plain set and
 then `Push`es to the sorted one (`FindInsertionPoint` + `Insert`, inlined).
 The sets are passed by reference (`PropertySet *&`).
+
+`TArray::Iterator::operator->` returns `TNULL` for a negative index with an
+`if`/`return` (not `?:`; the branch layout differs), and the GUI focus map
+(`TGUIWindow`) is a `TSortedArray` too. Toshi 1's `TArray` has an inline
+`Erase(const Iterator &)` that shifts the later elements down.

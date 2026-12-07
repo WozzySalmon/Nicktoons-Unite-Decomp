@@ -23,7 +23,12 @@ public:
         TINT Index() const { return m_iIndex; }
 
         // TNULL once the iteration has ended (index -1).
-        T *operator->() const { return (m_iIndex < 0) ? TNULL : &m_poArray->m_pData[m_iIndex]; }
+        T *operator->() const
+        {
+            if (m_iIndex < 0)
+                return TNULL;
+            return &m_poArray->m_pData[m_iIndex];
+        }
         T &operator*() const { return m_poArray->m_pData[m_iIndex]; }
 
         TBOOL operator!=(const Iterator &a_rIt) const { return m_iIndex != a_rIt.m_iIndex; }
@@ -33,6 +38,15 @@ public:
         {
             m_iIndex++;
             if (m_iIndex >= m_poArray->m_iNumElements || m_iIndex == 0)
+                m_iIndex = -1;
+            return *this;
+        }
+
+        // Steps back; stops at -1 (before the first element).
+        Iterator &operator--()
+        {
+            m_iIndex--;
+            if (m_iIndex < -1)
                 m_iIndex = -1;
             return *this;
         }
@@ -140,6 +154,15 @@ public:
     TINT Size() const { return m_iNumElements; }
 
     void SetSize(TINT a_iSize) { m_iNumElements = a_iSize; }
+
+    // Removes the element at a_rIterator, moving the later ones down
+    // (TGUIWindow's focus map).
+    void Erase(const Iterator &a_rIterator)
+    {
+        for (TINT i = a_rIterator.Index(); i < m_iNumElements - 1; i++)
+            m_pData[i] = m_pData[i + 1];
+        m_iNumElements--;
+    }
 
     TINT GetGrowSize() const { return m_iGrowSize; }
 
