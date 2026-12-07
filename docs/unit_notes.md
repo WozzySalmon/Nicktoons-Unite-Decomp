@@ -17026,3 +17026,11 @@ original's order. Not changed:
   `GetAlpha` and `SetRGB` (the colour helper with the kept parts) verify and
   are renamed; the stand-in declarations in Unk7F21A4EC.cpp,
   TUnk7F20A7EC.h and AFloatHudElement.h now use the new names.
+- `game/Unk7F202744.cpp`: small helpers written: the colour compare
+  `Unk7F20A424` (verifies with the six parts taken into `TUINT8` locals
+  first; the bare expression tests them one by one), the per-player texts
+  `Unk7F20A47C` (names, 0x178..0x17B) and `Unk7F20A504` (0x127..0x12A)
+  (code matches; their `L""` is the 8-byte lbl_800A37D0 the unit does not
+  own yet), `TUnk80195DE0::Unk7F20A01C`/`Unk7F20A088` (scale and move the
+  HUD root at 0x24), and the message box's destructor is fn_7F215B44
+  (renamed `_._12TUnk7F215A70`). Unit: 300/346.

@@ -14,7 +14,7 @@
 #include "toshi/TInputGCDeviceController.h"
 
 // The player's name (game/Unk7F202744.cpp).
-const TWCHAR *Unk7F20A47C(TINT a_iPlayer) __asm__("fn_7F20A47C");
+const TWCHAR *Unk7F20A47C(TINT a_iPlayer) __asm__("Unk7F20A47C__Fi");
 
 TUnk7F1C86F0::TUnk7F1C86F0(AInGameMainMenuState *a_pState) : TUnk7F1CAEC0(a_pState, 3)
 {

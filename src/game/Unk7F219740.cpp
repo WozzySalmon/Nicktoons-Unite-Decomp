@@ -34,8 +34,8 @@
 
 // ---- TUnk7F219740 ----
 
-// The player's name (fn_7F20A47C, game/Unk7F202744.cpp).
-const TWCHAR *Unk7F20A47C(TINT a_iPlayer) __asm__("fn_7F20A47C");
+// The player's name (game/Unk7F202744.cpp).
+const TWCHAR *Unk7F20A47C(TINT a_iPlayer) __asm__("Unk7F20A47C__Fi");
 
 // Two of the game's fonts.
 extern T2GUIFont *lbl_801956C4 __asm__("lbl_801956C4");

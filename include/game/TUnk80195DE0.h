@@ -15,13 +15,17 @@ public:
     virtual ~TUnk80195DE0();
     // Texture sections of the HUD's three icon tables (sorted by key; the
     // first returns the name at 0x4's table, the others at 0x14's).
+    // Scales the HUD's root (0x24), and moves it.
+    void Unk7F20A01C(TFLOAT a_fScale);
+    void Unk7F20A088(TFLOAT a_fX, TFLOAT a_fY);
     TUnk7F2AECAC *Unk7F20992C(TINT a_iKey) __asm__("fn_7F20992C");
     TUnk7F2AECAC *Unk7F209A9C(TINT a_iKey) __asm__("fn_7F209A9C");
     TUnk7F2AECAC *Unk7F209C0C(TINT a_iKey) __asm__("fn_7F209C0C");
 
     TUINT8 m_aUnk00[0x4];            // 0x0
     TUnkGUIElement *m_pUnk4;         // 0x4
-    TUINT8 m_aUnk08[0x20];           // 0x8..0x27
+    TUINT8 m_aUnk08[0x1C];           // 0x8..0x23
+    TUnkGUIElement *m_pUnk24;        // 0x24: the HUD's root
     TUnkGUIElement *m_pUnk28;        // 0x28
     TUINT8 m_aUnk2C[0x14];           // 0x2C..0x3F
 

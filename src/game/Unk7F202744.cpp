@@ -352,7 +352,71 @@ void TUnk7F203068::SetVisible(TBOOL a_bVisible)
 // Steps a colour towards a target by a_fStep (alpha too when a_iAlpha is 1);
 // TTRUE when it is there. Compares two colours.
 TINT Unk7F20A09C(TUINT32 a_uiTarget, TUINT32 a_uiColour, TUINT32 *a_puiOut, TINT a_iAlpha, TFLOAT a_fStep) __asm__("fn_7F20A09C");
-TINT Unk7F20A424(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha) __asm__("fn_7F20A424");
+// TTRUE if the two colours are the same (with a_iAlpha 1, alpha too).
+TINT Unk7F20A424(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha)
+{
+    if (a_iAlpha == 1)
+        return a_uiColour1 == a_uiColour2;
+    TUINT8 uiR1 = a_uiColour1 >> 24;
+    TUINT8 uiG1 = a_uiColour1 >> 16;
+    TUINT8 uiB1 = a_uiColour1 >> 8;
+    TUINT8 uiR2 = a_uiColour2 >> 24;
+    TUINT8 uiG2 = a_uiColour2 >> 16;
+    TUINT8 uiB2 = a_uiColour2 >> 8;
+    return uiR1 == uiR2 && uiG1 == uiG2 && uiB1 == uiB2;
+}
+
+// Player a_iPlayer's name (texts 0x178 to 0x17B; L"" for another number).
+const TWCHAR *Unk7F20A47C(TINT a_iPlayer)
+{
+    const TWCHAR *wszName = (const TWCHAR *)L"";
+    switch (a_iPlayer) {
+    case 0:
+        wszName = T2Locale::ms_pSingleton->GetString(0x178);
+        break;
+    case 1:
+        wszName = T2Locale::ms_pSingleton->GetString(0x179);
+        break;
+    case 2:
+        wszName = T2Locale::ms_pSingleton->GetString(0x17A);
+        break;
+    case 3:
+        wszName = T2Locale::ms_pSingleton->GetString(0x17B);
+        break;
+    }
+    return wszName;
+}
+
+// Another text of each player (texts 0x127 to 0x12A; L"" for another number).
+const TWCHAR *Unk7F20A504(TINT a_iPlayer)
+{
+    const TWCHAR *wszText = (const TWCHAR *)L"";
+    switch (a_iPlayer) {
+    case 0:
+        wszText = T2Locale::ms_pSingleton->GetString(0x127);
+        break;
+    case 1:
+        wszText = T2Locale::ms_pSingleton->GetString(0x128);
+        break;
+    case 2:
+        wszText = T2Locale::ms_pSingleton->GetString(0x129);
+        break;
+    case 3:
+        wszText = T2Locale::ms_pSingleton->GetString(0x12A);
+        break;
+    }
+    return wszText;
+}
+
+void TUnk80195DE0::Unk7F20A01C(TFLOAT a_fScale)
+{
+    m_pUnk24->m_oTransform.Scale(a_fScale, a_fScale);
+}
+
+void TUnk80195DE0::Unk7F20A088(TFLOAT a_fX, TFLOAT a_fY)
+{
+    m_pUnk24->m_oTransform.SetTranslation(a_fX, a_fY);
+}
 
 TUnk7F20DA24::TUnk7F20DA24()
 {
