@@ -53,9 +53,9 @@ public:
     TUnk80195870Entry *Unk7F05A23C(const TString8 &a_rName) __asm__("fn_7F05A23C");
     TUnk80195870Entry *Unk7F05A2F0(TINT a_iKey);
 
-    T2GenericSList m_oList4;               // 0x4
+    T2SList<T2GenericSList::Node> m_oList4; // 0x4
     TUnk80195870Entry m_aEntries[100];     // 0x8
-    T2GenericSList m_oList328;             // 0x328
+    T2SList<TUnk80195870Item> m_oList328;  // 0x328
 
     static TUnk80195870 *ms_pSingleton __asm__("lbl_80195870");
 

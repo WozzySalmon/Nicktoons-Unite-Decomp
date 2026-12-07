@@ -928,8 +928,6 @@ TUnk80195870::~TUnk80195870()
 {
     Unk7F059E74();
     Unk7F05A22C();
-    m_oList328.Clear();
-    m_oList4.Clear();
 }
 
 // Finds the slot with a key (or TNULL).
@@ -1358,7 +1356,7 @@ void TUnk80195870::Unk7F059FB8(TUnk7F059C10 *a_pNode)
                 pEntry->m_iKey = 0;
             }
             a_pNode->m_pUnk2C = TNULL;
-            m_oList4.Erase(pNode, pNode->Next());
+            m_oList4.T2GenericSList::Erase(pNode, pNode->Next());
             return;
         }
         pNode = pNode->Next();
