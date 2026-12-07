@@ -16,7 +16,9 @@ class AParticleEmitLine : public AParticleEmitStrategy {
     TDECLARE_CLASS();
 
 public:
-    AParticleEmitLine() {}
+    // Only the create functions use it (inlined; the linker dropped the
+    // out-of-line copy).
+    AParticleEmitLine() TSTRIPPED;
     virtual ~AParticleEmitLine() {}
 
     virtual void Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
@@ -27,5 +29,7 @@ public:
     TFLOAT m_fUnk8; // 0x8: "HalfAngle", second element
     TFLOAT m_fUnkC; // 0xC: "Width" / 2
 };
+
+inline AParticleEmitLine::AParticleEmitLine() {}
 
 #endif
