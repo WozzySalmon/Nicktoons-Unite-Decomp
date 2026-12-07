@@ -622,17 +622,17 @@ void ADoomsdayTrooper::Unk7F0D054C() {}
 
 void ADoomsdayTrooper::Unk7F0D0550()
 {
+    // Starts the missile effect (once) and its first particle, loads the
+    // missile glow model the first time, and picks the next flicker time.
     if (m_oUnk400.m_pUnk24 == 0) {
         m_oUnk400.m_pUnk24 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F1C,
             TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         Unk7F0D0744(0.0f);
     }
-    if (m_oUnk400.m_pUnk24 != 0) {
-        ((AParticleSystemGeneric *)m_oUnk400.m_pUnk24)->Unk7F22CF78();
-    }
+    if (m_oUnk400.m_pUnk24 != 0)
+        static_cast<AParticleSystemGeneric *>(m_oUnk400.m_pUnk24)->GetEmitter(lbl_80196F1C)->Unk7F233D80();
     if (m_pModel428 == TNULL) {
-        TRef<AModelInstance> oModel((AModelInstance *)Unk7F05F25C(lbl_801958A0, TString8("fx_ddaytroopermissileadd")));
-        m_pModel428 = oModel;
+        m_pModel428 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_ddaytroopermissileadd"));
         m_pModel428->Unk7F05C010(1);
         m_pModel428->Unk7F05C808();
         m_pModel428->m_uiUnk14 |= 0x10;
@@ -642,23 +642,28 @@ void ADoomsdayTrooper::Unk7F0D0550()
 
 void ADoomsdayTrooper::Unk7F0D0744(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+    // Keeps the missile glow and effect on the weapon tip, and flickers
+    // the glow at random intervals.
+    TVector4 vTip;
     TMatrix44 mBone;
-    oModel->Unk7F05C25C(m_iUnk430, mBone);
+    {
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C25C(m_iUnk430, mBone);
+    }
+    vTip = mBone.GetTranslation();
     if (Unk7F0D11F4(0, &m_pModel428) != 0) {
         if (!(m_fUnk42C <= 0.0f)) {
             m_fUnk42C -= a_fDeltaTime;
-            if (!(m_fUnk42C > 0.0f)) {
+            if (!(m_fUnk42C >= 0.0f)) {
                 m_fUnk42C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
-                m_pModel428->m_fUnk30 = lbl_801984D0
-                    * ARandom::GetSingleton()->m_oRandom.GetFloat();
+                TFLOAT fTwoPi = lbl_801984D0;
+                m_pModel428->m_fUnk30 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
             }
         }
-        m_pModel428->Unk7F05BEC0(m_vTranslation);
+        m_pModel428->Unk7F05BEC0(vTip);
     }
     if (m_oUnk400.m_pUnk24 != 0)
-        static_cast<AParticleSystemGeneric *>(m_oUnk400.m_pUnk24)->m_vPosition = mBone.GetTranslation();
+        static_cast<AParticleSystemGeneric *>(m_oUnk400.m_pUnk24)->m_vPosition = vTip;
 }
 
 void ADoomsdayTrooper::Unk7F0D09E0()

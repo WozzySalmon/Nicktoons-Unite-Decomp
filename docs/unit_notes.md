@@ -18781,3 +18781,12 @@ copies differ and are not merged (75-85 instructions).
   the expiry block (gcse hoists `this + 0x10` above the test and reuses it
   for the slot-24 call) and a second one for the model read; the animation
   tests use `m_pAnimD0` through `this`.
+- ADoomsdayTrooper `Unk7F0D0550` and `Unk7F0D0744` verified, rewritten
+  from the original. `0550` (missile start) makes the first particle with
+  `GetEmitter(lbl_80196F1C)->Unk7F233D80()` (the draft called
+  `Unk7F22CF78`) and assigns the glow model straight from
+  `TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8(...))` into the
+  `TRef`. `0744` copies the bone translation into a `TVector4` declared
+  before the matrix; the flicker timer restarts when it drops below 0
+  (`!(t >= 0)`, the draft had `!(t > 0)`), and the two-pi scale is read into
+  a local after the first random call, so it sits in f31 across the second.
