@@ -17234,3 +17234,11 @@ original's order. Not changed:
   unused default-constructed 8-byte local (a T2Vector iterator) would;
   declaring one gives 45 vs 45 with only the two `lwzx` operands swapped
   (index first in the original), but an unused local isn't used here.
+- `game/Unk7F1D9410.cpp`: fn_7F1D9658 is `~T2DynamicVector<TUnk7F1D8D04>`
+  (it stores lbl_8009AB18, now `_vt.t15T2DynamicVector1Z12TUnk7F1D8D04`,
+  calls the list's Clear and reallocates with 0x30-byte items) and verifies
+  as the template's own destructor. Its Clear is fn_7F08FDEC in
+  game/ABob.cpp's range (renamed `Clear__t15T2DynamicVector1Z12TUnk7F1D8D04`;
+  the old asm-label declaration of it is gone). The list's push
+  (fn_7F1D9580) is still 11 off: the original loads all of an entry's first
+  words before storing them, and the address form doesn't change that.

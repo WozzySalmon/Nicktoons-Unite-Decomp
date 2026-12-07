@@ -50,10 +50,8 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-// fn_7F08FDEC is the original's Clear for this list.
-template <>
-void T2DynamicVector<TUnk7F1D8D04>::Clear() __asm__("fn_7F08FDEC");
-
+// The list's Clear is chosen in game/ABob.cpp's object (0x7F08FDEC); its
+// destructor and vtable are this unit's.
 template <>
 void T2DynamicVector<TUnk7F1D8D04>::PushBack(const TUnk7F1D8D04 &a_rEntry)
 {
