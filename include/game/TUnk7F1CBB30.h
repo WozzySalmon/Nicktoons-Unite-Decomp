@@ -33,6 +33,13 @@ public:
     void Unk7F1CBAC8(TINT a_iFlag);
     void Unk7F1CD060(TINT a_iMode) __asm__("fn_7F1CD060");
     void Unk7F1CD0C8();
+    // The vibration option: a_iValue 0 switches it on, 1 off (for this
+    // screen's controller when 0x144 is set, else for all of them).
+    void Unk7F1CD1EC(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest);
+    // Sets the vibration of this screen's controller.
+    void Unk7F1CD294(TINT a_bOff);
+    // Shows the vibration option's state.
+    void Unk7F1CD3A8();
 
     TUnk7F1CBB30 *m_pSelf;    // 0x120
     TUnk7F20F76C *m_pUnk124;  // 0x124

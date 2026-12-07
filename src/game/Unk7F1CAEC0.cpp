@@ -29,6 +29,10 @@
 #include "game/ASSeqState.h"
 #include "game/TUnk7F2AECAC.h"
 #include "game/TUnk801956C0.h"
+#include "game/TUnk801956A0.h"
+#include "game/TUnk801956BC.h"
+#include "game/TUnk7F02FA7C.h"
+#include "game/AControllerRemovedState.h"
 
 extern TCHAR lbl_800A5004[];
 
@@ -363,6 +367,65 @@ void TUnk7F1CBB30::Unk7F1CD124(TINT a_bShow)
     m_pUnk12C->SetFlag(1, a_bShow);
     if (m_iUnk144 == 1)
         m_pUnk130->SetFlag(1, a_bShow);
+}
+
+void TUnk7F1CBB30::Unk7F1CD1EC(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest)
+{
+    if (a_iValue == 0) {
+        if (m_iUnk144 == 0) {
+            if (((TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1) == 0 || a_iUnk == 1) && a_bNoTest == 0) {
+                Unk7F013228();
+                TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(1);
+            }
+        } else {
+            Unk7F1CD294(1);
+        }
+    } else if (a_iValue == 1) {
+        if (m_iUnk144 == 0) {
+            if (TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1)
+                TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(0);
+        } else {
+            Unk7F1CD294(0);
+        }
+    }
+}
+
+void TUnk7F1CBB30::Unk7F1CD294(TINT a_bOff)
+{
+    if (m_pDevice && TUnk801956A0::IsSingletonCreated() == TTRUE) {
+        TClass *pClass = &TInputDeviceController::ms_oClass;
+        if (m_pDevice->GetClass()->IsA(pClass) == TTRUE) {
+            TInputDevice *pDevice = m_pDevice;
+            TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->Unk7F027BF4(pDevice);
+            TINT iIndex = TUnk801956A0::ms_pSingleton->Unk7F027D10(oCommand);
+            if (a_bOff != TUnk801956A0::ms_pSingleton->Unk7F027F20(iIndex)) {
+                if (pDevice == TUnk801956A0::ms_pSingleton->Unk7F0279E0())
+                    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408F8(a_bOff);
+                TUnk801956A0::ms_pSingleton->Unk7F027F50(a_bOff, iIndex);
+                TINT iController = TUnk80195D14::ms_pSingleton->Unk7F1C69C4(pDevice);
+                if (iController != 5 && a_bOff == 1)
+                    Unk7F0132AC(iController);
+            }
+        }
+    }
+}
+
+void TUnk7F1CBB30::Unk7F1CD3A8()
+{
+    if (m_iUnk144 == 0) {
+        if (TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1)
+            m_pUnk130->Unk7F21130C(0, 0);
+        else
+            m_pUnk130->Unk7F21130C(1, 0);
+    } else {
+        TUnk801956BC *pCommand = TUnk801956A0::ms_pSingleton->Unk7F027D18(m_pDevice);
+        if (pCommand) {
+            if (pCommand->m_iUnk00 & 1)
+                m_pUnk130->Unk7F21130C(0, 0);
+            else
+                m_pUnk130->Unk7F21130C(1, 0);
+        }
+    }
 }
 
 TUnk7F1CBA30::~TUnk7F1CBA30()

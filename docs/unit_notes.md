@@ -16821,3 +16821,11 @@ original's order. Not changed:
 - `lbl_801956AC` is `_t10TSingleton1Z16AInputMapManager.ms_pSingleton`: the
   AInputMapManager constructor stores `this` there and its destructor clears
   it. Every `__asm__("lbl_801956AC")` declaration now uses the new name.
+- `game/Unk7F1CAEC0.cpp`, TUnk7F1CBB30's vibration option: `Unk7F1CD1EC`
+  (switch it on or off, for this screen's controller when 0x144 is set,
+  else for all), `Unk7F1CD294` (one controller: the input map's command
+  flag, the save data when it is the main device, and a test rumble) and
+  `Unk7F1CD3A8` (shows the state) verify. `(x & 1) == 0 || ...` matches
+  where `!(x & 1) || ...` adds an `xori`; Unk7F1CD294 keeps
+  `TClass *pClass = &TInputDeviceController::ms_oClass;` before the
+  `GetClass()` call and the input map commands as separate statements.
