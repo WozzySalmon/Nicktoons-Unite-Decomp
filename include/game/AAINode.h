@@ -115,7 +115,7 @@ public:
     AAINodeHash(TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX, TFLOAT a_fMaxY, TUINT a_uiDivX, TUINT a_uiDivY);
     ~AAINodeHash();
 
-    void Hash(AAINode *a_pNode);
+    void Hash(AAINode *a_pNode) __asm__("fn_7F1B4F58");
     void Release(AAINode *a_pNode);
     HashBucket *GetBucket(TFLOAT a_fX, TFLOAT a_fY);
     NodeRef *VicinityHashCompare(const TVector4 &a_rvPosition, TFLOAT a_fRange, TUINT &a_ruiNumNodes, TUINT a_uiMaxNodes,

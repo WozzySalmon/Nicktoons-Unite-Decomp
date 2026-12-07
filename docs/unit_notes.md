@@ -19630,3 +19630,22 @@ copies differ and are not merged (75-85 instructions).
   to `_GLOBAL_.I/.D.__12TUnk80195910`: the original's first function is
   `TUnk80195910`'s constructor, so its constructor and destructor moved to
   the top of the source (ours had been named after `TUnk7F064C68`).
+- Report pairing: 21 written functions had no `__asm__` address label and
+  their `fn_` symbol was never renamed (they don't verify yet), so objdiff
+  could not pair them and counted them as 0%. They now carry their labels:
+  `fn_7F1631EC` (APropInteractable slot 11, 99.4%), `fn_7F1B4F58`
+  (AAINodeHash::Hash, 94.0%), `fn_7F0A7CCC` (APlayerEntity.cpp's
+  `TUnk7F0A7CCC::Unk1`, 88.5%), `fn_7F1D9754` (TUnk7F1D9754's constructor,
+  99.3%) and `fn_7F1D9D18` (88.2%), `fn_7F1DD554` (90.1%), the aim trio
+  `fn_7F1DDF50`/`fn_7F1DE254`/`fn_7F1DE668` (98.5/90.7/95.4%),
+  `fn_7F1DF154`/`fn_7F1DF410` (98.1/97.3%), `fn_7F1E29F0` (92.4%),
+  `fn_7F219740` (TUnk7F219740's constructor, 93.5%), `fn_7F2209B8` (99.2%),
+  `fn_7F221E00` (93.7%), TUnk7F2220F8's slots 12/14/15 `fn_7F223528`/
+  `fn_7F22338C`/`fn_7F22403C` (99.9/97.9/65.6%), and T2GUIFont's
+  `fn_7F2AD2C0`/`fn_7F2AD4A8`/`fn_7F2AD770` (GetTextHeightWrapped,
+  DrawTextWrapped, DrawTextSingleLine; 87.7/93.9/95.9%). Total fuzzy
+  73.14% -> 73.71%. Still unpaired: the destructors `_._12TUnk80195870`
+  (`fn_7F059E14`) and `_._12TUnk7F21C7A0` (no labels on destructors), the
+  TUnk7F129738 constructor (our parameter types differ from the symbol's),
+  and several `_GLOBAL_.I/.D` pairs whose source does not start with the
+  original's first global.

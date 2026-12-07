@@ -75,7 +75,7 @@ public:
     APropInteractable(TINT a_iUnk1 = 0, TINT a_iUnk2 = 0);
     virtual ~APropInteractable(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F1631EC"); // slot 11
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual TINT Unk7F084614(); // slot 17

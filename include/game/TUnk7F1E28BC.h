@@ -40,7 +40,7 @@ public:
 
     // Starts the ray at a_rTarget (nothing happens if it is already on).
     void Unk7F1E2990(const TVector4 &a_rTarget);
-    void Unk7F1E29F0(TFLOAT a_fDeltaTime);
+    void Unk7F1E29F0(TFLOAT a_fDeltaTime) __asm__("fn_7F1E29F0");
     void Unk7F1E2B10(TFLOAT a_fDeltaTime);
     // Starts beams towards the characters in range, at most a_iMax from each
     // candidate. Returns TTRUE if one was started.

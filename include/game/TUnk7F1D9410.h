@@ -100,7 +100,7 @@ public:
 // four rows of four rings, and the pointers to the emitters in use.
 class TUnk7F1D9754 : public TSingleton<TUnk7F1D9754> {
 public:
-    TUnk7F1D9754();
+    TUnk7F1D9754() __asm__("fn_7F1D9754");
     virtual ~TUnk7F1D9754();
     void Unk7F1D9818(TINT a_iKey);
     // Unk7F1D9898 with row 2 (AGorillaBehaviour passes its owner).
@@ -109,7 +109,7 @@ public:
     void Unk7F1D9B38(TFLOAT a_fDeltaTime);
     void Unk7F1D9C68();
     TUnk7F1D9EBC *Unk7F1D9CE4();
-    TUnk7F1DA5E4 *Unk7F1D9D18(TINT a_iRow);
+    TUnk7F1DA5E4 *Unk7F1D9D18(TINT a_iRow) __asm__("fn_7F1D9D18");
     TUnk7F1D9EBC *Unk7F1D9D60(TINT a_iKey);
     TUnk7F1DA5E4 *Unk7F1D9DA0(TINT a_iKey, TINT a_iRow);
 
@@ -171,7 +171,7 @@ public:
     void Unk7F1DC960(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
     void Unk7F1DCDE4(const TVector4 &a_rStart, const TVector4 &a_rEnd);
     void Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
-    void Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
+    void Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime) __asm__("fn_7F1DD554");
     void Unk7F1DD880();
     void Unk7F1DD8F0();
     void Unk7F1DD960();
@@ -209,9 +209,9 @@ public:
     ~TUnk7F1DDAA8Aim();
     void Unk7F1DDB58(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
-    void Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget);
-    void Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
-    void Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
+    void Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget) __asm__("fn_7F1DDF50");
+    void Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime) __asm__("fn_7F1DE254");
+    void Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime) __asm__("fn_7F1DE668");
     void Unk7F1DE964();
     TBOOL IsAiming() const { return m_iUnk6C != 0; }
 
@@ -238,8 +238,8 @@ public:
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
     void Unk7F1DEE74(const TVector4 &a_rStart, const TVector4 &a_rEnd);
     void Unk7F1DEEFC();
-    void Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
-    void Unk7F1DF410(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
+    void Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime) __asm__("fn_7F1DF154");
+    void Unk7F1DF410(const TVector4 &a_rStart, TFLOAT a_fDeltaTime) __asm__("fn_7F1DF410");
 
     TRef<AModelInstance> m_aoModels[3][2]; // 0x0
     TUnk7F1F6E64 m_aoValues[2];            // 0x18

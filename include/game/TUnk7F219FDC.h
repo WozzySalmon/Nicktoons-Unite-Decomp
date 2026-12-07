@@ -77,7 +77,7 @@ public:
 // with token and star pictures. The code is in game/Unk7F219740.cpp.
 class TUnk7F219740 : public TUnk7F20DA24 {
 public:
-    TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount);
+    TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount) __asm__("fn_7F219740");
     virtual ~TUnk7F219740();
     // Slot 1 (fn_7F21A2A8).
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F21A2A8");

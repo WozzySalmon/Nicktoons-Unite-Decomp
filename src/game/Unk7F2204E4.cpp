@@ -23,7 +23,7 @@ public:
     // Copies the view's four corner vectors and normalises them.
     void Unk7F2208CC();
     // Moves a_rBase along the curve at a_fTime (clamped to m_fUnk140).
-    TVector4 Unk7F2209B8(const TVector4 &a_rAxis, const TVector4 &a_rBase, TFLOAT a_fTime);
+    TVector4 Unk7F2209B8(const TVector4 &a_rAxis, const TVector4 &a_rBase, TFLOAT a_fTime) __asm__("fn_7F2209B8");
 
     TVector4 m_vUnk120;      // 0x120
     TVector4 m_vUnk130;      // 0x130

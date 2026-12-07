@@ -10,10 +10,10 @@ public:
     virtual ~TUnk7F2220F8();
     virtual void SetCount(TINT a_iCount);   // slot 6
     virtual void Unk7F2220E0(TFLOAT a_fA, TFLOAT a_fB); // slot 8
-    virtual void Unk12();                  // slot 12: pure in the base
+    virtual void Unk12() __asm__("fn_7F223528"); // slot 12: pure in the base
     virtual void Reset();                   // slot 13
-    virtual TBOOL Unk14(TFLOAT a_fDeltaTime);
-    virtual void Unk15();
+    virtual TBOOL Unk14(TFLOAT a_fDeltaTime) __asm__("fn_7F22338C");
+    virtual void Unk15() __asm__("fn_7F22403C");
 
 private:
     void AllocatePages() TSTRIPPED;

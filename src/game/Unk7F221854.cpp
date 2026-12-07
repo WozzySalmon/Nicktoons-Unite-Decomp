@@ -141,6 +141,9 @@ void Unk7F221C08(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle)
 }
 
 
+void Unk7F221E00(TUINT a_iMode, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD, TFLOAT a_fT)
+    __asm__("fn_7F221E00");
+
 // Cuts the corners of a closed four-point polygon by a_fT, in place; a_iMode
 // picks which point the cut starts from (one pass of corner cutting).
 void Unk7F221E00(TUINT a_iMode, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD, TFLOAT a_fT)
