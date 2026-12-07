@@ -17409,3 +17409,9 @@ original's order. Not changed:
   local for the `GetFloatMinMax` call (inline on the singleton's member
   it picks other registers). Left: `Unk7F1FFE94` (0x45C, a 0x1520-byte
   frame with a 256-entry query buffer) and the debris near-miss.
+- `game/Unk7F04F9F8.cpp` and `game/ASysShaderHAL.cpp`: the two shaders'
+  `StartFlush` fog setup verifies once the fog values are read into locals
+  in this order: `fOne = 1.0f`, the fog colour `TVector4`, `fStart`,
+  `fEnd`, `fFar` (TUnk7F055728's 0x14), then the `GXColor` aggregate, then
+  the call with the locals. Reading them in the call's argument list
+  schedules the loads after the colour code.

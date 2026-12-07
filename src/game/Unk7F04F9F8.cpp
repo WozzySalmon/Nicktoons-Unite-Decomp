@@ -94,7 +94,26 @@ void AFXShaderHAL::Flush()
 
 void AFXShaderHAL::StartFlush()
 {
-    // Not decompiled yet: the original is 0x18C bytes.
+    Unk8003E024(1);
+    Unk8003E1E4(1, 0);
+    Unk8003DA04(6, 0x80, 1, 0, 0);
+    Unk8003E07C(1, 3, 1);
+    Unk8003DFD0(1, 4, 5, 0xF);
+    Unk8003DAD4(0, 0, 0, 4);
+    Unk8003DAD4(1, 1, 1, 4);
+    Unk8003DAD4(2, 2, 2, 4);
+    if (lbl_80195820) {
+        TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
+        TFLOAT fOne = 1.0f;
+        TVector4 oFogColour = pContext->m_FogColor;
+        TFLOAT fStart = pContext->m_fFogDistanceStart;
+        TFLOAT fEnd = pContext->m_fFogDistanceEnd;
+        TFLOAT fFar = TUnk7F055728::ms_pSingleton->m_fUnk14;
+        GXColor oColour = { (TUINT8)(oFogColour.x * 255.0f), (TUINT8)(oFogColour.y * 255.0f),
+                            (TUINT8)(oFogColour.z * 255.0f), 0xFF };
+        Unk8003DC98(2, fStart, fEnd, fOne, fFar, oColour);
+        Unk8003DEAC(0, 0, 0);
+    }
 }
 
 void AFXShaderHAL::EndFlush()

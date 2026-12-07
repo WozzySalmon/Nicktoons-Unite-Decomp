@@ -134,11 +134,13 @@ void ASysShaderHAL::StartFlush()
 
     TFLOAT fOne = 1.0f;
     TVector4 oFogColour = pContext->m_FogColor;
+    TFLOAT fStart = pContext->m_fFogDistanceStart;
+    TFLOAT fEnd = pContext->m_fFogDistanceEnd;
+    TFLOAT fFar = TUnk7F055728::ms_pSingleton->m_fUnk14;
     GXColor oColour = { (TUINT8)(oFogColour.x * 255.0f), (TUINT8)(oFogColour.y * 255.0f),
                         (TUINT8)(oFogColour.z * 255.0f), 0xFF };
 
-    Unk8003DC98(4, pContext->m_fFogDistanceStart, pContext->m_fFogDistanceEnd, fOne,
-                TUnk7F055728::ms_pSingleton->m_fUnk14, oColour);
+    Unk8003DC98(4, fStart, fEnd, fOne, fFar, oColour);
     Unk8003DEAC(0, 0, 0);
 }
 
