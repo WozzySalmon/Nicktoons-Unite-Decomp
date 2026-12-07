@@ -17183,3 +17183,11 @@ original's order. Not changed:
   takes the list's address first. OnUpdate, the destructor and AddController
   match. TUnk801956A0::Unk7F027FD4 is a normal member (the caller passes the
   singleton), though its own body doesn't use `this`.
+  Later the same day: the create functions match with TDEFINE_CLASS and an
+  inline default constructor that sets the list's index to -1 (the
+  two-argument constructor sets it in its body); OnInsertion matches once
+  its stray `TMalloc` calls before each `new` are gone; OnRemoval matches
+  with `if (p != TNULL) { delete p; } p = TNULL;` for both GUI elements
+  (`delete p; p = TNULL;` shares one zero register, 1 instruction short)
+  and with the sound manager calls taking the names as temporaries. Every
+  function of the unit now matches.

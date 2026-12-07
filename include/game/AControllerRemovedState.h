@@ -40,10 +40,6 @@ struct TUnk7F013228Node {
 };
 
 
-// The original's create functions construct AGameState on raw storage and
-// store the derived vtable pointer themselves, without an out-of-line
-// default constructor. These two helpers express that without <new>'s
-// null check and without a second constructor symbol.
 // The two-word controller records in the state's list at 0x2C8.
 struct TUnk7F013FCC {
     TUnk7F013FCC(TInputDeviceController *a_pDevice, TINT a_iUnk) : m_pDevice(a_pDevice), m_iUnk04(a_iUnk) {}
@@ -77,6 +73,8 @@ class AControllerRemovedState : public AGameState {
     TDECLARE_CLASS();
 
 public:
+    // Only the create functions use it.
+    AControllerRemovedState() { m_oRecords.m_iLast = -1; }
     AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2);
     virtual ~AControllerRemovedState();
 

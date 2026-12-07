@@ -9,6 +9,7 @@
 #include "toshi/TMemory.h"
 #include "game/AControllerRemovedState.h"
 #include "game/AApplication.h"
+#include "game/ASoundManager.h"
 
 // Other units' objects and functions, with only what this unit uses.
 
@@ -23,26 +24,7 @@ void Unk7F1CAAEC(void *, TINT) __asm__("SetInputEvent__20AInGameMainMenuStatePv"
 // Data of the earlier source file of this unit (at addresses before this
 // file's "bad_alloc"); those bytes are still the original's.
 
-TDEFINE_CLASS_EXTERN_P(AControllerRemovedState, &AGameState::ms_oClass, 0x0, 4);
-
-TObject *AControllerRemovedState::CreateTObject()
-{
-    AControllerRemovedState *pState =
-        (AControllerRemovedState *)TMalloc(sizeof(AControllerRemovedState), TNULL, TNULL, -1);
-    new (pState) AGameState();
-    pState->m_oRecords.m_iLast = -1;
-        return pState;
-}
-
-TObject *AControllerRemovedState::CreateTObjectInPlace(void *a_pPtr)
-{
-    if (a_pPtr != TNULL) {
-        AControllerRemovedState *pState = (AControllerRemovedState *)a_pPtr;
-        new (pState) AGameState();
-        pState->m_oRecords.m_iLast = -1;
-            }
-    return (TObject *)a_pPtr;
-}
+TDEFINE_CLASS(AControllerRemovedState, AGameState, 0x0, 4);
 
 AControllerRemovedState::AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2)
 {
@@ -111,13 +93,11 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
 void AControllerRemovedState::OnInsertion()
 {
     TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
-    TMalloc(0xDC);
     m_pUnk58 = new TUnk7F21863C();
     m_pUnk58->Unk7F218894((const TWCHAR *)"", 0);
     m_pUnk58->SetFlag(1, TFALSE);
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
-    TMalloc(0x70);
     m_pUnk5C = new TUnk7F2AE5C0();
     m_pUnk5C->m_iUnk3C = 0xFF;
     m_pUnk5C->SetDimensions(f0, f1);
@@ -126,27 +106,28 @@ void AControllerRemovedState::OnInsertion()
     AGameState::OnInsertion();
     m_iUnk64 = g_oTheApp.m_unk74;
     g_oTheApp.SetUnk74(0);
-    m_iUnk2C4 = TUnk80195730::ms_pSingleton->Unk7F03E3B8();
-    TUnk80195730::ms_pSingleton->Unk7F03E1AC(1);
+    m_iUnk2C4 = ASoundManager::ms_pSingleton->Unk7F03E3B8();
+    ASoundManager::ms_pSingleton->Unk7F03E1AC(1);
 }
 
 void AControllerRemovedState::OnRemoval()
 {
     m_pUnk58->RemoveFromParent();
+    if (m_pUnk58 != TNULL) {
+        delete m_pUnk58;
+    }
+    m_pUnk58 = TNULL;
     m_pUnk5C->RemoveFromParent();
+    if (m_pUnk5C != TNULL) {
+        delete m_pUnk5C;
+    }
+    m_pUnk5C = TNULL;
     AGameState::OnRemoval();
     g_oTheApp.SetUnk74(m_iUnk64);
 
-    TUnk80195730 *pManager = TUnk80195730::ms_pSingleton;
-    {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame", 0);
-        pManager->Unk7F03E060(&oName, 0);
-    }
-    {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", 0);
-        pManager->Unk7F03E060(&oName, 0);
-    }
-    pManager->Unk7F03E1AC(m_iUnk2C4);
+    ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame", 0), 0);
+    ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", 0), 0);
+    ASoundManager::ms_pSingleton->Unk7F03E1AC(m_iUnk2C4);
 }
 
 TINT AControllerRemovedState::Unk7F013E48(TInputDeviceController *a_pDevice) { return 0; }
