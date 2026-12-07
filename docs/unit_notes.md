@@ -19099,3 +19099,22 @@ copies differ and are not merged (75-85 instructions).
   call's last stack argument (1) in a saved register across the loop
   (`li r21,1` before it), like the 0 next to it. Param types (`TINT8`,
   `bool`...) for that argument don't change it.
+
+### AGorilla breakpoint handler, slot 141, Unk7F1A857C
+- `Unk7F080534`: the two hand positions are a `TVector4 avHands[2]` array
+  (the empty `li r9,1` countdown loop is its constructor loop). The effect
+  call's floats are `1.0f, 16.0f, -90.0f, 0.35f` (the draft had 2.0f and
+  no 0.35f), as in APhaseSoldier's shockwave.
+- Slot 141 (`Unk7F07C86C`): `case 0x6F:` and `case 0x70:` have separate
+  (identical) bodies, which cross-jumping merges; listed together they
+  become a range test. The fidget test is `Idle == TTRUE ||
+  !m_oUnk18.HasMainAnim()` (an inline returning `? TTRUE : TFALSE`, which
+  gives the `li r0,1 / li r0,0` flag). The new idle time is
+  `GetFloatMinMax(3.0f, 5.0f)`: its lower bound is loaded into `f31` before
+  the random draw.
+- `Unk7F1A857C` (the smash's area hit): written like AEnemy's area attack
+  (`TestUnk38(0xC1)`, negated distance and dot tests, `pResults[i]`). The
+  hash query's radius is `a_f1` (the draft passed 0.0f). Still off: the
+  original strength-reduces `i * 8` into its own register and keeps
+  `&vDirection` in `r28`; neither changed with a signed counter, the
+  entity type, `GetTranslation()` or the `iHits++` position.

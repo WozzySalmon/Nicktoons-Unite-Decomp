@@ -92,23 +92,21 @@ TINT AGorilla::Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TINT a_iU
 {
     TUINT32 uiCount = 0;
     TINT iHits = 0;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vTranslation, &uiCount, TNULL, 0, 500, 0, 0.0f);
-    for (TUINT32 i = 0; i < uiCount; i++, aResults++) {
-        ANTCharEntity *pEntity = (ANTCharEntity *)aResults->m_pEntity;
-        if (pEntity->m_pUnk20 == TNULL || !(pEntity->m_pUnk20->m_iUnk38 & 0xC1))
-            continue;
-        TFLOAT fDistance = TVector4::Distance(m_vTranslation, pEntity->m_vTranslation);
-        if (fDistance - pEntity->m_fUnk80 > a_f1)
-            continue;
-        TVector4 vDirection = pEntity->m_vTranslation - m_vTranslation;
-        vDirection.Normalise();
-        if (a_rcDirection.Unk7F299154(vDirection) < a_f2)
-            continue;
-        iHits++;
-        TVector4 vScaled = vDirection * pEntity->m_fUnk80;
-        TVector4 vImpact = pEntity->m_vTranslation - vScaled;
-        pEntity->Unk7F084650((TObject *)this, a_iUnk, &vImpact);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
+        &m_vTranslation, &uiCount, TNULL, 0, 500, 0, a_f1);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        ANTCharEntity *pEntity = (ANTCharEntity *)pResults[i].m_pEntity;
+        if (pEntity->m_pUnk20 != TNULL && pEntity->m_pUnk20->TestUnk38(0xC1)) {
+            if (!(TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fUnk80 >= a_f1)) {
+                TVector4 vDirection = pEntity->m_vTranslation - m_vTranslation;
+                vDirection.Normalise();
+                if (!(a_rcDirection.Unk7F299154(vDirection) <= a_f2)) {
+                    iHits++;
+                    TVector4 vHit = pEntity->m_vTranslation - vDirection * pEntity->m_fUnk80;
+                    pEntity->Unk7F084650(static_cast<TObject *>(this), a_iUnk, &vHit);
+                }
+            }
+        }
     }
     return iHits;
 }
@@ -116,7 +114,17 @@ TINT AGorilla::Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TINT a_iU
 void AGorilla::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
     switch (Unk7F084624()) {
-    case 3: {
+    case 0x6F:
+        if (m_pAnimD0->Unk7F020E64(s_strAGorillaSmash.m_oString) == TFALSE)
+            m_pAnimD0->PlayAnimation(s_strAGorillaSmash.m_oString);
+        m_oComponents.m_pMotor->Unk37(1);
+        break;
+    case 0x70:
+        if (m_pAnimD0->Unk7F020E64(s_strAGorillaSmash.m_oString) == TFALSE)
+            m_pAnimD0->PlayAnimation(s_strAGorillaSmash.m_oString);
+        m_oComponents.m_pMotor->Unk37(1);
+        break;
+    case 3:
         if (m_pAnimD0->Unk7F020E64(s_strAGorillaRecoil.m_oString) == TFALSE) {
             m_pAnimD0->PlayAnimation(s_strAGorillaRecoil.m_oString);
             Unk7F08462C(m_pAnimD0->Unk7F020F98(s_strAGorillaRecoil.m_oString));
@@ -125,48 +133,30 @@ void AGorilla::Unk7F07C86C(TFLOAT a_fDeltaTime)
             Unk7F084810(2, -1.0f);
         }
         break;
-    }
-    case 0x6F:
-    case 0x70: {
-        if (m_pAnimD0->Unk7F020E64(s_strAGorillaSmash.m_oString) == TFALSE)
-            m_pAnimD0->PlayAnimation(s_strAGorillaSmash.m_oString);
-        m_oComponents.m_pMotor->Unk37(1);
-        break;
-    }
-    case 2: {
+    case 2:
         m_fUnk2F0 -= a_fDeltaTime;
         if (!(m_fUnk2F0 > 0.0f)) {
-            TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-            switch (pRandom->GetInt(4)) {
-            case 0: {
-                if (m_pAnimD0->Unk7F020E64(s_strAGorillaIdle.m_oString) == TTRUE ||
-                    m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL)
+            switch (ARandom::GetSingleton()->m_oRandom.GetInt(4)) {
+            case 0:
+                if (m_pAnimD0->Unk7F020E64(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oUnk18.HasMainAnim())
                     m_pAnimD0->PlayAnimation(s_strAGorillaFidget1.m_oString);
                 break;
-            }
-            case 1: {
-                if (m_pAnimD0->Unk7F020E64(s_strAGorillaIdle.m_oString) == TTRUE ||
-                    m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL)
+            case 1:
+                if (m_pAnimD0->Unk7F020E64(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oUnk18.HasMainAnim())
                     m_pAnimD0->PlayAnimation(s_strAGorillaFidget2.m_oString);
                 break;
-            }
-            case 2: {
-                if (m_pAnimD0->Unk7F020E64(s_strAGorillaIdle.m_oString) == TTRUE ||
-                    m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL)
+            case 2:
+                if (m_pAnimD0->Unk7F020E64(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oUnk18.HasMainAnim())
                     m_pAnimD0->PlayAnimation(s_strAGorillaFidget3.m_oString);
                 break;
-            }
-            case 3: {
-                if (m_pAnimD0->Unk7F020E64(s_strAGorillaIdle.m_oString) == TTRUE ||
-                    m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL)
+            case 3:
+                if (m_pAnimD0->Unk7F020E64(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oUnk18.HasMainAnim())
                     m_pAnimD0->PlayAnimation(s_strAGorillaFidget4.m_oString);
                 break;
             }
-            }
-            m_fUnk2F0 = 3.0f + 2.0f * pRandom->GetFloat();
+            m_fUnk2F0 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(3.0f, 5.0f);
         }
         break;
-    }
     }
     ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
 }
@@ -235,12 +225,11 @@ void AGorilla::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
                 oModel->Unk7F05C25C(m_iUnk2F8, oRight);
             }
-            TVector4 vLeft = oLeft.GetTranslation();
-            TVector4 vRight = oRight.GetTranslation();
-            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x37, &vLeft, 0, 1.0f,
-                                      2.0f, 16.0f, -90.0f);
-            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x37, &vRight, 0, 1.0f,
-                                      2.0f, 16.0f, -90.0f);
+            TVector4 avHands[2];
+            avHands[0] = oLeft.GetTranslation();
+            avHands[1] = oRight.GetTranslation();
+            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x37, &avHands[0], 0, 1.0f, 16.0f, -90.0f, 0.35f);
+            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x37, &avHands[1], 0, 1.0f, 16.0f, -90.0f, 0.35f);
         } else if (pFrame->m_strName == s_strAGorillaSmashImpact.m_oString) {
             Unk7F1A84E4();
         }

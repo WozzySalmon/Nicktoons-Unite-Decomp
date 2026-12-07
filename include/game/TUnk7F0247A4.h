@@ -59,6 +59,8 @@ public:
     TUnk7F02496C *Unk7F024B3C(RefList &a_rList, const TPString8 &a_rName);
     // Returns the first main animation's ref, or TNULL.
     TUnk7F02496C *Unk7F024BC8();
+    // TTRUE while a main animation plays (AGorilla's fidgets test it).
+    TBOOL HasMainAnim() { return Unk7F024BC8() ? TTRUE : TFALSE; }
     // The sequence time of the ref's animation, 0 if it doesn't play.
     TFLOAT Unk7F024C08(TUnk7F02496C *a_pRef);
     // Blends the ref's animation out; TFALSE if it doesn't play.
