@@ -711,6 +711,10 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   temporary is stored, and the member gets the same registers. A plain
   assignment gives only the member's stores; a named local copy stores the
   local and reloads it (APlayerEntity slot 11, `SetRespawnPoint`).
+- **Tails that share a store:** when three branches end in `m_a = 0` and
+  (two of them) `m_a = 0; m_b = 0`, and the original shares one `stw m_a`
+  among all three while emitting `m_b`'s store first, write the two-store
+  tails as `m_a = 0; m_b = 0;` (APlayerEntity slot 11's lever reset).
 - **Iterators passed by value:** the original's `T2DynamicVector<T>` `Erase`/`Insert` take the iterator by value (the caller passes a stack copy). Write `Iterator itCopy(it); vec.Erase(itCopy);`. A discarded `Erase` result shares the stack temporary with the loop condition's `End()`.
 - **Iterator passed by reference:** a call that passes a named iterator's own stack address (no copy first) means a reference parameter. `T2DList<T>::InsertBefore` takes `const Iterator &` (mangled `RC`): the sound manager's sorted insert passes its loop iterator directly. Temporaries look the same either way.
 - **An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier):** `TMatrix44::Unk7F293890(q, m)` written directly, with `&q` also passed to a later call, makes GCC keep `fp+offset` in a callee-saved register across the call (one extra `stmw` register, every later offset differs). The original does not: wrap the first call in `inline void GetRotation(TQuaternion &, const TMatrix44 &)`. A by-value return of the inline function adds a copy; an out-parameter does not (`Unk7F089CDC::Unk8`).
