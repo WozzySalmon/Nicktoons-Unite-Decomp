@@ -25,9 +25,11 @@ void TInputDevice::SetInputInterface(TInputInterface *a_pInterface)
 
 TBOOL TInputDevice::StartRepeat(Doodad a_iDoodad, TFLOAT a_fFirstRepeatTime, TFLOAT a_fRepeatTime)
 {
-    for (TArray<RepeatInfo>::Iterator it = m_Repeats.Begin(); it != m_Repeats.End(); ++it) {
-        if (it->iDoodad == a_iDoodad) {
-            it->fRepeatTime = a_fRepeatTime;
+    TArray<RepeatInfo>::Iterator it = m_Repeats.Begin();
+    TArray<RepeatInfo>::Iterator itEnd = m_Repeats.End();
+    for (; it.Index() != itEnd.Index(); ++it) {
+        if ((*it).iDoodad == a_iDoodad) {
+            (*it).fRepeatTime = a_fRepeatTime;
             return TTRUE;
         }
     }
@@ -42,8 +44,10 @@ TBOOL TInputDevice::StartRepeat(Doodad a_iDoodad, TFLOAT a_fFirstRepeatTime, TFL
 
 void TInputDevice::StopRepeat(Doodad a_iDoodad)
 {
-    for (TArray<RepeatInfo>::Iterator it = m_Repeats.Begin(); it != m_Repeats.End(); ++it) {
-        if (it->iDoodad == a_iDoodad) {
+    TArray<RepeatInfo>::Iterator it = m_Repeats.Begin();
+    TArray<RepeatInfo>::Iterator itEnd = m_Repeats.End();
+    for (; it.Index() != itEnd.Index(); ++it) {
+        if ((*it).iDoodad == a_iDoodad) {
             if (m_Repeats.Size() > 1)
                 *it = m_Repeats[m_Repeats.Size() - 1];
             if (m_Repeats.Size() > 0)

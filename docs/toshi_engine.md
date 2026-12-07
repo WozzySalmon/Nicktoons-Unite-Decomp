@@ -203,6 +203,16 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
   of the frame, which shifts every later temporary (PPropertyReader's
   LoadProperty only verifies with it). `Back()` reads the last element
   through an iterator built on the array (index 0) whose index is then set.
+- **`TArray<T>::Begin()` returns `End()` when the array is empty**, else a
+  default iterator (index 0) with only its array set; `End()` sets the array
+  before the index. The `if`/`return End()` form gives the original's two
+  iterator stack slots (Begin's object zeroed and filled in each branch, then
+  copied). TInputDevice's `StartRepeat`/`StopRepeat` loop as
+  `Iterator it = a.Begin(); Iterator itEnd = a.End(); for (; it.Index() !=
+  itEnd.Index(); ++it)` and read the element with `(*it)`: the inline
+  `operator!=` (a TBOOL) leaves a materialised 0/1 in the loop test, which
+  stops GCC copying the test above the loop, and `operator->` adds the `-1`
+  check.
 - **`T2RedBlackTree::Clear` / `T2Map::Clear`** take `Begin()` and `End()`
   into locals and call the out-of-line `DeleteNodes(&it, &end)`, which walks
   with `it != *a_pEnd`, `++it` and `Delete(node)` (AInputMap's,

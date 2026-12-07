@@ -92,10 +92,13 @@ public:
             delete[] m_pData;
     }
 
+    // Empty: End(). Otherwise index 0 (StopRepeat builds the two
+    // iterators in separate stack slots this way).
     Iterator Begin()
     {
+        if (m_iNumElements == 0)
+            return End();
         Iterator it;
-        it.m_iIndex = (m_iNumElements == 0) ? -1 : 0;
         it.m_poArray = this;
         return it;
     }
@@ -103,8 +106,8 @@ public:
     Iterator End()
     {
         Iterator it;
-        it.m_iIndex = -1;
         it.m_poArray = this;
+        it.m_iIndex = -1;
         return it;
     }
 

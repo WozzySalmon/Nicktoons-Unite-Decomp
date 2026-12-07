@@ -132,7 +132,8 @@ public:
     virtual TBOOL IsEnabled() const = 0;
     virtual void ThrowRepeatEvent(EventEmitter &a_rEmitter, RepeatInfo *a_pRepeatInfo, TFLOAT a_fDeltaTime);
 
-    TBOOL IsAcquired() const { return m_bIsAcquired; }
+    // Stripped from the retail binary (the vtable unit would emit a copy).
+    TSTRIPPED TBOOL IsAcquired() const;
     void SetInputInterface(TInputInterface *a_pInterface);
 
 protected:
@@ -146,5 +147,10 @@ public:
     TBOOL m_bIsAcquired;                   // 0x38
     TInputInterface *m_pInputInterface;    // 0x3C
 };
+
+inline TBOOL TInputDevice::IsAcquired() const
+{
+    return m_bIsAcquired;
+}
 
 #endif

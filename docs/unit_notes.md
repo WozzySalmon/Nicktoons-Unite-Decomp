@@ -19295,3 +19295,11 @@ copies differ and are not merged (75-85 instructions).
     the 0x80128014 labels are merged into `s_strAwakenSG`.
   - The 4 unreferenced bytes at 0x8012805C stay padding:
     ASyndicateGruntBehaviour's `.bss` line has `align:4`.
+- `toshi/TInputDevice.cpp` is linked (Matching). `StartRepeat` and
+  `StopRepeat` verify once `TArray::Begin()` is `if (empty) return End();`
+  plus a default iterator with its array set, and `End()` sets the array
+  before the index (see `docs/toshi_engine.md`). This also raised other
+  TArray loops (LexerT `IfDef`, AGUITextureFactory, TGUIWindow) without
+  matching them yet. `TInputDevice::IsAcquired` is now a `TSTRIPPED` inline
+  defined after the class: the unit that emits the vtable otherwise writes
+  an out-of-line copy the original doesn't have.
