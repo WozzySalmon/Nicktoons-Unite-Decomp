@@ -56,7 +56,10 @@ void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
 void *Unk7F01D5E0(TVector4 *a_pVec, TFLOAT a_f1, TFLOAT a_f2) __asm__("__12TUnk7F01D5E0P8TVector4ff");
 void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("Unk7F03E060__13ASoundManagerRC9TPString8i");
 void Unk7F1C7134(TVector4 *a_pOut, TUnk80195D14 *a_pPlayers) __asm__("Unk7F1C7134__12TUnk80195D14R8TVector4P12TUnk80195D14");
-void Unk7F218080(void *a_pUnk1, TUnk7F2AE5C0 *a_pUnk2) __asm__("fn_7F218080");
+// The message box's Unk7F218080 (game/Unk7F202744.cpp). Its header can't be
+// included here: game/ACamera.h still has a stand-in of TUnk7F038C88.
+void Unk7F218080(TUnk7F215A70 *a_pMessageBox, TUnkGUIElement *a_pElement)
+    __asm__("Unk7F218080__12TUnk7F215A70P14TUnkGUIElement");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
 TUnk7F071634 *Unk7F06FB78(void *a_pWorld) __asm__("fn_7F06FB78");
 void Unk7F070F60(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("Unk7F070F60__12TUnk80195960P7ACamera");
@@ -178,7 +181,7 @@ void ANickToonsWorldState::OnInsertion()
     m_oUnkB4.m_iUnk2C = 3;
     m_oUnkB4.m_iUnk30 = 6;
     Unk7F2AF2A4((const TFLOAT *)&m_oUnkB4.m_oTransform, 90.0f * 0.01745329424738884f);
-    Unk7F218080(g_oTheApp.m_pRandom, &m_oUnkB4);
+    Unk7F218080(m_pMessageBox, &m_oUnkB4);
     m_oUnkB4.m_uiFlags &= ~1U;
     if (TUnk80195C40::ms_pSingleton->m_iUnk518 == 1)
         TUnk80195C40::ms_pSingleton->Unk7F196138();

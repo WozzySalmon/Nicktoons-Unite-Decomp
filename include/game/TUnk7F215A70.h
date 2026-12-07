@@ -171,6 +171,9 @@ public:
 
     static TBOOL Unk7F218058(void *a_pCaller, void *a_pOwner, void *a_pData);
     TBOOL Unk7F218078(void *a_pOwner, void *a_pData);
+    // Attaches an element to the frame's first corner piece (the world
+    // state's 0xB4 element).
+    void Unk7F218080(TUnkGUIElement *a_pElement);
 
     TGenericListener m_oListener;   // 0x18
     TINT m_iUnk2C;                  // 0x2C: what SetVisible was last given

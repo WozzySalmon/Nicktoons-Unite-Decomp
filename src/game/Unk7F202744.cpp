@@ -3780,6 +3780,12 @@ TBOOL TUnk7F215A70::Unk7F218078(void *a_pOwner, void *a_pData)
     return TTRUE;
 }
 
+void TUnk7F215A70::Unk7F218080(TUnkGUIElement *a_pElement)
+{
+    m_oFrame.m_oCorner0.m_pElement->AddChildTail(a_pElement);
+    a_pElement->m_uiUnk44 = 9;
+}
+
 // Defined after its users, so they call it and it is written out of line
 // after the static initialiser (0x7F2180E8).
 inline TUnk7F215A70Back::TUnk7F215A70Back(const TUnk7F215A70Back &a_rOther)
