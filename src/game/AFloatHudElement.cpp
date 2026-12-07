@@ -607,7 +607,28 @@ void TUnk801959B8::Unk7F01AB14(TINT a_iValue)
 
 void TUnk801959B8::Unk7F01AB70(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x228 bytes.
+    TUINT32 uiCountColour = m_pUnk28->m_iUnk3C;
+    TINT iMax = 0xFF;
+    TFLOAT fMax = (TFLOAT)iMax;
+    TFLOAT fAlpha = (TFLOAT)(TINT)(uiCountColour & 0xFF) / fMax;
+    TFLOAT fCountRed = (TFLOAT)(TINT)(uiCountColour >> 24) / fMax;
+    TFLOAT fShadowRed = (TFLOAT)(TINT)((TUINT32)m_pUnk2C->m_iUnk3C >> 24) / fMax;
+    TFLOAT fBackRed = (TFLOAT)(TINT)((TUINT32)m_pUnk20->m_iUnk3C >> 24) / fMax;
+    fAlpha -= a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk24->m_fUnk04;
+    TMath::Clip(fAlpha, 0.0f, 1.0f);
+    if (!(fAlpha > 0.0f)) {
+        m_iUnk5C = 0;
+        Hide();
+        return;
+    }
+
+    TINT iCountRed = (TINT)(fCountRed * fMax);
+    TINT iAlpha = (TINT)(fAlpha * fMax);
+    TINT iShadowRed = (TINT)(fShadowRed * fMax);
+    TINT iBackRed = (TINT)(fBackRed * fMax);
+    m_pUnk20->m_iUnk3C = (iBackRed << 24) | (iBackRed << 16) | (iBackRed << 8) | iAlpha;
+    m_pUnk28->m_iUnk3C = (iCountRed << 24) | (iCountRed << 16) | (iCountRed << 8) | iAlpha;
+    m_pUnk2C->m_iUnk3C = (iShadowRed << 24) | (iShadowRed << 16) | (iShadowRed << 8) | iAlpha;
 }
 
 void TUnk801959B8::Unk7F01AD98(const TWCHAR *a_wszText)
