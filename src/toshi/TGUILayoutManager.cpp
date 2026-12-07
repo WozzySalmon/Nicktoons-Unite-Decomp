@@ -5,8 +5,8 @@
 #include "toshi/TGUILayoutManager.h"
 #include "toshi/TGUIPropertySpec.h"
 
-TGUILayoutManager::PropertySet *g_poPropertySet;
-TGUILayoutManager::PropertySet *g_poPropertySetOrdered;
+TGUILayoutManager::PropertySet *g_poPropertySet = TNULL;
+TGUILayoutManager::PropertySet *g_poPropertySetOrdered = TNULL;
 
 TClass *TGUILayoutManager::GetClass() const { return &ms_oClass; }
 TObject *TGUILayoutManager::CreateTObject() { return TNULL; }
@@ -28,7 +28,9 @@ void TGUILayoutManager::InitialiseClass()
 
 void TGUILayoutManager::DeinitialiseClass()
 {
-    for (PropertySet::Iterator it = g_poPropertySet->Begin(); it != g_poPropertySet->End(); ++it) {
+    PropertySet::Iterator it = g_poPropertySet->Begin();
+    PropertySet::Iterator itEnd = g_poPropertySet->End();
+    for (; it.Index() != itEnd.Index(); ++it) {
         if (*it)
             delete *it;
     }

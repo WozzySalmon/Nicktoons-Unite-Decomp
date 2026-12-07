@@ -19322,3 +19322,23 @@ copies differ and are not merged (75-85 instructions).
   reference (`*it`) before each element's output, and ends with `if (!a ||
   !b || !c) return TFALSE; return TTRUE;`. Still off by register choice:
   the original keeps the type from `GetType()` in r3 for the compares.
+- `toshi/TGUILayoutManager.cpp` is linked (Matching). `DeinitialiseClass`
+  verifies with the TArray index loop (`Begin()` then `End()` into named
+  iterators). The two property-set pointers are initialised `= TNULL`:
+  GCC 2.95 puts an explicitly initialised global in `.sdata`, where the
+  original has them (0x80195F68), even when the value is zero.
+- TGUIWindow `DeinitialiseClass` verifies with the set clean-up written out
+  in the function (on `ms_oPropertySet` directly) instead of the shared
+  `DestroyPropertySets(PropertySet *&, PropertySet *&)` inline: through the
+  reference parameters GCC keeps no pointer to the iterator. The two
+  pointers are cleared set first, then the ordered set (the stores come out
+  reversed). The inline now has the same body, which brings TGUIScreen's
+  and TGUIWidget's `DeinitialiseClass` to about 93%; TGUIStyle's differs
+  more.
+- TGUIWindow `SerialiseFocusMap` reads the entry's widget, direction and
+  neighbour into locals (212 vs 214: the original loads all three fields
+  and then copies the widget pointer into a second register).
+- The three icon lookups in `Unk7F202744.cpp` (`fn_7F20992C`,
+  `fn_7F209A9C`, `fn_7F209C0C`) compare `it.Index() != itEnd.Index()`. They
+  are still 94 vs 92: the original keeps the key's address in r4 for the
+  inlined binary search (as `TUnk80195D08::Unk7F1C5104` does).

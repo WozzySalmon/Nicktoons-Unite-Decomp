@@ -593,7 +593,7 @@ TUnk7F2AECAC *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
     oKey.m_iKey = a_iKey;
     TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator itEnd = m_oUnk04.End();
     TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator it = m_oUnk04.Find(oKey);
-    if (itEnd != it)
+    if (it.Index() != itEnd.Index())
         return T2GUITextureSectionManager::GetTextureSection(it->m_szName);
     return TNULL;
 }
@@ -604,7 +604,7 @@ TUnk7F2AECAC *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
     oKey.m_iKey = a_iKey;
     TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
     TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.Find(oKey);
-    if (itEnd != it)
+    if (it.Index() != itEnd.Index())
         return T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName);
     return TNULL;
 }
@@ -615,7 +615,7 @@ TUnk7F2AECAC *TUnk80195DE0::Unk7F209C0C(TINT a_iKey)
     oKey.m_iKey = a_iKey;
     TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
     TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.Find(oKey);
-    if (itEnd != it)
+    if (it.Index() != itEnd.Index())
         return T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName2);
     return TNULL;
 }

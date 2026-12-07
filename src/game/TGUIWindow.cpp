@@ -52,7 +52,20 @@ void TGUIWindow::InitialiseClass()
 void TGUIWindow::DeinitialiseClass()
 {
     ms_pWidgetInfo.Clear();
-    DestroyPropertySets(ms_oPropertySet, ms_oPropertySetOrdered);
+    PropertySet::Iterator it = ms_oPropertySet->Begin();
+    PropertySet::Iterator itEnd = ms_oPropertySet->End();
+    for (; it.Index() != itEnd.Index(); ++it) {
+        if (*it)
+            delete *it;
+    }
+
+    if (ms_oPropertySet)
+        delete ms_oPropertySet;
+    if (ms_oPropertySetOrdered)
+        delete ms_oPropertySetOrdered;
+
+    ms_oPropertySet = TNULL;
+    ms_oPropertySetOrdered = TNULL;
 }
 
 TBOOL TGUIWindow::Deserialise(const PProperties *a_pProperties)
@@ -243,19 +256,22 @@ TBOOL TGUIWindow::SerialiseFocusMap(PProperties *a_pProperties)
 
     TArray<FocusNeighbour>::Iterator it = m_aFocusMap.Begin();
     TArray<FocusNeighbour>::Iterator itEnd = m_aFocusMap.End();
-    for (; it != itEnd; ++it) {
+    for (; it.Index() != itEnd.Index(); ++it) {
         const FocusNeighbour &rcEntry = *it;
-        if (rcEntry.m_pWidget->GetName().GetString8().Length() == 0) {
+        TGUIWidget *pWidget = rcEntry.m_pWidget;
+        NeighbourDirection eDirection = rcEntry.m_eDirection;
+        TGUIWidget *pNeighbour = rcEntry.m_pNeighbour;
+        if (pWidget->GetName().GetString8().Length() == 0) {
             TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Source widget has no name!");
         }
-        else if (rcEntry.m_pNeighbour->GetName().GetString8().Length() == 0) {
+        else if (pNeighbour->GetName().GetString8().Length() == 0) {
             TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "':" +
-                               *GetDirectionName(rcEntry.m_eDirection) + " neighbour of widget '" +
-                               rcEntry.m_pWidget->GetName() + "' does not have a name!");
+                               *GetDirectionName(eDirection) + " neighbour of widget '" +
+                               pWidget->GetName() + "' does not have a name!");
         }
         else {
-            pProperties->AddProperty(rcEntry.m_pWidget->GetName(), *GetDirectionName(rcEntry.m_eDirection),
-                                     PPropertyValue(rcEntry.m_pNeighbour->GetName()));
+            pProperties->AddProperty(pWidget->GetName(), *GetDirectionName(eDirection),
+                                     PPropertyValue(pNeighbour->GetName()));
         }
     }
 
@@ -326,7 +342,7 @@ void TGUIWindow::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
 
     TArray<FocusNeighbour>::Iterator it = m_aFocusMap.Begin();
     TArray<FocusNeighbour>::Iterator itEnd = m_aFocusMap.End();
-    for (; it != itEnd; ++it) {
+    for (; it.Index() != itEnd.Index(); ++it) {
         FocusNeighbour *pEntry = &(*it);
         if (pEntry->m_pWidget == a_pWidget || pEntry->m_pNeighbour == a_pWidget) {
             TINT iIndex = it.m_iIndex;

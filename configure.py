@@ -1039,7 +1039,7 @@ config.libs = [
             Object(NonMatching, "toshi/TGUIInputContext.cpp"),
             Object(NonMatching, "toshi/TGUIDeserialisable.cpp"),
             Object(NonMatching, "toshi/TGUITextureAnimationBlock.cpp"),
-            Object(NonMatching, "toshi/TGUILayoutManager.cpp"),
+            Object(Matching, "toshi/TGUILayoutManager.cpp"),
             Object(Matching, "toshi/TGUIMemory.cpp"),
             Object(Matching, "toshi/TRenderGCInterface.cpp"),
             Object(NonMatching, "toshi/TRenderInterface.cpp"),

@@ -63,22 +63,17 @@ public:
 
 inline void TGUIDeserialisable::DestroyPropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet)
 {
-    PropertySet *pSet = a_rpSet;
-    PropertySet::Iterator itEnd = pSet->End();
-    PropertySet::Iterator it = pSet->Begin();
-    for (; it != itEnd; ++it) {
-        TGUIPropertySpec *pSpec = *it;
-        if (pSpec)
-            delete pSpec;
+    PropertySet::Iterator it = a_rpSet->Begin();
+    PropertySet::Iterator itEnd = a_rpSet->End();
+    for (; it.Index() != itEnd.Index(); ++it) {
+        if (*it)
+            delete *it;
     }
-    if (pSet->m_pData)
-        TFree(pSet->m_pData);
-    TFree(pSet);
 
-    pSet = a_rpOrderedSet;
-    if (pSet->m_pData)
-        TFree(pSet->m_pData);
-    TFree(pSet);
+    if (a_rpSet)
+        delete a_rpSet;
+    if (a_rpOrderedSet)
+        delete a_rpOrderedSet;
 
     a_rpOrderedSet = TNULL;
     a_rpSet = TNULL;
