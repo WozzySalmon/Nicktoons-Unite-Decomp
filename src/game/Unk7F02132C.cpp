@@ -278,9 +278,6 @@ template <> T2DList<AAnimatableObject>::Iterator T2DList<AAnimatableObject>::End
 
 TUnk7F021D50::TUnk7F021D50()
 {
-    m_oSets.m_iCount = 0;
-    for (TINT i = 0; i < 4; i++)
-        m_oSets.m_aSets[i] = TNULL;
     m_pUnk20 = TNULL;
 }
 

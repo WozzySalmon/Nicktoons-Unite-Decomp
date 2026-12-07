@@ -17208,6 +17208,17 @@ original's order. Not changed:
   is 0x28), whose slot points at the travelator unit's global destructor.
   ProDG here either emits no vtable (not chosen from the repository) or, when
   chosen, a vtable plus a local copy of the in-class destructor (0x70 bytes
-  too many). Five other template vectors have such per-unit vtable copies in
+  too many). The trigger's own code (its constructor) stores the travelator
+  unit's copy (0x800823D0), so its copy is never referenced: it looks like
+  the vtable was emitted in both objects and the linker kept the first for
+  references. Five other template vectors have such per-unit vtable copies in
   the original (TString8, TUnk7F1F6A94, AAINode *, ANTCharEntity *,
   ANTWorldEntity *), all in units not yet linked.
+- `game/Unk7F02132C.cpp`: TUnk7F021D50's constructor verifies once the
+  members construct themselves (`TUnk7F021D50Sets() : m_iCount(0)`, then
+  the TRef array's own constructor loop). The properties loader
+  (Unk7F022520) holds a single `TRef<ANamedAnimationSet>` at 8(r1), not a
+  whole sets struct, and passes it to fn_7F0228EC as `(0, ref)`: that
+  helper looks like a free `operator==(T *, const TRef<T> &)`, so the
+  "sets" helpers at 0x7F0228EC..0x7F0229A8 may be template instances of a
+  small fixed TRef array.
