@@ -484,7 +484,7 @@ struct TUnk7F064734Query {
     AEntityHashCallback *m_pUnk40;
 };
 
-// The cache of per-object results (fn_7F0629E0 finds or makes an entry).
+// The cache of per-object results (Unk7F0629E0 finds or makes an entry).
 struct TUnk7F064734Entry {
     TINT m_iUnk0;
     TUnk7F064A34 m_oUnk4;
@@ -492,7 +492,7 @@ struct TUnk7F064734Entry {
 
 class TUnk7F064734Cache {
 public:
-    TUnk7F064734Entry *Unk7F0629E0(TUnk7F068444 *a_pObject) __asm__("fn_7F0629E0");
+    TUnk7F064734Entry *Unk7F0629E0(TUnk7F068444 *a_pObject) __asm__("Unk7F0629E0__12TUnk7F0628F4i");
     void Unk7F062A68(TUnk7F064734Entry *a_pEntry) __asm__("Unk7F062A68__12TUnk7F0628F4P12TUnk7F062758");
 };
 
@@ -1091,5 +1091,5 @@ void Unk7F2468BC(void *a_pBox, void *a_pUnk, TUnk80195910BoxData *a_pData, TUnk7
 void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("fn_7F291824");
 
 
-TUnk7F0672DCTriangle *Unk7F0627AC(void *a_pPool, TINT a_iUnk) __asm__("fn_7F0627AC");
+TUnk7F0672DCTriangle *Unk7F0627AC(void *a_pPool, TINT a_iUnk) __asm__("Unk7F0627AC__12TUnk7F062758i");
 

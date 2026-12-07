@@ -830,9 +830,9 @@ TUnk7F062758::~TUnk7F062758()
 
 TUnk7F062634Block *TUnk7F062758::Unk7F0627AC(TINT a_iValue)
 {
-    TUnk7F062634Block *pBlock;
     if (lbl_80125800.IsEmpty() || m_oFree.IsFull())
         return TNULL;
+    TUnk7F062634Block *pBlock = TNULL;
     pBlock = lbl_80125800.Top();
     lbl_80125800.Pop();
     pBlock->m_iUnk00 = a_iValue;
@@ -840,57 +840,49 @@ TUnk7F062634Block *TUnk7F062758::Unk7F0627AC(TINT a_iValue)
     return pBlock;
 }
 
-BlockStack *TUnk7F062758::Unk7F06283C()
+void TUnk7F062758::Unk7F06283C()
 {
-    BlockStack *pStack = &m_oFree;
-    while (!pStack->IsEmpty()) {
-        lbl_80125800.Push(pStack->Top());
-        pStack->Pop();
+    while (!m_oFree.IsEmpty()) {
+        lbl_80125800.Push(m_oFree.Top());
+        m_oFree.Pop();
     }
-    return pStack;
 }
 
-BlockStack *TUnk7F062758::Unk7F062898()
+void TUnk7F062758::Unk7F062898()
 {
-    BlockStack *pStack = &m_oFree;
-    while (!pStack->IsEmpty()) {
-        lbl_80125800.Push(pStack->Top());
-        pStack->Pop();
+    while (!m_oFree.IsEmpty()) {
+        lbl_80125800.Push(m_oFree.Top());
+        m_oFree.Pop();
     }
-    return pStack;
 }
 
 TUnk7F0628F4::TUnk7F0628F4()
+    : m_oFree(-1), m_oInUse(-1)
 {
-    m_oInUse.m_iTop = -1;
-    m_oFree.m_iTop = -1;
-    TINT i = 5;
-    do {
+    for (TINT i = 0; i < 5; i++) {
         TUnk7F062758 *pOwner = new TUnk7F062758(0);
         m_oFree.Push(pOwner);
-        i--;
-    } while (i != 0);
+    }
 }
 
 TUnk7F0628F4::~TUnk7F0628F4()
 {
     Unk7F062B1C();
-    while (!m_oInUse.IsEmpty()) {
-        if (m_oInUse.Top() != TNULL)
-            delete m_oInUse.Top();
-        m_oInUse.Pop();
+    while (!m_oFree.IsEmpty()) {
+        delete m_oFree.Top();
+        m_oFree.Pop();
     }
 }
 
 TUnk7F062758 *TUnk7F0628F4::Unk7F0629E0(TINT a_iUnk)
 {
-    TUnk7F062758 *pOwner;
-    if (m_oInUse.IsEmpty() || m_oFree.IsFull())
+    if (m_oFree.IsEmpty() || m_oInUse.IsFull())
         return TNULL;
-    pOwner = m_oInUse.Top();
-    m_oInUse.Pop();
+    TUnk7F062758 *pOwner = TNULL;
+    pOwner = m_oFree.Top();
+    m_oFree.Pop();
     pOwner->m_iUnk00 = a_iUnk;
-    m_oFree.Push(pOwner);
+    m_oInUse.Push(pOwner);
     return pOwner;
 }
 
@@ -901,29 +893,25 @@ void TUnk7F0628F4::Unk7F062A68(TUnk7F062758 *a_pOwner)
     m_oFree.Push(a_pOwner);
 }
 
-OwnerStack *TUnk7F0628F4::Unk7F062AB0()
+void TUnk7F0628F4::Unk7F062AB0()
 {
-    OwnerStack *pStack = &m_oInUse;
-    while (!pStack->IsEmpty()) {
-        TUnk7F062758 *pOwner = pStack->Top();
-        pStack->Pop();
+    while (!m_oInUse.IsEmpty()) {
+        TUnk7F062758 *pOwner = m_oInUse.Top();
+        m_oInUse.Pop();
         pOwner->Unk7F06283C();
         m_oFree.Push(pOwner);
     }
-    return pStack;
 }
 
-OwnerStack *TUnk7F0628F4::Unk7F062B1C()
+void TUnk7F0628F4::Unk7F062B1C()
 {
-    OwnerStack *pStack = &m_oInUse;
-    while (!pStack->IsEmpty()) {
-        TUnk7F062758 *pOwner = pStack->Top();
-        pStack->Pop();
+    while (!m_oInUse.IsEmpty()) {
+        TUnk7F062758 *pOwner = m_oInUse.Top();
+        m_oInUse.Pop();
         pOwner->Unk7F06283C();
         pOwner->Unk7F062898();
         m_oFree.Push(pOwner);
     }
-    return pStack;
 }
 
 // --- The copy-out viewport (the loading screen's) and the renderer's resources.

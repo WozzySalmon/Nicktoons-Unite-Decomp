@@ -117,7 +117,7 @@ struct TUnk7F0627ACRecord {
     TUINT8 m_aUnk00[0x10];
     TVector4 m_avBox[2]; // the centre, then the half size
 };
-TUnk7F0627ACRecord *Unk7F0627AC(void *a_pHits, TINT a_iUnk) __asm__("fn_7F0627AC");
+TUnk7F0627ACRecord *Unk7F0627AC(void *a_pHits, TINT a_iUnk) __asm__("Unk7F0627AC__12TUnk7F062758i");
 
 void TUnk7F068444::Unk7F069648(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk)
 {

@@ -38,7 +38,7 @@ void Unk7F00FC28(T2GenericDList *a_pList) __asm__("fn_7F00FC28");
 // The object in lbl_80195CD4 (its unit is still the original's code).
 class TUnk80195CD4 {
 public:
-    void Unk7F062B1C() __asm__("fn_7F062B1C");
+    void Unk7F062B1C() __asm__("Unk7F062B1C__12TUnk7F0628F4");
 
     static TUnk80195CD4 *ms_pSingleton __asm__("lbl_80195CD4");
 };

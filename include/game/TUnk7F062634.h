@@ -18,10 +18,10 @@ public:
     TUnk7F062758(TINT a_iUnk00);
     ~TUnk7F062758();
 
-    TUnk7F062634Block *Unk7F0627AC(TINT a_iValue) __asm__("fn_7F0627AC");
+    TUnk7F062634Block *Unk7F0627AC(TINT a_iValue);
     // Gives every block back to the pool.
-    TStack<TUnk7F062634Block *, 0x80> *Unk7F06283C() __asm__("fn_7F06283C");
-    TStack<TUnk7F062634Block *, 0x80> *Unk7F062898() __asm__("fn_7F062898");
+    void Unk7F06283C();
+    void Unk7F062898();
 
     TINT m_iUnk00;                              // 0x0
     TStack<TUnk7F062634Block *, 0x80> m_oFree;  // 0x4
@@ -30,13 +30,13 @@ public:
 // Five owners and the five that are in use (0x30 bytes).
 class TUnk7F0628F4 {
 public:
-    TUnk7F0628F4() __asm__("fn_7F0628F4");
+    TUnk7F0628F4();
     ~TUnk7F0628F4();
 
-    TUnk7F062758 *Unk7F0629E0(TINT a_iUnk) __asm__("fn_7F0629E0");
+    TUnk7F062758 *Unk7F0629E0(TINT a_iUnk);
     void Unk7F062A68(TUnk7F062758 *a_pOwner);
-    TStack<TUnk7F062758 *, 5> *Unk7F062AB0() __asm__("fn_7F062AB0");
-    TStack<TUnk7F062758 *, 5> *Unk7F062B1C() __asm__("fn_7F062B1C");
+    void Unk7F062AB0();
+    void Unk7F062B1C();
 
     TStack<TUnk7F062758 *, 5> m_oFree;   // 0x0
     TStack<TUnk7F062758 *, 5> m_oInUse;  // 0x18

@@ -17739,3 +17739,23 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   into `12(r31)`. The free-list loop also reads `Begin()` through the
   `&m_oFree` register. A reference, a helper, `IsEmpty()`, `DeleteAll()`
   and a node accessor changed nothing (`DeleteAll()` made it worse).
+
+### game/Unk7F05EF50: the block and owner pools all verify
+
+- `TUnk7F062758`'s two drains (`Unk7F06283C`, `Unk7F062898`) and
+  `TUnk7F0628F4`'s (`Unk7F062AB0`, `Unk7F062B1C`) return `void`. With a
+  stack pointer return the exit path gets its own `mr r3,rStack`; with
+  `void` the scheduler hoists the loop body's `mr r3,rStack` above the
+  `beq`, as in the original. Both `m_oFree.X()` and `pStack->X()` match.
+- `TUnk7F0628F4::Unk7F0629E0` takes an owner from `m_oFree` (0x0) and
+  pushes it on `m_oInUse` (0x18); the old source had the stacks swapped.
+  It and `TUnk7F062758::Unk7F0627AC` declare the result `= TNULL` after
+  the early return and then assign it: the original stores the 0 (it is in
+  memory because `Push` takes it by reference) before the `Top()` call.
+- The owner pool's constructor is `: m_oFree(-1), m_oInUse(-1)` with a
+  `for (i = 0; i < 5; i++)` loop; its destructor calls `Unk7F062B1C()`
+  then `delete m_oFree.Top(); m_oFree.Pop();` until empty (`delete` does
+  the null test).
+- The seven are renamed to their compiled names; the stand-ins in
+  `TUnk7F0628F4.h`, `AGameLoader.cpp`, `Unk7F062D44.cpp`,
+  `Unk7F064A8C.cpp` and `Unk7F069444.cpp` use the new labels.
