@@ -13,7 +13,7 @@ class TUnk7F069E78;
 // One of the three 0x34-byte electric beams of APropDoorElectric. It holds a
 // counted model instance and the indexed state at +0x4. The constructor,
 // destructor and the other functions below are in
-// src/game/APropDoorElectric.cpp.
+// src/game/Unk7F14152C.cpp.
 class TUnk7F1415D0 {
 public:
     TUnk7F1415D0();
@@ -29,6 +29,13 @@ public:
 
     TRef<AModelInstance> m_oModel; // 0x0: the counted model instance
     TUnk7F1F6C94 m_oState;         // 0x4..0x33
+
+private:
+    // The unit's .rodata has an empty string after "bad_alloc" that no code
+    // uses (a stripped inline).
+    const TCHAR *UnkStripped() TSTRIPPED;
 };
+
+inline const TCHAR *TUnk7F1415D0::UnkStripped() { return ""; }
 
 #endif

@@ -20,12 +20,8 @@ inline TUnk7F1F6C94::~TUnk7F1F6C94() {}
 
 TUnk7F1415D0::TUnk7F1415D0() : m_oState(1.0f / 15.0f)
 {
-
-    for (TINT i = 0; i < 3; i++) {
-        TFLOAT fFirst = 0.0f;
-        TFLOAT fSecond = (TFLOAT)i * (1.0f/3.0f);
-        m_oState.Add(fFirst, fSecond);
-    }
+    for (TINT i = 0; i < 3; i++)
+        m_oState.Add(0.0f, (TFLOAT)i * (1.0f / 3.0f));
 }
 
 TUnk7F1415D0::~TUnk7F1415D0()
