@@ -18266,3 +18266,8 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - `Unk7F1C0EC0`: the schedule id is `m_pUnk18->GetSchedule()`. Cases 0x9D/0x9E/0xA8/0x9C read `m_pUnk20` into a block-local before building the vector; 0x9E/0xA8 build (0, -1, 0, 1). The early-out case form `if (EDC) { C58; return TTRUE; } if (!...) ...; break;` with one `return TTRUE` at the end places the shared `Unk7F1C0C58` call in the first case as in the original.
 - `Unk7F1C0358`: 11 ids share the timer test `!(E8424() <= 0) && !(Unk7F0E8438() <= E8424())` (the getter makes `m_fUnkC` load before the second inline); 0x9D/0x9E/0xA8 test the behaviour's `Unk7F111EDC`; each case calls `Unk7F1C0C58` itself. `Unk7F110898` is a free function of the boss (declared in ACrocker.h). Case 0xA4 re-reads the boss from `m_pUnk0C`.
 - `Unk7F113820` is `Unk7F1C0B78(m_pUnk18->GetCurrentTask())` and comes before `Unk7F1C1548`. A stripped `-1.0f` stand-in follows `Unk7F1C0358`.
+
+### game/AJellyFishSchedule.cpp (linked as Matching)
+
+- `Unk7F1C0358`: the same timer test as ACrockerSchedule (`!(E8424() <= 0) && !(Unk7F0E8438() <= E8424())`, then `Unk7F1C0C58` in the case); 0xF and 0x43 pass their ids as constants. Case 0x43 copies the platform's target with a by-value getter (`APropPlatform::GetUnk1C0()`): a named local or an explicit `TVector4(...)` copy constructs through a pointer register instead of `r1` offsets.
+- Function order: ctor, `Unk8`, InitialiseClass, DeinitialiseClass, `Unk7F0D5D20`, slots 16/17, a stripped `-1.0f` stand-in, `Unk7F1C0B78`, `Unk7F1C0C58`, `Unk7F1C1D6C`.

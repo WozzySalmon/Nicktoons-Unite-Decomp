@@ -62,6 +62,10 @@ public:
     TBOOL Unk7F150660();
     void Unk7F150758(TFLOAT a_fDistance);
 
+    // The position the platform moves to (returned by value: AJellyFishSchedule
+    // copies it onto the stack before comparing it).
+    TVector4 GetUnk1C0() const { return m_oUnk1C0; }
+
     TINT m_iUnk170;           // 0x170
     TINT m_iUnk174;           // 0x174
     TINT m_iUnk178;           // 0x178

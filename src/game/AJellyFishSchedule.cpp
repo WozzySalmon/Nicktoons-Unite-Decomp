@@ -27,15 +27,15 @@ TClass *AJellyFishSchedule::GetClass() const { return &ms_oClass; }
 TObject *AJellyFishSchedule::CreateTObject() { return new AJellyFishSchedule(); }
 TObject *AJellyFishSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AJellyFishSchedule(); }
 
-AJellyFish *AJellyFishSchedule::Unk7F0D5D20() const
-{
-    return (AJellyFish *)m_pUnk0C;
-}
-
-
 AJellyFishSchedule::AJellyFishSchedule()
 {
     Unk7F1C17FC(1, s_aiAJellyFishScheduleMoveToEntityTasks, 5);
+}
+
+void AJellyFishSchedule::Unk8()
+{
+    m_pUnk20 = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAIBehaviour>();
+    m_iUnk1C = 0;
 }
 
 void AJellyFishSchedule::InitialiseClass()
@@ -65,20 +65,9 @@ void AJellyFishSchedule::InitialiseClass()
 
 void AJellyFishSchedule::DeinitialiseClass() {}
 
-void AJellyFishSchedule::Unk8()
+AJellyFish *AJellyFishSchedule::Unk7F0D5D20() const
 {
-    m_pUnk20 = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAIBehaviour>();
-    m_iUnk1C = 0;
-}
-
-void *AJellyFishSchedule::Unk7F1C1D6C(TINT a_iUnk)
-{
-    TBOOL bInRange = TFALSE;
-    if (a_iUnk >= g_oUnk801286BC.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk801286BC.m_iUnk0 + 6);
-    if (bInRange)
-        return g_oUnk801286BC.Get(a_iUnk);
-    return AAISchedule::Unk7F1C1D6C(a_iUnk);
+    return (AJellyFish *)m_pUnk0C;
 }
 
 TBOOL AJellyFishSchedule::Unk7F1C0EC0(TINT a_iUnk)
@@ -147,35 +136,32 @@ void AJellyFishSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x41:
     case 0x44:
     case 0x45:
-        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
-            return;
-        if (m_pUnk18->m_fUnkC <= m_pUnk18->Unk7F0E8424())
-            return;
-        Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
+        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+            Unk7F1C0C58(a_iUnk, TFALSE);
+        break;
     case 0x42:
         Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
+        break;
     case 0x0F:
-        if (m_pUnk18->m_fUnkC < TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk94)
-            return;
-        Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
-    case 0x43: {
-        TVector4 oTarget = Unk7F0D5D20()->m_oUnk1C0;
-        if (TVector4::VEC_ZERO.IsEqual(oTarget)) {
-            Unk7F1C0B78(a_iUnk);
-            return;
+        if (!(m_pUnk18->m_fUnkC < TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk94))
+            Unk7F1C0C58(0x0F, TFALSE);
+        break;
+    case 0x43:
+        if (TVector4::VEC_ZERO.IsEqual(Unk7F0D5D20()->GetUnk1C0())) {
+            Unk7F1C0B78(0x43);
+        } else if (!(TVector4::DistanceSq(((AJellyFish *)m_pUnk0C)->m_vTranslation, Unk7F0D5D20()->GetUnk1C0()) > 0.01f)) {
+            Unk7F1C0C58(0x43, TFALSE);
         }
-        if (TVector4::DistanceSq(((AJellyFish *)m_pUnk0C)->m_vTranslation, TVector4(Unk7F0D5D20()->m_oUnk1C0)) > 0.01f)
-            return;
-        Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
-    }
+        break;
     default:
         AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        break;
     }
 }
+
+// Stand-in for a removed function whose -1.0f constant stays in the
+// original's .rodata after this function's constants.
+static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
 void AJellyFishSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
@@ -204,6 +190,16 @@ void AJellyFishSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
         Unk7F0D5D20()->Unk7F0D4D1C(1);
     }
     AAISchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+}
+
+void *AJellyFishSchedule::Unk7F1C1D6C(TINT a_iUnk)
+{
+    TBOOL bInRange = TFALSE;
+    if (a_iUnk >= g_oUnk801286BC.m_iUnk0)
+        bInRange = (a_iUnk < g_oUnk801286BC.m_iUnk0 + 6);
+    if (bInRange)
+        return g_oUnk801286BC.Get(a_iUnk);
+    return AAISchedule::Unk7F1C1D6C(a_iUnk);
 }
 
 TClass AJellyFishSchedule::ms_oClass("AJellyFishSchedule", &AAISchedule::ms_oClass,
