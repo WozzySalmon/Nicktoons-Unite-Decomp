@@ -11,20 +11,11 @@
 #include "game/TUnk7F21A4EC.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
+#include "game/TUnk7F203B2C.h"
 
 // TUnk7F2AE940, TUnk7F2AE5C0 and their GUI functions are declared in
 // include/game/ALoadingScreenState.h.
 
-// A GUI element with a label (0x74 bytes: new fn_7F203B2C).
-class TUnk7F203B2C : public TUnkGUIElement {
-public:
-    void Create(TINT a_iUnk, const TWCHAR *a_wszText, TFLOAT a_fScale) __asm__("__12TUnk7F203B2CiPCUsf");
-    // The other constructor (a fixed text instead of a key).
-    void Create(const TWCHAR *a_wszText, const TWCHAR *a_wszLabel, TFLOAT a_fScale) __asm__("__12TUnk7F203B2CPCUsT1f");
-    void Unk7F203D2C() __asm__("fn_7F203D2C");
-
-    TUINT8 m_aUnk4C[0x28];
-};
 
 // The info box shown over the weapon upgrade screen (0x70 bytes). Its
 // vtable is lbl_8009A108, emitted by the unit before this one. The three

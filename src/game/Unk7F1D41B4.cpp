@@ -99,8 +99,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     TFLOAT fPromptX;
     TFLOAT fPromptWidth, fPromptHeight;
 
-    m_apUnk60[0] = (TUnk7F203B2C *)TMalloc(sizeof(TUnk7F203B2C));
-    m_apUnk60[0]->Create(10, T2Locale::ms_pSingleton->GetString(0x5F), 1.0f);
+    m_apUnk60[0] = new TUnk7F203B2C(10, T2Locale::ms_pSingleton->GetString(0x5F), 1.0f);
     m_apUnk60[0]->Unk7F203D2C();
     m_apUnk60[0]->SetAttachment(3, 0);
     m_apUnk60[0]->Unk7F2AC944(0.0f, 0.0f, 0.0f);
@@ -108,8 +107,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     fPromptX = fPromptWidth + fGap;
     m_pUnk74->AddChildTail(m_apUnk60[0]);
 
-    m_apUnk60[1] = (TUnk7F203B2C *)TMalloc(sizeof(TUnk7F203B2C));
-    m_apUnk60[1]->Create(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), 1.0f);
+    m_apUnk60[1] = new TUnk7F203B2C(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), 1.0f);
     m_apUnk60[1]->Unk7F203D2C();
     m_apUnk60[1]->SetAttachment(3, 0);
     m_apUnk60[1]->Unk7F2AC944(fPromptX, 0.0f, 0.0f);
@@ -117,8 +115,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     fPromptX += fPromptWidth + fGap;
     m_pUnk74->AddChildTail(m_apUnk60[1]);
 
-    m_apUnk60[2] = (TUnk7F203B2C *)TMalloc(sizeof(TUnk7F203B2C));
-    m_apUnk60[2]->Create(2, T2Locale::ms_pSingleton->GetString(0x61), 1.0f);
+    m_apUnk60[2] = new TUnk7F203B2C(2, T2Locale::ms_pSingleton->GetString(0x61), 1.0f);
     m_apUnk60[2]->Unk7F203D2C();
     m_apUnk60[2]->SetAttachment(3, 0);
     m_apUnk60[2]->Unk7F2AC944(fPromptX, 0.0f, 0.0f);
@@ -127,8 +124,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_pUnk74->AddChildTail(m_apUnk60[2]);
 
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x3B8);
-    m_apUnk60[3] = (TUnk7F203B2C *)TMalloc(sizeof(TUnk7F203B2C));
-    m_apUnk60[3]->Create(wszText, T2Locale::ms_pSingleton->GetString(0x7A), 1.0f);
+    m_apUnk60[3] = new TUnk7F203B2C(wszText, T2Locale::ms_pSingleton->GetString(0x7A), 1.0f);
     m_apUnk60[3]->Unk7F203D2C();
     m_apUnk60[3]->SetAttachment(3, 0);
     m_apUnk60[3]->Unk7F2AC944(fPromptX, 0.0f, 0.0f);

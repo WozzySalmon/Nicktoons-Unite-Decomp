@@ -62,14 +62,12 @@ void TUnk7F1D517C::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TI
 
     if (m_iUnk50 == 1) {
         const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(0x156);
-        m_pUnk60 = (TUnk7F203B2C *)TMalloc(sizeof(TUnk7F203B2C));
-        m_pUnk60->Create(iSecond, pName, 1.0f);
+        m_pUnk60 = new TUnk7F203B2C(iSecond, pName, 1.0f);
         m_pUnk60->Unk7F203D2C();
         m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk60);
 
         pName = T2Locale::ms_pSingleton->GetString(0x157);
-        m_pUnk64 = (TUnk7F203B2C *)TMalloc(sizeof(TUnk7F203B2C));
-        m_pUnk64->Create(iFirst, pName, 1.0f);
+        m_pUnk64 = new TUnk7F203B2C(iFirst, pName, 1.0f);
         m_pUnk64->Unk7F203D2C();
         m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk64);
     }

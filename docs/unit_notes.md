@@ -16873,3 +16873,11 @@ original's order. Not changed:
   and defined `inline` after the class (game/AWeaponUpgradeState.cpp's
   results are unchanged). TUnk7F1CF054's 0x50 is a `TUnk7F21A4EC *` (the frame) and 0x54
   a `TUnk7F2AE940 **` (the texts).
+- AWeaponUpgradeInfoState.h's stand-in `TUnk7F203B2C` (with `Create`
+  methods named after the constructors) is gone; the header includes the
+  real game/TUnk7F203B2C.h, and game/AWeaponUpgradeInfoState.cpp and
+  game/Unk7F1D41B4.cpp build the prompts with `new TUnk7F203B2C(...)`
+  instead of `TMalloc` + `Create`. TUnk7F1D517C::Create now has the
+  original's `mr r0, r3; stw r0, ...` store of the new prompt (133 → 128
+  instructions differing); Unk7F1D41B4's constructor is unchanged (519
+  differing).
