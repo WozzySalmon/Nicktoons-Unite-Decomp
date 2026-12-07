@@ -47,10 +47,7 @@ TGUIStyleParameterInfo &TGUIStyleParameterInfo::operator=(const TGUIStyleParamet
 {
     m_strName = a_rOther.m_strName;
     m_pType = a_rOther.m_pType;
-    m_pSpec->TGUIPropertySpec::operator=(*a_rOther.m_pSpec);
-    m_pSpec->m_fnSet = a_rOther.m_pSpec->m_fnSet;
-    m_pSpec->m_fnGet = a_rOther.m_pSpec->m_fnGet;
-    m_pSpec->m_fnValidate = a_rOther.m_pSpec->m_fnValidate;
+    *m_pSpec = *a_rOther.m_pSpec;
     m_iIndex = a_rOther.m_iIndex;
     return *this;
 }
@@ -113,7 +110,7 @@ TGUIStyle::TGUIStyle()
 }
 
 TGUIStyle::TGUIStyle(const TGUIStyle &a_rcOther)
-    : m_pRootComponents(TNULL), m_pWidgetInfo(a_rcOther.m_pWidgetInfo), m_strName(a_rcOther.m_strName),
+    : TGUIDeserialisable(a_rcOther), m_pRootComponents(TNULL), m_pWidgetInfo(a_rcOther.m_pWidgetInfo), m_strName(a_rcOther.m_strName),
       m_uiNumParameters(0), m_pParameters(TNULL),
       m_iMarginTop(a_rcOther.m_iMarginTop), m_iMarginBottom(a_rcOther.m_iMarginBottom),
       m_iMarginLeft(a_rcOther.m_iMarginLeft), m_iMarginRight(a_rcOther.m_iMarginRight)
@@ -123,13 +120,13 @@ TGUIStyle::TGUIStyle(const TGUIStyle &a_rcOther)
     for (TINT i = 0; i < m_uiNumParameters; i++)
         m_pParameters[i] = a_rcOther.m_pParameters[i];
 
-    for (TNodeList<FixedWidgetProperty>::Iterator it = a_rcOther.m_oFixedWidgetProperties.Begin();
-         it != a_rcOther.m_oFixedWidgetProperties.End(); it++)
+    TNodeList<FixedWidgetProperty>::Iterator it = a_rcOther.m_oFixedWidgetProperties.Begin();
+    TNodeList<FixedWidgetProperty>::Iterator end = a_rcOther.m_oFixedWidgetProperties.End();
+    for (; it != end; it++)
         m_oFixedWidgetProperties.InsertTail(new FixedWidgetProperty(*it));
 
-    TINT iNumRootComponents = m_pWidgetInfo->GetComponentCount();
-    m_pRootComponents = new TGUIStyleRootComponent[iNumRootComponents];
-    for (TINT i = 0; i < iNumRootComponents; i++)
+    m_pRootComponents = new TGUIStyleRootComponent[m_pWidgetInfo->GetComponentCount()];
+    for (TINT i = 0; i < m_pWidgetInfo->GetComponentCount(); i++)
         m_pRootComponents[i] = a_rcOther.m_pRootComponents[i];
 }
 

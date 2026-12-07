@@ -19443,3 +19443,15 @@ copies differ and are not merged (75-85 instructions).
   - Root component `operator=`: named `Begin()`/`End()` iterators; one extra
     `mr` remains (the original uses `this` for the list end in `InsertTail`,
     this source copies it to another register).
+- TGUIStyle, sixth round: the copy constructor and
+  `TGUIStyleParameterInfo::operator=` verify.
+  - The copy constructor initialises its base with
+    `TGUIDeserialisable(a_rcOther)` (the implicit copy constructor, inlined as
+    the vtable stores; leaving the base out calls the out-of-line default
+    constructor), walks the fixed widget properties with named
+    `Begin()`/`End()` iterators, and reads `m_pWidgetInfo->GetComponentCount()`
+    again for the `new[]` and on every pass of the copy loop.
+  - `TGUIStyleParameterSpec` has its own `operator=` (stripped inline): the
+    base spec's `operator=` plus the three accessors, not `m_pParameter`.
+    `TGUIStyleParameterInfo::operator=` copies the spec with
+    `*m_pSpec = *a_rOther.m_pSpec`.

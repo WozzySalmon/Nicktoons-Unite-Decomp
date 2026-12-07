@@ -39,7 +39,6 @@ TSTRIPPED     class TGUIStyleParameterSpec *GetSpec() const { return m_pSpec; }
     // Set the parameter's name or type and its spec's (made-up names).
     TSTRIPPED void SetName(const TPString8 &a_rcName);
     TSTRIPPED void SetType(const TClass *a_pType);
-    TSTRIPPED void SetIndex(TINT a_iIndex) { m_iIndex = a_iIndex; }
 
     // The pooled string every style-parameter spec uses as its category.
     static TPString8 ms_oStyleParams __asm__("lbl_80197548");
@@ -67,6 +66,8 @@ public:
     TGUIStyleParameterSpec(const TGUIStyleParameterSpec &a_rcOther)
         : TGUIPropertySpec(a_rcOther), m_fnSet(a_rcOther.m_fnSet), m_fnGet(a_rcOther.m_fnGet),
           m_fnValidate(a_rcOther.m_fnValidate), m_pParameter(a_rcOther.m_pParameter) {}
+    // Copies the spec and its accessors, not the parameter it belongs to.
+    TSTRIPPED TGUIStyleParameterSpec &operator=(const TGUIStyleParameterSpec &a_rcOther);
     virtual ~TGUIStyleParameterSpec();
     virtual TGUIPropertySpec *Clone() const;
     virtual void set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const;
@@ -92,6 +93,15 @@ inline TGUIStyleParameterSpec::~TGUIStyleParameterSpec()
 {
 }
 
+
+inline TGUIStyleParameterSpec &TGUIStyleParameterSpec::operator=(const TGUIStyleParameterSpec &a_rcOther)
+{
+    TGUIPropertySpec::operator=(a_rcOther);
+    m_fnSet = a_rcOther.m_fnSet;
+    m_fnGet = a_rcOther.m_fnGet;
+    m_fnValidate = a_rcOther.m_fnValidate;
+    return *this;
+}
 
 inline TGUIPropertySpec *TGUIStyleParameterSpec::Clone() const
 {
