@@ -32,6 +32,10 @@ public:
     void Set(TINT16 a_iTexture, const TPString8 &a_rcName, TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight,
              TINT a_iRotation, TBOOL a_bWrap, TBOOL a_bMirrorX, TBOOL a_bMirrorY);
     const TPString8 &GetName() const TSTRIPPED;
+    // OpenBarnyard's accessors, inlined into AGUIDisplayContext's tiling.
+    TINT16 GetTexture() const TSTRIPPED;
+    TBOOL GetMirrorX() const TSTRIPPED;
+    TBOOL GetMirrorY() const TSTRIPPED;
     // OpenBarnyard's accessors, inlined into TGUIElement's painting.
     TUINT16 GetWidth() const TSTRIPPED;
     TUINT16 GetHeight() const TSTRIPPED;
@@ -60,6 +64,9 @@ inline const TPString8 &TGUITextureSection::GetName() const { return m_strName; 
 inline TUINT16 TGUITextureSection::GetWidth() const { return m_uiWidth; }
 inline TUINT16 TGUITextureSection::GetHeight() const { return m_uiHeight; }
 inline TUINT32 TGUITextureSection::GetRotation() const { return m_uiRotation; }
+inline TINT16 TGUITextureSection::GetTexture() const { return m_iTexture; }
+inline TBOOL TGUITextureSection::GetMirrorX() const { return m_bMirrorX; }
+inline TBOOL TGUITextureSection::GetMirrorY() const { return m_bMirrorY; }
 
 inline void TGUITextureSection::GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TFLOAT) const
 {

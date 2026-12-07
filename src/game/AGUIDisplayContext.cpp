@@ -356,11 +356,110 @@ void AGUIDisplayContext::Unk7F032190(TINT a_iDirection, TFLOAT a_fX1, TFLOAT a_f
     m_pShader->Unk7F04AEA0(fX1, fY1, fX2, fY2, a_fDepth, a_fU1, a_fV1, a_fU2, a_fV2);
 }
 
+// Swaps the texture coordinates of a mirrored section (OpenBarnyard's
+// PGUITRDisplayContext::MirrorUV, inlined in this game).
+static inline void MirrorUV(TFLOAT &a_rU1, TFLOAT &a_rV1, TFLOAT &a_rU2, TFLOAT &a_rV2, TBOOL a_bMirrorX,
+                            TBOOL a_bMirrorY)
+{
+    if (a_bMirrorX) {
+        TFLOAT fTemp = a_rU1;
+        a_rU1 = a_rU2;
+        a_rU2 = fTemp;
+    }
+    if (a_bMirrorY) {
+        TFLOAT fTemp = a_rV1;
+        a_rV1 = a_rV2;
+        a_rV2 = fTemp;
+    }
+}
+
 void AGUIDisplayContext::Unk7F032BCC(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour,
                                      TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TINT a_iOffsetX,
                                      TINT a_iOffsetY)
 {
-    // Not decompiled yet: the original is 0x4E8 bytes.
+    if (!a_pTextureSection)
+        return;
+
+    TUINT16 uiX, uiY, uiWidth, uiHeight;
+    a_pTextureSection->GetBBox(uiX, uiY, uiWidth, uiHeight, m_fTime);
+
+    if (a_iWidth % uiWidth != 0 || a_iHeight % uiHeight != 0) {
+        Unk7F0330B4(a_pTextureSection, a_rcColour, a_iX, a_iY, a_iWidth, a_iHeight, a_iOffsetX, a_iOffsetY);
+        return;
+    }
+
+    AGUITextureFactory::Texture *pTexture = m_pTextureFactory->GetTexture(a_pTextureSection->GetTexture());
+    ASpriteMaterial *pMaterial = pTexture->m_pMaterial;
+    if (!pMaterial)
+        return;
+
+    TFLOAT fTexWidth = (TFLOAT)pTexture->m_iWidth;
+    TFLOAT fTexHeight = (TFLOAT)pTexture->m_iHeight;
+    TINT iNumX = a_iWidth / uiWidth;
+    TINT iNumY = a_iHeight / uiHeight;
+
+    TFLOAT fU1 = (TFLOAT)uiX / fTexWidth;
+    TFLOAT fV1 = (TFLOAT)uiY / fTexHeight;
+    TFLOAT fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
+    TFLOAT fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
+    MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
+
+    // Stretched
+    if (a_iOffsetX == -1) {
+        uiWidth = a_iWidth;
+        iNumX = 1;
+    }
+    if (a_iOffsetY == -1) {
+        uiHeight = a_iHeight;
+        iNumY = 1;
+    }
+
+    TFLOAT fZ = (TFLOAT)m_iDepth;
+    TFLOAT fX = (TFLOAT)a_iX;
+    TFLOAT fY = (TFLOAT)a_iY;
+    TFLOAT fTileWidth = (TFLOAT)uiWidth;
+    TFLOAT fTileHeight = (TFLOAT)uiHeight;
+    m_pShader->SetMaterial(pMaterial);
+    m_pShader->SetColour(&a_rcColour);
+
+    TFLOAT fX1, fX2, fY1, fY2;
+    if (iNumX < iNumY) {
+        // Columns
+        fX1 = fX;
+        fX2 = fX1 + fTileWidth;
+        for (TINT iColumn = 0; iColumn < iNumX; iColumn++) {
+            fY1 = fY;
+            fY2 = fY1 + fTileHeight;
+            Unk7F032008(1, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+            fY1 += fTileHeight;
+            fY2 += fTileHeight;
+            for (TINT iRow = 1; iRow < iNumY; iRow++) {
+                Unk7F032190(1, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+                fY1 += fTileHeight;
+                fY2 += fTileHeight;
+            }
+            fX1 += fTileWidth;
+            fX2 += fTileWidth;
+        }
+    } else {
+        // Rows
+        fY1 = fY;
+        fY2 = fY1 + fTileHeight;
+        for (TINT iRow = 0; iRow < iNumY; iRow++) {
+            fX1 = fX;
+            fX2 = fX1 + fTileWidth;
+            Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+            fX1 += fTileWidth;
+            fX2 += fTileWidth;
+            for (TINT iColumn = 1; iColumn < iNumX; iColumn++) {
+                Unk7F032190(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+                fX1 += fTileWidth;
+                fX2 += fTileWidth;
+            }
+            fY1 += fTileHeight;
+            fY2 += fTileHeight;
+        }
+    }
 }
 
 void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour,
