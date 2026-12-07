@@ -18297,3 +18297,16 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - The static initialiser constructs `g_oAEnemyScheduleSchedules` (11 records) after the TClass; it is now defined in this unit.
 - Slot 16 (`Unk7F1C0EC0`) rewritten from the original's case tree: 770 vs 771 (was 508). Behaviour fixes: id 0x27 re-enters slot 16 with `m_iUnk54` (it called the behaviour); 0x1A first tries `Unk7F0C1960(1.0f)` and ends the task, then the slot-51 point (radius -1, `m_fUnk44 = slot 22`), then the slot-16 target with a fallback step towards slot 26's point; 0x19 steps 3 units towards slot 26's point plus slot 19's offset (y cleared); 0x1B uses radius 1.4 when `m_iUnk174 == -1`, else -1; id 0x1D was missing (radius = both entities' `m_fUnk80`); 0x1C/0x21 call behaviour slot 49 with the target; 0x25 and 0x29 call enemy slots 165 and 171 (both called slot 172 with 0); 0x20 uses `GetFloat()`; ids 0/0x18 and 1's fallback use slot 19 with 2.0 and 3.0; id 1 checks `IsA(AEnemy)` through the inline `TObject::IsA`.
 - Now 771 vs 771 with 10 differing: the failing paths `break` to one `return TFALSE;` after the switch (the original's function ends in `li r3,0`); 0x22 and 0x23 each `return TTRUE`; id 1 binds the slot-16 vector to a `const TVector4 &` (its address is copied into r30 after the call). Left: case 0x19 loads `m_pUnk0C` for the final add after the stores of `vDirection` (the original loads it before them); `+=` by members, a `const &` position, a navigator local and assignment forms don't change it.
+
+### AEnemySchedule slot 17 (Unk7F1C0358) verified
+
+- Old source had most cases wrong. The real calls go through virtual slots:
+  0x90 = slot 18 (`Unk7F0C7660`, virtual here, not the inline), 0xA0 = slot 20,
+  0xB0 = slot 22, 0xB8 = slot 23, 0xC8 = slot 25, 0xD0 = slot 26, 0x70 = slot 14,
+  0x80 = slot 16. Ids 0x1A, 0x1D, 0x1F/0x20, 0x22, 0x23, 0x26, 0x28 were missing or wrong.
+- Every case returns. The shared `Unk7F1C1A70(a_fDeltaTime)` tail sits inside
+  case 0x1D (after its `Unk7F1C0EC0` call), so it must be written as
+  `Unk7F1C1A70(dt); return;` in each case that uses it (0x1A, 0x2A, 0x1D), not as a
+  statement after the switch (that put the tail at the end: 600 vs 599).
+- Case 0x1D: `if (!(fUnkC > slot23())) { ...; return; } Unk7F1C0EC0(id); ...` (the
+  `bgt` jumps to the slot-16 call placed last).

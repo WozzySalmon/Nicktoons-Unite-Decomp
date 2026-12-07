@@ -8,6 +8,7 @@
 #include "game/AEnemyBehaviour.h"
 #include "game/AEnemy.h"
 #include "game/AAINavigator.h"
+#include "game/AAnimatableObject.h"
 
 // The schedules' allowed interrupts, shared by the constructor and the
 // initialiser. The second table is used by the two stun schedules.
@@ -245,88 +246,144 @@ TBOOL AEnemySchedule::Unk7F1C0EC0(TINT a_iUnk)
 
 void AEnemySchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    AEnemyBehaviour *pBehaviour = Unk7F0C59F8();
     switch (a_iUnk) {
-    case 0x25:
-        if (Unk7F0C7660() == 0)
-            break;
-        Unk7F1C0C58(a_iUnk, 0);
-        break;
-    case 0x26:
-        if (Unk7F0C7660() == 0 && !(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10))
-            break;
-        Unk7F1C0C58(a_iUnk, 0);
-        break;
-    case 0x27: {
-        TFLOAT fTime = m_fUnk48 - a_fDeltaTime;
-        m_fUnk48 = fTime;
-        if (fTime > 0.0f)
-            break;
-        TVector4 oVec;
-        pBehaviour->Unk7F0C2F40();
-        return;
-    }
-    case 0x10:
-        if (Unk7F0C7660() != 0 || !(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10))
-            Unk7F1C0C58(0x10, 0);
-        break;
     case 0x18:
     case 0x19:
     case 0x1B:
     case 0x1C:
     case 0x21:
-    case 0x23:
     case 0x24:
         Unk7F1C0C58(a_iUnk, 0);
-        break;
+        return;
     case 0x1E:
-        if (Unk7F0C72B4(a_fDeltaTime)) {
-            m_iUnk54 = 0;
-            Unk7F1C0C58(0x27, 0);
-        }
-        break;
-    case 0x22: {
-        TFLOAT fLimit = static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084614();
-        if (fLimit <= m_pUnk18->m_fUnkC) {
-            TFLOAT f1 = pBehaviour->Unk7F0C3568();
-            pBehaviour->Unk7F0C35C8();
-            TFLOAT f2 = 0.0f;
-            if (f1 <= f2) {
-                Unk7F1C0C58(a_iUnk, 0);
-                break;
-            }
-        } else {
-            pBehaviour->Unk7F0C35C8();
-        }
-        break;
-    }
+    case 0x25:
+        if (!Unk7F0C7660())
+            return;
+        Unk7F1C0C58(a_iUnk, 0);
+        return;
+    case 0x10:
+        if (!Unk7F0C7660() && (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10))
+            return;
+        Unk7F1C0C58(0x10, 0);
+        return;
+    case 0x27:
+        if (!Unk7F0C72B4(a_fDeltaTime))
+            return;
+        m_iUnk54 = 0;
+        Unk7F1C0C58(0x27, 0);
+        return;
+    case 0x28:
+        if (m_pUnk18->Unk7F0E8438() < Unk7F0C7648())
+            return;
+        Unk7F1C0C58(a_iUnk, 0);
+        return;
     case 0x29:
-        if (static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() <= m_pUnk18->m_fUnkC)
-            Unk7F1C0C58(0x29, 0);
-        break;
+        if (m_pUnk18->Unk7F0E8438() < Unk7F0C7654())
+            return;
+        Unk7F1C0C58(0x29, 0);
+        return;
+    case 0x1F:
+    case 0x20:
+        if (!(m_pUnk18->Unk7F0E8438() <= m_fUnk40)) {
+            Unk7F1C0C58(a_iUnk, 0);
+            return;
+        }
+        Unk7F0C59F8()->Unk7F0C15AC(0);
+        return;
+    case 0x1A:
+        if (!Unk7F0C7660()) {
+            m_fUnk44 -= a_fDeltaTime;
+            if (m_fUnk44 > 0.0f) {
+                Unk7F1C1A70(a_fDeltaTime);
+                return;
+            }
+            m_fUnk44 = Unk7F0C7624();
+            TVector4 oPoint;
+            if (Unk7F0C59F8()->Unk7F0C2374(&oPoint, -1.0f, -1, TNULL, TTRUE, TTRUE, TTRUE)) {
+                m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk);
+                return;
+            }
+        }
+        Unk7F1C0B78(a_iUnk);
+        return;
     case 0x2A: {
-        TFLOAT fRand = pBehaviour->Unk7F0C186C();
-        TFLOAT fLimit = pBehaviour->Unk7F0C3568();
-        TFLOAT fLimit2 = pBehaviour->Unk7F0C3568();
-        fLimit2 *= fLimit2;
-        if (fRand <= fLimit2 || Unk7F0C7660() != 0)
+        TFLOAT fDistance = Unk7F0C59F8()->Unk7F0C186C();
+        if (fDistance >= Unk7F0C760C() * Unk7F0C760C() || Unk7F0C7660()) {
             Unk7F1C0C58(0x2A, 0);
-        break;
+            return;
+        }
+        Unk7F1C1A70(a_fDeltaTime);
+        return;
     }
-    case 0x9:
-        if (Unk7F0C7660() == 0 || static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() != 3)
-            Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0);
-        break;
+    case 0x1D:
+        if (!(m_pUnk18->Unk7F0E8438() > Unk7F0C7630())) {
+            if (Unk7F0C59F8()->Unk7F0C3568() > Unk7F0C59F8()->Unk7F0C35C8()) {
+                Unk7F1C1A70(a_fDeltaTime);
+                return;
+            }
+            Unk7F1C0C58(a_iUnk, 0);
+            return;
+        }
+        Unk7F1C0EC0(a_iUnk);
+        Unk7F1C1A70(a_fDeltaTime);
+        return;
+    case 0x22:
+        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
+            return;
+        if (!(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10) ||
+            !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())) {
+            Unk7F1C0C58(a_iUnk, 0);
+            return;
+        }
+        GetEnemy()->Unk7F0BE57C(m_pUnk18->Unk7F0E8438(), m_pUnk18->Unk7F0E8424());
+        return;
+    case 0x23:
+        if (!GetEnemy()->m_oUnk3D4.IsSet(3)) {
+            Unk7F1C0C58(0x23, 0);
+            return;
+        }
+        GetEnemy()->m_pAnimD0->KillAllAnimations();
+        return;
+    case 0x26:
+        if ((GetEnemy()->m_fUnk3A4 > 0.0f || GetEnemy()->Unk7F0BE44C()) && !GetEnemy()->Unk7F084688())
+            return;
+        Unk7F1C0C58(a_iUnk, 0);
+        return;
+    case 9:
+        if (!Unk7F0C7660() && static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() == 3)
+            return;
+        Unk7F1C0C58(m_pUnk18->GetCurrentTask(), 0);
+        return;
     case 0xA:
-        if (Unk7F0C7660() == 0 || static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() != 0x81)
-            Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0);
-        break;
+        if (!Unk7F0C7660() && static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() == 0x81)
+            return;
+        Unk7F1C0C58(m_pUnk18->GetCurrentTask(), 0);
+        return;
     case 0xB:
-        if (Unk7F0C7660() == 0 || static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() != 0xB)
-            Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0);
-        break;
+        if (!Unk7F0C7660() && static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() == 0xB)
+            return;
+        Unk7F1C0C58(m_pUnk18->GetCurrentTask(), 0);
+        return;
+    case 0xF: {
+        if (Unk7F0C7660())
+            Unk7F1C0C58(m_pUnk18->GetCurrentTask(), 0);
+        if (!m_pUnk20->Unk7F1B9338())
+            return;
+        m_fUnk48 -= a_fDeltaTime;
+        if (m_fUnk48 > 0.0f)
+            return;
+        TVector4 oTarget;
+        static_cast<ANTWorldEntity *>(m_pUnk20->Unk7F1B9338())->Unk7F0840F0(oTarget);
+        if (TVector4::DistanceSq(oTarget, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation) >
+            Unk7F0C760C() * Unk7F0C760C())
+            return;
+        Unk7F1C0C58(m_pUnk18->GetCurrentTask(), 0);
+        return;
     }
-    Unk7F1C1A70(a_fDeltaTime);
+    default:
+        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        return;
+    }
 }
 
 void AEnemySchedule::Unk7F1C0B78(TINT a_iUnk)
