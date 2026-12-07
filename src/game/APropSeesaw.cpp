@@ -91,7 +91,7 @@ void APropSeesaw::Unk7F083FF4(const TMatrix44 &a_rcTransform)
     AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
 
     TVector4 oOffset = TVector4::VEC_NEGY * 0.67f;
-    TVector4 oPos = m_vTranslation + oOffset;
+    TVector4 oPos = GetTranslation() + oOffset;
     m_pUnk20->m_vUnk10 = oPos;
     m_pUnk188->Unk7F084118(m_vTranslation);
 }

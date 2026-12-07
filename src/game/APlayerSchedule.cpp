@@ -317,7 +317,7 @@ TBOOL APlayerSchedule::Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pT
     TVector4 vToOwner;
     // NonMatching: the original loads the target's y and z before the first
     // store of this subtraction (19 instructions scheduled differently).
-    vToOwner = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation - a_pTarget->m_vTranslation;
+    vToOwner = static_cast<ANTWorldEntity *>(m_pUnk0C)->GetTranslation() - a_pTarget->GetTranslation();
     vCross.CrossProduct(vToOwner, a_rFrom);
     if (!(vCross.y >= 0.0f))
         vSide.Negate3();

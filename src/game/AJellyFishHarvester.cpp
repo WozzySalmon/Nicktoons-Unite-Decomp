@@ -554,7 +554,7 @@ void AJellyFishHarvester::Unk7F0E5774()
     vFacing = Unk7F084050();
     vFacing.w = 1.0f;
     if (Unk7F084688() == 0) {
-        vShot = (pTarget->m_vTranslation + pTarget->Unk7F082C48()) / 2.0f - vStart;
+        vShot = (pTarget->GetTranslation() + pTarget->Unk7F082C48()) / 2.0f - vStart;
     } else {
         Unk7F05BF24(m_pModel554, vStart);
         vShot = oMatrix.GetTranslation();
@@ -675,7 +675,7 @@ void AJellyFishHarvester::Unk7F07C2F0(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x47: {
         AJellyFishHarvesterBehaviour *pBehaviour = (AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour;
-        TVector4 v = pBehaviour->Unk7F0E7C08() - m_vTranslation;
+        TVector4 v = pBehaviour->Unk7F0E7C08() - GetTranslation();
         v.NormaliseXZ();
         TVector4 vFacing = Unk7F084050();
         vFacing.NormaliseXZ();

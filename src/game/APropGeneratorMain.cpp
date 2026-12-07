@@ -571,7 +571,7 @@ void APropGeneratorMain::Unk7F12E6C4()
         m_aModels1B0[3]->Unk7F05C010(1);
     }
     TVector4 oDir(pTarget->m_vTranslation.x - m_vTranslation.x,
-                  pTarget->m_vTranslation.y - m_vTranslation.y,
+                  pTarget->GetTranslation().y - GetTranslation().y,
                   pTarget->m_vTranslation.z - m_vTranslation.z,
                   pTarget->m_vTranslation.w);
     oDir.Normalise();

@@ -147,7 +147,7 @@ TVector4 AAIBehaviour::Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDista
                 vDir.Multiply(*a_pfDistance);
                 return ((ANTWorldEntity *)pPlayer)->m_vTranslation + vDir;
             }
-            return ((ANTWorldEntity *)pPlayer)->m_vTranslation
+            return ((ANTWorldEntity *)pPlayer)->GetTranslation()
                 + vDir * (m_pUnk24.IsEmpty() == 0 ? Unk7F1B9C44() : Unk7F1B9C50());
         }
     }

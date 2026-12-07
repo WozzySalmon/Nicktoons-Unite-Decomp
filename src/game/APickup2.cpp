@@ -130,7 +130,7 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
         {
             // Homes in on the player at a speed that grows each frame.
-            TVector4 vDir = m_pUnk164->Unk7F0847A8() - m_vTranslation;
+            TVector4 vDir = m_pUnk164->Unk7F0847A8() - GetTranslation();
             vDir.Normalise();
             TVector4 vVelocity = vDir * m_fUnk168;
             TVector4 vMove = vVelocity * a_fDeltaTime;

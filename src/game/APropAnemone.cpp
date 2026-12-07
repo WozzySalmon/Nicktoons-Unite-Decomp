@@ -153,7 +153,7 @@ static const TFLOAT s_afDown[4] = { 0.0f, -1.0f, 0.0f, 1.0f };
 
 void APropAnemone::Unk03()
 {
-    TVector4 oPoint = m_vTranslation + *(const TVector4 *)s_afDown;
+    TVector4 oPoint = GetTranslation() + *(const TVector4 *)s_afDown;
     m_pFound = AAINetwork::GetSingleton()->GetClosestNode(oPoint, 0.2f, TNULL, 0);
     Unk7F15A3D4(m_iUnk1AC);
 }

@@ -176,7 +176,7 @@ TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
             pEntity->Unk7F084640();
             if (pEntity->GetClass()->IsA(&APropSwitchPressure::ms_oClass) &&
                 pEntity->Unk7F1B713C(&pEntity->m_vTranslation) &&
-                !(m_vUnk20.y - pEntity->m_vTranslation.y <= -0.3f)) {
+                !(m_vUnk20.y - pEntity->GetTranslation().y <= -0.3f)) {
                 ANTWorldEntity *pValue = pEntity;
                 oVector.PushBack(pValue);
             }

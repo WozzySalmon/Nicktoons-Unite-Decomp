@@ -443,7 +443,7 @@ void APropBomb::Unk7F126DE0()
 {
     TVector4 vPosition = Unk7F083F24().AsBasisVector4(BASISVECTOR_UP);
     vPosition.Multiply(m_fUnk270 * -0.2f);
-    vPosition = m_vTranslation + vPosition;
+    vPosition = GetTranslation() + vPosition;
     m_oRef260->Unk7F05BEC0(vPosition);
     m_oRef264->Unk7F05BEC0(vPosition);
 }
@@ -543,7 +543,7 @@ TBOOL APropBomb::Unk7F127424() const
 TVector4 APropBomb::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     if (!(a_rcVec.y <= 0.0f)) {
-        TVector4 vDir = ((ANTWorldEntity *)a_pMotor->m_pUnk0C)->m_vTranslation - m_vTranslation;
+        TVector4 vDir = ((ANTWorldEntity *)a_pMotor->m_pUnk0C)->GetTranslation() - GetTranslation();
         vDir.NormaliseXZ();
         return vDir;
     }

@@ -2402,7 +2402,7 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         }
         TVector4 *pTargetPos = &a_pTarget->m_vTranslation;
         TINT i = 0;
-        TVector4 vStep = m_vTranslation - *pTargetPos;
+        TVector4 vStep = GetTranslation() - *pTargetPos;
         vStep.NormaliseXZ();
         while (m_iUnk400 == 1 && i < lbl_80195A1C) {
             i++;
@@ -2429,7 +2429,7 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
     if (a_pTarget->Unk7F0846A4(this) != 0 && m_pUnk320 == TNULL && m_pUnk44C == TNULL) {
         TVector4 vTargetPos = a_pTarget->m_vTranslation;
         TFLOAT fDistance = TVector4::Distance(vTargetPos, m_vTranslation);
-        TFLOAT fHeight = TMath::Abs(vTargetPos.y - m_vTranslation.y);
+        TFLOAT fHeight = TMath::Abs(vTargetPos.y - GetTranslation().y);
         if (fDistance > m_fUnk80 + a_pTarget->m_fUnk80 || fHeight > 0.3f) {
             return 0;
         }
@@ -2642,7 +2642,7 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
 // box covers the player and the carried object.
 void APlayerEntity::Unk7F09F0B0(TINT a_iUnk)
 {
-    TVector4 vBase = m_vTranslation - TVector4(0.0f, m_vUnk330.y, 0.0f, 1.0f);
+    TVector4 vBase = GetTranslation() - TVector4(0.0f, m_vUnk330.y, 0.0f, 1.0f);
     TVector4 vOffset = m_pUnk320->Unk7F0847A8();
     TVector4 vBox = *m_pUnk320->Unk7F084640();
     if (m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupEnd.m_oString)) {
@@ -3408,7 +3408,7 @@ void APlayerEntity::Unk7F0A2940(ANTWorldEntity *a_pSender)
     for (TINT i = 0; i < iLost; i++) {
         ANTWorldEntity *pToken = ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickToken::ms_oClass);
         pToken->Unk7F083FF4(Unk7F083F24());
-        TVector4 vPosition = m_vTranslation + TVector4::VEC_NEGY;
+        TVector4 vPosition = GetTranslation() + TVector4::VEC_NEGY;
         pToken->Unk7F084118(vPosition);
         Unk7F1AAA8C(vPosition, 2, 4, 7.0f, 7.0f);
         vOffset = vPosition;

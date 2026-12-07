@@ -196,7 +196,7 @@ void AGhostPirate::Unk7F0DD3C4()
 
         if (m_vUnk490.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
             ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->Unk18(TVector4::VEC_ZERO);
-            TVector4 vDelta = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_vTranslation - m_vUnk490;
+            TVector4 vDelta = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetTranslation() - m_vUnk490;
             vDelta.NormaliseXZ();
             ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)
                 ->Unk7F0BB154(vDelta * TUnk80195B34::ms_pSingleton->m_fUnk18, 0.5f, -15.0f);

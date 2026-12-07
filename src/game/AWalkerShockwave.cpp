@@ -221,14 +221,14 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, vOwner);
         if (fRadius < fDist || fMin > fDist)
             continue;
-        if (TMath::Abs(pPlayer->m_vTranslation.y - vOwner.y) > 0.10000000149011612f)
+        if (TMath::Abs(pPlayer->GetTranslation().y - vOwner.y) > 0.10000000149011612f)
             continue;
 
         AShield *pShield = pPlayer->Unk7F0A5660();
         TObject *pSender = static_cast<TObject *>(m_pOwner154);
         if (pShield->Unk7F1ED4DC()) {
             if (pShield->Unk7F1ED4D4() == m_iUnk160) {
-                TVector4 vDir(vOwner.x - pShield->m_vTranslation.x,
+                TVector4 vDir(vOwner.x - pShield->GetTranslation().x,
                               vOwner.y - pShield->m_vTranslation.y,
                               vOwner.z - pShield->m_vTranslation.z, 0.0f);
                 vDir.Normalise();

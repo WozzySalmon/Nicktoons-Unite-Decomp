@@ -251,7 +251,7 @@ TVector4 AActorTokenMiniGame::Unk7F084834(const TVector4 &a_rcVec, AMotorCompone
 {
     if (!(a_rcVec.y <= 0.0f)) {
         ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C);
-        TVector4 oVec = pEntity->m_vTranslation - m_vTranslation;
+        TVector4 oVec = pEntity->GetTranslation() - GetTranslation();
         oVec.NormaliseXZ();
         return oVec;
     }

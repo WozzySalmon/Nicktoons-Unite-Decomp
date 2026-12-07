@@ -19246,3 +19246,10 @@ copies differ and are not merged (75-85 instructions).
   - The quad tables (`m_pFloats54`/`58`) are written as `TVector2::Set`.
   - Sound calls pass the `TPString8::Create(...)` temporary directly; the
     0x80195678 test is `IsSingletonCreated()`.
+- `GetTranslation()` sweep (an automatic per-line swap of `m_vTranslation`
+  reads in vector arithmetic, kept only when no function got worse):
+  AActorTokenMiniGame `Unk7F084834`, APlayerSchedule `Unk7F0B4024` and
+  APropBomb `Unk7F126DE0` / `Unk7F084834` now verify; ten more functions in
+  AAIBehaviour, AGhostPirate, AJellyFishHarvester, APickup2, APlayerEntity,
+  AProjectileDoodleBob, APropAnemone, APropGeneratorMain, APropSeesaw and
+  AWalkerShockwave got closer.
