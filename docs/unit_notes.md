@@ -18713,3 +18713,7 @@ copies differ and are not merged (75-85 instructions).
   `this + 0x10` before the first motor call in both branches; the
   `Unk7F084810` call is on `this` (loads the vtable through 0x24(this)).
   One `pChar` before the `if` hoists the `addi` above the test (40 differ).
+- ADoomsdayTrooper destructor verified: it releases the model at 0x428
+  like AIceCube's (`if (m_pModel428) { pModel = m_pModel428; m_pModel428 =
+  TNULL; TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel); }`); the draft
+  only cleared the reference and never returned the model to the manager.

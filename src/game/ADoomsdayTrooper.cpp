@@ -21,6 +21,7 @@
 #include "game/AMotorComponent.h"
 #include "game/AModelInstance.h"
 #include "game/AIceCube.h"
+#include "game/TUnk7F05EF50.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk80195AFC.h"
 #include "game/ACameraCollisionEdge.h"
@@ -169,7 +170,11 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
 
 ADoomsdayTrooper::~ADoomsdayTrooper()
 {
-    m_pModel428 = TNULL;
+    if (m_pModel428) {
+        AModelInstance *pModel = m_pModel428;
+        m_pModel428 = TNULL;
+        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+    }
     if (m_pUnk3B4 != TNULL)
         delete m_pUnk3B4;
 }
