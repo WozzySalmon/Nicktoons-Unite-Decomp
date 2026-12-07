@@ -16441,3 +16441,8 @@ original's order. Not changed:
   callback), i.e. `(const void *, TUINT32 *, AEntityHashCallback *, TFLOAT,
   TINT, TINT, TINT)`, but it has ~60 callers and its body is far off.
 - `fn_7F05CFAC` (Unk7F055728): ours `iiff`, original `fifi`.
+- `AProjectileAirBlastVortex::Unk11` verifies: the emitter is chosen with a
+  conditional expression (`m_pUnk160 = pEffect ? pEffect->GetEmitter(...) : TNULL;`),
+  which stores it at the join, before `m_iUnk164` is read. The earlier
+  `if (pEffect) pEffect = ...; m_pUnk160 = pEffect;` scheduled the load of
+  `m_iUnk164` above the store. Only `Unk03` still differs in the unit.

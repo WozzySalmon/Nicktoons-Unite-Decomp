@@ -76,14 +76,11 @@ void AProjectileAirBlastVortex::Unk11(const TMatrix44 &a_rcTransform)
     m_iUnkC0 = 0;
     m_oUnkD0.Unk7F1E2310();
 
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196E40, m_vUnk10, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
-    if (pEffect)
-        pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196E40);
-    m_pUnk160 = (AParticleEmitter *)pEffect;
+    m_pUnk160 = pEffect ? pEffect->GetEmitter(lbl_80196E40) : TNULL;
 
-    TINT iSound = m_iUnk164;
-    if (iSound == -1)
+    if (m_iUnk164 == -1)
         m_iUnk164 = ASoundManager::ms_pSingleton->Unk7F03CE84(
             0x7A, *(const TVector3 *)&m_vUnk10, -1.0f);
 }
