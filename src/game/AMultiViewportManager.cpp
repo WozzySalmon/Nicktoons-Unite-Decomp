@@ -69,7 +69,19 @@ void TUnk7F053E80::Unk7F053E80(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT
 void TUnk7F053E80::Unk7F054054(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,
                                 TUINT8 &a_ruc1, TUINT8 &a_ruc2, TVector4 &a_rOut)
 {
-    // Not decompiled yet: the original is 0x384 bytes.
+    TFLOAT fBlend = 1.0f - (a_fUnk / m_fUnk10 - 0.5f) * 2.0f;
+    TMath::Clip(fBlend, 0.0f, 1.0f);
+    TFLOAT fInvBlend = 1.0f - fBlend;
+    a_ruc0 = (TINT)(m_aUnk14[0] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucDest0[0]);
+    a_ruc1 = (TINT)(m_aUnk14[1] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucDest0[1]);
+    a_ruc2 = (TINT)(m_aUnk14[2] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucDest0[2]);
+
+    TVector4 vDir = m_vec00 - a_rVec;
+    vDir.Divide(a_fUnk);
+    TVector4 vSun = lbl_80195864->m_vNormal;
+    vSun.Normalise();
+    a_rOut = vDir * fBlend + vSun * (1.0f - fBlend);
+    a_rOut.Normalise();
 }
 
 // The viewfinder.
