@@ -80,63 +80,53 @@ AStaticMotor *AGiantClam::Unk7F0DFD04()
     return pMotor;
 }
 
+// Slot 11, the update: lets the grabbed character go on (a struggling
+// player gets his input back), then pushes every player listed nearby away
+// from the clam and up, and stuns him.
 void AGiantClam::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (static_cast<ANTWorldEntityAnimated &>(*this).m_oListenerD4.m_iPriority == TNULL || m_pUnk430 == TNULL)
+    if (m_iUnkCC != 0 && m_pUnk430 == TNULL)
         return;
 
-    if (m_pUnk430 != TNULL) {
-        m_pUnk430->m_oComponents.m_pMotor->Unk10(m_pUnk430);
-        if (m_pUnk430->Unk7F080388() != 0) {
-            ANTWorldEntity *pOther = static_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8);
-            if (m_pUnk430->Unk7F0846BC() != 0) {
-                if (m_pUnk430->m_iUnk2B4 != 0)
-                    pOther->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
-            } else if (m_pUnk430->Unk7F0846AC() != 0.0f) {
-                if (static_cast<APlayerEntity *>(m_pUnk430)->m_iUnk340 != 0) {
-                    APropBomb *pBomb = static_cast<APlayerEntity *>(m_pUnk430)->m_pUnk320;
-                    static_cast<APlayerEntity *>(m_pUnk430)->Unk7F0A5498(0);
-                    pBomb->Unk7F084650(&static_cast<TObject &>(static_cast<AEnemy &>(*this)), 0x52,
-                                       &static_cast<ANTWorldEntity &>(*this).m_vUnk70);
-                    if (pBomb->GetClass()->IsA(&APropBomb::ms_oClass) != 0)
-                        pBomb->Unk7F1274CC();
-                }
-                pOther->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
-                TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(m_pUnk430, 0);
+    if (m_pUnk430) {
+        m_pUnk430->m_oComponents.m_pMotor->Unk37(1);
+        if (m_pUnk430->Unk7F080388()) {
+            if (m_pUnk430->Unk7F0846BC() && m_pUnk430->m_iUnk2B4) {
+                reinterpret_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+            } else if (m_pUnk430->Unk7F0846AC()) {
+                static_cast<APlayerEntity *>(m_pUnk430)->Unk7F09C968(1);
+                m_pUnk430->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
             }
         } else {
-            for (T2SList<ANTEntityComponent>::Iterator it =
-                     static_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->m_oComponentList.m_oRoot.Next();
-                 it != T2SList<ANTEntityComponent>::Iterator(
-                     &static_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->m_oComponentList.m_oRoot);
-                 it++) {
-                if (it->GetClass()->IsA(&AAISchedule::ms_oClass) == 1) {
-                    ((AAISchedule *)(ANTEntityComponent *)it)->SetUnk10(0);
-                    break;
-                }
-            }
+            m_pUnk430->FindComponent<AAISchedule>()->SetUnk10(0);
         }
     }
 
     for (TINT i = 0; i < m_vecPlayers.Size(); i++) {
-        ANTWorldEntity *pEntity = m_vecPlayers[i];
-        if (pEntity->m_oComponents.m_pMotor->Unk7F0BB158() == 0)
+        ANTCharEntity *pPlayer = m_vecPlayers.At(i);
+        AMotorComponent *pMotor = pPlayer->m_oComponents.m_pMotor;
+        TBOOL bOnGround;
+        if (pPlayer->IsA(&APlayerEntity::ms_oClass))
+            bOnGround = pMotor->Unk7F0BB158();
+        else
+            bOnGround = pMotor->Unk7F0BB158();
+        if (!bOnGround)
             continue;
-        TVector4 vDir;
-        pEntity->m_oComponents.m_pMotor->Unk17(vDir);
-        TFLOAT fDist = s_fNeg11_5 - vDir.x;
-        APlayerInputComponent *pInput = pEntity->FindComponent<APlayerInputComponent>();
-        TFLOAT fMag = pInput->m_vUnk1C.Magnitude();
-        TVector4 v;
-        if (fMag > s_fOne2) {
-            v.Set(vDir.y, fDist, vDir.z, s_fOne2);
+        TVector4 vPosition;
+        TVector4 vUnused; // 0x20: a 16-byte slot the original leaves untouched
+        pMotor->Unk17(vPosition);
+        TFLOAT fHeight = s_fNeg11_5 - vPosition.y;
+        if (pPlayer->Unk7F080388() && pPlayer->Unk7F0846AC()) {
+            APlayerInputComponent *pInput = pPlayer->FindComponent<APlayerInputComponent>();
+            if (!(pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 <= 0.0f))
+                pMotor->Unk7F0BB154(TVector4(0.0f, fHeight, 0.0f, s_fOne2), 0.0f, s_fNeg15);
+            else
+                pMotor->Unk7F0BB154(TVector4(-vPosition.x, fHeight, -vPosition.z, s_fOne2), 0.0f, s_fNeg15);
         } else {
-            v.Set(-vDir.y, fDist, -vDir.z, s_fOne2);
+            pMotor->Unk7F0BB154(TVector4(-vPosition.x, fHeight, -vPosition.z, s_fOne2), 0.0f, s_fNeg15);
         }
-        pEntity->m_oComponents.m_pMotor->Unk7F0BB154(v, s_fOne2, s_fNeg15);
-        TVector4 v2(s_fHalf, 0.1f, s_fHalf, 2.5f);
-        pEntity->m_oComponents.m_pMotor->Unk7F0BB164(v2, s_fHalf);
-        pEntity->Unk7F084790(0, 20);
+        pMotor->Unk7F0BB164(TVector4(0.0f, -7.0f, 0.0f, s_fOne2), s_f0_3);
+        pPlayer->Unk7F084810(20, s_fNegOne);
     }
     m_vecPlayers.Clear();
     AEnemy::Unk7F082B5C(a_fDeltaTime);

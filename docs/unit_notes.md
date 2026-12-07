@@ -19738,3 +19738,23 @@ copies differ and are not merged (75-85 instructions).
   the material's fields, so every saved register is off by one.
   An `operator!=` on `TDList::Iterator` changed nothing here and made
   `AInputMapManager.cpp` ambiguous, so it was dropped.
+
+### game/AGiantClam: slot 11, the update (100% in objdiff)
+- `Unk7F082B5C__10AGiantClamf` was a wrong draft (0%); rewritten from the
+  assembly it matches except two `lis` relocations that dtk left as raw
+  `0x8006` (fncmp `~~`). It returns early when the clam isn't visible
+  (`m_iUnkCC`) and holds nothing; for the held character (`m_pUnk430`) it
+  calls motor slot 37 with 1, then: a player who is struggling and set
+  (`Unk7F0846BC` and `m_iUnk2B4`) gets input back on the entity at 0x2B8;
+  else a player whose slot 50 is set gets `Unk7F09C968(1)` and input back;
+  a non-player has its `AAISchedule` reset (`SetUnk10(0)`). Then each
+  listed player on the ground is pushed (motor slot 30) up to y -11.5,
+  straight up when his input stick is moving, else back the way he came,
+  gets `(0, -7, 0)` at 0.3 (slot 34) and state 20 (slot 25).
+- Shapes that mattered: the on-ground test is `pPlayer->IsA(...)`
+  (TObject's inline) choosing between two identical motor calls (with
+  `GetClass()->IsA` the class address isn't hoisted: 38 differences); the
+  push vectors are temporaries in the calls (the vtable loads come first);
+  the player is `m_vecPlayers.At(i)` (index register first in `lwzx`); and
+  a `TVector4 vUnused` after the position fills the original's untouched
+  slot at 0x20.
