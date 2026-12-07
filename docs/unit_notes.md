@@ -18666,3 +18666,10 @@ copies differ and are not merged (75-85 instructions).
   `m_apPickups[iIndex]` for each use; `Unk7F14A7A4` (still `static`, as the
   original's `_GLOBAL_` names show) takes a second, unused int (the caller
   sets `r4` to 0), so its symbol is now `Unk7F14A7A4__Fii`.
+- AShieldBob `Unk7F1ECAC4` verified: the timer is
+  `pRandom->GetFloatMinMax(0.45f, 0.65f)` through a `TRandom *pRandom` local
+  (the constant-folded `0.2f * GetFloat() + 0.45f` the draft had, and the
+  call through `ARandom::...->m_oRandom` without the local, give other
+  registers), and the model's TRef is a temporary. `Unk7F1F18F4` and
+  `TUnk7F1F0768::Unk7F1F0C58` are still off: the original keeps the field
+  in `f1` (the return register) from the load on.

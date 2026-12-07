@@ -167,9 +167,9 @@ void AShieldBob::Unk7F1ECAC4()
         m_aModel[i]->Unk7F05C010(1);
     }
     m_fUnk188 = 0.0f;
-    m_fUnk190 = (0.65f - 0.45f) * ARandom::ms_pSingleton->m_oRandom.GetFloat() + 0.45f;
-    TRef<AModelInstance> refModel = m_pAnimD0->GetModelRef();
-    refModel->Unk7F05C5A0(0.2f);
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    m_fUnk190 = pRandom->GetFloatMinMax(0.45f, 0.65f);
+    m_pAnimD0->GetModelRef()->Unk7F05C5A0(0.2f);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
         m_pUnk18C = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196EA4);
