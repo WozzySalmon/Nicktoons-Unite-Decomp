@@ -1404,6 +1404,16 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   (`const TFLOAT AClass::ms_afX[3] = {...};`) is written where it is defined,
   among the functions' constants. Define it after `TDEFINE_CLASS`, or the
   `_GLOBAL_.I/.D` pair takes the array's name (game/APropDoorElectric.cpp).
+  A function-local `static const TFLOAT a[4]` is also written in place,
+  among the constants of the function that declares it; an array the
+  original has between two functions' constants is usually one
+  (AGiantClam `Unk7F07BE88`, `s_afUnk800667A8`).
+- **Inline virtuals and template destructors:** inline virtual members
+  defined before the constructor are emitted before the template
+  destructors it pulls in (a `T2DynamicVector<T>` member's virtual
+  destructor); defined after the class's out-of-line functions, they come
+  after them. Move the definitions to match the original's order
+  (AGiantClam `Unk145`, `Unk7F08470C`).
 - `_GLOBAL_.I/.D.<name>` is named after the file's first global, which for
   a class file is `GetClass__C<class>`; rename the pair after a split.
 - **A 1-byte stack temporary passed as `this` (`stb r27,0x20(r1)` with
