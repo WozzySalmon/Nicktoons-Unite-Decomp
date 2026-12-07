@@ -18,6 +18,8 @@ public:
     virtual void BeginJob() = 0;
     virtual TBOOL RunJob() = 0;
 
+    TBOOL IsFinished() const { return m_bIsFinished; }
+
     TBOOL m_bIsFinished;
 };
 

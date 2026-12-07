@@ -54,7 +54,7 @@ public:
     TUnk7F05ABDC *Unk7F05F5F4(TFile *a_pFile, const TString8 &a_rName);
     void Unk7F05F640(TUnk7F05ABDC *a_pEntry);
     ModelMap::Iterator Unk7F05F680(ModelMap *a_pMap, TUnk7F05ABDC *a_pEntry);
-    TBOOL Unk7F05F858(const TString8 &a_rName, const TString8 &a_rFile) __asm__("fn_7F05F858");
+    TBOOL Unk7F05F858(const TString8 &a_rName, const TString8 &a_rFile);
     TUnk7F05ABDC *Unk7F05FAA0(const TString8 &a_rName, const TString8 &a_rFile, TTRB::t_MemoryFuncAlloc a_fnAlloc, TTRB::t_MemoryFuncDealloc a_fnDealloc);
     void Unk7F05FC38(const TString8 &a_rName) __asm__("fn_7F05FC38");
     void Unk7F05FD70(TFLOAT a_fUnk);
@@ -63,7 +63,7 @@ public:
     void Unk7F05F410(AModelInstance *a_pModel);
     // TTRUE while it still has work; AGameLoader calls it until it is done.
     TBOOL Unk7F05F9DC() __asm__("fn_7F05F9DC");
-    TBOOL Unk7F05F710(TFile *a_pFile, const TString8 &a_rName) __asm__("fn_7F05F710");
+    TBOOL Unk7F05F710(TFile *a_pFile, const TString8 &a_rName);
     static void Unk7F060400();
 
     static TUnk7F05EF50 *ms_pSingleton __asm__("lbl_801958A0");

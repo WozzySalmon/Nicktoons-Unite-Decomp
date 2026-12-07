@@ -200,7 +200,7 @@ void TUnk7F05EF50::Unk7F05F45C()
     while (m_oActive.Begin() != m_oActive.End()) {
         JobNode *pNode = static_cast<JobNode *>(m_oActive.PopBack());
         AModelLoaderJob *pJob = &pNode->m_oJob;
-        while (pJob->m_bIsFinished == 0)
+        while (!pJob->IsFinished())
             ;
         delete pNode;
     }
@@ -251,13 +251,13 @@ TBOOL TUnk7F05EF50::Unk7F05F710(TFile *a_pFile, const TString8 &a_rName)
 {
     TString8 oName(a_rName, TNULL);
     oName = oName.MakeLower();
-    ModelMap::Iterator it = m_oModels.Find(oName);
-    if (it != m_oModels.End())
+    if (m_oModels.Find(oName) != m_oModels.End())
         return TTRUE;
-    it = ModelMap::Iterator();
+    // Never read: the original stores its 0 (a stripped assert's?).
+    ModelMap::Iterator oNew;
     TUnk7F05ABDC *pEntry = TNULL;
     pEntry = Unk7F05F5F4(a_pFile, oName);
-    ModelMap::Iterator oNew = m_oModels.Insert(oName, pEntry);
+    m_oModels.Insert(oName, pEntry);
     return TFALSE;
 }
 
@@ -267,13 +267,12 @@ TBOOL TUnk7F05EF50::Unk7F05F858(const TString8 &a_rName, const TString8 &a_rFile
     oName = oName.MakeLower();
     TString8 oFile(a_rFile, TNULL);
     oFile = oFile.MakeLower();
-    ModelMap::Iterator it = m_oModels.Find(oFile);
-    if (it != m_oModels.End())
+    if (m_oModels.Find(oFile) != m_oModels.End())
         return TTRUE;
-    it = ModelMap::Iterator();
+    ModelMap::Iterator oNew;
     TUnk7F05ABDC *pEntry = TNULL;
     pEntry = Unk7F05F5A4(oName, oFile);
-    ModelMap::Iterator oNew = m_oModels.Insert(oFile, pEntry);
+    m_oModels.Insert(oFile, pEntry);
     return TFALSE;
 }
 

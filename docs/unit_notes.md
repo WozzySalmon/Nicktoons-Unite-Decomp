@@ -17723,3 +17723,19 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   m_pSelf(this)`); with all four in the init list the singleton store comes
   first. Found by trying all orders (all-in-body orders that put the
   singleton after `m_pMenu` match too).
+
+### game/Unk7F05EF50: model loads by file and by name verified
+
+- `Unk7F05F710(TFile *, const TString8 &)` and
+  `Unk7F05F858(const TString8 &, const TString8 &)` return `TTRUE` when the
+  name is already in the model map; otherwise they make the entry and
+  insert it. Both declare a map iterator they never read: the original
+  stores its 0 to the stack before `pEntry = TNULL` (a stripped assert's
+  operand, likely). VERIFIED.
+- `Unk7F05F45C` (the shutdown: wait for each active job, delete it, then
+  free the spare jobs and the models) is 82 vs 82, 19 differ. The original
+  keeps `&pNode->m_oJob` in a register across the spin on
+  `IsFinished()` and reuses it as the job destructor's `this`; ours folds it
+  into `12(r31)`. The free-list loop also reads `Begin()` through the
+  `&m_oFree` register. A reference, a helper, `IsEmpty()`, `DeleteAll()`
+  and a node accessor changed nothing (`DeleteAll()` made it worse).
