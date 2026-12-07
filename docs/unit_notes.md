@@ -19491,3 +19491,18 @@ copies differ and are not merged (75-85 instructions).
   constructor. Passing the spec by `const &` to `AddPropertySpec` with one
   block-scoped `pSpec` per property gets the length right (1364) but shares
   one slot; five differently named locals do not help.
+- TGUIWindow's focus map is a `TSortedArray<FocusNeighbour,
+  FocusNeighbourSort>` (`FocusMap`; widget pointer difference, then
+  direction difference). `GetFocusNeighbour` is `m_aFocusMap.Find(oKey)`,
+  then `it == End()` and `it->m_pNeighbour` (52% -> 85%, 105 of 110 words;
+  the unused `FindFocusNeighbourEntry` is gone). Clues for the rest, not yet
+  applied: (1) `FocusNeighbour` has a default constructor
+  (`m_pWidget(TNULL), m_eDirection(NeighbourDirection_NUMOF)`): the
+  original's `DeserialiseFocusMap` stores 6 into each element after the
+  `new[]` of a growing array, and `GetFocusNeighbour` stores 0 and 6 into
+  the key first; (2) `DeserialiseFocusMap` inserts with the sorted array's
+  `Push` (it has the `neg.` of `FindInsertionPoint`), but a plain `Push`
+  gives 599 words to the original's 564; (3) both functions fill the key
+  from an 8-byte {widget, direction} object in another stack slot (two
+  loads, then two stores), as if the key part were its own struct that is
+  assigned.
