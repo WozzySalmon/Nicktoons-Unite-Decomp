@@ -18572,3 +18572,7 @@ copies differ and are not merged (75-85 instructions).
   `&vDir` in a saved register in the loop (`addi r4,r1,0x50` each time), so
   its frame is 8 bytes and one register smaller. `TUnkTrailState` moved from
   ANTCharEntity.cpp to ANTCharEntity.h for it.
+- APlayerBehaviour's static initialiser verified: the player-target list
+  (`s_aAPlayerBehaviourList`, was `lbl_80127998`) is defined after
+  `ms_oClass` (the unit's .bss is the class, then the list), and the unused
+  `s_oAPlayerBehaviourEndNode` the draft had is gone.

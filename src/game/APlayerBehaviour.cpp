@@ -110,9 +110,9 @@ extern TUnk7F0B2034 *lbl_80195A7C __asm__("lbl_80195A7C");
 
 extern TPString8 lbl_80196FC0 __asm__("lbl_80196FC0");
 
-// The 0x10-byte root of the player-target list, in this unit's .bss.
-TUnk7F1C2928 s_aAPlayerBehaviourList;
-static T2GenericDList::Node s_oAPlayerBehaviourEndNode;
+// The 0x10-byte root of the player-target list, in this unit's .bss after
+// ms_oClass (defined there, so it is constructed after the class).
+extern TUnk7F1C2928 s_aAPlayerBehaviourList;
 
 // The three enemy classes whose attributes modify the behaviour's speed,
 // followed by the pointer to the matching values. The original's table has
@@ -777,6 +777,7 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
 TClass APlayerBehaviour::ms_oClass("APlayerBehaviour", &AAIBehaviour::ms_oClass, APlayerBehaviour::CreateTObject, APlayerBehaviour::CreateTObjectInPlace,
                                    APlayerBehaviour::InitialiseClass, APlayerBehaviour::DeinitialiseClass, 0x10000,
                                    sizeof(APlayerBehaviour), 16);
+TUnk7F1C2928 s_aAPlayerBehaviourList;
 
 // Written after the class registration so that GCC emits it after the
 // static initialiser, as in the original unit.
