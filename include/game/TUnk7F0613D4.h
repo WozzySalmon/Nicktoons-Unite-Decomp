@@ -34,7 +34,7 @@ public:
     void Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV)
         __asm__("fn_7F061F68");
     // Sets up the copy of piece a_iIndex into texture object a_iObject.
-    void Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode) __asm__("fn_7F0620B0");
+    void Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode);
 
     TINT m_aiX[5];             // 0x440
     TINT m_aiWidth[5];         // 0x454
