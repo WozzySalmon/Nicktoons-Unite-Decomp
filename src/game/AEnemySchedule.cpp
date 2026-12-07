@@ -12,22 +12,24 @@
 
 // The schedules' allowed interrupts, shared by the constructor and the
 // initialiser. The second table is used by the two stun schedules.
-extern const TINT s_aiAEnemyScheduleInterrupts[10] = {
+// File-local, so the compiler emits them at the end of the unit, after the
+// inline slots' constants, as in the original's .rodata.
+static const TINT s_aiAEnemyScheduleInterrupts[10] = {
     0x14, 0x15, 0x13, 4, 0x16, 0x17, 0x10, 9, 0xA, 0xB,
 };
-extern const TINT s_aiAEnemyScheduleStunInterrupts[4] = {
+static const TINT s_aiAEnemyScheduleStunInterrupts[4] = {
     0x13, 0x10, 0x17, 0x16,
 };
 
 extern TUnk7F1C27E4Table<11> g_oAEnemyScheduleSchedules;
 
-// The one-pair interrupt tables in .sdata2, defined after InitialiseClass
-// (declared without a size, InitialiseClass passes them with lis/addi).
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundIdleInterrupts[];
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleLookAtEntityInterrupts[];
-// The original stores the integer 0x37 in this pair's float field (its
-// bytes are 00 00 00 37); 7.7071415e-44f is the float with those bytes.
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleSpawnInterrupts[1] = {{0x10, 7.7071415e-44f}};
+// The one-entry tables in .sdata2, defined after InitialiseClass in the
+// original's order. The two task lists are declared without a size
+// (InitialiseClass passes them with lis/addi); the spawn interrupt list is
+// declared with its size (InitialiseClass reaches it through r13).
+extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundIdleTasks[];
+extern const TUnk7F1C2378Pair s_aAEnemyScheduleLookAtEntityTasks[];
+extern const TINT s_aiAEnemyScheduleSpawnInterrupts[1];
 
 // The task lists, in the original's .rodata order.
 extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundTasks[2] = {{0x1B, 0.0f}, {5, 1.0f}};
@@ -65,20 +67,21 @@ void AEnemySchedule::InitialiseClass()
     const TINT *pList = s_aiAEnemyScheduleInterrupts;
     g_oAEnemyScheduleSchedules.m_iUnk0 = 0xD;
     g_oAEnemyScheduleSchedules.Get(0xD)->Unk7F1C27E4(0xD, s_aAEnemyScheduleSurroundTasks, 2, pList, 10, "EnemySchedule_Surround");
-    g_oAEnemyScheduleSchedules.Get(0xE)->Unk7F1C27E4(0xE, s_aAEnemyScheduleSurroundIdleInterrupts, 1, pList, 10, "EnemySchedule_SurroundIdle");
+    g_oAEnemyScheduleSchedules.Get(0xE)->Unk7F1C27E4(0xE, s_aAEnemyScheduleSurroundIdleTasks, 1, pList, 10, "EnemySchedule_SurroundIdle");
     g_oAEnemyScheduleSchedules.Get(0xF)->Unk7F1C27E4(0xF, s_aAEnemySchedulePatrolTasks, 3, pList, 10, "ENEMYSCHEDULE_Patrol");
     g_oAEnemyScheduleSchedules.Get(0x11)->Unk7F1C27E4(0x11, s_aAEnemyScheduleRetreatTasks, 2, pList, 10, "EnemySchedule_Retreat");
     g_oAEnemyScheduleSchedules.Get(0x12)->Unk7F1C27E4(0x12, s_aAEnemyScheduleRepositionTasks, 2, pList, 10, "EnemySchedule_Reposition");
     g_oAEnemyScheduleSchedules.Get(0x14)->Unk7F1C27E4(0x14, s_aAEnemyScheduleGetEntityTasks, 3, pList, 10, "EnemySchedule_GetEntity");
-    g_oAEnemyScheduleSchedules.Get(0x15)->Unk7F1C27E4(0x15, s_aAEnemyScheduleLookAtEntityInterrupts, 1, pList, 10, "EnemySchedule_LookAtEntity");
+    g_oAEnemyScheduleSchedules.Get(0x15)->Unk7F1C27E4(0x15, s_aAEnemyScheduleLookAtEntityTasks, 1, pList, 10, "EnemySchedule_LookAtEntity");
     g_oAEnemyScheduleSchedules.Get(0x10)->Unk7F1C27E4(0x10, s_aAEnemyScheduleDeathTasks, 3, TNULL, 0, "EnemySchedule_Death");
-    g_oAEnemyScheduleSchedules.Get(0x13)->Unk7F1C27E4(0x13, s_aAEnemyScheduleSpawnTasks, 2, s_aAEnemyScheduleSpawnInterrupts, 1, "EnemySchedule_Spawn");
-    g_oAEnemyScheduleSchedules.Get(0x16)->Unk7F1C27E4(0x16, s_aAEnemyScheduleFreezeTasks, 2, s_aAEnemyScheduleSpawnInterrupts, 1, "EnemySchedule_Freeze");
+    g_oAEnemyScheduleSchedules.Get(0x13)->Unk7F1C27E4(0x13, s_aAEnemyScheduleSpawnTasks, 2, s_aiAEnemyScheduleSpawnInterrupts, 1, "EnemySchedule_Spawn");
+    g_oAEnemyScheduleSchedules.Get(0x16)->Unk7F1C27E4(0x16, s_aAEnemyScheduleFreezeTasks, 2, s_aiAEnemyScheduleSpawnInterrupts, 1, "EnemySchedule_Freeze");
     g_oAEnemyScheduleSchedules.Get(0x17)->Unk7F1C27E4(0x17, s_aAEnemyScheduleStunnedTasks, 4, s_aiAEnemyScheduleStunInterrupts, 4, "EnemySchedule_Stunned");
 }
 
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundIdleInterrupts[1] = {{0x1C, 0.0f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleLookAtEntityInterrupts[1] = {{0x25, 1.0f}};
+extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundIdleTasks[1] = {{0x1C, 0.0f}};
+extern const TUnk7F1C2378Pair s_aAEnemyScheduleLookAtEntityTasks[1] = {{0x25, 1.0f}};
+extern const TINT s_aiAEnemyScheduleSpawnInterrupts[1] = {0x10};
 
 void AEnemySchedule::DeinitialiseClass() {}
 
@@ -161,8 +164,7 @@ TBOOL AEnemySchedule::Unk7F1C0EC0(TINT a_iUnk)
         vDirection.y = 0.0f;
         vDirection.Multiply(3.0f);
         vDirection.Add(vOffset);
-        TVector4 vGoal = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation + vDirection;
-        return !m_pUnk24->Unk7F1BD1FC(vGoal, TNULL, 0.01f, TNULL);
+        return !m_pUnk24->Unk7F1BD1FC(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation + vDirection, TNULL, 0.01f, TNULL);
     }
     case 0x1B: {
         if (m_pUnk20->Unk7F1B9338() == TNULL)
@@ -414,6 +416,10 @@ void AEnemySchedule::Unk7F1C0B78(TINT a_iUnk)
 }
 
 // Forgets the enemy's last attack.
+// Stand-in for a stripped function's -1.0f, which follows slot 14's
+// constant in the original's .rodata.
+static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
+
 static inline void ClearAttack(AEnemy *a_pEnemy)
 {
     a_pEnemy->m_iUnk3BC = -1;

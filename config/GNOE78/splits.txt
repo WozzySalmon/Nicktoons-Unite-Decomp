@@ -1075,14 +1075,15 @@ game/AEnemySchedule.cpp:
 	.vmtext     start:0x7F0C5534 end:0x7F0C7748
 	.ctors      start:0x7F314B10 end:0x7F314B14
 	.dtors      start:0x7F3153F4 end:0x7F3153F8
-	.rodata     start:0x8005DF88 end:0x8005E2F0
-	.bss        start:0x80127DFC end:0x80127EDC
+	.rodata     start:0x8005DBE0 end:0x8005DF88
+	.bss        start:0x80127DCC end:0x80127EDC
+	.sdata2     start:0x80197DCC end:0x80197DE0
 
 game/AEnemyTrigger.cpp:
 	.vmtext     start:0x7F0C7748 end:0x7F0C877C
 	.ctors      start:0x7F314B14 end:0x7F314B18
 	.dtors      start:0x7F3153F8 end:0x7F3153FC
-	.rodata     start:0x8005E2F0 end:0x8005E348
+	.rodata     start:0x8005DF88 end:0x8005E348
 	.bss        start:0x80127EDC end:0x80127F20
 
 game/ASyndicateGrunt.cpp:

@@ -18310,3 +18310,22 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   statement after the switch (that put the tail at the end: 600 vs 599).
 - Case 0x1D: `if (!(fUnkC > slot23())) { ...; return; } Unk7F1C0EC0(id); ...` (the
   `bgt` jumps to the slot-16 call placed last).
+
+### AEnemySchedule linked as Matching
+
+- Slot 16 case 0x19: the goal is passed straight into the call,
+  `Unk7F1BD1FC(pos + vDirection, ...)`, not through a named local (that moved
+  the `m_pUnk0C` load: 10 scheduling differences).
+- The unit's real ranges: `.rodata` 0x8005DBE0-0x8005DF88 (`splits.txt` had
+  given it AEnemyTrigger's 0x8005DF88-0x8005E2F0; AEnemyTrigger now starts at
+  0x8005DF88), `.bss` from 0x80127DCC (ms_oClass), `.sdata2` 0x80197DCC-0x80197DE0.
+- The two interrupt tables are file-`static const`: the compiler then emits
+  them at the end of the unit, after the vtable, class name and inline slots'
+  floats, as the original does (as `extern const` they came right after the
+  strings).
+- `.sdata2`: two one-pair task lists (SurroundIdle {0x1C, 0}, LookAtEntity
+  {0x25, 1}) and the spawn/freeze interrupt list, a single `TINT` {0x10}
+  (4 bytes; the next word belongs to ASyndicateGruntSchedule). The old source
+  made it a pair with a fake float.
+- A stripped -1.0f follows slot 14's -1.0f: `StrippedNegOne` stand-in after
+  Unk7F1C0B78.
