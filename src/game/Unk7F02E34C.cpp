@@ -267,7 +267,7 @@ void TUnk801956B4::Unk7F02EB94(TINT a_iUnk)
     }
 }
 
-void TUnk801956B4::Unk7F02ED38(TINT a_iUnk)
+void TUnk801956B4::Unk7F02ED38()
 {
     TUnk7F02F1DCIterator it(&m_oUnk78);
     TUnk7F02F1DCIterator it2(&m_oUnk78);

@@ -19,7 +19,7 @@ public:
     TBOOL Unk7F02EA28(const TUnkCommand *a_pCommand, TINT a_i0, TINT a_i1, TINT a_i2);
     void Update(TFLOAT a_fDeltaTime);
     void Unk7F02EB94(TINT a_iUnk);
-    void Unk7F02ED38(TINT a_iUnk);
+    void Unk7F02ED38();
     void Unk7F02F074();
     void Unk7F02F098();
 

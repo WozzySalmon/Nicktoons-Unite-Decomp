@@ -158,19 +158,26 @@ public:
 // the members this unit reads are declared.
 class TUnk8019565C00 {
 public:
-    void *m_pUnk00;      // 0x0
-    void *m_pUnk04;      // 0x4
-    void *m_pUnk08;      // 0x8
-    void *m_pUnk0C;      // 0xC
-    void *m_pUnk10;      // 0x10
-    void *m_pUnk14;      // 0x14
-    void *m_pUnk18;      // 0x18
-    void *m_pUnk1C;      // 0x1C
-    void *m_pUnk20;      // 0x20
-    void *m_pUnk24;      // 0x24
-    void *m_pUnk28;      // 0x28
-    void *m_pUnk2C;      // 0x2C
-    TUINT8 m_aUnk30[0x44]; // 0x30..0x73
+    // Each word is a float in the block at TUnk8019565C+0x0 (the players'
+    // HUD positions: x, y and a third value for Jimmy, Timmy, Danny and
+    // SpongeBob, read by the level loading world's Unk7F06A2F8) and a
+    // pointer in the other blocks.
+    union { void *m_pUnk00; TFLOAT m_fUnk00; }; // 0x0
+    union { void *m_pUnk04; TFLOAT m_fUnk04; }; // 0x4
+    union { void *m_pUnk08; TFLOAT m_fUnk08; }; // 0x8
+    union { void *m_pUnk0C; TFLOAT m_fUnk0C; }; // 0xC
+    union { void *m_pUnk10; TFLOAT m_fUnk10; }; // 0x10
+    union { void *m_pUnk14; TFLOAT m_fUnk14; }; // 0x14
+    union { void *m_pUnk18; TFLOAT m_fUnk18; }; // 0x18
+    union { void *m_pUnk1C; TFLOAT m_fUnk1C; }; // 0x1C
+    union { void *m_pUnk20; TFLOAT m_fUnk20; }; // 0x20
+    union { void *m_pUnk24; TFLOAT m_fUnk24; }; // 0x24
+    union { void *m_pUnk28; TFLOAT m_fUnk28; }; // 0x28
+    union { void *m_pUnk2C; TFLOAT m_fUnk2C; }; // 0x2C
+    TUINT8 m_aUnk30[4];  // 0x30
+    TFLOAT m_fUnk34;     // 0x34
+    TFLOAT m_fUnk38;     // 0x38
+    TUINT8 m_aUnk3C[0x38]; // 0x3C..0x73
     TFLOAT m_fUnk74;     // 0x74
     TUINT8 m_aUnk78[0x4];  // 0x78..0x7B
     TFLOAT m_aafPlayerColours[4][3]; // 0x7C..0xAB: red, green and blue, 0 to 1 (TUnk80195D14's constructor)
@@ -186,7 +193,12 @@ public:
     TFLOAT m_fUnkD0;     // 0xD0
     TFLOAT m_fUnkD4;     // 0xD4
     TFLOAT m_fUnkD8;     // 0xD8
-    TUINT8 m_aUnkDC[0x1C]; // 0xDC..0xF7
+    TUINT8 m_aUnkDC[8];  // 0xDC..0xE3
+    TFLOAT m_fUnkE4;     // 0xE4: Jimmy's HUD scale
+    TFLOAT m_fUnkE8;     // 0xE8: Timmy's
+    TFLOAT m_fUnkEC;     // 0xEC: SpongeBob's
+    TFLOAT m_fUnkF0;     // 0xF0: Danny's
+    TUINT8 m_aUnkF4[4];  // 0xF4..0xF7
     TFLOAT m_fUnkF8;     // 0xF8
     TFLOAT m_fUnkFC;     // 0xFC: the weapon icon's colour, 0 to 1
     TFLOAT m_fUnk100;    // 0x100
@@ -236,6 +248,16 @@ public:
     TFLOAT m_fUnk20C;
     TFLOAT m_fUnk210;
     TFLOAT m_fUnk214;
+    TUINT8 m_aUnk218[0x18]; // 0x218..0x22F
+    // 0x230: the players' HUD sizes (Jimmy, Timmy, Danny, SpongeBob).
+    TFLOAT m_fUnk230;
+    TFLOAT m_fUnk234;
+    TFLOAT m_fUnk238;
+    TFLOAT m_fUnk23C;
+    TFLOAT m_fUnk240;
+    TFLOAT m_fUnk244;
+    TFLOAT m_fUnk248;
+    TFLOAT m_fUnk24C;
 };
 
 // The huddata block at TUnk8019565C's 0x20: the walk-bar record pointers

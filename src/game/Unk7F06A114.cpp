@@ -18,6 +18,14 @@
 #include "game/ATerrainInterface.h"
 #include "toshi/TRenderInterface.h"
 #include "game/TUnk7F06A114.h"
+#include "game/TUnk801956B4.h"
+#include "game/TUnk8019565C.h"
+#include "game/ACamera.h"
+#include "game/APlayerEntity.h"
+#include "game/ADanny.h"
+#include "game/ABob.h"
+#include "game/ATimmy.h"
+#include "game/AJimmy.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F14A874.h"
 #include "game/AGUISystem.h"
@@ -156,6 +164,80 @@ TUnk7F06A114::TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
         if (m_pTRB->Load(strFileName.m_pBuffer, 0) == 0)
             m_pUnk58 = m_pTRB->GetSymbolAddress("Main");
     }
+}
+
+// Finds the four players among the entities (making any that is missing, at
+// a default position), then sets up their HUD (fn_7F06A2F8).
+void Unk7F06A2F8()
+{
+    ANTEntityManager *pManager = ANTEntityManager::ms_pSingleton;
+    APlayerEntity *pTimmy = TNULL;
+    APlayerEntity *pJimmy = TNULL;
+    APlayerEntity *pBob = TNULL;
+    APlayerEntity *pDanny = TNULL;
+    T2SList<ANTWorldEntity>::Iterator it = pManager->m_oEntities.Begin();
+    T2SList<ANTWorldEntity>::Iterator end = pManager->m_oEntities.End();
+    for (; it != end; it++) {
+        if (((ANTWorldEntity *)it)->IsA(&AJimmy::ms_oClass) == TTRUE) {
+            pJimmy = (APlayerEntity *)(ANTWorldEntity *)it;
+            continue;
+        }
+        if (((ANTWorldEntity *)it)->IsA(&ATimmy::ms_oClass) == TTRUE) {
+            pTimmy = (APlayerEntity *)(ANTWorldEntity *)it;
+            continue;
+        }
+        if (((ANTWorldEntity *)it)->IsA(&ABob::ms_oClass) == TTRUE) {
+            pBob = (APlayerEntity *)(ANTWorldEntity *)it;
+            continue;
+        }
+        if (((ANTWorldEntity *)it)->IsA(&ADanny::ms_oClass) == TTRUE) {
+            pDanny = (APlayerEntity *)(ANTWorldEntity *)it;
+        }
+    }
+    if (pJimmy == TNULL) {
+        pJimmy = (APlayerEntity *)pManager->Unk7F080774(&AJimmy::ms_oClass);
+        pJimmy->Unk7F084118(TVector4(0.0f, -2.5f, 0.0f, 1.0f));
+    }
+    if (pTimmy == TNULL) {
+        pTimmy = (APlayerEntity *)pManager->Unk7F080774(&ATimmy::ms_oClass);
+        pTimmy->Unk7F084118(TVector4(1.0f, -2.5f, 0.0f, 1.0f));
+    }
+    if (pBob == TNULL) {
+        pBob = (APlayerEntity *)pManager->Unk7F080774(&ABob::ms_oClass);
+        pBob->Unk7F084118(TVector4(2.0f, -2.5f, 0.0f, 1.0f));
+    }
+    if (pDanny == TNULL) {
+        pDanny = (APlayerEntity *)pManager->Unk7F080774(&ADanny::ms_oClass);
+        pDanny->Unk7F084118(TVector4(3.0f, -2.5f, 0.0f, 1.0f));
+    }
+    TUnk80195D14::ms_pSingleton->Unk7F1C5AD4(pJimmy, pTimmy, pBob, pDanny);
+    TUnk8019565C00 *pHud = TUnk8019565C::ms_pSingleton->m_pUnk00;
+    pJimmy->Unk7F09F8C8();
+    pTimmy->Unk7F09F8C8();
+    pDanny->Unk7F09F8C8();
+    pBob->Unk7F09F8C8();
+    TUnkHudPair oPosJimmy(pHud->m_fUnk00, pHud->m_fUnk04);
+    TUnkHudPair oSizeJimmy(pHud->m_fUnk230, pHud->m_fUnk234);
+    pJimmy->Unk7F0A00C4(oPosJimmy, oSizeJimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk08, 8, 8, 1);
+    ((TUnk7F01D234 *)pJimmy->m_iUnk310)->Unk7F01D570(7, 7);
+    ((TUnk7F01D234 *)pJimmy->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkE4);
+    TUnkHudPair oPosTimmy(pHud->m_fUnk0C, pHud->m_fUnk10);
+    TUnkHudPair oSizeTimmy(pHud->m_fUnk238, pHud->m_fUnk23C);
+    pTimmy->Unk7F0A00C4(oPosTimmy, oSizeTimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk14, 2, 2, 0);
+    ((TUnk7F01D234 *)pTimmy->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkE8);
+    TUnkHudPair oPosDanny(pHud->m_fUnk18, pHud->m_fUnk1C);
+    TUnkHudPair oSizeDanny(pHud->m_fUnk240, pHud->m_fUnk244);
+    pDanny->Unk7F0A00C4(oPosDanny, oSizeDanny, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk20, 7, 7, 0);
+    ((TUnk7F01D234 *)pDanny->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkF0);
+    TUnkHudPair oPosBob(pHud->m_fUnk24, pHud->m_fUnk28);
+    TUnkHudPair oSizeBob(pHud->m_fUnk248, pHud->m_fUnk24C);
+    pBob->Unk7F0A00C4(oPosBob, oSizeBob, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk2C, 5, 5, 1);
+    ((TUnk7F01D234 *)pBob->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkEC);
+    pJimmy->Unk7F09FC4C(0);
+    pBob->Unk7F09FC4C(0);
+    pDanny->Unk7F09FC4C(0);
+    pTimmy->Unk7F09FC4C(0);
+    TUnk801956B4::ms_pSingleton->Unk7F02ED38();
 }
 
 // Clears the global TRB and its symbol (fn_7F006BC0, game/Unk7F006B28.cpp).

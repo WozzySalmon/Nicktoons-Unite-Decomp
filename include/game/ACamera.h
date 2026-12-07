@@ -101,6 +101,7 @@ public:
 // constructors of its own).
 struct TUnkHudPair {
     TUnkHudPair() {}
+    TUnkHudPair(TFLOAT a_fX, TFLOAT a_fY) : x(a_fX), y(a_fY) {}
     TUnkHudPair(const TUnkHudPair &a_rcOther) { *this = a_rcOther; }
     TFLOAT x;
     TFLOAT y;
@@ -117,8 +118,8 @@ public:
     void Unk7F205774() __asm__("Unk7F205774__12TUnk7F204E20");
     void Unk7F2057BC(TINT a_iFlag) __asm__("Unk7F2057BC__12TUnk7F204E20i");
     void Unk7F205814(TFLOAT a_fValue) __asm__("Unk7F205814__12TUnk7F204E20f");
-    void Unk7F2058F4() __asm__("Unk7F2058F4__12TUnk7F204E20ii");
-    void Unk7F205918() __asm__("Unk7F205918__12TUnk7F204E20f");
+    void Unk7F2058F4(TINT a_iAnchor, TINT a_iPivot) __asm__("Unk7F2058F4__12TUnk7F204E20ii");
+    void Unk7F205918(TFLOAT a_fScale) __asm__("Unk7F205918__12TUnk7F204E20f");
     // Refreshes the element from its player's id (0x4C->0x314).
     void Unk7F20593C() __asm__("fn_7F20593C");
     TUINT8 m_aUnk4C[0xC];  // 0x4C..0x57
@@ -256,8 +257,8 @@ public:
     // passes a flag or a float).
     void Unk7F01D518(TINT a_iFlag);
     void Unk7F01D544(TFLOAT a_fValue);
-    void Unk7F01D570();
-    void Unk7F01D59C();
+    void Unk7F01D570(TINT a_iAnchor, TINT a_iPivot);
+    void Unk7F01D59C(TFLOAT a_fScale);
     TINT Unk7F01D5C8();
     TINT Unk7F01D5D4();
 

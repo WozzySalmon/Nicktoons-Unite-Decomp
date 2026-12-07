@@ -311,16 +311,16 @@ void TUnk7F01D234::Unk7F01D544(TFLOAT a_fValue)
         m_pElement->Unk7F205814(a_fValue);
 }
 
-void TUnk7F01D234::Unk7F01D570()
+void TUnk7F01D234::Unk7F01D570(TINT a_iAnchor, TINT a_iPivot)
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F2058F4();
+        m_pElement->Unk7F2058F4(a_iAnchor, a_iPivot);
 }
 
-void TUnk7F01D234::Unk7F01D59C()
+void TUnk7F01D234::Unk7F01D59C(TFLOAT a_fScale)
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F205918();
+        m_pElement->Unk7F205918(a_fScale);
 }
 
 TINT TUnk7F01D234::Unk7F01D5C8()
