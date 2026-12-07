@@ -16478,3 +16478,27 @@ original's order. Not changed:
   flag; a `TUnk7F161D0 &` local fixes only the second) and `Unk7F167960`
   (the class-list search: the original's "found" jumps to the empty list's
   `bFound = TTRUE`; a `goto` past the loop matches, `break` doesn't).
+- Second batch: slots 48 (`Unk7F08469C`), 49 (`Unk7F0846A4`), 84
+  (`Unk84`), 88 (`Unk88`) renamed from the vtable, plus `Unk7F165860`
+  (throws the pickups), `Unk7F166C10` and `Unk7F167B6C` (the snap-to
+  search). The flags tests in these functions take a bit number
+  (`IsBitSet(26)`, `TBitField::IsSet`'s form: the word index stays in a
+  register, so after a call that returned 0 the original reuses r3 as the
+  `lwzx` index). `Unk84` is the same code as `APropPickupable`'s
+  (`bPlain = Unk7F05C628() ^ 1` in its own block, then the model's flag
+  through an `AModelInstance *` copy). `Unk7F165860` subtracts through
+  `GetTranslation()` and tests the target name through
+  `operator const TString8 *` (the `addi r9, 4` before the branch).
+- The 0x184 member is the entity a snap-to search starts from
+  (`ANTWorldEntity *`), 0x250 the entity named by "PickupTarget". The
+  snap-to search passes the hash query's float unset (the original sets no
+  f1: an uninitialised `TFLOAT` local), and filters with
+  `APropSnapTo::CanSnap()` (new inline: 0xD0 set or 0xD4 clear, compared
+  `== TTRUE`). `APropPickupable::Unk7F169D44` is the same function: its
+  source read the entity's 0x20/0x24 instead of the snap-to prop's
+  0xD0/0xD4; rewritten the same way it went from 82 to 3 differences.
+- Near misses: `Unk7F167B6C`/`Unk7F169D44` (3: the loop counter's
+  `li r26, 0` is scheduled before the result copy and the constant load),
+  `Unk7F165860` (4: the scatter call's arguments are set r3 first in the
+  original), `Unk7F0846A4` (10: the original puts the shared `return
+  TFALSE` block before the last `return TTRUE`).

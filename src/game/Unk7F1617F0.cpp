@@ -10,6 +10,13 @@
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
 #include "game/AProjectileGhostWail.h"
+#include "game/ATimmy.h"
+#include "game/APropSnapTo.h"
+#include "game/TUnk7F0A7C68.h"
+#include "game/APickup2.h"
+#include "game/TUnk7F14A874.h"
+#include "game/Unk7F1AA84C.h"
+#include "game/TUnk80197CFC.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk7F068444.h"
@@ -29,6 +36,13 @@ extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TVector4 lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern TPString8 lbl_8012B35C __asm__("lbl_8012B35C");
 extern TPString8 lbl_8012B368 __asm__("lbl_8012B368");
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+
+
+// Helpers in other units (names from their addresses).
+TINT Unk7F16C240(TINT a_iType) __asm__("fn_7F16C240");
+TINT Unk7F076FD0(TINT a_iUnk) __asm__("fn_7F076FD0");
+TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 
 TDEFINE_CLASS(APropInteractable, AWorldPropAnimated, 0x10000, 16);
 
@@ -140,7 +154,7 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
     : TUnk7F168064(),
       m_vUnk170(TVector4::VEC_ZERO),
       m_fUnk180(1.0f),
-      m_iUnk184(0),
+      m_pUnk184(TNULL),
       m_vUnk190(TVector4::VEC_ZERO),
       m_iUnk1A0(0),
       m_fUnk1A4(3.0f),
@@ -167,7 +181,7 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
       m_iUnk244(0),
       m_iUnk246(-1),
       m_iUnk248(0),
-      m_iUnk250(0),
+      m_pUnk250(TNULL),
       m_oClasses254(&lbl_80197624, 0, 8),
       m_oClasses26C(&lbl_80197624, 0, 4),
       m_oClasses284(&lbl_80197624, 0, 4),
@@ -578,4 +592,149 @@ TBOOL APropInteractable::Unk7F167CCC(const TVector4 &a_rcPos, const TVector4 &a_
         !(a_rcPos.z < a_rcCentre.z - a_rcExtent.z))
         bIn = a_rcPos.z <= a_rcCentre.z + a_rcExtent.z;
     return bIn;
+}
+
+TINT APropInteractable::Unk88()
+{
+    if (m_iType1D4 == 1 && m_oFlags1D0.IsBitSet(1) && !Unk7F1666A0() && !m_oFlags1D0.IsBitSet(26)) {
+        if (m_iUnk1A0 == 0 || (m_iUnk1A0 == 9 && m_oFlags1D0.IsBitSet(30)))
+            return 1;
+    }
+    return 0;
+}
+
+TBOOL APropInteractable::Unk7F08469C()
+{
+    TBOOL bResult = TFALSE;
+    if (!Unk7F1666A0()) {
+        if (m_oFlags1D0.IsBitSet(17) || m_oFlags1D0.IsBitSet(23) ||
+            (m_oFlags1D0.IsBitSet(1) && m_iType1D4 != 2 &&
+             (m_iUnk1A0 == 0 || (m_iUnk1A0 == 9 && m_oFlags1D0.IsBitSet(30)))))
+            bResult = TTRUE;
+    }
+    return bResult;
+}
+
+TBOOL APropInteractable::Unk7F0846A4(ANTWorldEntity *a_pOther)
+{
+    if (m_iType1D4 == 2)
+        return TFALSE;
+    TBOOL bTimmy = TFALSE;
+    if (a_pOther && m_iType1D4 == 1 && m_oFlags1D0.IsBitSet(1) && a_pOther->IsA(&ATimmy::ms_oClass) &&
+        ((ANTCharEntity *)a_pOther)->m_iUnk174 == 2)
+        bTimmy = TTRUE;
+    if (m_oFlags1D0.IsBitSet(1) && (m_iType1D4 != 1 || bTimmy) && !Unk7F1666A0() &&
+        !m_oFlags1D0.IsBitSet(26)) {
+        if (m_iUnk1A0 == 0)
+            return TTRUE;
+        if (m_iUnk1A0 != 9 || m_oFlags1D0.IsBitSet(30))
+            return TTRUE;
+    }
+    // (Not matched: the original puts this return before the TTRUE one.)
+    return TFALSE;
+}
+
+ANTWorldEntity *APropInteractable::Unk7F167B6C()
+{
+    TUnk7F0A7C68 oFilter;
+    TUINT32 uiCount;
+    TFLOAT fRadius; // passed unset, as in the original
+    AEntityHashResult *pResults =
+        AEntityHash::ms_pSingleton->Unk7F07596C(this, &uiCount, &oFilter, 1, 0x1F4, fRadius);
+    ANTWorldEntity *pFound = TNULL;
+    TFLOAT fMaxDistSq = lbl_801984EC;
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (static_cast<APropSnapTo *>(pResults[i].m_pEntity)->CanSnap() != TTRUE)
+            continue;
+        if (TVector4::DistanceSq(m_pUnk184->m_vTranslation, pResults[i].m_pEntity->m_vTranslation) >= fMaxDistSq)
+            continue;
+        TVector4 vA = m_pUnk184->Unk7F0847A8();
+        TVector4 vB = pResults[i].m_pEntity->Unk7F0847A8();
+        if (Unk7F167CCC(vA, vB, *pResults[i].m_pEntity->Unk7F084640()))
+            pFound = pResults[i].m_pEntity;
+    }
+    return pFound;
+}
+
+void APropInteractable::Unk7F165860(TINT a_iUnk)
+{
+    if (m_iUnk244 > 0) {
+        TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+        APlayerEntity *pPlayer = pPlayers->GetPlayer(Unk7F076FD0(a_iUnk));
+        if (pPlayer) {
+            TVector4 vDir = pPlayer->m_vTranslation - GetTranslation();
+            vDir.Normalise();
+            for (TINT i = 0; i < m_iUnk244; i++) {
+                TINT iType = Unk7F16C240(m_iUnk246);
+                TVector4 vTo;
+                TVector4 vFrom = vDir;
+                Unk7F1AA84C(vTo, &vFrom, 2, 4, 4.0f, 10.0f);
+                APickup2 *pPickup = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->Unk7F14AA28(iType));
+                if (pPickup) {
+                    if (((const TString8 *)m_strPickupTarget24C)->Length() > 0) {
+                        m_pUnk250 = ANTWorldEntity::Unk7F0835F0(m_strPickupTarget24C);
+                        pPickup->Unk7F13EFD0(m_pUnk250);
+                    }
+                    pPickup->Unk7F084118(m_vTranslation);
+                    pPickup->Unk7F083FF4(Unk7F083F24());
+                    pPickup->Unk7F1429D8((TUnk801958E8 *)this, vTo);
+                }
+            }
+        }
+    }
+}
+
+void APropInteractable::Unk7F166C10()
+{
+    if (Unk7F0776EC(m_iUnk360) && m_iUnk248 == 0) {
+        Unk7F165860(m_iUnk360);
+        m_iUnk248 = 1;
+    }
+    Unk7F1670AC();
+    if (!(m_fUnk1B8 <= 0.0f))
+        Unk96();
+    m_pAnimD0->KillAllAnimations();
+    Unk7F08461C(0);
+    if (m_pFilter1F4)
+        m_pFilter1F4->Unk7F05C010(0);
+    m_pUnk20->m_iUnk38 = 0;
+    if (m_oFlags1D0.IsBitSet(3)) {
+        m_iUnk1A0 = 1;
+        m_fUnk1A8 = m_fUnk1A4;
+        Unk7F08461C(0);
+        m_ucUnkB8 |= 0x40;
+    } else {
+        m_iUnk1A0 = 7;
+        ANTWorldEntity::Unk7F0823C4(TFALSE);
+    }
+}
+
+void APropInteractable::Unk84(TINT a_iUnk)
+{
+    m_oFlags1D0.SetFlag(0x20000000, (TUnk7F16810C)a_iUnk);
+    TINT iShow = a_iUnk;
+    if (iShow != 0) {
+        TBOOL bPlain;
+        {
+            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+            bPlain = oModel->Unk7F05C628() ^ 1;
+        }
+        if (bPlain)
+            iShow = 0;
+    }
+    {
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        AModelInstance *pModel = oModel;
+        if (iShow)
+            pModel->m_uiUnk14 |= 8;
+        else
+            pModel->m_uiUnk14 &= ~8;
+    }
+    if (a_iUnk == 1) {
+        m_pUnk20->m_iUnk38 = 0x10;
+        m_iUnk24 = 0x50;
+    } else {
+        m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+        m_iUnk24 = TUnk80197CFC::ms_iFlags & ~0x10;
+    }
 }

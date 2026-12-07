@@ -46,6 +46,11 @@ struct TUnk7F161D0 {
         else
             m_au[a_iBit / 32] &= ~uiBit;
     }
+    // TTRUE when bit a_iBit is set (TBitField::IsSet's form).
+    TBOOL IsBitSet(TINT a_iBit) const
+    {
+        return (m_au[a_iBit / 32] & (1 << (a_iBit % 32))) != 0;
+    }
     // TTRUE when any bit of a_uiMask is set.
     TBOOL IsSet(TUINT32 a_uiMask) const
     {
@@ -98,7 +103,7 @@ public:
     virtual TBOOL Unk85(); // slot 85, inline
     virtual TBOOL Unk86(); // slot 86, inline
     virtual void Unk87(); // slot 87
-    virtual TINT Unk88(); // slot 88 (fn_7F166824; TUnk7F0895D8 tests the result)
+    virtual TINT Unk88(); // slot 88 (TUnk7F0895D8 tests the result)
     virtual TBOOL Unk89(TINT a_iAttack); // slot 89
     virtual TBOOL Unk90(); // slot 90, inline
     virtual void Unk91(TUnk7F16810C a_eUnk); // slot 91, inline
@@ -115,7 +120,9 @@ public:
     void Unk7F164960(TFLOAT a_fDeltaTime) __asm__("fn_7F164960");
     TBOOL Unk7F1657C0(TObject *a_pObject);
     TBOOL Unk7F167960(TObject *a_pObject, TUnk7F153840Vector *a_pList);
-    void Unk7F165860() __asm__("fn_7F165860");
+    // Throws m_iUnk244 pickups of kind m_iUnk246 towards the player a_pUnk
+    // stands for.
+    void Unk7F165860(TINT a_iUnk) __asm__("fn_7F165860");
     // Plays the named animation (when the name isn't empty) and keeps its
     // length; a prop at rest goes to state 8.
     void Unk7F165A68(TPString8 a_strName) __asm__("fn_7F165A68");
@@ -129,18 +136,20 @@ public:
     void Unk7F166B04();
     void Unk7F166C10() __asm__("fn_7F166C10");
     void Unk7F166D54() __asm__("fn_7F166D54");
+    void Unk7F1670AC() __asm__("fn_7F1670AC");
     // Sets m_iUnk348 to the index of a material name ("default", "barrel",
     // "wood", ...).
     void Unk7F167048(const TCHAR *a_szName) __asm__("fn_7F167048");
     TFLOAT Unk7F167690() __asm__("fn_7F167690");
     // TTRUE when nothing collides at the prop's position.
     TBOOL Unk7F16770C() __asm__("fn_7F16770C");
-    void Unk7F167B6C() __asm__("fn_7F167B6C");
+    // The snap-to prop (APropSnapTo) in reach of the entity at 0x184, if any.
+    ANTWorldEntity *Unk7F167B6C() __asm__("fn_7F167B6C");
     // TTRUE when a_rcPos is inside the box a_rcCentre +- a_rcExtent.
     TBOOL Unk7F167CCC(const TVector4 &a_rcPos, const TVector4 &a_rcCentre, const TVector4 &a_rcExtent) __asm__("fn_7F167CCC");
     TVector4 m_vUnk170; // 0x170
     TFLOAT m_fUnk180; // 0x180, "ObjectWeight"
-    TINT m_iUnk184; // 0x184
+    ANTWorldEntity *m_pUnk184; // 0x184
     TUINT8 m_aUnk188[8]; // 0x188..0x18F
     TVector4 m_vUnk190; // 0x190
     TINT m_iUnk1A0; // 0x1A0: state machine
@@ -181,7 +190,7 @@ public:
     TINT16 m_iUnk246; // 0x246, "PickupType"
     TINT m_iUnk248; // 0x248
     TPString8 m_strPickupTarget24C; // 0x24C, "PickupTarget"
-    TINT m_iUnk250; // 0x250
+    ANTWorldEntity *m_pUnk250; // 0x250: the entity named by "PickupTarget"
     TUnk7F153840Vector m_oClasses254; // 0x254, "CanTriggerOnTouch"
     TUnk7F153840Vector m_oClasses26C; // 0x26C, "CanTriggerOnSpecialAttack"
     TUnk7F153840Vector m_oClasses284; // 0x284, "CanDamageOnAttack"
@@ -224,7 +233,7 @@ inline void APropInteractable::Unk87()
 {
     TUnk7F16810C eOn = TUnk7F16810C_0;
     m_oFlags1D0.SetFlag(0x04000000, eOn);
-    m_iUnk184 = 0;
+    m_pUnk184 = TNULL;
 }
 
 #endif

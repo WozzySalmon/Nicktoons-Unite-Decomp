@@ -13,6 +13,7 @@
 #include "game/TUnk80197CFC.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/TUnk7F168320.h"
+#include "game/APropSnapTo.h"
 #include "game/TUnk7F068444.h"
 #include "game/TUnk7F0A7C68.h"
 #include "game/ANTEntityManager.h"
@@ -295,22 +296,20 @@ ANTWorldEntity *APropPickupable::Unk7F169D44()
 {
     TUnk7F0A7C68 oFilter;
     TUINT32 uiCount;
-    TFLOAT fMaxDist;
-    AEntityHash *pManager = AEntityHash::ms_pSingleton;
-    fMaxDist = lbl_801984EC;
-    AEntityHashResult *apResults = pManager->Unk7F07596C(
-        this, &uiCount, &oFilter, 1, 0x1F4, 0.0f);
+    TFLOAT fRadius; // passed unset, as in the original
+    AEntityHashResult *pResults =
+        AEntityHash::ms_pSingleton->Unk7F07596C(this, &uiCount, &oFilter, 1, 0x1F4, fRadius);
     ANTWorldEntity *pFound = TNULL;
+    TFLOAT fMaxDistSq = lbl_801984EC;
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ANTWorldEntity *pEntity = apResults[i].m_pEntity;
-        if (pEntity->m_pUnk20 != TNULL || pEntity->m_iUnk24 == 0)
+        if (static_cast<APropSnapTo *>(pResults[i].m_pEntity)->CanSnap() != TTRUE)
             continue;
-        if (TVector4::DistanceSq(m_pUnk194->m_vTranslation, pEntity->m_vTranslation) > fMaxDist)
+        if (TVector4::DistanceSq(m_pUnk194->m_vTranslation, pResults[i].m_pEntity->m_vTranslation) >= fMaxDistSq)
             continue;
-        TVector4 oA = m_pUnk194->Unk7F0847A8();
-        TVector4 oB = pEntity->Unk7F0847A8();
-        if (Unk7F169EA4(&oA, &oB, pEntity->Unk7F084640()))
-            pFound = pEntity;
+        TVector4 vA = m_pUnk194->Unk7F0847A8();
+        TVector4 vB = pResults[i].m_pEntity->Unk7F0847A8();
+        if (Unk7F169EA4(&vA, &vB, pResults[i].m_pEntity->Unk7F084640()))
+            pFound = pResults[i].m_pEntity;
     }
     return pFound;
 }
