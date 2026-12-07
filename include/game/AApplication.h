@@ -334,8 +334,11 @@ public:
     void Unk7F056808(TFLOAT a_fDeltaTime);
     void Unk7F056888(TFLOAT *a_pOut);
     TBOOL Unk7F056AE4(TVector4 *a_pUnk1, TVector4 *a_pUnk2);
-    TBOOL Unk7F056B20(TVector4 *a_pUnk1, TVector4 *a_pUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3,
-                      TFLOAT a_fUnk4) __asm__("fn_7F056B20");
+    // Where a world point is on the screen (0 on it, 1-8 the side it is
+    // off, 9 at the camera); a_pScreen gets the position, kept inside the
+    // margins when it is off screen.
+    TINT Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fTop,
+                     TFLOAT a_fBottom) __asm__("fn_7F056B20");
     static TUnk7F055728 *ms_pSingleton __asm__("lbl_80195858");
     TINT m_iUnk04;
     TViewport *m_pUnk8;     // 0x08

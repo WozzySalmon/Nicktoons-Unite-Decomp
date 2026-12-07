@@ -30,6 +30,7 @@
 #include "game/ASysMesh.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASysMaterial.h"
+#include "game/TUnk7F311134.h"
 #include "toshi/TMath.h"
 #include "toshi/TResource.h"
 #include "toshi/TShader.h"
@@ -117,6 +118,103 @@ void TUnk7F055728::Unk7F056808(TFLOAT) {}
 TBOOL TUnk7F055728::Unk7F056AE4(TVector4 *a_pUnk1, TVector4 *a_pUnk2)
 {
     return Unk7F056B20(a_pUnk1, a_pUnk2, 0.0f, 0.0f, 0.0f, 0.0f) == 0;
+}
+
+// The side codes: 1/2 off the left/right edge, 3/4 off the top/bottom, 5-8
+// the corners (top left, top right, bottom left, bottom right).
+TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fTop,
+                               TFLOAT a_fBottom)
+{
+    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
+    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
+    TFLOAT *pParams = (TFLOAT *)&m_pUnk8->m_pRenderCtx->m_oParams;
+    TFLOAT fHeight = pParams[3];
+    TFLOAT fWidth = pParams[2];
+
+    TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
+    TVector4 vForward = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
+    vForward.w = 1.0f;
+    TVector4 vDown = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+    vDown.Negate3();
+    vDown.w = 1.0f;
+    TVector4 vDelta;
+    vDelta.Substract(*a_pPoint, vCamera);
+    vDelta.Normalise();
+    if (!(vDelta.AsVector3().MagnitudeSq() >= 0.01f)) {
+        a_pScreen->y = a_pScreen->x = -1.0f;
+        return 9;
+    }
+
+    TBOOL bInX;
+    TBOOL bInY;
+    TBOOL bLeft = TFALSE;
+    TBOOL bTop = TFALSE;
+    TFLOAT fHalfFOV = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->m_oMatrix.m_fFOV * 0.5f;
+    TFLOAT fHalfFOVY = fHalfFOV * fHeight / fWidth;
+    TFLOAT fHalfHeight = fHeight * 0.5f;
+    TFLOAT fHalfWidth = fWidth * 0.5f;
+    TFLOAT fMaxLeft = fHalfFOV * (fHalfWidth - a_fLeft) / fHalfWidth;
+    TFLOAT fMaxRight = fHalfFOV * (fHalfWidth - a_fRight) / fHalfWidth;
+    TFLOAT fMaxTop = fHalfFOVY * (fHalfHeight - a_fTop) / fHalfHeight;
+    TFLOAT fMaxBottom = fHalfFOVY * (fHalfHeight - a_fBottom) / fHalfHeight;
+    TFLOAT fUp = vDown.Unk7F299154(vDelta);
+    TVector4 vFlat = vDelta - vDown * fUp;
+    if (!(vFlat.MagnitudeSq() >= 0.0001f)) {
+        a_pScreen->x = fHalfWidth;
+        bInX = TFALSE;
+        bInY = TFALSE;
+        if (!(fUp <= 0.0f))
+            a_pScreen->y = a_fTop;
+        else
+            a_pScreen->y = fHeight - a_fBottom;
+    } else {
+        vFlat.Normalise();
+        TFLOAT fCos = vFlat.Unk7F299154(vForward);
+        TMath::Clip(fCos, -1.0f, 1.0f);
+        TVector4 vSide;
+        vSide.CrossProduct(vFlat, vForward);
+        TFLOAT fSide = vSide.Unk7F299154(vDown);
+        TFLOAT fAngle = Unk7F311134(fCos) * TMath::Sign(fSide);
+        if (!(fAngle < -fMaxLeft) && !(fAngle > fMaxRight)) {
+            bInX = TTRUE;
+            a_pScreen->x = (fWidth * fAngle / fHalfFOV + fWidth) * 0.5f;
+        } else if (!(fAngle >= 0.0f)) {
+            a_pScreen->x = a_fLeft;
+            bInX = TFALSE;
+            bLeft = TTRUE;
+        } else {
+            a_pScreen->x = fWidth - a_fRight;
+            bInX = TFALSE;
+        }
+
+        TFLOAT fCosY = vFlat.Unk7F299154(vDelta);
+        TMath::Clip(fCosY, -1.0f, 1.0f);
+        TFLOAT fAngleY = Unk7F311134(fCosY) * TMath::Sign(-fUp);
+        if (!(fAngleY < -fMaxTop) && !(fAngleY > fMaxBottom)) {
+            bInY = TTRUE;
+            a_pScreen->y = (fHeight * fAngleY / fHalfFOVY + fHeight) * 0.5f;
+        } else if (!(fAngleY >= 0.0f)) {
+            a_pScreen->y = a_fTop;
+            bTop = TTRUE;
+            bInY = TFALSE;
+        } else {
+            a_pScreen->y = fHeight - a_fBottom;
+            bInY = TFALSE;
+        }
+    }
+
+    if (!bInX && bInY)
+        return bLeft ? 1 : 2;
+    if (bInX && !bInY)
+        return bTop ? 3 : 4;
+    if (!bInX && !bInY) {
+        if (bTop)
+            return bLeft ? 5 : 6;
+        return !bLeft ? 8 : 7;
+    }
+    return 0;
 }
 
 // Hands the camera's frustum planes (turned around) to the entity manager

@@ -122,6 +122,14 @@ public:
         y -= a_rcVec.y;
         z -= a_rcVec.z;
     }
+    // OpenToshi's: a - b (x, y and z), with a's w.
+    void Substract(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
+    {
+        x = a_rcVec1.x - a_rcVec2.x;
+        y = a_rcVec1.y - a_rcVec2.y;
+        z = a_rcVec1.z - a_rcVec2.z;
+        w = a_rcVec1.w;
+    }
     // OpenToshi's operator-=: Substract (x, y and z only).
     TVector4 &operator-=(const TVector4 &a_rcVec)
     {
