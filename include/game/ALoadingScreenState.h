@@ -51,7 +51,8 @@ public:
     void Init() __asm__("fn_7F05A864");
     void Unk7F05A8E0() __asm__("fn_7F05A8E0");
     TINT Unk7F05A5E4(const TCHAR *a_szName);
-    void Unk7F05A778(TINT a_iUnk) __asm__("fn_7F05A778");
+    // Unloads a library loaded by Unk7F05A5E4 (the handle is its record).
+    void Unk7F05A778(TINT a_iLibrary);
     // Looks a name up in its tables (fn_7F05A510), used by AGUITextureFactory.
     TUnk7F05A510 *Unk7F05A510(const TCHAR *a_szName) __asm__("fn_7F05A510");
     void *Unk7F05A644(TTRB *a_pTRB) __asm__("fn_7F05A644");

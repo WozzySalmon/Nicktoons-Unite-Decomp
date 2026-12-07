@@ -65,6 +65,7 @@
 #include "toshi/TOrderTable.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F1ACA78.h"
 
 TUnk7F055728::TUnk7F055728()
     : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_pUnk10(TNULL), m_fUnk14(70.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
@@ -1475,7 +1476,10 @@ class TUnk7F05A510Node;
 class TTextureStack {
 public:
     TTextureStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__12TUnk7F299EC0P11T2Allocatorii");
+    ~TTextureStack() { Clear(); }
     void Push() __asm__("Push__12TUnk7F299EC0");
+    // Pops every item (AApplication.cpp's copy).
+    void Clear() __asm__("fn_7F0062A4");
 
     void **Unk7F05A9BC();
     void Unk7F05A9F0(TUnk7F05A510Node *const *a_ppNode);
@@ -1486,15 +1490,15 @@ public:
     TINT m_iItemSize;         // 0x4
     TINT m_iBlockItems;       // 0x8
     TINT m_iCount;            // 0xC
-    TUINT8 m_aUnk10[0xC];     // 0x10: the block vector's head
-    T2Allocator *m_pAllocator; // 0x1C
-    void **m_ppBlocks;        // 0x20
+    TUnk7F1ACPtrVec m_vBlocks; // 0x10: the elements pointer is at 0x20
+
+    void **Blocks() { return (void **)m_vBlocks.m_poElements; }
 };
 
 // The last item's address.
 void **TTextureStack::Unk7F05A9BC()
 {
-    return (void **)((TUINT8 *)m_ppBlocks[(m_iCount - 1) / m_iBlockItems] + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize);
+    return (void **)((TUINT8 *)Blocks()[(m_iCount - 1) / m_iBlockItems] + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize);
 }
 
 // Pushes an item.
@@ -1510,7 +1514,7 @@ TINT TTextureStack::Unk7F05AA38() { return m_iCount; }
 
 void **TTextureStack::Unk7F05AA40(TINT a_iIndex)
 {
-    return (void **)((TUINT8 *)m_ppBlocks[a_iIndex / m_iBlockItems] + (a_iIndex % m_iBlockItems) * m_iItemSize);
+    return (void **)((TUINT8 *)Blocks()[a_iIndex / m_iBlockItems] + (a_iIndex % m_iBlockItems) * m_iItemSize);
 }
 
 // One entry of a texture library's "TTL" table (0x34 bytes).
@@ -1559,6 +1563,23 @@ void *TUnk7F05A498::Unk7F05A644(TTRB *a_pTRB)
         }
     }
     return pLibrary;
+}
+
+// Unloads a library: its records go back to the free list.
+void TUnk7F05A498::Unk7F05A778(TINT a_iLibrary)
+{
+    TTextureLibrary *pLibrary = (TTextureLibrary *)a_iLibrary;
+    for (TINT i = 0; i < pLibrary->m_oRecords.Unk7F05AA38(); i++) {
+        TUnk7F05A510Node *pNode = *(TUnk7F05A510Node **)pLibrary->m_oRecords.Unk7F05AA40(i);
+        pNode->m_iUnk18--;
+        pNode->Remove();
+        pNode->Unk7F05AB6C();
+        m_oFree.PushBack(pNode);
+    }
+    if (pLibrary->m_pTRB)
+        delete pLibrary->m_pTRB;
+    pLibrary->Remove();
+    delete pLibrary;
 }
 
 void TUnk7F05A510Node::Unk7F05AB00(const void *a_pEntry)
