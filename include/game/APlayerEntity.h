@@ -143,6 +143,8 @@ public:
     TINT GetUnk2E4() const TSTRIPPED;
     // ANTCharEntity's slot 33 tests it as a TBOOL before scaling a hit.
     TBOOL HasUnk2F4() const { return m_iUnk2F4 != 0; }
+    // APlayerBehaviour's fn_7F0B1334 tests it as a TBOOL (built in a register).
+    TBOOL HasUnk4E0() const { return m_pUnk4E0 != TNULL; }
     // True when the player has at least a_iCost of m_iUnk2E4 and isn't busy.
     TBOOL Unk7F0A0C94(TINT a_iCost);
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,

@@ -18581,3 +18581,20 @@ copies differ and are not merged (75-85 instructions).
   others), not a local static; the `const` load lets the scheduler place it
   after the first stores. The unit's own `s_fAPlayerBehaviourMaxDistance`
   copy is gone.
+- `Unk7F0B1334` (the player AI's update, slot 9's caller) verified, rewritten
+  from the original. `m_fUnk18 > 0` or owner state (slot 24) 0x83 returns;
+  with `m_pUnk4E0` (new `APlayerEntity::HasUnk4E0()`, a TBOOL built in a
+  register) the schedule gets 0x74 in state 2, else 1; an active target
+  search either gives 1, or with no result sets `m_fUnk18 = 1` and returns,
+  or moves the player to the found node (`Unk7F0A33DC`, slot 14 with
+  `m_vUnkFC0`). Then slot 36, `Unk7F0AFDF0() == 1` returns, owner bit 0x10
+  clear gives schedule 2. Otherwise `bReady` (flags20 bit 2, flags1C bits 4
+  or 3, or `lbl_80195CC0 == 1`, each `IsSet(n) == TTRUE`) and a chain:
+  flags20 bit 0, not flags1C bit 1, slot 21, `bReady` → clear flags20 bit 2,
+  0x70; `Unk7F0B121C()` → 0; `Unk7F0B10E8(0)` → 2; `Unk7F1C6A0C()` →
+  `Unk7F0B19B0()`; else 0. Each schedule call is
+  `FindComponent<AAISchedule>()->Unk7F1C1548(n)` (slot 12, no null test).
+  `iSchedule` has no initial value: an `= 0` at the top puts a register
+  known to hold 0 in place, and the flag reads change form. The draft's
+  logic (two `Unk7F0B121C` calls, a `bFlag` from flags20 bit 2 only) was
+  wrong.

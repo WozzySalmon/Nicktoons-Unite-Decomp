@@ -101,6 +101,7 @@ extern TClass *lbl_80195A68[1];
 // 1.0f, follow it).
 extern TINT lbl_80195A70;
 extern TUnk7F0B2034 *lbl_80195A7C __asm__("lbl_80195A7C");
+extern TINT lbl_80195CC0 __asm__("lbl_80195CC0");
 
 
 
@@ -497,52 +498,54 @@ void APlayerBehaviour::Unk7F0B1334()
 {
     if (m_fUnk18 > 0.0f)
         return;
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    if (pOwner->Unk7F084614() != 0x83)
+    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
         return;
-    AAISchedule *pSchedule = pOwner->FindComponent<AAISchedule>();
-    TINT iSchedule = 0;
-    TBOOL bFlag = (m_oFlags20.m_Values[0] & 4) != 0;
-    TBOOL bReady = bFlag;
-    if (!bFlag) {
-        if ((m_oFlags1C.m_Values[0] & 0x10) != 0 || (m_oFlags1C.m_Values[0] & 8) != 0)
-            bReady = TTRUE;
+    if (((APlayerEntity *)m_pUnk0C)->HasUnk4E0()) {
+        if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 2)
+            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0x74);
+        else
+            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(1);
+        return;
     }
-    if (((APlayerEntity *)pOwner)->m_pUnk4E0 != TNULL) {
-        iSchedule = 0x74;
-    } else if (m_oUnk130.m_bUnkFB8 != 0) {
-        if (m_oUnk130.Unk7F0B21B0() != 0) {
-            iSchedule = 1;
-        } else if (m_oUnk130.m_bUnkFBC == 0) {
-            m_fUnk18 = 0.0f;
+    TUnk7F0B2034 *pSearch = &m_oUnk130;
+    if (pSearch->m_bUnkFB8) {
+        if (pSearch->Unk7F0B21B0()) {
+            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(1);
             return;
-        } else {
-            ((APlayerEntity *)pOwner)->Unk7F0A33DC();
         }
-    } else if (bReady != TFALSE) {
-        if ((m_oFlags20.m_Values[0] & 1) != 0 && (m_oFlags1C.m_Values[0] & 2) == 0) {
-            if (pSchedule->Unk7F1C1548(0) != 0 && bReady != TFALSE)
-                iSchedule = 0x70;
-        } else if (Unk7F0B121C() == TFALSE) {
-            if (Unk7F0B10E8(0) != 0)
-                iSchedule = 2;
-            else if (TUnk80195D14::ms_pSingleton->Unk7F1C6A0C() != 0)
-                iSchedule = Unk7F0B19B0();
+        if (!pSearch->m_bUnkFBC) {
+            m_fUnk18 = 1.0f;
+            return;
         }
+        APlayerEntity *pPlayer = (APlayerEntity *)m_pUnk0C;
+        pPlayer->Unk7F0A33DC();
+        pPlayer->Unk7F084118(pSearch->m_vUnkFC0);
     }
+    Unk7F1B8028();
     if (Unk7F0AFDF0() == 1)
-        iSchedule = 0;
-    T2SList<ANTEntityComponent>::Iterator end = &pOwner->m_oComponentList.m_oRoot;
-    T2SList<ANTEntityComponent>::Iterator it = pOwner->m_oComponentList.m_oRoot.Next();
-    while (it != end) {
-        if (it->GetClass()->IsA(&AAISchedule::ms_oClass) == 1) {
-            AAISchedule *pFound = static_cast<AAISchedule *>((ANTEntityComponent *)it);
-            pFound->Unk7F1C1548(iSchedule);
-            return;
-        }
-        it++;
+        return;
+    if (!(((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 0x10)) {
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(2);
+        return;
     }
-    pSchedule->Unk7F1C1548(iSchedule);
+    TBOOL bReady = TFALSE;
+    TINT iSchedule;
+    if (m_oFlags20.IsSet(2) == TTRUE || m_oFlags1C.IsSet(4) == TTRUE || m_oFlags1C.IsSet(3) == TTRUE ||
+        lbl_80195CC0 == 1)
+        bReady = TTRUE;
+    if (m_oFlags20.IsSet(0) == TTRUE && !m_oFlags1C.IsSet(1) && Unk7F1B9338() && bReady) {
+        m_oFlags20.SetBit(2, TFALSE);
+        iSchedule = 0x70;
+    } else if (Unk7F0B121C()) {
+        iSchedule = 0;
+    } else if (Unk7F0B10E8(0)) {
+        iSchedule = 2;
+    } else if (TUnk80195D14::ms_pSingleton->Unk7F1C6A0C()) {
+        iSchedule = Unk7F0B19B0();
+    } else {
+        iSchedule = 0;
+    }
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(iSchedule);
 }
 
 TBOOL APlayerBehaviour::Unk7F0B192C()
