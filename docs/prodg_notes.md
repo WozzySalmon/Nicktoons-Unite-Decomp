@@ -1940,3 +1940,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   itself), r3 is live on the exit path and the `mr` stays at the loop top
   plus one more at the exit, one instruction longer. (Unk7F05EF50's four
   pool drains.)
+- **An empty counted loop right after a store is a constructor:** `li r0,0;
+  stw r0,0(r3); li r0,N; mtctr r0; bdnz .; blr` is `T() : m_iFirst(0) {}`
+  where a later member is an array of N elements with an empty inline
+  constructor (a `TVector4` inside): GCC 2.95 keeps the per-element loop
+  with nothing in it. The permuter matches it with `do { } while (0);`
+  between the store and an empty loop; that boundary is the init list's
+  end. (ACrockerBehaviour's waypoint table.)

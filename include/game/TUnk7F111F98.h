@@ -24,7 +24,7 @@ struct TUnk7F111F98Stage {
 
 class TUnk7F111F98 {
 public:
-    void Unk7F112050();
+    TUnk7F111F98();
     void Unk7F112068();
     void Unk7F1120DC(TINT a_iStage);
     void Unk7F11231C(TINT a_iStage);

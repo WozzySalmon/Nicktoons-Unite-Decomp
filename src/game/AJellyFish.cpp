@@ -287,12 +287,11 @@ void AJellyFish::Unk7F0D48F4(TINT a_iUnk)
 
 TBOOL AJellyFish::Unk7F0D4A00(const TPString8 &a_rName)
 {
-    TBOOL bResult = 1;
-    if (m_pAnimD0->Unk7F020E64(a_rName) != 0)
-        return bResult;
-    m_pAnimD0->PlayAnimation(a_rName);
-    bResult = 0;
-    return bResult;
+    if (m_pAnimD0->Unk7F020E64(a_rName) == 0) {
+        m_pAnimD0->PlayAnimation(a_rName);
+        return TFALSE;
+    }
+    return TTRUE;
 }
 
 void AJellyFish::Unk7F0D4A50(TFLOAT a_fDeltaTime)

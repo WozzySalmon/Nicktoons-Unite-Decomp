@@ -17759,3 +17759,29 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - The seven are renamed to their compiled names; the stand-ins in
   `TUnk7F0628F4.h`, `AGameLoader.cpp`, `Unk7F062D44.cpp`,
   `Unk7F064A8C.cpp` and `Unk7F069444.cpp` use the new labels.
+
+### Small fixes from the one-instruction-longer list
+
+- `ACrocker::Unk7F10F0B0` tests `(m_vUnk610 - m_vUnk640).MagnitudeSq() <
+  0.3f` (the old source had `>= 0.01f`: `extrwi r3,r3,1,28` is the
+  less-than bit, and `lbl_8007026C` is 0.3). VERIFIED.
+- `TUnk7F1F0768::Unk7F1F0B4C` and `Unk7F1F0BC4` (AShieldBob) pass
+  `Unk7F1F0C58()`'s float straight to `m_pModel0->Unk7F05C5A0(...)`; the
+  old source threw the result away and passed `m_fUnk4`. Both VERIFIED.
+- `AJellyFish::Unk7F0D4A00`: `if (... == 0) { PlayAnimation(...); return
+  TFALSE; } return TTRUE;` (an early `return TTRUE` puts the true block
+  first and adds a branch). VERIFIED.
+- `TUnk7F1B8028Callback::Unk1` (AAIBehaviour): `if (m_pUnk04 == a_pEntity
+  || !a_pEntity->Unk7F084680()) return TFALSE; return TTRUE;` (the slot 44
+  call is skipped for the excluded entity). VERIFIED.
+- `TUnk7F111F98`'s "Unk7F112050" is its constructor (`: m_iUnk0(0) {}`):
+  the empty counted loop is the 0x24 waypoints being built (their
+  `TVector4` has an empty constructor). The permuter's `do { } while (0)`
+  match marked the boundary between the init list and the member array.
+  `ACrockerBehaviour::Unk7F111F98` is then `m_pUnk128 = new
+  TUnk7F111F98;` (plain `new`, no null test). Renamed to
+  `__12TUnk7F111F98`; both VERIFIED.
+- Not fixed: `TUnk7F196928::Unk7F196AA8` (AWeaponPhaseShift) puts its two
+  tree iterators 8 bytes apart in a 0x28 frame (by-value `Begin()`/`End()`
+  temporaries of a real `T2RedBlackTree` iterator, likely); the stand-in
+  pointer locals give 4 apart.

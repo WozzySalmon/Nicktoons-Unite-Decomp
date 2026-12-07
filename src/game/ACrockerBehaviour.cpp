@@ -182,10 +182,8 @@ TBOOL ACrockerBehaviour::Unk7F111EDC()
 
 void ACrockerBehaviour::Unk7F111F98()
 {
-    TUnk7F111F98 *pTable = (TUnk7F111F98 *)TMalloc(0x700);
-    pTable->Unk7F112050();
-    m_pUnk128 = pTable;
-    pTable->Unk7F112068();
+    m_pUnk128 = new TUnk7F111F98;
+    m_pUnk128->Unk7F112068();
     m_pUnk128->Unk7F11231C(0);
 }
 
@@ -199,12 +197,9 @@ TFLOAT ACrockerBehaviour::Unk7F111FF0(TINT a_iStage)
     }
 }
 
-void TUnk7F111F98::Unk7F112050()
+TUnk7F111F98::TUnk7F111F98()
+    : m_iUnk0(0)
 {
-    m_iUnk0 = 0;
-    // An empty loop over the 0x24 neighbours (GCC 2.95 keeps empty loops).
-    for (TINT i = 0; i < 0x24; i++) {
-    }
 }
 
 void TUnk7F111F98::Unk7F112068()

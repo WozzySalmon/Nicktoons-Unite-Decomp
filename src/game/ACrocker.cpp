@@ -947,7 +947,7 @@ void ACrocker::Unk7F10ED68(TVector4 &a_rOut1, TVector4 &a_rOut2)
     a_rOut2 = s_aStrafeLines[iBest].m_vDirection;
 }
 
-TBOOL ACrocker::Unk7F10F0B0() const { return (m_vUnk610 - m_vUnk640).MagnitudeSq() >= 0.01f; }
+TBOOL ACrocker::Unk7F10F0B0() const { return (m_vUnk610 - m_vUnk640).MagnitudeSq() < 0.3f; }
 TBOOL ACrocker::Unk7F10F14C() const { return m_fUnk660 >= 40.0f; }
 void ACrocker::Unk7F10F16C(TFLOAT a_fValue) { m_fUnk66C = a_fValue; }
 TBOOL ACrocker::Unk7F10F174() const { return m_fUnk66C <= 0.0f; }

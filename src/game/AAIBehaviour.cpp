@@ -613,8 +613,7 @@ inline TBOOL AAIBehaviour::Unk7F1B9CA0()
 
 TBOOL TUnk7F1B8028Callback::Unk1(ANTWorldEntity *a_pEntity)
 {
-    a_pEntity->Unk7F084680();
-    if (m_pUnk04 == (void *)a_pEntity)
+    if (m_pUnk04 == (void *)a_pEntity || !a_pEntity->Unk7F084680())
         return TFALSE;
     return TTRUE;
 }

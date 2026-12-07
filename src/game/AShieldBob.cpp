@@ -72,9 +72,7 @@ void TUnk7F1F0768::Unk7F1F0AB0(const TMatrix44 &a_rcMatrix, TFLOAT a_fUnk1, TFLO
 void TUnk7F1F0768::Unk7F1F0B4C(const TVector4 &a_rcVec)
 {
     m_pModel0->Unk7F05BEC0(a_rcVec);
-    AModelInstance *p = m_pModel0;
-    Unk7F1F0C58();
-    p->Unk7F05C5A0(m_fUnk4);
+    m_pModel0->Unk7F05C5A0(Unk7F1F0C58());
     m_pModel0->Unk7F05C010(1);
 }
 
@@ -88,9 +86,7 @@ void TUnk7F1F0768::Unk7F1F0BC4(TFLOAT a_fUnk)
     m_fUnk4 += a_fUnk;
     if (!(m_fUnk4 < 1.6f))
         m_fUnk4 -= 1.6f;
-    AModelInstance *p = m_pModel0;
-    Unk7F1F0C58();
-    p->Unk7F05C5A0(m_fUnk4);
+    m_pModel0->Unk7F05C5A0(Unk7F1F0C58());
     TMatrix44 matrix;
     m_pModel0->Unk7F05BDBC(matrix);
     matrix.Unk7F293218(lbl_801984CC * a_fUnk);
