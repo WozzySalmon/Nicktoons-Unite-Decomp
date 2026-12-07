@@ -2820,22 +2820,51 @@ TUnk7F21171C::TUnk7F21171C()
 {
     m_iUnkBC = 0;
     m_iUnkC0 = 0;
-    m_pFont = TNULL;
-    m_pwszCopy = TNULL;
-    m_fUnkCC = 0.0f;
-    m_fUnkD0 = 0.0f;
-    m_fUnkD4 = 1.0f;
-    m_uiUnkD8 = 0xFF00FF;
-    m_uiUnkDC = 0xFFFF;
-    m_uiUnkE0 = 0x7F1900FF;
-    m_uiUnkE4 = -1;
-    m_fUnkE8 = 0.0f;
+    m_oStyle.m_pFont = TNULL;
+    m_oStyle.m_wszText = TNULL;
+    m_oStyle.m_fUnk08 = 0.0f;
+    m_oStyle.m_fUnk0C = 0.0f;
+    m_oStyle.m_fUnk10 = 1.0f;
+    m_oStyle.m_uiUnk14 = 0xFF00FF;
+    m_oStyle.m_uiUnk18 = 0xFFFF;
+    m_oStyle.m_uiUnk1C = 0x7F1900FF;
+    m_oStyle.m_uiUnk20 = -1;
+    m_oStyle.m_fUnk24 = 0.0f;
     m_iUnkEC = 0;
 }
 
 TUnk7F21171C::~TUnk7F21171C()
 {
-    TFree(m_pwszCopy);
+    TFree(m_oStyle.m_wszText);
+}
+
+// The style's assignment returns a copy (the original's stack copy of all
+// 0x28 bytes, never used).
+TUnk7F21171CStyle TUnk7F21171CStyle::operator=(const TUnk7F21171CStyle &a_rOther)
+{
+    m_pFont = a_rOther.m_pFont;
+    TFree(m_wszText);
+    m_wszText = TStringManager::String16Duplicate(a_rOther.m_wszText, -1);
+    m_fUnk08 = a_rOther.m_fUnk08;
+    m_fUnk0C = a_rOther.m_fUnk0C;
+    m_fUnk10 = a_rOther.m_fUnk10;
+    m_uiUnk14 = a_rOther.m_uiUnk14;
+    m_uiUnk18 = a_rOther.m_uiUnk18;
+    m_uiUnk1C = a_rOther.m_uiUnk1C;
+    m_uiUnk20 = a_rOther.m_uiUnk20;
+    m_fUnk24 = a_rOther.m_fUnk24;
+    return *this;
+}
+
+void TUnk7F21171C::Unk7F211828(const TUnk7F21171CStyle *a_pStyle)
+{
+    m_oStyle = *a_pStyle;
+    TUnk7F2AE940 *pText = &m_oText;
+    m_oStyle.m_fUnk24 = a_pStyle->m_fUnk24;
+    pText->SetFont(m_oStyle.m_pFont, m_oStyle.m_fUnk24);
+    pText->SetText(a_pStyle->m_wszText);
+    pText->SetColour(a_pStyle->m_uiUnk14);
+    pText->SetScale(a_pStyle->m_fUnk0C);
 }
 
 void TUnk7F21171C::SetText(const TWCHAR *a_wszText)
@@ -2843,17 +2872,17 @@ void TUnk7F21171C::SetText(const TWCHAR *a_wszText)
     TUnk7F2AE940 *pText = &m_oText;
     pText->m_iUnk5C = 1;
     pText->m_pUnk4C = (void *)a_wszText;
-    TFree(m_pwszCopy);
-    m_pwszCopy = TStringManager::String16Duplicate(a_wszText, -1);
+    TFree(m_oStyle.m_wszText);
+    m_oStyle.m_wszText = TStringManager::String16Duplicate(a_wszText, -1);
 }
 
 void TUnk7F21171C::Unk11()
 {
     if (m_bEnabled != 0) {
         TUnk7F2AE940 *pText = &m_oText;
-        pText->SetScale(m_fUnkD4);
-        m_oText.SetColour(m_iUnkC0 == 1 ? m_uiUnkE4 : m_uiUnkD8);
-        m_oText.SetLayoutWidth(m_fUnkE8 * m_fUnkD4);
+        pText->SetScale(m_oStyle.m_fUnk10);
+        m_oText.SetColour(m_iUnkC0 == 1 ? m_oStyle.m_uiUnk20 : m_oStyle.m_uiUnk14);
+        m_oText.SetLayoutWidth(m_oStyle.m_fUnk24 * m_oStyle.m_fUnk10);
         m_iUnkBC = 1;
     }
 }
@@ -2861,9 +2890,9 @@ void TUnk7F21171C::Unk11()
 void TUnk7F21171C::Unk12()
 {
     TUnk7F2AE940 *pText = &m_oText;
-    pText->SetScale(m_fUnkD0);
-    pText->SetLayoutWidth(m_fUnkE8);
-    pText->m_iUnk3C = m_bEnabled == 1 ? m_uiUnkDC : m_uiUnkE0;
+    pText->SetScale(m_oStyle.m_fUnk0C);
+    pText->SetLayoutWidth(m_oStyle.m_fUnk24);
+    pText->m_iUnk3C = m_bEnabled == 1 ? m_oStyle.m_uiUnk18 : m_oStyle.m_uiUnk1C;
     m_iUnkBC = 0;
     m_iUnkC0 = 0;
 }
@@ -2872,16 +2901,16 @@ void TUnk7F21171C::SetEnabled(TBOOL a_bEnabled)
 {
     m_bEnabled = a_bEnabled;
     if (a_bEnabled == 1) {
-        m_oText.m_iUnk3C = m_uiUnkDC;
+        m_oText.m_iUnk3C = m_oStyle.m_uiUnk18;
         return;
     }
-    m_oText.m_iUnk3C = m_uiUnkE0;
+    m_oText.m_iUnk3C = m_oStyle.m_uiUnk1C;
 }
 
 void TUnk7F21171C::Unk7F211A80(TINT a_iUnk)
 {
     m_iUnkC0 = a_iUnk;
-    m_oText.m_iUnk3C = m_uiUnkE4;
+    m_oText.m_iUnk3C = m_oStyle.m_uiUnk20;
 }
 
 void TUnk7F21171C::Render()
@@ -2896,12 +2925,12 @@ void TUnk7F21171C::Render()
 
 TFLOAT TUnk7F21171C::Unk17()
 {
-    return Unk7F2AD200(m_pFont) + m_fUnkCC;
+    return Unk7F2AD200(m_oStyle.m_pFont) + m_oStyle.m_fUnk08;
 }
 
 TFLOAT TUnk7F21171C::Unk18()
 {
-    return Unk7F2AD200(m_pFont) + m_fUnkCC;
+    return Unk7F2AD200(m_oStyle.m_pFont) + m_oStyle.m_fUnk08;
 }
 
 TINT TUnk7F21171C::Unk16()
@@ -2912,12 +2941,12 @@ TINT TUnk7F21171C::Unk16()
 void TUnk7F21171C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     m_oText.GetDimensions(a_rfWidth, a_rfHeight);
-    a_rfWidth *= m_fUnkD4;
+    a_rfWidth *= m_oStyle.m_fUnk10;
 }
 
 void TUnk7F21171C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_oText.SetLayoutWidth(a_fWidth * m_fUnkD4);
+    m_oText.SetLayoutWidth(a_fWidth * m_oStyle.m_fUnk10);
     TUnkGUIElement::SetDimensions(a_fWidth, a_fHeight);
 }
 
