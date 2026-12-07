@@ -19408,3 +19408,17 @@ copies differ and are not merged (75-85 instructions).
     (indexing again each time, not through a cached pointer).
   - A decomp-permuter run on `HitTest` found nothing better than the
     1-instruction-off source.
+- TGUIStyle, fourth round: the destructor, `Serialise`, `HitTest`, `Paint` and
+  `DeclareParameter` verify.
+  - `TGUIStyle` has its own inline `operator delete` (`TGUIDelete`): the
+    deleting destructor calls it after the base destructor (base called with
+    0) instead of passing the flag on.
+  - The 1-instruction `add` order in the other four came from calling inline
+    methods on the array element at every use:
+    `m_pParameters[i].GetName()` (Serialise),
+    `m_pRootComponents[i].GetMarginLeft()` etc. (HitTest, Paint, no cached
+    element), and new inline `TGUIStyleParameterInfo::SetName`/`SetType`
+    (made-up names) that set the field and the spec's
+    (`m_pParameters[iIndex].SetName(name)`, then `.SetType(type)`).
+  - `Serialise` pushes `*new PPropertyValue(name)` for each parameter name:
+    the original allocates each value on the heap and never frees it.

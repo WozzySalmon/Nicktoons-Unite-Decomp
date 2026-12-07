@@ -36,6 +36,9 @@ TSTRIPPED     const TPString8 &GetName() const { return m_strName; }
 TSTRIPPED     const TClass *GetType() const { return m_pType; }
 TSTRIPPED     TINT GetIndex() const { return m_iIndex; }
 TSTRIPPED     class TGUIStyleParameterSpec *GetSpec() const { return m_pSpec; }
+    // Set the parameter's name or type and its spec's (made-up names).
+    TSTRIPPED void SetName(const TPString8 &a_rcName);
+    TSTRIPPED void SetType(const TClass *a_pType);
 
     // The pooled string every style-parameter spec uses as its category.
     static TPString8 ms_oStyleParams __asm__("lbl_80197548");
@@ -92,6 +95,18 @@ inline TGUIStyleParameterSpec::~TGUIStyleParameterSpec()
 inline TGUIPropertySpec *TGUIStyleParameterSpec::Clone() const
 {
     return new TGUIStyleParameterSpec(*this);
+}
+
+inline void TGUIStyleParameterInfo::SetName(const TPString8 &a_rcName)
+{
+    m_strName = a_rcName;
+    m_pSpec->SetName(a_rcName);
+}
+
+inline void TGUIStyleParameterInfo::SetType(const TClass *a_pType)
+{
+    m_pType = a_pType;
+    m_pSpec->SetType(a_pType);
 }
 
 inline void TGUIStyleParameterSpec::set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
@@ -226,6 +241,7 @@ public:
     // components do.
     static TSTRIPPED void *operator new(TUINT a_uiSize);
     static TSTRIPPED void *operator new(TUINT a_uiSize, void *a_pPlace);
+    TSTRIPPED void operator delete(void *a_pThis);
 
     virtual TBOOL Deserialise(const PProperties *a_pProperties);
     virtual TBOOL Serialise(PProperties *a_pProperties);
@@ -356,6 +372,11 @@ inline void *TGUIStyle::operator new(TUINT a_uiSize)
 inline void *TGUIStyle::operator new(TUINT, void *a_pPlace)
 {
     return a_pPlace;
+}
+
+inline void TGUIStyle::operator delete(void *a_pThis)
+{
+    TGUIDelete(a_pThis);
 }
 
 #endif

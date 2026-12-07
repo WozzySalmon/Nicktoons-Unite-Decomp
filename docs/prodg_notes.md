@@ -942,6 +942,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   Toshi's `(T *)(i * sizeof(T) + (TUINT)m_pData)` (dynamic vector
   `At`/`PushBack`) gives `add rD,rOff,rBase`. A lone swapped indexed load
   or `add` is usually one of these (19 functions matched this way).
+  Calling an inline member function on an element of a member array
+  (`m_pParameters[i].GetName()`, `m_pRootComponents[i].GetMarginLeft()`)
+  also gives `add rD,rOff,rBase`; the field read directly, a pointer local
+  or a reference local give base first. Index again at every use instead of
+  caching the element (TGUIStyle `Serialise`, `HitTest`, `Paint`,
+  `DeclareParameter`).
 - **Write a counted loop over a member array as `for (i = 0; i < n; i++) a[i].F();`:**
   GCC strength-reduces it to the pointer and count-down form the
   disassembly shows (`addi rP,rP,size; subic. rN,rN,1; bne`), but a

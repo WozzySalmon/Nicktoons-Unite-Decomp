@@ -385,7 +385,7 @@ TBOOL TGUIStyle::Serialise(PProperties *a_pProperties)
     if (m_uiNumParameters) {
         PPropertyValueArray *pArray = new PPropertyValueArray(m_uiNumParameters);
         for (TINT i = 0; i < m_uiNumParameters; i++)
-            pArray->Push(PPropertyValue(m_pParameters[i].m_strName));
+            pArray->Push(*new PPropertyValue(m_pParameters[i].GetName()));
         a_pProperties->AddProperty(str_param.m_oString, PPropertyValue(pArray));
     }
 
@@ -498,13 +498,9 @@ TINT TGUIStyle::DeclareParameter(const TPString8 &a_rstrName, const TClass *a_pT
         if (!SetParameterCount(m_uiNumParameters + 1))
             return -1;
         iIndex = m_uiNumParameters - 1;
-        TGUIStyleParameterInfo *pNewInfo = &m_pParameters[iIndex];
-        pNewInfo->m_strName = a_rstrName;
-        pNewInfo->m_pSpec->SetName(a_rstrName);
+        m_pParameters[iIndex].SetName(a_rstrName);
     }
-    TGUIStyleParameterInfo &rInfo = m_pParameters[iIndex];
-    rInfo.m_pType = a_pType;
-    rInfo.m_pSpec->SetType(a_pType);
+    m_pParameters[iIndex].SetType(a_pType);
     UpdateDependentWidgets();
     return iIndex;
 }
@@ -598,11 +594,10 @@ void TGUIStyle::Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget *a_pWidg
         TGUIStyleState *pState = GetState(i, a_uiState);
         if (pState) {
             TGUIRectangle oRect = a_pCaches[i].GetBBox();
-            TGUIStyleRootComponent &rRootComponent = m_pRootComponents[i];
-            oRect.m_iX += rRootComponent.GetMarginLeft();
-            oRect.m_iY += rRootComponent.GetMarginTop();
-            oRect.m_iWidth -= rRootComponent.GetMarginLeft() + rRootComponent.GetMarginRight();
-            oRect.m_iHeight -= rRootComponent.GetMarginTop() + rRootComponent.GetMarginBottom();
+            oRect.m_iX += m_pRootComponents[i].GetMarginLeft();
+            oRect.m_iY += m_pRootComponents[i].GetMarginTop();
+            oRect.m_iWidth -= m_pRootComponents[i].GetMarginLeft() + m_pRootComponents[i].GetMarginRight();
+            oRect.m_iHeight -= m_pRootComponents[i].GetMarginTop() + m_pRootComponents[i].GetMarginBottom();
 
             TNodeList<TGUIComponent>::Iterator it = pState->GetComponents().Begin();
             TNodeList<TGUIComponent>::Iterator end = pState->GetComponents().End();
@@ -618,11 +613,10 @@ TBOOL TGUIStyle::HitTest(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TUINT a_ui
     for (TINT i = 0; i < m_pWidgetInfo->GetComponentCount(); i++) {
         if (GetState(i, a_uiState)) {
             TGUIRectangle oRect = a_pCaches[i].GetBBox();
-            TGUIStyleRootComponent *pRootComponent = &m_pRootComponents[i];
-            oRect.m_iX += pRootComponent->GetMarginLeft();
-            oRect.m_iY += pRootComponent->GetMarginTop();
-            oRect.m_iWidth -= pRootComponent->GetMarginLeft() + pRootComponent->GetMarginRight();
-            oRect.m_iHeight -= pRootComponent->GetMarginTop() + pRootComponent->GetMarginBottom();
+            oRect.m_iX += m_pRootComponents[i].GetMarginLeft();
+            oRect.m_iY += m_pRootComponents[i].GetMarginTop();
+            oRect.m_iWidth -= m_pRootComponents[i].GetMarginLeft() + m_pRootComponents[i].GetMarginRight();
+            oRect.m_iHeight -= m_pRootComponents[i].GetMarginTop() + m_pRootComponents[i].GetMarginBottom();
             if (oRect.Contains(a_iX, a_iY))
                 return TTRUE;
         }
