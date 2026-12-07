@@ -203,6 +203,12 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
   of the frame, which shifts every later temporary (PPropertyReader's
   LoadProperty only verifies with it). `Back()` reads the last element
   through an iterator built on the array (index 0) whose index is then set.
+- **`T2RedBlackTree::Clear` / `T2Map::Clear`** take `Begin()` and `End()`
+  into locals and call the out-of-line `DeleteNodes(&it, &end)`, which walks
+  with `it != *a_pEnd`, `++it` and `Delete(node)` (AInputMap's,
+  AInputMapManager's, AAISchedule's, the model map's and the keyframe
+  library map's all verify written that way; a node-pointer `Erase(Node *&,
+  Node *&)` was a wrong guess, 38 of 43 off).
 - **Walking entity component lists (`ANTWorldEntity::m_oRoot`):** A component's
   list node sits at offset `4`. Convert node to component with
   `(T *)((TUINT8 *)pNode - 4)` — a reference cast or inline helper changes

@@ -17640,3 +17640,11 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   the original has `stwux`. Tried: uninitialised `bNotUnique`, a named
   iterator in Push, OpenBarnyard's break-and-single-return search,
   copy constructors on the info and entry, extra blocks around the inserts.
+
+### game/Unk7F05EF50 and game/AKeyFrameLibraryManager: map Clear
+
+- Both maps' `fn_7F0600B0` / `0x7F053378` are `T2RedBlackTree::DeleteNodes
+  (Iterator *, Iterator *)` written as in AInputMap (VERIFIED); the
+  keyframe one had been named `Erase(Node *&, Node *&)` (now in
+  rejected_renames.tsv). Clear calls `this->DeleteNodes(&it, &end)` and
+  verifies too.

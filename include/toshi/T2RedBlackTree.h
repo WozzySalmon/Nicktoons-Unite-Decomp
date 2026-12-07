@@ -106,10 +106,6 @@ public:
 
     Iterator Insert(const T &a_rValue);
 
-    // Removes every node in [a_rpFirst, a_rpLast). Defined where the
-    // instantiating unit can write it out of line.
-    void Erase(Node *&a_rpFirst, Node *&a_rpLast);
-
     Iterator FindLast(T a_rValue) const
     {
         Node *pNode = static_cast<Node *>(m_oRoot.m_pLeft);

@@ -18,3 +18,4 @@
 0x7F1AA190	Unk7F08467C__7AFxGlowP14ANTWorldEntityPv	it is slot 34 (Unk7F0828CC, the properties callback) in _vt.7AFxGlow; slot 43 is 0x7F1AA324
 0x7F1FE8A4	Unk7F1FE8A4__12TUnk7F1FE5D0RC8TVector4PC14TPooledString8iiT2T2iPC8TVector4f	its callers pass (TVector4&, TPString8&, TPString8&, TString8&, TString8&, int, TVector4&, float): it reads no stack argument and stores the TPString8 addresses
 0x7F053E80	__12TUnk7F053E80RC8TVector4fRUcN23	not a constructor: it returns nothing and only blends three colour bytes
+0x7F053378	Erase__t14T2RedBlackTree2Zt6T2Pair3Z8TString8ZP16TKeyframeLibraryZ21Unk7F0534E4ComparatorZt6T2Pair3Z8TString8ZP16TKeyframeLibraryZ21Unk7F0534E4ComparatorRPt18T2RedBlackTreeNode1Zt6T2Pair3Z8TString8ZP16TKeyframeLibraryZ21Unk7F0534E4ComparatorT1	it is DeleteNodes(Iterator *, Iterator *): it matches with that body and Clear passes two iterator addresses

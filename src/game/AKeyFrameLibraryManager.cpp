@@ -80,25 +80,22 @@ template<> TreeUnk::Iterator TreeUnk::Insert(const PairUnk &a_rValue)
 }
 
 template<>
-void TreeUnk::Erase(Node *&a_rpFirst, Node *&a_rpLast)
+void TreeUnk::DeleteNodes(Iterator *a_pIt, Iterator *a_pEnd)
 {
-    Node *pNode = a_rpFirst;
-    TBOOL bContinue = pNode != a_rpLast;
-    while (bContinue) {
-        Node *pDeleted = pNode;
-        pNode = static_cast<Node *>(GetSuccessorOf(pDeleted));
-        DeleteNode(pDeleted);
-        m_pAllocator->Delete(pDeleted);
-        bContinue = pNode != a_rpLast;
+    Iterator it = *a_pIt;
+    while (it != *a_pEnd) {
+        Node *pNode = it.GetNode();
+        ++it;
+        Delete(pNode);
     }
 }
 
 template<>
 void MapUnk::Clear()
 {
-    Iterator oFirst = Begin();
-    Iterator oLast = End();
-    Tree::Erase(oFirst.m_pNode, oLast.m_pNode);
+    Iterator it = Begin();
+    Iterator end = End();
+    this->DeleteNodes(&it, &end);
 }
 
 template<>
