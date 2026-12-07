@@ -748,6 +748,44 @@ TINT ADoomsdayTrooper::Unk7F0D0E44()
     }
 }
 
+void ADoomsdayTrooper::Unk7F07E24C()
+{
+    // Slot 99: marks 0x5F4; with 0x2B4 set it enters state 3, otherwise the
+    // schedule goes to 0x17 (slot 158 returns 1) or 0x1E.
+    m_iUnk5F4 = 1;
+    ANTCharEntity *pChar = this;
+    if (pChar->m_iUnk2B4 == 1)
+        Unk7F084810(3, -1.0f);
+    else if (Unk7F0C0840() == 1)
+        FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(0x17);
+    else
+        FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(0x1E);
+}
+
+void ADoomsdayTrooper::Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+{
+    // Once the 0x440 counter is past 1, an entity whose behaviour range
+    // (slot 25) contains its distance from this trooper (behaviour slot 54),
+    // and which is no farther than this trooper's slot-60 range, sends the
+    // schedule to state 0x1F.
+    if (m_oUnk43C.m_iCount > 1) {
+        TFLOAT fMin;
+        TFLOAT fMax;
+        a_pEntity->m_oComponents.m_pBehaviour->Unk7F1B7F64(&fMin, &fMax);
+        TFLOAT fDistance = static_cast<AEnemyBehaviour *>(m_pUnk170)->Unk7F0C18F8(a_pEntity);
+        if (fMin * fMin > fDistance || fDistance > fMax * fMax)
+            return;
+        TFLOAT fA;
+        TFLOAT fRange;
+        TFLOAT fB;
+        static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))
+            ->Unk7F0C227C(&fA, &fRange, &fB, 9);
+        if (fDistance > fRange * fRange)
+            return;
+        FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(0x1F);
+    }
+}
+
 void ADoomsdayTrooper::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
     // A player's kind-0x40 contact (when the player's 0x7F0A6F0C test or

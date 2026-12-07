@@ -10444,9 +10444,8 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   AModelInstance/APlayerEntity/TUnk7F1E5D34 members removed and called as members;
   `m_pMotor` component accesses use the `((TUnk7F074AC0 *)&pChar->m_pMotor)->m_pUnkXX`
   form; `m_oUnk400` comment corrected to 0x400..0x427.
-- `Unk7F0C0834` (slot 155, fn_7F0CEF6C, 103 insns) and `Unk7F07E24C` (slot 99,
-  fn_7F0CF108, 127 insns) are not written: the earlier bodies were short guesses. They
-  are declared with their original symbol labels in `ADoomsdayTrooper.h`.
+- `Unk7F0C0834` (slot 155) and `Unk7F07E24C` (slot 99) are now written
+  and verified (see the later ADoomsdayTrooper entries).
 - `game/ASyndicateGrunt.cpp` (was `game/Unk7F0C877C.cpp`) has its real source but
   stays NonMatching: 23 of 40 functions are VERIFIED, 2 are UNVERIFIED only
   because the static initialiser's `TPString8Static` addresses are not in
@@ -18790,3 +18789,12 @@ copies differ and are not merged (75-85 instructions).
   before the matrix; the flicker timer restarts when it drops below 0
   (`!(t >= 0)`, the draft had `!(t > 0)`), and the two-pi scale is read into
   a local after the first random call, so it sits in f31 across the second.
+- ADoomsdayTrooper slot 155 `Unk7F0C0834` and slot 99 `Unk7F07E24C`
+  written from the original and verified; renamed from fn_7F0CEF6C and
+  fn_7F0CF108. Slot 155: once the 0x440 counter is above 1, the entity's
+  behaviour range (its slot 25, min and max) must contain the distance the
+  trooper's behaviour at ANTCharEntity 0x170 reports (slot 54), and the
+  distance must be within the trooper's own behaviour's slot-60 range
+  (second output, argument 9); then the schedule goes to 0x1F. Slot 99:
+  sets 0x5F4; with 0x2B4 == 1 it enters state 3 (slot 25, -1), else the
+  schedule goes to 0x17 when slot 158 returns 1 and to 0x1E otherwise.

@@ -37,7 +37,7 @@ public:
     virtual void Unk7F084718(); // slot 59
     virtual void Unk7F086BE8(TVector4 &a_rOut); // slot 77
     virtual TFLOAT Unk7F07FAB0(); // slot 87
-    virtual void Unk7F07E24C() __asm__("fn_7F0CF108"); // slot 99 - not written, see notes.md
+    virtual void Unk7F07E24C(); // slot 99
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
     virtual void Unk7F08048C(); // slot 113
@@ -52,7 +52,7 @@ public:
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0C0818(); // slot 149
     virtual TBOOL Unk7F0BDF80(TINT a_iKind); // slot 154
-    virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk) __asm__("fn_7F0CEF6C"); // slot 155 - not written, see notes.md
+    virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155
     virtual void Unk7F0BE470(); // slot 166
     virtual void Unk7F0BF248(); // slot 167
     virtual void Unk7F0BECEC(); // slot 170
