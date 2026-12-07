@@ -17041,3 +17041,12 @@ original's order. Not changed:
   calls). ACamera's caller (it passed the singleton to a free function)
   calls the member now, and ACamera.h includes the real TUnk80195DE0.h
   instead of its stand-in class.
+- `game/Unk7F202744.cpp`: `TUnk80195DE0`'s two icon tables are TArrays at
+  0x4 (8-byte items: key, section name) and 0x14 (12-byte items: key, two
+  names), kept sorted by key (`TUnk80195DE0Table<T>::Find`: binary search,
+  then back over equal keys). The three lookups (fn_7F20992C, fn_7F209A9C,
+  fn_7F209C0C) are written but 7 instructions long: the original builds
+  the result iterator from End() with its default zeros kept, the End()
+  it compares with without them, and copies Find's result over it; the
+  forms tried (`it = End(); it = Find(...)`, separate `itEnd`, plain
+  `it = Find(...)`) give 99 to 111 instructions against 92.
