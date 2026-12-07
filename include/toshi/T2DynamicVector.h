@@ -184,15 +184,15 @@ T *T2DynamicVector<T>::PushBack()
     return pElement;
 }
 
-// OpenBarnyard's PushBack(const T&), used by the animated-value vector in
-// game/AWalkerShield.cpp: the copy is a word pair.
+// OpenBarnyard's PushBack(const T&): copy-constructs the new last element
+// (the TRef<AModelInstance> copy in game/Unk7F055728.cpp compares the
+// pointer; the animated-value vector in game/AWalkerShield.cpp copies a
+// word pair).
 template <class T>
 void T2DynamicVector<T>::PushBack(const T &a_rItem)
 {
     Grow(1, sizeof(T));
-    T *pElement = (T *)(m_iNumElements * sizeof(T) + (TUINT)m_poElements);
-    if (pElement != TNULL)
-        *pElement = a_rItem;
+    new ((T *)(m_iNumElements * sizeof(T) + (TUINT)m_poElements)) T(a_rItem);
     m_iNumElements++;
 }
 
@@ -222,10 +222,12 @@ T &T2DynamicVector<T>::Back()
     return *((T *)m_poElements + (m_iNumElements - 1));
 }
 
+// Destroys the removed element (TRef<AModelInstance> releases it).
 template <class T>
 void T2DynamicVector<T>::PopBack()
 {
     m_iNumElements--;
+    ((T *)m_poElements + m_iNumElements)->~T();
 }
 
 template <class T>

@@ -11,6 +11,7 @@
 
 class TManagedModel;
 class TUnk7F0674F8;
+class TUnk7F067434;
 
 // A loaded model with its list of AModelInstance references (0x58 bytes,
 // vtable at 0x54), made from a model file name. Its code is in
@@ -34,7 +35,8 @@ public:
     TManagedModel *Unk7F05AFAC(TFile *a_pFile, const TString8 &a_rPath) __asm__("fn_7F05AFAC");
     TManagedModel *Unk7F05B034(const TString8 &a_rPath) __asm__("fn_7F05B034");
     void Unk7F05AF0C();
-    void Unk7F05AF44() __asm__("fn_7F05AF44");
+    // Always returns TFALSE.
+    TBOOL Unk7F05AF44() __asm__("fn_7F05AF44");
 
     TINT m_iUnk00;                     // 0x0: a running number
     TManagedModel *m_pModel;           // 0x4
@@ -42,7 +44,7 @@ public:
     T2DynamicVector<TRef<AModelInstance> > m_oRefs; // 0x14: vptr at 0x28
     TVector3 m_vUnk2C;                 // 0x2C
     TVector3 m_vUnk38;                 // 0x38
-    TINT m_iUnk44;                     // 0x44: a 0x94-byte collision entity
+    TUnk7F067434 *m_pCollision;        // 0x44: the 0x94-byte collision set
     TINT m_iUnk48;                     // 0x48
     TINT m_iUnk4C;                     // 0x4C
     TINT m_iUnk50;                     // 0x50

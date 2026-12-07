@@ -5,6 +5,7 @@
 #include "toshi/TEvent.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRef.h"
+#include "toshi/TRefCounted.h"
 #include "toshi/TVector4.h"
 
 class TString8;
@@ -15,22 +16,20 @@ class TUnk7F022F6C; // APropBall's Unk7F1244CC reads m_iUnk44 at model + 0x18
 class TSkeletonInstance;
 
 // A model instance (its unit, game/Unk7F055728.cpp, is not decompiled yet).
-// It is reference counted (the count at 0; TRef<AModelInstance> holds it) and
-// has one virtual function, its destructor (fn_7F05BB40, the only entry of
+// It is reference counted (TRefCounted, the count at 0; TRef<AModelInstance>
+// holds it: the destructor sets the count to -1 after the emitter's) and
+// has one virtual function, its destructor (the only entry of
 // its vtable lbl_8004F450). The class itself introduces the virtual, so GCC
 // puts the vtable pointer after its data, at 0xB8: `delete pModel` reads it
-// there with no offset (fn_7F05B9F8, the constructor, stores it at 0xB8).
-class AModelInstance {
+// there with no offset (the constructor stores it at 0xB8).
+class AModelInstance : public TRefCounted {
 public:
-    AModelInstance(TUnk7F022F6C *a_pUnk18, TUnk7F2A7624 *a_pTransform, TINT a_iUnk) __asm__("fn_7F05B9F8");
+    AModelInstance(TUnk7F022F6C *a_pUnk18, TUnk7F2A7624 *a_pTransform, TINT a_iUnk);
     virtual ~AModelInstance();
 
-    TINT IncRefCount() { return m_iRefCount++; }
-    TINT DecRefCount() { return --m_iRefCount; }
     // What TRef<AModelInstance> calls when the count reaches 0.
     void Delete() { delete this; }
 
-    TINT m_iRefCount;       // 0x0
     TUnk7F2A7624 *m_pUnk04; // 0x4: the transform object a bone matrix is read from
     TGenericEmitter m_oEmitter8; // 0x8..0x13: AActor listens to this
     // 0x14: flag bits. A signed byte: clearing a bit (`&= ~8`) then gives the

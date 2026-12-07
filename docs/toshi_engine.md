@@ -141,10 +141,12 @@ When replacing a stub with real source:
 ## Counted models: `AModelInstance` and `TRef`
 
 `AModelInstance` (`include/game/AModelInstance.h`, unit `game/Unk7F055728.cpp`)
-is a plain class with one virtual function — its destructor (`fn_7F05BB40`,
-vtable `lbl_8004F450`). Because it introduces the virtual, GCC 2.95 puts its
-vptr after its data at `0xB8` (`delete pModel` reads `lwz r9, 0xB8(r11)`), and
-its refcount sits at offset `0`.
+derives from `TRefCounted` (its count at offset `0`; the constructor's first
+store is 0 and the destructor's last store is -1, after the member
+destructors) and has one virtual function, its destructor
+(`_._14AModelInstance`, vtable `_vt.14AModelInstance`). Because the class
+itself introduces the virtual, GCC 2.95 puts its vptr after its data at `0xB8`
+(`delete pModel` reads `lwz r9, 0xB8(r11)`).
 
 Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`):
 - Its destructor assigns null (`*this = TNULL`): the original stores `0` and

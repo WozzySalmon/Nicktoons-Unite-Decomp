@@ -1567,7 +1567,7 @@ TUnk7F05ABDC::TUnk7F05ABDC(TINT a_iFromFile, const TString8 &a_rPath, const TStr
     m_iUnk50 = a_iFromFile;
     m_vUnk2C = TVector3::VEC_ZERO;
     m_vUnk38 = TVector3::VEC_ZERO;
-    m_iUnk44 = 0;
+    m_pCollision = TNULL;
     m_iUnk48 = 0;
     if (a_iFromFile == 0) {
         m_pModel = Unk7F05B034(a_rPath);
@@ -1599,7 +1599,7 @@ TUnk7F05ABDC::TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath)
     m_vUnk2C = TVector3::VEC_ZERO;
     m_vUnk38 = TVector3::VEC_ZERO;
     m_iUnk50 = 0;
-    m_iUnk44 = 0;
+    m_pCollision = TNULL;
     m_iUnk48 = 0;
     m_iUnk4C = 0;
     m_pModel = Unk7F05AFAC(a_pFile, a_rPath);
@@ -1607,21 +1607,14 @@ TUnk7F05ABDC::TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath)
     Unk7F05AF44();
 }
 
-class TUnk7F0674Entity {
-public:
-    TUnk7F0674Entity() __asm__("fn_7F067434");
-    TUINT8 m_aUnk00[0x94];
-};
-void Unk7F0674F8(TUnk7F0674Entity *a_pEntity, TINT a_iModel) __asm__("Unk7F0674F8__12TUnk7F067434P6TModel");
-
-// Makes the 0x94-byte collision entity if the model has any collision data.
-void TUnk7F05ABDC::Unk7F05AF44()
+// Makes the 0x94-byte collision set if the model has any collision data.
+TBOOL TUnk7F05ABDC::Unk7F05AF44()
 {
     if (*(TINT *)((TUINT8 *)*(TINT **)m_pModel + 0xD0) > 0) {
-        TUnk7F0674Entity *pEntity = new TUnk7F0674Entity;
-        m_iUnk44 = (TINT)pEntity;
-        Unk7F0674F8(pEntity, *(TINT *)m_pModel);
+        m_pCollision = new TUnk7F067434;
+        m_pCollision->Unk7F0674F8(*(void **)m_pModel);
     }
+    return TFALSE;
 }
 
 // Updates and draws every instance of the model.
@@ -1695,8 +1688,8 @@ void TUnk7F05ABDC::Unk7F05B290(AModelInstance *a_pInstance)
 // the model.
 TUnk7F05ABDC::~TUnk7F05ABDC()
 {
-    if (m_iUnk44 != 0)
-        delete (TUnk7F0674Entity *)m_iUnk44;
+    if (m_pCollision != TNULL)
+        delete m_pCollision;
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     Unk7F2BA138(TRenderInterface::ms_pSingleton);
     if (m_pModel)
@@ -1720,37 +1713,12 @@ void Unk7F05B9B0(TUnk7F053798 *a_pViewfinder, TUnk7F054400 *a_pObject)
 
 // The model instance's constructor: the defaults of its transform state and
 // the hook it leaves in the transform object.
-AModelInstance::AModelInstance(TUnk7F022F6C *a_pUnk18, TUnk7F2A7624 *a_pTransform, TINT a_iUnk) : m_oEmitter8(this)
+AModelInstance::AModelInstance(TUnk7F022F6C *a_pUnk18, TUnk7F2A7624 *a_pTransform, TINT a_iUnk)
+    : m_pUnk04(a_pTransform), m_oEmitter8(this), m_uiUnk14(0), m_pUnk18(a_pUnk18),
+      m_vUnk20(1.0f, 1.0f, 1.0f, 1.0f), m_fUnk30(0.0f), m_vUnk40(0.0f, 0.0f, 0.0f, 0.0f),
+      m_vUnk50(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk60(0.0f, 0.0f, 0.0f, 1.0f),
+      m_vUnk70(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk80(0.0f, 0.0f, 0.0f, 1.0f)
 {
-    m_iRefCount = 0;
-    m_pUnk04 = a_pTransform;
-    m_vUnk20.x = 1.0f;
-    m_pUnk18 = a_pUnk18;
-    m_uiUnk14 = 0;
-    m_vUnk20.y = 1.0f;
-    m_vUnk20.z = 1.0f;
-    m_vUnk20.w = 1.0f;
-    m_fUnk30 = 0.0f;
-    m_vUnk40.x = 0.0f;
-    m_vUnk40.w = 0.0f;
-    m_vUnk40.y = 0.0f;
-    m_vUnk40.z = 0.0f;
-    m_vUnk50.x = 0.0f;
-    m_vUnk50.w = 1.0f;
-    m_vUnk50.y = 0.0f;
-    m_vUnk50.z = 0.0f;
-    m_vUnk60.x = 0.0f;
-    m_vUnk60.w = 1.0f;
-    m_vUnk60.y = 0.0f;
-    m_vUnk60.z = 0.0f;
-    m_vUnk70.x = 0.0f;
-    m_vUnk70.w = 1.0f;
-    m_vUnk70.y = 0.0f;
-    m_vUnk70.z = 0.0f;
-    m_vUnk80.x = 0.0f;
-    m_vUnk80.w = 1.0f;
-    m_vUnk80.y = 0.0f;
-    m_vUnk80.z = 0.0f;
     m_aiUnk98[0] = 0;
     m_aiUnk98[1] = 0;
     m_aiUnk98[2] = 0;
@@ -1764,17 +1732,16 @@ AModelInstance::AModelInstance(TUnk7F022F6C *a_pUnk18, TUnk7F2A7624 *a_pTransfor
     m_pUnk90 = &m_vUnk20;
     m_pUnk94 = this;
     TUINT8 *pHook = (TUINT8 *)m_pUnk04->m_pUnk04;
-    *(TVector4 ***)(pHook + 0x10) = (TVector4 **)&m_pUnk90;
     *(void **)(pHook + 0xC) = (void *)Unk7F05B9B0;
+    *(TVector4 ***)(pHook + 0x10) = (TVector4 **)&m_pUnk90;
 }
 
-// The destructor: deletes the transform object. (The original's count is
-// set to -1 after the emitter is gone, as TRefCounted's destructor does.)
+// The destructor: deletes the transform object. TRefCounted's destructor
+// then sets the count to -1, after the emitter's.
 AModelInstance::~AModelInstance()
 {
     ((TUnk7F2A40E0 *)m_pUnk04)->Delete();
     m_pUnk04 = TNULL;
-    m_iRefCount = -1;
 }
 
 // The transform object's skeleton data, two and three pointers deep.
