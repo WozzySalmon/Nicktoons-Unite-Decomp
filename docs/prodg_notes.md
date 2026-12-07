@@ -1680,3 +1680,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   B(); Tail(p); return x;`. With `p` one variable for both paths
   (`mr r8,r10` on the found path), GCC merges the tails; two variables
   leave two copies (particle manager's `Unk7F21E884`).
+- **A search loop with an early exit: inline with `return`, not `break`.**
+  `for (TUINT8 i = 0; i <= 3; i++) if (a[i] == x) { a[i] = y; break; }`
+  written in the function makes GCC peel the first test (`lbz off(rThis)`
+  before the loop, indexed loads after). The same loop in an inline member
+  that `return`s instead of `break`ing compiles as one plain loop
+  (`lbzx` from index 0), as the original has (Nicktoons Unite!
+  `TUnk80195D14::ReplaceUnk2DC`).
+- **A counted fill loop written forwards comes out backwards.**
+  `for (TINT i = 0; i < 4; i++) a[i] = 4;` on a member array compiles to a
+  `bdnz` loop that starts at the last element and steps down
+  (`addi r9,rBase,3; stb; subi r9,r9,1`); a loop written backwards gives an
+  indexed store instead.
