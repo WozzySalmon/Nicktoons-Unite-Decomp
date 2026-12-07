@@ -113,13 +113,8 @@ AAIBehaviour *AGhostSchedule::Unk7F0DAF6C()
 
 void AGhostSchedule::InitialiseClass()
 {
-#if VARIANT == 0
     const void *pList = s_aiUnkTasks;
     g_oUnk801288B0.m_iUnk0 = 0x30;
-#else
-    g_oUnk801288B0.m_iUnk0 = 0x30;
-    const void *pList = s_aiUnkTasks;
-#endif
     g_oUnk801288B0.Get(0x30)->Unk7F1C27E4(0x30, s_aAGhostScheduleSwingAttackTasks, 5, pList, 0xB, "GHOSTSCHEDULE_SwingAttack");
     g_oUnk801288B0.Get(0x31)->Unk7F1C27E4(0x31, s_aAGhostScheduleChargeAttackTasks, 3, pList, 0xB, "GHOSTSCHEDULE_ChargeAttack");
     g_oUnk801288B0.Get(0x32)->Unk7F1C27E4(0x32, s_aAGhostScheduleSideStepTasks, 2, s_aiSideStepTasks, 9, "GHOSTSCHEDULE_SideStep");
