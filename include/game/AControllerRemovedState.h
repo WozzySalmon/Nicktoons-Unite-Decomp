@@ -46,8 +46,27 @@ struct TUnk7F013228Node {
 // null check and without a second constructor symbol.
 // The two-word controller records in the state's list at 0x2C8.
 struct TUnk7F013FCC {
+    TUnk7F013FCC(TInputDeviceController *a_pDevice, TINT a_iUnk) : m_pDevice(a_pDevice), m_iUnk04(a_iUnk) {}
+
     TInputDeviceController *m_pDevice; // 0x0
     TINT m_iUnk04;                     // 0x4
+};
+
+// The state's list of up to 10 record pointers at 0x2C8: the index of the
+// last item (-1 when empty), then the pointers. Its three functions are at
+// the end of the state's unit, after AddController. The items are untyped
+// pointers: AddController's record goes through a temporary (a conversion
+// to void *) before PushBack, and the list's address is taken before the
+// `new` in PushBack's argument.
+class TUnk7F013FC0List {
+public:
+    TINT Size() const;
+    void *&At(TINT a_iIndex);
+    // Past the 10th item only the index moves.
+    void PushBack(void *const &a_rpItem);
+
+    TINT m_iLast;          // 0x0
+    void *m_apItems[10];   // 0x4
 };
 
 // The state shown while a controller is missing (0x2F4 bytes). The
@@ -89,8 +108,7 @@ public:
     TUINT8 m_aUnk6A[0x256];       // 0x6A..0x2BF
     TINT m_iUnk2C0;               // 0x2C0
     TINT m_iUnk2C4;               // 0x2C4
-    TINT m_iUnk2C8;               // 0x2C8: number of controller records - 1
-    TUnk7F013FCC m_aRecords[5];   // 0x2CC: 5 * 8 = 0x28
+    TUnk7F013FC0List m_oRecords;  // 0x2C8
 };
 
 inline TBOOL AControllerRemovedState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent) { return TTRUE; }
@@ -107,9 +125,6 @@ TUnkCommand Unk7F013154(TInputDevice *a_pDevice);
 void Unk7F013228();
 void Unk7F0132AC(TINT a_iController);
 void Unk7F0132FC(TObject *a_pDevice);
-TINT Unk7F013FC0(TINT *a_pCount);
-void **Unk7F013FCC(void **a_pRecords, TINT a_iIndex);
-void Unk7F013FDC(TINT *a_pCount, void **a_pValue);
 void *Unk7F013368(void *a_pOut, void *a_pHead);
 void Unk7F013378(TUnk7F013228Node **a_pOut, TUnk7F013228Node *a_pEnd);
 

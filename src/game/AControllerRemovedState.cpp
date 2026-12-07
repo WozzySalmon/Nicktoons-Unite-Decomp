@@ -30,7 +30,7 @@ TObject *AControllerRemovedState::CreateTObject()
     AControllerRemovedState *pState =
         (AControllerRemovedState *)TMalloc(sizeof(AControllerRemovedState), TNULL, TNULL, -1);
     new (pState) AGameState();
-    pState->m_iUnk2C8 = -1;
+    pState->m_oRecords.m_iLast = -1;
         return pState;
 }
 
@@ -39,7 +39,7 @@ TObject *AControllerRemovedState::CreateTObjectInPlace(void *a_pPtr)
     if (a_pPtr != TNULL) {
         AControllerRemovedState *pState = (AControllerRemovedState *)a_pPtr;
         new (pState) AGameState();
-        pState->m_iUnk2C8 = -1;
+        pState->m_oRecords.m_iLast = -1;
             }
     return (TObject *)a_pPtr;
 }
@@ -48,7 +48,7 @@ AControllerRemovedState::AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnk60 = a_iUnk1;
     m_iUnk2C0 = a_iUnk2;
-    m_iUnk2C8 = -1;
+    m_oRecords.m_iLast = -1;
     m_pUnk58 = TNULL;
     m_pUnk5C = TNULL;
     m_iUnk64 = 0;
@@ -58,57 +58,53 @@ AControllerRemovedState::AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2)
 
 AControllerRemovedState::~AControllerRemovedState()
 {
-    TINT *pRecords = &m_iUnk2C8;
-    TINT i = 0;
-    while (i < Unk7F013FC0(pRecords)) {
-        TFree(*Unk7F013FCC((void **)pRecords, i));
-        i++;
-    }
+    for (TINT i = 0; i < m_oRecords.Size(); i++)
+        TFree(m_oRecords.At(i));
 }
 
 TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    TBOOL bChanged = TFALSE;
-    TUnk7F013FCC *pChosen = TNULL;
-    TINT iState = 0;
-    TUnk7F013FCC *pRecords = m_aRecords;
     if (m_iUnk60 == 1) {
+        TBOOL bFound = TFALSE;
+        TInputDeviceController *pDevice = TNULL;
+        TINT iState = 0;
         TINT iValid = 0;
-        for (TINT i = 0; i < m_iUnk2C8 + 1; i++)
-            if (pRecords[i].m_iUnk04 != 0)
+        for (TINT i = 0; i < m_oRecords.Size(); i++) {
+            if (static_cast<TUnk7F013FCC *>(m_oRecords.At(i))->m_iUnk04 != 0)
                 iValid++;
-        if (iValid > 1) {
-            for (TINT i = 0; i < m_iUnk2C8 + 1; i++) {
-                TUnk7F013FCC *pRecord = &pRecords[i];
-                if (pRecord->m_pDevice != TNULL) {
-                    TINT iArg = 0;
-                    if (pRecord->m_iUnk04 != 0)
-                        iArg = Unk7F013E48(pRecord->m_pDevice);
-                    if (pRecord->m_pDevice->IsEnabled() == 0 || iArg > 0) {
-                        bChanged = TTRUE;
-                        pChosen = pRecord;
-                        iState = pRecord->m_iUnk04;
-                        break;
-                    }
+        }
+        for (TINT i = 0; i < m_oRecords.Size(); i++) {
+            pDevice = static_cast<TUnk7F013FCC *>(m_oRecords.At(i))->m_pDevice;
+            iState = static_cast<TUnk7F013FCC *>(m_oRecords.At(i))->m_iUnk04;
+            if (pDevice != TNULL) {
+                TBOOL bUnk = TFALSE;
+                if (iState != 0)
+                    bUnk = Unk7F013E48(pDevice) == 0;
+                if (!pDevice->IsEnabled() || (bUnk && iValid > 1)) {
+                    bFound = TTRUE;
+                    Unk7F013DD0(pDevice);
+                    break;
                 }
             }
         }
-        if (bChanged == TTRUE) {
-            TINT iValue = Unk7F013E50(pChosen->m_pDevice);
-            if (iState == 0 || Unk7F013E58(iValue) == 0)
-                Unk7F013E60(iValue);
-            else
-                Unk7F013E98(iValue, Unk7F013DD0(pChosen->m_pDevice), iState);
-            m_pUnk58->SetFlag(1, TTRUE);
-            return AGameState::OnUpdate(a_fDeltaTime);
+        if (!bFound) {
+            Unk7F013AA0();
+            return TTRUE;
         }
+        TINT iValue = Unk7F013E50(pDevice);
+        if (iState != 0 && Unk7F013E58(iValue) == 0)
+            Unk7F013E60(iValue);
+        else
+            Unk7F013E98(iValue, Unk7F013DD0(pDevice), iState);
+        m_pUnk58->SetFlag(1, TTRUE);
+    } else {
+        if (TUnk801956A0::ms_pSingleton->Unk7F027FD4() > 0) {
+            Unk7F013AA0();
+            return TTRUE;
+        }
+        m_pUnk58->SetFlag(1, TTRUE);
+        Unk7F013F00();
     }
-    if (TUnk801956A0::ms_pSingleton->Unk7F027FD4() > 0) {
-        Unk7F013AA0();
-        return TTRUE;
-    }
-    m_pUnk58->SetFlag(1, TTRUE);
-    Unk7F013F00();
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
@@ -200,28 +196,23 @@ TINT AControllerRemovedState::Unk7F013DD0(TInputDeviceController *a_pDevice)
 void AControllerRemovedState::AddController(TInputDeviceController *a_pDevice)
 {
     TINT iValue = Unk7F013E48(a_pDevice);
-    TINT *pRecords = &m_iUnk2C8;
-    TUnk7F013FCC *pRecord = (TUnk7F013FCC *)TMalloc(8);
-    pRecord->m_iUnk04 = iValue;
-    pRecord->m_pDevice = a_pDevice;
-    Unk7F013FDC(pRecords, (void **)&pRecord);
+    m_oRecords.PushBack(new TUnk7F013FCC(a_pDevice, iValue));
     Unk7F013E50(a_pDevice);
 }
 
-TINT Unk7F013FC0(TINT *a_pCount)
+TINT TUnk7F013FC0List::Size() const
 {
-    return *a_pCount + 1;
+    return m_iLast + 1;
 }
 
-void **Unk7F013FCC(void **a_pRecords, TINT a_iIndex)
+void *&TUnk7F013FC0List::At(TINT a_iIndex)
 {
-    return a_pRecords + 1 + a_iIndex;
+    return m_apItems[a_iIndex];
 }
 
-void Unk7F013FDC(TINT *a_pCount, void **a_pValue)
+void TUnk7F013FC0List::PushBack(void *const &a_rpItem)
 {
-    *a_pCount = *a_pCount + 1;
-    TINT iCount = *a_pCount;
-    if (iCount <= 9)
-        ((void **)(a_pCount + 1))[iCount] = *a_pValue;
+    m_iLast++;
+    if (m_iLast <= 9)
+        m_apItems[m_iLast] = a_rpItem;
 }

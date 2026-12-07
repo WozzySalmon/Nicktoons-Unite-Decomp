@@ -17173,3 +17173,13 @@ original's order. Not changed:
   empty `do {} while (0)`, which is what OpenBarnyard's release `TASSERT`
   expands to (`Toshi/Defines.h`). Not used, since `do {} while (0)` is banned
   here; the `continue` form and an IsExactly read don't fix it.
+- `game/AControllerRemovedState.cpp`: the record list at 0x2C8 is
+  `TUnk7F013FC0List` (last index, -1 when empty, then 10 `void *` items),
+  with Size/At/PushBack at the end of the unit (renamed from the free
+  functions `Unk7F013FC0__FPi`, `Unk7F013FCC__FPPvi`, `Unk7F013FDC__FPiPPv`).
+  The items being `void *` is what makes AddController's
+  `m_oRecords.PushBack(new TUnk7F013FCC(a_pDevice, iValue))` pass its record
+  through a temporary, as the original does; the `new` inside the argument
+  takes the list's address first. OnUpdate, the destructor and AddController
+  match. TUnk801956A0::Unk7F027FD4 is a normal member (the caller passes the
+  singleton), though its own body doesn't use `this`.

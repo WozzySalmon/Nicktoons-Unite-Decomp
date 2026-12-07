@@ -97,7 +97,8 @@ public:
     TBOOL Unk7F027F20(TUINT a_uiIndex) const;
     void Unk7F027F50(TINT a_iUnk, TUINT a_uiIndex);
     TInputDevice *Unk7F027F8C() const;
-    static TINT Unk7F027FD4();
+    // Counts the enabled GameCube controllers (`this` is not used).
+    TINT Unk7F027FD4();
 
     static TINT ms_iUnk00;
     static TINT ms_iUnk04;
