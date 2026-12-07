@@ -18398,3 +18398,23 @@ copies differ and are not merged (75-85 instructions).
 - Case 0xF's two fall-backs to `AAISchedule::Unk7F1C0358` are one call after
   an `if (GetSchedule() == 1) { ... }` block; returning early from
   `!= 1` gives a second copy with `li r4, 0xF`.
+
+### APlayerSchedule slot 16 (Unk7F1C0EC0): 630 of 630, 7 differ
+
+- Rewritten from the original's case tree (order 0x11, 0x12, 0x14, 0x13,
+  0x15, 0x10, 6, 0xBC, 0xBD, 0x16, 1, 0x17, default). The behaviour pointer
+  is read into a local before the switch (`pBehaviour`, used by 0x11, 0x14, 6
+  and 0x16); other uses read `m_pUnk20` again. Failing paths `break` to a final
+  `return TFALSE`.
+- Fixes to the old draft: 0x13 calls the player's slot 95 with 0 and slot 153
+  with (0, the behaviour's target) (the draft called slots 94 and 151 with no
+  arguments); 0x17 calls slot 150 with (0, 0) and returns its result as a
+  bool; 0x11 returns false when the navigator call fails.
+- Forms that mattered: 0xBC's other node is an `if/else` (not "start with A,
+  swap to B"); case 1's direction is `TVector4 v; v = TVector4::VEC_POSZ;`
+  inside the loop; the goal is passed straight into `Unk7F1BD1FC` with the
+  owner in a local declared just before (loads owner and navigator before the
+  `Multiply` call).
+- Left: the copy of `vDirection * fRadius` into its return slot uses r9/r10/r8
+  where the original has r10/r8/r9 (7 instructions). Tried: a navigator local,
+  a named offset, a bool local, a position reference, `? TTRUE : TFALSE`.
