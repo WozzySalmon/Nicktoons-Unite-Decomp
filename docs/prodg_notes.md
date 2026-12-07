@@ -1873,3 +1873,27 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   the constructor the branch folds early and the scheduler mixes the two
   arrays' stores. Nicktoons Unite!'s HUD manager (TUnk80195DE0: its
   destructor matched once the icon items had both).
+
+## Struct copies into locals, and loop counters
+
+- **Copy-initialising a local struct from a reference stores through the
+  local's address.** `TVector3 v = m.AsBasisVector4(i).AsVector3();` (the
+  implicit copy constructor, so `&v` is taken) copies the first word to
+  `off(r1)` and the rest through a register holding `r1+off`, and makes `v`
+  addressable for the rest of the function. Copied from a by-value return
+  (`static inline TVector3 Row(...) { return ...; }`,
+  `TVector3 GetPosition() const { return m_vPosition; }`), all words go to
+  `off(r1)` directly. Binding the local to a `const T &` (an `operator-=`
+  or other inline taking a reference) has the same effect as the copy
+  constructor; write those uses per component.
+- **An inline iterator's copy constructor decides whether a by-value
+  argument stays in memory.** With a member-by-member copy constructor the
+  result of an inlined search is stored straight into the by-value
+  argument's slot and the argument is read back from memory; with the
+  implicit (block) copy GCC moves it through registers. Changing a shared
+  iterator this way changes every user's code, so give the one container
+  its own iterator class (Nicktoons Unite!'s floating-number HUD array).
+- **A `for` loop with its own counter is turned into `mtctr`/`bdnz`; a
+  counter shared with the function's other loops (`TINT i;` at the top,
+  `for (i = 0; i < n; i++)`) is reversed into `subic. rN,rN,1; bne`
+  instead.**
