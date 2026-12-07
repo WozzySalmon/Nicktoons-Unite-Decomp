@@ -17197,3 +17197,17 @@ original's order. Not changed:
   Unk7F013DD0 after OnRemoval), OnInsertion's empty text is `L""` (the
   4-byte lbl_80045BCC), and the two identical getters at 0x7F013E48 and
   0x7F013E50 now carry their own addresses' names (they were swapped).
+- The props' class lists (TUnk7F153840Vector) are `T2DynamicVector<const
+  TClass *>` (`include/game/TClassVector.h`, typedef `TClassVector`): the
+  template's Clear, PushBack, Size and destructor at 0x7F1533C4..0x7F153840
+  and IsEmpty in the trigger's unit verify as the template's instances, and
+  the users read items with `At(i)` (index-first `lwzx`; `operator[]` swaps
+  the registers). Linking game/APropTrigger.cpp is still blocked: the
+  original trigger unit has its own 0x18-byte copy of the vector's vtable at
+  0x80082730 (`lbl_80082730`, split off `_vt.12APropTrigger.7TObject`, which
+  is 0x28), whose slot points at the travelator unit's global destructor.
+  ProDG here either emits no vtable (not chosen from the repository) or, when
+  chosen, a vtable plus a local copy of the in-class destructor (0x70 bytes
+  too many). Five other template vectors have such per-unit vtable copies in
+  the original (TString8, TUnk7F1F6A94, AAINode *, ANTCharEntity *,
+  ANTWorldEntity *), all in units not yet linked.

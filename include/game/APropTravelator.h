@@ -135,7 +135,7 @@ public:
     TINT m_iUnk130;                    // 0x130: "TriggerBy" mode
     TINT m_iUnk134;                    // 0x134: "CanTrigger" mode
     TUnk7F1537D0Vector m_oEntries;     // 0x138
-    TUnk7F153840Vector m_oClasses;     // 0x150
+    TClassVector m_oClasses;     // 0x150
     TUINT8 m_aUnk168[8];               // 0x168..0x16F
 };
 

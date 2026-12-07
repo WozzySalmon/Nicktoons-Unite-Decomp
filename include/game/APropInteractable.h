@@ -121,7 +121,7 @@ public:
     void Unk7F164210(TFLOAT a_fDeltaTime) __asm__("fn_7F164210");
     void Unk7F164960(TFLOAT a_fDeltaTime) __asm__("fn_7F164960");
     TBOOL Unk7F1657C0(TObject *a_pObject);
-    TBOOL Unk7F167960(TObject *a_pObject, TUnk7F153840Vector *a_pList);
+    TBOOL Unk7F167960(TObject *a_pObject, TClassVector *a_pList);
     // Throws m_iUnk244 pickups of kind m_iUnk246 towards the player a_pUnk
     // stands for.
     void Unk7F165860(TINT a_iUnk) __asm__("fn_7F165860");
@@ -193,10 +193,10 @@ public:
     TINT m_iUnk248; // 0x248
     TPString8 m_strPickupTarget24C; // 0x24C, "PickupTarget"
     ANTWorldEntity *m_pUnk250; // 0x250: the entity named by "PickupTarget"
-    TUnk7F153840Vector m_oClasses254; // 0x254, "CanTriggerOnTouch"
-    TUnk7F153840Vector m_oClasses26C; // 0x26C, "CanTriggerOnSpecialAttack"
-    TUnk7F153840Vector m_oClasses284; // 0x284, "CanDamageOnAttack"
-    TUnk7F153840Vector m_oClasses29C; // 0x29C, "CanAnimateOnAttack"
+    TClassVector m_oClasses254; // 0x254, "CanTriggerOnTouch"
+    TClassVector m_oClasses26C; // 0x26C, "CanTriggerOnSpecialAttack"
+    TClassVector m_oClasses284; // 0x284, "CanDamageOnAttack"
+    TClassVector m_oClasses29C; // 0x29C, "CanAnimateOnAttack"
     TINT m_iUnk2B4; // 0x2B4, "CauseDamageOnTouch"
     TFLOAT m_fUnk2B8; // 0x2B8
     TINT16 m_iUnk2BC; // 0x2BC: number of random animations

@@ -247,7 +247,7 @@ TBOOL APropTravelator::Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_
 TBOOL APropTravelator::Unk7F153320(TObject &a_rObject)
 {
     for (TINT i = 0; i < m_oClasses.Size(); i++) {
-        const TClass *pClass = m_oClasses.Data()[i];
+        const TClass *pClass = m_oClasses.At(i);
         if (a_rObject.GetClass() == pClass)
             return TFALSE;
     }
@@ -258,13 +258,6 @@ void TUnk7F1537D0Vector::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++)
         (*this)[i].~TUnk7F153668Entry();
-    m_iNumElements = 0;
-}
-
-void TUnk7F153840Vector::Clear()
-{
-    for (TINT i = 0; i < m_iNumElements; i++) {
-    }
     m_iNumElements = 0;
 }
 
@@ -287,15 +280,6 @@ void TUnk7F1538B0Vector::PushBack(const TVector4 &a_rValue)
 TINT TUnk7F1538B0Vector::Size() const
 {
     return m_iNumElements;
-}
-
-void TUnk7F153840Vector::PushBack(const TClass *const &a_rValue)
-{
-    Grow(1, sizeof(const TClass *));
-    const TClass **pValue = (const TClass **)(m_iNumElements * sizeof(const TClass *) + (TUINT)m_poElements);
-    if (pValue != TNULL)
-        *pValue = a_rValue;
-    m_iNumElements++;
 }
 
 TINT TUnk7F1537D0Vector::Size() const
@@ -353,8 +337,4 @@ void TUnk7F1537D0Vector::PushBack(const TUnk7F153668Entry &a_rValue)
     m_iNumElements++;
 }
 
-TINT TUnk7F153840Vector::Size() const
-{
-    return m_iNumElements;
-}
 

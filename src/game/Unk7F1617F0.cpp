@@ -809,14 +809,14 @@ void APropInteractable::Unk7F08461C(TINT a_iUnk)
 
 // (Not matched: the original's "found" jumps to the empty list's
 // bFound = TTRUE; a `goto` past the loop gives that, `break` doesn't.)
-TBOOL APropInteractable::Unk7F167960(TObject *a_pObject, TUnk7F153840Vector *a_pList)
+TBOOL APropInteractable::Unk7F167960(TObject *a_pObject, TClassVector *a_pList)
 {
     TBOOL bFound = TFALSE;
     if (a_pList->IsEmpty()) {
         bFound = TTRUE;
     } else {
         for (TINT i = 0; i < a_pList->Size(); i++) {
-            const TClass *pClass = a_pList->Data()[i];
+            const TClass *pClass = a_pList->At(i);
             if (a_pObject->GetClass() == pClass) {
                 bFound = TTRUE;
                 break;
@@ -858,7 +858,7 @@ void APropInteractable::Unk7F166B04()
         bSound = TTRUE;
     }
     for (TINT i = 0; i < m_oClasses284.Size(); i++) {
-        if (m_oClasses284.Data()[i]->IsA(&AProjectileGhostWail::ms_oClass)) {
+        if (m_oClasses284.At(i)->IsA(&AProjectileGhostWail::ms_oClass)) {
             ASoundManager::ms_pSingleton->Unk7F03CE84(0x81, m_vTranslation.AsVector3(), -1.0f);
             bSound = TTRUE;
         }

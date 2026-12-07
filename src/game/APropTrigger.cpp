@@ -113,12 +113,12 @@ TBOOL APropTrigger::Unk7F153FCC(TObject &a_rObject)
         for (TINT i = 0; i < m_oClasses.Size(); i++) {
             // A character also counts when the object at its 0x2B8 is of
             // the class.
-            if (!a_rObject.IsExactly(m_oClasses.Data()[i])) {
+            if (!a_rObject.IsExactly(m_oClasses.At(i))) {
                 if (!a_rObject.IsA(&ANTCharEntity::ms_oClass))
                     continue;
                 ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);
                 if (rChar.m_iUnk2B4 == 0 ||
-                    !reinterpret_cast<ANTCharEntity *>(rChar.m_pUnk2B8)->IsExactly(m_oClasses.Data()[i]))
+                    !reinterpret_cast<ANTCharEntity *>(rChar.m_pUnk2B8)->IsExactly(m_oClasses.At(i)))
                     continue;
             }
             bFound = TTRUE;
@@ -126,11 +126,6 @@ TBOOL APropTrigger::Unk7F153FCC(TObject &a_rObject)
         }
     }
     return bFound;
-}
-
-TBOOL TUnk7F153840Vector::IsEmpty() const
-{
-    return m_iNumElements == 0;
 }
 
 // The original's linker removed an inline member of this class, leaving its
