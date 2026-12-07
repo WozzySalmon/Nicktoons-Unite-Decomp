@@ -5,6 +5,7 @@
 #include "toshi/TGUIPropertySpec.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TArray.h"
+#include "toshi/TSortedArray.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TObject.h"
 
@@ -16,6 +17,8 @@
 class TGUIDeserialisable : public TObject {
 public:
     typedef TArray<TGUIPropertySpec *> PropertySet;
+    // The ordered set is the same array kept sorted by name.
+    typedef TSortedArray<TGUIPropertySpec *, TGUIPropertySpec::SortResults> OrderedPropertySet;
 
     TDECLARE_CLASS();
 
@@ -53,7 +56,7 @@ public:
 
     // OpenBarnyard's names (the game calls them from class static initialisers).
     static void CreatePropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet, const PropertySet &a_rcSpecs);
-    static void AddPropertySpec(PropertySet *a_pSet, PropertySet *a_pOrderedSet, TGUIPropertySpec *a_pSpec) TSTRIPPED;
+    static void AddPropertySpec(PropertySet *&a_pSet, PropertySet *&a_pOrderedSet, TGUIPropertySpec *a_pSpec) TSTRIPPED;
     static void DestroyPropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet);
 
     // The class's own "type" string (a TPString8Static, created in the static
@@ -79,33 +82,10 @@ inline void TGUIDeserialisable::DestroyPropertySets(PropertySet *&a_rpSet, Prope
     a_rpSet = TNULL;
 }
 
-inline void TGUIDeserialisable::AddPropertySpec(PropertySet *a_pSet, PropertySet *a_pOrderedSet, TGUIPropertySpec *a_pSpec)
+inline void TGUIDeserialisable::AddPropertySpec(PropertySet *&a_pSet, PropertySet *&a_pOrderedSet, TGUIPropertySpec *a_pSpec)
 {
     a_pSet->Push(a_pSpec);
-
-    TGUIPropertySpec::Comparator oComparator;
-    TINT iLow = 0;
-    TINT iHigh = a_pOrderedSet->Size() - 1;
-
-    while (iLow <= iHigh) {
-        TINT iMiddle = (iLow + iHigh) / 2;
-        TINT iCompare = oComparator((*a_pOrderedSet)[iMiddle], a_pSpec);
-
-        if (iCompare < 0) {
-            iHigh = iMiddle - 1;
-        }
-        else if (iCompare > 0) {
-            iLow = iMiddle + 1;
-        }
-        else {
-            iLow = iMiddle + 1;
-            while (iLow <= iHigh && oComparator((*a_pOrderedSet)[iLow], a_pSpec) == 0)
-                iLow++;
-            break;
-        }
-    }
-
-    a_pOrderedSet->InsertBefore(PropertySet::Iterator(iLow, a_pOrderedSet), a_pSpec);
+    static_cast<OrderedPropertySet *>(a_pOrderedSet)->Push(a_pSpec);
 }
 
 #endif

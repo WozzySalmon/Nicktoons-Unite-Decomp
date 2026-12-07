@@ -269,3 +269,11 @@ the twelve hint inserts of AAbilityPod's constructor.
   place up, all three loops sharing one counter; otherwise the items move up
   in place. The count is added in both branches.
 - The new item is stored through `(*this)[index]`.
+
+## GUI property sets
+
+`TGUIDeserialisable`'s ordered property set is a sorted array
+(`TSortedArray<TGUIPropertySpec *, TGUIPropertySpec::SortResults>`), not a
+hand-written binary search: `AddPropertySpec` pushes to the plain set and
+then `Push`es to the sorted one (`FindInsertionPoint` + `Insert`, inlined).
+The sets are passed by reference (`PropertySet *&`).

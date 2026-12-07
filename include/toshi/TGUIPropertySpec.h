@@ -46,6 +46,14 @@ public:
         }
     };
 
+    // The ordered property sets' sort (TSortedArray negates it): by name.
+    struct SortResults {
+        TINT operator()(TGUIPropertySpec *const &a_rpA, TGUIPropertySpec *const &a_rpB) const
+        {
+            return a_rpA->m_strName.CompareStrings(a_rpB->m_strName);
+        }
+    };
+
 public:
     // The constructors, destructor and assignment are defined with the
     // property specifications in game/Unk7F26546C.cpp.

@@ -105,7 +105,7 @@ public:
         }
     }
 
-    void Insert(Iterator a_itInsertBefore, const T &a_rcItem)
+    void Insert(const Iterator &a_itInsertBefore, const T &a_rcItem)
     {
         InsertGap(a_itInsertBefore.Index(), 1);
         (*this)[a_itInsertBefore.Index()] = a_rcItem;

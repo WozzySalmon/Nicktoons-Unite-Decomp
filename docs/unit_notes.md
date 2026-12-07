@@ -19455,3 +19455,19 @@ copies differ and are not merged (75-85 instructions).
     base spec's `operator=` plus the three accessors, not `m_pParameter`.
     `TGUIStyleParameterInfo::operator=` copies the spec with
     `*m_pSpec = *a_rOther.m_pSpec`.
+- GUI property sets (TGUIDeserialisable, TGUIStyle, TGUIWidget, TGUIWindow):
+  the ordered property set is a `TSortedArray<TGUIPropertySpec *,
+  TGUIPropertySpec::SortResults>` (`OrderedPropertySet`; `SortResults`
+  returns `CompareStrings` of the names, the array negates it). The inline
+  `AddPropertySpec(PropertySet *&, PropertySet *&, TGUIPropertySpec *)`
+  takes the two sets by reference (each is loaded only when used, after the
+  spec is made) and is `a_rpSet->Push(a_pSpec);
+  static_cast<OrderedPropertySet *>(a_rpOrderedSet)->Push(a_pSpec);`.
+  `TSortedArray::Insert` now takes its iterator by const reference (the
+  original reads the index for the store through the iterator's address).
+  `CreatePropertySets` verifies (was 74%); `InitialiseClass` went from 60% to
+  98% (TGUIStyle), 70% to 97% (TGUIWidget), 75% to 82% (TGUIWindow). No
+  other function changed. TGUIStyle's `InitialiseClass` makes each spec in
+  its own statement (`pSpec = new ...; AddPropertySpec(...)`, so the name
+  string is released before the insert) and counts the sort hint from 0
+  with `iSortHint++`.
