@@ -926,7 +926,7 @@ void Unk8003E508(void *a_pMatrix, TINT a_iUnk) __asm__("fn_8003E508");
 void Unk8003D93C(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003D93C");
 void Unk8003A6FC() __asm__("fn_8003A6FC");
 void Unk8003A720() __asm__("fn_8003A720");
-void Unk8003AF68(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003AF68");
+void Unk8003AF68(TUINT16 a_uiLeft, TUINT16 a_uiTop, TUINT16 a_uiWidth, TUINT16 a_uiHeight) __asm__("fn_8003AF68");
 void Unk8003B018(TUINT16 a_i0, TUINT16 a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003B018");
 void Unk8003B8C4(TINT a_i0, TINT a_i1) __asm__("fn_8003B8C4");
 void Unk8003C1F4(void *a_p0, TINT a_i1, TUINT16 a_i2, TUINT16 a_i3, TINT a_i4, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("fn_8003C1F4");
@@ -1004,6 +1004,97 @@ void TUnk7F0613D4::Unk06()
 {
 }
 
+// The settings of the screen copy (the loading screen turns it on): the four
+// optional blur passes and their offsets.
+extern TINT lbl_801958C0 __asm__("lbl_801958C0");
+extern TINT lbl_801958C4 __asm__("lbl_801958C4");
+extern TINT lbl_801958C8 __asm__("lbl_801958C8");
+extern TFLOAT lbl_801958CC __asm__("lbl_801958CC");
+extern TINT lbl_801958D0 __asm__("lbl_801958D0");
+extern TFLOAT lbl_801958D4 __asm__("lbl_801958D4");
+extern TINT lbl_801958D8 __asm__("lbl_801958D8");
+extern TFLOAT lbl_801958DC __asm__("lbl_801958DC");
+extern TINT lbl_801958E0 __asm__("lbl_801958E0");
+extern TFLOAT lbl_801958E4 __asm__("lbl_801958E4");
+// The texture region callback EndSKU replaces while it draws.
+extern void *lbl_80197354 __asm__("lbl_80197354");
+// The two texture objects of the screen's halves and their cache regions.
+extern TUINT8 lbl_80125740[2][0x20] __asm__("lbl_80125740");
+extern TUINT8 lbl_80125760[] __asm__("lbl_80125760");
+void *Unk8003CBD0(void *a_pCallback) __asm__("fn_8003CBD0");
+void Unk8003E050(TINT a_iUnk) __asm__("fn_8003E050");
+void Unk8003CBF8(void *a_pTexture, void *a_pRegion) __asm__("fn_8003CBF8");
+void Unk8003C60C(void *a_pTexture, void *a_pRegion, TINT a_iUnk) __asm__("fn_8003C60C");
+
+// Slot 3: copies the screen out in two halves, blurs it in up to four
+// smaller passes and draws it back.
+void TUnk7F0613D4::EndSKU()
+{
+    if (lbl_801958C0 != 0) {
+        m_iUnk530 = ((TINT)TOrderTable::Unk7F2B30A4(0x3C020) + 0x1F) & ~0x1F;
+        lbl_80197354 = Unk8003CBD0((void *)Unk7F06139C);
+        Unk8003A720();
+        Unk8003E050(1);
+        for (TINT i = 0; i < 2; i++) {
+            Unk8003AF68((TUINT16)i * 0xF0, 0, 0xF0, (TINT)(m_iHeight * 0.5f));
+            Unk8003B018(0xF0, (TINT)(m_iHeight * 0.5f), 6, 0);
+            Unk8003B8C4(m_iUnk530, 0);
+            Unk8003A6FC();
+            Unk8003C1F4(lbl_80125740[i], m_iUnk530, 0xF0, (TINT)(m_iHeight * 0.5f), 6, 0, 0, 0);
+            Unk8003C488(lbl_80125740[i], 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
+            Unk8003CBF8(lbl_80125740[i], lbl_801257E0 + i * 0x10);
+        }
+        Unk7F061CC8();
+        Unk7F0620B0(0, 0, 1);
+        Unk8003DFD0(1, 4, 0, 0xF);
+        if (lbl_801958C4 != 0) {
+            Unk7F061F18(1, 0xFF, 0.0f, 0.0f);
+            Unk8003CBD0(lbl_80197354);
+            Unk8003A67C();
+            TOrderTable::Unk7F2B30F8();
+            return;
+        }
+        for (TINT j = 0; j < 4; j++)
+            Unk7F061F18(j + 1, 0xFF, 0.0f, 0.0f);
+        Unk8003DFD0(1, 4, 1, 0xF);
+        if (lbl_801958C8 != 0) {
+            Unk7F0620B0(4, 1, 0);
+            Unk7F061F18(4, 0x7F, lbl_801958CC, 0.0f);
+            Unk7F061F18(4, 0x55, -lbl_801958CC, -lbl_801958CC);
+            Unk7F061F18(5, 0x3F, -lbl_801958CC, lbl_801958CC);
+        }
+        if (lbl_801958D0 != 0) {
+            Unk7F0620B0(4, 0, 0);
+            Unk7F061F18(3, 0x7F, lbl_801958D4, 0.0f);
+            Unk7F061F18(3, 0x55, -lbl_801958D4, -lbl_801958D4);
+            Unk7F061F18(3, 0x3F, -lbl_801958D4, lbl_801958D4);
+        }
+        if (lbl_801958D8 != 0) {
+            Unk7F0620B0(3, 0, 0);
+            Unk7F061F18(2, 0x7F, lbl_801958DC, 0.0f);
+            Unk7F061F18(2, 0x55, -lbl_801958DC, -lbl_801958DC);
+            Unk7F061F18(2, 0x3F, -lbl_801958DC, lbl_801958DC);
+        }
+        if (lbl_801958E0 != 0) {
+            Unk7F0620B0(2, 0, 0);
+            Unk7F061F18(1, 0x7F, lbl_801958E4, 0.0f);
+            Unk7F061F18(1, 0x55, -lbl_801958E4, -lbl_801958E4);
+            Unk7F061F18(1, 0x3F, -lbl_801958E4, lbl_801958E4);
+        }
+        Unk7F0620B0(1, 1, 0);
+        Unk8003DFD0(1, 1, 0, 0xF);
+        Unk8003C60C(lbl_80125740, lbl_801257E0, 0);
+        Unk7F061F68(0, 0, 0xF0, (TINT)(m_iHeight * 0.5f), 0xFF, 0.0f, 0.0f);
+        Unk8003C60C(lbl_80125760, lbl_801257F0, 0);
+        Unk7F061F68(0xF0, 0, 0xF0, (TINT)(m_iHeight * 0.5f), 0xFF, 0.0f, 0.0f);
+        Unk8003C788(m_aObjects[1], 0);
+        Unk8003DFD0(1, 1, 1, 0xF);
+        Unk7F061F68(0, 0, 0x280, m_iHeight, 0xFF, 0.0f, 0.0f);
+        Unk8003CBD0(lbl_80197354);
+        TOrderTable::Unk7F2B30F8();
+    }
+}
+
 void TUnk7F0613D4::Unk7F061CC8()
 {
     Unk8003AD0C(0);
@@ -1074,7 +1165,7 @@ void TUnk7F0613D4::Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeig
 #undef GX_VERTEX
 }
 
-void TUnk7F0613D4::Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode, TINT a_iUnk)
+void TUnk7F0613D4::Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode)
 {
     TINT iFormat = 5;
     TINT iWidth;
@@ -1091,7 +1182,7 @@ void TUnk7F0613D4::Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode, TINT
         iHeight = m_aiHeight[a_iIndex];
         iFlag = 0;
     }
-    Unk8003AF68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_iUnk);
+    Unk8003AF68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex]);
     Unk8003B018(iWidth, iHeight, iFormat, iFlag);
     Unk8003B8C4(m_iUnk530, 0);
     Unk8003A6FC();
