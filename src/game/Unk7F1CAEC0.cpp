@@ -463,6 +463,102 @@ TUnk7F1CD46C::~TUnk7F1CD46C()
     }
 }
 
+// 49 instructions differ in shape: the original's frame is 8 bytes smaller
+// (ours gets an unused slot when both the switch and the PPropertyValue
+// temporary are there) and it keeps the 1.0f constant's address in r22.
+void TUnk7F1CD46C::Unk01()
+{
+    TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
+    TINT iSound = -1;
+    TUnk80195710::ms_pSingleton->Unk7F03A2AC(1.0f);
+
+    const TWCHAR *wszName = TS16_LITERAL("\000\000");
+    switch (m_iUnk1B4) {
+    case 0:
+        wszName = T2Locale::ms_pSingleton->GetString(0x62);
+        iSound = 0x24;
+        break;
+    case 1:
+        wszName = T2Locale::ms_pSingleton->GetString(0x63);
+        iSound = 0x27;
+        break;
+    case 2:
+        wszName = T2Locale::ms_pSingleton->GetString(0x64);
+        iSound = 0x26;
+        break;
+    case 3:
+        wszName = T2Locale::ms_pSingleton->GetString(0x65);
+        iSound = 0x23;
+        break;
+    }
+    Unk7F0124B0(m_wszUnk134, 0x40, 0x15E, PPropertyValue((TWCHAR *)wszName, 0));
+
+    TUINT32 uiColour = (TINT)(pColours->m_afUnkCC[0] * 255.0f) << 24 | (TINT)(pColours->m_afUnkCC[1] * 255.0f) << 16 |
+                       (TINT)(pColours->m_afUnkCC[2] * 255.0f) << 8 | 0xFF;
+    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
+    if (m_iUnk130 == 0) {
+        Unk7F1CB8A8(4);
+        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x15D), TNULL, &m_pSelf, pFont, 5.0f,
+                             pColours->m_fUnkB4);
+        m_pMenu->Unk7F210164(0, uiColour, 1);
+        m_pMenu->Unk7F20F5DC(m_wszUnk134, TNULL, &m_pSelf, pFont, pColours->m_fUnkC8, pColours->m_fUnkB4);
+        m_pMenu->Unk7F210164(1, uiColour, 1);
+        if (iSound != -1)
+            TUnk80195710::ms_pSingleton->Unk7F03A21C(iSound, 1.0f, -1.0f);
+    } else if (m_iUnk130 == 2) {
+        Unk7F1CB8A8(3);
+        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x160), TNULL, &m_pSelf, pFont, -1.0f,
+                             pColours->m_fUnkB8);
+        m_pMenu->Unk7F210164(0, uiColour, 1);
+        TUnk80195710::ms_pSingleton->Unk7F03A21C(0x25, 1.0f, -1.0f);
+    } else {
+        Unk7F1CB8A8(3);
+        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x15F), TNULL, &m_pSelf, pFont, -1.0f,
+                             pColours->m_fUnkBC);
+        m_pMenu->Unk7F210164(0, uiColour, 1);
+        if (iSound != -1)
+            TUnk80195710::ms_pSingleton->Unk7F03A21C(iSound, 1.0f, -1.0f);
+    }
+
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x15A), (void (*)(void *))Unk7F1CDE2C, &m_pSelf,
+                         TUnk801956C0::ms_pUnk801956C4, 10.0f, -1.0f)
+        ->SetEnabled(TTRUE);
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x11F), (void (*)(void *))Unk7F1CDE1C, &m_pSelf,
+                         TUnk801956C0::ms_pUnk801956C4, -1.0f, -1.0f);
+    if (m_iUnk130 == 0)
+        m_pMenu->Unk7F20F970(2, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB4, 50.0f);
+    else if (m_iUnk130 == 2)
+        m_pMenu->Unk7F20F970(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB8, 50.0f);
+    else
+        m_pMenu->Unk7F20F970(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkBC, 50.0f);
+    m_pMenu->Unk7F210220(0);
+    {
+        T2GUITransform &rTransform = m_pMenu->m_pUnkC->m_oTransform;
+        rTransform.m_aVectors[2].y += pColours->m_fUnkA4;
+    }
+    m_iUnk118 = 3;
+
+    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x15B);
+    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    TUnk801956C0 *pTextFont = TUnk801956C0::ms_pUnk801956CC;
+    m_pUnk128 = new TUnk7F20E4B0();
+    m_pUnk128->Unk7F20E544((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));
+    m_pUnk128->Unk11((TINT)(pColours->m_afUnk84[0] * 255.0f) << 24 | (TINT)(pColours->m_afUnk84[1] * 255.0f) << 16 |
+                     (TINT)(pColours->m_afUnk84[2] * 255.0f) << 8 | 0xFF);
+    m_pUnk128->m_fUnk80 = pColours->m_fUnkAC;
+    m_pUnk128->m_fUnk84 = pColours->m_fUnkB0;
+    m_pUnk128->m_fUnk74 = 1.0f;
+    m_pUnk128->m_iUnk98 = 1;
+    m_pUnk128->m_uiFlags &= ~1;
+    {
+        T2GUITransform &rTransform = m_pUnk128->m_oTransform;
+        rTransform.m_aVectors[2].y -= pColours->m_fUnkA8;
+    }
+    pRoot->AddChildTail(m_pUnk128);
+    Unk7F1CB594(1);
+    TUnk7F1CAEC0::Unk01();
+}
+
 void TUnk7F1CD46C::Unk02()
 {
 }

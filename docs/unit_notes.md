@@ -16910,3 +16910,10 @@ original's order. Not changed:
   TUnk7F1CF054::Unk11 stays 6 instructions off (the update constant's `lis`
   comes before the loop counter's `li` in the original); its `m_iUnk60 = 0`
   no longer reuses the loop counter.
+- `TUnk7F1CD46C::Unk01` (the quit screen's menu: the player's name line,
+  the entries for the three kinds, the message TUnk7F20E4B0 at 0x128) is
+  written; its shape differs in 49 places: the original's frame has no
+  unused 8-byte slot (ours gets one when both the switch on m_iUnk1B4 and the
+  PPropertyValue temporary are present) and it keeps the 1.0f constant's
+  address in r22. TUnk8019565C2C's 0x84..0xD8 and TUnk7F1CD46C's name buffer
+  at 0x134 are now typed.

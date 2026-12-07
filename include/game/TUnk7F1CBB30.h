@@ -90,7 +90,7 @@ public:
     TUnk7F20E4B0 *m_pUnk128;     // 0x128: the message
     TFLOAT m_fUnk12C;            // 0x12C
     TINT m_iUnk130;              // 0x130
-    TUINT8 m_aUnk134[0x1B4 - 0x134];
+    TWCHAR m_wszUnk134[0x40];    // 0x134: the player's name line
     TINT m_iUnk1B4;              // 0x1B4
     TINT m_iUnk1B8;              // 0x1B8
 };
