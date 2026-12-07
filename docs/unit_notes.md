@@ -19074,3 +19074,13 @@ copies differ and are not merged (75-85 instructions).
 - The `{1, 0.1, 2.5, 9}` table of slot 126 is a function-local
   `static const`: its place in `.rodata` is among that function's
   constants, not at the end.
+
+### AVlad slot 11 and `Unk7F0EFA14`
+- Slot 11, state 7: `fDrop` is set in an `if`/`else` (`else fDrop = 0.0f;`),
+  not initialised to 0 before the `if`; with the initialiser the copy of
+  `m_vUnk450` is scheduled differently. The player count from
+  `TUnk80195D14::Unk7F1C6A0C` (unsigned) is compared signed here:
+  `pNearby->Size() < (TINT)...`.
+- `Unk7F0EFA14`: every `m_vTranslation` read goes through `GetTranslation()`
+  (also `.y`), and the volley angle is `fAngle = (5 - n) * 17.5f - 35.0f;
+  fAngle *= 0.017453294f;` (one expression keeps the product in `f31`).

@@ -245,7 +245,8 @@ void AVlad::Unk7F0EFA14()
     if (m_iUnk428 > 5)
         m_iUnk428 = 1;
     // The five shots of a volley spread from 35 degrees left to 35 right.
-    TFLOAT fAngle = ((TFLOAT)(5 - m_iUnk428) * 17.5f - 35.0f) * 0.017453294f;
+    TFLOAT fAngle = (TFLOAT)(5 - m_iUnk428) * 17.5f - 35.0f;
+    fAngle *= 0.017453294f;
 
     if (m_iUnk428 == 1) {
         // The first shot picks the point the volley aims at.
@@ -257,19 +258,19 @@ void AVlad::Unk7F0EFA14()
             pTarget->Unk7F0840F0(vTarget);
             vTarget.y -= pTarget->Unk7F084640()->y;
             m_vUnk440 = vTarget;
-            TVector4 vToTarget = vTarget - m_vTranslation;
+            TVector4 vToTarget = vTarget - GetTranslation();
             vToTarget.NormaliseXZ();
             TFLOAT fTurn = vToTarget.GetAngleBetweenVector(Unk7F084050());
             if (!(fTurn <= g_fHalfPi * 0.8f))
-                m_vUnk440 = m_vTranslation + Unk7F084050() * 5.0f;
+                m_vUnk440 = GetTranslation() + Unk7F084050() * 5.0f;
         } else {
-            m_vUnk440 = m_vTranslation + Unk7F084050() * 5.0f;
+            m_vUnk440 = GetTranslation() + Unk7F084050() * 5.0f;
         }
-        if (!(TVector4::DistanceXZ(m_vUnk440, m_vTranslation) >= 2.0f)) {
-            TVector4 vAway = m_vUnk440 - m_vTranslation;
+        if (!(TVector4::DistanceXZ(m_vUnk440, GetTranslation()) >= 2.0f)) {
+            TVector4 vAway = m_vUnk440 - GetTranslation();
             vAway.y = 0.0f;
-            m_vUnk440 = m_vTranslation + vAway * 2.0f;
-            m_vUnk440.y = m_vTranslation.y;
+            m_vUnk440 = GetTranslation() + vAway * 2.0f;
+            m_vUnk440.y = GetTranslation().y;
         }
         m_iUnk418 = 1;
     } else if (m_iUnk428 == 5) {
@@ -687,10 +688,12 @@ void AVlad::Unk7F082B5C(TFLOAT a_fDeltaTime)
         Unk7F084118(vPosition);
     } else if (m_iUnk498 == 7) {
         TVector4 vPosition = m_vUnk450;
-        TFLOAT fDrop = 0.0f;
+        TFLOAT fDrop;
         if (!(m_fUnk43C <= 0.0f)) {
             m_fUnk43C -= a_fDeltaTime;
             fDrop = m_fUnk43C * 2.0f * 0.6666667f;
+        } else {
+            fDrop = 0.0f;
         }
         vPosition.y -= fDrop;
         Unk7F084118(vPosition);
@@ -704,7 +707,7 @@ void AVlad::Unk7F082B5C(TFLOAT a_fDeltaTime)
             break;
         }
     }
-    if (pNearby->Size() < TUnk80195D14::ms_pSingleton->Unk7F1C6A0C()) {
+    if (pNearby->Size() < (TINT)TUnk80195D14::ms_pSingleton->Unk7F1C6A0C()) {
         for (TINT i = 0; i < 4; i++) {
             if (TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i) &&
                 TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i)->Unk7F080388()) {
