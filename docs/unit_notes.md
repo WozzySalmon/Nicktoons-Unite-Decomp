@@ -17715,3 +17715,11 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - `TUnk7F1DF694`'s constructor clears the emitter before setting `m_iOn`
   (18 vs 18 now, was 19 vs 18); the original still sets up the loop count
   before the two stores (scheduling only, the permuter found nothing).
+
+### game/GCSaveLoadState: constructor verified
+
+- `GCSaveLoadState()` sets the SKU singleton in the body after an init
+  list of the other three members (`m_iChoice(0), m_pMenu(TNULL),
+  m_pSelf(this)`); with all four in the init list the singleton store comes
+  first. Found by trying all orders (all-in-body orders that put the
+  singleton after `m_pMenu` match too).

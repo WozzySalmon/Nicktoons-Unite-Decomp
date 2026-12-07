@@ -18,8 +18,9 @@ extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMap
 TDEFINE_CLASS(GCSaveLoadState, ANTGameState, 0x10000, 4);
 
 GCSaveLoadState::GCSaveLoadState()
-    : m_pSKU(SaveLoadSKU::ms_pSingleton), m_iChoice(0), m_pMenu(TNULL), m_pSelf(this)
+    : m_iChoice(0), m_pMenu(TNULL), m_pSelf(this)
 {
+    m_pSKU = SaveLoadSKU::ms_pSingleton;
 }
 
 GCSaveLoadState::~GCSaveLoadState()
