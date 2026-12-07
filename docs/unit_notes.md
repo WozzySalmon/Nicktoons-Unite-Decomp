@@ -17844,3 +17844,9 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   compiling every one-extra-label variant and comparing the compare tree
   (only 0x2F gives the original's); the label's position after `case 2`
   gives the block order. VERIFIED.
+- `AGhostSchedule::Unk7F1C0B78` is a switch over {0x4F, 0x48} (the
+  `if` chain tested 0x4F first; the switch's cost-table tree tests 0x48
+  first, as the original does), and its 0x4F case first calls AGhost's
+  slot 180 (`Unk7F0D76A4(0)`) on `Unk7F0DAF60()`, which the old source left
+  out. VERIFIED. Found by scanning near-misses for a first difference in a
+  `cmpwi` immediate.

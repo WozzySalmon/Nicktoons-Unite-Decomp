@@ -361,21 +361,24 @@ void AGhostSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
 
 void AGhostSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
-    if (a_iUnk == 0x4F) {
+    switch (a_iUnk) {
+    case 0x4F:
+        static_cast<AGhost *>(Unk7F0DAF60())->Unk7F0D76A4(0);
         static_cast<AGhost *>(Unk7F0DAF60())->Unk7F0D7B20(3);
         m_vUnk70 = TVector4::VEC_ZERO;
         m_iUnk58 = 0;
         ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
         AEnemySchedule::Unk7F1C0B78(0x4F);
-        return;
-    }
-    if (a_iUnk == 0x48) {
+        break;
+    case 0x48:
         ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
         static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->Unk7F0DAAB0();
         AEnemySchedule::Unk7F1C0B78(0x48);
-        return;
+        break;
+    default:
+        AEnemySchedule::Unk7F1C0B78(a_iUnk);
+        break;
     }
-    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 
