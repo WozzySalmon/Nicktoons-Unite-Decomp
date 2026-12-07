@@ -323,88 +323,93 @@ void APopper::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     }
 }
 
+// Starts an animation unless it is already playing (called with the entity
+// pointer, so the original reads m_pAnimD0 through this + 0x10).
+static inline void PlayAnimationOnce(ANTWorldEntityAnimated *a_pEntity, const TPString8 &a_rName)
+{
+    if (a_pEntity->m_pAnimD0->Unk7F020E64(a_rName) == 0)
+        a_pEntity->m_pAnimD0->PlayAnimation(a_rName);
+}
+
 void APopper::Unk7F07C2F0(TINT a_iUnk)
 {
-    AAnimatableObject *pAnimE0 = (AAnimatableObject *)m_oListenerD4.m_pCaller;
-    if (a_iUnk != 0x1E) {
-        if (a_iUnk <= 0x1E) {
-            if (a_iUnk != 2) {
-                if (a_iUnk <= 2) {
-                    if (a_iUnk >= 0) {
-                        if (m_pAnimD0->Unk7F020E64(lbl_801972C4) == 0)
-                            m_pAnimD0->PlayAnimation(lbl_801972C4);
-                    } else
-                        AEnemy::Unk7F07C2F0(a_iUnk);
-                } else if (a_iUnk != 3) {
-                    if ((a_iUnk <= 0xD) && (a_iUnk >= 0xB)) {
-                        if (pAnimE0->Unk7F020E64(lbl_801971D8) == 0)
-                            pAnimE0->PlayAnimation(lbl_801971D8);
-                    } else
-                        AEnemy::Unk7F07C2F0(a_iUnk);
-                } else if (pAnimE0->Unk7F020E64(lbl_801971D8) == 0)
-                    pAnimE0->PlayAnimation(lbl_801971D8);
-            } else if (m_pAnimD0->Unk7F020E64(lbl_801970A0) == 0)
-                m_pAnimD0->PlayAnimation(lbl_801970A0);
-        } else {
-            switch (a_iUnk) {
-            case 0x69: {
-                TVector4 *pTarget = &m_oComponents.m_pMotor->Unk24();
-                if (pTarget != TNULL) {
-                    TVector4 vDelta = *pTarget - m_vTranslation;
-                    vDelta.NormaliseXZ();
-                    TVector4 vDir = Unk7F084050();
-                    vDir.GetAngleBetweenVector(vDelta);
-                    vDir.NormaliseXZ();
-                    vDelta.NormaliseXZ();
-                    vDir.GetAngleBetweenVector(vDelta);
-                    TVector4 vCross;
-                    vCross.CrossProduct(vDelta, vDir);
-                    if (vCross.z < 0.0f) {
-                        if (pAnimE0->Unk7F020E64(lbl_80197290) == 0)
-                            pAnimE0->PlayAnimation(lbl_80197290);
-                    } else if (pAnimE0->Unk7F020E64(lbl_8019728C) == 0)
-                        pAnimE0->PlayAnimation(lbl_8019728C);
-                    Unk7F0BF248();
-                }
-                break;
-            }
-            case 0x67:
-                if (pAnimE0->Unk7F020E64(lbl_80196F80) == 0)
-                    pAnimE0->PlayAnimation(lbl_80196F80);
-                break;
-            case 0x68:
-                if (pAnimE0->Unk7F020E64(lbl_8019722C) == 0)
-                    pAnimE0->PlayAnimation(lbl_8019722C);
-                break;
-            case 0x6B:
-                if (m_pAnimD0->Unk7F020E64(lbl_80197290) == 0)
-                    m_pAnimD0->PlayAnimation(lbl_80197290);
-                break;
-            case 0x6A:
-                if (m_pAnimD0->Unk7F020E64(lbl_8019728C) == 0)
-                    m_pAnimD0->PlayAnimation(lbl_8019728C);
-                break;
-            case 0x1F:
-                if (m_pAnimD0->Unk7F020E64(lbl_80197270) == 0)
-                    m_pAnimD0->PlayAnimation(lbl_80197270);
-                break;
-            case 0x83:
-                if (pAnimE0->Unk7F020E64(lbl_801970A8) == 0)
-                    pAnimE0->PlayAnimation(lbl_801970A8);
-                break;
-            }
+    // Slot 137: entering a state plays its animation; turning (0x69) picks
+    // the left or right turn by the side the motor's goal is on.
+    switch (a_iUnk) {
+    case 0x69: {
+        ANTCharEntity *pChar = this;
+        if (m_oComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
+            TVector4 vDelta;
+            TVector4 vTarget;
+            TVector4 vFacing;
+            TVector4 vCross;
+            m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+            vDelta = vTarget - GetTranslation();
+            vDelta.NormaliseXZ();
+            vFacing = pChar->Unk7F084050();
+            vFacing.GetAngleBetweenVector(vDelta);
+            vFacing.NormaliseXZ();
+            vFacing.GetAngleBetweenVector(vDelta);
+            vDelta.NormaliseXZ();
+            vCross.CrossProduct(vDelta, vFacing);
+            if (!(vCross.y < 0.0f) && m_pAnimD0->Unk7F020E64(lbl_80197290) == 0)
+                m_pAnimD0->PlayAnimation(lbl_80197290);
+            else if (m_pAnimD0->Unk7F020E64(lbl_8019728C) == 0)
+                m_pAnimD0->PlayAnimation(lbl_8019728C);
+            Unk7F0BFDC4();
         }
-    } else if (m_pAnimD0->Unk7F020E64(lbl_8019726C) == 0)
-        m_pAnimD0->PlayAnimation(lbl_8019726C);
-    if (pAnimE0->Unk7F020E64(lbl_80196F7C) == 1) {
-        TUnk7F02496C *pEffect = pAnimE0->m_oUnk18.Unk7F024B3C(pAnimE0->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
-        if (pEffect == TNULL)
-            pEffect = pAnimE0->m_oUnk18.Unk7F024B3C(pAnimE0->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
-        if (pEffect != TNULL) {
-            if (a_iUnk == 0x68)
-                pEffect->Unk7F024750(0.0f);
-            else
-                pEffect->Unk7F024750(1.0f);
+        break;
+    }
+    case 0x67:
+        if (m_pAnimD0->Unk7F020E64(lbl_80196F80) == 0)
+            m_pAnimD0->PlayAnimation(lbl_80196F80);
+        break;
+    case 0x68:
+        if (m_pAnimD0->Unk7F020E64(lbl_8019722C) == 0)
+            m_pAnimD0->PlayAnimation(lbl_8019722C);
+        break;
+    case 0:
+    case 1:
+        PlayAnimationOnce(this, lbl_801972C4);
+        break;
+    case 0x6B:
+        PlayAnimationOnce(this, lbl_80197290);
+        break;
+    case 0x6A:
+        PlayAnimationOnce(this, lbl_8019728C);
+        break;
+    case 0x1E:
+        PlayAnimationOnce(this, lbl_8019726C);
+        break;
+    case 0x1F:
+        PlayAnimationOnce(this, lbl_80197270);
+        break;
+    case 2:
+        PlayAnimationOnce(this, lbl_801970A0);
+        break;
+    case 3:
+    case 0xB:
+    case 0xC:
+    case 0xD:
+        if (m_pAnimD0->Unk7F020E64(lbl_801971D8) == 0)
+            m_pAnimD0->PlayAnimation(lbl_801971D8);
+        break;
+    case 0x83:
+        if (m_pAnimD0->Unk7F020E64(lbl_801970A8) == 0)
+            m_pAnimD0->PlayAnimation(lbl_801970A8);
+        break;
+    default:
+        AEnemy::Unk7F07C2F0(a_iUnk);
+        break;
+    }
+    // The gun animation stops in state 0x68 and runs otherwise.
+    if (m_pAnimD0->Unk7F020E64(lbl_80196F7C) == 1) {
+        TUnk7F02496C *pNode = m_pAnimD0->m_oUnk18.FindAnimationRef(lbl_80196F7C);
+        if (a_iUnk == 0x68) {
+            if (pNode != TNULL)
+                pNode->Unk7F024750(0.0f);
+        } else if (pNode != TNULL) {
+            pNode->Unk7F024750(1.0f);
         }
     }
 }

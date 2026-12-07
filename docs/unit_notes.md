@@ -18872,3 +18872,15 @@ copies differ and are not merged (75-85 instructions).
   temporary), `GetTranslation() + pChar->Unk7F084050()` in one expression,
   `m_oComponents.GetBehaviour()` for both behaviour calls, and the side
   test is `!(vCross.y > 0.0f)` (a plain `bgt`).
+- APopper slot 137 `Unk7F07C2F0` verified, rewritten from the original as
+  one switch. Six of the cases read the animation object through `this +
+  0x10` (each case computes it), which a file-static inline
+  `PlayAnimationOnce(ANTWorldEntityAnimated *, name)` called with `this`
+  reproduces; the others use `m_pAnimD0` directly. State 0x69 (turn) takes
+  the behaviour's target (slots 21/26, the draft used the motor's goal),
+  picks the right turn when the target is not to the left and that
+  animation is not already playing, else the left turn, then calls slot
+  151 (`Unk7F0BFDC4`; the draft called slot 167). The draft read the
+  listener at 0xD4 as an animation object; the original always uses
+  `m_pAnimD0`. The gun animation's speed is set to 0 in state 0x68 and 1
+  otherwise, through `TUnk7F0247A4::FindAnimationRef`.
