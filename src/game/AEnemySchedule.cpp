@@ -20,9 +20,10 @@ extern const TINT s_aiAEnemyScheduleStunInterrupts[4] = {
 
 extern TUnk7F1C27E4Table<11> g_oAEnemyScheduleSchedules;
 
-// The one-pair interrupt tables in .sdata2.
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundIdleInterrupts[1] = {{0x1C, 0.0f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleLookAtEntityInterrupts[1] = {{0x25, 1.0f}};
+// The one-pair interrupt tables in .sdata2, defined after InitialiseClass
+// (declared without a size, InitialiseClass passes them with lis/addi).
+extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundIdleInterrupts[];
+extern const TUnk7F1C2378Pair s_aAEnemyScheduleLookAtEntityInterrupts[];
 // The original stores the integer 0x37 in this pair's float field (its
 // bytes are 00 00 00 37); 7.7071415e-44f is the float with those bytes.
 extern const TUnk7F1C2378Pair s_aAEnemyScheduleSpawnInterrupts[1] = {{0x10, 7.7071415e-44f}};
@@ -32,7 +33,7 @@ extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundTasks[2] = {{0x1B, 0.0f},
 extern const TUnk7F1C2378Pair s_aAEnemySchedulePatrolTasks[3] = {{1, 0.0f}, {5, 1.5f}, {0xF, 2.3f}};
 extern const TUnk7F1C2378Pair s_aAEnemyScheduleDeathTasks[3] = {{7, 0.0f}, {0x10, 2.5f}, {0x22, 1.5f}};
 extern const TUnk7F1C2378Pair s_aAEnemyScheduleSpawnTasks[2] = {{7, 0.0f}, {0x1E, 0.5f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleRetreatTasks[2] = {{0x19, 0.0f}, {5, 1.0f}};
+extern const TUnk7F1C2378Pair s_aAEnemyScheduleRetreatTasks[2] = {{0x19, 0.0f}, {4, 0.0f}};
 extern const TUnk7F1C2378Pair s_aAEnemyScheduleRepositionTasks[2] = {{0, 0.0f}, {5, 1.0f}};
 extern const TUnk7F1C2378Pair s_aAEnemyScheduleGetEntityTasks[3] = {{0x24, 0.0f}, {4, 0.0f}, {0x25, 1.63f}};
 extern const TUnk7F1C2378Pair s_aAEnemyScheduleFreezeTasks[2] = {{7, 0.0f}, {0x23, 0.0f}};
@@ -75,6 +76,9 @@ void AEnemySchedule::InitialiseClass()
     g_oAEnemyScheduleSchedules.Get(0x17)->Unk7F1C27E4(0x17, s_aAEnemyScheduleStunnedTasks, 4, s_aiAEnemyScheduleStunInterrupts, 4, "EnemySchedule_Stunned");
 }
 
+extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundIdleInterrupts[1] = {{0x1C, 0.0f}};
+extern const TUnk7F1C2378Pair s_aAEnemyScheduleLookAtEntityInterrupts[1] = {{0x25, 1.0f}};
+
 void AEnemySchedule::DeinitialiseClass() {}
 
 void AEnemySchedule::Unk7F0C591C(const void *a_pUnk)
@@ -85,10 +89,8 @@ void AEnemySchedule::Unk7F0C591C(const void *a_pUnk)
 
 void AEnemySchedule::Unk8()
 {
-    if (m_iUnk1C != 0) {
-        TINT iTask = m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1;
-        Unk7F1C0B78(iTask);
-    }
+    if (m_iUnk1C != 0)
+        Unk7F1C0B78(m_pUnk18->GetCurrentTask());
     AAISchedule::Unk8();
 }
 
@@ -371,31 +373,32 @@ TBOOL AEnemySchedule::Unk7F0C7190()
     switch (iUnk) {
     case 0:
         m_iUnk54 = 0xF;
-        return 1;
+        break;
     case 1:
         m_iUnk54 = 9;
-        return 1;
+        break;
     case 2:
         m_iUnk54 = 0xA;
-        return 1;
+        break;
     case 3:
         m_iUnk54 = 0xB;
-        return 1;
+        break;
     case 4:
     case 7:
         m_iUnk54 = 0xC;
-        return 1;
+        break;
     case 5:
     case 8:
         m_iUnk54 = 0xD;
-        return 1;
+        break;
     case 6:
     case 9:
         m_iUnk54 = 0xE;
-        return 1;
+        break;
     default:
         return 0;
     }
+    return 1;
 }
 
 // The owner's motor component.
@@ -436,11 +439,8 @@ TBOOL AEnemySchedule::Unk7F0C72B4(TFLOAT a_fDeltaTime)
 
 TBOOL AEnemySchedule::Unk7F1C1548(TINT a_iUnk)
 {
-    if (m_iUnk1C != 0) {
-        ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B7758();
-        TINT iTask = m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1;
-        Unk7F1C0B78(iTask);
-    }
+    if (m_iUnk1C != 0 && Unk7F1C168C(a_iUnk))
+        Unk7F1C0B78(m_pUnk18->GetCurrentTask());
     return AAISchedule::Unk7F1C1548(a_iUnk);
 }
 
@@ -460,3 +460,7 @@ TClass AEnemySchedule::ms_oClass("AEnemySchedule", &AAISchedule::ms_oClass,
                                  AEnemySchedule::InitialiseClass,
                                  AEnemySchedule::DeinitialiseClass,
                                  0x10000, sizeof(AEnemySchedule), 4);
+
+// The schedule definitions built by InitialiseClass (its constructor sets
+// the first id to -1, after the TClass in the static initialiser).
+TUnk7F1C27E4Table<11> g_oAEnemyScheduleSchedules;

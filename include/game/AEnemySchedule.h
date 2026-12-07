@@ -74,10 +74,8 @@ inline TFLOAT AEnemySchedule::Unk7F0C7654() { return 0.97f; }
 inline TBOOL AEnemySchedule::Unk7F0C7660()
 {
     TBOOL bResult = 0;
-    if (!(m_pUnk18->Unk7F0E8424() <= 0.0f)) {
-        if (m_pUnk18->m_fUnkC > m_pUnk18->Unk7F0E8424())
-            bResult = 1;
-    }
+    if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+        bResult = 1;
     return bResult;
 }
 

@@ -18287,3 +18287,11 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 ### game/APhaseSoldierSchedule.cpp (linked as Matching)
 
 - Slot 16, ids 0x66/0x67/0x69-0x6B/0x10: the call is behaviour slot 33, `Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk)`, and its result is returned. The id passed as the second argument is the reason for the original's `mr r5,r4` at entry (it was called as a one-argument `TUnk7F0EDF34::Unk33` before, with `return 1`).
+
+### game/AEnemySchedule.cpp (partial: slots 16 and 17 left)
+
+- `Unk7F0C7660` (inline in the header): `!(E8424() <= 0) && !(Unk7F0E8438() <= E8424())` with a result local; used by every enemy schedule's timer test.
+- `Unk8` and `Unk7F1C1548` pass `m_pUnk18->GetCurrentTask()` to slot 14. `Unk7F1C1548` first calls the schedule's own slot 13, `Unk7F1C168C(a_iUnk)` (the old source called the behaviour's `Unk7F1B7758` instead, a behaviour fix).
+- `Unk7F0C7190`: each case sets `m_iUnk54` and breaks; default returns 0; the end returns 1.
+- `InitialiseClass`: the two one-pair `.sdata2` tables are declared without a size and defined after the function. The Retreat schedule's second task is `{4, 0.0f}` (was `{5, 1.0f}`, a behaviour fix).
+- The static initialiser constructs `g_oAEnemyScheduleSchedules` (11 records) after the TClass; it is now defined in this unit.
