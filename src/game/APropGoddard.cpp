@@ -32,6 +32,8 @@ TDEFINE_CLASS(APropGoddard, AWorldPropAnimated, 0x10000, 16);
 APropGoddard::APropGoddard()
     : AWorldPropAnimated(s_strAPropGoddard.m_oString)
 {
+    // 2 off: the original sets up MemClear's size before its pointer (as in
+    // AFXShader's AFXMesh constructor); not found yet.
     m_iState188 = 0;
     TUtil::MemClear(m_apAnimation170, sizeof(m_apAnimation170));
 
@@ -43,17 +45,11 @@ APropGoddard::APropGoddard()
 
 APropGoddard::~APropGoddard()
 {
-    if (m_pAnimD0) {
-        TUnk7F022F6C **ppAnim = m_apAnimation170;
-        for (TINT i = 6; i > 0; i--, ppAnim++) {
-            if (!*ppAnim)
-                continue;
-            ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            {
-                TRef<ANamedAnimationSet> oSet(pSet);
-                oSet->Unk7F023B6C(*ppAnim);
-            }
-            delete *ppAnim;
+    AAnimatableObject *pAnimD0 = m_pAnimD0;
+    for (TINT i = 0; i < 6; i++) {
+        if (pAnimD0 && m_apAnimation170[i]) {
+            pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_apAnimation170[i]);
+            delete m_apAnimation170[i];
         }
     }
 }
@@ -162,32 +158,24 @@ void APropGoddard::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APropGoddard::Unk7F084654()
 {
+    AAnimatableObject *pAnimD0 = m_pAnimD0;
     TUnk7F023748 oVec;
 
-    TUnk7F022F6C **ppAnim = m_apAnimation170;
-    for (TINT i = 0; i < 6; i++, ppAnim++) {
-        TUnk7F022F6C *pAnimation = new TUnk7F022F6C(&lbl_80197624);
-        *ppAnim = pAnimation;
-        oVec.m_iUnk10 = ((i == 0) || (i == 2)) ? 1 : 0;
+    for (TINT i = 0; i < 6; i++) {
+        m_apAnimation170[i] = new TUnk7F022F6C(&lbl_80197624);
+        oVec.m_iUnk10 = (i == 0 || i == 2);
 
+        TUnk7F022F6C *pAnimation = m_apAnimation170[i];
         TBOOL bResult;
         {
             TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), s_aAPropGoddardAnimations[i]);
-            AModelInstance *pModel = m_pAnimD0->GetModelInstance();
-            {
-                TRef<AModelInstance> oRef;
-                oRef = pModel;
-                bResult = pAnimation->Unk7F02322C(&strName, oRef->Unk7F05BBAC(), oVec);
-            }
+            bResult = pAnimation->Unk7F02322C(&strName, pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
         }
-
-        if (bResult) {
-            TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-            oSet->Unk7F023B34(pAnimation);
-        }
+        if (bResult)
+            pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B34(m_apAnimation170[i]);
     }
 
-    m_pAnimD0->PlayAnimation(m_apAnimation170[0]->m_oName);
+    pAnimD0->PlayAnimation(m_apAnimation170[0]->m_oName);
     AWorldPropAnimated::Unk7F084654();
 }
 
