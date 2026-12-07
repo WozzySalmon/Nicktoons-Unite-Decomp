@@ -226,11 +226,9 @@ TBOOL TUnk7F055728::Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a
     TFLOAT fInv = 1.0f / vView.z;
     a_pOut->x = pProj->m_Proj.x * (vView.x * fInv) + pProj->m_Centre.x;
     a_pOut->y = pProj->m_Proj.y * (vView.y * fInv) + pProj->m_Centre.y;
-    if (vView.z >= pProj->m_fNearClip) {
-        if (vView.z <= pProj->m_fFarClip)
-            return TTRUE;
-    }
-    return TFALSE;
+    if (vView.z < pProj->m_fNearClip || !(vView.z <= pProj->m_fFarClip))
+        return TFALSE;
+    return TTRUE;
 }
 
 void TUnk7F055728::Unk7F056888(TFLOAT *a_pOut)
@@ -245,8 +243,10 @@ void TUnk7F055728::Unk7F056888(TFLOAT *a_pOut)
 void TUnk7F055728::Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
 {
     TQuaternion oRot;
-    TMatrix44::Unk7F293890(oRot, a_pCamera->GetMatrix());
-    Unk7F0570F4((const TVector3 *)&a_pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), &oRot, a_pScreen, a_pOrigin, a_pDir);
+    const TMatrix44 &rMatrix = a_pCamera->GetMatrix();
+    const TVector3 *pPos = (const TVector3 *)&rMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
+    TMatrix44::Unk7F293890(oRot, rMatrix);
+    Unk7F0570F4(pPos, &oRot, a_pScreen, a_pOrigin, a_pDir);
 }
 
 void TUnk7F055728::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
@@ -259,8 +259,8 @@ void TUnk7F055728::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot
     TRenderContext::PROJECTIONPARAMS *pProj = &m_pUnk8->m_pRenderCtx->m_ProjParams;
     TVector3 vRay;
     vRay.x = (a_pScreen->x - pProj->m_Centre.x) / pProj->m_Proj.x;
-    vRay.z = 1.0f;
     vRay.y = (a_pScreen->y - pProj->m_Centre.y) / pProj->m_Proj.y;
+    vRay.z = 1.0f;
     TMatrix44 mRot;
     mRot.SetFromQuaternion(*a_pRot);
     *(TVector3 *)&mRot.GetTranslation() = *a_pPos;
