@@ -19422,3 +19422,24 @@ copies differ and are not merged (75-85 instructions).
     (`m_pParameters[iIndex].SetName(name)`, then `.SetType(type)`).
   - `Serialise` pushes `*new PPropertyValue(name)` for each parameter name:
     the original allocates each value on the heap and never frees it.
+- TGUIStyle, fifth round: `Deserialise` verifies; `SetParameterCount` and the
+  root component's `operator=` are 1 instruction off.
+  - `Deserialise` reuses one `const PPropertyValue *pValue` for the widget,
+    name and param lookups, keeps `FindWidgetClass`'s result for `Create`,
+    builds each error as temporaries in the `Error` call
+    (`Error(TString8(GetClass()->GetName()), TString8("Unknown widget class ")
+    + pValue->GetTPString8())` and `TString8().Format(...)`), and walks the
+    params with `PPropertyValueArray *pArray` (`pArray->Size()`,
+    `pArray->GetValue(i)`, non-const element). Converting the array to a
+    `TArray *` local adds a null check; a `TArray &` gives other registers.
+  - `SetParameterCount` (99 -> 110 of 110 words): the original keeps the old
+    count in a local and re-evaluates `TMath::Min(a_iCount, iOldCount)` in the
+    copy loop's condition (both kept in memory because `Min` takes
+    references), copies each entry and sets its index in that loop, tests
+    `a_iCount == 0` first, and stores the count from the parameter's stack
+    slot. Left: the original only takes `&a_iCount` inside the allocating
+    branch; this source also sets it up on the zero-count path (one extra
+    `addi`, then the two address registers swap).
+  - Root component `operator=`: named `Begin()`/`End()` iterators; one extra
+    `mr` remains (the original uses `this` for the list end in `InsertTail`,
+    this source copies it to another register).

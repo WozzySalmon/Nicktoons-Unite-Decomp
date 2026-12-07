@@ -39,6 +39,7 @@ TSTRIPPED     class TGUIStyleParameterSpec *GetSpec() const { return m_pSpec; }
     // Set the parameter's name or type and its spec's (made-up names).
     TSTRIPPED void SetName(const TPString8 &a_rcName);
     TSTRIPPED void SetType(const TClass *a_pType);
+    TSTRIPPED void SetIndex(TINT a_iIndex) { m_iIndex = a_iIndex; }
 
     // The pooled string every style-parameter spec uses as its category.
     static TPString8 ms_oStyleParams __asm__("lbl_80197548");

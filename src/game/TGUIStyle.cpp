@@ -6,6 +6,7 @@
 
 #include <new>
 #include "toshi/TGUIStyle.h"
+#include "toshi/TMath.h"
 #include "game/TGUIVerticalTripletComponent.h"
 #include "toshi/TGUIWidget.h"
 #include "toshi/TGUIComponent.h"
@@ -98,7 +99,9 @@ TGUIStyleRootComponent &TGUIStyleRootComponent::operator=(const TGUIStyleRootCom
     m_iMarginRight = a_rcOther.m_iMarginRight;
     m_iMarginTop = a_rcOther.m_iMarginTop;
     m_iMarginBottom = a_rcOther.m_iMarginBottom;
-    for (TNodeList<TGUIStyleState>::Iterator it = a_rcOther.m_oStates.Begin(); it != a_rcOther.m_oStates.End(); it++)
+    TNodeList<TGUIStyleState>::Iterator it = a_rcOther.m_oStates.Begin();
+    TNodeList<TGUIStyleState>::Iterator end = a_rcOther.m_oStates.End();
+    for (; it != end; it++)
         m_oStates.InsertTail(it->Clone());
     return *this;
 }
@@ -204,50 +207,43 @@ TBOOL TGUIStyle::Deserialise(const PProperties *a_pProperties)
 {
     TGUIManager *pManager = TGUIManager::GetSingleton();
 
-    const PPropertyValue *pWidget = GetRequiredProperty(a_pProperties, str_widget.m_oString, PPropertyValue::TYPE_TPSTRING8);
-    if (!pWidget)
+    const PPropertyValue *pValue = GetRequiredProperty(a_pProperties, str_widget.m_oString, PPropertyValue::TYPE_TPSTRING8);
+    if (!pValue)
         return TFALSE;
 
-    const TPString8 *pWidgetName = &pWidget->GetTPString8();
-    if (!pManager->FindWidgetClass(*pWidgetName)) {
-        {
-            TString8 strClass(GetClass()->GetName());
-            TString8 strPrefix("Unknown widget class ");
-            TString8 strError = strPrefix + *pWidgetName;
-            TGUIManager::Error(strClass, strError);
-        }
+    const TGUIWidgetInfo *pWidgetInfo = pManager->FindWidgetClass(pValue->GetTPString8());
+    if (!pWidgetInfo) {
+        TGUIManager::Error(TString8(GetClass()->GetName()), TString8("Unknown widget class ") + pValue->GetTPString8());
         return TFALSE;
     }
 
-    const PPropertyValue *pName = GetRequiredProperty(a_pProperties, str_name.m_oString, PPropertyValue::TYPE_TPSTRING8);
-    if (!pName)
+    pValue = GetRequiredProperty(a_pProperties, str_name.m_oString, PPropertyValue::TYPE_TPSTRING8);
+    if (!pValue)
         return TFALSE;
 
-    TPString8 strName = pName->GetTPString8();
+    TPString8 strName = pValue->GetTPString8();
     if (pManager->FindStyleInstance(strName)) {
-        TString8 strError;
-        strError.Format("Duplicate style '%s' defined; ignoring", strName.GetString());
-        TGUIManager::Error(GetClass()->GetName(), strError);
+        TGUIManager::Error(TString8(GetClass()->GetName()),
+                           TString8().Format("Duplicate style '%s' defined; ignoring", strName.GetString()));
         return TFALSE;
     }
 
-    Create(pManager->FindWidgetClass(*pWidgetName), strName);
+    Create(pWidgetInfo, strName);
 
     if (!TGUIDeserialisable::Deserialise(a_pProperties))
         return TFALSE;
 
-    const PPropertyValue *pParams = GetOptionalProperty(a_pProperties, str_param.m_oString, PPropertyValue::TYPE_ARRAY);
-    if (pParams) {
-        PPropertyValueArray *pArray = pParams->GetArray();
+    pValue = GetOptionalProperty(a_pProperties, str_param.m_oString, PPropertyValue::TYPE_ARRAY);
+    if (pValue) {
+        PPropertyValueArray *pArray = pValue->GetArray();
         for (TINT i = 0; i < pArray->Size(); i++) {
-            const PPropertyValue *pParam = pArray->GetValue(i);
-            if (pParam->IsType(PPropertyValue::TYPE_TPSTRING8))
-                DeclareParameter(pParam->GetTPString8(), PPropertyValue::TYPE_UNDEF);
-            else {
-                TString8 strError;
-                strError.Format("Style '%s' has item in param list of wrong type", strName.GetString());
-                TGUIManager::Error(GetClass()->GetName(), strError);
+            PPropertyValue *pParam = pArray->GetValue(i);
+            if (!pParam->IsType(PPropertyValue::TYPE_TPSTRING8)) {
+                TGUIManager::Error(TString8(GetClass()->GetName()),
+                                   TString8().Format("Style '%s' has item in param list of wrong type", strName.GetString()));
             }
+            else
+                DeclareParameter(pParam->GetTPString8(), PPropertyValue::TYPE_UNDEF);
         }
     }
 
@@ -523,22 +519,24 @@ TBOOL TGUIStyle::SetParameterCount(TINT a_iCount)
     if ((TUINT)a_iCount > MAX_PARAMETERS)
         return TFALSE;
 
+    TINT iOldCount = m_uiNumParameters;
     TGUIStyleParameterInfo *pOldParameters = m_pParameters;
-    if (a_iCount != 0) {
+    if (a_iCount == 0) {
+        m_pParameters = TNULL;
+    }
+    else {
         m_pParameters = new TGUIStyleParameterInfo[a_iCount];
-        TINT iNumCopied = (m_uiNumParameters < a_iCount) ? m_uiNumParameters : a_iCount;
-        TINT i = 0;
-        for (; i < iNumCopied; i++)
+        TINT i;
+        for (i = 0; i < TMath::Min(a_iCount, iOldCount); i++) {
             m_pParameters[i] = pOldParameters[i];
+            m_pParameters[i].m_iIndex = i;
+        }
         for (; i < a_iCount; i++)
             m_pParameters[i].m_iIndex = i;
     }
-    else {
-        m_pParameters = TNULL;
-    }
     if (pOldParameters)
         delete[] pOldParameters;
-    m_uiNumParameters = (TUINT8)a_iCount;
+    m_uiNumParameters = a_iCount;
     return TTRUE;
 }
 
