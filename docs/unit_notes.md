@@ -17000,3 +17000,20 @@ original's order. Not changed:
   at 0xA4/0xA8, then removes and deletes twelve parts) and the selected
   text's shake callback `Unk7F211C00` (two `GetFloatMinMax(-1.0f, 1.0f)`
   into its out-parameters; its first parameter is unused) verify.
+- `game/Unk7F202744.cpp`: the save slot entry's set-up `Unk7F2121AC`
+  (fn_7F2121AC, 592 instructions) is written, 155 off. Its constant pool is
+  0.0, 1.0, 255.0, 1.25, 0.5, 0.9, 0.35, 0.65, 1.2, 1.5: 1.0 and 255.0 are
+  named before the text record's 1.25, and 1.0's address high half is kept
+  in r20 from the start, yet 255.0 is first loaded (into f25, kept to the
+  glow colour at the end) just before the first two-text entry's `Init`.
+  `TUnk7F2132F0Record` getting a constructor (section TNULL, 0.0f, scales
+  0.9f/1.0f) put 0.9 before 0.35; a colour default built with the colour
+  helper (`Unk7F211480Colour(0, 0, 0, 1.0f)`, a guess: both records
+  overwrite it) gives the 255.0f load at that place (311 off without it).
+  Building the bar record's default colour with the helper fixes the pool
+  order but loads 255.0f at the bar (311 off). The half height is computed
+  between the text record's width and its set-up call; the second text's
+  `m_oText.SetUnk58(0)` and a transform pointer for the `+= huddata 0x64`
+  give the original's address forms. `TUnk8019565C3C` 0x84 (the frame's
+  0xA8) and 0x88 (glow colour) are typed. One colour helper
+  (`Unk7F211480Colour`, TUnk7F211480.h) replaces the unit's static copy.

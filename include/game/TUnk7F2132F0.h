@@ -17,7 +17,15 @@ class TUnk7F2AECAC;
 
 // What TUnk7F2132F0::Init builds the entry from (0x30 bytes; the save slot
 // entry fills two).
+// Its constructor's colour default is a guess: the set-up that fills two
+// records loads 255.0f there (see docs/unit_notes.md).
 struct TUnk7F2132F0Record {
+    TUnk7F2132F0Record()
+        : m_pSection(TNULL), m_uiUnk0C(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f)), m_fUnk20(0.0f), m_fScale(0.9f),
+          m_fScaleSelected(1.0f)
+    {
+    }
+
     const TUnk7F2AECAC *m_pSection; // 0x00: a picture beside the texts (or none)
     TUnk801956C0 *m_pFont;          // 0x04: the first text's font
     TUnk801956C0 *m_pFont2;         // 0x08: the second text's
@@ -99,12 +107,12 @@ public:
     // Scales the entry by a_fScale about its position.
     void Unk7F2131D8(TFLOAT a_fScale);
 
-    TUnkGUIElement *m_pUnk64;  // 0x64
-    TUnkGUIElement *m_pUnk68;  // 0x68
-    TUnkGUIElement *m_pUnk6C;  // 0x6C
-    TUnkGUIElement *m_pUnk70;  // 0x70
-    TUnkGUIElement *m_pUnk74;  // 0x74
-    TUnkGUIElement *m_pUnk78;  // 0x78
+    TUnk7F2AE5C0 *m_pUnk64;    // 0x64
+    TUnk7F2AE5C0 *m_pUnk68;    // 0x68
+    TUnk7F2AE5C0 *m_pUnk6C;    // 0x6C
+    TUnk7F2AE5C0 *m_pUnk70;    // 0x70
+    TUnk7F2AE5C0 *m_pUnk74;    // 0x74
+    TUnk7F2AE5C0 *m_pUnk78;    // 0x78
     TUnk7F2132F0 *m_pUnk7C;    // 0x7C
     TUnk7F2132F0 *m_pUnk80;    // 0x80
     TUnk7F21171C *m_pUnk84;    // 0x84
@@ -113,7 +121,7 @@ public:
     TFLOAT m_fUnk90;           // 0x90
     TINT m_iUnk94;             // 0x94: selected
     TFLOAT m_fAlpha;           // 0x98: the alpha when not selected
-    TUnkGUIElement *m_pUnk9C;  // 0x9C
+    TUnk7F2AE5C0 *m_pUnk9C;    // 0x9C
     TUnk7F21A4EC *m_pUnkA0;    // 0xA0: the frame
     TWCHAR *m_wszUnkA4;        // 0xA4: text copies
     TWCHAR *m_wszUnkA8;        // 0xA8

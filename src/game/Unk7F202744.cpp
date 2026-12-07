@@ -2994,12 +2994,6 @@ TUnk7F2132F0::~TUnk7F2132F0()
     }
 }
 
-// A colour from red, green, blue and alpha (0 to 1).
-static inline TUINT32 Unk7F2132F0Colour(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB, TFLOAT a_fA)
-{
-    return (TINT)(a_fR * 255.0f) << 24 | (TINT)(a_fG * 255.0f) << 16 | (TINT)(a_fB * 255.0f) << 8 | (TINT)(a_fA * 255.0f);
-}
-
 // 26 instructions off: the original stores the first record's default colours
 // through the record's address register, like plain TUINT32 fields, and the
 // second record's through the stack pointer, like TColor fields (one record of
@@ -3010,8 +3004,8 @@ void TUnk7F2132F0::Init(const TUnk7F2132F0Record *a_pRecord)
     m_wszText2 = TStringManager::String16Duplicate(a_pRecord->m_wszText2, -1);
     TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
     m_fUnk6C = a_pRecord->m_fUnk20;
-    TUINT32 uiSelected = Unk7F2132F0Colour(pColours->m_fUnk34, pColours->m_fUnk38, pColours->m_fUnk3C, 1.0f);
-    m_uiColour = Unk7F2132F0Colour(pColours->m_fUnk28, pColours->m_fUnk2C, pColours->m_fUnk30, 1.0f);
+    TUINT32 uiSelected = Unk7F211480Colour(pColours->m_fUnk34, pColours->m_fUnk38, pColours->m_fUnk3C, 1.0f);
+    m_uiColour = Unk7F211480Colour(pColours->m_fUnk28, pColours->m_fUnk2C, pColours->m_fUnk30, 1.0f);
     m_fAlpha = a_pRecord->m_fAlpha;
     TFLOAT fWidth = a_pRecord->m_fWidth;
     TFLOAT fHeight = a_pRecord->m_pFont->GetLineHeight();
@@ -3151,6 +3145,158 @@ TUnk7F211DF8::TUnk7F211DF8()
       m_iUnk94(0), m_fAlpha(0.0f), m_pUnk9C(TNULL), m_pUnkA0(TNULL), m_fScale(1.0f), m_iGrowing(1), m_iPulsing(0),
       m_iUnkB8(1)
 {
+}
+
+void TUnk7F211DF8::Unk7F2121AC(const TUnk7F1D7E78 *a_pRecord)
+{
+    m_wszUnkA4 = TStringManager::String16Duplicate(a_pRecord->m_wsz30, -1);
+    m_wszUnkA8 = TStringManager::String16Duplicate(a_pRecord->m_wsz34, -1);
+    m_fAlpha = a_pRecord->m_f58;
+    TFLOAT fWidth = a_pRecord->m_f48;
+    TFLOAT fHeight = a_pRecord->m_p08->GetLineHeight() * a_pRecord->m_f54 + a_pRecord->m_f64;
+
+    TUnk7F211560Record oBar;
+    oBar.m_pMaterial = a_pRecord->m_p10;
+    oBar.m_uiColour = a_pRecord->m_ui2C;
+    oBar.m_fWidth = fWidth;
+    oBar.m_fHeight = fHeight;
+    Unk7F211560(&oBar);
+    m_fUnk8C = a_pRecord->m_f4C;
+    m_fUnk90 = a_pRecord->m_f50;
+
+    m_pUnk68 = new TUnk7F2AE5C0();
+    m_pUnk68->Unk7F2AE640(fWidth * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk68, fHeight);
+    m_pUnk68->SetAttachment(3, 3);
+    m_pUnk68->m_iUnk3C = 0;
+    m_pUnk68->m_uiFlags |= 1;
+
+    m_pUnk84 = new TUnk7F21171C();
+    TUnk7F21171CRecord oText;
+    oText.m_pFont = a_pRecord->m_p08;
+    oText.m_wszText = m_wszUnkA4;
+    oText.m_fUnk24 = a_pRecord->m_p08->GetWidth(a_pRecord->m_wsz30, 1.0f);
+    TFLOAT fHalf = fHeight * 0.5f;
+    oText.m_oUnk20 = a_pRecord->m_ui28;
+    oText.m_oUnk14 = a_pRecord->m_ui20;
+    oText.m_oUnk1C = a_pRecord->m_ui1C;
+    oText.m_fUnk0C = a_pRecord->m_f5C;
+    oText.m_fUnk10 = a_pRecord->m_f60;
+    oText.m_oUnk18 = a_pRecord->m_ui1C;
+    m_pUnk84->Unk7F211828(&oText);
+    m_pUnk84->SetAttachment(3, 3);
+    m_pUnk84->SetEnabled(TTRUE);
+    m_pUnk84->m_oTransform.Scale(a_pRecord->m_f54, a_pRecord->m_f54);
+    m_pUnk84->m_iUnkEC = 1;
+
+    m_pUnk6C = new TUnk7F2AE5C0();
+    m_pUnk6C->Unk7F2AE640(fHeight, fHeight);
+    m_pUnk6C->Unk7F2AE710(a_pRecord->m_p14);
+    m_pUnk6C->SetAttachment(5, 5);
+    m_pUnk6C->m_uiFlags |= 1;
+    m_pUnk68->AddChildTail(m_pUnk84);
+    m_pUnk68->AddChildTail(m_pUnk6C);
+
+    TFLOAT fRight = fWidth * (1.0f - TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk68);
+    m_pUnk70 = new TUnk7F2AE5C0();
+    m_pUnk70->Unk7F2AE640(fRight, fHeight);
+    m_pUnk70->SetAttachment(5, 5);
+    m_pUnk70->m_iUnk3C = 0;
+    m_pUnk70->m_uiFlags |= 1;
+    m_pUnk74 = new TUnk7F2AE5C0();
+    m_pUnk74->Unk7F2AE640(fRight, fHalf);
+    m_pUnk74->SetAttachment(1, 1);
+    m_pUnk74->m_iUnk3C = 0;
+    m_pUnk74->m_uiFlags |= 1;
+    m_pUnk78 = new TUnk7F2AE5C0();
+    m_pUnk78->Unk7F2AE640(fRight, fHalf);
+    m_pUnk78->SetAttachment(7, 7);
+    m_pUnk78->m_iUnk3C = 0;
+    m_pUnk78->m_uiFlags |= 1;
+
+    m_pUnk88 = new TUnk7F21171C();
+    TUnk7F21171CRecord oText2;
+    oText2.m_pFont = a_pRecord->m_p04;
+    oText2.m_wszText = m_wszUnkA8;
+    oText2.m_fUnk24 = a_pRecord->m_p04->GetWidth(a_pRecord->m_wsz34, 1.0f);
+    oText2.m_oUnk20 = a_pRecord->m_ui28;
+    oText2.m_oUnk14 = a_pRecord->m_ui20;
+    oText2.m_oUnk1C = a_pRecord->m_ui1C;
+    oText2.m_fUnk0C = a_pRecord->m_f5C;
+    oText2.m_fUnk10 = a_pRecord->m_f60;
+    oText2.m_oUnk18 = a_pRecord->m_ui1C;
+    m_pUnk88->Unk7F211828(&oText2);
+    m_pUnk88->SetAttachment(0, 0);
+    m_pUnk88->SetEnabled(TTRUE);
+    m_pUnk88->m_oText.SetUnk58(0);
+    m_pUnk88->m_iUnkEC = 1;
+
+    m_pUnk7C = new TUnk7F2132F0();
+    TUnk7F2132F0Record oSub;
+    oSub.m_pSection = a_pRecord->m_p18;
+    oSub.m_pFont = a_pRecord->m_p08;
+    oSub.m_pFont2 = a_pRecord->m_p0C;
+    oSub.m_uiUnk0C = a_pRecord->m_ui1C;
+    oSub.m_uiUnk10 = a_pRecord->m_ui24;
+    oSub.m_wszText = a_pRecord->m_wsz38;
+    oSub.m_wszText2 = a_pRecord->m_wsz3C;
+    oSub.m_fWidth = fRight * 0.35f;
+    oSub.m_fAlpha = a_pRecord->m_f58;
+    m_pUnk7C->Init(&oSub);
+    m_pUnk7C->SetAttachment(3, 3);
+    m_pUnk7C->SetDimensions(oSub.m_fWidth, fHalf);
+    m_pUnk7C->m_uiFlags |= 1;
+
+    m_pUnk80 = new TUnk7F2132F0();
+    TUnk7F2132F0Record oSub2;
+    oSub2.m_pFont = a_pRecord->m_p08;
+    oSub2.m_pFont2 = a_pRecord->m_p0C;
+    oSub2.m_uiUnk0C = a_pRecord->m_ui1C;
+    oSub2.m_uiUnk10 = a_pRecord->m_ui28;
+    oSub2.m_wszText = a_pRecord->m_wsz40;
+    oSub2.m_wszText2 = a_pRecord->m_wsz44;
+    oSub2.m_fWidth = fRight * 0.65f;
+    oSub2.m_fAlpha = a_pRecord->m_f58;
+    m_pUnk80->Init(&oSub2);
+    m_pUnk80->SetAttachment(5, 5);
+    m_pUnk80->SetDimensions(oSub2.m_fWidth, fHalf);
+    m_pUnk80->m_uiFlags |= 1;
+
+    m_pUnk78->AddChildTail(m_pUnk7C);
+    m_pUnk78->AddChildTail(m_pUnk80);
+    m_pUnk74->AddChildTail(m_pUnk88);
+    m_pUnk70->AddChildTail(m_pUnk78);
+    m_pUnk70->AddChildTail(m_pUnk74);
+    T2GUITransform *pTransform = &m_pUnk70->m_oTransform;
+    pTransform->m_aVectors[2].x += TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk64;
+
+    m_pUnk64 = new TUnk7F2AE5C0();
+    m_pUnk64->Unk7F2AE640(fWidth, fHeight);
+    m_pUnk64->SetAttachment(4, 4);
+    m_pUnk64->m_iUnk3C = 0;
+    m_pUnk64->m_uiFlags |= 1;
+    m_pUnk9C = new TUnk7F2AE5C0();
+    m_pUnk9C->Unk7F2AE640(fWidth * 1.2f, fHeight * 1.5f);
+    m_pUnk9C->SetAttachment(4, 4);
+    m_pUnk9C->m_iUnk3C = 0;
+    m_pUnk9C->m_uiFlags |= 1;
+
+    m_pUnkA0 = new TUnk7F21A4EC(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
+    m_pUnkA0->m_fUnkA8 = TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk84;
+    TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
+    m_pUnkA0->SetColourB(Unk7F211480Colour(pColours->m_afUnk88[0], pColours->m_afUnk88[1], pColours->m_afUnk88[2], 1.0f));
+    m_pUnk9C->AddChildTail(m_pUnkA0);
+    m_pUnk64->AddChildTail(m_pUnk68);
+    m_pUnk64->AddChildTail(m_pUnk70);
+    AddChildTail(m_pUnk9C);
+    AddChildTail(m_pUnk64);
+    SetEnabled(TTRUE);
+    m_uiFlags |= 1;
+
+    TFLOAT fScale = TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+    m_oTransform.Scale(fScale, fScale);
+    TFLOAT fFrameWidth, fFrameHeight;
+    m_pUnk9C->GetDimensions(fFrameWidth, fFrameHeight);
+    SetDimensions(fFrameWidth * fScale, fFrameHeight * fScale);
 }
 
 TUnk7F211DF8::~TUnk7F211DF8()

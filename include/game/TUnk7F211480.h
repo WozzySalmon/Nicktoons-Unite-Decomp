@@ -5,6 +5,12 @@
 
 class TUnk7F2AE5C0;
 
+// A colour from red, green, blue and alpha (0 to 1).
+inline TUINT32 Unk7F211480Colour(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB, TFLOAT a_fA)
+{
+    return (TINT)(a_fR * 255.0f) << 24 | (TINT)(a_fG * 255.0f) << 16 | (TINT)(a_fB * 255.0f) << 8 | (TINT)(a_fA * 255.0f);
+}
+
 // What fn_7F211560 builds a picture entry from (0x14 bytes).
 struct TUnk7F211560Record {
     TUnk7F211560Record()

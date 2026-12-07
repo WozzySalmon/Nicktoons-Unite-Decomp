@@ -51,6 +51,8 @@ public:
     TFLOAT m_fUnk64, m_fUnk68, m_fUnk6C, m_fUnk70, m_fUnk74, m_fUnk78;
     TFLOAT m_fUnk7C; // 0x7C: the save slot entry's picture's turning speed
     TFLOAT m_fUnk80;
+    TFLOAT m_fUnk84;             // 0x84: the save slot entry's frame's 0xA8
+    TFLOAT m_afUnk88[3];         // 0x88: its glow colour (red, green, blue, 0 to 1)
 };
 
 class TUnk7F038698;
