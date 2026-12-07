@@ -55,7 +55,7 @@ public:
     // The colour of a character (the table at 0x30C).
     TINT Unk7F1C7440(TINT a_iCharacter);
     // Searches the four players for a position.
-    TFLOAT Unk7F1C6710(const TVector4 &a_rcPos, TINT a_iUnk) __asm__("fn_7F1C6710");
+    TFLOAT Unk7F1C6710(const TVector4 &a_rcPos, TBOOL a_bActive);
     // Returns the index of the controller in m_aiControllers (5 if absent).
     TINT Unk7F1C69C4(void *a_pController);
     // Sets the controller of slot a_iIndex (and its two input words from the device).
@@ -63,11 +63,13 @@ public:
     void Unk7F1C6110(TINT a_iPlayer, TINT a_iValue) __asm__("fn_7F1C6110");
     static void Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");
     // The player found near a_rPos (ACrocker aims its toy blast at it).
-    APlayerEntity *Unk7F1C6644(const TVector4 &a_rPos, TINT a_iUnk) __asm__("fn_7F1C6644");
+    APlayerEntity *Unk7F1C6644(const TVector4 &a_rPos, TBOOL a_bActive);
     // The number of players in play (unsigned: callers compare it with cmplwi).
     TUINT Unk7F1C6A0C();
     APlayerEntity *Unk7F1C67D4(const TVector4 &a_rPosition, TBOOL a_bCheck81,
-                               TBOOL a_bCheck45, TFLOAT a_fMaxDistance) __asm__("fn_7F1C67D4");
+                               TBOOL a_bCheck45, TFLOAT a_fMaxDistance);
+    // The player with the fewest claimed slots (AAIBehaviour::Unk7F1B79E8).
+    APlayerEntity *Unk7F1C68D4(TBOOL a_bActive, TINT *a_piIndex, TINT a_iFewest);
     APlayerEntity *Unk7F1C6AEC(TINT a_iId);
     // True when the player of controller a_iController has a_iUnk3A0 at 0x3A0 (5 means none).
     TBOOL Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0);

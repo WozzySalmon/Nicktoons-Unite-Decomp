@@ -446,6 +446,91 @@ void TUnk80195D1C::Unk7F1C796C()
 
 void Unk7F0A2758(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("fn_7F0A2758");
 
+// The largest float (FLT_MAX), shared by many units.
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+
+// The player nearest a_rcPos on the ground, or TNULL; with a_bActive only
+// the players whose Unk7F080388 holds.
+APlayerEntity *TUnk80195D14::Unk7F1C6644(const TVector4 &a_rPos, TBOOL a_bActive)
+{
+    TFLOAT fClosest = lbl_801984EC;
+    APlayerEntity *pClosest = TNULL;
+    for (TINT i = 0; i < 4; i++) {
+        if (m_apPlayers[i] == TNULL)
+            continue;
+        if (a_bActive && !m_apPlayers[i]->Unk7F080388())
+            continue;
+        TFLOAT fDistance = TVector4::DistanceSqXZ(m_apPlayers[i]->m_vTranslation, a_rPos);
+        if (fDistance >= fClosest)
+            continue;
+        fClosest = fDistance;
+        pClosest = m_apPlayers[i];
+    }
+    return pClosest;
+}
+
+// The squared ground distance from a_rcPos to the nearest player.
+TFLOAT TUnk80195D14::Unk7F1C6710(const TVector4 &a_rcPos, TBOOL a_bActive)
+{
+    TFLOAT fClosest = lbl_801984EC;
+    for (TINT i = 0; i < 4; i++) {
+        if (m_apPlayers[i] == TNULL)
+            continue;
+        if (a_bActive && !m_apPlayers[i]->Unk7F080388())
+            continue;
+        TFLOAT fDistance = TVector4::DistanceSqXZ(m_apPlayers[i]->m_vTranslation, a_rcPos);
+        if (fDistance >= fClosest)
+            continue;
+        fClosest = fDistance;
+    }
+    return fClosest;
+}
+
+// The nearest player within a_fMaxDistance (squared), or TNULL.
+APlayerEntity *TUnk80195D14::Unk7F1C67D4(const TVector4 &a_rPosition, TBOOL a_bCheck81, TBOOL a_bCheck45,
+                                         TFLOAT a_fMaxDistance)
+{
+    TFLOAT fClosest = lbl_801984EC;
+    APlayerEntity *pClosest = TNULL;
+    for (TINT i = 0; i < 4; i++) {
+        if (m_apPlayers[i] == TNULL)
+            continue;
+        if (a_bCheck81 && !m_apPlayers[i]->Unk7F080388())
+            continue;
+        if (a_bCheck45 && m_apPlayers[i]->Unk7F084688())
+            continue;
+        TFLOAT fDistance = TVector4::DistanceSq(a_rPosition, m_apPlayers[i]->m_vTranslation);
+        if (fDistance >= fClosest)
+            continue;
+        pClosest = m_apPlayers[i];
+        fClosest = fDistance;
+    }
+    if (a_fMaxDistance >= fClosest)
+        return pClosest;
+    return TNULL;
+}
+
+// The player with the fewest claimed slots below a_iFewest (its index in
+// *a_piIndex), or TNULL.
+APlayerEntity *TUnk80195D14::Unk7F1C68D4(TBOOL a_bActive, TINT *a_piIndex, TINT a_iFewest)
+{
+    APlayerEntity *pFewest = TNULL;
+    for (TINT i = 0; i <= 3; i++) {
+        if (m_apPlayers[i] == TNULL)
+            continue;
+        if (a_bActive && !m_apPlayers[i]->Unk7F080388())
+            continue;
+        TINT iClaimed = m_aUnk60[i].m_oSlots.Unk7F095B70();
+        if (iClaimed >= a_iFewest)
+            continue;
+        a_iFewest = iClaimed;
+        pFewest = m_apPlayers[i];
+        if (a_piIndex)
+            *a_piIndex = i;
+    }
+    return pFewest;
+}
+
 TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
 {
     if (a_iController == 5 || a_iUnk3A0 == 5)

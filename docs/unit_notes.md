@@ -16648,3 +16648,12 @@ original's order. Not changed:
   `continue` (a flag adds code). The effect class's slot 0 is its virtual
   destructor (node B deletes through it), so `TUnkFxObjF` is gone and the
   library entry's objects are `TUnkFxObjC *`.
+- Player manager (`game/Unk7F1C27E4.cpp`): the nearest-player searches
+  `Unk7F1C6644` (player, ground distance), `Unk7F1C6710` (that distance),
+  `Unk7F1C67D4` (full distance, two virtual tests and a maximum) and
+  `Unk7F1C68D4` (fewest claimed slots, the index out through a pointer)
+  match. Shapes: each test is its own `if (...) continue;` (the bool
+  parameters then live in saved CR fields, `mfcr`/`mtcrf`), the distance
+  test is `if (fDistance >= fClosest) continue;` (`cror eq,gt; bso`), the
+  start value is the shared `.sdata2` FLT_MAX `lbl_801984EC` (a literal
+  goes to `.rodata`), and `Unk7F1C68D4`'s loop is `i <= 3`.
