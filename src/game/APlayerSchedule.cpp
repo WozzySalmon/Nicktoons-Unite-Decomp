@@ -469,151 +469,99 @@ void *APlayerSchedule::Unk7F1C1D6C(TINT a_iUnk)
 
 void APlayerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    if (a_iUnk == 0x13) {
-        TFLOAT fTaskDuration = (m_pUnk18->m_pUnk4 != TNULL) ?
-            (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
-        if (m_pUnk18->m_fUnkC <= fTaskDuration)
+    switch (a_iUnk) {
+    case 0x12:
+    case 0x14:
+    case 0x15:
+        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
             return;
-        if ((static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F0803D4() != 0)
+        if (m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())
             return;
         Unk7F1C0C58(a_iUnk, 0);
         return;
-    }
-    if (a_iUnk > 0x13) {
-        if (a_iUnk == 0x16 || a_iUnk == 0xBC) {
-            TINT iTask = (m_pUnk18->m_pUnk4 != TNULL) ?
-                (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1;
-            Unk7F1C0C58(iTask, 0);
+    case 0x17:
+        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
             return;
-        }
-        if (a_iUnk < 0x16) {
-            TFLOAT fTaskDuration = (m_pUnk18->m_pUnk4 != TNULL) ?
-                (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
-            if (fTaskDuration <= 0.0f)
-                return;
-            if (m_pUnk18->m_fUnkC <= fTaskDuration)
-                return;
-            Unk7F1C0C58(a_iUnk, 0);
+        if (m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())
             return;
-        }
-        if (a_iUnk == 0x17) {
-            TFLOAT fTaskDuration = (m_pUnk18->m_pUnk4 != TNULL) ?
-                (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
-            if (fTaskDuration <= 0.0f)
-                return;
-            if (m_pUnk18->m_fUnkC <= fTaskDuration)
-                return;
-            Unk7F1C0C58(a_iUnk, 0);
-            return;
-        }
-        if (a_iUnk == 0xBD) {
-            TFLOAT fTaskDuration = (m_pUnk18->m_pUnk4 != TNULL) ?
-                (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
-            if (fTaskDuration <= 0.0f || m_pUnk18->m_fUnkC <= fTaskDuration) {
-                TVector4 vec;
-                vec.x = (static_cast<ANTWorldEntity *>(m_pUnk0C))->m_vTranslation.x;
-                vec.y = (static_cast<ANTWorldEntity *>(m_pUnk0C))->m_vTranslation.y;
-                vec.z = (static_cast<ANTWorldEntity *>(m_pUnk0C))->m_vTranslation.z;
-                vec.w = (static_cast<ANTWorldEntity *>(m_pUnk0C))->m_vTranslation.w;
-                vec.x = m_fUnk50;
-                vec.z = m_fUnk58;
-                (static_cast<ANTWorldEntity *>(m_pUnk0C))->Unk7F084118(vec);
-                return;
-            }
-            TINT iTask = (m_pUnk18->m_pUnk4 != TNULL) ?
-                (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1;
-            Unk7F1C0C58(iTask, 0);
-            return;
-        }
-        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        Unk7F1C0C58(a_iUnk, 0);
         return;
-    }
-    if (a_iUnk == 0x10)
-        return;
-    if (a_iUnk < 0x10) {
-        if (a_iUnk == 6) {
-            TBOOL bTask = 0;
-            TFLOAT fTaskDuration = (m_pUnk18->m_pUnk4 != TNULL) ?
-                (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
-            if (!(fTaskDuration <= 0.0f) && !(m_pUnk18->m_fUnkC <= fTaskDuration))
-                bTask = 1;
-            TBOOL bNear = (static_cast<AAINavigator *>(m_pUnk24))->IsNearEndGoal(0.5f);
-            APlayerBehaviour *pBehaviour = static_cast<APlayerBehaviour *>(m_pUnk20);
-            TBOOL bCan = pBehaviour->Unk7F0B10E8(1);
-            TINT iState = pBehaviour->Unk7F0AFDF0();
-            if (iState != 2) {
-                TINT iTask = (m_pUnk18->m_pUnk4 != TNULL) ?
-                    (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1;
-                Unk7F1C0C58(iTask, 0);
-                return;
-            }
-            if (bCan != 0 && (bTask != 0 || bNear != 0)) {
-                TINT iTask = (m_pUnk18->m_pUnk4 != TNULL) ?
-                    (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1;
-                if (Unk7F1C0EC0(iTask) == 0) {
-                    Unk7F1C0B78(iTask);
-                    return;
-                }
-            } else {
-                TFLOAT fSpeed = ((static_cast<ANTCharEntity *>(m_pUnk0C))->m_ucUnkB8 & 0x10) ? g_cvAIFollowspeedBoost.m_fValue : 1.0f;
-                (static_cast<ANTCharEntity *>(m_pUnk0C))->m_fUnk160 = fSpeed;
-                Unk7F1C1A70(a_fDeltaTime);
-                return;
-            }
-            TFLOAT fSpeed = ((static_cast<ANTCharEntity *>(m_pUnk0C))->m_ucUnkB8 & 0x10) ? g_cvAIFollowspeedBoost.m_fValue : 1.0f;
-            (static_cast<ANTCharEntity *>(m_pUnk0C))->m_fUnk160 = fSpeed;
-            Unk7F1C1A70(a_fDeltaTime);
+    case 6: {
+        TBOOL bTimeUp = TFALSE;
+        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+            bTimeUp = TTRUE;
+        TBOOL bNear = m_pUnk24->IsNearEndGoal(0.5f);
+        APlayerBehaviour *pBehaviour = static_cast<APlayerBehaviour *>(m_pUnk20);
+        TBOOL bCanAct = pBehaviour->Unk7F0B10E8(1);
+        if (pBehaviour->Unk7F0AFDF0() == 2) {
+            Unk7F1C0B78(m_pUnk18->GetCurrentTask());
             return;
         }
-        if (a_iUnk == 0xF) {
-            TINT iNext = (m_pUnk18->m_pUnk4 != TNULL) ? m_pUnk18->m_iUnk8 : -1;
-            if (iNext != 1) {
-                AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        if (bCanAct && (bTimeUp || bNear)) {
+            if (!Unk7F1C0EC0(m_pUnk18->GetCurrentTask())) {
+                Unk7F1C0B78(m_pUnk18->GetCurrentTask());
                 return;
             }
-            ANTWorldEntity *pTarget = TNULL;
-            TVector4 vec;
-            if (Unk7F0B4350(&vec, &pTarget) != 0) {
-                Unk7F1C0C58(0xF, 1);
-                TVector4 vPos;
-                if (Unk7F0B4024(vec, pTarget, &vPos) != 0) {
-                    TVector4 vDelta;
-                    vDelta.x = pTarget->m_vTranslation.x - vPos.x;
-                    vDelta.y = pTarget->m_vTranslation.y - vPos.y;
-                    vDelta.z = pTarget->m_vTranslation.z - vPos.z;
-                    vDelta.w = pTarget->m_vTranslation.w;
-                    vDelta.NormaliseXZ();
-                    if ((static_cast<ANTWorldEntity *>(m_pUnk0C))->m_oComponents.m_pNavigator->Unk7F1BD1FC(vPos, 0, 0.01f, &vDelta) == 0) {
-                        Unk7F1C1548(3);
-                    }
-                }
-                return;
-            }
-            if ((static_cast<AAIBehaviour *>(m_pUnk20))->m_oFlags20.m_Values[0] & 0x20) {
-                Unk7F1C0C58(0xF, 1);
-                return;
-            }
-            AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
-            return;
         }
-        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
-        return;
-    }
-    if (a_iUnk == 0x11) {
+        ANTCharEntity *pOwner = static_cast<ANTCharEntity *>(m_pUnk0C);
+        pOwner->m_fUnk160 = (pOwner->m_ucUnkB8 & 0x10) ? g_cvAIFollowspeedBoost.m_fValue : 1.0f;
         Unk7F1C1A70(a_fDeltaTime);
         return;
     }
-    if (a_iUnk == 0x12) {
-        TFLOAT fTaskDuration = (m_pUnk18->m_pUnk4 != TNULL) ?
-            (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
-        if (fTaskDuration <= 0.0f)
+    case 0x13:
+        if (m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())
             return;
-        if (m_pUnk18->m_fUnkC <= fTaskDuration)
+        if (static_cast<APlayerEntity *>(m_pUnk0C)->Unk7F0803D4())
             return;
         Unk7F1C0C58(a_iUnk, 0);
         return;
+    case 0x11:
+        Unk7F1C1A70(a_fDeltaTime);
+        return;
+    case 0xBD: {
+        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())) {
+            Unk7F1C0C58(m_pUnk18->GetCurrentTask(), 0);
+            return;
+        }
+        ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
+        TVector4 vPosition = pOwner->m_vTranslation;
+        vPosition.x = m_fUnk50;
+        vPosition.z = m_fUnk58;
+        pOwner->Unk7F084118(vPosition);
+        return;
     }
-    AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+    case 0x16:
+    case 0xBC:
+        Unk7F1C0C58(m_pUnk18->GetCurrentTask(), 0);
+        return;
+    case 0xF:
+        if (m_pUnk18->GetSchedule() == 1) {
+            ANTWorldEntity *pTarget = TNULL;
+            TVector4 vTarget;
+            if (Unk7F0B4350(&vTarget, &pTarget)) {
+                Unk7F1C0C58(0xF, 1);
+                TVector4 vGoal;
+                if (!Unk7F0B4024(vTarget, pTarget, &vGoal))
+                    return;
+                TVector4 vFacing = pTarget->m_vTranslation - vGoal;
+                vFacing.NormaliseXZ();
+                if (!static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pNavigator->Unk7F1BD1FC(vGoal, TNULL, 0.01f, &vFacing))
+                    Unk7F1C1548(3);
+                return;
+            }
+            if (m_pUnk20->m_oFlags1C.IsSet(5)) {
+                Unk7F1C0C58(0xF, 1);
+                return;
+            }
+        }
+        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        return;
+    case 0x10:
+        return;
+    default:
+        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        return;
+    }
 }
 
 TClass APlayerSchedule::ms_oClass("APlayerSchedule", &AAISchedule::ms_oClass,

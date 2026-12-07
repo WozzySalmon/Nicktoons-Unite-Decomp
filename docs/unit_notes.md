@@ -18385,3 +18385,16 @@ copies differ and are not merged (75-85 instructions).
 - `.sdata2` 0x801981DC-0x801981FC: three one-task lists and the freeze
   interrupt list {4, 7}. The next 12 bytes (99, 0.7f, 0.5f) are referenced by
   nothing and stay outside the unit (`lbl_801981FC`).
+
+### APlayerSchedule slot 17 (Unk7F1C0358) verified
+
+- Rewritten as a switch in the original's case order (0x12/0x14/0x15, 0x17,
+  6, 0x13, 0x11, 0xBD, 0x16/0xBC, 0xF, 0x10, default). 0x17 has the same body
+  as 0x12 but its own copy in the original, so it is its own case.
+- Fixes to the old draft: case 6 calls slot 14 (`Unk7F1C0B78`) when the
+  behaviour's state is 2 (the draft called slot 15), and after a failed slot
+  16 call it also calls slot 14; case 0xF tests the behaviour's flags at 0x1C
+  (`m_oFlags1C.IsSet(5)`, the draft read 0x20).
+- Case 0xF's two fall-backs to `AAISchedule::Unk7F1C0358` are one call after
+  an `if (GetSchedule() == 1) { ... }` block; returning early from
+  `!= 1` gives a second copy with `li r4, 0xF`.
