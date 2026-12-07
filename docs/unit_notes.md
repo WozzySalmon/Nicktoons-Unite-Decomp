@@ -17050,3 +17050,11 @@ original's order. Not changed:
   it compares with without them, and copies Find's result over it; the
   forms tried (`it = End(); it = Find(...)`, separate `itEnd`, plain
   `it = Find(...)`) give 99 to 111 instructions against 92.
+- `game/Unk7F202744.cpp`: the colour step `Unk7F20A09C(colour, target, out,
+  alpha, step)` (the first two parameters were named the other way round)
+  verifies: the eight parts are worked out in the function itself (an
+  inline helper taking pointers keeps `&fR` in a register and hoists it out
+  of the first if/else), each part steps with `if (!(f <= target)) { f -=
+  step; Clip(f, target, FLT_MAX); } else { f += step; Clip(f, 0.0f,
+  target); }`, and the result is `if (alpha == 1) { if (colour == target)
+  return TTRUE; } else if (rgb equal) return TTRUE; return TFALSE;`.

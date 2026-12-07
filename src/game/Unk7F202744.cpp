@@ -351,7 +351,61 @@ void TUnk7F203068::SetVisible(TBOOL a_bVisible)
 
 // Steps a colour towards a target by a_fStep (alpha too when a_iAlpha is 1);
 // TTRUE when it is there. Compares two colours.
-TINT Unk7F20A09C(TUINT32 a_uiTarget, TUINT32 a_uiColour, TUINT32 *a_puiOut, TINT a_iAlpha, TFLOAT a_fStep) __asm__("fn_7F20A09C");
+extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
+
+// Moves a colour's parts towards a target's by a_fStep (alpha too when
+// a_iAlpha is 1) into *a_puiOut; TTRUE once it is the target.
+TINT Unk7F20A09C(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT a_iAlpha, TFLOAT a_fStep)
+{
+    TINT iMax = 0xFF;
+    TFLOAT fR = (TFLOAT)(TINT)(a_uiColour >> 24) / (TFLOAT)iMax;
+    TFLOAT fG = (TFLOAT)(TINT)((a_uiColour >> 16) & 0xFF) / (TFLOAT)iMax;
+    TFLOAT fB = (TFLOAT)(TINT)((a_uiColour >> 8) & 0xFF) / (TFLOAT)iMax;
+    TFLOAT fA = (TFLOAT)(TINT)(a_uiColour & 0xFF) / (TFLOAT)iMax;
+    TFLOAT fTargetR = (TFLOAT)(TINT)(a_uiTarget >> 24) / (TFLOAT)iMax;
+    TFLOAT fTargetG = (TFLOAT)(TINT)((a_uiTarget >> 16) & 0xFF) / (TFLOAT)iMax;
+    TFLOAT fTargetB = (TFLOAT)(TINT)((a_uiTarget >> 8) & 0xFF) / (TFLOAT)iMax;
+    TFLOAT fTargetA = (TFLOAT)(TINT)(a_uiTarget & 0xFF) / (TFLOAT)iMax;
+    if (!(fR <= fTargetR)) {
+        fR -= a_fStep;
+        TMath::Clip(fR, fTargetR, g_fMaxFloat);
+    } else {
+        fR += a_fStep;
+        TMath::Clip(fR, 0.0f, fTargetR);
+    }
+    if (!(fG <= fTargetG)) {
+        fG -= a_fStep;
+        TMath::Clip(fG, fTargetG, g_fMaxFloat);
+    } else {
+        fG += a_fStep;
+        TMath::Clip(fG, 0.0f, fTargetG);
+    }
+    if (!(fB <= fTargetB)) {
+        fB -= a_fStep;
+        TMath::Clip(fB, fTargetB, g_fMaxFloat);
+    } else {
+        fB += a_fStep;
+        TMath::Clip(fB, 0.0f, fTargetB);
+    }
+    if (a_iAlpha == 1) {
+        if (!(fA <= fTargetA)) {
+            fA -= a_fStep;
+            TMath::Clip(fA, fTargetA, g_fMaxFloat);
+        } else {
+            fA += a_fStep;
+            TMath::Clip(fA, 0.0f, fTargetA);
+        }
+    }
+    TUINT32 uiColour = Unk7F211480Colour(fR, fG, fB, fA);
+    *a_puiOut = uiColour;
+    if (a_iAlpha == 1) {
+        if (uiColour == a_uiTarget)
+            return TTRUE;
+    } else if (fR == fTargetR && fG == fTargetG && fB == fTargetB) {
+        return TTRUE;
+    }
+    return TFALSE;
+}
 // TTRUE if the two colours are the same (with a_iAlpha 1, alpha too).
 TINT Unk7F20A424(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha)
 {
