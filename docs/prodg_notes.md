@@ -1147,6 +1147,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   declarations to swap them (APropSwitchTarget). Defining an empty virtual
   out of line early in the `.cpp` emits it there; `inline` after the class
   moves it to the group after the static initialiser (ATimmyWeapon).
+- **Copies called, not inlined, and where they land:** a copy constructor
+  declared in the class but defined `inline` at the end of the `.cpp`, after
+  the functions that copy the struct, is called from them and written after
+  the static initialiser. A large implicit constructor (a struct of nine
+  sub-structs, 0x478 bytes of code) isn't inlined either and is written
+  there too, as `__<len><Name>`. GCC 2.95 also doesn't inline a member into
+  an inline function defined before it in the class: put `operator=` before
+  a copy constructor written as `{ *this = o; }` to inline both (the message
+  box's pieces and background in game/Unk7F202744.cpp).
 - **Small effect classes with their own `"bad_alloc"` block are their own
   units.** Two `"bad_alloc"` blocks in what looked like one unit's `.rodata`
   (AShieldInvulnerability) means two source files: the impact effect
