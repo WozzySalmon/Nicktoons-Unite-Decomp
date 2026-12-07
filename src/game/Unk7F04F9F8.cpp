@@ -11,6 +11,8 @@
 #include "dolphin/mtx.h"
 #include "game/AFXShaderHAL.h"
 #include "toshi/TRenderPacket.h"
+#include "toshi/TSkeleton.h"
+#include "toshi/TMaterial.h"
 #include "game/TUnk7F050818.h"
 #include "game/TUnk7F050A5C.h"
 #include "game/TUnk7F0508F4.h"
@@ -256,7 +258,82 @@ TBOOL AFXMeshHAL::Render()
 
 void AFXShaderHAL::Render(void *a_pRenderPacket)
 {
-    // Not decompiled yet: the original is 0x464 bytes.
+    TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
+    Unk8003A2EC();
+    Unk80039F8C();
+
+    TBOOL bAlpha = TTRUE;
+    AFXMeshHAL *pMesh = (AFXMeshHAL *)pPacket->m_pMesh;
+    if (!(pPacket->m_pUnk54->m_Flags & 8))
+        bAlpha = TFALSE;
+    if (bAlpha)
+        Unk8003E1E4(1, pPacket->m_auiUnk7C);
+    else
+        Unk8003E1E4(1, 0);
+
+    GXColor oWhite = { 0xFF, 0xFF, 0xFF, pPacket->m_auiUnk7C };
+    Unk8003BD98(4, oWhite);
+
+    GXColor oAmbient = { (TUINT8)(pPacket->m_oUnk58.x * 255.0f), (TUINT8)(pPacket->m_oUnk58.y * 255.0f),
+                         (TUINT8)(pPacket->m_oUnk58.z * 255.0f), pPacket->m_auiUnk7C };
+    GXColor oLight = { (TUINT8)(pPacket->m_oUnk64.x * 255.0f), (TUINT8)(pPacket->m_oUnk64.y * 255.0f),
+                       (TUINT8)(pPacket->m_oUnk64.z * 255.0f), pPacket->m_auiUnk7C };
+
+    // The light object's stack space is reused for each bone's inverse
+    // matrix below.
+    union {
+        GXLightObj oLight;
+        TUnk30 oInverse;
+    } oScratch;
+    TVector3 vViewDir;
+    // The original fills this vector and never reads it (the rotation below
+    // takes the packet's direction itself); the stores are still there.
+    TVector3 vDir(0.47f, 0.74f, 0.47f);
+    vDir = pPacket->m_oUnk70;
+    TMatrix44::RotateVector(vViewDir, s_aUnk800EF800, pPacket->m_oUnk70);
+    vViewDir.x = vViewDir.x * 1000000.0f;
+    vViewDir.y = -(vViewDir.y * 1000000.0f);
+    vViewDir.z = -(vViewDir.z * 1000000.0f);
+
+    Unk8003BC18(&oScratch.oLight, vViewDir.x, vViewDir.y, vViewDir.z);
+    Unk8003BC28(&oScratch.oLight, oLight);
+    Unk8003BC34(&oScratch.oLight, 1);
+    Unk8003BCB0(0, oAmbient);
+    Unk8003BCB0(2, oWhite);
+    Unk8003BD98(4, oWhite);
+
+    TUnk7F050A5C *pData = (TUnk7F050A5C *)pMesh->m_pUnk20;
+    Unk8003972C();
+    Unk80038EA4(0, 1);
+    Unk80038EA4(9, pData->m_iUnk1D);
+    Unk80038EA4(0xA, pData->m_iUnk1E);
+    Unk80038EA4(0xB, pData->m_iUnk20);
+    Unk80038EA4(0xD, pData->m_iUnk1F);
+    Unk80039764(0, 9, 1, 3, pData->m_iUnk1C);
+    Unk80039764(0, 0xA, 0, 1, 6);
+    Unk80039764(0, 0xB, 1, 3, 0);
+    Unk80039764(0, 0xD, 1, 3, 8);
+    Unk80039F48(9, (const void *)pData->m_iUnk0, 6);
+    Unk80039F48(0xA, (const void *)pData->m_iUnk4, 3);
+    Unk80039F48(0xB, (const void *)pData->m_iUnkC, 2);
+    Unk80039F48(0xD, (const void *)pData->m_iUnk8, 4);
+
+    TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiUnk50;
+    TINT iNumBones = pSkeleton->m_pSkeleton->m_iBoneCount;
+    for (TINT i = 0; i < iNumBones; i++) {
+        TMatrix44 oMatrix;
+        oMatrix.Multiply(pPacket->m_oModelViewMatrix, pSkeleton->m_pBones[i].m_Transform);
+        Unk7F2BA4B0(&s_aUnk800EF8D0[i], &oMatrix);
+        Unk8001FA6C(&s_aUnk800EF8D0[i], &oScratch.oInverse);
+        for (TINT j = 0; j < 3; j++)
+            for (TINT k = 0; k < 3; k++)
+                s_aUnk800FE8D0[i].m_af[j * 4 + k] = oScratch.oInverse.m_af[k * 4 + j];
+    }
+
+    Unk80015744(s_aUnk800EF8D0, iNumBones * 0x30);
+    Unk80015744(s_aUnk800FE8D0, iNumBones * 0x30);
+    for (TINT i = 0; i < pData->m_iCount; i++)
+        Unk7F050810(&pData->m_pNodes[i]);
 }
 
 TBOOL AFXMeshHAL::Unk7F050EBC(void *a_pUnk)

@@ -93,6 +93,15 @@ void Unk8003A2EC() __asm__("fn_8003A2EC");
 void Unk8003A67C() __asm__("fn_8003A67C");
 void Unk8003E58C(const TFLOAT *a_pUnk, TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003E58C");
 void Unk8003BC28(void *a_pOut, const void *a_pValue) __asm__("fn_8003BC28");
+// The same three GX colour calls declared with the colour passed by value,
+// as the SDK has them (the effects shader's render copies the colour to the
+// stack before each call; the other callers' code passes a pointer).
+struct GXLightObj {
+    TUINT32 m_auiUnk[0x10];
+};
+void Unk8003BC28(GXLightObj *a_pLight, GXColor a_oColour) __asm__("fn_8003BC28");
+void Unk8003BCB0(TINT a_iChannel, GXColor a_oColour) __asm__("fn_8003BCB0");
+void Unk8003BD98(TINT a_iChannel, GXColor a_oColour) __asm__("fn_8003BD98");
 void Unk8003BC18(void *a_pOut, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_8003BC18");
 void Unk8003BC34(void *a_pOut, TINT a_iUnk) __asm__("fn_8003BC34");
 void Unk8001FA6C(void *a_pOut, const void *a_pData) __asm__("fn_8001FA6C");
