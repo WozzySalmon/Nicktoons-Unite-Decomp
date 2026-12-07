@@ -26,12 +26,14 @@ struct TUnk7F1615ECEntry {
     TFLOAT m_fUnk4; // 0x4
 };
 
-// Placeholder for the enemy-like object whose slot 179 the breaking prop
-// calls; named after Unk94's address (the function that stores it).
+// Placeholder for the enemy-like object whose slot 179 the breaking and
+// interactable props call (each keeps one, slots 93 and 94); named after
+// Unk94's address (the function that stores it). Slot 179 gets the props'
+// slot-33 arguments (APropInteractable passes them on unchanged).
 class TUnk7F1610D0 : public AEnemy {
 public:
     TUnk7F1610D0();
-    virtual void Unk179(ANTWorldEntity *a_pEntity, TINT a_iUnk, TINT a_iUnk3);
+    virtual void Unk179(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);
 };
 
 // A prop that breaks after taking enough hits of particular kinds. It can

@@ -17438,6 +17438,39 @@ original's order. Not changed:
   the call with the locals. Reading them in the call's argument list
   schedules the loads after the colour code.
 
+### APropInteractable (game/Unk7F1617F0.cpp): slot 33, the event handler (99.1%)
+- `fn_7F164BF8` (`Unk7F084650`, slot 33, 737 instructions) is written; 19
+  instructions differ. 0x88 picks the prop up (the sender, `a_pUnk - 0x18`,
+  goes to 0x184), 0x89/0x8A throw it: at the `APropSnapTo` in reach when it
+  is in front of the holder or within 0.25, with a ballistic velocity
+  (time `sqrt(2h/18)`, speed clipped to 0.5..5), else forward (0x89: 1.5,
+  -1.5; 0x8A: `lbl_8012B330` over the weight). 4/5 shrink it, 0x11 frees
+  the ice cube, 0x8E puts it down; the rest are attacks (animate, trigger,
+  pickups, slot 93's target, hit points).
+- The switch has a `case 0x38:` (any value between 0x12 and 0x69 works) that
+  shares the default code: without it ProDG's case tree splits at 0x6E, not
+  0x6A. The extra node's compare is removed by jump optimisation, so only
+  the tree's shape shows it. The inner damage switch reuses the outer
+  `a_iUnk == 0x6A` compare (`mfcr r25`).
+- Flags must use the bit-number helpers (`IsBitSet`, `Set`), as in slot 35:
+  the base register `this + 0x1D0` stays in `r27`.
+- Float tests use the `cror` forms: `!(d >= 0.25f)`, `!(fSpeed >= 0.5f)`,
+  `!(fTime <= 0.3f)`, `if (m_fUnk1F0 >= 0.0f) return;`, and
+  `if (!(m_fUnk1C8 > 0.0f))` for the last test (plain `bgt` to the else).
+- Positions are read through `GetTranslation()` (the reference stays in a
+  register for the later `.y` reads). `vDir` is declared, then assigned (two
+  copies, 0x30 -> 0x20 -> 0x10). The weight divides go into locals first.
+  Damage is a `TINT16` local (`extsh`); 0x68's is `(TINT8)` x 100.
+- Left: the forward-throw path (reached from both "no target" and "not in
+  reach", written with a `goto`) puts the `Unk7F084050()` temporary at 0x8,
+  where the original uses 0x30 and keeps its address in `r30`. Writing it
+  as structured `if`/`else` (a `bReach` flag) gives 163 differences; an
+  inline helper gives 433.
+- Slot 93's word (0x2D8) is the `TUnk7F1610D0` whose slot 179 gets the
+  event's arguments; `Unk93` now returns `TUnk7F1610D0 *` (a cast of the
+  `TINT` member) and `TUnk7F1610D0::Unk179` takes `(void *, TINT,
+  TVector4 *)` (APropBreakable passes the same kind of arguments).
+
 ### game/Unk7F04F9F8 (AFXMaterialHAL::SetBlendMode, AFXMeshHAL::Render)
 - `AFXMaterialHAL::SetBlendMode` matches as a `switch` with one case per mode (0..5), each calling `Unk7F050114(&AFXShaderHAL->m_oUnk34/48/5C, 0)` (0 uses 0x34, 2 uses 0x5C, 1/3/4/5 use 0x48), then `AFXMaterial::SetBlendMode`. Writing the cases separately lets ProDG cross-jump them into the original's layout.
 - `AFXMeshHAL::Render` is written (90 vs 90, 22 differ): only the registers of the three 12-byte vector copies (packet 0x58/0x64/0x70 from the context's ambient colour and the first rows of the renderer's light colour and light direction) and of the 255.0f load differ. Tried `AsVector3`/`AsBasisVector3`/`AsBasisVector4().AsVector3()`/casts, the alpha store before or after the world-view copy, and `255.0f * x`: no change. The permuter can't run on it (its only result was a broken file).

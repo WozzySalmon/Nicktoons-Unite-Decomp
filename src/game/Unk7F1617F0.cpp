@@ -40,6 +40,7 @@
 #include "game/TUnk7F022F6C.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/AProjectileDebris.h"
+#include "game/AIceCube.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
@@ -60,6 +61,10 @@ extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
 TINT Unk7F16C240(TINT a_iType) __asm__("fn_7F16C240");
 TINT Unk7F076FD0(TINT a_iUnk) __asm__("fn_7F076FD0");
 TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
+TBOOL Unk7F07768C(TINT a_iUnk) __asm__("fn_7F07768C");
+TBOOL Unk7F077714(TINT a_iUnk) __asm__("fn_7F077714");
+TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4"); // an attack's damage
+TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088"); // sqrt
 
 TDEFINE_CLASS(APropInteractable, AWorldPropAnimated, 0x10000, 16);
 
@@ -107,7 +112,7 @@ inline TBOOL APropInteractable::Unk90()
         return 1;
     return 0;
 }
-inline TINT APropInteractable::Unk93() { return m_iUnk2D8; }
+inline TUnk7F1610D0 *APropInteractable::Unk93() { return (TUnk7F1610D0 *)m_iUnk2D8; }
 inline TINT APropInteractable::Unk7F08470C()
 {
     if (m_oFlags1D0.m_au[0] & 0x40)
@@ -1271,6 +1276,189 @@ void APropInteractable::Unk7F164960(TFLOAT a_fDeltaTime)
         m_fUnk2B8 = fDelay;
         if (m_pAnimD0->Unk7F020C54(m_strUnkEC))
             m_pAnimD0->PlayAnimation(m_strUnkEC);
+    }
+}
+
+// The entity whose TObject part (at 0x18) a slot-33 event names.
+static inline ANTWorldEntity *SenderEntity(void *a_pUnk) { return (ANTWorldEntity *)((TUINT8 *)a_pUnk - 0x18); }
+
+// Slot 33: an event from a_pUnk (a TObject). 0x88 picks the prop up, 0x89
+// and 0x8A throw it (at the snap-to prop in reach, if any), 0x8E puts it
+// down, 4 and 5 shrink it; attacks animate, trigger and damage it.
+void APropInteractable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+{
+    m_iUnk360 = a_iUnk;
+    if ((TUINT)(a_iUnk - 1) <= 1) {
+        if (m_fUnk1F0 >= 0.0f)
+            return;
+        m_fUnk1F0 = 0.7f;
+    }
+    switch (a_iUnk) {
+    case 0x88:
+        m_oFlags1D0.Set(26, TTRUE);
+        m_pUnk184 = SenderEntity(a_pUnk);
+        Unk7F165A68(m_strUnk1DC);
+        Unk7F165B34();
+        break;
+    case 0x89:
+    case 0x8A: {
+        ANTWorldEntity *pTarget = Unk7F167B6C();
+        if (pTarget) {
+            TVector4 vDir;
+            vDir = pTarget->GetTranslation() - GetTranslation();
+            vDir.NormaliseXZ();
+            TBOOL bReach = TFALSE;
+            TVector4 vFacing = m_pUnk184->Unk7F084050();
+            if (vDir.x * vFacing.x + vDir.z * vFacing.z > 0.0f ||
+                !(TVector4::DistanceXZ(pTarget->GetTranslation(), GetTranslation()) >= 0.25f))
+                bReach = TTRUE;
+            if (bReach) {
+                TFLOAT fTime = Unk7F312088(TMath::Abs(GetTranslation().y - pTarget->GetTranslation().y) * 2.0f * (1.0f / 18.0f));
+                m_vUnk170 = pTarget->GetTranslation() - GetTranslation();
+                m_vUnk170.y = 0.0f;
+                m_vUnk170.Divide(fTime);
+                TFLOAT fSpeed = m_vUnk170.Magnitude();
+                if (fSpeed > 5.0f || !(fSpeed >= 0.5f)) {
+                    TMath::Clip(fSpeed, 0.5f, 5.0f);
+                    fTime = TVector4::DistanceXZ(GetTranslation(), pTarget->GetTranslation()) / fSpeed;
+                    m_vUnk170 = (pTarget->GetTranslation() - GetTranslation()) / fTime;
+                    m_vUnk170.y = TMath::Abs(GetTranslation().y - pTarget->GetTranslation().y) / fTime - fTime * 9.0f;
+                }
+                m_oFlags1D0.Set(31, TTRUE);
+                m_pUnk30C = pTarget;
+                if (!(fTime <= 0.3f)) {
+                    m_qUnk320.Unk7F293890(Unk7F083F24());
+                    m_qUnk310.Unk7F293890(pTarget->Unk7F083F24());
+                    m_fUnk334 = 0.0f;
+                    m_fUnk330 = 1.0f / fTime;
+                } else {
+                    TMatrix44 oTransform = pTarget->Unk7F083F24();
+                    oTransform.GetTranslation() = m_vTranslation;
+                    Unk7F083FF4(oTransform);
+                }
+                goto thrown;
+            }
+        }
+        m_oFlags1D0.Set(31, TFALSE);
+        m_pUnk30C = TNULL;
+        m_vUnk170 = m_pUnk184->Unk7F084050();
+        m_vUnk170.w = 1.0f;
+        m_vUnk170.NormaliseXZ();
+        if (a_iUnk == 0x89) {
+            m_vUnk170.x *= 1.5f;
+            m_vUnk170.z *= 1.5f;
+            m_vUnk170.y = -1.5f;
+        } else {
+            TFLOAT fX = lbl_8012B330.x / m_fUnk180;
+            TFLOAT fZ = lbl_8012B330.z / m_fUnk180;
+            m_vUnk170.y = lbl_8012B330.y / m_fUnk180;
+            m_vUnk170.x *= fX;
+            m_vUnk170.z *= fZ;
+        }
+    thrown:
+        m_oFlags1D0.Set(27, TTRUE);
+        m_oFlags1D0.Set(28, a_iUnk == 0x8A);
+        m_oFlags1D0.Set(30, TFALSE);
+        m_oFlags1D0.Set(26, TFALSE);
+        m_iUnk1A0 = 9;
+        break;
+    }
+    case 4:
+    case 5:
+        if (Unk7F084664()) {
+            m_iUnk200 = 2;
+            m_pUnk20 = m_pFilter1F8;
+            m_fUnk220 = m_fUnk224;
+            m_fUnk240 = 0.0f;
+            ASoundManager::ms_pSingleton->Unk7F03CE84(0x48, m_vTranslation.AsVector3(), -1.0f);
+            if (m_iType1D4 == 2)
+                m_iType1D4 = 1;
+            else if (m_iType1D4 == 1)
+                m_iType1D4 = 0;
+        }
+        break;
+    case 0x11:
+        if (m_iUnk1A0 == 10 && m_pUnk38) {
+            m_pUnk38->Unk7F1FD024();
+            m_pUnk38 = TNULL;
+        }
+        break;
+    case 0x8E:
+        if (m_iUnk200 == 0) {
+            if (m_oFlags1D0.IsBitSet(11) && m_oFlags1D0.IsBitSet(15))
+                break;
+            Unk7F165A68(m_strUnk1DC);
+            Unk7F165B34();
+            if (m_oFlags1D0.IsBitSet(23))
+                Unk7F166B04();
+            m_oFlags1D0.Set(11, TTRUE);
+        }
+        break;
+    case 0x6E:
+        m_iUnk1B6 = 0;
+    case 0x38:
+    case 0x6A:
+    default:
+        if (Unk7F1666A0())
+            break;
+        if (!Unk7F07768C(a_iUnk) && !Unk7F077714(a_iUnk))
+            break;
+        if (m_iType1D4 != 0 && (m_iType1D4 != 1 || !Unk89(a_iUnk)))
+            break;
+        if (m_strUnk1E8.GetString8().Length() > 0 && !m_oFlags1D0.IsBitSet(12)) {
+            if (m_oClasses29C.Size() == 0 || Unk7F167960((TObject *)a_pUnk, &m_oClasses29C)) {
+                Unk7F165A68(m_strUnk1E8);
+                m_oFlags1D0.Set(12, TTRUE);
+            }
+        } else if (!(m_oFlags1D0.IsBitSet(10) && m_oFlags1D0.IsBitSet(14))) {
+            if (m_pAnimation304 && !m_pAnimD0->Unk7F020E64(lbl_80196E78))
+                m_pAnimD0->PlayAnimation(lbl_80196E78);
+            m_oFlags1D0.Set(10, TTRUE);
+        }
+        if (m_oFlags1D0.IsBitSet(20) &&
+            (m_oClasses26C.Size() == 0 || Unk7F167960((TObject *)a_pUnk, &m_oClasses26C)))
+            Unk7F165CB4();
+        if (m_oFlags1D0.IsBitSet(5) && Unk7F0776EC(a_iUnk)) {
+            if (m_iUnk1B6 < 0 && m_iUnk248 == 0) {
+                Unk7F165860(a_iUnk);
+                m_iUnk248 = 1;
+            }
+            if (m_oFlags1D0.IsBitSet(19))
+                Unk7F165CB4();
+            if (Unk93()) {
+                Unk93()->Unk179(a_pUnk, a_iUnk, a_pOut);
+                Unk94(0);
+            }
+        }
+        if (a_iUnk == 0x68 || (m_iUnk1B6 >= 0 && !(m_fUnk1EC > 0.0f) && Unk7F1657C0((TObject *)a_pUnk))) {
+            m_fUnk1EC = 0.4f;
+            TINT16 iDamage;
+            switch (a_iUnk) {
+            case 0x6A:
+                iDamage = static_cast<APropInteractable *>(SenderEntity(a_pUnk))->Unk97();
+                m_iUnk1B6 -= iDamage;
+                break;
+            case 6:
+                m_iUnk1B6--;
+                break;
+            case 0x68:
+                m_iUnk1B6 -= (TINT8)Unk7F0768D4(0x68) * 100;
+                break;
+            default:
+                iDamage = Unk7F0768D4(a_iUnk);
+                m_iUnk1B6 -= iDamage;
+                break;
+            }
+            if (m_iUnk1B6 <= 0) {
+                if (!(m_fUnk1C8 > 0.0f)) {
+                    Unk7F166B04();
+                } else {
+                    m_fUnk1CC = m_fUnk1C8;
+                    m_iUnk1A0 = 5;
+                }
+            }
+        }
+        break;
     }
 }
 

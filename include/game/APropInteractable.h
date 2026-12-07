@@ -16,6 +16,7 @@ class TUnk7F022F6C;
 class TUnk7F069E78;
 class TUnk7F068444;
 class AModelInstance;
+class TUnk7F1610D0;
 
 enum TUnk7F16810C { TUnk7F16810C_0 = 0, TUnk7F16810C_1 = 1 };
 
@@ -82,7 +83,7 @@ public:
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18
     virtual void Unk7F083C50(); // slot 22
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F164BF8"); // slot 33
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
     virtual void Unk7F084654(); // slot 35
     virtual TFLOAT Unk7F082CE0(); // slot 36
@@ -110,8 +111,8 @@ public:
     virtual TBOOL Unk90(); // slot 90, inline
     virtual void Unk91(TUnk7F16810C a_eUnk); // slot 91, inline
     virtual void Unk92(TUnk7F16810C a_eUnk); // slot 92, inline
-    virtual TINT Unk93(); // slot 93, inline
-    virtual TBOOL Unk94(TINT a_iUnk); // slot 94
+    virtual TUnk7F1610D0 *Unk93(); // slot 93, inline: m_iUnk2D8
+    virtual TBOOL Unk94(TINT a_iUnk); // slot 94: sets m_iUnk2D8 if it's 0
     virtual void Unk95(TUnk7F16810C a_eUnk); // slot 95, inline
     // Tells the entities in the splash radius (m_fUnk1B8) that it hit them.
     virtual void Unk96(); // slot 96
@@ -205,7 +206,10 @@ public:
     TFLOAT m_fUnk2CC; // 0x2CC, "MaxRandomAnimTime"
     TFLOAT m_fUnk2D0; // 0x2D0, "MinRandomAnimTime"
     TFLOAT m_fUnk2D4; // 0x2D4, "InitialDelayRandomAnim"
-    TINT m_iUnk2D8; // 0x2D8
+    // 0x2D8: a TUnk7F1610D0 told about slot-33 events (its slot 179). An
+    // integer, not a pointer: with a pointer member the constructor's code
+    // differs (the flag stores lose their base register).
+    TINT m_iUnk2D8;
     T2Array<TPString8, 5> m_aAnimations2DC; // 0x2DC..0x2EF, "RandomAnimations"
     TUnk7F022F6C *m_apAnimations2F0[5]; // 0x2F0..0x303: built from m_aAnimations2DC
     TUnk7F022F6C *m_pAnimation304; // 0x304
