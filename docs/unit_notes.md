@@ -16604,3 +16604,26 @@ original's order. Not changed:
   (now in `include/toshi/TNodeList.h`), with the three nodes read before
   the empty test. `TUnkFxObjC`'s slots 1-8 and 13-14 got their real
   signatures (slot 2 is not the destructor: it is called with no flag).
+- Particle manager start-up and shutdown. The unit is now built with
+  `cflags_game_norepo`: its static initialiser (`fn_7F21FD1C`, verified)
+  sets up the five block pools behind their `__sn_` counters. The fifth
+  pool (`lbl_8017FE60`, guard `lbl_80197C08`) holds 16-byte elements with
+  a constructor that no particle system uses; it is named after the
+  placeholder `TUnkParticlePage16` (`_t14TUnkBlockTable1Z18TUnkParticlePage16.sm_oPool`,
+  the split `+0xC` label merged).
+- `fn_7F21EAB0` (start-up, 109 differ) and `fn_7F21F254` (Shutdown, 30
+  differ) are written. Start-up shapes: each kind is `count = N;
+  pool.SetNumElements(N); TINT iPage = 32; blocks = new
+  TUnkParticleBlock<T>[count]; fill; shift from (TFLOAT)iPage`. The
+  32-element block struct gives the nested constructor loop for TVector4
+  (a 2D `new T[n][32]` gives one flat loop). The page size must be a
+  per-kind variable set once before the fill loop: the original converts
+  `li r0,32` at run time (one variable assigned five times stays in r31;
+  a literal is folded). Left: the original gives each kind's float its
+  own stack slot. Shutdown uses TArray's `FreeData` (now also in
+  `TUnkBlockArray`); left: the particle loop keeps the head it read for
+  the empty test (a head-first `TNodeList::RemoveHead` makes three other
+  units worse).
+- The `.sdata` words 0x80195E04-0x80195E53 are five groups of (block
+  count, blocks, page shift, page mask), all explicitly zero, one group per
+  element type in the pools' order: they look like per-type statics.

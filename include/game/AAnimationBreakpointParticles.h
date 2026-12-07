@@ -69,6 +69,9 @@ public:
     void Unk7F21F6E0();
     // Turns the quad's half sizes to the view and sets its four corners.
     void Unk7F21D60C();
+    // Start-up: fills the five block pools of the paged particle arrays
+    // and makes the 1024 particles (AApplication calls it).
+    TBOOL Unk7F21EAB0() __asm__("fn_7F21EAB0");
     // Sets the four tuning words after the manager's singleton (fn_7F21F6BC).
     void Unk7F21F6BC(TINT a_iUnk) __asm__("fn_7F21F6BC");
     // Loads an effect file and the library inside it (fn_7F21DF2C); the

@@ -33,6 +33,14 @@ public:
 
     TINT Size() const { return m_iNumElements; }
     void SetSize(TINT a_iSize) { m_iNumElements = a_iSize; }
+    // TArray's: grows the buffer to exactly a_iCount when it is too small
+    // (the particle manager's start-up fills the pools with it).
+    void SetNumElements(TINT a_iCount)
+    {
+        if (a_iCount > m_iNumAllocElements)
+            Resize(a_iCount);
+        m_iNumElements = a_iCount;
+    }
     T &operator[](TINT a_iIndex) { return m_pData[a_iIndex]; }
 
     void Push(const T &a_rElement)
@@ -45,14 +53,20 @@ public:
         *pSlot = a_rElement;
     }
 
+    // TArray's: frees the buffer (the particle manager's Shutdown).
+    void FreeData()
+    {
+        if (m_pData)
+            delete[] m_pData;
+        m_pData = TNULL;
+        m_iNumAllocElements = 0;
+        m_iNumElements = 0;
+    }
+
     void Resize(TINT a_iNewSize)
     {
         if (a_iNewSize == 0) {
-            if (m_pData)
-                delete[] m_pData;
-            m_pData = TNULL;
-            m_iNumAllocElements = 0;
-            m_iNumElements = 0;
+            FreeData();
         } else {
             T *pNewBuffer = new T[a_iNewSize];
             TINT iCopySize = Min(m_iNumElements, a_iNewSize);

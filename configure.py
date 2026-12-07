@@ -399,7 +399,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F21B410.cpp"),
             Object(Matching, "game/Unk7F21BEE4.cpp"),
             Object(Matching, "game/Unk7F21C30C.cpp"),
-            Object(NonMatching, "game/Unk7F21C73C.cpp"),
+            Object(NonMatching, "game/Unk7F21C73C.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/Unk7F21FFD0.cpp"),
             Object(NonMatching, "game/Unk7F2204E4.cpp", cflags=cflags_game_norepo),
             Object(NonMatching, "game/Unk7F221854.cpp"),

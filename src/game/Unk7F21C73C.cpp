@@ -28,6 +28,7 @@
 #include "game/TUnk7F218C84.h"
 #include "game/TUnk7F221854Batch.h"
 #include "toshi/TRenderInterface.h"
+#include "game/TUnkBlockTable.h"
 #include "toshi/TRenderContext.h"
 #include "game/AFreeCamera.h"
 #include "game/AApplication.h"
@@ -454,6 +455,138 @@ TINT TUnk7F21D4E8::Unk7F21F4E0()
     }
     m_fUnk150 = 0.0f;
     return 1;
+}
+
+// A block of a paged particle array: 32 elements.
+template <class T>
+struct TUnkParticleBlock {
+    T m_aData[32];
+};
+
+// The fifth kind: 16-byte elements with a constructor, used by no particle
+// system in the game (its pages are never read).
+struct TUnkParticlePage16 {
+    TUnkParticlePage16() {}
+    TFLOAT m_afData[4];
+};
+
+// The blocks the pools of the paged particle arrays start with: a count
+// and one allocation per element type.
+extern TINT s_iFloatBlocks __asm__("lbl_80195E04");
+extern TUnkParticleBlock<TFLOAT> *s_pFloatBlocks __asm__("lbl_80195E08");
+extern TINT s_iVec4Blocks __asm__("lbl_80195E14");
+extern TUnkParticleBlock<TVector4> *s_pVec4Blocks __asm__("lbl_80195E18");
+extern TINT s_iByteBlocks __asm__("lbl_80195E24");
+extern TUnkParticleBlock<TUINT8> *s_pByteBlocks __asm__("lbl_80195E28");
+extern TINT s_iColourBlocks __asm__("lbl_80195E34");
+extern TUnkParticleBlock<TUINT32> *s_pColourBlocks __asm__("lbl_80195E38");
+extern TINT s_iPage16Blocks __asm__("lbl_80195E44");
+extern TUnkParticleBlock<TUnkParticlePage16> *s_pPage16Blocks __asm__("lbl_80195E48");
+struct TUnkPage16PageSize {
+    static TINT sm_iShift __asm__("lbl_80195E4C");
+    static TINT sm_iMask __asm__("lbl_80195E50");
+};
+
+
+// The exponent of a_fValue: log2 of a power of two.
+static inline TINT GetFloatExponent(TFLOAT a_fValue)
+{
+    return (*(TINT *)&a_fValue >> 23) - 127;
+}
+
+// Not matched (109 lines differ, all from one stack layout difference):
+// the original gives each section's float its own stack slot, right after
+// that section's Resize parameter; here the five share one (every way of
+// writing the bit cast tried gives the shared slot).
+TBOOL TUnk7F21D4E8::Unk7F21EAB0()
+{
+    TINT i;
+
+    s_iFloatBlocks = 300;
+    TUnkBlockTable<TFLOAT>::sm_oPool.SetNumElements(300);
+    TINT iFloatPage = 32;
+    s_pFloatBlocks = new TUnkParticleBlock<TFLOAT>[s_iFloatBlocks];
+    for (i = 0; i < s_iFloatBlocks; i++)
+        TUnkBlockTable<TFLOAT>::sm_oPool[i] = s_pFloatBlocks[i].m_aData;
+    TUnkFloatPageSize::sm_iShift = GetFloatExponent((TFLOAT)iFloatPage);
+    TUnkFloatPageSize::sm_iMask = (1 << TUnkFloatPageSize::sm_iShift) - 1;
+
+    s_iVec4Blocks = 500;
+    TUnkBlockTable<TVector4>::sm_oPool.SetNumElements(500);
+    TINT iVec4Page = 32;
+    s_pVec4Blocks = new TUnkParticleBlock<TVector4>[s_iVec4Blocks];
+    for (i = 0; i < s_iVec4Blocks; i++)
+        TUnkBlockTable<TVector4>::sm_oPool[i] = s_pVec4Blocks[i].m_aData;
+    TUnkVec4PageSize::sm_iShift = GetFloatExponent((TFLOAT)iVec4Page);
+    TUnkVec4PageSize::sm_iMask = (1 << TUnkVec4PageSize::sm_iShift) - 1;
+
+    s_iByteBlocks = 128;
+    TUnkBlockTable<TUINT8>::sm_oPool.SetNumElements(128);
+    TINT iBytePage = 32;
+    s_pByteBlocks = new TUnkParticleBlock<TUINT8>[s_iByteBlocks];
+    for (i = 0; i < s_iByteBlocks; i++)
+        TUnkBlockTable<TUINT8>::sm_oPool[i] = s_pByteBlocks[i].m_aData;
+    TUnkBytePageSize::sm_iShift = GetFloatExponent((TFLOAT)iBytePage);
+    TUnkBytePageSize::sm_iMask = (1 << TUnkBytePageSize::sm_iShift) - 1;
+
+    s_iColourBlocks = 300;
+    TUnkBlockTable<TUINT32>::sm_oPool.SetNumElements(300);
+    TINT iColourPage = 32;
+    s_pColourBlocks = new TUnkParticleBlock<TUINT32>[s_iColourBlocks];
+    for (i = 0; i < s_iColourBlocks; i++)
+        TUnkBlockTable<TUINT32>::sm_oPool[i] = s_pColourBlocks[i].m_aData;
+    TUnkColourPageSize::sm_iShift = GetFloatExponent((TFLOAT)iColourPage);
+    TUnkColourPageSize::sm_iMask = (1 << TUnkColourPageSize::sm_iShift) - 1;
+
+    s_iPage16Blocks = 128;
+    TUnkBlockTable<TUnkParticlePage16>::sm_oPool.SetNumElements(128);
+    TINT iPage16Page = 32;
+    s_pPage16Blocks = new TUnkParticleBlock<TUnkParticlePage16>[s_iPage16Blocks];
+    for (i = 0; i < s_iPage16Blocks; i++)
+        TUnkBlockTable<TUnkParticlePage16>::sm_oPool[i] = s_pPage16Blocks[i].m_aData;
+    TUnkPage16PageSize::sm_iShift = GetFloatExponent((TFLOAT)iPage16Page);
+    TUnkPage16PageSize::sm_iMask = (1 << TUnkPage16PageSize::sm_iShift) - 1;
+
+    m_oUnk54.m_pValue = new AParticle[1024];
+    for (i = 0; i < 1024; i++)
+        m_oFreeParticles.InsertTail(&((AParticle *)m_oUnk54.m_pValue)[i]);
+    return TTRUE;
+}
+
+// Gives everything back: the effects, the particles and the pools' blocks.
+// Not matched (30 lines differ): in the particle loop the original keeps
+// the head it read for the empty test and removes that one, where
+// RemoveHead here reads it again.
+void TUnk7F21D4E8::Shutdown()
+{
+    Unk7F21E78C();
+    Unk7F21DC90();
+    if (m_oUnk54.m_pValue) {
+        while (!m_oFreeParticles.IsEmpty())
+            m_oFreeParticles.RemoveHead();
+        delete[] (AParticle *)m_oUnk54.m_pValue;
+        m_oUnk54.m_pValue = TNULL;
+    }
+    TUnkBlockTable<TFLOAT>::sm_oPool.FreeData();
+    delete[] s_pFloatBlocks;
+    s_pFloatBlocks = TNULL;
+    s_iFloatBlocks = 0;
+    TUnkBlockTable<TVector4>::sm_oPool.FreeData();
+    delete[] s_pVec4Blocks;
+    s_pVec4Blocks = TNULL;
+    s_iVec4Blocks = 0;
+    TUnkBlockTable<TUINT8>::sm_oPool.FreeData();
+    delete[] s_pByteBlocks;
+    s_pByteBlocks = TNULL;
+    s_iByteBlocks = 0;
+    TUnkBlockTable<TUINT32>::sm_oPool.FreeData();
+    delete[] s_pColourBlocks;
+    s_pColourBlocks = TNULL;
+    s_iColourBlocks = 0;
+    TUnkBlockTable<TUnkParticlePage16>::sm_oPool.FreeData();
+    delete[] s_pPage16Blocks;
+    s_pPage16Blocks = TNULL;
+    s_iPage16Blocks = 0;
 }
 
 // Turns the quad's half width and half height to face the view and sets
