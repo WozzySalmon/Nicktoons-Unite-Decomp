@@ -16869,7 +16869,7 @@ original's order. Not changed:
   Writing them emits the vtables here, and with them the implicit
   destructors `_._12TUnk7F1D06E4`/`_._12TUnk7F1D0704`, which match. The
   constructors were inline in the class: ProDG then also wrote them out in
-  this unit, which the original doesn't have, so they are now `inline`
-  definitions in game/AWeaponUpgradeState.cpp only (that unit's results are
-  unchanged). TUnk7F1CF054's 0x50 is a `TUnk7F21A4EC *` (the frame) and 0x54
+  this unit, which the original doesn't have, so they are now `TSTRIPPED`
+  and defined `inline` after the class (game/AWeaponUpgradeState.cpp's
+  results are unchanged). TUnk7F1CF054's 0x50 is a `TUnk7F21A4EC *` (the frame) and 0x54
   a `TUnk7F2AE940 **` (the texts).

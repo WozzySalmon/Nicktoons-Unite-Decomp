@@ -63,24 +63,33 @@ public:
     void Unk7F1CFF98(TFLOAT a_fAlpha);
 };
 
-// The two variants (vtables lbl_80099850 and lbl_800997C8; code in
-// game/Unk7F1CAEC0.cpp). Their constructors are inline in
-// game/AWeaponUpgradeState.cpp only: defined in the class, ProDG would also
-// write them out in game/Unk7F1CAEC0.cpp (where the vtables are), and the
-// original has no such copies.
+// The two variants (vtables at 0x80099850 and 0x800997C8; code in
+// game/Unk7F1CAEC0.cpp). Their constructors are inlined where they are
+// used; TSTRIPPED keeps ProDG's out-of-line copies (written in the vtables'
+// unit) out of the code, as in the original.
 class TUnk7F1D06E4 : public TUnk7F1CF054 {
 public:
-    TUnk7F1D06E4(AWeaponUpgradeState *a_pState);
+    TUnk7F1D06E4(AWeaponUpgradeState *a_pState) TSTRIPPED;
     virtual void Unk12() __asm__("fn_7F1D0050");
     virtual TINT Unk14(TINT a_iIndex);
 };
 
 class TUnk7F1D0704 : public TUnk7F1CF054 {
 public:
-    TUnk7F1D0704(AWeaponUpgradeState *a_pState);
+    TUnk7F1D0704(AWeaponUpgradeState *a_pState) TSTRIPPED;
     virtual void Unk12() __asm__("fn_7F1D035C");
     virtual TINT Unk14(TINT a_iIndex);
 };
+
+inline TUnk7F1D06E4::TUnk7F1D06E4(AWeaponUpgradeState *a_pState)
+    : TUnk7F1CF054(a_pState)
+{
+}
+
+inline TUnk7F1D0704::TUnk7F1D0704(AWeaponUpgradeState *a_pState)
+    : TUnk7F1CF054(a_pState)
+{
+}
 
 class TUnk7F1D08E0;
 class TUnk7F203B2C;

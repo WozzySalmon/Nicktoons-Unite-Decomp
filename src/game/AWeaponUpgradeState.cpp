@@ -14,16 +14,6 @@
 
 TDEFINE_CLASS(AWeaponUpgradeState, ANTGameState, 0, 4);
 
-inline TUnk7F1D06E4::TUnk7F1D06E4(AWeaponUpgradeState *a_pState)
-    : TUnk7F1CF054(a_pState)
-{
-}
-
-inline TUnk7F1D0704::TUnk7F1D0704(AWeaponUpgradeState *a_pState)
-    : TUnk7F1CF054(a_pState)
-{
-}
-
 AWeaponUpgradeState::AWeaponUpgradeState()
 {
     m_fUnk6C = 0.0f;
