@@ -18696,10 +18696,14 @@ copies differ and are not merged (75-85 instructions).
   `m_oShield.Unk7F1ED4DC()` (it computes `&m_oShield` first). `Unk7F0BE470`
   verified: clears ANTCharEntity's 0x294 then 0x180 (the draft cleared 0x190
   and 0x22C) and calls `FindComponent<ADoomsdayTrooperSchedule>()` slot with
-  0x10; written in the other order the stores swap. Still near: `Unk7F084810`
-  (9 of 78: the original hoists `this + 0x10` for the two slot-24 calls into
-  the first block; a `pChar` local, a `pChar`-based motor load, or a cached
-  state all made it worse) and `Unk7F0D0AF4` (21 of 91: the original loads
+  0x10; written in the other order the stores swap. `Unk7F084810` verified
+  later: the motor is read as `pChar->m_oComponents.GetMotor()` (that is what
+  sets up `this + 0x10` in the first block) while the slot-24 calls go through
+  `this`; state 2 plays `"idle_lp"` (the draft had `"knockDB_Hit"`). Still
+  near: `Unk7F0D0AF4` (21 of 91: the original loads
   goal and position x/y/z before storing any sum; `Set(...)` with a position
   reference or a two-vector `Add(a, b)` gets that but shifts the temporaries'
   copy order, 30 differ).
+- APlankton: slot 25 `Unk7F084810` verified: the position reference is
+  `pChar->m_vTranslation` (an `ANTCharEntity *pChar = this` declared first),
+  and case 0x16 calls `Unk7F084118` on `this`, not on `pChar`.

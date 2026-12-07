@@ -223,13 +223,13 @@ void APlankton::Unk7F106ED4()
 }
 
 // Slot 25: entering a state. The time is not used; the base always gets -1.
-// Near miss (1 of 218 differs): in case 0x16 the original loads the vtable
-// through this (0x24) but adjusts from the entity pointer it set up first.
+// The position is read through the ANTCharEntity pointer (so this + 0x10 is
+// set up at entry), while case 0x16's virtual call goes through this.
 void APlankton::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 {
-    const TVector4 &rcPosition = m_vTranslation;
-    TVector4 vPosition = rcPosition;
     ANTCharEntity *pChar = this;
+    const TVector4 &rcPosition = pChar->m_vTranslation;
+    TVector4 vPosition = rcPosition;
     switch (a_iState) {
     case 0:
     case 1:
@@ -257,7 +257,7 @@ void APlankton::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         m_vUnk460 = m_avUnk470[0];
         break;
     case 0x16:
-        pChar->Unk7F084118(m_vUnk460);
+        Unk7F084118(m_vUnk460);
         break;
     case 0x1D:
         for (TINT i = 0; i < 2; i++) {

@@ -285,10 +285,11 @@ void ADoomsdayTrooper::Unk7F083C50()
 
 void ADoomsdayTrooper::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 {
-    // Near miss (9 of 78): the original computes the ANTCharEntity base for
-    // the state calls before the motor test.
+    // The motor is read through the ANTCharEntity pointer (so this + 0x10 is
+    // set up at entry); the state calls below go through this.
+    ANTCharEntity *pChar = this;
     AGndMotorComponent *pMotor =
-        static_cast<AGndMotorComponent *>(static_cast<AMotorComponent *>(m_oComponents.m_pMotor));
+        static_cast<AGndMotorComponent *>(static_cast<AMotorComponent *>(pChar->m_oComponents.GetMotor()));
     if (pMotor != TNULL)
         pMotor->m_iUnk180 = 0;
 
@@ -297,7 +298,7 @@ void ADoomsdayTrooper::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     else if (Unk7F084624() == 0x29)
         Unk7F0D09E0();
     else if (a_iState == 2)
-        Unk7F0BFAB4(s_strKnockDBHit.m_oString);
+        Unk7F0BFAB4(s_strIdle.m_oString);
 
     if (a_iState != 3 && a_iState != 0x81 && a_iState != 0xB && a_iState != 0xC && a_iState != 0xD) {
         m_oComponents.m_pMotor->Unk7F0BB174(1);
