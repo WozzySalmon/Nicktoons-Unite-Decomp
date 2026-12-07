@@ -18611,3 +18611,23 @@ copies differ and are not merged (75-85 instructions).
   inline's reference gives the hoisted `addi r9,r23,0x48` and early loads).
   APlayerBehaviour.h no longer declares its own `Unk7F1B75E4` (the call is
   AAIBehaviour's).
+
+### AJellyFishHarvester (2026-12-07)
+
+- Slot 32 `Unk7F084690` verified: the effect call uses `Unk7F0847A8()` on
+  `this`; `m_iUnk24` is cleared through `ANTCharEntity *pChar =
+  static_cast<ANTCharEntity *>(this)` (the original reuses the `this + 0x10`
+  register of the first call), and the crater position is `TVector4
+  vPosition = GetTranslation()` (the inline's reference gives the
+  original's copy order).
+- `Unk7F0E486C` rewritten from the original (110 vs 110, 11 differ): the
+  success path comes first (`Unk7F1B9338() != 0 && !(m_fUnk438 < 0)`), the
+  config singleton is a local (its `m_pUnkC` is read again after the
+  `m_fUnk438` store), the compares are `!(a >= b)`, `!(fScale >= 0)` and
+  `!(m_fUnk438 <= fPeriod)` (each gives `cror un`), the reset happens when
+  the timer passes the period, and the model scale is `m_vUnk20.Set(f, f, f,
+  1)`. Left: in both tails the original loads `m_pModel558` and the 1.0f
+  later (scheduling).
+- `Unk7F0E5774` (173 vs 172): the else branch's `vShot = translation;
+  vShot -= vStart` stores through `r1` in the original, through a copy of
+  `&vShot` here (one extra `mr`).

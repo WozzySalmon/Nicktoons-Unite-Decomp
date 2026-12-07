@@ -460,39 +460,32 @@ void AJellyFishHarvester::Unk7F0E33C0(TINT a_iUnk)
 
 void AJellyFishHarvester::Unk7F0E486C(TFLOAT a_fDeltaTime)
 {
-    TFLOAT f20 = Unk7F0C0840() != 0 ? TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk24
-                                     : TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk20;
+    TFLOAT fPeriod = Unk7F0C0840() != 0 ? TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk24
+                                        : TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk20;
     m_pModel558->Unk7F05C010(1);
-    if (m_oComponents.m_pBehaviour->Unk7F1B9338() == 0 || m_fUnk438 < 0.0f) {
+    if (m_oComponents.m_pBehaviour->Unk7F1B9338() != 0 && !(m_fUnk438 < 0.0f)) {
+        TUnk80195B1C *pConfig = TUnk80195B1C::ms_pUnk80195B1C;
+        TFLOAT fScale;
+        if (!(m_fUnk438 >= fPeriod - pConfig->m_pUnkC->m_fUnk28)) {
+            m_fUnk438 += a_fDeltaTime;
+            fScale = m_fUnk438 / (fPeriod - pConfig->m_pUnkC->m_fUnk28);
+        } else {
+            fScale = 1.0f - (m_fUnk438 - fPeriod + pConfig->m_pUnkC->m_fUnk28) / pConfig->m_pUnkC->m_fUnk28;
+            m_fUnk438 += a_fDeltaTime;
+            if (!(fScale >= 0.0f))
+                fScale = 0.0f;
+            if (!(m_fUnk438 <= fPeriod)) {
+                Unk7F0E5774();
+                m_fUnk438 = 0.0f;
+            }
+        }
+        m_fUnk448 = fScale * 0.19f + 0.01f;
+        m_pModel558->m_vUnk20.Set(m_fUnk448, m_fUnk448, m_fUnk448, 1.0f);
+    } else {
         m_fUnk448 = 0.001f;
         m_fUnk438 = 0.0f;
-        m_pModel558->m_vUnk20.x = 0.001f;
-        m_pModel558->m_vUnk20.y = 0.001f;
-        m_pModel558->m_vUnk20.z = 0.001f;
-        m_pModel558->m_vUnk20.w = 1.0f;
-        return;
+        m_pModel558->m_vUnk20.Set(0.001f, 0.001f, 0.001f, 1.0f);
     }
-    TFLOAT f12 = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk28;
-    TFLOAT f11 = m_fUnk438;
-    TFLOAT f31;
-    if (!(f11 < f20 - f12)) {
-        f31 = 1.0f - ((f11 - f20 + f12) / f12);
-        m_fUnk438 += a_fDeltaTime;
-        if (f31 <= 0.0f)
-            f31 = 0.0f;
-        if (m_fUnk438 >= f20) {
-            Unk7F0E5774();
-            m_fUnk438 = 0.0f;
-        }
-    } else {
-        f31 = f11 / (f20 - f12);
-        m_fUnk438 += a_fDeltaTime;
-    }
-    m_fUnk448 = f31 * 0.19f + 0.01f;
-    m_pModel558->m_vUnk20.x = m_fUnk448;
-    m_pModel558->m_vUnk20.y = m_fUnk448;
-    m_pModel558->m_vUnk20.z = m_fUnk448;
-    m_pModel558->m_vUnk20.w = 1.0f;
 }
 
 TBOOL AJellyFishHarvester::Unk7F0E4A24()
@@ -746,8 +739,9 @@ void AJellyFishHarvester::Unk7F084690()
                                                TString8("fx_ddaytrooperexplosion"),
                                                TString8("fx_ddaytrooperexplosionadd"), 0,
                                                TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     m_pUnk20->m_iUnk38 = 0;
-    m_iUnk24 = 0;
+    pChar->m_iUnk24 = 0;
     m_pBottom->m_pAnimD0->GetModelRef()->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
     Unk7F08461C(0);
     m_pModel554->Unk7F05C010(0);
@@ -755,7 +749,7 @@ void AJellyFishHarvester::Unk7F084690()
     m_pBottom->Unk7F0E804C(0);
     m_pModel558->Unk7F05C010(0);
     Unk7F0E652C(4);
-    TVector4 vPosition = m_vTranslation;
+    TVector4 vPosition = GetTranslation();
     vPosition.y -= 1.2f;
     m_pCrater->Unk7F084118(vPosition);
     m_pCrater->Unk7F08461C(1);
