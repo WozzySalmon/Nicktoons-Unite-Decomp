@@ -2139,3 +2139,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   vtable through `pChar` (`lwz r9,0x14(rB)`); with no early `pChar` read the
   `addi` lands just before the first call (APlankton and ADoomsdayTrooper
   slot 25).
+
+## A global read as a struct member is not moved above a pointer store
+
+A load of a global scalar (`extern TINT g` or `static TINT g`) can be moved
+above an earlier store through `this` (for example `m_p = new X(...);
+m_p->F(g);` loads `g` before storing `m_p`, keeping the new pointer in a copy
+`mr r0,r3`). If the same word is read as a member of a struct global
+(`g_oColour.m_uiValue`), GCC 2.95 keeps the load after the store. A global
+set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
+.m_uiValue;`) keeps the dynamic initialiser and gives the scalar read.
