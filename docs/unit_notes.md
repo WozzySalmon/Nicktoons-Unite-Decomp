@@ -17815,3 +17815,10 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   original reloads the camera after the two `Multiply` calls): 82 vs 82,
   11 differ each (was 83 vs 82). Left: the original copies the basis
   vector's words in the order 0, C, 8, 4 (ours 0, 4, C, 8).
+- `AProjectileCrockerToyBlast::Unk05`: the glow model's scale is uniform
+  (`m_vUnk20.Set(m_fUnkA4, m_fUnkA4, m_fUnkA4, 1.0f)`, 0.01, not y/z/w =
+  1.0), and only `m_apHit[0]` is cleared at the end (the original has no
+  store to 0xB0). 313 vs 313, 9-11 differ (was 314 vs 313, 24): the
+  original stores both floats before loading `m_pUnkA0` (ours loads it
+  first); writing 0.75 before 0.01 gives that order but swaps the two
+  constants in `.rodata`.
