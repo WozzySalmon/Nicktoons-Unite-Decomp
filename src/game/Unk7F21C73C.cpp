@@ -59,21 +59,11 @@ TINT TUnk7F21D4E8::Unk7F21C73C(const TPString8 &a_rName)
 
 // Node types of the manager's lists. The payloads' classes are not known;
 // only what their destructors call is.
-class TUnkFxObjA {
-public:
-    virtual void V0();
-    virtual void V1();
-    virtual ~TUnkFxObjA();
-    virtual void V3();
-    virtual void V4();
-    virtual void V5();
-    virtual void V6();
-    virtual void V7();
-};
+// A particle mesh in the manager's free list (0x14) or used list (0x4).
 class TUnkFxNodeA : public TNodeList<TUnkFxNodeA>::TNode {
 public:
     ~TUnkFxNodeA();
-    TUnkFxObjA *m_pData; // 0xC
+    ASysMesh *m_pMesh; // 0xC
 };
 class TUnkFxNodeC;
 // A node with a virtual destructor, 0x1C bytes (vtable pointer at 0x18).
@@ -162,11 +152,11 @@ public:
 
 TUnkFxNodeA::~TUnkFxNodeA()
 {
-    TUnkFxObjA *pData = m_pData;
-    if (pData) {
-        pData->V4();
-        pData->V7();
-        delete pData;
+    ASysMesh *pMesh = m_pMesh;
+    if (pMesh) {
+        pMesh->Invalidate();
+        pMesh->OnDestroy();
+        delete pMesh;
     }
 }
 
@@ -587,6 +577,37 @@ void TUnk7F21D4E8::Shutdown()
     delete[] s_pPage16Blocks;
     s_pPage16Blocks = TNULL;
     s_iPage16Blocks = 0;
+}
+
+// The batch of the effect drawn with a_pMaterial, with room for
+// a_uiVertices more vertices: the effect's own batch while its mesh has
+// room, else a fresh mesh (the first free one with at least
+// a_uiMinVertices, or the last free one). TNULL when there is none.
+TUnk7F221854Batch *TUnk7F21D4E8::Unk7F21E884(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial)
+{
+    TUnk7F221854Batch *pBatch = &Unk7F21EA54(a_pMaterial)->m_oBatch;
+    if (pBatch->HasMesh() == TTRUE) {
+        if (pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices >= a_uiVertices)
+            return pBatch;
+        pBatch->Unk7F21C080();
+    }
+    if (!pBatch->HasMesh() && m_oListA14.Count() > 0) {
+        TUnkFxNodeA *pNode;
+        TNodeList<TUnkFxNodeA>::Iterator it = m_oListA14.Begin();
+        for (; it != m_oListA14.End(); it++) {
+            if (it->m_pMesh->m_uiMaxVertices >= a_uiMinVertices) {
+                pNode = m_oListA14.Remove(it);
+                m_oListA4.InsertTail(pNode);
+                pBatch->Unk7F21BEE4(pNode->m_pMesh, (TMaterial *)a_pMaterial);
+                return pBatch;
+            }
+        }
+        pNode = m_oListA14.RemoveTail();
+        m_oListA4.InsertTail(pNode);
+        pBatch->Unk7F21BEE4(pNode->m_pMesh, (TMaterial *)a_pMaterial);
+        return pBatch;
+    }
+    return TNULL;
 }
 
 // Turns the quad's half width and half height to face the view and sets

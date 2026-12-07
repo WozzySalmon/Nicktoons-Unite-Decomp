@@ -114,6 +114,14 @@ public:
         return TNULL;
     }
 
+    // OpenBarnyard's.
+    T *RemoveTail()
+    {
+        if (!IsEmpty())
+            return Remove(Tail());
+        return TNULL;
+    }
+
     void Delete(T *a_pNode)
     {
         Remove(a_pNode);

@@ -16627,3 +16627,12 @@ original's order. Not changed:
 - The `.sdata` words 0x80195E04-0x80195E53 are five groups of (block
   count, blocks, page shift, page mask), all explicitly zero, one group per
   element type in the pools' order: they look like per-type statics.
+- Particle manager `Unk7F21E884` (the batch hand-out the particle systems
+  call) matches. The node at 0x4/0x14 holds an `ASysMesh` (its destructor's
+  slots 4 and 7 are `Invalidate` and `OnDestroy`); `TUnkFxNodeD::m_pObj`
+  is the effect's material. Shapes: one `return TNULL` at the end with the
+  main path inside `if (!HasMesh() && Count() > 0)`; the found mesh is
+  handled inside the loop with its own copy of the tail (`InsertTail`,
+  `Unk7F21BEE4`, `return`), the fall-back (`RemoveTail`, OpenBarnyard's,
+  now in `TNodeList.h`) after it, and both assign one `pNode` variable so
+  GCC merges the two tails (two variables leave two copies).

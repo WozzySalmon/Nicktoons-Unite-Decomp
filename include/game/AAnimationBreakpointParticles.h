@@ -23,6 +23,7 @@ class TUnkFxNodeD;
 class TUnkFxObjD;
 class TUnkFxObjC;
 class TUnk7F21D4E8;
+struct TUnk7F221854Batch;
 
 // An int that starts at 0 when its owner is made.
 struct TUnkFxZero {
@@ -69,6 +70,9 @@ public:
     void Unk7F21F6E0();
     // Turns the quad's half sizes to the view and sets its four corners.
     void Unk7F21D60C();
+    // A batch with room for a_uiVertices vertices of the effects drawn with
+    // a_pMaterial (the particle systems' render functions).
+    TUnk7F221854Batch *Unk7F21E884(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial);
     // Start-up: fills the five block pools of the paged particle arrays
     // and makes the 1024 particles (AApplication calls it).
     TBOOL Unk7F21EAB0() __asm__("fn_7F21EAB0");

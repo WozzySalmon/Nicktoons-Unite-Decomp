@@ -62,6 +62,9 @@ struct TUnk7F221854Batch {
     TUINT *m_pColours;                 // 0x50
     TVector2 *m_pUVs;                  // 0x54
 };
-TUnk7F221854Batch *Unk7F21E884(TUnk7F221854View *a_pView, TUINT a_uiBytes, TINT a_iSize, TINT a_iUnk) __asm__("fn_7F21E884");
+// The particle manager's TUnk7F21D4E8::Unk7F21E884 (the view is the
+// manager): the arguments are the fewest vertices a fresh mesh must hold,
+// the vertices wanted and the effect's material.
+TUnk7F221854Batch *Unk7F21E884(TUnk7F221854View *a_pView, TUINT a_uiBytes, TINT a_iSize, TINT a_iUnk) __asm__("Unk7F21E884__12TUnk7F21D4E8UiUiP10TUnkFxObjD");
 
 #endif
