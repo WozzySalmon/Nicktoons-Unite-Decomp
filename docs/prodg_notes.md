@@ -1844,3 +1844,21 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   folded default also names 1.0 and 255.0 in the pool at that point.
   Nicktoons Unite!'s on/off entry set-up (fn_7F2109F4: 49 off until the
   picture record's default colour was built this way).
+
+## An array element type's empty constructor and destructor show in the code
+
+- `delete[] p` of items with a destructor, even an empty inline one, reads
+  the count word before the items (`lwz r0, -0x8(r11)`), walks the items
+  backwards in an empty loop and frees `p - 8`; `new T[n]` allocates
+  `n * size + 8` and stores the count. Without a destructor `delete[]` is a
+  plain free of `p`. So an empty loop before `TFree(p - 8)` means the item
+  type declares a destructor.
+- An empty inline constructor on the items matters even when the `new T[n]`
+  is dead: in an inline array constructor called with size 0
+  (`TArray<T>(10, 0)`: `if (m_iNumAllocElements > 0) m_pData = new T[...];
+  else m_pData = TNULL;`) the branch is only removed after the first
+  scheduling pass, so each array's stores stay in order (count, grow size,
+  allocated count, then data) and two arrays are not interleaved. Without
+  the constructor the branch folds early and the scheduler mixes the two
+  arrays' stores. Nicktoons Unite!'s HUD manager (TUnk80195DE0: its
+  destructor matched once the icon items had both).
