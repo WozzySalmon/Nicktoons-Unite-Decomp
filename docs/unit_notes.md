@@ -17267,6 +17267,10 @@ original's order. Not changed:
   the old asm-label declaration of it is gone). The list's push
   (fn_7F1D9580) is still 11 off: the original loads all of an entry's first
   words before storing them, and the address form doesn't change that.
+  Later verified: the first three words of `TUnk7F1D8D04` are one
+  12-byte struct member (`m_oLink`), which the implicit copy constructor
+  copies as a block (three loads, then three stores); the push is renamed
+  `PushBack__t15T2DynamicVector1Z12TUnk7F1D8D04RC12TUnk7F1D8D04`.
 
 ## Unk7F1D9EBC (phase glow)
 

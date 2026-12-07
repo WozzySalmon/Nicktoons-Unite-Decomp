@@ -34,9 +34,9 @@ static TFLOAT s_fMaxTilt = DegreesToRadians(50.0f);
 TUnk7F1D8D04::TUnk7F1D8D04(void *a_pOwner, TFLOAT a_fUnk)
 {
     m_pOwner = a_pOwner;
-    m_pUnk4 = this;
-    m_pUnk8 = this;
-    m_pUnk0 = TNULL;
+    m_oLink.m_pUnk4 = this;
+    m_oLink.m_pUnk8 = this;
+    m_oLink.m_pUnk0 = TNULL;
     m_pParticle = TNULL;
     m_fUnk14 = a_fUnk;
     if (lbl_80195D38 == TNULL) {
