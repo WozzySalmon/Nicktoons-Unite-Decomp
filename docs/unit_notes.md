@@ -18993,3 +18993,18 @@ copies differ and are not merged (75-85 instructions).
   this-to-ANTCharEntity conversion of case 0x64 into r28 before the
   behaviour call (`addi r0,r31,16; mr r28,r0`); none of a pChar local at
   the top, in the else branch, or a reference gives that.
+
+### AFleabotBoss constructor (verified)
+- Rewritten from the original: the 0x418..0x44C fields are member
+  initialisers (stored before the legs and the particle helper are
+  constructed), the health comes from `g_pUnk80195B1C->m_piUnk0[3]` (the
+  draft read `m_pUnkC->m_iUnk00`), the 0x84 flag cleared is
+  `m_oUnk84.Set(2, TFALSE)` (the draft wrote `m_uiUnk94 &= ~4`), and the
+  order is: helper setup, TUnk7F1E5D34 (-0.4) into m_pUnk3B4, m_pUnk510,
+  Unk7F100590(0), m_iUnk414, then the two effect models, the ch_origin bone
+  and the TUnk7F01B398 controller (no Unk7F1E8F14 placement new: it is a
+  member).
+- The first calls go through `this`; the 0x158/0x15C/0x17C stores need a
+  `pChar` in an inner block (one for the whole function merges the
+  conversions; none folds the stores into `this`), 0x158 written before
+  0x15C, and a second `pChar` afterwards for the bones and the controllers.

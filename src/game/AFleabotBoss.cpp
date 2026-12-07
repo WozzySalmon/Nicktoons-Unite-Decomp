@@ -86,76 +86,56 @@ void AFleabotBoss::InitialiseClass() {}
 void AFleabotBoss::DeinitialiseClass() {}
 
 AFleabotBoss::AFleabotBoss()
-    : AEnemyBoss(lbl_80196FD0)
+    : AEnemyBoss(lbl_80196FD0), m_iUnk418(0), m_iUnk41C(0), m_iUnk428(0), m_iUnk42C(0),
+      m_iUnk430(0), m_fUnk434(0.0f), m_fUnk438(0.0f), m_fUnk43C(0.0f), m_fUnk440(-1.0f),
+      m_fUnk444(-1.0f), m_fUnk448(-1.0f), m_fUnk44C(-1.0f)
 {
-    m_iUnk430 = 0;
-    m_fUnk43C = 0.0f;
-    m_fUnk44C = -1.0f;
-    m_iUnk418 = 0;
-    m_iUnk41C = 0;
-    m_iUnk428 = 0;
-    m_iUnk42C = 0;
-    m_fUnk434 = 0.0f;
-    m_fUnk438 = 0.0f;
-    m_fUnk440 = -1.0f;
-    m_fUnk444 = -1.0f;
-    m_fUnk448 = -1.0f;
-
-    new (&m_oUnk530) TUnk7F1E8F14();
-    ANTCharEntity *pCharacter = static_cast<AEnemy *>(this);
-    AEnemyBoss::Unk7F08461C(1);
-    pCharacter->Unk7F079494();
-    pCharacter->Unk7F079564();
-    pCharacter->Unk7F082720();
-    pCharacter->Unk7F07A5C4(0);
+    ANTWorldEntityAnimated::Unk7F08461C(1);
+    Unk7F079494();
+    Unk7F079564();
+    Unk7F082720();
+    Unk7F07A5C4(0);
     ANTCharEntity::Unk7F082B04(TVector4(0.6f, 1.2f, 0.6f, 1.0f));
-
-    pCharacter->m_fUnk15C = 2.0f;
-    pCharacter->m_fUnk158 = 2.0f;
-    pCharacter->m_iUnk17C = g_pUnk80195B1C->m_pUnkC->m_iUnk00;
-    pCharacter->m_iUnk180 = g_pUnk80195B1C->m_pUnkC->m_iUnk00;
-
-    ANTWorldEntity *pEntity = this;
-    AMotorComponent *pMotor = pEntity->FindComponent<AMotorComponent>();
-    pMotor->Unk13(0.6f);
-    m_uiUnk94 &= ~4;
-
+    {
+        ANTCharEntity *pChar = this;
+        pChar->m_fUnk158 = 2.0f;
+        pChar->m_fUnk15C = 2.0f;
+        pChar->m_iUnk17C = g_pUnk80195B1C->m_piUnk0[3];
+        m_iUnk180 = pChar->m_iUnk17C;
+    }
+    FindComponent<AMotorComponent>()->Unk13(0.6f);
+    ANTCharEntity *pChar = this;
+    m_oUnk84.Set(2, TFALSE);
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iUnk420 = oModel->Unk7F05C1C0(TString8("c_r_foot", TNULL));
+    }
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iUnk424 = oModel->Unk7F05C1C0(TString8("ch_main_locator", TNULL));
+    }
     m_oUnk530.Unk7F1E8F20(TVector4::VEC_ZERO, g_pUnk80195B1C->m_pUnkC->m_fUnk54, 0.0f);
     m_oUnk530.Unk7F1E9388(1.0f);
-
-    AModelInstance *pModel = pCharacter->m_pAnimD0->GetModelInstance();
-    {
-        TRef<AModelInstance> oRef(pModel);
-        m_iUnk420 = oRef->Unk7F05C1C0(TString8("c_r_foot", 0));
-    }
-    pModel = pCharacter->m_pAnimD0->GetModelInstance();
-    {
-        TRef<AModelInstance> oRef(pModel);
-        m_iUnk424 = oRef->Unk7F05C1C0(TString8("ch_main_locator", 0));
-    }
-
-    m_oUnk5A0 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossbodychargeup", 0));
-    m_oUnk5A0->Unk7F05C808();
-    m_oUnk5A0->Unk7F05C010(0);
-    m_oUnk5A0->Unk7F05CEC8(0, 0);
-    m_iUnk5A8 = m_oUnk5A0->Unk7F05C1C0(TString8("dummy01", 0));
-
-    pModel = pCharacter->m_pAnimD0->GetModelInstance();
-    {
-        TRef<AModelInstance> oRef(pModel);
-        m_iUnk5AC = oRef->Unk7F05C1C0(TString8("ch_origin", 0));
-    }
-
-    m_oUnk5A4 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgenimpact", 0));
-    m_oUnk5A4->Unk7F05C808();
-    m_oUnk5A4->Unk7F05C010(0);
-
-    void *pMem = TMalloc(0xB8, 0, 0, -1);
-    Unk7F0C3B14((TUnk7F01C4FC *)new (pMem) TUnk7F01B398(pEntity));
-    Unk7F0FF608();
+    m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
     m_pUnk510 = TNULL;
     Unk7F100590(0);
     m_iUnk414 = 0;
+
+    m_oUnk5A0 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossbodychargeup", TNULL));
+    m_oUnk5A0->Unk7F05C808();
+    m_oUnk5A0->Unk7F05C010(0);
+    m_oUnk5A0->Unk7F05CEC8(0, 0);
+    m_iUnk5A8 = m_oUnk5A0->Unk7F05C1C0(TString8("dummy01", TNULL));
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iUnk5AC = oModel->Unk7F05C1C0(TString8("ch_origin", TNULL));
+    }
+    m_oUnk5A4 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgenimpact", TNULL));
+    m_oUnk5A4->Unk7F05C808();
+    m_oUnk5A4->Unk7F05C010(0);
+
+    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01B398(pChar));
+    Unk7F0FF608();
     Unk7F0BCCC0(0);
 }
 
