@@ -18836,3 +18836,19 @@ copies differ and are not merged (75-85 instructions).
   copies `this + 0x10` to r27 before the `TRef`'s null store (an
   `ANTWorldEntityAnimated *` local in the block and `pChar` after it give
   the closest result).
+- ADoomsdayTrooper constructor verified, rewritten from the original. The
+  four words at 0x418..0x424 are the trooper's own fields (`m_iUnk418`,
+  `m_iUnk41C`, `m_iUnk420`, `m_pUnk424`), not part of `TUnk7F1E34B0`
+  (now 0x18 bytes): the constructor sets them in its initialiser list with
+  0x42C, 0x448, 0x44C (0) and 0x450 (-1); the 0x43C pair's constructor
+  clears it (its `Reset()` must be defined before the constructor in the
+  struct, or GCC calls it out of line). The body: 0x5F4 then 0x600 cleared,
+  the three ANTCharEntity setup calls on `this`, the path finder's 0x1C = 4,
+  then through an `ANTCharEntity *pChar` (declared after the search):
+  `ANTWorldEntityAnimated::Unk7F08461C(1)`, `Unk7F07A5C4(0)`,
+  `ANTCharEntity::Unk7F082B04` (a direct call) with (0.4, 0.7, 0.4, 1),
+  0x158 then 0x15C = 2, the `Unk7F0D0E44()` result to 0x17C and 0x190, the
+  motor's slot 13 with 0.6, the three bone indices (each a `TRef` from
+  `GetModelRef()` in its own block with a `TString8` temporary), bit 2 of
+  0x84 cleared, `Unk7F1D947C(pChar, 1.0)`, and a new `TUnk7F1E5D34(pChar,
+  -0.4)` stored at 0x3B4 (the draft stored it in the missile-effect field).

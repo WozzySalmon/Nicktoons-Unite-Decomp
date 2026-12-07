@@ -106,67 +106,40 @@ inline TFLOAT ADoomsdayTrooper::UnkStrippedMinusOne() { return -1.0f; }
 
 ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     : AEnemy((a_iUnk == 0 ? s_strDoomsdayName : s_strDoomsdayUWName).m_oString),
-      m_oShield(&static_cast<ANTCharEntity &>(*this))
+      m_iUnk418(0), m_iUnk41C(0), m_iUnk420(0), m_pUnk424(TNULL), m_fUnk42C(0.0f),
+      m_fUnk448(0.0f), m_fUnk44C(0.0f), m_iUnk450(-1),
+      m_oShield(static_cast<ANTCharEntity *>(this))
 {
-    m_oUnk400.m_iUnk18 = 0;
-    m_oUnk400.m_iUnk1C = 0;
-    m_oUnk400.m_iUnk20 = 0;
-    m_oUnk400.m_pUnk24 = 0;
-    m_pModel428 = TNULL;
-    m_iUnk450 = -1;
-    m_fUnk44C = 0.0f;
-    m_fUnk448 = 0.0f;
-
-    m_iUnk600 = 0;
     m_iUnk5F4 = 0;
-
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    pChar->Unk7F079494();
-    pChar->Unk7F079564();
-    pChar->Unk7F082720();
-
-    T2GenericSList::Node *pNode = m_oComponentList.m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &m_oComponentList.m_oRoot;
-    AAIPathFinder *pPathFinder = TNULL;
-    while (pNode != pEnd) {
-        pPathFinder = static_cast<AAIPathFinder *>(pNode);
-        if (pPathFinder->GetClass()->IsA(&AAIPathFinder::ms_oClass))
-            break;
-        pNode = pNode->Next();
-    }
-    pPathFinder->m_iUnk1C = 4;
-
+    m_iUnk600 = 0;
+    Unk7F079494();
+    Unk7F079564();
+    Unk7F082720();
+    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    ANTCharEntity *pChar = this;
     pChar->ANTWorldEntityAnimated::Unk7F08461C(1);
     pChar->Unk7F07A5C4(0);
-    pChar->Unk7F082B04(TVector4(0.4f, 0.7f, 0.4f, 1.0f));
+    pChar->ANTCharEntity::Unk7F082B04(TVector4(0.4f, 0.7f, 0.4f, 1.0f));
     pChar->m_fUnk158 = 2.0f;
     pChar->m_fUnk15C = 2.0f;
-
-    TINT iType = Unk7F0D0E44();
-    pChar->m_iUnk17C = iType;
-    pChar->m_iUnk180 = iType;
-
-    pNode = m_oComponentList.m_oRoot.Next();
-    AMotorComponent *pMotor = TNULL;
-    while (pNode != pEnd) {
-        pMotor = static_cast<AMotorComponent *>(pNode);
-        if (pMotor->GetClass()->IsA(&AMotorComponent::ms_oClass))
-            break;
-        pNode = pNode->Next();
+    pChar->m_iUnk17C = Unk7F0D0E44();
+    m_iUnk180 = pChar->m_iUnk17C;
+    FindComponent<AMotorComponent>()->Unk13(0.6f);
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iUnk430 = oModel->Unk7F05C1C0(TString8("ch_weapon_tip_locator"));
     }
-    pMotor->Unk13(0.6f);
-
-    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
-    TString8 sBone("ch_weapon_tip_locator");
-    m_iUnk430 = oModel->Unk7F05C1C0(sBone);
-    sBone = "ch_weapon_butt_locator";
-    m_iUnk434 = oModel->Unk7F05C1C0(sBone);
-    sBone = "c_r_forearm";
-    m_iUnk438 = oModel->Unk7F05C1C0(sBone);
-
-    pChar->m_oUnk84.Set(2, TFALSE);
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iUnk434 = oModel->Unk7F05C1C0(TString8("ch_weapon_butt_locator"));
+    }
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iUnk438 = oModel->Unk7F05C1C0(TString8("c_r_forearm"));
+    }
+    m_oUnk84.Set(2, TFALSE);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 1.0f);
-    m_oUnk400.m_pUnk24 = new TUnk7F1E5D34(static_cast<ANTWorldEntity *>(this), -0.4f);
+    m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
 }
 
 ADoomsdayTrooper::~ADoomsdayTrooper()
@@ -327,7 +300,7 @@ void ADoomsdayTrooper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         m_oShield.Unk7F084650(a_pUnk, a_iUnk, a_pOut);
         return;
     }
-    if (Unk7F084624() == 0x23 && m_oUnk400.m_iUnk1C == 1 && a_iUnk != 0x11 && a_iUnk != 0x8C)
+    if (Unk7F084624() == 0x23 && m_iUnk41C == 1 && a_iUnk != 0x11 && a_iUnk != 0x8C)
         return;
     if (Unk7F0D0ADC() != 0) {
         if (a_pOut == TNULL)
@@ -541,9 +514,9 @@ void ADoomsdayTrooper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_
         return;
 
     if (pFrame->m_strName == s_strImpactStart.m_oString) {
-        m_oUnk400.m_iUnk1C = 1;
+        m_iUnk41C = 1;
     } else if (pFrame->m_strName == s_strImpactEnd.m_oString) {
-        m_oUnk400.m_iUnk1C = 0;
+        m_iUnk41C = 0;
         Unk7F0D054C();
     } else if (pFrame->m_strName == s_strTriggerFront.m_oString) {
         Unk7F0CF304(1);
@@ -609,7 +582,7 @@ void ADoomsdayTrooper::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_
 
 void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
 {
-    m_oUnk400.m_iUnk18 = a_iUnk;
+    m_iUnk418 = a_iUnk;
     m_fUnk5F0 = 0.0f;
     if (a_iUnk != 0) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
@@ -665,13 +638,13 @@ void ADoomsdayTrooper::Unk7F0D0550()
 {
     // Starts the missile effect (once) and its first particle, loads the
     // missile glow model the first time, and picks the next flicker time.
-    if (m_oUnk400.m_pUnk24 == 0) {
-        m_oUnk400.m_pUnk24 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F1C,
+    if (m_pUnk424 == 0) {
+        m_pUnk424 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F1C,
             TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         Unk7F0D0744(0.0f);
     }
-    if (m_oUnk400.m_pUnk24 != 0)
-        static_cast<AParticleSystemGeneric *>(m_oUnk400.m_pUnk24)->GetEmitter(lbl_80196F1C)->Unk7F233D80();
+    if (m_pUnk424 != 0)
+        static_cast<AParticleSystemGeneric *>(m_pUnk424)->GetEmitter(lbl_80196F1C)->Unk7F233D80();
     if (m_pModel428 == TNULL) {
         m_pModel428 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_ddaytroopermissileadd"));
         m_pModel428->Unk7F05C010(1);
@@ -703,15 +676,15 @@ void ADoomsdayTrooper::Unk7F0D0744(TFLOAT a_fDeltaTime)
         }
         m_pModel428->Unk7F05BEC0(vTip);
     }
-    if (m_oUnk400.m_pUnk24 != 0)
-        static_cast<AParticleSystemGeneric *>(m_oUnk400.m_pUnk24)->m_vPosition = vTip;
+    if (m_pUnk424 != 0)
+        static_cast<AParticleSystemGeneric *>(m_pUnk424)->m_vPosition = vTip;
 }
 
 void ADoomsdayTrooper::Unk7F0D09E0()
 {
-    if (m_oUnk400.m_pUnk24 != 0) {
-        static_cast<AParticleSystemGeneric *>(m_oUnk400.m_pUnk24)->Unk7F22CF48(0, 1);
-        m_oUnk400.m_pUnk24 = 0;
+    if (m_pUnk424 != 0) {
+        static_cast<AParticleSystemGeneric *>(m_pUnk424)->Unk7F22CF48(0, 1);
+        m_pUnk424 = 0;
     }
     if (m_pModel428 != TNULL) {
         AModelInstance *pOld = m_pModel428;

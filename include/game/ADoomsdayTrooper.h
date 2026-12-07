@@ -84,7 +84,11 @@ public:
     TINT Unk7F0D0E44();
     void Unk7F0D10E0(TINT a_iUnk);
 
-    TUnk7F1E34B0 m_oUnk400;     // 0x400..0x427
+    TUnk7F1E34B0 m_oUnk400;     // 0x400..0x417: the dash effect
+    TINT m_iUnk418;             // 0x418
+    TINT m_iUnk41C;             // 0x41C: 1 between ImpactStart and ImpactEnd
+    TINT m_iUnk420;             // 0x420
+    void *m_pUnk424;            // 0x424: the missile effect (AParticleSystemGeneric)
     TRef<AModelInstance> m_pModel428; // 0x428
     TFLOAT m_fUnk42C;           // 0x42C
     TINT m_iUnk430;             // 0x430: "ch_weapon_tip_locator" bone
@@ -94,12 +98,14 @@ public:
     // pointer +0x430). The original clears both through the pair's address
     // (`addi rN,this,0x43C; ...; stw 0,4(rN)`), as an inline on the pair.
     struct TUnk43C {
-        TUnk43C() { Reset(); }
+        // Reset is defined first: GCC 2.95 does not inline a member into an
+        // inline defined before it in the class.
         void Reset()
         {
             m_fTime = 0.0f;
             m_iCount = 0;
         }
+        TUnk43C() { Reset(); }
         // Counts a running time down; true once it drops below 0.
         TBOOL Tick(TFLOAT a_fDeltaTime)
         {
