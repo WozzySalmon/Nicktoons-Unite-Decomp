@@ -18649,6 +18649,12 @@ copies differ and are not merged (75-85 instructions).
   `TUnk7F23A0D8 *` (the vector's element type), so `PushBack` gets the
   element's address with the base first (`add r4,r0,r4`); `GetActor`
   casts back to `ANTWorldEntity *`.
-- AActorTokenMiniGame slot 21 `Unk7F084654` verified: the 33-name loop is
+- AActorTokenMiniGame slot 35 `Unk7F084654` verified: the 33-name loop is
   `for (i = 0; i < 0x21; i++)` (counting down from 0x21 swaps the order of
   the `li` for the count and the TNULL).
+- APickupUnlimitedPower `Unk7F142E48` verified, rewritten: `bActive` is a
+  TBOOL set when `m_iUnk130` is neither 4 nor 1; the helpers get `a_iUnk ^
+  1`; a non-zero `a_iUnk` stops the two effects (first in the layout), zero
+  starts each one only when its slot is empty, building the two-name
+  `TPString8` array inside the loop and passing `i == 0 ? VEC_NEGY :
+  VEC_POSY`. The draft started both effects every time.

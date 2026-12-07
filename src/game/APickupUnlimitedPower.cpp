@@ -235,28 +235,27 @@ void APickupUnlimitedPower::Unk7F1423E4()
 void APickupUnlimitedPower::Unk7F142E48(TINT a_iUnk)
 {
     APickupMega::Unk7F142E48(a_iUnk);
-    TBOOL a_bOn = a_iUnk;
-    if (m_iUnk130 != 4 && m_iUnk130 != 1) {
-        TBOOL bOff = a_bOn ^ 1;
+    TBOOL bActive = TFALSE;
+    if (m_iUnk130 != 4 && m_iUnk130 != 1)
+        bActive = TTRUE;
+    if (bActive) {
         for (TINT i = 0; i < 3; i++)
-            m_aHelpers[i].Unk7F1498F4(bOff);
-        if (a_bOn == 0) {
+            m_aHelpers[i].Unk7F1498F4(a_iUnk ^ 1);
+        if (a_iUnk != 0) {
             if (m_ucUnkB8 & 0x10) {
-                TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
                 for (TINT i = 0; i < 2; i++) {
-                    const TVector4 *pDirection = &TVector4::VEC_NEGY;
-                if (i != 0)
-                    pDirection = &TVector4::VEC_POSY;
-                    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(aNames[i], m_vTranslation, *pDirection, 1);
-                    m_apEffects[i] = (AParticleSystemGeneric *)pEffect;
+                    if (m_apEffects[i] != TNULL) {
+                        m_apEffects[i]->Unk7F22CF48(0, 1);
+                        m_apEffects[i] = TNULL;
+                    }
                 }
             }
         } else if (m_ucUnkB8 & 0x10) {
             for (TINT i = 0; i < 2; i++) {
-                AParticleSystemGeneric *pEffect = m_apEffects[i];
-                if (pEffect != TNULL) {
-                    pEffect->Unk7F22CF48(0, 1);
-                    m_apEffects[i] = TNULL;
+                if (m_apEffects[i] == TNULL) {
+                    TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
+                    m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                        aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
                 }
             }
         }
