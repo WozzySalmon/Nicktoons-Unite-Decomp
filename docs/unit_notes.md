@@ -16775,3 +16775,12 @@ original's order. Not changed:
 - `TUnk801956B4::Unk7F02ED38` takes no argument (its one caller leaves r4 unset and its code overwrites r4 at once): renamed from `...i`. `TUnk7F01D234::Unk7F01D570`/`Unk7F01D59C` take (int, int) and (float), which they pass on to the HUD element: renamed to `...ii`/`...f`.
 - `game/Unk7F06A114.cpp` `Unk7F06BFA4` (runs one loading step and times it) matches: a switch over the step (an enum named after the strings Unk7F06C644 prints, `LOADINGSTATE_Collision` = 0 to `LOADINGSTATE_Misc` = 32), with the cases in the original's order (`NTARead2` and `NTARead3a` right after `NTARead1a`, so their call tails merge; `SS` before `PathFinding`). The first NTA step computes `m_szUnk04 == TNULL` into a local before an if/else with two calls. `TUnk7F23FA40` (the NTA file reader) is 0x14 bytes and has an empty destructor (the `delete` tests the pointer); SaveLoad's `Unk7F23FA60` reads five arguments though its symbol lists four, so the world calls it through its current name. It returns `m_iUnkD4 > LOADINGSTATE_Misc`. `Unk7F06A2F8` is a member (the loader passes `this`; the function ignores it). The parameter block's fields are now typed by what this step loader passes them to.
 - Static-initialiser wrappers that kept an address name after their unit's first function was renamed now carry the compiled names (`_GLOBAL_.I/D.` + the first function's mangled name, which is the unit's first symbol in each case): Unk7F0882E4, Unk7F0A8010, Unk7F13ED24, Unk7F1AD0C0, Unk7F1D8D04 (was `fn_7F1D8960`), Unk7F1DFF10, Unk7F1F8870. Rename these together with the first function from now on.
+
+## game/AFXShader.cpp and game/ASkinShader.cpp linked (2026-12-06)
+
+- `game/AFXShader.cpp` links from source: `.rodata` 0x8004DF70–0x8004E1A8,
+  `.bss` 0x800EF770–0x800EF800.
+- `game/ASkinShader.cpp` links from source: `.rodata` 0x8004C700–0x8004C950
+  (the range end splits `lbl_8004C944`, a 0xA-byte string, from the next
+  unit's `"bad_alloc"` block at 0x8004C950), `.bss` 0x800E9100–0x800E9190
+  (the three `ms_oClass` objects).

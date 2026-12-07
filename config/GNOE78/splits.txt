@@ -517,6 +517,8 @@ game/ASkinShader.cpp:
 	.vmtext     start:0x7F0484D0 end:0x7F0489D4
 	.ctors      start:0x7F3149F4 end:0x7F3149F8
 	.dtors      start:0x7F3152E4 end:0x7F3152E8
+	.rodata     start:0x8004C700 end:0x8004C950
+	.bss        start:0x800E9100 end:0x800E9190
 
 game/ASkinShaderHAL.cpp:
 	.vmtext     start:0x7F0489D4 end:0x7F04A5A8
@@ -595,6 +597,8 @@ game/AFXShader.cpp:
 	.vmtext     start:0x7F04F4F8 end:0x7F04F9F8
 	.ctors      start:0x7F314A20 end:0x7F314A24
 	.dtors      start:0x7F315310 end:0x7F315314
+	.rodata     start:0x8004DF70 end:0x8004E1A8
+	.bss        start:0x800EF770 end:0x800EF800
 
 game/Unk7F04F9F8.cpp:
 	.vmtext     start:0x7F04F9F8 end:0x7F0511F0
