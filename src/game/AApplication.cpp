@@ -24,6 +24,7 @@
 #include "toshi/TRenderInterface.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195F48.h"
+#include "game/AAnimationBreakpointParticles.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -403,7 +404,7 @@ void AApplication::InitApp()
         return;
 
     PrintMemInfo("19", TNULL);
-    m_pUnk30 = new TUnk7F21C7A0;
+    m_pUnk30 = new TUnk7F21D4E8;
     m_pUnk30->Unk7F21EAB0();
     PrintMemInfo("20", TNULL);
     PrintMemInfo("21", TNULL);
@@ -534,7 +535,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 if (TUnk80195DE0::IsSingletonCreated())
                     TUnk80195DE0::GetSingleton()->Update(a_fDeltaTime);
                 if (m_pUnk30)
-                    m_pUnk30->Update(a_fDeltaTime);
+                    m_pUnk30->Unk7F21F4C8(a_fDeltaTime);
                 if (m_pUnk64)
                     m_pUnk64->Update(a_fDeltaTime);
             } else {

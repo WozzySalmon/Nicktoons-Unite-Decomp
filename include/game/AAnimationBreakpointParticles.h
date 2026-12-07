@@ -43,8 +43,7 @@ public:
     inline ~TUnk7F21D4E8Singleton();
 };
 
-// The manager of particle effects (0x160 bytes; AApplication.h's
-// TUnk7F21C7A0 is the same object). Most of its unit is in
+// The manager of particle effects (0x160 bytes; AApplication's 0x30). Most of its unit is in
 // game/Unk7F21863C.cpp; the other functions keep their address names.
 class TUnk7F21D4E8 : public TUnk7F21D4E8Singleton {
 public:

@@ -19649,3 +19649,9 @@ copies differ and are not merged (75-85 instructions).
   TUnk7F129738 constructor (our parameter types differ from the symbol's),
   and several `_GLOBAL_.I/.D` pairs whose source does not start with the
   original's first global.
+- AApplication.h's stand-in `TUnk7F21C7A0` (the object at AApplication+0x30)
+  is gone: it is the particle effect manager `TUnk7F21D4E8`
+  (AAnimationBreakpointParticles.h), now used by AApplication.cpp and
+  ACrocker.cpp (its update is `Unk7F21F4C8`). The destructor's symbol was
+  named after the stand-in; it is now `_._12TUnk7F21D4E8` and verifies in
+  game/Unk7F21C73C.cpp (208/208). AApplication and ACrocker compile the same.

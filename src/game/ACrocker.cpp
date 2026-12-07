@@ -422,7 +422,7 @@ void Unk7F110FB0()
 TINT Unk7F111010(TFLOAT a_fDeltaTime)
 {
     TINT iResult = Unk7F1C7A24();
-    g_oTheApp.m_pUnk30->Update(a_fDeltaTime);
+    g_oTheApp.m_pUnk30->Unk7F21F4C8(a_fDeltaTime);
     TUnk7F1FE320::ms_pSingleton->Unk7F1FE4A4(a_fDeltaTime);
     return iResult;
 }

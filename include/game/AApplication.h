@@ -95,15 +95,9 @@ public:
 #include "game/TUnk7F0154C0.h"
 #include "game/TUnk7F02FA7C.h"  // at AApplication+0x28
 #include "game/TUnk801956B8.h"  // at AApplication+0x2C
-class TUnk7F21C7A0 { // 0x160 bytes, at AApplication+0x30
-public:
-    TUnk7F21C7A0() __asm__("__12TUnk7F21D4E8");
-    ~TUnk7F21C7A0();                  // fn_7F21CD4C
-    void Unk7F21EAB0() __asm__("fn_7F21EAB0");               // fn_7F21EAB0
-    void Shutdown() __asm__("fn_7F21F254");                  // fn_7F21F254
-    void Update(TFLOAT a_fDeltaTime) __asm__("Unk7F21F4C8__12TUnk7F21D4E8f"); // fn_7F21F4C8
-    TINT m_unk00[0x160 / 4];
-};
+// The particle effect manager (0x160 bytes, at AApplication+0x30), in
+// AAnimationBreakpointParticles.h.
+class TUnk7F21D4E8;
 class AFreeCamera;
 class ACameraHelper;
 class TUnk7F01FCE8 : public TSingleton<TUnk7F01FCE8> { // 0x38 bytes, at AApplication+0x34
@@ -413,7 +407,7 @@ public:
     TUnk7F055728 *m_pUnk24;
     TUnk7F02FA7C *m_pUnk28;
     TUnk801956B8 *m_pUnk2C;
-    TUnk7F21C7A0 *m_pUnk30;
+    TUnk7F21D4E8 *m_pUnk30;
     TUnk7F01FCE8 *m_pUnk34;
     ARandom *m_pRandom;
     TUnk7F028A38 *m_pUnk3C;
