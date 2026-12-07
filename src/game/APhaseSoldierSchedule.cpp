@@ -74,9 +74,8 @@ void APhaseSoldierSchedule::DeinitialiseClass() {}
 
 TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
 {
-    TINT iUnk = a_iUnk;
     m_pUnk18->m_fUnkC = 0.0f;
-    switch (iUnk) {
+    switch (a_iUnk) {
     case 0x68: {
         TVector4 vec;
         APhaseSoldierBehaviour::Unk7F0EDA38(&vec, Unk7F0EDF34());
@@ -109,10 +108,9 @@ TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0x6A:
     case 0x6B:
     case 0x10:
-        ((TUnk7F0EDF34 *)m_pUnk20)->Unk33(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1);
-        return 1;
+        return m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk);
     default:
-        return AEnemySchedule::Unk7F1C0EC0(iUnk);
+        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
     }
 }
 

@@ -18283,3 +18283,7 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - Slot 16: case 0x38 nests its tests and breaks to one `return TFALSE` at the end; case 0x3A uses `static_cast` (null check).
 - Slot 17: case 0xF computes `bInRange = TFALSE; if (!(fDistance > r*r)) bInRange = fDistance >= 0.0f;` (cror + mfcr), then the usual timer test, then `Unk7F1C0C58(m_pUnk18->GetCurrentTask())`.
 - Slot 19: each inner switch has `default: return 0.5f;` and the outer switch has its own `default: return 0.5f;`.
+
+### game/APhaseSoldierSchedule.cpp (linked as Matching)
+
+- Slot 16, ids 0x66/0x67/0x69-0x6B/0x10: the call is behaviour slot 33, `Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk)`, and its result is returned. The id passed as the second argument is the reason for the original's `mr r5,r4` at entry (it was called as a one-argument `TUnk7F0EDF34::Unk33` before, with `return 1`).
