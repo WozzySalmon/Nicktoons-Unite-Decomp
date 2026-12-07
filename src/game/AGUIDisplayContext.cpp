@@ -82,9 +82,24 @@ void AGUIDisplayContext::EndScene()
     TRenderInterface::GetSingleton()->BeginEndSceneHAL();
 }
 
+// Moves the origin of a_rMatrix to (a_fX, a_fY, a_fZ) in its own space
+// (OpenBarnyard's helper of the same name).
+static inline void TranslateMatrix(TMatrix44 &a_rMatrix, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    TVector4 vPos(a_fX, a_fY, a_fZ, 1.0f);
+    TMatrix44::TransformVector(a_rMatrix.GetTranslation(), a_rMatrix, vPos);
+}
+
 void AGUIDisplayContext::PushRotation(TFLOAT a_fAngle, TINT a_iCentreX, TINT a_iCentreY)
 {
-    // Not decompiled yet: the original is 0x210 bytes.
+    TMatrix44 oTransform = *m_oTransformStack.Unk7F034510();
+    a_iCentreX += m_oClipStack.Top().m_iX;
+    a_iCentreY += m_oClipStack.Top().m_iY;
+    TranslateMatrix(oTransform, (TFLOAT)a_iCentreX, (TFLOAT)a_iCentreY, 0.0f);
+    oTransform.RotateZ(a_fAngle);
+    TranslateMatrix(oTransform, (TFLOAT)-a_iCentreX, (TFLOAT)-a_iCentreY, 0.0f);
+    m_oTransformStack.Unk7F03454C(oTransform);
+    m_pShader->SetTransform(*m_oTransformStack.Unk7F034510());
 }
 
 void AGUIDisplayContext::PushScale(TFLOAT a_fScaleX, TFLOAT a_fScaleY)
@@ -175,7 +190,43 @@ void AGUIDisplayContext::Imp_DrawTextureSection(const TGUITextureSection *a_pTex
                                                 const TGUIColour &a_rcColour, TINT a_iX, TINT a_iY, TINT a_iWidth,
                                                 TINT a_iHeight, TGUIAlignment a_eAlignX, TGUIAlignment a_eAlignY)
 {
-    // Not decompiled yet: the original is 0x194 bytes.
+    TUINT16 uiX, uiY, uiWidth, uiHeight;
+    a_pTextureSection->GetBBox(uiX, uiY, uiWidth, uiHeight, m_fTime);
+
+    // Only the width is kept in a local: the original reads the height
+    // from memory again in each branch.
+    TINT iSectionWidth = uiWidth;
+    TINT iNumX = a_iWidth / iSectionWidth;
+    TINT iNumY = a_iHeight / uiHeight;
+    TINT iOffsetX = 0;
+    TINT iOffsetY = 0;
+
+    if (a_eAlignX == TGUIAlignment_Center) {
+        iOffsetX = (a_iWidth % iSectionWidth) / 2;
+        if (iNumX > 0 && (iNumX & 1) == 0)
+            iOffsetX += iSectionWidth / 2;
+    } else if (a_eAlignX == TGUIAlignment_Left) {
+        // Nothing: the sections start at the left edge.
+    } else if (a_eAlignX == TGUIAlignment_Right) {
+        iOffsetX = a_iWidth % iSectionWidth;
+    } else if (a_eAlignX == TGUIAlignment_NUMOF) {
+        iOffsetX = -1;
+    }
+
+    if (a_eAlignY == TGUIAlignment_Center) {
+        iOffsetY = (a_iHeight % uiHeight) / 2;
+        if (iNumY > 0 && (iNumY & 1) == 0)
+            iOffsetY += uiHeight / 2;
+    } else if (a_eAlignY == TGUIAlignment_Top) {
+        iOffsetY = 0;
+    } else if (a_eAlignY == TGUIAlignment_Bottom) {
+        iOffsetY = a_iHeight % uiHeight;
+    } else if (a_eAlignY == TGUIAlignment_NUMOF) {
+        iOffsetY = -1;
+    }
+
+    Unk7F032BCC(a_pTextureSection, a_rcColour, a_iX, a_iY, a_iWidth, a_iHeight, iOffsetX, iOffsetY);
+    m_iDepth--;
 }
 
 void AGUIDisplayContext::Imp_DrawFilledRectangle(TINT a_iX1, TINT a_iY1, TINT a_iX2, TINT a_iY2,
