@@ -244,7 +244,7 @@ public:
     TUINT8 m_aUnk178[0x10]; // 0x178..0x187
     TFLOAT m_fUnk188;    // 0x188
     TFLOAT m_fUnk18C;    // 0x18C
-    TUINT8 m_aUnk190[4]; // 0x190
+    TFLOAT m_fUnk190;    // 0x190: the lives counter's flash time
     TFLOAT m_fUnk194;    // 0x194
     TFLOAT m_fUnk198;    // 0x198
     TFLOAT m_fUnk19C;    // 0x19C

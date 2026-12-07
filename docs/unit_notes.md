@@ -17058,3 +17058,8 @@ original's order. Not changed:
   step; Clip(f, target, FLT_MAX); } else { f += step; Clip(f, 0.0f,
   target); }`, and the result is `if (alpha == 1) { if (colour == target)
   return TTRUE; } else if (rgb equal) return TTRUE; return TFALSE;`.
+- `game/Unk7F202744.cpp`: the lives counter `TUnk7F20A894`'s Tick (every
+  0.25 s it updates the number; the flash ends after huddata block 0's
+  0x190) and `Unk7F20AF50` (the count from TUnk80195D0C, flashing when it
+  changed) verify; the text goes through `m_pUnkB8->GetText()` (the
+  address computed before the width call), as in TUnk7F20CD9C.

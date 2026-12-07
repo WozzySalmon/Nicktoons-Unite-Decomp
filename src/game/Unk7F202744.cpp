@@ -1177,6 +1177,41 @@ void TUnk7F20A894::Unk7F20AF38(TUINT32 a_uiColour)
     m_pUnkB8->m_uiUnk60 = a_uiColour;
 }
 
+void TUnk7F20A894::Tick(TFLOAT a_fDeltaTime)
+{
+    if (TUnk80195D0C::IsSingletonCreated()) {
+        if (m_iUnk110 == 1) {
+            m_fUnk114 += a_fDeltaTime;
+            if (!(m_fUnk114 <= TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk190))
+                m_iUnk110 = 0;
+        }
+        TUnk7F20DA24::Tick(a_fDeltaTime);
+        if (!(m_fUnk104 >= 0.25f)) {
+            m_fUnk104 += a_fDeltaTime;
+        } else {
+            m_fUnk104 = 0.0f;
+            Unk7F20AF50();
+        }
+    }
+}
+
+// Shows the lives count; it flashes when the count changed.
+void TUnk7F20A894::Unk7F20AF50()
+{
+    TINT iLives = TUnk80195D0C::ms_pSingleton->Unk7F1C555C();
+    if (m_iUnk108 != iLives) {
+        m_iUnk110 = 1;
+        m_pUnkB8->Unk7F20E200(1);
+        m_pUnkB8->Unk7F20DC08(1, 0);
+    }
+    m_iUnk108 = iLives;
+    if (iLives < 0)
+        m_iUnk108 = 0;
+    Unk7F0124B0(m_awszUnkC4, 0x20, 0x5D, PPropertyValue(m_iUnk108));
+    m_pUnkB8->GetText()->SetText(m_awszUnkC4);
+    m_pUnkB8->GetText()->SetLayoutWidth(((TUnk801956C0 *)m_iUnkB4)->GetWidth(m_awszUnkC4, 1.0f));
+}
+
 void TUnk7F20A894::Render()
 {
     TUnkGUIElement::Render();

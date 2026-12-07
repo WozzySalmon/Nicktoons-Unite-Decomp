@@ -12,7 +12,7 @@ class TUnk7F20A894 : public TUnk7F20DA24 {
 public:
     TUnk7F20A894() __asm__("fn_7F20A894");
     virtual ~TUnk7F20A894();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F20ADA8");
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Render();
     virtual void Unk13();
 
@@ -20,7 +20,8 @@ public:
     void Unk7F20AEEC();
     void Unk7F20AF24(TFLOAT a_fUnk);
     void Unk7F20AF38(TUINT32 a_uiColour);
-    void Unk7F20AF50() __asm__("fn_7F20AF50");
+    // Shows the lives count; it flashes when the count changed.
+    void Unk7F20AF50();
 
     TINT m_iUnkB4;               // 0xB4: the font
     TUnk7F20E4B0 *m_pUnkB8;      // 0xB8
