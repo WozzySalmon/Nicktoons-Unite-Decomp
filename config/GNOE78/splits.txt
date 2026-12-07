@@ -1091,8 +1091,12 @@ game/AEnemyTrigger.cpp:
 	.rodata     start:0x8005DF88 end:0x8005E348
 	.bss        start:0x80127EDC end:0x80127F20
 
+game/TUnk7F0C8CD0.cpp:
+	.vmtext     start:0x7F0C877C end:0x7F0C8FFC
+	.rodata     start:0x8005E348 end:0x8005E400
+
 game/ASyndicateGrunt.cpp:
-	.vmtext     start:0x7F0C877C end:0x7F0CB0C8
+	.vmtext     start:0x7F0C8FFC end:0x7F0CB0C8
 	.ctors      start:0x7F314B18 end:0x7F314B1C
 	.dtors      start:0x7F3153FC end:0x7F315400
 

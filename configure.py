@@ -950,6 +950,7 @@ config.libs = [
             Object(NonMatching, "game/TGUIStyle.cpp"),
             Object(NonMatching, "game/AAIBehaviour.cpp"),
             Object(NonMatching, "game/ADoomsdayTrooper.cpp"),
+            Object(Matching, "game/TUnk7F0C8CD0.cpp"),
             Object(NonMatching, "game/ASyndicateGrunt.cpp"),
             Object(NonMatching, "game/APopper.cpp"),
             Object(NonMatching, "game/AFleabotBoss.cpp"),

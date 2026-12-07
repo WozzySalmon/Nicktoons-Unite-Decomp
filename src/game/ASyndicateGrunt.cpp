@@ -1,5 +1,5 @@
-// Unit 0x7F0C877C-0x7F0CB0C8: ASyndicateGrunt, the base of the syndicate
-// grunts and troopers, plus the enum/class lookup helpers at its start.
+// Unit 0x7F0C8FFC-0x7F0CB0C8: ASyndicateGrunt, the base of the syndicate
+// grunts and troopers.
 #include <new>
 #include "game/AProjectileGruntBomb.h"
 #include "toshi/TRenderName.h"
@@ -62,8 +62,6 @@
 #include "game/AJackFentonBehaviour.h"
 #include "game/TUnk7F1E5D34.h"
 
-extern TUINT32 lbl_801973B0 __asm__("lbl_801973B0");
-extern TVector4 lbl_80127F20 __asm__("lbl_80127F20");
 extern const TFLOAT lbl_8005EBA8 __asm__("lbl_8005EBA8");
 static const TFLOAT s_aASyndicateGrunt490[3] = { 0.0f, 0.0f, 0.0f };
 
@@ -101,133 +99,6 @@ void Unk7F083FF4(void *a_pAnim, TFLOAT a_fTime) __asm__("Unk7F083FF4__22ANTWorld
 // AEnemyBehaviour slot 153 and AAIBehaviour slot 27 read an argument that
 // their shared declarations lack; the address-named declarations are for the
 // calls made through the objects' own code.
-
-TINT Unk7F0C877C(const TClass *a_pClass)
-{
-    if (a_pClass->operator==(ASyndicateGrunt::ms_oClass)) return 0;
-    if (a_pClass->operator==(ASyndicateGruntMelee::ms_oClass)) return 1;
-    if (a_pClass->operator==(ASyndicateGruntBomber::ms_oClass)) return 2;
-    if (a_pClass->operator==(ASyndicateGruntW::ms_oClass)) return 3;
-    if (a_pClass->operator==(ASyndicateGruntUWMelee::ms_oClass)) return 4;
-    if (a_pClass->operator==(ASyndicateGruntUWBomber::ms_oClass)) return 5;
-    if (a_pClass->operator==(ADoomsdayTrooper::ms_oClass)) return 6;
-    if (a_pClass->operator==(ADoomsdayTrooperUW::ms_oClass)) return 7;
-    if (a_pClass->operator==(ADoomsdayTrooperShielded::ms_oClass)) return 8;
-    if (a_pClass->operator==(ADoomsdayTrooperShieldedUW::ms_oClass)) return 9;
-    if (a_pClass->operator==(AGhostPirate::ms_oClass)) return 10;
-    if (a_pClass->operator==(AGiantClam::ms_oClass)) return 11;
-    if (a_pClass->operator==(AJellyFishHarvester::ms_oClass)) return 12;
-    if (a_pClass->operator==(APhaseSoldier::ms_oClass)) return 13;
-    if (a_pClass->operator==(AGoddardISD::ms_oClass)) return 14;
-    if (a_pClass->operator==(AGhostGuard::ms_oClass)) return 15;
-    if (a_pClass->operator==(AGhostGeneric::ms_oClass)) return 16;
-    if (a_pClass->operator==(AVlad::ms_oClass)) return 17;
-    if (a_pClass->operator==(AWalker::ms_oClass)) return 18;
-    if (a_pClass->operator==(AGhostRat::ms_oClass)) return 19;
-    if (a_pClass->operator==(AJackFenton::ms_oClass)) return 20;
-    if (a_pClass->operator==(AMiniFleabot::ms_oClass)) return 21;
-    if (a_pClass->operator==(AFleabotBoss::ms_oClass)) return 22;
-    if (a_pClass->operator==(APopper::ms_oClass)) return 23;
-    if (a_pClass->operator==(APlankton::ms_oClass)) return 25;
-    if (a_pClass->operator==(ACrocker::ms_oClass)) return 24;
-    if (a_pClass->operator==(ACalamitous::ms_oClass)) return 26;
-    return -1;
-}
-
-TClass *Unk7F0C8A98(TINT a_iUnk)
-{
-    switch (a_iUnk) {
-    case 0: return &ASyndicateGrunt::ms_oClass;
-    case 1: return &ASyndicateGruntMelee::ms_oClass;
-    case 2: return &ASyndicateGruntBomber::ms_oClass;
-    case 3: return &ASyndicateGruntW::ms_oClass;
-    case 4: return &ASyndicateGruntUWMelee::ms_oClass;
-    case 5: return &ASyndicateGruntUWBomber::ms_oClass;
-    case 6: return &ADoomsdayTrooper::ms_oClass;
-    case 7: return &ADoomsdayTrooperUW::ms_oClass;
-    case 8: return &ADoomsdayTrooperShielded::ms_oClass;
-    case 9: return &ADoomsdayTrooperShieldedUW::ms_oClass;
-    case 10: return &AGhostPirate::ms_oClass;
-    case 15: return &AGhostGuard::ms_oClass;
-    case 16: return &AGhostGeneric::ms_oClass;
-    case 11: return &AGiantClam::ms_oClass;
-    case 12: return &AJellyFishHarvester::ms_oClass;
-    case 13: return &APhaseSoldier::ms_oClass;
-    case 14: return &AGoddardISD::ms_oClass;
-    case 17: return &AVlad::ms_oClass;
-    case 18: return &AWalker::ms_oClass;
-    case 19: return &AGhostRat::ms_oClass;
-    case 20: return &AJackFenton::ms_oClass;
-    case 21: return &AMiniFleabot::ms_oClass;
-    case 22: return &AFleabotBoss::ms_oClass;
-    case 23: return &APopper::ms_oClass;
-    case 24: return &ACrocker::ms_oClass;
-    case 25: return &APlankton::ms_oClass;
-    case 26: return &ACalamitous::ms_oClass;
-    default: return TNULL;
-    }
-}
-
-
-
-// The breakable-toy spawner at the start of the unit.
-TUnk7F0C8CD0::TUnk7F0C8CD0()
-{
-    for (TINT i = 0; i < 10; i++) {
-        APropBreakable *pProp = static_cast<APropBreakable *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&APropBreakable::ms_oClass));
-        m_apProps[i] = pProp;
-
-        const TCHAR *szModel;
-        TINT iType = i % 5;
-        switch (iType) {
-        case 0: szModel = "buildingblocks"; break;
-        case 1: szModel = "toy_ball"; break;
-        case 2: szModel = "toy_yacht"; break;
-        case 3: szModel = "toybucketspade"; break;
-        case 4: szModel = "toyspinningtop"; break;
-        default: szModel = "buildingblocks"; break;
-        }
-
-        TMatrix44 oMatrix = TMatrix44::IDENTITY;
-        TVector4 vColour(0.43f, 0.43f, 0.43f, 1.0f);
-        m_apProps[i]->Unk92(oMatrix, vColour, szModel, 1);
-        m_apProps[i]->Unk7F08461C(0);
-        m_apProps[i]->Unk7F0823C4(TFALSE);
-        m_apProps[i]->m_pUnk20->m_iUnk38 = 0;
-        m_apProps[i]->m_iUnk24 = 0;
-        m_aiFlags[i] = 1;
-    }
-    m_iUnk58 = ARandom::ms_pSingleton->m_oRandom.GetInt(9);
-}
-
-TUnk7F0C8CD0::~TUnk7F0C8CD0()
-{
-}
-
-APropBreakable *TUnk7F0C8CD0::Unk7F0C8F38()
-{
-    if (m_iUnk58 > 8)
-        m_iUnk58 = 0;
-    else
-        ++m_iUnk58;
-    TINT i = m_iUnk58;
-    if (m_aiFlags[i] == 1) {
-        m_aiFlags[i] = 0;
-        return m_apProps[m_iUnk58];
-    }
-    return TNULL;
-}
-
-void TUnk7F0C8CD0::Unk7F0C8F8C(APropBreakable *a_pProp)
-{
-    a_pProp->Unk91();
-    for (TINT i = 0; i < 10; ++i) {
-        if (a_pProp == m_apProps[i]) {
-            m_aiFlags[i] = 1;
-            return;
-        }
-    }
-}
 
 ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     : AEnemy(a_iUnk0 == 0 ? s_strGruntgSG.m_oString : s_strGruntwSG.m_oString),
@@ -534,10 +405,7 @@ inline TFLOAT ASyndicateGrunt::Unk7F0CB044() { return g_pUnk80195B7C->m_pUnk4->m
 
 void ASyndicateGrunt::Unk7F0C9760()
 {
-    if (lbl_801973B0 == 0) {
-        lbl_80127F20.Set(0.1f, 0.1f, 0.1f, 1.0f);
-        lbl_801973B0 = 1;
-    }
+    static TVector4 s_vShockExtent(0.1f, 0.1f, 0.1f, 1.0f);
     // The shock: a short sweep down from the hand bone.
     TMatrix44 oMatrix;
     GetModelRef(this)->Unk7F05C25C(m_iBone404, oMatrix);
@@ -546,7 +414,7 @@ void ASyndicateGrunt::Unk7F0C9760()
     TINT iOut;
     TFLOAT fDelta = 0.05f;
     TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
-        oMatrix.GetTranslation(), lbl_80127F20, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pUnk20, TNULL, 0,
+        oMatrix.GetTranslation(), s_vShockExtent, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pUnk20, TNULL, 0,
         -0x93, 0x27);
     if (pHit == TNULL || (TUINT)(pHit->m_iUnk3C - 1) > 1)
         return;
