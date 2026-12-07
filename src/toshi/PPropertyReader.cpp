@@ -241,9 +241,150 @@ PProperties *PPropertyReader::LoadPropertyBlock()
     return pProperties;
 }
 
+// Loads properties into a_pProperties until the end of the block ('}',
+// consumed), the end of the file, or a token that can't start a property.
 TBOOL PPropertyReader::LoadProperty(PProperties *a_pProperties)
 {
-    // Not decompiled yet: the original is 0xD14 bytes.
+    // Changed by the "name.name" paths, only reset after an assignment.
+    PProperties *pProperties = a_pProperties;
+    TFileLexerUTF8::Token oSemiToken;
+
+    while (TTRUE) {
+        TFileLexerUTF8::Token oToken = m_pLexer->PeekNextToken(0);
+
+        if (oToken.GetType() == TFileLexer::TOKEN_CLOSEBRACE) {
+            // The end of the block
+            if (m_aBlockLines.Size() > 0)
+                m_aBlockLines.SetSize(m_aBlockLines.Size() - 1);
+
+            m_pLexer->GetNextToken();
+            return TTRUE;
+        }
+
+        if (oToken.GetType() == TFileLexer::TOKEN_EOF && m_aBlockLines.Size() != 0) {
+            Error(oToken, TString8().Format("Unexpected end of file in middle of property block (started at line %d)",
+                                            m_aBlockLines.Back()));
+
+            if (m_aBlockLines.Size() > 0)
+                m_aBlockLines.SetSize(m_aBlockLines.Size() - 1);
+
+            return TFALSE;
+        }
+
+        if (oToken.GetType() == TFileLexer::TOKEN_INCLUDE) {
+            TPString8 strInclude = oToken.GetString();
+            TString8 strPath;
+
+            if (ResolveIncludePath(strInclude.GetString8(), strPath)) {
+                // Always loaded into the properties of the call, not those of
+                // a "name.name" path.
+                if (LoadInclude(strPath, *a_pProperties)) {
+                    m_pLexer->GetNextToken();
+                    continue;
+                }
+
+                return TFALSE;
+            }
+
+            // NOTE: not a failure: the include token then ends the block
+            // as a token that can't start a property.
+            TString8 strError;
+            Error(oToken, strError.Format("Invalid #include filename '%s'", strInclude.GetString()));
+        }
+
+        if (oToken.GetType() != TFileLexer::TOKEN_IDENT && oToken.GetType() != TFileLexer::TOKEN_STRING &&
+            oToken.GetType() != TFileLexer::TOKEN_COMMENT)
+            return TTRUE;
+
+        TPString8 strComment;
+        TPString8 strName;
+        TPString8 strSubName;
+
+        if (oToken.GetType() == TFileLexer::TOKEN_COMMENT) {
+            // Only the last comment before the property is kept.
+            do {
+                strComment = oToken.GetString();
+                m_pLexer->GetNextToken();
+                TFileLexerUTF8::Token oNextToken = m_pLexer->PeekNextToken(0);
+                oToken = oNextToken;
+            } while (oToken.GetType() == TFileLexer::TOKEN_COMMENT);
+        }
+
+        TINT iLine = oToken.GetLine();
+
+        if (!LoadPropertyName(strName, strSubName))
+            return TFALSE;
+
+        PPropertyName oName(strName, strSubName);
+        TFileLexerUTF8::Token oOperatorToken = m_pLexer->GetNextToken();
+
+        switch (oOperatorToken.GetType()) {
+            case TFileLexer::TOKEN_OPENBRACE: {
+                // A nested block
+                m_aBlockLines.Push(oOperatorToken.GetLine());
+
+                PProperties *pNewProperties = new PProperties(pProperties);
+
+                {
+                    PPropertyValue oValue(pNewProperties);
+                    pProperties->AddCommentedProperty(oName, oValue, strComment, iLine);
+                }
+
+                if (!LoadProperty(pNewProperties))
+                    return TFALSE;
+
+                break;
+            }
+            case TFileLexer::TOKEN_DOT: {
+                // name.name: continue in the properties of the first name,
+                // created if needed.
+                const PPropertyValue *pValue = pProperties->GetProperty(oName);
+
+                if (pValue == TNULL) {
+                    PProperties *pNewProperties = new PProperties(pProperties);
+                    PPropertyValue oValue(pNewProperties);
+                    PProperties *pParent = pProperties;
+
+                    pProperties = pNewProperties;
+                    pParent->AddCommentedProperty(oName, oValue, strComment, iLine);
+                }
+                else {
+                    pProperties = pValue->GetProperties();
+                }
+
+                break;
+            }
+            case TFileLexer::TOKEN_SEMI: {
+                // A property without a value
+                PPropertyValue oValue;
+                pProperties->AddCommentedProperty(oName, oValue, strComment, iLine);
+                break;
+            }
+            case TFileLexer::TOKEN_EQUAL: {
+                PPropertyValue oValue;
+
+                if (!GetValue(oValue))
+                    return TFALSE;
+
+                pProperties->AddCommentedProperty(oName, oValue, strComment, iLine);
+
+                if (!m_pLexer->Expect(TFileLexer::TOKEN_SEMI, oSemiToken)) {
+                    TString8 strError;
+                    Error(oSemiToken, strError.Format("Expected semicolon at end of property assignment"));
+                    return TFALSE;
+                }
+
+                pProperties = a_pProperties;
+                break;
+            }
+            default: {
+                TString8 strError;
+                Error(oOperatorToken,
+                      strError.Format("Unexpected operator after property '%s'", oName.GetString().GetString()));
+                return TFALSE;
+            }
+        }
+    }
 }
 
 TBOOL PPropertyReader::ResolveIncludePath(const TString8 &a_rcIncludeName, TString8 &a_rOutPath)

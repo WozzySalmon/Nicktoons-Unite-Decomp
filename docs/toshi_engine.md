@@ -196,6 +196,13 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
   `Iterator itEnd = v.End(); for (Iterator it = v.Begin(); it != itEnd; ++it)`.
   `it.Value()` is re-read for every use. The model cache's update, draw and
   remove loops and the viewfinder's per-model callback are written this way.
+- **`TArray<T>::Iterator` has a member-by-member copy constructor.** With
+  it the iterator is a memory object: temporaries and locals get ordinary
+  stack slots in source order. Without it, an iterator whose address an
+  inline function takes lives in a register pair and gets a slot at the end
+  of the frame, which shifts every later temporary (PPropertyReader's
+  LoadProperty only verifies with it). `Back()` reads the last element
+  through an iterator built on the array (index 0) whose index is then set.
 - **Walking entity component lists (`ANTWorldEntity::m_oRoot`):** A component's
   list node sits at offset `4`. Convert node to component with
   `(T *)((TUINT8 *)pNode - 4)` — a reference cast or inline helper changes
@@ -230,8 +237,8 @@ PPropertyReader::AddDefinitionBlock (by pooled name, as OpenBarnyard's
   `-SortResults()(stored, new)` (the comparators are written in natural
   order) and returns an iterator built with its default constructor, the
   array pointer set before the index.
-- Its iterator has a member-by-member copy constructor (TArray::Iterator
-  must not: six near-misses elsewhere get worse with one).
+- Its iterator has a member-by-member copy constructor, like
+  TArray::Iterator's.
 - Insert opens a gap: a full buffer is replaced by `new T[size +
   max(1, grow)]`, the items before the gap copied forward and the rest one
   place up, all three loops sharing one counter; otherwise the items move up

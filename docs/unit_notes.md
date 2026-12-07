@@ -17551,3 +17551,26 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   `addi r4,r1,8`; the original reuses the register `oToken = GetNextToken()`
   left it in (r19). Tried `if/else if/else`, a `switch`, an explicit `TString8`
   and `assign()`: no change or worse.
+
+### toshi/PPropertyReader: LoadProperty (VERIFIED)
+
+- Written from OpenBarnyard's `$NicktoonsPS2`-annotated LoadProperty.
+  Nicktoons differences: an invalid `#include` reports the error and does
+  **not** return; it falls out of the include block, and the include token
+  then ends the block as a token that can't start a property (returns
+  `TTRUE`). A failed LoadInclude returns `TFALSE`; a good one reads the token
+  and `continue`s (the success path comes first).
+- The EOF error formats into a temporary `TString8()` (destroyed before the
+  block line is popped) and reads the line with `m_aBlockLines.Back()`: an
+  iterator built on the array (index 0, the token type register is reused for
+  the 0) and then given index `Size() - 1`, at stack 0x38.
+- It only verifies once `TArray::Iterator` has a member-by-member copy
+  constructor: without one the iterator is a register pair whose stack slot
+  is made at the end of the frame, and every later temporary moves (the
+  comment loop's GetNextToken temporary must be at 0x50, the PeekNextToken
+  one at 0x40). Checked over every unit: no VERIFIED function changed; 35
+  near-misses moved (16 fewer differing instructions, 13 more; summed
+  differ 14216 -> 14122).
+- The switch on the operator token is in OPENBRACE, DOT, SEMI, EQUAL order;
+  the line passed to AddCommentedProperty is read once (`iLine`) after the
+  comment loop.

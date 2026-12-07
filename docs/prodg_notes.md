@@ -1903,3 +1903,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   function's argument (or `(TINT)(1.0f * 255.0f)`, folded later) stays a
   `mulli`. A run of `mulli ...,0xff` points at an inline blend taking its
   amount as a parameter (Nicktoons Unite!'s fn_7F054764 colour blend).
+- **A user-declared copy constructor moves small structs into memory.** An
+  8-byte class without one (an `{index, array}` iterator) can be kept in a
+  register pair; when an inline function takes its address it gets a stack
+  slot only at the end of RTL generation, past every other temporary, so
+  the frame and all later temporaries' offsets shift. Declaring a copy
+  constructor (even member-by-member) makes the class addressable: its
+  locals and temporaries get ordinary slots in source order, reused like
+  any other statement temporary. A temporary or block local that the
+  original keeps between other temporaries' slots points at a copy
+  constructor (Nicktoons Unite!'s TArray::Iterator, PPropertyReader's
+  LoadProperty).

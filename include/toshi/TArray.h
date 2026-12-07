@@ -14,6 +14,11 @@ public:
     public:
         Iterator() : m_iIndex(0), m_poArray(TNULL) {}
         Iterator(TINT a_iIndex, TArray *a_poArray) : m_iIndex(a_iIndex), m_poArray(a_poArray) {}
+        Iterator(TArray &a_rArray) : m_iIndex(0), m_poArray(&a_rArray) {}
+        // Member by member. Declaring it keeps iterators in memory (stack
+        // slots, not register pairs): PPropertyReader::LoadProperty only
+        // matches with it.
+        Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_poArray(a_rOther.m_poArray) {}
 
         // TNULL once the iteration has ended (index -1).
         T *operator->() const { return (m_iIndex < 0) ? TNULL : &m_poArray->m_pData[m_iIndex]; }
@@ -115,6 +120,15 @@ public:
         it.m_iIndex = -1;
         it.m_poArray = const_cast<TArray *>(this);
         return it;
+    }
+
+    // The last element, read through an iterator whose index is set after
+    // it is made (PPropertyReader::LoadProperty).
+    T &Back()
+    {
+        Iterator it(*this);
+        it.m_iIndex = m_iNumElements - 1;
+        return *it;
     }
 
     TINT Size() const { return m_iNumElements; }
