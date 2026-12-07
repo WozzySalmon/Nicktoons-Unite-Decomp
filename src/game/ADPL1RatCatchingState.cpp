@@ -48,6 +48,10 @@ void Unk7F0124B0(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) _
 // The rats' shared particle emitter and how many rats use it.
 extern AParticleEmitter *lbl_80195DB0 __asm__("lbl_80195DB0");
 extern TINT lbl_80195DB4 __asm__("lbl_80195DB4");
+// 2 pi, a constant in .sdata2 that several units read.
+extern const TFLOAT lbl_801984D0;
+// The name of the rats' shadow emitter.
+extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
 
 TDEFINE_CLASS(ADPL1RatCatchingState, AMiniGameState, 0, 4);
 
@@ -132,11 +136,71 @@ TUnk7F1FE5D0::~TUnk7F1FE5D0()
     Unk7F1FEFFC();
 }
 
-void TUnk7F1FE5D0::Unk7F1FE8A4(const TVector4 &a_rPosition, const TPooledString8 *a_pName1, TINT a_iUnk2,
-                                TINT a_iUnk3, const TPooledString8 *a_pUnk4, const TPooledString8 *a_pName2,
-                                TINT a_iUnk6, const TVector4 *a_pDirection, TFLOAT a_fUnk)
+void TUnk7F1FE5D0::Unk7F1FE8A4(const TVector4 &a_rPosition, const TPString8 &a_rName1, const TPString8 &a_rName2,
+                                const TString8 &a_rModel1, const TString8 &a_rModel2, TINT a_iUnk,
+                                const TVector4 &a_rColour, TFLOAT a_fUnk)
 {
-    // Not decompiled yet: the original is 0x50C bytes.
+    m_pName1C = &a_rName1;
+    m_pName20 = &a_rName2;
+    m_iUnk24 = a_iUnk;
+
+    if (!m_aModels[0] && a_rModel1.Length()) {
+        m_aModels[0] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rModel1);
+        m_aModels[0]->Unk7F05C808();
+        m_aModels[0]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aModels[0]->m_uiUnk14 |= 0x10;
+        m_aModels[0]->m_vUnk20 = TVector4(0.5f, 0.5f, 1.0f, 1.0f);
+        m_aModels[0]->Unk7F05BEC0(a_rPosition);
+        m_aModels[0]->Unk7F05C5A0(0.0f);
+        m_aModels[0]->Unk7F05C010(1);
+    }
+    if (!m_aModels[1] && a_rModel2.Length()) {
+        m_aModels[1] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rModel2);
+        m_aModels[1]->Unk7F05C808();
+        m_aModels[1]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aModels[1]->m_uiUnk14 |= 0x10;
+        m_aModels[1]->Unk7F05BEC0(a_rPosition);
+        m_aModels[1]->m_vUnk20 = TVector4(0.8f, 0.8f, 1.0f, 1.0f);
+        m_aModels[1]->Unk7F05BEC0(a_rPosition);
+        m_aModels[1]->Unk7F05C5A0(0.0f);
+        m_aModels[1]->Unk7F05C010(1);
+    }
+    if (!m_aModels[2] && a_rModel2.Length()) {
+        m_aModels[2] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rModel2);
+        m_aModels[2]->Unk7F05C808();
+        m_aModels[2]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aModels[2]->m_uiUnk14 |= 0x10;
+        m_aModels[2]->Unk7F05BEC0(a_rPosition);
+        m_aModels[2]->m_vUnk20 = TVector4(0.8f, 0.8f, 1.0f, 1.0f);
+        m_aModels[2]->Unk7F05BEC0(a_rPosition);
+        m_aModels[2]->Unk7F05C5A0(0.0f);
+        m_aModels[2]->Unk7F05C010(1);
+        m_aModels[2]->m_fUnk30 = lbl_801984D0;
+    }
+
+    // The rats share one emitter for their shadows.
+    if (!lbl_80195DB0) {
+        AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        if (pEffect)
+            lbl_80195DB0 = pEffect->GetEmitter(lbl_80196F40);
+    }
+    if (lbl_80195DB0) {
+        lbl_80195DB4++;
+        m_pUnkA4 = lbl_80195DB0->Unk7F233D80();
+        if (m_pUnkA4) {
+            m_pUnkA4->m_fUnk5C = a_fUnk * 0.5f;
+            m_oUnk30.Unk7F1E8F50(m_pUnkA4);
+        }
+    }
+    m_oUnk30.Unk7F1E8F20(a_rColour, 25.0f, 0.0f);
+    m_fUnkAC = a_fUnk;
+    m_vec00 = a_rPosition;
+    m_fUnkA0 = 0.0f;
+    m_fUnkA8 = a_fUnk * 10.0f;
+    m_oUnk30.Unk7F1E9388(1.0f);
+    m_pUnkB0 = TNULL;
+    Unk7F1FF6C8();
 }
 
 void TUnk7F1FE5D0::Unk7F1FEDB0(TFLOAT a_fDeltaTime)
@@ -176,7 +240,7 @@ void TUnk7F1FE5D0::Unk7F1FEFFC()
         lbl_80195DB0->m_pUnkC->m_pUnk0->Unk7F22CF78();
         lbl_80195DB0 = TNULL;
     }
-    m_iUnkA4 = 0;
+    m_pUnkA4 = TNULL;
     m_pUnkB0 = TNULL;
 }
 
@@ -239,10 +303,24 @@ TUnk7F1FE5D0 *TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8
                                const TVector4 &a_rUnk7, TINT a_iUnk8,
                                TFLOAT a_fUnk9)
 {
-    // Not decompiled yet: the original is 0x110 bytes. Its arguments are
-    // the ones APropCrockerValve and AProjectilePopperMine pass; the swarm
-    // job's draft read them differently.
-    return TNULL;
+    AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    if (pCamera == TNULL || !pCamera->IsPointInsideFrustum(a_rUnk1))
+        return TNULL;
+
+    TUnk7F1FE5D0 *pFree = TNULL;
+    for (TINT i = 0; i < 8; i++) {
+        if (m_aRat[i].Unk7F1FEFCC() && pFree == TNULL) {
+            pFree = &m_aRat[i];
+            break;
+        }
+    }
+    if (pFree == TNULL)
+        return TNULL;
+
+    pFree->Unk7F1FE8A4(a_rUnk1, a_rUnk2, a_rUnk3, a_rUnk4, a_rUnk5, a_iUnk6, a_rUnk7, a_fUnk9);
+    if (a_iUnk8 == 1)
+        ASoundManager::ms_pSingleton->Unk7F03CE84(0x11D, a_rUnk1.AsVector3(), -1.0f);
+    return pFree;
 }
 
 void TUnk80195DB8::Unk7F1FFA1C(TFLOAT a_fDeltaTime)

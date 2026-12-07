@@ -17372,3 +17372,16 @@ original's order. Not changed:
   step is `(vC2 - vC1) * f` straight into the local, the
   `SetDimensions` calls go through a `TUnkGUIElement *` (a member object
   call is direct). The permuter found nothing.
+- `game/ADPL1RatCatchingState.cpp`: the rat spawn `TUnk7F1FE5D0::Unk7F1FE8A4`
+  verifies and is renamed. Its old name
+  (`...PC14TPooledString8iiT2T2iPC8TVector4f`, from a draft) had one
+  argument too many: the wrapper `TUnk80195DB8::Unk7F1FF90C` passes its own
+  r4-r10 and f1 straight on, and the spawn stores the two `TPString8`
+  addresses at 0x1C/0x20, loads the models by the two `TString8` names and
+  gives the seventh argument to the shadow as its colour. The old name is
+  in rejected_renames.tsv. The shadow particle at 0xA4 comes from one
+  emitter all rats share (`lbl_80195DB0`, counted in `lbl_80195DB4`), as in
+  APropTutorial. In `Unk7F1FFDC8` the frame test is
+  `if (!(life - age > 0.198f))` with `if (iFrame <= 5) 6 else 7` inside, and
+  `Unk7F1FFC94`'s two timers use `!(t < limit)`; `Unk7F1FE384`'s distance
+  tests are `!(d >= 100.0f)` / `!(d >= 625.0f)`.

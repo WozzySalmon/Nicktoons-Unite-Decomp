@@ -6,6 +6,7 @@
 #include "game/TUnk7F1E8F14.h"
 #include "game/AParticle.h"
 #include "toshi/TPString8.h"
+#include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
 // A 0xC0-byte rat of the eight-slot array in TUnk7F1FF8A8. The methods are
@@ -15,9 +16,12 @@ class TUnk7F1FE5D0 {
 public:
     TUnk7F1FE5D0();
     ~TUnk7F1FE5D0();
-    void Unk7F1FE8A4(const TVector4 &a_rPosition, const TPooledString8 *a_pName1, TINT a_iUnk2,
-                     TINT a_iUnk3, const TPooledString8 *a_pUnk4, const TPooledString8 *a_pName2,
-                     TINT a_iUnk6, const TVector4 *a_pDirection, TFLOAT a_fUnk);
+    // Starts the rat (TUnk80195DB8::Unk7F1FF90C passes its arguments on):
+    // the two names are kept at 0x1C and 0x20, the model is loaded by
+    // a_rModel1's name.
+    void Unk7F1FE8A4(const TVector4 &a_rPosition, const TPString8 &a_rName1, const TPString8 &a_rName2,
+                     const TString8 &a_rModel1, const TString8 &a_rModel2, TINT a_iUnk,
+                     const TVector4 &a_rColour, TFLOAT a_fUnk);
     void Unk7F1FEDB0(TFLOAT a_fDeltaTime);
     void Unk7F1FEF84();
     TBOOL Unk7F1FEFCC() const;
@@ -37,7 +41,7 @@ public:
     TUINT8 m_aUnk28[0x8];              // 0x28..0x2F
     TUnk7F1E8F14 m_oUnk30;            // 0x30..0x9F
     TFLOAT m_fUnkA0;                   // 0xA0: timer
-    TINT m_iUnkA4;                     // 0xA4: particle
+    AParticle *m_pUnkA4;               // 0xA4: the shadow's particle
     TFLOAT m_fUnkA8;                   // 0xA8
     TFLOAT m_fUnkAC;                   // 0xAC
     AParticle *m_pUnkB0;              // 0xB0: emitter
