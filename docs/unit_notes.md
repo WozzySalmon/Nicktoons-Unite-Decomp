@@ -16298,3 +16298,20 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - The hand-written `T2DynamicVector<ANTWorldEntity *>` explicit specialisations
   (`TUnk7F17BA28Vector.h`) were removed: the generic template gives the same code.
   APropStamper went 24 -> 27 VERIFIED once its copies got the right names.
+
+## APhaseSoldierSummon (0x7F1E715C-0x7F1E7DC8) — linked
+
+- All 21 functions match; linked as Matching.
+- `Unk82` and `Unk7F082B5C` read `TUnk8019599C::ms_pSingleton->m_pUnk34` inside
+  each branch (a local hoisted above the `switch`/`if` loads it too early).
+- `Unk81` passes the owner's `m_vTranslation` (0x60) to `Unk7F084118`, not its
+  rotation (0x50). The particle comes from
+  `GetEmitter(...)->Unk7F233D80()` held in a local before `m_oUnk170.Unk7F1E8F50`.
+- `Unk7F1E75A8` holds the raw animation set pointer once
+  (`ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();`)
+  and only adds the new animation; it does not remove the old one first.
+- `.rodata`: `#include "toshi/TRenderName.h"` right after `<new>` 8-aligns the
+  `"[ERROR] %s is to long..."` string as in the original.
+- `.data:0x800B9C50` is a blob word equal to 0x8009C282 (inside the vtable);
+  blocked in `config.yml` and the label merged into `_vt.19APhaseSoldierSummon`
+  (size 0x2B0).

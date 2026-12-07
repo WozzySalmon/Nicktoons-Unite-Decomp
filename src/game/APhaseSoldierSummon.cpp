@@ -2,6 +2,7 @@
 // (include/game/APhaseSoldierSummon.h).
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/APhaseSoldierSummon.h"
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -64,20 +65,11 @@ APhaseSoldierSummon::~APhaseSoldierSummon()
 
 void APhaseSoldierSummon::Unk7F1E75A8()
 {
-    ANamedAnimationSet *pSet;
-    {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        if (oSet)
-            oSet->Unk7F023B6C(m_pUnk160);
-        pSet = oSet.Get();
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     m_pUnk160 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_pUnk160->Unk7F02322C(&lbl_80196E60, oModel->Unk7F05BBAC(), oVec);
-    }
+    m_pUnk160->Unk7F02322C(&lbl_80196E60, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
     pSet->Unk7F023B34(m_pUnk160);
 }
 
@@ -92,10 +84,10 @@ void APhaseSoldierSummon::Unk81()
         m_pUnk1E4 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197154, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         m_pUnk1E0 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (m_pUnk1E0) {
-            AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pUnk1E0)->GetEmitter(lbl_80196F40);
-            m_oUnk170.Unk7F1E8F50(pEffect->Unk7F233D80());
+            AParticle *pParticle = ((AParticleSystemGeneric *)m_pUnk1E0)->GetEmitter(lbl_80196F40)->Unk7F233D80();
+            m_oUnk170.Unk7F1E8F50(pParticle);
         }
-        Unk7F084118(m_pUnk158->m_qRotation.AsVector4());
+        Unk7F084118(m_pUnk158->m_vTranslation);
     }
     m_pUnk1E8 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197158, m_vTranslation,
                                                           TVector4::VEC_NEGY, 1);
@@ -103,10 +95,10 @@ void APhaseSoldierSummon::Unk81()
 
 void APhaseSoldierSummon::Unk82()
 {
-    TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
     if (m_iUnk150 == 2) {
-        m_fUnk154 = pInner->m_fUnk188;
+        m_fUnk154 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk188;
     } else if (m_iUnk150 == 1) {
+        TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
         m_fUnk154 = pInner->m_fUnk188 * (1.0f - m_fUnk154 / pInner->m_fUnk184);
     }
     if (m_iUnk150 != 3 && m_pUnk1E8) {
@@ -134,7 +126,6 @@ void APhaseSoldierSummon::Unk7F1E7910()
 
 void APhaseSoldierSummon::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
     switch (m_iUnk150) {
     case 1: {
         TFLOAT fTime = m_fUnk154 - a_fDeltaTime;
@@ -143,7 +134,7 @@ void APhaseSoldierSummon::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_iUnk150 = 2;
             Unk7F1E7BB8(1.0f);
         } else {
-            Unk7F1E7BB8(1.0f - fTime / pInner->m_fUnk184);
+            Unk7F1E7BB8(1.0f - fTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk184);
         }
         break;
     }
@@ -153,7 +144,7 @@ void APhaseSoldierSummon::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (!(fTime > 0.0f)) {
             Unk7F1E7910();
         } else {
-            Unk7F1E7BB8(fTime / pInner->m_fUnk188);
+            Unk7F1E7BB8(fTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk188);
         }
         break;
     }

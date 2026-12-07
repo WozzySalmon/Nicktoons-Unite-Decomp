@@ -905,7 +905,7 @@ config.libs = [
             Object(NonMatching, "game/AGhostBehaviour.cpp"),
             Object(Matching, "game/TGUITextComponent.cpp"),
             Object(NonMatching, "game/TLightingNode.cpp"),
-            Object(NonMatching, "game/APhaseSoldierSummon.cpp"),
+            Object(Matching, "game/APhaseSoldierSummon.cpp"),
             Object(NonMatching, "game/AControllerRemovedState.cpp"),
             Object(NonMatching, "game/APlayerSchedule.cpp"),
             Object(NonMatching, "game/APropPickupable.cpp"),

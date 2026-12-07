@@ -21,6 +21,9 @@ write_asm: true
 block_relocations:
 - source: .data:0x800B8B94
 - source: .data:0x800B8EE0
+# A word in the same kind of data blob that equals 0x8009C282, inside
+# APhaseSoldierSummon's vtable.
+- source: .data:0x800B9C50
 
 # The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
 # through a symbol; dtk only finds relocations into sections.
