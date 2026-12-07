@@ -48,9 +48,8 @@ TUnk7F2204E4::~TUnk7F2204E4() {}
 
 void TUnk7F2204E4::Unk11()
 {
-    m_usUnkCC = 0;
     m_iUnk150 = 0;
-    m_usCount = 0;
+    m_usUnkCC = m_usCount = 0;
     Unk7F2208CC();
     TUnk7F226548::Unk11();
 }

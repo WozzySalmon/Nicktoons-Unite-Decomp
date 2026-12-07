@@ -57,8 +57,8 @@ static TFLOAT s_fMaxTilt7F1D9410 = DegreesToRadians(50.0f);
 
 TUnk7F1DF694::TUnk7F1DF694()
 {
-    m_iOn = 1;
     m_pEmitter = TNULL;
+    m_iOn = 1;
     TUnk7F1DF694Slot *pSlot = m_aSlots;
     for (TINT i = 0; i < 4; i++, pSlot++) {
         pSlot->m_pEntity = TNULL;

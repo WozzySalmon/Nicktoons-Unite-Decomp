@@ -1927,3 +1927,9 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
   user-written member-wise `operator=`.** The implicit assignment of such a
   struct is a block copy (both loads, then both stores).
+- **One zero register for stores of different widths means a chained
+  assignment.** `a16 = 0; b32 = 0; c16 = 0;` loads 0 into one register for
+  the halfword stores and another for the word store; `b32 = 0; a16 = c16
+  = 0;` (or any chain mixing them) stores all three from one `li r0,0`
+  (Nicktoons Unite!'s TUnk7F2204E4::Unk11; three different chain orders
+  give the same code).

@@ -17707,3 +17707,11 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   pRegion;`): the original builds the full address once in a saved
   register; using the array name twice rebuilds the low half each time.
   Renamed from `fn_7F06139C`.
+
+### game/Unk7F2204E4 Unk11 verified; game/Unk7F1DF694 constructor closer
+
+- `TUnk7F2204E4::Unk11` clears its three counters with one zero register:
+  `m_iUnk150 = 0; m_usUnkCC = m_usCount = 0;` (VERIFIED).
+- `TUnk7F1DF694`'s constructor clears the emitter before setting `m_iOn`
+  (18 vs 18 now, was 19 vs 18); the original still sets up the loop count
+  before the two stores (scheduling only, the permuter found nothing).
