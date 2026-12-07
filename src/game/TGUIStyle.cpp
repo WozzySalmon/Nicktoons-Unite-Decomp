@@ -258,25 +258,27 @@ TBOOL TGUIStyle::DeserialiseRootComponents(const PProperties *a_pProperties)
 {
     TINT iNumRootComponents = m_pWidgetInfo->GetComponentCount();
     for (TINT i = 0; i < iNumRootComponents; i++) {
-        const PPropertyValue *pRootComponent =
+        const PPropertyValue *pValue =
             GetOptionalProperty(a_pProperties, str_component.m_oString, m_pWidgetInfo->GetComponentName(i), PPropertyValue::TYPE_PROPS);
-        if (!pRootComponent)
-            continue;
+        if (pValue) {
+            const PProperties *pRootProperties = pValue->GetProperties();
 
-        const PProperties *pRootProperties = pRootComponent->GetProperties();
-        TGUIStyleRootComponent &rRootComponent = m_pRootComponents[i];
+            pValue = GetOptionalProperty(pRootProperties, str_marginleft.m_oString, PPropertyValue::TYPE_INT);
+            if (pValue)
+                m_pRootComponents[i].SetMarginLeft(pValue->GetInteger());
+            pValue = GetOptionalProperty(pRootProperties, str_marginright.m_oString, PPropertyValue::TYPE_INT);
+            if (pValue)
+                m_pRootComponents[i].SetMarginRight(pValue->GetInteger());
+            pValue = GetOptionalProperty(pRootProperties, str_margintop.m_oString, PPropertyValue::TYPE_INT);
+            if (pValue)
+                m_pRootComponents[i].SetMarginTop(pValue->GetInteger());
+            pValue = GetOptionalProperty(pRootProperties, str_marginbottom.m_oString, PPropertyValue::TYPE_INT);
+            if (pValue)
+                m_pRootComponents[i].SetMarginBottom(pValue->GetInteger());
 
-        const PPropertyValue *pMargin = GetOptionalProperty(pRootProperties, str_marginleft.m_oString, PPropertyValue::TYPE_INT);
-        if (pMargin) rRootComponent.SetMarginLeft(pMargin->GetInteger());
-        pMargin = GetOptionalProperty(pRootProperties, str_marginright.m_oString, PPropertyValue::TYPE_INT);
-        if (pMargin) rRootComponent.SetMarginRight(pMargin->GetInteger());
-        pMargin = GetOptionalProperty(pRootProperties, str_margintop.m_oString, PPropertyValue::TYPE_INT);
-        if (pMargin) rRootComponent.SetMarginTop(pMargin->GetInteger());
-        pMargin = GetOptionalProperty(pRootProperties, str_marginbottom.m_oString, PPropertyValue::TYPE_INT);
-        if (pMargin) rRootComponent.SetMarginBottom(pMargin->GetInteger());
-
-        if (!DeserialiseStates(pRootProperties, &rRootComponent))
-            return TFALSE;
+            if (!DeserialiseStates(pRootProperties, &m_pRootComponents[i]))
+                return TFALSE;
+        }
     }
     return TTRUE;
 }
@@ -284,42 +286,33 @@ TBOOL TGUIStyle::DeserialiseRootComponents(const PProperties *a_pProperties)
 TBOOL TGUIStyle::DeserialiseStates(const PProperties *a_pProperties, TGUIStyleRootComponent *a_pRootComponent)
 {
     TINT iNumStateVars = m_pWidgetInfo->GetStateVarCount();
-    TDList<PProperty> &rList = const_cast<PProperties *>(a_pProperties)->GetProperties();
-    TDList<PProperty>::Iterator itProperty = rList.Begin();
-    const PProperty *pProperty = a_pProperties->FindProperty(str_state.m_oString, itProperty);
+    TDList<PProperty>::Iterator itProperty = const_cast<PProperties *>(a_pProperties)->GetProperties().Begin();
+    const PProperty *pProperty;
 
-    while (pProperty) {
-        if (!pProperty->m_oValue.IsType(PPropertyValue::TYPE_PROPS)) {
+    while ((pProperty = a_pProperties->FindProperty(str_state.m_oString, itProperty)) != TNULL) {
+        const PPropertyValue *pValue = &pProperty->m_oValue;
+        if (!pValue->IsType(PPropertyValue::TYPE_PROPS)) {
             TString8 strError;
-            strError.Format("TGUIStyle: Incorrect type of 'state' property");
-            TGUIManager::Error(strError);
+            TGUIManager::Error(strError.Format("TGUIStyle: Incorrect type of 'state' property"));
             return TFALSE;
         }
 
-        const PProperties *pStateProperties = pProperty->m_oValue.GetProperties();
+        const PProperties *pStateProperties = pValue->GetProperties();
         TGUIStateRule oRule;
-        oRule.m_uiMask = 0;
-        oRule.m_uiValue = 0;
-
         for (TINT i = 0; i < iNumStateVars; i++) {
             const TGUIStateVarInfo *pStateVar = m_pWidgetInfo->GetStateVarInfo(i);
-            const PPropertyValue *pValue = pStateProperties->GetOptionalProperty(pStateVar->m_strName, PPropertyValue::TYPE_BOOL);
+            pValue = GetOptionalProperty(pStateProperties, pStateVar->m_strName, PPropertyValue::TYPE_BOOL);
             if (pValue) {
-                oRule.m_uiMask |= pStateVar->m_uiMask;
-                if (pValue->GetBoolean())
+                TBOOL bSet = pValue->GetBoolean();
+                TUINT uiMask = pStateVar->m_uiMask;
+                oRule.m_uiMask |= uiMask;
+                if (bSet)
                     oRule.m_uiValue |= pStateVar->m_uiMask;
             }
         }
 
-        TGUIStyleState *pStyleState = a_pRootComponent->CreateState(oRule);
-        for (TNodeList<TGUIComponent>::Iterator it = pStyleState->GetComponents().Begin();
-             it != pStyleState->GetComponents().End(); it++) {
-            // Filled by DeserialiseComponents below.
-        }
-        if (!DeserialiseComponents(pStateProperties, pStyleState->GetComponents()))
+        if (!DeserialiseComponents(pStateProperties, a_pRootComponent->CreateState(oRule)->GetComponents()))
             return TFALSE;
-
-        pProperty = a_pProperties->FindProperty(str_state.m_oString, itProperty);
     }
     return TTRUE;
 }

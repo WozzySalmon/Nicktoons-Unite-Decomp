@@ -19392,3 +19392,19 @@ copies differ and are not merged (75-85 instructions).
     instruction off: the original adds the root-component offset to the
     base (`add rD, rOffset, rBase`), this source gives the other order.
   - `DeclareParameter` is 5 off by register choice.
+- TGUIStyle, third round: `DeserialiseStates` and `DeserialiseRootComponents`
+  verify.
+  - `DeserialiseStates` uses the same `while (FindProperty)` loop and one
+    shared `pValue` as `DeserialiseComponents`. For each state variable it
+    reads the boolean first, then the mask into a local, ORs the mask in, and
+    re-reads the mask from the variable for the value:
+    `TBOOL bSet = pValue->GetBoolean(); TUINT uiMask = pStateVar->m_uiMask;
+    oRule.m_uiMask |= uiMask; if (bSet) oRule.m_uiValue |= pStateVar->m_uiMask;`
+    It then returns `TFALSE` if `DeserialiseComponents(..., CreateState(oRule)
+    ->GetComponents())` fails.
+  - `DeserialiseRootComponents` shares one `pValue` across all lookups,
+    nests the margin reads in `if (pValue) { ... }`, and writes each margin
+    through `m_pRootComponents[i].SetMarginX(pValue->GetInteger())`
+    (indexing again each time, not through a cached pointer).
+  - A decomp-permuter run on `HitTest` found nothing better than the
+    1-instruction-off source.
