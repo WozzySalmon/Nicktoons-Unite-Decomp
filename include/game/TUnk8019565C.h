@@ -172,7 +172,8 @@ public:
     void *m_pUnk2C;      // 0x2C
     TUINT8 m_aUnk30[0x44]; // 0x30..0x73
     TFLOAT m_fUnk74;     // 0x74
-    TUINT8 m_aUnk78[0x34]; // 0x78..0xAB
+    TUINT8 m_aUnk78[0x4];  // 0x78..0x7B
+    TFLOAT m_aafPlayerColours[4][3]; // 0x7C..0xAB: red, green and blue, 0 to 1 (TUnk80195D14's constructor)
     TFLOAT m_fUnkAC;     // 0xAC
     TFLOAT m_fUnkB0;     // 0xB0
     TFLOAT m_fUnkB4;     // 0xB4

@@ -190,6 +190,7 @@ TUnk80195D08::~TUnk80195D08()
 #include "game/TUnk80195D14.h"
 #include "game/AAINetwork.h"
 #include "game/TUnk801956B4.h"
+#include "game/TUnk8019565C.h"
 #include "game/APlayerInputComponent.h"
 
 TINT Unk7F1C5084() __asm__("fn_7F1C5084");
@@ -750,6 +751,45 @@ void TUnk80195D14::Unk7F1C5D64(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_i
     m_aUnk2DC[a_iUnk18] = a_iPlayer;
     m_aiControllers[a_iPlayer] = (TINT)a_pDevice;
     m_Unk2B0.Unk7F1DF754(a_iPlayer, m_apPlayers[a_iPlayer], a_iUnk18);
+}
+
+static inline TINT MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
+{
+    return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
+}
+
+// Near miss: same instructions, but the original keeps one more saved
+// register and one fewer stack slot (decomp-permuter only gets closer with
+// an empty loop after SetNumElements).
+TUnk80195D14::TUnk80195D14()
+    : m_iUnk2E0(0)
+    , m_fUnk2E4(0.2f)
+    , m_vecUnk2F0(TVector4::VEC_ZERO)
+    , m_aColours(0, 4)
+{
+    TUnk8019565C00 *pHud = TUnk8019565C::ms_pSingleton->m_pUnk00;
+    m_aColours.SetNumElements(4);
+    m_aColours[0] = MakeColour((TINT)(pHud->m_aafPlayerColours[0][0] * 255.0f),
+                               (TINT)(pHud->m_aafPlayerColours[0][1] * 255.0f),
+                               (TINT)(pHud->m_aafPlayerColours[0][2] * 255.0f), 0xFF);
+    m_aColours[1] = MakeColour((TINT)(pHud->m_aafPlayerColours[1][0] * 255.0f),
+                               (TINT)(pHud->m_aafPlayerColours[1][1] * 255.0f),
+                               (TINT)(pHud->m_aafPlayerColours[1][2] * 255.0f), 0xFF);
+    m_aColours[2] = MakeColour((TINT)(pHud->m_aafPlayerColours[2][0] * 255.0f),
+                               (TINT)(pHud->m_aafPlayerColours[2][1] * 255.0f),
+                               (TINT)(pHud->m_aafPlayerColours[2][2] * 255.0f), 0xFF);
+    m_aColours[3] = MakeColour((TINT)(pHud->m_aafPlayerColours[3][0] * 255.0f),
+                               (TINT)(pHud->m_aafPlayerColours[3][1] * 255.0f),
+                               (TINT)(pHud->m_aafPlayerColours[3][2] * 255.0f), 0xFF);
+    TUtil::MemSet(&m_apPlayers[0], 0, sizeof(m_apPlayers));
+    TUtil::MemSet(&m_aiControllers[0], 0, sizeof(m_aiControllers));
+    TUtil::MemSet(&m_aDevices[0], 0, sizeof(m_aDevices));
+    TUtil::MemSet(&m_aiUnk44[0], 0, sizeof(m_aiUnk44));
+    TUtil::MemSet(&m_aiUnk2A0[0], 0, sizeof(m_aiUnk2A0));
+    for (TINT i = 0; i < 4; i++)
+        m_aUnk2DC[i] = 4;
+    for (TINT i = 0; i < 4; i++)
+        m_aiUnk2A0[i] = 0;
 }
 
 // Before the players go, tells TUnk801956B4 which device, character and

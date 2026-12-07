@@ -16709,3 +16709,14 @@ original's order. Not changed:
   `T2Array<TUnk7F0958F0, 4>` (the destructor calls each element's
   destructor through its vtable) and AEnemy's 0xC padding member after
   0x310 is gone.
+- Player manager constructor (`fn_7F1C55BC`) written, not matching: the
+  instructions are the same but the original saves one more register
+  (`r18`) and has no unused 8-byte stack slot (ours comes with the
+  `m_vecUnk2F0(TVector4::VEC_ZERO)` initialiser). The four colours are four
+  statements (a loop gives indexed loads), and the two fill loops at the end
+  are plain forward loops (GCC reverses them). New members: `m_aiUnk44`
+  (0x44, cleared by the constructor) and `TUnk8019565C00::m_aafPlayerColours`
+  (0x7C, the four player colours). `fn_7F1C5104`/`fn_7F1C5268`: the original
+  builds both of `Find`'s results in one return slot; a key temporary
+  (`Find(TUnk80195D08Entry(m_iUnk14))`) and an iterator assigned after its
+  declaration don't do it.

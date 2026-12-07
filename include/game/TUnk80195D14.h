@@ -23,6 +23,7 @@ struct TUnk80195D14Device {
 // destructor.
 class TUnk80195D14 : public TUnkSingletonBaseD<TUnk80195D14> {
 public:
+    TUnk80195D14() __asm__("fn_7F1C55BC");
     virtual ~TUnk80195D14();
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
     // Returns TTRUE when a player was told (fn_7F0A2758).
@@ -108,7 +109,8 @@ public:
     // 0x24: per player, two words from TUnk801956A0 for its input device
     // (-1 for none; set by Unk7F1C6060).
     T2Array<TUnk80195D14Device, 4> m_aDevices;
-    TUINT8 m_aUnk44[0x60 - 0x44];
+    T2Array<TINT, 4> m_aiUnk44;    // 0x44: cleared by the constructor
+    TUINT8 m_aUnk54[0x60 - 0x54];
     // 0x60: per player, the slots around that player that enemies claim
     // (AAIBehaviour::Unk7F1B79E8).
     T2Array<TUnk7F0958F0, 4> m_aUnk60;
