@@ -240,6 +240,23 @@ public:
     TUnk7F251D94 m_oUnk30;   // 0x30
 };
 
+TUnk80195910::TUnk80195910()
+{
+    m_iUnkA0 = -1;
+}
+
+TUnk80195910::~TUnk80195910()
+{
+    Unk7F2465FC(&m_oUnk218, 2);
+    Unk7F24F49C(&m_oUnk1C8, 2);
+    Unk7F2465FC(&m_oUnk198, 2);
+    Unk7F246870(&m_oUnk110, 2);
+    Unk7F2465FC(&m_oUnkE8, 2);
+    Unk7F25A924(&m_oUnkA4, 2);
+    Unk7F2465FC(&m_oUnk90, 2);
+    Unk7F254618(this, 2);
+}
+
 TUnk7F064C68::TUnk7F064C68() : m_pUnk14(TNULL)
 {
 }
@@ -312,23 +329,6 @@ void TUnk7F067434::Unk7F067AB8(TUnk7F064C68 **a_ppItem)
 }
 
 extern TUnk80195910 *lbl_80195910 __asm__("lbl_80195910");
-
-TUnk80195910::TUnk80195910()
-{
-    m_iUnkA0 = -1;
-}
-
-TUnk80195910::~TUnk80195910()
-{
-    Unk7F2465FC(&m_oUnk218, 2);
-    Unk7F24F49C(&m_oUnk1C8, 2);
-    Unk7F2465FC(&m_oUnk198, 2);
-    Unk7F246870(&m_oUnk110, 2);
-    Unk7F2465FC(&m_oUnkE8, 2);
-    Unk7F25A924(&m_oUnkA4, 2);
-    Unk7F2465FC(&m_oUnk90, 2);
-    Unk7F254618(this, 2);
-}
 
 void Unk7F064D1C()
 {

@@ -19618,3 +19618,10 @@ copies differ and are not merged (75-85 instructions).
   before resetting it, and makes two dead copies of the start and the
   direction in the second loop. The callback is asked through slot 1.
   `lbl_801984EC` is FLT_MAX.
+- `game/Unk7F064A8C.cpp`: `fn_7F067ADC` was already written: it is the
+  unit's `__static_initialization_and_destruction_0` (the eleven
+  `collision_*` name statics), 113/113 instructions. Renamed with
+  `scope:local`, and the `_GLOBAL_.I/.D` pair (`fn_7F067CA0`/`fn_7F067CCC`)
+  to `_GLOBAL_.I/.D.__12TUnk80195910`: the original's first function is
+  `TUnk80195910`'s constructor, so its constructor and destructor moved to
+  the top of the source (ours had been named after `TUnk7F064C68`).
