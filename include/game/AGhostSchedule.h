@@ -12,6 +12,7 @@
 // ones whose function differs from AEnemySchedule's vtable; slot 27 is
 // the one it adds (tools/vtdiff.py).
 class AEnemy;
+class AGhost;
 class AAIBehaviour;
 
 class AGhostSchedule : public AEnemySchedule {
@@ -23,7 +24,7 @@ public:
     // Non-virtual helpers used by the overrides.
     // The enemy that owns this schedule (0x10 before the component's owner,
     // its ANTCharEntity part) and the behaviour at 0x20.
-    AEnemy *Unk7F0DAF60();
+    AGhost *Unk7F0DAF60();
     AAIBehaviour *Unk7F0DAF6C();
 
     virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11

@@ -17975,3 +17975,30 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   calls `Unk7F1C1A70` in the else. Left: in 0x0F the original puts the
   `AEnemySchedule::Unk7F1C0358` call (time value not zero) out of line after the
   0x6C-0x6E virtual call; every if/else/break form tried places it inline.
+
+### AGhostSchedule: `Unk7F1C0C58` and `Unk7F1C0EC0` verified
+
+- The original calls the getters `Unk7F0DAF60()` (the owner as `AGhost *`; its
+  return type changed from `AEnemy *`, which the mangling does not include) and
+  `Unk7F0DAF6C()` (the behaviour) at every use instead of keeping them in locals.
+  Calls whose object comes from a getter and whose argument comes from a second
+  call of the same getter read the object (and its vtable) first.
+- `Unk7F1C0C58` (207): cases 0x51 and 0x52 are separate cases with the same body
+  (two `beq`s to one block after cross-jumping). 0x46 copies the ghost's
+  translation into an unused local first. 0x10 does not delete the ghost (the
+  old code called `Delete()`); it tests `IsA(&AGhostGuard::ms_oClass)` (the class
+  address loads before the `GetClass` call) and plays the effect at the
+  `c_tail6` bone's translation (`mBone.GetTranslation()`, the old code passed an
+  uninitialised vector).
+- `Unk7F1C0EC0` (429): cases are in the order 0x4C, 0x4D, 0x4F, 0x46, 0x47, 0x48,
+  0x49-0x4B, 0x51-0x55. 0x4D calls the behaviour's slot 26 (`Unk7F1B7F84(&m_vUnk70)`).
+  0x46's slot-51 call writes to a local, not to `m_vUnk70`. In 0x48 the target's
+  motor call is slot 37 (`AMotorComponent::Unk37(1)`), the owner's is slot 13
+  (`Unk13(distance * 5/6)`, the distance computed in its own statement), the
+  busy test is the 0/1 inline `TUnk7F0DB188Target::HasUnk2F0()`, and everything
+  after the first test is nested in it (its `return TFALSE` is the case's last
+  statement). 0x48's final notify goes through the getter, the other cases'
+  through `m_pUnk20`.
+- `AGhostBehaviour::Unk7F0DA3AC` returns a `TVector4` by value (its own code
+  takes r4 as `this` and r3 as the result); renamed
+  `Unk7F0DA3AC__15AGhostBehaviourR8TVector4` -> `Unk7F0DA3AC__15AGhostBehaviour`.

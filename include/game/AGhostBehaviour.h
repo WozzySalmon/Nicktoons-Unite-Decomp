@@ -44,7 +44,8 @@ public:
     AEnemy *Unk7F0D9640();
     void Unk7F0D9A58();
     void Unk7F0D9CF4();
-    void Unk7F0DA3AC(TVector4 &a_rOut);
+    // Returns by value (r3 is the result, r4 is this).
+    TVector4 Unk7F0DA3AC();
     TINT Unk7F0DA5FC(TFLOAT a_fDistance);
     TINT Unk7F0DA7B8();
     void Unk7F0DA148();

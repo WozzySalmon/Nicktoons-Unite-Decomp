@@ -327,7 +327,7 @@ TINT AGhostBehaviour::Unk7F0DA5FC(TFLOAT a_fDistance)
     return i;
 }
 
-void AGhostBehaviour::Unk7F0DA3AC(TVector4 &a_rOut)
+TVector4 AGhostBehaviour::Unk7F0DA3AC()
 {
     AEnemy *pEnemy = Unk7F0D9640();
     TVector4 vFacing = static_cast<ANTCharEntity *>(pEnemy)->Unk7F084050();
@@ -348,12 +348,11 @@ void AGhostBehaviour::Unk7F0DA3AC(TVector4 &a_rOut)
             *static_cast<ANTCharEntity *>(pEnemy)->Unk7F084640(), vNormalised, &fDist, &vHit, 0.0f, &iOut,
             pFilter, 0, 0, -0x93, 0x27);
         if (iOut == 0) {
-            a_rOut = static_cast<ANTWorldEntity *>(pEnemy)->m_vTranslation + vStep;
-            return;
+            return static_cast<ANTWorldEntity *>(pEnemy)->m_vTranslation + vStep;
         }
         vStep.Multiply(-1.0f);
     }
-    a_rOut = TVector4::VEC_ZERO;
+    return TVector4::VEC_ZERO;
 }
 
 TINT AGhostBehaviour::Unk7F0DA7B8()
