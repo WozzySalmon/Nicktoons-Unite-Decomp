@@ -18259,3 +18259,10 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - `Unk7F1C0358`: cases 0x90/0x92/0x91 are separate (`Unk7F1C0C58(0x90, 0)` etc.); case 4 calls `AAISchedule::Unk7F1C0358(a_iUnk, ...)` when the escort checks fail and `(4, ...)` when the task id is not 0x77; the AFriendEntity test is the inline `TObject::IsA` (the class address is loaded before the virtual call).
 - `ASandyBehaviourEscort::Unk7F0B5534` takes no argument: the callee never reads `f1` and the caller never sets it. Renamed from `...Escortf`.
 - `.rodata`: the task table is a local static in `InitialiseClass` (emitted before `"Sandy_Escort_Flee"`); a stripped `""` stand-in fills +0xC after `"bad_alloc"`. The `ASandyBehaviourEscort` string stand-ins moved from its header to the top of its .cpp, so includers no longer get `"Sandy"`/`[ERROR]`/`TTexture*HAL` strings.
+
+### game/ACrockerSchedule.cpp (linked as Matching)
+
+- `InitialiseClass`: `lbl_80197ED4` is `const TINT[2]` (reached with `li rN, x@sda21`); the two names used twice ("Crocker_Fall", "Crocker_Pattern1") are local `const char *` variables (the full address stays in r30); the task tables are local statics (they come first in `.rodata`).
+- `Unk7F1C0EC0`: the schedule id is `m_pUnk18->GetSchedule()`. Cases 0x9D/0x9E/0xA8/0x9C read `m_pUnk20` into a block-local before building the vector; 0x9E/0xA8 build (0, -1, 0, 1). The early-out case form `if (EDC) { C58; return TTRUE; } if (!...) ...; break;` with one `return TTRUE` at the end places the shared `Unk7F1C0C58` call in the first case as in the original.
+- `Unk7F1C0358`: 11 ids share the timer test `!(E8424() <= 0) && !(Unk7F0E8438() <= E8424())` (the getter makes `m_fUnkC` load before the second inline); 0x9D/0x9E/0xA8 test the behaviour's `Unk7F111EDC`; each case calls `Unk7F1C0C58` itself. `Unk7F110898` is a free function of the boss (declared in ACrocker.h). Case 0xA4 re-reads the boss from `m_pUnk0C`.
+- `Unk7F113820` is `Unk7F1C0B78(m_pUnk18->GetCurrentTask())` and comes before `Unk7F1C1548`. A stripped `-1.0f` stand-in follows `Unk7F1C0358`.

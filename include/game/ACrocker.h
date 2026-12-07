@@ -142,4 +142,8 @@ public:
     TUINT8 m_aUnk684[0xC];                 // 0x684..0x68F
 };
 
+// The time limit of the stage-1 pattern: 11.5 at stage 2, else 8.5 (defined
+// in ACrocker's unit, used by ACrockerSchedule).
+TFLOAT Unk7F110898(const ACrocker *a_pBoss);
+
 #endif

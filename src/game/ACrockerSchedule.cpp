@@ -16,60 +16,10 @@ extern const TUnk7F1C2378Pair lbl_80197ECC[] __asm__("lbl_80197ECC");
 extern const TINT lbl_80197ED4[2] __asm__("lbl_80197ED4");
 extern const TINT lbl_80197EDC[1] __asm__("lbl_80197EDC");
 
-// The task tables for the fourteen schedules, in .rodata order.
-static const TUnk7F1C2378Pair s_aCrockerFallTasks[5] = {
-    {0x9A, 0.0f}, {0x9B, 1.0f}, {0xA4, 0.0f}, {0xA5, 0.0f}, {0xA6, 4.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerFallTasks2[3] = {
-    {0xA4, 0.0f}, {0xA5, 0.0f}, {0xA6, 4.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerSpawnTasks[2] = {
-    {0x9D, 0.0f}, {0xA2, 2.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerPattern3Tasks[2] = {
-    {0x9D, 0.0f}, {0xA0, 2.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerPattern1Tasks[8] = {
-    {0xA4, 0.0f}, {0xA7, 0.0f}, {0xA9, 0.0f}, {0xA7, 0.0f},
-    {0xA2, 2.0f}, {0xA9, 0.0f}, {0xA8, 0.0f}, {0x9E, 0.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerStage1Tasks[8] = {
-    {0xA4, 0.0f}, {0xA7, 0.0f}, {0xA2, 2.0f}, {0xA9, 0.0f},
-    {0xA7, 0.0f}, {0xA2, 2.0f}, {0xA9, 0.0f}, {0xA8, 0.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerRecoilTasks[2] = {
-    {7, 0.0f}, {9, 1.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerStage1Tasks2[2] = {
-    {0x9D, 0.0f}, {0xA0, 2.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerStage1Tasks3[6] = {
-    {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
-    {0x9D, 0.0f}, {0x9F, 3.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerStage2Tasks[6] = {
-    {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
-    {0x9D, 0.0f}, {0xA1, 2.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerStage2Tasks2[12] = {
-    {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
-    {0x9D, 0.0f}, {0x9F, 3.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
-    {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA1, 2.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerStage3Tasks[8] = {
-    {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
-    {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0x9F, 3.0f},
-};
-static const TUnk7F1C2378Pair s_aCrockerStage3Tasks2[2] = {
-    {0x9D, 0.0f}, {0xA0, 2.0f},
-};
 // The 13 interrupt ids the constructor registers (lbl_8007133C).
 static const TINT s_aCrockerInterruptTasks[13] = {
     0x90, 0x92, 0x93, 0x94, 0x95, 0x96, 0x97, 0x98, 0x99, 0x9A, 0x9B, 0x9C, 0x9D,
 };
-
-// The schedule names, each with its original label so that the compiler
-// emits one address per name (not a common .rodata base register).
 
 TClass *ACrockerSchedule::GetClass() const { return &ms_oClass; }
 TObject *ACrockerSchedule::CreateTObject() { return new ACrockerSchedule(); }
@@ -77,6 +27,54 @@ TObject *ACrockerSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pP
 
 void ACrockerSchedule::InitialiseClass()
 {
+    // The task tables of the fourteen schedules, in .rodata order.
+    static const TUnk7F1C2378Pair s_aCrockerFallTasks[5] = {
+        {0x9A, 0.0f}, {0x9B, 1.0f}, {0xA4, 0.0f}, {0xA5, 0.0f}, {0xA6, 4.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerFallTasks2[3] = {
+        {0xA4, 0.0f}, {0xA5, 0.0f}, {0xA6, 4.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerSpawnTasks[2] = {
+        {0x9D, 0.0f}, {0xA2, 2.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerPattern3Tasks[2] = {
+        {0x9D, 0.0f}, {0xA0, 2.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerPattern1Tasks[8] = {
+        {0xA4, 0.0f}, {0xA7, 0.0f}, {0xA9, 0.0f}, {0xA7, 0.0f},
+        {0xA2, 2.0f}, {0xA9, 0.0f}, {0xA8, 0.0f}, {0x9E, 0.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerStage1Tasks[8] = {
+        {0xA4, 0.0f}, {0xA7, 0.0f}, {0xA2, 2.0f}, {0xA9, 0.0f},
+        {0xA7, 0.0f}, {0xA2, 2.0f}, {0xA9, 0.0f}, {0xA8, 0.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerRecoilTasks[2] = {
+        {7, 0.0f}, {9, 1.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerStage1Tasks2[2] = {
+        {0x9D, 0.0f}, {0xA0, 2.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerStage1Tasks3[6] = {
+        {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
+        {0x9D, 0.0f}, {0x9F, 3.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerStage2Tasks[6] = {
+        {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
+        {0x9D, 0.0f}, {0xA1, 2.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerStage2Tasks2[12] = {
+        {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
+        {0x9D, 0.0f}, {0x9F, 3.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
+        {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA1, 2.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerStage3Tasks[8] = {
+        {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
+        {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0x9F, 3.0f},
+    };
+    static const TUnk7F1C2378Pair s_aCrockerStage3Tasks2[2] = {
+        {0x9D, 0.0f}, {0xA0, 2.0f},
+    };
+
     const char *pszFall = "Crocker_Fall";
     g_oUnkCrockerScheduleTable.m_iUnk0 = 0x90;
     g_oUnkCrockerScheduleTable.Get(0x90)->Unk7F1C27E4(0x90, s_aCrockerFallTasks, 5, TNULL, 0, pszFall);
@@ -232,72 +230,71 @@ TBOOL ACrockerSchedule::Unk7F1C0EC0(TINT a_iUnk)
 
 void ACrockerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    ACrocker *pBoss = (ACrocker *)((char *)m_pUnk0C - 0x10);
-    ACrockerBehaviour *pBehaviour = (ACrockerBehaviour *)m_pUnk20;
+    ACrocker *pBoss = (ACrocker *)((TUINT8 *)m_pUnk0C - 0x10);
 
     switch (a_iUnk) {
     case 9:
     case 0xF:
+    case 0x9B:
+    case 0x9C:
+    case 0x9F:
+    case 0xA0:
+    case 0xA1:
+    case 0xA2:
+    case 0xA3:
     case 0xA6:
     case 0xAA:
-        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
-            return;
-        if (m_pUnk18->m_fUnkC <= m_pUnk18->Unk7F0E8424())
-            return;
+        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+            Unk7F1C0C58(a_iUnk, TFALSE);
         break;
     case 0x9A:
-        if (m_pUnk18->Unk7F0E8424() <= 0.0f ||
-            m_pUnk18->m_fUnkC <= m_pUnk18->Unk7F0E8424()) {
-            if (m_pUnk18->m_fUnkC <= Unk7F110898())
-                return;
+        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
+            Unk7F1C0C58(a_iUnk, TFALSE);
+        } else {
+            TFLOAT fTime = m_pUnk18->m_fUnkC;
+            if (!(fTime <= Unk7F110898(pBoss)))
+                Unk7F1C0C58(a_iUnk, TFALSE);
         }
         break;
     case 0xA4:
-        if (pBoss->Unk7F10EBA8())
+        if (((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F10EBA8())
             Unk7F1C0C58(a_iUnk, TFALSE);
-        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
-            return;
-        if (m_pUnk18->m_fUnkC <= m_pUnk18->Unk7F0E8424())
-            return;
-        Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
+        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+            Unk7F1C0C58(a_iUnk, TFALSE);
+        break;
     case 0xA5:
         if (pBoss->Unk7F10EBC4())
+            Unk7F1C0C58(0xA5, TFALSE);
+        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
             Unk7F1C0C58(a_iUnk, TFALSE);
-        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
-            return;
-        if (m_pUnk18->m_fUnkC <= m_pUnk18->Unk7F0E8424())
-            return;
-        Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
+        break;
     case 0xA7:
         if (pBoss->Unk7F10F0B0())
+            Unk7F1C0C58(0xA7, TFALSE);
+        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
             Unk7F1C0C58(a_iUnk, TFALSE);
-        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
-            return;
-        if (m_pUnk18->m_fUnkC <= m_pUnk18->Unk7F0E8424())
-            return;
-        Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
+        break;
     case 0xA9:
         if (pBoss->Unk7F10F14C())
+            Unk7F1C0C58(0xA9, TFALSE);
+        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
             Unk7F1C0C58(a_iUnk, TFALSE);
-        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
-            return;
-        if (m_pUnk18->m_fUnkC <= m_pUnk18->Unk7F0E8424())
-            return;
-        Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
+        break;
+    case 0x9D:
+    case 0x9E:
     case 0xA8:
-        if (pBehaviour->Unk7F111EDC())
+        if (((ACrockerBehaviour *)m_pUnk20)->Unk7F111EDC())
             Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
+        break;
     default:
         AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
-        return;
+        break;
     }
-    Unk7F1C0C58(a_iUnk, TFALSE);
 }
+
+// Stand-in for a removed function whose -1.0f constant stays in the
+// original's .rodata after this function's constants.
+static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
 void *ACrockerSchedule::Unk7F1C1D6C(TINT a_iUnk)
 {
@@ -309,14 +306,14 @@ void *ACrockerSchedule::Unk7F1C1D6C(TINT a_iUnk)
     return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
 }
 
-TBOOL ACrockerSchedule::Unk7F1C1548(TINT a_iUnk)
-{
-    return AEnemySchedule::Unk7F1C1548(a_iUnk);
-}
-
 void ACrockerSchedule::Unk7F113820()
 {
     Unk7F1C0B78(m_pUnk18->GetCurrentTask());
+}
+
+TBOOL ACrockerSchedule::Unk7F1C1548(TINT a_iUnk)
+{
+    return AEnemySchedule::Unk7F1C1548(a_iUnk);
 }
 
 TClass ACrockerSchedule::ms_oClass("ACrockerSchedule", &AEnemySchedule::ms_oClass,
