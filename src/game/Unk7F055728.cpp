@@ -542,7 +542,7 @@ void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
 
 void Unk7F1D8CD0(void *a_pThis) __asm__("Unk7F1D8CD0__12TUnk80195D30");
 void Unk7F05FE2C(TUnk7F05EF50 *a_pThis) __asm__("Unk7F05FE2C__12TUnk7F05EF50");
-void Unk7F21F6E0(void *a_pThis) __asm__("fn_7F21F6E0");
+void Unk7F21F6E0(void *a_pThis) __asm__("Unk7F21F6E0__12TUnk7F21D4E8");
 void Unk7F05A07C(TUnk80195870 *a_pThis) __asm__("fn_7F05A07C");
 void Unk7F0587AC(TUnk7F057970 *a_pThis) __asm__("fn_7F0587AC");
 extern void *lbl_80195D30 __asm__("lbl_80195D30");

@@ -128,6 +128,27 @@ public:
             DeleteHead();
     }
 
+    // Moves every node of a_rList to the end of this list (OpenBarnyard's;
+    // the three nodes are read before the empty test, fn_7F21F6E0).
+    void InsertListTail(TNodeList &a_rList)
+    {
+        T *pFirst = a_rList.m_oRoot.m_pNext;
+        T *pTail = m_oRoot.m_pPrev;
+        T *pLast = a_rList.m_oRoot.m_pPrev;
+        if (a_rList.IsEmpty())
+            return;
+        for (Iterator it = pFirst; it != a_rList.End(); it++)
+            it->SetList(this);
+        m_iCount += a_rList.m_iCount;
+        pTail->m_pNext = pFirst;
+        pFirst->m_pPrev = pTail;
+        pLast->m_pNext = static_cast<T *>(&m_oRoot);
+        m_oRoot.m_pPrev = pLast;
+        a_rList.m_iCount = 0;
+        a_rList.m_oRoot.m_pPrev = static_cast<T *>(&a_rList.m_oRoot);
+        a_rList.m_oRoot.m_pNext = static_cast<T *>(&a_rList.m_oRoot);
+    }
+
     void InsertHead(T *a_pNode) { InsertAfter(End(), a_pNode); }
     void InsertTail(T *a_pNode) { InsertBefore(End(), a_pNode); }
 

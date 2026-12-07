@@ -16593,3 +16593,14 @@ original's order. Not changed:
   `TFLOAT fT = TMath::Min(fProgress, 1.0f);` computed first; the car-shrink
   test compares `*pModel->Unk7F05BBD0()` with `*(const TString8 *)
   s_strCarShrink.m_oString`.
+- Particle manager (`game/Unk7F21C73C.cpp`): the update `Unk7F21F6E0`, the
+  effect stepper `Unk7F21F4E0` and the quad-corner setup `Unk7F21D60C` match.
+  The update works out each effect's particle count from its distance to
+  the camera and then throws it away (it passes `V2()`, the most): the
+  original keeps the second `V3()` call and the `fcmpu` against 2^31 of the
+  unsigned conversion, which only an assignment to a variable that is then
+  overwritten reproduces (an unused local drops it all). The final splice
+  of the new effects' list is OpenBarnyard's `TNodeList::InsertListTail`
+  (now in `include/toshi/TNodeList.h`), with the three nodes read before
+  the empty test. `TUnkFxObjC`'s slots 1-8 and 13-14 got their real
+  signatures (slot 2 is not the destructor: it is called with no flag).

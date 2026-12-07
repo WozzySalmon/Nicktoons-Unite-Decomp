@@ -62,6 +62,13 @@ public:
     class TUnk7F05A510 *Unk7F21D2C8(class ASysMaterial **a_ppMaterial, const TCHAR *a_szName);
     // Adds a_fDelta to the time at 0x150 and returns 1 (fn_7F21F4C8).
     TINT Unk7F21F4C8(TFLOAT a_fDelta);
+    // Steps the running effects by that time and clears it (returns 1).
+    TINT Unk7F21F4E0();
+    // The update: the view planes, the running effects' particle counts by
+    // their distance from the camera, then their batches.
+    void Unk7F21F6E0();
+    // Turns the quad's half sizes to the view and sets its four corners.
+    void Unk7F21D60C();
     // Sets the four tuning words after the manager's singleton (fn_7F21F6BC).
     void Unk7F21F6BC(TINT a_iUnk) __asm__("fn_7F21F6BC");
     // Loads an effect file and the library inside it (fn_7F21DF2C); the
@@ -97,13 +104,17 @@ public:
     TNodeList<TUnkFxNodeD> m_oListD68;     // 0x68
     TUnkFxZero m_oUnk78;                   // 0x78
     TUINT8 m_aUnk7C[4];
-    TVector4 m_avUnk80[6];                 // 0x80: the six axis directions
-    TUINT8 m_aUnkE0[0x10];
+    // 0x80: the six axis directions, then each frame the view's planes
+    // turned around (fn_7F21F6E0).
+    TVector4 m_avUnk80[6];
+    TINT m_iPlaneCount;                    // 0xE0
+    TUINT8 m_aUnkE4[0xC];
     TVector4 m_vUnkF0;   // 0xF0: the four corners of a flat particle
     TVector4 m_vUnk100;  // 0x100
     TVector4 m_vUnk110;  // 0x110
     TVector4 m_vUnk120;  // 0x120
-    TUINT8 m_aUnk130[0x20];
+    TVector4 m_vUnk130;  // 0x130: the quad's half width and half height
+    TVector4 m_vUnk140;  // 0x140: along the view (fn_7F21D60C)
     TFLOAT m_fUnk150;    // 0x150
     TUINT8 m_aUnk154[0xC];
 

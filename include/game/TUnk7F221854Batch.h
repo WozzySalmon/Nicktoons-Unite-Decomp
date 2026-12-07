@@ -40,6 +40,8 @@ struct TUnk7F221854Batch {
     // first and last vertex doubled) and returns how many it wrote.
     TUINT16 Unk7F21C12C(TUINT a_uiQuads);
 
+    // TTRUE while a mesh is locked.
+    TBOOL HasMesh() const { return m_pMesh != TNULL; }
     // The mesh index of vertex a_uiVertex of this batch.
     TUINT GetMeshVertex(TUINT16 a_uiVertex) const { return a_uiVertex + m_uiNumVertices; }
     // Points index a_iIndex at vertex a_uiVertex of this batch.

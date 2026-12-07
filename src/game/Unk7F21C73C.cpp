@@ -26,6 +26,11 @@
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F218C84.h"
+#include "game/TUnk7F221854Batch.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TRenderContext.h"
+#include "game/AFreeCamera.h"
+#include "game/AApplication.h"
 
 
 // ---- The particle effect manager (TUnk7F21D4E8) ----
@@ -94,23 +99,33 @@ public:
     TNodeList<TUnkFxNodeC> m_oListC; // 0x20
     TNodeList<TUnkFxNodeE> m_oListE; // 0x30
 };
+class TUnkFxObjD;
 class TUnkFxObjC {
 public:
-    TUINT8 m_aData[0x2C];
+    TUINT8 m_aData[0x10];
+    TVector4 m_vPosition;    // 0x10
+    TUINT8 m_aUnk20[0x4];
+    TUnkFxObjD *m_pOwner;    // 0x24
+    TUINT8 m_aUnk28[0x4];
     virtual void V0();
-    virtual void V1();
-    virtual ~TUnkFxObjC();
-    virtual void V3();
-    virtual void V4();
+    // Gives a_iCount particles to the effect's batch.
+    virtual void V1(TINT a_iCount);
+    // The most and the fewest particles the effect draws.
+    virtual TUINT V2();
+    virtual TUINT V3();
+    virtual void V4(TINT a_iCount);
     virtual void V5();
-    virtual void V6();
+    // How fast the effect thins out with the distance (squared) from the camera.
+    virtual TFLOAT V6();
     virtual void V7();
-    virtual void V8();
+    // TFALSE while the effect is not drawn.
+    virtual TBOOL V8();
     virtual void V9();
     virtual void V10();
     virtual void V11();
     virtual void V12();
-    virtual void V13();
+    // Steps the effect by a_fTime; TFALSE once it has finished.
+    virtual TBOOL V13(TFLOAT a_fTime);
     virtual void V14();
     virtual void V15();
     virtual void V16();
@@ -139,7 +154,7 @@ class TUnkFxNodeD : public TNodeList<TUnkFxNodeD>::TNode {
 public:
     ~TUnkFxNodeD();
     TString8 m_strName;   // 0xC
-    TUINT8 m_aData[0x70 - 0xC - sizeof(TString8)];
+    TUnk7F221854Batch m_oBatch; // 0x18
     TUnkFxObjD *m_pObj;   // 0x70
     TUnkFxRef *m_pRef;    // 0x74
 };
@@ -405,6 +420,114 @@ void TUnk7F21D4E8::Unk7F21FB20()
         Unk7F21D598(m_oListC44.RemoveHead());
     while (!m_oListC34.IsEmpty())
         Unk7F21D598(m_oListC34.RemoveHead());
+}
+
+// Steps every running effect by the time gathered since the last call and
+// takes the finished ones back into their home lists.
+TINT TUnk7F21D4E8::Unk7F21F4E0()
+{
+    if (m_fUnk150 == 0.0f)
+        return 1;
+    if (m_oListC34.Count() <= 0) {
+        m_fUnk150 = 0.0f;
+        return 1;
+    }
+    TNodeList<TUnkFxNodeC>::Iterator it = m_oListC34.Begin();
+    TNodeList<TUnkFxNodeC>::Iterator next;
+    for (; it != m_oListC34.End(); it = next) {
+        next = it;
+        next++;
+        if (!it->m_pObj->V13(m_fUnk150)) {
+            TUnkFxNodeC *pNode = it;
+            m_oListC34.Remove(pNode);
+            Unk7F21D598(pNode);
+        }
+    }
+    for (it = m_oListC44.Begin(); it != m_oListC44.End(); it = next) {
+        next = it;
+        next++;
+        if (!it->m_pObj->V13(m_fUnk150)) {
+            TUnkFxNodeC *pNode = it;
+            m_oListC44.Remove(pNode);
+            Unk7F21D598(pNode);
+        }
+    }
+    m_fUnk150 = 0.0f;
+    return 1;
+}
+
+// Turns the quad's half width and half height to face the view and sets
+// the four corner offsets of a flat particle from them.
+void TUnk7F21D4E8::Unk7F21D60C()
+{
+    TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    m_vUnk130.Set(0.5f, 0.0f, 0.0f, 1.0f);
+    m_vUnk140.Set(0.0f, 0.5f, 0.0f, 1.0f);
+    const TMatrix44 &rMatrix = TRenderInterface::ms_pSingleton->GetCurrentContext()->GetViewWorldMatrix();
+    TMatrix44::RotateVector(m_vUnk130, rMatrix, m_vUnk130);
+    TMatrix44::RotateVector(m_vUnk140, rMatrix, m_vUnk140);
+    m_vUnk110 = m_vUnk140 - m_vUnk130;
+    m_vUnk120 = m_vUnk140 + m_vUnk130;
+    m_vUnkF0 = TVector4::VEC_ZERO - m_vUnk140 - m_vUnk130;
+    m_vUnk100 = m_vUnk130 - m_vUnk140;
+}
+
+// The update: steps the effects, turns the view's planes around, sets each
+// drawn effect's particle count, lets the definitions' effects add to their
+// batches and draws those, then moves the new effects to the running list.
+void TUnk7F21D4E8::Unk7F21F6E0()
+{
+    Unk7F21F4E0();
+    Unk7F21D60C();
+    TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    m_iPlaneCount = 6;
+    pContext->GetWorldPlanes((TPlane *)m_avUnk80, 6);
+    for (TINT i = 0; i < m_iPlaneCount; i++) {
+        TVector4 &rPlane = m_avUnk80[i];
+        rPlane.x = -rPlane.x;
+        rPlane.y = -rPlane.y;
+        rPlane.z = -rPlane.z;
+        rPlane.w = -rPlane.w;
+    }
+    TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+    TFLOAT fFull = lbl_80195DF8;
+    TFLOAT fScale = 1.0f / fFull;
+    TNodeList<TUnkFxNodeC>::Iterator it;
+    for (it = m_oListC34.Begin(); it != m_oListC34.End(); it++) {
+        TUnkFxObjC *pObj = it->m_pObj;
+        if (!pObj->V8()) {
+            pObj->V4(0);
+            continue;
+        }
+        TFLOAT fNear = 1.0f - TVector4::DistanceSq(vCamera, pObj->m_vPosition) * pObj->V6();
+        // The count by distance is worked out and then thrown away: every
+        // effect gets its most particles (the original keeps the unused
+        // conversion's range test).
+        TUINT uiCount;
+        if (!(fNear < 0.0f)) {
+            TFLOAT fRange = pObj->V2() - pObj->V3();
+            if (!(fNear < fFull))
+                fNear = 1.0f;
+            else
+                fNear *= fScale;
+            uiCount = pObj->V3() + (TUINT)(fNear * fRange);
+        }
+        uiCount = pObj->V2();
+        pObj->V4(uiCount);
+        if (it->m_pObj->m_pOwner)
+            pObj->V1(uiCount);
+    }
+    TNodeList<TUnkFxNodeD>::Iterator itD;
+    TNodeList<TUnkFxNodeC>::Iterator itC;
+    for (itD = m_oListD68.Begin(); itD != m_oListD68.End(); itD++) {
+        for (itC = m_oListC34.Begin(); itC != m_oListC34.End(); itC++) {
+            if (itD->m_pObj == itC->m_pObj->m_pOwner)
+                itC->m_pObj->V14();
+        }
+        if (itD->m_oBatch.HasMesh() == TTRUE)
+            itD->m_oBatch.Unk7F21C080();
+    }
+    m_oListA14.InsertListTail(m_oListA4);
 }
 
 AParticle *TUnk7F21D4E8::Unk7F21FC34()
