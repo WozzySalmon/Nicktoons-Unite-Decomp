@@ -113,6 +113,7 @@ public:
 // the HUD manager's constructor into blocks.
 struct TUnk80195DE0Icon {
     TUnk80195DE0Icon() {}
+    TUnk80195DE0Icon(TINT a_iKey) : m_iKey(a_iKey) {}
     TUnk80195DE0Icon(TINT a_iKey, const TCHAR *a_szName) : m_iKey(a_iKey), m_szName(a_szName) {}
     ~TUnk80195DE0Icon() {}
 

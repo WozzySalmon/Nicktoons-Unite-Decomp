@@ -589,10 +589,8 @@ TBOOL TUnk80195DE0::Unk7F20A7EC()
 // iterators differently (see docs/unit_notes.md).
 TUnk7F2AECAC *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
 {
-    TUnk80195DE0Icon oKey;
-    oKey.m_iKey = a_iKey;
     TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator itEnd = m_oUnk04.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator it = m_oUnk04.Find(oKey);
+    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator it = m_oUnk04.Find(TUnk80195DE0Icon(a_iKey));
     if (it.Index() != itEnd.Index())
         return T2GUITextureSectionManager::GetTextureSection(it->m_szName);
     return TNULL;

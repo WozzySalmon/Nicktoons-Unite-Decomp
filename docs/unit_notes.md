@@ -19549,3 +19549,9 @@ copies differ and are not merged (75-85 instructions).
   the original's frame also has the end iterator first (0x8), a second
   iterator at 0x10 and the key at 0x18; declaring `itEnd` before the key
   reproduces that layout but scores lower (90% vs 94%) without the register.
+
+- Unk7F202744 `TUnk80195DE0::Unk7F20992C`: building the key as a temporary
+  (`Find(TUnk80195DE0Icon(a_iKey))`, int constructor) gives the original's
+  `addi r4,r1,..` key register (94.34% -> 94.39%). The key and return slots
+  are still swapped. The same change on the `Icon2` lookups (fn_7F209A9C,
+  fn_7F209C0C) drops them from 94.3% to 90.0%, so they keep a named key.
