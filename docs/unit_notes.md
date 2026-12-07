@@ -19118,3 +19118,14 @@ copies differ and are not merged (75-85 instructions).
   original strength-reduces `i * 8` into its own register and keeps
   `&vDirection` in `r28`; neither changed with a signed counter, the
   entity type, `GetTranslation()` or the `iHits++` position.
+
+### AZombieBase fn_7F1A5914 and fn_7F1A4A48 (near misses)
+- fn_7F1A5914: `GetTranslation() + vForward +/- vSide` (85 -> 10 off). The
+  rest is the same as APhaseSoldier `Unk7F0EC274`: when the sum is copied
+  into the argument temporary, the original holds x in `r29` and w in `r0`,
+  ours the other way round. Other `operator+` bodies (constructor return,
+  `Set`, copy then `+=`) are worse.
+- fn_7F1A4A48: 2 off. The original sets `szPickupType = 0` with its own
+  `li r0,0`; ours reuses the saved zero of the unused `TPString8` (`r29`).
+  Moving the declaration (before the string, outside the block) doesn't
+  change it.

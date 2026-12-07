@@ -346,14 +346,14 @@ void AZombieBase::Unk7F1A5914()
     vSide.Multiply(0.5f);
 
     AGhost *pGhost = (AGhost *)TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
-        0x10, m_vTranslation + vForward + vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
+        0x10, GetTranslation() + vForward + vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
     if (pGhost != TNULL) {
         pGhost->m_pUnk42C = this;
         Unk7F1A5F18(pGhost);
     }
     if (Unk7F1A58D0()) {
         pGhost = (AGhost *)TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
-            0x10, m_vTranslation + vForward - vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
+            0x10, GetTranslation() + vForward - vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
         if (pGhost != TNULL) {
             pGhost->m_pUnk42C = this;
             Unk7F1A5F18(pGhost);
