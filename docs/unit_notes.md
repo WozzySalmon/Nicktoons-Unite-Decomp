@@ -18576,3 +18576,8 @@ copies differ and are not merged (75-85 instructions).
   (`s_aAPlayerBehaviourList`, was `lbl_80127998`) is defined after
   `ms_oClass` (the unit's .bss is the class, then the list), and the unused
   `s_oAPlayerBehaviourEndNode` the draft had is gone.
+- `TUnk7F0B2034`'s constructor verified: `m_fUnkFD4` starts at the shared
+  `.sdata2` FLT_MAX `lbl_801984EC` (an `extern const`, as in ADanny and
+  others), not a local static; the `const` load lets the scheduler place it
+  after the first stores. The unit's own `s_fAPlayerBehaviourMaxDistance`
+  copy is gone.

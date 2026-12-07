@@ -58,7 +58,8 @@ static TFLOAT s_fAPlayerBehaviourAccel = 3.0f;
 static TFLOAT s_fAPlayerBehaviourCloseRange = 1.2f;
 static TFLOAT s_fAPlayerBehaviourSearchRange = 5.0f;
 static TINT s_iAPlayerBehaviourMaxNodes = 20;
-static TFLOAT s_fAPlayerBehaviourMaxDistance = 3.402823466e38f;
+// FLT_MAX, in .sdata2 (another unit's constant).
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 static TINT s_iAPlayerBehaviourNoHealth = 0x7FFFFFFF;
 
 // Functions of other units, named after their addresses.
@@ -678,7 +679,7 @@ void APlayerBehaviour::Unk8()
 
 TUnk7F0B2034::TUnk7F0B2034()
     : m_pUnkFAC(TNULL), m_pUnkFB0(TNULL), m_pUnkFB4(TNULL), m_bUnkFB8(0), m_bUnkFBC(0), m_pUnkFD0(TNULL),
-      m_fUnkFD4(s_fAPlayerBehaviourMaxDistance)
+      m_fUnkFD4(lbl_801984EC)
 {
 }
 
@@ -701,7 +702,7 @@ void TUnk7F0B2034::Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, AN
     }
     m_pUnkFB4 = a_pBehaviour;
     m_pUnkFB0 = a_pOwner;
-    m_fUnkFD4 = s_fAPlayerBehaviourMaxDistance;
+    m_fUnkFD4 = lbl_801984EC;
     m_pUnkFD0 = TNULL;
     m_bUnkFBC = 0;
     m_bUnkFB8 = 1;
