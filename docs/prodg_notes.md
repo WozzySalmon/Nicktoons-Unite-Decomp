@@ -339,6 +339,12 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   (`case A: case B: ... return TFALSE;`) becomes one range node that counts
   twice, which moves the split point; at a leaf whose lower bound is already
   known it is tested with a single `cmpwi` (PPropertyWriter::PutToken).
+- **Case labels on `default:` are dropped:** `case 2: case 400: default:`
+  compiles as if the cases were not there. When the original tests values
+  whose branch lands in the default's code anyway (`cmpwi r29, -0x7d0;
+  b .L_default`), those cases had their own body, identical to the
+  default's; cross-jumping merges the two bodies afterwards, but the compares
+  stay (the message box's `SetText` in game/Unk7F202744.cpp).
 - **A member reloaded in a long `if` chain:** CSE follows a limited number of
   branches, so a chain of `if (m_pType == X) return ...;` tests reloads
   `m_pType` partway down. Writing a group as separate `if`s with the same
