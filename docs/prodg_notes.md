@@ -1882,6 +1882,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 ## Struct copies into locals, and loop counters
 
+- **A nested plain struct member is block-copied.** The implicit copy
+  constructor copies scalar members one at a time (load, store, load,
+  store) but a plain struct member as a block (all its loads, then all its
+  stores). Three loads in a row before their stores mean those fields are
+  one struct member (game/Unk7F1D9410.cpp's `TUnk7F1D8D04::m_oLink`).
 - **Copy-initialising a local struct from a reference stores through the
   local's address.** `TVector3 v = m.AsBasisVector4(i).AsVector3();` (the
   implicit copy constructor, so `&v` is taken) copies the first word to
