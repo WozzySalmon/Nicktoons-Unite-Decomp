@@ -16502,3 +16502,21 @@ original's order. Not changed:
   `Unk7F165860` (4: the scatter call's arguments are set r3 first in the
   original), `Unk7F0846A4` (10: the original puts the shared `return
   TFALSE` block before the last `return TTRUE`).
+
+### APropInteractable (game/Unk7F1617F0.cpp): explosion effects, random animations, ten renames
+- `Unk7F166D54` (the destruction effects) verifies. The four explosion
+  positions come from `m_aiBones34C` (a bone index, or -1 for the prop's own
+  translation), and `m_iUnk348` (the material) picks the effect. The
+  material-8 case (Doomsday trooper explosion) must hold the effect manager in
+  a local (`TUnk80195DB8 *pEffects = ms_pSingleton;`) before calling
+  `Unk7F0847A8()`: the original loads the singleton first, which gives an
+  8-byte larger frame and every register shifted by one; calling through
+  `ms_pSingleton->` directly gives 95 differences.
+- `m_aAnimations2DC` is a `T2Array<TPString8, 5>` (base-register `lwzx`
+  indexing). `Unk7F164960` (random animations) differs only in one `$$`: the
+  `""` it assigns lives in this unit's `.rodata`, which the unit doesn't own yet.
+- `Unk7F08479C` (base-inline form, 67 differ): the original shares one
+  register between the temporaries' zero and something else; left NonMatching.
+- Renamed after verifying: `Unk7F165A68`, `Unk7F166A9C`, `Unk7F166C10`,
+  `Unk7F166D54`, `Unk7F167048`, `Unk7F167690`, `Unk7F16770C`, `Unk7F167CCC`,
+  and `TUnk7F168320::Unk5`/`Unk7` (the header labels were removed).

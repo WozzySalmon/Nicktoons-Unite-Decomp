@@ -9,6 +9,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 #include "toshi/TRef.h"
+#include "toshi/T2Array.h"
 
 class TUnk7F022F6C;
 class TUnk7F069E78;
@@ -125,28 +126,28 @@ public:
     void Unk7F165860(TINT a_iUnk) __asm__("fn_7F165860");
     // Plays the named animation (when the name isn't empty) and keeps its
     // length; a prop at rest goes to state 8.
-    void Unk7F165A68(TPString8 a_strName) __asm__("fn_7F165A68");
+    void Unk7F165A68(TPString8 a_strName);
     void Unk7F165B34();
     void Unk7F165B70();
     void Unk7F165CB4();
     TINT Unk7F1666A0();
     void Unk7F1669A0();
     // The index of a size name ("Small", "Medium", "Large"; 0 if none).
-    TINT Unk7F166A9C(const TCHAR *a_szName) __asm__("fn_7F166A9C");
+    TINT Unk7F166A9C(const TCHAR *a_szName);
     void Unk7F166B04();
-    void Unk7F166C10() __asm__("fn_7F166C10");
-    void Unk7F166D54() __asm__("fn_7F166D54");
+    void Unk7F166C10();
+    void Unk7F166D54();
     void Unk7F1670AC() __asm__("fn_7F1670AC");
     // Sets m_iUnk348 to the index of a material name ("default", "barrel",
     // "wood", ...).
-    void Unk7F167048(const TCHAR *a_szName) __asm__("fn_7F167048");
-    TFLOAT Unk7F167690() __asm__("fn_7F167690");
+    void Unk7F167048(const TCHAR *a_szName);
+    TFLOAT Unk7F167690();
     // TTRUE when nothing collides at the prop's position.
-    TBOOL Unk7F16770C() __asm__("fn_7F16770C");
+    TBOOL Unk7F16770C();
     // The snap-to prop (APropSnapTo) in reach of the entity at 0x184, if any.
     ANTWorldEntity *Unk7F167B6C() __asm__("fn_7F167B6C");
     // TTRUE when a_rcPos is inside the box a_rcCentre +- a_rcExtent.
-    TBOOL Unk7F167CCC(const TVector4 &a_rcPos, const TVector4 &a_rcCentre, const TVector4 &a_rcExtent) __asm__("fn_7F167CCC");
+    TBOOL Unk7F167CCC(const TVector4 &a_rcPos, const TVector4 &a_rcCentre, const TVector4 &a_rcExtent);
     TVector4 m_vUnk170; // 0x170
     TFLOAT m_fUnk180; // 0x180, "ObjectWeight"
     ANTWorldEntity *m_pUnk184; // 0x184
@@ -204,7 +205,7 @@ public:
     TFLOAT m_fUnk2D0; // 0x2D0, "MinRandomAnimTime"
     TFLOAT m_fUnk2D4; // 0x2D4, "InitialDelayRandomAnim"
     TINT m_iUnk2D8; // 0x2D8
-    TPString8 m_aAnimations2DC[5]; // 0x2DC..0x2EF, "RandomAnimations"
+    T2Array<TPString8, 5> m_aAnimations2DC; // 0x2DC..0x2EF, "RandomAnimations"
     TUnk7F022F6C *m_apAnimations2F0[5]; // 0x2F0..0x303: built from m_aAnimations2DC
     TUnk7F022F6C *m_pAnimation304; // 0x304
     TFLOAT m_fUnk308; // 0x308: ghost alpha timer
@@ -217,9 +218,9 @@ public:
     TUnk7F022F6C *m_pAnimation33C; // 0x33C
     TINT m_iUnk340; // 0x340, "AnimationOnTouch"
     TINT m_iUnk344; // 0x344, "AnimationOnTrigger"
-    TINT m_iUnk348; // 0x348
-    TUINT8 m_aUnk34C[0x10]; // 0x34C..0x35B: the four explosion bone indices
-    TINT m_iUnk35C; // 0x35C, "ExplosionType"
+    TINT m_iUnk348; // 0x348: the material (Unk7F167048); picks the explosion effect
+    TINT m_aiBones34C[4]; // 0x34C..0x35B: the explosion bone indices (-1: the prop's position)
+    TINT m_iUnk35C; // 0x35C: the number of explosions
     TINT m_iUnk360; // 0x360
     TUINT8 m_aUnk364[0xC]; // 0x364..0x36F
 };

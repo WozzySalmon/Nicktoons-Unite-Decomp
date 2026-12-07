@@ -16,8 +16,8 @@ public:
     {
     }
 
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("fn_7F168398");
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("fn_7F168354");
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity);
     virtual ~TUnk7F168320(); // in game/Unk7F1617F0.cpp
 
     APropPickupable *m_pOwner; // 0x4

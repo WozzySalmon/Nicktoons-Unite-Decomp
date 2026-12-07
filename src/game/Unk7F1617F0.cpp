@@ -17,6 +17,9 @@
 #include "game/TUnk7F14A874.h"
 #include "game/Unk7F1AA84C.h"
 #include "game/TUnk80197CFC.h"
+#include "game/ARandom.h"
+#include "game/TUnk80195DB8.h"
+#include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk7F068444.h"
@@ -37,6 +40,10 @@ extern const TVector4 lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern TPString8 lbl_8012B35C __asm__("lbl_8012B35C");
 extern TPString8 lbl_8012B368 __asm__("lbl_8012B368");
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
+extern TPString8 lbl_80196F64 __asm__("lbl_80196F64");
+extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
 
 
 // Helpers in other units (names from their addresses).
@@ -466,9 +473,14 @@ TBOOL APropInteractable::Unk7F167960(TObject *a_pObject, TUnk7F153840Vector *a_p
     }
     return bFound;
 }
+// (Not matched: the original keeps the flag in the register that holds the
+// temporaries' zero.)
 TFLOAT APropInteractable::Unk7F08479C()
 {
-    // Not decompiled yet: the original is 0x148 bytes.
+    TBOOL bExtra = (TPString8(m_strUnkB4) == lbl_8012B35C || TPString8(m_strUnkB4) == lbl_8012B368) && m_iUnk200 == 3;
+    if (!bExtra)
+        return ANTWorldEntity::Unk7F08479C();
+    return ANTWorldEntity::Unk7F08479C() + 0.5f;
 }
 
 void APropInteractable::Unk7F165CB4()
@@ -736,5 +748,72 @@ void APropInteractable::Unk84(TINT a_iUnk)
     } else {
         m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         m_iUnk24 = TUnk80197CFC::ms_iFlags & ~0x10;
+    }
+}
+
+// Plays one of the random animations when its timer runs out.
+void APropInteractable::Unk7F164960(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk2BC <= 0)
+        return;
+    m_fUnk2D4 -= a_fDeltaTime;
+    if (m_fUnk2D4 >= 0.0f)
+        return;
+    m_fUnk2B8 -= a_fDeltaTime;
+    if (m_fUnk2B8 > 0.0f)
+        return;
+    if (m_strUnk2C0.Length() == 0) {
+        TINT iIndex = Unk7F1AAE10(0, m_iUnk2BC);
+        if (m_pAnimD0->Unk7F020C54(
+                TPString8::Create(TUnk80196050::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex]))) {
+            if (m_pAnimD0->PlayAnimation(
+                    TPString8::Create(TUnk80196050::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex])))
+                m_strUnk2C0 = *(const TString8 *)m_aAnimations2DC[iIndex];
+        }
+    } else {
+        if (!m_pAnimD0->Unk7F020ECC(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_strUnk2C0)))
+            return;
+        m_strUnk2C0 = "";
+        TFLOAT fDelay = m_fUnk2D0;
+        ARandom::GetSingleton()->m_oRandom.RandRaw();
+        m_fUnk2B8 = fDelay;
+        if (m_pAnimD0->Unk7F020C54(m_strUnkEC))
+            m_pAnimD0->PlayAnimation(m_strUnkEC);
+    }
+}
+
+// Plays the destruction effects at the explosion bones.
+void APropInteractable::Unk7F166D54()
+{
+    TVector4 avPositions[4];
+    TMatrix44 oBone;
+    for (TINT i = 0; i < m_iUnk35C; i++) {
+        if (m_aiBones34C[i] != -1) {
+            m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aiBones34C[i], oBone);
+            avPositions[i] = oBone.GetTranslation();
+        } else {
+            avPositions[i] = m_vTranslation;
+        }
+    }
+    for (TINT i = 0; i < m_iUnk35C; i++) {
+        switch (m_iUnk348) {
+        case 1:
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
+            break;
+        case 5:
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F64, avPositions[i], TVector4::VEC_NEGY, 1);
+            break;
+        case 8:
+            {
+                TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
+                pEffects->Unk7F1FF90C(Unk7F0847A8(), lbl_80196F18, lbl_80196F14,
+                    TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
+                    TVector4(0.992157f, 0.55686f, 0.298039f, 1.0f), 1, 0.75f);
+            }
+            break;
+        default:
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
+            break;
+        }
     }
 }
