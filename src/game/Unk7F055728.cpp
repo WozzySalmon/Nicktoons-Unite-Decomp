@@ -1499,19 +1499,19 @@ void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderG
 // up to the first underscore, at most 8 characters.
 void TUnk7F05ABDC::Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut)
 {
+    TINT iFound = 0;
     TString8 oPath(a_rPath, TNULL);
     if (oPath.Length() > 8) {
-        TINT iFound = 0;
         TINT iSlash;
         do {
             iSlash = iFound;
-            iFound = oPath.Find("\\", iSlash + 1);
+            iFound = oPath.Find('\\', iSlash + 1);
         } while (iFound >= 0);
-        TINT iStart = iSlash;
+        iFound = iSlash;
         do {
-            iSlash = iStart;
-            iStart = oPath.Find('/', iSlash + 1);
-        } while (iStart >= 0);
+            iSlash = iFound;
+            iFound = oPath.Find('/', iSlash + 1);
+        } while (iFound >= 0);
         if (iSlash < 0 || iSlash >= oPath.Length() - 1)
             iSlash = 0;
         TINT iFirst = iSlash + 1;
@@ -1553,22 +1553,21 @@ TManagedModel *TUnk7F05ABDC::Unk7F05B034(const TString8 &a_rPath)
         oFile.MakeLower();
         if (oFile.Find(".trb", 0) < 0)
             oFile.Concat(".trb", -1);
-        pModel->Create(oFile);
+        pModel->Create(oFile.m_pBuffer);
     }
     return pModel;
 }
 
 // The vtable-less base of the reference vector (0x14 + 0x14 is its vptr).
 TUnk7F05ABDC::TUnk7F05ABDC(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rName)
-    : m_oName(a_rName, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
+    : m_iUnk00(lbl_80195878), m_pModel(TNULL), m_oName(a_rName, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
 {
-    m_iUnk00 = lbl_80195878;
-    m_iUnk4C = a_iFromFile;
-    m_iUnk50 = a_iFromFile;
     m_vUnk2C = TVector3::VEC_ZERO;
     m_vUnk38 = TVector3::VEC_ZERO;
     m_pCollision = TNULL;
     m_iUnk48 = 0;
+    m_iUnk4C = a_iFromFile;
+    m_iUnk50 = a_iFromFile;
     if (a_iFromFile == 0) {
         m_pModel = Unk7F05B034(a_rPath);
     } else {
@@ -1593,15 +1592,14 @@ void TUnk7F05ABDC::Unk7F05AF0C()
 // Another constructor: the name is the path and the model comes from
 // fn_7F05AFAC.
 TUnk7F05ABDC::TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath)
-    : m_oName(a_rPath, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
+    : m_iUnk00(lbl_80195878), m_pModel(TNULL), m_oName(a_rPath, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
 {
-    m_iUnk00 = lbl_80195878;
     m_vUnk2C = TVector3::VEC_ZERO;
     m_vUnk38 = TVector3::VEC_ZERO;
-    m_iUnk50 = 0;
     m_pCollision = TNULL;
     m_iUnk48 = 0;
     m_iUnk4C = 0;
+    m_iUnk50 = 0;
     m_pModel = Unk7F05AFAC(a_pFile, a_rPath);
     lbl_80195878++;
     Unk7F05AF44();
@@ -1620,32 +1618,32 @@ TBOOL TUnk7F05ABDC::Unk7F05AF44()
 // Updates and draws every instance of the model.
 void TUnk7F05ABDC::Unk7F05B5C0(TFLOAT a_fDeltaTime)
 {
-    for (TINT i = 0; i < m_oRefs.m_iNumElements; i++) {
-        AModelInstance *pInstance = m_oRefs[i];
-        ((TUnk7F2A40E0 *)pInstance->m_pUnk04)->Update(a_fDeltaTime);
-        pInstance->Unk7F05D900(a_fDeltaTime);
+    RefVector::Iterator itEnd = m_oRefs.End();
+    for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it) {
+        ((TUnk7F2A40E0 *)it.Value()->m_pUnk04)->Update(a_fDeltaTime);
+        it.Value()->Unk7F05D900(a_fDeltaTime);
     }
 }
 
 void TUnk7F05ABDC::Unk7F05B68C()
 {
-    for (TINT i = 0; i < m_oRefs.m_iNumElements; i++)
-        ((TUnk7F2A40E0 *)m_oRefs[i]->m_pUnk04)->RenderIfVisible();
+    RefVector::Iterator itEnd = m_oRefs.End();
+    for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it)
+        ((TUnk7F2A40E0 *)it.Value()->m_pUnk04)->RenderIfVisible();
 }
 
 extern TINT lbl_8019587C __asm__("lbl_8019587C");
 
 // A unique instance name: the short model name and a running number.
-TString8 *TUnk7F05ABDC::Unk7F05B4E8(TString8 *a_pOut, const TString8 &a_rPath)
+TString8 TUnk7F05ABDC::Unk7F05B4E8(const TString8 &a_rPath)
 {
     TString8 oShort((T2Allocator *)TNULL);
     TString8 oName((T2Allocator *)TNULL);
     Unk7F05B3CC(a_rPath, oShort);
     TINT iNumber = lbl_8019587C;
     lbl_8019587C++;
-    oName.Format("%s%i", (const TCHAR *)oShort, iNumber % 1000);
-    new (a_pOut) TString8(oName, TNULL);
-    return a_pOut;
+    oName.Format("%s%i", oShort.m_pBuffer, iNumber % 1000);
+    return oName;
 }
 
 extern const TFLOAT lbl_8004F358 __asm__("lbl_8004F358");
@@ -1656,9 +1654,7 @@ TUnk7F2A40E0 *Unk7F2A498C(TManagedModel *a_pModel, const TCHAR *a_szName) __asm_
 TRef<AModelInstance> TUnk7F05ABDC::Unk7F05B10C()
 {
     TManagedModel *pModel = m_pModel;
-    TString8 oName((T2Allocator *)TNULL);
-    Unk7F05B4E8(&oName, m_oName);
-    TUnk7F2A40E0 *pScene = Unk7F2A498C(pModel, oName);
+    TUnk7F2A40E0 *pScene = Unk7F2A498C(pModel, Unk7F05B4E8(m_oName).m_pBuffer);
     TRef<AModelInstance> oRef(new AModelInstance((TUnk7F022F6C *)this, (TUnk7F2A7624 *)pScene, 0));
     m_oRefs.PushBack(oRef);
     TFLOAT fFar = TUnk7F055728::ms_pSingleton->m_fUnk14;
@@ -1675,9 +1671,10 @@ TRef<AModelInstance> TUnk7F05ABDC::Unk7F05B10C()
 // Takes one instance out of the list of references.
 void TUnk7F05ABDC::Unk7F05B290(AModelInstance *a_pInstance)
 {
-    for (TINT i = 0; i < m_oRefs.m_iNumElements; i++) {
-        if (m_oRefs[i] == a_pInstance) {
-            m_oRefs[i] = m_oRefs.Back();
+    RefVector::Iterator itEnd = m_oRefs.End();
+    for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it) {
+        if (it.Value() == a_pInstance) {
+            m_oRefs.At(it.Index()) = m_oRefs.Back();
             m_oRefs.PopBack();
             return;
         }

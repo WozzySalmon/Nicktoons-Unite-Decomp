@@ -28,19 +28,17 @@ public:
 // The split-screen viewfinder (0x24 bytes), whose one instance is in
 // lbl_80195844. It is made by the model manager (fn_7F05EF50) and deleted
 // through fn_7F053870.
-struct TUnk7F0543D8;
+class TUnk7F05ABDC;
 class TUnk7F053798 : public TSingleton<TUnk7F053798> {
 public:
     TUnk7F053798(TINT a_iUnk04, TINT a_iUnk08);
     void Unk7F053870(TINT a_iUnk);
     void Unk7F0538E4(TINT a_iUnk, TFLOAT a_fUnk, const TVector4 &a_rVec,
                      TUINT8 a_ucUnk1, TUINT8 a_ucUnk2, TUINT8 a_ucUnk3);
-    TUnk7F0543D8 Unk7F0543D8();
-    TUnk7F0543D8 Unk7F0543EC();
     void Unk7F05392C();
     void Unk7F05393C();
     void Unk7F053968(class AModelInstance *a_pObject);
-    static void Unk7F053CF8();
+    static void Unk7F053CF8(TUnk7F05ABDC *a_pModel);
     void Unk7F054400(TUnk7F054400 *a_pObject);
     void Unk7F054764(TUnk7F054400 *a_pObject);
 

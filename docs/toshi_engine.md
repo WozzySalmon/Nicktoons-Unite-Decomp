@@ -190,6 +190,12 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
 - **`T2DynamicVector<T>`:** Unlike OpenBarnyard's, *Nicktoons Unite!*'s
   `T2DynamicVector<T>` has a virtual destructor: its vptr is at `0x14` and the
   object size is `0x18`.
+- **Iterator loops over a `T2DynamicVector`:** the game calls the
+  out-of-line `End()` into a local first, then `Begin()` into the loop
+  iterator, and tests `it != itEnd` (index, then vector) at the bottom:
+  `Iterator itEnd = v.End(); for (Iterator it = v.Begin(); it != itEnd; ++it)`.
+  `it.Value()` is re-read for every use. The model cache's update, draw and
+  remove loops and the viewfinder's per-model callback are written this way.
 - **Walking entity component lists (`ANTWorldEntity::m_oRoot`):** A component's
   list node sits at offset `4`. Convert node to component with
   `(T *)((TUINT8 *)pNode - 4)` — a reference cast or inline helper changes

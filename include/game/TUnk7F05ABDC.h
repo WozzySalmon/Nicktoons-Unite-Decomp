@@ -20,18 +20,21 @@ class TUnk7F067434;
 // address; nothing in the game names it.
 class TUnk7F05ABDC {
 public:
+    typedef T2DynamicVector<TRef<AModelInstance> > RefVector;
+
     TUnk7F05ABDC(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rName) __asm__("fn_7F05ABDC");
     virtual ~TUnk7F05ABDC();
 
     // Makes the short (at most 8 characters) model name out of a path.
-    static void Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut) __asm__("fn_7F05B3CC");
+    void Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut) __asm__("fn_7F05B3CC");
     TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath) __asm__("fn_7F05AD30");
     // Makes a new model instance of the model and keeps a reference.
     TRef<AModelInstance> Unk7F05B10C() __asm__("fn_7F05B10C");
     void Unk7F05B290(AModelInstance *a_pInstance) __asm__("fn_7F05B290");
     void Unk7F05B5C0(TFLOAT a_fDeltaTime) __asm__("fn_7F05B5C0");
     void Unk7F05B68C() __asm__("fn_7F05B68C");
-    static TString8 *Unk7F05B4E8(TString8 *a_pOut, const TString8 &a_rPath) __asm__("fn_7F05B4E8");
+    // A unique instance name: the short name and a running number below 1000.
+    TString8 Unk7F05B4E8(const TString8 &a_rPath) __asm__("fn_7F05B4E8");
     TManagedModel *Unk7F05AFAC(TFile *a_pFile, const TString8 &a_rPath) __asm__("fn_7F05AFAC");
     TManagedModel *Unk7F05B034(const TString8 &a_rPath) __asm__("fn_7F05B034");
     void Unk7F05AF0C();
@@ -41,7 +44,7 @@ public:
     TINT m_iUnk00;                     // 0x0: a running number
     TManagedModel *m_pModel;           // 0x4
     TString8 m_oName;                  // 0x8
-    T2DynamicVector<TRef<AModelInstance> > m_oRefs; // 0x14: vptr at 0x28
+    RefVector m_oRefs;                 // 0x14: vptr at 0x28
     TVector3 m_vUnk2C;                 // 0x2C
     TVector3 m_vUnk38;                 // 0x38
     TUnk7F067434 *m_pCollision;        // 0x44: the 0x94-byte collision set

@@ -6,6 +6,7 @@
 #include "game/TUnk7F053798.h"
 #include "game/TUnk7F054400.h"
 #include "game/AModelInstance.h"
+#include "game/TUnk7F05ABDC.h"
 #include "game/TUnk7F2A7624.h"
 #include "game/TUnk7F054764.h"
 #include "game/TUnk80195864.h"
@@ -36,18 +37,7 @@ extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
 extern TINT lbl_801958B4 __asm__("lbl_801958B4");
 static const TUnk7F055258Colour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
 
-void Unk7F05FF4C(void *, void (*)()) __asm__("Unk7F05FF4C__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
-
-// The small cursor the viewfinder uses to walk its model list.
-TUnk7F0543D8 TUnk7F053798::Unk7F0543D8()
-{
-    return TUnk7F0543D8(this, m_iUnk08);
-}
-
-TUnk7F0543D8 TUnk7F053798::Unk7F0543EC()
-{
-    return TUnk7F0543D8(this, 0);
-}
+void Unk7F05FF4C(void *, void (*)(TUnk7F05ABDC *)) __asm__("Unk7F05FF4C__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
 
 // The 0x20-byte camera descriptions.
 void TUnk7F053E80::Unk7F053E48(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
@@ -125,9 +115,30 @@ void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
     // Not decompiled yet: the original is 0x390 bytes.
 }
 
-void TUnk7F053798::Unk7F053CF8()
+extern TFLOAT lbl_80195848 __asm__("lbl_80195848");
+
+// The model manager calls this for every model: each shown instance gets
+// the float at 0x8C of its transform object, then goes to the viewfinder
+// (flag 0x40) or has its three vectors cleared.
+void TUnk7F053798::Unk7F053CF8(TUnk7F05ABDC *a_pModel)
 {
-    // Not decompiled yet: the original is 0x150 bytes.
+    TUnk7F05ABDC::RefVector::Iterator itEnd = a_pModel->m_oRefs.End();
+    for (TUnk7F05ABDC::RefVector::Iterator it = a_pModel->m_oRefs.Begin(); it != itEnd; ++it) {
+        AModelInstance *pInstance = it.Value();
+        if (pInstance->m_uiUnk14 & 1) {
+            pInstance->m_pUnk04->m_fUnk8C = lbl_80195848;
+            TBOOL bFlag = TTRUE;
+            if (!(pInstance->m_uiUnk14 & 0x40))
+                bFlag = TFALSE;
+            if (bFlag) {
+                ms_pSingleton->Unk7F053968(pInstance);
+            } else {
+                pInstance->m_vUnk70 = TVector4::VEC_ZERO;
+                pInstance->m_vUnk80 = TVector4::VEC_ZERO;
+                pInstance->m_vUnk60 = TVector4::VEC_ZERO;
+            }
+        }
+    }
 }
 
 void TUnk7F053798::Unk7F054400(TUnk7F054400 *a_pObject)

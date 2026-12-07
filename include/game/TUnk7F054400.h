@@ -60,19 +60,4 @@ public:
     TFLOAT m_fUnkB0;             // 0xB0
 };
 
-class TUnk7F053798;
-// A cursor over the viewfinder's model list, returned by value by
-// TUnk7F053798::Unk7F0543D8 (at the count) and Unk7F0543EC (at 0).
-struct TUnk7F0543D8 {
-    TUnk7F0543D8(TUnk7F053798 *a_pManager, TINT a_iIndex)
-    {
-        m_iIndex = a_iIndex;
-        m_pManager = a_pManager;
-    }
-
-    TINT m_iIndex;               // 0x0
-    TUnk7F053798 *m_pManager;    // 0x4
-};
-
-
 #endif
