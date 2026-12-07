@@ -35,7 +35,7 @@ public:
     virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget); // slot 40
     virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
     virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity); // slot 42
-    virtual TFLOAT Unk7F1B9C38(); // slot 43
+    virtual TFLOAT Unk7F1B9C38(ANTWorldEntity *a_pEnemy); // slot 43
     virtual TFLOAT Unk7F1B9C44(); // slot 44
     virtual TFLOAT Unk7F1B9C50(); // slot 45
     virtual void Unk7F0B0E4C(ANTWorldEntity *a_pCaller); // slot 47: APlayerEntity's fn_7F0A31BC passes itself (unread)

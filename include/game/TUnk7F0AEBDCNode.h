@@ -18,7 +18,7 @@ public:
 // copy is fn_7F00FC90, which tests the root node in place.
 class TUnk7F0AEBDCNodeList : public T2DList<TUnk7F0AEBDCNode> {
 public:
-    TBOOL IsEmpty() const __asm__("fn_7F00FC90");
+    bool IsEmpty() const __asm__("fn_7F00FC90");
 };
 
 #endif

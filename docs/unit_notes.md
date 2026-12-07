@@ -18441,3 +18441,36 @@ copies differ and are not merged (75-85 instructions).
   possessed one through a named local (its slot comes last). 85 differ, all
   register numbering: the original holds the high half of 1.1f's address in
   r19 across the outer loop.
+
+### AAIBehaviour: slots 36-39, 43 and the enemy-list refresh (9 more functions match)
+
+- Signatures shown by the code: slot 38 `Unk7F1B8A80(TFLOAT)` (Unk9 and slot
+  36 pass the 0.5 s refresh timer `m_fUnkC0` in f1), slot 37
+  `Unk7F1B9C30(ANTWorldEntity *)` and slot 43 `Unk7F1B9C38(ANTWorldEntity *)`
+  (r4: APlayerBehaviour's override tests its class). Symbols renamed to the
+  new manglings. `TUnk7F0AEBDCNodeList::IsEmpty` (fn_7F00FC90) returns `bool`:
+  slot 38's `SetBit(5, !IsEmpty())` has the original's `xori r3,r3,1`.
+- Verified: the constructor (all members past the pool in the initialiser
+  list), `Unk9` (calls slot 38, then clears `m_fUnkC0`; the second timer is
+  `m_fUnkDC` with bit 4 of `m_oFlags1C`), slot 14 (no null test on the
+  schedule), slot 22 and `Unk7F1B8344` (iterator pairs `it = Begin(), itEnd =
+  End()`), slot 26 (success path first, slot 21 called twice), slot 39 (a
+  `TBOOL bResult = TFALSE` flag), APlayerBehaviour slot 43 (a do-while over
+  the index with the class loaded into a local before `GetClass`; its table
+  is still `$$`, as the unit's data is not owned yet).
+- Slot 38 (`Unk7F1B8A80`): 472 vs 475. The failing-entity removal is written
+  first as `if (... ) { remove; continue; }` and again in the lost-too-long
+  path; cross-jumping keeps the later copy, as in the original. The lost test
+  is `!(m_fLostTime <= 10.0f)` (lbl_80097750 is 10, the in-sight test at the
+  end uses 20). Left: (1) `PushEnemy`'s compare loop (shared with
+  `Unk7F1B83D4`, 1 instruction short there): the original copies the node
+  (`mr r11,r9`) for `++it` and schedules `li r0,-1` after the `fcmpu`; tried
+  six deref forms, five `CompareThreat` bodies and a functor. (2) The
+  original's `SetBit(0, TTRUE)` in the last loop and `SetBit(5, ...)`'s set
+  path go through the hoisted `this+0x20`/`this+0x1C` registers; ours fold to
+  `0x20(r31)`. Tried `Set` vs `SetBit` in all combinations.
+- Slot 36 (`Unk7F1B8028`): rewritten from the original (the draft tested the
+  wrong flags and missed slots 37, 42 and 27): 184 vs 188. Same `this+0x1C`
+  register issue for the second bit and the loop's `SetBit(4, TTRUE)`; the
+  original keeps 5.0f in f30 and the AEnemyBoss class high half in r27 across
+  the loop, ours keeps 5.0f's bits in a GPR.

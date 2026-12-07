@@ -127,8 +127,12 @@ public:
     // the third argument.
     virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
     virtual void Unk7F1B8028(); // slot 36
-    virtual TINT Unk7F1B9C30(); // slot 37
-    virtual void Unk7F1B8A80(); // slot 38
+    // Slot 37: slot 36 asks it about each entity it finds near the owner
+    // (r4) and stops looking when it returns non-zero.
+    virtual TINT Unk7F1B9C30(ANTWorldEntity *a_pEntity); // slot 37
+    // Slot 38: refreshes the enemy list (m_pUnk24) with the time since the
+    // last refresh (Unk9 passes its m_fUnkC0 timer in f1).
+    virtual void Unk7F1B8A80(TFLOAT a_fDeltaTime); // slot 38
     virtual TBOOL Unk7F1B9CA0(); // slot 39
     // fn_7F0C3618 stores its second argument at 0xC4; fn_7F0C0F74
     // returns that node pointer (AGiantClamBehaviour passes it on).
@@ -136,7 +140,9 @@ public:
     virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
     // fn_7F0C0CBC tests the entity in r4 and returns a value in r3.
     virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity); // slot 42
-    virtual TFLOAT Unk7F1B9C38(); // slot 43
+    // Slot 43: a threat weight for an enemy (r4: APlayerBehaviour's override
+    // tests its class); slot 38 scales each enemy's threat rating by it.
+    virtual TFLOAT Unk7F1B9C38(ANTWorldEntity *a_pEnemy); // slot 43
     virtual TFLOAT Unk7F1B9C44(); // slot 44
     virtual TFLOAT Unk7F1B9C50(); // slot 45
     virtual void *Unk7F1B9C5C(); // slot 46: returns 0

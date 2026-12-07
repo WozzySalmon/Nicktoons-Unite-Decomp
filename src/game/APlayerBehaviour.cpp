@@ -124,23 +124,19 @@ TClass *APlayerBehaviour::GetClass() const { return &ms_oClass; }
 TObject *APlayerBehaviour::CreateTObject() { return new APlayerBehaviour(); }
 TObject *APlayerBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APlayerBehaviour(); }
 
-TFLOAT APlayerBehaviour::Unk7F1B9C38()
+TFLOAT APlayerBehaviour::Unk7F1B9C38(ANTWorldEntity *a_pEnemy)
 {
     TFLOAT fResult = 1.0f;
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    const TClass *const *pEnd = s_oAPlayerBehaviourEnemyTable.m_aClasses + 2;
-    const TClass *const *p = s_oAPlayerBehaviourEnemyTable.m_aClasses;
-    TINT iOffset = 0;
+    TINT i = 0;
     do {
-        TClass *pClass = pOwner->GetClass();
-        if (pClass->IsA(*p) != 0) {
-            fResult = s_oAPlayerBehaviourEnemyTable.m_pValues[iOffset / 4];
+        const TClass *pClass = s_oAPlayerBehaviourEnemyTable.m_aClasses[i];
+        if (a_pEnemy->GetClass()->IsA(pClass)) {
+            fResult = s_oAPlayerBehaviourEnemyTable.m_pValues[i];
             break;
         }
-        iOffset += 4;
-        p++;
-    } while (p <= pEnd);
-    if (m_pUnk12C == pOwner)
+        i++;
+    } while (i < 3);
+    if (m_pUnk12C == a_pEnemy)
         return 99.0f;
     return fResult;
 }
