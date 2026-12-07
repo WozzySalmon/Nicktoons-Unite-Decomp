@@ -118,7 +118,8 @@ void APhaseSoldier::Unk7F0BCCC0(TINT a_iUnk)
     m_iUnk40C = 0;
     APhaseSoldierBehaviour *pBehaviour = Unk7F0EBE84();
     pBehaviour->Unk7F0EDCA8();
-    Unk7F0EC950(0);
+    if (a_iUnk != 0)
+        Unk7F0EC950(0);
 }
 
 void APhaseSoldier::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -228,7 +229,7 @@ void APhaseSoldier::Unk7F07C2F0(TINT a_iUnk)
     case 0x45: Unk7F0BFAB4(s_strSummon3.m_oString); break;
     case 0x42: Unk7F0BFAB4(s_strWave.m_oString); break;
     case 0x83: Unk7F0BFAB4(s_strIdle1.m_oString); break;
-    default: AEnemy::Unk7F07C2F0(a_iUnk); break;
+    default: ANTCharEntity::Unk7F07C2F0(a_iUnk); break;
     }
 }
 
@@ -353,33 +354,25 @@ void APhaseSoldier::Unk7F0BF248()
 
 void APhaseSoldier::Unk7F084708()
 {
-    APhaseSoldierSummon *pSummon = &m_oSummon;
-    TBOOL bActive = pSummon->m_iUnk150 != 0;
-    if (!bActive)
-        return;
-    if ((TUINT)(pSummon->m_iUnk150 - 1) > 1U)
-        return;
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (static_cast<AEnemy *>(this)->Unk7F084624() == 0x44) {
-      {
-        TRef<AModelInstance> oRef = m_pAnimD0->GetModelRef();
-        AModelInstance *pModel = oRef.Get();
-        TMatrix44 oMatrix;
-        pModel->Unk7F05C25C(m_iUnk404, oMatrix);
-        TVector4 vPos = TVector4::VEC_ZERO;
-        vPos.x += oMatrix.m_f11;
-        vPos.y += oMatrix.m_f21;
-        vPos.z += oMatrix.m_f31;
-        pModel->Unk7F05C25C(m_iUnk400, oMatrix);
-        vPos.x += oMatrix.m_f11;
-        vPos.y += oMatrix.m_f21;
-        vPos.z += oMatrix.m_f31;
-        vPos.Divide(2.0f);
-        pSummon->APhaseSoldierSummon::Unk7F084118(vPos);
+    if (m_oSummon.Unk84()) {
+        if (m_oSummon.Unk83()) {
+            ANTCharEntity *pChar = this;
+            if (Unk7F084624() == 0x44) {
+                TRef<AModelInstance> oRef = pChar->m_pAnimD0->GetModelRef();
+                TVector4 vPos = TVector4::VEC_ZERO;
+                TMatrix44 oMatrix;
+                oRef->Unk7F05C25C(m_iUnk404, oMatrix);
+                vPos.Add(oMatrix.GetTranslation());
+                oRef->Unk7F05C25C(m_iUnk400, oMatrix);
+                vPos.Add(oMatrix.GetTranslation());
+                vPos /= 2.0f;
+                m_oSummon.Unk7F084118(vPos);
+            } else {
+                Unk7F0EC3C0();
+                return;
+            }
         }
-        pSummon->APhaseSoldierSummon::Unk7F083C50();
-    } else {
-        Unk7F0EC3C0();
+        m_oSummon.Unk7F083C50();
     }
 }
 

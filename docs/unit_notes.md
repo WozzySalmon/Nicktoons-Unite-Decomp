@@ -17865,3 +17865,11 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   `rlwinm 0,31,28`), not bit 3. `m_iUnk180 = pChar->m_iUnk17C = ...` (one load,
   two stores). The last statement registers `Unk7F0ECF1C` with the model through
   `fn_7F05D948`, so `Unk7F0ECF1C` is a static callback taking the soldier as `void *`.
+- `Unk7F07C2F0`: the default case calls `ANTCharEntity::Unk7F07C2F0` (fn_7F07C2F0),
+  skipping AEnemy's. `Unk7F0BCCC0`: `Unk7F0EC950(0)` runs only when `a_iUnk != 0`.
+- `Unk7F084708` (verified): `if (m_oSummon.Unk84()) { if (m_oSummon.Unk83()) { if
+  (Unk7F084624() == 0x44) {...} else { Unk7F0EC3C0(); return; } }
+  m_oSummon.Unk7F083C50(); }`. The summon point is the average of the two locator
+  bones' translation rows (`m_f41..43`, via `Add(GetTranslation())`). `vPos /= 2.0f`
+  (inline `operator/=`) matches where a direct `vPos.Divide(2.0f)` keeps `&vPos`
+  in a saved register (one instruction longer).
