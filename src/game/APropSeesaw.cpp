@@ -60,20 +60,14 @@ APropSeesaw::APropSeesaw()
 APropSeesaw::~APropSeesaw()
 {
     T2GenericSList *pList = m_oList19C.List();
-    while (pList->Begin() != pList->End()) {
-        T2GenericSList::Node *pNode = pList->PopFront();
-        TFree(pNode);
-    }
+    while (!pList->IsEmpty())
+        TFree(pList->PopFront());
     pList = m_oList1A0.List();
-    while (pList->Begin() != pList->End()) {
-        T2GenericSList::Node *pNode = pList->PopFront();
-        TFree(pNode);
-    }
+    while (!pList->IsEmpty())
+        TFree(pList->PopFront());
     Unk7F084658();
     if (m_pAnimD0) {
-        TRef<ANamedAnimationSet> oSet;
-        oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-        oSet->Unk7F023B6C(m_pUnk184);
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk184);
         delete m_pUnk184;
     }
     m_oList1A0.List()->Clear();

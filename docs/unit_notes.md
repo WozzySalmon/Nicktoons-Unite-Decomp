@@ -16318,7 +16318,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 
 ## AWalkerShield (0x7F1F69B8-0x7F1F8024): progress
 
-- 32/37 VERIFIED. Matched: constructor, `BuildAnimation`, `Unk7F083FF4`, `Unk7F084118`.
+- 31/37 VERIFIED. Matched: constructor, `BuildAnimation`, `Unk7F083FF4`, `Unk7F084118`.
 - The constructor initialises only `m_iUnk150`, the two model refs, `m_oValue160`
   and `m_iSound1B0`; `m_pAnimation154` and the three float timers are set later.
   It calls `PlayAnimation(...)->Unk7F0246C8(2.0f)` on the returned pointer, builds
@@ -16338,3 +16338,19 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `TUnk7F1F6A24::Unk7F1F6ED4`: a plain `while (!(dur > el))` matches all but
   the bottom test (`ble` vs `cror un,eq,lt; bso`); `if` + `do`/`while (dur <= el)`
   gets the branches but reloads the duration in the body. Permuter: nothing.
+
+## APropSeesaw (0x7F15A9FC-): progress
+
+- Destructor: the animation set is a temporary
+  (`m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(...)`), released
+  before the `delete`. Now 4 off: the original computes `&m_oList19C` before the
+  three vtable `addi`s.
+- `Unk7F083FF4` (`m_vTranslation + VEC_NEGY * 0.67f`) uses the "all three sums
+  before the stores" add. Lead: an `operator+(const TVector3 &)` that builds
+  `TVector4 vResult(x + o.x, y + o.y, z + o.z, w); return vResult;` (OpenBarnyard
+  has this operator), called as
+  `const TVector4 &rPos = m_vTranslation; TVector4 vOffset = VEC_NEGY * 0.67f;
+  m_pUnk20->m_vUnk10 = rPos + vOffset.AsVector3();`, gives the sums-first shape,
+  the return copy, the early `&m_vTranslation` and the 0x48 frame. Only the order
+  of the three stack slots still differs (original: return copy 0x8, vOffset 0x18,
+  both temporaries 0x28). Not kept in the header.
