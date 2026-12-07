@@ -2019,3 +2019,40 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `this` and writes through r3 returns a struct by value
   (`TVector4 Unk7F0DA3AC()`); the mangled name has no parameter for it.
 
+
+### Findings from the behaviour units (AGiantClam, AFleabotBoss, AWalker, ACrocker, AZombie)
+
+- **A call in one argument:** when one argument of a call is itself a call
+  (`Hash->Query(&pos, &count, &cb, ..., Range())`), ProDG works out the
+  other non-constant arguments (`&pos`, `&count`) before that call and keeps
+  them in saved registers. If the original computes `&count` right at the
+  call, read the singleton, the position pointer and the inner call's result
+  into locals first and pass the locals.
+- **`if (!(a < b)) { X } else { Y }`:** gives a plain `blt Y` with X as the
+  fall-through. Use it when the original's fall-through is the "not less"
+  path and the other block is placed later (for example shared with other
+  identical stores). `!(a <= b)` gives `cror un,eq,lt` + `bso`; a plain
+  `a < b` gives `bge`.
+- **CSE substitutes registers that hold the same constant:** after
+  `if (iRoll == 1)`, storing `iRoll` may come out as a store of another
+  register known to hold 1 (here the task variable, initialised to 1). Doing
+  the other assignment first (`iTask = 0x55; m_iUnk128 = iRoll;`) keeps the
+  store of `r3`.
+- **Range tests:** `x >= 0 && x <= 2` is folded to one unsigned compare
+  (`cmplwi`). A `switch` with `case 0`/`case 1: case 2:` gives the signed
+  tree (`cmpwi 0; beq; blt default; cmpwi 2; bgt default`), and its case-0
+  store can be cross-jumped with an identical store elsewhere.
+- **Vector temporaries:** `v = a - b;` (a declared earlier) puts the inline
+  `operator-` result in one slot, its return temporary in a second and then
+  copies into `v`; passing `a - b` straight to a `const TVector4 &` parameter
+  later reuses the same two slots. Vectors declared inside an `if` block free
+  their space for later temporaries (a `FindComponent` iterator after the
+  block reuses the first one).
+- **Function order:** a class with no user-declared destructor gets an
+  implicit one emitted at the end of the unit; when the original has the
+  destructor right after the constructor, declare and define it. Member
+  functions defined `inline` in the .cpp are emitted after the static
+  initialiser (as `Unk7F1B9C14` is in several behaviour units).
+- **Stand-in constants:** an out-of-line stand-in puts its constant before
+  the vtable; an inline one (defined in the header) puts it after the class
+  name.
