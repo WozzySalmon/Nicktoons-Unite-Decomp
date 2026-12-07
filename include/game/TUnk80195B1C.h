@@ -69,7 +69,8 @@ struct TUnk7F0F5E48Object {
     TINT m_iUnk04;        // 0x04: read with lwz by AWalker
     TFLOAT m_fUnk8;       // 0x08
     TFLOAT m_fUnkC;       // 0x0C
-    TUINT8 m_aUnk10[0x8]; // 0x10..0x17
+    TFLOAT m_fUnk10;      // 0x10: AWalker's state 3 time range (low)
+    TFLOAT m_fUnk14;      // 0x14: (high)
     TFLOAT m_fUnk18;      // 0x18
     TFLOAT m_fUnk1C;      // 0x1C
     TFLOAT m_fUnk20;      // 0x20: AJellyFishHarvester's water-cannon limits

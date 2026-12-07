@@ -269,56 +269,46 @@ void AWalker::Unk7F0F370C(TINT a_iState)
 {
     m_iStateAC8 = a_iState;
     switch (a_iState) {
-    case 1: {
-        TFLOAT fMax = g_pUnk80195B1C->m_pUnkC->m_fUnkC;
-        TFLOAT fMin = g_pUnk80195B1C->m_pUnkC->m_fUnk8;
+    case 1:
+    {
+        TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(g_pUnk80195B1C->m_pUnkC->m_fUnk8,
+                                                                        g_pUnk80195B1C->m_pUnkC->m_fUnkC);
         m_iUnkA70 = 0;
-        m_fUnkA78 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
-        m_iUnkA6C = 0;
-        for (TINT i = 0; i < 4; i++)
-            m_aFlagsAB8[i] = 0;
-        Unk7F0BE1E4(0, TNULL, 0, TNULL);
-        break;
+        m_fUnkA78 = fTime;
     }
+        for (TINT i = 3; i >= 0; i--)
+            m_aFlagsAB8[i] = 0;
+        Unk7F0BFDC4();
+        break;
     case 3: {
-        TFLOAT fMax = g_pUnk80195B1C->m_pUnkC->m_fUnk18;
-        TFLOAT fMin = g_pUnk80195B1C->m_pUnkC->m_fUnk1C;
+        TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(g_pUnk80195B1C->m_pUnkC->m_fUnk10,
+                                                                        g_pUnk80195B1C->m_pUnkC->m_fUnk14);
         m_fUnkA7C = -1.0f;
-        m_fUnkA78 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
+        m_fUnkA78 = fTime;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        pChar->Unk7F07F678(1);
-        pChar->Unk7F083C50();
+        Unk7F07F5BC(1);
+        Unk7F07F678(1);
         pChar->m_iUnk164 = 7;
-        pChar->m_oComponents.m_pMotor->m_iUnk24 = 0x10;
+        pChar->m_pUnk20->m_iUnk38 = 0x10;
         pChar->m_iUnk24 = 0x50;
-        Unk7F0BE1E4(0, TNULL, 0, TNULL);
-
-        ANTWorldEntity *pPoint = m_aPointsAA8[m_iUnkA74];
-        TVector4 vDirection(pPoint->m_vTranslation.x - pChar->m_vTranslation.x,
-                            pPoint->m_vTranslation.y - pChar->m_vUnk70.y,
-                            pPoint->m_vTranslation.z - pChar->m_vUnk70.z,
-                            pPoint->m_vTranslation.w);
+        Unk7F0BFDC4();
+        TVector4 vDirection = m_pUnk16C->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
-        pChar->m_oComponents.m_pNavigator->Unk7F1BD1FC(vDirection, 0, 0.0f, 0);
-        pChar->m_oComponents.m_pMotor->Unk25(vDirection);
+        Unk7F085164(vDirection);
+        m_oComponents.m_pMotor->Unk25(vDirection);
         break;
     }
     case 5: {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        pChar->Unk7F07F678(0);
-        pChar->Unk7F083C50();
+        Unk7F07F5BC(0);
+        Unk7F07F678(0);
         pChar->m_iUnk164 = a_iState;
-        pChar->m_oComponents.m_pMotor->m_iUnk24 = 3;
+        pChar->m_pUnk20->m_iUnk38 = 3;
         pChar->m_iUnk24 = lbl_80197CFC | 2;
         Unk7F0F4DA8();
-
-        ANTWorldEntity *pPoint = m_aPointsAA8[m_iUnkA74];
-        TVector4 vDirection(pPoint->m_vTranslation.x - pChar->m_vTranslation.x,
-                            pPoint->m_vTranslation.y - pChar->m_vUnk70.y,
-                            pPoint->m_vTranslation.z - pChar->m_vUnk70.z,
-                            pPoint->m_vTranslation.w);
+        TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
-        pChar->m_oComponents.m_pMotor->Unk25(vDirection);
+        m_oComponents.m_pMotor->Unk25(vDirection);
         break;
     }
     case 6:

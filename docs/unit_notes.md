@@ -19135,3 +19135,20 @@ copies differ and are not merged (75-85 instructions).
   by 0x10 after the call), where ours folds it into `12(r30)` (with
   `avPoints[i].w` directly we get an indexed `stfsx`). 2 instructions and
   one saved register short.
+
+### AWalker `Unk7F0F370C` (state change) verified
+- The draft had the wrong calls and data. From the original: state 1 calls
+  slot 151 (`Unk7F0BFDC4`, no arguments) and clears `m_aFlagsAB8` from the
+  top down (`for (i = 3; i >= 0; i--)`), with no `m_iUnkA6C` store;
+  state 3 draws its time from the tuning floats 0x10/0x14, calls slots 142
+  (`Unk7F07F5BC`) and 109 (`Unk7F07F678`) with 1, sets the collision
+  object's flags (`m_pUnk20->m_iUnk38 = 0x10`), calls slot 151, then aims at
+  `m_pUnk16C` (not the current point) and passes the direction to slot 73
+  (`Unk7F085164`) and the motor. State 5 is the same with 0 and 3.
+- The random draws are stored after the draw (`TFLOAT fTime =
+  GetFloatMinMax(lo, hi); m_iUnkA70 = 0; m_fUnkA78 = fTime;`), and the
+  virtual calls go through `this` (the vtable load is `0x24(this)`, not
+  `0x14(pChar)`), with only the field stores through `pChar`.
+- AWalker `Unk7F0F53E4` is one register off, the same open problem as
+  AVlad `Unk7F0F0EF8`: the spawn call's stack argument 1 is kept in a saved
+  register across the loop in the original (`li r19,1`), not in ours.
