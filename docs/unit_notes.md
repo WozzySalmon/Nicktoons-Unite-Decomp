@@ -16582,3 +16582,14 @@ original's order. Not changed:
   "DestructionDelay", not before "Shrinkable"); `!(m_fUnk1A4 < 0.0f)`;
   the four class lists like APropTrigger's; "RandomAnimations" loops while
   `i < count && i <= 4`.
+- Slot 11 `Unk7F082B5C` (the update, 981 instructions) is written, 4 lines
+  off (one store/load order). Shapes: the glow block like
+  AWorldPropAnimated's but with plain if/else (no shared block) and the
+  slot-56 test first; `case 10` first in the state switch (the original's
+  dispatch falls into it) and the shrink cases in the order 2, 4, 3; the
+  scale calls are the non-virtual `ANTWorldEntity::Unk7F082B04`; the lerps
+  are `lbl_8012B340 - (lbl_8012B340 - m_vUnk230) * fT` (shrink) and
+  `m_vUnk230 + (lbl_8012B340 - m_vUnk230) * fT` (grow) with
+  `TFLOAT fT = TMath::Min(fProgress, 1.0f);` computed first; the car-shrink
+  test compares `*pModel->Unk7F05BBD0()` with `*(const TString8 *)
+  s_strCarShrink.m_oString`.

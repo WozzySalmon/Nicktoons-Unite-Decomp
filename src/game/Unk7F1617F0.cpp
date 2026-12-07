@@ -46,6 +46,9 @@ extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 extern const TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0"); // 2 pi
+extern const TVector4 lbl_8012A6D0 __asm__("lbl_8012A6D0"); // the glow colour
+TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390"); // cos
 extern TPString8 lbl_80196E78 __asm__("lbl_80196E78");
 extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
 extern TPString8 lbl_80196F64 __asm__("lbl_80196F64");
@@ -479,6 +482,140 @@ void APropInteractable::Unk7F163144()
     m_oFlags1D0.SetFlag(0x20000000, eOn);
     Unk84(0);
     m_iUnk1B6 = m_iUnk1B4;
+}
+
+// Slot 11, the update: the glow when a player is near, the state timers,
+// the shrink/grow animation, then the random animations. Not matched (4
+// differ): in the grow-back branch the original stores m_iUnk200 before it
+// loads m_pFilter1F4 (with the stores the other way round, r0/r9 swap).
+void APropInteractable::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    if (!(m_fUnk1F0 <= 0.0f))
+        m_fUnk1F0 -= a_fDeltaTime;
+    if (Unk7F08470C() != 0 && m_iUnk1A0 != 10) {
+        TBOOL bNear = TFALSE;
+        for (TINT i = 0; i <= 3; i++) {
+            APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+            if (pPlayer && pPlayer->Unk7F080388() == TTRUE) {
+                if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 >=
+                    TVector4::DistanceSqXZ(GetTranslation(), pPlayer->m_vTranslation)) {
+                    bNear = TTRUE;
+                    break;
+                }
+            }
+        }
+        if (bNear == TTRUE) {
+            m_fUnk308 += a_fDeltaTime;
+            TVector4 vColour = lbl_8012A6D0 * ((1.0f - Unk7F312390(m_fUnk308 * lbl_801984D0)) * 0.5f);
+            m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
+        } else if (m_fUnk308 != 0.0f) {
+            m_fUnk308 += a_fDeltaTime;
+            TFLOAT fGlow = (1.0f - Unk7F312390(m_fUnk308 * lbl_801984D0)) * 0.5f;
+            if (!(fGlow > 0.1f)) {
+                m_fUnk308 = 0.0f;
+            } else {
+                TVector4 vColour = lbl_8012A6D0 * fGlow;
+                m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
+            }
+        } else {
+            m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
+        }
+    } else if (Unk7F13E2B8() == 0) {
+        m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
+        m_fUnk308 = 0.0f;
+    }
+
+    m_fUnk1EC -= a_fDeltaTime;
+    switch (m_iUnk1A0) {
+    case 10:
+        if (m_pAnimation33C == TNULL)
+            m_pAnimD0->KillAllAnimations();
+        else if (!m_pAnimD0->Unk7F020E64(m_strUnk338))
+            m_pAnimD0->PlayAnimation(m_strUnk338);
+        break;
+    case 1:
+        m_fUnk1A8 -= a_fDeltaTime;
+        if (!(m_fUnk1A8 > 0.0f)) {
+            Unk7F163144();
+            m_ucUnkB8 &= ~0x40;
+        }
+        break;
+    case 5:
+        m_fUnk1CC -= a_fDeltaTime;
+        if (!(m_fUnk1CC > 0.0f))
+            Unk7F166B04();
+        break;
+    case 6:
+        m_fUnk1CC -= a_fDeltaTime;
+        if (!(m_fUnk1CC > 0.0f))
+            Unk7F166C10();
+        break;
+    case 8:
+        m_fUnk1CC -= a_fDeltaTime;
+        if (!(m_fUnk1CC > 0.0f))
+            m_iUnk1A0 = 0;
+        break;
+    case 9:
+        Unk7F164210(a_fDeltaTime);
+        break;
+    }
+
+    switch (m_iUnk200) {
+    case 2:
+        if (!(m_fUnk240 >= 1.0f)) {
+            m_fUnk240 += a_fDeltaTime;
+            TFLOAT fProgress = m_fUnk240;
+            TFLOAT fT = TMath::Min(fProgress, 1.0f);
+            TVector4 vScale = lbl_8012B340 - (lbl_8012B340 - m_vUnk230) * fT;
+            m_pAnimD0->GetModelRef()->m_vUnk20 = vScale;
+            if (*m_pAnimD0->GetModelRef()->Unk7F05BBD0() == *(const TString8 *)s_strCarShrink.m_oString) {
+                if (TPString8(m_strUnkB4) == s_strEntityInstance15.m_oString)
+                    ANTWorldEntity::Unk7F082B04(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
+                else if (TPString8(m_strUnkB4) == s_strEntityInstance111.m_oString)
+                    ANTWorldEntity::Unk7F082B04(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
+                else
+                    ANTWorldEntity::Unk7F082B04(m_vUnk210 * vScale);
+            } else {
+                ANTWorldEntity::Unk7F082B04(m_vUnk210 * vScale);
+            }
+        } else {
+            m_iUnk200 = 3;
+            m_pFilter1F4->Unk7F05C010(1);
+            m_pAnimD0->GetModelRef()->Unk7F05C010(0);
+            m_fUnk240 = 0.0f;
+        }
+        break;
+    case 4:
+        if (!(m_fUnk240 + m_fUnk240 >= 1.0f)) {
+            m_fUnk240 += a_fDeltaTime;
+            TFLOAT fProgress = m_fUnk240 + m_fUnk240;
+            TFLOAT fT = TMath::Min(fProgress, 1.0f);
+            TVector4 vScale = m_vUnk230 + (lbl_8012B340 - m_vUnk230) * fT;
+            m_pAnimD0->GetModelRef()->m_vUnk20 = vScale;
+        } else {
+            m_iUnk200 = 0;
+        }
+        break;
+    case 3:
+        if (!m_oFlags1D0.IsSet(0x10)) {
+            m_fUnk220 -= a_fDeltaTime;
+            if (!(m_fUnk220 > 0.0f)) {
+                if (Unk7F16770C()) {
+                    m_pUnk20 = m_pUnk1FC;
+                    m_iUnk200 = 4;
+                    m_pFilter1F4->Unk7F05C010(0);
+                    m_pAnimD0->GetModelRef()->Unk7F05C010(1);
+                    ANTWorldEntity::Unk7F082B04(m_vUnk210);
+                    ASoundManager::ms_pSingleton->Unk7F03CE84(0x49, m_vTranslation.AsVector3(), -1.0f);
+                } else {
+                    m_fUnk220 = 0.5f;
+                }
+            }
+        }
+        break;
+    }
+    Unk7F164960(a_fDeltaTime);
 }
 
 void APropInteractable::Unk7F083C50()
