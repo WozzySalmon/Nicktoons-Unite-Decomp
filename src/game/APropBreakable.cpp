@@ -55,11 +55,7 @@ APropBreakable::~APropBreakable()
 {
     m_oVec270.Clear();
     if (m_pAnimD0 != TNULL && m_pUnk288 != 0) {
-        {
-            ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-        TRef<ANamedAnimationSet> oRef(pSet);
-            oRef->Unk7F023B6C(m_pUnk288);
-        }
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk288);
         delete m_pUnk288;
     }
 }
@@ -156,34 +152,27 @@ void APropBreakable::Unk96()
         ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk298, m_vTranslation.AsVector3(), -1.0f);
 
     Unk7F08461C(0);
+    TVector4 vDir = TVector4::VEC_ZERO;
     TVector4 vPos = m_vTranslation;
-    const TString8 *pString = &TPString8::ms_sEmpty;
-    if (m_str258.m_pPtr)
-        pString = &m_str258.m_pPtr->m_oString;
-    if (pString->m_iExcessLen != 0)
+    if (m_str258.GetString8().Length() != 0)
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_str258, vPos, TVector4::VEC_NEGY, TTRUE);
 
     if (m_iUnk25C != 0xC) {
         AProjectileDebris *aDebris[10];
-        TINT iCount = 0;
-        TINT iIndex = 0;
-        for (;;) {
-            TVector4 vDir;
-            Unk7F1AAA8C(vDir, 2, 4, m_fUnk250, m_fUnk254);
-            TVector4 vDirCopy = vDir;
-            aDebris[iIndex] = (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, m_vTranslation, vDirCopy);
-            if (aDebris[iIndex]) {
+        for (TINT i = 0; i < 10; i++) {
+            {
+                TVector4 vRandom;
+                Unk7F1AAA8C(vRandom, 2, 4, m_fUnk250, m_fUnk254);
+                vDir = vRandom;
+            }
+            aDebris[i] = (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, vPos, vDir);
+            if (aDebris[i]) {
                 TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
-                aDebris[iIndex]->Unk7F17B148(m_iUnk25C, vScale);
-                aDebris[iIndex]->m_pUnk40 = this;
+                aDebris[i]->Unk7F17B148(m_iUnk25C, vScale);
+                aDebris[i]->m_pUnk40 = this;
             }
-            if (Unk7F16C440(m_iUnk25C) - 1 > iCount) {
-                iCount++;
-                iIndex++;
-                if (iCount <= 9)
-                    continue;
-            }
-            break;
+            if (Unk7F16C440(m_iUnk25C) - 1 <= i)
+                break;
         }
     }
 
