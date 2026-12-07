@@ -18088,3 +18088,17 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   compares `m_fUnk58` with 0 once (cr7) for both tests, and its `Unk7F1C0C58`
   call is the shared one at the end (`mr r4, r30`), so the switch value is not
   known there; ours writes `li r4, 15` and a second compare.
+
+### AJellyFishHarvesterBehaviour (Unk7F0E7C6C, Unk7F1B7760 verified)
+
+- `Unk7F0E7C6C`: `vDirection = m_vec130 - owner->m_vTranslation` (declared after
+  `vFacing`), both normalised in XZ, `GetAngleBetweenVector(...) >= 0.3f`.
+- `Unk7F1B7760`: the virtual after the `Unk7F084688` test is slot 36
+  (`Unk7F1B8028`), not slot 37. The `Unk7F08466C` branch is
+  `iStateId = 1; Unk7F0E7DB8(1);` while the switch default is
+  `Unk7F0E7DB8(1); iStateId = 1;` — the different order keeps the two blocks
+  from being cross-jumped together. The distance vector needs
+  `const TVector4 &vPos = owner->m_vTranslation;` (the address is kept in its
+  own register across the `Unk7F1B93D4` call). Case 2 is
+  `if (!(fMagnitude >= 1.4f)) { harvester path } else { 0x42 path }`
+  (`cror un,eq,gt`; `bso` goes to the else path).

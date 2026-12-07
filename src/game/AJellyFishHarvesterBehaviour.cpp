@@ -55,17 +55,18 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
     if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084688() != 0)
         return;
 
-    Unk7F1B9C30();
+    Unk7F1B8028();
     if (Unk7F1B9338() == 0) {
         Unk7F1B9C64(Unk7F1B9C6C());
     }
 
     TINT iStateId;
     if (((ANTWorldEntity *)m_pUnk0C)->Unk7F08466C() != 0) {
-        Unk7F0E7DB8(1);
         iStateId = 1;
+        Unk7F0E7DB8(1);
     } else {
-        TVector4 v = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation - Unk7F1B93D4();
+        const TVector4 &vPos = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+        TVector4 v = vPos - Unk7F1B93D4();
         v.y = 0.0f;
         TFLOAT fMagnitude = v.Magnitude();
 
@@ -78,17 +79,19 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
                 iStateId = 0x41;
             break;
         case 2:
-            if (fMagnitude >= 1.4f) {
+                        if (!(fMagnitude >= 1.4f)) {
+                if (((AJellyFishHarvester *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0E4A24() != 0) {
+                    Unk7F0E7DB8(3);
+                    iStateId = 0x43;
+                } else {
+                    iStateId = 0x41;
+                    Unk7F1B9434();
+                    Unk7F0E77A4();
+                }
+            } else {
                 iStateId = 0x42;
                 if (Unk7F0E7C6C())
                     iStateId = 0x41;
-            } else if (((AJellyFishHarvester *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0E4A24() != 0) {
-                Unk7F0E7DB8(3);
-                iStateId = 0x43;
-            } else {
-                iStateId = 0x41;
-                Unk7F1B9434();
-                Unk7F0E77A4();
             }
             break;
         case 3:
@@ -132,14 +135,13 @@ TVector4 AJellyFishHarvesterBehaviour::Unk7F0E7C08()
 
 TBOOL AJellyFishHarvesterBehaviour::Unk7F0E7C6C()
 {
-    TVector4 vDiff = m_vec130 - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
-    TVector4 vDirection = vDiff;
-
+    TVector4 vFacing;
+    TVector4 vDirection;
+    vDirection = m_vec130 - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
     vDirection.NormaliseXZ();
-    TVector4 vRotated = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
-    TVector4 vNormalised = vRotated;
-    vNormalised.NormaliseXZ();
-    return vNormalised.GetAngleBetweenVector(vDirection) >= 0.3f;
+    vFacing = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+    vFacing.NormaliseXZ();
+    return vFacing.GetAngleBetweenVector(vDirection) >= 0.3f;
 }
 
 
