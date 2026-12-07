@@ -2161,3 +2161,15 @@ follows the order of the out-of-class `inline` definitions. Every unit that
 includes the header gets the string, used or not. A function-local `static
 const` array is likewise written among that function's constants, while a
 file-level one is written at the end.
+
+## Neighbouring case labels become a range test
+
+`case 0x6F: case 0x70:` sharing one body is compiled as a range test
+(`subi`/`cmplwi` or `cmpwi 0x70; ... cmpwi 0x6F; blt`). When the original
+tests each value with its own `cmpwi`/`beq` and both jump to one body, the
+source had two `case` blocks with identical bodies, which cross-jumping
+merged into one. Likewise, a float constant that the original loads into
+a saved register just before an inline call (such as a random draw that
+can call `Isaac`) is often an inline function's parameter evaluated at
+entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
+`GetFloat() * 2.0f + 3.0f` loads it after the call.
