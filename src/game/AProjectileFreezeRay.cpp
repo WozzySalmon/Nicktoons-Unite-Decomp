@@ -154,80 +154,74 @@ void AProjectileFreezeRay::Unk07()
 
 TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal)
 {
-    TUnk7F063540Hits oHits;
-
-    oHits.m_iCount = TNULL;
-    for (TINT i = 0; i < 256; ++i) {
-        TUnk7F0649Hit *p = &oHits.m_aHits[i];
-        p->m_iUnk0 = 0;
-        p->m_iUnk4 = -1;
-        p->m_iUnk8 = -1;
-        p->m_fUnkC = -1.0f;
-        p->m_iUnk10 = 0;
-    }
-
-    TUnk7F182EBC oQuery;
-    oQuery.m_pOwner = this;
-    TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk9C;
-    TFLOAT fDistance2;
-    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-                             a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
-                             m_pUnk40->m_pUnk20, &oQuery, 0xA, -0xB1, 0x27);
-    if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {
-        if (Unk7F069704(pHit)->m_ucUnkB8 & 0x80) {
-            TVector4 vOffset = TVector4::VEC_POSY * fDistance;
-            a_rOut = a_rUnk10 + vOffset;
+    {
+        TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk9C;
+        TUnk7F063540Hits oHits;
+        oHits.m_iCount = TNULL;
+        TUnk7F0649Hit *p = oHits.m_aHits;
+        for (TINT i = 256; i != 0; --i, ++p) {
+            p->m_iUnk0 = 0;
+            p->m_iUnk4 = -1;
+            p->m_iUnk8 = -1;
+            p->m_fUnkC = -1.0f;
+            p->m_iUnk10 = 0;
+        }
+        TUnk7F182EBC oQuery;
+        oQuery.m_pOwner = this;
+        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+                                 a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
+                                 m_pUnk40->m_pUnk20, &oQuery, 0xA, -0xB1, 0x27);
+        if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f) &&
+            Unk7F069704(pHit)->TestUnkB8(0x80)) {
+            a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
             a_rNormal = TVector4::VEC_NEGY;
             return 1;
         }
     }
-
-    oHits.m_iCount = TNULL;
-    for (TINT i = 0; i < 256; ++i) {
-        TUnk7F0649Hit *p = &oHits.m_aHits[i];
-        p->m_iUnk0 = 0;
-        p->m_iUnk4 = -1;
-        p->m_iUnk8 = -1;
-        p->m_fUnkC = -1.0f;
-        p->m_iUnk10 = 0;
-    }
-
-    fDistance2 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk9C;
-    oQuery.m_pOwner = this;
-    if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rUnk10, TVector4::VEC_POSY, fDistance2,
-                    &oHits, m_pUnk40->m_pUnk20, &oQuery, 1, -0xB1, 0x27) != 0) {
-        TUnk7F063540HitsIterator oCur = oHits.Begin();
-        TUnk7F063540HitsIterator oEnd = oHits.End();
-        if (oCur.m_iIndex != oEnd.m_iIndex || oCur.m_pHits != oEnd.m_pHits) {
-            TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
-            TVector4 vNormal;
-            vNormal = Unk7F067D3C(pHitData);
-            TVector4 vOffset = TVector4::VEC_POSY * fDistance2;
-            a_rOut = a_rUnk10 + vOffset;
-            a_rNormal = vNormal;
-            if (!(lbl_8019847C > a_rNormal.Unk7F299154(TVector4::VEC_NEGY)))
-                return 1;
+    {
+        TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk9C;
+        TUnk7F063540Hits oHits;
+        oHits.m_iCount = TNULL;
+        TUnk7F0649Hit *p = oHits.m_aHits;
+        for (TINT i = 256; i != 0; --i, ++p) {
+            p->m_iUnk0 = 0;
+            p->m_iUnk4 = -1;
+            p->m_iUnk8 = -1;
+            p->m_fUnkC = -1.0f;
+            p->m_iUnk10 = 0;
+        }
+        TUnk7F182EBC oQuery;
+        oQuery.m_pOwner = this;
+        if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rUnk10, TVector4::VEC_POSY, fDistance,
+                        &oHits, m_pUnk40->m_pUnk20, &oQuery, 1, -0xB1, 0x27) != 0) {
+            TUnk7F063540Hits *pHits = &oHits;
+            TUnk7F063540HitsIterator oCur = pHits->Begin();
+            if (oCur != pHits->End()) {
+                a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
+                a_rNormal = Unk7F067D3C(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
+                if (!(lbl_8019847C > a_rNormal.Unk7F299154(TVector4::VEC_NEGY)))
+                    return 1;
+            }
         }
     }
     return 0;
 }
 
-TUnk7F182EBC::~TUnk7F182EBC() {}
-
-TBOOL TUnk7F182EBC::Unk5(TUnk7F068444 *a_pHit)
+inline TBOOL TUnk7F182EBC::Unk5(TUnk7F068444 *a_pHit)
 {
-    TClass *pClass = &APropTrigger::ms_oClass;
-    AProjectileFreezeRay *pOther = m_pOwner;
     if ((TUINT)(a_pHit->m_iUnk3C - 1) <= 1U) {
-        TObject *pObject = a_pHit->m_pUnk34;
-        ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(*pObject);
-        if (rEntity.GetClass()->IsA(pClass)) {
-            rEntity.Unk7F0836B8(*static_cast<TObject *>(pOther), TNULL, TNULL, TNULL);
-        } else {
-            if (rEntity.Unk7F08470C()) {
-                TUnk80195DA0::ms_pSingleton->Unk7F1FD598(&rEntity);
-                pOther->m_iUnk474 = 1;
-            }
+        TObject &rObject = *a_pHit->m_pUnk34;
+        TClass *pClass = &APropTrigger::ms_oClass;
+        ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
+        if (rObject.GetClass()->IsA(pClass)) {
+            // A fresh read of the hit object after the class test; the
+            // casts go through named references, so there is no null test.
+            TObject &rTriggerObject = *a_pHit->m_pUnk34;
+            ANTWorldEntity &rTrigger = static_cast<ANTWorldEntity &>(rTriggerObject);
+            rTrigger.Unk7F0836B8(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
+        } else if (rEntity.Unk7F08470C()) {
+            TUnk80195DA0::ms_pSingleton->Unk7F1FD598(&rEntity);
+            m_pOwner->m_iUnk478 = 1;
         }
     }
     return TFALSE;

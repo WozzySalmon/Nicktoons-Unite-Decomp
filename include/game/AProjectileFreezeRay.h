@@ -26,15 +26,17 @@ public:
 class APropTrigger;
 class AProjectileFreezeRay;
 
-// The collision-query callback. Slots 1-4 and 6 come from main's
-// TUnk7F1808E0Base; slot 5 and slot 7 are this unit's overrides, and slot 8
-// is its out-of-line destructor. The data follows the inherited vtable
-// pointer at +4, so ProDG keeps that pointer at 0.
+// The collision-query callback. Slots 1-4, 6 and 7 come from main's
+// TUnk7F1808E0Base; slot 5 and the destructor (slot 8) are this unit's. All
+// its virtual functions are inline: the trace helper inlines the
+// destructor, and ProDG writes the vtable and both functions as local
+// copies after the static initialiser, as in the original. The data
+// follows the inherited vtable pointer at +4, so ProDG keeps that pointer
+// at 0.
 class TUnk7F182EBC : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("Unk7__19TUnk8004FF50DeleterP14ANTWorldEntity");
-    virtual ~TUnk7F182EBC();
+    inline virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    virtual ~TUnk7F182EBC() {}
 
     AProjectileFreezeRay *m_pOwner; // 0x4: the projectile that owns the query
 };
@@ -71,7 +73,7 @@ public:
     TMatrix44 m_aoUnk70[16];       // 0x70: the trail matrices
     TINT m_iUnk470;                // 0x470: the next matrix to write
     TINT m_iUnk474;                // 0x474: hit flag
-    TINT m_iUnk478;                // 0x478
+    TINT m_iUnk478;                // 0x478: set by the query callback when it hits an entity that slot 0x1C0 accepts
     TUINT8 m_aUnk47C[4];           // 0x47C..0x47F, alignment padding
 };
 
