@@ -18614,7 +18614,7 @@ copies differ and are not merged (75-85 instructions).
 
 ### AJellyFishHarvester (2026-12-07)
 
-- Slot 32 `Unk7F084690` verified: the effect call uses `Unk7F0847A8()` on
+- Slot 46 `Unk7F084690` verified: the effect call uses `Unk7F0847A8()` on
   `this`; `m_iUnk24` is cleared through `ANTCharEntity *pChar =
   static_cast<ANTCharEntity *>(this)` (the original reuses the `this + 0x10`
   register of the first call), and the crater position is `TVector4
