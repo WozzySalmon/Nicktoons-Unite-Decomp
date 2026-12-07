@@ -481,54 +481,42 @@ void ADoomsdayTrooper::Unk7F07C2F0(TINT a_iUnk)
 
 void ADoomsdayTrooper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    AEnemyBehaviour *pBehaviour = TNULL;
-    if (a_pBreakpoint->GetClass() != &AAnimationBreakpointFrame::ms_oClass)
+    // Slot 138: the animation events of the impact, trigger and dash
+    // animations.
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    if (pFrame->GetClass() != pClass)
         return;
-    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pBreakpoint;
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (pFrame->m_strName == s_strRecoil.m_oString) {
+
+    if (pFrame->m_strName == s_strImpactStart.m_oString) {
         m_oUnk400.m_iUnk1C = 1;
-        return;
-    }
-    if (pFrame->m_strName == s_strKnockStand.m_oString) {
+    } else if (pFrame->m_strName == s_strImpactEnd.m_oString) {
         m_oUnk400.m_iUnk1C = 0;
         Unk7F0D054C();
-        return;
-    }
-    if (pFrame->m_strName == s_strDashHold.m_oString) {
+    } else if (pFrame->m_strName == s_strTriggerFront.m_oString) {
         Unk7F0CF304(1);
-        return;
-    }
-    if (pFrame->m_strName == s_strDashCharge.m_oString) {
+    } else if (pFrame->m_strName == s_strTriggerBack.m_oString) {
         Unk7F0CF304(0);
-        return;
-    }
-    if (pFrame->m_strName == s_strDashBrake.m_oString) {
+    } else if (pFrame->m_strName == s_strTrigger.m_oString) {
         Unk7F0CF434();
-        return;
-    }
-    if (pFrame->m_strName == s_strKnockDown.m_oString) {
+    } else if (pFrame->m_strName == s_strDashCharge.m_oString) {
         m_iUnk450 = 1;
-        AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)pChar->m_oComponents.m_pUnk14;
-        pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
+        AGndMotorComponent *pMotor = (AGndMotorComponent *)m_oComponents.m_pMotor;
+        pMotor->m_fUnk64 = pMotor->m_vVelocity.MagnitudeXZ();
+        ((AGndMotorComponent *)m_oComponents.m_pMotor)->m_iUnk180 = 1;
         m_fUnk5F0 = 13.0f;
         Unk7F0D10E0(0);
-        return;
-    }
-    if (pFrame->m_strName == s_strSpin.m_oString) {
+    } else if (pFrame->m_strName == s_strDashSlowdown.m_oString) {
         m_iUnk450 = 2;
-        TVector4 vDir = pChar->Unk7F084050();
+        TVector4 vDir = Unk7F084050();
         vDir.NormaliseXZ();
-        return;
-    }
-    if (pFrame->m_strName == s_strKnockDBHit.m_oString) {
+    } else if (pFrame->m_strName == s_strDashBrake.m_oString) {
         m_iUnk450 = 3;
         m_fUnk44C = 0.0f;
-        pBehaviour->Unk7F1B88AC((TObject *)0, 0, TVector4::VEC_ZERO);
-        return;
-    }
-    if (pFrame->m_strName == s_strKnockBStart.m_oString)
+        ((AGndMotorComponent *)m_oComponents.m_pMotor)->m_iUnk180 = 0;
+    } else if (pFrame->m_strName == s_strSoundImpact.m_oString) {
         Unk7F0BDF20(0xF9);
+    }
 }
 
 void ADoomsdayTrooper::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)

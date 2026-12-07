@@ -18798,3 +18798,13 @@ copies differ and are not merged (75-85 instructions).
   (second output, argument 9); then the schedule goes to 0x1F. Slot 99:
   sets 0x5F4; with 0x2B4 == 1 it enters state 3 (slot 25, -1), else the
   schedule goes to 0x17 when slot 158 returns 1 and to 0x1E otherwise.
+- ADoomsdayTrooper slot 138 `Unk7F080534` verified, rewritten from the
+  original. The frame is the second argument; the events are ImpactStart /
+  ImpactEnd (0x41C to 1 / 0 plus `Unk7F0D054C`), TriggerFront / TriggerBack
+  (`Unk7F0CF304(1/0)`), Trigger (`Unk7F0CF434`), dash_charge (0x450 = 1, the
+  ground motor's 0x64 gets its velocity's XZ length, its 0x180 = 1, the
+  slide speed 0x5F0 = 13, `Unk7F0D10E0(0)`), dash_slowdown (0x450 = 2, the
+  facing is normalised and dropped), dash_brake (0x450 = 3, 0x44C = 0, the
+  motor's 0x180 = 0) and SoundImpact (`Unk7F0BDF20(0xF9)`). The draft
+  matched different names (Recoil, KnockStand, ...) and called the
+  behaviour's `Unk7F1B88AC`, which the original does not.
