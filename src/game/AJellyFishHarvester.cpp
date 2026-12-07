@@ -185,10 +185,10 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         Unk7F0E33C0(0);
     else if (m_iUnk410 != 4)
         Unk7F0E33C0(1);
-    if (Unk7F08466C() != 0)
+    if (Unk7F08466C())
         m_fUnk434 += a_fDeltaTime;
     if (m_iUnk410 == 4 || Unk7F084624() == 0x83) {
-        m_pUnk404->Unk7F0181B0(0);
+        Unk7F08461C(0);
         m_pModel554->Unk7F05C010(0);
         m_pModel550->Unk7F05C010(0);
         m_pBottom->Unk7F0E804C(0);
@@ -196,138 +196,152 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
     }
     Unk7F0E486C(a_fDeltaTime);
-    TUnk7F0F5E48Object *pTuning = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC;
-    switch (m_iUnk410) {
-    case 1: {
+
+    if (m_iUnk410 == 1) {
         m_fUnk430 = 0.0f;
-        if (m_fUnk434 < pTuning->m_fUnk48) {
-            TRef<AModelInstance> oAnim = m_pBottom->m_pAnimD0->GetModelRef();
-            TFLOAT fProgress = (pTuning->m_fUnk48 - m_fUnk434) / pTuning->m_fUnk48;
-            oAnim->m_vUnk20 = TVector4(fProgress, fProgress, fProgress, 1.0f);
-            TVector4 v = m_vTranslation;
-            v.y += (a_fDeltaTime / pTuning->m_fUnk48) * 1.3f;
-            Unk7F084118(v);
+        if (!(m_fUnk434 >= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk48)) {
+            TFLOAT fScale = (TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk48 - m_fUnk434) /
+                            TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk48;
+            TVector4 vPos = m_vTranslation;
+            m_pBottom->m_pAnimD0->GetModelRef()->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+            vPos.y += a_fDeltaTime / TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk48 * 1.3f;
+            Unk7F084118(vPos);
         } else {
             Unk7F0E652C(2);
         }
-        break;
-    }
-    case 2: {
-        Unk7F0E652C(3);
-        Unk7F0E5554(1);
-        m_vec470 = Unk7F084050();
-        break;
-    }
-    case 3: {
-        TRef<AModelInstance> oAnim = m_pBottom->m_pAnimD0->GetModelRef();
-        if (Unk7F084688() == 0) {
-            oAnim->m_vUnk20 = TVector4(pTuning->m_fUnk48 - m_fUnk434, pTuning->m_fUnk48 - m_fUnk434,
-                                        pTuning->m_fUnk48 - m_fUnk434, 1.0f);
+    } else if (m_iUnk410 == 3) {
+        if (!(m_fUnk434 >= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk48)) {
+            TFLOAT fScale = m_fUnk434 / TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk48;
+            TVector4 vPos = m_vTranslation;
+            m_pBottom->m_pAnimD0->GetModelRef()->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+            if (!Unk7F084688()) {
+                vPos.y -= a_fDeltaTime * 1.3f;
+                Unk7F084118(vPos);
+            }
+            if (!(m_fUnk434 <= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk40)) {
+                TVector4 vDir = m_vec470;
+                vDir.RotateY((m_fUnk434 - TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk40) /
+                             (TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk48 -
+                              TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk40) *
+                             lbl_801984D0);
+                Unk7F085164(vDir);
+                m_fUnk430 = 1.0f;
+            } else {
+                m_fUnk430 = m_fUnk434 / TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk40;
+            }
         } else {
-            oAnim->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+            m_pBottom->m_pAnimD0->GetModelRef()->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
+            if (!Unk7F084688())
+                Unk7F0E652C(0);
         }
-        if (Unk7F084688() == 0) {
-            TVector4 vRot = m_vec470;
-            vRot.y -= pTuning->m_fUnk40;
-            vRot.RotateY(((m_fUnk434 - pTuning->m_fUnk40) / (pTuning->m_fUnk48 - pTuning->m_fUnk40)) * lbl_801984D0);
-            m_pBottom->Unk7F084118(vRot);
-        } else {
-            m_fUnk430 = m_fUnk434 / pTuning->m_fUnk40;
+    } else if (m_iUnk410 == 2) {
+        if (!(m_fUnk434 <= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk44)) {
+            Unk7F0E652C(3);
+            Unk7F0E5554(1);
+            m_vec470 = Unk7F084050();
         }
-        break;
     }
-    }
+
     if (m_vec480.Size() > 0) {
         m_fUnk440 -= a_fDeltaTime;
-        if (m_fUnk440 > 0.0f && ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->m_iUnk120 != 3) {
+        if (!(m_fUnk440 >= 0.0f) &&
+            ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->m_iUnk120 != 3) {
             ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->Unk7F0E7DB8(3);
-            AJellyFishHarvesterSchedule *pSchedule = FindComponent<AJellyFishHarvesterSchedule>();
-            if (pSchedule != TNULL)
-                pSchedule->Unk7F1C1548(0x43);
+            FindComponent<AJellyFishHarvesterSchedule>()->Unk7F1C1548(0x43);
         }
     } else {
         m_fUnk440 = 11.0f;
     }
+
     if (m_iUnk410 == 0) {
-        TFLOAT fDist = TVector4::DistanceSq(m_vTranslation, m_vec470);
+        TFLOAT fDistSq = TVector4::DistanceSq(m_vTranslation, m_vec470);
         m_fUnk444 -= a_fDeltaTime;
-        AJellyFishHarvesterSchedule *pSchedule = FindComponent<AJellyFishHarvesterSchedule>();
-        if (pSchedule != TNULL)
-            pSchedule->Unk7F1C1548(0x10);
-        if (fDist <= 10.0f)
+        if (!(m_fUnk444 >= 0.0f)) {
+            ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->Unk7F0E7DB8(3);
+            FindComponent<AJellyFishHarvesterSchedule>()->Unk7F1C1548(0x43);
+            m_fUnk444 = 10.0f;
+        }
+        if (!(fDistSq <= 0.01f)) {
             m_vec470 = m_vTranslation;
+            m_fUnk444 = 10.0f;
+        }
     }
+
     for (TINT i = 0; i < m_vec480.Size(); i++) {
-        ANTWorldEntity *pEntity = m_vec480[i];
+        ANTCharEntity *pEntity = m_vec480.At(i);
+        TVector4 vNozzle;
         TMatrix44 oMatrix;
-        TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-        oAnim->Unk7F05C25C(m_iUnk424, oMatrix);
+        static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
+        vNozzle = oMatrix.GetTranslation();
+        vNozzle.y -= 0.3f;
         m_afUnk498[i] += a_fDeltaTime;
-        pEntity->Unk7F084118(m_vTranslation);
-        TVector4 vTarget = pEntity->m_vTranslation;
-        TVector4 vGoal = m_vec470;
-        TVector4 vDir = vGoal - vTarget;
-        vDir.Multiply(m_afUnk498[i] / pTuning->m_fUnk34);
-        TVector4 vNew = vTarget + vDir;
-        pEntity->Unk7F08461C(1);
-        pEntity->Unk7F084118(vNew);
-        if (pEntity->Unk7F0846BC() != 0) {
-            APlayerInputComponent *pInput = pEntity->FindComponent<APlayerInputComponent>();
-            if (pInput != TNULL)
-                pInput->m_iUnk64 = 1;
+        pEntity->m_pUnk20->m_iUnk38 = 0;
+        pEntity->m_iUnk24 = 0;
+        if (!(m_afUnk498[i] >= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk34)) {
+            TVector4 vPos = pEntity->m_vTranslation;
+            pEntity->Unk7F084118(vPos + (vNozzle - vPos) * (m_afUnk498[i] / TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk34));
         } else {
-            AAISchedule *pSchedule = pEntity->FindComponent<AAISchedule>();
-            if (pSchedule != TNULL)
-                pSchedule->SetUnk10(0);
+            pEntity->Unk7F084118(vNozzle);
+            pEntity->Unk7F08461C(0);
+        }
+        if (pEntity->Unk7F080388()) {
+            if (pEntity->Unk7F0846BC() && pEntity->m_iUnk2B4) {
+                reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+            } else if (pEntity->Unk7F0846AC()) {
+                pEntity->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+            }
+        } else {
+            pEntity->FindComponent<AAISchedule>()->SetUnk10(0);
         }
         TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pEntity, 0);
+        pEntity->m_oComponents.m_pMotor->SetUnk10(0);
     }
-    if (Unk7F0E4A24() != 0) {
-        TVector4 vDir = Unk7F084050();
-        TVector4 vScaled;
-        vScaled.Multiply(vDir, 2.0f);
-        TVector4 vSearch = m_vTranslation + vScaled;
-        TUINT32 uiCount = 0;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-            &vSearch, &uiCount, TNULL, 0, 0x1F4, 0, 1.3f);
+
+    if (m_oUnk4B0.IsGrowing()) {
+        TVector4 vSearch = m_vTranslation + Unk7F084050() * 2.0f;
+        TUINT32 uiCount;
+        AEntityHashResult *pResults =
+            AEntityHash::ms_pSingleton->Unk7F075B94(&vSearch, &uiCount, TNULL, 0, 0x1F4, 0, 1.3f);
         for (TUINT32 j = 0; j < uiCount; j++) {
-            ANTWorldEntity *pEntity = pResults[j].m_pEntity;
-            TObject *pObject = static_cast<TObject *>(pEntity);
-            if (pObject->GetClass()->IsA(&ANTCharEntity::ms_oClass) != 0) {
-                if (pEntity->Unk7F0846BC() == 0) {
-                    TBOOL bPlayer = pObject->GetClass()->IsA(&APlayerEntity::ms_oClass) != 0;
-                    if ((bPlayer && ((ANTCharEntity *)pEntity)->m_iUnk2B4 == 0) || (!bPlayer && ((ANTCharEntity *)pEntity)->m_iUnk2B4 != 0)) {
-                        AAINavigator *pNav = pEntity->FindComponent<AAINavigator>();
-                        if (pNav != TNULL && !Unk7F0E5EA0(pEntity))
-                            Unk7F0E5A24(pEntity);
-                    }
+            if (pResults[j].m_pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
+                ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pResults[j].m_pEntity);
+                if (!pChar->Unk7F0803B8() &&
+                    ((pChar->GetClass()->IsA(&APlayerEntity::ms_oClass) && pChar->m_iUnk2B4 == 0) ||
+                     (pChar->GetClass()->IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0))) {
+                    TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
+                    if (pMotor->GetClass()->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15() &&
+                        !Unk7F0E5EA0(pChar))
+                        Unk7F0E5A24(pChar);
                 }
-            } else if (pObject->GetClass()->IsA(&APropInteractable::ms_oClass) != 0) {
-                pEntity->Unk7F084650(static_cast<TObject *>(this), 0x52, &m_vTranslation);
-            } else if (pObject->GetClass()->IsA(&APropBomb::ms_oClass) != 0) {
-                APropBomb *pBomb = static_cast<APropBomb *>(pEntity);
+            } else if (pResults[j].m_pEntity->GetClass()->IsA(&APropInteractable::ms_oClass)) {
+                pResults[j].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x52, &m_vTranslation);
+            } else if (pResults[j].m_pEntity->GetClass()->IsA(&APropBomb::ms_oClass)) {
+                APropBomb *pBomb = static_cast<APropBomb *>(pResults[j].m_pEntity);
                 if (!pBomb->Unk7F127424())
                     pBomb->Unk7F1274CC();
             }
         }
     } else if (Unk7F084624() == 0x48) {
-        Unk7F0E5FD8();
-        m_fUnk43C = 0.0f;
-        m_fUnk438 = 0.0f;
+        if (!(m_fUnk43C <= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk38)) {
+            Unk7F0E5FD8();
+            m_fUnk43C = 0.0f;
+            m_fUnk438 = 0.0f;
+        } else {
+            m_fUnk43C += a_fDeltaTime;
+        }
     }
-    if (Unk7F084688() != 0 && Unk7F084624() != 0x83) {
-        AJellyFishHarvesterSchedule *pSchedule = FindComponent<AJellyFishHarvesterSchedule>();
-        if (pSchedule != TNULL)
-            pSchedule->Unk7F1C1548(0x10);
-    }
-    if (Unk7F084688() == 0) {
-        TVector4 vGoal = m_vec470;
+
+    if (Unk7F084688() && Unk7F084624() != 0x83)
+        FindComponent<AJellyFishHarvesterSchedule>()->Unk7F1C1548(0x10);
+    if (!Unk7F084688()) {
         TMatrix44 oMatrix;
-        TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-        oAnim->Unk7F05C25C(m_iUnk424, oMatrix);
-        vGoal.Multiply(vGoal, 2.0f);
-        TVector4 vPos = m_vTranslation + vGoal;
-        m_oUnk4B0.Unk7F1E5BF8(a_fDeltaTime, &m_vec460, &m_vec470, vPos);
+        TVector4 vPos;
+        TVector4 vDir;
+        vDir = Unk7F084050();
+        vDir.w = 1.0f;
+        static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
+        vPos = oMatrix.GetTranslation();
+        m_oUnk4B0.Unk7F1E5BF8(a_fDeltaTime, &vPos, &vDir, m_vTranslation + Unk7F084050() * 2.0f);
     }
     if (m_iUnk560 != -1)
         ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk560, m_vTranslation, 0.0f);

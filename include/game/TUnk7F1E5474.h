@@ -30,6 +30,9 @@ public:
     // Advances the values and moves the models (while running).
     void Unk7F1E5BF8(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget);
     void Unk7F1E5CEC();
+    // TTRUE while running and growing (AJellyFishHarvester's update tests
+    // it as a TBOOL). TSTRIPPED: defined after the class.
+    TBOOL IsGrowing() const TSTRIPPED;
 
     TINT m_iUnk00;                   // 0x00: 1 while running
     TINT m_iUnk04;                   // 0x04: 1 while growing
@@ -41,5 +44,7 @@ public:
     TRef<AModelInstance> m_pModel1;  // 0x98
     TRef<AModelInstance> m_pModel2;  // 0x9C
 };
+
+inline TBOOL TUnk7F1E5474::IsGrowing() const { return m_iUnk00 != 0 && m_iUnk04 != 0; }
 
 #endif

@@ -19841,3 +19841,13 @@ copies differ and are not merged (75-85 instructions).
 - A local `TVector4 vRight = Unk7F083F24().AsBasisVector4(BASISVECTOR_RIGHT)`
   is taken before the parent's update (`ANTCharEntity::Unk7F082B5C`) and
   used afterwards for the defend animation's side.
+- `game/AJellyFishHarvester.cpp`: slot 11 (`Unk7F082B5C__19AJellyFishHarvesterf`,
+  `fn_7F0E3438`) was rewritten from the original asm: 1291 vs 1293
+  instructions, 92.1% fuzzy (was 49.8%). The beam test is the new inline
+  `TUnk7F1E5474::IsGrowing()` (the original builds it as a TBOOL); the
+  entity-hash loop calls `m_pEntity->GetClass()` directly (a cast to
+  `TObject *` adds a null check the original lacks). What is left: the
+  original saves r17-r31 and keeps the hash loop's class pointers,
+  `&m_afUnk498`, 1 and 0 in registers, with a 0x110 frame (ours 0x100), so the
+  search-vector add and several copies are scheduled differently. Splitting the
+  search vector into a named offset or assigning it later made it worse.
