@@ -16935,3 +16935,10 @@ original's order. Not changed:
   `TUnk7F20F76C` is gone (TUnk7F213EE8 is the real one, with `Init`
   fn_7F214204), and `Unk7F20F76C` takes the record (symbol renamed).
   TUnk8019565C34 (0x0..0x50) and TUnk8019565C2C's 0x0..0x10 are typed.
+- `TUnk7F1CBB30::Unk08` (the options screen's tick: pauses the music while
+  its slider is selected, applies or restores the volumes and leaves, and
+  every 0.1 s sets the sound groups to the sliders) verifies. Its timer test
+  is `if (!(m_fUnk134 >= 0.1f))` (`cror un, eq, gt`; `< 0.1f` gives `bge`).
+  AApplication.h has its own TUnk7F0115C4 stand-in, so the unit pushes the
+  save state with its `Unk7F011918` (PushState); including
+  game/TUnk7F0115C4.h as well makes ProDG write an empty object.
