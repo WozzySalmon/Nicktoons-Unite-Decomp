@@ -18884,3 +18884,12 @@ copies differ and are not merged (75-85 instructions).
   listener at 0xD4 as an animation object; the original always uses
   `m_pAnimD0`. The gun animation's speed is set to 0 in state 0x68 and 1
   otherwise, through `TUnk7F0247A4::FindAnimationRef`.
+- APopper slot 138 `Unk7F080534` rewritten from the original (350 vs 348,
+  register choice): the 0x68 volley compares the frame's name pointer with
+  `lbl_80197228` / `lbl_80197224` (the draft compared the frame pointer
+  itself), sets w to 1 on the 0x67 shot, asks the behaviour for its target
+  position (slot 26, unused) for each gun, and doubles the speed as
+  `x + x`. With no target the shot drops by distance 8. Left: the original
+  copies `this + 0x10` to r24 after the state call, tests the target in
+  each branch (`mr.` twice), and allocates the loop's model reference after
+  the start vector.

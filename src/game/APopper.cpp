@@ -236,63 +236,70 @@ void APopper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    if (a_pBreakpoint->GetClass() != &AAnimationBreakpointFrame::ms_oClass)
+    // Slot 138: the fire events. State 0x67 fires one mine from the first
+    // gun at the target (or along the facing); state 0x68 fires one from
+    // each gun outwards, at the speed the event's name picks.
+    // Near miss: the original copies this + 0x10 into r24 after the state
+    // call, tests the target in each branch, and lays out the loop's
+    // reference after the start vector.
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    if (pFrame->GetClass() != pClass)
         return;
 
-    ANTWorldEntity *pOwner = this;
-    TINT iAnim = Unk7F084624();
-    if (iAnim == 0x67) {
+    if (Unk7F084624() == 0x67) {
+        ANTCharEntity *pChar = this;
         TMatrix44 mGun;
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05C25C(m_aUnk408[0], mGun);
-        TVector4 vGun = mGun.AsBasisVector4(BASISVECTOR_RIGHT);
-
-        ANTWorldEntity *pTarget = TNULL;
-        if (m_iUnk2B4 == 0) {
-            pTarget = (ANTWorldEntity *)m_oComponents.m_pUnk14->Unk7F1B9338();
-        } else {
-            pTarget = ((TUnk7F0A0CE8 *)m_pUnk2B8)->Unk7F0A0CE8(5, 0);
+        {
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C25C(m_aUnk408[0], mGun);
         }
-
-        TVector4 vDir;
-        TFLOAT fUnk = 0.0f;
+        TVector4 vStart = mGun.GetTranslation();
+        ANTWorldEntity *pTarget = pChar->m_iUnk2B4 == 0
+            ? (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338()
+            : reinterpret_cast<APlayerEntity *>(pChar->m_pUnk2B8)->Unk7F0A0CE8(5, 0);
+        TVector4 vVelocity;
+        TFLOAT fDistance;
         if (pTarget == TNULL) {
-            vDir = Unk7F084050();
-            vDir.w = vDir.w;
+            vVelocity = pChar->Unk7F084050();
+            fDistance = 8.0f;
         } else {
-            TVector4 vTargetPos = pTarget->Unk7F0847A8();
-            vDir = vTargetPos - vGun;
-            fUnk = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
+            vVelocity = pTarget->Unk7F0847A8() - vStart;
+            fDistance = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
         }
-
-        vDir.Normalise();
-        vDir.Multiply((*lbl_80195B70)->m_pUnk0->m_fUnk1C);
-        vDir.y -= (*lbl_80195B70)->m_pUnk0->m_fUnk18 * fUnk;
-        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vGun, vDir);
-        if (pProjectile != TNULL) {
-            ((AProjectilePopperMine *)pProjectile)->Unk7F189168(pOwner);
-            ((AProjectilePopperMine *)pProjectile)->m_iUnk58 = 1;
+        vVelocity.Normalise();
+        vVelocity.Multiply((*lbl_80195B70)->m_pUnk0->m_fUnk1C);
+        vVelocity.y -= (*lbl_80195B70)->m_pUnk0->m_fUnk18 * fDistance;
+        vVelocity.w = 1.0f;
+        AProjectilePopperMine *pMine =
+            (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);
+        if (pMine != TNULL) {
+            pMine->Unk7F189168(pChar);
+            pMine->m_iUnk58 = 1;
         }
-    } else if (iAnim == 0x68) {
-        TVector4 vBase = m_vTranslation;
+    } else if (Unk7F084624() == 0x68) {
+        ANTCharEntity *pChar = this;
         for (TINT i = 0; i < 4; i++) {
             TMatrix44 mGun;
-            TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-            ref->Unk7F05C25C(m_aUnk408[i], mGun);
-            TVector4 vGun = mGun.AsBasisVector4(BASISVECTOR_RIGHT);
-            TVector4 vDelta = vGun - vBase;
-            vDelta.NormaliseXZ();
-            if (a_pUnk == lbl_80197228)
-                vDelta.Multiply((*lbl_80195B70)->m_pUnk0->m_fUnk14);
-            else if (a_pUnk == lbl_80197224)
-                vDelta.Multiply(2.0f * (*lbl_80195B70)->m_pUnk0->m_fUnk14);
-            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vGun, vDelta);
-            if (pProjectile != TNULL) {
-                ((AProjectilePopperMine *)pProjectile)->Unk7F189168(pOwner);
-                ((AProjectilePopperMine *)pProjectile)->m_iUnk58 = 0;
+            TVector4 vVelocity;
+            TVector4 vTarget;
+            pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aUnk408[i], mGun);
+            TVector4 vStart = mGun.GetTranslation();
+            vVelocity = vStart - GetTranslation();
+            vVelocity.NormaliseXZ();
+            m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+            if (pFrame->m_strName.m_pPtr == lbl_80197228)
+                vVelocity.Multiply((*lbl_80195B70)->m_pUnk0->m_fUnk14);
+            else if (pFrame->m_strName.m_pPtr == lbl_80197224)
+                vVelocity.Multiply((*lbl_80195B70)->m_pUnk0->m_fUnk14 + (*lbl_80195B70)->m_pUnk0->m_fUnk14);
+            AProjectilePopperMine *pMine =
+                (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);
+            if (pMine != TNULL) {
+                pMine->Unk7F189168(pChar);
+                pMine->m_iUnk58 = 0;
             }
         }
-    } else if (((AAnimationBreakpointFrame *)a_pUnk)->m_strName.GetPtr() == s_strSoundImpact.m_oString.GetPtr()) {
+    } else if (pFrame->m_strName == s_strSoundImpact.m_oString) {
         Unk7F0BDF20(0x103);
     }
 }
