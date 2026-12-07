@@ -181,16 +181,14 @@ void APhaseSoldier::Unk7F0EC274()
     ANTCharEntity *pChar = this;
     TVector4 vDir = Unk7F084050();
     vDir.NormaliseXZ();
-    vDir.w = 0.0f;
+    vDir.y = 0.0f;
     vDir.Multiply(pChar->m_fUnk80);
-    TMatrix44 oMatrix = pChar->Unk7F083F24();
     TQuaternion oQuat;
-    oQuat.Unk7F293890(oMatrix);
+    oQuat.Unk7F293890(pChar->Unk7F083F24());
     TINT iTarget = m_aiTargets604[ARandom::GetSingleton()->m_oRandom.GetInt(m_iTargetCount600)];
     APhaseSoldierBehaviour *pBehaviour = Unk7F0EBE84();
-    TVector4 vPosition = m_vTranslation + vDir;
     TUnk7F0C4380 *pSummoned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
-        iTarget, vPosition, oQuat, 0, 0, TNULL, 2, 0, 1);
+        iTarget, m_vTranslation + vDir, oQuat, 0, 0, TNULL, 2, 0, 1);
     pBehaviour->Unk7F0EDCCC(static_cast<APhaseSoldier *>(static_cast<void *>(pSummoned)));
 }
 
@@ -296,32 +294,35 @@ void APhaseSoldier::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUn
 void APhaseSoldier::Unk7F0EC950(TINT a_iState)
 {
     {
-        TRef<AModelInstance> oRef(static_cast<ANTWorldEntityAnimated *>(static_cast<ANTCharEntity *>(this))->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
         oRef->Unk7F05C5A0(1.0f);
     }
     m_iUnk408 = a_iState;
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     switch (a_iState) {
     case 1:
-        if (pChar->m_pAnimD0->Unk7F020E64(s_strIdle1.m_oString) == 0
-            && pChar->m_pAnimD0->Unk7F020E64(s_strIdleLP.m_oString) == 1) {
-            TFLOAT fChance = ARandom::GetSingleton()->m_oRandom.GetFloat() * 10.0f;
-            if (!(fChance >= 3.0f))
-                pChar->m_pAnimD0->PlayAnimation(s_strIdle1.m_oString);
+        if (m_pAnimD0->Unk7F020E64(s_strIdle1.m_oString) == 0 && m_pAnimD0->Unk7F020E64(s_strIdleLP.m_oString) == 1) {
+            if (!(ARandom::GetSingleton()->m_oRandom.GetFloatRange(0.0f, 10.0f) >= 3.0f))
+                m_pAnimD0->PlayAnimation(s_strIdle1.m_oString);
         }
         // fallthrough
-    case 0:
-        pChar->Unk7F07F678(0);
-        static_cast<ANTWorldEntity *>(pChar)->m_oComponents.m_pMotor->m_iUnk38 = 0x10;
-        static_cast<ANTWorldEntity *>(pChar)->m_iUnk24 = 0x50;
-        pChar->Unk7F07F5BC(0);
-        return;
-    case 3:
-        pChar->Unk7F07F678(0);
-        static_cast<ANTWorldEntity *>(pChar)->m_oComponents.m_pMotor->m_iUnk38 = lbl_80197CF8 & ~0x10;
-        static_cast<ANTWorldEntity *>(pChar)->m_iUnk24 = TUnk80197CFC::ms_iFlags | 8;
-        pChar->Unk7F07F5BC(0);
-        return;
+    case 0: {
+        ANTCharEntity *pChar = this;
+        pChar->m_iUnk164 = 3;
+        Unk7F07F678(1);
+        pChar->m_pUnk20->m_iUnk38 = 0x10;
+        pChar->m_iUnk24 = 0x50;
+        Unk7F07F5BC(1);
+        break;
+    }
+    case 3: {
+        ANTCharEntity *pChar = this;
+        pChar->m_iUnk164 = 1;
+        Unk7F07F678(0);
+        pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+        pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 8;
+        Unk7F07F5BC(0);
+        break;
+    }
     }
 }
 

@@ -17873,3 +17873,12 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   bones' translation rows (`m_f41..43`, via `Add(GetTranslation())`). `vPos /= 2.0f`
   (inline `operator/=`) matches where a direct `vPos.Divide(2.0f)` keeps `&vPos`
   in a saved register (one instruction longer).
+- `Unk7F0EC950` (0 differ, unverified only for the `s_str` labels): case 1 (idle
+  variation, `GetFloatRange(0, 10) < 3`) falls into case 0, which sets
+  `m_iUnk164 = 3` and calls slots 109 and 142 with `1`; case 3 sets `m_iUnk164 = 1`
+  and passes `0`. The flag word is `m_pUnk20->m_iUnk38` (the collision object), as in
+  AGhostPirate. Slots 109/142 are called on `this` (through `pChar` the vtable load
+  moves to `pChar` and `this`/`a_iState` swap registers).
+- `Unk7F0EC274` (closer, 41 differ): the zeroed component is `y`, and the matrix is a
+  temporary passed straight to `Unk7F293890`. Left: `this` sits in r27 instead of r26
+  and one more saved register (r24) is used.
