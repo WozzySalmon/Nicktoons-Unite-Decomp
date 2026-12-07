@@ -1859,27 +1859,14 @@ void AModelInstance::Unk7F05C0D0(TINT a_iUnk)
         m_uiUnk14 &= 0xFD;
 }
 
-// The unit's static matrices (the code of fn_7F05DA2C, the static
-// initialiser): three vectors and three matrices.
-extern TVector4 lbl_8010DA80 __asm__("lbl_8010DA80");
-extern TVector4 lbl_8010DA90 __asm__("lbl_8010DA90");
-extern TVector4 lbl_8010DAA0 __asm__("lbl_8010DAA0");
-extern TMatrix44 lbl_8010DAB0 __asm__("lbl_8010DAB0");
-
-class TUnk7F055728Statics {
-public:
-    TUnk7F055728Statics()
-    {
-        lbl_8010DA80.Set(0.0f, -1.0f, 0.0f, 1.0f);
-        lbl_8010DA90.Set(0.0f, -1.0f, 0.0f, 1.0f);
-        lbl_8010DAA0.Set(0.0f, 0.0f, 1.0f, 1.0f);
-        lbl_8010DAB0.Set(0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-        lbl_8010DAF0.Set(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-        lbl_8010DB30.Set(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-    }
-};
-
-static TUnk7F055728Statics s_oStatics;
+// The unit's static vectors and matrices: their constructors are the
+// unit's static initialiser (fn_7F05DA2C, called by fn_7F05DB90).
+TVector4 lbl_8010DA80(0.0f, -1.0f, 0.0f, 1.0f);
+TVector4 lbl_8010DA90(0.0f, -1.0f, 0.0f, 1.0f);
+TVector4 lbl_8010DAA0(0.0f, 0.0f, 1.0f, 1.0f);
+TMatrix44 lbl_8010DAB0(0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 lbl_8010DAF0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 lbl_8010DB30(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
 // Looks a bone up by name in the skeleton.
 TINT AModelInstance::Unk7F05C16C(const TString8 &a_rName)
