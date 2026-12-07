@@ -441,17 +441,17 @@ TInputDevice *TUnk801956A0::Unk7F027F8C() const
 TINT TUnk801956A0::Unk7F027FD4()
 {
     TInputInterface *pInterface = TInputInterface::GetSingleton();
-    if (&TInputGCDeviceController::ms_oClass == TNULL)
+    const TClass *pClass = &TInputGCDeviceController::ms_oClass;
+    if (pClass == TNULL)
         return 1;
-    TINT iCount = 0;
     TUINT i = 0;
-    while (TTRUE) {
-        TInputDevice *pDevice = pInterface->GetDeviceByIndex(&TInputGCDeviceController::ms_oClass, i++);
-        if (!pDevice)
-            return iCount;
+    TINT iCount = 0;
+    TInputDevice *pDevice;
+    while ((pDevice = pInterface->GetDeviceByIndex(pClass, i++)) != TNULL) {
         if (static_cast<TInputGCDeviceController *>(pDevice)->IsEnabled())
             iCount++;
     }
+    return iCount;
 }
 
 void TUnk801956A0::DeviceList::Unk7F028064(DeviceNode *a_pNode)

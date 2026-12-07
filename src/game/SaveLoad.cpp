@@ -256,7 +256,8 @@ void TUnk7F23F3BC::Process()
 
 TUnk7F240314::TUnk7F240314(TUINT a_uiAlignment, TUINT a_uiSize, TUINT a_uiDataOffset, TUINT a_uiHeaderSize)
 {
-    TUINT uiSize = a_uiDataOffset + (a_uiHeaderSize + 0xD0);
+    TUINT uiHeader = a_uiHeaderSize + 0xD0;
+    TUINT uiSize = a_uiDataOffset + uiHeader;
     TUINT uiAllocSize = ((uiSize + a_uiAlignment) - 1) & ~(a_uiAlignment - 1);
     m_uiSize = uiSize;
     m_uiAllocSize = uiAllocSize;

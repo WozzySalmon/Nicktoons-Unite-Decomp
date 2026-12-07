@@ -17801,3 +17801,11 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - `TUnk80195AE0`'s constructor (game/Unk7F0C3DA8.cpp, `fn_7F0C3DA8`, now
   `__12TUnk80195AE0`) doesn't set `ms_pSingleton` itself: the
   `TSingleton` base constructor's store is the only one. VERIFIED.
+- `TUnk7F240314`'s constructor (game/SaveLoad.cpp): the header size is a
+  local first (`uiHeader = a_uiHeaderSize + 0xD0; uiSize = a_uiDataOffset +
+  uiHeader;`); the one-expression form adds 0xD0 to the data offset
+  instead. VERIFIED.
+- `TUnk801956A0::Unk7F027FD4` (game/AInputMap.cpp, counts the enabled
+  GameCube controllers) keeps the class address in a local tested for
+  `TNULL` and loops `while ((pDevice = GetDeviceByIndex(pClass, i++)) !=
+  TNULL)`, with `i` declared before `iCount`. VERIFIED.
