@@ -151,7 +151,7 @@ public:
     // Makes the two phase materials of both slots (fn_7F06CAD4).
     void Unk7F06CAD4() __asm__("fn_7F06CAD4");
     // Reads the regions of levelnfo.trb's "regions" block (fn_7F06B528).
-    void Unk7F06B528(const PProperties *a_pRegions) __asm__("fn_7F06B528");
+    void Unk7F06B528(const PProperties *a_pRegions);
     // Reads the cameras and regions of the level (fn_7F06AF1C).
     TBOOL Unk7F06AF1C(const TString8 &a_rcFileName);
     // Frees the phase materials and lets go of their textures (fn_7F06CC6C).

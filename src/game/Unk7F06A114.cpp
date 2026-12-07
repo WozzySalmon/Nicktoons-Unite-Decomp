@@ -43,7 +43,6 @@ extern const TFLOAT lbl_8004FE68[];
 extern const TFLOAT lbl_8004FE6C[];
 extern const TFLOAT lbl_8004FFA0[];
 extern const TFLOAT lbl_80050094[];
-extern const TFLOAT lbl_80050090[];
 extern const TFLOAT lbl_801984F0;
 extern const TFLOAT lbl_80050088[];
 extern const TFLOAT lbl_8005008C[];
@@ -411,15 +410,17 @@ void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
 {
     TDList<PProperty>::Iterator it = a_pRegions->m_llProperties.IteratorBegin();
     TDList<PProperty>::Iterator itEnd = (PProperty *)a_pRegions->m_llProperties.End();
-    TINT iOffset = 0;
-    TFLOAT fOne = lbl_80050090[0];
-    for (; it != itEnd; ++it) {
+    for (TINT i = 0; it != itEnd; ++it, i++) {
         const PProperties *pProperties = it->GetValue().GetProperties();
-        TINT iId;
+        // Unused: the camera reader (fn_7F06B158) has its target and eye at
+        // the same stack offsets, and the original frame keeps their space.
+        TVector4 vTarget;
+        TVector4 vEye;
         TVector4 vCenter;
         TVector4 vAxis0;
         TVector4 vAxis1;
         TVector4 vAxis2;
+        TINT iId;
         TFLOAT fExtent0;
         TFLOAT fExtent1;
         TFLOAT fExtent2;
@@ -431,22 +432,17 @@ void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
         pProperties->GetOptionalPropertyValue(fExtent0, s_strExtent0.m_oString);
         pProperties->GetOptionalPropertyValue(fExtent1, s_strExtent1.m_oString);
         pProperties->GetOptionalPropertyValue(fExtent2, s_strExtent2.m_oString);
-        TUnk7F06A114Region *pRegion = (TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset);
-        pRegion->m_vCenter.Set(vCenter.x, vCenter.y, vCenter.z, fOne);
-        pRegion = (TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset);
-        pRegion->m_avAxes[0].Set(vAxis0.x, vAxis0.y, vAxis0.z, fOne);
-        pRegion = (TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset);
-        pRegion->m_avAxes[1].Set(vAxis1.x, vAxis1.y, vAxis1.z, fOne);
-        pRegion = (TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset);
-        pRegion->m_avAxes[2].Set(vAxis2.x, vAxis2.y, vAxis2.z, fOne);
-        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_avAxes[0].Normalise();
-        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_avAxes[1].Normalise();
-        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_avAxes[2].Normalise();
-        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_afExtents[0] = fExtent0;
-        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_afExtents[1] = fExtent1;
-        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_afExtents[2] = fExtent2;
-        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_iId = iId;
-        iOffset += sizeof(TUnk7F06A114Region);
+        m_pRegions[i].m_vCenter.Set((const TVector3 &)vCenter);
+        m_pRegions[i].m_avAxes[0].Set((const TVector3 &)vAxis0);
+        m_pRegions[i].m_avAxes[1].Set((const TVector3 &)vAxis1);
+        m_pRegions[i].m_avAxes[2].Set((const TVector3 &)vAxis2);
+        m_pRegions[i].m_avAxes[0].Normalise();
+        m_pRegions[i].m_avAxes[1].Normalise();
+        m_pRegions[i].m_avAxes[2].Normalise();
+        m_pRegions[i].m_afExtents[0] = fExtent0;
+        m_pRegions[i].m_afExtents[1] = fExtent1;
+        m_pRegions[i].m_afExtents[2] = fExtent2;
+        m_pRegions[i].m_iId = iId;
     }
     for (TUINT i = 0; i < m_uiNumCameras; i++) {
         if (m_pCameras[i].m_iType == 0 || m_pCameras[i].m_iType == 3) {
