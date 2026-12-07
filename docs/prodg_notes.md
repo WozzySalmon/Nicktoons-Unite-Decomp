@@ -1650,3 +1650,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Reading a singleton per branch:** a `TUnk8019599CInner *p =
   Singleton->m_pUnk34;` hoisted above an `if`/`switch` loads it before the
   test; the original reads `ms_pSingleton->m_pUnk34->m_f...` inside each branch.
+- **A constant set inside an inline method is loaded late.** `p->m_iCount++;
+  p->m_fTime = 1.5f;` written out loads 1.5 (`lis`/`lfs`) before the count's
+  update; the same two statements in an inline member (`m_oTimer.Restart()`)
+  load it after the count's store, and the struct's address stays in one
+  register (`addi r11, r10, 0x42c; lwz 4(r11); stw 4(r11); stfs 0x42c(r10)`).
+  The permuter shows it as "the value comes from an inline function".
+- **Block order of a two-value tail:** `if (!a || !b) return 1; return 2;` puts
+  `li r3, 1; b end` before `li r3, 2`; `if (a && b) return 2; return 1;` and the
+  `?:` form put the 2 first and save an instruction.
