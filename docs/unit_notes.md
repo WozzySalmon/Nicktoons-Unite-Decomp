@@ -16396,3 +16396,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `.rodata`: needs `toshi/TTextureFactory.h` (the two texture HAL strings) and
   a `TSTRIPPED` function returning -1.0f after `Unk7F1B7740` (the last float).
   `InitialiseClass`/`DeinitialiseClass` come before the constructor.
+
+## Unk7F087F70 (0x7F087F70-0x7F0882E4) — linked
+
+- All functions match; linked with `.rodata` 0x80055858-0x80055920 and `.bss`
+  0x80126CF8-0x80126D04.
+- `Unk5` ends `if (... != 2 || GetOwner() != Unk7F0892CC()) return 1; return 2;`:
+  the original's block order (`li r3, 1; b end` then `li r3, 2`) comes from the
+  early return of 1; `if (a && b) return 2; return 1;` puts the 2 first.
