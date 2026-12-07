@@ -704,6 +704,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 *Per-unit decompilation findings live in [`unit_notes.md`](unit_notes.md).*
 - **Inline virtuals of a base class that derived units also include:** a function with an `__asm__("fn_...")` label cannot have a body inside the class (parse error). Name the function by its mangled name in `symbols.txt` instead, and put the in-class bodies under an `#ifdef` that only the owning unit defines; the other units see plain declarations (otherwise each derived unit emits a copy). The owning unit then emits them after its template instances and before the destructor of a template member's class, as the original does (defining them `inline` in the `.cpp` after the class puts a template class's destructor before them).
+- **One set of loads, two sets of stores:** when the original loads a
+  vector's four words once and stores them to a member *and* to an unused
+  stack slot, the copy went through an inline setter that takes the
+  `TVector4` by value (`void SetX(TVector4 v) { m_vX = v; }`): the by-value
+  temporary is stored, and the member gets the same registers. A plain
+  assignment gives only the member's stores; a named local copy stores the
+  local and reloads it (APlayerEntity slot 11, `SetRespawnPoint`).
 - **Iterators passed by value:** the original's `T2DynamicVector<T>` `Erase`/`Insert` take the iterator by value (the caller passes a stack copy). Write `Iterator itCopy(it); vec.Erase(itCopy);`. A discarded `Erase` result shares the stack temporary with the loop condition's `End()`.
 - **Iterator passed by reference:** a call that passes a named iterator's own stack address (no copy first) means a reference parameter. `T2DList<T>::InsertBefore` takes `const Iterator &` (mangled `RC`): the sound manager's sorted insert passes its loop iterator directly. Temporaries look the same either way.
 - **An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier):** `TMatrix44::Unk7F293890(q, m)` written directly, with `&q` also passed to a later call, makes GCC keep `fp+offset` in a callee-saved register across the call (one extra `stmw` register, every later offset differs). The original does not: wrap the first call in `inline void GetRotation(TQuaternion &, const TMatrix44 &)`. A by-value return of the inline function adds a copy; an out-parameter does not (`Unk7F089CDC::Unk8`).
