@@ -172,6 +172,11 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
 
 ## Core Toshi types and idioms
 
+- **An inline default constructor used only by `TDEFINE_CLASS`'s create
+  functions** is still emitted out of line in the unit with the class's
+  vtable (GCC 2.95 with `-fno-weak` emits every inline member there). When
+  the original has no such function, declare it `TSTRIPPED` in the class and
+  define it `inline` after the class (game/AControllerRemovedState.h).
 - **Allocations (`new` / `delete`):** Every `new` inlines Toshi's allocator
   `TMalloc(size, 0, 0, -1)`, and `delete` of a class without a destructor calls
   Toshi's free (`include/toshi/TMemory.h`). The size in `li r3, N` must match,

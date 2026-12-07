@@ -61,7 +61,7 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
             if (pDevice != TNULL) {
                 TBOOL bUnk = TFALSE;
                 if (iState != 0)
-                    bUnk = Unk7F013E48(pDevice) == 0;
+                    bUnk = Unk7F013E50(pDevice) == 0;
                 if (!pDevice->IsEnabled() || (bUnk && iValid > 1)) {
                     bFound = TTRUE;
                     Unk7F013DD0(pDevice);
@@ -73,7 +73,7 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
             Unk7F013AA0();
             return TTRUE;
         }
-        TINT iValue = Unk7F013E50(pDevice);
+        TINT iValue = Unk7F013E48(pDevice);
         if (iState != 0 && Unk7F013E58(iValue) == 0)
             Unk7F013E60(iValue);
         else
@@ -90,11 +90,23 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
+void AControllerRemovedState::Unk7F013AA0()
+{
+    if (m_iUnk2C0 != 0) {
+        AGameState::Unk7F0111E8();
+        TUnk7F1C9FA4 *pUnk = new TUnk7F1C9FA4(1);
+        Unk7F1CAAEC(pUnk, (TINT)TUnk801956A0::ms_pSingleton->Unk7F027F8C());
+        g_oTheApp.m_pUnk58->Unk7F011918(pUnk);
+    } else {
+        AGameState::Unk7F0111E8();
+    }
+}
+
 void AControllerRemovedState::OnInsertion()
 {
     TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
     m_pUnk58 = new TUnk7F21863C();
-    m_pUnk58->Unk7F218894((const TWCHAR *)"", 0);
+    m_pUnk58->Unk7F218894((const TWCHAR *)L"", 0);
     m_pUnk58->SetFlag(1, TFALSE);
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
@@ -130,6 +142,13 @@ void AControllerRemovedState::OnRemoval()
     ASoundManager::ms_pSingleton->Unk7F03E1AC(m_iUnk2C4);
 }
 
+TINT AControllerRemovedState::Unk7F013DD0(TInputDeviceController *a_pDevice)
+{
+    if (a_pDevice->IsA(&TInputGCDeviceController::ms_oClass))
+        return a_pDevice->GetPortIndex();
+    return 0;
+}
+
 TINT AControllerRemovedState::Unk7F013E48(TInputDeviceController *a_pDevice) { return 0; }
 TINT AControllerRemovedState::Unk7F013E50(TInputDeviceController *a_pDevice) { return 0; }
 TINT AControllerRemovedState::Unk7F013E58(TINT a_iValue) { return 0; }
@@ -155,30 +174,11 @@ void AControllerRemovedState::Unk7F013F00()
     m_pUnk58->Unk7F218894((const TWCHAR *)pRecord, 0);
 }
 
-void AControllerRemovedState::Unk7F013AA0()
-{
-    if (m_iUnk2C0 != 0) {
-        AGameState::Unk7F0111E8();
-        TUnk7F1C9FA4 *pUnk = new TUnk7F1C9FA4(1);
-        Unk7F1CAAEC(pUnk, (TINT)TUnk801956A0::ms_pSingleton->Unk7F027F8C());
-        g_oTheApp.m_pUnk58->Unk7F011918(pUnk);
-    } else {
-        AGameState::Unk7F0111E8();
-    }
-}
-
-TINT AControllerRemovedState::Unk7F013DD0(TInputDeviceController *a_pDevice)
-{
-    if (a_pDevice->IsA(&TInputGCDeviceController::ms_oClass))
-        return a_pDevice->GetPortIndex();
-    return 0;
-}
-
 void AControllerRemovedState::AddController(TInputDeviceController *a_pDevice)
 {
-    TINT iValue = Unk7F013E48(a_pDevice);
+    TINT iValue = Unk7F013E50(a_pDevice);
     m_oRecords.PushBack(new TUnk7F013FCC(a_pDevice, iValue));
-    Unk7F013E50(a_pDevice);
+    Unk7F013E48(a_pDevice);
 }
 
 TINT TUnk7F013FC0List::Size() const

@@ -908,7 +908,7 @@ config.libs = [
             Object(Matching, "game/TGUITextComponent.cpp"),
             Object(NonMatching, "game/TLightingNode.cpp"),
             Object(Matching, "game/APhaseSoldierSummon.cpp"),
-            Object(NonMatching, "game/AControllerRemovedState.cpp"),
+            Object(Matching, "game/AControllerRemovedState.cpp"),
             Object(NonMatching, "game/APlayerSchedule.cpp"),
             Object(NonMatching, "game/APropPickupable.cpp"),
             Object(NonMatching, "game/APropStamper.cpp"),

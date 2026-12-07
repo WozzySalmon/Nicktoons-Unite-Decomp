@@ -17191,3 +17191,9 @@ original's order. Not changed:
   (`delete p; p = TNULL;` shares one zero register, 1 instruction short)
   and with the sound manager calls taking the names as temporaries. Every
   function of the unit now matches.
+  Linked (Matching): the inline default constructor is `TSTRIPPED` (GCC
+  emitted it out of line in the vtable's unit, 0x44 bytes too many), the
+  functions are in the original's order (Unk7F013AA0 after OnUpdate,
+  Unk7F013DD0 after OnRemoval), OnInsertion's empty text is `L""` (the
+  4-byte lbl_80045BCC), and the two identical getters at 0x7F013E48 and
+  0x7F013E50 now carry their own addresses' names (they were swapped).

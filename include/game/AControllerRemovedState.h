@@ -73,8 +73,9 @@ class AControllerRemovedState : public AGameState {
     TDECLARE_CLASS();
 
 public:
-    // Only the create functions use it.
-    AControllerRemovedState() { m_oRecords.m_iLast = -1; }
+    // Only the create functions use it (inlined; the linker dropped the
+    // out-of-line copy).
+    AControllerRemovedState() TSTRIPPED;
     AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2);
     virtual ~AControllerRemovedState();
 
@@ -109,6 +110,7 @@ public:
     TUnk7F013FC0List m_oRecords;  // 0x2C8
 };
 
+inline AControllerRemovedState::AControllerRemovedState() { m_oRecords.m_iLast = -1; }
 inline TBOOL AControllerRemovedState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent) { return TTRUE; }
 inline void AControllerRemovedState::Unk4(const TInputInterface::InputEvent *a_pInputEvent) {}
 inline TBOOL AControllerRemovedState::Unk5(const TInputInterface::InputEvent *a_pInputEvent) { return TTRUE; }
