@@ -85,68 +85,71 @@ APopper::~APopper()
 
 void APopper::Unk7F103634()
 {
+    // Looks up the four gun bones and the gun centre.
+    // Near miss (6 of 123): the original also keeps a copy of this + 0x10
+    // (made before the loop) for the gun-centre lookup.
     TString8 str((T2Allocator *)TNULL);
+    ANTCharEntity *pChar = this;
     for (TINT i = 0; i < 4; i++) {
         str.Format("ch_gun%d", i + 1);
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        m_aUnk408[i] = ref->Unk7F05C1C0(str);
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_aUnk408[i] = oModel->Unk7F05C1C0(str);
     }
-    TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-    TString8 strCentre("ch_guncentre", (T2Allocator *)TNULL);
-    m_iUnk418 = ref->Unk7F05C1C0(strCentre);
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iUnk418 = oModel->Unk7F05C1C0(TString8("ch_guncentre"));
+    }
 }
 
 void APopper::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AEnemy::Unk7F082B5C(a_fDeltaTime);
+    ANTCharEntity *pChar = this;
     Unk7F103D30();
-    if (m_iUnk2B4 == 1) {
-        TVector4 *pTarget = &m_oComponents.m_pMotor->Unk24();
-        if (pTarget != TNULL) {
-            TVector4 vTarget = *pTarget;
-            TVector4 vDir = Unk7F084050();
-            TFLOAT fAngle = vDir.GetAngleBetweenVector(vTarget);
-            if (fAngle > 0.5f) {
-                m_oComponents.m_pMotor->Unk37(1);
-                Unk7F084810(0x6B, -1.0f);
-            } else if (fAngle < -0.5f) {
-                m_oComponents.m_pMotor->Unk37(1);
-                Unk7F084810(0x6A, -1.0f);
-            } else {
-                m_oComponents.m_pMotor->Unk37(0);
-                TFLOAT f = m_oComponents.m_pMotor->Unk11();
-                if (f > 0.0f) {
-                    if (Unk7F084624() != 0)
-                        Unk7F084810(2, -1.0f);
-                } else {
-                    Unk7F084810(1, -1.0f);
-                }
-            }
+    // Turning on the spot towards the motor's goal: turn left or right
+    // (states 0x6B / 0x6A) beyond half a radian, else walk (state 1) or
+    // stand (state 2 from state 1).
+    if (pChar->m_iUnk2B4 == 1 && m_oComponents.m_pMotor->Unk7F0BB178() != 0) {
+        TVector4 vGoal = m_oComponents.m_pMotor->Unk24();
+        TVector4 vFacing = pChar->Unk7F084050();
+        TFLOAT fAngle = vFacing.GetAngleBetweenVector(vGoal);
+        if (!(fAngle <= 0.5f)) {
+            m_oComponents.m_pMotor->Unk37(1);
+            Unk7F084810(0x6B, -1.0f);
+        } else if (!(fAngle >= -0.5f)) {
+            m_oComponents.m_pMotor->Unk37(1);
+            Unk7F084810(0x6A, -1.0f);
+        } else {
+            m_oComponents.m_pMotor->Unk37(0);
+            if (!(m_oComponents.m_pMotor->Unk11() <= 0.0f))
+                Unk7F084810(1, -1.0f);
+            else if (Unk7F084624() == 1)
+                Unk7F084810(2, -1.0f);
         }
     }
-    if (m_pUnk41C != TNULL) {
-        if (Unk7F084688() == 0 && m_iUnk2B4 == 0 && Unk7F084674() == 0
-            && Unk7F08466C() == 0 && Unk7F0C0840() == 0 && m_pUnk3B8 == TNULL) {
-            if (m_pUnk41C->Unk7F1ED4DC() != 0) {
-                m_pUnk41C->Unk7F082B5C(a_fDeltaTime);
-                TMatrix44 mGun;
-                m_pAnimD0->GetModelInstance()->Unk7F05C25C(m_iUnk418, mGun);
-                TVector4 vGun = mGun.AsBasisVector4(BASISVECTOR_RIGHT);
-                TVector4 vPos = vGun;
-                vPos.w += Unk7F084640()->y * 0.85f;
-                m_pUnk41C->Unk7F084118(vPos);
-            } else if (m_pUnk41C->Unk7F1ED4DC() != 0) {
-                m_pUnk41C->Unk7F1ECBF8();
-            } else {
-                m_pUnk41C->Unk7F1ECAC4();
+    // The shield follows the gun centre while the popper is free to act.
+    if (m_pUnk41C != TNULL && Unk7F084688() == 0 && GetUnk2B4() == 0 && Unk7F084674() == 0
+        && Unk7F08466C() == 0 && Unk7F0C0840() == 0 && m_pUnk3B8 == TNULL) {
+        if (m_pUnk41C->Unk7F1ED4DC()) {
+            m_pUnk41C->Unk7F082B5C(a_fDeltaTime);
+            TMatrix44 mGun;
+            {
+                ANTWorldEntityAnimated *pAnimated = this;
+                TRef<AModelInstance> oModel(pAnimated->m_pAnimD0->GetModelRef());
+                oModel->Unk7F05C25C(m_iUnk418, mGun);
             }
-        } else if (m_pUnk41C->Unk7F1ED4DC() != 0) {
-            m_pUnk41C->Unk7F1ECBF8();
+            TVector4 vPos = mGun.GetTranslation();
+            vPos.y += Unk7F084640()->y * 0.85f;
+            m_pUnk41C->Unk7F084118(vPos);
         }
+        if (!m_pUnk41C->Unk7F1ED4DC())
+            m_pUnk41C->Unk7F1ECAC4();
+    } else if (m_pUnk41C != TNULL && m_pUnk41C->Unk7F1ED4DC()) {
+        m_pUnk41C->Unk7F1ECBF8();
     }
     if (m_pUnk3B8 != TNULL)
         Unk7F0BE268(0);
-    if (m_fUnk404 > 0.0f)
+    if (!(m_fUnk404 <= 0.0f))
         m_fUnk404 -= a_fDeltaTime;
 }
 

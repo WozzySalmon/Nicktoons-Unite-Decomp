@@ -18852,3 +18852,15 @@ copies differ and are not merged (75-85 instructions).
   `GetModelRef()` in its own block with a `TString8` temporary), bit 2 of
   0x84 cleared, `Unk7F1D947C(pChar, 1.0)`, and a new `TUnk7F1E5D34(pChar,
   -0.4)` stored at 0x3B4 (the draft stored it in the missile-effect field).
+- APopper slot 11 `Unk7F082B5C` verified, rewritten from the original:
+  with 0x2B4 == 1 and the motor's slot 45 set, it turns towards the
+  motor's goal (states 0x6B / 0x6A beyond +-0.5), else stops turning and
+  enters state 1 while the motor's speed (slot 11) is above 0, or state 2
+  from state 1 (the draft had those two the other way round). The shield
+  follows the gun centre at 0.85 of slot 28's height on y (the draft added
+  it to w); when the shield is down it is raised again (slot 81), and when
+  the popper is busy a raised shield is lowered (slot 82). Codegen: the
+  second condition reads 0x2B4 with `GetUnk2B4()` and the model through an
+  `ANTWorldEntityAnimated *` in the block (a `pChar` there gives other
+  registers). `Unk7F103634` (gun bones) rewritten: 6 of 123 off, the
+  original keeps a second copy of `this + 0x10` for the gun-centre lookup.
