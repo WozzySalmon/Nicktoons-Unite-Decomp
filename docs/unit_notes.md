@@ -19480,3 +19480,14 @@ copies differ and are not merged (75-85 instructions).
   `PropertySet::Iterator end = GetPropertyInfoSet()->End();
   if (it.Index() != end.Index()) return *it; return TNULL;`. AAbilityPod's
   `Unk7F11FFF4` and `fn_7F1C5104`/`fn_7F1C5268` moved closer.
+- `TGUIDeserialisable::Deserialise` is still 1 word short: the original
+  keeps a second copy of `&pSpec->GetName()` (`mr r28, r30` before
+  `GetProperty`) for the enumerated branch's `SetProperty`, and has an
+  8-byte larger frame. A `const TPString8 &rName` local in any combination
+  of the three uses changes nothing. The permuter cannot parse the unit
+  (nested `PropertySet::Iterator`).
+- TGUIStyle `InitialiseClass` (98%): the original gives each of the five
+  specs its own stack slot and stores the new spec there straight after its
+  constructor. Passing the spec by `const &` to `AddPropertySpec` with one
+  block-scoped `pSpec` per property gets the length right (1364) but shares
+  one slot; five differently named locals do not help.
