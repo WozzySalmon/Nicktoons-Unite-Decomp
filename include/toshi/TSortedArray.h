@@ -48,6 +48,30 @@ public:
         return it;
     }
 
+    // The first item equal to a_rcValue, or End().
+    Iterator Find(const T &a_rcValue)
+    {
+        TINT iStart = 0;
+        TINT iEnd = Size() - 1;
+        while (iStart <= iEnd) {
+            TINT iMiddle = (iStart + iEnd) / 2;
+            TINT iResult = SortResults()(a_rcValue, m_pData[iMiddle]);
+            if (iResult < 0) {
+                iEnd = iMiddle - 1;
+            } else if (iResult > 0) {
+                iStart = iMiddle + 1;
+            } else {
+                for (iMiddle--; iMiddle >= iStart && SortResults()(m_pData[iMiddle], a_rcValue) == 0; iMiddle--)
+                    ;
+                Iterator oFound;
+                oFound.m_iIndex = iMiddle + 1;
+                oFound.m_poArray = this;
+                return oFound;
+            }
+        }
+        return End();
+    }
+
     // Opens a gap of a_iCount elements at a_iIndex. A full buffer is
     // replaced by a larger one with the elements copied around the gap.
     void InsertGap(TINT a_iIndex, TINT a_iCount)

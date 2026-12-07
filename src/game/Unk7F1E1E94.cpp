@@ -17,11 +17,9 @@ TUnk7F1E1E94::TUnk7F1E1E94()
     m_fUnk24 = 1.0f;
 }
 
-void TUnk7F1E1E94::Unk7F1E1EE8(TINT a_iMode)
+TUnk7F1E1E94::~TUnk7F1E1E94()
 {
     Unk7F1E201C();
-    if (a_iMode & 1)
-        TFree(this);
 }
 
 void TUnk7F1E1E94::Unk7F1E1F28(TFLOAT a_fUnk)

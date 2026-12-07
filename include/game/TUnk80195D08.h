@@ -17,6 +17,7 @@ struct TUnk80195D08Info {
 // An entry of the table (0xC bytes), sorted by its number.
 struct TUnk80195D08Entry {
     TUnk80195D08Entry() {}
+    TUnk80195D08Entry(TINT a_iNumber) : m_iUnk0(a_iNumber) {}
     TUnk80195D08Entry(TINT a_iNumber, const TUnk80195D08Info &a_rcInfo) : m_iUnk0(a_iNumber), m_oUnk4(a_rcInfo) {}
     ~TUnk80195D08Entry() {}
 
@@ -38,30 +39,6 @@ public:
     TUnk80195D08Table(TINT a_iGrowSize, TINT a_iSize)
         : TSortedArray<TUnk80195D08Entry, TUnk80195D08EntrySort>(a_iGrowSize, a_iSize)
     {
-    }
-
-    // The first entry with a_rKey's number.
-    Iterator Find(const TUnk80195D08Entry &a_rKey)
-    {
-        TINT iStart = 0;
-        TINT iEnd = Size() - 1;
-        while (iStart <= iEnd) {
-            TINT iMiddle = (iStart + iEnd) / 2;
-            TINT iResult = a_rKey.m_iUnk0 - m_pData[iMiddle].m_iUnk0;
-            if (iResult < 0) {
-                iEnd = iMiddle - 1;
-            } else if (iResult > 0) {
-                iStart = iMiddle + 1;
-            } else {
-                for (iMiddle--; iMiddle >= iStart && m_pData[iMiddle].m_iUnk0 == a_rKey.m_iUnk0; iMiddle--)
-                    ;
-                Iterator oFound;
-                oFound.m_iIndex = iMiddle + 1;
-                oFound.m_poArray = this;
-                return oFound;
-            }
-        }
-        return End();
     }
 };
 

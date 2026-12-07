@@ -17,9 +17,8 @@ class TUnk7F1E1E94 {
 public:
     TUnk7F1E1E94() __asm__("fn_7F1E1E94");
 
-    // The caller passes 2 to destroy it and 3 to destroy and free it (it is
-    // GCC's in-charge destructor, called by hand).
-    void Unk7F1E1EE8(TINT a_iMode);
+    // Gives the particle back.
+    ~TUnk7F1E1E94();
     void Unk7F1E1F28(TFLOAT a_fUnk);
     void Unk7F1E1F4C(TINT a_iUnk);
     void Unk7F1E1F70(TVector4 &a_rVec);

@@ -7,6 +7,8 @@
 #include "game/TUnk7F1E1E94.h"
 #include "game/TUnk7F1E6E18.h"
 #include "game/TUnk7F1F6E64.h"
+#include "toshi/TSortedArray.h"
+#include "toshi/T2Locale.h"
 
 class APlayerEntity;
 class TPString8;
@@ -14,17 +16,36 @@ class TPooledString8;
 class TPString8Static;
 class TUnk7F069E78;
 
-// The sorted (ability id, hint value) pairs behind AAbilityPod's 0x184
-// pointer. The count sits immediately before them, as in the original.
-struct TAbilityPodHintPair {
-    TINT m_iKey;
-    TINT m_iValue;
+// A hint shown when a player gets an ability: the ability id and its
+// localised text. The pod keeps them sorted by id. The copy constructor
+// keeps the constructor's temporaries in one shared stack slot, and the
+// member-wise assignment copies the two words one at a time (as the
+// original's insert loops do).
+struct AAbilityPodHint {
+    AAbilityPodHint() {}
+    AAbilityPodHint(TINT a_iAbility) : m_iAbility(a_iAbility) {}
+    AAbilityPodHint(TINT a_iAbility, TWCHAR *a_wszText) : m_iAbility(a_iAbility), m_wszText(a_wszText) {}
+    AAbilityPodHint(const AAbilityPodHint &a_rcOther) : m_iAbility(a_rcOther.m_iAbility), m_wszText(a_rcOther.m_wszText) {}
+    AAbilityPodHint &operator=(const AAbilityPodHint &a_rcOther)
+    {
+        m_iAbility = a_rcOther.m_iAbility;
+        m_wszText = a_rcOther.m_wszText;
+        return *this;
+    }
+    ~AAbilityPodHint() {}
+
+    TINT m_iAbility;   // 0x0
+    TWCHAR *m_wszText; // 0x4
 };
-struct TAbilityPodHintArray {
-    TINT m_iGrowSize;
-    TINT m_iCount;
-    TAbilityPodHintPair m_aPairs[1];
+
+// Orders the hints by their ability ids.
+struct AAbilityPodHintSort {
+    TINT operator()(const AAbilityPodHint &a_rcA, const AAbilityPodHint &a_rcB) const
+    {
+        return a_rcA.m_iAbility - a_rcB.m_iAbility;
+    }
 };
+
 class TUnk7F023748;
 
 // A 0x290-byte animated world prop that turns an ability pickup into a
@@ -37,7 +58,7 @@ class AAbilityPod : public AWorldPropAnimated {
     TDECLARE_CLASS();
 
 public:
-    AAbilityPod(); // not decompiled yet
+    AAbilityPod();
     virtual ~AAbilityPod();
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);       // slot 11
@@ -51,7 +72,16 @@ public:
     virtual TINT Unk7F0846CC();                          // slot 54
     virtual TFLOAT Unk7F08479C();                        // slot 69
 
-    static void Unk7F11ED24();
+    void Unk7F11ED24();
+
+    // Adds the hint text a_iString for ability a_iAbility. The constructor
+    // calls it twelve times: each id is loaded before the GetString call and
+    // kept in a saved register, which an inline call's argument gives (a
+    // constant written straight into the hint is loaded after the call).
+    void AddHint(TINT a_iAbility, TINT a_iString)
+    {
+        m_oHints.Push(AAbilityPodHint(a_iAbility, T2Locale::ms_pSingleton->GetString(a_iString)));
+    }
 
     void Unk7F11EE58();
     void Unk7F11FAC4(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk);
@@ -67,10 +97,7 @@ public:
 
     TINT m_iUnk170;                  // 0x170: the pickup's state (0, 1 or 2)
     TINT m_iUnk174;                  // 0x174: the ability id from "Ability"
-    TINT m_iUnk178;                  // 0x178
-    TINT m_iUnk17C;                  // 0x17C
-    TINT m_iUnk180;                  // 0x180
-    TAbilityPodHintArray *m_pPairs184; // 0x184: the hint-entry array
+    TSortedArray<AAbilityPodHint, AAbilityPodHintSort> m_oHints; // 0x178
     TINT m_iUnk188;                  // 0x188: the pickup's activation state
     TFLOAT m_fUnk18C;                // 0x18C
     TINT m_iUnk190;                  // 0x190: the ability group

@@ -239,7 +239,8 @@ PPropertyReader's definition blocks (`fn_7F28A854`, now
 `_._t12TSortedArray2Z...`), and two Push copies are inlined:
 PPropertyReader::AddDefinitionBlock (by pooled name, as OpenBarnyard's
 `-strName.Compare(...)`), AFloatHudElement::Unk7F01BE10 (by distance) and
-the ten inserts of TUnk80195D08's table fill `fn_7F1C305C` (by number).
+the ten inserts of TUnk80195D08's table fill `fn_7F1C305C` (by number) and
+the twelve hint inserts of AAbilityPod's constructor.
 - The search is T2SortedVector::FindInsertionPoint, but it calls
   `-SortResults()(stored, new)` (the comparators are written in natural
   order) and returns an iterator built with its default constructor, the
@@ -248,6 +249,11 @@ the ten inserts of TUnk80195D08's table fill `fn_7F1C305C` (by number).
   got its member-by-member copy constructor, the two compile the same.
 - Push keeps `TBOOL bNotUnique = TFALSE;` before the search: the table
   fill stores 0 to the flag twice per insert.
+- `Find(key)` (the first equal item, or `End()`) is the same search with
+  `SortResults()(key, stored)`, stepping back over equal items. Its callers
+  build the key as a temporary in the call, `Iterator it =
+  Find(T(id));`, so the iterator's slot comes first, then the key's, then
+  the returned iterator's (TUnk80195D08's lookups, AAbilityPod's hint).
 - Insert opens a gap: a full buffer is replaced by `new T[size +
   max(1, grow)]`, the items before the gap copied forward and the rest one
   place up, all three loops sharing one counter; otherwise the items move up

@@ -17648,3 +17648,31 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   keyframe one had been named `Erase(Node *&, Node *&)` (now in
   rejected_renames.tsv). Clear calls `this->DeleteNodes(&it, &end)` and
   verifies too.
+
+### game/Unk7F11C6BC: AAbilityPod constructor written (near-miss, 2309 vs 2307), destructor verified
+
+- 0x178-0x187 is a `TSortedArray<AAbilityPodHint, AAbilityPodHintSort>`
+  (grow 10, size 0): hints of {ability id, `TWCHAR *` text}, sorted by id
+  (the old `TAbilityPodHintArray` view was the new[] cookie). The
+  constructor adds twelve through an inline `AddHint(id, string)`: ids
+  9, 10, 11, 13, 14, 15, 1, 2, 3, 5, 6, 4 with strings 0x83-0x8E, then
+  calls `Unk7F11ED24()` as a member (the original passes `this`; it was
+  declared static). Members: m_iUnk170 0, m_iUnk188 0, m_fUnk18C/198 0.0f,
+  m_iUnk1B0 0, m_iUnk1B4 1, m_iUnk1B8 0, m_oUnk200(GasCloudDP, 0x20, 0.0f),
+  m_oUnk268/27C(0.1f, 0.0f).
+- `AAbilityPodHint` needs a copy constructor (one shared temporary slot)
+  and a member-wise `operator=` (the insert loops copy word by word).
+- Left: register numbering at the start (the original computes the hint
+  temporary's address after the first GetString; ours holds it from the
+  top), so one more spill (2 instructions).
+- `TUnk7F1E1E94`'s `fn_7F1E1EE8` is its real destructor
+  `_._12TUnk7F1E1E94` (verified; `Unk7F1E1EE8(TINT)` rejected), so the
+  destructor body is only the four releases (the last one clears 0x1C4
+  again, as in the original) and the members destroy themselves: VERIFIED.
+- `Unk7F11FFF4` now uses `TSortedArray::Find(AAbilityPodHint(id))` with the
+  iterator declared first (112 vs 114: the original keeps `&it` and the
+  key pointer in registers). TUnk80195D08's two lookups were rewritten the
+  same way (`if (m_iUnk14 != 11) { Iterator it = ...; return ...; } return
+  0;`), each 2 instructions off for the same reason.
+- `TUnk7F1CE928::Unk7F1CE6C4` takes two `const TWCHAR *` (its mangled
+  name says so).

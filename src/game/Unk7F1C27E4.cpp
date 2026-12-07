@@ -247,22 +247,20 @@ void TUnk80195D08::Unk7F1C50C4()
 
 TUnk7F2AECAC *TUnk80195D08::Unk7F1C5104()
 {
-    if (m_iUnk14 == 11)
-        return TNULL;
-    TUnk80195D08Entry oKey;
-    oKey.m_iUnk0 = m_iUnk14;
-    Iterator it = m_oUnk4.Find(oKey);
-    return Unk7F2AECAC(Get(it)->m_oUnk4.m_pUnk0);
+    if (m_iUnk14 != 11) {
+        Iterator it = m_oUnk4.Find(TUnk80195D08Entry(m_iUnk14));
+        return Unk7F2AECAC(Get(it)->m_oUnk4.m_pUnk0);
+    }
+    return TNULL;
 }
 
 TINT TUnk80195D08::Unk7F1C5268()
 {
-    if (m_iUnk14 == 11)
-        return 0;
-    TUnk80195D08Entry oKey;
-    oKey.m_iUnk0 = m_iUnk14;
-    Iterator it = m_oUnk4.Find(oKey);
-    return Get(it)->m_oUnk4.m_uiUnk4;
+    if (m_iUnk14 != 11) {
+        Iterator it = m_oUnk4.Find(TUnk80195D08Entry(m_iUnk14));
+        return Get(it)->m_oUnk4.m_uiUnk4;
+    }
+    return 0;
 }
 
 #include "game/TUnk80195D0C.h"

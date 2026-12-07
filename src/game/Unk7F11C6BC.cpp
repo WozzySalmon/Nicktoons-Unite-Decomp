@@ -82,7 +82,24 @@ static TPString8Static s_strLogoJN = "AbilityPickUpLogoJN";
 // is the last one in memory, as in the original.
 TVector4 s_avAbilityPodColours[4];
 
-// The constructor is still the original code: fn_7F11C754.
+AAbilityPod::AAbilityPod()
+    : m_iUnk170(0), m_oHints(10, 0), m_iUnk188(0), m_fUnk18C(0.0f), m_fUnk198(0.0f), m_iUnk1B0(0), m_iUnk1B4(1),
+      m_iUnk1B8(0), m_oUnk200(s_strAbilityPodGasCloudDP, 0x20, 0.0f), m_oUnk268(0.1f, 0.0f), m_oUnk27C(0.1f, 0.0f)
+{
+    AddHint(9, 0x83);
+    AddHint(10, 0x84);
+    AddHint(11, 0x85);
+    AddHint(13, 0x86);
+    AddHint(14, 0x87);
+    AddHint(15, 0x88);
+    AddHint(1, 0x89);
+    AddHint(2, 0x8A);
+    AddHint(3, 0x8B);
+    AddHint(5, 0x8C);
+    AddHint(6, 0x8D);
+    AddHint(4, 0x8E);
+    Unk7F11ED24();
+}
 
 AAbilityPod::~AAbilityPod()
 {
@@ -100,23 +117,8 @@ AAbilityPod::~AAbilityPod()
     }
     if (m_pModel1C0) {
         TUnk7F05EF50::ms_pSingleton->Unk7F05F410(m_pModel1C0);
-        m_pModel1C0 = TNULL;
+        m_pModel1C4 = TNULL; // sic: the original clears 0x1C4 again
     }
-    m_oUnk268.TUnk7F1F69B8::~TUnk7F1F69B8();
-    m_oUnk27C.TUnk7F1F69B8::~TUnk7F1F69B8();
-    m_pStr264.Release(TNULL);
-    m_pStr260.Release(TNULL);
-    if (m_oUnk200.m_strUnk00.m_pPtr) {
-        if (m_oUnk200.m_strUnk00.m_pPtr->DecRefCount() == 0)
-            m_oUnk200.m_strUnk00.m_pPtr->Delete();
-        m_oUnk200.m_strUnk00.m_pPtr = TNULL;
-    }
-    m_oUnk1D0.Unk7F1E1EE8(2);
-    if (m_pPairs184) {
-        TFree(m_pPairs184);
-        m_pPairs184 = TNULL;
-    }
-    this->AWorldPropAnimated::~AWorldPropAnimated(); // called as a member destructor
 }
 
 void AAbilityPod::Unk7F11ED24()
@@ -360,31 +362,8 @@ void AAbilityPod::Unk7F11FFF4()
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
     const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iUnk1B8);
 
-    TINT iKey = m_iUnk174;
-    TINT iFirst = 0;
-    TINT iLast = m_pPairs184->m_iCount - 1;
-    TAbilityPodHintPair *pFound = m_pPairs184->m_aPairs;
-    TBOOL bFound = TFALSE;
-    while (iFirst <= iLast) {
-        TINT iMid = (iFirst + iLast) / 2;
-        TINT iMidKey = m_pPairs184->m_aPairs[iMid].m_iKey;
-        if (iKey < iMidKey) {
-            iLast = iMid - 1;
-        } else if (iKey > iMidKey) {
-            iFirst = iMid + 1;
-        } else {
-            while (iMid - 1 >= iFirst && m_pPairs184->m_aPairs[iMid - 1].m_iKey == iKey) {
-                iMid--;
-            }
-            pFound = &m_pPairs184->m_aPairs[iMid];
-            bFound = TTRUE;
-            break;
-        }
-    }
-    if (!bFound) {
-        pFound = m_pPairs184->m_aPairs;
-    }
-    pUnk5C->Unk7F1CE6C4(pText, pFound->m_iValue);
+    TSortedArray<AAbilityPodHint, AAbilityPodHintSort>::Iterator it = m_oHints.Find(AAbilityPodHint(m_iUnk174));
+    pUnk5C->Unk7F1CE6C4(pText, it->m_wszText);
 }
 
 void AAbilityPod::Unk7F0828CC(TUnk7F069E78 *a_pProperties)

@@ -1914,3 +1914,16 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   original keeps between other temporaries' slots points at a copy
   constructor (Nicktoons Unite!'s TArray::Iterator, PPropertyReader's
   LoadProperty).
+  The same goes for a repeated temporary: twelve `Push(T(id, f()))`
+  statements of an 8-byte `T` without a copy constructor get twelve stack
+  slots; with one they share a single slot (AAbilityPod's constructor).
+- **A constant held in a saved register across a call means an extra
+  inline level.** In `Push(T(9, GetString(x)))` the inline constructor's
+  constant argument is substituted, so `li rN,9` comes after the call.
+  When the constant first passes through an inline function's parameter
+  (`AddHint(9, 0x83)`, whose body builds `T(a_iId, GetString(a_iString))`),
+  it is copied into a pseudo before the call and stays in a saved
+  register (`li r27,9` before the call, `stw r27` after it).
+- **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
+  user-written member-wise `operator=`.** The implicit assignment of such a
+  struct is a block copy (both loads, then both stores).
