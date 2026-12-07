@@ -17822,3 +17822,18 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   original stores both floats before loading `m_pUnkA0` (ours loads it
   first); writing 0.75 before 0.01 gives that order but swaps the two
   constants in `.rodata`.
+
+### game/AGhostPirateSchedule.cpp linked (Matching)
+
+- `Unk7F1C0B78`'s switch has `case 0x59:` on the default's body (0x59 is
+  the third schedule the unit's `Unk7F1C0C58` handles). With only the two
+  real cases, ProDG uses its character cost table (all case values within
+  -1..127) and tests 0x2A first; the extra label gives the original's tree
+  (`cmpwi 0x57; beq; bgt default; cmpwi 0x2A; beq; b default`).
+- The schedule calls `AGhostPirate::Unk7F0DD9E4/Unk7F0DDEF0` (the unit now
+  includes `AGhostPirate.h`); the two stand-in declarations in `AEnemy.h`
+  that nothing defined are gone.
+- `.rodata`: the task table is `extern const` (a `static const` array is
+  written at the end of the unit, after the class name), and a stripped
+  `StrippedNegOne()` returning -1.0f after `Unk7F1C0358` gives the unused
+  -1.0f at 0x80065F4C.

@@ -3,9 +3,10 @@
 
 #include <new>
 #include "game/AGhostPirateSchedule.h"
+#include "game/AGhostPirate.h"
 #include "toshi/TSkeleton.h"
 
-static const TUnk7F1C2378Pair s_aAGhostPirateScheduleTasks[11] = {
+extern const TUnk7F1C2378Pair s_aAGhostPirateScheduleTasks[11] = {
     {0x4B, 0.0f}, {0x1A, 3.0f}, {0x21, 0.0f}, {0x56, 0.77f}, {0x4A, 0.0f},
     {0x57, 4.24f}, {0x4B, 0.0f}, {0x58, 1.2f}, {0x59, 2.5f}, {0x5A, 0.1f},
     {0x1F, 0.0f},
@@ -65,10 +66,10 @@ TINT AGhostPirateSchedule::Unk7F1C0EC0(TINT a_iUnk)
         return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x58);
     }
     case 0x59:
-        ((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DDEF0(1);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DDEF0(1);
         return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x59);
     case 0x57: {
-        ((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(1);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(1);
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_iUnk468 = 1;
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_fUnk15C = TUnk80195B34::ms_pSingleton->m_fUnk14;
         TVector4 vPoint;
@@ -79,7 +80,7 @@ TINT AGhostPirateSchedule::Unk7F1C0EC0(TINT a_iUnk)
         return 0;
     }
     case 0x2A:
-        ((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(1);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(1);
         return AGhostSchedule::Unk7F1C0EC0(0x2A);
     default:
         return AGhostSchedule::Unk7F1C0EC0(a_iUnk);
@@ -123,6 +124,11 @@ void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
+TFLOAT AGhostPirateSchedule::StrippedNegOne()
+{
+    return -1.0f;
+}
+
 void AGhostPirateSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     switch (a_iUnk) {
@@ -132,6 +138,7 @@ void AGhostPirateSchedule::Unk7F1C0B78(TINT a_iUnk)
     case 0x2A:
         Unk7F1C0C58(0x2A, TFALSE);
         break;
+    case 0x59:
     default:
         AGhostSchedule::Unk7F1C0B78(a_iUnk);
         break;
@@ -145,13 +152,13 @@ void AGhostPirateSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
         if (Unk7F0C7660() == 0)
             return;
         static_cast<AAINavigator *>(m_pUnk24)->Unk7F1BCC7C(1);
-        ((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(0);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(0);
         break;
     case 0x2A:
-        ((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(0);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(0);
         break;
     case 0x59:
-        ((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DDEF0(0);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DDEF0(0);
         break;
     }
     AGhostSchedule::Unk7F1C0C58(a_iUnk, a_bUnk);

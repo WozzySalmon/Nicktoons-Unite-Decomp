@@ -34,11 +34,6 @@ public:
     AEnemy(const TPString8 &a_rName);
     virtual ~AEnemy(); // slot 1
 
-    // Components of an enemy call these on the AEnemy at 0x10 before the
-    // ANTEntityComponent at 0x20 (fn_7F0DD9E4 / fn_7F0DDEF0).
-    void Unk7F0DD9E4(TINT a_iUnk);
-    void Unk7F0DDEF0(TINT a_iUnk);
-
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual TBOOL Unk7F084608(); // slot 15
     virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20

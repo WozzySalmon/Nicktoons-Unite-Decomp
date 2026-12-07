@@ -62,6 +62,9 @@ public:
 
     // Stand-in for an empty string whose user was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
+    // Stand-in for a member removed by the linker: its -1.0f is left in
+    // .rodata after Unk7F1C0358's 0.0f.
+    static TSTRIPPED TFLOAT StrippedNegOne();
 
 
     TUINT8 m_aUnk80[0x90 - 0x80]; // 0x80..0x8F

@@ -1947,3 +1947,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   with nothing in it. The permuter matches it with `do { } while (0);`
   between the store and an empty loop; that boundary is the init list's
   end. (ACrockerBehaviour's waypoint table.)
+- **A switch whose compare tree starts at the larger value:** with every
+  case value in -1..127, GCC 2.95 balances the tree with its character cost
+  table (`estimate_case_costs`), so two cases 0x2A and 0x57 test 0x2A first
+  and then 0x57. The original's `cmpwi 0x57; beq; bgt default; cmpwi 0x2A;
+  beq; b default` comes from one more case label on the default's body
+  (`case 0x59: default:`); the label adds no code. Look for the value in a
+  sibling switch of the same class. (AGhostPirateSchedule.)
+- **`static const` vs `extern const` arrays in `.rodata`:** a file-scope
+  `static const` table is written at the end of the unit's `.rodata` (after
+  the class name string); an `extern const` one is written where it is
+  defined.
