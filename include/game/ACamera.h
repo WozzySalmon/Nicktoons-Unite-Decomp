@@ -279,6 +279,20 @@ public:
     TUnk7F20A894 *m_pElement;       // 0x2C
 };
 
+// The rectangles the overlay-shadow element keeps its two parts inside
+// (ints at 0x8..0x14; Unk7F01E8F4 passes their widths and heights).
+class TUnk7F01DBCCRect {
+public:
+    TFLOAT GetWidth() const { return m_iUnk10 - m_iUnk08; }
+    TFLOAT GetHeight() const { return m_iUnk14 - m_iUnk0C; }
+
+    TUINT8 m_aUnk00[8]; // 0x0
+    TINT m_iUnk08;      // 0x8
+    TINT m_iUnk0C;      // 0xC
+    TINT m_iUnk10;      // 0x10
+    TINT m_iUnk14;      // 0x14
+};
+
 // The overlay-shadow HUD element built by fn_7F01DBCC.
 class TUnk7F01DBCC : public AHudElement {
 public:
@@ -318,11 +332,11 @@ public:
     TINT m_iUnk30;                // 0x30
     TINT m_iUnk34;                // 0x34
     TINT m_iUnk38;                // 0x38
-    TUnkGUIElement *m_pUnk3C;     // 0x3C
-    TUnkGUIElement *m_pUnk40;     // 0x40
+    TUnk7F01DBCCRect *m_pUnk3C;   // 0x3C: set by the owner
+    TUnk7F01DBCCRect *m_pUnk40;   // 0x40
     TUnk7F038C88 *m_pElement44;  // 0x44
     TUnk7F038C88 *m_pElement48;  // 0x48
-    TINT m_iUnk4C;                // 0x4C
+    const TINT *m_piUnk4C;        // 0x4C: [0] an offset, [2] the scroll limit
     TINT m_iUnk50;                // 0x50
     TINT m_iUnk54;                // 0x54
     class TUnk801956CC *m_pUnk58; // 0x58

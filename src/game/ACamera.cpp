@@ -817,53 +817,58 @@ void TUnk7F01DBCC::Unk7F01E840(TINT a_iUnk)
     }
 }
 
-void TUnk7F01DBCC::Unk7F01E8F4(TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2)
+void TUnk7F01DBCC::Unk7F01E8F4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fDeltaTime)
 {
-    TINT iX = (TINT)a_f0;
-    TINT iY = (TINT)a_f1;
-    if (m_pElement44 != TNULL && (void *)m_pUnk3C != TNULL) {
-        TUnkGUIElement *p = m_pUnk3C;
-        TINT iLeft = p->m_iUnk38;
-        TINT iOffset = m_iUnk4C;
-        iY = iY - iOffset;
-        TFLOAT fW = (TFLOAT)(p->m_uiFlags - iLeft);
-        iX = iX + iLeft;
-        iY = iY + iOffset;
-        m_pElement44->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
-        iY = (TINT)a_f1 - iOffset;
-        m_pElement48->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+    TINT iX = (TINT)a_fX;
+    TINT iY = (TINT)a_fY;
+    if (m_pElement44 != TNULL && m_pUnk3C != TNULL) {
+        iY -= m_piUnk4C[0];
+        if (Unk7F01EE08(&iX, m_pUnk3C->GetWidth()) == TTRUE)
+            m_pElement44->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+        if (Unk7F01EF0C(&iY, m_pUnk3C->GetHeight()) == TTRUE)
+            m_pElement44->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
-    if (m_pElement48 != TNULL && (void *)m_pUnk40 != TNULL) {
-        TUnkGUIElement *p = m_pUnk40;
-        iX = (TINT)a_f0;
-        m_pElement48->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
-        iY += m_iUnk50;
-        m_pElement48->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+    if (m_pElement48 != TNULL && m_pUnk40 != TNULL) {
+        iX = (TINT)a_fX;
+        if (Unk7F01EE08(&iX, m_pUnk40->GetWidth()) == TTRUE)
+            m_pElement48->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+        iY += m_piUnk4C[1];
+        Unk7F01ECC8(iY, a_fDeltaTime);
+        if (Unk7F01EF0C(&iY, m_pUnk40->GetHeight()) == TTRUE)
+            m_pElement48->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
+}
+
+// A colour from its channels, as 0xRRGGBBAA (see game/Unk7F1D0750.cpp).
+static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
+{
+    return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
 void TUnk7F01DBCC::Unk7F01EC5C(TFLOAT a_fUnk)
 {
-    TINT iValue = (TINT)(a_fUnk * 255.0f);
     if (m_pElement44 != TNULL)
-        m_pElement44->m_iUnk94 = iValue | 0xFFFFFF00;
+        m_pElement44->m_iUnk94 = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
     if (m_pElement48 != TNULL)
-        m_pElement48->m_iUnk94 = iValue | 0xFFFFFF00;
+        m_pElement48->m_iUnk94 = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
 }
 
 void TUnk7F01DBCC::Unk7F01ECC8(TINT &a_rValue, TFLOAT a_fUnk)
 {
-    TINT iDelta = (TINT)((TFLOAT)TFALSE * a_fUnk);
     switch (m_iUnk50) {
     case 0:
-        m_iUnk54 -= iDelta;
+        m_iUnk54 -= (TINT)((TFLOAT)TUnk8019565C::ms_pSingleton->m_pUnk28->m_iUnk0C * a_fUnk);
         break;
     case 1:
-        m_iUnk54 += iDelta;
+        m_iUnk54 += (TINT)((TFLOAT)TUnk8019565C::ms_pSingleton->m_pUnk28->m_iUnk0C * a_fUnk);
         break;
     }
     a_rValue += m_iUnk54;
-    TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk08 = 0.0f;
+    TMath::Clip(m_iUnk54, 0, m_piUnk4C[2]);
+    if (m_iUnk54 == 0)
+        m_iUnk50 = 1;
+    if (m_piUnk4C[2] == m_iUnk54)
+        m_iUnk50 = 0;
 }
 
 TBOOL TUnk7F01DBCC::Unk7F01EE08(TINT *a_pValue, TINT a_iUnk)
@@ -876,12 +881,14 @@ TBOOL TUnk7F01DBCC::Unk7F01EE08(TINT *a_pValue, TINT a_iUnk)
     if (iValue < 0 || iValue > iWidth)
         return TFALSE;
     TINT iStep = (TINT)((TFLOAT)a_iUnk * 0.5f);
-    if (iValue + iStep > iWidth - lbl_801956E4)
+    if (iValue + iStep > iWidth - lbl_801956E4) {
         *a_pValue = iWidth - lbl_801956E4 - iStep;
-    else if (iValue - iStep < lbl_801956E0)
-        *a_pValue = lbl_801956E0 + iStep;
-    else
         return TTRUE;
+    }
+    if (iValue - iStep < lbl_801956E0) {
+        *a_pValue = lbl_801956E0 + iStep;
+        return TTRUE;
+    }
     return TTRUE;
 }
 
@@ -890,14 +897,17 @@ TBOOL TUnk7F01DBCC::Unk7F01EF0C(TINT *a_pValue, TINT a_iUnk)
     TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
-    TINT iValue = *a_pValue;
+    TINT iHeight = (TINT)f1;
     TINT iStep = (TINT)((TFLOAT)a_iUnk * 0.5f);
-    if (iValue < 0 || iValue > (TINT)f1)
+    TINT iValue = *a_pValue;
+    TINT iTop = iValue - iStep;
+    if (iValue < 0 || iValue > iHeight)
         return TFALSE;
-    if (iValue - iStep < 0)
-        return (TBOOL)(*a_pValue <= iStep);
-    *a_pValue = lbl_801956DC + iStep;
-    return TTRUE;
+    if (iTop < 0) {
+        *a_pValue = lbl_801956DC + iStep;
+        return TTRUE;
+    }
+    return iTop + a_iUnk <= iHeight - lbl_801956E8;
 }
 
 void TUnk7F01DBCC::Update(TFLOAT a_fDeltaTime)

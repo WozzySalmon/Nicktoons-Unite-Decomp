@@ -256,9 +256,10 @@ public:
 };
 extern TUnk7F2BA68C *lbl_80196140;
 
-// Screen bounds in lbl_801956DC/E0/E4, used by the GUI's scroll helpers.
+// Screen bounds in lbl_801956DC/E0/E4/E8, used by the GUI's scroll helpers.
 extern TINT lbl_801956DC;
 extern TINT lbl_801956E0;
 extern TINT lbl_801956E4;
+extern TINT lbl_801956E8;
 
 #endif

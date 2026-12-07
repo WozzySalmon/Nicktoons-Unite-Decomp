@@ -193,7 +193,7 @@ public:
     union { void *m_pUnk00; TFLOAT m_fUnk00; }; // 0x0
     union { void *m_pUnk04; TFLOAT m_fUnk04; }; // 0x4
     union { void *m_pUnk08; TFLOAT m_fUnk08; }; // 0x8
-    union { void *m_pUnk0C; TFLOAT m_fUnk0C; }; // 0xC
+    union { void *m_pUnk0C; TFLOAT m_fUnk0C; TINT m_iUnk0C; }; // 0xC: an int in m_pUnk28 (the shadow scroll speed)
     union { void *m_pUnk10; TFLOAT m_fUnk10; }; // 0x10
     union { void *m_pUnk14; TFLOAT m_fUnk14; }; // 0x14
     union { void *m_pUnk18; TFLOAT m_fUnk18; }; // 0x18

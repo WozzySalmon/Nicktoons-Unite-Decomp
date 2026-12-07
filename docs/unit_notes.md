@@ -17888,3 +17888,18 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   bone matrix's first row (`oDir.Set(oMatrix.AsBasisVector3(BASISVECTOR_RIGHT))`, w 1).
   Left: the original computes `pChar` in r9 and copies it to r26 (`mr r26,r9`) where
   ours puts it straight in r28.
+
+### game/ACamera — TUnk7F01DBCC (overlay-shadow HUD) scroll helpers (5 verified)
+- `Unk7F01E8F4(x, y, dt)`: two locals `iX`, `iY` (an array keeps its base in a saved
+  register). `m_pUnk3C`/`m_pUnk40` are rectangles with ints at 0x8..0x14 (new
+  `TUnk7F01DBCCRect`); their width/height pass through an inline returning `TFLOAT`
+  into the `TINT` parameter (int -> float -> int). `m_piUnk4C` (was `TINT m_iUnk4C`)
+  points at ints: `[0]` an offset, `[1]` the second part's offset, `[2]` the scroll limit.
+- `Unk7F01ECC8`: state 0 scrolls `m_iUnk54` down, 1 up, by the int at
+  `TUnk8019565C::m_pUnk28->m_iUnk0C` times `dt`; then `a_rValue += m_iUnk54`,
+  `TMath::Clip(m_iUnk54, 0, limit)`, and the state flips at either end.
+- `Unk7F01EE08`: two separate `{ *a_pValue = ...; return TTRUE; }` branches (cross-jumped
+  into one store); one merged store with an `else` is longer. `Unk7F01EF0C` returns
+  `iTop + a_iUnk <= iHeight - lbl_801956E8` when the top is on screen.
+- `Unk7F01EC5C`: the alpha colour is `MakeColour(0xFF, 0xFF, 0xFF, alpha)` (inline),
+  giving the original's `li r0,-0x100; or`; a literal mask gives `oris`/`ori`.
