@@ -19579,3 +19579,21 @@ copies differ and are not merged (75-85 instructions).
   y/z after storing the normal's x.
 - `game/Unk7F062D44.cpp`: removed its unused declarations of those stand-in
   helpers (no code change).
+- `game/Unk7F064A8C.cpp`: `fn_7F066200` (532 instructions) is written,
+  83.0% fuzzy: a box (centre, half extents) swept along a direction for a
+  time against the mesh. OPCODE's AABB collider at query+0x110
+  (`TUnk7F246828`, now sharing a `TUnk80195910Collider` base with the
+  sphere collider) collides a box around the whole sweep
+  (`TUnk80195910AABB`, two `TVector3`s copied as words); the touched
+  triangles facing the sweep go into the same sorted hit vector, then each
+  is tested with `TMath::SweptAABBVsTriangle`. The earliest hit gives the
+  time, the normal (the box side from the largest of the three
+  `(hit - centre) . axis / extent` ratios, the axes from the table
+  `lbl_800B7FEC` = `&TVector4::VEC_POSX/Y/Z`; or the triangle's normal when
+  the hit point is the centre) and the step height (the highest vertex z
+  above the box bottom, -1 above `a_fMaxStep`). The callback class's first
+  slot is not a destructor: the sweep calls slot 0 (vtable 0x8) with the
+  world normal, the sphere test slot 2, both slot 5 with the group. Off: the
+  original re-reads the touched-face pointer after the count (ours shares
+  the load), moves the `*a_pfTime = 0; break;` block out of the loop, and
+  puts the hit point and delta vectors above the first loop's temporaries.
