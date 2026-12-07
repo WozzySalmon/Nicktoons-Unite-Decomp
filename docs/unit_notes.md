@@ -19540,3 +19540,12 @@ copies differ and are not merged (75-85 instructions).
   does `FocusMap::Iterator itPrev = it; --itPrev; m_aFocusMap.Erase(it);
   it = itPrev;`. Left: the original copies an entry as three plain words
   (ours goes through `FocusKey`'s assignment) and saves two fewer registers.
+- Sorted-array lookups that still miss (Unk7F202744 `fn_7F20992C`/`9A9C`/
+  `9C0C`, Unk7F1C27E4 `fn_7F1C5104`/`5268`): the original passes the key to
+  the inlined `Find` in a register (`addi r4, r1, key`; the loop reads the
+  key through it), where this source's key is read at a fixed stack offset.
+  TGUIWindow's `GetFocusNeighbour` gets the register because its key is
+  built through a constructor (`this` in a register). For the icon lookups
+  the original's frame also has the end iterator first (0x8), a second
+  iterator at 0x10 and the key at 0x18; declaring `itEnd` before the key
+  reproduces that layout but scores lower (90% vs 94%) without the register.
