@@ -389,7 +389,6 @@ void Unk7F05FD70(TUnk7F05EF50 *a_pManager, TFLOAT a_fDeltaTime) __asm__("Unk7F05
 // The viewport manager's update, which the original calls with the frame time in f1.
 void Unk7F055258(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Unk7F055258__21AMultiViewportManager");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
-extern AMultiViewportManager *lbl_80195850 __asm__("lbl_80195850");
 
 // The per-frame update: renders the world through the camera (or the
 // split-screen viewports) and the GUI.
@@ -421,15 +420,15 @@ void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
         Unk7F0567A8(a_fDeltaTime);
     if (iUnk74 == 1 && iMovie == 0) {
         TBOOL bMulti = TTRUE;
-        if (lbl_80195850 == TNULL)
+        if (AMultiViewportManager::ms_pSingleton == TNULL)
             bMulti = TFALSE;
-        if (bMulti && lbl_80195850->Unk7F055480() != 0) {
+        if (bMulti && AMultiViewportManager::ms_pSingleton->Unk7F055480() != 0) {
             if (g_oTheApp.m_unk78 == 0) {
                 TINT iData;
                 m_oEmitter.Throw(&iData);
                 Unk7F05FD70(lbl_801958A0, a_fDeltaTime);
             }
-            Unk7F055258(lbl_80195850, a_fDeltaTime);
+            Unk7F055258(AMultiViewportManager::ms_pSingleton, a_fDeltaTime);
         } else {
             AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
             TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();

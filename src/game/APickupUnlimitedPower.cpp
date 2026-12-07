@@ -39,17 +39,12 @@ static ANTWorldEntity *Unk7F14A7A4(TINT a_iIndex)
 
 TUnk7F14A874::TUnk7F14A874()
 {
-    TUnk7F14A874 *p = this;
-    ms_pSingleton = p;
-    p->m_apPickups = TNULL;
-    p->m_iCount = 0;
+    m_apPickups = TNULL;
+    m_iCount = 0;
 }
 
-void TUnk7F14A874::Unk7F14A88C(TINT a_iUnk)
+TUnk7F14A874::~TUnk7F14A874()
 {
-    TUnk7F14A874::ms_pSingleton = TNULL;
-    if (a_iUnk & 1)
-        TFree(this);
 }
 
 void TUnk7F14A874::Unk7F14A8BC()

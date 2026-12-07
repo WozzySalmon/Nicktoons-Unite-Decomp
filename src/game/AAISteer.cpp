@@ -220,7 +220,6 @@ AAINodeHash::HashBucket *AAINodeHash::GetBucket(TFLOAT a_fX, TFLOAT a_fY)
 #include "toshi/TString8.h"
 #include "toshi/TVector2.h"
 
-extern AMultiViewportManager *lbl_80195850 __asm__("lbl_80195850");
 
 class ANetworkEditState : public AGameState {
 public:
@@ -318,7 +317,7 @@ void ANetworkEditState::OnRemoval()
     m_pSet = TNULL;
     ATerrainInterface::GetSingleton()->DestroyResource();
     delete ATerrainInterface::GetSingleton();
-    delete lbl_80195850;
+    delete AMultiViewportManager::ms_pSingleton;
     TUnk7F05EF50::ms_pSingleton->Unk7F05F410(m_pModel);
     m_pModel = TNULL;
     TUnk7F05EF50::ms_pSingleton->Unk7F05F45C();

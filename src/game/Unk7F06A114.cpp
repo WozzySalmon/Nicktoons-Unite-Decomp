@@ -18,6 +18,16 @@
 #include "game/ATerrainInterface.h"
 #include "toshi/TRenderInterface.h"
 #include "game/TUnk7F06A114.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/TUnk7F14A874.h"
+#include "game/AGUISystem.h"
+#include "game/AKeyFrameLibraryManager.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnk80195870.h"
+#include "game/TUnk7F015928.h"
+#include "game/TUnk7F14BA28.h"
+#include "game/TUnk80195D08.h"
+#include "game/AMultiViewportManager.h"
 #include "game/TUnk7F068444.h"
 #include "game/TUnk7F069A64.h"
 #include "game/TUnk7F069E78.h"
@@ -145,6 +155,79 @@ TUnk7F06A114::TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
         strFileName.Format("%slevelnfo.trb", m_oParams.m_szUnk04);
         if (m_pTRB->Load(strFileName.m_pBuffer, 0) == 0)
             m_pUnk58 = m_pTRB->GetSymbolAddress("Main");
+    }
+}
+
+// Clears the global TRB and its symbol (fn_7F006BC0, game/Unk7F006B28.cpp).
+void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
+extern TTRB *lbl_80195A50 __asm__("lbl_80195A50");
+extern void *lbl_80195A54 __asm__("lbl_80195A54");
+
+TUnk7F06A114::~TUnk7F06A114()
+{
+    if (m_pCameras != TNULL) {
+        delete[] m_pCameras;
+        m_pCameras = TNULL;
+        m_uiNumCameras = 0;
+    }
+    if (m_pRegions != TNULL) {
+        delete[] m_pRegions;
+        m_pRegions = TNULL;
+        m_uiNumRegions = 0;
+    }
+    Unk7F006BC0(&lbl_80195A50, &lbl_80195A54);
+    delete TUnk80195D14::ms_pSingleton;
+    TUnk7F14A874::ms_pSingleton->Unk7F14A9E8();
+    delete TUnk7F14A874::ms_pSingleton;
+    TUnk7F055728::ms_pSingleton->Unk7F055F70();
+    delete TUnk80195D08::ms_pSingleton;
+    delete TUnk7F14BA28::ms_pSingleton;
+    delete AMultiViewportManager::ms_pSingleton;
+    delete TUnk80195C20::ms_pSingleton;
+    delete TUnk80195AE0::ms_pSingleton;
+    delete ASSeqController::ms_pSingleton;
+    delete ANTEntityManager::ms_pSingleton;
+    delete AAINetwork::ms_pSingleton;
+    delete TUnk7F015928::ms_pSingleton;
+    delete TUnk80195D30::ms_pSingleton;
+    TUnk7F055728::Unk7F0578B0();
+    TUnk80195870::ms_pSingleton->Unk7F059E74();
+    Unk7F06CC6C();
+    if (m_iUnk20C != 0) {
+        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iUnk20C);
+        m_iUnk20C = 0;
+    }
+    TUnk7F21D4E8::ms_pSingleton->Unk7F21E78C();
+    TUnk80195C50::ms_pSingleton->Unk7F1ABD64();
+    if (m_pTerrain != TNULL) {
+        m_pTerrain->DestroyResource();
+        m_pTerrain = TNULL;
+    }
+    TUnk7F02132C::ms_pSingleton->Unk7F021478();
+    for (TINT i = 0; i < m_oLists.m_oUnk00.Size(); i++)
+        TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(m_oLists.m_oUnk00[i]);
+    m_oLists.m_oUnk00.Clear();
+    TUnk7F05EF50::ms_pSingleton->Unk7F05F45C();
+    TUnk7F02132C::ms_pSingleton->Unk7F021A2C();
+    for (TINT i = 0; i < m_oLists.m_oUnk18.Size(); i++)
+        AKeyFrameLibraryManager::ms_pSingleton->UnrefLibrary(m_oLists.m_oUnk18[i]);
+    m_oLists.m_oUnk18.Clear();
+    if (m_iUnk210 != 0) {
+        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iUnk210);
+        m_iUnk210 = 0;
+    }
+    TUnk80195C50::ms_pSingleton->Unk7F1ABDD8();
+    delete TUnk80195C50::ms_pSingleton;
+    for (TINT i = 0; i < m_oLists.m_oUnk30.Size(); i++)
+        TUnk7F05A498::ms_pSingleton->Unk7F05A778((TINT)m_oLists.m_oUnk30.At(i));
+    m_oLists.m_oUnk30.Clear();
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    delete TUnk801958E8::ms_pSingleton;
+    AGUISystem::ms_pSingleton->Shutdown();
+    AGUISystem::ms_pSingleton->m_pTextureFactory->Unk7F037080();
+    if (m_pTRB != TNULL) {
+        delete m_pTRB;
+        m_pUnk58 = TNULL;
     }
 }
 

@@ -2,6 +2,7 @@
 #define GAME_TUNK7F14A874_H
 
 #include "toshi/Defines.h"
+#include "game/TUnkSingletonBase.h"
 
 class ANTWorldEntity;
 
@@ -12,14 +13,13 @@ extern const TINT lbl_8007FB74[9];
 // power pickup can turn into. The functions that build and use it are static
 // functions in game/APickupUnlimitedPower.cpp; those the code cannot name
 // keep their addresses.
-class TUnk7F14A874 {
+class TUnk7F14A874 : public TUnkSingletonBaseD<TUnk7F14A874> {
 public:
     TUnk7F14A874();
-    void Unk7F14A88C(TINT a_iUnk);
+    ~TUnk7F14A874();
     void Unk7F14A8BC();
     void Unk7F14A9E8();
     ANTWorldEntity *Unk7F14AA28(TINT a_iUnk);
-    TUINT8 m_aUnk00[0x4];        // 0x0
     ANTWorldEntity **m_apPickups; // 0x4
     TINT m_iCount;                // 0x8
 

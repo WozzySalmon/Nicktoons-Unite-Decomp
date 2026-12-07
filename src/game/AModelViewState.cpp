@@ -27,7 +27,6 @@
 #include "toshi/TVector2.h"
 
 extern T2GlobalAllocator lbl_80197624;
-extern AMultiViewportManager *lbl_80195850 __asm__("lbl_80195850");
 
 class AModelViewState : public AGameState {
 public:
@@ -121,7 +120,7 @@ void AModelViewState::OnRemoval()
 {
     ATerrainInterface::GetSingleton()->DestroyResource();
     delete ATerrainInterface::GetSingleton();
-    delete lbl_80195850;
+    delete AMultiViewportManager::ms_pSingleton;
     TUnk7F05EF50::ms_pSingleton->Unk7F05F45C();
     AKeyFrameLibraryManager::GetSingleton()->UnloadAllLibraries();
     TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iMaterialLibrary);

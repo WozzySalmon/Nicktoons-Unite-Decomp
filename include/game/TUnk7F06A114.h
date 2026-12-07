@@ -137,7 +137,6 @@ struct TUnk7F06A114Step {
 class TUnk7F06A114 : public TUnkSingletonBaseD<TUnk7F06A114> {
 public:
     TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk);
-    // fn_7F06A950 (not written yet).
     virtual ~TUnk7F06A114();
     // The per-frame update of the world's systems (fn_7F06ADE0).
     virtual void Unk7F06ADE0(TFLOAT a_fDeltaTime);
