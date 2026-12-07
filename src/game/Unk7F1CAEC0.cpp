@@ -1021,6 +1021,49 @@ void TUnk7F1CF054::Unk7F1CFF98(TFLOAT a_fAlpha)
     }
 }
 
+// The rows of upgrade texts in the frame (the two variants have the same
+// code, each with its own table). 50 instructions differ: the original
+// hoists the address of the 0.0f constant out of the loop into r16 (one
+// more saved register), which changes the register numbers and the
+// constants' order.
+void TUnk7F1D06E4::Unk12()
+{
+    static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
+
+    m_iUnk5C = 4;
+    m_ppUnk54 = new TUnk7F2AE940 *[4];
+    m_ppUnk58 = new TUnkGUIElement *[4];
+    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
+    TFLOAT fHeight = 4.0f;
+    TFLOAT fStep = 44.0f;
+    TFLOAT fY = 2.0f;
+    for (TINT i = 0; i < m_iUnk5C; i++) {
+        const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aiTexts[i]);
+        TFLOAT fWidth = pFont->GetWidth(wszText, 0.7f);
+        m_ppUnk58[i] = new TUnkGUIElement();
+        m_ppUnk58[i]->m_iUnk30 = m_ppUnk58[i]->m_iUnk2C = 1;
+        m_ppUnk58[i]->Unk7F2AC944(0.0f, fY, 0.0f);
+        m_ppUnk58[i]->SetDimensions(fWidth, fStep);
+        m_pUnk50->m_pUnk9C->AddChildTail(m_ppUnk58[i]);
+        m_ppUnk54[i] = new TUnk7F2AE940();
+        m_ppUnk54[i]->SetFont(pFont, fWidth);
+        m_ppUnk54[i]->SetText(wszText);
+        m_ppUnk54[i]->SetScale(0.7f);
+        m_ppUnk54[i]->SetColour(0x15E28FFF);
+        m_ppUnk54[i]->m_iUnk30 = m_ppUnk54[i]->m_iUnk2C = 4;
+        m_ppUnk58[i]->AddChildTail(m_ppUnk54[i]);
+        m_oStack.Push((TUnkGUIElement *const *)&m_ppUnk54[i]);
+        fY += fStep;
+        fHeight += fStep;
+    }
+    TFLOAT fFrameWidth, fFrameHeight;
+    m_pUnk50->Unk7F21AF44(fFrameWidth, fFrameHeight);
+    TFLOAT fWidth, fOldHeight;
+    m_pUnk50->GetDimensions(fWidth, fOldHeight);
+    m_pUnk50->SetDimensions(fWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
+    TUnk7F1CF054::Unk12();
+}
+
 TINT TUnk7F1D06E4::Unk14(TINT a_iIndex)
 {
     switch (a_iIndex) {
@@ -1035,6 +1078,44 @@ TINT TUnk7F1D06E4::Unk14(TINT a_iIndex)
     default:
         return 13;
     }
+}
+
+void TUnk7F1D0704::Unk12()
+{
+    static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
+
+    m_iUnk5C = 4;
+    m_ppUnk54 = new TUnk7F2AE940 *[4];
+    m_ppUnk58 = new TUnkGUIElement *[4];
+    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
+    TFLOAT fHeight = 4.0f;
+    TFLOAT fStep = 44.0f;
+    TFLOAT fY = 2.0f;
+    for (TINT i = 0; i < m_iUnk5C; i++) {
+        const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aiTexts[i]);
+        TFLOAT fWidth = pFont->GetWidth(wszText, 0.7f);
+        m_ppUnk58[i] = new TUnkGUIElement();
+        m_ppUnk58[i]->m_iUnk30 = m_ppUnk58[i]->m_iUnk2C = 1;
+        m_ppUnk58[i]->Unk7F2AC944(0.0f, fY, 0.0f);
+        m_ppUnk58[i]->SetDimensions(fWidth, fStep);
+        m_pUnk50->m_pUnk9C->AddChildTail(m_ppUnk58[i]);
+        m_ppUnk54[i] = new TUnk7F2AE940();
+        m_ppUnk54[i]->SetFont(pFont, fWidth);
+        m_ppUnk54[i]->SetText(wszText);
+        m_ppUnk54[i]->SetScale(0.7f);
+        m_ppUnk54[i]->SetColour(0x15E28FFF);
+        m_ppUnk54[i]->m_iUnk30 = m_ppUnk54[i]->m_iUnk2C = 4;
+        m_ppUnk58[i]->AddChildTail(m_ppUnk54[i]);
+        m_oStack.Push((TUnkGUIElement *const *)&m_ppUnk54[i]);
+        fY += fStep;
+        fHeight += fStep;
+    }
+    TFLOAT fFrameWidth, fFrameHeight;
+    m_pUnk50->Unk7F21AF44(fFrameWidth, fFrameHeight);
+    TFLOAT fWidth, fOldHeight;
+    m_pUnk50->GetDimensions(fWidth, fOldHeight);
+    m_pUnk50->SetDimensions(fWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
+    TUnk7F1CF054::Unk12();
 }
 
 TINT TUnk7F1D0704::Unk14(TINT a_iIndex)

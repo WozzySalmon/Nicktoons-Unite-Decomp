@@ -16861,3 +16861,15 @@ original's order. Not changed:
   parameter type the override is real
   (`Unk11__12TUnk7F1D517CiPCQ215TInputInterface10InputEvent`) and one more
   function of that unit verifies (19/24).
+- `game/Unk7F1CAEC0.cpp`, the upgrade info element's two variants
+  (`TUnk7F1D06E4`, `TUnk7F1D0704`; vtables `_vt.12TUnk7F1D06E4` 0x80099850 and
+  `_vt.12TUnk7F1D0704` 0x800997C8): `Unk12` (the upgrade text rows) is
+  written for both and is 50 instructions off (the original hoists the
+  0.0f constant's address into r16; rewrites of the loop didn't move it).
+  Writing them emits the vtables here, and with them the implicit
+  destructors `_._12TUnk7F1D06E4`/`_._12TUnk7F1D0704`, which match. The
+  constructors were inline in the class: ProDG then also wrote them out in
+  this unit, which the original doesn't have, so they are now `inline`
+  definitions in game/AWeaponUpgradeState.cpp only (that unit's results are
+  unchanged). TUnk7F1CF054's 0x50 is a `TUnk7F21A4EC *` (the frame) and 0x54
+  a `TUnk7F2AE940 **` (the texts).

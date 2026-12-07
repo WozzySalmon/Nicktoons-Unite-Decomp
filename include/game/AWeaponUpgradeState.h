@@ -40,8 +40,8 @@ public:
     virtual TINT Unk13();
     virtual TINT Unk14(TINT a_iIndex);
 
-    TUnkGUIElement *m_pUnk50;   // 0x50
-    TUnkGUIElement **m_ppUnk54; // 0x54
+    TUnk7F21A4EC *m_pUnk50;     // 0x50: the frame
+    TUnk7F2AE940 **m_ppUnk54;   // 0x54: the entries' texts
     TUnkGUIElement **m_ppUnk58; // 0x58
     TINT m_iUnk5C;              // 0x5C: the entries' count
     TINT m_iUnk60;              // 0x60
@@ -63,17 +63,21 @@ public:
     void Unk7F1CFF98(TFLOAT a_fAlpha);
 };
 
-// The two variants (vtables lbl_80099850 and lbl_800997C8).
+// The two variants (vtables lbl_80099850 and lbl_800997C8; code in
+// game/Unk7F1CAEC0.cpp). Their constructors are inline in
+// game/AWeaponUpgradeState.cpp only: defined in the class, ProDG would also
+// write them out in game/Unk7F1CAEC0.cpp (where the vtables are), and the
+// original has no such copies.
 class TUnk7F1D06E4 : public TUnk7F1CF054 {
 public:
-    TUnk7F1D06E4(AWeaponUpgradeState *a_pState) : TUnk7F1CF054(a_pState) {}
+    TUnk7F1D06E4(AWeaponUpgradeState *a_pState);
     virtual void Unk12() __asm__("fn_7F1D0050");
     virtual TINT Unk14(TINT a_iIndex);
 };
 
 class TUnk7F1D0704 : public TUnk7F1CF054 {
 public:
-    TUnk7F1D0704(AWeaponUpgradeState *a_pState) : TUnk7F1CF054(a_pState) {}
+    TUnk7F1D0704(AWeaponUpgradeState *a_pState);
     virtual void Unk12() __asm__("fn_7F1D035C");
     virtual TINT Unk14(TINT a_iIndex);
 };
