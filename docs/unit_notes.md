@@ -19275,3 +19275,23 @@ copies differ and are not merged (75-85 instructions).
   into ADanny.cpp after ADanny's class, so its vtable comes first
   (vtables of classes with only inline virtuals come out in the reverse of
   the class order).
+- ASyndicateGrunt and the new `game/TUnk7F0C8CD0.cpp` (0x7F0C877C-0x7F0C8FFC:
+  the enemy class lookups `Unk7F0C877C`/`Unk7F0C8A98` and the breakable-toy
+  pool) are linked.
+  - The split file has `.rodata` 0x8005E348-0x8005E400 (its own
+    "bad_alloc", `TRenderName.h`'s error string, the toy names, the
+    constructor's 0.43/1.0, a stripped function's -1.0f, the pool's vtable).
+  - ASyndicateGrunt owns `.rodata` 0x8005E400-0x8005EBB0, `.bss`
+    0x80127F20-0x8012805C and `.sbss` 0x801973B0. The shock extent
+    (0x80127F20) is a function-local `static TVector4` in `Unk7F0C9760`,
+    whose guard is the `.sbss` word.
+  - Fixes for the data: the functions are in the original's order (the
+    `GetModelRef` helper moved above them), `Unk7F0C9E34` stores a plain
+    `0.0f`, `Unk7F080494` returns `1.0f` (its constant comes after the
+    class name because deferred inlines are compiled after the static
+    initialiser), and a stripped -1.0f follows `Unk7F080490`.
+  - A 16-bit data table in `.data` (word 0x800DFAC4 = 0x80128018) looked
+    like a pointer into the pooled names: it is in `block_relocations`, and
+    the 0x80128014 labels are merged into `s_strAwakenSG`.
+  - The 4 unreferenced bytes at 0x8012805C stay padding:
+    ASyndicateGruntBehaviour's `.bss` line has `align:4`.

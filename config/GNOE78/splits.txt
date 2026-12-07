@@ -1099,13 +1099,16 @@ game/ASyndicateGrunt.cpp:
 	.vmtext     start:0x7F0C8FFC end:0x7F0CB0C8
 	.ctors      start:0x7F314B18 end:0x7F314B1C
 	.dtors      start:0x7F3153FC end:0x7F315400
+	.rodata     start:0x8005E400 end:0x8005EBB0
+	.bss        start:0x80127F20 end:0x8012805C
+	.sbss       start:0x801973B0 end:0x801973B4
 
 game/ASyndicateGruntBehaviour.cpp:
 	.vmtext     start:0x7F0CB0C8 end:0x7F0CC254
 	.ctors      start:0x7F314B1C end:0x7F314B20
 	.dtors      start:0x7F315400 end:0x7F315404
 	.rodata     start:0x8005EBB0 end:0x8005EE88
-	.bss        start:0x80128060 end:0x801280A0
+	.bss        start:0x80128060 end:0x801280A0 align:4
 
 game/ASyndicateGruntBomber.cpp:
 	.vmtext     start:0x7F0CC254 end:0x7F0CC4AC
