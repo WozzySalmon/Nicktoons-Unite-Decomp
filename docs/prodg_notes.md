@@ -1142,6 +1142,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   original-bytes objects still reference the `fn_` name, and
   `tools/check_link.py` doesn't report it. Rename the symbols before linking
   (Unk7F1E37D8's T2Vector `Begin`/`End`).
+- **The same silent exit 99 from a false pointer:** dtk reads a word of a
+  binary data blob that happens to equal an address inside a unit's
+  `.rodata` as a pointer, and makes a label there (APhaseSoldierSummon's
+  vtable got `lbl_8009C282`, at an odd offset). Once the unit is linked from
+  source no object defines that label. Add the word's address to
+  `block_relocations` in `config.yml` and merge the label back into the real
+  object in `symbols.txt`. `tools/check_link.py` now reads every object in the
+  link (original-bytes ones too) and names such a label.
 
 ## Findings from the shield, weapon and GUI units
 
