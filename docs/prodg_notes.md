@@ -2080,3 +2080,31 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A 4-byte `.sdata2` object followed by another unit's data:** a "pair"
   whose second word looks like a stray int (`{0x10, 0x37}`) may be a 4-byte
   array followed by the next unit's object. Check who uses the next word.
+
+### Findings from ACrockerBehaviour, AAIDefaultSchedules and APlayerSchedule
+
+- **A float constant one unit off in the last place:** a pool constant like
+  0x3C23D70B (0.010000001) where `0.01f` gives 0x3C23D70A is a folded
+  product, here `0.1f * 0.1f`. Check the original's bytes when a `$$` sits on
+  a float load.
+- **A constant's address half in a saved register:** when the original loads
+  `lis rN, const@ha` into a saved register right after an earlier call and
+  uses it after a later call, name the constant as a `const` local at the top
+  of the function (`const TFLOAT fLimit = 0.1f * 0.1f;`).
+- **Separate pointer locals for separate tables:** two lists passed to many
+  calls in turn are two locals (`pList`, `pHit`); one local reassigned gives
+  one register fewer (r29-r31 instead of r28-r30).
+- **Explicit cases that do nothing:** a compare tree that tests a range (here
+  3-4) on its way to the default comes from listed cases
+  (`case 3: case 4: break;`); without them the tree is shorter.
+- **Two identical "else" paths keep the condition's compare:** see
+  AEnemyBehaviour's slot 42 in unit_notes (not solved).
+- **Temporaries versus address-taken locals in the frame:** a local whose
+  address is taken gets its stack slot late (after all temporaries), while a
+  temporary made by binding a converted pointer to a `T *const &` parameter
+  gets its slot when the expression is expanded. If the original has the slot
+  early, pass the value through a reference-taking inline helper.
+- **Declaring a vector before the loop:** `TVector4 v; v = VEC_POSZ;` inside a
+  loop, or vectors declared at the top of the function, change which pointer
+  gets which saved register; try both when only register numbers differ in a
+  loop.
