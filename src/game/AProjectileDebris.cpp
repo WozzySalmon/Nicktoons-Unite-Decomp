@@ -53,7 +53,7 @@ void AProjectileDebris::Unk7F17AFBC(const TString8 &a_rName, const TVector4 &a_r
         m_pUnk44->Unk7F05BF78(a_rDir);
 }
 
-void AProjectileDebris::Unk7F17B148(TINT a_iMaterial, const TVector4 &a_rVec)
+void AProjectileDebris::Unk7F17B148(TINT a_iMaterial, TVector4 a_vScale)
 {
     if (m_pUnk44 != TNULL)
         return;
@@ -83,8 +83,8 @@ void AProjectileDebris::Unk7F17B148(TINT a_iMaterial, const TVector4 &a_rVec)
 
     AModelInstance *pModel = lbl_801958A0->Unk7F05F25C(sName);
     m_pUnk44 = pModel;
-    m_pUnk44->m_vUnk20 = a_rVec;
-    m_vUnk50 = a_rVec;
+    m_pUnk44->m_vUnk20 = a_vScale;
+    m_vUnk50 = a_vScale;
     m_pUnk44->Unk7F05C010(1);
     m_pUnk44->Unk7F05C808();
     m_iUnk48 = 1;

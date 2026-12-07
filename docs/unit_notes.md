@@ -16520,3 +16520,30 @@ original's order. Not changed:
 - Renamed after verifying: `Unk7F165A68`, `Unk7F166A9C`, `Unk7F166C10`,
   `Unk7F166D54`, `Unk7F167048`, `Unk7F167690`, `Unk7F16770C`, `Unk7F167CCC`,
   and `TUnk7F168320::Unk5`/`Unk7` (the header labels were removed).
+
+### APropInteractable (game/Unk7F1617F0.cpp): statics, debris spawner, two more matches
+- The unit's statics are now defined: `lbl_8012B330` (4, -8, 4, 1),
+  `lbl_8012B340` (1, 1, 1, 1), and three `TPString8Static`:
+  `s_strCarShrink` ("dw_02_carshrinkl"), `s_strEntityInstance15` and
+  `s_strEntityInstance111` ("NToons Entity Instance15"/"111"). The static
+  initialiser verifies. With real statics, `Unk7F08479C` dropped from 67 to 0
+  differences once its returns were flipped (`if (bExtra) return base + 0.5f;`).
+- `Unk7F1657C0` verifies with early returns: `if (b) return TFALSE;` and
+  `if (Size() == 0) return TTRUE; return Unk7F167960(...);`.
+- `fn_7F1670AC` (debris spawner, 12 differ): per material, a table of 11
+  debris counts (`s_aaiDebrisCounts[9][11]`, `.rodata` 0x80088164), shared out
+  over the explosion bones. Shape findings that each moved it a lot:
+  - the scale is three `TFLOAT` locals, not a `TVector3`: their stack slots
+    (0xD0..0xD8) are given only when `TMath::Clip` takes their address, after
+    the loop temporaries, and their 1.0f stores sit before the array loop when
+    they are declared before `oBone`;
+  - the array is reached through `TVector4 *pPositions = avPositions;` (the
+    original spills that pointer and strength-reduces `pPositions[iPosition]`);
+  - an unused `TVector4 vPos = *pPositions;` copy is in the original (0xB0);
+  - `AProjectileDebris::Unk7F17B148` takes its `TVector4` by value (the
+    caller copies a named vector into a fresh temporary before the call);
+    renamed `...iG8TVector4`. The callee compiles the same either way;
+    `APropBreakable::Unk96` now passes a temporary (same 24 differences).
+  - Left: 1.5f and the 2^-31 random scale swap f27/f28 (which constant is
+    hoisted out of both loops), and the random-vector call's `mr r3` order.
+    The permuter can't parse `TVector4(...)` casts in this function.

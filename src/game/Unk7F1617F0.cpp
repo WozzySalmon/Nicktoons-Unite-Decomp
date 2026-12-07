@@ -33,12 +33,12 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
+#include "toshi/TMath.h"
+#include "game/AProjectileDebris.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TVector4 lbl_8012EEC0 __asm__("lbl_8012EEC0");
-extern TPString8 lbl_8012B35C __asm__("lbl_8012B35C");
-extern TPString8 lbl_8012B368 __asm__("lbl_8012B368");
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
 extern TPString8 lbl_80196F64 __asm__("lbl_80196F64");
@@ -52,6 +52,12 @@ TINT Unk7F076FD0(TINT a_iUnk) __asm__("fn_7F076FD0");
 TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 
 TDEFINE_CLASS(APropInteractable, AWorldPropAnimated, 0x10000, 16);
+
+static TVector4 lbl_8012B330(4.0f, -8.0f, 4.0f, 1.0f);
+static TVector4 lbl_8012B340(1.0f, 1.0f, 1.0f, 1.0f);
+static TPString8Static s_strCarShrink("dw_02_carshrinkl");
+static TPString8Static s_strEntityInstance15("NToons Entity Instance15");
+static TPString8Static s_strEntityInstance111("NToons Entity Instance111");
 
 static const TCHAR *s_aszSizes[] = { "Small", "Medium", "Large" };
 static const TCHAR *s_aszMaterials[] = {
@@ -285,17 +291,16 @@ TBOOL APropInteractable::Unk7F1657C0(TObject *a_pObject)
     TBOOL b = TTRUE;
     if (!(m_oFlags1D0.m_au[0] & 0x100))
         b = TFALSE;
-    if (!b) {
-        TBOOL b2 = TTRUE;
-        if (!(m_oFlags1D0.m_au[0] & 0x40))
-            b2 = TFALSE;
-        if (b2 && m_iUnk1A0 != 10)
-            return 0;
-        if (m_oClasses284.Size() != 0)
-            return Unk7F167960(a_pObject, &m_oClasses284);
-        return 1;
-    }
-    return 0;
+    if (b)
+        return TFALSE;
+    TBOOL b2 = TTRUE;
+    if (!(m_oFlags1D0.m_au[0] & 0x40))
+        b2 = TFALSE;
+    if (b2 && m_iUnk1A0 != 10)
+        return TFALSE;
+    if (m_oClasses284.Size() == 0)
+        return TTRUE;
+    return Unk7F167960(a_pObject, &m_oClasses284);
 }
 
 void APropInteractable::Unk7F165B34()
@@ -473,14 +478,12 @@ TBOOL APropInteractable::Unk7F167960(TObject *a_pObject, TUnk7F153840Vector *a_p
     }
     return bFound;
 }
-// (Not matched: the original keeps the flag in the register that holds the
-// temporaries' zero.)
 TFLOAT APropInteractable::Unk7F08479C()
 {
-    TBOOL bExtra = (TPString8(m_strUnkB4) == lbl_8012B35C || TPString8(m_strUnkB4) == lbl_8012B368) && m_iUnk200 == 3;
-    if (!bExtra)
-        return ANTWorldEntity::Unk7F08479C();
-    return ANTWorldEntity::Unk7F08479C() + 0.5f;
+    TBOOL bExtra = (TPString8(m_strUnkB4) == s_strEntityInstance15.m_oString || TPString8(m_strUnkB4) == s_strEntityInstance111.m_oString) && m_iUnk200 == 3;
+    if (bExtra)
+        return ANTWorldEntity::Unk7F08479C() + 0.5f;
+    return ANTWorldEntity::Unk7F08479C();
 }
 
 void APropInteractable::Unk7F165CB4()
@@ -814,6 +817,81 @@ void APropInteractable::Unk7F166D54()
         default:
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
+        }
+    }
+}
+
+// Debris pieces of each of the 11 kinds, per material (m_iUnk348).
+static const TINT s_aaiDebrisCounts[9][11] = {
+    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+    { 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0 },
+    { 0, 3, 3, 0, 0, 0, 4, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+
+// Throws out the material's debris, shared out over the explosion bones.
+// Not matched (12 differ): the original hoists the random-float scale out of
+// both loops and 1.5f only out of the inner one (f27/f28 swapped here), and
+// sets the random-vector call's r3 first.
+void APropInteractable::Unk7F1670AC()
+{
+    if (m_iUnk348 == 10)
+        return;
+    TVector4 vDir = TVector4::VEC_ZERO;
+    TVector4 vDebrisScale;
+    TFLOAT fScaleX = 1.0f;
+    TFLOAT fScaleY = 1.0f;
+    TFLOAT fScaleZ = 1.0f;
+    TMatrix44 oBone;
+    TVector4 avPositions[4];
+    TINT iPositions = m_iUnk35C;
+    for (TINT i = 0; i < m_iUnk35C; i++) {
+        if (m_aiBones34C[i] != -1) {
+            m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aiBones34C[i], oBone);
+            avPositions[i] = oBone.GetTranslation();
+        } else {
+            avPositions[i] = m_vTranslation;
+        }
+    }
+    TVector4 *pPositions = avPositions;
+    TVector4 vPos = *pPositions; // unused; the original still makes the copy
+    TINT iPosition = 0;
+    for (TINT iKind = 0; iKind <= 10; iKind++) {
+        TINT iCount = s_aaiDebrisCounts[m_iUnk348][iKind];
+        TINT iPerPosition = iCount / iPositions;
+        TINT iDone = 0;
+        for (TINT j = 0; j < s_aaiDebrisCounts[m_iUnk348][iKind]; j++) {
+            {
+                TVector4 vRandom;
+                Unk7F1AAA8C(vRandom, 2, 4, 4.0f, 7.0f);
+                vDir = vRandom;
+            }
+            AProjectileDebris *pDebris =
+                (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, pPositions[iPosition], vDir);
+            if (pDebris) {
+                fScaleX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(Unk7F084640()->x, Unk7F084640()->x * 1.5f);
+                fScaleY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(Unk7F084640()->y, Unk7F084640()->y * 1.5f);
+                fScaleZ = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(Unk7F084640()->z, Unk7F084640()->z * 1.5f);
+                TMath::Clip(fScaleX, 1.0f, 3.0f);
+                TMath::Clip(fScaleY, 1.0f, 3.0f);
+                TMath::Clip(fScaleZ, 1.0f, 3.0f);
+                vDebrisScale = TVector4(fScaleX, fScaleY, fScaleZ, 1.0f);
+                pDebris->Unk7F17B148(iKind, vDebrisScale);
+                pDebris->m_pUnk40 = this;
+            }
+            iDone++;
+            if (iDone >= iPerPosition && iDone < iCount) {
+                iCount -= iPerPosition;
+                iPositions--;
+                iPerPosition = iCount / iPositions;
+                iPosition++;
+                iDone = 0;
+            }
         }
     }
 }

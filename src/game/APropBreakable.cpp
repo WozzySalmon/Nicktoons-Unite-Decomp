@@ -167,8 +167,7 @@ void APropBreakable::Unk96()
             }
             aDebris[i] = (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, vPos, vDir);
             if (aDebris[i]) {
-                TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
-                aDebris[i]->Unk7F17B148(m_iUnk25C, vScale);
+                aDebris[i]->Unk7F17B148(m_iUnk25C, TVector4(1.0f, 1.0f, 1.0f, 1.0f));
                 aDebris[i]->m_pUnk40 = this;
             }
             if (Unk7F16C440(m_iUnk25C) - 1 <= i)
