@@ -641,7 +641,7 @@ void TUnk801959B8::Unk7F01AEE8()
 {
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(TUnk80195958::ms_pSingleton->m_HUDParams.m_uiFlags | 0x100);
     if (TUnk80195D08::IsSingletonCreated() == TTRUE) {
-        m_iUnkE4 = Unk7F1C5084();
+        m_iUnkE4 = TUnk80195D08::ms_pSingleton->Unk7F1C5084();
         Unk7F0124B0(m_wszText, 0x40, 0x5E, PPropertyValue(m_iUnkE4));
         Unk7F01AD98(m_wszText);
         m_oStyle.m_pUnk08 = TUnk80195D08::ms_pSingleton->Unk7F1C5104();

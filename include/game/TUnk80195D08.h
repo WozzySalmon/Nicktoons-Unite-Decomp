@@ -65,6 +65,8 @@ public:
 
     // Fills the table.
     void Unk7F1C305C() __asm__("fn_7F1C305C");
+    // The sub-quest tokens the four players hold.
+    TINT Unk7F1C5084();
     void Unk7F1C50C4();
     // The icon of the current item, and its colour.
     TUnk7F2AECAC *Unk7F1C5104() __asm__("fn_7F1C5104");

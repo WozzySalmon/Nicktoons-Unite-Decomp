@@ -195,10 +195,7 @@ TUnk80195D08::~TUnk80195D08()
 #include "game/TUnk8019565C.h"
 #include "game/APlayerInputComponent.h"
 
-TINT Unk7F1C5084() __asm__("fn_7F1C5084");
-
-// The sub-quest tokens the four players hold.
-TINT Unk7F1C5084()
+TINT TUnk80195D08::Unk7F1C5084()
 {
     TINT iTotal = 0;
     for (TINT i = 0; i < 4; i++)

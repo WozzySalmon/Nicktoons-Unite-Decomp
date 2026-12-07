@@ -39,7 +39,6 @@
 // Data of the earlier source files of this unit. Those files are still the
 // original's code, so their constants and vtables are named by address.
 
-TINT Unk7F1C5084(void *a_p) __asm__("fn_7F1C5084");
 void Unk7F0124B0(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("fn_7F0124B0");
 
 // Two words the rats' destructor clears.
@@ -294,7 +293,7 @@ TBOOL ADPL1RatCatchingState::Unk27(TFLOAT a_fDeltaTime)
     switch (m_iState5C) {
     case 0:
         TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AEE8();
-        if (Unk7F1C5084(TUnk80195D08::ms_pSingleton) > 9) {
+        if (TUnk80195D08::ms_pSingleton->Unk7F1C5084() > 9) {
             {
                 PPropertyValue value(10);
                 void *pVec = &m_vecUnk70;
