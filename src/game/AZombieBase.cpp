@@ -370,9 +370,10 @@ TBOOL AZombieBase::Unk7F1A5BB0()
     avPoints[0] = Unk7F0847A8() + vForward + TVector4().Unk7F2995A8(vForward) * 0.5f;
     avPoints[1] = Unk7F0847A8() + vForward - TVector4().Unk7F2995A8(vForward) * 0.5f;
     for (TINT i = 0; i < 2; i++) {
-        avPoints[i].w = 0.5f;
+        TVector4 &rPoint = avPoints[i];
+        rPoint.w = 0.5f;
         TFLOAT fValue;
-        if (TUnk801958E8::ms_pSingleton->Unk7F064424(&avPoints[i], &fValue, &vHit, m_pUnk20, TNULL, 0, -0xB1, 0x27))
+        if (TUnk801958E8::ms_pSingleton->Unk7F064424(&rPoint, &fValue, &vHit, m_pUnk20, TNULL, 0, -0xB1, 0x27))
             return TFALSE;
     }
     return TTRUE;

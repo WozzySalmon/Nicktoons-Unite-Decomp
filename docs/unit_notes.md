@@ -19129,3 +19129,9 @@ copies differ and are not merged (75-85 instructions).
   `li r0,0`; ours reuses the saved zero of the unused `TPString8` (`r29`).
   Moving the declaration (before the string, outside the block) doesn't
   change it.
+- fn_7F1A5BB0 (the two side probes): with `TVector4 &rPoint = avPoints[i]`
+  the code is the original's apart from one thing: the original keeps
+  `&avPoints[i].w` in its own pointer register (`addi r28,r1,0x3C`, stepped
+  by 0x10 after the call), where ours folds it into `12(r30)` (with
+  `avPoints[i].w` directly we get an indexed `stfsx`). 2 instructions and
+  one saved register short.
