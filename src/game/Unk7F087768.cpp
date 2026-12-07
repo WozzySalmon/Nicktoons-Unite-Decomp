@@ -45,37 +45,19 @@ void TUnk7F087768::Unk7F087884(TPString8 a_oName)
         m_pUnk34 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, 0, 0);
     }
     m_pUnk34->Unk7F021188(0);
-    {
-        TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
-        oModel->Unk7F05C990();
-    }
-    {
-        TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
-        oModel->m_uiUnk14 |= 0x10;
-    }
-    {
-        TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
-        TVector4 vOne(1.0f, 1.0f, 1.0f, 1.0f);
-        oModel->m_vUnk50 = vOne;
-    }
+    m_pUnk34->GetModelRef()->Unk7F05C990();
+    m_pUnk34->GetModelRef()->m_uiUnk14 |= 0x10;
+    m_pUnk34->GetModelRef()->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     Unk7F087B70();
 }
 
 void TUnk7F087768::Unk7F087B70()
 {
-    ANamedAnimationSet *pSet;
-    {
-        TRef<ANamedAnimationSet> oSet(m_pUnk34->m_oUnk18.m_pNamedAnimationSet);
-        pSet = oSet.Get();
-    }
-
+    ANamedAnimationSet *pSet = m_pUnk34->m_oUnk18.GetNamedAnimationSet();
     m_pUnk38 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    {
-        TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
-        m_pUnk38->Unk7F02322C(&lbl_80196E54, oModel->Unk7F05BBAC(), oVec);
-    }
+    m_pUnk38->Unk7F02322C(&lbl_80196E54, m_pUnk34->GetModelRef()->Unk7F05BBAC(), oVec);
     pSet->Unk7F023B34(m_pUnk38);
 }
 
