@@ -18329,3 +18329,32 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   made it a pair with a fake float.
 - A stripped -1.0f follows slot 14's -1.0f: `StrippedNegOne` stand-in after
   Unk7F1C0B78.
+
+### AWalkerSchedule slot 17: a match that needs gotos (not committed)
+
+The original's layout has no `default:`: unhandled ids leave the switch and
+call `AEnemySchedule::Unk7F1C0358` after it, case 0xF falls through into the
+0x10/0x7D-0x84 group, and case 9 and case 0xF's "time not up" path jump into
+the group's code. This verifies (69 of 69) but needs two gotos, which the
+rules count as a codegen hack, so it waits for a decision:
+
+    case 9:
+        if (m_ucUnkB8 & 1) Unk7F1C0C58(9, 0);
+        goto check;
+    case 0xF: {
+        TFLOAT fTime = m_fUnk58;
+        if (!(fTime <= 0.0f) && m_pUnk18->m_fUnkC > fTime) goto change;
+        if (fTime >= 0.0f) return;
+    }
+    case 0x10: case 0x7D: ... case 0x84:
+    check:
+        if (!Unk7F0C7660()) return;
+    change:
+        Unk7F1C0C58(a_iUnk, 0);
+        return;
+    }
+    AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+
+Writing the shared tail in each case instead does not work: the compiler
+knows `a_iUnk` is 9 or 0xF inside those cases and loads the constant, so the
+copies differ and are not merged (75-85 instructions).
