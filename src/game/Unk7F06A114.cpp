@@ -462,6 +462,10 @@ void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
 
 TBOOL TUnk7F06A114::Unk7F06AF1C(const TString8 &a_rcFileName)
 {
+    // Unused, as in ASSeqController's loader: their constructors zero two
+    // stack words.
+    TDList<PProperty>::Iterator it;
+    TDList<PProperty>::Iterator itEnd;
     PPropertyReader *pReader = new PPropertyReader();
     PProperties oProperties;
     if (!pReader->Load(a_rcFileName, oProperties, TFALSE)) {

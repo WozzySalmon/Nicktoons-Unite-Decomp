@@ -20,6 +20,8 @@ extern T2GlobalAllocator lbl_80197624;
 // The regions a region touches: a count, then the region numbers.
 class TUnk7F06A114Neighbours {
 public:
+    TUnk7F06A114Neighbours() { m_iCount = 0; }
+
     void Add(const TINT &a_rIndex);
 
     TINT m_iCount;       // 0x0
@@ -54,11 +56,7 @@ public:
 // camera that views it is m_iCamera, -1 until the cameras are read.
 class TUnk7F06A114Region {
 public:
-    TUnk7F06A114Region()
-    {
-        m_iCamera = -1;
-        m_oNeighbours.m_iCount = 0;
-    }
+    TUnk7F06A114Region() : m_iCamera(-1) {}
 
     // TTRUE if the two boxes overlap (fn_7F06B7FC).
     TBOOL Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const __asm__("fn_7F06B7FC");
@@ -155,7 +153,7 @@ public:
     // Reads the regions of levelnfo.trb's "regions" block (fn_7F06B528).
     void Unk7F06B528(const PProperties *a_pRegions) __asm__("fn_7F06B528");
     // Reads the cameras and regions of the level (fn_7F06AF1C).
-    TBOOL Unk7F06AF1C(const TString8 &a_rcFileName) __asm__("fn_7F06AF1C");
+    TBOOL Unk7F06AF1C(const TString8 &a_rcFileName);
     // Frees the phase materials and lets go of their textures (fn_7F06CC6C).
     void Unk7F06CC6C();
     // The phase material slot (fn_7F06CDA0).
