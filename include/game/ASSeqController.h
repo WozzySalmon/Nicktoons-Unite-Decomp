@@ -128,7 +128,7 @@ public:
     T2DynamicVector<ASSeq *> m_vecUnk08;         // 0x08
     T2DynamicVector<ASSeq *> m_vecUnk20;         // 0x20
     TINT m_iNumActors;                           // 0x38
-    ANTWorldEntity **m_apActors;                 // 0x3C
+    TUnk7F23A0D8 **m_apActors;                   // 0x3C: the actors' sequence interfaces (their entities)
     TUINT *m_apUnk40;                            // 0x40: one bit per actor
     T2DynamicVector<TUnk7F23A0D8 *> m_vecUnk44; // 0x44: the actors taking part (their sequence interface)
     ASSeqFade *m_pFade;                          // 0x5C

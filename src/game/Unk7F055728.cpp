@@ -1768,7 +1768,7 @@ void AModelInstance::Unk7F05C010(TINT a_iUnk)
     if (a_iUnk == 1)
         m_uiUnk14 |= 1;
     else
-        m_uiUnk14 &= 0xFE;
+        m_uiUnk14 &= ~1U;
 }
 
 void AModelInstance::Unk7F05C5A0(TFLOAT a_fUnk)

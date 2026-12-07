@@ -242,7 +242,7 @@ ASSeq *ASSeqController::Unk7F23AD7C(T2DynamicVector<ASSeq *> &a_rScripts, const 
 void ASSeqController::Unk7F23AE38(TINT a_iCount)
 {
     m_iNumActors = a_iCount;
-    m_apActors = (ANTWorldEntity **)TMalloc(a_iCount * 4);
+    m_apActors = (TUnk7F23A0D8 **)TMalloc(a_iCount * 4);
     for (TINT i = 0; i < m_iNumActors; i++)
         m_apActors[i] = TNULL;
     m_apUnk40 = (TUINT *)TMalloc(m_iNumActors * 4);
@@ -276,7 +276,7 @@ void ASSeqController::Unk7F23AF1C(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL
     }
 }
 
-ANTWorldEntity *ASSeqController::GetActor(TINT a_iIndex) { return m_apActors[a_iIndex]; }
+ANTWorldEntity *ASSeqController::GetActor(TINT a_iIndex) { return static_cast<ANTWorldEntity *>(m_apActors[a_iIndex]); }
 
 void ASSeqController::Unk7F23B018()
 {

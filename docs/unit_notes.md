@@ -18631,3 +18631,21 @@ copies differ and are not merged (75-85 instructions).
 - `Unk7F0E5774` (173 vs 172): the else branch's `vShot = translation;
   vShot -= vStart` stores through `r1` in the original, through a copy of
   `&vShot` here (one extra `mr`).
+- AJellyFishHarvester `Unk7F0E5554` rewritten from the original (136 vs
+  136, 22 differ): when the beam (`m_oUnk4B0`) is off, the facing (assigned,
+  so it goes through a temporary) is flattened, the model's bone
+  `m_iUnk424` gives the start, and `Unk7F1E59D8(&vPos, &vDir,
+  GetTranslation() + Unk7F084050() * 2.0f)` starts it; otherwise it stops
+  it. The draft passed the entity position as the start. `pChar` (the
+  `ANTCharEntity` base) gives the original's `this + 0x10` register for
+  `m_pAnimD0`. Left: the copy of the bone position into `vPos` stores
+  through a pointer here, through `r1` in the original.
+- AModelInstance `fn_7F05C010` verified: the hide path clears bit 0 with
+  `m_uiUnk14 &= ~1U` (`rlwinm 24,30`; `&= 0xFE` on the signed byte gives
+  `clrrwi`). `fn_7F05C0D0` is still off: the original tests bit 1 with a
+  record-form extract (`extrwi.`) and stores the extracted value as the
+  event, which looks like a bitfield read.
+- ASSeqController `Unk7F23AF1C` verified: `m_apActors` holds
+  `TUnk7F23A0D8 *` (the vector's element type), so `PushBack` gets the
+  element's address with the base first (`add r4,r0,r4`); `GetActor`
+  casts back to `ANTWorldEntity *`.

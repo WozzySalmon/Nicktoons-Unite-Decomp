@@ -528,16 +528,18 @@ void AJellyFishHarvester::Unk7F0E5554(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         if (m_oUnk4B0.m_iUnk00 == 0) {
-            TVector4 vDir = Unk7F084050();
+            ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
             TMatrix44 oMatrix;
-            TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-            oAnim->Unk7F05C25C(m_iUnk424, oMatrix);
-            TVector4 vPos(oMatrix.m_f11, oMatrix.m_f12, oMatrix.m_f13, oMatrix.m_f14);
-            m_oUnk4B0.Unk7F1E59D8(&m_vTranslation, &vDir, vPos);
+            TVector4 vPos;
+            TVector4 vDir;
+            vDir = pChar->Unk7F084050();
+            vDir.NormaliseXZ();
+            pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
+            vPos = oMatrix.GetTranslation();
+            m_oUnk4B0.Unk7F1E59D8(&vPos, &vDir, GetTranslation() + Unk7F084050() * 2.0f);
         }
-    } else {
-        if (m_oUnk4B0.m_iUnk00 != 0)
-            m_oUnk4B0.Unk7F1E5AB0();
+    } else if (m_oUnk4B0.m_iUnk00 != 0) {
+        m_oUnk4B0.Unk7F1E5AB0();
     }
 }
 
