@@ -2056,3 +2056,27 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Stand-in constants:** an out-of-line stand-in puts its constant before
   the vtable; an inline one (defined in the header) puts it after the class
   name.
+
+### Findings from AEnemySchedule (schedule slots 16 and 17)
+
+- **Where a shared tail lands:** when several `case`s end with the same call
+  (`Unk7F1C1A70(dt)`), ProDG cross-jumps them into one copy placed at the last
+  occurrence in source order. A statement after the `switch` puts the copy at
+  the end of the function instead. If the original's copy sits inside a case
+  (here right after case 0x1D's own call), write `f(dt); return;` in each case
+  that uses it and nothing after the switch.
+- **A sum passed straight to a `const &` parameter:** `g(pos + v, ...)` and
+  `TVector4 t = pos + v; g(t, ...)` give the same instructions, but the first
+  loads the object pointer for `pos` earlier (between the `fadds` of the
+  previous statement). A few scheduling differences around a vector sum fed to
+  a call: try passing the expression directly.
+- **`if (!(a > b)) { ...; return; } X;`** gives `bgt X` with the block falling
+  through, for an original that jumps forward on `bgt` to a call placed after
+  the other path.
+- **`.sdata2` objects, sized or not:** a declaration with a size before the use
+  (`extern const TINT a[1];`) gives `li rX, a@sda21`; a declaration without a
+  size gives `lis`/`addi`, even for the same section. Both can be defined later
+  to fix their order.
+- **A 4-byte `.sdata2` object followed by another unit's data:** a "pair"
+  whose second word looks like a stray int (`{0x10, 0x37}`) may be a 4-byte
+  array followed by the next unit's object. Check who uses the next word.
