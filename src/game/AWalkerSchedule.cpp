@@ -180,17 +180,19 @@ void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 9:
         if (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1)
             Unk7F1C0C58(9, 0);
-        break;
-    case 0xF:
-        if (!(m_fUnk58 <= 0.0f)) {
-            if (m_pUnk18->m_fUnkC > m_fUnk58) {
-                Unk7F1C0C58(a_iUnk, 0);
-                return;
-            }
-        }
-        if (m_fUnk58 >= 0.0f)
+        if (!Unk7F0C7660())
             return;
         break;
+    case 0xF: {
+        TFLOAT fTime = m_fUnk58;
+        if (!(fTime <= 0.0f) && m_pUnk18->m_fUnkC > fTime)
+            break;
+        if (fTime >= 0.0f)
+            return;
+        if (!Unk7F0C7660())
+            return;
+        break;
+    }
     case 0x10:
     case 0x7D:
     case 0x7E:
@@ -200,13 +202,14 @@ void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x82:
     case 0x83:
     case 0x84:
+        if (!Unk7F0C7660())
+            return;
         break;
     default:
         AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         return;
     }
-    if (Unk7F0C7660())
-        Unk7F1C0C58(a_iUnk, 0);
+    Unk7F1C0C58(a_iUnk, 0);
 }
 
 void AWalkerSchedule::Unk7F0F71C4()
