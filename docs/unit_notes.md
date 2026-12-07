@@ -19597,3 +19597,20 @@ copies differ and are not merged (75-85 instructions).
   original re-reads the touched-face pointer after the count (ours shares
   the load), moves the `*a_pfTime = 0; break;` block out of the loop, and
   puts the hit point and delta vectors above the first loop's temporaries.
+- `game/Unk7F064A8C.cpp`: `fn_7F066A50` (547 instructions) is written,
+  83.2% fuzzy, same length as the original: a sphere swept from a start
+  along a direction for a time. OPCODE's capsule collider at query+0x1C8
+  (`TUnk7F24F460`, `Collide` = fn_7F24F4CC, cache at +0x218) gathers the
+  faces; triangles facing the sweep go into a second sorted vector,
+  `T2Vector<TUnk7F066A50Hit, 100>` (group, plane, the start's distance from
+  the plane, vertices; sorted by that distance), and each is tested with
+  `TMath::SweptSphereVsTriangle`. The unit's second stand-in helper set
+  (`TUnk7F0678A0Iterator`, `TUnk7F0678B0Array`'s InsertGap/InsertBefore)
+  and `TUnk7F067434::Unk7F067898` (only ever called on this vector; the
+  class had it just to fill the address) are that vector's members,
+  renamed to the template names (all 100%). The original keeps the closest
+  plane distance in a register (`if (!(fClosest <= fDistance))`, not the
+  by-reference `TMath::Min`), writes `fTime + 1` into the time variable
+  before resetting it, and makes two dead copies of the start and the
+  direction in the second loop. The callback is asked through slot 1.
+  `lbl_801984EC` is FLT_MAX.

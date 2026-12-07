@@ -205,7 +205,6 @@ class TUnk7F067434 {
 public:
     TUnk7F067434() __asm__("fn_7F067434");
     virtual ~TUnk7F067434();
-    TINT Unk7F067898() __asm__("Unk7F067898__12TUnk7F067434");
     TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
     TUnk7F064C68 **Unk7F067888(TINT a_iIndex) __asm__("Unk7F067888__12TUnk7F067434i");
     void Unk7F067A7C() __asm__("Unk7F067A7C__12TUnk7F067434");
@@ -270,13 +269,6 @@ struct TUnk7F0649HitEmpty : public TUnk7F0649Hit {
 
 // Iterators and counters of the other arrays the unit uses (template copies
 // for other element types; each keeps an index and the array).
-struct TUnk7F0678A0Iterator {
-    TUnk7F0678A0Iterator(void *a_pArray, TINT a_iIndex) __asm__("__20TUnk7F0678A0IteratorPvi");
-    TINT m_iIndex;
-    void *m_pArray;
-};
-
-
 // The iterators over the hit list the ray casts return (see
 // TUnk7F0649Iterator in TUnk801958E8.h).
 struct TUnk7F0649E0Iterator {
@@ -300,46 +292,6 @@ TUnk7F0649F4Iterator::TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList)
     : m_iUnk0(a_pList->m_iUnk0), m_pUnk4(a_pList)
 {
 }
-
-// A fixed array with 0x30-byte elements from 0x10 (a template copy; the
-// element type is copied member by member).
-struct TUnk7F0678B0Element {
-    TUnk7F0678B0Element &operator=(const TUnk7F0678B0Element &a_rOther)
-    {
-        m_iUnk0 = a_rOther.m_iUnk0;
-        m_vUnk10 = a_rOther.m_vUnk10;
-        m_fUnk20 = a_rOther.m_fUnk20;
-        for (TINT i = 0; i < 3; i++)
-            m_aUnk24[i] = a_rOther.m_aUnk24[i];
-        return *this;
-    }
-    TINT m_iUnk0;
-    TINT m_aUnk04[3];
-    TVector4 m_vUnk10;
-    TFLOAT m_fUnk20;
-    TINT m_aUnk24[3];
-};
-
-struct TUnk7F0678B0Array;
-struct TUnk7F0678B0Iterator {
-    TUnk7F0678B0Iterator(const TUnk7F0678B0Iterator &a_rOther)
-        : m_iIndex(a_rOther.m_iIndex), m_pArray(a_rOther.m_pArray)
-    {
-    }
-    TINT m_iIndex;
-    TUnk7F0678B0Array *m_pArray;
-};
-
-struct TUnk7F0678B0Array {
-    void Unk7F0678B0(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove) __asm__("Unk7F0678B0__17TUnk7F0678B0Arrayiii");
-    TUnk7F0678B0Iterator Unk7F0679B8(const TUnk7F0678B0Iterator &a_rIterator, const TUnk7F0678B0Element &a_rElement,
-                                     TBOOL a_bMove) __asm__("Unk7F0679B8__17TUnk7F0678B0ArrayRC20TUnk7F0678B0IteratorRC19TUnk7F0678B0Elementi");
-    TINT m_iCount;
-    TINT m_aUnk04[3];
-    TUnk7F0678B0Element m_aElements[1]; // 0x10
-};
-
-
 
 // The object that tells a collision query which collision objects to skip
 // (slot 7 returning 1) and which to accept without the flag test (slot 5).

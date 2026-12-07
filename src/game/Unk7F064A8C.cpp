@@ -144,9 +144,19 @@ struct TUnk7F246828 : public TUnk80195910Collider {
     TBOOL Collide(void *a_pCache, const TUnk80195910AABB &a_rBox, TUnk7F251EE0 *a_pModel) __asm__("fn_7F2468BC");
     TUINT8 m_aUnk14[0x74];
 };
-struct TUnk7F24F460 {
+// A capsule for the capsule collider: a segment and a radius.
+struct TUnk80195910Capsule {
+    TVector3 m_vStart;
+    TVector3 m_vEnd;
+    TFLOAT m_fRadius;
+};
+
+// The capsule collider (OPCODE's LSSCollider, 0x50 bytes).
+struct TUnk7F24F460 : public TUnk80195910Collider {
     TUnk7F24F460() __asm__("fn_7F24F460");
-    TUINT8 m_aUnk00[0x50];
+    TBOOL Collide(void *a_pCache, const TUnk80195910Capsule &a_rCapsule, TUnk7F251EE0 *a_pModel,
+                  const TMatrix44 *a_pWorldL, const TMatrix44 *a_pWorldM) __asm__("fn_7F24F4CC");
+    TUINT8 m_aUnk14[0x3C];
 };
 
 class TUnk80195910 : public TUnk7F2545B0 {
@@ -217,6 +227,9 @@ public:
     TBOOL Unk7F066200(class TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, TVector4 *a_pDirection,
                       TFLOAT *a_pfTime, TVector4 *a_pNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, TINT a_iMask,
                       class TUnk7F065644Filter *a_pFilter) __asm__("fn_7F066200");
+    TBOOL Unk7F066A50(class TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOAT a_fRadius, TVector4 *a_pDirection,
+                      TFLOAT *a_pfTime, TVector4 *a_pNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, TINT a_iMask,
+                      class TUnk7F065644Filter *a_pFilter) __asm__("fn_7F066A50");
     TModelCollisionData *Unk7F06741C();
 
     TVector4 m_vUnk00;       // the bounding sphere's centre
@@ -248,7 +261,6 @@ class TUnk7F067434 {
 public:
     TUnk7F067434() __asm__("fn_7F067434");
     virtual ~TUnk7F067434();
-    TINT Unk7F067898();
     TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
     TUnk7F064C68 **Unk7F067888(TINT a_iIndex);
     void Unk7F067A7C();
@@ -279,11 +291,6 @@ TUnk7F067434::~TUnk7F067434()
             delete pItem;
     }
     Unk7F067A7C();
-}
-
-TINT TUnk7F067434::Unk7F067898()
-{
-    return m_iCount;
 }
 
 TUnk7F064C68 **TUnk7F067434::Unk7F067888(TINT a_iIndex)
@@ -490,17 +497,6 @@ struct TUnk7F065644HitSort {
 typedef T2Vector<TUnk7F065644Hit, 100> TUnk7F065644HitVector;
 typedef T2SortedVector<TUnk7F065644Hit, TUnk7F065644HitVector, TUnk7F065644HitSort> TUnk7F065644Hits;
 
-struct TUnk7F0678A0Iterator {
-    TUnk7F0678A0Iterator(void *a_pArray, TINT a_iIndex);
-    TINT m_iIndex;
-    void *m_pArray;
-};
-
-TUnk7F0678A0Iterator::TUnk7F0678A0Iterator(void *a_pArray, TINT a_iIndex)
-    : m_iIndex(a_iIndex), m_pArray(a_pArray)
-{
-}
-
 template <>
 TINT TUnk7F065644HitVector::Size() const
 {
@@ -553,63 +549,71 @@ TUnk7F065644HitVector::Iterator TUnk7F065644HitVector::InsertBefore(Iterator a_i
     return a_itInsertBefore;
 }
 
-// The second fixed array, with 0x30-byte elements from 0x10 (a template
-// copy; its element type is copied member by member).
-struct TUnk7F0678B0Element {
-    TUnk7F0678B0Element &operator=(const TUnk7F0678B0Element &a_rOther)
+// A triangle the swept sphere test (fn_7F066A50) touches: its collision
+// group, its plane, the start's distance from the plane and its three
+// vertices (0x30 bytes, 16-aligned; copied member by member).
+struct TUnk7F066A50Hit {
+    TUnk7F066A50Hit() {}
+    TUnk7F066A50Hit &operator=(const TUnk7F066A50Hit &a_rOther)
     {
-        m_iUnk0 = a_rOther.m_iUnk0;
-        m_vUnk10 = a_rOther.m_vUnk10;
-        m_fUnk20 = a_rOther.m_fUnk20;
+        m_iGroup = a_rOther.m_iGroup;
+        m_vPlane = a_rOther.m_vPlane;
+        m_fDistance = a_rOther.m_fDistance;
         for (TINT i = 0; i < 3; i++)
-            m_aUnk24[i] = a_rOther.m_aUnk24[i];
+            m_apVertices[i] = a_rOther.m_apVertices[i];
         return *this;
     }
-    TINT m_iUnk0;
-    TINT m_aUnk04[3];
-    TVector4 m_vUnk10;
-    TFLOAT m_fUnk20;
-    TINT m_aUnk24[3];
+    TINT m_iGroup;                                   // 0x0
+    TVector4 m_vPlane __attribute__((aligned(16)));  // 0x10: the normal, then the distance
+    TFLOAT m_fDistance;                              // 0x20
+    void *m_apVertices[3];                           // 0x24
 };
 
-struct TUnk7F0678B0Array;
-struct TUnk7F0678B0Iterator {
-    TUnk7F0678B0Iterator(const TUnk7F0678B0Iterator &a_rOther)
-        : m_iIndex(a_rOther.m_iIndex), m_pArray(a_rOther.m_pArray)
+// Sorts the triangles by the start's distance from their plane.
+struct TUnk7F066A50HitSort {
+    TINT operator()(const TUnk7F066A50Hit &a_rcHit1, const TUnk7F066A50Hit &a_rcHit2) const
     {
+        return TMath::Compare(a_rcHit1.m_fDistance - a_rcHit2.m_fDistance);
     }
-    TINT m_iIndex;
-    TUnk7F0678B0Array *m_pArray;
 };
 
-struct TUnk7F0678B0Array {
-    void Unk7F0678B0(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove);
-    TUnk7F0678B0Iterator Unk7F0679B8(const TUnk7F0678B0Iterator &a_rIterator, const TUnk7F0678B0Element &a_rElement,
-                                     TBOOL a_bMove);
-    TINT m_iCount;
-    TINT m_aUnk04[3];
-    TUnk7F0678B0Element m_aElements[1]; // 0x10
-};
+typedef T2Vector<TUnk7F066A50Hit, 100> TUnk7F066A50HitVector;
+typedef T2SortedVector<TUnk7F066A50Hit, TUnk7F066A50HitVector, TUnk7F066A50HitSort> TUnk7F066A50Hits;
 
-void TUnk7F0678B0Array::Unk7F0678B0(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove)
+template <>
+TINT TUnk7F066A50HitVector::Size() const
 {
-    if (a_iIndex < m_iCount) {
-        if (a_bMove) {
-            TUtil::MemMove(&m_aElements[a_iIndex + a_iCount], &m_aElements[a_iIndex], (m_iCount - a_iIndex) * sizeof(TUnk7F0678B0Element));
-        } else {
-            for (TINT i = m_iCount - 1; i >= a_iIndex; i--)
-                m_aElements[i + a_iCount] = m_aElements[i];
-        }
-    }
-    m_iCount += a_iCount;
+    return m_iNumElements;
 }
 
-TUnk7F0678B0Iterator TUnk7F0678B0Array::Unk7F0679B8(const TUnk7F0678B0Iterator &a_rIterator, const TUnk7F0678B0Element &a_rElement,
-                                                   TBOOL a_bMove)
+template <>
+TUnk7F066A50HitVector::Iterator::Iterator(TUnk7F066A50HitVector *a_pVector, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pVector(a_pVector)
 {
-    Unk7F0678B0(a_rIterator.m_iIndex, 1, a_bMove);
-    m_aElements[a_rIterator.m_iIndex] = a_rElement;
-    return a_rIterator;
+}
+
+template <>
+void TUnk7F066A50HitVector::InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bUseMemMove)
+{
+    if (a_iGapAt < m_iNumElements) {
+        if (a_bUseMemMove) {
+            TUtil::MemMove(&m_aItems[a_iGapAt + a_iGapSize], &m_aItems[a_iGapAt], (m_iNumElements - a_iGapAt) * sizeof(TUnk7F066A50Hit));
+        } else {
+            for (TINT i = m_iNumElements - 1; i >= a_iGapAt; i--)
+                m_aItems[i + a_iGapSize] = m_aItems[i];
+        }
+    }
+
+    m_iNumElements += a_iGapSize;
+}
+
+template <>
+TUnk7F066A50HitVector::Iterator TUnk7F066A50HitVector::InsertBefore(Iterator a_itInsertBefore, const TUnk7F066A50Hit &a_rItem,
+                                                                    TBOOL a_bUseMemMove)
+{
+    InsertGap(a_itInsertBefore.Index(), 1, a_bUseMemMove);
+    m_aItems[a_itInsertBefore.Index()] = a_rItem;
+    return a_itInsertBefore;
 }
 
 // The object that tells a collision query which collision objects to skip
@@ -842,14 +846,15 @@ TBOOL TUnk7F064C68::Unk7F065414(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
     return bFound;
 }
 
-// The object the sphere and box tests ask about each triangle (with the
-// triangle's normal in world space; TTRUE skips it: slot 0 for the box
-// sweep, slot 2 for the sphere) and tell which collision group they settled
-// on (slot 5). Its first slot is not a destructor.
+// The object the sphere, box and capsule tests ask about each triangle
+// (with the triangle's normal in world space; TTRUE skips it: slot 0 for
+// the box sweep, slot 1 for the sphere sweep, slot 2 for the sphere) and
+// tell which collision group they settled on (slot 5). Its first slot is
+// not a destructor.
 class TUnk7F065644Filter {
 public:
     virtual TBOOL Unk0(TVector4 *a_pNormal);
-    virtual void Unk1();
+    virtual TBOOL Unk1(TVector4 *a_pNormal);
     virtual TBOOL Unk2(TVector4 *a_pNormal);
     virtual void Unk3();
     virtual void Unk4();
@@ -951,6 +956,8 @@ void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("fn_7F291824");
 // The three axes, for the side of the box a sweep hit.
 extern const TVector4 *const s_apUnk800B7FEC[3] __asm__("lbl_800B7FEC");
 extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
+// FLT_MAX (in .sdata2).
+extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
 
 // The box (centre and half extents) swept along a_pDirection for the time
 // *a_pfTime against the mesh: the triangles facing the sweep are sorted,
@@ -1068,6 +1075,126 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
 
         if (bHit) {
             *a_pNormal = vNormal;
+            TMatrix44::RotateVector(*a_pNormal, oMatrix, *a_pNormal);
+            *a_pfStep = fStep;
+            if (a_pFilter)
+                a_pFilter->Unk5(&pCollision->m_vecCollGroups[iGroup]);
+        }
+    }
+    return bHit;
+}
+
+// The sphere (radius a_fRadius) swept from a_pStart along a_pDirection for
+// the time *a_pfTime against the mesh: the triangles facing the sweep are
+// sorted by the start's distance from their plane, and the earliest hit
+// gives the new time, the normal (the sum of the hit normals) and how far
+// up the hit triangle reaches above the sphere's bottom (-1 when it is
+// higher than a_fMaxStep).
+TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOAT a_fRadius, TVector4 *a_pDirection,
+                                TFLOAT *a_pfTime, TVector4 *a_pNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep, TINT a_iMask,
+                                TUnk7F065644Filter *a_pFilter)
+{
+    *a_pfStep = -1.0f;
+    TVector4 vStart;
+    TVector4 vDirection;
+    TMatrix44 oMatrix;
+    Unk7F067DE0Bone(a_pList, m_pUnk14->m_pCollisionMeshes[m_iUnk18].m_iBoneID, &oMatrix);
+    TMatrix44 oInverse = oMatrix;
+    TBOOL bHit = TFALSE;
+    TINT iGroup = -1;
+    oInverse.InvertOrthogonal();
+    TMatrix44::TransformVector(vStart, oInverse, *a_pStart);
+    TMatrix44::RotateVector(vDirection, oInverse, *a_pDirection);
+
+    lbl_80195910->m_oUnk1C8.m_uiFlags &= ~3;
+    TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+    TUnk80195910Capsule oCapsule;
+    oCapsule.m_vStart = vStart.AsVector3();
+    TVector4 vNormal = vStart + vDirection * *a_pfTime;
+    oCapsule.m_vEnd = vNormal.AsVector3();
+    oCapsule.m_fRadius = a_fRadius;
+    TVector4 vWorld;
+    TVector4 vPlaneNormal;
+    TUnk7F251EE0 *pModel = Unk7F067414();
+    lbl_80195910->m_oUnk1C8.Collide(&lbl_80195910->m_oUnk218, oCapsule, pModel, TNULL, TNULL);
+
+    TUnk7F066A50Hits oHits;
+    if (lbl_80195910->m_oUnk1C8.GetContactStatus()) {
+        vNormal.Set(0.0f, 0.0f, 0.0f, 1.0f);
+        TFLOAT fStep = -1.0f;
+        TINT iCount = lbl_80195910->m_oUnk1C8.GetNbTouchedPrimitives();
+        const TINT *pFaces = lbl_80195910->m_oUnk1C8.GetTouchedPrimitives();
+        if (iCount > 100)
+            iCount = 100;
+
+        TUnk7F066A50Hit oHit;
+        TPlane oPlane;
+        for (TINT i = 0; i < iCount; i++) {
+            TINT iFace = pFaces[i];
+            pCollision->Unk7F2A4F5C(iFace, oHit.m_apVertices);
+            oPlane.Unk7F2948EC(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
+                               *(TVector3 *)oHit.m_apVertices[2]);
+            oHit.m_vPlane = oPlane.AsVector4();
+            oHit.m_iGroup = pCollision->Unk7F2A4EE0(iFace);
+            if (!(pCollision->m_vecCollGroups[oHit.m_iGroup].uiUnk3 & a_iMask))
+                continue;
+            if (a_pFilter) {
+                vPlaneNormal.Set(oHit.m_vPlane.AsVector3());
+                TMatrix44::RotateVector(vWorld, oMatrix, vPlaneNormal);
+                vWorld.Normalise();
+                if (a_pFilter->Unk1(&vWorld))
+                    continue;
+            }
+            if (TVector3::DotProduct(oHit.m_vPlane.AsVector3(), vDirection.AsVector3()) >= 0.0f)
+                continue;
+            oHit.m_fDistance = TVector3::DotProduct(vStart.AsVector3(), oHit.m_vPlane.AsVector3()) - oHit.m_vPlane.w;
+            oHits.Push(oHit);
+        }
+
+        TFLOAT fTime = *a_pfTime;
+        TFLOAT fNearest = g_fMaxFloat;
+        TFLOAT fClosest = fNearest;
+        TINT iSize = oHits.Size();
+        for (TINT j = 0; j < iSize; j++) {
+            TUnk7F066A50Hit &rHit = oHits.m_aItems[j];
+            TVector4 vFrom = vStart;
+            TVector4 vHitNormal;
+            vHitNormal.Set(rHit.m_vPlane.AsVector3());
+            TVector4 vAlong = vDirection;
+            TFLOAT fOldTime = *a_pfTime;
+            if (!TMath::SweptSphereVsTriangle(vStart, a_fRadius, vDirection, (const TVector3 *const *)rHit.m_apVertices, fTime,
+                                              *(const TPlane *)&rHit.m_vPlane, vHitNormal))
+                continue;
+            *a_pfTime = fTime;
+            fTime += 1.0f;
+            if (!(fTime <= *a_pfTime))
+                fTime = *a_pfTime;
+            if (*a_pfTime >= fOldTime)
+                continue;
+            if (fNearest < *a_pfTime)
+                continue;
+
+            vNormal.Add(vHitNormal);
+            TVector4 vPoint = vStart + vDirection * *a_pfTime;
+            TFLOAT fDistance = TVector3::DotProduct(vPoint.AsVector3(), rHit.m_vPlane.AsVector3()) - rHit.m_vPlane.w;
+            if (!(fClosest <= fDistance))
+                fClosest = fDistance;
+            if (fNearest < *a_pfTime)
+                continue;
+
+            fNearest = *a_pfTime;
+            bHit = TTRUE;
+            iGroup = rHit.m_iGroup;
+            fStep = TMath::Max(TMath::Max(((TVector3 *)rHit.m_apVertices[1])->z, ((TVector3 *)rHit.m_apVertices[0])->z),
+                               ((TVector3 *)rHit.m_apVertices[2])->z) -
+                    (vStart.z - a_fRadius);
+            if (!(fStep <= a_fMaxStep))
+                fStep = -1.0f;
+        }
+
+        if (bHit) {
+            a_pNormal->Set(vNormal.x, vNormal.y, vNormal.z, 1.0f);
+            a_pNormal->Normalise();
             TMatrix44::RotateVector(*a_pNormal, oMatrix, *a_pNormal);
             *a_pfStep = fStep;
             if (a_pFilter)
