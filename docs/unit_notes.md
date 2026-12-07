@@ -17132,3 +17132,19 @@ original's order. Not changed:
   copy through memory) and a 184-byte frame against 160, but it changes a
   header 38 files use, so it is not in. fn_7F205DE8 is 3052 instructions
   against 2981.
+- `game/AProjectileFlare.cpp`: the constructor verifies with every member
+  in the initialiser list (the original stores 0x40..0x54 before
+  `m_oUnk70` is built and 0x84 before `m_oUnk88`, with 0 kept in r29).
+  The trigger callback `TUnk7F1808E0::Unk5` verifies: it takes the hit
+  record (`TUnk7F068444 *`, as the base declares; the symbol said
+  `ANTWorldEntity *`, renamed), keeps `&APropTrigger::ms_oClass` in a
+  local, and calls slot 32 through `TObject &rObject = *hit->m_pUnk34;
+  ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);` (no
+  null check; casting `*ptr` directly adds one) with
+  `*static_cast<TObject *>(m_pOwner)` (null-checked). `Unk7F1802D0` now
+  builds the three directions in a `TVector4 aDirs[3]` (the array's
+  constructor loop is the `mtctr 3` loop that used to be faked with an
+  empty `for`) and spawns from `aDirs[i]`; the sound test is
+  `ASoundManager::IsSingletonCreated() == TTRUE`. It is 5 off: the
+  original loads both `m_pUnk40` and `m_iUnkB0` before the first store to
+  the new projectile.

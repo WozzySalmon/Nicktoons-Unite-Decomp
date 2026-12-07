@@ -29,18 +29,10 @@ extern const TFLOAT lbl_801984D0;
 TDEFINE_CLASS(AProjectileFlare, AProjectile, 0x10000, 16);
 
 AProjectileFlare::AProjectileFlare()
-    : AProjectile(0xB), m_oUnk70(), m_oUnk88(this, 0xFFD3FCFF, 3.0f)
+    : AProjectile(0xB), m_pUnk40(TNULL), m_pUnk44(TNULL), m_pUnk48(TNULL), m_pUnk4C(TNULL), m_pUnk50(TNULL),
+      m_fUnk54(0.0f), m_oUnk70(), m_iUnk7C(0), m_iUnk84(0), m_oUnk88(this, 0xFFD3FCFF, 3.0f), m_iUnkB0(0),
+      m_iUnkB4(0)
 {
-    m_pUnk40 = TNULL;
-    m_pUnk44 = TNULL;
-    m_pUnk48 = TNULL;
-    m_pUnk4C = TNULL;
-    m_pUnk50 = TNULL;
-    m_fUnk54 = 0.0f;
-    m_iUnk7C = 0;
-    m_iUnk84 = 0;
-    m_iUnkB0 = 0;
-    m_iUnkB4 = 0;
     m_vUnkC0 = TVector4::VEC_ZERO;
 }
 
@@ -174,39 +166,28 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
 void AProjectileFlare::Unk7F1802D0()
 {
     if (m_iUnkB0 == 2 && m_iUnk84 != 0) {
-        for (TINT i = 0; i < 3; ++i) {
-        }
-
-        TVector4 vDir0(m_vUnkA0);
-        TVector4 vDir1(m_vUnkA0);
-        TVector4 vDir2(m_vUnkA0);
-        vDir1.RotateY(lbl_801984CC * 0.5f);
-        vDir2.RotateY(lbl_801984CC * -0.5f);
-
-        TINT iZero = 0;
-        TUnk7F0649ListData *pList = m_pUnk40;
-        TINT iState = m_iUnkB0;
-        TVector4 *pDir = &vDir0;
-        TVector4 *pEnd = &vDir2;
-        TVector4 *pOwnerPos = &m_vUnk10;
-        do {
-            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(
-                0xB, *pOwnerPos, *pDir);
+        TVector4 aDirs[3];
+        aDirs[0] = m_vUnkA0;
+        aDirs[1] = m_vUnkA0;
+        aDirs[2] = m_vUnkA0;
+        aDirs[1].RotateY(lbl_801984CC * 0.5f);
+        aDirs[2].RotateY(lbl_801984CC * -0.5f);
+        for (TINT i = 0; i < 3; i++) {
+            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xB, m_vUnk10, aDirs[i]);
             if (pProjectile) {
-                pProjectile->m_pUnk40 = pList;
-                pProjectile->m_pUnkB0 = (void *)iState;
-                pProjectile->m_bUnkB4 = iZero;
-                pProjectile->m_iUnk84 = iZero;
+                pProjectile->m_pUnk40 = m_pUnk40;
+                pProjectile->m_pUnkB0 = (void *)m_iUnkB0;
+                pProjectile->m_bUnkB4 = 0;
+                pProjectile->m_iUnk84 = 0;
             }
-            ++pDir;
-        } while (pDir <= pEnd);
+        }
     }
 
     m_iUnk7C = 2;
     Unk7F180450();
     m_oUnk70.Start(m_vUnk10);
     Unk7F180558(5.0f);
-    if (TUnk80195730::IsSingletonCreated())
+    if (ASoundManager::IsSingletonCreated() == TTRUE)
         ASoundManager::ms_pSingleton->Unk7F03CE84(0x70, m_vUnk10.AsVector3(), -1.0f);
 }
 
@@ -293,10 +274,10 @@ TFLOAT AProjectileFlare::Unk08()
 TBOOL TUnk7F1808E0::Unk5(TUnk7F068444 *a_pHit)
 {
     TClass *pTriggerClass = &APropTrigger::ms_oClass;
-    TObject *pObject = a_pHit->m_pUnk34;
-    ANTWorldEntity *pEntity = &static_cast<ANTWorldEntity &>(*pObject);
-    if (pEntity->GetClass()->IsA(pTriggerClass) != 0) {
-        pEntity->Unk7F0836B8(*pObject, TNULL, TNULL, TNULL);
+    if (a_pHit->m_pUnk34->GetClass()->IsA(pTriggerClass)) {
+        TObject &rObject = *a_pHit->m_pUnk34;
+        ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
+        rEntity.Unk7F0836B8(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
     }
     return TFALSE;
 }
