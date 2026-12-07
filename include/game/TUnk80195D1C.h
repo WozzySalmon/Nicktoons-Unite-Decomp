@@ -13,10 +13,14 @@ public:
     TINT Unk7F1C77F8(TINT a_iIndex);
     void Unk7F1C779C(TINT a_iIndex, TINT a_iAmount);
     void Unk7F1C7740(TINT a_iIndex, TINT a_iDelta);
-    void Unk7F1C7934() __asm__("fn_7F1C7934");
+    // Stores the 16-bit sum of the four counters in g_oTheApp's 0x6C object.
+    void Unk7F1C7934();
     // Shares counter a_iIndex out between the players that are there, then clears it.
     void Unk7F1C7808(TINT a_iIndex);
     void Unk7F1C796C();
+    // Inline: Unk7F1C7934's sum loads the whole word through it (a direct
+    // m_aiOld[i] is narrowed to an lhz before inlining).
+    TINT GetOld(TINT a_iIndex) const { return m_aiOld[a_iIndex]; }
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195D1C *ms_pSingleton __asm__("lbl_80195D1C");
 

@@ -405,6 +405,9 @@ APlayerEntity *TUnk80195D14::Unk7F1C6AEC(TINT a_iId)
 
 TUnk80195D1C::TUnk80195D1C()
 {
+    // Near miss: the original loads the size (li r4) before the address
+    // (addi r3); every form tried (the array, &m_aiOld[0], GetArray(), the
+    // capacity) gives the other order.
     TUtil::MemClear(&m_aiOld[0], sizeof(m_aiOld));
     Unk7F1C796C();
 }
@@ -437,8 +440,10 @@ void TUnk80195D1C::Unk7F1C7934()
 {
     TUnk7F2402AC *pData = g_oTheApp.m_pUnk6C;
     TINT16 iTotal = 0;
-    for (TINT i = 0; i < 4; i++)
-        iTotal += (TUINT16)m_aiOld[i];
+    for (TINT i = 0; i < 4; i++) {
+        TUINT16 uiValue = GetOld(i);
+        iTotal += uiValue;
+    }
     pData->m_aUnk00[0] = iTotal;
 }
 

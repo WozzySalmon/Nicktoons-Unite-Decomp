@@ -16689,10 +16689,12 @@ original's order. Not changed:
   the array base first), `Unk7F1C63F8` (per-frame update; the timer test is
   an early `return` when `m_fUnk2E4 > 0.2f`, an `if (<= 0.2f)` block gives
   `cror`), `Unk7F1C64D0` (any player's `Unk7F080388`, no null check; the
-  world state now calls it as a member). Near misses: the `TUnk80195D1C`
-  constructor (`li r4` and `addi r3` for `MemClear` in the other order) and
-  `fn_7F1C7934` (the original loads each word and masks it with `clrlwi`;
-  every form tried folds the mask into `lhz`).
+  world state now calls it as a member). Near miss: the `TUnk80195D1C`
+  constructor (`li r4` and `addi r3` for `MemClear` in the other order).
+  `Unk7F1C7934` (was `fn_7F1C7934`, the 16-bit sum of the counters) matches
+  with `TUINT16 uiValue = GetOld(i); iTotal += uiValue;` through an inline
+  `GetOld` accessor: `m_aiOld[i]` read directly is narrowed to `lhz` before
+  inlining, as `docs/prodg_notes.md` describes for `u16 = u16 + u32`.
 - Player manager destructor (`_._12TUnk80195D14`, was `fn_7F1C5968`) and
   `Unk7F1C5D64` match. Layout facts behind them: `TUnk80195D14` derives
   from `TUnkSingletonBaseD` (the singleton is cleared after the members'
