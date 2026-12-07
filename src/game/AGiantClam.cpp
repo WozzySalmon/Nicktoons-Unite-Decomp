@@ -197,73 +197,69 @@ void AGiantClam::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
     }
 }
 
+// Grabs a_pTarget (when nothing is held), or lets the held character go
+// (a_pTarget TNULL): a grabbed player loses his input, his carried bomb and
+// his shield and is moved into the clam; a released one gets them back and
+// is thrown out along the clam's facing.
 void AGiantClam::Unk7F0E088C(ANTCharEntity *a_pTarget)
 {
-    if (a_pTarget != TNULL) {
-        if (m_pUnk430 == TNULL) {
-            m_pUnk430 = a_pTarget;
-            a_pTarget->m_oComponents.m_pMotor->Unk10(a_pTarget);
-            if (a_pTarget->Unk7F080388() != 0) {
-                if (a_pTarget->Unk7F0846BC() != 0) {
-                    if (a_pTarget->m_iUnk2B4 != 0) {
-                        APropBomb *p = static_cast<APlayerEntity *>(a_pTarget)->m_pUnk320;
-                        static_cast<APlayerEntity *>(a_pTarget)->Unk7F0A5498(0);
-                        p->Unk7F084650(&static_cast<TObject &>(static_cast<AEnemy &>(*this)), 0x52,
-                                       &static_cast<ANTWorldEntity &>(*this).m_vUnk70);
-                        if (p->GetClass()->IsA(&APropBomb::ms_oClass) != 0)
-                            p->Unk7F1274CC();
-                    }
+    if (a_pTarget) {
+        if (m_pUnk430)
+            return;
+        m_pUnk430 = a_pTarget;
+        m_pUnk430->m_oComponents.m_pMotor->Unk37(1);
+        if (m_pUnk430->Unk7F080388()) {
+            if (m_pUnk430->Unk7F0846BC() && m_pUnk430->m_iUnk2B4) {
+                reinterpret_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+            } else if (m_pUnk430->Unk7F0846AC()) {
+                APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pUnk430);
+                pPlayer->Unk7F0A3240();
+                if (pPlayer->m_iUnk340) {
+                    APropBomb *pBomb = pPlayer->m_pUnk320;
+                    pPlayer->Unk7F0A5498(0);
+                    pBomb->Unk7F084650(static_cast<TObject *>(this), 0x52, &m_vTranslation);
+                    if (pBomb->IsA(&APropBomb::ms_oClass))
+                        pBomb->Unk7F1274CC();
                 }
-                a_pTarget->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
-                TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(a_pTarget, 0);
-            } else {
-                for (T2SList<ANTEntityComponent>::Iterator it =
-                     static_cast<ANTWorldEntity &>(*a_pTarget).m_oComponentList.m_oRoot.Next();
-                     it != T2SList<ANTEntityComponent>::Iterator(
-                         &static_cast<ANTWorldEntity &>(*a_pTarget).m_oComponentList.m_oRoot);
-                     it++) {
-                    if (it->GetClass()->IsA(&AAISchedule::ms_oClass) == 1) {
-                        ((AAISchedule *)(ANTEntityComponent *)it)->SetUnk10(0);
-                        break;
-                    }
-                }
+                m_pUnk430->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
             }
-            if (a_pTarget->GetClass()->IsA(&APlayerEntity::ms_oClass) != 0
-                && static_cast<APlayerEntity *>(a_pTarget)->Unk7F0A6F0C() != 0) {
-                AShield *pWeapon = static_cast<APlayerEntity *>(a_pTarget)->Unk7F0A5660();
-                pWeapon->Unk7F1ECBF8();
-                static_cast<APlayerEntity *>(a_pTarget)->Unk7F0A5668(0);
-                a_pTarget->Unk7F084810(2, s_fNegOne);
-            }
-            if (a_pTarget->Unk7F0803B8() != TNULL)
-                static_cast<APlayerEntity *>(a_pTarget)->Unk7F07F678(0);
-            a_pTarget->Unk7F08461C(0);
-            m_vUnk420 = a_pTarget->m_vTranslation;
-            a_pTarget->Unk7F084118(m_vUnk420);
+            TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(m_pUnk430, 0);
+        } else {
+            m_pUnk430->FindComponent<AAISchedule>()->SetUnk10(0);
         }
-    } else if (m_pUnk430 != TNULL) {
-        TVector4 v = static_cast<ANTWorldEntity &>(*this).m_vUnk70 - m_vUnk420;
-        TVector4 v2(v.x, v.y, v.z, v.w);
-        v2.NormaliseXZ();
+        if (m_pUnk430->IsA(&APlayerEntity::ms_oClass) && static_cast<APlayerEntity *>(m_pUnk430)->Unk7F0A6F0C()) {
+            APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pUnk430);
+            pPlayer->Unk7F0A5660()->Unk7F1ECBF8();
+            pPlayer->Unk7F0A5668(0);
+            pPlayer->Unk7F084810(2, s_fNegOne);
+        }
+        if (m_pUnk430->Unk7F0803B8())
+            m_pUnk430->Unk7F07F678(0);
+        m_pUnk430->Unk7F08461C(0);
+        m_vUnk420 = m_pUnk430->m_vTranslation;
+        m_pUnk430->Unk7F084118(GetTranslation());
+    } else if (m_pUnk430) {
+        AMotorComponent *pMotor = m_pUnk430->m_oComponents.m_pMotor;
+        TVector4 vDirection;
+        vDirection = GetTranslation() - m_vUnk420;
+        vDirection.NormaliseXZ();
         m_pUnk430->Unk7F084118(m_vUnk420);
-        m_pUnk430->m_oComponents.m_pMotor->Unk25(v2);
-        ((ANTWorldEntityAnimated *)m_pUnk430)->Unk7F085164(v2);
+        pMotor->Unk25(vDirection);
+        m_pUnk430->Unk7F085164(vDirection);
         m_pUnk430->Unk7F08461C(1);
         m_pUnk430->m_oComponents.m_pMotor->Unk37(0);
-        m_pUnk430->m_oComponents.m_pMotor->Unk10(m_pUnk430);
-        ANTWorldEntity *pOther = static_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8);
-        if (m_pUnk430->Unk7F0846BC() != 0) {
-            pOther->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+        if (m_pUnk430->Unk7F080388()) {
+            if (m_pUnk430->Unk7F0846BC() && m_pUnk430->m_iUnk2B4)
+                reinterpret_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+            else if (m_pUnk430->Unk7F0846AC())
+                m_pUnk430->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+            TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(m_pUnk430, 1);
         } else {
-            AAISchedule *pSchedule = static_cast<ANTWorldEntity &>(*m_pUnk430).FindComponent<AAISchedule>();
-            if (pSchedule != TNULL)
-                pSchedule->SetUnk10(1);
+            m_pUnk430->FindComponent<AAISchedule>()->SetUnk10(1);
         }
-        m_pUnk430->Unk7F084650(&static_cast<TObject &>(static_cast<AEnemy &>(*this)), 0x42,
-                               &static_cast<ANTWorldEntity &>(*this).m_vUnk70);
-        TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(m_pUnk430, 1);
-        if (m_pUnk430->Unk7F0803B8() != TNULL)
-            static_cast<APlayerEntity *>(m_pUnk430)->Unk7F07F678(1);
+        m_pUnk430->Unk7F084650(static_cast<TObject *>(this), 0x42, &m_vTranslation);
+        if (m_pUnk430->Unk7F0803B8())
+            m_pUnk430->Unk7F07F678(1);
         m_pUnk430 = a_pTarget;
     }
 }

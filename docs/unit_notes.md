@@ -19758,3 +19758,11 @@ copies differ and are not merged (75-85 instructions).
   the player is `m_vecPlayers.At(i)` (index register first in `lwzx`); and
   a `TVector4 vUnused` after the position fills the original's untouched
   slot at 0x20.
+- `Unk7F0E088C` (grab and release, 587 instructions) is rewritten and
+  verifies. It shares the update's shape for the held character (motor
+  slot 37, the three input/schedule paths); grabbing also calls player
+  slot 176, drops a carried bomb (`Unk7F084650(this, 0x52, ...)`, then
+  `Unk7F1274CC` if it is an `APropBomb`), removes the shield (slot 82 on
+  `Unk7F0A5660()`, `Unk7F0A5668(0)`, state 2) and moves the character to
+  the clam; releasing turns him along `GetTranslation() - m_vUnk420`
+  (declared, then assigned: two copies) and sends him event 0x42.
