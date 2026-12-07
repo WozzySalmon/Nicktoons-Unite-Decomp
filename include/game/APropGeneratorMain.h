@@ -61,7 +61,18 @@ public:
     TCHAR *m_apszTargets180[4];            // 0x180: TMalloc'd copies
     ADamageBarrier *m_apBarriers190[4];    // 0x190
     TCHAR *m_apszBarriers1A0[4];           // 0x1A0: TMalloc'd copies
-    TRef<AModelInstance> m_aModels1B0[10]; // 0x1B0..0x1D7
+    // Ten separate references (the destructor releases them member by
+    // member, in reverse, not with an array loop).
+    TRef<AModelInstance> m_pModel1B0; // 0x1B0
+    TRef<AModelInstance> m_pModel1B4; // 0x1B4
+    TRef<AModelInstance> m_pModel1B8; // 0x1B8
+    TRef<AModelInstance> m_pModel1BC; // 0x1BC
+    TRef<AModelInstance> m_pModel1C0; // 0x1C0
+    TRef<AModelInstance> m_pModel1C4; // 0x1C4
+    TRef<AModelInstance> m_pModel1C8; // 0x1C8
+    TRef<AModelInstance> m_pModel1CC; // 0x1CC
+    TRef<AModelInstance> m_pModel1D0; // 0x1D0
+    TRef<AModelInstance> m_pModel1D4; // 0x1D4
     AParticleSystemGeneric *m_pEffect1D8;         // 0x1D8
     AParticleSystemGeneric *m_pEffect1DC;         // 0x1DC
     TINT m_iState1E0;                      // 0x1E0

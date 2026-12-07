@@ -19907,3 +19907,22 @@ copies differ and are not merged (75-85 instructions).
     `TUnk7F1948BC::Unk7F1948BC` (verifies with the stores in field order), the
     old name is in `rejected_renames.tsv`, and the block constructor calls it
     with the names as string literals (no table); the constructor verifies.
+- `game/APropGeneratorMain.cpp`: constructor and destructor now 100% in the
+  report (were 30.7% and 55.9%), `Unk7F12E6C4` 96.3% (was 47.1%).
+  - The ten model references at 0x1B0 are separate `TRef<AModelInstance>`
+    members (`m_pModel1B0`..`m_pModel1D4`), not an array: the destructor
+    releases each by hand (`if (ref) { p = ref.Get(); ref = TNULL;
+    Unk7F05F410(p); }`) and then the member destructors run one by one in
+    reverse, with no array loop.
+  - The constructor sets the state, timers, index and the floats after the
+    value objects in the initialiser list (`m_fUnk23C` and `m_fUnk244` are
+    both 3.0f; the old source had `m_fUnk23C = 0.0f`); the body only clears
+    the four arrays, the two effects and calls slot 18.
+  - `Unk7F12E6C4` (aim the beam) builds its frame with
+    `Unk7F2933F8(VEC_POSY, vDir)` (the old source had the arguments
+    swapped), swaps the up and forward rows (up negated), places the models
+    at the bones locator_02 (own model), locator_01 (target) and dummy01
+    (beam ends), and starts the two effects at the dummy01 bones. Left: the
+    original addresses the scratch row vector at 0x18 from r1 each time
+    while ours keeps its address in a register (one more saved register);
+    block-scoped copies free the slot too early.
