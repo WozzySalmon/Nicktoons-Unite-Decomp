@@ -17676,3 +17676,15 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   0;`), each 2 instructions off for the same reason.
 - `TUnk7F1CE928::Unk7F1CE6C4` takes two `const TWCHAR *` (its mangled
   name says so).
+
+### game/ABarHudElement: the HUD node list is a T2DList
+
+- `TUnk7F015C24` is `T2DList<TUnk7F015C28Node>` at offset 0 of
+  `TUnk7F015BD8` (the 16 pointers in `TUnk7F015E8C` point at the objects,
+  whose vptr is at 0x5A4). The unit holds that list's `Begin() const`
+  (0x7F015DB4, the `crclr` by-value call), `End() const`, `IsEmpty`,
+  `PopFront` and `DeleteAll` (renamed from the `TUnk7F015DB0` "iterator"
+  methods, which were these list members). `Unk7F015C28` is `Iterator it;
+  for (it = Begin(); it != End(); ++it) it->Unk04();` then the clear, and
+  `Unk7F015F14` is `m_apNodes[i]->Unk7F015C28(); delete m_apNodes[i];`:
+  all VERIFIED.

@@ -22,62 +22,17 @@ void TUnk7F015BD850::Unk7F015D04()
     m_iCount = 0;
 }
 
-void TUnk7F015DB0::Unk7F015DB4(const TUnk7F015DB0 &a_rOther)
-{
-    T2GenericDList::Node *pNode = this;
-    pNode->m_pNext = a_rOther.m_pNext;
-}
-
-void TUnk7F015DB0::Unk7F015DC4(void *a_pNode)
-{
-    m_pNext = (T2GenericDList::Node *)a_pNode;
-}
-
-TBOOL TUnk7F015DB0::Unk7F015DCC() const
-{
-    return m_pNext == static_cast<const T2GenericDList::Node *>(this);
-}
-
 void TUnk7F015C24::Unk7F015C28()
 {
-    TUnk7F015DB0 oCurrent;
-    TUnk7F015DB0 oHead;
-    oCurrent.Unk7F015DB4(*this);
-    void *pNext = oCurrent.m_pNext;
-    do {
-        oHead.Unk7F015DC4(m_pNext);
-        if (pNext == oHead.m_pNext)
-            break;
-        TUnk7F015C28Node *pObject = static_cast<TUnk7F015C28Node *>(static_cast<T2GenericDList::Node *>(pNext));
-        pObject->Unk04();
-        pNext = ((T2GenericDList::Node *)pNext)->m_pNext;
-    } while (TTRUE);
+    Iterator it;
+    for (it = Begin(); it != End(); ++it)
+        it->Unk04();
     Unk7F015CE4();
 }
 
 void TUnk7F015C24::Unk7F015CE4()
 {
-    Unk7F015E24();
-}
-
-TUnk7F015C28Node *TUnk7F015DB0::Unk7F015DE0()
-{
-    void *pNode = m_pNext;
-    T2GenericDList::Node *pNodeT = static_cast<T2GenericDList::Node *>(pNode);
-    TUnk7F015C28Node *pObject = TNULL;
-    if (pNode != TNULL)
-        pObject = static_cast<TUnk7F015C28Node *>(pNodeT);
-    pObject->GetNode()->Remove();
-    return pObject;
-}
-
-void TUnk7F015C24::Unk7F015E24()
-{
-    while (Unk7F015DCC() == TFALSE) {
-        TUnk7F015C28Node *pObject = Unk7F015DE0();
-        if (pObject != TNULL)
-            delete pObject;
-    }
+    DeleteAll();
 }
 
 TUnk7F015E8C::~TUnk7F015E8C()
@@ -89,12 +44,8 @@ TUnk7F015E8C::~TUnk7F015E8C()
 void TUnk7F015E8C::Unk7F015F14()
 {
     for (TINT i = 0; i < 16; i++) {
-        TUnk7F015C24 *pList = m_apNodes[i];
-        pList->Unk7F015C28();
-        if (pList != TNULL) {
-            TUnk7F015BD8 *pObject = static_cast<TUnk7F015BD8 *>(static_cast<TStubBase5A4 *>(static_cast<T2GenericDList::Node *>(pList)));
-            delete pObject;
-        }
+        m_apNodes[i]->Unk7F015C28();
+        delete m_apNodes[i];
     }
 }
 

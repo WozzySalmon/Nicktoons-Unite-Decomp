@@ -23,27 +23,6 @@ public:
     void Unk7F015D04();
 };
 
-// A 4-byte first base puts the intrusive node at 0x4, exactly where the
-// original stores it in the pointer array.
-class TStubBase4 {
-public:
-    TUINT32 m_uiUnk00;
-};
-
-class TUnk7F015BD8;
-
-class TStubBase5A4 : public TStubBase4, public T2DList<TUnk7F015BD8>::Node {
-public:
-    TUINT8 m_aUnk0C[0x50 - 0xC];     // 0xC
-    TUnk7F015BD850 m_oRecords;       // 0x50
-    TUINT8 m_aUnk460[0x5A4 - 0x460]; // 0x460
-};
-
-class TUnk7F015BD8 : public TStubBase5A4 {
-public:
-    virtual ~TUnk7F015BD8(); // vptr at 0x5A4
-};
-
 // The nodes of the lists the first file clears: a TObject vptr at 0 and an
 // intrusive node at 4, with two virtual functions after the destructor.
 class TUnk7F015C28Node : public TObject, public T2DList<TUnk7F015C28Node>::Node {
@@ -56,22 +35,25 @@ public:
     T2GenericDList::Node *GetNode() { return this; }
 };
 
-// A one-word iterator: the list functions copy its next pointer, set it and
-// compare it with the list's own address. It is the game's intrusive node.
-class TUnk7F015DB0 : public T2DList<TUnk7F015C28Node>::Node {
+// A list of those nodes. The unit has its own copies of the list's Begin,
+// End, IsEmpty, PopFront and DeleteAll (0x7F015DB4-0x7F015E8C).
+class TUnk7F015C24 : public T2DList<TUnk7F015C28Node> {
 public:
-    void Unk7F015DB4(const TUnk7F015DB0 &a_rOther);
-    void Unk7F015DC4(void *a_pNode);
-    TBOOL Unk7F015DCC() const;
-    TUnk7F015C28Node *Unk7F015DE0();
-};
-
-// The list root is an iterator whose next pointer is the head node.
-class TUnk7F015C24 : public TUnk7F015DB0 {
-public:
+    // Calls every node's Unk04, then deletes them all.
     void Unk7F015C28();
     void Unk7F015CE4();
-    void Unk7F015E24();
+};
+
+class TStubBase5A4 : public TUnk7F015C24 {
+public:
+    TUINT8 m_aUnk08[0x50 - 0x8];     // 0x8
+    TUnk7F015BD850 m_oRecords;       // 0x50
+    TUINT8 m_aUnk460[0x5A4 - 0x460]; // 0x460
+};
+
+class TUnk7F015BD8 : public TStubBase5A4 {
+public:
+    virtual ~TUnk7F015BD8(); // vptr at 0x5A4
 };
 
 class TUnk7F015E8CItem {
@@ -82,7 +64,7 @@ public:
 
 class TStubBase50 {
 public:
-    TUnk7F015C24 *m_apNodes[16]; // 0x0
+    TUnk7F015BD8 *m_apNodes[16]; // 0x0
     TUINT8 m_aUnk40[0xC];        // 0x40
     TUnk7F015E8CItem *m_pItems;  // 0x4C
 };
