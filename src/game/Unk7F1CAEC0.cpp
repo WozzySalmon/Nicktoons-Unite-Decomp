@@ -995,6 +995,29 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
     return TFALSE;
 }
 
+void TUnk7F1CF054::Unk12()
+{
+    Unk7F1CFEBC();
+    m_pUnk50->GetDimensions(m_fUnk78, m_fUnk7C);
+    m_pUnk68->GetDimensions(m_fUnk80, m_fUnk84);
+    TFLOAT fTotal = m_fUnk84 + m_fUnk7C;
+    TFLOAT fBottom = 1.0f - m_fUnk84 / fTotal;
+    TFLOAT fTop = 1.0f - m_fUnk7C / fTotal;
+    TFLOAT fHalf = fTotal * 0.5f;
+    m_pUnk68->Unk7F2AC944(0.0f, -fHalf * fBottom - 15.0f, 0.0f);
+    m_pUnk50->Unk7F2AC944(0.0f, fHalf * fTop + 15.0f, 0.0f);
+    m_pUnk68->m_uiFlags &= ~1;
+    m_pUnk50->m_uiFlags &= ~1;
+    TUnk7F203B2C *pPrompt = new TUnk7F203B2C(10, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
+    m_pUnk8C = pPrompt;
+    pPrompt->Unk7F203D2C();
+    m_pUnk8C->m_iUnk30 = m_pUnk8C->m_iUnk2C = 7;
+    m_pUnk8C->Unk7F2AC944(0.0f, 25.0f, 0.0f);
+    m_pUnk50->AddChildTail(m_pUnk8C);
+    m_oStack.Push(&m_pUnk8C);
+    Unk7F1CFF98(0.0f);
+}
+
 void TUnk7F1CF054::Unk7F1CFEBC()
 {
     if (m_iUnk88 == 2) {

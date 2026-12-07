@@ -36,7 +36,7 @@ public:
     virtual ~TUnk7F1CF054();
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1CF350");
     virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1CF6AC");
-    virtual void Unk12() __asm__("fn_7F1CFD10");
+    virtual void Unk12();
     virtual TINT Unk13();
     virtual TINT Unk14(TINT a_iIndex);
 
@@ -50,7 +50,10 @@ public:
     TUnkGUIElement *m_pUnk6C;   // 0x6C
     TUnkGUIElement *m_pUnk70;   // 0x70
     TUnkGUIElement *m_pUnk74;   // 0x74
-    TUINT8 m_aUnk78[0x88 - 0x78];
+    TFLOAT m_fUnk78;            // 0x78: the frame's width
+    TFLOAT m_fUnk7C;            // 0x7C: and height
+    TFLOAT m_fUnk80;            // 0x80: 0x68's width
+    TFLOAT m_fUnk84;            // 0x84: and height
     TINT m_iUnk88;              // 0x88
     TUnkGUIElement *m_pUnk8C;   // 0x8C
     TUnk7F1D0668 m_oStack;      // 0x90

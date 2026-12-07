@@ -16881,3 +16881,9 @@ original's order. Not changed:
   original's `mr r0, r3; stw r0, ...` store of the new prompt (133 → 128
   instructions differing); Unk7F1D41B4's constructor is unchanged (519
   differing).
+- `TUnk7F1CF054::Unk12` (0x7F1CFD10: places the frame and the picture at
+  0x68 from their sizes, adds the key prompt at 0x8C) matches. The new
+  prompt goes through a local (`pPrompt`, stored to m_pUnk8C, then
+  `pPrompt->Unk7F203D2C()`), since m_pUnk8C is a plain GUI element pointer
+  that the stack takes by address. TUnk7F1CF054's 0x78..0x84 are now the two
+  elements' sizes.
