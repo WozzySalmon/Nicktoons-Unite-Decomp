@@ -381,37 +381,30 @@ extern TUnk7F06A114PhaseNames lbl_800504A0[] __asm__("lbl_800504A0");
 
 void TUnk7F06A114::Unk7F06CAD4()
 {
-    TUnk7F06A114Phase *pPhase = m_aPhases;
-    TUnk7F06A114PhaseNames *pNames = lbl_800504A0;
-    TINT i = 0;
-    do {
-        pPhase->m_pTexture08 = TUnk7F05A498::ms_pSingleton->Unk7F05A510(pNames->m_szSkin);
-        pPhase->m_pTexture0C = TUnk7F05A498::ms_pSingleton->Unk7F05A510(lbl_800504A0[i].m_szTable);
-        i++;
-        pPhase->m_pTexture10 = TUnk7F05A498::ms_pSingleton->Unk7F05A510(pNames->m_szMask);
-        pNames++;
-        TUnk7F05A510 *pTable = pPhase->m_pTexture0C;
-        ASpriteTexture *pMaskTexture = pPhase->m_pTexture10->m_pTexture;
-        ASpriteTexture *pTableTexture = pTable->m_pTexture;
-        pPhase->m_pTexture08->m_iUnk18++;
+    for (TINT i = 0; i < 2; i++) {
+        m_aPhases[i].m_pTexture08 = TUnk7F05A498::ms_pSingleton->Unk7F05A510(lbl_800504A0[i].m_szSkin);
+        m_aPhases[i].m_pTexture0C = TUnk7F05A498::ms_pSingleton->Unk7F05A510(lbl_800504A0[i].m_szTable);
+        m_aPhases[i].m_pTexture10 = TUnk7F05A498::ms_pSingleton->Unk7F05A510(lbl_800504A0[i].m_szMask);
+        ASpriteTexture *pSkinTexture = m_aPhases[i].m_pTexture08->m_pTexture;
+        ASpriteTexture *pTableTexture = m_aPhases[i].m_pTexture0C->m_pTexture;
+        ASpriteTexture *pMaskTexture = m_aPhases[i].m_pTexture10->m_pTexture;
+        m_aPhases[i].m_pTexture08->m_iUnk18++;
+        m_aPhases[i].m_pTexture0C->m_iUnk18++;
+        m_aPhases[i].m_pTexture10->m_iUnk18++;
         ASkinShader *pShader = ASkinShader::GetSingleton();
-        ASpriteTexture *pSkinTexture = pPhase->m_pTexture08->m_pTexture;
-        pPhase->m_pTexture0C->m_iUnk18++;
-        pPhase->m_pTexture10->m_iUnk18++;
-        pPhase->m_pMaterialA = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
-        pPhase->m_pMaterialA->Create(7);
-        pPhase->m_pMaterialA->m_iNumTex = 3;
-        pPhase->m_pMaterialA->m_pTextures[0] = (TTexture *)pSkinTexture;
-        pPhase->m_pMaterialA->m_pTextures[1] = TNULL;
-        pPhase->m_pMaterialA->m_pTextures[2] = (TTexture *)pTableTexture;
-        pPhase->m_pMaterialA->SetFlags(8, 1);
-        pPhase->m_pMaterialA->m_iUnk60 = 1;
-        pPhase->m_pMaterialB = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
-        pPhase->m_pMaterialB->Create(8);
-        pPhase->m_pMaterialB->m_iNumTex = 1;
-        pPhase->m_pMaterialB->m_pTextures[0] = (TTexture *)pMaskTexture;
-        pPhase++;
-    } while (pNames <= &lbl_800504A0[1]);
+        m_aPhases[i].m_pMaterialA = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
+        m_aPhases[i].m_pMaterialA->Create(7);
+        m_aPhases[i].m_pMaterialA->SetTextureNum(3);
+        m_aPhases[i].m_pMaterialA->SetTexture(0, (TTexture *)pSkinTexture);
+        m_aPhases[i].m_pMaterialA->SetTexture(1, TNULL);
+        m_aPhases[i].m_pMaterialA->SetTexture(2, (TTexture *)pTableTexture);
+        m_aPhases[i].m_pMaterialA->SetFlags(8, 1);
+        m_aPhases[i].m_pMaterialA->m_iUnk60 = 1;
+        m_aPhases[i].m_pMaterialB = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
+        m_aPhases[i].m_pMaterialB->Create(8);
+        m_aPhases[i].m_pMaterialB->SetTextureNum(1);
+        m_aPhases[i].m_pMaterialB->SetTexture(0, (TTexture *)pMaskTexture);
+    }
 }
 
 void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
