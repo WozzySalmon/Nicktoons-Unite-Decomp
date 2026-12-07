@@ -139,6 +139,14 @@ public:
         (*this)[iIndex] = a_rElement;
     }
 
+    // Grows the array by one element and returns it, as the property
+    // reader's lists do (PPropertyReader::GetValue). The name is made up.
+    T &PushBack()
+    {
+        GrowBy(1);
+        return m_pData[m_iNumElements++];
+    }
+
     void InsertBefore(Iterator a_itInsertBefore, const T &a_rElement)
     {
         TINT iIndex = a_itInsertBefore.m_iIndex;

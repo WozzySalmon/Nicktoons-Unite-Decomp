@@ -17534,3 +17534,20 @@ reference to the array, declares `bNotUnique = TFALSE` before building the
 record (DefinitionBlock now has a default and a (name, block) constructor),
 then calls `Insert(FindInsertionPoint(...))`. Left: in the final store of the
 record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
+
+### toshi/PPropertyReader: GetValue (near-miss, 2 instructions)
+
+- Written from OpenBarnyard's `$NicktoonsPS2`-annotated GetValue. The original
+  has a single `return TTRUE` at the bottom (one shared token-destructor block):
+  the four value kinds are an `if`/`else if` chain, and only the failures return
+  early. Returning `TTRUE` inside each branch duplicates the destructor.
+- The list loop `break`s on both close braces and assigns `a_rValue = pArray`
+  once after it. `TArray::PushBack()` (new, made-up name) grows by one and
+  returns the new element; there is no `PPropertyValue()` temporary.
+- The locale warning formats into a temporary `TString8()` (destroyed before
+  `a_rValue = 0`). Nicktoons calls `T2Locale::ms_pSingleton->GetString` with no
+  index check, and tests `m_bAssertOnError != TTRUE`.
+- Left: the "Expected identifier after '$'" Error takes `&oToken` with a fresh
+  `addi r4,r1,8`; the original reuses the register `oToken = GetNextToken()`
+  left it in (r19). Tried `if/else if/else`, a `switch`, an explicit `TString8`
+  and `assign()`: no change or worse.

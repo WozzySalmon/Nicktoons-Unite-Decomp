@@ -300,7 +300,82 @@ TBOOL PPropertyReader::LoadInclude(const TString8 &a_rcPath, PProperties &a_rPro
 
 TBOOL PPropertyReader::GetValue(PPropertyValue &a_rValue)
 {
-    // Not decompiled yet: the original is 0xB64 bytes.
+    TFileLexerUTF8::Token oToken = m_pLexer->PeekNextToken(0);
+
+    if (oToken.m_eType == TFileLexer::TOKEN_OPENBRACE) {
+        // An array: { value, value... }
+        PPropertyValueArray *pArray = new PPropertyValueArray(3);
+        m_pLexer->GetNextToken();
+
+        while (TTRUE) {
+            if (m_pLexer->PeekNextToken(0).m_eType == TFileLexer::TOKEN_CLOSEBRACE) {
+                m_pLexer->GetNextToken();
+                break;
+            }
+
+            if (!GetValue(pArray->PushBack())) {
+                delete pArray;
+                return TFALSE;
+            }
+
+            TFileLexerUTF8::Token oNextToken = m_pLexer->GetNextToken();
+
+            if (oNextToken.m_eType == TFileLexer::TOKEN_COMMA)
+                continue;
+
+            if (oNextToken.m_eType == TFileLexer::TOKEN_CLOSEBRACE)
+                break;
+
+            Error(oNextToken, "Expected a comma or close brace inside a list");
+            delete pArray;
+            return TFALSE;
+        }
+
+        a_rValue = pArray;
+    }
+    else if (oToken.m_eType == TFileLexer::TOKEN_DOLLAR) {
+        // A localised string: $123 (a name, $Name, leaves the value unchanged)
+        m_pLexer->GetNextToken();
+        oToken = m_pLexer->GetNextToken();
+
+        if (oToken.m_eType != TFileLexer::TOKEN_IDENT) {
+            if (oToken.m_eType == TFileLexer::TOKEN_INTEGER) {
+                const TWCHAR *wszString = T2Locale::ms_pSingleton->GetString(oToken.GetInteger());
+
+                if (wszString) {
+                    a_rValue = wszString;
+                }
+                else if (m_bAssertOnError != TTRUE) {
+                    Warning(oToken, TString8().Format("Localised string numbered '%d' not found in locale!",
+                                                      oToken.GetInteger()));
+                    a_rValue = 0;
+                }
+            }
+            else {
+                Error(oToken, "Expected identifier after '$' for localised string name");
+                return TFALSE;
+            }
+        }
+    }
+    else if (m_pLexer->PeekNextToken(1).m_eType == TFileLexer::TOKEN_OPENSQR) {
+        // A reference to a property: name[subname]
+        TPString8 strName;
+        TPString8 strSubName;
+
+        LoadPropertyName(strName, strSubName);
+        a_rValue = PPropertyValue(PPropertyName(strName, strSubName));
+    }
+    else {
+        m_pLexer->GetNextToken();
+        a_rValue = Token2Value(oToken);
+
+        if (!a_rValue.IsDefined()) {
+            Error(oToken, "Expected a value");
+            return TFALSE;
+        }
+    }
+
+    return TTRUE;
 }
 
 TBOOL PPropertyReader::OnLexerParseError(PPropertyReader *a_pReader, TFileLexerUTF8 *a_pLexer,
