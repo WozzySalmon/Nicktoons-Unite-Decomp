@@ -6,6 +6,7 @@
 // between "bad_alloc" and the constructor's floats.
 #include "toshi/TRenderName.h"
 #include "game/AGhostBehaviour.h"
+#include "game/AGndMotorComponent.h"
 #include "game/AGhost.h"
 #include "game/AGhostSchedule.h"
 #include "game/AAnimatableObject.h"
@@ -68,39 +69,42 @@ void AGhostBehaviour::Unk7F1B9C00(TINT a_iUnk)
 
 void AGhostBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
 {
-    if (a_iUnk == 0x34 && a_pUnk != TNULL) {
-        Unk7F0D9640();
+    if (a_iUnk == 0x34 && a_pUnk != TNULL)
         static_cast<AGhost *>(Unk7F0D9640())->Unk7F0D7B20(3);
-    }
     if (a_iUnk == 0x33 && a_pUnk != TNULL) {
         if (m_pUnk124 != TNULL) {
-            ((TObject *)m_pUnk124)->Delete();
-            if (((TObject *)m_pUnk124)->GetClass()->IsA(&AZombieBase::ms_oClass) == TTRUE)
+            if (static_cast<TObject *>((ANTWorldEntity *)m_pUnk124)->IsA(&AZombieBase::ms_oClass))
                 ((AZombieBase *)m_pUnk124)->Unk7F1A63CC((ANTCharEntity *)m_pUnk0C);
         }
-        AAnimatableObject *pAnim = static_cast<ANTWorldEntityAnimated *>(Unk7F0D9640())->m_pAnimD0;
         {
-            TRef<AModelInstance> oModel(pAnim->GetModelRef());
+            TRef<AModelInstance> oModel = Unk7F0D9640()->m_pAnimD0->GetModelRef();
             oModel->Unk7F05C5A0(1.0f);
         }
-        Unk7F0D9640();
         static_cast<AGhost *>(Unk7F0D9640())->Unk7F0D7B20(3);
     }
-    if (a_iUnk == 0x30) {
+    switch (a_iUnk) {
+    case 0x11:
+    case 0x12:
+        Unk7F0C16F8();
+        break;
+    case 0x30:
         AEnemyBehaviour::Unk7F1B7740(0x30, a_pUnk);
-    } else if (a_iUnk == 0x31) {
-        ((ANTCharEntity *)m_pUnk0C)->m_iUnk180 = 0;
+        break;
+    case 0x31:
+        ((AGndMotorComponent *)GetOwner()->m_oComponents.m_pMotor)->m_iUnk180 = 0;
         AEnemyBehaviour::Unk7F1B7740(0x31, a_pUnk);
-    } else if (a_iUnk >= 0x11 && a_iUnk <= 0x12) {
-        ((AEnemyBehaviour *)this)->Unk7F0C16F8();
-    } else if (a_iUnk == 0x34) {
-        ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
-        ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk13(pEntity->m_fUnk15C * pEntity->m_fUnk160 + pEntity->m_fUnk15C);
-        AEnemy *pEnemy = Unk7F0D9640();
-        TINT iFlags = static_cast<ANTCharEntity *>(pEnemy)->Unk7F0803CC();
-        static_cast<ANTCharEntity *>(pEnemy)->m_iUnk164 = iFlags & ~4;
-    } else {
+        break;
+    case 0x33:
+    case 0x34: {
+        ANTCharEntity *pChar = GetOwner();
+        AGhost *pGhost = GetGhost();
+        pChar->m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
+        pChar->m_iUnk164 = pGhost->Unk7F0803CC() & ~4;
+        break;
+    }
+    default:
         AAIBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+        break;
     }
 }
 
@@ -108,13 +112,10 @@ void AGhostBehaviour::Unk7F1B7760()
 {
     if (m_fUnk18 > 0.0f || ((ANTCharEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
         return;
-    // m_pUnk0C is the ghost's ANTCharEntity part, 0x10 into the AGhost.
-    ANTCharEntity &rOwner = *GetOwner();
-    AGhost &rGhost = static_cast<AGhost &>(rOwner);
-    if (rGhost.m_iUnk430 == 1) {
-        rOwner.FindComponent<AGhostSchedule>()->Unk7F1C1548(0x17);
+    if (GetGhost()->m_iUnk430 == 1) {
+        GetOwner()->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x17);
     } else {
-        switch (rGhost.m_iUnk430) {
+        switch (GetGhost()->m_iUnk430) {
         case 0:
             Unk7F0D9A58();
             break;
@@ -122,7 +123,7 @@ void AGhostBehaviour::Unk7F1B7760()
             Unk7F0D9CF4();
             break;
         default:
-            rGhost.Unk7F0D7B20(0);
+            GetGhost()->Unk7F0D7B20(0);
         }
     }
 }

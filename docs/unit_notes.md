@@ -18033,3 +18033,21 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - The placeholder headers `TUnk7F0DB188Behaviour.h` and `TUnk7F0DB188Ghost.h`
   were removed (no users left): the calls go to AGhostBehaviour's,
   AAIBehaviour's, AGhost's and AMotorComponent's real slots.
+
+### AGhostBehaviour: `Unk7F1B7760` and `Unk7F1B7740` verified
+
+- New inline `AGhostBehaviour::GetGhost()` (`m_pUnk0C - 0x10` as `AGhost *`):
+  written at each use, the -0x10 folds into the field offset
+  (`lwz r0, 0x420(owner)`) and the subtraction appears only where the pointer
+  itself is passed (`subi r3, r3, 0x10` before `Unk7F0D7B20`). A local pointer
+  computes it once up front.
+- `Unk7F1B7740` (153): the first block calls `Unk7F0D9640()` once (the old code
+  had an extra call). 0x33 does not delete the possession target (the old code
+  called `Delete()` on it); it tests `IsA(&AZombieBase::ms_oClass)` as a bool.
+  The model reference lives in its own block, released before the second
+  `Unk7F0D7B20(3)`, and the animation object is read straight through
+  `Unk7F0D9640()->m_pAnimD0` (no null-checking cast). The rest is a switch with
+  the bodies in the order 0x11-0x12, 0x30, 0x31, 0x33-0x34, default: 0x31
+  clears the motor's `m_iUnk180` (`AGndMotorComponent`, the old code cleared the
+  entity's 0x180), and 0x33 shares 0x34's body (the compare tree reuses the
+  earlier `cr4` test against 0x33).

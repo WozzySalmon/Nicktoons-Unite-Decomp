@@ -42,6 +42,9 @@ public:
     virtual void Unk7F0DA0C4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 67
 
     AEnemy *Unk7F0D9640();
+    // The ghost that owns this behaviour (m_pUnk0C is its ANTCharEntity part,
+    // 0x10 into the AGhost); the -0x10 folds into field offsets.
+    AGhost *GetGhost() const { return (AGhost *)((TUINT8 *)m_pUnk0C - 0x10); }
     void Unk7F0D9A58();
     void Unk7F0D9CF4();
     // Returns by value (r3 is the result, r4 is this).
