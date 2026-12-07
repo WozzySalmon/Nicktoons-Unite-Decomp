@@ -408,6 +408,22 @@ const TWCHAR *Unk7F20A504(TINT a_iPlayer)
     return wszText;
 }
 
+// AFlyThroughState's class (its header defines classes this unit has too).
+extern TClass g_oFlyThroughStateClass __asm__("_16AFlyThroughState.ms_oClass");
+
+// TTRUE while a fly-through plays (the pushed state, else the current one).
+TBOOL TUnk80195DE0::Unk7F20A7EC()
+{
+    TUnk7F0115C4 *pStates = TUnk7F0115C4::ms_pSingleton;
+    if (pStates->m_pCurrentState) {
+        if (pStates->m_pCurrentState->IsA(&g_oFlyThroughStateClass) == TTRUE)
+            return TTRUE;
+    } else if (pStates->GetCurrentState()->IsA(&g_oFlyThroughStateClass) == TTRUE) {
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
 void TUnk80195DE0::Unk7F20A01C(TFLOAT a_fScale)
 {
     m_pUnk24->m_oTransform.Scale(a_fScale, a_fScale);

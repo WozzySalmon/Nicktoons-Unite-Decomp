@@ -15,6 +15,8 @@ public:
     virtual ~TUnk80195DE0();
     // Texture sections of the HUD's three icon tables (sorted by key; the
     // first returns the name at 0x4's table, the others at 0x14's).
+    // TTRUE while a fly-through state is on.
+    TBOOL Unk7F20A7EC();
     // Scales the HUD's root (0x24), and moves it.
     void Unk7F20A01C(TFLOAT a_fScale);
     void Unk7F20A088(TFLOAT a_fX, TFLOAT a_fY);

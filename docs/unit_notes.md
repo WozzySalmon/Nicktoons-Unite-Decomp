@@ -17034,3 +17034,10 @@ original's order. Not changed:
   own yet), `TUnk80195DE0::Unk7F20A01C`/`Unk7F20A088` (scale and move the
   HUD root at 0x24), and the message box's destructor is fn_7F215B44
   (renamed `_._12TUnk7F215A70`). Unit: 300/346.
+- `game/Unk7F202744.cpp`: `TUnk80195DE0::Unk7F20A7EC` (TTRUE while a
+  fly-through state is the pushed state, or else the current one) verifies
+  with `if (pushed) { if (IsA == TTRUE) return TTRUE; } else if (current
+  IsA == TTRUE) return TTRUE; return TFALSE;` (other forms merge the two
+  calls). ACamera's caller (it passed the singleton to a free function)
+  calls the member now, and ACamera.h includes the real TUnk80195DE0.h
+  instead of its stand-in class.

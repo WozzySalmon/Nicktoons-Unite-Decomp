@@ -688,7 +688,7 @@ void TUnk7F01DBCC::Hide()
 void TUnk7F01DBCC::Unk7F01DFF4(TINT a_iUnk)
 {
     m_iUnk2C = a_iUnk;
-    if (a_iUnk != 1 || Unk7F20A7EC(TUnk80195DE0::ms_pSingleton) != 1)
+    if (a_iUnk != 1 || TUnk80195DE0::ms_pSingleton->Unk7F20A7EC() != 1)
         Unk7F01E7E4(a_iUnk);
 }
 

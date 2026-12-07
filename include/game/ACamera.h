@@ -188,16 +188,8 @@ public:
 };
 #endif
 
-// The GUI manager whose root element is at 0x24 (the same object as
-// TUnk801956D8's m_pUnkCC in other units).
-class TUnk80195DE0 {
-public:
-    TUINT8 m_aUnk00[0x24];
-    TUnkGUIElement *m_pUnk24;
-    TUnkGUIElement *m_pUnk28;
-
-    static TUnk80195DE0 *ms_pSingleton __asm__("lbl_80195DE0");
-};
+// The GUI manager whose root element is at 0x24.
+#include "game/TUnk80195DE0.h"
 
 // "Plankton" (the string in this unit): the walk-bar derived class whose
 // constructor is fn_7F01CAE0. It changes only its destructor.
