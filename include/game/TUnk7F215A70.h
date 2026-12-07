@@ -52,7 +52,7 @@ struct TUnk7F215A70Piece {
 
     TUnk7F038C88 *m_pElement;  // 0x00
     TUnk7F2AECAC *m_pSection;  // 0x04
-    TFLOAT m_fUnk08;           // 0x08: the depth given with the offset
+    TFLOAT m_fUnk08;           // 0x08: the angle (the layout sets it)
     TVector2 m_vUnk0C;         // 0x0C: the offset in the box
     TINT m_iUnk14;             // 0x14: 1: the whole section; 0: the corners below
     TVector2 m_vUnk18;         // 0x18: the texture's corners

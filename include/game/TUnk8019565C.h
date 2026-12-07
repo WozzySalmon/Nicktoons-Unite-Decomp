@@ -285,12 +285,18 @@ public:
 // units read.
 class TUnk8019565C30 {
 public:
-    TUINT8 m_aUnk00[0x1C];
+    // The message box's frame: how far the bars (0x00) and the top (0x08)
+    // and bottom (0x10) corners of the background sit from the frame's
+    // corners, and the frame's top corners' height above the title (0x18).
+    TFLOAT m_fUnk00, m_fUnk04;
+    TFLOAT m_fUnk08, m_fUnk0C;
+    TFLOAT m_fUnk10, m_fUnk14;
+    TFLOAT m_fUnk18;
     TFLOAT m_fUnk1C; // 0x1C: the message box's distance from the top
     // 0x20..0x28: the save-slot title colour; 0x28 is also the message
     // box's width as a share of the screen's.
     TFLOAT m_fUnk20, m_fUnk24, m_fUnk28;
-    TUINT8 m_aUnk2C[4];
+    TFLOAT m_fUnk2C; // 0x2C: the message box's bottom corners' width scale
     // The message box's background colours (red, green, blue), picked by
     // the message's priority: 0x30 for 0, 0x48 for 1, 0x3C for the others.
     TFLOAT m_fUnk30, m_fUnk34, m_fUnk38;

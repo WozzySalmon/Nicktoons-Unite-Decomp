@@ -28,6 +28,8 @@ public:
     }
 
     TFLOAT MagnitudeSq() const { return x * x + y * y; }
+    TVector2 operator+(const TVector2 &a_rcVec) const { return TVector2(x + a_rcVec.x, y + a_rcVec.y); }
+    TVector2 operator-(const TVector2 &a_rcVec) const { return TVector2(x - a_rcVec.x, y - a_rcVec.y); }
     TVector2 operator*(TFLOAT a_fScalar) const { return TVector2(x * a_fScalar, y * a_fScalar); }
     TVector2 &operator-=(const TVector2 &a_rcVec)
     {

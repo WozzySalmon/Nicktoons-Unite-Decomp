@@ -3475,6 +3475,125 @@ void TUnk7F215A70::Unk7F2167FC(TUnk7F215A70Back *a_pBack)
     }
 }
 
+// Pi and half pi (shared .sdata2 constants).
+extern const TFLOAT lbl_801984C8;
+extern const TFLOAT lbl_801984CC;
+
+// Lays out the frame around the title: the background's four corners, the
+// four corner pieces (turned by -pi/2, 0, pi and pi/2), and each bar at the
+// middle of its two ends, turned to their direction and stretched to their
+// distance. NonMatching (register-blind, 70 lines off): the original writes
+// the four corners' zero start values with plain stack offsets (this build
+// goes through their address registers), saves one register fewer, and
+// orders a few stores differently.
+void TUnk7F215A70::Unk7F2168E8()
+{
+    if (!m_pTitle)
+        return;
+
+    TVector2 vPos, vTopLeft, vTopRight, vBottomLeft, vBottomRight;
+    vPos = TVector2::VEC_ZERO;
+    vTopLeft = TVector2::VEC_ZERO;
+    vTopRight = TVector2::VEC_ZERO;
+    vBottomLeft = TVector2::VEC_ZERO;
+    vBottomRight = TVector2::VEC_ZERO;
+    m_pTitle->m_oTransform.GetTranslation(vPos);
+
+    TFLOAT fWidth, fHeight;
+    m_pTitle->GetText()->GetDimensions(fWidth, fHeight);
+
+    vTopLeft = vPos - TVector2(fWidth * 0.5f + TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk20,
+                               TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk18);
+    vTopRight = vPos + TVector2(fWidth * 0.5f + TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk24,
+                                -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk18);
+    vBottomLeft = vPos + TVector2((-fWidth * 0.5f - TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk20) *
+                                      TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk2C,
+                                  fHeight + TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk1C);
+    vBottomRight = vPos + TVector2((fWidth * 0.5f + TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk24) *
+                                       TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk2C,
+                                   fHeight + TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk1C);
+
+    m_oFrame.m_oBack.m_vUnk0C.x = 0.0f;
+    m_oFrame.m_oBack.m_vUnk0C.y = 0.0f;
+
+    TVector2 *pPositions = (TVector2 *)m_oFrame.m_oBack.m_pElement->m_pFloats54;
+    TVector2 v0 = vTopLeft + TVector2(-TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk08,
+                                      -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk0C);
+    TVector2 v1 = vTopRight + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk08,
+                                       -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk0C);
+    TVector2 v2 = vBottomLeft + TVector2(-TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk10,
+                                         TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk14);
+    TVector2 v3 = vBottomRight + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk10,
+                                          TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk14);
+    pPositions[0] = v0;
+    pPositions[1] = v1;
+    pPositions[2] = v2;
+    pPositions[3] = v3;
+
+    TUnk7F2AECAC *pSection = m_oFrame.m_oBack.m_pSection;
+    TFLOAT *pUVs = m_oFrame.m_oBack.m_pElement->m_pFloats58;
+    pUVs[0] = pSection->m_fUnk1C;
+    pUVs[1] = pSection->m_fUnk20;
+    pUVs[2] = pSection->m_fUnk24;
+    pUVs[3] = pSection->m_fUnk28;
+    pUVs[4] = pSection->m_fUnk34;
+    pUVs[5] = pSection->m_fUnk38;
+    pUVs[6] = pSection->m_fUnk2C;
+    pUVs[7] = pSection->m_fUnk30;
+    m_oFrame.m_oBack.m_pElement->m_iUnk5C = 0;
+
+    m_oFrame.m_oCorner0.m_vUnk0C = vTopLeft;
+    m_oFrame.m_oCorner0.m_fUnk08 = -lbl_801984CC;
+    m_oFrame.m_oCorner1.m_vUnk0C = vTopRight;
+    m_oFrame.m_oCorner1.m_fUnk08 = 0.0f;
+    m_oFrame.m_oCorner2.m_vUnk0C = vBottomLeft;
+    m_oFrame.m_oCorner2.m_fUnk08 = lbl_801984C8;
+    m_oFrame.m_oCorner3.m_vUnk0C = vBottomRight;
+    m_oFrame.m_oCorner3.m_fUnk08 = lbl_801984CC;
+
+    // The left bar.
+    v0 = vBottomLeft + TVector2(-TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
+                                -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    v2 = vTopLeft + TVector2(-TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
+                             TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    m_oFrame.m_oBar1.m_vUnk0C = (v0 + v2) * 0.5f;
+    TVector2 vLeft = v2 - v0;
+    m_oFrame.m_oBar1.m_fUnk08 = TVector3(vLeft.x, vLeft.y, 0.0f).GetAngleBetweenVector(TVector3::VEC_NEGX);
+    TFLOAT fBar1Scale = TMath::Abs((v0 - v2).Magnitude()) / m_oFrame.m_oBar1.m_fUnk44;
+    Unk7F21712C(&m_oFrame.m_oBar1, fBar1Scale);
+
+    // The top bar.
+    v2 = vTopLeft + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
+                             -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    v3 = vTopRight + TVector2(-TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
+                              -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    m_oFrame.m_oBar0.m_vUnk0C = (v2 + v3) * 0.5f;
+    m_oFrame.m_oBar0.m_fUnk08 = 0.0f;
+    TFLOAT fBar0Scale = TMath::Abs((v3 - v2).Magnitude()) / m_oFrame.m_oBar0.m_fUnk44;
+    Unk7F21712C(&m_oFrame.m_oBar0, fBar0Scale);
+
+    // The right bar.
+    v3 = vTopRight + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
+                              TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    v1 = vBottomRight + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
+                                 -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    m_oFrame.m_oBar3.m_vUnk0C = (v3 + v1) * 0.5f;
+    TVector2 vRight = v3 - v1;
+    m_oFrame.m_oBar3.m_fUnk08 = TVector3(vRight.x, vRight.y, 0.0f).GetAngleBetweenVector(TVector3::VEC_NEGX);
+    TFLOAT fBar3Scale = TMath::Abs((v3 - v1).Magnitude()) / m_oFrame.m_oBar3.m_fUnk44;
+    Unk7F21712C(&m_oFrame.m_oBar3, fBar3Scale);
+
+    // The bottom bar.
+    v0 = vBottomLeft + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
+                                TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    v1 = vBottomRight + TVector2(-TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
+                                 TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    m_oFrame.m_oBar2.m_vUnk0C = (v0 + v1) * 0.5f;
+    m_oFrame.m_oBar2.m_fUnk08 = 0.0f;
+    TFLOAT fBar2Scale = TMath::Abs((v0 - v1).Magnitude()) / m_oFrame.m_oBar2.m_fUnk44;
+    Unk7F21712C(&m_oFrame.m_oBar2, fBar2Scale);
+}
+
 void TUnk7F215A70::Unk7F21712C(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale)
 {
     TFLOAT fNewWidth = a_pPiece->m_fUnk44 * a_fScale;
