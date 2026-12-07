@@ -18133,3 +18133,19 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - Linking: the `-1.0f` stand-in (`UnkStrippedFloat`) must be out of line in
   the .cpp after `Unk7F1B9280` (an inline one puts the constant after the
   class name instead of before the vtable).
+
+### AFleabotBossBehaviour (Unk7F1B7760 and Unk67 verified, unit linked as Matching)
+
+- `Unk67` (counts the mini fleabots near the boss): the hash singleton, the
+  owner's position pointer and the range (`Unk7F1B9C14()`) are each read into
+  a local before the `Unk7F075B94` query. With the range call as an argument,
+  ProDG keeps `&uiCount` in a saved register across that call.
+- `Unk7F1B7760`: state 4 compares slot 67 (`Unk67()`, the mini-fleabot count)
+  with the limit; the old source called `Unk7F1B833C`. The flag test is
+  `m_oFlags20.IsSet(0)`; the vectors are computed with
+  `TVector4::DistanceSqXZ` first, then `oDirection = oTarget - pos` and
+  `oFacing = owner->Unk7F084050()` (all three declared in the block). The
+  distance test is `if (!(fDistSq < r * r)) { 0x67/0x66 } else { 0x68 }`, so
+  the 0x68 store is shared with the other 0x68 paths. The schedule found at
+  the end is used without a null check.
+- Linking: InitialiseClass/DeinitialiseClass come before the constructor.

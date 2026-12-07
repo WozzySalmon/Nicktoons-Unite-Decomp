@@ -20,11 +20,12 @@ TClass *AFleabotBossBehaviour::GetClass() const { return &ms_oClass; }
 TObject *AFleabotBossBehaviour::CreateTObject() { return new AFleabotBossBehaviour(); }
 TObject *AFleabotBossBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AFleabotBossBehaviour(); }
 
+void AFleabotBossBehaviour::InitialiseClass() {}
+void AFleabotBossBehaviour::DeinitialiseClass() {}
+
 AFleabotBossBehaviour::AFleabotBossBehaviour() {}
 AFleabotBossBehaviour::~AFleabotBossBehaviour() {}
 
-void AFleabotBossBehaviour::InitialiseClass() {}
-void AFleabotBossBehaviour::DeinitialiseClass() {}
 
 TClass AFleabotBossBehaviour::ms_oClass("AFleabotBossBehaviour", &AEnemyBehaviour::ms_oClass,
                                         AFleabotBossBehaviour::CreateTObject,
@@ -56,37 +57,36 @@ void AFleabotBossBehaviour::Unk7F1B7760()
             iSchedule = 0x68;
     } else if (pBoss->m_iUnk410 == 4) {
         iSchedule = 0x69;
-        if (Unk7F1B833C((ANTCharEntity *)m_pUnk0C) < g_pUnk80195B1C->m_pUnkC->m_iUnk7C)
+        if (Unk67() < g_pUnk80195B1C->m_pUnkC->m_iUnk7C)
             iSchedule = 0x6A;
     } else if (pBoss->m_iUnk410 == 6) {
         iSchedule = 0x68;
-    } else if (m_oFlags20.m_Values[0] & 1) {
-        TVector4 oTarget, oDirection, oFacingCopy;
+    } else if (m_oFlags20.IsSet(0)) {
+        TVector4 oTarget;
+        TVector4 oDirection;
+        TVector4 oFacing;
         Unk7F1B7F84(&oTarget);
-        TVector4 oDelta = oTarget - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
-        TFLOAT fDistSq = oDelta.x * oDelta.x + oDelta.z * oDelta.z;
-        oDirection = oDelta;
+        TFLOAT fDistSq = TVector4::DistanceSqXZ(oTarget, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation);
+        oDirection = oTarget - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
         oDirection.NormaliseXZ();
-        oFacingCopy = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
-        oFacingCopy.NormaliseXZ();
-        TFLOAT fAngle = oFacingCopy.GetAngleBetweenVector(oDirection);
+        oFacing = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+        oFacing.NormaliseXZ();
+        TFLOAT fAngle = oFacing.GetAngleBetweenVector(oDirection);
         if (pBoss->m_iUnk410 == 2) {
             TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnkC;
-            if (fDistSq < fRadius * fRadius) {
-                iSchedule = 0x68;
-            } else {
+            if (!(fDistSq < fRadius * fRadius)) {
                 iSchedule = 0x67;
                 if (!(fAngle <= lbl_801984C8 * 0.25f))
                     iSchedule = 0x66;
+            } else {
+                iSchedule = 0x68;
             }
         }
     } else {
         iSchedule = 1;
     }
 
-    AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AFleabotBossSchedule>();
-    if (pSchedule)
-        pSchedule->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AFleabotBossSchedule>()->Unk7F1C1548(iSchedule);
 }
 
 TINT AFleabotBossBehaviour::Unk67()
@@ -95,8 +95,10 @@ TINT AFleabotBossBehaviour::Unk67()
     ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
     TUnk7F076068 oCallback(pEntity);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &pEntity->m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, Unk7F1B9C14());
+    AEntityHash *pHash = AEntityHash::ms_pSingleton;
+    const TVector4 *pPos = &pEntity->m_vTranslation;
+    TFLOAT fRange = Unk7F1B9C14();
+    AEntityHashResult *apFound = pHash->Unk7F075B94(pPos, &uiCount, &oCallback, 0, 0x1F4, 0, fRange);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->GetClass()->IsA(&AMiniFleabot::ms_oClass))
             iCount++;
