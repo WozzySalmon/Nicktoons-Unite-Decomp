@@ -86,7 +86,7 @@ public:
 };
 
 extern TVector4 s_oCameraDirection;
-extern TFLOAT s_afCameraTuning[4];
+extern TVector4 s_afCameraTuning;
 
 // The GUI elements the HUD elements below allocate. Their constructors are
 // in other units; the sizes are the ones those constructors allocate.

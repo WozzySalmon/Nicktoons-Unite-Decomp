@@ -17939,3 +17939,10 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   `T2GUITransform` and `PreMultiply`), `MakeColour(r, g, b, 0xFF)` for the colour,
   `SetTranslation(x, y)`; the new element's two words are written through the local
   pointer from `new`, in the order `m_iUnk2C`, `m_iUnk30` (scheduled the other way).
+- `OnAttach` (verified): the text colour is `Unk7F211480Colour(r, g, b, 1.0f)` (the
+  float inline from game/TUnk7F211480.h); `MakeColour` with the conversions written
+  outside gives the same code with two registers swapped.
+- Static initialiser (verified): `lbl_80196B64 = DegToRad(60.0f)` (an inline, so the
+  multiply stays), then `TVector4 s_afCameraTuning(1339, -10, 1495, 1)` (was a
+  `TFLOAT[4]` with made-up values) and `TVector4 s_oCameraDirection(0, -1, 0, 1)`; the
+  .rodata constants put the field of view first.

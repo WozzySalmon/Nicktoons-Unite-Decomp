@@ -8,14 +8,17 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/TRenderInterface.h"
 #include "game/TUnk7F219FDC.h"
+#include "game/TUnk7F211480.h"
 
 TDEFINE_CLASS_NORUNTIME(ACamera, TObject, 0x10001, 1);
 
-// The camera's static tuning data. The original's initialiser computes
-// lbl_80196B64 from the two constants after the class name in .rodata.
-TFLOAT s_afCameraTuning[4] = { 0.5f, -1.0f, 1.0f, -1.0f };
-TVector4 s_oCameraDirection(1.0f, 0.5f, 1.0f, -1.0f);
-TFLOAT lbl_80196B64 = 60.0f * -10.0f;
+static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
+
+// The camera's static data, built by the unit's static initialiser: a
+// point, the down direction, and a 60 degree field of view in radians.
+TFLOAT lbl_80196B64 = DegToRad(60.0f);
+TVector4 s_afCameraTuning(1339.0f, -10.0f, 1495.0f, 1.0f);
+TVector4 s_oCameraDirection(0.0f, -1.0f, 0.0f, 1.0f);
 
 
 ACamera::ACamera()
@@ -605,10 +608,9 @@ TBOOL TUnk7F01DBCC::OnAttach()
     m_pElement28->SetAttachment(0, 4);
     m_pElement28->m_uiUnk44 = 1;
     m_pElement28->SetFlag(1, TFALSE);
-    TUINT32 uiColour = ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk30 * 255.0f) << 24) |
-                       ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk34 * 255.0f) << 16) |
-                       ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk38 * 255.0f) << 8) | 0xFF;
-    m_pElement28->m_oText.m_uiColour = uiColour;
+    m_pElement28->m_oText.m_uiColour = Unk7F211480Colour(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk30,
+                                                         TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk34,
+                                                         TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk38, 1.0f);
     Unk7F01E2D4((const TWCHAR *)L"");
     m_pElement44 = new TUnk7F038C88();
     m_pElement48 = new TUnk7F038C88();
