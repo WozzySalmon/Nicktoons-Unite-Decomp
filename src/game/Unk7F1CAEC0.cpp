@@ -15,6 +15,7 @@
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195710.h"
+#include "game/TUnk7F1C84DC.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk8019565C.h"
@@ -516,6 +517,49 @@ TUnk7F1CDE44::~TUnk7F1CDE44()
 
 void TUnk7F1CDE44::Unk02()
 {
+    TUnk80195698::ms_pSingleton->Unk7F026EB8(0, 1);
+}
+
+TBOOL TUnk7F1CDE44::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    if (a_pEvent->m_pSource->IsDown(0x1000D) == TTRUE || a_pEvent->m_pSource->IsDown(0x2002D))
+        return TTRUE;
+    TInputDevice *pSource = a_pEvent->m_pSource;
+    if (m_pDevice == pSource) {
+        if (a_iCommand == 7)
+            m_iUnk08 = 0;
+        return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
+    }
+    return TFALSE;
+}
+
+void TUnk7F1CDE44::Unk08(TFLOAT a_fDeltaTime)
+{
+    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+        m_iUnk08 = 0;
+
+    switch (m_iUnk08) {
+    case 0:
+        Unk7F1CB490(0);
+        Unk7F1CB594(0);
+        TUnk80195710::ms_pSingleton->Unk7F03A5C8();
+        m_pState->Unk7F1CAAAC();
+        SwitchTo(TNULL);
+        g_oTheApp.SetUnk78(0);
+        break;
+    case 1: {
+        TUnk7F1CBB30 *pScreen = new TUnk7F1CBB30(m_pState, 1);
+        pScreen->SetDevice(m_pDevice);
+        SwitchTo(pScreen);
+        break;
+    }
+    case 2: {
+        TUnk7F1C86F0 *pScreen = new TUnk7F1C86F0(m_pState);
+        pScreen->SetDevice(m_pDevice);
+        SwitchTo(pScreen);
+        break;
+    }
+    }
 }
 
 void TUnk7F1CDE44::Unk05(const TInputInterface::InputEvent *a_pEvent)

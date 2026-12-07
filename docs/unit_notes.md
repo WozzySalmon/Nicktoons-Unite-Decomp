@@ -16829,3 +16829,9 @@ original's order. Not changed:
   where `!(x & 1) || ...` adds an `xori`; Unk7F1CD294 keeps
   `TClass *pClass = &TInputDeviceController::ms_oClass;` before the
   `GetClass()` call and the input map commands as separate statements.
+- `game/Unk7F1CAEC0.cpp`, TUnk7F1CDE44: `Unk02` (was written empty; it
+  calls `TUnk80195698::Unk7F026EB8(0, 1)`), `ProcessCommand` and `Unk08`
+  (opens TUnk7F1CBB30 or TUnk7F1C86F0, or closes the menu) match.
+  ProcessCommand reads the event's source into a local before
+  `m_pDevice == pSource` (the original loads the source first but compares
+  m_pDevice first).
