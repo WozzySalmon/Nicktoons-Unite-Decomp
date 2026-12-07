@@ -2814,7 +2814,13 @@ void TUnk7F2107E0::Unk7F21130C(TINT a_iValue, TINT a_iUnk)
 
 // ---- TUnk7F21171C: a menu entry with a text ----
 
-void Unk7F211C00() __asm__("fn_7F211C00");
+// The selected text's shake: a random offset from -1 to 1 on each axis (the
+// text's per-character callback).
+void Unk7F211C00(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
+{
+    *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
+    *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
+}
 TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
 TUnk7F21171C::TUnk7F21171C()
@@ -3145,6 +3151,84 @@ TUnk7F211DF8::TUnk7F211DF8()
       m_iUnk94(0), m_fAlpha(0.0f), m_pUnk9C(TNULL), m_pUnkA0(TNULL), m_fScale(1.0f), m_iGrowing(1), m_iPulsing(0),
       m_iUnkB8(1)
 {
+}
+
+TUnk7F211DF8::~TUnk7F211DF8()
+{
+    TFree(m_wszUnkA4);
+    TFree(m_wszUnkA8);
+    if (m_pUnkA0) {
+        m_pUnkA0->RemoveFromParent();
+        if (m_pUnkA0)
+            delete m_pUnkA0;
+        m_pUnkA0 = TNULL;
+    }
+    if (m_pUnk9C) {
+        m_pUnk9C->RemoveFromParent();
+        if (m_pUnk9C)
+            delete m_pUnk9C;
+        m_pUnk9C = TNULL;
+    }
+    if (m_pUnk84) {
+        m_pUnk84->RemoveFromParent();
+        if (m_pUnk84)
+            delete m_pUnk84;
+        m_pUnk84 = TNULL;
+    }
+    if (m_pUnk6C) {
+        m_pUnk6C->RemoveFromParent();
+        if (m_pUnk6C)
+            delete m_pUnk6C;
+        m_pUnk6C = TNULL;
+    }
+    if (m_pUnk68) {
+        m_pUnk68->RemoveFromParent();
+        if (m_pUnk68)
+            delete m_pUnk68;
+        m_pUnk68 = TNULL;
+    }
+    if (m_pUnk7C) {
+        m_pUnk7C->RemoveFromParent();
+        if (m_pUnk7C)
+            delete m_pUnk7C;
+        m_pUnk7C = TNULL;
+    }
+    if (m_pUnk80) {
+        m_pUnk80->RemoveFromParent();
+        if (m_pUnk80)
+            delete m_pUnk80;
+        m_pUnk80 = TNULL;
+    }
+    if (m_pUnk78) {
+        m_pUnk78->RemoveFromParent();
+        if (m_pUnk78)
+            delete m_pUnk78;
+        m_pUnk78 = TNULL;
+    }
+    if (m_pUnk88) {
+        m_pUnk88->RemoveFromParent();
+        if (m_pUnk88)
+            delete m_pUnk88;
+        m_pUnk88 = TNULL;
+    }
+    if (m_pUnk74) {
+        m_pUnk74->RemoveFromParent();
+        if (m_pUnk74)
+            delete m_pUnk74;
+        m_pUnk74 = TNULL;
+    }
+    if (m_pUnk70) {
+        m_pUnk70->RemoveFromParent();
+        if (m_pUnk70)
+            delete m_pUnk70;
+        m_pUnk70 = TNULL;
+    }
+    if (m_pUnk64) {
+        m_pUnk64->RemoveFromParent();
+        if (m_pUnk64)
+            delete m_pUnk64;
+        m_pUnk64 = TNULL;
+    }
 }
 
 void TUnk7F211DF8::Unk11()

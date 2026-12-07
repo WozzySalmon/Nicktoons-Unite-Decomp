@@ -16996,3 +16996,7 @@ original's order. Not changed:
   `TUnk7F038B90*`; the stand-in `TUnk7F2101F0` class is gone, and its two
   callers (Unk7F00E674.cpp, AGoddardSlotSelect.cpp) cast to `TUnk7F211DF8*`.
   The text record's and style's `m_pFont` are `TUnk801956C0*`. Unit: 289/346.
+- `game/Unk7F202744.cpp`: `TUnk7F211DF8`'s destructor (frees the text copies
+  at 0xA4/0xA8, then removes and deletes twelve parts) and the selected
+  text's shake callback `Unk7F211C00` (two `GetFloatMinMax(-1.0f, 1.0f)`
+  into its out-parameters; its first parameter is unused) verify.

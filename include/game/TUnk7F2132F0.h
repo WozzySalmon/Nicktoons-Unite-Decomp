@@ -68,13 +68,13 @@ public:
     TINT m_iUnk84;            // 0x84: the picture is turning
 };
 
-// A save slot's menu entry (0xBC bytes, vtable lbl_800A47B0; destructor
-// fn_7F211DF8): a frame, two texts, two
+// A save slot's menu entry (0xBC bytes, vtable lbl_800A47B0): a frame, two texts, two
 // TUnk7F2132F0 entries and pictures; it pulses while selected.
 class TUnk7F21A4EC;
 class TUnk7F211DF8 : public TUnk7F211480 {
 public:
     TUnk7F211DF8();
+    virtual ~TUnk7F211DF8();
     // Sets the entry up from a save slot's record.
     void Unk7F2121AC(const struct TUnk7F1D7E78 *a_pRecord) __asm__("fn_7F2121AC");
     virtual void Render();
@@ -115,7 +115,8 @@ public:
     TFLOAT m_fAlpha;           // 0x98: the alpha when not selected
     TUnkGUIElement *m_pUnk9C;  // 0x9C
     TUnk7F21A4EC *m_pUnkA0;    // 0xA0: the frame
-    TUINT8 m_aUnkA4[0xAC - 0xA4];
+    TWCHAR *m_wszUnkA4;        // 0xA4: text copies
+    TWCHAR *m_wszUnkA8;        // 0xA8
     TFLOAT m_fScale;           // 0xAC: the pulse's scale
     TINT m_iGrowing;           // 0xB0
     TINT m_iPulsing;           // 0xB4
