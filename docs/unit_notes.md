@@ -18149,3 +18149,17 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   the 0x68 store is shared with the other 0x68 paths. The schedule found at
   the end is used without a null check.
 - Linking: InitialiseClass/DeinitialiseClass come before the constructor.
+
+### ACrockerBehaviour (Unk7F1B7760 verified)
+
+- Slot 21 (`Unk7F1B7760`): the low-health test is
+  `m_iUnk180 + m_iUnk294 < m_iUnk17C` (the old source had 0x17C and 0x180
+  swapped), tested as `bLowHealth == TTRUE`. The outer switch is written in
+  the order -1, 0, 1, 2, and state 2 is an inner `switch (m_iUnk410)` with
+  `case 0` (state 0) and `case 1: case 2:` (state 1): its case-0 store is then
+  shared with the outer case 1. The schedule is found through `m_pUnk0C` again.
+- `Unk7F111EDC` (near the target): the owner is read before the
+  `Unk7F111D2C` call and the delta's `y` is cleared (the old source cleared
+  `w`). Still differs only because the original keeps the high half of
+  0.01f's address in r29 from right after the first call; `0.01f > x`, a
+  local limit and `0.1f * 0.1f` did not change it.

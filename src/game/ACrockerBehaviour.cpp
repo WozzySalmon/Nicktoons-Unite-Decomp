@@ -65,25 +65,30 @@ void ACrockerBehaviour::Unk7F1B7760()
         break;
     case 0:
         if (pBoss->Unk7F10F174()) {
-            if (((ANTCharEntity *)pEntity)->m_iUnk17C + ((ANTCharEntity *)pEntity)->m_iUnk294 <
-                ((ANTCharEntity *)pEntity)->m_iUnk180)
+            if (((ANTCharEntity *)pEntity)->m_iUnk180 + ((ANTCharEntity *)pEntity)->m_iUnk294 <
+                ((ANTCharEntity *)pEntity)->m_iUnk17C)
                 bLowHealth = TTRUE;
             else
                 iState = 2;
         }
         break;
-    case 2:
-        if (pBoss->m_iUnk410 == 0)
-            iState = 0;
-        else if (pBoss->m_iUnk410 >= 0 && pBoss->m_iUnk410 <= 2)
-            iState = 1;
-        break;
     case 1:
         iState = 0;
         break;
+    case 2:
+        switch (pBoss->m_iUnk410) {
+        case 0:
+            iState = 0;
+            break;
+        case 1:
+        case 2:
+            iState = 1;
+            break;
+        }
+        break;
     }
 
-    if (bLowHealth) {
+    if (bLowHealth == TTRUE) {
         iSchedule = 0x91;
     } else {
         if (iState != m_iUnk120) {
@@ -103,7 +108,7 @@ void ACrockerBehaviour::Unk7F1B7760()
         if (iSchedule == 0x96 && pBoss->m_iUnk410 == 0)
             iSchedule = 0x93;
     }
-    pEntity->FindComponent<ACrockerSchedule>()->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->Unk7F1C1548(iSchedule);
 }
 
 void ACrockerBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
@@ -173,10 +178,13 @@ void ACrockerBehaviour::Unk7F111DEC(TINT a_iStage)
 
 TBOOL ACrockerBehaviour::Unk7F111EDC()
 {
+    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
     TVector4 vTarget;
     Unk7F111D2C(vTarget);
-    TVector4 vDelta = vTarget - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
-    vDelta.w = 0.0f;
+    TVector4 vDelta = vTarget - pOwner->m_vTranslation;
+    vDelta.y = 0.0f;
+    // NonMatching: the original keeps the high half of 0.01f's address in
+    // r29 from right after the first call (scheduling); the rest matches.
     return vDelta.MagnitudeSq() < 0.01f;
 }
 
