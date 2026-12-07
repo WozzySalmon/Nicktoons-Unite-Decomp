@@ -24,7 +24,7 @@
 
 // TSingleton<AInputMapManager>::ms_pSingleton, which the other units read
 // under its address name (game/AInputMapManager.cpp).
-extern AInputMapManager *g_pInputMapManager __asm__("lbl_801956AC");
+extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): its set-up and the unmount of a

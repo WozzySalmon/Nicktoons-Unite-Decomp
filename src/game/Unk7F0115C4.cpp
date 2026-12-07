@@ -15,7 +15,7 @@ template <> TUnk7F0115C4 *TSingleton<TUnk7F0115C4>::ms_pSingleton = TNULL;
 extern TApplication g_oTheApp;
 
 // TSingleton<AInputMapManager>::ms_pSingleton (defined in game/AInputMapManager.cpp).
-extern AInputMapManager *g_pInputMapManager __asm__("lbl_801956AC");
+extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 
 // Sends EVENT to the listeners of the controller's events: the loop of
 // TGlobalEmitter<T>::Throw, written out where an event is thrown (as an

@@ -1767,3 +1767,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   a float in another), use one anonymous union per word:
   `union { void *m_pUnk00; TFLOAT m_fUnk00; };`. An inline accessor that
   returns a reference to a reinterpreted view changes the scheduling.
+- **A value picked in an if/else and passed on once:** when both arms of the
+  original compute the whole expression and share the tail from the middle
+  (each arm: loads, the constant, the first multiply; then one shared
+  `fctiwz`... sequence), assign the whole expression to one local in each arm
+  (`if (c) uiColour = PACK(a); else uiColour = PACK(b); f(uiColour);`).
+  Picking the inputs first gives one sequence after the join; calling `f` in
+  both arms isn't merged (`TUnk7F1CEA3C::Unk7F1CEDF4`).

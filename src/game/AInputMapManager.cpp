@@ -77,7 +77,7 @@ TDEFINE_CLASS(AInputMapManager, TObject, 0x10000, 4);
 
 // The singleton pointer is lbl_801956AC, which other units read under that
 // name (as TUnk801956AC).
-template <> AInputMapManager *TSingleton<AInputMapManager>::ms_pSingleton __asm__("lbl_801956AC") = TNULL;
+template <> AInputMapManager *TSingleton<AInputMapManager>::ms_pSingleton = TNULL;
 
 AInputMapManager::AInputMapManager()
     : m_pActiveInputMap(TNULL), m_oDoodadToNameMap(&lbl_80197624), m_oKeyMap(&lbl_80197624),

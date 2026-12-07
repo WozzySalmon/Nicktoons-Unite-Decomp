@@ -5,17 +5,11 @@
 #include "game/TUnk7F21863C.h"
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeInfoState.h"
+#include "game/TUnk7F2132F0.h"
 
 class TUnk7F1CEA3C;
 struct TUnk7F1CEA3CEntry {
     TUnk7F1CEA3C *m_pScreen;
-};
-
-// A GUI element of 0xEC bytes (fn_7F214FF0), only constructed here.
-class TUnk7F214FF0 : public TUnkGUIElement {
-public:
-    TUnk7F214FF0() __asm__("__12TUnk7F214FF0");
-    TUINT8 m_aUnk4C[0xEC - 0x4C];
 };
 
 // The base of the in-game menu's start-up screens (vtable lbl_800995A8;
@@ -33,6 +27,8 @@ public:
 
     void Unk7F1CEB78();
     void Unk7F1CEC30();
+    // Shows a message (with the front end's input map pushed).
+    void Unk7F1CEDF4(const TWCHAR *a_wszText);
     void Unk7F1CEF7C(TINT a_bShow);
 
     TINT m_iUnk120;                // 0x120
@@ -49,16 +45,23 @@ public:
     TUnk7F1CE4A4(AInGameMainMenuState *a_pState);
     virtual ~TUnk7F1CE4A4();
 
+    // Shows a message and a hint in the text box.
+    void Unk7F1CE6C4(const TWCHAR *a_wszText, const TWCHAR *a_wszHint);
+
     TUnk7F214FF0 *m_pUnk138;       // 0x138
     TUnk7F21A4EC *m_pUnk13C;       // 0x13C
     TUnk7F2AE5C0 *m_pUnk140;       // 0x140
 };
 
-// The other start-up screen (vtable lbl_800994C0, 0x13C bytes; its code in
-// game/Unk7F1CAEC0.cpp isn't written yet).
+// The other start-up screen (vtable lbl_800994C0, 0x13C bytes): a
+// character's picture under the message.
 class TUnk7F1CE810 : public TUnk7F1CEA3C {
 public:
-    TUnk7F1CE810(AInGameMainMenuState *a_pState) __asm__("fn_7F1CE810");
+    TUnk7F1CE810(AInGameMainMenuState *a_pState);
+    virtual ~TUnk7F1CE810();
+
+    // Shows a message and a character's picture (none for 0).
+    void Unk7F1CE928(const TWCHAR *a_wszText, TINT a_iCharacter) __asm__("fn_7F1CE928");
 
     TUnk7F2AE5C0 *m_pUnk138; // 0x138
 };

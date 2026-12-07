@@ -15,7 +15,7 @@
 #include "game/AInputMapManager.h"
 
 // TSingleton<AInputMapManager>::ms_pSingleton (defined in game/AInputMapManager.cpp).
-extern AInputMapManager *g_pInputMapManager __asm__("lbl_801956AC");
+extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 
 // newlib's ctype table (_ctype_ + 1); 4 marks the digits.
 extern const TCHAR lbl_800B6591[];

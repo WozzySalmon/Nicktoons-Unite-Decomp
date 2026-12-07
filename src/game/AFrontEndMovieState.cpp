@@ -56,7 +56,7 @@ class TUnk801956AC {
 public:
     void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
 
-    static TUnk801956AC *ms_pSingleton __asm__("lbl_801956AC");
+    static TUnk801956AC *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
 // The game state controller (AApplication.h's TUnk7F0115C4, OpenBarnyard's

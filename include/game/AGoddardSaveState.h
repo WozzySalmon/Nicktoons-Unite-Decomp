@@ -14,7 +14,7 @@ class AGoddardSaveState;
 // the pooled string by value (a pointer to the caller's TPString8).
 class TUnk801956AC {
 public:
-    static TUnk801956AC *ms_pSingleton __asm__("lbl_801956AC");
+    static TUnk801956AC *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
     void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
     // Pushes and pops the input map around a game state.
     void Unk7F02D464(void *a_pUnk) __asm__("PushInputMap__16AInputMapManagerP9AInputMap");

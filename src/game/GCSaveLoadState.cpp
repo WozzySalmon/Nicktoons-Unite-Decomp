@@ -13,7 +13,7 @@
 #include "game/TUnk80196104.h"
 #include "toshi/T2Locale.h"
 
-extern AInputMapManager *g_pInputMapManager __asm__("lbl_801956AC");
+extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 
 TDEFINE_CLASS(GCSaveLoadState, ANTGameState, 0x10000, 4);
 

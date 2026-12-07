@@ -23,7 +23,7 @@ class TUnk7F1CE928 {
 public:
     // Constructed in the storage at TUnk7F1C9FA4::m_pUnk5C.
     TUnk7F1CE928(const TWCHAR *a_pText, TINT a_iUnk) __asm__("fn_7F1CE928");
-    void Unk7F1CE6C4(const TWCHAR *a_pText, TINT a_iUnk) __asm__("fn_7F1CE6C4");
+    void Unk7F1CE6C4(const TWCHAR *a_pText, TINT a_iUnk) __asm__("Unk7F1CE6C4__12TUnk7F1CE4A4PCUsT1");
 };
 
 #endif

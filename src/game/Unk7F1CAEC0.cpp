@@ -25,6 +25,10 @@
 #include "game/AWeaponGhostFist.h"
 #include "game/AWeaponUpgradeInfoState.h"
 #include "game/AWeaponUpgradeState.h"
+#include "game/AInputMapManager.h"
+#include "game/ASSeqState.h"
+#include "game/TUnk7F2AECAC.h"
+#include "game/TUnk801956C0.h"
 
 extern TCHAR lbl_800A5004[];
 
@@ -520,6 +524,57 @@ TUnk7F1CE4A4::~TUnk7F1CE4A4()
     m_pUnk13C = TNULL;
 }
 
+void TUnk7F1CE4A4::Unk7F1CE6C4(const TWCHAR *a_wszText, const TWCHAR *a_wszHint)
+{
+    if (m_pUnk138 && m_pUnk13C && m_pUnk140 && a_wszHint) {
+        TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956CC;
+        m_pUnk138->SetText(pFont, a_wszHint, pFont->GetWidth(a_wszHint, 1.0f), 0.0f, 1.0f, 1.25f);
+        TFLOAT fWidth, fHeight;
+        m_pUnk138->GetDimensions(fWidth, fHeight);
+        m_pUnk138->AddChildTail(m_pUnk13C);
+        m_pUnk138->m_iUnkCC = 1;
+        m_pUnk13C->SetDimensions(fWidth * 1.25f, fHeight + fHeight);
+        m_pUnk13C->GetDimensions(fWidth, fHeight);
+        m_pUnk140->Unk7F2AE640(fWidth, fHeight);
+    }
+    Unk7F1CEDF4(a_wszText);
+}
+
+TUnk7F1CE810::TUnk7F1CE810(AInGameMainMenuState *a_pState)
+    : TUnk7F1CEA3C(a_pState)
+{
+    m_pUnk138 = TNULL;
+    m_pUnk138 = new TUnk7F2AE5C0();
+    m_pUnk138->SetAttachment(0, 6);
+    m_pUnk138->m_uiFlags &= ~1;
+    m_pUnk12C->AddChildTail(m_pUnk138);
+}
+
+TUnk7F1CE810::~TUnk7F1CE810()
+{
+    Unk10();
+    if (m_pUnk138) {
+        m_pUnk138->RemoveFromParent();
+        delete m_pUnk138;
+        m_pUnk138 = TNULL;
+    }
+}
+
+void TUnk7F1CE810::Unk7F1CE928(const TWCHAR *a_wszText, TINT a_iCharacter)
+{
+    Unk7F1CEDF4(a_wszText);
+    if (a_iCharacter) {
+        TUnk7F2AECAC *pSection = ASSeqState::Unk7F23E918(a_iCharacter);
+        m_pUnk138->Unk7F2AE640(pSection->GetWidth(), pSection->GetHeight());
+        TVector2 v0(pSection->m_fUnk1C, pSection->m_fUnk20);
+        TVector2 v1(pSection->m_fUnk24, pSection->m_fUnk28);
+        TVector2 v2(pSection->m_fUnk2C, pSection->m_fUnk30);
+        TVector2 v3(pSection->m_fUnk34, pSection->m_fUnk38);
+        m_pUnk138->Unk7F2AE684(pSection->GetMaterial(), &v0.x, &v1.x, &v2.x, &v3.x);
+        m_pUnk138->m_uiFlags |= 1;
+    }
+}
+
 TUnk7F1CEA3C::TUnk7F1CEA3C(AInGameMainMenuState *a_pState)
     : TUnk7F1CAEC0(a_pState, 0)
 {
@@ -599,6 +654,31 @@ void TUnk7F1CEA3C::Unk08(TFLOAT a_fDeltaTime)
             m_pUnk12C->Unk7F218BB4(1);
         }
     }
+}
+
+void TUnk7F1CEA3C::Unk7F1CEDF4(const TWCHAR *a_wszText)
+{
+    AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
+    AInputMapManager::ms_pSingleton->PushInputMap(pMap);
+    if (m_pUnk12C) {
+        m_fUnk130 = 0.0f;
+        m_iUnk134 = 0;
+        m_pUnk12C->Unk7F218894(a_wszText, TTRUE);
+        m_pUnk12C->SetFlag(1, TTRUE);
+        m_pUnk12C->Unk7F218BB4(0);
+        m_iUnk128 = TTRUE;
+        TUnk8019565C30 *pColours = TUnk8019565C::ms_pSingleton->m_pUnk30;
+        TUINT32 uiColour;
+        if (m_iUnk120 == 0)
+            uiColour = (TINT)(pColours->m_fUnk48 * 255.0f) << 24 | (TINT)(pColours->m_fUnk4C * 255.0f) << 16 |
+                       (TINT)(pColours->m_fUnk50 * 255.0f) << 8 | 0xFF;
+        else
+            uiColour = (TINT)(pColours->m_fUnk3C * 255.0f) << 24 | (TINT)(pColours->m_fUnk40 * 255.0f) << 16 |
+                       (TINT)(pColours->m_fUnk44 * 255.0f) << 8 | 0xFF;
+        m_pUnk12C->SetColourB(uiColour);
+    }
+    AInputMapManager::ms_pSingleton->PopInputMap();
 }
 
 void TUnk7F1CEA3C::Unk7F1CEF7C(TINT a_bShow)
