@@ -741,21 +741,15 @@ TINT ADoomsdayTrooper::Unk7F0D0E44()
 
 void ADoomsdayTrooper::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
+    // A player's kind-0x40 contact (when the player's 0x7F0A6F0C test or
+    // slot 84 is set) sends the schedule to state 4.
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (pChar->m_iUnk2B4 == 0 && a_pEntity != TNULL) {
-        a_pEntity->GetClass();
-        if (a_pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass) && a_iUnk == 0x40
-            && (static_cast<APlayerEntity *>(a_pEntity)->Unk7F0A6F0C() != 0 || Unk7F084688() != 0)) {
-            T2GenericSList::Node *pNode = m_oComponentList.m_oRoot.Next();
-            T2GenericSList::Node *pEnd = &m_oComponentList.m_oRoot;
-            AAISchedule *pSchedule = TNULL;
-            while (pNode != pEnd) {
-                pSchedule = static_cast<AAISchedule *>(pNode);
-                if (pSchedule->GetClass()->IsA(&AAISchedule::ms_oClass))
-                    break;
-                pNode = pNode->Next();
-            }
-            pSchedule->Unk7F1C1548(4);
+        TClass *pClass = &APlayerEntity::ms_oClass;
+        if (a_pEntity->GetClass()->IsA(pClass) && a_iUnk == 0x40) {
+            APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
+            if (pPlayer->Unk7F0A6F0C() != 0 || pPlayer->Unk7F07DB8C() != 0)
+                FindComponent<AAISchedule>()->Unk7F1C1548(4);
         }
     }
 }

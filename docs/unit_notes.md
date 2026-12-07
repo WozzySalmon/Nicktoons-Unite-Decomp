@@ -18745,3 +18745,9 @@ copies differ and are not merged (75-85 instructions).
   `doomsday_block*` names, a colour from 0x444 and the ints swapped, and
   called ANTWorldEntityAnimated's slot 55 directly. The singleton is read
   with `TUnk80195DB8::GetSingleton()` (loaded before the slot-29 call).
+- ADoomsdayTrooper slot `Unk7F0C0908` verified, rewritten from the
+  original: a player's kind-0x40 contact sends the schedule to 4 when the
+  player's `Unk7F0A6F0C()` or its slot 84 (`Unk7F07DB8C`) is set; the draft
+  tested the trooper's own slot 45 instead of the player's slot 84. The class
+  pointer is a local (`TClass *pClass = &APlayerEntity::ms_oClass`) so it is
+  held in a saved register across the `GetClass` call.
