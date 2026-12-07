@@ -41,6 +41,18 @@ public:
     enum { NUM_PLANES = 6 };
 
     struct VIEWPORTPARAMS {
+        // As OpenToshi's PROJECTIONPARAMS::Set. AGUIDisplayContext's
+        // BeginScene only matches when it fills its viewport through it.
+        void Set(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fMinZ, TFLOAT a_fMaxZ)
+        {
+            fX = a_fX;
+            fY = a_fY;
+            fWidth = a_fWidth;
+            fHeight = a_fHeight;
+            fMinZ = a_fMinZ;
+            fMaxZ = a_fMaxZ;
+        }
+
         TFLOAT fX;      // 0x0
         TFLOAT fY;      // 0x4
         TFLOAT fWidth;  // 0x8
@@ -68,8 +80,18 @@ public:
             m_Centre.y = fHalfHeight;
         }
 
-        TVector2 m_Centre;  // 0x0
-        TVector2 m_Proj;    // 0x8
+        // Two floats each, not TVector2s (OpenBarnyard's): a local
+        // PROJECTIONPARAMS must not run TVector2's constructor, or GCC keeps
+        // the local's address in a saved register (ABINKMoviePlayer's
+        // BeginRender and AGUIDisplayContext's BeginScene only match
+        // without it).
+        struct FLOATPAIR {
+            TFLOAT x;
+            TFLOAT y;
+        };
+
+        FLOATPAIR m_Centre; // 0x0
+        FLOATPAIR m_Proj;   // 0x8
         TFLOAT m_fNearClip; // 0x10
         TFLOAT m_fFarClip;  // 0x14
     };

@@ -17426,3 +17426,9 @@ original's order. Not changed:
 
 ### game/AWorldShaderHAL, game/ASysShaderHAL (material PreRender)
 - `AWorldMaterialHAL::PreRender` and `ASysMaterialHAL::PreRender` now match. Both test the texture's GX format (5 RGB5A3, 6 RGBA8, 14 CMPR, 8 C4, 9 C8, 10 C14X2) and palette format (0 IA8, 2 RGB5A3) through inline getters; with a plain field GCC 2.95 folds `f == 5 || f == 6` and `f == 8 || f == 9` into range tests. The sys one is one `if` with `||`/`&&` (format 5, 6, or palette 2 and format 8/9/10).
+
+### game/AGUIDisplayContext (constructor, BeginScene) and the render context's parameter structs
+- The constructor matches with an initialiser list for 0x210..0x220 (three null pointers, both scales 1.0f), `m_iDepth = 0;` in the body, and inline constructors on the two stack classes that set `m_iTop` in their own initialiser lists (`: m_iTop(0) {}`; an assignment in the body addresses the stacks through pointers).
+- `BeginScene` matches: an orthographic projection (centre 0,0, scale `m_fScaleX`/`m_fScaleY`, near -6553.5, far 0), `Update()`, an identity model-view, a viewport the size of the current display mode, then the three stacks reset (identity, white, transparent black), `SetMaterial(TNULL)`, `BeginMeshGeneration()` and `m_iDepth = -15`.
+- `TRenderContext::PROJECTIONPARAMS`'s centre and scale are now plain float pairs (`FLOATPAIR`), not `TVector2`s: running TVector2's (empty) constructor on a local makes GCC keep the local's address in a saved register. This also makes `ABINKMoviePlayer::BeginRender` match.
+- `TRenderContext::VIEWPORTPARAMS` gained an inline `Set(x, y, width, height, minZ, maxZ)`; `BeginScene` only matches when it fills its viewport through it.

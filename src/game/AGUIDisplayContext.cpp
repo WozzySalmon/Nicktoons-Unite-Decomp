@@ -22,8 +22,9 @@
 TDEFINE_CLASS(AGUIDisplayContext, TGUIDisplayContext, 0x10000, 16);
 
 AGUIDisplayContext::AGUIDisplayContext()
+    : m_pTextureFactory(TNULL), m_pShader(TNULL), m_pGUIRoot(TNULL), m_fScaleX(1.0f), m_fScaleY(1.0f)
 {
-    // Not decompiled yet: the original is 0xD8 bytes.
+    m_iDepth = 0;
 }
 
 AGUIDisplayContext::~AGUIDisplayContext()
@@ -49,7 +50,30 @@ void AGUIDisplayContext::Unk7F03032C()
 
 void AGUIDisplayContext::BeginScene()
 {
-    // Not decompiled yet: the original is 0x274 bytes.
+    TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
+    TRenderContext::PROJECTIONPARAMS oParams;
+    oParams.m_Proj.x = m_fScaleX;
+    oParams.m_Proj.y = m_fScaleY;
+    oParams.m_Centre.x = 0.0f;
+    oParams.m_Centre.y = 0.0f;
+    oParams.m_fNearClip = -6553.5f;
+    oParams.m_fFarClip = 0.0f;
+    pContext->SetCameraMode(1);
+    pContext->SetProjectionParams(oParams);
+    pContext->Update();
+    pContext->SetModelViewMatrix(TMatrix44::IDENTITY);
+
+    TRenderDisplayMode *pMode = TRenderInterface::GetSingleton()->GetCurrentDisplayParams();
+    TRenderContext::VIEWPORTPARAMS oViewport;
+    oViewport.Set(0.0f, 0.0f, (TFLOAT)pMode->m_iWidth, (TFLOAT)pMode->m_iHeight, 0.0f, 1.0f);
+    pContext->SetViewportParameters(oViewport);
+
+    *m_oTransformStack.Unk7F034510() = TMatrix44::IDENTITY;
+    *m_oModulateStack.Unk7F034524() = TGUIColour(255, 255, 255, 255);
+    *m_oAdditiveStack.Unk7F034524() = TGUIColour(0, 0, 0, 0);
+    m_pShader->SetMaterial(TNULL);
+    m_pShader->BeginMeshGeneration();
+    m_iDepth = -15;
 }
 
 void AGUIDisplayContext::EndScene()

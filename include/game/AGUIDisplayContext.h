@@ -24,6 +24,8 @@ public:
     TUINT32 m_iUnk23C;                 // 0xC
     TMatrix44 m_aMatrices[AGUI_MAX_TRANSFORMS]; // 0x10
 
+    AGUIDisplayContextTransformStack() : m_iTop(0) {}
+
     TMatrix44 *Unk7F034510();
     void Unk7F03454C(const TMatrix44 &a_rcMatrix);
     TMatrix44 *Unk7F0345D4();
@@ -34,6 +36,8 @@ class AGUIDisplayContextColourStack {
 public:
     TINT m_iTop;                       // 0x0 (0xA40 / 0xA84 in the context)
     TGUIColour m_aColours[AGUI_MAX_COLOURS]; // 0x4
+
+    AGUIDisplayContextColourStack() : m_iTop(0) {}
 
     TGUIColour *Unk7F034524();
 };
