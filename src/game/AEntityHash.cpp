@@ -124,8 +124,8 @@ AEntityHashRef *AEntityHash::Unk7F075594(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     return pFirst;
 }
 
-TBOOL AEntityHash::Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPosition, TINT a_iUnk,
-                                TUINT32 *a_pCount, TINT a_iMax, TFLOAT a_fRadius)
+TBOOL AEntityHash::Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPosition, TFLOAT a_fRadius,
+                                TINT a_iUnk, TUINT32 *a_pCount, TINT a_iMax)
 {
     TBOOL bResult = TTRUE;
     TFLOAT fRadius = a_fRadius;
@@ -184,7 +184,7 @@ void AEntityHash::Unk7F07583C(const TVector3 *a_pPosition, TUINT32 *a_pCount, TI
             pNode = pNode->m_pNext;
             continue;
         }
-        if (Unk7F075704(pEntity, m_vQuery, m_iQueryUse3D, a_pCount, a_iMax, a_fRadius) == TFALSE) {
+        if (Unk7F075704(pEntity, m_vQuery, a_fRadius, m_iQueryUse3D, a_pCount, a_iMax) == TFALSE) {
             m_bQueryFull = TTRUE;
             return;
         }
@@ -213,7 +213,7 @@ AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *
     while (pNode != (AEntityHashRef *)pRoot) {
         ANTWorldEntity *pOther = pNode->m_pEntity;
         if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
-            if (Unk7F075704(pOther, vPos.AsVector3(), a_iUnk, a_pCount, a_iMax, a_fRadius) == TFALSE)
+            if (Unk7F075704(pOther, vPos.AsVector3(), a_fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
                 return m_apResults;
         }
         pNode = pNode->m_pNext;
@@ -226,7 +226,7 @@ AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *
             while (pRef != (AEntityHashRef *)pCell) {
                 ANTWorldEntity *pOther = pRef->m_pEntity;
                 if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
-                    if (Unk7F075704(pOther, vPos.AsVector3(), a_iUnk, a_pCount, a_iMax, a_fRadius) == TFALSE)
+                    if (Unk7F075704(pOther, vPos.AsVector3(), a_fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
                         return m_apResults;
                 }
                 pRef = static_cast<AEntityHashRef *>(pRef->m_pNext);
@@ -254,7 +254,7 @@ AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TUINT32 *a_pCoun
     while (pNode != (AEntityHashRef *)pRoot) {
         ANTWorldEntity *pOther = pNode->m_pEntity;
         if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
-            if (Unk7F075704(pOther, a_rcPosition.AsVector3(), a_iUnk, a_pCount, a_iMax, a_fRadius) == TFALSE)
+            if (Unk7F075704(pOther, a_rcPosition.AsVector3(), a_fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
                 return m_apResults;
         }
         pNode = pNode->m_pNext;
@@ -275,7 +275,7 @@ AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TUINT32 *a_pCoun
                     while (pRef != (AEntityHashRef *)pCell) {
                         ANTWorldEntity *pOther = pRef->m_pEntity;
                         if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
-                            if (Unk7F075704(pOther, a_rcPosition.AsVector3(), a_iUnk, a_pCount, a_iMax, a_fRadius) == TFALSE)
+                            if (Unk7F075704(pOther, a_rcPosition.AsVector3(), a_fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
                                 return m_apResults;
                         }
                         pRef = static_cast<AEntityHashRef *>(pRef->m_pNext);

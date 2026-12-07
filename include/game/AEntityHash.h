@@ -154,8 +154,8 @@ public:
     TINT Unk7F07550C(TFLOAT a_fValue);
     TINT Unk7F075550(TFLOAT a_fValue);
     AEntityHashRef *Unk7F075594(ANTWorldEntity *a_pEntity, TINT a_iUnk);
-    TBOOL Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPosition, TINT a_iUnk,
-                      TUINT32 *a_pCount, TINT a_iMax, TFLOAT a_fRadius);
+    TBOOL Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPosition, TFLOAT a_fRadius,
+                      TINT a_iUnk, TUINT32 *a_pCount, TINT a_iMax);
     void Unk7F07583C(const TVector3 *a_pPosition, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
                      AEntityHashCallback *a_pCallback, TFLOAT a_fRadius);
     AEntityHashResult *Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,

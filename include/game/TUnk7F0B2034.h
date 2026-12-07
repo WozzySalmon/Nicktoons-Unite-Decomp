@@ -20,7 +20,7 @@ public:
 
     // Starts a search: the network nodes near a_pPosition (at most
     // a_iMaxNodes within a_fRange) are the candidates.
-    void Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, void *a_pBehaviour, TFLOAT a_fRange);
+    void Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour);
     void Unk7F0B2194();
     TBOOL Unk7F0B21B0();
 

@@ -35,7 +35,7 @@ public:
 
     TVector4 Unk7F13226C(TINT a_iIndex) const;
     void Unk7F132398();
-    void Unk7F1324C8(TINT a_iArg, TFLOAT a_fDelta);
+    void Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg);
     void Unk7F1326CC();
 
     static TFLOAT UnkStrippedMinusOne() TSTRIPPED;

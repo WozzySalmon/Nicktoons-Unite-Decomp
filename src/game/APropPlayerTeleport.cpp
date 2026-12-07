@@ -58,7 +58,7 @@ APropPlayerTeleport::~APropPlayerTeleport()
 
 void APropPlayerTeleport::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    Unk7F1324C8(0, a_fDeltaTime);
+    Unk7F1324C8(a_fDeltaTime, 0);
     ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
 }
 
@@ -155,7 +155,7 @@ void APropPlayerTeleport::Unk7F132398()
         pPlayer->m_oComponents.m_pMotor->Unk37(1);
     }
 }
-void APropPlayerTeleport::Unk7F1324C8(TINT a_iArg, TFLOAT a_fDelta)
+void APropPlayerTeleport::Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg)
 {
     TINT i = 0;
 
@@ -195,7 +195,7 @@ void APropPlayerTeleport::Unk7F1324C8(TINT a_iArg, TFLOAT a_fDelta)
 void APropPlayerTeleport::Unk7F1326CC()
 {
     Unk7F132398();
-    Unk7F1324C8(1, 0.0f);
+    Unk7F1324C8(0.0f, 1);
 }
 
 void APropPlayerTeleport::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)

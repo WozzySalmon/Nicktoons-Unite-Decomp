@@ -16424,3 +16424,20 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `Unk7F0C2374__15AEnemyBehaviourP8TVector4fiP14ANTWorldEntityiii`; the
   callers in APhaseSoldierBehaviour, ADoomsdayTrooperSchedule and
   AGhostPirateSchedule were reordered and keep their scores.
+
+## Parameter order from the saved argument copies (scan of the NonMatching units)
+
+A scan compared, per function, the order in which the prologue copies float
+and integer arguments to saved registers (ours against the original). Fixed
+(declaration, definition, callers and `symbols.txt`):
+- `AEnemyBehaviour::Unk7F0C2374(TVector4 *, TFLOAT, TINT, ANTWorldEntity *, TBOOL x3)` — now matches.
+- `APropPlayerTeleport::Unk7F1324C8(TFLOAT, TINT)`.
+- `TUnk7F0B2034::Unk7F0B2070(const TVector4 *, TINT, ANTWorldEntity *, TFLOAT, void *)`.
+- `AGorilla::Unk7F1A857C(const TVector4 &, TFLOAT, TINT, TFLOAT)` (slot 150).
+- `AEntityHash::Unk7F075704(ANTWorldEntity *, const TVector3 &, TFLOAT, TINT, TUINT32 *, TINT)`.
+The last four still differ in their bodies; their prologues now copy in the
+original's order. Not changed:
+- `AEntityHash::Unk7F075B94`: the original copies the float fourth (after the
+  callback), i.e. `(const void *, TUINT32 *, AEntityHashCallback *, TFLOAT,
+  TINT, TINT, TINT)`, but it has ~60 callers and its body is far off.
+- `fn_7F05CFAC` (Unk7F055728): ours `iiff`, original `fifi`.

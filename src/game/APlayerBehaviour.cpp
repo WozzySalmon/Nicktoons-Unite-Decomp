@@ -658,7 +658,7 @@ TINT APlayerBehaviour::Unk7F0B1CB0()
     if (pTarget != TNULL) {
         const TVector4 *pPosition = TUnk80195960::ms_pSingleton->Unk7F0729A4();
         TFLOAT fRange = TUnk80195960::ms_pSingleton->Unk7F07293C();
-        m_oUnk130.Unk7F0B2070(pPosition, lbl_80195A70, pTarget, m_pUnk0C, fRange);
+        m_oUnk130.Unk7F0B2070(pPosition, lbl_80195A70, pTarget, fRange, m_pUnk0C);
     }
     return 0;
 }
@@ -741,7 +741,7 @@ TUnk7F0B2034::~TUnk7F0B2034()
         lbl_80195A7C = TNULL;
 }
 
-void TUnk7F0B2034::Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, void *a_pBehaviour, TFLOAT a_fRange)
+void TUnk7F0B2034::Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour)
 {
     m_oNodes.Clear();
     AAINetwork::GetSingleton()->GetClosestNodes(*a_pPosition, m_oNodes, a_iMaxNodes, a_fRange, 0x80);
