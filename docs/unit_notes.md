@@ -16315,3 +16315,26 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `.data:0x800B9C50` is a blob word equal to 0x8009C282 (inside the vtable);
   blocked in `config.yml` and the label merged into `_vt.19APhaseSoldierSummon`
   (size 0x2B0).
+
+## AWalkerShield (0x7F1F69B8-0x7F1F8024): progress
+
+- 32/37 VERIFIED. Matched: constructor, `BuildAnimation`, `Unk7F083FF4`, `Unk7F084118`.
+- The constructor initialises only `m_iUnk150`, the two model refs, `m_oValue160`
+  and `m_iSound1B0`; `m_pAnimation154` and the three float timers are set later.
+  It calls `PlayAnimation(...)->Unk7F0246C8(2.0f)` on the returned pointer, builds
+  the bone name with `TString8 oName;` (allocator ctor) and passes
+  `oName.m_pBuffer` (a temporary `TString8` from `const char *`). The `dummy`
+  spacing constant is `1.0f / 3.0f` (0.33333334), and its 0.5 comes from the
+  `.sdata2` float `lbl_80198450` (0.5, 1, 1.65, 0.33; only 0.5 is read).
+- `Unk7F084118` passes the bone matrix's translation row (offset 0x30).
+- `BuildAnimation` only adds the new animation (`oVec.m_iUnk10 = 1`); no delete.
+- Wrap loops (`TUnk7F1F6E64::Unk7F1F6ED4`, `Unk7F082B5C`):
+  `if (!(m <= 1.0f)) { TFLOAT f = m; do f -= 1.0f; while (f > 1.0f); m = f; }`
+  gives the original's store-once shape. The `+= 1.0f` twin is 4 instructions
+  short: the original keeps old and new values in two registers (`fmr`).
+- `Unk7F082B5C`'s triangle-wave scale uses a plain `TFLOAT fHalf = 0.5f;` local
+  (a literal turns `/ 0.5f` into `x + x`); the `x < 0.5` branch is
+  `(x / h) * h + h`. Left: `this` in r30 instead of r29.
+- `TUnk7F1F6A24::Unk7F1F6ED4`: a plain `while (!(dur > el))` matches all but
+  the bottom test (`ble` vs `cror un,eq,lt; bso`); `if` + `do`/`while (dur <= el)`
+  gets the branches but reloads the duration in the body. Permuter: nothing.

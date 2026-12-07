@@ -10,11 +10,13 @@
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F1F6A24.h"
+#include "game/TUnk7F02496C.h"
 #include "toshi/TStringManager.h"
 
 extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
 extern TPString8 lbl_80197034 __asm__("lbl_80197034");
-void Unk7F0246C8(TFLOAT a_fUnk) __asm__("Unk7F0246C8__12TUnk7F02496Cf");
+// .sdata2 float 0.5 (followed by 1.0, 1.65 and 0.33 that no code reads).
+extern const TFLOAT lbl_80198450 __asm__("lbl_80198450");
 
 TDEFINE_CLASS_NORUNTIME(AWalkerShield, ANTWorldEntityAnimated, 0x10000, 1);
 
@@ -57,22 +59,36 @@ void TUnk7F1F6E64::Unk7F1F6ED4(TFLOAT a_fDelta)
 {
     if (m_fUnkC != 0.0f) {
         m_fUnk0 = m_fUnkC * a_fDelta + m_fUnk0;
-        while (!(m_fUnk0 <= 1.0f))
-            m_fUnk0 -= 1.0f;
-        if (!(m_fUnk0 >= 0.0f)) {
+        if (!(m_fUnk0 <= 1.0f)) {
+            TFLOAT fValue = m_fUnk0;
             do {
-                m_fUnk0 += 1.0f;
-            } while (m_fUnk0 < 0.0f);
+                fValue -= 1.0f;
+            } while (fValue > 1.0f);
+            m_fUnk0 = fValue;
+        }
+        if (!(m_fUnk0 >= 0.0f)) {
+            TFLOAT fValue = m_fUnk0;
+            do {
+                fValue += 1.0f;
+            } while (fValue < 0.0f);
+            m_fUnk0 = fValue;
         }
     }
     if (m_fUnk10 != 0.0f) {
         m_fUnk4 = m_fUnk10 * a_fDelta + m_fUnk4;
-        while (!(m_fUnk4 <= 1.0f))
-            m_fUnk4 -= 1.0f;
-        if (!(m_fUnk4 >= 0.0f)) {
+        if (!(m_fUnk4 <= 1.0f)) {
+            TFLOAT fValue = m_fUnk4;
             do {
-                m_fUnk4 += 1.0f;
-            } while (m_fUnk4 < 0.0f);
+                fValue -= 1.0f;
+            } while (fValue > 1.0f);
+            m_fUnk4 = fValue;
+        }
+        if (!(m_fUnk4 >= 0.0f)) {
+            TFLOAT fValue = m_fUnk4;
+            do {
+                fValue += 1.0f;
+            } while (fValue < 0.0f);
+            m_fUnk4 = fValue;
         }
     }
 }
@@ -110,16 +126,13 @@ void TUnk7F1F6A24::SetIndex(TINT a_iIndex)
 
 void TUnk7F1F6A24::Unk7F1F6ED4(TFLOAT a_fDelta)
 {
-    m_fElapsed = m_fElapsed + a_fDelta;
-    if (!(m_fDuration > m_fElapsed)) {
-        do {
-            m_fElapsed = m_fElapsed - m_fDuration;
-            m_iIndex = (m_iIndex + 1) % m_oVector.Size();
-        } while (!(m_fDuration > m_fElapsed));
+    m_fElapsed += a_fDelta;
+    while (!(m_fDuration > m_fElapsed)) {
+        m_fElapsed -= m_fDuration;
+        m_iIndex = (m_iIndex + 1) % m_oVector.Size();
     }
-    TUnk7F1F6A94 &rPair = m_oVector[m_iIndex];
-    m_fUnk0 = rPair.m_fFirst;
-    m_fUnk4 = rPair.m_fSecond;
+    m_fUnk0 = m_oVector.At(m_iIndex).m_fFirst;
+    m_fUnk4 = m_oVector.At(m_iIndex).m_fSecond;
 }
 
 TUnk7F1F6C94::TUnk7F1F6C94(TFLOAT a_fDuration)
@@ -133,63 +146,42 @@ TUnk7F1F6C94::~TUnk7F1F6C94()
 
 void TUnk7F1F6C94::Unk7F1F6ED4(TFLOAT a_fDelta)
 {
-    m_fElapsed = m_fElapsed + a_fDelta;
-    if (!(m_fDuration > m_fElapsed)) {
+    m_fElapsed += a_fDelta;
+    while (!(m_fDuration > m_fElapsed)) {
+        m_fElapsed -= m_fDuration;
+        TINT iRandom;
         do {
-            m_fElapsed = m_fElapsed - m_fDuration;
-            TINT iRandom;
-            do {
-                iRandom = ARandom::ms_pSingleton->m_oRandom.GetInt(m_oVector.Size());
-            } while (iRandom == m_iIndex);
-            m_iIndex = iRandom;
-        } while (!(m_fDuration > m_fElapsed));
+            iRandom = ARandom::ms_pSingleton->m_oRandom.GetInt(m_oVector.Size());
+        } while (iRandom == m_iIndex);
+        m_iIndex = iRandom;
     }
-    TUnk7F1F6A94 &rPair = m_oVector[m_iIndex];
-    m_fUnk0 = rPair.m_fFirst;
-    m_fUnk4 = rPair.m_fSecond;
+    m_fUnk0 = m_oVector[m_iIndex].m_fFirst;
+    m_fUnk4 = m_oVector[m_iIndex].m_fSecond;
 }
 
 // ---------------------------------------------------------------------------
 // AWalkerShield.
 
 AWalkerShield::AWalkerShield()
-    : ANTWorldEntityAnimated(lbl_80197034), m_iUnk150(0), m_pAnimation154(TNULL),
-      m_fUnk158(0.0f), m_oModel15C(TNULL), m_oValue160(0.33f, 0.0f),
-      m_fUnk174(0.0f), m_oModel178(TNULL), m_fUnk1AC(0.0f), m_iSound1B0(-1)
+    : ANTWorldEntityAnimated(lbl_80197034), m_iUnk150(0), m_oModel15C(TNULL),
+      m_oValue160(0.33f, 0.0f), m_oModel178(TNULL), m_iSound1B0(-1)
 {
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C808();
-    }
-
+    m_pAnimD0->GetModelRef()->Unk7F05C808();
     BuildAnimation();
-    m_pAnimD0->PlayAnimation(lbl_80196E60);
-    Unk7F0246C8(2.0f);
+    m_pAnimD0->PlayAnimation(lbl_80196E60)->Unk7F0246C8(2.0f);
 
-    {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
-        TString8 oName("fx_walkershieldadd", 0);
-        m_oModel15C = pManager->Unk7F05F25C(oName);
-    }
+    m_oModel15C = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershieldadd", TNULL));
     m_oModel15C->Unk7F05CBEC();
     m_oModel15C->Unk7F05CEC8(0, 0);
 
-    {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
-        TString8 oName("fx_walkershieldglow", 0);
-        m_oModel178 = pManager->Unk7F05F25C(oName);
-    }
+    m_oModel178 = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershieldglow", TNULL));
     m_oModel178->Unk7F05C808();
 
     for (TINT i = 0; i < 3; i++) {
-        TString8 oName(0);
+        TString8 oName;
         oName.Format("dummy0%d", i + 1);
-        {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            TString8 oCopy(oName, 0);
-            m_aiIndices1A0[i] = oModel->Unk7F05C1C0(oCopy);
-        }
-        m_aObjects17C[i].Set(i, 0.5f * (TFLOAT)i * 0.333333f);
+        m_aiIndices1A0[i] = m_pAnimD0->GetModelRef()->Unk7F05C1C0(oName.m_pBuffer);
+        m_aObjects17C[i].Set(i, lbl_80198450 * (TFLOAT)i * (1.0f / 3.0f));
     }
     Unk7F08461C(0);
 }
@@ -216,20 +208,12 @@ AWalkerShield::~AWalkerShield()
 
 void AWalkerShield::BuildAnimation()
 {
-    {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        if (m_pAnimation154 != TNULL) {
-            delete m_pAnimation154;
-        }
-        m_pAnimation154 = new TUnk7F022F6C(&lbl_80197624);
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    m_pAnimation154 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_pAnimation154->Unk7F02322C(&lbl_80196E60, oModel->Unk7F05BBAC(), oVec);
-    }
-    TRef<ANamedAnimationSet> oSet2(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-    oSet2->Unk7F023B34(m_pAnimation154);
+    oVec.m_iUnk10 = 1;
+    m_pAnimation154->Unk7F02322C(&lbl_80196E60, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->Unk7F023B34(m_pAnimation154);
 }
 
 void AWalkerShield::Unk7F08461C(TINT a_iUnk)
@@ -247,9 +231,8 @@ void AWalkerShield::Unk7F083FF4(const TMatrix44 &a_rcTransform)
     m_oModel15C->Unk7F05BBDC(a_rcTransform);
     m_oModel178->Unk7F05BBDC(a_rcTransform);
     for (TINT i = 0; i < 3; i++) {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         TMatrix44 oMatrix;
-        oModel->Unk7F05C25C(m_aiIndices1A0[i], oMatrix);
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aiIndices1A0[i], oMatrix);
         m_aObjects17C[i].Unk7F1F8268(oMatrix);
     }
 }
@@ -260,10 +243,9 @@ void AWalkerShield::Unk7F084118(const TVector4 &a_rcPosition)
     m_oModel15C->Unk7F05BEC0(a_rcPosition);
     m_oModel178->Unk7F05BEC0(a_rcPosition);
     for (TINT i = 0; i < 3; i++) {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         TMatrix44 oMatrix;
-        oModel->Unk7F05C25C(m_aiIndices1A0[i], oMatrix);
-        m_aObjects17C[i].Unk7F1F828C(*(const TVector4 *)&oMatrix);
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aiIndices1A0[i], oMatrix);
+        m_aObjects17C[i].Unk7F1F828C(oMatrix.GetTranslation());
     }
 }
 
@@ -322,27 +304,35 @@ void AWalkerShield::Unk7F082B5C(TFLOAT a_fDelta)
         fStrength = fTime * 3.030303f;
     }
 
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C5A0(fStrength);
-    }
+    m_pAnimD0->GetModelRef()->Unk7F05C5A0(fStrength);
     m_oModel178->Unk7F05C5A0(fStrength);
 
     m_fUnk1AC += a_fDelta;
-    while (!(0.5f > m_fUnk1AC))
-        m_fUnk1AC -= 0.5f;
+    if (!(lbl_80198450 > m_fUnk1AC)) {
+        TFLOAT fValue = m_fUnk1AC;
+        do {
+            fValue -= lbl_80198450;
+        } while (lbl_80198450 <= fValue);
+        m_fUnk1AC = fValue;
+    }
     for (TINT i = 0; i < 3; i++)
         m_aObjects17C[i].Unk7F1F82B0(m_fUnk1AC, fStrength);
 
     m_fUnk174 += a_fDelta;
-    while (!(m_fUnk174 < 1.0f))
-        m_fUnk174 -= 1.0f;
+    if (!(m_fUnk174 < 1.0f)) {
+        TFLOAT fValue = m_fUnk174;
+        do {
+            fValue -= 1.0f;
+        } while (fValue >= 1.0f);
+        m_fUnk174 = fValue;
+    }
 
+    TFLOAT fHalf = 0.5f;
     TFLOAT fScale;
-    if (!(0.5f <= m_fUnk174))
-        fScale = ((1.0f - ((m_fUnk174 / 0.5f) - 1.0f)) * 0.5f) + 0.5f;
+    if (!(fHalf <= m_fUnk174))
+        fScale = (m_fUnk174 / fHalf) * fHalf + fHalf;
     else
-        fScale = ((m_fUnk174 / 0.5f) * 0.5f) + 0.5f;
+        fScale = (1.0f - (m_fUnk174 / fHalf - 1.0f)) * fHalf + fHalf;
 
     m_oModel15C->Unk7F05C5A0(fStrength * fScale);
     m_oValue160.Unk7F1F6ED4(a_fDelta);
