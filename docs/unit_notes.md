@@ -18073,3 +18073,18 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   includes `toshi/TTextureFactory.h`, `GetGhost()` is `TSTRIPPED` with an inline
   body after the class, and three `TSTRIPPED` stand-ins give the unused
   constants (0.0f and 3.5f before `Unk7F0DABB8`, -1.0f after it).
+
+### AWalkerSchedule: `Unk7F1C0EC0` verified
+
+- `Unk7F1C0EC0` (220): in case 0x1B the distance is reused as the step length
+  (one float variable): more than 4.5 gives 3, more than 3.5 gives 2, more than
+  2.5 gives 1, else 0 (the old code had 2.5/2.0/1.0 with a 2.0 threshold).
+  `oTarget -= oPos` (y and z through a pointer), the navigator is read before
+  the multiply, and the goal is passed as `oPos + oTarget * fForce` (w from
+  `oPos`); the result is `!Unk7F1BD1FC(...)` (the old code returned `!= 0`).
+- `Unk7F1C0358` (83 vs 69): case 9 calls `Unk7F1C0C58(9, 0)` when bit 0 of the
+  owner's 0xB8 is set and then always falls into the shared `Unk7F0C7660` check
+  (the old code returned after the call). Left: case 0x0F. The original
+  compares `m_fUnk58` with 0 once (cr7) for both tests, and its `Unk7F1C0C58`
+  call is the shared one at the end (`mr r4, r30`), so the switch value is not
+  known there; ours writes `li r4, 15` and a second compare.

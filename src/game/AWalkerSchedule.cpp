@@ -147,25 +147,22 @@ TBOOL AWalkerSchedule::Unk7F1C0EC0(TINT a_iUnk)
             TVector4 oPos;
             ((AAIBehaviour *)Unk7F0C59F8())->Unk7F1B7F84(&oTarget);
             ((ANTWorldEntity *)m_pUnk0C)->Unk7F0840F0(oPos);
-            oTarget.x -= oPos.x;
-            oTarget.y -= oPos.y;
-            oTarget.z -= oPos.z;
-            TFLOAT fDist = oTarget.MagnitudeXZ();
+            oTarget -= oPos;
+            // The distance becomes the step length: 3 beyond 4.5, 2 beyond
+            // 3.5, 1 beyond 2.5, else no step.
+            TFLOAT fForce = oTarget.MagnitudeXZ();
             oTarget.NormaliseXZ();
-            TFLOAT fForce;
-            if (!(fDist <= 4.5f))
+            if (!(fForce <= 4.5f))
                 fForce = 3.0f;
-            else if (!(fDist <= 3.5f))
-                fForce = 2.5f;
-            else if (!(fDist <= 2.0f))
+            else if (!(fForce <= 3.5f))
+                fForce = 2.0f;
+            else if (!(fForce <= 2.5f))
                 fForce = 1.0f;
             else
                 fForce = 0.0f;
             if (!(fForce <= 0.0f)) {
-                TVector4 oStep = oTarget * fForce;
-                oStep.Add(oPos);
                 AAINavigator *pNavigator = (AAINavigator *)((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pNavigator;
-                return pNavigator->Unk7F1BD1FC(oStep, 0, 0.5f, 0) != 0;
+                return !pNavigator->Unk7F1BD1FC(oPos + oTarget * fForce, 0, 0.5f, 0);
             }
         }
         return TTRUE;
@@ -181,18 +178,15 @@ void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 9:
-        if (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) {
-            Unk7F1C0C58(a_iUnk, 0);
-            return;
-        }
+        if (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1)
+            Unk7F1C0C58(9, 0);
         break;
     case 0xF:
         if (!(m_fUnk58 <= 0.0f)) {
-            if (!(m_pUnk18->m_fUnkC <= m_fUnk58)) {
+            if (m_pUnk18->m_fUnkC > m_fUnk58) {
                 Unk7F1C0C58(a_iUnk, 0);
                 return;
             }
-            return;
         }
         if (m_fUnk58 >= 0.0f)
             return;
