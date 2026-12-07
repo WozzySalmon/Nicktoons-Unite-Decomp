@@ -82,7 +82,7 @@ public:
 void Unk7F2AC944(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("Unk7F2AC944__14TUnkGUIElementfff");
 // Formats text a_iText of the locale into a_wszOut (as in TUnk7F20EFA4.h).
 void Unk7F0124B0(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("fn_7F0124B0");
-void Unk7F209E5C(void *a_pElement, TFLOAT a_fValue) __asm__("fn_7F209E5C");
+void Unk7F209E5C(void *a_pElement, TFLOAT a_fValue) __asm__("SetAlpha__14TUnkGUIElementf");
 void *Unk7F1C5104(void *a_pUnk) __asm__("fn_7F1C5104");
 TINT Unk7F1C5268(void *a_pUnk) __asm__("fn_7F1C5268");
 void Unk7F2AF1E8(TFLOAT *a_pf) __asm__("__14T2GUITransform");

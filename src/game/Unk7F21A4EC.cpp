@@ -22,7 +22,7 @@
 
 // ---- TUnk7F21A4EC: the glowing picture with eight icons ----
 
-void Unk7F209E5C(TUnkGUIElement *a_pElement, TFLOAT a_fAlpha) __asm__("fn_7F209E5C");
+void Unk7F209E5C(TUnkGUIElement *a_pElement, TFLOAT a_fAlpha) __asm__("SetAlpha__14TUnkGUIElementf");
 
 TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
                            const TCHAR **a_ppNames)

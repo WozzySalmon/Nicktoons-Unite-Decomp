@@ -2814,6 +2814,39 @@ void TUnk7F2107E0::Unk7F21130C(TINT a_iValue, TINT a_iUnk)
 
 // ---- TUnk7F21171C: a menu entry with a text ----
 
+// The colour's parts, 0 to 1 (each divided by the int 255, converted at run
+// time).
+void TUnkGUIElement::GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA)
+{
+    TUINT32 uiColour = m_iUnk3C;
+    TINT iMax = 0xFF;
+    *a_pfR = (TFLOAT)(TINT)(uiColour >> 24) / (TFLOAT)iMax;
+    *a_pfG = (TFLOAT)(TINT)((uiColour >> 16) & 0xFF) / (TFLOAT)iMax;
+    *a_pfB = (TFLOAT)(TINT)((uiColour >> 8) & 0xFF) / (TFLOAT)iMax;
+    *a_pfA = (TFLOAT)(TINT)(uiColour & 0xFF) / (TFLOAT)iMax;
+}
+
+void TUnkGUIElement::SetAlpha(TFLOAT a_fAlpha)
+{
+    TFLOAT fR, fG, fB, fA;
+    GetColour(&fR, &fG, &fB, &fA);
+    m_iUnk3C = Unk7F211480Colour(fR, fG, fB, a_fAlpha);
+}
+
+TFLOAT TUnkGUIElement::GetAlpha()
+{
+    TFLOAT fR, fG, fB, fA;
+    GetColour(&fR, &fG, &fB, &fA);
+    return fA;
+}
+
+void TUnkGUIElement::SetRGB(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
+{
+    TFLOAT fR, fG, fB, fA;
+    GetColour(&fR, &fG, &fB, &fA);
+    m_iUnk3C = Unk7F211480Colour(a_fR, a_fG, a_fB, fA);
+}
+
 // The selected text's shake: a random offset from -1 to 1 on each axis (the
 // text's per-character callback).
 void Unk7F211C00(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)

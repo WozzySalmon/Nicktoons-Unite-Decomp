@@ -17020,3 +17020,9 @@ original's order. Not changed:
 - `game/AEntityHash.cpp`: `Unk7F07550C` (a position's cell, rounding down)
   verifies with the test the other way round: `if (!(fValue < 0.0f)) fResult
   = fValue; else fResult = fValue - 1.0f;` (decomp-permuter's hint).
+- `game/Unk7F202744.cpp`: the GUI element's colour helpers are written here
+  (they sit in this unit): `TUnkGUIElement::GetColour` (the four parts of
+  0x3C, each divided by a run-time-converted `TINT iMax = 0xFF`), `SetAlpha`,
+  `GetAlpha` and `SetRGB` (the colour helper with the kept parts) verify and
+  are renamed; the stand-in declarations in Unk7F21A4EC.cpp,
+  TUnk7F20A7EC.h and AFloatHudElement.h now use the new names.

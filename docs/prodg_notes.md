@@ -1734,6 +1734,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   reload rematerialises the `li`. Assigning one variable several times
   keeps it in a saved register instead (no rematerialised `li`). Nicktoons
   Unite!'s particle manager start-up (the page shift from `(TFLOAT)iPage`).
+- An int local converted in the same block can stay a run-time conversion
+  too: `TINT iMax = 0xFF;` then `/ (TFLOAT)iMax` four times (the GUI
+  element's GetColour, `li r10,0xff; xoris; ... fsub; frsp` once, shared by
+  the four divisions) matches, while `/ (TFLOAT)0xFF` or `/ 255.0f` fold to
+  a float constant (50 instructions instead of 56). So a runtime-converted
+  constant is worth trying as a named int local even without a loop.
 - `new Block[n]` where `Block` is a struct of 32 elements with a
   constructor builds with two nested loops (one per block, a `bdnz` over 32
   inside); `new T[n][32]` builds with one flat loop of `n * 32`.
