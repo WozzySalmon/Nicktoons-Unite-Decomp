@@ -177,9 +177,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     m_pUnk78->m_iUnk30 = m_iUnk70;
     m_pUnk78->m_iUnk2C = m_iUnk6C;
 
-    TUnk7F21A4EC_NoScale *pPicture = (TUnk7F21A4EC_NoScale *)TMalloc(sizeof(TUnk7F21A4EC));
-    pPicture->Create(iColourA, iColourB, 0, 1, lbl_800A5004);
-    m_pUnk74 = pPicture;
+    m_pUnk74 = new TUnk7F21A4EC(iColourA, iColourB, 0, 1, (const TCHAR **)lbl_800A5004);
     m_pUnk78->AddChildTail(m_pUnk74);
 
     TUnk7F2AECAC *pEntry = Unk7F2AECAC(GetPictureName());

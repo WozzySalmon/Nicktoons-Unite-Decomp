@@ -496,35 +496,27 @@ TUnk7F1CE4A4::TUnk7F1CE4A4(AInGameMainMenuState *a_pState)
     m_pUnk138 = pBack;
     pBack->m_iUnk30 = pBack->m_iUnk2C = 4;
     m_pUnk12C->AddChildTail(m_pUnk138);
-    TUnk7F21A4EC_NoScale *pPicture = (TUnk7F21A4EC_NoScale *)TMalloc(sizeof(TUnk7F21A4EC));
-    pPicture->Create(-1, 0xFF, 1, 0, lbl_800A5004);
-    m_pUnk13C = pPicture;
+    m_pUnk13C = new TUnk7F21A4EC(-1, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
     m_pUnk13C->m_fUnkA8 = 0.1f;
     m_pUnk140 = new TUnk7F2AE5C0();
     m_pUnk140->m_uiFlags |= 1;
     m_pUnk140->m_iUnk3C = 0;
-    m_pUnk140->m_iUnk30 = 7;
-    m_pUnk140->m_iUnk2C = 1;
+    m_pUnk140->SetAttachment(1, 7);
     m_pUnk140->AddChildTail(m_pUnk138);
     m_pUnk12C->AddChildTail(m_pUnk140);
 }
 
 TUnk7F1CE4A4::~TUnk7F1CE4A4()
 {
-    TUnkGUIElement *pElement = m_pUnk138;
-    pElement->RemoveFromParent();
-    TUnkGUIElement *pElement2 = m_pUnk140;
-    pElement2->RemoveFromParent();
-    TUnkGUIElement *pElement3 = m_pUnk13C;
-    pElement3->RemoveFromParent();
-    if (m_pUnk138)
-        delete m_pUnk138;
+    Unk10();
+    m_pUnk138->RemoveFromParent();
+    m_pUnk140->RemoveFromParent();
+    m_pUnk13C->RemoveFromParent();
+    delete m_pUnk138;
     m_pUnk138 = TNULL;
-    if (m_pUnk140)
-        delete m_pUnk140;
+    delete m_pUnk140;
     m_pUnk140 = TNULL;
-    if (m_pUnk13C)
-        delete m_pUnk13C;
+    delete m_pUnk13C;
     m_pUnk13C = TNULL;
 }
 
@@ -546,11 +538,9 @@ TUnk7F1CEA3C::~TUnk7F1CEA3C()
     Unk10();
     m_pUnk12C->RemoveFromParent();
     m_pUnk124->RemoveFromParent();
-    if (m_pUnk12C)
-        delete m_pUnk12C;
+    delete m_pUnk12C;
     m_pUnk12C = TNULL;
-    if (m_pUnk124)
-        delete m_pUnk124;
+    delete m_pUnk124;
     m_pUnk124 = TNULL;
 }
 

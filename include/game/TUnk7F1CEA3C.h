@@ -22,7 +22,7 @@ public:
 // named after its constructor): a full-screen backdrop and a text overlay.
 class TUnk7F1CEA3C : public TUnk7F1CAEC0 {
 public:
-    TUnk7F1CEA3C(AInGameMainMenuState *a_pState) __asm__("fn_7F1CEA3C");
+    TUnk7F1CEA3C(AInGameMainMenuState *a_pState);
     virtual ~TUnk7F1CEA3C();
     virtual void Unk01();
     virtual void Unk02();
@@ -46,7 +46,7 @@ public:
 // The start-up screen with a picture (vtable lbl_80099430).
 class TUnk7F1CE4A4 : public TUnk7F1CEA3C {
 public:
-    TUnk7F1CE4A4(AInGameMainMenuState *a_pState) __asm__("fn_7F1CE4A4");
+    TUnk7F1CE4A4(AInGameMainMenuState *a_pState);
     virtual ~TUnk7F1CE4A4();
 
     TUnk7F214FF0 *m_pUnk138;       // 0x138
