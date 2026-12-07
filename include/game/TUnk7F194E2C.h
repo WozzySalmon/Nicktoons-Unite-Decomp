@@ -5,15 +5,17 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/T2RedBlackTree.h"
+#include "toshi/TSortedArray.h"
 
 class T2Allocator;
 
-// The 0x24-byte weapon-slot descriptor built by fn_7F1948BC. Its name is
-// its constructor's; its own unit is still the original's code.
+// The 0x24-byte weapon-slot descriptor filled by fn_7F1948BC.
 class TUnk7F1948BC {
 public:
     TUnk7F1948BC() {}
-    TUnk7F1948BC(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20);
+    // Fills the slot (fn_7F1948BC): it assigns the name and returns nothing,
+    // so it is not a constructor.
+    void Unk7F1948BC(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20);
 
     TINT m_iUnk0;          // 0x0
     TString8 m_oUnk4;      // 0x4
@@ -41,13 +43,16 @@ public:
     static T2GenericRedBlackTreeNode **Unk7F196A00(T2GenericRedBlackTreeNode **a_ppOut, TUnk7F196928 *a_pTree);
     T2GenericRedBlackTreeNode *Unk7F196A0C(T2GenericRedBlackTreeNode **a_ppNode, T2GenericRedBlackTreeNode **a_ppEnd);
     void Unk7F196AA8();
-    void Unk7F1969A8(TINT a_iFlag);
-    // fn_7F1969A8 calls the destructor (fn_7F196958) with its own flag
-    // still in r4, which an explicit destructor call can't write: this
-    // declaration names the destructor's symbol and is never defined.
-    void DestroyWithFlag(TINT a_iFlag) __asm__("_._12TUnk7F196928");
     static TUnk7F196928 **Unk7F196AFC(TUnk7F196928 **a_ppOut, TUnk7F196928 *a_pTree, TUnk7F1948BC *a_pValue);
-    static TUnk7F196928 *Unk7F196978(TUnk7F196928 *a_pTree, T2Allocator *a_pAllocator);
+};
+
+// The tree the block keeps at 0x260: TUnk7F196928 with an out-of-line
+// constructor (fn_7F196978) and destructor (fn_7F1969A8) of its own, which
+// only call the base's.
+class TUnk7F1969A8 : public TUnk7F196928 {
+public:
+    TUnk7F1969A8(T2Allocator *a_pAllocator); // fn_7F196978
+    ~TUnk7F1969A8();
 };
 
 // The 0x18-byte tree node: the generic node plus a name and an index.
@@ -68,87 +73,50 @@ public:
                               TCHAR **a_ppName, TINT *a_pIndex);
 };
 
-// One entry of the sorted array at block+0x254.
-struct TUnk7F1952B4Entry {
-    TINT m_iKey;
-    void *m_pValue;
+// One entry of the block's sorted array: a group number and the group's
+// first slot. Its declared destructor gives the array's new[] its count.
+struct TUnk7F194918Group {
+    TUnk7F194918Group() {}
+    TUnk7F194918Group(TINT a_iKey, TUnk7F1948BC *a_pSlots) : m_iKey(a_iKey), m_pSlots(a_pSlots) {}
+    TUnk7F194918Group(const TUnk7F194918Group &a_rcOther) : m_iKey(a_rcOther.m_iKey), m_pSlots(a_rcOther.m_pSlots) {}
+    TUnk7F194918Group &operator=(const TUnk7F194918Group &a_rcOther)
+    {
+        m_iKey = a_rcOther.m_iKey;
+        m_pSlots = a_rcOther.m_pSlots;
+        return *this;
+    }
+    ~TUnk7F194918Group() {}
+
+    TINT m_iKey;             // 0x0
+    TUnk7F1948BC *m_pSlots;  // 0x4
 };
-// The allocation returned by TMalloc: its header word is the element count.
-struct TUnk7F1952B4Buffer {
-    TINT m_iAllocated;
-    TUnk7F1952B4Entry m_aEntries[1];
+
+// Orders the groups by number.
+struct TUnk7F194918GroupSort {
+    TINT operator()(const TUnk7F194918Group &a_rcA, const TUnk7F194918Group &a_rcB) const
+    {
+        return a_rcA.m_iKey - a_rcB.m_iKey;
+    }
 };
 
 // The 0x288-byte block built by fn_7F194918, twice inside the manager.
 class TUnk7F194918 {
 public:
     TUnk7F194918();
+    // Out of line (fn_7F196C60): the tree, the groups, then the four slot
+    // arrays, each destroyed by its own loop.
+    ~TUnk7F194918();
     TUnk7F194918 &Unk7F194C70(const TUnk7F194918 &a_rOther);
-    void Unk7F196C60(TINT a_iFlag);
 
-    // Inlined into fn_7F1952B4, four times.
-    void Unk7F1952B4Insert(TINT a_iKey, void *a_pValue)
-    {
-        TUnk7F1952B4Entry oKey;
-        oKey.m_iKey = a_iKey;
-        oKey.m_pValue = a_pValue;
-        TUnk7F1952B4Buffer *pData = (TUnk7F1952B4Buffer *)m_pUnk25C;
-        TINT iLow = 0;
-        TINT iHigh = pData->m_iAllocated - 1;
-        TINT iIndex;
-        if (iHigh >= 0) {
-            for (;;) {
-                TINT iSum = iLow + iHigh;
-                TINT iMid = (iSum + (iSum >> 31)) >> 1;
-                TINT iCmp = oKey.m_iKey - pData->m_aEntries[iMid].m_iKey;
-                if (iCmp < 0)
-                    iHigh = iMid - 1;
-                else if (iCmp > 0)
-                    iLow = iMid + 1;
-                else {
-                    iLow = iMid + 1;
-                    while (iLow <= iHigh && pData->m_aEntries[iLow].m_iKey == oKey.m_iKey)
-                        iLow++;
-                }
-                if (iLow > iHigh)
-                    break;
-            }
-            iIndex = iLow;
-        } else
-            iIndex = iLow;
-
-        if ((pData->m_iAllocated + 1) > m_iUnk258) {
-            TINT iGrow = 1;
-            if (pData->m_iAllocated > 1)
-                iGrow = pData->m_iAllocated;
-            TINT iNewSize = m_iUnk258 + iGrow;
-            TUnk7F1952B4Buffer *pNew = (TUnk7F1952B4Buffer *)TMalloc(sizeof(TUnk7F1952B4Buffer) + (iNewSize - 1) * sizeof(TUnk7F1952B4Entry), TNULL, TNULL, -1);
-            pNew->m_iAllocated = iNewSize;
-            if (pData != TNULL) {
-                for (TINT i = 0; i < iIndex; i++)
-                    pNew->m_aEntries[i] = pData->m_aEntries[i];
-                for (TINT i = iIndex; i < pData->m_iAllocated; i++)
-                    pNew->m_aEntries[i + 1] = pData->m_aEntries[i];
-                TFree(pData);
-            }
-            m_iUnk258 = iNewSize;
-            m_pUnk25C = pNew;
-            pData = pNew;
-        } else if (iIndex < pData->m_iAllocated) {
-            for (TINT i = pData->m_iAllocated - 1; i >= iIndex; i--)
-                pData->m_aEntries[i + 1] = pData->m_aEntries[i];
-        }
-        pData->m_iAllocated++;
-        pData->m_aEntries[iIndex] = oKey;
-    }
-
-    TUnk7F1948BC m_aUnk0[16];   // 0x0..0x240: four groups of four slots
+    // Four groups of four slots (separate arrays: the destructor has a loop
+    // for each). Code that walks all sixteen steps from one to the next.
+    TUnk7F1948BC m_aGroup0[4];   // 0x0
+    TUnk7F1948BC m_aGroup1[4];   // 0x90
+    TUnk7F1948BC m_aGroup2[4];   // 0x120
+    TUnk7F1948BC m_aGroup3[4];   // 0x1B0
     TUnk7F1948BC *m_apUnk240[4]; // 0x240..0x250
-    TINT m_iUnk250;              // 0x250: 0xA
-    TINT m_iUnk254;              // 0x254: number of entries in m_pUnk25C
-    TINT m_iUnk258;              // 0x258: allocated entries
-    void *m_pUnk25C;             // 0x25C: pairs of words
-    TUnk7F196928 m_oUnk260;      // 0x260..0x278
+    TSortedArray<TUnk7F194918Group, TUnk7F194918GroupSort> m_oGroups; // 0x250: grows by 10
+    TUnk7F1969A8 m_oUnk260;      // 0x260..0x278
     TINT m_aiUnk278[4];          // 0x278..0x288: 8, 0xC, 7, 0
 };
 

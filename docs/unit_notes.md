@@ -19886,3 +19886,24 @@ copies differ and are not merged (75-85 instructions).
   `TPString8` objects reached through r13 (not `TPString8Static`). Left: the
   `TVector4(s, s, s, 1.0f)` temporaries are built through a base register,
   the original saves one register fewer, and some copy scheduling.
+- `game/AWeaponPhaseShift.cpp` (51 of 66 verify, was 47): the block
+  `TUnk7F194918` is now laid out as the original builds it.
+  - 0x250 is `TSortedArray<TUnk7F194918Group, TUnk7F194918GroupSort>
+    m_oGroups` (grow 10): `TUnk80195C40::Unk7F1952B4` is four
+    `m_oGroups.Push(TUnk7F194918Group(n, m_aGroupN))` (98.5%, was 36.7%; the
+    inlined Push's iterator temporaries take 8 bytes more frame than the
+    original's).
+  - The sixteen slots are four separate `TUnk7F1948BC[4]` members
+    (`m_aGroup0..3`): the original's constructor and destructor have one loop
+    per array (a `[4][4]` array gives a single loop).
+  - `fn_7F196C60` is the real destructor `_._12TUnk7F194918` (98.7%, register
+    choice only), so `~TUnk80195C40` is just `m_oUnk260.Unk7F196AA8()` plus
+    member destruction (verifies).
+  - The tree at 0x260 is `TUnk7F1969A8`, derived from `TUnk7F196928`, with an
+    out-of-line constructor (`fn_7F196978`) and destructor (`fn_7F1969A8`);
+    both verify.
+  - `fn_7F1948BC` is not a constructor: it assigns the name with
+    `TString8::operator=` and returns nothing. It is now the method
+    `TUnk7F1948BC::Unk7F1948BC` (verifies with the stores in field order), the
+    old name is in `rejected_renames.tsv`, and the block constructor calls it
+    with the names as string literals (no table); the constructor verifies.
