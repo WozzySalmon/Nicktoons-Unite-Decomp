@@ -18649,3 +18649,6 @@ copies differ and are not merged (75-85 instructions).
   `TUnk7F23A0D8 *` (the vector's element type), so `PushBack` gets the
   element's address with the base first (`add r4,r0,r4`); `GetActor`
   casts back to `ANTWorldEntity *`.
+- AActorTokenMiniGame slot 21 `Unk7F084654` verified: the 33-name loop is
+  `for (i = 0; i < 0x21; i++)` (counting down from 0x21 swaps the order of
+  the `li` for the count and the TNULL).

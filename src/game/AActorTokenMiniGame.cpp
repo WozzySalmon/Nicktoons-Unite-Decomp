@@ -87,7 +87,7 @@ void AActorTokenMiniGame::Unk7F084654()
 {
     ANTWorldEntity **ppEntity = m_apUnk420;
     TString8 *pStr = m_aStr294;
-    for (TINT i = 0x21; i != 0; i--) {
+    for (TINT i = 0; i < 0x21; i++) {
         if (*pStr && pStr->Length()) {
             ANTEntityManager *pSingleton = ANTEntityManager::ms_pSingleton;
             TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), *pStr, TNULL);
