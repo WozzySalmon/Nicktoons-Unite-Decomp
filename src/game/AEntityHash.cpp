@@ -66,10 +66,10 @@ TINT AEntityHash::Unk7F07550C(TFLOAT a_fValue)
 {
     TFLOAT fValue = a_fValue * m_fInvCellWidth;
     TFLOAT fResult;
-    if (fValue < 0.0f)
-        fResult = fValue - 1.0f;
-    else
+    if (!(fValue < 0.0f))
         fResult = fValue;
+    else
+        fResult = fValue - 1.0f;
     return (TINT)fResult;
 }
 

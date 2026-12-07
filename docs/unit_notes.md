@@ -17017,3 +17017,6 @@ original's order. Not changed:
   give the original's address forms. `TUnk8019565C3C` 0x84 (the frame's
   0xA8) and 0x88 (glow colour) are typed. One colour helper
   (`Unk7F211480Colour`, TUnk7F211480.h) replaces the unit's static copy.
+- `game/AEntityHash.cpp`: `Unk7F07550C` (a position's cell, rounding down)
+  verifies with the test the other way round: `if (!(fValue < 0.0f)) fResult
+  = fValue; else fResult = fValue - 1.0f;` (decomp-permuter's hint).
