@@ -65,27 +65,23 @@ APhaseSoldier::APhaseSoldier()
 
     AGndMotorComponent *pMotor = FindComponent<AGndMotorComponent>();
     pMotor->Unk19(1.0f);
+    ANTCharEntity *pChar = this;
     Unk7F07A5C4(0);
-    TVector4 oColour(0.2f, 0.6f, 0.2f, 1.0f);
-    Unk7F082B04(oColour);
+    Unk7F082B04(TVector4(0.2f, 0.6f, 0.2f, 1.0f));
 
-    m_fUnk158 = g_pUnk80195B64->m_pUnk0->m_fUnk8;
-    m_fUnk15C = g_pUnk80195B64->m_pUnk0->m_fUnkC;
+    pChar->m_fUnk158 = g_pUnk80195B64->m_pUnk0->m_fUnk8;
+    pChar->m_fUnk15C = g_pUnk80195B64->m_pUnk0->m_fUnkC;
 
-    TRef<AModelInstance> oModelRef = m_pAnimD0->GetModelRef();
-    {
-        TString8 sLeftLocator("ch_l_locator");
-        m_iUnk404 = oModelRef->Unk7F05C1C0(sLeftLocator);
-    }
-    {
-        TString8 sRightLocator("ch_r_locator");
-        m_iUnk400 = oModelRef->Unk7F05C1C0(sRightLocator);
-    }
+    TRef<AModelInstance> oModelRef = pChar->m_pAnimD0->GetModelRef();
+    m_iUnk404 = oModelRef->Unk7F05C1C0(TString8("ch_l_locator"));
+    m_iUnk400 = oModelRef->Unk7F05C1C0(TString8("ch_r_locator"));
     oModelRef->Unk7F05D870();
-    m_oUnk300.m_Values[0] &= ~8;
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
-    m_iUnk180 = g_pUnk80195B64->m_pUnk0->m_iUnk0;
+    m_oUnk300.Set(1, TFALSE);
+    m_oUnk300.Set(2, TFALSE);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
+    m_iUnk180 = pChar->m_iUnk17C = g_pUnk80195B64->m_pUnk0->m_iUnk0;
     Unk7F0EC950(0);
+    oModelRef->Unk7F05D948(Unk7F0ECF1C, this);
 }
 
 APhaseSoldier::~APhaseSoldier()
@@ -387,9 +383,9 @@ void APhaseSoldier::Unk7F084708()
     }
 }
 
-void APhaseSoldier::Unk7F0ECF1C(void *a_pUnk)
+void APhaseSoldier::Unk7F0ECF1C(void *a_pArg)
 {
-    static_cast<ANTCharEntity *>(this)->Unk7F084708();
+    static_cast<APhaseSoldier *>(a_pArg)->Unk7F084708();
 }
 
 inline TINT APhaseSoldier::Unk145() { return 0xD; }

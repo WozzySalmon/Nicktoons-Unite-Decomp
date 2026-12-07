@@ -43,7 +43,7 @@ public:
     void Unk7F0EC3C0();
     TBOOL Unk7F0EC400();
     void Unk7F0EC950(TINT a_iState);
-    void Unk7F0ECF1C(void *a_pUnk);
+    static void Unk7F0ECF1C(void *a_pArg);
 
     TINT m_iUnk400;                // 0x400: locator bone name
     TINT m_iUnk404;                // 0x404

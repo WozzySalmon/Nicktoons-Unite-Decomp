@@ -17856,3 +17856,12 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   the `Unk7F0847A8` virtual call (early `lwz r26`, `stmw r26`). Colour is
   `(0.607843, 0.607843, 1, 1)`, the int flag argument is `1`, the two effect
   strings live in an inner block, and the base call is the qualified `AEnemy::Unk7F084690()`.
+- Constructor (0 differ; UNVERIFIED only because `s_strPhaseSoldier` is still the
+  unnamed `lbl_80128ED8`): `ANTCharEntity *pChar = this` for the fields
+  (`m_fUnk158/15C`, `m_pAnimD0`, `Unk7F1D947C(pChar, ...)`), but `Unk7F07A5C4` and
+  `Unk7F082B04` are called on `this` (through `pChar` they become virtual calls).
+  The colour and both locator names are temporaries (they share one stack slot).
+  The flag write clears bits 1 and 2 (`Set(1, TFALSE); Set(2, TFALSE)`, one
+  `rlwinm 0,31,28`), not bit 3. `m_iUnk180 = pChar->m_iUnk17C = ...` (one load,
+  two stores). The last statement registers `Unk7F0ECF1C` with the model through
+  `fn_7F05D948`, so `Unk7F0ECF1C` is a static callback taking the soldier as `void *`.
