@@ -1,5 +1,6 @@
 #include <new>
 #include "game/APopper.h"
+#include "game/APlayerBehaviour.h"
 #include "game/AAIPathFinder.h"
 #include "game/AAIBehaviour.h"
 #include "game/APopperBehaviour.h"
@@ -155,42 +156,45 @@ void APopper::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void APopper::Unk7F103D30()
 {
-    AAnimatableObject *pAnimE0 = (AAnimatableObject *)m_oListenerD4.m_pCaller;
-    ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pUnk14->Unk7F1B9338();
-    if (pTarget == TNULL)
+    // Aims the gun animation at the behaviour's target: the angle between
+    // the facing and the direction from a point ahead of the popper to the
+    // target goes to 0x400, and sets the animation's position (0.5 straight
+    // ahead, towards 0 or 1 on either side).
+    ANTCharEntity *pChar = this;
+    TVector4 vDelta;
+    TVector4 vTarget;
+    TVector4 vFacing;
+    TVector4 vCross;
+    if (m_oComponents.GetBehaviour()->Unk7F1B9338() == TNULL)
         return;
-    TVector4 vTarget = pTarget->m_vTranslation;
-    TVector4 vDir = Unk7F084050();
-    TVector4 vPos = m_vTranslation + vDir;
-    TVector4 vDelta = vTarget - vPos;
+    m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+    vDelta = vTarget - (GetTranslation() + pChar->Unk7F084050());
     vDelta.NormaliseXZ();
-    TVector4 vFacing = Unk7F084050();
+    vFacing = pChar->Unk7F084050();
     vFacing.NormaliseXZ();
     m_fUnk400 = vFacing.GetAngleBetweenVector(vDelta);
-    TVector4 vCross;
     vCross.CrossProduct(vDelta, vFacing);
-    if (pAnimE0->Unk7F020E64(lbl_80196F7C) == 0)
-        pAnimE0->PlayAnimation(lbl_80196F7C);
-    TUnk7F02496C *pNode = pAnimE0->m_oUnk18.Unk7F024B3C(pAnimE0->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
+    if (m_pAnimD0->Unk7F020E64(lbl_80196F7C) == 0)
+        m_pAnimD0->PlayAnimation(lbl_80196F7C);
+    AAnimatableObject *pAnim = m_pAnimD0;
+    TUnk7F02496C *pNode = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
     if (pNode == TNULL)
-        pNode = pAnimE0->m_oUnk18.Unk7F024B3C(pAnimE0->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
-    if (vCross.y <= 0.0f) {
-        TFLOAT fHalfPi = 0.5f * lbl_801984CC;
-        if (m_fUnk400 > fHalfPi) {
-            if (pNode != TNULL)
-                pNode->Unk7F024680(1.0f);
-        } else {
+        pNode = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
+    if (!(vCross.y > 0.0f)) {
+        if (!(m_fUnk400 >= lbl_801984CC * 0.5f)) {
             if (pNode != TNULL)
                 pNode->Unk7F024680(m_fUnk400 / lbl_801984CC + 0.5f);
-        }
-    } else {
-        TFLOAT fHalfPi = 0.5f * lbl_801984CC;
-        if (m_fUnk400 > fHalfPi) {
-            if (pNode != TNULL)
-                pNode->Unk7F024680(0.0f);
         } else {
             if (pNode != TNULL)
+                pNode->Unk7F024680(1.0f);
+        }
+    } else {
+        if (!(m_fUnk400 >= lbl_801984CC * 0.5f)) {
+            if (pNode != TNULL)
                 pNode->Unk7F024680(0.5f - m_fUnk400 / lbl_801984CC);
+        } else {
+            if (pNode != TNULL)
+                pNode->Unk7F024680(0.0f);
         }
     }
 }

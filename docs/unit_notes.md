@@ -18864,3 +18864,11 @@ copies differ and are not merged (75-85 instructions).
   `ANTWorldEntityAnimated *` in the block (a `pChar` there gives other
   registers). `Unk7F103634` (gun bones) rewritten: 6 of 123 off, the
   original keeps a second copy of `this + 0x10` for the gun-centre lookup.
+- APopper `Unk7F103D30` (gun aim) verified, rewritten from the original:
+  it uses the trooper-style behaviour calls (slot 21 for a target, slot 26
+  for its position) and the popper's own `m_pAnimD0` (the draft read an
+  animatable object from the listener at 0xD4). Codegen: the four vectors
+  are declared first (the subtraction is an assignment through a
+  temporary), `GetTranslation() + pChar->Unk7F084050()` in one expression,
+  `m_oComponents.GetBehaviour()` for both behaviour calls, and the side
+  test is `!(vCross.y > 0.0f)` (a plain `bgt`).
