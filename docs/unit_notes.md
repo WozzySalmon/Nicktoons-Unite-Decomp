@@ -17485,3 +17485,21 @@ stores are those of TArray's default constructor; an unused TArray gives
 them but adds a destructor) and starts its locals 0x18 bytes later; in the
 found branch of the search it also keeps the result's array pointer store,
 and reads the insert index through a pointer.
+
+### AMultiViewportManager: fn_7F054400 (near-miss, 26 register differences)
+
+fn_7F054400 and fn_7F054764 are not TUnk7F053798 members: they are the two
+custom render callbacks of a TModelInstance (m_fnCustomRenderCb, picked by
+fn_7F05B9B0 from the model's flag 8). r3 is the TModelInstance (model at
+0x0, skeleton instance at 0x4, LOD at 0x14) and r4 the user data at
+AModelInstance + 0x90 ({scale vector, the instance}), so TUnk7F054400 is
+now that 8-byte record and both are declared as free functions under their
+old symbols. fn_7F054400 saves the LOD's mesh materials, renders the LOD
+twice (pass 0 with lbl_801958B4's material, pass 1 with AModelInstance
+0x98's) under the model-view matrix scaled by the instance's scale
+(lbl_8010D990 keeps the unscaled one), then restores the materials. The
+pass choice is a `switch` (its `cmpwi cr7,1` is shared with the loop
+test); each mesh loop has its own counter. Left: the loop registers are
+numbered one higher in the original (`lwzx r9,r8,r9` loads the mesh over
+the array base); a mesh temporary, a LOD pointer and an inline helper for
+the loops change nothing.

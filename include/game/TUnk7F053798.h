@@ -44,8 +44,6 @@ public:
     void Unk7F05393C();
     void Unk7F053968(class AModelInstance *a_pObject);
     static void Unk7F053CF8(TUnk7F05ABDC *a_pModel);
-    void Unk7F054400(TUnk7F054400 *a_pObject);
-    void Unk7F054764(TUnk7F054400 *a_pObject);
 
     TINT m_iUnk04;      // 0x4
     TINT m_iUnk08;      // 0x8

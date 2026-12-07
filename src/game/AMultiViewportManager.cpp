@@ -19,6 +19,9 @@
 #include "toshi/TTransformObject.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TVector4.h"
+#include "toshi/TRenderContext.h"
+#include "toshi/TMesh.h"
+#include "toshi/TModel.h"
 
 TDEFINE_CLASS(AMultiViewportManager, TObject, 0x10000, 4);
 
@@ -35,7 +38,7 @@ extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
 extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
 extern TMatrix44 lbl_8010D9D0 __asm__("lbl_8010D9D0");
 extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
-extern TINT lbl_801958B4 __asm__("lbl_801958B4");
+extern TMaterial *lbl_801958B4 __asm__("lbl_801958B4");
 static const TUnk7F055258Colour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
@@ -211,12 +214,63 @@ void TUnk7F053798::Unk7F053CF8(TUnk7F05ABDC *a_pModel)
     }
 }
 
-void TUnk7F053798::Unk7F054400(TUnk7F054400 *a_pObject)
+// Renders the instance's current LOD in two passes: first with every mesh's
+// material set to lbl_801958B4, then with the model's (AModelInstance 0x98),
+// each under the model-view matrix scaled by the instance's scale; then
+// gives the meshes their materials back.
+void Unk7F054400(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
 {
-    // Not decompiled yet: the original is 0x364 bytes.
+    TModel *pModel = a_pInstance->m_pModel;
+    TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
+    if (g_oTheApp.m_unk78 == 0)
+        pSkeleton->UpdateState();
+    a_pData->m_pModel->Unk7F05D988();
+    TRenderInterface::GetSingleton()->GetCurrentContext()->m_pCurrentSkeletonInstance = pSkeleton;
+
+    TModelLOD &rLOD = pModel->m_LODs[a_pInstance->m_iCurrentLOD];
+    if (rLOD.iNumMeshes <= 0)
+        return;
+
+    TMaterial *apMaterials[8];
+    TMaterial *pFirstMaterial = lbl_801958B4;
+    TMaterial *pSecondMaterial = (TMaterial *)a_pData->m_pModel->m_aiUnk98[0];
+    for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+        apMaterials[i] = rLOD.ppMeshes[i]->m_pMaterial;
+
+    for (TINT iPass = 0; iPass < 2; iPass++) {
+        switch (iPass) {
+        case 0:
+            for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+                rLOD.ppMeshes[i]->m_pMaterial = pFirstMaterial;
+            break;
+        case 1:
+            for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+                rLOD.ppMeshes[i]->m_pMaterial = pSecondMaterial;
+            break;
+        }
+
+        if (lbl_80197304 == 0)
+            lbl_80197304 = 1;
+
+        TBOOL bScale = a_pData != TNULL;
+        if (bScale) {
+            TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
+            lbl_8010D990 = pContext->m_oModelViewMatrix;
+            TMatrix44 mScaled = lbl_8010D990;
+            mScaled.Scale(*a_pData->m_pScale);
+            pContext->SetModelViewMatrix(mScaled);
+        }
+        for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+            rLOD.ppMeshes[i]->Render();
+        if (bScale)
+            TRenderInterface::GetSingleton()->GetCurrentContext()->SetModelViewMatrix(lbl_8010D990);
+    }
+
+    for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+        rLOD.ppMeshes[i]->m_pMaterial = apMaterials[i];
 }
 
-void TUnk7F053798::Unk7F054764(TUnk7F054400 *a_pObject)
+void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
 {
     // Not decompiled yet: the original is 0x980 bytes.
 }

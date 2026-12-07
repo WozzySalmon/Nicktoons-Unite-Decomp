@@ -1687,19 +1687,19 @@ TUnk7F05ABDC::~TUnk7F05ABDC()
         delete m_pModel;
 }
 
-void Unk7F05B9B0(TUnk7F053798 *a_pViewfinder, TUnk7F054400 *a_pObject) __asm__("fn_7F05B9B0");
+void Unk7F05B9B0(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject) __asm__("fn_7F05B9B0");
 
-// The callback the transform object calls: which of the viewfinder's two
-// functions takes the object depends on a flag of the object's model.
-void Unk7F05B9B0(TUnk7F053798 *a_pViewfinder, TUnk7F054400 *a_pObject)
+// The custom render callback the model instance sets on its TModelInstance:
+// which of the two render functions takes it depends on a flag of the model.
+void Unk7F05B9B0(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject)
 {
     TBOOL bFlag = TTRUE;
     if (!(a_pObject->m_pModel->m_uiUnk14 & 8))
         bFlag = TFALSE;
     if (bFlag)
-        a_pViewfinder->Unk7F054400(a_pObject);
+        Unk7F054400(a_pInstance, a_pObject);
     else
-        a_pViewfinder->Unk7F054764(a_pObject);
+        Unk7F054764(a_pInstance, a_pObject);
 }
 
 // The model instance's constructor: the defaults of its transform state and
