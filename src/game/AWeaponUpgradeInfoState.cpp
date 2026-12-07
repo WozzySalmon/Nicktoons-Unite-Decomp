@@ -128,7 +128,7 @@ void TUnk7F1D517C::Tick(TFLOAT a_fDeltaTime)
 {
 }
 
-TBOOL TUnk7F1D517C::Unk11(TINT a_iCommand, void *a_pEvent)
+TBOOL TUnk7F1D517C::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if (m_iUnk50 == 1) {
         if (m_iUnk68 == a_iCommand) {

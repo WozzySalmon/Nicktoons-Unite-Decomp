@@ -68,14 +68,14 @@ class TUnk7F1D06E4 : public TUnk7F1CF054 {
 public:
     TUnk7F1D06E4(AWeaponUpgradeState *a_pState) : TUnk7F1CF054(a_pState) {}
     virtual void Unk12() __asm__("fn_7F1D0050");
-    virtual TINT Unk14(TINT a_iIndex) __asm__("fn_7F1D0308");
+    virtual TINT Unk14(TINT a_iIndex);
 };
 
 class TUnk7F1D0704 : public TUnk7F1CF054 {
 public:
     TUnk7F1D0704(AWeaponUpgradeState *a_pState) : TUnk7F1CF054(a_pState) {}
     virtual void Unk12() __asm__("fn_7F1D035C");
-    virtual TINT Unk14(TINT a_iIndex) __asm__("fn_7F1D0614");
+    virtual TINT Unk14(TINT a_iIndex);
 };
 
 class TUnk7F1D08E0;

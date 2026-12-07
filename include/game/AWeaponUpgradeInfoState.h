@@ -33,11 +33,11 @@ class AWeaponUpgradeState;
 
 class TUnk7F1CEFE4 : public TUnkGUIElement {
 public:
-    TUnk7F1CEFE4(void *a_pUnk) __asm__("fn_7F1CEFE4");
+    TUnk7F1CEFE4(void *a_pUnk);
 
-    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
     virtual void Unk12() {}
-    virtual TINT Unk13();
+    virtual TINT Unk13() = 0;
 
     AWeaponUpgradeState *m_pUnk4C; // 0x4C
 };
@@ -72,7 +72,7 @@ public:
     virtual ~TUnk7F1D517C(); // fn_7F1D5448
     virtual void Unk12();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual TBOOL Unk11(TINT a_iCommand, void *a_pEvent);
+    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual TINT Unk13();
 
     void Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2);

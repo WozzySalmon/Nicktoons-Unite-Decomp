@@ -1021,6 +1021,38 @@ void TUnk7F1CF054::Unk7F1CFF98(TFLOAT a_fAlpha)
     }
 }
 
+TINT TUnk7F1D06E4::Unk14(TINT a_iIndex)
+{
+    switch (a_iIndex) {
+    case 0:
+        return 2;
+    case 1:
+        return 5;
+    case 2:
+        return 3;
+    case 3:
+        return 4;
+    default:
+        return 13;
+    }
+}
+
+TINT TUnk7F1D0704::Unk14(TINT a_iIndex)
+{
+    switch (a_iIndex) {
+    case 0:
+        return 2;
+    case 1:
+        return 5;
+    case 2:
+        return 3;
+    case 3:
+        return 4;
+    default:
+        return 13;
+    }
+}
+
 TINT TUnk7F1CF054::Unk13()
 {
     return m_iUnk64;

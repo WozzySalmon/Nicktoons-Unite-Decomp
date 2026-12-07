@@ -16847,3 +16847,17 @@ original's order. Not changed:
   TUnk7F20E4B0 (the message text). config.yml adds the `@ha` relocation dtk
   misses at 0x7F1CDC34 (`lis r30, g_oTheApp@ha` before the shared tail).
   TUnk8019565C2C's 0xA0/0xA4 are now named floats.
+- `game/Unk7F1CAEC0.cpp`, the weapon-upgrade info element's base
+  `TUnk7F1CEFE4` (vtable `_vt.12TUnk7F1CEFE4`, 0x80099630): its slots 11
+  (`Unk11`) and 13 (`Unk13`) are `__pure_virtual` in the original, so they
+  are declared `= 0`. That makes ProDG emit the base's implicit destructor
+  (`_._12TUnk7F1CEFE4`) and the empty inline `Unk12` here, and both match.
+  The two variants' `Unk14` (index to upgrade kind: 0→2, 1→5, 2→3, 3→4,
+  else 13) match. The unit's static initialiser pair at 0x7F1D06AC/0x7F1D0724
+  is named (`scope:local`).
+- `TUnk7F1D517C::Unk11` (game/AWeaponUpgradeInfoState.cpp) took `void *`
+  instead of the event pointer, so it never overrode the base slot. With
+  the base's `Unk11` pure, the class failed to compile; with the right
+  parameter type the override is real
+  (`Unk11__12TUnk7F1D517CiPCQ215TInputInterface10InputEvent`) and one more
+  function of that unit verifies (19/24).
