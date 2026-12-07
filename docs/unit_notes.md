@@ -19184,3 +19184,10 @@ copies differ and are not merged (75-85 instructions).
   vector at 0x28 (kept as `vUnused`). Left: the shockwave search loop keeps
   a pointer where the original keeps the `i * 0x170` offset, and the
   second finger's copy uses direct offsets in the original.
+- AWalker slot 133 (`Unk7F07C2F0`) verified, rewritten from the original.
+  Fixes: state 0x59 calls slot 18 (`Unk7F08461C(1)`) and slot 14
+  (`Unk7F084118`) with the target's (or a random point's) position, not
+  `Unk7F07BB8C`/`Unk7F084810`; state 0x56 scales the direction by
+  `1.965f * distance` and sets the collision flags (`m_pUnk20->m_iUnk38`)
+  rather than the motor's; state 0x55 calls slot 151 (`Unk7F0BFDC4`); state
+  0x58 stores the behaviour's target (slot 21) in `m_pUnk16C`.

@@ -497,100 +497,90 @@ void AWalker::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 
 void AWalker::Unk7F07C2F0(TINT a_iState)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == TTRUE)
+    if (ASSeqController::ms_pSingleton->Unk7F23AC40() == TTRUE)
         return;
-
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    AAnimatableObject *pAnim = pChar->m_pAnimD0;
 
     switch (a_iState) {
     case 0x4E:
-        if (pAnim->Unk7F020E64(lbl_80197278) == 0)
-            pAnim->PlayAnimation(lbl_80197278);
+        if (m_pAnimD0->Unk7F020E64(lbl_80197278) == 0)
+            m_pAnimD0->PlayAnimation(lbl_80197278);
         break;
     case 0x59:
-        if (pAnim->Unk7F020E64(lbl_8019715C) == 0)
-            pAnim->PlayAnimation(lbl_8019715C);
-        Unk7F07BB8C(TNULL, TNULL);
+        if (m_pAnimD0->Unk7F020E64(lbl_8019715C) == 0)
+            m_pAnimD0->PlayAnimation(lbl_8019715C);
+        Unk7F08461C(1);
         if (m_iStateAC8 == 2) {
-            pChar->Unk7F084810(1, 0.0f);
+            Unk7F084118(m_pTargetA94->m_vTranslation);
             Unk7F0F370C(3);
         } else if (m_iStateAC8 == 4) {
             TINT i = ARandom::GetSingleton()->m_oRandom.GetInt(1) + 1;
             m_aFlagsAB8[i] = 1;
-            pChar->Unk7F084810(1, 0.0f);
+            Unk7F084118(m_aPointsAA8[i]->m_vTranslation);
             Unk7F0F370C(5);
         }
         break;
     case 0x5A:
-        if (pAnim->Unk7F020E64(lbl_80197160) == 0)
-            pAnim->PlayAnimation(lbl_80197160);
+        if (m_pAnimD0->Unk7F020E64(lbl_80197160) == 0)
+            m_pAnimD0->PlayAnimation(lbl_80197160);
         break;
-    case 0x57:
-        if (pAnim->Unk7F020E64(lbl_801972D8) == 0)
-            pAnim->PlayAnimation(lbl_801972D8);
-        {
-            ANTWorldEntity *pPoint = m_aPointsAA8[m_iUnkA74];
-            TVector4 vDirection(pPoint->m_vTranslation.x - pChar->m_vTranslation.x,
-                                pPoint->m_vTranslation.y - pChar->m_vUnk70.y,
-                                pPoint->m_vTranslation.z - pChar->m_vUnk70.z,
-                                pPoint->m_vTranslation.w);
-            vDirection.NormaliseXZ();
-            pChar->m_oComponents.m_pMotor->Unk25(vDirection);
-        }
+    case 0x57: {
+        if (m_pAnimD0->Unk7F020E64(lbl_801972D8) == 0)
+            m_pAnimD0->PlayAnimation(lbl_801972D8);
+        TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
+        vDirection.NormaliseXZ();
+        m_oComponents.m_pMotor->Unk25(vDirection);
         break;
-    case 0x56:
-        if (pAnim->Unk7F020E64(lbl_801972D4) == 0)
-            pAnim->PlayAnimation(lbl_801972D4);
-        {
-            ANTWorldEntity *pPoint = m_aPointsAA8[m_iUnkA74];
-            TVector4 vDirection(pPoint->m_vTranslation.x - pChar->m_vTranslation.x,
-                                pPoint->m_vTranslation.y - pChar->m_vUnk70.y,
-                                pPoint->m_vTranslation.z - pChar->m_vUnk70.z,
-                                pPoint->m_vTranslation.w);
-            m_vUnkA80 = vDirection;
-            m_vUnkA80.NormaliseXZ();
-            pChar->Unk7F085164(m_vUnkA80);
-            m_fUnkA78 = 1.0f;
-            TFLOAT fDist = TVector4::DistanceXZ(pChar->m_vUnk70, pPoint->m_vTranslation);
-            TVector4 vForce = m_vUnkA80 * 1.965f;
-            vForce.Multiply(vForce, fDist);
-            pChar->m_oComponents.m_pMotor->Unk7F0BB154(vForce, 0.5f, -15.0f);
-            pChar->m_iUnk24 = 0x40;
-            pChar->m_oComponents.m_pMotor->m_iUnk24 = 0x40;
-            m_oUnkAD0.Unk7F1E382C(pChar->Unk7F084050());
-        }
+    }
+    case 0x56: {
+        // The jump to the current point.
+        if (m_pAnimD0->Unk7F020E64(lbl_801972D4) == 0)
+            m_pAnimD0->PlayAnimation(lbl_801972D4);
+        TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
+        m_vUnkA80 = vDirection;
+        m_vUnkA80.NormaliseXZ();
+        Unk7F085164(m_vUnkA80);
+        m_fUnkA78 = 1.0f;
+        TFLOAT fDistance = TVector4::DistanceXZ(GetTranslation(), m_aPointsAA8[m_iUnkA74]->m_vTranslation);
+        vDirection = m_vUnkA80 * 1.965f * fDistance;
+        m_oComponents.m_pMotor->Unk7F0BB154(vDirection, 0.5f, -15.0f);
+        ANTCharEntity *pChar = this;
+        pChar->m_iUnk24 = 0x40;
+        pChar->m_pUnk20->m_iUnk38 = 0x40;
+        m_oUnkAD0.Unk7F1E382C(pChar->Unk7F084050());
         break;
+    }
     case 0x55:
         if (m_iUnkA6C < g_pUnk80195B1C->m_pUnkC->m_iUnk00) {
-            if (pAnim->Unk7F020E64(lbl_801972E4) == 0)
-                pAnim->PlayAnimation(lbl_801972E4);
+            if (m_pAnimD0->Unk7F020E64(lbl_801972E4) == 0)
+                m_pAnimD0->PlayAnimation(lbl_801972E4);
         } else {
-            if (pAnim->Unk7F020E64(lbl_801972E8) == 0)
-                pAnim->PlayAnimation(lbl_801972E8);
+            if (m_pAnimD0->Unk7F020E64(lbl_801972E8) == 0)
+                m_pAnimD0->PlayAnimation(lbl_801972E8);
             m_iUnkA54 = 1;
         }
-        Unk7F0BE1E4(0, TNULL, 0, TNULL);
+        Unk7F0BFDC4();
         break;
     case 0x54:
-        if (pAnim->Unk7F020E64(lbl_801972E8) == 0)
-            pAnim->PlayAnimation(lbl_801972E8);
+        if (m_pAnimD0->Unk7F020E64(lbl_801972E8) == 0)
+            m_pAnimD0->PlayAnimation(lbl_801972E8);
         break;
     case 0x58:
-        if (pAnim->Unk7F020E64(lbl_801972E0) == 0)
-            pAnim->PlayAnimation(lbl_801972E0);
-        pChar->m_iUnk174 = pChar->Unk7F084688();
+        if (m_pAnimD0->Unk7F020E64(lbl_801972E0) == 0)
+            m_pAnimD0->PlayAnimation(lbl_801972E0);
+        m_pUnk16C = static_cast<ANTWorldEntity *>(m_oComponents.m_pBehaviour->Unk7F1B9338());
         break;
     case 0x81:
     case 3:
-    case 0xB:
-        if (pAnim->Unk7F020E64(lbl_801971D8) == 0) {
-            pAnim->PlayAnimation(lbl_801971D8);
-            Unk7F08462C(pAnim->Unk7F020F98(lbl_801971D8));
+    case 0xB: {
+        ANTCharEntity *pChar = this;
+        if (pChar->m_pAnimD0->Unk7F020E64(lbl_801971D8) == 0) {
+            pChar->m_pAnimD0->PlayAnimation(lbl_801971D8);
+            Unk7F08462C(pChar->m_pAnimD0->Unk7F020F98(lbl_801971D8));
         }
         break;
+    }
     default:
-        if (pChar->m_oComponents.m_pUnk14->m_iUnk10 == 0)
+        if (m_oComponents.m_pUnk14->m_iUnk10 == 0)
             AEnemy::Unk7F07C2F0(a_iState);
         break;
     }
