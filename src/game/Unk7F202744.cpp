@@ -36,6 +36,9 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk7F2AE338.h"
+#include "game/TUnk7F215A70.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
@@ -3309,7 +3312,210 @@ void TUnk7F214FF0::Unk13(TFLOAT a_fUnk)
     m_pFrame->Unk13(a_fUnk);
 }
 
-// Two colours the menu slider (fn_7F215B94) copies; TColor has a
-// constructor, so the unit's static initialiser sets them.
+// Two colours the message box's set-up (fn_7F215C34) copies: the text's
+// and the background's. TColor has a constructor, so the unit's static
+// initialiser sets them.
 TColor lbl_80197508 __asm__("lbl_80197508") = 0x00FF00FF;
 TColor lbl_8019750C __asm__("lbl_8019750C") = 0x7F;
+
+// The message box (include/game/TUnk7F215A70.h).
+TUnk7F215A70::TUnk7F215A70()
+    : AHudElement(0x40), m_iUnk2C(0), m_fWidth(0.0f), m_fUnk2F4(50.0f)
+{
+    Unk7F215B94();
+    m_pTitle = TNULL;
+    m_pText = TNULL;
+    m_pFont2C4 = TUnk801956C0::ms_pSingleton;
+    m_pFont2C8 = TUnk801956C0::ms_pUnk801956C4;
+    m_fWidth = TUnk801956D8::ms_pSingleton->m_pUnk4->m_iUnk6C * TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk28;
+}
+
+TUnk7F215A70::~TUnk7F215A70()
+{
+}
+
+void TUnk7F215A70::Unk7F215B94()
+{
+    m_oFrame.m_oBack.m_pSection = T2GUITextureSectionManager::GetTextureSection("textboxback");
+    m_oFrame.m_oBar0.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalbar");
+    m_oFrame.m_oBar1.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalbar");
+    m_oFrame.m_oBar2.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalbar");
+    m_oFrame.m_oBar3.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalbar");
+    m_oFrame.m_oCorner0.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalcorner");
+    m_oFrame.m_oCorner1.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalcorner");
+    m_oFrame.m_oCorner2.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalcorner");
+    m_oFrame.m_oCorner3.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalcorner");
+}
+
+void TUnk7F215A70::SetVisible(TBOOL a_bVisible)
+{
+    m_iUnk2C = a_bVisible;
+
+    if (a_bVisible == TTRUE) {
+        if (ANickToonsWorldState::IsSingletonCreated() == TTRUE) {
+            TUnk7F034AE8 &rParams = ANickToonsWorldState::ms_pSingleton->m_HUDParams;
+            rParams.SetFlags(rParams.m_uiFlags & ~2);
+        }
+    } else {
+        if (ANickToonsWorldState::IsSingletonCreated() == TTRUE) {
+            TUnk7F034AE8 &rParams = ANickToonsWorldState::ms_pSingleton->m_HUDParams;
+            rParams.SetFlags(rParams.m_uiFlags | 2);
+        }
+    }
+
+    Unk7F216430(a_bVisible);
+}
+
+void TUnk7F215A70::Unk7F216430(TBOOL a_bVisible)
+{
+    if (m_oFrame.m_oBack.m_pElement)
+        m_oFrame.m_oBack.m_pElement->SetFlag(1, a_bVisible);
+    if (m_oFrame.m_oBar0.m_pElement)
+        m_oFrame.m_oBar0.m_pElement->SetFlag(1, a_bVisible);
+    if (m_oFrame.m_oBar1.m_pElement)
+        m_oFrame.m_oBar1.m_pElement->SetFlag(1, a_bVisible);
+    if (m_oFrame.m_oBar2.m_pElement)
+        m_oFrame.m_oBar2.m_pElement->SetFlag(1, a_bVisible);
+    if (m_oFrame.m_oBar3.m_pElement)
+        m_oFrame.m_oBar3.m_pElement->SetFlag(1, a_bVisible);
+    if (m_oFrame.m_oCorner0.m_pElement)
+        m_oFrame.m_oCorner0.m_pElement->SetFlag(1, a_bVisible);
+    if (m_oFrame.m_oCorner1.m_pElement)
+        m_oFrame.m_oCorner1.m_pElement->SetFlag(1, a_bVisible);
+    if (m_oFrame.m_oCorner2.m_pElement)
+        m_oFrame.m_oCorner2.m_pElement->SetFlag(1, a_bVisible);
+    if (m_oFrame.m_oCorner3.m_pElement)
+        m_oFrame.m_oCorner3.m_pElement->SetFlag(1, a_bVisible);
+    if (m_pTitle)
+        m_pTitle->SetFlag(1, a_bVisible);
+    if (m_pText)
+        m_pText->SetFlag(1, TFALSE);
+}
+
+void TUnk7F215A70::Unk7F216604(TUnk7F215A70Piece *a_pPiece)
+{
+    if (a_pPiece->m_pElement == TNULL) {
+        a_pPiece->m_pElement = new TUnk7F038C88();
+        TUnk7F2AECAC *pSection = a_pPiece->m_pSection;
+        a_pPiece->m_pElement->SetSize(pSection->m_iUnk10 - pSection->m_iUnk08, pSection->m_iUnk14 - pSection->m_iUnk0C);
+        a_pPiece->m_pElement->SetSection(a_pPiece->m_pSection);
+        a_pPiece->m_pElement->SetEnabled(TTRUE);
+
+        TVector2 vMin, vMax, vUnk3, vUnk4;
+        a_pPiece->m_pElement->m_oPicture.Unk7F2AE748(&vMin, &vMax, &vUnk3, &vUnk4);
+        a_pPiece->m_vUnk3C = TVector2(vMax.x - vMin.x, vMax.y - vMin.y);
+        pSection = a_pPiece->m_pSection;
+        a_pPiece->m_fUnk44 = pSection->m_iUnk10 - pSection->m_iUnk08;
+        Unk7F2171B4(*a_pPiece);
+    }
+}
+
+void TUnk7F215A70::Unk7F2167FC(TUnk7F215A70Back *a_pBack)
+{
+    if (a_pBack->m_pElement == TNULL) {
+        a_pBack->m_pElement = new TUnk7F2AE338();
+        a_pBack->m_pElement->Unk7F2AE3F0(4);
+        a_pBack->m_pElement->m_pUnk4C = a_pBack->m_pSection->m_pUnk18;
+        TUnk7F2AECAC *pSection = a_pBack->m_pSection;
+        a_pBack->m_fUnk44 = pSection->m_iUnk10 - pSection->m_iUnk08;
+        a_pBack->m_fUnk44 = pSection->m_iUnk14 - pSection->m_iUnk0C;
+        Unk7F217220(*a_pBack);
+    }
+}
+
+void TUnk7F215A70::Unk7F21712C(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale)
+{
+    TFLOAT fNewWidth = a_pPiece->m_fUnk44 * a_fScale;
+    TFLOAT fWidth, fHeight;
+    a_pPiece->m_pElement->GetPicture()->GetDimensions(fWidth, fHeight);
+    a_pPiece->m_pElement->GetPicture()->SetDimensions(fNewWidth, fHeight);
+}
+
+void TUnk7F215A70::Unk7F2171B4(TUnk7F215A70Piece a_oPiece)
+{
+    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    a_oPiece.m_pElement->RemoveFromParent();
+    a_oPiece.m_pElement->SetAttachment(0, 4);
+    pRoot->AddChildTail(a_oPiece.m_pElement);
+    a_oPiece.m_pElement->m_uiUnk44 = 9;
+}
+
+void TUnk7F215A70::Unk7F217220(TUnk7F215A70Back a_oBack)
+{
+    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    a_oBack.m_pElement->RemoveFromParent();
+    a_oBack.m_pElement->SetAttachment(0, 4);
+    pRoot->AddChildTail(a_oBack.m_pElement);
+    a_oBack.m_pElement->m_uiUnk44 = 9;
+}
+
+void TUnk7F215A70::Unk7F21728C(TUnk7F215A70Piece a_oPiece)
+{
+    if (a_oPiece.m_pElement) {
+        a_oPiece.m_pElement->Unk7F2AC944(a_oPiece.m_vUnk0C.x, a_oPiece.m_vUnk0C.y, a_oPiece.m_fUnk08);
+        if (a_oPiece.m_iUnk14 == 0)
+            Unk7F217B1C(a_oPiece);
+    }
+}
+
+void TUnk7F215A70::Unk7F2172EC(TUnk7F215A70Back a_oBack)
+{
+    if (a_oBack.m_pElement)
+        a_oBack.m_pElement->Unk7F2AC944(a_oBack.m_vUnk0C.x, a_oBack.m_vUnk0C.y, a_oBack.m_fUnk08);
+}
+
+void TUnk7F215A70::Unk7F217B1C(TUnk7F215A70Piece &a_rPiece)
+{
+    if (a_rPiece.m_iUnk14 == 0)
+        a_rPiece.m_pElement->m_oPicture.Unk7F2AE6CC(&a_rPiece.m_vUnk18, &a_rPiece.m_vUnk20, &a_rPiece.m_vUnk30, &a_rPiece.m_vUnk28);
+}
+
+void TUnk7F215A70::Unk7F217B64()
+{
+    TFLOAT fWidth, fHeight;
+    m_pTitle->GetDimensions(fWidth, fHeight);
+    m_fTitleHeight = fHeight;
+    m_fTitleWidth = fWidth;
+
+    TFLOAT fScreenWidth, fScreenHeight;
+    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    m_fTitleX = fScreenWidth * 0.5f;
+    m_fTitleY = fScreenHeight - fHeight - m_fUnk2F4 - TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk1C;
+    m_pTitle->Unk7F2AC944(m_fTitleX, m_fTitleY, 0.0f);
+
+    TFLOAT fX = m_fTitleX - fWidth * 0.5f;
+    m_pText->Unk7F2AC944(fX, m_fTitleY - m_pFont2C8->GetLinesMargin(), 0.0f);
+}
+
+void TUnk7F215A70::Update(TFLOAT a_fDeltaTime)
+{
+}
+
+TBOOL TUnk7F215A70::OnAttach()
+{
+    return TTRUE;
+}
+
+TBOOL TUnk7F215A70::Show()
+{
+    TUnk801956D8_4 *pScreen = TUnk801956D8::ms_pSingleton->m_pUnk4;
+    m_oListener.Connect(&pScreen->m_oUnkC0, this, Unk7F218058, 0);
+    m_bCurrentlyVisible = TTRUE;
+    return TTRUE;
+}
+
+void TUnk7F215A70::Hide()
+{
+    m_oListener.Disconnect();
+    m_bCurrentlyVisible = TFALSE;
+}
+
+TBOOL TUnk7F215A70::Unk7F218058(void *a_pCaller, void *a_pOwner, void *a_pData)
+{
+    return ((TUnk7F215A70 *)a_pCaller)->Unk7F218078(a_pOwner, a_pData);
+}
+
+TBOOL TUnk7F215A70::Unk7F218078(void *a_pOwner, void *a_pData)
+{
+    return TTRUE;
+}

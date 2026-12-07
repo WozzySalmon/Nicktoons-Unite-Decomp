@@ -12,6 +12,7 @@ public:
     // The width of a_wszText at a_fScale?
     TFLOAT GetWidth(const TWCHAR *a_wszText, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
     TFLOAT GetLineHeight() __asm__("GetLineHeight__9T2GUIFont");
+    TFLOAT GetLinesMargin() __asm__("GetLinesMargin__9T2GUIFont");
 
     static TUnk801956C0 *ms_pSingleton __asm__("lbl_801956C0");
     // The game's two other fonts (the credits use all three).

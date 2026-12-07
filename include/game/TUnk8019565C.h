@@ -285,8 +285,11 @@ public:
 // units read.
 class TUnk8019565C30 {
 public:
-    TUINT8 m_aUnk00[0x20];
-    TFLOAT m_fUnk20, m_fUnk24, m_fUnk28; // the save-slot title colour
+    TUINT8 m_aUnk00[0x1C];
+    TFLOAT m_fUnk1C; // 0x1C: the message box's distance from the top
+    // 0x20..0x28: the save-slot title colour; 0x28 is also the message
+    // box's width as a share of the screen's.
+    TFLOAT m_fUnk20, m_fUnk24, m_fUnk28;
     TUINT8 m_aUnk2C[0x2C];
     TFLOAT m_fUnk58; // 0x58: the message time AActorBoxGhost uses
     TFLOAT m_fUnk5C; // 0x5C: how long APropTriggerText shows its message
