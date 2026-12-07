@@ -19152,3 +19152,14 @@ copies differ and are not merged (75-85 instructions).
 - AWalker `Unk7F0F53E4` is one register off, the same open problem as
   AVlad `Unk7F0F0EF8`: the spawn call's stack argument 1 is kept in a saved
   register across the loop in the original (`li r19,1`), not in ours.
+- AWalker `Unk7F0F3AF4` (the hand sweep) rewritten from the original
+  (264 vs 265 instructions). The draft hit every character; the original
+  hits only players (shield first when its slot 86 says so), only when the
+  angle is under 0.8727 and the height difference under 0.2, uses bone
+  0xA60 and pushes from the hand's position. Vectors are declared at the
+  top and assigned (`vDir = vTo - GetTranslation();` gives the two copies),
+  and the search position is block-local so its slot is reused. Still off:
+  the original hoists the two class addresses (`lis r16`/`lis r17`) and
+  more out of the loop (16 saved GPRs to our 13). Loop-invariant hoisting
+  in GCC 2.95 depends on the loop's size, so the original loop body may
+  hold code we don't have.

@@ -320,46 +320,38 @@ void AWalker::Unk7F0F370C(TINT a_iState)
 
 void AWalker::Unk7F0F3AF4()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    {
-        TRef<AModelInstance> oModel(GetModel(static_cast<ANTCharEntity *>(this)));
-        TMatrix44 mTransform;
-        oModel->Unk7F05C25C(m_iBoneA68, mTransform);
-    }
+    TVector4 vDir;
+    TVector4 vTo;
+    TVector4 vFace;
+    TMatrix44 mHand;
+    GetModel(this)->Unk7F05C25C(m_iBoneA60, mHand);
+    ANTCharEntity *pChar = this;
     TUnk7F076068 oCallback(pChar);
-    TVector4 vForward = pChar->Unk7F084050();
-    vForward.Multiply(vForward, 0.5f);
-    TVector4 vSearch(pChar->m_vTranslation.x + vForward.x,
-                     pChar->m_vTranslation.y + vForward.y,
-                     pChar->m_vTranslation.z + vForward.z,
-                     pChar->m_vTranslation.w);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &vSearch, &uiCount, &oCallback, 0, 0x1F4, 0, 0.95f);
-    TUINT32 i = 0;
-    while (i < uiCount) {
-        ANTWorldEntity *pFound = apFound[i].m_pEntity;
-        if (pFound->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
-            TVector4 vTo(pFound->m_vTranslation.x - pChar->m_vTranslation.x,
-                         pFound->m_vTranslation.y - pChar->m_vUnk70.y,
-                         pFound->m_vTranslation.z - pChar->m_vUnk70.z,
-                         pFound->m_vTranslation.w);
-            TVector4 vDir(vTo.x, pChar->m_vUnk70.y - pChar->m_vUnk70.y, vTo.z, vTo.w);
+    AEntityHashResult *pResults;
+    {
+        AEntityHash *pHash = AEntityHash::ms_pSingleton;
+        TVector4 vSearch = GetTranslation() + pChar->Unk7F084050() * 0.5f;
+        pResults = pHash->Unk7F075B94(&vSearch, &uiCount, &oCallback, 0, 0x1F4, 0, 0.95f);
+    }
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (pResults[i].m_pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
+            ANTWorldEntity *pFound = pResults[i].m_pEntity;
+            vTo = pFound->m_vTranslation;
+            vDir = vTo - GetTranslation();
+            TFLOAT fHeight = vDir.y;
             vDir.NormaliseXZ();
-            TVector4 vFace = pChar->Unk7F084050();
+            vFace = pChar->Unk7F084050();
             vFace.NormaliseXZ();
-            TFLOAT fAngle = vFace.GetAngleBetweenVector(vDir);
-            if (fAngle <= 0.872664f && apFound[i].m_fUnk04 <= 0.2f) {
-                TVector4 vPush(apFound[i].m_fUnk04, vDir.y, vDir.z, vDir.w);
+            if (!(vFace.GetAngleBetweenVector(vDir) >= 0.87266469f) && !(fHeight >= 0.2f)) {
+                TVector4 vPush = mHand.GetTranslation();
                 if (pFound->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-                    AShield *pShield = static_cast<APlayerEntity *>(pFound)->Unk7F0A5660();
-                    if (pShield->Unk7F084688() != TTRUE)
-                        pShield->Unk7F084650(static_cast<TObject *>(this), 0x4A, &vPush);
+                    if (static_cast<APlayerEntity *>(pFound)->Unk7F0A5660()->Unk7F1ED4DC())
+                        static_cast<APlayerEntity *>(pFound)->Unk7F0A5660()->Unk7F084650(static_cast<TObject *>(this), 0x4A, &vPush);
+                    pFound->Unk7F084650(static_cast<TObject *>(this), 0x4A, &vPush);
                 }
-                pFound->Unk7F084650(static_cast<TObject *>(this), 0x4A, &vPush);
             }
         }
-        i++;
     }
 }
 
