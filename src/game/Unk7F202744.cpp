@@ -3312,7 +3312,7 @@ void TUnk7F214FF0::Unk13(TFLOAT a_fUnk)
     m_pFrame->Unk13(a_fUnk);
 }
 
-// Two colours the message box's set-up (fn_7F215C34) copies: the text's
+// Two colours the message box's set-up (Unk7F215C34) copies: the text's
 // and the background's. TColor has a constructor, so the unit's static
 // initialiser sets them.
 TColor lbl_80197508 __asm__("lbl_80197508") = 0x00FF00FF;
@@ -3345,6 +3345,58 @@ void TUnk7F215A70::Unk7F215B94()
     m_oFrame.m_oCorner1.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalcorner");
     m_oFrame.m_oCorner2.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalcorner");
     m_oFrame.m_oCorner3.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalcorner");
+}
+
+void TUnk7F215A70::Unk7F215C34(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TINT a_iUnk)
+{
+    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    TFLOAT fWidth, fHeight;
+    pRoot->GetDimensions(fWidth, fHeight);
+    m_fWidth = fWidth * TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk28;
+
+    m_pTitle = new TUnk7F038DD8();
+    m_pTitle->Unk7F038E74(m_pFont2C4, a_wszTitle, m_fWidth);
+    m_pTitle->SetEnabled(TTRUE);
+    m_pText = new TUnk7F038DD8();
+    m_pText->Unk7F038E74(m_pFont2C8, a_wszText, m_fWidth);
+    m_pText->SetEnabled(TTRUE);
+
+    SetColours(lbl_80197508, lbl_8019750C);
+
+    if (a_iUnk == 5) {
+        m_pTitle->RemoveFromParent();
+        m_pTitle->SetAttachment(0, 1);
+        m_pText->RemoveFromParent();
+        m_pText->SetAttachment(0, 6);
+        Unk7F217B64();
+    }
+
+    Unk7F2167FC(&m_oFrame.m_oBack);
+    Unk7F216604(&m_oFrame.m_oBar0);
+    Unk7F216604(&m_oFrame.m_oBar1);
+    Unk7F216604(&m_oFrame.m_oBar2);
+    Unk7F216604(&m_oFrame.m_oBar3);
+    Unk7F216604(&m_oFrame.m_oCorner0);
+    Unk7F216604(&m_oFrame.m_oCorner1);
+    Unk7F216604(&m_oFrame.m_oCorner2);
+    Unk7F216604(&m_oFrame.m_oCorner3);
+    Unk7F2168E8();
+
+    Unk7F2172EC(m_oFrame.m_oBack);
+    Unk7F21728C(m_oFrame.m_oBar1);
+    Unk7F21728C(m_oFrame.m_oBar0);
+    Unk7F21728C(m_oFrame.m_oBar2);
+    Unk7F21728C(m_oFrame.m_oBar3);
+    Unk7F21728C(m_oFrame.m_oCorner0);
+    Unk7F21728C(m_oFrame.m_oCorner1);
+    Unk7F21728C(m_oFrame.m_oCorner2);
+    Unk7F21728C(m_oFrame.m_oCorner3);
+
+    pRoot->AddChildTail(m_pTitle);
+    pRoot->AddChildTail(m_pText);
+    m_pTitle->m_uiUnk44 = 9;
+    m_pText->m_uiUnk44 = 9;
+    Unk7F216430(TFALSE);
 }
 
 void TUnk7F215A70::SetVisible(TBOOL a_bVisible)
@@ -3464,6 +3516,70 @@ void TUnk7F215A70::Unk7F2172EC(TUnk7F215A70Back a_oBack)
         a_oBack.m_pElement->Unk7F2AC944(a_oBack.m_vUnk0C.x, a_oBack.m_vUnk0C.y, a_oBack.m_fUnk08);
 }
 
+void TUnk7F215A70::Unk7F217324(const TWCHAR *a_wszText)
+{
+    if (m_pText && m_pFont2C8) {
+        m_pText->GetText()->SetText(a_wszText);
+        m_pText->GetText()->SetColour(m_uiTextColour);
+        m_pText->GetText()->SetFixedSize(0, m_pFont2C8->GetWidth(a_wszText, 1.0f), 0.0f);
+    }
+}
+
+void TUnk7F215A70::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
+{
+    if (!m_pTitle || !m_pFont2C4)
+        return;
+
+    m_pTitle->GetText()->SetText(a_wszText);
+    Unk7F217324(TS16_LITERAL("\000h\000e\000l\000l\000o\000:\000"));
+
+    TUnk8019565C30 *pHud = TUnk8019565C::ms_pSingleton->m_pUnk30;
+    TFLOAT fScreenWidth, fScreenHeight;
+    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    m_fUnk2F4 = 50.0f;
+
+    switch (a_iPriority) {
+        case 0:
+            m_oFrame.m_oBack.m_uiUnk38 = ((TINT)(pHud->m_fUnk30 * 255.0f) << 24) | ((TINT)(pHud->m_fUnk34 * 255.0f) << 16) |
+                                         ((TINT)(pHud->m_fUnk38 * 255.0f) << 8) | 0xFF;
+            break;
+        case 1: {
+            m_oFrame.m_oBack.m_uiUnk38 = ((TINT)(pHud->m_fUnk48 * 255.0f) << 24) | ((TINT)(pHud->m_fUnk4C * 255.0f) << 16) |
+                                         ((TINT)(pHud->m_fUnk50 * 255.0f) << 8) | 0xFF;
+            TFLOAT fWidth, fHeight;
+            m_pTitle->GetDimensions(fWidth, fHeight);
+            m_fUnk2F4 = fScreenHeight * 0.5f - fHeight * 0.5f - TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk1C;
+            break;
+        }
+        case -2000:
+        case -1000:
+        case 2:
+        case 400:
+        case 500:
+            m_oFrame.m_oBack.m_uiUnk38 = ((TINT)(pHud->m_fUnk3C * 255.0f) << 24) | ((TINT)(pHud->m_fUnk40 * 255.0f) << 16) |
+                                         ((TINT)(pHud->m_fUnk44 * 255.0f) << 8) | 0xFF;
+            break;
+        default:
+            m_oFrame.m_oBack.m_uiUnk38 = ((TINT)(pHud->m_fUnk3C * 255.0f) << 24) | ((TINT)(pHud->m_fUnk40 * 255.0f) << 16) |
+                                         ((TINT)(pHud->m_fUnk44 * 255.0f) << 8) | 0xFF;
+            break;
+    }
+
+    m_oFrame.m_oBack.m_pElement->SetColour(m_oFrame.m_oBack.m_uiUnk38);
+    Unk7F217B64();
+    Unk7F2168E8();
+
+    Unk7F2172EC(m_oFrame.m_oBack);
+    Unk7F21728C(m_oFrame.m_oBar1);
+    Unk7F21728C(m_oFrame.m_oBar0);
+    Unk7F21728C(m_oFrame.m_oBar2);
+    Unk7F21728C(m_oFrame.m_oBar3);
+    Unk7F21728C(m_oFrame.m_oCorner0);
+    Unk7F21728C(m_oFrame.m_oCorner1);
+    Unk7F21728C(m_oFrame.m_oCorner2);
+    Unk7F21728C(m_oFrame.m_oCorner3);
+}
+
 void TUnk7F215A70::Unk7F217B1C(TUnk7F215A70Piece &a_rPiece)
 {
     if (a_rPiece.m_iUnk14 == 0)
@@ -3496,6 +3612,31 @@ TBOOL TUnk7F215A70::OnAttach()
     return TTRUE;
 }
 
+// Takes an element off the screen and deletes it.
+#define TUNK7F215A70_DELETE(ELEMENT)      \
+    if (ELEMENT) {                        \
+        (ELEMENT)->RemoveFromParent();    \
+        delete (ELEMENT);                 \
+        (ELEMENT) = TNULL;                \
+    }
+
+void TUnk7F215A70::OnDetach()
+{
+    TUNK7F215A70_DELETE(m_oFrame.m_oBack.m_pElement);
+    TUNK7F215A70_DELETE(m_oFrame.m_oBar0.m_pElement);
+    TUNK7F215A70_DELETE(m_oFrame.m_oBar1.m_pElement);
+    TUNK7F215A70_DELETE(m_oFrame.m_oBar2.m_pElement);
+    TUNK7F215A70_DELETE(m_oFrame.m_oBar3.m_pElement);
+    TUNK7F215A70_DELETE(m_oFrame.m_oCorner0.m_pElement);
+    TUNK7F215A70_DELETE(m_oFrame.m_oCorner1.m_pElement);
+    TUNK7F215A70_DELETE(m_oFrame.m_oCorner2.m_pElement);
+    TUNK7F215A70_DELETE(m_oFrame.m_oCorner3.m_pElement);
+    TUNK7F215A70_DELETE(m_pTitle);
+    TUNK7F215A70_DELETE(m_pText);
+}
+
+#undef TUNK7F215A70_DELETE
+
 TBOOL TUnk7F215A70::Show()
 {
     TUnk801956D8_4 *pScreen = TUnk801956D8::ms_pSingleton->m_pUnk4;
@@ -3518,4 +3659,11 @@ TBOOL TUnk7F215A70::Unk7F218058(void *a_pCaller, void *a_pOwner, void *a_pData)
 TBOOL TUnk7F215A70::Unk7F218078(void *a_pOwner, void *a_pData)
 {
     return TTRUE;
+}
+
+// Defined after its users, so they call it and it is written out of line
+// after the static initialiser (0x7F2180E8).
+inline TUnk7F215A70Back::TUnk7F215A70Back(const TUnk7F215A70Back &a_rOther)
+{
+    *this = a_rOther;
 }

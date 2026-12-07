@@ -65,8 +65,8 @@ struct TUnk7F215A70Piece {
 };
 
 // The message box's background (0x54 bytes): the same fields for a plain
-// GUI element ("textboxback"), and two more. Its operator= comes after the
-// copy constructor, so the copies call it (fn_7F2180E8, written out of line
+// GUI element ("textboxback"), and two more. Its copy constructor is
+// defined after its users, so they call it (0x7F2180E8, written out of line
 // after the unit's static initialiser).
 struct TUnk7F215A70Back {
     TUnk7F215A70Back() : m_pElement(TNULL), m_pSection(TNULL), m_fUnk08(0.0f)
@@ -82,7 +82,6 @@ struct TUnk7F215A70Back {
         m_vUnk48 = TVector2::VEC_ZERO;
         m_fUnk50 = 0.0f;
     }
-    TUnk7F215A70Back(const TUnk7F215A70Back &a_rOther) { *this = a_rOther; }
     TUnk7F215A70Back &operator=(const TUnk7F215A70Back &a_rOther)
     {
         m_pElement = a_rOther.m_pElement;
@@ -101,6 +100,8 @@ struct TUnk7F215A70Back {
         m_fUnk50 = a_rOther.m_fUnk50;
         return *this;
     }
+    // Defined at the end of game/Unk7F202744.cpp, after its users.
+    TUnk7F215A70Back(const TUnk7F215A70Back &a_rOther);
 
     TUnk7F2AE338 *m_pElement;  // 0x00
     TUnk7F2AECAC *m_pSection;  // 0x04
@@ -140,33 +141,36 @@ public:
     TUnk7F215A70() __asm__("fn_7F215A70");
     virtual ~TUnk7F215A70();
 
-    virtual TBOOL OnAttach() __asm__("fn_7F217C80");
-    virtual void OnDetach() __asm__("fn_7F217C88");
-    virtual TBOOL Show() __asm__("fn_7F217FC8");
-    virtual void Hide() __asm__("fn_7F218020");
-    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F217C7C");
+    virtual TBOOL OnAttach();
+    virtual void OnDetach();
+    virtual TBOOL Show();
+    virtual void Hide();
+    virtual void Update(TFLOAT a_fDeltaTime);
 
     // Gets the frame's texture sections.
-    void Unk7F215B94() __asm__("fn_7F215B94");
+    void Unk7F215B94();
     // Builds the box: the title, the text, the background and the frame.
-    void Unk7F215C34(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TINT a_iUnk) __asm__("fn_7F215C34");
-    void SetVisible(TBOOL a_bVisible) __asm__("fn_7F216390");
-    void Unk7F216430(TBOOL a_bVisible) __asm__("fn_7F216430");
+    void Unk7F215C34(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TINT a_iUnk);
+    // The text's and the background's colours (inline; the unit that has
+    // the vtable would otherwise write a copy of it).
+    void SetColours(TColor a_oText, TColor a_oBack) TSTRIPPED;
+    void SetVisible(TBOOL a_bVisible);
+    void Unk7F216430(TBOOL a_bVisible);
     void Unk7F216604(TUnk7F215A70Piece *a_pPiece) __asm__("fn_7F216604");
     void Unk7F2167FC(TUnk7F215A70Back *a_pBack) __asm__("fn_7F2167FC");
     void Unk7F2168E8() __asm__("fn_7F2168E8");
-    void Unk7F21712C(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale) __asm__("fn_7F21712C");
-    void Unk7F2171B4(TUnk7F215A70Piece a_oPiece) __asm__("fn_7F2171B4");
-    void Unk7F217220(TUnk7F215A70Back a_oBack) __asm__("fn_7F217220");
-    void Unk7F21728C(TUnk7F215A70Piece a_oPiece) __asm__("fn_7F21728C");
-    void Unk7F2172EC(TUnk7F215A70Back a_oBack) __asm__("fn_7F2172EC");
-    void Unk7F217324(const TWCHAR *a_wszText) __asm__("fn_7F217324");
-    void SetText(const TWCHAR *a_wszText, TINT a_iPriority) __asm__("fn_7F2173A8");
-    void Unk7F217B1C(TUnk7F215A70Piece &a_rPiece) __asm__("fn_7F217B1C");
-    void Unk7F217B64() __asm__("fn_7F217B64");
+    void Unk7F21712C(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale);
+    void Unk7F2171B4(TUnk7F215A70Piece a_oPiece);
+    void Unk7F217220(TUnk7F215A70Back a_oBack);
+    void Unk7F21728C(TUnk7F215A70Piece a_oPiece);
+    void Unk7F2172EC(TUnk7F215A70Back a_oBack);
+    void Unk7F217324(const TWCHAR *a_wszText);
+    void SetText(const TWCHAR *a_wszText, TINT a_iPriority);
+    void Unk7F217B1C(TUnk7F215A70Piece &a_rPiece);
+    void Unk7F217B64();
 
-    static TBOOL Unk7F218058(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F218058");
-    TBOOL Unk7F218078(void *a_pOwner, void *a_pData) __asm__("fn_7F218078");
+    static TBOOL Unk7F218058(void *a_pCaller, void *a_pOwner, void *a_pData);
+    TBOOL Unk7F218078(void *a_pOwner, void *a_pData);
 
     TGenericListener m_oListener;   // 0x18
     TINT m_iUnk2C;                  // 0x2C: what SetVisible was last given
@@ -185,5 +189,11 @@ public:
     TFLOAT m_fWidth;                // 0x2F0
     TFLOAT m_fUnk2F4;               // 0x2F4
 };
+
+inline void TUnk7F215A70::SetColours(TColor a_oText, TColor a_oBack)
+{
+    m_uiTextColour = a_oText.m_uiValue;
+    m_oFrame.m_oBack.m_uiUnk38 = a_oBack.m_uiValue;
+}
 
 #endif

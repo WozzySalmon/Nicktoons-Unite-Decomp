@@ -290,7 +290,13 @@ public:
     // 0x20..0x28: the save-slot title colour; 0x28 is also the message
     // box's width as a share of the screen's.
     TFLOAT m_fUnk20, m_fUnk24, m_fUnk28;
-    TUINT8 m_aUnk2C[0x2C];
+    TUINT8 m_aUnk2C[4];
+    // The message box's background colours (red, green, blue), picked by
+    // the message's priority: 0x30 for 0, 0x48 for 1, 0x3C for the others.
+    TFLOAT m_fUnk30, m_fUnk34, m_fUnk38;
+    TFLOAT m_fUnk3C, m_fUnk40, m_fUnk44;
+    TFLOAT m_fUnk48, m_fUnk4C, m_fUnk50;
+    TUINT8 m_aUnk54[4];
     TFLOAT m_fUnk58; // 0x58: the message time AActorBoxGhost uses
     TFLOAT m_fUnk5C; // 0x5C: how long APropTriggerText shows its message
     TUINT8 m_aUnk60[4]; // 0x60

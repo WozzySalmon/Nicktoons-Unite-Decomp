@@ -13,36 +13,12 @@
 #include "game/TUnk80195D14.h"
 #include "game/TUnk7F0154C0.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F038C88.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/TUnk7F215A70.h"
 
 // The classes AGameState uses, named after their constructors or their
 // instance pointers, with only what it uses.
-
-// The rectangle over the screen (0xC8 bytes).
-class TUnk7F038C88 : public TUnk7F038B90 {
-public:
-    TUnk7F038C88() __asm__("__12TUnk7F038C88");
-    // Not virtual (the rectangle's slot 6 is the base's), so not named
-    // SetDimensions: that would override the base's virtual one.
-    void Unk7F038D1C(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetSize__12TUnk7F038C88ff");
-
-    TUINT8 m_aUnk58[0x3C];
-    TUINT32 m_uiColour; // 0x94
-    TUINT8 m_aUnk98[0x30];
-};
-
-#include "game/ALetterBoxHudElement.h"
-
-// The message box (0x2F8 bytes).
-class TUnk7F215A70 : public TObject {
-public:
-    TUnk7F215A70() __asm__("fn_7F215A70");
-    virtual ~TUnk7F215A70();
-    void Unk7F215C34(const TWCHAR *a_wszUnk1, const TWCHAR *a_wszUnk2, TINT a_iUnk) __asm__("fn_7F215C34");
-    void SetVisible(TBOOL a_bVisible) __asm__("fn_7F216390");
-    void SetText(const TWCHAR *a_wszText, TINT a_iPriority) __asm__("fn_7F2173A8");
-
-    TUINT8 m_aUnk04[0x2F8 - 0x4];
-};
 
 // The input map manager (AApplication.cpp's TUnk801956AC).
 class TUnk801956AC {
@@ -200,7 +176,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
         }
 
         if (m_pRectangle)
-            m_pRectangle->m_uiColour = s_aColours[m_iColourIndex].m_uiValue;
+            m_pRectangle->m_oPicture.m_iUnk3C = s_aColours[m_iColourIndex].m_uiValue;
     }
 
     return TTRUE;
@@ -258,10 +234,10 @@ void AGameState::OnInsertion()
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
 
     m_pRectangle = new TUnk7F038C88();
-    m_pRectangle->Unk7F038D1C(fWidth, fHeight);
+    m_pRectangle->SetSize(fWidth, fHeight);
     // One expression: the original loads the pointer once for both.
     m_pRectangle->m_iUnk30 = m_pRectangle->m_iUnk2C = 4;
-    m_pRectangle->m_uiColour = 0;
+    m_pRectangle->m_oPicture.m_iUnk3C = 0;
     m_pRectangle->SetEnabled(TFALSE);
     m_pRectangle->m_uiFlags &= ~1;
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pRectangle);
