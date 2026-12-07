@@ -307,6 +307,3 @@ void AShield::Unk7F1ED36C()
     Unk7F084118(v);
 }
 
-inline void AShield::Unk7F1ED4CC(TINT a_iUnk) { m_iUnk164 = a_iUnk; }
-inline TINT AShield::Unk7F1ED4D4() { return m_iUnk164; }
-inline TBOOL AShield::Unk7F1ED4DC() { return m_iUnk15C; }

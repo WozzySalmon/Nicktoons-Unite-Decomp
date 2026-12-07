@@ -18681,3 +18681,12 @@ copies differ and are not merged (75-85 instructions).
   is set and the target passes slot 52 with `m_iUnk2B4 == 0`, and slot 45
   is 0. The draft's flag logic was different. Left: the original hoists the
   two class-address high halves and `pChar + 0x18` into saved registers.
+- ADoomsdayTrooper: slot 20 `Unk7F083414`, `Unk7F08048C` and slot 154
+  `Unk7F0BDF80` verified. Slot 20 calls the member shield's slot 86
+  (`m_oShield.Unk7F1ED4DC()`), which the original inlines: AShield's three
+  small accessors (slots 84-86) are now inline definitions after the class
+  in AShield.h (AShield's unit still emits them last; no other unit emits a
+  copy). `Unk7F08048C` makes the virtual calls on `this` (slot 95 with 9,
+  then slot 25 with 0x23, -1); the draft passed 0 and called AEnemy's slot
+  25 directly. Slot 154 starts from AEnemy's result and a switch on slot 24
+  (0x23/0x2C clear it, 0x24/0x25 give `Unk7F0D0C60() ^ 1`).

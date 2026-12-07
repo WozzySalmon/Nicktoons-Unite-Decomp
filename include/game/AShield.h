@@ -68,4 +68,11 @@ public:
     TUnk7F022F6C *m_pAnimation;  // 0x17C: the named animation
 };
 
+// Inline in the header: ADoomsdayTrooper's slot 20 calls slot 86 on its
+// member shield and the original inlines it there. The out-of-line copies
+// come last in AShield's unit.
+inline void AShield::Unk7F1ED4CC(TINT a_iUnk) { m_iUnk164 = a_iUnk; }
+inline TINT AShield::Unk7F1ED4D4() { return m_iUnk164; }
+inline TBOOL AShield::Unk7F1ED4DC() { return m_iUnk15C; }
+
 #endif

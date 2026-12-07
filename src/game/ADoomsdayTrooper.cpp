@@ -265,7 +265,7 @@ void ADoomsdayTrooper::Unk7F082B5C(TFLOAT a_fDeltaTime)
 void ADoomsdayTrooper::Unk7F083414(void *a_pUnk, TINT a_iCount)
 {
     AEnemy::Unk7F083414(a_pUnk, a_iCount);
-    if (m_oShield.m_iUnk15C != 0)
+    if (m_oShield.Unk7F1ED4DC())
         m_oShield.Unk7F083C50();
 }
 
@@ -592,8 +592,8 @@ void ADoomsdayTrooper::Unk7F0C0818()
 
 void ADoomsdayTrooper::Unk7F08048C()
 {
-    static_cast<ANTCharEntity *>(this)->Unk7F0803DC(0);
-    AEnemy::Unk7F084810(0x23, -1.0f);
+    Unk7F0803DC(9);
+    Unk7F084810(0x23, -1.0f);
 }
 
 void ADoomsdayTrooper::Unk7F080490(TINT a_iUnk)
@@ -707,18 +707,18 @@ TINT ADoomsdayTrooper::Unk7F0D0C68()
 
 TBOOL ADoomsdayTrooper::Unk7F0BDF80(TINT a_iKind)
 {
-    TBOOL bResult = TFALSE;
-    AEnemy::Unk7F0BDF80(a_iKind);
+    TBOOL bResult = AEnemy::Unk7F0BDF80(a_iKind);
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (pChar->m_iUnk2B4 == 0) {
-        TINT iState = Unk7F084624();
-        if (iState <= 0x25) {
-            if (iState >= 0x24)
-                bResult = Unk7F0D0C60() ^ 1;
-            else if (iState == 0x23)
-                bResult = TFALSE;
-        } else if (iState == 0x2C) {
+        switch (Unk7F084624()) {
+        case 0x23:
+        case 0x2C:
             bResult = TFALSE;
+            break;
+        case 0x24:
+        case 0x25:
+            bResult = Unk7F0D0C60() ^ 1;
+            break;
         }
     }
     return bResult;
