@@ -7,6 +7,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAINavigator.h"
 #include "game/AAIBehaviour.h"
+#include "game/APlayerBehaviour.h"
 #include "game/AEntityHash.h"
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointFrame.h"
@@ -620,69 +621,72 @@ void AWalker::Unk7F0F4DA8()
     }
 }
 
+static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
+
 void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == TTRUE)
+    if (ASSeqController::ms_pSingleton->Unk7F23AC40() == TTRUE)
         return;
 
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    AAnimatableObject *pAnim = pChar->m_pAnimD0;
-    if (pAnim->Unk7F020E64(lbl_80196F7C) == 0)
-        pAnim->PlayAnimation(lbl_80196F7C);
-
-    if (pChar->Unk7F084624() == 2) {
+    if (m_pAnimD0->Unk7F020E64(lbl_80196F7C) == 0)
+        m_pAnimD0->PlayAnimation(lbl_80196F7C);
+    ANTCharEntity *pChar = this;
+    if (Unk7F084624() == 2) {
         if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
-            if (pAnim->Unk7F020E64(lbl_801970A0) == 0)
-                pAnim->PlayAnimation(lbl_801970A0);
-            TFLOAT fMax = 4.0f;
-            TFLOAT fMin = 2.5f;
-            m_fUnkA7C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
-        } else if (pAnim->Unk7F020E64(lbl_801970A0) == 0 && pAnim->Unk7F020E64(lbl_801970A8) == 0) {
-            pAnim->PlayAnimation(lbl_801970A8);
+            if (!(m_fUnkA7C >= 0.0f)) {
+                if (m_pAnimD0->Unk7F020E64(lbl_801970A0) == 0)
+                    m_pAnimD0->PlayAnimation(lbl_801970A0);
+                m_fUnkA7C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(2.5f, 4.0f);
+            } else if (m_pAnimD0->Unk7F020E64(lbl_801970A0) == 0 && m_pAnimD0->Unk7F020E64(lbl_801970A8) == 0) {
+                m_pAnimD0->PlayAnimation(lbl_801970A8);
+            }
+        } else if (m_pAnimD0->Unk7F020E64(lbl_801970A8) == 0) {
+            m_pAnimD0->PlayAnimation(lbl_801970A8);
         }
-    } else if (pAnim->Unk7F020E64(lbl_801970A8) == 0) {
-        pAnim->PlayAnimation(lbl_801970A8);
     }
 
-    AMotorComponent *pMotor = pChar->m_oComponents.m_pMotor;
-    TFLOAT fSpeed = 1.0f;
-    if (pMotor->Unk7F0BB178() != 0) {
-        TVector4 vFace = pChar->Unk7F084050();
-        TUnk7F0247A4 *pSet = &pAnim->m_oUnk18;
-        TUnk7F02496C *pAnim2 = pSet->Unk7F024B3C(pSet->m_llAnimRefs, lbl_80196F7C);
-        if (pAnim2 == TNULL)
-            pAnim2 = pSet->Unk7F024B3C(pSet->m_llOverlayAnimRefs, lbl_80196F7C);
+    // The walk speed follows the turn towards the behaviour's target.
+    TFLOAT fSpeed;
+    if (m_oComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
         TVector4 vTarget;
-        pMotor->Unk7F0BB168();
-        vTarget = vTarget - pChar->m_vUnk70;
-        TVector4 vDir(vTarget.x, vTarget.y - pChar->m_vUnk70.y, vTarget.z, vTarget.w);
+        TVector4 vDir;
+        TVector4 vFace;
+        TVector4 vCross;
+        vFace = pChar->Unk7F084050();
+        m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+        vDir = vTarget - GetTranslation();
         vDir.NormaliseXZ();
         TFLOAT fAngle = vFace.GetAngleBetweenVector(vDir);
-        TVector4 vCross;
         vCross.CrossProduct(vDir, vFace);
-        if (vCross.y < 0.0f) {
-            TFLOAT fLimit = 0.5f * (120.0f * 0.017453294f);
-            if (fAngle > fLimit)
+        if (!(vCross.y <= 0.0f)) {
+            TFLOAT fLimit = DegreesToRadians(120.0f);
+            if (!(fAngle >= fLimit * 0.5f))
                 fSpeed = 0.5f - fAngle / fLimit;
             else
-                fSpeed = 1.0f;
+                fSpeed = 0.0f;
         } else {
-            TFLOAT fLimit = 0.5f * (120.0f * 0.017453294f);
-            if (fAngle > fLimit)
+            TFLOAT fLimit = DegreesToRadians(120.0f);
+            if (!(fAngle >= fLimit * 0.5f))
                 fSpeed = fAngle / fLimit + 0.5f;
             else
                 fSpeed = 1.0f;
         }
-        TFLOAT fDist = TVector4::DistanceXZ(vTarget, pChar->m_vUnk70);
-        if (fDist < 6.0f)
-            fSpeed = 1.0f;
-        pAnim2->Unk7F024750(fSpeed);
+        // The original also tests the distance to the target against 6.0f
+        // here, with nothing left in the branch (the compare stays in the
+        // code; an empty if loses it).
+        if (TVector4::DistanceXZ(vTarget, GetTranslation()) < 6.0f) {
+        }
     } else {
         fSpeed = 1.0f;
     }
-    if (pChar->Unk7F084624() == 0x57 && pAnim->Unk7F020E64(lbl_801972D8) != 0)
-        pAnim->Unk7F021050(lbl_801972D8, 2.0f);
-    AEnemy::Unk7F07C86C(a_fDeltaTime);
+    AAnimatableObject *pAnim = m_pAnimD0;
+    TUnk7F02496C *pRef = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
+    if (pRef == TNULL)
+        pRef = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
+    pRef->Unk7F024750(fSpeed);
+    if (Unk7F084624() == 0x57 && m_pAnimD0->Unk7F020E64(lbl_801972D8) != 0)
+        m_pAnimD0->Unk7F021050(lbl_801972D8, 2.0f);
+    ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
 }
 
 void AWalker::Unk7F084690()

@@ -19163,3 +19163,14 @@ copies differ and are not merged (75-85 instructions).
   more out of the loop (16 saved GPRs to our 13). Loop-invariant hoisting
   in GCC 2.95 depends on the loop's size, so the original loop body may
   hold code we don't have.
+- AWalker slot 141 (`Unk7F07C86C`) rewritten from the original (269 vs
+  272). Fixes: the turn-speed block runs when the behaviour has a target
+  (slot 21) and reads it with slot 26 (`Unk7F1B7F84`), not the motor; the
+  speed is 0.0 (not 1.0) when the turn on the positive side is past the
+  limit; the animation-time draw happens only while `m_fUnkA7C < 0`. The
+  limit is `DegreesToRadians(120.0f)` (an inline, so the product is
+  computed at run time) and the behaviour comes through
+  `m_oComponents.GetBehaviour()` (keeps `&m_oComponents` in a register).
+  Left: the original keeps a dead `fcmpu` of the target distance against
+  6.0f (a branch whose body was removed); an empty `if` drops the compare,
+  and so do `fSpeed = fSpeed` or a dead local store.
