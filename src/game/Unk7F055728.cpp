@@ -1760,7 +1760,7 @@ TString8 *AModelInstance::Unk7F05BBD0()
 // Shows or hides the model and tells the listeners (events 2 and 3).
 void AModelInstance::Unk7F05C010(TINT a_iUnk)
 {
-    if (a_iUnk == 1 && !(m_uiUnk14 & 1)) {
+    if (a_iUnk == 1 && (m_uiUnk14 & 1) == 0) {
         TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)m_pUnk04;
         pObject->m_eFlags |= 1;
         TINT iEvent = 2;
@@ -2050,13 +2050,13 @@ static inline TModel *ModelOf(AModelInstance *a_pInstance)
 TBOOL AModelInstance::Unk7F05C628()
 {
     TMaterial *pMaterial = ModelOf(this)->m_LODs[0].ppMeshes[0]->m_pMaterial;
-    return pMaterial->GetClass()->IsA(&ASkinMaterial::ms_oClass);
+    return pMaterial->IsA(&ASkinMaterial::ms_oClass);
 }
 
 TINT AModelInstance::Unk7F05C5C4()
 {
     TMaterial *pMaterial = ModelOf(this)->m_LODs[0].ppMeshes[0]->m_pMaterial;
-    return pMaterial->GetClass()->IsA(&AFXMaterial::ms_oClass);
+    return pMaterial->IsA(&AFXMaterial::ms_oClass);
 }
 
 // Sets the blend mode of every material of the model (0 for the lit ones
@@ -2068,11 +2068,11 @@ void AModelInstance::Unk7F05C68C()
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
-            if (pMaterial->GetClass()->IsA(&ASkinMaterial::ms_oClass) ||
-                pMaterial->GetClass()->IsA(&AWorldMaterial::ms_oClass) ||
-                pMaterial->GetClass()->IsA(&ANTWorldMaterial::ms_oClass)) {
+            if (pMaterial->IsA(&ASkinMaterial::ms_oClass) ||
+                pMaterial->IsA(&AWorldMaterial::ms_oClass) ||
+                pMaterial->IsA(&ANTWorldMaterial::ms_oClass)) {
                 ((AWorldMaterial *)pMaterial)->SetBlendMode(0);
-            } else if (pMaterial->GetClass()->IsA(&AFXMaterial::ms_oClass)) {
+            } else if (pMaterial->IsA(&AFXMaterial::ms_oClass)) {
                 ((AFXMaterial *)pMaterial)->SetBlendMode(0);
             }
         }
@@ -2086,19 +2086,14 @@ void AModelInstance::Unk7F05C808()
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
-            TINT iMode;
-            if (pMaterial->GetClass()->IsA(&ASkinMaterial::ms_oClass)) {
-                iMode = 1;
-            } else if (pMaterial->GetClass()->IsA(&AWorldMaterial::ms_oClass)) {
-                iMode = 2;
-            } else if (pMaterial->GetClass()->IsA(&ANTWorldMaterial::ms_oClass)) {
-                iMode = 1;
-            } else {
-                if (pMaterial->GetClass()->IsA(&AFXMaterial::ms_oClass))
-                    ((AFXMaterial *)pMaterial)->SetBlendMode(1);
-                continue;
-            }
-            ((AWorldMaterial *)pMaterial)->SetBlendMode(iMode);
+            if (pMaterial->IsA(&ASkinMaterial::ms_oClass))
+                ((ASkinMaterial *)pMaterial)->SetBlendMode(1);
+            else if (pMaterial->IsA(&AWorldMaterial::ms_oClass))
+                ((AWorldMaterial *)pMaterial)->SetBlendMode(2);
+            else if (pMaterial->IsA(&ANTWorldMaterial::ms_oClass))
+                ((ANTWorldMaterial *)pMaterial)->SetBlendMode(1);
+            else if (pMaterial->IsA(&AFXMaterial::ms_oClass))
+                ((AFXMaterial *)pMaterial)->SetBlendMode(1);
         }
     }
 }
@@ -2163,19 +2158,14 @@ void AModelInstance::Unk7F05CBEC()
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
-            TINT iMode;
-            if (pMaterial->GetClass()->IsA(&ASkinMaterial::ms_oClass)) {
-                iMode = 5;
-            } else if (pMaterial->GetClass()->IsA(&AWorldMaterial::ms_oClass)) {
-                iMode = 4;
-            } else if (pMaterial->GetClass()->IsA(&ANTWorldMaterial::ms_oClass)) {
-                iMode = 3;
-            } else {
-                if (pMaterial->GetClass()->IsA(&AFXMaterial::ms_oClass))
-                    ((AFXMaterial *)pMaterial)->SetBlendMode(4);
-                continue;
-            }
-            ((AWorldMaterial *)pMaterial)->SetBlendMode(iMode);
+            if (pMaterial->IsA(&ASkinMaterial::ms_oClass))
+                ((ASkinMaterial *)pMaterial)->SetBlendMode(5);
+            else if (pMaterial->IsA(&AWorldMaterial::ms_oClass))
+                ((AWorldMaterial *)pMaterial)->SetBlendMode(4);
+            else if (pMaterial->IsA(&ANTWorldMaterial::ms_oClass))
+                ((ANTWorldMaterial *)pMaterial)->SetBlendMode(3);
+            else if (pMaterial->IsA(&AFXMaterial::ms_oClass))
+                ((AFXMaterial *)pMaterial)->SetBlendMode(4);
         }
     }
 }
@@ -2188,11 +2178,11 @@ void AModelInstance::Unk7F05CD80(TINT a_iUnk)
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
-            if (pMaterial->GetClass()->IsA(&AFXMaterial::ms_oClass)) {
+            if (pMaterial->IsA(&AFXMaterial::ms_oClass)) {
                 ((AFXMaterial *)pMaterial)->m_iUnk4C = a_iUnk;
-            } else if (!pMaterial->GetClass()->IsA(&ASkinMaterial::ms_oClass)) {
-                if (!pMaterial->GetClass()->IsA(&AWorldMaterial::ms_oClass))
-                    pMaterial->GetClass()->IsA(&ANTWorldMaterial::ms_oClass);
+            } else if (!pMaterial->IsA(&ASkinMaterial::ms_oClass)) {
+                if (!pMaterial->IsA(&AWorldMaterial::ms_oClass))
+                    pMaterial->IsA(&ANTWorldMaterial::ms_oClass);
             }
         }
     }
@@ -2206,8 +2196,11 @@ void AModelInstance::Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2)
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMesh *pMesh = pLOD->ppMeshes[iMesh];
-            if (pMesh->GetClass()->IsA(&AFXMesh::ms_oClass) && ((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2] != TNULL)
-                ((AFXMaterialHAL *)a_iUnk1)->Unk7F050260(1, 0);
+            if (pMesh->IsA(&AFXMesh::ms_oClass)) {
+                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2];
+                if (pMaterial)
+                    pMaterial->Unk7F050260(a_iUnk1, 1);
+            }
         }
     }
 }
@@ -2219,8 +2212,11 @@ void AModelInstance::Unk7F05CFAC(TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFL
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMesh *pMesh = pLOD->ppMeshes[iMesh];
-            if (pMesh->GetClass()->IsA(&AFXMesh::ms_oClass) && ((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2] != TNULL)
-                ((AFXMaterialHAL *)a_iUnk1)->Unk7F050248(0, a_fUnk1, a_fUnk2);
+            if (pMesh->IsA(&AFXMesh::ms_oClass)) {
+                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2];
+                if (pMaterial)
+                    pMaterial->Unk7F050248(a_iUnk1, a_fUnk1, a_fUnk2);
+            }
         }
     }
 }
@@ -2235,7 +2231,7 @@ void AModelInstance::Unk7F05D0AC()
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
-            if (pMaterial->GetClass()->IsA(&ASkinMaterialHAL::ms_oClass))
+            if (pMaterial->IsA(&ASkinMaterialHAL::ms_oClass))
                 ((ASkinMaterialHAL *)pMaterial)->m_iUnk60 = 0;
         }
     }
@@ -2249,7 +2245,7 @@ void AModelInstance::Unk7F05D180()
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
-            if (pMaterial->GetClass()->IsA(&ASkinMaterialHAL::ms_oClass))
+            if (pMaterial->IsA(&ASkinMaterialHAL::ms_oClass))
                 ((ASkinMaterialHAL *)pMaterial)->m_iUnk60 = 1;
         }
     }
