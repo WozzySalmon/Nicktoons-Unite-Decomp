@@ -17,8 +17,6 @@
 #include "toshi/TMath.h"
 
 // Stand-ins defined here so that only this unit emits their strings.
-inline const TCHAR *ASandyBehaviourEscort::UnkStripped1() { return ""; }
-inline const TCHAR *ASandyBehaviourEscort::UnkStripped2() { return "Sandy"; }
 inline const TCHAR *ASandyBehaviourEscort::UnkStripped3() { return "[ERROR] %s is to long, needs to be less then %d characters\n"; }
 inline const TCHAR *ASandyBehaviourEscort::UnkStripped4() { return "TTextureFactoryHAL"; }
 inline const TCHAR *ASandyBehaviourEscort::UnkStripped5() { return "TTextureResourceHAL"; }

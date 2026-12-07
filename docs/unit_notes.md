@@ -19057,3 +19057,20 @@ copies differ and are not merged (75-85 instructions).
   - GetTranslation();` puts `vDiff` at `r1+8`, the call's return temporary
   at `r1+24` and `operator-`'s result at `r1+40`, as in the original.
   Renamed to `Unk7F1C7134__12TUnk80195D14` (constness unknown).
+
+### ASandy linked (Matching)
+- Ranges: `.rodata` 0x80059370-0x800599D0, `.bss` 0x80127530-0x80127584,
+  `.sdata` 0x80195A48-0x80195A50, `.sbss` 0x801973A0-0x801973A4. The word
+  at 0x80195A50 is not ASandy's (it goes with APlayerBehaviour's 0x54/0x58
+  group, used by Unk7F06A114).
+- `.rodata` order is `"bad_alloc"`, `""` + `"[ERROR]..."` (TRenderName.h,
+  the first header after `<new>`), `"Sandy"`, the TTexture strings. The
+  `"Sandy"` comes from `ASandy::Unk7F0A99A4` defined inline in `ASandy.h`
+  (after the other inlines there, which sets its place at the end of the
+  code); its string is written where the header is read. The units that
+  include `ASandy.h` (APatrick, ASandyBehaviourEscort) have `""` just
+  before `"Sandy"`, so `ASandy.h` also has a stripped `""` stand-in, and
+  their own `""`/`"Sandy"` stand-ins are gone.
+- The `{1, 0.1, 2.5, 9}` table of slot 126 is a function-local
+  `static const`: its place in `.rodata` is among that function's
+  constants, not at the end.

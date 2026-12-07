@@ -34,8 +34,6 @@ public:
 
     // Stand-ins for the removed inline members whose strings and constants
     // stay in the original's .rodata between "bad_alloc" and the vtable.
-    const TCHAR *UnkStripped1() TSTRIPPED;
-    const TCHAR *UnkStripped2() TSTRIPPED;
     const TCHAR *UnkStripped3() TSTRIPPED;
     const TCHAR *UnkStripped4() TSTRIPPED;
     const TCHAR *UnkStripped5() TSTRIPPED;

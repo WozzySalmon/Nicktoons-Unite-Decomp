@@ -953,7 +953,7 @@ config.libs = [
             Object(NonMatching, "game/ASyndicateGrunt.cpp"),
             Object(NonMatching, "game/APopper.cpp"),
             Object(NonMatching, "game/AFleabotBoss.cpp"),
-            Object(NonMatching, "game/ASandy.cpp"),
+            Object(Matching, "game/ASandy.cpp"),
             Object(NonMatching, "game/ACamera.cpp"),
             Object(NonMatching, "game/APlayerBehaviour.cpp"),
             Object(NonMatching, "game/ABob.cpp"),

@@ -892,6 +892,10 @@ game/ASandy.cpp:
 	.vmtext     start:0x7F0A87F4 end:0x7F0A9A08
 	.ctors      start:0x7F314AA8 end:0x7F314AAC
 	.dtors      start:0x7F31538C end:0x7F315390
+	.rodata     start:0x80059370 end:0x800599D0
+	.bss        start:0x80127530 end:0x80127584
+	.sdata      start:0x80195A48 end:0x80195A50
+	.sbss       start:0x801973A0 end:0x801973A4
 
 game/ATimmy.cpp:
 	.vmtext     start:0x7F0A9A08 end:0x7F0ADE48

@@ -39,6 +39,11 @@ public:
 
     TBOOL Unk7F0A95A0();
 
+    // Stand-in for a removed inline member: an empty string that is in
+    // .rodata before "Sandy" in every unit that includes this header
+    // (APatrick, ASandyBehaviourEscort).
+    const TCHAR *UnkStrippedEmpty() TSTRIPPED;
+
     TUnk7F21B410 *m_pUnk2F0;     // 0x2F0
     TINT m_iUnk2F4;              // 0x2F4
     TPString8 m_strUnk2F8;       // 0x2F8
@@ -52,5 +57,7 @@ public:
 inline TBOOL ASandy::Unk145() { return TTRUE; }
 inline TFLOAT ASandy::Unk7F07FAA4() { return (m_ucUnkB8 & 0x10) ? 8.0f : 30.0f; }
 inline TFLOAT ASandy::Unk7F07FAB0() { return (m_ucUnkB8 & 0x10) ? 16.0f : 50.0f; }
+inline const TCHAR *ASandy::UnkStrippedEmpty() { return ""; }
+inline const TCHAR *ASandy::Unk7F0A99A4() { return "Sandy"; }
 
 #endif

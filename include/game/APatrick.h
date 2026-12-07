@@ -30,8 +30,6 @@ public:
 
     // Stand-ins for inline members removed by the original linker: their
     // strings stay in this unit's .rodata in this order.
-    const TCHAR *UnkStrippedEmpty() TSTRIPPED;
-    const TCHAR *UnkStrippedSandy() TSTRIPPED;
     const TCHAR *UnkStrippedPatrickFace() TSTRIPPED;
     const TCHAR *UnkStrippedError() TSTRIPPED;
 
@@ -41,8 +39,6 @@ public:
     TUINT8 m_aUnk31C[0x4]; // 0x31C..0x31F
 };
 
-inline const TCHAR *APatrick::UnkStrippedEmpty() { return ""; }
-inline const TCHAR *APatrick::UnkStrippedSandy() { return "Sandy"; }
 inline const TCHAR *APatrick::UnkStrippedPatrickFace() { return "PatrickFace"; }
 inline const TCHAR *APatrick::UnkStrippedError() { return "[ERROR] %s is to long, needs to be less then %d characters\n"; }
 

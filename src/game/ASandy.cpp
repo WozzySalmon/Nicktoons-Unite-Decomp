@@ -1,6 +1,8 @@
 // Unit 0x7F0A87F4-0x7F0A9A08 (was game/Unk7F0A87F4.cpp): ASandy
 // (include/game/ASandy.h).
 
+#include <new>
+#include "toshi/TRenderName.h"
 #include "game/ASandy.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/ANTWorldEntity.h"
@@ -35,7 +37,6 @@
 #include "game/TUnk7F20E260.h"
 
 #include "toshi/TTextureFactory.h"
-#include <new>
 
 // The closest-node vector's Size() is copied out of line here.
 template <>
@@ -270,10 +271,9 @@ TBOOL ASandy::Unk7F0A946C()
     return TTRUE;
 }
 
-static const TFLOAT s_afUnk80059460[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
-
 void ASandy::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 {
+    static const TFLOAT s_afUnk80059460[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
     a_rOut = *(const TVector4 *)s_afUnk80059460;
 }
 
@@ -353,7 +353,3 @@ TINT T2Vector<AAINodeHash::NodeRef, AAINetwork::MAX_NODES>::Size() const
 {
     return m_iNumElements;
 }
-
-// Defined here, not in the header: APatrick's unit has its own "" before
-// "Sandy" in .rodata.
-inline const TCHAR *ASandy::Unk7F0A99A4() { return "Sandy"; }
