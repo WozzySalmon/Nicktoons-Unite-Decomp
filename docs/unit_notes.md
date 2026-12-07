@@ -18271,3 +18271,7 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 
 - `Unk7F1C0358`: the same timer test as ACrockerSchedule (`!(E8424() <= 0) && !(Unk7F0E8438() <= E8424())`, then `Unk7F1C0C58` in the case); 0xF and 0x43 pass their ids as constants. Case 0x43 copies the platform's target with a by-value getter (`APropPlatform::GetUnk1C0()`): a named local or an explicit `TVector4(...)` copy constructs through a pointer register instead of `r1` offsets.
 - Function order: ctor, `Unk8`, InitialiseClass, DeinitialiseClass, `Unk7F0D5D20`, slots 16/17, a stripped `-1.0f` stand-in, `Unk7F1C0B78`, `Unk7F1C0C58`, `Unk7F1C1D6C`.
+
+### game/AGhostRatSchedule.cpp: Unk7F1C0358 (NonMatching, 18 differ)
+
+- The original lays out case 0xF as: the timer test, the decrement, then falling into the 0x6C-0x6E body (`Unk7F1C0C58(a_iUnk)`), with 0xF's `AEnemySchedule::Unk7F1C0358` call placed after that body. Every natural form puts the AEnemySchedule call first (`beq` instead of `bne`). The only form found that matches puts the `case 0x6C/0x6D/0x6E:` labels inside 0xF's `if (Unk7F0E8424() == 0.0f) { ... }` block (a jump into the block), so it is left out under the no-unnatural-goto rule (/dev/shm candidate `gr5.cpp`, VERIFIED).
