@@ -17574,3 +17574,30 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - The switch on the operator token is in OPENBRACE, DOT, SEMI, EQUAL order;
   the line passed to AddCommentedProperty is read once (`iLine`) after the
   comment loop.
+
+### game/AGUIDisplayContext: DrawTexturePie (near-miss, 950 vs 944)
+
+- Written from OpenBarnyard's PGUITRDisplayContext::DrawTexturePie (the JPOG
+  version) with the Nicktoons differences: nothing is drawn when the
+  section's texture has no material; the centre has no -0.5 offset; the
+  texture coordinates are divided by the texture size (no reciprocals); the
+  shader call is the 13-float triangle (`Unk7F04AAFC`: three positions, the
+  depth, three UVs); the depth is `(TFLOAT)m_iDepth` read once.
+- PI is `lbl_801984C8` read from memory (`PI + PI`, `PI * 1.75f`...), not the
+  folded `TMath::PI`. Angle wraps are `if (!(a >= 0.0f)) a += 2.0f * PI`.
+- GetPieSide is `if (a >= PI*1.75f || !(a > PI*0.25f)) return 0; if (!(a >
+  PI*0.75f)) return 1; if (!(a > PI*1.25f)) return 2; return 3;` (matches).
+- The two side points come from one inline (`GetPieTriangle(side, from, to,
+  x0..y2)`): it wraps `from`, then `to`, then a `switch` sets the centre
+  (0, 0), the point at `to`, then the one at `from`. The calls are (start,
+  start corner), (end corner, end), (side corner, next corner) in the loop
+  and (start, end) for one side, with a special case the JPOG code lacks:
+  when both ends are on side 0 the end gets `+ 2 PI` (the switch folds to
+  case 0, which is why the original has a second copy of the render there).
+- The section's width and height are converted as unsigned 32-bit values
+  (the position as signed): `(TFLOAT)(TUINT32)uiWidth`.
+- Left: the original computes `fWidth * 0.5f` and adds it to the U/V origin
+  with separate `fmuls`/`fadds`; ours fuses them (`fmadds`, tried a half
+  variable, `/ 2.0f`, operand orders), which frees one float register, so
+  the depth stays in a register instead of being reloaded from 0x48 and
+  every register after it differs.
