@@ -266,13 +266,7 @@ void AJellyFish::Unk7F0D4780(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVe
 
 void AJellyFish::Unk7F0D48F4(TINT a_iUnk)
 {
-    if (a_iUnk == 0x2D) {
-        Unk7F0D4A00(s_strAJellyFishZap.m_oString);
-        return;
-    }
     switch (a_iUnk) {
-    case 0x2E: Unk7F0D4A00(s_strAJellyFishStunned.m_oString); break;
-    case 3: Unk7F0D4A00(s_strAJellyFishRecoil.m_oString); break;
     case 2:
         switch (m_iUnk264) {
         case 2: Unk7F0D4A00(s_strAJellyFishStunnedLp.m_oString); break;
@@ -280,8 +274,12 @@ void AJellyFish::Unk7F0D48F4(TINT a_iUnk)
         case 4: Unk7F0D4A00(s_strAJellyFishAwake2.m_oString); break;
         }
         break;
-    case 0x30: m_pAnimD0->PlayAnimation(s_strAJellyFishBounce.m_oString); break;
+    case 0x2F: Unk7F0D4A00(s_strAJellyFishAwake2.m_oString); break;
+    case 3: Unk7F0D4A00(s_strAJellyFishRecoil.m_oString); break;
+    case 0x2E: Unk7F0D4A00(s_strAJellyFishStunned.m_oString); break;
+    case 0x2D: Unk7F0D4A00(s_strAJellyFishZap.m_oString); break;
     case 0x31: Unk7F0D4A00(s_strAJellyFishWalk.m_oString); break;
+    case 0x30: m_pAnimD0->PlayAnimation(s_strAJellyFishBounce.m_oString); break;
     }
 }
 

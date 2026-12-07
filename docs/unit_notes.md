@@ -17837,3 +17837,10 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   written at the end of the unit, after the class name), and a stripped
   `StrippedNegOne()` returning -1.0f after `Unk7F1C0358` gives the unused
   -1.0f at 0x80065F4C.
+- `AJellyFish::Unk7F0D48F4` is one switch over {2, 0x2F, 3, 0x2E, 0x2D,
+  0x31, 0x30} (0x2D was an `if` before it): the missing `case 0x2F` plays
+  "Awake2" like the inner `case 4`, and GCC's cross-jumping merged the two
+  blocks, so its compare branches into the inner switch. Found by
+  compiling every one-extra-label variant and comparing the compare tree
+  (only 0x2F gives the original's); the label's position after `case 2`
+  gives the block order. VERIFIED.

@@ -1958,3 +1958,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `static const` table is written at the end of the unit's `.rodata` (after
   the class name string); an `extern const` one is written where it is
   defined.
+- **A switch branch that lands inside another case's code:** when a compare
+  (`blt`, `beq`) jumps into the body of a different case, GCC's
+  cross-jumping merged two identical bodies: look for a missing case that
+  does the same thing (AJellyFish's `case 0x2F` plays the same animation as
+  an inner `case 4`). To find a missing label, compile the switch with each
+  candidate extra value and compare the compare tree with the original's
+  (a small script over -5..0x60 takes one compile).
