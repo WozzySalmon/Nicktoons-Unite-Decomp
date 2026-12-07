@@ -74,100 +74,62 @@ void AJellyFishHarvester::InitialiseClass() {}
 void AJellyFishHarvester::DeinitialiseClass() {}
 
 AJellyFishHarvester::AJellyFishHarvester()
-    : AEnemyBoss(lbl_801970B4), m_vec480(&lbl_80197624, 4, 4)
+    : AEnemyBoss(lbl_801970B4)
+    , m_fUnk430(1.0f)
+    , m_fUnk434(0.0f)
+    , m_fUnk438(0.0f)
+    , m_fUnk43C(0.0f)
+    , m_fUnk440(11.0f)
+    , m_fUnk444(10.0f)
+    , m_fUnk448(0.0f)
+    , m_vec480(&lbl_80197624, 4, 4)
+    , m_pCrater(TNULL)
+    , m_iUnk560(-1)
 {
-    m_fUnk430 = 1.0f;
-    m_fUnk434 = 0.0f;
-    m_fUnk440 = 11.0f;
-    m_fUnk444 = 10.0f;
-    m_fUnk448 = 0.0f;
-    m_fUnk438 = 0.0f;
-    m_fUnk43C = 0.0f;
-    m_iUnk560 = -1;
-    m_pCrater = TNULL;
     Unk7F08461C(1);
     Unk7F079494();
     Unk7F079564();
     Unk7F082720();
     Unk7F07A5C4(0);
-    TVector4 vColour(1.05f, 1.95f, 1.05f, 1.0f);
-    Unk7F082B04(vColour);
-    AAIPathFinder *pFinder = FindComponent<AAIPathFinder>();
-    if (pFinder != TNULL)
-        pFinder->m_iUnk1C = 4;
-    m_iUnk164 = 7;
-    AMotorComponent *pMotor = FindComponent<AMotorComponent>();
-    if (pMotor != TNULL) {
-        pMotor->Unk18(TVector4(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C,
-                               TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C,
-                               TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C, 1.0f));
-        m_fUnk158 = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C;
-        m_fUnk15C = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C;
-        m_iUnk17C = (TINT)TUnk80195B1C::ms_pUnk80195B1C->m_pUnk4->m_fUnk8;
-        m_iUnk190 = m_iUnk17C;
-        m_uiUnk94 &= ~4;
-    }
+    ANTCharEntity::Unk7F082B04(TVector4(1.05f, 1.95f, 1.05f, 1.0f));
+    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    ANTCharEntity *pChar = this;
+    pChar->m_iUnk164 = 7;
+    FindComponent<AMotorComponent>()->Unk13(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C);
+    pChar->m_fUnk158 = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C;
+    pChar->m_fUnk15C = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C;
+    pChar->m_iUnk17C = TUnk80195B1C::ms_pUnk80195B1C->m_piUnk0[2];
+    m_iUnk180 = pChar->m_iUnk17C;
+    m_oUnk84.Set(2, TFALSE);
     if (m_iUnk410 != 0)
         Unk7F0E652C(0);
     m_pBottom = new AJellyFishHarvesterBottom();
-    m_pBottom->m_pUnk150 = static_cast<ANTWorldEntity *>(static_cast<ANTCharEntity *>(this));
-    {
-        TString8 sName("jfishharv2cannon_base", TNULL);
-        m_pModel550 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(sName);
-    }
-    {
-        TString8 sName("jfishharv2cannon_barrel", TNULL);
-        m_pModel554 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(sName);
-    }
-    {
-        TString8 sName("sbw_bigbubble", TNULL);
-        m_pModel558 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(sName);
-    }
-    {
-        TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-        TString8 sName("ch_gunlocator", TNULL);
-        m_iUnk414 = oAnim->Unk7F05C1C0(sName);
-    }
-    {
-        TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-        TString8 sName("ch_gunbaselocator", TNULL);
-        m_iUnk418 = m_pModel550->Unk7F05C1C0(sName);
-    }
-    {
-        TString8 sName("ch_gunbarrellocator", TNULL);
-        m_iUnk420 = m_pModel554->Unk7F05C1C0(sName);
-    }
-    {
-        TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-        TString8 sName("dummy01", TNULL);
-        m_iUnk424 = oAnim->Unk7F05C1C0(sName);
-    }
-    {
-        TString8 sName("ch_nozzle", TNULL);
-        m_iUnk42C = m_pModel554->Unk7F05C1C0(sName);
-    }
+    m_pBottom->m_pUnk150 = pChar;
+    m_pModel550 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("jfishharv2cannon_base", TNULL));
+    m_pModel554 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("jfishharv2cannon_barrel", TNULL));
+    m_pModel558 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("sbw_bigbubble", TNULL));
+    m_iUnk414 = pChar->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_gunlocator", TNULL));
+    m_iUnk418 = m_pModel550->Unk7F05C1C0(TString8("ch_gunbaselocator", TNULL));
+    m_iUnk420 = m_pModel554->Unk7F05C1C0(TString8("ch_gunbarrellocator", TNULL));
+    m_iUnk424 = pChar->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("dummy01", TNULL));
+    m_iUnk42C = m_pModel554->Unk7F05C1C0(TString8("ch_nozzle", TNULL));
     TMatrix44 oMatrix;
-    m_pModel550->Unk7F05BDBC(oMatrix);
+    m_pModel554->Unk7F05BDBC(oMatrix);
     oMatrix.RotateX(lbl_801984CC);
-    m_pModel550->Unk7F05BBDC(oMatrix);
-    oMatrix.RotateX(lbl_801984C8);
     m_pModel554->Unk7F05BBDC(oMatrix);
-    m_vec460 = Unk7F084050();
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    oMatrix.RotateX(lbl_801984C8);
+    m_pModel558->Unk7F05BBDC(oMatrix);
+    m_vec460 = pChar->Unk7F084050();
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
     m_pCrater = (APropWaterCrater *)ANTEntityManager::ms_pSingleton->Unk7F080774(&APropWaterCrater::ms_oClass);
-    TVector4 v1(m_vTranslation.x, m_vTranslation.y, m_vTranslation.z, m_vTranslation.w);
-    TVector4 v2(1.3f, 0.3f, 1.3f, 1.0f);
-    TVector4 v3(0.85f, 0.1f, 0.85f, 1.0f);
-    m_pCrater->Unk7F13C748(v1, v2, "sb_creator", v3, "sb_watersprop", 3, 1, 2.0f, 0.0f, -0.375f);
+    m_pCrater->Unk7F13C748(TVector4(m_vTranslation), TVector4(1.3f, 0.3f, 1.3f, 1.0f), "sb_creator",
+                           TVector4(0.85f, 0.1f, 0.85f, 1.0f), "sb_watersprop", 3, 1, 2.0f, 0.0f, -0.375f);
     m_pCrater->Unk7F08461C(0);
     m_pBottom->Unk7F08461C(1);
     m_pModel550->Unk7F05C010(1);
     m_pModel554->Unk7F05C010(1);
-    {
-        TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-        oAnim->Unk7F05D948(Unk7F0E5F74, this);
-    }
-    Unk7F0C3B14(new TUnk7F01C4FC(this));
+    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(Unk7F0E5F74, this);
+    Unk7F0C3B14(new TUnk7F01C4FC(pChar));
 }
 
 AJellyFishHarvester::~AJellyFishHarvester()

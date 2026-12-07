@@ -19926,3 +19926,8 @@ copies differ and are not merged (75-85 instructions).
     original addresses the scratch row vector at 0x18 from r1 each time
     while ours keeps its address in a register (one more saved register);
     block-scoped copies free the slot too early.
+
+### AJellyFishHarvester constructor (`__19AJellyFishHarvester`)
+- Rewritten from the asm: the float fields at `0x430`–`0x448`, `m_vec480`, `m_pCrater` and `m_iUnk560` are in the initialiser list (stored before `AEnemyBoss` members' later work).
+- The old draft had wrong fields: the motor call is slot 13 with a float (not `Unk18` with a vector), the health is the int `m_piUnk0[2]` of `TUnk80195B1C`, the flag clear is `m_oUnk84.Set(2, TFALSE)`, the copy goes to `m_iUnk180` (not `0x190`), and the matrix rotation goes to models `0x554`/`0x558`. No null checks on `FindComponent` results.
+- Remaining: the original computes `this+0x10` into a scratch register, then copies it to r24 (`mr r24,r11`); ours computes straight into r24. Opcodes otherwise line up (625 vs 626).
