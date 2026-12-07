@@ -70,7 +70,7 @@ TClass ASandy::ms_oClass("ASandy", &AFriendEntity::ms_oClass, ASandy::CreateTObj
 static TPString8Static s_strEscortIdleLp __asm__("lbl_80127560") = "escort_idle_lp";
 static TPString8Static s_strFollowMe __asm__("lbl_8012756C") = "follow_me";
 static TPString8Static s_strIdleLp __asm__("lbl_80127578") = "idle_lp";
-static TColor s_oIconColour __asm__("lbl_801973A0") = TColor(0xFFC4007F);
+static TINT s_iIconColour __asm__("lbl_801973A0") = TColor(0xFFC4007F).m_uiValue;
 
 ASandy::ASandy(const TCHAR *a_szName)
     : AFriendEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName, 0))
@@ -153,7 +153,7 @@ void ASandy::Unk7F084654()
     m_pUnk2FC = ANTWorldEntity::Unk7F0835F0(m_strUnk2F8);
     m_oComponents.m_pBehaviour->Unk7F1B9C04(m_pUnk2FC);
     m_pUnk2F0 = new TUnk7F21B410(this, Unk7F0A99A4());
-    m_pUnk2F0->Unk7F21BED8(s_oIconColour.m_uiValue);
+    m_pUnk2F0->Unk7F21BED8(s_iIconColour);
     ANTCharEntity::Unk7F084654();
 }
 

@@ -19041,3 +19041,10 @@ copies differ and are not merged (75-85 instructions).
   TUnk7F0C8CD0 file (its vtable at 0x8005E3E8 holds `_._12TUnk7F0C8CD0`)
   followed by ASyndicateGrunt. Linking needs the .vmtext split at the
   boundary and the TUnk7F0C8CD0 code moved to its own source file first.
+
+### ASandy `Unk7F084654` (icon colour global)
+- `lbl_801973A0` is a `TINT` initialised at start-up from a temporary
+  (`= TColor(0xFFC4007F).m_uiValue`), not a `TColor` object. Read as a
+  `TColor` member the load stays after the `m_pUnk2F0` store (struct access
+  may alias); read as a plain `TINT` it is hoisted above it (`mr r0,r3` copy),
+  as in the original. The static initialiser still matches.
