@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/T2DList.h"
+#include "toshi/TVector2.h"
 #include "toshi/T2Vector.h"
 
 class TSkeletonInstance;
@@ -17,7 +18,9 @@ class PProperties;
 // with TMalloc and freed with TFree): the list node, then four floats read
 // from a four-value property array (AParticleEmitterType::Unk7F231638).
 struct TUnk7F234350 : public T2DList<TUnk7F234350>::Node {
-    TFLOAT m_afUnk08[4]; // 0x8
+    TVector2 m_vUV;    // 0x8: the rectangle's corner
+    TFLOAT m_fWidth;   // 0x10
+    TFLOAT m_fHeight;  // 0x14
 };
 
 // An emitter type (0xF0 bytes; its code is in game/AParticleEmitter.cpp). It

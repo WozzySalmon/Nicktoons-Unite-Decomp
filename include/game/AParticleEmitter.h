@@ -97,6 +97,9 @@ public:
     void Unk7F233BD8(AParticleSystemCreateData *a_pData);
     // Turns the matrix of each particle that has one to face the camera.
     void Unk7F233FCC();
+    // The emitter's bounding sphere test (stripped down: it only takes the
+    // current render context and returns 1).
+    TINT Unk7F233B20(const TVector4 *a_pCentre, TFLOAT a_fRadius) __asm__("fn_7F233B20");
 
     // The CreateTObject functions of AParticleEmitterMesh, Quad and Sprite
     // all pass lbl_800E86D0[0] to TMalloc, so the block comes from here.
