@@ -17456,3 +17456,32 @@ store (dropping the copy's w gives 277 instructions). What is left is
 register numbering: the original makes `&vForward` (r29) before the row
 pointers and writes the w through r29; six orders of the copies and field
 stores did not change that.
+
+### AFloatHudElement: Unk7F01BE10 (near-miss, 375 of 383)
+
+Written: counts the shown numbers' time down (moving finished ones from
+m_oShown to the head of m_oFree), raises them by their speed, and puts the
+ones within the fog distance (TUnk7F055728::m_fUnk14 squared) and in front
+of the camera into m_oVector650, nearest first, keeping 64 (a full array
+drops its last entry when the new one is nearer). m_oVector650 is now a
+`TSortedArray<AFloatHudEntry *, AFloatHudEntrySort>` (name made up, in
+game/AFloatHudElement.h): T2SortedVector's binary search on a TArray, with
+its own iterator whose copy constructor copies member by member (giving
+TArray::Iterator that copy constructor makes six near-misses elsewhere
+shorter: AGUITextureFactory, LexerT IfDef, PPropertyWriter::Put,
+TGUIActionMap, TGUIScreen, TUnk7F018898::OnDetach). The comparator is
+`-(d < -1e-6 ? -1 : d > 1e-6)` with `d = second - first`, written with
+`!(d >= -1e-6f)` to get the `cror un,eq,gt`. Its insert copies the front
+part forward with a loop counter shared by all three loops (a fresh `for`
+counter gives `mtctr/bdnz` instead of `subic./bne`) and adds the count in
+both branches.
+Copies of the camera rows and the entry position must come from by-value
+returns (GetRow3, AFloatHudEntry::GetPosition): a copy-initialisation from
+a reference stores through the local's address. The subtraction from the
+camera position is written per component (operator-= takes the camera
+vector's address).
+Left: the original zeroes a 16-byte local at 0x10 that is never read (the
+stores are those of TArray's default constructor; an unused TArray gives
+them but adds a destructor) and starts its locals 0x18 bytes later; in the
+found branch of the search it also keeps the result's array pointer store,
+and reads the insert index through a pointer.

@@ -26,6 +26,7 @@ static const TFLOAT s_f_800466DC = 1.0f;
 #include "game/T2GUITextureSectionManager.h"
 #include "game/T2GUIFont.h"
 #include "game/ACalamitous.h"
+#include "game/AFreeCamera.h"
 
 TUnk7F018898::TUnk7F018898(TUINT32 a_uiUnk)
     : AHudElement(2), m_iUnk18(0), m_pUnk1C((ANTCharEntity *)a_uiUnk), m_pUnk20(TNULL),
@@ -896,9 +897,67 @@ TBOOL AFloatHudElement::Unk7F01BC98(void *a_pOwner, void *a_pData)
     return TTRUE;
 }
 
+static inline TVector3 GetRow3(TMatrix44 &a_rMatrix, BASISVECTOR a_eRow)
+{
+    return a_rMatrix.AsBasisVector4(a_eRow).AsVector3();
+}
+
+// Moves the shown numbers up and counts their time down (freeing the ones
+// whose time is up), then sorts the ones in front of the camera and within
+// the fog distance into m_oVector650, nearest first, keeping at most 64.
 void AFloatHudElement::Unk7F01BE10()
 {
-    // Not decompiled yet: the original is 0x5FC bytes.
+    TFLOAT fDeltaTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_DeltaTime;
+    if (g_oTheApp.m_unk78 == 1)
+        fDeltaTime = 0.0f;
+
+    TUnk7F055728 *pViewport = TUnk7F055728::ms_pSingleton;
+    TFLOAT fMaxDistanceSq = pViewport->m_fUnk14 * pViewport->m_fUnk14;
+    AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
+    TVector3 vCameraPos = GetRow3(pCamera->GetMatrix(), BASISVECTOR_TRANSLATION);
+    TVector3 vCameraDir = GetRow3(pCamera->GetMatrix(), BASISVECTOR_FORWARD);
+
+    m_oVector650.Clear();
+    m_iUnk660 = 0;
+
+    TNodeList<AFloatHudEntry>::Iterator it = m_oShown.Begin();
+    TNodeList<AFloatHudEntry>::Iterator itEnd = m_oShown.End();
+    while (it != itEnd) {
+        AFloatHudEntry *pEntry = it;
+        it++;
+        pEntry->m_vPosition.y += fDeltaTime * pEntry->m_fUnk34;
+        pEntry->m_fUnk30 -= fDeltaTime;
+        if (!(pEntry->m_fUnk30 > 0.0f)) {
+            m_oShown.Remove(pEntry);
+            m_oFree.InsertHead(pEntry);
+            continue;
+        }
+
+        TVector3 vOffset = pEntry->GetPosition();
+        vOffset.x -= vCameraPos.x;
+        vOffset.y -= vCameraPos.y;
+        vOffset.z -= vCameraPos.z;
+        TFLOAT fDistanceSq = vOffset.MagnitudeSq();
+        if (fDistanceSq > fMaxDistanceSq)
+            continue;
+        if (TVector3::DotProduct(vCameraDir, vOffset) <= 0.0f)
+            continue;
+        if (m_iUnk660 == 64) {
+            if (m_oVector650[63]->m_fDistanceSq <= fDistanceSq)
+                continue;
+            m_oVector650.PopBack();
+        }
+
+        TVector3 vScreen = pEntry->GetPosition();
+        pViewport->Unk7F0568A8(&vScreen);
+        pEntry->m_fDistanceSq = fDistanceSq;
+        pEntry->m_iX = (TINT16)vScreen.x;
+        pEntry->m_iY = (TINT16)vScreen.y;
+        pEntry->m_oColour.m_uiAlpha = (TUINT8)((1.0f - fDistanceSq / fMaxDistanceSq) * 255.0f);
+
+        m_oVector650.Push(pEntry);
+        m_iUnk660++;
+    }
 }
 
 // TUnk7F01C4FC's function at 0x7F019B70 (its class is declared in
