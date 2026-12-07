@@ -7,6 +7,15 @@ class TUnk7F2AE5C0;
 
 // What fn_7F211560 builds a picture entry from (0x14 bytes).
 struct TUnk7F211560Record {
+    TUnk7F211560Record()
+    {
+        m_pMaterial = TNULL;
+        m_fWidth = 0.0f;
+        m_fHeight = 0.0f;
+        m_fUnkC = 0.0f;
+        m_uiColour = 0xFF;
+    }
+
     void *m_pMaterial;   // 0x0
     TFLOAT m_fWidth;     // 0x4
     TFLOAT m_fHeight;    // 0x8

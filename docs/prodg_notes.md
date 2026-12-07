@@ -723,6 +723,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 When the original keeps 255.0f (or 0.0f) in a float register for a whole constructor (`lfs f30, lbl_...` before the first call), writing the constant as a literal in each expression makes GCC load it just before its first use and changes the whole register allocation. Declaring `TFLOAT fScale = 255.0f;` at the top of the function and using `fScale` everywhere reproduces the hoisted load (`TUnk7F203F38`'s constructor went from 83 to 11 differing instructions). The same holds for `0.0f`. A local `1.0f` does the opposite: it hoists the `lfs` as well, while the original only hoists the `lis`.
 
+- **Where that local is declared decides where the load goes.** When the
+  original loads a constant into a saved FPR between two calls, before any
+  use there (`TUnk7F213EE8::Init`: `lfs f29` right after one call, used
+  only after two more), declare the local in that stretch:
+  `TFLOAT fKnobStart = 0.0f;` just after the first call. As a literal at
+  its first use, the load sat after the later calls (20 instructions off);
+  declared at the top of the function, it moved too early; a `const` local
+  there instead keeps only the address high half in a saved register.
 - **A local that needs a stack slot at its declaration:** an object whose class has a constructor gets its slot where it is declared. A plain struct (like `TDList<T>::Iterator`, a pointer) that is passed by reference later gets its slot where the address is first taken, after the locals of the loop body before it, and the usual tricks (a pointer to it, a helper struct with a constructor, `for` forms) didn't move it (`ASoundBank::ReadEntries`).
 - **`if (f(x) == -2) { while (f(x) == -2) ... }`:** the original's shape for a wait loop that starts with a test and then `b .L_test` into the loop; a plain `while` has no first test.
 - **An inline constructor keeps `&local` in a register:** a `TNativeFileInfo` (TString8 and two ints) with an inline constructor that zeroes the two ints (`ASoundFileInfo`) makes ProDG keep its address in a saved register for the constructor, the call and the destructor; the plain struct is addressed from `r1` each time.
@@ -1787,3 +1795,20 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   (`if (c) uiColour = PACK(a); else uiColour = PACK(b); f(uiColour);`).
   Picking the inputs first gives one sequence after the join; calling `f` in
   both arms isn't merged (`TUnk7F1CEA3C::Unk7F1CEDF4`).
+
+## Default stores a struct's constructor leaves behind
+
+- An inline constructor whose fields are themselves class objects (here
+  `TColor` colours, each with its own constructor) stores the defaults
+  frame-relative (`stw rX, 0x14(r1)`) when the struct is a local. Flow then
+  deletes the defaults that a later assignment overwrites.
+- With plain `TUINT32` fields in the mem-initialiser list, the same stores
+  go through a base register (`addi r9, r1, 8; stw rX, 0xc(r9)`), so they
+  are not seen as dead. The constants stay live and are hoisted into saved
+  registers, which grows the frame (`TUnk7F213EE8::Init`: 608 vs 600
+  instructions, frame 224 vs 200).
+- A struct used both ways may be two types in the original: the slider's
+  local text record has `TColor` fields, while the text entry's own copy of
+  it (at 0xC4, built by the entry's constructor through `this`) needs plain
+  fields to match. Here the record and the style are separate structs, and
+  the style's `operator=` takes the record.

@@ -168,7 +168,7 @@ public:
 class TUnk7F213EE8;
 
 // What fn_7F20F76C builds a slider entry (TUnk7F213EE8, in
-// game/TUnk7F2132F0.h) from (0x4C bytes; read by its fn_7F214204). The
+// game/TUnk7F2132F0.h) from (0x4C bytes; read by its Init). The
 // colours are TColors: their constructors' stores go through the members'
 // own addresses (TUnk7F1CBB30::Unk01 stores them relative to the stack
 // pointer, not to the record).

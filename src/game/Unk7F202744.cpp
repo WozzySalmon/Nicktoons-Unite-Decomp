@@ -2817,20 +2817,8 @@ void Unk7F211C00() __asm__("fn_7F211C00");
 TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
 TUnk7F21171C::TUnk7F21171C()
+    : m_iUnkBC(0), m_iUnkC0(0), m_iUnkEC(0)
 {
-    m_iUnkBC = 0;
-    m_iUnkC0 = 0;
-    m_oStyle.m_pFont = TNULL;
-    m_oStyle.m_wszText = TNULL;
-    m_oStyle.m_fUnk08 = 0.0f;
-    m_oStyle.m_fUnk0C = 0.0f;
-    m_oStyle.m_fUnk10 = 1.0f;
-    m_oStyle.m_uiUnk14 = 0xFF00FF;
-    m_oStyle.m_uiUnk18 = 0xFFFF;
-    m_oStyle.m_uiUnk1C = 0x7F1900FF;
-    m_oStyle.m_uiUnk20 = -1;
-    m_oStyle.m_fUnk24 = 0.0f;
-    m_iUnkEC = 0;
 }
 
 TUnk7F21171C::~TUnk7F21171C()
@@ -2840,31 +2828,31 @@ TUnk7F21171C::~TUnk7F21171C()
 
 // The style's assignment returns a copy (the original's stack copy of all
 // 0x28 bytes, never used).
-TUnk7F21171CStyle TUnk7F21171CStyle::operator=(const TUnk7F21171CStyle &a_rOther)
+TUnk7F21171CStyle TUnk7F21171CStyle::operator=(const TUnk7F21171CRecord &a_rRecord)
 {
-    m_pFont = a_rOther.m_pFont;
+    m_pFont = a_rRecord.m_pFont;
     TFree(m_wszText);
-    m_wszText = TStringManager::String16Duplicate(a_rOther.m_wszText, -1);
-    m_fUnk08 = a_rOther.m_fUnk08;
-    m_fUnk0C = a_rOther.m_fUnk0C;
-    m_fUnk10 = a_rOther.m_fUnk10;
-    m_uiUnk14 = a_rOther.m_uiUnk14;
-    m_uiUnk18 = a_rOther.m_uiUnk18;
-    m_uiUnk1C = a_rOther.m_uiUnk1C;
-    m_uiUnk20 = a_rOther.m_uiUnk20;
-    m_fUnk24 = a_rOther.m_fUnk24;
+    m_wszText = TStringManager::String16Duplicate(a_rRecord.m_wszText, -1);
+    m_fUnk08 = a_rRecord.m_fUnk08;
+    m_fUnk0C = a_rRecord.m_fUnk0C;
+    m_fUnk10 = a_rRecord.m_fUnk10;
+    m_uiUnk14 = a_rRecord.m_oUnk14.m_uiValue;
+    m_uiUnk18 = a_rRecord.m_oUnk18.m_uiValue;
+    m_uiUnk1C = a_rRecord.m_oUnk1C.m_uiValue;
+    m_uiUnk20 = a_rRecord.m_oUnk20.m_uiValue;
+    m_fUnk24 = a_rRecord.m_fUnk24;
     return *this;
 }
 
-void TUnk7F21171C::Unk7F211828(const TUnk7F21171CStyle *a_pStyle)
+void TUnk7F21171C::Unk7F211828(const TUnk7F21171CRecord *a_pRecord)
 {
-    m_oStyle = *a_pStyle;
+    m_oStyle = *a_pRecord;
     TUnk7F2AE940 *pText = &m_oText;
-    m_oStyle.m_fUnk24 = a_pStyle->m_fUnk24;
+    m_oStyle.m_fUnk24 = a_pRecord->m_fUnk24;
     pText->SetFont(m_oStyle.m_pFont, m_oStyle.m_fUnk24);
-    pText->SetText(a_pStyle->m_wszText);
-    pText->SetColour(a_pStyle->m_uiUnk14);
-    pText->SetScale(a_pStyle->m_fUnk0C);
+    pText->SetText(a_pRecord->m_wszText);
+    pText->SetColour(a_pRecord->m_oUnk14.m_uiValue);
+    pText->SetScale(a_pRecord->m_fUnk0C);
 }
 
 void TUnk7F21171C::SetText(const TWCHAR *a_wszText)
@@ -3051,6 +3039,144 @@ TUnk7F213EE8::~TUnk7F213EE8()
     TFree(m_pUnkB4);
 }
 
+void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
+{
+    TFLOAT fHeight = a_pRecord->m_pFont->GetLineHeight() * a_pRecord->m_fScale;
+    m_pFont = a_pRecord->m_pFont;
+    m_iUnkAC = a_pRecord->m_oUnk24.m_uiValue;
+    m_iUnkB0 = a_pRecord->m_oUnk1C.m_uiValue;
+    TUnk7F211560Record oBar;
+    oBar.m_pMaterial = a_pRecord->m_pSection00;
+    oBar.m_uiColour = a_pRecord->m_oUnk28.m_uiValue;
+    oBar.m_fWidth = a_pRecord->m_fUnk30;
+    oBar.m_fHeight = fHeight;
+    Unk7F211560(&oBar);
+    m_pUnkB4 = TStringManager::String16Duplicate(a_pRecord->m_wszLabel, -1);
+    m_fUnk8C = a_pRecord->m_fUnk14;
+
+    m_pUnk80 = new TUnk7F038C88();
+    m_pUnk80->SetSize(a_pRecord->m_pSection08->GetWidth(), a_pRecord->m_pSection08->GetHeight());
+    m_pUnk80->SetSection(a_pRecord->m_pSection08);
+    m_pUnk80->SetEnabled(TTRUE);
+    m_pUnk80->RemoveFromParent();
+    m_pUnk80->SetAttachment(4, 4);
+
+    if (a_pRecord->m_pSection0C && a_pRecord->m_pSection10) {
+        m_pUnk84 = new TUnk7F038C88();
+        m_pUnk84->SetSize(a_pRecord->m_pSection0C->GetWidth(), a_pRecord->m_pSection0C->GetHeight());
+        m_pUnk84->SetSection(a_pRecord->m_pSection0C);
+        m_pUnk84->SetEnabled(TTRUE);
+        m_pUnk88 = new TUnk7F038C88();
+        m_pUnk88->SetSize(a_pRecord->m_pSection10->GetWidth(), a_pRecord->m_pSection10->GetHeight());
+        m_pUnk88->SetSection(a_pRecord->m_pSection10);
+        m_pUnk88->SetEnabled(TTRUE);
+        m_pUnk84->RemoveFromParent();
+        m_pUnk84->SetAttachment(3, 5);
+        m_pUnk88->RemoveFromParent();
+        m_pUnk88->SetAttachment(5, 3);
+        m_pUnk80->AddChildTail(m_pUnk84);
+        m_pUnk80->AddChildTail(m_pUnk88);
+    }
+
+    m_pUnk7C = new TUnk7F038C88();
+    m_pUnk7C->SetSize(a_pRecord->m_pSection04->GetWidth(), a_pRecord->m_pSection04->GetHeight());
+    m_pUnk7C->SetSection(a_pRecord->m_pSection04);
+    m_pUnk7C->SetEnabled(TTRUE);
+    m_pUnk7C->RemoveFromParent();
+    m_pUnk7C->SetAttachment(3, 4);
+
+    TFLOAT fTrackWidth, fTrackHeight;
+    m_pUnk80->GetPicture()->GetDimensions(fTrackWidth, fTrackHeight);
+    TFLOAT fKnobWidth, fKnobHeight;
+    m_pUnk7C->GetPicture()->GetDimensions(fKnobWidth, fKnobHeight);
+    m_fUnk94 = fTrackWidth;
+    m_fUnk98 = fKnobHeight;
+    if (a_pRecord->m_fUnk30 != -1.0f) {
+        m_pUnk80->GetPicture()->SetDimensions(a_pRecord->m_fUnk2C, fTrackHeight);
+        m_fUnk94 = a_pRecord->m_fUnk2C;
+    }
+
+    TFLOAT fLeftWidth, fLeftHeight;
+    m_pUnk84->GetDimensions(fLeftWidth, fLeftHeight);
+    TFLOAT fRightWidth, fRightHeight;
+    m_pUnk88->GetDimensions(fRightWidth, fRightHeight);
+    TFLOAT fWidth, fBarHeight;
+    m_pUnk80->GetDimensions(fWidth, fBarHeight);
+
+    m_pUnk78 = new TUnk7F2AE5C0();
+    m_pUnk78->Unk7F2AE640(fLeftWidth + fWidth + fRightWidth, m_fUnk98);
+    TFLOAT fKnobStart = 0.0f;
+    m_pUnk78->SetAttachment(3, 3);
+    m_pUnk78->m_uiFlags |= 1;
+    m_pUnk78->m_iUnk3C = 0;
+    m_pUnk78->AddChildTail(m_pUnk80);
+    m_pUnk80->AddChildTail(m_pUnk7C);
+    m_fUnk9C = fKnobStart;
+    m_fUnkA0 = fWidth;
+
+    TFLOAT fLabelWidth = a_pRecord->m_fUnk30 * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08;
+    m_pUnk68 = new TUnk7F2AE5C0();
+    m_pUnk68->Unk7F2AE640(fLabelWidth, fHeight);
+    m_pUnk68->m_iUnk3C = 0;
+    m_pUnk68->SetAttachment(3, 3);
+    m_pUnk68->m_uiFlags |= 1;
+
+    m_pUnk70 = new TUnk7F21171C();
+    {
+        TUnk7F21171CRecord oText;
+        oText.m_pFont = a_pRecord->m_pFont;
+        oText.m_wszText = m_pUnkB4;
+        oText.m_fUnk24 = a_pRecord->m_pFont->GetWidth(m_pUnkB4, 1.0f);
+        oText.m_oUnk20 = a_pRecord->m_oUnk24;
+        oText.m_oUnk14 = a_pRecord->m_oUnk18;
+        oText.m_oUnk18 = a_pRecord->m_oUnk1C;
+        oText.m_oUnk1C = a_pRecord->m_oUnk20;
+        oText.m_fUnk0C = a_pRecord->m_fUnk44;
+        oText.m_fUnk10 = a_pRecord->m_fScale;
+        m_pUnk70->Unk7F211828(&oText);
+        m_pUnk70->SetAttachment(3, 3);
+        m_pUnk70->SetDimensions(oText.m_fUnk24 * a_pRecord->m_fScale, a_pRecord->m_pFont->GetLineHeight());
+    }
+    m_pUnk70->m_oText.SetUnk58(0);
+    m_pUnk68->AddChildTail(m_pUnk70);
+
+    m_pUnk6C = new TUnk7F2AE5C0();
+    m_pUnk6C->Unk7F2AE640(a_pRecord->m_fUnk30 * (1.0f - TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08), fHeight);
+    m_pUnk6C->m_iUnk3C = 0;
+    m_pUnk6C->SetAttachment(5, 5);
+    m_pUnk6C->m_uiFlags |= 1;
+    Unk7F0124B0(m_wszValue, 0x40, 0x117, PPropertyValue((TINT)(m_fValue * 100.0f)));
+
+    m_pUnk74 = new TUnk7F21171C();
+    {
+        TUnk7F21171CRecord oText;
+        oText.m_pFont = a_pRecord->m_pFont;
+        oText.m_wszText = m_wszValue;
+        oText.m_fUnk24 = a_pRecord->m_fUnk34;
+        oText.m_oUnk20 = a_pRecord->m_oUnk24;
+        oText.m_oUnk14 = a_pRecord->m_oUnk18;
+        oText.m_oUnk18 = a_pRecord->m_oUnk1C;
+        oText.m_oUnk1C = a_pRecord->m_oUnk20;
+        oText.m_fUnk0C = a_pRecord->m_fUnk44;
+        oText.m_fUnk10 = a_pRecord->m_fScale;
+        m_pUnk74->Unk7F211828(&oText);
+        m_pUnk74->SetAttachment(5, 5);
+        m_pUnk74->SetDimensions(oText.m_fUnk24 * a_pRecord->m_fScale, a_pRecord->m_pFont->GetLineHeight());
+    }
+    m_pUnk6C->AddChildTail(m_pUnk78);
+    m_pUnk6C->AddChildTail(m_pUnk74);
+
+    m_pUnk64 = new TUnk7F2AE5C0();
+    m_pUnk64->Unk7F2AE640(a_pRecord->m_fUnk30, fHeight);
+    m_pUnk64->SetAttachment(4, 4);
+    m_pUnk64->m_uiFlags |= 1;
+    m_pUnk64->m_iUnk3C = 0;
+    m_pUnk64->AddChildTail(m_pUnk68);
+    m_pUnk64->AddChildTail(m_pUnk6C);
+    AddChildTail(m_pUnk64);
+    Unk12();
+}
+
 void TUnk7F213EE8::Render() { TUnk7F211480::Render(); }
 void TUnk7F213EE8::Unk13(TFLOAT a_fUnk) { TUnk7F211480::Unk13(a_fUnk); }
 void TUnk7F213EE8::SetEnabled(TBOOL a_bEnabled) { TUnk7F211480::SetEnabled(a_bEnabled); }
@@ -3066,14 +3192,14 @@ void TUnk7F213EE8::Unk11()
     AddChildTail(m_pUnk64);
     m_pUnk70->Unk11();
     m_pUnk74->Unk11();
-    m_pUnk7C->m_iUnk94 = m_iUnkAC;
+    m_pUnk7C->m_oPicture.m_iUnk3C = m_iUnkAC;
     m_pUnk74->Unk7F211A80(1);
 }
 
 void TUnk7F213EE8::Unk12()
 {
     m_iUnk90 = 0;
-    m_pUnk7C->m_iUnk94 = m_iUnkB0;
+    m_pUnk7C->m_oPicture.m_iUnk3C = m_iUnkB0;
     m_pUnk74->Unk7F211A80(0);
     m_pUnk70->Unk12();
     m_pUnk74->Unk12();

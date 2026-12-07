@@ -16954,3 +16954,15 @@ original's order. Not changed:
   after the error string, then an 8-byte pool (1.0f, 0.0f) of some
   function before "ch_r_locator", and three more strings at the end
   ("ghostKick", "ReleaseGhostKick2", "phasejump").
+- `game/Unk7F202744.cpp`: the slider's set-up `TUnk7F213EE8::Init`
+  (0x7F214204, 600 instructions) and the text entry's constructor
+  (`__12TUnk7F21171C`) verify. The text entry is set up
+  (`Unk7F211828`) from a `TUnk7F21171CRecord` (0x28 bytes, `TColor`
+  colours) and keeps a copy in its `TUnk7F21171CStyle` at 0xC4 (same
+  layout, plain `TUINT32` colours; the style's `operator=` takes the
+  record). One type for both broke either Init (608 instructions) or the
+  constructor. Init's knob start is a local `TFLOAT fKnobStart = 0.0f;`
+  declared right after the bar's `Unk7F2AE640` call. The slider's members
+  are retyped (0x64..0x78 `TUnk7F2AE5C0*`, 0x7C..0x88 `TUnk7F038C88*`,
+  0xB4 the value text). `TUnk7F211560Record` has a constructor (material
+  TNULL, floats 0.0f, colour 0xFF). Unit: 270/346 verified.

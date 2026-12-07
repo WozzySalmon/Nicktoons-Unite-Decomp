@@ -3,16 +3,43 @@
 
 #include "game/TUnkGUIElement.h"
 #include "game/TUnk7F2AE940.h"
+#include "toshi/TColor.h"
 
-// The look of a text entry (0x28 bytes): what fn_7F211828 sets the entry up
-// from, and the entry's copy of it at 0xC4 (with its own copy of the text).
-struct TUnk7F21171CStyle {
-    // Copies the text too; returns a copy (defined in game/Unk7F202744.cpp,
-    // inline there).
-    inline TUnk7F21171CStyle operator=(const TUnk7F21171CStyle &a_rOther);
+// What fn_7F211828 sets a text entry up from (0x28 bytes). The colours are
+// TColors (their stores go through the members' own addresses).
+struct TUnk7F21171CRecord {
+    TUnk7F21171CRecord()
+        : m_pFont(TNULL), m_wszText(TNULL), m_fUnk08(0.0f), m_fUnk0C(1.0f), m_fUnk10(1.25f), m_oUnk14(0xFF00FF),
+          m_oUnk18(0xFFFF), m_oUnk1C(0x7F1900FF), m_oUnk20(0xFFFFFFFF), m_fUnk24(0.0f)
+    {
+    }
 
     void *m_pFont;        // 0x00
-    TWCHAR *m_wszText;    // 0x04
+    const TWCHAR *m_wszText; // 0x04
+    TFLOAT m_fUnk08;      // 0x08
+    TFLOAT m_fUnk0C;      // 0x0C: the text's scale
+    TFLOAT m_fUnk10;      // 0x10: its scale when selected
+    TColor m_oUnk14;      // 0x14: colours
+    TColor m_oUnk18;      // 0x18
+    TColor m_oUnk1C;      // 0x1C
+    TColor m_oUnk20;      // 0x20
+    TFLOAT m_fUnk24;      // 0x24: the width
+};
+
+// A text entry's look (0x28 bytes, at its 0xC4): the record's fields, with
+// its own copy of the text.
+struct TUnk7F21171CStyle {
+    TUnk7F21171CStyle()
+        : m_pFont(TNULL), m_wszText(TNULL), m_fUnk08(0.0f), m_fUnk0C(1.0f), m_fUnk10(1.25f), m_uiUnk14(0xFF00FF),
+          m_uiUnk18(0xFFFF), m_uiUnk1C(0x7F1900FF), m_uiUnk20(0xFFFFFFFF), m_fUnk24(0.0f)
+    {
+    }
+    // Copies a record and its text; returns a copy (defined in
+    // game/Unk7F202744.cpp, inline there).
+    inline TUnk7F21171CStyle operator=(const TUnk7F21171CRecord &a_rRecord);
+
+    void *m_pFont;        // 0x00
+    TWCHAR *m_wszText;    // 0x04: a copy
     TFLOAT m_fUnk08;      // 0x08
     TFLOAT m_fUnk0C;      // 0x0C: the text's scale
     TFLOAT m_fUnk10;      // 0x10: its scale when selected
@@ -23,12 +50,12 @@ struct TUnk7F21171CStyle {
     TFLOAT m_fUnk24;      // 0x24: the width
 };
 
-// A menu entry with a text (0xF0 bytes, constructor fn_7F21171C, code in
+// A menu entry with a text (0xF0 bytes, code in
 // game/Unk7F202744.cpp; vtable lbl_800A4588): the text is a TUnk7F2AE940 at
 // 0x58, its style (font, sizes, colours) is at 0xC4.
 class TUnk7F21171C : public TUnk7F038B90 {
 public:
-    TUnk7F21171C() __asm__("fn_7F21171C");
+    TUnk7F21171C();
     virtual ~TUnk7F21171C();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
@@ -42,7 +69,7 @@ public:
     virtual TFLOAT Unk18();
 
     // Sets the entry up from a style.
-    void Unk7F211828(const TUnk7F21171CStyle *a_pStyle);
+    void Unk7F211828(const TUnk7F21171CRecord *a_pRecord);
     // Sets the text and keeps a copy of it.
     void SetText(const TWCHAR *a_wszText);
     void Unk7F211A80(TINT a_iUnk);

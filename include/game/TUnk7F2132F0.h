@@ -2,6 +2,7 @@
 #define GAME_TUNK7F2132F0_H
 
 #include "game/TUnk7F211480.h"
+#include "game/TUnk7F038C88.h"
 #include "game/TUnk7F2AE940.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk7F21171C.h"
@@ -60,7 +61,7 @@ public:
     virtual TFLOAT Unk18();
 
     // Sets the entry up from a record.
-    void Init(const TUnk7F213EE8Record *a_pRecord) __asm__("fn_7F214204");
+    void Init(const TUnk7F213EE8Record *a_pRecord);
     // Moves the value one step down (0) or up (1).
     void Unk7F214DA4(TINT a_iDirection);
     // Puts the knob where a_fValue (0 to 1) is.
@@ -70,16 +71,16 @@ public:
     // Writes the value as a percentage into the value text.
     void Unk7F214F24();
 
-    TUnkGUIElement *m_pUnk64;  // 0x64
-    TUnkGUIElement *m_pUnk68;  // 0x68
-    TUnkGUIElement *m_pUnk6C;  // 0x6C
+    TUnk7F2AE5C0 *m_pUnk64;    // 0x64: holds 0x68 and 0x6C
+    TUnk7F2AE5C0 *m_pUnk68;    // 0x68: holds the label
+    TUnk7F2AE5C0 *m_pUnk6C;    // 0x6C: holds the track and the value
     TUnk7F21171C *m_pUnk70;    // 0x70: the label
     TUnk7F21171C *m_pUnk74;    // 0x74: the value text
-    TUnkGUIElement *m_pUnk78;  // 0x78
-    TUnk7F204B5CData *m_pUnk7C; // 0x7C: the knob
-    TUnkGUIElement *m_pUnk80;  // 0x80
-    TUnkGUIElement *m_pUnk84;  // 0x84
-    TUnkGUIElement *m_pUnk88;  // 0x88
+    TUnk7F2AE5C0 *m_pUnk78;    // 0x78: holds the track
+    TUnk7F038C88 *m_pUnk7C;    // 0x7C: the knob
+    TUnk7F038C88 *m_pUnk80;    // 0x80: the track
+    TUnk7F038C88 *m_pUnk84;    // 0x84: the track's ends
+    TUnk7F038C88 *m_pUnk88;    // 0x88
     TFLOAT m_fUnk8C; // 0x8C
     TINT m_iUnk90;             // 0x90: selected
     TFLOAT m_fUnk94;           // 0x94: the track's length
@@ -90,7 +91,7 @@ public:
     TUnk801956C0 *m_pFont;     // 0xA8
     TINT m_iUnkAC;             // 0xAC: the knob's colour when selected
     TINT m_iUnkB0;             // 0xB0: and when not
-    void *m_pUnkB4;            // 0xB4
+    TWCHAR *m_pUnkB4;          // 0xB4: the label (a copy)
     TWCHAR m_wszValue[0x40];   // 0xB8
 };
 
