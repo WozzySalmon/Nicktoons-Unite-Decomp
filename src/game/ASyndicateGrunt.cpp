@@ -231,37 +231,33 @@ void TUnk7F0C8CD0::Unk7F0C8F8C(APropBreakable *a_pProp)
 
 ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     : AEnemy(a_iUnk0 == 0 ? s_strGruntgSG.m_oString : s_strGruntwSG.m_oString),
-      m_iUnk400(a_iUnk4), m_iBone404(0), m_iUnk408(0), m_iUnk40C(0),
-      m_fUnk410(0.0f), m_fUnk414(0.0f), m_iUnk418(0), m_fUnk41C(0.0f),
-      m_pUnk420(TNULL), m_iUnk424(0)
+      m_iUnk400(a_iUnk4), m_iUnk408(0), m_iUnk40C(0), m_fUnk414(0.0f), m_iUnk418(0),
+      m_fUnk41C(0.0f), m_pUnk420(TNULL), m_iUnk424(0), m_iUnk428(0)
 {
-    m_iUnk428 = 0;
-    ANTWorldEntityAnimated *pEntity = static_cast<ANTWorldEntityAnimated *>(static_cast<ANTCharEntity *>(this));
-    pEntity->Unk7F08461C(1);
-    ((ANTCharEntity *)pEntity)->Unk7F079494();
-    ((ANTCharEntity *)pEntity)->Unk7F079564();
-    pEntity->Unk7F082720();
-    ((ANTCharEntity *)pEntity)->Unk7F07A5C4(0);
-    TVector4 vColour(0.45f, 0.2f, 0.2f, 1.0f);
-    Unk7F082B04(vColour);
-
-    AAIPathFinder *pPathFinder = ((ANTWorldEntity *)pEntity)->FindComponent<AAIPathFinder>();
-    pPathFinder->m_iUnk10 = 4;
-
-    ((ANTCharEntity *)pEntity)->m_fUnk158 = g_pUnk80195B7C->m_pUnk10->m_fUnk0;
-    ((ANTCharEntity *)pEntity)->m_fUnk15C = g_pUnk80195B7C->m_pUnk10->m_fUnk4;
-    ((ANTCharEntity *)pEntity)->m_iUnk17C = g_pUnk80195B7C->m_pUnk0->m_iUnk0;
-    ((ANTCharEntity *)pEntity)->m_iUnk180 = g_pUnk80195B7C->m_pUnk0->m_iUnk0;
-
-    AGndMotorComponent *pMotor = ((ANTWorldEntity *)pEntity)->FindComponent<AGndMotorComponent>();
-    pMotor->Unk19(1.0f);
-
-    TRef<AModelInstance> oModel(pEntity->m_pAnimD0->GetModelInstance());
-    TString8 oName("ch_r_locator", TNULL);
-    m_iBone404 = oModel->Unk7F05C1C0(oName);
-    oModel->Unk7F05D9BC(m_iUnk400, 0.0f);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pEntity, -0.4f);
-    m_pUnk3B4 = new TUnk7F1E5D34(pEntity, -0.6f);
+    ANTWorldEntityAnimated::Unk7F08461C(1);
+    Unk7F079494();
+    Unk7F079564();
+    Unk7F082720();
+    Unk7F07A5C4(0);
+    ANTCharEntity::Unk7F082B04(TVector4(0.2f, 0.45f, 0.2f, 1.0f));
+    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    ANTCharEntity *pChar = this;
+    pChar->m_fUnk158 = g_pUnk80195B7C->m_pUnk10->m_fUnk0;
+    pChar->m_fUnk15C = g_pUnk80195B7C->m_pUnk10->m_fUnk4;
+    pChar->m_iUnk17C = g_pUnk80195B7C->m_pUnk0->m_iUnk0;
+    m_iUnk180 = pChar->m_iUnk17C;
+    FindComponent<AGndMotorComponent>()->Unk19(1.0f);
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        m_iBone404 = oModel->Unk7F05C1C0(TString8("ch_r_locator", TNULL));
+    }
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        oModel->Unk7F05D9BC(m_iUnk400, 0.0f);
+    }
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
+    m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
+    m_pUnk3B8 = TNULL;
 }
 
 ASyndicateGrunt::~ASyndicateGrunt()

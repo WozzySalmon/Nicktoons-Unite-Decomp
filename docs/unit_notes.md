@@ -19019,3 +19019,12 @@ copies differ and are not merged (75-85 instructions).
 - The last flag write clears bits 1 and 2 of m_oUnk300
   (`rlwinm 0,31,28`: two `Set(n, TFALSE)` calls merged); the draft cleared
   bit 3.
+
+### ASyndicateGrunt constructor (verified)
+- Rewritten from the original, in the AMiniFleabot constructor's shape
+  (calls through `this`, `pChar` after `FindComponent<AAIPathFinder>()`,
+  two TRef blocks with `GetModelRef()`). Draft errors fixed: the colour is
+  (0.2, 0.45, 0.2, 1), the path finder's field is 0x1C (not 0x10), the
+  TUnk80195D40 scale is 0.85 and the TUnk7F1E5D34 offset -0.4 (the draft
+  had -0.4 and -0.6), m_iBone404 and m_fUnk410 are not initialised, and
+  m_pUnk3B8 is cleared at the end.
