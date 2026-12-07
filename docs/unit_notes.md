@@ -19806,3 +19806,14 @@ copies differ and are not merged (75-85 instructions).
   linked (`Matching`, `.rodata` 0x8004FE90-0x8004FEA0: only `"bad_alloc"`).
   Its includes were cut to the five headers it needs: the old list pulled in
   the `"[ERROR] %s is too long..."` and `TTexture...HAL` strings.
+
+## game/Unk7F037D6C.cpp: the sound index list
+
+- `TSoundIndexList::Push` (fn_7F0417F4) and `Clear` (fn_7F041524), template
+  copies in the original, are written and verify. `Push` is
+  `m_pAllocator->New<Node, TINT>(a_riIndex)` (the index is read before the
+  allocation, as `New`'s by-value argument) and `InsertBefore(&m_oRoot)`;
+  the node needed `Node(TINT)` and an empty `Node()` (the pool still
+  default-constructs them, with no change in code). `Clear` tests
+  `(pNode = m_oRoot.m_pNext) != &m_oRoot`: the `IsLinked()` inline makes a
+  bool (`li r0,1` / `li r0,0` / `cmpwi`).

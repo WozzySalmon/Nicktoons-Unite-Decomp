@@ -133,6 +133,8 @@ struct TSoundIndexList {
 
     // A node: 0xC bytes.
     struct Node : public T2GenericDList::Node {
+        Node() {}
+        Node(TINT a_iIndex) : m_iIndex(a_iIndex) {}
         TINT m_iIndex; // 0x8
     };
 };

@@ -2891,3 +2891,19 @@ void TUnk8019570C::Unk7F039B20(TINT a_iClear)
     if (a_iClear == 1)
         m_oUnk1C.Clear();
 }
+
+// Template copies in the original (a list of ints with a pool behind it).
+void TSoundIndexList::Push(const TINT &a_riIndex)
+{
+    Node *pNode = m_pAllocator->New<Node, TINT>(a_riIndex);
+    pNode->InsertBefore(&m_oRoot);
+}
+
+void TSoundIndexList::Clear()
+{
+    T2GenericDList::Node *pNode;
+    while ((pNode = m_oRoot.m_pNext) != &m_oRoot) {
+        pNode->Remove();
+        m_pAllocator->Free(pNode);
+    }
+}
