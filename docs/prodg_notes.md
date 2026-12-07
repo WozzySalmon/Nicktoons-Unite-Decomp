@@ -2108,3 +2108,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   loop, or vectors declared at the top of the function, change which pointer
   gets which saved register; try both when only register numbers differ in a
   loop.
+- **A reference to a member taken inside the loop body copies its base.**
+  `for (...) { const TVector4 &rPos = pOwner->m_vTranslation; ... }` makes
+  the loop's own copy of the owner pointer (`mr r8,r11`), reads `x` as
+  `0x60(r8)` and `y`/`z` through a hoisted `addi r10,r8,0x60`. The same
+  reference declared before the loop reuses the register from an earlier
+  test with no copy. Try both when the original has a lone `mr` before a
+  loop (APlayerBehaviour `Unk7F0AFDF0`).

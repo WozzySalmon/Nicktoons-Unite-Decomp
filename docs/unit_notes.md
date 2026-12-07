@@ -18529,3 +18529,20 @@ copies differ and are not merged (75-85 instructions).
 - `TUnk7F0B2034`'s constructor: every member in the initialiser list gives
   the original's store order; 3 differ, the original loads the FLT_MAX float
   after the first two stores.
+
+### APlayerBehaviour: Unk7F0AFDF0 and TUnk7F0B2760::Unk5 verified
+
+- `TUnk7F0B2760` is a `TUnk7F1808E0Base` filter subclass (vtable
+  `lbl_8005B0F0`, fields `m_bUnk04`, `m_iUnk08`, `m_iUnk0C`); its one virtual
+  is `Unk5(TUnk7F068444 *)` (renamed from `Unk7F0B2760(ANTWorldEntity *)`),
+  which tests the hit with `IsExactly`.
+- `Unk7F0AFDF0`: a stack filter (`FALSE`, 1, 0) passed to
+  `fn_7F062DA0(..., 2, -0xB1, 0x27)`; then the owner's bit 0x10 of `m_ucUnkB8`
+  or `m_fUnk120 > 0` returns 0; then the largest signed distance from the
+  owner's position to the camera's four planes at `ACamera+0xB0`. Over the
+  bound it sets `m_fUnk120` and returns 1/2 from `Unk7F0B1CB0`. The match needs
+  the plane pointer before `fBest = 0.0f` (store order) and both references
+  (`rPlane = pPlanes[i]`, `rPos = owner->m_vTranslation`) taken inside the
+  loop body: that gives the original's `mr r8,r11` copy of the owner and the
+  `0x60(r8)` load of `x`. With `rPos` outside the loop the owner is not
+  copied (58 differ).

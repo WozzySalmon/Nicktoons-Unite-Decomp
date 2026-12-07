@@ -3,19 +3,21 @@
 
 #include "game/ANTWorldEntity.h"
 #include "game/ATeleportBlocker.h"
+#include "game/TUnk7F1808E0Base.h"
 
-// The inline predicate emitted after this unit's static initialiser. It is
-// called with a search state (the flags at 0x8/0xC) and an entity, and tests
-// whether a teleport blocker prevents the search. Its name is its address.
-class TUnk7F0B2760 {
+// The collision filter APlayerBehaviour passes to the world's box and ray
+// searches (vtable lbl_8005B0F0: TUnk7F1808E0Base's slots with slot 5
+// overridden). Slot 5 is told each collision object hit and stops the search
+// at a teleport blocker that blocks this kind of search (flags at 0x8/0xC);
+// m_bUnk04 then reads TTRUE. Its slot 5 is emitted after the unit's static
+// initialiser.
+class TUnk7F0B2760 : public TUnk7F1808E0Base {
 public:
-    TBOOL Unk7F0B2760(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
 
-    TINT m_iUnk00;  // 0x0
-    TBOOL m_bUnk04; // 0x4
+    TBOOL m_bUnk04; // 0x4: set when a blocker was hit
     TINT m_iUnk08;  // 0x8
     TINT m_iUnk0C;  // 0xC
 };
-
 
 #endif

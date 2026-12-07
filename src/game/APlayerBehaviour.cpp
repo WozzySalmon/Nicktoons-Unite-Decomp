@@ -182,31 +182,28 @@ TINT APlayerBehaviour::Unk7F0AFDF0()
 {
     if (m_iUnkF0 != 0)
         return 0;
-    void *pFound = TNULL;
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    // The collision query reads the owner's filter from two virtual slots;
-    // those slots are not declared by ANTWorldEntity.h yet.
-    TVector4 vFilter = TVector4::VEC_ZERO;
-    pWorld->Unk7F062DA0(vFilter, TNULL, pOwner->m_pUnk20, &pFound, 2, -177, 0x27);
-    if (pFound != TNULL)
+    TUnk7F0B2760 oFilter;
+    oFilter.m_bUnk04 = TFALSE;
+    oFilter.m_iUnk08 = 1;
+    oFilter.m_iUnk0C = 0;
+    TUnk801958E8::ms_pSingleton->Unk7F062DA0(((ANTWorldEntity *)m_pUnk0C)->Unk7F0847A8(),
+                                             ((ANTWorldEntity *)m_pUnk0C)->Unk7F084640(),
+                                             ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20, &oFilter, 2, -0xB1, 0x27);
+    if (oFilter.m_bUnk04)
         return 0;
-    if ((pOwner->m_ucUnkB8 & 0x10) != 0 || m_fUnk120 > 2.0f)
+    if (((ANTWorldEntity *)m_pUnk0C)->TestUnkB8(0x10) || m_fUnk120 > 0.0f)
         return 0;
-    TFLOAT fBest = 2.0f;
-    const TVector4 *pBoxes = TUnk80195960::ms_pSingleton->m_pUnk164->m_aBoxes;
+    const TVector4 *pPlanes = TUnk80195960::ms_pSingleton->m_pUnk164->m_aBoxes;
+    TFLOAT fBest = 0.0f;
     for (TINT i = 0; i < 4; i++) {
-        const TVector4 &rBox = pBoxes[i];
-        TFLOAT fDist = pOwner->m_vTranslation.x * rBox.x + pOwner->m_vTranslation.y * rBox.y +
-                       pOwner->m_vTranslation.z * rBox.z - rBox.w;
-        if (fDist < fBest)
-            fBest = fDist;
+        const TVector4 &rPlane = pPlanes[i];
+        const TVector4 &rPos = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+        TFLOAT fDist = (rPos.x * rPlane.x + rPos.y * rPlane.y + rPos.z * rPlane.z) - rPlane.w;
+        fBest = TMath::Max(fDist, fBest);
     }
-    if (fBest <= s_fAPlayerBehaviourBound) {
+    if (!(fBest <= s_fAPlayerBehaviourBound)) {
         m_fUnk120 = s_fAPlayerBehaviourSpeed;
-        if (Unk7F0B1CB0() != 0)
-            return 1;
-        return 2;
+        return Unk7F0B1CB0() ? 1 : 2;
     }
     return 0;
 }
@@ -805,12 +802,11 @@ TClass APlayerBehaviour::ms_oClass("APlayerBehaviour", &AAIBehaviour::ms_oClass,
 
 // Written after the class registration so that GCC emits it after the
 // static initialiser, as in the original unit.
-TBOOL TUnk7F0B2760::Unk7F0B2760(ANTWorldEntity *a_pEntity)
+TBOOL TUnk7F0B2760::Unk5(TUnk7F068444 *a_pHit)
 {
-    // a_pEntity is a collision object: its owner is at 0x34.
-    if (((TUnk7F068444 *)a_pEntity)->m_pUnk34->IsExactly(&ATeleportBlocker::ms_oClass)) {
+    if (a_pHit->m_pUnk34->IsExactly(&ATeleportBlocker::ms_oClass)) {
         ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(
-            static_cast<ANTWorldEntity *>(((TUnk7F068444 *)a_pEntity)->m_pUnk34));
+            static_cast<ANTWorldEntity *>(a_pHit->m_pUnk34));
         if ((pBlocker->m_iUnkD0 != 0 && m_iUnk08 == 0) ||
             (pBlocker->m_iUnkD4 != 0 && m_iUnk0C == 0)) {
             m_bUnk04 = 1;
