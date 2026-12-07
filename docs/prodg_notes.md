@@ -51,7 +51,17 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   calls written in the body (those leave `li r0,0` next to the store).
   (game/Unk7F055728.cpp `_._12TUnk80195870`, game/Unk7F037D6C.cpp.)
 - **Constructors return `this`:** `m_p = new T; if (!m_p->Init()) return;`
-  reuses `r3`.
+  reuses `r3`. So an out-of-line function that fills an object but ends with
+  `r3` clobbered by a call (no `mr r3, rThis` before `blr`), or that assigns a
+  member with `operator=` instead of constructing it, is a method, not a
+  constructor (AWeaponPhaseShift's `fn_7F1948BC`, once misnamed
+  `__12TUnk7F1948BCiPCciii`).
+- **One destruction loop per member array:** a class with `T m_a[4]; T m_b[4];`
+  destroys them with two loops, each guarded by an `addic.` null test of the
+  array's address; `T m_a[4][4]` gives one flat loop over all sixteen. Four
+  loops of four in the original (and four construction loops counting down
+  from 3) mean four separate array members (AWeaponPhaseShift's
+  `TUnk7F194918`).
 - **Member initialisation order:** Members are initialised in declaration order;
   write them in the initialiser list (one member per word, not as an array loop).
 - **Stores through `this+N` mean a sub-object with its own constructor:** when a
