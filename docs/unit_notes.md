@@ -18358,3 +18358,15 @@ rules count as a codegen hack, so it waits for a decision:
 Writing the shared tail in each case instead does not work: the compiler
 knows `a_iUnk` is 9 or 0xF inside those cases and loads the constant, so the
 copies differ and are not merged (75-85 instructions).
+
+### ACrockerBehaviour linked as Matching
+
+- `Unk7F111EDC`: the limit is a `const` local at the top,
+  `const TFLOAT fLimit = 0.1f * 0.1f;`. Being named before the first call puts
+  the high half of its address in r29 early (the old `< 0.01f` left it after
+  the call), and the original's constant is 0.010000001 (0x3C23D70B), the
+  float square of 0.1f, not 0.01f (0x3C23D70A).
+- Two stand-ins after `Unk7F11238C` (`-1.0f`, then `0.0f`) for a stripped
+  function's constants.
+- InitialiseClass/DeinitialiseClass come before the constructor (the old
+  comment said the opposite).

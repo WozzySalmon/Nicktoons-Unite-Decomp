@@ -19,10 +19,12 @@
 #include "toshi/TStringManager.h"
 
 // Written out instead of TDEFINE_CLASS: the original has the constructor and
-// destructor between the create functions and the initialise functions.
+// destructor right after the initialise functions, before the TClass.
 TClass *ACrockerBehaviour::GetClass() const { return &ms_oClass; }
 TObject *ACrockerBehaviour::CreateTObject() { return new ACrockerBehaviour(); }
 TObject *ACrockerBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACrockerBehaviour(); }
+void ACrockerBehaviour::InitialiseClass() {}
+void ACrockerBehaviour::DeinitialiseClass() {}
 
 ACrockerBehaviour::ACrockerBehaviour()
 {
@@ -40,8 +42,6 @@ ACrockerBehaviour::~ACrockerBehaviour()
     }
 }
 
-void ACrockerBehaviour::InitialiseClass() {}
-void ACrockerBehaviour::DeinitialiseClass() {}
 
 TClass ACrockerBehaviour::ms_oClass("ACrockerBehaviour", &AEnemyBehaviour::ms_oClass,
                                     ACrockerBehaviour::CreateTObject,
@@ -178,14 +178,14 @@ void ACrockerBehaviour::Unk7F111DEC(TINT a_iStage)
 
 TBOOL ACrockerBehaviour::Unk7F111EDC()
 {
+    // Within 0.1 units: the square folds to 0.010000001f, not 0.01f.
+    const TFLOAT fLimit = 0.1f * 0.1f;
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
     TVector4 vTarget;
     Unk7F111D2C(vTarget);
     TVector4 vDelta = vTarget - pOwner->m_vTranslation;
     vDelta.y = 0.0f;
-    // NonMatching: the original keeps the high half of 0.01f's address in
-    // r29 from right after the first call (scheduling); the rest matches.
-    return vDelta.MagnitudeSq() < 0.01f;
+    return vDelta.MagnitudeSq() < fLimit;
 }
 
 void ACrockerBehaviour::Unk7F111F98()
@@ -289,6 +289,11 @@ TINT TUnk7F111F98::Unk7F11238C(const TVector4 &a_rcPosition)
     }
     return iBest;
 }
+
+// Stand-ins for a stripped function's constants (-1.0f, then 0.0f), which
+// follow Unk7F11238C's in the original's .rodata.
+static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
+static TSTRIPPED TFLOAT StrippedZero() { return 0.0f; }
 
 void TUnk7F111F98::Unk7F112484(TINT a_iIndex)
 {
