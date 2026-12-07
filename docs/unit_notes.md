@@ -19008,3 +19008,14 @@ copies differ and are not merged (75-85 instructions).
   `pChar` in an inner block (one for the whole function merges the
   conversions; none folds the stores into `this`), 0x158 written before
   0x15C, and a second `pChar` afterwards for the bones and the controllers.
+
+### AMiniFleabot constructor (verified)
+- The setup calls go through `this`; `pChar` is declared after
+  `FindComponent<AAIPathFinder>()` (declared before it, it merges with the
+  calls' conversion and the copy into r28 disappears); the health is
+  `pChar->m_iUnk17C = ...; m_iUnk180 = pChar->m_iUnk17C;`.
+- The bone lookups copy the model reference (`GetModelRef()`, not the
+  explicit `TRef(GetModelInstance())`).
+- The last flag write clears bits 1 and 2 of m_oUnk300
+  (`rlwinm 0,31,28`: two `Set(n, TFALSE)` calls merged); the draft cleared
+  bit 3.

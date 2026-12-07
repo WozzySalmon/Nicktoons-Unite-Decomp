@@ -79,30 +79,30 @@ AMiniFleabot::AMiniFleabot()
     m_oModelRefs[0] = TNULL;
     m_oModelRefs[1] = TNULL;
 
+    ANTWorldEntityAnimated::Unk7F08461C(1);
+    Unk7F079494();
+    Unk7F079564();
+    Unk7F082720();
+    Unk7F07A5C4(0);
+    ANTCharEntity::Unk7F082B04(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
+    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
     ANTCharEntity *pChar = this;
-    pChar->ANTWorldEntityAnimated::Unk7F08461C(1);
-    pChar->Unk7F079494();
-    pChar->Unk7F079564();
-    pChar->Unk7F082720();
-    pChar->Unk7F07A5C4(0);
-    pChar->ANTCharEntity::Unk7F082B04(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
-    pChar->FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
     pChar->m_fUnk158 = 6.0f;
     pChar->m_fUnk15C = 6.0f;
-    TINT iType = g_pUnk80195B58->m_pUnk0->m_iUnk0;
-    pChar->m_iUnk180 = iType;
-    pChar->m_iUnk17C = iType;
-    pChar->FindComponent<AMotorComponent>()->Unk13(6.0f);
-    pChar->m_oUnk84.Set(2, TFALSE);
+    pChar->m_iUnk17C = g_pUnk80195B58->m_pUnk0->m_iUnk0;
+    m_iUnk180 = pChar->m_iUnk17C;
+    FindComponent<AMotorComponent>()->Unk13(6.0f);
+    m_oUnk84.Set(2, TFALSE);
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iUnk414 = oModel->Unk7F05C1C0(TString8("ch_locator_gun"));
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iUnk410 = oModel->Unk7F05C1C0(TString8("c_r_foot"));
     }
-    m_oUnk300.m_Values[0] &= ~8;
+    m_oUnk300.Set(1, TFALSE);
+    m_oUnk300.Set(2, TFALSE);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
 }
 
