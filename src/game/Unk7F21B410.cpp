@@ -23,6 +23,8 @@
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F218C84.h"
+#include "game/TUnk801958E8.h"
+#include "game/AFreeCamera.h"
 
 
 // ---- TUnk7F21B410: the location icon ----
@@ -116,13 +118,13 @@ void TUnk7F21B410::Unk7F21BBC0(TFLOAT a_fDeltaTime)
 {
     m_pFrame->m_uiFlags |= 1;
     m_pIcon->m_uiFlags |= 1;
-    Unk7F21B964(a_fDeltaTime);
+    Unk7F21B964();
 }
 
 extern const TFLOAT lbl_801984C8;
 extern const TFLOAT lbl_801984CC;
 
-void TUnk7F21B410::Unk7F21B964(TFLOAT)
+void TUnk7F21B410::Unk7F21B964()
 {
     TVector2 vScreen;
     TVector4 vPos = m_pOwner->Unk7F082C48();
@@ -169,6 +171,57 @@ void TUnk7F21B410::Unk7F21B964(TFLOAT)
     vScreen.x *= fScaleX;
     vScreen.y *= fScaleY;
     Unk7F2AC944(vScreen.x, vScreen.y, 0.0f);
+}
+
+// The hidden-owner check: every 0.1 seconds, casts a ray from the camera to
+// the owner and shows both pictures only when a hit on the way has a normal
+// facing the camera (dot product below zero). Then places the icon if
+// either picture is showing.
+void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
+{
+    m_fUnk68 -= a_fDeltaTime;
+    if (!(m_fUnk68 > 0.0f)) {
+        m_fUnk68 = 0.1f;
+        TUnk7F063540Hits oHits;
+        oHits.m_iCount = 0;
+        TUnk7F0649Hit *pHit = oHits.m_aHits;
+        for (TINT i = 0; i < 0x100; i++) {
+            pHit->m_iUnk0 = 0;
+            pHit->m_iUnk4 = -1;
+            pHit->m_iUnk8 = -1;
+            pHit->m_fUnkC = -1.0f;
+            pHit->m_iUnk10 = 0;
+            pHit++;
+        }
+        TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+        const TVector4 &rCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+        const TVector4 &rPos = m_pOwner->Unk7F082C48();
+        TVector4 vDir = rPos - rCamera;
+        TFLOAT fDistance = vDir.Magnitude();
+        if (!(fDistance > 0.0f)) {
+            m_pFrame->m_uiFlags &= ~1u;
+            m_pIcon->m_uiFlags &= ~1u;
+            return;
+        }
+        vDir.Divide(fDistance);
+        pWorld->Unk7F063540(rCamera, vDir, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x20);
+        TBOOL bHidden = TFALSE;
+        for (TINT i = 0; i < oHits.Unk7F00FCA4(); i++) {
+            if (!(Unk7F067D3C(&oHits.m_aHits[i]).Unk7F299154(vDir) >= 0.0f)) {
+                bHidden = TTRUE;
+                break;
+            }
+        }
+        if (bHidden) {
+            m_pFrame->m_uiFlags |= 1;
+            m_pIcon->m_uiFlags |= 1;
+        } else {
+            m_pFrame->m_uiFlags &= ~1u;
+            m_pIcon->m_uiFlags &= ~1u;
+        }
+    }
+    if (m_pFrame->IsVisible() || m_pIcon->IsVisible())
+        Unk7F21B964();
 }
 
 void TUnk7F21B410::Render()

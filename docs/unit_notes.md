@@ -17275,3 +17275,16 @@ original's order. Not changed:
   direct stack loads, while ours goes through a pointer register. The
   constructor, `Set`, a temporary, member stores and a model pointer local
   all give the same result.
+
+## Unk7F21B410 (location icon): fn_7F21BC04 written
+
+- fn_7F21BC04 (the hidden-owner ray check, called from Tick when the owner's
+  flag 0x10 is set) is written: 85 of 173 instructions differ, all register
+  numbering after the ray cast. Found: the owner's position is bound to a
+  `const TVector4 &` (the subtraction then reads both sides through pointers,
+  as the original does); fn_7F21B964 takes no float (the original never sets
+  f1 before calling it). Left: the original keeps `&oHits` in a register for
+  the count call in the loop and rebuilds `&vDir` each time; ours does the
+  reverse. Loop forms (pointer, while, `< 0.0f`) and the direction's forms
+  (`/=`, a separate delta, an if/else) did not help. The permuter can't parse
+  the function (references).

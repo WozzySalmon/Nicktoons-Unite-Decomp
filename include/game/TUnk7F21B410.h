@@ -26,7 +26,7 @@ public:
     void Unk7F21B710(TFLOAT a_fAngle);
     // Shows both pictures and places the icon at the screen's edge (fn_7F21B964).
     void Unk7F21BBC0(TFLOAT a_fDeltaTime);
-    void Unk7F21B964(TFLOAT a_fDeltaTime) __asm__("fn_7F21B964");
+    void Unk7F21B964() __asm__("fn_7F21B964");
     void Unk7F21BC04(TFLOAT a_fDeltaTime) __asm__("fn_7F21BC04");
 
     TUnk7F2AE338 *m_pFrame;   // 0x4C
