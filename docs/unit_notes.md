@@ -17385,3 +17385,19 @@ original's order. Not changed:
   `if (!(life - age > 0.198f))` with `if (iFrame <= 5) 6 else 7` inside, and
   `Unk7F1FFC94`'s two timers use `!(t < limit)`; `Unk7F1FE384`'s distance
   tests are `!(d >= 100.0f)` / `!(d >= 625.0f)`.
+- `game/ADPL1RatCatchingState.cpp`: the rat's update (`Unk7F1FEDB0`) and
+  its three model animations (`Unk7F1FF118`, `Unk7F1FF2BC`,
+  `Unk7F1FF488`) verify. The animations are piecewise lerps of the scale's
+  x and z and of the alpha over the time at 0xA0; the constants are only
+  right when written as differences (`fT * (1.8f - 1.4f) + 1.4f` gives
+  0x3ECCCCCC, a plain 0.4f gives 0x3ECCCCCD) and reciprocals
+  (`1.0f / (0.33f - 0.165f)`). The tests are `!(t > a)` (`bgt`) and
+  `!(t <= b)` (`cror un,eq,lt`), the multiply is `vScale *= m_fUnkAC`
+  (`Multiply` through the saved pointer), and the third model sets both
+  parts with `vScale.z = vScale.x = ...` in each branch. 0xB0 is the
+  entity the rat follows (`APlayerEntity` passes itself; its slot-29
+  position is copied each frame), not a particle: `Unk7F1FF628` read the
+  particle through it by mistake and now uses 0xA4, which verifies.
+  `Unk7F1FF6C8` (the debris burst, names from `lbl_800B82B4`) is written
+  but keeps 66 differing instructions: the original holds the 0 it stores
+  in the projectile's 0x40 in a saved register.

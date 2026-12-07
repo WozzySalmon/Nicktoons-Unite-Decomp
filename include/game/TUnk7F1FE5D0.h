@@ -5,6 +5,7 @@
 #include "toshi/TRef.h"
 #include "game/TUnk7F1E8F14.h"
 #include "game/AParticle.h"
+#include "game/ANTWorldEntity.h"
 #include "toshi/TPString8.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
@@ -44,7 +45,7 @@ public:
     AParticle *m_pUnkA4;               // 0xA4: the shadow's particle
     TFLOAT m_fUnkA8;                   // 0xA8
     TFLOAT m_fUnkAC;                   // 0xAC
-    AParticle *m_pUnkB0;              // 0xB0: emitter
+    ANTWorldEntity *m_pUnkB0;          // 0xB0: the entity it follows (the player)
     TUINT8 m_aUnkB4[0xC];              // 0xB4..0xBF
 };
 

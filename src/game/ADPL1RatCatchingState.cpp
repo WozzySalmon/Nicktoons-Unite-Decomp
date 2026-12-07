@@ -205,7 +205,40 @@ void TUnk7F1FE5D0::Unk7F1FE8A4(const TVector4 &a_rPosition, const TPString8 &a_r
 
 void TUnk7F1FE5D0::Unk7F1FEDB0(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x1D4 bytes.
+    if (Unk7F1FEFCC() == TTRUE)
+        return;
+
+    if (m_pUnkB0) {
+        m_vec00 = m_pUnkB0->Unk7F0847A8();
+        if (m_aModels[0])
+            m_aModels[0]->Unk7F05BEC0(m_vec00);
+        if (m_aModels[1])
+            m_aModels[1]->Unk7F05BEC0(m_vec00);
+        if (m_aModels[2])
+            m_aModels[2]->Unk7F05BEC0(m_vec00);
+    }
+
+    // The two effects start when the time passes 0.165 and 0.66 seconds.
+    m_fUnkA0 += a_fDeltaTime;
+    if (!(m_fUnkA0 - a_fDeltaTime >= 0.165f) && !(m_fUnkA0 < 0.165f) && m_pName1C)
+        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*m_pName1C, m_vec00, TVector4::VEC_NEGY, TTRUE);
+    if (!(m_fUnkA0 - a_fDeltaTime >= 0.66f) && !(m_fUnkA0 < 0.66f) && m_pName20)
+        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*m_pName20, m_vec00, TVector4::VEC_NEGY, TTRUE);
+
+    TUnk7F1E8F14 *pShadow = &m_oUnk30;
+    TBOOL bActive = TTRUE;
+    if (pShadow->m_pParticle == TNULL)
+        bActive = TFALSE;
+    if (bActive)
+        pShadow->Unk7F1E907C(m_vec00, a_fDeltaTime);
+
+    if (m_aModels[0])
+        Unk7F1FF118();
+    if (m_aModels[1])
+        Unk7F1FF2BC();
+    if (m_aModels[2])
+        Unk7F1FF488();
+    Unk7F1FF628(a_fDeltaTime);
 }
 
 void TUnk7F1FE5D0::Unk7F1FEF84()
@@ -246,22 +279,102 @@ void TUnk7F1FE5D0::Unk7F1FEFFC()
 
 void TUnk7F1FE5D0::Unk7F1FF110(void *a_pUnk)
 {
-    m_pUnkB0 = static_cast<AParticle *>(a_pUnk);
+    m_pUnkB0 = static_cast<ANTWorldEntity *>(a_pUnk);
 }
 
+// The first model's squash and stretch: it widens over 0.132 seconds, then
+// over the next 0.33 seconds stretches and fades out.
 void TUnk7F1FE5D0::Unk7F1FF118()
 {
-    // Not decompiled yet: the original is 0x1A4 bytes.
+    TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
+    TFLOAT fAlpha = 0.0f;
+    if (!(m_fUnkA0 < 0.0f)) {
+        if (!(m_fUnkA0 > 0.132f)) {
+            TFLOAT fT = m_fUnkA0 * (1.0f / 0.132f);
+            vScale.x = fT * (1.0f - 0.5f) + 0.5f;
+            vScale.z = fT * (1.4f - 0.5f) + 0.5f;
+        } else if (!(m_fUnkA0 > 0.462f)) {
+            TFLOAT fT = (m_fUnkA0 - 0.132f) * (1.0f / 0.33f);
+            vScale.x = fT * (2.5f - 1.0f) + 1.0f;
+            vScale.z = fT * (1.8f - 1.4f) + 1.4f;
+        } else {
+            vScale.x = 2.5f;
+            vScale.z = 1.8f;
+        }
+        if (!(m_fUnkA0 > 0.132f)) {
+            fAlpha = 1.0f;
+        } else if (m_fUnkA0 <= 0.462f) {
+            fAlpha = 1.0f - (m_fUnkA0 - 0.132f) * (1.0f / 0.33f);
+        } else {
+            m_aModels[0]->Unk7F05C010(0);
+            return;
+        }
+
+        vScale *= m_fUnkAC;
+    }
+    m_aModels[0]->Unk7F05C5A0(fAlpha);
+    m_aModels[0]->m_vUnk20 = vScale;
 }
 
+// The second model: it appears at 0.165 seconds, grows until 0.33, then
+// stretches and fades out until 0.825.
 void TUnk7F1FE5D0::Unk7F1FF2BC()
 {
-    // Not decompiled yet: the original is 0x1CC bytes.
+    TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
+    TFLOAT fAlpha = 0.0f;
+    if (!(m_fUnkA0 < 0.165f)) {
+        if (!(m_fUnkA0 > 0.33f)) {
+            TFLOAT fT = (m_fUnkA0 - 0.165f) * (1.0f / (0.33f - 0.165f));
+            vScale.x = fT * (1.05f - 0.8f) + 0.8f;
+            vScale.z = fT * (0.975f - 0.8f) + 0.8f;
+        } else if (!(m_fUnkA0 > 0.825f)) {
+            TFLOAT fT = (m_fUnkA0 - 0.33f) * (1.0f / (0.825f - 0.33f));
+            vScale.x = fT * (1.8f - 1.05f) + 1.05f;
+            vScale.z = fT * (1.5f - 0.975f) + 0.975f;
+        } else {
+            vScale.x = 1.8f;
+            vScale.z = 1.5f;
+        }
+        if (!(m_fUnkA0 > 0.33f)) {
+            fAlpha = (m_fUnkA0 - 0.165f) * (1.0f / (0.33f - 0.165f));
+        } else if (!(m_fUnkA0 <= 0.825f)) {
+            m_aModels[1]->Unk7F05C010(0);
+            return;
+        } else {
+            fAlpha = 1.0f - (m_fUnkA0 - 0.33f) * (1.0f / (0.825f - 0.33f));
+        }
+        vScale *= m_fUnkAC;
+    }
+    m_aModels[1]->Unk7F05C5A0(fAlpha);
+    m_aModels[1]->m_vUnk20 = vScale;
 }
 
+// The third model: it appears at 0.33 seconds, grows until 0.495, keeps
+// growing for a second while it fades out, then the rat is done.
 void TUnk7F1FE5D0::Unk7F1FF488()
 {
-    // Not decompiled yet: the original is 0x1A0 bytes.
+    TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
+    TFLOAT fAlpha = 0.0f;
+    if (!(m_fUnkA0 < 0.33f)) {
+        if (!(m_fUnkA0 > 0.495f))
+            vScale.z = vScale.x = (m_fUnkA0 - 0.33f) * (1.0f / (0.495f - 0.33f)) * (0.875f - 0.5f) + 0.5f;
+        else if (!(m_fUnkA0 > 1.495f))
+            vScale.z = vScale.x = (m_fUnkA0 - 0.495f) * (2.0f - 0.875f) + 0.875f;
+        else
+            vScale.z = vScale.x = 2.0f;
+        if (!(m_fUnkA0 > 0.495f)) {
+            fAlpha = (m_fUnkA0 - 0.33f) * (1.0f / (0.495f - 0.33f)) * 0.8f;
+        } else if (!(m_fUnkA0 <= 1.495f)) {
+            m_aModels[2]->Unk7F05C010(0);
+            Unk7F1FEFFC();
+            return;
+        } else {
+            fAlpha = (m_fUnkA0 - 0.495f) * (0.0f - 0.8f) + 0.8f;
+        }
+        vScale *= m_fUnkAC;
+    }
+    m_aModels[2]->Unk7F05C5A0(fAlpha);
+    m_aModels[2]->m_vUnk20 = vScale;
 }
 
 void TUnk7F1FE5D0::Unk7F1FF628(TFLOAT a_fDeltaTime)
@@ -269,12 +382,12 @@ void TUnk7F1FE5D0::Unk7F1FF628(TFLOAT a_fDeltaTime)
     TFLOAT f = m_oUnk30.m_vColour.w;
     if (f == 0.0f)
         return;
-    if (m_pUnkB0 != TNULL) {
-        TFLOAT fSpeed = a_fDeltaTime * m_fUnkA8;
-        TFLOAT f2 = m_pUnkB0->m_fUnk5C + fSpeed;
+    if (m_pUnkA4 != TNULL) {
+        TFLOAT f2 = m_pUnkA4->m_fUnk5C;
+        f2 += a_fDeltaTime * m_fUnkA8;
         if (!(f2 >= 0.0f))
             f2 = 0.0f;
-        m_pUnkB0->m_fUnk5C = f2;
+        m_pUnkA4->m_fUnk5C = f2;
         m_fUnkA8 = a_fDeltaTime * (m_fUnkAC * -10.0f) + m_fUnkA8;
     }
     f = f - a_fDeltaTime;
@@ -283,9 +396,40 @@ void TUnk7F1FE5D0::Unk7F1FF628(TFLOAT a_fDeltaTime)
     m_oUnk30.Unk7F1E9388( f);
 }
 
+// NonMatching: the original keeps the 0 for m_pUnk40 in a saved register
+// (one more saved register, 8 more bytes of frame) and loads m_vec00's z
+// and w in the other order.
 void TUnk7F1FE5D0::Unk7F1FF6C8()
 {
-    // Not decompiled yet: the original is 0x1E0 bytes.
+    TINT iType = m_iUnk24;
+    if (iType != -1) {
+        TVector4 vPosition = m_vec00;
+        TVector4 vVelocity = TVector4::VEC_ZERO;
+        TVector4 vScale(1.5f, 1.5f, 1.5f, 1.0f);
+        const TCHAR **ppNames = lbl_800B82B4[iType].m_apNames;
+        TINT iName = 0;
+        for (TINT i = 0; i < 10; i++) {
+            // The original reuses this vector's stack slot for oScale, so
+            // its scope ends here.
+            {
+                TVector4 vRandom;
+                Unk7F1AAA8C(vRandom, 2, 4, 3.0f, 6.0f);
+                vVelocity = vRandom;
+            }
+            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, vPosition, vVelocity);
+            if (pProjectile) {
+                TVector4 oScale = vScale;
+                TVector4 oZero = TVector4::VEC_ZERO;
+                ((AProjectileDebris *)pProjectile)->Unk7F17AFBC(ppNames[iName], oScale, oZero);
+                pProjectile->m_pUnk40 = TNULL;
+                do {
+                    iName++;
+                    if (iName > 3)
+                        iName = 0;
+                } while (ppNames[iName] == TNULL);
+            }
+        }
+    }
 }
 
 TUnk80195DB8::TUnk80195DB8()
