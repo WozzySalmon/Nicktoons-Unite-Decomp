@@ -311,11 +311,7 @@ TBOOL TGUIWidget::serialise_stateslaves_callback(TGUIWidget *a_pWidget, void *a_
 
 TGUIWidget *TGUIWindow::GetFocusNeighbour(TGUIWidget *a_pWidget, NeighbourDirection a_eDirection)
 {
-    FocusNeighbour oKey;
-    oKey.m_pWidget = a_pWidget;
-    oKey.m_eDirection = a_eDirection;
-
-    FocusMap::Iterator it = m_aFocusMap.Find(oKey);
+    FocusMap::Iterator it = m_aFocusMap.Find(FocusNeighbour(FocusKey(a_pWidget, a_eDirection)));
     if (it == m_aFocusMap.End())
         return TNULL;
     return it->m_pNeighbour;

@@ -15,9 +15,19 @@ class TGUIWindow : public TGUIWidget {
     TDECLARE_CLASS();
 
 public:
-    struct FocusNeighbour {
+    // The widget and direction an entry is sorted by (a name made up here).
+    // The original default-constructs it (TNULL, NeighbourDirection_NUMOF)
+    // and then copies a filled one in: GetFocusNeighbour's key and the
+    // elements of a grown focus map show both steps.
+    struct FocusKey {
+        FocusKey() : m_pWidget(TNULL), m_eDirection(NeighbourDirection_NUMOF) {}
+        FocusKey(TGUIWidget *a_pWidget, NeighbourDirection a_eDirection) : m_pWidget(a_pWidget), m_eDirection(a_eDirection) {}
         TGUIWidget *m_pWidget;          // 0x0
         NeighbourDirection m_eDirection; // 0x4
+    };
+    struct FocusNeighbour : public FocusKey {
+        FocusNeighbour() {}
+        FocusNeighbour(const FocusKey &a_rcKey) { FocusKey::operator=(a_rcKey); }
         TGUIWidget *m_pNeighbour;       // 0x8
         ~FocusNeighbour() {}
     };

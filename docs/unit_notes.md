@@ -19506,3 +19506,10 @@ copies differ and are not merged (75-85 instructions).
   from an 8-byte {widget, direction} object in another stack slot (two
   loads, then two stores), as if the key part were its own struct that is
   assigned.
+  - Follow-up: the focus entry is `FocusNeighbour : FocusKey` (made-up name
+    for the 8-byte widget/direction part, default `TNULL`/`NUMOF`), with a
+    constructor that assigns a `FocusKey`. `GetFocusNeighbour` is
+    `FocusMap::Iterator it = m_aFocusMap.Find(FocusNeighbour(FocusKey(a_pWidget,
+    a_eDirection)));` (86%; left: stack slot order, `it` sits first in the
+    original's frame) and `DeserialiseFocusMap` rose from 68% to 71% (the
+    grown array now default-constructs its elements, as the original does).
