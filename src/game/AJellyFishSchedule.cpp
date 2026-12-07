@@ -114,25 +114,21 @@ TBOOL AJellyFishSchedule::Unk7F1C0EC0(TINT a_iUnk)
         ((AJellyFish *)m_pUnk0C)->Unk7F084810(0x30, -1.0f);
         return TTRUE;
     case 0x42:
-        Unk7F0D5D20()->Unk7F0D4B14();
-        return TTRUE;
+        return Unk7F0D5D20()->Unk7F0D4B14();
     case 0x43: {
         Unk7F0D5D20()->Unk7F0D4B14();
-        AJellyFish *pOwner = (AJellyFish *)m_pUnk0C;
-        TVector4 oFrom = pOwner->m_vTranslation;
-        TVector4 oTo = Unk7F0D5D20()->m_oUnk1C0;
         TVector4 oOut;
+        TVector4 oFrom = ((AJellyFish *)m_pUnk0C)->m_vTranslation;
+        TVector4 oTo = Unk7F0D5D20()->m_oUnk1C0;
         Unk7F0D5D20()->Unk7F0D4780(oFrom, oTo, oOut);
-        TINT iArg = m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1;
-        if (m_pUnk20->Unk7F1B9C20(iArg, 0x43) == TFALSE)
-            pOwner->Unk7F084810(0x31, -1.0f);
+        if (m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x43) == TFALSE)
+            ((AJellyFish *)m_pUnk0C)->Unk7F084810(0x31, -1.0f);
         return TTRUE;
     }
     case 0x07:
         Unk7F0D5D20()->Unk7F0D4D1C(0);
         return TTRUE;
     case 0x0F:
-        Unk7F0D5D20()->Unk7F0D4058(2);
         ((AJellyFish *)m_pUnk0C)->Unk7F084810(2, -1.0f);
         return TTRUE;
     default:
@@ -142,9 +138,6 @@ TBOOL AJellyFishSchedule::Unk7F1C0EC0(TINT a_iUnk)
 
 void AJellyFishSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    AJellyFish *pOwner = (AJellyFish *)m_pUnk0C;
-    TUnk7F1C2810 *pUnk = (TUnk7F1C2810 *)pOwner;
-
     switch (a_iUnk) {
     case 0x09:
     case 0x3D:
@@ -153,28 +146,30 @@ void AJellyFishSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x40:
     case 0x41:
     case 0x44:
-    case 0x45: {
-        TFLOAT fValue = pUnk->Unk7F0E8424();
-        if (!(fValue <= 0.0f))
+    case 0x45:
+        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
             return;
-        if (!(pUnk->Unk7F0E8438() <= fValue))
+        if (m_pUnk18->m_fUnkC <= m_pUnk18->Unk7F0E8424())
             return;
         Unk7F1C0C58(a_iUnk, TFALSE);
         return;
-    }
+    case 0x42:
+        Unk7F1C0C58(a_iUnk, TFALSE);
+        return;
     case 0x0F:
-        if (!(pUnk->Unk7F0E8438() < TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk94))
-            Unk7F1C0C58(a_iUnk, TFALSE);
+        if (m_pUnk18->m_fUnkC < TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk94)
+            return;
+        Unk7F1C0C58(a_iUnk, TFALSE);
         return;
     case 0x43: {
-        AJellyFish *pJelly = (AJellyFish *)((ANTEntityComponent *)m_pUnk0C);
-        TVector4 oTo = pJelly->m_oUnk1C0;
-        if (TVector4::VEC_ZERO.IsEqual(oTo)) {
+        TVector4 oTarget = Unk7F0D5D20()->m_oUnk1C0;
+        if (TVector4::VEC_ZERO.IsEqual(oTarget)) {
             Unk7F1C0B78(a_iUnk);
             return;
         }
-        if (!(TVector4::DistanceSq(pOwner->m_vTranslation, oTo) > 0.01f))
-            Unk7F1C0C58(a_iUnk, TFALSE);
+        if (TVector4::DistanceSq(((AJellyFish *)m_pUnk0C)->m_vTranslation, TVector4(Unk7F0D5D20()->m_oUnk1C0)) > 0.01f)
+            return;
+        Unk7F1C0C58(a_iUnk, TFALSE);
         return;
     }
     default:

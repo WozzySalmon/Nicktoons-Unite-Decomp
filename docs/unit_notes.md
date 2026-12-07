@@ -17952,3 +17952,13 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   whose first member is the variable `lbl_801984C8`: the guarded initialiser clears it
   with `memset` and then stores the members; the result is copied word by word into
   the `TVector4`. A `TFLOAT[4]` static or a static `TVector4` gives different code.
+
+### game/AJellyFishSchedule — Unk7F1C0EC0 (verified), Unk7F1C0358 (closer)
+- `Unk7F1C0EC0`: case 0x0F only plays state 2 (no `Unk7F0D4058(2)`); case 0x42 returns
+  `Unk7F0D4B14()`'s result; in 0x43 the slot-33 call takes the ternary inline and
+  the owner (`m_pUnk0C`) is reread for the 0x31 call.
+- `Unk7F1C0358` (126 vs 126, 41 differ): the timed cases return when the task time is
+  `<= 0` or `m_fUnkC <= time` (the old code had both tests reversed); 0x42 calls
+  `Unk7F1C0C58` directly; 0x43 copies the jellyfish's target twice. Left: the second
+  inline time read; the original loads `m_fUnkC` first and keeps an `fmr` from 0.0
+  on the null path.
