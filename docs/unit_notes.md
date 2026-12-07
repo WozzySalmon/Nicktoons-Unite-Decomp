@@ -17925,3 +17925,10 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   the four `Unk7F01E560()` results are temporaries. `Unk7F01E054` clears `m_iUnk18`
   (not `m_iUnk24`) and reads the alpha byte as `(TINT)(TUINT8)` (signed conversion).
 - `Unk7F01E840` works on the members directly (each `m_iUnk94 = -1` rereads the member).
+- `TUnk7F01CC28` constructor (verified): the huddata record pointer is read before
+  the element loop, and each part is placed with `m_oTransform.SetTranslation(x, y)`
+  (record floats 0x1E0..0x214). `Unk7F01D0EC` calls slot 14 of the elements with
+  `(a_iUnk, 0, 1)`: they are `TUnk7F20DA24`s (alpha animation), so the stand-in
+  `TUnk7F204B5C` in ACamera.h is cast to `TUnk7F20DA24 *` there. The unused
+  `TUnkGUIElement::Unk7F2AE610` declaration (labelled `_._12TUnk7F2AE5C0`) was a
+  wrong guess for that call and is removed.

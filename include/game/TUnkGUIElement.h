@@ -56,7 +56,6 @@ public:
     // The base class's GetDimensions (fn_7F2AC9C4), slot 5; Unk7F2AC9D8 is
     // its SetDimensions. Calls on a member object go straight to them.
     void Unk7F2AC9C4(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) TSTRIPPED;
-    void Unk7F2AE610(TINT a_iUnk) __asm__("_._12TUnk7F2AE5C0");
     // Offsets of the element inside its parent (fourth argument unused here).
     void Unk7F2AC944(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
     // The transform from the element's own coordinates to the screen's

@@ -7,6 +7,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/TRenderInterface.h"
+#include "game/TUnk7F219FDC.h"
 
 TDEFINE_CLASS_NORUNTIME(ACamera, TObject, 0x10001, 1);
 
@@ -55,26 +56,19 @@ TUnk7F01CAE0::~TUnk7F01CAE0()
 TUnk7F01CC28::TUnk7F01CC28()
     : AHudElement(2)
 {
+    TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk00;
     for (TINT i = 0; i < 6; i++) {
         m_apElements[i] = new TUnk7F204B5C("ScrewBit");
         m_apElements[i]->m_uiFlags &= ~1;
     }
     m_pElement = new TUnk7F204B5C("WireBit");
-    TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk00;
-    m_apElements[0]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk1E0;
-    m_apElements[0]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk1E4;
-    m_apElements[1]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk1E8;
-    m_apElements[1]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk1EC;
-    m_apElements[2]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk1F0;
-    m_apElements[2]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk1F4;
-    m_apElements[3]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk1F8;
-    m_apElements[3]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk1FC;
-    m_apElements[4]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk200;
-    m_apElements[4]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk204;
-    m_apElements[5]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk208;
-    m_apElements[5]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk20C;
-    m_pElement->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk210;
-    m_pElement->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk214;
+    m_apElements[0]->m_oTransform.SetTranslation(pUnk->m_fUnk1E0, pUnk->m_fUnk1E4);
+    m_apElements[1]->m_oTransform.SetTranslation(pUnk->m_fUnk1E8, pUnk->m_fUnk1EC);
+    m_apElements[2]->m_oTransform.SetTranslation(pUnk->m_fUnk1F0, pUnk->m_fUnk1F4);
+    m_apElements[3]->m_oTransform.SetTranslation(pUnk->m_fUnk1F8, pUnk->m_fUnk1FC);
+    m_apElements[4]->m_oTransform.SetTranslation(pUnk->m_fUnk200, pUnk->m_fUnk204);
+    m_apElements[5]->m_oTransform.SetTranslation(pUnk->m_fUnk208, pUnk->m_fUnk20C);
+    m_pElement->m_oTransform.SetTranslation(pUnk->m_fUnk210, pUnk->m_fUnk214);
     Unk7F01CF48();
     Unk7F01CFA8();
 }
@@ -145,12 +139,13 @@ void TUnk7F01CC28::Unk7F01D090()
 
 void TUnk7F01CC28::Unk7F01D0EC(TINT a_iUnk)
 {
+    // The elements are TUnk7F20DA24s (slot 14: the alpha animation).
     for (TINT i = 0; i < 6; i++) {
         if (m_apElements[i] != TNULL)
-            m_apElements[i]->Unk7F2AE610(a_iUnk);
+            ((TUnk7F20DA24 *)m_apElements[i])->Unk14(a_iUnk, 0, 1);
     }
     if (m_pElement != TNULL)
-        m_pElement->Unk7F2AE610(a_iUnk);
+        ((TUnk7F20DA24 *)m_pElement)->Unk14(a_iUnk, 0, 1);
 }
 
 void TUnk7F01CC28::Unk7F01D18C(TFLOAT a_fUnk)
