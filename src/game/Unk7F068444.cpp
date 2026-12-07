@@ -117,3 +117,97 @@ TBOOL TUnk7F068444::Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a_rDi
     }
     return bResult;
 }
+
+// The sphere at a_rCenter (radius a_fRadius) moving along a_rDirection
+// against the box a_rBoxCenter +- a_rBoxHalf: each face is two triangles.
+// The nearest hit before *a_pDistance is kept: its distance goes back to
+// *a_pDistance and its face normal (w 1.0f) to *a_pOut.
+TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
+                  TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf)
+{
+    TBOOL bHit = TFALSE;
+    const TVector4 *apVertices[3];
+    TVector4 aCorners[4];
+    TVector4 vNormal;
+    TPlane oPlane;
+    TFLOAT fNearest = *a_pDistance;
+
+    // One triangle of a face: a hit nearer than *a_pDistance is kept.
+#define TRIANGLE(A, B, C)                                                                              \
+    fDistance = *a_pDistance;                                                                          \
+    apVertices[0] = &aCorners[A];                                                                      \
+    apVertices[1] = &aCorners[B];                                                                      \
+    apVertices[2] = &aCorners[C];                                                                      \
+    oPlane.Unk7F294944(aCorners[A].AsVector3(), aCorners[B].AsVector3(), aCorners[C].AsVector3());     \
+    if (TMath::SweptSphereVsTriangle(a_rCenter, a_fRadius, a_rDirection, apVertices, fDistance, oPlane, vNormal) && \
+        !(fDistance > *a_pDistance)) {                                                                \
+        fNearest = fDistance;                                                                          \
+        bHit = TTRUE;                                                                                  \
+        a_pOut->Set(oPlane.AsVector4().x, oPlane.AsVector4().y, oPlane.AsVector4().z, 1.0f);           \
+    }
+
+    // +z
+    for (TINT i = 0; i < 4; i++)
+        aCorners[i] = a_rBoxCenter + TVector4::VEC_POSZ * a_rBoxHalf.z;
+    aCorners[0].x -= a_rBoxHalf.x;
+    aCorners[0].y -= a_rBoxHalf.y;
+    aCorners[1].x += a_rBoxHalf.x;
+    aCorners[1].y -= a_rBoxHalf.y;
+    aCorners[2].x += a_rBoxHalf.x;
+    aCorners[2].y += a_rBoxHalf.y;
+    aCorners[3].x -= a_rBoxHalf.x;
+    aCorners[3].y += a_rBoxHalf.y;
+    TFLOAT fDistance;
+    TRIANGLE(0, 1, 2)
+    TRIANGLE(2, 3, 0)
+
+    // -z
+    for (TINT i = 0; i < 4; i++)
+        aCorners[i] -= TVector4::VEC_POSZ * a_rBoxHalf.z * 2.0f;
+    TRIANGLE(2, 1, 0)
+    TRIANGLE(0, 3, 2)
+
+    // +x
+    for (TINT i = 0; i < 4; i++)
+        aCorners[i] = a_rBoxCenter + TVector4::VEC_POSX * a_rBoxHalf.x;
+    aCorners[0].z -= a_rBoxHalf.z;
+    aCorners[0].y -= a_rBoxHalf.y;
+    aCorners[1].z += a_rBoxHalf.z;
+    aCorners[1].y -= a_rBoxHalf.y;
+    aCorners[2].z += a_rBoxHalf.z;
+    aCorners[2].y += a_rBoxHalf.y;
+    aCorners[3].z -= a_rBoxHalf.z;
+    aCorners[3].y += a_rBoxHalf.y;
+    TRIANGLE(2, 1, 0)
+    TRIANGLE(0, 3, 2)
+
+    // -x
+    for (TINT i = 0; i < 4; i++)
+        aCorners[i] -= TVector4::VEC_POSX * a_rBoxHalf.x * 2.0f;
+    TRIANGLE(0, 1, 2)
+    TRIANGLE(2, 3, 0)
+
+    // +y
+    for (TINT i = 0; i < 4; i++)
+        aCorners[i] = a_rBoxCenter + TVector4::VEC_POSY * a_rBoxHalf.y;
+    aCorners[0].x -= a_rBoxHalf.x;
+    aCorners[0].z -= a_rBoxHalf.z;
+    aCorners[1].x -= a_rBoxHalf.x;
+    aCorners[1].z += a_rBoxHalf.z;
+    aCorners[2].x += a_rBoxHalf.x;
+    aCorners[2].z += a_rBoxHalf.z;
+    aCorners[3].x += a_rBoxHalf.x;
+    aCorners[3].z -= a_rBoxHalf.z;
+    TRIANGLE(0, 1, 2)
+    TRIANGLE(2, 3, 0)
+
+    // -y
+    for (TINT i = 0; i < 4; i++)
+        aCorners[i] -= TVector4::VEC_POSY * a_rBoxHalf.y * 2.0f;
+    TRIANGLE(2, 1, 0)
+    TRIANGLE(0, 3, 2)
+#undef TRIANGLE
+
+    *a_pDistance = fNearest;
+    return bHit;
+}

@@ -62,6 +62,11 @@ public:
     void Unk7F069648(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk) __asm__("fn_7F069648");
 }; // 0x44
 
+// The sphere at a_rCenter (radius a_fRadius) moving along a_rDirection
+// against the box a_rBoxCenter +- a_rBoxHalf (Unk7F069444's box test).
+TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
+                  TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf) __asm__("fn_7F06878C");
+
 inline TBOOL TUnk7F068444::TestUnk38(TINT a_iMask) const { return (m_iUnk38 & a_iMask) ? TTRUE : TFALSE; }
 
 #endif

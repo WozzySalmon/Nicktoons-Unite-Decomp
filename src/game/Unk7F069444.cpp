@@ -1,37 +1,12 @@
 // Unit 0x7F069444-0x7F069724: the collision object's box tests (no data of its own).
 #include <new>
-#include "game/AAINetwork.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/AApplication.h"
-#include "game/AGUITextureFactory.h"
-#include "game/ALoadingScreenState.h"
-#include "game/ASkinShader.h"
-#include "game/ANTEntityManager.h"
-#include "game/ASSeqController.h"
-#include "game/TUnk80195AE0.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C50.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195D30.h"
-#include "game/ANTCharEntity.h"
-#include "game/APropPlatform.h"
-#include "game/ATerrainInterface.h"
-#include "toshi/TRenderInterface.h"
-#include "game/TUnk7F06A114.h"
+#include "game/ANTWorldEntity.h"
+#include "game/TUnk7F062634.h"
+#include "game/TUnk7F063540.h"
 #include "game/TUnk7F068444.h"
-#include "game/TUnk7F069A64.h"
-#include "game/TUnk7F069E78.h"
-#include "game/TUnk7F1808E0Base.h"
 #include "game/TUnk801958E8.h"
 #include "toshi/TMath.h"
-#include "toshi/TDebug.h"
-#include "toshi/TMemory.h"
-#include "toshi/TModel.h"
-#include "toshi/PPropertyReader.h"
-#include "toshi/TPlane.h"
-#include "toshi/TPString8Static.h"
-#include "toshi/TSkeleton.h"
-#include "toshi/TStringManager.h"
 
 // The mesh a_i of the list's set, with the offset first in the address
 // as the original has it.
@@ -50,10 +25,6 @@ extern const TFLOAT lbl_8005008C[];
 extern const TFLOAT lbl_80050420[];
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
-// The swept box against the six faces' quads of this box (the big search).
-TBOOL Unk7F06878C(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance, TVector4 *a_pOut,
-                  const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf, TFLOAT a_fUnk) __asm__("fn_7F06878C");
-
 TBOOL TUnk7F068444::Unk7F069444(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance,
                                 TVector4 *a_pOut, TINT a_iUnk5, TINT a_iUnk6, TINT a_iUnk7, TFLOAT a_fUnk1,
                                 TFLOAT a_fUnk2)
@@ -61,7 +32,7 @@ TBOOL TUnk7F068444::Unk7F069444(const TVector4 &a_rCenter, const TVector4 &a_rHa
     TBOOL bResult;
     if (m_pList == TNULL) {
         TVector4 vHalf = m_vUnk20;
-        bResult = Unk7F06878C(a_rCenter, a_rHalf, a_pDistance, a_pOut, m_vUnk10, vHalf, a_fUnk1);
+        bResult = Unk7F06878C(a_rCenter, a_fUnk1, a_rHalf, a_pDistance, a_pOut, m_vUnk10, vHalf);
     } else
         bResult = m_pList->Unk7F068144((TINT)&a_rCenter, a_fUnk1, (TINT)&a_rHalf, (TINT)a_pDistance,
                                        (TINT)a_pOut, a_fUnk2, a_iUnk5, a_iUnk7, a_iUnk6);

@@ -19777,3 +19777,32 @@ copies differ and are not merged (75-85 instructions).
     `Unk7F07BE88` (a file-scope one goes to the end of `.rodata`);
   - a `TSTRIPPED` `UnkStripped()` returning `-1.0f` after the grab fills
     the word before the vtables (the next word is alignment).
+
+## game/Unk7F068444.cpp and game/Unk7F069444.cpp (the collision box)
+
+- `fn_7F06878C` (`Unk7F06878C`, 814 instructions) is written: a sphere
+  (radius in f1) moving along a direction against a box, as the twelve
+  triangles of its six faces, through `TPlane::Unk7F294944` and
+  `TMath::SweptSphereVsTriangle` (fn_7F291F40). The nearest hit's distance
+  goes back through the pointer and the plane's normal (w 1.0f) to the out
+  vector. 38 of 814 instructions differ, all the same thing: in each of the
+  twelve hit blocks the original loads the `1.0f` before the plane's y and
+  z, ours after. Reading the constant through `extern const TFLOAT
+  lbl_8004FE68[]` matches exactly, so the original's load is not treated as
+  a moveable literal; every natural spelling tried (literal, local or file
+  `static const`, class static defined before or after, a float local,
+  `Set(TVector3)`, w stored first, the six orders of the hit block's three
+  statements) gives 38 or more.
+- What it took to get there: the radius is the **second** parameter
+  (`(center, radius, direction, ...)`, the prologue copies f1 right after
+  r3); each corner loop has its own `for (TINT i = 0; ...)` counter (one
+  shared `i` swaps the saved registers); `bHit` is declared before the
+  arrays and `fNearest` after them; the three vertex pointers are stored
+  before the plane call; the distance test is `!(fDistance > *a_pDistance)`
+  (`bgt`, no `cror`); the normal is read through `oPlane.AsVector4()` (y and
+  z through the plane's register).
+- With the radius second, the caller `fn_7F069444` matches too (the old
+  difference in `a_pOut`'s register is gone), so `game/Unk7F069444.cpp` is
+  linked (`Matching`, `.rodata` 0x8004FE90-0x8004FEA0: only `"bad_alloc"`).
+  Its includes were cut to the five headers it needs: the old list pulled in
+  the `"[ERROR] %s is too long..."` and `TTexture...HAL` strings.
