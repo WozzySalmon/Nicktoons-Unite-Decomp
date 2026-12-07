@@ -48,7 +48,8 @@ public:
     TFLOAT m_fUnk30, m_fUnk34, m_fUnk38, m_fUnk3C;
     TFLOAT m_fUnk40, m_fUnk44, m_fUnk48, m_fUnk4C;
     TFLOAT m_fUnk50, m_fUnk54, m_fUnk58, m_fUnk5C, m_fUnk60;
-    TUINT8 m_aUnk64[0x1C];
+    TFLOAT m_fUnk64, m_fUnk68, m_fUnk6C, m_fUnk70, m_fUnk74, m_fUnk78;
+    TFLOAT m_fUnk7C; // 0x7C: the save slot entry's picture's turning speed
     TFLOAT m_fUnk80;
 };
 

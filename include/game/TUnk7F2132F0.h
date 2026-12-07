@@ -8,21 +8,64 @@
 #include "game/TUnk7F21171C.h"
 #include "game/TUnk7F037D6C.h"
 
-class TUnk7F2AE5C0;
+#include "game/TUnk7F2AE5C0.h"
+
+class TUnk7F2AECAC;
 
 // Three menu entries whose small functions are written (code in
 // game/Unk7F202744.cpp); only the members those functions use are declared.
 
-// vtable lbl_800A4700 (constructor fn_7F2132F0).
+// What TUnk7F2132F0::Init builds the entry from (0x30 bytes; the save slot
+// entry fills two).
+struct TUnk7F2132F0Record {
+    const TUnk7F2AECAC *m_pSection; // 0x00: a picture beside the texts (or none)
+    TUnk801956C0 *m_pFont;          // 0x04: the first text's font
+    TUnk801956C0 *m_pFont2;         // 0x08: the second text's
+    TUINT32 m_uiUnk0C;              // 0x0C: the texts' colours
+    TUINT32 m_uiUnk10;              // 0x10
+    const TWCHAR *m_wszText;        // 0x14
+    const TWCHAR *m_wszText2;       // 0x18
+    TFLOAT m_fWidth;                // 0x1C
+    TFLOAT m_fUnk20;                // 0x20
+    TFLOAT m_fAlpha;                // 0x24: the alpha when not selected
+    TFLOAT m_fScale;                // 0x28: the texts' scales
+    TFLOAT m_fScaleSelected;        // 0x2C
+};
+
+// A menu entry with two texts and a picture that turns while selected
+// (0x88 bytes, vtable lbl_800A4700).
 class TUnk7F2132F0 : public TUnk7F038B90 {
 public:
+    TUnk7F2132F0();
+    virtual ~TUnk7F2132F0();
     virtual void Render();
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13(TFLOAT a_fDeltaTime);
     virtual TINT Unk14(const TUINT32 *a_puiFlags);
+    virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();
 
-    TUINT8 m_aUnk58[0x6C - 0x58];
-    TFLOAT m_fUnk6C; // 0x6C
+    void Init(const TUnk7F2132F0Record *a_pRecord) __asm__("fn_7F2134AC");
+    // Turns the picture by its speed (huddata) times a_fDeltaTime.
+    void Unk7F213D78(TFLOAT a_fDeltaTime);
+    // Stops the picture turning and puts it back upright.
+    void Unk7F213DBC();
+
+    TUnk7F2AE5C0 *m_pUnk58;   // 0x58: holds the rest
+    TUnk7F2AE5C0 *m_pUnk5C;   // 0x5C: the picture
+    TUnk7F2AE5C0 *m_pUnk60;   // 0x60: a clear box of its size
+    TUnk7F21171C *m_pUnk64;   // 0x64: the first text
+    TUnk7F21171C *m_pUnk68;   // 0x68: the second
+    TFLOAT m_fUnk6C;          // 0x6C
+    TINT m_iUnk70;            // 0x70: selected
+    TFLOAT m_fAlpha;          // 0x74: the alpha when not selected
+    TUINT32 m_uiColour;       // 0x78: the picture's colour when not selected
+    TWCHAR *m_wszText;        // 0x7C: copies of the texts
+    TWCHAR *m_wszText2;       // 0x80
+    TINT m_iUnk84;            // 0x84: the picture is turning
 };
 
 // vtable lbl_800A47B0 (constructor fn_7F211DF8); a picture entry.

@@ -16966,3 +16966,17 @@ original's order. Not changed:
   are retyped (0x64..0x78 `TUnk7F2AE5C0*`, 0x7C..0x88 `TUnk7F038C88*`,
   0xB4 the value text). `TUnk7F211560Record` has a constructor (material
   TNULL, floats 0.0f, colour 0xFF). Unit: 270/346 verified.
+- `game/Unk7F202744.cpp`: `TUnk7F2132F0` (vtable lbl_800A4700; the 0x88-byte
+  entry with two texts and a picture that turns while selected, two of them
+  in the save slot entry) is written: constructor (a full mem-initialiser
+  list; assignments in the body come out in another order), destructor,
+  Unk11/12/13, SetEnabled, GetDimensions and the two picture helpers verify.
+  0x7F2132F0 is its destructor, not its constructor (0x7F21327C).
+  `Init` (fn_7F2134AC, record `TUnk7F2132F0Record`, 0x30 bytes) is 26 off:
+  the original stores the first text record's default colours through the
+  record's address register (as plain `TUINT32` fields do) and the second
+  record's through r1 (as `TColor` fields do). A plain first record and a
+  `TColor` second one verifies, but only with a cast, so it stays off. The
+  colours come from an inline `Colour(r, g, b, 1.0f)` (255 x each part), which
+  puts 1.0f first in the pool. `TUnk8019565C3C`'s 0x64..0x7C are floats
+  (0x7C: the picture's turning speed, degrees per second). Unit: 279/346.
