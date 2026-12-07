@@ -1828,3 +1828,19 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   the address in each arm: write the assignments in the function itself
   (`TFLOAT fR = ...;`). Nicktoons Unite!'s front-end colour step
   (Unk7F20A09C: one instruction more, 161 off, until the helper went).
+
+## A float constant kept in a saved register from the top of a function
+
+- When the original loads a pool constant (`lfs f31, 255.0`) at the very
+  top, before calls it isn't used across, look for an earlier, folded use
+  of the same constant. A struct's inline constructor default such as
+  `m_uiColour = Colour(0.0f, 0.0f, 0.0f, 1.0f)` folds to `0xFF`, but its
+  `255.0f` load stays as a pseudo that CSE reuses for later `x * 255.0f`.
+  That pseudo now lives across calls, so it gets a saved FPR, and the first
+  scheduling pass (which may move a set across a call only when its pseudo
+  already crosses one) lifts the load to the top.
+- Written without that earlier use, the load sits right before its first
+  use in a volatile register (`lfs f9`), and the pool order changes. The
+  folded default also names 1.0 and 255.0 in the pool at that point.
+  Nicktoons Unite!'s on/off entry set-up (fn_7F2109F4: 49 off until the
+  picture record's default colour was built this way).
