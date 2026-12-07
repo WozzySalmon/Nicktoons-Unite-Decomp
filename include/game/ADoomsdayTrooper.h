@@ -100,6 +100,15 @@ public:
             m_fTime = 0.0f;
             m_iCount = 0;
         }
+        // Counts a running time down; true once it drops below 0.
+        TBOOL Tick(TFLOAT a_fDeltaTime)
+        {
+            if (!(m_fTime <= 0.0f)) {
+                m_fTime -= a_fDeltaTime;
+                return m_fTime < 0.0f;
+            }
+            return TFALSE;
+        }
         TFLOAT m_fTime;         // 0x43C
         TINT m_iCount;          // 0x440
     } m_oUnk43C;

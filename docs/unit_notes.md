@@ -18768,3 +18768,16 @@ copies differ and are not merged (75-85 instructions).
   original clears it through the pair's address (`addi rN,this,0x43C`) here,
   in slot 11 and in the constructor. `Unk7F086BE8` with the same
   `GetModelRef()` copy is 15 off (frame layout only).
+- ADoomsdayTrooper slot 11 `Unk7F082B5C` verified, rewritten from the
+  original. The 0x43C pair gained `Tick(dt)` (`if (!(t <= 0)) { t -= dt;
+  return t < 0; } return false;`, which gives the `mfcr`/`extrwi` bool).
+  State 0x2C runs a nested switch on 0x450 (case 2 slows the slide at 0x5F0
+  by 50 a second, clamped at 0, and falls into case 1's `Unk7F0D0AF4`); the
+  0x2C case is written before the 0x27-0x29 one. The 0x444 timer ends with
+  `Unk7F0D10E0(1)` and, if the `doomsday_blockstart`/`blockloop` animation
+  is playing, starts `doomsday_blockend` (the draft used the knock-down and
+  impact names, and zeroed the timer). The bone's translation goes to
+  `m_oUnk400.Unk7F1E36CC`. Codegen: an `ANTCharEntity *pChar` declared in
+  the expiry block (gcse hoists `this + 0x10` above the test and reuses it
+  for the slot-24 call) and a second one for the model read; the animation
+  tests use `m_pAnimD0` through `this`.

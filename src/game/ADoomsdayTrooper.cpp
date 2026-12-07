@@ -217,40 +217,54 @@ void ADoomsdayTrooper::Unk7F0BCCC0(TINT a_iUnk)
 
 void ADoomsdayTrooper::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AEnemy::Unk7F082B5C(a_fDeltaTime);
 
-    if (!(m_oUnk43C.m_fTime <= 0.0f)) {
+    if (m_oUnk43C.Tick(a_fDeltaTime)) {
+        ANTCharEntity *pChar = this;
         m_iUnk3BC = -1;
         pChar->m_iUnk280 = 0;
         m_oUnk43C.Reset();
     }
+    ANTCharEntity *pChar = this;
 
-    TINT iState = Unk7F084624();
-    if ((TUINT)(iState - 0x27) <= 2U)
-        Unk7F0CF504();
-    else if (iState == 0x2C) {
-        if (m_iUnk450 == 1 || m_iUnk450 == 2)
+    switch (Unk7F084624()) {
+    case 0x2C:
+        switch (m_iUnk450) {
+        case 2:
+            // The slide slows down by 50 a second.
+            m_fUnk5F0 -= a_fDeltaTime * 50.0f;
+            if (!(m_fUnk5F0 >= 0.0f))
+                m_fUnk5F0 = 0.0f;
+        case 1:
             Unk7F0D0AF4(a_fDeltaTime);
+            break;
+        }
+        break;
+    case 0x27:
+    case 0x28:
+    case 0x29:
+        Unk7F0CF504();
+        break;
     }
 
     if (!(m_fUnk444 <= 0.0f)) {
         m_fUnk444 -= a_fDeltaTime;
-        if (!(m_fUnk444 > 0.0f)) {
-            m_fUnk444 = 0.0f;
+        if (!(m_fUnk444 >= 0.0f)) {
             Unk7F0D10E0(1);
-            if (pChar->m_pAnimD0->Unk7F020E64(s_strKnockDownBack.m_oString) != 0
-                || pChar->m_pAnimD0->Unk7F020E64(s_strImpactEnd.m_oString) != 0)
-                Unk7F0BFAB4(s_strSoundImpact.m_oString);
+            if (m_pAnimD0->Unk7F020E64(s_strBlockStart.m_oString) != 0
+                || m_pAnimD0->Unk7F020E64(s_strBlockLoop.m_oString) != 0)
+                Unk7F0BFAB4(s_strBlockEnd.m_oString);
         }
     }
 
-    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
     TMatrix44 mBone;
-    oModel->Unk7F05C25C(m_iUnk430, mBone);
-    m_oUnk400.Unk7F1E36CC(&mBone, a_fDeltaTime);
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C25C(m_iUnk430, mBone);
+    }
+    m_oUnk400.Unk7F1E36CC(&mBone.GetTranslation(), a_fDeltaTime);
     Unk7F0D0744(a_fDeltaTime);
-    if (m_oShield.m_iUnk15C != 0)
+    if (m_oShield.Unk7F1ED4DC())
         m_oShield.Unk7F082B5C(a_fDeltaTime);
 }
 
