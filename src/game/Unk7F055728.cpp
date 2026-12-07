@@ -1846,10 +1846,10 @@ void AModelInstance::Unk7F05BF78(const TVector4 &a_rVec)
 // Sets bit 1 of the flags and tells the listeners (event 1 or 0).
 void AModelInstance::Unk7F05C0D0(TINT a_iUnk)
 {
-    if (a_iUnk == 1 && !((m_uiUnk14 >> 1) & 1)) {
+    if (a_iUnk == 1 && ((m_uiUnk14 >> 1) & 1) == 0) {
         TINT iEvent = 0;
         m_oEmitter8.Throw(&iEvent);
-    } else if (a_iUnk == 0 && ((m_uiUnk14 >> 1) & 1)) {
+    } else if (a_iUnk == 0 && ((m_uiUnk14 >> 1) & 1) == 1) {
         TINT iEvent = 1;
         m_oEmitter8.Throw(&iEvent);
     }
@@ -2203,10 +2203,8 @@ void AModelInstance::Unk7F05D2F0(const TVector4 &a_rVec)
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
-            pLOD->m_aBoundingSphere[0] = a_rVec.x;
-            pLOD->m_aBoundingSphere[1] = a_rVec.y;
-            pLOD->m_aBoundingSphere[2] = a_rVec.z;
-            if (!(pLOD->m_aBoundingSphere[3] > a_rVec.w))
+            *(TVector3 *)pLOD->m_aBoundingSphere = a_rVec.AsVector3();
+            if (!(pLOD->m_aBoundingSphere[3] >= a_rVec.w))
                 pLOD->m_aBoundingSphere[3] = a_rVec.w;
         }
     }
