@@ -17317,3 +17317,10 @@ original's order. Not changed:
   (operand order) and stores `w = 1.0f` through the pointer between y and
   z; `Add` plus `vCentre.w = 1.0f` is closest (`Set`, member stores and a
   copied sum are further off).
+- `TUnk7F059C10::Unk7F059C54` (fn_7F059C54, a bone's world matrix: the
+  bone transform with its position scaled by 0x10, times the owner's
+  rotation and translation) is written: 64 vs 64 instructions, 37 differ.
+  Only the 64-byte copy of the owner matrix differs: the original keeps the
+  destination pointer in r30 and the source in r6 and rebuilds `&mOwner`
+  for the multiply; ours swaps them. `TMatrix44 mOwner = a_rOut;`,
+  assignment and a temporary give the same code.

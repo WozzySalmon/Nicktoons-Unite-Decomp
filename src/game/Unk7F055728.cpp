@@ -331,6 +331,20 @@ TUnk7F059C10::TUnk7F059C10(void *a_pUnk4, void *a_pUnk8)
     m_pUnk2C = TNULL;
 }
 
+// The world matrix of bone a_iBone: the bone's current transform with its
+// position scaled by 0x10, then turned and moved by the owner's rotation and
+// translation.
+void TUnk7F059C10::Unk7F059C54(TINT a_iBone, TMatrix44 &a_rOut)
+{
+    TMatrix44 mBone;
+    ((TUnk7F2A40E0 *)m_pUnk2C->m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
+    mBone.GetTranslation().Multiply(m_vUnk10);
+    a_rOut.SetFromQuaternion(*(const TQuaternion *)m_pUnk4);
+    a_rOut.GetTranslation() = m_pUnk8->m_vUnk00;
+    TMatrix44 mOwner = a_rOut;
+    a_rOut.Multiply(mOwner, mBone);
+}
+
 // Creates the shaders, the model loader and the keyframe library manager,
 // then sets the fog and the ambient colour from the lighting object.
 TBOOL TUnk7F055728::Unk55CD0()
