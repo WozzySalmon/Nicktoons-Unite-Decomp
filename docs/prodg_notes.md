@@ -1632,3 +1632,21 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   it (7 instructions instead of 4). Construct it in the return statement
   instead (`return It(x);` with an `It(Entry *)` constructor).
 - Nicktoons Unite `ADeathZone::Unk7F15EFE4` (the death-zone list iterator).
+
+## Findings from AWalkerShield, AWeaponShrinkGun and APhaseSoldierSummon
+
+- **A method called through an inline operator reuses a saved register.**
+  `oAverage /= iCount;` (inline `operator/=` calling `Divide`) passes
+  `mr r3, r28` where `r28` already holds `&oAverage`; `oAverage.Divide(iCount)`
+  recomputes `addi r3, r1, 8`.
+- **Dividing by a literal 0.5 becomes `x + x`.** Where the original keeps
+  `fdivs` by a constant (`lfs` of 0.5 from `.rodata`), the divisor is a plain
+  local (`TFLOAT fHalf = 0.5f;`): GCC folds `x / 0.5f` into `x * 2` and then
+  `x + x`, but not a division by a variable.
+- **A float wrap loop that stores once:** `if (!(m <= 1.0f)) { TFLOAT f = m;
+  do f -= 1.0f; while (f > 1.0f); m = f; }` gives `stfs; fcmpu; cror; bso`
+  over a register loop and one store after it. A `while` on the member stores
+  every pass.
+- **Reading a singleton per branch:** a `TUnk8019599CInner *p =
+  Singleton->m_pUnk34;` hoisted above an `if`/`switch` loads it before the
+  test; the original reads `ms_pSingleton->m_pUnk34->m_f...` inside each branch.
