@@ -531,6 +531,54 @@ APlayerEntity *TUnk80195D14::Unk7F1C68D4(TBOOL a_bActive, TINT *a_piIndex, TINT 
     return pFewest;
 }
 
+// TTRUE when all four players' Unk7F084688 holds.
+TBOOL TUnk80195D14::Unk7F1C6B18()
+{
+    TBOOL bAll = TFALSE;
+    if (m_apPlayers[2]->Unk7F084688() && m_apPlayers[3]->Unk7F084688() && m_apPlayers[0]->Unk7F084688() &&
+        m_apPlayers[1]->Unk7F084688())
+        bAll = TTRUE;
+    return bAll;
+}
+
+// TFALSE when a player fails Unk7F084688 but passes Unk7F080388.
+TBOOL TUnk80195D14::Unk7F1C6BE0()
+{
+    if ((!m_apPlayers[2]->Unk7F084688() && m_apPlayers[2]->Unk7F080388()) ||
+        (!m_apPlayers[3]->Unk7F084688() && m_apPlayers[3]->Unk7F080388()) ||
+        (!m_apPlayers[0]->Unk7F084688() && m_apPlayers[0]->Unk7F080388()) ||
+        (!m_apPlayers[1]->Unk7F084688() && m_apPlayers[1]->Unk7F080388()))
+        return TFALSE;
+    return TTRUE;
+}
+
+TBOOL TUnk80195D14::Unk7F1C6D38()
+{
+    if (m_apPlayers[2]->Unk7F080388() || m_apPlayers[0]->Unk7F080388() || m_apPlayers[1]->Unk7F080388())
+        return TFALSE;
+    if (m_apPlayers[3]->Unk7F080388()) {
+        if (m_apPlayers[3]->m_pUnk44C)
+            return (TBOOL)m_apPlayers[3]->m_pUnk44C->Unk7F0803B8();
+        return (TBOOL)m_apPlayers[3]->Unk7F0803B8();
+    }
+    return TTRUE;
+}
+
+static inline TBOOL HasUnk4E0(APlayerEntity *a_pPlayer)
+{
+    return a_pPlayer->m_pUnk4E0 != TNULL;
+}
+
+// TTRUE when a player has an entity at 0x4E0.
+TBOOL TUnk80195D14::Unk7F1C6E40()
+{
+    TBOOL bAny = TFALSE;
+    if (HasUnk4E0(m_apPlayers[2]) || HasUnk4E0(m_apPlayers[3]) || HasUnk4E0(m_apPlayers[0]) ||
+        HasUnk4E0(m_apPlayers[1]))
+        bAny = TTRUE;
+    return bAny;
+}
+
 TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
 {
     if (a_iController == 5 || a_iUnk3A0 == 5)

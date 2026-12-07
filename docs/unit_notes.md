@@ -16657,3 +16657,10 @@ original's order. Not changed:
   test is `if (fDistance >= fClosest) continue;` (`cror eq,gt; bso`), the
   start value is the shared `.sdata2` FLT_MAX `lbl_801984EC` (a literal
   goes to `.rodata`), and `Unk7F1C68D4`'s loop is `i <= 3`.
+- Player manager: the all-player checks `Unk7F1C6B18`, `Unk7F1C6BE0`,
+  `Unk7F1C6D38` and `Unk7F1C6E40` match. They test the players in the
+  order 2, 3, 0, 1 (`Unk7F1C6D38`: 2, 0, 1, then 3). Shapes: one combined
+  condition per function (`TBOOL b = TFALSE; if (a && b && ...) b = TTRUE;`
+  or `if ((...) || (...)) return TFALSE;`: separate `if`s give separate
+  `li r3,0` blocks); the 0x4E0 test goes through an inline that returns
+  `!= TNULL` (the original materialises the bool).
