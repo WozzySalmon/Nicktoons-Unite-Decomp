@@ -348,6 +348,12 @@ TUnk7F02F1DCIterator::TUnk7F02F1DCIterator(TUnk7F02F0BCArray *a_pArray)
 {
 }
 
+// The end iterator.
+TUnk7F02F1DCIterator::TUnk7F02F1DCIterator(TUnk7F02F0BCArray *a_pArray, TUnk7F02F1F0Tag)
+    : m_iIndex(a_pArray->m_iCount), m_pArray(a_pArray)
+{
+}
+
 void TUnk7F02F1DCIterator::Unk7F02F204(TUnk7F02F0BCArray *a_pArray, const TUnkCommand *a_pCommand, TINT a_iIndex)
 {
     TINT i = a_pCommand->m_iUnk00;

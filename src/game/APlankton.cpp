@@ -336,6 +336,11 @@ TFLOAT APlankton::Unk7F0C3D00()
     return m_fUnk75C;
 }
 
+TFLOAT APlankton::Unk7F1074C4() const
+{
+    return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkFC;
+}
+
 void APlankton::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (Unk7F0C0840()) {

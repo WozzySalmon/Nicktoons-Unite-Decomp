@@ -25,7 +25,7 @@ public:
 
     // In this class's unit; ignores its receiver and reads a float from
     // lbl_80195B1C's object (APlanktonSchedule calls it on the boss).
-    TFLOAT Unk7F1074C4() const __asm__("fn_7F1074C4");
+    TFLOAT Unk7F1074C4() const;
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11

@@ -17148,3 +17148,9 @@ original's order. Not changed:
   `ASoundManager::IsSingletonCreated() == TTRUE`. It is 5 off: the
   original loads both `m_pUnk40` and `m_iUnkB0` before the first store to
   the new projectile.
+- `game/APlankton.cpp`: `Unk7F1074C4` (fn_7F1074C4, renamed
+  `Unk7F1074C4__C9APlankton`) returns lbl_80195B1C's 0xC object's float
+  at 0xFC (`TUnk7F0F5E48Object::m_fUnkFC`, typed).
+- `game/Unk7F02E34C.cpp`: the command array's end iterator constructor
+  (`TUnk7F02F1DCIterator(array, TUnk7F02F1F0Tag)`: index = the array's
+  count) verifies.
