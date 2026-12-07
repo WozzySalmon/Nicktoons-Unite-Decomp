@@ -99,9 +99,9 @@ void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rC
 
     Unk7F08461C(1);
 
-    if (m_oUnkD0.m_pUnk2C->m_pUnk18->m_iUnk44 != 0) {
+    if (m_oUnkD0.m_pUnk2C->m_pUnk18->m_pCollision != TNULL) {
         m_pUnk20->m_pList = new TUnk7F067DE0();
-        m_pUnk20->m_pList->Unk7F067E24((TUnk7F067434 *)m_oUnkD0.m_pUnk2C->m_pUnk18->m_iUnk44,
+        m_pUnk20->m_pList->Unk7F067E24(m_oUnkD0.m_pUnk2C->m_pUnk18->m_pCollision,
                                       (TUnk7F0674F8 *)m_oUnkD0.m_pUnk2C->m_pUnk04);
     } else {
         m_pUnk20->m_vUnk20.Unk7F298D20(a_rColour);

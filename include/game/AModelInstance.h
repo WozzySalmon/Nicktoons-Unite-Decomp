@@ -12,7 +12,7 @@ class TString8;
 class TVector4;
 class TUnk7F05BBAC;
 class TUnk7F2A7624;
-class TUnk7F022F6C; // APropBall's Unk7F1244CC reads m_iUnk44 at model + 0x18
+class TUnk7F05ABDC; // the model cache that made the instance
 class TSkeletonInstance;
 
 // A model instance (its unit, game/Unk7F055728.cpp, is not decompiled yet).
@@ -24,7 +24,7 @@ class TSkeletonInstance;
 // there with no offset (the constructor stores it at 0xB8).
 class AModelInstance : public TRefCounted {
 public:
-    AModelInstance(TUnk7F022F6C *a_pUnk18, TUnk7F2A7624 *a_pTransform, TINT a_iUnk);
+    AModelInstance(TUnk7F05ABDC *a_pModel, TUnk7F2A7624 *a_pTransform, TINT a_iUnk);
     virtual ~AModelInstance();
 
     // What TRef<AModelInstance> calls when the count reaches 0.
@@ -36,7 +36,9 @@ public:
     // original's `rlwinm` (an unsigned byte gives `andi.`).
     TINT8 m_uiUnk14;
     TUINT8 m_aUnk15[0x3];  // 0x15..0x17
-    TUnk7F022F6C *m_pUnk18; // 0x18
+    // 0x18: the model cache that made it (TUnk7F05ABDC::Unk7F05B10C passes
+    // itself; its name at 0x8 and collision set at 0x44 are read through it).
+    TUnk7F05ABDC *m_pUnk18;
     TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F
     TVector4 m_vUnk20;     // 0x20..0x2F: the four floats fn_7F1EDF00 writes
     TFLOAT m_fUnk30;       // 0x30: AProjectileVlad's charge spread
@@ -102,6 +104,8 @@ public:
     TString8 *Unk7F05BBD0();
     // Registers a callback and its argument on the model.
     void Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg) __asm__("fn_7F05D948");
+    // Sets the model cache's 0x48 flag.
+    void Unk7F05DA1C();
     // fn_7F05D9BC(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
     void Unk7F05C0D0(TINT a_iUnk) __asm__("fn_7F05C0D0");
     void Unk7F05D988();

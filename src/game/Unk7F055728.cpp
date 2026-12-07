@@ -1655,7 +1655,7 @@ TRef<AModelInstance> TUnk7F05ABDC::Unk7F05B10C()
 {
     TManagedModel *pModel = m_pModel;
     TUnk7F2A40E0 *pScene = Unk7F2A498C(pModel, Unk7F05B4E8(m_oName).m_pBuffer);
-    TRef<AModelInstance> oRef(new AModelInstance((TUnk7F022F6C *)this, (TUnk7F2A7624 *)pScene, 0));
+    TRef<AModelInstance> oRef(new AModelInstance(this, (TUnk7F2A7624 *)pScene, 0));
     m_oRefs.PushBack(oRef);
     TFLOAT fFar = TUnk7F055728::ms_pSingleton->m_fUnk14;
     TFLOAT fNear = fFar * 0.7f;
@@ -1710,8 +1710,8 @@ void Unk7F05B9B0(TUnk7F053798 *a_pViewfinder, TUnk7F054400 *a_pObject)
 
 // The model instance's constructor: the defaults of its transform state and
 // the hook it leaves in the transform object.
-AModelInstance::AModelInstance(TUnk7F022F6C *a_pUnk18, TUnk7F2A7624 *a_pTransform, TINT a_iUnk)
-    : m_pUnk04(a_pTransform), m_oEmitter8(this), m_uiUnk14(0), m_pUnk18(a_pUnk18),
+AModelInstance::AModelInstance(TUnk7F05ABDC *a_pModel, TUnk7F2A7624 *a_pTransform, TINT a_iUnk)
+    : m_pUnk04(a_pTransform), m_oEmitter8(this), m_uiUnk14(0), m_pUnk18(a_pModel),
       m_vUnk20(1.0f, 1.0f, 1.0f, 1.0f), m_fUnk30(0.0f), m_vUnk40(0.0f, 0.0f, 0.0f, 0.0f),
       m_vUnk50(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk60(0.0f, 0.0f, 0.0f, 1.0f),
       m_vUnk70(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk80(0.0f, 0.0f, 0.0f, 1.0f)
@@ -1754,7 +1754,7 @@ TSkeletonInstance *AModelInstance::Unk7F05BBC0()
 
 TString8 *AModelInstance::Unk7F05BBD0()
 {
-    return (TString8 *)((TUINT8 *)m_pUnk18 + 8);
+    return &m_pUnk18->m_oName;
 }
 
 // Shows or hides the model and tells the listeners (events 2 and 3).
@@ -1789,15 +1789,13 @@ TFLOAT AModelInstance::Unk7F05C5B8()
     return *(TFLOAT *)((TUINT8 *)m_pUnk04 + 0x88);
 }
 
-void Unk7F05DA1C(TUnk7F022F6C *a_pThis) __asm__("fn_7F05DA1C");
-
 // Registers a callback and its argument.
 void AModelInstance::Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg)
 {
     if (a_pCallback != TNULL)
-        Unk7F05DA1C(m_pUnk18);
-    m_aiUnk98[3] = (TINT)a_pArg;
+        Unk7F05DA1C();
     m_aiUnk98[2] = (TINT)a_pCallback;
+    m_aiUnk98[3] = (TINT)a_pArg;
 }
 
 void AModelInstance::Unk7F05D988()
@@ -1820,6 +1818,12 @@ void AModelInstance::Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime)
     m_aiUnk98[5] = a_iState;
     m_fUnkB0 = 1.0f;
     m_fUnkB4 = 0.0f;
+}
+
+// Sets the model cache's 0x48 flag.
+void AModelInstance::Unk7F05DA1C()
+{
+    m_pUnk18->m_iUnk48 = 1;
 }
 
 extern TINT lbl_80197338 __asm__("lbl_80197338");
@@ -2122,10 +2126,11 @@ void AModelInstance::Unk7F05CA5C()
         for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
             TModelLOD *pLOD = &pModel->m_LODs[iLOD];
             for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
-                TMaterial **ppMaterials = ((AFXMesh *)pLOD->ppMeshes[iMesh])->m_apMaterials;
+                AFXMesh *pMesh = (AFXMesh *)pLOD->ppMeshes[iMesh];
                 for (TINT i = 0; i < 3; i++) {
-                    if (ppMaterials[i] != TNULL)
-                        ((AFXMaterialHAL *)ppMaterials[i])->Unk7F050240(1);
+                    AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)pMesh->m_apMaterials[i];
+                    if (pMaterial)
+                        pMaterial->Unk7F050240(1);
                 }
             }
         }
@@ -2139,10 +2144,11 @@ void AModelInstance::Unk7F05CB24()
         for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
             TModelLOD *pLOD = &pModel->m_LODs[iLOD];
             for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
-                TMaterial **ppMaterials = ((AFXMesh *)pLOD->ppMeshes[iMesh])->m_apMaterials;
+                AFXMesh *pMesh = (AFXMesh *)pLOD->ppMeshes[iMesh];
                 for (TINT i = 0; i < 3; i++) {
-                    if (ppMaterials[i] != TNULL)
-                        ((AFXMaterialHAL *)ppMaterials[i])->Unk7F050240(0);
+                    AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)pMesh->m_apMaterials[i];
+                    if (pMaterial)
+                        pMaterial->Unk7F050240(0);
                 }
             }
         }

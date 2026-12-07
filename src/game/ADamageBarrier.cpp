@@ -49,7 +49,7 @@ void ADamageBarrier::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     Unk7F082B04(oVec);
     Unk7F0827A0();
 
-    TINT iUnk44 = m_pModel.Get()->m_pUnk18->m_iUnk44;
+    TINT iUnk44 = (TINT)m_pModel.Get()->m_pUnk18->m_pCollision;
     TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)iUnk44;
     if (pSet != TNULL) {
         TUnk7F067DE0 *pList = new TUnk7F067DE0();

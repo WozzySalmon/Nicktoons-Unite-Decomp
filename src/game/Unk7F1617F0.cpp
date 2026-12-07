@@ -426,7 +426,7 @@ void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         a_pProperties->Unk7F06A0D4(strModel, "ShrukenModel");
         m_pFilter1F4 = lbl_801958A0->Unk7F05F25C(TString8(strModel.GetString()));
         m_pFilter1F4->Unk7F05C010(0);
-        TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)m_pFilter1F4->m_pUnk18->m_iUnk44;
+        TUnk7F067434 *pSet = m_pFilter1F4->m_pUnk18->m_pCollision;
         TUnk7F067DE0 *pList = new TUnk7F067DE0();
         pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pFilter1F8->m_pList = pList;

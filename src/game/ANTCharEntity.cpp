@@ -960,7 +960,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     TINT iSet;
     {
         TRef<AModelInstance> oModel1(m_pAnimD0->GetModelRef());
-        iSet = oModel1->m_pUnk18->m_iUnk44;
+        iSet = (TINT)oModel1->m_pUnk18->m_pCollision;
     }
     if (iSet != 0) {
         TUnk7F067DE0 *pList = new TUnk7F067DE0();

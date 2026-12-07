@@ -65,7 +65,7 @@ void AWorldPropAnimated::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     if (m_pUnk20 == TNULL) {
         m_pUnk20 = new TUnk7F068444(this, lbl_80197CF8);
-        TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)m_pAnimD0->GetModelRef()->m_pUnk18->m_iUnk44;
+        TUnk7F067434 *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (pSet) {
             TUnk7F067DE0 *pList = new TUnk7F067DE0();
             pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
@@ -116,7 +116,7 @@ void AWorldPropAnimated::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVecto
 
     if (m_pUnk20 == TNULL) {
         m_pUnk20 = new TUnk7F068444(this, lbl_80197CF8);
-        TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)m_pAnimD0->GetModelRef()->m_pUnk18->m_iUnk44;
+        TUnk7F067434 *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (pSet) {
             TUnk7F067DE0 *pList = new TUnk7F067DE0();
             pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);

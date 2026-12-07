@@ -20,7 +20,7 @@ APropSprinkler::APropSprinkler()
     m_iUnk188 = 1;
     m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
 
-    pSet = (TUnk7F067434 *)(TUINT)m_pAnimD0->GetModelRef()->m_pUnk18->m_iUnk44;
+    pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
     pList = TNULL;
     if (pSet) {
         pList = new TUnk7F067DE0();

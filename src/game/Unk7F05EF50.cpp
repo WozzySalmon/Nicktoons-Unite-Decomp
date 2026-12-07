@@ -194,7 +194,7 @@ AModelInstance *TUnk7F05EF50::Unk7F05F37C(TUnk7F05ABDC *a_pEntry)
 
 void TUnk7F05EF50::Unk7F05F410(AModelInstance *a_pModel)
 {
-    ModelMap::Iterator it = Unk7F05F680(&m_oModels, reinterpret_cast<TUnk7F05ABDC *>(a_pModel->m_pUnk18));
+    ModelMap::Iterator it = Unk7F05F680(&m_oModels, a_pModel->m_pUnk18);
     it->m_Second->Unk7F05B290(a_pModel);
 }
 

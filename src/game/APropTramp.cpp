@@ -50,7 +50,7 @@ APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
     m_ucUnkB8 |= 0x80;
 
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-    TUnk7F067434 *pSet = (TUnk7F067434 *)oModel->m_pUnk18->m_iUnk44;
+    TUnk7F067434 *pSet = oModel->m_pUnk18->m_pCollision;
     if (pSet != TNULL) {
         m_pUnk20->m_pList = new TUnk7F067DE0();
         m_pUnk20->m_pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)oModel->m_pUnk04);

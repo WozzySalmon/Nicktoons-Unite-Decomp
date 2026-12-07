@@ -61,7 +61,7 @@ void AWorldPropStatic::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     // APropBall's matching fn_7F1244CC and APropShrinkable read this 0x44
     // word as an int and cast it to the collision set; the model's 0x4 is
     // passed as the list's opaque entity pointer (Unk7F067E24 only stores it).
-    TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)pMesh->m_pUnk2C->m_pUnk18->m_iUnk44;
+    TUnk7F067434 *pSet = pMesh->m_pUnk2C->m_pUnk18->m_pCollision;
     if (pSet) {
         TUnk7F067DE0 *pList = new TUnk7F067DE0();
         pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)pMesh->m_pUnk2C->m_pUnk04);

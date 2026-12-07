@@ -65,7 +65,7 @@ void APropShrinkable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     m_oUnk110.m_iUnk20 = 0;
     TUnk7F067DE0 *pList = new TUnk7F067DE0;
-    pList->Unk7F067E24((TUnk7F067434 *)(TINT)m_oUnk110.m_pUnk2C->m_pUnk18->m_iUnk44,
+    pList->Unk7F067E24(m_oUnk110.m_pUnk2C->m_pUnk18->m_pCollision,
                        (TUnk7F0674F8 *)m_oUnk110.m_pUnk4);
     m_pFilter->m_pList = pList;
 

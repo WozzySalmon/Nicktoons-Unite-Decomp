@@ -46,7 +46,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     TUnk7F067434 *pSet;
     {
         TRef<AModelInstance> oModel1(m_pAnimD0->GetModelRef());
-        pSet = (TUnk7F067434 *)oModel1->m_pUnk18->m_iUnk44;
+        pSet = oModel1->m_pUnk18->m_pCollision;
     }
     if (pSet) {
         TUnk7F067DE0 *pList = new TUnk7F067DE0();

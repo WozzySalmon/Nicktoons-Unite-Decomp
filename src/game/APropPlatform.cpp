@@ -54,7 +54,7 @@ APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
 
     if (a_iUnk == 1) {
         m_pUnk20 = new TUnk7F068444(this, -1);
-        TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)m_pAnimD0->GetModelRef()->m_pUnk18->m_iUnk44;
+        TUnk7F067434 *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (pSet) {
             TUnk7F067DE0 *pList = new TUnk7F067DE0();
             pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
