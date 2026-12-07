@@ -953,6 +953,8 @@ TUnkGUIElement **TUnk7F1D0668::At(TINT a_iIndex)
     return &m_apElements[a_iIndex];
 }
 
+// 6 instructions differ: the original sets up the update's constant before
+// the loop counter in each case (lis, then li).
 TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     const TFLOAT fDt = 0.01f;
@@ -979,7 +981,7 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
             } while (--iCount);
             m_iUnk60++;
             if (m_iUnk60 >= m_iUnk5C)
-                m_iUnk60 = iCount;
+                m_iUnk60 = 0;
             return TTRUE;
         }
         case 0xA: {

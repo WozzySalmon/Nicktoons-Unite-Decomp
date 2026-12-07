@@ -139,7 +139,7 @@ class TUnk80195698 {
 public:
     TUnk80195698(); // fn_7F026E40, 0x38 bytes
     ~TUnk80195698(); // fn_7F026E88
-    UNK_SINGLETON_STATICS(TUnk80195698, "lbl_80195698");
+    UNK_SINGLETON_STATICS(TUnk80195698, "_12TUnk80195698.ms_pSingleton");
     TINT m_unk00[0x38 / 4];
 };
 class TUnk80195D0C { // vtable at 0x8

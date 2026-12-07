@@ -16901,3 +16901,12 @@ original's order. Not changed:
   the growth in locals (`fGrowX = (sin(a) - 0.9f) * w * 0.9f`, then
   `SetDimensions(w + fGrowX, h + fGrowY)`); the comparisons are written
   `!(x <= K)` / `!(x >= K)`.
+- `lbl_80195698` is `_12TUnk80195698.ms_pSingleton` (TUnk80195698's
+  constructor in game/AInputMap.cpp stores `this` there, its destructor
+  clears it); the label was 8 bytes, nothing reads its second word, so it is
+  4 now. AInputMap goes from 60 to 62 verified, and TUnk7F1CDE44's three
+  calls verify. `lbl_800998D8` is `_vt.12TUnk7F1CF054` (its constructor and
+  destructor store it), so those verify too (game/Unk7F1CAEC0.cpp 94/102).
+  TUnk7F1CF054::Unk11 stays 6 instructions off (the update constant's `lis`
+  comes before the loop counter's `li` in the original); its `m_iUnk60 = 0`
+  no longer reuses the loop counter.
