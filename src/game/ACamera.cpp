@@ -89,23 +89,16 @@ TBOOL TUnk7F01CC28::OnAttach()
 
 void TUnk7F01CC28::OnDetach()
 {
-    TUnkGUIElement **pp = (TUnkGUIElement **)&m_apElements[0];
-    TINT n = 6;
-    do {
-        TUnkGUIElement *pElem = *pp;
-        if (pElem != TNULL) {
-            pElem->Unk7F2AC218();
-            pElem->m_pParent = TNULL;
-            delete pElem;
+    for (TINT i = 0; i < 6; i++) {
+        if (m_apElements[i] != TNULL) {
+            m_apElements[i]->RemoveFromParent();
+            delete m_apElements[i];
+            m_apElements[i] = TNULL;
         }
-        *pp = TNULL;
-        pp++;
-    } while (--n);
-    TUnkGUIElement *pElem = m_pElement;
-    if (pElem != TNULL) {
-        pElem->Unk7F2AC218();
-        pElem->m_pParent = TNULL;
-        delete pElem;
+    }
+    if (m_pElement != TNULL) {
+        m_pElement->RemoveFromParent();
+        delete m_pElement;
         m_pElement = TNULL;
     }
 }
@@ -196,24 +189,17 @@ void TUnk7F01CC28::Update(TFLOAT)
 void TUnk7F01CC28::Unk7F01CF48()
 {
     TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
-    TUnkGUIElement **pp = (TUnkGUIElement **)&m_apElements[0];
-    TINT n = 6;
-    do {
-        TUnkGUIElement *pElem = *pp;
-        pElem->Unk7F2AC218();
-        pElem->m_pParent = TNULL;
-        pRoot->AddChildTail(pElem);
-        pp++;
-    } while (--n);
+    for (TINT i = 0; i < 6; i++) {
+        m_apElements[i]->RemoveFromParent();
+        pRoot->AddChildTail(m_apElements[i]);
+    }
 }
 
 void TUnk7F01CC28::Unk7F01CFA8()
 {
-    TUnkGUIElement *pElem = m_pElement;
     TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
-    pElem->Unk7F2AC218();
-    pElem->m_pParent = TNULL;
-    pRoot->AddChildTail(pElem);
+    m_pElement->RemoveFromParent();
+    pRoot->AddChildTail(m_pElement);
 }
 
 // ---- the single-element HUD element ---------------------------------------
@@ -243,11 +229,9 @@ TBOOL TUnk7F01D234::OnAttach()
 
 void TUnk7F01D234::OnDetach()
 {
-    TUnkGUIElement *pElem = m_pElement;
-    if (pElem != TNULL) {
-        pElem->Unk7F2AC218();
-        pElem->m_pParent = TNULL;
-        delete pElem;
+    if (m_pElement != TNULL) {
+        m_pElement->RemoveFromParent();
+        delete m_pElement;
         m_pElement = TNULL;
     }
 }
@@ -374,11 +358,9 @@ TBOOL TUnk7F01D5E0::OnAttach()
 
 void TUnk7F01D5E0::OnDetach()
 {
-    TUnkGUIElement *pElem = m_pElement;
-    if (pElem != TNULL) {
-        pElem->Unk7F2AC218();
-        pElem->m_pParent = TNULL;
-        delete pElem;
+    if (m_pElement != TNULL) {
+        m_pElement->RemoveFromParent();
+        delete m_pElement;
         m_pElement = TNULL;
     }
 }
@@ -649,25 +631,19 @@ TBOOL TUnk7F01DBCC::OnAttach()
 
 void TUnk7F01DBCC::OnDetach()
 {
-    TUnkGUIElement *pElem = static_cast<TUnkGUIElement *>(m_pElement28);
-    if (pElem != TNULL) {
-        pElem->Unk7F2AC218();
-        pElem->m_pParent = TNULL;
-        delete pElem;
+    if (m_pElement28 != TNULL) {
+        m_pElement28->RemoveFromParent();
+        delete m_pElement28;
         m_pElement28 = TNULL;
     }
-    pElem = static_cast<TUnkGUIElement *>(m_pElement44);
-    if (pElem != TNULL) {
-        pElem->Unk7F2AC218();
-        pElem->m_pParent = TNULL;
-        delete pElem;
+    if (m_pElement44 != TNULL) {
+        m_pElement44->RemoveFromParent();
+        delete m_pElement44;
         m_pElement44 = TNULL;
     }
-    pElem = static_cast<TUnkGUIElement *>(m_pElement48);
-    if (pElem != TNULL) {
-        pElem->Unk7F2AC218();
-        pElem->m_pParent = TNULL;
-        delete pElem;
+    if (m_pElement48 != TNULL) {
+        m_pElement48->RemoveFromParent();
+        delete m_pElement48;
         m_pElement48 = TNULL;
     }
 }
@@ -722,21 +698,17 @@ void TUnk7F01DBCC::Unk7F01E054(TFLOAT a_fDeltaTime)
 void TUnk7F01DBCC::Unk7F01E18C(TINT a_iUnk)
 {
     TFLOAT fX, fY;
-    TUnkGUIElement *p = static_cast<TUnkGUIElement *>(m_pElement28);
-    p->GetDimensions(fX, fY);
-    TINT iValue = a_iUnk;
-    Unk7F01EE08(&iValue, (TINT)fX);
-    *(int *)&m_pElement28->m_oTransform.m_aVectors[2].x = iValue ^ 0x80000000;
+    m_pElement28->GetDimensions(fX, fY);
+    Unk7F01EE08(&a_iUnk, (TINT)fX);
+    m_pElement28->GetTransform().m_aVectors[2].x = a_iUnk;
 }
 
 void TUnk7F01DBCC::Unk7F01E22C(TINT a_iUnk)
 {
     TFLOAT fX, fY;
-    TUnkGUIElement *p = static_cast<TUnkGUIElement *>(m_pElement28);
-    p->GetDimensions(fX, fY);
-    TINT iValue = a_iUnk;
-    Unk7F01EF0C(&iValue, (TINT)fY);
-    *(int *)&m_pElement28->m_oTransform.m_aVectors[2].y = iValue ^ 0x80000000;
+    m_pElement28->GetDimensions(fX, fY);
+    Unk7F01EF0C(&a_iUnk, (TINT)fY);
+    m_pElement28->GetTransform().m_aVectors[2].y = a_iUnk;
 }
 
 TINT TUnk7F01DBCC::Unk7F01E2CC()

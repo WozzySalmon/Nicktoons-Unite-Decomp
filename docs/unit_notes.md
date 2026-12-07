@@ -17903,3 +17903,13 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   `iTop + a_iUnk <= iHeight - lbl_801956E8` when the top is on screen.
 - `Unk7F01EC5C`: the alpha colour is `MakeColour(0xFF, 0xFF, 0xFF, alpha)` (inline),
   giving the original's `li r0,-0x100; or`; a literal mask gives `oris`/`ori`.
+- The four `OnDetach`s (verified): `if (m_pX != TNULL) { m_pX->RemoveFromParent();
+  delete m_pX; m_pX = TNULL; }` on the member itself; `delete` reloads and re-tests
+  the member after the call (a local copy tests once). The six-element loops
+  (`OnDetach`, `Unk7F01CF48`) index `m_apElements[i]`, which reloads the slot after
+  each call.
+- `Unk7F01E18C`/`Unk7F01E22C` (39 vs 40): the value is clamped in place through
+  `&a_iUnk`, then stored as a float into the element's translation x / y. The
+  original keeps `&element->m_oTransform` in a register (`addi r9,r9,0xc;
+  stfs f0,0x10(r9)`); direct member access, `GetTransform()`, a reference, and an
+  inline helper all fold the offset.
