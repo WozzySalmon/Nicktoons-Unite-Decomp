@@ -27,8 +27,7 @@ ASyndicateGruntW::ASyndicateGruntW(TINT a_iUnk)
     m_pModel430->Unk7F05C010(0);
     m_pModel430->Unk7F05C808();
     {
-        TRef<AModelInstance> oModel;
-        oModel = m_pAnimD0->GetModelInstance();
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         m_iBone434 = oModel->Unk7F05C1C0(TString8("c_spine1", TNULL));
     }
 }
@@ -47,8 +46,7 @@ void ASyndicateGruntW::Unk7F082B5C(TFLOAT a_fDeltaTime)
     ASyndicateGrunt::Unk7F082B5C(a_fDeltaTime);
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
-        TRef<AModelInstance> oModel;
-        oModel = m_pAnimD0->GetModelInstance();
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         oModel->Unk7F05C25C(m_iBone434, oMatrix);
     }
     m_pModel430->Unk7F05BBDC(oMatrix);
@@ -59,8 +57,7 @@ void ASyndicateGruntW::Unk7F083C50()
     ANTCharEntity::Unk7F083C50();
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
-        TRef<AModelInstance> oModel;
-        oModel = m_pAnimD0->GetModelInstance();
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         oModel->Unk7F05C25C(m_iBone434, oMatrix);
     }
     m_pModel430->Unk7F05BBDC(oMatrix);

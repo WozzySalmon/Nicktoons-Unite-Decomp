@@ -18106,3 +18106,10 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   InitialiseClass/DeinitialiseClass, constructor, destructor, Unk7F1B7740,
   Unk7F0E77A4, then Unk7F1B7760 (the earlier comment had the initialise
   functions after the destructor).
+
+### ASyndicateGruntW (constructor verified, unit linked as Matching)
+
+- The constructor's model reference is `TRef<AModelInstance> oModel =
+  m_pAnimD0->GetModelRef();` (copy-initialised in its own block). A
+  default-constructed `TRef` assigned from `GetModelInstance()` takes its own
+  stack slot (frame 0x40 instead of 0x38) and moves the saved registers.
