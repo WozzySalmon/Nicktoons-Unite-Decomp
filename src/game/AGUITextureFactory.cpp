@@ -140,21 +140,20 @@ void AGUITextureFactory::Unk7F037080()
 {
     TArray<Texture *>::Iterator it = m_oTextures.Begin();
     TArray<Texture *>::Iterator end = m_oTextures.End();
-    while (it != end) {
-        Texture **pp = end.m_poArray->m_pData + it.m_iIndex;
+    for (; it.Index() != end.Index(); ++it) {
+        Texture **pp = &*it;
         if (*pp)
             (*pp)->Invalidate(TTRUE);
-        ++it;
     }
 }
 
 void AGUITextureFactory::Unk7F037188()
 {
     TArray<Texture *>::Iterator it = m_oTextures.Begin();
-    while (it != m_oTextures.End()) {
+    TArray<Texture *>::Iterator end = m_oTextures.End();
+    for (; it.Index() != end.Index(); ++it) {
         if (*it)
             (*it)->Validate();
-        ++it;
     }
 }
 
@@ -182,7 +181,9 @@ TINT16 AGUITextureFactory::GetTextureID(const TPString8 &a_rcName)
 
 TINT16 AGUITextureFactory::FindTextureID(const TPString8 &a_rcName)
 {
-    for (TArray<Texture *>::Iterator it = m_oTextures.Begin(); it != m_oTextures.End(); ++it) {
+    TArray<Texture *>::Iterator it = m_oTextures.Begin();
+    TArray<Texture *>::Iterator end = m_oTextures.End();
+    for (; it.Index() != end.Index(); ++it) {
         Texture *pTexture = *it;
         if (pTexture && pTexture->GetName().m_pPtr == a_rcName.m_pPtr)
             return it.m_iIndex;

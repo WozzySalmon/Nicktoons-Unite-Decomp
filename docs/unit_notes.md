@@ -19303,3 +19303,7 @@ copies differ and are not merged (75-85 instructions).
   matching them yet. `TInputDevice::IsAcquired` is now a `TSTRIPPED` inline
   defined after the class: the unit that emits the vtable otherwise writes
   an out-of-line copy the original doesn't have.
+- LexerT `IfDef` and AGUITextureFactory `Unk7F037080`, `Unk7F037188` and
+  `FindTextureID` verify with the TArray loop form `Iterator end = a.End();
+  for (; it.Index() != end.Index(); ++it)` (see `docs/toshi_engine.md`).
+  Both units stay NonMatching for their other functions.

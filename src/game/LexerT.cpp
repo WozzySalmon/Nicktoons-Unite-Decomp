@@ -701,7 +701,7 @@ TBOOL TFileLexerUTF8::IfDef(const TCHAR *a_szDefinition)
 {
     TArray<TPString8>::Iterator it = m_aDefines.Begin();
     TArray<TPString8>::Iterator end = m_aDefines.End();
-    for (; it != end; ++it) {
+    for (; it.Index() != end.Index(); ++it) {
         if (TStringManager::String8Compare(a_szDefinition, (*it).GetString(), -1) == 0)
             return TTRUE;
     }
