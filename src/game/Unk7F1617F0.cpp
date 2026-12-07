@@ -12,6 +12,9 @@
 #include "game/AProjectileGhostWail.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F05EF50.h"
+#include "game/TUnk7F068444.h"
+#include "game/TUnk7F168320.h"
+#include "game/TUnk801958E8.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk7F1FE320.h"
@@ -22,11 +25,17 @@
 #include "toshi/TUtil.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TVector4 lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern TPString8 lbl_8012B35C __asm__("lbl_8012B35C");
 extern TPString8 lbl_8012B368 __asm__("lbl_8012B368");
 
 TDEFINE_CLASS(APropInteractable, AWorldPropAnimated, 0x10000, 16);
+
+static const TCHAR *s_aszSizes[] = { "Small", "Medium", "Large" };
+static const TCHAR *s_aszMaterials[] = {
+    "default", "barrel", "wood", "metal", "shell", "glass", "rock", "barricade", "machine"
+};
 
 // Callback used by the interactable's collision/hash queries. Its vtable
 // is lbl_800883E8 (8 slots); it also inherits AEntityHashCallback
@@ -35,12 +44,10 @@ TDEFINE_CLASS(APropInteractable, AWorldPropAnimated, 0x10000, 16);
 // APropPickupable (slots 5 and 7, fn_7F168398 and fn_7F168354).
 class TUnk7F168248 : public AEntityHashCallback {
 public:
-    virtual ~TUnk7F168248();
+    TUnk7F168248(ANTWorldEntity *a_pEntity) : m_pEntity4(a_pEntity) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
 
     ANTWorldEntity *m_pEntity4; // 0x4
-    TUINT8 *m_pUnk8;            // 0x8
-    TINT m_iUnkC;               // 0xC
 };
 
 // The functions below are inline members in the original: GCC emits them
@@ -89,11 +96,44 @@ inline TINT APropInteractable::Unk7F084614()
 inline TFLOAT APropInteractable::Unk7F082CE0() { return Unk7F084640()->y * 0.5f; }
 
 // Inline members emitted after the static initialiser (continued).
-TUnk7F168248::~TUnk7F168248() { }
-
+// Accepts the other interactable and breakable props.
 TBOOL TUnk7F168248::Unk1(ANTWorldEntity *a_pEntity)
 {
-    // Not decompiled yet: the original is 0xD8 bytes.
+    if (m_pEntity4 != a_pEntity) {
+        if (a_pEntity->IsA(&APropInteractable::ms_oClass) ||
+            a_pEntity->IsA(&APropBreakable::ms_oClass))
+            return TTRUE;
+        if (a_pEntity->IsA(&APlayerEntity::ms_oClass))
+            return TFALSE;
+    }
+    return TFALSE;
+}
+
+TUnk7F168320::~TUnk7F168320() { }
+
+// The collision callback's slot 7: a_pEntity is the collision object hit.
+TBOOL TUnk7F168320::Unk7(ANTWorldEntity *a_pEntity)
+{
+    TUnk7F068444 *pHit = (TUnk7F068444 *)a_pEntity;
+    if (pHit->m_pUnk34 == m_pUnk8) {
+        m_iUnkC = 1;
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+// The collision callback's slot 5: tells the entity that owns the object hit
+// that the prop touched it.
+TBOOL TUnk7F168320::Unk5(TUnk7F068444 *a_pHit)
+{
+    if (a_pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
+        TVector4 vZero = TVector4::VEC_ZERO;
+        TPString8 strName;
+        TObject &rObject = *a_pHit->m_pUnk34;
+        ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
+        rEntity.Unk7F0836B8(*(TObject *)m_pOwner, &a_pHit->m_vUnk10, &vZero, &strName);
+    }
+    return TFALSE;
 }
 
 APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
@@ -105,7 +145,7 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
       m_iUnk1A0(0),
       m_fUnk1A4(3.0f),
       m_fUnk1A8(0.0f),
-      m_fUnk1AC(0.2f),
+      m_fUnk1AC(0.4f),
       m_fUnk1B0(0.1f),
       m_iUnk1B4(-1),
       m_iUnk1B6(-1),
@@ -113,22 +153,21 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
       m_iUnk1BC(0),
       m_fUnk1C0(0.0f),
       m_fUnk1C8(-1.0f),
-      m_oFlags1D0(0, 0, 0, 0, 0),
-      m_iUnk1E4(0),
-      m_iUnk1E8(0),
-      m_fUnk1EC(0.2f),
+      m_iType1D4(0),
+      m_fUnk1EC(0.4f),
       m_fUnk1F0(-1.0f),
-      m_pFilter1F4(TNULL),
       m_pFilter1F8(TNULL),
-      m_iUnk1FC(0),
+      m_pUnk1FC(TNULL),
       m_iUnk200(0),
       m_vUnk210(TVector4::VEC_ZERO),
       m_fUnk220(0.0f),
       m_fUnk224(20.0f),
-      m_vUnk230(TVector4(20.0f, 20.0f, 1.0f, 1.0f)),
+      m_vUnk230(0.5f, 0.5f, 0.5f, 1.0f),
       m_fUnk240(1.0f),
       m_iUnk244(0),
       m_iUnk246(-1),
+      m_iUnk248(0),
+      m_iUnk250(0),
       m_oClasses254(&lbl_80197624, 0, 8),
       m_oClasses26C(&lbl_80197624, 0, 4),
       m_oClasses284(&lbl_80197624, 0, 4),
@@ -136,32 +175,55 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
       m_iUnk2B4(0),
       m_fUnk2B8(0.0f),
       m_iUnk2BC(0),
-      m_strUnk2C0(&lbl_80197624),
-      m_fUnk2CC(20.0f),
+      m_strUnk2C0((T2Allocator *)TNULL),
+      m_fUnk2CC(5.0f),
       m_fUnk2D0(8.0f),
       m_fUnk2D4(0.0f),
       m_iUnk2D8(0),
-      m_aAnimations2DC(),
-      m_aAnimations2F0(),
-      m_iUnk304(0),
+      m_pAnimation304(TNULL),
       m_fUnk308(0.0f),
       m_vUnk310(lbl_8012EEC0),
       m_vUnk320(lbl_8012EEC0),
       m_fUnk330(1.0f),
       m_fUnk334(0.0f),
-      m_iUnk338(0),
-      m_iUnk33C(0),
+      m_pAnimation33C(TNULL),
       m_iUnk340(0),
       m_iUnk344(0),
+      m_iUnk348(10),
       m_iUnk35C(0),
       m_iUnk360(-1)
 {
-    // Not decompiled yet: the original is 0x420 bytes.
+    m_ucUnkB8 |= 0x80;
+    TUnk7F161D0 &rFlags = m_oFlags1D0;
+    rFlags.SetFlag(0x01000000, (TUnk7F16810C)a_iUnk1);
+    rFlags.SetFlag(0x02000000, (TUnk7F16810C)a_iUnk2);
+    rFlags.m_au[0] = 2;
+    m_pFilter1F8 = new TUnk7F068444(this, -1);
+    for (TINT i = 4; i >= 0; i--)
+        m_apAnimations2F0[i] = TNULL;
 }
 
 APropInteractable::~APropInteractable()
 {
-    // Not decompiled yet: the original is 0x530 bytes.
+    m_pUnk20 = m_pUnk1FC;
+    AModelInstance *pModel = m_pFilter1F4;
+    if (pModel) {
+        m_pFilter1F4 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    if (m_pFilter1F8->m_pList)
+        m_pFilter1F8->m_pList->Unk7F067DFC(3);
+    delete m_pFilter1F8;
+    if (m_pAnimD0) {
+        for (TINT i = 0; i < m_iUnk2BC; i++) {
+            if (m_apAnimations2F0[i]) {
+                m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_apAnimations2F0[i]);
+                delete m_apAnimations2F0[i];
+            }
+        }
+    }
+    Unk7F13E4D0(m_pAnimation304);
+    Unk7F13E4D0(m_pAnimation33C);
 }
 
 void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
@@ -288,7 +350,9 @@ TBOOL APropInteractable::Unk7F084694()
 
 TINT APropInteractable::Unk7F084664()
 {
-    // Not decompiled yet: the original is 0x6C bytes.
+    if (!m_oFlags1D0.IsSet(1) || Unk7F1666A0() || m_iUnk200 != 0)
+        return 0;
+    return 1;
 }
 
 void APropInteractable::Unk7F082B04(const TVector4 &a_rcColour)
@@ -365,12 +429,28 @@ void APropInteractable::Unk7F084718()
 
 void APropInteractable::Unk7F08461C(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x6C bytes.
+    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
+    if (m_oFlags1D0.IsSet(1) && m_pFilter1F4 && m_iUnk200 == 3)
+        m_pFilter1F4->Unk7F05C010(a_iUnk);
 }
 
+// (Not matched: the original's "found" jumps to the empty list's
+// bFound = TTRUE; a `goto` past the loop gives that, `break` doesn't.)
 TBOOL APropInteractable::Unk7F167960(TObject *a_pObject, TUnk7F153840Vector *a_pList)
 {
-    // Not decompiled yet: the original is 0x98 bytes.
+    TBOOL bFound = TFALSE;
+    if (a_pList->IsEmpty()) {
+        bFound = TTRUE;
+    } else {
+        for (TINT i = 0; i < a_pList->Size(); i++) {
+            const TClass *pClass = a_pList->Data()[i];
+            if (a_pObject->GetClass() == pClass) {
+                bFound = TTRUE;
+                break;
+            }
+        }
+    }
+    return bFound;
 }
 TFLOAT APropInteractable::Unk7F08479C()
 {
@@ -379,14 +459,25 @@ TFLOAT APropInteractable::Unk7F08479C()
 
 void APropInteractable::Unk7F165CB4()
 {
-    // Not decompiled yet: the original is 0x128 bytes.
+    if (m_oFlags1D0.IsSet(0x200) && m_oFlags1D0.IsSet(0x2000))
+        return;
+    if (!Unk7F13F218()) {
+        TString8 strName = Unk7F13EF18(0);
+        if (strName.Length() != 0) {
+            ANTWorldEntity *pEntity = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), strName));
+            if (pEntity)
+                Unk7F13F020(pEntity, 0);
+        }
+    }
+    Unk7F13F230(this);
+    m_oFlags1D0.Set(9, TTRUE);
 }
 
 void APropInteractable::Unk7F166B04()
 {
     Unk7F166D54();
     TBOOL bSound = TFALSE;
-    if (m_oFlags1D0.m_au[1] == 1) {
+    if (m_iType1D4 == 1) {
         ASoundManager::ms_pSingleton->Unk7F03CE84(0xBA, m_vTranslation.AsVector3(), -1.0f);
         bSound = TTRUE;
     }
@@ -405,4 +496,86 @@ void APropInteractable::Unk7F166B04()
         Unk7F166C10();
     else
         m_iUnk1A0 = 6;
+}
+
+void APropInteractable::Unk96()
+{
+    TUnk7F168248 oCallback(this);
+    TUINT32 uiCount;
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
+        &m_vTranslation, &uiCount, &oCallback, 1, 0x1F4, 0, m_fUnk1B8);
+    for (TUINT32 i = 0; i < uiCount; i++)
+        pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6A, &m_vTranslation);
+}
+
+void APropInteractable::Unk7F165A68(TPString8 a_strName)
+{
+    if (a_strName.GetString8().Length() > 0) {
+        m_pAnimD0->KillAllAnimations();
+        m_fUnk1CC = Unk7F13DC64(a_strName, 1.0f, TFALSE);
+        if (m_iUnk1A0 == 0)
+            m_iUnk1A0 = 8;
+    }
+}
+
+void APropInteractable::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+{
+    if (m_oFlags1D0.IsSet(0x80))
+        ANTWorldEntity::Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+    if (m_iUnk1A0 == 0)
+        Unk7F165A68(m_strUnk1E0);
+    if (m_oFlags1D0.IsSet(0x40000) && Unk7F167960(&a_rObject, &m_oClasses254))
+        Unk7F165CB4();
+    if (m_iUnk2B4 == 1)
+        Unk7F084650(&a_rObject, 0x38, a_pUnk);
+}
+
+TINT APropInteractable::Unk7F166A9C(const TCHAR *a_szName)
+{
+    for (TINT i = 0; i < 3; i++) {
+        if (TStringManager::String8CompareNoCase(a_szName, s_aszSizes[i], -1) == 0)
+            return i;
+    }
+    return 0;
+}
+
+void APropInteractable::Unk7F167048(const TCHAR *a_szName)
+{
+    for (TINT i = 0; i < 9; i++) {
+        if (TStringManager::String8CompareNoCase(s_aszMaterials[i], a_szName, -1) == 0)
+            m_iUnk348 = i;
+    }
+}
+
+TFLOAT APropInteractable::Unk7F167690()
+{
+    if (m_strUnk1D8.GetString8().Length() > 0)
+        return Unk7F13DC64(m_strUnk1D8, 1.0f, TFALSE);
+    return 0.0f;
+}
+
+TBOOL APropInteractable::Unk7F16770C()
+{
+    if (Unk7F1666A0())
+        return TFALSE;
+    TVector4 vPos = m_vTranslation;
+    vPos.y -= m_vUnk210.y;
+    return TUnk801958E8::ms_pSingleton->Unk7F062DA0(vPos, &m_vUnk210, m_pUnk20, TNULL, 2, 1, 0x27) == TNULL;
+}
+
+void APropInteractable::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+{
+    Unk7F165A68(m_strUnk1E4);
+    if (m_oFlags1D0.IsSet(0x400000))
+        Unk7F166B04();
+}
+
+TBOOL APropInteractable::Unk7F167CCC(const TVector4 &a_rcPos, const TVector4 &a_rcCentre, const TVector4 &a_rcExtent)
+{
+    TBOOL bIn = TFALSE;
+    if (!(a_rcPos.x < a_rcCentre.x - a_rcExtent.x) && !(a_rcPos.x > a_rcCentre.x + a_rcExtent.x) &&
+        !(a_rcPos.y < a_rcCentre.y - a_rcExtent.y) && !(a_rcPos.y > a_rcCentre.y + a_rcExtent.y) &&
+        !(a_rcPos.z < a_rcCentre.z - a_rcExtent.z))
+        bIn = a_rcPos.z <= a_rcCentre.z + a_rcExtent.z;
+    return bIn;
 }

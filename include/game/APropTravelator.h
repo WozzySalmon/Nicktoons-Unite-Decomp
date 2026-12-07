@@ -101,6 +101,9 @@ public:
 
     void PushBack(const TClass *const &a_rValue);
     TINT Size() const;
+    // The vector's T2DynamicVector<TClass *> copy of IsEmpty (in the
+    // travelator's unit).
+    TBOOL IsEmpty() const __asm__("IsEmpty__Ct15T2DynamicVector1ZP6TClass");
     using T2GenericDynamicVector::m_poElements;
 };
 

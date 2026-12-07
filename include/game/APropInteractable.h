@@ -8,32 +8,27 @@
 #include "game/APropTravelator.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
+#include "toshi/TRef.h"
 
+class TUnk7F022F6C;
 class TUnk7F069E78;
 class TUnk7F068444;
 class AModelInstance;
 
 enum TUnk7F16810C { TUnk7F16810C_0 = 0, TUnk7F16810C_1 = 1 };
 
-// The flags setter indexes the words at 0x1D0 by an index.
-// The five flags words at 0x1D0. Its inline constructor writes the five
-// words individually, as in APropInteractable's constructor. The setters
-// take a byte offset into this word array.
+// The flags word at 0x1D0 (a one-word bit set). The constructor clears it
+// with a loop that counts down. The setters and tests take a mask; the
+// setters index the word with a local 0 (the original's `li r9, 0; lwzx`).
 struct TUnk7F161D0 {
-    TUnk7F161D0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+    TUnk7F161D0()
     {
-        m_au[0] = a_i0;
-        m_au[1] = a_i1;
-        m_au[2] = a_i2;
-        m_au[3] = a_i3;
-        m_au[4] = a_i4;
+        for (TINT i = 0; i >= 0; i--)
+            m_au[i] = 0;
     }
-    // The word at the given index, as the original's flag setters and
-    // getters access it.
-    TUINT32 &WordAt(TINT a_iIndex) { return m_au[a_iIndex]; }
-    // Sets (a_eOn != 0) or clears the bits of a_uiMask in the first word. The
-    // clear indexes the array with a_eOn, which is how the original's code
-    // reads the word through a zero index register (`li r9, 0; lwzx`).
+    // Sets (a_eOn != 0) or clears the bits of a_uiMask. The clear indexes
+    // the word with a_eOn, which is how the original's code reads the word
+    // through a zero index register (`li r9, 0; lwzx`).
     void SetFlag(TUINT32 a_uiMask, TUnk7F16810C a_eOn)
     {
         if (a_eOn)
@@ -41,7 +36,25 @@ struct TUnk7F161D0 {
         else
             m_au[a_eOn] &= ~a_uiMask;
     }
-    TUINT32 m_au[5];
+    // Sets or clears bit a_iBit (TBitField::Set's form: the word index
+    // a_iBit / 32 stays in a register, `li r9, 0; lwzx`).
+    void Set(TINT a_iBit, TBOOL a_bSet)
+    {
+        TUINT32 uiBit = 1 << (a_iBit % 32);
+        if (a_bSet)
+            m_au[a_iBit / 32] |= uiBit;
+        else
+            m_au[a_iBit / 32] &= ~uiBit;
+    }
+    // TTRUE when any bit of a_uiMask is set.
+    TBOOL IsSet(TUINT32 a_uiMask) const
+    {
+        TBOOL b = TTRUE;
+        if (!(m_au[0] & a_uiMask))
+            b = TFALSE;
+        return b;
+    }
+    TUINT32 m_au[1];
 };
 
 // A general-purpose world prop with a large set of properties read from its
@@ -93,7 +106,8 @@ public:
     virtual TINT Unk93(); // slot 93, inline
     virtual TBOOL Unk94(TINT a_iUnk); // slot 94
     virtual void Unk95(TUnk7F16810C a_eUnk); // slot 95, inline
-    virtual TINT Unk96(); // slot 96
+    // Tells the entities in the splash radius (m_fUnk1B8) that it hit them.
+    virtual void Unk96(); // slot 96
     virtual TINT Unk97(); // slot 97, inline
 
     void Unk7F163144();
@@ -102,21 +116,28 @@ public:
     TBOOL Unk7F1657C0(TObject *a_pObject);
     TBOOL Unk7F167960(TObject *a_pObject, TUnk7F153840Vector *a_pList);
     void Unk7F165860() __asm__("fn_7F165860");
-    void Unk7F165A68() __asm__("fn_7F165A68");
+    // Plays the named animation (when the name isn't empty) and keeps its
+    // length; a prop at rest goes to state 8.
+    void Unk7F165A68(TPString8 a_strName) __asm__("fn_7F165A68");
     void Unk7F165B34();
     void Unk7F165B70();
     void Unk7F165CB4();
     TINT Unk7F1666A0();
     void Unk7F1669A0();
-    void Unk7F166A9C() __asm__("fn_7F166A9C");
+    // The index of a size name ("Small", "Medium", "Large"; 0 if none).
+    TINT Unk7F166A9C(const TCHAR *a_szName) __asm__("fn_7F166A9C");
     void Unk7F166B04();
     void Unk7F166C10() __asm__("fn_7F166C10");
     void Unk7F166D54() __asm__("fn_7F166D54");
-    void Unk7F167048(TPString8 a_strName) __asm__("fn_7F167048");
+    // Sets m_iUnk348 to the index of a material name ("default", "barrel",
+    // "wood", ...).
+    void Unk7F167048(const TCHAR *a_szName) __asm__("fn_7F167048");
     TFLOAT Unk7F167690() __asm__("fn_7F167690");
-    void Unk7F16770C() __asm__("fn_7F16770C");
+    // TTRUE when nothing collides at the prop's position.
+    TBOOL Unk7F16770C() __asm__("fn_7F16770C");
     void Unk7F167B6C() __asm__("fn_7F167B6C");
-    void Unk7F167CCC() __asm__("fn_7F167CCC");
+    // TTRUE when a_rcPos is inside the box a_rcCentre +- a_rcExtent.
+    TBOOL Unk7F167CCC(const TVector4 &a_rcPos, const TVector4 &a_rcCentre, const TVector4 &a_rcExtent) __asm__("fn_7F167CCC");
     TVector4 m_vUnk170; // 0x170
     TFLOAT m_fUnk180; // 0x180, "ObjectWeight"
     TINT m_iUnk184; // 0x184
@@ -136,14 +157,18 @@ public:
     TUINT8 m_aUnk1C4[4]; // 0x1C4..0x1C7
     TFLOAT m_fUnk1C8; // 0x1C8, "DestructionDelay"
     TFLOAT m_fUnk1CC; // 0x1CC
-    TUnk7F161D0 m_oFlags1D0; // 0x1D0..0x1E3: flags
-    TINT m_iUnk1E4; // 0x1E4
-    TINT m_iUnk1E8; // 0x1E8
+    TUnk7F161D0 m_oFlags1D0; // 0x1D0: flags
+    TINT m_iType1D4; // 0x1D4
+    TPString8 m_strUnk1D8; // 0x1D8: an animation name
+    TPString8 m_strUnk1DC; // 0x1DC
+    TPString8 m_strUnk1E0; // 0x1E0: the animation played on touch
+    TPString8 m_strUnk1E4; // 0x1E4: the animation played on slot 43
+    TPString8 m_strUnk1E8; // 0x1E8
     TFLOAT m_fUnk1EC; // 0x1EC
     TFLOAT m_fUnk1F0; // 0x1F0: shrink timer
-    AModelInstance *m_pFilter1F4; // 0x1F4
+    TRef<AModelInstance> m_pFilter1F4; // 0x1F4
     TUnk7F068444 *m_pFilter1F8; // 0x1F8
-    TINT m_iUnk1FC; // 0x1FC
+    TUnk7F068444 *m_pUnk1FC; // 0x1FC: the collision object to put back at 0x20
     TINT m_iUnk200; // 0x200: shrink state
     TUINT8 m_aUnk204[0xC]; // 0x204..0x20F
     TVector4 m_vUnk210; // 0x210: shrink scale
@@ -171,16 +196,16 @@ public:
     TFLOAT m_fUnk2D4; // 0x2D4, "InitialDelayRandomAnim"
     TINT m_iUnk2D8; // 0x2D8
     TPString8 m_aAnimations2DC[5]; // 0x2DC..0x2EF, "RandomAnimations"
-    TPString8 m_aAnimations2F0[5]; // 0x2F0..0x303
-    TINT m_iUnk304; // 0x304
+    TUnk7F022F6C *m_apAnimations2F0[5]; // 0x2F0..0x303: built from m_aAnimations2DC
+    TUnk7F022F6C *m_pAnimation304; // 0x304
     TFLOAT m_fUnk308; // 0x308: ghost alpha timer
     TUINT8 m_aUnk30C[4]; // 0x30C
     TVector4 m_vUnk310; // 0x310
     TVector4 m_vUnk320; // 0x320
     TFLOAT m_fUnk330; // 0x330
     TFLOAT m_fUnk334; // 0x334
-    TINT m_iUnk338; // 0x338, "AnimationOnDestroy"
-    TINT m_iUnk33C; // 0x33C, "AnimationOnInteract"
+    TPString8 m_strUnk338; // 0x338
+    TUnk7F022F6C *m_pAnimation33C; // 0x33C
     TINT m_iUnk340; // 0x340, "AnimationOnTouch"
     TINT m_iUnk344; // 0x344, "AnimationOnTrigger"
     TINT m_iUnk348; // 0x348

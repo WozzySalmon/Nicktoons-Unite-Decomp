@@ -16446,3 +16446,35 @@ original's order. Not changed:
   which stores it at the join, before `m_iUnk164` is read. The earlier
   `if (pEffect) pEffect = ...; m_pUnk160 = pEffect;` scheduled the load of
   `m_iUnk164` above the store. Only `Unk03` still differs in the unit.
+
+### APropInteractable (game/Unk7F1617F0.cpp): layout fixed, 16 more functions written
+- 52 of 75 functions verify (was 33). The "five flag words" at 0x1D0 were
+  one flags word (cleared by the constructor's one-word count-down loop, the
+  `TBitField<32>` shape), an int at 0x1D4 and five `TPString8`s at
+  0x1D8-0x1E8 (the destructor releases them). 0x1F4 is a
+  `TRef<AModelInstance>`, 0x1FC the collision object put back at 0x20 by
+  the destructor, 0x2F0 five animation pointers, 0x304 and 0x33C animations
+  removed with `Unk7F13E4D0`, 0x338 a `TPString8`.
+- Vtable slots identified (and renamed): slot 32 `Unk7F0836B8`
+  (fn_7F165BAC), 43 `Unk7F08467C` (fn_7F1677AC), 96 `Unk96` (fn_7F164140,
+  returns nothing). Also in the vtable but unwritten: slot 11 fn_7F1631EC,
+  33 fn_7F164BF8, 35 fn_7F165FE4, 48 fn_7F1668DC, 49 fn_7F1666E0, 84
+  fn_7F165DDC, 88 fn_7F166824. fn_7F168320 is `~TUnk7F168320` (renamed from
+  `_._12TUnk7F168248`): the hash callback `TUnk7F168248` is 8 bytes with no
+  destructor, and its constructor takes the entity (the original sets the
+  entity through the object's address). `TUnk7F168320::Unk5` takes the
+  collision object hit, and reaches the entity through a `TObject &` local
+  (no null test).
+- Matching details: the destructor verifies as written (model release, the
+  collision object's list `Unk7F067DFC(3)`, the animations through
+  `GetNamedAnimationSet()`). The flags setter that sets bit 9 uses the
+  `TBitField::Set` form (`m_au[bit / 32] |= 1 << bit % 32`, which keeps
+  the `li r9, 0; lwzx`). `Unk7F165CB4` calls the `TUnk7F13ED24` base's
+  methods directly (a `TUnk7F13ED24 *` local swaps two registers). The
+  box test `fn_7F167CCC` is `bIn = TFALSE; if (!(x < lo) && ...) bIn = z
+  <= hi;` (the last compare as `<=` gives `cror un, eq, lt`).
+- Near misses: the constructor (2 instructions: the original sets flag
+  0x01000000 through the flags word's address register, like the second
+  flag; a `TUnk7F161D0 &` local fixes only the second) and `Unk7F167960`
+  (the class-list search: the original's "found" jumps to the empty list's
+  `bFound = TTRUE`; a `goto` past the loop matches, `break` doesn't).
