@@ -556,67 +556,87 @@ void AFleabotBoss::Unk7F100E68()
 }
 void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    AAnimationBreakpointFrame *a_pFrame = (AAnimationBreakpointFrame *)a_pUnk;
-    if (!a_pFrame || !a_pFrame->GetClass()->IsA(&AAnimationBreakpointFrame::ms_oClass))
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    if (pFrame->GetClass() != pClass)
         return;
-    if (a_pFrame->m_strName == lbl_80197264) {
-        AEnemy::Unk7F084690();
-        return;
-    }
-    if (a_pFrame->m_strName == lbl_80197260) {
-        ANTWorldEntity *pWorld = this;
-        TMatrix44 m = pWorld->Unk7F083F24();
-        m_oUnk5A0->Unk7F05BBDC(m);
+
+    if (pFrame->m_strName.m_pPtr == lbl_80197264.m_pPtr) {
+        Unk7F0BFDC4();
+    } else if (pFrame->m_strName.m_pPtr == lbl_80197260.m_pPtr) {
+        // Grab: the held model follows the claw bone.
+        ANTCharEntity *pChar = this;
         TMatrix44 oTransform;
-        AModelInstance *pModel = ((ANTCharEntity *)this)->m_pAnimD0->GetModelInstance();
-        TRef<AModelInstance> oRef(pModel);
-        oRef->Unk7F05C25C(m_iUnk5AC, oTransform);
-        m_oUnk5A0->Unk7F05BEC0(*(const TVector4 *)&oTransform);
+        m_oUnk5A0->Unk7F05BBDC(pChar->Unk7F083F24());
+        {
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C25C(m_iUnk5AC, oTransform);
+        }
+        m_oUnk5A0->Unk7F05BEC0(oTransform.GetTranslation());
         m_oUnk5A0->Unk7F05C25C(m_iUnk5A8, oTransform);
         m_oUnk5A4->Unk7F05BBDC(oTransform);
         m_oUnk5A0->Unk7F05C010(1);
         m_oUnk5A4->Unk7F05C010(1);
         m_iUnk41C = 1;
-        return;
-    }
-    if (a_pFrame->m_strName == lbl_80197268) {
+    } else if (pFrame->m_strName.m_pPtr == lbl_80197268.m_pPtr) {
         m_oUnk5A0->Unk7F05C010(0);
         m_oUnk5A4->Unk7F05C010(0);
         m_iUnk41C = 0;
-        return;
-    }
-    if (a_pFrame->m_strName == lbl_80197220) {
+    } else if (pFrame->m_strName.m_pPtr == lbl_80197220.m_pPtr) {
+        // Fire: a bomb at the target (the held one, or a new one) and two
+        // more turned left and right of it.
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338();
         ANTCharEntity *pChar = this;
-        ANTWorldEntity *pTarget = (ANTWorldEntity *)pChar->m_oComponents.m_pUnk14->Unk7F1B9338();
-        if (!pTarget) {
+        if (pTarget == TNULL) {
             Unk7F101F50();
             return;
         }
+        TVector4 vVelocity;
+        TVector4 vUnused; // a 16-byte local the original never touches (as AMiniFleabot's)
+        TVector4 vGun;
         TMatrix44 oTransform;
-        TRef<AModelInstance> oRef(pChar->m_pAnimD0->GetModelInstance());
-        oRef->Unk7F05C25C(m_iUnk424, oTransform);
-        TVector4 vTarget = pTarget->m_vTranslation + ((ANTWorldEntity *)pTarget)->Unk7F084050();
-        TVector4 vDirection = vTarget - ((ANTWorldEntity *)this)->m_vTranslation;
-        TFLOAT fMagnitude = vDirection.Magnitude();
-        if (fMagnitude <= g_pUnk80195B1C->m_pUnkC->m_fUnkC)
-            fMagnitude = g_pUnk80195B1C->m_pUnkC->m_fUnkC;
-        vDirection.Normalise();
-        vDirection.Multiply(fMagnitude * 1.2f);
-        for (TINT i = 0; i <= 1; i++) {
-            TVector4 vRotated = vDirection;
-            vRotated.RotateY(g_pUnk80195B1C->m_pUnkC->m_fUnk80 * 0.01745329252f * (i == 0 ? 1.0f : -1.0f));
-            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, ((ANTWorldEntity *)this)->m_vTranslation, vRotated);
-            if (pProjectile) {
-                pProjectile->m_pUnk40 = pChar;
-                pProjectile->m_iUnk50 = 1;
-                pProjectile->m_iUnk54 = m_iUnk424;
-                ((AProjectileFleabotBossBomb *)pProjectile)->Unk7F17247C(vRotated);
+        {
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C25C(m_iUnk424, oTransform);
+        }
+        oTransform.GetTranslation(vGun);
+        vVelocity = (pTarget->GetTranslation() + pTarget->Unk7F082C48()) / 2.0f - vGun;
+        TFLOAT fSpeed;
+        if (!(vVelocity.Magnitude() <= g_pUnk80195B1C->m_pUnk8->m_afUnk10[0]))
+            fSpeed = vVelocity.Magnitude();
+        else
+            fSpeed = g_pUnk80195B1C->m_pUnk8->m_afUnk10[0];
+        vVelocity.Normalise();
+        vVelocity.Multiply(fSpeed * 1.2f);
+        vVelocity.y = -5.0f;
+        if (m_pUnk510 == TNULL) {
+            m_pUnk510 = (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vVelocity);
+            if (m_pUnk510 != TNULL) {
+                m_fUnk438 = 0.0f;
+                m_pUnk510->m_pUnk40 = pChar;
+                m_pUnk510->SetBone(m_iUnk424);
             }
         }
-        return;
-    }
-    if (a_pFrame->m_strName == lbl_80196BE0)
+        if (m_pUnk510 != TNULL) {
+            m_fUnk438 = 0.0f;
+            m_pUnk510->Unk7F17247C(vVelocity);
+            m_pUnk510 = TNULL;
+        }
+        for (TINT i = 0; i <= 1; i++) {
+            TVector4 vSide = vVelocity;
+            TFLOAT fAngle = g_pUnk80195B1C->m_pUnkC->m_fUnk80 * 0.017453292f;
+            vSide.RotateY(i == 1 ? -fAngle : fAngle);
+            AProjectileFleabotBossBomb *pBomb =
+                (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vSide);
+            if (pBomb != TNULL) {
+                pBomb->m_pUnk40 = pChar;
+                pBomb->SetBone(m_iUnk424);
+                pBomb->Unk7F17247C(vSide);
+            }
+        }
+    } else if (pFrame->m_strName.m_pPtr == lbl_80196BE0.m_pPtr) {
         Unk7F100E68();
+    }
 }
 void AFleabotBoss::Unk7F07C2F0(TINT a_iUnk)
 {

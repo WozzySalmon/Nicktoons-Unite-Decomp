@@ -18956,3 +18956,18 @@ copies differ and are not merged (75-85 instructions).
   `TSTRIPPED` inlines defined after their classes: both classes' vtables are
   emitted by their own units, and `-fno-weak` would emit an out-of-line copy
   there (the bomb's unit is linked; the copy made vmtext.bin 32 bytes longer).
+
+### AFleabotBoss slot 138 Unk7F080534 (rewritten, 2 instructions short)
+- Rewritten from the original. Draft errors fixed: the first event calls
+  slot 151 (`Unk7F0BFDC4`), not `AEnemy::Unk7F084690`; the fire event aims
+  at `(target + target->Unk7F082C48()) / 2 - gun bone` (the draft used the
+  target's forward vector and the boss's position), clamps the speed from
+  below with `m_pUnk8->m_afUnk10[0]` (not `m_pUnkC->m_fUnkC`), sets y to
+  -5, fires the held bomb (spawning one first if there is none) and spawns
+  the two side bombs at the gun bone, turned by -/+ m_fUnk80 degrees.
+- Like AMiniFleabot's breakpoint handler, the fire event has a 16-byte local
+  at 0x18 that nothing touches (`vUnused`). The grab event's world matrix is
+  a temporary (`m_oUnk5A0->Unk7F05BBDC(pChar->Unk7F083F24())`) after
+  `oTransform` is declared, so the TRef reuses its slot.
+- Remaining differences are register choices: the original keeps
+  `&vVelocity` in a saved register and the behaviour pointer in r11.
