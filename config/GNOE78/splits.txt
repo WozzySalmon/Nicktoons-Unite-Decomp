@@ -857,6 +857,7 @@ game/ADanny.cpp:
 	.vmtext     start:0x7F090440 end:0x7F0958F0
 	.ctors      start:0x7F314A94 end:0x7F314A98
 	.dtors      start:0x7F31537C end:0x7F315380
+	.rodata     start:0x80056AE8 end:0x80057588
 	.bss        start:0x80126F50 end:0x8012713C
 
 game/TUnk7F0958F0.cpp:

@@ -18,30 +18,6 @@
 
 class AAnimationBreakpoint;
 
-// The one-slot callback used when Danny looks for nearby enemies. Its vtable
-// is lbl_80056C78; the slot is fn_7F095728, so the class and its function
-// are named after that address. GCC writes the inline function out of line
-// after this unit's static initialiser.
-class TUnk7F095728 : public AEntityHashCallback {
-public:
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
-};
-
-inline TBOOL TUnk7F095728::Unk1(ANTWorldEntity *a_pEntity)
-{
-    if (a_pEntity->IsA(&AEnemy::ms_oClass)) {
-        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)a_pEntity - 0x10);
-        if (pEnemy->Unk7F0C0840() && pEnemy->Unk7F080484() && !pEnemy->Unk7F084688())
-            return TTRUE;
-    } else if (a_pEntity->IsA(&AFriendEntity::ms_oClass)) {
-        if (((AFriendEntity *)a_pEntity)->Unk7F080484())
-            return TTRUE;
-    } else if (a_pEntity->IsA(&AZombieBase::ms_oClass)) {
-        return ((AZombieBase *)a_pEntity)->Unk7F080484();
-    }
-    return TFALSE;
-}
-
 // Danny's player entity (0x590 bytes, alignment 16), parent APlayerEntity.
 // Its primary vtable is lbl_80056C90 and its TObject vtable lbl_800572E0;
 // the overrides below are the slots that differ from APlayerEntity's

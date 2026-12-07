@@ -2,9 +2,9 @@
 
 #include <new>
 // Nothing here uses it, but the original's .rodata has TRenderName's
-// "[ERROR]" string after "bad_alloc" (at 0x80056AF8), so the file includes
-// it or a header that does.
-#include "toshi/TRenderName.h"
+// "[ERROR]" string after "bad_alloc" (at 0x80056AF8) and then the two HAL
+// names, so the file includes this header or one that does.
+#include "toshi/TTextureFactory.h"
 #include "game/ADanny.h"
 #include "game/AAIMoveProbe.h"
 #include "game/AAnimationBreakpointFrame.h"
@@ -55,6 +55,32 @@ extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 // A .bss object whose first float Unk7F09B9C8 reads. ProDG reaches it with
 // lis/addi, not through r13, so it is bigger than 8 bytes; a vector is a guess.
 
+// The one-slot callback used when Danny looks for nearby enemies. Its vtable
+// is lbl_80056C78; the slot is fn_7F095728, so the class and its function
+// are named after that address. GCC writes the inline function out of line
+// after this unit's static initialiser. Defined here, after ADanny's class,
+// so its vtable comes first in .rodata (vtables come out in the reverse of
+// the classes' order).
+class TUnk7F095728 : public AEntityHashCallback {
+public:
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+};
+
+inline TBOOL TUnk7F095728::Unk1(ANTWorldEntity *a_pEntity)
+{
+    if (a_pEntity->IsA(&AEnemy::ms_oClass)) {
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)a_pEntity - 0x10);
+        if (pEnemy->Unk7F0C0840() && pEnemy->Unk7F080484() && !pEnemy->Unk7F084688())
+            return TTRUE;
+    } else if (a_pEntity->IsA(&AFriendEntity::ms_oClass)) {
+        if (((AFriendEntity *)a_pEntity)->Unk7F080484())
+            return TTRUE;
+    } else if (a_pEntity->IsA(&AZombieBase::ms_oClass)) {
+        return ((AZombieBase *)a_pEntity)->Unk7F080484();
+    }
+    return TFALSE;
+}
+
 TDEFINE_CLASS(ADanny, APlayerEntity, 0x10000, 16);
 
 static TPString8Static s_strGhostFistCharging = "ghostfist_CHARGING";
@@ -95,6 +121,13 @@ static TPString8Static s_strReleaseGhostKick = "ReleaseGhostKick";
 static TPString8Static s_strReleaseGhostKick2 = "ReleaseGhostKick2";
 static TPString8Static s_strPhaseJump = "phasejump";
 
+// Stand-in for a function the linker removed: its only trace is the pool
+// (1.0f, 0.0f) before the constructor's strings.
+TSTRIPPED void Unk80056B5CStripped(TFLOAT *a_pfOut)
+{
+    a_pfOut[0] = 1.0f;
+    a_pfOut[1] = 0.0f;
+}
 
 ADanny::ADanny()
     : APlayerEntity(3, lbl_80195920 != 0 ? lbl_80196F10 : lbl_80196F0C)
@@ -1228,4 +1261,11 @@ void ADanny::Unk7F09FC4C(TINT a_iUnk)
 void ADanny::Unk7F0A7704()
 {
     ASoundManager::ms_pSingleton->Unk7F03CE84(0xAF, *(TVector3 *)&m_vTranslation, -1.0f);
+}
+
+// Stand-in for a function the linker removed after Unk7F0A7704: its only
+// trace is a second -1.0f at the end of the unit's constants.
+TSTRIPPED TFLOAT Unk80056C74Stripped()
+{
+    return -1.0f;
 }

@@ -2179,3 +2179,8 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `stwx rV,rP,rT` where `rT` is the tested bit (known zero there) and `rP`
   comes from `mr rP,rThis; lwzu rV,off(rP)`. A pointer-based toggle
   (`*p & bit`) merges the stores into one; an `^=` gives no branch at all.
+- **Vtable order follows class definition order (reversed):** two classes
+  in one unit whose vtables both land there come out last-defined first.
+  To put a small helper's vtable before the main class's (ADanny's enemy
+  callback), define the helper after the main class (for example in the
+  `.cpp` after the header include).

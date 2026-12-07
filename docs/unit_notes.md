@@ -19267,3 +19267,11 @@ copies differ and are not merged (75-85 instructions).
     referenced and stay in dtk's automatic gap.
 - AGhostPirate `Unk7F0DD3C4` verified: the `TVector2(0.2f, 0.2f)` for
   `Unk7F0BB14C` is a named local built before the call.
+- ADanny linked (Matching). Its `.rodata` (0x80056AE8-0x80057588) needed:
+  `toshi/TTextureFactory.h` instead of `TRenderName.h` (the two HAL names
+  follow the error string), a `TSTRIPPED` stand-in before the constructor
+  for the pool (1.0f, 0.0f), another after `Unk7F0A7704` for the second
+  -1.0f, and the enemy-search callback `TUnk7F095728` moved from ADanny.h
+  into ADanny.cpp after ADanny's class, so its vtable comes first
+  (vtables of classes with only inline virtuals come out in the reverse of
+  the class order).
