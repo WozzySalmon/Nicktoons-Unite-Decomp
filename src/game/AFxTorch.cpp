@@ -68,7 +68,7 @@ void AFxTorch::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     TVector4 oGlowVec(0.0f, 0.0f, 0.0f, fGlowW);
     pGlowModel->Unk7F05D2F0(oGlowVec);
     oGlowVec.Set(fGlowSize, fGlowOffset, fGlowSize, 1.0f);
-    m_pModel->m_vUnk20 = oGlowVec;
+    m_pModel->SetUnk20(oGlowVec);
     m_pModel->Unk7F05C010(m_iStartOn);
 }
 

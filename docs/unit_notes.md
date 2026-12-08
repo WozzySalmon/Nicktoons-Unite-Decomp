@@ -20018,3 +20018,5 @@ copies differ and are not merged (75-85 instructions).
   then reads the named local from the frame (`lwz r10, 0x18(r1)`) as the
   original does; `m_vUnk20 = vScale` reads it through its address register.
   The unit includes `toshi/TRenderName.h` first for its `.rodata`.
+- **game/AFxTorch.cpp** (Matching): Unk7F0828CC's glow vector goes through
+  `m_pModel->SetUnk20(oGlowVec)` (same frame-read copy as TUnk7F1D9EBC).
