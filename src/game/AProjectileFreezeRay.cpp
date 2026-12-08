@@ -30,71 +30,65 @@ AProjectileFreezeRay::~AProjectileFreezeRay() {}
 void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
 {
     m_fUnk60 -= a_fDeltaTime;
-    TBOOL bRelease = TFALSE;
     if (!(m_fUnk60 > 0.0f)) {
-        bRelease = TTRUE;
-    } else {
-        TVector4 vOldPosition(m_vUnk10);
-        AProjectile::Unk03(a_fDeltaTime);
-        TVector4 vDelta(m_vUnk10 - vOldPosition);
-        TFLOAT fDistance = vDelta.Magnitude();
-        TVector4 vDirection(vDelta);
-        vDirection.Multiply(vDelta, 1.0f / fDistance);
+        Unk06();
+        return;
+    }
 
-        TVector4 vNormal;
+    TVector4 vOldPosition(m_vUnk10);
+    AProjectile::Unk03(a_fDeltaTime);
+    if (!m_iUnk474) {
+        TVector4 vDirection(m_vUnk10);
+        vDirection -= vOldPosition;
+        TFLOAT fDistance = vDirection.Magnitude();
+        vDirection.Multiply(1.0f / fDistance);
+
         TUnk7F182EBC oQuery;
         oQuery.m_pOwner = this;
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vOldPosition, vDirection, fDistance,
                                  m_pUnk40->m_pUnk20, &oQuery, 0x20, 0xC1, lbl_80198068);
-        if (pHit == TNULL) {
-            if (m_iUnk474)
-                bRelease = TTRUE;
-        } else {
-            TUnk7F068444 *pTrace = pHit;
-            if ((TUINT)(pTrace->m_iUnk3C - 1) <= 1U) {
-                TObject &rObject = *pTrace->m_pUnk34;
+        if (pHit != TNULL || m_iUnk478) {
+            if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
+                TObject &rObject = *pHit->m_pUnk34;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 if (rEntity.Unk7F08470C())
-                    TUnk80195DA0::ms_pSingleton->Unk7F1FD598(&rEntity);
+                    TUnk80195DA0::ms_pSingleton->Unk7F1FD598(Unk7F069704(pHit));
             }
-            bRelease = TTRUE;
-        }
-        if (bRelease == TFALSE) {
-            m_fUnk64 -= a_fDeltaTime;
-            if (!(m_fUnk64 > 0.0f)) {
-                TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-                TUnk8019599CInner *pCfg = TUnk8019599C::ms_pSingleton->m_pUnk34;
-                m_fUnk64 = pCfg->m_fUnkA0 + (pCfg->m_fUnkA4 - pCfg->m_fUnkA0) * pRandom->GetFloat();
-
-                TVector4 vSpread(m_vUnk50);
-                vSpread.Multiply(m_vUnk50, -pCfg->m_fUnkA8 + (pCfg->m_fUnkA8 + pCfg->m_fUnkA8) * pRandom->GetFloat());
-
-                TVector4 vTarget(vOldPosition + vSpread);
-                if (Unk7F182A04(vTarget, vDirection, vNormal) == 1) {
-                    TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBC1C(vDirection, vNormal);
-                    if (m_iUnk6C && m_pUnk68) {
-                        AParticle *pParticle = m_pUnk68->Unk7F233D80();
-                        if (pParticle != TNULL) {
-                            vDelta.x += -0.02f;
-                            pParticle->m_vUnk10 = vDelta;
-                            TMatrix44 *pMatrix = &m_aoUnk70[m_iUnk470];
-                            pMatrix->Unk7F2933F8(vNormal, TVector4::VEC_POSX);
-                            pMatrix->Unk7F293358(lbl_801984D0 * pRandom->GetFloat());
-                            pParticle->m_pUnk6C = pMatrix;
-                            ++m_iUnk470;
-                        }
-                    }
-                } else {
-                    Unk06();
-                }
-                m_iUnk6C ^= 1;
-            }
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E2C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+            Unk06();
+            m_iUnk478 = 0;
+            return;
         }
     }
-    if (bRelease != TFALSE) {
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E2C, m_vUnk20, TVector4::VEC_NEGY, TTRUE);
-        Unk06();
-        m_iUnk474 = 0;
+
+    m_fUnk64 -= a_fDeltaTime;
+    if (!(m_fUnk64 > 0.0f)) {
+        m_fUnk64 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(
+            TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkA0, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkA4);
+        TVector4 vHitPosition;
+        TVector4 vNormal;
+        TVector4 vSpread(m_vUnk50);
+        vSpread *= ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(
+            -TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkA8, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkA8);
+        TVector4 vTarget = vOldPosition + vSpread;
+        if (Unk7F182A04(vTarget, vHitPosition, vNormal) == 1) {
+            TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBC1C(vHitPosition, vNormal);
+            if (m_iUnk6C && m_pUnk68) {
+                AParticle *pParticle = m_pUnk68->Unk7F233D80();
+                if (pParticle != TNULL) {
+                    vHitPosition.y += -0.02f;
+                    pParticle->m_vUnk10 = vHitPosition;
+                    m_aoUnk70[m_iUnk470].Unk7F2933F8(vNormal, TVector4::VEC_POSX);
+                    TFLOAT fTwoPi = lbl_801984D0;
+                    m_aoUnk70[m_iUnk470].Unk7F293358(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
+                    pParticle->m_pUnk6C = &m_aoUnk70[m_iUnk470];
+                    ++m_iUnk470;
+                }
+            }
+        } else {
+            Unk06();
+        }
+        m_iUnk6C ^= 1;
     }
 }
 
