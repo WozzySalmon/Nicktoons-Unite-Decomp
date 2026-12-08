@@ -20062,3 +20062,11 @@ copies differ and are not merged (75-85 instructions).
   copy in `Unk7F082B5C`.
 - The loader's `new TTRB` needs `toshi/TMemory.h`, or it calls
   `__builtin_new` (missing at link time).
+
+## game/Unk7F089CDC (linked Matching)
+
+- `Unk8` matched after two changes: the three scale copies go through
+  `AModelInstance::SetUnk20(TVector4(...))`, and the model radius
+  (`fRadius`) is read before the hit distance `fHit` is summed.
+- `SetUnk18` is the last function in the original (after `Unk8`), and an
+  unused -1.0f after `Unk8`'s constants needs a stripped helper at the end.

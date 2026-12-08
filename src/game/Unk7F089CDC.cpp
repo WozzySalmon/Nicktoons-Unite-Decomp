@@ -100,14 +100,6 @@ void TUnk7F089CDC::Unk7(TFLOAT a_fDeltaTime)
     TMath::Clip(m_fUnk44, 0.0f, 1.0f);
 }
 
-void TUnk7F089CDC::SetUnk18(TINT a_iUnk)
-{
-    m_pUnk30->Unk7F05C010(a_iUnk);
-    m_pUnk34->Unk7F05C010(a_iUnk);
-    m_pUnk38->Unk7F05C010(a_iUnk);
-    m_iUnk18 = a_iUnk;
-}
-
 // The sweep of a ray against the world (fn_7F069444), as game/Unk7F062D44.cpp
 // declares it.
 TBOOL Unk7F069444(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
@@ -151,9 +143,9 @@ void TUnk7F089CDC::Unk8()
         TFLOAT fDistance = TVector3::Distance(vOrigin, m_vPos.AsVector3());
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_iUnk1C;
         TVector4 vHitInfo;
+        TFLOAT fRadius = *(TFLOAT *)((TUINT8 *)m_pUnk30->m_pUnk04->m_pUnk00->m_pUnk00 + 0x2C);
         TFLOAT fHit = fDistance + pEntity->m_fUnk80;
         TFLOAT fUnk;
-        TFLOAT fRadius = *(TFLOAT *)((TUINT8 *)m_pUnk30->m_pUnk04->m_pUnk00->m_pUnk00 + 0x2C);
         if (Unk7F069444(pEntity->m_pUnk20, vRayStart, fRadius, &vRayDirection, &fHit, &vHitInfo, 0.0f, &fUnk, TNULL, 0x27) == 1) {
             vPos = vRayStart + vRayDirection * fHit;
             vPos.w = 1.0f;
@@ -171,20 +163,32 @@ void TUnk7F089CDC::Unk8()
     } else {
         TFLOAT fScale = Unk7F0883A8();
         m_pUnk30->Unk7F05BEC0(vPos);
-        m_pUnk30->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
+        m_pUnk30->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
         m_pUnk30->Unk7F05C5A0(m_fUnk10 * m_fUnk3C);
         m_pUnk30->Unk7F05D8B4();
 
         TFLOAT fScale34 = fScale * 0.8f;
-        m_pUnk34->m_vUnk20 = TVector4(fScale34, fScale34, fScale34, 1.0f);
+        m_pUnk34->SetUnk20(TVector4(fScale34, fScale34, fScale34, 1.0f));
         m_pUnk34->Unk7F05BEC0(vPos + TVector4(0.0f, 0.076f, 0.0f, 1.0f));
         m_pUnk34->Unk7F05C5A0(m_fUnk10 * m_fUnk40);
         m_pUnk34->Unk7F05D8B4();
 
         TFLOAT fScale38 = fScale * 0.6f;
-        m_pUnk38->m_vUnk20 = TVector4(fScale38, fScale38, fScale38, 1.0f);
+        m_pUnk38->SetUnk20(TVector4(fScale38, fScale38, fScale38, 1.0f));
         m_pUnk38->Unk7F05BEC0(vPos + TVector4(0.0f, 0.152f, 0.0f, 1.0f));
         m_pUnk38->Unk7F05C5A0(m_fUnk10 * m_fUnk44);
         m_pUnk38->Unk7F05D8B4();
     }
 }
+
+void TUnk7F089CDC::SetUnk18(TINT a_iUnk)
+{
+    m_pUnk30->Unk7F05C010(a_iUnk);
+    m_pUnk34->Unk7F05C010(a_iUnk);
+    m_pUnk38->Unk7F05C010(a_iUnk);
+    m_iUnk18 = a_iUnk;
+}
+
+// The original's .rodata has a -1.0f after the functions' constants that no
+// function here uses: a function the linker removed left it behind.
+static TSTRIPPED TFLOAT Unk7F089CDC_StrippedConstant() { return -1.0f; }
