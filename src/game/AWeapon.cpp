@@ -98,8 +98,7 @@ TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk
         (TUINT8 *)m_pEntity + 0x60, &uiCount, &oSearch, 0, 0x1F4, 0, a_fMaxDist);
     TINT iHandled = 0;
     for (TUINT32 i = 0; i < uiCount; i++) {
-        // Index first: the original adds i * 8 to the array (lwzx i, p).
-        AEntityHashResult &rResult = *(AEntityHashResult *)(i * sizeof(AEntityHashResult) + (TUINT)pResults);
+        AEntityHashResult &rResult = AEntityHashResultAt(pResults, i);
         ANTWorldEntity *pTarget = rResult.m_pEntity;
         if (*(void **)((TUINT8 *)pTarget + 0x20)) {
             void *pSelfFlags = ((APlayerEntity *)m_pEntity)->Unk7F0803B8();

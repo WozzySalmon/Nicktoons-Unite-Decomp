@@ -19988,7 +19988,8 @@ copies differ and are not merged (75-85 instructions).
   does (the direct `a_rAxis.Unk7F299154(vLerp)` forms the address again).
 - **game/AWeapon.cpp** (Matching): fn_7F18B644 reads the search results
   index first (`lwzx rI, rP`), which needs
-  `*(AEntityHashResult *)(i * sizeof(AEntityHashResult) + (TUINT)pResults)`;
+  `*(AEntityHashResult *)(i * sizeof(AEntityHashResult) + (TUINT)pResults)`
+  (now the inline `AEntityHashResultAt` in game/AEntityHash.h);
   `pResults[i]` swaps the registers. The local search callback's `Unk1` is
   `inline` (the class has only inline virtual functions), so GCC writes it
   after the AWeapon inline virtuals and inlines the constructor, as the
@@ -19998,3 +19999,6 @@ copies differ and are not merged (75-85 instructions).
   `(fValue, 1.0f, fValue, 1.0f)` gives the original's `slwi`/`oris` order,
   and TUnk7F2AE338::Unk7F1D6ED8's grey `(f, f, f, 1.0f)` pools 1.0f before
   255.0f, as the original's `.rodata` has them.
+- `game/APropBomb.cpp`: Unk7F126804 matches once its result loop reads the
+  entity through `AEntityHashResultAt(aResults, i)` (index-first `lwzx`, as
+  in AWeapon's fn_7F18B644).

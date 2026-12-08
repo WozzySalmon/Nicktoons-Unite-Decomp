@@ -133,6 +133,14 @@ struct AEntityHashResult {
     TFLOAT m_fUnk04;
 };
 
+// The a_uiIndex-th result of a search. The callers' code adds the scaled
+// index to the array (index first: `lwzx rEntity, rOffset, rArray`), which
+// `a_pResults[a_uiIndex]` gives the other way round.
+inline AEntityHashResult &AEntityHashResultAt(AEntityHashResult *a_pResults, TUINT32 a_uiIndex)
+{
+    return *(AEntityHashResult *)(a_uiIndex * sizeof(AEntityHashResult) + (TUINT)a_pResults);
+}
+
 extern AEntityHash *s_pAEntityHashSingleton __asm__("lbl_801959A0");
 
 template <class T>
