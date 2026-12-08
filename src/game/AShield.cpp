@@ -76,7 +76,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     vUnk.y = a_fUnk;
     {
         TRef<AModelInstance> oModel5(m_pAnimD0->GetModelRef());
-        oModel5->m_vUnk20 = vUnk;
+        oModel5->SetUnk20(vUnk);
     }
 
     Unk7F1EC8E0();
@@ -89,7 +89,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     m_pModel168->Unk7F05CD80(1);
     {
         TRef<AModelInstance> oModel(m_pModel168);
-        oModel->m_vUnk20 = vUnk;
+        oModel->SetUnk20(vUnk);
     }
     Unk7F0823C4(0);
 }

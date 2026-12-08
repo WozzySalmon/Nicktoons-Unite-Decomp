@@ -109,7 +109,7 @@ void AWalkerShockwave::Unk7F1EB610(ANTWorldEntity *a_pOwner, const TVector4 &a_r
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         TVector4 v(1.0f, 1.0f, 1.0f, 1.0f);
-        oModel->m_vUnk20 = v;
+        oModel->SetUnk20(v);
     }
 
     {

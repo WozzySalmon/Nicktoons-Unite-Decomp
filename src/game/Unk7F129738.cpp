@@ -191,7 +191,7 @@ void TUnk7F129738::Unk7F12A0D4()
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
         AModelInstance *pModel = oRef.Get();
         TVector4 v(m_fUnk80, m_fUnk80, m_fUnk80, 1.0f);
-        pModel->m_vUnk20 = v;
+        pModel->SetUnk20(v);
         pModel->Unk7F05D8B4();
     }
 }

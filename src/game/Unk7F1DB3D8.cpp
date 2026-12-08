@@ -141,7 +141,7 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
     *(TVector4 *)&mTransform.m_f41 = a_rStart;
     TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
     for (TINT i = 0; i < 2; i++) {
-        m_aoModels[i]->m_vUnk20 = vScale;
+        m_aoModels[i]->SetUnk20(vScale);
         m_aoModels[i]->Unk7F05D584(vDirection);
         m_aoModels[i]->Unk7F05BBDC(mTransform);
         m_aoModels[i]->Unk7F05C010(1);
@@ -318,7 +318,7 @@ void TUnk7F1DB3D8::Unk7F1DC66C(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime)
     TVector4 vScale(1.0f, TMath::Max(fMin, fStretch), 1.0f, 1.0f);
     TUnk7F1F6E64 *pValue = m_aoValues;
     for (TINT i = 0; i < 2; i++) {
-        m_aoModels[i]->m_vUnk20 = vScale;
+        m_aoModels[i]->SetUnk20(vScale);
         m_aoModels[i]->Unk7F05D584(vDirection);
         m_aoModels[i]->Unk7F05BEC0(a_rTarget);
         m_aoModels[i]->Unk7F05CFAC(0, 0, pValue->m_fUnk0, pValue->m_fUnk4);
