@@ -38,6 +38,10 @@ public:
     // TSTRIPPED and defined after the class: Unk7F068444.cpp emits the
     // vtable, and with it an out-of-line copy of every in-class inline.
     TBOOL TestUnk38(TINT a_iMask) const TSTRIPPED;
+    // Copy into the two vectors through a reference (the copy reads a named
+    // local from the frame). Stripped for the same reason.
+    void SetUnk10(const TVector4 &a_rVec) TSTRIPPED;
+    void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
 
     // The collision query; r3 is this component. The vector at r5 is the
     // filter built by the entity's slot 28.
@@ -67,6 +71,8 @@ public:
 TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
                   TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf) __asm__("fn_7F06878C");
 
+inline void TUnk7F068444::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }
+inline void TUnk7F068444::SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
 inline TBOOL TUnk7F068444::TestUnk38(TINT a_iMask) const { return (m_iUnk38 & a_iMask) ? TTRUE : TFALSE; }
 
 #endif

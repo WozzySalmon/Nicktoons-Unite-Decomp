@@ -20043,3 +20043,22 @@ copies differ and are not merged (75-85 instructions).
   is written that way (by value, `AParticle::SetPosition`, gives 82); the
   2 left are the matrix slot address `&m_aoUnk70[m_iUnk470]` (`add` before
   `addi 0x70` in the original).
+
+## game/Unk7F07496C, Unk7F074A30, Unk7F074A90, AEntityAnimUnitTest (split of 0x7F07496C-0x7F075134)
+
+- The old unit was four original files: `.rodata` has a `"bad_alloc"` at
+  0x80053058 (loader: "data/EntityData.trb", "Main"), 0x80053080 (146
+  activity names "Walk" ... "PlanktonDashOut" plus "Unknown activity"),
+  0x80053928 (nothing else) and 0x80053938 (AEntityAnimUnitTest).
+- No code reads the activity names: they are the strings of a removed
+  name-lookup function. A `TSTRIPPED` `switch` returning each name in string
+  order rebuilds the 0x8A8 bytes exactly (its jump table goes with the code
+  into `.stripped`). The case values are a guess; the predicates
+  `Unk7F074A30`/`Unk7F074A60` in the same file test activity numbers.
+- AEntityAnimUnitTest's block has "[ERROR]" at +0xC, so it includes
+  `toshi/TSkeleton.h` first (not TRenderName.h, which adds `""`).
+- Its body matched after two changes: `m_pUnk20->SetUnk10(oResult)` (new
+  stripped inline setters in `TUnk7F068444.h`) and `GetTranslation()` for the
+  copy in `Unk7F082B5C`.
+- The loader's `new TTRB` needs `toshi/TMemory.h`, or it calls
+  `__builtin_new` (missing at link time).

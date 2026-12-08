@@ -726,13 +726,25 @@ game/Unk7F06FAC0.cpp:
 	.ctors      start:0x7F314A54 end:0x7F314A58
 	.dtors      start:0x7F31533C end:0x7F315340
 
+game/Unk7F07496C.cpp:
+	.vmtext     start:0x7F07496C end:0x7F074A30
+	.rodata     start:0x80053058 end:0x80053080
+	.sdata      start:0x80195998 end:0x8019599C
+
+game/Unk7F074A30.cpp:
+	.vmtext     start:0x7F074A30 end:0x7F074A90
+	.rodata     start:0x80053080 end:0x80053928
+
+game/Unk7F074A90.cpp:
+	.vmtext     start:0x7F074A90 end:0x7F074BFC
+	.rodata     start:0x80053928 end:0x80053938
+
 game/AEntityAnimUnitTest.cpp:
-	.vmtext     start:0x7F07496C end:0x7F075134
+	.vmtext     start:0x7F074BFC end:0x7F075134
 	.ctors      start:0x7F314A58 end:0x7F314A5C
 	.dtors      start:0x7F315340 end:0x7F315344
 	.rodata     start:0x80053938 end:0x80053C50
 	.bss        start:0x80126A90 end:0x80126AE4
-	.sdata      start:0x80195998 end:0x8019599C
 
 game/AEntityHash.cpp:
 	.vmtext     start:0x7F075134 end:0x7F076214
