@@ -574,6 +574,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **A global `const float` copied into a named local** (`TFLOAT fTwoPi = lbl_801984D0;`) is loaded before an inline call in the same expression, into a saved FPR; the global written directly in `fTwoPi * GetFloat()` is loaded after the call. Several units use this for 2π.
 
 - **A float constant passed to an inline function takes a pool slot even when it folds away.** Integration copies the constant argument into a register (forcing it into `.rodata`), then folds the uses: `GetFloatRange(0.0f, 1.0f)` (`(1.0 - 0.0) * x`) compiles like `GetFloat()` but puts a `0.0f` into the pool at that point (AProjectileFreezeRayCharged).
+- **A product of two constants computed at run time (`lfs 5.0; lfs k; fmuls`) came through an inline parameter.** `5.0f * k` written out is folded to one constant; `DegToRad(5.0f)` with `static inline TFLOAT DegToRad(TFLOAT d) { return d * k; }` keeps both constants and the `fmuls`, once per call (AProjectilePopperMine `Unk05`).
 - **Passing a local through a static inline wrapper** (`TVector4::DotProduct3(v, w)` calling `v.Unk7F299154(w)`) forms `&v` again at the call (`addi r3, r1, N`) instead of reusing the saved register that holds it for other calls.
 - **An in-class inline calls a later in-class inline out of line.** `operator+=` written above `Add` in TVector4 compiled to `bl Add`; define the wrapper after the function it calls.
 
