@@ -19986,3 +19986,10 @@ copies differ and are not merged (75-85 instructions).
   `vLerp *= TMath::Abs(TVector4::DotProduct3(a_rAxis, vLerp));`: the inline
   wrapper makes the call reuse the saved `&vLerp` register, as the original
   does (the direct `a_rAxis.Unk7F299154(vLerp)` forms the address again).
+- **game/AWeapon.cpp** (Matching): fn_7F18B644 reads the search results
+  index first (`lwzx rI, rP`), which needs
+  `*(AEntityHashResult *)(i * sizeof(AEntityHashResult) + (TUINT)pResults)`;
+  `pResults[i]` swaps the registers. The local search callback's `Unk1` is
+  `inline` (the class has only inline virtual functions), so GCC writes it
+  after the AWeapon inline virtuals and inlines the constructor, as the
+  original does.
