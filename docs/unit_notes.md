@@ -20009,3 +20009,7 @@ copies differ and are not merged (75-85 instructions).
   AGorilla's Unk7F1A857C from 106 to 29 differing instructions. The wrapper
   changes whether GCC keeps the vector's address in a register or forms it
   again for the call.
+- `game/AGorilla.cpp`: Unk7F1A857C matches with `DotProduct3` for the facing
+  test and `AEntityHashResultAt(pResults, i)` for the search results. Still
+  off: Unk7F1A84E4 loads the static `s_fSin` after `li r5, 0x36` in the
+  original (2 instructions).

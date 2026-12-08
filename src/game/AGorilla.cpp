@@ -95,7 +95,7 @@ TINT AGorilla::Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TINT a_iU
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vTranslation, &uiCount, TNULL, 0, 500, 0, a_f1);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ANTCharEntity *pEntity = (ANTCharEntity *)pResults[i].m_pEntity;
+        ANTCharEntity *pEntity = (ANTCharEntity *)AEntityHashResultAt(pResults, i).m_pEntity;
         if (pEntity->m_pUnk20 != TNULL && pEntity->m_pUnk20->TestUnk38(0xC1)) {
             if (!(TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fUnk80 >= a_f1)) {
                 TVector4 vDirection = pEntity->m_vTranslation - m_vTranslation;
