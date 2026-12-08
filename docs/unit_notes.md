@@ -20027,3 +20027,7 @@ copies differ and are not merged (75-85 instructions).
   where it helped were changed). **game/APropSmallBubblePlatform.cpp** is now
   Matching; its `.rodata` also needed the stripped -1.0f after the last
   function's constants.
+- **game/Unk7F087768.cpp** (Matching): fn_7F087884 writes the model's 0x50
+  vector through the new inline `AModelInstance::SetUnk50`. The unit's
+  `.rodata` is 0x80055780-0x80055858 (its `"bad_alloc"` block, two floats
+  and the vtable).

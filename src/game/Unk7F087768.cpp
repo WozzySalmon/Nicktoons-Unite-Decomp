@@ -47,7 +47,7 @@ void TUnk7F087768::Unk7F087884(TPString8 a_oName)
     m_pUnk34->Unk7F021188(0);
     m_pUnk34->GetModelRef()->Unk7F05C990();
     m_pUnk34->GetModelRef()->m_uiUnk14 |= 0x10;
-    m_pUnk34->GetModelRef()->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    m_pUnk34->GetModelRef()->SetUnk50(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     Unk7F087B70();
 }
 
