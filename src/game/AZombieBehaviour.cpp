@@ -2,9 +2,9 @@
 // (include/game/AZombieBehaviour.h).
 
 #include <new>
-// Nothing here uses it, but the original's .rodata has its "[ERROR] %s is to
-// long..." message directly after "bad_alloc".
-#include "toshi/TSkeleton.h"
+// Nothing here uses it, but the original's .rodata has its "" and "[ERROR] %s
+// is to long..." message (at +0x10) directly after "bad_alloc".
+#include "toshi/TRenderName.h"
 #include "game/AZombieBehaviour.h"
 #include "game/AAISchedule.h"
 #include "game/AEnemy.h"
@@ -59,25 +59,22 @@ TINT AZombieBehaviour::Unk7F1A696C()
 
 TINT AZombieBehaviour::Unk7F1A69F4()
 {
-    TBOOL bRoll = (ANTWorldEntity *)Unk7F1B9338() == TNULL;
-    TINT iResult;
-    if (!bRoll) {
+    if ((ANTWorldEntity *)Unk7F1B9338() != TNULL) {
         TFLOAT fDistance = Unk7F1A6C54();
         TFLOAT fRange = TUnk80195B88::ms_pSingleton->m_fUnk14;
-        iResult = 0x84;
-        bRoll = !(fDistance <= fRange * fRange);
+        if (fDistance <= fRange * fRange)
+            return 0x84;
     }
-    if (bRoll) {
-        TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(10);
-        if (iRoll <= 4)
-            iResult = 1;
-        else if (iRoll <= 5)
-            iResult = 0x83;
-        else if (iRoll <= 6)
-            iResult = 0x82;
-        else
-            iResult = 0x81;
-    }
+    TINT iResult;
+    TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(10);
+    if (iRoll <= 4)
+        iResult = 1;
+    else if (iRoll <= 5)
+        iResult = 0x83;
+    else if (iRoll <= 6)
+        iResult = 0x82;
+    else
+        iResult = 0x81;
     return iResult;
 }
 TINT AZombieBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
