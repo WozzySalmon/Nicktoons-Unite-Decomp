@@ -110,12 +110,10 @@ void APropPrismMain::Unk7F082B5C(TFLOAT a_fDelta)
 
     TUnk7F059C10 *pUnk = &m_oUnkD0;
     pUnk->m_pUnk2C->Unk7F05CFAC(0, 0, pUnk130->m_fUnk0, pUnk130->m_fUnk4);
-    TFLOAT fTime = m_fUnk118 + a_fDelta;
-    TFLOAT fTmp = fTime * 0.066666f;
-    TFLOAT fAngle = -(fTmp * g_fTwoPi);
-    m_fUnk118 = fTime;
+    m_fUnk118 += a_fDelta;
+    TFLOAT fAngle = g_fTwoPi * (m_fUnk118 * 0.066666f);
     TMatrix44 mTransform = TMatrix44::IDENTITY;
-    mTransform.Unk7F2932B8(fAngle);
+    mTransform.Unk7F2932B8(-fAngle);
     TVector4 *pTranslation = &m_vTranslation;
     mTransform.GetTranslation() = *pTranslation;
     TUnk7F1F6E64 *pUnk11C = &m_oUnk11C;
@@ -139,3 +137,7 @@ void APropPrismMain::Unk7F1351BC(TBOOL a_bEnable)
         m_iSound144 = -1;
     }
 }
+
+// The original's .rodata has a -1.0f after the functions' constants that no
+// function here uses: a function the linker removed left it behind.
+static TSTRIPPED TFLOAT APropPrismMain_StrippedConstant() { return -1.0f; }

@@ -20070,3 +20070,12 @@ copies differ and are not merged (75-85 instructions).
   (`fRadius`) is read before the hit distance `fHit` is summed.
 - `SetUnk18` is the last function in the original (after `Unk8`), and an
   unused -1.0f after `Unk8`'s constants needs a stripped helper at the end.
+
+## game/APropPrismMain (linked Matching)
+
+- `Unk7F082B5C` matched with `m_fUnk118 += a_fDelta;` and
+  `fAngle = g_fTwoPi * (m_fUnk118 * 0.066666f)` passed as `-fAngle`: the
+  member update first, two-pi on the left of the product, and the negation
+  at the call (other spellings swap f0/f13).
+- Needs the stripped -1.0f helper at the end (as Unk7F089CDC and
+  APropSmallBubblePlatform).
