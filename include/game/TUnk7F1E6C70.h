@@ -16,6 +16,9 @@ public:
     void Unk7F1E6DA4(TFLOAT a_fDelta) __asm__("Unk7F1E6DA4__12TUnk7F1E6CA0f");
     // Sets a mode (0 or 1) and the current value read through m_fUnk8.
     void Unk7F1E6D0C(TINT a_iMode, TFLOAT a_fValue);
+    // The current value (an inline read: the charged freeze ray keeps the
+    // object's address from the Unk7F1E6DA4 call in a register).
+    TFLOAT GetValue() const { return m_fUnk8; }
 
     TFLOAT m_fUnk0;        // 0x0: the limit
     TFLOAT m_fUnk4;        // 0x4: the pull back

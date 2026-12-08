@@ -114,7 +114,7 @@ void AProjectileFreezeRayCharged::Unk07()
     Unk06();
     if (m_pUnk64->m_iUnk188 != 0)
         m_pUnk64->Unk7F1FA680();
-    if (!(m_oUnk70.m_fUnkC == -1.0f))
+    if (m_oUnk70.GetTimeLeft() != -1.0f)
         m_oUnk70.Unk7F1E70D4();
     m_aSnowflakes[0]->Unk7F05C010(0);
     m_aSnowflakes[1]->Unk7F05C010(0);
@@ -133,7 +133,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
             lbl_80197068, m_vUnk10, TVector4::VEC_POSY, TTRUE);
     }
 
-    m_vUnk20.y = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkB0 * a_fDeltaTime + m_vUnk20.y;
+    m_vUnk20.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkB0 * a_fDeltaTime;
     TVector4 vStart(m_vUnk10);
     AProjectile::Unk03(a_fDeltaTime);
 
@@ -149,122 +149,109 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
     m_oUnk4C.Unk7F1E6DA4(a_fDeltaTime);
 
     TFLOAT fHalf = 0.5f;
-    {
-        TUnk8019599CInner *pParams = TUnk8019599C::ms_pSingleton->m_pUnk34;
-        TFLOAT fRange = m_oUnk4C.m_fUnk8 + fHalf;
-        TFLOAT fFirst = (pParams->m_fUnkD0 - pParams->m_fUnkC8) * fHalf + pParams->m_fUnkC8;
-        m_aSnowflakes[0]->m_vUnk20.Set(fFirst, fFirst, fFirst, fHalf);
-        TFLOAT fOther = fHalf - fRange * fHalf;
-        TFLOAT fSecond = (pParams->m_fUnkD4 - pParams->m_fUnkCC) * fOther + pParams->m_fUnkCC;
-        m_aSnowflakes[1]->m_vUnk20.Set(fSecond, fSecond, fSecond, fHalf);
-    }
+    TFLOAT fCharge = m_oUnk4C.GetValue() + 1.0f;
+    TFLOAT fFirst = (TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD0 - TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC8) * fHalf * fCharge +
+                    TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC8;
+    m_aSnowflakes[0]->m_vUnk20.Set(fFirst, fFirst, fFirst, 1.0f);
+    TFLOAT fSecond = (TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD4 - TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkCC) * (1.0f - fCharge * fHalf) +
+                     TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkCC;
+    m_aSnowflakes[1]->m_vUnk20.Set(fSecond, fSecond, fSecond, 1.0f);
 
-    TVector4 vDirection(m_vUnk10 - vStart);
+    TVector4 vDirection(m_vUnk10);
+    vDirection -= vStart;
     TFLOAT fDistance = vDirection.Magnitude();
-    vDirection.Multiply(fHalf / fDistance);
+    vDirection.Multiply(1.0f / fDistance);
 
-    TUnk7F0649List oList;
-    oList.m_pUnk0 = TNULL;
-    TUnk7F0649Hit aHits[0x100];
-    for (TINT i = 0; i < 0x100; ++i) {
-        aHits[i].m_iUnk0 = 0;
-        aHits[i].m_iUnk4 = -1;
-        aHits[i].m_iUnk8 = -1;
-        aHits[i].m_fUnkC = -1.0f;
-        aHits[i].m_iUnk10 = 0;
+    TUnk7F063540Hits oHits;
+    oHits.m_iCount = TNULL;
+    TUnk7F0649Hit *p = oHits.m_aHits;
+    for (TINT i = 256; i != 0; --i, ++p) {
+        p->m_iUnk0 = 0;
+        p->m_iUnk4 = -1;
+        p->m_iUnk8 = -1;
+        p->m_fUnkC = -1.0f;
+        p->m_iUnk10 = 0;
     }
+    TUnk7F063540Hits *pHits = &oHits;
 
     TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-        vStart, vDirection, fDistance, (void *)&oList, m_pUnk48->m_pUnk20,
-        TNULL, 0x28, 0xC1, lbl_80198068);
-    if (pHit != 0) {
-        TUnk7F0649Iterator oBegin;
-        TUnk7F0649Iterator oEnd;
-        Unk7F0649E0(&oBegin, &oList);
-        Unk7F0649F4(&oEnd, &oList);
-        if (oBegin.m_iUnk0 != oEnd.m_iUnk0 || oBegin.m_pUnk4 != oEnd.m_pUnk4) {
+        vStart, vDirection, fDistance, pHits, m_pUnk48->m_pUnk20, TNULL, 0x28, 0xC1, lbl_80198068);
+    if (pHit != TNULL) {
+        TUnk7F063540HitsIterator oCur = pHits->Begin();
+        if (oCur != pHits->End()) {
             TVector4 vHit = vStart + vDirection * fDistance;
             TVector4 vNormal;
-            TUINT32 uiKind = pHit->m_iUnk3C;
-            if (uiKind - 1 <= 1U) {
+            if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
                 ANTWorldEntity *pEntity = Unk7F069704(pHit);
-                if (pEntity->Unk7F08470C() != 0)
+                if (pEntity->Unk7F08470C())
                     TUnk80195DA0::ms_pSingleton->Unk7F1FD598(pEntity);
                 vNormal = TVector4::VEC_POSY;
             } else {
-                do {
-                    Unk7F0649F4(&oEnd, &oList);
-                    if (oBegin.m_iUnk0 == oEnd.m_iUnk0 && oBegin.m_pUnk4 == oEnd.m_pUnk4)
-                        break;
-                    TUnk7F0649Node *pNode = &((TUnk7F0649Node *)oEnd.m_pUnk4)[oEnd.m_iUnk0];
-                    if (pNode->m_iUnk0 != 0)
-                        break;
-                    ++oBegin.m_iUnk0;
-                } while (TTRUE);
-                Unk7F0649F4(&oEnd, &oList);
-                if (oBegin.m_iUnk0 == oEnd.m_iUnk0 && oBegin.m_pUnk4 == oEnd.m_pUnk4)
+                while (oCur != pHits->End() && oCur->m_iUnk0 == 0)
+                    ++oCur;
+                if (oCur == pHits->End())
                     vNormal = TVector4::VEC_NEGY;
                 else
-                    vNormal = Unk7F067D3C(&((TUnk7F0649Node *)oEnd.m_pUnk4)[oEnd.m_iUnk0].m_oHit);
+                    vNormal = Unk7F067D3C(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
             }
 
-            if (vNormal.Unk7F299154(TVector4::VEC_NEGY) >= fHalf) {
-                TUnk8019599CInner *pParams = TUnk8019599C::ms_pSingleton->m_pUnk34;
-                TUINT32 uiCount = 0;
+            if (!(TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) < 0.5f)) {
                 TUnk8008BBF0 oCallback;
+                TUINT32 uiCount = 0;
                 AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-                    &vHit, &uiCount, &oCallback, 0, 0x1F4, 0, pParams->m_fUnkC0);
+                    &vHit, &uiCount, &oCallback, 0, 0x1F4, 0, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC0);
                 for (TUINT32 i = 0; i < uiCount; ++i) {
                     ANTWorldEntity *pEntity = aResults[i].m_pEntity;
-                    if (pEntity->Unk7F08470C() != 0)
+                    if (pEntity->Unk7F08470C())
                         TUnk80195DA0::ms_pSingleton->Unk7F1FD598(pEntity);
                 }
+                m_pUnk64->Unk7F1FB784(vHit, vNormal);
 
                 TQuaternion oRotation;
                 oRotation.Unk7F293890(TMatrix44::IDENTITY);
-                TRandom &oRandom = ARandom::GetSingleton()->m_oRandom;
-                TUINT32 uiRandom = oRandom.RandRaw();
-                TFLOAT fStep = lbl_801984D0 / (TFLOAT)pParams->m_iUnkB4;
-                oRotation.Unk7F294BB0(TVector4::VEC_POSY,
-                                      fStep * (TFLOAT)(TINT)(uiRandom >> 1) * -1.0f);
+                TINT iShards = TUnk8019599C::ms_pSingleton->m_pUnk34->m_iUnkB4;
+                TFLOAT fTwoPi = lbl_801984D0;
+                TFLOAT fStep = fTwoPi / iShards;
+                // A [0, 1) range: the folded 0.0f still takes its .rodata entry here.
+        oRotation.Unk7F294BB0(TVector4::VEC_POSY, fStep * ARandom::GetSingleton()->m_oRandom.GetFloatRange(0.0f, 1.0f));
 
                 TVector4 vShardStart(vHit);
-                vShardStart.y += pParams->m_fUnkB8;
-                for (TINT i = 0; i < pParams->m_iUnkB4; ++i) {
+                vShardStart.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkB8;
+                for (TINT i = 0; i < iShards; ++i) {
                     oRotation.Unk7F294BB0(TVector4::VEC_POSY, fStep);
-                    TVector4 vAxis(0.9f, 0.9f, fHalf, fHalf);
+                    TVector4 vAxis(0.0f, 0.0f, 1.0f, 1.0f);
                     TQuaternion::RotateVector(vAxis, oRotation, vAxis);
                     TVector4 vShard(vShardStart);
-                    TVector4 vOffset;
-                    vOffset.Multiply(vAxis, pParams->m_fUnkBC);
-                    vShard.Add(vOffset);
-                    vAxis.Multiply(pParams->m_fUnk78);
+                    vShard += vAxis * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkBC;
+                    vAxis *= TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk78;
                     TUnk7F16D7CC *pShard = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x10, vShard, vAxis);
                     if (pShard)
                         ((AProjectileFreezeRay *)pShard)->Unk7F182934((TUnk7F1820F8Obj *)m_pUnk48, 1);
                 }
 
+                TVector4 vUp(TVector4::VEC_NEGY);
+                TVector4 vPosition(vHit);
+                vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
                 TMatrix44 oMatrix;
-                oMatrix.GetTranslation().Set(vHit.x, vHit.y + pParams->m_fUnkB8, vHit.z, vHit.w);
-                TVector4 vNormal2 = TVector4::VEC_NEGY;
-                if (TMath::Abs(vNormal2.Unk7F299154(TVector4::VEC_NEGY)) <= 0.9f)
-                    oMatrix.Unk7F2933F8(vNormal2, TVector4::VEC_POSZ);
+                oMatrix.SetTranslation(vPosition);
+                if (!(TMath::Abs(TVector4::DotProduct3(vUp, TVector4::VEC_NEGY)) <= 0.9f))
+                    oMatrix.Unk7F2933F8(vUp, TVector4::VEC_POSZ);
                 else
-                    oMatrix.Unk7F2933F8(vNormal2, TVector4::VEC_NEGY);
+                    oMatrix.Unk7F2933F8(vUp, TVector4::VEC_NEGY);
                 m_oUnk70.Unk7F1E6E70(oMatrix);
                 ASoundManager::ms_pSingleton->Unk7F03CE84(0x53, vHit.AsVector3(), -1.0f);
             } else {
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E2C, vHit, vNormal, TTRUE);
             }
-        }
-    }
 
-    m_aSnowflakes[0]->Unk7F05C010(0);
-    m_aSnowflakes[1]->Unk7F05C010(0);
-    m_iUnk68 = 2;
-    if (m_pUnkD0) {
-        m_pUnkD0->Unk7F22CF48(0, 1);
-        m_pUnkD0 = TNULL;
+            m_aSnowflakes[0]->Unk7F05C010(0);
+            m_aSnowflakes[1]->Unk7F05C010(0);
+            m_iUnk68 = 2;
+            if (m_pUnkD0) {
+                m_pUnkD0->Unk7F22CF48(0, 1);
+                m_pUnkD0 = TNULL;
+            }
+        }
     }
 }
 
@@ -275,3 +262,8 @@ void AProjectileFreezeRayCharged::Unk04()
         m_aSnowflakes[1]->Unk7F05D8B4();
     }
 }
+
+// A function the linker removed: its -1.0f is the unit's last float
+// constant (0x8008BBEC), after the charge update's.
+TFLOAT AProjectileFreezeRayChargedStripped() TSTRIPPED;
+TFLOAT AProjectileFreezeRayChargedStripped() { return -1.0f; }

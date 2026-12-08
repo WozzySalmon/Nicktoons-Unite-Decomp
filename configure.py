@@ -754,7 +754,7 @@ config.libs = [
             Object(NonMatching, "game/AShieldVlad.cpp"),
             Object(NonMatching, "game/Unk7F14152C.cpp"),
             Object(Matching, "game/APropDoorElectric.cpp"),
-            Object(NonMatching, "game/AProjectileFreezeRayCharged.cpp"),
+            Object(Matching, "game/AProjectileFreezeRayCharged.cpp"),
             Object(NonMatching, "game/AProjectileCleft.cpp"),
             Object(NonMatching, "game/APickupUnlimitedPower.cpp"),
             Object(Matching, "game/APatrick.cpp"),

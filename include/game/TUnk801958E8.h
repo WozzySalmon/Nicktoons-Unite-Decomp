@@ -150,6 +150,12 @@ struct TUnk7F063540HitsIterator {
     {
         return m_iIndex != a_rOther.m_iIndex || m_pHits != a_rOther.m_pHits;
     }
+    TBOOL operator==(const TUnk7F063540HitsIterator &a_rOther) const
+    {
+        return m_iIndex == a_rOther.m_iIndex && m_pHits == a_rOther.m_pHits;
+    }
+    // The record the iterator is at (defined after TUnk7F063540Hits).
+    TUnk7F0649Hit *operator->() const;
     TUnk7F063540HitsIterator &operator++()
     {
         m_iIndex++;
@@ -172,6 +178,11 @@ struct TUnk7F063540Hits {
     TINT m_iCount;
     TUnk7F0649Hit m_aHits[0x100];
 };
+
+inline TUnk7F0649Hit *TUnk7F063540HitsIterator::operator->() const
+{
+    return &m_pHits->m_aHits[m_iIndex];
+}
 
 // The flare's search passes a list header followed by the 0x14-byte records.
 struct TUnk7F0649HitArray {

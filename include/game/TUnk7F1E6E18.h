@@ -24,6 +24,12 @@ public:
     void Unk7F1E6F14();
     void Unk7F1E7084(TFLOAT a_fDeltaTime);
     void Unk7F1E70D4();
+    // The time left (an inline call: the charged freeze ray keeps the
+    // object's address from it for the Unk7F1E70D4 call). TSTRIPPED: the
+    // unit with the vtable emits a copy of every inline member. A getter
+    // with a float constant in it (`!= -1.0f`) would also leave that
+    // constant in that unit's .rodata.
+    TFLOAT GetTimeLeft() const TSTRIPPED;
 
     TPString8 m_strUnk00;     // 0x0: the pooled name of the effect
     TINT m_iUnk4;             // 0x4: the number of particles
@@ -31,5 +37,7 @@ public:
     TFLOAT m_fUnkC;           // 0xC: the time left (-1: not started)
     TMatrix44 m_oUnk10;       // 0x10..0x4F
 };
+
+inline TFLOAT TUnk7F1E6E18::GetTimeLeft() const { return m_fUnkC; }
 
 #endif
