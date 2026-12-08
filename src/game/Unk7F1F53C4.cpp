@@ -84,7 +84,7 @@ void TUnk7F1F53C4::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
             if (pParticle) {
                 TVector4 vVelocity = pParticle->m_vUnk20;
                 vVelocity.Multiply(a_fScale);
-                pParticle->m_vUnk20 = vVelocity;
+                pParticle->SetUnk20(vVelocity);
             }
         }
     }

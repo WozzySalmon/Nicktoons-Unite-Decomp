@@ -125,7 +125,7 @@ void TUnk7F1E16F0::Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance)
             if (bHit) {
                 TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                 vGround.y += -0.02f;
-                m_pUnk8->m_vUnk10 = vGround;
+                m_pUnk8->SetUnk10(vGround);
                 TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                 TVector4 vNormal = Unk7F067D3C(pHitData);
                 TFLOAT fAngleX = Unk7F311380(-vNormal.z);

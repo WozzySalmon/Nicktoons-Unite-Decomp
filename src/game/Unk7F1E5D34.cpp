@@ -232,7 +232,7 @@ void TUnk7F1E5D34::Unk7F1E621C(TFLOAT a_fDeltaTime)
             TMatrix44::TransformVector(vPosition, oRing, vPosition);
             vPosition.w = 1.0f;
             if (m_apStars[iStar])
-                m_apStars[iStar]->m_vUnk10 = vPosition;
+                m_apStars[iStar]->SetUnk10(vPosition);
         }
     }
 }

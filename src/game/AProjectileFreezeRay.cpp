@@ -77,7 +77,7 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
                 AParticle *pParticle = m_pUnk68->Unk7F233D80();
                 if (pParticle != TNULL) {
                     vHitPosition.y += -0.02f;
-                    pParticle->m_vUnk10 = vHitPosition;
+                    pParticle->SetUnk10(vHitPosition);
                     m_aoUnk70[m_iUnk470].Unk7F2933F8(vNormal, TVector4::VEC_POSX);
                     TFLOAT fTwoPi = lbl_801984D0;
                     m_aoUnk70[m_iUnk470].Unk7F293358(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());

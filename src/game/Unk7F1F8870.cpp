@@ -192,7 +192,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                         TVector4 vAround = vSide + vFront;
                         TVector4 vDrop = TVector4::VEC_NEGY * fDrop;
                         TVector4 vPosition = vAround + vDrop;
-                        pParticle1->m_vUnk10 = vPosition;
+                        pParticle1->SetUnk10(vPosition);
                     }
                     if (pParticle2) {
                         TVector4 vSide = TVector4::VEC_POSX * (-fCos * 0.3f);
@@ -200,7 +200,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                         TVector4 vAround = vSide + vFront;
                         TVector4 vDrop = TVector4::VEC_NEGY * fDrop;
                         TVector4 vPosition = vAround + vDrop;
-                        pParticle2->m_vUnk10 = vPosition;
+                        pParticle2->SetUnk10(vPosition);
                     }
                     m_fUnk110 += fStep;
                     i--;

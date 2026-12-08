@@ -28,6 +28,12 @@ public:
     // (Timmy's shield effects). Stripped: defined inline after the class, so
     // AParticle's unit (which emits the vtable) drops its out-of-line copy.
     void SetPosition(TVector4 a_vPosition) TSTRIPPED;
+    // By reference: most callers' copies read the source from the frame, as
+    // an inline with a reference parameter gives (AProjectileFreezeRay,
+    // TUnk7F1E16F0, TUnk7F1E5D34, TUnk7F1F53C4, TUnk7F1F8870).
+    // Stripped and defined after the class, like SetPosition.
+    void SetUnk10(const TVector4 &a_rVec) TSTRIPPED;
+    void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
     TVector4 m_vUnk10;    // 0x10
     TVector4 m_vUnk20;    // 0x20
     TVector4 m_vUnk30;    // 0x30
@@ -53,5 +59,7 @@ public:
 };
 
 inline void AParticle::SetPosition(TVector4 a_vPosition) { m_vUnk10 = a_vPosition; }
+inline void AParticle::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }
+inline void AParticle::SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
 
 #endif
