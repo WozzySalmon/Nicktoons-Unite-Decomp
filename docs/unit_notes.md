@@ -19970,3 +19970,11 @@ copies differ and are not merged (75-85 instructions).
   for the random roll. The `.rodata` has `""` before the `"[ERROR] %s is to
   long..."` text (it starts at +0x10), so the unit includes
   `toshi/TRenderName.h` first, not `toshi/TSkeleton.h`.
+- **game/Unk7F1D9410.cpp** (Matching): the singleton at 0x80195D40 is
+  `_t10TSingleton1Z12TUnk7F1D9410.ms_pSingleton` (the constructor stores
+  `this` there through `TSingleton`; renamed from `lbl_80195D40`). It stays
+  in the unowned `.sdata` gap, so no unit defines it from source. The
+  function order needed two changes: the `PushBack` specialisation is only
+  declared at the top and defined after Unk7F1D9558, and the class's
+  destructor is `inline` in the unit, so GCC writes it (with a local vtable)
+  after `Begin`, `End` and the vector's destructor.

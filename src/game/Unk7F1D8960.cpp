@@ -62,7 +62,7 @@ extern TUnkFxMgr288 *lbl_7F1FBFBC __asm__("_t10TSingleton1Z12TUnk7F1FBFBC.ms_pSi
 extern TUnkFxMgr204 *lbl_80195D60 __asm__("_t10TSingleton1Z12TUnk80195D60.ms_pSingleton");
 extern TUnkFxMgr48 *lbl_80195D88 __asm__("lbl_80195D88");
 extern TUnkFxMgr1170 *lbl_80195D48 __asm__("lbl_80195D48");
-extern TUnkFxMgr1C *lbl_80195D40 __asm__("lbl_80195D40");
+extern TUnkFxMgr1C *lbl_80195D40 __asm__("_t10TSingleton1Z12TUnk7F1D9410.ms_pSingleton");
 extern TUnkFxMgr1210 *lbl_7F1F9CB0 __asm__("_t10TSingleton1Z12TUnk7F1F9CB0.ms_pSingleton");
 extern TUnkFxMgr5F4 *lbl_80195DA8 __asm__("_t10TSingleton1Z12TUnk7F1FE320.ms_pSingleton");
 extern TUnkFxMgr610 *lbl_80195DB8 __asm__("_t10TSingleton1Z12TUnk80195DB8.ms_pSingleton");

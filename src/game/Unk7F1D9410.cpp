@@ -50,21 +50,9 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-// The list's Clear is chosen in game/ABob.cpp's object (0x7F08FDEC); its
-// destructor and vtable are this unit's.
+// Defined after Unk7F1D9558, where the original has it.
 template <>
-void T2DynamicVector<TUnk7F1D8D04>::PushBack(const TUnk7F1D8D04 &a_rEntry)
-{
-    Grow(1, sizeof(TUnk7F1D8D04));
-    TUnk7F1D8D04 *pEntry = (TUnk7F1D8D04 *)(m_iNumElements * sizeof(TUnk7F1D8D04) + (TUINT)m_poElements);
-    if (pEntry != TNULL)
-        new (pEntry) TUnk7F1D8D04(a_rEntry);
-    m_iNumElements++;
-}
-
-template T2DynamicVector<TUnk7F1D8D04>::Iterator T2DynamicVector<TUnk7F1D8D04>::Begin();
-
-template T2DynamicVector<TUnk7F1D8D04>::Iterator T2DynamicVector<TUnk7F1D8D04>::End();
+void T2DynamicVector<TUnk7F1D8D04>::PushBack(const TUnk7F1D8D04 &a_rEntry);
 
 TUnk7F1D9410::TUnk7F1D9410()
     : m_oList(&lbl_80197624, 0x200, 0x200)
@@ -94,6 +82,24 @@ void TUnk7F1D9410::Unk7F1D9558()
     TUnk7F1D8D04::Unk7F1D8D84();
 }
 
-TUnk7F1D9410::~TUnk7F1D9410()
+// The list's Clear is chosen in game/ABob.cpp's object (0x7F08FDEC); its
+// destructor and vtable are this unit's.
+template <>
+void T2DynamicVector<TUnk7F1D8D04>::PushBack(const TUnk7F1D8D04 &a_rEntry)
+{
+    Grow(1, sizeof(TUnk7F1D8D04));
+    TUnk7F1D8D04 *pEntry = (TUnk7F1D8D04 *)(m_iNumElements * sizeof(TUnk7F1D8D04) + (TUINT)m_poElements);
+    if (pEntry != TNULL)
+        new (pEntry) TUnk7F1D8D04(a_rEntry);
+    m_iNumElements++;
+}
+
+template T2DynamicVector<TUnk7F1D8D04>::Iterator T2DynamicVector<TUnk7F1D8D04>::Begin();
+
+template T2DynamicVector<TUnk7F1D8D04>::Iterator T2DynamicVector<TUnk7F1D8D04>::End();
+
+// Inline, so GCC writes it (and the class's vtable) at the end of the unit,
+// after the template instances, as in the original.
+inline TUnk7F1D9410::~TUnk7F1D9410()
 {
 }

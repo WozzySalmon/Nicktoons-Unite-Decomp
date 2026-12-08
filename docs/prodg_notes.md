@@ -578,6 +578,15 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Passing a local through a static inline wrapper** (`TVector4::DotProduct3(v, w)` calling `v.Unk7F299154(w)`) forms `&v` again at the call (`addi r3, r1, N`) instead of reusing the saved register that holds it for other calls. In a loop this also keeps the address out of loop-invariant motion: `qRotation.Slerp(qEnd, t)` (an inline member over the static `Slerp(out, start, end, t)`) and `oRotation.TransformVector(v)` form `&qEnd` and `&oRotation` at each call where the direct static calls hoist them into saved registers (AWeaponWaterSpray). A plain assignment `p->m_vPos = vLocal;` can also copy through a register holding `&vLocal` (the address formed once for an earlier call such as `RotateVector(v, m, v)`); an inline setter (`p->SetPosition(vLocal)`) reads the local straight from the frame (AProjectileAirBlastVortex).
 - **An in-class inline calls a later in-class inline out of line.** `operator+=` written above `Add` in TVector4 compiled to `bl Add`; define the wrapper after the function it calls.
 
+- **A class destructor written after the unit's template instances:** when
+  the original has a class's (virtual) destructor at the very end of a unit,
+  after the `-frepo` template functions the unit was given (`Begin`, `End`,
+  a vector's destructor), define the destructor `inline` in the `.cpp`.
+  GCC then defers it with the other inline functions and writes it last,
+  with the class's vtable as a local copy. An explicit specialisation that
+  must sit between two functions can be declared at the top and defined
+  later (game/Unk7F1D9410.cpp).
+
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 
 - **A unit's `.rodata` starts with its `"bad_alloc"`, but dtk's labels put it at the end of the previous label:** for a unit with a vtable and floats the chunk is `["bad_alloc" + pad][floats][vtable + 8 zero bytes]`. The vtable symbol (and the one before it) then ends with `0, 0, "bad_alloc\0"`. To find a unit's range, look for the string, not at the vtable's start; link ranges that start in the middle of a `lbl_` label are split by `tools/link_unit.py` (a range change after the first link is done by hand in `splits.txt` and `symbols.txt`).

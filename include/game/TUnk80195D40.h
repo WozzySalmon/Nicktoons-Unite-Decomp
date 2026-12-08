@@ -22,7 +22,7 @@ public:
     void Unk7F1DD880() __asm__("Unk7F1DD880__16TUnk7F1DC898Beam");
     void Unk7F1DCDE4(TVector4 *a_pTarget, TVector4 *a_pSource) __asm__("Unk7F1DCDE4__16TUnk7F1DC898BeamRC8TVector4T1");
 
-    static TUnk80195D40 *ms_pSingleton __asm__("lbl_80195D40");
+    static TUnk80195D40 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F1D9410.ms_pSingleton");
 
     ANTCharEntity *m_pOwner; // 0x0: set to the enclosing character
     TUINT8 m_aUnk04[0x68];   // 0x4..0x6B
