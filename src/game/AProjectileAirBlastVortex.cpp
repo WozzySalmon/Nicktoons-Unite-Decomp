@@ -107,8 +107,9 @@ void AProjectileAirBlastVortex::Unk07()
 
 void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
 {
-    m_oUnk48.Unk7F1E504C(a_fDeltaTime);
-    TFLOAT fValue = m_oUnk48.m_fUnk38;
+    TUnk7F1E4F50 *pFade = &m_oUnk48;
+    pFade->Unk7F1E504C(a_fDeltaTime);
+    TFLOAT fValue = pFade->m_fUnk38;
     if (!(fValue > 0.0f)) {
         Unk06();
         return;
@@ -116,16 +117,17 @@ void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
     if (!(fValue < 1.0f))
         m_iUnkC0 = 1;
     TMath::Clip(fValue, 0.0f, 1.0f);
+    TUnk7F1E50DC *pColour = &m_oUnk8C;
     if (m_iUnkC0)
-        m_oUnk8C.Unk7F1E51C4(a_fDeltaTime);
+        pColour->Unk7F1E51C4(a_fDeltaTime);
 
-    TVector4 oColour(m_oUnk8C.m_fUnk24, m_oUnk8C.m_fUnk24, 1.0f, 1.0f);
+    TVector4 oColour(pColour->m_fUnk24, pColour->m_fUnk24, 1.0f, 1.0f);
     m_oUnkD0.Unk7F1E2370(a_fDeltaTime);
 
     TVector4 oPosition(m_oUnkD0.m_vUnk20);
     oPosition.y = 0.0f;
     TMatrix44 oMatrix;
-    TMatrix44::RotateVector(oPosition, m_matUnk120, oPosition);
+    m_matUnk120.RotateVector(oPosition);
     oPosition.Add(m_vUnk10);
 
     for (TINT i = 0; i < 2; i++) {
@@ -133,13 +135,14 @@ void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
         m_aModels[i]->m_vUnk20 = oColour;
         m_aModels[i]->Unk7F05BDBC(oMatrix);
         oMatrix.Unk7F2932B8(TUnk8019599C::ms_pSingleton->m_pUnk34->m_afUnk54[i] * a_fDeltaTime);
+        oMatrix.SetTranslation(oPosition);
         m_aModels[i]->Unk7F05BBDC(oMatrix);
     }
 
     if (m_pUnk160) {
         m_pUnk160->m_pUnkC->m_vUnk90 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
         oPosition.y -= TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk64;
-        m_pUnk160->m_pUnkC->m_pUnk0->m_vPosition = oPosition;
+        m_pUnk160->m_pUnkC->m_pUnk0->SetPosition(oPosition);
     }
 }
 

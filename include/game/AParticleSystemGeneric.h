@@ -74,6 +74,9 @@ public:
     virtual ~AParticleSystemGeneric();
 
     void SetOwner(void *a_pOwner);
+    // Inline: AProjectileAirBlastVortex's copy reads the vector straight
+    // from its frame, as only a reference parameter gives.
+    void SetPosition(const TVector4 &a_rcPosition) { m_vPosition = a_rcPosition; }
     // Picks and sets up the emitter of the type (m_pType) at the record's
     // position and direction.
     void Init(AParticleSystemCreateData *a_pData);

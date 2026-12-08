@@ -693,7 +693,7 @@ config.libs = [
             Object(Matching, "game/AJellyFishSchedule.cpp"),
             Object(Matching, "game/APickupLife.cpp"),
             Object(Matching, "game/APopperSchedule.cpp"),
-            Object(NonMatching, "game/AProjectileAirBlastVortex.cpp"),
+            Object(Matching, "game/AProjectileAirBlastVortex.cpp"),
             Object(NonMatching, "game/ACrystal.cpp"),
             Object(Matching, "game/APropTriggerSS.cpp"),
             Object(NonMatching, "game/AEntityAnimUnitTest.cpp"),
