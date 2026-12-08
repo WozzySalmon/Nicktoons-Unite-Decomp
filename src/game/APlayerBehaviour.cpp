@@ -752,7 +752,7 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
             continue;
         vDelta = ((ANTWorldEntity *)m_pUnkFB0)->m_vTranslation - pCandidate->m_vPosition;
         vDelta.NormaliseXZ();
-        if (vDelta.Unk7F299154(vDir) < -0.3f)
+        if (TVector4::DotProduct3(vDelta, vDir) < -0.3f)
             continue;
         if (pCamera->IsPointInsideFrustum(pCandidate->m_vPosition))
             continue;

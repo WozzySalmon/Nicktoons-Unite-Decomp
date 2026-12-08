@@ -100,7 +100,7 @@ TINT AGorilla::Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TINT a_iU
             if (!(TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fUnk80 >= a_f1)) {
                 TVector4 vDirection = pEntity->m_vTranslation - m_vTranslation;
                 vDirection.Normalise();
-                if (!(a_rcDirection.Unk7F299154(vDirection) <= a_f2)) {
+                if (!(TVector4::DotProduct3(a_rcDirection, vDirection) <= a_f2)) {
                     iHits++;
                     TVector4 vHit = pEntity->m_vTranslation - vDirection * pEntity->m_fUnk80;
                     pEntity->Unk7F084650(static_cast<TObject *>(this), a_iUnk, &vHit);

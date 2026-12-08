@@ -563,7 +563,7 @@ void TUnk80195960::Unk7F082B5C(TFLOAT a_fDeltaTime)
             TVector4 vMove = m_vUnk1A0 - vOldPosition;
             if (!(vMove.MagnitudeSq() < lbl_801984F0)) {
                 for (TINT i = 0; i < m_iUnk470; i++) {
-                    TFLOAT fDot = vMove.Unk7F299154(m_aUnk3F0[i]);
+                    TFLOAT fDot = TVector4::DotProduct3(vMove, m_aUnk3F0[i]);
                     if (!(fDot > 0.0f)) {
                         TVector4 vPush = m_aUnk3F0[i] * -fDot;
                         m_vUnk1A0.Add(vPush);

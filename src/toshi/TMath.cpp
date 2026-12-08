@@ -85,7 +85,7 @@ TFLOAT TMath::DistanceAlongSegment(const TVector4 &a_rcPoint, const TVector4 &a_
 {
     TVector4 vToPoint = a_rcPoint - a_rcStart;
     TVector4 vSegment = a_rcEnd - a_rcStart;
-    TFLOAT fDot = vToPoint.Unk7F299154(vSegment);
+    TFLOAT fDot = TVector4::DotProduct3(vToPoint, vSegment);
     TFLOAT fLength = vSegment.Magnitude();
     TFLOAT fDistance = fDot / fLength;
     Clip(fDistance, 0.0f, fLength);
@@ -471,7 +471,7 @@ TFLOAT TMath::DistancePointToLineSq(const TVector4 &a_rcPoint, const TVector4 &a
     TVector4 vStartToEnd = a_rcLineEnd - a_rcLineStart;
 
     TFLOAT fLineLengthSq = vStartToEnd.MagnitudeSq();
-    TFLOAT fDot = vStartToPoint.Unk7F299154(vStartToEnd);
+    TFLOAT fDot = TVector4::DotProduct3(vStartToPoint, vStartToEnd);
 
     TVector4 vProjection = vStartToEnd * (fDot / fLineLengthSq);
     a_rClosestPoint = a_rcLineStart + vProjection;

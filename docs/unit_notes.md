@@ -20002,3 +20002,10 @@ copies differ and are not merged (75-85 instructions).
 - `game/APropBomb.cpp`: Unk7F126804 matches once its result loop reads the
   entity through `AEntityHashResultAt(aResults, i)` (index-first `lwzx`, as
   in AWeapon's fn_7F18B644).
+- `TVector4::DotProduct3(a, b)` sweep (2026-12-07): replacing a direct
+  `a.Unk7F299154(b)` with the inline wrapper, one call at a time, fixed
+  toshi/TMath.cpp's fn_7F28F958 and fn_7F291C90, APlayerBehaviour.cpp's
+  TUnk7F0B2034::Unk7F0B21B0 and Unk7F06FAC0.cpp's fn_7F0705A8, and brought
+  AGorilla's Unk7F1A857C from 106 to 29 differing instructions. The wrapper
+  changes whether GCC keeps the vector's address in a register or forms it
+  again for the call.
