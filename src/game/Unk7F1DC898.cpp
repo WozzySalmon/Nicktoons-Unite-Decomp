@@ -123,7 +123,7 @@ void TUnk7F1DC898Beam::Unk7F1DCDE4(const TVector4 &a_rStart, const TVector4 &a_r
     for (TINT i = 0; i < m_iCount; i++) {
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
         for (TINT j = 0; j < 2; j++) {
-            m_aoModels[i][j]->m_vUnk20 = vScale;
+            m_aoModels[i][j]->SetUnk20(vScale);
             m_aoModels[i][j]->Unk7F05D584(vDirection);
             m_aoModels[i][j]->Unk7F05BBDC(mTransform);
             m_aoModels[i][j]->Unk7F05C010(1);
@@ -257,7 +257,7 @@ void TUnk7F1DC898Beam::Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
         vPosition.Lerp4(a_rStart, m_vUnkA0, (TFLOAT)i / (TFLOAT)m_iCount);
         TUnk7F1F6E64 *pValue = m_aoValues;
         for (TINT j = 0; j < 2; j++) {
-            m_aoModels[i][j]->m_vUnk20 = vScale;
+            m_aoModels[i][j]->SetUnk20(vScale);
             m_aoModels[i][j]->Unk7F05D584(vDirection);
             m_aoModels[i][j]->Unk7F05BEC0(vPosition);
             m_aoModels[i][j]->Unk7F05CFAC(0, 0, pValue->m_fUnk0, pValue->m_fUnk4);

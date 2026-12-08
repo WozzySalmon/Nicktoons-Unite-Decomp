@@ -763,7 +763,7 @@ config.libs = [
             Object(Matching, "game/AWorldPropStatic.cpp"),
             Object(NonMatching, "game/AWalkerShockwave.cpp"),
             Object(NonMatching, "game/AWeaponQuarterBackGear.cpp"),
-            Object(NonMatching, "game/APropSmallBubblePlatform.cpp"),
+            Object(Matching, "game/APropSmallBubblePlatform.cpp"),
             Object(NonMatching, "game/APropWater.cpp"),
             Object(NonMatching, "game/ABarHudElement.cpp"),
             Object(NonMatching, "game/Unk7F016E88.cpp"),

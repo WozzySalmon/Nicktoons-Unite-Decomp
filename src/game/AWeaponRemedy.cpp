@@ -93,9 +93,9 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
 
     m_pUnk8C->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 
-    m_pUnk8C->m_vUnk20 = TVector4(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118,
+    m_pUnk8C->SetUnk20(TVector4(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118,
                                   TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk11C,
-                                  TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118, 1.0f);
+                                  TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118, 1.0f));
 
     Unk7F19A1C8(0);
     Unk7F19A214();
@@ -205,7 +205,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             vScale.y = f11C;
             vScale.z = fScale;
             vScale.w = 1.0f;
-            m_pUnk8C->m_vUnk20 = vScale;
+            m_pUnk8C->SetUnk20(vScale);
         }
 
         m_pUnk8C->Unk7F05BEC0(vPos);

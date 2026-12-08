@@ -20020,3 +20020,10 @@ copies differ and are not merged (75-85 instructions).
   The unit includes `toshi/TRenderName.h` first for its `.rodata`.
 - **game/AFxTorch.cpp** (Matching): Unk7F0828CC's glow vector goes through
   `m_pModel->SetUnk20(oGlowVec)` (same frame-read copy as TUnk7F1D9EBC).
+- `AModelInstance::SetUnk20` sweep (2026-12-07): writing the model's vector
+  at 0x20 through the inline setter instead of `p->m_vUnk20 = v` fixed
+  functions in Unk7F1DE9D0, Unk7F1DC898, Unk7F087768, Unk7F14934C,
+  AWeaponRemedy, APropBomb and APropSmallBubblePlatform (only the stores
+  where it helped were changed). **game/APropSmallBubblePlatform.cpp** is now
+  Matching; its `.rodata` also needed the stripped -1.0f after the last
+  function's constants.

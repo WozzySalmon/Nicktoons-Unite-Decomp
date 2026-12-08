@@ -135,7 +135,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if (!(m_fUnk270 <= 0.0f)) {
                 Unk7F08461C(1);
                 m_oRef260->Unk7F05C010(1);
-                m_pAnimD0->GetModelRef()->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
+                m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f));
                 m_pAnimD0->GetModelRef()->Unk7F05C5A0(fAnim);
                 m_oRef260->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
                 Unk7F082B04(m_vUnk280 * m_fUnk270);
@@ -168,7 +168,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if (!(m_fUnk270 <= 0.0f)) {
                 Unk7F08461C(1);
                 m_oRef260->Unk7F05C010(1);
-                m_pAnimD0->GetModelRef()->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
+                m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f));
                 m_pAnimD0->GetModelRef()->Unk7F05C5A0(fAnim);
                 m_oRef260->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
                 Unk7F082B04(m_vUnk280 * m_fUnk270);

@@ -22,7 +22,7 @@ APropSmallBubblePlatform::APropSmallBubblePlatform()
     : APropPlatform(g_strBubble, 0), m_fUnk260(0.67f)
 {
     Unk7F08461C(1);
-    m_pAnimD0->GetModelRef()->m_vUnk20 = TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f);
+    m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));
 }
 
 APropSmallBubblePlatform::~APropSmallBubblePlatform() {}
@@ -63,3 +63,7 @@ void APropSmallBubblePlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
 }
 
 void APropSmallBubblePlatform::Unk7F1505B0() {}
+
+// The original's .rodata has a -1.0f after the functions' constants that no
+// function here uses: a function the linker removed left it behind.
+static TSTRIPPED TFLOAT APropSmallBubblePlatform_StrippedConstant() { return -1.0f; }

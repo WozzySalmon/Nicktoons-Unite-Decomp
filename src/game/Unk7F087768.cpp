@@ -72,7 +72,7 @@ void TUnk7F087768::Unk8()
     TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
     oModel->Unk7F05BEC0(m_vPos);
     TFLOAT fScale = Unk7F0883A8() * m_fUnk30;
-    oModel->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
+    oModel->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
     {
         TRef<AModelInstance> oModel2(m_pUnk34->GetModelRef());
         oModel2->Unk7F05C5A0(m_fUnk10);

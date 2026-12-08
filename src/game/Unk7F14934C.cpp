@@ -23,7 +23,7 @@ TUnk7F14934C::TUnk7F14934C()
         m_oUnk8 = pManager->Unk7F05F25C(oName);
     }
     TVector4 oColour(1.0f, 1.0f, 1.0f, 1.0f);
-    m_oUnk8->m_vUnk20 = oColour;
+    m_oUnk8->SetUnk20(oColour);
     m_oUnk8->Unk7F05C010(1);
     m_oUnk8->Unk7F05C808();
     m_oUnk8->Unk7F05CD80(1);
@@ -108,7 +108,7 @@ TUnk7F149AF8::TUnk7F149AF8()
         TString8 oName("DamageBoost", TNULL);
         m_oUnk8 = pManager->Unk7F05F25C(oName);
     }
-    m_oUnk8->m_vUnk20 = TVector4(0.33f, 0.33f, 0.33f, 1.0f);
+    m_oUnk8->SetUnk20(TVector4(0.33f, 0.33f, 0.33f, 1.0f));
     m_oUnk8->Unk7F05C010(1);
     m_oUnk8->Unk7F05C808();
     m_oUnk8->Unk7F05CD80(1);
