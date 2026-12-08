@@ -256,6 +256,28 @@ def work_dir(target):
     return WORK / target.rpartition(":")[2]
 
 
+
+def c_casts(body):
+    """Rewrite static_cast<T *>(x) as ((T *)(x)) and static_cast<T &>(x) as
+    (*(T *)&(x)), with the outer parentheses so a following -> or . still
+    applies to the cast result."""
+    pattern = re.compile(r"\bstatic_cast<([\w\s*&]+)>\(")
+    while True:
+        m = pattern.search(body)
+        if not m:
+            return body
+        depth, i = 1, m.end()
+        while depth and i < len(body):
+            depth += {"(": 1, ")": -1}.get(body[i], 0)
+            i += 1
+        inner = body[m.end():i - 1]
+        ctype = m.group(1).strip()
+        if ctype.endswith("&"):
+            cast = f"(*({ctype[:-1].strip()} *)&({inner}))"
+        else:
+            cast = f"(({ctype})({inner}))"
+        body = body[:m.start()] + cast + body[i:]
+
 def setup(src, symbol, target):
     """build/permuter/TARGET/ for the permuter; exits with the reason if the function can't be used."""
     import fncmp
@@ -284,7 +306,7 @@ def setup(src, symbol, target):
     body = re.sub(r"\b(\w+)::(?=\w)", rf"\1{QUAL}", body)
     body = re.sub(r"\bdelete\s+([^;]+);", rf"{DELETE}(\1);", body)
     # static_cast<T>(x) and a C cast give the same code; a match is rewritten by hand anyway.
-    body = re.sub(r"\bstatic_cast<([\w\s*]+)>\(", r"(\1)(", body)
+    body = c_casts(body)
     if re.search(r"\bnew\b|\bdelete\b|::|<\w|\bstatic_cast\b|\breinterpret_cast\b", body):
         sys.exit(f"permute.py: {qname}'s body is C++ the C parser can't read (new/delete, ::, templates, casts)")
     (d / "header.txt").write_text(header.rstrip() + "\n")

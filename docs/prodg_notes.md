@@ -1350,7 +1350,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A reference cast has no null check.** `TObject &rObject = *p;
   X &r = static_cast<X &>(rObject);` adjusts the pointer directly, while
   `&static_cast<X &>(*p)` and a pointer `static_cast` keep the
-  `cmpwi/beq` null test.
+  `cmpwi/beq` null test. When the original reloads the pointer at each use
+  (a field read inside a condition, `lwz r9,0x34(r31); lwz r0,0x29c(r9)`),
+  a named local changes the registers; an inline function that casts its
+  reference parameter (`static inline X &AsX(TObject &a_r) { return
+  static_cast<X &>(a_r); }`, called as `AsX(*p->m_pObj).m_iField`) gives the
+  bare offset with nothing else changed.
 - **Argument order follows variables, not literals.** A mask held in a local
   (`TINT iMask = -0x93;`) is loaded where the original loads it; the same
   literal written in the call moves to the end of the argument setup. A
