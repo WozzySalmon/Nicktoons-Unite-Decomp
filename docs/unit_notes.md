@@ -19982,3 +19982,7 @@ copies differ and are not merged (75-85 instructions).
   `TVector4::DotProduct3(vDir, rUp)` for the up-vector test (the inline
   wrapper makes GCC form `&vDir` again for the call instead of reusing the
   saved register). Unk03 is still far off.
+- `game/Unk7F2204E4.cpp`: Unk7F2209B8 (was fn_7F2209B8) matches with
+  `vLerp *= TMath::Abs(TVector4::DotProduct3(a_rAxis, vLerp));`: the inline
+  wrapper makes the call reuse the saved `&vLerp` register, as the original
+  does (the direct `a_rAxis.Unk7F299154(vLerp)` forms the address again).

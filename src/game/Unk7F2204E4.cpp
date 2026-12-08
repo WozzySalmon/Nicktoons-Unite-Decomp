@@ -23,7 +23,7 @@ public:
     // Copies the view's four corner vectors and normalises them.
     void Unk7F2208CC();
     // Moves a_rBase along the curve at a_fTime (clamped to m_fUnk140).
-    TVector4 Unk7F2209B8(const TVector4 &a_rAxis, const TVector4 &a_rBase, TFLOAT a_fTime) __asm__("fn_7F2209B8");
+    TVector4 Unk7F2209B8(const TVector4 &a_rAxis, const TVector4 &a_rBase, TFLOAT a_fTime);
 
     TVector4 m_vUnk120;      // 0x120
     TVector4 m_vUnk130;      // 0x130
@@ -79,7 +79,7 @@ TVector4 TUnk7F2204E4::Unk7F2209B8(const TVector4 &a_rAxis, const TVector4 &a_rB
     TFLOAT fCurve = TMath::Lerp(m_fUnk144, m_fUnk148, fT);
     TVector4 vLerp;
     vLerp.Lerp4(m_vUnk120, m_vUnk130, fT);
-    vLerp *= TMath::Abs(a_rAxis.Unk7F299154(vLerp));
+    vLerp *= TMath::Abs(TVector4::DotProduct3(a_rAxis, vLerp));
     vLerp = vLerp * (fCurve - 1.0f);
     vLerp.Multiply(0.5f);
     TVector4 vResult = a_rBase + vLerp;
