@@ -20031,3 +20031,15 @@ copies differ and are not merged (75-85 instructions).
   vector through the new inline `AModelInstance::SetUnk50`. The unit's
   `.rodata` is 0x80055780-0x80055858 (its `"bad_alloc"` block, two floats
   and the vtable).
+- `game/Unk7F1DB3D8.cpp`: fn_7F1DC66C matches with `SetUnk20` for the
+  models' scale (commit ad443af92's message names it wrongly as
+  "fn_7F1DC570"). AShield, TUnk7F129738 and AWalkerShockwave got closer
+  with the same setter but still differ.
+- Probe for inline setters: an inline `ProbeCopy4(TVector4 &, const TVector4 &)`
+  in place of `p->m_vX = v;` (scratch worktree only) shows where the
+  original copied through an inline with a reference parameter: the copy
+  then reads a named local from the frame. AProjectileFreezeRay::Unk03 drops
+  from 23 to 2 differing instructions when the particle position at line 80
+  is written that way (by value, `AParticle::SetPosition`, gives 82); the
+  2 left are the matrix slot address `&m_aoUnk70[m_iUnk470]` (`add` before
+  `addi 0x70` in the original).
