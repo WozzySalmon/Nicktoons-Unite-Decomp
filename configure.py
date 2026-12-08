@@ -472,7 +472,7 @@ config.libs = [
             Object(Matching, "game/ACameraCollisionEdge.cpp"),
             Object(NonMatching, "game/Unk7F06FAC0.cpp"),
             Object(NonMatching, "game/AParticleEmitLine.cpp"),
-            Object(NonMatching, "game/AWeaponFlareGun.cpp"),
+            Object(Matching, "game/AWeaponFlareGun.cpp"),
             Object(NonMatching, "game/AParticleEmitCone.cpp"),
             Object(NonMatching, "game/AParticleEmitRing.cpp"),
             Object(Matching, "game/Unk7F18ADD0.cpp"),

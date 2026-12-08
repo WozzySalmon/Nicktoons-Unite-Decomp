@@ -56,24 +56,21 @@ void AWeaponFlareGun::Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *
 {
     TVector4 vPosition;
     TMatrix44 oMatrix;
-    TVector4 vDirection;
-    TMatrix44 oDirectionMatrix;
-
     m_pUnk04->Unk7F05C25C(m_iUnk14, oMatrix);
-    vPosition = *(const TVector4 *)&oMatrix.m_f41;
-    vDirection = a_rDirection;
+    vPosition = oMatrix.GetTranslation();
+    TVector4 vDirection(a_rDirection);
     vDirection.NormaliseXZ();
+    TMatrix44 oDirectionMatrix;
     oDirectionMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
     // 0.017453294f (pi/180) is the float at lbl_8008D1A0 in the original.
     oDirectionMatrix.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk68 * 0.017453294f);
-    *(TVector4 *)&oDirectionMatrix.m_f41 = vPosition;
-    vDirection = *(const TVector4 *)&oDirectionMatrix.m_f31;
+    oDirectionMatrix.GetTranslation() = vPosition;
+    oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
 
     TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xB, vPosition, vDirection);
     if (pProjectile != TNULL) {
         void *pEffect = (void *)TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xA), 0xA);
-        pProjectile->m_pUnk40 = m_pEntity;
-        pProjectile->m_iUnk84 = m_iUnk10;
+        pProjectile->SetOwner(m_pEntity, m_iUnk10);
         pProjectile->m_pUnkB0 = pEffect;
         pProjectile->m_bUnkB4 = TFALSE;
         if (a_pOffset) {

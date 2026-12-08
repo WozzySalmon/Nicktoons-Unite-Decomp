@@ -149,6 +149,9 @@ public:
     // the vector's stack slot comes before a model reference taken in a
     // block between the declaration and the copy (AVlad).
     void GetTranslation(TVector4 &a_rOut) const { a_rOut = AsBasisVector4(BASISVECTOR_TRANSLATION); }
+    // Copies a row out (like GetTranslation(TVector4 &)); AWeaponFlareGun's
+    // copy of the forward row needs the out parameter.
+    void GetBasisVector4(BASISVECTOR a_iIndex, TVector4 &a_rOut) const { a_rOut = AsBasisVector4(a_iIndex); }
     void SetTranslation(const TVector4 &a_rTranslation) { AsBasisVector4(BASISVECTOR_TRANSLATION) = a_rTranslation; }
     // OpenBarnyard's TMatrix44 has these too; the first three floats of a
     // row are a TVector3.
