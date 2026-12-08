@@ -7,6 +7,7 @@
 // class header, then TTextureFactory.h's two HAL names.
 #include "toshi/TRenderName.h"
 #include "game/AWeaponUpgradeState.h"
+#include "game/TUnk7F211480.h"
 #include "game/TUnk7F1D4124.h"
 #include "game/AGameLoader.h"
 #include "game/AWeaponUpgradeInfoState.h"
@@ -54,10 +55,8 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
 
         TFLOAT fValue = (Unk7F312390(m_fUnk6C) + 1.0f) * 0.5f;
         TFLOAT fFloor = 0.2f;
-        // Near miss: the original schedules `slwi r9,r9,8` before the `oris`.
         fValue = TMath::Max(fFloor, fValue);
-        TINT iColour = (TINT)(fValue * 255.0f);
-        m_pUnk5C->m_iUnk3C = (iColour << 24) | ((iColour << 8) | 0xFF00FF);
+        m_pUnk5C->m_iUnk3C = Unk7F211480Colour(fValue, 1.0f, fValue, 1.0f);
     }
 
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -331,8 +330,9 @@ void TUnk7F2AE338::Unk7F1D6ED8(TFLOAT *a_pfValue)
     this->Unk7F2AE3F0(4);
     this->m_pUnk4C = pEntry->m_pUnk18;
     *a_pfValue = 0.0f;
-    TINT iColour = (TINT)(255.0f * Unk7F312390(0.0f));
-    this->m_iUnk3C = (iColour << 24) | (iColour << 16) | (iColour << 8) | 0xFF;
+    // A grey from the helper (alpha 1.0f): its 1.0f is pooled before 255.0f.
+    TFLOAT fShade = Unk7F312390(0.0f);
+    this->m_iUnk3C = Unk7F211480Colour(fShade, fShade, fShade, 1.0f);
 
     TFLOAT fX = fWidth * 0.5f;
     TFLOAT fY = fHeight * 0.5f;

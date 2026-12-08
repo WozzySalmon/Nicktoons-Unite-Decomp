@@ -19993,3 +19993,8 @@ copies differ and are not merged (75-85 instructions).
   `inline` (the class has only inline virtual functions), so GCC writes it
   after the AWeapon inline virtuals and inlines the constructor, as the
   original does.
+- **game/AWeaponUpgradeState.cpp** (Matching): both colours go through the
+  float helper `Unk7F211480Colour` (game/TUnk7F211480.h). OnUpdate's
+  `(fValue, 1.0f, fValue, 1.0f)` gives the original's `slwi`/`oris` order,
+  and TUnk7F2AE338::Unk7F1D6ED8's grey `(f, f, f, 1.0f)` pools 1.0f before
+  255.0f, as the original's `.rodata` has them.

@@ -587,6 +587,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   must sit between two functions can be declared at the top and defined
   later (game/Unk7F1D9410.cpp).
 
+- **Pool order shows a float colour helper:** an RGBA colour packed from a
+  float shade puts its constants in the pool as the arguments come, so
+  `Colour(f, f, f, 1.0f)` (each channel `(TINT)(x * 255.0f)`, inlined on
+  RTL) pools 1.0 before 255.0 even though both fold away into the `0xFF`
+  alpha. The same code written with an integer shade, `(i << 24) | ... |
+  0xFF`, pools only 255.0 there, and a later 1.0 lands after it
+  (game/AWeaponUpgradeState.cpp, `Unk7F211480Colour`).
+
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 
 - **A unit's `.rodata` starts with its `"bad_alloc"`, but dtk's labels put it at the end of the previous label:** for a unit with a vtable and floats the chunk is `["bad_alloc" + pad][floats][vtable + 8 zero bytes]`. The vtable symbol (and the one before it) then ends with `0, 0, "bad_alloc\0"`. To find a unit's range, look for the string, not at the vtable's start; link ranges that start in the middle of a `lbl_` label are split by `tools/link_unit.py` (a range change after the first link is done by hand in `splits.txt` and `symbols.txt`).
