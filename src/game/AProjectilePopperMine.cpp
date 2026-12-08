@@ -282,11 +282,11 @@ void AProjectilePopperMine::Unk06()
 
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971C4, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
-    TString8 str1("fx_ddaytrooperexplosion");
-    TString8 str2("fx_ddaytrooperexplosionadd");
-    TVector4 v(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f);
-    TUnk80195DB8::ms_pSingleton->Unk7F1FF90C(
-        m_vUnk10, lbl_801971C0, lbl_801971BC, str1, str2, -1, v, 0, 0.35f);
+    TUnk80195DB8 *pExplosions = TUnk80195DB8::ms_pSingleton;
+    pExplosions->Unk7F1FF90C(
+        m_vUnk10, lbl_801971C0, lbl_801971BC, TString8("fx_ddaytrooperexplosion"),
+        TString8("fx_ddaytrooperexplosionadd"), -1,
+        TVector4(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f), 1, 0.35f);
 
     if (m_pUnk4C) {
         AModelInstance *pModel = m_pUnk4C.Get();
@@ -317,11 +317,12 @@ void AProjectilePopperMine::Unk7F18870C()
         &m_vUnk10, &uiCount, TNULL, 0, 500, 0, fRange);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity != m_pUnk7C &&
-            apFound[i].m_pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
+            apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
+            TObject &rObject = *pChar;
             if ((static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 == 0 &&
                  ((pChar->Unk7F0846BC() && pChar->m_iUnk2B4 != 0) ||
-                  pChar->GetClass()->IsA(&APlayerEntity::ms_oClass))) ||
+                  rObject.IsA(&APlayerEntity::ms_oClass))) ||
                 (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 != 0 && pChar->Unk7F0846BC() &&
                  pChar->m_iUnk2B4 == 0)) {
                 if (!apFound[i].m_pEntity->Unk7F084688()) {
@@ -373,55 +374,34 @@ void AProjectilePopperMine::Unk7F188B00()
         lbl_80196F44, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
+// Degrees to radians (an inline: the original multiplies at run time).
+static inline TFLOAT DegToRad(TFLOAT a_fDegrees)
+{
+    return a_fDegrees * s_fDegToRadSpawn;
+}
+
 void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    if (m_pUnk4C == TNULL) {
-        AModelInstance *pModel;
-        {
-            TString8 str("planktonpoppermine");
-            pModel = lbl_801958A0->Unk7F05F25C(str);
-            m_pUnk4C = pModel;
-        }
-        if (pModel) {
-            pModel->m_vUnk20.Set(0.5f, 0.5f, 0.5f, 1.0f);
-            pModel->Unk7F05C010(1);
-        }
+    if (!m_pUnk4C) {
+        m_pUnk4C = lbl_801958A0->Unk7F05F25C(TString8("planktonpoppermine"));
+        m_pUnk4C->m_vUnk20.Set(0.5f, 0.5f, 0.5f, 1.0f);
+        m_pUnk4C->Unk7F05C010(1);
+    }
+    if (!m_pUnk50) {
+        m_pUnk50 = lbl_801958A0->Unk7F05F25C(TString8("planktonpopperminepulse"));
+        m_pUnk50->Unk7F05C808();
+        m_pUnk50->Unk7F05C010(0);
+    }
+    if (!m_pUnk54) {
+        m_pUnk54 = lbl_801958A0->Unk7F05F25C(TString8("planktonpoppermineglow"));
+        m_pUnk54->Unk7F05C808();
+        m_pUnk54->m_uiUnk14 |= 0x10;
+        m_pUnk54->Unk7F05C010(0);
     }
 
-    if (m_pUnk50 == TNULL) {
-        AModelInstance *pModel;
-        {
-            TString8 str("planktonpopperminepulse");
-            pModel = lbl_801958A0->Unk7F05F25C(str);
-            m_pUnk50 = pModel;
-        }
-        if (pModel) {
-            pModel->Unk7F05C808();
-            pModel->Unk7F05C010(0);
-        }
-    }
-
-    if (m_pUnk54 == TNULL) {
-        AModelInstance *pModel;
-        {
-            TString8 str("planktonpoppermineglow");
-            pModel = lbl_801958A0->Unk7F05F25C(str);
-            m_pUnk54 = pModel;
-        }
-        if (pModel) {
-            pModel->Unk7F05C808();
-            pModel->m_uiUnk14 |= 0x10;
-            pModel->Unk7F05C010(0);
-        }
-    }
-
-    TFLOAT fMin = 5.0f;
-    TFLOAT fFrom = fMin * s_fDegToRadSpawn;
-    TFLOAT fMax = 30.0f;
-    TFLOAT fTo = fMax * s_fDegToRadSpawn;
-    m_fUnk40 = fFrom + (fTo - fFrom) * ARandom::ms_pSingleton->m_oRandom.GetFloat();
-    m_fUnk44 = fTo + (fFrom - fTo) * ARandom::ms_pSingleton->m_oRandom.GetFloat();
-    m_fUnk48 = fFrom + (fTo - fFrom) * ARandom::ms_pSingleton->m_oRandom.GetFloat();
+    m_fUnk40 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
+    m_fUnk44 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
+    m_fUnk48 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
 
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
