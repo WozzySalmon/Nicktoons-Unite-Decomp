@@ -102,88 +102,67 @@ void AWeaponWaterSpray::Unk7F19CB40()
 
 void AWeaponWaterSpray::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
-    TMatrix44 oMatrix;
-    TQuaternion qEnd;
-    TINT iCount;
-    TINT i;
-
     if (m_iState == 0)
         return;
+
+    TMatrix44 oMatrix;
     if (m_iState == 1) {
         m_iState = 2;
         m_fTime = 0.0f;
         m_pModel->Unk7F05C25C(m_iNozzle, oMatrix);
-        TVector4 vScaled;
-        vScaled.Multiply(*(const TVector4 *)&oMatrix.m_f31, 4.0f);
-        TVector4 vDirection;
-        vDirection = vScaled;
+        TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f;
         Unk7F19D1F0(oMatrix, vDirection, 1, TVector4::VEC_ZERO);
         if (m_iUnk50 == 0) {
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019713C,
-                *(const TVector4 *)&oMatrix.m_f41, *(const TVector4 *)&oMatrix.m_f31, 1);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019713C, oMatrix.GetTranslation(),
+                                                     oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
         m_qRotation.Unk7F293890(oMatrix);
-        m_vPosition = *(const TVector4 *)&oMatrix.m_f41;
+        m_vPosition = oMatrix.GetTranslation();
         return;
     }
 
     m_fTime += a_fDeltaTime;
     m_pModel->Unk7F05C25C(m_iNozzle, oMatrix);
+    TQuaternion qEnd;
     qEnd.Unk7F293890(oMatrix);
-    iCount = Unk7F28FD88(m_fTime * 59.999996f);
-    if (iCount < 1)
-        goto done;
-
-    for (i = 1; i <= iCount; i++) {
-        TFLOAT fT = (TFLOAT)i * 0.01666666753590107f / m_fTime;
-        TQuaternion qInterp;
-        qInterp = m_qRotation;
-        TQuaternion::Slerp(qInterp, m_qRotation, qEnd, fT);
-        TMatrix44 oRotMatrix;
-        oRotMatrix.SetFromQuaternion(qInterp);
-        TVector4 vPosition;
-        vPosition.Lerp4(m_vPosition, *(const TVector4 *)&oMatrix.m_f41, fT);
-        if (i == iCount) {
-            m_qRotation = qInterp;
-            m_vPosition = vPosition;
+    TINT iCount = Unk7F28FD88(m_fTime * 59.999996f);
+    for (TINT i = 1; i <= iCount; i++) {
+        TFLOAT fElapsed = (TFLOAT)i * 0.016666668f;
+        TFLOAT fRatio = fElapsed / m_fTime;
+        TQuaternion qRotation(m_qRotation);
+        qRotation.Slerp(qEnd, fRatio);
+        TMatrix44 oRotation;
+        oRotation.SetFromQuaternion(qRotation);
+        oRotation.GetTranslation().Lerp4(m_vPosition, oMatrix.GetTranslation(), fRatio);
+        if (iCount == i) {
+            m_qRotation = qRotation;
+            m_vPosition = oRotation.GetTranslation();
         }
 
-        TFLOAT fRemaining = m_fTime - fT;
-        TVector4 vVelocity;
-        vVelocity.Multiply(*(const TVector4 *)&oRotMatrix.m_f31, 4.0f);
-        TVector4 vOffset;
-        vOffset = vVelocity;
-        vOffset.y += lbl_80198124 * fRemaining;
-        TFLOAT fMin = -0.2f;
-        TFLOAT fMax = 0.2f;
-        TFLOAT fRandom = ARandom::GetSingleton()->m_oRandom.GetFloat();
-        TVector4 vRandom;
-        vRandom.Set(0.0f, 0.0f, fMin + (fMax - fMin) * fRandom, 0.0f);
-        TMatrix44::TransformVector(vRandom, oRotMatrix, vRandom);
-        vOffset.Add(vRandom);
+        TFLOAT fRemaining = m_fTime - fElapsed;
+        TVector4 vVelocity = oRotation.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f;
+        vVelocity.y += lbl_80198124 * fRemaining;
 
-        TFLOAT fMinSpread = -0.0375f;
-        TFLOAT fMaxSpread = 0.0375f;
-        TVector4 vScaledOffset;
-        vScaledOffset.Multiply(vOffset, fT);
-        vPosition.Add(vScaledOffset);
-        TFLOAT fSpreadX = fMinSpread + (fMaxSpread - fMinSpread) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-        TFLOAT fSpreadY = fMinSpread + (fMaxSpread - fMinSpread) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-        TFLOAT fSpreadZ = fMinSpread + (fMaxSpread - fMinSpread) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-        vPosition.x += fSpreadX;
-        vPosition.y += fSpreadY;
-        vPosition.z += fSpreadZ;
-        TVector4 vSpread;
-        vSpread.Set(fSpreadX, fSpreadY, fSpreadZ, 0.0f);
-        vSpread.Multiply(-6.67f);
-        Unk7F19D1F0(oRotMatrix, vOffset, i, vSpread);
+        TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
+        TVector4 vSide;
+        vSide.Set(0.0f, 0.0f, rRandom.GetFloatMinMax(-0.2f, 0.2f), 0.0f);
+        oRotation.TransformVector(vSide);
+        vVelocity += vSide;
+        oRotation.GetTranslation() += vVelocity * fRemaining;
+
+        TFLOAT fX = rRandom.GetFloatMinMax(-0.0375f, 0.0375f);
+        TFLOAT fY = rRandom.GetFloatMinMax(-0.0375f, 0.0375f);
+        TFLOAT fZ = rRandom.GetFloatMinMax(-0.0375f, 0.0375f);
+        TVector4 vJitter;
+        vJitter.Set(fX, fY, fZ, 0.0f);
+        oRotation.GetTranslation() += vJitter;
+        Unk7F19D1F0(oRotation, vVelocity, i, vJitter * -6.67f);
         if (m_iUnk50 == 0) {
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019713C,
-                *(const TVector4 *)&oMatrix.m_f41, *(const TVector4 *)&oMatrix.m_f31, 1);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019713C, oMatrix.GetTranslation(),
+                                                     oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
     }
-    m_fTime -= (TFLOAT)iCount * 0.01666666753590107f;
-done:;
+    m_fTime -= (TFLOAT)iCount * 0.016666668f;
 }
 
 void AWeaponWaterSpray::Unk7F19D1F0(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT a_iValue,

@@ -48,6 +48,10 @@ public:
     void Unk7F294BB0(const TVector4 &a_rcAxis, TFLOAT a_fAngle);
     void SetRotation(const TVector3 &a_rcAxis, TFLOAT a_fAngle);
     static void Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress);
+    // Slerps this quaternion toward a_rEnd in place: AWeaponWaterSpray's
+    // call passes the same quaternion as output and start and forms the
+    // end's address at the call, as an inline wrapper does.
+    void Slerp(const TQuaternion &a_rEnd, TFLOAT a_fProgress) { Slerp(*this, *this, a_rEnd, a_fProgress); }
     // Reads a matrix and writes a quaternion (TMatrix44::Unk7F293890 in
     // src/toshi/TMatrix44.cpp, OpenToshi's MatToQuat).
     void Unk7F293890(const TMatrix44 &a_rMatrix) __asm__("fn_7F293890");

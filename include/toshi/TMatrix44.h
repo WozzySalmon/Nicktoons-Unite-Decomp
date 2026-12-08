@@ -114,6 +114,9 @@ public:
     // a_rOut = a_rcMatrix * a_rcVector, with the translation (OpenToshi's).
     static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
     static void TransformVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
+    // Transforms a_rVector in place (an inline over the static one; see
+    // AWeaponWaterSpray, whose call forms the matrix address at the call).
+    void TransformVector(TVector4 &a_rVector) const { TransformVector(a_rVector, *this, a_rVector); }
     // a_rOut = a_rcMatrix * a_rcVector, without the translation (OpenToshi's
     // RotateVector; the TVector4 one keeps the vector's w).
     static void RotateVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);

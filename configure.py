@@ -493,7 +493,7 @@ config.libs = [
             Object(Matching, "game/Unk7F006C0C.cpp"),
             Object(Matching, "game/AFrontEndMainMenuState.cpp"),
             Object(Matching, "game/ARespawnPoint.cpp"),
-            Object(NonMatching, "game/AWeaponWaterSpray.cpp"),
+            Object(Matching, "game/AWeaponWaterSpray.cpp"),
             Object(Matching, "game/AJimmySchedule.cpp"),
             Object(NonMatching, "game/ALoadingScreenState.cpp"),
             Object(NonMatching, "game/AParticleEmitterMesh.cpp"),
