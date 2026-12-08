@@ -30,11 +30,13 @@ extern TPString8 lbl_801971C4;
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
-// pi / 180 (lbl_8008C324 in the original). ProDG keeps this static const
-// in .rodata and loads it at run time.
-static const TFLOAT s_fDegToRad = 0.01745329424738884f;
-// Unk05 has its own copy of the same constant in the original .rodata.
-static const TFLOAT s_fDegToRadSpawn = 0.01745329424738884f;
+// Degrees to radians. An inline, because the original multiplies the two
+// constants at run time (each function has its own copy of pi / 180 in its
+// .rodata: lbl_8008C324, lbl_8008C418).
+static inline TFLOAT DegToRad(TFLOAT a_fDegrees)
+{
+    return a_fDegrees * 0.01745329424738884f;
+}
 
 TDEFINE_CLASS(AProjectilePopperMine, AProjectile, 0x10000, 16);
 
@@ -92,175 +94,174 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
     case 0:
         break;
     case 1: {
-        TFLOAT fSpeed = m_iUnk58 == 1 ? TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk20 : 17.0f;
-        m_vUnk20.w += a_fDeltaTime * fSpeed;
+        if (m_iUnk58 == 1)
+            m_vUnk20.y += a_fDeltaTime * TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk20;
+        else
+            m_vUnk20.y += a_fDeltaTime * 17.0f;
 
-        TVector4 vOld(m_vUnk10);
+        TVector4 vStart(m_vUnk10);
         TVector4 vDirection(m_vUnk20);
         vDirection.Normalise();
         AProjectile::Unk03(a_fDeltaTime);
 
-        TMatrix44 oMatrix;
         if (m_pUnk4C) {
+            TMatrix44 oMatrix;
             m_pUnk4C->Unk7F05BDBC(oMatrix);
-            TVector4 v(vOld);
-            oMatrix.Unk7F2933F8(v, TVector4::VEC_NEGY);
-            TFLOAT fMinus90 = -90.0f;
-            oMatrix.Unk7F293218(fMinus90 * s_fDegToRad);
+            oMatrix.SetTranslation(m_vUnk10);
+            oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+            oMatrix.Unk7F293218(DegToRad(-90.0f));
             m_pUnk4C->Unk7F05BBDC(oMatrix);
         }
         if (m_pUnk54)
-            m_pUnk54->Unk7F05BEC0(vOld);
+            m_pUnk54->Unk7F05BEC0(m_vUnk10);
 
-        TFLOAT fDistance = TVector4::Distance(vOld, m_vUnk10) + 0.1f;
-        TINT iFlag = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0xC1 : -0x93;
+        TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10) + 0.1f;
+        TINT iMask = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0xC1 : -0x93;
 
-        TUnk7F0649Hit aHits[0x100];
-        for (TINT i = 0; i < 0x100; i++) {
-            aHits[i].m_iUnk0 = 0;
-            aHits[i].m_iUnk4 = -1;
-            aHits[i].m_iUnk8 = -1;
-            aHits[i].m_fUnkC = -1.0f;
-            aHits[i].m_iUnk10 = 0;
+        TUnk7F063540Hits oHits;
+        oHits.m_iCount = TNULL;
+        TUnk7F0649Hit *p = oHits.m_aHits;
+        for (TINT i = 256; i != 0; --i, ++p) {
+            p->m_iUnk0 = 0;
+            p->m_iUnk4 = -1;
+            p->m_iUnk8 = -1;
+            p->m_fUnkC = -1.0f;
+            p->m_iUnk10 = 0;
         }
-        TVector4 vBox(0.2f, 0.2f, 0.2f, 1.0f);
-        TINT iUnk = 0x27;
-        TUnk7F063540WaterBombResult *pHit = static_cast<TUnk7F063540WaterBombResult *>(
-            TUnk801958E8::ms_pSingleton->Unk7F063110(
-                vOld, vBox, vDirection, &fDistance, &oMatrix.AsBasisVector4(BASISVECTOR_RIGHT), 0.0f, (TINT *)aHits,
-                (TUnk7F068444 *)m_pUnk7C->m_pUnk20, 0, 0,
-                (TINT)iFlag, (TINT)iUnk));
-        if (pHit) {
-            TObject *pObject = pHit->m_pUnk34;
-            TFLOAT fHeight = m_vUnk20.w + 0.25f;
-            if (pObject->GetClass()->IsA(&AShield::ms_oClass) &&
-                !pObject->GetClass()->IsA(&AShieldPopper::ms_oClass)) {
-                Unk7F1888E0();
-                return;
-            }
 
-            TVector4 v58, v68;
-            if (TUnk801958E8::ms_pSingleton->Unk7F063950(
-                    fHeight, m_pUnk7C->m_pUnk20, &vOld, &v58, &v68)) {
-                TMatrix44 oMat = TMatrix44::IDENTITY;
-                if (TMath::Abs(v68.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f) {
-                    oMat.Unk7F2933F8(v68, TVector4::VEC_POSZ);
-                    TVector4 vUp = oMat.AsBasisVector4(BASISVECTOR_UP);
-                    TVector4 vRight = oMat.AsBasisVector4(BASISVECTOR_RIGHT);
-                    oMat.AsBasisVector4(BASISVECTOR_UP) = vRight;
-                    vUp.x = -vUp.x;
-                    vUp.y = -vUp.y;
-                    vUp.z = -vUp.z;
-                    oMat.AsBasisVector4(BASISVECTOR_RIGHT) = vUp;
-                }
-                m_vUnk10 = v58;
-                v58.w += -0.09f;
-                TVector4 vNew(v58);
-                if (m_pUnk4C)
-                    m_pUnk4C->Unk7F05BBDC(oMat);
-                if (m_pUnk54)
-                    m_pUnk54->Unk7F05BEC0(v58);
-                if (m_pUnk50)
-                    m_pUnk50->Unk7F05BBDC(oMat);
-                m_vUnk20.Set(0.0f, 0.0f, 0.0f, 1.0f);
-                Unk7F16C540();
-                m_fUnk60 = 0.0f;
-                m_iUnk5C = 2;
+        TVector4 vNormal;
+        TVector4 vBox(0.2f, 0.2f, 0.2f, 1.0f);
+        TINT iOut;
+        TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
+            vStart, vBox, vDirection, &fDistance, &vNormal, 0.0f, &iOut,
+            m_pUnk7C->m_pUnk20, TNULL, 0, iMask, 0x27);
+        if (pHit) {
+            TFLOAT fHeight = m_vUnk20.y + 0.25f;
+            if (pHit->m_pUnk34->IsA(&AShield::ms_oClass) &&
+                !pHit->m_pUnk34->IsA(&AShieldPopper::ms_oClass)) {
+                Unk7F1888E0();
             } else {
-                TFLOAT fDot = 2.0f * m_vUnk20.Unk7F299154(vBox);
-                TVector4 vScaled(vBox);
-                vScaled.Multiply(fDot);
-                m_vUnk20.x -= vScaled.x;
-                m_vUnk20.y -= vScaled.y;
-                m_vUnk20.z -= vScaled.z;
-                m_vUnk20.Multiply(0.5f);
-                m_vUnk20.w = 3.0f;
-                TVector4 vOffset;
-                vOffset.Multiply(m_vUnk20, a_fDeltaTime);
-                TVector4 vStep;
-                vStep.Multiply(vOffset, 3.0f);
-                m_vUnk10.Add(vStep);
+                TVector4 vHit;
+                TVector4 vHitNormal;
+                if (TUnk801958E8::ms_pSingleton->Unk7F063950(fHeight, m_pUnk7C->m_pUnk20, &vStart, &vHit,
+                                                             &vHitNormal)) {
+                    TMatrix44 oMatrix = TMatrix44::IDENTITY;
+                    if (!(TMath::Abs(TVector4::DotProduct3(vHitNormal, TVector4::VEC_POSZ)) >= 0.9f)) {
+                        oMatrix.Unk7F2933F8(vHitNormal, TVector4::VEC_POSZ);
+                        TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+                        oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = oMatrix.AsBasisVector4(BASISVECTOR_UP);
+                        vForward.Negate3();
+                        oMatrix.AsBasisVector4(BASISVECTOR_UP) = vForward;
+                    }
+                    m_vUnk10 = vHit;
+                    vHit.y += -0.09f;
+                    oMatrix.SetTranslation(vHit);
+                    if (m_pUnk4C)
+                        m_pUnk4C->Unk7F05BBDC(oMatrix);
+                    if (m_pUnk54)
+                        m_pUnk54->Unk7F05BEC0(vHit);
+                    if (m_pUnk50)
+                        m_pUnk50->Unk7F05BBDC(oMatrix);
+                    m_vUnk20.Set(0.0f, 0.0f, 0.0f, 1.0f);
+                    Unk7F16C540();
+                    m_fUnk60 = 0.0f;
+                    m_iUnk5C = 2;
+                } else {
+                    TFLOAT fDot = 2.0f * TVector4::DotProduct3(m_vUnk20, vNormal);
+                    TVector4 vReflect(vNormal);
+                    vReflect *= fDot;
+                    m_vUnk20 -= vReflect;
+                    m_vUnk20 *= 0.5f;
+                    m_vUnk20.y = 3.0f;
+                    m_vUnk10 += m_vUnk20 * a_fDeltaTime * 3.0f;
+                }
             }
         }
         break;
     }
     case 2: {
         Unk7F16C540();
-        TFLOAT fTime = m_fUnk60 + a_fDeltaTime;
-        m_fUnk60 = fTime;
-        if (fTime > 0.1f) {
-            Unk7F1888E0();
+        m_fUnk60 += a_fDeltaTime;
+        TFLOAT fScale = 1.0f;
+        if (!(m_fUnk60 > 0.1f)) {
+            fScale = m_fUnk60 * 10.0f * 0.75f + 0.5f;
+        } else if (!(m_fUnk60 > 0.2f)) {
+            fScale = (m_fUnk60 - 0.1f) * 10.0f * -0.25f + 1.25f;
+            m_pUnk4C->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
         } else {
-            TFLOAT fValue;
-            if (fTime > 0.2f)
-                fValue = (fTime - 0.1f) * 10.0f * -0.25f + 1.25f;
-            else
-                fValue = fTime * 10.0f * 0.75f + 0.5f;
             if (m_pUnk54) {
-                m_pUnk54->m_vUnk20.Set(fValue, fValue, fValue, 1.0f);
+                m_pUnk54->Unk7F05C5A0(0.0f);
+                m_pUnk54->Unk7F05C010(1);
             }
-            if (m_pUnk4C)
-                m_pUnk4C->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
+            if (m_pUnk50) {
+                m_pUnk50->m_vUnk20.Set(0.01f, 0.01f, 0.01f, 1.0f);
+                m_pUnk50->Unk7F05C5A0(1.0f);
+                m_pUnk50->Unk7F05C010(1);
+            }
+            m_iUnk5C = 3;
+            m_fUnk64 = 0.0f;
+            m_fUnk60 = 0.0f;
         }
+        if (m_pUnk4C)
+            m_pUnk4C->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
         break;
     }
     case 3: {
         Unk7F16C540();
-        TFLOAT fTime = m_fUnk60 + a_fDeltaTime;
         m_fUnk60 += a_fDeltaTime;
         m_fUnk64 += a_fDeltaTime;
         if (m_pUnk50) {
-            if (!(m_fUnk64 < 1.0f)) {
+            if (!(m_fUnk64 <= 1.0f)) {
                 m_fUnk64 = 0.0f;
                 m_pUnk50->m_vUnk20.Set(0.01f, 0.01f, 0.01f, 1.0f);
                 m_pUnk50->Unk7F05C5A0(1.0f);
                 m_pUnk50->Unk7F05C010(1);
             } else {
-                TFLOAT fValue = m_fUnk64 * 3.0f;
-                m_pUnk50->m_vUnk20.Set(fValue, fValue, fValue, 1.0f);
-                if (!(1.0f - m_fUnk64 > 0.0f))
+                TFLOAT fSize = m_fUnk64 * 3.0f;
+                m_pUnk50->m_vUnk20.Set(fSize, fSize, fSize, 1.0f);
+                TFLOAT fAlpha = 1.0f - m_fUnk64;
+                if (!(fAlpha > 0.0f))
                     m_pUnk50->Unk7F05C010(0);
                 else
-                    m_pUnk50->Unk7F05C5A0(1.0f);
+                    m_pUnk50->Unk7F05C5A0(fAlpha);
             }
         }
         TFLOAT fLimit = TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk4;
         if (!(m_fUnk60 < fLimit)) {
             Unk7F188B00();
-        } else if (fLimit - m_fUnk60 <= 3.0f) {
-            TFLOAT f13 = 3.0f - (fLimit - m_fUnk60);
-            TFLOAT f31 = f13 * 0.33333334f;
-            TFLOAT fAngle = lbl_801984D0 * ((f31 * 3.0f) + 3.0f) * f13;
-            TFLOAT fSin, fCos;
-            TMath::SinCos(fAngle, fSin, fCos);
-            TFLOAT f10 = (fSin + 1.0f) * 0.5f;
-            TFLOAT f12 = f31 * 0.3f + 0.2f;
-            TFLOAT f1 = f31 * 0.39999998f + 0.6f;
-            f1 = f10 * (f1 - f12) + f12;
-            if (m_pUnk54) {
-                m_pUnk54->Unk7F05C5A0(f1);
-                TFLOAT fGlow = f10 * 0.5f + 1.0f;
-                m_pUnk54->m_vUnk20.Set(fGlow, fGlow, fGlow, 1.0f);
+        } else {
+            TFLOAT fLeft = fLimit - m_fUnk60;
+            if (!(fLeft > 3.0f)) {
+                TFLOAT fElapsed = 3.0f - fLeft;
+                TFLOAT fRatio = fElapsed * 0.33333334f;
+                TFLOAT fSin, fCos;
+                TMath::SinCos(lbl_801984D0 * (fRatio * 3.0f + 3.0f) * fElapsed, fSin, fCos);
+                fSin = (fSin + 1.0f) * 0.5f;
+                TFLOAT fMin = fRatio * 0.3f + 0.2f;
+                TFLOAT fMax = fRatio * 0.39999998f + 0.6f;
+                if (m_pUnk54) {
+                    m_pUnk54->Unk7F05C5A0(fSin * (fMax - fMin) + fMin);
+                    TFLOAT fGlow = fSin * 0.5f + 1.0f;
+                    m_pUnk54->m_vUnk20.Set(fGlow, fGlow, fGlow, 1.0f);
+                }
+                m_fUnk68 = fSin * 0.5f + 1.0f;
             }
-            m_fUnk68 = f10 * 0.5f + 1.0f;
         }
         break;
     }
-    case 4: {
-        TFLOAT fTime = m_fUnk60 + a_fDeltaTime;
-        m_fUnk60 = fTime;
-        if (!(fTime < 0.3f)) {
+    case 4:
+        m_fUnk60 += a_fDeltaTime;
+        if (!(m_fUnk60 < 0.3f)) {
             Unk7F1888E0();
         } else {
             AProjectile::Unk03(a_fDeltaTime);
-            m_vUnk20.w -= a_fDeltaTime * -30.0f;
+            m_vUnk20.y -= a_fDeltaTime * -30.0f;
             if (m_pUnk54)
                 m_pUnk54->Unk7F05BEC0(m_vUnk10);
             if (m_pUnk4C)
                 m_pUnk4C->Unk7F05BEC0(m_vUnk10);
         }
         break;
-    }
     }
     m_oUnk6C.Unk7F1E194C(TVector4::VEC_NEGY, 3.0f);
 }
@@ -372,12 +373,6 @@ void AProjectilePopperMine::Unk7F188B00()
     m_vUnk20 = vVelocity;
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196F44, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
-}
-
-// Degrees to radians (an inline: the original multiplies at run time).
-static inline TFLOAT DegToRad(TFLOAT a_fDegrees)
-{
-    return a_fDegrees * s_fDegToRadSpawn;
 }
 
 void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
