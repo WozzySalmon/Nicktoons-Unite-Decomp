@@ -570,6 +570,9 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   in another order. Three message box functions in game/Unk7F202744.cpp
   matched this way.
 
+- **`v *= f()` and `v.Multiply(f())` differ:** the inline `operator*=` evaluates the scalar first and forms `&v` at the call; an explicit `Multiply(expr)` forms `&v` first and keeps it in a saved register across the calls inside `expr` (AProjectileFreezeRay `Unk03`).
+- **A global `const float` copied into a named local** (`TFLOAT fTwoPi = lbl_801984D0;`) is loaded before an inline call in the same expression, into a saved FPR; the global written directly in `fTwoPi * GetFloat()` is loaded after the call. Several units use this for 2π.
+
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 
 - **A unit's `.rodata` starts with its `"bad_alloc"`, but dtk's labels put it at the end of the previous label:** for a unit with a vtable and floats the chunk is `["bad_alloc" + pad][floats][vtable + 8 zero bytes]`. The vtable symbol (and the one before it) then ends with `0, 0, "bad_alloc\0"`. To find a unit's range, look for the string, not at the vtable's start; link ranges that start in the middle of a `lbl_` label are split by `tools/link_unit.py` (a range change after the first link is done by hand in `splits.txt` and `symbols.txt`).
