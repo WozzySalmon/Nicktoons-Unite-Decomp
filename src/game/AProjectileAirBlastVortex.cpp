@@ -143,7 +143,7 @@ void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
     }
 }
 
-void Unk7F17A1E0(AProjectileAirBlastVortex *a_pObject)
+void Unk7F17A1E0(AProjectileAirBlastVortex *a_pObject, TVector4 &a_rOut)
 {
-    a_pObject->m_aModels[0]->Unk7F05BF24();
+    a_pObject->m_aModels[0]->Unk7F05BF24Out(a_rOut);
 }

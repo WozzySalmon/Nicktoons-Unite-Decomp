@@ -228,7 +228,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         AProjectileAirBlastGrenade *pProjectile = (AProjectileAirBlastGrenade *)
             TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vForward, vScaled);
         if (pProjectile)
-            pProjectile->Unk7F1789E8(static_cast<TUnk7F16D7CC *>(m_pEntity), 3, m_fAngle);
+            pProjectile->Unk7F1789E8(static_cast<ANTWorldEntity *>(m_pEntity), 3, m_fAngle);
       }
       else {
         TBOOL bUnk = (iValue == 1);

@@ -27,13 +27,13 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
-    void Unk7F1789E8(TUnk7F16D7CC *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50);
+    void Unk7F1789E8(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50);
     void Unk7F178AD0(TFLOAT a_fDeltaTime);
     void Unk7F179210(TFLOAT a_fDeltaTime);
 
     TRef<AModelInstance> m_oRef40;    // 0x40: "jimmy_wpnsphere"
     TRef<AModelInstance> m_oRef44;    // 0x44: "jimmy_weaponglow"
-    TUnk7F16D7CC *m_pUnk48;           // 0x48: the projectile that created it
+    ANTWorldEntity *m_pUnk48;         // 0x48: the entity that threw it (its TObject, collision object and height are read)
     TFLOAT m_fUnk4C;                  // 0x4C: countdown
     TFLOAT m_fUnk50;                  // 0x50: model scale
     TINT m_iUnk54;                    // 0x54: stage, 1 while flying, 2 after a hit

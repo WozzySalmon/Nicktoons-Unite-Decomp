@@ -1350,7 +1350,7 @@ void ACalamitous::Unk7F1176B0()
     if (pGrenade) {
         TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
         TFLOAT fTwoPi = g_fTwoPi;
-        pGrenade->Unk7F1789E8((TUnk7F16D7CC *)static_cast<ANTCharEntity *>(this), 100, fTwoPi * pRandom->GetFloat());
+        pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, fTwoPi * pRandom->GetFloat());
         ASoundManager::ms_pSingleton->Unk7F03CE84(0x9C, vPosition.AsVector3(), -1.0f);
     }
 }
@@ -1482,7 +1482,7 @@ void ACalamitous::Unk7F119A98()
     if (pGrenade) {
         TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
         TFLOAT fTwoPi = g_fTwoPi;
-        pGrenade->Unk7F1789E8((TUnk7F16D7CC *)static_cast<ANTCharEntity *>(this), 100, fTwoPi * pRandom->GetFloat());
+        pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, fTwoPi * pRandom->GetFloat());
         ASoundManager::ms_pSingleton->Unk7F03CE84(0x9C, vPosition.AsVector3(), -1.0f);
     }
 }
