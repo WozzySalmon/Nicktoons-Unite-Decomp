@@ -660,7 +660,7 @@ config.libs = [
             Object(Matching, "game/APropPausedPlatform.cpp"),
             Object(Matching, "game/AGhostPirateBehaviour.cpp"),
             Object(Matching, "game/ADripEmitter.cpp"),
-            Object(NonMatching, "game/AProjectilePocketPoofer.cpp"),
+            Object(Matching, "game/AProjectilePocketPoofer.cpp"),
             Object(NonMatching, "game/AWaypointEntity.cpp"),
             Object(NonMatching, "game/AParticleEffectTrigger.cpp"),
             Object(Matching, "game/APropSwitch.cpp"),

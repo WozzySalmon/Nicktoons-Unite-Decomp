@@ -25,6 +25,9 @@ public:
     virtual void Unk07();
 
     void Unk7F186EC4(TUnk7F16D5C4 *a_pOwner, TINT a_iType);
+    // The -1.0f after Unk03's constants in .rodata: a function the original
+    // linker removed (other projectiles have the same one).
+    TSTRIPPED TFLOAT StrippedNegOne();
 
     TFLOAT m_fUnk40;             // 0x40: counts up to 1 in Unk03
     TUnk7F16D5C4 *m_pUnk44;      // 0x44: the owner passed to Unk7F186EC4

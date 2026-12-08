@@ -11,6 +11,7 @@
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195C40.h"
+#include "game/TUnk801958E8.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
 extern TPString8 lbl_801971AC;
@@ -18,16 +19,7 @@ extern TPString8 lbl_801971B0;
 extern TPString8 lbl_801971B4;
 extern TPString8 lbl_80197254;
 
-extern void *lbl_801958E8 __asm__("lbl_801958E8");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
-
-// Searches the world for an entity; the arguments are a source vector, a
-// direction, a nearest-distance output and a class filter. Its unit is still
-// the original's code, so it keeps its address's name.
-void *Unk7F0640D8(void *a_pUnk0, const TVector4 &a_rUnk1, const TVector4 &a_rUnk2,
-                  TFLOAT *a_pfUnk3, const TVector4 &a_rUnk4, void **a_ppUnk6,
-                  TINT a_iUnk7, void *a_pUnk8, TINT a_iStack9, TINT a_iStackA,
-                  TINT a_iStackB, TFLOAT a_f0, TFLOAT a_f1) __asm__("Unk7F0640D8__12TUnk801958E8RC8TVector4ffPvPfT4N34iii");
 
 TDEFINE_CLASS(AProjectilePocketPoofer, AProjectile, 0x10000, 16);
 
@@ -137,23 +129,18 @@ void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vDirection = vCurrent - vPrev;
     TFLOAT fDistance = vDirection.NormaliseMag();
     TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xC), 0xC);
-    TINT iParam = 0;
-    if (iType == 2)
-        iParam = !(m_iUnk54 ^ 1);
-    TINT iMask = iParam != 0 ? 0xD1 : 0xC1;
+    TBOOL bBoth = iType == 2 && m_iUnk54 == 1;
 
     TVector4 vHit;
     void *pUnk;
-    TUnk7F068444 *pResult = (TUnk7F068444 *)Unk7F0640D8(
-        lbl_801958E8, vPrev, vDirection, &fDistance, vHit, &pUnk, 0,
-        m_pUnk44->m_pUnk20, iMask, 0x20, lbl_80198068, 0.1f, 0.0f);
+    TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F0640D8(
+        vPrev, 0.1f, 0.0f, &vDirection, &fDistance, &vHit, &pUnk, TNULL, m_pUnk44->m_pUnk20,
+        bBoth ? 0xD1 : 0xC1, 0x20, lbl_80198068);
     if (pResult) {
         if ((TUINT32)(pResult->m_iUnk3C - 1) <= 1U) {
-            TObject *pObject = pResult->m_pUnk34;
-            // The entity whose TObject part (at 0x18) the hit holds. The
-            // original has no null test, which a static_cast would add.
-            ANTWorldEntity *pTarget = (ANTWorldEntity *)((char *)pObject - 0x18);
-            if (pTarget->GetClass()->IsA(&APlayerEntity::ms_oClass))
+            TObject &rObject = *pResult->m_pUnk34;
+            ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
+            if (rObject.IsA(&APlayerEntity::ms_oClass))
                 return;
             TVector4 vSum = vPrev + vDirection * fDistance;
             TINT iFlag;
@@ -163,8 +150,10 @@ void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
                 iFlag = 0xF;
             else
                 iFlag = 0xE;
-            pTarget->Unk7F084650(static_cast<TObject *>(this), iFlag, &vSum);
+            rTarget.Unk7F084650(static_cast<TObject *>(this), iFlag, &vSum);
         }
         Unk06();
     }
 }
+
+TFLOAT AProjectilePocketPoofer::StrippedNegOne() { return -1.0f; }
