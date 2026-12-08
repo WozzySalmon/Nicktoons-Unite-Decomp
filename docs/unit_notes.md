@@ -19978,3 +19978,7 @@ copies differ and are not merged (75-85 instructions).
   declared at the top and defined after Unk7F1D9558, and the class's
   destructor is `inline` in the unit, so GCC writes it (with a local vtable)
   after `Begin`, `End` and the vector's destructor.
+- `game/AProjectileDoomsdayLaser.cpp`: Unk05 matches with
+  `TVector4::DotProduct3(vDir, rUp)` for the up-vector test (the inline
+  wrapper makes GCC form `&vDir` again for the call instead of reusing the
+  saved register). Unk03 is still far off.

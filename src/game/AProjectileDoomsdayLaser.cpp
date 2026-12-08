@@ -185,7 +185,7 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
         vDir.Normalise();
         m_mUnk60 = TMatrix44::IDENTITY;
         const TVector4 &rUp = TVector4::VEC_NEGY;
-        if (!(TMath::Abs(vDir.Unk7F299154(rUp)) >= 0.9f)) {
+        if (!(TMath::Abs(TVector4::DotProduct3(vDir, rUp)) >= 0.9f)) {
             m_mUnk60.Unk7F2933F8(vDir, rUp);
         }
         else {
