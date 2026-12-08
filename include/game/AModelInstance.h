@@ -96,6 +96,9 @@ public:
     // setters apply (fn_7F05C5C4).
     TINT Unk7F05C5C4() __asm__("fn_7F05C5C4");
     void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
+    // Sets the vector at 0x20 (TUnk7F1D9EBC's glow scale goes through an
+    // inline like this: the copy reads the source from the frame).
+    void SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     // Applies a vector to the model's FX state (AProjectileDebris).
     void Unk7F05BF78(const TVector4 &a_rVec);

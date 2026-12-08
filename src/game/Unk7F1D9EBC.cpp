@@ -2,6 +2,9 @@
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
+// The original's .rodata has this header's "" and "[ERROR] %s is to long..."
+// right after "bad_alloc".
+#include "toshi/TRenderName.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
@@ -116,7 +119,7 @@ void TUnk7F1D9EBC::Unk7F1DA1A4(TINT a_iKey)
     TFLOAT fSecond = pSecond->m_fUnk38;
     TMath::Clip(fSecond, 0.001f, 3.0f);
     TVector4 vScale(fFirst, 1.0f, fSecond, 1.0f);
-    m_apModels[0]->m_vUnk20 = vScale;
+    m_apModels[0]->SetUnk20(vScale);
     m_apModels[0]->Unk7F05C010(1);
     m_apModels[1]->Unk7F05C010(0);
 }

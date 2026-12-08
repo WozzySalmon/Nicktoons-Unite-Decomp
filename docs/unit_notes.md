@@ -20013,3 +20013,8 @@ copies differ and are not merged (75-85 instructions).
   test and `AEntityHashResultAt(pResults, i)` for the search results. Still
   off: Unk7F1A84E4 loads the static `s_fSin` after `li r5, 0x36` in the
   original (2 instructions).
+- **game/Unk7F1D9EBC.cpp** (Matching): Unk7F1DA1A4 stores the glow's scale
+  through `AModelInstance::SetUnk20(vScale)` (a new inline setter): the copy
+  then reads the named local from the frame (`lwz r10, 0x18(r1)`) as the
+  original does; `m_vUnk20 = vScale` reads it through its address register.
+  The unit includes `toshi/TRenderName.h` first for its `.rodata`.
