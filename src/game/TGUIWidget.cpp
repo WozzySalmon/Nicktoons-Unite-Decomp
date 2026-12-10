@@ -110,32 +110,10 @@ const TGUIPropertySpec *TGUIWidgetInfo::GetPropertyInfo(const TPString8 &a_rName
 {
     TGUIPropertySpecSimple oKey(a_rName);
     PropertySet *pOrderedSet = m_pOrderedProperties;
-    TGUIPropertySpec::Comparator oComparator;
 
-    TINT iLow = 0;
-    TINT iHigh = pOrderedSet->Size() - 1;
-    TINT iIndex = -1;
-
-    while (iLow <= iHigh) {
-        TINT iMiddle = (iLow + iHigh) / 2;
-        TINT iCompare = oComparator((*pOrderedSet)[iMiddle], &oKey);
-
-        if (iCompare < 0) {
-            iHigh = iMiddle - 1;
-        } else if (iCompare > 0) {
-            iLow = iMiddle + 1;
-        } else {
-            iIndex = iMiddle - 1;
-            while (iIndex >= iLow && oComparator((*pOrderedSet)[iIndex], &oKey) == 0)
-                iIndex--;
-            iIndex++;
-            break;
-        }
-    }
-
-    PropertySet::Iterator it = PropertySet::Iterator(iIndex, pOrderedSet);
-    PropertySet::Iterator end = m_pProperties->End();
-    if (it != end)
+    PropertySet::Iterator it = ((TGUIDeserialisable::OrderedPropertySet *)pOrderedSet)->Find(&oKey);
+    PropertySet::Iterator end = m_pOrderedProperties->End();
+    if (!(it == end))
         return *it;
 
     return TNULL;
@@ -146,8 +124,8 @@ void TGUIWidgetInfo::Clear()
     if (IsLinked() == TTRUE)
         GetList()->Remove(this);
 
-    m_strWidgetName = TPString8();
-    m_strWidgetLabel = TPString8();
+    m_strWidgetName = TPString8(TNULL);
+    m_strWidgetLabel = TPString8(TNULL);
     m_pClass = TNULL;
 
     m_aComponentNames.FreeData();
@@ -1495,7 +1473,7 @@ TGUIWidget *TGUIWidget::Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget 
                 a_pDisplayContext->PopModulateColour();
         }
 
-        while (pWidget->Next() == pWidget->m_pParent->m_oChildren.End()) {
+        while (!pWidget->Next()->IsLinked()) {
             pWidget = pWidget->m_pParent;
             a_pDisplayContext->PopClip();
 
