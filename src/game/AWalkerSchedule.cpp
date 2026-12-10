@@ -47,6 +47,12 @@ TClass *AWalkerSchedule::GetClass() const { return &ms_oClass; }
 TObject *AWalkerSchedule::CreateTObject() { return new AWalkerSchedule(); }
 TObject *AWalkerSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AWalkerSchedule(); }
 
+AWalkerSchedule::AWalkerSchedule()
+{
+    Unk7F1C17FC(0, s_aiAWalkerScheduleUnk758, 14);
+    Unk7F1C17FC(1, s_aiAWalkerScheduleUnk758, 14);
+}
+
 void AWalkerSchedule::InitialiseClass()
 {
     g_oUnk80129240.m_iUnk0 = 0x55;
@@ -59,12 +65,6 @@ void AWalkerSchedule::InitialiseClass()
 }
 
 void AWalkerSchedule::DeinitialiseClass() {}
-
-AWalkerSchedule::AWalkerSchedule()
-{
-    Unk7F1C17FC(0, s_aiAWalkerScheduleUnk758, 14);
-    Unk7F1C17FC(1, s_aiAWalkerScheduleUnk758, 14);
-}
 
 void AWalkerSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
@@ -174,24 +174,21 @@ TBOOL AWalkerSchedule::Unk7F1C0EC0(TINT a_iUnk)
     return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
 }
 
+// The original has one call each of Unk7F0C7660 and Unk7F1C0C58(a_iUnk, 0),
+// shared by the cases in this block order: the labels reproduce it.
 void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 9:
         if (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1)
             Unk7F1C0C58(9, 0);
-        if (!Unk7F0C7660())
-            return;
-        break;
+        goto check;
     case 0xF: {
         TFLOAT fTime = m_fUnk58;
         if (!(fTime <= 0.0f) && m_pUnk18->m_fUnkC > fTime)
-            break;
+            goto change;
         if (fTime >= 0.0f)
             return;
-        if (!Unk7F0C7660())
-            return;
-        break;
     }
     case 0x10:
     case 0x7D:
@@ -202,14 +199,16 @@ void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x82:
     case 0x83:
     case 0x84:
+    check:
         if (!Unk7F0C7660())
             return;
+    change:
+        Unk7F1C0C58(a_iUnk, 0);
         break;
     default:
         AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
-        return;
+        break;
     }
-    Unk7F1C0C58(a_iUnk, 0);
 }
 
 void AWalkerSchedule::Unk7F0F71C4()
