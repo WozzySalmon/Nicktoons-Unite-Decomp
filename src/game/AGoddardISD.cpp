@@ -325,15 +325,20 @@ void AGoddardISD::Unk7F0E9BCC()
 
 void AGoddardISD::Unk7F0E9C18(TINT a_iUnk)
 {
-    TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+    TVector4 vDirection;
     TMatrix44 oMatrix;
-    oModel->Unk7F05C25C(a_iUnk == 0 ? m_iBone40C : m_iBone410, oMatrix);
-    TVector4 vDirection = oMatrix.GetTranslation();
+    {
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C25C(a_iUnk == 0 ? m_iBone40C : m_iBone410, oMatrix);
+    }
+    vDirection = oMatrix.AsBasisVector4(BASISVECTOR_UP);
     vDirection.NormaliseXZ();
-    vDirection.Multiply(vDirection, g_pUnk80195B4C->m_pUnk0->m_afUnk04[4]);
-    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(4, oMatrix.AsBasisVector4(BASISVECTOR_RIGHT), vDirection);
+    vDirection.y = 0.0f;
+    vDirection.Multiply(g_pUnk80195B4C->m_pUnk0->m_afUnk04[4]);
+    vDirection.w = 1.0f;
+    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(4, oMatrix.GetTranslation(), vDirection);
     if (pShot != TNULL)
-        pShot->m_pUnk40 = this;
+        pShot->m_pUnkA4 = this;
 }
 
 void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
