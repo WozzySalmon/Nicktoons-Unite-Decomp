@@ -701,7 +701,7 @@ struct TUnk7F06A114PhaseNames {
     const TCHAR *m_szTable;
     const TCHAR *m_szMask;
 };
-extern TUnk7F06A114PhaseNames lbl_800504A0[] __asm__("lbl_800504A0");
+extern const TUnk7F06A114PhaseNames lbl_800504A0[] __asm__("lbl_800504A0");
 
 void TUnk7F06A114::Unk7F06CAD4()
 {
