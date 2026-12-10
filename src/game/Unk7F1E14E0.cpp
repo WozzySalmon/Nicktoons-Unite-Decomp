@@ -27,6 +27,11 @@ void TUnk80195D60::Unk7F1E1590(const TVector4 &a_rPosition, const TVector4 &a_rN
         pSplash->Start(a_rPosition, a_rNormal, a_fScale);
 }
 
+TFLOAT TUnk80195D60::UnkStripped()
+{
+    return 0.0f;
+}
+
 void TUnk80195D60::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < NUM_SPLASHES; i++)

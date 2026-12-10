@@ -3201,6 +3201,8 @@ game/Unk7F1DFF10.cpp:
 
 game/Unk7F1E0AA8.cpp:
 	.vmtext     start:0x7F1E0AA8 end:0x7F1E0E88
+	.rodata     start:0x8009B578 end:0x8009B610
+	.sdata      start:0x80195D50 end:0x80195D58
 
 game/Unk7F1E0E88.cpp:
 	.vmtext     start:0x7F1E0E88 end:0x7F1E14E0
@@ -3209,6 +3211,8 @@ game/Unk7F1E0E88.cpp:
 
 game/Unk7F1E14E0.cpp:
 	.vmtext     start:0x7F1E14E0 end:0x7F1E16F0
+	.rodata     start:0x8009B7B0 end:0x8009B7E0
+	.sdata      start:0x80195D60 end:0x80195D68
 
 game/Unk7F1E16F0.cpp:
 	.vmtext     start:0x7F1E16F0 end:0x7F1E1E94

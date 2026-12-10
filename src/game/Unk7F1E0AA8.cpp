@@ -65,7 +65,7 @@ void TUnk80195D50::Update(TFLOAT a_fDeltaTime)
 
 TUnk7F1DFF10 *TUnk80195D50::GetFreeShot()
 {
-    TUnk7F1DFF10 *pShot = m_aShots;
+    TUnk7F1DFF10 *pShot = m_aShots.GetArray();
     for (TINT i = 0; i < NUM_SHOTS; i++, pShot++) {
         if (pShot->m_fUnk0C <= 0.0f)
             return pShot;

@@ -1,6 +1,7 @@
 #ifndef GAME_TUNK80195D50_H
 #define GAME_TUNK80195D50_H
 
+#include "toshi/T2Array.h"
 #include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F1DFF10.h"
@@ -31,7 +32,7 @@ public:
     TUnk7F1DFF10 *GetFreeShot();
 
     TUINT8 m_aUnk04[0xC];                     // 0x4
-    TUnk7F1DFF10 m_aShots[NUM_SHOTS];         // 0x10
+    T2Array<TUnk7F1DFF10, NUM_SHOTS> m_aShots; // 0x10
     AParticleEmitter *m_apEmitters[NUM_KINDS]; // 0xA10
 };
 
