@@ -30,11 +30,11 @@ TBOOL TGUITextureAnimationBlock::Load(PPropertyReader *a_pReader)
     TGUIManager *pManager = TGUIManager::GetSingleton();
     TFileLexerUTF8 *pLexer = a_pReader->GetLexer();
 
-    for (;;) {
-        TFileLexerUTF8::Token oToken = pLexer->PeekNextToken(0);
+    while (pLexer->PeekNextToken(0).GetType() == TFileLexer::TOKEN_STRING ||
+           pLexer->PeekNextToken(0).GetType() == TFileLexer::TOKEN_IDENT) {
+        // Default-constructed: the error below reports an empty token.
+        TFileLexerUTF8::Token oToken;
         PPropertyValue oValue;
-        if (oToken.GetType() != TFileLexer::TOKEN_STRING && pLexer->PeekNextToken(0).GetType() != TFileLexer::TOKEN_IDENT)
-            return TTRUE;
         TPString8 strName = a_pReader->Token2Value(pLexer->GetNextToken()).GetTPString8();
         TPString8 strTexture = a_pReader->Token2Value(pLexer->GetNextToken()).GetTPString8();
         TINT16 iTexture = pManager->FindTexture(strTexture);
@@ -45,9 +45,7 @@ TBOOL TGUITextureAnimationBlock::Load(PPropertyReader *a_pReader)
 
         if (pManager->FindTextureSection(strName)) {
             // The message shows the texture name, not the section's name.
-            TString8 strWarning;
-            strWarning.Format("Texture section '%s' already declared!", strTexture.GetString8().m_pBuffer);
-            a_pReader->Warning(strWarning);
+            a_pReader->Warning(TString8().Format("Texture section '%s' already declared!", strTexture.GetString8().m_pBuffer));
             return TFALSE;
         }
 
@@ -61,11 +59,12 @@ TBOOL TGUITextureAnimationBlock::Load(PPropertyReader *a_pReader)
         TBOOL bMirrorX = a_pReader->Token2Value(pLexer->GetNextToken()).GetBoolean();
         TBOOL bMirrorY = a_pReader->Token2Value(pLexer->GetNextToken()).GetBoolean();
 
-        if (!a_pReader->GetValue(oValue) || !oValue.IsType(PPropertyValue::TYPE_ARRAY) ||
-            !oValue.GetArray()->CanBeTypeArray(PPropertyValue::TYPE_ARRAY, -1)) {
-            TString8 strWarning;
-            strWarning.Format("Expected list of texture coordinates!");
-            a_pReader->Warning(strWarning);
+        if (!a_pReader->GetValue(oValue) || !oValue.IsType(PPropertyValue::TYPE_ARRAY)) {
+            a_pReader->Warning(TString8().Format("Expected list of texture coordinates!"));
+            return TFALSE;
+        }
+        if (!oValue.GetArray()->CanBeTypeArray(PPropertyValue::TYPE_ARRAY, -1)) {
+            a_pReader->Warning(TString8().Format("Expected list of texture coordinates!"));
             return TFALSE;
         }
 
@@ -73,17 +72,14 @@ TBOOL TGUITextureAnimationBlock::Load(PPropertyReader *a_pReader)
         if (!pLexer->Expect(TFileLexer::TOKEN_SEMI))
             return TFALSE;
 
-        PPropertyValueArray *pFrames = oFrames.GetArray();
-        TGUITextureAnimation *pAnimation = new TGUITextureAnimation(iTexture, strName, pFrames->Size(), fFrequency,
+        TGUITextureAnimation *pAnimation = new TGUITextureAnimation(iTexture, strName, oFrames.GetArray()->Size(), fFrequency,
                                                                     iX, iY, iWidth, iHeight, iRotation, bWrap,
                                                                     bMirrorX, bMirrorY);
-        for (TINT i = 0; i < pFrames->Size(); i++) {
-            oValue = *pFrames->GetValue(i);
+        for (TINT i = 0; i < oFrames.GetArray()->Size(); i++) {
+            oValue = *oFrames.GetArray()->GetValue(i);
             PPropertyValueArray *pFrame = oValue.GetArray();
             if (!pFrame->CanBeTypeArray(PPropertyValue::TYPE_INT, 4)) {
-                TString8 strWarning;
-                strWarning.Format("Expected a set of texture coordinates!");
-                a_pReader->Warning(strWarning);
+                a_pReader->Warning(TString8().Format("Expected a set of texture coordinates!"));
                 return TFALSE;
             }
 
@@ -96,6 +92,7 @@ TBOOL TGUITextureAnimationBlock::Load(PPropertyReader *a_pReader)
 
         pManager->AddTextureSection(pAnimation);
     }
+    return TTRUE;
 }
 
 TBOOL TGUITextureAnimationBlock::Save(PPropertyWriter *a_pWriter)

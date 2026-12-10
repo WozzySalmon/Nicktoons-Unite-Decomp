@@ -28,13 +28,10 @@ TBOOL TGUITextureSectionBlock::Load(PPropertyReader *a_pReader)
     TGUIManager *pManager = TGUIManager::GetSingleton();
     TFileLexerUTF8 *pLexer = a_pReader->GetLexer();
 
-    for (;;) {
-        TFileLexerUTF8::Token oToken = pLexer->PeekNextToken(0);
-        // The game only reads the second token's type.
-        TFileLexerUTF8::Token oNext = pLexer->PeekNextToken(0);
-        if (oToken.GetType() != TFileLexer::TOKEN_STRING && oNext.GetType() != TFileLexer::TOKEN_IDENT)
-            return TTRUE;
-
+    while (pLexer->PeekNextToken(0).GetType() == TFileLexer::TOKEN_STRING ||
+           pLexer->PeekNextToken(0).GetType() == TFileLexer::TOKEN_IDENT) {
+        // Default-constructed: the error below reports an empty token.
+        TFileLexerUTF8::Token oToken;
         // The game has this unused value; the animation block declares it too
         // before reading the token values.
         PPropertyValue oValue;
@@ -67,6 +64,7 @@ TBOOL TGUITextureSectionBlock::Load(PPropertyReader *a_pReader)
             pManager->AddTextureSection(new TGUITextureSection(iTexture, strName, iX, iY, iWidth, iHeight,
                                                                iRotation, bWrap, bMirrorX, bMirrorY));
     }
+    return TTRUE;
 }
 
 TBOOL TGUITextureSectionBlock::Save(PPropertyWriter *a_pWriter)
@@ -91,15 +89,15 @@ TBOOL TGUITextureSectionBlock::Save(PPropertyWriter *a_pWriter)
         a_pWriter->PutSpace();
         a_pWriter->Put(pManager->GetTextureFactory()->GetTextureName(it->m_iTexture));
         a_pWriter->PutSpace();
-        a_pWriter->Put(TUINT(it->m_uiX));
+        a_pWriter->Unk7F28D9CC(it->m_uiX);
         a_pWriter->PutSpace();
-        a_pWriter->Put(TUINT(it->m_uiY));
+        a_pWriter->Unk7F28D9CC(it->m_uiY);
         a_pWriter->PutSpace();
-        a_pWriter->Put(TUINT(it->m_uiWidth));
+        a_pWriter->Unk7F28D9CC(it->m_uiWidth);
         a_pWriter->PutSpace();
-        a_pWriter->Put(TUINT(it->m_uiHeight));
+        a_pWriter->Unk7F28D9CC(it->m_uiHeight);
         a_pWriter->PutSpace();
-        a_pWriter->Put(TUINT(it->m_uiRotation));
+        a_pWriter->Unk7F28D9CC(it->m_uiRotation);
         a_pWriter->PutSpace();
         a_pWriter->Put(TBOOL(it->m_bWrap));
         a_pWriter->PutSpace();
