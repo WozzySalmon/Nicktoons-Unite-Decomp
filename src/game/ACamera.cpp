@@ -584,11 +584,9 @@ inline void ACamera::LookAtDirection(const TVector4 &a_rcVec)
 TUnk7F01DBCC::TUnk7F01DBCC(TINT a_iUnk)
     : AHudElement(2)
 {
+    m_iUnk18 = 0;
     m_fUnk1C = 0.0f;
     m_iUnk24 = a_iUnk;
-    m_iUnk50 = 1;
-    m_pElement48 = TNULL;
-    m_iUnk18 = 0;
     m_pElement28 = TNULL;
     m_iUnk2C = 0;
     m_iUnk30 = 0;
@@ -598,6 +596,8 @@ TUnk7F01DBCC::TUnk7F01DBCC(TINT a_iUnk)
     m_pUnk3C = TNULL;
     m_pUnk40 = TNULL;
     m_pElement44 = TNULL;
+    m_iUnk50 = 1;
+    m_pElement48 = TNULL;
 }
 
 TBOOL TUnk7F01DBCC::OnAttach()
@@ -699,7 +699,8 @@ void TUnk7F01DBCC::Unk7F01E18C(TINT a_iUnk)
     TFLOAT fX, fY;
     m_pElement28->GetDimensions(fX, fY);
     Unk7F01EE08(&a_iUnk, (TINT)fX);
-    m_pElement28->GetTransform().m_aVectors[2].x = a_iUnk;
+    T2GUITransform &rTransform = m_pElement28->GetTransform();
+    rTransform.SetTranslation((TFLOAT)a_iUnk, rTransform.m_aVectors[2].y);
 }
 
 void TUnk7F01DBCC::Unk7F01E22C(TINT a_iUnk)
@@ -707,7 +708,8 @@ void TUnk7F01DBCC::Unk7F01E22C(TINT a_iUnk)
     TFLOAT fX, fY;
     m_pElement28->GetDimensions(fX, fY);
     Unk7F01EF0C(&a_iUnk, (TINT)fY);
-    m_pElement28->GetTransform().m_aVectors[2].y = a_iUnk;
+    T2GUITransform &rTransform = m_pElement28->GetTransform();
+    rTransform.SetTranslation(rTransform.m_aVectors[2].x, (TFLOAT)a_iUnk);
 }
 
 TINT TUnk7F01DBCC::Unk7F01E2CC()
