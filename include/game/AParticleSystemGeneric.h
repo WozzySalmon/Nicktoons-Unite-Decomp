@@ -86,8 +86,7 @@ public:
     void Reset();
     // Follows the bone (if any), updates the emitter and stops the system
     // once the emitter is done.
-    // (Not matched yet, as AttachToBone.)
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F22CC2C");
+    void Update(TFLOAT a_fDeltaTime);
     void Render();
     // Moves the system to the record's position and direction and restarts
     // the emitter (AWeaponBubbleWand calls it before moving the effect).
@@ -97,9 +96,7 @@ public:
     AParticleEmitter *GetEmitter(const TPString8 &a_rName);
     // Makes the system follow a bone of a model (AAnimationBreakpointParticles):
     // its position, its direction or both. Returns TTRUE.
-    // (Not matched yet: two registers of the bone vector copies are swapped.)
-    TBOOL AttachToBone(AModelInstance *a_pModel, TINT a_iBone, TBOOL a_bPosition, TBOOL a_bDirection)
-        __asm__("fn_7F22CE90");
+    TBOOL AttachToBone(AModelInstance *a_pModel, TINT a_iBone, TBOOL a_bPosition, TBOOL a_bDirection);
     // Stores its first argument in the emitter data's 0x8C; when it is
     // zero, stores the second at 0x190 and, when that is 1, in the emitter
     // data's 0x88.
