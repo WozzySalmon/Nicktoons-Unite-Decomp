@@ -19,6 +19,7 @@
 #include "toshi/TStringManager.h"
 
 TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
+
 TBOOL Unk7F084F6C(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("Unk7F084F6C__22ANTWorldEntityAnimatedPvN21");
 TDEFINE_CLASS(APropShieldGenerator, AWorldPropAnimated, 0x10000, 16);
 
@@ -254,13 +255,12 @@ void APropShieldGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if (m_pUnk180)
                 m_pUnk180->Unk7F05C5A0(fPulse * 0.125f + 0.875f);
             TFLOAT fGlow = sinf(m_fUnk1C0 * (ms_fTwoPi * 1.5f)) * 0.10000000149011612f + 1.100000023841858f;
-            AModelInstance *pModel = m_pUnk184.Get();
-            if (pModel)
-                pModel->m_vUnk20.Set(fGlow, fGlow, fGlow, 1.0f);
+            if (m_pUnk184)
+                m_pUnk184->SetUnk20(fGlow);
             for (TINT i = 0; i < 2; i++) {
                 AModelInstance *pPart = m_apUnk188[i].Get();
                 if (pPart)
-                    pPart->m_vUnk20.Set(fGlow, fGlow, fGlow, 1.0f);
+                    pPart->SetUnk20(fGlow);
             }
 
             m_oUnk190.Unk7F1F6ED4(a_fDeltaTime);

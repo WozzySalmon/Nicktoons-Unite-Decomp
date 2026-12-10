@@ -99,6 +99,8 @@ public:
     // Sets the vector at 0x20 (TUnk7F1D9EBC's glow scale goes through an
     // inline like this: the copy reads the source from the frame).
     void SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
+    // The same value in x, y and z and 1 in w (APropShieldGenerator's glow).
+    void SetUnk20(TFLOAT a_fValue) { m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f); }
     void SetUnk50(const TVector4 &a_rVec) { m_vUnk50 = a_rVec; }
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     // Applies a vector to the model's FX state (AProjectileDebris).
