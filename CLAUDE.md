@@ -52,6 +52,12 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      `--variants 0..N` (compiles with `-DVARIANT=0` … `N`), or write whole
      candidate files and pass them to `--sweep` (SRC still names the unit).
      Results come back ranked best first, with the best one's diff.
+   - When only register numbers differ in a block of independent statements,
+     try `tools/stmtswap.py SRC "FUNC_DEF_START(" MANGLED_NAME [TARGET]`: it
+     moves each one-line statement to every other place in its run, compiles
+     all of them in parallel and keeps the best, round after round (prints
+     the result; `--apply` writes it). Read the result: a move can change
+     what the code does.
    - For register or order differences that resist that, run decomp-permuter:
      `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
      `nice 19`; only fncmp's `VERIFIED` on its tries counts). Its matches are
