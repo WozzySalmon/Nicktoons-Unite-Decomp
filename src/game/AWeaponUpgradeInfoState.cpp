@@ -100,10 +100,8 @@ TUnk7F1D517C::~TUnk7F1D517C()
     }
     m_pUnk5C->RemoveFromParent();
     delete m_pUnk5C;
-    m_pUnk5C = TNULL;
     m_pUnk58->RemoveFromParent();
     delete m_pUnk58;
-    m_pUnk58 = TNULL;
 }
 
 void TUnk7F1D517C::Unk12()
