@@ -110,39 +110,37 @@ void APropPrism::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void APropPrism::Unk7F084654()
 {
+    TINT i;
     {
         TVector4 oPos = m_vTranslation;
         oPos.y -= 1.0f;
-        for (TINT i = 0; i < 5; i++) {
+        for (i = 0; i < 5; i++) {
             if (m_arefUnk110[i]) {
-                AModelInstance *pModel = m_arefUnk110[i];
-                TMatrix44 oMatrix = Unk7F083F24();
-                pModel->Unk7F05BBDC(oMatrix);
-                pModel->Unk7F05BEC0(oPos);
+                m_arefUnk110[i]->Unk7F05BBDC(Unk7F083F24());
+                m_arefUnk110[i]->Unk7F05BEC0(oPos);
                 oPos.y -= 4.827833176f;
             }
         }
     }
     {
         TVector4 oPos = m_vTranslation;
-        oPos.y -= 0.75f;
         TVector4 oDir;
-        TMatrix44 oMatrix = Unk7F083F24();
-        oDir = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+        {
+            TMatrix44 oMatrix = Unk7F083F24();
+            oMatrix.GetBasisVector4(BASISVECTOR_FORWARD, oDir);
+        }
         oDir.w = 1.0f;
-        for (TINT i = 0; i < 6; i++) {
+        oPos.y -= 0.75f;
+        for (i = 0; i < 6; i++) {
             if (m_arefUnk110[i + 5]) {
-                AModelInstance *pModel = m_arefUnk110[i + 5];
-                pModel->Unk7F05BEC0(oPos);
-                pModel->Unk7F05D584(oDir);
+                m_arefUnk110[i + 5]->Unk7F05BEC0(oPos);
+                m_arefUnk110[i + 5]->Unk7F05D584(oDir);
                 TVector4 oScaled = oDir * 4.827833176f;
                 oPos.Add(oScaled);
             }
         }
-    }
-    if (m_refUnk13C) {
-        TMatrix44 oMatrix2 = Unk7F083F24();
-        m_refUnk13C->Unk7F05BBDC(oMatrix2);
+        if (m_refUnk13C)
+            m_refUnk13C->Unk7F05BBDC(Unk7F083F24());
     }
 }
 
@@ -168,19 +166,19 @@ void APropPrism::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_fUnk140 += a_fDeltaTime;
 
     {
+        TFLOAT fAngle = g_fTwoPi * (m_fUnk140 * 0.3f);
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
-        oMatrix.Unk7F2932B8(-(g_fTwoPi * (m_fUnk140 * 0.3f)));
-
-        TVector4 oPos = m_vTranslation;
+        oMatrix.Unk7F2932B8(-fAngle);
+        oMatrix.SetTranslation(m_vTranslation);
         m_oUnk15C.Unk7F1F6ED4(a_fDeltaTime);
         if (m_refUnk13C) {
             m_refUnk13C->Unk7F05BBDC(oMatrix);
-            m_refUnk13C->Unk7F05CFAC(0, 0, 0.0f, m_oUnk15C.m_fUnk4);
+            m_refUnk13C->Unk7F05CFAC(0, 0, m_oUnk15C.m_fUnk0, m_oUnk15C.GetUnk4());
         }
         m_oUnk148.Unk7F1F6ED4(a_fDeltaTime);
         for (TINT i = 0; i < 11; i++) {
             if (m_arefUnk110[i])
-                m_arefUnk110[i]->Unk7F05CFAC(0, 0, m_oUnk148.m_fUnk0, m_oUnk148.m_fUnk4);
+                m_arefUnk110[i]->Unk7F05CFAC(0, 0, m_oUnk148.m_fUnk0, m_oUnk148.GetUnk4());
         }
     }
 }
