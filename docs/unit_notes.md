@@ -20104,3 +20104,19 @@ copies differ and are not merged (75-85 instructions).
 - `game/Unk7F14152C.cpp` (the electric door's beams): all 9 functions verify, but it can't link yet. Its `.rodata` compiles to 0x68 bytes against the original's 0x80: the last 0x18 bytes (0x8007BD60-0x8007BD78) are a vtable `{0, 0, 0, _._t15T2DynamicVector1Z12TUnk7F1F6A94, 0, 0}` that this file emitted in the original (the `T2DynamicVector<TUnk7F1F6A94>` vtable, with stripped slots as 0). The compiled file doesn't emit it, so every later address in main.dol moves by 0x10. Find which inline use (probably the state's constructor or destructor) makes GCC emit that vtable here.
 - Linked on 2026-12-10: `game/AFreeCamera.cpp` (its two stripped stand-ins are moves like `Unk7F020110`, whose 1.0f/10.0f pairs sit before and after it in `.rodata`), `game/APropSprinkler.cpp` (function order: `Unk7F082B5C` after `Unk7F084118`; a stripped stand-in for an unreferenced -1.0f after `Unk7F083758`'s constants) and `game/AGorilla.cpp` (a stripped -1.0f after `Unk7F080534`'s constants; its function-static `s_fSin` and guard are `.sbss 0x80197460-0x80197468`). APropSprinkler and AGorilla both have an unreferenced -1.0f: probably one stripped inline shared through a base class.
 - `game/APropTrigger.cpp`: every function matches, but its `.rodata` ends with a second, unreferenced copy of `T2DynamicVector<const TClass *>`'s vtable at 0x80082730 (the code uses the copy at 0x800823D0 in `game/Unk7F1522BC.cpp`'s range). The compiled file doesn't emit it, so the unit is 0x18 bytes short and can't link yet.
+
+## Link blockers of fully verified units (2026-12-10 pass)
+
+- `game/AActorHarvesterSuck.cpp`: its original `.rodata` has `""` right after
+  "bad_alloc" but no `"[ERROR] %s is to long..."`; the compiled file gets the
+  `"[ERROR]"` message from TSkeleton.h through AActor.h -> AAnimatableObject.h
+  (which includes TSkeleton.h and TRenderName.h for the units that do have
+  both strings). Linking needs a header chain without TSkeleton.h's inline.
+- `game/ADamageBarrier.cpp`: same kind of problem: the original has `""`
+  and no `"[ERROR]"`; the compiled one gets ANTEntityManager.h's two stand-ins
+  (`"[ERROR]"`, then `""`) through AEntityHash.h.
+- `game/AProjectileFlareFalling.cpp`: in the original, Unk03's 1.0f (used
+  late, by `1.0f / fMagnitude`) sits in the constant pool between 0.0f and
+  255.0f, as if something early in Unk03 had used 1.0f first; the compiled
+  pool puts it after -4.0f. The unit also has an unreferenced -1.0f after
+  Unk09's constants (a `TSTRIPPED` stand-in would supply it).
