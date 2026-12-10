@@ -37,6 +37,8 @@ public:
     void Unk7F138434(void *a_pUnk, AAnimationBreakpointFrame *a_pFrame);
     void Unk7F138628();
     void Unk7F138650();
+    // Stripped; only its -1.0f survives in the original's .rodata.
+    TFLOAT UnkStripped() TSTRIPPED;
 
     TGenericListener m_oListener; // 0x170
     AWeaponWaterSpray *m_pWeapon; // 0x184

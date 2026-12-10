@@ -41,12 +41,6 @@ APropSprinkler::~APropSprinkler()
     m_oListener.Disconnect();
 }
 
-void APropSprinkler::Unk7F082B5C(TFLOAT a_fDeltaTime)
-{
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
-    m_pWeapon->Unk7F18BA0C(a_fDeltaTime);
-}
-
 void APropSprinkler::Unk7F083FF4(const TMatrix44 &a_rcTransform)
 {
     TVector4 *pPos = &m_vTranslation;
@@ -63,6 +57,12 @@ void APropSprinkler::Unk7F084118(const TVector4 &a_rcPosition)
 
     TVector4 vPos = *pPos + TVector4::VEC_NEGY * Unk7F084640()->y;
     m_pUnk20->m_vUnk10 = vPos;
+}
+
+void APropSprinkler::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    m_pWeapon->Unk7F18BA0C(a_fDeltaTime);
 }
 
 void APropSprinkler::Unk7F082B04(const TVector4 &a_rcColour)
@@ -124,6 +124,13 @@ void APropSprinkler::Unk7F083758(TVector4 &a_rOut)
 {
     TVector4 v(0.5f, 0.5f, 1.4f, 1.0f);
     a_rOut = v;
+}
+
+// A stand-in for a stripped member: the original's .rodata has an
+// unreferenced -1.0f after Unk7F083758's constants. The real body is unknown.
+TSTRIPPED TFLOAT APropSprinkler::UnkStripped()
+{
+    return -1.0f;
 }
 
 void APropSprinkler::Unk7F084714(TINT a_iUnk)

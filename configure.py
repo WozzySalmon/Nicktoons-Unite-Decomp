@@ -862,7 +862,7 @@ config.libs = [
             Object(NonMatching, "game/AGhostPirate.cpp"),
             Object(NonMatching, "game/TGUIWidget.cpp"),
             Object(NonMatching, "game/TGUIWindow.cpp"),
-            Object(NonMatching, "game/APropSprinkler.cpp"),
+            Object(Matching, "game/APropSprinkler.cpp"),
             Object(NonMatching, "game/AWeaponGhostWail.cpp"),
             Object(NonMatching, "game/AWeaponPhaseShift.cpp"),
             Object(Matching, "game/ADoomsdayTrooperBehaviour.cpp"),
