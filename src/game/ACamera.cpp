@@ -324,7 +324,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-TUnk7F01D5E0::TUnk7F01D5E0(TVector4 *a_p0, TFLOAT a_f0, TFLOAT a_f1)
+TUnk7F01D5E0::TUnk7F01D5E0(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeight)
     : AHudElement(2), m_pElement(TNULL)
 {
     TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk00;
@@ -335,11 +335,11 @@ TUnk7F01D5E0::TUnk7F01D5E0(TVector4 *a_p0, TFLOAT a_f0, TFLOAT a_f1)
     pElement->m_iUnk30 = 0;
     pRoot->AddChildTail(m_pElement);
     m_pElement->m_uiFlags &= ~1;
-    m_pElement->SetDimensions(a_f0, a_f1);
+    m_pElement->SetDimensions(a_fWidth, a_fHeight);
     m_pElement->m_oTransform.Scale(pUnk->m_fUnk188, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk188);
     m_pElement->Unk7F20AF38(MakeColour((TINT)(pUnk->m_fUnk198 * 255.0f), (TINT)(pUnk->m_fUnk19C * 255.0f),
                                        (TINT)(pUnk->m_fUnk1A0 * 255.0f), 0xFF));
-    m_pElement->m_oTransform.SetTranslation(a_p0->x, a_p0->y);
+    m_pElement->m_oTransform.SetTranslation(a_vPosition.x, a_vPosition.y);
 }
 
 TUnk7F01D5E0::~TUnk7F01D5E0()

@@ -7,6 +7,7 @@
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
+#include "toshi/TVector2.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TScheduler.h"
 #include "toshi/TPString8Pool.h"
@@ -52,8 +53,6 @@ TINT Unk7F006238(void *a_pUnk) __asm__("fn_7F006238");
 void *Unk7F01A1A0(void) __asm__("__12TUnk801959B8");
 // TUnk7F01CC28's constructor (game/ACamera.cpp).
 void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
-// TUnk7F01D5E0's constructor (game/ACamera.cpp).
-void *Unk7F01D5E0(TVector4 *a_pVec, TFLOAT a_f1, TFLOAT a_f2) __asm__("__12TUnk7F01D5E0P8TVector4ff");
 void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("Unk7F03E060__13ASoundManagerRC9TPString8i");
 // The message box's Unk7F218080 (game/Unk7F202744.cpp). Its header can't be
 // included here: game/ACamera.h still has a stand-in of TUnk7F038C88.
@@ -490,10 +489,8 @@ TBOOL ANickToonsWorldState::Unk7F06E9E4(TINT a_iUnused)
 void ANickToonsWorldState::Unk7F06EA30()
 {
     TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk00;
-    TVector4 oVec;
-    oVec.x = pUnk->m_fUnk180;
-    oVec.y = pUnk->m_fUnk184;
-    m_pUnkAC = new TUnk7F01D5E0(&oVec, pUnk->m_fUnk178, pUnk->m_fUnk17C);
+    TVector2 vPosition(pUnk->m_fUnk180, pUnk->m_fUnk184);
+    m_pUnkAC = new TUnk7F01D5E0(vPosition, pUnk->m_fUnk178, pUnk->m_fUnk17C);
     TUnk7F0154C0::ms_pSingleton->AddMessageBox((AHudElement *)m_pUnkAC);
 }
 

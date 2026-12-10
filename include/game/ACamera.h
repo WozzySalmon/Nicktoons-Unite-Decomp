@@ -13,6 +13,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
+#include "toshi/TVector2.h"
 #include "toshi/TPlane.h"
 #include "toshi/TMath.h"
 #include "game/TUnk7F311134.h"
@@ -260,7 +261,7 @@ public:
 // The HUD element built by fn_7F01D5E0, with a listener and one GUI element.
 class TUnk7F01D5E0 : public AHudElement {
 public:
-    TUnk7F01D5E0(TVector4 *a_p0, TFLOAT a_f0, TFLOAT a_f1);
+    TUnk7F01D5E0(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual ~TUnk7F01D5E0();
 
     virtual TBOOL OnAttach();
