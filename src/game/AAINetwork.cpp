@@ -1072,6 +1072,8 @@ void AAINetwork::Unk7F1B0608(AAINode *a_pNode)
     }
 }
 
+extern const TFLOAT g_fUnk801981C0 __asm__("lbl_801981C0");
+
 void AAINetwork::Unk7F1B06A8(AAINode *a_pNode, NodeArray *a_pNearby)
 {
     T2SList<AAINode>::Iterator it = m_pNodes->Begin();
@@ -1081,9 +1083,7 @@ void AAINetwork::Unk7F1B06A8(AAINode *a_pNode, NodeArray *a_pNearby)
 
         if (pNode == a_pNode || pNode->IsFlagged(0x10))
             continue;
-        // The original reads 16.0f from .sdata2 (lbl_801981C0); this
-        // compile puts the literal in .rodata, the only difference.
-        if (TVector4::DistanceSq(pNode->m_vPosition, a_pNode->m_vPosition) > 16.0f)
+        if (TVector4::DistanceSq(pNode->m_vPosition, a_pNode->m_vPosition) > g_fUnk801981C0)
             continue;
         if (a_pNode->GetLinkTo(pNode) != TNULL)
             continue;
