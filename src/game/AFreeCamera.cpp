@@ -83,20 +83,20 @@ AFreeCamera::~AFreeCamera()
 
 TBOOL AFreeCamera::Unk7F01FFD8(TUnk7F01FFD8 *a_pObj)
 {
-    TFLOAT afAxes[2];
+    TVector2 vAxis;
 
-    afAxes[0] = a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_RIGHT, 0);
-    afAxes[1] = -a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_RIGHT, 1);
+    vAxis.x = a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_RIGHT, 0);
+    vAxis.y = -a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_RIGHT, 1);
     TFLOAT fScale = 1.0f / 60.0f;
 
-    Unk7F020380(afAxes[0] * fScale);
-    Unk7F0203A4(-(afAxes[1] * fScale));
+    Unk7F020380(vAxis.x * fScale);
+    Unk7F0203A4(-(vAxis.y * fScale));
 
-    afAxes[0] = a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_LEFT, 0);
-    afAxes[1] = -a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_LEFT, 1);
+    vAxis.x = a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_LEFT, 0);
+    vAxis.y = -a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_LEFT, 1);
 
-    Unk7F020110(afAxes[1] * fScale);
-    Unk7F020248(afAxes[0] * fScale);
+    Unk7F020110(vAxis.y * fScale);
+    Unk7F020248(vAxis.x * fScale);
 
     return TFALSE;
 }
@@ -104,7 +104,7 @@ TBOOL AFreeCamera::Unk7F01FFD8(TUnk7F01FFD8 *a_pObj)
 void AFreeCamera::Unk7F020110(TFLOAT a_fDistance)
 {
     TVector4 vForward = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-    vForward.w = 1.0f;
+    vForward.AsArray()[3] = 1.0f;
 
     TVector4 vResult;
     TVector4 vParam;
@@ -124,7 +124,7 @@ void AFreeCamera::Unk7F020110(TFLOAT a_fDistance)
 void AFreeCamera::Unk7F020248(TFLOAT a_fDistance)
 {
     TVector4 vForward = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-    vForward.w = 1.0f;
+    vForward.AsArray()[3] = 1.0f;
 
     TVector4 vResult;
     TVector4 vParam;
