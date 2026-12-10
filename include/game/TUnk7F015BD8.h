@@ -54,6 +54,10 @@ public:
 class TUnk7F015BD8 : public TStubBase5A4 {
 public:
     virtual ~TUnk7F015BD8(); // vptr at 0x5A4
+    // Stand-ins for functions the original linker removed; their "" and
+    // constants remain in TUnk7F015BD8.cpp's .rodata.
+    static const TCHAR *UnkStripped0() TSTRIPPED;
+    static TFLOAT UnkStripped1(TFLOAT a_fValue) TSTRIPPED;
 };
 
 class TUnk7F015E8CItem {
@@ -73,6 +77,11 @@ class TUnk7F015E8C : public TStubBase50 {
 public:
     virtual ~TUnk7F015E8C(); // vptr at 0x50
     void Unk7F015F14();
+    // Stand-ins for functions the original linker removed; their strings
+    // and constants remain in TUnk7F015E8C.cpp's .rodata.
+    static const TCHAR *UnkStripped0(TINT a_iIndex) TSTRIPPED;
+    static TFLOAT UnkStripped1(TFLOAT a_fValue) TSTRIPPED;
+    static TFLOAT UnkStripped2(TFLOAT a_fValue) TSTRIPPED;
 };
 
 #endif

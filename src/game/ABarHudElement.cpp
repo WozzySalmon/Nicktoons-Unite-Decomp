@@ -1,55 +1,12 @@
-// Unit 0x7F015BD8-0x7F016E88: ABarHudElement, the health bar HUD element,
-// and the destructors of two containers used by the HUD. The class is in
-// include/game/ABarHudElement.h.
+// Unit 0x7F015F80-0x7F016E88: ABarHudElement, the health bar HUD element
+// (include/game/ABarHudElement.h). The two containers before it are their
+// own units (TUnk7F015BD8.cpp, TUnk7F015E8C.cpp).
 
 #include <new>
 #include "game/ABarHudElement.h"
-#include "game/TUnk7F015BD8.h"
 
 TDEFINE_CLASS_NORUNTIME(ABarHudElement, AHudElement, 0x10000, 1);
 
-
-TUnk7F015BD8::~TUnk7F015BD8()
-{
-    m_oRecords.Unk7F015D04();
-}
-
-void TUnk7F015BD850::Unk7F015D04()
-{
-    TUnk7F015BD860 oRecord;
-    for (TINT i = 0; i < m_iCount; i++) {
-        const TUnk7F015BD860 &rRecord = oRecord;
-        m_aRecords[i] = rRecord;
-    }
-    m_iCount = 0;
-}
-
-void TUnk7F015C24::Unk7F015C28()
-{
-    Iterator it;
-    for (it = Begin(); it != End(); ++it)
-        it->Unk04();
-    Unk7F015CE4();
-}
-
-void TUnk7F015C24::Unk7F015CE4()
-{
-    DeleteAll();
-}
-
-TUnk7F015E8C::~TUnk7F015E8C()
-{
-    Unk7F015F14();
-    delete[] m_pItems;
-}
-
-void TUnk7F015E8C::Unk7F015F14()
-{
-    for (TINT i = 0; i < 16; i++) {
-        m_apNodes[i]->Unk7F015C28();
-        delete m_apNodes[i];
-    }
-}
 
 ABarHudElement::~ABarHudElement()
 {

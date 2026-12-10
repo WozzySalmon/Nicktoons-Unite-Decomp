@@ -771,6 +771,8 @@ config.libs = [
             Object(NonMatching, "game/AWeaponQuarterBackGear.cpp"),
             Object(Matching, "game/APropSmallBubblePlatform.cpp"),
             Object(NonMatching, "game/APropWater.cpp"),
+            Object(Matching, "game/TUnk7F015BD8.cpp"),
+            Object(Matching, "game/TUnk7F015E8C.cpp"),
             Object(NonMatching, "game/ABarHudElement.cpp"),
             Object(NonMatching, "game/Unk7F016E88.cpp"),
             Object(Matching, "game/AShieldTimmy.cpp"),
