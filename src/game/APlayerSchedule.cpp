@@ -118,13 +118,11 @@ void APlayerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
     AAISchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
 }
 
-void TUnk7F0B475CList::AddImpl(ANTWorldEntity **a_ppEntity)
+void TUnk7F0B475CList::Add(ANTWorldEntity *const &a_rpEntity)
 {
     TINT iCount = ++m_iCount;
-    if (iCount <= 4) {
-        ANTWorldEntity *pEntity = *a_ppEntity;
-        m_apEntities[iCount] = pEntity;
-    }
+    if (iCount <= 4)
+        m_apEntities[iCount] = a_rpEntity;
 }
 TINT TUnk7F0B475CList::Count() const { return m_iCount + 1; }
 ANTWorldEntity **TUnk7F0B475CList::Get(TINT a_iIndex) { return &m_apEntities[a_iIndex]; }
@@ -358,14 +356,12 @@ TBOOL APlayerSchedule::Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pT
 
 TBOOL APlayerSchedule::Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget)
 {
-    // NonMatching (185 of 185): the original keeps the high half of 1.1f's
-    // address in r19 across the outer loop and the list's address in r27.
     TVector4 vForward;
     TVector4 vTest;
     TBOOL bFound = TFALSE;
     TUnk7F0B475CList oItems;
-    oItems.m_iCount = -1;
     TUnk80195D14 *pGame = TUnk80195D14::ms_pSingleton;
+    oItems.m_iCount = -1;
     for (TINT iPlayer = 0; iPlayer < 4; iPlayer++) {
         APlayerEntity *pPlayer = pGame->m_apPlayers[iPlayer];
         if (pPlayer != TNULL && pPlayer->Unk7F080388()) {
@@ -379,10 +375,10 @@ TBOOL APlayerSchedule::Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget
     for (TINT i = 0; i < oItems.Count(); i++) {
         ANTWorldEntity *pEntity = *oItems.Get(i);
         pEntity->m_oComponents.m_pMotor->Unk17(vForward);
-        TVector4 vPosition = pEntity->Unk7F0847A8();
         TFLOAT fDistance = 0.0f;
+        TVector4 vPosition = pEntity->Unk7F0847A8();
         TVector4 vExtents = *pEntity->Unk7F084640();
-        vExtents.Multiply(1.1f);
+        vExtents *= 1.1f;
         do {
             fDistance += 0.1f;
             vTest = vPosition + vForward * fDistance;

@@ -9,10 +9,9 @@
 // functions are in src/game/APlayerSchedule.cpp.
 class TUnk7F0B475CList {
 public:
-    void AddImpl(ANTWorldEntity **a_ppEntity);
     // Adds a_rpEntity; an APlayerEntity * passed here becomes a temporary
     // ANTWorldEntity * (APlayerSchedule::Unk7F0B4350).
-    void Add(ANTWorldEntity *const &a_rpEntity) { AddImpl(const_cast<ANTWorldEntity **>(&a_rpEntity)); }
+    void Add(ANTWorldEntity *const &a_rpEntity);
     TINT Count() const;
     ANTWorldEntity **Get(TINT a_iIndex);
 
