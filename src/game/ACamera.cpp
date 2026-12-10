@@ -529,7 +529,7 @@ inline void ACamera::RotateAroundRight(TFLOAT a_fRotation, TFLOAT a_fLimit)
         TQuaternion::RotateVector(vDir, oQuat, s_oCameraDirection);
     } else if (!(fDot >= a_fLimit + -1.0f)) {
         TVector4 vDown = s_oCameraDirection;
-        vDown.Negate3();
+        vDown.Negate3(vDown);
         oQuat.SetRotation(vAxis.AsVector3(), Unk7F311134(fLimit));
         TQuaternion::RotateVector(vDir, oQuat, vDown);
     }

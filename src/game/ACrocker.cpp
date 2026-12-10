@@ -558,7 +558,7 @@ void ACrocker::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         vTarget.y = 0.0f;
         vTarget.NormaliseXZ();
         TVector4 vLeft = Unk7F083F24().AsBasisVector4(BASISVECTOR_RIGHT);
-        vLeft.Negate3();
+        vLeft.Negate3(vLeft);
         if (!(vTarget.Unk7F299154(vLeft) >= 0.0f))
             m_iUnk414 = 2;
         else

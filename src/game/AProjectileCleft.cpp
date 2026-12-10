@@ -121,7 +121,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
     m_fUnk48 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE0, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE4);
 
     if (bHit == TTRUE) {
-        vDelta.Negate3();
+        vDelta.Negate3(vDelta);
         TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBC74(vHit, vNormal, vDelta);
     } else {
         Unk06();

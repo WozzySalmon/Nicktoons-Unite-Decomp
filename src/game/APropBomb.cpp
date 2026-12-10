@@ -231,7 +231,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = 3.0f;
         if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, m_pUnk20, &vStart, &vPos, &vNormal) == 1) {
             if (!(TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
-                vNormal.Negate3();
+                vNormal.Negate3(vNormal);
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
                 TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
