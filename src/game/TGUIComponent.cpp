@@ -46,19 +46,14 @@ TGUIComponentInfo::~TGUIComponentInfo()
 
 void TGUIComponentInfo::Clear()
 {
-    if (IsLinked()) {
+    if (IsLinked() == TTRUE)
         GetList()->Remove(static_cast<TGUIComponentInfo *>(this));
-    }
 
-    m_strComponentName = TPString8();
-    m_strComponentLabel = TPString8();
+    m_strComponentName = TPString8(TNULL);
+    m_strComponentLabel = TPString8(TNULL);
     m_pClass = TNULL;
 
-    delete[] m_aElementNames.m_pData;
-
-    m_aElementNames.m_iNumElements = 0;
-    m_aElementNames.m_pData = TNULL;
-    m_aElementNames.m_iNumAllocElements = 0;
+    m_aElementNames.FreeData();
 }
 
 void TGUIComponentInfo::SetComponentName(const TPString8 &a_rcName)
@@ -164,7 +159,7 @@ TBOOL TGUIComponent::Deserialise(const PProperties *a_pProperties, TGUIStyle *a_
     }
 
     for (TINT i = 0; i < Function_NUMOF; i++) {
-        pValue = a_pProperties->GetOptionalProperty(str_function.m_oString, ms_saFunctionName[i].m_oString, PPropertyValue::TYPE_PROPS);
+        pValue = a_pProperties->GetOptionalProperty(str_function.m_oString, ms_saFunctionName.m_aStrings[i].m_oString, PPropertyValue::TYPE_PROPS);
         if (pValue) {
             PProperties *pFuncProps = pValue->GetProperties();
             const PPropertyValue *pType = pFuncProps->GetOptionalProperty(str_type.m_oString, PPropertyValue::TYPE_TPSTRING8);
@@ -252,7 +247,7 @@ TBOOL TGUIComponent::Serialise(PProperties *a_pProperties, TGUIStyle *a_pStyle)
             PProperties *pFuncProps = new PProperties();
 
             oValue = PPropertyValue(pFuncProps);
-            a_pProperties->AddProperty(str_function.m_oString, ms_saFunctionName[i].m_oString, oValue);
+            a_pProperties->AddProperty(str_function.m_oString, ms_saFunctionName.m_aStrings[i].m_oString, oValue);
 
             TClass *pClass = pFunction->GetClass();
             TString8 strName(pClass->GetName(), TNULL);
@@ -359,10 +354,7 @@ const TCHAR *const TGUIComponent::ms_csaFunctionNameStr[TGUIComponent::Function_
 TClass TGUIComponent::ms_oClass("TGUIComponent", &TObject::ms_oClass, TGUIComponent::CreateTObject, TGUIComponent::CreateTObjectInPlace,
                                 TGUIComponent::InitialiseClass, TGUIComponent::DeinitialiseClass, 0x10000, sizeof(TGUIComponent), 1);
 
-TPString8Static TGUIComponent::ms_saFunctionName[TGUIComponent::Function_NUMOF] = {
-    TGUIComponent::ms_csaFunctionNameStr[0],
-    TGUIComponent::ms_csaFunctionNameStr[1],
-};
+TPString8StaticArray<TGUIComponent::Function_NUMOF> TGUIComponent::ms_saFunctionName(TGUIComponent::ms_csaFunctionNameStr);
 
 TPString8Static TGUIComponent::str_states("states");
 TPString8Static TGUIComponent::str_state("state");

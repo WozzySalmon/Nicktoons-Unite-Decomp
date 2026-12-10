@@ -53,7 +53,7 @@ public:
 
     void CopyElements(TGUIElement *a_pDestination, const TGUIElement *a_pSource, TINT a_iCount);
 
-    static TPString8Static ms_saFunctionName[Function_NUMOF];
+    static TPString8StaticArray<Function_NUMOF> ms_saFunctionName;
     static const TCHAR *const ms_csaFunctionNameStr[Function_NUMOF];
 
     static TPString8Static str_states;
