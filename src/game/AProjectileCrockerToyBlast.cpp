@@ -18,12 +18,8 @@ extern TINT lbl_80198068 __asm__("lbl_80198068");
 TDEFINE_CLASS(AProjectileCrockerToyBlast, AProjectile, 0x10000, 16);
 
 AProjectileCrockerToyBlast::AProjectileCrockerToyBlast()
-    : AProjectile(0x1C)
+    : AProjectile(0x1C), m_iUnk40(0), m_pUnk44(TNULL), m_fUnkA4(0.01f), m_fUnkA8(0.75f)
 {
-    m_iUnk40 = 0;
-    m_pUnk44 = TNULL;
-    m_fUnkA4 = 0.01f;
-    m_fUnkA8 = 0.75f;
 }
 
 AProjectileCrockerToyBlast::~AProjectileCrockerToyBlast()
@@ -232,14 +228,10 @@ void AProjectileCrockerToyBlast::Unk7F171D3C(const TVector4 &a_rTarget)
 
 void AProjectileCrockerToyBlast::Unk7F171DA8(TFLOAT a_fDeltaTime)
 {
-    m_fUnkA4 += a_fDeltaTime * 8.0f;
-    {
-        AModelInstance *pModel = m_pUnkA0;
-        pModel->m_vUnk20.x = m_fUnkA4;
-        pModel->m_vUnk20.y = 1.0f;
-        pModel->m_vUnk20.z = 1.0f;
-        pModel->m_vUnk20.w = 1.0f;
-    }
+    TFLOAT fA4 = m_fUnkA4;
+    fA4 += a_fDeltaTime * 8.0f;
+    m_fUnkA4 = fA4;
+    m_pUnkA0->m_vUnk20.Set(fA4, fA4, fA4, 1.0f);
     m_fUnkA8 -= a_fDeltaTime;
     if (!(m_fUnkA8 >= 0.0f))
         m_fUnkA8 = 0.0f;
