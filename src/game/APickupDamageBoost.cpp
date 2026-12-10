@@ -25,7 +25,7 @@ APickupDamageBoost::APickupDamageBoost()
         TString8 oName2("damageboostrays");
         m_aUnk250[i].Unk7F149F30(
             oName, oName2, lbl_801984D0 * 0.1f, lbl_801984D0 * -0.12f,
-            (TFLOAT)(i + 1) * (1.0f / 3.0f));
+            (TFLOAT)i * (1.0f / 3.0f));
     }
 
     m_uiUnk15C = 9;
