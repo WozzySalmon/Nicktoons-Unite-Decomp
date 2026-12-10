@@ -29,13 +29,9 @@ TUnk7F1F1AF4::~TUnk7F1F1AF4()
 {
     if (m_pUnk40 != TNULL) {
         TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
-        TNodeList<AParticle>::Iterator it = TNULL;
-        TNodeList<AParticle>::Iterator itEnd = pList->End();
-        it = pList->Begin();
-        do {
+        TNodeList<AParticle>::Iterator it;
+        for (it = pList->Begin(); it != pList->End(); it++)
             it->m_iUnk6C = 0;
-            it++;
-        } while (it != itEnd);
     }
     if (m_pUnk44) {
         delete[] m_pUnk44;
@@ -75,29 +71,21 @@ void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, vo
 void TUnk7F1F1AF4::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
 {
     TUnk7F1ED53C::Unk7F1EDCD8(a_fDeltaTime);
-    AParticleEmitter *pEffectList = m_pUnk40;
-    if (pEffectList != TNULL) {
-        AParticleSystemGeneric *pEffect = pEffectList->m_pUnkC->m_pUnk0;
+    if (m_pUnk40 != TNULL) {
+        AParticleSystemGeneric *pEffect = m_pUnk40->m_pUnkC->m_pUnk0;
         if (m_iUnk48 == 0 && pEffect->m_pEmitter->Unk7F233E20() == 0) {
-            TNodeList<AParticle> *pList = &pEffectList->m_oParticleList;
-            TNodeList<AParticle>::Iterator it = pList->Begin();
-            TNodeList<AParticle>::Iterator itEnd = pList->End();
-            while (it != itEnd) {
+            TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
+            TNodeList<AParticle>::Iterator it;
+            for (it = pList->Begin(); it != pList->End(); it++)
                 it->m_iUnk6C = 0;
-                it++;
-            }
             pEffect->Unk7F22CF78();
             m_pUnk40 = TNULL;
         } else {
-            TNodeList<AParticle> *pList = &pEffectList->m_oParticleList;
-            TNodeList<AParticle>::Iterator it = pList->Begin();
-            TNodeList<AParticle>::Iterator itEnd = pList->End();
+            TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
             TINT j = 0;
-            while (it != itEnd) {
-                it->m_iUnk6C = (TINT)&m_pUnk44[j];
-                it++;
-                j++;
-            }
+            TNodeList<AParticle>::Iterator it;
+            for (it = pList->Begin(); it != pList->End(); it++, j++)
+                it->m_iUnk6C = j * sizeof(TUnk7F1F1AF4Record) + (TINT)m_pUnk44;
             m_pUnk40->Unk7F233FCC();
         }
     }
