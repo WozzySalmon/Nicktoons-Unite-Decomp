@@ -363,6 +363,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   result before storing any of it (stores bunched at the end), compute into
   locals first, then store: writing the members one by one makes GCC store
   each as soon as it is ready (it can't rule out aliasing with the input).
+- **Loads before every store: an inline setter.** When the original loads
+  all the values (members of `this`, a pointer reloaded after an earlier
+  store) before the first of a group of stores through another pointer, the
+  group was probably one inline call with those values as arguments: the
+  arguments are evaluated before the body's stores. `pModel->SetUnk20(m_fA4)`
+  instead of `pModel->m_vUnk20.Set(m_fA4, m_fA4, m_fA4, 1.0f)` matched
+  AProjectileCrockerToyBlast::Unk05, and one `SetUp(owner, i84, pB0)` on the
+  projectile matched both AWeaponFlareGun and AProjectileFlare.
 - **`mr r9, r3` at the start:** A function returning `*this` (`T &f()`)
   copies `this` out of `r3` even if it never calls anything.
 - **Switch trees and explicit cases:** cases that only `return` the default's
