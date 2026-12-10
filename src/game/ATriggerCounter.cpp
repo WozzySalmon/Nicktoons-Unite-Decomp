@@ -43,11 +43,10 @@ void ATriggerCounter::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069CC4(m_bShowCounterHud, "ShowCounterHud");
     TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("StartTargets");
     if (pProperty && pProperty->m_iUnk08 == 7) {
-        TINT iCount = 0;
         const TCHAR **pNames = pProperty->m_pUnk10;
-        TString8 *pTarget = m_aStartTargets;
+        TINT iCount = 0;
         while (iCount < pProperty->m_iUnk0C && iCount + 1 <= 0x20) {
-            *pTarget++ = *pNames++;
+            m_aStartTargets[iCount] = pNames[iCount];
             iCount++;
         }
     }
