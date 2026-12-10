@@ -301,7 +301,13 @@ void ABINKMoviePlayer::StopMovie()
 void ABINKMoviePlayer::PauseMovie(TBOOL a_bPause)
 {
     if (a_bPause != m_bIsPaused) {
-        BinkPause(m_hBink, a_bPause != TFALSE);
+        HBINK hBink = m_hBink;
+        TBOOL bPause;
+        if (a_bPause)
+            bPause = TTRUE;
+        else
+            bPause = TFALSE;
+        BinkPause(hBink, bPause);
         m_bIsPaused = a_bPause;
     }
 }
