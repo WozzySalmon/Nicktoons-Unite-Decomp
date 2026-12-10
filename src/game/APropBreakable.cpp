@@ -159,7 +159,7 @@ void APropBreakable::Unk96()
 
     Unk7F08461C(0);
     TVector4 vDir = TVector4::VEC_ZERO;
-    TVector4 vPos = m_vTranslation;
+    TVector4 vPos = GetTranslation();
     if (m_str258.GetString8().Length() != 0)
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_str258, vPos, TVector4::VEC_NEGY, TTRUE);
 
