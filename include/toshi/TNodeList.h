@@ -86,6 +86,20 @@ public:
         m_iCount++;
     }
 
+    // Toshi 1.0 form (OpenJPOG's TNodeList): the root node is passed by
+    // reference, so the insert-before address is the list's own address.
+    void InsertBefore(TNode &a_rInsertBefore, TNode &a_rNode)
+    {
+        T *pInsertBefore = static_cast<T *>(&a_rInsertBefore);
+        T *pNode = static_cast<T *>(&a_rNode);
+        pNode->SetList(this);
+        pNode->m_pNext = pInsertBefore;
+        pNode->m_pPrev = pInsertBefore->m_pPrev;
+        pNode->m_pPrev->m_pNext = pNode;
+        pInsertBefore->m_pPrev = pNode;
+        m_iCount++;
+    }
+
     // m_pNext is reset through the node itself (TNode &), m_pPrev through T:
     // with the node not at the start of T, the original's store of m_pNext
     // uses the node's address (TInputInterface::ReleaseAllDevices).
@@ -159,6 +173,7 @@ public:
 
     void InsertHead(T *a_pNode) { InsertAfter(End(), a_pNode); }
     void InsertTail(T *a_pNode) { InsertBefore(End(), a_pNode); }
+    void InsertTail(T &a_rNode) { InsertBefore(m_oRoot, a_rNode); }
 
     // Compares as nodes: with the node not at the start of T, GCC checks the
     // T pointer for TNULL before converting it (TKernelInterface's destructor).

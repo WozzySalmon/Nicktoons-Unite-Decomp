@@ -99,7 +99,7 @@ TGUIStyleRootComponent &TGUIStyleRootComponent::operator=(const TGUIStyleRootCom
     TNodeList<TGUIStyleState>::Iterator it = a_rcOther.m_oStates.Begin();
     TNodeList<TGUIStyleState>::Iterator end = a_rcOther.m_oStates.End();
     for (; it != end; it++)
-        m_oStates.InsertTail(it->Clone());
+        m_oStates.InsertTail(*it->Clone());
     return *this;
 }
 
