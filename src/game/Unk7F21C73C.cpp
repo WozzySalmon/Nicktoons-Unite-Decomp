@@ -354,10 +354,11 @@ AParticleSystemGeneric *TUnk7F21D4E8::Unk7F21D4E8(const TPString8 &a_rName, cons
 {
     const TCHAR *szType = "ParticleSystemType";
     TUnkFxObjC *pObj = Unk7F21D3C0(szType, (const TCHAR *)*(const TString8 *)a_rName);
-    if (pObj == TNULL)
+    if (!pObj)
         return TNULL;
+    AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)pObj;
     AParticleSystemCreateData oData(a_rcPosition, a_rcDirection, a_bUnk);
-    AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)((TUINT8 *)pObj + 0x30);
+    pSystem = (AParticleSystemGeneric *)((TUINT8 *)pSystem + 0x30);
     pSystem->Restart(oData);
     return pSystem;
 }
@@ -426,16 +427,16 @@ TUnkFxObjC *TUnk7F21D4E8::Unk7F21D3C0(const TCHAR *a_szName, const TCHAR *a_szPa
     TUnkFxNodeB *pB = Unk7F21D160(a_szName);
     if (pB && pB->m_oListC.Count() > 0) {
         TUnkFxNodeC *pC = pB->m_oListC.RemoveHead();
-        if (pC) {
-            pC->m_pObj->V11();
-            if (a_szPart) {
-                TUnkFxNodeE *pE = pB->FindE(a_szPart);
-                if (pE)
-                    pC->m_pObj->V19(pE);
-            }
-            m_oListC34.InsertTail(pC);
-            return pC->m_pObj;
+        if (!pC)
+            return TNULL;
+        pC->m_pObj->V11();
+        if (a_szPart) {
+            TUnkFxNodeE *pE = pB->FindE(a_szPart);
+            if (pE)
+                pC->m_pObj->V19(pE);
         }
+        m_oListC34.InsertTail(pC);
+        return pC->m_pObj;
     }
     return TNULL;
 }
