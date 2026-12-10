@@ -9,6 +9,7 @@
 
 class TFile;
 class TModelInstance;
+class TResource;
 class TSkeleton;
 class TSkeletonInstance;
 class TTRB;
@@ -127,6 +128,10 @@ struct TModelLOD {
         iNumMeshes = 0;
         ppMeshes = TNULL;
     }
+
+    // The resource interface of mesh a_iIndex (a mesh is a render resource;
+    // the terrain callback destroys the meshes through it).
+    TResource *GetMeshResource(TINT a_iIndex) { return (TResource *)ppMeshes[a_iIndex]; }
 
     TFLOAT m_aBoundingSphere[4]; // 0x0: the centre and the radius
     TINT iNumMeshes;             // 0x10

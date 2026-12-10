@@ -10,6 +10,8 @@
 #include "game/Unk7F28E5DC.h"
 #include "game/TUnk801958E8.h"
 #include "toshi/T2DList.h"
+#include "toshi/TSkeleton.h"
+#include "toshi/TModel.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TStringManager.h"
 
@@ -36,23 +38,26 @@ inline ATerrainSection::ATerrainSection(TUnk7F0674F8 *a_pEntity, TINT a_iMode)
 
 TDEFINE_CLASS(ATerrainSection, TObject, 0x10000, 16);
 
-// The callback registered on each model instance: it updates the skeleton,
-// picks the current render context's skeleton and refreshes its meshes.
-void Unk7F045D98(TUnk7F0674F8 *a_pEntity)
+// The pre-render callback of the terrain models: it updates the skeleton,
+// makes it the current render context's skeleton and destroys the meshes of
+// the instance's current LOD.
+static TINT s_iInitialised __asm__("lbl_801972F4");
+static TVector4 s_oDefaultSkinColour __asm__("lbl_800E8F70");
+
+void Unk7F045D98(TModelInstance *a_pInstance)
 {
-    static TINT s_iInitialised __asm__("lbl_801972F4");
-    static TVector4 s_oDefaultSkinColour __asm__("lbl_800E8F70");
-    TUnk7F2A2D4C *pSkeleton = a_pEntity->m_pSkeleton04;
+    TModel *pModel = a_pInstance->m_pModel;
+    TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
     pSkeleton->UpdateState();
     TRenderInterface::GetSingleton()->GetCurrentContext()->m_pCurrentSkeletonInstance = pSkeleton;
-    TResource **pMeshes = a_pEntity->m_apMeshes18;
+    TModelLOD *pLOD = &pModel->m_LODs[a_pInstance->m_iCurrentLOD];
     if (s_iInitialised == 0) {
         s_iInitialised = 1;
         s_oDefaultSkinColour.Set(1.0f, 1.0f, 1.0f, 1.0f);
     }
     ASkinShader::GetSingleton()->m_vUnk20 = s_oDefaultSkinColour;
-    for (TINT i = 0; i < a_pEntity->m_iMeshIndex14; i++)
-        pMeshes[i]->DestroyResource();
+    for (TINT i = 0; i < pLOD->iNumMeshes; i++)
+        pLOD->GetMeshResource(i)->DestroyResource();
 }
 
 ATerrainInterface::ATerrainInterface()
