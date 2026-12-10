@@ -354,12 +354,12 @@ void ASpriteShader::Unk7F04B5A8(const TVector2 &a_rFrom, const TVector2 &a_rTo, 
 
 void ASpriteShader::Unk7F04B6F8(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ)
 {
-    const TVector2 *pMin = &a_rMin;
-    const TVector2 *pMax = &a_rMax;
-    TFLOAT fMinY = pMin->y, fMinX = pMin->x;
-    TFLOAT fMaxY = pMax->y, fMaxX = pMax->x;
     ASpriteMaterial *pOldMaterial = m_pMaterial;
     SetMaterial(m_pLineMaterial);
+    TFLOAT fMinX = a_rMin.x;
+    TFLOAT fMinY = a_rMin.y;
+    TFLOAT fMaxX = a_rMax.x;
+    TFLOAT fMaxY = a_rMax.y;
     Unk7F04B8B8(fMinX, fMinY, fMaxX, fMinY, a_fZ);
     Unk7F04B8B8(fMaxX, fMinY, fMaxX, fMaxY, a_fZ);
     Unk7F04B8B8(fMaxX, fMaxY, fMinX, fMaxY, a_fZ);
