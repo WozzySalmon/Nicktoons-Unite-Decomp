@@ -12,21 +12,13 @@
 #include "game/APlayerBehaviour.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
-extern const TCHAR *lbl_80195DC8 __asm__("lbl_80195DC8");
-extern const TCHAR *lbl_80195DCC __asm__("lbl_80195DCC");
-extern TFLOAT lbl_80195DD0 __asm__("lbl_80195DD0");
-extern TFLOAT lbl_80195DD4 __asm__("lbl_80195DD4");
 
 TDEFINE_CLASS(ASBL1BoulderChaseState, AMiniGameState, 0, 4);
 
-// The vector's Clear destroys the curve through its virtual destructor.
+// The vector's Clear destroys the curve through its virtual destructor
+// (defined at the end of the file, where the original has it).
 template <>
-void T2DynamicVector<TUnk7F2015DC>::Clear()
-{
-    for (TINT i = 0; i < m_iNumElements; i++)
-        ((TUnk7F2015DC *)m_poElements + i)->m_oCurve.~TUnk7F28ED54();
-    m_iNumElements = 0;
-}
+void T2DynamicVector<TUnk7F2015DC>::Clear();
 
 ASBL1BoulderChaseState::ASBL1BoulderChaseState()
     : m_vecCameras(&lbl_80197624, 0x20, 0x20), m_vecTargets(&lbl_80197624, 0x20, 0x20),
@@ -87,6 +79,10 @@ void ASBL1BoulderChaseState::OnInsertion()
     Unk7F200D44("BoulderCamTarget0", &m_vecTargets);
     TUnk80195960::ms_pSingleton->Unk7F070FF4(5);
 
+    // Each player's start and end entities are "Bstart<N>" and "Bend<N>".
+    static const TCHAR *s_szStartPrefix = "Bstart";
+    static const TCHAR *s_szTargetPrefix = "Bend";
+
     TUnk80195D14 *pSingleton = TUnk80195D14::ms_pSingleton;
     TString8 strStart, strTarget;
 
@@ -95,8 +91,8 @@ void ASBL1BoulderChaseState::OnInsertion()
         if (pPlayer == TNULL)
             continue;
 
-        strStart.Format("%s%d", lbl_80195DC8, i + 1);
-        strTarget.Format("%s%d", lbl_80195DCC, i + 1);
+        strStart.Format("%s%d", s_szStartPrefix, i + 1);
+        strTarget.Format("%s%d", s_szTargetPrefix, i + 1);
 
         ANTWorldEntity *pStart = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), strStart.m_pBuffer));
         ANTWorldEntity *pTarget = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), strTarget.m_pBuffer));
@@ -137,7 +133,9 @@ TBOOL ASBL1BoulderChaseState::Unk27(TFLOAT a_fDeltaTime)
 
 TBOOL ASBL1BoulderChaseState::Unk7F201378(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fLimit = lbl_80195DD0 * a_fDeltaTime;
+    static TFLOAT s_fUnkLimit = 2.5f;
+    static TFLOAT s_fUnkSpeed = 0.005f;
+    TFLOAT fLimit = s_fUnkLimit * a_fDeltaTime;
     TFLOAT fDistance = 0.0f;
     TUnk7F28ED54 *pCurve = &m_vecCameras[m_iUnk8C].m_oCurve;
     TVector4 vStart;
@@ -146,7 +144,7 @@ TBOOL ASBL1BoulderChaseState::Unk7F201378(TFLOAT a_fDeltaTime)
 
     do {
         vStart = pCurve->GetPoint(m_fUnk90);
-        TFLOAT fNext = m_fUnk90 + a_fDeltaTime * lbl_80195DD4;
+        TFLOAT fNext = m_fUnk90 + a_fDeltaTime * s_fUnkSpeed;
         m_fUnk90 = fNext;
 
         if (fNext <= 1.0f) {
@@ -171,4 +169,13 @@ TBOOL ASBL1BoulderChaseState::Unk7F201378(TFLOAT a_fDeltaTime)
         m_fUnk94 = 0.1f;
     }
     return TTRUE;
+}
+
+// The vector's Clear destroys the curve through its virtual destructor.
+template <>
+void T2DynamicVector<TUnk7F2015DC>::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        ((TUnk7F2015DC *)m_poElements + i)->m_oCurve.~TUnk7F28ED54();
+    m_iNumElements = 0;
 }

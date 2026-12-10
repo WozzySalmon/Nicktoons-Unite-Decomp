@@ -3567,6 +3567,7 @@ game/ASBL1BoulderChaseState.cpp:
 	.dtors      start:0x7F3158C0 end:0x7F3158C4
 	.rodata     start:0x800A2940 end:0x800A2B28
 	.bss        start:0x8012D4D8 end:0x8012D508
+	.sdata      start:0x80195DC8 end:0x80195DD8
 
 game/ASBL1RebelFindingState.cpp:
 	.vmtext     start:0x7F2017A8 end:0x7F201FD8
