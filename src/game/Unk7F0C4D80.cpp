@@ -5,8 +5,8 @@
 
 #include <new>
 #include "game/TUnk7F0C4D80.h"
-#include "game/AEnemy.h"
 #include "game/AAnimatableObject.h"
+#include "game/AEnemy.h"
 #include "game/AMotorComponent.h"
 #include "toshi/TUtil.h"
 
