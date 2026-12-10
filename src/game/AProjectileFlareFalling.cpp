@@ -94,19 +94,13 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     }
 
     if (m_iUnk6C != 0 && m_pUnk44) {
-        TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-        TFLOAT fMin = 0.75f;
-        TFLOAT fMax = 1.25f;
-        m_pUnk44->m_fUnk5C = (fMin + (fMax - fMin) * pRandom->GetFloat()) *
+        m_pUnk44->m_fUnk5C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.75f, 1.25f) *
                              0.25f * m_fUnk58 * 1.5625f;
     }
 
-    m_fUnk34 += a_fDeltaTime * 4.0f;
     m_iUnk6C ^= 1;
-
-    TVector4 vDirection = m_vUnk20 * -4.0f;
-    TVector4 vOffset = vDirection * a_fDeltaTime;
-    m_vUnk20.Add(vOffset);
+    m_vUnk20.y += a_fDeltaTime * 4.0f;
+    m_vUnk20.Add(m_vUnk20 * -4.0f * a_fDeltaTime);
 
     TVector4 vOld(m_vUnk10);
     AProjectile::Unk03(a_fDeltaTime);
@@ -117,7 +111,7 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
 
     if (TUnk801958E8::ms_pSingleton->Unk7F063D0C(vOld, vDelta, fMagnitude, TNULL, TNULL, 8, 0x41, 0x27) != TNULL) {
         m_vUnk20 = TVector4::VEC_ZERO;
-        m_vUnk10 = TVector4::VEC_ZERO;
+        m_vUnk10 = vOld;
         Unk06();
         return;
     }
