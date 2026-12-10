@@ -20,9 +20,16 @@ public:
     // Attaches the projectile to the thrower's bone (as
     // AProjectileFleabotBossBomb::SetBone).
     void SetBone(TINT a_iBone) { m_iUnk50 = 1; m_iUnk54 = a_iBone; }
-    // Sets the firing entity and the weapon's 0x10 value (AWeaponFlareGun
-    // reads both before storing either, as an inline call does).
-    void SetOwner(void *a_pOwner, TINT a_iUnk) { m_pUnk40 = a_pOwner; m_iUnk84 = a_iUnk; }
+    // Sets up a flare: the firing entity, the weapon's 0x10 value and the
+    // flare's effect (AWeaponFlareGun and AProjectileFlare::Unk7F1802D0 both
+    // read every argument before the first store, as an inline call does).
+    void SetUp(void *a_pOwner, TINT a_iUnk84, void *a_pUnkB0)
+    {
+        m_pUnk40 = a_pOwner;
+        m_iUnk84 = a_iUnk84;
+        m_pUnkB0 = a_pUnkB0;
+        m_bUnkB4 = TFALSE;
+    }
 
     TUINT8 m_aUnk00[0x8];  // 0x0..0x7
     AProjectile *m_pUnk08; // 0x8: the projectile whose Unk06 the owner calls

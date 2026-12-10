@@ -70,9 +70,7 @@ void AWeaponFlareGun::Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *
     TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xB, vPosition, vDirection);
     if (pProjectile != TNULL) {
         void *pEffect = (void *)TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xA), 0xA);
-        pProjectile->SetOwner(m_pEntity, m_iUnk10);
-        pProjectile->m_pUnkB0 = pEffect;
-        pProjectile->m_bUnkB4 = TFALSE;
+        pProjectile->SetUp(m_pEntity, m_iUnk10, pEffect);
         if (a_pOffset) {
             pProjectile->m_vUnkC0 = *a_pOffset;
             pProjectile->m_bUnkB4 = TTRUE;

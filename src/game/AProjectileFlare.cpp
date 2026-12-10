@@ -175,10 +175,7 @@ void AProjectileFlare::Unk7F1802D0()
         for (TINT i = 0; i < 3; i++) {
             TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xB, m_vUnk10, aDirs[i]);
             if (pProjectile) {
-                pProjectile->m_pUnk40 = m_pUnk40;
-                pProjectile->m_pUnkB0 = (void *)m_iUnkB0;
-                pProjectile->m_bUnkB4 = 0;
-                pProjectile->m_iUnk84 = 0;
+                pProjectile->SetUp(m_pUnk40, 0, (void *)m_iUnkB0);
             }
         }
     }
