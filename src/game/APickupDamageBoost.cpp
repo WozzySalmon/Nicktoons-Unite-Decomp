@@ -39,15 +39,14 @@ void APickupDamageBoost::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
 
     APickupSmall::Unk7F082B5C(a_fDeltaTime);
-    TMatrix44 &m = m_mUnk3D0;
-    TVector4 &v = m_vTranslation;
-    m.Unk7F2932B8(a_fDeltaTime * 3.0f);
-    m.GetTranslation() = v;
-    TMatrix44 oMatrix = m;
-    for (TINT i = 0; i <= 2; i++)
+    m_mUnk3D0.Unk7F2932B8(a_fDeltaTime * 3.0f);
+    m_mUnk3D0.GetTranslation() = m_vTranslation;
+    for (TINT i = 0; i <= 2; i++) {
+        TMatrix44 oMatrix = m_mUnk3D0;
         m_aUnk250[i].Unk7F14A250(oMatrix, a_fDeltaTime);
+    }
     if (m_pUnk410)
-        m_pUnk410->m_vPosition = v;
+        m_pUnk410->m_vPosition = m_vTranslation;
 }
 
 void APickupDamageBoost::Unk7F1428AC()
@@ -82,9 +81,10 @@ void APickupDamageBoost::Unk7F084118(const TVector4 &a_rcPosition)
 {
     APickupSphere::Unk7F084118(a_rcPosition);
     m_mUnk3D0.GetTranslation() = m_vTranslation;
-    TMatrix44 oMatrix = m_mUnk3D0;
-    for (TINT i = 0; i <= 2; i++)
+    for (TINT i = 0; i <= 2; i++) {
+        TMatrix44 oMatrix = m_mUnk3D0;
         m_aUnk250[i].Unk7F14A35C(oMatrix);
+    }
     if (m_pUnk410)
         m_pUnk410->m_vPosition = m_vTranslation;
 }
