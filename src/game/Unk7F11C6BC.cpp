@@ -257,16 +257,15 @@ void AAbilityPod::Unk7F11EE58()
 
 void AAbilityPod::Unk7F11FAC4(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk)
 {
-    TRef<ANamedAnimationSet> oSet(a_pAnim->m_oUnk18.m_pNamedAnimationSet);
+    ANamedAnimationSet *pSet = a_pAnim->m_oUnk18.GetNamedAnimationSet();
     TUnk7F022F6C *pAnimation = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = a_iUnk;
 
-    TRef<AModelInstance> oModel(a_pAnim->GetModelInstance());
-    pAnimation->Unk7F02322C(a_pName, oModel->Unk7F05BBAC(), oVec);
-    oSet->Unk7F023B34(pAnimation);
+    pAnimation->Unk7F02322C(a_pName, a_pAnim->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->Unk7F023B34(pAnimation);
 }
 
 AAnimatableObject *AAbilityPod::Unk7F11FC60(TPString8 *a_pName)
@@ -392,31 +391,16 @@ void AAbilityPod::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 void AAbilityPod::Unk7F084654()
 {
     TVector4 v;
-    {
-        AModelInstance *pModel = m_pAnimD0->GetModelInstance();
-        TRef<AModelInstance> oModel;
-        oModel = pModel;
-        oModel->Unk7F05BF24();
-    }
+    m_pAnimD0->GetModelRef()->Unk7F05BF24Out(v);
     m_vUnk1A0 = v;
-    v.w -= 0.006f;
+    v.y -= 0.006f;
     m_oUnk1D0.Unk7F1E1F70(v);
-    v.w -= 0.13f;
-    {
-        TRef<AModelInstance> oModel(m_pAnim1BC->GetModelInstance());
-        oModel->Unk7F05BEC0(v);
-    }
+    v.y -= 0.13f;
+    m_pAnim1BC->GetModelRef()->Unk7F05BEC0(v);
     m_pModel1C0->Unk7F05BEC0(v);
-    TINT iBone;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        iBone = oModel->Unk7F05C1C0(s_strAbilityTop.m_oString.GetString8());
-    }
+    TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(*s_strAbilityTop.m_oString);
     TMatrix44 m;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        oModel->Unk7F05C25C(iBone, m);
-    }
+    m_pAnimD0->GetModelRef()->Unk7F05C25C(iBone, m);
     m.RotateX(-lbl_801984CC);
     m_pModel1C4->Unk7F05BBDC(m);
     m_pModel1C8->Unk7F05BBDC(m);
