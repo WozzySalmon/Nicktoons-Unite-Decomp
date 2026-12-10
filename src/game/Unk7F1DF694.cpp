@@ -59,8 +59,8 @@ TUnk7F1DF694::TUnk7F1DF694()
 {
     m_pEmitter = TNULL;
     m_iOn = 1;
-    TUnk7F1DF694Slot *pSlot = m_aSlots;
-    for (TINT i = 0; i < 4; i++, pSlot++) {
+    for (TINT i = 0; i < 4; i++) {
+        TUnk7F1DF694Slot *pSlot = &m_aSlots[i];
         pSlot->m_pEntity = TNULL;
         pSlot->m_pParticle = TNULL;
     }

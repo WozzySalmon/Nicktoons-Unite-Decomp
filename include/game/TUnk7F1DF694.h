@@ -21,7 +21,7 @@ struct TUnk7F1DF694Slot {
 // TUnk80195D14's destructor inlines it.
 class TUnk7F1DF694 {
 public:
-    TUnk7F1DF694() __asm__("fn_7F1DF694");
+    TUnk7F1DF694();
     virtual ~TUnk7F1DF694() {}
     void Unk7F1DF6DC(AParticle *a_pParticle, TINT a_iCharacter);
     void Unk7F1DF754(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_iCharacter);
