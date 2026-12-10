@@ -6,6 +6,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AInGameMainMenuState.h"
+#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F1CAEC0.h"
 #include "game/TUnk7F1CBB30.h"
 #include "game/TUnk7F1CEA3C.h"

@@ -3,6 +3,7 @@
 
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F1C84DC.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"

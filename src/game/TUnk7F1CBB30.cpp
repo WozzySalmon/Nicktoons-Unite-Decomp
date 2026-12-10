@@ -1,0 +1,465 @@
+// Unit 0x7F1CBA30-0x7F1CD46C: TUnk7F1CBA30 and the options screen TUnk7F1CBB30.
+#include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/PPropertyReader.h"
+#include "toshi/TInputGCDeviceController.h"
+#include "toshi/TPString8.h"
+#include "game/TUnk7F20EFA4.h"
+#include "game/TUnk7F1CAEC0.h"
+#include "game/TUnk7F1CBB30.h"
+#include "game/TUnk7F1CEA3C.h"
+#include "game/TUnk7F2029D8.h"
+#include "game/TUnk7F1D08E0.h"
+#include "game/AApplication.h"
+#include "game/ASoundManager.h"
+#include "game/TUnk80195710.h"
+#include "game/TUnk7F1C84DC.h"
+#include "game/AInGameMainMenuState.h"
+#include "game/ANickToonsWorldState.h"
+#include "game/TUnk80195D0C.h"
+#include "game/TUnk7F20E4B0.h"
+#include "game/TUnk7F20BF94.h"
+#include "game/T2GUITextureSectionManager.h"
+#include "game/TUnk80195D14.h"
+#include "game/TUnk801956D8.h"
+#include "game/TUnk8019565C.h"
+#include "game/TUnk80195958.h"
+#include "game/TUnk80195698.h"
+#include "toshi/TMath.h"
+#include "game/AGoddardSaveState.h"
+#include "game/AWeaponGhostFist.h"
+#include "game/AWeaponUpgradeInfoState.h"
+#include "game/AWeaponUpgradeState.h"
+#include "game/AInputMapManager.h"
+#include "game/ASSeqState.h"
+#include "game/TUnk7F2AECAC.h"
+#include "game/TUnk801956C0.h"
+#include "game/TUnk801956A0.h"
+#include "game/TUnk7F02FA7C.h"
+#include "game/TUnk7F02FA7C.h"
+#include "game/AControllerRemovedState.h"
+#include "toshi/TColor.h"
+
+// --- TUnk7F1CBA30 and the options screen TUnk7F1CBB30 ---
+
+TUnk7F1CBA30::TUnk7F1CBA30(TUnk7F1CBB30 *a_pScreen)
+    : SaveLoadSKU(g_oTheApp.m_pUnk68, 1)
+{
+    m_pScreen = a_pScreen;
+}
+
+void TUnk7F1CBA30::OnRemoval()
+{
+    m_pScreen->Unk7F1CBAC8(m_iResult == 1);
+    SaveLoadSKU::OnRemoval();
+}
+
+void TUnk7F1CBB30::Unk7F1CBAC8(TINT a_iFlag)
+{
+    Unk7F1CD124(1);
+    if (a_iFlag == 1) {
+        m_iUnk08 = 3;
+    } else {
+        if (m_pState->m_pUnk58)
+            m_pState->m_pUnk58->m_uiFlags |= 1;
+        m_iUnk08 = 5;
+    }
+}
+
+TUnk7F1CBB30::TUnk7F1CBB30(AInGameMainMenuState *a_pState, TINT a_iFlag)
+    : TUnk7F1CAEC0(a_pState, 5), m_pUnk124(TNULL), m_pUnk128(TNULL), m_pUnk12C(TNULL),
+      m_pUnk130(TNULL), m_fUnk134(0.0f), m_fUnk138(0.0f), m_fUnk13C(0.0f), m_iUnk140(1), m_iUnk144(a_iFlag),
+      m_iUnk148(0), m_iUnk14C(0)
+{
+    m_iUnk08 = 5;
+    m_pSelf = this;
+    if (a_iFlag == 0)
+        Unk7F1CB8A8(4);
+}
+
+TUnk7F1CBB30::~TUnk7F1CBB30()
+{
+}
+
+void TUnk7F1CBB30::Unk01()
+{
+    TUnk8019565C34 *pLook = TUnk8019565C::ms_pSingleton->m_pUnk34;
+    TUINT32 uiColour30 = Unk7F211480Colour(pLook->m_afUnk30[0], pLook->m_afUnk30[1], pLook->m_afUnk30[2], 1.0f);
+    TUINT32 uiColour0C = Unk7F211480Colour(pLook->m_afUnk0C[0], pLook->m_afUnk0C[1], pLook->m_afUnk0C[2], 1.0f);
+    TUINT32 uiColour18 = Unk7F211480Colour(pLook->m_afUnk18[0], pLook->m_afUnk18[1], pLook->m_afUnk18[2], 1.0f);
+    TUINT32 uiColour24 = Unk7F211480Colour(pLook->m_afUnk24[0], pLook->m_afUnk24[1], pLook->m_afUnk24[2], 1.0f);
+    TUINT32 uiColour = Unk7F211480Colour(pLook->m_afColour[0], pLook->m_afColour[1], pLook->m_afColour[2], 1.0f);
+
+    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x163));
+
+    if (m_iUnk144 == 1) {
+        TUnk7F20F818 oEntry;
+        oEntry.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
+        oEntry.m_uiColour = uiColour;
+        oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x3BA);
+        oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16F);
+        oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x170);
+        oEntry.m_fUnk20 = pLook->m_fUnk3C;
+        oEntry.m_fUnk24 = pLook->m_fUnk50;
+        oEntry.m_fUnk28 = pLook->m_fUnk4C;
+        oEntry.m_fUnk18 = pLook->m_fUnk44;
+        oEntry.m_fUnk1C = pLook->m_fUnk48;
+        m_pUnk130 = m_pMenu->Unk7F20F818(oEntry, TNULL, &m_pSelf);
+    }
+
+    {
+        TUnk7F20F818 oEntry;
+        oEntry.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
+        oEntry.m_uiColour = uiColour;
+        oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x16C);
+        oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16E);
+        oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x16D);
+        oEntry.m_fUnk20 = pLook->m_fUnk3C;
+        oEntry.m_fUnk24 = pLook->m_fUnk40;
+        oEntry.m_fUnk28 = pLook->m_fUnk4C;
+        oEntry.m_fUnk18 = pLook->m_fUnk44;
+        oEntry.m_fUnk1C = pLook->m_fUnk48;
+        m_pUnk12C = m_pMenu->Unk7F20F818(oEntry, TNULL, &m_pSelf);
+
+        TUnk7F213EE8Record oRecord;
+        oRecord.m_pSection00 = Unk7F2AECAC("HighlightBarMenu");
+        oRecord.m_pSection04 = Unk7F2AECAC("scroll3");
+        oRecord.m_pSection08 = Unk7F2AECAC("scroll1");
+        oRecord.m_pSection0C = Unk7F2AECAC("scroll0");
+        oRecord.m_pSection10 = Unk7F2AECAC("scroll2");
+        oRecord.m_fUnk14 = pLook->m_fUnk4C;
+        oRecord.m_oUnk18 = uiColour0C;
+        oRecord.m_oUnk1C = uiColour18;
+        oRecord.m_oUnk20 = uiColour24;
+        oRecord.m_oUnk24 = uiColour30;
+        oRecord.m_oUnk28 = uiColour;
+        oRecord.m_fUnk2C = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk00;
+        oRecord.m_fUnk30 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk0C;
+        oRecord.m_fUnk34 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk10;
+        oRecord.m_fUnk38 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08;
+        oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x164);
+        oRecord.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        oRecord.m_fUnk44 = pLook->m_fUnk44;
+        oRecord.m_fScale = pLook->m_fUnk48;
+        m_pUnk124 = m_pMenu->Unk7F20F76C(&oRecord, TNULL, &m_pSelf);
+    }
+
+    {
+        TUnk7F213EE8Record oRecord;
+        oRecord.m_pSection00 = Unk7F2AECAC("HighlightBarMenu");
+        oRecord.m_pSection04 = Unk7F2AECAC("scroll3");
+        oRecord.m_pSection08 = Unk7F2AECAC("scroll1");
+        oRecord.m_pSection0C = Unk7F2AECAC("scroll0");
+        oRecord.m_pSection10 = Unk7F2AECAC("scroll2");
+        oRecord.m_fUnk14 = pLook->m_fUnk4C;
+        oRecord.m_oUnk18 = uiColour0C;
+        oRecord.m_oUnk1C = uiColour18;
+        oRecord.m_oUnk20 = uiColour24;
+        oRecord.m_oUnk24 = uiColour30;
+        oRecord.m_oUnk28 = uiColour;
+        oRecord.m_fUnk2C = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk04;
+        oRecord.m_fUnk30 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk0C;
+        oRecord.m_fUnk34 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk10;
+        oRecord.m_fUnk38 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08;
+        oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x165);
+        oRecord.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        oRecord.m_fUnk44 = pLook->m_fUnk44;
+        oRecord.m_fScale = pLook->m_fUnk48;
+        m_pUnk128 = m_pMenu->Unk7F20F76C(&oRecord, TNULL, &m_pSelf);
+    }
+
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x167), (void (*)(void *))Unk7F1CCFDC, &m_pSelf,
+                         TNULL, -1.0f, -1.0f)
+        ->SetAttachment(3, 3);
+
+    m_pUnk124->Unk7F214EC4(
+        ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+    m_pUnk128->Unk7F214EC4(
+        ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music")));
+    m_fUnk13C = m_pUnk124->m_fValue;
+    m_fUnk138 = m_pUnk128->m_fValue;
+
+    Unk7F1CD0C8();
+    if (m_iUnk144 == 1)
+        Unk7F1CD3A8();
+    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+    m_iUnk148 = m_pUnk12C->m_iValue;
+    if (m_iUnk144 == 1)
+        m_iUnk14C = m_pUnk130->m_iValue;
+    TUnk7F1CAEC0::Unk01();
+}
+
+void TUnk7F1CBB30::Unk02()
+{
+}
+
+void TUnk7F1CBB30::Unk09()
+{
+}
+
+void TUnk7F1CBB30::Unk10()
+{
+}
+
+void TUnk7F1CBB30::Unk7F1CCFDC(TUnk7F1CBB30Entry *a_pEntry)
+{
+    a_pEntry->m_pScreen->m_iUnk08 = 2;
+}
+
+TFLOAT TUnk7F1CBB30::Unk7F1CCFEC()
+{
+    return m_pUnk124->m_fValue;
+}
+
+TFLOAT TUnk7F1CBB30::Unk7F1CCFF8()
+{
+    return m_pUnk128->m_fValue;
+}
+
+TBOOL TUnk7F1CBB30::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    TBOOL bResult = TFALSE;
+    TInputDevice *pSource = a_pEvent->m_pSource;
+    if (m_pDevice == pSource || m_iUnk144 == 0) {
+        bResult = m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
+        if (a_pEvent->m_eEventType == 0 || a_pEvent->m_eEventType == 2) {
+            switch (a_iCommand) {
+            case 0x12:
+            case 0x13:
+                Unk7F1CD004();
+                break;
+            }
+        }
+    }
+    return bResult;
+}
+
+TBOOL TUnk7F1CBB30::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
+{
+    TInputDevice *pSource = a_pEvent->m_pSource;
+    if (m_pDevice == pSource || m_iUnk144 == 0) {
+        if (a_pEvent->m_eEventType == 2) {
+            switch (a_pEvent->m_iDoodad) {
+            case 0x10002:
+            case 0x10004:
+            case 0x10012:
+            case 0x10014:
+                Unk7F1CD004();
+                break;
+            }
+        }
+        return TUnk7F1CAEC0::ProcessInput(a_pEvent);
+    }
+    return TFALSE;
+}
+
+void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
+{
+    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+        m_iUnk08 = 4;
+
+    // The music plays only while its slider is not selected.
+    if (m_iUnk144 == 1) {
+        TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
+        if (m_pUnk128 == m_pMenu->m_pUnkC->m_pUnkB8) {
+            if (m_iUnk140 == 1) {
+                ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);
+                m_iUnk140 = 0;
+                pMusic->m_iUnk44 = 1;
+            }
+        } else if (m_iUnk140 == 0) {
+            pMusic->m_iUnk44 = 0;
+            ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 1);
+            m_iUnk140 = 1;
+        }
+    }
+
+    switch (m_iUnk08) {
+    case 2:
+        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
+                                                  Unk7F1CCFEC(), 0.0f);
+        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
+                                                  Unk7F1CCFEC(), 0.0f);
+        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
+                                                  Unk7F1CCFEC(), 0.0f);
+        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
+                                                  Unk7F1CCFF8(), 0.0f);
+        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408E0(Unk7F1CCFEC());
+        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408E8(Unk7F1CCFF8());
+        if (m_iUnk144 == 1) {
+            TUnk7F1CDE44 *pScreen = new TUnk7F1CDE44(m_pState);
+            pScreen->SetDevice(m_pDevice);
+            SwitchTo(pScreen);
+            return;
+        }
+        if (m_iUnk144 == 0) {
+            Unk7F1CD124(0);
+            TUnk7F1CBA30 *pSave = new TUnk7F1CBA30(this);
+            pSave->Unk29();
+            TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSave);
+            return;
+        }
+        break;
+    case 4:
+        m_pUnk124->Unk7F214EC4(m_fUnk13C);
+        m_pUnk128->Unk7F214EC4(m_fUnk138);
+        Unk7F1CD060(m_iUnk148);
+        Unk7F1CD0C8();
+        if (m_iUnk144 == 1) {
+            Unk7F1CD1EC(m_iUnk14C, 0, 1);
+            Unk7F1CD3A8();
+        }
+        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
+                                                  Unk7F1CCFEC(), 0.0f);
+        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
+                                                  Unk7F1CCFEC(), 0.0f);
+        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
+                                                  Unk7F1CCFEC(), 0.0f);
+        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
+                                                  Unk7F1CCFF8(), 0.0f);
+        if (m_iUnk144 == 1) {
+            TUnk7F1CDE44 *pScreen = new TUnk7F1CDE44(m_pState);
+            pScreen->SetDevice(m_pDevice);
+            SwitchTo(pScreen);
+            return;
+        }
+        if (m_iUnk144 == 0) {
+            m_pState->Unk7F1CAAAC();
+            SwitchTo(TNULL);
+            return;
+        }
+        break;
+    case 3:
+        m_pState->Unk7F1CAAAC();
+        SwitchTo(TNULL);
+        return;
+    }
+
+    Unk7F1CD060(m_pUnk12C->m_iValue);
+    if (m_iUnk144 == 1)
+        Unk7F1CD1EC(m_pUnk130->m_iValue, 0, 0);
+
+    // Every 0.1 seconds, the volumes follow the sliders.
+    if (!(m_fUnk134 >= 0.1f)) {
+        m_fUnk134 += a_fDeltaTime;
+    } else {
+        m_fUnk134 = 0.0f;
+        TFLOAT fSound = Unk7F1CCFEC();
+        TFLOAT fMusic = Unk7F1CCFF8();
+        if (fSound != ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")))
+            ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
+                                                      fSound, 0.0f);
+        if (fSound != ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI")))
+            ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
+                                                      fSound, 0.0f);
+        if (fSound != ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO")))
+            ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
+                                                      fSound, 0.0f);
+        if (fMusic != ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music")))
+            ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
+                                                      fMusic, 0.0f);
+    }
+}
+
+void TUnk7F1CBB30::Unk7F1CD004()
+{
+    TUnk7F213EE8 *pSelected = (TUnk7F213EE8 *)m_pMenu->m_pUnkC->m_pUnkB8;
+    if (pSelected == m_pUnk124) {
+        ASoundManager::ms_pSingleton->Unk7F03CCBC(7, pSelected->m_fValue, 0, 0.0f, -1, -2, -1);
+    }
+}
+
+void TUnk7F1CBB30::Unk7F1CD060(TINT a_iMode)
+{
+    if (a_iMode == 0) {
+        if (ASoundManager::ms_pSingleton->GetMusicMode() != 4)
+            ASoundManager::ms_pSingleton->Unk7F03FD24(4);
+    } else if (a_iMode == 1) {
+        if (ASoundManager::ms_pSingleton->GetMusicMode() != 2)
+            ASoundManager::ms_pSingleton->Unk7F03FD24(2);
+    }
+}
+
+void TUnk7F1CBB30::Unk7F1CD0C8()
+{
+    TINT iMode = ASoundManager::ms_pSingleton->GetMusicMode();
+    if (iMode == 4)
+        m_pUnk12C->Unk7F21130C(0, 0);
+    else if (iMode == 2)
+        m_pUnk12C->Unk7F21130C(1, 0);
+}
+
+void TUnk7F1CBB30::Unk7F1CD124(TINT a_bShow)
+{
+    m_pMenu->Unk7F210220(a_bShow);
+    m_pUnk124->SetFlag(1, a_bShow);
+    m_pUnk128->SetFlag(1, a_bShow);
+    m_pUnk12C->SetFlag(1, a_bShow);
+    if (m_iUnk144 == 1)
+        m_pUnk130->SetFlag(1, a_bShow);
+}
+
+void TUnk7F1CBB30::Unk7F1CD1EC(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest)
+{
+    if (a_iValue == 0) {
+        if (m_iUnk144 == 0) {
+            if (((TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1) == 0 || a_iUnk == 1) && a_bNoTest == 0) {
+                Unk7F013228();
+                TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(1);
+            }
+        } else {
+            Unk7F1CD294(1);
+        }
+    } else if (a_iValue == 1) {
+        if (m_iUnk144 == 0) {
+            if (TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1)
+                TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(0);
+        } else {
+            Unk7F1CD294(0);
+        }
+    }
+}
+
+void TUnk7F1CBB30::Unk7F1CD294(TINT a_bOff)
+{
+    if (m_pDevice && TUnk801956A0::IsSingletonCreated() == TTRUE) {
+        TClass *pClass = &TInputDeviceController::ms_oClass;
+        if (m_pDevice->GetClass()->IsA(pClass) == TTRUE) {
+            TInputDevice *pDevice = m_pDevice;
+            TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->Unk7F027BF4(pDevice);
+            TINT iIndex = TUnk801956A0::ms_pSingleton->Unk7F027D10(oCommand);
+            if (a_bOff != TUnk801956A0::ms_pSingleton->Unk7F027F20(iIndex)) {
+                if (pDevice == TUnk801956A0::ms_pSingleton->Unk7F0279E0())
+                    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408F8(a_bOff);
+                TUnk801956A0::ms_pSingleton->Unk7F027F50(a_bOff, iIndex);
+                TINT iController = TUnk80195D14::ms_pSingleton->Unk7F1C69C4(pDevice);
+                if (iController != 5 && a_bOff == 1)
+                    Unk7F0132AC(iController);
+            }
+        }
+    }
+}
+
+void TUnk7F1CBB30::Unk7F1CD3A8()
+{
+    if (m_iUnk144 == 0) {
+        if (TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1)
+            m_pUnk130->Unk7F21130C(0, 0);
+        else
+            m_pUnk130->Unk7F21130C(1, 0);
+    } else {
+        TUnk7F2ABEBCEntry *pCommand = TUnk801956A0::ms_pSingleton->Unk7F027D18(m_pDevice);
+        if (pCommand) {
+            if (pCommand->m_uiFlags & 1)
+                m_pUnk130->Unk7F21130C(0, 0);
+            else
+                m_pUnk130->Unk7F21130C(1, 0);
+        }
+    }
+}
+
+TUnk7F1CBA30::~TUnk7F1CBA30()
+{
+}

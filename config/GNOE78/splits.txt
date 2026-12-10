@@ -3179,9 +3179,42 @@ game/AInGameMainMenuState.cpp:
 	.rodata     start:0x80098CB0 end:0x80098E88
 	.bss        start:0x8012CEC4 end:0x8012CEF4
 
-game/Unk7F1CAEC0.cpp:
-	.vmtext     start:0x7F1CAEC0 end:0x7F1D0750
+game/TUnk7F1CAEC0.cpp:
+	.vmtext     start:0x7F1CAEC0 end:0x7F1CBA30
+	.rodata     start:0x80098E88 end:0x80098F88
+
+game/TUnk7F1CBB30.cpp:
+	.vmtext     start:0x7F1CBA30 end:0x7F1CD46C
+	.rodata     start:0x80098F88 end:0x800991F8
+
+game/TUnk7F1CD46C.cpp:
+	.vmtext     start:0x7F1CD46C end:0x7F1CDE44
+	.rodata     start:0x800991F8 end:0x800992F0
+
+game/TUnk7F1CDE44.cpp:
+	.vmtext     start:0x7F1CDE44 end:0x7F1CE4A4
+	.rodata     start:0x800992F0 end:0x800993D0
+
+game/TUnk7F1CE4A4.cpp:
+	.vmtext     start:0x7F1CE4A4 end:0x7F1CE810
+	.rodata     start:0x800993D0 end:0x800994A8
+
+game/TUnk7F1CE810.cpp:
+	.vmtext     start:0x7F1CE810 end:0x7F1CEA3C
+	.rodata     start:0x800994A8 end:0x80099538
+
+game/TUnk7F1CEA3C.cpp:
+	.vmtext     start:0x7F1CEA3C end:0x7F1CEFE4
+	.rodata     start:0x80099538 end:0x80099620
+
+game/TUnk7F1CEFE4.cpp:
+	.vmtext     start:0x7F1CEFE4 end:0x7F1CF054
+	.rodata     start:0x80099620 end:0x800996B0
+
+game/TUnk7F1CF054.cpp:
+	.vmtext     start:0x7F1CF054 end:0x7F1D0750
 	.ctors      start:0x7F314F58 end:0x7F314F5C
+	.rodata     start:0x800996B0 end:0x80099968
 
 game/Unk7F1D0750.cpp:
 	.vmtext     start:0x7F1D0750 end:0x7F1D3A94

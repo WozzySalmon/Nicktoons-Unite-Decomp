@@ -17,9 +17,11 @@
 // include/game/ALoadingScreenState.h.
 
 
-// The info box shown over the weapon upgrade screen (0x70 bytes). Its
-// vtable is lbl_8009A108, emitted by the unit before this one. The three
-// new virtual functions keep their slots' addresses' names.
+// The info box shown over the weapon upgrade screen (0x70 bytes; code in
+// game/TUnk7F1CEFE4.cpp). The three new virtual functions keep their slots'
+// addresses' names. In the original the compiler-written destructor and
+// Unk12 are global functions after the constructor; here, with no virtual
+// function defined out of line, they come out local.
 class AWeaponUpgradeState;
 
 class TUnk7F1CEFE4 : public TUnkGUIElement {

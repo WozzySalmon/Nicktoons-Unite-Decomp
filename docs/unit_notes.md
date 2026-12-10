@@ -20193,3 +20193,26 @@ copies differ and are not merged (75-85 instructions).
   initialiser, as a deferred inline would be, but nothing in the file calls
   it. Defined `inline` (anywhere in the file) it isn't written at all;
   out of line it comes before the static initialiser.
+
+### Unk7F1CAEC0 split into nine files
+
+- `Unk7F1CAEC0.cpp` (the in-game menu screens) was nine source files:
+  TUnk7F1CAEC0, TUnk7F1CBB30, TUnk7F1CD46C, TUnk7F1CDE44, TUnk7F1CE4A4,
+  TUnk7F1CE810, TUnk7F1CEA3C, TUnk7F1CEFE4 and TUnk7F1CF054 (.cpp), each
+  with its own "bad_alloc". TUnk7F1CAEC0, TUnk7F1CD46C, TUnk7F1CDE44,
+  TUnk7F1CE4A4 and TUnk7F1CEA3C link.
+- The empty texts are `L""`, not `TS16_LITERAL("\000\000")`: the char
+  string is a second zero word, while `L""` merges with `TUnk7F20EFA4.h`'s.
+  `TUnk7F1CAEC0.h` only forward-declares TUnk7F20EFA4, so the files that
+  don't want that `L""` don't get it; the others include `TUnk7F20EFA4.h`
+  themselves.
+- TUnk7F1CDE44's leftover 1.0f/0.0f pair comes from a TSTRIPPED stand-in
+  (`TUnk7F1CDE44::UnkStripped`).
+- TUnk7F1CEFE4 doesn't link: its code verifies, but the original has a
+  global compiler-written destructor (0x7F1CF030, only calls
+  `_._14TUnkGUIElement`) followed by a global `Unk12` (0x7F1CF050). With
+  `Unk12` out of line the destructor comes after it; with an explicit
+  destructor, that destructor also stores the vtable.
+- TUnk7F1CBB30, TUnk7F1CE810 and TUnk7F1CF054 still have functions that
+  differ (`Unk01`, `fn_7F1CE928`, `fn_7F1CF6AC`, `fn_7F1D0050`,
+  `fn_7F1D035C`).

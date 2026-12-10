@@ -2,7 +2,7 @@
 #define GAME_TUNK7F1CAEC0_H
 
 #include "game/AInGameMainMenuState.h"
-#include "game/TUnk7F20EFA4.h"
+class TUnk7F20EFA4;
 #include "game/TUnkGUIElement.h"
 #include "toshi/TInputInterface.h"
 

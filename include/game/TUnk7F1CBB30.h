@@ -112,6 +112,9 @@ public:
     static void Unk7F1CE474(TUnk7F1CBB30Entry *a_pEntry);
     static void Unk7F1CE484(TUnk7F1CBB30Entry *a_pEntry);
     static void Unk7F1CE494(TUnk7F1CBB30Entry *a_pEntry);
+    // A stand-in for a function the original linker removed: its 1.0f and
+    // 0.0f are the last constants in TUnk7F1CDE44.cpp's .rodata.
+    static TFLOAT UnkStripped(TFLOAT a_fValue) TSTRIPPED;
 
     TUnk7F1CDE44 *m_pSelf;       // 0x120
     TUnkGUIElement *m_pUnk124;   // 0x124

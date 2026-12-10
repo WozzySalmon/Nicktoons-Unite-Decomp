@@ -2,6 +2,7 @@
 // the in-game menu's message screen.
 
 #include <new>
+#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F1C84DC.h"
 #include "toshi/TSkeleton.h"
 #include "game/AApplication.h"
