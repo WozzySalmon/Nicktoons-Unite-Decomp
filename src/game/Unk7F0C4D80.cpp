@@ -35,11 +35,11 @@ extern TUnk7F0C4D80Anims lbl_8005DAF0 __asm__("lbl_8005DAF0");
 TUnk7F0C4D80::TUnk7F0C4D80(AEnemy *a_pOwner)
 {
     m_pOwner = a_pOwner;
-    TUtil::MemClear(m_apAnims, 0x18);
-    m_iUnk2C = 0;
-    m_iUnk24 = -1;
     m_iUnk20 = -1;
+    m_iUnk24 = -1;
     m_iUnk28 = 0;
+    m_iUnk2C = 0;
+    TUtil::MemClear(m_apAnims, 0x18);
 }
 
 void TUnk7F0C4D80::Start(TINT a_iKind, TINT a_iSide)
@@ -81,7 +81,8 @@ void TUnk7F0C4D80::Update(TFLOAT a_fDeltaTime)
                 return;
         }
         m_iUnk28 = 0;
-        m_pOwner->m_iUnk280 = 0;
+        ANTCharEntity &rChar = *m_pOwner;
+        rChar.m_iUnk280 = 0;
     }
 }
 
