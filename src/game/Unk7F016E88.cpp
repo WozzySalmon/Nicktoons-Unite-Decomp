@@ -45,9 +45,10 @@ TUnk7F016E88::TUnk7F016E88(void *a_pUnk)
     m_iUnk8C = 0x7F;
     m_pUnk80 = TNULL;
     m_vUnk90 = TVector2::VEC_ZERO;
-    m_fUnkA0 = 0.0f;
     m_fUnk98 = 0.0f;
     m_fUnk9C = 0.0f;
+    m_fUnkA0 = 0.0f;
+    m_oRectA8.Set(0, 0, 0, 0);
     m_pUnk84 = TNULL;
 }
 

@@ -13,7 +13,18 @@ class TUnk7F038C88;
 // The rectangle the bar sits in (16 bytes): TGUIRectangle's fields, but the
 // original copies it as a plain structure.
 struct TUnk7F016E88Rect {
-    TUnk7F016E88Rect() : m_iX(0), m_iY(0), m_iWidth(0), m_iHeight(0) {}
+    TUnk7F016E88Rect() {}
+    TUnk7F016E88Rect(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight)
+        : m_iX(a_iX), m_iY(a_iY), m_iWidth(a_iWidth), m_iHeight(a_iHeight)
+    {
+    }
+    void Set(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight)
+    {
+        m_iX = a_iX;
+        m_iY = a_iY;
+        m_iWidth = a_iWidth;
+        m_iHeight = a_iHeight;
+    }
     TINT m_iX;
     TINT m_iY;
     TINT m_iWidth;
@@ -27,7 +38,7 @@ struct TUnk7F016E88Rect {
 // scales by the boss's health. Its child classes only change the destructor.
 class TUnk7F016E88 : public TUnk7F018898 {
 public:
-    TUnk7F016E88(void *a_pUnk) __asm__("fn_7F016E88");
+    TUnk7F016E88(void *a_pUnk);
     virtual ~TUnk7F016E88();
 
     virtual TBOOL OnAttach() __asm__("fn_7F016F84");                   // slot 6
