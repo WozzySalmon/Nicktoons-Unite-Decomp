@@ -114,10 +114,7 @@ void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rC
 
 void APropWaterCrater::Unk7F084118(const TVector4 &a_rcPosition)
 {
-    TVector4 oOffset;
-    oOffset.Multiply(TVector4::VEC_NEGY, m_fUnk114);
-    TVector4 oResult = a_rcPosition + oOffset;
-
+    TVector4 oResult = a_rcPosition + TVector4::VEC_NEGY * m_fUnk114;
     m_pUnk110->Unk7F084118(oResult);
     AWorldPropStatic::Unk7F084118(a_rcPosition);
 }
