@@ -3,9 +3,17 @@
 // so the unit doesn't include <new>.
 
 #include "game/ACameraHelper.h"
-#include "game/TUnk80195670.h"
+#include "game/AFreeCamera.h"
+#include "game/TUnk7F01FCE8.h"
 
 TDEFINE_CLASS_NORUNTIME(ACameraHelper, TObject, 0x10000, 1);
+
+// The original's .rodata starts with -0.9f, which no remaining function
+// reads: it came from a function the linker stripped.
+TFLOAT ACameraHelper::UnkStripped()
+{
+    return -0.9f;
+}
 
 void ACameraHelper::Unk7F01FB68()
 {
@@ -24,5 +32,5 @@ static inline void CopyPosition(TVector4 &a_rDst, const TVector4 &a_rcSrc)
 void ACameraHelper::Unk7F01FB74(TVector4 &a_rPosition)
 {
     CopyPosition(a_rPosition,
-                 TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
+                 TUnk7F01FCE8::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
 }

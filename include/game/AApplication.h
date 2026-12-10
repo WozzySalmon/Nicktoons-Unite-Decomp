@@ -98,24 +98,7 @@ public:
 // The particle effect manager (0x160 bytes, at AApplication+0x30), in
 // AAnimationBreakpointParticles.h.
 class TUnk7F21D4E8;
-class AFreeCamera;
-class ACameraHelper;
-class TUnk7F01FCE8 : public TSingleton<TUnk7F01FCE8> { // 0x38 bytes, at AApplication+0x34
-public:
-    TUnk7F01FCE8();
-    ~TUnk7F01FCE8();
-    TBOOL Init();
-    void Shutdown();
-    void Update(TFLOAT a_fDeltaTime);
-    AFreeCamera *GetUnk4();
-    AFreeCamera *GetCamera(TINT a_iIndex);
-
-    AFreeCamera *m_pUnk4;         // 0x4
-    AFreeCamera *m_apCameras[4];  // 0x8
-    ACameraHelper *m_pUnk18;      // 0x18
-    ACameraHelper *m_apUnk1C[4];  // 0x1C
-    TString8 m_strUnk2C;          // 0x2C
-};
+#include "game/TUnk7F01FCE8.h"
 class TUnk7F028A38Base { // vtable at 0, so the data is in the derived class
 public:
     virtual void Unk1();

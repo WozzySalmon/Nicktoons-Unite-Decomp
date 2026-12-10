@@ -439,7 +439,7 @@ config.libs = [
             Object(Matching, "game/ASysShader.cpp"),
             Object(Matching, "game/AParticleAgeTest.cpp"),
             Object(Matching, "game/ASSeqFlag.cpp"),
-            Object(NonMatching, "game/ACameraHelper.cpp"),
+            Object(Matching, "game/ACameraHelper.cpp"),
             Object(Matching, "game/AGUIInputContext.cpp"),
             Object(Matching, "game/Unk7F2847A4.cpp"),
             Object(Matching, "game/Unk7F28E5DC.cpp"),

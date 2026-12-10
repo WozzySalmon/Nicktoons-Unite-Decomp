@@ -22,7 +22,6 @@
 #include "game/TUnk7F2AE9EC.h"
 #include "game/TUnk7F056B20.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/AApplication.h"
 
 extern TFLOAT lbl_80196B64;
 

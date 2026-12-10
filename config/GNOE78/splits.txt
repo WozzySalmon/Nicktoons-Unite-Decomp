@@ -298,7 +298,7 @@ game/ACameraHelper.cpp:
 	.vmtext     start:0x7F01FB44 end:0x7F01FCE8
 	.ctors      start:0x7F314980 end:0x7F314984
 	.dtors      start:0x7F315278 end:0x7F31527C
-	.rodata     start:0x800476A4 end:0x80047728
+	.rodata     start:0x800476A0 end:0x80047728
 	.bss        start:0x800E8A80 end:0x800E8AB0
 
 game/AFreeCamera.cpp:

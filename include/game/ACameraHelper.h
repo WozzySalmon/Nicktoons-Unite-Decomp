@@ -23,6 +23,8 @@ public:
     virtual void Unk7F01FB68();
     virtual void Unk7F01FC8C();
 
+    static TFLOAT UnkStripped() TSTRIPPED; // stand-in for the original's -0.9f
+
     TINT m_iUnk4; // 0x4
     TINT m_iUnk8; // 0x8
 };

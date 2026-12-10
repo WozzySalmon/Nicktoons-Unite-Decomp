@@ -4,6 +4,7 @@
 
 #include <new>
 #include "game/ACamera.h"
+#include "game/AApplication.h"
 #include "game/ANTCharEntity.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/TRenderInterface.h"
