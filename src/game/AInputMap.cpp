@@ -518,17 +518,15 @@ TBOOL AInputMap::LoadFromProperties(PProperties &a_rProperties)
 {
     m_DoodadToCommandMap.Clear();
     TDList<PProperty> &rProperties = a_rProperties.GetProperties();
-    for (PProperty *pProperty = rProperties.Begin();
-         pProperty != static_cast<PProperty *>(rProperties.End());
-         pProperty = static_cast<PProperty *>(pProperty->Next())) {
-        PPropertyValueArray *pArray = pProperty->GetValue().GetArray();
-        TPString8 name = pProperty->GetName().GetName();
-        TINT iCommand = TUnk801956AC::ms_pSingleton->GetCommandCode(name);
+    for (TDList<PProperty>::Iterator it = rProperties.IteratorBegin(); it != rProperties.IteratorEnd(); ++it) {
+        PProperty &rProperty = *it;
+        PPropertyValueArray *pArray = rProperty.GetValue().GetArray();
+        TPString8 name = rProperty.GetName().GetName();
+        TUINT uiCommand = TUnk801956AC::ms_pSingleton->GetCommandCode(name);
         for (TINT i = 0; i < pArray->Size(); i++) {
-            TPString8 &rKey = pArray->GetValue(i)->GetTPString8();
-            TPString8 key = rKey;
+            TPString8 key = pArray->GetValue(i)->GetTPString8();
             TINT iDoodad = TUnk801956AC::ms_pSingleton->GetDoodadFromKey(key);
-            m_DoodadToCommandMap.Insert(iDoodad, iCommand);
+            m_DoodadToCommandMap.Insert(iDoodad, uiCommand);
         }
     }
     return TTRUE;
