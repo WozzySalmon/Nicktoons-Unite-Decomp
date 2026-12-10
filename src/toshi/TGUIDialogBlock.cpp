@@ -13,6 +13,8 @@
 
 extern TPString8Static s_strSkuFunction __asm__("lbl_8012E938");
 
+TDEFINE_CLASS_NORUNTIME(TGUIDialogBlock, PPropertyBlock, 0x10000, 1);
+
 TGUIDialogBlock::TGUIDialogBlock()
     : PPropertyBlock(TPString8::Create(TUnk80196050::GetTPString8Pool(), "dialog"), Priority(3))
 {
@@ -52,26 +54,26 @@ TBOOL TGUIDialogBlock::Save(PPropertyWriter *a_pWriter)
     TNodeList<TGUIManager::TopLevelInfo>::Iterator it = rInstances.Begin();
     TNodeList<TGUIManager::TopLevelInfo>::Iterator itEnd = rInstances.End();
 
-    for (; it != itEnd; it++) {
+    while (it != itEnd) {
         if (!a_pWriter->PutBlockHeader(m_strName))
             return TFALSE;
 
         PProperties oProperties;
-        if (it->m_oSkuFunction.Size() != 0) {
+        TGUIManager::TopLevelInfo *pInfo = it;
+        if (pInfo->m_oSkuFunction.Size() != 0) {
             oProperties.AddProperty(s_strSkuFunction.m_oString,
-                                    PPropertyValue(it->m_oSkuFunction.MakeFunctionString(
+                                    PPropertyValue(pInfo->m_oSkuFunction.MakeFunctionString(
                                         TMinterm::ms_aEnglishOpNames, pManager->GetSkuArray())));
         }
-        it->m_pWidget->Serialise(&oProperties);
+        pInfo->m_pWidget->Serialise(&oProperties);
 
         if (!a_pWriter->PutPropertyBlock(&oProperties)) {
             return TFALSE;
         }
+        it++;
     }
     return TTRUE;
 }
-
-TDEFINE_CLASS_NORUNTIME(TGUIDialogBlock, PPropertyBlock, 0x10000, 1);
 
 // The dialog's SKU condition is always empty, so this string isn't read here.
 TPString8Static s_strSkuFunction("skufunction");
