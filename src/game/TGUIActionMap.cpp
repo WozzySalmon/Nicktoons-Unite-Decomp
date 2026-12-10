@@ -17,11 +17,44 @@ TGUIActionMap::~TGUIActionMap()
 {
 }
 
+struct MappingSortResults {
+    TINT operator()(const TGUIActionMap::Mapping &a_rFirst, const TGUIActionMap::Mapping &a_rSecond) const
+    {
+        return a_rFirst.m_iDoodad - a_rSecond.m_iDoodad;
+    }
+};
+
+// The first mapping with the given doodad, or the end of the array.
+static inline TArray<TGUIActionMap::Mapping>::Iterator FindMappingIterator(const TArray<TGUIActionMap::Mapping> &a_rMappings, const TGUIActionMap::Mapping &a_rKey)
+{
+    TINT iLow = 0;
+    TINT iHigh = a_rMappings.Size() - 1;
+    while (iLow <= iHigh) {
+        TINT iMiddle = (iLow + iHigh) / 2;
+        TINT iCompare = -MappingSortResults()(a_rMappings[iMiddle], a_rKey);
+        if (iCompare < 0)
+            iHigh = iMiddle - 1;
+        else if (iCompare > 0)
+            iLow = iMiddle + 1;
+        else {
+            for (iMiddle--; iMiddle >= iLow && MappingSortResults()(a_rMappings[iMiddle], a_rKey) == 0; iMiddle--)
+                ;
+            TArray<TGUIActionMap::Mapping>::Iterator itFound;
+            itFound.m_poArray = const_cast<TArray<TGUIActionMap::Mapping> *>(&a_rMappings);
+            itFound.m_iIndex = iMiddle + 1;
+            return itFound;
+        }
+    }
+    return a_rMappings.End();
+}
+
 void TGUIActionMap::AddActionMapping(TINT a_iDoodad, TUINT a_uiActions)
 {
-    TINT iIndex = FindMapping(a_iDoodad);
-    if (iIndex != -1) {
-        m_aMappings[iIndex].m_uiActions |= a_uiActions;
+    Mapping oKey;
+    oKey.m_iDoodad = a_iDoodad;
+    TArray<Mapping>::Iterator it = FindMappingIterator(m_aMappings, oKey);
+    if (it != m_aMappings.End()) {
+        (*it).m_uiActions |= a_uiActions;
         return;
     }
 
@@ -50,31 +83,20 @@ void TGUIActionMap::AddActionMapping(TINT a_iDoodad, TUINT a_uiActions)
 
 TINT TGUIActionMap::FindMapping(TINT a_iDoodad) const
 {
-    TINT iLow = 0;
-    TINT iHigh = m_aMappings.Size() - 1;
-    while (iLow <= iHigh) {
-        TINT iMiddle = (iLow + iHigh) / 2;
-        TINT iCompare = a_iDoodad - m_aMappings[iMiddle].m_iDoodad;
-        if (iCompare < 0)
-            iHigh = iMiddle - 1;
-        else if (iCompare > 0)
-            iLow = iMiddle + 1;
-        else {
-            while (iMiddle - 1 >= iLow && m_aMappings[iMiddle - 1].m_iDoodad == a_iDoodad)
-                iMiddle--;
-            return iMiddle;
-        }
-    }
-    return -1;
+    Mapping oKey;
+    oKey.m_iDoodad = a_iDoodad;
+    TArray<Mapping>::Iterator it = FindMappingIterator(m_aMappings, oKey);
+    if (it == m_aMappings.End())
+        return 0;
+    return (*it).m_uiActions;
 }
 
 const TWCHAR *TGUIActionMap::GetActionLabel(TUINT a_uiActions) const
 {
-    if (!a_uiActions)
-        return TNULL;
-
-    TINT iAction = 31;
-    while (!(a_uiActions & (1U << iAction)))
-        iAction--;
-    return m_apLabels[iAction];
+    if (a_uiActions != 0) {
+        TFLOAT fActions = (TFLOAT)(TINT)a_uiActions;
+        TINT iAction = (*(TINT *)&fActions >> 23) - 127;
+        return m_apLabels[iAction];
+    }
+    return TNULL;
 }
