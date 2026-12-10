@@ -50,18 +50,19 @@ TBOOL PPropertyWriter::PutPropertyBlock(TINT a_iIndent, const PProperties *a_pPr
 
     if (it != end) {
         do {
-            const PPropertyValue &rcValue = it->GetValue();
+            const PProperty &rcProperty = *it;
+            const PPropertyValue &rcValue = rcProperty.GetValue();
 
             if (rcValue.IsType(PPropertyValue::TYPE_PROPS)) {
-                if (!Put('\t', a_iIndent) || !Put(it->GetName()) || BufferCPrintf(" {\n") < 0)
+                if (!Put('\t', a_iIndent) || !Put(rcProperty.GetName()) || BufferCPrintf(" {\n") < 0)
                     return TFALSE;
                 if (!PutPropertyBlock(a_iIndent + 1, rcValue.GetProperties()) || !Put('\t', a_iIndent) || BufferCPrintf("}\n") < 0)
                     return TFALSE;
             } else if (rcValue.IsType(PPropertyValue::TYPE_UNDEF)) {
-                if (!Put('\t', a_iIndent) || !Put(it->GetName()) || BufferCPrintf(";\n") < 0)
+                if (!Put('\t', a_iIndent) || !Put(rcProperty.GetName()) || BufferCPrintf(";\n") < 0)
                     return TFALSE;
             } else {
-                if (!Put('\t', a_iIndent) || !Put(it->GetName()) || BufferCPrintf(" = ") < 0)
+                if (!Put('\t', a_iIndent) || !Put(rcProperty.GetName()) || BufferCPrintf(" = ") < 0)
                     return TFALSE;
                 if (!Put(rcValue, a_iIndent) || BufferCPrintf(";\n") < 0)
                     return TFALSE;
@@ -159,20 +160,19 @@ TBOOL PPropertyWriter::Put(const PPropertyValue &a_rcValue, TINT a_iIndent)
     if (pType == PPropertyValue::TYPE_PROPNAME)
         return Put(*a_rcValue.GetPropertyName());
 
-    if (pType != PPropertyValue::TYPE_ARRAY)
-        return TFALSE;
-
-    if (!PutToken(TFileLexer::TOKEN_OPENBRACE) || !Put('\n', 1))
-        return TFALSE;
-
-    TArray<PPropertyValue>::Iterator it = a_rcValue.GetArray()->Begin();
-    TArray<PPropertyValue>::Iterator end = a_rcValue.GetArray()->End();
-
-    if (it.Index() != end.Index()) {
-        const PPropertyValue &rFirst = *it;
-        if (!Put('\t', a_iIndent + 1) || !Put(rFirst, a_iIndent + 1))
+    if (pType == PPropertyValue::TYPE_ARRAY) {
+        if (!PutToken(TFileLexer::TOKEN_OPENBRACE) || !Put('\n', 1))
             return TFALSE;
-        ++it;
+
+        TArray<PPropertyValue>::Iterator it = a_rcValue.GetArray()->Begin();
+        TArray<PPropertyValue>::Iterator end = a_rcValue.GetArray()->End();
+
+        if (it.Index() != end.Index()) {
+            const PPropertyValue &rFirst = *it;
+            if (!Put('\t', a_iIndent + 1) || !Put(rFirst, a_iIndent + 1))
+                return TFALSE;
+            ++it;
+        }
 
         while (it.Index() != end.Index()) {
             const PPropertyValue &rValue = *it;
@@ -182,11 +182,13 @@ TBOOL PPropertyWriter::Put(const PPropertyValue &a_rcValue, TINT a_iIndent)
                 return TFALSE;
             ++it;
         }
+
+        if (!Put('\n', 1) || !Put('\t', a_iIndent) || !PutToken(TFileLexer::TOKEN_CLOSEBRACE))
+            return TFALSE;
+        return TTRUE;
     }
 
-    if (!Put('\n', 1) || !Put('\t', a_iIndent) || !PutToken(TFileLexer::TOKEN_CLOSEBRACE))
-        return TFALSE;
-    return TTRUE;
+    return TFALSE;
 }
 
 TBOOL PPropertyWriter::Put(const PPropertyName &a_rcName)
