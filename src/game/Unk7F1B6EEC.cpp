@@ -1,10 +1,10 @@
-// Unit 0x7F1B6EEC-0x7F1B73E4: the AI's small helpers (a yaw from a direction
-// and back, two line-of-sight tests), AAIWaypoint and its global free list.
-#include "game/AAIWaypoint.h"
+// Unit 0x7F1B6EEC-0x7F1B721C: the AI's small helpers (a yaw from a direction
+// and back, two line-of-sight tests). The original file has no <new>: its
+// constants come before AAIWaypoint.cpp's "bad_alloc" (ANTWorldEntity.h
+// brings <new> in here, so it doesn't link yet).
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk801958E8.h"
 #include "toshi/TMath.h"
-#include "toshi/TMemory.h"
 
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
@@ -80,38 +80,4 @@ static TFLOAT UnkStrippedSign(TBOOL a_bNegative) TSTRIPPED;
 static TFLOAT UnkStrippedSign(TBOOL a_bNegative)
 {
     return a_bNegative ? -1.0f : 0.0f;
-}
-
-// The rest of the unit includes <new>: "bad_alloc" lands after the constants above.
-#include <new>
-
-AAIWaypoint::AAIWaypoint()
-    : m_vPosition(TVector4::VEC_ZERO)
-{
-    m_fRadius = 0.0f;
-    m_pNode = TNULL;
-    for (TINT i = 0; i < 1; i++)
-        (&m_uiFlags)[i] = 0;
-}
-
-AAIWaypoint::~AAIWaypoint()
-{
-}
-
-AAIWaypoint *AAIWaypoint::GetFreeWaypoint()
-{
-    if (sm_FreeList.IsEmpty()) {
-        for (TINT i = 0x40; i != 0; i--)
-            sm_FreeList.PushBack(new AAIWaypoint);
-    }
-    return (AAIWaypoint *)sm_FreeList.PopBack();
-}
-
-AAIWaypointFreeList AAIWaypoint::sm_FreeList;
-
-T2GenericDList::Node *T2GenericDList::PopBack()
-{
-    Node *pNode = m_oRoot.m_pPrev;
-    pNode->Remove();
-    return pNode;
 }

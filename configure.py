@@ -606,6 +606,7 @@ config.libs = [
             Object(Matching, "game/AGoddardISDSchedule.cpp"),
             Object(Matching, "game/ADannyBehaviour.cpp"),
             Object(NonMatching, "game/Unk7F1B6EEC.cpp"),
+            Object(Matching, "game/AAIWaypoint.cpp"),
             Object(Matching, "game/Unk7F012F1C.cpp"),
             Object(Matching, "game/Unk7F013380.cpp"),
             Object(NonMatching, "game/Unk7F1ABBCC.cpp"),
