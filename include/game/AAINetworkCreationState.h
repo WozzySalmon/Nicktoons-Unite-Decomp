@@ -28,7 +28,7 @@ public:
     // Slot 1: follows the mouse and calls the callback.
     virtual void Tick(TFLOAT a_fDeltaTime);
 
-    void SetText(const TWCHAR *a_wszText) __asm__("fn_7F2031C8");
+    void SetText(const TWCHAR *a_wszText);
     void SetVisible(TBOOL a_bVisible);
     void SetCallback(t_Callback a_pfnCallback, void *a_pUserData)
     {

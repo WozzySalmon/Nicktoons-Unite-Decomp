@@ -329,11 +329,9 @@ TUnk7F203068::~TUnk7F203068()
 void TUnk7F203068::SetText(const TWCHAR *a_wszText)
 {
     m_strText = a_wszText;
-    m_pText->m_pUnk4C = (void *)m_strText.GetString(0);
-    m_pText->m_iUnk5C = 1;
+    m_pText->SetText((const TWCHAR *)m_strText.GetString(0));
     TFLOAT fScale = Unk7F2AD250(m_pFont, m_strText.GetString(0), 1.0f);
-    m_pText->m_fUnk34 = fScale;
-    m_pText->m_iUnk5C = 1;
+    m_pText->SetLayoutWidth(fScale);
     TFLOAT fWidth, fHeight;
     Unk7F21AF44(fWidth, fHeight);
     TFLOAT fTextWidth, fTextHeight;
@@ -468,10 +466,10 @@ TINT Unk7F20A424(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha)
     return uiR1 == uiR2 && uiG1 == uiG2 && uiB1 == uiB2;
 }
 
-// Player a_iPlayer's name (texts 0x178 to 0x17B; L"" for another number).
+// Player a_iPlayer's name (texts 0x178 to 0x17B; TS16_LITERAL("") for another number).
 const TWCHAR *Unk7F20A47C(TINT a_iPlayer)
 {
-    const TWCHAR *wszName = (const TWCHAR *)L"";
+    const TWCHAR *wszName = TS16_LITERAL("");
     switch (a_iPlayer) {
     case 0:
         wszName = T2Locale::ms_pSingleton->GetString(0x178);
@@ -489,10 +487,10 @@ const TWCHAR *Unk7F20A47C(TINT a_iPlayer)
     return wszName;
 }
 
-// Another text of each player (texts 0x127 to 0x12A; L"" for another number).
+// Another text of each player (texts 0x127 to 0x12A; TS16_LITERAL("") for another number).
 const TWCHAR *Unk7F20A504(TINT a_iPlayer)
 {
-    const TWCHAR *wszText = (const TWCHAR *)L"";
+    const TWCHAR *wszText = TS16_LITERAL("");
     switch (a_iPlayer) {
     case 0:
         wszText = T2Locale::ms_pSingleton->GetString(0x127);
@@ -4739,14 +4737,12 @@ TINT TUnk7F214FF0::Unk16()
     return 1;
 }
 
-void Unk7F2156A0(TFLOAT *a_pfX, TFLOAT *a_pfY) __asm__("fn_7F2156A0");
+void Unk7F2156A0(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
 
-void Unk7F2156A0(TFLOAT *a_pfX, TFLOAT *a_pfY)
+void Unk7F2156A0(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
 {
-    TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
-    *a_pfX = pRandom->GetFloat() * 2.0f + -1.0f;
-    pRandom = &ARandom::ms_pSingleton->m_oRandom;
-    *a_pfY = pRandom->GetFloat() * 2.0f + -1.0f;
+    *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
+    *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
 }
 
 void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fMargin,
