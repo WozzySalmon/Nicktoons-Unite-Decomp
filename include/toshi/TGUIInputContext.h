@@ -21,10 +21,14 @@ public:
     // A command shown by the input context. The list node is at 0, the
     // doodad at 0xC (as in OpenBarnyard's ContextCommandInfo).
     struct ContextCommandInfo : public TNodeList<ContextCommandInfo>::TNode {
+        virtual ~ContextCommandInfo();
+
         TINT m_iCommand; // 0xC
     };
 
     struct InputMapping {
+        ~InputMapping() {}
+
         TINT m_iDoodad;  // 0x0
         TINT m_iCommand; // 0x4
     };

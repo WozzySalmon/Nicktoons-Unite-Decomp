@@ -44,37 +44,22 @@ TUnk7F263134::~TUnk7F263134() {}
 
 void *TGUIInputContext::Unk7F26252C() { return &m_oCommands.m_oRoot.m_pNext; }
 
-TGUIInputContext::TGUIInputContext() : m_aInputMappings(10, 0)
-{
-    m_pScreen = TNULL;
-    m_oCommands.m_oRoot.m_pList = TNULL;
-    m_oCommands.m_oRoot.m_pNext = (ContextCommandInfo *)&m_oCommands.m_oRoot;
-    m_oCommands.m_oRoot.m_pPrev = (ContextCommandInfo *)&m_oCommands.m_oRoot;
-    m_oCommands.m_iCount = 0;
-}
+TGUIInputContext::TGUIInputContext() : m_aInputMappings(10, 0) {}
 
-TGUIInputContext::~TGUIInputContext()
-{
-    if (m_aInputMappings.m_pData)
-        delete[] m_aInputMappings.m_pData;
-
-    while (!m_oCommands.IsEmpty())
-        m_oCommands.DeleteHead();
-}
+TGUIInputContext::~TGUIInputContext() {}
 
 void TGUIInputContext::SetScreen(TGUIScreen *a_pScreen) { m_pScreen = a_pScreen; }
 
 void TGUIInputContext::UpdateStatusDisplay()
 {
-    TGUIScreen *pScreen = m_pScreen;
-    if (!pScreen)
+    if (!m_pScreen)
         return;
 
-    TGUIWidget *pWidget = pScreen->m_pFocusedWidget;
+    TGUIWidget *pWidget = m_pScreen->m_pFocusedWidget;
     if (!pWidget)
         return;
 
-    TGUIActionMap *pActionMap = &TGUIManager::GetSingleton()->m_oActionMap;
+    TGUIActionMap &rActionMap = TGUIManager::GetSingleton()->m_oActionMap;
     TGUIWidgetInfo *pInfo = (TGUIWidgetInfo *)pWidget->GetWidgetInfo();
     TUINT uiActions = pInfo->m_uiActions;
 
@@ -82,14 +67,12 @@ void TGUIInputContext::UpdateStatusDisplay()
     TNodeList<ContextCommandInfo>::Iterator itEnd = m_oCommands.End();
     for (; it != itEnd; it++) {
         ContextCommandInfo *pCommand = it;
-        TINT iCommandActions = pActionMap->FindMapping(pCommand->m_iCommand);
-        if (uiActions & iCommandActions) {
-            const TWCHAR *wszLabel = pActionMap->GetActionLabel(iCommandActions);
-            SetContextCommand(*pCommand, 0, wszLabel);
-        }
+        TINT iCommandActions = rActionMap.FindMapping(pCommand->m_iCommand);
+        if (uiActions & iCommandActions)
+            SetContextCommand(*pCommand, 0, rActionMap.GetActionLabel(uiActions & iCommandActions));
 
-        TGUIWidgetAction *pAction = (TGUIWidgetAction *)pWidget->m_oActions.Begin();
-        while ((void *)pAction != (void *)pWidget->m_oActions.End()) {
+        TGUIWidgetAction *pAction = m_pScreen->m_pFocusedWidget->m_oActions.Begin();
+        while (pAction != (TGUIWidgetAction *)m_pScreen->m_pFocusedWidget->m_oActions.End()) {
             if (pAction->m_iDoodad == pCommand->m_iCommand && pAction->m_bEnabled) {
                 SetContextCommand(*pCommand, pAction->m_iCommand, pAction->m_pLabel);
                 break;
@@ -148,16 +131,11 @@ void TGUIFont::GetStringDimensions(const TWCHAR *a_wszString, TINT &a_rWidth, TI
     if (a_iCount == -1)
         a_iCount = TStringManager::String16Length(a_wszString);
 
-    const TWCHAR *pwszChar = a_wszString;
-    TINT iWidth;
-    TINT iHeight;
-    while (a_iCount > 0) {
-        iWidth = 0;
-        iHeight = 0;
-        GetCharacterDimensions((TUINT16)(TINT16)*pwszChar, iWidth, iHeight);
-        pwszChar++;
+    for (TINT i = 0; i < a_iCount; i++) {
+        TINT iWidth = 0;
+        TINT iHeight = 0;
+        GetCharacterDimensions(a_wszString[i], iWidth, iHeight);
         a_rWidth += iWidth + GetSpacing();
-        a_iCount--;
     }
 }
 
