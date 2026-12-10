@@ -101,6 +101,16 @@ TBOOL AFreeCamera::Unk7F01FFD8(TUnk7F01FFD8 *a_pObj)
     return TFALSE;
 }
 
+// A stripped move (only its 1.0f/10.0f constants survive in the original's
+// .rodata, before Unk7F020110's); the axis is a guess.
+TSTRIPPED void AFreeCamera::UnkStripped1(TFLOAT a_fDistance)
+{
+    TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
+    vAxis.AsArray()[3] = 1.0f;
+
+    m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vAxis * 10.0f * a_fDistance);
+}
+
 void AFreeCamera::Unk7F020110(TFLOAT a_fDistance)
 {
     TVector4 vForward = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -109,24 +119,22 @@ void AFreeCamera::Unk7F020110(TFLOAT a_fDistance)
     m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vForward * 10.0f * a_fDistance);
 }
 
+// Another stripped move: its 1.0f/10.0f pair sits between Unk7F020110's and
+// Unk7F020248's in the original's .rodata (the axis is a guess).
+TSTRIPPED void AFreeCamera::UnkStripped2(TFLOAT a_fDistance)
+{
+    TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
+    vAxis.AsArray()[3] = 1.0f;
+
+    m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vAxis * 10.0f * a_fDistance);
+}
+
 void AFreeCamera::Unk7F020248(TFLOAT a_fDistance)
 {
-    TVector4 vForward = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-    vForward.AsArray()[3] = 1.0f;
+    TVector4 vRight = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+    vRight.AsArray()[3] = 1.0f;
 
-    m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vForward * 10.0f * a_fDistance);
-}
-
-// Stand-ins for stripped inline members; only their constants survive in the
-// original file's .rodata. The real bodies are unknown.
-TSTRIPPED TFLOAT AFreeCamera::UnkStripped1()
-{
-    return 1.0f;
-}
-
-TSTRIPPED TFLOAT AFreeCamera::UnkStripped2()
-{
-    return 10.0f;
+    m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vRight * 10.0f * a_fDistance);
 }
 
 void AFreeCamera::Unk7F020380(TFLOAT a_fAngle)

@@ -24,8 +24,9 @@ public:
     void Unk7F0203A4(TFLOAT a_fAngle);
 
     // Stand-ins for stripped inline members; their real bodies are unknown.
-    TFLOAT UnkStripped1() TSTRIPPED;
-    TFLOAT UnkStripped2() TSTRIPPED;
+    // Stripped moves along the other two axes; only their constants survive.
+    void UnkStripped1(TFLOAT a_fDistance) TSTRIPPED;
+    void UnkStripped2(TFLOAT a_fDistance) TSTRIPPED;
 };
 
 #endif
