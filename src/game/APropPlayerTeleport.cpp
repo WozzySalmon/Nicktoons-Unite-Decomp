@@ -16,11 +16,11 @@
 extern const TINT lbl_80197CFC;
 
 // The four respawn offsets, one for each player (Unk7F13226C).
-static const TFLOAT APropPlayerTeleport_aOffsets[4][4] = {
+static const TFLOAT APropPlayerTeleport_aOffsets[4][4] __asm__("lbl_80076CB0") = {
     { -0.5f, 0.0f, 0.0f, 1.0f },
     { 0.5f, 0.0f, 0.0f, 1.0f },
-    { 0.0f, -0.5f, 0.0f, 1.0f },
-    { 0.0f, 0.5f, 0.0f, 1.0f },
+    { 0.0f, 0.0f, -0.5f, 1.0f },
+    { 0.0f, 0.0f, 0.5f, 1.0f },
 };
 
 typedef T2Vector<TUnk7F132398Entry, 8> APropPlayerTeleportList;
@@ -38,16 +38,9 @@ T2Vector<TUnk7F132398Entry, 8>::Iterator APropPlayerTeleportList::Erase(const It
 
 TDEFINE_CLASS(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
 
-// Differs: T2Vector's constructor zeroes m_oPlayers' count with the member
-// initialisers, but the original zeroes it once, late, in the body (after
-// m_iUnk128), so the original's container is probably not a T2Vector.
 APropPlayerTeleport::APropPlayerTeleport()
+    : m_vUnkD0(TVector4::VEC_ZERO), m_iUnk124(1), m_iUnk128(0), m_iUnk12C(1), m_fUnk130(1.0f)
 {
-    m_vUnkD0 = TVector4::VEC_ZERO;
-    m_iUnk12C = 1;
-    m_fUnk130 = 1.0f;
-    m_iUnk124 = 1;
-    m_iUnk128 = 0;
     m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
 }
 
