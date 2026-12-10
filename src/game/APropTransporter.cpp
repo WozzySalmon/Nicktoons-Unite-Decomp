@@ -32,9 +32,13 @@ void APropTransporter::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     const TUnk7F0699C0 *pPoint = a_pProperties->Unk7F0699C0("DestinationPoint");
     if (pPoint && pPoint->m_iUnk08 == 7) {
         const TFLOAT *pValues = (const TFLOAT *)pPoint->m_pUnk10;
-        TVector4 vPoint(pValues[0], pValues[1], pValues[2], 1.0f);
-        m_fUnkF0 = 0.0f;
+        TVector4 vPoint;
+        vPoint.x = pValues[0];
+        vPoint.y = pValues[1];
+        vPoint.z = pValues[2];
+        vPoint.w = 1.0f;
         m_vDestination = vPoint;
+        m_fUnkF0 = 0.0f;
     }
 }
 
@@ -44,14 +48,8 @@ void APropTransporter::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
     TUnk7F13ED24 *pList = this;
 
-    TString8 sName = pList->Unk7F13EF18(0);
-    {
-        TPString8 oName = TPString8::Create(pPool, sName);
-        pList->Unk7F13F020(pSingleton->Unk7F081A3C(oName), 0);
-    }
-
-    ANTWorldEntity *pEntity = pList->Unk7F13F218();
-    Unk7F13A280(pEntity, &m_vDestination);
+    pList->Unk7F13F020(pSingleton->Unk7F081A3C(TPString8::Create(pPool, pList->Unk7F13EF18(0))), 0);
+    Unk7F13A280(TUnk7F13ED24::Unk7F13F218(), &m_vDestination);
 }
 
 TBOOL APropTransporter::Unk7F13A280(ANTWorldEntity *a_pEntity, TVector4 *a_pVector)
