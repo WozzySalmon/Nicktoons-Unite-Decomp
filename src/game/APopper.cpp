@@ -84,20 +84,24 @@ APopper::~APopper()
     }
 }
 
+// The entity's model, through its animated object (an inline the original
+// expands with its own copy of the base pointer).
+static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
+{
+    return a_pEntity->m_pAnimD0->GetModelRef();
+}
+
 void APopper::Unk7F103634()
 {
     // Looks up the four gun bones and the gun centre.
-    // Near miss (6 of 123): the original also keeps a copy of this + 0x10
-    // (made before the loop) for the gun-centre lookup.
     TString8 str((T2Allocator *)TNULL);
-    ANTCharEntity *pChar = this;
     for (TINT i = 0; i < 4; i++) {
         str.Format("ch_gun%d", i + 1);
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(GetModelRef(this));
         m_aUnk408[i] = oModel->Unk7F05C1C0(str);
     }
     {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(GetModelRef(this));
         m_iUnk418 = oModel->Unk7F05C1C0(TString8("ch_guncentre"));
     }
 }
