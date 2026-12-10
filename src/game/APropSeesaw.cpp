@@ -59,12 +59,12 @@ APropSeesaw::APropSeesaw()
 
 APropSeesaw::~APropSeesaw()
 {
-    T2GenericSList *pList = m_oList19C.List();
-    while (!pList->IsEmpty())
-        TFree(pList->PopFront());
-    pList = m_oList1A0.List();
-    while (!pList->IsEmpty())
-        TFree(pList->PopFront());
+    T2GenericSList &rList = *m_oList19C.List();
+    while (!rList.IsEmpty())
+        TFree(rList.PopFront());
+    T2GenericSList &rList1A0 = *m_oList1A0.List();
+    while (!rList1A0.IsEmpty())
+        TFree(rList1A0.PopFront());
     Unk7F084658();
     if (m_pAnimD0) {
         m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk184);
@@ -90,8 +90,7 @@ void APropSeesaw::Unk7F083FF4(const TMatrix44 &a_rcTransform)
 {
     AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
 
-    TVector4 oOffset = TVector4::VEC_NEGY * 0.67f;
-    TVector4 oPos = GetTranslation() + oOffset;
+    TVector4 oPos = GetTranslation() + TVector4::VEC_NEGY * 0.67f;
     m_pUnk20->m_vUnk10 = oPos;
     m_pUnk188->Unk7F084118(m_vTranslation);
 }
@@ -100,8 +99,7 @@ void APropSeesaw::Unk7F084118(const TVector4 &a_rcPosition)
 {
     AWorldPropAnimated::Unk7F084118(a_rcPosition);
 
-    TVector4 oOffset = TVector4::VEC_NEGY * 0.67f;
-    TVector4 oPos = a_rcPosition + oOffset;
+    TVector4 oPos = a_rcPosition + TVector4::VEC_NEGY * 0.67f;
     m_pUnk20->m_vUnk10 = oPos;
     m_pUnk188->Unk7F084118(m_vTranslation);
 }
