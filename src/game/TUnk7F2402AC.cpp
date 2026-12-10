@@ -1,0 +1,32 @@
+// Unit 0x7F2402A8-0x7F240314: TUnk7F2402AC.
+#include <new>
+#include "game/AApplication.h"
+#include "game/TUnk8019599C.h"
+
+// A class whose only virtual function is empty (vtable 0x800A8678, one
+// slot); nothing in the retail game makes one, so its constructor and size
+// are unknown.
+class TUnk7F2402A8 {
+public:
+    virtual void Unk00();
+};
+
+void TUnk7F2402A8::Unk00()
+{
+}
+
+void TUnk7F2402AC::Init()
+{
+    m_aUnk00[0] = 0;
+    m_aUnk00[3] = 0;
+    m_aUnk00[1] = (TUINT16)TUnk8019599C::ms_pSingleton->m_pUnk20->m_iUnk64;
+    m_aUnk00[2] = 0;
+    for (TINT i = 0; i < 16; i++) {
+        m_aUnk8[i] = 3;
+        m_aiUnk18[i] = 0;
+    }
+    m_aUnk8[0] = 0;
+    m_aUnk8[7] = 0;
+    m_aUnk8[8] = 0;
+    m_aUnk8[12] = 0;
+}

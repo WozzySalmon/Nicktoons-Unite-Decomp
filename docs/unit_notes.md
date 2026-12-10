@@ -20252,3 +20252,23 @@ copies differ and are not merged (75-85 instructions).
   5.0f.
 - TUnk7F202744 and TUnk7F211480 include the headers they need instead of
   TUnk7F20EFA4.h (its `L""` isn't in their `.rodata`).
+
+### SaveLoad split into five files
+
+- `SaveLoad.cpp` was five source files: TUnk80195F10.cpp (the main-thread
+  job runner and the stream/loader jobs, 0x7F23EF68), TUnk7F23FA40.cpp (the
+  NTA texture file loader, 0x7F23FA40), TUnk7F2402AC.cpp (0x7F2402A8),
+  TUnk7F240314.cpp (the save data, 0x7F240314) and SaveLoad.cpp
+  (0x7F240980). TUnk7F23FA40, TUnk7F2402AC and SaveLoad link.
+- TUnk7F23FA40.cpp owns `.sdata` 0x80195F18: `s_apszNTAHeaders`, the
+  accepted file headers `{ "NTA-File", TNULL }` (was `lbl_80195F18`).
+- The empty function at 0x7F2402A8 is the only virtual of a class
+  (`TUnk7F2402A8::Unk00`, vtable 0x800A8678) that nothing constructs.
+- ASaveLoadJobs.h has its classes in the original's order: global vtables
+  come out in the reverse of the class order. TUnk80195F10.cpp's code and
+  `.rodata` match, but it doesn't link: the original writes the inline
+  `~TUnk7F23F844` first of the inline destructors at the end, ours last.
+  Ours only needs TUnk7F23F844's (local) vtable once the other inline
+  destructors are written; something in the original needed it earlier.
+  Defining the destructor `inline` outside the class changes nothing.
+- TUnk7F240314.cpp: `Unk7F240648` still differs.

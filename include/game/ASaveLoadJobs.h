@@ -9,6 +9,27 @@
 
 class TKeyframeLibrary;
 
+// The classes are in the original's order (it sets the order of the
+// vtables and of the inline destructors in game/TUnk80195F10.cpp). The
+// stream jobs that aren't OpenBarnyard's have no counterparts in the
+// available Toshi sources; they are named after their Process functions. Each is a
+// TTRBStreamJob that, once its file is read on the stream thread, queues one
+// or two steps (TUnk7F23F844) to run on the main thread. A step points back
+// at its job. All their destructors are inline: the original emits them at
+// the end of the unit, and a job's destructor inlines its steps' and its
+// bases' (the derived vtable stores are dead and dropped). The jobs declare
+// no destructor: with a declared empty one the register numbers differ.
+
+// A main-thread step: a list node, a flag, then the vtable pointer at 0xC,
+// with one pure virtual. Its vtable is _vt.12TUnk7F23F844 (lbl_800A85C8).
+class TUnk7F23F844 : public T2GenericDList::Node {
+public:
+    virtual ~TUnk7F23F844() {}
+    virtual void Process() = 0;
+
+    TBOOL m_bUnk8; // 0x8
+};
+
 // OpenBarnyard's AMainThreadJob: an intrusive-list node, a finished flag,
 // then the vtable pointer. The older game has only BeginJob and RunJob.
 class AMainThreadJob : public T2DList<AMainThreadJob>::Node {
@@ -21,6 +42,70 @@ public:
     TBOOL IsFinished() const { return m_bIsFinished; }
 
     TBOOL m_bIsFinished;
+};
+
+// OpenBarnyard's AKeyframeLibStreamJob.
+class AKeyframeLibStreamJob : public TFileStreamJob {
+public:
+    AKeyframeLibStreamJob();
+    virtual ~AKeyframeLibStreamJob() {}
+    virtual void Process();
+
+    TKeyframeLibrary *m_pLibrary;
+    TCHAR m_szName[64];
+};
+
+// Builds the job's object from its TRB (fn_7F23F294).
+class TUnk7F23F294 : public TUnk7F23F844 {
+public:
+    virtual ~TUnk7F23F294() {}
+    virtual void Process();
+
+    class TUnk7F23F250 *m_pJob; // 0x10
+};
+
+class TUnk7F23F250 : public TTRBStreamJob {
+public:
+    virtual void Process();
+
+    void *m_unk50;              // 0x50
+    TUnk7F23F294 m_oStep54;     // 0x54
+};
+
+// Loads the job's model from its TRB (fn_7F23F340).
+class TUnk7F23F340 : public TUnk7F23F844 {
+public:
+    virtual ~TUnk7F23F340() {}
+    virtual void Process();
+
+    class TUnk7F23F2D8 *m_pJob; // 0x10
+};
+
+class TUnk7F23F2D8 : public TTRBStreamJob {
+public:
+    virtual void Process();
+
+    TModel *m_pModel50;         // 0x50: made by CreateModel from the file name
+    TUnk7F23F340 m_oStep54;     // 0x54
+};
+
+// Gives the loaded model to the job's managed model and marks the job done
+// (fn_7F23F3BC).
+class TUnk7F23F3BC : public TUnk7F23F844 {
+public:
+    virtual ~TUnk7F23F3BC() {}
+    virtual void Process();
+
+    class TUnk7F23F36C *m_pJob; // 0x10
+};
+
+class TUnk7F23F36C : public TUnk7F23F2D8 {
+public:
+    virtual void Process();
+
+    TManagedModel *m_pModelRef68;  // 0x68
+    TUnk7F23F3BC m_oStep6C;        // 0x6C
+    T2GenericDList::Node *m_pUnk80; // 0x80: another step to queue, if any
 };
 
 // OpenBarnyard's AModelLoaderJob, before the cancel callback was added: it
@@ -56,89 +141,6 @@ public:
     TString8 m_FileName;
     TTRB *m_pTRB;
     void *m_pMatLib;
-};
-
-// OpenBarnyard's AKeyframeLibStreamJob.
-class AKeyframeLibStreamJob : public TFileStreamJob {
-public:
-    AKeyframeLibStreamJob();
-    virtual ~AKeyframeLibStreamJob() {}
-    virtual void Process();
-
-    TKeyframeLibrary *m_pLibrary;
-    TCHAR m_szName[64];
-};
-
-// The other stream jobs in this unit have no counterparts in the available
-// Toshi sources; they are named after their Process functions. Each is a
-// TTRBStreamJob that, once its file is read on the stream thread, queues one
-// or two steps (TUnk7F23F844) to run on the main thread. A step points back
-// at its job. All their destructors are inline: the original emits them at
-// the end of the unit, and a job's destructor inlines its steps' and its
-// bases' (the derived vtable stores are dead and dropped). The jobs declare
-// no destructor: with a declared empty one the register numbers differ.
-
-// A main-thread step: a list node, a flag, then the vtable pointer at 0xC,
-// with one pure virtual. Its vtable is _vt.12TUnk7F23F844 (lbl_800A85C8).
-class TUnk7F23F844 : public T2GenericDList::Node {
-public:
-    virtual ~TUnk7F23F844() {}
-    virtual void Process() = 0;
-
-    TBOOL m_bUnk8; // 0x8
-};
-
-// Builds the job's object from its TRB (fn_7F23F294).
-class TUnk7F23F294 : public TUnk7F23F844 {
-public:
-    virtual ~TUnk7F23F294() {}
-    virtual void Process();
-
-    class TUnk7F23F250 *m_pJob; // 0x10
-};
-
-// Loads the job's model from its TRB (fn_7F23F340).
-class TUnk7F23F340 : public TUnk7F23F844 {
-public:
-    virtual ~TUnk7F23F340() {}
-    virtual void Process();
-
-    class TUnk7F23F2D8 *m_pJob; // 0x10
-};
-
-// Gives the loaded model to the job's managed model and marks the job done
-// (fn_7F23F3BC).
-class TUnk7F23F3BC : public TUnk7F23F844 {
-public:
-    virtual ~TUnk7F23F3BC() {}
-    virtual void Process();
-
-    class TUnk7F23F36C *m_pJob; // 0x10
-};
-
-class TUnk7F23F250 : public TTRBStreamJob {
-public:
-    virtual void Process();
-
-    void *m_unk50;              // 0x50
-    TUnk7F23F294 m_oStep54;     // 0x54
-};
-
-class TUnk7F23F2D8 : public TTRBStreamJob {
-public:
-    virtual void Process();
-
-    TModel *m_pModel50;         // 0x50: made by CreateModel from the file name
-    TUnk7F23F340 m_oStep54;     // 0x54
-};
-
-class TUnk7F23F36C : public TUnk7F23F2D8 {
-public:
-    virtual void Process();
-
-    TManagedModel *m_pModelRef68;  // 0x68
-    TUnk7F23F3BC m_oStep6C;        // 0x6C
-    T2GenericDList::Node *m_pUnk80; // 0x80: another step to queue, if any
 };
 
 #endif
