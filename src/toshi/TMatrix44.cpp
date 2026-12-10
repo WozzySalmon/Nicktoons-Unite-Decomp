@@ -1,8 +1,8 @@
 // Unit 0x7F292AE8-0x7F293CE8 (was game/Unk7F292AE8.cpp): TMatrix44
-// (include/toshi/TMatrix44.h), as in OpenToshi (de Blob). NonMatching: 27 of
-// 29 functions match. Unk7F2933F8 (LookAtDirection: the cross product's
-// address is kept in a saved register) and Unk7F293890 (MatToQuat: the
-// original has one copy of the z branch in the middle) differ.
+// (include/toshi/TMatrix44.h), as in OpenToshi (de Blob). NonMatching: 28 of
+// 29 functions match. Unk7F293890 (MatToQuat: the original has one copy of
+// the z branch in the middle) differs. Unk7F2933F8 (LookAtDirection) sets
+// the three rows with the inline SetBasisVector, as OpenToshi does.
 
 #include <new>
 #include "toshi/TMatrix44.h"
@@ -295,12 +295,9 @@ void TMatrix44::Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcU
     vProjection.Multiply(-1.0f);
     TVector4 vCrossProduct;
     vCrossProduct.CrossProduct(vProjection, a_rcDirection);
-    AsBasisVector4(BASISVECTOR_RIGHT) = vCrossProduct;
-    AsBasisVector4(BASISVECTOR_RIGHT).w = 0.0f;
-    AsBasisVector4(BASISVECTOR_UP) = vProjection;
-    AsBasisVector4(BASISVECTOR_UP).w = 0.0f;
-    AsBasisVector4(BASISVECTOR_FORWARD) = a_rcDirection;
-    AsBasisVector4(BASISVECTOR_FORWARD).w = 0.0f;
+    SetBasisVector(BASISVECTOR_RIGHT, vCrossProduct);
+    SetBasisVector(BASISVECTOR_UP, vProjection);
+    SetBasisVector(BASISVECTOR_FORWARD, a_rcDirection);
 
 }
 

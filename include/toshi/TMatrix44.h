@@ -156,6 +156,15 @@ public:
     // the vector's stack slot comes before a model reference taken in a
     // block between the declaration and the copy (AVlad).
     void GetTranslation(TVector4 &a_rOut) const { a_rOut = AsBasisVector4(BASISVECTOR_TRANSLATION); }
+    // Sets a row, its w 1 for the translation and 0 for the axes
+    // (OpenToshi's SetBasisVector; the game's LookAtDirection sets the three
+    // axes with it).
+    void SetBasisVector(BASISVECTOR a_iIndex, const TVector4 &a_rcVector)
+    {
+        TVector4 &rCol = AsBasisVector4(a_iIndex);
+        rCol = a_rcVector;
+        rCol.w = (a_iIndex >= 3) ? 1.0f : 0.0f;
+    }
     // Copies a row out (like GetTranslation(TVector4 &)); AWeaponFlareGun's
     // copy of the forward row needs the out parameter.
     void GetBasisVector4(BASISVECTOR a_iIndex, TVector4 &a_rOut) const { a_rOut = AsBasisVector4(a_iIndex); }
