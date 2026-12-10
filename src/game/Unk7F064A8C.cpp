@@ -44,6 +44,20 @@ void Unk7F254618(void *a_pThis, TINT a_iFlags) __asm__("fn_7F254618");
 struct TUnk80195910Vec3 {
     TUnk80195910Vec3() {}
     TUnk80195910Vec3(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) : m_fX(a_fX), m_fY(a_fY), m_fZ(a_fZ) {}
+    TUnk80195910Vec3(const TUnk80195910Vec3 &a_rVec) : m_fX(a_rVec.m_fX), m_fY(a_rVec.m_fY), m_fZ(a_rVec.m_fZ) {}
+    ~TUnk80195910Vec3() {}
+    TUnk80195910Vec3 &Zero()
+    {
+        m_fX = m_fY = m_fZ = 0.0f;
+        return *this;
+    }
+    TUnk80195910Vec3 &Set(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+    {
+        m_fX = a_fX;
+        m_fY = a_fY;
+        m_fZ = a_fZ;
+        return *this;
+    }
     TFLOAT m_fX, m_fY, m_fZ;
 };
 
@@ -54,11 +68,8 @@ struct TUnk7F2465C0 {
 };
 
 struct TUnk80195910SetA : public TUnk7F2465C0 {
-    TUnk80195910SetA() : m_vUnk14(0.0f, 0.0f, 0.0f)
+    TUnk80195910SetA() : m_iUnk10(0), m_vUnk14(0.0f, 0.0f, 0.0f), m_fUnk20(0.0f), m_fUnk24(1.1f)
     {
-        m_iUnk10 = 0;
-        m_fUnk20 = 0.0f;
-        m_fUnk24 = 1.1f;
     }
     TINT m_iUnk10;
     TUnk80195910Vec3 m_vUnk14;
@@ -66,10 +77,12 @@ struct TUnk80195910SetA : public TUnk7F2465C0 {
 };
 
 struct TUnk80195910SetB : public TUnk7F2465C0 {
-    TUnk80195910SetB() : m_vUnk14(0.0f, 0.0f, 0.0f), m_vUnk20(0.0f, 0.0f, 0.0f)
+    TUnk80195910SetB()
     {
-        m_fUnk2C = 1.1f;
         m_iUnk10 = 0;
+        m_fUnk2C = 1.1f;
+        m_vUnk14.Zero();
+        m_vUnk20.Zero();
     }
     TINT m_iUnk10;
     TUnk80195910Vec3 m_vUnk14;
@@ -77,19 +90,27 @@ struct TUnk80195910SetB : public TUnk7F2465C0 {
     TFLOAT m_fUnk2C;
 };
 
+struct TUnk80195910Segment {
+    TUnk80195910Vec3 mP0;
+    TUnk80195910Vec3 mP1;
+};
+
+struct TUnk80195910LSS : public TUnk80195910Segment {
+    TFLOAT mRadius;
+};
+
 struct TUnk80195910SetC : public TUnk7F2465C0 {
     TUnk80195910SetC()
     {
         m_iUnk10 = 0;
-        m_vUnk14 = TUnk80195910Vec3(0.0f, 0.0f, 0.0f);
-        m_vUnk20 = TUnk80195910Vec3(0.0f, 0.0f, 0.0f);
-        m_fUnk30 = 1.1f;
-        m_fUnk2C = 0.0f;
+        m_oPrevious.mP0 = TUnk80195910Vec3(0.0f, 0.0f, 0.0f);
+        m_oPrevious.mP1 = TUnk80195910Vec3(0.0f, 0.0f, 0.0f);
+        m_oPrevious.mRadius = 0.0f;
+        m_fFatCoeff = 1.1f;
     }
     TINT m_iUnk10;
-    TUnk80195910Vec3 m_vUnk14;
-    TUnk80195910Vec3 m_vUnk20;
-    TFLOAT m_fUnk2C, m_fUnk30;
+    TUnk80195910LSS m_oPrevious;
+    TFLOAT m_fFatCoeff;
 };
 
 struct TUnk7F2545B0 {
