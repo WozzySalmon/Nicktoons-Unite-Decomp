@@ -11,7 +11,7 @@ class AGUISoundFactory : public TGUISoundFactory {
     TDECLARE_CLASS();
 
 public:
-    AGUISoundFactory() __asm__("fn_7F0355B8");
+    AGUISoundFactory();
     virtual ~AGUISoundFactory();
 
     virtual TINT16 GetSoundID(const PPropertyName &a_rcName) __asm__("fn_7F0356A0");
@@ -38,17 +38,20 @@ public:
 
     struct TUnk4 {
         TUnk4() {}
-        TUnk4(TINT a_iUnk4)
+        TUnk4(TINT a_iUnk4, TINT a_iUnk8)
         {
             m_iUnk8 = 0;
             m_iUnk4 = a_iUnk4;
-            m_pUnkC = TNULL;
-            m_pUnk10 = TNULL;
+            m_pUnkC = a_iUnk8;
+            if (m_pUnkC > 0)
+                m_pUnk10 = new TUnk7F035610[m_pUnkC];
+            else
+                m_pUnk10 = TNULL;
         }
 
         TINT m_iUnk4;           // 0x0: 10
         TINT m_iUnk8;           // 0x4: entries in the array
-        void *m_pUnkC;          // 0x8
+        TINT m_pUnkC;           // 0x8
         TUnk7F035610 *m_pUnk10; // 0xC: array of 0xC-byte entries
     }; // 0x10
 

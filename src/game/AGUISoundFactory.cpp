@@ -7,13 +7,8 @@
 
 TDEFINE_CLASS(AGUISoundFactory, TGUISoundFactory, 0x10000, 4);
 
-AGUISoundFactory::AGUISoundFactory()
+AGUISoundFactory::AGUISoundFactory() : m_oUnk4(10, 0)
 {
-    TUnk4 *pUnk = &m_oUnk4;
-    pUnk->m_pUnkC = TNULL;
-    pUnk->m_pUnk10 = TNULL;
-    pUnk->m_iUnk8 = 0;
-    pUnk->m_iUnk4 = 10;
 }
 
 AGUISoundFactory::~AGUISoundFactory()
