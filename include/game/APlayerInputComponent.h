@@ -59,6 +59,6 @@ public:
 };
 
 // A free function in this unit (it has no `this` argument).
-void Unk7F0BBCA8(TVector2 &a_rOut, TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad);
+TVector2 &Unk7F0BBCA8(TVector2 &a_rOut, TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad);
 
 #endif

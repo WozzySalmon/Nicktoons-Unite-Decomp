@@ -203,12 +203,12 @@ void APlayerInputComponent::Unk7F0BBC9C()
     m_iUnk4C = 0;
 }
 
-void Unk7F0BBCA8(TVector2 &a_rOut, TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad)
+TVector2 &Unk7F0BBCA8(TVector2 &a_rOut, TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad)
 {
     TVector2 oAxes;
     oAxes.x = a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 0);
     oAxes.y = -a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 1);
-    a_rOut = oAxes;
+    return a_rOut = oAxes;
 }
 
 TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent)
@@ -340,7 +340,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
             } else if (a_pEvent->m_eEventType == 1) {
                 m_iUnk38 = 1;
                 m_iUnk3C = 0;
-                pPlayer->Unk7F0A2DE0();
+                pPlayer->Unk7F0A2DE0(5);
             }
             break;
 
@@ -371,13 +371,13 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
             if (a_pEvent->m_eEventType == 0) {
                 if (m_iUnk3C != 0) {
                     if (a_iDoodad == 0x11)
-                        pPlayer->Unk7F0A2DE0();
+                        pPlayer->Unk7F0A2DE0(0);
                     else if (a_iDoodad == 0x12)
-                        pPlayer->Unk7F0A2DE0();
+                        pPlayer->Unk7F0A2DE0(3);
                     else if (a_iDoodad == 0x13)
-                        pPlayer->Unk7F0A2DE0();
+                        pPlayer->Unk7F0A2DE0(2);
                     else
-                        pPlayer->Unk7F0A2DE0();
+                        pPlayer->Unk7F0A2DE0(1);
                 } else {
                     if (((ANTWorldEntity *)pPlayer->m_pUnk4E0)->Unk7F084624() != 1)
                         return 0;
@@ -392,13 +392,13 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
                 }
             } else if (a_pEvent->m_eEventType == 1) {
                 if (a_iDoodad == 0x11)
-                    pPlayer->Unk7F0A2DE0();
+                    pPlayer->Unk7F0A2DE0(5);
                 else if (a_iDoodad == 0x12)
-                    pPlayer->Unk7F0A2DE0();
+                    pPlayer->Unk7F0A2DE0(5);
                 else if (a_iDoodad == 0x13)
-                    pPlayer->Unk7F0A2DE0();
+                    pPlayer->Unk7F0A2DE0(5);
                 else
-                    pPlayer->Unk7F0A2DE0();
+                    pPlayer->Unk7F0A2DE0(5);
             }
             break;
 
@@ -438,6 +438,6 @@ void APlayerInputComponent::Unk7F0BC4B0()
         m_iUnk3C = 0;
         m_iUnk38 = 1;
         if (pPlayer != TNULL)
-            pPlayer->Unk7F0A2DE0();
+            pPlayer->Unk7F0A2DE0(5);
     }
 }
