@@ -20084,3 +20084,6 @@ copies differ and are not merged (75-85 instructions).
   at the call (other spellings swap f0/f13).
 - Needs the stripped -1.0f helper at the end (as Unk7F089CDC and
   APropSmallBubblePlatform).
+- `toshi/TTransformObject.cpp` is linked (2026-12-10): its `.rodata` is the 0x50 bytes at `0x800AF608-0x800AF658` (`"bad_alloc"`, the `TString8` length error string, 1.0f).
+- `toshi/TShader.cpp` owns `.rodata 0x800AF258-0x800AF3C0`, `.bss 0x80133210-0x801332A0` (the three `ms_oClass`) and `.sbss 0x8019762C` (`sm_oShaderList`), and its code size now matches (TMaterial's `SetTexture`/`SetTextureNum` are TSTRIPPED inlines defined after the class, so this vtable unit no longer writes them out). Still NonMatching: the original has a zero word after `"bad_alloc"`, so its `TString8` error string starts at 0x10; the compiled string starts at 0xC.
+

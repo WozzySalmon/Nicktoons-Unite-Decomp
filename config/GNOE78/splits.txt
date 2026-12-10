@@ -4516,6 +4516,9 @@ toshi/TShader.cpp:
 	.vmtext     start:0x7F2A692C end:0x7F2A6EC8
 	.ctors      start:0x7F3151A4 end:0x7F3151A8
 	.dtors      start:0x7F315A2C end:0x7F315A30
+	.rodata     start:0x800AF258 end:0x800AF3C0
+	.bss        start:0x80133210 end:0x801332A0
+	.sbss       start:0x8019762C end:0x80197630
 
 toshi/TTextureFactory.cpp:
 	.vmtext     start:0x7F2A6EC8 end:0x7F2A7224
@@ -4531,6 +4534,7 @@ toshi/TTextureResource.cpp:
 
 toshi/TTransformObject.cpp:
 	.vmtext     start:0x7F2A73BC end:0x7F2A7A04
+	.rodata     start:0x800AF608 end:0x800AF658
 
 toshi/TVertexFactoryResourceInterface.cpp:
 	.vmtext     start:0x7F2A7A04 end:0x7F2A7C78

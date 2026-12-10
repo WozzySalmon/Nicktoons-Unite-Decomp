@@ -1106,7 +1106,7 @@ config.libs = [
             Object(NonMatching, "toshi/TShader.cpp"),
             Object(NonMatching, "toshi/TTextureFactory.cpp"),
             Object(Matching, "toshi/TTextureResource.cpp"),
-            Object(NonMatching, "toshi/TTransformObject.cpp"),
+            Object(Matching, "toshi/TTransformObject.cpp"),
             Object(Matching, "toshi/TVertexFactoryResourceInterface.cpp"),
             Object(Matching, "toshi/TVertexPoolResourceInterface.cpp"),
             Object(Matching, "toshi/Unk7F2A7E70.cpp"),
