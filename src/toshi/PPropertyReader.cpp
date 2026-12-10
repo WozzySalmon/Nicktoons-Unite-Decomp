@@ -398,9 +398,7 @@ TBOOL PPropertyReader::ResolveIncludePath(const TString8 &a_rcIncludeName, TStri
     if (iLength < 5 || a_rcIncludeName[iLength - 4] != '.')
         bNoExtension = TTRUE;
     TBOOL bAbsolute = iLength >= 5 && a_rcIncludeName[1] == ':';
-    TINT iSlash = m_strFileName.FindReverse('/', -1);
-    TINT iBackSlash = m_strFileName.FindReverse('\\', -1);
-    TINT iSeparator = TMath::Max(iSlash, iBackSlash);
+    TINT iSeparator = TMath::Max(m_strFileName.FindReverse('/', -1), m_strFileName.FindReverse('\\', -1));
 
     if (iSeparator == -1 || bAbsolute) {
         a_rOutPath = a_rcIncludeName;
@@ -429,14 +427,14 @@ TBOOL PPropertyReader::LoadInclude(const TString8 &a_rcPath, PProperties &a_rPro
 
     PPropertyReader oReader;
 
-    if (oReader.Load(a_rcPath, a_rProperties, TFALSE))
-        return TTRUE;
+    if (!oReader.Load(a_rcPath, a_rProperties, TFALSE)) {
+        TString8 strWarning;
+        strWarning.Format("Failed to parse nested include file '%s'", a_rcPath.m_pBuffer);
+        Warning(strWarning);
+        return TFALSE;
+    }
 
-    TString8 strWarning;
-    strWarning.Format("Failed to parse nested include file '%s'", a_rcPath.m_pBuffer);
-    Warning(strWarning);
-
-    return TFALSE;
+    return TTRUE;
 }
 
 TBOOL PPropertyReader::GetValue(PPropertyValue &a_rValue)
