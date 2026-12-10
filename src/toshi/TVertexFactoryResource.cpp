@@ -221,134 +221,97 @@ void TUnk7F2B3F60::Update()
 
 void TUnk7F2B3F60::Unk7F2B4038()
 {
-    TFLOAT fNear = m_ProjParams.m_fNearClip;
-    TFLOAT fFar = m_ProjParams.m_fFarClip;
-    TFLOAT fHeight = m_oParams.fHeight;
-    TFLOAT fWidth = m_oParams.fWidth;
-    TFLOAT fDiff = fNear - fFar;
-
-    struct Header {
-        TFLOAT m_af[6];
-    } oHeader;
-    oHeader.m_af[0] = m_ProjParams.m_Centre.x;
-    oHeader.m_af[1] = m_ProjParams.m_Centre.y;
-    oHeader.m_af[2] = m_ProjParams.m_Proj.x;
-    oHeader.m_af[3] = m_ProjParams.m_Proj.y;
-    oHeader.m_af[4] = fNear;
-    oHeader.m_af[5] = fFar;
-
-    TFLOAT a[16];
-    a[0] = 2.0f * m_ProjParams.m_Proj.x / fWidth;
-    a[1] = 0.0f;
-    a[2] = 0.0f;
-    a[3] = 0.0f;
-    a[4] = 2.0f * m_ProjParams.m_Proj.y / fHeight;
-    a[5] = 0.0f;
-    a[6] = 0.0f;
-    a[7] = fNear / fDiff;
-    a[8] = 2.0f * m_ProjParams.m_Centre.x / fWidth - 1.0f;
-    a[9] = fNear * fFar / fDiff;
-    a[10] = -1.0f;
-    a[11] = 0.0f;
-    a[12] = 0.0f;
-    a[13] = 2.0f * m_ProjParams.m_Centre.y / fHeight - 1.0f;
-    a[14] = 0.0f;
-
-    m_oUnk3D0.Transpose(*(const TMatrix44 *)a);
+    PROJECTIONPARAMS oProjParams = m_ProjParams;
+    const PROJECTIONPARAMS &rProjParams = m_ProjParams;
+    const VIEWPORTPARAMS &rViewportParams = m_oParams;
+    TMatrix44 oMatrix;
+    oMatrix.m_f11 = rProjParams.m_Proj.x * 2.0f / rViewportParams.fWidth;
+    oMatrix.m_f21 = 0.0f;
+    oMatrix.m_f31 = rProjParams.m_Centre.x * 2.0f / rViewportParams.fWidth - 1.0f;
+    oMatrix.m_f41 = 0.0f;
+    oMatrix.m_f12 = 0.0f;
+    oMatrix.m_f22 = rProjParams.m_Proj.y * 2.0f / rViewportParams.fHeight;
+    oMatrix.m_f32 = rProjParams.m_Centre.y * 2.0f / rViewportParams.fHeight - 1.0f;
+    oMatrix.m_f42 = 0.0f;
+    oMatrix.m_f13 = 0.0f;
+    oMatrix.m_f23 = 0.0f;
+    oMatrix.m_f33 = rProjParams.m_fNearClip / (rProjParams.m_fNearClip - rProjParams.m_fFarClip);
+    oMatrix.m_f43 = (rProjParams.m_fNearClip * rProjParams.m_fFarClip) / (rProjParams.m_fNearClip - rProjParams.m_fFarClip);
+    oMatrix.m_f14 = 0.0f;
+    oMatrix.m_f24 = 0.0f;
+    oMatrix.m_f34 = -1.0f;
+    oMatrix.m_f44 = 0.0f;
+    m_oUnk3D0.Transpose(oMatrix);
 }
 
 void TUnk7F2B38EC::Unk7F2B3964() {}
 
 void TUnk7F2B3F60::Unk7F2B4158()
 {
-    TVector4 v0, v1, v2, v3;
-    TFLOAT fA = 1.0f / m_ProjParams.m_Proj.x;
-    TFLOAT fB = 1.0f / m_ProjParams.m_Proj.y;
-    TFLOAT fC = -m_ProjParams.m_Centre.x * fA;
-    TFLOAT fD = -m_ProjParams.m_Centre.y * fB;
-    TFLOAT fE = (m_oParams.fWidth - m_ProjParams.m_Centre.x) * fA;
-    TFLOAT fF = (m_oParams.fHeight - m_ProjParams.m_Centre.y) * fB;
+    const PROJECTIONPARAMS &rProjParams = m_ProjParams;
+    const VIEWPORTPARAMS &rViewportParams = m_oParams;
+    TFLOAT fVal1 = 1.0f / rProjParams.m_Proj.x;
+    TFLOAT fVal2 = 1.0f / rProjParams.m_Proj.y;
+    TVector4 vec1(-rProjParams.m_Centre.x * fVal1, -rProjParams.m_Centre.y * fVal2, 1.0f, 0.0f);
+    TVector4 vec2((rViewportParams.fWidth - rProjParams.m_Centre.x) * fVal1,
+                  -rProjParams.m_Centre.y * fVal2, 1.0f, 0.0f);
+    TVector4 vec3(-rProjParams.m_Centre.x * fVal1,
+                  (rViewportParams.fHeight - rProjParams.m_Centre.y) * fVal2, 1.0f, 0.0f);
+    TVector4 vec4((rViewportParams.fWidth - rProjParams.m_Centre.x) * fVal1,
+                  (rViewportParams.fHeight - rProjParams.m_Centre.y) * fVal2, 1.0f, 0.0f);
 
-    v0.Set(fC, fD, 1.0f, 0.0f);
-    v1.Set(fE, fD, 1.0f, 0.0f);
-    v2.Set(fC, fF, 1.0f, 0.0f);
-    v3.Set(fE, fF, 1.0f, 0.0f);
-
-    TPlane *pPlanes = m_aFrustumPlanes;
-    TVector4 oPlane;
-    oPlane.CrossProduct(v0, v2);
-    oPlane.AsVector3().Normalize();
-    pPlanes[0].m_Normal.Set(oPlane.x, oPlane.y, oPlane.z);
-    pPlanes[0].m_fDistance = oPlane.w;
-    oPlane.CrossProduct(v3, v1);
-    oPlane.AsVector3().Normalize();
-    pPlanes[1].m_Normal.Set(oPlane.x, oPlane.y, oPlane.z);
-    pPlanes[1].m_fDistance = oPlane.w;
-    oPlane.CrossProduct(v1, v0);
-    oPlane.AsVector3().Normalize();
-    pPlanes[2].m_Normal.Set(oPlane.x, oPlane.y, oPlane.z);
-    pPlanes[2].m_fDistance = oPlane.w;
-    oPlane.CrossProduct(v2, v3);
-    oPlane.AsVector3().Normalize();
-    pPlanes[3].m_Normal.Set(oPlane.x, oPlane.y, oPlane.z);
-    pPlanes[3].m_fDistance = oPlane.w;
-
-    pPlanes[4].m_Normal.Set(0.0f, -m_ProjParams.m_fNearClip, -1.0f);
-    pPlanes[4].m_fDistance = 0.0f;
-    pPlanes[5].m_Normal.Set(0.0f, m_ProjParams.m_fFarClip, 1.0f);
-    pPlanes[5].m_fDistance = 0.0f;
+    m_aFrustumPlanes[0].AsVector4().CrossProduct(vec1, vec3);
+    m_aFrustumPlanes[1].AsVector4().CrossProduct(vec4, vec2);
+    m_aFrustumPlanes[2].AsVector4().CrossProduct(vec2, vec1);
+    m_aFrustumPlanes[3].AsVector4().CrossProduct(vec3, vec4);
+    m_aFrustumPlanes[0].m_Normal.Normalize();
+    m_aFrustumPlanes[1].m_Normal.Normalize();
+    m_aFrustumPlanes[2].m_Normal.Normalize();
+    m_aFrustumPlanes[3].m_Normal.Normalize();
+    m_aFrustumPlanes[4].AsVector4().Set(0.0f, 0.0f, -1.0f, -rProjParams.m_fNearClip);
+    m_aFrustumPlanes[5].AsVector4().Set(0.0f, 0.0f, 1.0f, rProjParams.m_fFarClip);
 }
 
 void TUnk7F2B3F60::Unk7F2B42E4()
 {
-    TFLOAT fNear = m_ProjParams.m_fNearClip;
-    TFLOAT fFar = m_ProjParams.m_fFarClip;
-    TFLOAT fDiff = fFar - fNear;
-    TFLOAT fWidth = m_oParams.fWidth;
-    TFLOAT fHeight = m_oParams.fHeight;
-    TFLOAT a[0x12];
-    a[0] = 2.0f * m_ProjParams.m_Proj.x / fWidth;
-    a[1] = 0.0f;
-    a[2] = 0.0f;
-    a[3] = 0.0f;
-    a[4] = 2.0f * m_ProjParams.m_Proj.y / fHeight;
-    a[5] = 0.0f;
-    a[6] = 0.0f;
-    a[7] = 0.0f;
-    a[8] = 2.0f * m_ProjParams.m_Centre.x / fWidth;
-    a[9] = 0.0f;
-    a[10] = 2.0f * m_ProjParams.m_Centre.y / fHeight;
-    a[11] = 0.0f;
-    a[12] = 0.0f;
-    a[13] = -fFar / fDiff;
-    a[14] = 0.0f;
-    a[15] = -1.0f / fDiff;
-    a[16] = 1.0f - fNear / fDiff;
-    a[17] = fNear - 1.0f;
-    m_oUnk3D0.Transpose(*(const TMatrix44 *)a);
+    const PROJECTIONPARAMS &rProjParams = m_ProjParams;
+    const VIEWPORTPARAMS &rViewportParams = m_oParams;
+    TMatrix44 oMatrix;
+    oMatrix.m_f11 = rProjParams.m_Proj.x * 2.0f / rViewportParams.fWidth;
+    oMatrix.m_f21 = 0.0f;
+    oMatrix.m_f31 = 0.0f;
+    oMatrix.m_f41 = rProjParams.m_Centre.x * 2.0f / rViewportParams.fWidth - 1.0f;
+    oMatrix.m_f12 = 0.0f;
+    oMatrix.m_f22 = rProjParams.m_Proj.y * 2.0f / rViewportParams.fHeight;
+    oMatrix.m_f32 = 0.0f;
+    oMatrix.m_f42 = 1.0f - rProjParams.m_Centre.y * 2.0f / rViewportParams.fHeight;
+    oMatrix.m_f13 = 0.0f;
+    oMatrix.m_f23 = 0.0f;
+    oMatrix.m_f33 = -1.0f / (rProjParams.m_fFarClip - rProjParams.m_fNearClip);
+    oMatrix.m_f43 = -rProjParams.m_fFarClip / (rProjParams.m_fFarClip - rProjParams.m_fNearClip);
+    oMatrix.m_f14 = 0.0f;
+    oMatrix.m_f24 = 0.0f;
+    oMatrix.m_f34 = 0.0f;
+    oMatrix.m_f44 = 1.0f;
+    m_oUnk3D0.Transpose(oMatrix);
 }
 
 void TUnk7F2B3F60::Unk7F2B43C4()
 {
-    TPlane *pPlanes = m_aFrustumPlanes;
-    TFLOAT fA = 1.0f / m_ProjParams.m_Proj.x;
-    TFLOAT fB = 1.0f / m_ProjParams.m_Proj.y;
-    TFLOAT fC = m_ProjParams.m_Centre.x;
-    TFLOAT fD = m_ProjParams.m_Centre.y;
-    TFLOAT fE = (m_oParams.fWidth - fC) * fA;
-    TFLOAT fF = (m_oParams.fHeight - fD) * fB;
-    pPlanes[0].m_Normal.Set(0.0f, 0.0f, fC * fA);
-    pPlanes[0].m_fDistance = 0.0f;
-    pPlanes[1].m_Normal.Set(0.0f, 0.0f, fE);
-    pPlanes[1].m_fDistance = 0.0f;
-    pPlanes[2].m_Normal.Set(0.0f, 0.0f, fD * fB);
-    pPlanes[2].m_fDistance = 0.0f;
-    pPlanes[3].m_Normal.Set(0.0f, 0.0f, fF);
-    pPlanes[3].m_fDistance = 0.0f;
-    pPlanes[4].m_Normal.Set(0.0f, 0.0f, -m_ProjParams.m_fNearClip);
-    pPlanes[4].m_fDistance = 0.0f;
-    pPlanes[5].m_Normal.Set(0.0f, 0.0f, m_ProjParams.m_fFarClip);
-    pPlanes[5].m_fDistance = 0.0f;
+    const PROJECTIONPARAMS &rProjParams = m_ProjParams;
+    const VIEWPORTPARAMS &rViewportParams = m_oParams;
+    TFLOAT fWidth = rViewportParams.fWidth;
+    TFLOAT fHeight = rViewportParams.fHeight;
+    TFLOAT fCentreX = rProjParams.m_Centre.x;
+    TFLOAT fCentreY = rProjParams.m_Centre.y;
+    TFLOAT fProjXOverOne = 1.0f / rProjParams.m_Proj.x;
+    TFLOAT fProjYOverOne = 1.0f / rProjParams.m_Proj.y;
+    m_aFrustumPlanes[0].AsVector4().Set(-1.0f, 0.0f, 0.0f, -(-fCentreX * fProjXOverOne));
+    m_aFrustumPlanes[1].AsVector4().Set(1.0f, 0.0f, 0.0f, (fWidth - fCentreX) * fProjXOverOne);
+    m_aFrustumPlanes[2].AsVector4().Set(0.0f, -1.0f, 0.0f, -(-fCentreY * fProjYOverOne));
+    m_aFrustumPlanes[3].AsVector4().Set(0.0f, 1.0f, 0.0f, (fHeight - fCentreY) * fProjYOverOne);
+    m_aFrustumPlanes[4].AsVector4().Set(0.0f, 0.0f, -1.0f, -rProjParams.m_fNearClip);
+    m_aFrustumPlanes[5].AsVector4().Set(0.0f, 0.0f, 1.0f, rProjParams.m_fFarClip);
 }
 
 void TUnk7F2B3F60::Unk7F2B44B4()
@@ -438,7 +401,8 @@ void TUnk7F2B45F4::Unk7F2B44F8(TINT a_iFlag)
 
 void TUnk7F2B45F4::Unk7F2B4570()
 {
-    this->Unk7F2B44F8(3);
+    if (this)
+        Unk7F2B44F8(3);
 }
 
 void TUnk7F2B45F4::Unk7F2B459C(TUINT a_ui0, TUINT a_ui1)
@@ -571,26 +535,19 @@ void *TUnk7F2B45F4::Unk7F2B54BC()
 void TUnk7F2B45F4::Unk7F2B5504(void *a_pOut)
 {
     TUINT32 *pOut = (TUINT32 *)a_pOut;
-    TUINT uiBytes = Unk7F2B499C(m_iUnk70);
+    TINT iBytes = (TINT)Unk7F2B499C(m_iUnk70);
     pOut[0] = (TUINT32)Unk7F2B54BC();
     pOut[1] = m_uiUnk9C;
-    TUINT uiLevels = m_uiUnk9C;
-    if (uiLevels <= 5) {
-        TUINT32 *p = pOut + 2;
-        while (uiLevels <= 5) {
-            *p++ = 0;
-            uiLevels++;
-        }
-    }
-    TUINT uiW = (TUINT16)m_uiUnk78;
-    TUINT uiH = (TUINT16)m_uiUnk9C;
-    TUINT32 *pLevel = pOut + 2;
-    TUINT32 uiPtr = pOut[0] + (((uiW * uiH * uiBytes) >> 3) + 0x1F & ~0x1F);
-    for (TUINT i = 0; i < (TUINT)m_uiUnk9C; i++) {
+    for (TUINT i = m_uiUnk9C; i <= 5; i++)
+        pOut[i + 2] = 0;
+    TUINT32 uiPtr = pOut[0] + (((TINT)(m_auiSize98[0] * m_auiSize98[1] * iBytes) >> 3) + 0x1F & ~0x1F);
+    TUINT16 uiW = m_auiSize98[0];
+    TUINT16 uiH = m_auiSize98[1];
+    for (TINT i = 0; i < (TINT)m_uiUnk9C; i++) {
         uiW >>= 1;
         uiH >>= 1;
-        *pLevel++ = uiPtr;
-        uiPtr += (((uiW * uiH * uiBytes) >> 3) + 0x1F) & ~0x1F;
+        pOut[i + 2] = uiPtr;
+        uiPtr += (((TINT)(uiW * uiH * iBytes) >> 3) + 0x1F) & ~0x1F;
     }
 }
 
@@ -611,13 +568,16 @@ TUnk7F2B5658::TUnk7F2B5658()
     m_pUnk08 = Unk7F2B57C0(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
     TUINT16 *p0 = (TUINT16 *)m_pUnk04->Unk7F2B54BC();
     TUINT16 *p1 = (TUINT16 *)m_pUnk08->Unk7F2B54BC();
-    for (TUINT i = 0; i < 8; i++) {
+    TUINT16 uiColor0 = 0xFFFF;
+    TUINT16 uiColor1 = 0xF81F;
+    TUINT16 uiColor2 = 0x4008;
+    for (TINT i = 0; i < 8; i++) {
         for (TUINT j = 0; j < 8; j++) {
-            *p0++ = 0xFFFF;
+            *p0++ = uiColor0;
             if ((i & 1) != (j & 1))
-                *p1++ = 0xF81F;
+                *p1++ = uiColor1;
             else
-                *p1++ = 0x4008;
+                *p1++ = uiColor2;
         }
     }
     m_pUnk04->Unk7F2B55F4();
@@ -721,131 +681,126 @@ void TUnk7F2B45F4::Unk7F2B4F88()
 void TUnk7F2B45F4::Unk7F2B5044()
 {
     TUINT8 aLocal[0x800];
-    TUINT32 uiLevel = 0;
     TUINT8 *pDst = m_pData;
-    TUINT uiW = (TUINT16)m_uiUnk78;
-    TUINT uiH = (TUINT16)m_uiUnk9C;
+    TUINT uiH = m_auiSize98[1];
+    TUINT uiW = m_auiSize98[0];
 
-    while (uiLevel <= m_uiUnk9C) {
-        TUINT uiRow = 0;
-        TUINT uiStride = uiW >> 1;
-        while (uiRow < uiH) {
+    for (TINT iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
+        for (TUINT uiRow = 0; uiRow < uiH; uiRow += 8) {
             TUtil::MemCopy(aLocal, m_pData + ((uiW * uiRow) >> 1), (uiW * 8) >> 1);
             for (TUINT uiX = 0; uiX < uiW; uiX += 8) {
-                TUINT8 *pSrc = aLocal + (uiX >> 1);
+                TUINT8 *pSrc = (TUINT8 *)((uiX >> 1) + (TUINT)aLocal);
                 for (TUINT i = 0; i < 8; i++) {
                     pDst[0] = pSrc[0];
                     pDst[1] = pSrc[1];
                     pDst[2] = pSrc[2];
                     pDst[3] = pSrc[3];
-                    pSrc += uiStride;
+                    pSrc += (TUINT16)(uiW >> 1);
                     pDst += 4;
                 }
             }
-            uiRow += 8;
         }
-        uiLevel++;
-        uiW >>= 1;
-        uiH >>= 1;
         pDst = (TUINT8 *)(((TUINT)pDst + 0x1F) & ~0x1F);
+        uiH >>= 1;
+        uiW >>= 1;
     }
 }
 
 void TUnk7F2B45F4::Unk7F2B5154()
 {
     TUINT8 aLocal[0x2000];
-    TUINT32 uiLevel = 0;
     TUINT8 *pSrc = m_pData;
     TUINT8 *pDst = pSrc;
-    TUINT uiW = (TUINT16)m_uiUnk78;
-    TUINT uiH = (TUINT16)m_uiUnk9C;
+    TUINT uiH = m_auiSize98[1];
+    TUINT uiW = m_auiSize98[0];
 
-    while (uiLevel <= m_uiUnk9C) {
-        TUINT uiRow = 0;
-        while (uiRow < uiH) {
+    for (TINT iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
+        for (TUINT uiRow = 0; uiRow < uiH; uiRow += 4) {
             TUtil::MemCopy(aLocal, pSrc + uiW * uiRow, uiW * 4);
             for (TUINT uiX = 0; uiX < uiW; uiX += 8) {
-                TUINT8 *pLine = aLocal + uiX;
-                for (TUINT i = 0; i < 4; i++) {
-                    for (TUINT j = 0; j < 8; j++)
-                        pDst[j] = pLine[j];
+                TUINT8 *pLine = (TUINT8 *)(uiX + (TUINT)aLocal);
+                for (TINT i = 0; i < 4; i++) {
+                    pDst[0] = pLine[0];
+                    pDst[1] = pLine[1];
+                    pDst[2] = pLine[2];
+                    pDst[3] = pLine[3];
+                    pDst[4] = pLine[4];
+                    pDst[5] = pLine[5];
+                    pDst[6] = pLine[6];
+                    pDst[7] = pLine[7];
                     pLine += uiW;
                     pDst += 8;
                 }
             }
-            uiRow += 4;
         }
-        uiLevel++;
         pDst = (TUINT8 *)(((TUINT)pDst + 0x1F) & ~0x1F);
-        uiW >>= 1;
         uiH >>= 1;
+        uiW >>= 1;
         pSrc = pDst;
     }
 }
 
 void TUnk7F2B45F4::Unk7F2B5278()
 {
-    TUINT8 aLocal[0x2000];
-    TUINT32 uiLevel = 0;
+    TUINT16 aLocal[0x1000];
     TUINT8 *pSrc = m_pData;
-    TUINT8 *pDst = pSrc;
-    TUINT uiW = (TUINT16)m_uiUnk78;
-    TUINT uiH = (TUINT16)m_uiUnk9C;
+    TUINT16 *pDst = (TUINT16 *)pSrc;
+    TUINT uiH = m_auiSize98[1];
+    TUINT uiW = m_auiSize98[0];
 
-    while (uiLevel <= m_uiUnk9C) {
-        TUINT uiRow = 0;
-        while (uiRow < uiH) {
+    for (TINT iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
+        for (TUINT uiRow = 0; uiRow < uiH; uiRow += 4) {
             TUtil::MemCopy(aLocal, pSrc + uiW * uiRow * 2, uiW * 8);
             for (TUINT uiX = 0; uiX < uiW; uiX += 4) {
-                TUINT8 *pLine = aLocal + uiX * 2;
-                for (TUINT i = 0; i < 4; i++) {
-                    for (TUINT j = 0; j < 8; j++)
-                        pDst[j] = pLine[j];
-                    pLine += uiW * 2;
-                    pDst += 8;
+                TUINT16 *pLine = (TUINT16 *)(uiX * 2 + (TUINT)aLocal);
+                for (TINT i = 0; i < 4; i++) {
+                    pDst[0] = pLine[0];
+                    pDst[1] = pLine[1];
+                    pDst[2] = pLine[2];
+                    pDst[3] = pLine[3];
+                    pLine += uiW;
+                    pDst += 4;
                 }
             }
-            uiRow += 4;
         }
-        uiLevel++;
-        pDst = (TUINT8 *)(((TUINT)pDst + 0x1F) & ~0x1F);
-        uiW >>= 1;
+        pDst = (TUINT16 *)(((TUINT)pDst + 0x1F) & ~0x1F);
         uiH >>= 1;
-        pSrc = pDst;
+        uiW >>= 1;
+        pSrc = (TUINT8 *)pDst;
     }
 }
 
 void TUnk7F2B45F4::Unk7F2B5388()
 {
-    TUINT8 aLocal[0x4000];
-    TUINT32 uiLevel = 0;
+    TUINT16 aLocal[0x2000];
     TUINT8 *pSrc = m_pData;
-    TUINT8 *pDst = pSrc;
-    TUINT uiW = (TUINT16)m_uiUnk78;
-    TUINT uiH = (TUINT16)m_uiUnk9C;
+    TUINT16 *pDst = (TUINT16 *)pSrc;
+    TUINT uiH = m_auiSize98[1];
+    TUINT uiW = m_auiSize98[0];
 
-    while (uiLevel <= m_uiUnk9C) {
-        TUINT uiRow = 0;
-        while (uiRow < uiH) {
+    for (TINT iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
+        for (TUINT uiRow = 0; uiRow < uiH; uiRow += 4) {
             TUtil::MemCopy(aLocal, pSrc + uiW * uiRow * 4, uiW * 0x10);
             for (TUINT uiX = 0; uiX < uiW; uiX += 4) {
-                TUINT8 *pLine = aLocal + uiX * 4;
-                for (TUINT i = 0; i < 4; i++) {
-                    for (TUINT j = 0; j < 8; j++)
-                        pDst[j] = pLine[j];
-                    for (TUINT j = 0; j < 8; j++)
-                        pDst[0x20 + j] = pLine[j + 8];
-                    pLine += uiW * 4;
-                    pDst += 8;
+                TUINT16 *pLine = (TUINT16 *)((uiX << 2) + (TUINT)aLocal);
+                for (TINT i = 0; i < 4; i++) {
+                    pDst[0] = pLine[0];
+                    pDst[1] = pLine[2];
+                    pDst[2] = pLine[4];
+                    pDst[3] = pLine[6];
+                    pDst[0x10] = pLine[1];
+                    pDst[0x11] = pLine[3];
+                    pDst[0x12] = pLine[5];
+                    pDst[0x13] = pLine[7];
+                    pLine += uiW * 2;
+                    pDst += 4;
                 }
-                pDst += 0x20;
+                pDst += 0x10;
             }
-            uiRow += 4;
         }
-        uiLevel++;
-        pDst = (TUINT8 *)(((TUINT)pDst + 0x1F) & ~0x1F);
-        uiW >>= 1;
+        pDst = (TUINT16 *)(((TUINT)pDst + 0x1F) & ~0x1F);
         uiH >>= 1;
-        pSrc = pDst;
+        uiW >>= 1;
+        pSrc = (TUINT8 *)pDst;
     }
 }
