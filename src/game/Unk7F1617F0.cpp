@@ -15,7 +15,6 @@
 #include "game/TUnk7F0A7C68.h"
 #include "game/APickup2.h"
 #include "game/TUnk7F14A874.h"
-#include "game/Unk7F1AA84C.h"
 #include "game/TUnk80197CFC.h"
 #include "game/ARandom.h"
 #include "game/TUnk80195DB8.h"
@@ -59,6 +58,16 @@ extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
 
 // Helpers in other units (names from their addresses).
 TINT Unk7F16C240(TINT a_iType) __asm__("fn_7F16C240");
+// The random-position helpers (defined in game/Unk7F1AA84C.cpp, whose header
+// declares their results). Unk7F1AA84C is declared void here, as this TU's
+// caller saw it in the original (the definition returns the vector): only
+// the void declaration sets up the arguments in the original's order (see
+// docs/prodg_notes.md, "An unused return value changes the order of constant
+// arguments"; APropBreakable declares Unk7F1AAA8C the same way). The
+// mangled name is unchanged, as the return type is not mangled.
+void Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+TVector4 &Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+TINT Unk7F1AAE10(TINT a_iMin, TINT a_iMax);
 TINT Unk7F076FD0(TINT a_iUnk) __asm__("fn_7F076FD0");
 TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 TBOOL Unk7F07768C(TINT a_iUnk) __asm__("fn_7F07768C");

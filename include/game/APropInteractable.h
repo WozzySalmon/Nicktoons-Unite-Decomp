@@ -125,7 +125,7 @@ public:
     TBOOL Unk7F167960(TObject *a_pObject, TClassVector *a_pList);
     // Throws m_iUnk244 pickups of kind m_iUnk246 towards the player a_pUnk
     // stands for.
-    void Unk7F165860(TINT a_iUnk) __asm__("fn_7F165860");
+    void Unk7F165860(TINT a_iUnk);
     // Plays the named animation (when the name isn't empty) and keeps its
     // length; a prop at rest goes to state 8.
     void Unk7F165A68(TPString8 a_strName);
