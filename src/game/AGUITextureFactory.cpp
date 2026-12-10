@@ -22,26 +22,14 @@ AGUITextureFactory::AGUITextureFactory()
 
 AGUITextureFactory::~AGUITextureFactory()
 {
-    TINT n = m_oTextures.m_iNumElements;
-    if (n > 0) {
-        Texture **pp = m_oTextures.m_pData;
-        TINT i = n;
-        while (i != 0) {
-            if (*pp)
-                delete *pp;
-            pp++;
-            i--;
-        }
-    }
-
+    TINT i;
     TArray<Texture *> *pList = &m_oTextures;
-    if (pList->m_pData)
-        delete[] pList->m_pData;
-    pList->m_iNumElements = 0;
-    pList->m_pData = TNULL;
-    pList->m_iNumAllocElements = 0;
-    if (pList->m_pData)
-        delete[] pList->m_pData;
+    TINT n = pList->m_iNumElements;
+    for (i = 0; i < n; i++) {
+        if (m_oTextures[i])
+            delete m_oTextures[i];
+    }
+    m_oTextures.FreeData();
 }
 
 AGUITextureFactory::Texture::Texture(const TPString8 &a_rName, AGUITextureFactory *a_pFactory, TBOOL a_bValidate)
@@ -128,12 +116,8 @@ void AGUITextureFactory::Texture::SetFlag(TextureFlag a_eFlag, TBOOL a_bValue)
 void AGUITextureFactory::Create(void *a_pDisplayContext)
 {
     m_pDisplayContext = a_pDisplayContext;
-    if (m_oTextures.m_iNumAllocElements < 200)
-        m_oTextures.Resize(200);
-    m_oTextures.m_iNumElements = 200;
-    if (m_oTextures.m_iNumAllocElements < 0)
-        m_oTextures.FreeData();
-    m_oTextures.m_iNumElements = 0;
+    m_oTextures.SetNumElements(200);
+    m_oTextures.Clear();
 }
 
 void AGUITextureFactory::Unk7F037080()
@@ -287,29 +271,29 @@ TINT AGUITextureFactory::LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth,
         result = Unk7F0379D8(this, pData, size, a_rWidth, a_rHeight);
         if (pData)
             delete[] pData;
-    } else {
-        result = TUnk80196130::ms_pSingleton->m_iUnk8;
+        return result;
     }
-    return result;
+    return TUnk80196130::ms_pSingleton->m_iUnk8;
 }
 
 
-static const TCHAR *Unk7F03795C(const TCHAR *a_szString, TINT *a_pOut)
+const TCHAR *Unk7F03795C(const TCHAR *a_szString, TINT *a_pOut)
 {
     TCHAR a_szNumber[10];
     TINT i = 0;
     TCHAR zero = 0;
     const TUINT8 *pTable = lbl_800B6591;
     do {
-        TCHAR c = *a_szString++;
-        a_szNumber[i] = c;
-        if (((TINT)c)[pTable] & 8) {
+        if (i > 9)
+            break;
+        a_szNumber[i] = *a_szString++;
+        if (pTable[(TINT8)a_szNumber[i]] & 8) {
             a_szNumber[i] = zero;
             *a_pOut = Unk80009374(a_szNumber);
             return a_szString;
         }
         i++;
-    } while (i <= 9);
+    } while (1);
     return a_szString;
 }
 
