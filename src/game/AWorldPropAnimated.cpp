@@ -23,12 +23,12 @@ extern const TFLOAT lbl_801984D0; // 2 pi
 
 TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390"); // cos
 
+TDEFINE_CLASS(AWorldPropAnimated, ANTWorldEntityAnimated, 0x10000, 16);
+
 // Two colours (no names are known): APropCrockerValve and APropGeneratorMain
 // use the first; the glow of a phaseable prop is the second.
 TVector4 lbl_8012A6D0(-0.25f, -0.25f, 1.0f, 0.0f);
 TVector4 lbl_8012A6E0(0.0f, 1.0f, 0.0f, 0.0f);
-
-TDEFINE_CLASS(AWorldPropAnimated, ANTWorldEntityAnimated, 0x10000, 16);
 
 AWorldPropAnimated::AWorldPropAnimated()
 {
