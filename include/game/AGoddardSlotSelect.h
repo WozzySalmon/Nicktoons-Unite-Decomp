@@ -46,9 +46,6 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    // An inline member the original linker removed: its "" is the four
-    // zero bytes after "bad_alloc" in this unit's .rodata.
-    const TCHAR *UnkStripped() TSTRIPPED;
 
     void Unk7F1D7B78(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory);
     void Unk7F1D8740();
@@ -71,6 +68,5 @@ public:
     TINT m_iUnk350;                   // 0x350
 };
 
-inline const TCHAR *AGoddardSlotSelect::UnkStripped() { return ""; }
 
 #endif

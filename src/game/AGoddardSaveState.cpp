@@ -1,5 +1,5 @@
-// Unit 0x7F1D7108-0x7F1D78B4: the save/load slot list and AGoddardSaveState.
-// The class declarations are in include/game/AGoddardSaveState.h.
+// Unit 0x7F1D7268-0x7F1D78B4: AGoddardSaveState
+// (include/game/AGoddardSaveState.h). Its slot list is TUnk7F1D7108.cpp.
 
 #include <new>
 #include "game/AGoddardSaveState.h"
@@ -7,50 +7,6 @@
 #include "game/AGoddardSlotSelect.h"
 #include "toshi/TUtil.h"
 #include "toshi/TStringManager.h"
-
-// The second source file in this unit starts here; its <new> string is
-// between the slot list's vtable and the input map's name.
-extern const TCHAR s_szBadAlloc[];
-extern const TCHAR s_szInputMap[];
-
-TUnk7F1D7108::TUnk7F1D7108(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory)
-    : SaveLoadSKU(a_pMemory, 1)
-{
-    m_pUnkAC = a_pState;
-    m_pUnkB0 = a_pMemory;
-}
-
-void TUnk7F1D7108::OnRemoval()
-{
-    SaveLoadSKU::OnRemoval();
-
-    switch (m_iResult) {
-    case 1: {
-        AGoddardSlotSelect *pSelect = new AGoddardSlotSelect();
-        pSelect->Unk7F1D7B78(m_pUnkAC, m_pUnkB0);
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSelect);
-        break;
-    }
-    case -2:
-        m_pUnkAC->Unk7F1D7474(6);
-        break;
-    case -9:
-        m_pUnkAC->Unk7F1D7474(2);
-        break;
-    case -7:
-        m_pUnkAC->Unk7F1D7494();
-        m_pUnkAC->Unk7F1D7474(4);
-        break;
-    default:
-        m_pUnkAC->Unk7F1D7494();
-        m_pUnkAC->Unk7F1D7474(4);
-        break;
-    }
-}
-
-TUnk7F1D7108::~TUnk7F1D7108()
-{
-}
 
 TDEFINE_CLASS(AGoddardSaveState, ANTGameState, 0, 4);
 
@@ -63,7 +19,7 @@ AGoddardSaveState::AGoddardSaveState()
     m_iUnk68 = 2;
 
     void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), s_szInputMap));
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -199,6 +155,3 @@ void AGoddardSaveState::Unk7F1D77BC(TINT a_iUnk)
 {
     m_iUnk64 = a_iUnk;
 }
-
-const TCHAR s_szBadAlloc[] __asm__("lbl_8009A758") = "bad_alloc";
-const TCHAR s_szInputMap[] __asm__("lbl_8009A768") = "FrontEndInputMap";

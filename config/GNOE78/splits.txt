@@ -3158,11 +3158,15 @@ game/AWeaponUpgradeState.cpp:
 	.rodata     start:0x8009A410 end:0x8009A618
 	.bss        start:0x8012CF40 end:0x8012CF70
 
+game/TUnk7F1D7108.cpp:
+	.vmtext     start:0x7F1D7108 end:0x7F1D7268
+	.rodata     start:0x8009A618 end:0x8009A758
+
 game/AGoddardSaveState.cpp:
-	.vmtext     start:0x7F1D7108 end:0x7F1D78B4
+	.vmtext     start:0x7F1D7268 end:0x7F1D78B4
 	.ctors      start:0x7F314F6C end:0x7F314F70
 	.dtors      start:0x7F31583C end:0x7F315840
-	.rodata     start:0x8009A618 end:0x8009A758
+	.rodata     start:0x8009A758 end:0x8009A880
 	.bss        start:0x8012CF70 end:0x8012CFA0
 
 game/AGoddardSlotSelect.cpp:
