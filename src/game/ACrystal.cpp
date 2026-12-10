@@ -23,16 +23,10 @@ TUnk7F1F9CB0::TUnk7F1F9CB0()
 TUnk7F1F8870 *TUnk7F1F9CB0::Unk7F1F9D14(TINT a_iType, void *a_pUnk)
 {
     TUnk7F1F8870 *pSlot = TNULL;
-    TINT i = 0;
-    TUnk7F1F8870 *pFirst = Slot(0);
-    if (pFirst->m_uiUnk10 == 0) {
-        pSlot = pFirst;
-    } else {
-        for (; i < 15; i++) {
-            if (Slot(i + 1)->m_uiUnk10 == 0) {
-                pSlot = Slot(i + 1);
-                break;
-            }
+    for (TINT i = 0; i < 16; i++) {
+        if ((m_aSlot + i)->m_uiUnk10 == 0) {
+            pSlot = m_aSlot + i;
+            break;
         }
     }
     if (pSlot != TNULL) {
