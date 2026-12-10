@@ -181,45 +181,46 @@ void AWeaponUpgradeInfoState::OnInsertion()
     AGameState::OnInsertion();
 
     TFLOAT fWidth, fHeight;
-    TINT iIndex = m_iUnk2C4;
-    TUnkGUIElement *pRoot = (TUnkGUIElement *)TUnk801956D8::ms_pSingleton->m_pUnkCC;
+    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
-    TFLOAT fZero = 0.0f;
 
     m_pUnk5C = new TUnk7F2AE940();
+    TINT iIndex = m_iUnk2C4;
+    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     TINT iId, iName;
     if (pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iIndex), iIndex) == 1) {
-        iId = ms_aUpgradeText[iIndex].m_iId2;
-        iName = ms_aUpgradeText[iIndex].m_iName2;
+        iId = ms_aUpgradeText[m_iUnk2C4].m_iId2;
+        iName = ms_aUpgradeText[m_iUnk2C4].m_iName2;
     } else {
-        iId = ms_aUpgradeText[iIndex].m_iId1;
-        iName = ms_aUpgradeText[iIndex].m_iName1;
+        iId = ms_aUpgradeText[m_iUnk2C4].m_iId1;
+        iName = ms_aUpgradeText[m_iUnk2C4].m_iName1;
     }
-    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(iId);
-    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(iName);
+    T2Locale *pLocale = T2Locale::ms_pSingleton;
+    const TWCHAR *pText1 = pLocale->GetString(iId);
+    const TWCHAR *pText2 = pLocale->GetString(iName);
     TStringManager::String16Format(m_wszText, 0x12C, ms_wszFormat, pText1, pText2);
 
-    Unk7F2AE9D0(m_pUnk5C, TUnk801956C0::ms_pSingleton, fWidth * 0.7f);
-    m_pUnk5C->m_pUnk4C = m_wszText;
-    m_pUnk5C->m_iUnk5C = 1;
-    m_pUnk5C->m_iUnk30 = m_pUnk5C->m_iUnk2C = 4;
-    m_pUnk5C->Unk7F2AC944(fZero, 15.0f, fZero);
+    Unk7F2AE9D0(m_pUnk5C, pFont, fWidth * 0.7f);
+    m_pUnk5C->SetText(m_wszText);
+    m_pUnk5C->SetAttachment(4, 4);
+    m_pUnk5C->Unk7F2AC944(0.0f, 15.0f, 0.0f);
 
     TFLOAT fWidth2, fHeight2;
     m_pUnk5C->GetDimensions(fWidth2, fHeight2);
     m_pUnk60 = new TUnk7F2AE5C0();
     Unk7F2AE640(m_pUnk60, fWidth * 0.85f, fHeight2 + 116.0f);
-    m_pUnk60->m_iUnk30 = m_pUnk60->m_iUnk2C = 4;
+    TFLOAT fZero = 0.0f;
+    m_pUnk60->SetAttachment(4, 4);
     m_pUnk60->m_iUnk3C = -0x100;
     m_pUnk60->m_uiFlags |= 1;
 
-    m_pUnk68 = (TUnk7F21A4EC *)TMalloc(sizeof(TUnk7F21A4EC));
-    m_pUnk68->Create(-1, 0xFF, 1, 1, &lbl_800A5004, 0.0f);
+    m_pUnk68 = new TUnk7F21A4EC(-1, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
+    TUnk7F2AECAC *pSection = Unk7F2AECAC(m_strUnk2C8.m_pBuffer);
     m_pUnk64 = new TUnk7F2AE5C0();
     Unk7F2AE640(m_pUnk64, 48.0f, 48.0f);
-    m_pUnk64->m_iUnk30 = m_pUnk64->m_iUnk2C = 1;
-    Unk7F2AE710(m_pUnk64, Unk7F2AECAC(m_strUnk2C8.m_pBuffer));
+    m_pUnk64->SetAttachment(1, 1);
+    Unk7F2AE710(m_pUnk64, pSection);
     m_pUnk64->Unk7F2AC944(fZero, 15.0f, fZero);
 
     m_pUnk60->AddChildTail(m_pUnk68);
