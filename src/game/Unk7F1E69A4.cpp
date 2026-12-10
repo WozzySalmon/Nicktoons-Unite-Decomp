@@ -2,6 +2,7 @@
 // TUnk7F1E6BEC (include/game/TUnk7F1E6BEC.h). The value animators after it
 // are in game/Unk7F1E6C70.cpp.
 
+#pragma implementation "TUnk7F1E6BEC.h"
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
 // two HAL names after "bad_alloc".
@@ -57,10 +58,6 @@ void TUnk7F1E6BEC::Unk7F1E6BA4(TFLOAT a_fDeltaTime)
         m_pEffectAC->Unk7F22CF78();
         m_pEffectAC = (AParticleSystemGeneric *)bActive;
     }
-}
-
-TUnk7F1E6BEC::~TUnk7F1E6BEC()
-{
 }
 
 TFLOAT TUnk7F1E6BEC::UnkStripped()

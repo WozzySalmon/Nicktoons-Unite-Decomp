@@ -1,6 +1,8 @@
 #ifndef GAME_TUNK7F1E6BEC_H
 #define GAME_TUNK7F1E6BEC_H
 
+#pragma interface
+
 #include "toshi/Defines.h"
 #include "toshi/TPString8.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -10,7 +12,9 @@
 // (0xA0 bytes), the owner at 0xA0, a value at 0xA4, the pooled name of the
 // particle effect at 0xA8, the effect at 0xAC and a vtable pointer at 0xB0
 // (the class introduces its virtual destructor, fn_7F1E6BEC). Its code is in
-// game/Unk7F1E69A4.cpp.
+// game/Unk7F1E69A4.cpp. The destructor is inline (the missile inlines it
+// into its own); #pragma interface here and #pragma implementation in that
+// unit keep its one out-of-line copy there.
 class TUnk7F1E6BEC {
     // (The original object is 0xC0 bytes: the vtable pointer at 0xB0 is
     // followed by padding, as in TUnk7F1D8D04.)
@@ -20,7 +24,7 @@ public:
     // burst's and a_iUnk3 the mask the base keeps.
     TUnk7F1E6BEC(void *a_pEntity, TINT a_iUnk2, void *a_pUnk1, void *a_pUnk2,
                  TINT a_iUnk3, TFLOAT a_fUnk);
-    virtual ~TUnk7F1E6BEC();
+    virtual ~TUnk7F1E6BEC() {}
 
     void Unk7F1E6A30(TINT a_iFlags);
     void Unk7F1E6A38(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUnk);

@@ -817,7 +817,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F13ED24.cpp"),
             Object(Matching, "game/APropDoor.cpp"),
             Object(NonMatching, "game/Unk7F135708.cpp"),
-            Object(NonMatching, "game/AProjectileVladFastAttackMissile.cpp"),
+            Object(Matching, "game/AProjectileVladFastAttackMissile.cpp"),
             Object(Matching, "game/APhaseSoldierBehaviour.cpp"),
             Object(Matching, "game/AFleabotBossBehaviour.cpp"),
             Object(NonMatching, "game/AActorTokenMiniGame.cpp"),

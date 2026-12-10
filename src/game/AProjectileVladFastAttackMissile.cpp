@@ -169,3 +169,11 @@ TFLOAT AProjectileVladFastAttackMissile::Unk08()
 {
     return m_pUnk48->m_fUnk5C;
 }
+
+// A stand-in for a function the original linker removed: the second -1.0f
+// before the vtables in this unit's .rodata is its constant.
+static TFLOAT UnkStripped2() TSTRIPPED;
+static TFLOAT UnkStripped2()
+{
+    return -1.0f;
+}
