@@ -3,24 +3,41 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TSingleton.h"
+#include "toshi/TSortedArray.h"
 
 // The sorted (id, value) pair kept by the "Powerup.trb" table. The array is
 // allocated with a cookie, as `new TUnk7F14BA28Entry[n]` would be.
 class TUnk7F14BA28Entry {
 public:
+    TUnk7F14BA28Entry() {}
+    TUnk7F14BA28Entry(TINT a_iId) : m_iId(a_iId) {}
+    TUnk7F14BA28Entry &operator=(const TUnk7F14BA28Entry &a_rOther)
+    {
+        m_iId = a_rOther.m_iId;
+        m_fValue = a_rOther.m_fValue;
+        return *this;
+    }
     ~TUnk7F14BA28Entry() {}
     TINT m_iId;
     TFLOAT m_fValue;
 };
 
-// The four words at 0x4..0x13 of the table object (offsets below are the
-// class's own; add 0x4 for the table object).
-class TUnk7F14BA28Table {
+// Orders the entries by their ids.
+struct TUnk7F14BA28EntrySort {
+    TINT operator()(const TUnk7F14BA28Entry &a_rcA, const TUnk7F14BA28Entry &a_rcB) const
+    {
+        return a_rcA.m_iId - a_rcB.m_iId;
+    }
+};
+
+// The four words at 0x4..0x13 of the table object: a sorted array of the
+// entries, kept sorted by id.
+class TUnk7F14BA28Table : public TSortedArray<TUnk7F14BA28Entry, TUnk7F14BA28EntrySort> {
 public:
-    TINT m_iGrowSize;              // 0x0
-    TINT m_iNumElements;           // 0x4
-    TINT m_iAllocSize;             // 0x8
-    TUnk7F14BA28Entry *m_pEntries; // 0xC
+    TUnk7F14BA28Table(TINT a_iGrowSize, TINT a_iSize)
+        : TSortedArray<TUnk7F14BA28Entry, TUnk7F14BA28EntrySort>(a_iGrowSize, a_iSize)
+    {
+    }
 };
 
 // The powerup table built from "Powerup.trb" at boot (0x18 bytes: its vtable
