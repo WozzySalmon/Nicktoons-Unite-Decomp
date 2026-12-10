@@ -175,8 +175,7 @@ public:
     // enough, with no edge of 0.5 units or less) if no node is within 1.25
     // units; a triangle bigger than 4 square units is split in three at its
     // middle first. a_bSplit (unused) is set for the parts.
-    void Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit)
-        __asm__("fn_7F1B0888");
+    void Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit);
     // Deletes the nodes flagged 2.
     void Unk7F1AFC2C();
     // Deletes every link.

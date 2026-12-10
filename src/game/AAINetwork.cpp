@@ -152,11 +152,12 @@ AAINode *AAINetwork::GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRang
 void AAINetwork::GetClosestNodes(const TVector4 &a_rvPosition, ClosestNodes &a_rNodes, TINT a_iMaxNodes, TFLOAT a_fRange,
                                  TUINT8 a_uiNodeMaskFlags)
 {
+    TUINT i = 0;
     TUINT uiNumNodes = 0;
     TFLOAT fRangeSq = a_fRange * a_fRange;
     SortedNodeRef *pNodes = m_pNodeHash->VicinityHashCompare(a_rvPosition, a_fRange, uiNumNodes, MAX_NODES, a_uiNodeMaskFlags);
 
-    for (TUINT i = 0; i < uiNumNodes; i++) {
+    for (; i < uiNumNodes; i++) {
         SortedNodeRef oRef;
         oRef.pNode = pNodes[i].pNode;
         oRef.fDistSq = pNodes[i].fDistSq;
@@ -922,6 +923,8 @@ static TFLOAT s_fMaxArea = 4.0f;
 // from .sdata2).
 extern const TFLOAT g_fPlaceNodeRange __asm__("lbl_801981CC");
 
+static inline void SetPosition(AAINode *a_pNode, const TVector4 &a_rPosition) { a_pNode->m_vPosition = a_rPosition; }
+
 void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit)
 {
     // Only floors.
@@ -974,11 +977,11 @@ void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTrans
             TMatrix44::RotateVector(avWorld[i], a_rcTransform, *a_ppVertices[i]);
             vMiddle.AsVector3() += avWorld[i];
         }
-        vMiddle.Multiply(0.33333334f);
+        vMiddle *= 0.33333334f;
 
         if (GetClosestNode(vMiddle, g_fPlaceNodeRange, TNULL, 0) == TNULL) {
             AAINode *pNode = CreateNode();
-            pNode->m_vPosition = vMiddle;
+            SetPosition(pNode, vMiddle);
             pNode->SetFlag(2);
             AAINodeHash::GetSingleton()->Hash(pNode);
         }
@@ -1126,24 +1129,23 @@ void AAINetwork::Unk7F1B0ED0(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEnt
 
     for (TINT i = 0; i < a_pNearby->iNumNodes; i++) {
         AAINode *pOther = a_pNearby->ppNodes[i];
+        const TVector4 &rOtherPosition = pOther->m_vPosition;
         vToOther = pOther->m_vPosition;
         vToNode = a_pNode->m_vPosition;
         if (pProbe->CheckGroundMove(a_pNode->m_vPosition, vToOther, 2) == 5 &&
-            pProbe->CheckGroundMove(pOther->m_vPosition, vToNode, 2) == 5) {
-            TFLOAT fRise1 = vToOther.y - pOther->m_vPosition.y;
-            TFLOAT fRise2 = vToNode.y - pOther->m_vPosition.y;
-
+            pProbe->CheckGroundMove(rOtherPosition, vToNode, 2) == 5) {
+            TFLOAT fRise1 = vToOther.y - rOtherPosition.y;
+            TFLOAT fRise2 = vToNode.y - rOtherPosition.y;
             if (TMath::Abs(fRise1) > a_pProbeEntity->Unk7F084640()->y * 2.0f)
                 continue;
             if (TMath::Abs(fRise2) > a_pProbeEntity->Unk7F084640()->y * 2.0f)
                 continue;
-
             AAILink *pLink = CreateLink(a_pNode, pOther);
             pLink->SetFlag(7);
         } else if (pProbe->CheckJumpMove(a_pNode->m_vPosition, pOther->m_vPosition, 2) == 5 &&
                    pProbe->CheckJumpMove(pOther->m_vPosition, a_pNode->m_vPosition, 2) == 5) {
             AAILink *pLink = CreateLink(a_pNode, pOther);
-            pLink->m_iMoveType = AAILink::MOVETYPE_Jump;
+            pLink->SetMoveType(AAILink::MOVETYPE_Jump);
             pLink->SetFlag(7);
         }
     }
