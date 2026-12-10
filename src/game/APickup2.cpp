@@ -26,23 +26,23 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     TUnk7F059C10 *pUnk = &m_oUnkD0;
     m_fUnk110 = a_fUnk110;
     m_vUnk120 = TVector4::VEC_ZERO;
-    m_vUnk140 = TVector4::VEC_ZERO;
     m_iUnk130 = 0;
     m_iUnk134 = 0;
-    m_fUnk168 = 0.0f;
-    m_uiUnk15C = -1;
-    m_fUnk154 = -1.0f;
-    m_iUnk16C = 4;
+    m_vUnk140 = TVector4::VEC_ZERO;
     m_fUnk150 = 0.0f;
+    m_fUnk154 = -1.0f;
+    m_uiUnk15C = -1;
+    m_fUnk168 = 0.0f;
+    m_iUnk16C = 4;
     m_iUnk158 = 0;
     m_pUnk164 = TNULL;
     m_pUnk170 = TNULL;
+    m_iUnk160 = a_iUnk160;
 
     TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk2C;
     TFLOAT fRadius = pInner->m_fUnk04;
     lbl_80195BC0 = fRadius * fRadius;
 
-    m_iUnk160 = a_iUnk160;
     m_pUnk20->m_iUnk38 = 0;
     TUnk80195870::ms_pSingleton->Unk7F059F60(&a_rName, pUnk);
 
@@ -112,11 +112,11 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
     case 4:
         m_fUnk150 -= a_fDeltaTime;
-        if (m_fUnk150 >= 0.0f)
-            return;
-        Unk7F08461C(1);
-        m_iUnk130 = 0;
-        Unk7F142384();
+        if (!(m_fUnk150 >= 0.0f)) {
+            Unk7F08461C(1);
+            m_iUnk130 = 0;
+            Unk7F142384();
+        }
         return;
     default:
         if (m_pUnk164 == TNULL) {
@@ -129,14 +129,14 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
             return;
         }
         {
-            // Homes in on the player at a speed that grows each frame.
             TVector4 vDir = m_pUnk164->Unk7F0847A8() - GetTranslation();
             vDir.Normalise();
-            TVector4 vVelocity = vDir * m_fUnk168;
-            TVector4 vMove = vVelocity * a_fDeltaTime;
+            TVector4 vVelocity(vDir * m_fUnk168);
+            TVector4 vMove(vVelocity * a_fDeltaTime);
             TFLOAT fDistance = vMove.Magnitude();
             TINT iHit;
-            if (m_pUnk164->m_pUnk20->Unk7F068608(Unk7F0847A8(), Unk7F084640(), vDir, &fDistance,
+            TUnk7F068444 *pCollision = m_pUnk164->m_pUnk20;
+            if (pCollision->Unk7F068608(Unk7F0847A8(), Unk7F084640(), vDir, &fDistance,
                                                  vVelocity, 0.0f, &iHit, 0x27, 0) != 0) {
                 Unk7F1427D0();
                 return;
@@ -145,7 +145,6 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
             APickup2::Unk7F084118(vNew);
             m_fUnk168 += TUnk8019599C::ms_pSingleton->m_pUnk2C->m_fUnk00 * a_fDeltaTime;
         }
-        return;
     }
 }
 
@@ -208,18 +207,18 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
 {
     m_vUnk120.y += a_fDeltaTime * 10.0f;
 
-    TVector4 vScaled;
-    vScaled.Multiply(m_vUnk120, a_fDeltaTime);
+    TVector4 vScaled = m_vUnk120 * a_fDeltaTime;
     TFLOAT fMag = vScaled.Magnitude();
     vScaled.Normalise();
-
-    TVector4 vTarget = m_pUnk164->Unk7F0847A8();
-    TVector4 vStart = vTarget + TVector4(0.0f, m_fUnk110, 0.0f);
-    TVector4 *pBox = m_pUnk164->Unk7F084640();
+    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
     TVector4 vResult;
     TINT iOut;
-    if (TUnk801958E8::ms_pSingleton->Unk7F063110(
-            vStart, *pBox, vScaled, &fMag, &vResult, 0.0f, &iOut, // The object at 0x170 is not the collision world: its 0x20 is the entity to ignore.
+
+    TVector4 vStart = Unk7F0847A8() + TVector4(0.0f, m_fUnk110, 0.0f);
+    TVector4 *pBox = Unk7F084640();
+
+    if (pWorld->Unk7F063110(
+            vStart, *pBox, vScaled, &fMag, &vResult, 0.0f, &iOut,
             reinterpret_cast<TUnk7F063540Source *>(m_pUnk170)->m_pUnk20,
             TNULL, 8, -0xB1, 0x27) != TNULL) {
         if (!(m_vUnk120.Magnitude() > 1.5f)) {
@@ -227,19 +226,15 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
             Unk7F142F50();
             m_iUnk130 = 0;
         } else {
-            TVector4 vPush = vScaled;
-            vPush.Multiply(2.0f * m_vUnk120.Unk7F299154(vScaled));
-            m_vUnk120.x -= vPush.x;
-            m_vUnk120.y -= vPush.y;
-            m_vUnk120.z -= vPush.z;
+            TVector4 vPush = vResult;
+            vPush.Multiply(2.0f * m_vUnk120.Unk7F299154(vResult));
+            m_vUnk120 -= vPush;
             m_vUnk120.Multiply(0.4f);
         }
     }
 
-    TVector4 vNew;
-    vNew.Multiply(m_vUnk120, a_fDeltaTime);
-    TVector4 vPos = m_vTranslation + vNew;
-    Unk7F084118(vPos);
+    TVector4 vPos = m_vTranslation + m_vUnk120 * a_fDeltaTime;
+    APickup2::Unk7F084118(vPos);
 }
 
 TSTRIPPED TFLOAT APickup2::UnkStripped() { return -1.0f; }
