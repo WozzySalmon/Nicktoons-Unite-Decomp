@@ -239,9 +239,8 @@ template <> void T2DList<TUnk7F021D50>::DeleteAll()
 
 template <> void T2DList<AAnimatableObject>::PushBack(AAnimatableObject *a_pItem)
 {
-    T2GenericDList::Node *pRoot = &m_oRoot;
-    T2GenericDList::Node *pBefore = pRoot;
-    a_pItem->GetListNode().InsertBefore(pBefore);
+    AAnimatableObject *pRoot = static_cast<AAnimatableObject *>(&m_oRoot);
+    a_pItem->InsertBefore(pRoot);
 }
 
 template <> T2DList<TUnk7F021D50>::Iterator T2DList<TUnk7F021D50>::Begin() const
@@ -284,6 +283,13 @@ TUnk7F021D50::TUnk7F021D50()
 TUnk7F021D50::~TUnk7F021D50()
 {
     Unk7F0227B8();
+}
+
+template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        m_aItems[i] = TRef<ANamedAnimationSet>((ANamedAnimationSet *)TNULL);
+    m_iNumElements = 0;
 }
 
 void TUnk7F021D50::Unk7F0227B8()
