@@ -125,6 +125,7 @@ public:
         TINT m_aUnk08;      // 0x8
         const TCHAR *m_szName; // 0xC
         TFLOAT m_fTime;     // 0x10
+        TINT m_iUnk14;      // 0x14
         TINT m_aUnk18[6];   // 0x18..0x2F
         void *m_apUnk30[6]; // 0x30..0x47
         TINT m_iUnk48;      // 0x48
@@ -146,7 +147,8 @@ public:
         TINT m_aUnk10;      // 0x10
         TINT m_iSoundType;  // 0x14
         TINT m_iUnk18;      // 0x18
-        TUINT8 m_aUnk1C[0x2C]; // 0x1C..0x47
+        TINT m_iUnk1C;      // 0x1C
+        TUINT8 m_aUnk20[0x28]; // 0x20..0x47
         TINT m_iUnk48;      // 0x48
     };
 

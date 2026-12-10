@@ -35,14 +35,14 @@ inline ASSeqFlag::ASSeqFlag()
 
 inline void ASSeqFlag::Set(TINT a_iFlag)
 {
-    TINT iWord = a_iFlag / 32;
-    m_pFlags[iWord] |= 1 << (a_iFlag - iWord * 32);
+    TUINT uiBit = 1 << (a_iFlag % 32);
+    m_pFlags[a_iFlag / 32] |= uiBit;
 }
 
 inline TBOOL ASSeqFlag::IsSet(TINT a_iFlag) const
 {
-    TINT iWord = a_iFlag / 32;
-    return (m_pFlags[iWord] & (1 << (a_iFlag - iWord * 32))) != 0;
+    TUINT uiBit = 1 << (a_iFlag % 32);
+    return (m_pFlags[a_iFlag / 32] & uiBit) != 0;
 }
 
 #endif

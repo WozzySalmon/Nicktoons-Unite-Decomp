@@ -88,10 +88,11 @@ ASSeq::~ASSeq()
     if (m_pData) {
         TFree(m_pData);
         m_pData = TNULL;
-        TFree(m_ppTracks);
+        if (m_ppTracks)
+            TFree(m_ppTracks);
+        if (m_pTrackTimes)
+            TFree(m_pTrackTimes);
     }
-    if (m_pTrackTimes)
-        TFree(m_pTrackTimes);
 }
 
 void ASSeq::Update(TFLOAT a_fDeltaTime)
@@ -430,24 +431,17 @@ void ASSeq::Unk7F2399A0(TINT a_iTrack)
 {
     SubtitleInstruction *pSub = (SubtitleInstruction *)m_ppTracks[a_iTrack];
     AGameState *pState = TUnk7F0115C4::ms_pSingleton->GetCurrentState();
-    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(
-        TUnk80195F28::ms_pSingleton->Unk7F245634(pSub->m_szName));
-
-    if (pSub->m_iUnk48 == 0)
-        pState->ShowMessage(wszText, pSub->m_fTime, -1000);
-    else
-        pState->ShowMessage(wszText, 250.0f, -1000);
+    pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
+                            TUnk80195F28::ms_pSingleton->Unk7F245634(pSub->m_szName)),
+                        pSub->m_iUnk48 == 0 ? pSub->m_fTime : 500.0f, -1000);
     if (pSub->m_iUnk48 != 0) {
         m_iSound = ASoundManager::ms_pSingleton->Unk7F040FB4(pSub->m_iUnk4C);
         m_fUnk5C = ASoundManager::ms_pSingleton->Unk7F03CAC4(pSub->m_iUnk4C);
     }
-
-    TUnk7F011E50Object *pObject = TUnk7F0115C4::ms_pSingleton->GetUnk();
+    ASSeqState *pSeqState = (ASSeqState *)TUnk7F0115C4::ms_pSingleton->GetCurrentState();
     for (TINT i = 0; i < 4; i++) {
-        if (pSub->m_aUnk18[i] != 0) {
-            pObject = TUnk7F0115C4::ms_pSingleton->GetUnk();
-            ((ASSeqState *)pObject)->Unk7F23E474(pSub->m_aUnk18[i], (TINT)pSub->m_apUnk30[i]);
-        }
+        if (pSub->m_aUnk18[i] != 0)
+            pSeqState->Unk7F23E474(pSub->m_aUnk18[i], (TINT)pSub->m_apUnk30[i]);
     }
 }
 
@@ -455,9 +449,8 @@ TBOOL ASSeq::Unk7F239AB4(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
-    if (pActor == TNULL)
-        return TTRUE;
-    pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
+    if (pActor != TNULL)
+        return pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
     return TTRUE;
 }
 
@@ -477,9 +470,8 @@ TBOOL ASSeq::Unk7F239B8C(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
-    if (pActor == TNULL)
-        return TTRUE;
-    pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
+    if (pActor != TNULL)
+        return pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
     return TTRUE;
 }
 
@@ -487,9 +479,8 @@ TBOOL ASSeq::Unk7F239C10(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
-    if (pActor == TNULL)
-        return TTRUE;
-    pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
+    if (pActor != TNULL)
+        return pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
     return TTRUE;
 }
 
@@ -497,7 +488,7 @@ TBOOL ASSeq::UpdateWait(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     WaitInstruction *pWait = (WaitInstruction *)m_ppTracks[a_iTrack];
     if (pWait->m_iFlag != 0) {
-        if (m_oFlags.IsSet(pWait->m_iFlag) != 0)
+        if (m_oFlags.IsSet(pWait->m_iFlag))
             return TTRUE;
     } else if (m_pTrackTimes[a_iTrack] > pWait->m_fDuration) {
         return TTRUE;
@@ -515,19 +506,19 @@ TBOOL ASSeq::UpdateVoice(TINT a_iTrack, TFLOAT a_fDeltaTime)
     VoiceUpdateInstruction *pVoice = (VoiceUpdateInstruction *)m_ppTracks[a_iTrack];
     if (pVoice->m_iSoundType == 0) {
         if (!(m_fUnk5C > 0.0f) && ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iSound) == 0) {
-            if (pVoice->m_iUnk18 != 0)
+            if (pVoice->m_iUnk1C != 0)
                 TUnk7F0115C4::ms_pSingleton->GetCurrentState()->HideMessage();
             return TTRUE;
         }
+        return TFALSE;
     }
-    return TFALSE;
+    return TTRUE;
 }
 
 TBOOL ASSeq::Unk7F239DE0(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
-    TINT iRet = 1;
     m_oFlags.Set(m_ppTracks[a_iTrack]->m_aUnk08);
-    return iRet;
+    return TTRUE;
 }
 
 TBOOL ASSeq::Unk7F239E34(TINT a_iTrack, TFLOAT a_fDeltaTime)
