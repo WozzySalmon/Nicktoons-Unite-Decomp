@@ -646,7 +646,8 @@ void TUnk801959B8::Update(TFLOAT a_fDeltaTime)
         return;
     TBOOL bRaised = TUnk7F015928::ms_pSingleton->m_iUnk4 == 1 && TUnk7F015928::ms_pSingleton->m_iUnk8 == 1;
     if (bRaised == TTRUE) {
-        m_pUnk1C->m_oTransform.SetTranslation(m_vUnkE8.x, m_vUnkE8.y + TUnk8019565C::ms_pSingleton->m_pUnk24->m_fUnk08);
+        T2GUITransform &rTransform = m_pUnk1C->m_oTransform;
+        rTransform.SetTranslation(m_vUnkE8.x, m_vUnkE8.y + TUnk8019565C::ms_pSingleton->m_pUnk24->m_fUnk08);
     } else {
         m_pUnk1C->m_oTransform.SetTranslation(m_vUnkE8.x, m_vUnkE8.y);
     }
