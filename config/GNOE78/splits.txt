@@ -760,13 +760,22 @@ game/AKeyFrameLibraryManager.cpp:
 	.bss        start:0x8010D960 end:0x8010D990
 	.sdata      start:0x80195840 end:0x80195844
 
+game/TUnk7F053798.cpp:
+	.vmtext     start:0x7F053798 end:0x7F054400
+	.rodata     start:0x8004EA78 end:0x8004EB18
+	.sdata      start:0x80195844 end:0x80195850
+
+game/Unk7F054400.cpp:
+	.vmtext     start:0x7F054400 end:0x7F0550E4
+	.rodata     start:0x8004EB18 end:0x8004EBA8
+
 game/AMultiViewportManager.cpp:
-	.vmtext     start:0x7F053798 end:0x7F055728
+	.vmtext     start:0x7F0550E4 end:0x7F055728
 	.ctors      start:0x7F314A30 end:0x7F314A34
 	.dtors      start:0x7F315320 end:0x7F315324
 	.rodata     start:0x8004EBA8 end:0x8004ECA8
 	.bss        start:0x8010DA10 end:0x8010DA40
-	.sdata      start:0x80195844 end:0x80195854
+	.sdata      start:0x80195850 end:0x80195854
 
 game/TUnk7F055728.cpp:
 	.vmtext     start:0x7F055728 end:0x7F0574E4

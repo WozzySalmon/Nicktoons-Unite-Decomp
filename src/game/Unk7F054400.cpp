@@ -1,0 +1,270 @@
+// Unit 0x7F054400-0x7F0550E4: Unk7F054400.
+#include <new>
+#include "game/AMultiViewportManager.h"
+#include "game/ATerrainInterface.h"
+#include "game/TUnk7F053798.h"
+#include "game/TUnk7F054400.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F05ABDC.h"
+#include "game/TUnk7F2A7624.h"
+#include "game/AFXShaderHAL.h"
+#include "game/AWorldShaderHAL.h"
+#include "game/ASkinMeshHAL.h"
+#include "game/TUnk80195864.h"
+#include "game/TUnk7F055258.h"
+#include "game/AApplication.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/TUnk80195670.h"
+#include "toshi/TMath.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TTransformObject.h"
+#include "toshi/TSkeleton.h"
+#include "toshi/TVector4.h"
+#include "toshi/TRenderContext.h"
+#include "toshi/TMesh.h"
+#include "toshi/TModel.h"
+
+// Other units' functions and data, kept under the original's names.
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+
+extern const TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
+
+extern TINT lbl_80197304 __asm__("lbl_80197304");
+
+extern TINT lbl_80197308 __asm__("lbl_80197308");
+
+extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
+
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+
+extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
+
+extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
+
+extern TMatrix44 lbl_8010D9D0 __asm__("lbl_8010D9D0");
+
+extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
+
+extern TMaterial *lbl_801958B4 __asm__("lbl_801958B4");
+
+TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+
+void Unk7F05FF4C(void *, void (*)(TUnk7F05ABDC *)) __asm__("Unk7F05FF4C__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
+
+extern TFLOAT lbl_80195848 __asm__("lbl_80195848");
+
+// Mixes two packed colours' channel (shifted right by a_iShift) 255/256 of
+// the way from a_uiFrom to a_uiTo.
+static inline TINT BlendChannel(TUINT32 a_uiFrom, TUINT32 a_uiTo, TINT a_iShift, TFLOAT a_fT)
+{
+    TINT iFrom = (a_uiFrom >> a_iShift) & 0xFF;
+    TINT iTo = (a_uiTo >> a_iShift) & 0xFF;
+    return iFrom + (((iTo - iFrom) * (TINT)(a_fT * 255.0f)) >> 8);
+}
+
+// Renders the instance's current LOD in two passes: first with every mesh's
+// material set to lbl_801958B4, then with the model's (AModelInstance 0x98),
+// each under the model-view matrix scaled by the instance's scale; then
+// gives the meshes their materials back.
+void Unk7F054400(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
+{
+    TModel *pModel = a_pInstance->m_pModel;
+    TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
+    if (g_oTheApp.m_unk78 == 0)
+        pSkeleton->UpdateState();
+    a_pData->m_pModel->Unk7F05D988();
+    TRenderInterface::GetSingleton()->GetCurrentContext()->m_pCurrentSkeletonInstance = pSkeleton;
+
+    TModelLOD &rLOD = pModel->m_LODs[a_pInstance->m_iCurrentLOD];
+    if (rLOD.iNumMeshes <= 0)
+        return;
+
+    TMaterial *apMaterials[8];
+    TMaterial *pFirstMaterial = lbl_801958B4;
+    TMaterial *pSecondMaterial = (TMaterial *)a_pData->m_pModel->m_aiUnk98[0];
+    for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+        apMaterials[i] = rLOD.ppMeshes[i]->m_pMaterial;
+
+    for (TINT iPass = 0; iPass < 2; iPass++) {
+        switch (iPass) {
+        case 0:
+            for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+                rLOD.ppMeshes[i]->m_pMaterial = pFirstMaterial;
+            break;
+        case 1:
+            for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+                rLOD.ppMeshes[i]->m_pMaterial = pSecondMaterial;
+            break;
+        }
+
+        if (lbl_80197304 == 0)
+            lbl_80197304 = 1;
+
+        TBOOL bScale = a_pData != TNULL;
+        if (bScale) {
+            TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
+            lbl_8010D990 = pContext->m_oModelViewMatrix;
+            TMatrix44 mScaled = lbl_8010D990;
+            mScaled.Scale(*a_pData->m_pScale);
+            pContext->SetModelViewMatrix(mScaled);
+        }
+        for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+            rLOD.ppMeshes[i]->Render();
+        if (bScale)
+            TRenderInterface::GetSingleton()->GetCurrentContext()->SetModelViewMatrix(lbl_8010D990);
+    }
+
+    for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+        rLOD.ppMeshes[i]->m_pMaterial = apMaterials[i];
+}
+
+// The normal render callback: sets the lights from the instance's ambient
+// (m_vUnk60), sun (m_vUnk70 direction, m_vUnk80 colour) and extra (m_vUnk50)
+// colours, over the defaults in lbl_80195864, then renders the LOD under the
+// model-view matrix scaled by the instance's scale. Skin meshes take the
+// material the instance picks (0xA8); effects meshes too, blending into a
+// second one's texture (0xAC) by m_fUnkB0.
+
+
+void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
+{
+    TModel *pModel = a_pInstance->m_pModel;
+    TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
+    if (g_oTheApp.m_unk78 == 0)
+        pSkeleton->UpdateState();
+    a_pData->m_pModel->Unk7F05D988();
+    TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
+    TRenderContext *pContext = pRenderer->GetCurrentContext();
+    pContext->m_pCurrentSkeletonInstance = pSkeleton;
+    TModelLOD &rLOD = pModel->m_LODs[a_pInstance->m_iCurrentLOD];
+    if (rLOD.iNumMeshes <= 0)
+        return;
+
+    {
+        TMatrix44 mColour = lbl_8012EE50;
+        TVector4 vAmbient;
+        TUnk80195864 *pDefaults = lbl_80195864;
+        TINT iAmbientR = BlendChannel(pDefaults->m_uiDest1, pDefaults->m_uiSource0, 24, 1.0f);
+        TINT iAmbientG = BlendChannel(pDefaults->m_uiDest1, pDefaults->m_uiSource0, 16, 1.0f);
+        TINT iAmbientB = BlendChannel(pDefaults->m_uiDest1, pDefaults->m_uiSource0, 8, 1.0f);
+        TINT iSunR = BlendChannel(pDefaults->m_uiDest2, pDefaults->m_uiDest0, 24, 1.0f);
+        TINT iSunG = BlendChannel(pDefaults->m_uiDest2, pDefaults->m_uiDest0, 16, 1.0f);
+        TINT iSunB = BlendChannel(pDefaults->m_uiDest2, pDefaults->m_uiDest0, 8, 1.0f);
+
+        AModelInstance *pInstance = a_pData->m_pModel;
+        const TVector4 &rAmbient = pInstance->m_vUnk60;
+        if (!(rAmbient.MagnitudeSq() <= lbl_801984F0)) {
+            iAmbientR = (TINT)(rAmbient.x * 255.0f);
+            iAmbientG = (TINT)(rAmbient.y * 255.0f);
+            iAmbientB = (TINT)(rAmbient.z * 255.0f);
+        }
+
+        TBOOL bSun = TTRUE;
+        pInstance = a_pData->m_pModel;
+        const TVector4 &rSun = pInstance->m_vUnk80;
+        if (!(rSun.MagnitudeSq() <= lbl_801984F0)) {
+            iSunR = (TINT)(rSun.x * 255.0f);
+            iSunG = (TINT)(rSun.y * 255.0f);
+            iSunB = (TINT)(rSun.z * 255.0f);
+            TMatrix44 mDirection = lbl_8012EE50;
+            TVector4 vDirection = a_pData->m_pModel->m_vUnk70;
+            vDirection.w = 0.0f;
+            vDirection.Normalise();
+            mDirection.AsBasisVector4(BASISVECTOR_RIGHT) = vDirection;
+            pRenderer->SetLightDirectionMatrix(mDirection);
+        } else {
+            TUnk7F055728::Unk7F057650();
+            bSun = TFALSE;
+        }
+
+        pInstance = a_pData->m_pModel;
+        const TVector4 &rExtra = pInstance->m_vUnk50;
+        if (!(rExtra.MagnitudeSq() <= lbl_801984F0)) {
+            bSun = TTRUE;
+            TINT iRed = TMath::Round(rExtra.x * 255.0f);
+            TINT iGreen = TMath::Round(rExtra.y * 255.0f);
+            TINT iBlue = TMath::Round(rExtra.z * 255.0f);
+            iAmbientR += iRed;
+            TMath::Clip(iAmbientR, 0, 255);
+            iAmbientG += iGreen;
+            TMath::Clip(iAmbientG, 0, 255);
+            iAmbientB += iBlue;
+            TMath::Clip(iAmbientB, 0, 255);
+            iSunR += iRed;
+            TMath::Clip(iSunR, 0, 255);
+            iSunG += iGreen;
+            TMath::Clip(iSunG, 0, 255);
+            iSunB += iBlue;
+            TMath::Clip(iSunB, 0, 255);
+        }
+
+        vAmbient.Set(iAmbientR, iAmbientG, iAmbientB, 0.0f);
+        vAmbient.Multiply(1.0f / 255.0f);
+        pContext->m_AmbientColor = vAmbient;
+        if (bSun) {
+            TVector4 &rColour = mColour.AsBasisVector4(BASISVECTOR_RIGHT);
+            rColour.Set(iSunR, iSunG, iSunB, 0.0f);
+            rColour.Multiply(1.0f / 255.0f);
+            pRenderer->SetLightColourMatrix(mColour);
+        }
+    }
+
+    if (lbl_80197308 == 0)
+        lbl_80197308 = 1;
+
+    if (a_pData) {
+        TRenderContext *pCurrent = TRenderInterface::GetSingleton()->GetCurrentContext();
+        lbl_8010D9D0 = pCurrent->m_oModelViewMatrix;
+        TMatrix44 mScaled = lbl_8010D9D0;
+        mScaled.Scale(*a_pData->m_pScale);
+        pCurrent->SetModelViewMatrix(mScaled);
+    }
+
+    TBOOL bWorld = TFALSE;
+    TBOOL bSkin = TFALSE;
+    TBOOL bEffects = rLOD.ppMeshes[0]->IsExactly(&AFXMeshHAL::ms_oClass);
+    if (rLOD.iNumMeshes != 0)
+        bWorld = rLOD.ppMeshes[0]->IsExactly(&AWorldMeshHAL::ms_oClass);
+    if (bWorld) {
+        ((AWorldMeshHAL *)rLOD.ppMeshes[0])->m_bUnk18 |= 1;
+    } else if (rLOD.ppMeshes[0]->IsExactly(&ASkinMeshHAL::ms_oClass)) {
+        bSkin = TTRUE;
+    } else if (rLOD.ppMeshes[0]->IsExactly(&AFXMeshHAL::ms_oClass)) {
+        bEffects = TTRUE;
+    }
+
+    TINT iMaterial = a_pData->m_pModel->m_aiUnk98[4];
+    for (TINT i = 0; i < rLOD.iNumMeshes; i++) {
+        if (bSkin) {
+            ASkinMeshHAL *pMesh = (ASkinMeshHAL *)rLOD.ppMeshes[i];
+            TMaterial *pMaterial = pMesh->m_apMaterials[iMaterial];
+            if (pMaterial)
+                pMesh->m_pMaterial = pMaterial;
+        } else if (bEffects) {
+            AModelInstance *pInstance = a_pData->m_pModel;
+            AFXMeshHAL *pMesh = (AFXMeshHAL *)rLOD.ppMeshes[i];
+            TBOOL bBlend = TTRUE;
+            if (pInstance->m_aiUnk98[4] == pInstance->m_aiUnk98[5])
+                bBlend = TFALSE;
+            if (bBlend) {
+                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)pMesh->m_apMaterials[iMaterial];
+                TMaterial *pNext = pMesh->m_apMaterials[pInstance->m_aiUnk98[5]];
+                if (pMaterial && pNext) {
+                    pMaterial->m_pTextures[1] = pNext->m_pTextures[0];
+                    pMaterial->m_fUnk98 = a_pData->m_pModel->m_fUnkB0;
+                    pMesh->m_pMaterial = pMaterial;
+                }
+            } else {
+                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)pMesh->m_apMaterials[iMaterial];
+                if (pMaterial) {
+                    pMaterial->m_fUnk98 = 0.0f;
+                    pMesh->m_pMaterial = pMaterial;
+                }
+            }
+        }
+        rLOD.ppMeshes[i]->Render();
+    }
+
+    if (a_pData)
+        TRenderInterface::GetSingleton()->GetCurrentContext()->SetModelViewMatrix(lbl_8010D9D0);
+}

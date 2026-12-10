@@ -20402,3 +20402,17 @@ copies differ and are not merged (75-85 instructions).
     defined at the end of the file, after their callers, so they are
     called and written last.
 - The other pieces have differing functions.
+
+### AMultiViewportManager split into three files
+
+- `AMultiViewportManager.cpp` was three source files: TUnk7F053798.cpp
+  (0x7F053798, with `.sdata` 0x80195844-0x80195850: `lbl_80195844` and
+  `lbl_80195848`, which its code reads), Unk7F054400.cpp (0x7F054400) and
+  AMultiViewportManager.cpp (0x7F0550E4, the manager, its matrix stack and
+  the static initialiser). AMultiViewportManager links; the other two have
+  differing functions.
+- AMultiViewportManager.cpp: TRenderName.h then TTextureFactory.h first;
+  `Unk03` is out of line after `Unk7F055488` (it was inline in the class
+  and came out after the static initialiser); three `TSTRIPPED` stand-ins
+  give the removed functions' constants (an int-to-float conversion with
+  0.5f; one with -5.0f and 1.0f; -1.0f after `Unk7F055488`'s 160.0f).
