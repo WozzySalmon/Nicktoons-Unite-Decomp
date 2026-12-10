@@ -43,7 +43,7 @@ public:
     AParticle *m_pUnk48;            // 0x48
     AParticleSystemGeneric *m_pUnk4C;         // 0x4C
     TUnk7F1E16F0 m_oUnk50;          // 0x50
-    TUnk7F1E6CA0 m_oUnk60;          // 0x60 (0x18 bytes)
+    TUnk7F1E6C70 m_oUnk60;          // 0x60 (0x18 bytes)
     AParticleSystemGeneric *m_pUnk78;      // 0x78
     TUINT8 m_aUnk7C[4];             // 0x7C
     TUnk7F1E6BEC m_oHelper80;       // 0x80

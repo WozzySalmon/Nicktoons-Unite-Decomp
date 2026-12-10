@@ -19,20 +19,14 @@ extern TPString8 lbl_801972A4;
 TDEFINE_CLASS(AProjectileVladFastAttackMissile, AProjectile, 0x10000, 16);
 
 AProjectileVladFastAttackMissile::AProjectileVladFastAttackMissile()
-    : AProjectile(0x14), m_oUnk50(this, 0xFFD3FCFF, 5.0f),
-      m_oUnk60(),
+    : AProjectile(0x14), m_iUnk40(0), m_iUnk44(0), m_pUnk48(TNULL), m_pUnk4C(TNULL),
+      m_oUnk50(this, 0xFFD3FCFF, 5.0f),
+      m_oUnk60(g_pUnk80195B1C->m_pUnk10->m_fUnk48, g_pUnk80195B1C->m_pUnk10->m_fUnk4C, 30.0f),
+      m_pUnk78(TNULL),
       m_oHelper80(0, 0x51, &lbl_8019721C, &lbl_80196F4C, -0x93,
-                  g_pUnk80195B1C->m_pUnk10->m_fUnk50)
+                  g_pUnk80195B1C->m_pUnk10->m_fUnk50),
+      m_iUnk144(-1)
 {
-    m_pUnk78 = TNULL;
-
-    m_iUnk40 = 0;
-    m_iUnk44 = 0;
-    m_pUnk48 = TNULL;
-    m_pUnk4C = TNULL;
-
-
-    m_iUnk144 = -1;
 }
 
 AProjectileVladFastAttackMissile::~AProjectileVladFastAttackMissile()
