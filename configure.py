@@ -621,7 +621,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F0A8010.cpp"),
             Object(Matching, "game/Unk7F1E6C70.cpp"),
             Object(NonMatching, "game/AAIPath.cpp"),
-            Object(NonMatching, "game/AActorHarvesterSuck.cpp"),
+            Object(Matching, "game/AActorHarvesterSuck.cpp"),
             Object(Matching, "game/AActorBoxGhost.cpp"),
             Object(Matching, "game/APropFlyThroughTrigger.cpp"),
             Object(Matching, "game/AFlyThroughState.cpp"),

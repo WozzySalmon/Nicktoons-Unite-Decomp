@@ -20107,11 +20107,9 @@ copies differ and are not merged (75-85 instructions).
 
 ## Link blockers of fully verified units (2026-12-10 pass)
 
-- `game/AActorHarvesterSuck.cpp`: its original `.rodata` has `""` right after
-  "bad_alloc" but no `"[ERROR] %s is to long..."`; the compiled file gets the
-  `"[ERROR]"` message from TSkeleton.h through AActor.h -> AAnimatableObject.h
-  (which includes TSkeleton.h and TRenderName.h for the units that do have
-  both strings). Linking needs a header chain without TSkeleton.h's inline.
+- `game/AActorHarvesterSuck.cpp` is linked: AActor.h now forward-declares
+  AAnimatableObject (it only uses pointers), so the unit no longer gets
+  TSkeleton.h's "[ERROR]" message; its `""` is a TSTRIPPED stand-in.
 - `game/ADamageBarrier.cpp` had the same kind of problem (ANTEntityManager.h's
   `"[ERROR]"` stand-in through AEntityHash.h); fixed by forward-declaring
   ANTEntityManager in AEntityHash.h, and the unit is linked.

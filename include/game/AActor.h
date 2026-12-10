@@ -3,7 +3,7 @@
 
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AAnimationBreakpointFrame.h"
-#include "game/AAnimatableObject.h"
+class AAnimatableObject;
 #include "toshi/TEvent.h"
 
 class AActor : public ANTWorldEntityAnimated {

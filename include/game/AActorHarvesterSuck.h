@@ -19,7 +19,13 @@ public:
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18
     virtual void Unk7F083C50(); // slot 22
 
+    // Stand-in for the empty string the original's .rodata keeps just after
+    // "bad_alloc": the function that used it was removed by the linker.
+    const TCHAR *UnkStripped() TSTRIPPED;
+
     TUnk7F1E5474 m_oUnk170; // 0x170
 };
+
+inline const TCHAR *AActorHarvesterSuck::UnkStripped() { return ""; }
 
 #endif
