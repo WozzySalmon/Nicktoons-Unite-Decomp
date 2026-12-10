@@ -337,17 +337,10 @@ AFXMeshHAL::AFXMeshHAL()
 
 void Unk7F050810(TUnk7F050818 *p)
 {
-    TINT i = 0;
-    TINT j = 0;
-    if (p->m_aUnkC[0] != 0xFF) {
-        do {
-            TUINT8 b = p->m_aUnkC[i];
-            i++;
-            Unk8003E4B8(&s_aUnk800EF8D0[b], j);
-            Unk8003E508(&s_aUnk800FE8D0[b], j);
-            j += 3;
-            if (i > 9) break;
-        } while (p->m_aUnkC[i] != 0xFF);
+    for (TINT i = 0; i <= 9 && p->m_aUnkC[i] != 0xFF; i++) {
+        TUINT8 b = p->m_aUnkC[i];
+        Unk8003E4B8(&s_aUnk800EF8D0[b], i * 3);
+        Unk8003E508(&s_aUnk800FE8D0[b], i * 3);
     }
     Unk8003E2D0(p->m_iUnk0, p->m_iUnk4);
 }
