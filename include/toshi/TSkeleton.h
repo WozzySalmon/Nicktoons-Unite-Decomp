@@ -236,7 +236,7 @@ public:
     TAnimation *GetAnimation(TINT16 a_iSeqId);
     void UpdateTime(TFLOAT a_fDeltaTime);
     void UpdateState() __asm__("fn_7F2A2D4C");
-    void SetStateFromBasePose() __asm__("fn_7F2A33B8");
+    void SetStateFromBasePose();
     TMatrix44 &GetBoneTransformCurrent(TINT a_iBone, TMatrix44 &a_rOutTransform);
     TINT GetBoneID(const TCHAR *a_szBoneName);
 

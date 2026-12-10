@@ -226,20 +226,18 @@ void TSkeleton::Delete()
 TSkeletonInstance *TSkeleton::CreateInstance(TBOOL a_bSetBasePose)
 {
     TINT iAutoBoneCount = GetAutoBoneCount();
-    TINT iAnimationSize = (iAutoBoneCount * sizeof(TUINT16) + sizeof(TAnimation) + 3) & ~3;
-    TINT iInstanceSize = sizeof(TSkeletonInstance) + sizeof(TSkeletonInstanceBone) * iAutoBoneCount + iAnimationSize * m_iAnimationMaxCount;
-
+    TINT iBonesSize = sizeof(TSkeletonInstanceBone) * iAutoBoneCount + sizeof(TSkeletonInstance);
+    TINT iAnimationSize = ((iAutoBoneCount << 1) + sizeof(TAnimation) + 3) & ~3;
+    TINT iInstanceSize = iBonesSize + iAnimationSize * m_iAnimationMaxCount;
     void *pMem = TMalloc(iInstanceSize, TNULL, TNULL, -1);
     if (pMem == TNULL)
         return TNULL;
-
     TSkeletonInstance *pInstance = new (pMem) TSkeletonInstance(this, iInstanceSize);
-    pInstance->m_fTotalWeight = 0.0f;
-    pInstance->m_iLastUpdateStateFrame = 0;
     pInstance->m_pBones = (TSkeletonInstanceBone *)(pInstance + 1);
     pInstance->m_pAnimations = (TAnimation *)(pInstance->m_pBones + iAutoBoneCount);
     pInstance->m_iLastUpdateTimeFrame = 0;
-
+    pInstance->m_fTotalWeight = 0.0f;
+    pInstance->m_iLastUpdateStateFrame = 0;
     TAnimation *pAnimation = pInstance->m_pAnimations;
     for (TINT i = 0; i < m_iAnimationMaxCount; i++) {
         pAnimation->m_pNext = pAnimation;
@@ -248,10 +246,8 @@ TSkeletonInstance *TSkeleton::CreateInstance(TBOOL a_bSetBasePose)
         pInstance->m_FreeAnimations.PushFront(pAnimation);
         pAnimation = (TAnimation *)((TUINT8 *)pAnimation + iAnimationSize);
     }
-
     if (a_bSetBasePose == TTRUE)
         pInstance->SetStateFromBasePose();
-
     m_iInstanceCount++;
     return pInstance;
 }
@@ -284,26 +280,23 @@ void TSkeleton::Unk7F2A247C(TBOOL a_bDecompress)
 {
     for (TINT i = 0; i < m_iBoneCount; i++) {
     }
-
     TKeyframeLibrary *pLibrary = m_KeyLibraryInstance.m_pLibrary;
-    TKeyframeLibrary::ms_vTranslationScale.x = pLibrary->m_SomeVector.x;
-    TKeyframeLibrary::ms_vTranslationScale.w = 0.0f;
-    TKeyframeLibrary::ms_vTranslationScale.y = pLibrary->m_SomeVector.y;
-    TKeyframeLibrary::ms_vTranslationScale.z = pLibrary->m_SomeVector.z;
-
+    const TVector3 &rSomeVector = pLibrary->m_SomeVector;
+    TKeyframeLibrary::ms_vTranslationScale.Set(rSomeVector.x, rSomeVector.y, rSomeVector.z, 0.0f);
     TKeyframeLibraryInstance *pLibraryInstance = &m_KeyLibraryInstance;
     for (TINT j = 0; j < m_iSequenceCount; j++) {
         TSkeletonSequence *pSequence = m_ppSequences[j];
         for (TINT k = 0; k < m_iBoneCount; k++) {
             TSkeletonSequenceBone *pBone = pSequence->m_apBones[k];
             if (pLibraryInstance != TNULL && a_bDecompress == TTRUE) {
-                for (TUINT16 l = 0; l < pBone->m_iNumKeys; l++) {
-                    TSkeletonSequenceBone::Key *pKey = &pBone->m_aKeys[l];
+                for (TINT l = 0; l < pBone->m_iNumKeys; l++) {
+                    TSkeletonSequenceBone::Key *pKey = &pBone->m_aKeys[(TUINT16)l];
                     TQuaternion oQuat;
                     TVector4 oTranslation;
+                    TVector4 *pTranslation = &oTranslation;
                     fn_7F2A1A50(&pLibraryInstance->m_pQuaternions[pKey->m_uiQuaternion], &oQuat);
                     if (pBone->m_eFlags & 1)
-                        fn_7F2A1B0C(&pLibraryInstance->m_pTranslations[pKey->m_uiTranslation], &oTranslation);
+                        fn_7F2A1B0C(&pLibraryInstance->m_pTranslations[pKey->m_uiTranslation], pTranslation);
                 }
             }
         }
@@ -648,9 +641,11 @@ void TSkeletonInstance::UpdateState()
 void TSkeletonInstance::SetStateFromBasePose()
 {
     for (TINT i = 0; i < m_pSkeleton->GetAutoBoneCount(); i++) {
-        m_pBones[i].m_Rotation = m_pSkeleton->m_pBones[i].m_Rotation;
-        m_pBones[i].m_Position = m_pSkeleton->m_pBones[i].m_Position;
-        m_pBones[i].m_Transform.Identity();
+        TSkeletonBone &rSkelBone = m_pSkeleton->m_pBones[i];
+        TSkeletonInstanceBone &rBone = m_pBones[i];
+        rBone.m_Rotation = rSkelBone.m_Rotation;
+        rBone.m_Position = rSkelBone.m_Position;
+        rBone.m_Transform.Identity();
     }
 }
 
