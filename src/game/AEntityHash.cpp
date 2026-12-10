@@ -91,10 +91,14 @@ AEntityHashRef *AEntityHash::Unk7F075594(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     TVector4 vPos = a_pEntity->m_vTranslation;
 
     TFLOAT fRadius = a_pEntity->m_fUnk80;
-    TFLOAT fX0 = vPos.x - fRadius + m_fXOffset;
-    TFLOAT fX1 = vPos.x + fRadius + m_fXOffset;
-    TFLOAT fY0 = vPos.z - fRadius + m_fYOffset;
-    TFLOAT fY1 = vPos.z + fRadius + m_fYOffset;
+    TFLOAT fX0 = vPos.x - fRadius;
+    TFLOAT fX1 = vPos.x + fRadius;
+    TFLOAT fY0 = vPos.z - fRadius;
+    TFLOAT fY1 = vPos.z + fRadius;
+    fX0 += m_fXOffset;
+    fX1 += m_fXOffset;
+    fY0 += m_fYOffset;
+    fY1 += m_fYOffset;
     TINT iX0 = Unk7F07550C(fX0);
     TINT iX1 = Unk7F07550C(fX1) + 1;
     TINT iY0 = Unk7F075550(fY0);
@@ -167,9 +171,12 @@ void AEntityHash::Unk7F07583C(const TVector4 *a_pPosition, TUINT32 *a_pCount, TI
 
     ANTEntityManager *pManager = ANTEntityManager::ms_pSingleton;
     T2GenericSList::Node *pEnd = pManager->m_oEntities.End();
-    T2SList<ANTWorldEntity>::Iterator it = pManager->m_oEntities.Begin();
-    for (; it != pEnd; it++) {
-        if (a_pCallback != TNULL && a_pCallback->Unk1(it) == TFALSE)
+    T2SList<ANTWorldEntity>::Iterator it;
+    for (it = pManager->m_oEntities.Begin(); it != pEnd; it++) {
+        // The callback's argument is the entity reached from the iterator
+        // (its node is the entity at +0x1C); the query takes the iterator.
+        ANTWorldEntity *pEntity = it;
+        if (a_pCallback != TNULL && a_pCallback->Unk1(pEntity) == TFALSE)
             continue;
         if (Unk7F075704(it, m_vQuery.AsVector3(), m_fQueryRadius, m_iQueryUse3D, m_pQueryCount, m_iQueryMax) == TFALSE) {
             m_bQueryFull = TTRUE;
