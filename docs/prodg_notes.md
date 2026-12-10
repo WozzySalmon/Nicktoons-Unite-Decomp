@@ -2300,6 +2300,38 @@ includes the header gets the string, used or not. A function-local `static
 const` array is likewise written among that function's constants, while a
 file-level one is written at the end.
 
+## Fixing `.rodata` when a fully matched unit won't link
+
+When every function of a unit verifies but the unit can't link, compare
+its sections word by word with the original (relocated words masked) and
+look at what is missing, extra, or in another order:
+
+- **The strings after `"bad_alloc"`** come from inline functions in the
+  headers, in `#include` order. TRenderName.h writes `""` then
+  `"[ERROR] %s is to long..."`; TSkeleton.h writes only the `"[ERROR]"`
+  message; TTextureFactory.h writes `"TTextureFactoryHAL"` and
+  `"TTextureResourceHAL"`. So `""` before `"[ERROR]"` means TRenderName.h
+  came first (APropPlayerTeleport), `"[ERROR]"` before `""` means
+  AAnimatableObject.h (TSkeleton.h) came first (Unk7F0C4D80), and missing
+  TTexture names mean TTextureFactory.h is missing. A header that pulls
+  in `<new>` gives `"bad_alloc"` to a unit whose original has none
+  (ACameraHelper had to stop including AApplication.h through ACamera.h).
+- **A function-local `static const TCHAR *p = "..."`** goes into `.sdata`,
+  and its string is written at the declaration's place among the
+  function's strings (ASBL1BoulderChaseState's "Bstart"/"Bend").
+- **An unreferenced constant first in the unit** (ACameraHelper's -0.9f)
+  also fixes the alignment: a unit whose 8-aligned vtable sits 4 bytes
+  after the start begins 4 bytes before its first referenced constant.
+- **A second `"bad_alloc"` inside one unit's range** means two source
+  files: AShieldBob's impact effect (`game/TUnk7F1F1AF4.cpp`) ends with
+  its vtable before AShieldVlad's own `"bad_alloc"`.
+- **An out-of-line copy the original lacks**, such as an inline `const`
+  member used only by other units, is declared `TSTRIPPED` and defined
+  `inline` after the class (APropSnapTo::CanSnap).
+- **An inline destructor in the `.cpp`** is emitted at the end of the
+  file; the original's place right after the constructor needs it out of
+  line (AFxGlow).
+
 ## Neighbouring case labels become a range test
 
 `case 0x6F: case 0x70:` sharing one body is compiled as a range test
