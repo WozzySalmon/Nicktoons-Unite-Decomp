@@ -14,6 +14,10 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   bytes before the first vtable (GCC aligns vtables to 8, and this range starts
   4 bytes past an 8-byte boundary). That will have to be solved before the unit
   can be linked.
+  Every function now verifies (fn_7F006284/fn_7F0062A4 are the texture
+  record stack's PopBack and Clear, `TTextureStack` in
+  `include/game/TUnk7F1ACA78.h`); the compiled `.rodata` is now 0x4F0 bytes
+  against the range's 0x4A4, and `.bss` (0xE8) has no range yet.
 - `toshi/TMemory.cpp` (0x7F29C358-0x7F29D968, split from
   `game/Unk7F29ACF0.cpp`) is OpenBarnyard's TMemory without dlmalloc; 41 of
   44 functions match (`Alloc`, `CreateMemBlockInPlace` and
