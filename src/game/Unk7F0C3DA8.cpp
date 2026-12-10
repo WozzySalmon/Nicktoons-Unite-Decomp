@@ -355,7 +355,8 @@ ANTWorldEntity *TUnk80195AE0::Unk7F0C4A30(TINT a_iId)
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
         for (T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnk04[i].Begin(), itEnd = m_aoUnk04[i].End(); it != itEnd; ++it) {
-            if (it->m_pUnk08->m_iUnk04 == a_iId) {
+            ANTWorldEntity &rEntity = *it->m_pUnk08;
+            if (rEntity.m_iUnk04 == a_iId) {
                 pFound = it->m_pUnk08;
                 break;
             }

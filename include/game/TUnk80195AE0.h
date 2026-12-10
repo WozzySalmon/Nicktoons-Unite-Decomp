@@ -38,7 +38,7 @@ public:
     void Unk7F0C49A8(TINT a_iUnk);
     // Finds the waiting enemy with the entity id a_iId (ANTWorldEntity's word
     // at 4; ASSeqController passes an actor id), or the one named a_rName.
-    ANTWorldEntity *Unk7F0C4A30(TINT a_iId) __asm__("fn_7F0C4A30");
+    ANTWorldEntity *Unk7F0C4A30(TINT a_iId);
     ANTWorldEntity *Unk7F0C4AF8(const TString8 &a_rName);
 
     void Unk7F0C47C0(TINT a_iValue);
