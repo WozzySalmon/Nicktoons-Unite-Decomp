@@ -4856,11 +4856,24 @@ toshi/TOrderTable.cpp:
 	.bss        start:0x801339B0 end:0x801339D0
 	.sdata      start:0x80196110 end:0x80196130
 
+toshi/TUnk7F2B38EC.cpp:
+	.vmtext     start:0x7F2B38EC end:0x7F2B3F60
+	.rodata     start:0x800B1518 end:0x800B1668
+
+toshi/TUnk7F2B3F60.cpp:
+	.vmtext     start:0x7F2B3F60 end:0x7F2B44F8
+	.rodata     start:0x800B1668 end:0x800B1718
+
+toshi/TUnk7F2B45F4.cpp:
+	.vmtext     start:0x7F2B44F8 end:0x7F2B5844
+	.rodata     start:0x800B1718 end:0x800B1770
+
 toshi/TVertexFactoryResource.cpp:
-	.vmtext     start:0x7F2B38EC end:0x7F2B5AB4
+	.vmtext     start:0x7F2B5844 end:0x7F2B5AB4
 	.ctors      start:0x7F3151F4 end:0x7F3151F8
 	.dtors      start:0x7F315A7C end:0x7F315A80
 	.rodata     start:0x800B1770 end:0x800B1838
+	.bss        start:0x801339D0 end:0x80133A00
 
 toshi/TVertexPoolResource.cpp:
 	.vmtext     start:0x7F2B5AB4 end:0x7F2B6120
