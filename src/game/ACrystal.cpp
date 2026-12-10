@@ -1,62 +1,21 @@
-// Unit 0x7F1F9CB0-0x7F1FA3A8 (was game/Unk7F1F9CB0.cpp): the special-effect
-// manager (TUnk7F1F9CB0) and ACrystal (include/game/ACrystal.h).
-// The manager keeps 16 effect slots and forwards allocation, time and reset
-// to them; a crystal's two keyframed values drive its scale and fade.
+// Unit 0x7F1F9EC8-0x7F1FA3A8: ACrystal (include/game/ACrystal.h), after the
+// special-effect manager's file (game/Unk7F1F9CB0.cpp). A crystal's two
+// keyframed values drive its scale and fade.
 
-#include "game/TUnk7F1F9CB0.h"
 #include <new>
 #include "game/ACrystal.h"
 #include "game/TUnk80195870.h"
 #include "game/AModelInstance.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
+#include "game/TUnk7F1F9CB0.h"
 
-
-
+// The manager's singleton pointer is defined here, the first global of this
+// file: its static initialisers are named after it.
 template <> TUnk7F1F9CB0 *TSingleton<TUnk7F1F9CB0>::ms_pSingleton = TNULL;
 
-TUnk7F1F9CB0::TUnk7F1F9CB0()
-{
-    Unk7F1F9DFC();
-}
 
-TUnk7F1F8870 *TUnk7F1F9CB0::Unk7F1F9D14(TINT a_iType, void *a_pUnk)
-{
-    TUnk7F1F8870 *pSlot = TNULL;
-    for (TINT i = 0; i < 16; i++) {
-        if ((m_aSlot + i)->m_uiUnk10 == 0) {
-            pSlot = m_aSlot + i;
-            break;
-        }
-    }
-    if (pSlot != TNULL) {
-        pSlot->Unk7F1F8A7C(a_iType, a_pUnk);
-        return pSlot;
-    }
-    return TNULL;
-}
 
-void TUnk7F1F9CB0::Unk7F1F9DA0(TFLOAT a_fDeltaTime)
-{
-    for (TINT i = 0; i < 16; i++) {
-        TUnk7F1F8870 *pSlot = Slot(i);
-        if (pSlot->m_uiUnk10 != 0)
-            pSlot->Unk7F1F8D28(a_fDeltaTime);
-    }
-}
-
-void TUnk7F1F9CB0::Unk7F1F9DFC()
-{
-    for (TINT i = 0; i < 16; i++) {
-        TUnk7F1F8870 *pSlot = Slot(i);
-        if (pSlot->m_uiUnk10 != 0)
-            pSlot->Unk7F1F9684();
-    }
-}
-
-TUnk7F1F9CB0::~TUnk7F1F9CB0()
-{
-}
 
 // Stands for an inline member the original linker stripped: its 0.0f
 // constant is the first float after ACrystal's "bad_alloc".

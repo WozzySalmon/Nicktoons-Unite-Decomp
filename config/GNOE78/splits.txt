@@ -3489,8 +3489,12 @@ game/Unk7F1F8870.cpp:
 	.dtors      start:0x7F315898 end:0x7F31589C
 	.rodata     start:0x800A0D20 end:0x800A0E90
 
+game/Unk7F1F9CB0.cpp:
+	.vmtext     start:0x7F1F9CB0 end:0x7F1F9EC8
+	.rodata     start:0x800A0E90 end:0x800A0EB8
+
 game/ACrystal.cpp:
-	.vmtext     start:0x7F1F9CB0 end:0x7F1FA3A8
+	.vmtext     start:0x7F1F9EC8 end:0x7F1FA3A8
 	.ctors      start:0x7F314FEC end:0x7F314FF0
 	.dtors      start:0x7F31589C end:0x7F3158A0
 	.rodata     start:0x800A0EB8 end:0x800A1170
