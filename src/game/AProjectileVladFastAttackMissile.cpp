@@ -134,16 +134,14 @@ void AProjectileVladFastAttackMissile::Unk7F175024(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TVector4 vOld;
-    TVector4 *pOld = &vOld;
     TFLOAT fOffset = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 0.1f;
-    *pOld = m_vUnk10;
-    pOld->y -= fOffset;
+    TVector4 vOld = m_vUnk10;
+    vOld.y -= fOffset;
     AProjectile::Unk03(a_fDeltaTime);
 
     TVector4 vCurrent = m_vUnk10;
     vCurrent.y += fOffset;
-    TVector4 vDelta = vCurrent - *pOld;
+    TVector4 vDelta = vCurrent - vOld;
     TFLOAT fLength = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fLength);
 
@@ -160,7 +158,7 @@ void AProjectileVladFastAttackMissile::Unk7F175024(TFLOAT a_fDeltaTime)
 
     m_pUnk48->m_vUnk10 = m_vUnk10;
     m_oUnk60.Unk7F1E6DA4(a_fDeltaTime);
-    m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oUnk60.m_fUnk8;
+    m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oUnk60.GetValue();
     m_oUnk50.Unk7F1E194C(TVector4::VEC_ZERO, -g_pUnk80195B1C->m_pUnk10->m_fUnk38);
 
     if (m_pUnk78)
