@@ -61,24 +61,10 @@ void ANamedAnimationSet::Unk7F023B34(TUnk7F022F6C *a_pAnimation)
 
 void ANamedAnimationSet::Unk7F023B6C(TUnk7F022F6C *a_pAnimation)
 {
-    Map::Node *pNode = static_cast<Map::Node *>(m_oMap.m_oRoot.m_pLeft);
-    Map::Node *pFound = reinterpret_cast<Map::Node *>(&m_oMap.m_oRoot);
-    if (pNode != &T2GenericRedBlackTree::ms_oNil) {
-        for (;;) {
-            TINT iCmp = pNode->m_Value.m_First.Compare(a_pAnimation->m_oName);
-            if (iCmp == 0) {
-                pFound = pNode;
-                break;
-            }
-            pNode = static_cast<Map::Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
-            if (pNode == &T2GenericRedBlackTree::ms_oNil)
-                break;
-        }
-    }
-    Map::Iterator it(pFound);
+    Map::Iterator it = m_oMap.Find(a_pAnimation->m_oName);
     Map::Iterator oEnd = m_oMap.End();
     TBOOL bValid = it != oEnd;
-    if (bValid && it->m_Second->m_iUnkC == 0)
+    if (bValid && it->m_Second->m_iUnk44 == 0)
         m_oMap.Remove(it);
 }
 
@@ -86,7 +72,6 @@ TBOOL ANamedAnimationSet::Unk7F023C48(const PProperties *a_pProperties, TSkeleto
 {
     TPString8 strName;
     TUnk7F022F6C *pNull;
-    void *it;
     a_pProperties->GetRequiredPropertyValue(strName, g_strName);
     m_strName = strName;
 
@@ -97,9 +82,9 @@ TBOOL ANamedAnimationSet::Unk7F023C48(const PProperties *a_pProperties, TSkeleto
         m_oMap.Insert(lbl_80197140, pNull);
     }
 
-    it = *(void **)((const TUINT8 *)a_pProperties + 0xC);
+    TDList<PProperty>::Iterator it(a_pProperties->m_llProperties.Begin());
     PProperties *pValue;
-    while ((pValue = a_pProperties->Unk7F285CBC(lbl_80196D00, &it)) != TNULL)
+    while ((pValue = a_pProperties->Unk7F285CBC(lbl_80196D00, (void **)&it)) != TNULL)
         Unk7F023DB4(pValue, a_pSkeleton);
 
     return TTRUE;
@@ -128,21 +113,7 @@ TUnk7F022F6C *ANamedAnimationSet::Unk7F023EA8()
 
 TUnk7F022F6C *ANamedAnimationSet::Unk7F023ECC(const TPString8 &a_rName)
 {
-    Map::Node *pNode = static_cast<Map::Node *>(m_oMap.m_oRoot.m_pLeft);
-    Map::Node *pFound = reinterpret_cast<Map::Node *>(&m_oMap.m_oRoot);
-    if (pNode != &T2GenericRedBlackTree::ms_oNil) {
-        for (;;) {
-            TINT iCmp = pNode->m_Value.m_First.Compare(a_rName);
-            if (iCmp == 0) {
-                pFound = pNode;
-                break;
-            }
-            pNode = static_cast<Map::Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
-            if (pNode == &T2GenericRedBlackTree::ms_oNil)
-                break;
-        }
-    }
-    Map::Iterator it(pFound);
+    Map::Iterator it = m_oMap.Find(a_rName);
     Map::Iterator oEnd = m_oMap.End();
     TBOOL bValid = it != oEnd;
     if (bValid)
