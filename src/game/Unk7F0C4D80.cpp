@@ -69,21 +69,25 @@ void TUnk7F0C4D80::Stop()
 
 void TUnk7F0C4D80::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk28 != 0) {
-        if (m_apAnims[m_iUnk24][m_iUnk20]->m_iCount > m_iUnk1C) {
-            if (m_pOwner->m_pAnimD0 == TNULL)
-                return;
-            if (GetEnded() != 1)
-                return;
-            m_iUnk1C = m_iUnk1C + 1;
-            Play();
-            if (m_apAnims[m_iUnk24][m_iUnk20]->m_iCount > m_iUnk1C)
-                return;
-        }
+    if (m_iUnk28 == 0)
+        return;
+    if (m_apAnims[m_iUnk24][m_iUnk20]->m_iCount <= m_iUnk1C) {
         m_iUnk28 = 0;
         ANTCharEntity &rChar = *m_pOwner;
         rChar.m_iUnk280 = 0;
+        return;
     }
+    if (m_pOwner->m_pAnimD0 == TNULL)
+        return;
+    if (GetEnded() != 1)
+        return;
+    m_iUnk1C = m_iUnk1C + 1;
+    Play();
+    if (m_apAnims[m_iUnk24][m_iUnk20]->m_iCount > m_iUnk1C)
+        return;
+    m_iUnk28 = 0;
+    ANTCharEntity &rChar = *m_pOwner;
+    rChar.m_iUnk280 = 0;
 }
 
 TBOOL TUnk7F0C4D80::IsDone()

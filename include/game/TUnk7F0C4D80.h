@@ -36,7 +36,7 @@ public:
     void Stop();
     // Plays the next part once the last one ended. AEnemy's slot 11 passes
     // its frame time (f1), which is not read.
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0C4F0C");
+    void Update(TFLOAT a_fDeltaTime);
     TBOOL IsDone();
     // Picks the animations for the side, or for the other side (mirrored).
     TBOOL Find(TINT a_iKind, TINT a_iSide, TINT *a_piMirrored);
