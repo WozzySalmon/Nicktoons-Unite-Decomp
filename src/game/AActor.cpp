@@ -83,8 +83,8 @@ void AActor::Unk7F19D9CC(AAnimatableObject *a_pObject, AAnimationBreakpointFrame
     TVector4 vPosition;
     TVector4 vDirection;
     TMatrix44 oMatrix;
-    TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    if (a_pBreakpoint->GetClass() != pClass ||
+    // Matches only with an unused TVector4 here (a 16-byte slot at 0x28).
+    if (!a_pBreakpoint->IsExactly(&AAnimationBreakpointFrame::ms_oClass) ||
         a_pBreakpoint->m_strName.m_pPtr != g_strUnk80197220.m_pPtr)
         return;
 
