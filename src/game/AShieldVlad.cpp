@@ -43,27 +43,20 @@ void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, vo
 {
     TUnk7F1ED53C::Unk7F1ED9E0(a_rPosition, a_pUnk, a_pUnk2);
     m_iUnk48 = 1;
-
-    TVector4 vDir = *a_pUnk - a_rPosition;
-    TVector4 *pDir = &vDir;
-    pDir->Normalise();
-    pDir->w = lbl_8009E2DC;
-    TVector4 vScaled;
-    vScaled.Multiply(*pDir, lbl_80198388);
-    TVector4 vPos = a_rPosition + vScaled;
+    TVector4 vDir = *a_pUnk;
+    vDir.Substract(a_rPosition);
+    vDir.Normalise();
+    vDir.w = 1.0f;
+    TVector4 vPos = a_rPosition + vDir * lbl_80198388;
     AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019724C, vPos, vDir, 1);
     if (pEffect != TNULL) {
         m_pUnk40 = pEffect->GetEmitter(lbl_8019724C);
         m_pUnk40->Unk7F233DBC(0xF);
         TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
-        TNodeList<AParticle>::Iterator it = pList->Begin();
-        TNodeList<AParticle>::Iterator itEnd = pList->End();
         TINT j = 0;
-        while (it != itEnd) {
-            it->m_iUnk6C = (TINT)&m_pUnk44[j];
-            it++;
-            j++;
-        }
+        TNodeList<AParticle>::Iterator it;
+        for (it = pList->Begin(); it != pList->End(); it++, j++)
+            it->m_iUnk6C = j * sizeof(TUnk7F1F1AF4Record) + (TINT)m_pUnk44;
         m_pUnk40->Unk7F233FCC();
     }
 }
@@ -110,7 +103,7 @@ AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
     TMatrix44 m;
     m = TMatrix44::IDENTITY;
     pGhost0->Unk7F1F0978(TString8("fx_vladshieldghost", TNULL));
-    pGhost0->Unk7F1F0AB0(m, lbl_80198388, a_fUnk);
+    pGhost0->Unk7F1F0AB0(m, 0.0f, a_fUnk);
 
     m = TMatrix44::IDENTITY;
     m.Unk7F293358(lbl_801984C8 * 0.33333334f);
@@ -122,7 +115,7 @@ AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
     m.Unk7F293358(2.0f * lbl_801984C8 * 0.33333334f);
     m.Unk7F293218(lbl_801984C8 * -0.66666669f);
     pGhost2->Unk7F1F0978(TString8("fx_vladshieldghost", TNULL));
-    pGhost2->Unk7F1F0AB0(m, -1.0f, a_fUnk);
+    pGhost2->Unk7F1F0AB0(m, 0.66666669f, a_fUnk);
     m_iUnk170 = 0x43;
 }
 
