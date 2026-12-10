@@ -26,11 +26,11 @@ APropShieldGenerator::APropShieldGenerator()
     : AWorldPropAnimated(),
       m_iUnk170(0),
       m_iUnk174(0),
-      m_oUnk190(1.0f, 1.0f),
-      m_oUnk1A4(1.0f, 1.0f)
+      m_oUnk190(0.0f, 0.0f),
+      m_oUnk1A4(0.0f, 0.0f)
 {
-    m_fUnk1C0 = 1.0f;
-    m_fUnk1C4 = 1.0f;
+    m_fUnk1C0 = 0.0f;
+    m_fUnk1C4 = 0.0f;
     m_pUnk1C8 = TNULL;
     m_iUnk1CC = 0;
     m_iUnk1D0 = 0;
