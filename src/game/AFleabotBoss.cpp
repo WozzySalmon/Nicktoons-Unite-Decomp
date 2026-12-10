@@ -169,18 +169,18 @@ void AFleabotBoss::Unk7F0FF608()
 }
 TVector4 AFleabotBoss::Unk7F0FF730()
 {
-    ANTWorldEntity *pWaypoint;
-    if (m_iUnk410 == 3) {
-        pWaypoint = m_apUnk528[0];
-    } else if (m_iUnk410 == 4) {
-        pWaypoint = m_apUnk528[0];
-    } else if (m_iUnk410 == 1) {
-        pWaypoint = m_apWaypoints[0];
-    } else if (m_iUnk410 == 5) {
-        pWaypoint = m_apWaypoints[1];
-    } else if (m_iUnk410 == 2) {
-        TVector4 vBest = static_cast<ANTWorldEntity *>(this)->m_vTranslation;
+    if (GetUnk410() == 3 || GetUnk410() == 4) {
+        return m_apUnk528[0]->m_vTranslation;
+    }
+    if (GetUnk410() == 1) {
+        return m_apWaypoints[0]->m_vTranslation;
+    }
+    if (GetUnk410() == 5) {
+        return m_apWaypoints[1]->m_vTranslation;
+    }
+    if (GetUnk410() == 2) {
         TFLOAT fBest = 0.0f;
+        TVector4 vBest = static_cast<ANTWorldEntity *>(this)->m_vTranslation;
         for (TINT i = 0; i <= 4; i++) {
             TVector4 v = m_apWaypoints[i]->m_vTranslation;
             TFLOAT f = Unk7F0C3818(v, 8.0f);
@@ -190,10 +190,8 @@ TVector4 AFleabotBoss::Unk7F0FF730()
             }
         }
         return vBest;
-    } else {
-        pWaypoint = m_apWaypoints[m_iUnk430];
     }
-    return pWaypoint->m_vTranslation;
+    return m_apWaypoints[m_iUnk430]->m_vTranslation;
 }
 TVector4 AFleabotBoss::Unk7F0FF8CC()
 {
