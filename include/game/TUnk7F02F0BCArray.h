@@ -23,6 +23,15 @@ struct TUnk7F02F1DCIterator {
     TINT m_iIndex;               // 0x0
     TUnk7F02F0BCArray *m_pArray; // 0x4
 
+    TBOOL operator!=(const TUnk7F02F1DCIterator &a_rOther) const
+    {
+        return m_iIndex != a_rOther.m_iIndex || m_pArray != a_rOther.m_pArray;
+    }
+    TBOOL operator==(const TUnk7F02F1DCIterator &a_rOther) const
+    {
+        return m_iIndex == a_rOther.m_iIndex && m_pArray == a_rOther.m_pArray;
+    }
+
     void Unk7F02F204(TUnk7F02F0BCArray *a_pArray, const TUnkCommand *a_pCommand, TINT a_iIndex); // fn_7F02F204
 };
 

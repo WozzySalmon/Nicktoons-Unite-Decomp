@@ -242,27 +242,27 @@ void TUnk801956B4::Unk7F02EB94(TINT a_iUnk)
 {
     if (m_iUnkEC == 0 || a_iUnk != 0) {
         Unk7F02F098();
-        TUnk801956A0::DeviceList::Iterator it = TUnk801956A0::ms_pSingleton->m_oActiveDevices.Unk7F013368();
-        TUnk801956A0::DeviceList::Iterator end = TUnk801956A0::ms_pSingleton->m_oActiveDevices.Unk7F013378();
-        while (it != end) {
+        TUnk801956A0 *pInput = TUnk801956A0::ms_pSingleton;
+        TUnk801956A0::DeviceList *pList = &pInput->m_oActiveDevices;
+        TUnk801956A0::DeviceList::Iterator it = pList->Unk7F013368();
+        while (it != pList->Unk7F013378()) {
             TInputDevice *pDevice = it->m_pDevice;
-            TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->Unk7F027BF4(pDevice);
-            Unk7F02E6FC(&oCommand);
-            if (TUnk80195D14::ms_pSingleton != TNULL) {
-                TINT iPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C69C4(pDevice);
-                APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer);
+            TUnkCommand oCommand = pInput->Unk7F027BF4(pDevice);
+            {
+                TUnkCommand oCommandCopy = oCommand;
+                Unk7F02E6FC(&oCommandCopy);
+            }
+            if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
+                TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
+                TINT iPlayer = pManager->Unk7F1C69C4(pDevice);
+                APlayerEntity *pPlayer = pManager->GetPlayer(iPlayer);
                 if (pPlayer != TNULL) {
-                    TUINT8 iSlot = 4;
-                    for (TUINT8 i = 0; i < 4; i++) {
-                        if (TUnk80195D14::ms_pSingleton->m_aiControllers[i] == iPlayer) {
-                            iSlot = i;
-                            break;
-                        }
-                    }
-                    Unk7F02EA28(&oCommand, iPlayer, pPlayer->m_iUnk314, iSlot);
+                    TUnkCommand oCommandCopy = oCommand;
+                    Unk7F02EA28(&oCommandCopy, iPlayer, pPlayer->m_iUnk314,
+                                 pManager->FindUnk2DC(iPlayer));
                 }
             }
-            it = it->m_pNext;
+            ++it;
         }
     }
 }
@@ -270,42 +270,44 @@ void TUnk801956B4::Unk7F02EB94(TINT a_iUnk)
 void TUnk801956B4::Unk7F02ED38()
 {
     TUnk7F02F1DCIterator it(&m_oUnk78);
+    TUnk7F02F1DCIterator end(&m_oUnk78, TUnk7F02F1F0Tag());
     TUnk7F02F1DCIterator it2(&m_oUnk78);
-    for (;;) {
-        TUnk7F02F1DCIterator end2(&m_oUnk78, TUnk7F02F1F0Tag());
-        if (it2.m_iIndex == end2.m_iIndex && it2.m_pArray == end2.m_pArray)
-            break;
+    TUnk801956A0 *pInput = TUnk801956A0::ms_pSingleton;
+    TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
+    while (it2 != TUnk7F02F1DCIterator(&m_oUnk78, TUnk7F02F1F0Tag())) {
         TUnk7F02E34CEntry *p = &it2.m_pArray->m_aEntries[it2.m_iIndex];
-        TUnk7F02E34CEntry key = *p;
-        if (TUnk801956A0::ms_pSingleton->Unk7F02783C(key.m_pUnk0C) == 0 && key.m_i10 != 5 && key.m_i14 != 4) {
-            TUnk7F02E34CEntry copy = key;
-            Unk7F02E498(copy, p->m_i14);
+        TUnkCommand key = *p;
+        if (pInput->Unk7F02783C(key.m_pUnk0C) == 0 && (p->m_i10 != 5 && p->m_i14 != 4) == TTRUE) {
+            TUnkCommand oCommand;
+            oCommand.m_iUnk00 = p->m_iUnk00;
+            oCommand.m_iUnk04 = p->m_iUnk04;
+            oCommand.m_iCommand = 0;
+            oCommand.m_pUnk0C = p->m_pUnk0C;
+            Unk7F02E498(oCommand, p->m_i10);
         }
         it2.m_iIndex++;
     }
-    for (;;) {
-        TUnk7F02F1DCIterator end(&m_oUnk78, TUnk7F02F1F0Tag());
-        if (it.m_iIndex == end.m_iIndex && it.m_pArray == end.m_pArray)
-            break;
+    while (it != end) {
         TUnk7F02E34CEntry *p = &it.m_pArray->m_aEntries[it.m_iIndex];
-        if (p->m_i10 != 5 && p->m_i14 != 4) {
-            if (p->m_pUnk0C != TNULL) {
-                TUnk7F02E34CEntry copy = *p;
-                TObject *pObject = copy.m_pUnk0C;
-                TClass *pClass = pObject->GetClass();
-                if (pClass->IsA(&TInputDeviceController::ms_oClass) != 0) {
-                    TUnk80195D14::ms_pSingleton->Unk7F1C5D64((TInputDevice *)copy.m_pUnk0C, p->m_i10, p->m_i14, p->m_i18);
+        if ((p->m_i10 != 5 && p->m_i14 != 4) == TTRUE) {
+            TUnkCommand oCommand = *p;
+            if (oCommand.m_pUnk0C != TNULL) {
+                TUnkCommand oCommandCopy = *p;
+                TObject *pObject = oCommandCopy.m_pUnk0C;
+                if (pObject->GetClass()->IsA(&TInputDeviceController::ms_oClass) != 0) {
+                    TUnkCommand oCommandCopy2 = *p;
+                    pManager->Unk7F1C5D64((TInputDevice *)oCommandCopy2.m_pUnk0C, p->m_i10, p->m_i14,
+                                          p->m_i18);
                 }
             }
-            p->m_i18 = 0;
-            p->m_i10 = 5;
-            p->m_i14 = 4;
         }
+        p->m_i18 = 0;
+        p->m_i10 = 5;
+        p->m_i14 = 4;
         it.m_iIndex++;
     }
     Unk7F02EB94(0);
 }
-
 void TUnk801956B4::Unk7F02F074()
 {
     m_oUnk04.Unk7F02F0BC();
@@ -405,21 +407,21 @@ TUnk801956B8::~TUnk801956B8()
 
 void TUnk801956B8::Unk7F02F408(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fZero = 0.0f;
     TINT ai00[4], ai18[4];
     for (TINT i = 0; i < 4; i++) {
         ai00[i] = -1;
         ai18[i] = -1;
     }
+    TUnk7F02F74CEntry *pEntries = m_aEntries;
     for (TINT i = 0; i < 32; i++) {
-        TUnk7F02F74CEntry *p = &m_aEntries[i];
-        if (p->m_f04 >= -1.0f) {
+        TUnk7F02F74CEntry *p = &pEntries[i];
+        if (!(p->m_f04 >= 0.0f)) {
             if (p->m_i10 == 1)
                 p->m_f04 = p->m_f08;
             else {
                 p->m_i00 = 5;
                 p->m_f04 = -1.0f;
-                p->m_f08 = fZero;
+                p->m_f08 = 0.0f;
                 p->m_i0C = TNULL;
                 p->m_i10 = 0;
                 p->m_i14 = -1;
@@ -435,29 +437,31 @@ void TUnk801956B8::Unk7F02F408(TFLOAT a_fDeltaTime)
             }
         }
     }
-    if (TUnk801956A0::ms_pSingleton != TNULL && TUnk80195D14::ms_pSingleton != TNULL) {
+    if (TUnk801956A0::IsSingletonCreated() == TTRUE && TUnk80195D14::IsSingletonCreated() == TTRUE) {
+        TUnk801956A0 *pInput = TUnk801956A0::ms_pSingleton;
+        TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
         for (TINT i = 0; i < 4; i++) {
-            APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers[i];
             TINT iIndex = ai00[i];
+            APlayerEntity *pPlayer = pManager->GetPlayer(i);
             if (pPlayer != TNULL && iIndex != -1) {
-                if (pPlayer->Unk7F080388() == TTRUE && TUnk80195D14::ms_pSingleton->m_aiControllers[i] != 0) {
-                    TInputDevice *pDevice = (TInputDevice *)TUnk80195D14::ms_pSingleton->m_aiControllers[i];
-                    TUnk801956BC *pMap = TUnk801956A0::ms_pSingleton->Unk7F027D18(pDevice);
+                if (pPlayer->Unk7F080388() == TTRUE && pManager->m_aiControllers[i] != 0) {
+                    TInputDevice *pDevice = (TInputDevice *)pManager->m_aiControllers[i];
+                    TUnk801956BC *pMap = pInput->Unk7F027D18(pDevice);
                     if (pMap != TNULL && m_iUnk408 == 0) {
-                        TUnk7F02F74CEntry *p = &m_aEntries[iIndex];
-                        Unk7F2AC144(p->m_i18, p->m_i1C);
+                        TUnk7F02F74CEntry *p = &pEntries[iIndex];
+                        reinterpret_cast<TUnk7F2ABEBCEntry *>(pMap)->Unk7F2AC144(
+                            reinterpret_cast<TInputGCDeviceController::MotorCommand *>(p->m_i18), p->m_i1C);
                     }
                 }
             }
         }
     }
     for (TINT i = 0; i < 32; i++) {
-        TUnk7F02F74CEntry *p = &m_aEntries[i];
-        if (p->m_i14 != -1 && p->m_f04 >= -1.0f)
+        TUnk7F02F74CEntry *p = &pEntries[i];
+        if (p->m_i14 != -1 && !(p->m_f04 < 0.0f))
             p->m_f04 -= a_fDeltaTime;
     }
 }
-
 void TUnk801956B8::Unk7F02F654()
 {
     TUnk7F02F74CEntry *p = m_aEntries;
