@@ -252,7 +252,7 @@ TBOOL AInputMapManager::Unk7F02CD4C(Doodad a_iDoodad, TINT &a_rAction)
     KeyMap::Iterator it;
     it = m_oKeyMap.Find(a_iDoodad);
 
-    if (m_oKeyMap.IsValid(it)) {
+    if (it != m_oKeyMap.End()) {
         a_rAction = it->m_Second;
         return TTRUE;
     }
@@ -266,14 +266,14 @@ TBOOL AInputMapManager::GetCommandLocalisedName(TINT a_iCommand, const TWCHAR *&
     CommandMap::Iterator it;
     it = m_oCommandMap.Find(a_iCommand);
 
-    if (!m_oCommandMap.IsValid(it)) {
-        a_rwszOutName = TNULL;
-        return TFALSE;
+    if (it != m_oCommandMap.End()) {
+        Command oCommand = it->m_Second;
+        a_rwszOutName = (const TWCHAR *)oCommand.m_iCode;
+        return TTRUE;
     }
 
-    Command oCommand = it->m_Second;
-    a_rwszOutName = (const TWCHAR *)oCommand.m_iCode;
-    return TTRUE;
+    a_rwszOutName = TNULL;
+    return TFALSE;
 }
 
 TINT AInputMapManager::GetCommandCode(const TPString8 &a_rName)
