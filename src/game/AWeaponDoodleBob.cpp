@@ -2,6 +2,7 @@
 // (include/game/AWeaponDoodleBob.h), DoodleBob's paper-plane weapon.
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TRef.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/TUnk80195C20.h"
@@ -12,6 +13,15 @@
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
 
+
+TClass *AWeaponDoodleBob::GetClass() const { return &ms_oClass; }
+TObject *AWeaponDoodleBob::CreateTObject() { return new AWeaponDoodleBob(); }
+TObject *AWeaponDoodleBob::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AWeaponDoodleBob(); }
+void AWeaponDoodleBob::InitialiseClass() {}
+void AWeaponDoodleBob::DeinitialiseClass() {}
+TClass AWeaponDoodleBob::ms_oClass("AWeaponDoodleBob", &TObject::ms_oClass, AWeaponDoodleBob::CreateTObject,
+                                   AWeaponDoodleBob::CreateTObjectInPlace, AWeaponDoodleBob::InitialiseClass,
+                                   AWeaponDoodleBob::DeinitialiseClass, 0x10000, sizeof(AWeaponDoodleBob), 4);
 
 AWeaponDoodleBob::AWeaponDoodleBob()
     : m_fUnk10(0.0f), m_iUnk18(-1), m_pUnk1C(TNULL), m_iUnk14(0)
@@ -77,22 +87,14 @@ void AWeaponDoodleBob::Unk7F18BA10(const TVector4 &a_rDirection, TBOOL a_bUnk)
     }
 }
 
-void AWeaponDoodleBob::Unk7F18BA1C()
-{
-    m_iUnk14 = 0;
-}
-
 void AWeaponDoodleBob::Unk7F18F3D0()
 {
     m_iUnk14 = 1;
     m_fUnk10 = 0.0f;
 }
 
-TClass *AWeaponDoodleBob::GetClass() const { return &ms_oClass; }
-TObject *AWeaponDoodleBob::CreateTObject() { return new AWeaponDoodleBob(); }
-TObject *AWeaponDoodleBob::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AWeaponDoodleBob(); }
-void AWeaponDoodleBob::InitialiseClass() {}
-void AWeaponDoodleBob::DeinitialiseClass() {}
-TClass AWeaponDoodleBob::ms_oClass("AWeaponDoodleBob", &TObject::ms_oClass, AWeaponDoodleBob::CreateTObject,
-                                   AWeaponDoodleBob::CreateTObjectInPlace, AWeaponDoodleBob::InitialiseClass,
-                                   AWeaponDoodleBob::DeinitialiseClass, 0x10000, sizeof(AWeaponDoodleBob), 4);
+void AWeaponDoodleBob::Unk7F18BA1C()
+{
+    m_iUnk14 = 0;
+}
+
