@@ -1088,7 +1088,13 @@ config.libs = [
             Object(NonMatching, "game/Unk7F044684.cpp"),
             Object(Matching, "game/Unk7F045B60.cpp"),
             Object(NonMatching, "game/APlayerEntity.cpp"),
-            Object(NonMatching, "game/Unk7F1C27E4.cpp"),
+            Object(Matching, "game/TUnk7F1C27E4Record.cpp"),
+            Object(Matching, "game/TUnk7F1C2810.cpp"),
+            Object(Matching, "game/TUnk7F1C2928.cpp"),
+            Object(NonMatching, "game/TUnk80195D08.cpp"),
+            Object(Matching, "game/TUnk80195D0C.cpp"),
+            Object(NonMatching, "game/TUnk80195D14.cpp"),
+            Object(Matching, "game/TUnk80195D1C.cpp"),
             Object(Matching, "game/AFadeTransitionState.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[

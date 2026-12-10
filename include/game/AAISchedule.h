@@ -5,6 +5,13 @@
 #include "game/TUnk7F1C27E4.h"
 #include "toshi/T2Map.h"
 
+inline TFLOAT TUnk7F1C2810::Unk7F0E8424() const
+{
+    if (m_pUnk4 != TNULL)
+        return (*m_pUnk4)[m_iUnk0].m_fUnk4;
+    return 0.0f;
+}
+
 // The two schedule base classes, both in game/Unk7F1C01DC.cpp (not
 // decompiled yet). AAISchedulePure (0x18 bytes, no runtime class) adds no
 // data to ANTEntityComponent; its vtable is never stored (AAISchedule's

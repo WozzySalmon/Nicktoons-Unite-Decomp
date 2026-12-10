@@ -20272,3 +20272,18 @@ copies differ and are not merged (75-85 instructions).
   destructors are written; something in the original needed it earlier.
   Defining the destructor `inline` outside the class changes nothing.
 - TUnk7F240314.cpp: `Unk7F240648` still differs.
+
+### Unk7F1C27E4 split into seven files
+
+- `Unk7F1C27E4.cpp` was seven source files: TUnk7F1C27E4Record.cpp
+  (0x7F1C27E4), TUnk7F1C2810.cpp, TUnk7F1C2928.cpp, TUnk80195D08.cpp
+  (0x7F1C2F6C, with `fn_7F1C53B8`), TUnk80195D0C.cpp, TUnk80195D14.cpp
+  (0x7F1C55BC) and TUnk80195D1C.cpp. All but TUnk80195D08 (`fn_7F1C305C`)
+  and TUnk80195D14 (`fn_7F1C55BC`) link.
+- TUnk7F1C2810, TUnk80195D0C and TUnk80195D1C emit their vtables, so
+  their in-class inline members are `TSTRIPPED` and defined `inline` after
+  the class.
+- `TUnk7F1C2810::Unk7F0E8424` is defined in AAISchedule.h (its users are
+  the schedules): its `TSTRIPPED` copy's 0.0f would still land after the
+  vtable in TUnk7F1C2810.cpp. `Unk7F1C28E8` writes the same expression
+  through a local.

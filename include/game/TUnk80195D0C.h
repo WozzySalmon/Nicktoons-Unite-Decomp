@@ -18,7 +18,7 @@ public:
     TINT Unk7F1C555C();
     // Copies the value (not below 0) to the application's 0x6C object.
     void Unk7F1C5580();
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
+    static TBOOL IsSingletonCreated() TSTRIPPED;
     static TUnk80195D0C *ms_pSingleton __asm__("lbl_80195D0C");
     // The first option of the main menu's options screen (TUnk7F009F24).
     static void Unk7F1C5578(TBOOL a_bValue);
@@ -26,5 +26,10 @@ public:
 
     TINT m_iUnk4; // 0x4: the value
 };
+
+inline TBOOL TUnk80195D0C::IsSingletonCreated()
+{
+    return ms_pSingleton != TNULL;
+}
 
 #endif

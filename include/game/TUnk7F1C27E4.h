@@ -46,38 +46,52 @@ struct TUnk7F1C2810 {
     TINT m_iUnk8;                  // 0x8
     TFLOAT m_fUnkC;                // 0xC
 
-    // AJellyFishHarvesterSchedule's slot 17 reads the pair at m_iUnk0.
-    TFLOAT Unk7F0E8424() const
-    {
-        if (m_pUnk4 != TNULL)
-            return (*m_pUnk4)[m_iUnk0].m_fUnk4;
-        return 0.0f;
-    }
-
-    TFLOAT Unk7F0E8438() const
-    {
-        return m_fUnkC;
-    }
+    // AJellyFishHarvesterSchedule's slot 17 reads the pair at m_iUnk0
+    // (defined in game/AAISchedule.h: its 0.0f isn't in this class's unit).
+    TFLOAT Unk7F0E8424() const;
+    TFLOAT Unk7F0E8438() const TSTRIPPED;
 
     // The current task's id (-1 with no schedule).
-    TINT GetCurrentTask() const { return m_pUnk4 != TNULL ? (*m_pUnk4)[m_iUnk0].m_iUnk0 : -1; }
+    TINT GetCurrentTask() const TSTRIPPED;
     // The current schedule's id (-1 with none).
-    TINT GetSchedule() const { return m_pUnk4 != TNULL ? m_iUnk8 : -1; }
+    TINT GetSchedule() const TSTRIPPED;
     // The current schedule's record (TUnk7F1C27E4Record's layout).
-    const TINT *GetRecord() const { return (const TINT *)m_pUnk4; }
+    const TINT *GetRecord() const TSTRIPPED;
 
     // Updates the current task's time from the task-pair table.
     void Unk7F1C28E8();
     void Unk7F1C2854();
     // The current task pair is the table's last.
-    TBOOL IsLastTask() const
-    {
-        return m_pUnk4 != TNULL ? m_iUnk0 == ((const TINT *)m_pUnk4)[1] - 1 : TFALSE;
-    }
+    TBOOL IsLastTask() const TSTRIPPED;
     // Moves on to the next task pair (unless the last is current).
     void Unk7F1C286C();
     // Sets the task table and its index, then resets the time.
     void Unk7F1C28BC(const TUnk7F1C2378Pair **a_ppUnk4, TINT a_iUnk8);
 };
+
+inline TFLOAT TUnk7F1C2810::Unk7F0E8438() const
+{
+    return m_fUnkC;
+}
+
+inline TINT TUnk7F1C2810::GetCurrentTask() const
+{
+    return m_pUnk4 != TNULL ? (*m_pUnk4)[m_iUnk0].m_iUnk0 : -1;
+}
+
+inline TINT TUnk7F1C2810::GetSchedule() const
+{
+    return m_pUnk4 != TNULL ? m_iUnk8 : -1;
+}
+
+inline const TINT *TUnk7F1C2810::GetRecord() const
+{
+    return (const TINT *)m_pUnk4;
+}
+
+inline TBOOL TUnk7F1C2810::IsLastTask() const
+{
+    return m_pUnk4 != TNULL ? m_iUnk0 == ((const TINT *)m_pUnk4)[1] - 1 : TFALSE;
+}
 
 #endif

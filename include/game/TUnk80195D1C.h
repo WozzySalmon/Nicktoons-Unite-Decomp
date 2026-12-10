@@ -20,12 +20,22 @@ public:
     void Unk7F1C796C();
     // Inline: Unk7F1C7934's sum loads the whole word through it (a direct
     // m_aiOld[i] is narrowed to an lhz before inlining).
-    TINT GetOld(TINT a_iIndex) const { return m_aiOld[a_iIndex]; }
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
+    TINT GetOld(TINT a_iIndex) const TSTRIPPED;
+    static TBOOL IsSingletonCreated() TSTRIPPED;
     static TUnk80195D1C *ms_pSingleton __asm__("lbl_80195D1C");
 
     T2Array<TINT, 4> m_aiOld; // 0x4..0x13: copied to 0x14 by fn_7F1D6084
     T2Array<TINT, 4> m_aiNew; // 0x14..0x23: the current four controller words
 };
+
+inline TINT TUnk80195D1C::GetOld(TINT a_iIndex) const
+{
+    return m_aiOld[a_iIndex];
+}
+
+inline TBOOL TUnk80195D1C::IsSingletonCreated()
+{
+    return ms_pSingleton != TNULL;
+}
 
 #endif
