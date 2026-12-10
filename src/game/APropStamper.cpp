@@ -34,25 +34,24 @@ extern TPString8 lbl_80196E7C;
 extern void Unk7F064734(TUnk801958E8 *a_pWorld, TUnk7F0628F4 *a_pObj, void *a_pQuery, TINT a_iFlags) __asm__("fn_7F064734");
 
 APropStamper::APropStamper()
-    : m_oUnk1A0(&lbl_80197624, 8, 8),
+    : m_iUnk170(0),
+      m_iUnk174(3),
+      m_fUnk178(0.0f),
+      m_fUnk17C(0.0f),
+      m_pUnk180(TNULL),
+      m_pUnk184(TNULL),
+      m_vUnk190(TVector4::VEC_ZERO),
+      m_oUnk1A0(&lbl_80197624, 8, 8),
       m_oUnk1B8(&lbl_80197624, 8, 8)
 {
-    m_iUnk174 = 3;
-    m_iUnk170 = 0;
-    m_fUnk178 = 0.0f;
-    m_fUnk17C = 0.0f;
-    m_pUnk180 = TNULL;
-    m_pUnk184 = TNULL;
-    m_vUnk190 = TVector4::VEC_ZERO;
-
     m_oUnk1D0.Construct();
 
     m_iUnk200 = -1;
     m_vUnk210 = TVector4::VEC_ZERO;
-    m_iUnk228 = -1;
-    m_fUnk230 = 0.0f;
     m_fUnk220 = 0.0f;
+    m_iUnk228 = -1;
     m_fUnk22C = 0.0f;
+    m_fUnk230 = 0.0f;
 }
 
 APropStamper::~APropStamper()
@@ -194,20 +193,20 @@ TINT APropStamper::Unk7F139284(const char *a_pName)
 
 void APropStamper::Unk7F1392E8(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnkCC != 0) {
-        if (!(m_fUnk230 >= 1.0f)) {
-            m_fUnk230 += a_fDeltaTime;
-            return;
-        }
+    if (m_iUnkCC != 0 && !(m_fUnk230 >= 1.0f)) {
+        m_fUnk230 += a_fDeltaTime;
+        return;
     }
 
-    TFLOAT fVar = 0.0f;
     TFLOAT fTime = m_fUnk230 + a_fDeltaTime;
-    m_fUnk230 = fVar;
+    m_fUnk230 = 0.0f;
 
     TUnk7F022F6C *pAnim = (TUnk7F022F6C *)m_pAnimD0->m_oUnk18.Unk7F024BC8();
+    TFLOAT fVar;
     if (pAnim != TNULL) {
         fVar = pAnim->Unk7F024674() - pAnim->Unk7F02470C();
+    } else {
+        fVar = 0.0f;
     }
 
     if (fVar != 0.0f) {
