@@ -80,20 +80,13 @@ AProjectileAirBlast::~AProjectileAirBlast()
 
 void AProjectileAirBlast::Unk7F1781D8()
 {
-    ANamedAnimationSet *pSet;
-    {
-        TRef<ANamedAnimationSet> oRef(m_pUnk40->m_oUnk18.m_pNamedAnimationSet);
-        pSet = oRef.Get();
-    }
+    ANamedAnimationSet *pSet = m_pUnk40->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk44 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 0;
-    {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
-        m_pUnk44->Unk7F02322C(&lbl_80196E60, oModel->Unk7F05BBAC(), oVec);
-    }
+    m_pUnk44->Unk7F02322C(&lbl_80196E60, m_pUnk40->GetModelRef()->Unk7F05BBAC(), oVec);
     pSet->Unk7F023B34(m_pUnk44);
 }
 
