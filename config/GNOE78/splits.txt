@@ -3730,6 +3730,8 @@ game/AParticleSystemGeneric.cpp:
 	.vmtext     start:0x7F22C4AC end:0x7F22D138
 	.ctors      start:0x7F31503C end:0x7F315040
 	.dtors      start:0x7F3158E8 end:0x7F3158EC
+	.rodata     start:0x800A6468 end:0x800A65A0
+	.bss        start:0x8012D5A4 end:0x8012D634
 
 game/AParticleAffector.cpp:
 	.vmtext     start:0x7F22D138 end:0x7F22D41C
