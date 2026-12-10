@@ -273,19 +273,18 @@ void APropIgnitableBreakable::Unk7F131388()
 {
     if (m_pUnk2C0)
         return;
-    TMatrix44 m;
     TVector4 vPos;
+    TMatrix44 m;
     if (m_iUnk2CC != -1) {
         m = TMatrix44::IDENTITY;
-        TRef<AModelInstance> oRef;
-        if (m_pAnimD0)
-            oRef = ((TUnk7F021524 *)m_pAnimD0)->m_oRef3C;
-        oRef->Unk7F05C25C(m_iUnk2CC, m);
-        vPos = m_vTranslation;
-        vPos.w -= Unk7F084640()->y;
+        {
+            TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+            oRef->Unk7F05C25C(m_iUnk2CC, m);
+        }
+        m.GetTranslation(vPos);
     } else {
         vPos = m_vTranslation;
-        vPos.w -= 0.0f;
+        vPos.y -= Unk7F084640()->y;
     }
     if (m_pUnk2C8) {
         m_pUnk2C8->Unk7F05BEC0(vPos);
@@ -298,20 +297,21 @@ void APropIgnitableBreakable::Unk7F13159C()
 {
     if (m_iUnk2CC == -1 || (m_pUnk2C0 == TNULL && m_pUnk2C4 == TNULL))
         return;
+    TVector4 vPos;
     TMatrix44 m;
     m = TMatrix44::IDENTITY;
-    TRef<AModelInstance> oRef;
-    if (m_pAnimD0)
-        oRef = ((TUnk7F021524 *)m_pAnimD0)->m_oRef3C;
-    oRef->Unk7F05C25C(m_iUnk2CC, m);
-    TVector4 vPos = m_vTranslation;
+    {
+        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        oRef->Unk7F05C25C(m_iUnk2CC, m);
+    }
+    m.GetTranslation(vPos);
     if (m_pUnk2C8)
         m_pUnk2C8->Unk7F05BEC0(vPos);
     if (m_pUnk2C0)
         m_pUnk2C0->m_vPosition = vPos;
     if (m_pUnk2C4) {
         if (m_iUnk2A8 == 1)
-            vPos.w -= m_fUnk2BC;
+            vPos.y -= m_fUnk2BC;
         m_pUnk2C4->m_vPosition = vPos;
     }
 }
@@ -328,30 +328,29 @@ void APropIgnitableBreakable::Unk7F1317B4()
 
 void APropIgnitableBreakable::Unk7F131810(TBOOL a_bUnk)
 {
-    TBOOL bIgnite = a_bUnk;
-    TRef<AModelInstance> oRef;
-    if (m_pAnimD0)
-        oRef = ((TUnk7F021524 *)m_pAnimD0)->m_oRef3C;
-    TString8 oBone("flame", 0);
-    TINT iBone = oRef->Unk7F05C16C(oBone);
     TVector4 vPos;
-    if (iBone != -1) {
-        TMatrix44 m(TMatrix44::IDENTITY);
-        TRef<AModelInstance> oRefBone;
-        if (m_pAnimD0)
-            oRefBone = ((TUnk7F021524 *)m_pAnimD0)->m_oRef3C;
-        oRefBone->Unk7F05C25C(iBone, m);
-        vPos = m_vTranslation;
-        vPos.w -= Unk7F084640()->y;
-    } else {
-        vPos = m_vTranslation;
+    TINT iBone;
+    {
+        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        iBone = oRef->Unk7F05C16C(TString8("flame", 0));
     }
-    if (bIgnite) {
-        if (m_iUnk2A8 == 1)
-            vPos.w -= m_fUnk2BC;
-        m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B4, vPos, TVector4::VEC_NEGY, 1);
+    if (iBone != -1) {
+        TMatrix44 m;
+        m = TMatrix44::IDENTITY;
+        {
+            TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+            oRef->Unk7F05C25C(iBone, m);
+        }
+        m.GetTranslation(vPos);
     } else {
+        vPos = m_vTranslation;
+        vPos.y -= Unk7F084640()->y;
+    }
+    if (a_bUnk != 0) {
         m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B8, vPos, TVector4::VEC_NEGY, 1);
+    } else {
+        vPos.y -= m_fUnk2BC;
+        m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B4, vPos, TVector4::VEC_NEGY, 1);
     }
 }
 
