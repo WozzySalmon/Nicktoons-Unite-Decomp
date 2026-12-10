@@ -130,15 +130,10 @@ void AWorldPropAnimated::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVecto
     Unk7F083FF4(*a_pTransform);
 }
 
-// Shared by the slot-12 and slot-14 overrides, as AWorldPropStatic's: the
-// model follows the entity and the entity hash is told when it moved.
-static inline void AWorldPropAnimated_Moved(AWorldPropAnimated *a_pThis, const TVector4 &a_rOld)
+// Shared by the slot-12 and slot-14 overrides: tells the entity hash the
+// prop moved when it is hashed and its XZ position changed.
+static inline void AWorldPropAnimated_HashCheck(AWorldPropAnimated *a_pThis, const TVector4 &a_rOld)
 {
-    if (a_pThis->m_pUnk20) {
-        TVector4 oVec = a_pThis->Unk7F0847A8();
-        a_pThis->m_pUnk20->m_vUnk10 = oVec;
-    }
-    a_pThis->m_pAnimD0->GetModelRef()->Unk7F05BBDC(a_pThis->Unk7F083F24());
     if ((a_pThis->m_ucUnkB8 & 4) != 0) {
         TFLOAT fDistSq = (a_pThis->m_vTranslation.x - a_rOld.x) * (a_pThis->m_vTranslation.x - a_rOld.x) +
                          (a_pThis->m_vTranslation.z - a_rOld.z) * (a_pThis->m_vTranslation.z - a_rOld.z);
@@ -152,14 +147,20 @@ void AWorldPropAnimated::Unk7F083FF4(const TMatrix44 &a_rcTransform)
 {
     TVector4 oOld = m_vTranslation;
     ANTWorldEntityAnimated::Unk7F083FF4(a_rcTransform);
-    AWorldPropAnimated_Moved(this, oOld);
+    if (m_pUnk20)
+        m_pUnk20->SetUnk10(Unk7F0847A8());
+    m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
+    AWorldPropAnimated_HashCheck(this, oOld);
 }
 
 void AWorldPropAnimated::Unk7F084118(const TVector4 &a_rcPosition)
 {
     TVector4 oOld = m_vTranslation;
     ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
-    AWorldPropAnimated_Moved(this, oOld);
+    if (m_pUnk20)
+        m_pUnk20->SetUnk10(Unk7F0847A8());
+    m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
+    AWorldPropAnimated_HashCheck(this, oOld);
 }
 
 TFLOAT AWorldPropAnimated::Unk7F13DC64(const TPString8 &a_rName, TFLOAT a_fSpeed, TBOOL a_bLoop)

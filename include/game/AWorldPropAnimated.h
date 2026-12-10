@@ -36,8 +36,6 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F13DE64"); // slot 11
     // Slots 12 and 14 move the prop, then update the AABB's centre, the
     // model and the entity hash.
-    // (Not matched yet: registers of the old position and the argument are
-    // swapped.)
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F13D90C"); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
     // Reads "AABBDimensions", "Phaseable" and "Solid".
