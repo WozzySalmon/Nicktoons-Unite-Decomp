@@ -74,7 +74,7 @@ public:
     // matrices with it).
     void Unk7F292CC4(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2);
     // this = a_rcLeft * a_rcRight.
-    void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight) __asm__("fn_7F292D00");
+    void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight);
     // this = a_rcMatrix * a_fScalar.
     void Unk7F292D94(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar);
     // Inverts a matrix without scale in place (TCameraObject::Render).
@@ -131,7 +131,7 @@ public:
     // The rotation of a_rcMatrix as a quaternion (OpenToshi's MatToQuat).
     static void Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix) __asm__("fn_7F293890");
     // Sets the rotation part from a quaternion and clears the rest.
-    TMatrix44 &SetFromQuaternion(const TQuaternion &a_rcQuat) __asm__("fn_7F293AD0");
+    TMatrix44 &SetFromQuaternion(const TQuaternion &a_rcQuat);
     // this = a_rcParent with the rotation a_rcQuat and the translation
     // a_rcTranslation (OpenToshi's PushQuaternion).
     TMatrix44 &PushQuaternion(const TQuaternion &a_rcQuat, const TMatrix44 &a_rcParent,

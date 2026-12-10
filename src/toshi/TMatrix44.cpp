@@ -1,10 +1,8 @@
 // Unit 0x7F292AE8-0x7F293CE8 (was game/Unk7F292AE8.cpp): TMatrix44
-// (include/toshi/TMatrix44.h), as in OpenToshi (de Blob). NonMatching: 25 of
-// 29 functions match. Multiply (fn_7F292D00: the original keeps the right
-// matrix's column addresses in registers), Unk7F2933F8 (LookAtDirection:
-// the cross product's address is kept in a saved register), Unk7F293890
-// (MatToQuat: the original has one copy of the z branch in the middle) and
-// SetFromQuaternion (two instructions swapped) differ.
+// (include/toshi/TMatrix44.h), as in OpenToshi (de Blob). NonMatching: 27 of
+// 29 functions match. Unk7F2933F8 (LookAtDirection: the cross product's
+// address is kept in a saved register) and Unk7F293890 (MatToQuat: the
+// original has one copy of the z branch in the middle) differ.
 
 #include <new>
 #include "toshi/TMatrix44.h"
@@ -53,11 +51,18 @@ void TMatrix44::Unk7F292CC4(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcM
 
 void TMatrix44::Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight)
 {
+    const TFLOAT *pLeft0 = &a_rcLeft.m_f11;
+    const TFLOAT *pRight0 = &a_rcRight.m_f11;
+    const TFLOAT *pLeft1 = &a_rcLeft.m_f21;
+    const TFLOAT *pRight1 = &a_rcRight.m_f12;
+    const TFLOAT *pLeft2 = &a_rcLeft.m_f31;
+    const TFLOAT *pRight2 = &a_rcRight.m_f13;
+    const TFLOAT *pLeft3 = &a_rcLeft.m_f41;
+    const TFLOAT *pRight3 = &a_rcRight.m_f14;
     for (TINT i = 0; i < 4; i++)
         for (TINT j = 0; j < 4; j++)
-            Get(i, j) = a_rcLeft.Get(0, j) * a_rcRight.Get(i, 0) + a_rcLeft.Get(1, j) * a_rcRight.Get(i, 1) +
-                        a_rcLeft.Get(2, j) * a_rcRight.Get(i, 2) + a_rcLeft.Get(3, j) * a_rcRight.Get(i, 3);
-
+            Get(i, j) = pLeft0[j] * pRight0[i * 4] + pLeft1[j] * pRight1[i * 4] + pLeft2[j] * pRight2[i * 4] +
+                        pLeft3[j] * pRight3[i * 4];
 }
 
 void TMatrix44::Unk7F292D94(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar)
@@ -444,15 +449,15 @@ TMatrix44 &TMatrix44::SetFromQuaternion(const TQuaternion &a_rcQuat)
     TFLOAT fX2 = a_rcQuat.x + a_rcQuat.x;
     TFLOAT fY2 = a_rcQuat.y + a_rcQuat.y;
     TFLOAT fZ2 = a_rcQuat.z + a_rcQuat.z;
+    TFLOAT fWX = a_rcQuat.w * fX2;
+    TFLOAT fWY = a_rcQuat.w * fY2;
+    TFLOAT fWZ = a_rcQuat.w * fZ2;
     TFLOAT fXX = a_rcQuat.x * fX2;
     TFLOAT fXY = a_rcQuat.x * fY2;
     TFLOAT fXZ = a_rcQuat.x * fZ2;
     TFLOAT fYY = a_rcQuat.y * fY2;
     TFLOAT fYZ = a_rcQuat.y * fZ2;
     TFLOAT fZZ = a_rcQuat.z * fZ2;
-    TFLOAT fWX = a_rcQuat.w * fX2;
-    TFLOAT fWY = a_rcQuat.w * fY2;
-    TFLOAT fWZ = a_rcQuat.w * fZ2;
 
     m_f11 = 1.0f - (fYY + fZZ);
     m_f21 = fXY - fWZ;
