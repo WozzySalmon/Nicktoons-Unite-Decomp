@@ -85,10 +85,10 @@ void AGorilla::Unk7F1A84E4()
 {
     // The value and its guard are the unit's two words at 0x80197460.
     static TFLOAT s_fSin = Unk7F312390(DegreesToRadians(45.0f));
-    Unk7F1A857C(Unk7F084050(), 3.5f, 0x36, s_fSin);
+    Unk7F1A857C(Unk7F084050(), 3.5f, s_fSin, 0x36);
 }
 
-TINT AGorilla::Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TINT a_iUnk, TFLOAT a_f2)
+TINT AGorilla::Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iUnk)
 {
     TUINT32 uiCount = 0;
     TINT iHits = 0;
