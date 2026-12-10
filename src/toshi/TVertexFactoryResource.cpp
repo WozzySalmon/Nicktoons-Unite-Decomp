@@ -345,38 +345,46 @@ TUnk7F2B45F4::TUnk7F2B45F4(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
         uiFlags |= 0x20000000;
     if (a_ui5 != 0)
         uiFlags |= 0x10000000;
-    uiFlags |= 0x80000000;
-    m_uiFlags = uiFlags;
-    m_uiUnk98 = a_ui2;
+    m_uiFlags = uiFlags | 0x80000000;
+    m_auiSize98[0] = (TUINT16)a_ui2;
+    m_auiSize98[1] = (TUINT16)a_ui3;
     m_uiUnk9C = a_ui5;
     m_uiUnk84 = 1;
     m_uiUnk88 = a_ui5 != 0 ? 3 : 1;
-    m_fUnk94 = 0.0f;
-    m_fUnk90 = (TFLOAT)(a_ui5 + 1);
     m_fUnk8C = 0.0f;
+    m_fUnk90 = (TFLOAT)(a_ui5 + 1);
+    m_fUnk94 = 0.0f;
 
-    TUINT uiBytes = Unk7F2B499C(m_iUnk70);
+    TUINT uiBytes = Unk7F2B499C(a_ui0);
     TUINT uiW = a_ui2, uiH = a_ui3;
     Unk7F2B4A44(&uiW, &uiH, uiBytes);
     TUINT uiSize = (uiW * uiH * uiBytes) >> 3;
-    for (TUINT i = 0; i < a_ui5; i++) {
-        uiW >>= 1;
-        uiH >>= 1;
-        Unk7F2B4A44(&uiW, &uiH, uiBytes);
-        uiSize += (uiW * uiH * uiBytes) >> 3;
+    {
+        TUINT16 uiMipW = m_auiSize98[0];
+        TUINT16 uiMipH = m_auiSize98[1];
+        for (TUINT i = 0; i < a_ui5; i++) {
+            uiMipW >>= 1;
+            uiMipH >>= 1;
+            uiW = uiMipW;
+            uiH = uiMipH;
+            Unk7F2B4A44(&uiW, &uiH, uiBytes);
+            uiSize += (uiW * uiH * uiBytes) >> 3;
+        }
     }
     m_uiSize = uiSize;
-    if (a_ui5 == 0) {
+    if (a_pData == TNULL) {
         m_pData = (TUINT8 *)TMemalign(0x20, uiSize, TNULL);
     } else {
         m_pData = (TUINT8 *)a_pData;
         m_uiFlags |= 0x08000000;
-        m_pUnk64 = a_pUnk0;
-        m_pUnk68 = a_pUnk1;
-        switch (m_iUnk70) {
-            case 8: m_uiUnk6C = 0x10; break;
-            case 9: m_uiUnk6C = 0x100; break;
-            case 10: m_uiUnk6C = 0x4000; break;
+        if (m_uiFlags & 0x20000000) {
+            m_pUnk64 = a_pUnk0;
+            m_pUnk68 = a_pUnk1;
+            switch ((TINT)m_iUnk70) {
+                case 8: m_uiUnk6C = 0x10; break;
+                case 9: m_uiUnk6C = 0x100; break;
+                case 10: m_uiUnk6C = 0x4000; break;
+            }
         }
         if (m_uiFlags & 4)
             Unk7F2B4DB8();
@@ -495,11 +503,8 @@ void TUnk7F2B45F4::Unk7F2B4AC8(TINT a_iUnk0, TINT a_iUnk1)
 
 void TUnk7F2B45F4::Unk7F2B4B9C(TUINT a_ui0)
 {
-    TUINT8 aColor0[4] = {0xFF, 0, 0, 0};
-    TUINT8 aColor1[4] = {0, 0, 0, 0};
-    aColor0[1] = 0xFF;
-    aColor1[3] = 0xFF;
-    aColor1[2] = 0xFF;
+    GXColor aColor0 = {0xFF, 0xFF, 0, 0};
+    GXColor aColor1 = {0, 0, 0xFF, 0xFF};
     Unk8003DC70(2);
     Unk8003D984(1, 0, 3, 3, 3);
     Unk8003D984(2, 2, 2, 2, 3);
@@ -601,52 +606,49 @@ TUnk7F2B45F4 *TUnk7F2B5658::Unk7F2B57C0(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, T
 
 void TUnk7F2B45F4::Unk7F2B4DB8()
 {
-    TUINT uiBytes = Unk7F2B499C(m_iUnk70);
-    TUINT16 uiW = (TUINT16)m_uiUnk78;
-    TUINT16 uiH = (TUINT16)m_uiUnk9C;
+    TUINT16 uiW = m_auiSize98[0];
+    TUINT16 uiH = m_auiSize98[1];
+    TINT uiBytes = (TINT)Unk7F2B499C(m_iUnk70);
     TUINT8 *pSrc = m_pData;
-    TUINT8 *pDst = pSrc + ((((TUINT)uiW * uiH * uiBytes) >> 3) + 0x1F & ~0x1F);
-    TUINT uiLevel = 0;
+    TUINT8 *pDst = pSrc + ((((TINT)(m_auiSize98[0] * m_auiSize98[1] * uiBytes) >> 3) + 0x1F) & ~0x1F);
+    TINT uiLevel = 0;
 
-    while (uiLevel < m_uiUnk9C) {
-        TUINT uiYStep = 1 << (uiLevel + 1);
-        TUINT uiXStep = 1 << (uiLevel + 1);
+    while (uiLevel < (TINT)m_uiUnk9C) {
         uiW >>= 1;
         uiH >>= 1;
-        TUINT uiY = 0;
-        if (m_uiUnk9C > 0) {
-            TUINT uiDstX = 0;
-            TUINT uiDstY = 0;
-            while (uiY < m_uiUnk9C) {
-                TUINT uiX = 0;
-                if ((TUINT)m_uiUnk78 > 0) {
-                    while (uiX < (TUINT)m_uiUnk78) {
-                        TUINT uiSrcIdx = uiY * m_uiUnk78 + uiX;
-                        switch (uiBytes) {
-                            case 4:
-                                *(TUINT32 *)(pDst + uiDstX) = *(TUINT32 *)(pSrc + uiSrcIdx * 4);
-                                break;
-                            case 8:
-                                *(TUINT16 *)(pDst + uiDstY) = *(TUINT16 *)(pSrc + uiSrcIdx * 2);
-                                break;
-                            case 16:
-                                pDst[uiDstX / 2] = (TUINT8)((*(pSrc + uiSrcIdx) & 0xF) << 4) |
-                                                                (*(pSrc + uiDstX / 2) & 0xF);
-                                break;
-                            case 32:
-                                *(TUINT32 *)(pDst + uiDstX) = *(TUINT32 *)(pSrc + uiSrcIdx * 4);
-                                break;
-                        }
-                        uiX += uiXStep;
-                        uiDstX += 4;
-                        uiDstY += 2;
+        TINT uiDstPos = 0;
+        TINT uiY = 0;
+        while (uiY < m_auiSize98[1]) {
+            TINT uiX = 0;
+            while (uiX < m_auiSize98[0]) {
+                TINT uiSrcPos = uiY * m_auiSize98[0] + uiX;
+                switch (uiBytes) {
+                    case 32:
+                        *(TUINT32 *)(pDst + uiDstPos * 4) = *(TUINT32 *)(pSrc + uiSrcPos * 4);
+                        break;
+                    case 16:
+                        *(TUINT16 *)(pDst + uiDstPos * 2) = *(TUINT16 *)(pSrc + uiSrcPos * 2);
+                        break;
+                    case 8:
+                        pDst[uiDstPos] = pSrc[uiSrcPos];
+                        break;
+                    case 4: {
+                        TINT uiSrcPos2 = (uiY >> 1) * m_auiSize98[0] + (uiX >> 1);
+                        if (uiDstPos & 1)
+                            pDst[uiDstPos >> 1] = (TUINT8)(pDst[uiDstPos >> 1] | ((pSrc[uiSrcPos2] & 0xF) << 4));
+                        else
+                            pDst[uiDstPos >> 1] = (TUINT8)(pSrc[uiSrcPos2] & 0xF);
+                        break;
                     }
                 }
-                uiY += uiYStep;
+
+                uiDstPos++;
+                uiX += 1 << (uiLevel + 1);
             }
+            uiY += 1 << (uiLevel + 1);
         }
         uiLevel++;
-        pDst += ((((TUINT)uiW * uiH * uiBytes) >> 3) + 0x1F) & ~0x1F;
+        pDst += ((((TINT)(uiW * uiH * uiBytes) >> 3) + 0x1F) & ~0x1F);
     }
 }
 
