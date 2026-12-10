@@ -320,11 +320,14 @@ void TUnk7F05EF50::Unk7F05FC38(const TString8 &a_rName)
     TString8 oName(a_rName, TNULL);
     oName = oName.MakeLower();
     ModelMap::Iterator it = m_oModels.Find(oName);
-    if (it != m_oModels.End()) {
+    ModelMap::Iterator oEnd = m_oModels.End();
+    if (it != oEnd) {
         TUnk7F05ABDC *pEntry = it->m_Second;
         if (pEntry->m_oRefs.Size() == 0) {
-            while (pEntry->m_iUnk4C != 0)
-                ;
+            // Spin until the entry's load is done (the original's do-while:
+            // an empty while puts a redundant test in front of the loop).
+            do {
+            } while (pEntry->m_iUnk4C != 0);
             Unk7F05F640(pEntry);
             m_oModels.Remove(it);
         }

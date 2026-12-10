@@ -56,7 +56,7 @@ public:
     ModelMap::Iterator Unk7F05F680(ModelMap *a_pMap, TUnk7F05ABDC *a_pEntry);
     TBOOL Unk7F05F858(const TString8 &a_rName, const TString8 &a_rFile);
     TUnk7F05ABDC *Unk7F05FAA0(const TString8 &a_rName, const TString8 &a_rFile, TTRB::t_MemoryFuncAlloc a_fnAlloc, TTRB::t_MemoryFuncDealloc a_fnDealloc);
-    void Unk7F05FC38(const TString8 &a_rName) __asm__("fn_7F05FC38");
+    void Unk7F05FC38(const TString8 &a_rName);
     void Unk7F05FD70(TFLOAT a_fUnk);
     void Unk7F05FE2C();
     void Unk7F05FF4C(void (*a_pFunc)(TUnk7F05ABDC *));
