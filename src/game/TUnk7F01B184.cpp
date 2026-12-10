@@ -40,7 +40,7 @@ TUnk7F01B184::TUnk7F01B184(ANTWorldEntity *a_pOwner)
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xED);
     oRecord.m_p04 = "Crocker";
     SetRecord(this, oRecord);
-    TUnk7F016E88Rect oRect;
+    TUnk7F016E88Rect oRect(0, 0, 0, 0);
     oRect.m_iX = (TINT)pUnk->m_pUnk00;
     oRect.m_iY = (TINT)pUnk->m_pUnk04;
     oRect.m_iWidth = (TINT)pUnk->m_pUnk18;
