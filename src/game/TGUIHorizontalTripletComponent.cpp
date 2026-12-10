@@ -93,60 +93,62 @@ void TGUIHorizontalTripletComponent::Paint(TGUIDisplayContext *a_pDisplayContext
 
     // The side elements shrink proportionally when they do not fit.
     TINT iAvailable = a_rcRect.m_iWidth - m_iMarginLeft - m_iMarginRight;
-    if (iAvailable < iLeftWidth + iRightWidth) {
-        TINT iSides = iLeftWidth + iRightWidth;
-        iLeftWidth = TINT(TFLOAT(iLeftWidth) * (TFLOAT(iAvailable) / TFLOAT(iSides)));
+    if (iLeftWidth + iRightWidth > iAvailable) {
+        TFLOAT fScale = TFLOAT(iAvailable) / TFLOAT(iLeftWidth + iRightWidth);
+        iLeftWidth = TINT(TFLOAT(iLeftWidth) * fScale);
         iRightWidth = iAvailable - iLeftWidth;
     }
 
     iMiddleWidth = a_rcRect.m_iWidth - iLeftWidth - iRightWidth - m_iMarginLeft - m_iMarginRight;
     iHeight = a_rcRect.m_iHeight - m_iMarginTop - m_iMarginBottom;
 
+    TINT iRightX = a_rcRect.m_iX + a_rcRect.m_iWidth - iRightWidth - m_iMarginRight;
     TINT iLeftX = a_rcRect.m_iX + m_iMarginLeft;
     TINT iY = a_rcRect.m_iY + m_iMarginTop;
     TINT iMiddleX = iLeftX + iLeftWidth;
-    TINT iRightX = a_rcRect.m_iX + a_rcRect.m_iWidth - iRightWidth - m_iMarginRight;
 
-    if (!m_apFunctions[Function_Alpha] && !m_apFunctions[Function_Size]) {
+    if (m_apFunctions[Function_Alpha] || m_apFunctions[Function_Size]) {
+        TGUIRectangle oOffset(0, 0, 0, 0);
+        TGUIColour oColour;
+
+        if (m_apFunctions[Function_Alpha]) {
+            oColour.m_uiAlpha = TUINT8(ComputeAlphaFunction(a_pDisplayContext->m_fTime));
+        }
+        if (m_apFunctions[Function_Size]) {
+            ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);
+        }
+
+        iLeftX -= oOffset.m_iWidth;
+        iRightX += oOffset.m_iWidth;
+
+        TGUIRectangle oRect;
+
+        if (iLeftWidth >= 0) {
+            oRect.Set(iLeftX, iY, iLeftWidth, iHeight);
+            m_aElements[Element_Left].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        }
+        if (iMiddleWidth >= 0) {
+            oRect.Set(iMiddleX, iY, iMiddleWidth, iHeight);
+            m_aElements[Element_Middle].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        }
+        if (iRightWidth >= 0) {
+            oRect.Set(iRightX, iY, iRightWidth, iHeight);
+            m_aElements[Element_Right].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        }
+    } else {
+        TGUIRectangle oRect;
         if (iLeftWidth > 0) {
-            TGUIRectangle oRect(iLeftX, iY, iLeftWidth, iHeight);
+            oRect.Set(iLeftX, iY, iLeftWidth, iHeight);
             m_aElements[Element_Left].Paint(a_pDisplayContext, a_pParameters, &oRect);
         }
         if (iMiddleWidth > 0) {
-            TGUIRectangle oRect(iMiddleX, iY, iMiddleWidth, iHeight);
+            oRect.Set(iMiddleX, iY, iMiddleWidth, iHeight);
             m_aElements[Element_Middle].Paint(a_pDisplayContext, a_pParameters, &oRect);
         }
         if (iRightWidth > 0) {
-            TGUIRectangle oRect(iRightX, iY, iRightWidth, iHeight);
+            oRect.Set(iRightX, iY, iRightWidth, iHeight);
             m_aElements[Element_Right].Paint(a_pDisplayContext, a_pParameters, &oRect);
         }
-        return;
-    }
-
-    TGUIRectangle oOffset(0, 0, 0, 0);
-    TGUIColour oColour;
-
-    if (m_apFunctions[Function_Alpha]) {
-        oColour.m_uiAlpha = TUINT8(ComputeAlphaFunction(a_pDisplayContext->m_fTime));
-    }
-    if (m_apFunctions[Function_Size]) {
-        ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);
-    }
-
-    iRightX += oOffset.m_iWidth;
-    iLeftX -= oOffset.m_iWidth;
-
-    if (iLeftWidth >= 0) {
-        TGUIRectangle oRect(iLeftX, iY, iLeftWidth, iHeight);
-        m_aElements[Element_Left].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
-    }
-    if (iMiddleWidth >= 0) {
-        TGUIRectangle oRect(iMiddleX, iY, iMiddleWidth, iHeight);
-        m_aElements[Element_Middle].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
-    }
-    if (iRightWidth >= 0) {
-        TGUIRectangle oRect(iRightX, iY, iRightWidth, iHeight);
-        m_aElements[Element_Right].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
     }
 }
 
