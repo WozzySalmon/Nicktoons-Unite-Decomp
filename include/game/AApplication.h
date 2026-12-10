@@ -309,7 +309,7 @@ public:
     TBOOL Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");
     static void Unk7F057580();
     static void Unk7F057650() __asm__("fn_7F057650");
-    void Unk7F05724C() __asm__("fn_7F05724C");
+    void Unk7F05724C();
     void Unk7F05633C(TFLOAT a_fDeltaTime);
     void Unk7F0566D0(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F0566D0");
     static void Unk7F0574E4(const TCHAR *a_szPath);

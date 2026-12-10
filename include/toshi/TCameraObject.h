@@ -3,8 +3,9 @@
 
 #include "toshi/TTransformObject.h"
 
-// A camera (0x84 bytes), as in OpenBarnyard. Unlike there, the setters and
-// getters are out of line. The code is in src/toshi/TCameraObject.cpp.
+// A camera (0x90 bytes; the last 0xC are unused here), as in OpenBarnyard.
+// Unlike there, the setters and getters are out of line. The code is in
+// src/toshi/TCameraObject.cpp.
 class TCameraObject {
 public:
     enum FOV_SCALING_TYPE {
@@ -42,6 +43,7 @@ public:
     TUINT8 m_aUnk1C[4];              // 0x1C
     TTransformObject m_TransformObject; // 0x20
     TBOOL m_bEnabled;                // 0x80
+    TUINT8 m_aUnk84[0xC];            // 0x84
 };
 
 #endif

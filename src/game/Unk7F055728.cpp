@@ -451,7 +451,8 @@ TBOOL TUnk7F055728::Unk55CD0()
     (new ASysShaderHAL)->Create();
     (new ASpriteShaderHAL)->Create();
     Unk7F05724C();
-    (new AModelLoader)->Unk7F0603E0();
+    new AModelLoader;
+    AModelLoader::Unk7F0603E0();
     new AKeyFrameLibraryManager;
     TUnk80195864 *pLight = lbl_80195864;
     TINT iR = pLight->m_aucUnk18[0];
@@ -797,10 +798,11 @@ void TUnk7F055728::Unk7F05724C()
 // Hands the lighting object's sun direction and colour to the renderer.
 void TUnk7F055728::Unk7F057650()
 {
+    TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TMatrix44 mDirection = TMatrix44::ZERO;
     TMatrix44 mColour = TMatrix44::ZERO;
-    TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
-    TVector4 vDirection(lbl_80195864->m_vNormal.x, lbl_80195864->m_vNormal.y, lbl_80195864->m_vNormal.z, 0.0f);
+    TVector4 vDirection = lbl_80195864->m_vNormal;
+    vDirection.w = 0.0f;
     vDirection.Normalise();
     mDirection.AsBasisVector4(BASISVECTOR_RIGHT) = vDirection;
     pRenderer->SetLightDirectionMatrix(mDirection);
@@ -890,10 +892,11 @@ TUnk7F057970::~TUnk7F057970()
             m_apUnk13C[i] = TNULL;
         }
     }
-    for (TINT i = 0; i < 4; i++) {
-        if (m_apUnk12C[i] != TNULL) {
-            m_apUnk12C[i]->OnDestroy();
-            delete m_apUnk12C[i];
+    for (ASysMaterial **ppShader = m_apUnk12C; ppShader < m_apUnk12C + 4; ppShader++) {
+        ASysMaterial *pShader = *ppShader;
+        if (pShader != TNULL) {
+            pShader->OnDestroy();
+            delete pShader;
         }
     }
     if (m_pUnk1A0)
@@ -1361,33 +1364,37 @@ void TUnk80195870::Unk7F059FB8(TUnk7F059C10 *a_pNode)
 // Updates the models of the listed meshes (and draws the loose ones).
 void TUnk80195870::Unk7F05A07C()
 {
-    T2GenericSList::Node *pNode = m_oList4.Begin();
-    while (pNode != m_oList4.End()) {
-        TUnk7F059C10 *pMesh = (TUnk7F059C10 *)pNode;
-        if (pMesh->m_iUnk20 != 0 && pMesh->m_iUnk24 != 0) {
-            TMatrix44 mTransform;
-            mTransform.SetFromQuaternion(*(TQuaternion *)pMesh->m_pUnk4);
-            mTransform.GetTranslation() = pMesh->m_pUnk8->m_vUnk00;
-            pMesh->m_pUnk2C->Unk7F05BBDC(mTransform);
-            pMesh->m_pUnk2C->Unk7F05C010(1);
-            pMesh->m_pUnk2C->m_vUnk20 = pMesh->m_vUnk10;
-            pMesh->m_pUnk2C->Unk7F05C5A0(pMesh->m_fUnk28);
-            pMesh->m_pUnk2C->Unk7F05D8B4();
-            ((TUnk7F2A40E0 *)pMesh->m_pUnk2C->m_pUnk04)->RenderIfVisible();
-            pMesh->m_pUnk2C->Unk7F05C010(0);
+    {
+        T2SList<T2GenericSList::Node>::Iterator it = m_oList4.Begin();
+        T2SList<T2GenericSList::Node>::Iterator itEnd = m_oList4.End();
+        for (; it != itEnd; it++) {
+            TUnk7F059C10 *pMesh = (TUnk7F059C10 *)it.m_pNode;
+            if (pMesh->m_iUnk20 != 0 && pMesh->m_iUnk24 != 0) {
+                TMatrix44 mTransform;
+                mTransform.SetFromQuaternion(*(TQuaternion *)pMesh->m_pUnk4);
+                mTransform.GetTranslation() = pMesh->m_pUnk8->m_vUnk00;
+                pMesh->m_pUnk2C->Unk7F05BBDC(mTransform);
+                pMesh->m_pUnk2C->Unk7F05C010(1);
+                pMesh->m_pUnk2C->m_vUnk20 = pMesh->m_vUnk10;
+                pMesh->m_pUnk2C->Unk7F05C5A0(pMesh->m_fUnk28);
+                pMesh->m_pUnk2C->Unk7F05D8B4();
+                ((TUnk7F2A40E0 *)pMesh->m_pUnk2C->m_pUnk04)->RenderIfVisible();
+                pMesh->m_pUnk2C->Unk7F05C010(0);
+            }
         }
-        pNode = pNode->Next();
     }
-    pNode = m_oList328.Begin();
-    while (pNode != m_oList328.End()) {
-        AModelInstance *pModel = (AModelInstance *)((TUnk80195870Item *)pNode)->m_iKey;
-        pModel->Unk7F05BBDC(TMatrix44::ZERO);
-        pModel->Unk7F05C010(1);
-        pModel->Unk7F05C5A0(lbl_8004F1B0);
-        pModel->Unk7F05D8B4();
-        ((TUnk7F2A40E0 *)pModel->m_pUnk04)->RenderIfVisible();
-        pModel->Unk7F05C010(0);
-        pNode = pNode->Next();
+    {
+        T2SList<TUnk80195870Item>::Iterator it = m_oList328.Begin();
+        T2SList<TUnk80195870Item>::Iterator itEnd = m_oList328.End();
+        for (; it != itEnd; it++) {
+            TUnk80195870Item *pItem = (TUnk80195870Item *)it.m_pNode;
+            ((AModelInstance *)pItem->m_iKey)->Unk7F05BBDC(pItem->m_oMatrix);
+            ((AModelInstance *)pItem->m_iKey)->Unk7F05C010(1);
+            ((AModelInstance *)pItem->m_iKey)->Unk7F05C5A0(lbl_8004F1B0);
+            ((AModelInstance *)pItem->m_iKey)->Unk7F05D8B4();
+            ((TUnk7F2A40E0 *)((AModelInstance *)pItem->m_iKey)->m_pUnk04)->RenderIfVisible();
+            ((AModelInstance *)pItem->m_iKey)->Unk7F05C010(0);
+        }
     }
 }
 
@@ -2427,7 +2434,7 @@ void AModelInstance::Unk7F05D5AC()
 {
     ACamera *pCamera = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
     TVector4 vCamera = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-    TVector4 vDirection(vCamera.x, vCamera.y, vCamera.z, vCamera.w);
+    TVector4 vDirection = vCamera;
     TVector4 vPosition;
     ::Unk7F05BF24(this, vPosition);
     vDirection.x -= vPosition.x;
@@ -2435,19 +2442,22 @@ void AModelInstance::Unk7F05D5AC()
     vDirection.z -= vPosition.z;
     vDirection.Normalise();
     TMatrix44 mTurn = TMatrix44::IDENTITY;
-    if (m_vUnk40.MagnitudeSq() < 0.01f || !(vDirection.Unk7F299154(m_vUnk40) > 0.99f)) {
-        TVector4 vForward(-pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP).x, -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP).y, -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP).z, 1.0f);
+    if (m_vUnk40.MagnitudeSq() < 0.01f || !(__builtin_fabsf(m_vUnk40.Unk7F299154(vDirection)) <= 0.99f)) {
+        ACamera *pCamera2 = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+        TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
+        vForward.x = -vForward.x;
+        vForward.y = -vForward.y;
+        vForward.z = -vForward.z;
+        vForward.w = 1.0f;
         mTurn.Unk7F2933F8(vDirection, vForward);
     } else {
         mTurn.Unk7F2933F8(m_vUnk40, vDirection);
         TVector4 &rRight = mTurn.AsBasisVector4(BASISVECTOR_RIGHT);
-        rRight.x = -rRight.x;
-        rRight.y = -rRight.y;
-        rRight.z = -rRight.z;
-        TVector4 &rForward = mTurn.AsBasisVector4(BASISVECTOR_FORWARD);
-        rForward.x = -rForward.x;
-        rForward.y = -rForward.y;
-        rForward.z = -rForward.z;
+        rRight.Negate3(rRight);
+        TVector4 &rUp = mTurn.AsBasisVector4(BASISVECTOR_UP);
+        rUp.x = -rUp.x;
+        rUp.y = -rUp.y;
+        rUp.z = -rUp.z;
     }
     if (m_fUnk30 != 0.0f)
         mTurn.Unk7F293358(m_fUnk30);
