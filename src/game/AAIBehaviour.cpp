@@ -280,9 +280,10 @@ TBOOL AAIBehaviour::Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius)
     case 4:
         break;
     }
-    if (bFound && pNavigator->Unk7F1BD1FC(vTarget, TNULL, 0.01f, 0) == 0)
-        bFound &= pSchedule->Unk7F1C1548(3);
-    else
+    if (bFound && pNavigator->Unk7F1BD1FC(vTarget, TNULL, 0.01f, 0) == 0) {
+        bool bStarted = pSchedule->Unk7F1C1548(3);
+        bFound = bStarted & 1;
+    } else
         bFound = false;
     m_oFlags20.SetBit(1, TFALSE);
     return bFound;
