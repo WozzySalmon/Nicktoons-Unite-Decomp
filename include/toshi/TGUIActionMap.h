@@ -12,6 +12,7 @@ class TGUIActionMap : public TObject {
 
 public:
     struct Mapping {
+        Mapping() {}
         TINT m_iDoodad;   // 0x0
         TUINT m_uiActions; // 0x4
         ~Mapping() {}
