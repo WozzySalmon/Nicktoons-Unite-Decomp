@@ -106,19 +106,7 @@ void AFreeCamera::Unk7F020110(TFLOAT a_fDistance)
     TVector4 vForward = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     vForward.AsArray()[3] = 1.0f;
 
-    TVector4 vResult;
-    TVector4 vParam;
-    TVector4 vSpeed;
-    TVector4 vTemp;
-
-    vTemp.Multiply(vForward, 10.0f);
-    vSpeed = vTemp;
-    vTemp.Multiply(vSpeed, a_fDistance);
-    vParam = vTemp;
-
-    TVector4 &rTranslation = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-    vResult.Set(rTranslation.x + vParam.x, rTranslation.y + vParam.y, rTranslation.z + vParam.z, rTranslation.w);
-    rTranslation = vResult;
+    m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vForward * 10.0f * a_fDistance);
 }
 
 void AFreeCamera::Unk7F020248(TFLOAT a_fDistance)
@@ -126,19 +114,7 @@ void AFreeCamera::Unk7F020248(TFLOAT a_fDistance)
     TVector4 vForward = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     vForward.AsArray()[3] = 1.0f;
 
-    TVector4 vResult;
-    TVector4 vParam;
-    TVector4 vSpeed;
-    TVector4 vTemp;
-
-    vTemp.Multiply(vForward, 10.0f);
-    vSpeed = vTemp;
-    vTemp.Multiply(vSpeed, a_fDistance);
-    vParam = vTemp;
-
-    TVector4 &rTranslation = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-    vResult.Set(rTranslation.x + vParam.x, rTranslation.y + vParam.y, rTranslation.z + vParam.z, rTranslation.w);
-    rTranslation = vResult;
+    m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vForward * 10.0f * a_fDistance);
 }
 
 // Stand-ins for stripped inline members; only their constants survive in the
