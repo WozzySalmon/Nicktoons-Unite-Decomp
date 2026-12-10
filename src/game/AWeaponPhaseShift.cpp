@@ -195,10 +195,10 @@ TUnk7F196928::Iterator TUnk7F196928::Unk7F196A00()
     return Iterator(&m_oRoot);
 }
 
-void TUnk7F196928::Unk7F196A0C(T2GenericRedBlackTreeNode **a_ppNode, T2GenericRedBlackTreeNode **a_ppEnd)
+void TUnk7F196928::Unk7F196A0C(Iterator a_oIt, Iterator a_oEnd)
 {
-    Iterator oIt = *(Iterator *)a_ppNode;
-    while (oIt != *(Iterator *)a_ppEnd) {
+    Iterator oIt = a_oIt;
+    while (oIt != a_oEnd) {
         T2GenericRedBlackTreeNode *pNode = oIt.GetNode();
         ++oIt;
         m_pAllocator->Delete(DeleteNode(pNode));
@@ -207,9 +207,7 @@ void TUnk7F196928::Unk7F196A0C(T2GenericRedBlackTreeNode **a_ppNode, T2GenericRe
 
 void TUnk7F196928::Unk7F196AA8()
 {
-    Iterator oFirst = Unk7F1969C8();
-    Iterator oEnd = Unk7F196A00();
-    Unk7F196A0C((T2GenericRedBlackTreeNode **)&oFirst, (T2GenericRedBlackTreeNode **)&oEnd);
+    Unk7F196A0C(Unk7F1969C8(), Unk7F196A00());
 }
 
 TUnk7F196928 **TUnk7F196928::Unk7F196AFC(TUnk7F196928 **a_ppOut, TUnk7F196928 *a_pTree, TUnk7F1948BC *a_pValue)

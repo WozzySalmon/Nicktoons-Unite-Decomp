@@ -60,7 +60,7 @@ public:
 
     Iterator Unk7F1969C8();
     Iterator Unk7F196A00();
-    void Unk7F196A0C(T2GenericRedBlackTreeNode **a_ppNode, T2GenericRedBlackTreeNode **a_ppEnd);
+    void Unk7F196A0C(Iterator a_oIt, Iterator a_oEnd);
     void Unk7F196AA8();
     static TUnk7F196928 **Unk7F196AFC(TUnk7F196928 **a_ppOut, TUnk7F196928 *a_pTree, TUnk7F1948BC *a_pValue);
 };
