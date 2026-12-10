@@ -114,11 +114,14 @@ void TUnk7F1ED53C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
 
 TFLOAT TUnk7F1ED53C::Unk7F1EDE8C()
 {
+    TFLOAT fResult;
     if (!(m_fUnk4 > 0.0f))
-        return 0.5f;
-    if (m_fUnk4 < 0.5025f)
-        return m_fUnk4 * 0.99502486f + 0.5f;
-    return (1.0f - (m_fUnk4 - 0.5025f) * 4.040404f) * 0.5f + 0.5f;
+        fResult = 0.5f;
+    else if (!(m_fUnk4 < 0.5025f))
+        fResult = (1.0f - (m_fUnk4 - 0.5025f) * 4.040404f) * 0.5f + 0.5f;
+    else
+        fResult = m_fUnk4 * 0.99502486f + 0.5f;
+    return fResult;
 }
 
 void TUnk7F1ED53C::Unk7F1EDF00(TFLOAT a_fUnk)
