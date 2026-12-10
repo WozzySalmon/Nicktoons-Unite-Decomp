@@ -6,11 +6,15 @@
 #include "toshi/TSortedArray.h"
 
 // The sorted (id, value) pair kept by the "Powerup.trb" table. The array is
-// allocated with a cookie, as `new TUnk7F14BA28Entry[n]` would be.
+// allocated with a cookie, as `new TUnk7F14BA28Entry[n]` would be. The
+// copy constructor keeps the entry's temporaries addressable: with it the
+// lookup key takes the frame slot (0x10) before the search's own result
+// temporary (0x18), as the original's Unk7F14BEE8 has them.
 class TUnk7F14BA28Entry {
 public:
     TUnk7F14BA28Entry() {}
     TUnk7F14BA28Entry(TINT a_iId) : m_iId(a_iId) {}
+    TUnk7F14BA28Entry(const TUnk7F14BA28Entry &a_rOther) : m_iId(a_rOther.m_iId), m_fValue(a_rOther.m_fValue) {}
     TUnk7F14BA28Entry &operator=(const TUnk7F14BA28Entry &a_rOther)
     {
         m_iId = a_rOther.m_iId;
