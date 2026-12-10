@@ -9689,6 +9689,17 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - The unit calls `AEntityHash::ms_pSingleton->Unk7F075B94(..., 0, 500, 0, 2.0f)`
     and `TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(5, pPlayer)`, each with an asm
     label on the declaration.
+  - `Unk7F18BA0C` (the box's update) was rewritten from the asm and is at
+    97%: the spawn position is the matrix's translation row (`oMat.GetTranslation()`,
+    at 0x38 inside the matrix at 0x8), the switch has an empty `case 0` (its
+    `ble` to the end), the damage loop uses `IsA` and calls virtual slot 122
+    (`Unk7F07DA44`, not negated), the random values are
+    `TRandom::GetFloatMinMax`/`GetFloat`, the emitter direction is the matrix's
+    up row negated, and the last timer is `if (!(cc <= 0)) { cc -= dt; if
+    (!(cc > 0)) spawn; if (cc > 0) break; }`. Still off: the original's frame
+    is 0x40 bytes larger (0x60-0x9F unused, the velocity at 0xA0, the hit
+    count at 0xB0), which moves every later stack offset; one unused
+    `TMatrix44` in the random block only gets part of it.
 - `game/AGorilla.cpp` (was `game/Unk7F1A8090.cpp`) has its real source but stays
   NonMatching: 15/24 functions VERIFIED, 5 UNVERIFIED (code-identical; their
   targets are local statics or vtable slots), 4 differ (`Unk7F1A84E4`: one

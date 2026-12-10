@@ -165,33 +165,20 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     if (m_iUnkC0 != 0) {
         TMatrix44 oMat;
         {
-            TRef<AModelInstance> pModel;
-            AAnimatableObject *pAnim = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0;
-            AModelInstance *pM = pAnim->GetModelInstance();
-            if (pM != TNULL) {
-                pModel = pM;
-            }
-            pModel->Unk7F05C25C(m_iUnkBC, oMat);
+            TRef<AModelInstance> oModel(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C25C(m_iUnkBC, oMat);
         }
 
         oMat.Unk7F293358(lbl_801984C8);
         oMat.Unk7F2932B8(lbl_801984CC);
 
         {
-            TRef<AModelInstance> pModel;
-            AAnimatableObject *pAnim = m_pUnkA8;
-            AModelInstance *pM = pAnim->GetModelInstance();
-            if (pM != TNULL) {
-                pModel = pM;
-            }
-            pModel->Unk7F05BBDC(oMat);
+            TRef<AModelInstance> oModel(m_pUnkA8->GetModelRef());
+            oModel->Unk7F05BBDC(oMat);
         }
 
-        TVector4 vPos;
-        TBOOL bUnk = (m_oUnk10.m_pParticle != 0) ? TTRUE : TFALSE;
-        if (bUnk) {
-            m_oUnk10.Unk7F1E907C(vPos, a_fDeltaTime);
-        }
+        if (m_oUnk10.HasParticle())
+            m_oUnk10.Unk7F1E907C(oMat.GetTranslation(), a_fDeltaTime);
 
         {
             TUnk7F1E6C70 *pGlow = &m_oUnk90;
@@ -208,9 +195,11 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             m_pUnk8C->SetUnk20(vScale);
         }
 
-        m_pUnk8C->Unk7F05BEC0(vPos);
+        m_pUnk8C->Unk7F05BEC0(oMat.GetTranslation());
 
         switch (m_iUnkB8) {
+        case 0:
+            break;
         case 2:
             if (m_pUnkA8->Unk7F020ECC(lbl_80196E74) == 1 || m_pUnkA8->Unk7F020E64(lbl_80196E74) == TNULL) {
                 Unk7F1992F4();
@@ -218,101 +207,85 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 m_pUnkA8->PlayAnimation(lbl_80196E60);
             }
             break;
-        case 1:
-        {
+        case 1: {
             m_fUnkC4 += a_fDeltaTime;
             if (!(m_fUnkC4 < 0.5f)) {
-                TUINT32 uCount = 0;
-                AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&((ANTWorldEntity *)m_pEntity)->m_vTranslation, &uCount, TNULL, 0, 500, 0, 2.0f);
-                TINT iUnk = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(13), 13);
-                TUINT32 iIdx = 0;
-                while (iIdx < uCount) {
-                    ANTWorldEntity *pEnt = pResults[iIdx].m_pEntity;
-                    if (pEnt->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-                        APlayerEntity *pPlayer = (APlayerEntity *)pEnt;
+                TUINT32 uCount;
+                AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
+                    &((ANTWorldEntity *)m_pEntity)->m_vTranslation, &uCount, TNULL, 0, 500, 0, 2.0f);
+                TINT iLevel = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(13), 13);
+                for (TUINT32 i = 0; i < uCount; i++) {
+                    if (pResults[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
+                        APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
                         TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(5, pPlayer);
-                        switch (iUnk) {
+                        switch (iLevel) {
                         case 0:
-                            pPlayer->Unk7F0A0190(-(TINT)((TFLOAT)(double)TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk6C * m_fUnkC4));
+                            pPlayer->Unk7F07DA44((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk6C * m_fUnkC4));
                             break;
                         case 1:
-                            pPlayer->Unk7F0A0190(-(TINT)((TFLOAT)(double)TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk70 * m_fUnkC4));
+                            pPlayer->Unk7F07DA44((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk70 * m_fUnkC4));
                             break;
                         case 2:
-                            pPlayer->Unk7F0A0190(-(TINT)((TFLOAT)(double)TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk74 * m_fUnkC4));
+                            pPlayer->Unk7F07DA44((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk74 * m_fUnkC4));
                             break;
                         }
                     }
-                    iIdx++;
                 }
-                ((APlayerEntity *)m_pEntity)->Unk7F0A0190(-(TINT)((TFLOAT)(double)TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 1) * m_fUnkC4));
+                ((APlayerEntity *)m_pEntity)
+                    ->Unk7F0A0190(-(TINT)(TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 1) * m_fUnkC4));
                 m_fUnkC4 = 0.0f;
             }
 
             m_fUnkC8 -= a_fDeltaTime;
             if (!(m_fUnkC8 > 0.0f)) {
-                TRandom *pRand = &ARandom::GetSingleton()->m_oRandom;
-                TFLOAT f100 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk100;
-                TFLOAT f104 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk104;
-                m_fUnkC8 = ((f104 - f100) * ((TFLOAT)(double)(pRand->RandRaw() >> 1U) * (1.0f / 2147483648.0f))) + f100;
+                TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+                m_fUnkC8 = pRandom->GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk100,
+                                                   TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk104);
+                TFLOAT fRangeX = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk128;
+                TFLOAT fRangeZ = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk12C;
+                TFLOAT fX = pRandom->GetFloatMinMax(-fRangeX, fRangeX);
+                TFLOAT fZ = pRandom->GetFloatMinMax(-fRangeZ, fRangeZ);
+                TVector4 vStart(fX, 0.0f, fZ, 1.0f);
+                TMatrix44::TransformVector(vStart, oMat, vStart);
 
-                TFLOAT f128 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk128;
-                TFLOAT f12C = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk12C;
-                TFLOAT fNeg128 = -f128;
-                TFLOAT fNeg12C = -f12C;
-                TFLOAT fRandX = ((f128 - fNeg128) * ((TFLOAT)(double)(pRand->RandRaw() >> 1U) * (1.0f / 2147483648.0f))) + fNeg128;
-                TFLOAT fRandZ = ((f12C - fNeg12C) * ((TFLOAT)(double)(pRand->RandRaw() >> 1U) * (1.0f / 2147483648.0f))) + fNeg12C;
+                TVector4 vVelocity = TVector4::VEC_NEGY;
+                vVelocity.Multiply(pRandom->GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk10C,
+                                                           TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk110));
+                TFLOAT fSpread = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk108;
+                vVelocity.RotateX(pRandom->GetFloatMinMax(-fSpread, fSpread));
+                vVelocity.RotateY(lbl_801984D0 * pRandom->GetFloat());
 
-                TVector4 vVec;
-                vVec.x = fRandX;
-                vVec.y = 0.0f;
-                vVec.z = fRandZ;
-                vVec.w = 1.0f;
-                TMatrix44::TransformVector(vVec, oMat, vVec);
-
-                TVector4 vNegY;
-                vNegY = TVector4::VEC_NEGY;
-
-                TFLOAT f10C = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk10C;
-                TFLOAT f110 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk110;
-                vNegY.Multiply(((f110 - f10C) * ((TFLOAT)(double)(pRand->RandRaw() >> 1U) * (1.0f / 2147483648.0f))) + f10C);
-
-                TFLOAT f108 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk108;
-                TFLOAT fNeg108 = -f108;
-                vNegY.RotateX(((f108 - fNeg108) * ((TFLOAT)(double)(pRand->RandRaw() >> 1U) * (1.0f / 2147483648.0f))) + fNeg108);
-                vNegY.RotateY(lbl_801984D0 * ((TFLOAT)(double)(pRand->RandRaw() >> 1U) * (1.0f / 2147483648.0f)));
-
-                TUnk80195C20::ms_pSingleton->Unk7F16D5C4(1, vVec, vNegY);
+                TUnk80195C20::ms_pSingleton->Unk7F16D5C4(1, vStart, vVelocity);
             }
 
             if (m_pUnk88 == TNULL) {
-                AParticleSystemGeneric *pEff = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971E4, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
-                if (pEff != TNULL) {
+                AParticleSystemGeneric *pEff = static_cast<AParticleSystemGeneric *>(
+                    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971E4, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
+                if (pEff != TNULL)
                     m_pUnk88 = pEff->GetEmitter(lbl_801971E4);
-                }
             }
             if (m_pUnk88 != TNULL) {
-                AParticleSystemGeneric *pObj = m_pUnk88->m_pUnkC->m_pUnk0;
-                pObj->m_vPosition = vPos;
-                TVector4 vDir;
-                vDir.x = -oMat.m_f31;
-                vDir.y = -oMat.m_f32;
-                vDir.z = -oMat.m_f33;
-                vDir.w = oMat.m_f34;
+                m_pUnk88->m_pUnkC->m_pUnk0->m_vPosition = oMat.GetTranslation();
+                TVector4 vDir = oMat.AsBasisVector4(BASISVECTOR_UP);
+                vDir.Negate3();
                 m_pUnk88->m_pUnkC->m_vUnk90 = vDir;
             }
 
-            m_fUnkCC -= a_fDeltaTime;
-            if (!(m_fUnkCC > 0.0f)) {
-                m_pUnk84 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971E0, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
-                if (m_pUnk84 != TNULL) {
-                    TVector4 vP = vPos;
-                    vP.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk120;
-                    m_pUnk84->m_vPosition = vP;
-                }
+            if (!(m_fUnkCC <= 0.0f)) {
+                m_fUnkCC -= a_fDeltaTime;
+                if (!(m_fUnkCC > 0.0f))
+                    m_pUnk84 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                        lbl_801971E0, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
+                if (m_fUnkCC > 0.0f)
+                    break;
             }
+            if (m_pUnk84 != TNULL) {
+                TVector4 vEffect = oMat.GetTranslation();
+                vEffect.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk120;
+                m_pUnk84->m_vPosition = vEffect;
+            }
+            break;
         }
-        break;
         default:
             break;
         }
