@@ -72,12 +72,14 @@ void TGUIInputContext::UpdateStatusDisplay()
             SetContextCommand(*pCommand, 0, rActionMap.GetActionLabel(uiActions & iCommandActions));
 
         TGUIWidgetAction *pAction = m_pScreen->m_pFocusedWidget->m_oActions.Begin();
-        while (pAction != (TGUIWidgetAction *)m_pScreen->m_pFocusedWidget->m_oActions.End()) {
-            if (pAction->m_iDoodad == pCommand->m_iCommand && pAction->m_bEnabled) {
-                SetContextCommand(*pCommand, pAction->m_iCommand, pAction->m_pLabel);
-                break;
-            }
-            pAction = (TGUIWidgetAction *)pAction->m_pNext;
+        if (pAction != (TGUIWidgetAction *)m_pScreen->m_pFocusedWidget->m_oActions.End()) {
+            do {
+                if (pAction->m_iDoodad == pCommand->m_iCommand && pAction->m_bEnabled) {
+                    SetContextCommand(*pCommand, pAction->m_iCommand, pAction->m_pLabel);
+                    break;
+                }
+                pAction = (TGUIWidgetAction *)pAction->m_pNext;
+            } while (pAction != (TGUIWidgetAction *)m_pScreen->m_pFocusedWidget->m_oActions.End());
         }
     }
 }
@@ -132,9 +134,10 @@ void TGUIFont::GetStringDimensions(const TWCHAR *a_wszString, TINT &a_rWidth, TI
         a_iCount = TStringManager::String16Length(a_wszString);
 
     for (TINT i = 0; i < a_iCount; i++) {
+        TINT iChar = a_wszString[i];
         TINT iWidth = 0;
         TINT iHeight = 0;
-        GetCharacterDimensions(a_wszString[i], iWidth, iHeight);
+        GetCharacterDimensions(iChar, iWidth, iHeight);
         a_rWidth += iWidth + GetSpacing();
     }
 }
