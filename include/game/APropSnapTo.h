@@ -21,17 +21,21 @@ public:
 
     // TTRUE when a prop may snap to it: its 0xD0 is set or its 0xD4 isn't
     // (APropInteractable::Unk7F167B6C, APropPickupable::Unk7F169D44).
-    TBOOL CanSnap() const
-    {
-        TBOOL bCan = TFALSE;
-        if (m_iUnkD0 != 0 || m_iUnkD4 == 0)
-            bCan = TTRUE;
-        return bCan;
-    }
+    // (Not in the original's APropSnapTo unit: TSTRIPPED keeps this file's
+    // out-of-line copy out of the link.)
+    TBOOL CanSnap() const TSTRIPPED;
 
     TINT m_iUnkD0;           // 0xD0: the "ActiveOnce" property
     TINT m_iUnkD4;           // 0xD4: the "Active" property
     TUINT8 m_aUnkD8[0x8];    // 0xD8
 };
+
+inline TBOOL APropSnapTo::CanSnap() const
+{
+    TBOOL bCan = TFALSE;
+    if (m_iUnkD0 != 0 || m_iUnkD4 == 0)
+        bCan = TTRUE;
+    return bCan;
+}
 
 #endif

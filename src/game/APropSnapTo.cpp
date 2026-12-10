@@ -2,9 +2,11 @@
 // (include/game/APropSnapTo.h).
 
 #include <new>
-// Nothing here calls it, but the original's .rodata has its
-// "[ERROR] %s is to long..." and the two TTexture strings after "bad_alloc".
+// Nothing here uses them, but the original's .rodata has their strings
+// after "bad_alloc": TRenderName.h's "[ERROR] %s is to long..." and
+// TTextureFactory.h's two TTexture...HAL names.
 #include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/APropSnapTo.h"
 #include "game/TUnk7F069E78.h"
 

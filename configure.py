@@ -647,7 +647,7 @@ config.libs = [
             Object(Matching, "game/AGorillaBehaviour.cpp"),
             Object(Matching, "game/AProjectileDrip.cpp"),
             Object(Matching, "game/APropTriggerAnimation.cpp"),
-            Object(NonMatching, "game/APropSnapTo.cpp"),
+            Object(Matching, "game/APropSnapTo.cpp"),
             Object(Matching, "game/Unk7F1F2734.cpp"),
             Object(Matching, "game/AShieldInvulnerability.cpp"),
             Object(Matching, "game/AGorillaSchedule.cpp"),
