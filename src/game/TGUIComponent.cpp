@@ -42,7 +42,6 @@ TGUIComponentInfo::TGUIComponentInfo()
 
 TGUIComponentInfo::~TGUIComponentInfo()
 {
-    Clear();
 }
 
 void TGUIComponentInfo::Clear()
@@ -65,12 +64,7 @@ void TGUIComponentInfo::Clear()
 void TGUIComponentInfo::SetComponentName(const TPString8 &a_rcName)
 {
     m_strComponentName = a_rcName;
-    if (m_strComponentName.m_pPtr) {
-        m_pClass = TClass::Find(m_strComponentName.m_pPtr->GetString(), TNULL);
-    }
-    else {
-        m_pClass = TClass::Find(TPString8::ms_sEmpty, TNULL);
-    }
+    m_pClass = TClass::Find(m_strComponentName.GetString(), TNULL);
 }
 
 void TGUIComponentInfo::SetComponentLabel(const TPString8 &a_rcLabel)
@@ -107,7 +101,12 @@ TGUIComponent::TGUIComponent(const TGUIComponent &a_rcOther)
     , m_bOptimise(a_rcOther.m_bOptimise)
 {
     for (TINT i = 0; i < Function_NUMOF; i++) {
-        m_apFunctions[i] = a_rcOther.m_apFunctions[i] ? a_rcOther.m_apFunctions[i]->Clone() : TNULL;
+        if (a_rcOther.m_apFunctions[i]) {
+            m_apFunctions[i] = a_rcOther.m_apFunctions[i]->Clone();
+        }
+        else {
+            m_apFunctions[i] = a_rcOther.m_apFunctions[i];
+        }
     }
 }
 
@@ -285,14 +284,9 @@ void TGUIComponent::CopyElements(TGUIElement *a_pDestination, const TGUIElement 
 TINT TGUIComponentCache::ms_iNumCaches = 0;
 
 TGUIComponentCache::TGUIComponentCache()
+    : m_oBBox(0, 0, 0, 0)
 {
-    m_oBBox.m_iHeight = 0;
     ms_iNumCaches++;
-    m_oBBox.m_iX = 0;
-    m_oBBox.m_iY = 0;
-    m_oBBox.m_iWidth = 0;
-    m_oList.m_oRoot.m_pNext = &m_oList.m_oRoot;
-    m_oList.m_oRoot.m_pPrev = &m_oList.m_oRoot;
 }
 
 TGUIComponentCache &TGUIComponentCache::operator=(const TGUIComponentCache &a_rOther)
@@ -324,16 +318,12 @@ void TGUIComponentCache::SetData(const TGUIComponent *a_pComponent, void *a_pDat
 {
     TGUIComponentCache::Data *pNode = FindData(a_pComponent);
     if (!pNode) {
-        pNode = (TGUIComponentCache::Data *)TMalloc(0x10, TNULL, TNULL, -1);
-        pNode->pData = TNULL;
-        pNode->pComponent = TNULL;
-        pNode->m_pNext = pNode;
-        pNode->m_pPrev = pNode;
-        pNode->m_pPrev = &m_oList.m_oRoot;
+        pNode = new Data;
         pNode->pComponent = a_pComponent;
+        pNode->m_pPrev = &m_oList.m_oRoot;
         pNode->m_pNext = m_oList.m_oRoot.m_pNext;
         m_oList.m_oRoot.m_pNext = pNode;
-        pNode->Next()->m_pPrev = pNode;
+        pNode->m_pNext->m_pPrev = pNode;
     }
     else if (pNode->pData) {
         a_pComponent->DestroyCache(pNode->pData);
@@ -343,15 +333,13 @@ void TGUIComponentCache::SetData(const TGUIComponent *a_pComponent, void *a_pDat
 
 void TGUIComponentCache::Invalidate()
 {
-    while (!m_oList.IsEmpty()) {
-        TGUIComponentCache::Data *pNode = static_cast<TGUIComponentCache::Data *>(m_oList.m_oRoot.m_pNext);
+    for (TGUIComponentCache::Data *pNode = m_oList.Begin(); pNode != (TGUIComponentCache::Data *)m_oList.End(); pNode = m_oList.Begin()) {
         pNode->pComponent->DestroyCache(pNode->pData);
-        TGenericDList::TNode *pNext = pNode->m_pNext;
-        pNode->m_pPrev->m_pNext = pNext;
+        pNode->m_pPrev->m_pNext = pNode->m_pNext;
         pNode->m_pNext->m_pPrev = pNode->m_pPrev;
         pNode->m_pNext = pNode;
         pNode->m_pPrev = pNode;
-        TFree(pNode);
+        delete pNode;
     }
 }
 

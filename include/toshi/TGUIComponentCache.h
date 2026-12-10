@@ -15,6 +15,8 @@ public:
         const TGUIComponent *pComponent; // 0x08
         void *pData;                     // 0x0C
 
+        Data() : pComponent(TNULL), pData(TNULL) {}
+
         Data *Next() const { return static_cast<Data *>(m_pNext); }
         Data *Prev() const { return static_cast<Data *>(m_pPrev); }
     };

@@ -3,6 +3,7 @@
 
 #include "toshi/TNodeList.h"
 #include "toshi/TObject.h"
+#include "toshi/TGUIMemory.h"
 #include "toshi/TPString8Static.h"
 
 class PProperties;
@@ -43,6 +44,13 @@ public:
     virtual void NotifyElementsChanged();
     virtual void DestroyCache(void *a_pData) const;
 
+    // The GUI's objects are allocated and freed with TGUINew and TGUIDelete
+    // (as in the derived components); the deleting destructor calls the
+    // second after the base destructor.
+    static TSTRIPPED void *operator new(TUINT a_uiSize);
+    static TSTRIPPED void *operator new(TUINT a_uiSize, void *a_pPlace);
+    TSTRIPPED void operator delete(void *a_pThis);
+
     void CopyElements(TGUIElement *a_pDestination, const TGUIElement *a_pSource, TINT a_iCount);
 
     static TPString8Static ms_saFunctionName[Function_NUMOF];
@@ -67,5 +75,22 @@ protected:
     TBOOL m_bOptimise;                 // 0x14
     TGUIFunction *m_apFunctions[Function_NUMOF]; // 0x18
 };
+
+// The out-of-line copies GCC emits with the vtable were left out by the
+// original linker; the calls are inlined.
+inline void *TGUIComponent::operator new(TUINT a_uiSize)
+{
+    return TGUINew(a_uiSize);
+}
+
+inline void *TGUIComponent::operator new(TUINT, void *a_pPlace)
+{
+    return a_pPlace;
+}
+
+inline void TGUIComponent::operator delete(void *a_pThis)
+{
+    TGUIDelete(a_pThis);
+}
 
 #endif
