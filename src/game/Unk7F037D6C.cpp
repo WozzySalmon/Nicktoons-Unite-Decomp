@@ -1383,6 +1383,11 @@ void ASoundManager::Unk7F041288()
     Unk7F006BC0(&g_pUnk80195714, (void **)&TUnk80195718::ms_pSingleton);
 }
 
+void ASoundManager::Unk7F041504(T2DList<ASoundVoice> *a_pList)
+{
+    a_pList->Clear();
+}
+
 ASoundManager::~ASoundManager()
 {
     fn_7F2D9D7C(10, 0);
