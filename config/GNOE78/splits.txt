@@ -1992,7 +1992,12 @@ game/APickupSphere.cpp:
 	.bss        start:0x8012AB30 end:0x8012AB60
 
 game/Unk7F14934C.cpp:
-	.vmtext     start:0x7F14934C end:0x7F14A544
+	.vmtext     start:0x7F14934C end:0x7F149AF8
+	.rodata     start:0x8007F678 end:0x8007F720
+
+game/TUnk7F149AF8.cpp:
+	.vmtext     start:0x7F149AF8 end:0x7F14A544
+	.rodata     start:0x8007F720 end:0x8007F7E0
 
 game/APickupSubquestToken.cpp:
 	.vmtext     start:0x7F14A544 end:0x7F14A7A4
