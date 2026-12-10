@@ -17,7 +17,8 @@ argument before the store):
 
 The files are edited in place: don't build or commit while it runs. Read
 each kept change; a replacement can compile to the same code for a
-different reason.
+different reason, or change what the code does (a write through a getter
+that returns a copy is lost, and fewer stores can look "better").
 """
 import re
 import subprocess

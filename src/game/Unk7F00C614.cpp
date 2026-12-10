@@ -312,7 +312,7 @@ void TUnk7F00C614::Unk7F00CF20()
     afTransform[5] = 0.0f;
     Unk7F2AF228(pTransform, afTransform);
 
-    pTransform = (TFLOAT *)&m_apArrows[1]->m_oTransform;
+    pTransform = (TFLOAT *)&m_apArrows[1]->GetTransform();
     fScale = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk6C;
     Unk7F2AF1E8((TVector4 *)afTransform);
     afTransform[0] = fWidthScale;

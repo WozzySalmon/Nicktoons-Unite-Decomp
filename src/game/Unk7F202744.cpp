@@ -179,7 +179,7 @@ void TUnk7F2029D8::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const
     m_apPicture[1] = new TUnk7F2AE338();
     m_apPicture[1]->Unk7F2AE3F0(4);
     m_apPicture[1]->m_iUnk30 = m_apPicture[1]->m_iUnk2C = 0;
-    pElement = Unk7F2AECAC(a_szCloud)->m_pUnk18;
+    pElement = Unk7F2AECAC(a_szCloud)->GetMaterial();
     pElement->Unk7(0);
     m_apPicture[1]->m_pUnk4C = pElement;
     m_apPicture[1]->m_iUnk3C = 0x911CBCFF;
