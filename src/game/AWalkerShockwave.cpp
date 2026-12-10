@@ -63,9 +63,7 @@ AWalkerShockwave::~AWalkerShockwave()
 }
 void AWalkerShockwave::Unk7F1EB470()
 {
-    {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pAnim = new TUnk7F022F6C(&lbl_80197624);
 
@@ -73,12 +71,8 @@ void AWalkerShockwave::Unk7F1EB470()
     oVec.m_oVec.x = 0.0f;
     oVec.m_oVec.y = 0.0f;
 
-    {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        m_pAnim->Unk7F02322C(&lbl_80196E64, oModel->Unk7F05BBAC(), oVec);
-    }
-
-    m_pAnimD0->m_oUnk18.m_pNamedAnimationSet->Unk7F023B34(m_pAnim);
+    m_pAnim->Unk7F02322C(&lbl_80196E64, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->Unk7F023B34(m_pAnim);
 }
 
 void AWalkerShockwave::Unk7F08461C(TINT a_iUnk)
@@ -108,8 +102,7 @@ void AWalkerShockwave::Unk7F1EB610(ANTWorldEntity *a_pOwner, const TVector4 &a_r
 
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        TVector4 v(1.0f, 1.0f, 1.0f, 1.0f);
-        oModel->SetUnk20(v);
+        oModel->SetUnk20(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 
     {
@@ -117,14 +110,10 @@ void AWalkerShockwave::Unk7F1EB610(ANTWorldEntity *a_pOwner, const TVector4 &a_r
         oModel->Unk7F05C5A0(1.0f);
     }
 
-    {
-        TRef<AModelInstance> oModel(m_pModel);
-        oModel->Unk7F05C5A0(0.0f);
-    }
+    m_pModel->Unk7F05C5A0(0.0f);
 
     Unk7F08461C(1);
-    m_pAnimD0->PlayAnimation(lbl_80196E64);
-    m_pAnim->Unk7F0246C8(1.5f);
+    m_pAnimD0->PlayAnimation(lbl_80196E64)->Unk7F0246C8(1.5f);
 }
 
 void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
