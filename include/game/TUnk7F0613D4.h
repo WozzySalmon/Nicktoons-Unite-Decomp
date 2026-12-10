@@ -15,7 +15,8 @@ struct TUnk7F0613D4Region {
 class TUnk7F0613D4 : public TViewport {
 public:
     TUnk7F0613D4() __asm__("fn_7F0613D4");
-    virtual ~TUnk7F0613D4();
+    // No written destructor: the implicit one (which only calls the
+    // base's) is the one in the vtable at fn_7F062264.
 
     // Slot 2 (BeginSKU), 4, 5 and 6 are empty; slot 3 does the copy.
     virtual void BeginSKU();
@@ -31,7 +32,7 @@ public:
     // Draws piece a_iIndex with a colour.
     void Unk7F061F18(TINT a_iIndex, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV);
     // Draws one rectangle as a quad.
-    void Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV)
+    void Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TINT a_iAlpha, TFLOAT a_fU, TFLOAT a_fV)
         __asm__("fn_7F061F68");
     // Sets up the copy of piece a_iIndex into texture object a_iObject.
     void Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode);

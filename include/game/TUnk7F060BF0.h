@@ -25,14 +25,18 @@ public:
     TUnk7F2B45F4 *m_pTexture;   // 0x4
 };
 
-// A texture with its name (0x14 bytes).
-class TUnk7F060FA4Texture : public TUnk7F060D94 {
+// A texture with its name (0x14 bytes): the 8-byte texture object held as
+// a member, then its name. (The array destructor passes flag 2 to both.)
+class TUnk7F060FA4Texture {
 public:
-    TString8 m_oName; // 0x8
+    TUnk7F060D94 m_oUnk00; // 0x0
+    TString8 m_oName;      // 0x8
 };
 
 // The textures of a file: a pointer into the array and their number.
 struct TUnk7F060FA4Textures {
+    TUnk7F060FA4Textures() : m_pData(TNULL), m_iCount(0) {}
+
     TUnk7F060FA4Texture *m_pData; // 0x0
     TINT m_iCount;                // 0x4
 

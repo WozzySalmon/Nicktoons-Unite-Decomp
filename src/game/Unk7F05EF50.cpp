@@ -279,10 +279,9 @@ TBOOL TUnk7F05EF50::Unk7F05F858(const TString8 &a_rName, const TString8 &a_rFile
 TBOOL TUnk7F05EF50::Unk7F05F9DC()
 {
     T2SList<JobNode>::Iterator it = m_oActive.Begin();
-    JobNode *pNode = TNULL;
     JobNode *pUnused = TNULL;
-    T2GenericSList::Node *pEnd = m_oActive.End();
-    while (it.m_pNode != pEnd) {
+    T2SList<JobNode>::Iterator pNode;
+    while (it != m_oActive.End()) {
         pNode = it;
         it++;
         if (pNode->m_oJob.m_bIsFinished != 0) {
@@ -320,11 +319,8 @@ void TUnk7F05EF50::Unk7F05FC38(const TString8 &a_rName)
 {
     TString8 oName(a_rName, TNULL);
     oName = oName.MakeLower();
-    ModelMap::Iterator it;
-    ModelMap::Iterator oFound = m_oModels.Find(oName);
-    it = oFound;
-    ModelMap::Iterator oEnd = m_oModels.End();
-    if (it != oEnd) {
+    ModelMap::Iterator it = m_oModels.Find(oName);
+    if (it != m_oModels.End()) {
         TUnk7F05ABDC *pEntry = it->m_Second;
         if (pEntry->m_oRefs.Size() == 0) {
             while (pEntry->m_iUnk4C != 0)
@@ -524,8 +520,8 @@ void AModelLoader::Unk7F060AB4(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
                 pMaterial = pShader->CreateMaterial(0);
                 static_cast<AWorldMaterial *>(pMaterial)->Create(0);
                 pMaterial->SetFlags(1, 0);
-                pMaterial->m_iNumTex = 1;
                 pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
+                pMaterial->m_iNumTex = 1;
             }
             pMesh->m_pMaterial = pMaterial;
             iMesh++;
@@ -572,11 +568,12 @@ TUnk7F060FA4Texture *TUnk7F060BF0::Unk7F060C84(const TCHAR *a_szName, TUnk7F060F
 {
     T2DList<TUnk7F060FA4>::Iterator it = m_oFiles.Begin();
     while (it != m_oFiles.End()) {
-        TINT iIndex = static_cast<TUnk7F060FA4 *>(it)->Unk7F061310(a_szName);
+        TUnk7F060FA4 *pFile = it;
+        TINT iIndex = pFile->Unk7F061310(a_szName);
         if (iIndex != -1) {
-            TUnk7F060FA4Texture *pTexture = static_cast<TUnk7F060FA4 *>(it)->Unk7F061300(iIndex);
+            TUnk7F060FA4Texture *pTexture = pFile->Unk7F061300(iIndex);
             if (a_ppFile != TNULL)
-                *a_ppFile = it;
+                *a_ppFile = pFile;
             if (a_piIndex != TNULL)
                 *a_piIndex = iIndex;
             return pTexture;
@@ -646,7 +643,6 @@ TBOOL TUnk7F060D94::Unk7F060DD0(void *a_pDescription)
 TUnk7F060FA4::TUnk7F060FA4()
     : m_oName(), m_pBlock(TNULL)
 {
-    m_oTextures.Init();
 }
 
 TUnk7F060FA4::~TUnk7F060FA4()
@@ -656,21 +652,19 @@ TUnk7F060FA4::~TUnk7F060FA4()
 void TUnk7F060FA4::Unk7F061054()
 {
     TINT i = 0;
-    if (m_oTextures.m_iCount > 0) {
+    if (i < m_oTextures.Size()) {
         TINT iOffset = 0;
         do {
             i++;
-            (*reinterpret_cast<TUnk7F060FA4Texture *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iOffset)).Unk7F060F64();
+            (*reinterpret_cast<TUnk7F060FA4Texture *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iOffset)).m_oUnk00.Unk7F060F64();
             TUnk7F060FA4Texture *pTexture = reinterpret_cast<TUnk7F060FA4Texture *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iOffset);
             iOffset += 0x14;
             pTexture->m_oName = "";
-        } while (i < m_oTextures.m_iCount);
+        } while (i < m_oTextures.Size());
     }
-    TUnk7F060FA4Texture *pBlock = m_pBlock;
-    m_oTextures.m_iCount = 0;
     m_oTextures.m_pData = TNULL;
-    if (pBlock != TNULL)
-        delete[] pBlock;
+    m_oTextures.m_iCount = 0;
+    delete[] m_pBlock;
 }
 
 TBOOL TUnk7F060FA4::Unk7F061130(TTRB *a_pTRB)
@@ -687,7 +681,7 @@ TUnk7F060FA4Texture *TUnk7F060FA4::Unk7F061300(TINT a_iIndex)
 TINT TUnk7F060FA4::Unk7F061310(const TCHAR *a_szName)
 {
     TINT i = 0;
-    if (m_oTextures.Size() > 0) {
+    if (i < m_oTextures.Size()) {
         TINT iOffset = 0;
         do {
             const TCHAR *szName = *reinterpret_cast<TString8 *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iOffset + 8);
@@ -984,10 +978,6 @@ TUnk7F0613D4::TUnk7F0613D4()
     m_aiHeight[4] = static_cast<TINT>(static_cast<TFLOAT>(iEighthHeight) * 0.5f);
 }
 
-TUnk7F0613D4::~TUnk7F0613D4()
-{
-}
-
 void TUnk7F0613D4::BeginSKU()
 {
 }
@@ -1135,15 +1125,16 @@ void TUnk7F0613D4::Unk7F061F18(TINT a_iIndex, TUINT8 a_ucAlpha, TFLOAT a_fU, TFL
     Unk7F061F68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_ucAlpha, a_fU, a_fV);
 }
 
-void TUnk7F0613D4::Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV)
+void TUnk7F0613D4::Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TINT a_iAlpha, TFLOAT a_fU, TFLOAT a_fV)
 {
-    TFLOAT fU2 = a_fU + 1.0f;
-    TINT16 iRight = (a_iX + a_iWidth) - 1;
-    TINT16 iBottom = (a_iY + a_iHeight) - 1;
     TINT16 iLeft = a_iX - 1;
+    TINT16 iRight = (a_iX + a_iWidth) - 1;
     TINT16 iTop = a_iY - 1;
+    TINT16 iBottom = (a_iY + a_iHeight) - 1;
+    TUINT8 uiAlpha = a_iAlpha;
+    TFLOAT fU2 = a_fU + 1.0f;
     TFLOAT fV2 = a_fV + 1.0f;
-    TUINT uiAlpha = a_ucAlpha;
+
     Unk8003A6FC();
     Unk8003A720();
     Unk8003AAEC(0x80, 1, 4);
@@ -1368,7 +1359,7 @@ TBOOL TUnk7F060FA4::Unk7F061178(void *a_pTextures)
                 iElement += 0x14;
                 TUnk7F060FA4Texture *pTexture = reinterpret_cast<TUnk7F060FA4Texture *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iElement);
                 pTexture->m_oName = pDesc->m_szName;
-                pTexture->Unk7F060DD0(pDesc);
+                pTexture->m_oUnk00.Unk7F060DD0(pDesc);
             }
             j++;
             iOffset += 0x34;
