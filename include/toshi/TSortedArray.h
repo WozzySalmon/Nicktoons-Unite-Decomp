@@ -51,17 +51,23 @@ public:
     // The first item equal to a_rcValue, or End().
     Iterator Find(const T &a_rcValue)
     {
+        // The key is compared through its address, which the original keeps
+        // in a register (`addi r4, r1, ...` then `lwz r10, 0(r4)`); using
+        // a_rcValue directly lets the compiler fold the frame offset into
+        // the load instead (TUnk80195D08::Unk7F1C5104/Unk7F1C5268 and
+        // AAbilityPod::Unk7F11FFF4 only differ by this).
+        const T *pValue = &a_rcValue;
         TINT iStart = 0;
         TINT iEnd = Size() - 1;
         while (iStart <= iEnd) {
             TINT iMiddle = (iStart + iEnd) / 2;
-            TINT iResult = -SortResults()(m_pData[iMiddle], a_rcValue);
+            TINT iResult = -SortResults()(m_pData[iMiddle], *pValue);
             if (iResult < 0) {
                 iEnd = iMiddle - 1;
             } else if (iResult > 0) {
                 iStart = iMiddle + 1;
             } else {
-                for (iMiddle--; iMiddle >= iStart && SortResults()(m_pData[iMiddle], a_rcValue) == 0; iMiddle--)
+                for (iMiddle--; iMiddle >= iStart && SortResults()(m_pData[iMiddle], *pValue) == 0; iMiddle--)
                     ;
                 Iterator oFound;
                 oFound.m_poArray = this;

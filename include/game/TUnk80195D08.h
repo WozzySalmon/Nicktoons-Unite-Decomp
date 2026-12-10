@@ -59,8 +59,8 @@ public:
     TINT Unk7F1C5084();
     void Unk7F1C50C4();
     // The icon of the current item, and its colour.
-    TUnk7F2AECAC *Unk7F1C5104() __asm__("fn_7F1C5104");
-    TINT Unk7F1C5268() __asm__("fn_7F1C5268");
+    TUnk7F2AECAC *Unk7F1C5104();
+    TINT Unk7F1C5268();
 
     typedef TUnk80195D08Table::Iterator Iterator;
 
