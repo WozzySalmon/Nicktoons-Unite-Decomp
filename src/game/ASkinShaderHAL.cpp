@@ -14,6 +14,10 @@
 #include "toshi/TRenderContext.h"
 #include "game/TUnk7F049C5C.h"
 
+// The 0.2f the skin mesh's Render tests is a shared writable global in
+// .sdata (sda21), not a literal: .rodata would give a lis/lfs pair.
+extern TFLOAT lbl_801957BC __asm__("lbl_801957BC");
+
 extern TUnk30 s_aSkinMatrices[] __asm__("lbl_800E9260");
 extern TUnk30 s_aSkinEndMatrices[] __asm__("lbl_800EC230");
 
@@ -98,14 +102,15 @@ void ASkinShaderHAL::StartFlush()
 
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     TVector4 oFog = pContext->m_FogColor;
-
-    GXColor colour;
+    TFLOAT fStart = pContext->m_fFogDistanceStart;
+    TFLOAT fEnd = pContext->m_fFogDistanceEnd;
+    TFLOAT fFar = TUnk7F055728::ms_pSingleton->m_fUnk14;
+    GXColor colour = { 0, 0, 0, 0 };
     colour.r = (TUINT8)(TINT)(oFog.x * 255.0f);
-    colour.g = (TUINT8)(TINT)(oFog.z * 255.0f);
-    colour.b = (TUINT8)(TINT)(oFog.y * 255.0f);
+    colour.g = (TUINT8)(TINT)(oFog.y * 255.0f);
+    colour.b = (TUINT8)(TINT)(oFog.z * 255.0f);
     colour.a = 0xFF;
-    Unk8003DC98(2, pContext->m_fFogDistanceStart, pContext->m_fFogDistanceEnd,
-                1.0f, TUnk7F055728::ms_pSingleton->m_fUnk14, colour);
+    Unk8003DC98(2, fStart, fEnd, 1.0f, fFar, colour);
     Unk8003DEAC(0, 0, 0);
 }
 
@@ -153,22 +158,32 @@ void ASkinMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
     case 0:
         SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable0, 0);
         break;
-    case 2:
-        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable4, 0);
+    case 1:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable1, 0);
         break;
     case 3:
         SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable2, 0);
         break;
-    case 9:
-        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable3, 0);
+    case 2:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable4, 0);
         break;
-    case 1:
     case 4:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable1, 0);
+        break;
     case 5:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable1, 0);
+        break;
     case 6:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable1, 0);
+        break;
     case 7:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable1, 0);
+        break;
     case 8:
         SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable1, 0);
+        break;
+    case 9:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable3, 0);
         break;
     }
     ASkinMaterial::SetBlendMode(a_eBlendMode);
@@ -349,7 +364,10 @@ TBOOL ASkinMeshHAL::Render()
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TRenderContext *pContext = pRenderer->GetCurrentContext();
-    if (!(0.2f < pContext->m_fUnk3B0))
+
+    // The original tests the shared 0.2f global, not a literal: it is in
+    // .sdata (lbl_801957BC), reached with sda21.
+    if (!(lbl_801957BC < pContext->m_fUnk3B0))
         return TTRUE;
 
     TRegMaterial *pReg = (TRegMaterial *)m_pMaterial->m_pRegMaterial;
@@ -357,10 +375,9 @@ TBOOL ASkinMeshHAL::Render()
     pPacket->SetModelViewMatrix(pContext->m_oModelViewMatrix);
 
     pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
-    pPacket->m_oUnk58.Set(pContext->m_AmbientColor.x, pContext->m_AmbientColor.y, pContext->m_AmbientColor.z);
-    pPacket->m_oUnk64.x = pRenderer->m_LightColour.m_f11;
-    pPacket->m_oUnk64.y = pRenderer->m_LightColour.m_f12;
-    pPacket->m_oUnk64.z = pRenderer->m_LightColour.m_f13;
+    pPacket->m_oUnk58 = pContext->m_AmbientColor.AsVector3();
+    pPacket->m_oUnk64 = pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT);
+    pPacket->m_oUnk70 = pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT);
     pPacket->m_auiUnk7C = (TUINT8)(TINT)(pContext->m_fUnk3B0 * 255.0f);
 
     s_oSkinMatrix = pContext->m_oWorldViewMatrix;
@@ -496,10 +513,10 @@ TBOOL ASkinMaterialHAL::Unk7F04A264(TTexture *a_pTexture)
     OnDestroy();
     m_pTextures[3] = a_pTexture;
 
-    TINT i = 0;
-    while (i < a_pTexture->m_iUnk10) {
-        TUnk7F049A14Entry *pEntry = &a_pTexture->m_pUnk0C[i];
-        i++;
+    // The original re-reads m_pTextures[3] (not the argument) on every
+    // iteration: the loop's base and count come from the member.
+    for (TINT i = 0; i < m_pTextures[3]->m_iUnk10; i++) {
+        TUnk7F049A14Entry *pEntry = &m_pTextures[3]->m_pUnk0C[i];
         Unk80015714(pEntry->m_pUnk00, pEntry->m_uiUnk04);
     }
     m_Flags |= 1;
