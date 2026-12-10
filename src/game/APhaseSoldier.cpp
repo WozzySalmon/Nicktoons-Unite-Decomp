@@ -45,7 +45,7 @@ static TPString8Static s_strStrike = "phasesoldier_strike";
 static TPString8Static s_strSummon1 = "phasesoldier_summon1";
 static TPString8Static s_strSummon2 = "phasesoldier_summon2";
 static TPString8Static s_strSummon3 = "phasesoldier_summon3";
-static TPString8Static s_strImpactStart = "ImpactStart";
+static TPString8Static s_strImpactStartPS = "ImpactStart";
 static TPString8Static s_strImpactEnd = "ImpactEnd";
 static TPString8Static s_strPunchImpact = "PunchImpact";
 static TPString8Static s_strShockwave = "shockwave";
@@ -280,7 +280,7 @@ void APhaseSoldier::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUn
             if (pProjectile != TNULL)
                 pProjectile->m_pUnkA4 = pChar;
         }
-        if (pFrame->m_strName == s_strImpactStart.m_oString) {
+        if (pFrame->m_strName == s_strImpactStartPS.m_oString) {
             m_iUnk40C = 1;
         } else if (pFrame->m_strName == s_strImpactEnd.m_oString) {
             m_iUnk40C = 0;
