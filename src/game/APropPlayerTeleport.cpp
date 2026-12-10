@@ -163,28 +163,28 @@ void APropPlayerTeleport::Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg)
             APlayerEntity *pPlayer = pEntry->m_pPlayer;
             pPlayer->Unk7F0A33DC();
 
-            TVector4 vDestination;
-            vDestination = Unk7F13226C(pPlayer->m_pUnk318);
+            TVector4 vDestination = Unk7F13226C(pPlayer->m_pUnk318);
 
             TUnk7F074AB4 *pMotor;
             if (pPlayer->m_pUnk44C != TNULL) {
                 pPlayer->m_pUnk44C->Unk7F084118(vDestination);
-                pPlayer->m_pUnk44C->m_vUnk2D0 = vDestination;
+                ANTCharEntity *pChar = pPlayer->m_pUnk44C;
+                pChar->SetUnk2D0(vDestination);
                 pMotor = pPlayer->m_pUnk44C->m_oComponents.m_pMotor;
             } else {
                 pPlayer->Unk7F084118(vDestination);
-                pPlayer->m_vUnk2D0 = vDestination;
+                pPlayer->SetUnk2D0(vDestination);
                 pMotor = pPlayer->m_oComponents.m_pMotor;
             }
-            pMotor->m_iUnk24 = lbl_80197CFC | 0x108;
+            pPlayer->m_iUnk24 = lbl_80197CFC | 0x108;
             pMotor->Unk25(Unk7F084050());
             pMotor->Unk37(0);
 
-            T2Vector<TUnk7F132398Entry, 8>::Iterator it = m_oPlayers.GetIterator(i);
-            m_oPlayers.Erase(it);
+            m_oPlayers.Erase(m_oPlayers.GetIterator(i));
             TUnk80195960::ms_pSingleton->m_iUnk178 = 1;
+        } else {
+            i++;
         }
-        i++;
     }
 }
 

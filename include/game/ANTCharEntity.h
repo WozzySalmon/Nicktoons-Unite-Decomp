@@ -246,10 +246,19 @@ public:
     TFLOAT m_fUnk2C8;        // 0x2C8
     TINT m_iUnk2CC;          // 0x2CC: set with m_iUnk22C by ADeathZone
     TVector4 m_vUnk2D0;      // 0x2D0: APropPlayerTeleport's new position
+
+    // A by-value parameter: the caller copies the position to the stack
+    // first (APropPlayerTeleport::Unk7F1324C8).
+    TSTRIPPED void SetUnk2D0(TVector4 a_vPosition);
 };
 
 inline ANTCharEntity::ANTCharEntity()
 {
+}
+
+inline void ANTCharEntity::SetUnk2D0(TVector4 a_vPosition)
+{
+    m_vUnk2D0 = a_vPosition;
 }
 
 #endif
