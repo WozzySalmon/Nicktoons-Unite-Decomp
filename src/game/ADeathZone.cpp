@@ -246,29 +246,27 @@ void ADeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (pEntry->m_iUnk14 == 2)
             return;
         if (pEntry->m_pUnk08->IsA(&AEnemy::ms_oClass)) {
-            AEnemy *pEnemy = (AEnemy *)pEntry->m_pUnk08;
-            pEnemy->m_oUnk3D4.m_Values[0] |= 4;
-            pEntry->m_pUnk08->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
+            ANTCharEntity *pChar = pEntry->m_pUnk08;
+            ((AEnemy *)((TUINT8 *)pChar - 0x10))->m_oUnk3D4.m_Values[0] |= 4;
+            pChar->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
             pEntry->Remove();
             s_aADeathZoneFreeList80197404.PushBack(pEntry);
         }
         if (pEntry->m_iUnk14 == 0) {
             pEntry->m_fUnk0C -= a_fDeltaTime;
             if (!(pEntry->m_fUnk0C > 0.0f)) {
-                TINT iFlags;
                 pEntry->m_pUnk08->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
                 if (pEntry->m_pUnk08->IsA(&APlayerEntity::ms_oClass)) {
                     pEntry->m_pUnk08->Unk7F080240();
                     static_cast<APlayerEntity *>(pEntry->m_pUnk08)->m_uiFlags528 = 0;
-                    iFlags = lbl_80197CFC | 0x108;
+                    pEntry->m_pUnk08->m_iUnk24 = lbl_80197CFC | 0x108;
                 } else {
                     pEntry->m_pUnk08->Unk7F080240();
                     if (pEntry->m_pUnk08->IsA(&AEnemy::ms_oClass))
-                        iFlags = lbl_80197CFC | 0xA;
+                        pEntry->m_pUnk08->m_iUnk24 = lbl_80197CFC | 0xA;
                     else
-                        iFlags = lbl_80197CFC | 8;
+                        pEntry->m_pUnk08->m_iUnk24 = lbl_80197CFC | 8;
                 }
-                pEntry->m_pUnk08->m_iUnk24 = iFlags;
                 if (pEntry->m_pUnk08->Unk7F080388()) {
                     APlayerInputComponent *pInput = pEntry->m_pUnk08->FindComponent<APlayerInputComponent>();
                     if (pInput != TNULL)
@@ -287,24 +285,15 @@ void ADeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void ADeathZone::Unk7F15F584(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
 {
-    TFLOAT fDelta2 = a_fDeltaTime + a_fDeltaTime;
-    TFLOAT fTime = a_pEntry->m_fUnk10 + fDelta2;
-    TFLOAT fScaled = fTime * lbl_801984D0;
-    a_pEntry->m_fUnk10 = fTime;
-    TFLOAT fScale = -Unk7F312390(fScaled, fDelta2);
-    TVector4 oCopy;
-    TVector4 oVector;
-    oVector.Multiply(s_aADeathZoneUnk8012B260, fScale);
-    oCopy = oVector;
-    TRef<AModelInstance> oModel = a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef();
-    oModel->m_vUnk50 = oCopy;
-    if (!(a_pEntry->m_fUnk10 < TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk00)
-        && !(fScale > 0.1f) && !(fScale < -0.1f)) {
-        TRef<AModelInstance> oModel = a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef();
-        oModel->m_vUnk50 = TVector4::VEC_ZERO;
+    a_pEntry->m_fUnk10 += a_fDeltaTime + a_fDeltaTime;
+    TFLOAT fScale = -Unk7F312390(a_pEntry->m_fUnk10 * lbl_801984D0);
+    TVector4 oVector = s_aADeathZoneUnk8012B260 * fScale;
+    a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = oVector;
+    if (!(a_pEntry->m_fUnk10 < TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk00) && !(fScale > 0.1f) && !(fScale < -0.1f)) {
+        a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
         a_pEntry->m_pUnk08->m_iUnk22C = 0;
         a_pEntry->m_pUnk08->m_iUnk2CC = 0;
-        m_oList.Unk7F15F974();
+        a_pEntry->Remove();
         s_aADeathZoneFreeList80197404.PushBack(a_pEntry);
         if (m_oList.Unk7F15FA18() == 0)
             m_ucUnkB8 &= ~0x40;
