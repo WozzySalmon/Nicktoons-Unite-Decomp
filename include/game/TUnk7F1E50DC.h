@@ -31,6 +31,9 @@ public:
     // Always inlined; the out-of-line copy the vtable's unit emits was left
     // out by the original linker.
     TSTRIPPED Key *GetKey(TINT a_iIndex);
+    // TTRUE once every keyframe has been reached. Inlined like GetKey.
+    TSTRIPPED TBOOL IsFinished() const;
+    TSTRIPPED TFLOAT GetValue() const;
 
     Key m_aKeys[2];       // 0x00
     TINT m_iNumKeys;      // 0x18
@@ -44,6 +47,16 @@ public:
 inline TUnk7F1E50DC::Key *TUnk7F1E50DC::GetKey(TINT a_iIndex)
 {
     return &m_aKeys[a_iIndex];
+}
+
+inline TBOOL TUnk7F1E50DC::IsFinished() const
+{
+    return m_iNumKeys <= m_iCurrent;
+}
+
+inline TFLOAT TUnk7F1E50DC::GetValue() const
+{
+    return m_fUnk24;
 }
 
 #endif
