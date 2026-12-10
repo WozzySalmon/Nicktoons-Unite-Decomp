@@ -101,7 +101,7 @@ TBOOL TUnk7F2204E4::Unk13(TFLOAT a_fDelta)
     TBOOL bResult = TUnk7F226548::Unk13(a_fDelta);
     TINT iCount = m_usCount - m_iUnk150;
     for (TINT i = 0; i < iCount; i++)
-        m_oUnk1A4.At(m_iUnk150 + i) = a_fDelta;
+        m_oUnk1A4[m_iUnk150 + i] = a_fDelta;
     m_iUnk150 = m_usCount;
     return bResult;
 }
