@@ -151,22 +151,17 @@ void ABarHudElement::Unk7F016258()
 
 void ABarHudElement::Unk7F0163E8()
 {
-    TFLOAT f = (TFLOAT)m_oColour90.m_uiAlpha * 0.00392156886f;
-    TFLOAT f1 = (TFLOAT)m_oColour90.m_uiRed * 0.00392156886f;
-    TFLOAT f2 = (TFLOAT)m_oColour90.m_uiGreen * 0.00392156886f;
-    TFLOAT f3 = (TFLOAT)m_oColour90.m_uiBlue * 0.00392156886f;
-    TFLOAT fLow = (TFLOAT)m_oColour8C.m_uiAlpha * 0.00392156886f;
-    TFLOAT fLow1 = (TFLOAT)m_oColour8C.m_uiRed * 0.00392156886f;
-    TFLOAT fLow2 = (TFLOAT)m_oColour8C.m_uiGreen * 0.00392156886f;
-    TFLOAT fLow3 = (TFLOAT)m_oColour8C.m_uiBlue * 0.00392156886f;
-    if (m_fUnkA4 < m_fUnkA0) {
+    TFLOAT f, f1, f2, f3;
+    m_oColour90.Get(f, f1, f2, f3);
+    TFLOAT fLow, fLow1, fLow2, fLow3;
+    m_oColour8C.Get(fLow, fLow1, fLow2, fLow3);
+    if (!(m_fUnkA4 <= m_fUnkA0)) {
         f = f - 0.02f;
         fLow = fLow - 0.02f;
         TMath::Clip(f, 0.0f, 1.0f);
         TMath::Clip(fLow, 0.0f, 1.0f);
-        if (!(fLow > 1.0f)) {
-            f = 1.0f;
-            fLow = 1.0f;
+        if (!(fLow > 0.0f)) {
+            f = fLow = 0.0f;
             Unk7F016610(0);
         }
         Unk7F016118(f1, f2, f3, f);
