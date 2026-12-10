@@ -22,6 +22,7 @@
 #include "toshi/TModel.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
+#include "toshi/TArray.h"
 
 extern TPString8 lbl_80196C24 __asm__("lbl_80196C24");
 extern TPString8 lbl_80197124 __asm__("lbl_80197124");
@@ -34,26 +35,26 @@ TSTRIPPED const TCHAR *TUnk7F129738::UnkStripped() { return "centreway"; }
 TUnk7F129738::TUnk7F129738(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, const TVector4 &a_rVec)
 {
     m_pOwner = a_pOwner;
-    m_fUnk68 = 0.0f;
-    m_iUnk6C = 1;
-    m_iUnk74 = 2;
-    m_fUnk80 = 1.0f;
-    m_iUnk84 = 0;
     m_pUnk04 = TNULL;
     m_iUnk08 = 0;
     m_pUnk0C = TNULL;
     m_pUnk10 = TNULL;
     m_fUnk64 = 0.0f;
+    m_fUnk68 = 0.0f;
+    m_iUnk6C = 1;
     m_iUnk70 = 0;
+    m_iUnk74 = 2;
     m_iUnk78 = 0;
     m_fUnk7C = 1.0f;
+    m_fUnk80 = 1.0f;
+    m_iUnk84 = 0;
 
-    void *pFound = TUnk80195678::ms_pSingleton->Unk7F021938(a_pName);
+    TUnk7F02132C *pSingleton = TUnk80195678::ms_pSingleton;
+    void *pFound = pSingleton->Unk7F021938(a_pName);
     if (pFound == TNULL) {
-        const TString8 *pString = *a_pName;
-        m_pUnk04 = TUnk80195678::ms_pSingleton->Unk7F021524(pString->m_pBuffer, 0, 0);
+        m_pUnk04 = pSingleton->Unk7F021524(a_pName->GetString(), 0, 0);
     } else {
-        m_pUnk04 = TUnk80195678::ms_pSingleton->Unk7F02149C(pFound, 0, 0);
+        m_pUnk04 = pSingleton->Unk7F02149C(pFound, 0, 0);
     }
 
     {
@@ -82,44 +83,40 @@ TUnk7F129738::~TUnk7F129738()
 
 void TUnk7F129738::Unk7F129A04()
 {
-    {
-        TRef<ANamedAnimationSet> oRef(m_pUnk04->m_oUnk18.m_pNamedAnimationSet);
-        oRef.Get()->Delete();
-    }
+    ANamedAnimationSet *pNamedSet = m_pUnk04->m_oUnk18.GetNamedAnimationSet();
     m_pUnk0C = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
+    TUnk7F022F6C *pFirst = m_pUnk0C;
+    oVec.m_iUnk10 = 0;
 
     {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-        m_pUnk0C->Unk7F02322C(&lbl_80197298, oRef.Get()->Unk7F05BBAC(), oVec);
+        pFirst->Unk7F02322C(&lbl_80197298, oRef.Get()->Unk7F05BBAC(), oVec);
     }
-    m_pUnk04->m_oUnk18.m_pNamedAnimationSet->Unk7F023B34(m_pUnk0C);
+    pNamedSet->Unk7F023B34(m_pUnk0C);
 
     TUnk7F022F6C *pAnim = new TUnk7F022F6C(&lbl_80197624);
     m_pUnk10 = pAnim;
+    oVec.m_iUnk10 = 1;
     {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
         pAnim->Unk7F02322C(&lbl_80197124, oRef.Get()->Unk7F05BBAC(), oVec);
     }
-    m_pUnk04->m_oUnk18.m_pNamedAnimationSet->Unk7F023B34(m_pUnk10);
+    pNamedSet->Unk7F023B34(m_pUnk10);
 }
 
 void TUnk7F129738::Unk7F129C84()
 {
     if (m_iUnk08 == 0) {
         m_iUnk08 = 1;
-        {
-            TVector4 oPos;
-            oPos = Unk7F12A1E4();
-            Unk7F12A244(oPos);
-        }
+        Unk7F12A244(Unk7F12A1E4());
         {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
             oRef.Get()->Unk7F05D8B4();
         }
         Unk7F12A440(1);
-        m_iUnk74 = 2;
         m_fUnk64 = m_pUnk60->m_fUnk90;
+        m_iUnk74 = 2;
         m_fUnk7C = 1.0f;
         m_iUnk6C = 0;
         m_iUnk84 = 0;
@@ -151,11 +148,11 @@ void TUnk7F129738::Unk7F129EBC(TFLOAT a_fDelta)
 
     if (m_iUnk78 == 1) {
         m_fUnk7C -= a_fDelta / TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk40;
-        if (!(m_fUnk7C >= 0.0f)) {
-            m_iUnk6C = m_iUnk78;
-        } else {
+        if (!(m_fUnk7C < 0.0f)) {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
             oRef.Get()->Unk7F05C5A0(m_fUnk7C);
+        } else {
+            m_iUnk6C = m_iUnk78;
         }
     }
 
@@ -172,12 +169,12 @@ void TUnk7F129738::Unk7F129EBC(TFLOAT a_fDelta)
         }
         break;
     case 4:
-        if (!(m_fUnk64 >= 0.0f))
-            m_iUnk6C = 1;
-        else
+        if (!(m_fUnk64 <= 0.0f))
             m_fUnk64 -= a_fDelta;
+        else
+            m_iUnk6C = 1;
         m_fUnk68 += a_fDelta;
-        if (m_fUnk68 >= 0.2f && m_iUnk70 == 0) {
+        if (!(m_fUnk68 < 0.2f) && m_iUnk70 == 0) {
             Unk7F12A46C();
             m_fUnk68 = 0.0f;
         }
@@ -205,8 +202,7 @@ TVector4 TUnk7F129738::Unk7F12A1E4() const
 
 void TUnk7F129738::Unk7F12A244(const TVector4 &a_rVec)
 {
-    TVector4 vOffset(0.0f, -0.0f, 1.0f, 0.0f);
-    TVector4 v(a_rVec.x + vOffset.x, a_rVec.y + vOffset.y, a_rVec.z + vOffset.z, a_rVec.w);
+    TVector4 v = a_rVec + TVector4(0.0f, -0.0f, 0.0f);
     if (m_pUnk04 != TNULL) {
         {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
@@ -227,44 +223,30 @@ void TUnk7F129738::Unk7F12A440(TINT a_iUnk)
 
 void TUnk7F129738::Unk7F12A46C()
 {
-    TVector4 oPos;
-    oPos = Unk7F12A1E4();
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&oPos, &uiCount, TNULL, 0, 0xC8, 0, m_pUnk60->m_fUnk8C);
-
-    TUnk7F12A46CList oResults;
-    oResults.m_iCapacity = (TINT)uiCount;
-    if (uiCount > 0)
-        oResults.m_apItems = (ANTWorldEntity **)TMalloc(uiCount * 4, TNULL, TNULL, -1);
-    if ((TINT)uiCount > oResults.m_iCapacity) {
-        TINT iNewCount = (TINT)uiCount;
-        ANTWorldEntity **apNew = (ANTWorldEntity **)TMalloc(iNewCount * 4, TNULL, TNULL, -1);
-        TINT iCopy = oResults.m_iUsed < iNewCount ? oResults.m_iUsed : iNewCount;
-        for (TINT i = 0; i < iCopy; i++)
-            apNew[i] = oResults.m_apItems[i];
-        oResults.m_iCapacity = iNewCount;
-        if (oResults.m_apItems != TNULL)
-            TFree(oResults.m_apItems);
-        oResults.m_apItems = apNew;
+    AEntityHash *pSingleton = AEntityHash::ms_pSingleton;
+    AEntityHashResult *apFound;
+    {
+        TVector4 oPos = Unk7F12A1E4();
+        apFound = pSingleton->Unk7F075B94(&oPos, &uiCount, TNULL, 0, 0xC8, 0, m_pUnk60->m_fUnk8C);
     }
-    oResults.m_iUsed = (TINT)uiCount;
+
+    TArray<ANTWorldEntity *> oResults((TINT)uiCount, (TINT)uiCount);
+    oResults.SetNumElements((TINT)uiCount);
     for (TUINT32 i = 0; i < uiCount; i++)
-        oResults.m_apItems[i] = apFound[i].m_pEntity;
+        oResults[i] = apFound[i].m_pEntity;
 
     if (uiCount != 0) {
         TUnk7F12AA80 oCandidates;
-        TVector4 oArea;
         for (TUINT32 i = 0; i < uiCount; i++) {
-            ANTWorldEntity *pEntity = oResults.m_apItems[i];
-            TClass *pClass = static_cast<TObject *>(pEntity)->GetClass();
+            ANTWorldEntity *pEntity = oResults[i];
             if (pEntity->Unk7F084614() == 1
-                && (pClass->IsA(&AEnemy::ms_oClass) || pClass->IsA(&APlankton::ms_oClass)
-                    || pClass == &AJellyFish::ms_oClass)) {
-                oArea = Unk7F12A84C();
-                if (pEntity->Unk7F1B713C(&oArea) != 0) {
-                    ANTWorldEntity *pItem = pEntity;
-                    oCandidates.Unk7F12AA80(&pItem);
-                }
+                && ((static_cast<TObject *>(pEntity)->GetClass()->IsA(&AEnemy::ms_oClass)
+                         && !static_cast<TObject *>(pEntity)->GetClass()->IsA(&APlankton::ms_oClass))
+                    || static_cast<TObject *>(pEntity)->GetClass() == &AJellyFish::ms_oClass)) {
+                TVector4 oArea = Unk7F12A84C();
+                if (pEntity->Unk7F1B713C(&oArea) != 0)
+                    oCandidates.Unk7F12AA80(&oResults[i]);
             }
         }
 
@@ -275,13 +257,12 @@ void TUnk7F129738::Unk7F12A46C()
             ANTWorldEntity *pFoundEntity = Unk7F12A908(&oCandidates);
             if (pFoundEntity != TNULL) {
                 ANTWorldEntity *pEntity = pFoundEntity;
-                TClass *pClass = static_cast<TObject *>(pEntity)->GetClass();
-                if (pClass->IsA(&AEnemy::ms_oClass) == true) {
+                if (static_cast<TObject *>(pEntity)->GetClass()->IsA(&AEnemy::ms_oClass) == TTRUE) {
                     // AEnemy's ANTWorldEntity base is at +0x10.
                     static_cast<AEnemy *>(pEntity)->Unk7F0BFCB8(this);
                     m_iUnk70 = 1;
                 }
-                if (pClass->IsA(&AJellyFish::ms_oClass) == true) {
+                if (static_cast<TObject *>(pEntity)->GetClass()->IsA(&AJellyFish::ms_oClass) == TTRUE) {
                     static_cast<AJellyFish *>(pEntity)->Unk7F0D4E44(this);
                     m_iUnk70 = 1;
                 }
@@ -289,15 +270,11 @@ void TUnk7F129738::Unk7F12A46C()
         }
         oCandidates.Unk7F12AAA4();
     }
-    if (oResults.m_apItems != TNULL)
-        TFree(oResults.m_apItems);
 }
 
 TVector4 TUnk7F129738::Unk7F12A84C() const
 {
-    TVector4 vPos = Unk7F12A1E4();
-    TVector4 vOffset(0.0f, -0.5f, 1.0f, 0.0f);
-    return vPos + vOffset;
+    return Unk7F12A1E4() + TVector4(0.0f, -0.5f, 0.0f);
 }
 
 ANTWorldEntity *TUnk7F129738::Unk7F12A908(TUnk7F12AA80 *a_pList)

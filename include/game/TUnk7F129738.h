@@ -67,7 +67,7 @@ public:
 class TUnk7F12AA80 {
 public:
     TINT m_iCount;            // 0
-    ANTWorldEntity *m_apItems[24]; // 4
+    ANTWorldEntity *m_apItems[200]; // 4
 
     void Unk7F12AA80(ANTWorldEntity *const *a_ppItem);
     void Unk7F12AAA4();
