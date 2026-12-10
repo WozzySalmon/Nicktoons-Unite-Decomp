@@ -64,9 +64,10 @@ public:
 // The top of a TStack's items (an instance in game/AApplication.cpp).
 void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
-// TGUIScreen::OnButtonPress, called here without the actions argument.
+// A TGUIScreen function that maps a raw input event to its actions through
+// the GUI manager's action map and passes it to the top input manager.
 TBOOL Unk7F267400(TGUIScreen *a_pScreen, const TInputInterface::InputEvent *a_pEvent)
-    __asm__("OnButtonPress__10TGUIScreenPQ215TInputInterface10InputEventUi");
+    __asm__("fn_7F267400");
 
 // The pooled strings "ParkManager" and "Start" (game/Unk7F045B60.cpp).
 extern TPString8 lbl_80196D18;
