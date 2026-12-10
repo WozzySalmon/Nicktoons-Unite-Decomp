@@ -54,7 +54,6 @@ void APropSprinkler::Unk7F083FF4(const TMatrix44 &a_rcTransform)
 
     TVector4 vPos = *pPos + TVector4::VEC_NEGY * Unk7F084640()->y;
     m_pUnk20->m_vUnk10 = vPos;
-    m_pUnk20->m_vUnk20 = vPos;
 }
 
 void APropSprinkler::Unk7F084118(const TVector4 &a_rcPosition)
@@ -64,7 +63,6 @@ void APropSprinkler::Unk7F084118(const TVector4 &a_rcPosition)
 
     TVector4 vPos = *pPos + TVector4::VEC_NEGY * Unk7F084640()->y;
     m_pUnk20->m_vUnk10 = vPos;
-    m_pUnk20->m_vUnk20 = vPos;
 }
 
 void APropSprinkler::Unk7F082B04(const TVector4 &a_rcColour)
@@ -95,11 +93,9 @@ TBOOL Unk7F13839C(void *a_pCaller, void *a_pOwner, void *a_pData)
 TINT APropSprinkler::Unk7F1383BC(void *a_pUnk, TUnk7F19D954Data *a_pData)
 {
     TINT iCount = a_pData->GetCount();
-    TUnk7F19D954Entry *pEntry = &a_pData->m_aEntries[0];
-
-    for (TINT i = 0; i < iCount; i++, pEntry++) {
-        if (pEntry->m_iType == 2)
-            Unk7F138434(a_pUnk, pEntry->m_pBreakpoint);
+    for (TINT i = 0; i < iCount; i++) {
+        if (a_pData->m_aEntries[i].m_iType == 2)
+            Unk7F138434(a_pUnk, a_pData->m_aEntries[i].m_pBreakpoint);
     }
     return 1;
 }
