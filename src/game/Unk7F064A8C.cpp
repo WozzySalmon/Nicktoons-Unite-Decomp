@@ -427,16 +427,6 @@ TBOOL TUnk7F064C68::Unk7F064D8C(TINT a_iIndex, TModel *a_pModel)
     return bBuilt;
 }
 
-TUnk7F251EE0 *TUnk7F064C68::Unk7F067414()
-{
-    return &m_oUnk1C;
-}
-
-TModelCollisionData *TUnk7F064C68::Unk7F06741C()
-{
-    return &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-}
-
 // A reference count whose reader adds one (called by the section loops).
 struct TUnk7F064A34 {
     TINT Unk7F064A34() __asm__("Unk7F064A34__12TUnk7F064A34");
@@ -709,7 +699,7 @@ struct TUnk80195910Query {
     TINT m_iUnk88;
     TINT m_iUnk8C;
     TUINT8 m_aUnk90[4];
-    TINT m_iUnk94;           // 0x94: bytes of hits
+    TUINT m_iUnk94;          // 0x94: bytes of hits
     TUnk80195910Hit *m_pUnk98;
 };
 
@@ -801,9 +791,10 @@ TBOOL TUnk7F064C68::Unk7F065414(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
                                 TFLOAT *a_pfDistance, TINT a_iMask)
 {
     TMatrix44 oMatrix;
-    Unk7F067DE0Bone(a_pList, m_pUnk14->m_pCollisionMeshes[m_iUnk18].m_iBoneID, &oMatrix);
+    TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+    Unk7F067DE0Bone(a_pList, pCollision->m_iBoneID, &oMatrix);
     TVector4 vCentre = m_vUnk00;
-    TMatrix44::TransformVector(vCentre, oMatrix, vCentre);
+    oMatrix.TransformVector(vCentre);
     TFLOAT fNear;
     TFLOAT fFar;
     if (!TMath::RayVsCircle3D(*(TVector3 *)a_pStart, *(TVector3 *)a_pDirection, *(TVector3 *)&vCentre, m_fUnk10, fNear, fFar))
@@ -811,14 +802,22 @@ TBOOL TUnk7F064C68::Unk7F065414(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
     if (!(fNear <= *a_pfDistance))
         return TFALSE;
 
-    TBOOL bFound = TTRUE;
-    TFLOAT aRay[6] = {a_pStart->x, a_pStart->y, a_pStart->z, a_pDirection->x, a_pDirection->y, a_pDirection->z};
+    TBOOL bFound;
+    TFLOAT aRay[6];
+    aRay[0] = a_pStart->x;
+    aRay[1] = a_pStart->y;
+    aRay[2] = a_pStart->z;
+    aRay[3] = a_pDirection->x;
+    aRay[4] = a_pDirection->y;
+    aRay[5] = a_pDirection->z;
     TUnk80195910Query *pQuery = (TUnk80195910Query *)lbl_80195910;
     pQuery->m_iUnk88 = 1;
     pQuery->m_iUnk8C = 0;
-    pQuery->m_pUnk5C = (TUINT8 *)pQuery + 0x90;
     pQuery->m_fUnk84 = *a_pfDistance;
-    Unk7F2546E8(lbl_80195910, aRay, Unk7F067414(), &oMatrix, (TINT *)((TUINT8 *)lbl_80195910 + 0xA0));
+    pQuery->m_pUnk5C = (TUINT8 *)lbl_80195910 + 0x90;
+    bFound = TTRUE;
+    TUnk7F251EE0 *pMesh = Unk7F067414();
+    Unk7F2546E8(lbl_80195910, aRay, pMesh, &oMatrix, (TINT *)((TUINT8 *)lbl_80195910 + 0xA0));
     if (!(((TUnk80195910Query *)lbl_80195910)->m_iUnk0 & 4))
         bFound = TFALSE;
     if (bFound) {
@@ -827,11 +826,14 @@ TBOOL TUnk7F064C68::Unk7F065414(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
         TFLOAT fBest = *a_pfDistance;
         TINT iBest = -1;
         for (TINT k = 0; k < iHits; k++) {
-            TFLOAT fHit = ((TUnk80195910Query *)lbl_80195910)->m_pUnk98[k].m_fUnk4;
+            TUnk80195910Hit *pHit = &((TUnk80195910Query *)lbl_80195910)->m_pUnk98[k];
+            TFLOAT fHit = pHit->m_fUnk4;
             if (!(fHit >= fBest)) {
-                TINT iFace = ((TUnk80195910Query *)lbl_80195910)->m_pUnk98[k].m_iUnk0;
+                TINT iFace = pHit->m_iUnk0;
                 TINT iGroup = pGroupData->Unk7F2A4EE0(iFace);
-                TBOOL bMatch = (pGroupData->m_vecCollGroups[iGroup].uiUnk3 & a_iMask) != 0;
+                TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
+                TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
+                TBOOL bMatch = (pGroup->uiUnk3 & a_iMask) != 0;
                 if (bMatch) {
                     fBest = fHit;
                     iBest = iFace;
@@ -1257,6 +1259,16 @@ TBOOL Unk7F0672DC(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOA
     return iHits > 0;
 }
 
+TUnk7F251EE0 *TUnk7F064C68::Unk7F067414()
+{
+    return &m_oUnk1C;
+}
+
+TModelCollisionData *TUnk7F064C68::Unk7F06741C()
+{
+    return &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+}
+
 // The box tests build the box in the 0x110 member of the query object: its
 // flags at 0x110, and the faces it found behind a pointer at 0x120.
 
@@ -1268,8 +1280,8 @@ struct TUnk80195910Box {
 };
 
 struct TUnk80195910BoxData {
-    TFLOAT m_aCentre[3];
-    TFLOAT m_aExtents[3];
+    TVector3 m_vCentre;
+    TVector3 m_vExtents;
 };
 
 void Unk7F2468BC(void *a_pBox, void *a_pUnk, TUnk80195910BoxData *a_pData, TUnk7F251EE0 *a_pMesh) __asm__("fn_7F2468BC");
@@ -1280,8 +1292,6 @@ TBOOL TUnk7F064C68::Unk7F065F5C(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
     TUnk7F062DA0Filter *pFilter = (TUnk7F062DA0Filter *)a_pFilter;
     TVector4 vCentre;
     TVector4 vExtents;
-    TVector4 vNormal;
-    TVector4 vWorld;
     TMatrix44 oMatrix;
     Unk7F067DE0Bone(a_pList, m_pUnk14->m_pCollisionMeshes[m_iUnk18].m_iBoneID, &oMatrix);
     TMatrix44 oInverse = oMatrix;
@@ -1289,29 +1299,25 @@ TBOOL TUnk7F064C68::Unk7F065F5C(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
     TMatrix44::TransformVector(vCentre, oInverse, *a_pCentre);
     TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
     vExtents.Abs4();
-    ((TUnk80195910Box *)((TUINT8 *)lbl_80195910 + 0))->m_iUnk110 &= ~3;
+    lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
     TUnk80195910BoxData oData;
-    oData.m_aCentre[0] = vCentre.x;
-    oData.m_aCentre[1] = vCentre.y;
-    oData.m_aCentre[2] = vCentre.z;
-    oData.m_aExtents[0] = vExtents.x;
-    oData.m_aExtents[1] = vExtents.y;
-    oData.m_aExtents[2] = vExtents.z;
-    Unk7F2468BC((TUINT8 *)lbl_80195910 + 0x110, (TUINT8 *)lbl_80195910 + 0x198, &oData, Unk7F067414());
-    TUnk80195910Box *pBox = (TUnk80195910Box *)lbl_80195910;
-    if (!(pBox->m_iUnk110 & 4))
+    oData.m_vCentre = vCentre.AsVector3();
+    oData.m_vExtents = vExtents.AsVector3();
+    TUnk7F251EE0 *pMesh = Unk7F067414();
+    Unk7F2468BC(&lbl_80195910->m_oUnk110, &lbl_80195910->m_oUnk198, &oData, pMesh);
+    TUnk7F246828 *pBox = &lbl_80195910->m_oUnk110;
+    if (!pBox->GetContactStatus())
         return TFALSE;
     TINT iHits = 0;
-    TINT iCount = 0;
-    if (pBox->m_pUnk120)
-        iCount = pBox->m_pUnk120->m_iCount;
-    TINT *pFaces = TNULL;
-    if (((TUnk80195910Box *)lbl_80195910)->m_pUnk120)
-        pFaces = ((TUnk80195910Box *)lbl_80195910)->m_pUnk120->m_pItems;
+    TINT iCount = pBox->GetNbTouchedPrimitives();
+    const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
+    TVector4 vWorld;
+    TVector4 vUnused; // a 16-byte local the original never touches
+    TVector4 vNormal;
     for (TINT i = 0; i < iCount; i++) {
-        TINT iFace = *pFaces++;
         void *apVertices[3];
+        TINT iFace = *pFaces++;
         pCollision->Unk7F2A4F5C(iFace, apVertices);
         Unk7F291824(&vNormal, apVertices);
         if (pFilter) {
@@ -1321,7 +1327,9 @@ TBOOL TUnk7F064C68::Unk7F065F5C(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
                 continue;
         }
         TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
-        if (pCollision->m_vecCollGroups[iGroup].uiUnk3 & a_iMask)
+        TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
+        TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
+        if (pGroup->uiUnk3 & a_iMask)
             iHits++;
     }
     return iHits > 0;
@@ -1344,32 +1352,29 @@ void TUnk7F064C68::Unk7F065CCC(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVect
     ((TUnk80195910Box *)lbl_80195910)->m_iUnk110 &= ~3;
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
     TUnk80195910BoxData oData;
-    oData.m_aCentre[0] = vCentre.x;
-    oData.m_aCentre[1] = vCentre.y;
-    oData.m_aCentre[2] = vCentre.z;
-    oData.m_aExtents[0] = vExtents.x;
-    oData.m_aExtents[1] = vExtents.y;
-    oData.m_aExtents[2] = vExtents.z;
-    Unk7F2468BC((TUINT8 *)lbl_80195910 + 0x110, (TUINT8 *)lbl_80195910 + 0x198, &oData, Unk7F067414());
-    TUnk80195910Box *pBox = (TUnk80195910Box *)lbl_80195910;
-    if (!(pBox->m_iUnk110 & 4))
+    oData.m_vCentre = vCentre.AsVector3();
+    oData.m_vExtents = vExtents.AsVector3();
+    TUnk7F251EE0 *pMesh = Unk7F067414();
+    Unk7F2468BC(&lbl_80195910->m_oUnk110, &lbl_80195910->m_oUnk198, &oData, pMesh);
+    TUnk7F246828 *pBox = &lbl_80195910->m_oUnk110;
+    if (!pBox->GetContactStatus())
         return;
-    TINT iCount = 0;
-    if (pBox->m_pUnk120)
-        iCount = pBox->m_pUnk120->m_iCount;
-    TINT *pFaces = TNULL;
-    if (((TUnk80195910Box *)lbl_80195910)->m_pUnk120)
-        pFaces = ((TUnk80195910Box *)lbl_80195910)->m_pUnk120->m_pItems;
+    TINT iCount = pBox->GetNbTouchedPrimitives();
+    const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
+    TVector4 vWorld;
+    TVector4 vUnused; // a 16-byte local the original never touches
+    TVector4 vNormal;
     for (TINT i = 0; i < iCount; i++) {
         TINT iFace = *pFaces++;
         TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
-        if (pCollision->m_vecCollGroups[iGroup].uiUnk3 & a_iMask) {
+        TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
+        TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
+        if (pGroup->uiUnk3 & a_iMask) {
             TUnk7F0672DCTriangle *pTriangle = Unk7F0627AC(a_pPool, 0);
             if (!pTriangle)
                 return;
             void *apVertices[3];
             pCollision->Unk7F2A4F5C(iFace, apVertices);
-            TVector4 vNormal;
             Unk7F291824(&vNormal, apVertices);
             TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[0], oMatrix, *(TVector3 *)apVertices[0]);
             TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[1], oMatrix, *(TVector3 *)apVertices[1]);
