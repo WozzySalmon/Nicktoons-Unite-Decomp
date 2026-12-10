@@ -20134,6 +20134,23 @@ copies differ and are not merged (75-85 instructions).
   were first needed. Explicit instantiations (`template void ...;`) don't
   move them; explicit specializations would, but most of these members are
   already used by header inlines before this point.
+- Follow-up: the "definitions written in this file" are most likely
+  template instances too (the record stack's `PopBack`/`Clear` turned out
+  to be, see game/TUnk7F05A498.cpp). With every copy an instance, the
+  original order is exactly the order of the `OfferTemplateInstances`
+  functions: Clear<TString8>, Clear<TUnk7F05A510 *>, the four
+  T2DList<ASoundCommand> members, Clear<ASoundSample>, fn_7F0061DC,
+  fn_7F0061FC, Size<AAnimationBreakpoint *>, fn_7F00620C, fn_7F006228,
+  the T2Vector Size, fn_7F006238, fn_7F006248, Size<TRef<AModelInstance>>,
+  fn_7F006264, the stack's PopBack and Clear, fn_7F0062E4. Tried: offering
+  the stack's two instead of defining them puts them in place; moving
+  `#include "game/ASoundManager.h"` down to the sound offers (nothing above
+  uses it) moves Clear<TString8>/Clear<TUnk7F05A510 *> in front, but
+  ASoundManager.h's inlines still need Clear<ASoundSample>, Size and Begin
+  before Front. Still to do: make fn_7F0061DC/61FC (TModel.h), 620C/6228
+  (TUnk7F0247A4.h), 6238/6248 (TUnk7F02F0BCArray.h), 6264
+  (TUnk7F1ACA78.h) and 62E4 (T2RedBlackTree.h) template instances, and
+  find what in ASoundManager.h uses the sound instances early.
 - `game/APropTramp.cpp`, `Unk7F13D4A4`: the original calls the parent's
   slot 81 (`AWorldPropAnimated::Unk7F13D4A4`) without setting r7, the fourth
   argument (r7 still holds the matrix-copy pointer), while
