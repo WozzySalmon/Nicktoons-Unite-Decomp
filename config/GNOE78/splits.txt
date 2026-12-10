@@ -3403,8 +3403,16 @@ game/AShieldDanny.cpp:
 	.rodata     start:0x8009DA20 end:0x8009DDB0
 	.bss        start:0x8012D0F4 end:0x8012D124
 
+game/TUnk7F1F0768.cpp:
+	.vmtext     start:0x7F1F0768 end:0x7F1F0CBC
+	.rodata     start:0x8009DDB0 end:0x8009DDF0
+
+game/TUnk7F1F0CBC.cpp:
+	.vmtext     start:0x7F1F0CBC end:0x7F1F0D68
+	.rodata     start:0x8009DDF0 end:0x8009DE50
+
 game/AShieldBob.cpp:
-	.vmtext     start:0x7F1F0768 end:0x7F1F1AF4
+	.vmtext     start:0x7F1F0D68 end:0x7F1F1AF4
 	.ctors      start:0x7F314FB4 end:0x7F314FB8
 	.dtors      start:0x7F315868 end:0x7F31586C
 	.rodata     start:0x8009DE50 end:0x8009E250

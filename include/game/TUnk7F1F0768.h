@@ -8,7 +8,7 @@
 #include "toshi/TVector4.h"
 
 // The small "fx_dpshieldghost" effect (8 bytes) the Danny shield keeps three
-// of at 0x180. Its functions are in the AShieldBob unit; the names are the
+// of at 0x180. Its functions are in TUnk7F1F0768.cpp; the names are the
 // addresses because no Toshi decomp has them. The model is counted.
 class TUnk7F1F0768 {
 public:

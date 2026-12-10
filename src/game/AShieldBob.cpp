@@ -1,7 +1,6 @@
-// Unit 0x7F1F0768-0x7F1F1AF4: the helper objects shared by the shields
-// and AShieldBob. The ghost model helper's and the impact effect's strings,
-// constants and vtable are in the preceding unit's .rodata; the arrays below
-// refer to them by their original names.
+// Unit 0x7F1F0D68-0x7F1F1AF4: AShieldBob (include/game/AShieldBob.h). The
+// shields' helper objects before it are their own units (TUnk7F1F0768.cpp,
+// TUnk7F1F0CBC.cpp), each with its own "bad_alloc".
 #include <new>
 #include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
 #include "toshi/TTextureFactory.h"
@@ -22,101 +21,6 @@ extern TFLOAT Unk7F1EDE8C(TUnk7F1ED53C *a_pUnk) __asm__("fn_7F1EDE8C");
 extern TPString8 lbl_80196EA4 __asm__("lbl_80196EA4");
 extern TPString8 lbl_801971FC __asm__("lbl_801971FC");
 extern TPString8 lbl_80197024 __asm__("lbl_80197024");
-
-// Arrays, rather than scalar objects: GCC then reads their addresses with
-// lis/addi, as the original does for its anonymous constants and strings.
-
-TUnk7F1F0768::TUnk7F1F0768()
-    : m_fUnk4(0.0f)
-{
-    TUnk7F05EF50 *pMgr = lbl_801958A0;
-    {
-        TString8 sName("fx_dpshieldghost");
-        m_pModel0 = pMgr->Unk7F05F25C(sName);
-    }
-    m_pModel0->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_pModel0->Unk7F05C010(0);
-    m_pModel0->Unk7F05C808();
-}
-
-TUnk7F1F0768::~TUnk7F1F0768()
-{
-    AModelInstance *pModel = m_pModel0;
-    if (pModel != TNULL) {
-        m_pModel0 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
-    }
-}
-
-void TUnk7F1F0768::Unk7F1F0978(const TString8 &a_rName)
-{
-    AModelInstance *pModel = m_pModel0;
-    if (pModel != TNULL) {
-        m_pModel0 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
-    }
-    m_pModel0 = lbl_801958A0->Unk7F05F25C(a_rName);
-    m_pModel0->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_pModel0->Unk7F05C010(0);
-    m_pModel0->Unk7F05C808();
-}
-
-void TUnk7F1F0768::Unk7F1F0AB0(const TMatrix44 &a_rcMatrix, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
-{
-    m_pModel0->Unk7F05BBDC(a_rcMatrix);
-    m_fUnk4 = a_fUnk1 * 1.6f;
-    TVector4 v(a_fUnk2, a_fUnk2, a_fUnk2, 1.0f);
-    m_pModel0->m_vUnk20 = v;
-}
-
-void TUnk7F1F0768::Unk7F1F0B4C(const TVector4 &a_rcVec)
-{
-    m_pModel0->Unk7F05BEC0(a_rcVec);
-    m_pModel0->Unk7F05C5A0(Unk7F1F0C58());
-    m_pModel0->Unk7F05C010(1);
-}
-
-void TUnk7F1F0768::Unk7F1F0B9C()
-{
-    m_pModel0->Unk7F05C010(0);
-}
-
-void TUnk7F1F0768::Unk7F1F0BC4(TFLOAT a_fUnk)
-{
-    m_fUnk4 += a_fUnk;
-    if (!(m_fUnk4 < 1.6f))
-        m_fUnk4 -= 1.6f;
-    m_pModel0->Unk7F05C5A0(Unk7F1F0C58());
-    TMatrix44 matrix;
-    m_pModel0->Unk7F05BDBC(matrix);
-    matrix.Unk7F293218(lbl_801984CC * a_fUnk);
-    m_pModel0->Unk7F05BBDC(matrix);
-}
-TFLOAT TUnk7F1F0768::Unk7F1F0C58()
-{
-    TFLOAT fResult;
-    if (!(m_fUnk4 > 0.8f))
-        fResult = m_fUnk4 * 0.85f;
-    else
-        fResult = (1.6f - m_fUnk4) * 0.85f;
-    return fResult;
-}
-
-void TUnk7F1F0768::Unk7F1F0C98(const TVector4 &a_rcVec)
-{
-    m_pModel0->Unk7F05BEC0(a_rcVec);
-}
-
-
-TUnk7F1F0CBC::TUnk7F1F0CBC(TFLOAT a_fUnk)
-    : TUnk7F1ED53C(TString8("fx_dpshieldimpact"), a_fUnk)
-{
-    m_iUnkC = 0x44;
-}
-
-TUnk7F1F0CBC::~TUnk7F1F0CBC()
-{
-}
 
 TDEFINE_CLASS_NORUNTIME(AShieldBob, AShield, 0x10000, 1);
 
