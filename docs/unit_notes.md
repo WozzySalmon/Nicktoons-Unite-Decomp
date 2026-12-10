@@ -20132,3 +20132,9 @@ copies differ and are not merged (75-85 instructions).
   were first needed. Explicit instantiations (`template void ...;`) don't
   move them; explicit specializations would, but most of these members are
   already used by header inlines before this point.
+- `game/APropTramp.cpp`, `Unk7F13D4A4`: the original calls the parent's
+  slot 81 (`AWorldPropAnimated::Unk7F13D4A4`) without setting r7, the fourth
+  argument (r7 still holds the matrix-copy pointer), while
+  APropPickupable's override passes a fourth argument to the same function.
+  A DeepSeek patch matched it by calling the parent through a free-function
+  alias with three parameters; that was rejected. No natural C++ found yet.
