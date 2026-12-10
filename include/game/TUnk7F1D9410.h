@@ -209,9 +209,9 @@ public:
     ~TUnk7F1DDAA8Aim();
     void Unk7F1DDB58(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
-    void Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget) __asm__("fn_7F1DDF50");
+    void Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget);
     void Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime) __asm__("fn_7F1DE254");
-    void Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime) __asm__("fn_7F1DE668");
+    void Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
     void Unk7F1DE964();
     TBOOL IsAiming() const { return m_iUnk6C != 0; }
 
