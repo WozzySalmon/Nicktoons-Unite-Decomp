@@ -2,6 +2,7 @@
 // (include/game/APropPlayerTeleport.h).
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ADanny.h"
 #include "game/APropPlayerTeleport.h"
@@ -14,14 +15,6 @@
 #include "toshi/TPString8.h"
 
 extern const TINT lbl_80197CFC;
-
-// The four respawn offsets, one for each player (Unk7F13226C).
-static const TFLOAT APropPlayerTeleport_aOffsets[4][4] __asm__("lbl_80076CB0") = {
-    { -0.5f, 0.0f, 0.0f, 1.0f },
-    { 0.5f, 0.0f, 0.0f, 1.0f },
-    { 0.0f, 0.0f, -0.5f, 1.0f },
-    { 0.0f, 0.0f, 0.5f, 1.0f },
-};
 
 typedef T2Vector<TUnk7F132398Entry, 8> APropPlayerTeleportList;
 
@@ -98,7 +91,15 @@ void APropPlayerTeleport::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
 TVector4 APropPlayerTeleport::Unk7F13226C(TINT a_iIndex) const
 {
-    const TVector4 *pOffset = (const TVector4 *)APropPlayerTeleport_aOffsets[a_iIndex];
+    // The four respawn offsets, one for each player, read as TVector4s (the
+    // original's TVector4 is 16-aligned).
+    static const TFLOAT s_aOffsets[4][4] __attribute__((aligned(16))) = {
+        { -0.5f, 0.0f, 0.0f, 1.0f },
+        { 0.5f, 0.0f, 0.0f, 1.0f },
+        { 0.0f, 0.0f, -0.5f, 1.0f },
+        { 0.0f, 0.0f, 0.5f, 1.0f },
+    };
+    const TVector4 *pOffset = (const TVector4 *)s_aOffsets[a_iIndex];
     return *pOffset + m_vUnkD0;
 }
 
