@@ -8,6 +8,18 @@
 // (0x9C) that holds the position. The code is in game/Unk7F21863C.cpp.
 class TUnk7F2AE338;
 class TUnk7F2AECAC;
+
+// The look of a TUnk7F21A4EC (its constructor's a_ppNames): the texture
+// section names of the frame's four edges and four corners, the cells of
+// its 3x3 grid they go in, and the side pieces' offset.
+struct TUnk7F21A4ECStyle {
+    const TCHAR *m_apszNames[8];  // 0x00
+    TINT m_aiCells[8];            // 0x20
+    TINT m_iUnk40;                // 0x40
+    TFLOAT m_fUnk44;              // 0x44
+    TINT m_iUnk48;                // 0x48
+};
+
 class TUnk7F21A4EC : public TUnkGUIElement {
 public:
     TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,

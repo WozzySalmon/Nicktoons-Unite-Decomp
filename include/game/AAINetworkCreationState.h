@@ -14,6 +14,9 @@ class AAINode;
 class AAILink;
 class ANTWorldEntity;
 
+// The debug buttons' frame style (game/TUnk7F203068.cpp).
+extern const TUnk7F21A4ECStyle g_oDebugButtonStyle __asm__("lbl_800A3048");
+
 // The debug button of the AI network editor (0xDC bytes, code in
 // game/TUnk7F203068.cpp): a GUI element with a
 // label and a callback that it calls when it is clicked. Only the editor
@@ -22,7 +25,7 @@ class TUnk7F203068 : public TUnk7F21A4EC {
 public:
     typedef void (*t_Callback)(TUnk7F203068 *a_pButton, void *a_pUserData);
 
-    // a_pStyle is a table in .rodata (lbl_800A3048), a_pFont the debug font.
+    // a_pStyle is g_oDebugButtonStyle, a_pFont the debug font.
     TUnk7F203068(const void *a_pStyle, void *a_pFont);
     virtual ~TUnk7F203068();
     // Slot 1: follows the mouse and calls the callback.
@@ -30,11 +33,7 @@ public:
 
     void SetText(const TWCHAR *a_wszText);
     void SetVisible(TBOOL a_bVisible);
-    void SetCallback(t_Callback a_pfnCallback, void *a_pUserData)
-    {
-        m_pUserData = a_pUserData;
-        m_pfnCallback = a_pfnCallback;
-    }
+    void SetCallback(t_Callback a_pfnCallback, void *a_pUserData) TSTRIPPED;
 
     TUnk7F2AE940 *m_pText;      // 0xB4
     t_Callback m_pfnCallback;   // 0xB8
@@ -45,6 +44,12 @@ public:
     TBOOL m_bUnkD4;             // 0xD4
     TBOOL m_bPressed;           // 0xD8: the pointer holds the button down
 };
+
+inline void TUnk7F203068::SetCallback(t_Callback a_pfnCallback, void *a_pUserData)
+{
+    m_pUserData = a_pUserData;
+    m_pfnCallback = a_pfnCallback;
+}
 
 // The AI network editor, a game state with a free camera and 18 debug
 // buttons. The pointer selects and drags the nodes of the AI network

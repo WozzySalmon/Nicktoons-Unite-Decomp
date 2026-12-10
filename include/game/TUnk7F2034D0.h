@@ -2,7 +2,7 @@
 #define GAME_TUNK7F2034D0_H
 
 #include "game/TUnkGUIElement.h"
-#include "game/TUnk7F20EFA4.h"
+#include "game/TUnk7F2103A4.h"
 #include "game/TUnk7F203B2C.h"
 #include "toshi/T2Vector.h"
 

@@ -1,60 +1,8 @@
 // Unit 0x7F2107E0-0x7F211480: TUnk7F2107E0.
 #include <new>
-#include "toshi/TMemory.h"
-#include "toshi/TUtil.h"
-#include "toshi/TColor.h"
+#include "toshi/TRenderName.h"
 #include "game/ALoadingScreenState.h"
-#include "game/TUnk7F202744.h"
-#include "game/TUnk7F2029D8.h"
-#include "game/TUnk7F219FDC.h"
-#include "game/TUnk7F20E260.h"
-#include "game/TUnk7F20E4B0.h"
-#include "game/TUnk7F203F38.h"
-#include "game/TUnk7F204B5C.h"
-#include "game/TUnk7F204C60.h"
-#include "game/TUnk7F20A894.h"
-#include "game/TUnk7F20B2E8.h"
-#include "game/TUnk7F20C4B8.h"
-#include "game/TUnk7F20B0CC.h"
-#include "game/TUnk7F20CD9C.h"
-#include "game/TUnk7F204E20.h"
-#include "game/TUnk7F20E668.h"
-#include "game/TUnk7F203B2C.h"
 #include "game/TUnk7F20EFA4.h"
-#include "game/TUnk7F2034D0.h"
-#include "game/TUnk7F20BF94.h"
-#include "game/ARandom.h"
-#include "game/TUnk7F21171C.h"
-#include "game/TUnk7F2132F0.h"
-#include "toshi/TStringManager.h"
-#include "game/TUnk80195C40.h"
-#include "game/AInputMapManager.h"
-#include "game/AApplication.h"
-#include "game/AGameState.h"
-#include "game/ASoundManager.h"
-#include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
-#include "game/TUnk7F215A70.h"
-#include "game/T2GUITextureSectionManager.h"
-#include "game/ANickToonsWorldState.h"
-#include "game/AAINetworkCreationState.h"
-#include "toshi/TMath.h"
-#include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
-#include "toshi/T2Locale.h"
-#include "game/TUnk80195DE0.h"
-#include "game/APlayerEntity.h"
-#include "game/TUnk80195D1C.h"
-#include "game/TUnk7F20D7D0.h"
-#include "game/TUnk80195D0C.h"
-#include "toshi/PPropertyReader.h"
-#include "game/TUnk7F21A4EC.h"
-#include "game/AGUISystem.h"
-#include "toshi/TGUIScreen.h"
-#include "toshi/TInputDeviceMouse.h"
-#include "toshi/TInputInterface.h"
-#include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
 
 // ---- TUnk7F2107E0: an on/off menu entry ----
 
@@ -69,6 +17,7 @@ TUnk7F2107E0::TUnk7F2107E0()
     m_iValue = 0;
     m_iUnk80 = 0;
 }
+
 
 TUnk7F2107E0::~TUnk7F2107E0()
 {
@@ -104,93 +53,6 @@ TUnk7F2107E0::~TUnk7F2107E0()
     }
 }
 
-void TUnk7F2107E0::Unk11()
-{
-    TUnk7F211480::Unk11();
-    TUnkGUIElement *pPicture = m_pUnk64;
-    pPicture->RemoveFromParent();
-    AddChildTail(m_pUnk64);
-    m_iUnk80 = 1;
-    m_pUnk6C->Unk11();
-    if (m_iValue == 0) {
-        m_pUnk70->Unk7F211A80(1);
-        m_pUnk70->Unk11();
-        m_pUnk74->Unk12();
-    } else if (m_iValue == 1) {
-        m_pUnk74->Unk7F211A80(1);
-        m_pUnk70->Unk12();
-        m_pUnk74->Unk11();
-    }
-}
-
-void TUnk7F2107E0::Unk12()
-{
-    TUnk7F211480::Unk12();
-    m_iUnk80 = 0;
-    m_pUnk6C->Unk12();
-    m_pUnk70->Unk12();
-    m_pUnk74->Unk12();
-}
-
-void TUnk7F2107E0::SetEnabled(TBOOL a_bEnabled)
-{
-    TUnk7F211480::SetEnabled(a_bEnabled);
-    if (a_bEnabled == 1) {
-        m_pUnk6C->SetEnabled(1);
-        m_pUnk70->SetEnabled(1);
-        m_pUnk74->SetEnabled(0);
-    } else {
-        m_pUnk6C->SetEnabled(0);
-        m_pUnk70->SetEnabled(0);
-        m_pUnk74->SetEnabled(0);
-    }
-}
-
-void TUnk7F2107E0::Render()
-{
-    TUnk7F211480::Render();
-}
-
-TFLOAT TUnk7F2107E0::Unk17()
-{
-    return m_fUnk78;
-}
-
-TFLOAT TUnk7F2107E0::Unk18()
-{
-    return m_fUnk78;
-}
-
-// The size of the entry is the size of its first element.
-void TUnk7F2107E0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
-{
-    m_pUnk64->GetDimensions(a_rfWidth, a_rfHeight);
-}
-
-void TUnk7F2107E0::Unk13(TFLOAT a_fUnk)
-{
-    TUnk7F211480::Unk13(a_fUnk);
-}
-
-// Inputs 4 and 8 flip the value.
-TINT TUnk7F2107E0::Unk14(const TUINT32 *a_puiFlags)
-{
-    switch (*a_puiFlags) {
-    case 4:
-        if (m_iValue == 0)
-            Unk7F21130C(1, 1);
-        else if (m_iValue == 1)
-            Unk7F21130C(0, 1);
-        break;
-    case 8:
-        if (m_iValue == 1)
-            Unk7F21130C(0, 1);
-        else if (m_iValue == 0)
-            Unk7F21130C(1, 1);
-        break;
-    }
-    return TUnk7F211480::Unk14(a_puiFlags);
-}
 
 void TUnk7F2107E0::Unk7F2109F4(const TUnk7F20F818 &a_rEntry)
 {
@@ -274,6 +136,104 @@ void TUnk7F2107E0::Unk7F2109F4(const TUnk7F20F818 &a_rEntry)
     Unk7F21130C(a_rEntry.m_iUnk2C, 0);
     m_pUnk6C->SetEnabled(TTRUE);
 }
+
+
+void TUnk7F2107E0::Unk11()
+{
+    TUnk7F211480::Unk11();
+    TUnkGUIElement *pPicture = m_pUnk64;
+    pPicture->RemoveFromParent();
+    AddChildTail(m_pUnk64);
+    m_iUnk80 = 1;
+    m_pUnk6C->Unk11();
+    if (m_iValue == 0) {
+        m_pUnk70->Unk7F211A80(1);
+        m_pUnk70->Unk11();
+        m_pUnk74->Unk12();
+    } else if (m_iValue == 1) {
+        m_pUnk74->Unk7F211A80(1);
+        m_pUnk70->Unk12();
+        m_pUnk74->Unk11();
+    }
+}
+
+
+void TUnk7F2107E0::Unk12()
+{
+    TUnk7F211480::Unk12();
+    m_iUnk80 = 0;
+    m_pUnk6C->Unk12();
+    m_pUnk70->Unk12();
+    m_pUnk74->Unk12();
+}
+
+
+void TUnk7F2107E0::SetEnabled(TBOOL a_bEnabled)
+{
+    TUnk7F211480::SetEnabled(a_bEnabled);
+    if (a_bEnabled == 1) {
+        m_pUnk6C->SetEnabled(1);
+        m_pUnk70->SetEnabled(1);
+        m_pUnk74->SetEnabled(0);
+    } else {
+        m_pUnk6C->SetEnabled(0);
+        m_pUnk70->SetEnabled(0);
+        m_pUnk74->SetEnabled(0);
+    }
+}
+
+
+void TUnk7F2107E0::Render()
+{
+    TUnk7F211480::Render();
+}
+
+
+TFLOAT TUnk7F2107E0::Unk17()
+{
+    return m_fUnk78;
+}
+
+
+TFLOAT TUnk7F2107E0::Unk18()
+{
+    return m_fUnk78;
+}
+
+
+// The size of the entry is the size of its first element.
+void TUnk7F2107E0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_pUnk64->GetDimensions(a_rfWidth, a_rfHeight);
+}
+
+
+void TUnk7F2107E0::Unk13(TFLOAT a_fUnk)
+{
+    TUnk7F211480::Unk13(a_fUnk);
+}
+
+
+// Inputs 4 and 8 flip the value.
+TINT TUnk7F2107E0::Unk14(const TUINT32 *a_puiFlags)
+{
+    switch (*a_puiFlags) {
+    case 4:
+        if (m_iValue == 0)
+            Unk7F21130C(1, 1);
+        else if (m_iValue == 1)
+            Unk7F21130C(0, 1);
+        break;
+    case 8:
+        if (m_iValue == 1)
+            Unk7F21130C(0, 1);
+        else if (m_iValue == 0)
+            Unk7F21130C(1, 1);
+        break;
+    }
+    return TUnk7F211480::Unk14(a_puiFlags);
+}
+
 
 void TUnk7F2107E0::Unk7F21130C(TINT a_iValue, TINT a_iUnk)
 {

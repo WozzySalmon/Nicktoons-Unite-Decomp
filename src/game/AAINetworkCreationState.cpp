@@ -28,8 +28,6 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
 
-// The style of the buttons (in .rodata, with the GUI code).
-extern const TUINT32 lbl_800A3048[];
 extern T2GlobalAllocator lbl_80197624;
 void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
@@ -123,7 +121,7 @@ void AAINetworkCreationState::CreateButtons()
     TFLOAT fY = 0.0f;
     TFLOAT fMaxWidth = 0.0f;
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
-        m_apButtons[i] = new TUnk7F203068(lbl_800A3048, TUnk801956D0::ms_pSingleton);
+        m_apButtons[i] = new TUnk7F203068(&g_oDebugButtonStyle, TUnk801956D0::ms_pSingleton);
         m_apButtons[i]->SetVisible(TTRUE);
         m_apButtons[i]->SetText(s_aButtons[i].wszText);
         m_apButtons[i]->SetCallback((TUnk7F203068::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);

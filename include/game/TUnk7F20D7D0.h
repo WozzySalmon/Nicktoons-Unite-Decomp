@@ -21,6 +21,9 @@ public:
     virtual void Unk13();
     // The choice made (0 none yet).
     virtual TINT Unk14();
+    // A stand-in for the constructor the original linker removed: its
+    // 1.0f, 0.0f, -5.0f and 5.0f are the first constants in the .rodata.
+    static TFLOAT UnkStripped(TFLOAT a_fValue, TFLOAT a_fOther) TSTRIPPED;
 
     TINT m_iUnk4C;             // 0x4C: 1 while waiting
     TINT m_iUnk50;             // 0x50: the choice

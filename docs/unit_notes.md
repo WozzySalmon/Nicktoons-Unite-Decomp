@@ -20231,5 +20231,24 @@ copies differ and are not merged (75-85 instructions).
   declared in TUnk80195DE0.h) are in TUnk80195DE0.cpp.
 - TUnk7F20E4B0's in-class `GetText` gave TUnk7F20E4B0.cpp an out-of-line
   copy: it is `TSTRIPPED` and defined `inline` after the class now.
-- Linked: TUnk7F204B5C, TUnk7F204C60, TUnk7F20B0CC, TUnk7F20E260,
-  TUnk7F20E4B0.
+- Linked: TUnk7F202744, TUnk7F203068, TUnk7F2034D0, TUnk7F204B5C,
+  TUnk7F204C60, TUnk7F20B0CC, TUnk7F20BF94, TUnk7F20D7D0, TUnk7F20E260,
+  TUnk7F20E4B0, TUnk7F2107E0, TUnk7F211480, TUnk7F213EE8 (every piece whose
+  functions all verify). The others have functions that differ.
+- `TUnk7F203068::SetCallback` is `TSTRIPPED` + `inline` after the class for
+  the same reason as `GetText`.
+- TUnk7F203068.cpp defines the debug buttons' frame style
+  `g_oDebugButtonStyle` (`lbl_800A3048`, read by AAINetworkCreationState):
+  a `TUnk7F21A4ECStyle` (TUnk7F21A4EC.h) of eight part names, their cells
+  in the 3x3 grid, and three zero fields (0x44 is the side pieces' offset).
+- TUnk7F2034D0.cpp: the text records `g_aMenuText0`-`5` and `g_aMenuTexts`
+  are `extern const` (written before `Init`'s 0.0f, as in the original;
+  `static` ones come after the vtable, static locals after the 0.0f).
+  `TUnk7F2103A4`/`TUnk7F2103A4Line` moved to their own header
+  TUnk7F2103A4.h, so TUnk7F2034D0.h no longer brings TUnk7F20EFA4.h's
+  `L""`.
+- TUnk7F20D7D0's constructor was removed by the original linker; a
+  `TSTRIPPED` stand-in (`UnkStripped`) supplies its 1.0f, 0.0f, -5.0f and
+  5.0f.
+- TUnk7F202744 and TUnk7F211480 include the headers they need instead of
+  TUnk7F20EFA4.h (its `L""` isn't in their `.rodata`).

@@ -1,60 +1,11 @@
 // Unit 0x7F213E64-0x7F214FF0: TUnk7F213EE8.
 #include <new>
-#include "toshi/TMemory.h"
-#include "toshi/TUtil.h"
-#include "toshi/TColor.h"
+#include "toshi/TRenderName.h"
 #include "game/ALoadingScreenState.h"
-#include "game/TUnk7F202744.h"
-#include "game/TUnk7F2029D8.h"
-#include "game/TUnk7F219FDC.h"
-#include "game/TUnk7F20E260.h"
-#include "game/TUnk7F20E4B0.h"
-#include "game/TUnk7F203F38.h"
-#include "game/TUnk7F204B5C.h"
-#include "game/TUnk7F204C60.h"
-#include "game/TUnk7F20A894.h"
-#include "game/TUnk7F20B2E8.h"
-#include "game/TUnk7F20C4B8.h"
-#include "game/TUnk7F20B0CC.h"
-#include "game/TUnk7F20CD9C.h"
-#include "game/TUnk7F204E20.h"
-#include "game/TUnk7F20E668.h"
-#include "game/TUnk7F203B2C.h"
 #include "game/TUnk7F20EFA4.h"
-#include "game/TUnk7F2034D0.h"
-#include "game/TUnk7F20BF94.h"
-#include "game/ARandom.h"
-#include "game/TUnk7F21171C.h"
 #include "game/TUnk7F2132F0.h"
-#include "toshi/TStringManager.h"
-#include "game/TUnk80195C40.h"
-#include "game/AInputMapManager.h"
-#include "game/AApplication.h"
-#include "game/AGameState.h"
-#include "game/ASoundManager.h"
-#include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
-#include "game/TUnk7F215A70.h"
-#include "game/T2GUITextureSectionManager.h"
-#include "game/ANickToonsWorldState.h"
-#include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
-#include "toshi/TVector2.h"
-#include "game/TUnk801956C0.h"
-#include "toshi/T2Locale.h"
-#include "game/TUnk80195DE0.h"
-#include "game/APlayerEntity.h"
-#include "game/TUnk80195D1C.h"
-#include "game/TUnk7F20D7D0.h"
-#include "game/TUnk80195D0C.h"
 #include "toshi/PPropertyReader.h"
-#include "game/TUnk7F21A4EC.h"
-#include "game/AGUISystem.h"
-#include "toshi/TGUIScreen.h"
-#include "toshi/TInputDeviceMouse.h"
-#include "toshi/TInputInterface.h"
-#include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
 
 TUnk7F213EE8::TUnk7F213EE8()
 {
@@ -74,6 +25,7 @@ TUnk7F213EE8::TUnk7F213EE8()
     m_fUnk98 = 0.0f;
     m_fValue = 0.0f;
 }
+
 
 TUnk7F213EE8::~TUnk7F213EE8()
 {
@@ -139,6 +91,7 @@ TUnk7F213EE8::~TUnk7F213EE8()
     }
     TFree(m_pUnkB4);
 }
+
 
 void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
 {
@@ -278,15 +231,6 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
     Unk12();
 }
 
-void TUnk7F213EE8::Render() { TUnk7F211480::Render(); }
-
-void TUnk7F213EE8::Unk13(TFLOAT a_fUnk) { TUnk7F211480::Unk13(a_fUnk); }
-
-void TUnk7F213EE8::SetEnabled(TBOOL a_bEnabled) { TUnk7F211480::SetEnabled(a_bEnabled); }
-
-TFLOAT TUnk7F213EE8::Unk17() { return m_fUnk8C; }
-
-TFLOAT TUnk7F213EE8::Unk18() { return m_fUnk8C; }
 
 void TUnk7F213EE8::Unk11()
 {
@@ -301,6 +245,7 @@ void TUnk7F213EE8::Unk11()
     m_pUnk74->Unk7F211A80(1);
 }
 
+
 void TUnk7F213EE8::Unk12()
 {
     m_iUnk90 = 0;
@@ -311,10 +256,27 @@ void TUnk7F213EE8::Unk12()
     TUnk7F211480::Unk12();
 }
 
+
+void TUnk7F213EE8::SetEnabled(TBOOL a_bEnabled) { TUnk7F211480::SetEnabled(a_bEnabled); }
+
+
+void TUnk7F213EE8::Render() { TUnk7F211480::Render(); }
+
+
+TFLOAT TUnk7F213EE8::Unk17() { return m_fUnk8C; }
+
+
+TFLOAT TUnk7F213EE8::Unk18() { return m_fUnk8C; }
+
+
 void TUnk7F213EE8::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     m_pUnk64->GetDimensions(a_rfWidth, a_rfHeight);
 }
+
+
+void TUnk7F213EE8::Unk13(TFLOAT a_fUnk) { TUnk7F211480::Unk13(a_fUnk); }
+
 
 TINT TUnk7F213EE8::Unk14(const TUINT32 *a_puiFlags)
 {
@@ -328,6 +290,7 @@ TINT TUnk7F213EE8::Unk14(const TUINT32 *a_puiFlags)
     }
     return TUnk7F038B90::Unk14(a_puiFlags);
 }
+
 
 void TUnk7F213EE8::Unk7F214DA4(TINT a_iDirection)
 {
@@ -354,10 +317,12 @@ void TUnk7F213EE8::Unk7F214DA4(TINT a_iDirection)
     }
 }
 
+
 void TUnk7F213EE8::Unk7F214E84(TFLOAT a_fValue)
 {
     m_pUnk7C->Unk7F2AC944(a_fValue * m_fUnk94 + m_fUnk9C, m_pUnk7C->m_oTransform.m_aVectors[2].y, 0.0f);
 }
+
 
 void TUnk7F213EE8::Unk7F214EC4(TFLOAT a_fValue)
 {
@@ -367,6 +332,7 @@ void TUnk7F213EE8::Unk7F214EC4(TFLOAT a_fValue)
     Unk7F214E84(fValue);
     Unk7F214F24();
 }
+
 
 void TUnk7F213EE8::Unk7F214F24()
 {
