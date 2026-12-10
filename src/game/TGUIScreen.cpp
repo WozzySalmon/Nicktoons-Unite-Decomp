@@ -84,12 +84,8 @@ TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName, const TClass *a_pTy
                                    const TPString8 &a_rcUnknown, TBOOL a_bAutoInstall,
                                    const TClass *a_pSourceClass, TINT a_iSortHint,
                                    TINT a_iEnumCount, const TCHAR *const *a_ppEnumNames)
-    : TUnk7F26546C(a_pType)
+    : TUnk7F26546C(a_pType, a_rName, a_rcUnknown)
 {
-    m_strName.m_pPtr = TNULL;
-    m_strName = a_rName.m_pPtr;
-    m_strUnknown.m_pPtr = TNULL;
-    m_strUnknown = a_rcUnknown.m_pPtr;
     m_bAutoInstall = a_bAutoInstall;
     m_pSourceClass = a_pSourceClass;
     m_iSortHint = a_iSortHint;
@@ -101,24 +97,21 @@ TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName, const TClass *a_pTy
 }
 
 TGUIPropertySpec::TGUIPropertySpec(const TGUIPropertySpec &a_rcOther)
-    : TUnk7F26546C()
+    : TUnk7F26546C(a_rcOther)
 {
-    m_pType = a_rcOther.m_pType;
-    m_strName.m_pPtr = TNULL;
-    m_strName = a_rcOther.m_strName.m_pPtr;
-    m_strUnknown.m_pPtr = TNULL;
-    m_strUnknown = a_rcOther.m_strUnknown.m_pPtr;
     m_bAutoInstall = a_rcOther.m_bAutoInstall;
     m_pSourceClass = a_rcOther.m_pSourceClass;
     m_eKind = a_rcOther.m_eKind;
-    if (m_eKind == KIND_ENUMERATED) {
-        m_iEnumCount = a_rcOther.m_iEnumCount;
-        m_pEnumNames = new TPString8[m_iEnumCount];
-        for (TINT i = 0; i < m_iEnumCount; i++)
-            m_pEnumNames[i] = a_rcOther.m_pEnumNames[i];
-    }
-    else if (m_eKind == KIND_CLASS_NAME) {
-        m_iEnumCount = a_rcOther.m_iEnumCount;
+    switch (m_eKind) {
+        case KIND_ENUMERATED:
+            m_iEnumCount = a_rcOther.m_iEnumCount;
+            m_pEnumNames = new TPString8[m_iEnumCount];
+            for (TINT i = 0; i < m_iEnumCount; i++)
+                m_pEnumNames[i] = a_rcOther.m_pEnumNames[i];
+            break;
+        case KIND_CLASS_NAME:
+            m_iEnumCount = a_rcOther.m_iEnumCount;
+            break;
     }
 }
 
@@ -136,21 +129,23 @@ TGUIPropertySpec &TGUIPropertySpec::operator=(const TGUIPropertySpec &a_rcOther)
     m_bAutoInstall = a_rcOther.m_bAutoInstall;
     m_pSourceClass = a_rcOther.m_pSourceClass;
     m_iSortHint = a_rcOther.m_iSortHint;
-    if (m_eKind == KIND_ENUMERATED) {
-        m_iEnumCount = a_rcOther.m_iEnumCount;
-        if (m_pEnumNames)
-            delete[] m_pEnumNames;
-        if (a_rcOther.m_pEnumNames) {
-            m_pEnumNames = new TPString8[m_iEnumCount];
-            for (TINT i = 0; i < m_iEnumCount; i++)
-                m_pEnumNames[i] = a_rcOther.m_pEnumNames[i];
-        }
-        else {
-            m_pEnumNames = TNULL;
-        }
-    }
-    else if (m_eKind == KIND_CLASS_NAME) {
-        m_iEnumCount = a_rcOther.m_iEnumCount;
+    switch (m_eKind) {
+        case KIND_ENUMERATED:
+            m_iEnumCount = a_rcOther.m_iEnumCount;
+            if (m_pEnumNames)
+                delete[] m_pEnumNames;
+            if (!a_rcOther.m_pEnumNames) {
+                m_pEnumNames = TNULL;
+            }
+            else {
+                m_pEnumNames = new TPString8[m_iEnumCount];
+                for (TINT i = 0; i < m_iEnumCount; i++)
+                    m_pEnumNames[i] = a_rcOther.m_pEnumNames[i];
+            }
+            break;
+        case KIND_CLASS_NAME:
+            m_iEnumCount = a_rcOther.m_iEnumCount;
+            break;
     }
     return *this;
 }
@@ -264,13 +259,12 @@ TGUIScreen::TGUIScreen(const TGUIScreen &a_rcOther)
       m_pFocusedWindow(TNULL), m_pFocusedWidget(TNULL), m_pPointerGrabWidget(TNULL),
       m_aFocusGrabs(4, 4), m_pWidgetUnderPointer(this), m_bRolloverUpdated(TFALSE),
       m_bAllowRolloverUpdate(TTRUE), m_iPointerX(0), m_iPointerY(0),
-      m_fPointerSpeed(a_rcOther.m_fPointerSpeed), m_iNavigateSound(0), m_iNavigateFailSound(0),
-      m_pPointerImage(a_rcOther.m_pPointerImage), m_iPointerHotSpotX(0), m_iPointerHotSpotY(0),
-      m_bPointerVisible(a_rcOther.m_bPointerVisible), m_pPaintContinuation(TNULL), m_iUnknown(0),
-      m_iPointerAccelThreshold1(0), m_iPointerAccelThreshold2(0), m_iPointerAccelMode(0)
+      m_fPointerSpeed(a_rcOther.m_fPointerSpeed),
+      m_pPointerImage(a_rcOther.m_pPointerImage),
+      m_bPointerVisible(a_rcOther.m_bPointerVisible), m_pPaintContinuation(TNULL), m_iUnknown(0)
 {
     m_aFocusGrabs.Push(TNULL);
-    m_apInputManagers[m_iInputManagerTop] = this;
+    *(TGUIInputManager **)Unk7F0060D4(&m_iInputManagerTop) = (TGUIInputManager *)this;
 }
 
 TGUIScreen::~TGUIScreen()
@@ -600,39 +594,41 @@ TBOOL TGUIScreen::SetPointerVisible(TBOOL a_bVisible)
     return TTRUE;
 }
 
-void TGUIScreen::Unk7F267C1C(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
+TBOOL TGUIScreen::Unk7F267C1C(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
 {
-    TGUIWidget *pWidget = a_pWidget;
+    TGUIWidget *aEvent[2];
     if (m_pPointerGrabWidget) {
-        if (pWidget != m_pWidgetUnderPointer) {
-            if (pWidget == m_pPointerGrabWidget)
-                pWidget->OnPointerExit();
+        if (a_pWidget != m_pWidgetUnderPointer) {
+            if (a_pWidget == m_pPointerGrabWidget)
+                m_pPointerGrabWidget->OnPointerEnter();
             else if (m_pWidgetUnderPointer == m_pPointerGrabWidget)
-                m_pWidgetUnderPointer->OnPaint(m_pDisplayContext);
-            TGUIWidget *pOld = m_pWidgetUnderPointer;
-            m_pWidgetUnderPointer = pWidget;
-            TGUIWidget *aEvent[2] = { pOld, pWidget };
+                m_pWidgetUnderPointer->OnPointerExit();
+            aEvent[0] = m_pWidgetUnderPointer;
+            aEvent[1] = a_pWidget;
+            m_pWidgetUnderPointer = a_pWidget;
             m_oRolloverEmitter.Throw((void *)aEvent);
         }
-        Unk7F273CD0(m_pPointerGrabWidget, m_iPointerX, m_iPointerY, &a_iX, &a_iY);
-        m_pPointerGrabWidget->OnPointerMove(a_iX, a_iY);
-        return;
+        m_pPointerGrabWidget->TransformDeviceToWidget(m_iPointerX, m_iPointerY, a_iX, a_iY);
+        return m_pPointerGrabWidget->OnPointerMove(a_iX, a_iY);
     }
-    if (m_aFocusGrabs.Size() > 0 && !Unk7F273CA0(pWidget))
+    TGUIWidget *pWidget = a_pWidget;
+    TGUIWidget *pGrab = m_aFocusGrabs[m_aFocusGrabs.Size() - 1];
+    if (pGrab && !pGrab->IsAncestorOf(pWidget))
         pWidget = this;
     if (pWidget != m_pWidgetUnderPointer) {
-        TGUIWidget *pOld = m_pWidgetUnderPointer;
-        Unk7F274908(pOld, pWidget, (void *)&Unk7F267EB4, (void *)&Unk7F267EE8);
+        Unk7F274908(m_pWidgetUnderPointer, pWidget, (void *)&Unk7F267EB4, (void *)&Unk7F267EE8);
+        aEvent[0] = m_pWidgetUnderPointer;
+        aEvent[1] = pWidget;
         m_pWidgetUnderPointer = pWidget;
-        TGUIWidget *aEvent[2] = { pOld, pWidget };
         m_oRolloverEmitter.Throw((void *)aEvent);
     }
     for (TGUIWidget *pTarget = m_pWidgetUnderPointer; pTarget; pTarget = pTarget->m_pParent) {
         if (pTarget->OnPointerMove(a_iX, a_iY) == 1)
-            return;
+            return TTRUE;
         a_iX += pTarget->m_iXPos;
         a_iY += pTarget->m_iYPos;
     }
+    return TFALSE;
 }
 
 void TGUIScreen::ApplyPointerAccel(TINT &a_rX, TINT &a_rY)
@@ -702,18 +698,28 @@ void TGUIScreen::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
 }
 void TGUIScreen::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pOldParent)
 {
-    if (m_pWidgetUnderPointer && IsWidgetOrDescendant(m_pWidgetUnderPointer, a_pWidget)) {
-        TINT iX = 0, iY = 0;
-        TGUIWidget *pWidget = Unk7F2746FC(m_iPointerX, m_iPointerY, &iX, &iY, 5, 5);
-        if (!pWidget)
-            pWidget = this;
-        TGUIWidget *pOld = m_pWidgetUnderPointer;
-        m_pWidgetUnderPointer = pWidget;
-        TGUIWidget *aEvent[2] = { pOld, pWidget };
-        m_oRolloverEmitter.Throw((void *)aEvent);
-        Unk7F274908(a_pOldParent, m_pWidgetUnderPointer, (void *)&Unk7F267EB4, (void *)&Unk7F267EE8);
+    for (TINT i = m_aFocusGrabs.Size() - 1; i >= 0; i--) {
+        TGUIWidget *pGrab = m_aFocusGrabs[i];
+        if (pGrab && (pGrab == a_pWidget || pGrab->IsDescendantOf(a_pWidget)))
+            m_aFocusGrabs.Erase(m_aFocusGrabs.IteratorAt(i));
     }
-    TGUIWidget::NotifyDescendantRemoved(a_pWidget, a_pOldParent);
+    if (m_pFocusedWidget &&
+        (m_pFocusedWidget == a_pWidget || m_pFocusedWidget->IsDescendantOf(a_pWidget)))
+        ChangeWidgetFocus(a_pWidget->m_pParent, TFALSE);
+    if (m_pPointerGrabWidget &&
+        (m_pPointerGrabWidget == a_pWidget || m_pPointerGrabWidget->IsDescendantOf(a_pWidget)))
+        Unk7F2672C0(m_pPointerGrabWidget);
+    if (m_pWidgetUnderPointer &&
+        (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
+        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&Unk7F267EB4,
+                    (void *)&Unk7F267EE8);
+        TGUIWidget *aEvent[2];
+        aEvent[0] = m_pWidgetUnderPointer;
+        aEvent[1] = a_pWidget;
+        m_pWidgetUnderPointer = a_pWidget->m_pParent;
+        m_oRolloverEmitter.Throw((void *)aEvent);
+    }
+    TGUIWidget::NotifyDescendantRemoval(a_pWidget);
 }
 
 void Unk7F267EB4(TGUIWidget *a_pWidget) { a_pWidget->OnPointerExit(); }

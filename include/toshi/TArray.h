@@ -142,6 +142,16 @@ public:
         return it;
     }
 
+    // The iterator at an index, made the way Begin makes one and then
+    // indexed (the name is made up).
+    Iterator IteratorAt(TINT a_iIndex)
+    {
+        Iterator it;
+        it.m_poArray = this;
+        it.m_iIndex = a_iIndex;
+        return it;
+    }
+
     // The last element, read through an iterator whose index is set after
     // it is made (PPropertyReader::LoadProperty).
     T &Back()
@@ -157,7 +167,7 @@ public:
 
     // Removes the element at a_rIterator, moving the later ones down
     // (TGUIWindow's focus map).
-    void Erase(const Iterator &a_rIterator)
+    void Erase(Iterator a_rIterator)
     {
         for (TINT i = a_rIterator.Index(); i < m_iNumElements - 1; i++)
             m_pData[i] = m_pData[i + 1];

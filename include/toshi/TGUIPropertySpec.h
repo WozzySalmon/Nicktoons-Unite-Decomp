@@ -6,6 +6,7 @@
 class PPropertyValue;
 class TGUIDeserialisable;
 class TClass;
+class TGUIPropertySpec;
 
 // A description of one property of a TGUIDeserialisable, as in OpenBarnyard's
 // TGUI/TGUIPropertySpec.h (which notes the vtable pointer is after the fields
@@ -18,7 +19,12 @@ class TUnk7F26546C {
 public:
     TUnk7F26546C() {}
     TUnk7F26546C(const TClass *a_pType) : m_pType(a_pType) {}
-
+    // The property specifications initialise the data members (the two
+    // strings by copy) in declaration order.
+    TUnk7F26546C(const TGUIPropertySpec &a_rOther);
+    // The same without the scalar fields, which the caller assigns itself.
+    TUnk7F26546C(const TClass *a_pType, const TPString8 &a_rName, const TPString8 &a_rUnknown)
+        : m_pType(a_pType), m_strName(a_rName), m_strUnknown(a_rUnknown) {}
     const TClass *m_pType;       // 0x00
     TPString8 m_strName;         // 0x04
     TPString8 m_strUnknown;      // 0x08
@@ -91,6 +97,11 @@ public:
 inline TINT TGUIPropertySpec::GetEnumCount() const
 {
     return (m_eKind == KIND_ENUMERATED) ? m_iEnumCount : 0;
+}
+
+inline TUnk7F26546C::TUnk7F26546C(const TGUIPropertySpec &a_rOther)
+    : m_pType(a_rOther.m_pType), m_strName(a_rOther.m_strName), m_strUnknown(a_rOther.m_strUnknown)
+{
 }
 
 // The key the ordered set is searched with (OpenBarnyard's
