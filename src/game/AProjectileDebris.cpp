@@ -76,6 +76,8 @@ void AProjectileDebris::Unk7F17B148(TINT a_iMaterial, TVector4 a_vScale)
         sName = "particle_glass";
         break;
     case 5:
+        sName = "particle_rock";
+        break;
     default:
         sName = "particle_rock";
         break;
@@ -105,8 +107,8 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
         return;
 
     m_pUnk44->Unk7F05C010(1);
-    TVector4 oDirection = m_vUnk20;
     m_vUnk20.y += lbl_80195C28 * a_fDeltaTime;
+    TVector4 oDirection = m_vUnk20;
     TFLOAT fDistance = m_vUnk20.Magnitude() * a_fDeltaTime;
     TUnk7F068444 *pHit;
     if (m_pUnk40 == TNULL)
@@ -140,10 +142,7 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
 
     TMatrix44 oMatrix;
     m_pUnk44->Unk7F05BDBC(oMatrix);
-    oMatrix.Unk7F293218(m_fUnk60);
-    oMatrix.Unk7F2932B8(m_fUnk64);
-    oMatrix.Unk7F293358(m_fUnk68);
-    m_pUnk44->Unk7F05BBDC(oMatrix);
+    oMatrix.SetTranslation(m_vUnk10);
 
     TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(3);
     if (iRandom == 0)
@@ -152,6 +151,11 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
         m_fUnk64 += a_fDeltaTime * 0.3f;
     else
         m_fUnk68 += a_fDeltaTime * 0.3f;
+
+    oMatrix.Unk7F293218(m_fUnk60);
+    oMatrix.Unk7F2932B8(m_fUnk64);
+    oMatrix.Unk7F293358(m_fUnk68);
+    m_pUnk44->Unk7F05BBDC(oMatrix);
 
     m_fUnk6C -= a_fDeltaTime * 0.5f;
     TMath::Clip(m_fUnk6C, 0.0f, 1.0f);
