@@ -37,17 +37,18 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
     , m_iUnk234(1)
 {
     m_aUnk180[0] = lbl_801958A0->Unk7F05F25C(a_rName2);
-    if (a_rName3.m_iExcessLen != 0)
+    if (a_rName3.Length() == 0)
+        m_aUnk180[1] = TNULL;
+    else
         m_aUnk180[1] = lbl_801958A0->Unk7F05F25C(a_rName3);
 
     for (TINT i = 0; i < 2; i++) {
-        AModelInstance *pModel = m_aUnk180[i].Get();
-        if (pModel != TNULL) {
-            pModel->Unk7F05BBDC(TMatrix44::IDENTITY);
-            pModel->m_uiUnk14 |= 0x10;
-            pModel->Unk7F05C010(1);
-            pModel->Unk7F05C808();
-            pModel->Unk7F05CD80(1);
+        if (Unk7F0D11F4(0, &m_aUnk180[i])) {
+            m_aUnk180[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+            m_aUnk180[i]->m_uiUnk14 |= 0x10;
+            m_aUnk180[i]->Unk7F05C010(1);
+            m_aUnk180[i]->Unk7F05C808();
+            m_aUnk180[i]->Unk7F05CD80(1);
         }
     }
     m_oUnk1A0.Unk7F1E8F20(a_rVector, 1.4f, 0.67f);
@@ -137,20 +138,17 @@ void APickupSphere::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if ((m_ucUnkB8 & 0x10) == 0 && m_iUnk130 != 2 && m_iUnk130 != 4)
         return;
 
-    TVector4 vOld = m_vTranslation;
+    TVector4 vOld = GetTranslation();
     APickup2::Unk7F082B5C(a_fDeltaTime);
     if (m_iUnk130 == 4)
         return;
 
-    TVector4 vNow = m_vTranslation;
-    TVector4 vDelta = vNow - vOld;
-    m_vUnk210.x += vDelta.x;
-    m_vUnk210.y += vDelta.y;
-    m_vUnk210.z += vDelta.z;
+    TVector4 vNow = GetTranslation();
+    m_vUnk210 += vNow - vOld;
     m_oUnk188.Unk7F1E6DA4(a_fDeltaTime);
 
     TVector4 vPos = m_vUnk210;
-    vPos.y += m_oUnk188.m_fUnk8;
+    vPos.y += m_oUnk188.GetValue();
     APickup2::Unk7F084118(vPos);
     Unk7F148C64(a_fDeltaTime);
 
