@@ -337,6 +337,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   instruction scheduling before the branch, write separate `if (...) { ...;
   delete p; return 0; }` exits rather than combining conditions. (`m2c` cannot
   show this.)
+- **Cases that share one call in a block order fallthrough can't give:**
+  when the original has a single call site reached from a case placed
+  *before* another case (a `b` over it into the shared block) and from a
+  case that jumps into the middle of that block, write labels (`goto check;`
+  / `goto change;`). Three copies of the same `if (f()) g(a, 0); return;` tail
+  are not cross-jumped into one (85 instructions against 69); the labels
+  match exactly (AWalkerSchedule `Unk7F1C0358`).
 - **Booleans and bit tests:** `cmpwi; li rX, 1; bne; li rX, 0` comes from
   `!= 0` (for both `bool` and `TBOOL`). `clrlwi rX, rX, 31` keeps bit 0
   (`& 1`, e.g. `bool b = true; b &= f(); b &= g();`).
