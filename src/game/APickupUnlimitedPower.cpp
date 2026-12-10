@@ -1,5 +1,6 @@
 #include <new>
 #include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/APickupUnlimitedPower.h"
 #include "game/APickupPower.h"
 #include "game/APickupHealth.h"
@@ -132,6 +133,11 @@ void APickupUnlimitedPower::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
+void APickupUnlimitedPower::Unk7F1428AC()
+{
+    APickupMega::Unk7F1428AC();
+}
+
 void APickupUnlimitedPower::Unk7F084118(const TVector4 &a_rcPosition)
 {
     APickupMega::Unk7F084118(a_rcPosition);
@@ -145,6 +151,15 @@ void APickupUnlimitedPower::Unk7F084118(const TVector4 &a_rcPosition)
         m_apEffects[0]->m_vPosition = m_vTranslation;
     if (m_apEffects[1] != TNULL)
         m_apEffects[1]->m_vPosition = m_vTranslation;
+}
+
+void APickupUnlimitedPower::Unk7F083C50()
+{
+    APickupMega::Unk7F083C50();
+    if (m_ucUnkB8 & 0x10) {
+        for (TINT i = 0; i < 3; i++)
+            m_aHelpers[i].Unk7F149A98();
+    }
 }
 
 void APickupUnlimitedPower::Unk7F082814(TBOOL a_bOn)
@@ -163,50 +178,6 @@ void APickupUnlimitedPower::Unk7F082814(TBOOL a_bOn)
                     m_apEffects[i]->Unk7F22CF48(0, 1);
                     m_apEffects[i] = TNULL;
                 }
-            }
-        }
-    }
-}
-
-void APickupUnlimitedPower::Unk7F083C50()
-{
-    APickupMega::Unk7F083C50();
-    if (m_ucUnkB8 & 0x10) {
-        for (TINT i = 0; i < 3; i++)
-            m_aHelpers[i].Unk7F149A98();
-    }
-}
-
-void APickupUnlimitedPower::Unk7F1428AC()
-{
-    APickupMega::Unk7F1428AC();
-}
-
-void APickupUnlimitedPower::Unk7F142384()
-{
-    APickupMega::Unk7F142384();
-    for (TINT i = 0; i < 3; i++)
-        m_aHelpers[i].Unk7F1498F4(1);
-    if (m_ucUnkB8 & 0x10) {
-        for (TINT i = 0; i < 2; i++) {
-            TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
-            m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-                aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
-        }
-    }
-}
-
-void APickupUnlimitedPower::Unk7F1423E4()
-{
-    APickupMega::Unk7F1423E4();
-    for (TINT i = 0; i < 3; i++)
-        m_aHelpers[i].Unk7F1498F4(0);
-    if (m_iUnk158 == 0) {
-        for (TINT i = 0; i < 2; i++) {
-            AParticleSystemGeneric *pEffect = m_apEffects[i];
-            if (pEffect != TNULL) {
-                pEffect->Unk7F22CF48(0, 1);
-                m_apEffects[i] = TNULL;
             }
         }
     }
@@ -237,6 +208,36 @@ void APickupUnlimitedPower::Unk7F142E48(TINT a_iUnk)
                     m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                         aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
                 }
+            }
+        }
+    }
+}
+
+void APickupUnlimitedPower::Unk7F142384()
+{
+    APickupMega::Unk7F142384();
+    for (TINT i = 0; i < 3; i++)
+        m_aHelpers[i].Unk7F1498F4(1);
+    if (m_ucUnkB8 & 0x10) {
+        for (TINT i = 0; i < 2; i++) {
+            TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
+            m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
+        }
+    }
+}
+
+void APickupUnlimitedPower::Unk7F1423E4()
+{
+    APickupMega::Unk7F1423E4();
+    for (TINT i = 0; i < 3; i++)
+        m_aHelpers[i].Unk7F1498F4(0);
+    if (m_iUnk158 == 0) {
+        for (TINT i = 0; i < 2; i++) {
+            AParticleSystemGeneric *pEffect = m_apEffects[i];
+            if (pEffect != TNULL) {
+                pEffect->Unk7F22CF48(0, 1);
+                m_apEffects[i] = TNULL;
             }
         }
     }
