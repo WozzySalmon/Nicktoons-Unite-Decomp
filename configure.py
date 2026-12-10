@@ -802,7 +802,7 @@ config.libs = [
             Object(Matching, "game/APopperBehaviour.cpp"),
             Object(Matching, "game/AProjectileFleabotBomb.cpp"),
             Object(Matching, "game/AVladBehaviour.cpp"),
-            Object(NonMatching, "game/ATriggerCounter.cpp"),
+            Object(Matching, "game/ATriggerCounter.cpp"),
             Object(Matching, "game/APropValve.cpp"),
             Object(NonMatching, "game/Unk7F02132C.cpp"),
             Object(Matching, "game/AAnimationBreakpoint.cpp"),

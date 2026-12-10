@@ -1,6 +1,7 @@
 #ifndef GAME_ATRIGGERCOUNTER_H
 #define GAME_ATRIGGERCOUNTER_H
 
+#include "toshi/T2Array.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F13ED24.h"
 #include "game/TUnk7F069E78.h"
@@ -29,12 +30,12 @@ public:
     TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
     TINT m_iCounter; // 0xE0, "Counter"
     TINT m_iUnkE4;   // 0xE4: a copy of m_iCounter made by slot 34
-    TString8 m_aUnkE8[16]; // 0xE8..0x1A7: names slot 43 compares with the triggering entity's name and writes back
+    T2Array<TString8, 16> m_aUnkE8; // 0xE8..0x1A7: names slot 43 compares with the triggering entity's name and writes back
     TPString8 m_strActivator; // 0x1A8, "Activator"
     ANTWorldEntity *m_pActivator; // 0x1AC: the entity named by m_strActivator
     TINT m_iUnk1B0; // 0x1B0: 1 while counting
     TBOOL m_bShowCounterHud; // 0x1B4, "ShowCounterHud"
-    TString8 m_aStartTargets[33]; // 0x1B8..0x343, "StartTargets"
+    T2Array<TString8, 33> m_aStartTargets; // 0x1B8..0x343, "StartTargets"
     ANTWorldEntity *m_apTargets[33]; // 0x344..0x3C7
     TINT m_iCounterType; // 0x3C8, "CounterType"
     TUINT8 m_aUnk3CC[4]; // 0x3CC..0x3CF

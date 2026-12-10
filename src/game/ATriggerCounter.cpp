@@ -63,12 +63,61 @@ void ATriggerCounter::Unk7F084654()
     ANTEntityManager *pSingleton;
     m_pActivator = ANTEntityManager::ms_pSingleton->Unk7F081A3C(m_strActivator);
     for (i = 0; i < 0x21; i++) {
-        if (m_aStartTargets[i] && m_aStartTargets[i].m_iStrLen) {
+        if (m_aStartTargets[i] && m_aStartTargets[i].Length()) {
             pSingleton = ANTEntityManager::ms_pSingleton;
             TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), m_aStartTargets[i]);
             m_apTargets[i] = pSingleton->Unk7F081A3C(strName);
         } else {
             m_apTargets[i] = TNULL;
+        }
+    }
+}
+
+void ATriggerCounter::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+{
+    if (!a_pUnk)
+        return;
+
+    if (a_pUnk == m_pActivator) {
+        if (m_iUnk1B0 == 0) {
+            m_iUnk1B0 = 1;
+            TUnk80195D08::ms_pSingleton->m_iUnk14 = m_iCounterType;
+            TUnk80195D08::ms_pSingleton->Unk7F1C50C4();
+            if (m_bShowCounterHud) {
+                TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AA38(0);
+                Unk7F156338(1);
+            }
+            TINT i = 0;
+            if (m_apTargets[0]) {
+                ANTWorldEntity **ppTarget = m_apTargets;
+                do {
+                    (*ppTarget)->Unk7F08467C(this, TNULL);
+                    ppTarget++;
+                    i++;
+                    if (i > 0x20)
+                        return;
+                } while (*ppTarget);
+            }
+        }
+    } else if (m_iUnk1B0 == 1) {
+        // Each entity counts once: its name is kept in the first free slot.
+        TINT i;
+        for (i = 0; i < 16 && m_aUnkE8[i].Length(); i++) {
+            if (m_aUnkE8[i].CompareNoCase(TPString8(a_pUnk->m_strUnkB4).GetString(), -1) == 0)
+                return;
+        }
+        if (i < 16)
+            m_aUnkE8[i] = TPString8(a_pUnk->m_strUnkB4).GetString();
+        m_iCounter--;
+        TUnk80195D14::ms_pSingleton->GetPlayer(0)->m_iUnk4DC++;
+        if (m_bShowCounterHud)
+            TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AEE8();
+        if (m_iCounter == 0) {
+            TUnk7F13ED24::Unk7F13F230(this);
+            if (!Unk7F156304())
+                Unk7F156338(0);
+            else if (m_bShowCounterHud)
+                TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AA38(1);
         }
     }
 }
@@ -100,59 +149,5 @@ void ATriggerCounter::Unk7F156338(TBOOL a_bShow)
     } else {
         pHud->Unk7F01AB14(1);
         TUnk80195D08::ms_pSingleton->Unk7F1C50C4();
-    }
-}
-
-void ATriggerCounter::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
-{
-    if (!a_pUnk)
-        return;
-
-    if (a_pUnk == m_pActivator) {
-        if (m_iUnk1B0 == 0) {
-            m_iUnk1B0 = 1;
-            TUnk80195D08::ms_pSingleton->m_iUnk14 = m_iCounterType;
-            TUnk80195D08::ms_pSingleton->Unk7F1C50C4();
-            if (m_bShowCounterHud) {
-                TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AA38(0);
-                Unk7F156338(1);
-            }
-            TINT i = 0;
-            if (m_apTargets[0]) {
-                ANTWorldEntity **ppTarget = m_apTargets;
-                do {
-                    (*ppTarget)->Unk7F08467C(this, TNULL);
-                    ppTarget++;
-                    i++;
-                    if (i > 0x20)
-                        return;
-                } while (*ppTarget);
-            }
-        }
-    } else if (m_iUnk1B0 == 1) {
-        TINT i;
-        TString8 *pName = m_aUnkE8;
-        for (i = 0; i < 0x10 && pName->m_iStrLen; i++, pName++) {
-            TPString8 strOther = a_pUnk->m_strUnkB4;
-            const TString8 &oOther = strOther.GetString8();
-            if (pName->CompareNoCase(oOther.m_pBuffer, -1) == 0)
-                break;
-        }
-        if (i < 0x10 && !pName->m_iStrLen) {
-            TPString8 strOther = a_pUnk->m_strUnkB4;
-            const TString8 &oOther = strOther.GetString8();
-            m_aUnkE8[i] = oOther.m_pBuffer;
-        }
-        m_iCounter--;
-        TUnk80195D14::ms_pSingleton->GetPlayer(0)->m_iUnk4DC++;
-        if (m_bShowCounterHud)
-            TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AEE8();
-        if (m_iCounter == 0) {
-            TUnk7F13ED24::Unk7F13F230(this);
-            if (!Unk7F156304())
-                Unk7F156338(0);
-            else if (m_bShowCounterHud)
-                TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AA38(1);
-        }
     }
 }
