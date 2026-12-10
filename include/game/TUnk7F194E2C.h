@@ -6,6 +6,7 @@
 #include "toshi/TString8.h"
 #include "toshi/T2RedBlackTree.h"
 #include "toshi/TSortedArray.h"
+#include "toshi/T2Array.h"
 
 class T2Allocator;
 
@@ -131,12 +132,14 @@ public:
     ~TUnk7F194918();
     TUnk7F194918 &Unk7F194C70(const TUnk7F194918 &a_rOther);
 
-    // Four groups of four slots (separate arrays: the destructor has a loop
-    // for each). Code that walks all sixteen steps from one to the next.
-    TUnk7F1948BC m_aGroup0[4];   // 0x0
-    TUnk7F1948BC m_aGroup1[4];   // 0x90
-    TUnk7F1948BC m_aGroup2[4];   // 0x120
-    TUnk7F1948BC m_aGroup3[4];   // 0x1B0
+    // Four groups of four slots (separate fixed arrays: the destructor has a
+    // loop for each; as T2Array members, the extra class layer is what gives
+    // the original's register choice in it). Code that walks all sixteen
+    // steps from one to the next.
+    T2Array<TUnk7F1948BC, 4> m_aGroup0;   // 0x0
+    T2Array<TUnk7F1948BC, 4> m_aGroup1;   // 0x90
+    T2Array<TUnk7F1948BC, 4> m_aGroup2;   // 0x120
+    T2Array<TUnk7F1948BC, 4> m_aGroup3;   // 0x1B0
     TUnk7F1948BC *m_apUnk240[4]; // 0x240..0x250
     TSortedArray<TUnk7F194918Group, TUnk7F194918GroupSort> m_oGroups; // 0x250: grows by 10
     TUnk7F1969A8 m_oUnk260;      // 0x260..0x278

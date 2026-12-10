@@ -253,22 +253,22 @@ TUnk7F194918::TUnk7F194918()
     m_aGroup0[1].Unk7F1948BC(0, "ShrinkAScope", 9, 1, 0);
     m_aGroup0[2].Unk7F1948BC(0, "NeutronFlare", 10, 3, 1);
     m_aGroup0[3].Unk7F1948BC(0, "QuarterBackGear", 11, 2, 1);
-    m_apUnk240[0] = m_aGroup0;
+    m_apUnk240[0] = m_aGroup0.GetArray();
     m_aGroup1[0].Unk7F1948BC(1, "PocketPoofer", 12, 0, 1);
     m_aGroup1[1].Unk7F1948BC(0, "ToyZapper", 13, 1, 0);
     m_aGroup1[2].Unk7F1948BC(0, "SuperSizer", 14, 2, 1);
     m_aGroup1[3].Unk7F1948BC(0, "SlowTime", 15, 3, 1);
-    m_apUnk240[1] = m_aGroup1;
+    m_apUnk240[1] = m_aGroup1.GetArray();
     m_aGroup2[0].Unk7F1948BC(0, "BubbleBlower", 4, 1, 1);
     m_aGroup2[1].Unk7F1948BC(0, "SoakSponge", 5, 2, 0);
     m_aGroup2[2].Unk7F1948BC(0, "KrabbyPattyThrower", 6, 3, 1);
     m_aGroup2[3].Unk7F1948BC(1, "FoamGlovesOfDoom", 7, 0, 1);
-    m_apUnk240[2] = m_aGroup2;
+    m_apUnk240[2] = m_aGroup2.GetArray();
     m_aGroup3[0].Unk7F1948BC(1, "GhostPunch", 0, 0, 1);
     m_aGroup3[1].Unk7F1948BC(0, "OverShadow", 1, 3, 0);
     m_aGroup3[2].Unk7F1948BC(0, "PhaseShift", 2, 1, 1);
     m_aGroup3[3].Unk7F1948BC(0, "SplitKick", 3, 2, 1);
-    m_apUnk240[3] = m_aGroup3;
+    m_apUnk240[3] = m_aGroup3.GetArray();
     m_aiUnk278[0] = 8;
     m_aiUnk278[1] = 0xC;
     m_aiUnk278[2] = 7;
@@ -276,8 +276,8 @@ TUnk7F194918::TUnk7F194918()
 }
 TUnk7F194918 &TUnk7F194918::Unk7F194C70(const TUnk7F194918 &a_rOther)
 {
-    TUnk7F1948BC *p = m_aGroup0;
-    const TUnk7F1948BC *q = a_rOther.m_aGroup0;
+    TUnk7F1948BC *p = m_aGroup0.GetArray();
+    const TUnk7F1948BC *q = &a_rOther.m_aGroup0[0];
     for (TINT i = 0; i < 4; i++) {
         p[0].m_iUnk0 = q[0].m_iUnk0;
         p[0].m_oUnk4 = q[0].m_oUnk4;
