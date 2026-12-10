@@ -3,6 +3,7 @@
 
 #include "game/AFriendEntity.h"
 #include "toshi/TString8.h"
+#include "toshi/T2Array.h"
 #include "toshi/TPString8.h"
 
 class APlayerEntity;
@@ -40,7 +41,7 @@ public:
     TPString8 m_strUnk2F4;           // 0x2F4: name of the target path entity
     ANTWorldEntity *m_pUnk2F8;       // 0x2F8: the entity found by its name
     ANTWorldEntity *m_apUnk2FC[16];   // 0x2FC: the entities found by name
-    TString8 m_aUnk33C[16];          // 0x33C: 16 animation names
+    T2Array<TString8, 16> m_aUnk33C; // 0x33C: 16 animation names
     TFLOAT m_fUnk3FC;                // 0x3FC: time left in the current animation
     TINT m_iUnk400;                  // 0x400
     TINT m_iUnk404;                  // 0x404: BumpLineJustFound
