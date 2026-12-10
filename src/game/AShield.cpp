@@ -102,37 +102,24 @@ AShield::~AShield()
         m_pModel168 = TNULL;
         TUnk801958A0::ms_pSingleton->Unk7F05F410((TUnk7F05F25C *)pModel);
     }
-    ANamedAnimationSet *pSet;
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        pSet = oSet.Get();
+        oSet->Unk7F023B6C(m_pAnimation);
     }
-    pSet->Unk7F023B6C(m_pAnimation);
     if (m_pAnimation)
         delete m_pAnimation;
-    if (m_pUnk20) {
-        if (m_pUnk20->m_pList)
-            m_pUnk20->m_pList->Unk7F067DFC(3);
-        delete m_pUnk20;
-    }
-    this->ANTWorldEntityAnimated::~ANTWorldEntityAnimated();
+    if (m_pUnk20->m_pList)
+        m_pUnk20->m_pList->Unk7F067DFC(3);
+    delete m_pUnk20;
 }
 
 void AShield::Unk7F1EC8E0()
 {
-    ANamedAnimationSet *pSet;
-    {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        pSet = oSet.Get();
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet().Get();
     m_pAnimation = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    TUnk7F022F6C *pAnimation = m_pAnimation;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        pAnimation->Unk7F02322C(&lbl_80196E60, oModel->Unk7F05BBAC(), oVec);
-    }
+    m_pAnimation->Unk7F02322C(&lbl_80196E60, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
     pSet->Unk7F023B34(m_pAnimation);
 }
 
@@ -198,27 +185,24 @@ void AShield::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk15C != 0) {
         TObject *pObject = static_cast<TObject *>(a_pUnk);
-        if (!pObject->GetClass()->IsA(&APlayerEntity::ms_oClass) && !Unk7F1ED224(a_pUnk)) {
+        if (!pObject->IsA(&APlayerEntity::ms_oClass) && !Unk7F1ED224(a_pUnk)) {
             TUnk7F1ED53C *pEffect = Unk7F1ED1F8();
             if (pEffect) {
                 TVector4 v(m_vTranslation);
                 v.y += m_fUnk174 * -0.65f;
                 pEffect->Unk7F1ED9E0(v, a_pOut, a_pUnk);
-            }
-        }
-        if (m_pUnk160->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-            if (Unk7F077700(a_iUnk) == 1) {
-                static_cast<APlayerEntity *>(m_pUnk160)->Unk7F0A0190(
-                    -(TINT)((TFLOAT)(TUINT)Unk7F0768D4(a_iUnk) * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk88));
-            }
-            if (a_iUnk == 0x4A) {
-                TVector4 vDirection(a_pOut->x - m_vTranslation.x, a_pOut->y - m_vTranslation.y,
-                                    a_pOut->z - m_vTranslation.z, a_pOut->w);
-                vDirection.Normalise();
-                TVector4 vScaled = vDirection * 0.775f;
-                TVector4 vHit(m_vTranslation.x + vScaled.x, m_vTranslation.y + vScaled.y,
-                              m_vTranslation.z + vScaled.z, m_vTranslation.w);
-                Unk7F1ECD24(vHit, vDirection);
+                if (m_pUnk160->IsA(&APlayerEntity::ms_oClass)) {
+                    if (Unk7F077700(a_iUnk) == 1) {
+                        TINT iDamage = -(TINT)((TFLOAT)Unk7F0768D4(a_iUnk) * TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk88);
+                        static_cast<APlayerEntity *>(m_pUnk160)->Unk7F0A0190(iDamage);
+                    }
+                    if (a_iUnk == 0x4A) {
+                        TVector4 vDirection = *a_pOut - v;
+                        vDirection.Normalise();
+                        TVector4 vHit = v + vDirection * lbl_80198388;
+                        Unk7F1ECD24(vHit, vDirection);
+                    }
+                }
             }
         }
     }
