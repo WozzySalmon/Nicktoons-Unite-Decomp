@@ -16,8 +16,8 @@ public:
 };
 
 // AShieldBob's large shield-impact effect (0x50 bytes, allocated by its
-// constructor with TMalloc). Its constructor and its two overrides are the
-// first functions of game/AShieldVlad.cpp. Its vtable is lbl_8009E2E0.
+// constructor with TMalloc). Its constructor, destructor and two overrides
+// are their own unit, game/TUnk7F1F1AF4.cpp, before game/AShieldVlad.cpp.
 class TUnk7F1F1AF4 : public TUnk7F1ED53C {
 public:
     TUnk7F1F1AF4();
@@ -36,8 +36,5 @@ public:
 // The name passed to the particle effect and the impact-effect constant.
 extern TPString8 lbl_8019724C __asm__("lbl_8019724C");
 extern const TFLOAT lbl_80198388;
-// 1.0f in the .rodata before this unit's "bad_alloc" (another source file's
-// constant): a literal here would be this unit's own and costs an instruction.
-extern const TFLOAT lbl_8009E2DC;
 
 #endif

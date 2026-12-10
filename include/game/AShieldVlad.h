@@ -28,6 +28,8 @@ public:
     // Stand-in for the empty string the original's .rodata keeps just after
     // "bad_alloc": the function that used it was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
+    // Stand-in for the unreferenced -1.0f after Unk7F1ECD24's constants.
+    static TFLOAT UnkStripped2() TSTRIPPED;
 };
 
 // The shield's pooled name and the height offset used by its slots.

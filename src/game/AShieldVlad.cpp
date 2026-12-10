@@ -1,7 +1,7 @@
-// Unit 0x7F1F1AF4-0x7F1F2734: AShieldBob's impact effect followed by
-// AShieldVlad (include/game/AShieldVlad.h). The other three shield-glow
-// handles and the impact effect AShieldVlad allocates are in the preceding
-// unit, game/Unk7F1F0768.cpp.
+// Unit 0x7F1F1F3C-0x7F1F2734: AShieldVlad (include/game/AShieldVlad.h).
+// The other three shield-glow handles and the impact effect AShieldVlad
+// allocates are in game/Unk7F1F0768.cpp; AShieldBob's impact effect is the
+// unit before this one (game/TUnk7F1F1AF4.cpp).
 
 #include <new>
 // AShieldVlad.h's stripped inline writes the empty string just after
@@ -15,75 +15,6 @@
 #include "game/TUnk7F1ED53C.h"
 #include "game/TUnk7F1F0CBC.h"
 #include "game/TUnk7F1F1AF4.h"
-
-TUnk7F1F1AF4::TUnk7F1F1AF4()
-    : TUnk7F1ED53C(TString8("fx_sbshieldimpact", TNULL), 1.0f)
-{
-    m_pUnk40 = TNULL;
-    m_iUnk48 = 0;
-    // The 15 records the particle effect's particles point into.
-    m_pUnk44 = new TUnk7F1F1AF4Record[15];
-}
-
-TUnk7F1F1AF4::~TUnk7F1F1AF4()
-{
-    if (m_pUnk40 != TNULL) {
-        TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
-        TNodeList<AParticle>::Iterator it;
-        for (it = pList->Begin(); it != pList->End(); it++)
-            it->m_iUnk6C = 0;
-    }
-    if (m_pUnk44) {
-        delete[] m_pUnk44;
-        m_pUnk44 = TNULL;
-    }
-}
-
-void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_pUnk2)
-{
-    TUnk7F1ED53C::Unk7F1ED9E0(a_rPosition, a_pUnk, a_pUnk2);
-    m_iUnk48 = 1;
-    TVector4 vDir = *a_pUnk;
-    vDir.Substract(a_rPosition);
-    vDir.Normalise();
-    vDir.w = 1.0f;
-    TVector4 vPos = a_rPosition + vDir * lbl_80198388;
-    AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019724C, vPos, vDir, 1);
-    if (pEffect != TNULL) {
-        m_pUnk40 = pEffect->GetEmitter(lbl_8019724C);
-        m_pUnk40->Unk7F233DBC(0xF);
-        TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
-        TINT j = 0;
-        TNodeList<AParticle>::Iterator it;
-        for (it = pList->Begin(); it != pList->End(); it++, j++)
-            it->m_iUnk6C = j * sizeof(TUnk7F1F1AF4Record) + (TINT)m_pUnk44;
-        m_pUnk40->Unk7F233FCC();
-    }
-}
-
-void TUnk7F1F1AF4::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
-{
-    TUnk7F1ED53C::Unk7F1EDCD8(a_fDeltaTime);
-    if (m_pUnk40 != TNULL) {
-        AParticleSystemGeneric *pEffect = m_pUnk40->m_pUnkC->m_pUnk0;
-        if (m_iUnk48 == 0 && pEffect->m_pEmitter->Unk7F233E20() == 0) {
-            TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
-            TNodeList<AParticle>::Iterator it;
-            for (it = pList->Begin(); it != pList->End(); it++)
-                it->m_iUnk6C = 0;
-            pEffect->Unk7F22CF78();
-            m_pUnk40 = TNULL;
-        } else {
-            TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
-            TINT j = 0;
-            TNodeList<AParticle>::Iterator it;
-            for (it = pList->Begin(); it != pList->End(); it++, j++)
-                it->m_iUnk6C = j * sizeof(TUnk7F1F1AF4Record) + (TINT)m_pUnk44;
-            m_pUnk40->Unk7F233FCC();
-        }
-    }
-    m_iUnk48 = 0;
-}
 
 TDEFINE_CLASS_NORUNTIME(AShieldVlad, AShield, 0x10000, 1);
 
@@ -182,4 +113,9 @@ void AShieldVlad::Unk7F084118(const TVector4 &a_rcPosition)
 
 void AShieldVlad::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
+}
+
+TFLOAT AShieldVlad::UnkStripped2()
+{
+    return -1.0f;
 }
