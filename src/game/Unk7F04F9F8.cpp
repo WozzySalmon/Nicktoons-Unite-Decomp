@@ -356,10 +356,10 @@ TBOOL AFXMeshHAL::Render()
     TRenderPacket *pPacket = pReg->AddRenderPacket(this);
     pPacket->SetModelViewMatrix(pContext->m_oModelViewMatrix);
     pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
-    pPacket->m_oUnk58 = pContext->m_AmbientColor.AsVector3();
-    pPacket->m_oUnk64 = pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT);
-    pPacket->m_oUnk70 = pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT);
-    pPacket->m_auiUnk7C = (TUINT8)(pContext->m_fUnk3B0 * 255.0f);
+    pPacket->SetAmbientColour(pContext->m_AmbientColor.AsVector3());
+    pPacket->SetLightColour(pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT));
+    pPacket->SetLightDirection(pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT));
+    pPacket->SetAlpha(pContext->m_fUnk3B0);
     s_aUnk800EF800 = pContext->m_oWorldViewMatrix;
     return TTRUE;
 }

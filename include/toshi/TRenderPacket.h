@@ -25,6 +25,11 @@ public:
     TRenderPacket *GetNextPacket() const { return m_pNextPacket; }
     TMesh *GetMesh() const { return m_pMesh; }
 
+    void SetAmbientColour(const TVector3 &a_rcColour) { m_oUnk58 = a_rcColour; }
+    void SetLightColour(const TVector3 &a_rcColour) { m_oUnk64 = a_rcColour; }
+    void SetLightDirection(const TVector3 &a_rcDirection) { m_oUnk70 = a_rcDirection; }
+    void SetAlpha(TFLOAT a_fAlpha) { m_auiUnk7C = (TUINT8)(a_fAlpha * 255.0f); }
+
     TRenderPacket *m_pNextPacket; // 0x0
     TUINT8 m_aUnk04[0x4]; // 0x4
     TMesh *m_pMesh;       // 0x8
