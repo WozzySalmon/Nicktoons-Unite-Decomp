@@ -60,9 +60,9 @@ void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("U
 void Unk7F218080(TUnk7F215A70 *a_pMessageBox, TUnkGUIElement *a_pElement)
     __asm__("Unk7F218080__12TUnk7F215A70P14TUnkGUIElement");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
-TUnk7F071634 *Unk7F06FB78(void *a_pWorld) __asm__("fn_7F06FB78");
+TUnk7F071634 *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("fn_7F06FB78");
 void Unk7F070F60(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("Unk7F070F60__12TUnk80195960P7ACamera");
-void Unk7F0710C4(TUnk7F071634 *a_pObject, APlayerEntity **a_pPlayers) __asm__("Unk7F0710C4__12TUnk80195960i");
+void Unk7F0710C4(TUnk7F071634 *a_pObject, APlayerEntity *a_pPlayer) __asm__("Unk7F0710C4__12TUnk80195960i");
 void Unk7F0710F4(TFLOAT a_fValue) __asm__("fn_7F0710F4");
 void Unk7F071384(TFLOAT a_fValue) __asm__("fn_7F071384");
 
@@ -151,13 +151,14 @@ void ANickToonsWorldState::OnDeactivate()
     m_HUDParams.SetFlags(0);
 }
 
+static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
+
 void ANickToonsWorldState::OnInsertion()
 {
     g_oTheApp.SetUnk74(1);
-    TMalloc(0x560, TNULL, TNULL, -1);
-    m_pUnk64 = Unk7F06FB78(m_pUnk58);
+    m_pUnk64 = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pUnk58);
     TUnk80195F00::ms_pSingleton->Unk7F23B15C();
-    Unk7F0710C4(m_pUnk64, TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray());
+    Unk7F0710C4(m_pUnk64, TUnk80195D14::ms_pSingleton->m_apPlayers[0]);
     Unk7F070F60(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
     Unk7F06EFF8();
     Unk7F06EA30();
@@ -177,7 +178,7 @@ void ANickToonsWorldState::OnInsertion()
     Unk7F06EF64();
     m_oUnkB4.m_iUnk2C = 3;
     m_oUnkB4.m_iUnk30 = 6;
-    Unk7F2AF2A4((const TFLOAT *)&m_oUnkB4.m_oTransform, 90.0f * 0.01745329424738884f);
+    Unk7F2AF2A4((const TFLOAT *)&m_oUnkB4.m_oTransform, DegreesToRadians(90.0f));
     Unk7F218080(m_pMessageBox, &m_oUnkB4);
     m_oUnkB4.m_uiFlags &= ~1U;
     if (TUnk80195C40::ms_pSingleton->m_iUnk518 == 1)
@@ -507,84 +508,27 @@ void ANickToonsWorldState::Unk7F06EB10()
 {
     if (g_oTheApp.m_unk9C != 0)
         return;
-    TINT iResult = 0;
-    switch (Unk7F06D3D4(m_pUnk58->m_uiUnk08)) {
-    case 0: {
-        TString8 oName("L1_CS1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
-    }
-    case 1: {
-        TString8 oName("L2_CS1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
-    }
+    ASSeqState *pState = TNULL;
+    switch ((TINT)m_pUnk58->m_uiUnk08) {
+    case 0: pState = new ASSeqState(TString8("L1_CS1"), 0); break;
+    case 1: pState = new ASSeqState(TString8("L2_CS1"), 0); break;
     case 2: {
-        TString8 oName("L3_CS1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        TUnk80195C50::ms_pSingleton->m_iUnk50 = g_oTheApp.m_unk9C;
+        pState = new ASSeqState(TString8("L3_CS1"), 0);
+        TUnk80195C50::ms_pSingleton->m_iUnk50 = 0;
         break;
     }
-    case 3: {
-        TString8 oName("L4_CS1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
+    case 3: pState = new ASSeqState(TString8("L4_CS1"), 0); break;
+    case 11: pState = new ASSeqState(TString8("L12_CS1A"), 0); break;
+    case 12: pState = new ASSeqState(TString8("L14_CS1"), 0); break;
+    case 8: pState = new ASSeqState(TString8("L9_CS1"), 0); break;
+    case 9: pState = new ASSeqState(TString8("L10_CS1"), 0); break;
+    case 10: pState = new ASSeqState(TString8("L11_CS1"), 0); break;
+    case 5: pState = new ASSeqState(TString8("L6_CS_TXT1"), 0); break;
+    case 6: pState = new ASSeqState(TString8("L7_CS1"), 0); break;
+    case 7: pState = new ASSeqState(TString8("L8_CS1"), 0); break;
     }
-    case 11: {
-        TString8 oName("L12_CS1A");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
-    }
-    case 12: {
-        TString8 oName("L14_CS1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
-    }
-    case 8: {
-        TString8 oName("L9_CS1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
-    }
-    case 9: {
-        TString8 oName("L10_CS1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
-    }
-    case 10: {
-        TString8 oName("L11_CS1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
-    }
-    case 5: {
-        TString8 oName("L6_CS_TXT1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
-    }
-    case 6: {
-        TString8 oName("L7_CS1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
-    }
-    case 7: {
-        TString8 oName("L8_CS1");
-        iResult = (TINT)new (TMalloc(0x3AC, TNULL, TNULL, -1)) ASSeqState(oName, 0);
-        oName.~TString8();
-        break;
-    }
-    }
-    if (iResult != 0)
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918((void *)iResult);
+    if (pState != TNULL)
+        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pState);
 }
 
 void ANickToonsWorldState::Unk7F06EE14(const TCHAR *a_szName)
