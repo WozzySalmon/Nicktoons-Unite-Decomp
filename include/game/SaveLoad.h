@@ -21,7 +21,8 @@ struct TUnk7F23FA60Header
 
 struct TUnk7F23FA60Unk4
 {
-    TUINT8 m_aUnk00[0x18];          // 0x00
+    T2GenericDynamicVector m_oUnk0; // 0x00
+    TUINT8 m_aUnk14[4];         // 0x14
     T2GenericDynamicVector m_oUnk18; // 0x18
     TUINT8 m_aUnk2C[4];             // 0x2C
     T2GenericDynamicVector m_oUnk30; // 0x30
