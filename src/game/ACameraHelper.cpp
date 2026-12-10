@@ -1,8 +1,6 @@
 // Unit 0x7F01FB44-0x7F01FCE8 (was game/Unk7F01FB44.cpp): ACameraHelper
 // (include/game/ACameraHelper.h). Its .rodata has no "bad_alloc" string,
-// so the unit doesn't include <new>. NonMatching: fn_7F01FB74 differs in
-// its schedule only (the original stores w after the whole copy and loads
-// the 1.0f last, with lis in r7; see docs/prodg_notes.md).
+// so the unit doesn't include <new>.
 
 #include "game/ACameraHelper.h"
 #include "game/TUnk80195670.h"
@@ -14,8 +12,17 @@ void ACameraHelper::Unk7F01FB68()
     m_iUnk4 = 0;
 }
 
+// Copies a_rcSrc to a_rDst with w set to 1. Through reference parameters
+// the loads of the copy stay before its stores, as in the original
+// (docs/prodg_notes.md, inline helpers with reference parameters).
+static inline void CopyPosition(TVector4 &a_rDst, const TVector4 &a_rcSrc)
+{
+    a_rDst = a_rcSrc;
+    a_rDst.w = 1.0f;
+}
+
 void ACameraHelper::Unk7F01FB74(TVector4 &a_rPosition)
 {
-    a_rPosition = TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-    a_rPosition.w = 1.0f;
+    CopyPosition(a_rPosition,
+                 TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
 }
