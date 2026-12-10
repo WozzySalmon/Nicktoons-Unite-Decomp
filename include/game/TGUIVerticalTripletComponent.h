@@ -5,6 +5,10 @@
 #include "toshi/TGUIComponent.h"
 #include "toshi/TGUIComponentInfo.h"
 #include "toshi/TGUIElement.h"
+#include "toshi/TGUIFunction.h"
+#include "toshi/TGUIColour.h"
+#include "toshi/TGUIRectangle.h"
+#include "toshi/TMath.h"
 
 // The "3x1 Vertical Stretch" component (OpenBarnyard's
 // TGUI/TGUIVerticalTripletComponent.h): three elements stacked vertically;
@@ -44,6 +48,10 @@ public:
     static TGUIComponentInfo ms_component_info;
 
 private:
+    // Inline helpers for the animated path of Paint.
+    TSTRIPPED TINT ComputeAlphaFunction(TFLOAT a_fTime) const;
+    TSTRIPPED void ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const;
+
     TGUIElement m_aElements[Element_NUMOF]; // 0x20
 };
 
@@ -57,6 +65,22 @@ inline void *TGUIVerticalTripletComponent::operator new(TUINT a_uiSize)
 inline void TGUIVerticalTripletComponent::operator delete(void *a_pThis)
 {
     TGUIDelete(a_pThis);
+}
+
+inline TINT TGUIVerticalTripletComponent::ComputeAlphaFunction(TFLOAT a_fTime) const
+{
+    TINT iAlpha = (TUINT8)(TINT)(m_apFunctions[Function_Alpha]->Compute(a_fTime) * 255.0f);
+    TMath::Clip(iAlpha, 0, 255);
+    return iAlpha;
+}
+
+inline void TGUIVerticalTripletComponent::ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const
+{
+    TINT iSize = (TINT)m_apFunctions[Function_Size]->Compute(a_fTime);
+    a_rOffset.m_iX = -iSize / 2;
+    a_rOffset.m_iY = -iSize / 2;
+    a_rOffset.m_iWidth = iSize;
+    a_rOffset.m_iHeight = iSize;
 }
 
 #endif
