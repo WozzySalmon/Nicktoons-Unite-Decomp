@@ -86,7 +86,7 @@ public:
     // The mesh array's address, as an inline (the searches add the offset of
     // the mesh to it).
     TUnk7F06741C **GetMeshes() { return m_apMeshes04; }
-    TUINT8 m_aUnk00[0x4];              // 0x0
+    TINT m_iCount;                     // 0x0: fn_7F00FCC8 returns it
     TUnk7F06741C *m_apMeshes04[0x21]; // 0x4
     TINT m_iNumMeshes88;               // 0x88
     TINT m_iFirstMesh8C;               // 0x8C

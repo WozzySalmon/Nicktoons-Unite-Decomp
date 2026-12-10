@@ -1008,6 +1008,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F00C614.cpp"),
             Object(Matching, "game/Unk7F00BD3C.cpp"),
             Object(Matching, "game/Unk7F00D43C.cpp"),
+            Object(Matching, "game/Unk7F00FBB4.cpp"),
             Object(Matching, "game/AGameLoader.cpp"),
             Object(NonMatching, "game/ANTCharEntity.cpp"),
             Object(NonMatching, "game/Unk7F037D6C.cpp"),

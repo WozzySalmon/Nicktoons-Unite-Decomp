@@ -32,8 +32,6 @@ void Unk7F025878() __asm__("fn_7F025878");
 void Unk7F0258CC() __asm__("fn_7F0258CC");
 void Unk7F1ABE3C() __asm__("Unk7F1ABE3C__Fv");
 void Unk7F1ABF0C() __asm__("Unk7F1ABF0C__Fv");
-// Frees every node of a list (a T2DList template copy).
-void Unk7F00FC28(T2GenericDList *a_pList) __asm__("fn_7F00FC28");
 
 // The object in lbl_80195CD4 (its unit is still the original's code).
 class TUnk80195CD4 {
@@ -81,7 +79,7 @@ void AGameLoader::Unk7F00FE10()
 {
     ADeathZone::Unk7F15E88C();
     TUnk80195CD4::ms_pSingleton->Unk7F062B1C();
-    Unk7F00FC28(&AAIWaypoint::sm_FreeList);
+    AAIWaypoint::sm_FreeList.DeleteAll();
     Unk7F13F178();
     TUnk7F1EF680List::Unk7F1EFDAC();
     Unk7F1EF1AC();

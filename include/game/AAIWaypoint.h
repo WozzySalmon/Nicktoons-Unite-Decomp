@@ -13,6 +13,9 @@
 class AAIWaypointFreeList : public T2GenericDList {
 public:
     ~AAIWaypointFreeList() {}
+
+    // Deletes every waypoint (game/Unk7F00FBB4.cpp's copy; AGameLoader calls it).
+    void DeleteAll();
 };
 
 class AAIWaypoint : public T2DList<AAIWaypoint>::Node {

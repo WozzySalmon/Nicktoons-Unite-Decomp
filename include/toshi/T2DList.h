@@ -25,11 +25,10 @@ public:
         Node *m_pPrev; // 0x4
     };
 
-    // The out-of-line list copies used by the path units: their original
-    // names are the ones in OpenToshi/T2DList.h.
-    TBOOL IsEmpty() const __asm__("fn_7F00FBE0");
-    void PushBack(Node *a_pNode) __asm__("fn_7F00FBB4");
-    Node *PopFront() __asm__("fn_7F00FBF4");
+    // Out of line (game/Unk7F00FBB4.cpp), with OpenToshi/T2DList.h's names.
+    TBOOL IsEmpty() const;
+    void PushBack(Node *a_pNode);
+    Node *PopFront();
     Node *PopBack();
 
     // Unlinks every node.
