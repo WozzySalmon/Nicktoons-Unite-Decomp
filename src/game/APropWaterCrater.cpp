@@ -86,30 +86,32 @@ void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rC
     m_fUnk114 = 0.15f;
     m_pUnk110 = (APropWater *)ANTEntityManager::ms_pSingleton->Unk7F080774(&APropWater::ms_oClass);
 
-    TVector4 vUnk1(a_rUnk1);
-    TVector4 vUnk2(a_rUnk2);
-    m_pUnk110->Unk7F13B418(vUnk1, vUnk2, a_szWaterProp, a_iUnk6, a_fUnk1, a_iUnk7, a_fUnk2, a_fUnk3);
+    m_pUnk110->Unk7F13B418(TVector4(a_rUnk1), TVector4(a_rUnk2), a_szWaterProp, a_iUnk6, a_fUnk1, a_iUnk7, a_fUnk2, a_fUnk3);
 
-    TString8 strCreator(a_szCreator);
+    TString8 strCreator((T2Allocator *)TNULL);
+    strCreator = a_szCreator;
     Unk7F082B04(a_rColour);
     Unk7F0827A0();
 
-    TString8 strWaterProp(strCreator);
-    TUnk80195870::ms_pSingleton->Unk7F059F60(&strWaterProp, &m_oUnkD0);
+    TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
+    {
+        TString8 strWaterProp(strCreator.m_pBuffer);
+        pManager->Unk7F059F60(&strWaterProp, &m_oUnkD0);
+    }
 
     Unk7F08461C(1);
 
-    if (m_oUnkD0.m_pUnk2C->m_pUnk18->m_pCollision != TNULL) {
-        m_pUnk20->m_pList = new TUnk7F067DE0();
-        m_pUnk20->m_pList->Unk7F067E24(m_oUnkD0.m_pUnk2C->m_pUnk18->m_pCollision,
-                                      (TUnk7F0674F8 *)m_oUnkD0.m_pUnk2C->m_pUnk04);
+    TUnk7F067434 *pSet = m_oUnkD0.GetModel()->m_pUnk18->m_pCollision;
+    if (pSet) {
+        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_oUnkD0.GetModel()->m_pUnk04);
+        m_pUnk20->m_pList = pList;
     } else {
-        m_pUnk20->m_vUnk20.Unk7F298D20(a_rColour);
+        m_pUnk20->m_vUnk20 = a_rColour;
     }
     m_pUnk20->m_iUnk38 = lbl_80197CFC;
 
-    TString8 strNozzle("ch_nozzle");
-    m_iUnk118 = m_oUnkD0.m_pUnk2C->Unk7F05C1C0(strNozzle);
+    m_iUnk118 = m_oUnkD0.m_pUnk2C->Unk7F05C1C0(TString8("ch_nozzle"));
 }
 
 void APropWaterCrater::Unk7F084118(const TVector4 &a_rcPosition)
