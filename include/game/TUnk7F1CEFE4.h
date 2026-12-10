@@ -1,0 +1,28 @@
+#ifndef GAME_TUNK7F1CEFE4_H
+#define GAME_TUNK7F1CEFE4_H
+
+#pragma interface
+
+#include "game/TUnkGUIElement.h"
+#include "toshi/TInputInterface.h"
+
+class AWeaponUpgradeState;
+
+// The info box shown over the weapon upgrade screen (0x70 bytes; code in
+// game/TUnk7F1CEFE4.cpp). The three new virtual functions keep their slots'
+// addresses' names. Its virtual functions are all inline, yet the original
+// has one global copy of the compiler-written destructor and Unk12, after
+// the constructor, which the derived classes' vtables in other units use:
+// #pragma interface here and #pragma implementation in that unit give that.
+class TUnk7F1CEFE4 : public TUnkGUIElement {
+public:
+    TUnk7F1CEFE4(void *a_pUnk);
+
+    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
+    virtual void Unk12() {}
+    virtual TINT Unk13() = 0;
+
+    AWeaponUpgradeState *m_pUnk4C; // 0x4C
+};
+
+#endif

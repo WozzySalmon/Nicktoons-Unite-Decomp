@@ -20208,11 +20208,13 @@ copies differ and are not merged (75-85 instructions).
   themselves.
 - TUnk7F1CDE44's leftover 1.0f/0.0f pair comes from a TSTRIPPED stand-in
   (`TUnk7F1CDE44::UnkStripped`).
-- TUnk7F1CEFE4 doesn't link: its code verifies, but the original has a
-  global compiler-written destructor (0x7F1CF030, only calls
-  `_._14TUnkGUIElement`) followed by a global `Unk12` (0x7F1CF050). With
-  `Unk12` out of line the destructor comes after it; with an explicit
-  destructor, that destructor also stores the vtable.
+- TUnk7F1CEFE4 links (follow-up). The original has a global
+  compiler-written destructor (0x7F1CF030) and a global `Unk12`
+  (0x7F1CF050) after the constructor, and TUnk7F1D0750's vtable in another
+  unit points at that `Unk12`. The class moved to its own header
+  TUnk7F1CEFE4.h with `#pragma interface`, and TUnk7F1CEFE4.cpp has
+  `#pragma implementation`. (Out-of-line `Unk12` puts the destructor after
+  it; an explicit destructor stores the vtable.)
 - TUnk7F1CBB30, TUnk7F1CE810 and TUnk7F1CF054 still have functions that
   differ (`Unk01`, `fn_7F1CE928`, `fn_7F1CF6AC`, `fn_7F1D0050`,
   `fn_7F1D035C`).
@@ -20266,11 +20268,12 @@ copies differ and are not merged (75-85 instructions).
   (`TUnk7F2402A8::Unk00`, vtable 0x800A8678) that nothing constructs.
 - ASaveLoadJobs.h has its classes in the original's order: global vtables
   come out in the reverse of the class order. TUnk80195F10.cpp's code and
-  `.rodata` match, but it doesn't link: the original writes the inline
-  `~TUnk7F23F844` first of the inline destructors at the end, ours last.
-  Ours only needs TUnk7F23F844's (local) vtable once the other inline
-  destructors are written; something in the original needed it earlier.
-  Defining the destructor `inline` outside the class changes nothing.
+  `.rodata` match. The original writes the inline `~TUnk7F23F844` first
+  of the inline destructors at the end; without help ours comes last,
+  because only the other inline destructors use TUnk7F23F844's vtable.
+  A `TSTRIPPED` stand-in that calls the destructor directly
+  (`a_pStep->TUnk7F23F844::~TUnk7F23F844()`) fixes it, and the file links
+  (follow-up).
 - TUnk7F240314.cpp: `Unk7F240648` still differs.
 
 ### Unk7F1C27E4 split into seven files

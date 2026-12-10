@@ -12,28 +12,10 @@
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 #include "game/TUnk7F203B2C.h"
+#include "game/TUnk7F1CEFE4.h"
 
 // TUnk7F2AE940, TUnk7F2AE5C0 and their GUI functions are declared in
 // include/game/ALoadingScreenState.h.
-
-
-// The info box shown over the weapon upgrade screen (0x70 bytes; code in
-// game/TUnk7F1CEFE4.cpp). The three new virtual functions keep their slots'
-// addresses' names. In the original the compiler-written destructor and
-// Unk12 are global functions after the constructor; here, with no virtual
-// function defined out of line, they come out local.
-class AWeaponUpgradeState;
-
-class TUnk7F1CEFE4 : public TUnkGUIElement {
-public:
-    TUnk7F1CEFE4(void *a_pUnk);
-
-    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
-    virtual void Unk12() {}
-    virtual TINT Unk13() = 0;
-
-    AWeaponUpgradeState *m_pUnk4C; // 0x4C
-};
 
 // The save-or-load prompt over the weapon upgrade screen (0xA4 bytes; code in
 // game/Unk7F1D0750.cpp). It holds a copy of the save slot's data.
