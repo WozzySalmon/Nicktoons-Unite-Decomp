@@ -139,11 +139,11 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if (pCollision->Unk7F068608(Unk7F0847A8(), Unk7F084640(), vDir, &fDistance,
                                                  vVelocity, 0.0f, &iHit, 0x27, 0) != 0) {
                 Unk7F1427D0();
-                return;
+            } else {
+                TVector4 vNew = m_vTranslation + vMove;
+                APickup2::Unk7F084118(vNew);
+                m_fUnk168 += TUnk8019599C::ms_pSingleton->m_pUnk2C->m_fUnk00 * a_fDeltaTime;
             }
-            TVector4 vNew = m_vTranslation + vMove;
-            APickup2::Unk7F084118(vNew);
-            m_fUnk168 += TUnk8019599C::ms_pSingleton->m_pUnk2C->m_fUnk00 * a_fDeltaTime;
         }
     }
 }
@@ -214,11 +214,8 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
     TVector4 vResult;
     TINT iOut;
 
-    TVector4 vStart = Unk7F0847A8() + TVector4(0.0f, m_fUnk110, 0.0f);
-    TVector4 *pBox = Unk7F084640();
-
     if (pWorld->Unk7F063110(
-            vStart, *pBox, vScaled, &fMag, &vResult, 0.0f, &iOut,
+            Unk7F0847A8() + TVector4(0.0f, m_fUnk110, 0.0f), *Unk7F084640(), vScaled, &fMag, &vResult, 0.0f, &iOut,
             reinterpret_cast<TUnk7F063540Source *>(m_pUnk170)->m_pUnk20,
             TNULL, 8, -0xB1, 0x27) != TNULL) {
         if (!(m_vUnk120.Magnitude() > 1.5f)) {
@@ -226,14 +223,15 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
             Unk7F142F50();
             m_iUnk130 = 0;
         } else {
+            TFLOAT fDot = m_vUnk120.Unk7F299154(vResult);
             TVector4 vPush = vResult;
-            vPush.Multiply(2.0f * m_vUnk120.Unk7F299154(vResult));
+            vPush.Multiply(2.0f * fDot);
             m_vUnk120 -= vPush;
             m_vUnk120.Multiply(0.4f);
         }
     }
 
-    TVector4 vPos = m_vTranslation + m_vUnk120 * a_fDeltaTime;
+    TVector4 vPos = GetTranslation() + m_vUnk120 * a_fDeltaTime;
     APickup2::Unk7F084118(vPos);
 }
 

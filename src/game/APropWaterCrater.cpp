@@ -134,3 +134,11 @@ void APropWaterCrater::Unk7F08461C(TINT a_iUnk)
     m_pUnk110->Unk7F08461C(a_iUnk);
     AWorldPropStatic::Unk7F08461C(a_iUnk);
 }
+
+// A stand-in for a function the original linker removed: the -1.0f just
+// before the vtables in this unit's .rodata is its constant.
+static TFLOAT UnkStripped() TSTRIPPED;
+static TFLOAT UnkStripped()
+{
+    return -1.0f;
+}

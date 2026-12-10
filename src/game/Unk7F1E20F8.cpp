@@ -32,13 +32,12 @@ void TUnk7F1E20F8::Unk7F1E2180(TFLOAT a_fDeltaTime)
         do {
             m_fUnk18 -= m_fUnk0C;
             TINT iSign;
-            if (m_fUnk10 > -m_fUnk00) {
-                if (m_fUnk00 > m_fUnk10)
-                    iSign = ARandom::GetSingleton()->m_oRandom.GetInt(2) != 0 ? 1 : -1;
-                else
-                    iSign = -1;
-            } else
+            if (!(-m_fUnk00 < m_fUnk10))
                 iSign = 1;
+            else if (m_fUnk00 > m_fUnk10)
+                iSign = ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0 ? -1 : 1;
+            else
+                iSign = -1;
             m_fUnk14 = (TFLOAT)iSign * m_fUnk08 + m_fUnk14;
         } while (m_fUnk0C < m_fUnk18);
     }

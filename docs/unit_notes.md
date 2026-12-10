@@ -20462,3 +20462,64 @@ Tried with `fncmp --variants`; none of these forms matched:
   argument moves are scheduled differently.
 - The GUI components' `Paint` (1 off, five files): see the 2026-12-10
   note above; skipped.
+
+### Mid-size pass (one or two functions 20-100 instructions off)
+
+Partly fixed (committed; still NonMatching):
+- `game/APickup2.cpp` `Unk7F082B5C` (51 -> 37 off): the move after the
+  floor test is the `else` of `if (Unk7F068608(...))`, not code after an
+  early `return`, which gives the original's frame size. Left: `vVelocity`
+  gets the stack slot at 0x20 (the original 0x30) and the first
+  `Multiply` temporary a new slot 0x40. Tried `=` initialisation, a named
+  target vector, declare-then-assign, `m_vTranslation` vs
+  `GetTranslation()`.
+- `game/APickup2.cpp` `Unk7F142A1C` (57 -> 8 off): the start vector is a
+  temporary passed straight to `Unk7F063110`; the dot product is computed
+  before `vResult` is copied; the last line reads `GetTranslation()`.
+  Left: `vPush` gets slot 0x68 (operator+'s local) instead of 0x38 (the
+  argument temporary). Named start, named offset, a reference, a block and
+  declare-then-assign don't fix it.
+- `game/Unk7F1E20F8.cpp` `fn_7F1E2180` (23 -> 20 off): the sign test is
+  `if (!(-m_fUnk00 < m_fUnk10)) 1; else if (m_fUnk00 > m_fUnk10)
+  GetInt(2) == 0 ? -1 : 1; else -1`. Left: the original reuses the loop
+  test's `m_fUnk0C` load in the body; `while` and `for` forms are worse.
+- `game/APropWaterCrater.cpp`, `game/AProjectileCrockerSpawnGrunt.cpp`:
+  the `-1.0f` just before the vtables is a removed function (a `TSTRIPPED`
+  static stand-in at the end of each file); `.rodata` now matches.
+
+Not fixed:
+- `game/ALetterBoxHudElement.cpp` `fn_7F01C7B4` (47 vs 49): the original
+  saves r30, which holds a dead copy of an uninitialised value. Orders of
+  the bottom-bar arithmetic don't change it; the permuter got to 6 off
+  only by reusing a variable for two values.
+- `game/AParticleEffectTrigger.cpp` `Unk7F0828CC` (103 vs 104): the
+  original reloads `m_fMinTime` after loading the random singleton instead
+  of reusing the `-1.0f` test's load. `GetFloatMinMax`, a `TRandom &`,
+  inverted conditions and a bool local don't change it. The permuter can't
+  parse the file.
+- `game/Unk7F024610.cpp` `fn_7F0256D4` (55 vs 71): the original keeps the
+  empty `TPString8`'s destructor (the null test isn't folded): the match
+  goes to r30, then the destructor, then the test. A named local, a bool
+  local, a block, inline helpers and a by-value return all fold it away;
+  declaring the string before `HasNamedAnimation() &&` keeps it but in the
+  wrong order (67 vs 71).
+- `game/TUnk7F1FE5D0.cpp` `Unk7F1FF6C8` (66 off, same count): register
+  allocation; the original keeps the 0 for `m_pUnk40 = TNULL` in a saved
+  register outside the loop (one more saved register).
+- `game/TUnk7F1FFB9C.cpp` `Unk7F1FFE94` (24 off, same count): scheduling of
+  the second `GetFloatMinMax`'s constants and the forward-vector copy.
+- `game/APropWaterCrater.cpp` `Unk7F0828CC` (96 vs 97): the original
+  stores `m_pUnk20->m_iUnk38 = 0` from a fresh `li r0,0` instead of the
+  register holding 0 for the `TPString8` locals.
+- `game/AProjectileCrockerSpawnGrunt.cpp` `Unk03` (215 vs 214): the
+  original calls `Unk06()` in both the "too far" branch and the hit branch
+  (no call after the `if`, no `return` in the miss branch) and the
+  compiler merges the two calls. That source gives the original's block
+  layout, but here the scheduler moves the vtable load above the unused
+  normal vector's stores, so the merge leaves one load behind and every
+  later instruction shifts; the old source is kept.
+- `game/Unk7F1C8B04.cpp` `Unk07` (5 off: the copy order of the
+  `TUnkCommand` passed by value) and `Unk7F1C9470` (103 vs 110: the
+  original has one more 16-byte temporary; `(TUnkCommand)Back()` goes to
+  a temporary, then `oNext`, then another copy of `oNext`, then the
+  argument copy).

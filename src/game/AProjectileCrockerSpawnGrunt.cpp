@@ -129,3 +129,11 @@ void AProjectileCrockerSpawnGrunt::Unk7F170C28(const TVector4 &a_rUnk)
     TVector4 vParams(0.0f, 9.8f, 0.0f, 1.0f);
     m_oUnk50.Unk7F1ACD90(vParams, m_vUnk10, a_rUnk, m_vUnk10.y - 1.0f);
 }
+
+// A stand-in for a function the original linker removed: the -1.0f just
+// before the vtables in this unit's .rodata is its constant.
+static TFLOAT UnkStripped() TSTRIPPED;
+static TFLOAT UnkStripped()
+{
+    return -1.0f;
+}
