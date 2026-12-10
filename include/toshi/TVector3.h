@@ -48,6 +48,13 @@ public:
         z -= a_rcVec.z;
         return *this;
     }
+    // OpenToshi's: a - b, component by component.
+    void Substract(const TVector3 &a_rcVec1, const TVector3 &a_rcVec2)
+    {
+        x = a_rcVec1.x - a_rcVec2.x;
+        y = a_rcVec1.y - a_rcVec2.y;
+        z = a_rcVec1.z - a_rcVec2.z;
+    }
     void Multiply(TFLOAT a_fScalar)
     {
         x *= a_fScalar;

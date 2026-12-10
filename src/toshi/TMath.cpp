@@ -321,10 +321,9 @@ TBOOL TMath::AABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfExt
 void TMath::GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices, TVector3 *a_pOutEdgeDirs)
 {
     for (TINT i = 0; i < 3; i++) {
-        const TVector3 &rcNext = *a_ppVertices[(i == 2) ? 0 : i + 1];
-        const TVector3 &rcThis = *a_ppVertices[i];
+        TINT iNext = (i == 2) ? 0 : i + 1;
 
-        a_pOutEdgeDirs[i].Set(rcNext.x - rcThis.x, rcNext.y - rcThis.y, rcNext.z - rcThis.z);
+        a_pOutEdgeDirs[i].Substract(*a_ppVertices[iNext], *a_ppVertices[i]);
         a_pOutEdgeDirs[i].Normalize();
     }
 }
@@ -332,8 +331,10 @@ void TMath::GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices,
 void TMath::TriangleNormalCounterClockwise(TVector3 &a_rNormal, const TVector3 &a_rcVertex1, const TVector3 &a_rcVertex2,
                                            const TVector3 &a_rcVertex3)
 {
-    TVector3 vEdge1 = a_rcVertex2 - a_rcVertex1;
-    TVector3 vEdge2 = a_rcVertex3 - a_rcVertex1;
+    TVector3 vEdge1;
+    TVector3 vEdge2;
+    vEdge1.Substract(a_rcVertex2, a_rcVertex1);
+    vEdge2.Substract(a_rcVertex3, a_rcVertex1);
 
     a_rNormal.CrossProduct(vEdge1, vEdge2);
     a_rNormal.Normalize();
@@ -341,10 +342,17 @@ void TMath::TriangleNormalCounterClockwise(TVector3 &a_rNormal, const TVector3 &
 
 void TMath::TriangleUnscaledNormalCounterClockwise(TVector4 &a_rNormal, const TVector3 *const *a_ppVertices)
 {
-    TVector4 vEdge1(a_ppVertices[1]->x - a_ppVertices[0]->x, a_ppVertices[1]->y - a_ppVertices[0]->y,
-                    a_ppVertices[1]->z - a_ppVertices[0]->z, 1.0f);
-    TVector4 vEdge2(a_ppVertices[2]->x - a_ppVertices[0]->x, a_ppVertices[2]->y - a_ppVertices[0]->y,
-                    a_ppVertices[2]->z - a_ppVertices[0]->z, 1.0f);
+    TVector4 vEdge1;
+    TVector4 vEdge2;
+    TVector4 *pEdge1 = &vEdge1;
+    pEdge1->x = a_ppVertices[1]->x - a_ppVertices[0]->x;
+    pEdge1->y = a_ppVertices[1]->y - a_ppVertices[0]->y;
+    pEdge1->z = a_ppVertices[1]->z - a_ppVertices[0]->z;
+    pEdge1->w = 1.0f;
+    vEdge2.x = a_ppVertices[2]->x - a_ppVertices[0]->x;
+    vEdge2.y = a_ppVertices[2]->y - a_ppVertices[0]->y;
+    vEdge2.z = a_ppVertices[2]->z - a_ppVertices[0]->z;
+    vEdge2.w = 1.0f;
 
     a_rNormal.CrossProduct(vEdge1, vEdge2);
 }
