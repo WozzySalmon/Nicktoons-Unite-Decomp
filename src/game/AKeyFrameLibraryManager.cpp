@@ -191,28 +191,12 @@ TBOOL AKeyFrameLibraryManager::LoadLibrary(TFile *a_pFile, const TCHAR *a_szName
 
 TBOOL AKeyFrameLibraryManager::UnrefLibrary(const TCHAR *a_szName)
 {
-    TString8 oName(a_szName, TNULL);
-    LibraryMap::Node *pNode = static_cast<LibraryMap::Node *>(m_oLibraries.m_oRoot.m_pLeft);
-    LibraryMap::Node *pFound = static_cast<LibraryMap::Node *>(&m_oLibraries.m_oRoot);
-    if (pNode != &T2GenericRedBlackTree::ms_oNil) {
-        for (;;) {
-            TINT iCmp = pNode->m_Value.m_First.Compare(oName, -1);
-            if (iCmp == 0) {
-                pFound = pNode;
-                break;
-            }
-            pNode = static_cast<LibraryMap::Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
-            if (pNode == &T2GenericRedBlackTree::ms_oNil)
-                break;
-        }
-    }
-    LibraryMap::Iterator it(pFound);
-    LibraryMap::Iterator oEnd = m_oLibraries.End();
-    if (it != oEnd) {
+    LibraryMap::Iterator it = FindLibrary(m_oLibraries, a_szName);
+    LibraryMap::Node *pEnd = m_oLibraries.End().GetNode();
+    if (it.GetNode() != pEnd) {
         GetLibraryManager()->UnloadLibrary(it->m_Second);
         m_oLibraries.Remove(it);
     }
-    return TTRUE;
 }
 
 void AKeyFrameLibraryManager::UnloadLibrary(LibraryMap::Node *&a_rpNode)
