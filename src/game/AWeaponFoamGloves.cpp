@@ -22,43 +22,24 @@ TFLOAT s_fFoamGlovesAimCache;
 TINT s_iFoamGlovesAimInitialised;
 
 AWeaponFoamGloves::AWeaponFoamGloves()
+    : m_fUnk20(1.0f), m_iUnk24(0), m_iUnk3C(0), m_pUnk40(TNULL), m_pUnk44(TNULL), m_pUnk48(TNULL),
+      m_fUnk4C(1.0f), m_fUnk50(1.0f), m_iUnk54(-1), m_iUnk68(0), m_fUnk6C(1.0f)
 {
-    TFLOAT *pTimers = m_afUnk60;
-    m_pUnk48 = TNULL;
-    m_fUnk50 = 1.0f;
-    m_iUnk54 = -1;
-    m_fUnk20 = 1.0f;
-    m_iUnk24 = 0;
-    m_iUnk3C = 0;
-    m_pUnk40 = TNULL;
-    m_pUnk44 = TNULL;
-    m_fUnk4C = 1.0f;
-    m_iUnk68 = 0;
-    m_fUnk6C = 1.0f;
-    m_pUnk70 = TMalloc(0x800, TNULL, TNULL, -1);
-    {
-        TString8 oName("bob_glove_R", 0);
-        m_pUnk2C = lbl_801958A0->Unk7F05F25C(oName);
-    }
+    void *pBuffer = TMalloc(0x800, TNULL, TNULL, -1);
+    for (TINT i = 0; i < 32; i++)
+        new (&((TMatrix44 *)pBuffer)[i]) TMatrix44();
+    m_pUnk70 = pBuffer;
+    m_pUnk2C = lbl_801958A0->Unk7F05F25C(TString8("bob_glove_R", 0));
     m_pUnk2C->Unk7F05C010(0);
     m_pUnk2C->Unk7F05D0AC();
-    {
-        TString8 oName("bob_glove_L", 0);
-        m_pUnk28 = lbl_801958A0->Unk7F05F25C(oName);
-    }
+    m_pUnk28 = lbl_801958A0->Unk7F05F25C(TString8("bob_glove_L", 0));
     m_pUnk28->Unk7F05C010(0);
     m_pUnk28->Unk7F05D0AC();
-    {
-        TString8 oName("trail", 0);
-        m_iUnk30 = m_pUnk2C->Unk7F05C1C0(oName);
-    }
-    {
-        TString8 oName("trail", 0);
-        m_iUnk34 = m_pUnk28->Unk7F05C1C0(oName);
-    }
+    TFLOAT *pTimers = m_afUnk60;
+    m_iUnk30 = m_pUnk2C->Unk7F05C1C0(TString8("trail", 0));
+    m_iUnk34 = m_pUnk28->Unk7F05C1C0(TString8("trail", 0));
     for (TINT i = 0; i < 2; i++) {
-        TString8 oName("fx_sbtrail", 0);
-        m_apUnk58[i] = lbl_801958A0->Unk7F05F25C(oName);
+        m_apUnk58[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_sbtrail", 0));
         if (m_apUnk58[i] != TNULL) {
             m_apUnk58[i]->Unk7F05C808();
             m_apUnk58[i]->Unk7F05CD80(0);
@@ -75,20 +56,21 @@ AWeaponFoamGloves::~AWeaponFoamGloves()
         delete m_pUnk40;
     if (m_pUnk44)
         delete m_pUnk44;
-    if (m_pUnk2C) {
+    {
         AModelInstance *pModel = m_pUnk2C.Get();
         m_pUnk2C = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
-    if (m_pUnk28) {
+    {
         AModelInstance *pModel = m_pUnk28.Get();
         m_pUnk28 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
     if (m_pUnk48) {
-        for (AParticle *pParticle = m_pUnk48->m_oParticleList.Head();
-             pParticle != m_pUnk48->m_oParticleList.End(); pParticle = pParticle->Next())
-            pParticle->m_iUnk6C = 0;
+        TNodeList<AParticle> *pList = &m_pUnk48->m_oParticleList;
+        TNodeList<AParticle>::Iterator it = TNULL;
+        for (it = pList->Begin(); it != pList->End(); it++)
+            it->m_iUnk6C = 0;
     }
     if (m_pUnk70) {
         TFree(m_pUnk70);
@@ -107,27 +89,18 @@ void AWeaponFoamGloves::Unk7F18BA14(void *a_pEntity)
     ANTWorldEntityAnimated *pEntity = static_cast<ANTWorldEntityAnimated *>(a_pEntity);
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        TString8 oName("c_r_hand", 0);
-        m_iUnk18 = oRef.Get()->Unk7F05C1C0(oName);
+        m_iUnk18 = oRef.Get()->Unk7F05C1C0(TString8("c_r_hand", 0));
     }
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        TString8 oName("ch_l_locator", 0);
-        m_iUnk1C = oRef.Get()->Unk7F05C1C0(oName);
+        m_iUnk1C = oRef.Get()->Unk7F05C1C0(TString8("ch_l_locator", 0));
     }
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        TString8 oName("ch_main_locator", 0);
-        m_iUnk54 = oRef.Get()->Unk7F05C1C0(oName);
+        m_iUnk54 = oRef.Get()->Unk7F05C1C0(TString8("ch_main_locator", 0));
     }
-    {
-        TString8 oName("karateglove_r_locator", 0);
-        m_iUnk10 = m_pUnk2C->Unk7F05C1C0(oName);
-    }
-    {
-        TString8 oName("karateglove_l_locator", 0);
-        m_iUnk14 = m_pUnk28->Unk7F05C1C0(oName);
-    }
+    m_iUnk10 = m_pUnk2C->Unk7F05C1C0(TString8("karateglove_r_locator", 0));
+    m_iUnk14 = m_pUnk28->Unk7F05C1C0(TString8("karateglove_l_locator", 0));
     m_pUnk40 = new TUnk7F1E6BEC(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
     m_pUnk44 = new TUnk7F1E6BEC(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
     m_pEntity = a_pEntity;
