@@ -32,6 +32,10 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
+    // Stand-in for the unreferenced -1.0f after the last function's
+    // constants: the function that used it was removed by the linker.
+    static TFLOAT UnkStripped() TSTRIPPED;
+
     // Stops the trail and glow effects.
     void Unk7F16F2D0();
     // Grows ring a_iIndex and fades it out.

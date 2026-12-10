@@ -321,3 +321,8 @@ void AProjectileCrockerPowerDrain::Unk7F16F818(const TVector4 &a_rVelocity)
     m_vUnk20 = a_rVelocity;
     m_vUnk130 = a_rVelocity;
 }
+
+TFLOAT AProjectileCrockerPowerDrain::UnkStripped()
+{
+    return -1.0f;
+}

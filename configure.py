@@ -727,7 +727,7 @@ config.libs = [
             Object(NonMatching, "game/APropPrism.cpp"),
             Object(Matching, "game/Unk7F16C7F8.cpp"),
             Object(NonMatching, "game/Unk7F16D8D4.cpp"),
-            Object(NonMatching, "game/AProjectileCrockerPowerDrain.cpp"),
+            Object(Matching, "game/AProjectileCrockerPowerDrain.cpp"),
             Object(NonMatching, "game/AZombieBase.cpp"),
             Object(NonMatching, "game/AProjectileCrockerSeekerMissile.cpp"),
             Object(Matching, "game/ASysShaderHAL.cpp"),
