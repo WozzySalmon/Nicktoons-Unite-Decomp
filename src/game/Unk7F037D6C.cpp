@@ -1280,10 +1280,9 @@ void ASoundManager::Unk7F03FD90()
     fn_800286F0(0);
 }
 
-// Sets FMOD up with its buffers. One instruction long: the original sets
-// r3 to 0 before the FSOUND_Init test's branch and returns 1 on the way
-// through (tried early returns, a result variable and a signed char
-// FSOUND_Init).
+// Sets FMOD up with its buffers. The result goes through a local (as with
+// FMOD's other calls): with a plain `if (...) { ...; return TTRUE; } return
+// TFALSE;` the scheduler puts the TFALSE block first.
 TBOOL ASoundManager::Unk7F03FC54()
 {
     m_iUnkAAF4C = 0x300000;
@@ -1292,15 +1291,17 @@ TBOOL ASoundManager::Unk7F03FC54()
     m_iUnkAAF54 = 0xBE000;
     m_pUnkAAF58 = TMalloc(m_iUnkAAF54, TNULL, TNULL, -1);
     fn_7F2D4C64(m_pUnkAAF58, m_iUnkAAF54, 0, 0, 0);
-    if (fn_7F2D6EB0(0x7D1C, 0, 0) != 0) {
+    TINT iInit = fn_7F2D6EB0(0x7D1C, 0, 0);
+    TBOOL bResult = TFALSE;
+    if (iInit != 0) {
         fn_7F2DA7D8();
         fn_7F2E0BFC(0x5DC);
         fn_7F2D7CA4(1.0f);
         fn_7F2D7D34(1.0f);
         fn_7F2D7C44(1.0f);
-        return TTRUE;
+        bResult = TTRUE;
     }
-    return TFALSE;
+    return bResult;
 }
 
 void ASoundManager::OnDestroy()
