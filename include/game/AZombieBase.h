@@ -61,7 +61,7 @@ public:
 
     // Reads the first entry of the property list: the enemy to spawn and its
     // pickups ("MinPickups", "MaxPickups", "Target", "PickupType").
-    void Unk7F1A4A48(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F1A4A48");
+    void Unk7F1A4A48(class TUnk7F069E78 *a_pProperties);
     // Sets the possessing ghost (TNULL when it leaves).
     void Unk7F1A54C0(ANTCharEntity *a_pGhost);
     // Starts a stun for the given hit type; TTRUE if it is stunned.
