@@ -119,8 +119,8 @@ extern TUnk7F1C2928 s_aAPlayerBehaviourList;
 // The three enemy classes whose attributes modify the behaviour's speed,
 // followed by the pointer to the matching values. The original's table has
 // four words; only the first three are iterated over.
-static const TFLOAT s_afAPlayerBehaviourValues[4] = { 1.0f, 0.5f, 0.75f, 0.0f };
-static const TAPlayerBehaviourEnemyTable s_oAPlayerBehaviourEnemyTable = {
+static const TFLOAT s_afAPlayerBehaviourValues[3] __asm__("lbl_8005B30C") = { 1.0f, 0.5f, 0.75f };
+static const TAPlayerBehaviourEnemyTable s_oAPlayerBehaviourEnemyTable __asm__("lbl_8005B2FC") = {
     { &AEnemyBoss::ms_oClass, &ASyndicateGrunt::ms_oClass, &AGhostGuard::ms_oClass },
     s_afAPlayerBehaviourValues,
 };
@@ -657,9 +657,9 @@ TFLOAT APlayerBehaviour::Unk7F1B9C50()
         return 1.5f;
     TVector4 vSize = *TUnk80195D14::ms_pSingleton->GetPlayer(m_iUnkD4)->Unk7F084640();
     TFLOAT fSize = TMath::Max(vSize.x, vSize.z);
-    if (!(fSize > 0.15f))
-        return 1.5f;
-    return fSize + 3.0f;
+    if (fSize > 0.15f)
+        return fSize + 3.0f;
+    return 1.5f;
 }
 
 void APlayerBehaviour::SetUnk10(TINT a_iUnk)
