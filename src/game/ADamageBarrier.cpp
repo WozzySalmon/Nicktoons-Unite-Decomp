@@ -34,7 +34,7 @@ void ADamageBarrier::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TPString8 oName;
     if (a_pProperties->Unk7F069F8C(oName, "Model")) {
-        if (oName.GetString8().Length() > 0) {
+        if (((const TString8 *)oName)->Length() > 0) {
             TUnk801958A0 *pManager = TUnk801958A0::ms_pSingleton;
             const TString8 *pName = oName;
             AModelInstance *pNew = (AModelInstance *)pManager->Unk7F05F25C(*pName);
@@ -56,7 +56,7 @@ void ADamageBarrier::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pModel.Get()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     } else {
-        m_pUnk20->m_vUnk20 = oVec;
+        m_pUnk20->SetUnk20(oVec);
     }
 }
 
