@@ -22,13 +22,11 @@ void AFxGlow::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     ANTWorldEntityStaticMesh::Unk7F0828CC(a_pProperties);
 
-    TUnk7F059C10 *pUnk = &m_oUnkD0;
-    pUnk->m_pUnk2C->Unk7F05C808();
-    pUnk->m_pUnk2C->m_uiUnk14 |= 0x10;
+    m_oUnkD0.GetModel()->Unk7F05C808();
+    m_oUnkD0.GetModel()->m_uiUnk14 |= 0x10;
 
     TVector4 oVec(0.0f, 0.0f, 0.0f, 1.0f);
-    AModelInstance *pModel = pUnk->m_pUnk2C;
-    pModel->Unk7F05D2F0(oVec);
+    m_oUnkD0.GetModel()->Unk7F05D2F0(oVec);
 
     TFLOAT fGlowOffset;
     a_pProperties->Unk7F069E78(fGlowOffset, "GlowOffset");
