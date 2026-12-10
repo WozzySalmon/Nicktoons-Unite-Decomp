@@ -330,19 +330,16 @@ void AGhostPirate::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void AGhostPirate::Unk7F0BE470()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
-    ANTWorldEntity *pWorld = static_cast<ANTWorldEntity *>(pChar);
-
     if (m_iUnk470 != 0) {
         TUnk7F13ED24 *pList = static_cast<TUnk7F13ED24 *>(static_cast<AEnemy *>(this));
         if (pList->Unk7F13F218() != TNULL) {
             pList->Unk7F13F218()->Unk7F08467C(TNULL, TNULL);
-            pWorld->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x37);
+            FindComponent<AGhostSchedule>()->Unk7F1C1548(0x37);
             return;
         }
     }
 
-    pWorld->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x38);
+    FindComponent<AGhostSchedule>()->Unk7F1C1548(0x38);
 }
 
 void AGhostPirate::Unk7F07C2F0(TINT a_iUnk)
