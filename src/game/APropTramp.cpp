@@ -28,14 +28,9 @@ extern TPooledString8 *lbl_80197128 __asm__("lbl_80197128");
 TDEFINE_CLASS(APropTramp, AWorldPropAnimated, 0x10000, 16);
 
 APropTramp::APropTramp()
-    : AWorldPropAnimated(), m_aUnk174(&lbl_80197624, 4, 4)
+    : AWorldPropAnimated(), m_iUnk170(0), m_aUnk174(&lbl_80197624, 4, 4), m_fUnk190(3.5f), m_pUnk194(TNULL), m_pUnk198(TNULL), m_iUnk19C(0x46)
 {
-    m_iUnk170 = 0;
-    m_fUnk190 = 3.5f;
-    m_pUnk198 = TNULL;
-    m_iUnk19C = 0x46;
     m_ucUnkB8 |= 0x80;
-    m_pUnk194 = TNULL;
 }
 
 APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
@@ -201,11 +196,9 @@ void APropTramp::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 void APropTramp::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
                              const TCHAR *a_szName, void *a_pUnk)
 {
-    TVector4 a[3];
-    for (TINT i = 0; i < 3; i++)
-        a[i] = ((const TVector4 *)a_pTransform)[i];
-    TVector4 v = *a_pAABB;
-    AWorldPropAnimated::Unk7F13D4A4((const TMatrix44 *)a, &v, a_szName, a_pUnk);
+    TMatrix44 oMatrix = *a_pTransform;
+    TVector4 oVec = *a_pAABB;
+    AWorldPropAnimated::Unk7F13D4A4(&oMatrix, &oVec, a_szName, a_pUnk);
     m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
     m_iUnk19C = 0x46;
     Unk7F07DB8C();
