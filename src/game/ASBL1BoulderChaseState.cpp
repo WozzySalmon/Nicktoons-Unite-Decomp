@@ -51,13 +51,14 @@ void ASBL1BoulderChaseState::Unk7F200D44(const TCHAR *a_szName, T2DynamicVector<
         return;
 
     TVector4 v10, v20, v30, v40;
+    const TFLOAT fScale = 25.0f;
     v10 = pEntity->m_vTranslation;
     v30 = pEntity->m_vTranslation - pNode->m_vTranslation;
     v30.Normalise();
     v30.x = -v30.x;
     v30.y = -v30.y;
     v30.z = -v30.z;
-    v30.Multiply(25.0f);
+    v30.Multiply(fScale);
 
     while (pNode != TNULL) {
         v20 = pNode->m_vTranslation;
@@ -65,7 +66,7 @@ void ASBL1BoulderChaseState::Unk7F200D44(const TCHAR *a_szName, T2DynamicVector<
         if (pNode->m_pUnkD0 != TNULL) {
             v40 = ((AWaypointEntity *)pNode->m_pUnkD0)->m_vTranslation - pNode->m_vTranslation;
             v40.Normalise();
-            v40.Multiply(25.0f);
+            v40.Multiply(fScale);
         } else {
             v40 = v30;
             v40.x = -v40.x;
@@ -73,10 +74,10 @@ void ASBL1BoulderChaseState::Unk7F200D44(const TCHAR *a_szName, T2DynamicVector<
             v40.z = -v40.z;
         }
 
-        a_pCurves->PushBack()->Set(v10, v30, v20, v40);
+        a_pCurves->PushBack()->m_oCurve.Set(v10, v30, v20, v40);
         v10 = v20;
-        v30 = v40;
         pNode = (AWaypointEntity *)pNode->m_pUnkD0;
+        v30 = v40;
     }
 }
 
@@ -86,11 +87,11 @@ void ASBL1BoulderChaseState::OnInsertion()
     Unk7F200D44("BoulderCamTarget0", &m_vecTargets);
     TUnk80195960::ms_pSingleton->Unk7F070FF4(5);
 
-    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
+    TUnk80195D14 *pSingleton = TUnk80195D14::ms_pSingleton;
     TString8 strStart, strTarget;
 
     for (TINT i = 0; i <= 3; i++) {
-        APlayerEntity *pPlayer = ppPlayer[i];
+        APlayerEntity *pPlayer = pSingleton->m_apPlayers[i];
         if (pPlayer == TNULL)
             continue;
 
@@ -137,34 +138,30 @@ TBOOL ASBL1BoulderChaseState::Unk27(TFLOAT a_fDeltaTime)
 TBOOL ASBL1BoulderChaseState::Unk7F201378(TFLOAT a_fDeltaTime)
 {
     TFLOAT fLimit = lbl_80195DD0 * a_fDeltaTime;
-    TFLOAT fZero = 0.0f;
-    TFLOAT fOne = 1.0f;
     TFLOAT fDistance = 0.0f;
     TUnk7F28ED54 *pCurve = &m_vecCameras[m_iUnk8C].m_oCurve;
-    TVector4 vInitial = pCurve->GetPoint(m_fUnk90);
+    TVector4 vStart;
     TVector4 vEnd;
+    TVector4 vInitial = pCurve->GetPoint(m_fUnk90);
 
-    while (TTRUE) {
-        TVector4 vStart = pCurve->GetPoint(m_fUnk90);
+    do {
+        vStart = pCurve->GetPoint(m_fUnk90);
         TFLOAT fNext = m_fUnk90 + a_fDeltaTime * lbl_80195DD4;
         m_fUnk90 = fNext;
 
-        if (fNext <= fOne) {
+        if (fNext <= 1.0f) {
         } else {
-            m_fUnk90 = fZero;
-            m_iUnk8C++;
-            if (m_iUnk8C >= m_vecCameras.Size() - 1)
+            m_fUnk90 = 0.0f;
+            if (++m_iUnk8C >= m_vecCameras.Size() - 1)
                 return TFALSE;
             pCurve = &m_vecCameras[m_iUnk8C].m_oCurve;
         }
 
         vEnd = pCurve->GetPoint(m_fUnk90);
         fDistance += TVector4::Distance(vStart, vEnd);
-        if (fDistance >= fLimit)
-            break;
-    }
+    } while (fDistance < fLimit);
 
-    TVector4 vFinal = pCurve->GetPoint(m_fUnk90);
+    TVector4 vFinal = m_vecTargets[m_iUnk8C].m_oCurve.GetPoint(m_fUnk90);
     ((TUnk7F01F518 *)TUnk80195670::ms_pSingleton->GetUnk4())->Unk7F01F518(vEnd, vFinal);
 
     m_fUnk94 -= a_fDeltaTime;
