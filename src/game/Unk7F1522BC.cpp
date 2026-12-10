@@ -219,7 +219,7 @@ TBOOL APropTravelator::Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_
 {
     TVector4 oStart = m_vecUnk100;
     TVector4 oOut1;
-    TFLOAT fMagnitude = (a_rVec - a_pEntity->m_vTranslation).Magnitude();
+    TFLOAT fMagnitude = (a_rVec - a_pEntity->GetTranslation()).Magnitude();
     TINT iOut2;
     TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
     TUnk7F068444 *pResult = (TUnk7F068444 *)pWorld->Unk7F063110(
