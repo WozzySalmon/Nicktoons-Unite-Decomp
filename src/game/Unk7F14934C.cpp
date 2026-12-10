@@ -14,6 +14,7 @@
 TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 TUnk7F14934C::TUnk7F14934C()
 {
@@ -51,7 +52,9 @@ void TUnk7F14934C::Unk7F1496F0(const TString8 &a_rName1, const TString8 &a_rName
     m_fUnkC = a_fUnkC;
     m_fUnk10 = a_fUnk10;
     m_aUnk0[0] = lbl_801958A0->Unk7F05F25C(a_rName1);
-    if (a_rName2.Length() != 0)
+    if (a_rName2.Length() == 0)
+        m_aUnk0[1] = (AModelInstance *)TNULL;
+    else
         m_aUnk0[1] = lbl_801958A0->Unk7F05F25C(a_rName2);
 
     for (TINT i = 0; i < 2; i++) {
@@ -137,7 +140,9 @@ void TUnk7F149AF8::Unk7F149F30(const TString8 &a_rName1, const TString8 &a_rName
     m_fUnk68 = a_fUnk1;
     m_fUnk6C = a_fUnk2;
     m_aUnk0[0] = lbl_801958A0->Unk7F05F25C(a_rName1);
-    if (a_rName2.Length() != 0)
+    if (a_rName2.Length() == 0)
+        m_aUnk0[1] = (AModelInstance *)TNULL;
+    else
         m_aUnk0[1] = lbl_801958A0->Unk7F05F25C(a_rName2);
 
     for (TINT i = 0; i < 2; i++) {
@@ -151,14 +156,13 @@ void TUnk7F149AF8::Unk7F149F30(const TString8 &a_rName1, const TString8 &a_rName
         }
     }
 
-    m_oMatrix.Unk7F2932B8(-a_fUnk3);
-    TFLOAT fValue;
+    m_oMatrix.Unk7F2932B8(-a_fUnk3 * lbl_801984D0);
     if (!(a_fUnk3 > 0.5f)) {
-        fValue = 2.0f * (1.0f - (2.0f * a_fUnk3)) - 1.0f;
+        TFLOAT fValue = 2.0f * (1.0f - (2.0f * a_fUnk3)) - 1.0f;
         m_oMatrix.Unk7F293218(fValue);
         m_oUnk50.Unk7F1E6D0C(1, fValue);
     } else {
-        fValue = (a_fUnk3 - 0.5f) * 4.0f - 1.0f;
+        TFLOAT fValue = (a_fUnk3 - 0.5f) * 4.0f - 1.0f;
         m_oMatrix.Unk7F293218(fValue);
         m_oUnk50.Unk7F1E6D0C(0, fValue);
     }
