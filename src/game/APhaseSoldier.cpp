@@ -187,7 +187,7 @@ void APhaseSoldier::Unk7F0EC274()
     oQuat.Unk7F293890(pChar->Unk7F083F24());
     TINT iTarget = m_aiTargets604[ARandom::GetSingleton()->m_oRandom.GetInt(m_iTargetCount600)];
     APhaseSoldierBehaviour *pBehaviour = Unk7F0EBE84();
-    TUnk7F0C4380 *pSummoned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
+    TUnk7F0C4380 *pSummoned = TUnk80195AE0::GetSingleton()->Unk7F0C4380(
         iTarget, GetTranslation() + vDir, oQuat, 0, 0, TNULL, 2, 0, 1);
     pBehaviour->Unk7F0EDCCC(static_cast<APhaseSoldier *>(static_cast<void *>(pSummoned)));
 }
