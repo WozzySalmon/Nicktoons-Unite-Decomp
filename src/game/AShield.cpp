@@ -297,13 +297,5 @@ void AShield::Unk7F1ED36C()
 {
     TVector4 vOffset;
     static_cast<ANTWorldEntityAnimated *>(m_pUnk160)->Unk7F086BE8(vOffset);
-    ANTWorldEntity *pOwner = m_pUnk160;
-    TVector4 vTemp;
-    vTemp.x = pOwner->m_vTranslation.x + vOffset.x;
-    vTemp.y = pOwner->m_vTranslation.y + vOffset.y;
-    vTemp.z = pOwner->m_vTranslation.z + vOffset.z;
-    vTemp.w = pOwner->m_vTranslation.w;
-    TVector4 v(vTemp);
-    Unk7F084118(v);
+    Unk7F084118(m_pUnk160->m_vTranslation + vOffset);
 }
-
