@@ -51,7 +51,8 @@ struct TGUIWidgetPaintEvent {
 // the static initialiser of the widget creates.
 class TGUIWidgetAction : public TDList<TGUIWidgetAction>::TNode {
 public:
-    TDECLARE_FREELIST_ALLOCATOR(TGUIWidgetAction);
+    // The list is lbl_8012E274 in the game (AApplication grows it).
+    TDECLARE_FREELIST_ALLOCATOR(TGUIWidgetAction) __asm__("lbl_8012E274");
 
     TGUIWidgetAction(TINT a_iDoodad, const TWCHAR *a_wszLabel, TINT a_iCommand, TBOOL a_bEnabled)
         : m_oEmitter(this), m_iDoodad(a_iDoodad), m_pLabel(a_wszLabel), m_iCommand(a_iCommand), m_bEnabled(a_bEnabled)
@@ -142,8 +143,7 @@ public:
     virtual void NotifyFocusLost(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) __asm__("fn_7F273F24");
     virtual void NotifyFocusGained(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) __asm__("fn_7F273F58");
     virtual void NotifySlaveStateChanged(TGUIWidget *a_pMaster, TUINT a_uiChangedMask) __asm__("fn_7F27412C");
-    virtual TBOOL OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-        __asm__("fn_7F274130");
+    virtual TBOOL OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
     virtual TBOOL OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
         __asm__("fn_7F274218");
     virtual TBOOL OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
@@ -213,7 +213,7 @@ public:
     void RequestFocus() __asm__("fn_7F273DD4");
     void RemoveFocus() __asm__("fn_7F274E60");
     void AddStateSlave(TGUIWidget *a_pSlave, TUINT a_uiMask) __asm__("fn_7F274084");
-    TGUIWidgetAction *AddAction(TINT a_iDoodad, const TWCHAR *a_wszLabel, TINT a_iCommand) __asm__("fn_7F27483C");
+    TGUIWidgetAction *AddAction(TINT a_iDoodad, const TWCHAR *a_wszLabel, TINT a_iCommand);
 
     // Painting and hit tests.
     TGUIWidget *Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget *a_pFrom) __asm__("fn_7F2743C8");

@@ -177,12 +177,13 @@ TPString8 *TGUIWidget::ms_apDirectionNames[NeighbourDirection_NUMOF];
 struct TDirectionNamesInit {
     TDirectionNamesInit()
     {
-        TGUIWidget::ms_apDirectionNames[0] = &s_strNorth;
-        TGUIWidget::ms_apDirectionNames[1] = &s_strEast;
-        TGUIWidget::ms_apDirectionNames[2] = &s_strSouth;
-        TGUIWidget::ms_apDirectionNames[3] = &s_strWest;
-        TGUIWidget::ms_apDirectionNames[4] = &s_strPrevious;
-        TGUIWidget::ms_apDirectionNames[5] = &s_strNext;
+        TPString8 **ppName = TGUIWidget::ms_apDirectionNames;
+        *ppName++ = &s_strNorth;
+        *ppName++ = &s_strEast;
+        *ppName++ = &s_strSouth;
+        *ppName++ = &s_strWest;
+        *ppName++ = &s_strPrevious;
+        *ppName++ = &s_strNext;
     }
 };
 static TDirectionNamesInit s_oDirectionNamesInit;
@@ -796,9 +797,10 @@ TBOOL TGUIWidget::OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_u
     if (oEvent.m_bHandled)
         return TTRUE;
 
+    TINT iDoodad = a_pEvent->m_iDoodad;
     for (TGenericDList::TNode *pNode = m_oActions.Begin(); pNode != m_oActions.End(); pNode = pNode->Next()) {
         TGUIWidgetAction *pAction = static_cast<TGUIWidgetAction *>(pNode);
-        if (pAction->GetDoodadID() != a_pEvent->m_iDoodad)
+        if (pAction->GetDoodadID() != iDoodad)
             continue;
 
         if (pAction->IsEnabled() && pAction->GetLabel()) {
@@ -1397,15 +1399,16 @@ void TGUIWidget::RecurseTree2(t_RecurseCallback a_fnPre, t_RecurseCallback a_fnP
 
 TGUIWidgetAction *TGUIWidget::AddAction(TINT a_iDoodad, const TWCHAR *a_wszLabel, TINT a_iCommand)
 {
-    for (TGenericDList::TNode *pNode = m_oActions.Begin(); pNode != m_oActions.End(); pNode = pNode->Next()) {
-        TGUIWidgetAction *pAction = static_cast<TGUIWidgetAction *>(pNode);
+    TGUIWidgetAction *pAction = static_cast<TGUIWidgetAction *>(m_oActions.Begin());
+    while (static_cast<TGenericDList::TNode *>(pAction) != m_oActions.End()) {
         if (pAction->GetDoodadID() == a_iDoodad) {
             pAction->SetLabel(a_wszLabel);
             return pAction;
         }
+        pAction = static_cast<TGUIWidgetAction *>(pAction->Next());
     }
 
-    TGUIWidgetAction *pAction = new TGUIWidgetAction(a_iDoodad, a_wszLabel, a_iCommand, TTRUE);
+    pAction = new TGUIWidgetAction(a_iDoodad, a_wszLabel, a_iCommand, TTRUE);
     m_oActions.InsertTail(pAction);
 
     return pAction;
