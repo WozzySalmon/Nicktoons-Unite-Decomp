@@ -208,26 +208,26 @@ void APropFleabossGenerator::Unk7F083C50()
 
 void APropFleabossGenerator::Unk7F082814(TBOOL a_bOn)
 {
-    TRef<AModelInstance> *pModels = m_aUnk118;
-    AParticleSystemGeneric **ppEffects = m_apUnk12C;
     if (a_bOn == 1) {
         for (TINT i = 0; i < 3; i++) {
-            if (pModels[i] && !ppEffects[i]) {
+            if (m_aUnk118[i] && !m_apUnk12C[i]) {
                 TMatrix44 oMatrix;
-                pModels[i]->Unk7F05C25C(m_iUnk138, oMatrix);
+                m_aUnk118[i]->Unk7F05C25C(m_iUnk138, oMatrix);
                 TVector4 vUnk = oMatrix.GetTranslation();
                 vUnk.w = 1.0f;
-                TVector4 vDir(-vUnk.x, -vUnk.y, -vUnk.z, 1.0f);
-                ppEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019703C, vUnk, vDir, 1);
+                TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_UP);
+                vDir.Negate3();
+                vDir.w = 1.0f;
+                m_apUnk12C[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019703C, vUnk, vDir, 1);
             }
         }
         return;
     }
 
     for (TINT i = 0; i < 3; i++) {
-        if (ppEffects[i]) {
-            ppEffects[i]->Unk7F22CF48(0, 1);
-            ppEffects[i] = TNULL;
+        if (m_apUnk12C[i]) {
+            m_apUnk12C[i]->Unk7F22CF48(0, 1);
+            m_apUnk12C[i] = TNULL;
         }
     }
 }
