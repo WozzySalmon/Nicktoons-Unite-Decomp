@@ -20,7 +20,7 @@ public:
         TShaderList();
 
         void AddShader(TShader *a_pShader);
-        void RemoveShader(TShader *a_pShader) __asm__("fn_7F2A69E4");
+        void RemoveShader(TShader *a_pShader);
 
         TShader *m_pRoot;
     };

@@ -45,23 +45,18 @@ void TShader::TShaderList::RemoveShader(TShader *a_pShader)
 {
     TShader *pCurrShader = m_pRoot;
     TShader *pPrevShader = TNULL;
-    TBOOL bFound = TFALSE;
 
     while (pCurrShader) {
         if (pCurrShader == a_pShader) {
-            bFound = TTRUE;
+            if (pPrevShader)
+                pPrevShader->m_pNextShader = pCurrShader->m_pNextShader;
+            else
+                m_pRoot = m_pRoot->m_pNextShader;
+            pCurrShader->m_pNextShader = TNULL;
             break;
         }
         pPrevShader = pCurrShader;
         pCurrShader = pCurrShader->m_pNextShader;
-    }
-
-    if (bFound) {
-        if (pPrevShader)
-            pPrevShader->m_pNextShader = pCurrShader->m_pNextShader;
-        else
-            m_pRoot = m_pRoot->m_pNextShader;
-        pCurrShader->m_pNextShader = TNULL;
     }
 }
 
