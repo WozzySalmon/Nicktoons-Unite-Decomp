@@ -280,18 +280,15 @@ const TCHAR *Unk7F03795C(const TCHAR *a_szString, TINT *a_pOut)
     TCHAR a_szNumber[10];
     TINT i = 0;
     TCHAR zero = 0;
-    const TUINT8 *pTable = lbl_800B6591;
-    do {
-        if (i > 9)
-            break;
+    const TUINT8 *const pTable = lbl_800B6591;
+    for (; i <= 9; i++) {
         a_szNumber[i] = *a_szString++;
         if (pTable[(TINT8)a_szNumber[i]] & 8) {
             a_szNumber[i] = zero;
             *a_pOut = Unk80009374(a_szNumber);
-            return a_szString;
+            break;
         }
-        i++;
-    } while (1);
+    }
     return a_szString;
 }
 
