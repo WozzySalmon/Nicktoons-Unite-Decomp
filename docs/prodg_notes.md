@@ -2331,6 +2331,25 @@ look at what is missing, extra, or in another order:
 - **An inline destructor in the `.cpp`** is emitted at the end of the
   file; the original's place right after the constructor needs it out of
   line (AFxGlow).
+- **A constant that sits too early in a function's pool** was named by an
+  inlined call whose use of it then folded away. ProDG inlines at the RTL
+  level, so a constant argument gets its pool entry when the call is
+  expanded, before `1.0f * 255.0f` folds to a constant; a later use of the
+  same value reuses that early entry. Opaque white with a computed alpha
+  (`(TINT)(a * 255.0f) | 0xFFFFFF00`) is `Unk7F211480Colour(1.0f, 1.0f,
+  1.0f, a)` from `toshi/TColor.h` (AProjectileFlareFalling, TUnk7F1F6434,
+  whose register choice changed too).
+- **A GUI translation changed in place** (`t.m_aVectors[2].y += d`) is
+  `t.SetTranslation(t.m_aVectors[2].x, t.m_aVectors[2].y + d)`: the store of
+  the unchanged x is dropped, and the register choice and store order of a
+  preceding `SetIdentity` follow the original (GCSaveLoadState,
+  TUnk7F1C976C, TUnk7F1CD46C).
+- **dtk can miss a relocation**: a `lis` whose paired `lfs` sits after a
+  branch is left without one, and fncmp shows `~~` on an identical
+  instruction. Add it under `add_relocations` in `config.yml` (APropPortal).
+- **A missing `toshi/TMemory.h`** makes a deleting destructor call
+  `__builtin_delete` instead of `TFree`; fncmp doesn't flag it (`??`), but
+  ngcld can't link the unit.
 
 ## Neighbouring case labels become a range test
 
