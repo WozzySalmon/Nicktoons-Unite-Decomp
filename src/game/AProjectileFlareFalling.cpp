@@ -6,6 +6,7 @@
 // before this unit's floats and vtable.
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
+#include "toshi/TColor.h"
 #include "game/AProjectileFlareFalling.h"
 #include "game/TUnk801958E8.h"
 #include "game/AEnemy.h"
@@ -49,33 +50,6 @@ void AProjectileFlareFalling::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_
     m_oUnk5C.Unk7F1E1740();
 }
 
-void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
-{
-    TVector4 oBox(m_vUnk10);
-    TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &oBox, &uiCount, TNULL, 0, 500, 0, a_fUnk);
-
-    for (TUINT32 i = 0; i < uiCount; i++) {
-        if (apFound[i].m_pEntity->IsA(&APropIgnitableBreakable::ms_oClass) ||
-            apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
-            apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
-        } else if (apFound[i].m_pEntity->IsA(&AEnemy::ms_oClass)) {
-            // The search result points at the ANTCharEntity part of the enemy,
-            // whose AEnemy owner sits 0x10 before it.
-            ANTWorldEntity &rEntity = *apFound[i].m_pEntity;
-            AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
-            // A stunned or otherwise busy enemy is only lit when slot 85
-            // returns something.
-            if ((rEnemy.Unk7F0C0840() == 0 && rEnemy.Unk7F084674() == 0 &&
-                 rEnemy.Unk7F08466C() == 0) ||
-                rEnemy.Unk7F0803B8() != TNULL) {
-                rEnemy.Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
-            }
-        }
-    }
-}
-
 void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
@@ -88,9 +62,7 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     }
 
     if (m_pUnk44) {
-        TFLOAT fAlpha = Unk09();
-        TINT iMask = 0xFFFFFF00;
-        m_pUnk44->m_uiColour = (TINT)(fAlpha * 255.0f) | iMask;
+        m_pUnk44->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, Unk09());
     }
 
     if (m_iUnk6C != 0 && m_pUnk44) {
@@ -121,6 +93,33 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     }
     m_oUnk5C.Unk7F1E18F0();
     Unk7F18105C(5.0f);
+}
+
+void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
+{
+    TVector4 oBox(m_vUnk10);
+    TUINT32 uiCount;
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
+        &oBox, &uiCount, TNULL, 0, 500, 0, a_fUnk);
+
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (apFound[i].m_pEntity->IsA(&APropIgnitableBreakable::ms_oClass) ||
+            apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
+            apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
+        } else if (apFound[i].m_pEntity->IsA(&AEnemy::ms_oClass)) {
+            // The search result points at the ANTCharEntity part of the enemy,
+            // whose AEnemy owner sits 0x10 before it.
+            ANTWorldEntity &rEntity = *apFound[i].m_pEntity;
+            AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
+            // A stunned or otherwise busy enemy is only lit when slot 85
+            // returns something.
+            if ((rEnemy.Unk7F0C0840() == 0 && rEnemy.Unk7F084674() == 0 &&
+                 rEnemy.Unk7F08466C() == 0) ||
+                rEnemy.Unk7F0803B8() != TNULL) {
+                rEnemy.Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
+            }
+        }
+    }
 }
 
 void AProjectileFlareFalling::Unk06()
@@ -156,4 +155,9 @@ TFLOAT AProjectileFlareFalling::Unk09()
     TFLOAT fMin = 1.0f;
     TFLOAT fValue = (m_fUnk58 + m_fUnk58) * 0.25f;
     return TMath::Min(fMin, fValue);
+}
+
+TFLOAT AProjectileFlareFalling::UnkStripped()
+{
+    return -1.0f;
 }
