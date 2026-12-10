@@ -446,7 +446,7 @@ void TUnk801956B8::Unk7F02F408(TFLOAT a_fDeltaTime)
             if (pPlayer != TNULL && iIndex != -1) {
                 if (pPlayer->Unk7F080388() == TTRUE && pManager->m_aiControllers[i] != 0) {
                     TInputDevice *pDevice = (TInputDevice *)pManager->m_aiControllers[i];
-                    TUnk801956BC *pMap = pInput->Unk7F027D18(pDevice);
+                    TUnk7F2ABEBCEntry *pMap = pInput->Unk7F027D18(pDevice);
                     if (pMap != TNULL && m_iUnk408 == 0) {
                         TUnk7F02F74CEntry *p = &pEntries[iIndex];
                         reinterpret_cast<TUnk7F2ABEBCEntry *>(pMap)->Unk7F2AC144(
@@ -662,7 +662,7 @@ void TUnk7F02FA7C::Unk7F02FCFC(TINT a_iValue)
     m_iFlags = (a_iValue != 0) ? (m_iFlags | 1) : (m_iFlags & ~1);
 }
 
-void *TUnk7F02FA7C::Unk7F02FDA0()
+TUnk7F2ABEBCEntry *TUnk7F02FA7C::Unk7F02FDA0()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_pController == TNULL) {

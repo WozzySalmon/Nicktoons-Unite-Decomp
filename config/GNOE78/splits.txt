@@ -452,10 +452,24 @@ game/AAnimationBreakpointSound.cpp:
 	.rodata     start:0x80047F38 end:0x80047FF8
 	.bss        start:0x800E8C44 end:0x800E8C74
 
+game/TUnk80195698.cpp:
+	.vmtext     start:0x7F026E40 end:0x7F0274D8
+	.rodata     start:0x80047FF8 end:0x80048278
+
+game/TUnk801956A0.cpp:
+	.vmtext     start:0x7F0274D8 end:0x7F028164
+	.rodata     start:0x80048278 end:0x800482B8
+	.sdata      start:0x801956A0 end:0x801956AC
+
+game/TUnk7F028174.cpp:
+	.vmtext     start:0x7F028164 end:0x7F0281A8
+	.rodata     start:0x800482B8 end:0x800482E8
+
 game/AInputMap.cpp:
-	.vmtext     start:0x7F026E40 end:0x7F0289C8
+	.vmtext     start:0x7F0281A8 end:0x7F0289C8
 	.ctors      start:0x7F3149B0 end:0x7F3149B4
 	.dtors      start:0x7F3152A4 end:0x7F3152A8
+	.rodata     start:0x800482E8 end:0x80048330
 
 game/AInputMapManager.cpp:
 	.vmtext     start:0x7F0289C8 end:0x7F02E34C

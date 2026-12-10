@@ -37,7 +37,7 @@
 #include "game/TUnk7F2AECAC.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk801956A0.h"
-#include "game/TUnk801956BC.h"
+#include "game/TUnk7F02FA7C.h"
 #include "game/TUnk7F02FA7C.h"
 #include "game/AControllerRemovedState.h"
 
@@ -650,9 +650,9 @@ void TUnk7F1CBB30::Unk7F1CD3A8()
         else
             m_pUnk130->Unk7F21130C(1, 0);
     } else {
-        TUnk801956BC *pCommand = TUnk801956A0::ms_pSingleton->Unk7F027D18(m_pDevice);
+        TUnk7F2ABEBCEntry *pCommand = TUnk801956A0::ms_pSingleton->Unk7F027D18(m_pDevice);
         if (pCommand) {
-            if (pCommand->m_iUnk00 & 1)
+            if (pCommand->m_uiFlags & 1)
                 m_pUnk130->Unk7F21130C(0, 0);
             else
                 m_pUnk130->Unk7F21130C(1, 0);

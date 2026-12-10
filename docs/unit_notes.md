@@ -20176,3 +20176,20 @@ copies differ and are not merged (75-85 instructions).
   "bad_alloc" in it, AGoddardSaveState.cpp and AGoddardSlotSelect.cpp is
   `TUnk7F20EFA4.h`'s `L""`; `AGoddardSlotSelect.h`'s `""` stand-in was
   removed (two zero words pushed the vtable 8 bytes down).
+
+### AInputMap split into four files
+
+- `AInputMap.cpp` was four source files: TUnk80195698.cpp (the button
+  sequences, 0x7F026E40), TUnk801956A0.cpp (the input device manager,
+  0x7F0274D8), TUnk7F028174.cpp (0x7F028164) and AInputMap.cpp
+  (0x7F0281A8). TUnk801956A0 and TUnk7F028174 link. TUnk801956A0's
+  `ms_iUnk00`/`ms_iUnk04` are `= 0` (the original keeps them in `.sdata`,
+  0x801956A4/8, not `.sbss`).
+- The old placeholder `TUnk801956BC` (the manager's per-port "command") is
+  `TUnk7F2ABEBCEntry`, the rumble entry `TUnk7F02FA7C::Unk7F02FDA0` returns;
+  `Unk7F027F50` calls its `Unk7F2ABFA4(a_iUnk)` (r4 passed through).
+- AInputMap itself doesn't link: the original writes `_._13PPropertyName`
+  (0x7F0288D4, global, called only from other units) after the static
+  initialiser, as a deferred inline would be, but nothing in the file calls
+  it. Defined `inline` (anywhere in the file) it isn't written at all;
+  out of line it comes before the static initialiser.

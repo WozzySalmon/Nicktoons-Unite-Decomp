@@ -47,7 +47,7 @@ public:
     void Unk7F02FBFC();
     void Unk7F02FC78(TINT a_iValue);
     void Unk7F02FCFC(TINT a_iValue);
-    void *Unk7F02FDA0();
+    TUnk7F2ABEBCEntry *Unk7F02FDA0();
     TBOOL Unk7F02FE44(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
 
     static TUnk7F02FA7C *ms_pSingleton; // lbl_801956BC, this unit's .sdata
