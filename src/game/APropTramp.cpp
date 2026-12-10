@@ -20,7 +20,7 @@
 
 extern T2GlobalAllocator lbl_80197624;
 extern TPString8 lbl_80196E4C __asm__("lbl_80196E4C");
-extern TPooledString8 *lbl_80197128 __asm__("lbl_80197128");
+extern TPString8 lbl_80197128 __asm__("lbl_80197128");
 
 // A helper in the named-animation unit; the matrix is built from the prop's
 // transform and the model is taken from its animatable object.
@@ -34,21 +34,16 @@ APropTramp::APropTramp()
 }
 
 APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
-    : AWorldPropAnimated(a_rName), m_aUnk174(&lbl_80197624, 4, 4)
+    : AWorldPropAnimated(a_rName), m_iUnk170(0), m_aUnk174(&lbl_80197624, 4, 4), m_fUnk190(3.5f),
+      m_pUnk194(TNULL), m_pUnk198(a_pOwner), m_iUnk19C(0x46)
 {
-    m_pUnk198 = a_pOwner;
-    m_iUnk170 = 0;
-    m_pUnk20 = new TUnk7F068444((TObject *)this, -1);
-    m_fUnk190 = 3.5f;
-    m_pUnk194 = TNULL;
-    m_iUnk19C = 0x46;
     m_ucUnkB8 |= 0x80;
-
-    TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-    TUnk7F067434 *pSet = oModel->m_pUnk18->m_pCollision;
-    if (pSet != TNULL) {
-        m_pUnk20->m_pList = new TUnk7F067DE0();
-        m_pUnk20->m_pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)oModel->m_pUnk04);
+    m_pUnk20 = new TUnk7F068444(this, -1);
+    TUnk7F067434 *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+    if (pSet) {
+        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+        m_pUnk20->m_pList = pList;
     }
     Unk7F08461C(1);
     Unk7F082720();
@@ -141,38 +136,36 @@ void APropTramp::Unk7F084118(const TVector4 &a_rcPosition)
 void APropTramp::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk,
                              void *a_pUnk2, void *a_pUnk3)
 {
-    TVector4 *a_pVelocity = (TVector4 *)a_pUnk2;
-    TPooledString8 **a_ppMaterial = (TPooledString8 **)a_pUnk3;
-    if (lbl_80197128 == *a_ppMaterial)
+    TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
+    TBOOL bMaterial = lbl_80197128 != *pName;
+    if (bMaterial)
         return;
-
-    if (a_rObject.GetClass()->IsA(&ANTCharEntity::ms_oClass) == TFALSE)
+    if (a_rObject.IsA(&ANTCharEntity::ms_oClass) == TFALSE)
         return;
-    T2DynamicVector<ANTCharEntity *>::Iterator begin = m_aUnk174.Begin();
-    T2DynamicVector<ANTCharEntity *>::Iterator end = m_aUnk174.End();
-    ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(a_rObject);
-    for (; begin.Index() != end.Index() || begin.m_pVector != end.m_pVector; begin.m_iIndex++) {
-        ANTWorldEntity *pEntity = begin.Value();
-        if (rEntity.GetClass()->operator==(*pEntity->GetClass()) != TFALSE)
+    T2DynamicVector<ANTCharEntity *>::Iterator it = m_aUnk174.Begin();
+    T2DynamicVector<ANTCharEntity *>::Iterator itEnd = m_aUnk174.End();
+    for (; it != itEnd; ++it) {
+        if (a_rObject.GetClass()->operator==(*it.Value()->GetClass()))
             return;
     }
-    if (rEntity.m_vTranslation.y > m_vTranslation.y)
-        return;
-    if (a_pVelocity->Unk7F299154(TVector4::VEC_NEGY) <= -1.0f)
-        return;
-    m_aUnk174.PushBack(&rEntity);
-    if (m_pUnk198 != TNULL && m_pUnk198->GetClass()->IsA(&APropPlatform::ms_oClass) != TFALSE) {
-        m_pUnk198->Unk7F150928();
+    ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(&a_rObject);
+    const TVector4 &rPosition = m_vTranslation;
+    if (!(static_cast<ANTCharEntity &>(a_rObject).m_vTranslation.y > rPosition.y)
+        && !(static_cast<TVector4 *>(a_pUnk2)->Unk7F299154(TVector4::VEC_NEGY) <= 0.0f)) {
+        m_aUnk174.PushBack(pEntity);
+        if (m_pUnk198 != TNULL) {
+            if (m_pUnk198->IsA(&APropPlatform::ms_oClass))
+                m_pUnk198->Unk7F150928();
+            ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk19C, rPosition.AsVector3(), -1.0f);
+        }
+        if (m_pUnk194 != TNULL) {
+            m_pAnimD0->PlayAnimation(lbl_80196E4C);
+            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+            if (pAnim != TNULL)
+                pAnim->Unk7F0246C8(m_fUnk190);
+        }
+        m_iUnk170 = 1;
     }
-    if (m_pUnk198 != TNULL)
-        ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk19C, m_vTranslation.AsVector3(), -1.0f);
-    if (m_pUnk194 != TNULL) {
-        m_pAnimD0->PlayAnimation(lbl_80196E4C);
-        TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
-        if (pAnim != TNULL)
-            pAnim->Unk7F0246C8(m_fUnk190);
-    }
-    m_iUnk170 = 1;
 }
 
 void APropTramp::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
@@ -206,26 +199,16 @@ void APropTramp::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pA
 
 void APropTramp::Unk7F07DB8C()
 {
-    ANamedAnimationSet *pSet;
-    {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        pSet = oSet;
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk194 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 vec;
-    TBOOL bAdded;
-    {
-        TRef<AModelInstance> oModel;
-        oModel = m_pAnimD0->GetModelInstance();
-        bAdded = m_pUnk194->Unk7F02322C(&lbl_80196E4C, oModel->Unk7F05BBAC(), vec);
-    }
-    if (bAdded == TTRUE) {
+    if (m_pUnk194->Unk7F02322C(&lbl_80196E4C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), vec) == 1) {
         pSet->Unk7F023B34(m_pUnk194);
-        return;
+    } else {
+        delete m_pUnk194;
+        m_pUnk194 = TNULL;
     }
-    delete m_pUnk194;
-    m_pUnk194 = TNULL;
 }
 
 void APropTramp::Unk7F082B04(const TVector4 &a_rcColour)
