@@ -17,8 +17,10 @@ TUnk7F015BD8::~TUnk7F015BD8()
 void TUnk7F015BD850::Unk7F015D04()
 {
     TUnk7F015BD860 oRecord;
-    for (TINT i = 0; i < m_iCount; i++)
-        m_aRecords[i] = oRecord;
+    for (TINT i = 0; i < m_iCount; i++) {
+        const TUnk7F015BD860 &rRecord = oRecord;
+        m_aRecords[i] = rRecord;
+    }
     m_iCount = 0;
 }
 
@@ -126,17 +128,16 @@ void ABarHudElement::Unk7F016218(TINT a_iValue)
 
 void ABarHudElement::Unk7F016258()
 {
-    TGUIColour *pColour = &m_oColour90;
-    TFLOAT f = (TFLOAT)pColour->m_uiAlpha * 0.00392156886f;
+    TFLOAT f = (TFLOAT)m_oColour90.GetAlpha() * 0.00392156886f;
+    TFLOAT f1 = (TFLOAT)m_oColour90.GetRed() * 0.00392156886f;
+    TFLOAT f2 = (TFLOAT)m_oColour90.GetGreen() * 0.00392156886f;
+    TFLOAT f3 = (TFLOAT)m_oColour90.GetBlue() * 0.00392156886f;
     if (!(f > 0.0f)) {
         f = 0.0f;
         TUnk80195668::ms_iValue = 1;
     }
-    TFLOAT f1 = (TFLOAT)pColour->m_uiRed * 0.00392156886f;
-    TFLOAT f2 = (TFLOAT)pColour->m_uiGreen * 0.00392156886f;
-    TFLOAT f3 = (TFLOAT)pColour->m_uiBlue * 0.00392156886f;
-    TFLOAT fLow = (TFLOAT)m_oColour8C.m_uiAlpha * 0.00392156886f;
-    if (f < fLow) {
+    TFLOAT fLow = m_oColour8C.GetAlpha() * 0.00392156886f;
+    if (!(f < fLow)) {
         f = fLow;
         TUnk80195668::ms_iValue = 0;
     }
@@ -300,8 +301,8 @@ void ABarHudElement::Unk7F016C44()
     if (f < 1.5f)
         return;
     m_fUnkB0 = 5.0f / f;
-    TFLOAT f2 = (TFLOAT)m_pUnkAC->m_iUnk180 / (TFLOAT)m_pUnkAC->m_iUnk17C;
-    TMath::Clip(f2, 0.0f, 10.0f);
+    TFLOAT f2 = m_pUnkAC->GetUnk180() / m_pUnkAC->GetUnk17C();
+    TMath::Clip(f2, 0.0f, 1.0f);
     Unk7F016084(m_fUnkB0);
     Unk7F01608C(m_fUnkB0 * f2);
     Unk7F016094(m_fUnkB0);

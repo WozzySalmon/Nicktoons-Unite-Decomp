@@ -181,6 +181,8 @@ public:
     // Read through a getter by AGhost (the call keeps `this` in a register).
     TINT GetUnk2B4() const { return m_iUnk2B4; }
     TINT GetUnk174() const { return m_iUnk174; }
+    TFLOAT GetUnk17C() const { return (TFLOAT)m_iUnk17C; }
+    TFLOAT GetUnk180() const { return (TFLOAT)m_iUnk180; }
 
     TFLOAT m_fUnk150;        // 0x150
     TFLOAT m_fUnk154;        // 0x154
