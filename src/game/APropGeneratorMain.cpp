@@ -134,6 +134,7 @@ APropGeneratorMain::~APropGeneratorMain()
 }
 void APropGeneratorMain::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
+    TINT iLen;
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
     Unk7F12DC20();
 
@@ -144,39 +145,37 @@ void APropGeneratorMain::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     m_fUnk244 = 3.0f;
     a_pProperties->Unk7F069C10(m_fUnk244, "MaxUnChargeTimeSingle");
 
-    TUnk7F0699C0 *pTargets = a_pProperties->Unk7F0699C0("GenMiniTargets");
-    if (pTargets) {
-        if (pTargets->m_iUnk08 == 7) {
-            for (TINT i = 0; i < pTargets->m_iUnk0C && i < 0x20; i++) {
-                const TCHAR *sz = pTargets->m_pUnk10[i];
-                TINT iLen = TStringManager::String8Length(sz);
+    TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("GenMiniTargets");
+    if (pProperty) {
+        if (pProperty->m_iUnk08 == 7) {
+            const TCHAR **ppNames = pProperty->m_pUnk10;
+            for (TINT i = 0; i < pProperty->m_iUnk0C && i + 1 <= 0x20; i++) {
+                iLen = TStringManager::String8Length(ppNames[i]);
                 m_apszTargets180[i] = (TCHAR *)TMalloc(iLen + 1, TNULL, TNULL, -1);
-                TStringManager::String8Copy(m_apszTargets180[i], sz);
+                TStringManager::String8Copy(m_apszTargets180[i], ppNames[i], iLen);
                 m_apszTargets180[i][iLen] = 0;
             }
         } else {
-            const TCHAR *sz = pTargets->m_pUnk10[0];
-            TINT iLen = TStringManager::String8Length(sz);
+            iLen = TStringManager::String8Length((const TCHAR *)pProperty->m_pUnk10);
             m_apszTargets180[0] = (TCHAR *)TMalloc(iLen + 1, TNULL, TNULL, -1);
-            TStringManager::String8Copy(m_apszTargets180[0], sz);
+            TStringManager::String8Copy(m_apszTargets180[0], (const TCHAR *)pProperty->m_pUnk10, iLen);
             m_apszTargets180[0][iLen] = 0;
         }
     }
-    TUnk7F0699C0 *pBarriers = a_pProperties->Unk7F0699C0("DamageBarriers");
-    if (pBarriers) {
-        if (pBarriers->m_iUnk08 == 7) {
-            for (TINT i = 0; i < pBarriers->m_iUnk0C && i < 0x20; i++) {
-                const TCHAR *sz = pBarriers->m_pUnk10[i];
-                TINT iLen = TStringManager::String8Length(sz);
+    pProperty = a_pProperties->Unk7F0699C0("DamageBarriers");
+    if (pProperty) {
+        if (pProperty->m_iUnk08 == 7) {
+            const TCHAR **ppNames = pProperty->m_pUnk10;
+            for (TINT i = 0; i < pProperty->m_iUnk0C && i + 1 <= 0x20; i++) {
+                iLen = TStringManager::String8Length(ppNames[i]);
                 m_apszBarriers1A0[i] = (TCHAR *)TMalloc(iLen + 1, TNULL, TNULL, -1);
-                TStringManager::String8Copy(m_apszBarriers1A0[i], sz);
+                TStringManager::String8Copy(m_apszBarriers1A0[i], ppNames[i], iLen);
                 m_apszBarriers1A0[i][iLen] = 0;
             }
         } else {
-            const TCHAR *sz = pBarriers->m_pUnk10[0];
-            TINT iLen = TStringManager::String8Length(sz);
+            iLen = TStringManager::String8Length((const TCHAR *)pProperty->m_pUnk10);
             m_apszBarriers1A0[0] = (TCHAR *)TMalloc(iLen + 1, TNULL, TNULL, -1);
-            TStringManager::String8Copy(m_apszBarriers1A0[0], sz);
+            TStringManager::String8Copy(m_apszBarriers1A0[0], (const TCHAR *)pProperty->m_pUnk10, iLen);
             m_apszBarriers1A0[0][iLen] = 0;
         }
     }
@@ -657,30 +656,29 @@ void APropGeneratorMain::Unk7F12F144(TFLOAT a_fDeltaTime)
     m_oValue1FC.Unk7F1F6ED4(a_fDeltaTime);
     m_oValue210.Unk7F1F6ED4(a_fDeltaTime);
     if (m_pModel1B0)
-        m_pModel1B0->Unk7F05CFAC(0, 0, m_oValue1FC.m_fUnk0, m_oValue1FC.m_fUnk4);
+        m_pModel1B0->Unk7F05CFAC(0, 0, m_oValue1FC.GetUnk0(), m_oValue1FC.GetUnk4());
     if (m_pModel1B4)
-        m_pModel1B4->Unk7F05CFAC(0, 0, m_oValue210.m_fUnk0, m_oValue210.m_fUnk4);
+        m_pModel1B4->Unk7F05CFAC(0, 0, m_oValue210.GetUnk0(), m_oValue210.GetUnk4());
+    TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
     if (m_pModel1BC && m_pModel1C0) {
         m_fTimer1EC += a_fDeltaTime;
-        if (m_fTimer1EC > 0.0f) {
-            TFLOAT fRand = ARandom::ms_pSingleton->m_oRandom.GetFloat();
+        if (!(m_fTimer1EC <= 0.05f)) {
+            TFLOAT fRand = pRandom->GetFloat();
             TFLOAT f1 = fRand * 0.25f + 0.75f;
-            TFLOAT f2 = fRand * 0.05f + 1.0f;
+            TFLOAT f2 = (1.05f - 1.0f) * fRand + 1.0f;
             m_pModel1BC->Unk7F05C5A0(f1);
             m_pModel1BC->m_vUnk20.Set(f2, f2, f2, 1.0f);
-            m_pModel1BC->m_vUnk20.Set(f2, f2, f2, 1.0f);
             m_pModel1C0->Unk7F05C5A0(f1);
-            m_pModel1C0->m_vUnk20.Set(f2, f2, f2, 1.0f);
             m_pModel1C0->m_vUnk20.Set(f2, f2, f2, 1.0f);
             m_fTimer1EC = 0.0f;
         }
     }
-    if (m_pModel1C8 && m_pModel1CC) {
+    if (m_pModel1D0 && m_pModel1D4) {
         m_fTimer1F0 += a_fDeltaTime;
-        if (m_fTimer1F0 > 0.0f) {
-            TFLOAT f = (1.0f - 0.8f) * ARandom::ms_pSingleton->m_oRandom.GetFloat() + 0.8f;
-            m_pModel1C8->Unk7F05C5A0(f);
-            m_pModel1CC->Unk7F05C5A0(f);
+        if (!(m_fTimer1F0 <= 0.05f)) {
+            TFLOAT f = pRandom->GetFloatMinMax(0.8f, 1.0f);
+            m_pModel1D0->Unk7F05C5A0(f);
+            m_pModel1D4->Unk7F05C5A0(f);
             m_fTimer1F0 = 0.0f;
         }
     }
