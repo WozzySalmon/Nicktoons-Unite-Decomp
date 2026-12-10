@@ -84,12 +84,7 @@ void APropStamper::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
 
-    {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        AModelInstance *pModel = ref.Get();
-        TMatrix44 mat = Unk7F083F24();
-        pModel->Unk7F05BBDC(mat);
-    }
+    m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
 
     if (m_iUnk174 == 0) {
         Unk7F1392E8(a_fDeltaTime);
@@ -103,18 +98,17 @@ void APropStamper::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 
     for (TINT i = 0; i < m_oUnk1B8.Size(); i++) {
-        TUnk1B8 *pElement = &m_oUnk1B8[i];
-        if (!(pElement->m_fUnk20 <= 0.0f)) {
-            pElement->m_fUnk20 -= a_fDeltaTime;
+        if (!(m_oUnk1B8.At(i).m_fUnk20 <= 0.0f)) {
+            m_oUnk1B8.At(i).m_fUnk20 -= a_fDeltaTime;
         }
-        else if (APropTransporter::Unk7F13A280(pElement->m_pUnk0, &pElement->m_vUnk10) == 1) {
-            if (pElement->m_pUnk0->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-                static_cast<APlayerEntity *>(pElement->m_pUnk0)->Unk7F0A357C(0);
+        else if (APropTransporter::Unk7F13A280(m_oUnk1B8.At(i).m_pUnk0, &m_oUnk1B8.At(i).m_vUnk10) == 1) {
+            if (m_oUnk1B8.At(i).m_pUnk0->IsA(&APlayerEntity::ms_oClass)) {
+                static_cast<APlayerEntity *>(m_oUnk1B8.At(i).m_pUnk0)->Unk7F0A357C(0);
             }
-            m_oUnk1B8.Erase(m_oUnk1B8.Find(*pElement));
+            m_oUnk1B8.Erase(m_oUnk1B8.Find(m_oUnk1B8[i]));
         }
         else {
-            pElement->m_fUnk20 = 0.5f;
+            m_oUnk1B8.At(i).m_fUnk20 = 0.5f;
         }
     }
 }
@@ -153,31 +147,21 @@ void APropStamper::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
 void APropStamper::Unk7F138FF8()
 {
-    ANamedAnimationSet *pSet;
-    {
-        TRef<ANamedAnimationSet> oRef(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        pSet = oRef.Get();
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk180 = new TUnk7F022F6C(&lbl_80197624);
     m_pUnk184 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oUnk;
 
-    {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        TUnk7F05BBAC *pUnk = oRef->Unk7F05BBAC();
-        if (m_pUnk180->Unk7F02322C(&lbl_80196E58, pUnk, oUnk) == 1) {
-            pSet->Unk7F023B34(m_pUnk180);
-        }
+    TBOOL bUnk = m_pUnk180->Unk7F02322C(&lbl_80196E58, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oUnk);
+    if (bUnk == 1) {
+        pSet->Unk7F023B34(m_pUnk180);
     }
 
-    {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        TUnk7F05BBAC *pUnk = oRef->Unk7F05BBAC();
-        if (m_pUnk184->Unk7F02322C(&lbl_80196E7C, pUnk, oUnk) == 1) {
-            pSet->Unk7F023B34(m_pUnk184);
-        }
+    TBOOL bUnk2 = m_pUnk184->Unk7F02322C(&lbl_80196E7C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oUnk);
+    if (bUnk2 == 1) {
+        pSet->Unk7F023B34(m_pUnk184);
     }
 }
 
