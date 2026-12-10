@@ -30,6 +30,8 @@ public:
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
     virtual TBOOL Unk145(); // slot 145, inline after the static initialiser
     virtual TINT Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iUnk); // slot 150
+    // Stripped; only its -1.0f survives in the original's .rodata.
+    TFLOAT UnkStripped() TSTRIPPED;
 
     // Called by slot 138 for the "smashImpact" animation breakpoint.
     void Unk7F1A84E4();

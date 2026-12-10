@@ -2876,6 +2876,7 @@ game/AGorilla.cpp:
 	.dtors      start:0x7F3157D8 end:0x7F3157DC
 	.rodata     start:0x80094828 end:0x80094E70
 	.bss        start:0x8012C77C end:0x8012C824
+	.sbss       start:0x80197460 end:0x80197468
 
 game/AGorillaBehaviour.cpp:
 	.vmtext     start:0x7F1A938C end:0x7F1A9868

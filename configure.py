@@ -900,7 +900,7 @@ config.libs = [
             Object(NonMatching, "game/TGUIHorizontalTripletComponent.cpp"),
             Object(NonMatching, "game/TGUIStretch1x5Component.cpp"),
             Object(NonMatching, "game/AWeaponRemedy.cpp"),
-            Object(NonMatching, "game/AGorilla.cpp"),
+            Object(Matching, "game/AGorilla.cpp"),
             Object(NonMatching, "game/AShieldBob.cpp"),
             Object(Matching, "game/AEnemySchedule.cpp"),
             Object(Matching, "game/APickupMega.cpp"),

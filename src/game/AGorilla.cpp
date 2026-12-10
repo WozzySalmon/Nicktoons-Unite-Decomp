@@ -236,6 +236,13 @@ void AGorilla::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
     }
 }
 
+// A stand-in for a stripped member: the original's .rodata has an
+// unreferenced -1.0f after Unk7F080534's constants. The real body is unknown.
+TSTRIPPED TFLOAT AGorilla::UnkStripped()
+{
+    return -1.0f;
+}
+
 TFLOAT AGorilla::Unk7F084634()
 {
     return lbl_80195C4C;
