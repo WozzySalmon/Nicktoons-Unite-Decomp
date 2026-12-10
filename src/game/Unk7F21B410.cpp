@@ -206,8 +206,9 @@ void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
         vDir.Divide(fDistance);
         pWorld->Unk7F063540(rCamera, vDir, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x20);
         TBOOL bHidden = TFALSE;
-        for (TINT i = 0; i < oHits.Unk7F00FCA4(); i++) {
-            if (!(Unk7F067D3C(&oHits.m_aHits[i]).Unk7F299154(vDir) >= 0.0f)) {
+        TUnk7F063540Hits *pHits = &oHits;
+        for (TINT i = 0; i < pHits->Unk7F00FCA4(); i++) {
+            if (!(TVector4::DotProduct3(Unk7F067D3C(&pHits->m_aHits[i]), vDir) >= 0.0f)) {
                 bHidden = TTRUE;
                 break;
             }
