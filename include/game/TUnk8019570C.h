@@ -39,6 +39,10 @@ public:
     // Unload the banks of the first / second list (and empty it for 1).
     void Unk7F039A84(TINT a_iClear);
     void Unk7F039B20(TINT a_iClear);
+    // A stand-in for a function the original linker removed: it used the
+    // vector's Size before the other vector functions, so the Size
+    // instance comes right after Clear (it returned the first list's size).
+    TINT UnkStripped() TSTRIPPED;
 
     Vector m_oUnk4;  // 0x4: loaded for a level
     Vector m_oUnk1C; // 0x1C

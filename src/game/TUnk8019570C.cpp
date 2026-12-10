@@ -19,6 +19,11 @@ TUnk8019570C::~TUnk8019570C()
     m_oUnk1C.Clear();
 }
 
+TINT TUnk8019570C::UnkStripped()
+{
+    return m_oUnk4.Size();
+}
+
 void TUnk8019570C::Unk7F0397A4(const TCHAR **a_ppNames, TINT a_iCount)
 {
     for (TINT i = 0; i < a_iCount; i++) {

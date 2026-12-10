@@ -20298,15 +20298,18 @@ copies differ and are not merged (75-85 instructions).
   TUnk7F038DD8.cpp, TUnk7F038FAC.cpp, TUnk7F038FFC.cpp, TUnk8019570C.cpp
   (0x7F039648, the sound loader), TUnk80195710.cpp (0x7F039DC4, the music
   manager) and ASoundManager.cpp (0x7F03AE0C). The two data-only files at
-  the end stay in ASoundManager's range. Seven link: TUnk7F037D6C,
+  the end stay in ASoundManager's range. Seven link at first (TUnk8019570C
+  later): TUnk7F037D6C,
   TUnk7F038698, TUnk7F038B90, TUnk7F038C88, TUnk7F038DD8, TUnk7F038FAC and
   TUnk80195710.
 - Not linked: TUnk7F03800C (`Unk7F038550`, 4 instructions),
-  TUnk7F038FFC (`SetTransform`, 10), ASoundManager (5 functions), and
-  TUnk8019570C: all 15 functions and its .rodata match, but the
-  `T2DynamicVector<TUnk8019570CEntry>::Size` instance comes out four
-  functions later than in the original (the -frepo template order is not
-  first use).
+  TUnk7F038FFC (`SetTransform`, 10) and ASoundManager (5 functions).
+- TUnk8019570C links (follow-up): the original writes the
+  `T2DynamicVector<TUnk8019570CEntry>::Size` instance right after `Clear`,
+  four functions earlier than ours. Template members come out in the order
+  of their first use, so a removed function used `Size` before
+  `Unk7F039960`; a `TSTRIPPED` stand-in (`UnkStripped`, returns the first
+  list's size) before `Unk7F0397A4` gives that order.
 - The `TUnk7F038698` class moved from TUnk7F20EFA4.h to its own header
   (TUnk7F20EFA4.h includes it). `TUnk7F038B90::Unk16`-`Unk19` are inline
   in the class (TUnkGUIElement.h): the original has no out-of-line copies.
