@@ -56,15 +56,14 @@ void AWeaponDoodleBob::Unk7F18BA10(const TVector4 &a_rDirection, TBOOL a_bUnk)
     if (m_pEntity) {
         TMatrix44 vPosition;
         ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk18, vPosition);
-        TVector4 vVelocity = TVector4::VEC_ZERO;
         TVector4 vStart = vPosition.GetTranslation();
-        vVelocity.Set(a_rDirection.x, a_rDirection.y, a_rDirection.z, 1.0f);
+        TVector4 vVelocity = TVector4::VEC_ZERO;
+        vVelocity.Set(a_rDirection.AsVector3());
         vVelocity.y = -TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk1C;
         vVelocity.Normalise();
         TFLOAT fLow = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk20;
         TFLOAT fHigh = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk24;
-        TFLOAT fRandom = ARandom::GetSingleton()->m_oRandom.GetFloat();
-        vVelocity.Multiply((fHigh - fLow) * fRandom + fLow);
+        vVelocity.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fLow, fHigh));
         if (m_pUnk1C)
             m_pUnk1C->Unk7F17D9FC();
         // The pool hands out the plane as its placeholder element type.
