@@ -110,45 +110,46 @@ void ADamageBarrier::Unk7F15E1E4()
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vTranslation, &uiCount, &oCallback, 1, 0x1F4, 0, 1.5f);
 
-    TUINT32 i = 0;
-    AEntityHashResult *pCur = apFound;
-    while (i < uiCount) {
-        ANTWorldEntity *pEntity = pCur->m_pEntity;
-        pCur++;
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        ANTWorldEntity *pEntity = apFound[i].m_pEntity;
         TVector4 oVec = pEntity->m_vTranslation;
         Unk7F0836B8(*static_cast<TObject *>(pEntity), &oVec, TNULL, TNULL);
-        i++;
+    }
+}
+
+// Shared by the slot-12 and slot-14 overrides, as AWorldPropStatic's: the
+// collision filter follows the entity and the entity hash is told when it
+// moved. The out-of-line copy is stripped, as in the original.
+static inline void ADamageBarrier_Moved(ADamageBarrier *a_pThis, const TVector4 &a_rOld, const TVector4 &a_rTrans)
+{
+    TVector4 oVec = a_pThis->Unk7F0847A8();
+    a_pThis->m_pUnk20->m_vUnk10 = oVec;
+    if ((a_pThis->m_ucUnkB8 & 4) != 0) {
+        TFLOAT fDistSq = (a_rTrans.x - a_rOld.x) * (a_rTrans.x - a_rOld.x) +
+                         (a_rTrans.z - a_rOld.z) * (a_rTrans.z - a_rOld.z);
+        if (fDistSq <= 0.0f)
+            return;
+        AEntityHash::ms_pSingleton->Unk7F075594(a_pThis, 0);
     }
 }
 
 void ADamageBarrier::Unk7F083FF4(const TMatrix44 &a_rcTransform)
 {
-    TVector4 *pOld = &m_vTranslation;
-    TVector4 oOld = *pOld;
+    TVector4 oOld = m_vTranslation;
     ANTWorldEntity::Unk7F083FF4(a_rcTransform);
-    TVector4 oVec = Unk7F0847A8();
-    m_pUnk20->m_vUnk10 = oVec;
-
-    if (m_ucUnkB8 & 4) {
-        TFLOAT fX = m_vTranslation.x - oOld.x;
-        TFLOAT fY = m_vTranslation.y - oOld.y;
-        TFLOAT fDist = fX * fX + fY * fY;
-        if (fDist > 0.0f)
-            AEntityHash::ms_pSingleton->Unk7F075594(this, 0);
-    }
+    ADamageBarrier_Moved(this, oOld, m_vTranslation);
 }
 
 void ADamageBarrier::Unk7F084118(const TVector4 &a_rcPosition)
 {
     TVector4 oOld = m_vTranslation;
     ANTWorldEntity::Unk7F084118(a_rcPosition);
-    TVector4 oVec = Unk7F0847A8();
-    m_pUnk20->m_vUnk10 = oVec;
+    ADamageBarrier_Moved(this, oOld, m_vTranslation);
+}
 
-    if (m_ucUnkB8 & 4) {
-        TFLOAT fX = m_vTranslation.x - oOld.x;
-        TFLOAT fY = m_vTranslation.y - oOld.y;
-        if (fX * fX + fY * fY > -1.0f)
-            AEntityHash::ms_pSingleton->Unk7F075594(this, 0);
-    }
+// Stand-in: the -1.0f in the original's .rodata, after slot 14's 0.0f,
+// belongs to a function the original linker removed.
+static TSTRIPPED TFLOAT ADamageBarrier_StrippedConstant()
+{
+    return -1.0f;
 }
