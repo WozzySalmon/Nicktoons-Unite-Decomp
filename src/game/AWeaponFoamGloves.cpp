@@ -381,7 +381,7 @@ void AWeaponFoamGloves::Unk7F191768()
     vRight.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
     m_pUnk40->Unk7F1E6AEC(vRight, iType, 0, fSpeed);
     if (m_pUnk48) {
-        m_pUnk48->m_pUnkC->m_pUnk0->m_vPosition = vRight;
+        m_pUnk48->m_pUnkC->m_pUnk0->SetPosition(vRight);
         m_pUnk48->Unk7F233DBC(0x10);
         if (m_pUnk48) {
             TNodeList<AParticle> *pList = &m_pUnk48->m_oParticleList;

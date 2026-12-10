@@ -146,7 +146,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                     m_aoModels[i]->Unk7F05BEC0(vPosition);
             }
             if (m_apSystems[0])
-                m_apSystems[0]->m_vPosition = vPosition;
+                m_apSystems[0]->SetPosition(vPosition);
             m_fTime += a_fDeltaTime;
         }
         break;

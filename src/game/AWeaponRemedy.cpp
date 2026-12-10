@@ -282,7 +282,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             if (m_pUnk84 != TNULL) {
                 TVector4 vEffect = oMat.GetTranslation();
                 vEffect.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk120;
-                m_pUnk84->m_vPosition = vEffect;
+                m_pUnk84->SetPosition(vEffect);
             }
             break;
         }

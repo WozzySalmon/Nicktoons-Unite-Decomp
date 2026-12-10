@@ -342,7 +342,7 @@ void AEnemy::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         {
             ANTCharEntity *pChar = this;
             TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelRef());
-            ref->m_vUnk50 = Unk7F080504();
+            ref->SetUnk50(Unk7F080504());
         }
         m_fUnk3F8 = 0.2f;
         if (lbl_80195ACC == 1 || (lbl_80195ACC == 0 && !Unk7F0BE018(a_iUnk))) {

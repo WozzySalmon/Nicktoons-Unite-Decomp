@@ -40,7 +40,7 @@ public:
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
     // Slot 33: a hit. a_pUnk is the attacker (its position at 0x48 is the
     // knock-back origin), a_iUnk the kind of attack and a_pOut its position.
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0BD818"); // slot 33
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
     virtual TINT Unk7F084664(); // slot 40
     virtual void Unk7F084690() __asm__("fn_7F0BE2BC"); // slot 46

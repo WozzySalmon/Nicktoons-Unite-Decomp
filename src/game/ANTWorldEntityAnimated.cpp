@@ -420,7 +420,7 @@ void ANTWorldEntityAnimated::Unk7F086264()
                 m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aParticles[j].m_iBone, mBone);
                 TVector4 vPosition = mBone.GetTranslation();
                 TVector4 vDirection = mBone.AsBasisVector4(BASISVECTOR_UP);
-                m_aParticles[j].m_pSystem->m_vPosition = vPosition;
+                m_aParticles[j].m_pSystem->SetPosition(vPosition);
                 m_aParticles[j].m_pSystem->m_vDirection = vDirection;
             }
         }

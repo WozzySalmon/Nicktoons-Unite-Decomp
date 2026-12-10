@@ -74,7 +74,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
 
     if (bHit == TTRUE) {
         if (m_pUnk64 != TNULL) {
-            m_pUnk64->m_pUnkC->m_pUnk0->m_vPosition = vHit;
+            m_pUnk64->m_pUnkC->m_pUnk0->SetPosition(vHit);
             m_fUnk68 = m_pUnk64->m_pUnkC->m_pUnk4->m_afEmitRate[0] * a_fDeltaTime + m_fUnk68;
             TINT iCount = (TINT)m_fUnk68;
             if (iCount > 0) {
