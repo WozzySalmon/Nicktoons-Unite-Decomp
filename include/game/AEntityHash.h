@@ -164,7 +164,7 @@ public:
     AEntityHashRef *Unk7F075594(ANTWorldEntity *a_pEntity, TINT a_iUnk);
     TBOOL Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPosition, TFLOAT a_fRadius,
                       TINT a_iUnk, TUINT32 *a_pCount, TINT a_iMax);
-    void Unk7F07583C(const TVector3 *a_pPosition, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
+    void Unk7F07583C(const TVector4 *a_pPosition, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
                      AEntityHashCallback *a_pCallback, TFLOAT a_fRadius);
     AEntityHashResult *Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
                                     AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax,
@@ -184,8 +184,7 @@ public:
     TINT m_iQueryUse3D;           // 0xC
     TINT m_iQueryMax;             // 0x10
     TUINT8 m_aUnk14[0xC];         // 0x14..0x1F
-    TVector3 m_vQuery;            // 0x20
-    TUINT8 m_aUnk2C[4];           // 0x2C
+    TVector4 m_vQuery;            // 0x20
     TFLOAT m_fQueryRadius;        // 0x30
     TBOOL m_bQueryFull;           // 0x34
     ANTEntityManager *m_pManager;     // 0x38
