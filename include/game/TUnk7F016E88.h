@@ -32,7 +32,7 @@ struct TUnk7F016E88Rect {
 };
 
 // The two-bar boss walk-bar (0xB8 bytes, constructor fn_7F016E88, vtable
-// lbl_800464F8; code in game/Unk7F016E88.cpp). It derives from
+// _vt.12TUnk7F016E88; code in game/TUnk7F016E88.cpp). It derives from
 // TUnk7F018898 (0x7C bytes, the score-label element) and shows a
 // background picture ("WalkerBackground") and a bar ("WalkerBar") that it
 // scales by the boss's health. Its child classes only change the destructor.
