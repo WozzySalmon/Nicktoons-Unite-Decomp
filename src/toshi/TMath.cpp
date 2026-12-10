@@ -415,11 +415,11 @@ TBOOL TMath::IsPointInTriangle(const TVector4 &a_rcVertex1, const TVector4 &a_rc
     TVector4 vEdge2 = a_rcVertex3 - a_rcVertex1;
     TVector4 vPoint = a_rcPoint - a_rcVertex1;
 
-    TFLOAT fDot11 = vEdge1.Unk7F299154(vEdge1);
-    TFLOAT fDot12 = vEdge1.Unk7F299154(vEdge2);
-    TFLOAT fDot22 = vEdge2.Unk7F299154(vEdge2);
-    TFLOAT fDotP1 = vPoint.Unk7F299154(vEdge1);
-    TFLOAT fDotP2 = vPoint.Unk7F299154(vEdge2);
+    TFLOAT fDot11 = TVector4::DotProduct3(vEdge1, vEdge1);
+    TFLOAT fDot12 = TVector4::DotProduct3(vEdge1, vEdge2);
+    TFLOAT fDot22 = TVector4::DotProduct3(vEdge2, vEdge2);
+    TFLOAT fDotP1 = TVector4::DotProduct3(vPoint, vEdge1);
+    TFLOAT fDotP2 = TVector4::DotProduct3(vPoint, vEdge2);
 
     TFLOAT fInvDenom = 1.0f / (fDot12 * fDot12 - fDot11 * fDot22);
     TFLOAT fU = (fDot12 * fDotP2 - fDot22 * fDotP1) * fInvDenom;

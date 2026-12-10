@@ -126,7 +126,7 @@ TBOOL SweptAABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfExten
 // TTRUE if a_rcPoint is inside the triangle (by its barycentric
 // coordinates).
 TBOOL IsPointInTriangle(const TVector4 &a_rcVertex1, const TVector4 &a_rcVertex2, const TVector4 &a_rcVertex3,
-                        const TVector4 &a_rcPoint) __asm__("fn_7F2918D0");
+                        const TVector4 &a_rcPoint);
 
 // The sphere against the line through a_rcLineStart and a_rcLineEnd:
 // TTRUE if they meet, with the number of hits and where (as parts of the
