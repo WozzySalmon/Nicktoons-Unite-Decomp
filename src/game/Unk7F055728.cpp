@@ -255,21 +255,18 @@ public:
     virtual void Unk07() = 0;
     virtual void Unk08() = 0;
     virtual void Unk09() = 0;
-    virtual void Unk10() = 0;
+    virtual void Unk10(TFLOAT a_fDeltaTime) = 0;
     static AMoviePlayerSlots *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 };
 
-void TUnk7F055728::Unk7F0567A8(TFLOAT)
+void TUnk7F055728::Unk7F0567A8(TFLOAT a_fDeltaTime)
 {
-    AMoviePlayerSlots *pSingleton = AMoviePlayerSlots::ms_pSingleton;
-    TBOOL bPlayer = TTRUE;
-    if (pSingleton == TNULL)
-        bPlayer = TFALSE;
+    TBOOL bPlayer = AMoviePlayerSlots::ms_pSingleton != TNULL;
     AMoviePlayerSlots *pPlayer = TNULL;
     if (bPlayer)
-        pPlayer = pSingleton;
+        pPlayer = AMoviePlayerSlots::ms_pSingleton;
     if (pPlayer != TNULL)
-        pPlayer->Unk10();
+        pPlayer->Unk10(a_fDeltaTime);
 }
 
 // Sets the camera object up from a camera's matrix and projection settings.
@@ -342,10 +339,10 @@ void TUnk7F055728::Unk7F056888(TFLOAT *a_pOut)
 void TUnk7F055728::Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
 {
     TQuaternion oRot;
-    const TMatrix44 &rMatrix = a_pCamera->GetMatrix();
-    const TVector3 *pPos = (const TVector3 *)&rMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-    TMatrix44::Unk7F293890(oRot, rMatrix);
-    Unk7F0570F4(pPos, &oRot, a_pScreen, a_pOrigin, a_pDir);
+    TQuaternion *pRot = &oRot;
+    const TVector3 *pPos = (const TVector3 *)&a_pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
+    TMatrix44::Unk7F293890(*pRot, a_pCamera->GetMatrix());
+    Unk7F0570F4(pPos, pRot, a_pScreen, a_pOrigin, a_pDir);
 }
 
 void TUnk7F055728::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
@@ -633,9 +630,8 @@ void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
     AGUIRenderObject **ppObjects = (AGUIRenderObject **)((TUINT8 *)TUnk801956D8::ms_pSingleton + 0xC4);
     AGUIRenderObject *pObject = ppObjects[a_iIndex];
     TViewport *pViewport = pObject->Unk7F0351C4();
-    TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
-    TRenderContext *pOld = pRenderer->GetCurrentContext();
-    pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
+    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pViewport->m_pRenderCtx);
     TVector4 &rAmbient = pViewport->m_pRenderCtx->m_AmbientColor;
     rAmbient.x = 1.0f;
     rAmbient.w = 0.0f;
@@ -648,8 +644,8 @@ void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
     Unk7F0353A8(&oUnk, pViewport);
     Unk7F03540C(&oUnk, pViewport);
     pViewport->End();
-    pRenderer->BeginEndSceneHAL();
-    pRenderer->SetCurrentContext(pOld);
+    TRenderInterface::ms_pSingleton->BeginEndSceneHAL();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
 }
 
 void Unk7F1D8CD0(void *a_pThis) __asm__("Unk7F1D8CD0__12TUnk80195D30");
@@ -980,6 +976,10 @@ TUnk80195870Entry *TUnk80195870::Unk7F05A2F0(TINT a_iKey)
             return &m_aEntries[i];
     }
     return TNULL;
+}
+
+TUnk80195870Item::~TUnk80195870Item()
+{
 }
 
 // Lets go of every item's slot, then deletes the items.
@@ -1341,19 +1341,20 @@ TBOOL TUnk80195870::Unk7F059F60(const TString8 *a_pName, TUnk7F059C10 *a_pNode)
 // Takes a mesh out of the list and lets go of its model.
 void TUnk80195870::Unk7F059FB8(TUnk7F059C10 *a_pNode)
 {
-    T2GenericSList::Node *pNode = m_oList4.Begin();
-    while (pNode != m_oList4.End()) {
-        if (pNode == (T2GenericSList::Node *)a_pNode) {
+    T2SList<T2GenericSList::Node>::Iterator it = m_oList4.Begin();
+    T2SList<T2GenericSList::Node>::Iterator itEnd = m_oList4.End();
+    while (it != itEnd) {
+        if ((T2GenericSList::Node *)it == (T2GenericSList::Node *)a_pNode) {
             TUnk80195870Entry *pEntry = Unk7F05A2F0((TINT)a_pNode->m_pUnk2C);
             if (--pEntry->m_sUsers == 0) {
                 TUnk801958A0::ms_pSingleton->Unk7F05F410((TUnk7F05F25C *)pEntry->m_iKey);
                 pEntry->m_iKey = 0;
             }
             a_pNode->m_pUnk2C = TNULL;
-            m_oList4.T2GenericSList::Erase(pNode, pNode->Next());
+            m_oList4.Erase(it);
             return;
         }
-        pNode = pNode->Next();
+        it++;
     }
 }
 
@@ -1745,8 +1746,7 @@ TString8 TUnk7F05ABDC::Unk7F05B4E8(const TString8 &a_rPath)
     TString8 oShort((T2Allocator *)TNULL);
     TString8 oName((T2Allocator *)TNULL);
     Unk7F05B3CC(a_rPath, oShort);
-    TINT iNumber = lbl_8019587C;
-    lbl_8019587C++;
+    TINT iNumber = lbl_8019587C++;
     oName.Format("%s%i", oShort.m_pBuffer, iNumber % 1000);
     return oName;
 }
@@ -2016,14 +2016,16 @@ void AModelInstance::Unk7F05C0D0(TINT a_iUnk)
     if (a_iUnk == 1 && ((m_uiUnk14 >> 1) & 1) == 0) {
         TINT iEvent = 0;
         m_oEmitter8.Throw(&iEvent);
-    } else if (a_iUnk == 0 && ((m_uiUnk14 >> 1) & 1) == 1) {
+    } else if (a_iUnk == 0 && ((m_uiUnk14 >> 1) & 1)) {
         TINT iEvent = 1;
         m_oEmitter8.Throw(&iEvent);
     }
+    TUINT8 ucFlags = m_uiUnk14;
     if (a_iUnk == 1)
-        m_uiUnk14 |= 2;
+        ucFlags |= 2;
     else
-        m_uiUnk14 &= 0xFD;
+        ucFlags &= 0xFD;
+    m_uiUnk14 = ucFlags;
 }
 
 // The unit's static vectors and matrices: their constructors are the
@@ -2080,11 +2082,8 @@ void AModelInstance::Unk7F05D520(TFLOAT a_fUnk)
             m_fUnk30 -= lbl_801984D0;
         } while (lbl_801984D0 < m_fUnk30);
     }
-    if (!(m_fUnk30 >= 0.0f)) {
-        do {
-            m_fUnk30 += lbl_801984D0;
-        } while (m_fUnk30 < 0.0f);
-    }
+    while (!(m_fUnk30 >= 0.0f))
+        m_fUnk30 += lbl_801984D0;
 }
 
 void AModelInstance::Unk7F05D584(const TVector4 &a_rVec)
@@ -2409,20 +2408,14 @@ void AModelInstance::Unk7F05D8B4()
 // first row is up x direction).
 void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir)
 {
-    TVector3 vDir(a_pDir->x, a_pDir->y, a_pDir->z);
+    TVector3 vDir = *(const TVector3 *)a_pDir;
     TVector4 &rRight = a_pOut->AsBasisVector4(BASISVECTOR_RIGHT);
     TVector4 &rUp = a_pOut->AsBasisVector4(BASISVECTOR_UP);
     TVector4 &rForward = a_pOut->AsBasisVector4(BASISVECTOR_FORWARD);
-    rUp.x = TVector3::VEC_POSY.x;
-    rUp.y = TVector3::VEC_POSY.y;
-    rUp.z = TVector3::VEC_POSY.z;
-    rForward.x = a_pDir->x;
-    rForward.y = a_pDir->y;
-    rForward.z = a_pDir->z;
+    rUp.AsVector3() = TVector3::VEC_POSY;
+    rForward.AsVector3() = vDir;
     a_pOut->GetTranslation() = TVector4::VEC_ZERO;
-    rRight.x = TVector3::VEC_POSY.y * vDir.z - TVector3::VEC_POSY.z * vDir.y;
-    rRight.z = TVector3::VEC_POSY.x * vDir.y - TVector3::VEC_POSY.y * vDir.x;
-    rRight.y = TVector3::VEC_POSY.z * vDir.x - TVector3::VEC_POSY.x * vDir.z;
+    rRight.AsVector3().CrossProduct(TVector3::VEC_POSY, vDir);
     rRight.w = 0.0f;
     rUp.w = 0.0f;
     rForward.w = 0.0f;

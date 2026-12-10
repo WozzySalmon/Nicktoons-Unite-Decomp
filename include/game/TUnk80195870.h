@@ -35,7 +35,7 @@ public:
     // Takes a reference to the named model (the entity manager passes the
     // name and the transform).
     TUnk80195870Item(const TCHAR *a_szName, const TMatrix44 &a_rMatrix) __asm__("fn_7F059AFC");
-    ~TUnk80195870Item() {}
+    ~TUnk80195870Item();
 
     TUINT8 m_aUnk04[0xC];  // 0x4
     TMatrix44 m_oMatrix;   // 0x10
