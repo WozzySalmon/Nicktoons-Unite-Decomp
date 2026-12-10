@@ -101,25 +101,19 @@ void ADeathZone::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
 void ADeathZone::Unk7F084654()
 {
-    TINT i = 0;
-    TString8 *pString = m_astrUnkD0;
-    if (pString->Length() == 0)
-        return;
-    ANTWorldEntity **pResult = m_apUnk184;
-    for (;;) {
+    for (TINT i = 0; i < 15; i++) {
+        TString8 &rString = m_astrUnkD0[i];
+        if (rString.Length() == 0)
+            break;
         ANTWorldEntity *pFound;
         {
-            TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), *pString, 0);
-            pFound = ANTEntityManager::ms_pSingleton->Unk7F081A3C(oName);
+            TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), m_astrUnkD0[i], 0);
+            pFound = ANTWorldEntity::Unk7F0835F0(oName);
         }
-        *pResult = pFound;
-        pResult++;
-        pString++;
-        i++;
-        if (i > 14)
-            break;
-        if (pString->Length() == 0)
-            break;
+        if (pFound)
+            m_apUnk184[i] = pFound;
+        else
+            m_apUnk184[i] = TNULL;
     }
 }
 
