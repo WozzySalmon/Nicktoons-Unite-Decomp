@@ -75,10 +75,18 @@ public:
     virtual void Imp_DrawFilledRectangle(TINT a_iX1, TINT a_iY1, TINT a_iX2, TINT a_iY2, const TGUIColour &a_rcColour) = 0;
     virtual void Imp_DrawOutlineRectangle(TINT a_iX1, TINT a_iY1, TINT a_iX2, TINT a_iY2, const TGUIColour &a_rcColour) = 0;
 
+    // OpenBarnyard's; inlined here (ABarHudElement).
+    TSTRIPPED void DrawFilledRectangle(const TGUIRectangle &a_rcRect, const TGUIColour &a_rcColour);
+
 protected:
     ClipStack m_oClipStack;   // 0x004
     TFLOAT m_fCurrentTime;    // 0x208
     TFLOAT m_fTime;           // 0x20C
 };
+
+inline void TGUIDisplayContext::DrawFilledRectangle(const TGUIRectangle &a_rcRect, const TGUIColour &a_rcColour)
+{
+    Imp_DrawFilledRectangle(a_rcRect.m_iX, a_rcRect.m_iY, a_rcRect.GetRight(), a_rcRect.GetBottom(), a_rcColour);
+}
 
 #endif

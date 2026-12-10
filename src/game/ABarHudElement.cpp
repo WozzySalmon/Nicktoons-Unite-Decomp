@@ -212,24 +212,14 @@ TBOOL ABarHudElement::Unk7F01671C(void *a_pOwner, TINT *a_pData)
         Unk7F016258();
     if (m_iUnk9C == 1)
         Unk7F0163E8();
-    TGUIRectangle *pRect1 = &m_oRect3C;
-    TGUIRectangle *pRect2 = &m_oRect4C;
     m_iUnk74 = (TINT)((TFLOAT)m_iUnk64 * m_fUnk7C);
     m_iUnk6C = (TINT)((TFLOAT)m_iUnk5C * m_fUnk84);
     m_iUnk78 = (TINT)((TFLOAT)m_iUnk68 * m_fUnk80);
     m_iUnk70 = (TINT)((TFLOAT)m_iUnk60 * m_fUnk88);
-    pRect1->m_iX = (TINT)m_fUnk18;
-    pRect1->m_iY = (TINT)m_fUnk1C;
-    pRect1->m_iWidth = m_iUnk70;
-    pRect1->m_iHeight = m_iUnk78;
-    pRect2->m_iX = (TINT)m_fUnk18;
-    pRect2->m_iY = (TINT)m_fUnk1C;
-    pRect2->m_iWidth = m_iUnk74;
-    pRect2->m_iHeight = m_iUnk6C;
-    pContext->Imp_DrawFilledRectangle(pRect1->m_iX, pRect1->m_iY, pRect1->m_iX + pRect1->m_iWidth,
-                                      pRect1->m_iY + pRect1->m_iHeight, m_oColour8C);
-    pContext->Imp_DrawFilledRectangle(pRect2->m_iX, pRect2->m_iY, pRect2->m_iX + pRect2->m_iWidth,
-                                      pRect2->m_iY + pRect2->m_iHeight, m_oColour90);
+    m_oRect3C.Set((TINT)m_fUnk18, (TINT)m_fUnk1C, m_iUnk70, m_iUnk78);
+    m_oRect4C.Set((TINT)m_fUnk18, (TINT)m_fUnk1C, m_iUnk74, m_iUnk6C);
+    pContext->DrawFilledRectangle(m_oRect3C, m_oColour8C);
+    pContext->DrawFilledRectangle(m_oRect4C, m_oColour90);
     return TTRUE;
 }
 
@@ -247,46 +237,22 @@ void ABarHudElement::Update(TFLOAT a_fDeltaTime)
 
 TFLOAT ABarHudElement::Unk7F0169D4()
 {
-    TVector4 vPos = m_pUnkAC->m_vTranslation;
-    TVector4 vDirCopy;
-    TVector4 vDir;
-    vDir.Multiply(TVector4::VEC_NEGY, m_pUnkAC->Unk7F084640()->y * 2.2f);
-    vDirCopy = vDir;
-    TVector4 vTarget;
-    TVector4 vSum;
-    vSum.x = vPos.x + vDirCopy.x;
-    vSum.y = vPos.y + vDirCopy.y;
-    vSum.z = vPos.z + vDirCopy.z;
-    vSum.w = vPos.w;
-    vTarget.x = vSum.x;
-    vTarget.y = vSum.y;
-    vTarget.z = vSum.z;
-    vTarget.w = vSum.w;
-    if (TUnk7F055728::ms_pSingleton->Unk7F056984(TUnk80195670::ms_pSingleton->GetUnk4(), &vTarget, &vDir) != 1)
-        return 0.0f;
-    return vDir.x;
+    TVector4 vPos = m_pUnkAC->GetTranslation();
+    TVector4 vDir = TVector4::VEC_NEGY * (m_pUnkAC->Unk7F084640()->y * 2.2f);
+    TVector4 vOut;
+    if (TUnk7F055728::ms_pSingleton->Unk7F056984(TUnk80195670::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
+        return vOut.x;
+    return 0.0f;
 }
 
 TFLOAT ABarHudElement::Unk7F016B0C()
 {
-    TVector4 vPos = m_pUnkAC->m_vTranslation;
-    TVector4 vDirCopy;
-    TVector4 vDir;
-    vDir.Multiply(TVector4::VEC_NEGY, m_pUnkAC->Unk7F084640()->y * 2.2f);
-    vDirCopy = vDir;
-    TVector4 vTarget;
-    TVector4 vSum;
-    vSum.x = vPos.x + vDirCopy.x;
-    vSum.y = vPos.y + vDirCopy.y;
-    vSum.z = vPos.z + vDirCopy.z;
-    vSum.w = vPos.w;
-    vTarget.x = vSum.x;
-    vTarget.y = vSum.y;
-    vTarget.z = vSum.z;
-    vTarget.w = vSum.w;
-    if (TUnk7F055728::ms_pSingleton->Unk7F056984(TUnk80195670::ms_pSingleton->GetUnk4(), &vTarget, &vDir) != 1)
-        return 0.0f;
-    return vDir.y;
+    TVector4 vPos = m_pUnkAC->GetTranslation();
+    TVector4 vDir = TVector4::VEC_NEGY * (m_pUnkAC->Unk7F084640()->y * 2.2f);
+    TVector4 vOut;
+    if (TUnk7F055728::ms_pSingleton->Unk7F056984(TUnk80195670::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
+        return vOut.y;
+    return 0.0f;
 }
 
 void ABarHudElement::Unk7F016C44()
