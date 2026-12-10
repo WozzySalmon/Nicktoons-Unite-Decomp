@@ -71,12 +71,11 @@ ASysMaterial *ASysShaderHAL::CreateMaterial(const TCHAR *a_szName)
 void ASysShaderHAL::Render(void *a_pRenderPacket)
 {
     TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
-    TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     ASysMesh *pMesh = static_cast<ASysMesh *>(pPacket->m_pMesh);
-    TRenderContext *pContext = pRenderer->GetCurrentContext();
+    TRenderInterface::GetSingleton()->GetCurrentContext();
     TUnk30 oModelView;
 
-    Unk7F2BA4B0(&oModelView, &pContext->m_oModelViewMatrix);
+    Unk7F2BA4B0(&oModelView, &pPacket->m_oModelViewMatrix);
     Unk8003E4B8(&oModelView, 0);
 
     TVertexPoolResourceInterface *pVertexPool = pMesh->GetVertexPool();
