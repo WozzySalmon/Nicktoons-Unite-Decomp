@@ -43,7 +43,7 @@ void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 
     m_pUnkA0->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_fUnkA4 = 0.01f;
     m_fUnkA8 = 0.75f;
-    m_pUnkA0->m_vUnk20.Set(m_fUnkA4, m_fUnkA4, m_fUnkA4, 1.0f);
+    m_pUnkA0->SetUnk20(m_fUnkA4);
     m_pUnkA0->Unk7F05C5A0(0.0f);
 
     {
