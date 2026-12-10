@@ -703,11 +703,10 @@ void TUnk80195960::Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOA
 {
     if (s_iGuard8019737C == 0)
         s_iGuard8019737C = 1;
-    TVector4 vTemp = m_vUnk190 - *a_pPosition;
-    s_vUnk80126A70.x = vTemp.x;
-    s_vUnk80126A70.y = vTemp.y;
-    s_vUnk80126A70.z = vTemp.z;
-    s_vUnk80126A70.w = 1.0f;
+    {
+        TVector4 vTemp = m_vUnk190 - *a_pPosition;
+        s_vUnk80126A70.Set(vTemp.AsVector3());
+    }
     TFLOAT fLength = s_vUnk80126A70.Magnitude();
     if (!(fLength <= m_fUnk4E0 * a_fDeltaTime))
         m_fUnk4E0 = a_fDeltaTime * 0.75f + m_fUnk4E0;
@@ -718,17 +717,19 @@ void TUnk80195960::Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOA
     else if (!(m_fUnk4E0 >= 3.0f))
         m_fUnk4E0 = 3.0f;
     s_vUnk80126A70.ClampLength(m_fUnk4E0 * a_fDeltaTime);
-    vTemp = *a_pPosition + s_vUnk80126A70;
-    m_vUnk190 = vTemp;
+    {
+        TVector4 vTemp = *a_pPosition + s_vUnk80126A70;
+        m_vUnk190 = vTemp;
+    }
     *a_pPosition = m_vUnk190;
     TFLOAT fFOV = ((ACamera *)m_pUnk164)->m_oMatrix.m_fFOV;
     TFLOAT fDiff = *a_pfFOV - fFOV;
     if (!(fDiff >= 0.0f)) {
-        TFLOAT fLimit = -(a_fDeltaTime * (15.0f * 0.017453294f));
+        TFLOAT fLimit = -(a_fDeltaTime * DegToRad(15.0f));
         if (!(fDiff >= fLimit))
             fDiff = fLimit;
     } else {
-        TFLOAT fLimit = a_fDeltaTime * (15.0f * 0.017453294f);
+        TFLOAT fLimit = a_fDeltaTime * DegToRad(15.0f);
         if (!(fDiff <= fLimit))
             fDiff = fLimit;
     }
@@ -1132,18 +1133,19 @@ void TUnk80195960::Unk7F071FC8()
 
 extern TINT lbl_80195978;
 
+static inline TVector4 GetRespawnPos(APlayerEntity *a_pPlayer) { return a_pPlayer->m_vUnk2D0; }
+
 TINT TUnk80195960::Unk7F073A44(TFLOAT a_fDeltaTime, TVector4 *a_pOut, TFLOAT *a_pfOut)
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     a_pOut->Set(0.0f, 0.0f, 0.0f, 1.0f);
     TINT iCount = 0;
-    TVector4 vPosition;
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
         if (pPlayer != TNULL) {
             if (lbl_80195978 != 0 || IsNotId4(pPlayer) == 1) {
                 if (pPlayer->m_uiFlags528 == 1) {
-                    vPosition = pPlayer->m_vUnk2D0;
+                    TVector4 vPosition = GetRespawnPos(pPlayer);
                     a_pOut->Add(vPosition);
                 } else {
                     a_pOut->Add(pPlayer->m_vTranslation);
