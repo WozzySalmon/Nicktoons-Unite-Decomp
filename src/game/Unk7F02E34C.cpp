@@ -79,7 +79,7 @@ static TUnk800B7048Entry s_aUnk7F02FAC8Table[10] = {
     { s_aUnk7F02FAC8Glyphs9, 2 },
 };
 void Unk7F2AC144(TINT a_i0, TINT a_i1) __asm__("Unk7F2AC144__17TUnk7F2ABEBCEntryPQ224TInputGCDeviceController12MotorCommandi");
-TBOOL Unk7F2ABF10() __asm__("Unk7F2ABF10__17TUnk7F2ABEBCEntryP24TInputGCDeviceController");
+TBOOL Unk7F2ABF10(TUnk7F2ABEBCEntry *a_pEntry) __asm__("Unk7F2ABF10__17TUnk7F2ABEBCEntryP24TInputGCDeviceController");
 void *Unk7F2ADD64(const char *a_szName) __asm__("FindFont__16T2GUIFontManagerPCc");
 void Unk7F2ADDA4(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIFont");
 
@@ -665,13 +665,12 @@ void TUnk7F02FA7C::Unk7F02FCFC(TINT a_iValue)
 void *TUnk7F02FA7C::Unk7F02FDA0()
 {
     for (TINT i = 0; i < m_iCount; i++) {
-        TUnk7F2ABEBCEntry *p = &m_pEntries[i];
-        if (p->m_pController == TNULL) {
-            if (Unk7F2ABF10() != 0) {
-                p->Unk7F2ABFA4(m_iFlags & 1);
-                return p;
+        if (m_pEntries[i].m_pController == TNULL) {
+            if (Unk7F2ABF10(&m_pEntries[i]) != 0) {
+                m_pEntries[i].Unk7F2ABFA4(m_iFlags & 1);
+                return &m_pEntries[i];
             }
-            p->Unk7F2ABF2C();
+            m_pEntries[i].Unk7F2ABF2C();
             return TNULL;
         }
     }
