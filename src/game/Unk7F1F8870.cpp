@@ -245,11 +245,10 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
 }
 void TUnk7F1F8870::Unk7F1F9684()
 {
-    TRef<AModelInstance> *pRef = &m_aoModels[0];
-    for (TINT i = 0; i < 3; i++, pRef++) {
-        AModelInstance *pModel = pRef->Get();
-        if (pModel) {
-            *pRef = (AModelInstance *)TNULL;
+    for (TINT i = 0; i < 3; i++) {
+        if (m_aoModels[i]) {
+            AModelInstance *pModel = m_aoModels[i].Get();
+            m_aoModels[i] = (AModelInstance *)TNULL;
             TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
         }
     }
@@ -259,19 +258,21 @@ void TUnk7F1F8870::Unk7F1F9684()
         if (bEffect == 1)
             pEffect->Unk7F1E8FDC();
     }
-    TINT iType = m_uiUnk10;
-    if (iType <= 11 && iType >= 4) {
+    switch ((TINT)m_uiUnk10) {
+    case 4 ... 11:
         if (m_pEmitter != TNULL) {
             m_pEmitter->m_pUnkC->m_iUnk88 = 1;
             m_pEmitter = TNULL;
         }
-    } else {
+        break;
+    default:
         for (TINT i = 0; i < 1; i++) {
             if (m_apSystems[i] != TNULL) {
                 m_apSystems[i]->Unk7F22CF48(0, 1);
                 m_apSystems[i] = TNULL;
             }
         }
+        break;
     }
     m_uiUnk10 = 0;
 }
