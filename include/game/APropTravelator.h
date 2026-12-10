@@ -36,6 +36,7 @@ public:
 
     void Clear();
     TUnk7F153668Entry &operator[](TINT a_iIndex) { return ((TUnk7F153668Entry *)m_poElements)[a_iIndex]; }
+    TUnk7F153668Entry &At(TINT a_iIndex) { return *(TUnk7F153668Entry *)(a_iIndex * sizeof(TUnk7F153668Entry) + (TUINT)m_poElements); }
 
     virtual ~TUnk7F1537D0Vector()
     {
