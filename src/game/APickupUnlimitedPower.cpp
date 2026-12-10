@@ -103,16 +103,14 @@ APickupUnlimitedPower::APickupUnlimitedPower()
                   TVector4(0.965f, 0.369f, 1.0f, 1.0f), &g_str801971D0,
                   TString8("powerupmegarays"), 1.5f, 0.2f, 0.01f)
 {
-    m_apEffects[1] = TNULL;
     m_apEffects[0] = TNULL;
+    m_apEffects[1] = TNULL;
     for (TINT i = 0; i < 3; i++) {
         TString8 strName;
         strName.Format("dummyp0%d", i + 1);
-        TRef<AModelInstance> oModel(m_pUnk240->GetModelRef());
-        m_aiBones[i] = oModel->Unk7F05C1C0(TString8(strName));
-        TString8 strRays1("powerupsmallrays");
-        TString8 strRays2("powerupsmallrays");
-        m_aHelpers[i].Unk7F1496F0(strRays1, strRays2, g_fTwoPi * 0.1f, g_fTwoPi * -0.12f);
+        m_aiBones[i] = m_pUnk240->GetModelRef()->Unk7F05C1C0(strName.m_pBuffer);
+        m_aHelpers[i].Unk7F1496F0(TString8("powerupsmallrays"), TString8("powerupsmallrays"),
+                                  g_fTwoPi * 0.1f, g_fTwoPi * -0.12f);
     }
     m_uiUnk15C = 8;
 }
@@ -123,19 +121,14 @@ void APickupUnlimitedPower::Unk7F082B5C(TFLOAT a_fDeltaTime)
         APickupMega::Unk7F082B5C(a_fDeltaTime);
         for (TINT i = 0; i < 3; i++) {
             TMatrix44 oMatrix;
-            {
-                TRef<AModelInstance> oModel(m_pUnk240->GetModelRef());
-                oModel->Unk7F05C25C(m_aiBones[i], oMatrix);
-            }
+            m_pUnk240->GetModelRef()->Unk7F05C25C(m_aiBones[i], oMatrix);
             TMatrix44 oMatrixCopy = oMatrix;
             m_aHelpers[i].Unk7F149954(oMatrixCopy, a_fDeltaTime);
         }
-        for (TINT i = 0; i < 2; i++) {
-            AParticleSystemGeneric *pEffect = m_apEffects[i];
-            if (pEffect != TNULL) {
-                pEffect->m_vPosition = m_vTranslation;
-            }
-        }
+        if (m_apEffects[0] != TNULL)
+            m_apEffects[0]->m_vPosition = m_vTranslation;
+        if (m_apEffects[1] != TNULL)
+            m_apEffects[1]->m_vPosition = m_vTranslation;
     }
 }
 
