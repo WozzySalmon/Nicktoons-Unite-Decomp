@@ -280,8 +280,12 @@ game/ABarHudElement.cpp:
 	.rodata     start:0x800462E8 end:0x80046470
 	.bss        start:0x800E8994 end:0x800E89C4
 
-game/Unk7F016E88.cpp:
-	.vmtext     start:0x7F016E88 end:0x7F018898
+game/TUnk7F016E88.cpp:
+	.vmtext     start:0x7F016E88 end:0x7F017890
+	.rodata     start:0x80046470 end:0x80046590
+
+game/TUnk7F017890.cpp:
+	.vmtext     start:0x7F017890 end:0x7F018898
 	.ctors      start:0x7F314970 end:0x7F314974
 
 game/TUnk7F018898.cpp:

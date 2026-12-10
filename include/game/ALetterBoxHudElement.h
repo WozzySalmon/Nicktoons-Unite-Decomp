@@ -91,7 +91,7 @@ public:
     static void *ms_pValue __asm__("lbl_801956C4");
 };
 
-// The walk-bar's parent (game/Unk7F016E88.cpp): a TUnk7F018898-derived
+// The walk-bar's parent (game/TUnk7F017890.cpp): a TUnk7F018898-derived
 // class (0xC4 bytes) whose constructor is fn_7F017890 and whose destructor
 // is fn_7F01792C. Its vtable (lbl_80046618) overrides slots 6-10 and 12 of
 // TUnk7F018898's. It shows a background ("WalkerBackground") and a bar
