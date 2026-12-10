@@ -32,7 +32,11 @@ APropTravelator::APropTravelator()
 {
 }
 
-APropTravelator::~APropTravelator() {}
+APropTravelator::~APropTravelator()
+{
+    m_oClasses.Clear();
+    m_oEntries.Clear();
+}
 
 void APropTravelator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
@@ -228,20 +232,15 @@ TBOOL APropTravelator::Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_
 {
     TVector4 oStart = m_vecUnk100;
     TVector4 oOut1;
-    TVector4 oDirection;
-    TVector4 oRelative(a_rVec.x - a_pEntity->m_vTranslation.x, a_rVec.y - a_pEntity->m_vTranslation.y,
-                       a_rVec.z - a_pEntity->m_vTranslation.z, a_rVec.w);
-    oDirection = oRelative;
-    TFLOAT fMagnitude = oDirection.Magnitude();
-    oDirection = a_pEntity->Unk7F0847A8();
-    TVector4 *pUnk = a_pEntity->Unk7F084640();
+    TFLOAT fMagnitude = (a_rVec - a_pEntity->m_vTranslation).Magnitude();
     TINT iOut2;
-    void *pResult = TUnk801958E8::ms_pSingleton->Unk7F063110(
-        oDirection, *pUnk, oStart, &fMagnitude, &oOut1, 0.0f, &iOut2, m_pUnk20,
-        0, 0, -0xB1, 0x27);
-    if (pResult == TNULL)
-        return TTRUE;
-    return ((TUnk7F068444 *)pResult)->m_iUnk3C - 1 > 1U;
+    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+    TUnk7F068444 *pResult = (TUnk7F068444 *)pWorld->Unk7F063110(
+        a_pEntity->Unk7F0847A8(), *a_pEntity->Unk7F084640(), oStart, &fMagnitude, &oOut1, 0.0f, &iOut2, m_pUnk20,
+        0, 2, -0xB1, 0x27);
+    if (pResult != TNULL && (TUINT)(pResult->m_iUnk3C - 1) <= 1)
+        return TFALSE;
+    return TTRUE;
 }
 
 TBOOL APropTravelator::Unk7F153320(TObject &a_rObject)
@@ -299,11 +298,10 @@ TUnk7F1537D0Vector::Iterator TUnk7F1537D0Vector::End()
 
 TUnk7F1537D0Vector::Iterator TUnk7F1537D0Vector::Find(const TUnk7F153668Entry &a_rValue)
 {
-    Iterator it = Begin();
-    while (it != End()) {
+    Iterator it;
+    for (it = Begin(); it != End(); ++it) {
         if (it.Value() == a_rValue)
             return it;
-        ++it;
     }
     return End();
 }

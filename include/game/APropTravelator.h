@@ -51,6 +51,8 @@ public:
 
     class Iterator {
     public:
+        Iterator() : m_iIndex(0), m_pVector(TNULL) {}
+        Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector) {}
         Iterator(TINT a_iIndex, TUnk7F1537D0Vector *a_pVector)
             : m_iIndex(a_iIndex), m_pVector(a_pVector)
         {
