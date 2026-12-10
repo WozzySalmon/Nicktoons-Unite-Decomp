@@ -46,7 +46,5 @@ inline TINT APropSnapTo::Unk7F084614()
 inline TVector4 APropSnapTo::Unk7F083A18()
 {
     TVector4 oOffset(0.0f, -0.3f, 0.0f, 1.0f);
-    TVector4 oResult;
-    oResult.Set(m_vTranslation.x + oOffset.x, m_vTranslation.y + oOffset.y, m_vTranslation.z + oOffset.z, m_vTranslation.w);
-    return oResult;
+    return GetTranslation() + oOffset;
 }
