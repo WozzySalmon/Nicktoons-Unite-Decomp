@@ -17,18 +17,17 @@ TDEFINE_CLASS(APropFleabossGenerator, AWorldPropStatic, 0x10000, 16);
 
 APropFleabossGenerator::APropFleabossGenerator()
     : AWorldPropStatic(TPString8::Create(TUnk80196050::GetTPString8Pool(), "jw_fleabossgenerator"))
+    , m_iUnk138(-1)
     , m_oUnk13C(-0.5f, 0.0f)
     , m_oUnk150(-1.0f, 0.0f)
     , m_oUnk164(0.0f, 1.5f)
+    , m_fUnk188(0.0f)
 {
-    m_iUnk138 = -1;
-
-    m_fUnk188 = 0.0f;
-
     TString8 strName;
-    for (TINT i = 1; i <= 3; i++) {
-        strName.Format("dummy0%d", i);
-        m_aiUnk178[i - 1] = m_oUnkD0.m_pUnk2C->Unk7F05C1C0(strName);
+    for (TINT i = 0; i < 4; i++) {
+        strName.Format("dummy0%d", i + 1);
+        TUnk7F059C10 *pD0 = &m_oUnkD0;
+        m_aiUnk178[i] = pD0->m_pUnk2C->Unk7F05C1C0(strName);
     }
 
     for (TINT i = 3; i > 0; i--)
@@ -138,9 +137,10 @@ void APropFleabossGenerator::Unk7F084654()
         pOwnerModel->Unk7F05BBDC(oTransform);
     }
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
+    i = 0;
     TUnk7F059C10 *pD0 = &m_oUnkD0;
 
-    for (i = 0; i < 3; i++) {
+    for (; i < 3; i++) {
         if (m_aUnk118[i]) {
             pD0->m_pUnk2C->Unk7F05C25C(m_aiUnk178[i + 1], oMatrix);
             m_aUnk118[i]->Unk7F05BBDC(oMatrix);
@@ -168,11 +168,9 @@ void APropFleabossGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_fUnk188 += a_fDeltaTime;
     if (!(m_fUnk188 < 0.05f)) {
         TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
-        TFLOAT fMin = 0.75f;
-        TFLOAT fMax = 1.0f;
         for (TINT i = 0; i < 3; i++) {
             if (m_aUnk118[i]) {
-                TFLOAT fValue = (fMax - fMin) * pRandom->GetFloat() + fMin;
+                TFLOAT fValue = pRandom->GetFloatMinMax(0.75f, 1.0f);
                 m_aUnk118[i]->Unk7F05C5A0(fValue);
             }
         }
