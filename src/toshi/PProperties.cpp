@@ -27,8 +27,7 @@ void PProperties::Clear()
     TDList<PProperty>::Iterator it = m_llProperties.IteratorBegin();
     TDList<PProperty>::Iterator end = m_llProperties.IteratorEnd();
     while (it != end) {
-        PProperty *pCurrent = it.m_pPtr;
-        ++it;
+        PProperty *pCurrent = it++;
         if (pCurrent) {
             pCurrent->~PProperty();
             pCurrent->Remove();

@@ -81,6 +81,12 @@ public:
             if (m_pPtr)
                 m_pPtr = static_cast<T *>(m_pPtr->Next());
         }
+        Iterator operator++(int)
+        {
+            Iterator itOld = *this;
+            ++(*this);
+            return itOld;
+        }
 
         T *m_pPtr;
     };
