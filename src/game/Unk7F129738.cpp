@@ -1,14 +1,13 @@
-// game/Unk7F129738.cpp (0x7F129738-0x7F12ADAC): the DoodleBob state objects
-// APropEndLevel uses (include/game/TUnk7F129738.h, include/game/TUnk7F12AB84.h).
-// Split off APropEndLevel's unit in main 9a0e50c2; its code reads only the
-// .rodata from 0x80075290 (two "bad_alloc" blocks, so probably two source
-// files). Still NonMatching.
+// Unit 0x7F129738-0x7F12AB84: the DoodleBob state objects APropEndLevel
+// uses (include/game/TUnk7F129738.h). Split off APropEndLevel's unit in main
+// 9a0e50c2. Still NonMatching.
 
 #include <new>
 #include "game/ATimmyWeapon.h"
 #include "game/AModelInstance.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/TUnk7F069E78.h"
+#include "game/AAnimatableObject.h"
 #include "game/TUnk7F129738.h"
 #include "game/TUnk7F12AB84.h"
 #include "game/TUnk80195958.h"
@@ -24,7 +23,6 @@
 #include "toshi/TVector4.h"
 #include "toshi/TArray.h"
 
-extern TPString8 lbl_80196C24 __asm__("lbl_80196C24");
 extern TPString8 lbl_80197124 __asm__("lbl_80197124");
 extern TPString8 lbl_80197298 __asm__("lbl_80197298");
 extern T2GlobalAllocator lbl_80197624;
@@ -340,63 +338,4 @@ TUnk7F12AB08::TUnk7F12AB08(TUnk7F12AA80 *a_pList, TUnk7F12AAE0 *a_pIndex)
     a_pList->m_iCount--;
     m_iIndex = a_pIndex->m_iIndex;
     m_pList = a_pList;
-}
-
-// The stack's Push and Pop are written out after the manager's functions.
-template<> void TUnk7F12AD64List::Push(TUnk7F129738 *const &a_rItem);
-template<> TUnk7F129738 *&TUnk7F12AD64List::Pop();
-
-TUnk7F12AB84::TUnk7F12AB84()
-    : m_oList(-1)
-{
-    Unk7F12AC20();
-}
-
-TUnk7F12AB84::~TUnk7F12AB84()
-{
-    Unk7F12AC94();
-}
-
-void TUnk7F12AB84::Unk7F12AC20()
-{
-    TUINT32 i = 0;
-    do {
-        TUnk7F129738 *pObj = new TUnk7F129738(&lbl_80196C24, TNULL, TVector4::VEC_ZERO);
-        m_oList.Push(pObj);
-        i++;
-    } while (i <= 0x17);
-}
-
-void TUnk7F12AB84::Unk7F12AC94()
-{
-    TUINT32 i = 0;
-    do {
-        TUnk7F129738 *&rpObj = m_oList.Pop();
-        if (rpObj != TNULL)
-            delete rpObj;
-        i++;
-    } while (i <= 0x17);
-}
-
-TUnk7F129738 *TUnk7F12AB84::Unk7F12ACFC()
-{
-    return m_oList.Pop();
-}
-
-void TUnk7F12AB84::Unk7F12AD24(TUnk7F129738 *a_pObj)
-{
-    a_pObj->Unk7F129E50();
-    m_oList.Push(a_pObj);
-}
-
-template<> void TUnk7F12AD64List::Push(TUnk7F129738 *const &a_rItem)
-{
-    m_iTop++;
-    if (m_iTop <= 0x17)
-        m_aItems[m_iTop] = a_rItem;
-}
-
-template<> TUnk7F129738 *&TUnk7F12AD64List::Pop()
-{
-    return m_aItems[m_iTop--];
 }

@@ -4,12 +4,13 @@
 #include "toshi/Defines.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
-#include "game/AAnimatableObject.h"
+class AAnimatableObject;
 
 class TPString8;
 class ANTWorldEntity;
 class AProjectileDoodleBob;
 class TUnk7F021524;
+class TUnk7F022F6C;
 class TUnk8019599CInner;
 class TUnk7F12AA80;
 class TUnk7F12AAF4;
