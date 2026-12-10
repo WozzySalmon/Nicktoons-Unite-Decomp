@@ -75,6 +75,13 @@ public:
     void Unk7F292CC4(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2);
     // this = a_rcLeft * a_rcRight.
     void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight);
+    // OpenBarnyard's and OpenToshi's operator*: a matrix product by value.
+    TMatrix44 operator*(const TMatrix44 &a_rcRight) const
+    {
+        TMatrix44 matResult;
+        matResult.Multiply(*this, a_rcRight);
+        return matResult;
+    }
     // this = a_rcMatrix * a_fScalar.
     void Unk7F292D94(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar);
     // Inverts a matrix without scale in place (TCameraObject::Render).

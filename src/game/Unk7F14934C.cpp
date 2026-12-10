@@ -192,16 +192,13 @@ void TUnk7F149AF8::Unk7F14A250(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 
 void TUnk7F149AF8::Unk7F14A35C(const TMatrix44 &a_rMatrix)
 {
-    TMatrix44 oCopy;
-    TMatrix44 oMatrix;
-    oMatrix.Multiply(a_rMatrix, m_oMatrix);
-    oCopy = oMatrix;
+    TMatrix44 oCopy = a_rMatrix * m_oMatrix;
 
-    TVector4 &vOffset = oMatrix.AsBasisVector4(BASISVECTOR_UP);
-    vOffset.Multiply(oCopy.AsBasisVector4(BASISVECTOR_FORWARD), 0.3f);
+    TVector4 vOffset = oCopy.AsBasisVector4(BASISVECTOR_FORWARD) * 0.3f;
+    vOffset.w = 1.0f;
+    TVector4 vPos = oCopy.GetTranslation() + vOffset;
+    oCopy.SetTranslation(vPos);
     TVector4 &vPosition = oCopy.GetTranslation();
-    vPosition = vPosition + vOffset;
-    vPosition.w = 1.0f;
 
     m_oUnk8->Unk7F05BBDC(oCopy);
     m_aUnk0[0]->Unk7F05BEC0(vPosition);
