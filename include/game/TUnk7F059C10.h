@@ -36,6 +36,8 @@ public:
         return bFlag;
     }
 
+    AModelInstance *GetModel() const { return m_pUnk2C; }
+
     void *m_pUnk0;         // 0x00: the object itself (set by fn_7F059C10)
     void *m_pUnk4;         // 0x04: the entity's rotation
     TUnk7F086FF4 *m_pUnk8; // 0x08: the entity's translation as a vector record

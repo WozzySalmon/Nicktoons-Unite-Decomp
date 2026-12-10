@@ -52,11 +52,10 @@ APropShrinkable::~APropShrinkable()
 
 void APropShrinkable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
-    TUnk7F069E78 *pProperties = a_pProperties;
-    AWorldPropStatic::Unk7F0828CC(pProperties);
+    AWorldPropStatic::Unk7F0828CC(a_pProperties);
 
     TPString8 strModel;
-    pProperties->Unk7F06A0D4(strModel, "ShrukenModel");
+    a_pProperties->Unk7F06A0D4(strModel, "ShrukenModel");
     TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
     {
         TString8 strName(strModel.GetString8().m_pBuffer);
@@ -64,22 +63,22 @@ void APropShrinkable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     }
 
     m_oUnk110.m_iUnk20 = 0;
-    TUnk7F067DE0 *pList = new TUnk7F067DE0;
-    pList->Unk7F067E24(m_oUnk110.m_pUnk2C->m_pUnk18->m_pCollision,
-                       (TUnk7F0674F8 *)m_oUnk110.m_pUnk4);
+    TUnk7F067434 *pSet = m_oUnk110.GetModel()->m_pUnk18->m_pCollision;
+    TUnk7F067DE0 *pList = new TUnk7F067DE0();
+    pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_oUnk110.GetModel()->m_pUnk04);
     m_pFilter->m_pList = pList;
 
-    pProperties->Unk7F069E78(m_fUnk168, "ShrinkTime");
+    a_pProperties->Unk7F069E78(m_fUnk168, "ShrinkTime");
 
     TFLOAT fScale;
-    if (pProperties->Unk7F069C10(fScale, "ShrinkScale") == TTRUE && !(fScale <= 0.0f)) {
-        m_vUnk170.x = fScale * 0.01f;
+    if (a_pProperties->Unk7F069C10(fScale, "ShrinkScale") == TTRUE && !(fScale <= 0.0f)) {
         m_vUnk170.z = fScale * 0.01f;
         m_vUnk170.y = fScale * 0.01f;
+        m_vUnk170.x = fScale * 0.01f;
     } else {
-        pProperties->Unk7F069C10(m_vUnk170.x, "ShrinkScaleX");
-        pProperties->Unk7F069C10(m_vUnk170.y, "ShrinkScaleY");
-        pProperties->Unk7F069C10(m_vUnk170.z, "ShrinkScaleZ");
+        a_pProperties->Unk7F069C10(m_vUnk170.x, "ShrinkScaleX");
+        a_pProperties->Unk7F069C10(m_vUnk170.y, "ShrinkScaleY");
+        a_pProperties->Unk7F069C10(m_vUnk170.z, "ShrinkScaleZ");
         m_vUnk170.x *= 0.01f;
         m_vUnk170.y *= 0.01f;
         m_vUnk170.z *= 0.01f;
