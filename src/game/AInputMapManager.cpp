@@ -126,11 +126,12 @@ TBOOL AInputMapManager::ReadControlsData()
             delete pInputMap;
     }
 
-    for (TDList<PProperty>::Iterator it = (PProperty *)oProperties.GetProperties().Begin();
-         it != (PProperty *)oProperties.GetProperties().End(); ++it) {
-        TPString8 strName = it->GetName().GetName();
+    for (TDList<PProperty>::Iterator it = oProperties.GetProperties().IteratorBegin();
+         it != oProperties.GetProperties().IteratorEnd(); ++it) {
+        PProperty &rProperty = *it;
+        TPString8 strName = rProperty.GetName().GetName();
         AInputMap *pInputMap = new AInputMap(strName);
-        pInputMap->LoadFromProperties(*it->GetValue().GetProperties());
+        pInputMap->LoadFromProperties(*rProperty.GetValue().GetProperties());
         m_InputMaps.PushBack(pInputMap);
     }
 
