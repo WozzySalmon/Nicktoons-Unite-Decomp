@@ -33,8 +33,7 @@ public:
 
 // Toshi's transform (0x60 bytes): a matrix, a quaternion or Euler angles
 // (sharing the first 0x40 bytes), with a translation and a scale, as in
-// OpenBarnyard. The code is in src/toshi/TTransformObject.cpp;
-// GetLocalMatrixImp and Push don't match yet and keep their address names.
+// OpenBarnyard. The code is in src/toshi/TTransformObject.cpp.
 class TTransformObject {
 public:
     enum {
@@ -52,16 +51,16 @@ public:
     void SetMatrix(const TMatrix44 &a_rcMatrix);
     void SetTranslate(const TVector3 &a_rcTranslation);
     void SetEulerOrder(TINT a_eX, TINT a_eY, TINT a_eZ);
-    void GetLocalMatrixImp(TMatrix44 &a_rOutMatrix) __asm__("fn_7F2A7624");
+    void GetLocalMatrixImp(TMatrix44 &a_rOutMatrix);
     // Push the transform on the render context's model view matrix and
     // take it off again (OpenBarnyard's).
-    void Push() __asm__("fn_7F2A77C4");
+    void Push();
     void Pop();
 
     // The matrix's translation in matrix mode (2), else the translation.
     const TVector3 &GetTranslation() const
     {
-        return (m_eMode == 2) ? *(const TVector3 *)&m_Matrix.m_f41 : m_vTranslation;
+        return (m_eMode == 2) ? m_Matrix.GetTranslation3() : m_vTranslation;
     }
 
     TMatrix44 m_Matrix;        // 0x0, also the quaternion and the Euler angles
