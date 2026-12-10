@@ -987,6 +987,19 @@ void TUnk7F1ACPtrVec::Clear()
     m_iNumElements = 0;
 }
 
+// The texture library's record stack (game/Unk7F055728.cpp's destructor of a
+// library calls Clear).
+void TTextureStack::PopBack()
+{
+    Pop();
+}
+
+void TTextureStack::Clear()
+{
+    while (m_iCount != 0)
+        PopBack();
+}
+
 // How many nodes a red-black tree has (called by every map type).
 TINT T2GenericRedBlackTree::GetNumElements() const
 {

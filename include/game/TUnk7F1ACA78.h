@@ -71,4 +71,32 @@ public:
     TUnk7F1ACBStack m_oNames; // 0x18
 };
 
+// A block stack of pointers (game/Unk7F299EC0.cpp's class, 0x24 bytes here
+// with its vector); the texture library (game/Unk7F055728.cpp) keeps its
+// records in one.
+class TUnk7F05A510Node;
+class TTextureStack {
+public:
+    TTextureStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__12TUnk7F299EC0P11T2Allocatorii");
+    ~TTextureStack() { Clear(); }
+    void Push() __asm__("Push__12TUnk7F299EC0");
+    void Pop() __asm__("Pop__12TUnk7F299EC0");
+    // Pops the last item, and pops every item (AApplication.cpp's copies).
+    void PopBack() __asm__("fn_7F006284");
+    void Clear() __asm__("fn_7F0062A4");
+
+    void **Unk7F05A9BC();
+    void Unk7F05A9F0(TUnk7F05A510Node *const *a_ppNode);
+    TINT Unk7F05AA38();
+    void **Unk7F05AA40(TINT a_iIndex);
+
+    TINT m_iUnk00;
+    TINT m_iItemSize;         // 0x4
+    TINT m_iBlockItems;       // 0x8
+    TINT m_iCount;            // 0xC
+    TUnk7F1ACPtrVec m_vBlocks; // 0x10: the elements pointer is at 0x20
+
+    void **Blocks() { return (void **)m_vBlocks.m_poElements; }
+};
+
 #endif
