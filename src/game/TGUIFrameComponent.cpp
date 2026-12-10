@@ -108,69 +108,63 @@ void TGUIFrameComponent::Paint(TGUIDisplayContext *a_pDisplayContext, PPropertyV
     }
 
     TINT iLeftX = a_rcRect.m_iX + m_iMarginLeft;
-    TINT iMiddleX = iLeftX + pCache->m_uiLeftWidth;
     TINT iRightX = a_rcRect.m_iX + a_rcRect.m_iWidth - pCache->m_uiRightWidth - m_iMarginRight;
     TINT iTopY = a_rcRect.m_iY + m_iMarginTop;
-    TINT iMiddleY = iTopY + pCache->m_uiTopHeight;
     TINT iBottomY = a_rcRect.m_iY + a_rcRect.m_iHeight - pCache->m_uiBottomHeight - m_iMarginBottom;
+    TINT iMiddleX = a_rcRect.m_iX + pCache->m_uiLeftWidth + m_iMarginLeft;
+    TINT iMiddleY = a_rcRect.m_iY + pCache->m_uiTopHeight + m_iMarginTop;
 
     TGUIRectangle oRect;
 
-    if (!m_apFunctions[Function_Alpha] && !m_apFunctions[Function_Size]) {
+    if (m_apFunctions[Function_Alpha] || m_apFunctions[Function_Size]) {
+        TGUIRectangle oOffset(0, 0, 0, 0);
+        TGUIColour oColour;
+
+        if (m_apFunctions[Function_Alpha]) {
+            oColour.m_uiAlpha = TUINT8(ComputeAlphaFunction(a_pDisplayContext->m_fTime));
+        }
+        if (m_apFunctions[Function_Size]) {
+            ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);
+        }
+
+        oRect.Set(iLeftX, iTopY, pCache->m_uiLeftWidth, pCache->m_uiTopHeight);
+        m_aElements[Element_TopLeft].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        oRect.Set(iMiddleX, iTopY, pCache->m_uiMiddleWidth, pCache->m_uiTopHeight);
+        m_aElements[Element_Top].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        oRect.Set(iRightX, iTopY, pCache->m_uiRightWidth, pCache->m_uiTopHeight);
+        m_aElements[Element_TopRight].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        oRect.Set(iLeftX, iMiddleY, pCache->m_uiLeftWidth, pCache->m_uiMiddleHeight);
+        m_aElements[Element_Left].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        oRect.Set(iMiddleX, iMiddleY, pCache->m_uiMiddleWidth, pCache->m_uiMiddleHeight);
+        m_aElements[Element_Middle].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        oRect.Set(iRightX, iMiddleY, pCache->m_uiRightWidth, pCache->m_uiMiddleHeight);
+        m_aElements[Element_Right].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        oRect.Set(iLeftX, iBottomY, pCache->m_uiLeftWidth, pCache->m_uiBottomHeight);
+        m_aElements[Element_BottomLeft].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        oRect.Set(iMiddleX, iBottomY, pCache->m_uiMiddleWidth, pCache->m_uiBottomHeight);
+        m_aElements[Element_Bottom].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+        oRect.Set(iRightX, iBottomY, pCache->m_uiRightWidth, pCache->m_uiBottomHeight);
+        m_aElements[Element_BottomRight].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+    } else {
         oRect.Set(iLeftX, iTopY, pCache->m_uiLeftWidth, pCache->m_uiTopHeight);
         m_aElements[Element_TopLeft].Paint(a_pDisplayContext, a_pParameters, &oRect);
-        oRect.Set(iRightX, iTopY, pCache->m_uiRightWidth, pCache->m_uiTopHeight);
-        m_aElements[Element_TopRight].Paint(a_pDisplayContext, a_pParameters, &oRect);
-        oRect.Set(iLeftX, iBottomY, pCache->m_uiLeftWidth, pCache->m_uiBottomHeight);
-        m_aElements[Element_BottomLeft].Paint(a_pDisplayContext, a_pParameters, &oRect);
-        oRect.Set(iRightX, iBottomY, pCache->m_uiRightWidth, pCache->m_uiBottomHeight);
-        m_aElements[Element_BottomRight].Paint(a_pDisplayContext, a_pParameters, &oRect);
         oRect.Set(iMiddleX, iTopY, pCache->m_uiMiddleWidth, pCache->m_uiTopHeight);
         m_aElements[Element_Top].Paint(a_pDisplayContext, a_pParameters, &oRect);
-        oRect.Set(iMiddleX, iBottomY, pCache->m_uiMiddleWidth, pCache->m_uiBottomHeight);
-        m_aElements[Element_Bottom].Paint(a_pDisplayContext, a_pParameters, &oRect);
+        oRect.Set(iRightX, iTopY, pCache->m_uiRightWidth, pCache->m_uiTopHeight);
+        m_aElements[Element_TopRight].Paint(a_pDisplayContext, a_pParameters, &oRect);
         oRect.Set(iLeftX, iMiddleY, pCache->m_uiLeftWidth, pCache->m_uiMiddleHeight);
         m_aElements[Element_Left].Paint(a_pDisplayContext, a_pParameters, &oRect);
-        oRect.Set(iRightX, iMiddleY, pCache->m_uiRightWidth, pCache->m_uiMiddleHeight);
-        m_aElements[Element_Right].Paint(a_pDisplayContext, a_pParameters, &oRect);
         oRect.Set(iMiddleX, iMiddleY, pCache->m_uiMiddleWidth, pCache->m_uiMiddleHeight);
         m_aElements[Element_Middle].Paint(a_pDisplayContext, a_pParameters, &oRect);
-        return;
+        oRect.Set(iRightX, iMiddleY, pCache->m_uiRightWidth, pCache->m_uiMiddleHeight);
+        m_aElements[Element_Right].Paint(a_pDisplayContext, a_pParameters, &oRect);
+        oRect.Set(iLeftX, iBottomY, pCache->m_uiLeftWidth, pCache->m_uiBottomHeight);
+        m_aElements[Element_BottomLeft].Paint(a_pDisplayContext, a_pParameters, &oRect);
+        oRect.Set(iMiddleX, iBottomY, pCache->m_uiMiddleWidth, pCache->m_uiBottomHeight);
+        m_aElements[Element_Bottom].Paint(a_pDisplayContext, a_pParameters, &oRect);
+        oRect.Set(iRightX, iBottomY, pCache->m_uiRightWidth, pCache->m_uiBottomHeight);
+        m_aElements[Element_BottomRight].Paint(a_pDisplayContext, a_pParameters, &oRect);
     }
-
-    TGUIRectangle oOffset(0, 0, 0, 0);
-    TGUIColour oColour;
-    oColour.m_uiAlpha = 255;
-    oColour.m_uiRed = 255;
-    oColour.m_uiGreen = 255;
-    oColour.m_uiBlue = 255;
-
-    if (m_apFunctions[Function_Alpha]) {
-        oColour.m_uiAlpha = (TUINT8)ComputeAlphaFunction(a_pDisplayContext->m_fTime);
-    }
-
-    if (m_apFunctions[Function_Size]) {
-        ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);
-    }
-
-    oRect.Set(iLeftX, iTopY, pCache->m_uiLeftWidth, pCache->m_uiTopHeight);
-    m_aElements[Element_TopLeft].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
-    oRect.Set(iRightX, iTopY, pCache->m_uiRightWidth, pCache->m_uiTopHeight);
-    m_aElements[Element_TopRight].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
-    oRect.Set(iLeftX, iBottomY, pCache->m_uiLeftWidth, pCache->m_uiBottomHeight);
-    m_aElements[Element_BottomLeft].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
-    oRect.Set(iRightX, iBottomY, pCache->m_uiRightWidth, pCache->m_uiBottomHeight);
-    m_aElements[Element_BottomRight].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
-    oRect.Set(iMiddleX, iTopY, pCache->m_uiMiddleWidth, pCache->m_uiTopHeight);
-    m_aElements[Element_Top].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
-    oRect.Set(iMiddleX, iBottomY, pCache->m_uiMiddleWidth, pCache->m_uiBottomHeight);
-    m_aElements[Element_Bottom].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
-    oRect.Set(iLeftX, iMiddleY, pCache->m_uiLeftWidth, pCache->m_uiMiddleHeight);
-    m_aElements[Element_Left].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
-    oRect.Set(iRightX, iMiddleY, pCache->m_uiRightWidth, pCache->m_uiMiddleHeight);
-    m_aElements[Element_Right].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
-    oRect.Set(iMiddleX, iMiddleY, pCache->m_uiMiddleWidth, pCache->m_uiMiddleHeight);
-    m_aElements[Element_Middle].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
 }
 
 void TGUIFrameComponent::CalculateDimensions(PPropertyValue *a_pParameters, Cache *a_pCache) const
