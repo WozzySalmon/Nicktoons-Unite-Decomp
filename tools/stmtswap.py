@@ -3,8 +3,9 @@
 
 Usage: tools/stmtswap.py SRC FUNC SYMBOL [TARGET] [--rounds N] [--apply]
 
-FUNC is the text that starts the function's definition line (for example
-"void TGUIFrameComponent::Paint("). SYMBOL and TARGET are passed to
+FUNC is text on the function's definition line (for example
+"TGUIFrameComponent::Paint("): the first unindented line that contains it
+and doesn't end with ';'. SYMBOL and TARGET are passed to
 tools/fncmp.py (TARGET defaults to SYMBOL).
 
 Each round writes one candidate file per move of a single statement: a
@@ -38,7 +39,7 @@ CHUNK = 1500
 def find_body(lines, func):
     start = None
     for i, l in enumerate(lines):
-        if l.startswith(func):
+        if l.startswith(func) or (func in l and l[:1] not in (" ", "\t", "/") and not l.rstrip().endswith(";")):
             start = i
             break
     if start is None:
