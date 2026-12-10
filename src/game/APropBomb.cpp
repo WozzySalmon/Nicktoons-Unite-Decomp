@@ -468,10 +468,11 @@ void APropBomb::Unk7F126EE8()
     if (iCount != 0) {
         for (TUINT32 i = 0; i < iCount; i++) {
             ANTWorldEntity *pEntity = oEntities[i];
+            TObject &rObject = *pEntity;
             if (pEntity->Unk7F084614() == 1) {
-                if (pEntity->IsA(&AEnemy::ms_oClass) == TTRUE || pEntity->IsA(&APropInteractable::ms_oClass) == TTRUE)
+                if (rObject.IsA(&AEnemy::ms_oClass) == TTRUE || rObject.IsA(&APropInteractable::ms_oClass) == TTRUE)
                     pEntity->Unk7F084650(static_cast<TObject *>(this), iUnk, &m_vTranslation);
-                else if (pEntity->IsA(&APlayerEntity::ms_oClass) == TTRUE && pEntity == m_pUnk194) {
+                else if (rObject.IsA(&APlayerEntity::ms_oClass) == TTRUE && pEntity == m_pUnk194) {
                     pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6D, &m_vTranslation);
                     ((APlayerEntity *)pEntity)->Unk7F0A4FAC();
                 } else
