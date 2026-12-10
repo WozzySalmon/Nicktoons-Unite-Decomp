@@ -495,19 +495,17 @@ void Unk7F23FA60(void *a_pThis, const TCHAR *a_szFileName, TUnk7F23FA60Unk4 *a_p
     pCtx->m_pFile = TFile::Create(TString8(a_szFileName), 1);
 
     if (pCtx->m_pFile) {
-        TUINT8 aHeader[0x1110];
-        if (pCtx->m_pFile->Read(aHeader, 0x1110) != 0x1110 ||
-            TStringManager::String8Compare((const TCHAR *)aHeader, lbl_80195F18, 8) != 0) {
+        TUnk7F23FA60Header oHeader;
+        if (pCtx->m_pFile->Read(&oHeader, 0x1110) != 0x1110 ||
+            TStringManager::String8Compare((const TCHAR *)&oHeader, lbl_80195F18, 8) != 0) {
             TFile::Destroy(pCtx->m_pFile);
             return;
         }
 
-        TUnk7F23FA60Header *pHeader = (TUnk7F23FA60Header *)aHeader;
-        for (TUINT32 i = 0; i < pHeader->m_uiCount; i++) {
-            if (pHeader->m_aEntries[i].m_iFlag == 1 && a_bUnk) {
+        for (TUINT32 i = 0; i < oHeader.m_uiCount; i++) {
+            if (oHeader.m_aEntries[i].m_iFlag != 1 || a_bUnk) {
                 if (pCtx->m_pUnk4) {
-                    TString8 name(pHeader->m_aEntries[i].m_szName);
-                    pCtx->m_pUnk4->m_oUnk48.Unk7F014708(&name);
+                    pCtx->m_pUnk4->m_oUnk48.Unk7F014708(&TString8(oHeader.m_aEntries[i].m_szName));
                 }
             }
         }
@@ -635,8 +633,7 @@ void Unk7F23FFEC(void *a_pThis)
             pCtx->m_pFile->Seek(uiPos, TSEEK_SET);
         }
         if (pCtx->m_pUnk4) {
-            TString8 str(oEntry.m_szName);
-            pCtx->m_pUnk4->m_oUnk18.Unk7F014708(&str);
+            pCtx->m_pUnk4->m_oUnk18.Unk7F014708(&TString8(oEntry.m_szName));
         }
         i++;
     }
