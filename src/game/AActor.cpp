@@ -40,30 +40,24 @@ TBOOL AActor::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 TBOOL AActor::Unk7F19D670(const TString8 &a_rString, TINT a_iId)
 {
     TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rString);
-    void *pFound = TUnk80195678::ms_pSingleton->Unk7F021938(&strName);
-    AAnimatableObject *pAnim;
-    TRef<AModelInstance> oModel;
+    TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
+    void *pFound = pManager->Unk7F021938(&strName);
 
     if (pFound == TNULL) {
-        pAnim = (AAnimatableObject *)TUnk80195678::ms_pSingleton->Unk7F021524(a_rString.m_pBuffer, (TINT)this, 0);
-        m_pAnimD0 = pAnim;
-        if (pAnim == TNULL)
+        m_pAnimD0 = (AAnimatableObject *)pManager->Unk7F021524(a_rString.m_pBuffer, (TINT)this, 0);
+        if (m_pAnimD0 == TNULL)
             return TFALSE;
-        oModel = pAnim->GetModelInstance();
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::Unk7F084F6C, 0);
     } else {
-        pAnim = (AAnimatableObject *)TUnk80195678::ms_pSingleton->Unk7F02149C(pFound, (TINT)this, 0);
-        m_pAnimD0 = pAnim;
-        oModel = pAnim->GetModelInstance();
-    }
-
-    m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::Unk7F084F6C, 0);
-    {
-        TRef<AModelInstance> oModel2(m_pAnimD0->GetModelInstance());
-        oModel2->Unk7F05D948(ANTWorldEntity::Unk7F083E9C, this);
+        m_pAnimD0 = pManager->Unk7F02149C(pFound, (TINT)this, 0);
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::Unk7F084F6C, 0);
     }
 
     m_iUnk04 = a_iId;
     Unk7F08461C(0);
+    m_pAnimD0->GetModelRef()->Unk7F05D948(ANTWorldEntity::Unk7F083E9C, this);
     m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F19D934, 0);
     return TTRUE;
 }
