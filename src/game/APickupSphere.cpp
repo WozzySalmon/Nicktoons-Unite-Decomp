@@ -59,10 +59,11 @@ APickupSphere::~APickupSphere()
     lbl_80195BC8 = TNULL;
     lbl_80195BCC = 0;
     for (TINT i = 0; i < 2; i++) {
-        AModelInstance *pModel = m_aUnk180[i].Get();
-        m_aUnk180[i] = TNULL;
-        if (pModel != TNULL)
+        if (m_aUnk180[i]) {
+            AModelInstance *pModel = m_aUnk180[i].Get();
+            m_aUnk180[i] = TNULL;
             lbl_801958A0->Unk7F05F410(pModel);
+        }
     }
 }
 
