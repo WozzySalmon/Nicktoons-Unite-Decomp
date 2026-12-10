@@ -4,7 +4,7 @@
 #include "game/TUnk7F20E260.h"
 
 // A HUD icon made of two animated pictures (0xCC bytes, constructor
-// fn_7F203F38, code in game/Unk7F202744.cpp; vtable lbl_800A3340): a frame
+// fn_7F203F38, code in game/TUnk7F203F38.cpp; vtable lbl_800A3340): a frame
 // (0xB8), a copy of it (0xBC) and the icon (0xC4) in a holder (0xC8). It
 // adds slot 18, which starts or stops both pictures' animations.
 class TUnk7F203F38 : public TUnk7F20DA24 {

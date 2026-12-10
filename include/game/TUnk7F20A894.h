@@ -5,7 +5,7 @@
 #include "game/TUnk7F20E4B0.h"
 
 // A HUD counter (0x118 bytes, constructor fn_7F20A894, code in
-// game/Unk7F202744.cpp; vtable lbl_800A3890): a number in a text element
+// game/TUnk7F20A894.cpp; vtable lbl_800A3890): a number in a text element
 // (0xB8) over a picture (0xBC) with a holder (0xC0). ACamera.h has an
 // older partial declaration of this class.
 class TUnk7F20A894 : public TUnk7F20DA24 {

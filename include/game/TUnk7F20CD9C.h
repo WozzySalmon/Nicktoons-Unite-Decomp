@@ -4,7 +4,7 @@
 #include "game/TUnk7F20E260.h"
 
 // A HUD icon of two animated pictures that shows what its owner (0xBC)
-// picked (0x... bytes, constructor fn_7F20CD9C, code in game/Unk7F202744.cpp;
+// picked (0x... bytes, constructor fn_7F20CD9C, code in game/TUnk7F20CD9C.cpp;
 // vtable lbl_800A3D18).
 class TUnk7F20CD9C : public TUnk7F20DA24 {
 public:

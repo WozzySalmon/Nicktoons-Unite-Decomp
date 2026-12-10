@@ -6,7 +6,7 @@
 #include "game/TUnk7F2AE940.h"
 
 // A two-choice prompt box (vtable lbl_800A3E18, code in
-// game/Unk7F202744.cpp at 0x7F20D7D0-0x7F20DA24): a frame (0x54) round a
+// game/TUnk7F20D7D0.cpp): a frame (0x54) round a
 // text (0x58) and two optional elements. While it is waiting (0x4C 1, 0x50
 // 0) the key in 0x64 gives choice 2 and the key in 0x68 choice 1. Nothing
 // in the retail game references its vtable but the destructor, so its

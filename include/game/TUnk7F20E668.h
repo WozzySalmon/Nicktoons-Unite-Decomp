@@ -6,7 +6,7 @@
 #include "game/TUnk7F20E4B0.h"
 
 // A HUD icon with six children and a counter that runs while it is shown
-// (constructor fn_7F20E668, code in game/Unk7F202744.cpp; vtable lbl_800A4188).
+// (constructor fn_7F20E668, code in game/TUnk7F20E668.cpp; vtable lbl_800A4188).
 class TUnk7F20E668 : public TUnk7F20DA24 {
 public:
     TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F20E668");

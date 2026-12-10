@@ -6,7 +6,7 @@
 class TUnk801956C0;
 
 // A line of text that scrolls up the screen (0x6C bytes, code in
-// game/Unk7F202744.cpp); the credits use 20 of them.
+// game/TUnk7F202744.cpp); the credits use 20 of them.
 class TUnk7F202744 : public TUnk7F2AE940 {
 public:
     TUnk7F202744(TFLOAT a_fWidth, TFLOAT a_fHeight);

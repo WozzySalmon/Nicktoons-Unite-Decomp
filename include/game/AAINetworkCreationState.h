@@ -14,8 +14,8 @@ class AAINode;
 class AAILink;
 class ANTWorldEntity;
 
-// The debug button of the AI network editor (0xDC bytes, its code is in
-// game/Unk7F202744.cpp, which isn't decompiled yet): a GUI element with a
+// The debug button of the AI network editor (0xDC bytes, code in
+// game/TUnk7F203068.cpp): a GUI element with a
 // label and a callback that it calls when it is clicked. Only the editor
 // uses it.
 class TUnk7F203068 : public TUnk7F21A4EC {

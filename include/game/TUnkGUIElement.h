@@ -73,7 +73,7 @@ public:
     void Show() TSTRIPPED;
 
     // The colour at 0x3C as 0 to 1 floats, and the same with one part
-    // replaced (game/Unk7F202744.cpp).
+    // replaced (game/TUnk80195DE0.cpp).
     // OpenBarnyard's T2GUIElement::GetTransform.
     T2GUITransform &GetTransform() TSTRIPPED;
     void GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA);

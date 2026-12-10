@@ -10,7 +10,7 @@ class TUnk7F2AE5C0;
 
 // The front-end element class that the vtable lbl_800A4F00 belongs to (its
 // code is at the start of game/Unk7F21863C.cpp). Its base TUnk7F20DA24
-// (code in game/Unk7F202744.cpp) is a colour and alpha animation: it fades
+// (code in game/TUnk7F20DA24.cpp) is a colour and alpha animation: it fades
 // the colour from m_uiColourCurrent towards what Unk12 returns, and the
 // alpha up or down by a speed. It adds slots 11 to 17.
 class TUnk7F20DA24 : public TUnkGUIElement {

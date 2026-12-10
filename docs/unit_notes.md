@@ -20216,3 +20216,20 @@ copies differ and are not merged (75-85 instructions).
 - TUnk7F1CBB30, TUnk7F1CE810 and TUnk7F1CF054 still have functions that
   differ (`Unk01`, `fn_7F1CE928`, `fn_7F1CF6AC`, `fn_7F1D0050`,
   `fn_7F1D035C`).
+
+### Unk7F202744 split into 29 files
+
+- `Unk7F202744.cpp` (the HUD and menu GUI elements) was 29 source files, one
+  per "bad_alloc" block 0x800A2E28-0x800A4C40, each named after its first
+  class (TUnk7F202744.cpp to TUnk7F215A70.cpp). TUnk7F215A70.cpp (the
+  message box) is the last and has the static initialiser.
+- The old file's definitions weren't in address order; each new file has
+  its classes' definitions. The `T2Vector` specialisations are in
+  TUnk7F2034D0.cpp (`TUnk7F203B2C *`, `TUnk7F2103A4Line`) and
+  TUnk7F20BF94.cpp (`TUnk7F20C4B8 *`). TUnkGUIElement's colour functions
+  and the colour/player-name helpers (`Unk7F20A09C` to `Unk7F20A504`,
+  declared in TUnk80195DE0.h) are in TUnk80195DE0.cpp.
+- TUnk7F20E4B0's in-class `GetText` gave TUnk7F20E4B0.cpp an out-of-line
+  copy: it is `TSTRIPPED` and defined `inline` after the class now.
+- Linked: TUnk7F204B5C, TUnk7F204C60, TUnk7F20B0CC, TUnk7F20E260,
+  TUnk7F20E4B0.

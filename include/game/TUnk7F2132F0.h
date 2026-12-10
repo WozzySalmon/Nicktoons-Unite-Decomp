@@ -13,7 +13,7 @@
 class TUnk7F2AECAC;
 
 // Three menu entries whose small functions are written (code in
-// game/Unk7F202744.cpp); only the members those functions use are declared.
+// game/TUnk7F211DF8.cpp); only the members those functions use are declared.
 
 // What TUnk7F2132F0::Init builds the entry from (0x30 bytes; the save slot
 // entry fills two).

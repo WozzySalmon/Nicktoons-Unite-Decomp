@@ -19,7 +19,7 @@
 // The classes AFrontEndPreLevelMovieState uses, named after their
 // constructors or their instance pointers, with only what it uses.
 
-// The plasma background (0x64 bytes, game/Unk7F202744.cpp): a material
+// The plasma background (0x64 bytes, game/TUnk7F2029D8.cpp): a material
 // library and three of its materials.
 class TUnk7F2029D8 : public TUnkGUIElement {
 public:

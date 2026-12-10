@@ -7,7 +7,7 @@
 #include "toshi/T2Vector.h"
 
 // A GUI element showing a text record (0x68 bytes, vtable lbl_800A31F0,
-// code in game/Unk7F202744.cpp): one menu line (TUnk7F203B2C) per record
+// code in game/TUnk7F2034D0.cpp): one menu line (TUnk7F203B2C) per record
 // line, in a row, each line the child of the one before; the concept-art
 // gallery puts its caption in one.
 class TUnk7F2034D0 : public TUnkGUIElement {

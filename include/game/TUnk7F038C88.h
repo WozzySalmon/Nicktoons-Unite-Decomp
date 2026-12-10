@@ -21,7 +21,7 @@ public:
 
     void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight);
     void SetSection(TUnk7F2AECAC *a_pSection);
-    // Calls through it are virtual (the message box in game/Unk7F202744.cpp).
+    // Calls through it are virtual (the message box in game/TUnk7F215A70.cpp).
     TUnk7F2AE5C0 *GetPicture() TSTRIPPED;
 
     TUnk7F2AE5C0 m_oPicture; // 0x58

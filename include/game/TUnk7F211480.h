@@ -29,7 +29,7 @@ struct TUnk7F211560Record {
 };
 
 // A menu entry with a picture (0x64 bytes, constructor fn_7F211480, code in
-// game/Unk7F202744.cpp; vtable lbl_800A4468). The on/off entry
+// game/TUnk7F211480.cpp; vtable lbl_800A4468). The on/off entry
 // TUnk7F2107E0 derives from it.
 class TUnk7F211480 : public TUnk7F038B90 {
 public:

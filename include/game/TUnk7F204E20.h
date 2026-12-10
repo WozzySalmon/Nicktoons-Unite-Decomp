@@ -10,7 +10,7 @@ class APlayerEntity;
 class TUnk801956C0;
 
 // The HUD of a character (constructor fn_7F204E20, code in
-// game/Unk7F202744.cpp; vtable lbl_800A35D8): the icons of TUnk7F20B2E8,
+// game/TUnk7F204E20.cpp; vtable lbl_800A35D8): the icons of TUnk7F20B2E8,
 // two TUnk7F203F38 and TUnk7F20CD9C, which its functions pass the orders
 // on to. ACamera.h has an older partial declaration of this class.
 class TUnk7F204E20 : public TUnkGUIElement {

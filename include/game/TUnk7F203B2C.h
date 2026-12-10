@@ -5,7 +5,7 @@
 #include "toshi/TString16.h"
 
 // A line of a menu: a label and a key or a fixed text (0x74 bytes, code in
-// game/Unk7F202744.cpp; vtable lbl_800A3278). The first constructor shows the
+// game/TUnk7F203B2C.cpp; vtable lbl_800A3278). The first constructor shows the
 // first key of an input command, the second a fixed text.
 class TUnk7F203B2C : public TUnkGUIElement {
 public:

@@ -6,7 +6,7 @@
 class ANTCharEntity;
 
 // The health icon of a character (0xD8 bytes, constructor fn_7F204C60,
-// code in game/Unk7F202744.cpp; vtable lbl_800A34C0): the two-picture icon
+// code in game/TUnk7F204C60.cpp; vtable lbl_800A34C0): the two-picture icon
 // of TUnk7F203F38 that follows the character's health.
 class TUnk7F204C60 : public TUnk7F203F38 {
 public:

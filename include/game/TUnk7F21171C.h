@@ -37,7 +37,7 @@ struct TUnk7F21171CStyle {
     {
     }
     // Copies a record and its text; returns a copy (defined in
-    // game/Unk7F202744.cpp, inline there).
+    // game/TUnk7F21171C.cpp, inline there).
     inline TUnk7F21171CStyle operator=(const TUnk7F21171CRecord &a_rRecord);
 
     TUnk801956C0 *m_pFont; // 0x00
@@ -53,7 +53,7 @@ struct TUnk7F21171CStyle {
 };
 
 // A menu entry with a text (0xF0 bytes, code in
-// game/Unk7F202744.cpp; vtable lbl_800A4588): the text is a TUnk7F2AE940 at
+// game/TUnk7F21171C.cpp; vtable lbl_800A4588): the text is a TUnk7F2AE940 at
 // 0x58, its style (font, sizes, colours) is at 0xC4.
 class TUnk7F21171C : public TUnk7F038B90 {
 public:

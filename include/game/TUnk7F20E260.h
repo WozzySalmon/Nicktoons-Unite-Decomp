@@ -5,7 +5,7 @@
 #include "game/ALoadingScreenState.h"
 
 // A picture element (0x124 bytes, constructor fn_7F20E260, code in
-// game/Unk7F202744.cpp): a colour and alpha animation (TUnk7F20DA24) that
+// game/TUnk7F20E260.cpp): a colour and alpha animation (TUnk7F20DA24) that
 // passes everything to its picture, a TUnk7F2AE5C0 at 0xB4.
 class TUnk7F20E260 : public TUnk7F20DA24 {
 public:

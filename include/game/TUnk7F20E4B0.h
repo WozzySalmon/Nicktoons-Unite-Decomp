@@ -5,7 +5,7 @@
 #include "game/TUnk7F2AE940.h"
 
 // A text element (0x11C bytes, constructor fn_7F20E4B0, code in
-// game/Unk7F202744.cpp): a colour and alpha animation (TUnk7F20DA24) that
+// game/TUnk7F20E4B0.cpp): a colour and alpha animation (TUnk7F20DA24) that
 // passes everything to its text, a TUnk7F2AE940 at 0xB8.
 class TUnk7F20E4B0 : public TUnk7F20DA24 {
 public:
@@ -21,10 +21,15 @@ public:
     // Sets the font, the text and the scale.
     void Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
 
-    TUnk7F2AE940 *GetText() { return &m_oText; }
+    TUnk7F2AE940 *GetText() TSTRIPPED;
 
     TINT m_iFont;          // 0xB4
     TUnk7F2AE940 m_oText;  // 0xB8
 };
+
+inline TUnk7F2AE940 *TUnk7F20E4B0::GetText()
+{
+    return &m_oText;
+}
 
 #endif

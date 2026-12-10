@@ -383,7 +383,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   whose branch lands in the default's code anyway (`cmpwi r29, -0x7d0;
   b .L_default`), those cases had their own body, identical to the
   default's; cross-jumping merges the two bodies afterwards, but the compares
-  stay (the message box's `SetText` in game/Unk7F202744.cpp).
+  stay (the message box's `SetText` in game/TUnk7F215A70.cpp).
 - **A member reloaded in a long `if` chain:** CSE follows a limited number of
   branches, so a chain of `if (m_pType == X) return ...;` tests reloads
   `m_pType` partway down. Writing a group as separate `if`s with the same
@@ -590,7 +590,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   inside an inline getter that returns `TFLOAT` (`TFLOAT GetWidth() const
   { return m_iX2 - m_iX1; }`, OpenBarnyard's `T2GUITextureSection`). Writing
   the subtraction or the `short` read at the use site creates the registers
-  in another order. Three message box functions in game/Unk7F202744.cpp
+  in another order. Three message box functions in game/TUnk7F215A70.cpp
   matched this way.
 
 - **`v *= f()` and `v.Multiply(f())` differ:** the inline `operator*=` evaluates the scalar first and forms `&v` at the call; an explicit `Multiply(expr)` forms `&v` first and keeps it in a saved register across the calls inside `expr` (AProjectileFreezeRay `Unk03`).
@@ -1311,7 +1311,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   there too, as `__<len><Name>`. GCC 2.95 also doesn't inline a member into
   an inline function defined before it in the class: put `operator=` before
   a copy constructor written as `{ *this = o; }` to inline both (the message
-  box's pieces and background in game/Unk7F202744.cpp).
+  box's pieces and background in game/TUnk7F215A70.cpp).
 - **Small effect classes with their own `"bad_alloc"` block are their own
   units.** Two `"bad_alloc"` blocks in what looked like one unit's `.rodata`
   (AShieldInvulnerability) means two source files: the impact effect

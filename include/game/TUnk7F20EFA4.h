@@ -136,7 +136,7 @@ struct TUnk7F20F818 {
 };
 
 // A menu's on/off entry (0x84 bytes, constructor fn_7F2107E0, code in
-// game/Unk7F202744.cpp; vtable lbl_800A4368): a picture entry
+// game/TUnk7F2107E0.cpp; vtable lbl_800A4368): a picture entry
 // (TUnk7F211480) with five more elements.
 class TUnk7F2107E0 : public TUnk7F211480 {
 public:

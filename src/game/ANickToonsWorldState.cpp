@@ -54,7 +54,7 @@ void *Unk7F01A1A0(void) __asm__("__12TUnk801959B8");
 // TUnk7F01CC28's constructor (game/ACamera.cpp).
 void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
 void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("Unk7F03E060__13ASoundManagerRC9TPString8i");
-// The message box's Unk7F218080 (game/Unk7F202744.cpp). Its header can't be
+// The message box's Unk7F218080 (game/TUnk7F215A70.cpp). Its header can't be
 // included here: game/ACamera.h still has a stand-in of TUnk7F038C88.
 void Unk7F218080(TUnk7F215A70 *a_pMessageBox, TUnkGUIElement *a_pElement)
     __asm__("Unk7F218080__12TUnk7F215A70P14TUnkGUIElement");

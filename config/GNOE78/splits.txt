@@ -3741,9 +3741,122 @@ game/ASBL1SandyEscortState.cpp:
 	.rodata     start:0x800A2CA0 end:0x800A2E28
 	.bss        start:0x8012D538 end:0x8012D568
 
-game/Unk7F202744.cpp:
-	.vmtext     start:0x7F202744 end:0x7F21863C
+game/TUnk7F202744.cpp:
+	.vmtext     start:0x7F202744 end:0x7F2029D8
+	.rodata     start:0x800A2E28 end:0x800A2EF0
+
+game/TUnk7F2029D8.cpp:
+	.vmtext     start:0x7F2029D8 end:0x7F203068
+	.rodata     start:0x800A2EF0 end:0x800A2FE0
+
+game/TUnk7F203068.cpp:
+	.vmtext     start:0x7F203068 end:0x7F2034D0
+	.rodata     start:0x800A2FE0 end:0x800A3110
+
+game/TUnk7F2034D0.cpp:
+	.vmtext     start:0x7F2034D0 end:0x7F203B2C
+	.rodata     start:0x800A3110 end:0x800A3258
+
+game/TUnk7F203B2C.cpp:
+	.vmtext     start:0x7F203B2C end:0x7F203F38
+	.rodata     start:0x800A3258 end:0x800A32E0
+
+game/TUnk7F203F38.cpp:
+	.vmtext     start:0x7F203F38 end:0x7F204B5C
+	.rodata     start:0x800A32E0 end:0x800A33E8
+
+game/TUnk7F204B5C.cpp:
+	.vmtext     start:0x7F204B5C end:0x7F204C60
+	.rodata     start:0x800A33E8 end:0x800A34A0
+
+game/TUnk7F204C60.cpp:
+	.vmtext     start:0x7F204C60 end:0x7F204E20
+	.rodata     start:0x800A34A0 end:0x800A3568
+
+game/TUnk7F204E20.cpp:
+	.vmtext     start:0x7F204E20 end:0x7F205A24
+	.rodata     start:0x800A3568 end:0x800A3640
+
+game/TUnk80195DE0.cpp:
+	.vmtext     start:0x7F205A24 end:0x7F20A894
+	.rodata     start:0x800A3640 end:0x800A3800
+
+game/TUnk7F20A894.cpp:
+	.vmtext     start:0x7F20A894 end:0x7F20B0CC
+	.rodata     start:0x800A3800 end:0x800A3930
+
+game/TUnk7F20B0CC.cpp:
+	.vmtext     start:0x7F20B0CC end:0x7F20B2E8
+	.rodata     start:0x800A3930 end:0x800A39F8
+
+game/TUnk7F20B2E8.cpp:
+	.vmtext     start:0x7F20B2E8 end:0x7F20BF94
+	.rodata     start:0x800A39F8 end:0x800A3B18
+
+game/TUnk7F20BF94.cpp:
+	.vmtext     start:0x7F20BF94 end:0x7F20C4B8
+	.rodata     start:0x800A3B18 end:0x800A3B98
+
+game/TUnk7F20C4B8.cpp:
+	.vmtext     start:0x7F20C4B8 end:0x7F20CD9C
+	.rodata     start:0x800A3B98 end:0x800A3CA8
+
+game/TUnk7F20CD9C.cpp:
+	.vmtext     start:0x7F20CD9C end:0x7F20D7D0
+	.rodata     start:0x800A3CA8 end:0x800A3DB8
+
+game/TUnk7F20D7D0.cpp:
+	.vmtext     start:0x7F20D7D0 end:0x7F20DA24
+	.rodata     start:0x800A3DB8 end:0x800A3E98
+
+game/TUnk7F20DA24.cpp:
+	.vmtext     start:0x7F20DA24 end:0x7F20E260
+	.rodata     start:0x800A3E98 end:0x800A3FB0
+
+game/TUnk7F20E260.cpp:
+	.vmtext     start:0x7F20E260 end:0x7F20E4B0
+	.rodata     start:0x800A3FB0 end:0x800A4060
+
+game/TUnk7F20E4B0.cpp:
+	.vmtext     start:0x7F20E4B0 end:0x7F20E668
+	.rodata     start:0x800A4060 end:0x800A4110
+
+game/TUnk7F20E668.cpp:
+	.vmtext     start:0x7F20E668 end:0x7F20EFA4
+	.rodata     start:0x800A4110 end:0x800A4228
+
+game/TUnk7F20EFA4.cpp:
+	.vmtext     start:0x7F20EFA4 end:0x7F2107E0
+	.rodata     start:0x800A4228 end:0x800A4300
+
+game/TUnk7F2107E0.cpp:
+	.vmtext     start:0x7F2107E0 end:0x7F211480
+	.rodata     start:0x800A4300 end:0x800A4418
+
+game/TUnk7F211480.cpp:
+	.vmtext     start:0x7F211480 end:0x7F21171C
+	.rodata     start:0x800A4418 end:0x800A4518
+
+game/TUnk7F21171C.cpp:
+	.vmtext     start:0x7F21171C end:0x7F211D54
+	.rodata     start:0x800A4518 end:0x800A4638
+
+game/TUnk7F211DF8.cpp:
+	.vmtext     start:0x7F211D54 end:0x7F213E64
+	.rodata     start:0x800A4638 end:0x800A4860
+
+game/TUnk7F213EE8.cpp:
+	.vmtext     start:0x7F213E64 end:0x7F214FF0
+	.rodata     start:0x800A4860 end:0x800A49A8
+
+game/TUnk7F214FF0.cpp:
+	.vmtext     start:0x7F214FF0 end:0x7F215A70
+	.rodata     start:0x800A49A8 end:0x800A4B00
+
+game/TUnk7F215A70.cpp:
+	.vmtext     start:0x7F215A70 end:0x7F21863C
 	.ctors      start:0x7F31501C end:0x7F315020
+	.rodata     start:0x800A4B00 end:0x800A4C40
 
 game/Unk7F21863C.cpp:
 	.vmtext     start:0x7F21863C end:0x7F218C84

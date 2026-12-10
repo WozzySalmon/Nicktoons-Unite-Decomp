@@ -140,7 +140,7 @@ struct TUnk80195DE0Icon2 {
 };
 
 // The in-game HUD's manager (0x44 bytes, constructor fn_7F205A24, code in
-// game/Unk7F202744.cpp; vtable lbl_800A37E8 after its data). AApplication
+// game/TUnk80195DE0.cpp; vtable lbl_800A37E8 after its data). AApplication
 // creates it. Its two roots (0x24 and 0x28) hang under the GUI system's
 // root element.
 class TUnk80195DE0 : public TSingleton<TUnk80195DE0> {
@@ -173,5 +173,11 @@ public:
     TFLOAT m_fUnk2C;                 // 0x2C: time to the next flash
     TINT m_aiUnk30[4];               // 0x30: each player's energy bar is flashing
 };
+
+// The HUD's colour and player-name helpers (code in game/TUnk80195DE0.cpp).
+TINT Unk7F20A09C(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT a_iAlpha, TFLOAT a_fStep);
+TINT Unk7F20A424(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha);
+const TWCHAR *Unk7F20A47C(TINT a_iPlayer);
+const TWCHAR *Unk7F20A504(TINT a_iPlayer);
 
 #endif

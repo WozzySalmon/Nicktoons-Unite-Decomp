@@ -34,7 +34,7 @@
 
 // ---- TUnk7F219740 ----
 
-// The player's name (game/Unk7F202744.cpp).
+// The player's name (game/TUnk80195DE0.cpp).
 const TWCHAR *Unk7F20A47C(TINT a_iPlayer) __asm__("Unk7F20A47C__Fi");
 
 // Two of the game's fonts.

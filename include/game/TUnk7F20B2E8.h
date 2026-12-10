@@ -7,7 +7,7 @@
 class APlayerEntity;
 
 // A character's HUD icon with four animated pictures and two more (0x...
-// bytes, constructor fn_7F20B2E8, code in game/Unk7F202744.cpp; vtable
+// bytes, constructor fn_7F20B2E8, code in game/TUnk7F20B2E8.cpp; vtable
 // lbl_800A3A78).
 class TUnk7F20B2E8 : public TUnk7F20DA24 {
 public:

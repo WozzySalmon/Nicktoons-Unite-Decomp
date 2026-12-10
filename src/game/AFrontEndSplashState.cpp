@@ -15,7 +15,7 @@
 // The classes AFrontEndSplashState uses, named after their constructors or
 // their instance pointers, with only what it uses.
 
-// A text box (0xEC bytes, in game/Unk7F202744.cpp).
+// A text box (0xEC bytes, in game/TUnk7F214FF0.cpp).
 class TUnk7F214FF0 : public TUnk7F038B90 {
 public:
     TUnk7F214FF0() __asm__("__12TUnk7F214FF0");

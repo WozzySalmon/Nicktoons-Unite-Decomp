@@ -5,7 +5,7 @@
 
 class TUnk7F2AE338;
 
-// The plasma background (0x64 bytes, game/Unk7F202744.cpp): a material
+// The plasma background (0x64 bytes, game/TUnk7F2029D8.cpp): a material
 // library and three of its materials, a gradient and two clouds (one
 // drifting round, one scrolling).
 class TUnk7F2029D8 : public TUnkGUIElement {

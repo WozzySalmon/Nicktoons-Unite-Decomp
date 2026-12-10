@@ -7,7 +7,7 @@ class ANTCharEntity;
 class APlayerEntity;
 
 // Another character's icon of TUnk7F203F38 (0xDC bytes, constructor
-// fn_7F20B0CC, code in game/Unk7F202744.cpp; vtable lbl_800A3950).
+// fn_7F20B0CC, code in game/TUnk7F20B0CC.cpp; vtable lbl_800A3950).
 class TUnk7F20B0CC : public TUnk7F203F38 {
 public:
     TUnk7F20B0CC(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex);

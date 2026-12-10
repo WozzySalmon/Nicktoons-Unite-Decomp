@@ -8,7 +8,7 @@ class APlayerEntity;
 class TUnk801956C0;
 
 // A player's HUD icon (0x118 bytes, vtable lbl_800A3C08, code in
-// game/Unk7F202744.cpp): the player's character portrait twice, a
+// game/TUnk7F20C4B8.cpp): the player's character portrait twice, a
 // "SelectArrow" picture in the controller's colour and a number text.
 class TUnk7F20C4B8 : public TUnk7F20DA24 {
 public:

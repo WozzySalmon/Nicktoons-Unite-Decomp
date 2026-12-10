@@ -100,7 +100,7 @@ struct TUnk7F215A70Back {
         m_fUnk50 = a_rOther.m_fUnk50;
         return *this;
     }
-    // Defined at the end of game/Unk7F202744.cpp, after its users.
+    // Defined at the end of game/TUnk7F215A70.cpp, after its users.
     TUnk7F215A70Back(const TUnk7F215A70Back &a_rOther);
 
     TUnk7F2AE338 *m_pElement;  // 0x00
@@ -133,8 +133,8 @@ struct TUnk7F215A70Frame {
     TUnk7F215A70Piece m_oCorner3;  // 0x24C
 };
 
-// The message box (0x2F8 bytes, vtable at 0x800A4BD0; code at the end of
-// game/Unk7F202744.cpp): a HUD element that shows a title and a text over
+// The message box (0x2F8 bytes, vtable at 0x800A4BD0; code in
+// game/TUnk7F215A70.cpp): a HUD element that shows a title and a text over
 // a framed background. AGameState makes one and shows its messages in it.
 class TUnk7F215A70 : public AHudElement {
 public:
