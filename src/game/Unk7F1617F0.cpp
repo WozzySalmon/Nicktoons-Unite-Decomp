@@ -1094,15 +1094,15 @@ TBOOL APropInteractable::Unk7F0846A4(ANTWorldEntity *a_pOther)
     if (a_pOther && m_iType1D4 == 1 && m_oFlags1D0.IsBitSet(1) && a_pOther->IsA(&ATimmy::ms_oClass) &&
         ((ANTCharEntity *)a_pOther)->m_iUnk174 == 2)
         bTimmy = TTRUE;
-    if (m_oFlags1D0.IsBitSet(1) && (m_iType1D4 != 1 || bTimmy) && !Unk7F1666A0() &&
-        !m_oFlags1D0.IsBitSet(26)) {
-        if (m_iUnk1A0 == 0)
-            return TTRUE;
+    if (!(m_oFlags1D0.IsBitSet(1) && (m_iType1D4 != 1 || bTimmy) && !Unk7F1666A0() &&
+          !m_oFlags1D0.IsBitSet(26)))
+        return TFALSE;
+    if (m_iUnk1A0 != 0) {
         if (m_iUnk1A0 != 9 || m_oFlags1D0.IsBitSet(30))
             return TTRUE;
+        return TFALSE;
     }
-    // (Not matched: the original puts this return before the TTRUE one.)
-    return TFALSE;
+    return TTRUE;
 }
 
 ANTWorldEntity *APropInteractable::Unk7F167B6C()
