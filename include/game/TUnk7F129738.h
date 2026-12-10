@@ -12,6 +12,7 @@ class AProjectileDoodleBob;
 class TUnk7F021524;
 class TUnk8019599CInner;
 class TUnk7F12AA80;
+class TUnk7F12AAF4;
 class TUnk7F12AAE0;
 
 // The object the DoodleBob weapon keeps (0x90 bytes): it builds the named
@@ -74,7 +75,23 @@ public:
 
 class TUnk7F12AAE0 {
 public:
+    TUnk7F12AAE0() : m_iIndex(0), m_pList(TNULL) {}
+    TUnk7F12AAE0(const TUnk7F12AAE0 &a_rOther)
+    {
+        m_pList = a_rOther.m_pList;
+        m_iIndex = a_rOther.m_iIndex;
+    }
+    ANTWorldEntity *operator*() const { return *(m_pList->m_apItems + m_iIndex); }
     TUnk7F12AAE0(TUnk7F12AA80 *a_pList);
+    TUnk7F12AAE0 &operator=(const TUnk7F12AAE0 &a_rOther)
+    {
+        if (this != &a_rOther) {
+            m_pList = a_rOther.m_pList;
+            m_iIndex = a_rOther.m_iIndex;
+        }
+        return *this;
+    }
+    TBOOL operator!=(const TUnk7F12AAF4 &a_rOther) const;
     TINT m_iIndex;            // 0
     TUnk7F12AA80 *m_pList;    // 4
 };
@@ -85,6 +102,11 @@ public:
     TINT m_iIndex;            // 0
     TUnk7F12AA80 *m_pList;    // 4
 };
+
+inline TBOOL TUnk7F12AAE0::operator!=(const TUnk7F12AAF4 &a_rOther) const
+{
+    return m_iIndex != a_rOther.m_iIndex || m_pList != a_rOther.m_pList;
+}
 
 class TUnk7F12AB08 {
 public:

@@ -189,10 +189,9 @@ void TUnk7F129738::Unk7F12A0D4()
 {
     if (m_pUnk04 != TNULL) {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-        AModelInstance *pModel = oRef.Get();
         TVector4 v(m_fUnk80, m_fUnk80, m_fUnk80, 1.0f);
-        pModel->SetUnk20(v);
-        pModel->Unk7F05D8B4();
+        oRef.Get()->SetUnk20(v);
+        oRef.Get()->Unk7F05D8B4();
     }
 }
 
@@ -298,32 +297,27 @@ TVector4 TUnk7F129738::Unk7F12A84C() const
 {
     TVector4 vPos = Unk7F12A1E4();
     TVector4 vOffset(0.0f, -0.5f, 1.0f, 0.0f);
-    return TVector4(vPos.x + vOffset.x, vPos.y + vOffset.y, vPos.z + vOffset.z, vPos.w);
+    return vPos + vOffset;
 }
 
 ANTWorldEntity *TUnk7F129738::Unk7F12A908(TUnk7F12AA80 *a_pList)
 {
     ANTWorldEntity *pResult = TNULL;
-    TINT iBest = 0;
     TFLOAT fBest = 3.402823466e+38f;
-    for (;;) {
-        TUnk7F12AAF4 oCurrent(a_pList);
-        if (iBest == oCurrent.m_iIndex)
-            break;
-        ANTWorldEntity *pEntity = a_pList->m_apItems[iBest];
-        TVector4 oPos;
-        oPos = Unk7F12A1E4();
-        TFLOAT fDist = TVector4::Distance(pEntity->m_vTranslation, oPos);
-        if (fDist < fBest) {
-            pResult = pEntity;
+    TUnk7F12AAE0 oBest;
+    TUnk7F12AAE0 oIndex(a_pList);
+    while (oIndex != TUnk7F12AAF4(a_pList)) {
+        TFLOAT fDist = TVector4::Distance((*oIndex)->m_vTranslation, Unk7F12A1E4());
+        if (!(fDist >= fBest)) {
+            pResult = *oIndex;
+            oBest = oIndex;
             fBest = fDist;
         }
-        iBest++;
+        oIndex.m_iIndex++;
     }
     if (pResult != TNULL) {
-        TUnk7F12AAE0 oIndex(a_pList);
-        oIndex.m_iIndex = iBest - 1;
-        TUnk7F12AB08 oRemoved(a_pList, &oIndex);
+        TUnk7F12AAE0 oBestIndex = oBest;
+        TUnk7F12AB08 oRemoved(a_pList, &oBestIndex);
     }
     return pResult;
 }
