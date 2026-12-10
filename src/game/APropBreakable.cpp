@@ -9,7 +9,6 @@
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/TUnk7F069E78.h"
-#include "game/Unk7F1AA84C.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F14A874.h"
@@ -30,6 +29,13 @@ TINT Unk7F16C368(const TCHAR *a_szName) __asm__("fn_7F16C368");
 TINT Unk7F16C3D8(const TCHAR *a_szName) __asm__("fn_7F16C3D8");
 TINT Unk7F16C440(TINT a_iUnk) __asm__("fn_7F16C440");
 TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
+// The random-vector helper is declared void here, as this TU's callers saw
+// it in the original (the definition returns the vector): only the void
+// declaration sets up the arguments in the original's order (see
+// docs/prodg_notes.md, "An unused return value changes the order of
+// constant arguments"). The mangled name is unchanged, as the return type
+// is not mangled.
+void Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 TDEFINE_CLASS(APropBreakable, APropPickupable, 0x10000, 16);
 
 APropBreakable::APropBreakable()
