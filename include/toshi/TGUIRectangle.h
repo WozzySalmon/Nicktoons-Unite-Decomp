@@ -36,6 +36,11 @@ public:
         m_iHeight = a_iHeight;
     }
 
+    TINT GetX() const { return m_iX; }
+    TINT GetY() const { return m_iY; }
+    TINT GetWidth() const { return m_iWidth; }
+    TINT GetHeight() const { return m_iHeight; }
+
     TINT GetRight() const { return m_iX + m_iWidth; }
     TINT GetBottom() const { return m_iY + m_iHeight; }
 

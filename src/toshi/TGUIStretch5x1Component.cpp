@@ -104,17 +104,16 @@ void TGUIStretch5x1Component::Paint(TGUIDisplayContext *a_pDisplayContext, PProp
         iBottomHeight = iAvailable - iTopHeight;
     }
 
+    TINT iX = a_rcRect.m_iX + m_iMarginLeft;
+    iWidth = a_rcRect.m_iWidth - m_iMarginLeft - m_iMarginRight;
+    TINT iTopY = a_rcRect.m_iY + m_iMarginTop;
+    TINT iUpperY = iTopY + iTopHeight;
     TINT iSpace = a_rcRect.m_iHeight - iTopHeight - iMiddleHeight - iBottomHeight - m_iMarginTop - m_iMarginBottom;
     TINT iUpperHeight = iSpace / 2;
     TINT iLowerHeight = iSpace - iUpperHeight;
-
-    TINT iTopY = a_rcRect.m_iY + m_iMarginTop;
-    TINT iUpperY = iTopY + iTopHeight;
     TINT iMiddleY = iUpperY + iUpperHeight;
     TINT iLowerY = iMiddleY + iMiddleHeight;
     TINT iBottomY = a_rcRect.m_iY + a_rcRect.m_iHeight - iBottomHeight - m_iMarginBottom;
-    TINT iX = a_rcRect.m_iX + m_iMarginLeft;
-    iWidth = a_rcRect.m_iWidth - m_iMarginLeft - m_iMarginRight;
 
     if (m_apFunctions[Function_Alpha] || m_apFunctions[Function_Size]) {
         TGUIRectangle oOffset(0, 0, 0, 0);
@@ -127,8 +126,8 @@ void TGUIStretch5x1Component::Paint(TGUIDisplayContext *a_pDisplayContext, PProp
             ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);
         }
 
-        iTopY -= oOffset.m_iHeight;
-        iBottomY += oOffset.m_iHeight;
+        iTopY -= oOffset.GetHeight();
+        iBottomY += oOffset.GetHeight();
 
         TGUIRectangle oRect;
 

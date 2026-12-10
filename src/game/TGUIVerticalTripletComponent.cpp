@@ -112,13 +112,12 @@ void TGUIVerticalTripletComponent::Paint(TGUIDisplayContext *a_pDisplayContext, 
         iBottomHeight = iAvailable - iTopHeight;
     }
 
-    iMiddleHeight = a_rcRect.m_iHeight - iTopHeight - iBottomHeight - m_iMarginTop - m_iMarginBottom;
-    iWidth = a_rcRect.m_iWidth - m_iMarginLeft - m_iMarginRight;
-
-    TINT iBottomY = a_rcRect.m_iY + a_rcRect.m_iHeight - iBottomHeight - m_iMarginBottom;
-    TINT iX = a_rcRect.m_iX + m_iMarginLeft;
     TINT iTopY = a_rcRect.m_iY + m_iMarginTop;
     TINT iMiddleY = iTopY + iTopHeight;
+    TINT iBottomY = a_rcRect.m_iY + a_rcRect.m_iHeight - iBottomHeight - m_iMarginBottom;
+    TINT iX = a_rcRect.m_iX + m_iMarginLeft;
+    iMiddleHeight = a_rcRect.m_iHeight - iTopHeight - iBottomHeight - m_iMarginTop - m_iMarginBottom;
+    iWidth = a_rcRect.m_iWidth - m_iMarginLeft - m_iMarginRight;
 
     if (m_apFunctions[Function_Alpha] || m_apFunctions[Function_Size]) {
         TGUIRectangle oOffset(0, 0, 0, 0);
@@ -131,8 +130,8 @@ void TGUIVerticalTripletComponent::Paint(TGUIDisplayContext *a_pDisplayContext, 
             ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);
         }
 
-        iTopY -= oOffset.m_iHeight;
-        iBottomY += oOffset.m_iHeight;
+        iTopY -= oOffset.GetHeight();
+        iBottomY += oOffset.GetHeight();
 
         TGUIRectangle oRect;
 

@@ -99,13 +99,12 @@ void TGUIHorizontalTripletComponent::Paint(TGUIDisplayContext *a_pDisplayContext
         iRightWidth = iAvailable - iLeftWidth;
     }
 
+    TINT iLeftX = a_rcRect.m_iX + m_iMarginLeft;
+    TINT iMiddleX = iLeftX + iLeftWidth;
+    TINT iRightX = a_rcRect.m_iX + a_rcRect.m_iWidth - iRightWidth - m_iMarginRight;
+    TINT iY = a_rcRect.m_iY + m_iMarginTop;
     iMiddleWidth = a_rcRect.m_iWidth - iLeftWidth - iRightWidth - m_iMarginLeft - m_iMarginRight;
     iHeight = a_rcRect.m_iHeight - m_iMarginTop - m_iMarginBottom;
-
-    TINT iRightX = a_rcRect.m_iX + a_rcRect.m_iWidth - iRightWidth - m_iMarginRight;
-    TINT iLeftX = a_rcRect.m_iX + m_iMarginLeft;
-    TINT iY = a_rcRect.m_iY + m_iMarginTop;
-    TINT iMiddleX = iLeftX + iLeftWidth;
 
     if (m_apFunctions[Function_Alpha] || m_apFunctions[Function_Size]) {
         TGUIRectangle oOffset(0, 0, 0, 0);
@@ -118,8 +117,8 @@ void TGUIHorizontalTripletComponent::Paint(TGUIDisplayContext *a_pDisplayContext
             ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);
         }
 
-        iLeftX -= oOffset.m_iWidth;
-        iRightX += oOffset.m_iWidth;
+        iLeftX -= oOffset.GetWidth();
+        iRightX += oOffset.GetWidth();
 
         TGUIRectangle oRect;
 

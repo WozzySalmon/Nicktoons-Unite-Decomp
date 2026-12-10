@@ -105,13 +105,13 @@ void TGUIStretch1x5Component::Paint(TGUIDisplayContext *a_pDisplayContext, PProp
     TINT iLeftishWidth = iSpace / 2;
     TINT iRightishWidth = iSpace - iLeftishWidth;
 
+    TINT iY = a_rcRect.m_iY + m_iMarginTop;
+    iHeight = a_rcRect.m_iHeight - m_iMarginTop - m_iMarginBottom;
     TINT iLeftX = a_rcRect.m_iX + m_iMarginLeft;
     TINT iLeftishX = iLeftX + iLeftWidth;
     TINT iMiddleX = iLeftishX + iLeftishWidth;
     TINT iRightishX = iMiddleX + iMiddleWidth;
     TINT iRightX = a_rcRect.m_iX + a_rcRect.m_iWidth - iRightWidth - m_iMarginRight;
-    TINT iY = a_rcRect.m_iY + m_iMarginTop;
-    iHeight = a_rcRect.m_iHeight - m_iMarginTop - m_iMarginBottom;
 
     if (m_apFunctions[Function_Alpha] || m_apFunctions[Function_Size]) {
         TGUIRectangle oOffset(0, 0, 0, 0);
@@ -124,8 +124,9 @@ void TGUIStretch1x5Component::Paint(TGUIDisplayContext *a_pDisplayContext, PProp
             ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);
         }
 
-        iLeftX -= oOffset.m_iWidth;
-        iRightX += oOffset.m_iWidth;
+        // The original moves the sides by the offset's height here, not its width.
+        iLeftX -= oOffset.GetHeight();
+        iRightX += oOffset.GetHeight();
 
         TGUIRectangle oRect;
 
