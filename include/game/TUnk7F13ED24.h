@@ -35,7 +35,7 @@ public:
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties) __asm__("fn_7F13EDB8"); // slot 2
 
     // Returns the name of the target at a_iIndex (empty when there is none).
-    TString8 Unk7F13EF18(TINT a_iIndex) __asm__("fn_7F13EF18");
+    TString8 Unk7F13EF18(TINT a_iIndex);
     // Adds a target holding a_pEntity (TFALSE for none).
     TBOOL Unk7F13EFD0(ANTWorldEntity *a_pEntity);
     // Sets the entity of the target at a_iIndex.

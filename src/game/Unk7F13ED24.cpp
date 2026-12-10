@@ -69,7 +69,7 @@ TString8 TUnk7F13ED24::Unk7F13EF18(TINT a_iIndex)
 
     List::Iterator it = m_oList.Begin();
     for (TINT i = 0; i < a_iIndex; i++) {
-        if (it == m_oList.End())
+        if (it == List::Iterator(m_oList.End()))
             return TString8();
         it++;
     }
