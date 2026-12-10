@@ -881,9 +881,34 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock)
 // fn_7F0062E4. AApplication's own code calls none of them, so the original got
 // them from inline functions in headers not found yet. This unused inline
 // function offers the same instances; it emits no code of its own.
+// The headers for the classes below are included here, after the functions
+// above, so that they do not disturb this file's earlier .rodata.
+#include "toshi/TModel.h"
+#include "toshi/TStack.h"
+#include "toshi/TGUIInputManager.h"
+#include "toshi/T2Vector.h"
+#include "toshi/T2RedBlackTree.h"
+#include "game/TUnk7F0247A4.h"
+#include "game/TUnk7F02F0BCArray.h"
+#include "game/TUnk7F05ABDC.h"
+#include "game/TUnk7F1ACA78.h"
+
+// The top of TGUIScreen's input-manager stack (game/TGUISystem.cpp and
+// game/TGUIScreen.cpp call it).
+template <> TGUIInputManager *&TStack<TGUIInputManager *, 8>::Top()
+{
+    return m_aItems[m_iTop];
+}
+
 inline void OfferTemplateInstances(T2DynamicVector<TString8> &a_rStrings)
 {
     a_rStrings.Clear(); // fn_7F0060E8
+}
+
+class TUnk7F05A510;
+inline void OfferTemplateInstances(T2DynamicVector<TUnk7F05A510 *> &a_rUnk)
+{
+    a_rUnk.Clear(); // fn_7F006150
 }
 
 // The sound manager's command list and sample vector (game/Unk7F037D6C.cpp
@@ -897,9 +922,73 @@ inline void OfferTemplateInstances(T2DList<ASoundCommand> &a_rCommands, ASoundSa
     a_rSamples.Clear();    // 0x7F0061BC
 }
 
+// TModelCollisionData's two vectors (their other members are in
+// src/toshi/TModel.cpp).
+void TModelCollisionData::S1Vector::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        (*this)[i].~S1();
+    m_iNumElements = 0;
+}
+
+TINT TModelCollisionData::CollGroupVector::Size() const
+{
+    return m_iNumElements;
+}
+
 // The size of the breakpoint list of a named animation (game/ANamedAnimation.cpp calls it).
 class AAnimationBreakpoint;
 inline void OfferTemplateInstances(T2DataVector<AAnimationBreakpoint *> &a_rBreakpoints)
 {
     a_rBreakpoints.Size(); // fn_7F006204
+}
+
+// The animation events of an animated object (game/Unk7F024610.cpp calls them).
+TUnk7F022DFC &TUnk7F022DFCList::Push()
+{
+    return m_aEvents[m_iNumEvents++];
+}
+
+TINT TUnk7F022DFCList::Size()
+{
+    return m_iNumEvents;
+}
+
+// The named animation sets of a model (game/TUnk7F021D50.cpp calls Size).
+inline void OfferTemplateInstances(T2Vector<TRef<ANamedAnimationSet>, 4> &a_rSets)
+{
+    a_rSets.Size(); // fn_7F006230
+}
+
+// The command array of the input manager (game/Unk7F1C8B04.cpp calls them).
+TBOOL TUnk7F02F0BCArray::IsEmpty()
+{
+    return m_iCount == 0;
+}
+
+TUnk7F02E34CEntry &TUnk7F02F0BCArray::Back()
+{
+    return m_aEntries[m_iCount - 1];
+}
+
+// The model instance references of a loaded model (game/Unk7F05EF50.cpp calls it).
+template <> TINT T2DynamicVector<TRef<AModelInstance> >::Size() const
+{
+    return m_iNumElements;
+}
+
+// The block pointers of a block stack: the elements are pointers, so there
+// is nothing to destroy.
+void TUnk7F1ACPtrVec::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+    {
+    }
+    m_iNumElements = 0;
+}
+
+// How many nodes a red-black tree has (called by every map type).
+TINT T2GenericRedBlackTree::GetNumElements() const
+{
+    return m_iNumElements;
 }
