@@ -30,6 +30,9 @@ public:
     void Unk7F1336C4(TFLOAT a_fScale);
     void Unk7F133878();
     void Unk7F1338C4();
+    // Stand-in for a stripped inline whose -1.0f stays at the end of the
+    // unit's float constants.
+    static TFLOAT UnkStripped() TSTRIPPED;
 
     TFLOAT m_fUnk170;            // 0x170: accumulated animation time
     TINT m_iUnk174;              // 0x174: the ghost variant (1)

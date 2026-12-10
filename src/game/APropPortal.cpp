@@ -221,3 +221,8 @@ void APropPortal::Unk7F1338C4()
     m_iUnk194 = 5;
     m_fUnk190 = 0.0f;
 }
+
+TFLOAT APropPortal::UnkStripped()
+{
+    return -1.0f;
+}
