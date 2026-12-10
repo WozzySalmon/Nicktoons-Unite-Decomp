@@ -21,9 +21,13 @@ public:
     // Primary vtable slot 43: toggles StartOn and passes it on.
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2);
 
+    const TCHAR *UnkStripped() TSTRIPPED; // stand-in for the original's ""
+
     TFLOAT m_fGlowSize;           // 0x100: "GlowSize", -1.0f by default
     TINT m_iStartOn;              // 0x104: "StartOn", 1 by default
     TUINT8 m_aUnk108[0x8];        // 0x108
 };
+
+inline const TCHAR *AFxGlow::UnkStripped() { return ""; }
 
 #endif

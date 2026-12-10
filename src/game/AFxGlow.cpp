@@ -14,7 +14,7 @@ AFxGlow::AFxGlow()
 {
 }
 
-inline AFxGlow::~AFxGlow()
+AFxGlow::~AFxGlow()
 {
 }
 

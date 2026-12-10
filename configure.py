@@ -590,7 +590,7 @@ config.libs = [
             Object(Matching, "game/APropTriggerTogether.cpp"),
             Object(Matching, "game/APropTriggerWaypoint.cpp"),
             Object(Matching, "game/APropMiniGameTrigger.cpp"),
-            Object(NonMatching, "game/AFxGlow.cpp"),
+            Object(Matching, "game/AFxGlow.cpp"),
             Object(Matching, "game/Unk7F1F34B4.cpp"),
             Object(Matching, "game/AShieldCalamitous.cpp"),
             Object(Matching, "game/APropSectionRespawnPoint.cpp"),
