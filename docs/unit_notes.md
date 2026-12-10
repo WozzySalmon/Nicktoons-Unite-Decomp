@@ -13353,9 +13353,9 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   with `Get()` first but the rings with `if (m_aRings[i]) { p = m_aRings[i];
   ...}`; the ring loop in Unk05 reads `m_afRingScales[0]` for every ring;
   Unk7F16F350's float parameter comes first (`fmr f1` before `li r4`).
-- Unk7F16F350 (fn_7F16F350) is 5 instructions off: the original loads the
-  0.0 clamp constant before the 1.0 used for the ring's w and the alpha;
-  every source order tried loads the 1.0 first.
+- Unk7F16F350 matches once the ring's scale goes through
+  `AModelInstance::SetUnk20(scale)` instead of `m_vUnk20.Set(s, s, s, 1.0f)`
+  (it was 5 instructions off: the inline's 1.0 is loaded inside the call).
 - fn_7F05BF24 (the model's world translation into r4) is declared here as a
   free function: AModelInstance.h has it with no argument for
   AProjectileAirBlastVortex, and two members can't share the label.

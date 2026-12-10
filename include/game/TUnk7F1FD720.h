@@ -27,7 +27,7 @@ public:
     // Moves ring a_iRing (0 to 4) up and fades it.
     void Unk7F1FDF9C(TFLOAT a_fDeltaTime, TINT a_iRing) __asm__("fn_7F1FDF9C");
     // Grows ring a_iRing (5 or 6) and fades it.
-    void Unk7F1FE190(TFLOAT a_fDeltaTime, TINT a_iRing) __asm__("fn_7F1FE190");
+    void Unk7F1FE190(TFLOAT a_fDeltaTime, TINT a_iRing);
 
     ANTWorldEntity *m_pTarget;             // 0xC
     TINT m_iUnk10;                         // 0x10: 0 while the slot is free

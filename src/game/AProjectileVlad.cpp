@@ -338,7 +338,7 @@ void AProjectileVlad::Unk7F174750(TINT a_iIndex, TFLOAT a_fDeltaTime)
 {
     m_afUnk6C[a_iIndex] = a_fDeltaTime * 1.5f + m_afUnk6C[a_iIndex];
     TFLOAT fValue = m_afUnk6C[a_iIndex];
-    m_aModel5C[a_iIndex]->m_vUnk20.Set(fValue, fValue, fValue, 1.0f);
+    m_aModel5C[a_iIndex]->SetUnk20(fValue);
     m_afUnk64[a_iIndex] -= a_fDeltaTime;
     if (!(m_afUnk64[a_iIndex] >= 0.0f))
         m_afUnk64[a_iIndex] = 0.0f;
