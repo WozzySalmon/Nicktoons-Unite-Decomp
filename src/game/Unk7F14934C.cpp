@@ -174,9 +174,9 @@ void TUnk7F149AF8::Unk7F14A1F0(TINT a_iUnk)
 
 void TUnk7F149AF8::Unk7F14A250(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 {
-    TFLOAT fOld = m_oUnk50.m_fUnk8;
+    TFLOAT fOld = m_oUnk50.GetValue();
     m_oUnk50.Unk7F1E6DA4(a_fScale);
-    m_oMatrix.Unk7F293218(m_oUnk50.m_fUnk8 - fOld);
+    m_oMatrix.Unk7F293218(m_oUnk50.GetValue() - fOld);
 
     m_aUnk0[0]->Unk7F05D520(m_fUnk68 * a_fScale);
     if (Unk7F0D11F4(0, &m_aUnk0[1]))
