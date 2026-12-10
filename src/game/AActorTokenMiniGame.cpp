@@ -14,7 +14,6 @@
 #include "game/ATriggerCounter.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F1C9FA4.h"
-#include "game/TUnk7F1CEA3C.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195958.h"
 #include "game/ANTEntityManager.h"
@@ -272,8 +271,7 @@ void AActorTokenMiniGame::Unk7F1A2044(TINT a_iString, TINT a_iUnk)
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
     TWCHAR *pText = T2Locale::ms_pSingleton->GetString(a_iString);
     TINT iUnk = a_iUnk == 1 ? Unk7F1A228C() : 0;
-    // the message object of an in-game menu of type 8
-    ((TUnk7F1CE810 *)pUnk5C)->Unk7F1CE928(pText, iUnk);
+    pUnk5C->Unk7F1CE928(pText, iUnk);
 }
 
 void AActorTokenMiniGame::Unk7F1A20F8(TObject *a_pObject)
