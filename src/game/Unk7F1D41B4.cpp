@@ -256,15 +256,19 @@ TBOOL TUnk7F1D41B4::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
 }
 
 // For each list the lists a move left, right, up or down goes to.
-static const TINT s_aNeighbours[20] = {
-    3, 0, 3, 3, 2, 2, 1, 2, 3, 2, 0, 0, 3, 0, 1, 1, 1, 2, 0, 1,
+struct TUnk7F1D4E3CTable {
+    TINT m_iList;
+    TINT m_aiNeighbours[4];
+};
+static const TUnk7F1D4E3CTable s_aNeighbours[4] = {
+    { 3, { 0, 3, 3, 2 } }, { 2, { 1, 2, 3, 2 } }, { 0, { 0, 3, 0, 1 } }, { 1, { 1, 2, 0, 1 } },
 };
 
 TBOOL TUnk7F1D41B4::Unk7F1D4E3C(TINT a_iDirection, TINT a_iList)
 {
-    for (TINT i = 0; i < 4; i++) {
-        if (s_aNeighbours[i * 5] == a_iList) {
-            TINT iTarget = s_aNeighbours[i * 5 + 1 + a_iDirection];
+    for (TINT i = 0; i <= 3; i++) {
+        if (s_aNeighbours[i].m_iList == a_iList) {
+            TINT iTarget = s_aNeighbours[i].m_aiNeighbours[a_iDirection];
             if (iTarget == a_iList)
                 return TFALSE;
             if (m_apUnk50[iTarget]->m_iUnk9C == 1)
