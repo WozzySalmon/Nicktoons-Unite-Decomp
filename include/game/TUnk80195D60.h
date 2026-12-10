@@ -4,6 +4,7 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
 #include "toshi/TRef.h"
+#include "toshi/T2Array.h"
 
 class AModelInstance;
 
@@ -29,7 +30,9 @@ public:
 };
 
 // The water splashes (0x208 bytes, in lbl_80195D60): 16 plain ones, then 16
-// toxic ones when the level has toxic water. Its vtable pointer is last.
+// toxic ones when the level has toxic water. Its vtable pointer is last. The
+// array is a T2Array<TUnk7F1E0E88, 32> (same layout as a plain array; the
+// inlined T2Array destructor gives the original destructor's `addic.` loop).
 // The code is in src/game/Unk7F1E14E0.cpp.
 class TUnk80195D60 : public TSingleton<TUnk80195D60> {
 public:
@@ -43,7 +46,7 @@ public:
     void Update(TFLOAT a_fDeltaTime);
     TUnk7F1E0E88 *GetFreeSplash(TINT a_iKind);
 
-    TUnk7F1E0E88 m_aSplashes[NUM_SPLASHES]; // 0x4
+    T2Array<TUnk7F1E0E88, NUM_SPLASHES> m_aSplashes; // 0x4
 };
 
 #endif

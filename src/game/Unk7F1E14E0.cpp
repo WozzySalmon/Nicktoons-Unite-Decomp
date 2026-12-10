@@ -10,7 +10,7 @@ template <> TUnk80195D60 *TSingleton<TUnk80195D60>::ms_pSingleton = TNULL;
 
 TUnk80195D60::TUnk80195D60()
 {
-    TUnk7F1E0E88 *pSplashes = m_aSplashes;
+    TUnk7F1E0E88 *pSplashes = m_aSplashes.GetArray();
     for (TINT i = 0; i <= 15; i++)
         pSplashes[i].Init(TUnk7F1E0E88::KIND_WATER);
     if (TUnk80195918::ms_pSingleton->m_iUnk54) {
