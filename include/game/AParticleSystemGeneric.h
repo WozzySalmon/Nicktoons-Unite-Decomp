@@ -45,9 +45,7 @@ public:
     virtual ~AParticleSystemType();
 
     // Reads the "Name", "NumToPool" and "EmitterType" properties.
-    // (Not matched yet: the original tests the property iterator through a
-    // TBOOL compare and keeps the class name copy's address.)
-    void Create(const PProperties *a_pProperties) __asm__("fn_7F22C758");
+    void Create(const PProperties *a_pProperties);
     // Counts a system made from the type.
     void AddSystem(AParticleSystemGeneric *a_pSystem);
     void CreateEmitterType(const PProperties *a_pProperties);

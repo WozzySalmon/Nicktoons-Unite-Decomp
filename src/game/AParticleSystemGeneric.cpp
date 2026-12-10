@@ -48,13 +48,16 @@ AParticleSystemType::~AParticleSystemType()
 void AParticleSystemType::Create(const PProperties *a_pProperties)
 {
     a_pProperties->GetRequiredPropertyValue(m_strName, lbl_80196CFC);
-    TPString8 strClass = lbl_80196B90;
+    // An empty string first, then the assignment (TPString8(TNULL) ends a
+    // CSE block, so the copy keeps its pointer in a register).
+    TPString8 strClass(TNULL);
+    strClass = lbl_80196B90;
     a_pProperties->GetOptionalPropertyValue(m_iNumToPool, lbl_80196D08);
     m_pSystemClass = TClass::Find(strClass.GetString(), &AParticleSystemGeneric::ms_oClass);
     TDList<PProperty> &rList = const_cast<TDList<PProperty> &>(a_pProperties->m_llProperties);
     TDList<PProperty>::Iterator it = rList.IteratorBegin();
-    TDList<PProperty>::Iterator end = rList.IteratorEnd();
-    while (it != end) {
+    // IteratorEnd isn't const, so the list goes through the property pointer.
+    while (it != const_cast<PProperties *>(a_pProperties)->m_llProperties.IteratorEnd()) {
         if (it->m_oName.m_strName.m_pPtr == lbl_80196C44.m_pPtr) {
             CreateEmitterType(it->m_oValue.GetProperties());
             break;
