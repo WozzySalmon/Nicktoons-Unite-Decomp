@@ -13,7 +13,10 @@ public:
         TFLOAT m_fUnk04;
         TINT m_iUnk04;
     };
-    TFLOAT m_fUnk08;       // 0x8
+    union {                // 0x8
+        TFLOAT m_fUnk08;
+        TINT m_iUnk08;
+    };
     TFLOAT m_fUnk0C;       // 0xC: the escort distance threshold
     TFLOAT m_fUnk10;       // 0x10
     TFLOAT m_fUnk14;       // 0x14
@@ -206,7 +209,10 @@ public:
     TINT *m_piUnk1C;           // 0x1C: a table of ints (AWeaponPhaseShift's
                                // Unk7F1965B0 indexes it by group)
     TUnk8019599CInner *m_pUnk20; // 0x20: AJellyFishSchedule's slot 17 reads its 0x94
-    TUINT8 m_aUnk24[0x4];        // 0x24..0x27
+    union {                // 0x24..0x27: APropWater reads its tuning block here
+        TUINT8 m_aUnk24[0x4];
+        TUnk8019599CInner *m_pUnk24;
+    };
     TUnk8019599CInner *m_pUnk28; // 0x28: the per-player tuning floats (APlayerEntity slots 124/125)
     TUnk8019599CEntry *m_pUnk2C; // 0x2C
     TUnk8019599CInner *m_pUnk30; // 0x30: AWeaponQuarterBackGear reads its float at 4

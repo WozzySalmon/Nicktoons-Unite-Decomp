@@ -13,6 +13,8 @@
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+
 TDEFINE_CLASS(APropWater, AWorldPropStatic, 0x10000, 16);
 
 static const TFLOAT s_fScrollSpeed = 0.3f;
@@ -35,15 +37,25 @@ APropWater::APropWater()
     , m_iUnk15C(1)
     , m_iUnk160(0)
 {
-    TUnk8019599CInner *pSettings = TUnk8019599C::ms_pSingleton->m_pUnk34;
+    TUnk8019599CInner *pSettings = TUnk8019599C::ms_pSingleton->m_pUnk24;
     m_fUnk14C = pSettings->m_fUnk00;
     m_fUnk150 = pSettings->m_fUnk04;
-    m_fUnk110 = pSettings->m_fUnk00;
+    m_iUnk154 = pSettings->m_iUnk08;
     m_fUnk158 = pSettings->m_fUnk0C;
+    m_fUnk110 = m_fUnk14C;
+    for (TINT i = 0; i < 3; i++)
+        m_aRef178[i] = TNULL;
 }
 
 APropWater::~APropWater()
 {
+    for (TINT i = 0; i < 3; i++) {
+        if (m_aRef178[i]) {
+            AModelInstance *pModel = m_aRef178[i].Get();
+            m_aRef178[i] = TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
+    }
 }
 
 void APropWater::Unk7F13B418(const TVector4 &a_rcPosition, const TVector4 &a_rcColour, const TCHAR *a_szName, TINT a_iLevel, TFLOAT a_f1, TINT a_iInfinite, TFLOAT a_f2, TFLOAT a_f3)
@@ -108,7 +120,7 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
         if (m_ucUnkB8 & 0x10) {
             if (m_oUnkD0.m_pUnk2C->Unk7F05C5C4() == 1) {
                 m_oUnk164.Unk7F1F6ED4(a_fDelta);
-                m_oUnkD0.m_pUnk2C->Unk7F05CFAC(0, 0, m_oUnk164.m_fUnkC, m_oUnk164.m_fUnk10);
+                m_oUnkD0.m_pUnk2C->Unk7F05CFAC(0, 0, m_oUnk164.m_fUnk0, m_oUnk164.m_fUnk4);
             }
             for (TINT i = 0; i < 3; i++) {
                 if (m_aRef178[i].Get() && m_aRef178[i].Get()->Unk7F05C5C4() == 1) {
@@ -129,20 +141,14 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
                 m_fUnk114 = m_fUnk118;
                 m_iUnk124 = 2;
             } else {
-                TVector4 v = TVector4::VEC_POSY * (1.0f - m_fUnk114);
-                v = v * m_fUnk128;
-                TVector4 pos = m_vUnk130 + v;
-                Unk7F084118(pos);
+                AWorldPropStatic::Unk7F084118(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
             }
             break;
         }
         case 1: {
             m_fUnk114 += a_fDelta * m_fUnk158;
             if (m_fUnk114 < m_fUnk118) {
-                TVector4 v = TVector4::VEC_POSY * (1.0f - m_fUnk114);
-                v = v * m_fUnk128;
-                TVector4 pos = m_vUnk130 + v;
-                Unk7F084118(pos);
+                AWorldPropStatic::Unk7F084118(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
             } else {
                 m_fUnk114 = m_fUnk118;
                 m_iUnk124 = 2;
@@ -163,11 +169,12 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
 void APropWater::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     AWorldPropStatic::Unk7F0828CC(a_pProperties);
-    m_oUnkD0.m_pUnk2C->Unk7F05C808();
-    m_oUnkD0.m_pUnk2C->Unk7F05CD80(1);
-    m_oUnkD0.m_pUnk2C->Unk7F05C010(1);
-    if (m_oUnkD0.m_pUnk2C->Unk7F05C5C4() == 1)
-        m_oUnkD0.m_pUnk2C->Unk7F05CEC8(0, 0);
+    TUnk7F059C10 *pModel = &m_oUnkD0;
+    pModel->m_pUnk2C->Unk7F05C808();
+    pModel->m_pUnk2C->Unk7F05CD80(1);
+    pModel->m_pUnk2C->Unk7F05C010(1);
+    if (pModel->m_pUnk2C->Unk7F05C5C4() == 1)
+        pModel->m_pUnk2C->Unk7F05CEC8(0, 0);
 
     TFLOAT fDefault = 0.0f;
     TFLOAT fV = fDefault;
@@ -177,16 +184,25 @@ void APropWater::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TPString8 sModel;
     TString8 sName((T2Allocator *)TNULL);
-    for (TINT i = 0; i < 3; i++) {
-        TINT iIndex = i + 2;
+    TINT iIndex = 2;
+    for (TINT i = 0; i < 3; i++, iIndex++) {
         sName.Format("Model%d", iIndex);
-        if (a_pProperties->Unk7F069F8C(sModel, sName) && sModel.GetString8().Length() > 0) {
+        if (a_pProperties->Unk7F069F8C(sModel, sName) && sModel.GetString8().Length() > 0 && !m_aRef178[i]) {
+            m_aRef178[i] = lbl_801958A0->Unk7F05F25C(sModel.GetString8());
+            m_aRef178[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+            m_aRef178[i]->Unk7F05C808();
+            m_aRef178[i]->Unk7F05CD80(1);
+            m_aRef178[i]->Unk7F05C010(1);
+            if (m_aRef178[i]->Unk7F05C5C4() == 1)
+                m_aRef178[i]->Unk7F05CEC8(0, 0);
+            TVector4 v(0.0f, 0.0f, 0.0f, m_fUnk80);
+            m_aRef178[i]->Unk7F05D2F0(v);
         }
-        sName.Format("UVScroll%d_U", iIndex);
         fDefault = 0.0f;
+        fV = 0.0f;
+        sName.Format("UVScroll%d_U", iIndex);
         a_pProperties->Unk7F069C10(fDefault, sName);
         sName.Format("UVScroll%d_V", iIndex);
-        fV = 0.0f;
         a_pProperties->Unk7F069C10(fV, sName);
         m_aUnk184[i].Set(fDefault, fV);
     }
@@ -199,7 +215,7 @@ void APropWater::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069E78(m_fUnk128, "WaterDepth");
     a_pProperties->Unk7F069E98(m_iUnk148, "InfiniteWater");
     m_pUnk20->m_iUnk38 = 0;
-    TVector4 v(m_fUnk80, 0.0f, 0.0f, 0.0f);
+    TVector4 v(0.0f, 0.0f, 0.0f, m_fUnk80);
     m_oUnkD0.m_pUnk2C->Unk7F05D2F0(v);
 }
 
