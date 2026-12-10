@@ -23,14 +23,11 @@ AProjectileGhostRageVortex::AProjectileGhostRageVortex()
     m_aRefUnk40[0] = ((TUnk7F05EF50 *)TUnk801958A0::ms_pSingleton)->Unk7F05F25C(TString8("fx_vortexblowerpart01", 0));
     m_aRefUnk40[1] = ((TUnk7F05EF50 *)TUnk801958A0::ms_pSingleton)->Unk7F05F25C(TString8("fx_vortexblowerpart02", 0));
 
-    AModelInstance **ppModel = (AModelInstance **)m_aRefUnk40;
-    TINT i = 2;
-    do {
-        (*ppModel)->Unk7F05C010(0);
-        (*ppModel)->Unk7F05BBDC(TMatrix44::IDENTITY);
-        (*ppModel)->Unk7F05C808();
-        ppModel++;
-    } while (--i);
+    for (TINT i = 0; i < 2; i++) {
+        m_aRefUnk40[i]->Unk7F05C010(0);
+        m_aRefUnk40[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aRefUnk40[i]->Unk7F05C808();
+    }
 
     TFLOAT *pf = m_afUnk50;
     for (TINT j = 3; j > 0; j--)
@@ -129,20 +126,16 @@ void AProjectileGhostRageVortex::Unk03(TFLOAT a_fDeltaTime)
 
     TMatrix44 oMatrix;
     TVector4 oPosition = m_pUnk4C->m_vTranslation;
-    AModelInstance **ppModel = (AModelInstance **)m_aRefUnk40;
-    TINT i = 2;
-    do {
-        (*ppModel)->Unk7F05C5A0(fScale * 0.7f);
-        (*ppModel)->m_vUnk20.Set(fScale * 1.7f, fScale * 1.7f, fScale * 1.7f, 1.0f);
-        (*ppModel)->Unk7F05BDBC(oMatrix);
+    for (TINT i = 0; i < 2; i++) {
+        m_aRefUnk40[i]->Unk7F05C5A0(fScale * 0.7f);
+        m_aRefUnk40[i]->m_vUnk20.Set(fScale * 1.7f, fScale * 1.7f, fScale * 1.7f, 1.0f);
+        m_aRefUnk40[i]->Unk7F05BDBC(oMatrix);
         oMatrix.Unk7F2932B8(fScale * (a_fDeltaTime * 20.0f));
-        (*ppModel)->Unk7F05BBDC(oMatrix);
-        (*ppModel)->Unk7F05BEC0(oPosition);
-        ppModel++;
-    } while (--i);
+        m_aRefUnk40[i]->Unk7F05BBDC(oMatrix);
+        m_aRefUnk40[i]->Unk7F05BEC0(oPosition);
+    }
     if (m_pUnk48) {
-        TUnk7F2346A0 *pHolder = m_pUnk48->m_pUnkC;
-        pHolder->m_vUnk90 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-        pHolder->m_pUnk0->m_vPosition = oPosition;
+        m_pUnk48->m_pUnkC->m_vUnk90 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+        m_pUnk48->m_pUnkC->m_pUnk0->SetPosition(oPosition);
     }
 }
