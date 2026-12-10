@@ -7,7 +7,7 @@
 #include "toshi/TVector2.h"
 #include "toshi/T2GUITransform.h"
 
-// The font code (in game/Unk7F2ABEBC.cpp): the height of the text in the
+// The font code (in game/T2GUIFont.cpp): the height of the text in the
 // width, and the drawing of it.
 TFLOAT Unk7F2AD2C0(void *a_pFont, void *a_pText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("fn_7F2AD2C0");
 void Unk7F2AD4A8(void *a_pFont, void *a_pText, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight,

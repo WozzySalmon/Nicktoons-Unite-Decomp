@@ -9,7 +9,7 @@
 #include "game/TUnk7F2AE940.h"
 #include "game/TUnk801956C0.h"
 
-// The font code (game/Unk7F2ABEBC.cpp): the height of the text in the width.
+// The font code (game/T2GUIFont.cpp): the height of the text in the width.
 TFLOAT Unk7F2AD2C0(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("fn_7F2AD2C0");
 
 // The longest texts the two lines show: the display is made this big.

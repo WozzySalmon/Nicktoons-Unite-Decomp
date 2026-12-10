@@ -9,7 +9,7 @@
 // array of four 0x18-byte entries allocated with TMalloc.
 
 // One pad's rumble: a list of steps (a time and a motor command each) played
-// in turn on the pad's motor (0x18 bytes, code in game/Unk7F2ABEBC.cpp).
+// in turn on the pad's motor (0x18 bytes, code in game/TUnk7F2ABEBCEntry.cpp).
 class TUnk7F2ABEBCEntry {
 public:
     TUnk7F2ABEBCEntry();

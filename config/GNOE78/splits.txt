@@ -4710,10 +4710,25 @@ toshi/TInputGCInterface.cpp:
 	.rodata     start:0x800B0700 end:0x800B0798
 	.bss        start:0x80133500 end:0x80133530
 
-game/Unk7F2ABEBC.cpp:
-	.vmtext     start:0x7F2ABEBC end:0x7F2AE338
+game/TUnk7F2ABEBCEntry.cpp:
+	.vmtext     start:0x7F2ABEBC end:0x7F2AC190
+	.rodata     start:0x800B0798 end:0x800B07B0
+
+game/TUnkGUIElement.cpp:
+	.vmtext     start:0x7F2AC190 end:0x7F2AD0B0
+	.rodata     start:0x800B07B0 end:0x800B0850
+	.sdata      start:0x801960F0 end:0x801960F4
+
+game/T2GUIFont.cpp:
+	.vmtext     start:0x7F2AD0B0 end:0x7F2ADC30
+	.rodata     start:0x800B0850 end:0x800B0920
+
+game/T2GUIFontManager.cpp:
+	.vmtext     start:0x7F2ADC30 end:0x7F2AE338
 	.ctors      start:0x7F3151D4 end:0x7F3151D8
 	.dtors      start:0x7F315A5C end:0x7F315A60
+	.rodata     start:0x800B0920 end:0x800B0930
+	.bss        start:0x80133530 end:0x80133840
 
 game/Unk7F2AE338.cpp:
 	.vmtext     start:0x7F2AE338 end:0x7F2AE5C0

@@ -15,7 +15,7 @@
 // children are a list whose root is at 0x24.
 // A node of a GUI list (OpenBarnyard's T2GUIElementNode, without the virtual
 // destructor): the element's first 8 bytes, and the root of its children at
-// 0x24. Code in game/Unk7F2ABEBC.cpp.
+// 0x24. Code in game/TUnkGUIElement.cpp.
 class TUnkGUIElementNode {
 public:
     TUnkGUIElementNode();
@@ -75,7 +75,7 @@ public:
     // The colour at 0x3C as 0 to 1 floats, and the same with one part
     // replaced (game/Unk7F202744.cpp).
     // OpenBarnyard's T2GUIElement::GetTransform.
-    T2GUITransform &GetTransform() { return m_oTransform; }
+    T2GUITransform &GetTransform() TSTRIPPED;
     void GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA);
     void SetAlpha(TFLOAT a_fAlpha);
     TFLOAT GetAlpha();
@@ -115,7 +115,13 @@ public:
     virtual void SetFocus(TBOOL a_bFocused);
     // IsPointInside (fn_7F2ACFD4): tells if the point (two floats) is inside.
     virtual TBOOL Unk10(const TFLOAT *a_pfPoint);
+
+    // A stand-in for a function the original linker removed: its 0.5f is
+    // the last constant in TUnkGUIElement.cpp's .rodata.
+    static TFLOAT UnkStripped() TSTRIPPED;
 };
+
+inline T2GUITransform &TUnkGUIElement::GetTransform() { return m_oTransform; }
 
 inline void TUnkGUIElement::Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {

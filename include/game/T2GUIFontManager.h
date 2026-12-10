@@ -34,7 +34,7 @@ struct T2GUIFontRef {
 };
 
 // The fonts of the GUI (OpenBarnyard's T2GUIFontManager): one font file at a
-// time, up to 16 fonts. Code in game/Unk7F2ABEBC.cpp.
+// time, up to 16 fonts. Code in game/T2GUIFontManager.cpp.
 class T2GUIFontManager {
 public:
     static TBOOL Open(const TCHAR *a_szFileName);
