@@ -1583,9 +1583,7 @@ TVector4 APlayerEntity::Unk7F0847A8()
     if (m_iUnk344 == 1) {
         return m_vUnk370;
     }
-    TVector4 vResult = m_vTranslation;
-    vResult.y -= m_vUnk70.y;
-    return vResult;
+    return ANTWorldEntity::Unk7F0847A8();
 }
 
 TBOOL APlayerEntity::Unk7F0A0C94(TINT a_iCost)
@@ -2370,10 +2368,9 @@ inline TBOOL TUnk7F0A7938::Unk1(ANTWorldEntity *a_pEntity)
     TBOOL bResult;
     if (m_pPlayer != a_pEntity) {
         bResult = 0;
-        TClass *pInteractable = &APropInteractable::ms_oClass;
-        TClass *pDoor = &APropDoor::ms_oClass;
-        if (a_pEntity->Unk7F08469C() != 0 || a_pEntity->GetClass()->IsA(pInteractable) || a_pEntity->Unk7F0846AC() != 0 ||
-            a_pEntity->Unk7F0846BC() != 0 || a_pEntity->Unk7F0846B4() != 0 || a_pEntity->GetClass()->IsA(pDoor)) {
+        if (a_pEntity->Unk7F08469C() != 0 || a_pEntity->IsA(&APropInteractable::ms_oClass) ||
+            a_pEntity->Unk7F0846AC() != 0 || a_pEntity->Unk7F0846BC() != 0 || a_pEntity->Unk7F0846B4() != 0 ||
+            a_pEntity->IsA(&APropDoor::ms_oClass)) {
             bResult = 1;
         }
     } else {

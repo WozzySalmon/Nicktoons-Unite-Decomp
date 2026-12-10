@@ -344,7 +344,8 @@ inline void ANTWorldEntity::SetUnkCC(TINT a_iDetail)
 // emits them last, in this order.
 inline TVector4 ANTWorldEntity::Unk7F0847A8()
 {
-    TVector4 vCentre = m_vTranslation;
+    TVector4 vCentre;
+    vCentre = m_vTranslation;
     vCentre.y -= m_vUnk70.y;
     return vCentre;
 }
