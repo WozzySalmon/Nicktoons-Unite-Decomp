@@ -56,14 +56,11 @@ void AProjectileGhostRageVortex::Unk10(ANTWorldEntity *a_pEntity, TFLOAT a_f1, T
     m_afUnk50[2] = a_f3;
     Unk11(0);
 
-    AModelInstance **ppModel = (AModelInstance **)m_aRefUnk40;
-    TINT i = 2;
-    do {
-        (*ppModel)->Unk7F05C5A0(0.0f);
-        (*ppModel)->Unk7F05C010(1);
-        (*ppModel)->Unk7F05BEC0(m_pUnk4C->m_vTranslation);
-        ppModel++;
-    } while (--i);
+    for (TINT i = 0; i < 2; i++) {
+        m_aRefUnk40[i]->Unk7F05C5A0(0.0f);
+        m_aRefUnk40[i]->Unk7F05C010(1);
+        m_aRefUnk40[i]->Unk7F05BEC0(m_pUnk4C->m_vTranslation);
+    }
 
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196E40, m_vUnk10, TVector4::VEC_POSX, 1);
