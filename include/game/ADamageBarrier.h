@@ -33,10 +33,16 @@ public:
     void Unk7F15E184(TINT a_iUnk);
     void Unk7F15E1E4();
 
+    // Stand-in for the empty string the original's .rodata keeps just after
+    // "bad_alloc": the function that used it was removed by the linker.
+    const TCHAR *UnkStripped() TSTRIPPED;
+
     TINT m_iUnkD0;                  // 0xD0: enabled state
     TRef<AModelInstance> m_pModel;  // 0xD4: reference-counted model
     TUINT8 m_aUnkD8[0x8];           // 0xD8..0xDF
 };
+
+inline const TCHAR *ADamageBarrier::UnkStripped() { return ""; }
 
 // The entity-search callback used by Unk7F15E1E4. Its vtable is the table at
 // 0x80086D10; it skips the barrier itself and accepts character entities.

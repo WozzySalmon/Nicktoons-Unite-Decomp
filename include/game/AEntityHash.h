@@ -4,7 +4,8 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TVector3.h"
-#include "game/ANTEntityManager.h"
+class ANTEntityManager;
+class ANTWorldEntity;
 
 
 class AEntityHashRef;

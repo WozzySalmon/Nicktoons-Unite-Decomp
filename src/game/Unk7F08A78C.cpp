@@ -10,6 +10,7 @@ const char *Unk7F08A78CStripped() TSTRIPPED;
 const char *Unk7F08A78CStripped() { return ""; }
 
 #include "game/TUnk7F08A78C.h"
+#include "game/ANTEntityManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AEnemy.h"
 #include "game/AJellyFishHarvester.h"
