@@ -748,9 +748,9 @@ void TUnk7F2B45F4::Unk7F2B5278()
 {
     TUINT16 aLocal[0x1000];
     TUINT8 *pSrc = m_pData;
-    TUINT16 *pDst = (TUINT16 *)pSrc;
     TUINT uiH = m_auiSize98[1];
     TUINT uiW = m_auiSize98[0];
+    TUINT16 *pDst = (TUINT16 *)pSrc;
 
     for (TINT iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
         for (TUINT uiRow = 0; uiRow < uiH; uiRow += 4) {
@@ -778,9 +778,9 @@ void TUnk7F2B45F4::Unk7F2B5388()
 {
     TUINT16 aLocal[0x2000];
     TUINT8 *pSrc = m_pData;
-    TUINT16 *pDst = (TUINT16 *)pSrc;
     TUINT uiH = m_auiSize98[1];
     TUINT uiW = m_auiSize98[0];
+    TUINT16 *pDst = (TUINT16 *)pSrc;
 
     for (TINT iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
         for (TUINT uiRow = 0; uiRow < uiH; uiRow += 4) {
