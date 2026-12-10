@@ -134,40 +134,49 @@ TBOOL APropCurvePlatform::Unk91(TVector4 a_vPos0, TVector4 a_vPos1, TVector4 a_v
 {
     TFLOAT fScale = 0.8f;
     TVector4 v1 = a_vPos1 - a_vPos0;
-    v1.Multiply(fScale);
+    v1 *= fScale;
     TVector4 v2 = a_vPos2 - a_vPos1;
-    v2.Multiply(fScale);
-    Unk7F28FEE8(a_rOut, a_vPos0, v1, v2, a_vPos2, a_fDeltaTime);
+    v2 *= fScale;
+    Unk7F28FEE8(a_rOut, a_vPos0, v1, a_vPos2, v2, a_fDeltaTime);
 
-    if (a_vPos2.x <= a_vPos0.x) {
-        if (a_rOut.x <= a_vPos2.x)
-            a_rOut.x = a_vPos2.x;
-        m_iUnk1D4 = 1;
-    } else {
-        if (a_rOut.x >= a_vPos2.x) {
+    if (!(a_vPos2.x <= a_vPos0.x)) {
+        if (!(a_rOut.x < a_vPos2.x)) {
             a_rOut.x = a_vPos2.x;
             m_iUnk1D4 = 1;
         }
-    }
-    if (a_vPos2.y <= a_vPos0.y) {
-        if (a_rOut.y <= a_vPos2.y)
-            a_rOut.y = a_vPos2.y;
-        m_iUnk1D8 = 1;
+    } else if (!(a_vPos2.x >= a_vPos0.x)) {
+        if (!(a_rOut.x > a_vPos2.x)) {
+            a_rOut.x = a_vPos2.x;
+            m_iUnk1D4 = 1;
+        }
     } else {
-        if (a_rOut.y >= a_vPos2.y) {
+        m_iUnk1D4 = 1;
+    }
+    if (!(a_vPos2.y <= a_vPos0.y)) {
+        if (!(a_rOut.y < a_vPos2.y)) {
             a_rOut.y = a_vPos2.y;
             m_iUnk1D8 = 1;
         }
-    }
-    if (a_vPos2.z <= a_vPos0.z) {
-        if (a_rOut.z <= a_vPos2.z)
-            a_rOut.z = a_vPos2.z;
-        m_iUnk1DC = 1;
+    } else if (!(a_vPos2.y >= a_vPos0.y)) {
+        if (!(a_rOut.y > a_vPos2.y)) {
+            a_rOut.y = a_vPos2.y;
+            m_iUnk1D8 = 1;
+        }
     } else {
-        if (a_rOut.z >= a_vPos2.z) {
+        m_iUnk1D8 = 1;
+    }
+    if (!(a_vPos2.z <= a_vPos0.z)) {
+        if (!(a_rOut.z < a_vPos2.z)) {
             a_rOut.z = a_vPos2.z;
             m_iUnk1DC = 1;
         }
+    } else if (!(a_vPos2.z >= a_vPos0.z)) {
+        if (!(a_rOut.z > a_vPos2.z)) {
+            a_rOut.z = a_vPos2.z;
+            m_iUnk1DC = 1;
+        }
+    } else {
+        m_iUnk1DC = 1;
     }
 
     if (m_iUnk1D4 == 1 && m_iUnk1D8 == 1 && m_iUnk1DC == 1) {
