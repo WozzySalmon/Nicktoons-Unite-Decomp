@@ -424,7 +424,7 @@ TUnk7F01D9B8::TUnk7F01D9B8(void *a_pUnk)
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xE8);
     oRecord.m_p04 = "Sandy";
     SetRecord(this, oRecord);
-    TUnk7F016E88Rect oRect;
+    TUnk7F016E88Rect oRect(0, 0, 0, 0);
     oRect.m_iX = (TINT)pUnk->m_pUnk00;
     oRect.m_iY = (TINT)pUnk->m_pUnk04;
     oRect.m_iWidth = (TINT)pUnk->m_pUnk18;
@@ -484,7 +484,7 @@ TUnk7F01F154::TUnk7F01F154(void *a_pUnk)
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xE9);
     oRecord.m_p04 = "Walker";
     SetRecord(this, oRecord);
-    TUnk7F016E88Rect oRect;
+    TUnk7F016E88Rect oRect(0, 0, 0, 0);
     oRect.m_iX = (TINT)pUnk->m_pUnk00;
     oRect.m_iY = (TINT)pUnk->m_pUnk04;
     oRect.m_iWidth = (TINT)pUnk->m_pUnk18;
@@ -521,7 +521,7 @@ inline void ACamera::RotateAroundRight(TFLOAT a_fRotation, TFLOAT a_fLimit)
     vAxis.Normalise();
     oQuat.SetRotation(vAxis.AsVector3(), a_fRotation);
     TQuaternion::RotateVector(vDir, oQuat, vDir);
-    TFLOAT fDot = vDir.Unk7F299154(s_oCameraDirection);
+    TFLOAT fDot = TVector4::DotProduct3(vDir, s_oCameraDirection);
     TFLOAT fLimit = 1.0f - a_fLimit;
     if (!(fDot <= fLimit)) {
         oQuat.SetRotation(vAxis.AsVector3(), -Unk7F311134(fLimit));
