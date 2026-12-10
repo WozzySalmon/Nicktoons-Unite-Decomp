@@ -117,6 +117,22 @@ static inline TKeyframeLibraryManager *GetLibraryManager()
     return &TRenderInterface::GetSingleton()->m_oKeyframeLibraryManager;
 }
 
+// Finds a library by its C string name, converting it to a TString8 key
+// for each comparison.
+static inline AKeyFrameLibraryManager::LibraryMap::Iterator FindLibrary(AKeyFrameLibraryManager::LibraryMap &a_rLibraries, const TCHAR *const &a_szKey)
+{
+    AKeyFrameLibraryManager::LibraryMap::Node *pNode = static_cast<AKeyFrameLibraryManager::LibraryMap::Node *>(a_rLibraries.m_oRoot.m_pLeft);
+    while (pNode != &T2GenericRedBlackTree::ms_oNil) {
+        TINT iCmp = Unk7F0534E4Comparator::Compare(pNode->m_Value.m_First, a_szKey);
+        if (iCmp == 0) {
+            AKeyFrameLibraryManager::LibraryMap::Iterator it(pNode);
+            return it;
+        }
+        pNode = static_cast<AKeyFrameLibraryManager::LibraryMap::Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
+    }
+    return static_cast<AKeyFrameLibraryManager::LibraryMap::Node *>(&a_rLibraries.m_oRoot);
+}
+
 AKeyFrameLibraryManager::AKeyFrameLibraryManager()
     : m_oLibraries(&lbl_80197624)
 {
@@ -133,68 +149,44 @@ TBOOL AKeyFrameLibraryManager::LoadLibrary(const TCHAR *a_szName, TTRB *a_pTRB)
 {
     TMutexLock oLock(&m_oMutex);
 
-    TString8 oName(a_szName, TNULL);
-    LibraryMap::Node *pNode = static_cast<LibraryMap::Node *>(m_oLibraries.m_oRoot.m_pLeft);
-    LibraryMap::Node *pFound = static_cast<LibraryMap::Node *>(&m_oLibraries.m_oRoot);
-    if (pNode != &T2GenericRedBlackTree::ms_oNil) {
-        for (;;) {
-            TINT iCmp = pNode->m_Value.m_First.Compare(oName, -1);
-            if (iCmp == 0) {
-                pFound = pNode;
-                break;
-            }
-            pNode = static_cast<LibraryMap::Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
-            if (pNode == &T2GenericRedBlackTree::ms_oNil)
-                break;
-        }
+    {
+        LibraryMap::Iterator it = FindLibrary(m_oLibraries, a_szName);
+        LibraryMap::Iterator oEnd = m_oLibraries.End();
+        if (it != oEnd)
+            return TTRUE;
     }
-    LibraryMap::Iterator it(pFound);
-    LibraryMap::Iterator oEnd = m_oLibraries.End();
-    if (it != oEnd)
-        return TTRUE;
 
+    TRenderInterface *pRenderInterface = TRenderInterface::GetSingleton();
     TString8 sPath;
     sPath.Format("%s.tkl", a_szName);
-    TKeyframeLibrary *pLibrary = GetLibraryManager()->LoadLibrary(sPath.m_pBuffer);
-    if (pLibrary == TNULL)
-        return TFALSE;
-
-    m_oLibraries.Insert(TString8(a_szName, TNULL), pLibrary);
-    return TTRUE;
+    TKeyframeLibrary *pLibrary = pRenderInterface->m_oKeyframeLibraryManager.LoadLibrary(sPath.m_pBuffer);
+    if (pLibrary != TNULL) {
+        m_oLibraries.Insert(TString8(a_szName, TNULL), pLibrary);
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
 TBOOL AKeyFrameLibraryManager::LoadLibrary(TFile *a_pFile, const TCHAR *a_szName)
 {
     TMutexLock oLock(&m_oMutex);
 
-    TString8 oName(a_szName, TNULL);
-    LibraryMap::Node *pNode = static_cast<LibraryMap::Node *>(m_oLibraries.m_oRoot.m_pLeft);
-    LibraryMap::Node *pFound = static_cast<LibraryMap::Node *>(&m_oLibraries.m_oRoot);
-    if (pNode != &T2GenericRedBlackTree::ms_oNil) {
-        for (;;) {
-            TINT iCmp = pNode->m_Value.m_First.Compare(oName, -1);
-            if (iCmp == 0) {
-                pFound = pNode;
-                break;
-            }
-            pNode = static_cast<LibraryMap::Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
-            if (pNode == &T2GenericRedBlackTree::ms_oNil)
-                break;
-        }
+    {
+        LibraryMap::Iterator it = FindLibrary(m_oLibraries, a_szName);
+        LibraryMap::Iterator oEnd = m_oLibraries.End();
+        if (it != oEnd)
+            return TTRUE;
     }
-    LibraryMap::Iterator it(pFound);
-    LibraryMap::Iterator oEnd = m_oLibraries.End();
-    if (it != oEnd)
-        return TTRUE;
 
+    TRenderInterface *pRenderInterface = TRenderInterface::GetSingleton();
     TString8 sPath;
     sPath.Format("%s.tkl", a_szName);
-    TKeyframeLibrary *pLibrary = GetLibraryManager()->LoadLibrary(a_pFile);
-    if (pLibrary == TNULL)
-        return TFALSE;
-
-    m_oLibraries.Insert(TString8(a_szName, TNULL), pLibrary);
-    return TTRUE;
+    TKeyframeLibrary *pLibrary = pRenderInterface->m_oKeyframeLibraryManager.LoadLibrary(a_pFile);
+    if (pLibrary != TNULL) {
+        m_oLibraries.Insert(TString8(a_szName, TNULL), pLibrary);
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
 TBOOL AKeyFrameLibraryManager::UnrefLibrary(const TCHAR *a_szName)
