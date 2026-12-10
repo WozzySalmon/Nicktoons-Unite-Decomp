@@ -270,10 +270,8 @@ TSTRIPPED TFLOAT APropWater::UnkStripped()
 
 void APropWater::Unk7F084118(const TVector4 &a_rcPosition)
 {
-    TVector4 v = TVector4::VEC_NEGY * (m_fUnk128 * ((TFLOAT)(3 - m_iUnk120) * 0.33333334f));
-    TVector4 pos = a_rcPosition + v;
-    m_vUnk130 = pos;
-    AWorldPropStatic::Unk7F084118(pos);
+    m_vUnk130 = a_rcPosition + (TVector4::VEC_NEGY * (m_fUnk128 * ((TFLOAT)(3 - m_iUnk120) * 0.33333334f)));
+    AWorldPropStatic::Unk7F084118(a_rcPosition);
 }
 
 void APropWater::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
