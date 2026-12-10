@@ -25,10 +25,9 @@ extern TPString8 g_strInitAlpha __asm__("lbl_80196CA4");
 
 TDEFINE_CLASS(AParticleAlpha, AParticleAffector, 0x10000, 4);
 
-// One instruction differs: the original reads the low byte of iAlpha for
-// m_uiInitAlpha straight from the stack (lbz r0, 0xb(r1)); here GCC reads
-// it through the copy of &iAlpha it keeps in r4 for the next call
-// (lbz r0, 0x3(r4)). See docs/prodg_notes.md for what was tried.
+// The masked copy into a TINT first is what the original does: its low
+// byte is read straight from the stack (lbz r0, 0xb(r1)), not through
+// the copy of &iAlpha GCC keeps in r4 for the next call.
 void AParticleAlpha::Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     AParticleAffector::Create(a_pProperties, a_pEmitterType);
@@ -40,7 +39,8 @@ void AParticleAlpha::Create(const PProperties *a_pProperties, AParticleEmitterTy
     else
         iAlpha = TFLOAT(iAlpha);
 
-    m_uiInitAlpha = iAlpha;
+    TINT iInitAlpha = iAlpha & 0xFF;
+    m_uiInitAlpha = iInitAlpha;
 
     a_pProperties->GetRequiredPropertyValue(iAlpha, g_strAlpha);
     m_uiAlpha = iAlpha = TFLOAT(iAlpha);
