@@ -108,18 +108,20 @@ void AGhostRatSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             Unk7F1C1A70(a_fDeltaTime);
         }
         return;
-    case 0x0F:
-        if (m_pUnk18->Unk7F0E8424() != 0.0f) {
-            AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
-            return;
-        }
-        m_fUnk58 -= a_fDeltaTime;
-        if (m_fUnk58 > 0.0f)
-            return;
     case 0x6C:
     case 0x6D:
     case 0x6E:
         Unk7F1C0C58(a_iUnk, TFALSE);
+        return;
+    case 0x0F:
+        if (m_pUnk18->Unk7F0E8424() == 0.0f) {
+            m_fUnk58 -= a_fDeltaTime;
+            if (m_fUnk58 > 0.0f)
+                return;
+            Unk7F1C0C58(a_iUnk, TFALSE);
+            return;
+        }
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         return;
     default:
         AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
