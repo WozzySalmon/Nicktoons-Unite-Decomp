@@ -15,6 +15,7 @@
 #include "toshi/TRef.h"
 
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern const TFLOAT lbl_801984D0;
 
 TDEFINE_CLASS(APropPortal, AWorldPropAnimated, 0x10000, 16);
 
@@ -58,9 +59,10 @@ void APropPortal::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     Unk7F0827A0();
 
     TFLOAT fScale = 1.0f;
-    if (a_pProperties->Unk7F069C10(fScale, "Scale") && fScale != 1.0f) {
+    a_pProperties->Unk7F069C10(fScale, "Scale");
+    if (fScale != 1.0f) {
         {
-            TRef<AModelInstance> ref(m_pAnimD0->GetModelInstance());
+            TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
             ref->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
         }
         if (m_refUnk18C.Get())
@@ -69,15 +71,15 @@ void APropPortal::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TPString8 strType;
     if (a_pProperties->Unk7F069F8C(strType, "Type")) {
-        if (TStringManager::String8CompareNoCase("ghost", strType.GetString8()) == 0) {
+        if (TStringManager::String8CompareNoCase("ghost", *(const TString8 *)strType) == 0) {
             m_iUnk174 = 1;
             {
-                TRef<AModelInstance> ref(m_pAnimD0->GetModelInstance());
+                TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
                 ref->Unk7F05D9BC(1, 0.0f);
             }
             if (m_refUnk18C.Get())
                 m_refUnk18C->Unk7F05C010(0);
-        } else if (TStringManager::String8CompareNoCase("reality", strType.GetString8()) == 0) {
+        } else if (TStringManager::String8CompareNoCase("reality", *(const TString8 *)strType) == 0) {
             m_iUnk174 = 0;
         }
     }
@@ -90,34 +92,26 @@ void APropPortal::Unk7F084654()
     ANTWorldEntityAnimated::Unk7F084654();
 
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelInstance());
-        TMatrix44 m = Unk7F083F24();
-        ref->Unk7F05BBDC(m);
+        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        ref->Unk7F05BBDC(Unk7F083F24());
+    }
+    if (m_iUnk174 == 1) {
+        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        ref->Unk7F05CEC8(0, 1);
+    } else {
+        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        ref->Unk7F05CEC8(0, 0);
     }
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelInstance());
-        TINT iGhost;
-        if (m_iUnk174 == 1) {
-            ref = m_pAnimD0->GetModelInstance();
-            iGhost = 1;
-        } else {
-            ref = m_pAnimD0->GetModelInstance();
-            iGhost = 0;
-        }
-        ref->Unk7F05CEC8(0, iGhost);
-    }
-    {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->Unk7F05C808();
     }
     {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->Unk7F05CD80(1);
     }
-    if (m_refUnk18C.Get()) {
-        TMatrix44 m2 = Unk7F083F24();
-        m_refUnk18C->Unk7F05BBDC(m2);
-    }
+    if (m_refUnk18C.Get())
+        m_refUnk18C->Unk7F05BBDC(Unk7F083F24());
     Unk7F08461C(1);
 }
 
@@ -127,23 +121,17 @@ void APropPortal::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     m_fUnk170 += a_fDeltaTime;
     if (m_ucUnkB8 & 0x10) {
-        TUnk7F1F6E64 *pEffect = &m_oUnk178;
-        pEffect->Unk7F1F6ED4(a_fDeltaTime);
-        {
-            TRef<AModelInstance> ref(m_pAnimD0->GetModelInstance());
-            TINT iGhost;
-            if (m_iUnk174 == 1) {
-                ref = m_pAnimD0->GetModelInstance();
-                iGhost = 1;
-            } else {
-                ref = m_pAnimD0->GetModelInstance();
-                iGhost = 0;
-            }
-            ref->Unk7F05CFAC(0, iGhost, pEffect->m_fUnkC, pEffect->m_fUnkC);
+        m_oUnk178.Unk7F1F6ED4(a_fDeltaTime);
+        if (m_iUnk174 == 1) {
+            TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+            ref->Unk7F05CFAC(0, 1, m_oUnk178.GetUnk0(), m_oUnk178.GetUnk4());
+        } else {
+            TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+            ref->Unk7F05CFAC(0, 0, m_oUnk178.GetUnk0(), m_oUnk178.GetUnk4());
         }
         if (m_refUnk18C.Get()) {
             TMatrix44 m = Unk7F083F24();
-            m.Unk7F293358(-m_fUnk170 * 6.2831855f * 0.25f);
+            m.Unk7F293358(-m_fUnk170 * lbl_801984D0 * 0.25f);
             m_refUnk18C->Unk7F05BBDC(m);
         }
     }
@@ -197,8 +185,10 @@ void APropPortal::Unk7F08461C(TINT a_iUnk)
 
 void APropPortal::Unk7F1336C4(TFLOAT a_fScale)
 {
-    TRef<AModelInstance> ref(m_pAnimD0->GetModelInstance());
-    ref->m_vUnk20.Set(a_fScale, a_fScale, a_fScale, 1.0f);
+    {
+        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        ref->m_vUnk20.Set(a_fScale, a_fScale, a_fScale, 1.0f);
+    }
     if (m_refUnk18C.Get())
         m_refUnk18C->m_vUnk20.Set(a_fScale, a_fScale, a_fScale, 1.0f);
 }
