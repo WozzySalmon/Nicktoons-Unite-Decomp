@@ -620,7 +620,7 @@ void ACalamitous::Unk7F115194()
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->Unk7F05C25C(m_aiUnk420[m_iUnk41C], oMatrix);
     }
-    m_vecUnk440 = oMatrix.GetTranslation();
+    oMatrix.GetTranslation(m_vecUnk440);
     Unk7F084118(m_vecUnk440);
 }
 
