@@ -119,15 +119,6 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
     vDirection.Normalise();
 
     TUnk7F063540Hits oHits;
-    oHits.m_iCount = 0;
-    for (TINT i = 0; i < 0x100; i++) {
-        TUnk7F0649Hit *pHit = &oHits.m_aHits[i];
-        pHit->m_iUnk0 = 0;
-        pHit->m_iUnk4 = -1;
-        pHit->m_iUnk8 = -1;
-        pHit->m_fUnkC = -1.0f;
-        pHit->m_iUnk10 = 0;
-    }
     if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rStart, vDirection, fLength, &oHits,
                                                  m_pOwner != TNULL ? m_pOwner->m_pUnk20 : TNULL,
                                                  TNULL, 0, -0x93, 0x27) != TNULL) {
@@ -247,15 +238,6 @@ void TUnk7F1DB3D8::Unk7F1DC20C(TVector4 a_vTarget)
     if (m_pOwner != TNULL)
         pFilter = m_pOwner->m_pUnk20;
     TUnk7F063540Hits oHits;
-    oHits.m_iCount = 0;
-    for (TINT i = 0; i < 0x100; i++) {
-        TUnk7F0649Hit *pHit = &oHits.m_aHits[i];
-        pHit->m_iUnk0 = 0;
-        pHit->m_iUnk4 = -1;
-        pHit->m_iUnk8 = -1;
-        pHit->m_fUnkC = -1.0f;
-        pHit->m_iUnk10 = 0;
-    }
     TUnk7F063540WaterBombResult *pHitA = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
         a_vTarget, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;

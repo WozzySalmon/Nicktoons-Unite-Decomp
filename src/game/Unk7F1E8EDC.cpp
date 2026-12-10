@@ -73,15 +73,6 @@ void TUnk7F1E8F14::Unk7F1E90B8(const TVector4 &a_rcPosition)
     TFLOAT fAlpha = 0.0f;
     TUnk7F063540Hits oHits;
     TFLOAT fDistance = m_fRange;
-    oHits.m_iCount = 0;
-    for (TINT j = 0; j < 0x100; j++) {
-        TUnk7F0649Hit *pHitData = &oHits.m_aHits[j];
-        pHitData->m_iUnk0 = 0;
-        pHitData->m_iUnk4 = -1;
-        pHitData->m_iUnk8 = -1;
-        pHitData->m_fUnkC = -1.0f;
-        pHitData->m_iUnk10 = 0;
-    }
     TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
         a_rcPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27);
     if (pHit != TNULL) {

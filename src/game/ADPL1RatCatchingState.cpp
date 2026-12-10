@@ -620,15 +620,6 @@ void TUnk7F1FFB9C::Unk7F1FFE94()
 
         TFLOAT fDistance = 50.0f;
         TUnk7F063540Hits oHits;
-        oHits.m_iCount = 0;
-        TUnk7F0649Hit *pRecord = oHits.m_aHits;
-        for (TINT j = 0x100; j != 0; j--, pRecord++) {
-            pRecord->m_iUnk0 = 0;
-            pRecord->m_iUnk4 = -1;
-            pRecord->m_iUnk8 = -1;
-            pRecord->m_fUnkC = -1.0f;
-            pRecord->m_iUnk10 = 0;
-        }
         if (TUnk801958E8::ms_pSingleton->Unk7F063540(vPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27) &&
             oHits.Begin() != oHits.End()) {
             vPosition = vPosition + TVector4::VEC_POSY * fDistance;

@@ -280,18 +280,8 @@ void AWeaponCleftBoyWonder::Unk7F18E538()
 
 void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rOut)
 {
-    TUnk7F063540Hits oHits;
-    oHits.m_iCount = 0;
     TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
-    TUnk7F0649Hit *pHit = oHits.m_aHits;
-    for (TINT i = 0; i < 0x100; i++) {
-        pHit->m_iUnk0 = 0;
-        pHit->m_iUnk4 = -1;
-        pHit->m_iUnk8 = -1;
-        pHit->m_fUnkC = -1.0f;
-        pHit->m_iUnk10 = 0;
-        pHit++;
-    }
+    TUnk7F063540Hits oHits;
     TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance, &oHits,
                                                                        TNULL, TNULL, 0xA, -0xB1, 0x27);
     if (pResult && (TUINT)(pResult->m_iUnk3C - 1) <= 1 && !(fDistance < 0.0f)) {
@@ -308,7 +298,7 @@ void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rO
 
     oHits.m_iCount = 0;
     TFLOAT fDistance2 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
-    pHit = oHits.m_aHits;
+    TUnk7F0649Hit *pHit = oHits.m_aHits;
     for (TINT i = 0; i < 0x100; i++) {
         pHit->m_iUnk0 = 0;
         pHit->m_iUnk4 = -1;

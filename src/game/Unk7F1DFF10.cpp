@@ -71,15 +71,6 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     TVector4 vNormal = TVector4::VEC_NEGY;
     TUnk7F063540Hits oHits;
     TFLOAT fDistance = 3.0f;
-    oHits.m_iCount = 0;
-    for (TINT j = 0; j < 0x100; j++) {
-        TUnk7F0649Hit *pHitData = &oHits.m_aHits[j];
-        pHitData->m_iUnk0 = 0;
-        pHitData->m_iUnk4 = -1;
-        pHitData->m_iUnk8 = -1;
-        pHitData->m_fUnkC = -1.0f;
-        pHitData->m_iUnk10 = 0;
-    }
     TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
         vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)a_pEntity)->m_pUnk20, TNULL, 1, -0xB1, 0x27);
     if (pHit != TNULL) {

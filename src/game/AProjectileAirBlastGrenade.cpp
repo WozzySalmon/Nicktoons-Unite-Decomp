@@ -148,22 +148,12 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
 
     TINT iFlags = m_iUnkC8 == 100 ? 0x42 : 0xC1;
     TUnk7F063540Hits oHits;
-    oHits.m_iCount = TNULL;
-    TUnk7F0649Hit *p = oHits.m_aHits;
-    for (TINT i = 256; i != 0; --i, ++p) {
-        p->m_iUnk0 = 0;
-        p->m_iUnk4 = -1;
-        p->m_iUnk8 = -1;
-        p->m_fUnkC = -1.0f;
-        p->m_iUnk10 = 0;
-    }
-    TUnk7F063540Hits *pHits = &oHits;
 
     TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-        vPrev, vDelta, fDistance, pHits, m_pUnk48->m_pUnk20, TNULL, 0x28, iFlags, lbl_80198068);
+        vPrev, vDelta, fDistance, &oHits, m_pUnk48->m_pUnk20, TNULL, 0x28, iFlags, lbl_80198068);
     if (pHit != TNULL) {
-        TUnk7F063540HitsIterator oCur = pHits->Begin();
-        if (oCur != pHits->End()) {
+        TUnk7F063540HitsIterator oCur = oHits.Begin();
+        if (oCur != oHits.End()) {
             TVector4 vHit = vPrev + vDelta * fDistance;
             TVector4 vNormal;
             if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
@@ -173,9 +163,9 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
                     vNormal = TVector4::VEC_POSY;
                 }
             } else {
-                while (oCur != pHits->End() && oCur->m_iUnk0 == 0)
+                while (oCur != oHits.End() && oCur->m_iUnk0 == 0)
                     ++oCur;
-                if (oCur == pHits->End())
+                if (oCur == oHits.End())
                     vNormal = TVector4::VEC_NEGY;
                 else
                     vNormal = Unk7F067D3C(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);

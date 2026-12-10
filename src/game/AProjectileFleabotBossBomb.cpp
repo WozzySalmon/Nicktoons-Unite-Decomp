@@ -193,16 +193,6 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
         // mask depends on the owner): a literal loads in a different order.
         TINT iMask = -0x93;
         TUnk7F063540Hits oHits;
-        oHits.m_iCount = 0;
-        TUnk7F0649Hit *pHit = oHits.m_aHits;
-        for (TINT i = 0; i < 0x100; i++) {
-            pHit->m_iUnk0 = 0;
-            pHit->m_iUnk4 = -1;
-            pHit->m_iUnk8 = -1;
-            pHit->m_fUnkC = -1.0f;
-            pHit->m_iUnk10 = 0;
-            pHit++;
-        }
 
         TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);

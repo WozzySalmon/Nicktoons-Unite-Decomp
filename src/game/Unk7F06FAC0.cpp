@@ -1197,15 +1197,6 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
         itNode->m_iUnk10 = 0;
 
     TUnk7F063540Hits oHits;
-    oHits.m_iCount = 0;
-    for (TINT i = 0; i < 0x100; i++) {
-        TUnk7F0649Hit *pHit = &oHits.m_aHits[i];
-        pHit->m_iUnk0 = 0;
-        pHit->m_iUnk4 = -1;
-        pHit->m_iUnk8 = -1;
-        pHit->m_fUnkC = -1.0f;
-        pHit->m_iUnk10 = 0;
-    }
     TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
     TFLOAT fRange = TMath::Max(1.0f, TVector4::Distance(m_vUnk190, m_vUnk1A0));
     TFLOAT fFade = 1.0f;

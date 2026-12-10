@@ -113,14 +113,6 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
     if (!(lbl_801984F0 >= fDistance)) {
         TUnk7F0649Hit aHits[0x100];
-        for (TINT i = 0; i < 0x100; i++) {
-            TUnk7F0649Hit *pHit = &aHits[i];
-            pHit->m_iUnk0 = 0;
-            pHit->m_iUnk4 = -1;
-            pHit->m_iUnk8 = -1;
-            pHit->m_fUnkC = -1.0f;
-            pHit->m_iUnk10 = 0;
-        }
 
         TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             oPrevious, oDirection, fDistance, aHits, m_pUnk50->m_pUnk20,

@@ -191,15 +191,6 @@ void AMiniFleabot::Unk7F0FB6CC(TFLOAT a_fDeltaTime)
     TVector4 vStart = Unk7F0847A8() - Unk7F084050() * 0.3f;
 
     TUnk7F063540Hits oHits;
-    oHits.m_iCount = 0;
-    TUnk7F0649Hit *pRecord = oHits.m_aHits;
-    for (TINT i = 0x100; i != 0; i--, pRecord++) {
-        pRecord->m_iUnk0 = 0;
-        pRecord->m_iUnk4 = -1;
-        pRecord->m_iUnk8 = -1;
-        pRecord->m_fUnkC = -1.0f;
-        pRecord->m_iUnk10 = 0;
-    }
 
     TUnk7F068444 *pHit1 = TUnk801958E8::GetSingleton()->Unk7F063540(Unk7F0847A8(), vDirection, fDistance, &oHits,
                                                                    m_pUnk20, TNULL, TNULL, -0x93, 4);
@@ -450,15 +441,6 @@ void AMiniFleabot::Unk7F0FC574()
             TVector4 vStart;
             TFLOAT fLength = 0.1f;
             TUnk7F063540Hits oHits;
-            oHits.m_iCount = 0;
-            TUnk7F0649Hit *pRecord = oHits.m_aHits;
-            for (TINT j = 0x100; j != 0; j--, pRecord++) {
-                pRecord->m_iUnk0 = 0;
-                pRecord->m_iUnk4 = -1;
-                pRecord->m_iUnk8 = -1;
-                pRecord->m_fUnkC = -1.0f;
-                pRecord->m_iUnk10 = 0;
-            }
             vStart = pNode->m_vPosition + TVector4::VEC_NEGY * 0.05f;
             if (TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, TVector4::VEC_POSY, fLength, &oHits, TNULL, TNULL,
                                                          1, 0x40, 0x27) != TNULL)
@@ -484,15 +466,6 @@ void AMiniFleabot::Unk7F0FC574()
                 m_oUnk420.Unk7F1ACF3C(vNext, fTime);
                 fLength = TVector4::Distance(vStart, vNext) + pChar->m_fUnk80;
                 TUnk7F063540Hits oPathHits;
-                oPathHits.m_iCount = 0;
-                pRecord = oPathHits.m_aHits;
-                for (TINT j = 0x100; j != 0; j--, pRecord++) {
-                    pRecord->m_iUnk0 = 0;
-                    pRecord->m_iUnk4 = -1;
-                    pRecord->m_iUnk8 = -1;
-                    pRecord->m_fUnkC = -1.0f;
-                    pRecord->m_iUnk10 = 0;
-                }
                 TVector4 vStep = vNext - vStart;
                 TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
                     vStart, vStep, fLength, &oPathHits, TNULL, TNULL, 0x28, -0x93, 0x27);

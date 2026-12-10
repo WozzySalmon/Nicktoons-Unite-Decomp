@@ -122,15 +122,6 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TUnk7F063540Hits oHits;
-        oHits.m_iCount = TNULL;
-        TUnk7F0649Hit *p = oHits.m_aHits;
-        for (TINT i = 256; i != 0; --i, ++p) {
-            p->m_iUnk0 = 0;
-            p->m_iUnk4 = -1;
-            p->m_iUnk8 = -1;
-            p->m_fUnkC = -1.0f;
-            p->m_iUnk10 = 0;
-        }
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 0, -0x294, 0x27);
         if (pHit != TNULL) {

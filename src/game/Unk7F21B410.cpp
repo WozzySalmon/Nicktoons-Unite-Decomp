@@ -183,16 +183,6 @@ void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
     if (!(m_fUnk68 > 0.0f)) {
         m_fUnk68 = 0.1f;
         TUnk7F063540Hits oHits;
-        oHits.m_iCount = 0;
-        TUnk7F0649Hit *pHit = oHits.m_aHits;
-        for (TINT i = 0; i < 0x100; i++) {
-            pHit->m_iUnk0 = 0;
-            pHit->m_iUnk4 = -1;
-            pHit->m_iUnk8 = -1;
-            pHit->m_fUnkC = -1.0f;
-            pHit->m_iUnk10 = 0;
-            pHit++;
-        }
         TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
         const TVector4 &rCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
         const TVector4 &rPos = m_pOwner->Unk7F082C48();

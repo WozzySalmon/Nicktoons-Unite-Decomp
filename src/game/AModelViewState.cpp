@@ -66,16 +66,6 @@ TBOOL AModelViewState::OnUpdate(TFLOAT a_fDeltaTime)
     TVector2 vPointer((TFLOAT)pScreen->m_iPointerX, (TFLOAT)pScreen->m_iPointerY);
     TFLOAT fDistance = 100.0f;
     TUnk7F063540Hits oHits;
-    oHits.m_iCount = 0;
-    TUnk7F0649Hit *pHit = oHits.m_aHits;
-    for (TINT i = 0; i < 0x100; i++) {
-        pHit->m_iUnk0 = 0;
-        pHit->m_iUnk4 = -1;
-        pHit->m_iUnk8 = -1;
-        pHit->m_fUnkC = -1.0f;
-        pHit->m_iUnk10 = 0;
-        pHit++;
-    }
 
     TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL,
                                                                        TNULL, 1, -0xB1, 0x27);

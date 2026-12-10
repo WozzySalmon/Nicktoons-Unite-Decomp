@@ -50,15 +50,6 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
     TUnk8008C780Obj oCallback(this);
     TUnk7F063540Hits oHits;
-    oHits.m_iCount = 0;
-    TUnk7F0649Hit *pRecord = oHits.m_aHits;
-    for (TINT i = 0x100; i != 0; i--, pRecord++) {
-        pRecord->m_iUnk0 = 0;
-        pRecord->m_iUnk4 = -1;
-        pRecord->m_iUnk8 = -1;
-        pRecord->m_fUnkC = -1.0f;
-        pRecord->m_iUnk10 = 0;
-    }
 
     TObject *pIgnore = TNULL;
     if (m_pUnk40 != TNULL)

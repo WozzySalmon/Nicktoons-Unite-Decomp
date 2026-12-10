@@ -110,6 +110,7 @@ inline TUnk801958E8Singleton::TUnk801958E8Singleton()
 // The trace returns a list of 0x14-byte records. Each record has a four-word
 // header before the hit data; the list iterators below point at the headers.
 struct TUnk7F0649Hit {
+    TUnk7F0649Hit() : m_iUnk0(0), m_iUnk4(-1), m_iUnk8(-1), m_fUnkC(-1.0f), m_iUnk10(0) {}
     TINT m_iUnk0;
     TINT m_iUnk4;
     TINT m_iUnk8;
@@ -166,6 +167,7 @@ struct TUnk7F063540HitsIterator {
 };
 
 struct TUnk7F063540Hits {
+    TUnk7F063540Hits() : m_iCount(0) {}
     TUnk7F063540HitsIterator Begin() __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
     TUnk7F063540HitsIterator End() __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
     // Removes the record at the iterator and returns an iterator at the

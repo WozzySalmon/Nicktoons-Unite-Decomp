@@ -368,13 +368,6 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         TUnk7F17BA28HitList oList;
         oList.m_pUnk0 = TNULL;
         TUnk7F0649Hit aHits[256];
-        for (TINT i = 0; i < 256; i++) {
-            aHits[i].m_iUnk0 = 0;
-            aHits[i].m_iUnk4 = -1;
-            aHits[i].m_iUnk8 = -1;
-            aHits[i].m_fUnkC = -1.0f;
-            aHits[i].m_iUnk10 = 0;
-        }
         if (TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oList, TNULL, TNULL, 0, 0xC1, 0x27)) {
             TVector4 vScaled;
             vScaled.Multiply(vDirection, fDistance);

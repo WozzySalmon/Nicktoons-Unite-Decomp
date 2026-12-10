@@ -75,15 +75,6 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(m_vUnk10, vPredict);
 
         TUnk7F063540Hits oHits;
-        oHits.m_iCount = 0;
-        TUnk7F0649Hit *pRecord = oHits.m_aHits;
-        for (TINT i = 0x100; i != 0; i--, pRecord++) {
-            pRecord->m_iUnk0 = 0;
-            pRecord->m_iUnk4 = -1;
-            pRecord->m_iUnk8 = -1;
-            pRecord->m_fUnkC = -1.0f;
-            pRecord->m_iUnk10 = 0;
-        }
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             m_vUnk10, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
         if (pHit) {

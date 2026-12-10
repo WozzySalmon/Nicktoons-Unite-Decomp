@@ -131,15 +131,6 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
 
         TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
         TUnk7F063540Hits oHits;
-        oHits.m_iCount = 0;
-        TUnk7F0649Hit *pRecord = oHits.m_aHits;
-        for (TINT i = 0x100; i != 0; i--, pRecord++) {
-            pRecord->m_iUnk0 = 0;
-            pRecord->m_iUnk4 = -1;
-            pRecord->m_iUnk8 = -1;
-            pRecord->m_fUnkC = -1.0f;
-            pRecord->m_iUnk10 = 0;
-        }
 
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             oPrevious, oDirection, fDistance, &oHits, m_pOwner->m_pUnk20, TNULL, 0, -0x294, lbl_80198068);

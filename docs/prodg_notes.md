@@ -145,6 +145,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Member arrays of a class with a constructor:** `T m_a[4];` is built and
   destroyed in a counted loop. Four calls in a row in the original (one per
   table at fixed offsets) mean four separate members.
+- **A hand-written fill loop is often an inlined constructor:** an array whose
+  element type has an inline constructor is filled by a count-down loop
+  (`li rN,count; mtctr; ...; bdnz`, the same as `for (i = N; i != 0; --i, ++p)`).
+  If several units fill a local's array with the same constant values before
+  using it, give the element type (and the holder) a constructor instead of
+  writing the loop. Units that only matched with a pointer alias to the local
+  (`T *p = &oLocal;`) often match without it once the constructor is real
+  (TUnk7F0649Hit / TUnk7F063540Hits in 34 game units).
 - **`delete[]` in an inline function:** A `delete[]` of a class array inside an
   inline member function in a header makes ProDG emit an out-of-line
   `operator delete[]` (`__builtin_vec_delete`, 0x20 bytes) in every unit that

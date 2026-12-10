@@ -45,16 +45,6 @@ void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
 
     TUnk7F063540Hits oHits;
-    oHits.m_iCount = 0;
-    TUnk7F0649Hit *pHit = oHits.m_aHits;
-    for (TINT i = 0; i < 0x100; i++) {
-        pHit->m_iUnk0 = 0;
-        pHit->m_iUnk4 = -1;
-        pHit->m_iUnk8 = -1;
-        pHit->m_fUnkC = -1.0f;
-        pHit->m_iUnk10 = 0;
-        pHit++;
-    }
 
     if (TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, (void *)m_iUnk40, TNULL, 0, -0xB1, 0x27)) {
         ASoundManager::ms_pSingleton->Unk7F03CE84(100, m_vUnk10.AsVector3(), -1.0f);

@@ -672,15 +672,6 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
 
     TFLOAT fDistance = 100.0f;
     TUnk7F063540Hits oHits;
-    oHits.m_iCount = 0;
-    TUnk7F0649Hit *pRecord = oHits.m_aHits;
-    for (TINT i = 0x100; i != 0; i--, pRecord++) {
-        pRecord->m_iUnk0 = 0;
-        pRecord->m_iUnk4 = -1;
-        pRecord->m_iUnk8 = -1;
-        pRecord->m_fUnkC = -1.0f;
-        pRecord->m_iUnk10 = 0;
-    }
     TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
     if (pHit && pHit->m_iUnk3C == 0) {
         a_rOut = vStart + vDirection * fDistance;

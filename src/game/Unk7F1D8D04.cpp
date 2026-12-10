@@ -68,15 +68,6 @@ void TUnk7F1D8D04::Unk7F1D8D90()
             TBOOL bPlaced = TFALSE;
             TUnk7F063540Hits oHits;
             TFLOAT fDistance = 3.0f;
-            oHits.m_iCount = 0;
-            for (TINT j = 0; j < 0x100; j++) {
-                TUnk7F0649Hit *pHitData = &oHits.m_aHits[j];
-                pHitData->m_iUnk0 = 0;
-                pHitData->m_iUnk4 = -1;
-                pHitData->m_iUnk8 = -1;
-                pHitData->m_fUnkC = -1.0f;
-                pHitData->m_iUnk10 = 0;
-            }
             TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
                 vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 10, -0xB1, 0x27);
             if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {

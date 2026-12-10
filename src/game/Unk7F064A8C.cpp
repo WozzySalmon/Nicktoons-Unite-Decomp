@@ -444,23 +444,11 @@ TUnk7F063540HitsIterator::TUnk7F063540HitsIterator(TUnk7F063540Hits *a_pHits, TI
 {
 }
 
-// An empty record, as the list leaves behind the one it removed.
-struct TUnk7F0649HitEmpty : public TUnk7F0649Hit {
-    TUnk7F0649HitEmpty()
-    {
-        m_iUnk0 = 0;
-        m_iUnk4 = -1;
-        m_iUnk8 = -1;
-        m_fUnkC = -1.0f;
-        m_iUnk10 = 0;
-    }
-};
-
 TUnk7F063540HitsIterator TUnk7F063540Hits::Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator)
 {
     for (TINT i = a_rIterator.m_iIndex; i < m_iCount - 1; i++)
         m_aHits[i] = m_aHits[i + 1];
-    TUnk7F0649HitEmpty oEmpty;
+    TUnk7F0649Hit oEmpty;
     m_aHits[m_iCount - 1] = oEmpty;
     m_iCount--;
     return TUnk7F063540HitsIterator(a_rIterator.m_iIndex, this);
@@ -678,7 +666,7 @@ TBOOL Unk7F0686D8(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, const TVect
 struct TUnk7F063950Hits {
     TUnk7F063950Hits() : m_iCount(0) {}
     TINT m_iCount;
-    TUnk7F0649HitEmpty m_aHits[0x100];
+    TUnk7F0649Hit m_aHits[0x100];
 };
 
 

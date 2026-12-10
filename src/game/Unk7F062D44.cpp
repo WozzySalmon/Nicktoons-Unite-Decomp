@@ -254,18 +254,6 @@ void Unk7F064A40(const TCHAR *a_szFormat, ...)
 }
 
 
-// An empty record, as the list leaves behind the one it removed.
-struct TUnk7F0649HitEmpty : public TUnk7F0649Hit {
-    TUnk7F0649HitEmpty()
-    {
-        m_iUnk0 = 0;
-        m_iUnk4 = -1;
-        m_iUnk8 = -1;
-        m_fUnkC = -1.0f;
-        m_iUnk10 = 0;
-    }
-};
-
 
 // Iterators and counters of the other arrays the unit uses (template copies
 // for other element types; each keeps an index and the array).
@@ -884,7 +872,7 @@ TUnk7F068444 *TUnk801958E8::Unk7F063540(const TVector4 &a_rStart, const TVector4
 struct TUnk7F063950Hits {
     TUnk7F063950Hits() : m_iCount(0) {}
     TINT m_iCount;
-    TUnk7F0649HitEmpty m_aHits[0x100];
+    TUnk7F0649Hit m_aHits[0x100];
 };
 
 TBOOL TUnk801958E8::Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter, TVector4 *a_pStart,

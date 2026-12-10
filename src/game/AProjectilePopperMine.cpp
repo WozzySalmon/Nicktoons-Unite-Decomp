@@ -119,15 +119,6 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         TINT iMask = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0xC1 : -0x93;
 
         TUnk7F063540Hits oHits;
-        oHits.m_iCount = TNULL;
-        TUnk7F0649Hit *p = oHits.m_aHits;
-        for (TINT i = 256; i != 0; --i, ++p) {
-            p->m_iUnk0 = 0;
-            p->m_iUnk4 = -1;
-            p->m_iUnk8 = -1;
-            p->m_fUnkC = -1.0f;
-            p->m_iUnk10 = 0;
-        }
 
         TVector4 vNormal;
         TVector4 vBox(0.2f, 0.2f, 0.2f, 1.0f);
