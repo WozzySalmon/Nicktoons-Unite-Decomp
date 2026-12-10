@@ -14,7 +14,9 @@
 #include "toshi/TStringManager.h"
 
 static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
+extern const TFLOAT lbl_801984CC;
 void Unk7F064D1C();
+void Unk7F064D54() __asm__("Unk7F064D54__Fv");
 static void Unk7F05B9B0() __asm__("fn_7F05B9B0");
 
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
@@ -25,6 +27,11 @@ TDEFINE_CLASS(ATerrainInterface, TResource, 0x10000, 4);
 inline ATerrainSection::ATerrainSection(TINT a_iMode)
     : m_oUnkC(), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode)
 {
+}
+inline ATerrainSection::ATerrainSection(TUnk7F0674F8 *a_pEntity, TINT a_iMode)
+    : m_pUnk08(a_pEntity), m_oUnkC(), m_uiFlags28DF(1), m_pCollisionSet28E0(TNULL), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode), m_pNode2950(TNULL)
+{
+    m_sName28D0[0] = '\0';
 }
 
 TDEFINE_CLASS(ATerrainSection, TObject, 0x10000, 16);
@@ -49,21 +56,16 @@ void Unk7F045D98(TUnk7F0674F8 *a_pEntity)
 }
 
 ATerrainInterface::ATerrainInterface()
+    : m_bUnk30(Unk7F29C820())
 {
-    m_bUnk30 = Unk7F29C820();
-    m_llSections3C.m_oRoot.m_pNext = &m_llSections3C.m_oRoot;
-    m_llModels50.m_oRoot.m_pNext = &m_llModels50.m_oRoot;
-    m_bUnk58 = 0;
-    m_oAllocator34.m_pMemBlock = TNULL;
     m_iUnk54 = 0;
+    m_bUnk58 = 0;
     Unk7F064D1C();
 }
 
 ATerrainInterface::~ATerrainInterface()
 {
-    Unk7F064D54();
-    m_llModels50.Clear();
-    m_llSections3C.Clear();
+    ::Unk7F064D54();
 }
 
 void ATerrainInterface::DestroyResource()
@@ -71,17 +73,18 @@ void ATerrainInterface::DestroyResource()
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     if (pRenderer->BeginScene() == 1)
         pRenderer->EndScene();
+    T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
+    T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
     while (m_llSections3C.Begin() != m_llSections3C.End()) {
-        T2GenericSList::Node *pNode = m_llSections3C.PopFront();
-        ATerrainSection *pSection = static_cast<ATerrainSection *>(pNode);
-        TUnk7F067434 *pSet = pSection->m_pCollisionSet28E0;
-        if (pSection->m_oFilter2900.m_oNode.m_pNext != &pSection->m_oFilter2900.m_oNode) {
-            (&pSection->m_oFilter2900)->m_pList = TNULL;
-            pSection->m_oFilter2900.m_oNode.Remove();
+        ATerrainSection *pSection = static_cast<ATerrainSection *>(m_llSections3C.PopFront());
+        TUnk7F068444 *pFilter = &pSection->m_oFilter2900;
+        if (pFilter->m_oNode.IsLinked()) {
+            pFilter->m_pList = TNULL;
+            pFilter->m_oNode.Remove();
         }
-        delete pSet;
+        delete pSection->m_pCollisionSet28E0;
         pSection->m_pCollisionSet28E0 = TNULL;
-        pSection->Delete();
+        delete pSection;
     }
     while (m_llModels50.Begin() != m_llModels50.End()) {
         TUnk7F045FB4 *pNode = static_cast<TUnk7F045FB4 *>(m_llModels50.PopFront());
@@ -127,7 +130,7 @@ void ATerrainInterface::Unk7F046080(T2GenericSList::Node *a_pNode)
         T2GenericSList::Node *pNode = it;
         if (pNode == a_pNode) {
             ATerrainSection *pFound = it;
-            m_llSections3C.Erase(pNode, pNode->Next());
+            m_llSections3C.Erase(it);
             if (pFound != TNULL)
                 delete pFound;
             return;
@@ -204,24 +207,31 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
 
 void ATerrainInterface::Unk7F0465F0(T2GenericSList::Node *a_pNode)
 {
-    for (T2GenericSList::Node *pNode = m_llModels50.Begin(); pNode != m_llModels50.End(); pNode = pNode->Next()) {
+    T2SList<TUnk7F045FB4>::Iterator it(m_llModels50.Begin());
+    T2SList<TUnk7F045FB4>::Iterator end(m_llModels50.End());
+    while (it != end) {
+        T2GenericSList::Node *pNode = it;
         if (pNode == a_pNode) {
-            m_llModels50.Erase(pNode, pNode->Next());
-            TUnk801958A0::ms_pSingleton->Unk7F05F410(static_cast<TUnk7F045FB4 *>(pNode)->m_pModel);
-            TFree(pNode);
+            TUnk7F045FB4 *pFound = it;
+            m_llModels50.Erase(it);
+            TUnk801958A0::ms_pSingleton->Unk7F05F410(pFound->m_pModel);
+            TFree(pFound);
             return;
         }
+        it++;
     }
 }
 
 void ATerrainSection::Unk7F046890()
 {
-    (m_pUnk08)->m_iFlags70 |= 1;
-    (m_pUnk08)->m_iFlags70 |= 4;
-    (m_pUnk08)->m_fUnk88 = 1.0f;
-    (m_pUnk08)->m_fUnk84 = 1.0f;
-    (m_pUnk08)->m_fUnk7C = 10000000.0f;
-    (m_pUnk08)->m_fUnk80 = 10000001.0f;
+    m_pUnk08->EnableSkeletonUpdate();
+    TUnk7F0674F8 *pEntity = m_pUnk08;
+    pEntity->GetFadeDistances().y = 1.0f;
+    pEntity->EnableOpacity();
+    TUnk7F0674F8 *pEntity2 = m_pUnk08;
+    pEntity2->GetFadeParams().x = 10000000.0f;
+    pEntity2->GetFadeParams().y = 10000001.0f;
+    pEntity2->GetFadeDistances().x = 1.0f;
 }
 
 ATerrainSection::~ATerrainSection()
@@ -231,31 +241,26 @@ ATerrainSection::~ATerrainSection()
 
 ATerrainSection *ATerrainInterface::Unk7F046684(TUnk7F0674F8 *a_pEntity, const TCHAR *a_szName2)
 {
-    ATerrainSection *pSection = new ATerrainSection();
-    pSection->m_pUnk08 = a_pEntity;
-    pSection->m_pCollisionSet28E0 = TNULL;
-    pSection->m_uiFlags28DF = 1;
-    (&pSection->m_oFilter2900)->m_pList = (&pSection->m_oList28E4);
-    pSection->m_sName28D0.m_pBuffer = TNULL;
-    pSection->m_pNode2950 = TNULL;
+    ATerrainSection *pSection = new (g_pUnk800E86D0[0]) ATerrainSection(a_pEntity, 0x40);
     TTransformObject *pTransform = &a_pEntity->m_oTransform;
-    TVector3 vEuler(1.570796f, 0.0f, 0.0f);
+    TVector3 vEuler(lbl_801984CC, 0.0f, 0.0f);
     pTransform->SetEuler(vEuler);
     pTransform->SetTranslate(TVector3::VEC_ZERO);
-    TUnk7F0674F8 *pOther = a_pEntity->m_pSkeleton04->m_pUnk04;
-    if (pOther->m_pUnk00 != TNULL) {
+    TUnk7F2A2D4C *pSkeleton = a_pEntity->m_pSkeleton04;
+    if (pSkeleton->m_pUnk00->m_iUnk8 > 0 && pSkeleton->m_pUnk00->m_iUnk30 > 0) {
+        a_pEntity->GetFadeDistances().y = 1.0f;
         a_pEntity->m_iFlags70 |= 5;
-        a_pEntity->m_fUnk88 = 1.0f;
-        a_pEntity->m_pSkeleton04->m_pfnUnk08 = Unk7F045D98;
+        pSkeleton->m_pfnUnk08 = Unk7F045D98;
     } else {
+        TUnk7F2A2D4C *pSkeleton2 = a_pEntity->m_pSkeleton04;
+        pSkeleton2->m_pfnUnk0C = TNULL;
+        pSkeleton2->m_pUnk10 = TNULL;
         a_pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
-        a_pEntity->m_pSkeleton04->m_pfnUnk0C = TNULL;
-        a_pEntity->m_pSkeleton04->m_pUnk10 = TNULL;
     }
     pSection->m_uiFlags28DF |= 1;
     ATerrainInterface::GetSingleton()->m_bUnk58 = 1;
     if (a_szName2 != TNULL)
-        TStringManager::String8Copy(pSection->m_sName28D0.m_pBuffer, a_szName2, 14);
+        TStringManager::String8Copy(pSection->m_sName28D0, a_szName2, 14);
     m_llSections3C.PushBack(pSection);
     return pSection;
 }

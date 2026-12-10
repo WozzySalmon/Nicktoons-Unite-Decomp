@@ -5,6 +5,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TTransformObject.h"
+#include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F068444.h"
 
@@ -32,6 +33,11 @@ public:
 // The entity behind the "camera_collision" lookup; its transform is at +0x10.
 class TUnk7F0674F8 {
 public:
+    void EnableSkeletonUpdate() { m_iFlags70 |= 1; }
+    void EnableOpacity() { m_iFlags70 |= 4; }
+    TVector2 &GetFadeDistances() { return m_vFadeDistances; }
+    TVector2 &GetFadeParams() { return m_vFadeParams; }
+
     TUnk7F0674F8 **m_pUnk00;          // 0x0
     TUnk7F2A2D4C *m_pSkeleton04;      // 0x4
     TINT m_iMeshIndex14;              // 0x8
@@ -39,10 +45,8 @@ public:
     TTransformObject m_oTransform;    // 0x10
     TINT m_iFlags70;                  // 0x70
     TUINT8 m_aUnk74[0x8];             // 0x74
-    TFLOAT m_fUnk7C;                  // 0x7C
-    TFLOAT m_fUnk80;                  // 0x80
-    TFLOAT m_fUnk84;                  // 0x84
-    TFLOAT m_fUnk88;                  // 0x88
+    TVector2 m_vFadeParams;    // 0x7C
+    TVector2 m_vFadeDistances; // 0x84
 };
 
 // The singleton's lookup and unregister functions.

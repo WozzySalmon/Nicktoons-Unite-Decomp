@@ -28,12 +28,6 @@ public:
     T2DynamicVector<TString8> *m_pNameVector08; // 0x8
 };
 
-// The 12 bytes at ATerrainSection+0x28D0: only its string pointer is used.
-struct TUnk7F0467D0 {
-    TCHAR *m_pBuffer; // 0x0
-    TUINT8 m_aUnk4[0x8];
-};
-
 // The section's collision list. Its destructor releases the list with mode 2.
 class TUnk7F0468D0 : public TUnk7F067DE0 {
 public:
@@ -52,11 +46,11 @@ public:
 
 public:
     TSTRIPPED ATerrainSection(TINT a_iMode = -1);
+    TSTRIPPED ATerrainSection(TUnk7F0674F8 *a_pEntity, TINT a_iMode);
     virtual ~ATerrainSection();
 
     TUnk7F2A7E70 m_oUnkC;              // 0xC
-    TUnk7F0467D0 m_sName28D0;              // 0x28D0
-    TUINT8 m_aUnk28DC[0x3];            // 0x28DC..0x28DE
+    TCHAR m_sName28D0[0xF];              // 0x28D0
     TUINT8 m_uiFlags28DF;              // 0x28DF
     TUnk7F067434 *m_pCollisionSet28E0; // 0x28E0
     TUnk7F0468D0 m_oList28E4;    // 0x28E4
@@ -91,12 +85,12 @@ public:
 
     TBOOL m_bUnk30;                // 0x30
     TUnk800AEA30 m_oAllocator34;   // 0x34: vtable at 0x34, memory block at 0x38
-    T2GenericSList m_llSections3C; // 0x3C
+    T2SList<ATerrainSection> m_llSections3C; // 0x3C
     TFLOAT m_fUnk40;               // 0x40
     TINT m_iUnk44;                 // 0x44
     TFLOAT m_fUnk48;               // 0x48
     TFLOAT m_fUnk4C;               // 0x4C
-    T2GenericSList m_llModels50;   // 0x50
+    T2SList<TUnk7F045FB4> m_llModels50; // 0x50
     TINT m_iUnk54;                 // 0x54
     TBOOL m_bUnk58;                // 0x58
 
