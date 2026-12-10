@@ -578,11 +578,13 @@ TUnk7F2B5658::TUnk7F2B5658()
     TUINT16 uiColor2 = 0x4008;
     for (TINT i = 0; i < 8; i++) {
         for (TUINT j = 0; j < 8; j++) {
-            *p0++ = uiColor0;
+            *p0 = uiColor0;
             if ((i & 1) != (j & 1))
-                *p1++ = uiColor1;
+                *p1 = uiColor1;
             else
-                *p1++ = uiColor2;
+                *p1 = uiColor2;
+            p0++;
+            p1++;
         }
     }
     m_pUnk04->Unk7F2B55F4();
