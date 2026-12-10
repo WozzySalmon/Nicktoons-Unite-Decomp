@@ -47,6 +47,7 @@ struct TUnk7F0805A8Data {
 struct TUnk7F0805A8Value {
     TUnk7F0805A8Value() {}
     TUnk7F0805A8Value(const TINT &a_rKey, const TUnk7F0805A8Data &a_rData) : m_iKey(a_rKey), m_oData(a_rData) {}
+    TUnk7F0805A8Value(const TUnk7F0805A8Value &a_rOther) : m_iKey(a_rOther.m_iKey) { m_oData = a_rOther.m_oData; }
 
     TUnk7F0805A8Data &GetSecond() { return m_oData; }
 
@@ -73,8 +74,8 @@ public:
     // hidden return pointer (r3), with the tree in r4.
     Iterator Unk7F081C00();
     Iterator Unk7F081C38();
-    // Deletes the nodes in [*a_pFrom, *a_pTo); returns the end node.
-    Node *Unk7F081C44(Iterator *a_pFrom, Iterator *a_pTo);
+    // Deletes the nodes in [*a_pFrom, *a_pTo).
+    void Unk7F081C44(Iterator *a_pFrom, Iterator *a_pTo);
     // Insert(value) and the map-style Insert(key, data): the new node's
     // Iterator comes back through the hidden return pointer.
     Iterator Unk7F081D34(const TUnk7F0805A8Value &a_rValue);

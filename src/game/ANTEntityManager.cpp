@@ -369,15 +369,14 @@ TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081C38()
     return Iterator(static_cast<Node *>(&m_oRoot));
 }
 
-TUnk7F0805A8Tree::Node *TUnk7F0805A8Tree::Unk7F081C44(Iterator *a_pFrom, Iterator *a_pTo)
+void TUnk7F0805A8Tree::Unk7F081C44(Iterator *a_pFrom, Iterator *a_pTo)
 {
     Iterator it = *a_pFrom;
     while (it != *a_pTo) {
         Node *pNode = it.GetNode();
         ++it;
-        m_pAllocator->Delete(DeleteNode(pNode));
+        Delete(pNode);
     }
-    return it.GetNode();
 }
 
 void TUnk7F0805A8Tree::Unk7F081CE0()
