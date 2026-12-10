@@ -15,16 +15,9 @@
 extern T2GlobalAllocator lbl_80197624;
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 
-static TPString8Static s_strAEnemyTrigger = "AEnemyTrigger";
+static TPString8Static s_strAEnemyTrigger = "";
 
-TClass *AEnemyTrigger::GetClass() const { return &ms_oClass; }
-TObject *AEnemyTrigger::CreateTObject() { return new AEnemyTrigger(); }
-TObject *AEnemyTrigger::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AEnemyTrigger(); }
-void AEnemyTrigger::InitialiseClass() {}
-void AEnemyTrigger::DeinitialiseClass() {}
-TClass AEnemyTrigger::ms_oClass("AEnemyTrigger", &ANTWorldEntity::ms_oClass, AEnemyTrigger::CreateTObject,
-                                AEnemyTrigger::CreateTObjectInPlace, AEnemyTrigger::InitialiseClass,
-                                AEnemyTrigger::DeinitialiseClass, 0x10000, sizeof(AEnemyTrigger), 16);
+TDEFINE_CLASS(AEnemyTrigger, ANTWorldEntity, 0x10000, 16);
 
 template <>
 void T2DynamicVector<TUnk7F0C84BC>::PushBack(const TUnk7F0C84BC &a_rEntry)
@@ -90,9 +83,8 @@ void AEnemyTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
             Unk7F0C7B2C(a_fDeltaTime);
     } else if (iState == 2) {
         TBOOL bAllDead = 1;
-        TUnk7F0C7D64Pair *pPair;
+        TUnk7F0C7D64Pair *pPair = m_aPairs;
         for (TINT i = 0; i < 20; i++) {
-            pPair = &m_aPairs[i];
             if (pPair->m_pEnemy != TNULL) {
                 if (pPair->m_pEnemy->Unk7F0C0800() != 1) {
                     pPair->m_pWave->m_iUnk3C = 2;
@@ -110,6 +102,7 @@ void AEnemyTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     bAllDead = 0;
                 }
             }
+            pPair++;
         }
         if (bAllDead == 1) {
             m_iUnk100 = 0;
@@ -136,16 +129,17 @@ void AEnemyTrigger::Unk7F0C7B2C(TFLOAT a_fDeltaTime)
         m_iUnk118 = iCount + 1;
         TUnk7F0C84BC *pWave = &m_oWaves[m_iUnk11C];
         TINT iState = pWave->m_iUnk3C;
-        if (iState == 0 || iState == 4 || iState == 3 || iState == 2) {
-            if (m_bUnkF8 == 0 || m_iUnk108 < m_iUnk104)
-                Unk7F0C7D64((TUnk7F0C7D64Pair *)(&m_aPairs[m_iUnk11C]), pWave);
+        if (iState == 0 || iState == 4 || iState == 3 ||
+            (iState == 2 && (m_bUnkF8 == 0 || m_iUnk108 < m_iUnk104))) {
+            TUnk7F0C7D64Pair *pPairs = m_aPairs;
+            Unk7F0C7D64(&pPairs[m_iUnk11C], pWave);
         }
         m_iUnk11C++;
         if (m_iUnk11C >= m_iUnk110) {
             m_iUnk100 = 2;
-            m_iUnk11C = 0;
             m_fUnk114 = 0.01f;
             m_iUnk118 = 1;
+            m_iUnk11C = 0;
         }
     }
 }
@@ -294,8 +288,8 @@ void AEnemyTrigger::Unk7F0C8380()
     }
     ANTEntityManager *pManager = ANTEntityManager::ms_pSingleton;
     for (TINT i = 0; i < 27; i++) {
-        if (*pCounts > 0)
-            pManager->Unk7F08186C(i, *pCounts + 4, 0);
-        pCounts++;
+        TINT iCount = *pCounts++;
+        if (iCount > 0)
+            pManager->Unk7F08186C(i, iCount + 4, 0);
     }
 }
