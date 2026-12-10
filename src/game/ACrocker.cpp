@@ -114,8 +114,8 @@ TUnk80129B00 s_aStrafeLines[3] __asm__("lbl_80129B00") = {
     TUnk80129B00(5, 0.0f, 0.0f, 1.0f),
 };
 
-extern TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
-extern TFLOAT lbl_801973FC __asm__("lbl_801973FC");
+extern const TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
+extern const TFLOAT lbl_801973FC __asm__("lbl_801973FC");
 extern TPString8 lbl_800E86DC __asm__("lbl_800E86DC");
 extern TPString8 lbl_80196EFC __asm__("lbl_80196EFC");
 extern TPString8 lbl_80196F08 __asm__("lbl_80196F08");
