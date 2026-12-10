@@ -838,8 +838,6 @@ TUnk80195D14::~TUnk80195D14()
     }
 }
 
-// Near miss: the original keeps the 0 it stores in the input component's
-// 0x64 in a saved register set before the loop (li r20,0).
 TBOOL TUnk80195D14::Unk7F1C5B08(TInputDevice *a_pDevice)
 {
     for (TINT i = 0; i < 4; i++) {
@@ -856,7 +854,7 @@ TBOOL TUnk80195D14::Unk7F1C5B08(TInputDevice *a_pDevice)
         m_apPlayers[i]->Unk7F0A7040(ms_pSingleton->Unk7F1C6A7C());
         m_apPlayers[i]->Unk7F084118(vPosition);
         m_apPlayers[i]->Unk7F09FC4C(1);
-        m_apPlayers[i]->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
+        m_apPlayers[i]->FindComponent<APlayerInputComponent>()->SetUnk64(0);
         m_aDevices[i].m_iUnk4 = TUnk801956A0::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
         m_aDevices[i].m_iUnk0 = TUnk801956A0::ms_pSingleton->Unk7F027DA8(a_pDevice);
         m_aiControllers[i] = (TINT)a_pDevice;

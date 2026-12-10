@@ -56,7 +56,15 @@ public:
     TFLOAT m_fUnk94;                 // 0x94: remaining camera-right time
     TFLOAT m_fUnk98;                 // 0x98: remaining movement time
     TUINT8 m_aUnk9C[4];              // 0x9C..0x9F
+
+    // Inlined (TUnk80195D14::Unk7F1C5B08 clears it through it).
+    TSTRIPPED void SetUnk64(TINT a_iValue);
 };
+
+inline void APlayerInputComponent::SetUnk64(TINT a_iValue)
+{
+    m_iUnk64 = a_iValue;
+}
 
 // A free function in this unit (it has no `this` argument).
 TVector2 &Unk7F0BBCA8(TVector2 &a_rOut, TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad);
