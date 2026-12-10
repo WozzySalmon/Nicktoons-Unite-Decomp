@@ -1,0 +1,743 @@
+// Unit 0x7F055728-0x7F0574E4: TUnk7F055728.
+#include <new>
+#include "game/AApplication.h"
+#include "game/ANTEntityManager.h"
+#include "game/TUnk7F057970.h"
+#include "game/TUnk80195870.h"
+#include "game/ACamera.h"
+#include "game/AFXMaterial.h"
+#include "game/AFXMesh.h"
+#include "game/AFXShaderHAL.h"
+#include "game/ANTWorldMaterial.h"
+#include "game/ASkinMaterial.h"
+#include "game/ASkinMaterialHAL.h"
+#include "game/AWorldMaterial.h"
+#include "toshi/TModel.h"
+#include "toshi/TSkeleton.h"
+#include "game/TUnk7F054400.h"
+#include "game/TUnk7F2A7624.h"
+#include "game/TUnk7F05ABDC.h"
+#include "toshi/TManagedModel.h"
+#include "toshi/TDebug.h"
+#include "toshi/T2DList.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TStringManager.h"
+#include "game/ACameraCollisionEdge.h"
+#include "toshi/Unk7F2A40E0.h"
+#include "toshi/TQuaternion.h"
+#include "toshi/TVector2.h"
+#include "game/ASysMesh.h"
+#include "game/ALoadingScreenState.h"
+#include "game/ASysMaterial.h"
+#include "game/TUnk7F311134.h"
+#include "toshi/TMath.h"
+#include "toshi/TResource.h"
+#include "toshi/TShader.h"
+#include "toshi/TTRB.h"
+#include "game/ASSeqController.h"
+#include "game/ATerrainInterface.h"
+#include "game/TUnk80195C20.h"
+#include "game/AFXShader.h"
+#include "game/ASkinShader.h"
+#include "game/AStaticInstanceShader.h"
+#include "game/ASysShader.h"
+#include "game/AWorldShader.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/AMultiViewportManager.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnkGUIElement.h"
+#include "game/AKeyFrameLibraryManager.h"
+#include "game/AModelLoader.h"
+#include "game/ASkinShaderHAL.h"
+#include "game/ASpriteShaderHAL.h"
+#include "game/ASysShaderHAL.h"
+#include "game/AWorldShaderHAL.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F059C10.h"
+#include "game/TUnk80195864.h"
+#include "toshi/TCameraObject.h"
+#include "toshi/TPlane.h"
+#include "toshi/TViewport.h"
+#include "toshi/TRenderContext.h"
+#include "toshi/TOrderTable.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TVector4.h"
+#include "game/TUnk7F1ACA78.h"
+
+TBOOL Unk7F062284(TUnk7F055728 *) __asm__("fn_7F062284");
+
+// The movie player's slots up to the one this unit calls.
+class AMoviePlayerSlots {
+public:
+    TUINT8 m_aUnk00[0x20];
+    virtual ~AMoviePlayerSlots();
+    virtual void Unk01() = 0;
+    virtual void Unk02() = 0;
+    virtual void Unk03() = 0;
+    virtual void Unk04() = 0;
+    virtual TBOOL Unk05() = 0;
+    virtual void Unk06() = 0;
+    virtual void Unk07() = 0;
+    virtual void Unk08() = 0;
+    virtual void Unk09() = 0;
+    virtual void Unk10(TFLOAT a_fDeltaTime) = 0;
+    static AMoviePlayerSlots *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
+};
+
+extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
+
+// The renderer's slots as the update uses them (slot 5 takes the frame time).
+class TRenderInterfaceSlots {
+public:
+    virtual void Unk00() = 0;
+    virtual void Unk01() = 0;
+    virtual void Unk02() = 0;
+    virtual void Unk03() = 0;
+    virtual void Unk04() = 0;
+    virtual void Unk05(TFLOAT a_fDeltaTime) = 0;
+    virtual void Unk06() = 0;
+    virtual void Unk07() = 0;
+};
+
+class TUnk7F2B38EC {
+public:
+    static void Unk7F2B3964() __asm__("Unk7F2B3964__12TUnk7F2B38EC");
+};
+
+void Unk7F2B2580(TViewport *a_pViewport, TINT a_iUnk) __asm__("AllowDepthClear__9TViewporti");
+
+void Unk7F2BA864(TUnk7F2BA68C *a_pGUI) __asm__("fn_7F2BA864");
+
+void Unk7F05FD70(TUnk7F05EF50 *a_pManager, TFLOAT a_fDeltaTime) __asm__("Unk7F05FD70__12TUnk7F05EF50f");
+
+// The viewport manager's update, which the original calls with the frame time in f1.
+void Unk7F055258(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Unk7F055258__21AMultiViewportManager");
+
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+
+extern const TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
+
+extern TObject *lbl_80195888 __asm__("lbl_80195888");
+
+void Unk7F060400() __asm__("Unk7F060400__12TUnk7F05EF50");
+
+template <class T>
+static inline void DestroyShader(T *a_pShader)
+{
+    a_pShader->Invalidate();
+    a_pShader->OnDestroy();
+    delete a_pShader;
+}
+
+// What the GUI manager's render objects expose here (AGUIRenderObject.h
+// itself can't be included: ProDG stops silently on it in this unit).
+class AGUIRenderObject {
+public:
+    TViewport *Unk7F0351C4() __asm__("Unk7F0351C4__16AGUIRenderObject");
+};
+
+class TUnk7F03534C {
+public:
+    void Unk7F03534C(AGUIRenderObject *a_pUnk4) __asm__("Unk7F03534C__12TUnk7F03534CP16AGUIRenderObject");
+    TUINT8 m_aUnk00[8];
+};
+
+void Unk7F03535C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F03535C__12TUnk7F03534C");
+
+void Unk7F0353A8(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F0353A8__12TUnk7F03534C");
+
+void Unk7F03540C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F03540C__12TUnk7F03534C");
+
+void Unk7F1D8CD0(void *a_pThis) __asm__("Unk7F1D8CD0__12TUnk80195D30");
+
+void Unk7F05FE2C(TUnk7F05EF50 *a_pThis) __asm__("Unk7F05FE2C__12TUnk7F05EF50");
+
+void Unk7F21F6E0(void *a_pThis) __asm__("Unk7F21F6E0__12TUnk7F21D4E8");
+
+void Unk7F05A07C(TUnk80195870 *a_pThis) __asm__("fn_7F05A07C");
+
+void Unk7F0587AC(TUnk7F057970 *a_pThis) __asm__("fn_7F0587AC");
+
+extern void *lbl_80195D30 __asm__("lbl_80195D30");
+
+extern void *lbl_80195DF0 __asm__("lbl_80195DF0");
+
+extern TINT lbl_8019585C __asm__("lbl_8019585C");
+
+// The second viewport (the GUI's): the 0x540-byte object made by fn_7F0613D4.
+class TUnk7F0613D4 : public TViewport {
+public:
+    TUnk7F0613D4() __asm__("fn_7F0613D4");
+    TUINT8 m_aUnk440[0x100];
+};
+
+extern const TFLOAT lbl_80197CAC __asm__("lbl_80197CAC");
+
+extern const TFLOAT lbl_80197CB0 __asm__("lbl_80197CB0");
+
+TUnk7F055728::TUnk7F055728()
+    : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_pUnk10(TNULL), m_fUnk14(70.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
+      m_iUnk24(0), m_iUnk30(0), m_oEmitter(this)
+{
+    m_bUnk50 = TTRUE;
+    m_pUnk48 = TNULL;
+    m_pUnk4C = TNULL;
+    m_iUnk54 = 0;
+    m_iUnk58 = 0;
+}
+
+TUnk7F055728::~TUnk7F055728()
+{
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    TRenderInterface::ms_pSingleton->FlushDyingResources();
+    TRenderInterface::ms_pSingleton->Destroy();
+    delete TRenderInterface::ms_pSingleton;
+}
+
+// Hands the camera's frustum planes (turned around) to the entity manager
+// and the model manager.
+void TUnk7F055728::Unk7F055888()
+{
+    TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TPlane aPlanes[6];
+    pContext->GetWorldPlanes(aPlanes, 6);
+    for (TINT i = 0; i < 6; i++) {
+        TVector4 &rPlane = aPlanes[i].AsVector4();
+        rPlane.x = -rPlane.x;
+        rPlane.y = -rPlane.y;
+        rPlane.z = -rPlane.z;
+        rPlane.w = -rPlane.w;
+    }
+    if (ANTEntityManager::ms_iUnk04 != 0)
+        ANTEntityManager::ms_pSingleton->Unk7F081680(aPlanes, 6);
+    TBOOL bModels = TTRUE;
+    if (TUnk80195870::ms_pSingleton == TNULL)
+        bModels = TFALSE;
+    if (bModels)
+        TUnk80195870::ms_pSingleton->Unk7F05A320(aPlanes, 6);
+}
+
+// The per-frame update: renders the world through the camera (or the
+// split-screen viewports) and the GUI.
+void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk58 != 0) {
+        m_iUnk58 = 0;
+        return;
+    }
+    TINT iUnk74 = g_oTheApp.m_unk74;
+    TRenderInterfaceSlots *pRenderer = (TRenderInterfaceSlots *)TRenderInterface::ms_pSingleton;
+    AMoviePlayerSlots *pSingleton = AMoviePlayerSlots::ms_pSingleton;
+    TBOOL bPlayer = TTRUE;
+    if (pSingleton == TNULL)
+        bPlayer = TFALSE;
+    AMoviePlayerSlots *pPlayer = TNULL;
+    if (bPlayer)
+        pPlayer = pSingleton;
+    TINT iMovie = 0;
+    if (pPlayer != TNULL) {
+        if (pPlayer->Unk05() != 0)
+            iMovie = 1;
+    }
+    Unk7F056314();
+    TUnk7F2B38EC::Unk7F2B3964();
+    pRenderer->Unk05(a_fDeltaTime);
+    pRenderer->Unk06();
+    if (iMovie == 1)
+        Unk7F0567A8(a_fDeltaTime);
+    if (iUnk74 == 1 && iMovie == 0) {
+        TBOOL bMulti = TTRUE;
+        if (AMultiViewportManager::ms_pSingleton == TNULL)
+            bMulti = TFALSE;
+        if (bMulti && AMultiViewportManager::ms_pSingleton->Unk7F055480() != 0) {
+            if (g_oTheApp.m_unk78 == 0) {
+                TINT iData;
+                m_oEmitter.Throw(&iData);
+                Unk7F05FD70(lbl_801958A0, a_fDeltaTime);
+            }
+            Unk7F055258(AMultiViewportManager::ms_pSingleton, a_fDeltaTime);
+        } else {
+            AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+            TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
+            TMatrix44 mCopy = mView;
+            mView.Multiply(mCopy, ((ACamera *)pCamera)->m_oMatrix.m_mShakeMatrix);
+            Unk7F05680C(&mView, (ACamera *)pCamera);
+            Unk7F2B2580(m_pUnk8, 0);
+            Unk7F05633C(a_fDeltaTime);
+        }
+    }
+    if (m_bUnk50 != 0) {
+        TBOOL bGUI = TTRUE;
+        if (TUnk801956D8::ms_pSingleton == TNULL)
+            bGUI = TFALSE;
+        if (bGUI) {
+            Unk7F0566D0(0, a_fDeltaTime);
+            if (iMovie == 0)
+                Unk7F056808(a_fDeltaTime);
+            TBOOL bUnk = TTRUE;
+            if (*(TINT *)((TUINT8 *)TUnk801956D8::ms_pSingleton->m_pUnk4 + 0x144) == 0)
+                bUnk = TFALSE;
+            if (bUnk)
+                Unk7F0566D0(1, a_fDeltaTime);
+        }
+        Unk7F2BA864(lbl_80196140);
+    }
+    pRenderer->Unk07();
+}
+
+TBOOL TUnk7F055728::Init()
+{
+    TOrderTable::CreateStaticData(0x244, 0x7D0);
+    return Unk7F062284(this) == 1;
+}
+
+// Creates the shaders, the model loader and the keyframe library manager,
+// then sets the fog and the ambient colour from the lighting object.
+TBOOL TUnk7F055728::Unk55CD0()
+{
+    (new AWorldShaderHAL)->Create();
+    (new ASkinShaderHAL)->Create();
+    (new AFXShaderHAL)->Create();
+    (new ASysShaderHAL)->Create();
+    (new ASpriteShaderHAL)->Create();
+    Unk7F05724C();
+    new AModelLoader;
+    AModelLoader::Unk7F0603E0();
+    new AKeyFrameLibraryManager;
+    TUnk80195864 *pLight = lbl_80195864;
+    TINT iR = pLight->m_aucUnk18[0];
+    TINT iG = pLight->m_aucUnk18[1];
+    TINT iB = pLight->m_aucUnk18[2];
+    TRenderContext *pContext = m_pUnk8->m_pRenderCtx;
+    TVector4 &rFog = pContext->m_FogColor;
+    rFog.x = (TFLOAT)iR * (1.0f / 255.0f);
+    rFog.w = 0.0f;
+    rFog.y = (TFLOAT)iG * (1.0f / 255.0f);
+    rFog.z = (TFLOAT)iB * (1.0f / 255.0f);
+    pContext->SetFogDistance(m_fUnk14 * pLight->m_fUnk10, m_fUnk14 * pLight->m_fUnk14);
+    TBOOL bFog = TTRUE;
+    if (pLight->m_ucUnk30 == 0)
+        bFog = TFALSE;
+    if (bFog)
+        pContext->m_eFlags |= TRenderContext::FLAG_FOG;
+    else
+        pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
+    Unk7F057580();
+    return TTRUE;
+}
+
+void TUnk7F055728::Unk7F055F20(const TCHAR *a_szUnk)
+{
+    m_pUnk4C = new TUnk7F057970;
+    m_pUnk4C->Init(a_szUnk);
+}
+
+void TUnk7F055728::Unk7F055F70()
+{
+    if (m_pUnk4C)
+        delete m_pUnk4C;
+    m_pUnk4C = TNULL;
+}
+
+// Frees everything the render manager owns: the viewports, the camera
+// object, the model loader, the keyframe library manager and the shaders.
+void TUnk7F055728::Shutdown()
+{
+    TFree(m_pUnk48);
+    if (m_pUnk4C)
+        delete m_pUnk4C;
+    m_pUnk4C = TNULL;
+    if (m_pUnk8)
+        delete m_pUnk8;
+    if (m_pUnkC)
+        delete m_pUnkC;
+    if (m_pUnk10)
+        delete m_pUnk10;
+    Unk7F060400();
+    if (lbl_80195888)
+        delete lbl_80195888;
+    if (AKeyFrameLibraryManager::ms_pSingleton)
+        delete AKeyFrameLibraryManager::ms_pSingleton;
+    DestroyShader(AWorldShader::ms_pSingleton);
+    DestroyShader(ASkinShader::ms_pSingleton);
+    DestroyShader(AFXShader::ms_pSingleton);
+    DestroyShader(AStaticInstanceShader::ms_pSingleton);
+    DestroyShader(ASysShader::ms_pSingleton);
+    DestroyShader(ASpriteShader::ms_pSingleton);
+}
+
+void TUnk7F055728::Unk7F056314()
+{
+    TINT iData;
+    m_oEmitter.Throw(&iData);
+}
+
+// Renders the world through the camera object into the main viewport:
+// sets the camera and the fog up, then lets the managers draw.
+void TUnk7F055728::Unk7F05633C(TFLOAT a_fDeltaTime)
+{
+    Unk7F2B2580(m_pUnk8, 1);
+    if (g_oTheApp.m_unk78 == 0) {
+        TINT iData;
+        m_oEmitter.Throw(&iData);
+        Unk7F05FD70(lbl_801958A0, a_fDeltaTime);
+    }
+    TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
+    TViewport *pViewport = m_pUnk8;
+    TCameraObject *pCamera = m_pUnkC;
+    TMatrixStack *pStack = &pRenderer->m_oMatrixStack;
+    TRenderContext *pOld = pRenderer->GetCurrentContext();
+    pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
+    pStack->Unk7F055528();
+    pStack->Top().Identity();
+    pViewport->Begin();
+    pCamera->Render();
+    pStack->Unk7F055548(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
+    TCameraObject *pOldCamera = pViewport->m_pRenderCtx->m_pCamera;
+    pViewport->m_pRenderCtx->m_pCamera = pCamera;
+    TINT iUnk74 = g_oTheApp.m_unk74;
+    TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    pContext->SetModelViewMatrix(pContext->m_oWorldViewMatrix);
+    TPlane aPlanes[6];
+    pContext->GetWorldPlanes(aPlanes, 6);
+    TUnk7F01FCE8::ms_pSingleton->GetUnk4()->SetViewPlanes(aPlanes, 6);
+    if (iUnk74 != 0) {
+        TUnk80195864 *pLight = lbl_80195864;
+        TINT iR = pLight->m_aucUnk18[0];
+        TINT iG = pLight->m_aucUnk18[1];
+        TINT iB = pLight->m_aucUnk18[2];
+        TVector4 &rFog = pContext->m_FogColor;
+        rFog.x = (TFLOAT)iR * (1.0f / 255.0f);
+        rFog.w = 0.0f;
+        rFog.y = (TFLOAT)iG * (1.0f / 255.0f);
+        rFog.z = (TFLOAT)iB * (1.0f / 255.0f);
+        pContext->SetFogDistance(m_fUnk14 * pLight->m_fUnk10, m_fUnk14 * pLight->m_fUnk14);
+        TBOOL bFog = TTRUE;
+        if (pLight->m_ucUnk30 == 0)
+            bFog = TFALSE;
+        if (bFog)
+            pContext->m_eFlags |= TRenderContext::FLAG_FOG;
+        else
+            pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
+        TBOOL bSeq = TTRUE;
+        if (ASSeqController::ms_pSingleton == TNULL)
+            bSeq = TFALSE;
+        if (bSeq && ASSeqController::ms_pSingleton->m_iUnk7C != 0)
+            pContext->SetFogDistance(m_fUnk14 * ASSeqController::ms_pSingleton->m_fUnk80,
+                                     m_fUnk14 * ASSeqController::ms_pSingleton->m_fUnk84);
+        m_pUnk8->SetBackgroundColor(pLight->m_aucSource1[0], pLight->m_aucSource1[1], pLight->m_aucSource1[2], 0x80);
+        Unk7F055888();
+        TBOOL bUnk1 = TTRUE;
+        if (TUnk80195C20::ms_pSingleton == TNULL)
+            bUnk1 = TFALSE;
+        if (bUnk1)
+            TUnk80195C20::ms_pSingleton->Unk7F16D528();
+        TBOOL bUnk2 = TTRUE;
+        if (lbl_80195D30 == TNULL)
+            bUnk2 = TFALSE;
+        if (bUnk2)
+            Unk7F1D8CD0(lbl_80195D30);
+        Unk7F05FE2C(lbl_801958A0);
+        TBOOL bModels = TTRUE;
+        if (TUnk80195870::ms_pSingleton == TNULL)
+            bModels = TFALSE;
+        if (bModels)
+            Unk7F05A07C(TUnk80195870::ms_pSingleton);
+        ATerrainInterface::ms_pSingleton->Unk7F046804();
+        if (m_pUnk4C != TNULL && lbl_80195864->m_ucUnk31 != 0) {
+            m_pUnk4C->Unk7F0592D4(a_fDeltaTime);
+            Unk7F0587AC(m_pUnk4C);
+        }
+    }
+    if (lbl_8019585C == 0) {
+        TBOOL bTerrain = TTRUE;
+        if (ATerrainInterface::ms_pSingleton == TNULL)
+            bTerrain = TFALSE;
+        if (bTerrain == TTRUE)
+            ATerrainInterface::ms_pSingleton->Unk7F046804();
+    }
+    Unk7F21F6E0(lbl_80195DF0);
+    pViewport->m_pRenderCtx->m_pCamera = pOldCamera;
+    pStack->Pop();
+    pViewport->End();
+    pRenderer->BeginEndSceneHAL();
+    m_pUnk10->Begin();
+    m_pUnk10->End();
+    pRenderer->SetCurrentContext(pOld);
+}
+
+// Draws one of the GUI manager's render objects (a_iIndex picks it).
+void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
+{
+    AGUIRenderObject **ppObjects = (AGUIRenderObject **)((TUINT8 *)TUnk801956D8::ms_pSingleton + 0xC4);
+    AGUIRenderObject *pObject = ppObjects[a_iIndex];
+    TViewport *pViewport = pObject->Unk7F0351C4();
+    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pViewport->m_pRenderCtx);
+    TVector4 &rAmbient = pViewport->m_pRenderCtx->m_AmbientColor;
+    rAmbient.x = 1.0f;
+    rAmbient.w = 0.0f;
+    rAmbient.z = 1.0f;
+    rAmbient.y = 1.0f;
+    pViewport->Begin();
+    TUnk7F03534C oUnk;
+    oUnk.Unk7F03534C(pObject);
+    Unk7F03535C(&oUnk, pViewport);
+    Unk7F0353A8(&oUnk, pViewport);
+    Unk7F03540C(&oUnk, pViewport);
+    pViewport->End();
+    TRenderInterface::ms_pSingleton->BeginEndSceneHAL();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
+}
+
+void TUnk7F055728::Unk7F0567A8(TFLOAT a_fDeltaTime)
+{
+    TBOOL bPlayer = AMoviePlayerSlots::ms_pSingleton != TNULL;
+    AMoviePlayerSlots *pPlayer = TNULL;
+    if (bPlayer)
+        pPlayer = AMoviePlayerSlots::ms_pSingleton;
+    if (pPlayer != TNULL)
+        pPlayer->Unk10(a_fDeltaTime);
+}
+
+void TUnk7F055728::Unk7F056808(TFLOAT) {}
+
+// Sets the camera object up from a camera's matrix and projection settings.
+void TUnk7F055728::Unk7F05680C(const TMatrix44 *a_pMatrix, ACamera *a_pCamera)
+{
+    m_pUnkC->SetProjectionCentreX(a_pCamera->m_oMatrix.m_fProjectionCentreX);
+    m_pUnkC->SetProjectionCentreY(a_pCamera->m_oMatrix.m_fProjectionCentreY);
+    m_pUnkC->SetFOV(a_pCamera->m_oMatrix.m_fFOV);
+    m_pUnkC->GetTransformObject().SetMatrix(*a_pMatrix);
+    m_pUnkC->SetFar(m_fUnk14);
+    m_pUnkC->SetNear(a_pCamera->m_oMatrix.m_fNear);
+}
+
+void TUnk7F055728::Unk7F056888(TFLOAT *a_pOut)
+{
+    TFLOAT *pParams = (TFLOAT *)&m_pUnk8->m_pRenderCtx->m_oParams;
+    a_pOut[0] = pParams[2];
+    a_pOut[1] = pParams[3];
+}
+
+// Projects a view-space point to the screen (x and y of the point are
+// replaced; both are 0 if it is in front of the near plane).
+void TUnk7F055728::Unk7F0568A8(TVector3 *a_pPoint)
+{
+    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
+    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
+    TRenderContext *pContext = m_pUnk8->m_pRenderCtx;
+    TVector3 vView;
+    const TRenderContext::PROJECTIONPARAMS &rProj = pContext->m_ProjParams;
+    TMatrix44::TransformVector(vView, pContext->m_oWorldViewMatrix, *a_pPoint);
+    if (!(vView.z >= rProj.m_fNearClip)) {
+        a_pPoint->x = -100.0f;
+        a_pPoint->y = -100.0f;
+    } else {
+        TFLOAT fInv = 1.0f / vView.z;
+        TFLOAT fX = vView.x * fInv;
+        TFLOAT fY = vView.y * fInv;
+        TFLOAT fOutX = rProj.m_Proj.x * fX + pContext->m_ProjParams.m_Centre.x;
+        TFLOAT fOutY = rProj.m_Proj.y * fY + rProj.m_Centre.y;
+        a_pPoint->x = fOutX;
+        a_pPoint->y = fOutY;
+    }
+}
+
+// The screen position of a world point, as seen from a camera; TFALSE if it
+// is behind the near plane.
+TBOOL TUnk7F055728::Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pOut)
+{
+    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
+    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
+    TRenderContext::PROJECTIONPARAMS *pProj = &m_pUnk8->m_pRenderCtx->m_ProjParams;
+    TMatrix44 mView = ((ACamera *)a_pCamera)->GetMatrix();
+    mView.InvertOrthogonal();
+    TVector3 vView;
+    TMatrix44::TransformVector(vView, mView, *(TVector3 *)a_pPoint);
+    TFLOAT fInv = 1.0f / vView.z;
+    a_pOut->x = pProj->m_Proj.x * (vView.x * fInv) + pProj->m_Centre.x;
+    a_pOut->y = pProj->m_Proj.y * (vView.y * fInv) + pProj->m_Centre.y;
+    if (vView.z < pProj->m_fNearClip || !(vView.z <= pProj->m_fFarClip))
+        return TFALSE;
+    return TTRUE;
+}
+
+TBOOL TUnk7F055728::Unk7F056AE4(TVector4 *a_pUnk1, TVector4 *a_pUnk2)
+{
+    return Unk7F056B20(a_pUnk1, a_pUnk2, 0.0f, 0.0f, 0.0f, 0.0f) == 0;
+}
+
+// The side codes: 1/2 off the left/right edge, 3/4 off the top/bottom, 5-8
+// the corners (top left, top right, bottom left, bottom right).
+TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fTop,
+                               TFLOAT a_fBottom)
+{
+    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
+    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
+    TFLOAT *pParams = (TFLOAT *)&m_pUnk8->m_pRenderCtx->m_oParams;
+    TFLOAT fHeight = pParams[3];
+    TFLOAT fWidth = pParams[2];
+
+    TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
+    TVector4 vForward = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
+    vForward.w = 1.0f;
+    TVector4 vDown = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+    vDown.Negate3();
+    vDown.w = 1.0f;
+    TVector4 vDelta;
+    vDelta.Substract(*a_pPoint, vCamera);
+    vDelta.Normalise();
+    if (!(vDelta.AsVector3().MagnitudeSq() >= 0.01f)) {
+        a_pScreen->y = a_pScreen->x = -1.0f;
+        return 9;
+    }
+
+    TBOOL bInX;
+    TBOOL bInY;
+    TBOOL bLeft = TFALSE;
+    TBOOL bTop = TFALSE;
+    TFLOAT fHalfFOV = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->m_oMatrix.m_fFOV * 0.5f;
+    TFLOAT fHalfFOVY = fHalfFOV * fHeight / fWidth;
+    TFLOAT fHalfHeight = fHeight * 0.5f;
+    TFLOAT fHalfWidth = fWidth * 0.5f;
+    TFLOAT fMaxLeft = fHalfFOV * (fHalfWidth - a_fLeft) / fHalfWidth;
+    TFLOAT fMaxRight = fHalfFOV * (fHalfWidth - a_fRight) / fHalfWidth;
+    TFLOAT fMaxTop = fHalfFOVY * (fHalfHeight - a_fTop) / fHalfHeight;
+    TFLOAT fMaxBottom = fHalfFOVY * (fHalfHeight - a_fBottom) / fHalfHeight;
+    TFLOAT fUp = vDown.Unk7F299154(vDelta);
+    TVector4 vFlat = vDelta - vDown * fUp;
+    if (!(vFlat.MagnitudeSq() >= 0.0001f)) {
+        a_pScreen->x = fHalfWidth;
+        bInX = TFALSE;
+        bInY = TFALSE;
+        if (!(fUp <= 0.0f))
+            a_pScreen->y = a_fTop;
+        else
+            a_pScreen->y = fHeight - a_fBottom;
+    } else {
+        vFlat.Normalise();
+        TFLOAT fCos = vFlat.Unk7F299154(vForward);
+        TMath::Clip(fCos, -1.0f, 1.0f);
+        TVector4 vSide;
+        vSide.CrossProduct(vFlat, vForward);
+        TFLOAT fSide = vSide.Unk7F299154(vDown);
+        TFLOAT fAngle = Unk7F311134(fCos) * TMath::Sign(fSide);
+        if (!(fAngle < -fMaxLeft) && !(fAngle > fMaxRight)) {
+            bInX = TTRUE;
+            a_pScreen->x = (fWidth * fAngle / fHalfFOV + fWidth) * 0.5f;
+        } else if (!(fAngle >= 0.0f)) {
+            a_pScreen->x = a_fLeft;
+            bInX = TFALSE;
+            bLeft = TTRUE;
+        } else {
+            a_pScreen->x = fWidth - a_fRight;
+            bInX = TFALSE;
+        }
+
+        TFLOAT fCosY = vFlat.Unk7F299154(vDelta);
+        TMath::Clip(fCosY, -1.0f, 1.0f);
+        TFLOAT fAngleY = Unk7F311134(fCosY) * TMath::Sign(-fUp);
+        if (!(fAngleY < -fMaxTop) && !(fAngleY > fMaxBottom)) {
+            bInY = TTRUE;
+            a_pScreen->y = (fHeight * fAngleY / fHalfFOVY + fHeight) * 0.5f;
+        } else if (!(fAngleY >= 0.0f)) {
+            a_pScreen->y = a_fTop;
+            bTop = TTRUE;
+            bInY = TFALSE;
+        } else {
+            a_pScreen->y = fHeight - a_fBottom;
+            bInY = TFALSE;
+        }
+    }
+
+    if (!bInX && bInY)
+        return bLeft ? 1 : 2;
+    if (bInX && !bInY)
+        return bTop ? 3 : 4;
+    if (!bInX && !bInY) {
+        if (bTop)
+            return bLeft ? 5 : 6;
+        return !bLeft ? 8 : 7;
+    }
+    return 0;
+}
+
+// A ray from a camera through a screen position: the origin and the
+// direction in world space.
+void TUnk7F055728::Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
+{
+    TQuaternion oRot;
+    TQuaternion *pRot = &oRot;
+    const TVector3 *pPos = (const TVector3 *)&a_pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
+    TMatrix44::Unk7F293890(*pRot, a_pCamera->GetMatrix());
+    Unk7F0570F4(pPos, pRot, a_pScreen, a_pOrigin, a_pDir);
+}
+
+void TUnk7F055728::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
+                               TVector3 *a_pOrigin, TVector3 *a_pDir)
+{
+    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
+    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
+    TRenderContext::PROJECTIONPARAMS *pProj = &m_pUnk8->m_pRenderCtx->m_ProjParams;
+    TVector3 vRay;
+    vRay.x = (a_pScreen->x - pProj->m_Centre.x) / pProj->m_Proj.x;
+    vRay.y = (a_pScreen->y - pProj->m_Centre.y) / pProj->m_Proj.y;
+    vRay.z = 1.0f;
+    TMatrix44 mRot;
+    mRot.SetFromQuaternion(*a_pRot);
+    *(TVector3 *)&mRot.GetTranslation() = *a_pPos;
+    TMatrix44::TransformVector(*a_pDir, mRot, vRay);
+    *a_pOrigin = TVector3::VEC_ZERO;
+    TMatrix44::TransformVector(*a_pOrigin, mRot, *a_pOrigin);
+    *a_pDir -= *a_pOrigin;
+    a_pDir->Normalize();
+}
+
+// Makes the two viewports and the camera object.
+void TUnk7F055728::Unk7F05724C()
+{
+    TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
+    m_pUnk8 = new TViewport(TTRUE);
+    m_pUnk8->SetX(0.0f);
+    m_pUnk8->SetY(0.0f);
+    m_pUnk8->SetWidth((TFLOAT)((TINT *)pMode)[0]);
+    m_pUnk8->SetHeight((TFLOAT)((TINT *)pMode)[1]);
+    TFLOAT fMinZ = lbl_80197CB0;
+    m_pUnk8->SetMinZ(fMinZ);
+    TFLOAT fMaxZ = lbl_80197CAC;
+    m_pUnk8->SetMaxZ(fMaxZ);
+    m_pUnk8->AllowBackgroundClear(TTRUE);
+    m_pUnk8->AllowDepthClear(TTRUE);
+    m_pUnk8->SetBackgroundColor(lbl_80195864->m_aucSource1[0], lbl_80195864->m_aucSource1[1],
+                                lbl_80195864->m_aucSource1[2], lbl_80195864->m_aucSource1[3]);
+    m_pUnk8->m_aUnk18 = TTRUE;
+    m_pUnk8->EnableDefaultBeginRender(TTRUE);
+    m_pUnkC = new TCameraObject;
+    m_pUnk10 = new TUnk7F0613D4;
+    m_pUnk10->SetX(0.0f);
+    m_pUnk10->SetY(0.0f);
+    m_pUnk10->SetWidth((TFLOAT)((TINT *)pMode)[0]);
+    m_pUnk10->SetHeight((TFLOAT)((TINT *)pMode)[1]);
+    m_pUnk10->SetMinZ(fMinZ);
+    m_pUnk10->SetMaxZ(fMaxZ);
+    m_pUnk10->AllowBackgroundClear(TFALSE);
+    m_pUnk10->AllowDepthClear(TFALSE);
+    m_pUnk10->m_aUnk18 = TTRUE;
+    m_pUnk10->EnableDefaultBeginRender(TTRUE);
+}
+
+void TUnk7F055728::Unk7F057484()
+{
+    m_pUnk10->Unk01();
+    m_pUnk8->Unk01();
+}

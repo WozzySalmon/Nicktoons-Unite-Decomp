@@ -1,0 +1,773 @@
+// Unit 0x7F05B9F8-0x7F05DBBC: AModelInstance (with the static initialiser).
+#include <new>
+#include "game/AApplication.h"
+#include "game/ANTEntityManager.h"
+#include "game/TUnk7F057970.h"
+#include "game/TUnk80195870.h"
+#include "game/ACamera.h"
+#include "game/AFXMaterial.h"
+#include "game/AFXMesh.h"
+#include "game/AFXShaderHAL.h"
+#include "game/ANTWorldMaterial.h"
+#include "game/ASkinMaterial.h"
+#include "game/ASkinMaterialHAL.h"
+#include "game/AWorldMaterial.h"
+#include "toshi/TModel.h"
+#include "toshi/TSkeleton.h"
+#include "game/TUnk7F054400.h"
+#include "game/TUnk7F2A7624.h"
+#include "game/TUnk7F05ABDC.h"
+#include "toshi/TManagedModel.h"
+#include "toshi/TDebug.h"
+#include "toshi/T2DList.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TStringManager.h"
+#include "game/ACameraCollisionEdge.h"
+#include "toshi/Unk7F2A40E0.h"
+#include "toshi/TQuaternion.h"
+#include "toshi/TVector2.h"
+#include "game/ASysMesh.h"
+#include "game/ALoadingScreenState.h"
+#include "game/ASysMaterial.h"
+#include "game/TUnk7F311134.h"
+#include "toshi/TMath.h"
+#include "toshi/TResource.h"
+#include "toshi/TShader.h"
+#include "toshi/TTRB.h"
+#include "game/ASSeqController.h"
+#include "game/ATerrainInterface.h"
+#include "game/TUnk80195C20.h"
+#include "game/AFXShader.h"
+#include "game/ASkinShader.h"
+#include "game/AStaticInstanceShader.h"
+#include "game/ASysShader.h"
+#include "game/AWorldShader.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/AMultiViewportManager.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnkGUIElement.h"
+#include "game/AKeyFrameLibraryManager.h"
+#include "game/AModelLoader.h"
+#include "game/ASkinShaderHAL.h"
+#include "game/ASpriteShaderHAL.h"
+#include "game/ASysShaderHAL.h"
+#include "game/AWorldShaderHAL.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F059C10.h"
+#include "game/TUnk80195864.h"
+#include "toshi/TCameraObject.h"
+#include "toshi/TPlane.h"
+#include "toshi/TViewport.h"
+#include "toshi/TRenderContext.h"
+#include "toshi/TOrderTable.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TVector4.h"
+#include "game/TUnk7F1ACA78.h"
+
+// Finds the slot with a key (or TNULL).
+// The model an instance draws.
+static inline TModel *ModelOf(AModelInstance *a_pInstance)
+{
+    return ((TUnk7F2A40E0 *)a_pInstance->m_pUnk04)->m_pModelInstance->m_pModel;
+}
+
+// The signed distance of a point from a plane (as a vector: normal, then
+// distance).
+static inline TFLOAT PlaneDistance(const TVector4 &a_rPlane, const TVector4 &a_rPoint)
+{
+    return a_rPlane.x * a_rPoint.x + a_rPlane.y * a_rPoint.y + a_rPlane.z * a_rPoint.z - a_rPlane.w;
+}
+
+TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390");
+
+TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
+
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+
+void Unk7F05B9B0(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject) __asm__("fn_7F05B9B0");
+
+extern TINT lbl_80197338 __asm__("lbl_80197338");
+
+extern TMatrix44 lbl_8010DA40 __asm__("lbl_8010DA40");
+
+extern TMatrix44 lbl_8010DAF0 __asm__("lbl_8010DAF0");
+
+extern TMatrix44 lbl_8010DB30 __asm__("lbl_8010DB30");
+
+// Builds a matrix that looks along a direction (fn_7F05C334).
+void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir) __asm__("fn_7F05C334");
+
+// The model's translation (the member in the header has no argument: three
+// callers leave r4 alone, so this is the same function with its argument).
+void Unk7F05BF24(AModelInstance *a_pThis, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+
+// The unit's static vectors and matrices: their constructors are the
+// unit's static initialiser (fn_7F05DA2C, called by fn_7F05DB90).
+TVector4 lbl_8010DA80(0.0f, -1.0f, 0.0f, 1.0f);
+
+TVector4 lbl_8010DA90(0.0f, -1.0f, 0.0f, 1.0f);
+
+TVector4 lbl_8010DAA0(0.0f, 0.0f, 1.0f, 1.0f);
+
+TMatrix44 lbl_8010DAB0(0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+
+TMatrix44 lbl_8010DAF0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+
+TMatrix44 lbl_8010DB30(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+
+// Sets the two words at 0x98 from the entry the manager at lbl_80195918 gives.
+class TUnk80195918 {
+public:
+    TINT *Unk7F06CDA0(TINT a_iIndex) __asm__("Unk7F06CDA0__12TUnk7F06A114i");
+    static TUnk80195918 *ms_pSingleton __asm__("lbl_80195918");
+};
+
+// The same plus the texture stages and alphas, and an opacity (the header's
+// member has no argument: its callers leave f1 alone).
+void Unk7F05D414(AModelInstance *a_pThis, TFLOAT a_fOpacity) __asm__("fn_7F05D414");
+
+// Hands the model's transform to the next function (fn_7F05D254 is empty).
+void Unk7F05D254(AModelInstance *a_pThis, TMatrix44 &a_rMatrix) __asm__("fn_7F05D254");
+
+void Unk7F05D258(AModelInstance *a_pThis) __asm__("fn_7F05D258");
+
+// Builds the matrix with the given up vector that looks along a direction
+// (the direction is made square to the up vector first). OpenToshi's
+// LookAtDirection does the same (TMatrix44::Unk7F2933F8).
+void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("fn_7F05C418");
+
+// The model instance's constructor: the defaults of its transform state and
+// the hook it leaves in the transform object.
+AModelInstance::AModelInstance(TUnk7F05ABDC *a_pModel, TUnk7F2A7624 *a_pTransform, TINT a_iUnk)
+    : m_pUnk04(a_pTransform), m_oEmitter8(this), m_uiUnk14(0), m_pUnk18(a_pModel),
+      m_vUnk20(1.0f, 1.0f, 1.0f, 1.0f), m_fUnk30(0.0f), m_vUnk40(0.0f, 0.0f, 0.0f, 0.0f),
+      m_vUnk50(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk60(0.0f, 0.0f, 0.0f, 1.0f),
+      m_vUnk70(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk80(0.0f, 0.0f, 0.0f, 1.0f)
+{
+    m_aiUnk98[0] = 0;
+    m_aiUnk98[1] = 0;
+    m_aiUnk98[2] = 0;
+    m_aiUnk98[3] = 0;
+    m_aiUnk98[4] = 0;
+    m_aiUnk98[5] = 0;
+    m_fUnkB0 = 1.0f;
+    m_uiUnk14 |= 1;
+    m_fUnkB4 = 0.0f;
+    Unk7F05C010(a_iUnk);
+    m_pUnk90 = &m_vUnk20;
+    m_pUnk94 = this;
+    TUINT8 *pHook = (TUINT8 *)m_pUnk04->m_pUnk04;
+    *(void **)(pHook + 0xC) = (void *)Unk7F05B9B0;
+    *(TVector4 ***)(pHook + 0x10) = (TVector4 **)&m_pUnk90;
+}
+
+// The destructor: deletes the transform object. TRefCounted's destructor
+// then sets the count to -1, after the emitter's.
+AModelInstance::~AModelInstance()
+{
+    ((TUnk7F2A40E0 *)m_pUnk04)->Delete();
+    m_pUnk04 = TNULL;
+}
+
+// The transform object's skeleton data, two and three pointers deep.
+TUnk7F05BBAC *AModelInstance::Unk7F05BBAC()
+{
+    return *(TUnk7F05BBAC **)(*(TINT *)(*(TINT *)((TUINT8 *)m_pUnk04 + 4) + 4) + 8);
+}
+
+TSkeletonInstance *AModelInstance::Unk7F05BBC0()
+{
+    return (TSkeletonInstance *)*(TINT *)(*(TINT *)((TUINT8 *)m_pUnk04 + 4) + 4);
+}
+
+TString8 *AModelInstance::Unk7F05BBD0()
+{
+    return &m_pUnk18->m_oName;
+}
+
+// Sets the model's transform from a matrix: the matrix turned by a
+// constant one, with the translation kept.
+void AModelInstance::Unk7F05BBDC(const TMatrix44 &a_rcTransform)
+{
+    if (lbl_80197338 == 0)
+        lbl_80197338 = 1;
+    TMatrix44 mResult;
+    mResult.Multiply(a_rcTransform, lbl_8010DAF0);
+    TMatrix44 mTurned = mResult;
+    lbl_8010DA40 = mTurned;
+    lbl_8010DA40.GetTranslation() = a_rcTransform.GetTranslation();
+    ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->SetMatrix(lbl_8010DA40);
+}
+
+// Places the model at a position looking along a direction.
+void AModelInstance::Unk7F05BD54(const TVector4 &a_rVec, const TVector4 &a_rDir)
+{
+    TMatrix44 mTransform;
+    Unk7F05C334(&mTransform, &a_rDir);
+    mTransform.GetTranslation() = a_rVec;
+    Unk7F05BBDC(mTransform);
+}
+
+// Writes the model's world matrix (the transform turned by a constant
+// matrix, translation kept).
+void AModelInstance::Unk7F05BDBC(TMatrix44 &a_rMatrix)
+{
+    ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
+    TVector4 vTranslation = a_rMatrix.GetTranslation();
+    TMatrix44 mCopy = a_rMatrix;
+    a_rMatrix.Multiply(mCopy, lbl_8010DB30);
+    a_rMatrix.GetTranslation() = vTranslation;
+}
+
+// Moves the model, keeping its direction.
+void AModelInstance::Unk7F05BEC0(const TVector4 &a_rVec)
+{
+    TMatrix44 mTransform;
+    Unk7F05BDBC(mTransform);
+    mTransform.GetTranslation() = a_rVec;
+    Unk7F05BBDC(mTransform);
+}
+
+void Unk7F05BF24(AModelInstance *a_pThis, TVector4 &a_rOut)
+{
+    TMatrix44 mTransform;
+    a_pThis->Unk7F05BDBC(mTransform);
+    a_rOut = mTransform.GetTranslation();
+}
+
+// Looks the model along a direction from where it is.
+void AModelInstance::Unk7F05BF78(const TVector4 &a_rVec)
+{
+    TVector4 vPosition;
+    ::Unk7F05BF24(this, vPosition);
+    Unk7F05BD54(vPosition, a_rVec);
+}
+
+// The model's second matrix row (its direction).
+void AModelInstance::Unk7F05BFBC(TVector4 &a_rOut)
+{
+    TMatrix44 mTransform;
+    Unk7F05BDBC(mTransform);
+    a_rOut = mTransform.AsBasisVector4(BASISVECTOR_UP);
+}
+
+// Shows or hides the model and tells the listeners (events 2 and 3).
+void AModelInstance::Unk7F05C010(TINT a_iUnk)
+{
+    if (a_iUnk == 1 && (m_uiUnk14 & 1) == 0) {
+        TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)m_pUnk04;
+        pObject->m_eFlags |= 1;
+        TINT iEvent = 2;
+        m_oEmitter8.Throw(&iEvent);
+    } else if (a_iUnk == 0 && (m_uiUnk14 & 1)) {
+        TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)m_pUnk04;
+        pObject->m_eFlags &= ~1;
+        TINT iEvent = 3;
+        m_oEmitter8.Throw(&iEvent);
+    }
+    if (a_iUnk == 1)
+        m_uiUnk14 |= 1;
+    else
+        m_uiUnk14 &= ~1U;
+}
+
+// Sets bit 1 of the flags and tells the listeners (event 1 or 0).
+void AModelInstance::Unk7F05C0D0(TINT a_iUnk)
+{
+    if (a_iUnk == 1 && ((m_uiUnk14 >> 1) & 1) == 0) {
+        TINT iEvent = 0;
+        m_oEmitter8.Throw(&iEvent);
+    } else if (a_iUnk == 0 && ((m_uiUnk14 >> 1) & 1)) {
+        TINT iEvent = 1;
+        m_oEmitter8.Throw(&iEvent);
+    }
+    TUINT8 ucFlags = m_uiUnk14;
+    if (a_iUnk == 1)
+        ucFlags |= 2;
+    else
+        ucFlags &= 0xFD;
+    m_uiUnk14 = ucFlags;
+}
+
+// Looks a bone up by name in the skeleton.
+TINT AModelInstance::Unk7F05C16C(const TString8 &a_rName)
+{
+    TUINT8 *pTransform = (TUINT8 *)m_pUnk04;
+    TUINT8 *pSecond = *(TUINT8 **)(pTransform + 4);
+    TSkeleton *pSkeleton = *(TSkeleton **)(*(TUINT8 **)(pSecond + 4) + 8);
+    return pSkeleton->GetBoneID(a_rName, a_rName.Length());
+}
+
+TINT AModelInstance::Unk7F05C1C0(const TString8 &a_rName)
+{
+    TINT iBone = Unk7F05C16C(a_rName);
+    if (iBone == -1)
+        (*(TSkeleton **)(*(TUINT8 **)(*(TUINT8 **)((TUINT8 *)m_pUnk04 + 4) + 4) + 8))->Unk7F2A247C(0);
+    return iBone;
+}
+
+// A bone's transform with the model's scale applied to its translation.
+void AModelInstance::Unk7F05C214(TINT a_iBone, TMatrix44 &a_rMatrix)
+{
+    ((TUnk7F2A40E0 *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, a_rMatrix);
+    a_rMatrix.GetTranslation().Multiply(m_vUnk20);
+}
+
+// The bone's transform in the world: the model's own matrix times the
+// bone's.
+void AModelInstance::Unk7F05C25C(TINT a_iBone, TMatrix44 &a_rMatrix)
+{
+    TMatrix44 mBone;
+    ((TUnk7F2A40E0 *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
+    mBone.GetTranslation().Multiply(m_vUnk20);
+    ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
+    TMatrix44 mModel = a_rMatrix;
+    a_rMatrix.Multiply(mModel, mBone);
+}
+
+// Builds a matrix that looks along a direction, with the up axis +Y (the
+// first row is up x direction).
+void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir)
+{
+    TVector3 vDir = *(const TVector3 *)a_pDir;
+    TVector4 &rRight = a_pOut->AsBasisVector4(BASISVECTOR_RIGHT);
+    TVector4 &rUp = a_pOut->AsBasisVector4(BASISVECTOR_UP);
+    TVector4 &rForward = a_pOut->AsBasisVector4(BASISVECTOR_FORWARD);
+    rUp.AsVector3() = TVector3::VEC_POSY;
+    rForward.AsVector3() = vDir;
+    a_pOut->GetTranslation() = TVector4::VEC_ZERO;
+    rRight.AsVector3().CrossProduct(TVector3::VEC_POSY, vDir);
+    rRight.w = 0.0f;
+    rUp.w = 0.0f;
+    rForward.w = 0.0f;
+}
+
+void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir)
+{
+    TFLOAT fDot = a_pUp->Unk7F299154(*a_pDir);
+    TVector4 vAlong;
+    vAlong.Multiply(*a_pUp, fDot);
+    TVector4 vForward(a_pDir->x - vAlong.x, a_pDir->y - vAlong.y, a_pDir->z - vAlong.z, a_pDir->w);
+    vForward.Normalise();
+    TVector4 vRight;
+    vRight.CrossProduct(vForward, *a_pUp);
+    vRight.Normalise();
+    TVector4 vDown(-a_pUp->x, -a_pUp->y, -a_pUp->z, a_pUp->w);
+    a_pOut->Identity();
+    a_pOut->AsBasisVector4(BASISVECTOR_RIGHT) = vRight;
+    a_pOut->AsBasisVector4(BASISVECTOR_UP) = vDown;
+    a_pOut->AsBasisVector4(BASISVECTOR_FORWARD) = vForward;
+}
+
+void AModelInstance::Unk7F05C5A0(TFLOAT a_fUnk)
+{
+    TUINT8 *pObject = (TUINT8 *)m_pUnk04;
+    *(TFLOAT *)(pObject + 0x88) = a_fUnk;
+    *(TUINT32 *)(pObject + 0x70) |= 4;
+}
+
+TFLOAT AModelInstance::Unk7F05C5B8()
+{
+    return *(TFLOAT *)((TUINT8 *)m_pUnk04 + 0x88);
+}
+
+TINT AModelInstance::Unk7F05C5C4()
+{
+    TMaterial *pMaterial = ModelOf(this)->m_LODs[0].ppMeshes[0]->m_pMaterial;
+    return pMaterial->IsA(&AFXMaterial::ms_oClass);
+}
+
+// The model behind an instance (instance -> scene object -> model instance
+// -> model).
+TBOOL AModelInstance::Unk7F05C628()
+{
+    TMaterial *pMaterial = ModelOf(this)->m_LODs[0].ppMeshes[0]->m_pMaterial;
+    return pMaterial->IsA(&ASkinMaterial::ms_oClass);
+}
+
+// Sets the blend mode of every material of the model (0 for the lit ones
+// and the FX ones).
+void AModelInstance::Unk7F05C68C()
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            if (pMaterial->IsA(&ASkinMaterial::ms_oClass) ||
+                pMaterial->IsA(&AWorldMaterial::ms_oClass) ||
+                pMaterial->IsA(&ANTWorldMaterial::ms_oClass)) {
+                ((AWorldMaterial *)pMaterial)->SetBlendMode(0);
+            } else if (pMaterial->IsA(&AFXMaterial::ms_oClass)) {
+                ((AFXMaterial *)pMaterial)->SetBlendMode(0);
+            }
+        }
+    }
+}
+
+void AModelInstance::Unk7F05C808()
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            if (pMaterial->IsA(&ASkinMaterial::ms_oClass))
+                ((ASkinMaterial *)pMaterial)->SetBlendMode(1);
+            else if (pMaterial->IsA(&AWorldMaterial::ms_oClass))
+                ((AWorldMaterial *)pMaterial)->SetBlendMode(2);
+            else if (pMaterial->IsA(&ANTWorldMaterial::ms_oClass))
+                ((ANTWorldMaterial *)pMaterial)->SetBlendMode(1);
+            else if (pMaterial->IsA(&AFXMaterial::ms_oClass))
+                ((AFXMaterial *)pMaterial)->SetBlendMode(1);
+        }
+    }
+}
+
+// Sets every material to blend mode 2 if the model's are FX ones.
+void AModelInstance::Unk7F05C990()
+{
+    if (Unk7F05C5C4() == 1) {
+        TModel *pModel = ModelOf(this);
+        for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+            TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+            for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++)
+                ((AFXMaterial *)pLOD->ppMeshes[iMesh]->m_pMaterial)->SetBlendMode(2);
+        }
+    } else {
+        Unk7F05C808();
+    }
+}
+
+// Calls Unk7F050240(1) on every FX mesh's materials (CA5C) or (0) (CB24).
+void AModelInstance::Unk7F05CA5C()
+{
+    if (Unk7F05C5C4() == 1) {
+        TModel *pModel = ModelOf(this);
+        for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+            TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+            for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+                AFXMesh *pMesh = (AFXMesh *)pLOD->ppMeshes[iMesh];
+                for (TINT i = 0; i < 3; i++) {
+                    AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)pMesh->m_apMaterials[i];
+                    if (pMaterial)
+                        pMaterial->Unk7F050240(1);
+                }
+            }
+        }
+    }
+}
+
+void AModelInstance::Unk7F05CB24()
+{
+    if (Unk7F05C5C4() == 1) {
+        TModel *pModel = ModelOf(this);
+        for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+            TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+            for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+                AFXMesh *pMesh = (AFXMesh *)pLOD->ppMeshes[iMesh];
+                for (TINT i = 0; i < 3; i++) {
+                    AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)pMesh->m_apMaterials[i];
+                    if (pMaterial)
+                        pMaterial->Unk7F050240(0);
+                }
+            }
+        }
+    }
+}
+
+// Blend modes by class: skin 5, world 4, NT world 3, FX 4.
+void AModelInstance::Unk7F05CBEC()
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            if (pMaterial->IsA(&ASkinMaterial::ms_oClass))
+                ((ASkinMaterial *)pMaterial)->SetBlendMode(5);
+            else if (pMaterial->IsA(&AWorldMaterial::ms_oClass))
+                ((AWorldMaterial *)pMaterial)->SetBlendMode(4);
+            else if (pMaterial->IsA(&ANTWorldMaterial::ms_oClass))
+                ((ANTWorldMaterial *)pMaterial)->SetBlendMode(3);
+            else if (pMaterial->IsA(&AFXMaterial::ms_oClass))
+                ((AFXMaterial *)pMaterial)->SetBlendMode(4);
+        }
+    }
+}
+
+// Stores a value in every FX material (the other classes' checks do nothing).
+void AModelInstance::Unk7F05CD80(TINT a_iUnk)
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            if (pMaterial->IsA(&AFXMaterial::ms_oClass)) {
+                ((AFXMaterial *)pMaterial)->m_iUnk4C = a_iUnk;
+            } else if (!pMaterial->IsA(&ASkinMaterial::ms_oClass)) {
+                if (!pMaterial->IsA(&AWorldMaterial::ms_oClass))
+                    pMaterial->IsA(&ANTWorldMaterial::ms_oClass);
+            }
+        }
+    }
+}
+
+// Calls Unk7F050260 / Unk7F050248 on the FX materials of the meshes.
+void AModelInstance::Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2)
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMesh *pMesh = pLOD->ppMeshes[iMesh];
+            if (pMesh->IsA(&AFXMesh::ms_oClass)) {
+                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2];
+                if (pMaterial)
+                    pMaterial->Unk7F050260(a_iUnk1, 1);
+            }
+        }
+    }
+}
+
+void AModelInstance::Unk7F05CFAC(TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMesh *pMesh = pLOD->ppMeshes[iMesh];
+            if (pMesh->IsA(&AFXMesh::ms_oClass)) {
+                AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2];
+                if (pMaterial)
+                    pMaterial->Unk7F050248(a_iUnk1, a_fUnk1, a_fUnk2);
+            }
+        }
+    }
+}
+
+// Sets (D0AC) or clears (D180) the flag at 0x60 of every skin material's
+// HAL copy, and bit 6 of the model's flags.
+void AModelInstance::Unk7F05D0AC()
+{
+    m_uiUnk14 |= 0x40;
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            if (pMaterial->IsA(&ASkinMaterialHAL::ms_oClass))
+                ((ASkinMaterialHAL *)pMaterial)->m_iUnk60 = 0;
+        }
+    }
+}
+
+void AModelInstance::Unk7F05D180()
+{
+    m_uiUnk14 &= 0xBF;
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            if (pMaterial->IsA(&ASkinMaterialHAL::ms_oClass))
+                ((ASkinMaterialHAL *)pMaterial)->m_iUnk60 = 1;
+        }
+    }
+}
+
+void Unk7F05D254(AModelInstance *, TMatrix44 &) {}
+
+void Unk7F05D258(AModelInstance *a_pThis)
+{
+    TMatrix44 mTransform;
+    a_pThis->Unk7F05BDBC(mTransform);
+    Unk7F05D254(a_pThis, mTransform);
+}
+
+// Scales every LOD's bounding radius (once per mesh, as the original does).
+void AModelInstance::Unk7F05D294(TFLOAT a_fScale)
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++)
+            pLOD->m_aBoundingSphere[3] *= a_fScale;
+    }
+}
+
+// Sets every LOD's bounding sphere centre and, if it is larger, its radius.
+void AModelInstance::Unk7F05D2F0(const TVector4 &a_rVec)
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            *(TVector3 *)pLOD->m_aBoundingSphere = a_rVec.AsVector3();
+            if (!(pLOD->m_aBoundingSphere[3] >= a_rVec.w))
+                pLOD->m_aBoundingSphere[3] = a_rVec.w;
+        }
+    }
+}
+
+// Sets flag 8 on every material.
+void AModelInstance::Unk7F05D374()
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++)
+            pLOD->ppMeshes[iMesh]->m_pMaterial->SetFlags(8, 1);
+    }
+}
+
+void Unk7F05D414(AModelInstance *a_pThis, TFLOAT a_fOpacity)
+{
+    a_pThis->Unk7F05D374();
+    TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)a_pThis->m_pUnk04;
+    pObject->SetTextureStages(0, -1, -1, -1);
+    pObject->SetTextureAlphas(0x80, 0, 0, 0);
+    TUINT8 *pBytes = (TUINT8 *)a_pThis->m_pUnk04;
+    *(TFLOAT *)(pBytes + 0x88) = a_fOpacity;
+    *(TUINT32 *)(pBytes + 0x70) |= 4;
+}
+
+// Stores an opacity on the scene object and flags it (the same as
+// fn_7F05C5A0, a second copy).
+void AModelInstance::Unk7F05D508(TFLOAT a_fUnk)
+{
+    TUINT8 *pObject = (TUINT8 *)m_pUnk04;
+    *(TFLOAT *)(pObject + 0x88) = a_fUnk;
+    *(TUINT32 *)(pObject + 0x70) |= 4;
+}
+
+// Keeps the angle at 0x30 in [0, 2 pi] after adding a turn.
+void AModelInstance::Unk7F05D520(TFLOAT a_fUnk)
+{
+    m_fUnk30 += a_fUnk;
+    if (!(lbl_801984D0 >= m_fUnk30)) {
+        do {
+            m_fUnk30 -= lbl_801984D0;
+        } while (lbl_801984D0 < m_fUnk30);
+    }
+    while (!(m_fUnk30 >= 0.0f))
+        m_fUnk30 += lbl_801984D0;
+}
+
+void AModelInstance::Unk7F05D584(const TVector4 &a_rVec)
+{
+    m_vUnk40 = a_rVec;
+}
+
+// Turns the model to face the camera: its up vector at 0x40 is kept unless
+// it is (nearly) along the view direction.
+void AModelInstance::Unk7F05D5AC()
+{
+    ACamera *pCamera = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    TVector4 vCamera = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
+    TVector4 vDirection = vCamera;
+    TVector4 vPosition;
+    ::Unk7F05BF24(this, vPosition);
+    vDirection.x -= vPosition.x;
+    vDirection.y -= vPosition.y;
+    vDirection.z -= vPosition.z;
+    vDirection.Normalise();
+    TMatrix44 mTurn = TMatrix44::IDENTITY;
+    if (m_vUnk40.MagnitudeSq() < 0.01f || !(__builtin_fabsf(m_vUnk40.Unk7F299154(vDirection)) <= 0.99f)) {
+        ACamera *pCamera2 = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+        TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
+        vForward.x = -vForward.x;
+        vForward.y = -vForward.y;
+        vForward.z = -vForward.z;
+        vForward.w = 1.0f;
+        mTurn.Unk7F2933F8(vDirection, vForward);
+    } else {
+        mTurn.Unk7F2933F8(m_vUnk40, vDirection);
+        TVector4 &rRight = mTurn.AsBasisVector4(BASISVECTOR_RIGHT);
+        rRight.Negate3(rRight);
+        TVector4 &rUp = mTurn.AsBasisVector4(BASISVECTOR_UP);
+        rUp.x = -rUp.x;
+        rUp.y = -rUp.y;
+        rUp.z = -rUp.z;
+    }
+    if (m_fUnk30 != 0.0f)
+        mTurn.Unk7F293358(m_fUnk30);
+    ::Unk7F05BF24(this, mTurn.GetTranslation());
+    Unk7F05BBDC(mTurn);
+}
+
+void AModelInstance::Unk7F05D82C()
+{
+    TINT *pEntry = TUnk80195918::ms_pSingleton->Unk7F06CDA0(0);
+    m_aiUnk98[0] = pEntry[0];
+    m_aiUnk98[1] = pEntry[1];
+}
+
+void AModelInstance::Unk7F05D870()
+{
+    TINT *pEntry = TUnk80195918::ms_pSingleton->Unk7F06CDA0(1);
+    m_aiUnk98[0] = pEntry[0];
+    m_aiUnk98[1] = pEntry[1];
+}
+
+// Turns the model to face the camera.
+void AModelInstance::Unk7F05D8B4()
+{
+    if (m_uiUnk14 & 0x10)
+        Unk7F05D5AC();
+    if (m_uiUnk14 & 0x20)
+        ::Unk7F05D258(this);
+}
+
+// Moves the blend of the state at 0xA8 towards the one at 0xAC.
+void AModelInstance::Unk7F05D900(TFLOAT a_fDeltaTime)
+{
+    TINT iTarget = m_aiUnk98[5];
+    if (m_aiUnk98[4] != iTarget) {
+        TFLOAT fBlend = m_fUnkB4 * a_fDeltaTime + m_fUnkB0;
+        m_fUnkB0 = fBlend;
+        if (!(fBlend < 1.0f)) {
+            m_fUnkB0 = 1.0f;
+            m_aiUnk98[4] = iTarget;
+            m_fUnkB4 = 0.0f;
+        }
+    }
+}
+
+// Registers a callback and its argument.
+void AModelInstance::Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg)
+{
+    if (a_pCallback != TNULL)
+        Unk7F05DA1C();
+    m_aiUnk98[2] = (TINT)a_pCallback;
+    m_aiUnk98[3] = (TINT)a_pArg;
+}
+
+void AModelInstance::Unk7F05D988()
+{
+    void (*pCallback)(void *) = (void (*)(void *))m_aiUnk98[2];
+    if (pCallback != TNULL)
+        pCallback((void *)m_aiUnk98[3]);
+}
+
+// Starts a blend to a state over a time (m_aiUnk98[4] is the current state).
+void AModelInstance::Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime)
+{
+    if (!(a_fTime <= 0.0f) && a_iState != m_aiUnk98[4]) {
+        m_fUnkB0 = 0.0f;
+        m_aiUnk98[5] = a_iState;
+        m_fUnkB4 = 1.0f / a_fTime;
+        return;
+    }
+    m_aiUnk98[4] = a_iState;
+    m_aiUnk98[5] = a_iState;
+    m_fUnkB0 = 1.0f;
+    m_fUnkB4 = 0.0f;
+}
+
+// Sets the model cache's 0x48 flag.
+void AModelInstance::Unk7F05DA1C()
+{
+    m_pUnk18->m_iUnk48 = 1;
+}

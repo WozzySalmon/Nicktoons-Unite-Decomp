@@ -1,0 +1,143 @@
+// Unit 0x7F0574E4-0x7F057970: Unk7F0574E4.
+#include <new>
+#include "game/AApplication.h"
+#include "game/ANTEntityManager.h"
+#include "game/TUnk7F057970.h"
+#include "game/TUnk80195870.h"
+#include "game/ACamera.h"
+#include "game/AFXMaterial.h"
+#include "game/AFXMesh.h"
+#include "game/AFXShaderHAL.h"
+#include "game/ANTWorldMaterial.h"
+#include "game/ASkinMaterial.h"
+#include "game/ASkinMaterialHAL.h"
+#include "game/AWorldMaterial.h"
+#include "toshi/TModel.h"
+#include "toshi/TSkeleton.h"
+#include "game/TUnk7F054400.h"
+#include "game/TUnk7F2A7624.h"
+#include "game/TUnk7F05ABDC.h"
+#include "toshi/TManagedModel.h"
+#include "toshi/TDebug.h"
+#include "toshi/T2DList.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TStringManager.h"
+#include "game/ACameraCollisionEdge.h"
+#include "toshi/Unk7F2A40E0.h"
+#include "toshi/TQuaternion.h"
+#include "toshi/TVector2.h"
+#include "game/ASysMesh.h"
+#include "game/ALoadingScreenState.h"
+#include "game/ASysMaterial.h"
+#include "game/TUnk7F311134.h"
+#include "toshi/TMath.h"
+#include "toshi/TResource.h"
+#include "toshi/TShader.h"
+#include "toshi/TTRB.h"
+#include "game/ASSeqController.h"
+#include "game/ATerrainInterface.h"
+#include "game/TUnk80195C20.h"
+#include "game/AFXShader.h"
+#include "game/ASkinShader.h"
+#include "game/AStaticInstanceShader.h"
+#include "game/ASysShader.h"
+#include "game/AWorldShader.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/AMultiViewportManager.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnkGUIElement.h"
+#include "game/AKeyFrameLibraryManager.h"
+#include "game/AModelLoader.h"
+#include "game/ASkinShaderHAL.h"
+#include "game/ASpriteShaderHAL.h"
+#include "game/ASysShaderHAL.h"
+#include "game/AWorldShaderHAL.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F059C10.h"
+#include "game/TUnk80195864.h"
+#include "toshi/TCameraObject.h"
+#include "toshi/TPlane.h"
+#include "toshi/TViewport.h"
+#include "toshi/TRenderContext.h"
+#include "toshi/TOrderTable.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TVector4.h"
+#include "game/TUnk7F1ACA78.h"
+
+extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
+
+extern TUINT8 lbl_800B7FA0[] __asm__("lbl_800B7FA0");
+
+// Interpolates two matrices row by row.
+void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("fn_7F0578F4");
+
+extern TTRB *lbl_80195860 __asm__("lbl_80195860");
+
+// Loads the level's lighting file (its "Main" symbol is the lighting
+// object) and applies it; if the load fails the file is dropped again.
+void TUnk7F055728::Unk7F0574E4(const TCHAR *a_szPath)
+{
+    Unk7F0578B0();
+    lbl_80195860 = new TTRB;
+    if (lbl_80195860->Load(a_szPath, 0) != 0) {
+        if (lbl_80195860)
+            delete lbl_80195860;
+        lbl_80195860 = TNULL;
+        Unk7F057580();
+        return;
+    }
+    lbl_80195864 = (TUnk80195864 *)lbl_80195860->GetSymbolAddress("Main");
+    Unk7F057580();
+}
+
+// Sets the context's ambient colour from the first packed colour.
+void TUnk7F055728::Unk7F057580()
+{
+    Unk7F057650();
+    TINT iR = lbl_80195864->m_aucSource0[0];
+    TINT iG = lbl_80195864->m_aucSource0[1];
+    TINT iB = lbl_80195864->m_aucSource0[2];
+    TVector4 &rColour = ms_pSingleton->m_pUnk8->m_pRenderCtx->m_AmbientColor;
+    rColour.x = (TFLOAT)iR * (1.0f / 255.0f);
+    rColour.w = 0.0f;
+    rColour.y = (TFLOAT)iG * (1.0f / 255.0f);
+    rColour.z = (TFLOAT)iB * (1.0f / 255.0f);
+}
+
+// Hands the lighting object's sun direction and colour to the renderer.
+void TUnk7F055728::Unk7F057650()
+{
+    TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
+    TMatrix44 mDirection = TMatrix44::ZERO;
+    TMatrix44 mColour = TMatrix44::ZERO;
+    TVector4 vDirection = lbl_80195864->m_vNormal;
+    vDirection.w = 0.0f;
+    vDirection.Normalise();
+    mDirection.AsBasisVector4(BASISVECTOR_RIGHT) = vDirection;
+    pRenderer->SetLightDirectionMatrix(mDirection);
+    TVector4 vColour((TFLOAT)(TINT)lbl_80195864->m_aucDest0[0] * (1.0f / 255.0f),
+                     (TFLOAT)(TINT)lbl_80195864->m_aucDest0[1] * (1.0f / 255.0f),
+                     (TFLOAT)(TINT)lbl_80195864->m_aucDest0[2] * (1.0f / 255.0f), 0.0f);
+    mColour.AsBasisVector4(BASISVECTOR_RIGHT) = vColour;
+    pRenderer->SetLightColourMatrix(mColour);
+}
+
+// Drops the lighting file and points the lighting object at the defaults.
+void TUnk7F055728::Unk7F0578B0()
+{
+    if (lbl_80195860)
+        delete lbl_80195860;
+    lbl_80195860 = TNULL;
+    lbl_80195864 = (TUnk80195864 *)lbl_800B7FA0;
+}
+
+void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT)
+{
+    TVector4 *pOut = (TVector4 *)a_pOut;
+    const TVector4 *pStart = (const TVector4 *)a_pStart;
+    const TVector4 *pFinish = (const TVector4 *)a_pFinish;
+    pOut[0].Lerp4(pStart[0], pFinish[0], a_fT);
+    pOut[1].Lerp4(pStart[1], pFinish[1], a_fT);
+    pOut[2].Lerp4(pStart[2], pFinish[2], a_fT);
+    pOut[3].Lerp4(pStart[3], pFinish[3], a_fT);
+}

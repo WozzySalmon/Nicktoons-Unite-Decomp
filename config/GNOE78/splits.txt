@@ -768,9 +768,34 @@ game/AMultiViewportManager.cpp:
 	.bss        start:0x8010DA10 end:0x8010DA40
 	.sdata      start:0x80195844 end:0x80195854
 
-game/Unk7F055728.cpp:
-	.vmtext     start:0x7F055728 end:0x7F05DBBC
+game/TUnk7F055728.cpp:
+	.vmtext     start:0x7F055728 end:0x7F0574E4
+	.rodata     start:0x8004ECA8 end:0x8004EDD0
+
+game/Unk7F0574E4.cpp:
+	.vmtext     start:0x7F0574E4 end:0x7F057970
+	.rodata     start:0x8004EE48 end:0x8004EEF0
+
+game/TUnk7F057970.cpp:
+	.vmtext     start:0x7F057970 end:0x7F059C10
+	.rodata     start:0x8004EFE0 end:0x8004F160
+
+game/TUnk7F059C10.cpp:
+	.vmtext     start:0x7F059C10 end:0x7F05A498
+	.rodata     start:0x8004F160 end:0x8004F1B8
+
+game/TUnk7F05A498.cpp:
+	.vmtext     start:0x7F05A498 end:0x7F05ABDC
+	.rodata     start:0x8004F1B8 end:0x8004F260
+
+game/TUnk7F05ABDC.cpp:
+	.vmtext     start:0x7F05ABDC end:0x7F05B9F8
+	.rodata     start:0x8004F2D8 end:0x8004F3A0
+
+game/AModelInstance.cpp:
+	.vmtext     start:0x7F05B9F8 end:0x7F05DBBC
 	.ctors      start:0x7F314A34 end:0x7F314A38
+	.rodata     start:0x8004F3A0 end:0x8004F478
 
 game/AModelLoader.cpp:
 	.vmtext     start:0x7F05DBBC end:0x7F05EF50

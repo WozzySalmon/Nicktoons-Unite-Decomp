@@ -20356,3 +20356,25 @@ copies differ and are not merged (75-85 instructions).
   TTextureFactory.h, a `TSTRIPPED` -1.0f stand-in at the end of each, and
   TUnk7F1FE5D0.cpp defines the debris model name table `lbl_800B82B4`
   (`.data` 0x800B82B4, not yet in its `splits.txt` range).
+
+### Unk7F055728 split into seven files
+
+- `Unk7F055728.cpp` was seven source files: TUnk7F055728.cpp (the render
+  manager), Unk7F0574E4.cpp (the lighting file, 0x7F0574E4),
+  TUnk7F057970.cpp (the sky), TUnk7F059C10.cpp, TUnk7F05A498.cpp (the
+  texture records, 0x7F05A498), TUnk7F05ABDC.cpp and AModelInstance.cpp
+  (0x7F05B9F8, with the static initialiser, now
+  `_GLOBAL_.I.__14AModelInstanceP12TUnk7F05ABDCP12TUnk7F2A7624i`). The
+  `.rodata` blocks 0x8004EDD0, 0x8004EEF0 and 0x8004F260 have no code
+  (data-only files) and stay auto-split. Where a few functions sit between
+  two groups, the boundary is a guess (the first function of the next
+  file's first class).
+- None link yet. TUnk7F05A498 has all 23 functions verified and its
+  `.rodata` matches (TRenderName.h first), but the original order is:
+  its out-of-line functions, then `T2DList` instances interleaved with
+  `TTextureStack`'s four functions, `TUnk7F05A510Node::Unk7F05AB00`/
+  `Unk7F05AB6C` and `fn_7F05ABD4`. In ours those are out-of-line and come
+  before the template instances. `Unk7F05A778` calls `fn_7F006264` and
+  `fn_7F0062A4` in AApplication.cpp's range, so `TTextureStack` (on
+  `TUnk7F299EC0`) is probably a template class whose members -frepo
+  spread over units; making it one is the next step.

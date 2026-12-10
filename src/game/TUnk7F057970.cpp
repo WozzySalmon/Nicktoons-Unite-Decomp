@@ -1,0 +1,446 @@
+// Unit 0x7F057970-0x7F059C10: TUnk7F057970.
+#include <new>
+#include "game/AApplication.h"
+#include "game/ANTEntityManager.h"
+#include "game/TUnk7F057970.h"
+#include "game/TUnk80195870.h"
+#include "game/ACamera.h"
+#include "game/AFXMaterial.h"
+#include "game/AFXMesh.h"
+#include "game/AFXShaderHAL.h"
+#include "game/ANTWorldMaterial.h"
+#include "game/ASkinMaterial.h"
+#include "game/ASkinMaterialHAL.h"
+#include "game/AWorldMaterial.h"
+#include "toshi/TModel.h"
+#include "toshi/TSkeleton.h"
+#include "game/TUnk7F054400.h"
+#include "game/TUnk7F2A7624.h"
+#include "game/TUnk7F05ABDC.h"
+#include "toshi/TManagedModel.h"
+#include "toshi/TDebug.h"
+#include "toshi/T2DList.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TStringManager.h"
+#include "game/ACameraCollisionEdge.h"
+#include "toshi/Unk7F2A40E0.h"
+#include "toshi/TQuaternion.h"
+#include "toshi/TVector2.h"
+#include "game/ASysMesh.h"
+#include "game/ALoadingScreenState.h"
+#include "game/ASysMaterial.h"
+#include "game/TUnk7F311134.h"
+#include "toshi/TMath.h"
+#include "toshi/TResource.h"
+#include "toshi/TShader.h"
+#include "toshi/TTRB.h"
+#include "game/ASSeqController.h"
+#include "game/ATerrainInterface.h"
+#include "game/TUnk80195C20.h"
+#include "game/AFXShader.h"
+#include "game/ASkinShader.h"
+#include "game/AStaticInstanceShader.h"
+#include "game/ASysShader.h"
+#include "game/AWorldShader.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/AMultiViewportManager.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnkGUIElement.h"
+#include "game/AKeyFrameLibraryManager.h"
+#include "game/AModelLoader.h"
+#include "game/ASkinShaderHAL.h"
+#include "game/ASpriteShaderHAL.h"
+#include "game/ASysShaderHAL.h"
+#include "game/AWorldShaderHAL.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F059C10.h"
+#include "game/TUnk80195864.h"
+#include "toshi/TCameraObject.h"
+#include "toshi/TPlane.h"
+#include "toshi/TViewport.h"
+#include "toshi/TRenderContext.h"
+#include "toshi/TOrderTable.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TVector4.h"
+#include "game/TUnk7F1ACA78.h"
+
+TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390");
+
+TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
+
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+
+// Loads the sky file, builds the dome's vertices, makes the materials and
+// looks up the two sky textures.
+void TUnk7F057970::Init(const TCHAR *a_szPath)
+{
+    m_pUnk1A0 = new TTRB;
+    if (m_pUnk1A0->Load(a_szPath, 0) != 0) {
+        if (m_pUnk1A0)
+            delete m_pUnk1A0;
+        m_pUnk1A0 = TNULL;
+        return;
+    }
+    m_pUnk1A4 = (TUnk7F057970File *)m_pUnk1A0->GetSymbolAddress("Main");
+    TUINT8 ucRows = m_pUnk1A4->m_ucUnk11;
+    m_iUnk08 = ucRows;
+    m_iUnk0C = m_pUnk1A4->m_ucUnk10;
+    TINT iCount = ucRows * m_pUnk1A4->m_ucUnk10;
+    m_fUnk10 = m_pUnk1A4->m_fUnk0C;
+    m_fUnk14 = m_pUnk1A4->m_fUnk08;
+    m_pUnk18C = new TVector3[iCount];
+    TINT iVertex = 0;
+    TFLOAT fStep = lbl_801984D0 / (TFLOAT)m_iUnk0C;
+    for (TINT iRow = 0; iRow < m_iUnk08; iRow++) {
+        TFLOAT fRow = (TFLOAT)(iRow - 1) / (TFLOAT)(m_iUnk08 - 2);
+        TFLOAT fHeight = fRow * m_fUnk10;
+        if (iRow == 0)
+            fHeight = -35.0f;
+        TFLOAT fRadius = Unk7F312390(fRow * lbl_801984CC) * m_fUnk14;
+        TFLOAT fAngle = 0.0f;
+        for (TINT iColumn = 0; iColumn < m_iUnk0C; iColumn++) {
+            TFLOAT fThis = fAngle;
+            m_pUnk18C[iVertex].x = Unk7F312518(fAngle) * fRadius;
+            fAngle += fStep;
+            m_pUnk18C[iVertex].y = Unk7F312390(fThis) * fRadius;
+            m_pUnk18C[iVertex].z = fHeight;
+            iVertex++;
+        }
+    }
+    ASysShader *pShader = ASysShader::ms_pSingleton;
+    m_pUnk128 = pShader->CreateMaterial(TNULL);
+    m_pUnk128->SetBlendMode(6);
+    m_pUnk128->SetFlags(1, 1);
+    m_pUnk128->m_iNumTex = 0;
+    m_iUnk04 = 1;
+    m_iUnk00 = 1;
+    m_ppUnk120 = (TResource **)TMalloc(4, TNULL, TNULL, -1);
+    for (TUINT i = 0; i < (TUINT)m_iUnk00; i++)
+        m_ppUnk120[i] = TNULL;
+    for (TINT i = 0; i < 4; i++) {
+        m_apUnk12C[i] = pShader->CreateMaterial(TNULL);
+        m_apUnk12C[i]->SetBlendMode(5);
+        m_apUnk12C[i]->SetFlags(1, 1);
+        m_apUnk12C[i]->m_iNumTex = 0;
+    }
+    for (TINT i = 0; i < m_iUnk00; i++)
+        m_ppUnk120[i] = TNULL;
+    Unk7F059A40();
+    Unk7F05949C();
+    m_iUnk1C = 0;
+    m_iUnk18 = 2;
+    TUnk7F05A498 *pTextures = TUnk7F05A498::ms_pSingleton;
+    TString8 oName(m_pUnk1A4->m_szName0, TNULL);
+    oName.Concat(".tga", -1);
+    m_apUnk13C[2] = pTextures->Unk7F05A510(oName);
+    m_apUnk13C[2]->m_iUnk18++;
+    m_aiUnk14C[2] = (TINT)m_apUnk13C[2]->m_pTexture;
+    TString8 oName2(m_pUnk1A4->m_szName1, TNULL);
+    oName2.Concat(".tga", -1);
+    m_apUnk13C[0] = pTextures->Unk7F05A510(oName2);
+    m_apUnk13C[0]->m_iUnk18++;
+    m_aiUnk14C[0] = (TINT)m_apUnk13C[2]->m_pTexture;
+    m_apUnk12C[1]->m_pTextures[0] = (TTexture *)m_aiUnk14C[2];
+    m_apUnk12C[0]->m_pTextures[0] = (TTexture *)m_aiUnk14C[0];
+    m_apUnk12C[1]->m_iNumTex = 1;
+    m_apUnk12C[0]->m_iNumTex = 1;
+    TVector4 aColours[8];
+    for (TINT i = 0; i < 8; i++) {
+        aColours[i].Set((TFLOAT)m_pUnk1A4->m_aucColours[i][0], (TFLOAT)m_pUnk1A4->m_aucColours[i][1],
+                        (TFLOAT)m_pUnk1A4->m_aucColours[i][2], (TFLOAT)m_pUnk1A4->m_aucColours[i][3]);
+        aColours[i].Divide(255.0f);
+    }
+    Unk7F059058(0.0f, (const TMatrix44 *)&aColours[0], (const TMatrix44 *)&aColours[4], 0);
+}
+
+void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("fn_7F0578F4");
+
+// Fills the dome's mesh: positions from the vertex table, a colour per
+// vertex blended from the four colour rows (by the vertex's height and its
+// column), texture coordinates and the triangle strip's indices.
+inline void TUnk7F057970::FillDome(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2,
+                            const TVector4 *a_pRow3)
+{
+    TUINT uiColumns = m_iUnk0C;
+    TINT iRows = m_iUnk08;
+    TFLOAT fHeightScale = 1.0f / m_fUnk10;
+    TUINT16 uiVertices = iRows * uiColumns;
+    TUINT16 uiIndices = iRows * 4 + uiColumns * ((iRows - 1) * 2) - 4;
+    TFLOAT fColumnScale = 1.0f / (TFLOAT)(TINT)uiColumns;
+    ASysMesh *pMesh = (ASysMesh *)m_pUnk124;
+    ASysMesh::LockBuffer oLock;
+    pMesh->Lock(oLock);
+    TVector3 *pPositions = (TVector3 *)oLock.VertexLock.apStreams[0];
+    TUINT32 *pColours = (TUINT32 *)oLock.VertexLock.apStreams[1];
+    TVector2 *pUVs = (TVector2 *)oLock.VertexLock.apStreams[2];
+    TUINT16 *pIndices = oLock.IndexLock.pBuffer;
+    for (TINT iVertex = 0; iVertex < uiVertices; iVertex++) {
+        pPositions[iVertex] = m_pUnk18C[iVertex];
+        TFLOAT fHeight = 0.0f;
+        if (m_pUnk18C[iVertex].z >= 0.0f)
+            fHeight = m_pUnk18C[iVertex].z;
+        TFLOAT fBlend = fHeight / m_fUnk10;
+        TUINT uiHalf = m_iUnk0C >> 1;
+        TUINT uiColumn = iVertex % m_iUnk0C;
+        if (uiColumn > uiHalf)
+            uiColumn = uiHalf - (iVertex % uiHalf);
+        TFLOAT fColumnBlend = (TFLOAT)(TINT)uiColumn / (TFLOAT)(TINT)uiHalf;
+        TVector4 vLow, vHigh, vColour;
+        vLow.Lerp4(*a_pRow0, *a_pRow2, fColumnBlend);
+        vHigh.Lerp4(*a_pRow1, *a_pRow3, fColumnBlend);
+        vColour.Lerp4(vLow, vHigh, fBlend);
+        pColours[iVertex] = ((TINT)(vColour.x * 255.0f) << 24) | ((TINT)(vColour.y * 255.0f) << 16) |
+                            ((TINT)(vColour.z * 255.0f) << 8) | 0xFF;
+        TFLOAT fV = 1.0f - m_pUnk18C[iVertex].z * fHeightScale;
+        TFLOAT fU = (TFLOAT)(TINT)(iVertex % (m_iUnk0C + 1)) * fColumnScale - 0.00390625f;
+        TMath::Clip(fV, 0.005859375f, 0.994140625f);
+        pUVs[iVertex].x = fU;
+        pUVs[iVertex].y = fV;
+    }
+    TINT iIndex = 0;
+    for (TINT iRow = 0; iRow < m_iUnk08 - 1; iRow++) {
+        pIndices[iIndex++] = m_iUnk0C * iRow;
+        pIndices[iIndex++] = m_iUnk0C * iRow;
+        pIndices[iIndex++] = m_iUnk0C * iRow;
+        for (TINT iColumn = 0; iColumn < m_iUnk0C; iColumn++) {
+            pIndices[iIndex++] = iColumn + m_iUnk0C * iRow;
+            pIndices[iIndex++] = iColumn + m_iUnk0C * (iRow + 1);
+        }
+        pIndices[iIndex++] = m_iUnk0C * iRow;
+        pIndices[iIndex++] = m_iUnk0C * (iRow + 1);
+        pIndices[iIndex++] = m_iUnk0C * (iRow + 1);
+    }
+    pMesh->Unlock(uiVertices, uiIndices);
+    pMesh->Validate();
+    pMesh->Render();
+}
+
+// The sky's constructor: the four sky texture names and its default state.
+TUnk7F057970::TUnk7F057970() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
+{
+    m_iUnk19C = 1;
+    m_iUnk198 = 0;
+    m_fUnk10 = 0.0f;
+    m_pUnk18C = TNULL;
+    m_pUnk1A0 = TNULL;
+    m_pUnk1A4 = TNULL;
+    m_iUnk08 = 0;
+    m_iUnk0C = 0;
+    m_iUnk1C = 0;
+    m_iUnk18 = 0;
+    m_fUnk14 = 0.0f;
+    m_oUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    m_oUnk60 = m_oUnk20;
+    m_oUnkA0 = m_oUnk60;
+    m_oUnkE0 = m_oUnkA0;
+    for (TINT i = 0; i < 4; i++) {
+        m_apUnk13C[i] = TNULL;
+        m_aiUnk14C[i] = 0;
+        m_apUnk12C[i] = TNULL;
+    }
+    m_astrSky[0] = "data/sky/skysunny.ppm";
+    m_astrSky[1] = "data/sky/skylrain.ppm";
+    m_astrSky[2] = "data/sky/skyhrain.ppm";
+    m_astrSky[3] = "data/sky/skyheat.ppm";
+}
+
+// Frees the sky's resources.
+TUnk7F057970::~TUnk7F057970()
+{
+    Unk7F0593E4();
+    TResource *pResource = m_pUnk124;
+    pResource->Validate();
+    pResource->OnDestroy();
+    delete pResource;
+    if (m_ppUnk120)
+        TFree(m_ppUnk120);
+    if (m_pUnk18C)
+        TFree(m_pUnk18C);
+    ASysMaterial *pShader = m_pUnk128;
+    pShader->OnDestroy();
+    delete pShader;
+    for (TINT i = 0; i < 4; i++) {
+        if (m_apUnk13C[i] != TNULL) {
+            m_apUnk13C[i]->m_iUnk18--;
+            m_apUnk13C[i] = TNULL;
+        }
+    }
+    for (ASysMaterial **ppShader = m_apUnk12C; ppShader < m_apUnk12C + 4; ppShader++) {
+        ASysMaterial *pShader = *ppShader;
+        if (pShader != TNULL) {
+            pShader->OnDestroy();
+            delete pShader;
+        }
+    }
+    if (m_pUnk1A0)
+        delete m_pUnk1A0;
+    m_pUnk1A4 = TNULL;
+    m_pUnk1A0 = TNULL;
+}
+
+// Draws the sky around the camera: the model-view matrix without its
+// translation, turned to the sky's axes.
+void TUnk7F057970::Unk7F0587AC()
+{
+    TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TMatrix44 mSaved = pContext->m_oModelViewMatrix;
+    TBOOL bFog = TTRUE;
+    if (!(pContext->m_eFlags & TRenderContext::FLAG_FOG))
+        bFog = TFALSE;
+    TMatrix44 mTurn;
+    mTurn.Set(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+    TMatrix44 mView = mSaved;
+    mView.GetTranslation().Set(0.0f, 0.0f, 0.0f, 1.0f);
+    TMatrix44 mResult;
+    mResult.Multiply(mView, mTurn);
+    pContext->SetModelViewMatrix(mResult);
+    pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
+    if (m_iUnk198 != 0) {
+        TFLOAT fT = m_fUnk194 / m_fUnk190;
+        TMatrix44 mA, mB;
+        Unk7F0578F4(&mA, &m_oUnk20, &m_oUnkA0, fT);
+        Unk7F0578F4(&mB, &m_oUnk60, &m_oUnkE0, fT);
+        Unk7F058B70(&mA.AsBasisVector4(BASISVECTOR_RIGHT), &mB.AsBasisVector4(BASISVECTOR_RIGHT),
+                    &mA.AsBasisVector4(BASISVECTOR_FORWARD), &mB.AsBasisVector4(BASISVECTOR_FORWARD), m_iUnk18);
+    } else {
+        if (m_iUnk19C != 0) {
+            Unk7F05954C(m_iUnk1C);
+            m_iUnk19C = 0;
+        }
+        for (TUINT i = 0; i < (TUINT)m_iUnk04; i++) {
+            ASysMesh *pMesh = (ASysMesh *)m_ppUnk120[i];
+            if (pMesh != TNULL) {
+                pMesh->m_pMaterial = m_pUnk128;
+                pMesh->Render();
+            }
+        }
+        Unk7F058B70(&m_oUnk60.AsBasisVector4(BASISVECTOR_RIGHT), &m_oUnk60.AsBasisVector4(BASISVECTOR_UP),
+                    &m_oUnk60.AsBasisVector4(BASISVECTOR_FORWARD), &m_oUnk60.AsBasisVector4(BASISVECTOR_TRANSLATION),
+                    m_iUnk1C);
+    }
+    pContext->SetModelViewMatrix(mSaved);
+    if (bFog)
+        pContext->m_eFlags |= TRenderContext::FLAG_FOG;
+    else
+        pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
+}
+
+// Rebuilds the dome with colours from the given rows and a material.
+void TUnk7F057970::Unk7F058B70(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2,
+                               const TVector4 *a_pRow3, TINT a_iMaterial)
+{
+    if (a_iMaterial < 0)
+        ((ASysMesh *)m_pUnk124)->m_pMaterial = m_pUnk128;
+    else
+        ((ASysMesh *)m_pUnk124)->m_pMaterial = m_apUnk12C[a_iMaterial];
+    FillDome(a_pRow0, a_pRow1, a_pRow2, a_pRow3);
+}
+
+// Starts a blend to two new colour matrices over a_fTime seconds.
+void TUnk7F057970::Unk7F059058(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState)
+{
+    if (m_iUnk198 != 0) {
+        TFLOAT fT = m_fUnk194 / m_fUnk190;
+        Unk7F0578F4(&m_oUnk20, &m_oUnk20, &m_oUnkA0, fT);
+        Unk7F0578F4(&m_oUnk60, &m_oUnk60, &m_oUnkE0, fT);
+    }
+    m_fUnk190 = a_fTime;
+    m_fUnk194 = 0.0f;
+    m_oUnkA0 = *a_pTarget0;
+    m_oUnkE0 = *a_pTarget1;
+    m_iUnk198 = 1;
+    m_iUnk18 = m_iUnk1C;
+    m_iUnk1C = a_iState;
+    m_iUnk19C = 1;
+    if (!(m_fUnk194 < m_fUnk190)) {
+        m_iUnk198 = 0;
+        m_oUnk20 = m_oUnkA0;
+        m_oUnk60 = m_oUnkE0;
+    }
+}
+
+// Advances the sky's blend between two states; when it is done the
+// current state becomes the target.
+TBOOL TUnk7F057970::Unk7F0592D4(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk198 != 0) {
+        m_fUnk194 = m_fUnk194 + a_fDeltaTime;
+        if (!(m_fUnk194 < m_fUnk190)) {
+            m_iUnk198 = 0;
+            m_oUnk20 = m_oUnkA0;
+            m_oUnk60 = m_oUnkE0;
+        }
+    }
+    return TTRUE;
+}
+
+// Frees the resources listed at 0x120.
+void TUnk7F057970::Unk7F0593E4()
+{
+    for (TUINT i = 0; i < (TUINT)m_iUnk00; i++) {
+        TResource *pResource = m_ppUnk120[i];
+        if (pResource != TNULL) {
+            pResource->Validate();
+            pResource->OnDestroy();
+            delete pResource;
+            m_ppUnk120[i] = TNULL;
+        }
+    }
+}
+
+// Makes the dome's mesh (the first resource).
+void TUnk7F057970::Unk7F05949C()
+{
+    TUINT16 uiVertices = m_iUnk08 * m_iUnk0C;
+    // Each row but the last adds two indices per column.
+    TINT iPerRow = (m_iUnk08 - 1) * 2;
+    TUINT16 uiIndices = m_iUnk08 * 4 + m_iUnk0C * iPerRow - 4;
+    ASysMesh *pMesh = ASysShader::ms_pSingleton->CreateMesh(TNULL);
+    m_ppUnk120[0] = (TResource *)pMesh;
+    pMesh = (ASysMesh *)m_ppUnk120[0];
+    if (pMesh != TNULL)
+        pMesh->CreatePools((ASysMesh::FLAGS)0x52, uiVertices, uiIndices);
+}
+
+// Sets one of the sky's materials up and rebuilds the dome with the
+// current colours (0xA0).
+void TUnk7F057970::Unk7F05954C(TINT a_iMaterial)
+{
+    ASysMaterial *pMaterial = m_apUnk12C[a_iMaterial];
+    pMaterial->SetBlendMode(5);
+    pMaterial->m_iNumTex = 1;
+    pMaterial->m_pTextures[0] = (TTexture *)m_aiUnk14C[a_iMaterial];
+    ((ASysMesh *)m_ppUnk120[0])->m_pMaterial = pMaterial;
+    FillDome(&m_oUnkA0.AsBasisVector4(BASISVECTOR_RIGHT), &m_oUnkA0.AsBasisVector4(BASISVECTOR_UP),
+             &m_oUnkA0.AsBasisVector4(BASISVECTOR_FORWARD), &m_oUnkA0.AsBasisVector4(BASISVECTOR_TRANSLATION));
+}
+
+// Makes the second mesh, which uses the first material.
+void TUnk7F057970::Unk7F059A40()
+{
+    TUINT16 uiVertices = m_iUnk08 * m_iUnk0C;
+    TINT iPerRow = (m_iUnk08 - 1) * 2;
+    TUINT16 uiIndices = m_iUnk08 * 4 + m_iUnk0C * iPerRow - 4;
+    ASysMesh *pMesh = ASysShader::ms_pSingleton->CreateMesh(TNULL);
+    m_pUnk124 = (TResource *)pMesh;
+    if (pMesh != TNULL) {
+        if (pMesh->CreatePools((ASysMesh::FLAGS)0x64, uiVertices, uiIndices) == 1)
+            ((ASysMesh *)m_pUnk124)->m_pMaterial = m_apUnk12C[0];
+    }
+}
+
+// A model manager list item for a model with the given matrix.
+TUnk80195870Item::TUnk80195870Item(const TCHAR *a_szName, const TMatrix44 &a_rMatrix)
+{
+    m_oMatrix = a_rMatrix;
+    TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
+    m_iUnk54 = 0;
+    TUnk80195870Entry *pEntry = pManager->Unk7F05A23C(TString8(a_szName, TNULL));
+    pEntry->m_sUsers++;
+    pManager->m_oList328.PushBack(this);
+    m_iKey = pEntry->m_iKey;
+}
+
+TUnk80195870Item::~TUnk80195870Item()
+{
+}
