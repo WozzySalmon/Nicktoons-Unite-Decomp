@@ -110,6 +110,9 @@ public:
     // by-value call's crclr). The AAINavigator unit has the only copy
     // (0x7F1BD934); the name is not known.
     Iterator Unk7F1BD934(T *a_pItem) const;
+    // Inserts a_pItem after the root (AModelLoader's copies, whose
+    // callers pass only the item).
+    void InsertAfter(T *a_pItem);
 };
 
 template <class T>
@@ -197,6 +200,12 @@ typename T2DList<T>::Iterator T2DList<T>::InsertAfter(Iterator a_itWhere, T *a_p
 {
     a_pItem->InsertAfter(a_itWhere.m_pNode);
     return Iterator(a_pItem);
+}
+
+template <class T>
+void T2DList<T>::InsertAfter(T *a_pItem)
+{
+    a_pItem->InsertAfter(&m_oRoot);
 }
 
 template <class T>

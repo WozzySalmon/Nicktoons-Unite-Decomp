@@ -59,7 +59,7 @@ public:
         TMaterial *m_pMaterial;              // 0x8
         TCHAR m_szName[0x40];                // 0xC
         TINT m_iUseCount;                    // 0x4C
-        TRef<TUnk7F05A510> m_aRefs[5];       // 0x50..0x60
+        TUnk7F05A510 *m_aRefs[5];            // 0x50..0x60
         TCHAR m_szName2[0x20];               // 0x64
 
         void AddUse() { m_iUseCount++; }
