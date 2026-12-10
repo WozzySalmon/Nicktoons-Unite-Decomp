@@ -1059,6 +1059,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   and doesn't fold `[n - 1]` into the displacement (`subi; slwi; lwzx`). A
   plain member array gives `slwi; add; lwz off(r)`. `TUnk80195D14`'s player
   array is one (`GetPlayer`'s base/index register order).
+- **A member array of `TString8` (or any class with a destructor) in a
+  `T2Array<T, N>`:** the owner's destructor runs the array's element
+  destructors in a loop either way, but a plain `TString8 m_a[16]` keeps the
+  array's address in r0 (`addic. r0,r30,off` and a later `mr r29,r0`) while
+  the inlined `T2Array` destructor puts it straight in a saved register
+  (`addic. r29,r30,off`). Through `operator[]`, a `m_a[i].m_iStrLen` test
+  becomes `clrrwi.`; the original's `srwi.` is `m_a[i].Length()`
+  (ABikiniBottomRebelEntity, ATriggerCounter).
 - **A struct element with a constructor** makes the containing class's
   constructor build the array with a counted (`mtctr`/`bdnz`) pointer loop.
 - **`TBitField::IsSet(n)` with a constant bit** compiles to
