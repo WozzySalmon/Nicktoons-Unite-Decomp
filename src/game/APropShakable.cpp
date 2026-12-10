@@ -34,6 +34,7 @@
 // Data in other units: the animation name, the identity quaternion used for
 // the spawn records and the global allocator.
 extern TPString8 lbl_80196E78;
+extern TPString8 lbl_80196F54;
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern T2GlobalAllocator lbl_80197624;
 
@@ -49,23 +50,23 @@ TDEFINE_CLASS(APropShakable, AWorldPropAnimated, 0x10000, 16);
 APropShakable::APropShakable()
     : AWorldPropAnimated(),
       m_pUnk170(TNULL),
-      m_strUnk174(TUnk80196F54::ms_pSingleton),
+      m_strUnk174(lbl_80196F54),
       m_iUnk178(0),
       m_iUnk17C(0),
       m_pUnk180(TNULL),
-      m_oVector(&lbl_80197624, 4, 4)
+      m_oVector(&lbl_80197624, 4, 4),
+      m_fUnk1A8(0.0f),
+      m_iUnk1AC(0),
+      m_iUnk1B0(0)
 {
-    m_fUnk1A8 = 0.0f;
+    m_strUnk1B4.m_pPtr = TNULL;
+    m_iUnk1B8 = 0;
     m_iUnk1BC = 0;
     m_iUnk1C0 = 10;
     m_ucUnkB8 |= 0x80;
-    m_iUnk1AC = 0;
-    m_iUnk1B0 = 0;
-    m_strUnk1B4.m_pPtr = TNULL;
-    TINT i = 3;
-    do {
-        m_apUnk19C[--i] = TNULL;
-    } while (i != 0);
+    for (TINT i = 2; i >= 0; i--) {
+        m_apUnk19C[i] = TNULL;
+    }
 }
 
 APropShakable::~APropShakable()
@@ -137,16 +138,10 @@ void APropShakable::Unk7F16A690(TUnk7F069E78 *a_pProperties)
 void APropShakable::Unk7F084654()
 {
     for (TINT i = 0; i < m_oVector.Size(); i++) {
-        TUnk7F16B0DC *pRecord = &m_oVector[i];
-        TPooledString8 *pName = pRecord->m_strUnk34.m_pPtr;
-        bool bNonEmpty = false;
-        if (pName)
-            bNonEmpty = pName->m_oString.m_iStrLen != 0;
-        if (bNonEmpty) {
-            TPString8 strFound = TPString8::Create(TUnk80196050::GetTPString8Pool(), pName->m_oString.m_pBuffer, TNULL);
-            pRecord->m_pUnk38 = ANTEntityManager::ms_pSingleton->Unk7F081A3C(strFound);
+        if (!m_oVector.At(i).m_strUnk34.IsEmpty()) {
+            m_oVector.At(i).m_pUnk38 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_oVector.At(i).m_strUnk34.GetString(), TNULL));
         } else {
-            pRecord->m_pUnk38 = TNULL;
+            m_oVector.At(i).m_pUnk38 = TNULL;
         }
     }
     AWorldPropAnimated::Unk7F084654();
