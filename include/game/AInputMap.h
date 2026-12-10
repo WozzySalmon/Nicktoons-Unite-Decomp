@@ -20,6 +20,16 @@ public:
     typedef TInputDevice::Doodad Doodad;
 
     struct Mapping {
+        Mapping() {}
+        Mapping(Doodad a_iDoodad, TINT a_iCommand) : m_iDoodad(a_iDoodad)
+        {
+            m_iCommand = a_iCommand;
+        }
+        Mapping(const Mapping &a_rOther) : m_iDoodad(a_rOther.m_iDoodad)
+        {
+            m_iCommand = a_rOther.m_iCommand;
+        }
+
         Doodad m_iDoodad; // 0x0
         TINT m_iCommand;  // 0x4
     };

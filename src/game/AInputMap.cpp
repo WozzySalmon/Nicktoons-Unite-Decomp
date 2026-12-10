@@ -287,7 +287,9 @@ void TUnk801956A0::Unk7F0278CC(TInputDevice *a_pDevice)
     pNode->m_iFlag = iFlag;
     pNode->m_pDevice = a_pDevice;
     m_oActiveDevices.Unk7F028064(pNode);
-    DeviceEvent oEvent = {bFound, a_pDevice};
+    DeviceEvent oEvent;
+    oEvent.m_iStatus = bFound;
+    oEvent.m_pDevice = a_pDevice;
     m_oEmitter.Throw(&oEvent);
 }
 
@@ -317,21 +319,23 @@ TInputDevice *TUnk801956A0::Unk7F0279E0() const
 TBOOL TUnk801956A0::Unk7F027A38(TUnk801956A0 *a_pCaller, void *a_pOwner,
                                 TInputInterface::DeviceStatusEvent *a_pEvent)
 {
-    TInputInterface::DeviceStatusEvent *pStatus = a_pEvent;
-    TUnk801956A0 *pThis = a_pCaller;
-    TInputDevice *pDevice = pStatus->pDevice;
-    if (pStatus->eStatus == TInputInterface::DEVICESTATUS_DISCONNECTED) {
-        if (pThis->Unk7F02783C(pDevice)) {
-            pThis->Unk7F027944(pDevice);
-            pDevice->GetClass()->IsA(&TInputDeviceController::ms_oClass);
+    TInputDevice *pDevice = a_pEvent->pDevice;
+    if (a_pEvent->eStatus == TInputInterface::DEVICESTATUS_DISCONNECTED) {
+        if (a_pCaller->Unk7F02783C(pDevice)) {
+            a_pCaller->Unk7F027944(pDevice);
+            if (pDevice) {
+                const TClass *pClass = &TInputDeviceController::ms_oClass;
+                pDevice->GetClass()->IsA(pClass);
+            }
         }
-    } else if (pStatus->eStatus == TInputInterface::DEVICESTATUS_CONNECTED) {
-        if (pDevice->GetClass()->IsA(&TInputDeviceController::ms_oClass)) {
-            pThis->Unk7F0278CC(pDevice);
-            TUnkCommand oCommand = pThis->Unk7F027BF4(pDevice);
-            if (!pThis->Unk7F027D18(pDevice)) {
+    } else if (a_pEvent->eStatus == TInputInterface::DEVICESTATUS_CONNECTED) {
+        const TClass *pClass = &TInputDeviceController::ms_oClass;
+        if (pDevice->GetClass()->IsA(pClass)) {
+            a_pCaller->Unk7F0278CC(pDevice);
+            TUnkCommand oCommand = a_pCaller->Unk7F027BF4(pDevice);
+            if (!a_pCaller->Unk7F027D18(pDevice)) {
                 TUnkCommand oCommandCopy = oCommand;
-                pThis->Unk7F027CD8(pDevice, pThis->Unk7F027D10(oCommandCopy));
+                a_pCaller->Unk7F027CD8(pDevice, a_pCaller->Unk7F027D10(oCommandCopy));
             }
         }
     }
@@ -384,9 +388,9 @@ TUnk801956BC *TUnk801956A0::Unk7F027D18(TInputDevice *a_pDevice)
     TUnkCommand oCommand = Unk7F027BF4(a_pDevice);
     TUnkCommand oCommandCopy = oCommand;
     TINT iIndex = Unk7F027D10(oCommandCopy);
-    if (iIndex == -1)
-        return TNULL;
-    return m_apCommands[iIndex];
+    if (iIndex != -1)
+        return m_apCommands[iIndex];
+    return TNULL;
 }
 
 TINT TUnk801956A0::Unk7F027DA0() { return -1; }
@@ -404,12 +408,14 @@ TINT TUnk801956A0::Unk7F027DA8(TInputDevice *a_pDevice)
 TInputDevice *TUnk801956A0::Unk7F027E24(TINT a_iUnk, TINT a_iPort)
 {
     DeviceList::Iterator it = m_oActiveDevices.Unk7F013368();
+    DeviceList::Iterator end = m_oActiveDevices.Unk7F013378();
     while (it != m_oActiveDevices.Unk7F013378()) {
-        TInputDevice *pDevice = it->m_pDevice;
-        pDevice->GetClass()->IsA(&TInputGCDeviceController::ms_oClass);
-        if (pDevice->GetClass()->IsA(&TInputGCDeviceController::ms_oClass) == 1 &&
-            static_cast<TInputGCDeviceController *>(pDevice)->GetPortIndex() == a_iPort)
-            return pDevice;
+        const TClass *pClass = &TInputGCDeviceController::ms_oClass;
+        if (it->m_pDevice->GetClass()->IsA(pClass) == 1) {
+            TInputGCDeviceController *pController = static_cast<TInputGCDeviceController *>(it->m_pDevice);
+            if (pController->GetPortIndex() == a_iPort)
+                return pController;
+        }
         ++it;
     }
     return TNULL;
@@ -530,12 +536,14 @@ TBOOL AInputMap::LoadFromProperties(PProperties &a_rProperties)
 
 AInputMap::Doodad AInputMap::GetCommandDoodad(TINT a_iCommand)
 {
-    CommandMap::Iterator it = m_DoodadToCommandMap.Begin();
-    CommandMap::Node *pNode = it.GetNode();
-    for (; pNode != m_DoodadToCommandMap.End().GetNode();
-         pNode = static_cast<CommandMap::Node *>(T2GenericRedBlackTree::GetSuccessorOf(pNode))) {
+    CommandMap::Iterator it;
+    it = m_DoodadToCommandMap.Begin();
+    while (it != m_DoodadToCommandMap.End()) {
+        CommandMap::Node *pNode = it.GetNode();
+        TINT iDoodad = pNode->m_Value.m_iDoodad;
         if (a_iCommand == pNode->m_Value.m_iCommand)
-            return pNode->m_Value.m_iDoodad;
+            return iDoodad;
+        ++it;
     }
     return -1;
 }
@@ -609,10 +617,7 @@ template <> T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::Iterator 
 
 AInputMap::CommandMap::Iterator AInputMap::CommandMap::Insert(const TINT &a_rDoodad, const TINT &a_rCommand)
 {
-    Mapping oMapping;
-    oMapping.m_iDoodad = a_rDoodad;
-    oMapping.m_iCommand = a_rCommand;
-    return T2RedBlackTree<Mapping, Comparator>::Insert(oMapping);
+    return T2RedBlackTree<Mapping, Comparator>::Insert(Mapping(a_rDoodad, a_rCommand));
 }
 
 PPropertyName::~PPropertyName()
