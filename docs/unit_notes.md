@@ -20523,3 +20523,33 @@ Not fixed:
   original has one more 16-byte temporary; `(TUnkCommand)Back()` goes to
   a temporary, then `oNext`, then another copy of `oNext`, then the
   argument copy).
+- `game/PPropertyWriter.cpp` `string_needs_quotes` (82 vs 81 -> 81 vs 81,
+  57 off): the length loop counts `a_iLength` down in place (no copy).
+  Left: the original reuses the first `a_iLength == -1` compare (kept in
+  cr3) for the later test, and the shared `return TTRUE` block is the
+  length loop's. `Put(TCHAR, TINT)` (1 off): the original's counter is
+  signed (`bgt`), but every signed form makes the compiler copy the loop
+  test to the top (20 off), so the `TUINT` counter stays.
+- `game/Unk7F1DB0E0.cpp` `Update` (34 vs 36): the original recomputes
+  `2 * fPeriod` at the top of the wrap loop instead of reusing the test's
+  value. In-place phase, `for (;;)` with `break`, a cycle local and
+  `m_fPeriod` in the test don't change it, on any ProDG version.
+- `game/AAIPath.cpp` `ShortcutPath` (65 vs 66): `InsertAfter`'s returned
+  iterator is at 0x8 and `Unk7F1BD934`'s at 0xc, and the address of 0x8 is
+  computed before the inner call into a saved register, as if both calls
+  were inside an inline that returns the iterator. A named result local
+  fixes only the slot order; a static inline wrapper gets 52 off.
+- `toshi/TUnk7F28DF4C.cpp` `IntersectsSphere` (30 off, same count): the
+  loop reduces `vOffset`'s address to a pointer (`vMax` at -0x10 from it)
+  and indexes the sphere and `vMin` by `i*4`; ours reduces `vMin`'s.
+- `toshi/TRenderInterface.cpp` `CreateResource` (71 vs 75): the original
+  compares `a_pParent` with 0 before calling `GetResources()` and keeps
+  the result in cr4 (hence the `mfcr`/`mtcrf`). OpenJPOG's `ReInsert`
+  (`if (!parent) { if (this) { InsertAtRoot(node); return; } }
+  Insert(parent, node);`) gets 73 vs 75 (25 off) but adds a `this` test
+  the original doesn't have; not committed.
+- `toshi/TTextureFactory.cpp` `Dump` (40 off, same count): loop
+  optimisation puts the name pointer and index copy into the loop test
+  block here and in the body in the original.
+- `game/TUnk7F1FFB9C.cpp`, `game/Unk7F27ADA4.cpp` `fn_7F27C218` (107 vs
+  108): register and copy differences only.

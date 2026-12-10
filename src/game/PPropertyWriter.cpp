@@ -116,9 +116,7 @@ TBOOL PPropertyWriter::string_needs_quotes(const TCHAR *a_szString, TINT a_iLeng
         return TFALSE;
     }
 
-    TINT iLength = a_iLength;
-
-    while (iLength > 0) {
+    while (a_iLength > 0) {
         if (TINT8(*pcChar) < 0)
             return TTRUE;
 
@@ -126,7 +124,7 @@ TBOOL PPropertyWriter::string_needs_quotes(const TCHAR *a_szString, TINT a_iLeng
             return TTRUE;
 
         pcChar++;
-        iLength--;
+        a_iLength--;
     }
 
     return TFALSE;
