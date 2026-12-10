@@ -20287,3 +20287,42 @@ copies differ and are not merged (75-85 instructions).
   the schedules): its `TSTRIPPED` copy's 0.0f would still land after the
   vtable in TUnk7F1C2810.cpp. `Unk7F1C28E8` writes the same expression
   through a local.
+
+### Unk7F037D6C split into eleven files
+
+- `Unk7F037D6C.cpp` was eleven source files: TUnk7F037D6C.cpp,
+  TUnk7F03800C.cpp, TUnk7F038698.cpp, TUnk7F038B90.cpp, TUnk7F038C88.cpp,
+  TUnk7F038DD8.cpp, TUnk7F038FAC.cpp, TUnk7F038FFC.cpp, TUnk8019570C.cpp
+  (0x7F039648, the sound loader), TUnk80195710.cpp (0x7F039DC4, the music
+  manager) and ASoundManager.cpp (0x7F03AE0C). The two data-only files at
+  the end stay in ASoundManager's range. Seven link: TUnk7F037D6C,
+  TUnk7F038698, TUnk7F038B90, TUnk7F038C88, TUnk7F038DD8, TUnk7F038FAC and
+  TUnk80195710.
+- Not linked: TUnk7F03800C (`Unk7F038550`, 4 instructions),
+  TUnk7F038FFC (`SetTransform`, 10), ASoundManager (5 functions), and
+  TUnk8019570C: all 15 functions and its .rodata match, but the
+  `T2DynamicVector<TUnk8019570CEntry>::Size` instance comes out four
+  functions later than in the original (the -frepo template order is not
+  first use).
+- The `TUnk7F038698` class moved from TUnk7F20EFA4.h to its own header
+  (TUnk7F20EFA4.h includes it). `TUnk7F038B90::Unk16`-`Unk19` are inline
+  in the class (TUnkGUIElement.h): the original has no out-of-line copies.
+- TUnk7F038FAC.cpp has two `TSTRIPPED` float stand-ins for removed
+  functions whose constants are in its .rodata.
+- TUnk80195710.cpp (music manager): the command classes have all their
+  members inline in the class. Three `TSTRIPPED` stand-ins give the
+  original's .rodata and function order:
+  - `UnkStripped0` (after `Unk7F03A21C`) queues a `TUnk80195710Stream`
+    with a fade parameter: it emits the stream command's vtable and
+    functions, and its 0.0f sits between `Unk7F03A21C`'s and
+    `Unk7F03A324`'s (with it at the end of the file, `Unk7F03A324` loads
+    the wrong 0.0f and vmtext.bin differs by one byte).
+  - `UnkStripped1` (last) passes 30.0f to it: the 30.0f after "Music".
+  - `UnkStripped2` calls the command's destructor directly
+    (`p->TUnk80195710Command::~TUnk80195710Command()`). Without an
+    out-of-line function that uses the base vtable, the base vtable comes
+    out after the inline functions' constants and its destructor last;
+    the inlined destructor call fixes both. A destructor declared in the
+    class and defined in the .cpp gets the order right but the commands'
+    destructors then call it instead of inlining it; defined `inline`
+    after the class it changes nothing.

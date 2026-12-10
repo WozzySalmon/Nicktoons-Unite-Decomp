@@ -207,11 +207,12 @@ public:
     // its colour between 0x00FF00FF and the dimmer 0x007F00FF.
     virtual void SetEnabled(TBOOL a_bEnabled);
     // Return 0 and two constants of .rodata (lbl_800494C8, lbl_800494CC);
-    // the menu entries return their size or margins.
-    virtual TINT Unk16();
-    virtual TFLOAT Unk17();
-    virtual TFLOAT Unk18();
-    virtual void Unk19(TFLOAT a_fWidth);
+    // the menu entries return their size or margins. Inline: the original
+    // writes them (and their 0.0f constants) after the vtable.
+    virtual TINT Unk16() { return 0; }
+    virtual TFLOAT Unk17() { return 0.0f; }
+    virtual TFLOAT Unk18() { return 0.0f; }
+    virtual void Unk19(TFLOAT a_fWidth) {}
 
     // Links the element into a_pOther's ring, after it.
     void Unk7F038C40(TUnk7F038B90 *a_pOther);

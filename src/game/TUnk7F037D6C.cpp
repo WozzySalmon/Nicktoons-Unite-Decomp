@@ -1,0 +1,69 @@
+// Unit 0x7F037D6C-0x7F03800C: TUnk7F037D6C.
+#include <new>
+#include "game/ASoundManager.h"
+#include "game/TUnk7F037D6C.h"
+
+// ---- TUnk7F037D6C: an animated picture ----
+
+TUnk7F037D6C::TUnk7F037D6C(TINT a_iNumFrames, TFLOAT a_fFrameTime)
+    : m_ppFrames(TNULL), m_iNumFrames(a_iNumFrames), m_iFrame(0), m_fFrameTime(a_fFrameTime),
+      m_fTimeLeft(a_fFrameTime)
+{
+    m_ppFrames = new TUnk7F2AECAC *[a_iNumFrames];
+}
+
+TUnk7F037D6C::~TUnk7F037D6C()
+{
+    if (m_ppFrames)
+        delete[] m_ppFrames;
+}
+
+void TUnk7F037D6C::Unk7F037E50(TFLOAT a_fWidth, TFLOAT a_fHeight)
+{
+    m_oPicture.Unk7F2AE640(a_fWidth, a_fHeight);
+}
+
+void TUnk7F037D6C::Unk7F037E74(TINT a_iIndex, TUnk7F2AECAC *a_pEntry)
+{
+    if (a_iIndex == 0)
+        m_oPicture.Unk7F2AE710(a_pEntry);
+    m_ppFrames[a_iIndex] = a_pEntry;
+}
+
+void TUnk7F037D6C::Unk11()
+{
+    m_oPicture.SetColour(0xFFFF8080);
+}
+
+void TUnk7F037D6C::Unk12()
+{
+    m_oPicture.SetColour(0xFFFFFFFF);
+}
+
+void TUnk7F037D6C::Render()
+{
+    m_oPicture.Render();
+    TUnkGUIElement::Render();
+}
+
+void TUnk7F037D6C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_oPicture.GetDimensions(a_rfWidth, a_rfHeight);
+}
+
+void TUnk7F037D6C::Unk13(TFLOAT a_fDeltaTime)
+{
+    m_fTimeLeft -= a_fDeltaTime;
+    if (!(m_fTimeLeft > 0.0f)) {
+        m_fTimeLeft = m_fFrameTime;
+        m_oPicture.Unk7F2AE710(m_ppFrames[m_iFrame++]);
+        if (m_iFrame >= m_iNumFrames)
+            m_iFrame = 0;
+    }
+}
+
+void TUnk7F037D6C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
+{
+    TUnkGUIElement::SetDimensions(a_fWidth, a_fHeight);
+    m_oPicture.SetDimensions(a_fWidth, a_fHeight);
+}

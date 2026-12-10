@@ -65,6 +65,14 @@ public:
     TBOOL Unk7F03A6AC(TINT a_iTrack);
     // Stops the music.
     void Unk7F03A780();
+    // Stand-ins for two functions the original linker removed (their
+    // constants are still in .rodata): UnkStripped0 queues a streamed
+    // track (a TUnk80195710Stream) with a fade in of a_fDuration, and
+    // UnkStripped1 queues one with a 30 second fade. They give the unit
+    // the stream command's vtable and functions, a 0.0f before "Music"
+    // and a 30.0f after it.
+    void UnkStripped0(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fDuration) TSTRIPPED;
+    void UnkStripped1(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C) TSTRIPPED;
 
     // Queues a command (on the second list while the queue is held).
     void Unk7F03A0F8(TUnk80195710Command *a_pCommand);

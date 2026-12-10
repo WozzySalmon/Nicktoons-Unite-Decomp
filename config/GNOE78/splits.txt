@@ -553,11 +553,51 @@ game/AGUITextureFactory.cpp:
 	.rodata     start:0x80048FE8 end:0x80049108
 	.bss        start:0x800E8EB0 end:0x800E8EE0
 
-game/Unk7F037D6C.cpp:
-	.vmtext     start:0x7F037D6C end:0x7F042AD0
+game/TUnk7F037D6C.cpp:
+	.vmtext     start:0x7F037D6C end:0x7F03800C
+	.rodata     start:0x80049108 end:0x800491C8
+
+game/TUnk7F03800C.cpp:
+	.vmtext     start:0x7F03800C end:0x7F038698
+	.rodata     start:0x800491C8 end:0x80049308
+
+game/TUnk7F038698.cpp:
+	.vmtext     start:0x7F038698 end:0x7F038B90
+	.rodata     start:0x80049308 end:0x800493C8
+
+game/TUnk7F038B90.cpp:
+	.vmtext     start:0x7F038B90 end:0x7F038C88
+	.rodata     start:0x800493C8 end:0x800494D0
+
+game/TUnk7F038C88.cpp:
+	.vmtext     start:0x7F038C88 end:0x7F038DD8
+	.rodata     start:0x800494D0 end:0x80049590
+
+game/TUnk7F038DD8.cpp:
+	.vmtext     start:0x7F038DD8 end:0x7F038FAC
+	.rodata     start:0x80049590 end:0x80049658
+
+game/TUnk7F038FAC.cpp:
+	.vmtext     start:0x7F038FAC end:0x7F038FFC
+	.rodata     start:0x80049658 end:0x80049708
+
+game/TUnk7F038FFC.cpp:
+	.vmtext     start:0x7F038FFC end:0x7F039648
+	.rodata     start:0x80049708 end:0x80049820
+
+game/TUnk8019570C.cpp:
+	.vmtext     start:0x7F039648 end:0x7F039DC4
+	.rodata     start:0x80049820 end:0x80049860
+
+game/TUnk80195710.cpp:
+	.vmtext     start:0x7F039DC4 end:0x7F03AE0C
+	.rodata     start:0x80049860 end:0x80049A30
+
+game/ASoundManager.cpp:
+	.vmtext     start:0x7F03AE0C end:0x7F042AD0
 	.ctors      start:0x7F3149DC end:0x7F3149E0
 	.dtors      start:0x7F3152D0 end:0x7F3152D4
-	.rodata     start:0x80049108 end:0x8004A230
+	.rodata     start:0x80049A30 end:0x8004A230
 
 game/Unk7F042AD0.cpp:
 	.vmtext     start:0x7F042AD0 end:0x7F044684

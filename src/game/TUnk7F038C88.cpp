@@ -1,0 +1,44 @@
+// Unit 0x7F038C88-0x7F038DD8: TUnk7F038C88.
+#include <new>
+#include "game/TUnk7F038C88.h"
+
+// ---- TUnk7F038C88: a menu picture ----
+
+TUnk7F038C88::TUnk7F038C88()
+{
+}
+
+TUnk7F038C88::~TUnk7F038C88()
+{
+}
+
+void TUnk7F038C88::SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight)
+{
+    m_oPicture.Unk7F2AE640(a_fWidth, a_fHeight);
+}
+
+void TUnk7F038C88::SetSection(TUnk7F2AECAC *a_pSection)
+{
+    m_oPicture.Unk7F2AE710(a_pSection);
+}
+
+void TUnk7F038C88::Unk11()
+{
+    m_oPicture.SetColour(0xFFFF8080);
+}
+
+void TUnk7F038C88::Unk12()
+{
+    m_oPicture.SetColour(0xFFFFFFFF);
+}
+
+void TUnk7F038C88::Render()
+{
+    m_oPicture.Render();
+    TUnkGUIElement::Render();
+}
+
+void TUnk7F038C88::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_oPicture.GetDimensions(a_rfWidth, a_rfHeight);
+}
