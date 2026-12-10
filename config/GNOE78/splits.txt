@@ -3770,8 +3770,24 @@ game/Unk7F1FD720.cpp:
 	.ctors      start:0x7F315004 end:0x7F315008
 	.dtors      start:0x7F3158B4 end:0x7F3158B8
 
+game/TUnk7F1FE320.cpp:
+	.vmtext     start:0x7F1FE320 end:0x7F1FE5D0
+	.rodata     start:0x800A23B8 end:0x800A23E8
+
+game/TUnk7F1FE5D0.cpp:
+	.vmtext     start:0x7F1FE5D0 end:0x7F1FF8A8
+	.rodata     start:0x800A23E8 end:0x800A2598
+
+game/TUnk80195DB8.cpp:
+	.vmtext     start:0x7F1FF8A8 end:0x7F1FFB9C
+	.rodata     start:0x800A2598 end:0x800A25C8
+
+game/TUnk7F1FFB9C.cpp:
+	.vmtext     start:0x7F1FFB9C end:0x7F20046C
+	.rodata     start:0x800A25C8 end:0x800A26A8
+
 game/ADPL1RatCatchingState.cpp:
-	.vmtext     start:0x7F1FE320 end:0x7F200984
+	.vmtext     start:0x7F20046C end:0x7F200984
 	.ctors      start:0x7F315008 end:0x7F31500C
 	.dtors      start:0x7F3158B8 end:0x7F3158BC
 	.rodata     start:0x800A26A8 end:0x800A2830

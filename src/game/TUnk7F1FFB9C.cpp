@@ -1,0 +1,194 @@
+// Unit 0x7F1FFB9C-0x7F20046C: TUnk7F1FFB9C.
+#include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
+#include "game/TUnk7F1FFB9C.h"
+#include "game/TUnk80195670.h"
+#include "game/TUnk801958E8.h"
+#include "game/ASoundManager.h"
+#include "game/AAnimationBreakpointParticles.h"
+
+// Functions and data defined in other files (some still the original's
+// code, so named by address).
+
+void Unk7F0124B0(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("fn_7F0124B0");
+
+// The rats' shared particle emitter and how many rats use it.
+extern AParticleEmitter *lbl_80195DB0 __asm__("lbl_80195DB0");
+
+extern TINT lbl_80195DB4 __asm__("lbl_80195DB4");
+
+// 2 pi, a constant in .sdata2 that several units read.
+extern const TFLOAT lbl_801984D0;
+
+// The name of the bubbles effect.
+extern TPString8 lbl_80196E44;
+
+// The name of the rats' shadow emitter.
+extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
+
+TUnk7F1FFB9C::TUnk7F1FFB9C()
+{
+    m_iUnk84 = 0;
+    m_iUnk88 = -1;
+    m_fUnk04 = 0.0f;
+    m_fUnk08 = 0.0f;
+    for (TINT i = 0; i < 15; i++) {
+        m_aPair0C[i].m_pTarget = TNULL;
+        m_aPair0C[i].m_fTimer = 0.0f;
+    }
+}
+
+TUnk7F1FFB9C::~TUnk7F1FFB9C()
+{
+    for (TINT i = 0; i < 15; i++) {
+        if (m_aPair0C[i].m_pTarget != TNULL) {
+            m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk84 = 1;
+            m_aPair0C[i].m_pTarget = TNULL;
+            m_aPair0C[i].m_fTimer = 0.0f;
+        }
+    }
+}
+
+void TUnk7F1FFB9C::Unk7F1FFC58(TINT a_iType)
+{
+    TINT iFirst = 4;
+    m_iUnk88 = a_iType;
+    m_fUnk08 = m_fUnk04 = 0.0f;
+    if (a_iType <= 7) {
+        if (a_iType >= iFirst) {
+            m_iUnk84 = 1;
+            return;
+        }
+    }
+    m_iUnk84 = 0;
+}
+
+void TUnk7F1FFB9C::Unk7F1FFC94(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk84) {
+        for (TINT i = 0; i < 15; i++) {
+            AParticleEmitter *pEmitter = m_aPair0C[i].m_pTarget;
+            if (pEmitter) {
+                if (pEmitter->m_pUnkC->m_iUnk8C == 1) {
+                    m_aPair0C[i].m_fTimer -= a_fDeltaTime;
+                    if (!(m_aPair0C[i].m_fTimer > 0.0f)) {
+                        m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk8C = 0;
+                        m_aPair0C[i].m_fTimer = 0.0f;
+                    }
+                } else if (!pEmitter->Unk7F233E20()) {
+                    m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk84 = 1;
+                    m_aPair0C[i].m_pTarget = TNULL;
+                }
+            }
+        }
+        m_fUnk04 += a_fDeltaTime;
+        if (!(m_fUnk04 < 1.0f)) {
+            Unk7F1FFE94();
+            m_fUnk04 -= 1.0f;
+        }
+        m_fUnk08 += a_fDeltaTime;
+        if (!(m_fUnk08 < 0.066f)) {
+            Unk7F1FFDC8();
+            m_fUnk08 -= 0.066f;
+        }
+    }
+}
+
+void TUnk7F1FFB9C::Unk7F1FFDC8()
+{
+    for (TINT i = 0; i < 15; i++) {
+        AParticleEmitter *pEmitter = m_aPair0C[i].m_pTarget;
+        if (pEmitter) {
+            TNodeList<AParticle> *pList = &pEmitter->m_oParticleList;
+            TNodeList<AParticle>::Iterator it = TNULL;
+            for (it = pList->Begin(); it != pList->End(); it++) {
+                TINT iFrame = it->m_iUnk60;
+                if (!(it->m_fLifeTime - it->m_fAge > 0.198f)) {
+                    if (iFrame <= 5)
+                        iFrame = 6;
+                    else
+                        iFrame = 7;
+                } else if (iFrame > 4) {
+                    iFrame = 0;
+                } else {
+                    iFrame++;
+                }
+                it->m_iUnk60 = iFrame;
+            }
+        }
+    }
+}
+
+// Up to three tries at a random spot 3 to 15 units ahead of the camera
+// and up to 5 to either side: casts a ray up from it and, on a hit, calls
+// Unk7F2002F0 at the end of the ray.
+void TUnk7F1FFB9C::Unk7F1FFE94()
+{
+    AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
+    if (!pCamera)
+        return;
+
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    for (TINT i = 0; i < 3; i++) {
+        TFLOAT fSide = pRandom->GetFloatMinMax(-5.0f, 5.0f);
+        TFLOAT fAhead = pRandom->GetFloatMinMax(3.0f, 15.0f);
+        TMatrix44 &rMatrix = pCamera->GetMatrix();
+        TVector4 vForward = rMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+        vForward.w = 1.0f;
+        TVector4 vRight = rMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+        vForward.y = 0.0f;
+        vRight.w = 1.0f;
+        vRight.Multiply(fSide);
+        vForward.Multiply(fAhead);
+        TVector4 vPosition = vRight + vForward + rMatrix.GetTranslation();
+
+        TFLOAT fDistance = 50.0f;
+        TUnk7F063540Hits oHits;
+        if (TUnk801958E8::ms_pSingleton->Unk7F063540(vPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27) &&
+            oHits.Begin() != oHits.End()) {
+            vPosition = vPosition + TVector4::VEC_POSY * fDistance;
+            Unk7F2002F0(vPosition);
+            return;
+        }
+    }
+}
+
+void TUnk7F1FFB9C::Unk7F2002F0(const TVector4 &a_rPosition)
+{
+    TUnk7F1FFB9CPair *pPair = TNULL;
+    for (TINT i = 0; i < 15; i++) {
+        if (m_aPair0C[i].m_pTarget == TNULL) {
+            pPair = &m_aPair0C[i];
+            break;
+        }
+    }
+    if (pPair) {
+        AParticleSystemGeneric *pEffect;
+        switch (m_iUnk88) {
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E44, a_rPosition, TVector4::VEC_NEGY, TTRUE);
+            break;
+        default:
+            pEffect = TNULL;
+            break;
+        }
+        if (pEffect) {
+            pPair->m_pTarget = pEffect->GetEmitter(lbl_80196E44);
+            TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+            pPair->m_fTimer = pRandom->GetFloatMinMax(0.5f, 1.25f);
+            ASoundManager::ms_pSingleton->Unk7F03CE84(0x8F, a_rPosition.AsVector3(), -1.0f);
+        }
+    }
+}
+
+// A stand-in for a function the original linker removed: the -1.0f at the
+// end of this file's .rodata is its constant.
+static TFLOAT UnkStripped() TSTRIPPED;
+static TFLOAT UnkStripped()
+{
+    return -1.0f;
+}

@@ -20193,6 +20193,14 @@ copies differ and are not merged (75-85 instructions).
   initialiser, as a deferred inline would be, but nothing in the file calls
   it. Defined `inline` (anywhere in the file) it isn't written at all;
   out of line it comes before the static initialiser.
+- A global copy of an inline function after the static initialiser is
+  what `#pragma interface` (PPropertyName.h) with `#pragma implementation`
+  here gives. Tried (follow-up): with the pragmas and an implicit
+  destructor, the unit writes `Compare`, `GetName` and `GetSubName` instead
+  (every inline member of the header, and not the unused destructor), and
+  the linked units that include the header stop matching. The original
+  header probably had no inline members but the destructor; that means
+  rewriting the callers of `GetName`/`GetSubName`/`Compare`.
 
 ### Unk7F1CAEC0 split into nine files
 
@@ -20332,3 +20340,19 @@ copies differ and are not merged (75-85 instructions).
     class and defined in the .cpp gets the order right but the commands'
     destructors then call it instead of inlining it; defined `inline`
     after the class it changes nothing.
+
+### ADPL1RatCatchingState split into five files
+
+- `ADPL1RatCatchingState.cpp` was five source files: TUnk7F1FE320.cpp,
+  TUnk7F1FE5D0.cpp, TUnk80195DB8.cpp (0x7F1FF8A8), TUnk7F1FFB9C.cpp and
+  ADPL1RatCatchingState.cpp (0x7F20046C, with the static initialiser).
+  TUnk7F1FE320, TUnk80195DB8 and ADPL1RatCatchingState link.
+- TUnk7F1FE320 and TUnk80195DB8 have a `""` after `"bad_alloc"` but no
+  `[ERROR]` text: AAnimationBreakpointSound.h gives that (any header with
+  only an empty string would). ADPL1RatCatchingState needs TRenderName.h
+  first.
+- TUnk7F1FE5D0 (`Unk7F1FF6C8` differs) and TUnk7F1FFB9C (`Unk7F1FFE94`
+  differs) have matching `.rodata` now: TRenderName.h then
+  TTextureFactory.h, a `TSTRIPPED` -1.0f stand-in at the end of each, and
+  TUnk7F1FE5D0.cpp defines the debris model name table `lbl_800B82B4`
+  (`.data` 0x800B82B4, not yet in its `splits.txt` range).
