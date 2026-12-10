@@ -604,7 +604,7 @@ void TUnk7F060D94::Unk7F060F64()
 TBOOL TUnk7F060D94::Unk7F060DD0(void *a_pDescription)
 {
     struct TDescription {
-        TINT m_iFormat;     // 0x0
+        TUINT m_uiFormat;    // 0x0
         TINT m_iUnk04;
         TUINT m_uiWidth;    // 0x8
         TUINT m_uiHeight;   // 0xC
@@ -619,13 +619,15 @@ TBOOL TUnk7F060D94::Unk7F060DD0(void *a_pDescription)
     TINT iFlags = 0;
     TUINT uiFormat = 6;
     TUINT uiType = 1;
-    switch (pDesc->m_iFormat) {
+    TUnk7F2B5658 *pFactory = static_cast<TRenderGCInterface *>(TRenderInterface::ms_pSingleton)->m_p6B4;
+    switch (pDesc->m_uiFormat) {
     case 0x301: uiFormat = 0; break;
     case 0x302: uiFormat = 2; break;
     case 0x303: uiFormat = 1; break;
     case 0x304: uiFormat = 3; break;
     case 0x305: uiFormat = 4; break;
     case 0x306: uiFormat = 5; break;
+    case 0x307: break;
     case 0x308: uiFormat = 0xE; break;
     case 0x309: uiFormat = 0x11; break;
     case 0x30A: uiFormat = 0x13; break;
@@ -636,7 +638,7 @@ TBOOL TUnk7F060D94::Unk7F060DD0(void *a_pDescription)
     case 0x30F: uiFormat = 9; uiType = 2; break;
     case 0x310: iFlags = 0x10; uiFormat = 9; uiType = 0; break;
     }
-    m_pTexture = static_cast<TRenderGCInterface *>(TRenderInterface::ms_pSingleton)->m_p6B4->Unk7F2B57C0(uiFormat, uiType, pDesc->m_uiWidth, pDesc->m_uiHeight, iFlags | 4, 0, pDesc->m_pData, pDesc->m_pUnk1C, pDesc->m_pUnk20);
+    m_pTexture = pFactory->Unk7F2B57C0(uiFormat, uiType, pDesc->m_uiWidth, pDesc->m_uiHeight, iFlags | 4, 0, pDesc->m_pData, pDesc->m_pUnk1C, pDesc->m_pUnk20);
     return TTRUE;
 }
 
