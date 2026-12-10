@@ -155,12 +155,10 @@ void AProjectileDoodleBob::Unk7F17CFA4()
 void AProjectileDoodleBob::Unk7F17D00C(TVector4 &a_rVelocity, const TVector4 &a_rcTarget)
 {
     TFLOAT fMagnitude = a_rVelocity.Magnitude();
-    TVector4 vDiff(a_rcTarget.x - m_vUnk10.x, a_rcTarget.y - m_vUnk10.y, a_rcTarget.z - m_vUnk10.z, a_rcTarget.w);
-    TVector4 v(vDiff);
-    v.Normalise();
-    TVector4 vScaled;
-    vScaled.Multiply(v, fMagnitude);
-    a_rVelocity = vScaled;
+    const TVector4 &rcPos = m_vUnk10;
+    TVector4 vDirection = a_rcTarget - rcPos;
+    vDirection.Normalise();
+    a_rVelocity = vDirection * fMagnitude;
 }
 
 TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
