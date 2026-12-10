@@ -30,9 +30,13 @@ public:
     void Unk7F197320(TINT a_iMode); // fn_7F197320
     TBOOL Unk7F1973B8(); // fn_7F1973B8
     void Unk7F1973D8(); // fn_7F1973D8
+    // A stand-in for a function the original linker removed: its -1.0f is
+    // the last constant in AWeaponPhaseShift.cpp's .rodata.
+    static TFLOAT UnkStripped2() TSTRIPPED;
 
-    // Stand-in: the original has four zero bytes after "bad_alloc" before
-    // the first weapon name (an unused inline member returning "").
+    // Stand-in: TUnk80195C40.cpp's original has four zero bytes after
+    // "bad_alloc" before the first weapon name (an unused inline member
+    // returning "").
     const TCHAR *UnkStripped() TSTRIPPED;
 
     TINT m_iUnk10;   // 0x10: the mode
