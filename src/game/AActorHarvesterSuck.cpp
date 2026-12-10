@@ -22,10 +22,9 @@ void AActorHarvesterSuck::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vDir = Unk7F084050();
         vDir.y = 0.0f;
         vDir.NormaliseXZ();
-        TVector4 vPos = m_vTranslation;
+        TVector4 vPos = GetTranslation();
         vPos.y += 1.0f;
-        TVector4 vScaled = vDir * -2.0f;
-        TVector4 vTarget = vPos + vScaled;
+        TVector4 vTarget = vPos + vDir * -2.0f;
         pUnk->Unk7F1E5BF8(a_fDeltaTime, &m_vTranslation, &vDir, vTarget);
     }
     AActor::Unk7F082B5C(a_fDeltaTime);
@@ -38,10 +37,9 @@ void AActorHarvesterSuck::Unk7F08461C(TINT a_iUnk)
         TUnk7F1E5474 *pUnk = &m_oUnk170;
         vDir.y = 0.0f;
         vDir.NormaliseXZ();
-        TVector4 vPos = m_vTranslation;
+        TVector4 vPos = GetTranslation();
         vPos.y += 1.0f;
-        TVector4 vScaled = vDir * -2.0f;
-        TVector4 vTarget = vPos + vScaled;
+        TVector4 vTarget = vPos + vDir * -2.0f;
         pUnk->Unk7F1E59D8(&m_vTranslation, &vDir, vTarget);
         pUnk->Unk7F1E5AF8();
     } else {
