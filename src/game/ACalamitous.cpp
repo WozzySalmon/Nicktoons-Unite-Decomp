@@ -588,13 +588,13 @@ void ACalamitous::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     m_fUnk418 -= a_fDeltaTime;
     ((TUnk7F0958F0 *)&m_aUnk304[0xC])->Unk7F095B2C(a_fDeltaTime);
-    ANTCharEntity *pChar = this;
     if (Unk7F084624() == 0xA1 || Unk7F084624() == 0xA9 || Unk7F084624() == 0xA2)
         Unk7F07BFF8(a_fDeltaTime);
     if (Unk7F084624() == 0xA6 || Unk7F084624() == 0xA7 || Unk7F084624() == 0xA8 ||
         Unk7F084624() == 0xA9)
         Unk7F118A78(a_fDeltaTime);
     Unk7F115194();
+    ANTCharEntity *pChar = this;
     pChar->ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
     if (pChar->m_iUnk294 != 0)
         pChar->Unk7F07D8B4(a_fDeltaTime);
@@ -1348,9 +1348,7 @@ void ACalamitous::Unk7F1176B0()
     AProjectileAirBlastGrenade *pGrenade =
         (AProjectileAirBlastGrenade *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vPosition, vVelocity);
     if (pGrenade) {
-        TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-        TFLOAT fTwoPi = g_fTwoPi;
-        pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, fTwoPi * pRandom->GetFloat());
+        pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, g_fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
         ASoundManager::ms_pSingleton->Unk7F03CE84(0x9C, vPosition.AsVector3(), -1.0f);
     }
 }
