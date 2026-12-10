@@ -43,26 +43,25 @@ TDEFINE_CLASS(AJellyFish, APropPlatform, 0x10000, 16);
 AJellyFish::AJellyFish()
     : APropPlatform(s_strAJellyFishName.m_oString, 1)
 {
-    TVector4 vColour(0.36f, 1.0f, 0.36f, 1.0f);
     m_iUnk268 = -1;
     Unk7F08461C(1);
     Unk7F0D3C04();
     Unk7F0D3C78();
     Unk7F0D3CE8();
     Unk7F082720();
-    APropPlatform::Unk7F082B04(vColour);
+    APropPlatform::Unk7F082B04(TVector4(0.64f, 1.0f, 0.64f, 1.0f));
     m_fUnk80 = 1.0f;
     m_fUnk190 = 0.9f;
     Unk7F0D4058(0);
 
-    TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "jellyfish_giant", TNULL);
-    m_pTramp = new APropTramp(strName, 0);
+    m_pTramp = new APropTramp(TPString8::Create(TUnk80196050::GetTPString8Pool(), "jellyfish_giant", TNULL), 0);
+    m_pTramp->m_fUnk190 = 3.5f;
     m_pTramp->Unk7F08461C(0);
     m_pTramp->Unk7F0823C4(0);
     m_pTramp->m_pUnk20->m_iUnk38 = lbl_80197CF8;
     m_pTramp->m_iUnk24 = lbl_80197CF8;
     m_pUnk260 = TNULL;
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 3.5f);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 1.85f);
 }
 
 AJellyFish::~AJellyFish()
@@ -307,24 +306,20 @@ void AJellyFish::Unk7F0D4A50(TFLOAT a_fDeltaTime)
 TINT AJellyFish::Unk7F0D4B14()
 {
     if (m_pUnk260 != TNULL) {
-        TVector4 vTarget = m_pUnk260->Unk7F12A1E4();
-        TVector4 vDir = m_vTranslation - vTarget;
+        TVector4 vDir = m_vTranslation - m_pUnk260->Unk7F12A1E4();
         vDir.Normalise();
         vDir.Multiply(m_fUnk80);
-        TVector4 vPos = m_pUnk260->Unk7F12A1E4();
-        TVector4 vResult = vPos + vDir;
+        TVector4 vResult = m_pUnk260->Unk7F12A1E4() + vDir;
         m_oUnk1C0 = vResult;
         m_iUnk268 = 2;
         return 1;
     }
 
     if (m_oEntries.Unk7F0D5074() > 1) {
-        TUnk7F14E150 *pEntry;
         if (m_iUnk194 + 1 >= m_oEntries.Unk7F0D5074())
-            pEntry = &m_oEntries.m_pEntries[0];
+            m_oUnk1C0 = m_oEntries.m_pEntries[0].m_oUnk10.m_oPos;
         else
-            pEntry = &m_oEntries.m_pEntries[m_iUnk194 + 1];
-        m_oUnk1C0 = pEntry->m_oUnk10;
+            m_oUnk1C0 = m_oEntries.m_pEntries[m_iUnk194 + 1].m_oUnk10.m_oPos;
         m_iUnk268 = 1;
         return 1;
     }
