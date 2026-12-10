@@ -223,29 +223,28 @@ void ALoadingScreenState::OnRemoval()
 void ALoadingScreenState::Unk7F009B24(TFLOAT a_fDeltaTime)
 {
     TFLOAT fVar = a_fDeltaTime;
-    Unk7F28FC74(fVar, 1.0f, 1.0f);
+    Unk7F28FC74(fVar, 0.0f, 1.0f);
     fVar *= 0.9f;
 
-    TUnk7F2AECAC *pEntry = m_pEntryC8;
-    TFLOAT fWidth = (TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08);
-    TFLOAT fHeight = (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
-    TFLOAT fNegWidth = -fWidth * 0.5f;
+    TFLOAT fWidth = m_pEntryC8->GetWidth();
+    TFLOAT fHeight = m_pEntryC8->GetHeight();
+    TFLOAT fNegHalfWidth = -fWidth * 0.5f;
 
-    m_pIconB8->Unk7F2AC944(0.5f, fWidth * fVar + fNegWidth, 1.0f);
-    m_pIconC0->Unk7F2AC944(fWidth * 0.5f, 1.0f, 1.0f);
+    m_pIconB8->Unk7F2AC944(fWidth * fVar + fNegHalfWidth, 0.0f, 0.0f);
+    m_pIconC0->Unk7F2AC944(fWidth * 0.5f, 0.0f, 0.0f);
 
-    TFLOAT fHeightScaled = fWidth * fVar;
-    m_pIconBC->SetDimensions(fHeightScaled, fHeight);
-    m_pIconBC->Unk7F2AC944(fHeightScaled * 0.5f + fNegWidth, 1.0f, 1.0f);
+    fWidth *= fVar;
+    m_pIconBC->SetDimensions(fWidth, fHeight);
+    m_pIconBC->Unk7F2AC944(fWidth * 0.5f + fNegHalfWidth, 0.0f, 0.0f);
 
-    TFLOAT f0 = (TFLOAT)pEntry->m_iUnk0C;
-    TFLOAT f1 = (TFLOAT)pEntry->m_iUnk10;
-    TFLOAT f4 = pEntry->m_fUnk20;
-    TFLOAT f10 = pEntry->m_fUnk34;
-    TFLOAT fCorrection = (f1 - f0) * (1.0f - fVar);
-    f1 -= fCorrection;
-    f4 -= fCorrection;
-    Unk7F2AE6CC(m_pIconBC, &f0, &f1, &f4, &f10);
+    TVector2 aUV0(m_pEntryC8->m_fUnk1C, m_pEntryC8->m_fUnk20);
+    TVector2 aUV1(m_pEntryC8->m_fUnk24, m_pEntryC8->m_fUnk28);
+    TVector2 aUV2(m_pEntryC8->m_fUnk2C, m_pEntryC8->m_fUnk30);
+    TVector2 aUV3(m_pEntryC8->m_fUnk34, m_pEntryC8->m_fUnk38);
+    TFLOAT fCorrection = (aUV1.x - aUV0.x) * (1.0f - fVar);
+    aUV1.x -= fCorrection;
+    aUV2.x -= fCorrection;
+    m_pIconBC->Unk7F2AE6CC(&aUV0, &aUV1, &aUV2, &aUV3);
 }
 
 TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
