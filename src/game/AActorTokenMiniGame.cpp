@@ -14,6 +14,7 @@
 #include "game/ATriggerCounter.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F1C9FA4.h"
+#include "game/TUnk7F1CEA3C.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195958.h"
 #include "game/ANTEntityManager.h"
@@ -63,8 +64,9 @@ void AActorTokenMiniGame::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TUnk7F0699C0 *pTargets = a_pProperties->Unk7F0699C0("StartTargets");
     if (pTargets && pTargets->m_iUnk08 == 7) {
+        const char **ppNames = pTargets->m_pUnk10;
         for (TINT i = 0; i < pTargets->m_iUnk0C && i + 1 <= 0x20; i++)
-            m_aStr294[i] = pTargets->m_pUnk10[i];
+            m_aStr294[i] = ppNames[i];
     }
 
     a_pProperties->Unk7F069C10(m_fUnk28C, "StartTargetTimeDelay");
@@ -233,10 +235,11 @@ void AActorTokenMiniGame::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void AActorTokenMiniGame::Unk7F1A1E54()
 {
-    for (TINT i = 0; i < 0x21 && m_apUnk420[i]; i++) {
-        if (!m_pUnk4A4 && m_apUnk420[i]->GetClass()->IsA(&ATriggerCounter::ms_oClass))
-            m_pUnk4A4 = static_cast<ATriggerCounter *>(m_apUnk420[i]);
-        m_apUnk420[i]->Unk7F08467C(this, TNULL);
+    ANTWorldEntity **ppEntities = m_apUnk420;
+    for (TINT i = 0; i < 0x21 && ppEntities[i]; i++) {
+        if (!m_pUnk4A4 && ppEntities[i]->GetClass()->IsA(&ATriggerCounter::ms_oClass))
+            m_pUnk4A4 = static_cast<ATriggerCounter *>(ppEntities[i]);
+        ppEntities[i]->Unk7F08467C(this, TNULL);
     }
     m_iUnk284 = 1;
 }
@@ -269,7 +272,8 @@ void AActorTokenMiniGame::Unk7F1A2044(TINT a_iString, TINT a_iUnk)
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
     TWCHAR *pText = T2Locale::ms_pSingleton->GetString(a_iString);
     TINT iUnk = a_iUnk == 1 ? Unk7F1A228C() : 0;
-    new (pUnk5C) TUnk7F1CE928(pText, iUnk);
+    // the message object of an in-game menu of type 8
+    ((TUnk7F1CE810 *)pUnk5C)->Unk7F1CE928(pText, iUnk);
 }
 
 void AActorTokenMiniGame::Unk7F1A20F8(TObject *a_pObject)
