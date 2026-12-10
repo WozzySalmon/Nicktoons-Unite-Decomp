@@ -1,6 +1,7 @@
 #ifndef GAME_AACTORTOKENMINIGAME_H
 #define GAME_AACTORTOKENMINIGAME_H
 
+#include "toshi/T2Array.h"
 #include "game/AWorldPropAnimated.h"
 #include "toshi/TPString8.h"
 #include "toshi/TString8.h"
@@ -72,7 +73,7 @@ public:
     TFLOAT m_fUnk288;        // 0x288: the delay timer
     TFLOAT m_fUnk28C;        // 0x28C
     TFLOAT m_fUnk290;        // 0x290
-    TString8 m_aStr294[0x21]; // 0x294..0x41F: the target names
+    T2Array<TString8, 0x21> m_aStr294; // 0x294..0x41F: the target names
     ANTWorldEntity *m_apUnk420[0x21]; // 0x420..0x4A3: the named entities
     ATriggerCounter *m_pUnk4A4; // 0x4A4
     ANTWorldEntity *m_pUnk4A8; // 0x4A8: the player being followed

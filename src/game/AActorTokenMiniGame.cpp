@@ -87,7 +87,7 @@ void AActorTokenMiniGame::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 void AActorTokenMiniGame::Unk7F084654()
 {
     ANTWorldEntity **ppEntity = m_apUnk420;
-    TString8 *pStr = m_aStr294;
+    TString8 *pStr = m_aStr294.GetArray();
     for (TINT i = 0; i < 0x21; i++) {
         if (*pStr && pStr->Length()) {
             ANTEntityManager *pSingleton = ANTEntityManager::ms_pSingleton;
@@ -234,11 +234,12 @@ void AActorTokenMiniGame::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void AActorTokenMiniGame::Unk7F1A1E54()
 {
-    ANTWorldEntity **ppEntities = m_apUnk420;
-    for (TINT i = 0; i < 0x21 && ppEntities[i]; i++) {
-        if (!m_pUnk4A4 && ppEntities[i]->GetClass()->IsA(&ATriggerCounter::ms_oClass))
-            m_pUnk4A4 = static_cast<ATriggerCounter *>(ppEntities[i]);
-        ppEntities[i]->Unk7F08467C(this, TNULL);
+    for (TINT i = 0; i < 0x21; i++) {
+        if (!m_apUnk420[i])
+            break;
+        if (!m_pUnk4A4 && m_apUnk420[i]->GetClass()->IsA(&ATriggerCounter::ms_oClass))
+            m_pUnk4A4 = static_cast<ATriggerCounter *>(m_apUnk420[i]);
+        m_apUnk420[i]->Unk7F08467C(this, TNULL);
     }
     m_iUnk284 = 1;
 }
