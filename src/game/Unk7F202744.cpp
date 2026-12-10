@@ -4138,7 +4138,7 @@ void TUnk7F211DF8::Unk7F2121AC(const TUnk7F1D7E78 *a_pRecord)
     m_pUnk70->AddChildTail(m_pUnk78);
     m_pUnk70->AddChildTail(m_pUnk74);
     T2GUITransform *pTransform = &m_pUnk70->m_oTransform;
-    pTransform->m_aVectors[2].x += TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk64;
+    pTransform->SetTranslation(pTransform->m_aVectors[2].x + TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk64, pTransform->m_aVectors[2].y);
 
     m_pUnk64 = new TUnk7F2AE5C0();
     m_pUnk64->Unk7F2AE640(fWidth, fHeight);

@@ -93,12 +93,12 @@ void TUnk7F1C976C::Unk01()
     pEntry->AddChildHead(m_pUnk128);
     m_pMenu->m_pUnkC->AddChildTail(m_pUnk124);
     T2GUITransform &rRow = m_pUnk124->m_oTransform;
-    rRow.m_aVectors[2].y += pColours->m_fUnk16C;
+    rRow.SetTranslation(rRow.m_aVectors[2].x, rRow.m_aVectors[2].y + pColours->m_fUnk16C);
     Unk7F1CB490(1);
     Unk7F1CB594(1);
     m_iUnk118 = 3;
     T2GUITransform &rMenu = m_pMenu->m_pUnkC->m_oTransform;
-    rMenu.m_aVectors[2].y += pColours->m_fUnk148;
+    rMenu.SetTranslation(rMenu.m_aVectors[2].x, rMenu.m_aVectors[2].y + pColours->m_fUnk148);
     m_pMenu->Unk7F21038C(-pColours->m_fUnk15C);
     TUINT32 uiTitle = (TINT)(pColours->m_afUnk150[0] * 255.0f) << 24 | (TINT)(pColours->m_afUnk150[1] * 255.0f) << 16 |
                       (TINT)(pColours->m_afUnk150[2] * 255.0f) << 8 | 0xFF;

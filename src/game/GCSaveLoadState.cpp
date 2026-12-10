@@ -286,6 +286,6 @@ void GCSaveLoadState::Unk7F2452BC()
         m_pSKU->m_pUnkA8->SetAttachment(7, 1);
         m_pMenu->m_pUnkC->AddChildTail(m_pSKU->m_pUnkA8);
         T2GUITransform &rTransform = m_pSKU->m_pUnkA8->m_oTransform;
-        rTransform.m_aVectors[2].y += 13.0f;
+        rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y + 13.0f);
     }
 }

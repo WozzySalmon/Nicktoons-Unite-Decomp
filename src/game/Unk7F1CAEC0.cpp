@@ -757,7 +757,7 @@ void TUnk7F1CD46C::Unk01()
     m_pMenu->Unk7F210220(0);
     {
         T2GUITransform &rTransform = m_pMenu->m_pUnkC->m_oTransform;
-        rTransform.m_aVectors[2].y += pColours->m_fUnkA4;
+        rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y + pColours->m_fUnkA4);
     }
     m_iUnk118 = 3;
 
@@ -774,7 +774,7 @@ void TUnk7F1CD46C::Unk01()
     m_pUnk128->m_uiFlags &= ~1;
     {
         T2GUITransform &rTransform = m_pUnk128->m_oTransform;
-        rTransform.m_aVectors[2].y -= pColours->m_fUnkA8;
+        rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y - pColours->m_fUnkA8);
     }
     pRoot->AddChildTail(m_pUnk128);
     Unk7F1CB594(1);
@@ -835,7 +835,7 @@ void TUnk7F1CD46C::Unk08(TFLOAT a_fDeltaTime)
             Unk7F1CB7D0();
             {
                 T2GUITransform &rTransform = m_pMenu->m_pUnk68->m_oTransform;
-                rTransform.m_aVectors[2].y -= TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkA4;
+                rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y - TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkA4);
             }
             m_iUnk124 = 4;
             break;
