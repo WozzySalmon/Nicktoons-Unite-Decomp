@@ -39,9 +39,28 @@ public:
     TUnk7F196928(T2Allocator *a_pAllocator);
     ~TUnk7F196928();
 
-    static T2GenericRedBlackTreeNode **Unk7F1969C8(T2GenericRedBlackTreeNode **a_ppOut, TUnk7F196928 *a_pTree);
-    static T2GenericRedBlackTreeNode **Unk7F196A00(T2GenericRedBlackTreeNode **a_ppOut, TUnk7F196928 *a_pTree);
-    T2GenericRedBlackTreeNode *Unk7F196A0C(T2GenericRedBlackTreeNode **a_ppNode, T2GenericRedBlackTreeNode **a_ppEnd);
+    // The tree's iterator, as in T2RedBlackTree: a node pointer with the
+    // successor step. Only the functions below use it.
+    class Iterator {
+    public:
+        Iterator() {}
+        Iterator(T2GenericRedBlackTreeNode *a_pNode) : m_pNode(a_pNode) {}
+        Iterator(const Iterator &a_rOther) : m_pNode(a_rOther.m_pNode) {}
+        T2GenericRedBlackTreeNode *GetNode() const { return m_pNode; }
+        TBOOL operator==(const Iterator &a_rOther) const { return m_pNode == a_rOther.m_pNode; }
+        TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
+        Iterator &operator++()
+        {
+            m_pNode = GetSuccessorOf(m_pNode);
+            return *this;
+        }
+
+        T2GenericRedBlackTreeNode *m_pNode;
+    };
+
+    Iterator Unk7F1969C8();
+    Iterator Unk7F196A00();
+    void Unk7F196A0C(T2GenericRedBlackTreeNode **a_ppNode, T2GenericRedBlackTreeNode **a_ppEnd);
     void Unk7F196AA8();
     static TUnk7F196928 **Unk7F196AFC(TUnk7F196928 **a_ppOut, TUnk7F196928 *a_pTree, TUnk7F1948BC *a_pValue);
 };
@@ -66,6 +85,10 @@ public:
 // A tiny value object used by fn_7F196C18.
 class TUnk7F196C18 {
 public:
+    TUnk7F196C18() {}
+    TUnk7F196C18(TCHAR *a_pzName, TINT a_iIndex) : m_pzUnk0(a_pzName), m_iUnk4(a_iIndex) {}
+    TUnk7F196C18(const TUnk7F196C18 &a_rOther) : m_pzUnk0(a_rOther.m_pzUnk0), m_iUnk4(a_rOther.m_iUnk4) {}
+
     TCHAR *m_pzUnk0;
     TINT m_iUnk4;
 
