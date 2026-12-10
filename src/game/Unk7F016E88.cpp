@@ -85,26 +85,23 @@ TBOOL TUnk7F016E88::OnAttach()
     m_pUnk84->m_uiUnk44 = 1;
     m_pUnk84->m_uiFlags &= ~1;
 
-    pSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
+    TUnk7F2AECAC *pBarSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
     m_pUnk80 = new TUnk7F038C88();
-    m_pUnk80->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                      (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
-    m_pUnk80->SetSection(pSection);
+    m_pUnk80->SetSize((TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08),
+                      (TFLOAT)(pBarSection->m_iUnk14 - pBarSection->m_iUnk0C));
+    m_pUnk80->SetSection(pBarSection);
     m_pUnk80->m_iUnk94 = m_uiUnk88;
     m_pUnk80->m_uiUnk44 = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pUnk80->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
     TVector2 vSpan(vUV1.x - vUV0.x, vUV1.y - vUV0.y);
     m_vUnk90 = vSpan;
-    m_fUnk98 = (TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08);
+    m_fUnk98 = (TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08);
     m_pUnk80->SetEnabled(TTRUE);
     m_pUnk80->m_uiFlags &= ~1;
 
-    TUnkGUIElement *pElement = m_pUnk84;
-    pElement->Unk7F2AC218();
-    pElement->m_pParent = TNULL;
-    m_pUnk84->m_iUnk30 = 0;
-    m_pUnk84->m_iUnk2C = 0;
+    m_pUnk84->RemoveFromParent();
+    m_pUnk84->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnk84);
     TINT iX = m_oRectA8.m_iX;
     TINT iY = m_oRectA8.m_iY;
@@ -113,11 +110,8 @@ TBOOL TUnk7F016E88::OnAttach()
     TFLOAT fW, fH;
     m_pUnk84->GetDimensions(fW, fH);
 
-    pElement = m_pUnk80;
-    pElement->Unk7F2AC218();
-    pElement->m_pParent = TNULL;
-    m_pUnk80->m_iUnk30 = 0;
-    m_pUnk80->m_iUnk2C = 0;
+    m_pUnk80->RemoveFromParent();
+    m_pUnk80->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnk80);
     iRootW += m_oRectA8.m_iWidth;
     iY += m_oRectA8.m_iHeight;
