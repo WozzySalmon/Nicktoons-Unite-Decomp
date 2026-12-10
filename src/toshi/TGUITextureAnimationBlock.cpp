@@ -97,27 +97,24 @@ TBOOL TGUITextureAnimationBlock::Load(PPropertyReader *a_pReader)
 
 TBOOL TGUITextureAnimationBlock::Save(PPropertyWriter *a_pWriter)
 {
+    TGUIManager *pManager = TGUIManager::GetSingleton();
+    TNodeList<TGUITextureSection> *pSections = pManager->GetTextureSectionList();
     if (!a_pWriter->PutBlockHeader(m_strName))
         return TFALSE;
 
-    TGUIManager *pManager = TGUIManager::GetSingleton();
-    TNodeList<TGUITextureSection> *pSections = pManager->GetTextureSectionList();
     TNodeList<TGUITextureSection>::Iterator it = pSections->Begin();
     TNodeList<TGUITextureSection>::Iterator itEnd = pSections->End();
     for (; it != itEnd; it++) {
-        if (it->GetClass() != &TGUITextureAnimation::ms_oClass)
+        TGUITextureSection *pSection = it;
+        if (pSection->GetClass() != &TGUITextureAnimation::ms_oClass)
             continue;
 
-        TGUITextureAnimation *pAnimation = static_cast<TGUITextureAnimation *>((TGUITextureSection *)it);
-        TINT iNumFrames = pAnimation->m_aFrames.Size();
-
+        TGUITextureAnimation *pAnimation = static_cast<TGUITextureAnimation *>(pSection);
         PPropertyValue oFrames(new PPropertyValueArray());
-        oFrames.GetArray()->Resize(iNumFrames);
-        oFrames.GetArray()->SetSize(iNumFrames);
-        for (TINT i = 0; i < iNumFrames; i++) {
+        oFrames.GetArray()->SetNumElements(pAnimation->m_aFrames.Size());
+        for (TINT i = 0; i < pAnimation->m_aFrames.Size(); i++) {
             PPropertyValue oFrame(new PPropertyValueArray());
-            oFrame.GetArray()->Resize(4);
-            oFrame.GetArray()->SetSize(4);
+            oFrame.GetArray()->SetNumElements(4);
 
             TUINT16 uiX, uiY, uiWidth, uiHeight;
             pAnimation->GetBBox(uiX, uiY, uiWidth, uiHeight, i + 1);
@@ -134,15 +131,15 @@ TBOOL TGUITextureAnimationBlock::Save(PPropertyWriter *a_pWriter)
         a_pWriter->PutSpace();
         a_pWriter->Put(pAnimation->m_fFrequency);
         a_pWriter->PutSpace();
-        a_pWriter->Put(TUINT(pAnimation->m_uiX));
+        a_pWriter->Unk7F28D9CC(pAnimation->m_uiX);
         a_pWriter->PutSpace();
-        a_pWriter->Put(TUINT(pAnimation->m_uiY));
+        a_pWriter->Unk7F28D9CC(pAnimation->m_uiY);
         a_pWriter->PutSpace();
-        a_pWriter->Put(TUINT(pAnimation->m_uiWidth));
+        a_pWriter->Unk7F28D9CC(pAnimation->m_uiWidth);
         a_pWriter->PutSpace();
-        a_pWriter->Put(TUINT(pAnimation->m_uiHeight));
+        a_pWriter->Unk7F28D9CC(pAnimation->m_uiHeight);
         a_pWriter->PutSpace();
-        a_pWriter->Put(TUINT(pAnimation->m_uiRotation));
+        a_pWriter->Unk7F28D9CC(pAnimation->m_uiRotation);
         a_pWriter->PutSpace();
         a_pWriter->Put(TBOOL(pAnimation->m_bWrap));
         a_pWriter->PutSpace();
