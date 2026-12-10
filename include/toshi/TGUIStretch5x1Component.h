@@ -5,6 +5,10 @@
 #include "toshi/TGUIComponent.h"
 #include "toshi/TGUIComponentInfo.h"
 #include "toshi/TGUIElement.h"
+#include "toshi/TGUIFunction.h"
+#include "toshi/TGUIColour.h"
+#include "toshi/TGUIRectangle.h"
+#include "toshi/TMath.h"
 
 class TGUIDisplayContext;
 class TGUIRectangle;
@@ -54,6 +58,10 @@ public:
     static TGUIComponentInfo ms_component_info;
 
 private:
+    // Inline helpers for the animated path of Paint.
+    TSTRIPPED TINT ComputeAlphaFunction(TFLOAT a_fTime) const;
+    TSTRIPPED void ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const;
+
     TGUIElement m_aElements[Element_NUMOF]; // 0x20, five elements of 0x24 bytes
 };
 
@@ -71,5 +79,21 @@ inline void TGUIStretch5x1Component::operator delete(void *a_pThis)
 
 inline void *TGUIStretch5x1Component::operator new(unsigned int, void *a_pPlace) { return a_pPlace; }
 
+
+inline TINT TGUIStretch5x1Component::ComputeAlphaFunction(TFLOAT a_fTime) const
+{
+    TINT iAlpha = (TUINT8)(TINT)(m_apFunctions[Function_Alpha]->Compute(a_fTime) * 255.0f);
+    TMath::Clip(iAlpha, 0, 255);
+    return iAlpha;
+}
+
+inline void TGUIStretch5x1Component::ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const
+{
+    TINT iSize = (TINT)m_apFunctions[Function_Size]->Compute(a_fTime);
+    a_rOffset.m_iX = -iSize / 2;
+    a_rOffset.m_iY = -iSize / 2;
+    a_rOffset.m_iWidth = iSize;
+    a_rOffset.m_iHeight = iSize;
+}
 
 #endif
