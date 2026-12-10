@@ -20369,12 +20369,19 @@ copies differ and are not merged (75-85 instructions).
   (data-only files) and stay auto-split. Where a few functions sit between
   two groups, the boundary is a guess (the first function of the next
   file's first class).
-- None link yet. TUnk7F05A498 has all 23 functions verified and its
-  `.rodata` matches (TRenderName.h first), but the original order is:
-  its out-of-line functions, then `T2DList` instances interleaved with
-  `TTextureStack`'s four functions, `TUnk7F05A510Node::Unk7F05AB00`/
-  `Unk7F05AB6C` and `fn_7F05ABD4`. In ours those are out-of-line and come
-  before the template instances. `Unk7F05A778` calls `fn_7F006264` and
-  `fn_7F0062A4` in AApplication.cpp's range, so `TTextureStack` (on
-  `TUnk7F299EC0`) is probably a template class whose members -frepo
-  spread over units; making it one is the next step.
+- TUnk7F05A498 links (follow-up). In the original its out-of-line
+  functions are followed by the `T2DList` instances with the record
+  stack's four functions among them, then the record's `Unk7F05AB00`/
+  `Unk7F05AB6C` and `fn_7F05ABD4`. That fits:
+  - the record stack is a class template, `TUnk7F299EC0Stack<T>`
+    (TUnk7F1ACA78.h, on a non-template base `TUnk7F299EC0` with the
+    constructor, `Push` and `Pop`; `TTextureStack` is
+    `TUnk7F299EC0Stack<TUnk7F05A510Node *>`), whose members -frepo spread
+    over units: AApplication.cpp holds `PopBack` and `Clear` (were
+    `fn_7F006284`/`fn_7F0062A4`), this file the other four (renamed to
+    their template names);
+  - the record's two functions and the entry's name
+    (`TTextureEntry::GetName`, was `fn_7F05ABD4`) are `inline` and
+    defined at the end of the file, after their callers, so they are
+    called and written last.
+- The other pieces have differing functions.

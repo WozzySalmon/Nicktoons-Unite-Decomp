@@ -96,6 +96,9 @@ public:
 // One entry of a texture library's "TTL" table (0x34 bytes).
 class TTextureEntry {
 public:
+    // The entry's name (defined at the end of this file, so it is called).
+    const TCHAR *GetName() const;
+
     TINT m_iUnk00;
     const TCHAR *m_szName; // 0x4
     TUINT8 m_aUnk08[0x2C];
@@ -117,8 +120,6 @@ public:
     TTRB *m_pTRB;             // 0x2C
 };
 
-// The entry's name (defined at the end of this part, so it is called).
-const TCHAR *Unk7F05ABD4(const TTextureEntry *a_pEntry) __asm__("fn_7F05ABD4");
 
 TUnk7F05A498::TUnk7F05A498()
 {
@@ -159,7 +160,7 @@ void *TUnk7F05A498::Unk7F05A644(TTRB *a_pTRB)
     m_oLibraries.PushBack(pLibrary);
     for (TINT i = 0; i < pTable->m_iCount; i++) {
         TTextureEntry *pEntry = &pTable->m_pEntries[i];
-        if (Unk7F05A510(Unk7F05ABD4(pEntry)) == TNULL) {
+        if (Unk7F05A510(pEntry->GetName()) == TNULL) {
             if (m_oFree.IsEmpty())
                 TDebug_FinalPrintf("out of ATextureLibraryManager::AT2TextureNodes\n");
             TUnk7F05A510Node *pNode = m_oFree.PopBack();
@@ -202,29 +203,7 @@ void TUnk7F05A498::Unk7F05A8E0()
     m_oFree.DeleteAll();
 }
 
-// The last item's address.
-void **TTextureStack::Unk7F05A9BC()
-{
-    return (void **)((TUINT8 *)Blocks()[(m_iCount - 1) / m_iBlockItems] + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize);
-}
-
-// Pushes an item.
-void TTextureStack::Unk7F05A9F0(TUnk7F05A510Node *const *a_ppNode)
-{
-    Push();
-    void **ppSlot = Unk7F05A9BC();
-    if (ppSlot != TNULL)
-        *ppSlot = *a_ppNode;
-}
-
-TINT TTextureStack::Unk7F05AA38() { return m_iCount; }
-
-void **TTextureStack::Unk7F05AA40(TINT a_iIndex)
-{
-    return (void **)((TUINT8 *)Blocks()[a_iIndex / m_iBlockItems] + (a_iIndex % m_iBlockItems) * m_iItemSize);
-}
-
-void TUnk7F05A510Node::Unk7F05AB00(const void *a_pEntry)
+inline void TUnk7F05A510Node::Unk7F05AB00(const void *a_pEntry)
 {
     TUnk7F060D94 *pWrapper = new TUnk7F060D94;
     m_pUnk08 = pWrapper;
@@ -233,7 +212,7 @@ void TUnk7F05A510Node::Unk7F05AB00(const void *a_pEntry)
     m_iUnk1C = ((TUnk7F060D94 *)m_pUnk08)->m_iUnk4;
 }
 
-void TUnk7F05A510Node::Unk7F05AB6C()
+inline void TUnk7F05A510Node::Unk7F05AB6C()
 {
     m_iUnk1C = 0;
     ((TUnk7F060D94 *)m_pUnk08)->Destroy();
@@ -243,4 +222,7 @@ void TUnk7F05A510Node::Unk7F05AB6C()
     m_oName.Remove(0, m_oName.Length());
 }
 
-const TCHAR *Unk7F05ABD4(const TTextureEntry *a_pEntry) { return a_pEntry->m_szName; }
+inline const TCHAR *TTextureEntry::GetName() const
+{
+    return m_szName;
+}

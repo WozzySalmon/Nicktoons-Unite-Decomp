@@ -1056,7 +1056,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F0574E4.cpp"),
             Object(NonMatching, "game/TUnk7F057970.cpp"),
             Object(NonMatching, "game/TUnk7F059C10.cpp"),
-            Object(NonMatching, "game/TUnk7F05A498.cpp"),
+            Object(Matching, "game/TUnk7F05A498.cpp"),
             Object(NonMatching, "game/TUnk7F05ABDC.cpp"),
             Object(NonMatching, "game/AModelInstance.cpp"),
             Object(NonMatching, "game/APlankton.cpp"),

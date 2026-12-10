@@ -993,8 +993,8 @@ void TUnk7F1ACPtrVec::Clear()
     m_iNumElements = 0;
 }
 
-// The texture library's record stack (game/Unk7F055728.cpp's destructor of a
-// library calls Clear).
+// The texture records' stack (TUnk7F1ACA78.h): this unit holds the
+// template's PopBack and Clear.
 void TTextureStack::PopBack()
 {
     Pop();
