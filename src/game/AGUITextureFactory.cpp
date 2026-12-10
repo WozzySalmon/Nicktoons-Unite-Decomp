@@ -242,17 +242,15 @@ AGUITextureFactory::Texture *AGUITextureFactory::GetTexture(TINT16 a_iID) const
 
 TINT16 AGUITextureFactory::AllocatedTextureID()
 {
-    for (TINT i = 0; i < m_oTextures.m_iNumElements; i++) {
-        if (m_oTextures.m_pData[i] == TNULL)
+    for (TINT i = 0; i < m_oTextures.Size(); i++) {
+        if (m_oTextures[i] == TNULL)
             return i;
     }
-
+    m_oTextures.GrowBy(1);
     TArray<Texture *> *pArray = &m_oTextures;
-    pArray->GrowBy(1);
-    if (pArray->m_iNumElements + 1 > pArray->m_iNumAllocElements)
-        pArray->Resize(pArray->m_iNumElements + 1);
-    TINT i = ++pArray->m_iNumElements;
-    return (TINT16)(i - 1);
+    TINT iNewSize = pArray->Size() + 1;
+    pArray->SetNumElements(iNewSize);
+    return (TINT16)(iNewSize - 1);
 }
 
 TINT AGUITextureFactory::LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth, TINT &a_rHeight)
@@ -297,6 +295,12 @@ const TCHAR *Unk7F03795C(const TCHAR *a_szString, TINT *a_pOut)
     return a_szString;
 }
 
+static inline TINT GetPowerOfTwo(TINT a_iValue)
+{
+    TFLOAT fValue = (TFLOAT)((a_iValue << 1) - 1);
+    return 1 << ((*(TINT *)&fValue >> 23) - 127);
+}
+
 static TINT Unk7F0379D8(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, TINT a_iSize, TINT &a_rWidth, TINT &a_rHeight)
 {
     if (a_iSize <= 1 || a_pData[0] != 0x50)
@@ -319,10 +323,8 @@ static TINT Unk7F0379D8(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, T
 
     const TCHAR *p = (const TCHAR *)a_pData + 2;
     do {
-        p++;
-    } while (p[-1] != 0x0A);
-    while (*p == 0x23)
-        p++;
+        while (*p++ != 0x0A) {}
+    } while (*p == 0x23);
 
     TINT width, height, maxValue;
     p = Unk7F03795C(p, &width);
@@ -332,30 +334,24 @@ static TINT Unk7F0379D8(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, T
     if (width <= 0 || height <= 0)
         return 0;
 
-    TFLOAT fWidth = (TFLOAT)(width * 2 - 1);
-    TUINT32 uWidth = *(TUINT32 *)&fWidth;
-    TINT w = 1 << (((TINT)(uWidth >> 23)) - 0x7F);
-
-    TFLOAT fHeight = (TFLOAT)(height * 2 - 1);
-    TUINT32 uHeight = *(TUINT32 *)&fHeight;
-    TINT h = 1 << (((TINT)(uHeight >> 23)) - 0x7F);
-
-    if (w != width || h != height || w > 20000 || h > 20000)
+    TINT w = GetPowerOfTwo(width);
+    if (w != width)
         return 0;
+    TINT h = GetPowerOfTwo(height);
+    if (h != height)
+        return 0;
+    if (w > 20000 || h > 20000)
+        return 0;
+
+    TINT iPitch = w * nComponents;
     if (w * h * nComponents > a_iSize - (p - (const TCHAR *)a_pData))
         return 0;
 
-    if (bCheck == TTRUE) {
-        if (!a_pFactory->Unk7F037C1C(a_pData, w, h, w, nComponents))
-            return 0;
-    }
+    if (bCheck == TTRUE)
+        a_pFactory->Unk7F037C1C((const TUINT8 *)p, w, h, iPitch, nComponents);
 
-    fWidth = (TFLOAT)(width * 2 - 1);
-    uWidth = *(TUINT32 *)&fWidth;
-    fHeight = (TFLOAT)(height * 2 - 1);
-    uHeight = *(TUINT32 *)&fHeight;
-    a_rWidth = 1 << (((TINT)(uWidth >> 23)) - 0x7F);
-    a_rHeight = 1 << (((TINT)(uHeight >> 23)) - 0x7F);
+    a_rWidth = GetPowerOfTwo(width);
+    a_rHeight = GetPowerOfTwo(height);
     return 0;
 }
 
