@@ -56,19 +56,15 @@ void TUnk80195D88::Unk7F1F86D8()
         m_aoFollowers[i].Unk7F1F844C();
 }
 
-// NonMatching: the original reads the followers through an index and a
-// separate pointer (lwzx plus one pointer for the call); every form tried
-// gives a different pointer split (42 vs 43 instructions).
 void TUnk80195D88::Unk7F1F8718(ANTWorldEntity *a_pEntity)
 {
     if (m_pEmitter != TNULL) {
         TINT iActive = 0;
-        TUnk7F1F8380 *pFollower = m_aoFollowers;
-        for (TINT i = 0; i < 8; i++, pFollower++) {
-            TUnk7F1F8380 *pCheck = &m_aoFollowers[i];
-            if (pCheck->IsActive()) {
-                if (a_pEntity == pCheck->m_pEntity)
-                    pFollower->Unk7F1F8410();
+        TUnk7F1F8380 *pFollowers = m_aoFollowers;
+        for (TINT i = 0; i < 8; i++) {
+            if (pFollowers[i].IsActive()) {
+                if (a_pEntity == pFollowers[i].m_pEntity)
+                    m_aoFollowers[i].Unk7F1F8410();
                 else
                     iActive++;
             }
