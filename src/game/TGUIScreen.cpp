@@ -14,8 +14,9 @@
 #include "toshi/TStringManager.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TPString8Static.h"
+#include "toshi/TMath.h"
 
-static TPooledString8 *lbl_80197534 __asm__("lbl_80197534");
+extern TPString8 lbl_80197534 __asm__("lbl_80197534");
 static TINT lbl_80197528 __asm__("lbl_80197528");
 extern TGUIWidgetInfo lbl_8012E28C __asm__("lbl_8012E28C");
 
@@ -55,7 +56,7 @@ TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName)
     : TUnk7F26546C(PPropertyValue::TYPE_UNDEF)
 {
     m_strName.m_pPtr = TNULL;
-    m_strName = a_rName.m_pPtr;
+    m_strName = a_rName;
     m_strUnknown.m_pPtr = TNULL;
     m_strUnknown = lbl_80197534;
     m_bAutoInstall = TFALSE;
@@ -70,9 +71,9 @@ TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName, const TClass *a_pTy
     : TUnk7F26546C(a_pType)
 {
     m_strName.m_pPtr = TNULL;
-    m_strName = a_rName.m_pPtr;
+    m_strName = a_rName;
     m_strUnknown.m_pPtr = TNULL;
-    m_strUnknown = a_rcUnknown.m_pPtr;
+    m_strUnknown = a_rcUnknown;
     m_bAutoInstall = a_bAutoInstall;
     m_pSourceClass = a_pSourceClass;
     m_iSortHint = a_iSortHint;
@@ -293,7 +294,18 @@ void TGUIScreen::InitialiseClass()
 void TGUIScreen::DeinitialiseClass()
 {
     ms_pWidgetInfo.Clear();
-    TGUIDeserialisable::DestroyPropertySets(ms_oPropertySet, ms_oPropertySetOrdered);
+    TGUIDeserialisable::PropertySet::Iterator it = ms_oPropertySet->Begin();
+    TGUIDeserialisable::PropertySet::Iterator itEnd = ms_oPropertySet->End();
+    for (; it.Index() != itEnd.Index(); ++it) {
+        if (*it)
+            delete *it;
+    }
+    if (ms_oPropertySet)
+        delete ms_oPropertySet;
+    if (ms_oPropertySetOrdered)
+        delete ms_oPropertySetOrdered;
+    ms_oPropertySetOrdered = TNULL;
+    ms_oPropertySet = TNULL;
 }
 
 TGUIWidget *TGUIScreen::Clone() const { return new TGUIScreen(*this); }
@@ -322,23 +334,31 @@ void TGUIScreen::PopInputManager(TGUIInputManager *a_pManager)
         m_iInputManagerTop = 0;
 }
 
-void TGUIScreen::Unk7F266CE8(TGUIWidget *a_pWidget)
+void TGUIScreen::Unk7F266CE8(TGUIWidget *a_pFrom)
 {
-    if (!(m_uiState & State_Rollover))
+    if (!IsVisible())
         return;
-    if (!a_pWidget) {
-        SetInputContext((TGUIInputContext *)m_pDisplayContext);
-        m_oRolloverEmitter.Throw((void *)&a_pWidget);
+    TINT iPhase;
+    if (!a_pFrom) {
+        m_pDisplayContext->PushClip(0, 0, m_iWidth, m_iHeight);
+        iPhase = 0;
+        m_oScreenPaintEmitter.Throw((void *)&iPhase);
     }
-    TINT iUnk = Unk7F2743C8(this, m_pInputContext, (TINT)a_pWidget);
-    m_iUnknown = iUnk;
-    if (iUnk != 0)
-        return;
-    TINT iOne = 1;
-    m_oRolloverEmitter.Throw((void *)&iOne);
-    if (m_pPointerImage && m_bPointerVisible)
-        m_pAudioContext->PlaySound(m_iNavigateFailSound);
-    SetInputContext((TGUIInputContext *)m_pDisplayContext);
+    m_pPaintContinuation = TGUIWidget::Paint(m_pDisplayContext, a_pFrom);
+    if (!m_pPaintContinuation) {
+        iPhase = 1;
+        m_oScreenPaintEmitter.Throw((void *)&iPhase);
+        if (m_pPointerImage && m_bPointerVisible) {
+            TGUIColour oColour;
+            m_pDisplayContext->Imp_DrawTextureSection(m_pPointerImage, oColour,
+                                                      m_iPointerX - m_iPointerHotSpotX,
+                                                      m_iPointerY - m_iPointerHotSpotY,
+                                                      m_pPointerImage->GetWidth(),
+                                                      m_pPointerImage->GetHeight(),
+                                                      TGUIAlignment_Left, TGUIAlignment_Top);
+        }
+        m_pDisplayContext->PopClip();
+    }
 }
 
 void TGUIScreen::ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact)
@@ -399,11 +419,12 @@ TBOOL TGUIScreen::MoveFocus(TGUIWidget::NeighbourDirection a_eDirection)
     if (!m_pFocusedWidget || m_pFocusedWidget == this)
         return TFALSE;
     TGUIWidget *pNeighbour = ((TGUIWindow *)m_pFocusedWindow)->FindFocusNeighbour(m_pFocusedWidget, a_eDirection);
-    if (!pNeighbour || pNeighbour == m_pFocusedWidget)
-        return TFALSE;
-    m_pAudioContext->PlaySound(m_iNavigateSound);
-    ChangeWidgetFocus(pNeighbour, TTRUE);
-    return TTRUE;
+    if (pNeighbour && pNeighbour != m_pFocusedWidget) {
+        m_pAudioContext->PlaySound(m_iNavigateSound);
+        ChangeWidgetFocus(pNeighbour, TTRUE);
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
 void TGUIScreen::Unk7F2672C0(TGUIWidget *a_pWidget)
@@ -427,6 +448,7 @@ void TGUIScreen::Unk7F26734C(TGUIWidget *a_pWidget)
             for (TINT j = i; j < m_aFocusGrabs.Size() - 1; j++)
                 m_aFocusGrabs[j] = m_aFocusGrabs[j + 1];
             m_aFocusGrabs.SetSize(m_aFocusGrabs.Size() - 1);
+            return;
         }
     }
 }
@@ -435,15 +457,13 @@ TBOOL TGUIScreen::OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_u
 {
     if (TGUIWidget::OnButtonPress(a_pEvent, a_uiActions) == 1)
         return TTRUE;
-    if (!(a_uiActions & Action_Navigate))
-        return TFALSE;
-    if (m_pFocusedWidget == this || !m_pFocusedWidget)
-        return TFALSE;
-    a_pEvent->StartRepeat(0.5f, 0.25f);
-    if (a_uiActions & Action_North) return MoveFocus(TGUIWidget::NeighbourDirection_North);
-    if (a_uiActions & Action_East) return MoveFocus(TGUIWidget::NeighbourDirection_East);
-    if (a_uiActions & Action_South) return MoveFocus(TGUIWidget::NeighbourDirection_South);
-    if (a_uiActions & Action_West) return MoveFocus(TGUIWidget::NeighbourDirection_West);
+    if ((a_uiActions & Action_Navigate) && m_pFocusedWidget != this && m_pFocusedWidget) {
+        a_pEvent->m_pSource->StartRepeat(a_pEvent->m_iDoodad, 0.5f, 0.25f);
+        if (a_uiActions & Action_North) return MoveFocus(TGUIWidget::NeighbourDirection_North);
+        else if (a_uiActions & Action_East) return MoveFocus(TGUIWidget::NeighbourDirection_East);
+        else if (a_uiActions & Action_South) return MoveFocus(TGUIWidget::NeighbourDirection_South);
+        else if (a_uiActions & Action_West) return MoveFocus(TGUIWidget::NeighbourDirection_West);
+    }
     return TFALSE;
 }
 
@@ -451,14 +471,12 @@ TBOOL TGUIScreen::OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_
 {
     if (TGUIWidget::OnButtonRepeat(a_pEvent, a_uiActions) == 1)
         return TTRUE;
-    if (!(a_uiActions & Action_Navigate))
-        return TFALSE;
-    if (m_pFocusedWidget == this || !m_pFocusedWidget)
-        return TFALSE;
-    if (a_uiActions & Action_North) return MoveFocus(TGUIWidget::NeighbourDirection_North);
-    if (a_uiActions & Action_East) return MoveFocus(TGUIWidget::NeighbourDirection_East);
-    if (a_uiActions & Action_South) return MoveFocus(TGUIWidget::NeighbourDirection_South);
-    if (a_uiActions & Action_West) return MoveFocus(TGUIWidget::NeighbourDirection_West);
+    if ((a_uiActions & Action_Navigate) && m_pFocusedWidget != this && m_pFocusedWidget) {
+        if (a_uiActions & Action_North) return MoveFocus(TGUIWidget::NeighbourDirection_North);
+        else if (a_uiActions & Action_East) return MoveFocus(TGUIWidget::NeighbourDirection_East);
+        else if (a_uiActions & Action_South) return MoveFocus(TGUIWidget::NeighbourDirection_South);
+        else if (a_uiActions & Action_West) return MoveFocus(TGUIWidget::NeighbourDirection_West);
+    }
     return TFALSE;
 }
 
@@ -561,27 +579,10 @@ static TBOOL IsWidgetOrDescendant(TGUIWidget *a_pWidget, TGUIWidget *a_pAncestor
     return TFALSE;
 }
 
-static inline const TINT &UnkMin(const TINT &a_rA, const TINT &a_rB)
-{
-    const TINT *p = &a_rB;
-    if (a_rA < a_rB)
-        p = &a_rA;
-    return *p;
-}
-
-static inline const TINT &UnkMax0(const TINT &a_rA)
-{
-    TINT iZero = 0;
-    const TINT *p = &iZero;
-    if (a_rA > 0)
-        p = &a_rA;
-    return *p;
-}
-
 TBOOL TGUIScreen::SetPointerPosition(TINT a_iX, TINT a_iY)
 {
-    TINT iX = UnkMax0(UnkMin(a_iX, (TINT)m_iWidth - 1));
-    TINT iY = UnkMax0(UnkMin(a_iY, (TINT)m_iHeight - 1));
+    TINT iX = TMath::Max(0, TMath::Min((TINT)m_iWidth - 1, a_iX));
+    TINT iY = TMath::Max(0, TMath::Min((TINT)m_iHeight - 1, a_iY));
     if (iX == m_iPointerX && iY == m_iPointerY)
         return TFALSE;
     m_iPointerX = iX;
@@ -591,11 +592,11 @@ TBOOL TGUIScreen::SetPointerPosition(TINT a_iX, TINT a_iY)
 
 TBOOL TGUIScreen::SetPointerVisible(TBOOL a_bVisible)
 {
-    if (a_bVisible == m_bPointerVisible)
-        return TTRUE;
-    m_bPointerVisible = a_bVisible;
-    if (a_bVisible == TTRUE)
-        SetPointerPosition(m_iWidth / 2, m_iHeight / 2);
+    if (a_bVisible != m_bPointerVisible) {
+        m_bPointerVisible = a_bVisible;
+        if (a_bVisible == TTRUE)
+            return SetPointerPosition(m_iWidth / 2, m_iHeight / 2);
+    }
     return TTRUE;
 }
 
