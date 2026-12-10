@@ -1,4 +1,5 @@
 #include <new>
+#include "toshi/TColor.h"
 #include "game/TUnk7F1F6434.h"
 
 inline const TCHAR *TUnk7F1F6434::UnkStrippedHAL1() { return "TTextureFactoryHAL"; }
@@ -77,13 +78,12 @@ void TUnk7F1F6434::Update(TFLOAT a_fDeltaTime)
         Stop();
         return;
     }
-    TINT iMask = 0xFFFFFF00;
     TFLOAT fAlpha;
     if (!(m_fTime >= 1.0f))
         fAlpha = 1.0f;
     else
         fAlpha = 1.0f - (m_fTime - 1.0f) * 3.0303025f;
-    m_pParticle->m_uiColour = (TINT)(fAlpha * 255.0f) | iMask;
+    m_pParticle->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, fAlpha);
     TFLOAT fScale;
     if (!(m_fTime >= 0.25f))
         fScale = m_fTime * 3.5f + 0.125f;
