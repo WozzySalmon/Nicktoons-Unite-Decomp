@@ -14,10 +14,11 @@ TVector4 &Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, T
 
     TFLOAT fMin = a_fUnk1 / a_iUnk2;
     TFLOAT fMax = a_fUnk1 / a_iUnk1;
-    oVec.x = ((fMin - fMax) * pRandom->GetFloat() + fMax) * a_pcBox->x;
+    oVec.x = ((fMax - fMin) * pRandom->GetFloat() + fMin) * a_pcBox->x;
 
-    fMin = -a_fUnk2 / a_iUnk1;
-    oVec.y = (fMin - -a_fUnk2) * pRandom->GetFloat() + fMin;
+    fMin = -a_fUnk2;
+    fMax = -a_fUnk2 / a_iUnk1;
+    oVec.y = (fMax - fMin) * pRandom->GetFloat() + fMin;
 
     pRandom->GetFloat();
     oVec.z = a_pcBox->z;
@@ -41,8 +42,8 @@ TVector4 &Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUn
     }
     oVec.x = (fMax - fMin) * pRandom->GetFloat() + fMin;
 
-    fMin = -a_fUnk2 / a_iUnk1;
-    fMax = -a_fUnk2;
+    fMin = -a_fUnk2;
+    fMax = -a_fUnk2 / a_iUnk1;
     oVec.y = (fMax - fMin) * pRandom->GetFloat() + fMin;
 
     if (pRandom->GetInt(2) == 0) {
