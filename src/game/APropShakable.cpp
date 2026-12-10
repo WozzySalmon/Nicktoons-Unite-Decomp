@@ -72,10 +72,10 @@ APropShakable::APropShakable()
 APropShakable::~APropShakable()
 {
     if (m_pAnimD0 && m_pUnk170) {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        oSet->Unk7F023B6C(m_pUnk170);
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk170);
         delete m_pUnk170;
     }
+    m_oVector.Clear();
 }
 
 void APropShakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
@@ -109,29 +109,31 @@ void APropShakable::Unk7F16A690(TUnk7F069E78 *a_pProperties)
         TClass *pClass = (TClass *)TClass::Find(pTarget->m_szClassName, &ANTWorldEntity::ms_oClass);
         if (!pClass)
             continue;
-
         TUnk7F16B0DC record;
-        record.m_iUnk0 = 0;
-        record.m_iUnk8 = Unk7F0C877C(pClass);
-        record.m_vUnk10 = *pTarget->m_pVector;
+        record.m_iUnk0 = -1;
+        record.m_vUnk10 = TVector4::VEC_ZERO;
         record.m_qUnk20 = lbl_8012EEC0;
-        TQuaternion oQuat;
-        oQuat.Unk7F293890(*pTarget->m_pMatrix);
-        TBOOL bMinPickups, bMaxPickups;
-        pTarget->Unk7F069B5C(bMinPickups, "MinPickups");
-        pTarget->Unk7F069B5C(bMaxPickups, "MaxPickups");
-        pTarget->Unk7F069F8C(record.m_strUnk34, "Target");
         record.m_ucUnk30 = 1;
         record.m_ucUnk31 = 1;
-        record.m_ucUnk32 = (TUINT8)(m_iUnk1C0 >> 24);
+        record.m_ucUnk32 = 2;
+        record.m_strUnk34.m_pPtr = TNULL;
         record.m_pUnk38 = TNULL;
+        record.m_iUnk0 = Unk7F0C877C(pClass);
+        record.m_qUnk20.Unk7F293890(*pTarget->m_pMatrix);
+        record.m_vUnk10 = *pTarget->m_pVector;
+        pTarget->Unk7F069B5C((TBOOL &)record.m_ucUnk30, "MinPickups");
+        pTarget->Unk7F069B5C((TBOOL &)record.m_ucUnk31, "MaxPickups");
+        pTarget->Unk7F069F8C(record.m_strUnk34, "Target");
+        record.m_ucUnk32 = (TUINT8)m_iUnk1C0;
         m_iUnk1B0++;
         m_oVector.PushBack(record);
     }
     if (m_iUnk1B0 > 0) {
-        if (m_iUnk1B0 > 3)
-            m_iUnk1B0 = 3;
-        ANTEntityManager::ms_pSingleton->Unk7F08186C(0x13, m_iUnk1B0, 1);
+        TINT iCount = m_iUnk1B0;
+        if (iCount > 3)
+            iCount = 3;
+        m_iUnk1B0 = iCount;
+        ANTEntityManager::ms_pSingleton->Unk7F08186C(0x13, iCount, 1);
     }
 }
 
@@ -215,19 +217,13 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APropShakable::Unk7F16AE70()
 {
-    {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk170 = new TUnk7F022F6C(&lbl_80197624);
+
     TUnk7F023748 oVec;
-    TBOOL bResult;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        bResult = m_pUnk170->Unk7F02322C(&m_pUnk170->m_oExportedName, oModel->Unk7F05BBAC(), oVec);
-    }
-    if (bResult == 1) {
-        m_pAnimD0->m_oUnk18.m_pNamedAnimationSet->Unk7F023B34(m_pUnk170);
+    if (m_pUnk170->Unk7F02322C(&lbl_80196E78, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
+        pSet->Unk7F023B34(m_pUnk170);
     } else {
         delete m_pUnk170;
         m_pUnk170 = TNULL;
