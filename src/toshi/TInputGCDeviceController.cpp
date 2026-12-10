@@ -39,24 +39,24 @@ TInputGCDeviceController::~TInputGCDeviceController()
 
 TBOOL TInputGCDeviceController::Initialise(TINT a_iPort)
 {
-    m_fStickY = 0.0f;
     m_uiPressed = 0;
     m_fSubStickY = 0.0f;
     m_oStatus.button = 0;
     m_uiButtons = 0;
     m_fSubStickX = 0.0f;
-    m_oStatus.analogA = 0;
+    m_oStatus.stickY = 0;
     m_uiOldButtons = 0;
     m_iPort = a_iPort;
+    m_fStickY = 0.0f;
     m_fStickX = 0.0f;
     m_oStatus.substickX = 0;
-    m_oStatus.err = PAD_ERR_NO_CONTROLLER;
     m_oStatus.triggerRight = 0;
     m_oStatus.stickX = 0;
     m_oStatus.triggerLeft = 0;
     m_oStatus.analogB = 0;
     m_uiReleased = 0;
-    m_oStatus.stickY = 0;
+    m_oStatus.analogA = 0;
+    m_oStatus.err = PAD_ERR_NO_CONTROLLER;
     m_oOldStatus = m_oStatus;
     return TTRUE;
 }
