@@ -13,6 +13,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TMath.h"
 
 TDEFINE_CLASS(APropSeesaw, AWorldPropAnimated, 0x10000, 16);
 
@@ -31,7 +32,7 @@ extern const TFLOAT g_fUnk80195C0C __asm__("lbl_80195C0C");
 extern const TFLOAT g_fUnk80195C10 __asm__("lbl_80195C10");
 extern const TFLOAT g_fUnk80195C14 __asm__("lbl_80195C14");
 extern const TFLOAT g_fUnk801984F0 __asm__("lbl_801984F0");
-extern TINT g_iUnk80197174 __asm__("lbl_80197174");
+extern TPString8 lbl_80197174;
 extern TPString8 lbl_80196E68 __asm__("lbl_80196E68");
 
 APropSeesaw::APropSeesaw()
@@ -187,89 +188,90 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    TVector4 oResult;
-    if (!(a_rcVec.y > 0.0f)) {
-        oResult.Set(0.0f, 0.0f, 0.0f, 1.0f);
-    } else {
-        AMotorComponent *pComponent = a_pMotor;
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)pComponent->m_pUnk0C;
-        TMatrix44 oMatrix = Unk7F083F24();
-        TMatrix44 oInverse;
-        oInverse.InvertOrthogonal(oMatrix);
-        TVector4 oVec = pEntity->m_vTranslation;
-        TMatrix44::TransformVector(oVec, oInverse, oVec);
+    if (!(a_rcVec.y > 0.0f))
+        return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
+    ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pMotor->m_pUnk0C;
+    const TVector4 &rTranslation = pEntity->m_vTranslation;
+    TMatrix44 oInverse;
+    oInverse.InvertOrthogonal(Unk7F083F24());
+    TVector4 oVec = rTranslation;
+    TMatrix44::TransformVector(oVec, oInverse, oVec);
 
-        TVector4 oOut;
-        pComponent->Unk17(oOut);
-        TFLOAT fValue = m_fUnk170 * oVec.x;
-        if (fValue < 0.0f || fValue > a_rcVec.y) {
-            oResult.Set(0.0f, 0.0f, 0.0f, -1.0f);
+    TVector4 oOut;
+    a_pMotor->Unk17(oOut);
+    TFLOAT fValue = m_fUnk170 * oVec.x;
+    TFLOAT fDiff = 0.0f;
+    bool bNegative = false;
+    if (!(fValue < 0.0f)) {
+        if (fValue >= a_rcVec.y) {
+            return TVector4(0.0f, 0.0f, 0.0f, -1.0f);
         } else {
-            TFLOAT fDiff = fValue - oOut.y;
-            TFLOAT fFactor = 0.0f;
-            bool bPositive = (oVec.x >= 0.0f) ? (m_fUnk174 > 0.0f) : (m_fUnk174 > 1.0f);
-            if (bPositive && fValue >= 0.0f) {
-                fFactor = (fabs(m_fUnk170) > g_fUnk801984F0) ? g_fUnk80195C0C : g_fUnk80195C10;
-            }
-            fDiff = fDiff * (1.0f - fFactor);
-            fDiff = (fDiff < -g_fUnk80195C14) ? -g_fUnk80195C14 : fDiff;
-            if (fDiff > g_fUnk80195C14)
-                fDiff = g_fUnk80195C14;
-            oResult.Set(0.0f, fDiff, -1.0f, 0.0f);
+            fDiff = fValue - oOut.y;
         }
+    } else {
+        bNegative = true;
+        fDiff = fValue - oOut.y;
     }
-    return oResult;
+    TFLOAT fFactor = 0.0f;
+    bool bPositive = (oVec.x >= 0.0f && m_fUnk174 > 0.0f) || (oVec.x < 0.0f && m_fUnk174 < 1.0f);
+    if (bPositive && !bNegative)
+        fFactor = (fabs(m_fUnk170) > g_fUnk801984F0) ? g_fUnk80195C10 : g_fUnk80195C0C;
+    fDiff = fDiff * (1.0f - fFactor);
+    fDiff = TMath::Max(fDiff, -g_fUnk80195C14);
+    fDiff = TMath::Min(fDiff, g_fUnk80195C14);
+    return TVector4(0.0f, fDiff, 0.0f, -1.0f);
 }
 
 void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    TClass *pClass = a_rObject.GetClass();
-    if (pClass->IsA(&APlayerEntity::ms_oClass)) {
-        {
-            TFLOAT fDot = a_pUnk->Unk7F299154(TVector4::VEC_NEGY);
-            if (fabs(fDot) >= 0.1f) {
-                if (fDot <= 0.0f) {
-                    TMatrix44 oMatrix = Unk7F083F24();
-                    TMatrix44 oInverse;
-                    oInverse.InvertOrthogonal(oMatrix);
-                    TVector4 oVec = *a_pUnk;
-                    TMatrix44::TransformVector(oVec, oInverse, oVec);
-                    if (oVec.x < 0.0f || m_fUnk170 <= 0.0f)
-                        m_fUnk170 = oVec.x * -0.25f;
-                    else
-                        m_fUnk170 = oVec.x * 0.25f + m_fUnk170;
-                } else {
-                    SNode *pNode = TNULL;
-                    for (SNode *pIt = (SNode *)m_oList1A0.List()->Begin(); pIt != (SNode *)m_oList1A0.List()->End(); pIt = (SNode *)pIt->m_pNext) {
-                        if (pIt->m_pEntity) {
-                            if ((TObject *)(pIt->m_pEntity + 0x18) == &a_rObject)
-                                break;
-                        } else if (&a_rObject == TNULL) {
-                            pNode = pIt;
-                            break;
-                        }
-                    }
-                    if (!pNode && m_oList19C.List()->Begin() != m_oList19C.List()->End()) {
-                        pNode = (SNode *)m_oList19C.List()->PopBack();
-                        m_oList1A0.List()->PushBack(pNode);
-                    }
-                    if (pNode) {
-                        pNode->m_pEntity = (ANTWorldEntity *)((TUINT8 *)&a_rObject - 0x18);
-                        TMatrix44 oMatrix = Unk7F083F24();
-                        TMatrix44 oInverse;
-                        oInverse.InvertOrthogonal(oMatrix);
-                        TVector4 oVec = *a_pUnk;
-                        TMatrix44::TransformVector(oVec, oInverse, oVec);
-                        pNode->m_fUnk8 = oVec.x;
-
-                        TUnk7F074AB4 *pMotor = ((ANTWorldEntity *)&a_rObject)->m_oComponents.m_pMotor;
-                        TVector4 oOut;
-                        pMotor->Unk17(oOut);
-                        pNode->m_fUnkC = 2.0f * oOut.y;
-                    }
+    if (!a_rObject.IsA(&APlayerEntity::ms_oClass))
+        return;
+    TPString8 *pMaterial = (TPString8 *)a_pUnk3;
+    if (lbl_80197174 != *pMaterial)
+        return;
+    TFLOAT fDot = ((TVector4 *)a_pUnk2)->Unk7F299154(TVector4::VEC_NEGY);
+    if (TMath::Abs(fDot) < 0.1f)
+        return;
+    if (!(fDot > 0.0f)) {
+        TMatrix44 oInverse;
+        oInverse.InvertOrthogonal(Unk7F083F24());
+        TVector4 oVec = *a_pUnk;
+        TMatrix44::TransformVector(oVec, oInverse, oVec);
+        if ((oVec.x < 0.0f && m_fUnk170 > 0.0f) || (oVec.x > 0.0f && m_fUnk170 < 0.0f))
+            m_fUnk170 = oVec.x * 0.25f + m_fUnk170;
+        else
+            m_fUnk170 = oVec.x * -0.25f;
+    } else {
+        T2GenericSList &rList = *m_oList1A0.List();
+        SNode *pNode = TNULL;
+        for (T2SList<SNode>::Iterator it = rList.Begin(), end = rList.End(); it != end; it++) {
+            if (it->m_pEntity) {
+                if ((TObject *)((TUINT8 *)it->m_pEntity + 0x18) == &a_rObject) {
+                    pNode = it;
+                    break;
                 }
+            } else if (&a_rObject == TNULL) {
+                pNode = it;
+                break;
             }
         }
+        if (!pNode) {
+            if (m_oList19C.List()->IsEmpty())
+                return;
+            pNode = (SNode *)m_oList19C.List()->PopBack();
+            rList.PushBack(pNode);
+        }
+        pNode->m_pEntity = (ANTWorldEntity *)((TUINT8 *)&a_rObject - 0x18);
+        TMatrix44 oInverse;
+        oInverse.InvertOrthogonal(Unk7F083F24());
+        TVector4 oVec = *a_pUnk;
+        TMatrix44::TransformVector(oVec, oInverse, oVec);
+        pNode->m_fUnk8 = oVec.x;
+
+        TUnk7F074AB4 *pMotor = ((ANTWorldEntity *)&a_rObject)->m_oComponents.m_pMotor;
+        TVector4 oOut;
+        pMotor->Unk17(oOut);
+        pNode->m_fUnkC = 2.0f * oOut.y;
     }
 }
 
@@ -362,19 +364,11 @@ void APropSeesaw::Unk7F084654()
 
 void APropSeesaw::Unk7F15BD04()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-    {
-        TRef<ANamedAnimationSet> oSet(pSet);
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     m_pUnk184 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oParams;
 
-    TBOOL bOk = TFALSE;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        bOk = m_pUnk184->Unk7F02322C(&lbl_80196E68, oModel->Unk7F05BBAC(), oParams);
-    }
-    if (bOk)
+    if (m_pUnk184->Unk7F02322C(&lbl_80196E68, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oParams) == TTRUE)
         pSet->Unk7F023B34(m_pUnk184);
 }
 
