@@ -63,7 +63,7 @@ void TUnk7F1F0768::Unk7F1F0978(const TString8 &a_rName)
 
 void TUnk7F1F0768::Unk7F1F0AB0(const TMatrix44 &a_rcMatrix, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
-    m_pModel0->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pModel0->Unk7F05BBDC(a_rcMatrix);
     m_fUnk4 = a_fUnk1 * 1.6f;
     TVector4 v(a_fUnk2, a_fUnk2, a_fUnk2, 1.0f);
     m_pModel0->m_vUnk20 = v;
@@ -94,10 +94,12 @@ void TUnk7F1F0768::Unk7F1F0BC4(TFLOAT a_fUnk)
 }
 TFLOAT TUnk7F1F0768::Unk7F1F0C58()
 {
-    TFLOAT f = m_fUnk4;
-    if (f > 0.8f)
-        return (1.6f - f) * 0.85f;
-    return f * 0.85f;
+    TFLOAT fResult;
+    if (!(m_fUnk4 > 0.8f))
+        fResult = m_fUnk4 * 0.85f;
+    else
+        fResult = (1.6f - m_fUnk4) * 0.85f;
+    return fResult;
 }
 
 void TUnk7F1F0768::Unk7F1F0C98(const TVector4 &a_rcVec)
@@ -240,10 +242,12 @@ void AShieldBob::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 TFLOAT AShieldBob::Unk7F1F18F4()
 {
-    TFLOAT f = m_fUnk188;
-    if (f > 3.0f)
-        return ((1.0f - (f - 3.0f) * (1.0f / 3.0f)) * 0.5f) + 0.2f;
-    return f * (1.0f / 6.0f) + 0.2f;
+    TFLOAT fResult;
+    if (!(m_fUnk188 > 3.0f))
+        fResult = m_fUnk188 * (1.0f / 6.0f) + 0.2f;
+    else
+        fResult = ((1.0f - (m_fUnk188 - 3.0f) * (1.0f / 3.0f)) * 0.5f) + 0.2f;
+    return fResult;
 }
 
 void AShieldBob::Unk7F084118(const TVector4 &a_rcPosition)
