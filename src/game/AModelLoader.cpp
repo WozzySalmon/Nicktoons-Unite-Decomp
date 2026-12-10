@@ -26,29 +26,55 @@
 #include "game/ALoadingScreenState.h"
 
 // Data outside this unit.
-extern TINT lbl_8017FE18 __asm__("lbl_8017FE18");
-static TUnk8010DBA0 s_aMaterialEntries[100];
+// The used entries of the TRB material table (the second word is unused here).
+extern TINT lbl_8017FE18[] __asm__("lbl_8017FE18");
 extern TMutex *lbl_80197BF4 __asm__("lbl_80197BF4");
-extern void (AModelLoader::*lbl_801960D4)(void *, void *, void *) __asm__("lbl_801960D4");
-extern TBOOL (AModelLoader::*lbl_801960D8)(void *, void *) __asm__("lbl_801960D8");
+extern void (*lbl_801960D4)(void *, void *, void *) __asm__("lbl_801960D4");
+extern TBOOL (*lbl_801960D8)(void *, void *) __asm__("lbl_801960D8");
 
 // This unit's statics.
 
 TClass AModelLoader::ms_oClass("AModelLoader", &TObject::ms_oClass, AModelLoader::CreateTObject,
                                AModelLoader::CreateTObjectInPlace, AModelLoader::InitialiseClass,
                                AModelLoader::DeinitialiseClass, 0x10000, sizeof(AModelLoader), 4);
-static TUnk7F05EDC4 s_oDelay;
-static AModelLoader::TUnk7F05EBC4 s_aNodes[0x200];
+static TUnk7F05EDC4 s_oDelay __asm__("lbl_80197338");
+// The 0x20-byte .bss object that follows the material node array (its end).
+TUINT8 s_aUnk80125740[0x20] __asm__("lbl_80125740");
+// The 512 material records and the TRB material table of 100 entries.
+AModelLoader::TUnk7F05EBC4 s_aNodes[0x200] __asm__("lbl_80114F40");
+TUnk8010DBA0 s_aMaterialEntries[100] __asm__("lbl_8010DBA0");
 static T2DList<AModelLoader::TUnk7F05EBC4> s_oFreeMaterials __asm__("lbl_8019733C");
 static T2DList<AModelLoader::TUnk7F05EBC4> s_oMaterialList __asm__("lbl_80197344");
 static T2DList<AModelLoader::TUnk7F05EBF0> s_oRefList __asm__("lbl_8019734C");
-static const TCHAR *s_apNames[2] = { "TTextureFactoryHAL", "TTextureResourceHAL" };
-static TINT s_iNumRefNodes = 10;
-static TMaterial *s_pDefaultMaterial = TNULL;
+extern const TCHAR *s_apNames[2] __asm__("lbl_80195894");
+extern TINT s_iNumRefNodes __asm__("lbl_8019588C");
+extern TMaterial *s_pDefaultMaterial __asm__("lbl_80195890");
 
-// The two T2DList copies ProDG emitted for these node types.
-
+// The first global symbol of the unit names its two static initialiser
+// wrappers (_GLOBAL_.I/.D.GetClass), as in the original.
 TClass *AModelLoader::GetClass() const { return &ms_oClass; }
+
+// The T2DList copies ProDG emitted for these node types.
+
+// The out-of-line copy of T2DList<AModelLoader::TUnk7F05EBC4>::Clear (its
+// name is unknown) that the destructor below calls.
+static void Unk7F05EC1C(T2DList<AModelLoader::TUnk7F05EBC4> *a_pList)
+    __asm__("Unk7F05EC1C__t7T2DList1ZQ212AModelLoader12TUnk7F05EBC4");
+
+static void Unk7F05EC1C(T2DList<AModelLoader::TUnk7F05EBC4> *a_pList)
+{
+    a_pList->Clear();
+}
+
+// The out-of-line DeleteAll of the reference list.
+template <> void T2DList<AModelLoader::TUnk7F05EBF0>::DeleteAll()
+{
+    while (!IsEmpty()) {
+        AModelLoader::TUnk7F05EBF0 *pNode = PopFront();
+        if (pNode)
+            TFree(pNode);
+    }
+}
 
 TObject *AModelLoader::CreateTObject() { return new AModelLoader(); }
 TObject *AModelLoader::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AModelLoader(); }
@@ -65,28 +91,23 @@ void AModelLoader::DeinitialiseClass()
     TFree(lbl_80197BF4);
 }
 
-void AModelLoader::AModelLoaderLoadTRBCallback2(void *a_p0, void *a_p1, void *a_p2)
+void AModelLoader::AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, void *a_pUser)
 {
-    void *pTemp = a_p1;
-    AModelLoader::ms_pSingleton->Unk7F060420((TFile *)a_p0, (TModel *)pTemp, a_p2);
+    AModelLoader::ms_pSingleton->Unk7F060420((TFile *)a_pFile, (TModel *)a_pModel, a_pUser);
 }
 
-TBOOL AModelLoader::AModelLoaderLoadTRBCallback(void *a_p0, void *a_p1)
+TBOOL AModelLoader::AModelLoaderLoadTRBCallback(void *a_pTRB, void *a_pModel)
 {
-    return AModelLoader::ms_pSingleton->Unk7F0605D0((TTRB *)a_p0, (TModel *)a_p1);
+    return AModelLoader::ms_pSingleton->Unk7F0605D0((TTRB *)a_pTRB, (TModel *)a_pModel);
 }
 
 AModelLoader::AModelLoader()
 {
-    lbl_801960D4 = &AModelLoader::AModelLoaderLoadTRBCallback2;
-    lbl_801960D8 = &AModelLoader::AModelLoaderLoadTRBCallback;
+    lbl_801960D4 = AModelLoader::AModelLoaderLoadTRBCallback2;
+    lbl_801960D8 = AModelLoader::AModelLoaderLoadTRBCallback;
 
-    AModelLoader::TUnk7F05EBC4 *pNode = s_aNodes;
-    AModelLoader::TUnk7F05EBC4 *pLast = pNode + 0x1FF;
-    do {
-        s_oFreeMaterials.PushBack(pNode);
-        pNode++;
-    } while (pNode <= pLast);
+    for (TINT i = 0; i <= 0x1FF; i++)
+        s_oFreeMaterials.PushBack(&s_aNodes[i]);
 
     for (TINT i = 0; i < s_iNumRefNodes; i++) {
         AModelLoader::TUnk7F05EBF0 *pNode = (AModelLoader::TUnk7F05EBF0 *)TMalloc(0xC, TNULL, TNULL, -1);
@@ -96,29 +117,29 @@ AModelLoader::AModelLoader()
         s_oRefList.PushBack(pNode);
     }
 
-    lbl_8017FE18 = 0;
+    lbl_8017FE18[0] = 0;
     TMaterial *pDefault = s_pDefaultMaterial;
 
     if (pDefault == TNULL) {
         ASkinMaterial *pMaterial = ASkinShader::ms_pSingleton->CreateMaterial(0);
         pMaterial->Create(9);
         pMaterial->SetFlags(1, 0);
-        pMaterial->m_iNumTex = 1;
         pMaterial->m_pTextures[0] = (TTexture *)(TUINT)TUnk80196130::ms_pSingleton->m_iUnk8;
+        pMaterial->m_iNumTex = 1;
         s_pDefaultMaterial = pMaterial;
     }
 }
 
 AModelLoader::~AModelLoader()
 {
-    s_oFreeMaterials.Clear();
+    Unk7F05EC1C(&s_oFreeMaterials);
     TMaterial *pDefault = s_pDefaultMaterial;
     if (pDefault) {
         pDefault->OnDestroy();
         delete pDefault;
         s_pDefaultMaterial = TNULL;
     }
-    while (!s_oRefList.IsEmpty()) { TUnk7F05EBF0 *p = s_oRefList.PopFront(); if (p) TFree(p); };
+    s_oRefList.DeleteAll();
     AModelLoader::ms_pSingleton = TNULL;
 }
 
@@ -180,7 +201,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
     }
 
     TUnk8010DBA0 *pEntry = TNULL;
-    for (TINT i = 0; i < lbl_8017FE18; i++) {
+    for (TINT i = 0; i < lbl_8017FE18[0]; i++) {
         TUnk8010DBA0 *pTest = &s_aMaterialEntries[i];
         if (TStringManager::String8Compare(pTest->m_aNames[0], a_szName, -1) == 0) {
             pEntry = pTest;
@@ -363,5 +384,3 @@ void AModelLoader::DestroyMaterial(TMaterial *a_pMaterial)
         ++it;
     }
 }
-
-

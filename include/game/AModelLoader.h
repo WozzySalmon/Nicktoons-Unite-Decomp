@@ -74,10 +74,10 @@ public:
     AModelLoader();
     virtual ~AModelLoader();
 
-    // The two callbacks TModel installs (OpenToshi's names). The TRB/TMD
-    // readers take this loader in r3, so they are members, not statics.
-    void AModelLoaderLoadTRBCallback2(void *a_p0, void *a_p1, void *a_p2);
-    TBOOL AModelLoaderLoadTRBCallback(void *a_p0, void *a_p1);
+    // The two callbacks TModel installs (OpenToshi's names): plain function
+    // pointers (lbl_801960D4, lbl_801960D8), so they are static members.
+    static void AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, void *a_pUser);
+    static TBOOL AModelLoaderLoadTRBCallback(void *a_pTRB, void *a_pModel);
     TBOOL Unk7F060420(TFile *a_pFile, TModel *a_pModel, void *a_pUser) __asm__("fn_7F060420");
     static void Unk7F060958(TFile *a_pFile, TModel *a_pModel, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo, void *a_pUser);
     static void Unk7F0603E0();
@@ -104,6 +104,11 @@ public:
 inline AModelLoader::TUnk7F05EBC4::TUnk7F05EBC4()
     : m_pMaterial(TNULL), m_iUseCount(0)
 {
+    m_aRefs[0] = TNULL;
+    m_aRefs[1] = TNULL;
+    m_aRefs[2] = TNULL;
+    m_aRefs[3] = TNULL;
+    m_aRefs[4] = TNULL;
 }
 
 inline AModelLoader::TUnk7F05EBC4::~TUnk7F05EBC4() {}
