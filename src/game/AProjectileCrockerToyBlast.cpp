@@ -218,10 +218,8 @@ void AProjectileCrockerToyBlast::Unk7F171D3C(const TVector4 &a_rTarget)
 
 void AProjectileCrockerToyBlast::Unk7F171DA8(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fA4 = m_fUnkA4;
-    fA4 += a_fDeltaTime * 8.0f;
-    m_fUnkA4 = fA4;
-    m_pUnkA0->m_vUnk20.Set(fA4, fA4, fA4, 1.0f);
+    m_fUnkA4 += a_fDeltaTime * 8.0f;
+    m_pUnkA0->SetUnk20(m_fUnkA4);
     m_fUnkA8 -= a_fDeltaTime;
     if (!(m_fUnkA8 >= 0.0f))
         m_fUnkA8 = 0.0f;
