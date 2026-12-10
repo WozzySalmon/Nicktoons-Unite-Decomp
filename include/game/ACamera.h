@@ -27,9 +27,7 @@ extern TFLOAT lbl_80196B64;
 
 // A camera: its view (CameraMatrix at 0x10: the matrix, the shake matrix
 // and the projection settings, as in de Blob's ACamera) and the six planes
-// of the frustum it was last rendered with (0xB0). The inline functions
-// below are emitted after the static initialiser in this unit, as in the
-// original.
+// of the frustum it was last rendered with (0xB0).
 class ACamera : public TObject {
     TDECLARE_CLASS();
 
@@ -37,18 +35,27 @@ public:
     ACamera();
     virtual ~ACamera();
 
-    inline void LookAtPoint(const TVector4 &a_rcEye, const TVector4 &a_rcTarget);
-    inline void LookAtDirection(const TVector4 &a_rcVec);
+    void LookAtPoint(const TVector4 &a_rcEye, const TVector4 &a_rcTarget);
+    void LookAtDirection(const TVector4 &a_rcVec);
     // The rotations of the look direction, as in de Blob's ACamera.
-    inline void RotateAroundWorldUp(TFLOAT a_fRotation);
-    inline void RotateAroundRight(TFLOAT a_fRotation, TFLOAT a_fLimit);
-    inline void RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fRotation);
-    inline void SetMatrix(const TMatrix44 &a_rcMatrix);
-    inline void SetShakeMatrix(const TMatrix44 &a_rcShakeMatrix);
+    void RotateAroundWorldUp(TFLOAT a_fRotation);
+    void RotateAroundRight(TFLOAT a_fRotation, TFLOAT a_fLimit);
+    void RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fRotation);
+    void SetMatrix(const TMatrix44 &a_rcMatrix);
+    void SetShakeMatrix(const TMatrix44 &a_rcShakeMatrix);
     // Copies (at most 6 of) the world planes the camera was rendered with.
-    inline void SetViewPlanes(const TPlane *a_pPlanes, TINT a_iNumPlanes);
+    void SetViewPlanes(const TPlane *a_pPlanes, TINT a_iNumPlanes);
     // TRUE when the point is on the inner side of all six view planes.
-    inline TBOOL IsPointInsideFrustum(const TVector4 &a_rcPoint);
+    TBOOL IsPointInsideFrustum(const TVector4 &a_rcPoint);
+    // Stand-ins for stripped members: one whose 0.0f follows the
+    // constructor's constants, and four whose constants (1.0f; 1.0f; 1.0f and
+    // 0.5f; 1.0f and 0.5f) sit between RotateAroundAxis's and
+    // IsPointInsideFrustum's.
+    static TFLOAT UnkStripped0() TSTRIPPED;
+    static TFLOAT UnkStripped1() TSTRIPPED;
+    static TFLOAT UnkStripped2() TSTRIPPED;
+    static TFLOAT UnkStripped3(TFLOAT a_fValue) TSTRIPPED;
+    static TFLOAT UnkStripped4(TFLOAT a_fValue) TSTRIPPED;
 
     // The camera's view (0x94 bytes). The matrix rows are right, up,
     // forward and translation.
@@ -75,15 +82,26 @@ public:
         TFLOAT m_fProjectionCentreY;  // 0x90
     };
 
-    TMatrix44 &GetMatrix() { return m_oMatrix.m_mMatrix; }
+    // Inline (TSTRIPPED: ACamera's unit has no out-of-line copy).
+    TMatrix44 &GetMatrix() TSTRIPPED;
     // The translation row (the AI network editor moves its camera with it).
-    void SetTranslation(const TVector4 &a_rcTranslation) { GetMatrix().GetTranslation() = a_rcTranslation; }
+    void SetTranslation(const TVector4 &a_rcTranslation) TSTRIPPED;
 
     TUINT8 m_aUnk04[0xC];   // 0x4..0xF
     CameraMatrix m_oMatrix; // 0x10
     TUINT8 m_aUnkA4[0xC];   // 0xA4..0xAF
     TPlane m_aViewPlanes[6]; // 0xB0: the frustum planes (SetViewPlanes)
 };
+
+inline TMatrix44 &ACamera::GetMatrix()
+{
+    return m_oMatrix.m_mMatrix;
+}
+
+inline void ACamera::SetTranslation(const TVector4 &a_rcTranslation)
+{
+    GetMatrix().GetTranslation() = a_rcTranslation;
+}
 
 extern TVector4 s_oCameraDirection;
 extern TVector4 s_afCameraTuning;
@@ -317,6 +335,9 @@ public:
     // (returned by value: r3 is the result, r4 this).
     TUnkHudPair Unk7F01E560();
     void Unk7F01E788();
+    // Stand-in for a stripped member whose two element names and int-to-float
+    // conversion constant stay in .rodata after Unk7F01E788's constants.
+    static TFLOAT UnkStripped(const TCHAR **a_ppTop, const TCHAR **a_ppBottom, TINT a_iValue) TSTRIPPED;
     void Unk7F01E7E4(TINT a_iUnk);
     void Unk7F01E840(TINT a_iUnk);
     void Unk7F01E8F4(TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2);

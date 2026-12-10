@@ -288,12 +288,45 @@ game/ALetterBoxHudElement.cpp:
 	.rodata     start:0x80046E10 end:0x80046EF0
 	.bss        start:0x800E89F4 end:0x800E8A24
 
+game/TUnk7F01CAE0.cpp:
+	.vmtext     start:0x7F01CAE0 end:0x7F01CC28
+	.rodata     start:0x80046EF0 end:0x80046FC0
+
+game/TUnk7F01CC28.cpp:
+	.vmtext     start:0x7F01CC28 end:0x7F01D234
+	.rodata     start:0x80046FC0 end:0x80047048
+
+game/TUnk7F01D234.cpp:
+	.vmtext     start:0x7F01D234 end:0x7F01D5E0
+	.rodata     start:0x80047048 end:0x800470C0
+
+game/TUnk7F01D5E0.cpp:
+	.vmtext     start:0x7F01D5E0 end:0x7F01D9B8
+	.rodata     start:0x800470C0 end:0x80047180
+
+game/TUnk7F01D9B8.cpp:
+	.vmtext     start:0x7F01D9B8 end:0x7F01DBCC
+	.rodata     start:0x80047180 end:0x80047270
+
+game/TUnk7F01DBCC.cpp:
+	.vmtext     start:0x7F01DBCC end:0x7F01F00C
+	.rodata     start:0x80047270 end:0x80047418
+
+game/TUnk7F01F00C.cpp:
+	.vmtext     start:0x7F01F00C end:0x7F01F154
+	.rodata     start:0x80047418 end:0x800474E8
+
+game/TUnk7F01F154.cpp:
+	.vmtext     start:0x7F01F154 end:0x7F01F368
+	.rodata     start:0x800474E8 end:0x800475D8
+
 game/ACamera.cpp:
-	.vmtext     start:0x7F01CAE0 end:0x7F01FB44
+	.vmtext     start:0x7F01F368 end:0x7F01FB44
 	.ctors      start:0x7F31497C end:0x7F314980
 	.dtors      start:0x7F315274 end:0x7F315278
-	.rodata     start:0x80046EF0 end:0x80046FC0
+	.rodata     start:0x800475D8 end:0x80047670
 	.bss        start:0x800E8A30 end:0x800E8A80
+	.sbss       start:0x80196B64 end:0x80196B68
 
 game/ACameraHelper.cpp:
 	.vmtext     start:0x7F01FB44 end:0x7F01FCE8

@@ -20140,3 +20140,11 @@ copies differ and are not merged (75-85 instructions).
   APropPickupable's override passes a fourth argument to the same function.
   A DeepSeek patch matched it by calling the parent through a free-function
   alias with three parameters; that was rejected. No natural C++ found yet.
+
+## ACamera split in nine (the boss HUD bars and ACamera)
+
+- The old unit 0x7F01CAE0-0x7F01FB44 had nine "bad_alloc" blocks in `.rodata`, one per source file, and each class's functions use only its own block: `TUnk7F01CAE0` ("Plankton", rodata 0x80046EF0), `TUnk7F01CC28` ("ScrewBit"/"WireBit", 0x80046FC0), `TUnk7F01D234` (0x80047048), `TUnk7F01D5E0` (0x800470C0), `TUnk7F01D9B8` ("Sandy", 0x80047180), `TUnk7F01DBCC` (the overlay shadow, 0x80047270), `TUnk7F01F00C` ("Vlad", 0x80047418), `TUnk7F01F154` ("Walker", 0x800474E8) and `ACamera` (0x800475D8-0x80047670). All nine are linked. The block at 0x80047670 (a "bad_alloc" and five floats) belongs to no code file.
+- The blocks with the "[ERROR]" string after "bad_alloc" include `toshi/TRenderName.h` first; the overlay shadow also includes `toshi/TTextureFactory.h`.
+- `ACamera`'s nine camera functions (LookAtPoint ... IsPointInsideFrustum) are ordinary out-of-line functions in the original's order, before the static initialiser; `GetMatrix` and `SetTranslation` are `TSTRIPPED` and defined inline after the class (the file holding the vtable emitted copies otherwise). Stand-ins supply stripped functions' constants: a 0.0f after the constructor's, and 1.0f; 1.0f; 1.0f, 0.5f; 1.0f, 0.5f between RotateAroundAxis's and IsPointInsideFrustum's.
+- `TUnk7F01DBCC` has a stand-in for a stripped member with "OverShadowTopBit", "OverShadowBottomBit" and an int-to-float conversion after Unk7F01E788's constants; its Update comes after Unk7F01E2D4, and `TUnk7F01CC28`'s Unk7F01CF48/Unk7F01CFA8 come after Show and its Update after Unk7F01D084.
+
