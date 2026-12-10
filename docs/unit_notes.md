@@ -20416,3 +20416,47 @@ copies differ and are not merged (75-85 instructions).
   and came out after the static initialiser); three `TSTRIPPED` stand-ins
   give the removed functions' constants (an int-to-float conversion with
   0.5f; one with -5.0f and 1.0f; -1.0f after `Unk7F055488`'s 160.0f).
+
+### GCSaveLoadState: .rodata constant order (not linked)
+
+- Every function verifies and the function order matches, but the three
+  menu builders (`Unk7F244548`, `Unk7F244880`, the third at 0x7F244E..)
+  have their constants in the order 150.0f, 0.0f, 10.0f, -1.0f, 50.0f in
+  the original and 150, 10, -1, 0, 50 here: the original's 0.0f gets its
+  pool slot while the `TUnk7F20EFA4` constructor's arguments are built
+  (after `fWidth - 150.0f`, before 10.0f), although its only reader is the
+  later `Unk7F20F970(.., 0.0f, 0.0f, -1.0f, 50.0f)`. Writing the last
+  argument as `fHeight - 0.0f` gives the right `.rodata` but keeps an
+  `fsubs`. Probably an inline helper took 0.0f as an argument and folded it
+  (see the vault note on folded constant arguments); not found yet.
+
+### Near-miss pass (one or two functions a few instructions off), not matched
+
+Tried with `fncmp --variants`; none of these forms matched:
+- `game/AGhost.cpp` `Unk7F0D76A4` (1 off): the original reads the motor as
+  `this + 0xAC` (through `GHOST_CHAR`) but schedules it like ours reads it
+  from the `pOwner` local. `GHOST_CHAR->m_oComponents.m_pMotor`,
+  `GetMotor()`, a motor local, `pChar`/`GHOST_CHAR` everywhere: 7 or more
+  off. The file also writes an extra `GetUnk430` copy and its `.rodata`
+  differs a lot.
+- `game/AProjectileCleft.cpp` `Unk03` (2 off): the original builds
+  `&m_aMatrices[m_iUnk570]` as (index*64 + this) + 0x70. `m_aMatrices +
+  i`, a byte-offset cast and an index local are the same; a
+  `T2Array<TMatrix44, 20>` member breaks `Unk03` and `Unk05`.
+- `toshi/TInputDeviceController.cpp` `ProcessVirtualButtons` (2 off: the
+  event temporary's address is set up before the doodad start value):
+  declaration order, `VIRTBTN_STICK_LEFT_UP + i`, `TINT` doodad, and the
+  increment in the `for` header don't change it.
+- `game/AZombieSchedule.cpp` `Unk7F1C0EC0` (9 off): case 0's returned
+  vector goes to the stack slot at 0x18 (case 0x21's subtraction
+  temporary) in the original and to 0x8 (case 0x21's `v`) here. A named
+  local, a navigator local (as AEnemySchedule) and `v` at function scope
+  don't fix it.
+- `game/Unk7F1EA950.cpp` `Unk7F1EAA50` (9 off: register numbers of the
+  speed-copy loop; the original indexes both arrays index-first, as
+  through pointers): pointer locals, statement orders and a value local
+  don't change it.
+- `game/Unk7F1AA84C.cpp` `Unk7F1AAA8C` (8 off): only the prologue's
+  argument moves are scheduled differently.
+- The GUI components' `Paint` (1 off, five files): see the 2026-12-10
+  note above; skipped.
