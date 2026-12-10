@@ -236,7 +236,8 @@ public:
     TFLOAT m_fUnkD0;     // 0xD0
     TFLOAT m_fUnkD4;     // 0xD4
     TFLOAT m_fUnkD8;     // 0xD8
-    TUINT8 m_aUnkDC[8];  // 0xDC..0xE3
+    TFLOAT m_fUnkDC;     // 0xDC: a HUD element's fade speed (ANickToonsWorldState passes it)
+    TUINT8 m_aUnkE0[4];  // 0xE0..0xE3
     TFLOAT m_fUnkE4;     // 0xE4: Jimmy's HUD scale
     TFLOAT m_fUnkE8;     // 0xE8: Timmy's
     TFLOAT m_fUnkEC;     // 0xEC: SpongeBob's
@@ -272,9 +273,12 @@ public:
     TFLOAT m_fUnk164;    // 0x164: the HUD arrow's circle scale
     TFLOAT m_fUnk168;    // 0x168
     TFLOAT m_fUnk16C;    // 0x16C
-    TUINT8 m_aUnk170[4]; // 0x170
+    TFLOAT m_fUnk170;    // 0x170: the shadow element's fade speed (ANickToonsWorldState passes it)
     TFLOAT m_fUnk174;    // 0x174
-    TUINT8 m_aUnk178[0x10]; // 0x178..0x187
+    TFLOAT m_fUnk178;    // 0x178: the shadow element's size (ANickToonsWorldState passes both)
+    TFLOAT m_fUnk17C;    // 0x17C
+    TFLOAT m_fUnk180;    // 0x180: its position
+    TFLOAT m_fUnk184;    // 0x184
     TFLOAT m_fUnk188;    // 0x188
     TFLOAT m_fUnk18C;    // 0x18C
     TFLOAT m_fUnk190;    // 0x190: the lives counter's flash time
@@ -294,7 +298,9 @@ public:
     TFLOAT m_fUnk1C8;    // 0x1C8
     TFLOAT m_fUnk1CC;    // 0x1CC
     TFLOAT m_fUnk1D0;    // 0x1D0
-    TUINT8 m_aUnk1D4[0xC]; // 0x1D4..0x1DF
+    TFLOAT m_fUnk1D4;    // 0x1D4: the counter element's values (ANickToonsWorldState passes all three)
+    TFLOAT m_fUnk1D8;    // 0x1D8
+    TFLOAT m_fUnk1DC;    // 0x1DC
     TFLOAT m_fUnk1E0;    // 0x1E0
     TFLOAT m_fUnk1E4;
     TFLOAT m_fUnk1E8;

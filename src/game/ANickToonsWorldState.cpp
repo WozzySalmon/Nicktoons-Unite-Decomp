@@ -397,18 +397,24 @@ TBOOL ANickToonsWorldState::Unk7F06E5E4(TInputDevice *a_pDevice)
 void TUnk80195958::Unk7F06E690(TINT a_iPlayer)
 {
     if (a_iPlayer == 5) {
-        for (TINT i = 0; i < 4; ++i) {
+        for (TUINT i = 0; i <= 3; ++i) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-            if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL) {
-                ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D4EC();
-                ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D4EC();
+            if (pPlayer != TNULL) {
+                TUnk7F01D234 *pUnk = (TUnk7F01D234 *)pPlayer->m_iUnk310;
+                if (pUnk != TNULL) {
+                    pUnk->Unk7F01D4EC();
+                    pUnk->Unk7F01D4EC();
+                }
             }
         }
     } else {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(a_iPlayer);
-        if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL) {
-            ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D4EC();
-            ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D4EC();
+        if (pPlayer != TNULL) {
+            TUnk7F01D234 *pUnk = (TUnk7F01D234 *)pPlayer->m_iUnk310;
+            if (pUnk != TNULL) {
+                pUnk->Unk7F01D4EC();
+                pUnk->Unk7F01D4EC();
+            }
         }
     }
     if (m_pUnkAC != TNULL)
@@ -434,17 +440,17 @@ void TUnk80195958::Unk7F06E780()
 
 void ANickToonsWorldState::Unk7F06E820()
 {
-    for (TINT i = 0; i < 4; ++i) {
+    for (TUINT i = 0; i <= 3; ++i) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
         if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL)
-            ((TUnk7F01D234 *)TUnk8019565C::ms_pSingleton)->Unk7F01D544(TUnk8019565C::ms_pSingleton->m_fUnkDC);
+            ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D544(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkDC);
     }
     if (m_pUnkAC != TNULL)
-        ((TUnk7F01D5E0 *)TUnk8019565C::ms_pSingleton)->Unk7F01D98C(TUnk8019565C::ms_pSingleton->m_fUnk170);
+        ((TUnk7F01D5E0 *)m_pUnkAC)->Unk7F01D98C(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk170);
     if (m_pUnkB0 != TNULL) {
-        ((TUnk7F01CC28 *)TUnk8019565C::ms_pSingleton)->Unk7F01D18C(TUnk8019565C::ms_pSingleton->m_fUnk1D4);
-        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D1C4(TUnk8019565C::ms_pSingleton->m_fUnk1D8);
-        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D1FC(TUnk8019565C::ms_pSingleton->m_fUnk1DC);
+        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D18C(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk1D4);
+        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D1C4(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk1D8);
+        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D1FC(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk1DC);
     }
 }
 
@@ -482,12 +488,11 @@ TBOOL ANickToonsWorldState::Unk7F06E9E4(TINT a_iUnused)
 
 void ANickToonsWorldState::Unk7F06EA30()
 {
+    TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk00;
     TVector4 oVec;
-    oVec.x = TUnk8019565C::ms_pSingleton->m_fUnk180;
-    oVec.y = TUnk8019565C::ms_pSingleton->m_fUnk184;
-    TMalloc(0x30, TNULL, TNULL, -1);
-    m_pUnkAC = (AHudElement *)Unk7F01D5E0(&oVec, TUnk8019565C::ms_pSingleton->m_fUnk178,
-                                           TUnk8019565C::ms_pSingleton->m_fUnk17C);
+    oVec.x = pUnk->m_fUnk180;
+    oVec.y = pUnk->m_fUnk184;
+    m_pUnkAC = new TUnk7F01D5E0(&oVec, pUnk->m_fUnk178, pUnk->m_fUnk17C);
     TUnk7F0154C0::ms_pSingleton->AddMessageBox((AHudElement *)m_pUnkAC);
 }
 
@@ -584,11 +589,22 @@ void ANickToonsWorldState::Unk7F06EB10()
 
 void ANickToonsWorldState::Unk7F06EE14(const TCHAR *a_szName)
 {
-    TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName);
-    ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(oName);
-    if (pEntity != TNULL) {
-        pEntity->Unk7F08461C(0);
-        pEntity->Unk7F0823C4(0);
+    T2SList<ANTWorldEntity>::Iterator it;
+    T2SList<ANTWorldEntity>::Iterator end;
+    it = ANTEntityManager::ms_pSingleton->m_oEntities.Begin();
+    end = ANTEntityManager::ms_pSingleton->m_oEntities.End();
+    TINT iLength = TStringManager::String8Length(a_szName);
+    for (; it != end; it++) {
+        ANTWorldEntity *pEntity = it;
+        TINT iResult;
+        {
+            TPString8 strName = pEntity->m_strUnkB4;
+            iResult = TStringManager::String8CompareNoCase(a_szName, strName.GetString(), iLength);
+        }
+        if (iResult == 0) {
+            pEntity->Unk7F08461C(0);
+            pEntity->Unk7F0823C4(0);
+        }
     }
 }
 
