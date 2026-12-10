@@ -58,6 +58,11 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      all of them in parallel and keeps the best, round after round (prints
      the result; `--apply` writes it). Read the result: a move can change
      what the code does.
+   - When the original loads every value before a group of stores, try an
+     existing inline setter instead of the field writes:
+     `tools/trysub.py PATTERN REPLACEMENT FILES...` tries a regex rewrite at
+     each place separately and keeps the ones that make a function better
+     and none worse.
    - For register or order differences that resist that, run decomp-permuter:
      `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
      `nice 19`; only fncmp's `VERIFIED` on its tries counts). Its matches are
