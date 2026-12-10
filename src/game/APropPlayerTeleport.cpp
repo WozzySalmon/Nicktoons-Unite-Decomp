@@ -44,10 +44,10 @@ TDEFINE_CLASS(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
 APropPlayerTeleport::APropPlayerTeleport()
 {
     m_vUnkD0 = TVector4::VEC_ZERO;
-    m_iUnk128 = 0;
-    m_iUnk124 = 1;
     m_iUnk12C = 1;
     m_fUnk130 = 1.0f;
+    m_iUnk124 = 1;
+    m_iUnk128 = 0;
     m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
 }
 
@@ -64,24 +64,25 @@ void APropPlayerTeleport::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void APropPlayerTeleport::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    TVector4 *pPoint = a_pUnk;
-    TClass *pTestClass = &APlayerEntity::ms_oClass;
     if (m_iUnk124 != 1)
         return;
 
-    if (a_rObject.GetClass()->IsA(pTestClass)
-        || (a_rObject.GetClass()->IsA(&ANTCharEntity::ms_oClass)
-            && static_cast<ANTCharEntity &>(a_rObject).m_apUnk298[1] != TNULL)) {
-        ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);
-        TVector4 vPoint = *pPoint;
-        vPoint.y -= rChar.Unk7F084640()->y;
+    TClass *pTestClass = &APlayerEntity::ms_oClass;
+    if (!a_rObject.GetClass()->IsA(pTestClass)) {
+        TClass *pCharClass = &ANTCharEntity::ms_oClass;
+        if (!a_rObject.GetClass()->IsA(pCharClass) || static_cast<ANTCharEntity &>(a_rObject).m_iUnk2B4 == 0)
+            return;
+    }
 
-        TVector4 vNormal = Unk7F0847A8();
-        if (Unk7F2913C4(&vNormal, Unk7F084640(), &vPoint, rChar.Unk7F084640(), 0) != 0) {
-            Unk7F132398();
-            if (m_iUnk128 == 1)
-                m_iUnk124 = 0;
-        }
+    ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);
+    TVector4 vPoint = *a_pUnk;
+    vPoint.y -= rChar.Unk7F084640()->y;
+
+    TVector4 vNormal = Unk7F0847A8();
+    if (Unk7F2913C4(&vNormal, Unk7F084640(), &vPoint, rChar.Unk7F084640(), 0) != 0) {
+        Unk7F132398();
+        if (m_iUnk128 == 1)
+            m_iUnk124 = 0;
     }
 }
 
@@ -104,12 +105,8 @@ void APropPlayerTeleport::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
 TVector4 APropPlayerTeleport::Unk7F13226C(TINT a_iIndex) const
 {
-    const TFLOAT *pOffset = APropPlayerTeleport_aOffsets[a_iIndex];
-    TFLOAT fX = m_vUnkD0.x;
-    TFLOAT fY = m_vUnkD0.y;
-    TFLOAT fZ = m_vUnkD0.z;
-    TVector4 vResult(pOffset[0] + fX, pOffset[1] + fY, pOffset[2] + fZ, pOffset[3]);
-    return vResult;
+    const TVector4 *pOffset = (const TVector4 *)APropPlayerTeleport_aOffsets[a_iIndex];
+    return *pOffset + m_vUnkD0;
 }
 
 void APropPlayerTeleport::Unk7F084654()
@@ -122,8 +119,7 @@ void APropPlayerTeleport::Unk7F084654()
 void APropPlayerTeleport::Unk7F132398()
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-    APropPlayerTeleportList *pList = &m_oPlayers;
-    TUnk7F132398Entry *pEntries = pList->m_aItems;
+    TUnk7F132398Entry *pEntries = m_oPlayers.m_aItems;
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
@@ -131,7 +127,7 @@ void APropPlayerTeleport::Unk7F132398()
             continue;
 
         TBOOL bFound = TFALSE;
-        for (TINT j = 0; j < pList->Size(); j++) {
+        for (TINT j = 0; j < m_oPlayers.Size(); j++) {
             if (pEntries[j].m_pPlayer == pPlayer) {
                 bFound = TTRUE;
                 break;
@@ -140,7 +136,7 @@ void APropPlayerTeleport::Unk7F132398()
         if (bFound)
             continue;
 
-        TUnk7F132398Entry *pEntry = pList->PushBack();
+        TUnk7F132398Entry *pEntry = m_oPlayers.PushBack();
         if (pEntry == TNULL)
             continue;
 
@@ -230,26 +226,11 @@ T2Vector<TUnk7F132398Entry, 8>::Iterator APropPlayerTeleportList::GetIterator(TI
 template <>
 T2Vector<TUnk7F132398Entry, 8>::Iterator APropPlayerTeleportList::Erase(const Iterator &a_rIterator)
 {
-    TINT iIndex = a_rIterator.m_iIndex;
-    TINT iCount = m_iNumElements;
+    TINT i = a_rIterator.Index();
+    for (; i < m_iNumElements - 1; i++)
+        m_aItems[i] = m_aItems[i + 1];
 
-    if (iIndex < iCount - 1) {
-        TINT *pItems = (TINT *)this + iIndex * 2;
-        do {
-            TINT iPlayer = pItems[3];
-            TINT iDelay = pItems[4];
-            iIndex++;
-            pItems[1] = iPlayer;
-            pItems[2] = iDelay;
-            pItems += 2;
-        } while (iIndex < m_iNumElements - 1);
-    }
-
-    TINT *pLast = (TINT *)this + m_iNumElements * 2;
-    TINT iNull = 0;
-    TINT iZero = 0;
-    pLast[-1] = iNull;
-    pLast[0] = iZero;
+    m_aItems[m_iNumElements - 1] = TUnk7F132398Entry();
     m_iNumElements--;
 
     return Iterator(a_rIterator.m_iIndex, this);
