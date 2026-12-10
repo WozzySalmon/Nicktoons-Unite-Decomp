@@ -125,10 +125,12 @@ void AWorldShaderHAL::StartFlush()
 
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     TVector4 oFog = pContext->m_FogColor;
+    TFLOAT fStart = pContext->m_fFogDistanceStart;
+    TFLOAT fEnd = pContext->m_fFogDistanceEnd;
+    TFLOAT fFar = TUnk7F055728::ms_pSingleton->m_fUnk14;
     GXColor oColour = { (TUINT8)(oFog.x * 255.0f), (TUINT8)(oFog.y * 255.0f), (TUINT8)(oFog.z * 255.0f), 0xFF };
 
-    Unk8003DC98(2, pContext->m_fFogDistanceStart, pContext->m_fFogDistanceEnd, 1.0f,
-                TUnk7F055728::ms_pSingleton->m_fUnk14, oColour);
+    Unk8003DC98(2, fStart, fEnd, 1.0f, fFar, oColour);
     Unk8003DEAC(0, 0, 0);
 }
 
@@ -326,24 +328,27 @@ TBOOL AWorldMeshHAL::Render()
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TINT iClip = 0x3F;
     TRenderContext *pContext = pRenderer->GetCurrentContext();
-    TBOOL bUnk = (m_bUnk18 & 1) != 0;
+    TBOOL bUnk = TTRUE;
+    if ((m_bUnk18 & 1) == 0)
+        bUnk = TFALSE;
     TMatrix44 *pMatrix = &pContext->m_oModelViewMatrix;
 
     if (!bUnk) {
-        TMatrix44 oInverse;
-        oInverse.InvertOrthogonal(*pMatrix);
+        {
+            TMatrix44 oInverse;
+            oInverse.InvertOrthogonal(*pMatrix);
 
-        TPlane *pPlane = lbl_800EF4D0;
-        TPlane *pWorldPlane = &pContext->m_aFrustumPlanes[0];
-        TPlane *pEnd = &pContext->m_aFrustumPlanes[TRenderContext::NUM_PLANES];
-        do {
-            TMatrix44::TransformPlaneOrthogonal(*pPlane, oInverse, *pWorldPlane);
-            pWorldPlane++;
-            pPlane++;
-        } while (pWorldPlane <= pEnd);
+            TPlane *pPlane = lbl_800EF4D0;
+            TPlane *pWorldPlane = &pContext->m_aFrustumPlanes[0];
+            for (TINT i = 0; i < TRenderContext::NUM_PLANES; i++) {
+                TMatrix44::TransformPlane(pPlane[i], oInverse, pWorldPlane[i]);
+            }
+        }
 
         lbl_801957E8 = 1;
-        iClip = TRenderContext::CullSphereToFrustum(m_pUnk14->m_oSphere, lbl_800EF4D0, 0x3F, -1);
+        TSphere oSphere(m_pUnk14->m_oSphere.m_Origin.x, m_pUnk14->m_oSphere.m_Origin.y,
+                        m_pUnk14->m_oSphere.m_Origin.z, m_pUnk14->m_oSphere.m_fRadius);
+        iClip = TRenderContext::CullSphereToFrustum(oSphere, lbl_800EF4D0, 0x3F, -1);
         if (iClip == -1)
             return TTRUE;
     }
@@ -353,18 +358,11 @@ TBOOL AWorldMeshHAL::Render()
     pPacket->SetModelViewMatrix(*pMatrix);
 
     pPacket->m_uiUnk50 = pContext->m_eFlags;
-    pPacket->m_oUnk58.Set(pContext->m_AmbientColor.x, pContext->m_AmbientColor.y, pContext->m_AmbientColor.z);
-    pPacket->m_oUnk64.x = pRenderer->m_LightColour.m_f11;
-    pPacket->m_oUnk64.y = pRenderer->m_LightColour.m_f12;
-    pPacket->m_oUnk64.z = pRenderer->m_LightColour.m_f13;
+    pPacket->m_oUnk58 = pContext->m_AmbientColor.AsVector3();
+    pPacket->m_oUnk64 = pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT);
 
-    if (iClip == 0) {
-        pPacket->m_oUnk70.x = 1.0f;
-    } else {
-        pPacket->m_oUnk70.x = 0.0f;
-    }
-    pPacket->m_oUnk70.y = 0.0f;
-    pPacket->m_oUnk70.z = 0.0f;
+    TVector3 oUnk70(iClip == 0 ? 1.0f : 0.0f, 0.0f, 0.0f);
+    pPacket->m_oUnk70 = oUnk70;
     pPacket->m_auiUnk7C = (TUINT8)(pContext->m_fUnk3B0 * 255.0f);
     return TTRUE;
 }
@@ -386,17 +384,19 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
             Unk8003E870(0);
     }
 
-    if ((pPacket->m_pUnk54->m_Flags & 8) != 0)
+    TUnk7F04E78C *pUnk = ((AWorldMeshHAL *)pPacket->m_pMesh)->m_pUnk14;
+    TBOOL bFlag = TTRUE;
+    if ((pPacket->m_pUnk54->m_Flags & 8) == 0)
+        bFlag = TFALSE;
+    if (bFlag)
         Unk8003E1E4(1, 0xFF);
     else
         Unk8003E1E4(1, 0);
 
-    TUINT32 uiColour = pPacket->m_auiUnk7C;
-    Unk8003D824(1, &uiColour);
+    TMatrix44 *pMatrix = &pPacket->m_oModelViewMatrix;
+    GXColor oColour = { 0xFF, 0xFF, 0xFF, pPacket->m_auiUnk7C };
+    Unk8003D824(1, oColour);
     Unk8003972C();
-
-    AWorldMeshHAL *pMesh = static_cast<AWorldMeshHAL *>(pPacket->m_pMesh);
-    TUnk7F04E78C *pUnk = pMesh->m_pUnk14;
     Unk80038EA4(9, pUnk->m_auiUnk30[1]);
     Unk80038EA4(0xB, pUnk->m_auiUnk30[2]);
     Unk80038EA4(0xD, pUnk->m_auiUnk30[3]);
@@ -409,9 +409,9 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     Unk80039F8C();
 
     TUnk30 oModelView;
-    Unk7F2BA4B0(&oModelView, &pPacket->m_oModelViewMatrix);
+    Unk7F2BA4B0(&oModelView, pMatrix);
     Unk8003E4B8(&oModelView, 0);
-    Unk7F04E5AC();
+    ((AWorldShaderHAL *)pUnk)->Unk7F04E5AC();
 }
 
 TBOOL AWorldMeshHAL::Unk7F04E78C(TUnk7F04E78C *a_pUnk)
