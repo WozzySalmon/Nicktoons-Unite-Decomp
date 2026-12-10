@@ -284,8 +284,28 @@ game/Unk7F016E88.cpp:
 	.vmtext     start:0x7F016E88 end:0x7F018898
 	.ctors      start:0x7F314970 end:0x7F314974
 
+game/TUnk7F018898.cpp:
+	.vmtext     start:0x7F018898 end:0x7F019BD4
+	.rodata     start:0x80046690 end:0x80046778
+
+game/TUnk7F019BD4.cpp:
+	.vmtext     start:0x7F019BD4 end:0x7F01A1A0
+	.rodata     start:0x80046778 end:0x80046888
+
+game/TUnk801959B8.cpp:
+	.vmtext     start:0x7F01A1A0 end:0x7F01B184
+	.rodata     start:0x80046888 end:0x80046990
+
+game/TUnk7F01B184.cpp:
+	.vmtext     start:0x7F01B184 end:0x7F01B398
+	.rodata     start:0x80046990 end:0x80046A80
+
+game/TUnk7F01B398.cpp:
+	.vmtext     start:0x7F01B398 end:0x7F01B5AC
+	.rodata     start:0x80046A80 end:0x80046B70
+
 game/AFloatHudElement.cpp:
-	.vmtext     start:0x7F018898 end:0x7F01C4FC
+	.vmtext     start:0x7F01B5AC end:0x7F01C4FC
 	.ctors      start:0x7F314974 end:0x7F314978
 	.dtors      start:0x7F31526C end:0x7F315270
 

@@ -20153,3 +20153,26 @@ copies differ and are not merged (75-85 instructions).
 - Every function of `game/APropTrigger.cpp` verifies and its `.rodata` can be made byte-identical, but the original object holds its own copy of `T2DynamicVector<const TClass *>`'s vtable (0x80082730, unreferenced) while all references go to the first copy, in APropTravelator's unit (0x800823D0). Both copies point at the one destructor in APropTravelator's unit (0x7F153840, after its static initialiser, so an in-class inline virtual function).
 - Tried: compiling without `-frepo` (data identical, but five other template members are emitted too, and `IsEmpty` needs an explicit instantiation to stay global); telling `-frepo` to choose the vtable in this unit as well (data identical, but the compiler then emits a local copy of the in-class destructor after the static initialiser, which the original doesn't have). The original's object referred to the other unit's destructor from its vtable copy, which no compile here reproduces. Unk7F14152C has the same kind of extra copy.
 
+
+### AFloatHudElement, ABarHudElement, AShieldBob, AGoddardSaveState: split by "bad_alloc"
+
+- `AFloatHudElement.cpp` was six source files (six "bad_alloc" blocks,
+  0x80046690-0x80046CA0): TUnk7F018898.cpp, TUnk7F019BD4.cpp,
+  TUnk801959B8.cpp, TUnk7F01B184.cpp, TUnk7F01B398.cpp and
+  AFloatHudElement.cpp. Each needs `toshi/TRenderName.h` right after `<new>`
+  (`""` then the 8-aligned "[ERROR]"). All five helper files' `.rodata`
+  matches; TUnk7F019BD4 links. Its `Update` writes `m_fUnkC4 =
+  (TFLOAT)m_iUnkD8` before the two `0.0f` stores: the same code, but the
+  int-to-float double then comes before `0.0f` in the pool, as in the
+  original. `fn_7F019B70` (TUnk7F01C4FC) is in TUnk7F018898.cpp.
+- `ABarHudElement.cpp`: TUnk7F015BD8.cpp and TUnk7F015E8C.cpp link. Their
+  `.rodata` has constants of removed functions (`""`, -5.0f, 1.0f, 0.0f; and
+  "Jimmy", "Timmy", "Bob", "Danny", 1.0f, 0.0f, 2.0f) supplied by TSTRIPPED
+  stand-ins defined in each `.cpp`. In a header they come out after the
+  vtable, the original has them before it.
+- `AShieldBob.cpp`: TUnk7F1F0768.cpp and TUnk7F1F0CBC.cpp link; their zero
+  word after "bad_alloc" is `AShieldDanny.h`'s stripped `""`.
+- `AGoddardSaveState.cpp`: TUnk7F1D7108.cpp links. The zero word after
+  "bad_alloc" in it, AGoddardSaveState.cpp and AGoddardSlotSelect.cpp is
+  `TUnk7F20EFA4.h`'s `L""`; `AGoddardSlotSelect.h`'s `""` stand-in was
+  removed (two zero words pushed the vtable 8 bytes down).
