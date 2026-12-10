@@ -1,37 +1,10 @@
-// Unit 0x7F01C4FC-0x7F01CAE0 (was game/Unk7F01C4FC.cpp): the JellyFishHarvester
-// walk-bar's two functions and ALetterBoxHudElement
+// Unit 0x7F01C644-0x7F01CAE0: ALetterBoxHudElement
 // (include/game/ALetterBoxHudElement.h).
-
 #include <new>
-#include "toshi/TTextureFactory.h"
+#include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
 #include "game/ALetterBoxHudElement.h"
 
 TDEFINE_CLASS(ALetterBoxHudElement, AHudElement, 0x10000, 4);
-
-TUnk7F01C4FC::TUnk7F01C4FC(void *a_pUnk)
-    : TUnk7F017890(a_pUnk)
-{
-    TUnk24 oRecord;
-    TUnk8019565C *pUnk = (TUnk8019565C *)TUnk8019565C::ms_pSingleton->m_pUnk1C;
-    void *p08 = TUnk801956C4::ms_pValue;
-    oRecord.m_p1C = *(void **)((char *)pUnk + 0x20);
-    oRecord.m_p20 = *(void **)((char *)pUnk + 0x24);
-    oRecord.m_p0C = *(void **)((char *)pUnk + 0x8);
-    oRecord.m_p10 = *(void **)((char *)pUnk + 0xC);
-    oRecord.m_p14 = *(void **)((char *)pUnk + 0x10);
-    oRecord.m_p18 = *(void **)((char *)pUnk + 0x14);
-    oRecord.m_p08 = p08;
-    oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xEB);
-    oRecord.m_p04 = lbl_80046D84;
-    m_p8C = *(void **)pUnk;
-    m_p90 = *(void **)((char *)pUnk + 4);
-    Unk7F018998(oRecord);
-
-}
-
-TUnk7F01C4FC::~TUnk7F01C4FC()
-{
-}
 
 ALetterBoxHudElement::ALetterBoxHudElement(TFLOAT a_fUnk0, TFLOAT a_fUnk1)
     : AHudElement(0x20), m_iUnk2C(0), m_oUnk30(0, 0, 0, 0), m_oUnk40(0, 0, 0, 0),

@@ -26,7 +26,7 @@ public:
     TUnk8019565C00 *m_pUnk10; // 0x10: Plankton's HUD block
     TUnk8019565C00 *m_pUnk14; // 0x14: Crocker's HUD block
     TUnk8019565C00 *m_pUnk18; // 0x18: Calamitous's HUD block
-    void *m_pUnk1C; // 0x1C: read by fn_7F01C4FC
+    TUnk8019565C00 *m_pUnk1C; // 0x1C: the JellyFishHarvester walk-bar's block
     TUnk8019565C20 *m_pUnk20; // 0x20: the player colour/position data
     TUnk8019565C24 *m_pUnk24; // 0x24: the counter HUD's block
     TUnk8019565C00 *m_pUnk28; // 0x28

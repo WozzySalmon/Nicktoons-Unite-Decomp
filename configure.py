@@ -484,6 +484,7 @@ config.libs = [
             Object(Matching, "game/AAISchedule.cpp"),
             Object(Matching, "game/AAIDefaultSchedules.cpp"),
             Object(NonMatching, "game/AParticleEmitBox.cpp"),
+            Object(Matching, "game/TUnk7F01C4FC.cpp"),
             Object(NonMatching, "game/ALetterBoxHudElement.cpp"),
             Object(NonMatching, "game/AAnimationBreakpointParticles.cpp"),
             Object(NonMatching, "game/ASBL1SandyEscortState.cpp"),

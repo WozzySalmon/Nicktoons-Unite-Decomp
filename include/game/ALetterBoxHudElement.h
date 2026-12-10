@@ -15,7 +15,7 @@
 // The black bars above and below the picture during a scripted sequence
 // (OpenBarnyard's HUD/ALetterBoxHudElement.h). This version listens to a
 // GUI event instead of owning two GUI elements. 0x58 bytes; the code is in
-// src/game/ALetterBoxHudElement.cpp (was game/Unk7F01C4FC.cpp).
+// src/game/ALetterBoxHudElement.cpp.
 class ALetterBoxHudElement : public AHudElement {
     TDECLARE_CLASS();
 
@@ -31,10 +31,7 @@ public:
     static TBOOL Unk7F01C90C(void *a_pCaller, void *a_pOwner, void *a_pData);
     TBOOL Unk7F01C92C(void *a_pOwner, TINT *a_pData);
 
-    void Unk0(TGUIDisplayContext *a_pContext, const TGUIRectangle &a_roRect, const TGUIColour &a_roColour)
-    {
-        a_pContext->Imp_DrawFilledRectangle(a_roRect.m_iX, a_roRect.m_iY, a_roRect.GetRight(), a_roRect.GetBottom(), a_roColour);
-    }
+    void Unk0(TGUIDisplayContext *a_pContext, const TGUIRectangle &a_roRect, const TGUIColour &a_roColour) TSTRIPPED;
 
     TGenericListener m_oListener; // 0x18
     TINT m_iUnk2C;             // 0x2C
@@ -43,6 +40,11 @@ public:
     TFLOAT m_fUnk50;           // 0x50
     TFLOAT m_fUnk54;           // 0x54
 };
+
+inline void ALetterBoxHudElement::Unk0(TGUIDisplayContext *a_pContext, const TGUIRectangle &a_roRect, const TGUIColour &a_roColour)
+{
+    a_pContext->Imp_DrawFilledRectangle(a_roRect.m_iX, a_roRect.m_iY, a_roRect.GetRight(), a_roRect.GetBottom(), a_roColour);
+}
 
 // The object at lbl_801956D8+4: the screen dimensions at 0x6C/0x6E
 // and the letterbox event emitter at 0xC0.
@@ -132,9 +134,8 @@ public:
     TFLOAT m_fUnkC0;              // 0xC0
 };
 
-// A second class in this file: the JellyFishHarvester's walk-bar (vtable
-// lbl_80046D98). Its constructor and destructor are the first two functions
-// of the unit. AEnemyBoss keeps one as its HUD element and calls slot 12
+// The JellyFishHarvester's walk-bar (game/TUnk7F01C4FC.cpp, vtable
+// _vt.12TUnk7F01C4FC). AEnemyBoss keeps one as its HUD element and calls slot 12
 // with 0 (attached) and 1 (damaged).
 class TUnk7F01C4FC : public TUnk7F017890 {
 public:
@@ -145,7 +146,5 @@ public:
     // ASSeqState (the object pointer is in r3 at the call).
     TBOOL Unk7F019B70() __asm__("fn_7F019B70");
 };
-
-extern TCHAR lbl_80046D84[] __asm__("lbl_80046D84");
 
 #endif
