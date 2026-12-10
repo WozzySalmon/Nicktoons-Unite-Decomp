@@ -5,6 +5,7 @@
 // initialiser.
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TShader.h"
 #include "toshi/TMaterial.h"
 #include "toshi/TMesh.h"

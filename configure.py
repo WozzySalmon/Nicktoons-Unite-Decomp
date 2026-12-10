@@ -1104,7 +1104,7 @@ config.libs = [
             Object(Matching, "toshi/TPString16.cpp"),
             Object(Matching, "toshi/TPString8.cpp"),
             Object(Matching, "toshi/TScheduler.cpp"),
-            Object(NonMatching, "toshi/TShader.cpp"),
+            Object(Matching, "toshi/TShader.cpp"),
             Object(NonMatching, "toshi/TTextureFactory.cpp"),
             Object(Matching, "toshi/TTextureResource.cpp"),
             Object(Matching, "toshi/TTransformObject.cpp"),
