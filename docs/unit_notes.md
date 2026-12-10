@@ -20120,3 +20120,17 @@ copies differ and are not merged (75-85 instructions).
   255.0f, as if something early in Unk03 had used 1.0f first; the compiled
   pool puts it after -4.0f. The unit also has an unreferenced -1.0f after
   Unk09's constants (a `TSTRIPPED` stand-in would supply it).
+- `game/AApplication.cpp`: every function verifies, its `.rodata` (now
+  0x80042738-0x80042C50, starting with its own "bad_alloc", `""`, the
+  "[ERROR]" message and the two TTexture names) and `.bss` (`g_oTheApp`,
+  0x800E85B8-0x800E86A0) compile to the original bytes, and the data word at
+  0x800CD734 that equals its `.dtors` address is no longer a relocation. What
+  still blocks linking is the order of the template instances at
+  0x7F0060E8-0x7F0062EC: the original interleaves the `-frepo` instances
+  (T2DynamicVector/T2DList/T2DataVector/T2Vector members) with the
+  definitions written in this file (fn_7F0061DC, fn_7F00620C, ...), in what
+  looks like source order, while the compiled file puts the explicit
+  definitions first and the `-frepo` instances after them, in the order they
+  were first needed. Explicit instantiations (`template void ...;`) don't
+  move them; explicit specializations would, but most of these members are
+  already used by header inlines before this point.

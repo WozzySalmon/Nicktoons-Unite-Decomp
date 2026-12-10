@@ -1,6 +1,12 @@
 // AApplication: the game's application class (vmtext 0x7F004000-0x7F0063EC).
 // Not all functions are decompiled yet; see config/GNOE78/symbols.txt.
 
+#include <new>
+// Unused here, but the original's .rodata has their strings after
+// "bad_alloc": TRenderName.h's "" and "[ERROR] ..." and TTextureFactory.h's
+// two TTexture...HAL names.
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/AApplication.h"
 #include "toshi/T2DataVector.h"
 #include "game/AGameLoader.h"

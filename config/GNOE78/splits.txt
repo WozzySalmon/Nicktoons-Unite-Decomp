@@ -15,7 +15,8 @@ game/AApplication.cpp:
 	.vmtext     start:0x7F004000 end:0x7F0063EC
 	.ctors      start:0x7F314924 end:0x7F314928
 	.dtors      start:0x7F315224 end:0x7F315228
-	.rodata     start:0x800427AC end:0x80042C50
+	.rodata     start:0x80042738 end:0x80042C50
+	.bss        start:0x800E85B8 end:0x800E86A0
 
 game/ALoadTimeProfiler.cpp:
 	.vmtext     start:0x7F0063EC end:0x7F00668C

@@ -38,7 +38,7 @@ void Unk7F267EB4(TGUIWidget *a_pWidget);
 void Unk7F267EE8(TGUIWidget *a_pWidget);
 extern void Unk7F273F5C(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("fn_7F273F5C");
 
-extern void *Unk7F0060D4(void *a_pUnk) __asm__("fn_7F0060D4");
+extern void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
 static TBOOL IsWidgetOrDescendant(TGUIWidget *a_pWidget, TGUIWidget *a_pAncestor);
 

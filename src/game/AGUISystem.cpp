@@ -62,7 +62,7 @@ public:
 };
 
 // The top of a TStack's items (an instance in game/AApplication.cpp).
-void *Unk7F0060D4(void *a_pUnk) __asm__("fn_7F0060D4");
+void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
 // TGUIScreen::OnButtonPress, called here without the actions argument.
 TBOOL Unk7F267400(TGUIScreen *a_pScreen, const TInputInterface::InputEvent *a_pEvent)

@@ -31,7 +31,7 @@
 // The style of the buttons (in .rodata, with the GUI code).
 extern const TUINT32 lbl_800A3048[];
 extern T2GlobalAllocator lbl_80197624;
-void *Unk7F0060D4(void *a_pUnk) __asm__("fn_7F0060D4");
+void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);
 
