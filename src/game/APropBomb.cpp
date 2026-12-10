@@ -145,7 +145,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
         } else {
             Unk7F08461C(1);
-            m_pAnimD0->GetModelRef()->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+            m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
             m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
             m_oRef260->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
             m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
@@ -178,7 +178,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
         } else {
             Unk7F08461C(1);
-            m_pAnimD0->GetModelRef()->m_vUnk20 = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
+            m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.8f, 1.8f, 1.8f, 1.0f));
             m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
             m_oRef260->m_vUnk20 = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
             Unk7F082B04(m_vUnk280 * 1.8f);

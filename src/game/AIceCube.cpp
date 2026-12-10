@@ -350,7 +350,7 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
         pUnk188->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fFade = pUnk188->m_fUnk38;
         TMath::Clip(fFade, 0.001f, 1.0f);
-        m_pUnk238->m_vUnk20 = m_vUnk220 * fFade;
+        m_pUnk238->SetUnk20(m_vUnk220 * fFade);
         if (fFade > 0.7f) {
             m_oUnk144.Unk7F1E504C(a_fDeltaTime);
             m_oUnkD0.m_fUnk28 = m_oUnk144.m_fUnk38;

@@ -148,7 +148,7 @@ void APropIgnitableBreakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
             vZero.y = fOffsetY;
             vZero.z = fOffsetX;
             vZero.w = 1.0f;
-            m_pUnk2C8->m_vUnk20 = vZero;
+            m_pUnk2C8->SetUnk20(vZero);
         }
     }
     APropBreakable::Unk7F0828CC(a_pProperties);

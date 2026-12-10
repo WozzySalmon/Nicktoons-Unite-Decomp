@@ -1375,7 +1375,7 @@ void TUnk80195870::Unk7F05A07C()
                 mTransform.GetTranslation() = pMesh->m_pUnk8->m_vUnk00;
                 pMesh->m_pUnk2C->Unk7F05BBDC(mTransform);
                 pMesh->m_pUnk2C->Unk7F05C010(1);
-                pMesh->m_pUnk2C->m_vUnk20 = pMesh->m_vUnk10;
+                pMesh->m_pUnk2C->SetUnk20(pMesh->m_vUnk10);
                 pMesh->m_pUnk2C->Unk7F05C5A0(pMesh->m_fUnk28);
                 pMesh->m_pUnk2C->Unk7F05D8B4();
                 ((TUnk7F2A40E0 *)pMesh->m_pUnk2C->m_pUnk04)->RenderIfVisible();
