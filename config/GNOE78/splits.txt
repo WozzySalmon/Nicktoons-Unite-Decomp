@@ -1429,14 +1429,14 @@ game/AGhostRatBehaviour.cpp:
 	.ctors      start:0x7F314BCC end:0x7F314BD0
 	.dtors      start:0x7F3154B0 end:0x7F3154B4
 	.rodata     start:0x8006BE68 end:0x8006C100
-	.bss        start:0x8012932C end:0x80129360
+	.bss        start:0x8012932C end:0x8012935C
 
 game/AGhostRatSchedule.cpp:
 	.vmtext     start:0x7F0F86F8 end:0x7F0F8F28
 	.ctors      start:0x7F314BD0 end:0x7F314BD4
 	.dtors      start:0x7F3154B4 end:0x7F3154B8
 	.rodata     start:0x8006C100 end:0x8006C340
-	.bss        start:0x80129360 end:0x80129410
+	.bss        start:0x80129360 end:0x8012940C align:4
 
 game/AJackFenton.cpp:
 	.vmtext     start:0x7F0F8F28 end:0x7F0FA87C

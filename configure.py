@@ -656,7 +656,7 @@ config.libs = [
             Object(Matching, "game/ASanyEscortSchedule.cpp"),
             Object(Matching, "game/APhaseSoldierSchedule.cpp"),
             Object(Matching, "game/AVladSchedule.cpp"),
-            Object(NonMatching, "game/AGhostRatSchedule.cpp"),
+            Object(Matching, "game/AGhostRatSchedule.cpp"),
             Object(Matching, "game/APropPausedPlatform.cpp"),
             Object(Matching, "game/AGhostPirateBehaviour.cpp"),
             Object(Matching, "game/ADripEmitter.cpp"),

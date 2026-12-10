@@ -27,6 +27,11 @@ AGhostRatSchedule::AGhostRatSchedule()
     Unk7F1C17FC(0, &lbl_80197E4C, 1);
 }
 
+void *AGhostRatSchedule::Unk7F0F87D8()
+{
+    return (void *)((TUINT8 *)m_pUnk0C - 0x10);
+}
+
 void AGhostRatSchedule::InitialiseClass()
 {
     // The task lists, in the original's .rodata order.
@@ -51,11 +56,6 @@ void AGhostRatSchedule::InitialiseClass()
 }
 
 void AGhostRatSchedule::DeinitialiseClass() {}
-
-void *AGhostRatSchedule::Unk7F0F87D8()
-{
-    return (void *)((TUINT8 *)m_pUnk0C - 0x10);
-}
 
 TBOOL AGhostRatSchedule::Unk7F1C0EC0(TINT a_iUnk)
 {
