@@ -20112,9 +20112,9 @@ copies differ and are not merged (75-85 instructions).
   `"[ERROR]"` message from TSkeleton.h through AActor.h -> AAnimatableObject.h
   (which includes TSkeleton.h and TRenderName.h for the units that do have
   both strings). Linking needs a header chain without TSkeleton.h's inline.
-- `game/ADamageBarrier.cpp`: same kind of problem: the original has `""`
-  and no `"[ERROR]"`; the compiled one gets ANTEntityManager.h's two stand-ins
-  (`"[ERROR]"`, then `""`) through AEntityHash.h.
+- `game/ADamageBarrier.cpp` had the same kind of problem (ANTEntityManager.h's
+  `"[ERROR]"` stand-in through AEntityHash.h); fixed by forward-declaring
+  ANTEntityManager in AEntityHash.h, and the unit is linked.
 - `game/AProjectileFlareFalling.cpp`: in the original, Unk03's 1.0f (used
   late, by `1.0f / fMagnitude`) sits in the constant pool between 0.0f and
   255.0f, as if something early in Unk03 had used 1.0f first; the compiled
