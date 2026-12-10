@@ -18,7 +18,7 @@
 #include "game/TUnk7F04E78C.h"
 #include "toshi/TRenderPacket.h"
 
-extern TPlane lbl_800EF4D0[6] __asm__("lbl_800EF4D0");
+TPlane lbl_800EF4D0[6] __asm__("lbl_800EF4D0");
 extern TMutex *lbl_801957EC __asm__("lbl_801957EC");
 extern TINT lbl_801957E8 __asm__("lbl_801957E8");
 extern TINT lbl_801957F0 __asm__("lbl_801957F0");
@@ -137,8 +137,8 @@ void AWorldShaderHAL::EndFlush()
     Unk8003E870(0);
     GXColor oColour = { 0, 0, 0, 0 };
     Unk8003DC98(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
-    TUINT32 uiColour = 0xFF000000;
-    Unk8003D824(1, &uiColour);
+    GXColor oColour2 = { 0xFF, 0xFF, 0xFF, 0xFF };
+    Unk8003D824(1, oColour2);
     Unk8003E024(1);
     Unk8003E07C(1, 3, 1);
     Unk8003DFD0(1, 4, 5, 0xF);
