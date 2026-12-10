@@ -118,16 +118,14 @@ void AWeaponFreezeRay::Unk70()
 {
     TMatrix44 oMatrix;
     m_pUnk18->GetModelRef()->Unk7F05C25C(m_iUnk1C, oMatrix);
-    TVector4 vPosition = *(const TVector4 *)&oMatrix.m_f41;
+    TVector4 vPosition = oMatrix.GetTranslation();
     if (m_pEffect20)
-        m_pEffect20->m_vPosition = vPosition;
+        m_pEffect20->SetPosition(vPosition);
     m_oUnk14->Unk7F05BEC0(vPosition);
     m_oUnk14->Unk7F05D8B4();
     TMatrix44 oModelMatrix;
     m_oUnk14->Unk7F05BDBC(oModelMatrix);
-    TVector4 vDiff = vPosition - (*(const TVector4 *)&oModelMatrix.m_f31
-                                 * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk90);
-    m_oUnk10->Unk7F05BEC0(vDiff);
+    m_oUnk10->Unk7F05BEC0(vPosition - (oModelMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk90));
     m_oUnk10->Unk7F05D8B4();
 }
 
@@ -161,12 +159,12 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         vDirection.NormaliseXZ();
         TMatrix44 oDirectionMatrix;
         oDirectionMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
-        oDirectionMatrix.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk80 * 0.02f);
-        vDirection = oDirectionMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+        oDirectionMatrix.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk80 * 0.017453294f);
+        oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
         TVector4 vFireDirection = vDirection * (fDamage * 0.5f);
         TVector4 vExtra = vDirection * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk7C;
         vFireDirection.Add(vExtra);
-        vFireDirection.w = 0.0f;
+        vFireDirection.w = 1.0f;
         TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x11, vPosition, vFireDirection);
         if (pProjectile) {
             // Type 0x11 is the charged freeze-ray projectile.
@@ -176,7 +174,7 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     }
     else {
         TVector4 vDirection = a_rVec * (fDamage * 0.5f + TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk78);
-        vDirection.w = 0.0f;
+        vDirection.w = 1.0f;
         TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x10, vPosition, vDirection);
         if (pProjectile)
             // Type 0x10 is the freeze-ray projectile.
