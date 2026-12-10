@@ -56,18 +56,10 @@ AWeaponQuarterBackGear::~AWeaponQuarterBackGear()
 void AWeaponQuarterBackGear::Unk7F18BA14(void *a_pEntity)
 {
     APlayerEntity *pEntity = (APlayerEntity *)a_pEntity;
-    {
-        TRef<AModelInstance> ref = pEntity->m_pAnimD0->GetModelRef();
-        TString8 oName("c_spine1", 0);
-        m_iUnk38 = ref->Unk7F05C1C0(oName);
-    }
-    {
-        TRef<AModelInstance> ref = pEntity->m_pAnimD0->GetModelRef();
-        TString8 oName("c_head", 0);
-        m_iUnk34 = ref->Unk7F05C1C0(oName);
-    }
-    m_pEntity = a_pEntity;
+    m_iUnk38 = pEntity->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_spine1", 0));
+    m_iUnk34 = pEntity->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_head", 0));
     m_fUnk2C = pEntity->m_fUnk15C;
+    m_pEntity = a_pEntity;
 }
 
 void AWeaponQuarterBackGear::Unk7F18B490(TBOOL a_bUnk)
@@ -202,12 +194,7 @@ void AWeaponQuarterBackGear::Unk7F19839C()
     ANTWorldEntity *pTarget = ((APlayerEntity *)m_pEntity)->Unk7F0A0CE8(1, 0);
     if (pTarget != TNULL) {
         TFLOAT fLimit = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk1C;
-        TVector4 vDelta;
-        vDelta.x = pTarget->m_vTranslation.x - ((APlayerEntity *)m_pEntity)->m_vTranslation.x;
-        vDelta.y = pTarget->m_vTranslation.y - ((APlayerEntity *)m_pEntity)->m_vTranslation.y;
-        vDelta.z = pTarget->m_vTranslation.z - ((APlayerEntity *)m_pEntity)->m_vTranslation.z;
-        vDelta.w = pTarget->m_vTranslation.w;
-        TVector4 vDirection = vDelta;
+        TVector4 vDirection = pTarget->m_vTranslation - ((APlayerEntity *)m_pEntity)->m_vTranslation;
         vDirection.NormaliseXZ();
         TVector4 vForward = ((APlayerEntity *)m_pEntity)->Unk7F084050();
         if (!(vForward.GetAngleBetweenVector(vDirection) > fLimit)) {
