@@ -12979,6 +12979,15 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   breakpoint database (`.rodata` 0x80047858) and `TUnk7F021D50`
   (0x8004792C, starting at 0x7F021D50). Its `.sdata` word 0x8019567C points
   at the database's "data\modeltypes\" string.
+  Now split (tools/splitunit.py): game/Unk7F02132C.cpp (0x7F02132C-0x7F021D50,
+  `.rodata` 0x80047858, identical to the original) and game/Unk7F021D50.cpp
+  (`.rodata` 0x8004792C). The `.sdata` word is `g_szUnk8019567C`, a global
+  pointer to "data\modeltypes\" defined before Init; a stripped debug dump
+  left "CurrentSoundBPs.txt", "Dumped breakpoints for model [%s]\n" and
+  "=unknown=" after Init's strings (TSTRIPPED stand-in), and a stripped
+  function left "data\models\" and "data\modeltypes\" before
+  Unk7F021E68's strings in the second file. Unk7F021E68 still lacks the
+  original's "%s" (its code differs a lot).
 - `game/AFadeTransitionState.cpp` (0x7F1C7980-0x7F1C7E78, Matching): source
   order ctor, dtor, OnUpdate, OnInsertion, OnRemoval, OnActivate,
   OnDeactivate, ProcessCommand, Unk7F1C7D10; `Unk28`, `Unk29`, `Unk13` are

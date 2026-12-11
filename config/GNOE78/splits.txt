@@ -389,8 +389,13 @@ game/AAnimatableObject.cpp:
 	.rodata     start:0x800477A8 end:0x80047858
 
 game/Unk7F02132C.cpp:
-	.vmtext     start:0x7F02132C end:0x7F022AB0
+	.vmtext     start:0x7F02132C end:0x7F021D50
+	.rodata     start:0x80047858 end:0x8004792C
 	.sdata      start:0x8019567C end:0x80195680
+
+game/Unk7F021D50.cpp:
+	.vmtext     start:0x7F021D50 end:0x7F022AB0
+	.rodata     start:0x8004792C end:0x800479C8
 
 game/AAnimationBreakpoint.cpp:
 	.vmtext     start:0x7F022AB0 end:0x7F022DFC
