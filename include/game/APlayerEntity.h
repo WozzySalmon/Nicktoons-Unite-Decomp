@@ -137,13 +137,13 @@ public:
     void Unk7F0A357C(TINT a_iOn);
     // True when m_iUnk2E4 and m_iUnk2F4 add up to nothing left (ABob's
     // "FireBubbles" then does nothing).
-    TBOOL IsEmpty() const { return m_iUnk2E4 + m_iUnk2F4 <= 0; }
+    TBOOL IsEmpty() const TSTRIPPED;
     // The word at 0x2E4 (the energy that Unk7F0A0C94 and Unk7F0A6908 pay from).
     TINT GetUnk2E4() const TSTRIPPED;
     // ANTCharEntity's slot 33 tests it as a TBOOL before scaling a hit.
-    TBOOL HasUnk2F4() const { return m_iUnk2F4 != 0; }
+    TBOOL HasUnk2F4() const TSTRIPPED;
     // APlayerBehaviour's fn_7F0B1334 tests it as a TBOOL (built in a register).
-    TBOOL HasUnk4E0() const { return m_pUnk4E0 != TNULL; }
+    TBOOL HasUnk4E0() const TSTRIPPED;
     // True when the player has at least a_iCost of m_iUnk2E4 and isn't busy.
     TBOOL Unk7F0A0C94(TINT a_iCost);
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,
@@ -319,5 +319,8 @@ public:
 };
 
 inline TINT APlayerEntity::GetUnk2E4() const { return m_iUnk2E4; }
+inline TBOOL APlayerEntity::IsEmpty() const { return m_iUnk2E4 + m_iUnk2F4 <= 0; }
+inline TBOOL APlayerEntity::HasUnk2F4() const { return m_iUnk2F4 != 0; }
+inline TBOOL APlayerEntity::HasUnk4E0() const { return m_pUnk4E0 != TNULL; }
 
 #endif

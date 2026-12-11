@@ -20714,3 +20714,22 @@ Not fixed:
   `TUnk7F1D7E78` record's constructor in `TUnk7F20EFA4.h` (its five default
   colours), which gives Unk7F00E674 the original's `1.0, 0.0, 255.0, 0.5,
   0.9`.
+
+## game/APlayerEntity (.rodata counted)
+
+- Function order fixed with `tools/reorder_defs.py`; the 19 small virtuals
+  (slots 50-198) are `inline` in the .cpp because the original has them after
+  the static initialiser, and the search callbacks' `Unk1` follow them.
+  Declarations and static inline helpers had to move above the first function.
+- `IsEmpty`, `HasUnk2F4`, `HasUnk4E0` are `TSTRIPPED` in the class and inline
+  after it (the vtable unit emitted out-of-line copies the original doesn't have).
+- Pool order: `const TFLOAT` locals for 0.1f (Unk7F09C968) and 7.0f
+  (fn_7F0A07C4); stand-ins for "SelectArrow" (after TTextureFactory's strings)
+  and a trailing -1.0f.
+- The three `T2DynamicVector` vtables (`<TUnk7F08861C*>`, `<TUnk7F076240Elem*>`,
+  `<AAINode*>`) only come out here once the unit owns its `.rodata` range
+  (prodg_cc.py's repository list comes from the ranges).
+- Still open: the deferred tail order (`~T2DynamicVector<TUnk7F08861C*>` should
+  come before the callbacks; `~TUnk7F0A0CE8Results` before
+  `~T2DynamicVector<TUnk7F076240Elem*>`), template order Clear/Begin/End, 8
+  functions that differ, `.sbss` (`lbl_80197398` is used as an extern).
