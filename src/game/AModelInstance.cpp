@@ -326,6 +326,15 @@ void AModelInstance::Unk7F05C25C(TINT a_iBone, TMatrix44 &a_rMatrix)
     a_rMatrix.Multiply(mModel, mBone);
 }
 
+// Stand-ins for the constants of two functions stripped from the retail build.
+static TSTRIPPED void AModelInstance_StrippedUnitA(TFLOAT *a_pValues)
+{
+    a_pValues[0] = 1.0f;
+    a_pValues[1] = 0.0f;
+}
+
+static TSTRIPPED TFLOAT AModelInstance_StrippedOne() { return 1.0f; }
+
 // Builds a matrix that looks along a direction, with the up axis +Y (the
 // first row is up x direction).
 void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir)
