@@ -82,7 +82,7 @@ public:
 
     // The boss's schedule component (inline in ACalamitous.cpp; no null
     // check, because the base conversion is of this).
-    inline ACalamitousSchedule *GetSchedule();
+    ACalamitousSchedule *GetSchedule() TSTRIPPED;
     void Unk7F119960(TFLOAT a_fDeltaTime);
     void Unk7F119A98();
     void Unk7F119DD8(TVector4 &a_rPosition);

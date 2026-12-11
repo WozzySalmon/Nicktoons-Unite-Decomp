@@ -20765,3 +20765,13 @@ Not fixed:
   their only reader (their int-to-float doubles are not in the original);
   Unk7F07EB78 pools 1.7f first. fn_7F07BFF8 stores 0.0f (was 1.0f), now 2
   instructions off (argument set-up order).
+
+## game/ACalamitous (.rodata counted)
+
+- Definitions put in original address order with a one-piece
+  `tools/splitunit.py` spec (it orders a unit's chunks by address and keeps
+  declarations with their first user). The four small virtuals after the
+  static initialiser are `inline`; `GetSchedule` is `TSTRIPPED`.
+- The cage-name table is a static of the function that reads it (the original
+  writes it and its strings with the function, after "irisdoor").
+- Stand-ins: 0.3f and 1.0f after Unk7F119A98, a trailing -1.0f.

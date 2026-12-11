@@ -1,6 +1,5 @@
 // Unit 0x7F11399C-0x7F11A790: ACalamitous (include/game/ACalamitous.h),
 // the final boss with four turrets and four shields.
-
 #include <new>
 // The original's .rodata has this header's "[ERROR]" message and the HAL
 // names between "bad_alloc" and this unit's strings.
@@ -62,41 +61,61 @@ TClass ACalamitous::ms_oClass("ACalamitous", &AEnemyBoss::ms_oClass, ACalamitous
 // The pooled strings at 0x80129D0C..0x80129DA8, built in this unit's
 // static initialiser.
 TPString8Static s_strACalamitousBoss("calamitousboss");
+
 TPString8Static s_strACalamitousVladIn("Vlad_In");
+
 TPString8Static s_strACalamitousVladOut("Vlad_Out");
+
 TPString8Static s_strACalamitousPlanktonIn("Plankton_In");
+
 TPString8Static s_strACalamitousPlanktonOut("Plankton_Out");
+
 TPString8Static s_strACalamitousCrockerIn("Crocker_In");
+
 TPString8Static s_strACalamitousCrockerOut("Crocker_Out");
+
 TPString8Static s_strACalamitousCalamitousIn("Calamitous_In");
+
 TPString8Static s_strACalamitousCalamitousOut("Calamitous_Out");
+
 TPString8Static s_strACalamitousB1("calamitousb1");
+
 TPString8Static s_strACalamitousB2("calamitousb2");
+
 TPString8Static s_strACalamitousB3("calamitousb3");
+
 TPString8Static s_strACalamitousB4("calamitousb4");
+
 TPString8Static s_strACalamitousInteraction("Interaction");
 
-// Written out rather than TDEFINE_CLASS: the constructor and destructor sit
-// between the create functions and the initialise functions in this unit.
-TClass *ACalamitous::GetClass() const { return &ms_oClass; }
-TObject *ACalamitous::CreateTObject() { return new ACalamitous(); }
-TObject *ACalamitous::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACalamitous(); }
-
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
+
 extern const TFLOAT g_fPi __asm__("lbl_801984C8");
+
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
+
 TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
+
 // AProjectileCrockerPowerDrain::Unk7F16F818 (sets the missile's velocity).
 void Unk7F16F818(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("Unk7F16F818__28AProjectileCrockerPowerDrainRC8TVector4");
+
 void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+
 TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
+
 TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
+
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
+
 // TUnk7F1E28BC::Unk7F1E2990 on the helper at 0x560 (it starts the shrink ray).
 void Unk7F1E2990(void *a_pHelper, const TVector4 &a_rTarget) __asm__("Unk7F1E2990__12TUnk7F1E28BCRC8TVector4");
+
 void Unk7F1E29F0(void *a_pHelper, TFLOAT a_fDeltaTime) __asm__("fn_7F1E29F0");
 
 // The entity's model, through its animated object (an inline the original
@@ -141,9 +160,54 @@ static inline TFLOAT DistanceSqXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
 }
 
 void Unk7F28FBE8(TFLOAT *a_pValue) __asm__("fn_7F28FBE8");
+
 TINT Unk7F113A34(TINT a_iUnk);
+
 TINT Unk7F118A0C(TINT a_iUnk);
+
 TINT Unk7F118A38(TINT a_iUnk);
+
+// The enemy types each spawn round can bring in, row m_iUnk4A8.
+static const TINT s_aiCalamitousSpawns[3][8] = {
+    { 0, 0, 0, 0, 0, 0, 0, 0 },
+    { 8, 8, 0, 0, 0, 0, 0, 0 },
+    { 0x17, 0, 0, 0, 0, 0, 0, 0 },
+};
+
+void Unk7F1EA844(void *a_pOut) __asm__("Unk7F1EA844__12TUnk7F1E939C");
+
+// The sign of a_fValue (-1, 0 or 1).
+TFLOAT Unk7F28FCE8(TFLOAT a_fValue) __asm__("fn_7F28FCE8");
+
+// External helpers from units that are still original code. They keep the
+// names of their addresses.
+void Unk7F2932B8(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("Unk7F2932B8__9TMatrix44f");
+
+TFLOAT Unk7F3115AC(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F3115AC");
+
+extern const TFLOAT lbl_801984C8;
+
+
+// Written out rather than TDEFINE_CLASS: the constructor and destructor sit
+// between the create functions and the initialise functions in this unit.
+TClass *ACalamitous::GetClass() const { return &ms_oClass; }
+
+TObject *ACalamitous::CreateTObject() { return new ACalamitous(); }
+
+TObject *ACalamitous::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACalamitous(); }
+
+void ACalamitous::InitialiseClass() {}
+
+void ACalamitous::DeinitialiseClass() {}
+
+TINT Unk7F113A34(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 8: return 2;
+    case 0x17: return 1;
+    default: return 8;
+    }
+}
 
 ACalamitous::ACalamitous()
     : AEnemyBoss(s_strACalamitousBoss.m_oString)
@@ -239,326 +303,75 @@ ACalamitous::~ACalamitous()
     m_pCollision854 = TNULL;
 }
 
-TINT Unk7F113A34(TINT a_iUnk)
+// Slot 35 (the level has loaded): hooks the boss up to its four shield
+// generators and the iris door, resets the cages and sets the spawn counts.
+void ACalamitous::Unk7F084654()
 {
-    switch (a_iUnk) {
-    case 8: return 2;
-    case 0x17: return 1;
-    default: return 8;
+    m_vecUnk880 = m_vTranslation;
+    ANTWorldEntityAnimated::Unk7F084654();
+    m_iUnk86C = 0;
+
+    TString8 oName((T2Allocator *)TNULL);
+    APropShieldGenerator *pGenerator;
+
+    oName.Format("generator_01");
+    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
+    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
+    pGenerator->m_iUnk1D0 = (TINT)this;
+
+    oName.Format("generator_02");
+    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
+    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
+    pGenerator->m_iUnk1D0 = (TINT)this;
+
+    oName.Format("generator_03");
+    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
+    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
+    pGenerator->m_iUnk1D0 = (TINT)this;
+
+    oName.Format("generator_04");
+    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
+    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
+    pGenerator->m_iUnk1D0 = (TINT)this;
+
+    m_vecUnk4B0 = m_vecUnk880;
+    m_vecUnk4C0 = m_vecUnk4B0;
+    m_vecUnk4C0.y += 10.0f;
+
+    oName.Format("irisdoor");
+    m_pUnk850 = (APropDoorManual *)ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+    m_pUnk850->Unk7F140A30();
+
+    // The cages and switches whose models are reset when the fight starts
+    // (a static of this function: the original writes it with the function).
+    static const TCHAR *const s_apszCages[] = {
+        "timmycage", "bubblecage", "dannycage", "slamcage", "qbslamswitch", "irisdoor", TNULL
+    };
+    for (TINT i = 0; s_apszCages[i]; i++) {
+        oName.Format(s_apszCages[i]);
+        ANTWorldEntity *pEntity = ANTWorldEntity::Unk7F0835F0(
+            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+        if (pEntity)
+            GetModelRef((ANTWorldEntityAnimated *)pEntity)->Unk7F05D0AC();
     }
+
+    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0, Unk7F113A34(0));
+    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(8, Unk7F113A34(8));
+    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0x17, Unk7F113A34(0x17));
 }
-
-void ACalamitous::Unk7F1153D0(void *a_pArg)
-{
-    static_cast<ACalamitous *>(a_pArg)->Unk7F084708();
-}
-
-void ACalamitous::InitialiseClass() {}
-void ACalamitous::DeinitialiseClass() {}
-
-TINT Unk7F118A0C(TINT a_iUnk)
-{
-    switch (a_iUnk) {
-    case 8: return 2;
-    case 0x17: return 3;
-    default: return 1;
-    }
-}
-
-TINT Unk7F118A38(TINT a_iUnk)
-{
-    TINT iValue = Unk7F113A34(a_iUnk);
-    return iValue - TUnk80195AE0::ms_pSingleton->Unk7F0C4794(a_iUnk);
-}
-
-// The enemy types each spawn round can bring in, row m_iUnk4A8.
-static const TINT s_aiCalamitousSpawns[3][8] = {
-    { 0, 0, 0, 0, 0, 0, 0, 0 },
-    { 8, 8, 0, 0, 0, 0, 0, 0 },
-    { 0x17, 0, 0, 0, 0, 0, 0, 0 },
-};
-
-// The move states: 0xA6 moves the boss from m_vecUnk4B0 to m_vecUnk4C0 over
-// three seconds; 0xA7 waits there and brings in enemies from the spawn
-// table while fewer than eight are around; 0xA8 and 0xA9 move it back.
-void ACalamitous::Unk7F118A78(TFLOAT a_fDeltaTime)
-{
-    switch (Unk7F084624()) {
-    case 0xA6: {
-        m_fUnk4A0 += a_fDeltaTime;
-        TVector4 vPosition;
-        vPosition.Lerp3(m_vecUnk4B0, m_vecUnk4C0, m_fUnk4A0 * (1.0f / 3.0f));
-        Unk7F119DD8(vPosition);
-        if (!(m_fUnk4A0 < 3.0f))
-            Unk7F084810(0xA7, -1.0f);
-        break;
-    }
-    case 0xA7: {
-        m_fUnk4A0 += a_fDeltaTime;
-        TINT iCount = Unk7F118A0C(0) * Unk7F118A38(0);
-        iCount += Unk7F118A0C(8) * Unk7F118A38(8);
-        iCount += Unk7F118A0C(0x17) * Unk7F118A38(0x17);
-        m_fUnk49C += a_fDeltaTime;
-        if (!(m_fUnk49C < 0.5f)) {
-            while (m_iUnk4AC <= 7) {
-                TINT iType = s_aiCalamitousSpawns[m_iUnk4A8][m_iUnk4AC++];
-                if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(iType) > 0 && iCount + Unk7F118A0C(iType) <= 7) {
-                    iCount += Unk7F118A0C(iType);
-                    TUnk80195AE0::GetSingleton()->Unk7F0C4380(iType, Unk7F118D58(), lbl_8012EEC0, 1, 1, TNULL, 1,
-                                                              TNULL, 1);
-                    break;
-                }
-            }
-            m_fUnk49C = 0.0f;
-        }
-        if (!(m_fUnk4A0 < 14.0f))
-            Unk7F084810(0xA8, -1.0f);
-        break;
-    }
-    case 0xA8:
-    case 0xA9:
-        if (!(m_fUnk4A4 <= 0.0f)) {
-            m_fUnk4A4 -= a_fDeltaTime;
-            if (m_fUnk4A4 > 0.0f)
-                break;
-        }
-        m_fUnk4A0 += a_fDeltaTime;
-        if (!(m_fUnk4A0 <= 3.0f))
-            m_fUnk4A0 = 3.0f;
-        TVector4 vPosition;
-        vPosition.Lerp3(m_vecUnk4C0, m_vecUnk4B0, m_fUnk4A0 * (1.0f / 3.0f));
-        Unk7F119DD8(vPosition);
-        break;
-    }
-}
-
-ACalamitousTurret *ACalamitous::Unk7F11A3B0(TINT a_iUnk)
-{
-    return m_apTurret[a_iUnk];
-}
-
-void ACalamitous::Unk7F11A3C0(TINT a_iUnk)
-{
-    // The entity's two markers (0x3C, 0x40); kind 5 is this unit's node.
-    TUnk7F11A3C0Node *pNode = (TUnk7F11A3C0Node *)m_pMarker;
-    if (pNode && pNode->m_iUnk20 == 5)
-        pNode->Unk9(a_iUnk);
-    pNode = (TUnk7F11A3C0Node *)m_pMarker2;
-    if (pNode && pNode->m_iUnk20 == 5)
-        pNode->Unk9(a_iUnk);
-}
-
-TINT ACalamitous::Unk145() { return 0x1A; }
-
-TVector4 ACalamitous::Unk7F0847A8()
-{
-    return m_vecUnk440;
-}
-
-TFLOAT ACalamitous::Unk7F0C3D00() { return m_fUnk85C; }
-
-TINT ACalamitous::Unk7F0C0840()
-{
-    return m_fUnk858 == 0.0f;
-}
-
-void Unk7F1EA844(void *a_pOut) __asm__("Unk7F1EA844__12TUnk7F1E939C");
-// The sign of a_fValue (-1, 0 or 1).
-TFLOAT Unk7F28FCE8(TFLOAT a_fValue) __asm__("fn_7F28FCE8");
-
-void ACalamitous::Unk7F117F2C()
-{
-    m_apTurret[m_iUnk41C]->Unk7F11C1CC();
-}
-
-void ACalamitous::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) {}
-
-void ACalamitous::Unk7F07C86C(TFLOAT a_fDeltaTime) {}
-
-void ACalamitous::Unk7F1196E8(TFLOAT a_fDeltaTime)
-{
-    TFLOAT fDiff = m_fUnk858 - m_fUnk85C;
-    if (!(TMath::Abs(fDiff) >= a_fDeltaTime))
-        m_fUnk85C = m_fUnk858;
-    else
-        m_fUnk85C = Unk7F28FCE8(fDiff) * a_fDeltaTime + m_fUnk85C;
-}
-
-void ACalamitous::Unk7F083414(void *a_pUnk, TINT a_iUnk)
-{
-    this->AEnemyBoss::Unk7F083414(a_pUnk, a_iUnk);
-    for (TINT i = 0; i < 4; i++) {
-        if (m_apShield[i] && m_apShield[i]->Unk7F1ED4DC())
-            m_apShield[i]->Unk7F083C50();
-    }
-    Unk7F1EA844(&m_oUnk500);
-}
-
-// A generator was destroyed: the boss switches to the character whose
-// generator it was (unless that attack is used up) and its schedule gets
-// event 0xA5.
-void ACalamitous::Unk7F118144(ANTWorldEntity *a_pGenerator, ACalamitous *a_pBoss)
-{
-    TUnk7F1E939C *pAttack = &a_pBoss->m_oUnk500;
-    if (pAttack->m_iUnk3C != 0)
-        pAttack->Unk7F1E9EE8();
-
-    if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_01") == 0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(1) == TTRUE)
-            return;
-        a_pBoss->m_afUnk46C[1] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
-        a_pBoss->m_iUnk41C = 1;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_02") ==
-               0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(2) == TTRUE)
-            return;
-        a_pBoss->m_afUnk46C[2] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
-        a_pBoss->m_iUnk41C = 2;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_03") ==
-               0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(0) == TTRUE)
-            return;
-        a_pBoss->m_afUnk46C[0] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
-        a_pBoss->m_iUnk41C = 0;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_04") ==
-               0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(3) == TTRUE)
-            return;
-        a_pBoss->m_afUnk46C[3] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
-        a_pBoss->m_iUnk41C = 3;
-    }
-    a_pBoss->m_fUnk858 = 0.0f;
-    a_pBoss->GetSchedule()->Unk7F1C1548(0xA5);
-}
-
-// A generator was switched on or off: the shield of its character (unless
-// that attack is used up) flickers while it is on (m_aiUnk47C) or comes
-// back when it is off.
-void ACalamitous::Unk7F1185B4(ANTWorldEntity *a_pGenerator, TINT a_iOn, ACalamitous *a_pBoss)
-{
-    TINT iCharacter = -1;
-    if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
-                                             "generator_01") == 0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(1) == TTRUE)
-            return;
-        iCharacter = 1;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
-                                                    "generator_02") == 0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(2) == TTRUE)
-            return;
-        iCharacter = 2;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
-                                                    "generator_03") == 0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(0) == TTRUE)
-            return;
-        iCharacter = 0;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
-                                                    "generator_04") == 0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(3) == TTRUE)
-            return;
-        iCharacter = 3;
-    }
-    if (iCharacter == -1)
-        return;
-
-    a_pBoss->m_aiUnk47C[iCharacter] = a_iOn;
-    if (a_iOn == 0 && a_pBoss->m_apShield[iCharacter]->Unk7F1ED4DC() == TFALSE)
-        a_pBoss->m_apShield[iCharacter]->Unk7F1ECAC4();
-    else
-        a_pBoss->m_afUnk48C[iCharacter] = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.2f);
-}
-
-void ACalamitous::Unk7F07C2F0(TINT a_iUnk)
-{
-    // Locals, not literals: the original tests 0xA5 (bgt), 0xA3 (bge) and
-    // 0xA1 (blt), which GCC would fold into > 0xA2 and <= 0xA0 for literals.
-    TINT iFirst = 0xA1;
-    TINT iLast = 0xA3;
-    if (a_iUnk <= 0xA5) {
-        if (a_iUnk < iLast) {
-            if (a_iUnk >= iFirst) {
-                switch (m_iUnk41C) {
-                case 0:
-                    m_pAnimD0->PlayAnimation(s_strACalamitousVladOut.m_oString);
-                    break;
-                case 2:
-                    m_pAnimD0->PlayAnimation(s_strACalamitousCrockerOut.m_oString);
-                    break;
-                case 1:
-                    m_pAnimD0->PlayAnimation(s_strACalamitousPlanktonOut.m_oString);
-                    break;
-                case 3:
-                    m_pAnimD0->PlayAnimation(s_strACalamitousCalamitousOut.m_oString);
-                    break;
-                }
-            }
-        }
-    }
-}
-
-TMatrix44 ACalamitous::Unk7F117F5C()
-{
-    TMatrix44 oMatrix;
-    {
-        TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
-    }
-    return oMatrix;
-}
-
-TBOOL ACalamitous::Unk7F118E68()
-{
-    const TVector4 &rPosition = m_vecUnk880;
-    TVector4 vDiff = rPosition - m_vecUnk4B0;
-    return vDiff.MagnitudeSq() < 0.1f * 0.1f;
-}
-
-TVector4 ACalamitous::Unk7F118D58()
-{
-    TINT iIndex = ARandom::GetSingleton()->m_oRandom.GetInt(50) + 1;
-    TString8 oName;
-    if (iIndex <= 9)
-        oName.Format("spawn_0%d", iIndex);
-    else
-        oName.Format("spawn_%d", iIndex);
-    ANTWorldEntity *pEntity;
-    {
-        TPString8 oString = TPString8::Create(TUnk80196050::GetTPString8Pool(), oName);
-        pEntity = ANTWorldEntity::Unk7F0835F0(oString);
-    }
-    return pEntity->m_vTranslation;
-}
-
-void ACalamitous::Unk7F084118(const TVector4 &a_rPosition)
-{
-    ANTCharEntity *pChar = this;
-    pChar->ANTWorldEntityAnimated::Unk7F084118(a_rPosition);
-    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-    oModel->Unk7F05BEC0(m_vecUnk880);
-}
-
-void ACalamitous::Unk7F11A304(TINT a_iUnk, const TVector3 *a_pPosition)
-{
-    TINT iSound = -1;
-    switch (a_iUnk) {
-    case 0: iSound = 0x26B; break;
-    case 1: iSound = 0x26A; break;
-    case 2: iSound = 0x26C; break;
-    case 3: iSound = 0x26D; break;
-    }
-    if (iSound != -1) {
-        if (a_pPosition)
-            ASoundManager::ms_pSingleton->Unk7F03CE84(iSound, *a_pPosition, -1.0f);
-        else
-            ASoundManager::ms_pSingleton->Unk7F03CE84(iSound, m_vTranslation.AsVector3(), -1.0f);
-    }
-}
-
-// External helpers from units that are still original code. They keep the
-// names of their addresses.
-void Unk7F2932B8(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("Unk7F2932B8__9TMatrix44f");
-TFLOAT Unk7F3115AC(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F3115AC");
-extern const TFLOAT lbl_801984C8;
 
 void *ACalamitous::Unk7F079730()
 {
@@ -640,6 +453,11 @@ void ACalamitous::Unk7F084708()
     }
 }
 
+void ACalamitous::Unk7F1153D0(void *a_pArg)
+{
+    static_cast<ACalamitous *>(a_pArg)->Unk7F084708();
+}
+
 // A hit: the current character's shield takes it when it is up; otherwise
 // the character loses health (m_aiUnk4F0) and the boss reacts. The behaviour
 // always hears about it.
@@ -665,6 +483,8 @@ void ACalamitous::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
     ((ACalamitousBehaviour *)m_oComponents.GetBehaviour())->Unk7F1B88AC((TObject *)a_pUnk, a_iUnk, *a_pOut);
 }
+
+void ACalamitous::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) {}
 
 // Animation events: when a character's "_Out" animation ends, the next
 // character (chosen by the behaviour) comes in; when its "_In" animation
@@ -725,233 +545,6 @@ void ACalamitous::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
         s_strACalamitousPlanktonOut.m_oString == pFrame->m_strName ||
         s_strACalamitousCalamitousOut.m_oString == pFrame->m_strName)
         ((TUnk7F019BD4 *)m_pUnk404)->Unk7F01A130();
-}
-
-// Turns the boss: along its aim angle (m_fUnk870) in state 0xA2, otherwise
-// towards the camera's point (TUnk80195960::m_vUnk1A0).
-void ACalamitous::Unk7F07BFF8(TFLOAT a_fDeltaTime)
-{
-    {
-        TVector4 vDirection;
-        if (Unk7F084624() == 0xA2) {
-            vDirection.y = 0.0f;
-            vDirection.w = 1.0f;
-            TMath::SinCos(m_fUnk870, vDirection.z, vDirection.x);
-        } else {
-            const TVector4 &rPosition = m_vecUnk880;
-            vDirection = TUnk80195960::ms_pSingleton->GetUnk1A0() - rPosition;
-            vDirection.y = 0.0f;
-            vDirection.NormaliseXZ();
-        }
-        TVector4 vTuning;
-        memset(&vTuning, 0, sizeof(vTuning));
-        vTuning.x = g_fPi;
-        vTuning.y = 0.1f;
-        vTuning.z = 9.0f;
-        vTuning.w = 18.0f;
-        if (Unk7F082520(vDirection, m_fUnk234, a_fDeltaTime, 0.05f, vTuning.x, vTuning.y, vTuning.z, vTuning.w) == 1)
-            m_fUnk234 = 0.0f;
-    }
-    TRef<AModelInstance> oModel(GetModelRef(this));
-    oModel->Unk7F05BD54(m_vecUnk880, Unk7F084050());
-}
-
-void ACalamitous::Unk7F116330()
-{
-    TVector4 vPosition;
-    TVector4 vDirection;
-    TMatrix44 oMatrix;
-    {
-        TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
-    }
-    oMatrix.GetTranslation(vPosition);
-    vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-    vDirection.Multiply(10.0f);
-    APlayerEntity *pPlayer = Unk7F116118();
-    TVector4 vToPlayer = pPlayer->m_vTranslation - vPosition;
-    if (!(vToPlayer.MagnitudeSq() <= g_pUnk80195B1C->m_pUnk8->m_fUnk1C * g_pUnk80195B1C->m_pUnk8->m_fUnk1C)) {
-        m_iUnk860 = 1;
-    } else {
-        TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1A, vPosition, vDirection);
-        if (pShot) {
-            pShot->m_iUnk54 = (TINT)pPlayer;
-            pShot->m_iUnk50 = (TINT) static_cast<ANTCharEntity *>(this);
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x9E, vPosition.AsVector3(), -1.0f);
-        }
-    }
-}
-
-void ACalamitous::Unk7F11757C(TFLOAT a_fDeltaTime)
-{
-    TVector4 vPosition;
-    // No instruction reads it, but the original's frame has it.
-    TVector4 vUnused;
-    TMatrix44 oMatrix;
-    {
-        TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
-    }
-    oMatrix.GetTranslation(vPosition);
-    Unk7F1E2990(&m_oUnk560, vPosition);
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0x48, vPosition.AsVector3(), -1.0f);
-}
-
-void ACalamitous::Unk7F117A0C()
-{
-    TVector4 vVelocity;
-    TVector4 vPosition;
-    TMatrix44 oMatrix;
-    {
-        TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
-    }
-    oMatrix.GetTranslation(vPosition);
-    TFLOAT fAngle = DegreesToRadians(60.0f);
-    APlayerEntity *pTarget = Unk7F116F24(fAngle, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk24);
-    if (pTarget == TNULL) {
-        m_iUnk860 = 1;
-        return;
-    }
-    TVector4 vDirection;
-    Unk7F11A074(vDirection, vPosition, pTarget->m_vTranslation);
-    vDirection.y = 0.0f;
-    Unk7F11A130(vDirection, Unk7F084050(), fAngle);
-    vVelocity = vDirection * 12.0f;
-    TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x15, vPosition, vVelocity);
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0x9F, vPosition.AsVector3(), -1.0f);
-}
-
-// Aims the gun at a player and flags the attack as done (m_iUnk860) when the
-// player is not between a_fMinRange and a_fMaxRange.
-void ACalamitous::Unk7F119750(TFLOAT a_fMinRange, TFLOAT a_fMaxRange)
-{
-    TVector4 vPosition;
-    TMatrix44 oMatrix;
-    {
-        TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
-    }
-    oMatrix.GetTranslation(vPosition);
-    APlayerEntity *pTarget = Unk7F116F24(DegreesToRadians(60.0f), 0.0f, 100.0f);
-    TVector4 vToTarget = pTarget->m_vTranslation - vPosition;
-    if (!(vToTarget.MagnitudeSq() <= a_fMaxRange * a_fMaxRange))
-        m_iUnk860 = 1;
-    if (!(vToTarget.MagnitudeSq() > a_fMinRange * a_fMinRange))
-        m_iUnk860 = 1;
-    m_fUnk864 = Unk7F3115AC(vToTarget.z, vToTarget.x);
-    m_fUnk868 = vToTarget.Magnitude();
-}
-
-TFLOAT ACalamitous::Unk7F11A074(TVector4 &a_rOut, const TVector4 &a_rFrom, const TVector4 &a_rTo)
-{
-    TVector4 vDiff = a_rTo - a_rFrom;
-    a_rOut = vDiff;
-    TFLOAT fMagnitude = a_rOut.Magnitude();
-    a_rOut.Divide(fMagnitude);
-    return fMagnitude;
-}
-
-void ACalamitous::Unk7F11A130(TVector4 &a_rOut, const TVector4 &a_rDir, TFLOAT a_fAngle)
-{
-    TFLOAT fAngleOut = Unk7F3115AC(a_rOut.z, a_rOut.x);
-    TFLOAT fAngleDir = Unk7F3115AC(a_rDir.z, a_rDir.x);
-    TFLOAT fDiff = fAngleOut - fAngleDir;
-    Unk7F28FBE8(&fDiff);
-    TFLOAT fNeg = -a_fAngle;
-    if (!(fDiff >= fNeg))
-        fDiff = fNeg;
-    else if (!(fDiff <= a_fAngle))
-        fDiff = a_fAngle;
-    TMath::SinCos(fAngleDir + fDiff, a_rOut.z, a_rOut.x);
-    a_rOut.Normalise();
-}
-
-TFLOAT ACalamitous::Unk7F11A1F0(const TVector4 &a_rDir, const TVector4 &a_rFrom, const TVector4 &a_rTo)
-{
-    TVector4 vDiff = a_rTo - a_rFrom;
-    TFLOAT fResult = vDiff.Unk7F299154(a_rDir);
-    if (!(fResult >= 0.0f))
-        fResult = 0.0f;
-    return fResult;
-}
-
-void ACalamitous::Unk7F11A28C(TVector4 &a_rDir, TFLOAT a_fAngle)
-{
-    TMatrix44 oMatrix;
-    oMatrix.Unk7F2933F8(a_rDir, TVector4::VEC_NEGY);
-    oMatrix.Unk7F293218(a_fAngle);
-    a_rDir = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-}
-
-// The cages and switches whose models are reset when the fight starts.
-static const TCHAR *const s_apszCalamitousCages[] = {
-    "timmycage", "bubblecage", "dannycage", "slamcage", "qbslamswitch", "irisdoor", TNULL
-};
-
-// Slot 35 (the level has loaded): hooks the boss up to its four shield
-// generators and the iris door, resets the cages and sets the spawn counts.
-void ACalamitous::Unk7F084654()
-{
-    m_vecUnk880 = m_vTranslation;
-    ANTWorldEntityAnimated::Unk7F084654();
-    m_iUnk86C = 0;
-
-    TString8 oName((T2Allocator *)TNULL);
-    APropShieldGenerator *pGenerator;
-
-    oName.Format("generator_01");
-    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
-    pGenerator->m_iUnk1D8 = (TINT)this;
-    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
-    pGenerator->m_iUnk1D0 = (TINT)this;
-
-    oName.Format("generator_02");
-    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
-    pGenerator->m_iUnk1D8 = (TINT)this;
-    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
-    pGenerator->m_iUnk1D0 = (TINT)this;
-
-    oName.Format("generator_03");
-    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
-    pGenerator->m_iUnk1D8 = (TINT)this;
-    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
-    pGenerator->m_iUnk1D0 = (TINT)this;
-
-    oName.Format("generator_04");
-    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
-    pGenerator->m_iUnk1D8 = (TINT)this;
-    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
-    pGenerator->m_iUnk1D0 = (TINT)this;
-
-    m_vecUnk4B0 = m_vecUnk880;
-    m_vecUnk4C0 = m_vecUnk4B0;
-    m_vecUnk4C0.y += 10.0f;
-
-    oName.Format("irisdoor");
-    m_pUnk850 = (APropDoorManual *)ANTWorldEntity::Unk7F0835F0(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-    m_pUnk850->Unk7F140A30();
-
-    for (TINT i = 0; s_apszCalamitousCages[i]; i++) {
-        oName.Format(s_apszCalamitousCages[i]);
-        ANTWorldEntity *pEntity = ANTWorldEntity::Unk7F0835F0(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-        if (pEntity)
-            GetModelRef((ANTWorldEntityAnimated *)pEntity)->Unk7F05D0AC();
-    }
-
-    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0, Unk7F113A34(0));
-    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(8, Unk7F113A34(8));
-    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0x17, Unk7F113A34(0x17));
 }
 
 // Enters a state: resets the timers and counters of the attack or move it
@@ -1053,6 +646,65 @@ void ACalamitous::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     AEnemyBoss::Unk7F084810(a_iState, a_fTime);
 }
 
+void ACalamitous::Unk7F07C2F0(TINT a_iUnk)
+{
+    // Locals, not literals: the original tests 0xA5 (bgt), 0xA3 (bge) and
+    // 0xA1 (blt), which GCC would fold into > 0xA2 and <= 0xA0 for literals.
+    TINT iFirst = 0xA1;
+    TINT iLast = 0xA3;
+    if (a_iUnk <= 0xA5) {
+        if (a_iUnk < iLast) {
+            if (a_iUnk >= iFirst) {
+                switch (m_iUnk41C) {
+                case 0:
+                    m_pAnimD0->PlayAnimation(s_strACalamitousVladOut.m_oString);
+                    break;
+                case 2:
+                    m_pAnimD0->PlayAnimation(s_strACalamitousCrockerOut.m_oString);
+                    break;
+                case 1:
+                    m_pAnimD0->PlayAnimation(s_strACalamitousPlanktonOut.m_oString);
+                    break;
+                case 3:
+                    m_pAnimD0->PlayAnimation(s_strACalamitousCalamitousOut.m_oString);
+                    break;
+                }
+            }
+        }
+    }
+}
+
+void ACalamitous::Unk7F07C86C(TFLOAT a_fDeltaTime) {}
+
+// Turns the boss: along its aim angle (m_fUnk870) in state 0xA2, otherwise
+// towards the camera's point (TUnk80195960::m_vUnk1A0).
+void ACalamitous::Unk7F07BFF8(TFLOAT a_fDeltaTime)
+{
+    {
+        TVector4 vDirection;
+        if (Unk7F084624() == 0xA2) {
+            vDirection.y = 0.0f;
+            vDirection.w = 1.0f;
+            TMath::SinCos(m_fUnk870, vDirection.z, vDirection.x);
+        } else {
+            const TVector4 &rPosition = m_vecUnk880;
+            vDirection = TUnk80195960::ms_pSingleton->GetUnk1A0() - rPosition;
+            vDirection.y = 0.0f;
+            vDirection.NormaliseXZ();
+        }
+        TVector4 vTuning;
+        memset(&vTuning, 0, sizeof(vTuning));
+        vTuning.x = g_fPi;
+        vTuning.y = 0.1f;
+        vTuning.z = 9.0f;
+        vTuning.w = 18.0f;
+        if (Unk7F082520(vDirection, m_fUnk234, a_fDeltaTime, 0.05f, vTuning.x, vTuning.y, vTuning.z, vTuning.w) == 1)
+            m_fUnk234 = 0.0f;
+    }
+    TRef<AModelInstance> oModel(GetModelRef(this));
+    oModel->Unk7F05BD54(m_vecUnk880, Unk7F084050());
+}
+
 APlayerEntity *ACalamitous::Unk7F116118()
 {
     APlayerEntity *pClosest = TNULL;
@@ -1092,6 +744,32 @@ APlayerEntity *ACalamitous::Unk7F116118()
         }
     }
     return pClosest;
+}
+
+void ACalamitous::Unk7F116330()
+{
+    TVector4 vPosition;
+    TVector4 vDirection;
+    TMatrix44 oMatrix;
+    {
+        TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+    }
+    oMatrix.GetTranslation(vPosition);
+    vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+    vDirection.Multiply(10.0f);
+    APlayerEntity *pPlayer = Unk7F116118();
+    TVector4 vToPlayer = pPlayer->m_vTranslation - vPosition;
+    if (!(vToPlayer.MagnitudeSq() <= g_pUnk80195B1C->m_pUnk8->m_fUnk1C * g_pUnk80195B1C->m_pUnk8->m_fUnk1C)) {
+        m_iUnk860 = 1;
+    } else {
+        TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1A, vPosition, vDirection);
+        if (pShot) {
+            pShot->m_iUnk54 = (TINT)pPlayer;
+            pShot->m_iUnk50 = (TINT) static_cast<ANTCharEntity *>(this);
+            ASoundManager::ms_pSingleton->Unk7F03CE84(0x9E, vPosition.AsVector3(), -1.0f);
+        }
+    }
 }
 
 // Updates the four shields: counts down their cooldowns, flickers the
@@ -1320,6 +998,21 @@ void ACalamitous::Unk7F1173C8()
     }
 }
 
+void ACalamitous::Unk7F11757C(TFLOAT a_fDeltaTime)
+{
+    TVector4 vPosition;
+    // No instruction reads it, but the original's frame has it.
+    TVector4 vUnused;
+    TMatrix44 oMatrix;
+    {
+        TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+    }
+    oMatrix.GetTranslation(vPosition);
+    Unk7F1E2990(&m_oUnk560, vPosition);
+    ASoundManager::ms_pSingleton->Unk7F03CE84(0x48, vPosition.AsVector3(), -1.0f);
+}
+
 // Lobs an air-blast grenade at a player in front of the boss.
 void ACalamitous::Unk7F1176B0()
 {
@@ -1351,6 +1044,31 @@ void ACalamitous::Unk7F1176B0()
         pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, g_fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
         ASoundManager::ms_pSingleton->Unk7F03CE84(0x9C, vPosition.AsVector3(), -1.0f);
     }
+}
+
+void ACalamitous::Unk7F117A0C()
+{
+    TVector4 vVelocity;
+    TVector4 vPosition;
+    TMatrix44 oMatrix;
+    {
+        TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+    }
+    oMatrix.GetTranslation(vPosition);
+    TFLOAT fAngle = DegreesToRadians(60.0f);
+    APlayerEntity *pTarget = Unk7F116F24(fAngle, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk24);
+    if (pTarget == TNULL) {
+        m_iUnk860 = 1;
+        return;
+    }
+    TVector4 vDirection;
+    Unk7F11A074(vDirection, vPosition, pTarget->m_vTranslation);
+    vDirection.y = 0.0f;
+    Unk7F11A130(vDirection, Unk7F084050(), fAngle);
+    vVelocity = vDirection * 12.0f;
+    TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x15, vPosition, vVelocity);
+    ASoundManager::ms_pSingleton->Unk7F03CE84(0x9F, vPosition.AsVector3(), -1.0f);
 }
 
 // Lobs a pulse grenade at a player in front of the boss; it follows the
@@ -1387,6 +1105,197 @@ void ACalamitous::Unk7F117C28()
         pGrenade->Unk7F176360(vVelocity);
         ASoundManager::ms_pSingleton->Unk7F03CE84(0x9F, vPosition.AsVector3(), -1.0f);
     }
+}
+
+void ACalamitous::Unk7F117F2C()
+{
+    m_apTurret[m_iUnk41C]->Unk7F11C1CC();
+}
+
+TMatrix44 ACalamitous::Unk7F117F5C()
+{
+    TMatrix44 oMatrix;
+    {
+        TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+    }
+    return oMatrix;
+}
+
+void ACalamitous::Unk7F083414(void *a_pUnk, TINT a_iUnk)
+{
+    this->AEnemyBoss::Unk7F083414(a_pUnk, a_iUnk);
+    for (TINT i = 0; i < 4; i++) {
+        if (m_apShield[i] && m_apShield[i]->Unk7F1ED4DC())
+            m_apShield[i]->Unk7F083C50();
+    }
+    Unk7F1EA844(&m_oUnk500);
+}
+
+// A generator was destroyed: the boss switches to the character whose
+// generator it was (unless that attack is used up) and its schedule gets
+// event 0xA5.
+void ACalamitous::Unk7F118144(ANTWorldEntity *a_pGenerator, ACalamitous *a_pBoss)
+{
+    TUnk7F1E939C *pAttack = &a_pBoss->m_oUnk500;
+    if (pAttack->m_iUnk3C != 0)
+        pAttack->Unk7F1E9EE8();
+
+    if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_01") == 0) {
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(1) == TTRUE)
+            return;
+        a_pBoss->m_afUnk46C[1] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
+        a_pBoss->m_iUnk41C = 1;
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_02") ==
+               0) {
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(2) == TTRUE)
+            return;
+        a_pBoss->m_afUnk46C[2] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
+        a_pBoss->m_iUnk41C = 2;
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_03") ==
+               0) {
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(0) == TTRUE)
+            return;
+        a_pBoss->m_afUnk46C[0] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
+        a_pBoss->m_iUnk41C = 0;
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_04") ==
+               0) {
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(3) == TTRUE)
+            return;
+        a_pBoss->m_afUnk46C[3] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
+        a_pBoss->m_iUnk41C = 3;
+    }
+    a_pBoss->m_fUnk858 = 0.0f;
+    a_pBoss->GetSchedule()->Unk7F1C1548(0xA5);
+}
+
+// A generator was switched on or off: the shield of its character (unless
+// that attack is used up) flickers while it is on (m_aiUnk47C) or comes
+// back when it is off.
+void ACalamitous::Unk7F1185B4(ANTWorldEntity *a_pGenerator, TINT a_iOn, ACalamitous *a_pBoss)
+{
+    TINT iCharacter = -1;
+    if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
+                                             "generator_01") == 0) {
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(1) == TTRUE)
+            return;
+        iCharacter = 1;
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
+                                                    "generator_02") == 0) {
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(2) == TTRUE)
+            return;
+        iCharacter = 2;
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
+                                                    "generator_03") == 0) {
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(0) == TTRUE)
+            return;
+        iCharacter = 0;
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
+                                                    "generator_04") == 0) {
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(3) == TTRUE)
+            return;
+        iCharacter = 3;
+    }
+    if (iCharacter == -1)
+        return;
+
+    a_pBoss->m_aiUnk47C[iCharacter] = a_iOn;
+    if (a_iOn == 0 && a_pBoss->m_apShield[iCharacter]->Unk7F1ED4DC() == TFALSE)
+        a_pBoss->m_apShield[iCharacter]->Unk7F1ECAC4();
+    else
+        a_pBoss->m_afUnk48C[iCharacter] = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.2f);
+}
+
+TINT Unk7F118A0C(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 8: return 2;
+    case 0x17: return 3;
+    default: return 1;
+    }
+}
+
+TINT Unk7F118A38(TINT a_iUnk)
+{
+    TINT iValue = Unk7F113A34(a_iUnk);
+    return iValue - TUnk80195AE0::ms_pSingleton->Unk7F0C4794(a_iUnk);
+}
+
+// The move states: 0xA6 moves the boss from m_vecUnk4B0 to m_vecUnk4C0 over
+// three seconds; 0xA7 waits there and brings in enemies from the spawn
+// table while fewer than eight are around; 0xA8 and 0xA9 move it back.
+void ACalamitous::Unk7F118A78(TFLOAT a_fDeltaTime)
+{
+    switch (Unk7F084624()) {
+    case 0xA6: {
+        m_fUnk4A0 += a_fDeltaTime;
+        TVector4 vPosition;
+        vPosition.Lerp3(m_vecUnk4B0, m_vecUnk4C0, m_fUnk4A0 * (1.0f / 3.0f));
+        Unk7F119DD8(vPosition);
+        if (!(m_fUnk4A0 < 3.0f))
+            Unk7F084810(0xA7, -1.0f);
+        break;
+    }
+    case 0xA7: {
+        m_fUnk4A0 += a_fDeltaTime;
+        TINT iCount = Unk7F118A0C(0) * Unk7F118A38(0);
+        iCount += Unk7F118A0C(8) * Unk7F118A38(8);
+        iCount += Unk7F118A0C(0x17) * Unk7F118A38(0x17);
+        m_fUnk49C += a_fDeltaTime;
+        if (!(m_fUnk49C < 0.5f)) {
+            while (m_iUnk4AC <= 7) {
+                TINT iType = s_aiCalamitousSpawns[m_iUnk4A8][m_iUnk4AC++];
+                if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(iType) > 0 && iCount + Unk7F118A0C(iType) <= 7) {
+                    iCount += Unk7F118A0C(iType);
+                    TUnk80195AE0::GetSingleton()->Unk7F0C4380(iType, Unk7F118D58(), lbl_8012EEC0, 1, 1, TNULL, 1,
+                                                              TNULL, 1);
+                    break;
+                }
+            }
+            m_fUnk49C = 0.0f;
+        }
+        if (!(m_fUnk4A0 < 14.0f))
+            Unk7F084810(0xA8, -1.0f);
+        break;
+    }
+    case 0xA8:
+    case 0xA9:
+        if (!(m_fUnk4A4 <= 0.0f)) {
+            m_fUnk4A4 -= a_fDeltaTime;
+            if (m_fUnk4A4 > 0.0f)
+                break;
+        }
+        m_fUnk4A0 += a_fDeltaTime;
+        if (!(m_fUnk4A0 <= 3.0f))
+            m_fUnk4A0 = 3.0f;
+        TVector4 vPosition;
+        vPosition.Lerp3(m_vecUnk4C0, m_vecUnk4B0, m_fUnk4A0 * (1.0f / 3.0f));
+        Unk7F119DD8(vPosition);
+        break;
+    }
+}
+
+TVector4 ACalamitous::Unk7F118D58()
+{
+    TINT iIndex = ARandom::GetSingleton()->m_oRandom.GetInt(50) + 1;
+    TString8 oName;
+    if (iIndex <= 9)
+        oName.Format("spawn_0%d", iIndex);
+    else
+        oName.Format("spawn_%d", iIndex);
+    ANTWorldEntity *pEntity;
+    {
+        TPString8 oString = TPString8::Create(TUnk80196050::GetTPString8Pool(), oName);
+        pEntity = ANTWorldEntity::Unk7F0835F0(oString);
+    }
+    return pEntity->m_vTranslation;
+}
+
+TBOOL ACalamitous::Unk7F118E68()
+{
+    const TVector4 &rPosition = m_vecUnk880;
+    TVector4 vDiff = rPosition - m_vecUnk4B0;
+    return vDiff.MagnitudeSq() < 0.1f * 0.1f;
 }
 
 // Slot 6: a scripted sequence takes (a_iUnk1 != 0) or gives back control.
@@ -1438,6 +1347,44 @@ TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return TFALSE;
 }
 
+void ACalamitous::Unk7F084118(const TVector4 &a_rPosition)
+{
+    ANTCharEntity *pChar = this;
+    pChar->ANTWorldEntityAnimated::Unk7F084118(a_rPosition);
+    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+    oModel->Unk7F05BEC0(m_vecUnk880);
+}
+
+void ACalamitous::Unk7F1196E8(TFLOAT a_fDeltaTime)
+{
+    TFLOAT fDiff = m_fUnk858 - m_fUnk85C;
+    if (!(TMath::Abs(fDiff) >= a_fDeltaTime))
+        m_fUnk85C = m_fUnk858;
+    else
+        m_fUnk85C = Unk7F28FCE8(fDiff) * a_fDeltaTime + m_fUnk85C;
+}
+
+// Aims the gun at a player and flags the attack as done (m_iUnk860) when the
+// player is not between a_fMinRange and a_fMaxRange.
+void ACalamitous::Unk7F119750(TFLOAT a_fMinRange, TFLOAT a_fMaxRange)
+{
+    TVector4 vPosition;
+    TMatrix44 oMatrix;
+    {
+        TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+    }
+    oMatrix.GetTranslation(vPosition);
+    APlayerEntity *pTarget = Unk7F116F24(DegreesToRadians(60.0f), 0.0f, 100.0f);
+    TVector4 vToTarget = pTarget->m_vTranslation - vPosition;
+    if (!(vToTarget.MagnitudeSq() <= a_fMaxRange * a_fMaxRange))
+        m_iUnk860 = 1;
+    if (!(vToTarget.MagnitudeSq() > a_fMinRange * a_fMinRange))
+        m_iUnk860 = 1;
+    m_fUnk864 = Unk7F3115AC(vToTarget.z, vToTarget.x);
+    m_fUnk868 = vToTarget.Magnitude();
+}
+
 void ACalamitous::Unk7F119960(TFLOAT a_fDeltaTime)
 {
     if (Unk7F084624() != 0xA2)
@@ -1485,6 +1432,19 @@ void ACalamitous::Unk7F119A98()
     }
 }
 
+// 0.3f and 1.0f follow Unk7F119A98's constants in the original's .rodata,
+// read by no code: constants of functions the linker removed (TSTRIPPED,
+// include/toshi/Defines.h). These stand-ins give them.
+static TSTRIPPED TFLOAT ACalamitous_StrippedConstant1()
+{
+    return 0.3f;
+}
+
+static TSTRIPPED TFLOAT ACalamitous_StrippedConstant2()
+{
+    return 1.0f;
+}
+
 // Moves the shrink ray's emitter (and its collision) to a_rPosition and the
 // boss so that its current character's hand bone is there.
 void ACalamitous::Unk7F119DD8(TVector4 &a_rPosition)
@@ -1505,4 +1465,99 @@ void ACalamitous::Unk7F119DD8(TVector4 &a_rPosition)
     }
     vOffset.Substract(vModelPosition);
     Unk7F084118(m_vecUnk880 + vOffset);
+}
+
+TFLOAT ACalamitous::Unk7F11A074(TVector4 &a_rOut, const TVector4 &a_rFrom, const TVector4 &a_rTo)
+{
+    TVector4 vDiff = a_rTo - a_rFrom;
+    a_rOut = vDiff;
+    TFLOAT fMagnitude = a_rOut.Magnitude();
+    a_rOut.Divide(fMagnitude);
+    return fMagnitude;
+}
+
+void ACalamitous::Unk7F11A130(TVector4 &a_rOut, const TVector4 &a_rDir, TFLOAT a_fAngle)
+{
+    TFLOAT fAngleOut = Unk7F3115AC(a_rOut.z, a_rOut.x);
+    TFLOAT fAngleDir = Unk7F3115AC(a_rDir.z, a_rDir.x);
+    TFLOAT fDiff = fAngleOut - fAngleDir;
+    Unk7F28FBE8(&fDiff);
+    TFLOAT fNeg = -a_fAngle;
+    if (!(fDiff >= fNeg))
+        fDiff = fNeg;
+    else if (!(fDiff <= a_fAngle))
+        fDiff = a_fAngle;
+    TMath::SinCos(fAngleDir + fDiff, a_rOut.z, a_rOut.x);
+    a_rOut.Normalise();
+}
+
+TFLOAT ACalamitous::Unk7F11A1F0(const TVector4 &a_rDir, const TVector4 &a_rFrom, const TVector4 &a_rTo)
+{
+    TVector4 vDiff = a_rTo - a_rFrom;
+    TFLOAT fResult = vDiff.Unk7F299154(a_rDir);
+    if (!(fResult >= 0.0f))
+        fResult = 0.0f;
+    return fResult;
+}
+
+void ACalamitous::Unk7F11A28C(TVector4 &a_rDir, TFLOAT a_fAngle)
+{
+    TMatrix44 oMatrix;
+    oMatrix.Unk7F2933F8(a_rDir, TVector4::VEC_NEGY);
+    oMatrix.Unk7F293218(a_fAngle);
+    a_rDir = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+}
+
+void ACalamitous::Unk7F11A304(TINT a_iUnk, const TVector3 *a_pPosition)
+{
+    TINT iSound = -1;
+    switch (a_iUnk) {
+    case 0: iSound = 0x26B; break;
+    case 1: iSound = 0x26A; break;
+    case 2: iSound = 0x26C; break;
+    case 3: iSound = 0x26D; break;
+    }
+    if (iSound != -1) {
+        if (a_pPosition)
+            ASoundManager::ms_pSingleton->Unk7F03CE84(iSound, *a_pPosition, -1.0f);
+        else
+            ASoundManager::ms_pSingleton->Unk7F03CE84(iSound, m_vTranslation.AsVector3(), -1.0f);
+    }
+}
+
+ACalamitousTurret *ACalamitous::Unk7F11A3B0(TINT a_iUnk)
+{
+    return m_apTurret[a_iUnk];
+}
+
+void ACalamitous::Unk7F11A3C0(TINT a_iUnk)
+{
+    // The entity's two markers (0x3C, 0x40); kind 5 is this unit's node.
+    TUnk7F11A3C0Node *pNode = (TUnk7F11A3C0Node *)m_pMarker;
+    if (pNode && pNode->m_iUnk20 == 5)
+        pNode->Unk9(a_iUnk);
+    pNode = (TUnk7F11A3C0Node *)m_pMarker2;
+    if (pNode && pNode->m_iUnk20 == 5)
+        pNode->Unk9(a_iUnk);
+}
+
+inline TINT ACalamitous::Unk145() { return 0x1A; }
+
+inline TVector4 ACalamitous::Unk7F0847A8()
+{
+    return m_vecUnk440;
+}
+
+inline TFLOAT ACalamitous::Unk7F0C3D00() { return m_fUnk85C; }
+
+inline TINT ACalamitous::Unk7F0C0840()
+{
+    return m_fUnk858 == 0.0f;
+}
+
+// The original's last function constant, -1.0f, is read by no code (a
+// TSTRIPPED stand-in, as above).
+static TSTRIPPED TFLOAT ACalamitous_StrippedConstant3()
+{
+    return -1.0f;
 }
