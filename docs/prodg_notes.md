@@ -1644,6 +1644,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   among the constants of the function that declares it; an array the
   original has between two functions' constants is usually one
   (AGiantClam `Unk7F07BE88`, `s_afUnk800667A8`).
+  A small one (8 bytes or less) goes to `.sdata2` instead, but ProDG
+  still writes an unused copy of its initialiser into `.rodata` among the
+  function's constants. If the original reads the table through `r13` and
+  has no such copy, it was a file-level `static const` (game/Unk7F1DDAA8.cpp).
 - **Inline virtuals and template destructors:** inline virtual members
   defined before the constructor are emitted before the template
   destructors it pulls in (a `T2DynamicVector<T>` member's virtual
