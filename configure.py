@@ -921,6 +921,7 @@ config.libs = [
             Object(Matching, "game/AMiniFleabotBehaviour.cpp"),
             Object(NonMatching, "game/APropCurvePlatform.cpp"),
             Object(Matching, "game/AWalkerBehaviour.cpp"),
+            Object(Matching, "game/Unk7F238680.cpp"),
             Object(NonMatching, "game/ASSeq.cpp"),
             Object(NonMatching, "game/AGhostPirate.cpp"),
             Object(NonMatching, "game/TGUIWidget.cpp"),

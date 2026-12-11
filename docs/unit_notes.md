@@ -21373,3 +21373,21 @@ Not fixed:
   there in the original; TUnk7F1CBB30.h forward-declares the two menu
   classes it points to), and the menus' row height starts from a
   `const TFLOAT fBorder = 4.0f` declared after the width (pool 0, 4, 2).
+
+### game/ASSeq split: game/Unk7F238680 (linked) and the ANTEntityManager.h strings
+
+- `ASSeq::Unk7F238680` (the "StartMiniGame" command lookup) and its
+  `s_apASSeqCommands` table were their own source file: a `bad_alloc` block
+  at 0x800A7920 with only "StartMiniGame", and the 8-byte table in `.sdata`
+  at 0x80195EF8. Split into `game/Unk7F238680.cpp` (Matching); ASSeq keeps
+  0x7F2386E0 on, `.rodata` 0x800A7940-0x800A7A10 (the block holding its
+  vtable).
+- ASSeq's original block has no TRenderName "[ERROR] ..." string. It came
+  from `ANTEntityManager.h`, whose stripped `UnkStripped00/01` were defined
+  inline in the header and so added the strings to all 50 units that
+  include it. The two inline bodies are gone (ANTEntityManager.cpp gets the
+  strings from its TRenderName.h include); Unk7F08A78C and AEnemyTrigger,
+  whose originals have them, now include `toshi/TRenderName.h`.
+- ASSeq needs a third unreferenced 0.0 before Update's constants (the two
+  constructors' `m_fUnk40(0.0f)` entries are the others): a
+  `static TSTRIPPED` stand-in after the destructor. +1,596 counted.

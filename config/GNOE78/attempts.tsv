@@ -1556,3 +1556,5 @@ __16TGUIInputContext	toshi/TGUIInputContext	7F262DD8	claude	2026-12-11	nochange	
 Unk7F10FFF0__8ACrocker	game/ACrocker	7F10FFF0	claude	2026-12-11	nochange	4 off: the w=1.0 constant is f12 here, f11 in the original (both blocks); tried w before Negate3, Negate3(v), field negates, fOne temp, declaration orders
 Unk7F082B5C__11AAbilityPodf	game/Unk7F11C6BC	7F120670	claude	2026-12-11	closer	pool fixed: the dead fScale is the TransformVector input's y (0.1875/-0.1 restored); function still 553 off
 OnUpdate__10ASSeqStatef	game/ASSeqState	7F23DDB4	claude	2026-12-11	closer	the 20 Unk7F0C4894 calls are written out (no .rodata table), fixing the pool for ShowMessage/HideMessage/IsMessageShown; function still far off
+Put__15PPropertyWriterci	game/PPropertyWriter	7F28D864	claude	2026-12-11	nochange	1 off: original bgt (signed) with the jump-to-test loop shape; signed i-- > 0 duplicates the exit test at the top (28 insns), unsigned gives the shape but bne; tried for/while/break/continue/cast forms
+Unk7F238680__5ASSeqPCc	game/Unk7F238680	7F238680	claude	2026-12-11	matched	split into its own unit game/Unk7F238680 (own bad_alloc block) and linked

@@ -126,8 +126,10 @@ public:
     void Unk7F081A60();
     void Unk7F081A64(TINT a_iUnk);
 
-    // Stand-ins for inline members removed by the original linker. Their
-    // strings and the two 6.0f constants remain in this unit's .rodata.
+    // Stand-ins for members removed by the original linker. Their strings
+    // and the two 6.0f constants remain in ANTEntityManager.cpp's .rodata
+    // (defined there; the "[ERROR] ..." and "" strings come from its
+    // TRenderName.h include, so units that include this header get none).
     const TCHAR *UnkStripped00() TSTRIPPED;
     const TCHAR *UnkStripped01() TSTRIPPED;
     const TCHAR *UnkStripped02() TSTRIPPED;
@@ -142,7 +144,5 @@ public:
     static TINT ms_iUnk04;
 };
 
-inline const TCHAR *ANTEntityManager::UnkStripped00() { return "[ERROR] %s is to long, needs to be less then %d characters\n"; }
-inline const TCHAR *ANTEntityManager::UnkStripped01() { return ""; }
 
 #endif

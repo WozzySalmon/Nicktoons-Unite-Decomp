@@ -4344,14 +4344,18 @@ game/AParticleTest.cpp:
 	.rodata     start:0x800A78C8 end:0x800A7920
 	.bss        start:0x8012DA24 end:0x8012DA54
 
+game/Unk7F238680.cpp:
+	.vmtext     start:0x7F238680 end:0x7F2386E0
+	.rodata     start:0x800A7920 end:0x800A7940
+	.sdata      start:0x80195EF8 end:0x80195F00
+
 game/ASSeq.cpp:
-	.vmtext     start:0x7F238680 end:0x7F23A0D8
+	.vmtext     start:0x7F2386E0 end:0x7F23A0D8
 	.ctors      start:0x7F315094 end:0x7F315098
 	.dtors      start:0x7F315940 end:0x7F315944
-	.rodata     start:0x800A7920 end:0x800A7940
+	.rodata     start:0x800A7940 end:0x800A7A10
 	.data       start:0x800B82D4 end:0x800B83D8
 	.bss        start:0x8012DA54 end:0x8012DA84
-	.sdata      start:0x80195EF8 end:0x80195F00
 
 game/TUnk7F23A0D8.cpp:
 	.vmtext     start:0x7F23A0D8 end:0x7F23A164

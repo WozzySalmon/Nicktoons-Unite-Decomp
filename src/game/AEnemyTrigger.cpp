@@ -1,6 +1,7 @@
 // Unit 0x7F0C7748-0x7F0C877C (was game/Unk7F0C7748.cpp): AEnemyTrigger
 // (include/game/AEnemyTrigger.h). A world entity that spawns enemy waves.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/AEnemyTrigger.h"
 #include "game/TUnk7F16C240.h"
 #include "game/TUnk8019599C.h"

@@ -1,5 +1,4 @@
-// Unit 0x7F238680-0x7F23A0D8: ASSeq, as in OpenBarnyard's
-// Source/Units/ASSeq.cpp, with the game's own commands and no UI.
+// Unit 0x7F2386E0-0x7F23A0D8: ASSeq, a cutscene script.
 #include <new>
 #include <string.h>
 #include "toshi/TStringManager.h"
@@ -23,7 +22,6 @@
 #include "game/TUnk80195F28.h"
 #include "toshi/T2Locale.h"
 
-
 TDEFINE_CLASS(ASSeq, TObject, 0x10000, 4);
 
 TINT ASSeq::ms_aInstructionSizes[NUM_TRACKS_TABLE] = {
@@ -43,23 +41,6 @@ ASSeq::UpdateFunction ASSeq::ms_apfnUpdate[NUM_TRACKS_TABLE] = {
     &ASSeq::UpdateReturnTrue, &ASSeq::Unk7F239DE0, &ASSeq::Unk7F239E34, &ASSeq::Unk7F239F24,
     &ASSeq::UpdateReturnFalse,
 };
-
-static const TCHAR *s_apASSeqCommands[] = { "StartMiniGame", TNULL };
-
-TINT ASSeq::Unk7F238680(const TCHAR *a_szName)
-{
-    TINT i = 0;
-    const TCHAR **pName = s_apASSeqCommands;
-    for (;;) {
-        const TCHAR *szName = *pName++;
-        if (TStringManager::String8CompareNoCase(szName, a_szName, -1) != 0) {
-            if (++i > 0)
-                return 2;
-        } else {
-            return i;
-        }
-    }
-}
 
 ASSeq::ASSeq()
     : m_szFileName(TNULL), m_pData(TNULL), m_pScript(TNULL),
@@ -94,6 +75,9 @@ ASSeq::~ASSeq()
             TFree(m_pTrackTimes);
     }
 }
+
+// A stripped function's 0.0 constant comes before Update's.
+static TSTRIPPED TFLOAT ASSeq_StrippedZero() { return 0.0f; }
 
 void ASSeq::Update(TFLOAT a_fDeltaTime)
 {
@@ -556,4 +540,3 @@ TBOOL ASSeq::Unk7F239F24(TINT a_iTrack, TFLOAT a_fDeltaTime)
     }
     return !TUnk7F0115C4::ms_pSingleton->GetCurrentState()->IsMessageShown();
 }
-
