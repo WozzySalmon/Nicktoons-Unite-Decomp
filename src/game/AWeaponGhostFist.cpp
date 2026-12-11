@@ -71,35 +71,23 @@ void AWeaponGhostFist::Unk7F193680(const TVector4 &a_rVec)
     TFLOAT fVec;
 
     if (iUnk58 == 0) {
-        if (lbl_8019743C == 0) {
-            lbl_80197438 = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk0C * 0.01745329424738884f);
-            lbl_8019743C = 1;
-        }
-        fAngle = lbl_80197438;
+        static TFLOAT s_fAngle = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk0C * 0.01745329424738884f);
+        fAngle = s_fAngle;
         fVec = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk08;
     }
     else if (iUnk58 == 1) {
-        if (lbl_80197444 == 0) {
-            lbl_80197440 = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk04 * 0.01745329424738884f);
-            lbl_80197444 = iUnk58;
-        }
-        fAngle = lbl_80197440;
+        static TFLOAT s_fAngle = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk04 * 0.01745329424738884f);
+        fAngle = s_fAngle;
         fVec = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk00;
     }
     else if (iUnk58 == 2) {
-        if (lbl_8019744C == 0) {
-            lbl_80197448 = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk14 * 0.01745329424738884f);
-            lbl_8019744C = 1;
-        }
-        fAngle = lbl_80197448;
+        static TFLOAT s_fAngle = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk14 * 0.01745329424738884f);
+        fAngle = s_fAngle;
         fVec = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk10;
     }
     else if (iUnk58 == 3) {
-        if (lbl_80197454 == 0) {
-            lbl_80197450 = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk1C * 0.01745329424738884f);
-            lbl_80197454 = 1;
-        }
-        fAngle = lbl_80197450;
+        static TFLOAT s_fAngle = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk1C * 0.01745329424738884f);
+        fAngle = s_fAngle;
         fVec = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk18;
     }
     else {
@@ -116,18 +104,15 @@ void AWeaponGhostFist::Unk7F193680(const TVector4 &a_rVec)
     }
     Unk7F18B644(a_rVec, fVec, iAnim, fAngle);
 
-    TVector4 oColour;
-    TVector4 oHit;
-    TVector4 oVec;
-    oVec.Multiply(a_rVec, fDamage + TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk13C);
-    oHit = oVec;
-    m_pHit = (AProjectileGhostFist *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xD, m_vec40, oHit);
+    m_pHit = (AProjectileGhostFist *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(
+        0xD, m_vec40, a_rVec * (fDamage + TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk13C));
     if (m_pHit != 0) {
         m_pHit->Unk7F1842F0(m_pEntity, m_iUnk50, m_iUnk34);
         if (m_iUnk34 == 1)
             Unk7F18B8E0(1, 2, 4);
     }
 
+    TVector4 oColour;
     switch (m_iUnk58) {
     case 0: {
         oColour.Set(0.0f, 0.75f, 0.5f, 1.0f);

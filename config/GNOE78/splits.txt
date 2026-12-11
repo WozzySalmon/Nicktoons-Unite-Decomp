@@ -2794,6 +2794,7 @@ game/AWeaponGhostFist.cpp:
 	.dtors      start:0x7F315748 end:0x7F31574C
 	.rodata     start:0x8008D730 end:0x8008D818
 	.bss        start:0x8012BDB4 end:0x8012BDE4
+	.sbss       start:0x80197438 end:0x80197458
 
 game/AWeaponGhostMace.cpp:
 	.vmtext     start:0x7F193C9C end:0x7F193E84
