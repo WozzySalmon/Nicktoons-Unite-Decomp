@@ -210,3 +210,6 @@ void TUnk7F1DF694::Unk7F1DFDFC(ANTWorldEntity *a_pEntity, TINT a_iOn)
     }
 }
 
+
+// Stand-in for the constant of a function stripped from the retail build.
+static TSTRIPPED TFLOAT Unk7F1DF694_StrippedMinusOne() { return -1.0f; }

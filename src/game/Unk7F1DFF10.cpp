@@ -57,7 +57,7 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     m_fUnk84 = a_fUnk1;
     m_fUnk90 = a_fUnk3;
     m_fUnk14 = a_fUnk2;
-    m_fUnk88 = a_fUnk4 * 0.84589f;
+    m_fUnk88 = a_fUnk4 * 0.845714f;
     m_pUnk00 = a_pEntity;
     m_pParticle = a_pParticle;
     m_fUnk0C = a_fUnk4;
@@ -176,3 +176,6 @@ TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
     }
     return TTRUE;
 }
+
+// Stand-in for the constant of a function stripped from the retail build.
+static TSTRIPPED TFLOAT Unk7F1DFF10_StrippedMinusOne() { return -1.0f; }

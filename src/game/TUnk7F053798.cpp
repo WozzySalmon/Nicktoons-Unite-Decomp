@@ -101,6 +101,21 @@ void TUnk7F053798::Unk7F05393C()
     Unk7F05FF4C(lbl_801958A0, Unk7F053CF8);
 }
 
+// Stand-ins for the constants of two functions stripped from the retail build.
+static TSTRIPPED void TUnk7F053798_StrippedRemap(TFLOAT *a_pValues)
+{
+    a_pValues[0] = 2.0f;
+    a_pValues[1] = -1.0f;
+    a_pValues[2] = 1.0f;
+    a_pValues[3] = 0.0f;
+}
+
+static TSTRIPPED void TUnk7F053798_StrippedHalf(TFLOAT *a_pValues)
+{
+    a_pValues[0] = 0.5f;
+    a_pValues[1] = 0.0f;
+}
+
 void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
 {
     TFLOAT fBestSun = lbl_801984EC;
