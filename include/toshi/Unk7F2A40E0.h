@@ -1,5 +1,5 @@
-#ifndef TOSHI_TSCENEOBJECT_H
-#define TOSHI_TSCENEOBJECT_H
+#ifndef TOSHI_UNK7F2A40E0_H
+#define TOSHI_UNK7F2A40E0_H
 
 #include "toshi/TTransformObject.h"
 
