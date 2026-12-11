@@ -21264,3 +21264,20 @@ Not fixed:
   the unreferenced 0.0f, -1.0f before the vtable
   (`a_bFlag ? 0.0f : -1.0f` pools them in that order).
 - Left: `fn_7F063950` (125 off) and `fn_7F064734` (2 off).
+
+### game/Unk7F06FAC0 (camera controller) `.rodata`
+
+- Owns `.rodata` 0x80052BA8-0x80053058 (block 190): `toshi/TTextureFactory.h`
+  after `<new>`, functions in address order (one-piece `splitunit`).
+- The hand-written static initialiser (`fn_7F0748A0` with the `_GLOBAL_.I/D`
+  callers `fn_7F074914`/`fn_7F074940`) is now three real globals
+  (`lbl_80197380 = lbl_801984CC`, `lbl_80197384 = lbl_801984CC * 0.75f`,
+  `TPString8Static lbl_80126A80 = "flythru"`); the compiler writes the
+  static initialiser after the templates and the vtables, as the original
+  does, with "flythru" and 0.75 at the end of the pool. Symbols renamed to
+  `__static_initialization_and_destruction_0` and
+  `_GLOBAL_.I/D.Unk7F06FAC0__12TUnk7F06FAC0RC8TVector4ffiff`.
+- `TUnk80195960::GetUnk1A0` is `TSTRIPPED` and defined inline after the class
+  (the unit writes every inline member; the original has no copy).
+- Stand-ins: the unread words 0x20000000, 0x40000000 before `Unk7F0730D4`
+  (a two-float stripped function) and a trailing -1.0f.

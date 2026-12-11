@@ -897,6 +897,7 @@ game/Unk7F06FAC0.cpp:
 	.vmtext     start:0x7F06FAC0 end:0x7F07496C
 	.ctors      start:0x7F314A54 end:0x7F314A58
 	.dtors      start:0x7F31533C end:0x7F315340
+	.rodata     start:0x80052BA8 end:0x80053058
 
 game/Unk7F07496C.cpp:
 	.vmtext     start:0x7F07496C end:0x7F074A30
