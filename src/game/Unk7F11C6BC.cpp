@@ -3,8 +3,9 @@
 
 #include <new>
 // TRenderName's inline warning is the first string after "bad_alloc" in this
-// unit's .rodata.
+// unit's .rodata, then TTextureFactory's two HAL names.
 #include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/AAbilityPod.h"
 
 #include "game/AApplication.h"

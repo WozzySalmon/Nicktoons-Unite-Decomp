@@ -121,20 +121,7 @@ public:
     TPString8 m_pStr264;             // 0x264
     TUnk7F1F6E64 m_oUnk268;          // 0x268..0x27B
     TUnk7F1F6E64 m_oUnk27C;          // 0x27C..0x28F
-
-    // The original's .rodata has these unused strings after "bad_alloc",
-    // from inline members the linker stripped.
-    const TCHAR *UnkStrippedError() TSTRIPPED;
-    const TCHAR *UnkStrippedHAL1() TSTRIPPED;
-    const TCHAR *UnkStrippedHAL2() TSTRIPPED;
 };
-
-inline const TCHAR *AAbilityPod::UnkStrippedError()
-{
-    return "[ERROR] %s is to long, needs to be less then %d characters\n";
-}
-inline const TCHAR *AAbilityPod::UnkStrippedHAL1() { return "TTextureFactoryHAL"; }
-inline const TCHAR *AAbilityPod::UnkStrippedHAL2() { return "TTextureResourceHAL"; }
 
 inline TINT AAbilityPod::Unk7F0846CC() { return 1; }
 inline TFLOAT AAbilityPod::Unk7F08479C() { return (m_iUnk188 != 0) ? -1.4f : -0.4f; }

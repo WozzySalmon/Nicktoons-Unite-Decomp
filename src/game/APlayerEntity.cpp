@@ -1,6 +1,8 @@
 // APlayerEntity: the player character base class (ADanny, ATimmy, ABob, ...
 // derive from it). Its constructor is fn_7F09B190.
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
 #include "game/ACamera.h"
