@@ -20900,3 +20900,10 @@ Not fixed:
   .cpp gives the original's unread constant before the vtable.
 - The four console variables are whole 0xC objects in symbols.txt (dtk had
   split each at +4, where the code reads it).
+
+## game/AWeaponCleftBoyWonder (.rodata counted)
+
+- `toshi/TTextureFactory.h` after `TRenderName.h`, then stand-ins for the
+  three ribbon effect names (as in AWeaponFoamGloves) and a trailing -1.0f.
+- Still open: fn_7F18E808 (124 off); its function-local statics
+  (`s_fSlamDot` ... in `.sbss`) keep `lbl_` names.

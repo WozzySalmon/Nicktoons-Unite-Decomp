@@ -6,6 +6,12 @@
 // names and the ribbon effect's three names (from the shot helper's
 // headers) before this unit's strings, as in AWeaponFoamGloves.
 #include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
+// Strings of functions the linker removed (TSTRIPPED): the original's
+// .rodata has the three ribbon effect names here.
+static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon1() { return "ribbon_particles"; }
+static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon2() { return "interp_ribbon_particles"; }
+static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon3() { return "bone_ribbon_particles"; }
 #include "toshi/TPString8Static.h"
 #include "game/AWeaponCleftBoyWonder.h"
 #include "game/AAnimatableObject.h"
@@ -322,3 +328,10 @@ void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rO
 // Copies emitted after the static initialiser.
 inline TINT AWeaponCleftBoyWonder::Unk7F18BA04() { return 0xE; }
 inline void *AWeaponCleftBoyWonder::Unk6C() { return m_pChin; }
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT AWeaponCleftBoyWonder_StrippedConstant()
+{
+    return -1.0f;
+}
