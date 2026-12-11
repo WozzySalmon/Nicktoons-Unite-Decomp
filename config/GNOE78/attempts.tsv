@@ -1535,3 +1535,5 @@ __17APropInteractableii	game/Unk7F1617F0	7F161898	claude	2026-12-11	nochange	2 o
 Tick__12TUnk7F1D08E0f	game/Unk7F1D08E0	7F1D17E4	claude	2026-12-11	matched	pool order: const TFLOAT locals (0.9 at the top, 0.0 before the C4 test) give the original's slots with the same code
 ProcessCommand__12TUnk7F1D08E0iPCQ215TInputInterface10InputEvent	game/Unk7F1D08E0	7F1D2164	claude	2026-12-11	matched	pool order: const TFLOAT fDelay = 0.5f at the top of case 0xA
 Unk7F244548__15GCSaveLoadStatePCUsiiiiii	game/GCSaveLoadState	7F244548	claude	2026-12-11	nochange	pool 150,0,10: const 0.0f local after GetDimensions gives 0,150,10; after the new gives 150,10,0; precomputed menu width changes code
+StartFlush__15AWorldShaderHAL	game/AWorldShaderHAL	7F04DB34	claude	2026-12-11	matched	pool order 1.0 before 255: const TFLOAT fNear = 1.0f before fFar
+Unk7F082B5C__14AHardDeathZonef	game/AHardDeathZone	7F15FED8	claude	2026-12-11	parked	code VERIFIED; pool wants 5,1,0,255 (0.0 before 255). Only an unused const local in the state-2 else block gives it (dummy, not applied)

@@ -127,10 +127,11 @@ void AWorldShaderHAL::StartFlush()
     TVector4 oFog = pContext->m_FogColor;
     TFLOAT fStart = pContext->m_fFogDistanceStart;
     TFLOAT fEnd = pContext->m_fFogDistanceEnd;
+    const TFLOAT fNear = 1.0f;
     TFLOAT fFar = TUnk7F055728::ms_pSingleton->m_fUnk14;
     GXColor oColour = { (TUINT8)(oFog.x * 255.0f), (TUINT8)(oFog.y * 255.0f), (TUINT8)(oFog.z * 255.0f), 0xFF };
 
-    Unk8003DC98(2, fStart, fEnd, 1.0f, fFar, oColour);
+    Unk8003DC98(2, fStart, fEnd, fNear, fFar, oColour);
     Unk8003DEAC(0, 0, 0);
 }
 
