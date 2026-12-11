@@ -12,6 +12,7 @@ run it, what the gate checks, the review checklist and the lessons learned:
 - `next.sh`, `show.sh`: wait for and show accepted jobs.
 - `brief.md`: the task text each agent gets.
 - `common.py`: paths (`NU_SWARM_DATA`) and `sync_mtimes`.
+- `calibrate.py`: test a model on already-matched functions before real jobs.
 - `cleanup_todo.md`: smells found in landed patches, to fix later.
 - `unit/`: the earlier unit swarm (2026-11-28 to 12-01), stopped; kept as a
   record. Its scripts still expect to run from `/root/projects/nu-swarm`.

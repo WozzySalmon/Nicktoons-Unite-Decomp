@@ -119,6 +119,14 @@ def run_job(job, k):
     env, tmpd = slot_env(k)
     wt = setup_slot(k)
     reset_slot(wt, env)
+    if job.get('blank'):
+        # a model test (calibrate.py): empty the functions and commit that, so
+        # the gate's base is the blanked unit and the agent must rewrite them
+        from calibrate import blank_functions
+        if blank_functions(wt / 'src' / f'{unit}.cpp', job['blank']) != len(job['blank']):
+            return 'error', 'could not blank ' + ' '.join(job['blank'])
+        sh(['git', 'commit', '-qam', 'test: blank functions'], wt, env)
+        sh("ninja >/dev/null 2>&1", wt, env)
     shutil.copy2(wt / 'build/GNOE78/report.json', d / 'report_base.json')
     _, base = sh(['python3', 'tools/fncmp.py', f'src/{unit}.cpp', '--all', '-q'], wt, env)
     (d / 'allq_base.txt').write_text(base)

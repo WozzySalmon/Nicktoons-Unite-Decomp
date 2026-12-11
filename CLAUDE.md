@@ -25,6 +25,19 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   `SN_NGC_PATH=build/compilers/ProDG/3.7 build/tools/wibo build/compilers/ProDG/3.7/ngccc.exe -O2 -c x.cpp -o x.o`,
   then `build/binutils/powerpc-eabi-objdump -d x.o`.
 
+## Choosing what to work on
+
+- `tools/backlog.py --refresh` (after `ninja`) lists what's left in groups,
+  ranked by bytes gained per effort: A ready to link, B matches in fncmp but
+  not counted by objdiff (name labels, give data ranges), C near misses, D
+  rewrites, E not written, P parked. Take work from the top of it.
+- Log every real try at a function in the attempts log, including failures:
+  `tools/attempts.py add FUNCTION claude matched|closer|nochange|parked "NOTE"`
+  (`parked` = given up for now; the note says why and what was tried).
+  Commit `config/GNOE78/attempts.tsv` with the work. The backlog and the
+  swarm's job picker use it so no model gets a function a stronger model
+  (or Claude) already failed on.
+
 ## Decompiling a function
 
 1. **Research:** Start with `python3 tools/unit_dossier.py UNIT` for a one-shot

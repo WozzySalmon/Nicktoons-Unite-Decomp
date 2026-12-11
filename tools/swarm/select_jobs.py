@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""select_jobs.py [MAXSIZE] [MAXFN] [MINSIZE] [SUFFIX]: write queue.jsonl in the data folder, one job per unit that
+"""select_jobs.py [--tier free|paid] [MAXSIZE] [MAXFN] [MINSIZE] [SUFFIX]: write queue.jsonl in the data folder, one job per unit that
 has source, listing its unmatched functions of at most MAXSIZE bytes (default
 200), at most MAXFN per job (default 10). Units with the most small unmatched
 functions first; inside a job, unwritten functions first, then by size."""
@@ -8,6 +8,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, REPO  # noqa: E402
 from nulib import read_snapshot  # noqa: E402
+import attempts  # noqa: E402
+# The attempts ladder (tools/attempts.py): a free-model queue skips functions a
+# free model already failed on, a paid-model queue those a paid model or Claude
+# failed on; parked functions go to nobody.
+TIER = attempts.FREE
+if '--tier' in sys.argv:
+    i = sys.argv.index('--tier')
+    TIER = {'free': attempts.FREE, 'paid': attempts.PAID}[sys.argv[i + 1]]
+    del sys.argv[i:i + 2]
+TRIED = attempts.summary()
 MAXSIZE = int(sys.argv[1]) if len(sys.argv) > 1 else 200
 MAXFN = int(sys.argv[2]) if len(sys.argv) > 2 else 10
 MINSIZE = int(sys.argv[3]) if len(sys.argv) > 3 else 0
@@ -31,6 +41,9 @@ for u in r['units']:
         st = read_snapshot(unit).get(f['name'], ('?',))[0]
         if st in ('VERIFIED', 'UNVERIFIED'):
             continue  # instructions already match: a naming chore, not for the model
+        a = TRIED.get(f['name'])
+        if a and (a['parked'] or a['failed_tier'] >= TIER):
+            continue  # a model at this tier or above already failed on it
         fns.append({'name': f['name'], 'size': sz, 'pct': round(p, 1), 'status': st})
     if not fns:
         continue

@@ -13,12 +13,15 @@ logs; outside git, several GB).
 ## Running it
 
 1. Refresh the fncmp snapshots: `ninja && tools/fncmp_snapshot.py --stale`.
-2. Pick jobs: `tools/swarm/select_jobs.py [MAXSIZE] [MAXFN] [MINSIZE] [SUFFIX]`
+2. Pick jobs: `tools/swarm/select_jobs.py [--tier free|paid] [MAXSIZE] [MAXFN] [MINSIZE] [SUFFIX]`
    writes `queue[SUFFIX].jsonl` in the data folder: one job per unit with
    source, listing up to MAXFN functions of at most MAXSIZE bytes that fncmp
    says differ or are missing. Functions that already match in fncmp are left
    out: naming their labels is a chore for `tools/backlog.py`'s group B, not
-   for a model.
+   for a model. The attempts log (`tools/attempts.py`) makes a ladder: a
+   `free` queue (the default) skips functions any model or Claude already
+   failed on, a `paid` queue skips those a paid model or Claude failed on,
+   and parked functions go to nobody.
 3. Start a runner as a systemd unit, not with `nohup`/`setsid` (stopping a
    Claude session killed every agent started that way):
    ```
@@ -35,6 +38,20 @@ logs; outside git, several GB).
    (`show.sh ID...` shows any). Land one with `tools/swarm/land.py ID`, or fix
    the patch by hand in main and run `land.py ID --as-is`.
 
+## Testing a model first
+
+Before a model gets real jobs, test it on functions we already matched:
+`tools/swarm/calibrate.py make MODEL [N]` writes a queue of N test jobs, each
+with one matched function's body emptied in the worker's copy (committed
+there, so the gate's base is the blanked unit). Run them with
+`fnswarm.py --queue queue_cal_<model>.jsonl --jobs '^cal_<model>_'`, then
+`calibrate.py report MODEL` counts how many it wrote back to a match. A test
+where the agent's session read the answer from git (`git show`, `git log -p`,
+`git diff` against older commits or main) is marked LOOKED and doesn't
+count. Test jobs never land and aren't logged as attempts. Give a model real
+jobs only when it matches a fair share cleanly and the gate rejected none of
+its patches for hacks.
+
 ## What the gate checks (`tools/swarm/gate.py`)
 
 1. Paths: only `src/UNIT.cpp`, `include/`, `symbols.txt` and the two notes
@@ -50,8 +67,11 @@ logs; outside git, several GB).
    them, before and after the change; no VERIFIED function may be lost.
 
 `land.py` repeats the build, `check_link` and `report_diff` checks on main,
-commits with an explicit path list, and refreshes the snapshots of the unit
-and of every unit that includes a changed header.
+logs the matched functions in `config/GNOE78/attempts.tsv`, commits with an
+explicit path list, and refreshes the snapshots of the unit and of every
+unit that includes a changed header. After a run, `tools/attempts.py
+import-swarm` logs the jobs' failures (nochange, rejected) too; a patch
+rejected in review gets `tools/attempts.py add FUNCTION MODEL rejected "WHY"`.
 
 ## Review checklist (what got rejected or fixed by hand)
 

@@ -16,6 +16,8 @@ from common import DATA as F, REPO  # noqa: E402
 from nulib import snapshot_path  # noqa: E402
 JID = sys.argv[1]
 msg_extra = sys.argv[sys.argv.index('--msg') + 1] if '--msg' in sys.argv else ''
+if JID.startswith('cal_'):
+    sys.exit('land: cal_ jobs are model tests (tools/swarm/calibrate.py); they never land')
 info = json.loads((F / 'out' / f'{JID}.json').read_text())
 patch = F / 'out' / f'{JID}.patch'
 UNIT = info['unit']
@@ -72,6 +74,15 @@ now = {m.group(1): m.group(2) for m in re.finditer(r'^\s+(\S+)\s+(VERIFIED|UNVER
 kept = [g for g in info['gained'] if now.get(g) == 'VERIFIED']
 if not kept:
     fail('no gained function verifies in main', paths)
+# log the matches in the attempts log (tools/attempts.py), in the same commit
+import datetime  # noqa: E402
+import attempts  # noqa: E402
+_acct = F / 'jobs' / JID / 'account'
+_who = _acct.read_text().split()[0].split('/')[-1] if _acct.exists() else 'muse-ember-1.1-free'
+attempts.append([{'function': g, 'unit': UNIT, 'who': _who, 'date': datetime.date.today().isoformat(),
+                  'result': 'matched', 'note': f'job:{JID} landed'} for g in kept])
+if 'config/GNOE78/attempts.tsv' not in paths:
+    paths.append('config/GNOE78/attempts.tsv')
 names = ', '.join(kept[:6]) + (f' and {len(kept) - 6} more' if len(kept) > 6 else '')
 acct = F / 'jobs' / JID / 'account'
 model = acct.read_text().split()[0].split('/')[-1].replace('-free', '') if acct.exists() else 'free model'
