@@ -2,6 +2,8 @@
 // targets (include/game/TUnk7F0A8010.h), kept in a fan around the player.
 
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk7F0A8010.h"
 #include "game/APlayerEntity.h"
 #include "game/ANTCharEntity.h"
