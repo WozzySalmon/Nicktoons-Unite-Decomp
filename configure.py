@@ -756,7 +756,7 @@ config.libs = [
             Object(NonMatching, "game/AProjectileAirBlast.cpp"),
             Object(NonMatching, "game/APropFleabossGenerator.cpp"),
             Object(NonMatching, "game/APropSeesaw.cpp"),
-            Object(NonMatching, "game/TUnk7F1F69B8.cpp"),
+            Object(Matching, "game/TUnk7F1F69B8.cpp"),
             Object(NonMatching, "game/TUnk7F1F6A24.cpp"),
             Object(NonMatching, "game/TUnk7F1F6C94.cpp"),
             Object(NonMatching, "game/TUnk7F1F6E64.cpp"),

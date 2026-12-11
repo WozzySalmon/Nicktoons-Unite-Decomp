@@ -21111,6 +21111,7 @@ Not fixed:
 - `~TUnk7F1F6A24` is inline in its header (it was repeated in three units'
   `.cpp` files): written after the templates in its own file, inlined into
   `~TUnk7F1F6C94`.
-- TUnk7F1F69B8 doesn't link: our compile writes the header's inline
-  `GetUnk0`/`GetUnk4` out of line in the file that holds the class's vtable,
-  the original doesn't (AWalkerShield likewise writes `IsActive`).
+- TUnk7F1F69B8 links once `GetUnk0`/`GetUnk4` (and AWalkerShield's
+  `IsActive`) are declared `TSTRIPPED` and defined inline after the class:
+  the file holding a class's vtable writes every inline member out, and the
+  original has no copies (docs/prodg_notes.md, `-fno-weak`).

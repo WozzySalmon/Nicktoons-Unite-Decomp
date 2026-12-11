@@ -13,8 +13,10 @@ class TUnk7F1F69B8 {
 public:
     TUnk7F1F69B8();
 
-    TFLOAT GetUnk0() const { return m_fUnk0; }
-    TFLOAT GetUnk4() const { return m_fUnk4; }
+    // TSTRIPPED: the copies written in the file with the vtable are dropped
+    // (the original has none).
+    TFLOAT GetUnk0() const TSTRIPPED;
+    TFLOAT GetUnk4() const TSTRIPPED;
 
     TFLOAT m_fUnk0; // 0x0
     TFLOAT m_fUnk4; // 0x4
@@ -23,6 +25,9 @@ public:
     virtual void Unk7F1F6ED4(TFLOAT a_fDelta) = 0; // slot 2: __pure_virtual in the base vtable
     virtual void Unk7F1F69DC(); // slot 3
 };
+
+inline TFLOAT TUnk7F1F69B8::GetUnk0() const { return m_fUnk0; }
+inline TFLOAT TUnk7F1F69B8::GetUnk4() const { return m_fUnk4; }
 
 class TUnk7F1F6E64 : public TUnk7F1F69B8 {
 public:

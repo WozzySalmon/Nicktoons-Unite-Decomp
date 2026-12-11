@@ -28,7 +28,7 @@ public:
     void Unk7F1F7B64();
     void Unk7F1F7BE0();
     // True while the shield is up (AWalker's death drops it).
-    TBOOL IsActive() const { return m_iUnk150 != 0; }
+    TBOOL IsActive() const TSTRIPPED; // inline below; no copy in the original
 
     TINT m_iUnk150;                  // 0x150
     TUnk7F022F6C *m_pAnimation154;   // 0x154
@@ -43,5 +43,7 @@ public:
     TINT m_iSound1B0;                // 0x1B0
     TUINT8 m_aUnk1B4[0xC];           // 0x1B4..0x1BF
 };
+
+inline TBOOL AWalkerShield::IsActive() const { return m_iUnk150 != 0; }
 
 #endif
