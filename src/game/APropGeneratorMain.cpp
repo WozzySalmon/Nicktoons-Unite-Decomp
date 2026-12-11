@@ -1,6 +1,5 @@
 // Unit 0x7F12C2EC-0x7F12F818 (was game/Unk7F12C2EC.cpp): APropGeneratorMain
 // (include/game/APropGeneratorMain.h).
-
 #include <new>
 // The original's .rodata has TRenderName's "[ERROR]" message and the two
 // TTextureFactory HAL names before this unit's strings.
@@ -32,10 +31,15 @@
 
 // Free function in AWeaponGhostFist's unit (game/AWeaponGhostFist.h).
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+
 extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+
 extern const TVector4 lbl_8012A6D0 __asm__("lbl_8012A6D0");
+
 extern TPString8 lbl_8019703C __asm__("lbl_8019703C");
 
 TDEFINE_CLASS(APropGeneratorMain, AWorldPropAnimated, 0x10000, 16);
@@ -132,6 +136,7 @@ APropGeneratorMain::~APropGeneratorMain()
         TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
     }
 }
+
 void APropGeneratorMain::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     TINT iLen;
@@ -494,6 +499,7 @@ void APropGeneratorMain::Unk7F12DC20()
         m_pModel1D4->Unk7F05BBDC(TMatrix44::IDENTITY);
     }
 }
+
 void APropGeneratorMain::Unk7F12E540() { Unk7F13F230(this); }
 
 TString8 APropGeneratorMain::Unk7F12E568(TINT a_iIndex) const
@@ -663,7 +669,7 @@ void APropGeneratorMain::Unk7F12F144(TFLOAT a_fDeltaTime)
     if (m_pModel1BC && m_pModel1C0) {
         m_fTimer1EC += a_fDeltaTime;
         if (!(m_fTimer1EC <= 0.05f)) {
-            TFLOAT fRand = pRandom->GetFloat();
+            TFLOAT fRand = pRandom->GetFloatRange(0.0f, 1.0f);
             TFLOAT f1 = fRand * 0.25f + 0.75f;
             TFLOAT f2 = (1.05f - 1.0f) * fRand + 1.0f;
             m_pModel1BC->Unk7F05C5A0(f1);
@@ -744,3 +750,4 @@ void APropGeneratorMain::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void 
     if (m_iState1E0 != 0)
         ANTWorldEntity::Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, TNULL);
 }
+

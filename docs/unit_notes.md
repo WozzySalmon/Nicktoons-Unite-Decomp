@@ -21010,3 +21010,10 @@ Not fixed:
   `TUnk7F1DF694`'s inline destructor gives a local vtable; the original uses
   the global one at 0x8009B488), Unk7F0A8010.
 - Unk7F13ED24: `toshi/TSkeleton.h` instead of `TRenderName.h` (the original has "[ERROR]..." before the code's `""`), range, order.
+
+## game/APropGeneratorMain (.rodata counted)
+
+- `Unk7F12F144` draws its flicker value with `GetFloatRange(0.0f, 1.0f)`:
+  the inline still pools 0.0f and 1.0f right after 0.05f, as the original
+  does, and the code is the same as with `GetFloat()`. `GetFloatMinMax(0.0f,
+  1.0f)` also fixes the pool but changes the code.
