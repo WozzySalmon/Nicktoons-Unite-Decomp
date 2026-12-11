@@ -1,6 +1,8 @@
 // Unit 0x7F1BE4D0-0x7F1C01DC: AAIPathFinder, the component that finds a
 // path for an AI character (OpenToshi's class of the same name).
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 
 #include "game/AAIPathFinder.h"
 #include "toshi/TMath.h"
@@ -12,11 +14,14 @@
 #include "toshi/T2GlobalAllocator.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+
 // The cache search's node range (.sdata2, defined at the end of the file so
 // that it is loaded rather than folded).
 extern const TFLOAT lbl_801981C4;
 
 TDEFINE_CLASS(AAIPathFinder, ANavigatingComponent, 0x10000, 16);
+
+const TFLOAT lbl_801981C4 = 4.0f;
 
 AAIPathFinder::AAIPathFinder()
     : ANTEntityComponent(), m_pProbe(TNULL), m_iUnk1C(0xFF), m_oNodes(&lbl_80197624, 0x10, 0x10)
@@ -25,12 +30,6 @@ AAIPathFinder::AAIPathFinder()
 
 AAIPathFinder::~AAIPathFinder()
 {
-}
-
-void AAIPathFinder::Unk8()
-{
-    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
-    m_pProbe = pEntity->FindComponent<AAIMoveProbe>();
 }
 
 TBOOL AAIPathFinder::Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TObject *a_pObstruction)
@@ -466,4 +465,15 @@ TBOOL AAIPathFinder::IsBlocked(TINT a_eProbeResult)
     }
 }
 
-const TFLOAT lbl_801981C4 = 4.0f;
+void AAIPathFinder::Unk8()
+{
+    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
+    m_pProbe = pEntity->FindComponent<AAIMoveProbe>();
+}
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT AAIPathFinder_StrippedConstant()
+{
+    return -1.0f;
+}

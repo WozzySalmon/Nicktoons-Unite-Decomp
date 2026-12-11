@@ -20935,3 +20935,14 @@ Not fixed:
 - The two stretch weights are a file-level `static const` table (in
   `.sdata2`): as a function-local static, ProDG also left an unused copy of
   its initialiser in `.rodata`, which the original doesn't have.
+
+## game/AAIPath (.rodata counted), game/AAIPathFinder (partly)
+
+- AAIPath: stand-ins for the original's `""` after "bad_alloc" and an
+  unread 0.0f, 1.0f pair before the vtable.
+- AAIPathFinder: `TRenderName.h`/`TTextureFactory.h` after `<new>`, original
+  order (one-piece splitunit), trailing -1.0f; `_vt.13AAIPathFinder` is 0x58
+  and is followed by a second copy of `_vt.t15T2DynamicVector1ZP7AAINode`
+  (0x80097F70). Still open: PathFindLocal_Imp, GetClosestReachableNode and
+  Unk7F1BFBC0 differ a lot; the original pools 4.0f, 0.0f at the start of
+  PathFindLocal_Imp (here they come with GetClosestReachableNode).

@@ -4,6 +4,11 @@
 
 #include "game/AAIPath.h"
 
+// Constants of functions the linker removed (TSTRIPPED): the original's
+// .rodata has an empty string after "bad_alloc" and an unread 0.0f, 1.0f
+// pair before the vtable.
+static TSTRIPPED const TCHAR *AAIPath_StrippedEmpty() { return ""; }
+
 TDEFINE_CLASS(AAIPath, ANTEntityComponent, 0x10000, 4);
 
 AAIPath::AAIPath() : ANTEntityComponent(), m_Path() {}
@@ -165,3 +170,8 @@ AAIWaypoint *AAIPath::OptimisePath(AAIWaypoint *a_pStartWaypoint)
 }
 
 AAIPath::OptimiseParams AAIPath::ms_oOptimiseParams = { 16.0f, 32.0f, 1.0f, 64 };
+
+static TSTRIPPED TFLOAT AAIPath_StrippedConstants(TBOOL a_bUnk)
+{
+    return a_bUnk ? 0.0f : 1.0f;
+}
