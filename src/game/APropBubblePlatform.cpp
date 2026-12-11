@@ -67,8 +67,8 @@ TINT TUnk7F14BA28::Unk7F14BB1C(const TCHAR *a_szFile)
 void TUnk7F14BA28::Unk7F14BBDC(TINT a_iId, TFLOAT *a_pfValue)
 {
     TUnk7F14BA28Entry oEntry;
-    oEntry.m_iId = a_iId;
     oEntry.m_fValue = *a_pfValue;
+    oEntry.m_iId = a_iId;
     m_oTable.Push(oEntry);
 }
 
