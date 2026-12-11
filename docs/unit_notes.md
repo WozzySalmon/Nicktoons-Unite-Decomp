@@ -20873,3 +20873,14 @@ Not fixed:
   for it after "AAIBehaviour".
 - The template pool's functions still come out in a different order (no
   constants, so the data is not affected).
+
+## game/ADoomsdayTrooper (.rodata counted)
+
+- Original order (one-piece splitunit); the trailing virtuals (Unk145 ...
+  Unk7F07FAB0) are `inline`, so they come after the static initialiser.
+- The old "BH" stand-in was wrong: "BH\0\0" in the original is 50.0f
+  (0x42480000), Unk7F082B5C's constant. Removed.
+- Unread constants of removed functions: 7, 6, 5, 4, 13.5, 0.01 after
+  Unk7F0D0744 (one stand-in), 10.0 before Unk7F0BECEC, and -1.0 at the end
+  (UnkStrippedMinusOne, now an ordinary function so it comes before the
+  vtables).

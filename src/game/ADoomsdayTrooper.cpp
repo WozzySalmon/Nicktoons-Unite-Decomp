@@ -1,7 +1,6 @@
 // Unit 0x7F0CDF68-0x7F0D1874: ADoomsdayTrooper, the Doomsday trooper enemy.
 // It owns a behaviour, a schedule, a shield and a missile/aim helper, and
 // switches between its pooled animation names on animation breakpoints.
-
 #include <new>
 // The original has TRenderName.h's message, TTextureFactory.h's two HAL
 // names and the three ribbon-particle names after its "bad_alloc".
@@ -44,72 +43,120 @@
 // .rodata: strings of inline functions the linker removed (as in AGhost.cpp).
 // These stand-ins give them.
 static TSTRIPPED const TCHAR *ADoomsdayTrooper_StrippedRibbon1() { return "ribbon_particles"; }
+
 static TSTRIPPED const TCHAR *ADoomsdayTrooper_StrippedRibbon2() { return "interp_ribbon_particles"; }
+
 static TSTRIPPED const TCHAR *ADoomsdayTrooper_StrippedRibbon3() { return "bone_ribbon_particles"; }
 
 // The pooled animation names, in the order of this unit's static initialiser.
 static TPString8Static s_strDoomsdayName __asm__("lbl_8012823C") = "doomsday";
+
 static TPString8Static s_strDoomsdayUWName __asm__("lbl_80128248") = "doomsdayuw";
+
 static TPString8Static s_strRecoil __asm__("lbl_80128254") = "recoil";
+
 static TPString8Static s_strSpin __asm__("lbl_80128260") = "spin";
+
 static TPString8Static s_strDeath __asm__("lbl_8012826C") = "death";
+
 static TPString8Static s_strRestart __asm__("lbl_80128278") = "restart";
+
 static TPString8Static s_strKnockDown __asm__("lbl_80128284") = "knockDown";
+
 static TPString8Static s_strKnockStand __asm__("lbl_80128290") = "knockStand";
+
 static TPString8Static s_strKnockBStart __asm__("lbl_8012829C") = "knockBStart";
+
 static TPString8Static s_strKnockDBHit __asm__("lbl_801282A8") = "knockDB_Hit";
+
 static TPString8Static s_strKnockDownBack __asm__("lbl_801282B4") = "knock_down_back";
+
 static TPString8Static s_strImpactStart __asm__("lbl_801282C0") = "ImpactStart";
+
 static TPString8Static s_strImpactEnd __asm__("lbl_801282CC") = "ImpactEnd";
+
 static TPString8Static s_strSoundImpact __asm__("lbl_801282D8") = "SoundImpact";
+
 static TPString8Static s_strTriggerFront __asm__("lbl_801282E4") = "TriggerFront";
+
 static TPString8Static s_strTriggerBack __asm__("lbl_801282F0") = "TriggerBack";
+
 static TPString8Static s_strTrigger __asm__("lbl_801282FC") = "Trigger";
+
 static TPString8Static s_strMissileAim __asm__("lbl_80128308") = "doomsday_missile_aim";
+
 static TPString8Static s_strMissileCharge __asm__("lbl_80128314") = "doomsday_missile_charge";
+
 static TPString8Static s_strMissileFire __asm__("lbl_80128320") = "doomsday_missile_fire";
+
 static TPString8Static s_strMissileEnd __asm__("lbl_8012832C") = "doomsday_missile_end";
+
 static TPString8Static s_strDashHold __asm__("lbl_80128338") = "dash_hold";
+
 static TPString8Static s_strDashCharge __asm__("lbl_80128344") = "dash_charge";
+
 static TPString8Static s_strDashSlowdown __asm__("lbl_80128350") = "dash_slowdown";
+
 static TPString8Static s_strDashBrake __asm__("lbl_8012835C") = "dash_brake";
+
 static TPString8Static s_strDoomsdayDash __asm__("lbl_80128368") = "doomsday_dash";
+
 static TPString8Static s_strBlockStart __asm__("lbl_80128374") = "doomsday_blockstart";
+
 static TPString8Static s_strBlockLoop __asm__("lbl_80128380") = "doomsday_blockloop";
+
 static TPString8Static s_strBlockEnd __asm__("lbl_8012838C") = "doomsday_blockend";
+
 static TPString8Static s_strStunned __asm__("lbl_80128398") = "stunned";
+
 static TPString8Static s_strStunnedAwaken __asm__("lbl_801283A4") = "stunnedAwaken";
+
 static TPString8Static s_strStunnedFlinch __asm__("lbl_801283B0") = "stunnedFlinch";
+
 static TPString8Static s_strIdle __asm__("lbl_801283BC") = "idle_lp";
 
 // Entry points in units that are still the original's code, named by address.
 void Unk7F05F410(void *a_pUnk, void *a_pModel) __asm__("Unk7F05F410__12TUnk7F05EF50P14AModelInstance");
+
 void *Unk7F05F25C(void *a_pUnk, const TString8 &a_rName) __asm__("Unk7F05F25C__12TUnk7F05EF50RC8TString8");
+
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
+
 TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
+
 TFLOAT Unk7F312088(TFLOAT a_fUnk) __asm__("fn_7F312088");
+
 ANTWorldEntity *Unk7F0C13B8(void *a_pUnk, TINT a_iUnk) __asm__("Unk7F0C13B8__15AEnemyBehaviouri"); // AEnemyBehaviour::Unk7F0C13B8
 
 extern void *lbl_801958A0 __asm__("lbl_801958A0");
+
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+
 extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+
 extern TPString8 lbl_80196F1C __asm__("lbl_80196F1C");
+
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
+
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+
 extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
+
 extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
+
 extern TFLOAT lbl_801973B4 __asm__("lbl_801973B4");
+
 extern TINT lbl_801973B8 __asm__("lbl_801973B8");
+
 extern TFLOAT lbl_801973BC __asm__("lbl_801973BC");
+
 extern TINT lbl_801973C0 __asm__("lbl_801973C0");
 
 TDEFINE_CLASS(ADoomsdayTrooper, AEnemy, 0x10000, 16);
 
-inline const TCHAR *ADoomsdayTrooper::UnkStrippedBH() { return "BH"; }
 inline const TCHAR *ADoomsdayTrooper::UnkStrippedEmpty() { return ""; }
-inline TFLOAT ADoomsdayTrooper::UnkStrippedMinusOne() { return -1.0f; }
 
 ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     : AEnemy((a_iUnk == 0 ? s_strDoomsdayName : s_strDoomsdayUWName).m_oString),
@@ -250,13 +297,6 @@ void ADoomsdayTrooper::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_oShield.Unk7F082B5C(a_fDeltaTime);
 }
 
-void ADoomsdayTrooper::Unk7F083414(void *a_pUnk, TINT a_iCount)
-{
-    AEnemy::Unk7F083414(a_pUnk, a_iCount);
-    if (m_oShield.Unk7F1ED4DC())
-        m_oShield.Unk7F083C50();
-}
-
 void ADoomsdayTrooper::Unk7F0BF248()
 {
     m_fUnk444 = 0.0f;
@@ -326,6 +366,44 @@ void ADoomsdayTrooper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     } else {
         AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
     }
+}
+
+void ADoomsdayTrooper::Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+{
+    // Once the 0x440 counter is past 1, an entity whose behaviour range
+    // (slot 25) contains its distance from this trooper (behaviour slot 54),
+    // and which is no farther than this trooper's slot-60 range, sends the
+    // schedule to state 0x1F.
+    if (m_oUnk43C.m_iCount > 1) {
+        TFLOAT fMin;
+        TFLOAT fMax;
+        a_pEntity->m_oComponents.m_pBehaviour->Unk7F1B7F64(&fMin, &fMax);
+        TFLOAT fDistance = static_cast<AEnemyBehaviour *>(m_pUnk170)->Unk7F0C18F8(a_pEntity);
+        if (fMin * fMin > fDistance || fDistance > fMax * fMax)
+            return;
+        TFLOAT fA;
+        TFLOAT fRange;
+        TFLOAT fB;
+        static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))
+            ->Unk7F0C227C(&fA, &fRange, &fB, 9);
+        if (fDistance > fRange * fRange)
+            return;
+        FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(0x1F);
+    }
+}
+
+void ADoomsdayTrooper::Unk7F07E24C()
+{
+    // Slot 99: marks 0x5F4; with 0x2B4 set it enters state 3, otherwise the
+    // schedule goes to 0x17 (slot 158 returns 1) or 0x1E.
+    m_iUnk5F4 = 1;
+    ANTCharEntity *pChar = this;
+    if (pChar->m_iUnk2B4 == 1)
+        Unk7F084810(3, -1.0f);
+    else if (Unk7F0C0840() == 1)
+        FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(0x17);
+    else
+        FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(0x1E);
 }
 
 void ADoomsdayTrooper::Unk7F0CF304(TINT a_iUnk)
@@ -687,6 +765,21 @@ void ADoomsdayTrooper::Unk7F0D0744(TFLOAT a_fDeltaTime)
         static_cast<AParticleSystemGeneric *>(m_pUnk424)->m_vPosition = vTip;
 }
 
+// The original has six constants here that no code reads (7, 6, 5, 4, 13.5
+// and 0.01): those of a function the linker removed (TSTRIPPED). This
+// stand-in gives them, in that order.
+static TSTRIPPED TFLOAT ADoomsdayTrooper_StrippedConstants(TINT a_iIndex)
+{
+    switch (a_iIndex) {
+    case 0: return 7.0f;
+    case 1: return 6.0f;
+    case 2: return 5.0f;
+    case 3: return 4.0f;
+    case 4: return 13.5f;
+    }
+    return 0.01f;
+}
+
 void ADoomsdayTrooper::Unk7F0D09E0()
 {
     if (m_pUnk424 != 0) {
@@ -698,6 +791,13 @@ void ADoomsdayTrooper::Unk7F0D09E0()
         m_pModel428 = TNULL;
         Unk7F05F410(lbl_801958A0, pOld);
     }
+}
+
+void ADoomsdayTrooper::Unk7F083414(void *a_pUnk, TINT a_iCount)
+{
+    AEnemy::Unk7F083414(a_pUnk, a_iCount);
+    if (m_oShield.Unk7F1ED4DC())
+        m_oShield.Unk7F083C50();
 }
 
 TBOOL ADoomsdayTrooper::Unk7F0D0ADC()
@@ -738,6 +838,21 @@ TINT ADoomsdayTrooper::Unk7F0D0C68()
     return iRet;
 }
 
+void ADoomsdayTrooper::Unk7F086BE8(TVector4 &a_rOut)
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    // Near miss (15 of 77): the original's frame has 16 more bytes below
+    // the matrix (a leading unused TVector4 gives that layout).
+    TMatrix44 mBone;
+    {
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C25C(m_iUnk5FC, mBone);
+    }
+    a_rOut = mBone.GetTranslation();
+    a_rOut.Substract(m_vTranslation);
+    a_rOut.y = 0.0f;
+}
+
 TBOOL ADoomsdayTrooper::Unk7F0BDF80(TINT a_iKind)
 {
     TBOOL bResult = AEnemy::Unk7F0BDF80(a_iKind);
@@ -766,44 +881,6 @@ TINT ADoomsdayTrooper::Unk7F0D0E44()
     case 8: return g_pUnk80195AFC->m_pUnk0[1];
     case 9: return g_pUnk80195AFC->m_pUnk0[3];
     default: return 0xA;
-    }
-}
-
-void ADoomsdayTrooper::Unk7F07E24C()
-{
-    // Slot 99: marks 0x5F4; with 0x2B4 set it enters state 3, otherwise the
-    // schedule goes to 0x17 (slot 158 returns 1) or 0x1E.
-    m_iUnk5F4 = 1;
-    ANTCharEntity *pChar = this;
-    if (pChar->m_iUnk2B4 == 1)
-        Unk7F084810(3, -1.0f);
-    else if (Unk7F0C0840() == 1)
-        FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(0x17);
-    else
-        FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(0x1E);
-}
-
-void ADoomsdayTrooper::Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk)
-{
-    // Once the 0x440 counter is past 1, an entity whose behaviour range
-    // (slot 25) contains its distance from this trooper (behaviour slot 54),
-    // and which is no farther than this trooper's slot-60 range, sends the
-    // schedule to state 0x1F.
-    if (m_oUnk43C.m_iCount > 1) {
-        TFLOAT fMin;
-        TFLOAT fMax;
-        a_pEntity->m_oComponents.m_pBehaviour->Unk7F1B7F64(&fMin, &fMax);
-        TFLOAT fDistance = static_cast<AEnemyBehaviour *>(m_pUnk170)->Unk7F0C18F8(a_pEntity);
-        if (fMin * fMin > fDistance || fDistance > fMax * fMax)
-            return;
-        TFLOAT fA;
-        TFLOAT fRange;
-        TFLOAT fB;
-        static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))
-            ->Unk7F0C227C(&fA, &fRange, &fB, 9);
-        if (fDistance > fRange * fRange)
-            return;
-        FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(0x1F);
     }
 }
 
@@ -850,21 +927,6 @@ void ADoomsdayTrooper::Unk7F0D10E0(TINT a_iUnk)
     }
 }
 
-void ADoomsdayTrooper::Unk7F086BE8(TVector4 &a_rOut)
-{
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    // Near miss (15 of 77): the original's frame has 16 more bytes below
-    // the matrix (a leading unused TVector4 gives that layout).
-    TMatrix44 mBone;
-    {
-        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iUnk5FC, mBone);
-    }
-    a_rOut = mBone.GetTranslation();
-    a_rOut.Substract(m_vTranslation);
-    a_rOut.y = 0.0f;
-}
-
 void ADoomsdayTrooper::Unk7F084718()
 {
     if (Unk7F0D0C60() != 0) {
@@ -874,11 +936,17 @@ void ADoomsdayTrooper::Unk7F084718()
     AEnemy::Unk7F084718();
 }
 
+// An unread 10.0f, from another function the linker removed.
+static TSTRIPPED TFLOAT ADoomsdayTrooper_StrippedConstant10() { return 10.0f; }
+
 void ADoomsdayTrooper::Unk7F0BECEC()
 {
     AEnemy::Unk7F0BECEC();
     m_fUnk444 = 0.0f;
 }
+
+// The last function constant, -1.0f, is read by no code either.
+TFLOAT ADoomsdayTrooper::UnkStrippedMinusOne() { return -1.0f; }
 
 TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<AModelInstance> *a_pRef)
 {
@@ -887,16 +955,21 @@ TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<AModelInstance> *a_pRef)
 
 // The original's inline virtual functions, after the static initialiser, in
 // the order in which its compiler emitted them.
-TINT ADoomsdayTrooper::Unk145() { return 6; }
-TFLOAT ADoomsdayTrooper::Unk7F080494() { return -1.0f; }
-TBOOL ADoomsdayTrooper::Unk7F080464() { return Unk7F0C0840() ^ 1; }
-TBOOL ADoomsdayTrooper::Unk7F08046C() { return Unk7F0C0840() ^ 1; }
-TINT ADoomsdayTrooper::Unk7F0D17D0() { return 0; }
-TFLOAT ADoomsdayTrooper::Unk7F084634() { return 0.5f; }
-TFLOAT ADoomsdayTrooper::Unk7F07FAB0()
+inline TINT ADoomsdayTrooper::Unk145() { return 6; }
+
+inline TFLOAT ADoomsdayTrooper::Unk7F080494() { return -1.0f; }
+
+inline TBOOL ADoomsdayTrooper::Unk7F080464() { return Unk7F0C0840() ^ 1; }
+
+inline TBOOL ADoomsdayTrooper::Unk7F08046C() { return Unk7F0C0840() ^ 1; }
+
+inline TINT ADoomsdayTrooper::Unk7F0D17D0() { return 0; }
+
+inline TFLOAT ADoomsdayTrooper::Unk7F084634() { return 0.5f; }
+
+inline TFLOAT ADoomsdayTrooper::Unk7F07FAB0()
 {
     if (m_fUnk44C == 0.0f)
         return ANTCharEntity::Unk7F07FAB0();
     return m_fUnk44C;
 }
-

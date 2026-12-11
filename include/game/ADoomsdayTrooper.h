@@ -61,7 +61,6 @@ public:
 
     // Stand-ins for inline members removed by the original linker; their
     // strings and constant stay in this unit's .rodata.
-    static TSTRIPPED const TCHAR *UnkStrippedBH();
     static TSTRIPPED const TCHAR *UnkStrippedEmpty();
     static TSTRIPPED TFLOAT UnkStrippedMinusOne();
 
