@@ -20992,3 +20992,9 @@ Not fixed:
   the map's explicit specialisations are declared at the top and defined
   after them, in the original's order. `.rodata` matches; UnloadAllLibraries
   and UnloadLibrary still differ as before.
+
+## game/TUnk7F20EFA4 (.rodata counted)
+
+- Header strings and original order; `Unk7F2103A4` places the text at half
+  the box height (`fHeight * 0.5f`, the original's constant; it was 0.1f).
+  The function is still 16 instructions off (register choice).
