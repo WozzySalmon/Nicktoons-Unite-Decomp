@@ -1534,3 +1534,4 @@ AddDefinitionBlock__15PPropertyReaderGt4TRef1Z14PPropertyBlock	toshi/PPropertyRe
 __17APropInteractableii	game/Unk7F1617F0	7F161898	claude	2026-12-11	nochange	2 off: first SetFlag's set branch addresses 464(r31) (original 0(r3)); reference/pointer/direct access and SetFlag body forms
 Tick__12TUnk7F1D08E0f	game/Unk7F1D08E0	7F1D17E4	claude	2026-12-11	matched	pool order: const TFLOAT locals (0.9 at the top, 0.0 before the C4 test) give the original's slots with the same code
 ProcessCommand__12TUnk7F1D08E0iPCQ215TInputInterface10InputEvent	game/Unk7F1D08E0	7F1D2164	claude	2026-12-11	matched	pool order: const TFLOAT fDelay = 0.5f at the top of case 0xA
+Unk7F244548__15GCSaveLoadStatePCUsiiiiii	game/GCSaveLoadState	7F244548	claude	2026-12-11	nochange	pool 150,0,10: const 0.0f local after GetDimensions gives 0,150,10; after the new gives 150,10,0; precomputed menu width changes code
