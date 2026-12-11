@@ -67,7 +67,6 @@ private:
     void OnReachedGoal();
     TBOOL AttemptSteer(TFLOAT a_fDeltaTime);
     void CheckProgress();
-    TFLOAT UnkStripped1(TFLOAT a_fValue) TSTRIPPED;
 
     STATE m_eState;                    // 0x18
     AAIWaypoint *m_pCurrentWaypoint;    // 0x1C
@@ -91,13 +90,5 @@ private:
     TFLOAT m_fStuckTime;                // 0x100
     TUINT8 m_aUnk104[0xC];              // 0x104..0x10F
 };
-
-// The original linker removed this inline member but kept its constants.
-inline TFLOAT AAINavigator::UnkStripped1(TFLOAT a_fValue)
-{
-    if (a_fValue > 0.0f)
-        return a_fValue;
-    return -1.0f;
-}
 
 #endif

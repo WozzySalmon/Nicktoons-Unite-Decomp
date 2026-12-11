@@ -20891,3 +20891,12 @@ Not fixed:
 - The save slot entry (`TUnk7F211DF8`) is now declared before
   `TUnk7F2132F0` in include/game/TUnk7F2132F0.h, so its vtable comes second
   (0x800A47B0), as in the original; both vtables named.
+
+## game/AAINavigator (.rodata counted)
+
+- `toshi/TRenderName.h` and `toshi/TTextureFactory.h` after `<new>`.
+- The header's stand-in `UnkStripped1` (0.0f, -1.0f after the static
+  initialiser in every includer) is gone; a -1.0f stand-in at the end of the
+  .cpp gives the original's unread constant before the vtable.
+- The four console variables are whole 0xC objects in symbols.txt (dtk had
+  split each at +4, where the code reads it).

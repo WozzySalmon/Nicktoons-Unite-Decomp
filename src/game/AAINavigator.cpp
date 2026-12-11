@@ -2,6 +2,8 @@
 // (include/game/AAINavigator.h).
 
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/AAINavigator.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AAIBehaviour.h"
@@ -438,3 +440,10 @@ template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::InsertBefore(
 template TUINT T2DList<AAIWaypoint>::Size() const;
 
 const TFLOAT lbl_801981C8 = 16.0f;
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT AAINavigator_StrippedConstant()
+{
+    return -1.0f;
+}
