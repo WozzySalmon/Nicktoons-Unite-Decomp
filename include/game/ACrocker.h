@@ -140,6 +140,11 @@ public:
     TUnk7F110AD4 *m_pUnk67C;               // 0x67C: the waypoint chooser
     TINT m_iUnk680;                        // 0x680: sound
     TUINT8 m_aUnk684[0xC];                 // 0x684..0x68F
+
+    // Stand-ins for inline functions the linker removed (defined in
+    // ACrocker.cpp): their 0.9f and 0.5f end the original's .rodata.
+    TFLOAT UnkStrippedConstant1() TSTRIPPED;
+    TFLOAT UnkStrippedConstant2() TSTRIPPED;
 };
 
 // The time limit of the stage-1 pattern: 11.5 at stage 2, else 8.5 (defined

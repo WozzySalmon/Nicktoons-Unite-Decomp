@@ -20785,17 +20785,18 @@ Not fixed:
   they no longer land in ABob; ADoomsdayTrooper gets its own ribbon stand-ins
   (as AGhost has).
 
-## game/ACrocker (order fixed, .rodata open)
+## game/ACrocker (.rodata matches)
 
 - Definitions are in original order (one-piece `tools/splitunit.py`).
-- `.rodata` can't match until the boss state's vtable is real data:
-  `g_aCrockerStateVtable` (0x80070350, 31 slots) is the vtable of a class
-  derived from AFadeTransitionState (slot 3 the destructor Unk7F110F00, 15
-  Unk7F111010 = OnUpdate, 16 Unk7F110FB0 = OnInsertion, 28 Unk7F110F30, 29
-  Unk7F110F54; the rest AFadeTransitionState's/AGameState's), written here as
-  free functions over a `TINT[31]`. Also open: the trailing -1.0f, the
-  deferred order of Unk145 and TUnk80070460::Unk7F110CF4, "ACrocker" and the
-  0.9f/0.5f at the end.
+- The cut-scene state is a real class, `TUnk7F110EBC : AFadeTransitionState`
+  (include/game/TUnk7F110914.h): constructor, destructor, OnUpdate,
+  OnInsertion, Unk28, Unk29 all verify; its vtable is `_vt.12TUnk7F110EBC`
+  (was the `g_aCrockerStateVtable` stand-in). It is defined after
+  TUnk7F110C64 so its vtable comes first.
+- `ACrocker::ms_oClass` is defined before the TPString8Statics ("ACrocker"
+  is the first static-initialiser string); a trailing -1.0f stand-in, and
+  two inline `TSTRIPPED` members for the 0.9f/0.5f at the very end.
+- Still open: the deferred order of Unk145 and TUnk80070460::Unk7F110CF4.
 
 ## game/AVlad (.rodata counted)
 

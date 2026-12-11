@@ -1,6 +1,7 @@
 #ifndef GAME_TUNK7F110914_H
 #define GAME_TUNK7F110914_H
 
+#include "game/AFadeTransitionState.h"
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 
@@ -61,16 +62,6 @@ public:
     TUnk7F111074 m_oUnk8;           // 0x8: the indices
 };
 
-// The small cut-scene state built at fn_7F110EBC. fn_7F110F00 calls
-// AFadeTransitionState's destructor on it, so it probably derives from
-// AFadeTransitionState.
-class TUnk7F110EBC {
-public:
-    void *m_pUnk0;                  // 0x0: vtable pointer
-    TUINT8 m_aUnk4[0x60];           // 0x4..0x63
-    ACrocker *m_pUnk64;             // 0x64
-};
-
 // The strafe-point test built at fn_7F110C64 (vtable lbl_80070448).
 class TUnk7F110C64 : public TUnk7F110B68Node {
 public:
@@ -83,6 +74,21 @@ public:
     TVector4 m_vUnk10;
     TVector4 m_vUnk20;
     TVector4 m_vUnk30;
+};
+
+// The small cut-scene state built at fn_7F110EBC: an AFadeTransitionState
+// that keeps the boss (no TClass of its own: its vtable at 0x80070350 has
+// the base's GetClass).
+class TUnk7F110EBC : public AFadeTransitionState {
+public:
+    TUnk7F110EBC(ACrocker *a_pBoss);
+    virtual ~TUnk7F110EBC();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void Unk28();
+    virtual void Unk29();
+
+    ACrocker *m_pUnk64; // 0x64
 };
 
 #endif

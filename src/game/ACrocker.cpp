@@ -55,17 +55,11 @@
 // Functions of other units that the code calls but whose class is not known.
 class TUnk7F01C4FC;
 
-void Unk7F1C79A4() __asm__("__20AFadeTransitionState");
-
-void Unk7F1C7C14() __asm__("fn_7F1C7C14");
-
-// AFadeTransitionState's destructor, called with the delete flag by the
-// crocker state's.
-void AFadeTransitionStateDtor(void *a_pState, TINT a_iFlag) __asm__("_._20AFadeTransitionState");
-
-TINT Unk7F1C7A24() __asm__("fn_7F1C7A24");
-
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
+
+TClass ACrocker::ms_oClass("ACrocker", &AEnemyBoss::ms_oClass, ACrocker::CreateTObject,
+                           ACrocker::CreateTObjectInPlace, ACrocker::InitialiseClass,
+                           ACrocker::DeinitialiseClass, 0x10000, sizeof(ACrocker), 16);
 
 // The pooled animation and locator names, in the order of the static
 // initialiser (all are TPString8Statics in .bss).
@@ -186,10 +180,8 @@ extern TPString8 lbl_80196EE4 __asm__("lbl_80196EE4");
 
 extern TUnk80195960 *lbl_80195960 __asm__("lbl_80195960");
 
-TINT g_aCrockerStateVtable[31];
 
 void Unk7F110914(TUnk7F110914 *a_pRecord, const TCHAR *a_szName);
-TUnk7F110EBC *Unk7F110EBC(TUnk7F110EBC *a_pState, ACrocker *a_pBoss);
 void Unk7F110B1C(TUnk7F110AD4 *a_pRecord, TUnk7F110B68Node *a_pValue);
 TBOOL Unk7F110B68(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut);
 
@@ -219,10 +211,6 @@ TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
 
 // AProjectileCrockerPowerDrain::Unk7F16F818 (sets the missile's velocity).
 void Unk7F16F818(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("Unk7F16F818__28AProjectileCrockerPowerDrainRC8TVector4");
-
-TClass ACrocker::ms_oClass("ACrocker", &AEnemyBoss::ms_oClass, ACrocker::CreateTObject,
-                           ACrocker::CreateTObjectInPlace, ACrocker::InitialiseClass,
-                           ACrocker::DeinitialiseClass, 0x10000, sizeof(ACrocker), 16);
 
 TClass *ACrocker::GetClass() const { return &ms_oClass; }
 
@@ -1038,7 +1026,7 @@ void ACrocker::Unk7F10E594()
     case 0:
     case 1:
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(
-            Unk7F110EBC((TUnk7F110EBC *)TMalloc(sizeof(TUnk7F110EBC), TNULL, TNULL, -1), this));
+            new TUnk7F110EBC(this));
         break;
     case 2:
         if (m_iUnk638 == 0) {
@@ -1655,47 +1643,38 @@ TBOOL TUnk7F110C64::Unk7F110CF4(const TVector4 &a_rcPosition)
 
 // ---- the state that plays the stage's cut scene --------------------------
 
-TUnk7F110EBC *Unk7F110EBC(TUnk7F110EBC *a_pState, ACrocker *a_pBoss)
+TUnk7F110EBC::TUnk7F110EBC(ACrocker *a_pBoss)
 {
-    Unk7F1C79A4();
-    a_pState->m_pUnk0 = (void *)g_aCrockerStateVtable;
-    a_pState->m_pUnk64 = a_pBoss;
-    return a_pState;
+    m_pUnk64 = a_pBoss;
 }
 
-// The state's destructor: restores its vtable and passes the delete flag on
-// to AFadeTransitionState's.
-void Unk7F110F00(TUnk7F110EBC *a_pState, TINT a_iFlag)
+TUnk7F110EBC::~TUnk7F110EBC() {}
+
+void TUnk7F110EBC::Unk28()
 {
-    a_pState->m_pUnk0 = (void *)g_aCrockerStateVtable;
-    AFadeTransitionStateDtor(a_pState, a_iFlag);
+    Unk7F11051C(m_pUnk64);
 }
 
-void Unk7F110F30(TUnk7F110EBC *a_pState)
-{
-    Unk7F11051C(a_pState->m_pUnk64);
-}
-
-void Unk7F110F54()
+void TUnk7F110EBC::Unk29()
 {
     for (TINT i = 0; i < 4; ++i)
         TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(TUnk80195D14::ms_pSingleton->GetPlayer(i));
 }
 
-void Unk7F110FB0()
+void TUnk7F110EBC::OnInsertion()
 {
     TINT i = 0;
-    Unk7F1C7C14();
+    AFadeTransitionState::OnInsertion();
     for (; i < 4; ++i)
         TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(TUnk80195D14::ms_pSingleton->GetPlayer(i));
 }
 
-TINT Unk7F111010(TFLOAT a_fDeltaTime)
+TBOOL TUnk7F110EBC::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    TINT iResult = Unk7F1C7A24();
+    TBOOL bResult = AFadeTransitionState::OnUpdate(a_fDeltaTime);
     g_oTheApp.m_pUnk30->Unk7F21F4C8(a_fDeltaTime);
     TUnk7F1FE320::ms_pSingleton->Unk7F1FE4A4(a_fDeltaTime);
-    return iResult;
+    return bResult;
 }
 
 TUnk7F111074::TUnk7F111074() { SetCount(0); }
@@ -1718,3 +1697,16 @@ void Unk7F1110C0(TUnk7F111074 *a_pList, TINT a_iIndex)
 }
 
 inline TINT ACrocker::Unk145() { return 0x18; }
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT ACrocker_StrippedConstant()
+{
+    return -1.0f;
+}
+
+// 0.9f and 0.5f end the original's .rodata, after the static initialiser's
+// strings: constants of inline functions the linker removed (written out
+// with the class's vtable; TSTRIPPED drops the code).
+inline TFLOAT ACrocker::UnkStrippedConstant1() { return 0.9f; }
+inline TFLOAT ACrocker::UnkStrippedConstant2() { return 0.5f; }
