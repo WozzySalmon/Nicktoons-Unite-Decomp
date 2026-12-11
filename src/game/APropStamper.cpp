@@ -1,5 +1,6 @@
 // Unit 0x7F138780-0x7F139F50: APropStamper (constructor, setup, sound, collision, stamper logic).
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk7F068444.h"
 #include "game/APropStamper.h"
 #include "game/TUnk7F069E78.h"
@@ -24,8 +25,6 @@
 #include "toshi/TTransformObject.h"
 
 TDEFINE_CLASS(APropStamper, AWorldPropAnimated, 0x10000, 16);
-
-const char *g_aStamperTypeNames[2] = { "constant_stamping", "trigger_stamping" };
 
 extern T2GlobalAllocator lbl_80197624;
 extern TPString8 lbl_80196E58;
@@ -165,6 +164,8 @@ void APropStamper::Unk7F138FF8()
     }
 }
 
+const char *g_aStamperTypeNames[2] = { "constant_stamping", "trigger_stamping" };
+
 TINT APropStamper::Unk7F139284(const char *a_pName)
 {
     for (TINT i = 0; i < 2; i++) {
@@ -284,8 +285,8 @@ void APropStamper::Unk7F139444()
     query.m_pUnk3C = 0;
     query.m_iUnk40 = 0;
     query.m_iUnk44 = 0;
-    query.m_fUnk48 = 0.5f;
-    query.m_fUnk4C = 0.5f;
+    query.m_fUnk48 = -1.0f;
+    query.m_fUnk4C = -1.0f;
     query.m_vUnk50 = TVector4::VEC_ZERO;
     query.m_vUnk10 = spD8;
     query.m_vUnk20 = spE8;
@@ -391,3 +392,6 @@ T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::T
     m_iNumElements--;
     return Iterator(iIndex, this);
 }
+
+// A stripped function's constant (-1.0) after Unk7F139444's.
+static TSTRIPPED TFLOAT APropStamper_StrippedMinusOne() { return -1.0f; }
