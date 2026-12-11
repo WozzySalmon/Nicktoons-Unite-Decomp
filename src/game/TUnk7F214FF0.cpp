@@ -1,5 +1,7 @@
 // Unit 0x7F214FF0-0x7F215A70: TUnk7F214FF0.
 #include <new>
+#include "game/TUnk7F20EFA4.h"
+#include "toshi/TSkeleton.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 #include "toshi/TColor.h"
@@ -20,7 +22,6 @@
 #include "game/TUnk7F204E20.h"
 #include "game/TUnk7F20E668.h"
 #include "game/TUnk7F203B2C.h"
-#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F2034D0.h"
 #include "game/TUnk7F20BF94.h"
 #include "game/ARandom.h"
@@ -60,6 +61,33 @@ TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
 void Unk7F2156A0(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
 
+// ---- TUnk7F214FF0: the menu's text box ----
+
+TUnk7F214FF0::TUnk7F214FF0()
+    : m_pFont(TNULL)
+{
+    m_fUnkD0 = 0.0f;
+    m_fUnkE0 = 0.5f;
+    m_fUnkE4 = 0.75f;
+    m_iUnkCC = 0;
+    m_pwszCopy = TNULL;
+    m_iUnkD8 = 0;
+    m_iUnkE8 = 0;
+}
+
+TUnk7F214FF0::~TUnk7F214FF0()
+{
+    m_pFrame->RemoveFromParent();
+    if (m_pFrame)
+        delete m_pFrame;
+    for (TINT i = 0; i < 2; i++) {
+        m_apKnob[i]->RemoveFromParent();
+        if (m_apKnob[i])
+            delete m_apKnob[i];
+    }
+    TFree(m_pwszCopy);
+}
+
 void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fMargin,
                            TFLOAT a_fScale, TFLOAT a_fScaleSelected)
 {
@@ -75,11 +103,11 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOA
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_fUnk54 = m_fUnkE0;
     TFLOAT fZero = 0.0f;
+    TFLOAT fOne = 1.0f;
     m_pFrame = new TUnk7F037D6C(3, 0.05f);
     TUnk7F2AECAC *pEntry = Unk7F2AECAC("zap1");
     m_pFrame->Unk7F037E50((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     TFLOAT *pfTransform = &m_pFrame->m_oTransform.m_aVectors[0].x;
-    TFLOAT fOne = 1.0f;
     TFLOAT fScale = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk194;
     T2GUITransform oScale;
     oScale.m_aVectors[0].x = fOne;
@@ -106,33 +134,6 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOA
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     m_pFrame->SetDimensions(m_fUnkDC, fHeight);
-}
-
-// ---- TUnk7F214FF0: the menu's text box ----
-
-TUnk7F214FF0::TUnk7F214FF0()
-    : m_pFont(TNULL)
-{
-    m_fUnkD0 = 0.0f;
-    m_fUnkE0 = 0.5f;
-    m_fUnkE4 = 0.75f;
-    m_iUnkCC = 0;
-    m_pwszCopy = TNULL;
-    m_iUnkD8 = 0;
-    m_iUnkE8 = 0;
-}
-
-TUnk7F214FF0::~TUnk7F214FF0()
-{
-    m_pFrame->RemoveFromParent();
-    if (m_pFrame)
-        delete m_pFrame;
-    for (TINT i = 0; i < 2; i++) {
-        m_apKnob[i]->RemoveFromParent();
-        if (m_apKnob[i])
-            delete m_apKnob[i];
-    }
-    TFree(m_pwszCopy);
 }
 
 void TUnk7F214FF0::Unk11()
