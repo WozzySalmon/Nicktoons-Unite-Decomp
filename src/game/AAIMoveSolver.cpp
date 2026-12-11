@@ -160,6 +160,16 @@ void AAIMoveSolver::NormaliseContraints(ConstraintList &a_rConstraints)
     }
 }
 
+// Stands in for a function the original linker stripped: its constants (0.0f,
+// the int-to-float double and the degrees-to-radians factor) sit here in the
+// original's .rodata.
+static TSTRIPPED TFLOAT AAIMoveSolver_StrippedYawToRadians(TINT a_iYaw)
+{
+    if (a_iYaw < 0)
+        return 0.0f;
+    return TFLOAT(a_iYaw) * 0.017453294f;
+}
+
 TINT AAIMoveSolver::DirectionToYaw(const TVector4 &a_rcDirection)
 {
     TINT iYaw = TMath::Round(TMath::AngleBetweenXZ(TVector4::VEC_POSZ, a_rcDirection) * 57.295776f);
