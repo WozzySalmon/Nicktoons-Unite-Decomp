@@ -219,3 +219,6 @@ void APropTramp::Unk7F082B04(const TVector4 &a_rcColour)
     ANTWorldEntity::Unk7F082B04(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }
+
+// Stand-in for the constant of a function stripped from the retail build.
+static TSTRIPPED TFLOAT APropTramp_StrippedMinusOne() { return -1.0f; }
