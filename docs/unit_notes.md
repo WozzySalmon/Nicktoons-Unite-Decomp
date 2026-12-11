@@ -20803,3 +20803,13 @@ Not fixed:
   `.rodata` range); vtables named (`_vt.5AVlad`, `.12TUnk7F13ED24`,
   `.7TObject`) and the second copy of `_vt.t15T2DynamicVector1ZP13ANTCharEntity`
   at 0x8006A468; -1.0f and 0.0f stand-ins at the end.
+
+## game/APhaseSoldier, game/Unk7F135708 (.rodata counted)
+
+- APhaseSoldier: original order (one-piece splitunit, which gave the range),
+  `TTextureFactory.h` after `TRenderName.h`, the target table is an external
+  const before the functions (lbl_8006906C), trailing -1.0f stand-in.
+- Unk7F135708 (APropShieldGenerator): `TTextureFactory.h` after its own
+  header and a trailing -1.0f stand-in.
+- APropPlatform tried the same way: Unk7F0828CC and Unk7F084834 differ and
+  their constants with them, so its data can't match yet.

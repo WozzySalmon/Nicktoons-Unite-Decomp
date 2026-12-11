@@ -1544,6 +1544,7 @@ game/APhaseSoldier.cpp:
 	.vmtext     start:0x7F0EB888 end:0x7F0ED2B0
 	.ctors      start:0x7F314BA4 end:0x7F314BA8
 	.dtors      start:0x7F315488 end:0x7F31548C
+	.rodata     start:0x80068FF8 end:0x80069810
 
 game/APhaseSoldierBehaviour.cpp:
 	.vmtext     start:0x7F0ED2B0 end:0x7F0EDE60
@@ -1926,6 +1927,7 @@ game/Unk7F135708.cpp:
 	.vmtext     start:0x7F135708 end:0x7F1375A0
 	.ctors      start:0x7F314C7C end:0x7F314C80
 	.dtors      start:0x7F315560 end:0x7F315564
+	.rodata     start:0x80077D10 end:0x80078158
 	.bss        start:0x8012A4BC end:0x8012A4EC
 
 game/APropSnapTo.cpp:

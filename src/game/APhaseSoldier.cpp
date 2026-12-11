@@ -3,6 +3,7 @@
 #include <new>
 // The original's .rodata has TRenderName.h's message after "bad_alloc".
 #include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/APhaseSoldier.h"
 #include "game/TUnk80197CFC.h"
 #include "game/ARandom.h"
@@ -29,29 +30,58 @@
 #include "toshi/TVector4.h"
 
 extern TINT lbl_80195DB8 __asm__("_t10TSingleton1Z12TUnk80195DB8.ms_pSingleton");
+
 extern TPString8 lbl_8019714C __asm__("lbl_8019714C");
+
 extern TPString8 lbl_80197150 __asm__("lbl_80197150");
 
 extern TFLOAT Unk7F311134(TFLOAT a_fAngle);
 
 static TPString8Static s_strPhaseSoldier = "phasesoldier";
+
 static TPString8Static s_strIdleLP = "idle_lp";
+
 static TPString8Static s_strIdle1 = "idle1";
+
 static TPString8Static s_strWalkLP = "walk_lp";
+
 static TPString8Static s_strRunLP = "run_lp";
+
 static TPString8Static s_strFlinch = "flinch";
+
 static TPString8Static s_strWave = "phasesoldier_wave";
+
 static TPString8Static s_strStrike = "phasesoldier_strike";
+
 static TPString8Static s_strSummon1 = "phasesoldier_summon1";
+
 static TPString8Static s_strSummon2 = "phasesoldier_summon2";
+
 static TPString8Static s_strSummon3 = "phasesoldier_summon3";
+
 static TPString8Static s_strImpactStartPS = "ImpactStart";
+
 static TPString8Static s_strImpactEnd = "ImpactEnd";
+
 static TPString8Static s_strPunchImpact = "PunchImpact";
+
 static TPString8Static s_strShockwave = "shockwave";
+
 static TPString8Static s_strSoundImpactPS = "SoundImpact";
 
 TDEFINE_CLASS(APhaseSoldier, AEnemy, 0x10000, 16);
+
+// The characters Unk7F0EC400 tries as targets, in order (external: the
+// original writes it here, before the functions' constants).
+extern const TINT g_aiPhaseSoldierTargets[4] __asm__("lbl_8006906C");
+const TINT g_aiPhaseSoldierTargets[4] = {0, 2, 1, 3};
+
+// The model of the entity's animation object (an inline the original's
+// units share; it takes the entity as ANTWorldEntityAnimated).
+static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
+{
+    return a_pEntity->m_pAnimD0->GetModelRef();
+}
 
 APhaseSoldier::APhaseSoldier()
     : AEnemy(s_strPhaseSoldier.m_oString), m_iUnk40C(0), m_oSummon(this)
@@ -88,11 +118,6 @@ APhaseSoldier::~APhaseSoldier()
 {
 }
 
-APhaseSoldierBehaviour *APhaseSoldier::Unk7F0EBE84()
-{
-    return (APhaseSoldierBehaviour *)m_oComponents.m_pBehaviour;
-}
-
 APhaseSoldierBehaviour *APhaseSoldier::Unk7F079730()
 {
     APhaseSoldierBehaviour *pBehaviour = (APhaseSoldierBehaviour *)APhaseSoldierBehaviour::ms_oClass.CreateObject();
@@ -120,6 +145,11 @@ void APhaseSoldier::Unk7F0BCCC0(TINT a_iUnk)
     pBehaviour->Unk7F0EDCA8();
     if (a_iUnk != 0)
         Unk7F0EC950(0);
+}
+
+APhaseSoldierBehaviour *APhaseSoldier::Unk7F0EBE84()
+{
+    return (APhaseSoldierBehaviour *)m_oComponents.m_pBehaviour;
 }
 
 void APhaseSoldier::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -202,12 +232,11 @@ void APhaseSoldier::Unk7F0EC3C0()
 
 TBOOL APhaseSoldier::Unk7F0EC400()
 {
-    static const TINT s_aiIds[4] = {0, 2, 1, 3};
     m_iTargetCount600 = 0;
     for (TUINT i = 0; i < 4; i++) {
         m_aiTargets604[i] = -1;
-        if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(s_aiIds[i]) > 0) {
-            m_aiTargets604[m_iTargetCount600] = s_aiIds[i];
+        if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(g_aiPhaseSoldierTargets[i]) > 0) {
+            m_aiTargets604[m_iTargetCount600] = g_aiPhaseSoldierTargets[i];
             m_iTargetCount600 = m_iTargetCount600 + 1;
         }
     }
@@ -248,13 +277,6 @@ void APhaseSoldier::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         }
         AEnemy::Unk7F084810(a_iState, a_fTime);
     }
-}
-
-// The model of the entity's animation object (an inline the original's
-// units share; it takes the entity as ANTWorldEntityAnimated).
-static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
-{
-    return a_pEntity->m_pAnimD0->GetModelRef();
 }
 
 void APhaseSoldier::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
@@ -384,9 +406,19 @@ void APhaseSoldier::Unk7F0ECF1C(void *a_pArg)
 }
 
 inline TINT APhaseSoldier::Unk145() { return 0xD; }
+
 inline TBOOL APhaseSoldier::Unk7F080464() { return TTRUE; }
+
 inline TBOOL APhaseSoldier::Unk7F08046C() { return TTRUE; }
+
 inline void APhaseSoldier::Unk7F0804C4()
 {
     m_fUnk178 = g_pUnk80195B64->m_pUnk0->m_fUnk10;
+}
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT APhaseSoldier_StrippedConstant()
+{
+    return -1.0f;
 }
