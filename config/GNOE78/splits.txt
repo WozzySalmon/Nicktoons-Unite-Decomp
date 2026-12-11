@@ -4110,6 +4110,7 @@ game/Unk7F226548.cpp:
 	.vmtext     start:0x7F226548 end:0x7F229810
 	.ctors      start:0x7F315030 end:0x7F315034
 	.dtors      start:0x7F3158DC end:0x7F3158E0
+	.rodata     start:0x800A5D28 end:0x800A5F28
 
 game/TUnk7F229810.cpp:
 	.vmtext     start:0x7F229810 end:0x7F229A0C

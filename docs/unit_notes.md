@@ -21169,3 +21169,18 @@ Not fixed:
 - Includes trimmed: `TUnk7F20EFA4.h` (pulled in through AApplication.h /
   ASoundManager.h) pools an `L""` from its inline constructors, which the
   original doesn't have.
+
+## game/Unk7F226548 (splash particles, .rodata counted)
+
+- `.rodata` 0x800A5D28-0x800A5F28, `TRenderName.h`/`TTextureFactory.h`,
+  original order. The small virtuals (IsVisible .. GetType) are inline in
+  `include/game/TUnk7F226548Inline.h`, which this unit includes: the
+  original pools "splash_particles" right after the header strings and
+  writes them after the static initialiser in that order. Unk7F21C30C
+  (linked) includes only `TUnk7F226548.h` (its `.rodata` has no particle
+  names). `IsFlagSet` is `TSTRIPPED` (no copy in the original).
+- The particle class names ("splash_particles", "ribbon_particles",
+  "interp_ribbon_particles", ...) appear in many units' `.rodata`: each
+  class's header had an inline IsType, so every unit that saw the full
+  class pooled its name. Unk7F21C73C (0x800A53E8) and Unk7F2204E4
+  (0x800A5754) are such units.
