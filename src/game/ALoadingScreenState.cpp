@@ -121,6 +121,7 @@ void ALoadingScreenState::OnInsertion()
 
     m_pParentCC = (TUnkGUIElement *)Unk7F2AECAC(pGroup[0]);
     m_pEntryC8 = Unk7F2AECAC(pGroup[0]);
+    const TFLOAT fOne = 1.0f;
     m_pIconB8 = new TUnk7F2AE5C0();
     Unk7F2AE640(m_pIconB8, (TFLOAT)(TINT)(m_pEntryC8->m_iUnk10 - m_pEntryC8->m_iUnk08),
                  (TFLOAT)(TINT)(m_pEntryC8->m_iUnk14 - m_pEntryC8->m_iUnk0C));
@@ -148,8 +149,8 @@ void ALoadingScreenState::OnInsertion()
     TUnk801956CC *pFontCC = TUnk801956CC::ms_pSingleton;
     void *pName = Unk7F06D544(*((TINT *)&m_oUnk5C));
     m_pTextD0 = new TUnk7F2AE940();
-    Unk7F2AD250(pFontCC, pName, 1.0f);
-    Unk7F2AE9D0(m_pTextD0, pFontCC, 1.0f);
+    Unk7F2AD250(pFontCC, pName, fOne);
+    Unk7F2AE9D0(m_pTextD0, pFontCC, fOne);
     m_pTextD0->m_pUnk4C = pName;
     m_pTextD0->m_iUnk5C = (iOne = 1);
     m_pTextD0->m_iUnk58 = iOne;
@@ -161,8 +162,8 @@ void ALoadingScreenState::OnInsertion()
     void *pString = T2Locale::ms_pSingleton->GetString(0xF2);
     TUnk801956CC *pFontC0 = TUnk801956CC::ms_pSingleton;
     m_pTextD4 = new TUnk7F2AE940();
-    Unk7F2AD250(pFontC0, pString, 1.0f);
-    Unk7F2AE9D0(m_pTextD4, pFontC0, 1.0f);
+    Unk7F2AD250(pFontC0, pString, fOne);
+    Unk7F2AE9D0(m_pTextD4, pFontC0, fOne);
     m_pTextD4->m_pUnk4C = pString;
     m_pTextD4->m_iUnk5C = iOne;
     m_pTextD4->Unk7F2AC944(0.0f, fScale * 0.75f, 0.0f);
