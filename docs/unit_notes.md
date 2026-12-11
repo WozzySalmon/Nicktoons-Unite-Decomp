@@ -21127,3 +21127,28 @@ Not fixed:
   between fn_7F1B222C and OnAutoBuiltButton) and a trailing -1.0f. The
   second copy of `_vt.t15T2DynamicVector1ZP7AAINode` at 0x80096D50 is
   named. fn_7F1B222C and fn_7F1B4050 still differ.
+
+## game/Unk7F1617F0 (APropInteractable): constants counted
+
+- `.rodata` 0x80087CD8-0x80088B48; `TRenderName.h`/`TTextureFactory.h`;
+  original function order (one-piece splitunit; fncmp checked before and
+  after, fn_7F164960 now matches).
+- `Unk87` is an ordinary function before `Unk7F08479C`; `Unk91`/`Unk92`/
+  `Unk95` are inline in the .cpp between the other inline virtuals, in the
+  original's order (they were inline in APropInteractable.h).
+- `TUnk7F168248::Unk1` and `TUnk7F168320::Unk7`/`Unk5` are inline, after
+  APropInteractable's. TUnk7F168320.h has `#pragma interface` (this unit
+  has the `implementation`): its vtable is global here, and APropPickupable
+  references it. Its constructor is `TSTRIPPED` (no copy in the original).
+  Its destructor stays in the class: the original writes it after Unk1,
+  which needs the body defined late, but then fn_7F164210 can't inline it
+  (16 -> 366 differences).
+- `TUnk7F168320.h` is included after TUnk7F168248's class so the vtables
+  come out in the original's order.
+- The size and material name tables are defined where the original has
+  their strings (before Unk7F166A9C and Unk7F167048); the debris table is
+  `extern const s_aaiAPropInteractableDebrisCounts` before Unk7F166D54.
+- Left: 0x800883D0 holds a copy of TUnk7F0A7C68's vtable (slot 1 is the
+  other unit's `Unk1`), which our compile doesn't write (TUnk7F0A7C68 is
+  probably a template instance in the original), so the vtables after it
+  are 0x18 bytes off. Every constant before it matches.

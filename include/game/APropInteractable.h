@@ -231,15 +231,6 @@ public:
 };
 
 
-inline void APropInteractable::Unk91(TUnk7F16810C a_eOn) { m_oFlags1D0.SetFlag(0x80, a_eOn); }
-inline void APropInteractable::Unk92(TUnk7F16810C a_eOn) { m_oFlags1D0.SetFlag(0x100, a_eOn); }
-inline void APropInteractable::Unk95(TUnk7F16810C a_eOn) { m_oFlags1D0.SetFlag(0x40, a_eOn); }
-
-inline void APropInteractable::Unk87()
-{
-    TUnk7F16810C eOn = TUnk7F16810C_0;
-    m_oFlags1D0.SetFlag(0x04000000, eOn);
-    m_pUnk184 = TNULL;
-}
+// Unk87 and the inline Unk91/92/95 are defined in game/Unk7F1617F0.cpp.
 
 #endif
