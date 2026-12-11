@@ -18,7 +18,7 @@
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_80198388;
 
-static TUnk7F1F6E64 s_oUnk(0.0f, -0.5f);
+static TUnk7F1F6E64 s_oUnk7F1E3E68(0.0f, -0.5f);
 
 TUnk7F1E3E68::TUnk7F1E3E68()
     : m_fUnk10(0.0f)
@@ -201,7 +201,7 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
         m_oUnk1C.Unk7F1F6ED4(a_fDeltaTime);
         m_aModels[1]->Unk7F05CFAC(0, 0, m_oUnk1C.m_fUnk0, m_oUnk1C.m_fUnk4);
     }
-    m_aModels[2]->Unk7F05CFAC(0, 0, s_oUnk.m_fUnk0, s_oUnk.m_fUnk4);
+    m_aModels[2]->Unk7F05CFAC(0, 0, s_oUnk7F1E3E68.m_fUnk0, s_oUnk7F1E3E68.m_fUnk4);
 
     TFLOAT fMax = m_fUnk18 * (g_pUnk80195B1C->m_pUnk10->m_fUnk5C * 1.65f);
     TFLOAT fMin;
@@ -256,5 +256,8 @@ TBOOL TUnk7F1E3E68::Unk7F1E4E2C()
 
 void TUnk7F1E3E68::Unk7F1E4E6C(TFLOAT a_fDeltaTime)
 {
-    s_oUnk.Unk7F1F6ED4(a_fDeltaTime);
+    s_oUnk7F1E3E68.Unk7F1F6ED4(a_fDeltaTime);
 }
+
+// Stand-in for the constant of a function stripped from the retail build.
+static TSTRIPPED TFLOAT Unk7F1E3E68_StrippedMinusOne() { return -1.0f; }
