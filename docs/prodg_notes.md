@@ -234,6 +234,16 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
     even if never emitted, but float constants are only emitted for compiled
     code (deduplicated per function, in order of first use; floats of stripped
     inline functions appear after the static initialiser's).
+  - **A constant pooled before its first visible use** (a function that
+    matches but whose pool has, say, 0.9 before 255 although 255 is read
+    first) comes from a `const TFLOAT` local declared earlier: its
+    initialisation pools the constant at the declaration, the uses are
+    folded to the same slot, and the code doesn't change. Declare the
+    local where the original's slot order puts it (`TUnk7F1D08E0::Tick`:
+    `fPulseBase = 0.9f` at the top, `fZero = 0.0f` before the selection
+    test; `ProcessCommand`: `fDelay = 0.5f` at the top of its case). A
+    non-`const` local changes the code; try a few positions with
+    `fncmp --variants`.
   - Declare dead-stripped functions with `TSTRIPPED` (`include/toshi/Defines.h`),
     which places them in `.stripped` so `tools/project.py` drops the code while
     preserving their `.rodata` constants in place.
