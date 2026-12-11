@@ -138,3 +138,6 @@ TBOOL TUnk8008C780Obj::Unk5(TUnk7F068444 *a_pHit)
     }
     return TFALSE;
 }
+
+// Stand-in for the constant of a function stripped from the retail build.
+static TSTRIPPED TFLOAT AProjectileWaterSpray_StrippedMinusOne() { return -1.0f; }
