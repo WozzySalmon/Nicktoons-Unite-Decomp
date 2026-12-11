@@ -77,7 +77,7 @@ def blank_functions(src, names):
 
 def cmd_make(model, n, seed):
     rng = random.Random(seed)
-    swarm_matched = {f for f, s in attempts.summary().items()
+    swarm_matched = {k for k, s in attempts.summary().items()
                      if s["best"] == "matched" and s["tried"] - {"claude", "owner"}}
     picks = []
     for p in sorted(SNAPDIR.glob("*.txt")):
@@ -89,7 +89,7 @@ def cmd_make(model, n, seed):
         cands = []
         for fn, (st, rest) in read_snapshot(unit).items():
             m = re.search(r"(\d+) vs (\d+) insns", rest)
-            if st != "VERIFIED" or not m or fn in swarm_matched or "<" in fn or fn.startswith("_GLOBAL_"):
+            if st != "VERIFIED" or not m or attempts.key(unit, fn) in swarm_matched or "<" in fn or fn.startswith("_"):
                 continue
             size = int(m.group(1)) * 4
             if 80 <= size <= 600 and find_definition(lines, fn):

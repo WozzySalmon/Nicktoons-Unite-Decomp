@@ -24,6 +24,7 @@ import csv
 import datetime
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -66,13 +67,22 @@ def append(rows):
             w.writerow({k: str(r.get(k, "")).replace("\t", " ").replace("\n", " ") for k in FIELDS})
 
 
+LOCAL_NAME = re.compile(r"^(__static_initialization_and_destruction_\d+|__tcf_\d+|_GLOBAL_\.)")
+
+
+def key(unit, function):
+    """The summary's key: the function's name, or (unit, name) for the per-unit
+    compiler-generated names every unit has (static initializers, _GLOBAL_.I/.D)."""
+    return (unit, function) if LOCAL_NAME.match(function) else function
+
+
 def summary(rows=None):
-    """{function: {"tried": set of who, "best": best result, "failed_tier": int,
+    """{key(unit, function): {"tried": set of who, "best": best result, "failed_tier": int,
     "parked": note or None, "last": row}} for every function in the log."""
     order = {"matched": 4, "closer": 3, "parked": 2, "nochange": 1, "rejected": 0}
     out = {}
     for r in rows if rows is not None else load():
-        s = out.setdefault(r["function"], {"tried": set(), "best": None, "failed_tier": 0,
+        s = out.setdefault(key(r["unit"], r["function"]), {"tried": set(), "best": None, "failed_tier": 0,
                                            "parked": None, "last": r, "unit": r["unit"]})
         s["tried"].add(r["who"])
         s["last"] = r

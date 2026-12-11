@@ -20,6 +20,11 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 - **Rebuild patched dtk** (after changing `tools/dtk-prodg.patch`): `tools/build_dtk.sh`.
 - **Boot rebuilt game:** `tools/run_dolphin.sh [SECONDS]` (headless Dolphin; dumps
   frames to `~/.local/share/dolphin-emu/Dump/Frames`).
+- **Dashboard:** http://100.99.179.25:8000/ on the tailnet (stats, trend, who
+  matched what, what's left, tokens, milestones, work list). `tools/dashboard.py`
+  builds it; systemd rebuilds it after every `ninja` (`tools/dashboard_install.sh`).
+  Trend data: `tools/progress_history.py` (`backfill` rebuilds past days).
+  Hand-written milestones: `docs/milestones.md`.
 - **First C draft of a function:** `tools/m2c.sh FUNC` (m2c in `.venv`, GCC C++ mode).
 - **Manual ProDG compile:**
   `SN_NGC_PATH=build/compilers/ProDG/3.7 build/tools/wibo build/compilers/ProDG/3.7/ngccc.exe -O2 -c x.cpp -o x.o`,

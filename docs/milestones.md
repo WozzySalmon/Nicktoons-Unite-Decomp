@@ -1,0 +1,12 @@
+# Milestones
+
+Hand-written entries for the dashboard's log (`tools/dashboard.py` adds the
+automatic ones: each 10% of in-scope code matched, each 100 files linked).
+One line per entry: `- YYYY-MM-DD: text`.
+
+- 2026-11-26: Build set up: main.dol and vmtext.bin rebuild byte-identical from split objects.
+- 2026-11-28: Unit swarm starts: free models write whole units, Claude reviews and lands.
+- 2026-12-01: Unit swarm stops (free models retired or rate-limited); Claude finishes its jobs.
+- 2026-12-04: The last generated class stub is replaced with real source.
+- 2026-12-10: Function swarm: muse-ember-1.1 (free) on small functions, DeepSeek v4.1 Flash on leftovers.
+- 2026-12-11: Work list, attempts log, model tests and this dashboard.

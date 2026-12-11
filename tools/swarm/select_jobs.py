@@ -41,7 +41,7 @@ for u in r['units']:
         st = read_snapshot(unit).get(f['name'], ('?',))[0]
         if st in ('VERIFIED', 'UNVERIFIED'):
             continue  # instructions already match: a naming chore, not for the model
-        a = TRIED.get(f['name'])
+        a = TRIED.get(attempts.key(unit, f['name']))
         if a and (a['parked'] or a['failed_tier'] >= TIER):
             continue  # a model at this tier or above already failed on it
         fns.append({'name': f['name'], 'size': sz, 'pct': round(p, 1), 'status': st})

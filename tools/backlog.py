@@ -65,7 +65,7 @@ def collect():
             name = f["name"]
             st, rest = snap.get(name, ("NOSRC" if not has_src else "?", ""))
             mm = REST_RE.search(rest)
-            a = att.get(name)
+            a = att.get(attempts_mod.key(unit, name))
             funcs.append({
                 "unit": unit, "name": name, "size": int(f["size"]),
                 "pct": float(f.get("fuzzy_match_percent") or 0.0), "fncmp": st,
