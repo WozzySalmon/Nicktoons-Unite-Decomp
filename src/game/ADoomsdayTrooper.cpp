@@ -40,6 +40,13 @@
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
 
+// The three ribbon effect names follow the HAL names in the original's
+// .rodata: strings of inline functions the linker removed (as in AGhost.cpp).
+// These stand-ins give them.
+static TSTRIPPED const TCHAR *ADoomsdayTrooper_StrippedRibbon1() { return "ribbon_particles"; }
+static TSTRIPPED const TCHAR *ADoomsdayTrooper_StrippedRibbon2() { return "interp_ribbon_particles"; }
+static TSTRIPPED const TCHAR *ADoomsdayTrooper_StrippedRibbon3() { return "bone_ribbon_particles"; }
+
 // The pooled animation names, in the order of this unit's static initialiser.
 static TPString8Static s_strDoomsdayName __asm__("lbl_8012823C") = "doomsday";
 static TPString8Static s_strDoomsdayUWName __asm__("lbl_80128248") = "doomsdayuw";

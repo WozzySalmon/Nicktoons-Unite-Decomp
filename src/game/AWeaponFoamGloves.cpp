@@ -9,6 +9,15 @@
 #include "game/AAnimatableObject.h"
 #include "game/AApplication.h"
 #include "game/AWeaponFoamGloves.h"
+
+// Strings of functions the linker removed (TSTRIPPED, include/toshi/Defines.h):
+// the original's .rodata has them here; defined in this unit only, so they
+// don't land in the units that include the header.
+static TSTRIPPED const TCHAR *AWeaponFoamGloves_StrippedHAL1() { return "TTextureFactoryHAL"; }
+static TSTRIPPED const TCHAR *AWeaponFoamGloves_StrippedHAL2() { return "TTextureResourceHAL"; }
+static TSTRIPPED const TCHAR *AWeaponFoamGloves_StrippedRibbon1() { return "ribbon_particles"; }
+static TSTRIPPED const TCHAR *AWeaponFoamGloves_StrippedRibbon2() { return "interp_ribbon_particles"; }
+static TSTRIPPED const TCHAR *AWeaponFoamGloves_StrippedRibbon3() { return "bone_ribbon_particles"; }
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "toshi/TString8.h"

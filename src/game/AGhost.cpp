@@ -49,7 +49,7 @@
 
 // The three ribbon effect names follow the HAL names in the original's
 // .rodata, before this file's own data: strings of inline functions the
-// linker removed (as in AWeaponFoamGloves.h). These stand-ins give them;
+// linker removed (as in AWeaponFoamGloves.cpp). These stand-ins give them;
 // Unk7F0D8EE0's "bone_ribbon_particles" below is the same string.
 static TSTRIPPED const TCHAR *AGhost_StrippedRibbon1() { return "ribbon_particles"; }
 static TSTRIPPED const TCHAR *AGhost_StrippedRibbon2() { return "interp_ribbon_particles"; }

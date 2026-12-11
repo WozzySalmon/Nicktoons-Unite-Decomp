@@ -47,11 +47,6 @@ public:
 
     // Strings left in this unit's .rodata by inline functions whose code
     // the original linker removed. No function here calls them.
-    const TCHAR *UnkStrippedHAL1() TSTRIPPED;
-    const TCHAR *UnkStrippedHAL2() TSTRIPPED;
-    const TCHAR *UnkStrippedRibbon1() TSTRIPPED;
-    const TCHAR *UnkStrippedRibbon2() TSTRIPPED;
-    const TCHAR *UnkStrippedRibbon3() TSTRIPPED;
 
     TINT m_iUnk10;              // 0x10
     TINT m_iUnk14;              // 0x14
@@ -79,11 +74,6 @@ public:
 };
 
 inline TINT AWeaponFoamGloves::Unk7F18BA04() { return 7; }
-inline const TCHAR *AWeaponFoamGloves::UnkStrippedHAL1() { return "TTextureFactoryHAL"; }
-inline const TCHAR *AWeaponFoamGloves::UnkStrippedHAL2() { return "TTextureResourceHAL"; }
-inline const TCHAR *AWeaponFoamGloves::UnkStrippedRibbon1() { return "ribbon_particles"; }
-inline const TCHAR *AWeaponFoamGloves::UnkStrippedRibbon2() { return "interp_ribbon_particles"; }
-inline const TCHAR *AWeaponFoamGloves::UnkStrippedRibbon3() { return "bone_ribbon_particles"; }
 
 extern TVector4 s_oFoamGloveScale;
 extern TFLOAT s_fFoamGlovesAimCache;

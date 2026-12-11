@@ -20775,3 +20775,12 @@ Not fixed:
 - The cage-name table is a static of the function that reads it (the original
   writes it and its strings with the function, after "irisdoor").
 - Stand-ins: 0.3f and 1.0f after Unk7F119A98, a trailing -1.0f.
+
+## game/ABob (.rodata counted)
+
+- Original order through a one-piece `tools/splitunit.py` spec; `TRenderName.h`
+  and `TTextureFactory.h` right after `<new>`; a trailing -1.0f stand-in.
+- The removed-function strings (HAL and ribbon names) that
+  `AWeaponFoamGloves.h` defined inline now live in AWeaponFoamGloves.cpp, so
+  they no longer land in ABob; ADoomsdayTrooper gets its own ribbon stand-ins
+  (as AGhost has).
