@@ -1211,6 +1211,7 @@ game/Unk7F0B6614.cpp:
 	.vmtext     start:0x7F0B6614 end:0x7F0BB024
 	.ctors      start:0x7F314AE8 end:0x7F314AEC
 	.dtors      start:0x7F3153CC end:0x7F3153D0
+	.rodata     start:0x8005BB90 end:0x8005C0C0
 
 game/AMotorComponent.cpp:
 	.vmtext     start:0x7F0BB024 end:0x7F0BB1D8

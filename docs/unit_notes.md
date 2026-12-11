@@ -21281,3 +21281,14 @@ Not fixed:
   (the unit writes every inline member; the original has no copy).
 - Stand-ins: the unread words 0x20000000, 0x40000000 before `Unk7F0730D4`
   (a two-float stripped function) and a trailing -1.0f.
+
+### game/Unk7F0B6614 (AGndMotorComponent) `.rodata`
+
+- Owns `.rodata` 0x8005BB90-0x8005C0C0 (block 241): `toshi/TTextureFactory.h`
+  after `<new>`, functions in address order (one-piece `splitunit`).
+- The axis and try tables are written where they are defined: `extern const`
+  (renamed `s_aafAGndMotorComponentAxes`, `s_aafAGndMotorComponentTryDirections`,
+  `s_afAGndMotorComponentTryDistances`), before `Unk7F0B6918` and
+  `Unk7F0B6D54`. The direction table is 16-aligned in the original (8 zero
+  bytes before it): `__attribute__((aligned(16)))`.
+- A trailing -1.0f stand-in before the vtables.
