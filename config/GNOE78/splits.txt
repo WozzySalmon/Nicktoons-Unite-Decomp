@@ -4076,10 +4076,19 @@ game/Unk7F226548.cpp:
 	.ctors      start:0x7F315030 end:0x7F315034
 	.dtors      start:0x7F3158DC end:0x7F3158E0
 
-game/Unk7F229810.cpp:
-	.vmtext     start:0x7F229810 end:0x7F22C128
+game/TUnk7F229810.cpp:
+	.vmtext     start:0x7F229810 end:0x7F229A0C
+	.rodata     start:0x800A5F28 end:0x800A6098
+
+game/TUnk7F229A0C.cpp:
+	.vmtext     start:0x7F229A0C end:0x7F229F98
+	.rodata     start:0x800A6098 end:0x800A6228
+
+game/TUnk7F229F98.cpp:
+	.vmtext     start:0x7F229F98 end:0x7F22C128
 	.ctors      start:0x7F315034 end:0x7F315038
 	.dtors      start:0x7F3158E0 end:0x7F3158E4
+	.rodata     start:0x800A6228 end:0x800A6398
 
 game/AParticle.cpp:
 	.vmtext     start:0x7F22C128 end:0x7F22C4AC

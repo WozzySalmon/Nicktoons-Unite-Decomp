@@ -21026,3 +21026,19 @@ Not fixed:
   before Unk3); stand-ins for an unread 1.0f before `Unk7F233E44` and an
   unread -1.0f, 0.0f after it. With those the vtables land 8-aligned at
   +0x120 as in the original.
+
+## game/Unk7F229810 split into TUnk7F229810, TUnk7F229A0C, TUnk7F229F98
+
+- The ribbon file was three source files (one `"bad_alloc"` block each):
+  the bone class (0x7F229810), the interp class (0x7F229A0C) and the base
+  (0x7F229F98-0x7F22C128). Split with `tools/splitunit.py`; the bone and
+  interp pieces link.
+- Each derived class has its own header (`TUnk7F229A0C.h`,
+  `TUnk7F229810.h`) with `IsType`/`Create`/`GetType` in-class, like the
+  base's: the original pools "interp_ribbon_particles" right after
+  "ribbon_particles" in both the bone and interp pieces (the base piece has
+  only "ribbon_particles", so it didn't see the derived headers), and each
+  piece ends with those three functions (deferred inlines).
+- All three pieces start with the `TRenderName.h`/`TTextureFactory.h`
+  strings. The base piece's `.rodata` matches; only `Unk15` (the render)
+  still differs.
