@@ -47,6 +47,14 @@
 #include "game/TUnk80197CFC.h"
 #include "game/TUnk7F068444.h"
 
+// The three ribbon effect names follow the HAL names in the original's
+// .rodata, before this file's own data: strings of inline functions the
+// linker removed (as in AWeaponFoamGloves.h). These stand-ins give them;
+// Unk7F0D8EE0's "bone_ribbon_particles" below is the same string.
+static TSTRIPPED const TCHAR *AGhost_StrippedRibbon1() { return "ribbon_particles"; }
+static TSTRIPPED const TCHAR *AGhost_StrippedRibbon2() { return "interp_ribbon_particles"; }
+static TSTRIPPED const TCHAR *AGhost_StrippedRibbon3() { return "bone_ribbon_particles"; }
+
 // The pooled strings are this unit's TPString8Statics at 0x80128738 through
 // 0x80128804, in this order.
 static TPString8Static s_strAGhostIdle = "idle_lp";
@@ -829,6 +837,13 @@ void AGhost::Unk7F0D8EE0()
         m_pUnk460->m_uUnk76 = 5;
         m_pUnk460->m_uUnk7C = m_uiUnk420;
     }
+}
+
+// A -1.0f follows Unk7F0D8EE0's constants, read by no code (TSTRIPPED
+// stand-in, as for the ribbon names above).
+static TSTRIPPED TFLOAT AGhost_StrippedConstant()
+{
+    return -1.0f;
 }
 
 void AGhost::Unk7F0D9034()
