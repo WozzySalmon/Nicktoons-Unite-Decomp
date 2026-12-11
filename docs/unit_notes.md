@@ -20916,3 +20916,13 @@ Not fixed:
   `ANTCharEntity::Unk7F082B04` directly and has no 0.1f in the pool (its
   word there is an unread -1.0f), so the `TUnk7F1E5D34` argument comes
   from elsewhere.
+
+## game/Unk7F024610 (.rodata counted)
+
+- `.rodata 0x80047B48-0x80047C40`, original order (one-piece splitunit).
+  `toshi/TSkeleton.h` before `toshi/TTextureFactory.h` gives "[ERROR]..."
+  before TRenderName's "".
+- The stripped stand-ins (one -1.0f, the debug print's texts, four
+  `a ? 1.0f : 0.0f`, one 0.0f) now sit between the functions where the
+  original has their constants; the unread 0.0f after Unk7F024750 is the
+  interface destructor's, not a stand-in's.

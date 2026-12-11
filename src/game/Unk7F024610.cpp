@@ -3,10 +3,10 @@
 // (include/game/TUnk7F0247A4.h), OpenBarnyard's AToshiAnimationRef and
 // AToshiAnimationInterface. Then the pool the refs come from and
 // T2DList<TUnk7F02496C>'s template copies.
-
 #include <new>
-// The original's .rodata has TRenderName.h's message and TTextureFactory.h's
-// two HAL names after "bad_alloc".
+// The original's .rodata has TSkeleton.h's message, TRenderName.h's ""
+// and TTextureFactory.h's two HAL names after "bad_alloc".
+#include "toshi/TSkeleton.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
@@ -19,16 +19,19 @@
 #include "game/ANamedAnimationSet.h"
 
 extern "C" TFLOAT fn_7F3117CC(TFLOAT a_fX, TFLOAT a_fY);
+
 // A shared 0.0f in .sdata2.
 extern const TFLOAT lbl_801984F0;
 
 // The free refs: the interface takes its refs from here and puts them back.
 T2DList<TUnk7F02496C> lbl_80196B68;
+
 // Nothing in the game sets it: the interface's destructor clears it when it
 // is the one it points to.
 TUnk7F0247A4 *lbl_80195690 = TNULL;
 
 void Unk7F025878() __asm__("fn_7F025878");
+
 void Unk7F0258CC() __asm__("fn_7F0258CC");
 
 TUnk7F02496C::TUnk7F02496C()
@@ -41,6 +44,13 @@ TUnk7F02496C::TUnk7F02496C()
     m_iLoopEnding = 0;
     m_iEnded = 0;
     m_pSkeleton = TNULL;
+}
+
+// Functions the original linker left out (TSTRIPPED): only their
+// constants (and texts) are left, where the original has them.
+TSTRIPPED TFLOAT TUnk7F02496C_UnkStripped()
+{
+    return -1.0f;
 }
 
 void TUnk7F02496C::Unk7F02464C(TUnk7F022F6C *a_pAnimation, TSkeletonInstance *a_pSkeleton, TFLOAT a_fWeight)
@@ -72,12 +82,6 @@ void TUnk7F02496C::Unk7F0246C8(TFLOAT a_fSpeed)
     TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iUnk8);
     if (pAnimation)
         pAnimation->m_fSpeed = a_fSpeed;
-}
-
-// Left out by the original linker: only its constant is left.
-TSTRIPPED TFLOAT TUnk7F02496C_UnkStripped()
-{
-    return -1.0f;
 }
 
 TFLOAT TUnk7F02496C::Unk7F02470C()
@@ -162,22 +166,7 @@ TUnk7F02496C *TUnk7F0247A4::PlayAnim(const TPString8 &a_rName, TFLOAT a_fWeight)
     return CreateOverlayAnimationRef(pAnimation, a_fWeight);
 }
 
-TUnk7F02496C *TUnk7F0247A4::Unk7F024B3C(RefList &a_rList, const TPString8 &a_rName)
-{
-    for (RefList::Iterator it = a_rList.Begin(), itEnd = a_rList.End(); it != itEnd; ++it) {
-        if (it->m_pNamedAnimation->m_oName == a_rName)
-            return it;
-    }
-    return TNULL;
-}
-
-TUnk7F02496C *TUnk7F0247A4::Unk7F024BC8()
-{
-    return m_llAnimRefs.IsEmpty() ? TNULL : m_llAnimRefs.Front();
-}
-
-// The original linker left out a debug print of the animations: only its
-// text and constants are left.
+// A debug print of the animations: only its texts are left.
 TSTRIPPED void TUnk7F0247A4_PrintStripped(TFLOAT a_f)
 {
     TUtil::Log("{");
@@ -192,6 +181,20 @@ TSTRIPPED void TUnk7F0247A4_PrintStripped(TFLOAT a_f)
 TSTRIPPED TFLOAT TUnk7F0247A4_UnkStripped1(TINT a_i)
 {
     return a_i ? 1.0f : 0.0f;
+}
+
+TUnk7F02496C *TUnk7F0247A4::Unk7F024B3C(RefList &a_rList, const TPString8 &a_rName)
+{
+    for (RefList::Iterator it = a_rList.Begin(), itEnd = a_rList.End(); it != itEnd; ++it) {
+        if (it->m_pNamedAnimation->m_oName == a_rName)
+            return it;
+    }
+    return TNULL;
+}
+
+TUnk7F02496C *TUnk7F0247A4::Unk7F024BC8()
+{
+    return m_llAnimRefs.IsEmpty() ? TNULL : m_llAnimRefs.Front();
 }
 
 TFLOAT TUnk7F0247A4::Unk7F024C08(TUnk7F02496C *a_pRef)
@@ -430,6 +433,21 @@ TFLOAT TUnk7F0247A4::GetAnimDuration(TUnk7F02496C *a_pRef)
     return -1.0f;
 }
 
+TSTRIPPED TFLOAT TUnk7F0247A4_UnkStripped3(TINT a_i)
+{
+    return a_i ? 1.0f : 0.0f;
+}
+
+TSTRIPPED TFLOAT TUnk7F0247A4_UnkStripped6()
+{
+    return 0.0f;
+}
+
+TSTRIPPED TFLOAT TUnk7F0247A4_UnkStripped5(TINT a_i)
+{
+    return a_i ? 1.0f : 0.0f;
+}
+
 TUnk7F02496C *TUnk7F0247A4::Unk7F0256D4(const TPString8 &a_rName)
 {
     RefList *apLists[2] = { &m_llAnimRefs, &m_llOverlayAnimRefs };
@@ -461,19 +479,4 @@ void Unk7F025878()
 void Unk7F0258CC()
 {
     lbl_80196B68.DeleteAll();
-}
-
-TSTRIPPED TFLOAT TUnk7F0247A4_UnkStripped3(TINT a_i)
-{
-    return a_i ? 1.0f : 0.0f;
-}
-
-TSTRIPPED TFLOAT TUnk7F0247A4_UnkStripped4()
-{
-    return 0.0f;
-}
-
-TSTRIPPED TFLOAT TUnk7F0247A4_UnkStripped5(TINT a_i)
-{
-    return a_i ? 1.0f : 0.0f;
 }

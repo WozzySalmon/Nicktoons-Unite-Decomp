@@ -419,6 +419,7 @@ game/Unk7F024610.cpp:
 	.vmtext     start:0x7F024610 end:0x7F025A88
 	.ctors      start:0x7F314998 end:0x7F31499C
 	.dtors      start:0x7F31528C end:0x7F315290
+	.rodata     start:0x80047B48 end:0x80047C40
 
 game/AAnimationBreakpointAnimation.cpp:
 	.vmtext     start:0x7F025A88 end:0x7F025DE4
