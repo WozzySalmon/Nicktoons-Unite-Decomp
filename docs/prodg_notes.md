@@ -97,6 +97,11 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   emitted in the class's declaration order, which can differ from the vtable's
   order. Every inline function in such a header is emitted there, so keep
   unrelated inline code out of it.
+  The same works for one global non-virtual function the original writes
+  after the static initialiser and nothing in the unit calls: define it
+  `inline` (outside the class) in a small header of its own with
+  `#pragma interface`, keeping the class's other inline members in the main
+  header (`toshi/PPropertyNameDtor.h`, written by `game/AInputMap.cpp`).
 
 ## Constructors, destructors, and by-value ABI
 
