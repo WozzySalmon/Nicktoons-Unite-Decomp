@@ -20748,3 +20748,20 @@ Not fixed:
   "FMOD_ERR_NONE" ... "Unknown FMOD Error" strings (a removed error-name
   function) before the 255/10000/0.1 constants; "data/%s.ini" later. The unit
   needs its `.sdata` range and these before its data counts.
+
+## game/ANTCharEntity split (Unk7F0768D4, Unk7F0777E4, ANTCharEntity)
+
+- Three original files (three `"bad_alloc"` blocks): the AI state tests
+  (0x7F0768D4, no constants; linked), TUnkRecordArray/TUnkVectorArray and the
+  record finders (0x7F0777E4, block 0x800542B0), and ANTCharEntity (0x7F078DBC,
+  block 0x80054428). Split with `tools/splitunit.py`.
+- Both data blocks start with `TRenderName.h` and `TTextureFactory.h`'s strings
+  (included right after `<new>`), and each ends its function constants with an
+  unread -1.0f (stand-ins).
+- ANTCharEntity: the trail table is `extern const` (lbl_8005449C: the original
+  writes it where it is defined); the 36 small virtuals after the static
+  initialiser are `inline`; `GetUnk2B4`/`GetUnk174` are `TSTRIPPED` and inline
+  after the class; `GetUnk17C`/`GetUnk180` are defined in ABarHudElement.cpp,
+  their only reader (their int-to-float doubles are not in the original);
+  Unk7F07EB78 pools 1.7f first. fn_7F07BFF8 stores 0.0f (was 1.0f), now 2
+  instructions off (argument set-up order).

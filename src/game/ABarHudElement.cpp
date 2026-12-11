@@ -5,6 +5,10 @@
 #include <new>
 #include "game/ABarHudElement.h"
 
+// The character's two counters as floats (declared in ANTCharEntity.h).
+inline TFLOAT ANTCharEntity::GetUnk17C() const { return (TFLOAT)m_iUnk17C; }
+inline TFLOAT ANTCharEntity::GetUnk180() const { return (TFLOAT)m_iUnk180; }
+
 TDEFINE_CLASS_NORUNTIME(ABarHudElement, AHudElement, 0x10000, 1);
 
 

@@ -931,10 +931,20 @@ game/AFriendEntity.cpp:
 	.rodata     start:0x80053D60 end:0x800542A0
 	.bss        start:0x80126B14 end:0x80126B44
 
+game/Unk7F0768D4.cpp:
+	.vmtext     start:0x7F0768D4 end:0x7F0777E4
+	.rodata     start:0x800542A0 end:0x800542B0
+
+game/Unk7F0777E4.cpp:
+	.vmtext     start:0x7F0777E4 end:0x7F078DBC
+	.rodata     start:0x800542B0 end:0x80054428
+
 game/ANTCharEntity.cpp:
-	.vmtext     start:0x7F0768D4 end:0x7F0805A8
+	.vmtext     start:0x7F078DBC end:0x7F0805A8
 	.ctors      start:0x7F314A64 end:0x7F314A68
 	.dtors      start:0x7F31534C end:0x7F315350
+	.rodata     start:0x80054428 end:0x80054AE8
+	.bss        start:0x80126B44 end:0x80126BBC
 
 game/ANTEntityManager.cpp:
 	.vmtext     start:0x7F0805A8 end:0x7F081F8C

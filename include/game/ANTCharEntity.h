@@ -179,10 +179,12 @@ public:
     // in ADanny's breakpoint handler (written on the member, GCC folds it
     // into one unsigned compare).
     // Read through a getter by AGhost (the call keeps `this` in a register).
-    TINT GetUnk2B4() const { return m_iUnk2B4; }
-    TINT GetUnk174() const { return m_iUnk174; }
-    TFLOAT GetUnk17C() const { return (TFLOAT)m_iUnk17C; }
-    TFLOAT GetUnk180() const { return (TFLOAT)m_iUnk180; }
+    TINT GetUnk2B4() const TSTRIPPED;
+    TINT GetUnk174() const TSTRIPPED;
+    // Defined in game/ABarHudElement.cpp, the only reader: the original's
+    // ANTCharEntity has no constants for them.
+    TFLOAT GetUnk17C() const TSTRIPPED;
+    TFLOAT GetUnk180() const TSTRIPPED;
 
     TFLOAT m_fUnk150;        // 0x150
     TFLOAT m_fUnk154;        // 0x154
@@ -260,5 +262,8 @@ inline void ANTCharEntity::SetUnk2D0(TVector4 a_vPosition)
 {
     m_vUnk2D0 = a_vPosition;
 }
+
+inline TINT ANTCharEntity::GetUnk2B4() const { return m_iUnk2B4; }
+inline TINT ANTCharEntity::GetUnk174() const { return m_iUnk174; }
 
 #endif
