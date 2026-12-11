@@ -587,6 +587,41 @@ void ASoundManager::Unk7F03CB70(TINT a_iSound, TINT a_iVoice)
 }
 
 // Plays front-end sound a_iSound at full volume.
+// The original's .rodata has five more functions' constants here (1, 0; 0,
+// the int-to-float double; the double, 0, 1; 0; 0, the double): functions
+// the linker stripped.
+static TSTRIPPED TFLOAT ASoundManager_StrippedFlag(TBOOL a_bFlag)
+{
+    return a_bFlag ? 1.0f : 0.0f;
+}
+
+static TSTRIPPED TFLOAT ASoundManager_StrippedToFloat(TINT a_iValue)
+{
+    if (a_iValue < 0)
+        return 0.0f;
+    return (TFLOAT)a_iValue;
+}
+
+static TSTRIPPED TFLOAT ASoundManager_StrippedToFloatOrOne(TINT a_iValue)
+{
+    TFLOAT fValue = (TFLOAT)a_iValue;
+    if (fValue > 0.0f)
+        return fValue;
+    return 1.0f;
+}
+
+static TSTRIPPED TFLOAT ASoundManager_StrippedZero()
+{
+    return 0.0f;
+}
+
+static TSTRIPPED TFLOAT ASoundManager_StrippedToFloat2(TINT a_iValue)
+{
+    if (a_iValue < 0)
+        return 0.0f;
+    return (TFLOAT)a_iValue;
+}
+
 TINT ASoundManager::Unk7F03CBE8(TINT a_iSound)
 {
     return Unk7F03CCBC(a_iSound, 1.0f, 0, 0.0f, -1, -2, -1);
@@ -651,6 +686,12 @@ TINT ASoundManager::Unk7F03CCBC(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLO
 
 // Plays sound a_iSound at a position at full volume (the last argument
 // goes to Unk7F03CEBC's distance).
+// A stripped function's constants (1, 0) sit here in the original's .rodata.
+static TSTRIPPED TFLOAT ASoundManager_StrippedFlag2(TBOOL a_bFlag)
+{
+    return a_bFlag ? 1.0f : 0.0f;
+}
+
 TINT ASoundManager::Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume)
 {
     return Unk7F03CEBC(a_iSound, (const TVector4 &)a_rcPosition, 1.0f, 0, 0.0f, a_fVolume);
@@ -790,6 +831,38 @@ void ASoundManager::Unk7F03D5A8(TINT a_iGroup, TFLOAT a_fVolume, TFLOAT a_fTime)
     }
 }
 
+// Four stripped functions' constants (0; 0, 2, 3; 0, 2, 1, 3; 0) sit here in
+// the original's .rodata.
+static TSTRIPPED TFLOAT ASoundManager_StrippedZero2()
+{
+    return 0.0f;
+}
+
+static TSTRIPPED TFLOAT ASoundManager_StrippedScale(TINT a_iIndex)
+{
+    if (a_iIndex < 0)
+        return 0.0f;
+    if (a_iIndex == 1)
+        return 2.0f;
+    return 3.0f;
+}
+
+static TSTRIPPED TFLOAT ASoundManager_StrippedScale2(TINT a_iIndex)
+{
+    if (a_iIndex < 0)
+        return 0.0f;
+    if (a_iIndex == 1)
+        return 2.0f;
+    if (a_iIndex == 2)
+        return 1.0f;
+    return 3.0f;
+}
+
+static TSTRIPPED TFLOAT ASoundManager_StrippedZero3()
+{
+    return 0.0f;
+}
+
 TFLOAT ASoundManager::Unk7F03D688(const TPString8 &a_rName)
 {
     TFLOAT fVolume = 0.0f;
@@ -838,6 +911,17 @@ TFLOAT ASoundManager::Unk7F03D8EC(TINT a_iId)
     return pVoice->m_fPitch;
 }
 
+// Two stripped functions' constants (1, 0; 0) sit here in the original.
+static TSTRIPPED TFLOAT ASoundManager_StrippedFlag3(TBOOL a_bFlag)
+{
+    return a_bFlag ? 1.0f : 0.0f;
+}
+
+static TSTRIPPED TFLOAT ASoundManager_StrippedZero4()
+{
+    return 0.0f;
+}
+
 void ASoundManager::Unk7F03D92C(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fTime)
 {
     if (a_iSound == -1)
@@ -853,6 +937,17 @@ void ASoundManager::Unk7F03D92C(TINT a_iSound, const TVector4 &a_rcPosition, TFL
             Unk7F03E810(6, a_fTime, pVoice, it->m_pSample, vPosition, it, 0, -1);
         }
     }
+}
+
+// Two stripped functions' 0.0f constants sit here in the original.
+static TSTRIPPED TFLOAT ASoundManager_StrippedZero5()
+{
+    return 0.0f;
+}
+
+static TSTRIPPED TFLOAT ASoundManager_StrippedZero6()
+{
+    return 0.0f;
 }
 
 void ASoundManager::Unk7F03DA64(TINT a_iVoice, TFLOAT a_fDuration, TBOOL a_bStop, TFLOAT a_fRate)
@@ -882,6 +977,12 @@ void ASoundManager::Unk7F03DA64(TINT a_iVoice, TFLOAT a_fDuration, TBOOL a_bStop
     }
     if (a_bStop == TTRUE)
         Unk7F03D0A0(a_iVoice, a_fDuration + 1.0f);
+}
+
+// A stripped function's int-to-float double sits here in the original.
+static TSTRIPPED TFLOAT ASoundManager_StrippedToFloat3(TINT a_iValue)
+{
+    return (TFLOAT)a_iValue;
 }
 
 void ASoundManager::Unk7F03DCB8(TBOOL a_bOn)
@@ -1125,6 +1226,61 @@ void ASoundManager::Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand
 // on channel a_iChannel (-1: the voice's reserved channel, any free one, or
 // one taken from another voice). Then queues the next sample of each of the
 // sound's tracks that loops. Returns 0 while the stream is still opening.
+// A stripped function's 0.0f, then the names of FMOD 3's error codes (in
+// FMOD_ERRORS order) from a stripped error-name function.
+static TSTRIPPED TFLOAT ASoundManager_StrippedZero7()
+{
+    return 0.0f;
+}
+
+static TSTRIPPED const TCHAR *ASoundManager_FMODErrorName(TINT a_iError)
+{
+    switch (a_iError) {
+    case 0:
+        return "FMOD_ERR_NONE";
+    case 1:
+        return "FMOD_ERR_BUSY";
+    case 2:
+        return "FMOD_ERR_UNINITIALIZED";
+    case 3:
+        return "FMOD_ERR_INIT";
+    case 4:
+        return "FMOD_ERR_ALLOCATED";
+    case 5:
+        return "FMOD_ERR_PLAY";
+    case 6:
+        return "FMOD_ERR_OUTPUT_FORMAT";
+    case 7:
+        return "FMOD_ERR_COOPERATIVELEVEL";
+    case 8:
+        return "FMOD_ERR_CREATEBUFFER";
+    case 9:
+        return "FMOD_ERR_FILE_NOTFOUND";
+    case 10:
+        return "FMOD_ERR_FILE_FORMAT";
+    case 11:
+        return "FMOD_ERR_FILE_BAD";
+    case 12:
+        return "FMOD_ERR_MEMORY";
+    case 13:
+        return "FMOD_ERR_VERSION";
+    case 14:
+        return "FMOD_ERR_INVALID_PARAM";
+    case 15:
+        return "FMOD_ERR_NO_EAX";
+    case 16:
+        return "FMOD_ERR_CHANNEL_ALLOC";
+    case 17:
+        return "FMOD_ERR_RECORD";
+    case 18:
+        return "FMOD_ERR_MEDIAPLAYER";
+    case 19:
+        return "FMOD_ERR_CDDEVICE";
+    default:
+        return "Unknown FMOD Error";
+    }
+}
+
 TINT ASoundManager::Unk7F03EB58(ASoundStream *a_pStream, TINT a_iChannel)
 {
     ASoundVoice *pVoice = a_pStream->m_pVoice;
@@ -1596,6 +1752,12 @@ TINT ASoundManager::Unk7F040374(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStar
     if (pTable)
         TFree(pTable);
     return iResult;
+}
+
+// A stripped function's format string sits here in the original's .rodata.
+static TSTRIPPED const TCHAR *ASoundManager_StrippedIniFormat()
+{
+    return "data/%s.ini";
 }
 
 void ASoundManager::Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,

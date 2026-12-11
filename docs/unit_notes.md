@@ -21332,3 +21332,14 @@ Not fixed:
   ProDG writes the one global copy there, as a deferred inline, after the
   static initialiser. Keeping it out of PPropertyName.h stops Compare, GetName
   and GetSubName from being written out too.
+
+### game/ASoundManager: .rodata identical
+
+- Thirteen `TSTRIPPED` stand-ins fill the constants of functions the original
+  linker stripped (between Unk7F03CAC4/Unk7F03CBE8, before Unk7F03CE84,
+  Unk7F03D688, Unk7F03D92C, Unk7F03DA64, Unk7F03DCB8, Unk7F03EB58 and
+  Unk7F0404D4). One of them was an FMOD 3 error-name function: the 20
+  "FMOD_ERR_..." enum names in FMOD_ERRORS order, then "Unknown FMOD Error";
+  another returned "data/%s.ini". The grouping of the loose 0/1/2/3 floats
+  into functions is a guess (any grouping without a repeated constant inside
+  one function gives the same bytes).
