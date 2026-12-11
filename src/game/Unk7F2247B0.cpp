@@ -1,4 +1,6 @@
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk7F2247B0.h"
 #include "game/ARandom.h"
 

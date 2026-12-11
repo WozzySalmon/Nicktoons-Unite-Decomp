@@ -21070,3 +21070,10 @@ Not fixed:
   original order, `Unk11`/`Unk12` inline (after the static initialiser),
   trailing -1.0f stand-in. `Unk7F17ECD4` declares `const TFLOAT fRadius =
   0.2f` first so 0.2f is pooled before 0.5f (same code).
+
+## game/Unk7F2247B0 (.rodata counted)
+
+- `.rodata` 0x800A5B88-0x800A5D28 (`"bad_alloc"` block 745), header strings
+  from `TRenderName.h` and `TTextureFactory.h`; `_vt.12TUnk7F2247B0` named
+  at 0x800A5C78 (0xB0, split from a 0x124 label that ran into the next
+  block).
