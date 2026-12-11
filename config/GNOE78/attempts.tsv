@@ -1545,3 +1545,5 @@ fn_7F05D5AC	game/AModelInstance	7F05D5AC	claude	2026-12-11	nochange	1 differ: or
 Unk7F1D9898__12TUnk7F1D9754iii	game/Unk7F1D9754	7F1D9898	claude	2026-12-11	matched	resets in the if (any null) branch, call in the else; 1.0f literal instead of extern lbl_8009AC5C
 Unk7F06EE14__20ANickToonsWorldStatePCc	game/ANickToonsWorldState	7F06EE14	claude	2026-12-11	matched	TPString8 copy ctor adds the reference through the pointer read before the compare (no jump threading into GetString8)
 fn_7F042E44	game/Unk7F042AD0	7F042E44	claude	2026-12-11	matched	same TPString8 copy ctor fix, plus oName copy-initialised
+fn_7F271FD4	game/TGUIWidget	7F271FD4	claude	2026-12-11	nochange	4 off: r28/r29 swapped for &m_strName and &strName in m_strName = strName; TPString8 operator= forms (OpenBarnyard Decrement, no pOther, pMine) and strName declaration position tried; permute.py can't take the asm-named method
+fn_7F0207F8	game/AAnimatableObject	7F0207F8	claude	2026-12-11	matched	TRef::operator=(const TRef &) reads the other pointer first (also matched a PPropertyReader function)

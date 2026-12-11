@@ -29,9 +29,12 @@ public:
 
     // a_rOther's pointer is read again after the release (AWeaponWaterSpray's
     // fn_7F19C988 reloads it: the delete could have changed it).
+    // The other pointer is read first, as in TPString8 (AAnimatableObject's
+    // fn_7F0207F8 loads it before its own).
     TRef &operator=(const TRef &a_rOther)
     {
-        if (m_pPtr != a_rOther.m_pPtr) {
+        T *pOther = a_rOther.m_pPtr;
+        if (m_pPtr != pOther) {
             Destroy();
             m_pPtr = a_rOther.m_pPtr;
             Increment();
