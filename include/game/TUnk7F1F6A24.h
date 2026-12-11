@@ -36,6 +36,10 @@ public:
     TINT m_iIndex;                           // 0x2C
 };
 
+// Inline: written after the templates in its own file and inlined into
+// TUnk7F1F6C94's destructor.
+inline TUnk7F1F6A24::~TUnk7F1F6A24() {}
+
 // Random-order variant of the same value: vtable lbl_800A0770.
 class TUnk7F1F6C94 : public TUnk7F1F6A24 {
 public:

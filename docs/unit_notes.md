@@ -21097,3 +21097,20 @@ Not fixed:
   has a signed int-to-float constant at the end that ours lacks).
 - ANetworkEditState: its block also holds a float table and the vtable of
   an `ANTWorldEntity`-derived class (MI header `ffe80000`) not written yet.
+
+## game/AWalkerShield split into five files
+
+- `"bad_alloc"` blocks 673-677: TUnk7F1F69B8 (0x7F1F69B8), TUnk7F1F6A24
+  (0x7F1F6A24), TUnk7F1F6C94 (0x7F1F6C94), TUnk7F1F6E64 (0x7F1F6E18) and
+  AWalkerShield (0x7F1F700C). All five `.rodata` ranges match. The helper
+  pieces have no header strings; `toshi/TMemory.h` must stay (without it the
+  deleting destructors call `__builtin_delete`, which fncmp doesn't flag).
+- TUnk7F1F6A24 and TUnk7F1F6C94 each hold a second copy of
+  `_vt.t15T2DynamicVector1Z12TUnk7F1F6A94` after their vtable (named);
+  TUnk7F1F6A24's block starts with an unread 1/30 and 0.0f (stand-in).
+- `~TUnk7F1F6A24` is inline in its header (it was repeated in three units'
+  `.cpp` files): written after the templates in its own file, inlined into
+  `~TUnk7F1F6C94`.
+- TUnk7F1F69B8 doesn't link: our compile writes the header's inline
+  `GetUnk0`/`GetUnk4` out of line in the file that holds the class's vtable,
+  the original doesn't (AWalkerShield likewise writes `IsActive`).

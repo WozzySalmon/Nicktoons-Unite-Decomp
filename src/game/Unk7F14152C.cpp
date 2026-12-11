@@ -12,9 +12,9 @@
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
 
-// The beam state's destructors are inline here (out of line in
-// game/AWalkerShield.cpp, which has their vtables).
-inline TUnk7F1F6A24::~TUnk7F1F6A24() {}
+// The beam state's destructor is inline here (out of line in
+// game/TUnk7F1F6C94.cpp, which has its vtable); TUnk7F1F6A24's is inline in
+// its header.
 inline TUnk7F1F6C94::~TUnk7F1F6C94() {}
 
 

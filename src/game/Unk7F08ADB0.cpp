@@ -10,10 +10,6 @@
 #include "game/AModelInstance.h"
 #include "game/TUnk7F05EF50.h"
 
-// The curve's destructor is inline here (it is out of line in
-// game/AWalkerShield.cpp).
-inline TUnk7F1F6A24::~TUnk7F1F6A24() {}
-
 TUnk7F08ADB0::TUnk7F08ADB0(TINT a_iKind, TPString8 a_oName, TINT a_iCount, TFLOAT a_fDuration, TFLOAT a_fUnk60)
     : TUnk7F0882E4(a_iKind)
     , m_oCurve(a_fDuration)

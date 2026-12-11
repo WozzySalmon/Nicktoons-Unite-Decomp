@@ -8,7 +8,7 @@
 // lbl_800A06E0 has the inline destructor fn_7F1F69F0 in slot 1,
 // __pure_virtual in slot 2 and fn_7F1F69DC in slot 3. The derived object's
 // vtable is lbl_800A07C8, with fn_7F1F6ED4 in slot 2. The code is in
-// game/AWalkerShield.cpp.
+// game/TUnk7F1F69B8.cpp and game/TUnk7F1F6E64.cpp.
 class TUnk7F1F69B8 {
 public:
     TUnk7F1F69B8();

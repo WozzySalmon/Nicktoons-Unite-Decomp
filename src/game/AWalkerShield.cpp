@@ -1,7 +1,4 @@
-// Unit 0x7F1F69B8-0x7F1F8024 (was game/Unk7F1F69B8.cpp): AWalkerShield
-// (include/game/AWalkerShield.h), the walker's shield effect. This unit also
-// holds the animated-value helpers in include/game/TUnk7F1F6E64.h and
-// include/game/TUnk7F1F6A24.h.
+// Unit 0x7F1F700C-END: AWalkerShield.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AWalkerShield.h"
@@ -14,150 +11,13 @@
 #include "toshi/TStringManager.h"
 
 extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
+
 extern TPString8 lbl_80197034 __asm__("lbl_80197034");
+
 // .sdata2 float 0.5 (followed by 1.0, 1.65 and 0.33 that no code reads).
 extern const TFLOAT lbl_80198450 __asm__("lbl_80198450");
 
 TDEFINE_CLASS_NORUNTIME(AWalkerShield, ANTWorldEntityAnimated, 0x10000, 1);
-
-// ---------------------------------------------------------------------------
-// The value with two floats and a vtable at 0x8.
-
-TUnk7F1F69B8::TUnk7F1F69B8()
-    : m_fUnk0(0.0f), m_fUnk4(0.0f)
-{
-}
-
-void TUnk7F1F69B8::Unk7F1F69DC()
-{
-    m_fUnk0 = 0.0f;
-    m_fUnk4 = 0.0f;
-}
-
-TUnk7F1F6E64::TUnk7F1F6E64()
-    : TUnk7F1F69B8(), m_fUnkC(0.0f), m_fUnk10(0.0f)
-{
-}
-
-TUnk7F1F6E64::TUnk7F1F6E64(TFLOAT a_fUnk0, TFLOAT a_fUnk4)
-    : TUnk7F1F69B8(), m_fUnkC(a_fUnk0), m_fUnk10(a_fUnk4)
-{
-}
-
-void TUnk7F1F6E64::Set(TFLOAT a_fFirst, TFLOAT a_fSecond)
-{
-    m_fUnkC = a_fFirst;
-    m_fUnk10 = a_fSecond;
-}
-
-TFLOAT TUnk7F1F6E64::GetUnkC() const
-{
-    return m_fUnkC;
-}
-
-void TUnk7F1F6E64::Unk7F1F6ED4(TFLOAT a_fDelta)
-{
-    if (m_fUnkC != 0.0f) {
-        m_fUnk0 = m_fUnkC * a_fDelta + m_fUnk0;
-        if (!(m_fUnk0 <= 1.0f)) {
-            TFLOAT fValue = m_fUnk0;
-            do {
-                fValue -= 1.0f;
-            } while (fValue > 1.0f);
-            m_fUnk0 = fValue;
-        }
-        if (!(m_fUnk0 >= 0.0f)) {
-            TFLOAT fValue = m_fUnk0;
-            do {
-                fValue += 1.0f;
-            } while (fValue < 0.0f);
-            m_fUnk0 = fValue;
-        }
-    }
-    if (m_fUnk10 != 0.0f) {
-        m_fUnk4 = m_fUnk10 * a_fDelta + m_fUnk4;
-        if (!(m_fUnk4 <= 1.0f)) {
-            TFLOAT fValue = m_fUnk4;
-            do {
-                fValue -= 1.0f;
-            } while (fValue > 1.0f);
-            m_fUnk4 = fValue;
-        }
-        if (!(m_fUnk4 >= 0.0f)) {
-            TFLOAT fValue = m_fUnk4;
-            do {
-                fValue += 1.0f;
-            } while (fValue < 0.0f);
-            m_fUnk4 = fValue;
-        }
-    }
-}
-
-// ---------------------------------------------------------------------------
-// The value driven by a vector of (duration, value) pairs.
-
-TUnk7F1F6A24::TUnk7F1F6A24(TFLOAT a_fDuration)
-    : TUnk7F1F69B8(), m_oVector(&lbl_80197624, 4, 4),
-      m_fDuration(a_fDuration), m_fElapsed(0.0f), m_iIndex(0)
-{
-}
-
-inline TUnk7F1F6A24::~TUnk7F1F6A24()
-{
-}
-
-void TUnk7F1F6A24::SetElapsed(TFLOAT a_fElapsed)
-{
-    m_fElapsed = a_fElapsed;
-}
-
-void TUnk7F1F6A24::Add(TFLOAT a_fFirst, TFLOAT a_fSecond)
-{
-    TUnk7F1F6A94 oPair;
-    oPair.m_fFirst = a_fFirst;
-    oPair.m_fSecond = a_fSecond;
-    m_oVector.PushBack(oPair);
-}
-
-void TUnk7F1F6A24::SetIndex(TINT a_iIndex)
-{
-    m_iIndex = a_iIndex;
-}
-
-void TUnk7F1F6A24::Unk7F1F6ED4(TFLOAT a_fDelta)
-{
-    m_fElapsed += a_fDelta;
-    while (!(m_fDuration > m_fElapsed)) {
-        m_fElapsed -= m_fDuration;
-        m_iIndex = (m_iIndex + 1) % m_oVector.Size();
-    }
-    m_fUnk0 = m_oVector.At(m_iIndex).m_fFirst;
-    m_fUnk4 = m_oVector.At(m_iIndex).m_fSecond;
-}
-
-TUnk7F1F6C94::TUnk7F1F6C94(TFLOAT a_fDuration)
-    : TUnk7F1F6A24(a_fDuration)
-{
-}
-
-TUnk7F1F6C94::~TUnk7F1F6C94()
-{
-}
-
-void TUnk7F1F6C94::Unk7F1F6ED4(TFLOAT a_fDelta)
-{
-    m_fElapsed += a_fDelta;
-    while (!(m_fDuration > m_fElapsed)) {
-        m_fElapsed -= m_fDuration;
-        TINT iRandom;
-        do {
-            iRandom = ARandom::ms_pSingleton->m_oRandom.GetInt(m_oVector.Size());
-        } while (iRandom == m_iIndex);
-        m_iIndex = iRandom;
-    }
-    m_fUnk0 = m_oVector[m_iIndex].m_fFirst;
-    m_fUnk4 = m_oVector[m_iIndex].m_fSecond;
-}
 
 // ---------------------------------------------------------------------------
 // AWalkerShield.

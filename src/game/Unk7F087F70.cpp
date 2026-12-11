@@ -14,10 +14,6 @@
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
 
-// The curve of the marker this unit creates has an inline destructor in the
-// original's header, which offers the vector's Clear to this unit.
-inline TUnk7F1F6A24::~TUnk7F1F6A24() {}
-
 // The "prop_clef" name (the static at 0x80126CF8).
 static TPString8Static s_strPropClef = "prop_clef";
 
