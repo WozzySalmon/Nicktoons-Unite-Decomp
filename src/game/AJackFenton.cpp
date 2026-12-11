@@ -27,20 +27,34 @@
 #include "toshi/TMatrix44.h"
 
 extern TPString8 lbl_801970AC __asm__("lbl_801970AC");
+
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+
 extern TPString8 lbl_80196F84 __asm__("lbl_80196F84");
+
 extern TPString8 lbl_80196F88 __asm__("lbl_80196F88");
+
 extern TPString8 lbl_80196F8C __asm__("lbl_80196F8C");
+
 extern TPString8 lbl_80196C8C __asm__("lbl_80196C8C");
+
 extern TPString8 lbl_80196C90 __asm__("lbl_80196C90");
+
 extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+
 extern TPString8 lbl_80197270 __asm__("lbl_80197270");
+
 extern TPString8 lbl_80197274 __asm__("lbl_80197274");
+
 extern TFLOAT lbl_801973D8 __asm__("lbl_801973D8");
+
 extern TINT lbl_801973DC __asm__("lbl_801973DC");
+
 extern void *lbl_800A06E0 __asm__("_vt.12TUnk7F1F69B8");
 
 TDEFINE_CLASS(AJackFenton, AEnemy, 0x10000, 16);
+
+static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
 AJackFenton::AJackFenton()
     : AEnemy(lbl_801970AC), m_iUnk400(0),
@@ -111,6 +125,35 @@ AJackFenton::~AJackFenton()
         delete m_pUnk3B4;
 }
 
+void *AJackFenton::Unk7F079730()
+{
+    ANTWorldEntity *pEntity = this;
+    AJackFentonBehaviour *pBehaviour = static_cast<AJackFentonBehaviour *>(AJackFentonBehaviour::ms_oClass.CreateObject());
+    pBehaviour->Unk10(pEntity);
+    pBehaviour->m_pUnk0C = pEntity;
+    pBehaviour->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
+    pEntity->m_oComponents.Unk7F074AB4(pBehaviour);
+    return pBehaviour;
+}
+
+void AJackFenton::Unk7F0797A4()
+{
+    ANTWorldEntity *pEntity = this;
+    AEnemySchedule *pSchedule = static_cast<AEnemySchedule *>(AEnemySchedule::ms_oClass.CreateObject());
+    pSchedule->Unk10(pEntity);
+    pSchedule->m_pUnk0C = pEntity;
+    pSchedule->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
+    pEntity->m_oComponents.Unk7F074AB4(pSchedule);
+}
+
+void AJackFenton::Unk7F0BCCC0(TINT a_iUnk)
+{
+    ANTWorldEntity *pEntity = this;
+    AEnemy::Unk7F0BCCC0(a_iUnk);
+    AEnemySchedule *pSchedule = pEntity->FindComponent<AEnemySchedule>();
+    pSchedule->Unk7F1C1548(1);
+}
+
 void AJackFenton::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AEnemy::Unk7F082B5C(a_fDeltaTime);
@@ -172,30 +215,33 @@ void AJackFenton::Unk7F083C50()
     m_aGloves[1]->Unk7F05BBDC(m);
 }
 
-void AJackFenton::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+void AJackFenton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    void *pArg = a_pUnk;
-    TVector4 *pOut = a_pOut;
-    if (a_iState == 0x10)
+    const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    AAnimationBreakpointFrame *pEvent = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    if (pEvent->GetClass() != pClass)
         return;
-    if (a_iState == 0x8B) {
-        ANTCharEntity *pChar = this;
-        pChar->m_fUnk158 = 3.0f;
-        pChar->m_fUnk15C = 3.0f;
-        AEnemy::Unk7F084650(pArg, 0x8B, pOut);
-        return;
+    if (pEvent->m_strName == lbl_80196C90) {
+        m_oComponents.m_pMotor->Unk41(0);
+        TINT iType = 0x1D;
+        TVector4 vUp = Unk7F084050();
+        if (Unk7F084624() == 0x5C)
+            iType = 0x1E;
+        else if (Unk7F084624() == 0x5D)
+            iType = 0x1F;
+        vUp.Multiply(3.0f);
+        m_oComponents.m_pMotor->Unk7F0BB154(vUp, 0.15f, -15.0f);
+        if (lbl_801973DC == 0) {
+            lbl_801973D8 = Unk7F312390(DegreesToRadians(35.0f));
+            lbl_801973DC = 1;
+        }
+        Unk7F0C00D4(Unk7F084050(), 2.0f, lbl_801973D8, iType, 1, TVector4::VEC_ZERO);
+    } else if (pEvent->m_strName == lbl_80196C8C) {
+        m_oComponents.m_pMotor->Unk41(1);
     }
-    if (a_iState == 0x8C) {
-        ANTCharEntity *pChar = this;
-        pChar->m_fUnk158 = 1.0f;
-        pChar->m_fUnk15C = 1.0f;
-        static_cast<ANTWorldEntity *>(this)->Unk7F084810(2, -1.0f);
-        AEnemy::Unk7F084650(pArg, 0x8C, pOut);
-        return;
-    }
-    if (static_cast<ANTCharEntity *>(this)->m_iUnk2B4 != 0)
-        AEnemy::Unk7F084650(pArg, a_iState, pOut);
 }
+
+void AJackFenton::Unk7F084690() {}
 
 void AJackFenton::Unk7F08048C()
 {
@@ -275,34 +321,29 @@ void AJackFenton::Unk7F07C86C(TFLOAT a_fDeltaTime)
     }
 }
 
-
-void *AJackFenton::Unk7F079730()
+void AJackFenton::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
-    ANTWorldEntity *pEntity = this;
-    AJackFentonBehaviour *pBehaviour = static_cast<AJackFentonBehaviour *>(AJackFentonBehaviour::ms_oClass.CreateObject());
-    pBehaviour->Unk10(pEntity);
-    pBehaviour->m_pUnk0C = pEntity;
-    pBehaviour->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
-    pEntity->m_oComponents.Unk7F074AB4(pBehaviour);
-    return pBehaviour;
-}
-
-void AJackFenton::Unk7F0797A4()
-{
-    ANTWorldEntity *pEntity = this;
-    AEnemySchedule *pSchedule = static_cast<AEnemySchedule *>(AEnemySchedule::ms_oClass.CreateObject());
-    pSchedule->Unk10(pEntity);
-    pSchedule->m_pUnk0C = pEntity;
-    pSchedule->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
-    pEntity->m_oComponents.Unk7F074AB4(pSchedule);
-}
-
-void AJackFenton::Unk7F0BCCC0(TINT a_iUnk)
-{
-    ANTWorldEntity *pEntity = this;
-    AEnemy::Unk7F0BCCC0(a_iUnk);
-    AEnemySchedule *pSchedule = pEntity->FindComponent<AEnemySchedule>();
-    pSchedule->Unk7F1C1548(1);
+    void *pArg = a_pUnk;
+    TVector4 *pOut = a_pOut;
+    if (a_iState == 0x10)
+        return;
+    if (a_iState == 0x8B) {
+        ANTCharEntity *pChar = this;
+        pChar->m_fUnk158 = 3.0f;
+        pChar->m_fUnk15C = 3.0f;
+        AEnemy::Unk7F084650(pArg, 0x8B, pOut);
+        return;
+    }
+    if (a_iState == 0x8C) {
+        ANTCharEntity *pChar = this;
+        pChar->m_fUnk158 = 1.0f;
+        pChar->m_fUnk15C = 1.0f;
+        static_cast<ANTWorldEntity *>(this)->Unk7F084810(2, -1.0f);
+        AEnemy::Unk7F084650(pArg, 0x8C, pOut);
+        return;
+    }
+    if (static_cast<ANTCharEntity *>(this)->m_iUnk2B4 != 0)
+        AEnemy::Unk7F084650(pArg, a_iState, pOut);
 }
 
 void AJackFenton::Unk7F08461C(TINT a_iUnk)
@@ -310,34 +351,6 @@ void AJackFenton::Unk7F08461C(TINT a_iUnk)
     AEnemy::Unk7F08461C(a_iUnk);
     for (TINT i = 0; i < 2; i++)
         m_aGloves[i]->Unk7F05C010(a_iUnk);
-}
-
-static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
-
-void AJackFenton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
-{
-    const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    AAnimationBreakpointFrame *pEvent = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
-    if (pEvent->GetClass() != pClass)
-        return;
-    if (pEvent->m_strName == lbl_80196C90) {
-        m_oComponents.m_pMotor->Unk41(0);
-        TINT iType = 0x1D;
-        TVector4 vUp = Unk7F084050();
-        if (Unk7F084624() == 0x5C)
-            iType = 0x1E;
-        else if (Unk7F084624() == 0x5D)
-            iType = 0x1F;
-        vUp.Multiply(3.0f);
-        m_oComponents.m_pMotor->Unk7F0BB154(vUp, 0.15f, -15.0f);
-        if (lbl_801973DC == 0) {
-            lbl_801973D8 = Unk7F312390(DegreesToRadians(35.0f));
-            lbl_801973DC = 1;
-        }
-        Unk7F0C00D4(Unk7F084050(), 2.0f, lbl_801973D8, iType, 1, TVector4::VEC_ZERO);
-    } else if (pEvent->m_strName == lbl_80196C8C) {
-        m_oComponents.m_pMotor->Unk41(1);
-    }
 }
 
 void AJackFenton::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
@@ -382,13 +395,17 @@ void AJackFenton::Unk7F0BFB04(TINT a_iUnk)
 // The rest are the original's inline virtual functions: GCC writes them
 // after the static initialiser, in the order of these definitions.
 inline TINT AJackFenton::Unk145() { return 0x14; }
+
 inline TBOOL AJackFenton::Unk7F080464() { return TFALSE; }
+
 inline TBOOL AJackFenton::Unk7F08046C() { return TFALSE; }
+
 inline TINT AJackFenton::Unk7F084664() { return 0; }
-inline void AJackFenton::Unk7F084690() {}
+
 inline TINT AJackFenton::Unk7F0C0840() { return static_cast<ANTCharEntity *>(this)->m_iUnk2B4 ^ 1; }
+
 inline void AJackFenton::Unk7F0BEBC0(const TVector4 &a_rcFrom) {}
-inline TBOOL AJackFenton::Unk7F080388() { return static_cast<ANTCharEntity *>(this)->m_iUnk2B4; }
+
 inline TINT AJackFenton::Unk7F0803D4()
 {
     AEnemy *pEnemy = this;
@@ -398,5 +415,16 @@ inline TINT AJackFenton::Unk7F0803D4()
         iResult = 1;
     return iResult;
 }
+
+inline TBOOL AJackFenton::Unk7F080388() { return static_cast<ANTCharEntity *>(this)->m_iUnk2B4; }
+
 inline TFLOAT AJackFenton::Unk7F080494() { return 0.1f; }
+
 inline void AJackFenton::Unk7F07E24C() { ANTCharEntity::Unk7F07E24C(); }
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT AJackFenton_StrippedConstant()
+{
+    return -1.0f;
+}

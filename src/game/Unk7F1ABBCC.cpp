@@ -342,3 +342,10 @@ void TUnk7F1ABBCCVisible::Push(TUnk7F1ACA78 *const &a_rpArea)
     m_apItems[m_iCount] = a_rpArea;
     m_iCount++;
 }
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT Unk7F1ABBCC_StrippedConstant()
+{
+    return -1.0f;
+}

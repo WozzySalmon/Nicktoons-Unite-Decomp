@@ -20907,3 +20907,12 @@ Not fixed:
   three ribbon effect names (as in AWeaponFoamGloves) and a trailing -1.0f.
 - Still open: fn_7F18E808 (124 off); its function-local statics
   (`s_fSlamDot` ... in `.sbss`) keep `lbl_` names.
+
+## game/AJackFenton (.rodata range, functions' constants counted)
+
+- `.rodata 0x8006C340-0x8006CA30` and original order (one-piece splitunit);
+  `Unk7F084690` is an ordinary function (in place), trailing -1.0f stand-in.
+- Still open: the constructor (429 vs 442): the original calls
+  `ANTCharEntity::Unk7F082B04` directly and has no 0.1f in the pool (its
+  word there is an unread -1.0f), so the `TUnk7F1E5D34` argument comes
+  from elsewhere.
