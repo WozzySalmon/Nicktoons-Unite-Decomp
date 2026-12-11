@@ -2,6 +2,8 @@
 // (include/game/AAnimatableObject.h), as in OpenBarnyard's
 // Animation/AAnimatableObject.cpp.
 #include <new>
+// TRenderName.h's "" and "[ERROR] ..." follow "bad_alloc" in the original.
+#include "toshi/TRenderName.h"
 #define AANIMATABLEOBJECT_CPP
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpoint.h"
@@ -133,6 +135,10 @@ TFLOAT AAnimatableObject::Unk7F020F20(const TPString8 &a_rcName)
         return m_oUnk18.Unk7F024C08(pRef);
     return 0.0f;
 }
+
+// The original's .rodata has a 0.0f here that no function left in the file
+// reads (a stripped one).
+static TSTRIPPED TFLOAT AAnimatableObject_StrippedZero() { return 0.0f; }
 
 TFLOAT AAnimatableObject::Unk7F020F98(const TPString8 &a_rcName)
 {
