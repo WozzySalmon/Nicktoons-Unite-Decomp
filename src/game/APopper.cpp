@@ -531,3 +531,7 @@ inline void APopper::Unk7F07F1A4(TINT /*a_iType*/) {}
 inline TFLOAT APopper::Unk7F080494() { return -1.0f; }
 
 inline TINT APopper::Unk7F080484() { return 1; }
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT APopper_StrippedMinusOne() { return -1.0f; }

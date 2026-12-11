@@ -219,3 +219,7 @@ void APropPrism::Unk7F1347CC(TINT a_iUnk)
         m_iUnk174 = -1;
     }
 }
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT APropPrism_StrippedMinusOne() { return -1.0f; }

@@ -381,3 +381,7 @@ TBOOL PProperties::Unk7F2866B0(TQuaternion &a_rOut, const TPString8 &a_rcName, T
         return TTRUE;
     return TFALSE;
 }
+
+// The original's "%i" belongs to no function left in the file (a stripped
+// one that formatted an integer property).
+static TSTRIPPED const TCHAR *PProperties_StrippedIntFormat() { return "%i"; }
