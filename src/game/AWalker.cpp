@@ -3,6 +3,9 @@
 // are driven by a state machine in slot 11.
 
 #include "game/AWalker.h"
+// Nothing here uses it, but its two HAL names follow the "[ERROR]" text in
+// the original's .rodata.
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk7F022F6C.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAINavigator.h"
@@ -312,11 +315,12 @@ void AWalker::Unk7F0F3AF4()
             ANTWorldEntity *pFound = pResults[i].m_pEntity;
             vTo = pFound->m_vTranslation;
             vDir = vTo - GetTranslation();
+            const TFLOAT fMaxHeight = 0.2f;
             TFLOAT fHeight = vDir.y;
             vDir.NormaliseXZ();
             vFace = pChar->Unk7F084050();
             vFace.NormaliseXZ();
-            if (!(vFace.GetAngleBetweenVector(vDir) >= 0.87266469f) && !(fHeight >= 0.2f)) {
+            if (!(vFace.GetAngleBetweenVector(vDir) >= 0.87266469f) && !(fHeight >= fMaxHeight)) {
                 TVector4 vPush = mHand.GetTranslation();
                 if (pFound->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
                     if (static_cast<APlayerEntity *>(pFound)->Unk7F0A5660()->Unk7F1ED4DC())
@@ -780,4 +784,12 @@ void AWalker::Unk7F0BFB04(TINT a_iUnk)
     AEnemyBoss *pBoss = static_cast<AEnemyBoss *>(this);
     pBoss->Unk7F08461C(a_iUnk ^ 1);
     AEnemy::Unk7F0BFB04(a_iUnk);
+}
+
+// The original's last constant, -1.0f, is read by no code: a constant of a
+// function the linker removed (TSTRIPPED, include/toshi/Defines.h). This
+// stand-in gives it; what the function was is unknown.
+static TSTRIPPED TFLOAT AWalker_StrippedConstant()
+{
+    return -1.0f;
 }
