@@ -1,6 +1,4 @@
-// Unit 0x7F26546C-0x7F268718: TGUIPropertySpec, TGUIPropertySpecSimple and
-// TGUIScreen, as in OpenBarnyard's Toshi/TGUI (TGUIPropertySpec.cpp,
-// TGUIPropertySpecSimple.cpp and TGUIScreen.cpp).
+// Unit 0x7F266088-0x7F268718: TGUIScreen (OpenBarnyard's Toshi/TGUI TGUIScreen.cpp).
 #include <new>
 #include "toshi/TGUIPropertySpec.h"
 #include "toshi/TGUIScreen.h"
@@ -17,25 +15,39 @@
 #include "toshi/TMath.h"
 
 extern TPString8 lbl_80197534 __asm__("lbl_80197534");
+
 static TINT lbl_80197528 __asm__("lbl_80197528");
+
 extern TGUIWidgetInfo lbl_8012E28C __asm__("lbl_8012E28C");
 
 // Provided by other units; their owners aren't visible in this one.
 extern void Unk7F273224(TGUIWidget *a_pWidget) __asm__("fn_7F273224");
+
 extern TBOOL CanFocus__7TGUIWidget(TGUIWidget *a_pWidget) __asm__("fn_7F273E0C");
+
 extern TBOOL Unk7F273CA0(TGUIWidget *a_pWidget) __asm__("fn_7F273CA0");
+
 extern TGUIWidget *Unk7F273AE4(TGUIWidget *a_pWidget) __asm__("fn_7F273AE4");
+
 extern TGUIWidget *Unk7F2749C0(TGUIWidget *a_pWidget) __asm__("fn_7F2749C0");
+
 extern TGUIWidget *FindFocusNeighbour__10TGUIWindowP10TGUIWidgetQ210TGUIWidget18NeighbourDirection(
     TGUIWidget *a_pWidget, TGUIWidget *a_pFrom, TGUIWidget::NeighbourDirection a_eDirection);
+
 extern TINT Unk7F2743C8(TGUIScreen *a_pScreen, TGUIInputContext *a_pContext, TINT a_iUnk) __asm__("fn_7F2743C8");
+
 extern void Unk7F274908(void *a_pWidget, void *a_pManager, void *a_pPre, void *a_pPost)
     __asm__("fn_7F274908");
+
 extern void Unk7F273CD0(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY)
     __asm__("fn_7F273CD0");
+
 extern void Unk7F274C44(void) __asm__("fn_7F274C44");
+
 void Unk7F267EB4(TGUIWidget *a_pWidget);
+
 void Unk7F267EE8(TGUIWidget *a_pWidget);
+
 extern void Unk7F273F5C(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("fn_7F273F5C");
 
 extern void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
@@ -44,185 +56,42 @@ static TBOOL IsWidgetOrDescendant(TGUIWidget *a_pWidget, TGUIWidget *a_pAncestor
 
 // The focus path is a stack of at most 32 widgets; its count is the first word.
 extern TUnk8012DFF4 s_oFocusPath;
+
 static void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget);
+
 static TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack);
+
 static TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack);
 
-// ---------------------------------------------------------------------------
-// TGUIPropertySpec
-// ---------------------------------------------------------------------------
-
-TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName)
-    : TUnk7F26546C(PPropertyValue::TYPE_UNDEF)
+static TBOOL IsWidgetOrDescendant(TGUIWidget *a_pWidget, TGUIWidget *a_pAncestor)
 {
-    m_strName.m_pPtr = TNULL;
-    m_strName = a_rName;
-    m_strUnknown.m_pPtr = TNULL;
-    m_strUnknown = lbl_80197534;
-    m_bAutoInstall = TFALSE;
-    m_pSourceClass = TNULL;
-    m_iSortHint = 0;
-    m_eKind = KIND_VALUE;
-}
-
-TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName, const TClass *a_pType,
-                                   const TPString8 &a_rcUnknown, TBOOL a_bAutoInstall,
-                                   const TClass *a_pSourceClass, TINT a_iSortHint)
-    : TUnk7F26546C(a_pType)
-{
-    m_strName.m_pPtr = TNULL;
-    m_strName = a_rName;
-    m_strUnknown.m_pPtr = TNULL;
-    m_strUnknown = a_rcUnknown;
-    m_bAutoInstall = a_bAutoInstall;
-    m_pSourceClass = a_pSourceClass;
-    m_iSortHint = a_iSortHint;
-    m_eKind = KIND_VALUE;
-}
-
-TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName, const TClass *a_pType,
-                                   const TPString8 &a_rcUnknown, TBOOL a_bAutoInstall,
-                                   const TClass *a_pSourceClass, TINT a_iSortHint,
-                                   TINT a_iEnumCount, const TCHAR *const *a_ppEnumNames)
-    : TUnk7F26546C(a_pType, a_rName, a_rcUnknown)
-{
-    m_bAutoInstall = a_bAutoInstall;
-    m_pSourceClass = a_pSourceClass;
-    m_iSortHint = a_iSortHint;
-    m_eKind = KIND_ENUMERATED;
-    m_iEnumCount = a_iEnumCount;
-    m_pEnumNames = new TPString8[a_iEnumCount];
-    for (TINT i = 0; i < m_iEnumCount; i++)
-        m_pEnumNames[i] = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_ppEnumNames[i], TNULL);
-}
-
-TGUIPropertySpec::TGUIPropertySpec(const TGUIPropertySpec &a_rcOther)
-    : TUnk7F26546C(a_rcOther)
-{
-    m_bAutoInstall = a_rcOther.m_bAutoInstall;
-    m_pSourceClass = a_rcOther.m_pSourceClass;
-    m_eKind = a_rcOther.m_eKind;
-    switch (m_eKind) {
-        case KIND_ENUMERATED:
-            m_iEnumCount = a_rcOther.m_iEnumCount;
-            m_pEnumNames = new TPString8[m_iEnumCount];
-            for (TINT i = 0; i < m_iEnumCount; i++)
-                m_pEnumNames[i] = a_rcOther.m_pEnumNames[i];
-            break;
-        case KIND_CLASS_NAME:
-            m_iEnumCount = a_rcOther.m_iEnumCount;
-            break;
+    for (TGUIWidget *p = a_pWidget; p; p = p->m_pParent) {
+        if (p == a_pAncestor)
+            return TTRUE;
     }
+    return TFALSE;
 }
 
-TGUIPropertySpec::~TGUIPropertySpec()
-{
-    if (m_eKind == KIND_ENUMERATED && m_pEnumNames)
-        delete[] m_pEnumNames;
-}
+TClass TGUIScreen::ms_oClass("TGUIScreen", &TGUIWidget::ms_oClass, TGUIScreen::CreateTObject,
+                             TGUIScreen::CreateTObjectInPlace, TGUIScreen::InitialiseClass,
+                             TGUIScreen::DeinitialiseClass, 0x10000, sizeof(TGUIScreen), 1);
 
-TGUIPropertySpec &TGUIPropertySpec::operator=(const TGUIPropertySpec &a_rcOther)
-{
-    m_pType = a_rcOther.m_pType;
-    m_strName = a_rcOther.m_strName;
-    m_strUnknown = a_rcOther.m_strUnknown;
-    m_bAutoInstall = a_rcOther.m_bAutoInstall;
-    m_pSourceClass = a_rcOther.m_pSourceClass;
-    m_iSortHint = a_rcOther.m_iSortHint;
-    switch (m_eKind) {
-        case KIND_ENUMERATED:
-            m_iEnumCount = a_rcOther.m_iEnumCount;
-            if (m_pEnumNames)
-                delete[] m_pEnumNames;
-            if (!a_rcOther.m_pEnumNames) {
-                m_pEnumNames = TNULL;
-            }
-            else {
-                m_pEnumNames = new TPString8[m_iEnumCount];
-                for (TINT i = 0; i < m_iEnumCount; i++)
-                    m_pEnumNames[i] = a_rcOther.m_pEnumNames[i];
-            }
-            break;
-        case KIND_CLASS_NAME:
-            m_iEnumCount = a_rcOther.m_iEnumCount;
-            break;
-    }
-    return *this;
-}
+TGUIWidgetInfo TGUIScreen::ms_pWidgetInfo;
 
-TINT TGUIPropertySpec::GetEnumValue(const TPString8 &a_rName) const
-{
-    for (TINT i = 0; i < m_iEnumCount; i++) {
-        if (m_pEnumNames[i] == a_rName)
-            return i;
-    }
-    return -1;
-}
+TGUIDeserialisable::PropertySet *TGUIScreen::ms_oPropertySet = TNULL;
 
-// ---------------------------------------------------------------------------
-// TGUIPropertySpecSimple
-// ---------------------------------------------------------------------------
+TGUIDeserialisable::PropertySet *TGUIScreen::ms_oPropertySetOrdered = TNULL;
 
-TGUIPropertySpecSimple::TGUIPropertySpecSimple(const TPString8 &a_rName)
-    : TGUIPropertySpec(a_rName), m_fnSet(TNULL), m_fnGet(TNULL)
-{
-}
-
-TGUIPropertySpecSimple::TGUIPropertySpecSimple(const TPString8 &a_rName, t_Setter a_pSetter,
-                                               t_Getter a_pGetter, const TClass *a_pType,
-                                               const TPString8 &a_rcCategory, TBOOL a_bAutoInstall,
-                                               const TClass *a_pSourceClass, TINT a_iSortHint)
-    : TGUIPropertySpec(a_rName, a_pType, a_rcCategory, a_bAutoInstall, a_pSourceClass, a_iSortHint),
-      m_fnSet(a_pSetter), m_fnGet(a_pGetter)
-{
-}
-
-TGUIPropertySpecSimple::TGUIPropertySpecSimple(const TPString8 &a_rName, t_Setter a_pSetter,
-                                               t_Getter a_pGetter, const TClass *a_pType,
-                                               const TPString8 &a_rcCategory, TBOOL a_bAutoInstall,
-                                               const TClass *a_pSourceClass, TINT a_iSortHint,
-                                               TINT a_iEnumCount, const TCHAR *const *a_ppEnumNames)
-    : TGUIPropertySpec(a_rName, a_pType, a_rcCategory, a_bAutoInstall, a_pSourceClass, a_iSortHint,
-                       a_iEnumCount, a_ppEnumNames),
-      m_fnSet(a_pSetter), m_fnGet(a_pGetter)
-{
-}
-
-TGUIPropertySpecSimple::TGUIPropertySpecSimple(const TGUIPropertySpecSimple &a_rcOther)
-    : TGUIPropertySpec(a_rcOther), m_fnSet(a_rcOther.m_fnSet), m_fnGet(a_rcOther.m_fnGet),
-      m_fnValidate(a_rcOther.m_fnValidate)
-{
-}
-
-TGUIPropertySpecSimple::~TGUIPropertySpecSimple() {}
-
-TGUIPropertySpec *TGUIPropertySpecSimple::Clone() const
-{
-    return new TGUIPropertySpecSimple(*this);
-}
-
-void TGUIPropertySpecSimple::set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
-{
-    (a_pObject->*m_fnSet)(a_rcValue);
-}
-
-PPropertyValue TGUIPropertySpecSimple::get(const TGUIDeserialisable *a_pObject) const
-{
-    return (a_pObject->*m_fnGet)();
-}
-
-TBOOL TGUIPropertySpecSimple::validate(const TGUIDeserialisable *a_pObject,
-                                       const PPropertyValue &a_rcValue) const
-{
-    return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnValidate)(a_rcValue);
-}
+TUnk8012DFF4 s_oFocusPath;
 
 // ---------------------------------------------------------------------------
 // TGUIScreen
 // ---------------------------------------------------------------------------
 
 TClass *TGUIScreen::GetClass() const { return &ms_oClass; }
+
 TObject *TGUIScreen::CreateTObject() { return TNULL; }
+
 TObject *TGUIScreen::CreateTObjectInPlace(void *a_pPtr) { return TNULL; }
 
 TGUIScreen::TGUIScreen()
@@ -303,7 +172,9 @@ void TGUIScreen::DeinitialiseClass()
 }
 
 TGUIWidget *TGUIScreen::Clone() const { return new TGUIScreen(*this); }
+
 void TGUIScreen::Pack() { Unk7F274C44(); }
+
 void TGUIScreen::Layout(TINT16 a_iMaxWidth, TINT16 a_iMaxHeight) { m_bLayoutValid = TTRUE; }
 
 void TGUIScreen::SetInputContext(TGUIInputContext *a_pInputContext)
@@ -317,11 +188,13 @@ void TGUIScreen::SetInputContext(TGUIInputContext *a_pInputContext)
 
 // The input manager at the top of the stack (the screen itself at index 0).
 TGUIInputManager *TGUIScreen::GetInputManager() { return m_apInputManagers[m_iInputManagerTop]; }
+
 void TGUIScreen::PushInputManager(TGUIInputManager *a_pManager)
 {
     if (++m_iInputManagerTop < MAX_INPUT_MANAGERS)
         m_apInputManagers[m_iInputManagerTop] = a_pManager;
 }
+
 void TGUIScreen::PopInputManager(TGUIInputManager *a_pManager)
 {
     if (--m_iInputManagerTop < 0)
@@ -445,41 +318,6 @@ void TGUIScreen::Unk7F26734C(TGUIWidget *a_pWidget)
     }
 }
 
-TBOOL TGUIScreen::OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-{
-    if (TGUIWidget::OnButtonPress(a_pEvent, a_uiActions) == 1)
-        return TTRUE;
-    if ((a_uiActions & Action_Navigate) && m_pFocusedWidget != this && m_pFocusedWidget) {
-        a_pEvent->m_pSource->StartRepeat(a_pEvent->m_iDoodad, 0.5f, 0.25f);
-        if (a_uiActions & Action_North) return MoveFocus(TGUIWidget::NeighbourDirection_North);
-        else if (a_uiActions & Action_East) return MoveFocus(TGUIWidget::NeighbourDirection_East);
-        else if (a_uiActions & Action_South) return MoveFocus(TGUIWidget::NeighbourDirection_South);
-        else if (a_uiActions & Action_West) return MoveFocus(TGUIWidget::NeighbourDirection_West);
-    }
-    return TFALSE;
-}
-
-TBOOL TGUIScreen::OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-{
-    if (TGUIWidget::OnButtonRepeat(a_pEvent, a_uiActions) == 1)
-        return TTRUE;
-    if ((a_uiActions & Action_Navigate) && m_pFocusedWidget != this && m_pFocusedWidget) {
-        if (a_uiActions & Action_North) return MoveFocus(TGUIWidget::NeighbourDirection_North);
-        else if (a_uiActions & Action_East) return MoveFocus(TGUIWidget::NeighbourDirection_East);
-        else if (a_uiActions & Action_South) return MoveFocus(TGUIWidget::NeighbourDirection_South);
-        else if (a_uiActions & Action_West) return MoveFocus(TGUIWidget::NeighbourDirection_West);
-    }
-    return TFALSE;
-}
-
-TBOOL TGUIScreen::OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-{
-    TUINT uiMask = a_uiActions & Action_Navigate;
-    if (uiMask == 0)
-        return TGUIWidget::OnButtonRelease(a_pEvent, a_uiActions);
-    return TFALSE;
-}
-
 TBOOL TGUIScreen::DoButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
 {
     if (a_uiActions & Action_PointerClick) {
@@ -562,15 +400,6 @@ TBOOL TGUIScreen::NotifyInputEvent(TInputInterface::InputEvent *a_pEvent)
     }
 }
 
-static TBOOL IsWidgetOrDescendant(TGUIWidget *a_pWidget, TGUIWidget *a_pAncestor)
-{
-    for (TGUIWidget *p = a_pWidget; p; p = p->m_pParent) {
-        if (p == a_pAncestor)
-            return TTRUE;
-    }
-    return TFALSE;
-}
-
 TBOOL TGUIScreen::SetPointerPosition(TINT a_iX, TINT a_iY)
 {
     TINT iX = TMath::Max(0, TMath::Min((TINT)m_iWidth - 1, a_iX));
@@ -642,43 +471,29 @@ void TGUIScreen::ApplyPointerAccel(TINT &a_rX, TINT &a_rY)
         a_rY *= 2;
 }
 
-// ---------------------------------------------------------------------------
-// Small functions of this unit, some of them inline in the original and
-// therefore emitted after the static initialiser.
-// ---------------------------------------------------------------------------
+void Unk7F267EB4(TGUIWidget *a_pWidget) { a_pWidget->OnPointerExit(); }
 
-static void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget)
+void Unk7F267EE8(TGUIWidget *a_pWidget) { a_pWidget->OnPointerEnter(); }
+
+void TGUIScreen::Unk7F267F1C(TGUIWidget *a_pWidget)
 {
-    a_pStack->m_apWidgets[a_pStack->m_iSize] = *a_ppWidget;
-    ++a_pStack->m_iSize;
+    Unk7F26734C(a_pWidget);
+    if (m_pFocusedWidget && IsWidgetOrDescendant(m_pFocusedWidget, a_pWidget))
+        ChangeWidgetFocus(a_pWidget->m_pParent, TFALSE);
+    if (m_pPointerGrabWidget && IsWidgetOrDescendant(m_pPointerGrabWidget, a_pWidget))
+        Unk7F2672C0(m_pPointerGrabWidget);
+    if (m_pWidgetUnderPointer && IsWidgetOrDescendant(m_pWidgetUnderPointer, a_pWidget)) {
+        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent,
+                    (void *)&Unk7F267EB4, (void *)&Unk7F267EE8);
+        TGUIWidget *pOld = m_pWidgetUnderPointer;
+        m_pWidgetUnderPointer = a_pWidget->m_pParent;
+        TGUIWidget *aEvent[2] = { pOld, m_pWidgetUnderPointer };
+        m_oRolloverEmitter.Throw((void *)aEvent);
+    }
 }
 
-static TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack) { return a_pStack->m_iSize == 0; }
+void TGUIScreen::NotifyFocusGained() {}
 
-static TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack)
-{
-    TINT iSize = a_pStack->m_iSize - 1;
-    a_pStack->m_iSize = iSize;
-    if (iSize < 0)
-        a_pStack->m_iSize = 0;
-    return &a_pStack->m_apWidgets[a_pStack->m_iSize];
-}
-
-TClass TGUIScreen::ms_oClass("TGUIScreen", &TGUIWidget::ms_oClass, TGUIScreen::CreateTObject,
-                             TGUIScreen::CreateTObjectInPlace, TGUIScreen::InitialiseClass,
-                             TGUIScreen::DeinitialiseClass, 0x10000, sizeof(TGUIScreen), 1);
-TGUIWidgetInfo TGUIScreen::ms_pWidgetInfo;
-TGUIDeserialisable::PropertySet *TGUIScreen::ms_oPropertySet = TNULL;
-TGUIDeserialisable::PropertySet *TGUIScreen::ms_oPropertySetOrdered = TNULL;
-TUnk8012DFF4 s_oFocusPath;
-
-// Inline in the original, emitted after the static initialiser.
-TBOOL TGUIScreen::Deserialise(const PProperties *a_pProperties) { return TFALSE; }
-TBOOL TGUIScreen::Serialise(PProperties *a_pProperties) { return TFALSE; }
-TGUIDeserialisable::PropertySet *TGUIScreen::GetPropertyInfoSet() const { return ms_oPropertySet; }
-TGUIDeserialisable::PropertySet *TGUIScreen::GetPropertyInfoOrderedSet() const { return ms_oPropertySetOrdered; }
-void *TGUIScreen::GetWidgetInfo() { return &ms_pWidgetInfo; }
-TGUIWidget *TGUIScreen::AllowsFocus(TGUIWidget *a_pWidget) { return a_pWidget; }
 void TGUIScreen::NotifyDescendantAddition(TGUIWidget *a_pWidget)
 {
     if (!m_pPointerGrabWidget)
@@ -686,6 +501,7 @@ void TGUIScreen::NotifyDescendantAddition(TGUIWidget *a_pWidget)
     a_pWidget->Unknown_0x40();
     TGUIWidget::NotifyDescendantAddition(a_pWidget);
 }
+
 void TGUIScreen::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
 {
     for (TINT i = m_aFocusGrabs.Size() - 1; i >= 0; i--) {
@@ -731,22 +547,72 @@ void TGUIScreen::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pO
     TGUIWidget::NotifyDescendantRemoved(a_pWidget, a_pOldParent);
 }
 
-void Unk7F267EB4(TGUIWidget *a_pWidget) { a_pWidget->OnPointerExit(); }
-void Unk7F267EE8(TGUIWidget *a_pWidget) { a_pWidget->OnPointerEnter(); }
-void TGUIScreen::NotifyFocusGained() {}
-void TGUIScreen::Unk7F267F1C(TGUIWidget *a_pWidget)
+TBOOL TGUIScreen::OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
 {
-    Unk7F26734C(a_pWidget);
-    if (m_pFocusedWidget && IsWidgetOrDescendant(m_pFocusedWidget, a_pWidget))
-        ChangeWidgetFocus(a_pWidget->m_pParent, TFALSE);
-    if (m_pPointerGrabWidget && IsWidgetOrDescendant(m_pPointerGrabWidget, a_pWidget))
-        Unk7F2672C0(m_pPointerGrabWidget);
-    if (m_pWidgetUnderPointer && IsWidgetOrDescendant(m_pWidgetUnderPointer, a_pWidget)) {
-        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent,
-                    (void *)&Unk7F267EB4, (void *)&Unk7F267EE8);
-        TGUIWidget *pOld = m_pWidgetUnderPointer;
-        m_pWidgetUnderPointer = a_pWidget->m_pParent;
-        TGUIWidget *aEvent[2] = { pOld, m_pWidgetUnderPointer };
-        m_oRolloverEmitter.Throw((void *)aEvent);
+    if (TGUIWidget::OnButtonPress(a_pEvent, a_uiActions) == 1)
+        return TTRUE;
+    if ((a_uiActions & Action_Navigate) && m_pFocusedWidget != this && m_pFocusedWidget) {
+        a_pEvent->m_pSource->StartRepeat(a_pEvent->m_iDoodad, 0.5f, 0.25f);
+        if (a_uiActions & Action_North) return MoveFocus(TGUIWidget::NeighbourDirection_North);
+        else if (a_uiActions & Action_East) return MoveFocus(TGUIWidget::NeighbourDirection_East);
+        else if (a_uiActions & Action_South) return MoveFocus(TGUIWidget::NeighbourDirection_South);
+        else if (a_uiActions & Action_West) return MoveFocus(TGUIWidget::NeighbourDirection_West);
     }
+    return TFALSE;
 }
+
+TBOOL TGUIScreen::OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+{
+    if (TGUIWidget::OnButtonRepeat(a_pEvent, a_uiActions) == 1)
+        return TTRUE;
+    if ((a_uiActions & Action_Navigate) && m_pFocusedWidget != this && m_pFocusedWidget) {
+        if (a_uiActions & Action_North) return MoveFocus(TGUIWidget::NeighbourDirection_North);
+        else if (a_uiActions & Action_East) return MoveFocus(TGUIWidget::NeighbourDirection_East);
+        else if (a_uiActions & Action_South) return MoveFocus(TGUIWidget::NeighbourDirection_South);
+        else if (a_uiActions & Action_West) return MoveFocus(TGUIWidget::NeighbourDirection_West);
+    }
+    return TFALSE;
+}
+
+TBOOL TGUIScreen::OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+{
+    TUINT uiMask = a_uiActions & Action_Navigate;
+    if (uiMask == 0)
+        return TGUIWidget::OnButtonRelease(a_pEvent, a_uiActions);
+    return TFALSE;
+}
+
+TGUIDeserialisable::PropertySet *TGUIScreen::GetPropertyInfoSet() const { return ms_oPropertySet; }
+
+TGUIDeserialisable::PropertySet *TGUIScreen::GetPropertyInfoOrderedSet() const { return ms_oPropertySetOrdered; }
+
+// ---------------------------------------------------------------------------
+// Small functions of this unit, some of them inline in the original and
+// therefore emitted after the static initialiser.
+// ---------------------------------------------------------------------------
+
+static void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget)
+{
+    a_pStack->m_apWidgets[a_pStack->m_iSize] = *a_ppWidget;
+    ++a_pStack->m_iSize;
+}
+
+static TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack) { return a_pStack->m_iSize == 0; }
+
+static TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack)
+{
+    TINT iSize = a_pStack->m_iSize - 1;
+    a_pStack->m_iSize = iSize;
+    if (iSize < 0)
+        a_pStack->m_iSize = 0;
+    return &a_pStack->m_apWidgets[a_pStack->m_iSize];
+}
+
+void *TGUIScreen::GetWidgetInfo() { return &ms_pWidgetInfo; }
+
+TBOOL TGUIScreen::Serialise(PProperties *a_pProperties) { return TFALSE; }
+
+// Inline in the original, emitted after the static initialiser.
+TBOOL TGUIScreen::Deserialise(const PProperties *a_pProperties) { return TFALSE; }
+
+TGUIWidget *TGUIScreen::AllowsFocus(TGUIWidget *a_pWidget) { return a_pWidget; }

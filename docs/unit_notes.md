@@ -10395,7 +10395,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   statics/own-unit names, and 25 still differ. The unit's `.rodata` needs three `bad_alloc`
   blocks (the two property-specification files' vtables precede the screen
   file's block), which one source file cannot produce, so it cannot be linked
-  byte-for-byte as Matching yet.
+  byte-for-byte as Matching yet. Now split: the first "bad_alloc" (0x800AB0C0)
+  is `toshi/TGUIMemory.cpp`'s (now with `<new>`), the second block
+  (0x800AB0D0: "bad_alloc" and both vtables) is `toshi/TGUIPropertySpec.cpp`
+  (0x7F26546C-0x7F266088, TGUIPropertySpec and TGUIPropertySpecSimple in one
+  file), and TGUIScreen starts at 0x7F266088 with block 0x800AB150. Its pool
+  only differs from NotifyInputEvent's int-to-float constant on.
 
 - The unit holds three classes. `TGUIPropertySpec` and
   `TGUIPropertySpecSimple` (OpenBarnyard's `TGUI/TGUIPropertySpec*.cpp`) are
