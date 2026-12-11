@@ -1527,3 +1527,5 @@ Unk7F0B4350__15APlayerScheduleP8TVector4PP14ANTWorldEntity	game/APlayerSchedule	
 GetValue__15PPropertyReaderR14PPropertyValue	toshi/PPropertyReader	7F2896BC	claude	2026-12-11	nochange	2 off: original passes &oToken from r19 to Error in the $ branch, ours recomputes addi r4,r1,8; TString8 temp/named variants same; permuter cannot parse
 Unk7F244548__15GCSaveLoadStatePCUsiiiiii	game/GCSaveLoadState	7F244548	claude	2026-12-11	nochange	.rodata pool order (0.0f after 150): constant folding forms (10+0, w-(150+0), h*1, ?:) fold in the front end and pool nothing; TMath::Max/Min on args changes code
 fn_7F223528	game/Unk7F2220F8	7F223528	claude	2026-12-11	matched	colour written through a TUINT local (0xFFFFFFFF) fixes the two hoisted-constant registers
+fn_7F22338C	game/Unk7F2220F8	7F22338C	claude	2026-12-11	nochange	2 off: lis/ori of colour 0x7F7FE57F scheduled before addi r24 (colour pages); colour store orders, direct constant, TINT local, statement moves, permuter 600s kept nothing
+Tick__12TUnk7F1D08E0f	game/Unk7F1D08E0	7F1D17E4	claude	2026-12-11	nochange	code matches; pool order 255,8,0,0.9 vs original 0.9,255,0,8: moved 0.9f global, inline offset helper
