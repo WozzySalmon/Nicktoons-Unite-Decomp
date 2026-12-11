@@ -18,6 +18,11 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   record stack's PopBack and Clear, `TTextureStack` in
   `include/game/TUnk7F1ACA78.h`); the compiled `.rodata` is now 0x4F0 bytes
   against the range's 0x4A4, and `.bss` (0xE8) has no range yet.
+  Now linked (`Matching`): the template instances at the end are explicit
+  specializations written in address order between the `fn_` functions, and
+  `T2DList<ASoundCommand>::Size`/`Begin` and `T2DataVector<ASoundSample>::Clear`
+  (used first by `ASoundManager.h` inlines) are declared as specializations at
+  the top of the file.
 - `toshi/TMemory.cpp` (0x7F29C358-0x7F29D968, split from
   `game/Unk7F29ACF0.cpp`) is OpenBarnyard's TMemory without dlmalloc; 41 of
   44 functions match (`Alloc`, `CreateMemBlockInPlace` and
