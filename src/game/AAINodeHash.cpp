@@ -126,3 +126,7 @@ AAINodeHash::NodeRef *AAINodeHash::VicinityHashCompare(const TVector4 &a_rvPosit
 
     return m_aResults;
 }
+
+// The original's last constant is the int-to-float double of a stripped
+// function.
+static TSTRIPPED TFLOAT AAINodeHash_StrippedToFloat(TINT a_iValue) { return (TFLOAT)a_iValue; }
