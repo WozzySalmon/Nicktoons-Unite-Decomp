@@ -21063,3 +21063,10 @@ Not fixed:
   pooled strings; static initialisers are now `_GLOBAL_.I/D.GetClass__C15ASSeqController`.
   Its `.rodata` still differs around Unk7F23B5A0 (missing 2.0f, 1.0f; the
   "CalamitousBoss" string comes later in the original), which still differs.
+
+## game/AProjectileDoomsdayLaser (.rodata counted)
+
+- `<new>` first (it was missing), `TRenderName.h` and `TTextureFactory.h`,
+  original order, `Unk11`/`Unk12` inline (after the static initialiser),
+  trailing -1.0f stand-in. `Unk7F17ECD4` declares `const TFLOAT fRadius =
+  0.2f` first so 0.2f is pooled before 0.5f (same code).

@@ -1,6 +1,8 @@
 // Unit 0x7F17DB40-0x7F17F2C4: AProjectileDoomsdayLaser
 // (include/game/AProjectileDoomsdayLaser.h).
-
+#include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "toshi/TModel.h"
 #include "toshi/TMath.h"
 #include "game/AProjectileDoomsdayLaser.h"
@@ -15,8 +17,11 @@
 #include "game/TUnk801958E8.h"
 
 extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
+
 extern TPString8 lbl_80196F20 __asm__("lbl_80196F20");
+
 extern TPString8 lbl_80197004 __asm__("lbl_80197004");
+
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 TDEFINE_CLASS_NORUNTIME(AProjectileDoomsdayLaser, AProjectile, 0x10000, 1);
@@ -45,93 +50,6 @@ AProjectileDoomsdayLaser::AProjectileDoomsdayLaser(TINT a_iUnk38, TINT a_iUnkC4,
 AProjectileDoomsdayLaser::~AProjectileDoomsdayLaser()
 {
     Unk06();
-}
-
-void AProjectileDoomsdayLaser::Unk07()
-{
-    Unk06();
-}
-
-TFLOAT AProjectileDoomsdayLaser::Unk08()
-{
-    return 1.5625f;
-}
-
-TFLOAT AProjectileDoomsdayLaser::Unk09()
-{
-    return 1.0f;
-}
-
-TINT AProjectileDoomsdayLaser::Unk11()
-{
-    return m_iUnkC0;
-}
-
-void AProjectileDoomsdayLaser::Unk12(TINT a_iUnk)
-{
-    m_iUnkC0 = a_iUnk;
-}
-
-void AProjectileDoomsdayLaser::Unk04()
-{
-    if (Unk7F0D11F4(0, &m_pUnk40) != 0) {
-        m_pUnk40->Unk7F05D8B4();
-    }
-
-    if (m_pUnk44)
-        m_pUnk44->GetModelRef()->Unk7F05D8B4();
-}
-
-void AProjectileDoomsdayLaser::Unk06()
-{
-    m_iUnkA8 = 0;
-    if (m_pUnk40) {
-        AModelInstance *pOld = m_pUnk40.Get();
-        m_pUnk40 = TNULL;
-        lbl_801958A0->Unk7F05F410(pOld);
-    }
-    if (m_pUnk44) {
-        if (m_pUnk48) {
-            m_pUnk44->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk48);
-            delete m_pUnk48;
-            m_pUnk48 = TNULL;
-        }
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk44);
-        m_pUnk44 = TNULL;
-    }
-    if (m_pUnk4C) {
-        m_pUnk4C->m_pUnkC->m_iUnk88 = 1;
-        m_pUnk4C = TNULL;
-    }
-    m_oUnkCC.Unk7F1E187C();
-    AProjectile::Unk06();
-}
-
-void AProjectileDoomsdayLaser::Unk7F17EFEC()
-{
-    m_pUnk48 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
-    oVec.m_iUnk10 = 1;
-    m_pUnk48->Unk7F02322C(&lbl_80196E60, m_pUnk44->GetModelRef()->Unk7F05BBAC(), oVec);
-    m_pUnk44->m_oUnk18.GetNamedAnimationSet()->Unk7F023B34(m_pUnk48);
-}
-
-TUnk7F068444 *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
-{
-    TFLOAT fUnk30 = 0.5f;
-    TVector4 vPos = m_vUnk10;
-    TUINT8 aUnk20[0x10];
-    vPos.w = 0.2f;
-
-    return TUnk801958E8::ms_pSingleton->Unk7F064424(
-        &vPos,
-        &fUnk30,
-        aUnk20,
-        m_pUnkA4->m_pUnk20,
-        0,
-        0,
-        a_iUnk,
-        0x27);
 }
 
 void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
@@ -331,3 +249,96 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
         }
     }
 }
+
+TUnk7F068444 *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
+{
+    // The sphere's radius goes in w; declared first, as its constant comes
+    // before 0.5f in the original's pool.
+    const TFLOAT fRadius = 0.2f;
+    TFLOAT fUnk30 = 0.5f;
+    TVector4 vPos = m_vUnk10;
+    TUINT8 aUnk20[0x10];
+    vPos.w = fRadius;
+
+    return TUnk801958E8::ms_pSingleton->Unk7F064424(
+        &vPos,
+        &fUnk30,
+        aUnk20,
+        m_pUnkA4->m_pUnk20,
+        0,
+        0,
+        a_iUnk,
+        0x27);
+}
+
+void AProjectileDoomsdayLaser::Unk04()
+{
+    if (Unk7F0D11F4(0, &m_pUnk40) != 0) {
+        m_pUnk40->Unk7F05D8B4();
+    }
+
+    if (m_pUnk44)
+        m_pUnk44->GetModelRef()->Unk7F05D8B4();
+}
+
+void AProjectileDoomsdayLaser::Unk06()
+{
+    m_iUnkA8 = 0;
+    if (m_pUnk40) {
+        AModelInstance *pOld = m_pUnk40.Get();
+        m_pUnk40 = TNULL;
+        lbl_801958A0->Unk7F05F410(pOld);
+    }
+    if (m_pUnk44) {
+        if (m_pUnk48) {
+            m_pUnk44->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk48);
+            delete m_pUnk48;
+            m_pUnk48 = TNULL;
+        }
+        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk44);
+        m_pUnk44 = TNULL;
+    }
+    if (m_pUnk4C) {
+        m_pUnk4C->m_pUnkC->m_iUnk88 = 1;
+        m_pUnk4C = TNULL;
+    }
+    m_oUnkCC.Unk7F1E187C();
+    AProjectile::Unk06();
+}
+
+void AProjectileDoomsdayLaser::Unk7F17EFEC()
+{
+    m_pUnk48 = new TUnk7F022F6C(&lbl_80197624);
+    TUnk7F023748 oVec;
+    oVec.m_iUnk10 = 1;
+    m_pUnk48->Unk7F02322C(&lbl_80196E60, m_pUnk44->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pUnk44->m_oUnk18.GetNamedAnimationSet()->Unk7F023B34(m_pUnk48);
+}
+
+TFLOAT AProjectileDoomsdayLaser::Unk08()
+{
+    return 1.5625f;
+}
+
+TFLOAT AProjectileDoomsdayLaser::Unk09()
+{
+    return 1.0f;
+}
+
+void AProjectileDoomsdayLaser::Unk07()
+{
+    Unk06();
+}
+
+inline TINT AProjectileDoomsdayLaser::Unk11()
+{
+    return m_iUnkC0;
+}
+
+inline void AProjectileDoomsdayLaser::Unk12(TINT a_iUnk)
+{
+    m_iUnkC0 = a_iUnk;
+}
+
+// An unread -1.0f at the end of the original constants.
+static TSTRIPPED TFLOAT AProjectileDoomsdayLaser_StrippedConstant() { return -1.0f; }
