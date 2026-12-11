@@ -637,6 +637,23 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   into `.rodata`. A new `"bad_alloc"` in `.rodata` always starts a new source
   file, even when the code between two units shows no other sign of a split.
 
+- **Loop-invariant motion is a size test; `tools/loopdump.sh` shows it.**
+  When a constant is computed once before a loop here and at each use in
+  the original (or the other way round), run `tools/loopdump.sh SRC FUNC`:
+  it compiles with `-dL` and prints each loop's "real insns" and, for each
+  invariant, "moved" or "not desirable". GCC 2.95's `loop.c` moves an
+  invariant only if `threshold * savings * lifetime >= insns in the loop`,
+  where `threshold` is about 70-74 for a loop with calls (measured below)
+  and `lifetime` is 1 for a string address's high half used once. At -O2
+  the loop pass runs twice (`-frerun-loop-opt`), and the second pass
+  decides again with the smaller loop CSE leaves: `TFile::SimplifyPath`'s
+  `"./"` is "not desirable" at 75 insns in pass 1 and moved at 70 in pass
+  2, while the original leaves it in the loop (with `-fno-rerun-loop-opt`
+  the function matches, but per-file flags are not allowed). So the
+  original's loop is a few RTL insns bigger at that point; the
+  OpenBarnyard/OpenJPOG body, repeated `Length()` calls and separate loop
+  variables all still give 70.
+
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 
 - **A unit's `.rodata` starts with its `"bad_alloc"`, but dtk's labels put it at the end of the previous label:** for a unit with a vtable and floats the chunk is `["bad_alloc" + pad][floats][vtable + 8 zero bytes]`. The vtable symbol (and the one before it) then ends with `0, 0, "bad_alloc\0"`. To find a unit's range, look for the string, not at the vtable's start; link ranges that start in the middle of a `lbl_` label are split by `tools/link_unit.py` (a range change after the first link is done by hand in `splits.txt` and `symbols.txt`).

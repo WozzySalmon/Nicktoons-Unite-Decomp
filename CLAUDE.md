@@ -58,6 +58,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      all of them in parallel and keeps the best, round after round (prints
      the result; `--apply` writes it). Read the result: a move can change
      what the code does.
+   - When a constant or address is hoisted out of a loop here but not in
+     the original (or the reverse), run `tools/loopdump.sh SRC FUNC_REGEX`
+     to see the loop pass's size test (see `docs/prodg_notes.md`).
    - When the original loads every value before a group of stores, try an
      existing inline setter instead of the field writes:
      `tools/trysub.py PATTERN REPLACEMENT FILES...` tries a regex rewrite at

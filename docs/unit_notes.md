@@ -20553,3 +20553,17 @@ Not fixed:
   block here and in the body in the original.
 - `game/TUnk7F1FFB9C.cpp`, `game/Unk7F27ADA4.cpp` `fn_7F27C218` (107 vs
   108): register and copy differences only.
+- `toshi/TFile.cpp`: the 4-byte zero before the vtables in `.rodata` is a
+  removed function's `0.0f` (stand-in `UnkStripped` at the end of the
+  file), so `.rodata` matches and only `SimplifyPath` differs (45 off, same
+  count). Its one difference is that the second loop pass moves the high
+  half of `"./"`'s address out of the slash loop (a saved register, r24);
+  see "Loop-invariant motion" in docs/prodg_notes.md. The OpenBarnyard
+  (`do ... while (TTRUE)` with the exit inside) and OpenJPOG bodies,
+  repeated `Length()` calls and an inline `strncmp` wrapper don't fix it.
+- `game/APlayerBehaviour.cpp` `Unk7F0B1CB0` (6 off): only the frame size;
+  the original reserves 16 unused bytes, like a dead 16-byte local.
+- `toshi/TMatrix44.cpp` `fn_7F293890` (141 vs 144): the original's z-case
+  block is shared by two branches and reloads m11, m33 and m22 from
+  memory; if/else trees with the case written twice don't do that, and the
+  permuter found nothing better in 300 s.

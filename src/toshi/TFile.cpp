@@ -375,3 +375,11 @@ TUINT32 TFile::GetDate()
 {
     return 0;
 }
+
+// A stand-in for a function the original linker removed: the 0.0f just
+// before the vtables in this unit's .rodata is its constant.
+static TFLOAT UnkStripped() TSTRIPPED;
+static TFLOAT UnkStripped()
+{
+    return 0.0f;
+}
