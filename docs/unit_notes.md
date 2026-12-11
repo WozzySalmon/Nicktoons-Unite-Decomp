@@ -16971,8 +16971,9 @@ original's order. Not changed:
   matches. The switch needs the empty `case 2:` and `case 5:` (5 is the
   closed state case 4 sets): case 5 leaves no compare in the code but makes
   4 the pivot of the upper half (`cmpwi 4; beq; blt case3`). The size while
-  opening/closing is an inline helper (`Unk7F1CF350Resize`, TSTRIPPED) with
-  the growth in locals (`fGrowX = (sin(a) - 0.9f) * w * 0.9f`, then
+  opening/closing is a file-local `static inline` helper
+  (`TUnk7F1CF054_Resize`; as an inline member it got an out-of-line copy,
+  whose 0.9f the original's .rodata does not have) with the growth in locals (`fGrowX = (sin(a) - 0.9f) * w * 0.9f`, then
   `SetDimensions(w + fGrowX, h + fGrowY)`); the comparisons are written
   `!(x <= K)` / `!(x >= K)`.
 - `lbl_80195698` is `_12TUnk80195698.ms_pSingleton` (TUnk80195698's
@@ -21343,3 +21344,8 @@ Not fixed:
   another returned "data/%s.ini". The grouping of the loose 0/1/2/3 floats
   into functions is a guess (any grouping without a repeated constant inside
   one function gives the same bytes).
+- `game/TUnk7F1CF054.cpp` .rodata identical: `game/TUnk7F20EFA4.h` is
+  included only before the two option menus (its L"" and a stripped 1.0f sit
+  there in the original; TUnk7F1CBB30.h forward-declares the two menu
+  classes it points to), and the menus' row height starts from a
+  `const TFLOAT fBorder = 4.0f` declared after the width (pool 0, 4, 2).

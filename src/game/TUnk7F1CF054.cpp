@@ -4,7 +4,6 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/TInputGCDeviceController.h"
 #include "toshi/TPString8.h"
-#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F1CAEC0.h"
 #include "game/TUnk7F1CBB30.h"
 #include "game/TUnk7F1CEA3C.h"
@@ -51,14 +50,14 @@ TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
 // The element's size while it opens or closes: grows with the sine of the
 // angle at 0xE4.
 
-inline void TUnk7F1CF054::Unk7F1CF350Resize()
+static inline void TUnk7F1CF054_Resize(TUnk7F1CF054 *a_pThis)
 {
-    TFLOAT fGrowX = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk80 * 0.9f;
-    TFLOAT fGrowY = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk84 * 0.9f;
-    m_pUnk68->SetDimensions(m_fUnk80 + fGrowX, m_fUnk84 + fGrowY);
-    fGrowX = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk78 * 0.9f;
-    fGrowY = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk7C * 0.9f;
-    m_pUnk50->SetDimensions(m_fUnk78 + fGrowX, m_fUnk7C + fGrowY);
+    TFLOAT fGrowX = (Unk7F312518(a_pThis->m_fUnkE4) - 0.9f) * a_pThis->m_fUnk80 * 0.9f;
+    TFLOAT fGrowY = (Unk7F312518(a_pThis->m_fUnkE4) - 0.9f) * a_pThis->m_fUnk84 * 0.9f;
+    a_pThis->m_pUnk68->SetDimensions(a_pThis->m_fUnk80 + fGrowX, a_pThis->m_fUnk84 + fGrowY);
+    fGrowX = (Unk7F312518(a_pThis->m_fUnkE4) - 0.9f) * a_pThis->m_fUnk78 * 0.9f;
+    fGrowY = (Unk7F312518(a_pThis->m_fUnkE4) - 0.9f) * a_pThis->m_fUnk7C * 0.9f;
+    a_pThis->m_pUnk50->SetDimensions(a_pThis->m_fUnk78 + fGrowX, a_pThis->m_fUnk7C + fGrowY);
 }
 
 // Built when the game starts (fn_7F1D06AC).
@@ -110,7 +109,7 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
             m_pUnk68->SetDimensions(m_fUnk80, m_fUnk84);
             m_pUnk50->SetDimensions(m_fUnk78, m_fUnk7C);
         } else {
-            Unk7F1CF350Resize();
+            TUnk7F1CF054_Resize(this);
             m_pUnk68->m_uiFlags |= 1;
             m_pUnk50->m_uiFlags |= 1;
         }
@@ -142,7 +141,7 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
             m_iUnk88 = 5;
             m_fUnkE8 = 1.0f;
         }
-        Unk7F1CF350Resize();
+        TUnk7F1CF054_Resize(this);
         break;
     case 5:
         break;
@@ -305,6 +304,12 @@ void TUnk7F1CF054::Unk7F1CFF98(TFLOAT a_fAlpha)
     }
 }
 
+// Included here, after TUnk7F1CF054's functions: the original's .rodata has
+// its L"" (and a 1.0f, from an inline the linker stripped) only at this point.
+#include "game/TUnk7F20EFA4.h"
+
+static TSTRIPPED TFLOAT TUnk7F1CF054_StrippedOne() { return 1.0f; }
+
 // The rows of upgrade texts in the frame (the two variants have the same
 // code, each with its own table). fWidth's dead 0.0f start value puts 0.0f
 // first in the constants and keeps its address in r16 for the loop's
@@ -318,8 +323,9 @@ void TUnk7F1D06E4::Unk12()
     m_ppUnk58 = new TUnkGUIElement *[4];
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
     TFLOAT fWidth = 0.0f;
+    const TFLOAT fBorder = 4.0f;
     TFLOAT fY = 2.0f;
-    TFLOAT fHeight = 4.0f;
+    TFLOAT fHeight = fBorder;
     TFLOAT fStep = 44.0f;
     for (TINT i = 0; i < m_iUnk5C; i++) {
         const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aiTexts[i]);
@@ -357,8 +363,9 @@ void TUnk7F1D0704::Unk12()
     m_ppUnk58 = new TUnkGUIElement *[4];
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
     TFLOAT fWidth = 0.0f;
+    const TFLOAT fBorder = 4.0f;
     TFLOAT fY = 2.0f;
-    TFLOAT fHeight = 4.0f;
+    TFLOAT fHeight = fBorder;
     TFLOAT fStep = 44.0f;
     for (TINT i = 0; i < m_iUnk5C; i++) {
         const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aiTexts[i]);

@@ -4,6 +4,9 @@
 #include "game/TUnk7F1CAEC0.h"
 #include "game/AGoddardSaveState.h"
 
+class TUnk7F213EE8;
+class TUnk7F2107E0;
+
 // The in-game options screen (0x150 bytes, game/Unk7F1CAEC0.cpp): two
 // sliders (volume), two on/off entries and a quit entry. Its vtable is
 // lbl_80099180; the name is its constructor's address.
