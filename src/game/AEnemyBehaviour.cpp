@@ -615,3 +615,10 @@ inline void *AEnemyBehaviour::Unk7F1B9C5C() { return s_pLOSCallback; }
 inline TINT AEnemyBehaviour::Unk7F0C3608(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) { return 0; }
 inline TINT AEnemyBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) { return 0; }
 inline void AEnemyBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget) { m_pUnkC4 = a_pTarget; }
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT AEnemyBehaviour_StrippedConstant()
+{
+    return -1.0f;
+}
