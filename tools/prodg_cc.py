@@ -612,8 +612,8 @@ def _compile_legacy(cmd, unit, only, also, base_env, cwd=None, capture=False):
     want_mmd = "-MMD" in cmd
     work_dir = Path(cwd) if cwd is not None else Path.cwd()
     rpo = work_dir / (src.stem + ".rpo")
-    lock_dir = ROOT / "build"
-    lock_dir.mkdir(exist_ok=True)
+    lock_dir = ROOT / "build" / ".rpo_locks"
+    lock_dir.mkdir(parents=True, exist_ok=True)
     shm_dir = Path(tempfile.mkdtemp(prefix="prodg_cc_leg_", dir=SHM_ROOT))
     env = dict(base_env)
     env["TMP"] = env["TEMP"] = env["TMPDIR"] = str(shm_dir)
