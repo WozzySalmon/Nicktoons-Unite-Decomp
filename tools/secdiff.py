@@ -36,8 +36,11 @@ def compiled(unit, sec):
     if not obj.exists():
         sys.exit(f"{obj} not found (run ninja)")
     heads = subprocess.run([str(BIN / "powerpc-eabi-objdump"), "-h", str(obj)], capture_output=True, text=True).stdout
-    if not re.search(r"\s" + re.escape(sec) + r"\s", heads):
+    m = re.search(r"\s" + re.escape(sec) + r"\s+([0-9a-f]{8})", heads)
+    if not m:
         sys.exit(f"{obj.name} has no {sec} section")
+    if sec in (".bss", ".sbss", ".sbss2"):
+        return bytes(int(m.group(1), 16)), {}  # no contents: zeros of the section's size
     fd, tmp = tempfile.mkstemp(dir="/dev/shm")
     os.close(fd)
     try:
@@ -118,6 +121,11 @@ def main():
     if not rng:
         sys.exit(f"{unit} has no {a.section} range in splits.txt (use --find LO HI)")
     orig = original_bytes(rng[0], rng[1] - rng[0])
+    if orig is None:  # .bss/.sbss: no bytes in the game's files, only a size
+        size = rng[1] - rng[0]
+        print(f"{unit} {a.section}: original {size:#x} bytes at {rng[0]:#x} (no stored bytes), "
+              f"compiled {len(comp):#x}: {'same size' if size == len(comp) else 'SIZE DIFFERS'}")
+        return
     print(f"{unit} {a.section}: original {len(orig):#x} bytes at {rng[0]:#x}, compiled {len(comp):#x}")
     (align if a.align else first_diff)(rng[0], orig, comp, relocs)
 

@@ -20687,3 +20687,11 @@ Not fixed:
   `_vt.t15T2DynamicVector1ZPC6TClass` at 0x80082730 (first copy at 0x800823D0,
   destructor in game/Unk7F1522BC.cpp). Both copies carry the first one's name
   in symbols.txt (prodg_notes, "A second copy of a template vtable").
+
+## game/AWeaponGhostFist
+
+- Linked: its constants start with a 0.0f no code reads (a `TSTRIPPED`
+  stand-in gives it), and the destructor is out of line right after the
+  constructor (it was `inline` at the end of the file, which put it last).
+  The function added above renumbered the static locals of `fn_7F193680`
+  (`s_fAngle.1446` became `.1452` and so on, all +6) in symbols.txt.

@@ -6,12 +6,25 @@
 
 TDEFINE_CLASS(AWeaponGhostFist, TObject, 0x10000, 16);
 
+// A 0.0f comes first in the original's constants, after "bad_alloc", and no
+// code uses it: a constant of a function the linker removed (TSTRIPPED,
+// include/toshi/Defines.h). This stand-in gives it; what the function was is
+// unknown.
+static TSTRIPPED TFLOAT AWeaponGhostFist_StrippedConstant()
+{
+    return 0.0f;
+}
+
 AWeaponGhostFist::AWeaponGhostFist() : AWeapon()
 {
     m_iUnk50 = 0xC1;
     m_fUnk30 = -1.0f;
     m_iUnk34 = 0;
     m_pHit = 0;
+}
+
+AWeaponGhostFist::~AWeaponGhostFist()
+{
 }
 
 void AWeaponGhostFist::Unk7F18BA0C(TFLOAT a_fDeltaTime)
@@ -163,8 +176,4 @@ void AWeaponGhostFist::Unk7F193B9C(TINT a_iUnk)
 inline TINT AWeaponGhostFist::Unk7F18BA04()
 {
     return 0;
-}
-
-inline AWeaponGhostFist::~AWeaponGhostFist()
-{
 }
