@@ -1537,3 +1537,4 @@ ProcessCommand__12TUnk7F1D08E0iPCQ215TInputInterface10InputEvent	game/Unk7F1D08E
 Unk7F244548__15GCSaveLoadStatePCUsiiiiii	game/GCSaveLoadState	7F244548	claude	2026-12-11	nochange	pool 150,0,10: const 0.0f local after GetDimensions gives 0,150,10; after the new gives 150,10,0; precomputed menu width changes code
 StartFlush__15AWorldShaderHAL	game/AWorldShaderHAL	7F04DB34	claude	2026-12-11	matched	pool order 1.0 before 255: const TFLOAT fNear = 1.0f before fFar
 Unk7F082B5C__14AHardDeathZonef	game/AHardDeathZone	7F15FED8	claude	2026-12-11	parked	code VERIFIED; pool wants 5,1,0,255 (0.0 before 255). Only an unused const local in the state-2 else block gives it (dummy, not applied)
+_._13PPropertyName	game/AInputMap	7F0288D4	claude	2026-12-11	matched	inline dtor in its own #pragma interface header (toshi/PPropertyNameDtor.h), #pragma implementation in AInputMap: emitted after the static initialiser; unit linked

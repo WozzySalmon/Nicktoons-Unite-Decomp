@@ -938,7 +938,7 @@ config.libs = [
             Object(NonMatching, "game/TUnk80195698.cpp"),
             Object(Matching, "game/TUnk801956A0.cpp"),
             Object(Matching, "game/TUnk7F028174.cpp"),
-            Object(NonMatching, "game/AInputMap.cpp"),
+            Object(Matching, "game/AInputMap.cpp"),
             Object(Matching, "game/AGiantClam.cpp"),
             Object(Matching, "game/Unk7F076214.cpp"),
             Object(Matching, "game/AFriendEntity.cpp"),

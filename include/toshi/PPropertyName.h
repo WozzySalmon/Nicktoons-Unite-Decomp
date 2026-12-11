@@ -5,8 +5,8 @@
 
 // A name with an optional sub name ("name[subname]"), as in OpenBarnyard
 // (Plugins/PPropertyParser/PPropertyName.h). The code is in
-// src/toshi/PPropertyName.cpp, but for the destructor: it is the
-// compiler-written one at 0x7F0288D4 (renamed _._13PPropertyName).
+// src/toshi/PPropertyName.cpp, but for the destructor (toshi/PPropertyNameDtor.h,
+// written in game/AInputMap.cpp at 0x7F0288D4).
 class PPropertyName {
 public:
     PPropertyName();

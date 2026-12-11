@@ -21313,3 +21313,13 @@ Not fixed:
   back to the end by hand, after `Unk7F034524`, where the original has it).
   The pool now matches up to `DrawTexturePie`, which still differs (its 1.0,
   0.5 come out swapped), as do the two `DrawLabel`s and `Unk7F0330B4`.
+
+### game/AInputMap: linked
+
+- The last blocker was `_._13PPropertyName` (0x7F0288D4), which the original
+  writes after the static initialiser. Its empty inline destructor is now in
+  its own `#pragma interface` header, `toshi/PPropertyNameDtor.h`, with
+  `#pragma implementation "PPropertyNameDtor.h"` after `<new>` in AInputMap.cpp:
+  ProDG writes the one global copy there, as a deferred inline, after the
+  static initialiser. Keeping it out of PPropertyName.h stops Compare, GetName
+  and GetSubName from being written out too.

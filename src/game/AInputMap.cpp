@@ -1,6 +1,8 @@
 // Unit 0x7F0281A8-0x7F0289C8: AInputMap (include/game/AInputMap.h).
 #include <new>
+#pragma implementation "PPropertyNameDtor.h"
 #include "game/AInputMap.h"
+#include "toshi/PPropertyNameDtor.h"
 #include "game/AGoddardSaveState.h"
 #include "game/AApplication.h"
 #include "game/ANickToonsWorldState.h"
@@ -130,17 +132,4 @@ template <> T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::Iterator 
 AInputMap::CommandMap::Iterator AInputMap::CommandMap::Insert(const TINT &a_rDoodad, const TINT &a_rCommand)
 {
     return T2RedBlackTree<Mapping, Comparator>::Insert(Mapping(a_rDoodad, a_rCommand));
-}
-
-// The original writes this destructor after the static initialiser (as a
-// deferred inline function would be), but nothing in this file calls it;
-// written out of line here, it comes before. So the unit doesn't link yet.
-// A compiler-written destructor can't be it: GCC 2.95 makes those local
-// (import_export_decl), and this one is global. An inline one under
-// `#pragma interface` in PPropertyName.h, with `#pragma implementation`
-// here, comes out in the right place, but then the header's other inline
-// members (Compare, GetName, GetSubName) are written here too, and the
-// original has none of them.
-PPropertyName::~PPropertyName()
-{
 }
