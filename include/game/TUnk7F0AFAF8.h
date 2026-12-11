@@ -19,17 +19,4 @@ public:
     static TClass ms_oClass;
 };
 
-class TUnk7F0AFAF8 {
-public:
-    TSTRIPPED const TCHAR *UnkStrippedEmpty();
-    TSTRIPPED const TCHAR *UnkStrippedError();
-    TSTRIPPED const TCHAR *UnkStrippedFactoryName();
-    TSTRIPPED const TCHAR *UnkStrippedResourceName();
-};
-
-inline const TCHAR *TUnk7F0AFAF8::UnkStrippedEmpty() { return ""; }
-inline const TCHAR *TUnk7F0AFAF8::UnkStrippedError() { return "[ERROR] %s is too long, needs to be less then %d characters\n"; }
-inline const TCHAR *TUnk7F0AFAF8::UnkStrippedFactoryName() { return "TTextureFactoryHAL"; }
-inline const TCHAR *TUnk7F0AFAF8::UnkStrippedResourceName() { return "TTextureResourceHAL"; }
-
 #endif

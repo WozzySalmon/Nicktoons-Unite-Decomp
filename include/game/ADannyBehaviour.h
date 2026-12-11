@@ -5,7 +5,7 @@
 
 // Danny's behaviour (0x1110 bytes, alignment 16). Its vtable is
 // _vt.15ADannyBehaviour; tools/vtdiff.py against APlayerBehaviour
-// (lbl_8005B150) gives the three overrides below. The slot names come from
+// (_vt.16APlayerBehaviour) gives the three overrides below. The slot names come from
 // APlayerBehaviour.h; the code is in src/game/ADannyBehaviour.cpp.
 class ADannyBehaviour : public APlayerBehaviour {
     TDECLARE_CLASS();

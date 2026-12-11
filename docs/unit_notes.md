@@ -20828,3 +20828,13 @@ Not fixed:
   stand-in at the end.
 - Still open: Size<TUnk7F05A510*> and TUnk7F06A114Neighbours::Add come out in
   the reverse order (in the original Add was probably a template instance).
+
+## game/APlayerBehaviour (.rodata counted)
+
+- The original's error text is TRenderName.h's ("is to long", after its
+  `""`); TUnk7F0AFAF8.h's stand-ins ("is too long") are gone in favour of
+  `TRenderName.h` and `TTextureFactory.h` after `<new>`.
+- `TUnk7F0B2760.h` is included after `AAIPathFinder.h`, so
+  `T2DynamicVector<AAINode *>` is instantiated first and its vtable copy
+  (0x8005B138, named) comes after TUnk7F0B2760's (vtables come out
+  last-defined first). Vtables named; trailing -1.0f stand-in.

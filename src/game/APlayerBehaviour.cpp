@@ -3,19 +3,19 @@
 // search object at +0x130 (include/game/TUnk7F0B2034.h).
 
 #include <new>
-// The original's .rodata has "[ERROR] %s is too long..." and the two
-// TTextureFactory HAL names; see game/TUnk7F0AFAF8.h for the strings.
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk7F068444.h"
 #include "game/TUnk7F0AFAF8.h"
 #include "game/AJackFenton.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk7F0B2760.h"
 #include "game/AAIBehaviour.h"
 #include "game/ADoomsdayTrooper.h"
 #include "game/AEnemy.h"
 #include "game/AEnemyBoss.h"
 #include "game/AGiantClam.h"
 #include "game/AAIPathFinder.h"
+#include "game/TUnk7F0B2760.h"
 #include "game/AAIBehaviour.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AGhostGuard.h"
@@ -802,3 +802,9 @@ TBOOL TUnk7F0B2760::Unk5(TUnk7F068444 *a_pHit)
     return TFALSE;
 }
 
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT APlayerBehaviour_StrippedConstant()
+{
+    return -1.0f;
+}

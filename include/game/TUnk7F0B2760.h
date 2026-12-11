@@ -6,7 +6,7 @@
 #include "game/TUnk7F1808E0Base.h"
 
 // The collision filter APlayerBehaviour passes to the world's box and ray
-// searches (vtable lbl_8005B0F0: TUnk7F1808E0Base's slots with slot 5
+// searches (vtable _vt.12TUnk7F0B2760: TUnk7F1808E0Base's slots with slot 5
 // overridden). Slot 5 is told each collision object hit and stops the search
 // at a teleport blocker that blocks this kind of search (flags at 0x8/0xC);
 // m_bUnk04 then reads TTRUE. Its slot 5 is emitted after the unit's static
