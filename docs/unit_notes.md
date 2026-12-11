@@ -21205,3 +21205,10 @@ Not fixed:
   are written after it at the end of the unit.
 - `lbl_800A5A08` (was 0x80) split at 0x800A5A10, the next block's start.
 - Left: `fn_7F22190C` differs.
+
+### game/Unk7F2220F8 `.rodata`
+
+- Owns `.rodata` 0x800A5A10-0x800A5B88 (block 744); `toshi/TTextureFactory.h`
+  after `<new>` gives the header strings.
+- Left: `fn_7F22403C` (like `TUnk7F2204E4::Unk14`) pools 1.0, 4.0, 10.0 where
+  the original has 10.0, 1.0, 4.0.

@@ -1,4 +1,5 @@
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/ARandom.h"
 #include "game/TUnk7F2220F8.h"
 
