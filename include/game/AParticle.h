@@ -5,6 +5,8 @@
 #include "toshi/TNodeList.h"
 #include "toshi/TVector4.h"
 
+class TMatrix44;
+
 // A particle (0x80 bytes), also a node of a TNodeList. No Toshi decomp has
 // this particle system, so the functions keep their addresses' names and
 // most members are unnamed. The particle tests (AParticleTest) read its age
@@ -45,6 +47,13 @@ public:
     TINT m_iUnk60;        // 0x60
     TUINT32 m_uiColour;   // 0x64: a TColor's word, the alpha in its low byte
     TUINT32 m_uiUnk68;    // 0x68: flags (the emitter sets 0x2)
+    // Has the particle follow a matrix (the projectiles' rings of effect
+    // matrices). Taking a reference keeps the array element's address in
+    // the original's form, (index * 64 + this) + offset. Stripped: as an
+    // inline member of a class with a vtable it is emitted in AParticle's
+    // unit, which the original doesn't have.
+    void SetMatrix(TMatrix44 &a_rMatrix) TSTRIPPED;
+
     // 0x6C: Reset stores an integer 0 here, the constructor an integer 0
     // and then a float 0.
     union {
@@ -61,5 +70,6 @@ public:
 inline void AParticle::SetPosition(TVector4 a_vPosition) { m_vUnk10 = a_vPosition; }
 inline void AParticle::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }
 inline void AParticle::SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
+inline void AParticle::SetMatrix(TMatrix44 &a_rMatrix) { m_pUnk6C = &a_rMatrix; }
 
 #endif

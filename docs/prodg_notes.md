@@ -1394,6 +1394,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `0x8(r1)` in Unk7F219740's constructor: each transform is in its own
   `{ }` block. A float whose address is taken (`GetDimensions(fW, fH)`) gets
   its slot after the aggregates, in declaration order.
+- **`&array[i]` of a member array: (i*size + this) + offset needs a
+  reference.** The C++ front end turns `&m_aArr[i]` (and `m_aArr + i`) into
+  pointer arithmetic, which folds the member offset into the index first:
+  `slwi; addi rX,rX,0x70; add rX,this,rX`. The original's `slwi; add
+  rX,rX,this; addi rX,rX,0x70` is an array reference whose address is
+  taken by binding a reference: pass `m_aArr[i]` to an inline taking
+  `T &` (AParticle's `SetMatrix`). A local reference
+  (`T &r = m_aArr[i]; p = &r;`) does not help.
 - **A clamped int stored as a byte: go through a `TUINT8` local.** The TGUI
   components' `Paint` clamps the alpha in memory (`TMath::Clip(iAlpha, 0,
   255)` takes a reference) and stores its low byte, read with `lbz

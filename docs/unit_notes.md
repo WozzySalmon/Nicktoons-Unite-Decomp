@@ -20441,10 +20441,14 @@ Tried with `fncmp --variants`; none of these forms matched:
   `GetMotor()`, a motor local, `pChar`/`GHOST_CHAR` everywhere: 7 or more
   off. The file also writes an extra `GetUnk430` copy and its `.rodata`
   differs a lot.
-- `game/AProjectileCleft.cpp` `Unk03` (2 off): the original builds
-  `&m_aMatrices[m_iUnk570]` as (index*64 + this) + 0x70. `m_aMatrices +
-  i`, a byte-offset cast and an index local are the same; a
-  `T2Array<TMatrix44, 20>` member breaks `Unk03` and `Unk05`.
+- `game/AProjectileCleft.cpp` is now **Matching**: `Unk03` builds the
+  element address as (index*64 + this) + 0x70 once the particle takes it
+  through `AParticle::SetMatrix(TMatrix44 &)` (a reference parameter);
+  `&m_aMatrices[i]` is folded to `m_aMatrices + i` by the front end, which
+  adds 0x70 to the index first. The same setter fixes
+  `AProjectileFreezeRay::Unk03`. The setter is `TSTRIPPED` and defined
+  after the class: an in-class inline member of AParticle (it has a
+  vtable) was emitted in AParticle's unit (+0x20 bytes of code).
 - `toshi/TInputDeviceController.cpp` `ProcessVirtualButtons` (2 off: the
   event temporary's address is set up before the doodad start value):
   declaration order, `VIRTBTN_STICK_LEFT_UP + i`, `TINT` doodad, and the

@@ -81,7 +81,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
                 for (TINT i = 0; i < iCount; i++) {
                     AParticle *pParticle = m_pUnk64->Unk7F233D80();
                     if (pParticle != TNULL) {
-                        pParticle->m_pUnk6C = &m_aMatrices[m_iUnk570];
+                        pParticle->SetMatrix(m_aMatrices[m_iUnk570]);
                         if (++m_iUnk570 > 0x13)
                             m_iUnk570 = 0;
                     }
