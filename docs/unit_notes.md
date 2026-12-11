@@ -20599,6 +20599,16 @@ Not fixed:
   (the "[ERROR]" string and the two HAL names after "bad_alloc") and a
   stripped stand-in returning `a_bUnk ? -1.0f : 0.0f` (the last two words);
   `.sbss` 0x801974D0-0x801974D8 holds `s_uiColour` and its guard.
+- `game/AWalkerShield.cpp` `TUnk7F1F6A24::Unk7F1F6ED4` and
+  `TUnk7F1F6C94::Unk7F1F6ED4` (41 vs 42, 45 vs 46): the original's loop
+  exits at the top with `bgt` and loops at the bottom with an ordered
+  `<=` (`cror un,eq,lt; bso`), and the subtraction at the loop top uses
+  the `m_fDuration` loaded for the previous test. `while (!(d > e))` gives
+  that top and the register reuse but a `ble` bottom (GCC can't reverse a
+  float compare when it copies the exit test, so it swaps the branch
+  arms); `while (d <= e)` gives the right bottom but a `cror`/`bns` top;
+  `if (!(d > e)) { do ... while (d <= e); }` gives both tests but reloads
+  `m_fDuration` at the loop top (43 vs 42).
 - `game/TUnk7F1FFB9C.cpp`, `game/Unk7F27ADA4.cpp` `fn_7F27C218` (107 vs
   108): register and copy differences only.
 - `toshi/TFile.cpp`: the 4-byte zero before the vtables in `.rodata` is a
