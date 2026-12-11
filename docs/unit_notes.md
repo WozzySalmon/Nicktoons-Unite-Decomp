@@ -20926,3 +20926,12 @@ Not fixed:
   `a ? 1.0f : 0.0f`, one 0.0f) now sit between the functions where the
   original has their constants; the unread 0.0f after Unk7F024750 is the
   interface destructor's, not a stand-in's.
+
+## game/Unk7F1DB3D8, Unk7F1DC898, Unk7F1DDAA8, Unk7F1DE9D0 (.rodata counted)
+
+- Each: `toshi/TRenderName.h` and `toshi/TTextureFactory.h` after `<new>`,
+  and a trailing -1.0f stand-in (Unk7F1DE9D0: 0.0f then -1.0f, a
+  `x > 0 ? x : -1` stand-in).
+- The two stretch weights are a file-level `static const` table (in
+  `.sdata2`): as a function-local static, ProDG also left an unused copy of
+  its initialiser in `.rodata`, which the original doesn't have.

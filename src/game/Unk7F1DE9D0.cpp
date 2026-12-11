@@ -2,6 +2,8 @@
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
@@ -182,13 +184,16 @@ void TUnk7F1DE9D0::Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     }
 }
 
+// The two stretch weights (.sdata2: a file-level table; a function-local
+// one would also leave its initialiser in .rodata).
+static const TFLOAT s_afWeights[2] = {0.5f, 1.0f};
+
 void TUnk7F1DE9D0::Unk7F1DF410(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
     TVector4 vDirection = m_vUnk40 - a_rStart;
     TFLOAT fLength = vDirection.Magnitude();
     vDirection.Normalise();
     TFLOAT fStretch = fLength / (TFLOAT)m_iCount * 0.33333334f;
-    static const TFLOAT s_afWeights[2] = {0.5f, 1.0f};
     for (TINT i = 0; i < 2; i++) {
         m_aoValues[i].Set(s_afWeights[i] / fStretch, 0.0f);
         m_aoValues[i].Unk7F1F6ED4(a_fDeltaTime);
@@ -207,4 +212,14 @@ void TUnk7F1DE9D0::Unk7F1DF410(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
             pValue++;
         }
     }
+}
+
+// The original's last two function constants, 0.0f and -1.0f, are read by
+// no code: constants of a function the linker removed (TSTRIPPED). This
+// stand-in gives them.
+static TSTRIPPED TFLOAT Unk7F1DE9D0_StrippedConstant(TFLOAT a_fValue)
+{
+    if (a_fValue > 0.0f)
+        return a_fValue;
+    return -1.0f;
 }

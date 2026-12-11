@@ -2,6 +2,8 @@
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
@@ -222,6 +224,10 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
     }
 }
 
+// The two stretch weights (.sdata2: a file-level table; a function-local
+// one would also leave its initialiser in .rodata).
+static const TFLOAT s_afWeights[2] = {1.0f, 2.0f};
+
 void TUnk7F1DC898Beam::Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
     if (m_vUnkA0.IsEqual(a_rStart)) {
@@ -236,7 +242,6 @@ void TUnk7F1DC898Beam::Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
     TFLOAT fLength = vDirection.Magnitude();
     vDirection.Normalise();
     TFLOAT fStretch = fLength / (TFLOAT)m_iCount * 0.33333334f;
-    static const TFLOAT s_afWeights[2] = {1.0f, 2.0f};
     for (TINT i = 0; i < 2; i++) {
         m_aoValues[i].Set(s_afWeights[i] / fStretch, 0.0f);
         m_aoValues[i].Unk7F1F6ED4(a_fDeltaTime);
@@ -300,4 +305,11 @@ void TUnk7F1DC898Beam::Unk7F1DDA30()
     }
     m_oEffect.Stop();
     Unk7F1DD8F0();
+}
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT Unk7F1DC898_StrippedConstant()
+{
+    return -1.0f;
 }
