@@ -2478,6 +2478,29 @@ look at what is missing, extra, or in another order:
 - **A missing `toshi/TMemory.h`** makes a deleting destructor call
   `__builtin_delete` instead of `TFree`; fncmp doesn't flag it (`??`), but
   ngcld can't link the unit.
+- **Function order:** a one-piece `tools/splitunit.py` spec
+  (`{"keep": U, "pieces": [{"name": U, "vm": FIRST_CODE, "ro": [LO, HI]}]}`)
+  rewrites a unit with its definitions in original address order, taking
+  each declaration along with its first user (`reorder_defs.py` can't handle
+  one-line definitions). Add forward declarations where a call now comes
+  before its callee (ACalamitous, ABob, AVlad, ACrocker).
+- **Functions after the static initialiser** are inline functions written
+  out at the end (small virtuals defined in the class, or `inline` in the
+  `.cpp`); their constants come after the vtables. An out-of-line one in
+  source order needs `inline` (APlayerEntity, ANTCharEntity).
+- **Deferred inline order** is definition order: the original's search
+  callbacks' `Unk1` before a class defined later (APlayerEntity).
+- **Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables** is the
+  constant of a removed function: a `static TSTRIPPED` stand-in at the end
+  of the file gives it (most player and enemy units).
+- **A `static const` table** (internal linkage) waits for the end of the
+  unit: one the original writes where it is defined is `extern const`
+  (ANTCharEntity's trail times), and one written with a function's strings
+  is a static of that function (ACalamitous's cage names).
+- **An inline getter that converts an int to a float** leaves its
+  int-to-float double in the unit that writes the class's vtable even when
+  `TSTRIPPED`: define it in its only reader's `.cpp` instead
+  (ANTCharEntity::GetUnk17C in ABarHudElement.cpp).
 
 ## Neighbouring case labels become a range test
 
