@@ -98,10 +98,10 @@ public:
     static TPString8Static str_aligny;
     static TPString8Static str_fillx;
     static TPString8Static str_filly;
-    static const TCHAR *const ms_csaAlignXNameStr[TGUIAlignment_NUMOF];
-    static const TCHAR *const ms_csaAlignYNameStr[TGUIAlignment_NUMOF];
-    static const TCHAR *const ms_csaFillNameStr[Fill_NUMOF];
-    static const TCHAR *const ms_csaElementTypeNameStr[ElementType_NUMOF];
+    static const TCHAR *ms_csaAlignXNameStr[TGUIAlignment_NUMOF];
+    static const TCHAR *ms_csaAlignYNameStr[TGUIAlignment_NUMOF];
+    static const TCHAR *ms_csaFillNameStr[Fill_NUMOF];
+    static const TCHAR *ms_csaElementTypeNameStr[ElementType_NUMOF];
     static TPString8StaticArray<TGUIAlignment_NUMOF> ms_saAlignXName;
     static TPString8StaticArray<TGUIAlignment_NUMOF> ms_saAlignYName;
     static TPString8StaticArray<Fill_NUMOF> ms_saFillName;

@@ -349,7 +349,7 @@ TGUIComponentCache::Data *TGUIComponentCache::FindData(const TGUIComponent *a_pC
 }
 
 // Static data
-const TCHAR *const TGUIComponent::ms_csaFunctionNameStr[TGUIComponent::Function_NUMOF] = { "alpha", "size" };
+const TCHAR *TGUIComponent::ms_csaFunctionNameStr[TGUIComponent::Function_NUMOF] = { "alpha", "size" };
 
 TClass TGUIComponent::ms_oClass("TGUIComponent", &TObject::ms_oClass, TGUIComponent::CreateTObject, TGUIComponent::CreateTObjectInPlace,
                                 TGUIComponent::InitialiseClass, TGUIComponent::DeinitialiseClass, 0x10000, sizeof(TGUIComponent), 1);

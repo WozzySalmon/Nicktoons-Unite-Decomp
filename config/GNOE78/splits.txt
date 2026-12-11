@@ -4526,6 +4526,9 @@ game/Unk7F27ADA4.cpp:
 	.vmtext     start:0x7F27ADA4 end:0x7F27C82C
 	.ctors      start:0x7F315100 end:0x7F315104
 	.dtors      start:0x7F3159AC end:0x7F3159B0
+	.rodata     start:0x800AC390 end:0x800AC7A8
+	.data       start:0x800B8550 end:0x800B8584
+	.bss        start:0x8012E564 end:0x8012E684
 
 game/TGUIFrameComponent.cpp:
 	.vmtext     start:0x7F27C82C end:0x7F27DB0C
