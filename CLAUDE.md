@@ -61,6 +61,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    - When a constant or address is hoisted out of a loop here but not in
      the original (or the reverse), run `tools/loopdump.sh SRC FUNC_REGEX`
      to see the loop pass's size test (see `docs/prodg_notes.md`).
+   - When instructions from the top of a loop body sit in the loop's test
+     block here but not in the original (or the reverse), check
+     `fncmp ... -- -fno-sched-interblock` and run `tools/scheddump.sh SRC
+     FUNC_REGEX` to see the scheduler's regions (see `docs/prodg_notes.md`).
    - When the original loads every value before a group of stores, try an
      existing inline setter instead of the field writes:
      `tools/trysub.py PATTERN REPLACEMENT FILES...` tries a regex rewrite at

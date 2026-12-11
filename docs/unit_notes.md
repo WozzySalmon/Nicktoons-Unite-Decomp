@@ -20505,7 +20505,11 @@ Not fixed:
   wrong order (67 vs 71).
 - `game/TUnk7F1FE5D0.cpp` `Unk7F1FF6C8` (66 off, same count): register
   allocation; the original keeps the 0 for `m_pUnk40 = TNULL` in a saved
-  register outside the loop (one more saved register).
+  register outside the loop (one more saved register). `tools/loopdump.sh`
+  shows why: the outer loop is 72 real insns in the second loop pass and
+  the zero (one use, life 1) is "not desirable" to move, so the
+  original's loop must have been 70 or fewer. `for (;;)`/`break`,
+  `++iName > 3`, `>= 4` and a `do`/`while` outer loop leave it unchanged.
 - `game/TUnk7F1FFB9C.cpp` `Unk7F1FFE94` (24 off, same count): scheduling of
   the second `GetFloatMinMax`'s constants and the forward-vector copy.
 - `game/APropWaterCrater.cpp` `Unk7F0828CC` (96 vs 97): the original
@@ -20534,6 +20538,12 @@ Not fixed:
   `2 * fPeriod` at the top of the wrap loop instead of reusing the test's
   value. In-place phase, `for (;;)` with `break`, a cycle local and
   `m_fPeriod` in the test don't change it, on any ProDG version.
+  `tools/loopdump.sh` shows the loop pass moving our in-loop `2 * fPeriod`
+  out ("moved to"); in the original it stays in, and `w = phase` is a
+  separate copy (`fmr`). A `while` loop inside the `if` (9 off) gets the
+  original's layout but CSE reuses the test's value and re-tests on entry;
+  a `goto` loop, an inline `Wrap` helper and mixed `2.0f *` / `p + p`
+  forms stay 36 off.
 - `game/AAIPath.cpp` `ShortcutPath` (65 vs 66): `InsertAfter`'s returned
   iterator is at 0x8 and `Unk7F1BD934`'s at 0xc, and the address of 0x8 is
   computed before the inner call into a saved register, as if both calls
@@ -20548,9 +20558,30 @@ Not fixed:
   (`if (!parent) { if (this) { InsertAtRoot(node); return; } }
   Insert(parent, node);`) gets 73 vs 75 (25 off) but adds a `this` test
   the original doesn't have; not committed.
-- `toshi/TTextureFactory.cpp` `Dump` (40 off, same count): loop
-  optimisation puts the name pointer and index copy into the loop test
-  block here and in the body in the original.
+- `toshi/TTextureFactory.cpp` `Dump` (40 off, same count): the first
+  scheduling pass moves four instructions from the top of the inner loop's
+  body (the `TString8` constructor's arguments, the index copy and the name
+  pointer) up into the loop test block, as speculative interblock motion.
+  The original doesn't: with `-fno-sched-interblock` or `-fno-sched-spec`
+  the function matches exactly. `-fsched-verbose-3 -dS` shows our inner
+  loop as one 5-block region of about 75 insns and notes (limits: 10 blocks,
+  100), with the body at probability 89 (minimum 40). A post-increment
+  that returns the old iterator, a temporary `TString8()`, a separate
+  `Format` statement and source line breaks don't help.
+- Interblock scheduling sweep (every unit with a 90-99% function, compiled
+  with `-fno-sched-interblock`): only five near misses are caused by it,
+  `TTextureFactory::Dump` above, `TUnk7F05ABDC::fn_7F05B5C0` (22 off: the
+  `fmr f1,f31` for `Update` moves into the loop test; region 5 blocks,
+  about 69) and the `DeleteNodes` copies of the three `TPString8` maps
+  (`AInputMapManager`'s `<int, TPString8>` and `<int, Command>`,
+  `ASoundManager`'s `<TPString8, int>`; 34 off each: `li r28,0` and
+  `mr r3,r31` move into the loop test; region 8 blocks, about 83). The
+  `DeleteNodes` copies match with eight extra inline levels around the
+  reference count decrement, so the original's inlined `TPString8`
+  destructor chain was bigger. Tried without effect: `m_iRefCount-- == 1`,
+  `DecRefCount()`, a local copy of `m_pPtr`, explicit `~T2Pair()` and
+  `~T2RedBlackTreeNode()` (+4), `it++`, a next-iterator copy, and
+  `DeleteNode`/`Delete` written out.
 - `game/TUnk7F1FFB9C.cpp`, `game/Unk7F27ADA4.cpp` `fn_7F27C218` (107 vs
   108): register and copy differences only.
 - `toshi/TFile.cpp`: the 4-byte zero before the vtables in `.rodata` is a

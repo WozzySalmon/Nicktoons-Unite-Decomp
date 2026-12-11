@@ -653,6 +653,27 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   original's loop is a few RTL insns bigger at that point; the
   OpenBarnyard/OpenJPOG body, repeated `Length()` calls and separate loop
   variables all still give 70.
+- **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`
+  shows it.** When the first instructions of a loop body (argument moves,
+  a `li rN,0`, an `fmr`) sit in the loop's test block here but at the top
+  of the body in the original, the first scheduling pass moved them
+  between blocks ("interblock" motion). If `fncmp ... -- -fno-sched-interblock`
+  matches, that is the cause (diagnosis only: per-file flags are not
+  allowed). The game was compiled with interblock scheduling on: with it
+  off, 111 functions that match now stop matching. GCC 2.95's
+  `haifa-sched.c` makes an inner loop a "region" (blocks it may move
+  instructions between) only if it has at most 10 blocks and at most 100
+  insns, and that count includes notes: deleted insns and the block notes
+  of inlined functions. So the original's loop was bigger at that point,
+  typically from deeper inline nesting in a header. Proof:
+  `T2RedBlackTree<T2Pair<TPString8, ...>>::DeleteNodes` matches once eight
+  extra trivial inline levels are wrapped around `TPString8`'s reference
+  count decrement (region about 83 -> over 100), though no natural header
+  change found so far adds that much. `tools/scheddump.sh SRC FUNC` prints
+  each region's blocks and estimated size, the block probabilities
+  (speculative motion needs 40 or more) and the motion count. The whole
+  function gets no interblock motion if a block is unreachable at that
+  point, or if it has a jump table or other label reference.
 
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 
