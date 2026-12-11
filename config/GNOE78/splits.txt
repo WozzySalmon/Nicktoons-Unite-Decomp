@@ -659,6 +659,7 @@ game/ASkinShaderHAL.cpp:
 	.vmtext     start:0x7F0489D4 end:0x7F04A5A8
 	.ctors      start:0x7F3149F8 end:0x7F3149FC
 	.dtors      start:0x7F3152E8 end:0x7F3152EC
+	.rodata     start:0x8004C950 end:0x8004CBE0
 	.bss        start:0x800E9190 end:0x800E9260
 
 game/ASpriteShader.cpp:
@@ -836,6 +837,7 @@ game/Unk7F064A8C.cpp:
 	.vmtext     start:0x7F064A8C end:0x7F067CF8
 	.ctors      start:0x7F314A40 end:0x7F314A44
 	.dtors      start:0x7F315328 end:0x7F31532C
+	.rodata     start:0x8004FB98 end:0x8004FD60
 
 game/Unk7F067CF8.cpp:
 	.vmtext     start:0x7F067CF8 end:0x7F068444
@@ -843,6 +845,7 @@ game/Unk7F067CF8.cpp:
 
 game/Unk7F068444.cpp:
 	.vmtext     start:0x7F068444 end:0x7F069444
+	.rodata     start:0x8004FDF0 end:0x8004FE90
 
 game/Unk7F069444.cpp:
 	.vmtext     start:0x7F069444 end:0x7F069724
@@ -1012,6 +1015,7 @@ game/Unk7F0895D8.cpp:
 	.vmtext     start:0x7F0895D8 end:0x7F0899C0
 	.ctors      start:0x7F314A80 end:0x7F314A84
 	.dtors      start:0x7F315368 end:0x7F31536C
+	.rodata     start:0x80055B28 end:0x80055BF0
 
 game/Unk7F0899C0.cpp:
 	.vmtext     start:0x7F0899C0 end:0x7F089CDC
@@ -2856,6 +2860,7 @@ game/AWeaponGhostWail.cpp:
 	.vmtext     start:0x7F19421C end:0x7F1948BC
 	.ctors      start:0x7F314E74 end:0x7F314E78
 	.dtors      start:0x7F315754 end:0x7F315758
+	.rodata     start:0x8008DA28 end:0x8008DB48
 
 game/TUnk80195C40.cpp:
 	.vmtext     start:0x7F1948BC end:0x7F196DB0
@@ -3172,6 +3177,7 @@ game/Unk7F1AD0C0.cpp:
 
 game/AAIMoveSolver.cpp:
 	.vmtext     start:0x7F1AD1B8 end:0x7F1ADB7C
+	.rodata     start:0x800963E0 end:0x80096488
 
 game/AAINetwork.cpp:
 	.vmtext     start:0x7F1ADB7C end:0x7F1B1768
@@ -3549,6 +3555,7 @@ game/Unk7F1E3E68.cpp:
 	.vmtext     start:0x7F1E3E68 end:0x7F1E4F50
 	.ctors      start:0x7F314F88 end:0x7F314F8C
 	.dtors      start:0x7F315844 end:0x7F315848
+	.rodata     start:0x8009BBD0 end:0x8009BD08
 
 game/Unk7F1E4F50.cpp:
 	.vmtext     start:0x7F1E4F50 end:0x7F1E50DC
@@ -4062,6 +4069,7 @@ game/TUnk7F215A70.cpp:
 
 game/Unk7F21863C.cpp:
 	.vmtext     start:0x7F21863C end:0x7F218C84
+	.rodata     start:0x800A4C40 end:0x800A4D58
 
 game/TUnk7F218C84.cpp:
 	.vmtext     start:0x7F218C84 end:0x7F218EAC
@@ -4572,6 +4580,7 @@ game/TGUIWidget.cpp:
 	.vmtext     start:0x7F26D928 end:0x7F276650
 	.ctors      start:0x7F3150F4 end:0x7F3150F8
 	.dtors      start:0x7F3159A0 end:0x7F3159A4
+	.rodata     start:0x800AB7D8 end:0x800ABD40
 
 game/TGUIWindow.cpp:
 	.vmtext     start:0x7F276650 end:0x7F279570
@@ -4585,6 +4594,7 @@ game/TGUIComponent.cpp:
 	.vmtext     start:0x7F279570 end:0x7F27ADA4
 	.ctors      start:0x7F3150FC end:0x7F315100
 	.dtors      start:0x7F3159A8 end:0x7F3159AC
+	.rodata     start:0x800AC1D0 end:0x800AC390
 	.bss        start:0x8012E4A4 end:0x8012E564
 	.sdata      start:0x80195FB8 end:0x80195FC4
 
@@ -5276,6 +5286,7 @@ toshi/TVertexPoolResource.cpp:
 
 toshi/TViewport_GC.cpp:
 	.vmtext     start:0x7F2B6120 end:0x7F2B66C0
+	.rodata     start:0x800B1908 end:0x800B1978
 
 game/LexerT.cpp:
 	.vmtext     start:0x7F2B66C0 end:0x7F2B9E7C
