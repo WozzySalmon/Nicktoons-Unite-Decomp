@@ -17761,6 +17761,11 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 
 ### game/Unk7F11C6BC: AAbilityPod constructor written (near-miss, 2309 vs 2307), destructor verified
 
+- Pool fixed (+1,100 counted): `Unk7F082B5C` had a dead `fScale`, so its
+  0.1875 and -0.1 were dropped; the value is the transformed vector's y,
+  `TVector4(0, -((sinf(t) + 1) * 0.1875f + -0.1f), 0, 1)` transformed into
+  `mBone.GetTranslation()` (the original's `fnmadds` needs the `+ -0.1f`).
+  A trailing `-1.0` stand-in follows `Unk7F084834`'s constants.
 - 0x178-0x187 is a `TSortedArray<AAbilityPodHint, AAbilityPodHintSort>`
   (grow 10, size 0): hints of {ability id, `TWCHAR *` text}, sorted by id
   (the old `TAbilityPodHintArray` view was the new[] cookie). The

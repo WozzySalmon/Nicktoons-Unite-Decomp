@@ -444,10 +444,8 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
         vDiff.w = mBone.GetTranslation().w - m_vUnk1A0.w;
 
         if (m_pModel1C8->m_uiUnk14 & 1) {
-            TFLOAT fScale = -(((sinf(m_fUnk198) + 1.0f) * 0.1875f) + -0.1f);
-            TVector4 vTmp(0.0f, 0.0f, 0.0f, 1.0f);
-            TVector4 vOut;
-            TMatrix44::TransformVector(vOut, mBone, vTmp);
+            TVector4 vTmp(0.0f, -((sinf(m_fUnk198) + 1.0f) * 0.1875f + -0.1f), 0.0f, 1.0f);
+            TMatrix44::TransformVector(mBone.GetTranslation(), mBone, vTmp);
             m_pModel1C8->Unk7F05BBDC(mBone);
             m_pModel1C8->Unk7F05C5A0(((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f) + 0.5f);
         }
@@ -616,3 +614,6 @@ TVector4 AAbilityPod::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pM
     oOut.Multiply(v, 4.0f);
     return oOut;
 }
+
+// A stripped function's constant (-1.0) after Unk7F084834's.
+static TSTRIPPED TFLOAT AAbilityPod_StrippedMinusOne() { return -1.0f; }
