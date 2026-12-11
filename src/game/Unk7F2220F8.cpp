@@ -64,7 +64,8 @@ void TUnk7F2220F8::Unk12()
     for (TUINT i = 0; i < m_uiCount; i++) {
         m_oAges[i] = 1.0f - rRandom.GetFloat() * 0.3f;
         m_oPositions[i] = m_vUnk10;
-        m_oColours[i] = -1;
+        TUINT uiColour = 0xFFFFFFFF;
+        m_oColours[i] = uiColour;
     }
 }
 
