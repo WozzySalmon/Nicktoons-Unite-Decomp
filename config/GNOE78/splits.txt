@@ -4260,8 +4260,12 @@ game/ASSeq.cpp:
 	.bss        start:0x8012DA54 end:0x8012DA84
 	.sdata      start:0x80195EF8 end:0x80195F00
 
+game/TUnk7F23A0D8.cpp:
+	.vmtext     start:0x7F23A0D8 end:0x7F23A164
+	.rodata     start:0x800A7A10 end:0x800A7A80
+
 game/ASSeqController.cpp:
-	.vmtext     start:0x7F23A0D8 end:0x7F23C9A4
+	.vmtext     start:0x7F23A164 end:0x7F23C9A4
 	.ctors      start:0x7F315098 end:0x7F31509C
 	.dtors      start:0x7F315944 end:0x7F315948
 	.rodata     start:0x800A7A80 end:0x800A7C40

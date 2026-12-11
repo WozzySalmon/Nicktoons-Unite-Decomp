@@ -21052,3 +21052,14 @@ Not fixed:
   `symbols.txt` so `prodg_cc` emits it; the first copy is APropStamper's at
   0x80078F38). The `{0, dtor, 0, 0}` words before a unit's vtable that look
   like a cleanup record are such a copy.
+
+## game/TUnk7F23A0D8 split from ASSeqController (linked)
+
+- 0x7F23A0D8-0x7F23A164 (TUnk7F23A0D8's out-of-line virtuals) was its own
+  source file: its `"bad_alloc"` block (0x800A7A10) holds only the vtable,
+  no header strings. 0x800A7940-0x800A7A10 is ASSeq's block. Linked.
+- ASSeqController: named `_vt.t15T2DynamicVector1ZP5ASSeq` (0x800A7C00,
+  this unit owns the destructor) and the three `s_strASSeqController*`
+  pooled strings; static initialisers are now `_GLOBAL_.I/D.GetClass__C15ASSeqController`.
+  Its `.rodata` still differs around Unk7F23B5A0 (missing 2.0f, 1.0f; the
+  "CalamitousBoss" string comes later in the original), which still differs.
