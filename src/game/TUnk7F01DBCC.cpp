@@ -12,7 +12,7 @@
 #include "game/TUnk7F219FDC.h"
 #include "game/TUnk7F211480.h"
 
-// A colour from its channels, as 0xRRGGBBAA (see game/Unk7F1D0750.cpp).
+// A colour from its channels, as 0xRRGGBBAA (see game/Unk7F1D08E0.cpp).
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;

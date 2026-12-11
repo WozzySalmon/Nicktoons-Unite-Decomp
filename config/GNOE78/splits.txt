@@ -3369,9 +3369,14 @@ game/TUnk7F1CF054.cpp:
 	.ctors      start:0x7F314F58 end:0x7F314F5C
 	.rodata     start:0x800996B0 end:0x80099968
 
-game/Unk7F1D0750.cpp:
-	.vmtext     start:0x7F1D0750 end:0x7F1D3A94
+game/TUnk7F1D0750.cpp:
+	.vmtext     start:0x7F1D0750 end:0x7F1D08E0
+	.rodata     start:0x80099968 end:0x800999F8
+
+game/Unk7F1D08E0.cpp:
+	.vmtext     start:0x7F1D08E0 end:0x7F1D3A94
 	.ctors      start:0x7F314F5C end:0x7F314F60
+	.rodata     start:0x800999F8 end:0x80099C88
 
 game/Unk7F1D3A94.cpp:
 	.vmtext     start:0x7F1D3A94 end:0x7F1D41B4

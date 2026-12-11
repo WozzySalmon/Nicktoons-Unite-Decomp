@@ -6,7 +6,7 @@
 // The fixed-size stack of GUI elements (0x54 bytes) the upgrade lists and
 // the upgrade info element keep: the index of the last element, then room
 // for 20 pointers. Push, GetCount and At are in game/Unk7F1CAEC0.cpp, Clear
-// in game/Unk7F1D0750.cpp.
+// in game/Unk7F1D08E0.cpp.
 class TUnk7F1D0668 {
 public:
     TUnk7F1D0668() : m_iLast(-1) {}

@@ -545,7 +545,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   too). The original's `lis r0, 0xe533; ori r0, r0, 0x3300; ...; or r9, r9, r0`
   (constant loaded early, register `or`) comes from an inline
   `MakeColour(r, g, b, a) { return (r << 24) | (g << 16) | (b << 8) | a; }`
-  called with constants and a variable alpha (`game/Unk7F1D0750.cpp`). The
+  called with constants and a variable alpha (`game/Unk7F1D08E0.cpp`). The
   same inline makes a file-scope colour (`TUINT32 g = MakeColour(...)`) a
   dynamic initialiser (`__static_initialization_and_destruction_0`, verified)
   and a function-local `static TUINT32 s = MakeColour(...)` a guarded

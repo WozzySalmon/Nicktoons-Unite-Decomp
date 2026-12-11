@@ -21233,3 +21233,22 @@ Not fixed:
 - Left: three template functions from `ASoundManager.h` (`T2DataVector::Clear`,
   `T2DList::Size`, `Begin`) are written here but not in the original, and
   five functions differ.
+
+### game/Unk7F1D0750 split into game/TUnk7F1D0750 (linked) and game/Unk7F1D08E0
+
+- Two `"bad_alloc"` blocks: 588 (0x80099968, only the upgrade prompt
+  `TUnk7F1D0750`'s vtable) and 589 (0x800999F8, the list widgets). Split with
+  `splitunit` (the colour globals and their static initialiser stay with the
+  lists); `TUnk7F1D0750` (0x7F1D0750-0x7F1D08E0) links.
+- `TUnk7F1D0750` declared an `Unk12` override under the label
+  `fn_7F1CF050`, which is the parent's `TUnk7F1CEFE4::Unk12` (its vtable
+  slot holds the parent's inline): removed, so the slot inherits it.
+- game/Unk7F1D08E0: `toshi/TRenderName.h` after `<new>` (`""` then
+  `[ERROR]`); `.rodata` 0x800999F8-0x80099C88; static initialiser named
+  `_GLOBAL_.I.__12TUnk7F1D08E0iiiiff`.
+- Left in game/Unk7F1D08E0's pool: `Tick`'s constants come out 255, 8, 0,
+  0.9 where the original has 0.9, 255, 0, 8 (moving the `0.9f` global or an
+  inline offset helper didn't change it); `ProcessCommand` has 0.1 before
+  0.5 (original 0.5, 0.1); after `TUnk7F1D2778`'s constructor the original
+  has an unreferenced `L"Maximum weapon name width"` and `fn_7F1D3274`'s
+  `L"??"` before `fn_7F1D2A68`'s strings.

@@ -1,8 +1,8 @@
-// Unit 0x7F1D0750-0x7F1D3A94: the upgrade prompt TUnk7F1D0750 and the weapon
-// upgrade menu's lists (the class declarations are in
-// include/game/AWeaponUpgradeInfoState.h and include/game/TUnk7F1D08E0.h).
-
+// Unit 0x7F1D08E0-0x7F1D3A94: the weapon upgrade menu's lists (the class
+// declarations are in include/game/AWeaponUpgradeInfoState.h and
+// include/game/TUnk7F1D08E0.h).
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/TUnk7F1D08E0.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/TUnk80195C40.h"
@@ -27,59 +27,31 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 // The colours (0xRRGGBBAA) and the float the lists share, built when the
 // game starts.
 TUINT32 g_uiUnk801974B8 __asm__("lbl_801974B8") = MakeColour(0x80, 0x80, 0x80, 0xFF);
+
 TUINT32 g_uiUnk801974BC __asm__("lbl_801974BC") = MakeColour(0x04, 0x3B, 0x3E, 0xBF);
+
 TFLOAT g_fUnk801974C0 __asm__("lbl_801974C0") = lbl_801984C8 - 0.9f;
+
 const TUINT32 g_uiUnk801974C4 __asm__("lbl_801974C4") = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
+
 const TUINT32 g_uiUnk801974C8 __asm__("lbl_801974C8") = MakeColour(0xFF, 0xFF, 0x00, 0x4C);
 
-// --- TUnk7F1D0750 ---
+extern TWCHAR lbl_80198208[];
 
-TUnk7F1D0750::TUnk7F1D0750(AWeaponUpgradeState *a_pState, TINT a_iUnk)
-    : TUnk7F1CEFE4(a_pState), m_iUnk50(13), m_iUnk90(g_oTheApp.m_unk70), m_iUnk94(0), m_iUnk98(a_iUnk),
-      m_pUnk9C(TNULL), m_iUnkA0(0)
+extern const TWCHAR *g_pwszUnk80195D20 __asm__("lbl_80195D20");
+
+extern const TWCHAR *g_pwszUnk80195D24 __asm__("lbl_80195D24");
+
+// Pack the channels into 0xRRGGBBAA (they are passed by reference, so the
+// locals sit in memory and are read back a byte at a time).
+static inline TUINT32 PackColour(const TINT &a_riR, const TINT &a_riG, const TINT &a_riB, TINT a_iA)
 {
-    Unk7F1D0874();
+    return ((TUINT8)a_riR << 24) | ((TUINT8)a_riG << 16) | ((TUINT8)a_riB << 8) | a_iA;
 }
 
-TUnk7F1D0750::~TUnk7F1D0750()
+static inline TUINT32 PackColourRef(const TINT &a_riR, const TINT &a_riG, const TINT &a_riB, const TINT &a_riA)
 {
-}
-
-void TUnk7F1D0750::Unk7F1D07F8(TINT a_iUnk)
-{
-    if (a_iUnk != 0)
-        m_iUnkA0 = 1;
-    else
-        m_iUnkA0 = 2;
-}
-
-void TUnk7F1D0750::Tick(TFLOAT a_fDeltaTime)
-{
-    if (m_iUnkA0 != 0) {
-        if (m_iUnkA0 == 1) {
-            m_pUnk4C->Unk7F1D6B78(7);
-        } else {
-            m_pUnk4C->Unk7F1D6B78(m_iUnk98 != 0 ? 6 : 7);
-        }
-    }
-}
-
-void TUnk7F1D0750::Unk7F1D0874()
-{
-    AGoddardSaveState *pState = new AGoddardSaveState();
-    m_pUnk9C = pState;
-    pState->Unk7F1D77BC((TINT)this);
-    TUnk7F0115C4::ms_pSingleton->Unk7F011918(m_pUnk9C);
-}
-
-TBOOL TUnk7F1D0750::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
-{
-    return TFALSE;
-}
-
-TINT TUnk7F1D0750::Unk13()
-{
-    return m_iUnk50;
+    return ((TUINT8)a_riR << 24) | ((TUINT8)a_riG << 16) | ((TUINT8)a_riB << 8) | (TUINT8)a_riA;
 }
 
 // --- TUnk7F1D08E0 ---
@@ -148,9 +120,6 @@ TUnk7F1D08E0::~TUnk7F1D08E0()
         delete m_pUnk78;
     }
 }
-
-
-extern TWCHAR lbl_80198208[];
 
 void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
 {
@@ -747,9 +716,6 @@ TBOOL TUnk7F1D2778::Unk7F1D2A54()
     return m_iUnkB8 > 2;
 }
 
-extern const TWCHAR *g_pwszUnk80195D20 __asm__("lbl_80195D20");
-extern const TWCHAR *g_pwszUnk80195D24 __asm__("lbl_80195D24");
-
 void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0)
 {
     m_iUnkA0 = a_iUnkA0;
@@ -947,18 +913,6 @@ void TUnk7F1D2778::Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour)
             m_fUnk8C = 0.0f;
         }
     }
-}
-
-// Pack the channels into 0xRRGGBBAA (they are passed by reference, so the
-// locals sit in memory and are read back a byte at a time).
-static inline TUINT32 PackColour(const TINT &a_riR, const TINT &a_riG, const TINT &a_riB, TINT a_iA)
-{
-    return ((TUINT8)a_riR << 24) | ((TUINT8)a_riG << 16) | ((TUINT8)a_riB << 8) | a_iA;
-}
-
-static inline TUINT32 PackColourRef(const TINT &a_riR, const TINT &a_riG, const TINT &a_riB, const TINT &a_riA)
-{
-    return ((TUINT8)a_riR << 24) | ((TUINT8)a_riG << 16) | ((TUINT8)a_riB << 8) | (TUINT8)a_riA;
 }
 
 void TUnk7F1D2778::Render()

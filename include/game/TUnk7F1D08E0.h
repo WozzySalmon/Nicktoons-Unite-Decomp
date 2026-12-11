@@ -10,7 +10,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector2.h"
 
-// The weapon upgrade menu's list widgets (code in game/Unk7F1D0750.cpp).
+// The weapon upgrade menu's list widgets (code in game/Unk7F1D08E0.cpp).
 
 // A colour packed as 0xRRGGBBAA; fn_7F1D1780 replaces its alpha by a float's.
 struct TUnk7F1D1780 {
