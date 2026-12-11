@@ -3844,6 +3844,7 @@ game/Unk7F1FD720.cpp:
 	.vmtext     start:0x7F1FD720 end:0x7F1FE320
 	.ctors      start:0x7F315004 end:0x7F315008
 	.dtors      start:0x7F3158B4 end:0x7F3158B8
+	.rodata     start:0x800A22A0 end:0x800A23B8
 
 game/TUnk7F1FE320.cpp:
 	.vmtext     start:0x7F1FE320 end:0x7F1FE5D0

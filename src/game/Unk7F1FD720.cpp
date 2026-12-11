@@ -1,7 +1,8 @@
 // Unit 0x7F1FD720-0x7F1FE320: the spawn ring effect
 // (include/game/TUnk7F1FD720.h).
-
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TPString8Static.h"
@@ -190,3 +191,4 @@ void TUnk7F1FD720::Unk7F1FE190(TFLOAT a_fDeltaTime, TINT a_iRing)
     else
         m_aModels[a_iRing]->Unk7F05C5A0(fFade * 1.5151515f);
 }
+
