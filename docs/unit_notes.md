@@ -20986,7 +20986,9 @@ Not fixed:
   bytes now match after the routine fixes (`TRenderName.h`/`TTextureFactory.h`
   after `<new>`, original function order, trailing -1.0f stand-in where
   needed). TSceneObject's order still differs around fn_7F2B1C00..1D08.
-- AKeyFrameLibraryManager: its data matches too with these fixes, but the
-  reorder put the map's template specialisations first (the original has
-  them after LoadLibrary) and renamed the `_GLOBAL_` pair; left for a
-  manual pass.
+- AKeyFrameLibraryManager (done by hand): `TRenderName.h` after `<new>`;
+  the manager's functions in the original order (ctor, dtor,
+  UnloadAllLibraries, UnrefLibrary, UnloadLibrary, the two LoadLibrary);
+  the map's explicit specialisations are declared at the top and defined
+  after them, in the original's order. `.rodata` matches; UnloadAllLibraries
+  and UnloadLibrary still differ as before.
