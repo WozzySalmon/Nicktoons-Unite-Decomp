@@ -2503,6 +2503,16 @@ look at what is missing, extra, or in another order:
 - **An out-of-line copy the original lacks**, such as an inline `const`
   member used only by other units, is declared `TSTRIPPED` and defined
   `inline` after the class (APropSnapTo::CanSnap).
+  The `TSTRIPPED` copy is still compiled at the end of the file, so its
+  float constants land at the end of `.rodata`, after the vtables. When the
+  original has nothing there, the helper was not a member: a file-local
+  `static inline` function taking the object gives the same inlined code and
+  no copy (game/TUnk7F1CF054.cpp's resize helper).
+- **A header's strings sit where it is included.** When a header's `L""` or
+  `[ERROR]` text is in the original's `.rodata` after some functions'
+  constants, include that header just before the first function that needs
+  it (forward-declare its classes in the other headers if they only hold
+  pointers) (game/TUnk7F1CF054.cpp and `game/TUnk7F20EFA4.h`).
 - **An inline destructor in the `.cpp`** is emitted at the end of the
   file; the original's place right after the constructor needs it out of
   line (AFxGlow).
