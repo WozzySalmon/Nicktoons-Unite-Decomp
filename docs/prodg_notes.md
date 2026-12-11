@@ -2600,3 +2600,13 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   To put a small helper's vtable before the main class's (ADanny's enemy
   callback), define the helper after the main class (for example in the
   `.cpp` after the header include).
+- **Two constant stores in an if/else become "load one, maybe the other,
+  one shared `ori`/store":** when the original shows
+  `lwz r0,flag; cmpwi r0,0; lis r0,HI_A; beq L; lis r0,HI_B; L: ori r0,r0,LO; stw r0,...`
+  (the second constant reuses `r0` right after the compare), the source
+  stored a whole constant in each arm:
+  `if (m_bEnabled) p->m = 0xFF00FF; else p->m = 0x7F00FF;`. Cross-jumping
+  after register allocation shares the `ori`/`stw` tail, so both arms use
+  `r0`. A colour picked into a local first (`c = b ? 0xFF0000 : 0x7F0000;
+  p->m = c | 0xFF;`) is merged before allocation: the `lis` is scheduled
+  above the compare and gets another register (TUnk7F214FF0 fn_7F215554).

@@ -172,12 +172,10 @@ void TUnk7F214FF0::Unk12()
     pText->m_iUnk5C = 1;
     pText->m_fUnk34 = m_fUnkDC;
     if (m_iUnkD8 == 0) {
-        TINT iColour;
         if (m_bEnabled != 0)
-            iColour = 0xFF0000;
+            pText->m_iUnk3C = 0xFF00FF;
         else
-            iColour = 0x7F0000;
-        pText->m_iUnk3C = iColour | 0xFF;
+            pText->m_iUnk3C = 0x7F00FF;
     }
     m_iUnkCC = 0;
 }
