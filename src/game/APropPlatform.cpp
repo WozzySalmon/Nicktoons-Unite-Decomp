@@ -70,6 +70,8 @@ APropPlatform::~APropPlatform()
     Unk7F1505C4();
 }
 
+extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
+
 void APropPlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
@@ -87,9 +89,12 @@ void APropPlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
             oEntry.m_oUnk10 = TVector4(p[0], p[1], p[2], 1.0f);
             oEntry.m_af20[0] = p[3];
             oEntry.m_af20[1] = p[4];
-            oEntry.m_af20[2] = fabs(p[5]) > 1.1920928955078125e-07f ? 0.3f : p[5];
-            oEntry.m_af20[3] = (p[4] < 0.0f || p[4] > p[6]) ? p[4] - 0.1f : p[4];
-            oEntry.m_af20[4] = p[6];
+            oEntry.m_af20[2] = p[5];
+            oEntry.m_af20[3] = p[6];
+            if (!(fabs(oEntry.m_af20[2]) >= g_fEpsilon))
+                oEntry.m_af20[2] = 0.3f;
+            if (oEntry.m_af20[1] > 0.0f && oEntry.m_af20[1] <= oEntry.m_af20[3])
+                oEntry.m_af20[3] = oEntry.m_af20[1] - 0.1f;
             m_oEntries.PushBack(oEntry);
         }
     }
@@ -465,6 +470,7 @@ TVector4 APropPlatform::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_
     TFLOAT x = 0.0f;
     TFLOAT y = 0.0f;
     TFLOAT z = 0.0f;
+    const TFLOAT fOne = 1.0f;
     if (m_iUnk198 == 1 && m_iUnk22C == 0) {
         TFLOAT f = a_rcVec.x * m_vUnk1E0.x + a_rcVec.z * m_vUnk1E0.z;
         if (!(f <= 0.0f)) {
@@ -477,7 +483,7 @@ TVector4 APropPlatform::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_
             z = m_vUnk1E0.z;
         }
     }
-    return TVector4(x, y, z, 1.0f);
+    return TVector4(x, y, z, fOne);
 }
 
 void APropPlatform::Unk7F084654()
@@ -544,3 +550,7 @@ void TUnk7F0D5074::PushBack(const TUnk7F14E150 &a_rEntry)
     m_iNumElements++;
 }
 
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT APropPlatform_StrippedMinusOne() { return -1.0f; }
