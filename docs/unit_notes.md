@@ -21159,3 +21159,13 @@ Not fixed:
   between LoadBank's "Main" and Create's "FMOD" (stand-in between the two);
   `_vt.t15T2DynamicVector1Z15ASoundBankEntry` (0x8004A2E0, this unit has
   its destructor) and `_vt.10ASoundBank` (0x8004A2F8) named.
+
+## game/TUnk7F03800C (.rodata and .sdata2 counted)
+
+- SetTexture's tables are file-level: the 3-entry column widths are
+  `extern const` (written in place, 4-aligned, right after the header
+  strings) and the 2-entry row heights are a `static const` in `.sdata2`
+  (0x80197C64, named; function-local it left an extra copy in `.rodata`).
+- Includes trimmed: `TUnk7F20EFA4.h` (pulled in through AApplication.h /
+  ASoundManager.h) pools an `L""` from its inline constructors, which the
+  original doesn't have.

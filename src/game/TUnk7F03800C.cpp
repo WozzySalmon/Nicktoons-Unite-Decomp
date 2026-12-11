@@ -1,39 +1,10 @@
 // Unit 0x7F03800C-0x7F038698: TUnk7F03800C.
 #include <new>
-#include "game/ASoundManager.h"
-#include "game/AApplication.h"
-#include "toshi/TKernelInterface.h"
-#include "toshi/TStringManager.h"
-#include "game/TUnk80195710.h"
-#include "game/ARandom.h"
-#include "game/TUnkGUIElement.h"
 #include "game/TUnk7F038FFC.h"
 #include "game/ALoadingScreenState.h"
-#include "toshi/TUtil.h"
-#include "toshi/T2GlobalAllocator.h"
-#include "game/TUnk8019570C.h"
-#include "game/ASoundBank.h"
-#include "game/TUnk7F037D6C.h"
-#include "game/TUnk7F038C88.h"
-#include "game/TUnk7F038DD8.h"
-#include "game/T2GUIFont.h"
-#include "toshi/TMatrix44.h"
-#include "toshi/TRenderInterface.h"
-#include "toshi/TMaterial.h"
 #include "game/ASpriteMaterial.h"
 #include "game/TUnk7F2AE338.h"
-#include "game/ASpriteShader.h"
-#include "game/AGUIDisplayContext.h"
-#include "game/TUnk7F20EFA4.h"
 #include "game/AFreeCamera.h"
-#include "game/AGUITextureFactory.h"
-#include "toshi/TMath.h"
-#include "toshi/TTRB.h"
-#include "toshi/PBProperties.h"
-#include "toshi/TFile.h"
-#include "game/TUnk80195718.h"
-#include "game/Unk7F28E5DC.h"
-#include "game/TUnk7F2AE5C0.h"
 
 // The picture's offsets (1.0 each; their use is unknown).
 extern TFLOAT lbl_80195700;
@@ -55,14 +26,15 @@ TUnk7F03800C::~TUnk7F03800C()
     Unk7F038488();
 }
 
+// External, so it is written here (a static one waits for the end of the unit).
+extern const TINT s_aiTUnk7F03800CColumnWidths[3] = { 256, 256, 128 };
+static const TINT s_aiTUnk7F03800CRowHeights[2] = { 256, 192 };
+
 // Fills the element with its texture "<a_szName>_1.tga" to "_6.tga", cut in
 // three columns and two rows of 256 x 256 (the last column 128 wide, the
 // last row 192 high) and scaled to the root element's size.
 void TUnk7F03800C::SetTexture(const TCHAR *a_szName)
 {
-    static const TINT s_aiColumnWidths[3] = { 256, 256, 128 };
-    static const TINT s_aiRowHeights[2] = { 256, 192 };
-
     Unk7F038488();
     Unk7F038550(a_szName);
     SetAttachment(0, 0);
@@ -75,14 +47,14 @@ void TUnk7F03800C::SetTexture(const TCHAR *a_szName)
     TFLOAT fTotalHeight = 0.0f;
     TFLOAT fTotalWidth = 0.0f;
     for (TINT i = 0; i < 2; i++)
-        fTotalHeight += s_aiRowHeights[i];
+        fTotalHeight += s_aiTUnk7F03800CRowHeights[i];
     for (TINT i = 0; i < 3; i++)
-        fTotalWidth += s_aiColumnWidths[i];
+        fTotalWidth += s_aiTUnk7F03800CColumnWidths[i];
     for (TINT iRow = 0; iRow < 2; iRow++) {
-        TINT iHeight = TMath::Round(fHeight * (s_aiRowHeights[iRow] / fTotalHeight));
+        TINT iHeight = TMath::Round(fHeight * (s_aiTUnk7F03800CRowHeights[iRow] / fTotalHeight));
         TINT iX = 0;
         for (TINT iColumn = 0; iColumn < 3; iColumn++) {
-            TINT iWidth = TMath::Round(fWidth * (s_aiColumnWidths[iColumn] / fTotalWidth));
+            TINT iWidth = TMath::Round(fWidth * (s_aiTUnk7F03800CColumnWidths[iColumn] / fTotalWidth));
             strName.Format("%s_%d.tga", a_szName, iTile + 1);
             m_apUnk50[iTile] = new TUnk7F2AE338();
             m_apUnk50[iTile]->Unk7F2AE3F0(4);

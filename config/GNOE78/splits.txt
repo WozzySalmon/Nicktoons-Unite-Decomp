@@ -568,6 +568,7 @@ game/TUnk7F037D6C.cpp:
 game/TUnk7F03800C.cpp:
 	.vmtext     start:0x7F03800C end:0x7F038698
 	.rodata     start:0x800491C8 end:0x80049308
+	.sdata2     start:0x80197C64 end:0x80197C6C
 
 game/TUnk7F038698.cpp:
 	.vmtext     start:0x7F038698 end:0x7F038B90
