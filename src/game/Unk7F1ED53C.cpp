@@ -1,6 +1,9 @@
 // Unit 0x7F1ED53C-0x7F1EDF54: TUnk7F1ED53C, the base of the shield effects
 // (include/game/TUnk7F1ED53C.h): two "fx_shieldflash" models that flash and
 // grow around a point.
+#include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk7F1ED53C.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F05EF50.h"

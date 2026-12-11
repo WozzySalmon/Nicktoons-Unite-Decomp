@@ -1,7 +1,8 @@
 // Unit 0x7F1B6EEC-0x7F1B721C: the AI's small helpers (a yaw from a direction
-// and back, two line-of-sight tests). The original file has no <new>: its
-// constants come before AAIWaypoint.cpp's "bad_alloc" (ANTWorldEntity.h
-// brings <new> in here, so it doesn't link yet).
+// and back, two line-of-sight tests).
+#include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk801958E8.h"
 #include "toshi/TMath.h"

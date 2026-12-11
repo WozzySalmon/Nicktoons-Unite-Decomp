@@ -3217,7 +3217,7 @@ game/AAISteer.cpp:
 
 game/Unk7F1B6EEC.cpp:
 	.vmtext     start:0x7F1B6EEC end:0x7F1B721C
-	.rodata     start:0x80097624 end:0x80097650
+	.rodata     start:0x800975B0 end:0x80097650
 
 game/AAIWaypoint.cpp:
 	.vmtext     start:0x7F1B721C end:0x7F1B73E4
@@ -3648,7 +3648,7 @@ game/AShield.cpp:
 
 game/Unk7F1ED53C.cpp:
 	.vmtext     start:0x7F1ED53C end:0x7F1EDF54
-	.rodata     start:0x8009D004 end:0x8009D0C8
+	.rodata     start:0x8009CF90 end:0x8009D0B8
 
 game/Unk7F1EDF54.cpp:
 	.vmtext     start:0x7F1EDF54 end:0x7F1EDFF8
