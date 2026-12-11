@@ -31,6 +31,9 @@ EOF
 cat > /etc/systemd/system/nu-dashboard.service <<EOF
 [Unit]
 Description=Rebuild the Nicktoons Unite decomp dashboard
+# Batch tools run many builds in a row; with systemd's default start limit
+# (5 starts in 10 s) the watcher gives up for good. A rebuild takes ~1 s.
+StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot
