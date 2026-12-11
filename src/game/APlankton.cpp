@@ -11,6 +11,9 @@
 #include "game/AAIPathFinder.h"
 #include "game/APlanktonBehaviour.h"
 #include "game/APlanktonSchedule.h"
+// Nothing here uses it, but its two HAL names follow the "[ERROR]" text in
+// the original's .rodata.
+#include "toshi/TTextureFactory.h"
 #include "game/APropBomb.h"
 #include "game/AAISteer.h"
 #include "game/APlayerEntity.h"
@@ -773,6 +776,15 @@ void APlankton::Unk7F109158(TFLOAT a_fDeltaTime)
     }
 }
 
+// The original's constants hold 50.0f, pi/180 and 3.2f here that no code
+// reads: a function the linker removed, likely a twin of Unk7F109378 with
+// 3.2f for its 5.0f (TSTRIPPED, include/toshi/Defines.h). This stand-in gives
+// them.
+static TSTRIPPED TFLOAT APlankton_StrippedConstants()
+{
+    return Unk7F312390(DegreesToRadians(50.0f)) * 3.2f;
+}
+
 // Animation events: "summon" turns the alarm light back off; a flinch
 // while stunned stops the boss and goes back to the stunned loop.
 void APlankton::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
@@ -873,4 +885,11 @@ void APlankton::Unk7F109378()
     vSide.Add(vForward);
     vSide.y -= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4;
     Unk7F0C00D4(pChar->Unk7F084050(), 5.0f, lbl_801973EC, 0x62, 0, vSide);
+}
+
+// A -1.0f follows Unk7F109378's constants, read by no code (TSTRIPPED
+// stand-in, as above).
+static TSTRIPPED TFLOAT APlankton_StrippedConstant()
+{
+    return -1.0f;
 }
