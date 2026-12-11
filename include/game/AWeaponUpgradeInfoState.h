@@ -71,14 +71,14 @@ class AWeaponUpgradeInfoState : public ANTGameState {
 public:
     AWeaponUpgradeInfoState();
 
-    inline virtual ~AWeaponUpgradeInfoState();
-    inline virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    inline void Unk7F1D5854(TINT a_iIndex, const TCHAR *a_szName);
-    inline virtual void OnInsertion();
-    inline virtual void OnRemoval();
-    inline virtual void OnActivate();
-    inline virtual void OnDeactivate();
-    inline virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual ~AWeaponUpgradeInfoState();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    void Unk7F1D5854(TINT a_iIndex, const TCHAR *a_szName);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
 
     TINT m_iUnk58;               // 0x58
     TUnk7F2AE940 *m_pUnk5C;      // 0x5C
