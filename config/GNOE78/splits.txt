@@ -3176,10 +3176,23 @@ game/AAINetworkCreationState.cpp:
 	.ctors      start:0x7F314F24 end:0x7F314F28
 	.dtors      start:0x7F315800 end:0x7F315804
 
+game/AAINode.cpp:
+	.vmtext     start:0x7F1B4744 end:0x7F1B4D10
+	.rodata     start:0x80096E70 end:0x80096E98
+
+game/AAINodeHash.cpp:
+	.vmtext     start:0x7F1B4D10 end:0x7F1B55FC
+	.rodata     start:0x80096EA8 end:0x80096EE8
+
+game/ANetworkEditState.cpp:
+	.vmtext     start:0x7F1B55FC end:0x7F1B5CA8
+	.rodata     start:0x80096F00 end:0x80097450
+
 game/AAISteer.cpp:
-	.vmtext     start:0x7F1B4744 end:0x7F1B6EEC
+	.vmtext     start:0x7F1B5CA8 end:0x7F1B6EEC
 	.ctors      start:0x7F314F28 end:0x7F314F2C
 	.dtors      start:0x7F315804 end:0x7F315808
+	.rodata     start:0x80097450 end:0x800975B0
 
 game/Unk7F1B6EEC.cpp:
 	.vmtext     start:0x7F1B6EEC end:0x7F1B721C

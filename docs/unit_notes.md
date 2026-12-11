@@ -21077,3 +21077,23 @@ Not fixed:
   from `TRenderName.h` and `TTextureFactory.h`; `_vt.12TUnk7F2247B0` named
   at 0x800A5C78 (0xB0, split from a 0x124 label that ran into the next
   block).
+
+## game/AAISteer split into AAINode, AAINodeHash, ANetworkEditState, AAISteer
+
+- Four source files (`"bad_alloc"` blocks 549, 551, 553, 554). AAINode
+  (0x7F1B4744-0x7F1B4D10: AAINode, AAILink's two methods and the
+  `T2DynamicVector<AAILink *>` instances) links: its block holds only
+  `"bad_alloc"` and `_vt.t15T2DynamicVector1ZP7AAILink` (named). Blocks 550
+  and 552 (only `"bad_alloc"`) belong to files with no code: giving AAILink's
+  methods their own piece with block 550 left the vector instances
+  unwritten (nothing there uses them).
+- AAISteer: `TRenderName.h`/`TTextureFactory.h`, trailing -1.0f stand-in,
+  `_vt.8AAISteer` and a second copy of
+  `_vt.t15T2DynamicVector1ZQ213AAIMoveSolver10Constraint` (0x80097588; the
+  first, 0x80096458, now has the same name, so AAIMoveSolver's references
+  pair too). `.rodata` matches; AdjustSuggestions and AddMoveConstraints
+  still differ.
+- AAINodeHash: no header strings; `fn_7F1B4F58` still differs (the original
+  has a signed int-to-float constant at the end that ours lacks).
+- ANetworkEditState: its block also holds a float table and the vtable of
+  an `ANTWorldEntity`-derived class (MI header `ffe80000`) not written yet.
