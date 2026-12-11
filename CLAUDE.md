@@ -36,6 +36,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   ranked by bytes gained per effort: A ready to link, B matches in fncmp but
   not counted by objdiff (name labels, give data ranges), C near misses, D
   rewrites, E not written, P parked. Take work from the top of it.
+- `tools/labelsweep.py [--apply]` (after `ninja`) does group B's easy part:
+  it finds address labels (`lbl_...`) that matching functions use where the
+  compiled object has a vtable or static name, and renames the one-to-one,
+  same-size ones.
 - Log every real try at a function in the attempts log, including failures:
   `tools/attempts.py add FUNCTION claude matched|closer|nochange|rejected|parked "NOTE" [--unit UNIT]`
   (`parked` = given up for now; the note says why and what was tried).
