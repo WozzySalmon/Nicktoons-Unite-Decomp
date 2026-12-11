@@ -3175,6 +3175,7 @@ game/AAINetworkCreationState.cpp:
 	.vmtext     start:0x7F1B1768 end:0x7F1B4744
 	.ctors      start:0x7F314F24 end:0x7F314F28
 	.dtors      start:0x7F315800 end:0x7F315804
+	.rodata     start:0x80096918 end:0x80096E70
 
 game/AAINode.cpp:
 	.vmtext     start:0x7F1B4744 end:0x7F1B4D10

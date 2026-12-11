@@ -21115,3 +21115,15 @@ Not fixed:
   `IsActive`) are declared `TSTRIPPED` and defined inline after the class:
   the file holding a class's vtable writes every inline member out, and the
   original has no copies (docs/prodg_notes.md, `-fno-weak`).
+
+## game/AAINetworkCreationState (.rodata counted)
+
+- `.rodata` 0x80096918-0x80096E70; `TRenderName.h`/`TTextureFactory.h`.
+- The link move-type table (L"Walk", L"Jump") is `extern const
+  s_aAINetworkMoveTypes[]`, defined after the static floats: the original
+  writes it before the constructor's strings (a `static const` table waits
+  for the end of the unit).
+- Stand-ins: "Debug_ButtonChecked"/"Debug_ButtonUnChecked" (unread strings
+  between fn_7F1B222C and OnAutoBuiltButton) and a trailing -1.0f. The
+  second copy of `_vt.t15T2DynamicVector1ZP7AAINode` at 0x80096D50 is
+  named. fn_7F1B222C and fn_7F1B4050 still differ.

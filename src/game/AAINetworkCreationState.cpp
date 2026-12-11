@@ -1,6 +1,8 @@
 // Unit 0x7F1B1768-0x7F1B4744: AAINetworkCreationState, the AI network
 // editor (include/game/AAINetworkCreationState.h).
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/AAINetworkCreationState.h"
 #include "game/AAINetwork.h"
 #include "game/AAINode.h"
@@ -41,6 +43,17 @@ static TFLOAT s_fCameraTurnSpeed = 2.0f;
 // along (the cosine of the largest angle).
 static TFLOAT s_fNodePickDistance = 0.3f;
 static TFLOAT s_fLinkPickCos = 0.9f;
+
+// The link move types' button names. External, so it is written here, before
+// the functions' strings, as in the original.
+struct AAIMoveTypeName {
+    const TWCHAR *wszName;
+    AAILink::MOVETYPE eMoveType;
+};
+extern const AAIMoveTypeName s_aAINetworkMoveTypes[] = {
+    { TS16_LITERAL("\000W\000a\000l\000k\000"), AAILink::MOVETYPE_Walk },
+    { TS16_LITERAL("\000J\000u\000m\000p\000"), AAILink::MOVETYPE_Jump },
+};
 
 AAINetworkCreationState::AAINetworkCreationState()
     : m_iMode(MODE_SELECT), m_pCamera(TNULL), m_vCameraForward(TVector4::VEC_POSZ), m_pHoverNode(TNULL),
@@ -530,6 +543,12 @@ void AAINetworkCreationState::OnSnapToGridButton(TUnk7F203068 *a_pButton, Callba
     (*a_pData)->m_bSnapToGrid ^= 1;
 }
 
+// Unread strings of a function the linker removed (see the .rodata pool).
+static TSTRIPPED const TCHAR *AAINetworkCreationState_StrippedStrings(TBOOL a_bChecked)
+{
+    return a_bChecked ? "Debug_ButtonChecked" : "Debug_ButtonUnChecked";
+}
+
 // Switches the selected link between auto and manual linked (its flag 1).
 void AAINetworkCreationState::OnAutoBuiltButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
@@ -575,14 +594,6 @@ void AAINetworkCreationState::OnTeleportNodeButton(TUnk7F203068 *a_pButton, Call
     }
 }
 
-static const struct {
-    const TWCHAR *wszName;
-    AAILink::MOVETYPE eMoveType;
-} s_aMoveTypes[] = {
-    { TS16_LITERAL("\000W\000a\000l\000k\000"), AAILink::MOVETYPE_Walk },
-    { TS16_LITERAL("\000J\000u\000m\000p\000"), AAILink::MOVETYPE_Jump },
-};
-
 // Gives the selected link the next move type, and shows its name.
 TBOOL AAINetworkCreationState::OnWalkableLink(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
@@ -591,7 +602,7 @@ TBOOL AAINetworkCreationState::OnWalkableLink(TUnk7F203068 *a_pButton, CallbackD
 
     TINT i;
     for (i = 0; i < 2; i++) {
-        if (TStringManager::String16CompareNoCase(s_aMoveTypes[i].wszName, a_pButton->m_strText.GetString()) == 0)
+        if (TStringManager::String16CompareNoCase(s_aAINetworkMoveTypes[i].wszName, a_pButton->m_strText.GetString()) == 0)
             break;
     }
     if (i == 2)
@@ -599,8 +610,8 @@ TBOOL AAINetworkCreationState::OnWalkableLink(TUnk7F203068 *a_pButton, CallbackD
     i++;
     if (i > 1)
         i = 0;
-    a_pButton->SetText(s_aMoveTypes[i].wszName);
-    m_pSelectedLink->SetMoveType(s_aMoveTypes[i].eMoveType);
+    a_pButton->SetText(s_aAINetworkMoveTypes[i].wszName);
+    m_pSelectedLink->SetMoveType(s_aAINetworkMoveTypes[i].eMoveType);
     return TTRUE;
 }
 
@@ -641,8 +652,8 @@ void AAINetworkCreationState::SelectLink(AAILink *a_pLink)
         m_apButtons[BUTTON_AUTO_BUILT]->SetText(wszAutoBuilt);
         m_apButtons[BUTTON_AUTO_BUILT]->Show();
         for (TINT i = 0; i < 2; i++) {
-            if (m_pSelectedLink->m_iMoveType == s_aMoveTypes[i].eMoveType) {
-                m_apButtons[BUTTON_WALKABLE_LINK]->SetText(s_aMoveTypes[i].wszName);
+            if (m_pSelectedLink->m_iMoveType == s_aAINetworkMoveTypes[i].eMoveType) {
+                m_apButtons[BUTTON_WALKABLE_LINK]->SetText(s_aAINetworkMoveTypes[i].wszName);
                 m_apButtons[BUTTON_WALKABLE_LINK]->Show();
                 return;
             }
@@ -886,3 +897,6 @@ void AAINetworkCreationState::UpdateHover()
         TVector4 vNode = pNode->m_vPosition;
     }
 }
+
+// An unread -1.0f at the end of the original constants.
+static TSTRIPPED TFLOAT AAINetworkCreationState_StrippedConstant() { return -1.0f; }
