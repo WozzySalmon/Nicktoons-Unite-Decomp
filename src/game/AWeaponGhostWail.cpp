@@ -24,10 +24,6 @@ struct AWeaponGhostWailKeys {
     TFLOAT fUnk2;
     TFLOAT fTime2;
 };
-static const AWeaponGhostWailKeys s_aKeys[2] = {
-    { 3.0f, 1.125f, -0.87f, 0.0f },
-    { 2.1f, 0.89f, -1.127f, 0.0f },
-};
 
 static const TFLOAT s_afSpeed[2] = { 3.0f, 4.0f };
 static const TFLOAT s_afSpeedUpgraded[2] = { 6.0f, 7.5f };
@@ -37,6 +33,14 @@ static const TFLOAT s_afUnk178[2] = { 10.0f, 10.0f };
 static const TFLOAT s_afUnk180[2] = { 1.0f, 0.75f };
 
 TDEFINE_CLASS(AWeaponGhostWail, TObject, 0x10000, 4);
+
+// Written in place in .rodata (a static table would go to the end), after
+// GetClass so that the static initialiser keeps its GetClass name.
+extern const AWeaponGhostWailKeys s_aAWeaponGhostWailKeys[2];
+const AWeaponGhostWailKeys s_aAWeaponGhostWailKeys[2] = {
+    { 3.0f, 1.125f, -0.87f, 0.0f },
+    { 2.1f, 0.89f, -1.127f, 0.0f },
+};
 
 AWeaponGhostWail::AWeaponGhostWail()
 {
@@ -83,7 +87,7 @@ void AWeaponGhostWail::Unk7F18BA14(void *a_pEntity)
 void AWeaponGhostWail::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     if (m_bActive == TTRUE) {
-        const AWeaponGhostWailKeys *pKeys = s_aKeys;
+        const AWeaponGhostWailKeys *pKeys = s_aAWeaponGhostWailKeys;
         for (TINT i = 0; i < 2; pKeys++, i++) {
             m_afTimers[i] += a_fDeltaTime;
             TFLOAT fInterval = TUnk8019599C::ms_pSingleton->m_pUnk34->m_afUnk164[i];
