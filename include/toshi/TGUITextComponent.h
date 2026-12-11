@@ -9,13 +9,6 @@
 #include "toshi/TGUIFormattedText.h"
 #include "toshi/TGUIDisplayContext.h"
 
-// This game's component-info object is 0x2C bytes (the base is 0x28); the
-// extra word is not read by this unit.
-class TGUITextComponentInfo : public TGUIComponentInfo {
-public:
-    TINT m_iUnk28;
-};
-
 // The "Multiline Text" component (OpenBarnyard's TGUI/TGUITextComponent.h):
 // its one label element is broken into lines that fit the rectangle and kept
 // in the display cache as a TGUIFormattedText.
@@ -43,7 +36,7 @@ public:
 
     TGUIFormattedText *BuildCache(PPropertyValue *a_pParameters, const TGUIRectangle &a_rcRect) const;
 
-    static TGUITextComponentInfo ms_oComponentInfo;
+    static TGUIComponentInfo ms_oComponentInfo;
 
     static TSTRIPPED void *operator new(TUINT a_uiSize);
     static TSTRIPPED void *operator new(TUINT a_uiSize, void *a_pPlace);

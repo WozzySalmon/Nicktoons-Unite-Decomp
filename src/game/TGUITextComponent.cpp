@@ -51,7 +51,7 @@ TClass TGUITextComponent::ms_oClass("TGUITextComponent", &TGUIComponent::ms_oCla
                                     TGUITextComponent::DeinitialiseClass, 0x10000,
                                     sizeof(TGUITextComponent), 4);
 
-TGUITextComponentInfo TGUITextComponent::ms_oComponentInfo;
+TGUIComponentInfo TGUITextComponent::ms_oComponentInfo;
 
 void TGUITextComponent::InitialiseClass()
 {

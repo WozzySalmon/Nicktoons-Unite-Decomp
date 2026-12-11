@@ -33,6 +33,9 @@ private:
     TPString8 m_strComponentLabel;       // 0x10
     const TClass *m_pClass;              // 0x14
     TArray<TPString8> m_aElementNames;   // 0x18
+    // 0x28: no code in the game reads or writes it, but every component
+    // class's static info takes 0x2C bytes of .bss.
+    TINT m_iUnk28;
 };
 
 #endif

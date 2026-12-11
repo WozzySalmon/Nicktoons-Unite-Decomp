@@ -20626,6 +20626,21 @@ Not fixed:
   needed as `this`. The original has one pointer (stores at 0x40(r31)).
   A reference, an index, a pointer stepped by the loop, a beam pointer
   and an inline setter all keep two.
+- TGUI components: `TGUIHorizontalTripletComponent`,
+  `TGUIVerticalTripletComponent`, `TGUIIconComponent`,
+  `TGUIStretch1x5Component` and `TGUIStretch5x1Component` are now
+  **Matching**. Their last `Paint` difference (the alpha read with `lwz`
+  instead of `lbz 0x43(r1)`) goes away with a `TUINT8 uiAlpha` local between
+  `ComputeAlphaFunction` and the colour. Linking needed: the two helpers
+  moved to `TGUIComponent` (new `toshi/TGUIComponentFunctions.h`), since
+  as inline members of each component they were emitted with its vtable and
+  left a `255.0f` after it; a fifth word `m_iUnk28` in `TGUIComponentInfo`
+  (every component's static info is 0x2C bytes; `TGUITextComponent`'s
+  derived-class workaround is gone); and the 5x1 stretch's functions in the
+  original order (`GetComponentInfo` after `CreateTObjectInPlace`, `Clone`
+  after `DeinitialiseClass`, `Paint` before `CalculateDimensions`).
+  `TGUIFrameComponent`'s `Paint` verifies too; its `CalculateDimensions`
+  and `CalculateOptimisedSize` still differ.
 - `game/TUnk7F1FFB9C.cpp`, `game/Unk7F27ADA4.cpp` `fn_7F27C218` (107 vs
   108): register and copy differences only.
 - `toshi/TFile.cpp`: the 4-byte zero before the vtables in `.rodata` is a

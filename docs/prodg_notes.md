@@ -1394,9 +1394,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `0x8(r1)` in Unk7F219740's constructor: each transform is in its own
   `{ }` block. A float whose address is taken (`GetDimensions(fW, fH)`) gets
   its slot after the aggregates, in declaration order.
-- **Unsolved:** the TGUI components' `Paint` reads the clipped alpha with
-  `lbz 0x33(r1)`. Returning `TUINT8` from the inline gives the `lbz` but keeps
-  the variable's address in a register (TGUIIconComponent, one instruction).
+- **A clamped int stored as a byte: go through a `TUINT8` local.** The TGUI
+  components' `Paint` clamps the alpha in memory (`TMath::Clip(iAlpha, 0,
+  255)` takes a reference) and stores its low byte, read with `lbz
+  0x43(r1)`. `oColour.m_uiAlpha = TUINT8(ComputeAlphaFunction(t))` reads the
+  whole word (`lwz`), and every form that truncates the variable itself
+  keeps `&iAlpha` in a saved register. `TUINT8 uiAlpha =
+  ComputeAlphaFunction(t); oColour.m_uiAlpha = uiAlpha;` (or a helper with a
+  `TUINT8` parameter) gives the `lbz` from r1: combine narrows the load of
+  the returned int into the byte register.
 
 ## Findings from the ghost units and AFairy
 
@@ -1481,6 +1487,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   unit** even when only another unit calls them (`FollowBone` in the
   FleabotBomb header grew its unit by 0x10). A plain struct without a
   vtable (`TUnk7F063540HitsIterator`) does not emit its inline operators.
+  Their float constants follow the vtable in `.rodata`, even when the
+  function is `TSTRIPPED`. So an inline helper the original has no copy of
+  belongs to a class whose vtable is in another unit: the TGUI components'
+  `ComputeAlphaFunction`/`ComputeSizeFunction` are `TGUIComponent`
+  members (as in OpenBarnyard), not members of each component, or each
+  unit gets a stray `255.0f` after its vtable.
 - **A stripped function's float constant can sit before the vtable.** When
   the last function's constant pool ends 4 bytes early, a single stripped
   stand-in (`TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }`) fills

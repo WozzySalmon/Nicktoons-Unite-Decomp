@@ -3,6 +3,7 @@
 
 #include "toshi/TGUIMemory.h"
 #include "toshi/TGUIComponent.h"
+#include "toshi/TGUIComponentFunctions.h"
 #include "toshi/TGUIComponentInfo.h"
 #include "toshi/TGUIElement.h"
 #include "toshi/TGUIColour.h"
@@ -60,8 +61,6 @@ public:
     // TGUIComponent's helpers are inline in this game (OpenBarnyard's
     // TGUIComponent.cpp). TSTRIPPED keeps GCC from writing extra copies
     // after this unit's vtable.
-    TSTRIPPED TINT ComputeAlphaFunction(TFLOAT a_fTime) const;
-    TSTRIPPED void ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const;
 
     static TSTRIPPED void *operator new(TUINT a_uiSize);
     static TSTRIPPED void *operator new(TUINT a_uiSize, void *a_pPlace);
@@ -91,22 +90,6 @@ inline void TGUIFrameComponent::operator delete(void *a_pThis)
 inline void *TGUIFrameComponent::operator new(TUINT, void *a_pPlace)
 {
     return a_pPlace;
-}
-
-inline TINT TGUIFrameComponent::ComputeAlphaFunction(TFLOAT a_fTime) const
-{
-    TINT iAlpha = (TUINT8)(TINT)(m_apFunctions[Function_Alpha]->Compute(a_fTime) * 255.0f);
-    TMath::Clip(iAlpha, 0, 255);
-    return iAlpha;
-}
-
-inline void TGUIFrameComponent::ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const
-{
-    TINT iSize = (TINT)m_apFunctions[Function_Size]->Compute(a_fTime);
-    a_rOffset.m_iX = -iSize / 2;
-    a_rOffset.m_iY = -iSize / 2;
-    a_rOffset.m_iWidth = iSize;
-    a_rOffset.m_iHeight = iSize;
 }
 
 inline TGUIElement *TGUIFrameComponent::GetElements()

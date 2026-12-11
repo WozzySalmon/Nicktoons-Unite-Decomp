@@ -3,6 +3,7 @@
 
 #include "toshi/TGUIMemory.h"
 #include "toshi/TGUIComponent.h"
+#include "toshi/TGUIComponentFunctions.h"
 #include "toshi/TGUIComponentInfo.h"
 #include "toshi/TGUIDisplayContext.h"
 #include "toshi/TGUIElement.h"
@@ -40,10 +41,6 @@ public:
     virtual TGUIElement *GetElements();
     virtual void Paint(TGUIDisplayContext *a_pDisplayContext, PPropertyValue *a_pParameters, const TGUIRectangle &a_rcRect, TGUIComponentCache *a_pCache) const;
 
-    // OpenBarnyard notes that these two are inlined into Paint in Nicktoons.
-    TSTRIPPED TINT ComputeAlphaFunction(TFLOAT a_fTime) const;
-    TSTRIPPED void ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const;
-
     static TGUIComponentInfo ms_component_info;
 
     TGUIElement m_aElements[Element_NUMOF]; // 0x20
@@ -63,22 +60,5 @@ inline void TGUIIconComponent::operator delete(void *a_pMem)
 
 inline void *TGUIIconComponent::operator new(TUINT, void *a_pPlace) { return a_pPlace; }
 inline void TGUIIconComponent::operator delete(void *, void *) {}
-
-
-inline TINT TGUIIconComponent::ComputeAlphaFunction(TFLOAT a_fTime) const
-{
-    TINT iAlpha = (TUINT8)(TINT)(m_apFunctions[Function_Alpha]->Compute(a_fTime) * 255.0f);
-    TMath::Clip(iAlpha, 0, 255);
-    return iAlpha;
-}
-
-inline void TGUIIconComponent::ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const
-{
-    TINT iSize = (TINT)m_apFunctions[Function_Size]->Compute(a_fTime);
-    a_rOffset.m_iX = -iSize / 2;
-    a_rOffset.m_iY = -iSize / 2;
-    a_rOffset.m_iWidth = iSize;
-    a_rOffset.m_iHeight = iSize;
-}
 
 #endif

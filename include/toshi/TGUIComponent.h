@@ -67,6 +67,14 @@ public:
     static TPString8Static str_marginbottom;
     static TPString8Static str_function;
 
+    // OpenBarnyard's TGUIComponent helpers, inline here (defined in
+    // toshi/TGUIComponentFunctions.h): the original inlines them into the
+    // components' Paint functions and has no out-of-line copy (an inline
+    // member of each component class would be emitted with its vtable, and
+    // its 255.0f would follow the vtable in .rodata).
+    TINT ComputeAlphaFunction(TFLOAT a_fTime) const;
+    void ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const;
+
 protected:
     TINT8 m_iMarginLeft;                   // 0x10
     TINT8 m_iMarginRight;                  // 0x11

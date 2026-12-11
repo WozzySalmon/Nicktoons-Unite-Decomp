@@ -118,7 +118,9 @@ void TGUIStretch1x5Component::Paint(TGUIDisplayContext *a_pDisplayContext, PProp
         TGUIColour oColour;
 
         if (m_apFunctions[Function_Alpha]) {
-            oColour.m_uiAlpha = TUINT8(ComputeAlphaFunction(a_pDisplayContext->m_fTime));
+            // Through a byte local: the clamped value is read back as its low byte.
+            TUINT8 uiAlpha = ComputeAlphaFunction(a_pDisplayContext->m_fTime);
+            oColour.m_uiAlpha = uiAlpha;
         }
         if (m_apFunctions[Function_Size]) {
             ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);

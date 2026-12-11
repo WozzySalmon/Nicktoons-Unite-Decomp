@@ -17,6 +17,11 @@ TObject *TGUIStretch5x1Component::CreateTObject() { return new TGUIStretch5x1Com
 
 TObject *TGUIStretch5x1Component::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) TGUIStretch5x1Component(); }
 
+const TGUIComponentInfo *TGUIStretch5x1Component::GetComponentInfo() const
+{
+    return &ms_component_info;
+}
+
 TGUIStretch5x1Component::TGUIStretch5x1Component() {}
 
 TGUIStretch5x1Component::TGUIStretch5x1Component(const TGUIStretch5x1Component &a_rcOther)
@@ -26,11 +31,6 @@ TGUIStretch5x1Component::TGUIStretch5x1Component(const TGUIStretch5x1Component &
 }
 
 TGUIStretch5x1Component::~TGUIStretch5x1Component() {}
-
-TGUIStretch5x1Component *TGUIStretch5x1Component::Clone() const
-{
-    return new TGUIStretch5x1Component(*this);
-}
 
 void TGUIStretch5x1Component::InitialiseClass()
 {
@@ -49,9 +49,9 @@ void TGUIStretch5x1Component::DeinitialiseClass()
     ms_component_info.Clear();
 }
 
-const TGUIComponentInfo *TGUIStretch5x1Component::GetComponentInfo() const
+TGUIStretch5x1Component *TGUIStretch5x1Component::Clone() const
 {
-    return &ms_component_info;
+    return new TGUIStretch5x1Component(*this);
 }
 
 TBOOL TGUIStretch5x1Component::GetPreferredSize(PPropertyValue *a_pParameters, TINT &a_rWidth, TINT &a_rHeight,
@@ -67,23 +67,6 @@ TBOOL TGUIStretch5x1Component::GetPreferredSize(PPropertyValue *a_pParameters, T
     a_rWidth = iWidth + m_iMarginLeft + m_iMarginRight;
     a_rHeight = iTopHeight + iMiddleHeight + iBottomHeight + m_iMarginTop + m_iMarginBottom;
     return TTRUE;
-}
-
-void TGUIStretch5x1Component::CalculateDimensions(PPropertyValue *a_pParameters, TINT &a_rWidth,
-                                                  TINT &a_rTopHeight, TINT &a_rMiddleHeight,
-                                                  TINT &a_rBottomHeight) const
-{
-    TINT aSizes[Element_NUMOF][2];
-
-    for (TINT i = 0; i < Element_NUMOF; i++) {
-        m_aElements[i].GetPreferredSize(a_pParameters, aSizes[i][0], aSizes[i][1]);
-    }
-
-    a_rWidth = TMath::Max(aSizes[Element_Top][0],
-                          TMath::Max(aSizes[Element_Bottom][0], aSizes[Element_Middle][0]));
-    a_rTopHeight = aSizes[Element_Top][1];
-    a_rMiddleHeight = aSizes[Element_Middle][1];
-    a_rBottomHeight = aSizes[Element_Bottom][1];
 }
 
 void TGUIStretch5x1Component::Paint(TGUIDisplayContext *a_pDisplayContext, PPropertyValue *a_pParameters,
@@ -120,7 +103,9 @@ void TGUIStretch5x1Component::Paint(TGUIDisplayContext *a_pDisplayContext, PProp
         TGUIColour oColour;
 
         if (m_apFunctions[Function_Alpha]) {
-            oColour.m_uiAlpha = TUINT8(ComputeAlphaFunction(a_pDisplayContext->m_fTime));
+            // Through a byte local: the clamped value is read back as its low byte.
+            TUINT8 uiAlpha = ComputeAlphaFunction(a_pDisplayContext->m_fTime);
+            oColour.m_uiAlpha = uiAlpha;
         }
         if (m_apFunctions[Function_Size]) {
             ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);
@@ -166,6 +151,23 @@ void TGUIStretch5x1Component::Paint(TGUIDisplayContext *a_pDisplayContext, PProp
             m_aElements[Element_Bottom].Paint(a_pDisplayContext, a_pParameters, &oRect);
         }
     }
+}
+
+void TGUIStretch5x1Component::CalculateDimensions(PPropertyValue *a_pParameters, TINT &a_rWidth,
+                                                  TINT &a_rTopHeight, TINT &a_rMiddleHeight,
+                                                  TINT &a_rBottomHeight) const
+{
+    TINT aSizes[Element_NUMOF][2];
+
+    for (TINT i = 0; i < Element_NUMOF; i++) {
+        m_aElements[i].GetPreferredSize(a_pParameters, aSizes[i][0], aSizes[i][1]);
+    }
+
+    a_rWidth = TMath::Max(aSizes[Element_Top][0],
+                          TMath::Max(aSizes[Element_Bottom][0], aSizes[Element_Middle][0]));
+    a_rTopHeight = aSizes[Element_Top][1];
+    a_rMiddleHeight = aSizes[Element_Middle][1];
+    a_rBottomHeight = aSizes[Element_Bottom][1];
 }
 
 TClass TGUIStretch5x1Component::ms_oClass("TGUIStretch5x1Component", &TGUIComponent::ms_oClass,
