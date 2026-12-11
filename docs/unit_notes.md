@@ -8168,6 +8168,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   delete loop), and `APropBubblePlatform`, which gives the player the bubble
   powerup. The prop's eight changed vtable slots were found by diffing its
   main vtable at 0x80080028 against APropPlatform's at 0x80080F80.
+- Split into two units: `game/TUnk7F14BA28.cpp` (0x7F14BA28-0x7F14C018) has
+  its own "bad_alloc" block at 0x8007FF78 ("bad_alloc", "data\\common\\%s",
+  "Powerup.trb", its vtable; no TRenderName strings, so only the headers it
+  needs) and owns the `.sdata` pointer lbl_80195BDC to its format string.
+  `APropBubblePlatform` (from 0x7F14C018, block 0x8007FFB8-0x80080348) is
+  linked.
 - The constructor opens "Powerup.trb" with `Format("data\\common\\%s", name)`
   and inserts ids 6, 7 and 8 from the TRB's "PowerupData" floats; the weapon
   code reads ids 7 and 8 through the singleton at lbl_80195BD8. Entry 6 is
