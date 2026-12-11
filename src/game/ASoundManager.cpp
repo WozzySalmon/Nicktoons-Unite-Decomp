@@ -24,7 +24,6 @@
 #include "game/TUnk7F2AE338.h"
 #include "game/ASpriteShader.h"
 #include "game/AGUIDisplayContext.h"
-#include "game/TUnk7F20EFA4.h"
 #include "game/AFreeCamera.h"
 #include "game/AGUITextureFactory.h"
 #include "toshi/TMath.h"
@@ -54,44 +53,6 @@ void fn_7F2D7C44(TFLOAT);
 
 TDEFINE_CLASS(ASoundManager, TTask, 0x10000, 16);
 
-// The keys of the sound definitions (.sdata pointers to the strings).
-extern const TCHAR *g_szSoundKeySound __asm__("lbl_80195748");
-
-extern const TCHAR *g_szSoundKeyCategory __asm__("lbl_80195750");
-
-extern const TCHAR *g_szSoundKeyFlags __asm__("lbl_80195754");
-
-extern const TCHAR *g_szSoundKeyBanks __asm__("lbl_80195758");
-
-extern const TCHAR *g_szSoundKeyWaves __asm__("lbl_8019575C");
-
-extern const TCHAR *g_szSoundKeyVolumes __asm__("lbl_80195760");
-
-extern const TCHAR *g_szSoundKeyPitches __asm__("lbl_80195764");
-
-extern const TCHAR *g_szSoundKeyStarts __asm__("lbl_80195768");
-
-extern const TCHAR *g_szSoundKeyMinDist __asm__("lbl_8019576C");
-
-extern const TCHAR *g_szSoundKeyPriority __asm__("lbl_80195770");
-
-extern const TCHAR *g_szSoundKeyVolRand __asm__("lbl_80195774");
-
-extern const TCHAR *g_szSoundKeyPitchRand __asm__("lbl_80195778");
-
-extern const TCHAR *g_szSoundKeyPlaylistType __asm__("lbl_8019577C");
-
-extern const TCHAR *g_szSoundKeyVarDelays __asm__("lbl_80195780");
-
-extern const TCHAR *g_szSoundKeyTracks __asm__("lbl_80195784");
-
-extern const TCHAR *g_szSoundKeyWeights __asm__("lbl_80195788");
-
-extern const TCHAR *g_szSoundKeyTrackLoop __asm__("lbl_8019578C");
-
-extern const TCHAR *g_szSoundKeyLoopStarts __asm__("lbl_80195790");
-
-extern const TCHAR *g_szSoundKeyId __asm__("lbl_80195794");
 
 // FMOD's memory statistics (current and highest use).
 extern "C" void fn_7F2D4DA8(TUINT *a_pCurrent, TUINT *a_pMax);
@@ -167,7 +128,14 @@ extern TTRB *g_pUnk80195714 __asm__("lbl_80195714");
 
 extern const TCHAR *g_szUnk8019571C __asm__("lbl_8019571C");
 
-extern const TCHAR *g_szUnk8019573C __asm__("lbl_8019573C");
+// This unit's .sdata: the singleton, the "local" file system and its name,
+// the counter that Unk7F03E370 steps, and the sound folder (read by
+// game/Unk7F042AD0.cpp).
+template <> ASoundManager *TSingleton<ASoundManager>::ms_pSingleton = TNULL;
+TFileSystem *ASoundManager::ms_pFileSystem = TNULL;
+TINT ASoundManager::ms_iUnk80195738 = 0;
+const TCHAR *g_szUnk8019573C __asm__("lbl_8019573C") = "local";
+const TCHAR *g_szSoundPath __asm__("lbl_80195740") = "Data/Sound/";
 
 inline ASoundManager::CommandHandlers::CommandHandlers()
 {
@@ -378,6 +346,37 @@ TBOOL ASoundManager::OnUpdate(TFLOAT a_fDeltaTime)
 void ASoundManager::OnChildDied(TClass *a_pClass, TTask *a_pDeletedTask)
 {
 }
+
+// A 1.0f follows OnUpdate's constants in the original's .rodata, read by no
+// code: a constant of a function the linker removed (TSTRIPPED,
+// include/toshi/Defines.h). This stand-in gives it.
+static TSTRIPPED TFLOAT ASoundManager_StrippedConstant()
+{
+    return 1.0f;
+}
+
+// The sound definition file's block and key names (.sdata pointers).
+const TCHAR *g_szSoundKeySounds __asm__("lbl_80195744") = "Sounds";
+const TCHAR *g_szSoundKeySound __asm__("lbl_80195748") = "Sound";
+const TCHAR *g_szSoundKeyVersion __asm__("lbl_8019574C") = "version";
+const TCHAR *g_szSoundKeyCategory __asm__("lbl_80195750") = "category";
+const TCHAR *g_szSoundKeyFlags __asm__("lbl_80195754") = "flags";
+const TCHAR *g_szSoundKeyBanks __asm__("lbl_80195758") = "banks";
+const TCHAR *g_szSoundKeyWaves __asm__("lbl_8019575C") = "waves";
+const TCHAR *g_szSoundKeyVolumes __asm__("lbl_80195760") = "volumes";
+const TCHAR *g_szSoundKeyPitches __asm__("lbl_80195764") = "pitches";
+const TCHAR *g_szSoundKeyStarts __asm__("lbl_80195768") = "starts";
+const TCHAR *g_szSoundKeyMinDist __asm__("lbl_8019576C") = "mindist";
+const TCHAR *g_szSoundKeyPriority __asm__("lbl_80195770") = "priority";
+const TCHAR *g_szSoundKeyVolRand __asm__("lbl_80195774") = "volrand";
+const TCHAR *g_szSoundKeyPitchRand __asm__("lbl_80195778") = "pitchrand";
+const TCHAR *g_szSoundKeyPlaylistType __asm__("lbl_8019577C") = "playlisttype";
+const TCHAR *g_szSoundKeyVarDelays __asm__("lbl_80195780") = "vardelays";
+const TCHAR *g_szSoundKeyTracks __asm__("lbl_80195784") = "tracks";
+const TCHAR *g_szSoundKeyWeights __asm__("lbl_80195788") = "weights";
+const TCHAR *g_szSoundKeyTrackLoop __asm__("lbl_8019578C") = "trackloop";
+const TCHAR *g_szSoundKeyLoopStarts __asm__("lbl_80195790") = "loopstarts";
+const TCHAR *g_szSoundKeyId __asm__("lbl_80195794") = "id";
 
 // Reads every "Sound" block of the TRB file's properties into the next
 // sound definition (OpenBarnyard's LoadSoundBank, which looks the keys up

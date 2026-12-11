@@ -20733,3 +20733,18 @@ Not fixed:
   come before the callbacks; `~TUnk7F0A0CE8Results` before
   `~T2DynamicVector<TUnk7F076240Elem*>`), template order Clear/Begin/End, 8
   functions that differ, `.sbss` (`lbl_80197398` is used as an extern).
+
+## game/ASoundManager (.rodata, partly)
+
+- `.rodata` now starts at its own `"bad_alloc"` (0x80049AE8): blocks 0x80049A30
+  ("data/Sound/SoundData.trb") and 0x80049A58 ("SOU: ", "SPE: ", "ERROR!! ")
+  are two other source files that no ASoundManager function reads.
+- The unit defines its `.sdata` 0x80195730-0x80195798 (singleton, file system,
+  counter, "local", "Data/Sound/", and the 21 sound-definition key names; the
+  keys after OnUpdate, the first five before the constructor) and no longer
+  includes `TUnk7F20EFA4.h` (its `L""`). A 1.0f stand-in follows OnUpdate.
+- Still open: after fn_7F03BD28 the original has many unreferenced constants
+  (int-to-float doubles, 0/1.0 runs) of removed functions, and the
+  "FMOD_ERR_NONE" ... "Unknown FMOD Error" strings (a removed error-name
+  function) before the 255/10000/0.1 constants; "data/%s.ini" later. The unit
+  needs its `.sdata` range and these before its data counts.
