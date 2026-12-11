@@ -1,9 +1,9 @@
 // Unit 0x7F17BA28-0x7F17DB40 (was game/Unk7F17BA28.cpp): AProjectileDoodleBob
 // (include/game/AProjectileDoodleBob.h).
-
 #include <new>
 // The original's .rodata has TTextureFactory's strings after "bad_alloc",
 // before this unit's floats and vtable.
+#include "toshi/TSkeleton.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "game/ACameraCollisionEdge.h"
@@ -24,8 +24,11 @@
 #include "toshi/TMath.h"
 
 extern TPString8 lbl_80196CC0 __asm__("lbl_80196CC0");
+
 extern TPString8 lbl_80196E88 __asm__("lbl_80196E88");
+
 extern TPString8 lbl_8019709C __asm__("lbl_8019709C");
+
 extern TPString8 lbl_80197144 __asm__("lbl_80197144");
 
 extern T2GlobalAllocator lbl_80197624;
@@ -97,193 +100,6 @@ void AProjectileDoodleBob::Unk7F17BCF0()
 void AProjectileDoodleBob::Unk07()
 {
     Unk06();
-}
-
-void AProjectileDoodleBob::Unk7F17C86C()
-{
-    TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-    oModel->Unk7F05C010(0);
-}
-
-void AProjectileDoodleBob::Unk7F17CC1C(TVector4 &a_rVelocity, const TVector4 &a_rcDirection, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime)
-{
-    TVector4 v(a_rcDirection.x, 0.0f, a_rcDirection.z, 1.0f);
-    v.Normalise();
-    v.Multiply(a_fUnk1 * a_fDeltaTime);
-    a_rVelocity.Add(v);
-}
-
-void AProjectileDoodleBob::Unk7F17CCCC(TVector4 &a_rVelocity, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime)
-{
-    TFLOAT fAngle = a_fUnk1;
-    fAngle += ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-0.1f, 0.1f);
-    TMath::Clip(fAngle, 0.0f, fAngle);
-    TFLOAT fX = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
-    TFLOAT fY = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
-    TFLOAT fZ = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
-    TVector4 v(fX, fY, fZ, 1.0f);
-    a_rVelocity.x += v.x;
-    a_rVelocity.y += v.y;
-    a_rVelocity.z += v.z;
-}
-
-void AProjectileDoodleBob::Unk7F17CF94(TVector4 &a_rVelocity, TFLOAT a_fAcceleration, TFLOAT a_fDeltaTime)
-{
-    a_rVelocity.y += a_fAcceleration * a_fDeltaTime;
-}
-
-void AProjectileDoodleBob::Unk7F17CFA4()
-{
-    m_pUnk88 = TUnk7F12AB84::ms_pSingleton->Unk7F12ACFC();
-    m_pUnk88->m_pOwner = this;
-    m_pUnk88->Unk7F12A244(m_vUnk90);
-    m_pUnk88->Unk7F129C84();
-    m_pUnk88->Unk7F12AA50(m_oFlagsB4.IsSet(5));
-}
-
-void AProjectileDoodleBob::Unk7F17D00C(TVector4 &a_rVelocity, const TVector4 &a_rcTarget)
-{
-    TFLOAT fMagnitude = a_rVelocity.Magnitude();
-    const TVector4 &rcPos = m_vUnk10;
-    TVector4 vDirection = a_rcTarget - rcPos;
-    vDirection.Normalise();
-    a_rVelocity = vDirection * fMagnitude;
-}
-
-TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
-{
-    TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
-    TUINT32 iCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, &iCount, TNULL, 0, 0, 0x1E, a_fUnk);
-
-    T2DynamicVector<ANTWorldEntity *> oVector(&lbl_80197624, 0, 4);
-    for (TUINT32 i = 0; i < iCount; i++) {
-        ANTWorldEntity *pEntity = pResults[i].m_pEntity;
-        if (pEntity->Unk7F084614() == 1) {
-            pEntity->Unk7F084640();
-            if (pEntity->GetClass()->IsA(&APropSwitchPressure::ms_oClass) &&
-                pEntity->Unk7F1B713C(&pEntity->m_vTranslation) &&
-                !(m_vUnk20.y - pEntity->GetTranslation().y <= -0.3f)) {
-                ANTWorldEntity *pValue = pEntity;
-                oVector.PushBack(pValue);
-            }
-        }
-    }
-
-    ANTWorldEntity *pBest = Unk7F17D584(&oVector);
-    oVector.Clear();
-    if (pBest) {
-        pBest->Unk7F084640();
-        if (pBest->GetClass()->IsA(&APropSwitchPressure::ms_oClass)) {
-            TVector4 *pUnk = pBest->Unk7F084640();
-            TVector4 v(0.0f, -pUnk->y, 0.0f, 1.0f);
-            a_rOut = pBest->m_vTranslation + v;
-            oVector.Reallocate(0, 4);
-            return TTRUE;
-        }
-    }
-    a_rOut = TVector4::VEC_ZERO;
-    oVector.Reallocate(0, 4);
-    return TFALSE;
-}
-
-ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity *> *a_pVector)
-{
-    TVector4 vTo = TVector4::VEC_ZERO;
-    TVector4 vDirection;
-    vDirection = m_vUnk20;
-    vDirection.NormaliseXZ();
-    TFLOAT fBestAngle = 3.402823466e38f;
-    ANTWorldEntity *pBest = TNULL;
-    for (T2DynamicVector<ANTWorldEntity *>::Iterator it = a_pVector->Begin(); it != a_pVector->End(); ++it) {
-        const TVector4 &rcPos = m_vUnk10;
-        TVector4 vDiff = it.Value()->m_vTranslation - rcPos;
-        vTo = vDiff;
-        vTo.NormaliseXZ();
-        TFLOAT fAngle = vDirection.GetAngleBetweenVector(vTo);
-        if (!(fAngle >= fBestAngle))
-            pBest = it.Value();
-        fBestAngle = fAngle;
-    }
-    if (fBestAngle <= TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk38)
-        return pBest;
-    return TNULL;
-}
-
-
-void AProjectileDoodleBob::Unk7F17D768()
-{
-    m_oFlagsB4.Set(0, TTRUE);
-    TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
-    m_fUnk54 = pInner->m_fUnk28;
-    m_pAnim40->PlayAnimation(lbl_80197144);
-
-    TMatrix44 oMatrix;
-    {
-        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-        oModel->Unk7F05BDBC(oMatrix);
-    }
-    oMatrix.Identity();
-    oMatrix.SetTranslation(m_vUnk90);
-
-    AFreeCamera *pCamera = TUnk80195670::ms_pSingleton->GetUnk4();
-    const TVector4 &rcPos = m_vUnk10;
-    TVector4 vDirection = pCamera->GetMatrix().GetTranslation() - rcPos;
-    vDirection.Normalise();
-    vDirection.RotateY(lbl_801984CC);
-    oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
-    {
-        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-        oModel->Unk7F05BBDC(oMatrix);
-    }
-    m_vUnk20 = TVector4::VEC_ZERO;
-    Unk7F16C540();
-}
-
-void AProjectileDoodleBob::Unk7F17D9FC()
-{
-    m_oFlagsB4.Set(4, TTRUE);
-}
-
-void AProjectileDoodleBob::Unk7F17DA14(TFLOAT a_fDeltaTime)
-{
-    TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
-    Unk7F17CF94(m_vUnk20, pInner->m_fUnk2C, a_fDeltaTime);
-}
-
-void AProjectileDoodleBob::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
-{
-    m_vUnk70 = a_rUnk10;
-    m_vUnk60 = a_rUnk20;
-    m_oFlagsB4.Set(1, TFALSE);
-    {
-        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-        oModel->Unk7F05C010(1);
-    }
-    m_pAnim40->PlayAnimation(lbl_8019709C);
-    m_iUnk84 = 1;
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
-    Unk7F16C540();
-    m_oFlagsB4.Set(3, Unk7F17D104(m_vUnkA0, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C));
-    m_oFlagsB4.Set(4, TFALSE);
-    m_oFlagsB4.Set(5, TFALSE);
-    m_oFlagsB4.Set(6, TFALSE);
-}
-
-void AProjectileDoodleBob::Unk06()
-{
-    m_oFlagsB4.Set(0, TFALSE);
-    m_oFlagsB4.Set(2, TFALSE);
-    {
-        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-        oModel->Unk7F05C010(0);
-    }
-    if (m_pUnk88)
-        TUnk7F12AB84::ms_pSingleton->Unk7F12AD24(m_pUnk88);
-    m_pUnk88 = TNULL;
-    AProjectile::Unk06();
 }
 
 void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
@@ -393,3 +209,192 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         }
     }
 }
+
+void AProjectileDoodleBob::Unk7F17C86C()
+{
+    TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+    oModel->Unk7F05C010(0);
+}
+
+void AProjectileDoodleBob::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+{
+    m_vUnk70 = a_rUnk10;
+    m_vUnk60 = a_rUnk20;
+    m_oFlagsB4.Set(1, TFALSE);
+    {
+        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+        oModel->Unk7F05C010(1);
+    }
+    m_pAnim40->PlayAnimation(lbl_8019709C);
+    m_iUnk84 = 1;
+    m_vUnk10 = a_rUnk10;
+    m_vUnk20 = a_rUnk20;
+    m_iUnk30 = 1;
+    Unk7F16C540();
+    m_oFlagsB4.Set(3, Unk7F17D104(m_vUnkA0, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C));
+    m_oFlagsB4.Set(4, TFALSE);
+    m_oFlagsB4.Set(5, TFALSE);
+    m_oFlagsB4.Set(6, TFALSE);
+}
+
+void AProjectileDoodleBob::Unk06()
+{
+    m_oFlagsB4.Set(0, TFALSE);
+    m_oFlagsB4.Set(2, TFALSE);
+    {
+        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+        oModel->Unk7F05C010(0);
+    }
+    if (m_pUnk88)
+        TUnk7F12AB84::ms_pSingleton->Unk7F12AD24(m_pUnk88);
+    m_pUnk88 = TNULL;
+    AProjectile::Unk06();
+}
+
+void AProjectileDoodleBob::Unk7F17CC1C(TVector4 &a_rVelocity, const TVector4 &a_rcDirection, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime)
+{
+    TVector4 v(a_rcDirection.x, 0.0f, a_rcDirection.z, 1.0f);
+    v.Normalise();
+    v.Multiply(a_fUnk1 * a_fDeltaTime);
+    a_rVelocity.Add(v);
+}
+
+void AProjectileDoodleBob::Unk7F17CCCC(TVector4 &a_rVelocity, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime)
+{
+    TFLOAT fAngle = a_fUnk1;
+    fAngle += ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-0.1f, 0.1f);
+    TMath::Clip(fAngle, 0.0f, fAngle);
+    TFLOAT fX = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
+    TFLOAT fY = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
+    TFLOAT fZ = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
+    TVector4 v(fX, fY, fZ, 1.0f);
+    a_rVelocity.x += v.x;
+    a_rVelocity.y += v.y;
+    a_rVelocity.z += v.z;
+}
+
+void AProjectileDoodleBob::Unk7F17CF94(TVector4 &a_rVelocity, TFLOAT a_fAcceleration, TFLOAT a_fDeltaTime)
+{
+    a_rVelocity.y += a_fAcceleration * a_fDeltaTime;
+}
+
+void AProjectileDoodleBob::Unk7F17CFA4()
+{
+    m_pUnk88 = TUnk7F12AB84::ms_pSingleton->Unk7F12ACFC();
+    m_pUnk88->m_pOwner = this;
+    m_pUnk88->Unk7F12A244(m_vUnk90);
+    m_pUnk88->Unk7F129C84();
+    m_pUnk88->Unk7F12AA50(m_oFlagsB4.IsSet(5));
+}
+
+void AProjectileDoodleBob::Unk7F17D00C(TVector4 &a_rVelocity, const TVector4 &a_rcTarget)
+{
+    TFLOAT fMagnitude = a_rVelocity.Magnitude();
+    const TVector4 &rcPos = m_vUnk10;
+    TVector4 vDirection = a_rcTarget - rcPos;
+    vDirection.Normalise();
+    a_rVelocity = vDirection * fMagnitude;
+}
+
+TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
+{
+    TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
+    TUINT32 iCount;
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, &iCount, TNULL, 0, 0, 0x1E, a_fUnk);
+
+    T2DynamicVector<ANTWorldEntity *> oVector(&lbl_80197624, 0, 4);
+    for (TUINT32 i = 0; i < iCount; i++) {
+        ANTWorldEntity *pEntity = pResults[i].m_pEntity;
+        if (pEntity->Unk7F084614() == 1) {
+            pEntity->Unk7F084640();
+            if (pEntity->GetClass()->IsA(&APropSwitchPressure::ms_oClass) &&
+                pEntity->Unk7F1B713C(&pEntity->m_vTranslation) &&
+                !(m_vUnk20.y - pEntity->GetTranslation().y <= -0.3f)) {
+                ANTWorldEntity *pValue = pEntity;
+                oVector.PushBack(pValue);
+            }
+        }
+    }
+
+    ANTWorldEntity *pBest = Unk7F17D584(&oVector);
+    oVector.Clear();
+    if (pBest) {
+        pBest->Unk7F084640();
+        if (pBest->GetClass()->IsA(&APropSwitchPressure::ms_oClass)) {
+            TVector4 *pUnk = pBest->Unk7F084640();
+            TVector4 v(0.0f, -pUnk->y, 0.0f, 1.0f);
+            a_rOut = pBest->m_vTranslation + v;
+            oVector.Reallocate(0, 4);
+            return TTRUE;
+        }
+    }
+    a_rOut = TVector4::VEC_ZERO;
+    oVector.Reallocate(0, 4);
+    return TFALSE;
+}
+
+ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity *> *a_pVector)
+{
+    TVector4 vTo = TVector4::VEC_ZERO;
+    TVector4 vDirection;
+    vDirection = m_vUnk20;
+    vDirection.NormaliseXZ();
+    TFLOAT fBestAngle = 3.402823466e38f;
+    ANTWorldEntity *pBest = TNULL;
+    for (T2DynamicVector<ANTWorldEntity *>::Iterator it = a_pVector->Begin(); it != a_pVector->End(); ++it) {
+        const TVector4 &rcPos = m_vUnk10;
+        TVector4 vDiff = it.Value()->m_vTranslation - rcPos;
+        vTo = vDiff;
+        vTo.NormaliseXZ();
+        TFLOAT fAngle = vDirection.GetAngleBetweenVector(vTo);
+        if (!(fAngle >= fBestAngle))
+            pBest = it.Value();
+        fBestAngle = fAngle;
+    }
+    if (fBestAngle <= TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk38)
+        return pBest;
+    return TNULL;
+}
+
+void AProjectileDoodleBob::Unk7F17D768()
+{
+    m_oFlagsB4.Set(0, TTRUE);
+    TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
+    m_fUnk54 = pInner->m_fUnk28;
+    m_pAnim40->PlayAnimation(lbl_80197144);
+
+    TMatrix44 oMatrix;
+    {
+        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+        oModel->Unk7F05BDBC(oMatrix);
+    }
+    oMatrix.Identity();
+    oMatrix.SetTranslation(m_vUnk90);
+
+    AFreeCamera *pCamera = TUnk80195670::ms_pSingleton->GetUnk4();
+    const TVector4 &rcPos = m_vUnk10;
+    TVector4 vDirection = pCamera->GetMatrix().GetTranslation() - rcPos;
+    vDirection.Normalise();
+    vDirection.RotateY(lbl_801984CC);
+    oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+    {
+        TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
+        oModel->Unk7F05BBDC(oMatrix);
+    }
+    m_vUnk20 = TVector4::VEC_ZERO;
+    Unk7F16C540();
+}
+
+void AProjectileDoodleBob::Unk7F17D9FC()
+{
+    m_oFlagsB4.Set(4, TTRUE);
+}
+
+void AProjectileDoodleBob::Unk7F17DA14(TFLOAT a_fDeltaTime)
+{
+    TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
+    Unk7F17CF94(m_vUnk20, pInner->m_fUnk2C, a_fDeltaTime);
+}
+
+// An unread -1.0f at the end of the original constants.
+static TSTRIPPED TFLOAT AProjectileDoodleBob_StrippedConstant() { return -1.0f; }

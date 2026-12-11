@@ -21042,3 +21042,13 @@ Not fixed:
 - All three pieces start with the `TRenderName.h`/`TTextureFactory.h`
   strings. The base piece's `.rodata` matches; only `Unk15` (the render)
   still differs.
+
+## game/AProjectileDoodleBob (.rodata counted)
+
+- `TSkeleton.h` before `TTextureFactory.h` (the original has "[ERROR]..."
+  before `""`), original function order (Unk03 after Unk07), an unread
+  -1.0f at the end, and the second copy of
+  `_vt.t15T2DynamicVector1ZP14ANTWorldEntity` at 0x8008B2B0 (named in
+  `symbols.txt` so `prodg_cc` emits it; the first copy is APropStamper's at
+  0x80078F38). The `{0, dtor, 0, 0}` words before a unit's vtable that look
+  like a cleanup record are such a copy.
