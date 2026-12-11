@@ -63,15 +63,15 @@ public:
     TUINT8 GetGreen() const { return m_uiGreen; }
     TUINT8 GetBlue() const { return m_uiBlue; }
 
-    // OpenBarnyard's Get: the four bytes as 0 to 1 floats.
+    // OpenBarnyard's Get: the four bytes as 0 to 1 floats. The scale is
+    // written in each line (not as a local const): the original pools the
+    // int-to-float constant before 1/255 (ABarHudElement::Unk7F0163E8).
     void Get(TFLOAT &a_rfAlpha, TFLOAT &a_rfRed, TFLOAT &a_rfGreen, TFLOAT &a_rfBlue) const
     {
-        const TFLOAT fScale = 1.0f / 255.0f;
-
-        a_rfAlpha = (TUINT)m_uiAlpha * fScale;
-        a_rfRed = (TUINT)m_uiRed * fScale;
-        a_rfGreen = (TUINT)m_uiGreen * fScale;
-        a_rfBlue = (TUINT)m_uiBlue * fScale;
+        a_rfAlpha = (TUINT)m_uiAlpha * (1.0f / 255.0f);
+        a_rfRed = (TUINT)m_uiRed * (1.0f / 255.0f);
+        a_rfGreen = (TUINT)m_uiGreen * (1.0f / 255.0f);
+        a_rfBlue = (TUINT)m_uiBlue * (1.0f / 255.0f);
     }
 
     TUINT8 m_uiAlpha; // 0x0

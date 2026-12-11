@@ -3,6 +3,8 @@
 // own units (TUnk7F015BD8.cpp, TUnk7F015E8C.cpp).
 
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/ABarHudElement.h"
 
 // The character's two counters as floats (declared in ANTCharEntity.h).
@@ -23,10 +25,20 @@ TBOOL ABarHudElement::OnAttach()
     return TTRUE;
 }
 
+// Constants of functions the linker removed (TSTRIPPED) that the original
+// has here: an unread 0.0f, 1.0f pair.
+static TSTRIPPED TFLOAT ABarHudElement_StrippedConstants(TBOOL a_bUnk)
+{
+    return a_bUnk ? 0.0f : 1.0f;
+}
+
 void ABarHudElement::Unk7F016034(TFLOAT a_fValue)
 {
     m_fUnk18 = a_fValue - (TFLOAT)m_iUnk74 * 0.5f;
 }
+
+// An unread int-to-float conversion constant, from another removed function.
+static TSTRIPPED TFLOAT ABarHudElement_StrippedToFloat(TINT a_iValue) { return (TFLOAT)a_iValue; }
 
 void ABarHudElement::Unk7F01607C(TFLOAT a_fValue) { m_fUnk1C = a_fValue; }
 void ABarHudElement::Unk7F016084(TFLOAT a_fValue) { m_fUnk7C = a_fValue; }
@@ -109,6 +121,9 @@ void ABarHudElement::Unk7F016258()
     TMath::Clip(f, 0.0f, fLow);
     Unk7F016118(f1, f2, f3, f);
 }
+
+// An unread 1.5f, from another removed function.
+static TSTRIPPED TFLOAT ABarHudElement_StrippedConstant15() { return 1.5f; }
 
 void ABarHudElement::Unk7F0163E8()
 {

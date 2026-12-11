@@ -20946,3 +20946,11 @@ Not fixed:
   (0x80097F70). Still open: PathFindLocal_Imp, GetClosestReachableNode and
   Unk7F1BFBC0 differ a lot; the original pools 4.0f, 0.0f at the start of
   PathFindLocal_Imp (here they come with GetClosestReachableNode).
+
+## game/ABarHudElement (.rodata counted)
+
+- `TRenderName.h`/`TTextureFactory.h` after `<new>`; stand-ins for the
+  original's unread constants: 0.0f, 1.0f before Unk7F016034, an
+  int-to-float double after it, 1.5f after Unk7F016258.
+- `TGUIColour::Get` writes `(1.0f / 255.0f)` in each line instead of a
+  local const: the original pools the int-to-float double first.
