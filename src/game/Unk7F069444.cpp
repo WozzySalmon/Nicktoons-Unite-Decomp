@@ -13,11 +13,6 @@
 #define MESH(a_i) (*(TUnk7F06741C **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
 
-extern const TFLOAT lbl_8004FE64[];
-extern const TFLOAT lbl_8004FE68[];
-extern const TFLOAT lbl_8004FE6C[];
-extern const TFLOAT lbl_8004FFA0[];
-extern const TFLOAT lbl_80050094[];
 extern const TFLOAT lbl_80050090[];
 extern const TFLOAT lbl_801984F0;
 extern const TFLOAT lbl_80050088[];

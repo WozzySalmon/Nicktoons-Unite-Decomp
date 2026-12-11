@@ -38,11 +38,6 @@
 #define MESH(a_i) (*(TUnk7F06741C **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
 
-extern const TFLOAT lbl_8004FE64[];
-extern const TFLOAT lbl_8004FE68[];
-extern const TFLOAT lbl_8004FE6C[];
-extern const TFLOAT lbl_8004FFA0[];
-extern const TFLOAT lbl_80050094[];
 extern const TFLOAT lbl_80050090[];
 extern const TFLOAT lbl_801984F0;
 extern const TFLOAT lbl_80050088[];
@@ -83,7 +78,7 @@ TINT TUnk7F068444::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const TVect
     TINT iResult;
     if (m_pList == TNULL) {
         iResult = TMath::SweptAABBVsAABB(a_rEnd, *(const TVector4 *)a_pUnk, a_rDirection, m_vUnk10, m_vUnk20,
-                                         *(TFLOAT *)a_pDistance, lbl_8004FE64[0], (TVector4 *)&a_rVelocity);
+                                         *(TFLOAT *)a_pDistance, 0.0f, (TVector4 *)&a_rVelocity);
     } else {
         iResult = m_pList->Unk7F068068((TINT)&a_rEnd, (TINT)a_pUnk, (TINT)&a_rDirection, (TINT)a_pDistance,
                                        (TINT)&a_rVelocity, a_fUnk, (TINT)a_piOut, a_iUnk, a_iStack);
@@ -211,3 +206,7 @@ TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a
     *a_pDistance = fNearest;
     return bHit;
 }
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT Unk7F068444_StrippedMinusOne() { return -1.0f; }
