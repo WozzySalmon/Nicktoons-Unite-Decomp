@@ -222,9 +222,26 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         m_fUnk39C -= a_fDeltaTime;
     if (m_iUnk388 && !m_iUnk390) {
         m_iUnk390 = 1;
-        const TINT aiIndices[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 0x13, 0x15, 0x17 };
-        for (TINT i = 0; i < 20; i++)
-            TUnk80195AE0::ms_pSingleton->Unk7F0C4894(aiIndices[i]);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(0);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(1);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(2);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(3);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(4);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(5);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(6);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(7);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(8);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(9);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(10);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(11);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(12);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(13);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(14);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(15);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(16);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(19);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(21);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4894(23);
     }
     if (!m_pUnkC4) {
         Unk7F0111E8();
