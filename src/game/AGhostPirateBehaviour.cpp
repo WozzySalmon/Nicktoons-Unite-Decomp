@@ -7,6 +7,7 @@
 // The original's .rodata has these two headers' strings after "bad_alloc".
 #include "toshi/TTextureFactory.h"
 #include "game/AGhostPirateBehaviour.h"
+#include "game/AAIBehaviourTarget.h"
 #include "game/AGhostSchedule.h"
 #include "game/AMotorComponent.h"
 #include "game/APlayerEntity.h"

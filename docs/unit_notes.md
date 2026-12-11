@@ -20861,3 +20861,15 @@ Not fixed:
   the top give the original pool order. Trailing -1.0f stand-in.
 - `GetClass` is defined before the tables so the `_GLOBAL_` functions keep
   its name.
+
+## game/AAIBehaviour (.rodata counted)
+
+- Original order (one-piece splitunit). `Unk7F1B889C` and `Unk7F1B88A4` are
+  ordinary functions (in place); `TUnk7F1B8028Callback::Unk1` is `inline`
+  (after the static initialiser). Trailing -1.0f stand-in.
+- `AAIBehaviour::IsUnkC4AtZero` (stripped inline, 0.0f) moved its body to
+  `game/AAIBehaviourTarget.h`, included only by the five behaviours that
+  call it: the original AAIBehaviour (and AEnemyBehaviour) have no 0.0f
+  for it after "AAIBehaviour".
+- The template pool's functions still come out in a different order (no
+  constants, so the data is not affected).

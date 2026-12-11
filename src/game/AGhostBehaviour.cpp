@@ -7,6 +7,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/AGhostBehaviour.h"
+#include "game/AAIBehaviourTarget.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AGhost.h"
 #include "game/AGhostSchedule.h"

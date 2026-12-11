@@ -3,6 +3,7 @@
 
 #include <new>
 #include "game/ADoomsdayTrooperBehaviour.h"
+#include "game/AAIBehaviourTarget.h"
 #include "game/ADoomsdayTrooperSchedule.h"
 #include "game/TUnk80195AFC.h"
 #include "game/AWeaponShrinkGunTargets.h"

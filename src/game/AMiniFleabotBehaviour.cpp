@@ -6,6 +6,7 @@
 // between "bad_alloc" and the slot-14 floats.
 #include "toshi/TRenderName.h"
 #include "game/AMiniFleabotBehaviour.h"
+#include "game/AAIBehaviourTarget.h"
 #include "game/AMiniFleabotSchedule.h"
 #include "game/AMiniFleabot.h"
 #include "game/ANTWorldEntity.h"

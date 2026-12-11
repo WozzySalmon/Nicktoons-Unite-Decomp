@@ -11,6 +11,7 @@
 // padding), so the file includes it or a header that does.
 #include "toshi/TRenderName.h"
 #include "game/ASyndicateGruntBehaviour.h"
+#include "game/AAIBehaviourTarget.h"
 #include "game/AEnemyBehaviour.h"
 #include "game/ARandom.h"
 #include "game/ANTWorldEntity.h"
