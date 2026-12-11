@@ -30,6 +30,31 @@ PPropertyWriter::~PPropertyWriter()
 
 }
 
+// Stand-ins for functions the original linker stripped (declared TSTRIPPED
+// in the header): their strings come first in this unit's .rodata.
+TBOOL PPropertyWriter::Open(const TString8 &a_rcFileName)
+{
+    Error(TString8("Can't save: ") + a_rcFileName);
+    return TFALSE;
+}
+
+TBOOL PPropertyWriter::Open(const TString8 &a_rcFileName, TFile *a_pFile)
+{
+    Error(TString8("Can't save: ") + a_rcFileName);
+    return TFALSE;
+}
+
+void PPropertyWriter::Close()
+{
+    if (m_pFile)
+        m_pFile->Destroy();
+}
+
+TBOOL PPropertyWriter::PutPropertyName(const TPString8 &a_rcName, const TPString8 &a_rcSubName)
+{
+    return Put(a_rcName) && PutLiteral("[") && Put(a_rcSubName) && PutLiteral("]");
+}
+
 TBOOL PPropertyWriter::PutBlockHeader(const TPString8 &a_rcName)
 {
     TString8 strName(a_rcName.GetString8().m_pBuffer);
@@ -83,6 +108,12 @@ TBOOL PPropertyWriter::PutSpace()
 TBOOL PPropertyWriter::PutEndLine()
 {
     return BufferCPrintf(";\n") >= 0;
+}
+
+// Stand-in (stripped): its "\n" follows PutSpace's "\t".
+TBOOL PPropertyWriter::PutNewLine()
+{
+    return BufferCPrintf("\n") >= 0;
 }
 
 TBOOL PPropertyWriter::string_needs_quotes(const TCHAR *a_szString, TINT a_iLength) const
@@ -418,40 +449,12 @@ TBOOL PPropertyWriter::PutLiteral(const TCHAR *a_szLiteral)
 // only keep the strings in this unit's .rodata. They are declared TSTRIPPED
 // in the header and defined here so other units that include the header
 // don't emit these strings.
-TBOOL PPropertyWriter::Open(const TString8 &a_rcFileName)
-{
-    Error(TString8("Can't save: ") + a_rcFileName);
-    return TFALSE;
-}
-
-TBOOL PPropertyWriter::Open(const TString8 &a_rcFileName, TFile *a_pFile)
-{
-    Error(TString8("Can't save: ") + a_rcFileName);
-    return TFALSE;
-}
-
-void PPropertyWriter::Close()
-{
-    if (m_pFile)
-        m_pFile->Destroy();
-}
-
-TBOOL PPropertyWriter::PutPropertyName(const TPString8 &a_rcName, const TPString8 &a_rcSubName)
-{
-    return Put(a_rcName) && PutLiteral("[") && Put(a_rcSubName) && PutLiteral("]");
-}
-
 TBOOL PPropertyWriter::Put(const TCHAR *a_szString)
 {
     return Put(TString8(a_szString));
 }
 
-TBOOL PPropertyWriter::PutNewLine()
-{
-    return BufferCPrintf("\n") >= 0;
-}
-
 void PPropertyWriter::Error(const TString8 &a_rcMessage)
 {
-    BufferCPrintf("%s\n", a_rcMessage.GetString());
+    PutLiteral(a_rcMessage.GetString());
 }
