@@ -110,6 +110,14 @@ void PPropertyReader::AddDefinitionBlock(TRef<PPropertyBlock> a_pBlock)
     rBlocks.Insert(rBlocks.FindInsertionPoint(oBlock, bNotUnique), oBlock);
 }
 
+// Stand-in for the removed Load() that reads each "[name]" block with its
+// definition block (OpenBarnyard's PPropertyReader::Load()): the linker left
+// it out (TSTRIPPED), but its warning stays here in .rodata.
+static TSTRIPPED const TCHAR *PPropertyReader_StrippedLoadWarning()
+{
+    return "Unknown block labelled '%s' found -- skipping";
+}
+
 TBOOL PPropertyReader::Load(const TString8 &a_rcFileName, PProperties &a_rProperties, TBOOL a_bLowerCase)
 {
     if (!Open(a_rcFileName, 2))
