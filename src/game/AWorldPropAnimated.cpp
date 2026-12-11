@@ -263,3 +263,12 @@ TBOOL AWorldPropAnimated::Unk7F13E4D0(TUnk7F022F6C *a_pAnimation)
     }
     return TFALSE;
 }
+
+// The original's last constant, -1.0f before the vtable, is read by no code:
+// a constant of a function the linker removed (TSTRIPPED,
+// include/toshi/Defines.h). This stand-in gives it; what the function was is
+// unknown.
+static TSTRIPPED TFLOAT AWorldPropAnimated_StrippedConstant()
+{
+    return -1.0f;
+}

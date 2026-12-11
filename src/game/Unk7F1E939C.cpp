@@ -261,3 +261,12 @@ void TUnk7F1E939C::Unk7F1EA8EC(TINT a_iVisible)
     m_oGlow->Unk7F05C010(a_iVisible);
     m_oGlowAdd->Unk7F05C010(a_iVisible);
 }
+
+// The original's last constant, -1.0f before the vtable, is read by no code:
+// a constant of a function the linker removed (TSTRIPPED,
+// include/toshi/Defines.h). This stand-in gives it; what the function was is
+// unknown.
+static TSTRIPPED TFLOAT Unk7F1E939C_StrippedConstant()
+{
+    return -1.0f;
+}

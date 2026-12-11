@@ -1982,6 +1982,8 @@ game/AWorldPropAnimated.cpp:
 	.vmtext     start:0x7F13CFA8 end:0x7F13E6EC
 	.ctors      start:0x7F314CA4 end:0x7F314CA8
 	.dtors      start:0x7F315588 end:0x7F31558C
+	.rodata     start:0x8007A0F0 end:0x8007A498
+	.bss        start:0x8012A6A0 end:0x8012A6F0
 
 game/AWorldPropStatic.cpp:
 	.vmtext     start:0x7F13E6EC end:0x7F13ED24
@@ -3555,6 +3557,7 @@ game/Unk7F1E8EDC.cpp:
 
 game/Unk7F1E939C.cpp:
 	.vmtext     start:0x7F1E939C end:0x7F1EA950
+	.rodata     start:0x8009C670 end:0x8009C780
 
 game/Unk7F1EA950.cpp:
 	.vmtext     start:0x7F1EA950 end:0x7F1EB0BC
