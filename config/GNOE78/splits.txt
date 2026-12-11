@@ -3890,8 +3890,12 @@ game/ACrystalIce.cpp:
 	.rodata     start:0x800A1B18 end:0x800A1DF8
 	.bss        start:0x8012D40C end:0x8012D43C
 
+game/TUnk7F1FBFBC.cpp:
+	.vmtext     start:0x7F1FBA84 end:0x7F1FBFF8
+	.rodata     start:0x800A1DF8 end:0x800A1EB8
+
 game/AIceCube.cpp:
-	.vmtext     start:0x7F1FBA84 end:0x7F1FD52C
+	.vmtext     start:0x7F1FBFF8 end:0x7F1FD52C
 	.ctors      start:0x7F315000 end:0x7F315004
 	.dtors      start:0x7F3158B0 end:0x7F3158B4
 	.rodata     start:0x800A1EB8 end:0x800A2278
