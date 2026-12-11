@@ -41,9 +41,13 @@ from nulib import CONFIG, ROOT  # noqa: E402
 # --- cutting the source into chunks --------------------------------------------
 
 def strip_code(line):
+    """The line without strings, character literals, one-line /* */ comments and // comments."""
     line = re.sub(r'"(\\.|[^"\\])*"', '""', line)
     line = re.sub(r"'(\\.|[^'\\])*'", "''", line)
-    return line.split("//")[0]
+    line = re.sub(r"/\*.*?\*/", " ", line)
+    # a // comment, unless it is inside an open /* (chunks() handles that)
+    i, j = line.find("//"), line.find("/*")
+    return line[:i] if i >= 0 and (j < 0 or i < j) else line
 
 
 def chunks(src, start):
@@ -57,7 +61,7 @@ def chunks(src, start):
                 continue
             incomment = False
             s = s.split("*/", 1)[1]
-        if "/*" in s and "*/" not in s:
+        if "/*" in s:
             incomment = True
             s = s.split("/*")[0]
         if depth == 0 and code is None:
@@ -81,8 +85,20 @@ def chunks(src, start):
 
 # --- original addresses of the definitions ---------------------------------------
 
+OPERATORS = {"eq": "==", "ne": "!=", "as": "=", "pl": "+", "mi": "-", "ml": "*", "dv": "/", "md": "%",
+             "vc": "[]", "apl": "+=", "ami": "-=", "aml": "*=", "adv": "/=", "lt": "<", "gt": ">",
+             "le": "<=", "ge": ">=", "nt": "!", "rf": "->", "ad": "&", "or": "|", "er": "^", "pp": "++",
+             "mm": "--", "cl": "()", "aa": "&&", "oo": "||", "ls": "<<", "rs": ">>", "nw": " new",
+             "dl": " delete", "vn": " new[]", "vd": " delete[]"}
+
+
 def class_key(mangled):
-    """'Class::Method' (or 'Class::Class', 'Class::~Class', 'func') from a ProDG mangled name."""
+    """'Class::Method' (or 'Class::Class', 'Class::~Class', 'Class::operator==', 'func')
+    from a ProDG (GCC 2.95) mangled name."""
+    m = re.match(r"__([a-z]{2,3})__C?(\d+)(\w+)", mangled)
+    if m and m.group(1) in OPERATORS:
+        c = m.group(3)[:int(m.group(2))]
+        return f"{c}::operator{OPERATORS[m.group(1)]}"
     if mangled.startswith("_._"):
         m = re.match(r"_\._(\d+)(\w+)", mangled)
         if not m:
@@ -116,38 +132,48 @@ def original_functions(unit):
 
 # --- config files ------------------------------------------------------------------
 
-def update_config(unit, spec):
+def plan_config(unit, spec):
+    """New configure.py and splits.txt texts for the split, or exit with the reason
+    (checked before any file is written)."""
     pieces = spec["pieces"]
-    cfg_path = ROOT / "configure.py"
-    cfg = cfg_path.read_text()
-    old = f'            Object(NonMatching, "{unit}.cpp"),\n'
-    if old not in cfg:
-        sys.exit("unit is not NonMatching in configure.py")
-    cfg_path.write_text(cfg.replace(old, "".join(
-        f'            Object(NonMatching, "{p["name"]}.cpp"),\n' for p in pieces)))
+    cfg = (ROOT / "configure.py").read_text()
+    m = re.search(r'^( +)Object\(NonMatching, "' + re.escape(unit) + r'\.cpp"((?:, [^)]*)?)\),\n', cfg, re.M)
+    if not m:
+        sys.exit(f"{unit} is not Object(NonMatching, ...) in configure.py")
+    indent, opts = m.group(1), m.group(2)  # keep options like cflags=cflags_game_norepo
+    new_cfg = cfg[:m.start()] + "".join(f'{indent}Object(NonMatching, "{p["name"]}.cpp"{opts}),\n'
+                                        for p in pieces) + cfg[m.end():]
 
-    sp_path = CONFIG / "splits.txt"
-    sp = sp_path.read_text()
+    sp = (CONFIG / "splits.txt").read_text()
     m = re.search(r"^" + re.escape(unit) + r"\.cpp:\n((?:\t.*\n)+)", sp, re.M)
     if not m:
-        sys.exit("unit not in splits.txt")
+        sys.exit(f"{unit} not in splits.txt")
     block = m.group(1)
-    vend = re.search(r"\t\.vmtext\s+start:(0x[0-9A-F]+) end:(0x[0-9A-F]+)\n", block).group(2)
-    keep_has_ro = any(p["name"] == spec["keep"] and p.get("ro") for p in pieces)
-    others = [l for l in block.split("\n")
-              if l and ".vmtext" not in l and (".rodata" not in l or not keep_has_ro)]
+    code = re.search(r"\t(\.vmtext|\.text)\s+start:(0x[0-9A-Fa-f]+) end:(0x[0-9A-Fa-f]+)\n", block)
+    if not code:
+        sys.exit(f"{unit} has no .vmtext/.text range in splits.txt")
+    sec, vend = code.group(1), code.group(3)
+    any_ro = any(p.get("ro") for p in pieces)
+    # the pieces' own .rodata ranges replace the unit's (no overlapping ranges)
+    others = [l for l in block.split("\n") if l and sec not in l and (".rodata" not in l or not any_ro)]
     out = []
     for k, p in enumerate(pieces):
         e = pieces[k + 1]["vm"] if k + 1 < len(pieces) else vend
-        s = f"{p['name']}.cpp:\n\t.vmtext     start:{p['vm']} end:{e}\n"
+        t = f"{p['name']}.cpp:\n\t{sec:<11} start:{p['vm']} end:{e}\n"
         if p["name"] == spec["keep"]:
-            s += "".join(l + "\n" for l in others if ".ctors" in l or ".dtors" in l)
+            t += "".join(l + "\n" for l in others if ".ctors" in l or ".dtors" in l)
         if p.get("ro"):
-            s += f"\t.rodata     start:{p['ro'][0]} end:{p['ro'][1]}\n"
+            t += f"\t.rodata     start:{p['ro'][0]} end:{p['ro'][1]}\n"
         if p["name"] == spec["keep"]:
-            s += "".join(l + "\n" for l in others if ".ctors" not in l and ".dtors" not in l)
-        out.append(s)
-    sp_path.write_text(sp[:m.start()] + "\n".join(out) + sp[m.end():])
+            t += "".join(l + "\n" for l in others if ".ctors" not in l and ".dtors" not in l)
+        out.append(t)
+    return new_cfg, sp[:m.start()] + "\n".join(out) + sp[m.end():]
+
+
+def update_config(unit, spec, plan):
+    pieces = spec["pieces"]
+    (ROOT / "configure.py").write_text(plan[0])
+    (CONFIG / "splits.txt").write_text(plan[1])
 
     bounds = {int(x, 16) for p in pieces if p.get("ro") for x in p["ro"]}
     sym_path = CONFIG / "symbols.txt"
@@ -199,7 +225,7 @@ def main():
     for i, l in enumerate(L):
         t = l.strip()
         if t.startswith("#include"):
-            first = i + 2
+            first = i + 1  # chunks() skips blank lines itself
         elif t and not t.startswith("//") and not t.startswith("#"):
             break
     ch = chunks(L, first)
@@ -213,10 +239,10 @@ def main():
             continue
         if txt.rstrip().endswith(";") and "{" not in txt:
             continue
-        m = re.search(r"^(?=[^/\s#])(?:.*?[\s*&])??((?:\w+::)?~?\w+)\s*\(", txt, re.M)
+        m = re.search(r"^(?=[^/\s#])(?:.*?[\s*&])??((?:\w+::)?(?:operator\s*(?:\(\)|\[\]|[^\s(]+)|~?\w+))\s*\(", txt, re.M)
         if not m:
             continue
-        k = m.group(1)
+        k = re.sub(r"operator\s+(?=new|delete)", "operator ", re.sub(r"operator\s*(?!new|delete)", "operator", m.group(1)))
         a = addr.get(k)
         if not a and "::" in k:
             a = addr.get("ASM:" + k.split("::")[1])
@@ -239,14 +265,38 @@ def main():
             ch[i]["auto"] = True
         else:
             nxt = asg[i]
+    # chunks after the last definition (class registration, constants) go with the
+    # piece before them, or the piece that keeps the unit's data
+    prev = names.index(spec["keep"]) if spec["keep"] in names else len(names) - 1
+    for i in range(len(ch)):
+        if asg[i] is None:
+            asg[i] = prev
+            ch[i]["auto"] = True
+        else:
+            prev = asg[i]
     extra = {int(k): [names.index(x) for x in v] for k, v in spec.get("extra", {}).items()}
     for i, c in enumerate(ch):
         tag = "auto" if c.get("auto") else (f"fn {ckey[i]:08X}" if ckey[i] else "override")
         print(f"{c['s']:5d}-{c['e']:5d} {names[asg[i]] if asg[i] is not None else 'NONE':28s} {tag:12s} {c['head'][:70]}")
     if not write:
         return
+    plan = plan_config(unit, spec)  # exits before anything is written if config doesn't fit
 
-    incs = list(dict.fromkeys(l for l in L if l.startswith("#include")))
+    # the include block as written (comments between #include lines kept), plus any
+    # #include further down the file
+    first_inc = next((i for i, l in enumerate(L) if l.startswith("#")), None)
+    block = L[first_inc:first] if first_inc is not None else []
+    while block and not block[-1].strip():
+        block.pop()
+    incs = block + [l for l in dict.fromkeys(l for l in L[first:] if l.startswith("#include"))
+                    if l not in block]
+    top_comment = []
+    for l in L:
+        if l.startswith("#"):
+            break
+        top_comment.append(l)
+    while top_comment and not top_comment[-1].strip():
+        top_comment.pop()
     for pi, p in enumerate(pieces):
         mine = [i for i in range(len(ch)) if asg[i] == pi or pi in extra.get(ch[i]["s"], [])]
         seq = [i for i in mine if ckey[i] is None] + sorted((i for i in mine if ckey[i] is not None),
@@ -255,10 +305,12 @@ def main():
                            for i in seq)
         end = f"0x{vms[pi + 1]:08X}" if pi + 1 < len(pieces) else "END"
         head = p.get("desc") or f"// Unit {p['vm']}-{end}: {p['name'].split('/')[-1]}."
+        if pi == 0 and not p.get("desc") and top_comment:
+            head = "\n".join(top_comment)  # the unit's own description stays with its first piece
         (ROOT / "src" / f"{p['name']}.cpp").write_text(head + "\n" + "\n".join(incs) + "\n\n" + body + "\n")
     if unit not in names:
         src_path.unlink()
-    update_config(unit, spec)
+    update_config(unit, spec, plan)
     print("ok")
 
 

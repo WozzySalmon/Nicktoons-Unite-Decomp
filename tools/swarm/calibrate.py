@@ -6,7 +6,7 @@ Usage:
   tools/swarm/calibrate.py report MODEL                score the finished tests
 
 `make` picks N (default 15) functions that already match (VERIFIED in fncmp),
-one per unit, 80-600 bytes, ordinary member or free functions (no
+one per NonMatching unit, 80-600 bytes, ordinary member or free functions (no
 constructors, destructors or templates), that Claude wrote (no swarm model
 matched them). It writes queue_cal_<model>.jsonl in the data folder: one job
 per function, with "blank": the runner commits a copy of the unit with that
@@ -17,9 +17,11 @@ The gate judges them like real jobs; land.py refuses them, and
 tools/attempts.py doesn't log them.
 
 `report` prints, per job: matched (the function verifies again), the gate's
-verdict, minutes, and "LOOKED" when the agent's session shows it read the
-answer from git (git show/log/diff of older commits or of main), which makes
-that test not count. A model is worth real jobs when it matches a fair share
+verdict, minutes, and "LOOKED" when one of the agent's commands read the
+answer: git history (log, show, older commits, main) or any checkout other
+than its own slot (the main repo has the real source). The blanked copy is
+a commit with no parent, so the slot's own history doesn't hold the answer;
+"main" and other worktrees still do, which is why the report checks. A model is worth real jobs when it matches a fair share
 cleanly with no hack rejections.
 """
 import json
@@ -32,10 +34,44 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA, REPO  # noqa: E402
 import attempts  # noqa: E402
-from nulib import SNAPDIR, read_snapshot  # noqa: E402
+from nulib import SNAPDIR, configure_status, read_snapshot  # noqa: E402
 from splitunit import chunks, class_key  # noqa: E402
 
-LOOK_RE = re.compile(r"git\s+(show|log\s+-p|diff\s+(HEAD~|HEAD\^|main|[0-9a-f]{7,}))|git\s+checkout\s+(main|HEAD~)|\bmain:src/")
+# In the agent's own commands and paths only (not file contents or prose): reading
+# git history or another checkout (main's, another slot's) gives the answer away.
+LOOK_RE = re.compile(r"\bgit\b[^\n]*\b(log|show(?!\s+HEAD:)|cat-file|restore|checkout|stash|reflog|blame|archive|worktree)\b"
+                     r"|\bgit\b[^\n]*\bdiff\b[^\n]*(HEAD[~^]|\bmain\b|origin/|\b[0-9a-f]{7,40}\b|@\{)"
+                     r"|\bmain:|HEAD[~^]|ORIG_HEAD|/root/projects/(?!nu-swarm/fn/tmp/s\d+)\S*")
+
+
+def agent_commands(session_dir):
+    """Every tool call's arguments (commands, paths) from a pi session, as text."""
+    out = []
+    for f in session_dir.glob("**/*.jsonl"):
+        for line in open(f, errors="replace"):
+            if '"toolCall"' not in line:
+                continue
+            try:
+                m = json.loads(line).get("message") or {}
+            except ValueError:
+                continue
+            for c in m.get("content") or []:
+                if isinstance(c, dict) and c.get("type") == "toolCall":
+                    out.append(json.dumps(c.get("arguments", {})))
+    return out
+
+
+def looked(d):
+    """True when an agent's command read the answer: git history, main, another checkout."""
+    m = re.search(r"/root/projects/nu-swarm/fn/wt/s\d+", (d / "brief.md").read_text()) if (d / "brief.md").exists() else None
+    own = m.group(0) if m else None
+    for cmd in agent_commands(d / "session") if (d / "session").exists() else []:
+        for hit in LOOK_RE.finditer(cmd):
+            h = hit.group(0)
+            if own and (h == own or h.startswith(own + "/") or h.startswith(own + "\\")):
+                continue  # its own slot
+            return True
+    return False
 
 
 def find_definition(lines, mangled):
@@ -66,8 +102,10 @@ def blank_functions(src, names):
             continue
         s, e = d
         j = s
-        while "{" not in lines[j]:
+        while j <= e and "{" not in lines[j].split("//")[0]:
             j += 1
+        if j > e:
+            continue  # no body found: leave it alone
         head = lines[j][:lines[j].index("{")]
         lines[s:e + 1] = lines[s:j] + [head + "{", "}"]
         n += 1
@@ -78,13 +116,14 @@ def blank_functions(src, names):
 def cmd_make(model, n, seed):
     rng = random.Random(seed)
     swarm_matched = {k for k, s in attempts.summary().items()
-                     if s["best"] == "matched" and s["tried"] - {"claude", "owner"}}
+                     if s["matched_by"] and attempts.model_kind(s["matched_by"]) != "claude"}
+    status = configure_status()
     picks = []
     for p in sorted(SNAPDIR.glob("*.txt")):
         unit = p.stem.replace("_", "/", 1)
         src = REPO / "src" / f"{unit}.cpp"
-        if not src.exists():
-            continue
+        if not src.exists() or status.get(unit) != "NonMatching":
+            continue  # a linked unit can't build with a blanked function
         lines = src.read_text().split("\n")
         cands = []
         for fn, (st, rest) in read_snapshot(unit).items():
@@ -101,11 +140,11 @@ def cmd_make(model, n, seed):
     out = DATA / f"queue_cal_{tag}.jsonl"
     with open(out, "w") as f:
         for unit, (fn, size) in picks[:n]:
-            f.write(json.dumps({"id": f"cal_{tag}_{unit.replace('/', '_')}", "unit": unit, "model": model,
+            f.write(json.dumps({"id": f"cal_{tag}_s{seed}_{unit.replace('/', '_')}", "unit": unit, "model": model,
                                 "calibration": True, "blank": [fn],
                                 "functions": [{"name": fn, "size": size, "pct": 0.0, "status": "differs"}]}) + "\n")
     print(f"{min(n, len(picks))} test jobs in {out}")
-    print(f"run: tools/swarm/fnswarm.py --queue {out.name} --jobs '^cal_{re.escape(tag)}_' --slots 5")
+    print(f"run: tools/swarm/fnswarm.py --queue {out.name} --jobs '^cal_{re.escape(tag)}_s{seed}_' --slots 5")
 
 
 def cmd_report(model):
@@ -121,16 +160,13 @@ def cmd_report(model):
         out = DATA / "out" / f"{j['id']}.json"
         if out.exists() and st.startswith("accepted"):
             gained = set(json.loads(out.read_text())["gained"])
-        looked = False
-        for s in (d / "session").glob("**/*.jsonl") if (d / "session").exists() else []:
-            if LOOK_RE.search(s.read_text(errors="replace")):
-                looked = True
+        peeked = looked(d)
         mins = re.search(r"([\d.]+) min", st)
-        ok = fn in gained and not looked
-        if not st.startswith("not run"):
+        ok = fn in gained and not peeked
+        if st.split()[0] in ("accepted", "nochange", "rejected"):
             done += 1
             good += ok
-        print(f"{'MATCHED' if ok else '-------'} {'LOOKED ' if looked else ''}{j['unit']:32} {fn[:50]:50} "
+        print(f"{'MATCHED' if ok else '-------'} {'LOOKED ' if peeked else ''}{j['unit']:32} {fn[:50]:50} "
               f"{mins.group(1) + ' min' if mins else ''} {st.split(';')[-1].strip()[:60]}")
     print(f"{tag}: {good} of {done} finished tests matched cleanly ({len(jobs)} queued)")
 

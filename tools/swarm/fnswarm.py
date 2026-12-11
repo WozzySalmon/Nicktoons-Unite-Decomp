@@ -6,14 +6,16 @@ One job = one unit's small unmatched functions. N fixed worker slots
 stops, gate.py decides: accepted (patch in fn/out/ID.patch for the lead to
 land), nochange, or rejected (with reason). State lives in fn/jobs/ID/.
 
-`touch fn/STOP` drains (no new jobs). A 429 / quota answer requeues the job
-and pauses new starts for 10 minutes (fn/RATELIMITED).
+`touch fn/STOP` drains (no new jobs). A 429 / quota / retired-model answer
+requeues the job and marks that model and account limited for 30 minutes
+(RATELIMITED.<model>.<account>); jobs whose model is limited wait.
 """
 import argparse, fcntl, json, os, re, shutil, subprocess, sys, threading, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA as F, HERE, REPO, sync_mtimes  # noqa: E402
+from nulib import build  # noqa: E402
 
 MODEL = 'opencode-go/muse-ember-1.1-free'
 AGENT_TIMEOUT = 45 * 60
@@ -69,9 +71,9 @@ def reset_slot(wt, env):
     rc, out = sh('git reset -q --hard main && git clean -fdq -- src include config docs tools', wt, env)
     if rc:
         raise RuntimeError('reset failed: ' + out)
-    rc, out = sh("python3 configure.py >/dev/null && rm -f build/GNOE78/ok && ninja 2>&1 | grep -E ': OK|FAILED|rror' | head", wt, env)
-    if out.count(': OK') != 2:
-        raise RuntimeError('baseline build failed: ' + out[-400:])
+    ok, out = build(wt, env)
+    if not ok:
+        raise RuntimeError('baseline build failed: ' + ' | '.join(out[-6:]))
 
 
 ACCOUNTS = ['first', 'second']
@@ -118,6 +120,7 @@ def run_job(job, k):
     d.mkdir(parents=True, exist_ok=True)
     env, tmpd = slot_env(k)
     wt = setup_slot(k)
+    (d / 'job.json').write_text(json.dumps(job))  # gate.py reads the job from here
     reset_slot(wt, env)
     if job.get('blank'):
         # a model test (calibrate.py): empty the functions and commit that, so
@@ -125,10 +128,18 @@ def run_job(job, k):
         from calibrate import blank_functions
         if blank_functions(wt / 'src' / f'{unit}.cpp', job['blank']) != len(job['blank']):
             return 'error', 'could not blank ' + ' '.join(job['blank'])
-        sh(['git', 'commit', '-qam', 'test: blank functions'], wt, env)
-        sh("ninja >/dev/null 2>&1", wt, env)
+        # a commit with no parent: the slot's history doesn't hold the answer
+        rc, out = sh('git add -A -- src && c=$(git commit-tree "$(git write-tree)" -m "test: blank functions")'
+                     ' && git reset -q --hard "$c"', wt, env)
+        if rc:
+            return 'error', 'blank commit failed: ' + out[-200:]
+        ok, out = build(wt, env)
+        if not ok:
+            return 'error', 'blanked unit does not build: ' + ' | '.join(out[-4:])
     shutil.copy2(wt / 'build/GNOE78/report.json', d / 'report_base.json')
     _, base = sh(['python3', 'tools/fncmp.py', f'src/{unit}.cpp', '--all', '-q'], wt, env)
+    if 'summary (' not in base:
+        return 'error', 'baseline fncmp failed: ' + base[-200:]
     (d / 'allq_base.txt').write_text(base)
     (d / 'base_commit').write_text(sh(['git', 'rev-parse', 'HEAD'], wt)[1].strip())
     funcs = '\n'.join(f"- `{f['name']}` ({f['size']} bytes, {f['status']}, objdiff {f['pct']}%)" for f in job['functions'])
@@ -155,7 +166,7 @@ def run_job(job, k):
     mins = (time.time() - start) / 60
     errtext = (d / 'pi.err').read_text(errors='replace')[-4000:]
     _, diff = sh('git status --porcelain -- src include config docs', wt, env)
-    hit = bool(re.search(r'API error \(429\)|rate_limit_error', errtext))
+    hit = rate_limited(errtext)
     if hit:
         limit_file(model, acct).touch()
     tag = f'{model.split("/")[-1]} {acct}'
@@ -196,7 +207,11 @@ def main():
                         continue
                 elif j.get('model'):
                     continue  # paid or special-model jobs only run when asked for
-                if st.exists() and st.read_text().split()[0] not in ('ratelimited', 'error'):
+                words = st.read_text().split() if st.exists() else []
+                if words and words[0] not in ('ratelimited', 'error'):
+                    continue
+                if pick_choice(j.get('model')) is None:
+                    waiting[0] = True  # its model is limited right now: leave it for later
                     continue
                 claimed.add(j['id'])
                 st.parent.mkdir(parents=True, exist_ok=True)
@@ -208,17 +223,16 @@ def main():
         s = F / 'STOP'
         return s.exists() and s.stat().st_mtime > started
 
-    def paused():
-        free = [c[0] for c in CHOICES]
-        return pick_choice(a.model if a.model and a.model not in free else None) is None
+    waiting = [False]
 
     def worker(k):
         while not stopped():
-            if paused():
-                time.sleep(30)
-                continue
+            waiting[0] = False
             job = next_job(k)
             if not job:
+                if waiting[0]:
+                    time.sleep(60)  # jobs are left, but their models are rate-limited
+                    continue
                 return
             st = F / 'jobs' / job['id'] / 'status'
             log(f's{k} start {job["id"]} ({len(job["functions"])} fns)')

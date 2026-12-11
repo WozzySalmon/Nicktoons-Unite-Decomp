@@ -212,6 +212,7 @@ function dateLabel(d) { const [y, m, dd] = d.split("-"); return `${["Jan","Feb",
 
 // Line chart: series [{name, color, values}], x labels = dates
 function lineChart(host, dates, series, yfmt = compact) {
+  if (!dates.length) { host.textContent = "No history yet."; return; }
   legend(host, series);
   const W = 520, H = 230, L = 48, R = 70, T = 10, B = 26;
   const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": series.map((s) => s.name).join(", ")});
@@ -309,8 +310,11 @@ function hbars(host, rows, series, vfmt = (v) => kb(v), tipRow = null) {
 
 function render() {
   for (const id of ["#tiles", "#c-bytes", "#c-funcs", "#c-perday", "#c-squad", "#c-map", "#c-tokens", "#t-tokens"]) $(id).innerHTML = "";
-  const T = D.total, days = D.days, prev = days.length > 1 ? days[days.length - 2] : null;
-  $("#headline").textContent = `Source that compiles with SN ProDG (GCC 2.95) to the retail main.dol and vmtext.bin, byte for byte. Built ${D.generated} at ${D.head}${D.clean ? "" : " (with uncommitted changes)"}.`;
+  // the day to compare with: the latest recorded day that isn't this build's own commit
+  const T = D.total, days = D.days, headHash = D.head.split(" ")[0];
+  const prevs = days.filter((d) => !headHash.startsWith(d.commit) && !d.commit.startsWith(headHash));
+  const prev = prevs.length ? prevs[prevs.length - 1] : null;
+  $("#headline").textContent = `Source that compiles with SN ProDG (GCC 2.95) to the retail main.dol and vmtext.bin, byte for byte. Built ${D.generated} at ${D.head}${D.clean ? "" : ` (not a clean build of main: ${D.not_recorded}; not added to the trend)`}.`;
   const tiles = [
     {hero: true, label: "In-scope code matched", value: pct(T.matched_code, T.code).toFixed(1) + "%", sub: `${kb(T.matched_code)} of ${kb(T.code)}`, d: prev && (pct(T.matched_code, T.code) - pct(prev.matched_code, prev.code)), du: " pts"},
     {label: "Functions matched", value: fmt(T.matched_functions), sub: `of ${fmt(T.functions)}`, d: prev && T.matched_functions - prev.matched_functions},

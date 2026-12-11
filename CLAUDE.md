@@ -20,7 +20,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 - **Rebuild patched dtk** (after changing `tools/dtk-prodg.patch`): `tools/build_dtk.sh`.
 - **Boot rebuilt game:** `tools/run_dolphin.sh [SECONDS]` (headless Dolphin; dumps
   frames to `~/.local/share/dolphin-emu/Dump/Frames`).
-- **Dashboard:** http://100.99.179.25:8000/ on the tailnet (stats, trend, who
+- **Dashboard:** port 8000 on pi's Tailscale address (`tailscale ip -4`) on the tailnet (stats, trend, who
   matched what, what's left, tokens, milestones, work list). `tools/dashboard.py`
   builds it; systemd rebuilds it after every `ninja` (`tools/dashboard_install.sh`).
   Trend data: `tools/progress_history.py` (`backfill` rebuilds past days).
@@ -37,7 +37,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   not counted by objdiff (name labels, give data ranges), C near misses, D
   rewrites, E not written, P parked. Take work from the top of it.
 - Log every real try at a function in the attempts log, including failures:
-  `tools/attempts.py add FUNCTION claude matched|closer|nochange|parked "NOTE"`
+  `tools/attempts.py add FUNCTION claude matched|closer|nochange|rejected|parked "NOTE" [--unit UNIT]`
   (`parked` = given up for now; the note says why and what was tried).
   Commit `config/GNOE78/attempts.tsv` with the work. The backlog and the
   swarm's job picker use it so no model gets a function a stronger model

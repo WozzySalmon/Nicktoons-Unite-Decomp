@@ -45,8 +45,8 @@ def in_scope(unit):
     return unit.split("/")[0] in ("game", "toshi") and unit not in OUT_OF_SCOPE
 
 
-def collect():
-    report = load_report()
+def collect(report=None):
+    report = report if report is not None else load_report()
     status = configure_status()
     att = attempts_mod.summary()
     units, funcs = [], []
@@ -65,7 +65,8 @@ def collect():
             name = f["name"]
             st, rest = snap.get(name, ("NOSRC" if not has_src else "?", ""))
             mm = REST_RE.search(rest)
-            a = att.get(attempts_mod.key(unit, name))
+            k = attempts_mod.key(unit, name)
+            a = att.get(k)
             funcs.append({
                 "unit": unit, "name": name, "size": int(f["size"]),
                 "pct": float(f.get("fuzzy_match_percent") or 0.0), "fncmp": st,
@@ -75,6 +76,9 @@ def collect():
                 "failed_tier": a["failed_tier"] if a else 0,
                 "parked": a["parked"] if a else None,
                 "linked": rec["linked"],
+                "key": k,
+                "matched_by": a["matched_by"] if a else None,
+                "matched_date": a["matched_date"] if a else None,
             })
     return units, funcs
 
@@ -86,6 +90,9 @@ def next_tier(f):
     if t < attempts_mod.PAID and f["size"] <= 2000:
         return "paid"
     return "claude"
+
+
+NO_SNAPSHOT = set()
 
 
 def classify(units, funcs):
@@ -100,13 +107,19 @@ def classify(units, funcs):
             items.append({"group": "E", "unit": unit, "name": f"(whole unit, {len(fs)} functions)",
                           "size": u["code"], "gain": u["code"], "effort": u["code"] / 40, "next": "claude"})
             continue
-        bad = [f for f in fs if f["fncmp"] not in ("VERIFIED", "UNVERIFIED")]
+        # objdiff (strict) at 100% is the final word: those functions are done
+        bad = [f for f in fs if f["fncmp"] not in ("VERIFIED", "UNVERIFIED") and f["pct"] < 100.0]
         if not u["linked"] and not bad:
             nu = sum(f["fncmp"] == "UNVERIFIED" for f in fs)
             items.append({"group": "A", "unit": unit, "name": f"(unit, {len(fs)} functions"
                           + (f", {nu} UNVERIFIED)" if nu else ")"), "size": u["code"], "gain": u["code"],
                           "effort": 2 + nu, "next": "claude"})
         for f in fs:
+            if f["pct"] >= 100.0:
+                continue
+            if f["fncmp"] == "?":
+                NO_SNAPSHOT.add(unit)  # no fncmp line for it: can't tell how far off it is
+                continue
             base = {"unit": unit, "name": f["name"], "size": f["size"], "pct": round(f["pct"], 1),
                     "ndiff": f["ndiff"], "tried": f["tried"]}
             if f["fncmp"] in ("VERIFIED", "UNVERIFIED"):
@@ -157,6 +170,9 @@ def main():
         subprocess.run(["python3", str(ROOT / "tools/fncmp_snapshot.py"), "--stale"], check=True)
     units, funcs = collect()
     items = classify(units, funcs)
+    if NO_SNAPSHOT:
+        print(f"note: {len(NO_SNAPSHOT)} units have functions missing from their fncmp snapshot and are left"
+              f" out (run tools/fncmp_snapshot.py --stale): {' '.join(sorted(NO_SNAPSHOT)[:8])}")
     if a.json:
         Path(a.json).write_text(json.dumps({"units": units, "items": items}, default=str))
     for g, title in GROUPS.items():

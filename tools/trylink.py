@@ -28,30 +28,37 @@ def main():
         sys.exit("the build isn't OK before any change:\n" + "\n".join(out[-10:]))
     base = Path(tempfile.mkdtemp(dir="/dev/shm")) / "report.json"
     shutil.copy2(REPORT, base)
-    for u in units:
-        if not set_matching(u, True):
-            print(f"{u}: not NonMatching in configure.py")
-            continue
-        ok, out = build()
-        why = None
-        if not ok:
-            why = "build not OK"
-        else:
-            lok, last = check_link()
-            if not lok:
-                why = "check_link: " + last
+    current = None  # the unit switched to Matching right now, if any
+    try:
+        for u in units:
+            if not set_matching(u, True):
+                print(f"{u}: not NonMatching in configure.py")
+                continue
+            current = u
+            ok, out = build()
+            why = None
+            if not ok:
+                why = "build not OK: " + " | ".join(out[-3:])
             else:
-                rc, rd = sh(["python3", "tools/report_diff.py", str(base), str(REPORT)])
-                if rc:
-                    why = "report got worse: " + " | ".join(rd.strip().splitlines()[-3:])
-        if why is None:
-            print(f"{u}: LINKED")
-            shutil.copy2(REPORT, base)
-        else:
-            print(f"{u}: no ({why})")
-            set_matching(u, False)
-    build()
-    shutil.rmtree(base.parent, ignore_errors=True)
+                lok, last = check_link()
+                if not lok:
+                    why = "check_link: " + last
+                else:
+                    rc, rd = sh(["python3", "tools/report_diff.py", str(base), str(REPORT)])
+                    if rc:
+                        why = "report got worse: " + " | ".join(rd.strip().splitlines()[-3:])
+            if why is None:
+                print(f"{u}: LINKED", flush=True)
+                shutil.copy2(REPORT, base)
+            else:
+                print(f"{u}: no ({why})", flush=True)
+                set_matching(u, False)
+            current = None
+    finally:
+        if current:  # interrupted mid-try: put the unit back
+            set_matching(current, False)
+        build()
+        shutil.rmtree(base.parent, ignore_errors=True)
 
 
 if __name__ == "__main__":

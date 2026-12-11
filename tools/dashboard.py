@@ -22,6 +22,7 @@ model wrote what).
 """
 import argparse
 import datetime
+import fcntl
 import json
 import os
 import re
@@ -37,7 +38,8 @@ import progress_history as ph  # noqa: E402
 from nulib import ROOT, load_report  # noqa: E402
 
 TEMPLATE = ROOT / "tools/dashboard_template.html"
-CLAUDE_TRANSCRIPTS = Path.home() / ".claude/projects/-root-projects-Nicktoons-Unite-Decomp"
+# Claude Code keeps a project's transcripts under its path with every other character as "-"
+CLAUDE_TRANSCRIPTS = Path.home() / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
 SWARM_DIR = Path(os.environ.get("NU_SWARM_ROOT", "/root/projects/nu-swarm"))
 PACIFIC = "America/Los_Angeles"
 CLAUDE_LABEL = "Claude + Nov. unit swarm"
@@ -49,19 +51,20 @@ def pacific_date(ts):
     return datetime.datetime.fromtimestamp(ts, ZoneInfo(PACIFIC)).date().isoformat()
 
 
+FAMILY = {"claude": "Claude", "free": "Free models", "paid": "Paid models", "tool": "Tools"}
+
+
 def family(model):
-    m = model.lower()
-    if m.startswith("claude"):
-        return "Claude"
-    if "deepseek" in m:
-        return "Paid models"
-    return "Free models"
+    """Chart group of a model id (one classification for everything: attempts.model_kind)."""
+    return FAMILY[attempts_mod.model_kind(model)]
 
 
 def contributor(who):
-    if who in ("claude", "owner", ""):
+    if not who or attempts_mod.model_kind(who) == "claude":
         return CLAUDE_LABEL
-    return who.replace("-free", "") + (" (free)" if who.endswith("-free") else " (paid)")
+    kind = attempts_mod.model_kind(who)
+    name = attempts_mod.model_name(who)
+    return {"free": f"{name.removesuffix('-free')} (free)", "paid": f"{name} (paid)", "tool": name}[kind]
 
 
 # --- tokens ------------------------------------------------------------------------
@@ -112,7 +115,9 @@ def scan_pi(path):
         u = m.get("usage")
         if m.get("role") != "assistant" or not u:
             continue
-        t = (m.get("timestamp") or 0) / 1000
+        if not m.get("timestamp"):
+            continue  # no time: can't place it on a day
+        t = m["timestamp"] / 1000
         k = f"{pacific_date(t)}|{m.get('model', '?')}"
         v = out.setdefault(k, [0, 0, 0, 0, 0])
         v[0] += u.get("input", 0) or 0
@@ -141,7 +146,9 @@ def tokens(cache_path):
             for i in range(5):
                 t[i] += v[i]
     cache = {k: v for k, v in cache.items() if k in seen}
-    cache_path.write_text(json.dumps(cache))
+    tmp = cache_path.with_suffix(f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(cache))
+    os.replace(tmp, cache_path)
     rows = []
     for k, v in total.items():
         date, model = k.split("|", 1)
@@ -151,12 +158,6 @@ def tokens(cache_path):
 
 
 # --- the rest ------------------------------------------------------------------------
-
-def work_tree_clean():
-    out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
-                         capture_output=True, text=True).stdout
-    return not out.strip()
-
 
 def trend(history):
     by_day = {}
@@ -195,50 +196,45 @@ def main():
     a = ap.parse_args()
     out_dir = Path(a.out) if a.out else ph.DIR / "site"
     out_dir.mkdir(parents=True, exist_ok=True)
+    # one run at a time (the systemd path unit can fire again while a run is going)
+    lock = open(ph.DIR / "dashboard.lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)
     if not a.no_snapshot:
         subprocess.run(["python3", str(ROOT / "tools/fncmp_snapshot.py"), "--stale"], check=True,
                        stdout=subprocess.DEVNULL)
 
-    report = load_report()
-    total, cats = ph.measures(ROOT / "build/GNOE78/report.json")
-    history = ph.load()
-    if work_tree_clean():
-        ph.add(history, "HEAD", ROOT / "build/GNOE78/report.json")
-        ph.save(history)
-        history = ph.load()
-    days = trend(history)
+    report = load_report()  # read once: a build may rewrite it while this runs
+    total, cats = ph.measures(report)
+    not_recorded = ph.record(report)  # only a clean build of main's HEAD goes into the history
+    days = trend(ph.load())
 
     whole = report["measures"]
     out_of_scope_code = int(whole["total_code"]) - total["code"]
 
-    units, funcs = backlog.collect()
+    units, funcs = backlog.collect(report)
     items = backlog.classify(units, funcs)
     rows = attempts_mod.load()
     att = attempts_mod.summary(rows)
 
     # who matched what: matched (objdiff strict) functions by contributor
-    landed_by = {}
-    for r in rows:
-        if r["result"] == "matched" and r["who"] not in ("claude", "owner"):
-            landed_by[attempts_mod.key(r["unit"], r["function"])] = r["who"]
+    # (credit: the first match in the attempts log, matched by original address)
     squad = {}
     for f in funcs:
         if f["pct"] >= 100.0:
-            c = contributor(landed_by.get(attempts_mod.key(f["unit"], f["name"]), ""))
+            c = contributor(f["matched_by"])
             s = squad.setdefault(c, {"name": c, "functions": 0, "bytes": 0})
             s["functions"] += 1
             s["bytes"] += f["size"]
     squad = sorted(squad.values(), key=lambda s: -s["bytes"])
 
     # new matched bytes per day: swarm landings by date, the rest is Claude's
-    size = {attempts_mod.key(f["unit"], f["name"]): f["size"] for f in funcs if f["pct"] >= 100.0}
+    # (each function once, on the day of its first match, if it counts in objdiff now)
     swarm_day = {}
-    for r in rows:
-        k = attempts_mod.key(r["unit"], r["function"])
-        if r["result"] == "matched" and r["who"] not in ("claude", "owner") and k in size:
-            fam = family(r["who"])
-            swarm_day.setdefault(r["date"], {}).setdefault(fam, 0)
-            swarm_day[r["date"]][fam] += size[k]
+    for f in funcs:
+        if f["pct"] >= 100.0 and f["matched_by"] and family(f["matched_by"]) != "Claude":
+            fam = family(f["matched_by"])
+            swarm_day.setdefault(f["matched_date"], {}).setdefault(fam, 0)
+            swarm_day[f["matched_date"]][fam] += f["size"]
     per_day = []
     for i, d in enumerate(days):
         net = d["matched_code"] - (days[i - 1]["matched_code"] if i else 0)
@@ -275,7 +271,7 @@ def main():
     head = subprocess.run(["git", "log", "-1", "--format=%h %s"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     data = {
         "generated": datetime.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"),
-        "head": head, "clean": work_tree_clean(),
+        "head": head, "clean": not not_recorded, "not_recorded": not_recorded or "",
         "total": total, "categories": cats, "out_of_scope_code": out_of_scope_code,
         "whole": {k: whole[k] for k in ("total_code", "matched_code", "complete_code")},
         "days": days, "per_day": per_day, "squad": squad, "map": bmap, "tokens": tok,

@@ -20,6 +20,8 @@ SECTIONS = (".rodata", ".data", ".bss", ".sdata", ".sbss", ".sdata2")
 
 
 def sizes(unit):
+    if not (ROOT / "build/GNOE78/src" / f"{unit}.o").exists():
+        sys.exit(f"build/GNOE78/src/{unit}.o not found (run ninja)")
     out = subprocess.run([str(BIN / "powerpc-eabi-objdump"), "-h", str(ROOT / "build/GNOE78/src" / f"{unit}.o")],
                          capture_output=True, text=True).stdout
     d = {}
@@ -36,7 +38,7 @@ def main():
     units = all_units_ranges()
     for arg in sys.argv[1:]:
         name = arg[:-4] if arg.endswith(".cpp") else arg
-        idx = next((i for i, (n, _) in enumerate(units) if n == name + ".cpp"), None)
+        idx = next((i for i, (n, _) in enumerate(units) if n.rsplit(".", 1)[0] == name), None)
         if idx is None:
             print(f"{name}: not in splits.txt")
             continue

@@ -13,7 +13,7 @@ logs; outside git, several GB).
 ## Running it
 
 1. Refresh the fncmp snapshots: `ninja && tools/fncmp_snapshot.py --stale`.
-2. Pick jobs: `tools/swarm/select_jobs.py [--tier free|paid] [MAXSIZE] [MAXFN] [MINSIZE] [SUFFIX]`
+2. Pick jobs: `tools/swarm/select_jobs.py [--tier free|paid --model M] [MAXSIZE] [MAXFN] [MINSIZE] [SUFFIX]`
    writes `queue[SUFFIX].jsonl` in the data folder: one job per unit with
    source, listing up to MAXFN functions of at most MAXSIZE bytes that fncmp
    says differ or are missing. Functions that already match in fncmp are left
@@ -21,7 +21,10 @@ logs; outside git, several GB).
    for a model. The attempts log (`tools/attempts.py`) makes a ladder: a
    `free` queue (the default) skips functions any model or Claude already
    failed on, a `paid` queue skips those a paid model or Claude failed on,
-   and parked functions go to nobody.
+   and parked functions go to nobody. A paid queue needs `--model M` (its
+   jobs only run on a runner started with `--queue`/`--jobs` for them) and
+   defaults to SUFFIX `_paid`. Job ids that already ran are skipped by the
+   runner, so use a new SUFFIX for a new round (the script warns).
 3. Start a runner as a systemd unit, not with `nohup`/`setsid` (stopping a
    Claude session killed every agent started that way):
    ```
@@ -32,44 +35,53 @@ logs; outside git, several GB).
    ```
    `--first K` starts its slots at K (for a second runner), `--queue FILE`
    and `--jobs REGEX` run another queue (jobs that name a `model` only run
-   when asked for this way), `--model M` prefers M. `touch $NU_SWARM_DATA/STOP`
-   drains: no new jobs start.
+   when asked for this way), `--model M` prefers M. A job whose model is
+   rate-limited waits; the others go on. `touch $NU_SWARM_DATA/STOP` drains:
+   no new jobs start.
 4. Review: `tools/swarm/next.sh N` waits for N accepted jobs and shows them
-   (`show.sh ID...` shows any). Land one with `tools/swarm/land.py ID`, or fix
-   the patch by hand in main and run `land.py ID --as-is`.
+   (`show.sh ID...` shows any). Land one with `tools/swarm/land.py ID`, or
+   apply the patch in main, fix it by hand and run `land.py ID --as-is` (if a
+   check fails, the hand edits stay in the working tree to fix and retry).
 
 ## Testing a model first
 
 Before a model gets real jobs, test it on functions we already matched:
-`tools/swarm/calibrate.py make MODEL [N]` writes a queue of N test jobs, each
-with one matched function's body emptied in the worker's copy (committed
-there, so the gate's base is the blanked unit). Run them with
-`fnswarm.py --queue queue_cal_<model>.jsonl --jobs '^cal_<model>_'`, then
+`tools/swarm/calibrate.py make MODEL [N] [--seed S]` writes a queue of N test
+jobs, each with one matched function of an unlinked unit emptied in the
+worker's copy. The blanked copy is committed with no parent, so the gate's
+base is the blanked unit and the slot's history doesn't hold the answer.
+Run them with the command it prints (`fnswarm.py --queue
+queue_cal_<model>.jsonl --jobs '^cal_<model>_s<seed>_'`), then
 `calibrate.py report MODEL` counts how many it wrote back to a match. A test
-where the agent's session read the answer from git (`git show`, `git log -p`,
-`git diff` against older commits or main) is marked LOOKED and doesn't
-count. Test jobs never land and aren't logged as attempts. Give a model real
+where one of the agent's commands read the answer (git history, `main`, or
+any checkout other than its own slot, such as the main repo's `src/`) is
+marked LOOKED and doesn't count. Test jobs never land and aren't logged as attempts. Give a model real
 jobs only when it matches a fair share cleanly and the gate rejected none of
 its patches for hacks.
 
 ## What the gate checks (`tools/swarm/gate.py`)
 
-1. Paths: only `src/UNIT.cpp`, `include/`, `symbols.txt` and the two notes
-   files; anything else is reverted.
-2. Hack scan of added lines: `volatile`, `register`, inline asm (other than
-   `__asm__("label")`), `#pragma`, `noinline`/`__attribute__`, `goto`,
+1. Paths: only `src/UNIT.cpp`, `include/`, `symbols.txt` and
+   `docs/unit_notes.md`; anything else is reverted.
+2. Hack scan of added lines (comments and strings left out): `volatile`,
+   `register`, any `asm`/`__asm__` except a declaration's
+   `__asm__("label")`, `#pragma`, `noinline`/`__attribute__`, `goto`,
    `do { } while (0)`, leftover `VARIANT` blocks.
-3. Build: both `: OK` lines, then `tools/check_link.py`.
+3. Build: configure.py and ninja exit 0 and both `: OK` lines print (the OK
+   check alone misses a NonMatching unit that stopped compiling), then
+   `tools/check_link.py`.
 4. `tools/report_diff.py`: no function that was at 100% got worse.
-5. The unit's `fncmp --all -q`: nothing that was VERIFIED is lost; counts
-   newly VERIFIED functions.
+5. The unit's `fncmp --all -q`, compared by original address (a rename is
+   neither a loss nor a gain): nothing that was VERIFIED is lost, and at
+   least one function is newly VERIFIED.
 6. When headers changed: `fncmp --all -q` of every other unit that includes
    them, before and after the change; no VERIFIED function may be lost.
 
-`land.py` repeats the build, `check_link` and `report_diff` checks on main,
-logs the matched functions in `config/GNOE78/attempts.tsv`, commits with an
-explicit path list, and refreshes the snapshots of the unit and of every
-unit that includes a changed header. After a run, `tools/attempts.py
+`land.py` builds main without the change first (its baseline), then repeats
+the build, `check_link`, `report_diff` and the VERIFIED checks (the unit and
+every unit that includes a changed header, by address) against main as it is
+now, logs the newly VERIFIED functions in `config/GNOE78/attempts.tsv`,
+commits with an explicit path list, and refreshes those units' snapshots. After a run, `tools/attempts.py
 import-swarm` logs the jobs' failures (nochange, rejected) too; a patch
 rejected in review gets `tools/attempts.py add FUNCTION MODEL rejected "WHY"`.
 
@@ -131,7 +143,7 @@ Known smells left in the code are listed in `tools/swarm/cleanup_todo.md`.
 | 2026-12-02 to 12-03 | Up to 3 Claude Sonnet sub-agents per round | Used the quota faster than one Opus worker; stopped |
 | 2026-12-10 | Function swarm, `muse-ember-1.1-free` | Round 1 (functions up to 400 B): 99 jobs, 215 functions. Round 2 (400-1000 B): about 63% of jobs matched something. 237 accepted jobs landed in all |
 | 2026-12-10 | `subq-savant-1.4-free` trial | Dropped: hacks, messy patches, 3-5x slower |
-| 2026-12-10 | DeepSeek v4.1 Flash (paid, Go plan) on 113 leftover jobs | 5-job trial: 2 jobs matched 4 functions |
+| 2026-12-10 | DeepSeek v4.1 Flash (paid, Go plan) on 113 leftover jobs | 52 functions matched (43 counted by objdiff on 2026-12-11); 5-job trial before it: 2 jobs, 4 functions |
 
 Model policy (project owner, 2026-12-10): easy work to free models, hard work to
 Claude or a stronger model.

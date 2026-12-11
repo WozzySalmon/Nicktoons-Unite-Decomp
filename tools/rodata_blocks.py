@@ -66,7 +66,8 @@ def unit_functions(unit, addr, bads):
                 s = addr.get(lab)
                 if s and s[0] == "rodata":
                     i = bisect.bisect_right(bads, s[1]) - 1
-                    seq[-1][2].add(i)
+                    if i >= 0:  # data before the first "bad_alloc" belongs to no block
+                        seq[-1][2].add(i)
     return seq
 
 

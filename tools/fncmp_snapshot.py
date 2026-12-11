@@ -7,13 +7,15 @@ Writes build/GNOE78/fncmp/<unit with / as _>.txt (read by tools/backlog.py,
 tools/rodata_blocks.py and the swarm's job picker through
 nulib.read_snapshot). With no UNIT, every game/ and toshi/ unit that has a
 source file. --stale only redoes units whose snapshot is older than the
-unit's compiled object (build/GNOE78/src/UNIT.o), the unit's source, or
-config/GNOE78/symbols.txt; run it after `ninja` to keep the snapshots fresh.
+unit's compiled object (build/GNOE78/src/UNIT.o), its source, its asm, or
+config/GNOE78/symbols.txt / splits.txt; run it after `ninja` to keep the
+snapshots fresh. A unit that doesn't compile keeps its last good snapshot.
 """
 import argparse
 import os
 import subprocess
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -40,14 +42,17 @@ def stale(unit):
     snap = mtime(snapshot_path(unit))
     if not snap:
         return True
-    deps = [ROOT / "build/GNOE78/src" / f"{unit}.o", ROOT / "src" / f"{unit}.cpp", CONFIG / "symbols.txt"]
+    deps = [ROOT / "build/GNOE78/src" / f"{unit}.o", ROOT / "src" / f"{unit}.cpp", CONFIG / "symbols.txt",
+            CONFIG / "splits.txt", ROOT / "build/GNOE78/asm" / f"{unit}.s"]
     return any(mtime(d) > snap for d in deps)
 
 
 def snap(unit):
     r = subprocess.run(["python3", "tools/fncmp.py", f"src/{unit}.cpp", "--all", "-q"], cwd=ROOT,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    tmp = snapshot_path(unit).with_suffix(".tmp")
+    if "summary (" not in r.stdout:
+        return None  # didn't compile (maybe mid-edit): keep the last good snapshot
+    tmp = snapshot_path(unit).with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
     tmp.write_text(r.stdout)
     os.replace(tmp, snapshot_path(unit))
     return unit
@@ -61,10 +66,16 @@ def main():
     a = ap.parse_args()
     SNAPDIR.mkdir(parents=True, exist_ok=True)
     units = a.units or units_with_source()
+    units = [u[4:] if u.startswith("src/") else u for u in units]
+    units = [u[:-4] if u.endswith(".cpp") else u for u in units]
     if a.stale:
         units = [u for u in units if stale(u)]
     with ThreadPoolExecutor(a.j) as ex:
-        n = sum(1 for _ in ex.map(snap, units))
+        results = list(ex.map(snap, units))
+    n = sum(1 for x in results if x)
+    failed = [u for u, x in zip(units, results) if not x]
+    if failed:
+        print(f"fncmp_snapshot: {len(failed)} units didn't compile, old snapshots kept: {' '.join(failed[:8])}")
     # drop snapshots of units that no longer have source (renamed or split)
     have = {snapshot_path(u).name for u in units_with_source()}
     for p in SNAPDIR.glob("*.txt"):

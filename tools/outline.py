@@ -23,7 +23,7 @@ end = s.index(';', i) + 1          # after '};'
 body = s[start:i - 1]
 outs = []
 for n in names:
-    mm = re.search(r'^([ \t]*)((?:static |virtual )?[^\n;{}]*?\b' + n + r'\s*\([^;{]*?\)\s*(?:const)?)\s*\{', body, re.M)
+    mm = re.search(r'^([ \t]*)((?:static |virtual )?[^\n;{}]*?(?<!\w)' + re.escape(n) + r'\s*\([^;{]*?\)\s*(?:const)?)\s*\{', body, re.M)
     if not mm: sys.exit('not found: ' + n)
     j = mm.end(); d = 1
     while d:
@@ -35,8 +35,10 @@ for n in names:
     rest = body[j:]
     rest = rest[1:] if rest.startswith('\n') else rest
     body = body[:mm.start()] + mm.group(1) + sig + ' TSTRIPPED;\n' + rest
-    osig = re.sub(r'^static\s+', '', sig)
-    osig = re.sub(r'\b' + n + r'\s*\(', cls + '::' + n + '(', osig, count=1)
+    # out of the class: no static/virtual keyword and no default arguments
+    osig = re.sub(r'^(?:static|virtual)\s+', '', sig)
+    osig = re.sub(r'\s*=\s*[^,()]+(?:\([^()]*\))?(?=\s*[,)])', '', osig)
+    osig = re.sub(r'(?<!\w)' + re.escape(n) + r'\s*\(', cls + '::' + n + '(', osig, count=1)
     lines = [l.strip() for l in inner.strip().split('\n')]
     if len(lines) == 1:
         text = 'inline ' + osig + '\n{\n    ' + lines[0] + '\n}\n'

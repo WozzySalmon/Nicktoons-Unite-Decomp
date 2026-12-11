@@ -35,6 +35,9 @@ def compiled(unit, sec):
     obj = ROOT / "build/GNOE78/src" / f"{unit}.o"
     if not obj.exists():
         sys.exit(f"{obj} not found (run ninja)")
+    heads = subprocess.run([str(BIN / "powerpc-eabi-objdump"), "-h", str(obj)], capture_output=True, text=True).stdout
+    if not re.search(r"\s" + re.escape(sec) + r"\s", heads):
+        sys.exit(f"{obj.name} has no {sec} section")
     fd, tmp = tempfile.mkstemp(dir="/dev/shm")
     os.close(fd)
     try:
@@ -54,7 +57,9 @@ def compiled(unit, sec):
 
 def first_diff(start, orig, comp, relocs):
     n = max(len(orig), len(comp))
-    first = next((i for i in range(0, n, 4) if orig[i:i + 4] != comp[i:i + 4] and i not in relocs), None)
+    # a word past either end is a difference even when it is relocated (e.g. extra vtable slots)
+    first = next((i for i in range(0, n, 4) if orig[i:i + 4] != comp[i:i + 4]
+                  and (i not in relocs or i >= len(orig) or i >= len(comp))), None)
     if first is None:
         print("identical (relocated words masked)")
         return

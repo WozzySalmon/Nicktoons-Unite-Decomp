@@ -101,6 +101,36 @@ def symbols():
     return out
 
 
+_fn_index = None
+
+
+def function_address(unit, name):
+    """Original address of function `name` (symbols.txt), or None. A name that
+    several units define (static initializers, _GLOBAL_.I/.D) is looked up
+    inside `unit`'s code range; a `fn_XXXXXXXX` name gives its own address."""
+    global _fn_index
+    if _fn_index is None:
+        idx = {}
+        for n, sec, a, t, _ in symbols():
+            if t == "function":
+                idx.setdefault(n, []).append(a)
+        _fn_index = idx
+    addrs = _fn_index.get(name, [])
+    if len(addrs) == 1:
+        return addrs[0]
+    if len(addrs) > 1 and unit:
+        try:
+            r = unit_ranges(unit)
+        except SystemExit:
+            return None
+        rng = r.get(".vmtext") or r.get(".text") or r.get(".init")
+        inside = [a for a in addrs if rng and rng[0] <= a < rng[1]]
+        if len(inside) == 1:
+            return inside[0]
+    m = re.fullmatch(r"fn_([0-9A-F]{8})", name)
+    return int(m.group(1), 16) if m else None
+
+
 def configure_status():
     """{unit: "Matching" | "NonMatching" | ...} for every Object(...) in configure.py."""
     text = (ROOT / "configure.py").read_text()
@@ -113,10 +143,11 @@ def set_matching(unit, matching):
     path = ROOT / "configure.py"
     text = path.read_text()
     a, b = ("NonMatching", "Matching") if matching else ("Matching", "NonMatching")
-    old = f'Object({a}, "{unit}.cpp")'
-    if old not in text:
+    # no closing parenthesis: some units carry options (cflags=...)
+    pat = re.compile(r'Object\(' + a + r', ("' + re.escape(unit) + r'\.(?:cpp|c|s)")')
+    if not pat.search(text):
         return False
-    path.write_text(text.replace(old, f'Object({b}, "{unit}.cpp")'))
+    path.write_text(pat.sub(lambda m: f"Object({b}, {m.group(1)}", text, count=1))
     return True
 
 
@@ -129,12 +160,17 @@ def sh(cmd, cwd=ROOT, timeout=None):
     return p.returncode, p.stdout
 
 
-def build(cwd=ROOT):
-    """configure.py + ninja. Returns (ok, output lines with OK/FAILED/errors);
-    ok means both `: OK` lines printed."""
-    _, out = sh("python3 configure.py >/dev/null && rm -f build/GNOE78/ok && ninja 2>&1", cwd, timeout=1800)
-    keep = [l for l in out.splitlines() if re.search(r": OK|FAILED|rror", l)]
-    return sum(": OK" in l for l in keep) == 2, keep
+def build(cwd=ROOT, env=None):
+    """configure.py + ninja. Returns (ok, output lines with OK/FAILED/errors).
+    ok means configure.py and ninja both exited 0 AND both `: OK` lines
+    printed: the OK check only covers linked units, so a NonMatching unit
+    that stops compiling still prints both OKs (docs/swarm.md)."""
+    p = subprocess.run("python3 configure.py >/dev/null && rm -f build/GNOE78/ok && ninja", cwd=cwd, shell=True,
+                       env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=1800)
+    keep = [l for l in p.stdout.splitlines() if re.search(r": OK|FAILED|rror", l)]
+    if p.returncode:
+        keep.append(f"(configure.py/ninja exit {p.returncode})")
+    return p.returncode == 0 and sum(": OK" in l for l in keep) == 2, keep
 
 
 def check_link(cwd=ROOT):

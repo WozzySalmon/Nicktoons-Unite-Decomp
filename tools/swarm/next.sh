@@ -9,6 +9,7 @@ end=$((SECONDS+1500))
 pending() {
   for d in jobs/*/; do
     id=$(basename "$d")
+    case "$id" in cal_*) continue ;; esac  # model tests never land
     [ -f "$d/land.txt" ] && continue
     grep -qs "^accepted" "$d/status" && echo "$id"
   done

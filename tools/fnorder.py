@@ -9,7 +9,6 @@ row where a named original function and the compiled one differ: ProDG emits
 non-inline functions in source order, so move definitions with
 tools/reorder_defs.py until no row is marked.
 """
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -29,6 +28,8 @@ def main():
     orig = sorted((ad, n, sz) for n, sec, ad, t, sz in symbols()
                   if sec in ("vmtext", "text") and t == "function" and a <= ad < b)
     obj = ROOT / "build/GNOE78/src" / f"{unit}.o"
+    if not obj.exists():
+        sys.exit(f"{obj} not found (run ninja)")
     out = subprocess.run([str(BIN / "powerpc-eabi-nm"), "-n", "-S", str(obj)], capture_output=True, text=True).stdout
     comp = []
     for line in out.splitlines():
@@ -39,7 +40,9 @@ def main():
     for i in range(max(len(orig), len(comp))):
         o = orig[i] if i < len(orig) else (a, "-", 0)
         c = comp[i] if i < len(comp) else (base, "-", 0)
-        flag = "" if o[1] == c[1] or o[1].startswith("fn_") else " !!"
+        # an unnamed original (fn_) can't be compared by name: then only the sizes must agree
+        same = o[1] == c[1] or (o[1].startswith("fn_") and c[1] != "-" and o[2] == c[2])
+        flag = "" if same else " !!"
         print(f"{o[0] - a:#06x} {o[1][:50]:50} {o[2]:#6x} | {c[0] - base:#06x} {c[1][:50]:50} {c[2]:#6x}{flag}")
 
 

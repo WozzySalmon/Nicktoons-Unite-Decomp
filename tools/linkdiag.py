@@ -59,9 +59,15 @@ def main():
     if not set_matching(unit, True):
         sys.exit(f"{unit}: not NonMatching in configure.py")
     try:
+        built = [ROOT / "build/GNOE78/main.dol", ROOT / "build/GNOE78/vmtext.bin"]
+        for f in built:
+            f.unlink(missing_ok=True)  # so a failed link can't leave the old files to compare
         ok, out = build()
-        if not any("main.dol" in l or "vmtext" in l for l in out):
-            print("\n".join(out[-10:]))
+        if not all(f.exists() for f in built):
+            print("the build stopped before linking:\n" + "\n".join(out[-12:]))
+            return
+        if not ok:
+            print("\n".join(out[-6:]))
         report("main.dol", ROOT / "build/GNOE78/main.dol", ROOT / "orig/GNOE78/sys/main.dol", a.n)
         report("vmtext.bin", ROOT / "build/GNOE78/vmtext.bin", ROOT / "orig/GNOE78/files/vmtext.bin", a.n)
     finally:

@@ -1,172 +1,265 @@
 #!/usr/bin/env python3
 """The attempts log: who tried which function, and how it went.
 
-config/GNOE78/attempts.tsv, one line per try, appended (never rewritten):
-  function  unit  who  date  result  note
-- function: the compiled (mangled) name, as in the fncmp snapshots
-- who: claude, a swarm model id (muse-ember-1.1-free, deepseek-v4.1-flash,
-  ...), permuter, or owner
+config/GNOE78/attempts.tsv, one line per try, appended:
+  function  unit  address  who  date  result  note
+- function: the compiled (mangled) name at the time, as in the fncmp snapshots
+- address: the function's original address (hex). Rows are matched to
+  functions by address, so a later rename or unit split keeps its history.
+- who: claude, owner, permuter, or a swarm model id (muse-ember-1.1-free,
+  deepseek-v4.1-flash, ...)
 - result: matched | closer | nochange | rejected | parked
-  (parked: given up for now; the note says why and what was tried)
+  (parked: given up for now; the note says why and what was tried.
+  A later `closer` row from claude/owner, or any `matched`, unparks it.)
 
 tools/backlog.py reads it to split the remaining work into never tried /
 tried and still open / parked, and the swarm's job picker uses it as a
 ladder: a function goes to free models first, to a paid model once free
 models failed on it, and to Claude once those failed. Parked functions go
-to nobody until someone has a new idea (`attempts.py add ... closer`).
+to nobody.
 
 Usage:
-  tools/attempts.py add FUNCTION WHO RESULT [NOTE] [--unit UNIT]
-  tools/attempts.py show FUNCTION|UNIT
-  tools/attempts.py import-swarm        backfill from the swarm's job folders
+  tools/attempts.py add FUNCTION WHO RESULT [NOTE...] [--unit UNIT]
+      (--unit is needed for names many units share, like
+      __static_initialization_and_destruction_0)
+  tools/attempts.py show FUNCTION|UNIT|ADDRESS
+  tools/attempts.py import-swarm        log the swarm's finished jobs
 """
 import csv
 import datetime
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from nulib import CONFIG, ROOT, read_snapshot  # noqa: E402
+from nulib import CONFIG, ROOT, SNAPDIR, function_address, read_snapshot  # noqa: E402
 
 PATH = CONFIG / "attempts.tsv"
-FIELDS = ["function", "unit", "who", "date", "result", "note"]
+FIELDS = ["function", "unit", "address", "who", "date", "result", "note"]
 RESULTS = ("matched", "closer", "nochange", "rejected", "parked")
+HUMAN = ("claude", "owner")
 
 # Ladder tiers: the swarm picks functions whose highest failed tier is below its own.
 FREE, PAID, CLAUDE = 1, 2, 3
-PAID_MODELS = {"deepseek-v4.1-flash"}
+
+
+def model_name(who):
+    """'opencode-go/deepseek-v4.1-flash' -> 'deepseek-v4.1-flash'."""
+    return who.split("/")[-1]
+
+
+def model_kind(who):
+    """'claude' | 'free' | 'paid' | 'tool'. Free models carry a -free suffix
+    (OpenCode's naming); any other model id is paid."""
+    w = model_name(who).lower()
+    if w in HUMAN or w.startswith("claude"):
+        return "claude"
+    if w == "permuter":
+        return "tool"
+    return "free" if w.endswith("-free") else "paid"
 
 
 def tier(who):
-    if who in ("claude", "owner"):
-        return CLAUDE
-    if who == "permuter":
-        return 0
-    return PAID if who in PAID_MODELS else FREE
+    return {"claude": CLAUDE, "paid": PAID, "free": FREE, "tool": 0}[model_kind(who)]
+
+
+_hist = {}
+
+
+def history_address(function):
+    """Address a name had in symbols.txt at any point in git history (for names
+    renamed since), or None."""
+    if function not in _hist:
+        out = subprocess.run(["git", "log", "-p", "-S", f"{function} = ", "--format=", "--",
+                              "config/GNOE78/symbols.txt"], cwd=ROOT, capture_output=True, text=True).stdout
+        m = re.search(r"^[-+]" + re.escape(function) + r" = \.\w+:0x([0-9A-Fa-f]+);", out, re.M)
+        _hist[function] = int(m.group(1), 16) if m else None
+    return _hist[function]
+
+
+def key(unit, function, address=None):
+    """The key rows are matched on: the original address, or unit:name when it is unknown."""
+    if address is None:
+        address = function_address(unit, function)
+    if address is None and not re.match(r"^(__static_initialization|__tcf_|_GLOBAL_\.)", function):
+        address = history_address(function)
+    return f"{address:08X}" if address is not None else f"{unit}:{function}"
+
+
+def row_key(r):
+    if r.get("address"):
+        return r["address"].upper()
+    return key(r["unit"], r["function"])
 
 
 def load():
     if not PATH.exists():
         return []
     with open(PATH, newline="") as f:
-        rows = list(csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t"))
-    return rows
+        return list(csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t"))
+
+
+def write_all(rows):
+    """Rewrite the whole log (used only to migrate its format)."""
+    tmp = PATH.with_suffix(".tmp")
+    with open(tmp, "w", newline="") as f:
+        f.write("# The attempts log: see tools/attempts.py. Append only.\n")
+        w = csv.DictWriter(f, FIELDS, delimiter="\t", lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: clean(r.get(k, "")) for k in FIELDS})
+    os.replace(tmp, PATH)
+
+
+def clean(v):
+    return str(v).replace("\t", " ").replace("\n", " ")
 
 
 def append(rows):
-    new = not PATH.exists()
+    if not PATH.exists():
+        write_all([])
     with open(PATH, "a", newline="") as f:
-        if new:
-            f.write("# The attempts log: see tools/attempts.py. Append only.\n")
-            f.write("\t".join(FIELDS) + "\n")
-        w = csv.DictWriter(f, FIELDS, delimiter="\t", lineterminator="\n")
+        w = csv.DictWriter(f, FIELDS, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         for r in rows:
-            w.writerow({k: str(r.get(k, "")).replace("\t", " ").replace("\n", " ") for k in FIELDS})
-
-
-LOCAL_NAME = re.compile(r"^(__static_initialization_and_destruction_\d+|__tcf_\d+|_GLOBAL_\.)")
-
-
-def key(unit, function):
-    """The summary's key: the function's name, or (unit, name) for the per-unit
-    compiler-generated names every unit has (static initializers, _GLOBAL_.I/.D)."""
-    return (unit, function) if LOCAL_NAME.match(function) else function
+            r = dict(r)
+            if not r.get("address"):
+                k = key(r.get("unit", ""), r["function"])
+                r["address"] = k if re.fullmatch(r"[0-9A-F]{8}", k) else ""
+            w.writerow({k: clean(r.get(k, "")) for k in FIELDS})
 
 
 def summary(rows=None):
-    """{key(unit, function): {"tried": set of who, "best": best result, "failed_tier": int,
-    "parked": note or None, "last": row}} for every function in the log."""
+    """{key: {"tried": set of who, "best": best result, "failed_tier": int,
+    "parked": note or None, "matched_by": who of the first match, "matched_date",
+    "last": row}} for every function in the log."""
     order = {"matched": 4, "closer": 3, "parked": 2, "nochange": 1, "rejected": 0}
     out = {}
     for r in rows if rows is not None else load():
-        s = out.setdefault(key(r["unit"], r["function"]), {"tried": set(), "best": None, "failed_tier": 0,
-                                           "parked": None, "last": r, "unit": r["unit"]})
-        s["tried"].add(r["who"])
+        s = out.setdefault(row_key(r), {"tried": set(), "best": None, "failed_tier": 0, "parked": None,
+                                         "matched_by": None, "matched_date": None, "last": r, "unit": r["unit"]})
+        s["tried"].add(model_name(r["who"]))
         s["last"] = r
         if s["best"] is None or order.get(r["result"], 0) > order.get(s["best"], 0):
             s["best"] = r["result"]
         if r["result"] == "parked":
             s["parked"] = r["note"] or "parked"
-        elif r["result"] == "closer" and r["who"] in ("claude", "owner"):
-            s["parked"] = None  # someone picked it up again
+        elif r["result"] == "matched" or (r["result"] == "closer" and model_kind(r["who"]) == "claude"):
+            s["parked"] = None  # matched, or someone picked it up again
+        if r["result"] == "matched" and s["matched_by"] is None:
+            s["matched_by"], s["matched_date"] = model_name(r["who"]), r["date"]
         if r["result"] in ("nochange", "rejected", "closer", "parked"):
             s["failed_tier"] = max(s["failed_tier"], tier(r["who"]))
     return out
 
 
 def unit_of(function):
-    for p in (ROOT / "build/GNOE78/fncmp").glob("*.txt"):
-        if function in p.read_text():
-            unit = p.stem.replace("_", "/", 1)
-            if function in read_snapshot(unit):
-                return unit
-    return ""
+    """The unit whose snapshot lists `function`, when exactly one does."""
+    found = [p.stem.replace("_", "/", 1) for p in SNAPDIR.glob("*.txt")
+             if function in p.read_text() and function in read_snapshot(p.stem.replace("_", "/", 1))]
+    return found[0] if len(found) == 1 else ""
 
 
 def cmd_add(args):
     unit = ""
     if "--unit" in args:
         i = args.index("--unit")
+        if i + 1 >= len(args):
+            sys.exit("--unit needs a unit name")
         unit = args[i + 1]
         del args[i:i + 2]
     if len(args) < 3 or args[2] not in RESULTS:
         sys.exit(__doc__)
     fn, who, result = args[:3]
-    note = " ".join(args[3:])
-    append([{"function": fn, "unit": unit or unit_of(fn), "who": who,
-             "date": datetime.date.today().isoformat(), "result": result, "note": note}])
+    unit = unit or unit_of(fn)
+    if not unit:
+        sys.exit(f"{fn}: no unique unit found; pass --unit UNIT")
+    append([{"function": fn, "unit": unit, "who": who, "date": datetime.date.today().isoformat(),
+             "result": result, "note": " ".join(args[3:])}])
 
 
 def cmd_show(args):
-    key = args[0]
+    k = args[0]
     for r in load():
-        if r["function"] == key or r["unit"] == key:
-            print("\t".join(r[k] for k in FIELDS))
+        if k in (r["function"], r["unit"], r.get("address", "")):
+            print("\t".join(r.get(f, "") for f in FIELDS))
 
 
-def cmd_import_swarm():
-    data = Path(os.environ.get("NU_SWARM_DATA", "/root/projects/nu-swarm/fn"))
+def patch_symbols(patch_text):
+    """{name: address} of every symbols.txt line a patch removes or adds (old and new names)."""
+    out = {}
+    for m in re.finditer(r"^[-+](\S+) = \.\w+:0x([0-9A-Fa-f]+);.*type:function", patch_text, re.M):
+        out[m.group(1)] = int(m.group(2), 16)
+    return out
+
+
+def swarm_rows(data, have):
+    """Rows for every finished swarm job in `data` not logged yet."""
     jobs = {}
     for q in sorted(data.glob("queue*.jsonl")):
         for line in open(q):
             j = json.loads(line)
             jobs[j["id"]] = j
-    have = {(r["function"], r["note"].split(" ")[0], r["result"]) for r in load()}
     rows = []
     for jid, job in sorted(jobs.items()):
         d = data / "jobs" / jid
         st = d / "status"
-        if not st.exists():
-            continue
-        status = st.read_text().split()
+        if job.get("calibration") or not st.exists():
+            continue  # model tests (calibrate.py) are not real attempts
+        status_text = st.read_text().strip()
+        status = status_text.split()
         if not status or status[0] not in ("accepted", "nochange", "rejected"):
             continue
         acct = d / "account"
-        who = acct.read_text().split()[0].split("/")[-1] if acct.exists() else "muse-ember-1.1-free"
+        who = model_name(acct.read_text().split()[0]) if acct.exists() else "muse-ember-1.1-free"
         date = datetime.date.fromtimestamp(st.stat().st_mtime).isoformat()
+        unit = job["unit"]
         out = data / "out" / f"{jid}.json"
-        gained = set(json.loads(out.read_text())["gained"]) if out.exists() and status[0] == "accepted" else set()
+        patch = data / "out" / f"{jid}.patch"
+        renamed = patch_symbols(patch.read_text(errors="replace")) if patch.exists() else {}
+        gained = json.loads(out.read_text())["gained"] if out.exists() and status[0] == "accepted" else []
         land = (d / "land.txt").read_text().strip() if (d / "land.txt").exists() else ""
-        gate = st.read_text().strip()
-        if job.get("calibration"):
-            continue  # model tests (tools/swarm/calibrate.py) are not real attempts
-        for f in job["functions"]:
-            name = f["name"]
-            if name in gained and land.startswith("landed"):
+
+        def addr(name):
+            a = function_address(unit, name)
+            return a if a is not None else renamed.get(name)
+
+        gained_addr = {}
+        for g in gained:
+            gained_addr[key(unit, g, addr(g))] = g
+        new = []
+        for k, g in gained_addr.items():
+            if land.startswith("landed"):
                 result, note = "matched", land
-            elif name in gained:
-                result, note = ("rejected", land) if land else ("closer", "accepted, not landed")
-            elif status[0] == "rejected":
-                result, note = "rejected", gate.split(";")[-1].strip()
+            elif land:
+                result, note = "rejected", land
+            else:
+                result, note = "closer", "accepted, not landed yet"
+            new.append((g, k, result, note))
+        for f in job["functions"]:
+            k = key(unit, f["name"], addr(f["name"]))
+            if k in gained_addr:
+                continue
+            if status[0] == "rejected":
+                result, note = "rejected", status_text.split(";")[-1].strip()
             else:
                 result, note = "nochange", ""
-            if (name, f"job:{jid}", result) in have:
+            new.append((f["name"], k, result, note))
+        for name, k, result, note in new:
+            if (k, f"job:{jid}", result) in have:
                 continue
-            rows.append({"function": name, "unit": job["unit"], "who": who, "date": date,
-                         "result": result, "note": f"job:{jid} {note}".strip()})
+            have.add((k, f"job:{jid}", result))
+            rows.append({"function": name, "unit": unit, "address": k if re.fullmatch(r"[0-9A-F]{8}", k) else "",
+                         "who": who, "date": date, "result": result, "note": f"job:{jid} {note}".strip()})
+    return rows
+
+
+def cmd_import_swarm():
+    data = Path(os.environ.get("NU_SWARM_DATA", "/root/projects/nu-swarm/fn"))
+    have = {(row_key(r), r["note"].split(" ")[0], r["result"]) for r in load()}
+    rows = swarm_rows(data, have)
     append(rows)
     print(f"attempts: {len(rows)} rows imported from {data}")
 

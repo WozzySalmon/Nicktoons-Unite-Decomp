@@ -2,9 +2,10 @@
 """Progress over time, for the dashboard's trend charts.
 
 Usage:
-  tools/progress_history.py record            add the current build (HEAD)
+  tools/progress_history.py record            add the current build (HEAD), if
+                                              it is a clean build of main
   tools/progress_history.py backfill [-j N]   build each day's last commit
-                                              that has no entry yet
+                                              that has no entry yet (N ninja jobs)
 
 History: $NU_DASHBOARD_DIR/history.jsonl (default /root/projects/nu-dashboard),
 one JSON line per commit: date (Pacific), commit, and the in-scope measures
@@ -16,12 +17,16 @@ copies main's build tools and links orig/, builds with ninja (one commit at a
 time, nice 19) and records it. A commit whose build fails is recorded with
 "error" so it isn't tried again.
 """
+import contextlib
+import datetime
+import fcntl
 import json
 import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nulib import ROOT  # noqa: E402
@@ -32,8 +37,9 @@ OUT_OF_SCOPE = {"game/Unk7F2465C0", "game/Unk7F25E5D8"}
 TZ = "America/Los_Angeles"
 
 
-def measures(report_path):
-    r = json.load(open(report_path))
+def measures(report):
+    """In-scope totals and per-category totals of an objdiff report (a path or the loaded dict)."""
+    r = report if isinstance(report, dict) else json.load(open(report))
     tot = {"code": 0, "matched_code": 0, "complete_code": 0, "functions": 0, "matched_functions": 0,
            "units": 0, "complete_units": 0, "data": 0, "matched_data": 0}
     cats = {}
@@ -58,6 +64,37 @@ def measures(report_path):
     return tot, cats
 
 
+@contextlib.contextmanager
+def locked():
+    """Hold the history lock (record, backfill and the dashboard all read-modify-write it)."""
+    DIR.mkdir(parents=True, exist_ok=True)
+    with open(DIR / "history.lock", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def clean_build_of_head(cwd=ROOT):
+    """None if build/GNOE78/report.json is a build of HEAD on main with no local
+    changes, else the reason it isn't. The report must also be newer than every
+    tracked file under src/, include/, config/ and configure.py: a tool that
+    builds a temporary change and then puts the files back (trylink.py,
+    linkdiag.py) leaves a clean tree with the temporary build's report."""
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True).stdout
+    if git("rev-parse", "--abbrev-ref", "HEAD").strip() != "main":
+        return "not on main"
+    if git("status", "--porcelain", "-uall", "--", "src", "include", "config", "configure.py").strip():
+        return "local changes"
+    rep = Path(cwd) / "build/GNOE78/report.json"
+    if not rep.exists():
+        return "no report"
+    t = rep.stat().st_mtime
+    for f in git("ls-files", "src", "include", "config", "configure.py").split("\n"):
+        if f and (Path(cwd) / f).exists() and (Path(cwd) / f).stat().st_mtime > t:
+            return f"{f} is newer than the build"
+    return None
+
+
 def load():
     if not HIST.exists():
         return []
@@ -76,9 +113,11 @@ def commit_info(rev, cwd=ROOT):
     out = subprocess.run(["git", "show", "-s", "--format=%H %ct %s", rev], cwd=cwd, capture_output=True,
                          text=True, env=dict(os.environ, TZ=TZ)).stdout.strip()
     h, t, subject = out.split(" ", 2)
-    date = subprocess.run(["date", "-d", f"@{t}", "+%Y-%m-%d"], capture_output=True, text=True,
-                          env=dict(os.environ, TZ=TZ)).stdout.strip()
-    return h, int(t), date, subject
+    return h, int(t), day_of(int(t)), subject
+
+
+def day_of(t):
+    return datetime.datetime.fromtimestamp(t, ZoneInfo(TZ)).date().isoformat()
 
 
 def add(entries, rev, report_path, error=None, cwd=ROOT):
@@ -92,14 +131,29 @@ def add(entries, rev, report_path, error=None, cwd=ROOT):
     entries.append(e)
 
 
+def record(report=None):
+    """Add HEAD's build to the history if it is a clean build of main. Returns the reason if not."""
+    why = clean_build_of_head()
+    if why:
+        return why
+    with locked():
+        entries = load()
+        add(entries, "HEAD", report if report is not None else ROOT / "build/GNOE78/report.json")
+        save(entries)
+    return None
+
+
 def cmd_record():
-    entries = load()
-    add(entries, "HEAD", ROOT / "build/GNOE78/report.json")
-    save(entries)
+    why = record()
+    print("recorded" if not why else f"not recorded: {why}")
 
 
 def setup_worktree(wt):
     if wt.exists():
+        # refresh the copied tools (dtk may have been rebuilt in main since)
+        for d in ("binutils", "tools", "compilers"):
+            shutil.rmtree(wt / "build" / d, ignore_errors=True)
+            subprocess.run(["cp", "-a", str(ROOT / "build" / d), str(wt / "build" / d)], check=True)
         return
     subprocess.run(["git", "worktree", "add", "-q", "--detach", str(wt), "HEAD"], cwd=ROOT, check=True)
     for f in ("main_vm.dol", "disc", "files", "sys"):
@@ -110,19 +164,15 @@ def setup_worktree(wt):
         subprocess.run(["cp", "-a", str(ROOT / "build" / d), str(wt / "build" / d)], check=True)
 
 
-def cmd_backfill():
-    entries = load()
-    done = {e["commit"] for e in entries}
+def cmd_backfill(jobs=None):
+    done = {e["commit"] for e in load()}
     log = subprocess.run(["git", "log", "--first-parent", "--format=%H %ct", "main"], cwd=ROOT,
                          capture_output=True, text=True).stdout.split("\n")
     last_of_day = {}
     for line in log:
-        if not line:
-            continue
-        h, t = line.split()
-        day = subprocess.run(["date", "-d", f"@{t}", "+%Y-%m-%d"], capture_output=True, text=True,
-                             env=dict(os.environ, TZ=TZ)).stdout.strip()
-        last_of_day.setdefault(day, h)  # git log is newest first
+        if line:
+            h, t = line.split()
+            last_of_day.setdefault(day_of(int(t)), h)  # git log is newest first
     todo = [(d, h) for d, h in sorted(last_of_day.items()) if h not in done]
     print(f"backfill: {len(todo)} days to build", flush=True)
     wt = DIR / "wt"
@@ -131,28 +181,35 @@ def cmd_backfill():
     tmpd = DIR / "tmp"
     tmpd.mkdir(exist_ok=True)
     env = dict(os.environ, TMP=str(tmpd), TEMP=str(tmpd), TMPDIR=str(tmpd))
+    jflag = f" -j {jobs}" if jobs else ""
     for day, h in todo:
         subprocess.run(["git", "checkout", "-q", "-f", h], cwd=wt, check=True)
         subprocess.run(["git", "clean", "-fdq", "--", "src", "include", "config", "tools"], cwd=wt)
         shutil.rmtree(wt / "build/GNOE78", ignore_errors=True)
         for f in ("build.ninja", ".ninja_log", ".ninja_deps"):
             (wt / f).unlink(missing_ok=True)
-        r = subprocess.run("nice -n 19 python3 configure.py >/dev/null 2>&1 && nice -n 19 ninja >build/backfill.log 2>&1",
+        r = subprocess.run(f"nice -n 19 python3 configure.py >/dev/null 2>&1 && nice -n 19 ninja{jflag} >build/backfill.log 2>&1",
                            shell=True, cwd=wt, env=env)
         rep = wt / "build/GNOE78/report.json"
-        if rep.exists():
-            add(entries, h, rep, cwd=wt)
-            print(f"{day} {h[:9]}: {entries[-1]['total']['matched_code']} matched bytes", flush=True)
-        else:
-            add(entries, h, None, error=f"build failed (exit {r.returncode})", cwd=wt)
-            print(f"{day} {h[:9]}: build failed", flush=True)
-        save(entries)
+        with locked():
+            entries = load()
+            if r.returncode == 0 and rep.exists():
+                add(entries, h, rep, cwd=wt)
+                print(f"{day} {h[:9]}: {entries[-1]['total']['matched_code']} matched bytes", flush=True)
+            else:
+                add(entries, h, None, error=f"build failed (exit {r.returncode})", cwd=wt)
+                print(f"{day} {h[:9]}: build failed (see {wt}/build/backfill.log)", flush=True)
+            save(entries)
 
 
 def main():
     if len(sys.argv) < 2 or sys.argv[1] not in ("record", "backfill"):
         sys.exit(__doc__)
-    {"record": cmd_record, "backfill": cmd_backfill}[sys.argv[1]]()
+    if sys.argv[1] == "record":
+        cmd_record()
+    else:
+        jobs = int(sys.argv[sys.argv.index("-j") + 1]) if "-j" in sys.argv else None
+        cmd_backfill(jobs)
 
 
 if __name__ == "__main__":

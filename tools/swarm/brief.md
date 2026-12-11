@@ -21,6 +21,7 @@ its callers. Work on them in the order given (small first).
 
 - Edit only `src/{UNIT}.cpp`, headers in `include/`, and
   `config/GNOE78/symbols.txt` (renames only, via `tools/rename.py OLD NEW`).
+  You may also add notes about what you found to `docs/unit_notes.md`.
   Don't edit other src/ files, configure.py, splits.txt, or anything else.
 - Header changes must be additive: a new method, a new member where there is
   padding or an unknown byte array, a new class, a missing `__asm__` label.

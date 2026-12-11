@@ -7,7 +7,7 @@ slot's base commit) and fn/out/JOBID.json (gained functions).
 
 Checks, in order:
 1. Paths: only src/UNIT.cpp, include/, config/GNOE78/symbols.txt and
-   docs/{unit_notes,prodg_notes}.md. Other paths are reverted (noted).
+   docs/unit_notes.md. Other paths are reverted (noted).
 2. Hack scan of added lines (volatile, register pins, asm other than
    `__asm__("label")`, pragma, noinline, goto, do-while(0), VARIANT blocks).
 3. Build: both OKs; tools/check_link.py.
@@ -23,12 +23,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA as F  # noqa: E402
+from nulib import build  # noqa: E402
 WT = Path(sys.argv[1])
 JID = sys.argv[2]
 D = F / 'jobs' / JID
-job = next(json.loads(l) for q in sorted(F.glob('queue*.jsonl')) for l in open(q) if json.loads(l)['id'] == JID)
+job = json.loads((D / 'job.json').read_text())  # saved by fnswarm.py when the job started
 UNIT = job['unit']
-ALLOWED = {f'src/{UNIT}.cpp', 'config/GNOE78/symbols.txt', 'docs/unit_notes.md', 'docs/prodg_notes.md'}
+ALLOWED = {f'src/{UNIT}.cpp', 'config/GNOE78/symbols.txt', 'docs/unit_notes.md'}
 
 
 def sh(cmd, **kw):
@@ -94,9 +95,10 @@ _, diff = sh(['git', 'diff', '--cached', '-U0', base, '--'] + [p for p in code_p
 HACKS = [
     (r'\bvolatile\b', 'volatile'),
     (r'\bregister\b', 'register'),
-    (r'\basm\s*(volatile\s*)?\(|__asm__\s*(volatile\s*)?\(\s*"[^"]*\s[^"]*"', 'inline asm'),
+    # inline asm; the allowed `DECLARATION __asm__("label")` is removed before the scan
+    (r'\b(asm|__asm|__asm__)\b', 'inline asm'),
     (r'#\s*pragma', 'pragma'),
-    (r'noinline|__attribute__', 'attribute'),
+    (r'noinline|__attribute__|__attribute\b', 'attribute'),
     (r'\bgoto\b', 'goto'),
     (r'while\s*\(\s*0\s*\)', 'do-while(0)'),
     (r'\bVARIANT\b', 'leftover VARIANT block'),
@@ -104,7 +106,12 @@ HACKS = [
 hits = []
 for l in diff.splitlines():
     if l.startswith('+') and not l.startswith('+++'):
-        code = re.sub(r'//.*', '', l)  # words in comments don't count
+        # words in comments and strings don't count (asm labels are checked before strings go)
+        code = re.sub(r'/\*.*?\*/', ' ', l[1:])
+        code = re.sub(r'//.*', '', code)
+        # a declaration's symbol name: `...) __asm__("fn_7F0115C4")` or `*ms_p __asm__("lbl_...")`
+        code = re.sub(r'([\w)\]])\s+__asm__\s*\(\s*"[A-Za-z_][\w.$]*"\s*\)', r'\1', code)
+        code = re.sub(r'"(\\.|[^"\\])*"', '""', code)
         for pat, what in HACKS:
             if re.search(pat, code):
                 hits.append(f'{what}: {l[1:].strip()[:100]}')
@@ -112,10 +119,10 @@ if hits:
     print('\n'.join(hits))
     verdict('rejected hack: ' + hits[0])
 
-rc, out = sh("python3 configure.py >/dev/null && rm -f build/GNOE78/ok && ninja 2>&1 | grep -E ': OK|FAILED|rror' | head -20", timeout=900)
-if out.count(': OK') != 2:
-    print(out[-1500:])
-    verdict('rejected build not OK')
+ok, out = build(WT)
+if not ok:
+    print('\n'.join(out[-20:]))
+    verdict('rejected build not OK (or ninja failed)')
 rc, out = sh(['python3', 'tools/check_link.py'])
 if rc:
     print(out[-1500:])
@@ -128,13 +135,28 @@ if rc:
 _, after = sh(['python3', 'tools/fncmp.py', f'src/{UNIT}.cpp', '--all', '-q'])
 (D / 'allq_after.txt').write_text(after)
 b, a = statuses((D / 'allq_base.txt').read_text()), statuses(after)
-lost = [n for n, (s, _) in b.items() if s == 'VERIFIED' and a.get(n, ('gone',))[0] != 'VERIFIED']
-gained = [n for n, (s, _) in a.items() if s == 'VERIFIED' and b.get(n, ('new',))[0] != 'VERIFIED']
-# a renamed function shows as lost under the old name and gained under the new one
-lost_real = [n for n in lost if n not in a]
-lost = [n for n in lost if n in a]
-if len(lost_real) > len(gained):
-    lost += lost_real
+# compare by original address, so a rename isn't a loss plus a gain: the base
+# names resolve through the base commit's symbols.txt, the new ones through the slot's
+SYM_FN = re.compile(r'^(\S+) = \.\w+:0x([0-9A-Fa-f]+);.*type:function', re.M)
+_, base_syms = sh(['git', 'show', f'{base}:config/GNOE78/symbols.txt'])
+base_addr = {m.group(1): int(m.group(2), 16) for m in SYM_FN.finditer(base_syms)}
+now_addr = {m.group(1): int(m.group(2), 16)
+            for m in SYM_FN.finditer((WT / 'config/GNOE78/symbols.txt').read_text())}
+
+
+def addr_of(name, table):
+    if name.startswith(('__static_initialization', '__tcf_', '_GLOBAL_.')):
+        return ('local', name)  # one per unit: the name is the identity
+    a = table.get(name)
+    if a is None and re.fullmatch(r'fn_[0-9A-F]{8}', name):
+        a = int(name[3:], 16)
+    return a if a is not None else ('name', name)
+
+
+b_by = {addr_of(n, base_addr): s for n, (s, _) in b.items()}
+a_by = {addr_of(n, now_addr): (n, s) for n, (s, _) in a.items()}
+lost = [str(k) for k, s in b_by.items() if s == 'VERIFIED' and a_by.get(k, (None, 'gone'))[1] != 'VERIFIED']
+gained = [n for k, (n, s) in a_by.items() if s == 'VERIFIED' and b_by.get(k) != 'VERIFIED']
 if lost:
     verdict('rejected unit lost VERIFIED: ' + ' '.join(lost[:5]))
 
@@ -168,6 +190,8 @@ if headers:
         for h, data in saved.items():
             if data is not None:
                 (WT / h).write_bytes(data)
+            else:
+                (WT / h).unlink(missing_ok=True)  # the agent deleted it
         stage()
     with ThreadPoolExecutor(8) as ex:
         after_u = dict(zip(sorted(users), ex.map(allq, sorted(users))))
