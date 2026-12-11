@@ -21017,3 +21017,12 @@ Not fixed:
   the inline still pools 0.0f and 1.0f right after 0.05f, as the original
   does, and the code is the same as with `GetFloat()`. `GetFloatMinMax(0.0f,
   1.0f)` also fixes the pool but changes the code.
+
+## game/AParticleEmitter (.rodata counted)
+
+- `.rodata` 0x800A7078-0x800A7258. `TRenderName.h` and `TTextureFactory.h`
+  after `<new>` (the original has `""` before the "[ERROR]" message, then
+  the two HAL names); functions in the original order (destructor and Unk5
+  before Unk3); stand-ins for an unread 1.0f before `Unk7F233E44` and an
+  unread -1.0f, 0.0f after it. With those the vtables land 8-aligned at
+  +0x120 as in the original.

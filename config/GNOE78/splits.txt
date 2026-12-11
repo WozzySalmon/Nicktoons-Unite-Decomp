@@ -4191,6 +4191,7 @@ game/AParticleEmitter.cpp:
 	.vmtext     start:0x7F231408 end:0x7F234504
 	.ctors      start:0x7F315074 end:0x7F315078
 	.dtors      start:0x7F315920 end:0x7F315924
+	.rodata     start:0x800A7078 end:0x800A7258
 
 game/AParticleEmitterMesh.cpp:
 	.vmtext     start:0x7F234504 end:0x7F235448

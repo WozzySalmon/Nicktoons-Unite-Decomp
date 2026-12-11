@@ -2,6 +2,8 @@
 // type's affector vector and list. No Toshi decomp has these classes; the
 // functions without a known name keep their addresses' names.
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleEmitterType.h"
 #include "game/AParticleEmitStrategy.h"
@@ -26,29 +28,53 @@
 
 // Pooled strings (a TPString8Initialiser table fills them in).
 extern TPString8 g_strClassName __asm__("lbl_80196BF4");
+
 extern TPString8 g_strMaterialName __asm__("lbl_80196CCC");
+
 extern TPString8 g_strModel __asm__("lbl_80196CF4");
+
 extern TPString8 g_strCanBeCulled __asm__("lbl_80196BE8");
+
 extern TPString8 g_strEmitStartTime __asm__("lbl_80196C3C");
+
 extern TPString8 g_strEmitEndTime __asm__("lbl_80196C30");
+
 extern TPString8 g_strEmitRate __asm__("lbl_80196C38");
+
 extern TPString8 g_strEmitStrategy __asm__("lbl_80196C40");
+
 extern TPString8 g_strAnimateUVs __asm__("lbl_80196BB4");
+
 extern TPString8 g_strLoopUVs __asm__("lbl_80196CC4");
+
 extern TPString8 g_strUVFramesPerSecond __asm__("lbl_80196DE0");
+
 extern TPString8 g_strNumToPreEmit __asm__("lbl_80196D0C");
+
 extern TPString8 g_strParticleLifeTime __asm__("lbl_80196D2C");
+
 extern TPString8 g_strParticleInitSpeed __asm__("lbl_80196D28");
+
 extern TPString8 g_strParticleInitAngle __asm__("lbl_80196D1C");
+
 extern TPString8 g_strParticleInitAngularSpeed __asm__("lbl_80196D20");
+
 extern TPString8 g_strParticleInitColour __asm__("lbl_80196D24");
+
 extern TPString8 g_strParticleSize __asm__("lbl_80196D34");
+
 extern TPString8 g_strAffector __asm__("lbl_80196B98");
+
 extern TPString8 g_strUV __asm__("lbl_80196DDC");
+
 extern TPString8 g_strSyncToEmitterPos __asm__("lbl_80196DA0");
+
 extern TPString8 g_strMaxEmitCount __asm__("lbl_80196CDC");
+
 extern TPString8 g_strBillboard __asm__("lbl_80196BC4");
+
 extern TPString8 g_strDisableAmbientEffect __asm__("lbl_80196C20");
+
 extern TPString8 g_strAxis __asm__("lbl_80196BBC");
 
 // The shortest particle life (a frame at 30 frames a second); the variable
@@ -58,14 +84,42 @@ extern TFLOAT g_fMinParticleLifeTime __asm__("lbl_80195EF0");
 // The scales of the initial colour's red, green, blue and alpha (all 1.0f;
 // defined at the end of the file so they are loaded from .sdata2).
 extern const TFLOAT lbl_801984AC;
+
 extern const TFLOAT lbl_801984B0;
+
 extern const TFLOAT lbl_801984B4;
+
 extern const TFLOAT lbl_801984B8;
+
 // 2 pi (in another unit's .sdata2).
 extern const TFLOAT lbl_801984D0;
 
 TDEFINE_CLASS_NORUNTIME(AParticleEmitter, TObject, 0x10000, 1);
+
 TDEFINE_CLASS(AParticleEmitterType, TObject, 0x10000, 16);
+
+static inline TUINT32 TintColour(TUINT32 a_uiColour, TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
+{
+    TINT iR = (TINT)((TFLOAT)(TINT)(a_uiColour >> 24) * a_fR);
+    TINT iG = (TINT)((TFLOAT)(TINT)((a_uiColour >> 16) & 0xFF) * a_fG);
+    TINT iB = (TINT)((TFLOAT)(TINT)((a_uiColour >> 8) & 0xFF) * a_fB);
+    return ((TUINT32)iR << 24) | ((TUINT32)iG << 16) | ((TUINT32)iB << 8) | (a_uiColour & 0xFF);
+}
+
+TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+
+void Unk7F221C08(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle);
+
+void Unk7F221E00(TUINT a_iMode, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD, TFLOAT a_fT)
+    __asm__("fn_7F221E00");
+
+const TFLOAT lbl_801984AC = 1.0f;
+
+const TFLOAT lbl_801984B0 = 1.0f;
+
+const TFLOAT lbl_801984B4 = 1.0f;
+
+const TFLOAT lbl_801984B8 = 1.0f;
 
 AParticleEmitterType::AParticleEmitterType()
     : m_iUnk10(0), m_iUnkA8(0), m_pUnkAC(TNULL), m_iUnkB0(-1), m_fUnkD8(30.0f)
@@ -303,14 +357,6 @@ void AParticleEmitterType::Unk7F231638(const PProperties *a_pProperties)
     }
 }
 
-static inline TUINT32 TintColour(TUINT32 a_uiColour, TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
-{
-    TINT iR = (TINT)((TFLOAT)(TINT)(a_uiColour >> 24) * a_fR);
-    TINT iG = (TINT)((TFLOAT)(TINT)((a_uiColour >> 16) & 0xFF) * a_fG);
-    TINT iB = (TINT)((TFLOAT)(TINT)((a_uiColour >> 8) & 0xFF) * a_fB);
-    return ((TUINT32)iR << 24) | ((TUINT32)iG << 16) | ((TUINT32)iB << 8) | (a_uiColour & 0xFF);
-}
-
 void AParticleEmitterType::Unk7F232300(TUINT32 a_uiColour)
 {
     if (m_uiUnkDC & 0x20)
@@ -366,6 +412,14 @@ AParticleEmitter::AParticleEmitter()
 {
 }
 
+AParticleEmitter::~AParticleEmitter()
+{
+    while (!m_oParticleList.IsEmpty()) {
+        AParticle *pParticle = m_oParticleList.RemoveHead();
+        TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
+    }
+}
+
 // Picks the emit interval from the type's "EmitRate" range and takes the
 // system's direction as the emitter's velocity.
 void AParticleEmitter::Unk3()
@@ -377,6 +431,15 @@ void AParticleEmitter::Unk3()
     else
         m_pUnkC->m_fUnk80 = 1.0f / fMin;
     m_pUnkC->m_vUnk90 = m_pUnkC->m_pUnk0->m_vDirection;
+}
+
+// Gives every particle back to the particle manager.
+void AParticleEmitter::Unk5()
+{
+    while (!m_oParticleList.IsEmpty()) {
+        AParticle *pParticle = m_oParticleList.RemoveHead();
+        TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
+    }
 }
 
 void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
@@ -512,11 +575,6 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
 
     m_pUnkC->m_vUnkB0.Divide(TFLOAT(m_pUnkC->m_iUnkC0));
 }
-
-TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
-void Unk7F221C08(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle);
-void Unk7F221E00(TUINT a_iMode, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD, TFLOAT a_fT)
-    __asm__("fn_7F221E00");
 
 // Slot 9: culls the emitter by the sphere around its particles, then writes
 // the live particles into quad batches: colour, the UV rectangle (the type's
@@ -670,21 +728,16 @@ TINT AParticleEmitter::Unk7F233B20(const TVector4 *a_pCentre, TFLOAT a_fRadius)
     return 1;
 }
 
-// Gives every particle back to the particle manager.
-void AParticleEmitter::Unk5()
+TBOOL AParticleEmitter::Unk7F233B68()
 {
-    while (!m_oParticleList.IsEmpty()) {
-        AParticle *pParticle = m_oParticleList.RemoveHead();
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
-    }
-}
+    if (m_pUnkC->m_iUnk84 == 1 || (m_pUnkC->m_iUnk88 == 1 && m_pUnkC->m_iUnkC0 == 0))
+        return TTRUE;
 
-AParticleEmitter::~AParticleEmitter()
-{
-    while (!m_oParticleList.IsEmpty()) {
-        AParticle *pParticle = m_oParticleList.RemoveHead();
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
-    }
+    if (m_pUnkC->m_pUnk4->m_fUnk18 != -1.0f && m_pUnkC->m_iUnkC0 == 0 &&
+        m_pUnkC->m_fUnk78 > m_pUnkC->m_pUnk4->m_fUnk18)
+        return TTRUE;
+
+    return TFALSE;
 }
 
 void AParticleEmitter::Unk7F233BD8(AParticleSystemCreateData *a_pData)
@@ -707,18 +760,6 @@ void AParticleEmitter::Unk7F233BD8(AParticleSystemCreateData *a_pData)
     for (TINT i = 0; i < 2; i++)
         m_pUnkC->m_afUnk70[i] = -1.0f;
     m_pUnkC->m_iUnkA0 = 0;
-}
-
-TBOOL AParticleEmitter::Unk7F233B68()
-{
-    if (m_pUnkC->m_iUnk84 == 1 || (m_pUnkC->m_iUnk88 == 1 && m_pUnkC->m_iUnkC0 == 0))
-        return TTRUE;
-
-    if (m_pUnkC->m_pUnk4->m_fUnk18 != -1.0f && m_pUnkC->m_iUnkC0 == 0 &&
-        m_pUnkC->m_fUnk78 > m_pUnkC->m_pUnk4->m_fUnk18)
-        return TTRUE;
-
-    return TFALSE;
 }
 
 AParticle *AParticleEmitter::Unk7F233D80()
@@ -749,6 +790,9 @@ TINT AParticleEmitter::Unk7F233E38()
     return m_pUnkC->m_iUnkC4;
 }
 
+// Unread constants of functions the linker removed (see the .rodata pool).
+static TSTRIPPED TFLOAT AParticleEmitter_StrippedConstant1() { return 1.0f; }
+
 AParticle *AParticleEmitter::Unk7F233E44()
 {
     AParticle *pParticle = TUnk7F21D4E8::ms_pSingleton->Unk7F21FC34();
@@ -772,6 +816,8 @@ AParticle *AParticleEmitter::Unk7F233E44()
     m_oParticleList.InsertTail(pParticle);
     return pParticle;
 }
+
+static TSTRIPPED TFLOAT AParticleEmitter_StrippedConstants(TBOOL a_bUnk) { return a_bUnk ? -1.0f : 0.0f; }
 
 TBOOL AParticleEmitter::Unk7F233F84()
 {
@@ -822,8 +868,3 @@ void AParticleEmitter::Unk7F233FCC()
         pMatrix->AsBasisVector4(BASISVECTOR_FORWARD) = vToCamera;
     }
 }
-
-const TFLOAT lbl_801984AC = 1.0f;
-const TFLOAT lbl_801984B0 = 1.0f;
-const TFLOAT lbl_801984B4 = 1.0f;
-const TFLOAT lbl_801984B8 = 1.0f;
