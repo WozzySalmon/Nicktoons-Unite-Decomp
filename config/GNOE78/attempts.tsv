@@ -1523,3 +1523,4 @@ fn_7F0061DC	game/AApplication	7F0061DC	claude	2026-12-11	parked	unit won't link:
 Unk7F03BD28__13ASoundManagerP4TTRB	game/ASoundManager		claude	2026-12-11	closer	"rodata: own block, sdata strings defined, L"""" include gone, 1.0f stand-in; open: removed functions' constants + FMOD_ERR strings after fn_7F03BD28"
 Unk7F110EBC__FP12TUnk7F110EBCP8ACrocker	game/ACrocker	7F110EBC	claude	2026-12-11	closer	ACrocker rodata: order fixed; needs the AFadeTransitionState-derived state class (vtable g_aCrockerStateVtable) to be real
 Unk7F1B79E8__16APlayerBehaviourPP13APlayerEntityPf	game/APlayerBehaviour	7F0B1D4C	claude	2026-12-11	matched	INT_MAX is the shared .sdata2 constant lbl_801984F8, not a unit static; .sdata statics renamed
+Unk7F0B4350__15APlayerScheduleP8TVector4PP14ANTWorldEntity	game/APlayerSchedule	7F0B4350	claude	2026-12-11	matched	.rodata pool order with const locals; unit .rodata/.bss/.sdata2 counted

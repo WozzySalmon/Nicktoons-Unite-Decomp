@@ -1,6 +1,5 @@
 // Unit 0x7F0B2868-0x7F0B48CC (to become game/APlayerSchedule.cpp):
 // APlayerSchedule (include/game/APlayerSchedule.h).
-
 #include <new>
 // The original's .rodata has TRenderName.h's "[ERROR] %s is to long..." string
 // between "bad_alloc" and the schedule tables.
@@ -21,38 +20,81 @@
 
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
-
 // The game's square-in-a-box intersection test (game/Unk7F28F5D8.cpp).
-extern const TINT s_aAPlayerScheduleInterruptIds[6];
+static const TINT s_aAPlayerScheduleInterruptIds[6] = {4, 5, 6, 9, 10, 11};
+
 extern TUnk7F1C27E4Table<6> g_oAPlayerScheduleDefinitions;
 
 // The two one-task tables are declared without a size here and defined
 // below: the original reaches them with lis/addi although they sit in
 // .sdata2.
 extern const TUnk7F1C2378Pair s_aAPlayerScheduleShieldTasks[];
+
 extern const TUnk7F1C2378Pair s_aAPlayerScheduleChainedStruggleTasks[];
+
 static const TINT s_aAPlayerScheduleEndInterrupts[1] = {0x74};
+
 static const TINT s_aAPlayerScheduleAttackInterrupts[1] = {2};
+
 static const TINT s_aAPlayerScheduleDeathInterrupts[1] = {0x71};
-static const TUnk7F1C2378Pair s_aAPlayerScheduleAttackTasks[6] = {
-    {0x11, 0.0f}, {0x0F, 0.01f}, {0x12, 0.3f},
-    {0x13, 0.1f}, {0x14, 0.1f}, {0x0F, 0.1f},
-};
-static const TUnk7F1C2378Pair s_aAPlayerScheduleSeeSawTasks[4] = {
-    {4, 0.0f}, {0xBD, 10.0f}, {0xBC, 0.0f}, {4, 0.0f},
-};
-static const TUnk7F1C2378Pair s_aAPlayerScheduleBoulderTasks[2] = {
-    {0x16, 0.0f}, {4, 0.0f},
-};
-static const TUnk7F1C2378Pair s_aAPlayerSchedulePlayerDeathTasks[2] = {
-    {7, 0.0f}, {0x10, 8.0f},
-};
 
 TClass *APlayerSchedule::GetClass() const { return &ms_oClass; }
 
+extern const TUnk7F1C2378Pair s_aAPlayerScheduleAttackTasks[6];
+
+const TUnk7F1C2378Pair s_aAPlayerScheduleAttackTasks[6] = {
+    {0x11, 0.0f}, {0x0F, 0.01f}, {0x12, 0.3f},
+    {0x13, 0.1f}, {0x14, 0.1f}, {0x0F, 0.1f},
+};
+
+extern const TUnk7F1C2378Pair s_aAPlayerScheduleSeeSawTasks[4];
+
+const TUnk7F1C2378Pair s_aAPlayerScheduleSeeSawTasks[4] = {
+    {4, 0.0f}, {0xBD, 10.0f}, {0xBC, 0.0f}, {4, 0.0f},
+};
+
+extern const TUnk7F1C2378Pair s_aAPlayerScheduleBoulderTasks[2];
+
+const TUnk7F1C2378Pair s_aAPlayerScheduleBoulderTasks[2] = {
+    {0x16, 0.0f}, {4, 0.0f},
+};
+
+extern const TUnk7F1C2378Pair s_aAPlayerSchedulePlayerDeathTasks[2];
+
+const TUnk7F1C2378Pair s_aAPlayerSchedulePlayerDeathTasks[2] = {
+    {7, 0.0f}, {0x10, 8.0f},
+};
+
 const TUnk7F1C2378Pair s_aAPlayerScheduleChainedStruggleTasks[1] = {{0x15, 1.5f}};
+
 const TUnk7F1C2378Pair s_aAPlayerScheduleShieldTasks[1] = {{0x17, 1.0f}};
+
+template <class T, TINT N>
+void TUnk7F0B475CList<T, N>::Add(const T &a_rItem)
+{
+    TINT iCount = ++m_iCount;
+    if (iCount <= N)
+        m_aItems[iCount] = a_rItem;
+}
+
+template <class T, TINT N>
+TINT TUnk7F0B475CList<T, N>::Count() const { return m_iCount + 1; }
+
+template <class T, TINT N>
+T *TUnk7F0B475CList<T, N>::Get(TINT a_iIndex) { return &m_aItems[a_iIndex]; }
+
+TClass APlayerSchedule::ms_oClass("APlayerSchedule", &AAISchedule::ms_oClass,
+                                  APlayerSchedule::CreateTObject,
+                                  APlayerSchedule::CreateTObjectInPlace,
+                                  APlayerSchedule::InitialiseClass,
+                                  APlayerSchedule::DeinitialiseClass,
+                                  0x10000, sizeof(APlayerSchedule), 16);
+
+TUnk7F1C27E4Table<6> g_oAPlayerScheduleDefinitions;
+
+
 TObject *APlayerSchedule::CreateTObject() { return new APlayerSchedule(); }
+
 TObject *APlayerSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APlayerSchedule(); }
 
 void APlayerSchedule::InitialiseClass()
@@ -118,15 +160,6 @@ void APlayerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
     AAISchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
 }
 
-void TUnk7F0B475CList::Add(ANTWorldEntity *const &a_rpEntity)
-{
-    TINT iCount = ++m_iCount;
-    if (iCount <= 4)
-        m_apEntities[iCount] = a_rpEntity;
-}
-TINT TUnk7F0B475CList::Count() const { return m_iCount + 1; }
-ANTWorldEntity **TUnk7F0B475CList::Get(TINT a_iIndex) { return &m_apEntities[a_iIndex]; }
-
 TBOOL APlayerSchedule::Unk7F0B2C40()
 {
     if ((static_cast<AAIBehaviour *>(m_pUnk20))->Unk7F1B9338() == TNULL)
@@ -140,30 +173,6 @@ TBOOL APlayerSchedule::Unk7F0B2C40()
     if (!(fDist + 1.44f < f1 * f1))
         bResult = fDist - 1.44f <= f2 * f2;
     return bResult;
-}
-
-TBOOL APlayerSchedule::Unk7F0B3E24(const TVector4 &a_rDirection, TFLOAT *a_pfRadius,
-                                   TFLOAT a_fLimit)
-{
-    ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
-    AAIMoveProbe *pProbe = pOwner->m_oComponents.m_pMoveProbe;
-    const TVector4 &rPosition = pOwner->m_vTranslation;
-    TVector4 vGoal = rPosition + a_rDirection * *a_pfRadius;
-    switch (pProbe->CheckGroundMove(rPosition, vGoal, 1)) {
-    case 3:
-    case 4:
-        break;
-    case 0:
-    case 1:
-    case 2:
-        if (TVector4::DistanceSq(rPosition, vGoal) < a_fLimit * a_fLimit)
-            return TFALSE;
-    case 5:
-        *a_pfRadius = TVector4::Distance(rPosition, vGoal);
-        return TTRUE;
-    }
-    vGoal = rPosition + a_rDirection * *a_pfRadius;
-    return pProbe->CheckJumpMove(rPosition, vGoal, 1) == 5;
 }
 
 TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
@@ -281,10 +290,11 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         return TTRUE;
     case 1:
         for (TINT i = 0; i < 8; i++) {
+            const TFLOAT fStartRadius = 2.5f;
             TVector4 vDirection;
             vDirection = TVector4::VEC_POSZ;
             vDirection.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-lbl_801984C8, lbl_801984C8));
-            TFLOAT fRadius = 2.5f;
+            TFLOAT fRadius = fStartRadius;
             if (Unk7F0B3E24(vDirection, &fRadius, 0.5f)) {
                 // NonMatching: the copy of the scaled direction comes out
                 // with r9/r10/r8 where the original has r10/r8/r9.
@@ -304,124 +314,6 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         return AAISchedule::Unk7F1C0EC0(a_iUnk);
     }
     return TFALSE;
-}
-
-TBOOL APlayerSchedule::Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pTarget,
-                                   TVector4 *a_pOut)
-{
-    TVector4 vSide;
-    vSide.CrossProduct(a_rFrom, TVector4::VEC_POSY);
-    TVector4 vCross;
-    TVector4 vToOwner;
-    // NonMatching: the original loads the target's y and z before the first
-    // store of this subtraction (19 instructions scheduled differently).
-    vToOwner = static_cast<ANTWorldEntity *>(m_pUnk0C)->GetTranslation() - a_pTarget->GetTranslation();
-    vCross.CrossProduct(vToOwner, a_rFrom);
-    if (!(vCross.y >= 0.0f))
-        vSide.Negate3();
-    ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
-    const TVector4 &rPosition = pOwner->m_vTranslation;
-    AAIMoveProbe *pProbe = pOwner->m_oComponents.m_pMoveProbe;
-    TVector4 vGoal = rPosition + vSide;
-    TFLOAT fRadius = TMath::Max(a_pTarget->Unk7F084640()->x, a_pTarget->Unk7F084640()->z);
-    switch (pProbe->CheckGroundMove(rPosition, vGoal, 1)) {
-    case 3:
-    case 4:
-        break;
-    case 0:
-    case 1:
-    case 2:
-        if (!(TVector4::DistanceSq(rPosition, vGoal) >= fRadius * fRadius))
-            break;
-    case 5:
-        *a_pOut = vGoal;
-        return TTRUE;
-    }
-    vGoal = rPosition - vSide;
-    switch (pProbe->CheckGroundMove(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vGoal, 1)) {
-    case 3:
-    case 4:
-        break;
-    case 0:
-    case 1:
-    case 2:
-        if (TVector4::DistanceSq(rPosition, vGoal) < fRadius * fRadius)
-            break;
-    case 5:
-        *a_pOut = vGoal;
-        return TTRUE;
-    }
-    return TFALSE;
-}
-
-TBOOL APlayerSchedule::Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget)
-{
-    TVector4 vForward;
-    TVector4 vTest;
-    TBOOL bFound = TFALSE;
-    TUnk7F0B475CList oItems;
-    TUnk80195D14 *pGame = TUnk80195D14::ms_pSingleton;
-    oItems.m_iCount = -1;
-    for (TINT iPlayer = 0; iPlayer < 4; iPlayer++) {
-        APlayerEntity *pPlayer = pGame->m_apPlayers[iPlayer];
-        if (pPlayer != TNULL && pPlayer->Unk7F080388()) {
-            if (pPlayer->m_pUnk44C != TNULL) {
-                ANTWorldEntity *pPossessed = pPlayer->m_pUnk44C;
-                oItems.Add(pPossessed);
-            }
-            oItems.Add(pPlayer);
-        }
-    }
-    for (TINT i = 0; i < oItems.Count(); i++) {
-        ANTWorldEntity *pEntity = *oItems.Get(i);
-        pEntity->m_oComponents.m_pMotor->Unk17(vForward);
-        TFLOAT fDistance = 0.0f;
-        TVector4 vPosition = pEntity->Unk7F0847A8();
-        TVector4 vExtents = *pEntity->Unk7F084640();
-        vExtents *= 1.1f;
-        do {
-            fDistance += 0.1f;
-            vTest = vPosition + vForward * fDistance;
-            ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
-            bFound = TMath::AABBVsAABB(vTest, vExtents, pOwner->Unk7F0847A8(),
-                                       *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640(), TNULL);
-            if (bFound) {
-                *a_pOut = vForward;
-                a_pOut->Normalise();
-                *a_ppTarget = pEntity;
-                break;
-            }
-        } while (fDistance < 1.0f);
-        if (bFound)
-            break;
-    }
-    return bFound;
-}
-
-TBOOL APlayerSchedule::Unk7F0B4634(AAINode *a_pUnk)
-{
-    if (Unk7F1C168C(0x71)) {
-        TBOOL bResult = 0;
-        m_pUnk40 = TNULL;
-        if ((static_cast<AAINavigator *>(m_pUnk24))->BuildPathLocal(a_pUnk, TNULL, 0.01f, TNULL) == 0) {
-            bResult = Unk7F1C1548(0x71);
-            if (bResult != 0)
-                m_pUnk40 = a_pUnk;
-        }
-        return bResult;
-    }
-    return 0;
-}
-
-void *APlayerSchedule::Unk7F1C1D6C(TINT a_iUnk)
-{
-    TINT iBase = g_oAPlayerScheduleDefinitions.m_iUnk0;
-    TBOOL bInRange = 0;
-    if (a_iUnk >= iBase)
-        bInRange = a_iUnk < iBase + 6;
-    if (bInRange != 0)
-        return g_oAPlayerScheduleDefinitions.Get(a_iUnk);
-    return AAISchedule::Unk7F1C1D6C(a_iUnk);
 }
 
 void APlayerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
@@ -521,13 +413,154 @@ void APlayerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
-TClass APlayerSchedule::ms_oClass("APlayerSchedule", &AAISchedule::ms_oClass,
-                                  APlayerSchedule::CreateTObject,
-                                  APlayerSchedule::CreateTObjectInPlace,
-                                  APlayerSchedule::InitialiseClass,
-                                  APlayerSchedule::DeinitialiseClass,
-                                  0x10000, sizeof(APlayerSchedule), 16);
+TBOOL APlayerSchedule::Unk7F0B3E24(const TVector4 &a_rDirection, TFLOAT *a_pfRadius,
+                                   TFLOAT a_fLimit)
+{
+    ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
+    AAIMoveProbe *pProbe = pOwner->m_oComponents.m_pMoveProbe;
+    const TVector4 &rPosition = pOwner->m_vTranslation;
+    TVector4 vGoal = rPosition + a_rDirection * *a_pfRadius;
+    switch (pProbe->CheckGroundMove(rPosition, vGoal, 1)) {
+    case 3:
+    case 4:
+        break;
+    case 0:
+    case 1:
+    case 2:
+        if (TVector4::DistanceSq(rPosition, vGoal) < a_fLimit * a_fLimit)
+            return TFALSE;
+    case 5:
+        *a_pfRadius = TVector4::Distance(rPosition, vGoal);
+        return TTRUE;
+    }
+    vGoal = rPosition + a_rDirection * *a_pfRadius;
+    return pProbe->CheckJumpMove(rPosition, vGoal, 1) == 5;
+}
 
-TUnk7F1C27E4Table<6> g_oAPlayerScheduleDefinitions;
+TBOOL APlayerSchedule::Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pTarget,
+                                   TVector4 *a_pOut)
+{
+    TVector4 vSide;
+    vSide.CrossProduct(a_rFrom, TVector4::VEC_POSY);
+    TVector4 vCross;
+    TVector4 vToOwner;
+    // NonMatching: the original loads the target's y and z before the first
+    // store of this subtraction (19 instructions scheduled differently).
+    vToOwner = static_cast<ANTWorldEntity *>(m_pUnk0C)->GetTranslation() - a_pTarget->GetTranslation();
+    vCross.CrossProduct(vToOwner, a_rFrom);
+    if (!(vCross.y >= 0.0f))
+        vSide.Negate3();
+    ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
+    const TVector4 &rPosition = pOwner->m_vTranslation;
+    AAIMoveProbe *pProbe = pOwner->m_oComponents.m_pMoveProbe;
+    TVector4 vGoal = rPosition + vSide;
+    TFLOAT fRadius = TMath::Max(a_pTarget->Unk7F084640()->x, a_pTarget->Unk7F084640()->z);
+    switch (pProbe->CheckGroundMove(rPosition, vGoal, 1)) {
+    case 3:
+    case 4:
+        break;
+    case 0:
+    case 1:
+    case 2:
+        if (!(TVector4::DistanceSq(rPosition, vGoal) >= fRadius * fRadius))
+            break;
+    case 5:
+        *a_pOut = vGoal;
+        return TTRUE;
+    }
+    vGoal = rPosition - vSide;
+    switch (pProbe->CheckGroundMove(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vGoal, 1)) {
+    case 3:
+    case 4:
+        break;
+    case 0:
+    case 1:
+    case 2:
+        if (TVector4::DistanceSq(rPosition, vGoal) < fRadius * fRadius)
+            break;
+    case 5:
+        *a_pOut = vGoal;
+        return TTRUE;
+    }
+    return TFALSE;
+}
 
-const TINT s_aAPlayerScheduleInterruptIds[6] = {4, 5, 6, 9, 10, 11};
+TBOOL APlayerSchedule::Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget)
+{
+    const TFLOAT fMaxDistance = 1.0f;
+    const TFLOAT fStep = 0.1f;
+    TVector4 vForward;
+    TVector4 vTest;
+    TBOOL bFound = TFALSE;
+    TUnk7F0B475CList<ANTWorldEntity *, 4> oItems;
+    TUnk80195D14 *pGame = TUnk80195D14::ms_pSingleton;
+    oItems.m_iCount = -1;
+    for (TINT iPlayer = 0; iPlayer < 4; iPlayer++) {
+        APlayerEntity *pPlayer = pGame->m_apPlayers[iPlayer];
+        if (pPlayer != TNULL && pPlayer->Unk7F080388()) {
+            if (pPlayer->m_pUnk44C != TNULL) {
+                ANTWorldEntity *pPossessed = pPlayer->m_pUnk44C;
+                oItems.Add(pPossessed);
+            }
+            oItems.Add(pPlayer);
+        }
+    }
+    for (TINT i = 0; i < oItems.Count(); i++) {
+        ANTWorldEntity *pEntity = *oItems.Get(i);
+        pEntity->m_oComponents.m_pMotor->Unk17(vForward);
+        TFLOAT fDistance = 0.0f;
+        TVector4 vPosition = pEntity->Unk7F0847A8();
+        TVector4 vExtents = *pEntity->Unk7F084640();
+        vExtents *= 1.1f;
+        do {
+            fDistance += fStep;
+            vTest = vPosition + vForward * fDistance;
+            ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
+            bFound = TMath::AABBVsAABB(vTest, vExtents, pOwner->Unk7F0847A8(),
+                                       *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640(), TNULL);
+            if (bFound) {
+                *a_pOut = vForward;
+                a_pOut->Normalise();
+                *a_ppTarget = pEntity;
+                break;
+            }
+        } while (fDistance < fMaxDistance);
+        if (bFound)
+            break;
+    }
+    return bFound;
+}
+
+TBOOL APlayerSchedule::Unk7F0B4634(AAINode *a_pUnk)
+{
+    if (Unk7F1C168C(0x71)) {
+        TBOOL bResult = 0;
+        m_pUnk40 = TNULL;
+        if ((static_cast<AAINavigator *>(m_pUnk24))->BuildPathLocal(a_pUnk, TNULL, 0.01f, TNULL) == 0) {
+            bResult = Unk7F1C1548(0x71);
+            if (bResult != 0)
+                m_pUnk40 = a_pUnk;
+        }
+        return bResult;
+    }
+    return 0;
+}
+
+void *APlayerSchedule::Unk7F1C1D6C(TINT a_iUnk)
+{
+    TINT iBase = g_oAPlayerScheduleDefinitions.m_iUnk0;
+    TBOOL bInRange = 0;
+    if (a_iUnk >= iBase)
+        bInRange = a_iUnk < iBase + 6;
+    if (bInRange != 0)
+        return g_oAPlayerScheduleDefinitions.Get(a_iUnk);
+    return AAISchedule::Unk7F1C1D6C(a_iUnk);
+}
+
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT APlayerSchedule_StrippedConstant()
+{
+    return -1.0f;
+}

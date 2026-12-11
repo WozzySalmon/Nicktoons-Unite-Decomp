@@ -1,22 +1,24 @@
 #ifndef GAME_TUNK7F0B475CLIST_H
 #define GAME_TUNK7F0B475CLIST_H
 
-#include "game/ANTWorldEntity.h"
 #include "toshi/Defines.h"
 
 // The small container APlayerSchedule builds while choosing a see-saw
-// partner: a count followed by at most four entity pointers. Its three
-// functions are in src/game/APlayerSchedule.cpp.
+// partner: the index of the last item (starts at -1) followed by at most
+// N items. It is a template: the original emits its three functions with
+// the other template instances (after T2DynamicVector<AAILink *>::Begin,
+// in the order they are first used), and Add takes its item by const
+// reference. The member functions are defined in src/game/APlayerSchedule.cpp
+// after their only user, so they are called rather than inlined.
+template <class T, TINT N>
 class TUnk7F0B475CList {
 public:
-    // Adds a_rpEntity; an APlayerEntity * passed here becomes a temporary
-    // ANTWorldEntity * (APlayerSchedule::Unk7F0B4350).
-    void Add(ANTWorldEntity *const &a_rpEntity);
+    void Add(const T &a_rItem);
     TINT Count() const;
-    ANTWorldEntity **Get(TINT a_iIndex);
+    T *Get(TINT a_iIndex);
 
-    TINT m_iCount;                    // 0x0: starts at -1
-    ANTWorldEntity *m_apEntities[4];  // 0x4..0x13
+    TINT m_iCount;  // 0x0: starts at -1
+    T m_aItems[N];  // 0x4
 };
 
 #endif

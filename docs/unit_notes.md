@@ -18513,7 +18513,7 @@ copies differ and are not merged (75-85 instructions).
 - `Unk7F0B4350`: the possessed character is only added when set (the draft
   always added it). Stack layout: the two vectors are declared at the top,
   the player is added through a new `TUnk7F0B475CList::Add(ANTWorldEntity
-  *const &)` (the conversion makes the original's temporary at 0x40) and the
+  *const &)` (now a template member: see game/APlayerSchedule below) (the conversion makes the original's temporary at 0x40) and the
   possessed one through a named local (its slot comes last). 85 differ, all
   register numbering: the original holds the high half of 1.1f's address in
   r19 across the outer loop.
@@ -20839,3 +20839,25 @@ Not fixed:
   `T2DynamicVector<AAINode *>` is instantiated first and its vtable copy
   (0x8005B138, named) comes after TUnk7F0B2760's (vtables come out
   last-defined first). Vtables named; trailing -1.0f stand-in.
+- The `.sdata` statics are named (`s_fAPlayerBehaviourSpeed`...); the "no
+  health" start value of `Unk7F1B79E8` is the shared `.sdata2` constant
+  0x7FFFFFFF at lbl_801984F8 (next to FLT_MAX at lbl_801984EC), not a
+  unit static.
+
+## game/APlayerSchedule (.rodata, .bss, .sdata2 counted)
+
+- Original order (one-piece splitunit). The four task tables are `extern
+  const` defined in place (static ones went to the end); the interrupt id
+  table is `static const` (the original has it after the vtable and the
+  class name string).
+- `TUnk7F0B475CList` is a template (`<ANTWorldEntity *, 4>`): the original
+  has Add/Count/Get after `T2DynamicVector<AAILink *>::Begin`, with the other
+  `-frepo` instances, and Add takes `const T &`. Its members are defined in
+  the .cpp after `Unk7F0B4350` so they are called, not inlined; the symbols
+  carry the template names so `prodg_cc.py` emits them.
+- `Unk7F1C0EC0`: `const TFLOAT fStartRadius = 2.5f;` at the top of case 1's
+  loop body pools 2.5f before the int-to-float double (code unchanged, still
+  7 off). `Unk7F0B4350`: `fMaxDistance` (1.0f) and `fStep` (0.1f) consts at
+  the top give the original pool order. Trailing -1.0f stand-in.
+- `GetClass` is defined before the tables so the `_GLOBAL_` functions keep
+  its name.

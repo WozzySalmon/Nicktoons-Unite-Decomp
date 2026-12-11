@@ -1171,6 +1171,8 @@ game/APlayerSchedule.cpp:
 	.ctors      start:0x7F314AD4 end:0x7F314AD8
 	.dtors      start:0x7F3153B8 end:0x7F3153BC
 	.rodata     start:0x8005B318 end:0x8005B5A8
+	.bss        start:0x801279A8 end:0x80127A54
+	.sdata2     start:0x80197D4C end:0x80197D68
 
 game/ASandyBehaviourEscort.cpp:
 	.vmtext     start:0x7F0B48CC end:0x7F0B56B0
