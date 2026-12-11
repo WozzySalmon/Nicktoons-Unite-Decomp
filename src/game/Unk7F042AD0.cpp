@@ -123,8 +123,7 @@ ASoundBank *ASoundBank::LoadBank(const TString8 &a_rName, TINT a_iUnk)
     if (PProperties::Unk7F2854F0(oTRB.GetSymbolAddress("Main"), oProperties)) {
         PProperty *pProperty = oProperties.m_llProperties.Begin();
         PProperties *pBankProperties = pProperty->m_oValue.GetProperties();
-        TPString8 oName;
-        oName = pProperty->m_oName.m_strSubName;
+        TPString8 oName = pProperty->m_oName.m_strSubName;
         const TString8 &rName = oName.GetString8();
         rName.Compare((const TCHAR *)a_rName);
         Find(oName);

@@ -774,6 +774,15 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   (speculative motion needs 40 or more) and the motion count. The whole
   function gets no interblock motion if a block is unreachable at that
   point, or if it has a jump table or other label reference.
+- **A null test jumping past a later identical test (jump threading):** when
+  an inline stores a pointer to memory and then tests it (`m_pPtr = p; if
+  (m_pPtr) ...`), GCC knows the stored word equals `p`, so a following
+  inline that reloads and tests the same word (`if (!m_pPtr) return
+  empty;`) is threaded: the first `beq` jumps straight to the "null" path.
+  If the original's first `beq` goes to the reload instead, it tested the
+  local value read before the store (`if (p) ...`). Toshi's `TPString8`
+  copy constructor is written that way (ANickToonsWorldState, ASoundBank::
+  LoadBank).
 
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 

@@ -1543,3 +1543,5 @@ Unk7F084834__13APropPlatformRC8TVector4P15AMotorComponent	game/APropPlatform	7F1
 Unk7F0828CC__11AAbilityPodP12TUnk7F069E78	game/Unk7F11C6BC	7F1201BC	claude	2026-12-11	matched	"rewritten from the original: property names ""Ability""/""HintID"", separate uninitialised string locals, colour (1, 1.2, 1) with w unset"
 fn_7F05D5AC	game/AModelInstance	7F05D5AC	claude	2026-12-11	nochange	1 differ: original recomputes addi r4,r1,0x18 for the dot call instead of mr r4,r28; pool has 1.0 before 0.99 (original order 0.01,1.0,0.99,0.0). const 1.0 local made it worse (17).
 Unk7F1D9898__12TUnk7F1D9754iii	game/Unk7F1D9754	7F1D9898	claude	2026-12-11	matched	resets in the if (any null) branch, call in the else; 1.0f literal instead of extern lbl_8009AC5C
+Unk7F06EE14__20ANickToonsWorldStatePCc	game/ANickToonsWorldState	7F06EE14	claude	2026-12-11	matched	TPString8 copy ctor adds the reference through the pointer read before the compare (no jump threading into GetString8)
+fn_7F042E44	game/Unk7F042AD0	7F042E44	claude	2026-12-11	matched	same TPString8 copy ctor fix, plus oName copy-initialised

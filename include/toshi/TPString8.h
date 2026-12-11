@@ -150,10 +150,25 @@ public:
     // (AActorBoxGhost's constructor, passing a TPString8 by value to
     // fn_7F13E2C0). OpenBarnyard's direct copy gives three instructions
     // fewer there; no other unit changed.
+    //
+    // The body is operator= written out, except that the new reference is
+    // added through the pointer read before the comparison. Testing the
+    // stored member instead (as operator= does) lets GCC see that the
+    // GetString8 test after the copy is the same test and jump straight to
+    // the empty string; the original doesn't (ANickToonsWorldState's
+    // fn_7F06EE14, ASoundBank::LoadBank). APickupUnlimitedPower's name
+    // arrays need the folded release of the old pointer kept.
     TPString8(const TPString8 &a_rOther)
     {
         m_pPtr = TNULL;
-        *this = a_rOther;
+        TPooledString8 *pOther = a_rOther.m_pPtr;
+        if (m_pPtr != pOther) {
+            if (m_pPtr && --m_pPtr->m_iRefCount == 0)
+                m_pPtr->Delete();
+            m_pPtr = a_rOther.m_pPtr;
+            if (pOther)
+                pOther->m_iRefCount++;
+        }
     }
 
     static const TString8 ms_sEmpty;
