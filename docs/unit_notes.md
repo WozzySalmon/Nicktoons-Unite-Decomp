@@ -20673,3 +20673,7 @@ Not fixed:
   block is shared by two branches and reloads m11, m33 and m22 from
   memory; if/else trees with the case written twice don't do that, and the
   permuter found nothing better in 300 s.
+
+## game/Unk7F1E0AA8
+
+- Linked: its `.sdata` is only the 4-byte singleton pointer at 0x80195D50; the 4 unreferenced zero bytes at 0x80195D54 stay an unowned gap, and both this range and game/Unk7F1E0E88's next one need `align:4` or the gap is lost.
