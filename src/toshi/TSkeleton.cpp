@@ -305,9 +305,9 @@ void TSkeleton::Unk7F2A247C(TBOOL a_bDecompress)
 }
 
 // Left out by the linker; its 1.0f is in .rodata.
-TSTRIPPED TFLOAT TSkeleton_Stripped1(TFLOAT a_fValue)
+TSTRIPPED TFLOAT TSkeleton_Stripped1()
 {
-    return a_fValue * 1.0f;
+    return 1.0f;
 }
 
 void TSkeletonInstance::Delete()
