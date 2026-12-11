@@ -133,6 +133,7 @@ game/Unk7F00BD3C.cpp:
 
 game/Unk7F00C614.cpp:
 	.vmtext     start:0x7F00C614 end:0x7F00D43C
+	.rodata     start:0x80044A28 end:0x80044B18
 
 game/Unk7F00D43C.cpp:
 	.vmtext     start:0x7F00D43C end:0x7F00DD40
@@ -287,6 +288,7 @@ game/TUnk7F016E88.cpp:
 game/TUnk7F017890.cpp:
 	.vmtext     start:0x7F017890 end:0x7F018898
 	.ctors      start:0x7F314970 end:0x7F314974
+	.rodata     start:0x80046590 end:0x80046690
 
 game/TUnk7F018898.cpp:
 	.vmtext     start:0x7F018898 end:0x7F019BD4
@@ -610,6 +612,7 @@ game/Unk7F042AD0.cpp:
 
 game/Unk7F044684.cpp:
 	.vmtext     start:0x7F044684 end:0x7F045B60
+	.rodata     start:0x8004A330 end:0x8004A460
 
 game/Unk7F045B60.cpp:
 	.vmtext     start:0x7F045B60 end:0x7F045BDC
@@ -750,6 +753,7 @@ game/AMoviePlayer.cpp:
 
 game/ABINKMoviePlayer.cpp:
 	.vmtext     start:0x7F0516D4 end:0x7F052674
+	.rodata     start:0x8004E728 end:0x8004E8A0
 
 game/Main.cpp:
 	.vmtext     start:0x7F052674 end:0x7F052BAC
@@ -3120,6 +3124,7 @@ game/Unk7F1ABBCC.cpp:
 	.vmtext     start:0x7F1ABBCC end:0x7F1ACA78
 	.ctors      start:0x7F314F1C end:0x7F314F20
 	.dtors      start:0x7F3157FC end:0x7F315800
+	.rodata     start:0x800962A0 end:0x8009632C
 
 game/Unk7F1ACA78.cpp:
 	.vmtext     start:0x7F1ACA78 end:0x7F1AD0C0
@@ -3454,6 +3459,7 @@ game/Unk7F1E14E0.cpp:
 game/Unk7F1E16F0.cpp:
 	.vmtext     start:0x7F1E16F0 end:0x7F1E1E94
 	.ctors      start:0x7F314F80 end:0x7F314F84
+	.rodata     start:0x8009B7E0 end:0x8009B890
 
 game/Unk7F1E1E94.cpp:
 	.vmtext     start:0x7F1E1E94 end:0x7F1E20F8
@@ -3510,6 +3516,7 @@ game/Unk7F1E5474.cpp:
 game/Unk7F1E5D34.cpp:
 	.vmtext     start:0x7F1E5D34 end:0x7F1E69A4
 	.ctors      start:0x7F314F8C end:0x7F314F90
+	.rodata     start:0x8009BE30 end:0x8009BF48
 	.sbss       start:0x801974EC end:0x801974F0
 
 game/Unk7F1E69A4.cpp:
@@ -3544,6 +3551,7 @@ game/Unk7F1E8A5C.cpp:
 
 game/Unk7F1E8EDC.cpp:
 	.vmtext     start:0x7F1E8EDC end:0x7F1E939C
+	.rodata     start:0x8009C5D8 end:0x8009C670
 
 game/Unk7F1E939C.cpp:
 	.vmtext     start:0x7F1E939C end:0x7F1EA950
@@ -3702,6 +3710,7 @@ game/Unk7F1F4810.cpp:
 	.vmtext     start:0x7F1F4810 end:0x7F1F4EA0
 	.ctors      start:0x7F314FD8 end:0x7F314FDC
 	.dtors      start:0x7F31588C end:0x7F315890
+	.rodata     start:0x8009FFD0 end:0x800A00E0
 
 game/AShieldPopper.cpp:
 	.vmtext     start:0x7F1F4EA0 end:0x7F1F53C4
@@ -4559,6 +4568,7 @@ toshi/TGUITextureAnimationBlock.cpp:
 	.vmtext     start:0x7F28210C end:0x7F283730
 	.ctors      start:0x7F315128 end:0x7F31512C
 	.dtors      start:0x7F3159D4 end:0x7F3159D8
+	.rodata     start:0x800ACEA8 end:0x800ACFC0
 
 toshi/TGUITextureBlock.cpp:
 	.vmtext     start:0x7F283730 end:0x7F2839A4
@@ -4631,6 +4641,7 @@ game/PPropertyWriter.cpp:
 
 toshi/TUnk7F28DF4C.cpp:
 	.vmtext     start:0x7F28DF4C end:0x7F28E1AC
+	.rodata     start:0x800AD878 end:0x800AD890
 
 toshi/TApplication.cpp:
 	.vmtext     start:0x7F28E1AC end:0x7F28E3DC
@@ -4941,6 +4952,7 @@ toshi/TTextureFactory.cpp:
 	.vmtext     start:0x7F2A6EC8 end:0x7F2A7224
 	.ctors      start:0x7F3151A8 end:0x7F3151AC
 	.dtors      start:0x7F315A30 end:0x7F315A34
+	.rodata     start:0x800AF3C8 end:0x800AF4E8
 
 toshi/TTextureResource.cpp:
 	.vmtext     start:0x7F2A7224 end:0x7F2A73BC
@@ -5099,6 +5111,7 @@ toshi/TRenderInterface.cpp:
 	.vmtext     start:0x7F2B086C end:0x7F2B17C0
 	.ctors      start:0x7F3151DC end:0x7F3151E0
 	.dtors      start:0x7F315A64 end:0x7F315A68
+	.rodata     start:0x800B0DE8 end:0x800B1000
 
 toshi/TScene.cpp:
 	.vmtext     start:0x7F2B17C0 end:0x7F2B1AA0
