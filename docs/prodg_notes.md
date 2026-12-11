@@ -2501,6 +2501,16 @@ look at what is missing, extra, or in another order:
   each declaration along with its first user (`reorder_defs.py` can't handle
   one-line definitions). Add forward declarations where a call now comes
   before its callee (ACalamitous, ABob, AVlad, ACrocker).
+  It also moves file-level declarations and constants (e.g. `const TFLOAT`
+  in `.sdata2`) up to where they are first needed, and that can change what
+  GCC inlines: AParticleEmitter's `fn_7F231638` stopped inlining a template
+  `PushBack`. objdiff won't flag this when the function wasn't counted yet,
+  so run `fncmp --all -q` before and after a reorder; if a function got
+  worse, move only the functions that are out of place by hand.
+- **`{0, 0, 0, &_._t15T2DynamicVector1Z..., 0, 0}` before a unit's own
+  vtable** is a second template vtable copy, not a cleanup record (see the
+  bullet on second copies above): name it in `symbols.txt`
+  (AProjectileDoodleBob).
 - **Functions after the static initialiser** are inline functions written
   out at the end (small virtuals defined in the class, or `inline` in the
   `.cpp`); their constants come after the vtables. An out-of-line one in
