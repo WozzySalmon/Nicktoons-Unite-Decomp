@@ -306,6 +306,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   `game/Unk7F037D6C.cpp` its `.rodata` range (from the previous unit's end
   to the next `"bad_alloc"`, splitting the label that crossed it) emitted
   its four object pools' 33 methods, all matching.
+- **A small class's functions sitting among the template instances (after
+  `Begin`/`End`, before the static initialiser) were template members.**
+  Neither non-inline functions (written in place) nor `inline` ones
+  (written after the static initialiser) land there. Make the class a
+  template, give the symbols the template names (so `prodg_cc.py` emits
+  them), and define the members after their callers in the `.cpp` if the
+  original calls them rather than inlining them (APlayerSchedule's
+  `TUnk7F0B475CList<ANTWorldEntity *, 4>`). A `const T &` parameter is a hint.
 - **A unit calling its own unnamed copy of a template function means another
   template argument.** Under `-frepo` there is one copy per instance, so when a
   unit calls a local `fn_` that is byte-identical to an already-named
