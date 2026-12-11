@@ -1,13 +1,12 @@
 // Unit 0x7F219740-0x7F21A4EC: TUnk7F219740 (include/game/TUnk7F219FDC.h), a
 // player's row in the end-of-level column.
-
-
 #include <new>
+#include "game/TUnk7F20EFA4.h"
+#include "toshi/TSkeleton.h"
 #include "toshi/TMath.h"
 #include "toshi/PPropertyReader.h"
 #include "game/T2GUIFont.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F20EFA4.h"
 #include "toshi/TMemory.h"
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
@@ -31,7 +30,6 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F218C84.h"
 
-
 // ---- TUnk7F219740 ----
 
 // The player's name (game/TUnk80195DE0.cpp).
@@ -39,6 +37,7 @@ const TWCHAR *Unk7F20A47C(TINT a_iPlayer) __asm__("Unk7F20A47C__Fi");
 
 // Two of the game's fonts.
 extern T2GUIFont *lbl_801956C4 __asm__("lbl_801956C4");
+
 extern T2GUIFont *lbl_801956C8 __asm__("lbl_801956C8");
 
 TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount)
@@ -271,11 +270,6 @@ void TUnk7F219740::Tick(TFLOAT a_fDeltaTime)
     TUnk7F20DA24::Tick(a_fDeltaTime);
 }
 
-void TUnk7F219740::Render()
-{
-    TUnkGUIElement::Render();
-}
-
 void TUnk7F219740::SetSound(TINT a_iOn)
 {
     if (a_iOn == 1) {
@@ -285,4 +279,9 @@ void TUnk7F219740::SetSound(TINT a_iOn)
         ASoundManager::ms_pSingleton->Unk7F03D078(m_iSound);
         m_iSound = -1;
     }
+}
+
+void TUnk7F219740::Render()
+{
+    TUnkGUIElement::Render();
 }

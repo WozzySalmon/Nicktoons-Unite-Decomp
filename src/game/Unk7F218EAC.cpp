@@ -3,6 +3,7 @@
 // copies.
 
 #include <new>
+#include "game/TUnk7F20EFA4.h"
 #include "toshi/TMemory.h"
 #include "game/TUnk7F218EAC.h"
 #include "game/TUnk80195D14.h"

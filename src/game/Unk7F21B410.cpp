@@ -1,7 +1,6 @@
 // Unit 0x7F21B410-0x7F21BEE4: the location icon.
-
-
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
 #include "game/APlayerEntity.h"
@@ -26,6 +25,9 @@
 #include "game/TUnk801958E8.h"
 #include "game/AFreeCamera.h"
 
+extern const TFLOAT lbl_801984C8;
+
+extern const TFLOAT lbl_801984CC;
 
 // ---- TUnk7F21B410: the location icon ----
 
@@ -114,16 +116,6 @@ void TUnk7F21B410::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F21B410::Unk7F21BBC0(TFLOAT a_fDeltaTime)
-{
-    m_pFrame->m_uiFlags |= 1;
-    m_pIcon->m_uiFlags |= 1;
-    Unk7F21B964();
-}
-
-extern const TFLOAT lbl_801984C8;
-extern const TFLOAT lbl_801984CC;
-
 void TUnk7F21B410::Unk7F21B964()
 {
     TVector2 vScreen;
@@ -171,6 +163,13 @@ void TUnk7F21B410::Unk7F21B964()
     vScreen.x *= fScaleX;
     vScreen.y *= fScaleY;
     Unk7F2AC944(vScreen.x, vScreen.y, 0.0f);
+}
+
+void TUnk7F21B410::Unk7F21BBC0(TFLOAT a_fDeltaTime)
+{
+    m_pFrame->m_uiFlags |= 1;
+    m_pIcon->m_uiFlags |= 1;
+    Unk7F21B964();
 }
 
 // The hidden-owner check: every 0.1 seconds, casts a ray from the camera to
@@ -224,3 +223,7 @@ void TUnk7F21B410::Unk7F21BED8(TINT a_iUnk)
 {
     m_pFrame->m_iUnk3C = a_iUnk;
 }
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT Unk7F21B410_StrippedMinusOne() { return -1.0f; }

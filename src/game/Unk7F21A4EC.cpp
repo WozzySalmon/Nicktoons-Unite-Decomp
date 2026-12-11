@@ -1,7 +1,7 @@
 // Unit 0x7F21A4EC-0x7F21B410: the glow picture.
-
-
 #include <new>
+#include "toshi/TTextureFactory.h"
+#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F2AECAC.h"
 #include "toshi/TMemory.h"
 #include "toshi/Helpers.h"
@@ -19,7 +19,6 @@
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F218C84.h"
-
 
 // ---- TUnk7F21A4EC: the glowing picture with eight icons ----
 
@@ -77,6 +76,34 @@ TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98
 
     m_pUnk9C = new TUnkGUIElement();
     AddChildTail(m_pUnk9C);
+}
+
+TUnk7F21A4EC::~TUnk7F21A4EC()
+{
+    m_pUnk90->RemoveFromParent();
+    delete m_pUnk90;
+    m_pUnk94->RemoveFromParent();
+    delete m_pUnk94;
+    m_pUnk9C->RemoveFromParent();
+    delete m_pUnk9C;
+    for (TINT i = 0; i < 8; i++) {
+        m_apIcon[i]->RemoveFromParent();
+        delete m_apIcon[i];
+    }
+}
+
+void TUnk7F21A4EC::SetShown(TINT a_iShown)
+{
+    m_iUnkAC = a_iShown;
+    if (m_pUnk90)
+        m_pUnk90->SetFlag(1, a_iShown);
+    if (m_pUnk94)
+        m_pUnk94->SetFlag(1, a_iShown);
+    if (m_pUnk9C)
+        m_pUnk9C->SetFlag(1, a_iShown);
+    for (TINT i = 0; i < 8; i++)
+        if (m_apIcon[i])
+            m_apIcon[i]->SetFlag(1, a_iShown);
 }
 
 void TUnk7F21A4EC::Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
@@ -330,32 +357,4 @@ void TUnk7F21A4EC::Unk7F21B3D0(TFLOAT a_fAlpha)
 void TUnk7F21A4EC::Unk7F21B3FC()
 {
     m_pUnk94->m_uiFlags &= ~1u;
-}
-
-TUnk7F21A4EC::~TUnk7F21A4EC()
-{
-    m_pUnk90->RemoveFromParent();
-    delete m_pUnk90;
-    m_pUnk94->RemoveFromParent();
-    delete m_pUnk94;
-    m_pUnk9C->RemoveFromParent();
-    delete m_pUnk9C;
-    for (TINT i = 0; i < 8; i++) {
-        m_apIcon[i]->RemoveFromParent();
-        delete m_apIcon[i];
-    }
-}
-
-void TUnk7F21A4EC::SetShown(TINT a_iShown)
-{
-    m_iUnkAC = a_iShown;
-    if (m_pUnk90)
-        m_pUnk90->SetFlag(1, a_iShown);
-    if (m_pUnk94)
-        m_pUnk94->SetFlag(1, a_iShown);
-    if (m_pUnk9C)
-        m_pUnk9C->SetFlag(1, a_iShown);
-    for (TINT i = 0; i < 8; i++)
-        if (m_apIcon[i])
-            m_apIcon[i]->SetFlag(1, a_iShown);
 }

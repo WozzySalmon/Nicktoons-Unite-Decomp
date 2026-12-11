@@ -4077,15 +4077,19 @@ game/TUnk7F218C84.cpp:
 
 game/Unk7F218EAC.cpp:
 	.vmtext     start:0x7F218EAC end:0x7F219740
+	.rodata     start:0x800A4DE8 end:0x800A4E70
 
 game/Unk7F219740.cpp:
 	.vmtext     start:0x7F219740 end:0x7F21A4EC
+	.rodata     start:0x800A4E70 end:0x800A4FA0
 
 game/Unk7F21A4EC.cpp:
 	.vmtext     start:0x7F21A4EC end:0x7F21B410
+	.rodata     start:0x800A4FA0 end:0x800A5138
 
 game/Unk7F21B410.cpp:
 	.vmtext     start:0x7F21B410 end:0x7F21BEE4
+	.rodata     start:0x800A5138 end:0x800A5280
 
 game/Unk7F21BEE4.cpp:
 	.vmtext     start:0x7F21BEE4 end:0x7F21C30C
