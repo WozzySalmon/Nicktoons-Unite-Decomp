@@ -20796,3 +20796,10 @@ Not fixed:
   free functions over a `TINT[31]`. Also open: the trailing -1.0f, the
   deferred order of Unk145 and TUnk80070460::Unk7F110CF4, "ACrocker" and the
   0.9f/0.5f at the end.
+
+## game/AVlad (.rodata counted)
+
+- Original order (one-piece `tools/splitunit.py`, which also gave the unit its
+  `.rodata` range); vtables named (`_vt.5AVlad`, `.12TUnk7F13ED24`,
+  `.7TObject`) and the second copy of `_vt.t15T2DynamicVector1ZP13ANTCharEntity`
+  at 0x8006A468; -1.0f and 0.0f stand-ins at the end.

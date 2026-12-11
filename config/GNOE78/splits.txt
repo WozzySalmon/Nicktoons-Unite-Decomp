@@ -1563,6 +1563,7 @@ game/AVlad.cpp:
 	.vmtext     start:0x7F0EE484 end:0x7F0F16A4
 	.ctors      start:0x7F314BB0 end:0x7F314BB4
 	.dtors      start:0x7F315494 end:0x7F315498
+	.rodata     start:0x80069D00 end:0x8006A4B8
 
 game/AVladBehaviour.cpp:
 	.vmtext     start:0x7F0F16A4 end:0x7F0F1E5C

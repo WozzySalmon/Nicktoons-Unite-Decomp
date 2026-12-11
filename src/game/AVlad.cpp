@@ -1,6 +1,5 @@
 // Unit 0x7F0EE484-0x7F0F16A4 (was game/Unk7F0EE484.cpp): AVlad
 // (include/game/AVlad.h), the vampire boss.
-
 #include <new>
 // The original's .rodata has this header's "[ERROR] ..." string and two ""
 // strings between "bad_alloc" and this unit's own strings.
@@ -37,9 +36,12 @@
 #include "game/AProjectileVlad.h"
 
 extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
+
 // The three pooled strings built in this unit's static initialiser.
 static TPString8Static s_strVladCapeLp("cape_lp");
+
 static TPString8Static s_strVladFastMissileFire("FastMissileFire");
+
 static TPString8Static s_strVladFastMissileStopFiring("FastMissileStopFiring");
 
 extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
@@ -50,6 +52,7 @@ extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 // The damage of a hit of type a_iType (from the tuning values at
 // lbl_8019599C).
 TINT Unk7F0768D4(TINT a_iType) __asm__("fn_7F0768D4");
+
 // Whether a hit type is one of the attacks (1 to 0x38).
 TBOOL Unk7F0776EC(TINT a_iType) __asm__("fn_7F0776EC");
 
@@ -137,6 +140,116 @@ void AVlad::Unk7F0EEAF0()
     m_apSummonPoints[3] = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Summon_04"));
 }
 
+void AVlad::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    TUnk7F074AC0 *pComponents = &m_oComponents;
+    if (pComponents->m_pUnk14->m_iUnk10 != 0) {
+        pChar->ANTCharEntity::Unk7F082B5C(a_fDeltaTime);
+        return;
+    }
+
+    T2DynamicVector<ANTCharEntity *> *pNearby = &m_oVec480;
+    TUnk7F1E939C *pFists = &m_oUnk4B0;
+    void *pTarget = static_cast<AAIBehaviour *>((void *)pComponents->m_pBehaviour)->Unk7F1B9338();
+    if (Unk7F084688() != 0 && Unk7F084624() != 0x83) {
+        Unk7F084690();
+        if (m_pUnk4AC->m_iUnk18 != 0)
+            m_pUnk4AC->Unk7F1E6144();
+        FindComponent<AVladSchedule>()->Unk7F1C1548(0x10);
+    }
+    if (pTarget && m_iUnk418 == 0)
+        Unk7F0BFDC4();
+
+    if (!(m_fUnk434 <= 0.0f))
+        m_fUnk434 -= a_fDeltaTime;
+    if (!(m_fUnk438 <= 0.0f))
+        m_fUnk438 -= a_fDeltaTime;
+    if (!Unk7F0C0840() && m_iUnk42C > 0 && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iUnkCC &&
+        !(m_fUnk438 >= 0.0f)) {
+        m_iUnk42C--;
+        m_fUnk438 = g_pUnk80195B1C->m_pUnkC->m_fUnkD0;
+    }
+
+    m_pUnk4AC->Unk7F1E621C(a_fDeltaTime);
+    m_pShield410->Unk7F082B5C(a_fDeltaTime);
+    Unk7F0EF8E8(a_fDeltaTime);
+    Unk7F0EF1FC();
+    AEnemyBoss::Unk7F082B5C(a_fDeltaTime);
+
+    if (m_iUnk498 == 6) {
+        TVector4 vPosition = m_vUnk450;
+        TFLOAT fDrop;
+        if (!(m_fUnk43C <= 0.0f)) {
+            m_fUnk43C -= a_fDeltaTime;
+            fDrop = (1.5f - m_fUnk43C) * 2.0f * 0.6666667f;
+        } else {
+            fDrop = 2.0f;
+        }
+        vPosition.y -= fDrop;
+        Unk7F084118(vPosition);
+    } else if (m_iUnk498 == 7) {
+        TVector4 vPosition = m_vUnk450;
+        TFLOAT fDrop;
+        if (!(m_fUnk43C <= 0.0f)) {
+            m_fUnk43C -= a_fDeltaTime;
+            fDrop = m_fUnk43C * 2.0f * 0.6666667f;
+        } else {
+            fDrop = 0.0f;
+        }
+        vPosition.y -= fDrop;
+        Unk7F084118(vPosition);
+    }
+
+    // The nearby players: start again when one has gone, then add the
+    // missing ones.
+    for (TINT i = 0; i < pNearby->Size(); i++) {
+        if (static_cast<ANTCharEntity *>(pNearby->At(i))->Unk7F080388() == 0) {
+            pNearby->Clear();
+            break;
+        }
+    }
+    if (pNearby->Size() < (TINT)TUnk80195D14::ms_pSingleton->Unk7F1C6A0C()) {
+        for (TINT i = 0; i < 4; i++) {
+            if (TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i) &&
+                TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i)->Unk7F080388()) {
+                ANTCharEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i);
+                pNearby->PushBack(pPlayer);
+            }
+        }
+    }
+    pFists->Unk7F1E9F34(a_fDeltaTime);
+}
+
+void AVlad::Unk7F0EF1FC()
+{
+    if (Unk7F084624() == 0x83 && m_pShield410->Unk7F1ED4DC() != 0) {
+        m_pShield410->Unk7F1ECBF8();
+    } else if (m_iUnk498 == 0) {
+        m_vUnk450 = m_vTranslation;
+        Unk7F0EF4A4(2);
+        if (m_pShield410->Unk7F1ED4DC() == 0)
+            m_pShield410->Unk7F1ECAC4();
+    } else if (m_iUnk414 != 1 && !(m_fUnk434 >= 0.0f)) {
+        switch (m_iUnk498) {
+        case 2:
+        case 8:
+            Unk7F0EF4A4(3);
+            break;
+        case 4:
+            if (!((TFLOAT)m_iUnk180 <= (TFLOAT)m_iUnk17C * 0.5f))
+                Unk7F0EF4A4(1);
+            else
+                Unk7F0EF4A4(5);
+            break;
+        case 6:
+            Unk7F0EF4A4(7);
+            FindComponent<AVladSchedule>()->Unk7F1C1548(0x50);
+            break;
+        }
+    }
+}
+
 void AVlad::Unk7F0EF4A4(TINT a_iState)
 {
     if (a_iState == 2)
@@ -184,33 +297,12 @@ void AVlad::Unk7F0EF4A4(TINT a_iState)
     m_iUnk498 = a_iState;
 }
 
-void AVlad::Unk7F0EF1FC()
+TFLOAT AVlad::Unk7F0C3D00()
 {
-    if (Unk7F084624() == 0x83 && m_pShield410->Unk7F1ED4DC() != 0) {
-        m_pShield410->Unk7F1ECBF8();
-    } else if (m_iUnk498 == 0) {
-        m_vUnk450 = m_vTranslation;
-        Unk7F0EF4A4(2);
-        if (m_pShield410->Unk7F1ED4DC() == 0)
-            m_pShield410->Unk7F1ECAC4();
-    } else if (m_iUnk414 != 1 && !(m_fUnk434 >= 0.0f)) {
-        switch (m_iUnk498) {
-        case 2:
-        case 8:
-            Unk7F0EF4A4(3);
-            break;
-        case 4:
-            if (!((TFLOAT)m_iUnk180 <= (TFLOAT)m_iUnk17C * 0.5f))
-                Unk7F0EF4A4(1);
-            else
-                Unk7F0EF4A4(5);
-            break;
-        case 6:
-            Unk7F0EF4A4(7);
-            FindComponent<AVladSchedule>()->Unk7F1C1548(0x50);
-            break;
-        }
-    }
+    TUnk7F0F5E48Object *p = g_pUnk80195B1C->m_pUnkC;
+    if (m_iUnk42C < p->m_iUnkCC)
+        return (TFLOAT)(p->m_iUnkCC - m_iUnk42C) / (TFLOAT)p->m_iUnkCC;
+    return 0.0f;
 }
 
 void AVlad::Unk7F0EF8E8(TFLOAT a_fDeltaTime)
@@ -288,6 +380,27 @@ void AVlad::Unk7F0EFA14()
     m_iUnk428++;
 }
 
+AVladBehaviour *AVlad::Unk7F079730()
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    AVladBehaviour *pBehaviour = (AVladBehaviour *)AVladBehaviour::ms_oClass.CreateObject();
+    pBehaviour->Unk10(pChar);
+    pBehaviour->m_pUnk0C = pChar;
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
+    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
+    return pBehaviour;
+}
+
+void AVlad::Unk7F0797A4()
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    AVladSchedule *pSchedule = (AVladSchedule *)AVladSchedule::ms_oClass.CreateObject();
+    pSchedule->Unk10(pChar);
+    pSchedule->m_pUnk0C = pChar;
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
+    pChar->m_oComponents.Unk7F074AB4(pSchedule);
+}
+
 void AVlad::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (Unk7F084624() == 0x83)
@@ -324,27 +437,6 @@ void AVlad::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             AEnemyBoss::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
         }
     }
-}
-
-AVladBehaviour *AVlad::Unk7F079730()
-{
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    AVladBehaviour *pBehaviour = (AVladBehaviour *)AVladBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(pChar);
-    pBehaviour->m_pUnk0C = pChar;
-    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
-    return pBehaviour;
-}
-
-void AVlad::Unk7F0797A4()
-{
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    AVladSchedule *pSchedule = (AVladSchedule *)AVladSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(pChar);
-    pSchedule->m_pUnk0C = pChar;
-    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
 ANTCharEntity *AVlad::Unk7F0F04B0()
@@ -522,6 +614,13 @@ void AVlad::Unk7F084690()
         m_pShield410->Unk7F1ECBF8();
 }
 
+void AVlad::Unk7F0BCCC0(TINT a_iUnk)
+{
+    AEnemyBoss::Unk7F0BCCC0(a_iUnk);
+    AVladSchedule *pSchedule = static_cast<ANTWorldEntity *>(static_cast<ANTCharEntity *>(this))->FindComponent<AVladSchedule>();
+    pSchedule->Unk7F1C1548(1);
+}
+
 void AVlad::Unk7F0F0EF8()
 {
     TINT iBest = 0;
@@ -589,6 +688,13 @@ void AVlad::Unk7F083414(void *a_pUnk, TINT a_iCount)
     m_oUnk4B0.Unk7F1EA844();
 }
 
+void AVlad::Unk7F0F12C0()
+{
+    TUnk7F1E939C *pHelper = &m_oUnk4B0;
+    if (pHelper->m_iUnk3C != 0)
+        pHelper->Unk7F1E9EB0();
+}
+
 TFLOAT AVlad::Unk7F0F12F0()
 {
     if (m_iUnk180 >= m_iUnk17C)
@@ -600,13 +706,6 @@ TFLOAT AVlad::Unk7F0F12F0()
     TFLOAT fLow = g_pUnk80195B1C->m_pUnkC->m_fUnkA8;
     TFLOAT fHigh = g_pUnk80195B1C->m_pUnkC->m_fUnkAC;
     return (fHigh - fLow) * (1.0f - (fCurrent - 0.1f) / fMax + 0.1f) + fLow;
-}
-
-void AVlad::Unk7F0F12C0()
-{
-    TUnk7F1E939C *pHelper = &m_oUnk4B0;
-    if (pHelper->m_iUnk3C != 0)
-        pHelper->Unk7F1E9EB0();
 }
 
 TBOOL AVlad::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
@@ -631,101 +730,19 @@ void AVlad::Unk7F0BFB04(TINT a_iUnk)
     AEnemy::Unk7F0BFB04(a_iUnk);
 }
 
-void AVlad::Unk7F0BCCC0(TINT a_iUnk)
+inline TINT AVlad::Unk145() { return 0x11; }
+
+inline TINT AVlad::Unk7F0C0840() { return (m_iUnk498 ^ 8) == 0; }
+
+// The original's last function constants, -1.0f and 0.0f, are read by no
+// code: constants of functions the linker removed (TSTRIPPED). These
+// stand-ins give them.
+static TSTRIPPED TFLOAT AVlad_StrippedConstant1()
 {
-    AEnemyBoss::Unk7F0BCCC0(a_iUnk);
-    AVladSchedule *pSchedule = static_cast<ANTWorldEntity *>(static_cast<ANTCharEntity *>(this))->FindComponent<AVladSchedule>();
-    pSchedule->Unk7F1C1548(1);
+    return -1.0f;
 }
 
-void AVlad::Unk7F082B5C(TFLOAT a_fDeltaTime)
+static TSTRIPPED TFLOAT AVlad_StrippedConstant2()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    TUnk7F074AC0 *pComponents = &m_oComponents;
-    if (pComponents->m_pUnk14->m_iUnk10 != 0) {
-        pChar->ANTCharEntity::Unk7F082B5C(a_fDeltaTime);
-        return;
-    }
-
-    T2DynamicVector<ANTCharEntity *> *pNearby = &m_oVec480;
-    TUnk7F1E939C *pFists = &m_oUnk4B0;
-    void *pTarget = static_cast<AAIBehaviour *>((void *)pComponents->m_pBehaviour)->Unk7F1B9338();
-    if (Unk7F084688() != 0 && Unk7F084624() != 0x83) {
-        Unk7F084690();
-        if (m_pUnk4AC->m_iUnk18 != 0)
-            m_pUnk4AC->Unk7F1E6144();
-        FindComponent<AVladSchedule>()->Unk7F1C1548(0x10);
-    }
-    if (pTarget && m_iUnk418 == 0)
-        Unk7F0BFDC4();
-
-    if (!(m_fUnk434 <= 0.0f))
-        m_fUnk434 -= a_fDeltaTime;
-    if (!(m_fUnk438 <= 0.0f))
-        m_fUnk438 -= a_fDeltaTime;
-    if (!Unk7F0C0840() && m_iUnk42C > 0 && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iUnkCC &&
-        !(m_fUnk438 >= 0.0f)) {
-        m_iUnk42C--;
-        m_fUnk438 = g_pUnk80195B1C->m_pUnkC->m_fUnkD0;
-    }
-
-    m_pUnk4AC->Unk7F1E621C(a_fDeltaTime);
-    m_pShield410->Unk7F082B5C(a_fDeltaTime);
-    Unk7F0EF8E8(a_fDeltaTime);
-    Unk7F0EF1FC();
-    AEnemyBoss::Unk7F082B5C(a_fDeltaTime);
-
-    if (m_iUnk498 == 6) {
-        TVector4 vPosition = m_vUnk450;
-        TFLOAT fDrop;
-        if (!(m_fUnk43C <= 0.0f)) {
-            m_fUnk43C -= a_fDeltaTime;
-            fDrop = (1.5f - m_fUnk43C) * 2.0f * 0.6666667f;
-        } else {
-            fDrop = 2.0f;
-        }
-        vPosition.y -= fDrop;
-        Unk7F084118(vPosition);
-    } else if (m_iUnk498 == 7) {
-        TVector4 vPosition = m_vUnk450;
-        TFLOAT fDrop;
-        if (!(m_fUnk43C <= 0.0f)) {
-            m_fUnk43C -= a_fDeltaTime;
-            fDrop = m_fUnk43C * 2.0f * 0.6666667f;
-        } else {
-            fDrop = 0.0f;
-        }
-        vPosition.y -= fDrop;
-        Unk7F084118(vPosition);
-    }
-
-    // The nearby players: start again when one has gone, then add the
-    // missing ones.
-    for (TINT i = 0; i < pNearby->Size(); i++) {
-        if (static_cast<ANTCharEntity *>(pNearby->At(i))->Unk7F080388() == 0) {
-            pNearby->Clear();
-            break;
-        }
-    }
-    if (pNearby->Size() < (TINT)TUnk80195D14::ms_pSingleton->Unk7F1C6A0C()) {
-        for (TINT i = 0; i < 4; i++) {
-            if (TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i) &&
-                TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i)->Unk7F080388()) {
-                ANTCharEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i);
-                pNearby->PushBack(pPlayer);
-            }
-        }
-    }
-    pFists->Unk7F1E9F34(a_fDeltaTime);
-}
-
-TFLOAT AVlad::Unk7F0C3D00()
-{
-    TUnk7F0F5E48Object *p = g_pUnk80195B1C->m_pUnkC;
-    if (m_iUnk42C < p->m_iUnkCC)
-        return (TFLOAT)(p->m_iUnkCC - m_iUnk42C) / (TFLOAT)p->m_iUnkCC;
     return 0.0f;
 }
-
-inline TINT AVlad::Unk145() { return 0x11; }
-inline TINT AVlad::Unk7F0C0840() { return (m_iUnk498 ^ 8) == 0; }
