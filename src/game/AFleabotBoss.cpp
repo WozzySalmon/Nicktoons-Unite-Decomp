@@ -610,7 +610,7 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
         }
         for (TINT i = 0; i <= 1; i++) {
             TVector4 vSide = vVelocity;
-            TFLOAT fAngle = g_pUnk80195B1C->m_pUnkC->m_fUnk80 * 0.017453292f;
+            TFLOAT fAngle = g_pUnk80195B1C->m_pUnkC->m_fUnk80 * 0.017453294f;
             vSide.RotateY(i == 1 ? -fAngle : fAngle);
             AProjectileFleabotBossBomb *pBomb =
                 (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vSide);
@@ -787,10 +787,6 @@ void AFleabotBoss::Unk7F101F50()
         m_pUnk510 = TNULL;
     }
 }
-void AFleabotBoss::Unk7F0C07D8()
-{
-    TUnk80195AE0::ms_pSingleton->Unk7F0C4630(this);
-}
 void AFleabotBoss::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (!(m_fUnk440 >= 0.0f)) {
@@ -808,6 +804,11 @@ void AFleabotBoss::Unk7F084690()
         bActive = 0;
     if (bActive != 0)
         pEffect->Unk7F1E8FDC();
+}
+
+void AFleabotBoss::Unk7F0C07D8()
+{
+    TUnk80195AE0::ms_pSingleton->Unk7F0C4630(this);
 }
 
 
@@ -842,4 +843,11 @@ inline void AFleabotBoss::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk
     // The original calls slot 99 of the character part (AEnemyBoss's
     // Unk7F07E24C), after stepping over AEnemy's 0x10-byte first base.
     Unk7F07E24C();
+}
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT AFleabotBoss_StrippedConstant()
+{
+    return -1.0f;
 }

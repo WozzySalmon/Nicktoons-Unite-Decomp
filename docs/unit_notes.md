@@ -20964,3 +20964,9 @@ Not fixed:
 - TGUIComponent tried the same way and reverted: its error strings differ
   from the original's ("TGUIComponent: Element parameter '...", "Unspecified
   type for function", "Unknown function type") and its code is 0xCC short.
+
+## game/AFleabotBoss (.rodata counted)
+
+- Unk7F0C07D8 moved after Unk7F084690 (original order); the degree factor in
+  Unk7F080534 is `0.017453294f` (0x3C8EFA36, as everywhere else; it was
+  `0.017453292f`); trailing -1.0f stand-in.
