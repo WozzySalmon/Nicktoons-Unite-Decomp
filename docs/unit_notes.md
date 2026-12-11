@@ -20970,3 +20970,10 @@ Not fixed:
 - Unk7F0C07D8 moved after Unk7F084690 (original order); the degree factor in
   Unk7F080534 is `0.017453294f` (0x3C8EFA36, as everywhere else; it was
   `0.017453292f`); trailing -1.0f stand-in.
+
+## game/APropSeesaw (functions' constants counted)
+
+- `TRenderName.h`/`TTextureFactory.h` after `<new>`, original order (one-piece
+  splitunit), trailing -1.0f stand-in. Still open: four functions differ;
+  Unk7F0836B8's original pools -0.25f before 0.25f (writing the branches
+  the other way round gives that but 115 off instead of 111).

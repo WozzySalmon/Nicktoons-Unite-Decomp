@@ -1,7 +1,8 @@
 // Unit 0x7F15A8FC-0x7F15C208 (was game/Unk7F15A8FC.cpp): APropSeesaw
 // (include/game/APropSeesaw.h).
-
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/APropSeesaw.h"
 #include "game/APlayerEntity.h"
 #include "game/AAnimatableObject.h"
@@ -22,17 +23,29 @@ TDEFINE_CLASS(APropSeesaw, AWorldPropAnimated, 0x10000, 16);
 TVector4 s_vecSeesawUnk8012B160(2.175f, 0.65f, 0.48f, 1.0f);
 
 extern const TFLOAT g_fUnk80195BF0 __asm__("lbl_80195BF0");
+
 extern const TFLOAT g_fUnk80195BF4 __asm__("lbl_80195BF4");
+
 extern const TFLOAT g_fUnk80195BF8 __asm__("lbl_80195BF8");
+
 extern const TFLOAT g_fUnk80195BFC __asm__("lbl_80195BFC");
+
 extern const TFLOAT g_fUnk80195C00 __asm__("lbl_80195C00");
+
 extern const TFLOAT g_fUnk80195C04 __asm__("lbl_80195C04");
+
 extern const TFLOAT g_fUnk80195C08 __asm__("lbl_80195C08");
+
 extern const TFLOAT g_fUnk80195C0C __asm__("lbl_80195C0C");
+
 extern const TFLOAT g_fUnk80195C10 __asm__("lbl_80195C10");
+
 extern const TFLOAT g_fUnk80195C14 __asm__("lbl_80195C14");
+
 extern const TFLOAT g_fUnk801984F0 __asm__("lbl_801984F0");
+
 extern TPString8 lbl_80197174;
+
 extern TPString8 lbl_80196E68 __asm__("lbl_80196E68");
 
 APropSeesaw::APropSeesaw()
@@ -184,42 +197,6 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
     TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
     if (pAnim)
         pAnim->Unk7F024680(m_fUnk174 * m_fUnk178);
-}
-
-TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
-{
-    if (!(a_rcVec.y > 0.0f))
-        return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pMotor->m_pUnk0C;
-    const TVector4 &rTranslation = pEntity->m_vTranslation;
-    TMatrix44 oInverse;
-    oInverse.InvertOrthogonal(Unk7F083F24());
-    TVector4 oVec = rTranslation;
-    TMatrix44::TransformVector(oVec, oInverse, oVec);
-
-    TVector4 oOut;
-    a_pMotor->Unk17(oOut);
-    TFLOAT fValue = m_fUnk170 * oVec.x;
-    TFLOAT fDiff = 0.0f;
-    bool bNegative = false;
-    if (!(fValue < 0.0f)) {
-        if (fValue >= a_rcVec.y) {
-            return TVector4(0.0f, 0.0f, 0.0f, -1.0f);
-        } else {
-            fDiff = fValue - oOut.y;
-        }
-    } else {
-        bNegative = true;
-        fDiff = fValue - oOut.y;
-    }
-    TFLOAT fFactor = 0.0f;
-    bool bPositive = (oVec.x >= 0.0f && m_fUnk174 > 0.0f) || (oVec.x < 0.0f && m_fUnk174 < 1.0f);
-    if (bPositive && !bNegative)
-        fFactor = (fabs(m_fUnk170) > g_fUnk801984F0) ? g_fUnk80195C10 : g_fUnk80195C0C;
-    fDiff = fDiff * (1.0f - fFactor);
-    fDiff = TMath::Max(fDiff, -g_fUnk80195C14);
-    fDiff = TMath::Min(fDiff, g_fUnk80195C14);
-    return TVector4(0.0f, fDiff, 0.0f, -1.0f);
 }
 
 void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -376,4 +353,47 @@ void APropSeesaw::Unk7F15BEA0(AAINode **a_ppA, AAINode **a_ppB)
 {
     *a_ppA = m_pUnk18C;
     *a_ppB = m_pUnk190;
+}
+
+TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
+{
+    if (!(a_rcVec.y > 0.0f))
+        return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
+    ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pMotor->m_pUnk0C;
+    const TVector4 &rTranslation = pEntity->m_vTranslation;
+    TMatrix44 oInverse;
+    oInverse.InvertOrthogonal(Unk7F083F24());
+    TVector4 oVec = rTranslation;
+    TMatrix44::TransformVector(oVec, oInverse, oVec);
+
+    TVector4 oOut;
+    a_pMotor->Unk17(oOut);
+    TFLOAT fValue = m_fUnk170 * oVec.x;
+    TFLOAT fDiff = 0.0f;
+    bool bNegative = false;
+    if (!(fValue < 0.0f)) {
+        if (fValue >= a_rcVec.y) {
+            return TVector4(0.0f, 0.0f, 0.0f, -1.0f);
+        } else {
+            fDiff = fValue - oOut.y;
+        }
+    } else {
+        bNegative = true;
+        fDiff = fValue - oOut.y;
+    }
+    TFLOAT fFactor = 0.0f;
+    bool bPositive = (oVec.x >= 0.0f && m_fUnk174 > 0.0f) || (oVec.x < 0.0f && m_fUnk174 < 1.0f);
+    if (bPositive && !bNegative)
+        fFactor = (fabs(m_fUnk170) > g_fUnk801984F0) ? g_fUnk80195C10 : g_fUnk80195C0C;
+    fDiff = fDiff * (1.0f - fFactor);
+    fDiff = TMath::Max(fDiff, -g_fUnk80195C14);
+    fDiff = TMath::Min(fDiff, g_fUnk80195C14);
+    return TVector4(0.0f, fDiff, 0.0f, -1.0f);
+}
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT APropSeesaw_StrippedConstant()
+{
+    return -1.0f;
 }
