@@ -101,7 +101,7 @@ void TUnk7F21863C::Unk7F218A1C()
         *pString = "[*not found*]";
     } else {
         pString = &m_strUnkC8;
-        *pString = (const TWCHAR *)L"";
+        *pString = TS16_LITERAL("\000 \000");
         *pString += (const TWCHAR *)iAction;
     }
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
