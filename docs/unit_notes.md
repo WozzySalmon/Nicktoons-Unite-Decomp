@@ -21255,3 +21255,12 @@ Not fixed:
   the original has 48, 50; after `TUnk7F1D2778`'s constructor the original
   has an unreferenced `L"Maximum weapon name width"` and `fn_7F1D3274`'s
   `L"??"` before `fn_7F1D2A68`'s strings.
+
+### game/Unk7F062D44 (collision world) `.rodata`
+
+- Owns `.rodata` 0x8004FAE0-0x8004FB98 (block 176; `lbl_8004FAB4` cut at
+  its start): `toshi/TTextureFactory.h` after `<new>`, functions in address
+  order (one-piece `splitunit`, fncmp unchanged), and a stripped stand-in for
+  the unreferenced 0.0f, -1.0f before the vtable
+  (`a_bFlag ? 0.0f : -1.0f` pools them in that order).
+- Left: `fn_7F063950` (125 off) and `fn_7F064734` (2 off).
