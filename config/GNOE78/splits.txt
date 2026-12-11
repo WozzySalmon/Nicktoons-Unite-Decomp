@@ -990,6 +990,7 @@ game/Unk7F0882E4.cpp:
 
 game/Unk7F08861C.cpp:
 	.vmtext     start:0x7F08861C end:0x7F0895D8
+	.rodata     start:0x80055A50 end:0x80055B28
 
 game/Unk7F0895D8.cpp:
 	.vmtext     start:0x7F0895D8 end:0x7F0899C0

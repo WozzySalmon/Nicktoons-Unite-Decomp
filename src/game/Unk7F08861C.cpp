@@ -19,6 +19,15 @@
 
 extern T2GlobalAllocator lbl_80197624;
 
+// A 0.0f comes first in the original's constants, and no code reads it: a
+// constant of a function the linker removed (TSTRIPPED,
+// include/toshi/Defines.h). This stand-in gives it; what the function was is
+// unknown.
+static TSTRIPPED TFLOAT Unk7F08861C_StrippedConstant()
+{
+    return 0.0f;
+}
+
 TUnk7F08861C::TUnk7F08861C(ANTWorldEntity *a_pOwner)
     : m_pOwner(a_pOwner), m_oTargets(&lbl_80197624, 5, 1), m_iUnk34(0)
 {
