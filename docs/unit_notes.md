@@ -20813,3 +20813,18 @@ Not fixed:
   header and a trailing -1.0f stand-in.
 - APropPlatform tried the same way: Unk7F0828CC and Unk7F084834 differ and
   their constants with them, so its data can't match yet.
+
+## game/Unk7F06A114 (.rodata counted)
+
+- Original order (one-piece splitunit). `~TUnk7F06A114Lists` and
+  `~TUnk7F06A114Camera` are inline: the original writes them after the
+  static initialiser, and with the camera's destructor inline its inline
+  constructor is no longer written out. The `_GLOBAL_` functions are now
+  named after the constructor (the first global defined).
+- The phase texture table (lbl_800504A0) is defined at the end of the file,
+  where the original has its strings; fn_7F06B7FC and Unk7F06C644 use the
+  literals 1.0f and 0.0f instead of extern labels into this unit's own data.
+- `_vt.t15T2DynamicVector1Z8TString8` second copy at 0x80050528; -1.0f
+  stand-in at the end.
+- Still open: Size<TUnk7F05A510*> and TUnk7F06A114Neighbours::Add come out in
+  the reverse order (in the original Add was probably a template instance).
