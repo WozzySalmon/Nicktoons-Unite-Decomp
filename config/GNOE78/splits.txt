@@ -3483,6 +3483,7 @@ game/Unk7F1DB2C4.cpp:
 game/Unk7F1DB3D8.cpp:
 	.vmtext     start:0x7F1DB3D8 end:0x7F1DC898
 	.rodata     start:0x8009B090 end:0x8009B178
+	.sdata2     start:0x80198260 end:0x80198268
 
 game/Unk7F1DC898.cpp:
 	.vmtext     start:0x7F1DC898 end:0x7F1DDAA8
@@ -3491,10 +3492,12 @@ game/Unk7F1DC898.cpp:
 game/Unk7F1DDAA8.cpp:
 	.vmtext     start:0x7F1DDAA8 end:0x7F1DE9D0
 	.rodata     start:0x8009B268 end:0x8009B328
+	.sdata2     start:0x80198290 end:0x80198298
 
 game/Unk7F1DE9D0.cpp:
 	.vmtext     start:0x7F1DE9D0 end:0x7F1DF694
 	.rodata     start:0x8009B328 end:0x8009B3E0
+	.sdata2     start:0x801982A8 end:0x801982B0
 
 game/Unk7F1DF694.cpp:
 	.vmtext     start:0x7F1DF694 end:0x7F1DFF10
