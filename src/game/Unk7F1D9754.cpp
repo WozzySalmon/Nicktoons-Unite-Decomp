@@ -2,6 +2,7 @@
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"

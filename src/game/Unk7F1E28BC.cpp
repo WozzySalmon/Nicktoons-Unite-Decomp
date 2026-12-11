@@ -1,6 +1,7 @@
 // Unit 0x7F1E28BC-0x7F1E3154: TUnk7F1E28BC (include/game/TUnk7F1E28BC.h), the
 // shrink ray's effect: beams from the ray's target to nearby characters.
 #include <new>
+#include "game/TUnk7F20EFA4.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"
 #include "toshi/TMemory.h"

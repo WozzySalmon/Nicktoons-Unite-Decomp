@@ -1,5 +1,6 @@
 // Unit 0x7F2029D8-0x7F203068: TUnk7F2029D8.
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 #include "toshi/TColor.h"

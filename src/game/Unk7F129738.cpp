@@ -3,6 +3,7 @@
 // 9a0e50c2. Still NonMatching.
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AModelInstance.h"
 #include "game/ANamedAnimationSet.h"

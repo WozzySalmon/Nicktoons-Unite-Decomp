@@ -3,6 +3,7 @@
 // "bad_alloc" strings, so this is still more than one source file.
 
 #include <new>
+#include "game/TUnk7F20EFA4.h"
 #include "toshi/TObject.h"
 #include "game/TUnk801956B4.h"
 #include "game/TUnk801956B8.h"

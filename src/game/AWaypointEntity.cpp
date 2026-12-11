@@ -1,6 +1,7 @@
 // Unit 0x7F1AB5C4-0x7F1ABBCC: AWaypointEntity (include/game/AWaypointEntity.h).
 
 #include <new>
+#include "game/TUnk7F20EFA4.h"
 #include "game/AWaypointEntity.h"
 #include "game/TUnk7F069E78.h"
 #include "toshi/TStringManager.h"

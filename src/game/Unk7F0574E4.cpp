@@ -1,5 +1,6 @@
 // Unit 0x7F0574E4-0x7F057970: Unk7F0574E4.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/AApplication.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F057970.h"

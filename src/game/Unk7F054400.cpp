@@ -1,5 +1,6 @@
 // Unit 0x7F054400-0x7F0550E4: Unk7F054400.
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/AMultiViewportManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/TUnk7F053798.h"

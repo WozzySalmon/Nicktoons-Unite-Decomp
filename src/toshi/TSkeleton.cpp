@@ -6,6 +6,7 @@
 
 #include <new>
 #include "toshi/TSkeleton.h"
+#include "toshi/TRenderName.h"
 #include "toshi/TMemory.h"
 #include "toshi/TFile.h"
 #include "toshi/TKernelInterface.h"

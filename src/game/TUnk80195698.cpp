@@ -1,6 +1,7 @@
 // Unit 0x7F026E40-0x7F0274D8: TUnk80195698, the button sequence reader, and
 // the functions its sequences run (include/game/TUnk80195698.h).
 #include <new>
+#include "game/TUnk7F20EFA4.h"
 #include "game/AInputMap.h"
 #include "game/AGoddardSaveState.h"
 #include "game/AApplication.h"

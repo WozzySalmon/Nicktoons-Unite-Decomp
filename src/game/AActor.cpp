@@ -3,6 +3,7 @@
 // c_r_hand animation breakpoint (include/game/AActor.h).
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/AActor.h"
 #include "game/ASoundManager.h"
 #include "game/AProjectileVlad.h"

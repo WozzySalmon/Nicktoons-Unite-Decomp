@@ -1,9 +1,10 @@
 // Unit 0x7F1896A4-0x7F18A464 (was game/Unk7F1896A4.cpp): AProjectileWaterCannon.
 
 #include <new>
+#include "toshi/TTextureFactory.h"
+#include "game/TUnk7F20EFA4.h"
 // Nothing here uses them, but the original's .rodata has these strings after
 // "bad_alloc", before this unit's floats and vtable.
-#include "toshi/TTextureFactory.h"
 #include "game/AProjectileWaterCannon.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponGhostPhaseableImpl.h"

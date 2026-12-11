@@ -1,5 +1,6 @@
 // Unit 0x7F05B9F8-0x7F05DBBC: AModelInstance (with the static initialiser).
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/AApplication.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F057970.h"

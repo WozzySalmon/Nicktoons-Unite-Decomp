@@ -1,5 +1,7 @@
 // Unit 0x7F05ABDC-0x7F05B9F8: TUnk7F05ABDC.
 #include <new>
+#include "toshi/TTextureFactory.h"
+#include "game/TUnk7F20EFA4.h"
 #include "game/AApplication.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F057970.h"

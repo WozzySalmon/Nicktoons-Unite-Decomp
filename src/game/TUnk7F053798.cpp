@@ -1,5 +1,6 @@
 // Unit 0x7F053798-0x7F054400: TUnk7F053798.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/AMultiViewportManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/TUnk7F053798.h"

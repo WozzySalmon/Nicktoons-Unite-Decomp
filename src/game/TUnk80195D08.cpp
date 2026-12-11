@@ -1,5 +1,6 @@
 // Unit 0x7F1C2F6C-0x7F1C5420: TUnk80195D08.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TArray.h"
 #include "game/TUnk80195918.h"

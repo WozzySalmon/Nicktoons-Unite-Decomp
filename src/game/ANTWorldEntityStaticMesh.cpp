@@ -6,6 +6,7 @@
 // states by testing its bounding sphere against a list of planes.
 
 #include <new>
+#include "game/TUnk7F20EFA4.h"
 #include "game/ANTWorldEntityStaticMesh.h"
 #include "game/TUnk7F069E78.h"
 #include "game/AModelInstance.h"

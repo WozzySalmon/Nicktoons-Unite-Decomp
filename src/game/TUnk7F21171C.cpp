@@ -1,5 +1,6 @@
 // Unit 0x7F21171C-0x7F211D54: TUnk7F21171C.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 #include "toshi/TColor.h"

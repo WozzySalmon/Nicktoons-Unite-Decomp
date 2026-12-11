@@ -2,6 +2,7 @@
 // its TClass; method names keep their original addresses.
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/ANTEntityManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AWorldPropStatic.h"
