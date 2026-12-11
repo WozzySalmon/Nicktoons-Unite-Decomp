@@ -20784,3 +20784,15 @@ Not fixed:
   `AWeaponFoamGloves.h` defined inline now live in AWeaponFoamGloves.cpp, so
   they no longer land in ABob; ADoomsdayTrooper gets its own ribbon stand-ins
   (as AGhost has).
+
+## game/ACrocker (order fixed, .rodata open)
+
+- Definitions are in original order (one-piece `tools/splitunit.py`).
+- `.rodata` can't match until the boss state's vtable is real data:
+  `g_aCrockerStateVtable` (0x80070350, 31 slots) is the vtable of a class
+  derived from AFadeTransitionState (slot 3 the destructor Unk7F110F00, 15
+  Unk7F111010 = OnUpdate, 16 Unk7F110FB0 = OnInsertion, 28 Unk7F110F30, 29
+  Unk7F110F54; the rest AFadeTransitionState's/AGameState's), written here as
+  free functions over a `TINT[31]`. Also open: the trailing -1.0f, the
+  deferred order of Unk145 and TUnk80070460::Unk7F110CF4, "ACrocker" and the
+  0.9f/0.5f at the end.
