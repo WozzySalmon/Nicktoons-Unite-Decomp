@@ -4532,8 +4532,12 @@ toshi/TGUIEffectManager.cpp:
 	.rodata     start:0x800AABC0 end:0x800AADE8
 	.bss        start:0x8012DDE8 end:0x8012DF08
 
+toshi/TGUIFont.cpp:
+	.vmtext     start:0x7F26245C end:0x7F262DB4
+	.rodata     start:0x800AADE8 end:0x800AAE38
+
 toshi/TGUIInputContext.cpp:
-	.vmtext     start:0x7F26245C end:0x7F2631C8
+	.vmtext     start:0x7F262DB4 end:0x7F2631C8
 	.ctors      start:0x7F3150D0 end:0x7F3150D4
 	.dtors      start:0x7F31597C end:0x7F315980
 	.rodata     start:0x800AAE38 end:0x800AAEC0

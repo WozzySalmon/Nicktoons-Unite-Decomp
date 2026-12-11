@@ -1163,6 +1163,7 @@ config.libs = [
             Object(Matching, "toshi/TVertexFactoryResource.cpp"),
             Object(NonMatching, "toshi/PProperties.cpp"),
             Object(Matching, "toshi/TGUIStretch5x1Component.cpp"),
+            Object(NonMatching, "toshi/TGUIFont.cpp"),
             Object(NonMatching, "toshi/TGUIInputContext.cpp"),
             Object(NonMatching, "toshi/TGUIDeserialisable.cpp"),
             Object(NonMatching, "toshi/TGUITextureAnimationBlock.cpp"),

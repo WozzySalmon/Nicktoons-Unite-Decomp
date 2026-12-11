@@ -8324,7 +8324,10 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   (`GetFontHeight`-`BreakStringEuropean`, apart from `Unk7F26252C`, which is
   TGUIInputContext's accessor) belong to earlier source files: their rodata
   (the floats/strings before 0x800AAE38 and the vtable at 0x800AAE08) is not
-  owned by this unit, so the unit should be split there. `TUnk7F26245C` is one
+  owned by this unit, so the unit should be split there. Done: they are now
+  `toshi/TGUIFont.cpp` (0x7F26245C-0x7F262DB4, `.rodata` 0x800AADE8-0x800AAE38:
+  "bad_alloc", the stripped "%c", "U+%04x", "%x" format strings (a `TSTRIPPED`
+  stand-in) and the vtable), and TGUIInputContext starts at 0x7F262DB4. `TUnk7F26245C` is one
   class whose 0x10 bytes of data put the vptr at +0x10, so GCC writes the
   store; its vtable is `_vt.12TUnk7F26245C`. `TUnk7F263134`'s vtable is
   `_vt.12TUnk7F263134`, in this unit's rodata. The linked rodata range is
