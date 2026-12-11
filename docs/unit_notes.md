@@ -20998,3 +20998,14 @@ Not fixed:
 - Header strings and original order; `Unk7F2103A4` places the text at half
   the box height (`fHeight * 0.5f`, the original's constant; it was 0.1f).
   The function is still 16 instructions off (register choice).
+
+## game/Unk7F0C3DA8, game/Unk7F1FD720 (.rodata counted)
+
+- Unk7F0C3DA8: range, header strings, order; stand-ins for the unread
+  "centreway" and -2.0f, -5.0f, 1.0f before the vtables.
+- Unk7F1FD720: range, header strings, order (its last 4 bytes are padding).
+- Tried and left: TUnk7F053798 (six unread constants before Unk7F053968,
+  which differs anyway), TUnk7F240314 (the original has only `""` where a
+  header gives TRenderName's message), TUnk80195D14 (here
+  `TUnk7F1DF694`'s inline destructor gives a local vtable; the original uses
+  the global one at 0x8009B488), Unk7F0A8010.

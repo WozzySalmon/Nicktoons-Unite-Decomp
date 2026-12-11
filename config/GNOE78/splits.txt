@@ -1270,6 +1270,7 @@ game/AEnemyBoss.cpp:
 
 game/Unk7F0C3DA8.cpp:
 	.vmtext     start:0x7F0C3DA8 end:0x7F0C4D80
+	.rodata     start:0x8005D8B0 end:0x8005D948
 
 game/Unk7F0C4D80.cpp:
 	.vmtext     start:0x7F0C4D80 end:0x7F0C5534

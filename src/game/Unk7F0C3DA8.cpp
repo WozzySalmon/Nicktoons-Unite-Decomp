@@ -2,8 +2,8 @@
 // (include/game/TUnk80195AE0.h) and the list functions it uses (T2DList<> copies,
 // include/toshi/T2DList.h). The old game/Unk7F0C3DA8.cpp also held the knock
 // animations (game/Unk7F0C4D80.cpp); each has its own "bad_alloc" in .rodata.
-
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/TUnk80195AE0.h"
 #include "game/AEnemy.h"
 #include "game/AEnemyTrigger.h"
@@ -42,39 +42,65 @@
 #include "toshi/TUtil.h"
 #include "toshi/TString8.h"
 
-
 // The nine TRB files of the enemies (a TRB, its "Main" symbol and the file's
 // name for each), in the original's .sdata.
 extern TTRB *lbl_80195B78 __asm__("lbl_80195B78");
+
 extern void *lbl_80195B7C __asm__("lbl_80195B7C");
+
 extern const TCHAR *lbl_80195B80 __asm__("lbl_80195B80");
+
 extern TTRB *lbl_80195B30 __asm__("lbl_80195B30");
+
 extern void *lbl_80195B34 __asm__("lbl_80195B34");
+
 extern const TCHAR *lbl_80195B38 __asm__("lbl_80195B38");
+
 extern TTRB *lbl_80195B24 __asm__("lbl_80195B24");
+
 extern void *lbl_80195B28 __asm__("lbl_80195B28");
+
 extern const TCHAR *lbl_80195B2C __asm__("lbl_80195B2C");
+
 extern TTRB *lbl_80195B60 __asm__("lbl_80195B60");
+
 extern void *lbl_80195B64 __asm__("lbl_80195B64");
+
 extern const TCHAR *lbl_80195B68 __asm__("lbl_80195B68");
+
 extern TTRB *lbl_80195B48 __asm__("lbl_80195B48");
+
 extern void *lbl_80195B4C __asm__("lbl_80195B4C");
+
 extern const TCHAR *lbl_80195B50 __asm__("lbl_80195B50");
+
 extern TTRB *lbl_80195B3C __asm__("lbl_80195B3C");
+
 extern void *lbl_80195B40 __asm__("lbl_80195B40");
+
 extern const TCHAR *lbl_80195B44 __asm__("lbl_80195B44");
+
 extern TTRB *lbl_80195AF8 __asm__("lbl_80195AF8");
+
 extern void *lbl_80195AFC __asm__("lbl_80195AFC");
+
 extern const TCHAR *lbl_80195B00 __asm__("lbl_80195B00");
+
 extern TTRB *lbl_80195B54 __asm__("lbl_80195B54");
+
 extern void *lbl_80195B58 __asm__("lbl_80195B58");
+
 extern const TCHAR *lbl_80195B5C __asm__("lbl_80195B5C");
+
 extern TTRB *lbl_80195B6C __asm__("lbl_80195B6C");
+
 extern void *lbl_80195B70 __asm__("lbl_80195B70");
+
 extern const TCHAR *lbl_80195B74 __asm__("lbl_80195B74");
 
 // The TRB file helpers (game/Unk7F006B28.cpp).
 void Unk7F006B28(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
+
 void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
 
 TUnk80195AE0::TUnk80195AE0()
@@ -106,84 +132,6 @@ TUnk80195AE0::~TUnk80195AE0()
     if (TUnk7F0C8CD0::ms_pSingleton)
         delete TUnk7F0C8CD0::ms_pSingleton;
     ms_pSingleton = TNULL;
-}
-
-// Spawns an enemy of a type (the first waiting one, or else the one that has
-// been out the longest and can be taken from its trigger).
-TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
-                                        TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
-                                        void *a_pUnk38, TINT a_iUnk)
-{
-    AEnemy *pEnemy = TNULL;
-    if (!m_aoUnk04[a_iType].IsEmpty()) {
-        TUnk7F0C4D4C *pNode = m_aoUnk04[a_iType].PopBack();
-        ANTEntityManager::ms_pSingleton->Unk7F080828(pNode->m_pUnk08);
-        m_aoUnkDC[a_iType].PushBack(pNode);
-        pEnemy = pNode->m_pUnk08;
-    }
-
-    if (pEnemy == TNULL) {
-        T2DList<TUnk7F0C4D4C>::Iterator it;
-        for (it = m_aoUnkDC[a_iType].Begin(); it != m_aoUnkDC[a_iType].End(); ++it) {
-            AEnemy *pOut = it->m_pUnk08;
-            if ((pOut->m_oUnk3D4.m_Values[0] & 0x40) != 0 && pOut->m_pUnk3F0 != TNULL) {
-                pOut->m_pUnk3F0->Unk7F0C7E1C(pOut);
-                TUnk7F0C4D4C *pNode = it;
-                pNode->Remove();
-                pEnemy = pNode->m_pUnk08;
-                ANTEntityManager::ms_pSingleton->Unk7F080828(pEnemy);
-                m_aoUnkDC[a_iType].PushBack(pNode);
-                break;
-            }
-        }
-    }
-
-    if (pEnemy != TNULL) {
-        ANTWorldEntity *pEntity = pEnemy;
-        TMatrix44 oMatrix;
-        oMatrix.SetFromQuaternion(a_rQuat);
-        pEntity->Unk7F083FF4(oMatrix);
-        pEntity->Unk7F084118(a_rVec);
-        pEnemy->m_iUnk3D8 = a_iUnk30;
-        pEnemy->m_iUnk3DC = a_iUnk31;
-        pEnemy->m_uiUnk3E0 = a_iUnk32;
-        pEnemy->Unk7F13EFD0(static_cast<ANTWorldEntity *>(a_pUnk38));
-        if (a_pUnk40 != TNULL)
-            pEnemy->m_oComponents.m_pUnk14->Unk7F1B9C04(static_cast<ANTWorldEntity *>(a_pUnk40));
-        pEnemy->Unk7F0BCCC0(1);
-        pEntity->Unk7F0823C4(1);
-        pEntity->Unk7F084708();
-        pEnemy->Unk7F0BFB04(m_iUnk1B4);
-        pEntity->m_ucUnkB8 |= 0x40;
-        if (a_iUnk == 1)
-            TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(pEntity);
-    }
-    return reinterpret_cast<TUnk7F0C4380 *>(pEnemy);
-}
-
-// Takes an enemy that was out in the level back into the waiting list of its type.
-void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
-{
-    TUnk7F0C4D4C *pFound = TNULL;
-    for (TINT i = 0; i <= 26; i++) {
-        for (T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnkDC[i].Begin(), itEnd = m_aoUnkDC[i].End(); it != itEnd; ++it) {
-            if (it->m_pUnk08 == a_pEnemy) {
-                pFound = it;
-                break;
-            }
-        }
-        if (pFound)
-            break;
-    }
-
-    if (pFound) {
-        pFound->Remove();
-        a_pEnemy->Unk7F0BCCC0(0);
-        a_pEnemy->Unk7F0823C4(0);
-        a_pEnemy->m_ucUnkB8 &= ~0x40;
-        ANTEntityManager::ms_pSingleton->Unk7F080878(a_pEnemy);
-        m_aoUnk04[a_pEnemy->Unk145()].PushBack(pFound);
-    }
 }
 
 void TUnk80195AE0::Unk7F0C4028(TFLOAT a_fDeltaTime)
@@ -293,16 +241,81 @@ void TUnk80195AE0::Unk7F0C404C(TINT a_iKey, TINT a_iCount)
     }
 }
 
-// BLOCKED(header): slot 156 takes the value in the original (r4 = a_iValue);
-// AEnemy.h declares it without a parameter (see header_queue.jsonl).
-void TUnk80195AE0::Unk7F0C47C0(TINT a_iValue)
+// Spawns an enemy of a type (the first waiting one, or else the one that has
+// been out the longest and can be taken from its trigger).
+TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
+                                        TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
+                                        void *a_pUnk38, TINT a_iUnk)
 {
-    if (m_iUnk1B4 != a_iValue) {
-        for (TINT i = 0; i <= 26; i++) {
-            for (T2DList<TUnk7F0C4D4C>::Iterator it = ms_pSingleton->m_aoUnkDC[i].Begin(); it != ms_pSingleton->m_aoUnkDC[i].End(); ++it)
-                it->m_pUnk08->Unk7F0BFB04(a_iValue);
+    AEnemy *pEnemy = TNULL;
+    if (!m_aoUnk04[a_iType].IsEmpty()) {
+        TUnk7F0C4D4C *pNode = m_aoUnk04[a_iType].PopBack();
+        ANTEntityManager::ms_pSingleton->Unk7F080828(pNode->m_pUnk08);
+        m_aoUnkDC[a_iType].PushBack(pNode);
+        pEnemy = pNode->m_pUnk08;
+    }
+
+    if (pEnemy == TNULL) {
+        T2DList<TUnk7F0C4D4C>::Iterator it;
+        for (it = m_aoUnkDC[a_iType].Begin(); it != m_aoUnkDC[a_iType].End(); ++it) {
+            AEnemy *pOut = it->m_pUnk08;
+            if ((pOut->m_oUnk3D4.m_Values[0] & 0x40) != 0 && pOut->m_pUnk3F0 != TNULL) {
+                pOut->m_pUnk3F0->Unk7F0C7E1C(pOut);
+                TUnk7F0C4D4C *pNode = it;
+                pNode->Remove();
+                pEnemy = pNode->m_pUnk08;
+                ANTEntityManager::ms_pSingleton->Unk7F080828(pEnemy);
+                m_aoUnkDC[a_iType].PushBack(pNode);
+                break;
+            }
         }
-        m_iUnk1B4 = a_iValue;
+    }
+
+    if (pEnemy != TNULL) {
+        ANTWorldEntity *pEntity = pEnemy;
+        TMatrix44 oMatrix;
+        oMatrix.SetFromQuaternion(a_rQuat);
+        pEntity->Unk7F083FF4(oMatrix);
+        pEntity->Unk7F084118(a_rVec);
+        pEnemy->m_iUnk3D8 = a_iUnk30;
+        pEnemy->m_iUnk3DC = a_iUnk31;
+        pEnemy->m_uiUnk3E0 = a_iUnk32;
+        pEnemy->Unk7F13EFD0(static_cast<ANTWorldEntity *>(a_pUnk38));
+        if (a_pUnk40 != TNULL)
+            pEnemy->m_oComponents.m_pUnk14->Unk7F1B9C04(static_cast<ANTWorldEntity *>(a_pUnk40));
+        pEnemy->Unk7F0BCCC0(1);
+        pEntity->Unk7F0823C4(1);
+        pEntity->Unk7F084708();
+        pEnemy->Unk7F0BFB04(m_iUnk1B4);
+        pEntity->m_ucUnkB8 |= 0x40;
+        if (a_iUnk == 1)
+            TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(pEntity);
+    }
+    return reinterpret_cast<TUnk7F0C4380 *>(pEnemy);
+}
+
+// Takes an enemy that was out in the level back into the waiting list of its type.
+void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
+{
+    TUnk7F0C4D4C *pFound = TNULL;
+    for (TINT i = 0; i <= 26; i++) {
+        for (T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnkDC[i].Begin(), itEnd = m_aoUnkDC[i].End(); it != itEnd; ++it) {
+            if (it->m_pUnk08 == a_pEnemy) {
+                pFound = it;
+                break;
+            }
+        }
+        if (pFound)
+            break;
+    }
+
+    if (pFound) {
+        pFound->Remove();
+        a_pEnemy->Unk7F0BCCC0(0);
+        a_pEnemy->Unk7F0823C4(0);
+        a_pEnemy->m_ucUnkB8 &= ~0x40;
+        ANTEntityManager::ms_pSingleton->Unk7F080878(a_pEnemy);
+        m_aoUnk04[a_pEnemy->Unk145()].PushBack(pFound);
     }
 }
 
@@ -314,6 +327,19 @@ TINT TUnk80195AE0::Unk7F0C4768(TINT a_iId)
 TINT TUnk80195AE0::Unk7F0C4794(TINT a_iId)
 {
     return m_aoUnk04[a_iId].Size();
+}
+
+// BLOCKED(header): slot 156 takes the value in the original (r4 = a_iValue);
+// AEnemy.h declares it without a parameter (see header_queue.jsonl).
+void TUnk80195AE0::Unk7F0C47C0(TINT a_iValue)
+{
+    if (m_iUnk1B4 != a_iValue) {
+        for (TINT i = 0; i <= 26; i++) {
+            for (T2DList<TUnk7F0C4D4C>::Iterator it = ms_pSingleton->m_aoUnkDC[i].Begin(); it != ms_pSingleton->m_aoUnkDC[i].End(); ++it)
+                it->m_pUnk08->Unk7F0BFB04(a_iValue);
+        }
+        m_iUnk1B4 = a_iValue;
+    }
 }
 
 // Tells every enemy of a type out in the level to go.
@@ -385,4 +411,18 @@ ANTWorldEntity *TUnk80195AE0::Unk7F0C4AF8(const TString8 &a_rName)
 
 TUnk7F0C4D4C::~TUnk7F0C4D4C()
 {
+}
+
+
+// The original's .rodata ends its function data with an unread "centreway"
+// and -2.0f, -5.0f, 1.0f: a function the linker removed (TSTRIPPED). These
+// stand-ins give them.
+static TSTRIPPED const TCHAR *Unk7F0C3DA8_StrippedName() { return "centreway"; }
+static TSTRIPPED TFLOAT Unk7F0C3DA8_StrippedConstants(TINT a_iIndex)
+{
+    if (a_iIndex == 0)
+        return -2.0f;
+    if (a_iIndex == 1)
+        return -5.0f;
+    return 1.0f;
 }
