@@ -20695,3 +20695,13 @@ Not fixed:
   constructor (it was `inline` at the end of the file, which put it last).
   The function added above renumbered the static locals of `fn_7F193680`
   (`s_fAngle.1446` became `.1452` and so on, all +6) in symbols.txt.
+
+## game/AInputMapManager
+
+- Owns `.rodata` 0x80048330-0x80048778 (its `"bad_alloc"` to the next), `.bss`
+  0x800E8CA4-0x800E8CD4 and `.sdata` 0x801956AC-0x801956B4; with them objdiff
+  counts `InitCommandMap` and the rest (4,468 -> 20,936 bytes matched).
+  `lbl_801956B0` is defined here (`"Data/Options/Controls_GC.ini"`), after the
+  class registration and the singleton (else `_GLOBAL_.I/.D` take its name and
+  the `.sdata` order flips); an unreferenced `"Controls"` follows its string
+  (a `TSTRIPPED` stand-in).

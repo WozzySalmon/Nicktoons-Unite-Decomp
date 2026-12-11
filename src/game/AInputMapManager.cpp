@@ -10,9 +10,6 @@
 #include "toshi/TStringManager.h"
 
 extern T2GlobalAllocator lbl_80197624;
-// The controls file name ("Data/Controls.ini" or similar).
-extern const TCHAR *lbl_801956B0;
-
 typedef AInputMapManager::DoodadNameMap NameMap;
 typedef AInputMapManager::KeyMap KeyMap;
 typedef AInputMapManager::CommandMap CommandMap;
@@ -78,6 +75,18 @@ TDEFINE_CLASS(AInputMapManager, TObject, 0x10000, 4);
 // The singleton pointer is lbl_801956AC, which other units read under that
 // name (as TUnk801956AC).
 template <> AInputMapManager *TSingleton<AInputMapManager>::ms_pSingleton = TNULL;
+
+// The controls file, read by ReadControlsData.
+const TCHAR *lbl_801956B0 = "Data/Options/Controls_GC.ini";
+
+// "Controls" follows that string in the original's .rodata, and no code
+// reads it: a string of a function the linker removed (TSTRIPPED,
+// include/toshi/Defines.h). This stand-in gives it; what the function was is
+// unknown.
+static TSTRIPPED const TCHAR *AInputMapManager_StrippedString()
+{
+    return "Controls";
+}
 
 AInputMapManager::AInputMapManager()
     : m_pActiveInputMap(TNULL), m_oDoodadToNameMap(&lbl_80197624), m_oKeyMap(&lbl_80197624),
