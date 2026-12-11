@@ -2482,7 +2482,10 @@ follows the `#include` order, while the function's place in the code
 follows the order of the out-of-class `inline` definitions. Every unit that
 includes the header gets the string, used or not. A function-local `static
 const` array is likewise written among that function's constants, while a
-file-level one is written at the end.
+file-level one is written at the end. This holds for a `static inline`
+helper in the `.cpp` that nothing calls: its strings still land where it
+is defined (an unused `GetCalamitousBoss()` put `"CalamitousBoss"` ahead
+of `Unk7F23B5A0`'s other strings in ASSeqController).
 
 ## Fixing `.rodata` when a fully matched unit won't link
 

@@ -311,6 +311,11 @@ void ASSeqController::Unk7F23B15C()
     }
 }
 
+// Stripped functions' constants (2.0, then 1.0) sit before Unk7F23B224's
+// strings.
+static TSTRIPPED TFLOAT ASSeqController_StrippedTwo() { return 2.0f; }
+static TSTRIPPED TFLOAT ASSeqController_StrippedOne() { return 1.0f; }
+
 void ASSeqController::Unk7F23B224(const TCHAR *a_szFileName)
 {
     TString8 strUnused1;
@@ -348,15 +353,6 @@ void ASSeqController::Unk7F23B224(const TCHAR *a_szFileName)
 
     delete pReader;
     Unk7F23AE38(m_oTree.Size());
-}
-
-// Calamitous: the waiting enemy of that name, or the entity.
-static inline ACalamitous *GetCalamitousBoss()
-{
-    ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
-    if (pBoss == TNULL)
-        pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
-    return pBoss;
 }
 
 // Near miss: the copies and the branches are the original's, but GCC here
