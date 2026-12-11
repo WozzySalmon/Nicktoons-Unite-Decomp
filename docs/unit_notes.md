@@ -21212,3 +21212,24 @@ Not fixed:
   after `<new>` gives the header strings.
 - Left: `fn_7F22403C` (like `TUnk7F2204E4::Unk14`) pools 1.0, 4.0, 10.0 where
   the original has 10.0, 1.0, 4.0.
+
+### game/Unk7F21C73C (particle effect manager) `.rodata`
+
+- Owns `.rodata` 0x800A5460-0x800A5558 (block 740). Blocks 737-739 before it
+  (`"bad_alloc"` only; header strings only; header strings, "ParticleSystemType"
+  and the six particle names) are source files with no code of their own.
+- Functions put in address order (one-piece `splitunit`; fncmp unchanged).
+- "ParticleSystemType" comes first in the pool from the inline `IsType` of
+  `TUnk7F220120`, now in `include/game/TUnk7F220120.h` (shared with
+  game/Unk7F21FFD0.cpp, which pools it the same way).
+- `TUnkFxNodeE` moved to `include/game/TUnkFxNodeE.h` with `#pragma interface`;
+  its destructor and `V2` are inline and written here (`#pragma
+  implementation`) after the static initialiser, as in the original.
+  game/Unk7F21FFD0.cpp only inlines the destructor.
+- Two headers defined `TUnk7F221854` (`game/TUnk7F221854.h` and
+  `game/TUnk7F226548.h`, with different method names). Including both makes
+  cc1plus segfault with no message; this unit now uses the
+  `TUnk7F226548.h` one (`Unk18` is `Unk7F2220EC`).
+- Left: three template functions from `ASoundManager.h` (`T2DataVector::Clear`,
+  `T2DList::Size`, `Begin`) are written here but not in the original, and
+  five functions differ.
