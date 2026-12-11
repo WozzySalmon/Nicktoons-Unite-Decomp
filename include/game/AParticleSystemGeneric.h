@@ -75,6 +75,7 @@ public:
     // Inline: AProjectileAirBlastVortex's copy reads the vector straight
     // from its frame, as only a reference parameter gives.
     void SetPosition(const TVector4 &a_rcPosition) TSTRIPPED;
+    void SetDirection(const TVector4 &a_rcDirection) TSTRIPPED;
     // Picks and sets up the emitter of the type (m_pType) at the record's
     // position and direction.
     void Init(AParticleSystemCreateData *a_pData);
@@ -126,5 +127,6 @@ public:
 
 // Defined after the class so the unit doesn't get an out-of-line copy.
 inline void AParticleSystemGeneric::SetPosition(const TVector4 &a_rcPosition) { m_vPosition = a_rcPosition; }
+inline void AParticleSystemGeneric::SetDirection(const TVector4 &a_rcDirection) { m_vDirection = a_rcDirection; }
 
 #endif

@@ -20449,6 +20449,18 @@ Tried with `fncmp --variants`; none of these forms matched:
   `AProjectileFreezeRay::Unk03`. The setter is `TSTRIPPED` and defined
   after the class: an in-class inline member of AParticle (it has a
   vtable) was emitted in AParticle's unit (+0x20 bytes of code).
+- `game/AProjectileVlad.cpp` `Unk03` (15 -> 2 off; every other function
+  verifies): the models' scale goes through `AModelInstance::SetUnk20(fScale)`
+  (with `m_vUnk20.Set(...)` the 1.0f load moves above the `m_fUnk30`
+  store), and the effect's vectors through `SetPosition`/`SetDirection`
+  (new `TSTRIPPED` inline on `AParticleSystemGeneric`; the direct copy read
+  the direction through the `Normalise` pointer register instead of r1).
+  Left: before the first `Unk7F174750(0, a_fDeltaTime)` the original puts
+  `fmr f1,f31` before `li r4,0`. The if/else layout of case 2, `>=` and a
+  two-pass loop don't fix it; the permuter kept nothing in 240 s.
+  `APropBreakable::Unk92` (5 off, saved registers r26/r27 swapped): the
+  store order, chained assignment, a string reference and the string
+  assignment's position don't change it.
 - `toshi/TInputDeviceController.cpp` `ProcessVirtualButtons` (2 off: the
   event temporary's address is set up before the doodad start value):
   declaration order, `VIRTBTN_STICK_LEFT_UP + i`, `TINT` doodad, and the
