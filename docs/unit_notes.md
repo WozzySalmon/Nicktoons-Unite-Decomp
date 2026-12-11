@@ -20884,3 +20884,10 @@ Not fixed:
   Unk7F0D0744 (one stand-in), 10.0 before Unk7F0BECEC, and -1.0 at the end
   (UnkStrippedMinusOne, now an ordinary function so it comes before the
   vtables).
+
+## game/TUnk7F211DF8 (.rodata counted)
+
+- `toshi/TRenderName.h` after `<new>`; original order (one-piece splitunit).
+- The save slot entry (`TUnk7F211DF8`) is now declared before
+  `TUnk7F2132F0` in include/game/TUnk7F2132F0.h, so its vtable comes second
+  (0x800A47B0), as in the original; both vtables named.

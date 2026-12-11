@@ -1,5 +1,6 @@
 // Unit 0x7F211D54-0x7F213E64: TUnk7F211DF8.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 #include "toshi/TColor.h"
@@ -59,6 +60,374 @@
 // ---- TUnk7F20EFA4: the front-end menu ----
 
 extern TCHAR lbl_800A5004[];
+
+TUnk7F211DF8::TUnk7F211DF8()
+    : m_pUnk64(TNULL), m_pUnk68(TNULL), m_pUnk6C(TNULL), m_pUnk70(TNULL), m_pUnk74(TNULL), m_pUnk78(TNULL),
+      m_pUnk7C(TNULL), m_pUnk80(TNULL), m_pUnk84(TNULL), m_pUnk88(TNULL), m_fUnk8C(0.0f), m_fUnk90(0.0f),
+      m_iUnk94(0), m_fAlpha(0.0f), m_pUnk9C(TNULL), m_pUnkA0(TNULL), m_fScale(1.0f), m_iGrowing(1), m_iPulsing(0),
+      m_iUnkB8(1)
+{
+}
+
+TUnk7F211DF8::~TUnk7F211DF8()
+{
+    TFree(m_wszUnkA4);
+    TFree(m_wszUnkA8);
+    if (m_pUnkA0) {
+        m_pUnkA0->RemoveFromParent();
+        if (m_pUnkA0)
+            delete m_pUnkA0;
+        m_pUnkA0 = TNULL;
+    }
+    if (m_pUnk9C) {
+        m_pUnk9C->RemoveFromParent();
+        if (m_pUnk9C)
+            delete m_pUnk9C;
+        m_pUnk9C = TNULL;
+    }
+    if (m_pUnk84) {
+        m_pUnk84->RemoveFromParent();
+        if (m_pUnk84)
+            delete m_pUnk84;
+        m_pUnk84 = TNULL;
+    }
+    if (m_pUnk6C) {
+        m_pUnk6C->RemoveFromParent();
+        if (m_pUnk6C)
+            delete m_pUnk6C;
+        m_pUnk6C = TNULL;
+    }
+    if (m_pUnk68) {
+        m_pUnk68->RemoveFromParent();
+        if (m_pUnk68)
+            delete m_pUnk68;
+        m_pUnk68 = TNULL;
+    }
+    if (m_pUnk7C) {
+        m_pUnk7C->RemoveFromParent();
+        if (m_pUnk7C)
+            delete m_pUnk7C;
+        m_pUnk7C = TNULL;
+    }
+    if (m_pUnk80) {
+        m_pUnk80->RemoveFromParent();
+        if (m_pUnk80)
+            delete m_pUnk80;
+        m_pUnk80 = TNULL;
+    }
+    if (m_pUnk78) {
+        m_pUnk78->RemoveFromParent();
+        if (m_pUnk78)
+            delete m_pUnk78;
+        m_pUnk78 = TNULL;
+    }
+    if (m_pUnk88) {
+        m_pUnk88->RemoveFromParent();
+        if (m_pUnk88)
+            delete m_pUnk88;
+        m_pUnk88 = TNULL;
+    }
+    if (m_pUnk74) {
+        m_pUnk74->RemoveFromParent();
+        if (m_pUnk74)
+            delete m_pUnk74;
+        m_pUnk74 = TNULL;
+    }
+    if (m_pUnk70) {
+        m_pUnk70->RemoveFromParent();
+        if (m_pUnk70)
+            delete m_pUnk70;
+        m_pUnk70 = TNULL;
+    }
+    if (m_pUnk64) {
+        m_pUnk64->RemoveFromParent();
+        if (m_pUnk64)
+            delete m_pUnk64;
+        m_pUnk64 = TNULL;
+    }
+}
+
+void TUnk7F211DF8::Unk7F2121AC(const TUnk7F1D7E78 *a_pRecord)
+{
+    m_wszUnkA4 = TStringManager::String16Duplicate(a_pRecord->m_wsz30, -1);
+    m_wszUnkA8 = TStringManager::String16Duplicate(a_pRecord->m_wsz34, -1);
+    m_fAlpha = a_pRecord->m_f58;
+    TFLOAT fWidth = a_pRecord->m_f48;
+    TFLOAT fHeight = a_pRecord->m_p08->GetLineHeight() * a_pRecord->m_f54 + a_pRecord->m_f64;
+
+    TUnk7F211560Record oBar;
+    oBar.m_pMaterial = a_pRecord->m_p10;
+    oBar.m_uiColour = a_pRecord->m_ui2C;
+    oBar.m_fWidth = fWidth;
+    oBar.m_fHeight = fHeight;
+    Unk7F211560(&oBar);
+    m_fUnk8C = a_pRecord->m_f4C;
+    m_fUnk90 = a_pRecord->m_f50;
+
+    m_pUnk68 = new TUnk7F2AE5C0();
+    m_pUnk68->Unk7F2AE640(fWidth * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk68, fHeight);
+    m_pUnk68->SetAttachment(3, 3);
+    m_pUnk68->m_iUnk3C = 0;
+    m_pUnk68->m_uiFlags |= 1;
+
+    m_pUnk84 = new TUnk7F21171C();
+    TUnk7F21171CRecord oText;
+    oText.m_pFont = a_pRecord->m_p08;
+    oText.m_wszText = m_wszUnkA4;
+    oText.m_fUnk24 = a_pRecord->m_p08->GetWidth(a_pRecord->m_wsz30, 1.0f);
+    TFLOAT fHalf = fHeight * 0.5f;
+    oText.m_oUnk20 = a_pRecord->m_ui28;
+    oText.m_oUnk14 = a_pRecord->m_ui20;
+    oText.m_oUnk1C = a_pRecord->m_ui1C;
+    oText.m_fUnk0C = a_pRecord->m_f5C;
+    oText.m_fUnk10 = a_pRecord->m_f60;
+    oText.m_oUnk18 = a_pRecord->m_ui1C;
+    m_pUnk84->Unk7F211828(&oText);
+    m_pUnk84->SetAttachment(3, 3);
+    m_pUnk84->SetEnabled(TTRUE);
+    m_pUnk84->m_oTransform.Scale(a_pRecord->m_f54, a_pRecord->m_f54);
+    m_pUnk84->m_iUnkEC = 1;
+
+    m_pUnk6C = new TUnk7F2AE5C0();
+    m_pUnk6C->Unk7F2AE640(fHeight, fHeight);
+    m_pUnk6C->Unk7F2AE710(a_pRecord->m_p14);
+    m_pUnk6C->SetAttachment(5, 5);
+    m_pUnk6C->m_uiFlags |= 1;
+    m_pUnk68->AddChildTail(m_pUnk84);
+    m_pUnk68->AddChildTail(m_pUnk6C);
+
+    TFLOAT fRight = fWidth * (1.0f - TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk68);
+    m_pUnk70 = new TUnk7F2AE5C0();
+    m_pUnk70->Unk7F2AE640(fRight, fHeight);
+    m_pUnk70->SetAttachment(5, 5);
+    m_pUnk70->m_iUnk3C = 0;
+    m_pUnk70->m_uiFlags |= 1;
+    m_pUnk74 = new TUnk7F2AE5C0();
+    m_pUnk74->Unk7F2AE640(fRight, fHalf);
+    m_pUnk74->SetAttachment(1, 1);
+    m_pUnk74->m_iUnk3C = 0;
+    m_pUnk74->m_uiFlags |= 1;
+    m_pUnk78 = new TUnk7F2AE5C0();
+    m_pUnk78->Unk7F2AE640(fRight, fHalf);
+    m_pUnk78->SetAttachment(7, 7);
+    m_pUnk78->m_iUnk3C = 0;
+    m_pUnk78->m_uiFlags |= 1;
+
+    m_pUnk88 = new TUnk7F21171C();
+    TUnk7F21171CRecord oText2;
+    oText2.m_pFont = a_pRecord->m_p04;
+    oText2.m_wszText = m_wszUnkA8;
+    oText2.m_fUnk24 = a_pRecord->m_p04->GetWidth(a_pRecord->m_wsz34, 1.0f);
+    oText2.m_oUnk20 = a_pRecord->m_ui28;
+    oText2.m_oUnk14 = a_pRecord->m_ui20;
+    oText2.m_oUnk1C = a_pRecord->m_ui1C;
+    oText2.m_fUnk0C = a_pRecord->m_f5C;
+    oText2.m_fUnk10 = a_pRecord->m_f60;
+    oText2.m_oUnk18 = a_pRecord->m_ui1C;
+    m_pUnk88->Unk7F211828(&oText2);
+    m_pUnk88->SetAttachment(0, 0);
+    m_pUnk88->SetEnabled(TTRUE);
+    m_pUnk88->m_oText.SetUnk58(0);
+    m_pUnk88->m_iUnkEC = 1;
+
+    m_pUnk7C = new TUnk7F2132F0();
+    TUnk7F2132F0Record oSub;
+    oSub.m_pSection = a_pRecord->m_p18;
+    oSub.m_pFont = a_pRecord->m_p08;
+    oSub.m_pFont2 = a_pRecord->m_p0C;
+    oSub.m_uiUnk0C = a_pRecord->m_ui1C;
+    oSub.m_uiUnk10 = a_pRecord->m_ui24;
+    oSub.m_wszText = a_pRecord->m_wsz38;
+    oSub.m_wszText2 = a_pRecord->m_wsz3C;
+    oSub.m_fWidth = fRight * 0.35f;
+    oSub.m_fAlpha = a_pRecord->m_f58;
+    m_pUnk7C->Init(&oSub);
+    m_pUnk7C->SetAttachment(3, 3);
+    m_pUnk7C->SetDimensions(oSub.m_fWidth, fHalf);
+    m_pUnk7C->m_uiFlags |= 1;
+
+    m_pUnk80 = new TUnk7F2132F0();
+    TUnk7F2132F0Record oSub2;
+    oSub2.m_pFont = a_pRecord->m_p08;
+    oSub2.m_pFont2 = a_pRecord->m_p0C;
+    oSub2.m_uiUnk0C = a_pRecord->m_ui1C;
+    oSub2.m_uiUnk10 = a_pRecord->m_ui28;
+    oSub2.m_wszText = a_pRecord->m_wsz40;
+    oSub2.m_wszText2 = a_pRecord->m_wsz44;
+    oSub2.m_fWidth = fRight * 0.65f;
+    oSub2.m_fAlpha = a_pRecord->m_f58;
+    m_pUnk80->Init(&oSub2);
+    m_pUnk80->SetAttachment(5, 5);
+    m_pUnk80->SetDimensions(oSub2.m_fWidth, fHalf);
+    m_pUnk80->m_uiFlags |= 1;
+
+    m_pUnk78->AddChildTail(m_pUnk7C);
+    m_pUnk78->AddChildTail(m_pUnk80);
+    m_pUnk74->AddChildTail(m_pUnk88);
+    m_pUnk70->AddChildTail(m_pUnk78);
+    m_pUnk70->AddChildTail(m_pUnk74);
+    T2GUITransform *pTransform = &m_pUnk70->m_oTransform;
+    pTransform->SetTranslation(pTransform->m_aVectors[2].x + TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk64, pTransform->m_aVectors[2].y);
+
+    m_pUnk64 = new TUnk7F2AE5C0();
+    m_pUnk64->Unk7F2AE640(fWidth, fHeight);
+    m_pUnk64->SetAttachment(4, 4);
+    m_pUnk64->m_iUnk3C = 0;
+    m_pUnk64->m_uiFlags |= 1;
+    m_pUnk9C = new TUnk7F2AE5C0();
+    m_pUnk9C->Unk7F2AE640(fWidth * 1.2f, fHeight * 1.5f);
+    m_pUnk9C->SetAttachment(4, 4);
+    m_pUnk9C->m_iUnk3C = 0;
+    m_pUnk9C->m_uiFlags |= 1;
+
+    m_pUnkA0 = new TUnk7F21A4EC(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
+    m_pUnkA0->m_fUnkA8 = TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk84;
+    TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
+    m_pUnkA0->SetColourB(Unk7F211480Colour(pColours->m_afUnk88[0], pColours->m_afUnk88[1], pColours->m_afUnk88[2], 1.0f));
+    m_pUnk9C->AddChildTail(m_pUnkA0);
+    m_pUnk64->AddChildTail(m_pUnk68);
+    m_pUnk64->AddChildTail(m_pUnk70);
+    AddChildTail(m_pUnk9C);
+    AddChildTail(m_pUnk64);
+    SetEnabled(TTRUE);
+    m_uiFlags |= 1;
+
+    TFLOAT fScale = TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+    m_oTransform.Scale(fScale, fScale);
+    TFLOAT fFrameWidth, fFrameHeight;
+    m_pUnk9C->GetDimensions(fFrameWidth, fFrameHeight);
+    SetDimensions(fFrameWidth * fScale, fFrameHeight * fScale);
+}
+
+void TUnk7F211DF8::Unk11()
+{
+    m_pUnk9C->RemoveFromParent();
+    AddChildTail(m_pUnk9C);
+    TUnk7F211480::Unk11();
+    m_pUnk64->RemoveFromParent();
+    AddChildTail(m_pUnk64);
+    m_iUnk94 = 1;
+    m_pUnk84->Unk11();
+    m_pUnk88->Unk11();
+    m_pUnk7C->Unk11();
+    m_pUnk80->Unk11();
+    m_pUnkA0->SetColourA(0xFFFFFFFF);
+    m_pUnkA0->Unk7F21B3A4(1.0f);
+    m_pUnk84->SetAlpha(1.0f);
+    m_pUnk6C->SetAlpha(1.0f);
+    m_pUnk88->SetAlpha(1.0f);
+    m_pUnk7C->SetAlpha(1.0f);
+    m_pUnk80->SetAlpha(1.0f);
+    m_iPulsing = 1;
+}
+
+void TUnk7F211DF8::Unk12()
+{
+    TUnk7F211480::Unk12();
+    m_iUnk94 = 0;
+    m_pUnk84->Unk12();
+    m_pUnk88->Unk12();
+    m_pUnk7C->Unk12();
+    m_pUnk80->Unk12();
+    TFLOAT fFrameAlpha = 0.5f;
+    m_pUnkA0->SetColourA(0xFFFFFF7F);
+    m_pUnkA0->Unk7F21B3A4(fFrameAlpha);
+    m_pUnk84->SetAlpha(m_fAlpha);
+    m_pUnk6C->SetAlpha(m_fAlpha);
+    m_pUnk88->SetAlpha(m_fAlpha);
+    m_pUnk7C->SetAlpha(m_fAlpha);
+    m_pUnk80->SetAlpha(m_fAlpha);
+    Unk7F213190();
+}
+
+void TUnk7F211DF8::SetEnabled(TBOOL a_bEnabled)
+{
+    TUnk7F211480::SetEnabled(a_bEnabled);
+    m_pUnk84->SetEnabled(a_bEnabled);
+    m_pUnk88->SetEnabled(a_bEnabled);
+    m_pUnk7C->SetEnabled(a_bEnabled);
+    m_pUnk80->SetEnabled(a_bEnabled);
+}
+
+void TUnk7F211DF8::Render() { TUnk7F211480::Render(); }
+
+TFLOAT TUnk7F211DF8::Unk17() { return m_fUnk8C; }
+
+TFLOAT TUnk7F211DF8::Unk18() { return m_fUnk90; }
+
+void TUnk7F211DF8::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    TFLOAT fWidth, fHeight;
+    m_pUnk9C->GetDimensions(fWidth, fHeight);
+    a_rfWidth = fWidth * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+    a_rfHeight = fHeight * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+}
+
+void TUnk7F211DF8::Unk13(TFLOAT a_fDeltaTime)
+{
+    TUnk7F211480::Unk13(a_fDeltaTime);
+    m_pUnk7C->Unk13(a_fDeltaTime);
+    m_pUnk80->Unk13(a_fDeltaTime);
+    if (m_iPulsing == 1)
+        Unk7F213088(a_fDeltaTime);
+}
+
+TINT TUnk7F211DF8::Unk14(const TUINT32 *a_puiFlags) { return TUnk7F038B90::Unk14(a_puiFlags); }
+
+void TUnk7F211DF8::Unk7F212F4C(const TWCHAR *a_wszText)
+{
+    m_pUnk88->SetText(a_wszText);
+    TFLOAT fWidth, fHeight;
+    m_pUnk88->GetDimensions(fWidth, fHeight);
+    m_pUnk88->SetDimensions(m_pUnk88->m_oStyle.m_pFont->GetWidth(a_wszText, 1.0f) *
+                                TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C,
+                            fHeight * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C);
+}
+
+void TUnk7F211DF8::Unk7F212FF4(TINT a_iUnk)
+{
+    if (a_iUnk != 1) {
+        m_pUnk6C->RemoveFromParent();
+        m_pUnk78->RemoveFromParent();
+        m_pUnk7C->SetEnabled(TFALSE);
+        m_pUnk80->SetEnabled(TFALSE);
+    }
+}
+
+void TUnk7F211DF8::Unk7F213088(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnkB8 == 1 && m_iGrowing == 0 && m_fScale < TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk78)
+        return;
+    if (m_iGrowing == 1)
+        m_fScale += a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk6C;
+    else
+        m_fScale -= a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk6C;
+    if (!(m_fScale <= TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk74))
+        m_iGrowing = 0;
+    if (!(m_fScale >= TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk70))
+        m_iGrowing = 1;
+    TMath::Clip(m_fScale, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk70, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk74);
+    Unk7F2131D8(m_fScale);
+}
+
+void TUnk7F211DF8::Unk7F213190()
+{
+    m_iPulsing = 0;
+    m_iGrowing = 1;
+    m_fScale = TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+    Unk7F2131D8(m_fScale);
+}
+
+void TUnk7F211DF8::Unk7F2131D8(TFLOAT a_fScale)
+{
+    T2GUITransform *pTransform = &m_oTransform;
+    TFLOAT fX = pTransform->m_aVectors[2].x;
+    TFLOAT fY = pTransform->m_aVectors[2].y;
+    m_oTransform.SetIdentity();
+    pTransform->m_aVectors[2].x = fX;
+    pTransform->m_aVectors[2].y = fY;
+    pTransform->Scale(a_fScale, a_fScale);
+}
 
 // ---- three more menu entries: the small functions ----
 
@@ -220,6 +589,12 @@ void TUnk7F2132F0::SetEnabled(TBOOL a_bEnabled)
     m_pUnk68->SetEnabled(a_bEnabled);
 }
 
+void TUnk7F2132F0::Render() { TUnkGUIElement::Render(); }
+
+TFLOAT TUnk7F2132F0::Unk17() { return m_fUnk6C; }
+
+TFLOAT TUnk7F2132F0::Unk18() { return m_fUnk6C; }
+
 void TUnk7F2132F0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     m_pUnk58->GetDimensions(a_rfWidth, a_rfHeight);
@@ -232,6 +607,8 @@ void TUnk7F2132F0::Unk13(TFLOAT a_fDeltaTime)
         Unk7F213D78(a_fDeltaTime);
 }
 
+TINT TUnk7F2132F0::Unk14(const TUINT32 *a_puiFlags) { return TUnk7F038B90::Unk14(a_puiFlags); }
+
 void TUnk7F2132F0::Unk7F213D78(TFLOAT a_fDeltaTime)
 {
     m_pUnk5C->m_oTransform.Rotate(TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk7C * a_fDeltaTime * 0.017453294f);
@@ -243,379 +620,3 @@ void TUnk7F2132F0::Unk7F213DBC()
     m_pUnk5C->m_oTransform.SetIdentity();
     m_pUnk5C->m_oTransform.Scale(0.75f, 0.75f);
 }
-
-void TUnk7F2132F0::Render() { TUnkGUIElement::Render(); }
-
-TINT TUnk7F2132F0::Unk14(const TUINT32 *a_puiFlags) { return TUnk7F038B90::Unk14(a_puiFlags); }
-
-TFLOAT TUnk7F2132F0::Unk17() { return m_fUnk6C; }
-
-TFLOAT TUnk7F2132F0::Unk18() { return m_fUnk6C; }
-
-TUnk7F211DF8::TUnk7F211DF8()
-    : m_pUnk64(TNULL), m_pUnk68(TNULL), m_pUnk6C(TNULL), m_pUnk70(TNULL), m_pUnk74(TNULL), m_pUnk78(TNULL),
-      m_pUnk7C(TNULL), m_pUnk80(TNULL), m_pUnk84(TNULL), m_pUnk88(TNULL), m_fUnk8C(0.0f), m_fUnk90(0.0f),
-      m_iUnk94(0), m_fAlpha(0.0f), m_pUnk9C(TNULL), m_pUnkA0(TNULL), m_fScale(1.0f), m_iGrowing(1), m_iPulsing(0),
-      m_iUnkB8(1)
-{
-}
-
-void TUnk7F211DF8::Unk7F2121AC(const TUnk7F1D7E78 *a_pRecord)
-{
-    m_wszUnkA4 = TStringManager::String16Duplicate(a_pRecord->m_wsz30, -1);
-    m_wszUnkA8 = TStringManager::String16Duplicate(a_pRecord->m_wsz34, -1);
-    m_fAlpha = a_pRecord->m_f58;
-    TFLOAT fWidth = a_pRecord->m_f48;
-    TFLOAT fHeight = a_pRecord->m_p08->GetLineHeight() * a_pRecord->m_f54 + a_pRecord->m_f64;
-
-    TUnk7F211560Record oBar;
-    oBar.m_pMaterial = a_pRecord->m_p10;
-    oBar.m_uiColour = a_pRecord->m_ui2C;
-    oBar.m_fWidth = fWidth;
-    oBar.m_fHeight = fHeight;
-    Unk7F211560(&oBar);
-    m_fUnk8C = a_pRecord->m_f4C;
-    m_fUnk90 = a_pRecord->m_f50;
-
-    m_pUnk68 = new TUnk7F2AE5C0();
-    m_pUnk68->Unk7F2AE640(fWidth * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk68, fHeight);
-    m_pUnk68->SetAttachment(3, 3);
-    m_pUnk68->m_iUnk3C = 0;
-    m_pUnk68->m_uiFlags |= 1;
-
-    m_pUnk84 = new TUnk7F21171C();
-    TUnk7F21171CRecord oText;
-    oText.m_pFont = a_pRecord->m_p08;
-    oText.m_wszText = m_wszUnkA4;
-    oText.m_fUnk24 = a_pRecord->m_p08->GetWidth(a_pRecord->m_wsz30, 1.0f);
-    TFLOAT fHalf = fHeight * 0.5f;
-    oText.m_oUnk20 = a_pRecord->m_ui28;
-    oText.m_oUnk14 = a_pRecord->m_ui20;
-    oText.m_oUnk1C = a_pRecord->m_ui1C;
-    oText.m_fUnk0C = a_pRecord->m_f5C;
-    oText.m_fUnk10 = a_pRecord->m_f60;
-    oText.m_oUnk18 = a_pRecord->m_ui1C;
-    m_pUnk84->Unk7F211828(&oText);
-    m_pUnk84->SetAttachment(3, 3);
-    m_pUnk84->SetEnabled(TTRUE);
-    m_pUnk84->m_oTransform.Scale(a_pRecord->m_f54, a_pRecord->m_f54);
-    m_pUnk84->m_iUnkEC = 1;
-
-    m_pUnk6C = new TUnk7F2AE5C0();
-    m_pUnk6C->Unk7F2AE640(fHeight, fHeight);
-    m_pUnk6C->Unk7F2AE710(a_pRecord->m_p14);
-    m_pUnk6C->SetAttachment(5, 5);
-    m_pUnk6C->m_uiFlags |= 1;
-    m_pUnk68->AddChildTail(m_pUnk84);
-    m_pUnk68->AddChildTail(m_pUnk6C);
-
-    TFLOAT fRight = fWidth * (1.0f - TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk68);
-    m_pUnk70 = new TUnk7F2AE5C0();
-    m_pUnk70->Unk7F2AE640(fRight, fHeight);
-    m_pUnk70->SetAttachment(5, 5);
-    m_pUnk70->m_iUnk3C = 0;
-    m_pUnk70->m_uiFlags |= 1;
-    m_pUnk74 = new TUnk7F2AE5C0();
-    m_pUnk74->Unk7F2AE640(fRight, fHalf);
-    m_pUnk74->SetAttachment(1, 1);
-    m_pUnk74->m_iUnk3C = 0;
-    m_pUnk74->m_uiFlags |= 1;
-    m_pUnk78 = new TUnk7F2AE5C0();
-    m_pUnk78->Unk7F2AE640(fRight, fHalf);
-    m_pUnk78->SetAttachment(7, 7);
-    m_pUnk78->m_iUnk3C = 0;
-    m_pUnk78->m_uiFlags |= 1;
-
-    m_pUnk88 = new TUnk7F21171C();
-    TUnk7F21171CRecord oText2;
-    oText2.m_pFont = a_pRecord->m_p04;
-    oText2.m_wszText = m_wszUnkA8;
-    oText2.m_fUnk24 = a_pRecord->m_p04->GetWidth(a_pRecord->m_wsz34, 1.0f);
-    oText2.m_oUnk20 = a_pRecord->m_ui28;
-    oText2.m_oUnk14 = a_pRecord->m_ui20;
-    oText2.m_oUnk1C = a_pRecord->m_ui1C;
-    oText2.m_fUnk0C = a_pRecord->m_f5C;
-    oText2.m_fUnk10 = a_pRecord->m_f60;
-    oText2.m_oUnk18 = a_pRecord->m_ui1C;
-    m_pUnk88->Unk7F211828(&oText2);
-    m_pUnk88->SetAttachment(0, 0);
-    m_pUnk88->SetEnabled(TTRUE);
-    m_pUnk88->m_oText.SetUnk58(0);
-    m_pUnk88->m_iUnkEC = 1;
-
-    m_pUnk7C = new TUnk7F2132F0();
-    TUnk7F2132F0Record oSub;
-    oSub.m_pSection = a_pRecord->m_p18;
-    oSub.m_pFont = a_pRecord->m_p08;
-    oSub.m_pFont2 = a_pRecord->m_p0C;
-    oSub.m_uiUnk0C = a_pRecord->m_ui1C;
-    oSub.m_uiUnk10 = a_pRecord->m_ui24;
-    oSub.m_wszText = a_pRecord->m_wsz38;
-    oSub.m_wszText2 = a_pRecord->m_wsz3C;
-    oSub.m_fWidth = fRight * 0.35f;
-    oSub.m_fAlpha = a_pRecord->m_f58;
-    m_pUnk7C->Init(&oSub);
-    m_pUnk7C->SetAttachment(3, 3);
-    m_pUnk7C->SetDimensions(oSub.m_fWidth, fHalf);
-    m_pUnk7C->m_uiFlags |= 1;
-
-    m_pUnk80 = new TUnk7F2132F0();
-    TUnk7F2132F0Record oSub2;
-    oSub2.m_pFont = a_pRecord->m_p08;
-    oSub2.m_pFont2 = a_pRecord->m_p0C;
-    oSub2.m_uiUnk0C = a_pRecord->m_ui1C;
-    oSub2.m_uiUnk10 = a_pRecord->m_ui28;
-    oSub2.m_wszText = a_pRecord->m_wsz40;
-    oSub2.m_wszText2 = a_pRecord->m_wsz44;
-    oSub2.m_fWidth = fRight * 0.65f;
-    oSub2.m_fAlpha = a_pRecord->m_f58;
-    m_pUnk80->Init(&oSub2);
-    m_pUnk80->SetAttachment(5, 5);
-    m_pUnk80->SetDimensions(oSub2.m_fWidth, fHalf);
-    m_pUnk80->m_uiFlags |= 1;
-
-    m_pUnk78->AddChildTail(m_pUnk7C);
-    m_pUnk78->AddChildTail(m_pUnk80);
-    m_pUnk74->AddChildTail(m_pUnk88);
-    m_pUnk70->AddChildTail(m_pUnk78);
-    m_pUnk70->AddChildTail(m_pUnk74);
-    T2GUITransform *pTransform = &m_pUnk70->m_oTransform;
-    pTransform->SetTranslation(pTransform->m_aVectors[2].x + TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk64, pTransform->m_aVectors[2].y);
-
-    m_pUnk64 = new TUnk7F2AE5C0();
-    m_pUnk64->Unk7F2AE640(fWidth, fHeight);
-    m_pUnk64->SetAttachment(4, 4);
-    m_pUnk64->m_iUnk3C = 0;
-    m_pUnk64->m_uiFlags |= 1;
-    m_pUnk9C = new TUnk7F2AE5C0();
-    m_pUnk9C->Unk7F2AE640(fWidth * 1.2f, fHeight * 1.5f);
-    m_pUnk9C->SetAttachment(4, 4);
-    m_pUnk9C->m_iUnk3C = 0;
-    m_pUnk9C->m_uiFlags |= 1;
-
-    m_pUnkA0 = new TUnk7F21A4EC(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
-    m_pUnkA0->m_fUnkA8 = TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk84;
-    TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
-    m_pUnkA0->SetColourB(Unk7F211480Colour(pColours->m_afUnk88[0], pColours->m_afUnk88[1], pColours->m_afUnk88[2], 1.0f));
-    m_pUnk9C->AddChildTail(m_pUnkA0);
-    m_pUnk64->AddChildTail(m_pUnk68);
-    m_pUnk64->AddChildTail(m_pUnk70);
-    AddChildTail(m_pUnk9C);
-    AddChildTail(m_pUnk64);
-    SetEnabled(TTRUE);
-    m_uiFlags |= 1;
-
-    TFLOAT fScale = TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
-    m_oTransform.Scale(fScale, fScale);
-    TFLOAT fFrameWidth, fFrameHeight;
-    m_pUnk9C->GetDimensions(fFrameWidth, fFrameHeight);
-    SetDimensions(fFrameWidth * fScale, fFrameHeight * fScale);
-}
-
-TUnk7F211DF8::~TUnk7F211DF8()
-{
-    TFree(m_wszUnkA4);
-    TFree(m_wszUnkA8);
-    if (m_pUnkA0) {
-        m_pUnkA0->RemoveFromParent();
-        if (m_pUnkA0)
-            delete m_pUnkA0;
-        m_pUnkA0 = TNULL;
-    }
-    if (m_pUnk9C) {
-        m_pUnk9C->RemoveFromParent();
-        if (m_pUnk9C)
-            delete m_pUnk9C;
-        m_pUnk9C = TNULL;
-    }
-    if (m_pUnk84) {
-        m_pUnk84->RemoveFromParent();
-        if (m_pUnk84)
-            delete m_pUnk84;
-        m_pUnk84 = TNULL;
-    }
-    if (m_pUnk6C) {
-        m_pUnk6C->RemoveFromParent();
-        if (m_pUnk6C)
-            delete m_pUnk6C;
-        m_pUnk6C = TNULL;
-    }
-    if (m_pUnk68) {
-        m_pUnk68->RemoveFromParent();
-        if (m_pUnk68)
-            delete m_pUnk68;
-        m_pUnk68 = TNULL;
-    }
-    if (m_pUnk7C) {
-        m_pUnk7C->RemoveFromParent();
-        if (m_pUnk7C)
-            delete m_pUnk7C;
-        m_pUnk7C = TNULL;
-    }
-    if (m_pUnk80) {
-        m_pUnk80->RemoveFromParent();
-        if (m_pUnk80)
-            delete m_pUnk80;
-        m_pUnk80 = TNULL;
-    }
-    if (m_pUnk78) {
-        m_pUnk78->RemoveFromParent();
-        if (m_pUnk78)
-            delete m_pUnk78;
-        m_pUnk78 = TNULL;
-    }
-    if (m_pUnk88) {
-        m_pUnk88->RemoveFromParent();
-        if (m_pUnk88)
-            delete m_pUnk88;
-        m_pUnk88 = TNULL;
-    }
-    if (m_pUnk74) {
-        m_pUnk74->RemoveFromParent();
-        if (m_pUnk74)
-            delete m_pUnk74;
-        m_pUnk74 = TNULL;
-    }
-    if (m_pUnk70) {
-        m_pUnk70->RemoveFromParent();
-        if (m_pUnk70)
-            delete m_pUnk70;
-        m_pUnk70 = TNULL;
-    }
-    if (m_pUnk64) {
-        m_pUnk64->RemoveFromParent();
-        if (m_pUnk64)
-            delete m_pUnk64;
-        m_pUnk64 = TNULL;
-    }
-}
-
-void TUnk7F211DF8::Unk11()
-{
-    m_pUnk9C->RemoveFromParent();
-    AddChildTail(m_pUnk9C);
-    TUnk7F211480::Unk11();
-    m_pUnk64->RemoveFromParent();
-    AddChildTail(m_pUnk64);
-    m_iUnk94 = 1;
-    m_pUnk84->Unk11();
-    m_pUnk88->Unk11();
-    m_pUnk7C->Unk11();
-    m_pUnk80->Unk11();
-    m_pUnkA0->SetColourA(0xFFFFFFFF);
-    m_pUnkA0->Unk7F21B3A4(1.0f);
-    m_pUnk84->SetAlpha(1.0f);
-    m_pUnk6C->SetAlpha(1.0f);
-    m_pUnk88->SetAlpha(1.0f);
-    m_pUnk7C->SetAlpha(1.0f);
-    m_pUnk80->SetAlpha(1.0f);
-    m_iPulsing = 1;
-}
-
-void TUnk7F211DF8::Unk12()
-{
-    TUnk7F211480::Unk12();
-    m_iUnk94 = 0;
-    m_pUnk84->Unk12();
-    m_pUnk88->Unk12();
-    m_pUnk7C->Unk12();
-    m_pUnk80->Unk12();
-    TFLOAT fFrameAlpha = 0.5f;
-    m_pUnkA0->SetColourA(0xFFFFFF7F);
-    m_pUnkA0->Unk7F21B3A4(fFrameAlpha);
-    m_pUnk84->SetAlpha(m_fAlpha);
-    m_pUnk6C->SetAlpha(m_fAlpha);
-    m_pUnk88->SetAlpha(m_fAlpha);
-    m_pUnk7C->SetAlpha(m_fAlpha);
-    m_pUnk80->SetAlpha(m_fAlpha);
-    Unk7F213190();
-}
-
-void TUnk7F211DF8::SetEnabled(TBOOL a_bEnabled)
-{
-    TUnk7F211480::SetEnabled(a_bEnabled);
-    m_pUnk84->SetEnabled(a_bEnabled);
-    m_pUnk88->SetEnabled(a_bEnabled);
-    m_pUnk7C->SetEnabled(a_bEnabled);
-    m_pUnk80->SetEnabled(a_bEnabled);
-}
-
-void TUnk7F211DF8::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
-{
-    TFLOAT fWidth, fHeight;
-    m_pUnk9C->GetDimensions(fWidth, fHeight);
-    a_rfWidth = fWidth * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
-    a_rfHeight = fHeight * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
-}
-
-void TUnk7F211DF8::Unk13(TFLOAT a_fDeltaTime)
-{
-    TUnk7F211480::Unk13(a_fDeltaTime);
-    m_pUnk7C->Unk13(a_fDeltaTime);
-    m_pUnk80->Unk13(a_fDeltaTime);
-    if (m_iPulsing == 1)
-        Unk7F213088(a_fDeltaTime);
-}
-
-void TUnk7F211DF8::Unk7F212F4C(const TWCHAR *a_wszText)
-{
-    m_pUnk88->SetText(a_wszText);
-    TFLOAT fWidth, fHeight;
-    m_pUnk88->GetDimensions(fWidth, fHeight);
-    m_pUnk88->SetDimensions(m_pUnk88->m_oStyle.m_pFont->GetWidth(a_wszText, 1.0f) *
-                                TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C,
-                            fHeight * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C);
-}
-
-void TUnk7F211DF8::Unk7F212FF4(TINT a_iUnk)
-{
-    if (a_iUnk != 1) {
-        m_pUnk6C->RemoveFromParent();
-        m_pUnk78->RemoveFromParent();
-        m_pUnk7C->SetEnabled(TFALSE);
-        m_pUnk80->SetEnabled(TFALSE);
-    }
-}
-
-void TUnk7F211DF8::Unk7F213088(TFLOAT a_fDeltaTime)
-{
-    if (m_iUnkB8 == 1 && m_iGrowing == 0 && m_fScale < TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk78)
-        return;
-    if (m_iGrowing == 1)
-        m_fScale += a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk6C;
-    else
-        m_fScale -= a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk6C;
-    if (!(m_fScale <= TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk74))
-        m_iGrowing = 0;
-    if (!(m_fScale >= TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk70))
-        m_iGrowing = 1;
-    TMath::Clip(m_fScale, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk70, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk74);
-    Unk7F2131D8(m_fScale);
-}
-
-void TUnk7F211DF8::Unk7F213190()
-{
-    m_iPulsing = 0;
-    m_iGrowing = 1;
-    m_fScale = TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
-    Unk7F2131D8(m_fScale);
-}
-
-void TUnk7F211DF8::Unk7F2131D8(TFLOAT a_fScale)
-{
-    T2GUITransform *pTransform = &m_oTransform;
-    TFLOAT fX = pTransform->m_aVectors[2].x;
-    TFLOAT fY = pTransform->m_aVectors[2].y;
-    m_oTransform.SetIdentity();
-    pTransform->m_aVectors[2].x = fX;
-    pTransform->m_aVectors[2].y = fY;
-    pTransform->Scale(a_fScale, a_fScale);
-}
-
-void TUnk7F211DF8::Render() { TUnk7F211480::Render(); }
-
-TINT TUnk7F211DF8::Unk14(const TUINT32 *a_puiFlags) { return TUnk7F038B90::Unk14(a_puiFlags); }
-
-TFLOAT TUnk7F211DF8::Unk17() { return m_fUnk8C; }
-
-TFLOAT TUnk7F211DF8::Unk18() { return m_fUnk90; }

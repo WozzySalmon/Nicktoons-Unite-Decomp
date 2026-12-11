@@ -15,68 +15,9 @@ class TUnk7F2AECAC;
 // Three menu entries whose small functions are written (code in
 // game/TUnk7F211DF8.cpp); only the members those functions use are declared.
 
-// What TUnk7F2132F0::Init builds the entry from (0x30 bytes; the save slot
-// entry fills two).
-// Its constructor's colour default is a guess: the set-up that fills two
-// records loads 255.0f there (see docs/unit_notes.md).
-struct TUnk7F2132F0Record {
-    TUnk7F2132F0Record()
-        : m_pSection(TNULL), m_uiUnk0C(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f)), m_fUnk20(0.0f), m_fScale(0.9f),
-          m_fScaleSelected(1.0f)
-    {
-    }
+class TUnk7F2132F0;
 
-    const TUnk7F2AECAC *m_pSection; // 0x00: a picture beside the texts (or none)
-    TUnk801956C0 *m_pFont;          // 0x04: the first text's font
-    TUnk801956C0 *m_pFont2;         // 0x08: the second text's
-    TUINT32 m_uiUnk0C;              // 0x0C: the texts' colours
-    TUINT32 m_uiUnk10;              // 0x10
-    const TWCHAR *m_wszText;        // 0x14
-    const TWCHAR *m_wszText2;       // 0x18
-    TFLOAT m_fWidth;                // 0x1C
-    TFLOAT m_fUnk20;                // 0x20
-    TFLOAT m_fAlpha;                // 0x24: the alpha when not selected
-    TFLOAT m_fScale;                // 0x28: the texts' scales
-    TFLOAT m_fScaleSelected;        // 0x2C
-};
-
-// A menu entry with two texts and a picture that turns while selected
-// (0x88 bytes, vtable lbl_800A4700).
-class TUnk7F2132F0 : public TUnk7F038B90 {
-public:
-    TUnk7F2132F0();
-    virtual ~TUnk7F2132F0();
-    virtual void Render();
-    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13(TFLOAT a_fDeltaTime);
-    virtual TINT Unk14(const TUINT32 *a_puiFlags);
-    virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual TFLOAT Unk17();
-    virtual TFLOAT Unk18();
-
-    void Init(const TUnk7F2132F0Record *a_pRecord) __asm__("fn_7F2134AC");
-    // Turns the picture by its speed (huddata) times a_fDeltaTime.
-    void Unk7F213D78(TFLOAT a_fDeltaTime);
-    // Stops the picture turning and puts it back upright.
-    void Unk7F213DBC();
-
-    TUnk7F2AE5C0 *m_pUnk58;   // 0x58: holds the rest
-    TUnk7F2AE5C0 *m_pUnk5C;   // 0x5C: the picture
-    TUnk7F2AE5C0 *m_pUnk60;   // 0x60: a clear box of its size
-    TUnk7F21171C *m_pUnk64;   // 0x64: the first text
-    TUnk7F21171C *m_pUnk68;   // 0x68: the second
-    TFLOAT m_fUnk6C;          // 0x6C
-    TINT m_iUnk70;            // 0x70: selected
-    TFLOAT m_fAlpha;          // 0x74: the alpha when not selected
-    TUINT32 m_uiColour;       // 0x78: the picture's colour when not selected
-    TWCHAR *m_wszText;        // 0x7C: copies of the texts
-    TWCHAR *m_wszText2;       // 0x80
-    TINT m_iUnk84;            // 0x84: the picture is turning
-};
-
-// A save slot's menu entry (0xBC bytes, vtable lbl_800A47B0): a frame, two texts, two
+// A save slot's menu entry (0xBC bytes): a frame, two texts, two
 // TUnk7F2132F0 entries and pictures; it pulses while selected.
 class TUnk7F21A4EC;
 class TUnk7F211DF8 : public TUnk7F211480 {
@@ -129,6 +70,67 @@ public:
     TINT m_iGrowing;           // 0xB0
     TINT m_iPulsing;           // 0xB4
     TINT m_iUnkB8;             // 0xB8
+};
+
+// What TUnk7F2132F0::Init builds the entry from (0x30 bytes; the save slot
+// entry fills two).
+// Its constructor's colour default is a guess: the set-up that fills two
+// records loads 255.0f there (see docs/unit_notes.md).
+struct TUnk7F2132F0Record {
+    TUnk7F2132F0Record()
+        : m_pSection(TNULL), m_uiUnk0C(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f)), m_fUnk20(0.0f), m_fScale(0.9f),
+          m_fScaleSelected(1.0f)
+    {
+    }
+
+    const TUnk7F2AECAC *m_pSection; // 0x00: a picture beside the texts (or none)
+    TUnk801956C0 *m_pFont;          // 0x04: the first text's font
+    TUnk801956C0 *m_pFont2;         // 0x08: the second text's
+    TUINT32 m_uiUnk0C;              // 0x0C: the texts' colours
+    TUINT32 m_uiUnk10;              // 0x10
+    const TWCHAR *m_wszText;        // 0x14
+    const TWCHAR *m_wszText2;       // 0x18
+    TFLOAT m_fWidth;                // 0x1C
+    TFLOAT m_fUnk20;                // 0x20
+    TFLOAT m_fAlpha;                // 0x24: the alpha when not selected
+    TFLOAT m_fScale;                // 0x28: the texts' scales
+    TFLOAT m_fScaleSelected;        // 0x2C
+};
+
+// A menu entry with two texts and a picture that turns while selected
+// (0x88 bytes).
+class TUnk7F2132F0 : public TUnk7F038B90 {
+public:
+    TUnk7F2132F0();
+    virtual ~TUnk7F2132F0();
+    virtual void Render();
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13(TFLOAT a_fDeltaTime);
+    virtual TINT Unk14(const TUINT32 *a_puiFlags);
+    virtual void SetEnabled(TBOOL a_bEnabled);
+    virtual TFLOAT Unk17();
+    virtual TFLOAT Unk18();
+
+    void Init(const TUnk7F2132F0Record *a_pRecord) __asm__("fn_7F2134AC");
+    // Turns the picture by its speed (huddata) times a_fDeltaTime.
+    void Unk7F213D78(TFLOAT a_fDeltaTime);
+    // Stops the picture turning and puts it back upright.
+    void Unk7F213DBC();
+
+    TUnk7F2AE5C0 *m_pUnk58;   // 0x58: holds the rest
+    TUnk7F2AE5C0 *m_pUnk5C;   // 0x5C: the picture
+    TUnk7F2AE5C0 *m_pUnk60;   // 0x60: a clear box of its size
+    TUnk7F21171C *m_pUnk64;   // 0x64: the first text
+    TUnk7F21171C *m_pUnk68;   // 0x68: the second
+    TFLOAT m_fUnk6C;          // 0x6C
+    TINT m_iUnk70;            // 0x70: selected
+    TFLOAT m_fAlpha;          // 0x74: the alpha when not selected
+    TUINT32 m_uiColour;       // 0x78: the picture's colour when not selected
+    TWCHAR *m_wszText;        // 0x7C: copies of the texts
+    TWCHAR *m_wszText2;       // 0x80
+    TINT m_iUnk84;            // 0x84: the picture is turning
 };
 
 // The slider entry (0x138 bytes, vtable lbl_800A48F8, destructor
