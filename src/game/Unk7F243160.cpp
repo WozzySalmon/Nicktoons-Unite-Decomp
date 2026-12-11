@@ -24,7 +24,7 @@ void Unk7F240648(TUnk7F240314_C0 *a_pThis);
 
 // The game and company codes a save file must have (GNOE78).
 extern const TCHAR g_acSaveGameName[4] = { 'G', 'N', 'O', 'E' };
-extern const TCHAR g_acSaveCompany[2] = { '7', '8' };
+extern const TCHAR g_acSaveCompany[3] = { '7', '8', '\0' };
 
 TUnk7F243160::TUnk7F243160()
 {
