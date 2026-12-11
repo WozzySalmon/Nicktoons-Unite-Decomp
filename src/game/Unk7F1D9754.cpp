@@ -32,7 +32,6 @@ extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
 extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
 extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
 extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
-extern const TFLOAT lbl_8009AC5C;
 extern TPString8 lbl_80197118 __asm__("lbl_80197118");
 extern TPString8 lbl_80197184 __asm__("lbl_80197184");
 extern TPString8 lbl_80197188 __asm__("lbl_80197188");
@@ -101,19 +100,17 @@ void TUnk7F1D9754::Unk7F1D9898(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
                 pUnk1 = m_pUnk14->Unk7F233D80();
                 pUnk2 = m_apUnk04[a_iRow]->Unk7F233D80();
                 pUnk3 = m_apUnk04[a_iRow]->Unk7F233D80();
-                if (pUnk1 != TNULL) {
-                    if (pUnk2 == TNULL || pUnk3 == TNULL) {
+                if (pUnk1 == TNULL || pUnk2 == TNULL || pUnk3 == TNULL) {
+                    if (pUnk1 != TNULL)
                         pUnk1->Reset();
-                    } else {
-                        TFLOAT fUnk = a_bUnk != 0 ? lbl_8019599C->m_pUnk34->m_fUnk0C : lbl_8009AC5C;
-                        pRing->Unk7F1DA6C0(a_iKey, pUnk1, pUnk2, pUnk3, fUnk);
-                        return;
-                    }
+                    if (pUnk2 != TNULL)
+                        pUnk2->Reset();
+                    if (pUnk3 != TNULL)
+                        pUnk3->Reset();
+                } else {
+                    pRing->Unk7F1DA6C0(a_iKey, pUnk1, pUnk2, pUnk3,
+                                       a_bUnk != 0 ? lbl_8019599C->m_pUnk34->m_fUnk0C : 1.0f);
                 }
-                if (pUnk2 != TNULL)
-                    pUnk2->Reset();
-                if (pUnk3 != TNULL)
-                    pUnk3->Reset();
             }
         }
     } else {
@@ -200,3 +197,6 @@ TUnk7F1DA5E4 *TUnk7F1D9754::Unk7F1D9DA0(TINT a_iKey, TINT a_iRow)
 }
 
 TUnk7F1D9754::~TUnk7F1D9754() {}
+
+// Stand-in for the constant of a function stripped from the retail build.
+static TSTRIPPED TFLOAT Unk7F1D9754_StrippedMinusOne() { return -1.0f; }
