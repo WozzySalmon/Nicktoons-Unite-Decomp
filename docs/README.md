@@ -8,6 +8,7 @@
 | [`prodg_notes.md`](prodg_notes.md) | Durable ProDG (GCC 2.95) C++ codegen, ABI, `-frepo`, `TSTRIPPED`, `ngcld`, and `newlib` rules (~2.4k lines; starts with a TOC) | Read TOC or grep when fighting a diff; add new *general* compiler/linker rules here |
 | [`toshi_engine.md`](toshi_engine.md) | Durable Toshi engine & Nicktoons Unite! conventions (`TClass`, stubs, `TSingleton`, `TRef`, `.rodata`, core types) | Read when working on Toshi/game classes; add new *engine-wide* patterns here |
 | [`unit_notes.md`](unit_notes.md) | Per-unit decompilation log (~21k lines) | **Grep-only** (`rg "UnitName" docs/unit_notes.md`); append unit-specific notes here |
+| [`swarm.md`](swarm.md) | The model swarm (`tools/swarm/`): running it, the gate, review checklist, lessons, history | Read before starting or reviewing a swarm run |
 | [`dtk/splits.md`](dtk/splits.md) | `splits.txt` format (from `dtk-template`) | Reference for `config/GNOE78/splits.txt` |
 | [`dtk/symbols.md`](dtk/symbols.md) | `symbols.txt` format (from `dtk-template`) | Reference for `config/GNOE78/symbols.txt` |
 | [`dtk/comment_section.md`](dtk/comment_section.md) | CodeWarrior `.comment` section (from `dtk-template`) | Metrowerks/Nintendo SDK reference only (out of scope for ProDG game code) |

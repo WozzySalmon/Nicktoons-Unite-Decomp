@@ -10,6 +10,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 - [`docs/prodg_notes.md`](docs/prodg_notes.md) — durable ProDG (GCC 2.95) C++ codegen, ABI, `-frepo`, `TSTRIPPED`, `ngcld`, and `newlib` rules.
 - [`docs/toshi_engine.md`](docs/toshi_engine.md) — Toshi engine conventions (`TClass` macros, generated stubs, `TSingleton`, `TRef`, `.rodata` `"bad_alloc"`, core types).
 - [`docs/unit_notes.md`](docs/unit_notes.md) — per-unit decompilation log (**grep-only**; do not load the whole file into context).
+- [`docs/swarm.md`](docs/swarm.md) — the model swarm (`tools/swarm/`): running it, its gate, the review checklist.
 - [`docs/dtk/`](docs/dtk/) — upstream `dtk-template` format references (`splits.md`, `symbols.md`, and Metrowerks SDK-only notes).
 
 ## Commands
