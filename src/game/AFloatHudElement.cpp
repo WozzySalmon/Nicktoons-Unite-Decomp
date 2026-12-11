@@ -2,6 +2,7 @@
 // (include/game/AFloatHudElement.h). The elements it shows are their own
 // units before it (TUnk7F018898.cpp to TUnk7F01B398.cpp).
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
 #include "game/AFloatHudElement.h"
 #include "game/ALoadingScreenState.h"
@@ -27,6 +28,11 @@
 #include "game/AFreeCamera.h"
 
 TDEFINE_CLASS(AFloatHudElement, AHudElement, 0x10000, 4);
+
+static inline TVector3 GetRow3(TMatrix44 &a_rMatrix, BASISVECTOR a_eRow)
+{
+    return a_rMatrix.AsBasisVector4(a_eRow).AsVector3();
+}
 
 AFloatHudElement::AFloatHudElement()
     : AHudElement(0x10)
@@ -75,11 +81,6 @@ void AFloatHudElement::Reset()
     Unk7F01BB5C();
 }
 
-TBOOL AFloatHudElement::Unk7F01BC78(void *a_pCaller, void *a_pOwner, void *a_pData)
-{
-    return ((AFloatHudElement *)a_pCaller)->Unk7F01BC98(a_pOwner, a_pData);
-}
-
 void AFloatHudElement::Unk7F01BB5C()
 {
     if (m_oShown.IsEmpty())
@@ -88,6 +89,11 @@ void AFloatHudElement::Unk7F01BB5C()
         m_oFree.InsertTail(m_oShown.RemoveHead());
     m_oVector61C.SetSize(0);
     m_iUnk62C = 0;
+}
+
+TBOOL AFloatHudElement::Unk7F01BC78(void *a_pCaller, void *a_pOwner, void *a_pData)
+{
+    return ((AFloatHudElement *)a_pCaller)->Unk7F01BC98(a_pOwner, a_pData);
 }
 
 // Near miss (93 vs 94 instructions): the original copies `this` back into r3
@@ -126,11 +132,6 @@ TBOOL AFloatHudElement::Unk7F01BC98(void *a_pOwner, void *a_pData)
         m_iUnk62C = 0;
     }
     return TTRUE;
-}
-
-static inline TVector3 GetRow3(TMatrix44 &a_rMatrix, BASISVECTOR a_eRow)
-{
-    return a_rMatrix.AsBasisVector4(a_eRow).AsVector3();
 }
 
 // Moves the shown numbers up and counts their time down (freeing the ones
@@ -189,4 +190,16 @@ void AFloatHudElement::Unk7F01BE10()
         m_oVector650.Push(pEntry);
         m_iUnk660++;
     }
+}
+
+// The original's .rodata repeats Unk7F01BE10's five constants after it (0, 1,
+// 255, -1e-6, 1e-6): a similar function the linker stripped.
+static TSTRIPPED TUINT8 AFloatHudElement_StrippedAlpha(TFLOAT a_fDistance, TFLOAT a_fMaxDistance)
+{
+    if (a_fDistance <= 0.0f)
+        return 0;
+    TFLOAT fAlpha = (1.0f - a_fDistance / a_fMaxDistance) * 255.0f;
+    if (fAlpha > -1e-6f && fAlpha < 1e-6f)
+        return 0;
+    return (TUINT8)fAlpha;
 }
