@@ -60,7 +60,8 @@ static TFLOAT s_fAPlayerBehaviourSearchRange = 5.0f;
 static TINT s_iAPlayerBehaviourMaxNodes = 20;
 // FLT_MAX, in .sdata2 (another unit's constant).
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
-static TINT s_iAPlayerBehaviourNoHealth = 0x7FFFFFFF;
+// 0x7FFFFFFF, in .sdata2 (another unit's constant, next to FLT_MAX).
+extern const TINT lbl_801984F8 __asm__("lbl_801984F8");
 
 // Functions of other units, named after their addresses.
 
@@ -630,7 +631,7 @@ TINT APlayerBehaviour::Unk7F0B1CB0()
 TVector4 APlayerBehaviour::Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance)
 {
     APlayerEntity *pBest = TNULL;
-    TINT iBest = s_iAPlayerBehaviourNoHealth;
+    TINT iBest = lbl_801984F8;
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
