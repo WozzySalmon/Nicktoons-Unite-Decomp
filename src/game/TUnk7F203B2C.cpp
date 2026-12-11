@@ -105,28 +105,25 @@ void TUnk7F203B2C::Unk7F203D2C()
     TINT iAction;
     if (m_iFixed == 0) {
         if (!AInputMapManager::ms_pSingleton->Unk7F02CD4C((AInputMapManager::Doodad)iDoodad, iAction)) {
-            pString = &(m_strLabel += TString16("[*not found*]"));
+            m_strLabel += TString16("[*not found*]");
+            pString = &m_strLabel;
         } else {
-            m_strLabel += (const TWCHAR *)L" ";
+            m_strLabel += TS16_LITERAL("\000 \000");
             m_strLabel += (const TWCHAR *)iAction;
             pString = &m_strLabel;
         }
     } else {
-        m_strLabel += (const TWCHAR *)L" ";
-        m_strLabel += m_strText;
-        pString = &m_strLabel;
+        m_strLabel += TS16_LITERAL("\000 \000");
+        pString = &(m_strLabel += m_strText);
     }
     TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C4->GetWidth(pString->GetString(0), m_fScale);
     m_pText = new TUnk7F2AE940();
     Unk7F2AE9D0(m_pText, TUnk801956C0::ms_pUnk801956C4, fWidth);
     TUnk7F2AE940 *pText = m_pText;
     pText->m_iUnk30 = pText->m_iUnk2C = 0;
-    pText = m_pText;
-    pText->m_pUnk4C = (void *)pString->GetString(0);
-    pText->m_iUnk5C = 1;
-    m_pText->m_iUnk5C = 1;
-    m_pText->m_fUnk54 = m_fScale;
-    m_pText->m_iUnk58 = 0;
+    m_pText->SetText(pString->GetString(0));
+    m_pText->SetScale(m_fScale);
+    m_pText->SetUnk58(0);
     AddChildTail(m_pText);
     TFLOAT fW, fH;
     m_pText->GetDimensions(fW, fH);

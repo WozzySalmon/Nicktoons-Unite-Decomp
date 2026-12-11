@@ -20582,6 +20582,15 @@ Not fixed:
   `DecRefCount()`, a local copy of `m_pPtr`, explicit `~T2Pair()` and
   `~T2RedBlackTreeNode()` (+4), `it++`, a next-iterator copy, and
   `DeleteNode`/`Delete` written out.
+- `game/TUnk7F203B2C.cpp` `fn_7F203D2C` (51 off, 132 vs 131 -> 1 off):
+  the text element's inline setters (`SetText`, `SetScale`, `SetUnk58`)
+  load every value before the stores; the wide `" "` must be
+  `TS16_LITERAL("\000 \000")` (`L" "` has 4-byte characters); in the
+  "not found" branch `pString = &m_strLabel` follows the `+=`. Left: in
+  the fixed-text branch the original copies `&m_strLabel` (r30) into r28
+  after the second `+=`; `pString = &(m_strLabel += m_strText)` copies the
+  returned r3 instead, and `pString = &m_strLabel` after the call is
+  scheduled before it. `Tick` now verifies too.
 - `game/TUnk7F1FFB9C.cpp`, `game/Unk7F27ADA4.cpp` `fn_7F27C218` (107 vs
   108): register and copy differences only.
 - `toshi/TFile.cpp`: the 4-byte zero before the vtables in `.rodata` is a
