@@ -20609,6 +20609,23 @@ Not fixed:
   arms); `while (d <= e)` gives the right bottom but a `cror`/`bns` top;
   `if (!(d > e)) { do ... while (d <= e); }` gives both tests but reloads
   `m_fDuration` at the loop top (43 vs 42).
+- `game/Unk7F0574E4.cpp` `fn_7F057650` (81 off, same count): the original
+  saves one register fewer and has a frame 16 bytes smaller: it forms
+  `&vDirection` in r3 just for `Normalise` and reads the vector back
+  through r1, where ours keeps the address in r31 across the call; its
+  int-to-float temporary is at 0xA8 (ours 0xB0). Tried: assigning the
+  normal after the declaration, a row reference, a cast row store, `Set`
+  for the colour, an array pointer and `TINT` locals for the colour.
+- `game/Unk7F1E28BC.cpp` `fn_7F1E29F0` (24 off): the original's frame is
+  16 bytes smaller because both vectors are temporaries in one slot
+  (`m_vUnk40 = Unk7F1E3000(i)` copied as words, then
+  `Unk7F1DF154(Unk7F1E2F14(i), dt)`). That source gets the frame but 74
+  vs 72: the struct copy's destination address (`pBeam + 0x40`) becomes a
+  second loop pointer, because `move_by_pieces` copies an address into a
+  register for copies of more than two words and `pBeam` itself is also
+  needed as `this`. The original has one pointer (stores at 0x40(r31)).
+  A reference, an index, a pointer stepped by the loop, a beam pointer
+  and an inline setter all keep two.
 - `game/TUnk7F1FFB9C.cpp`, `game/Unk7F27ADA4.cpp` `fn_7F27C218` (107 vs
   108): register and copy differences only.
 - `toshi/TFile.cpp`: the 4-byte zero before the vtables in `.rodata` is a
