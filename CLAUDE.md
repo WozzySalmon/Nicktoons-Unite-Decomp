@@ -141,6 +141,11 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      ranges to give it), `tools/outline.py` / `tools/trimincs.py` (stray
      constants and strings; see docs/prodg_notes.md "Fixing `.rodata` when a
      fully matched unit won't link").
+   - A unit's `.rodata` pool (it decides whether objdiff counts matching
+     functions): `tools/poolmap.py UNIT` shows original and compiled words
+     side by side; `tools/headertry.py UNIT...` finds the header-string
+     includes after `<new>`; `tools/autoorder.py UNIT...` puts functions in
+     address order. Both keep a change only when fncmp is unchanged.
    - A unit that was several original source files (one `"bad_alloc"` block
      each): `tools/rodata_blocks.py multi` finds them, `rodata_blocks.py unit
      UNIT` shows which functions read which block, `tools/splitunit.py UNIT
