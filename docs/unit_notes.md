@@ -21246,9 +21246,12 @@ Not fixed:
 - game/Unk7F1D08E0: `toshi/TRenderName.h` after `<new>` (`""` then
   `[ERROR]`); `.rodata` 0x800999F8-0x80099C88; static initialiser named
   `_GLOBAL_.I.__12TUnk7F1D08E0iiiiff`.
-- Left in game/Unk7F1D08E0's pool: `Tick`'s constants come out 255, 8, 0,
-  0.9 where the original has 0.9, 255, 0, 8 (moving the `0.9f` global or an
-  inline offset helper didn't change it); `ProcessCommand` has 0.1 before
-  0.5 (original 0.5, 0.1); after `TUnk7F1D2778`'s constructor the original
+- `Tick`'s and `ProcessCommand`'s constants are in the original's order
+  through `const TFLOAT` locals declared before their first use
+  (`fPulseBase = 0.9f` at the top of `Tick`, `fZero = 0.0f` before the
+  selection test, `fDelay = 0.5f` at the top of case 0xA): the local's
+  initialisation pools the constant there and the code doesn't change.
+- Left in game/Unk7F1D08E0's pool: `fn_7F1D1D40` (differs) has 50, 48 where
+  the original has 48, 50; after `TUnk7F1D2778`'s constructor the original
   has an unreferenced `L"Maximum weapon name width"` and `fn_7F1D3274`'s
   `L"??"` before `fn_7F1D2A68`'s strings.

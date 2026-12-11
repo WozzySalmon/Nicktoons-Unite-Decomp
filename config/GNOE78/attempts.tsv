@@ -1529,3 +1529,8 @@ Unk7F244548__15GCSaveLoadStatePCUsiiiiii	game/GCSaveLoadState	7F244548	claude	20
 fn_7F223528	game/Unk7F2220F8	7F223528	claude	2026-12-11	matched	colour written through a TUINT local (0xFFFFFFFF) fixes the two hoisted-constant registers
 fn_7F22338C	game/Unk7F2220F8	7F22338C	claude	2026-12-11	nochange	2 off: lis/ori of colour 0x7F7FE57F scheduled before addi r24 (colour pages); colour store orders, direct constant, TINT local, statement moves, permuter 600s kept nothing
 Tick__12TUnk7F1D08E0f	game/Unk7F1D08E0	7F1D17E4	claude	2026-12-11	nochange	code matches; pool order 255,8,0,0.9 vs original 0.9,255,0,8: moved 0.9f global, inline offset helper
+fn_7F072AA4	game/Unk7F06FAC0	7F072AA4	claude	2026-12-11	nochange	2 off: lfs of 1.0 scheduled after addi r10 (original before); member/local/reference/const forms
+AddDefinitionBlock__15PPropertyReaderGt4TRef1Z14PPropertyBlock	toshi/PPropertyReader	7F28756C	claude	2026-12-11	nochange	3 off: inlined TRef assignment in TSortedArray::Insert gets lwzu (original addi r30,r31,4 + lwz 4(r31)); explicit DefinitionBlock operator=/copy ctor no change
+__17APropInteractableii	game/Unk7F1617F0	7F161898	claude	2026-12-11	nochange	2 off: first SetFlag's set branch addresses 464(r31) (original 0(r3)); reference/pointer/direct access and SetFlag body forms
+Tick__12TUnk7F1D08E0f	game/Unk7F1D08E0	7F1D17E4	claude	2026-12-11	matched	pool order: const TFLOAT locals (0.9 at the top, 0.0 before the C4 test) give the original's slots with the same code
+ProcessCommand__12TUnk7F1D08E0iPCQ215TInputInterface10InputEvent	game/Unk7F1D08E0	7F1D2164	claude	2026-12-11	matched	pool order: const TFLOAT fDelay = 0.5f at the top of case 0xA

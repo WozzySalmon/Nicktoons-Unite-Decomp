@@ -317,6 +317,7 @@ void TUnk7F1D1780::SetAlpha(TFLOAT a_fAlpha)
 
 void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
 {
+    const TFLOAT fPulseBase = 0.9f;
     if (m_iUnk9C == 1) {
         TINT iLevel = Unk7F1D16D0();
         m_strUnkA4.Format(TS16_LITERAL("\000%\000d\000"), iLevel);
@@ -346,6 +347,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
     oColour.SetAlpha(m_fUnkC0);
     for (TINT i = 0; i < m_iCount; i++)
         ((TUnkGUIElement *)m_ppItems[i])->m_iUnk3C = oColour.m_uiValue;
+    const TFLOAT fZero = 0.0f;
     if (m_iUnkC4 >= 0 && m_iUnkC4 < m_iCount)
         Unk7F1D20F0(m_iUnkC4);
 
@@ -355,10 +357,10 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
         if (!(m_fUnkBC <= g_fUnk801974C0)) {
             m_fUnkBC = g_fUnk801974C0;
             m_iUnkB8 = 2;
-            m_fUnkC0 = 0.0f;
+            m_fUnkC0 = fZero;
             m_pUnk78->SetDimensions(m_fWidth, m_fHeight);
         } else {
-            TFLOAT fOffset = (Unk7F312518(m_fUnkBC) - 0.9f) * m_fWidth * 0.75f;
+            TFLOAT fOffset = (Unk7F312518(m_fUnkBC) - fPulseBase) * m_fWidth * 0.75f;
             m_pUnk78->SetDimensions(m_fWidth + fOffset, m_fHeight + fOffset);
         }
         break;
@@ -367,7 +369,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
         if (!(m_fUnkC0 <= Unk7F1D2754())) {
             m_fUnkC0 = Unk7F1D2754();
             m_iUnkB8 = 5;
-            m_fUnkBC = 0.0f;
+            m_fUnkBC = fZero;
         }
         Unk7F1D1C88(m_fUnkC0);
         break;
@@ -377,8 +379,8 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
         break;
     case 3:
         m_fUnkC0 -= a_fDeltaTime * 4.0f;
-        if (!(m_fUnkC0 >= 0.0f)) {
-            m_fUnkC0 = 0.0f;
+        if (!(m_fUnkC0 >= fZero)) {
+            m_fUnkC0 = fZero;
             m_iUnkB8 = 1;
             m_fUnkBC = g_fUnk801974C0;
         }
@@ -386,13 +388,13 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
         break;
     case 1:
         m_fUnkBC -= a_fDeltaTime * 8.0f;
-        if (!(m_fUnkBC >= 0.0f)) {
-            m_fUnkBC = 0.0f;
+        if (!(m_fUnkBC >= fZero)) {
+            m_fUnkBC = fZero;
             m_iUnkB8 = 4;
             m_fUnkC0 = Unk7F1D2754();
         }
         {
-            TFLOAT fOffset = (Unk7F312518(m_fUnkBC) - 0.9f) * m_fWidth * 0.75f;
+            TFLOAT fOffset = (Unk7F312518(m_fUnkBC) - fPulseBase) * m_fWidth * 0.75f;
             m_pUnk78->SetDimensions(m_fWidth + fOffset, m_fHeight + fOffset);
         }
         break;
@@ -557,12 +559,13 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                     return TTRUE;
                 }
                 case 0xA: {
+                    const TFLOAT fDelay = 0.5f;
                     if (!m_ppItems[m_iUnkC4]->Unk7F1D3094(0xA)) {
                         ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
                         return TTRUE;
                     }
                     TFLOAT fRepeat = 0.1f;
-                    a_pEvent->StartRepeat(0.5f, fRepeat);
+                    a_pEvent->StartRepeat(fDelay, fRepeat);
                     ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
                     for (TINT i = 0; i < m_iCount; i++)
                         m_ppItems[i]->Unk7F1D3274();
