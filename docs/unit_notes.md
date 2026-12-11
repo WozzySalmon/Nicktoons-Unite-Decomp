@@ -21301,3 +21301,10 @@ Not fixed:
   after the static initialiser); `ProcessInput` after `Unk7F06E314`.
 - Stand-ins: unread 1.0f, -1.0f before `Unk7F06E900`, and a trailing
   int-to-float double.
+
+### game/AGUIDisplayContext: function order
+
+- Functions in address order (one-piece `splitunit`; `ClipStack::Top` moved
+  back to the end by hand, after `Unk7F034524`, where the original has it).
+  The pool now matches up to `DrawTexturePie`, which still differs (its 1.0,
+  0.5 come out swapped), as do the two `DrawLabel`s and `Unk7F0330B4`.
