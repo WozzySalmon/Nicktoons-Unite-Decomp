@@ -769,7 +769,11 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   `Unk7F055728.cpp` sat like that unnoticed (NonMatching units can't "get
   worse" from nothing). `tools/prodg_cc.py` now fails when a unit with a code
   range compiles to an empty `.text`. To find the duplicate, preprocess with
-  `ngccc -E` and count the `class NAME {` definitions.
+  `ngccc -E` and count the `class NAME {` definitions. Through
+  `prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus.exe`) the same
+  mistake can instead make `cc1plus` segfault: the build stops with
+  `ProDG 3.7 failed:` and no message (seen with two headers both defining
+  `TUnk7F221854`).
   In `tools/prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus`), the
   same mistake can instead crash `cc1plus` with signal 11 (exit 245 or -11,
   no output) while a plain `ngccc` compile of the file still works:
