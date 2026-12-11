@@ -153,6 +153,7 @@ game/Unk7F00E458.cpp:
 
 game/Unk7F00E674.cpp:
 	.vmtext     start:0x7F00E674 end:0x7F00F128
+	.rodata     start:0x80044F68 end:0x80045198
 
 game/Unk7F00F128.cpp:
 	.vmtext     start:0x7F00F128 end:0x7F00F598
@@ -3562,6 +3563,7 @@ game/Unk7F1E939C.cpp:
 game/Unk7F1EA950.cpp:
 	.vmtext     start:0x7F1EA950 end:0x7F1EB0BC
 	.ctors      start:0x7F314F98 end:0x7F314F9C
+	.rodata     start:0x8009C780 end:0x8009C840
 
 game/AWalkerShockwave.cpp:
 	.vmtext     start:0x7F1EB0BC end:0x7F1EC14C

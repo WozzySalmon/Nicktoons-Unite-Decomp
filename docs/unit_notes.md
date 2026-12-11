@@ -20705,3 +20705,12 @@ Not fixed:
   class registration and the singleton (else `_GLOBAL_.I/.D` take its name and
   the `.sdata` order flips); an unreferenced `"Controls"` follows its string
   (a `TSTRIPPED` stand-in).
+
+## game/Unk7F1EA950, game/Unk7F00E674 (pool order from float colours)
+
+- Both own their `.rodata` once their colours go through
+  `Unk7F211480Colour` (toshi/TColor.h): Unk7F1EA950's chain colours
+  (`Colour(1, 1, 1, 0)` first pools 1.0 and 0.0 before 255.0), and the
+  `TUnk7F1D7E78` record's constructor in `TUnk7F20EFA4.h` (its five default
+  colours), which gives Unk7F00E674 the original's `1.0, 0.0, 255.0, 0.5,
+  0.9`.

@@ -7,6 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
+#include "toshi/TColor.h"
 #include "game/TUnk7F1EA950.h"
 #include "game/APlayerEntity.h"
 #include "game/AParticle.h"
@@ -101,7 +102,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
                     m_apChains[j] = lbl_80195D80->Unk7F233D80();
                     if (m_apChains[j]) {
                         m_apChains[j]->m_pUnk6C = &m_aRings[j];
-                        m_apChains[j]->m_uiColour = 0xFFFFFF00;
+                        m_apChains[j]->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f);
                     }
                 }
             }
@@ -115,15 +116,14 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
                 m_fTimer = 10.0f;
                 for (TINT i = 0; i < 3; i++) {
                     if (m_apChains[i])
-                        m_apChains[i]->m_uiColour = 0xFFFFFFFF;
+                        m_apChains[i]->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
                 }
             } else {
                 m_pOwner->Unk7F0A26D0(this);
-                TUINT32 uiOpaque = 0xFFFFFF00;
                 for (TINT i = 0; i < 3; i++) {
                     TFLOAT fFade = m_fTimer * 2.0f;
                     if (m_apChains[i])
-                        m_apChains[i]->m_uiColour = (TINT)((1.0f - fFade) * 255.0f) | uiOpaque;
+                        m_apChains[i]->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f - fFade);
                 }
             }
             break;

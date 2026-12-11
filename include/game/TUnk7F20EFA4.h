@@ -239,11 +239,12 @@ struct TUnk7F1D7E78 {
         m_p10 = TNULL;
         m_p14 = TNULL;
         m_p18 = TNULL;
-        m_ui1C = 0xFF0000FF;
-        m_ui20 = 0xFFFFFFFF;
-        m_ui24 = 0xFFFFFFFF;
-        m_ui28 = 0xFF00FF;
-        m_ui2C = 0xFF00FF;
+        // Float colours: the pool holds 1.0, 0.0 and 255.0 from these.
+        m_ui1C = Unk7F211480Colour(1.0f, 0.0f, 0.0f, 1.0f);
+        m_ui20 = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
+        m_ui24 = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
+        m_ui28 = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
+        m_ui2C = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
         m_wsz30 = (const TWCHAR *)L"";
         m_wsz34 = (const TWCHAR *)L"";
         m_wsz38 = (const TWCHAR *)L"";
