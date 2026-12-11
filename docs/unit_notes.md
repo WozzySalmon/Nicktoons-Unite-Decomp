@@ -20677,3 +20677,13 @@ Not fixed:
 ## game/Unk7F1E0AA8
 
 - Linked: its `.sdata` is only the 4-byte singleton pointer at 0x80195D50; the 4 unreferenced zero bytes at 0x80195D54 stay an unowned gap, and both this range and game/Unk7F1E0E88's next one need `align:4` or the gap is lost.
+
+## game/Unk7F14152C, game/APropTrigger
+
+- Linked once `cflags_game` had `-fno-implicit-inline-templates`. Each ends its
+  `.rodata` with a second copy of a template vtable whose destructor is another
+  unit's: `_vt.t15T2DynamicVector1Z12TUnk7F1F6A94` at 0x8007BD60 (first copy in
+  game/Unk7F08ADB0.cpp, 0x80056008, which this unit's code uses) and
+  `_vt.t15T2DynamicVector1ZPC6TClass` at 0x80082730 (first copy at 0x800823D0,
+  destructor in game/Unk7F1522BC.cpp). Both copies carry the first one's name
+  in symbols.txt (prodg_notes, "A second copy of a template vtable").

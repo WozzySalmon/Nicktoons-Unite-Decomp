@@ -240,6 +240,10 @@ cflags_game = [
     # Template repository: each template instance is emitted once, as a global
     # function, in the unit the original link step chose (see tools/prodg_cc.py).
     "-frepo",
+    # An inline template function the repository didn't give this unit is an
+    # external reference, not a local copy: the original's second copies of a
+    # template vtable point at the one global destructor (docs/prodg_notes.md).
+    "-fno-implicit-inline-templates",
     "-Iinclude",
     f"-Ibuild/{config.version}/include",
     f"-DBUILD_VERSION={version_num}",
@@ -784,7 +788,7 @@ config.libs = [
             Object(NonMatching, "game/AParticleEmitterSprite.cpp"),
             Object(Matching, "game/AProjectileFleabotBossBomb.cpp"),
             Object(NonMatching, "game/AShield.cpp"),
-            Object(NonMatching, "game/APropTrigger.cpp"),
+            Object(Matching, "game/APropTrigger.cpp"),
             Object(Matching, "game/ANTWorldEntity.cpp"),
             Object(NonMatching, "game/ANTWorldEntityAnimated.cpp"),
             Object(NonMatching, "game/ANTWorldEntityStaticMesh.cpp"),
@@ -792,7 +796,7 @@ config.libs = [
             Object(NonMatching, "game/AIceCube.cpp"),
             Object(Matching, "game/TUnk7F1F1AF4.cpp"),
             Object(Matching, "game/AShieldVlad.cpp"),
-            Object(NonMatching, "game/Unk7F14152C.cpp"),
+            Object(Matching, "game/Unk7F14152C.cpp"),
             Object(Matching, "game/APropDoorElectric.cpp"),
             Object(Matching, "game/AProjectileFreezeRayCharged.cpp"),
             Object(Matching, "game/AProjectileCleft.cpp"),

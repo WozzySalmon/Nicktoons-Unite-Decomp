@@ -182,7 +182,9 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
 - **Limit dtk memory:** run dtk with `ulimit -v` when testing new configs
   (ProDG code has triggered runaway loops/allocations in upstream dtk).
 - **Unique symbol names:** every symbol in `symbols.txt` must be unique
-  (duplicate names send linker branches to the wrong copy).
+  (duplicate names send linker branches to the wrong copy). The one exception
+  is a template vtable the original has twice (see docs/prodg_notes.md,
+  "A second copy of a template vtable").
 - **Evidence-based naming:** rename a symbol in `symbols.txt` only once its own
   code proves what it is — never from caller guesses alone. Name C library
   functions only from a byte-for-byte newlib 1.8.2 match (`tools/libc_match.py`)

@@ -312,6 +312,16 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   `T2DynamicVector<A *>::Begin` elsewhere, its container holds some other type
   (often a base class of `A` at offset 0). ASSeqController's actor vector is
   `T2DynamicVector<TUnk7F23A0D8 *>`, not `<ANTWorldEntity *>`.
+- **A second copy of a template vtable, with the destructor elsewhere:** a
+  0x18-byte `{0, 0, 0, &_._t15T2DynamicVector1Z..., 0, 0}` in a unit's
+  `.rodata` whose destructor is another unit's global is the same vtable the
+  earlier unit owns: the repository gave the class to both. Give the copy the
+  same `_vt.` name in `symbols.txt` (an exception to unique names: the
+  linker resolves every reference, this unit's code included, to the first
+  copy in link order, as in the original) and `tools/prodg_cc.py` emits it.
+  Its destructor stays an external reference only with
+  `-fno-implicit-inline-templates` (in `cflags_game`). 24 such copies exist
+  (game/Unk7F14152C.cpp, game/APropTrigger.cpp were the first linked).
 - **Mangling adds `_` after a class name that ends in a digit** when another
   name follows it directly: `Erase__t15T2DynamicVector1ZP12TUnk7F23A0D8GQ2t15T2DynamicVector1ZP12TUnk7F23A0D8_8Iterator`.
   Check the object's symbol table (`powerpc-eabi-nm`) before renaming.

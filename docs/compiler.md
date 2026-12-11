@@ -41,13 +41,22 @@ differs between versions would. `configure.py` uses 3.7 (`PRODG_VERSION`) until 
 
 ## Flags
 
-`configure.py` passes `-O2 -fno-weak -frepo` for game code. What the matches so far show:
+`configure.py` passes `-O2 -fno-weak -frepo -fno-implicit-inline-templates` for game code. What the matches so far show:
 
 - **Optimization:** `-O2`. `-O1` and `-O3` give different code, and `-Os` breaks
   `InitApp`, `OnUpdate` and `ParseCommandLine`.
 - **`-fno-weak`:** needed. Without it, vtables go to `.gnu.linkonce.d.*` (writable
   data) and inline functions to `.gnu.linkonce.t.*`; the game has its vtables in
   `.rodata`, and the linker script has no rules for those sections.
+- **`-fno-implicit-inline-templates`:** needed. Some units hold a second copy
+  of a template class's vtable (the repository gave the class to two units)
+  whose destructor slot points at the one global destructor in another unit.
+  With the default `-fimplicit-inline-templates`, an inline template function
+  the repository didn't give the unit is written as a local copy
+  (`comdat_linkage`, local with `-fno-weak`), so the vtable points at that
+  instead and the unit's code grows. With the flag it is an external
+  reference, as in the original. Adding it changed none of the 592 units
+  linked at the time.
 - **Small data:** ProDG's default threshold is 8 bytes (data of 8 bytes or less is
   reached through r13), and `-G0` breaks the match. The matches so far only touch
   4-byte globals, so `-G4` and `-G16` would match them too. `.sdata2` is also
