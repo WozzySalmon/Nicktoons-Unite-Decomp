@@ -108,6 +108,21 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    `tools/link_unit.py LINK.json` to apply safely). Verify `ninja` prints both
    `OK`s and `tools/check_link.py` reports no missing symbols (`ngcld` can
    silently resolve missing symbols to `0` or exit `99` with no message).
+   - `tools/trylink.py UNIT...` switches each fully matched unit to
+     `Matching` and keeps it only if the build is OK, `check_link` passes and
+     `tools/report_diff.py` says nothing got worse.
+   - When a unit won't link: `tools/linkdiag.py UNIT` (first differing
+     addresses), `tools/secdiff.py UNIT [SECTION] [--align | --find LO HI]`
+     (section bytes vs the original), `tools/fnorder.py UNIT` (function
+     order; fix with `tools/reorder_defs.py`), `tools/secgaps.py UNIT` (data
+     ranges to give it), `tools/outline.py` / `tools/trimincs.py` (stray
+     constants and strings; see docs/prodg_notes.md "Fixing `.rodata` when a
+     fully matched unit won't link").
+   - A unit that was several original source files (one `"bad_alloc"` block
+     each): `tools/rodata_blocks.py multi` finds them, `rodata_blocks.py unit
+     UNIT` shows which functions read which block, `tools/splitunit.py UNIT
+     SPEC.json [--write]` splits the source and config so the matched pieces
+     can link alone.
 
 ## Layout of the binary
 
