@@ -196,6 +196,7 @@ def main():
     a = ap.parse_args()
     out_dir = Path(a.out) if a.out else ph.DIR / "site"
     out_dir.mkdir(parents=True, exist_ok=True)
+    ph.DIR.mkdir(parents=True, exist_ok=True)
     # one run at a time (the systemd path unit can fire again while a run is going)
     lock = open(ph.DIR / "dashboard.lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
@@ -203,9 +204,10 @@ def main():
         subprocess.run(["python3", str(ROOT / "tools/fncmp_snapshot.py"), "--stale"], check=True,
                        stdout=subprocess.DEVNULL)
 
+    stamp = ph.report_stamp()
     report = load_report()  # read once: a build may rewrite it while this runs
     total, cats = ph.measures(report)
-    not_recorded = ph.record(report)  # only a clean build of main's HEAD goes into the history
+    not_recorded = ph.record(report, stamp)  # only a clean build of main's HEAD goes into the history
     days = trend(ph.load())
 
     whole = report["measures"]
@@ -241,7 +243,8 @@ def main():
         sw = swarm_day.get(d["date"], {})
         per_day.append({"date": d["date"], "net": net, "Free models": sw.get("Free models", 0),
                         "Paid models": sw.get("Paid models", 0),
-                        "Claude": max(0, net - sum(sw.values()))})
+                        # tool matches (the permuter) are Claude's runs: they stay in Claude's share
+                        "Claude": max(0, net - sw.get("Free models", 0) - sw.get("Paid models", 0))})
 
     # what's left, by function size
     bmap = []

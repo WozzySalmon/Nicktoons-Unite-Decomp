@@ -195,6 +195,9 @@ def main():
     claimed = set()
 
     def next_job(k):
+        """(job, waiting): the next job to run, or None; waiting is True when
+        jobs are left whose models are rate-limited right now."""
+        waiting = False
         # claims are shared with other runners through the status files
         with lock, open(F / 'claim.lock', 'w') as lk:
             fcntl.flock(lk, fcntl.LOCK_EX)
@@ -211,26 +214,23 @@ def main():
                 if words and words[0] not in ('ratelimited', 'error'):
                     continue
                 if pick_choice(j.get('model')) is None:
-                    waiting[0] = True  # its model is limited right now: leave it for later
+                    waiting = True  # its model is limited right now: leave it for later
                     continue
                 claimed.add(j['id'])
                 st.parent.mkdir(parents=True, exist_ok=True)
                 st.write_text(f'running s{k}\n')
-                return j
-        return None
+                return j, waiting
+        return None, waiting
 
     def stopped():
         s = F / 'STOP'
         return s.exists() and s.stat().st_mtime > started
 
-    waiting = [False]
-
     def worker(k):
         while not stopped():
-            waiting[0] = False
-            job = next_job(k)
+            job, waiting = next_job(k)
             if not job:
-                if waiting[0]:
+                if waiting:
                     time.sleep(60)  # jobs are left, but their models are rate-limited
                     continue
                 return

@@ -10,6 +10,37 @@ anyway (after the vtable); moved out of the class, they stop showing up in
 units that don't call them. See docs/prodg_notes.md (TSTRIPPED).
 """
 import re, sys
+
+
+def strip_defaults(sig):
+    """`sig` without default arguments: `f(int a = 0, T *p = (T *)0)` -> `f(int a, T *p)`."""
+    out, depth, skip, quote = [], 0, False, None
+    for k, c in enumerate(sig):
+        if quote or c in '"\'':  # inside a string or character literal: no structure
+            if quote is None:
+                quote = c
+            elif c == quote and sig[k - 1] != '\\':
+                quote = None
+            if not skip:
+                out.append(c)
+            continue
+        if c in '([':
+            depth += 1
+        elif c in ')]':
+            depth -= 1
+            if depth == 0:
+                skip = False
+        elif c == ',' and depth == 1:
+            skip = False
+        elif c == '=' and depth == 1 and not skip and sig[k + 1:k + 2] != '=' and sig[k - 1:k] not in '=!<>':
+            skip = True
+            while out and out[-1] == ' ':
+                out.pop()
+            continue
+        if not skip or (depth == 0 and c == ')') or (c == ',' and depth == 1):
+            out.append(c)
+    return ''.join(out)
+
 p, cls, names = sys.argv[1], sys.argv[2], sys.argv[3:]
 s = open(p).read()
 m = re.search(r'^(?:class|struct) ' + cls + r'\b[^;{]*\{', s, re.M)
@@ -37,7 +68,7 @@ for n in names:
     body = body[:mm.start()] + mm.group(1) + sig + ' TSTRIPPED;\n' + rest
     # out of the class: no static/virtual keyword and no default arguments
     osig = re.sub(r'^(?:static|virtual)\s+', '', sig)
-    osig = re.sub(r'\s*=\s*[^,()]+(?:\([^()]*\))?(?=\s*[,)])', '', osig)
+    osig = strip_defaults(osig)
     osig = re.sub(r'(?<!\w)' + re.escape(n) + r'\s*\(', cls + '::' + n + '(', osig, count=1)
     lines = [l.strip() for l in inner.strip().split('\n')]
     if len(lines) == 1:

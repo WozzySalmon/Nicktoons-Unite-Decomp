@@ -25,8 +25,10 @@ a commit with no parent, so the slot's own history doesn't hold the answer;
 cleanly with no hack rejections.
 """
 import json
+import os
 import random
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -37,18 +39,41 @@ import attempts  # noqa: E402
 from nulib import SNAPDIR, configure_status, read_snapshot  # noqa: E402
 from splitunit import chunks, class_key  # noqa: E402
 
-# In the agent's own commands and paths only (not file contents or prose): reading
-# git history or another checkout (main's, another slot's) gives the answer away.
-LOOK_RE = re.compile(r"\bgit\b[^\n]*\b(log|show(?!\s+HEAD:)|cat-file|restore|checkout|stash|reflog|blame|archive|worktree)\b"
-                     r"|\bgit\b[^\n]*\bdiff\b[^\n]*(HEAD[~^]|\bmain\b|origin/|\b[0-9a-f]{7,40}\b|@\{)"
-                     r"|\bmain:|HEAD[~^]|ORIG_HEAD|/root/projects/(?!nu-swarm/fn/tmp/s\d+)\S*")
+# Reading the answer: git history outside the slot's own blanked commit (the
+# slot shares main's object store, so `git show main:...` or a commit hash
+# works), main's checkout, another slot, or the swarm's saved patches.
+# Everything that holds the answer is under /root; these places there don't.
+MAIN = "/root/projects/Nicktoons_Unite_Decomp"
+ALLOWED_DIRS = ("/root/projects/decomp-vault", "/root/projects/nu-swarm/fn/tmp", "/root/tools",
+                "/root/.pi", "/root/.local", "/root/.cache", "/root/.cargo",
+                MAIN + "/.venv", MAIN + "/build/tools", MAIN + "/build/compilers", MAIN + "/build/binutils")
+# hold the answer even after the run (slots are deleted when it ends)
+ANSWER_DIRS = (MAIN, "/root/projects/nu-swarm/fn/wt", "/root/projects/nu-swarm/fn/out",
+               "/root/projects/nu-swarm/fn/jobs")
+# listing these finds file names, not their contents
+PARENTS = ("/root", "/root/projects", "/root/projects/nu-swarm", "/root/projects/nu-swarm/fn",
+           "/root/projects/nu-swarm/fn/wt")
+# in a shell command, only /root/... and ../ count as paths (sed and awk
+# patterns like /^fn_7F0B6204:/,/^/p look like paths too)
+PATH_RE = re.compile(r"""(?<![\w.~/])(/root(?:/[^\s"';&|()<>`$]*)?|~/[^\s"';&|()<>`$]*|(?:\.\./|[\w.-]+/\.\./)[^\s"';&|()<>`$]*)""")
+GIT_REF_RE = re.compile(r"^(?:main|master|origin/\S*|ORIG_HEAD|FETCH_HEAD|stash@\S*)(?:[:~^@].*)?$"
+                        r"|^(?:main|HEAD)?[~^]|^HEAD[~^@]|@\{|^--(?:all|branches|remotes|glob|reflog)\b"
+                        r"|^--source=(?!HEAD$)|^(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,40}(?:[:~^].*)?$")
+GIT_HISTORY_CMDS = {"reflog", "fsck", "rev-list", "for-each-ref", "archive", "bundle", "fast-export"}
 
 
-def agent_commands(session_dir):
-    """Every tool call's arguments (commands, paths) from a pi session, as text."""
+def agent_calls(session_dir):
+    """[(working folder, kind, text)]: every bash command and read/edit/write path
+    the agent used in a pi session (not file contents or prose)."""
     out = []
-    for f in session_dir.glob("**/*.jsonl"):
+    for f in sorted(session_dir.glob("**/*.jsonl")):
+        cwd = None
         for line in open(f, errors="replace"):
+            if cwd is None and '"type":"session"' in line:
+                try:
+                    cwd = json.loads(line).get("cwd")
+                except ValueError:
+                    pass
             if '"toolCall"' not in line:
                 continue
             try:
@@ -57,21 +82,83 @@ def agent_commands(session_dir):
                 continue
             for c in m.get("content") or []:
                 if isinstance(c, dict) and c.get("type") == "toolCall":
-                    out.append(json.dumps(c.get("arguments", {})))
+                    args = c.get("arguments") or {}
+                    if isinstance(args.get("command"), str):
+                        out.append((cwd, "bash", args["command"]))
+                    if isinstance(args.get("path"), str):
+                        out.append((cwd, "path", args["path"]))
     return out
 
 
+def path_ok(path, own):
+    """Is `path` (as the agent wrote it) inside its own slot or a harmless place?"""
+    path = "/root" + path[1:] if path.startswith("~/") else path
+    full = os.path.normpath(path if path.startswith("/") else os.path.join(own or "/nonexistent", path))
+    if not full.startswith("/root/") or full in PARENTS:
+        return True  # outside /root, or just listing the folders
+    def under(dirs):
+        return any(full == d or full.startswith(d + "/") for d in dirs)
+    if under(((own,) if own else ()) + ALLOWED_DIRS):
+        return True
+    if under(ANSWER_DIRS):
+        return False
+    return not os.path.exists(re.split(r"[*?\[{]", full)[0])  # a mistyped path reads nothing
+
+
+def git_peek(segment):
+    """The reason a single shell command reads git history beyond the slot's
+    own commit, or None."""
+    try:
+        words = shlex.split(segment, comments=True)
+    except ValueError:
+        words = segment.split()
+    while words and words[0] != "git":
+        words = words[1:]
+    if not words:
+        return None
+    i = 1
+    while i < len(words) and words[i].startswith("-"):
+        i += 2 if words[i] in ("-C", "-c", "--git-dir", "--work-tree") else 1
+    if i >= len(words):
+        return None
+    sub, rest = words[i], words[i + 1:]
+    if sub in GIT_HISTORY_CMDS or (sub == "worktree" and rest[:1] != ["list"]):
+        return f"git {sub}"
+    for w in rest:
+        if w == "--":
+            break  # paths from here on
+        if GIT_REF_RE.search(w):
+            return f"git {sub} {w}"
+    return None
+
+
+def peek(cwd, kind, text):
+    """Why one tool call (a bash command or a file path, run in slot `cwd`)
+    reads the answer, or None."""
+    own = os.path.normpath(cwd) if cwd else None
+    if kind == "path":
+        return None if path_ok(text, own) else text
+    if own:
+        text = re.sub(r"\$\{?PWD\}?(?=/)", own, text)
+    for p in PATH_RE.findall(text):
+        if not path_ok(p, own):
+            return p
+    for seg in re.split(r"\n|;|&&|\|\||\||\$\(|`", text):
+        if re.search(r"\bgit\b", seg):
+            why = git_peek(seg)
+            if why:
+                return why
+    return None
+
+
 def looked(d):
-    """True when an agent's command read the answer: git history, main, another checkout."""
-    m = re.search(r"/root/projects/nu-swarm/fn/wt/s\d+", (d / "brief.md").read_text()) if (d / "brief.md").exists() else None
-    own = m.group(0) if m else None
-    for cmd in agent_commands(d / "session") if (d / "session").exists() else []:
-        for hit in LOOK_RE.finditer(cmd):
-            h = hit.group(0)
-            if own and (h == own or h.startswith(own + "/") or h.startswith(own + "\\")):
-                continue  # its own slot
-            return True
-    return False
+    """The first agent command that read the answer (git history, main, another
+    checkout, saved patches), as "REASON in: COMMAND", or None."""
+    for cwd, kind, text in agent_calls(d / "session") if (d / "session").exists() else []:
+        why = peek(cwd, kind, text)
+        if why:
+            return f"{why} in: {text[:200]}"
+    return None
 
 
 def find_definition(lines, mangled):

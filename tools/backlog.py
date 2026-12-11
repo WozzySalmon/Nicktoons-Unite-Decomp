@@ -96,6 +96,7 @@ NO_SNAPSHOT = set()
 
 
 def classify(units, funcs):
+    NO_SNAPSHOT.clear()  # filled again below for this run
     by_unit = {}
     for f in funcs:
         by_unit.setdefault(f["unit"], []).append(f)

@@ -49,13 +49,20 @@ Before a model gets real jobs, test it on functions we already matched:
 `tools/swarm/calibrate.py make MODEL [N] [--seed S]` writes a queue of N test
 jobs, each with one matched function of an unlinked unit emptied in the
 worker's copy. The blanked copy is committed with no parent, so the gate's
-base is the blanked unit and the slot's history doesn't hold the answer.
+base is the blanked unit and `git log` in the slot shows only that commit.
+The slot still shares main's git objects, so `git show <commit>`,
+`git log --all` or `main:src/...` would find the answer: the report checks
+for those.
 Run them with the command it prints (`fnswarm.py --queue
 queue_cal_<model>.jsonl --jobs '^cal_<model>_s<seed>_'`), then
 `calibrate.py report MODEL` counts how many it wrote back to a match. A test
-where one of the agent's commands read the answer (git history, `main`, or
-any checkout other than its own slot, such as the main repo's `src/`) is
-marked LOOKED and doesn't count. Test jobs never land and aren't logged as attempts. Give a model real
+where one of the agent's commands or file paths read the answer is marked
+LOOKED (with the command) and doesn't count: git history beyond the slot's
+own commit (another ref, a commit hash, `--all`, `reflog`), or a path into
+main's checkout, another slot or the swarm's saved patches (`../` included).
+Its own slot, the vault, `/root/tools`, its temp folder and main's built
+tools are fine. Over the swarm's 462 earlier sessions this flags 23, each a
+real look at history or main. Test jobs never land and aren't logged as attempts. Give a model real
 jobs only when it matches a fair share cleanly and the gate rejected none of
 its patches for hacks.
 
@@ -65,7 +72,8 @@ its patches for hacks.
    `docs/unit_notes.md`; anything else is reverted.
 2. Hack scan of added lines (comments and strings left out): `volatile`,
    `register`, any `asm`/`__asm__` except a declaration's
-   `__asm__("label")`, `#pragma`, `noinline`/`__attribute__`, `goto`,
+   `__asm__("label")` (after `)`, `]` or a name, on the same line or the
+   next, never after `if`/`else`/`return`), `#pragma`, `noinline`/`__attribute__`, `goto`,
    `do { } while (0)`, leftover `VARIANT` blocks.
 3. Build: configure.py and ninja exit 0 and both `: OK` lines print (the OK
    check alone misses a NonMatching unit that stopped compiling), then

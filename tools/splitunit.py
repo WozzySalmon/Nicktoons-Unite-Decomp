@@ -99,6 +99,9 @@ def class_key(mangled):
     if m and m.group(1) in OPERATORS:
         c = m.group(3)[:int(m.group(2))]
         return f"{c}::operator{OPERATORS[m.group(1)]}"
+    m = re.match(r"__([a-z]{2,3})__F", mangled)  # a free operator: operator+(const TVector &, ...)
+    if m and m.group(1) in OPERATORS:
+        return f"operator{OPERATORS[m.group(1)]}"
     if mangled.startswith("_._"):
         m = re.match(r"_\._(\d+)(\w+)", mangled)
         if not m:
@@ -207,6 +210,11 @@ def main():
     L = src_path.read_text().split("\n")
     pieces = spec["pieces"]
     names = [p["name"] for p in pieces]
+    bad = ([f'keep "{spec.get("keep")}"'] if spec.get("keep") not in names else []) + \
+          [f'{k} "{x}"' for k in ("override", "extra") for v in spec.get(k, {}).values()
+           for x in ([v] if isinstance(v, str) else v) if x not in names]
+    if bad:
+        sys.exit("spec names pieces that aren't in \"pieces\": " + ", ".join(bad))
     vms = [int(p["vm"], 16) for p in pieces]
     fns = original_functions(unit)
 
@@ -221,9 +229,12 @@ def main():
         if m:
             addr.setdefault("ASM:" + m.group(1), []).append(int(m.group(2), 16))
 
-    first = 0
+    first, incomment = 0, False
     for i, l in enumerate(L):
         t = l.strip()
+        if incomment or t.startswith("/*"):
+            incomment = "*/" not in t  # the file's top comment (copied to the first piece below)
+            continue
         if t.startswith("#include"):
             first = i + 1  # chunks() skips blank lines itself
         elif t and not t.startswith("//") and not t.startswith("#"):

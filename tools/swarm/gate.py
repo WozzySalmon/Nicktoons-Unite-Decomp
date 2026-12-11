@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA as F  # noqa: E402
-from nulib import build  # noqa: E402
+from nulib import build, code_ranges, function_index, resolve_address  # noqa: E402
 WT = Path(sys.argv[1])
 JID = sys.argv[2]
 D = F / 'jobs' / JID
@@ -103,15 +103,70 @@ HACKS = [
     (r'while\s*\(\s*0\s*\)', 'do-while(0)'),
     (r'\bVARIANT\b', 'leftover VARIANT block'),
 ]
+CONTROL = {'if', 'else', 'while', 'for', 'do', 'return', 'switch', 'case', 'goto'}
+# a declaration's symbol name: `void Init() __asm__("fn_7F0115C4");` or
+# `static T *ms_p __asm__("lbl_...");` -- after `)`, `]` or a name, never after a
+# control keyword, and followed by `;`, `,` or `=`
+ASM_LABEL = re.compile(r'([\w)\]])\s*__asm__\s*\(\s*"[A-Za-z_][\w.$]*"\s*\)(?=\s*[;,=])')
+
+
+def code_only(line, in_comment):
+    """`line` with comments removed and character literals blanked (string
+    literals kept), and whether a /* comment is still open at its end."""
+    if not in_comment:
+        # the inside or end of a block comment that opened above the diff's lines
+        if re.match(r'\s*\*(\s|/|$)', line):
+            return '', '*/' not in line
+        end, start = line.find('*/'), line.find('/*')
+        if end >= 0 and (start < 0 or end < start) and '"' not in line[:end]:
+            line = line[end + 2:]
+    out, i, n = [], 0, len(line)
+    while i < n:
+        if in_comment:
+            j = line.find('*/', i)
+            if j < 0:
+                return ''.join(out), True
+            i, in_comment = j + 2, False
+            out.append(' ')
+        elif line.startswith('//', i):
+            break
+        elif line.startswith('/*', i):
+            in_comment, i = True, i + 2
+        elif line[i] in '"\'':
+            q, j = line[i], i + 1
+            while j < n and line[j] != q:
+                j += 2 if line[j] == '\\' else 1
+            out.append(line[i:j + 1] if q == '"' else "' '")
+            i = j + 1
+        else:
+            out.append(line[i])
+            i += 1
+    return ''.join(out), in_comment
+
+
+def allowed_label(m):
+    before = m.string[:m.end(1)]
+    words = set(re.findall(r'\w+', before))
+    return m.group(0) if words & CONTROL else m.group(1)
+
+
+LABEL_ONLY = re.compile(r'\s*__asm__\s*\(\s*"[A-Za-z_][\w.$]*"\s*\)(?=\s*[;,=])')
 hits = []
+in_comment, prev = False, ''
 for l in diff.splitlines():
-    if l.startswith('+') and not l.startswith('+++'):
-        # words in comments and strings don't count (asm labels are checked before strings go)
-        code = re.sub(r'/\*.*?\*/', ' ', l[1:])
-        code = re.sub(r'//.*', '', code)
-        # a declaration's symbol name: `...) __asm__("fn_7F0115C4")` or `*ms_p __asm__("lbl_...")`
-        code = re.sub(r'([\w)\]])\s+__asm__\s*\(\s*"[A-Za-z_][\w.$]*"\s*\)', r'\1', code)
-        code = re.sub(r'"(\\.|[^"\\])*"', '""', code)
+    if l.startswith(('+++', '---', '@@', 'diff ')):
+        in_comment, prev = False, ''  # a new file or hunk: the scan starts fresh
+        continue
+    if l.startswith('+'):
+        code, in_comment = code_only(l[1:], in_comment)
+        # the label on its own line under a declaration that ends on the line above
+        m = LABEL_ONLY.match(code)
+        if m and re.search(r'[\w)\]]\s*$', prev) and not set(re.findall(r'\w+', prev)) & CONTROL:
+            code = code[m.end():]
+        if code.strip():
+            prev = code
+        code = ASM_LABEL.sub(allowed_label, code)
+        code = re.sub(r'"(\\.|[^"\\])*"', '""', code)  # words in strings don't count
         for pat, what in HACKS:
             if re.search(pat, code):
                 hits.append(f'{what}: {l[1:].strip()[:100]}')
@@ -136,26 +191,26 @@ _, after = sh(['python3', 'tools/fncmp.py', f'src/{UNIT}.cpp', '--all', '-q'])
 (D / 'allq_after.txt').write_text(after)
 b, a = statuses((D / 'allq_base.txt').read_text()), statuses(after)
 # compare by original address, so a rename isn't a loss plus a gain: the base
-# names resolve through the base commit's symbols.txt, the new ones through the slot's
-SYM_FN = re.compile(r'^(\S+) = \.\w+:0x([0-9A-Fa-f]+);.*type:function', re.M)
+# names resolve through the base commit's symbols.txt, the new ones through the
+# slot's; names several units share (static initializers) by UNIT's code range
 _, base_syms = sh(['git', 'show', f'{base}:config/GNOE78/symbols.txt'])
-base_addr = {m.group(1): int(m.group(2), 16) for m in SYM_FN.finditer(base_syms)}
-now_addr = {m.group(1): int(m.group(2), 16)
-            for m in SYM_FN.finditer((WT / 'config/GNOE78/symbols.txt').read_text())}
+base_idx = function_index(base_syms)
+now_idx = function_index((WT / 'config/GNOE78/symbols.txt').read_text())
+code_rng = code_ranges((WT / 'config/GNOE78/splits.txt').read_text()).get(UNIT)
 
 
-def addr_of(name, table):
-    if name.startswith(('__static_initialization', '__tcf_', '_GLOBAL_.')):
-        return ('local', name)  # one per unit: the name is the identity
-    a = table.get(name)
-    if a is None and re.fullmatch(r'fn_[0-9A-F]{8}', name):
-        a = int(name[3:], 16)
-    return a if a is not None else ('name', name)
+def addr_of(name, idx):
+    a = resolve_address(idx, code_rng, name)
+    return a if a is not None else name
 
 
-b_by = {addr_of(n, base_addr): s for n, (s, _) in b.items()}
-a_by = {addr_of(n, now_addr): (n, s) for n, (s, _) in a.items()}
-lost = [str(k) for k, s in b_by.items() if s == 'VERIFIED' and a_by.get(k, (None, 'gone'))[1] != 'VERIFIED']
+def show(k):
+    return f'0x{k:08X}' if isinstance(k, int) else k
+
+
+b_by = {addr_of(n, base_idx): s for n, (s, _) in b.items()}
+a_by = {addr_of(n, now_idx): (n, s) for n, (s, _) in a.items()}
+lost = [show(k) for k, s in b_by.items() if s == 'VERIFIED' and a_by.get(k, (None, 'gone'))[1] != 'VERIFIED']
 gained = [n for k, (n, s) in a_by.items() if s == 'VERIFIED' and b_by.get(k) != 'VERIFIED']
 if lost:
     verdict('rejected unit lost VERIFIED: ' + ' '.join(lost[:5]))

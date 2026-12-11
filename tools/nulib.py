@@ -101,34 +101,60 @@ def symbols():
     return out
 
 
-_fn_index = None
+FN_RE = re.compile(r"^(\S+) = \.\w+:0x([0-9A-Fa-f]+);.*type:function", re.M)
+LOCAL_FNS = ("__static_initialization", "__tcf_", "_GLOBAL_.")
+
+
+def function_index(symbols_text):
+    """name -> [addresses] of every function in a symbols.txt text."""
+    idx = {}
+    for m in FN_RE.finditer(symbols_text):
+        idx.setdefault(m.group(1), []).append(int(m.group(2), 16))
+    return idx
+
+
+def code_ranges(splits_text):
+    """unit ("game/AFoo") -> (start, end) of its code in a splits.txt text."""
+    code = {}
+    for m in re.finditer(r"(?m)^(\S+)\.(?:cpp|c|s):\n((?:\t.*\n)*)", splits_text):
+        r = re.search(r"\t\.(?:vmtext|text|init)\s+start:(0x[0-9A-Fa-f]+) end:(0x[0-9A-Fa-f]+)", m.group(2))
+        if r:
+            code[m.group(1)] = (int(r.group(1), 16), int(r.group(2), 16))
+    return code
+
+
+def resolve_address(idx, rng, name):
+    """Original address of function `name` defined in the unit whose code range
+    is `rng` (or None if unknown), from a function_index(). Names that several
+    units define (static initializers, _GLOBAL_.I/.D, __tcf_) must sit inside
+    `rng`; a `fn_XXXXXXXX` name gives its own address."""
+    addrs = idx.get(name, [])
+    if rng and (len(addrs) > 1 or name.startswith(LOCAL_FNS)):
+        addrs = [a for a in addrs if rng[0] <= a < rng[1]]
+    if len(addrs) == 1:
+        return addrs[0]
+    m = re.fullmatch(r"fn_([0-9A-F]{8})", name)
+    return int(m.group(1), 16) if m else None
+
+
+_fn_cache = {}
+
+
+def _stat_key(path):
+    st = path.stat()
+    return (st.st_mtime_ns, st.st_size)
 
 
 def function_address(unit, name):
-    """Original address of function `name` (symbols.txt), or None. A name that
-    several units define (static initializers, _GLOBAL_.I/.D) is looked up
-    inside `unit`'s code range; a `fn_XXXXXXXX` name gives its own address."""
-    global _fn_index
-    if _fn_index is None:
-        idx = {}
-        for n, sec, a, t, _ in symbols():
-            if t == "function":
-                idx.setdefault(n, []).append(a)
-        _fn_index = idx
-    addrs = _fn_index.get(name, [])
-    if len(addrs) == 1:
-        return addrs[0]
-    if len(addrs) > 1 and unit:
-        try:
-            r = unit_ranges(unit)
-        except SystemExit:
-            return None
-        rng = r.get(".vmtext") or r.get(".text") or r.get(".init")
-        inside = [a for a in addrs if rng and rng[0] <= a < rng[1]]
-        if len(inside) == 1:
-            return inside[0]
-    m = re.fullmatch(r"fn_([0-9A-F]{8})", name)
-    return int(m.group(1), 16) if m else None
+    """resolve_address() against the repo's current symbols.txt and splits.txt.
+    The parsed copies are rebuilt whenever either file changes on disk (a script
+    that edits them, like land.py applying a patch, must not see an old copy)."""
+    sym, spl = CONFIG / "symbols.txt", CONFIG / "splits.txt"
+    key = (_stat_key(sym), _stat_key(spl))
+    if _fn_cache.get("key") != key:
+        _fn_cache.update(key=key, idx=function_index(sym.read_text()),
+                         code=code_ranges(spl.read_text()))
+    return resolve_address(_fn_cache["idx"], _fn_cache["code"].get(unit), name)
 
 
 def configure_status():

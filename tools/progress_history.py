@@ -131,14 +131,31 @@ def add(entries, rev, report_path, error=None, cwd=ROOT):
     entries.append(e)
 
 
-def record(report=None):
-    """Add HEAD's build to the history if it is a clean build of main. Returns the reason if not."""
+def report_stamp(path=ROOT / "build/GNOE78/report.json"):
+    """(mtime_ns, size) of a report file, or None if it is missing."""
+    try:
+        st = Path(path).stat()
+    except FileNotFoundError:
+        return None
+    return (st.st_mtime_ns, st.st_size)
+
+
+def record(report=None, stamp=None):
+    """Add HEAD's build to the history if it is a clean build of main. Returns
+    the reason if not. `report` is report.json already loaded, and `stamp` its
+    report_stamp() from before it was loaded: a build that rewrites the file
+    after that makes the clean-tree check below about a different build."""
+    if report is None:
+        stamp = report_stamp()
+        report = json.load(open(ROOT / "build/GNOE78/report.json"))
     why = clean_build_of_head()
     if why:
         return why
+    if stamp is None or report_stamp() != stamp:
+        return "report.json changed while it was being read"
     with locked():
         entries = load()
-        add(entries, "HEAD", report if report is not None else ROOT / "build/GNOE78/report.json")
+        add(entries, "HEAD", report)
         save(entries)
     return None
 
@@ -149,18 +166,22 @@ def cmd_record():
 
 
 def setup_worktree(wt):
-    if wt.exists():
-        # refresh the copied tools (dtk may have been rebuilt in main since)
-        for d in ("binutils", "tools", "compilers"):
-            shutil.rmtree(wt / "build" / d, ignore_errors=True)
-            subprocess.run(["cp", "-a", str(ROOT / "build" / d), str(wt / "build" / d)], check=True)
-        return
-    subprocess.run(["git", "worktree", "add", "-q", "--detach", str(wt), "HEAD"], cwd=ROOT, check=True)
+    """Make (or repair, after a crash part way through) the backfill worktree:
+    a detached checkout with links to the game files and fresh copies of the
+    built tools (dtk may have been rebuilt in main since the last run)."""
+    if not (wt / ".git").exists():
+        shutil.rmtree(wt, ignore_errors=True)
+        subprocess.run(["git", "worktree", "prune"], cwd=ROOT, check=True)
+        subprocess.run(["git", "worktree", "add", "-q", "--detach", str(wt), "HEAD"], cwd=ROOT, check=True)
+    (wt / "orig/GNOE78").mkdir(parents=True, exist_ok=True)
     for f in ("main_vm.dol", "disc", "files", "sys"):
-        if (ROOT / "orig/GNOE78" / f).exists():
-            os.symlink(ROOT / "orig/GNOE78" / f, wt / "orig/GNOE78" / f)
+        src, dst = ROOT / "orig/GNOE78" / f, wt / "orig/GNOE78" / f
+        if src.exists() and not dst.exists():
+            dst.unlink(missing_ok=True)  # a broken link
+            os.symlink(src, dst)
     (wt / "build").mkdir(exist_ok=True)
     for d in ("binutils", "tools", "compilers"):
+        shutil.rmtree(wt / "build" / d, ignore_errors=True)
         subprocess.run(["cp", "-a", str(ROOT / "build" / d), str(wt / "build" / d)], check=True)
 
 
@@ -208,7 +229,12 @@ def main():
     if sys.argv[1] == "record":
         cmd_record()
     else:
-        jobs = int(sys.argv[sys.argv.index("-j") + 1]) if "-j" in sys.argv else None
+        jobs = None
+        if "-j" in sys.argv:
+            k = sys.argv.index("-j") + 1
+            if k >= len(sys.argv) or not sys.argv[k].isdigit():
+                sys.exit("backfill -j needs a number of build jobs")
+            jobs = int(sys.argv[k])
         cmd_backfill(jobs)
 
 

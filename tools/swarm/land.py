@@ -26,6 +26,7 @@ fixed and landed again. cal_ jobs (model tests) never land.
 """
 import datetime
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -71,7 +72,10 @@ def revert(paths):
 def restore_as_is():
     """Put the saved hand edits back into the working tree."""
     if SAVED.exists() and SAVED.stat().st_size:
-        sh(['git', 'apply', '--binary', str(SAVED)])
+        rc, out = sh(['git', 'apply', '--binary', str(SAVED)])
+        if rc:
+            sys.exit(f'land {JID}: could not put the hand edits back ({out.strip()[-300:]}); '
+                     f'they are saved in {SAVED} and {SAVED_NEW}')
     if SAVED_NEW.exists():
         for f in SAVED_NEW.rglob('*'):
             if f.is_file():
@@ -80,7 +84,13 @@ def restore_as_is():
                 shutil.copy2(f, dst)
 
 
+ATTEMPTS = REPO / 'config/GNOE78/attempts.tsv'
+attempts_before = None  # attempts.tsv's bytes before this script added rows
+
+
 def fail(why, paths=()):
+    if attempts_before is not None:
+        ATTEMPTS.write_bytes(attempts_before)
     if AS_IS:
         sh(['git', 'reset', '-q', 'HEAD', '--'] + list(paths))  # unstage only: the hand edits stay
         note = f' (hand edits left in the working tree; saved copy: {SAVED})'
@@ -113,7 +123,7 @@ def fncmp_by_addr(unit):
         return None, t
     out = {}
     for n, (s, _) in parse_fncmp(t).items():
-        a = None if n.startswith(('__static_initialization', '__tcf_', '_GLOBAL_.')) else function_address(unit, n)
+        a = function_address(unit, n)  # rereads symbols.txt when the patch changed it
         out[a if a is not None else n] = (n, s)
     return out, t
 
@@ -123,7 +133,7 @@ _, branch = sh(['git', 'rev-parse', '--abbrev-ref', 'HEAD'])
 if branch.strip() != 'main':
     sys.exit('main repo is not on branch main')
 _, status = sh(['git', 'status', '--porcelain', '-uall', '--'] + list(AREAS))
-changed = [l[3:].split(' -> ')[-1] for l in status.splitlines()]
+changed = sorted({p for l in status.splitlines() for p in l[3:].split(' -> ')})  # a rename: both paths
 if AS_IS:
     paths = changed
     if not paths:
@@ -139,7 +149,7 @@ headers = [p for p in paths if p.startswith('include/')]
 if AS_IS:
     tracked = [p for p in paths if sh(['git', 'cat-file', '-e', f'HEAD:{p}'])[0] == 0]
     new = [p for p in paths if p not in tracked]
-    _, diff = sh(['git', 'diff', '--binary', 'HEAD', '--'] + tracked)
+    diff = sh(['git', 'diff', '--binary', 'HEAD', '--'] + tracked)[1] if tracked else ''
     SAVED.write_text(diff)
     shutil.rmtree(SAVED_NEW, ignore_errors=True)
     for p in new:
@@ -193,6 +203,7 @@ try:
 
     acct = F / 'jobs' / JID / 'account'
     who = attempts.model_name(acct.read_text().split()[0]) if acct.exists() else 'muse-ember-1.1-free'
+    attempts_before = ATTEMPTS.read_bytes()
     attempts.append([{'function': g, 'unit': UNIT, 'who': who, 'date': datetime.date.today().isoformat(),
                       'result': 'matched', 'note': f'job:{JID} landed'} for g in kept])
     if 'config/GNOE78/attempts.tsv' not in paths:
@@ -219,8 +230,11 @@ except BaseException as e:  # an error or Ctrl-C between apply and commit: leave
 h = sh(['git', 'rev-parse', '--short', 'HEAD'])[1].strip()
 (F / 'jobs' / JID / 'land.txt').write_text(f'landed {h}\n')
 for u, t in after_text.items():
-    snapshot_path(u).parent.mkdir(parents=True, exist_ok=True)
-    snapshot_path(u).write_text(t)
+    snap = snapshot_path(u)
+    snap.parent.mkdir(parents=True, exist_ok=True)
+    tmp = snap.with_name(f'{snap.name}.{os.getpid()}.tmp')
+    tmp.write_text(t)
+    os.replace(tmp, snap)
 SAVED.unlink(missing_ok=True)
 shutil.rmtree(SAVED_NEW, ignore_errors=True)
 print(f'landed {JID} as {h}: {title}')
