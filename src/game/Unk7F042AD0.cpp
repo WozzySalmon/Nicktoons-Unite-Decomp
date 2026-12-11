@@ -156,6 +156,9 @@ ASoundBank *ASoundBank::LoadBank(const TString8 &a_rName, TINT a_iUnk)
     return pBank;
 }
 
+// An unread "" of a function the linker removed (see the .rodata pool).
+static TSTRIPPED const TCHAR *ASoundBank_StrippedString() { return ""; }
+
 ASoundBank *ASoundBank::Create(const TPString8 &a_rName, const TPString8 &a_rLibrary, const TPString8 &a_rType, const TPString8 &a_rPath)
 {
     ASoundBank *pBank = TNULL;

@@ -21152,3 +21152,10 @@ Not fixed:
   other unit's `Unk1`), which our compile doesn't write (TUnk7F0A7C68 is
   probably a template instance in the original), so the vtables after it
   are 0x18 bytes off. Every constant before it matches.
+
+## game/Unk7F042AD0 (ASoundBank, .rodata counted)
+
+- `.rodata` 0x8004A230-0x8004A330 (no header strings). An unread `""`
+  between LoadBank's "Main" and Create's "FMOD" (stand-in between the two);
+  `_vt.t15T2DynamicVector1Z15ASoundBankEntry` (0x8004A2E0, this unit has
+  its destructor) and `_vt.10ASoundBank` (0x8004A2F8) named.

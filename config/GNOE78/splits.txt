@@ -611,6 +611,7 @@ game/Unk7F042AD0.cpp:
 	.vmtext     start:0x7F042AD0 end:0x7F044684
 	.ctors      start:0x7F3149E0 end:0x7F3149E4
 	.dtors      start:0x7F3152D4 end:0x7F3152D8
+	.rodata     start:0x8004A230 end:0x8004A330
 
 game/Unk7F044684.cpp:
 	.vmtext     start:0x7F044684 end:0x7F045B60
