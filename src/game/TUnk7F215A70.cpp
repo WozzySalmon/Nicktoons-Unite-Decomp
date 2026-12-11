@@ -1,5 +1,6 @@
 // Unit 0x7F215A70-0x7F21863C: TUnk7F215A70.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 #include "toshi/TColor.h"
@@ -20,7 +21,6 @@
 #include "game/TUnk7F204E20.h"
 #include "game/TUnk7F20E668.h"
 #include "game/TUnk7F203B2C.h"
-#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F2034D0.h"
 #include "game/TUnk7F20BF94.h"
 #include "game/ARandom.h"
