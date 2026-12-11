@@ -4,6 +4,8 @@
 // (game/AAINetworkCreationState.cpp) can add and remove them, and builds
 // links itself by probing the world between nearby nodes.
 #include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/AAINetwork.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AConsoleVar.h"
@@ -951,13 +953,14 @@ void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTrans
     TFLOAT fS = (fA + fB + fC) * 0.5f;
     TFLOAT fArea = Unk7F312088(fS * (fS - fA) * (fS - fB) * (fS - fC));
 
+    const TFLOAT fThird = 1.0f / 3.0f;
     if (!(fArea <= s_fMaxArea)) {
         TVector3 vMiddle(0.0f, 0.0f, 0.0f);
         for (TINT i = 0; i < 3; i++)
             vMiddle += *a_ppVertices[i];
-        vMiddle.x *= 0.33333334f;
-        vMiddle.y *= 0.33333334f;
-        vMiddle.z *= 0.33333334f;
+        vMiddle.x *= fThird;
+        vMiddle.y *= fThird;
+        vMiddle.z *= fThird;
 
         TVector3 *apPart[3];
         apPart[2] = &vMiddle;
@@ -977,7 +980,7 @@ void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTrans
             TMatrix44::RotateVector(avWorld[i], a_rcTransform, *a_ppVertices[i]);
             vMiddle.AsVector3() += avWorld[i];
         }
-        vMiddle *= 0.33333334f;
+        vMiddle *= fThird;
 
         if (GetClosestNode(vMiddle, g_fPlaceNodeRange, TNULL, 0) == TNULL) {
             AAINode *pNode = CreateNode();
@@ -1149,4 +1152,11 @@ void AAINetwork::Unk7F1B0ED0(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEnt
             pLink->SetFlag(7);
         }
     }
+}
+
+// The original's last function constants (-100000, -1) belong to no function
+// left in the file (a stripped one).
+static TSTRIPPED TFLOAT AAINetwork_StrippedDefault(TBOOL a_bFar)
+{
+    return a_bFar ? -100000.0f : -1.0f;
 }
