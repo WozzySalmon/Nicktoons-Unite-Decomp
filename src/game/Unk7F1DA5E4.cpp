@@ -2,6 +2,9 @@
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
+// The original's .rodata has this header's "[ERROR] %s is to long..." and
+// its two HAL class names right after "bad_alloc".
+#include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
@@ -50,16 +53,18 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-// Spins a particle about z, unless its flags say it has its own orientation.
-static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fAngle)
+// Sets a particle's rotation: with flag 0x1 only the angle about z, with
+// flag 0x4 none of it. The angles are arguments, so the caller loads the
+// 0.0f before the flag tests.
+static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
     TUINT32 uiFlags = a_pParticle->m_uiUnk68;
     if (uiFlags & 0x1) {
-        a_pParticle->m_vUnk40.z = a_fAngle;
+        a_pParticle->m_vUnk40.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
-        a_pParticle->m_vUnk40.z = a_fAngle;
-        a_pParticle->m_vUnk40.y = 0.0f;
-        a_pParticle->m_vUnk40.x = 0.0f;
+        a_pParticle->m_vUnk40.x = a_fX;
+        a_pParticle->m_vUnk40.y = a_fY;
+        a_pParticle->m_vUnk40.z = a_fZ;
     }
 }
 
@@ -139,15 +144,18 @@ TINT TUnk7F1DA5E4::Unk7F1DA820(TFLOAT a_fDeltaTime)
     m_apUnk04[2]->m_uiColour = (TINT)(fValue * fScale) | iMask;
     TFLOAT fAngle = a_fDeltaTime * 0.5f + m_fUnk10;
     m_fUnk10 = fAngle;
-    if (!(lbl_801984D0 > fAngle)) {
+    // A local copy of the period: the loop then compares with the register
+    // loaded for the first test (no extra fmr).
+    TFLOAT fPeriod = lbl_801984D0;
+    if (!(fPeriod > fAngle)) {
         do {
-            fAngle -= lbl_801984D0;
-        } while (lbl_801984D0 <= fAngle);
+            fAngle -= fPeriod;
+        } while (fPeriod <= fAngle);
         m_fUnk10 = fAngle;
     }
-    SetRotation(m_apUnk04[0], m_fUnk10);
-    SetRotation(m_apUnk04[1], m_fUnk10);
-    SetRotation(m_apUnk04[2], -m_fUnk10);
+    SetRotation(m_apUnk04[0], 0.0f, 0.0f, m_fUnk10);
+    SetRotation(m_apUnk04[1], 0.0f, 0.0f, m_fUnk10);
+    SetRotation(m_apUnk04[2], 0.0f, 0.0f, -m_fUnk10);
     return 1;
 }
 
@@ -159,4 +167,11 @@ void TUnk7F1DA5E4::Unk7F1DAA84()
         for (TINT i = 0; i < 3; i++)
             m_apUnk04[i]->m_vUnk10 = vColour;
     }
+}
+
+// Stand-in: the -1.0f and 0.0f at the end of the original's .rodata belong
+// to a function the original linker removed.
+TSTRIPPED TFLOAT TUnk7F1DA5E4UnkStripped(TBOOL a_bUnk)
+{
+    return a_bUnk ? -1.0f : 0.0f;
 }

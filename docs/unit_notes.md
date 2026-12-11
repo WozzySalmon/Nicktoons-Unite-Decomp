@@ -20591,6 +20591,14 @@ Not fixed:
   after the second `+=`; `pString = &(m_strLabel += m_strText)` copies the
   returned r3 instead, and `pString = &m_strLabel` after the call is
   scheduled before it. `Tick` now verifies too.
+- `game/Unk7F1DA5E4.cpp` is now **Matching**. `Unk7F1DA820` (154 vs 153):
+  the rotation helper takes all three angles (`SetRotation(p, 0.0f, 0.0f,
+  angle)`, stores x, y, z), so the 0.0f is loaded before the flag tests;
+  and the 2*pi period is copied to a local before the wrap loop, which
+  drops the extra `fmr` in the loop. `.rodata` needs `TTextureFactory.h`
+  (the "[ERROR]" string and the two HAL names after "bad_alloc") and a
+  stripped stand-in returning `a_bUnk ? -1.0f : 0.0f` (the last two words);
+  `.sbss` 0x801974D0-0x801974D8 holds `s_uiColour` and its guard.
 - `game/TUnk7F1FFB9C.cpp`, `game/Unk7F27ADA4.cpp` `fn_7F27C218` (107 vs
   108): register and copy differences only.
 - `toshi/TFile.cpp`: the 4-byte zero before the vtables in `.rodata` is a
