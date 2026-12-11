@@ -491,9 +491,13 @@ game/AInputMapManager.cpp:
 	.bss        start:0x800E8CA4 end:0x800E8CD4
 	.sdata      start:0x801956AC end:0x801956B4
 
+game/TUnk801956B4.cpp:
+	.vmtext     start:0x7F02E34C end:0x7F02F338
+	.rodata     start:0x80048778 end:0x800487A0
+
 game/Unk7F02E34C.cpp:
-	.vmtext     start:0x7F02E34C end:0x7F02FE88
-	.rodata     start:0x800487A0 end:0x80048808
+	.vmtext     start:0x7F02F338 end:0x7F02FE88
+	.rodata     start:0x800487A0 end:0x800487F8
 	.data       start:0x800B6F98 end:0x800B7098
 	.sdata      start:0x801956BC end:0x801956C0
 

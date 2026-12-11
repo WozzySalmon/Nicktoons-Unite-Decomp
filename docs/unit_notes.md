@@ -13039,6 +13039,11 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   code references a block before assigning it.
 - `game/Unk7F02FE88.cpp` (Matching): the GUI font loader, which defines the
   five font pointers in `.sdata` 0x801956C0-0x801956D4.
+- `game/Unk7F02E34C.cpp` was two files: `game/TUnk801956B4.cpp`
+  (0x7F02E34C-0x7F02F338, the command queue; its block 0x80048778-0x800487A0
+  is "bad_alloc" and its vtable) and the rest (TUnk801956B8 and TUnk7F02FA7C,
+  block 0x800487A0-0x800487F8; the "bad_alloc" at 0x800487F8 is the next
+  file's).
 
 ## Near-miss pass: more linked units and paired names
 
