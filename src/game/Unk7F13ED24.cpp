@@ -1,8 +1,7 @@
 // Unit 0x7F13ED24-0x7F13F35C: the targets of a trigger, TUnk7F13ED24
 // (include/game/TUnk7F13ED24.h), and the free list of their nodes.
-
 #include <new>
-#include "toshi/TRenderName.h"
+#include "toshi/TSkeleton.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include "game/TUnk7F13ED24.h"
@@ -13,8 +12,11 @@
 T2SList<TUnk7F13F218Node> lbl_80197400;
 
 TUnk7F13F218Node *Unk7F13F1E0() __asm__("fn_7F13F1E0");
+
 void Unk7F13F0E4() __asm__("fn_7F13F0E4");
+
 void Unk7F13F104() __asm__("fn_7F13F104");
+
 void Unk7F13F178() __asm__("fn_7F13F178");
 
 TUnk7F13ED24::TUnk7F13ED24()
@@ -150,3 +152,4 @@ void TUnk7F13ED24::Unk7F13F230(ANTWorldEntity *a_pEntity)
             it->m_pUnk4->Unk7F08467C(a_pEntity, TNULL);
     }
 }
+

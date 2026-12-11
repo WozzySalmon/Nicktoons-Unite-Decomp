@@ -21009,3 +21009,4 @@ Not fixed:
   header gives TRenderName's message), TUnk80195D14 (here
   `TUnk7F1DF694`'s inline destructor gives a local vtable; the original uses
   the global one at 0x8009B488), Unk7F0A8010.
+- Unk7F13ED24: `toshi/TSkeleton.h` instead of `TRenderName.h` (the original has "[ERROR]..." before the code's `""`), range, order.
