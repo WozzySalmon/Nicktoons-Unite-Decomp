@@ -21,7 +21,6 @@
 #include "game/TUnk7F204E20.h"
 #include "game/TUnk7F20E668.h"
 #include "game/TUnk7F203B2C.h"
-#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F2034D0.h"
 #include "game/TUnk7F20BF94.h"
 #include "game/ARandom.h"
@@ -57,14 +56,7 @@
 #include "toshi/T2GUITransform.h"
 #include "game/TUnk7F038FFC.h"
 
-// The selected text's shake: a random offset from -1 to 1 on each axis (the
-// text's per-character callback).
-void Unk7F211C00(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
-{
-    *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
-    *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
-}
-
+void Unk7F211C00(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
 TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
 TUnk7F21171C::TUnk7F21171C()
@@ -172,11 +164,6 @@ TFLOAT TUnk7F21171C::Unk18()
     return Unk7F2AD200(m_oStyle.m_pFont) + m_oStyle.m_fUnk08;
 }
 
-TINT TUnk7F21171C::Unk16()
-{
-    return 1;
-}
-
 void TUnk7F21171C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     m_oText.GetDimensions(a_rfWidth, a_rfHeight);
@@ -192,4 +179,17 @@ void TUnk7F21171C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 void TUnk7F21171C::Unk13(TFLOAT a_fUnk)
 {
     TUnk7F038B90::Unk13(a_fUnk);
+}
+
+// The selected text's shake: a random offset from -1 to 1 on each axis (the
+// text's per-character callback).
+void Unk7F211C00(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
+{
+    *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
+    *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
+}
+
+TINT TUnk7F21171C::Unk16()
+{
+    return 1;
 }
