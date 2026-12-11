@@ -355,7 +355,7 @@ config.libs = [
     GameLib(
         "game",
         [
-            Object(NonMatching, "game/AApplication.cpp"),
+            Object(Matching, "game/AApplication.cpp"),
             Object(Matching, "game/ALoadTimeProfiler.cpp"),
             Object(Matching, "game/Unk7F00668C.cpp"),
             Object(Matching, "game/AModelViewState.cpp"),

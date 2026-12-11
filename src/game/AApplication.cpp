@@ -7,6 +7,15 @@
 // two TTexture...HAL names.
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
+#include "toshi/T2DList.h"
+#include "toshi/T2DataVector.h"
+// Template members whose code is in the instance block at the end of this
+// file but which header inline functions use first.
+struct ASoundCommand;
+struct ASoundSample;
+template <> TUINT T2DList<ASoundCommand>::Size() const;
+template <> T2DList<ASoundCommand>::Iterator T2DList<ASoundCommand>::Begin() const;
+template <> void T2DataVector<ASoundSample>::Clear();
 #include "game/AApplication.h"
 #include "toshi/T2DataVector.h"
 #include "game/AGameLoader.h"
@@ -885,8 +894,11 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock)
 // original link step (-frepo, see tools/prodg_cc.py) put here every template
 // instance that it offered and some other unit needed: fn_7F0060D4 to
 // fn_7F0062E4. AApplication's own code calls none of them, so the original got
-// them from inline functions in headers not found yet. This unused inline
-// function offers the same instances; it emits no code of its own.
+// them from inline functions in headers not found yet. They are written here
+// as explicit specializations so that ProDG emits each one in place, in the
+// original's address order (implicit instances would all go to the end of the
+// file, after the non-template functions between them). The three that header
+// inline functions use first are declared at the top of the file.
 // The headers for the classes below are included here, after the functions
 // above, so that they do not disturb this file's earlier .rodata.
 #include "toshi/TModel.h"
@@ -906,26 +918,49 @@ template <> TGUIInputManager *&TStack<TGUIInputManager *, 8>::Top()
     return m_aItems[m_iTop];
 }
 
-inline void OfferTemplateInstances(T2DynamicVector<TString8> &a_rStrings)
+template <> void T2DynamicVector<TString8>::Clear()
 {
-    a_rStrings.Clear(); // fn_7F0060E8
+    for (TINT i = 0; i < m_iNumElements; i++)
+        ((TString8 *)m_poElements + i)->~TString8();
+    m_iNumElements = 0;
 }
 
 class TUnk7F05A510;
-inline void OfferTemplateInstances(T2DynamicVector<TUnk7F05A510 *> &a_rUnk)
+template <> void T2DynamicVector<TUnk7F05A510 *>::Clear()
 {
-    a_rUnk.Clear(); // fn_7F006150
+    for (TINT i = 0; i < m_iNumElements; i++)
+    {
+    }
+    m_iNumElements = 0;
 }
 
 // The sound manager's command list and sample vector (game/Unk7F037D6C.cpp
 // calls them).
-inline void OfferTemplateInstances(T2DList<ASoundCommand> &a_rCommands, ASoundSampleVector &a_rSamples)
+template <> ASoundCommand *T2DList<ASoundCommand>::Front() const
 {
-    a_rCommands.Front();   // 0x7F006170
-    a_rCommands.Size();    // 0x7F006178
-    a_rCommands.IsEmpty(); // 0x7F006198
-    a_rCommands.Begin();   // 0x7F0061AC
-    a_rSamples.Clear();    // 0x7F0061BC
+    return static_cast<ASoundCommand *>(m_oRoot.m_pNext);
+}
+
+template <> TUINT T2DList<ASoundCommand>::Size() const
+{
+    return T2GenericDList::Size();
+}
+
+template <> TBOOL T2DList<ASoundCommand>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <> T2DList<ASoundCommand>::Iterator T2DList<ASoundCommand>::Begin() const
+{
+    return Iterator(m_oRoot.m_pNext);
+}
+
+template <> void T2DataVector<ASoundSample>::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        ((ASoundSample *)m_poElements + i)->~ASoundSample();
+    m_iNumElements = 0;
 }
 
 // TModelCollisionData's two vectors (their other members are in
@@ -944,9 +979,9 @@ TINT TModelCollisionData::CollGroupVector::Size() const
 
 // The size of the breakpoint list of a named animation (game/ANamedAnimation.cpp calls it).
 class AAnimationBreakpoint;
-inline void OfferTemplateInstances(T2DataVector<AAnimationBreakpoint *> &a_rBreakpoints)
+template <> TINT T2DataVector<AAnimationBreakpoint *>::Size() const
 {
-    a_rBreakpoints.Size(); // fn_7F006204
+    return m_iNumElements;
 }
 
 // The animation events of an animated object (game/Unk7F024610.cpp calls them).
@@ -961,9 +996,9 @@ TINT TUnk7F022DFCList::Size()
 }
 
 // The named animation sets of a model (game/TUnk7F021D50.cpp calls Size).
-inline void OfferTemplateInstances(T2Vector<TRef<ANamedAnimationSet>, 4> &a_rSets)
+template <> TINT T2Vector<TRef<ANamedAnimationSet>, 4>::Size() const
 {
-    a_rSets.Size(); // fn_7F006230
+    return m_iNumElements;
 }
 
 // The command array of the input manager (game/Unk7F1C8B04.cpp calls them).

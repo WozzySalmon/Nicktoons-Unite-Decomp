@@ -316,6 +316,17 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   `game/Unk7F037D6C.cpp` its `.rodata` range (from the previous unit's end
   to the next `"bad_alloc"`, splitting the label that crossed it) emitted
   its four object pools' 33 methods, all matching.
+- **Template instances mixed with unnamed (`fn_`) functions that must stay
+  ordinary functions:** write the instances as explicit specializations
+  (`template <> void T2DynamicVector<TString8>::Clear() { ... }`) in address
+  order; ProDG emits a specialization in place, like an ordinary function.
+  A member that an earlier function body already uses (even an unused header
+  inline) fails with "specialization after instantiation": declare that
+  specialization (`template <> TUINT T2DList<ASoundCommand>::Size() const;`,
+  with the element type forward-declared) before the header that uses it,
+  and keep the definition in place. Explicit instantiation
+  (`template void ...;`) does not help: the instance still goes to the end of
+  the file. This linked `game/AApplication.cpp`.
 - **A small class's functions sitting among the template instances (after
   `Begin`/`End`, before the static initialiser) were template members.**
   Neither non-inline functions (written in place) nor `inline` ones
