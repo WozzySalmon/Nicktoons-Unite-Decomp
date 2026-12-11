@@ -21184,3 +21184,14 @@ Not fixed:
   class's header had an inline IsType, so every unit that saw the full
   class pooled its name. Unk7F21C73C (0x800A53E8) and Unk7F2204E4
   (0x800A5754) are such units.
+
+### game/Unk7F2204E4 (milk particles) `.rodata`
+
+- Owns `.rodata` 0x800A56E0-0x800A5898 (block 742). The pool has the header
+  strings, then `"splash_particles"` before `"milk_particles"`: the unit
+  includes `game/TUnk7F226548Inline.h` (after `toshi/TTextureFactory.h`) so
+  the parent's inline `IsType` string is pooled first.
+- `lbl_800A57A8` split into `_vt.12TUnk7F2204E4` (0xF0) and `lbl_800A5898`
+  (the next block's start).
+- Left: `Unk14`'s constants come out 1.0, 4.0, 10.0 where the original has
+  10.0, 1.0, 4.0; `Unk14` and `SetCapacity` still differ in code.

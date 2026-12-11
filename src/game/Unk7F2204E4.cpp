@@ -1,9 +1,9 @@
 // Unit 0x7F2204E4-0x7F221854: the "milk_particles" effect, a splash particle
 // system that also fades its quads along a curve between two corner sets.
 #include <new>
-#include "game/TUnk7F226548.h"
-#include "toshi/TMath.h"
 #include "toshi/TTextureFactory.h"
+#include "game/TUnk7F226548Inline.h"
+#include "toshi/TMath.h"
 
 // The effect (constructor fn_7F2204E4, vtable lbl_800A57A8, 0x1C0 bytes).
 class TUnk7F2204E4 : public TUnk7F226548 {
