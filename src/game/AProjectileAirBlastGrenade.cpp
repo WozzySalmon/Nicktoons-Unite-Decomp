@@ -1,6 +1,5 @@
 // Unit 0x7F17845C-0x7F17985C (was game/Unk7F17845C.cpp):
 // AProjectileAirBlastGrenade (include/game/AProjectileAirBlastGrenade.h).
-
 #include <new>
 // The original's .rodata has TTextureFactory's strings after "bad_alloc",
 // before this unit's strings, floats and vtable.
@@ -21,16 +20,23 @@
 
 // Pooled names and the debug globals the collision query takes.
 extern TPString8 lbl_80196E38;
+
 extern TPString8 lbl_80196E3C;
+
 extern TINT lbl_80198068;
+
 extern const TFLOAT lbl_8019806C;
+
 extern const TFLOAT lbl_801984CC;
+
 extern const TFLOAT lbl_801984D0;
+
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
 // The vortex's model matrix, returned by value (the other unit declares the
 // same function with no result, but the caller here supplies r4).
 void Unk7F17A1E0(AProjectileAirBlastVortex *a_pObject, TVector4 &a_rOut);
+
 extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
 
 TDEFINE_CLASS(AProjectileAirBlastGrenade, AProjectile, 0x10000, 16);
@@ -280,4 +286,11 @@ void AProjectileAirBlastGrenade::Unk04()
 {
     if (m_oRef44->m_uiUnk14 & 1)
         m_oRef44->Unk7F05D8B4();
+}
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT AProjectileAirBlastGrenade_StrippedConstant()
+{
+    return -1.0f;
 }

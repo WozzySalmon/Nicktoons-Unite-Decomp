@@ -2,6 +2,7 @@
 // that installs its own lighting while its children render. It is the last
 // of the twelve source files that were one unit (game/Unk7F2AE338.cpp).
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TLightingNode.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TRenderContext.h"

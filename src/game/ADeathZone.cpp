@@ -27,11 +27,12 @@
 TDEFINE_CLASS(ADeathZone, ANTWorldEntity, 0x10000, 16);
 
 TVector4 s_aADeathZoneUnk8012B260(-1.0f, -1.0f, -1.0f, 0.0f);
+
 TDeathZoneList s_aADeathZoneFreeList80197404;
 
 extern TINT lbl_80195C18 __asm__("lbl_80195C18");
-extern const TUINT32 lbl_80197CFC __asm__("lbl_80197CFC");
 
+extern const TUINT32 lbl_80197CFC __asm__("lbl_80197CFC");
 
 ADeathZone::ADeathZone()
     : m_iState1C8(3)
@@ -370,4 +371,11 @@ ADeathZoneEntry *TDeathZoneList::Unk7F15FA10()
 TUINT TDeathZoneList::Unk7F15FA18()
 {
     return Size();
+}
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT ADeathZone_StrippedConstant()
+{
+    return -1.0f;
 }

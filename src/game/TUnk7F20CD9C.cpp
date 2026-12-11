@@ -1,5 +1,6 @@
 // Unit 0x7F20CD9C-0x7F20D7D0: TUnk7F20CD9C.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 #include "toshi/TColor.h"
@@ -56,6 +57,66 @@
 #include "toshi/T2GUITransform.h"
 #include "game/TUnk7F038FFC.h"
 
+// The weapon icon's owner: its weapon at 0x174 and its character at 0x318.
+class TUnk7F20CD9COwner {
+public:
+    TUINT8 m_aUnk00[0x174];
+    TINT m_iUnk174;
+    TUINT8 m_aUnk178[0x318 - 0x178];
+    TINT m_iUnk318;
+};
+
+// ---- TUnk7F20CD9C: the constructor ----
+
+void Unk7F2AF2A4(void *a_pUnk, TFLOAT a_fUnk) __asm__("Rotate__14T2GUITransformf");
+
+TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
+{
+    TFLOAT fScale = 255.0f;
+    m_fUnkC4 = 0.0f;
+    m_iUnkC0 = -1;
+    m_iUnkCC = 0;
+    m_pUnkB4 = TNULL;
+    m_pUnkB8 = TNULL;
+    m_iUnkC8 = 0;
+    m_pUnkBC = a_pOwner;
+    m_uiUnkD0 = 0xFF;
+    TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
+
+    m_pUnkB4 = new TUnk7F20E260();
+    TUnk7F2AECAC *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+    m_pUnkB4->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pUnkB4->m_iUnk30 = m_pUnkB4->m_iUnk2C = 4;
+    m_pUnkB4->Unk7F20E35C(pEntry);
+    m_pUnkB4->m_uiFlags |= 1;
+    TUINT32 uiColour = (TINT)(pBlock->m_fUnk1C4 * fScale) << 24 | (TINT)(pBlock->m_fUnk1C8 * fScale) << 16 | (TINT)(pBlock->m_fUnk1CC * fScale) << 8 | 0xFF;
+    m_uiUnkD0 = uiColour;
+    m_pUnkB4->m_uiUnk5C = uiColour;
+    m_pUnkB4->m_uiUnk58 = m_uiUnkD0;
+    m_pUnkB4->m_fUnk54 = pBlock->m_fUnkF8;
+    m_pUnkB4->m_fUnk68 = pBlock->m_fUnk1D0;
+    m_pUnkB4->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD8;
+    m_pUnkB4->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD4;
+
+    m_pUnkB8 = new TUnk7F20E260();
+    TINT iKey = TUnk80195C40::ms_pSingleton->Unk7F196324(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174, 0);
+    pEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(iKey);
+    m_pUnkB8->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 4;
+    m_pUnkB8->Unk7F20E35C(pEntry);
+    m_pUnkB8->m_uiFlags &= ~1;
+    m_pUnkB8->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD8;
+    m_pUnkB8->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD4;
+    AddChildTail(m_pUnkB4);
+    AddChildTail(m_pUnkB8);
+    m_uiFlags |= 1;
+    TFLOAT fW, fH;
+    m_pUnkB8->GetDimensions(fW, fH);
+    Unk7F2AC9D8(fW, fH);
+    Unk7F2AF2A4(&m_oTransform, a_fUnk);
+    m_pUnkB4->m_pUnkB0 = this;
+}
+
 // ---- TUnk7F20CD9C: a HUD icon of two animated pictures ----
 
 TUnk7F20CD9C::~TUnk7F20CD9C()
@@ -73,15 +134,6 @@ TUnk7F20CD9C::~TUnk7F20CD9C()
         m_pUnkB8 = TNULL;
     }
 }
-
-// The weapon icon's owner: its weapon at 0x174 and its character at 0x318.
-class TUnk7F20CD9COwner {
-public:
-    TUINT8 m_aUnk00[0x174];
-    TINT m_iUnk174;
-    TUINT8 m_aUnk178[0x318 - 0x178];
-    TINT m_iUnk318;
-};
 
 void TUnk7F20CD9C::Tick(TFLOAT a_fDeltaTime)
 {
@@ -222,55 +274,4 @@ void TUnk7F20CD9C::Unk7F20D758(TFLOAT a_fUnk)
 void TUnk7F20CD9C::Unk13()
 {
     m_pUnkB4->Unk15(m_pUnkB8->Unk16());
-}
-
-// ---- TUnk7F20CD9C: the constructor ----
-
-void Unk7F2AF2A4(void *a_pUnk, TFLOAT a_fUnk) __asm__("Rotate__14T2GUITransformf");
-
-TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
-{
-    TFLOAT fScale = 255.0f;
-    m_fUnkC4 = 0.0f;
-    m_iUnkC0 = -1;
-    m_iUnkCC = 0;
-    m_pUnkB4 = TNULL;
-    m_pUnkB8 = TNULL;
-    m_iUnkC8 = 0;
-    m_pUnkBC = a_pOwner;
-    m_uiUnkD0 = 0xFF;
-    TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
-
-    m_pUnkB4 = new TUnk7F20E260();
-    TUnk7F2AECAC *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
-    m_pUnkB4->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkB4->m_iUnk30 = m_pUnkB4->m_iUnk2C = 4;
-    m_pUnkB4->Unk7F20E35C(pEntry);
-    m_pUnkB4->m_uiFlags |= 1;
-    TUINT32 uiColour = (TINT)(pBlock->m_fUnk1C4 * fScale) << 24 | (TINT)(pBlock->m_fUnk1C8 * fScale) << 16 | (TINT)(pBlock->m_fUnk1CC * fScale) << 8 | 0xFF;
-    m_uiUnkD0 = uiColour;
-    m_pUnkB4->m_uiUnk5C = uiColour;
-    m_pUnkB4->m_uiUnk58 = m_uiUnkD0;
-    m_pUnkB4->m_fUnk54 = pBlock->m_fUnkF8;
-    m_pUnkB4->m_fUnk68 = pBlock->m_fUnk1D0;
-    m_pUnkB4->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD8;
-    m_pUnkB4->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD4;
-
-    m_pUnkB8 = new TUnk7F20E260();
-    TINT iKey = TUnk80195C40::ms_pSingleton->Unk7F196324(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174, 0);
-    pEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(iKey);
-    m_pUnkB8->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 4;
-    m_pUnkB8->Unk7F20E35C(pEntry);
-    m_pUnkB8->m_uiFlags &= ~1;
-    m_pUnkB8->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD8;
-    m_pUnkB8->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD4;
-    AddChildTail(m_pUnkB4);
-    AddChildTail(m_pUnkB8);
-    m_uiFlags |= 1;
-    TFLOAT fW, fH;
-    m_pUnkB8->GetDimensions(fW, fH);
-    Unk7F2AC9D8(fW, fH);
-    Unk7F2AF2A4(&m_oTransform, a_fUnk);
-    m_pUnkB4->m_pUnkB0 = this;
 }

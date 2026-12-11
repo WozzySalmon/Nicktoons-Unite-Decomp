@@ -2,7 +2,6 @@
 // that chases a character until its timer runs out. It owns a behaviour and
 // a schedule, and asks its motor to play turn animations when the character
 // is outside a narrow forward cone.
-
 #include <new>
 // Nothing here uses these, but the original's .rodata has TRenderName.h's
 // "[ERROR]" message and TTextureFactory.h's two HAL names after
@@ -28,11 +27,17 @@
 // 0x801292B4, 0x801292C0, 0x801292CC, 0x801292D8, 0x801292E4 and
 // 0x801292F0.
 static TPString8Static s_strAGhostRatName = "ghostrat";
+
 static TPString8Static s_strAGhostRatIdle = "idle_lp";
+
 static TPString8Static s_strAGhostRatWalk = "walk_lp";
+
 static TPString8Static s_strAGhostRatRun = "run_lp";
+
 static TPString8Static s_strAGhostRatDeath = "death";
+
 static TPString8Static s_strAGhostRatTurnLeft = "turn_left";
+
 static TPString8Static s_strAGhostRatTurnRight = "turn_right";
 
 TDEFINE_CLASS(AGhostRat, AEnemy, 0x10000, 16);
@@ -42,6 +47,7 @@ TDEFINE_CLASS(AGhostRat, AEnemy, 0x10000, 16);
 
 // The character-state tests in game/ANTCharEntity.cpp.
 TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
+
 TBOOL Unk7F077714(TINT a_iUnk) __asm__("fn_7F077714");
 
 // Collision group masks (the world state holds the other one).
@@ -236,3 +242,10 @@ void AGhostRat::Unk7F0F7FA0()
 
 // Inline virtual functions are written after the static initialiser.
 inline TINT AGhostRat::Unk145() { return 0x13; }
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT AGhostRat_StrippedConstant()
+{
+    return -1.0f;
+}

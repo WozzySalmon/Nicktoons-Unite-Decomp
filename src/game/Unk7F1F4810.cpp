@@ -10,7 +10,9 @@
 #include "game/TUnk7F1F4810.h"
 
 extern void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+
 extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
+
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 
 static TPString8Static s_strStarsShieldImpact = "stars_shield_impact";

@@ -1,7 +1,10 @@
+// Unit 0x7F2B1AA0-END: TSceneObject.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TNullSceneResource.h"
 
 TDEFINE_CLASS(TSceneObject, TResource, 0x10000, 4);
+
 TDEFINE_CLASS(TNullSceneResource, TSceneObject, 0x10000, 4);
 
 TSceneObject::TSceneObject()
@@ -11,14 +14,6 @@ TSceneObject::TSceneObject()
 }
 
 TSceneObject::~TSceneObject()
-{
-}
-
-TNullSceneResource::TNullSceneResource()
-{
-}
-
-TNullSceneResource::~TNullSceneResource()
 {
 }
 
@@ -80,4 +75,12 @@ inline TBOOL TSceneObject::Unk7F2B1D08(TUnk7F2B1D08 *a_pUnk)
 inline void TSceneObject::Unk7F2B1D90(TMatrix44 *a_pMatrix)
 {
     a_pMatrix->Identity();
+}
+
+TNullSceneResource::TNullSceneResource()
+{
+}
+
+TNullSceneResource::~TNullSceneResource()
+{
 }

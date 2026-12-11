@@ -20977,3 +20977,16 @@ Not fixed:
   splitunit), trailing -1.0f stand-in. Still open: four functions differ;
   Unk7F0836B8's original pools -0.25f before 0.25f (writing the branches
   the other way round gives that but 115 off instead of 111).
+
+## Routine .rodata fixes (batch)
+
+- ADeathZone, AGhostRat, AProjectileAirBlastGrenade,
+  AProjectileCrockerSeekerMissile, TLightingNode, TUnk7F017890,
+  TUnk7F20CD9C, Unk7F1DB0E0, Unk7F1F4810, toshi/TSceneObject: `.rodata`
+  bytes now match after the routine fixes (`TRenderName.h`/`TTextureFactory.h`
+  after `<new>`, original function order, trailing -1.0f stand-in where
+  needed). TSceneObject's order still differs around fn_7F2B1C00..1D08.
+- AKeyFrameLibraryManager: its data matches too with these fixes, but the
+  reorder put the map's template specialisations first (the original has
+  them after LoadLibrary) and renamed the `_GLOBAL_` pair; left for a
+  manual pass.
