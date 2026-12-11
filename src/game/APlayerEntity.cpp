@@ -216,9 +216,6 @@ static inline TFLOAT DotXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
     return a_rcA.x * a_rcB.x + a_rcA.z * a_rcB.z;
 }
 
-// The icon colour of a player under AI control.
-extern TINT lbl_80197398 __asm__("lbl_80197398");
-
 // The state kinds (game/TUnk7F074AC0's free functions), and the debug
 // toggle that triples the ribbon effect's size.
 TBOOL Unk7F074A60(TINT a_iState);
@@ -776,7 +773,7 @@ void APlayerEntity::Unk7F084654()
     }
     if (Unk195() != TNULL) {
         m_pUnk4FC = new TUnk7F21B410(this, Unk195());
-        m_pUnk4FC->Unk7F21BED8(lbl_80197398);
+        m_pUnk4FC->Unk7F21BED8(s_iIconColour);
     }
     ANTWorldEntityAnimated::Unk7F084654();
 }
@@ -1891,7 +1888,7 @@ void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
         }
     } else {
         if (m_pUnk4FC != TNULL) {
-            m_pUnk4FC->Unk7F21BED8(lbl_80197398);
+            m_pUnk4FC->Unk7F21BED8(s_iIconColour);
         }
         if (TUnk80195958::IsSingletonCreated() == TTRUE && m_iUnk310 != 0) {
             ((TUnk7F01D234 *)m_iUnk310)->Unk7F01D4C0();

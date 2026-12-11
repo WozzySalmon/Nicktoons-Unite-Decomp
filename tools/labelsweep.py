@@ -14,8 +14,12 @@ A pair is kept only when it is one-to-one (one label, one name, in all
 units) and the compiled symbol's size equals the label's size in
 `symbols.txt`; the others are listed as `skip` with the reason (a label
 covering several objects needs splitting first). `--apply` renames the kept
-pairs with tools/rename.py. Run `ninja` before, and the usual checks after
-(both `OK`s, tools/check_link.py, tools/report_diff.py).
+pairs with tools/rename.py. `--split` also takes the pairs whose label is
+longer than the object: the label is cut in two at the object's end (the
+rest keeps an address name) before the rename. Statics without a size in the
+object (`.sbss` locals) get the distance to the next symbol of their
+section. Run `ninja` before, and the usual checks after (both `OK`s,
+tools/check_link.py, tools/report_diff.py).
 """
 import collections
 import json
@@ -80,24 +84,54 @@ def pairs_of(unit, known):
 
 
 def object_sizes(unit, cache):
+    """Symbol sizes of UNIT's object; a symbol of size 0 gets the distance to
+    the next symbol of its section (or the section's end)."""
     if unit not in cache:
-        text = subprocess.run([str(OBJDUMP), "-t", str(ROOT / f"build/GNOE78/src/{unit}.o")],
-                              capture_output=True, text=True).stdout
-        sizes = {}
+        obj = str(ROOT / f"build/GNOE78/src/{unit}.o")
+        text = subprocess.run([str(OBJDUMP), "-t", obj], capture_output=True, text=True).stdout
+        heads = subprocess.run([str(OBJDUMP), "-h", obj], capture_output=True, text=True).stdout
+        sec_size = {}
+        for line in heads.splitlines():
+            p = line.split()
+            if len(p) >= 3 and p[0].isdigit():
+                sec_size[p[1]] = int(p[2], 16)
+        sizes, by_sec = {}, collections.defaultdict(list)
         for line in text.splitlines():
             p = line.split()
-            if len(p) >= 5 and p[-3] != "*UND*":
-                try:
-                    sizes[p[-1]] = int(p[-2], 16)
-                except ValueError:
-                    pass
+            if len(p) < 5 or p[-3] == "*UND*" or p[-3] == p[-1]:
+                continue
+            try:
+                addr, size = int(p[0], 16), int(p[-2], 16)
+            except ValueError:
+                continue
+            sizes[p[-1]] = size
+            by_sec[p[-3]].append((addr, p[-1]))
+        for sec, items in by_sec.items():
+            items.sort()
+            for i, (addr, name) in enumerate(items):
+                if sizes.get(name) == 0:
+                    nxt = next((a for a, _ in items[i + 1:] if a > addr), sec_size.get(sec, addr))
+                    sizes[name] = nxt - addr
         cache[unit] = sizes
     return cache[unit]
 
 
+def split_label(syms, label, size):
+    """Cut LABEL's line in symbols.txt at SIZE: the rest becomes lbl_<end>."""
+    m = re.search(rf"^{label} = (\S+):0x([0-9A-Fa-f]+); // (.*?)size:0x([0-9A-Fa-f]+)(.*)$", syms, re.M)
+    sec, addr, pre, old, post = m.group(1), int(m.group(2), 16), m.group(3), int(m.group(4), 16), m.group(5)
+    rest = f"lbl_{addr + size:08X}"
+    if re.search(rf"^{rest} =", syms, re.M):
+        return None
+    line1 = f"{label} = {sec}:0x{addr:08X}; // {pre}size:0x{size:X}{post}"
+    line2 = f"{rest} = {sec}:0x{addr + size:08X}; // {pre}size:0x{old - size:X}{post}"
+    return syms[:m.start()] + line1 + "\n" + line2 + syms[m.end():]
+
+
 def main():
     apply = "--apply" in sys.argv
-    args = [a for a in sys.argv[1:] if a != "--apply"]
+    split = "--split" in sys.argv
+    args = [a for a in sys.argv[1:] if a not in ("--apply", "--split")]
     syms = SYMBOLS.read_text()
     known = set(re.findall(r"^(\S+) =", syms, re.M))
     label_size = {m.group(1): int(m.group(2), 16)
@@ -126,14 +160,20 @@ def main():
             continue
         unit = unit_of[(label, name)]
         want, have = label_size.get(label), object_sizes(unit, cache).get(name)
-        if want is None or have is None or want != have:
+        if want is None or not have or want < have or (want > have and not split):
             print(f"skip {unit} {label} -> {name}: label size {want}, compiled size {have}")
             continue
-        keep.append((unit, label, name))
-    for unit, label, name in keep:
-        print(f"ok   {unit} {label} -> {name}")
+        keep.append((unit, label, name, have if want > have else None))
+    for unit, label, name, cut in keep:
+        print(f"ok   {unit} {label} -> {name}" + (f" (label cut at 0x{cut:X})" if cut else ""))
     if apply:
-        for _, label, name in keep:
+        for _, label, name, cut in keep:
+            if cut:
+                text = split_label(SYMBOLS.read_text(), label, cut)
+                if text is None:
+                    print(f"cannot cut {label}: the rest's name exists")
+                    continue
+                SYMBOLS.write_text(text)
             r = subprocess.run([sys.executable, str(ROOT / "tools/rename.py"), label, name],
                                cwd=ROOT, capture_output=True, text=True)
             if r.returncode:
