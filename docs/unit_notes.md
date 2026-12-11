@@ -21195,3 +21195,13 @@ Not fixed:
   (the next block's start).
 - Left: `Unk14`'s constants come out 1.0, 4.0, 10.0 where the original has
   10.0, 1.0, 4.0; `Unk14` and `SetCapacity` still differ in code.
+
+### game/Unk7F221854 (particle quad base) `.rodata`
+
+- Owns `.rodata` 0x800A5898-0x800A5A10 (block 743): `toshi/TTextureFactory.h`
+  after `<new>` gives the `[ERROR]` and HAL strings.
+- The small trailing virtuals (`Unk7F2220B4` to `Unk7F2220F4`) are `inline`
+  in the original: `Unk7F2220D4`'s `1/90000` sits after the vtable, so they
+  are written after it at the end of the unit.
+- `lbl_800A5A08` (was 0x80) split at 0x800A5A10, the next block's start.
+- Left: `fn_7F22190C` differs.

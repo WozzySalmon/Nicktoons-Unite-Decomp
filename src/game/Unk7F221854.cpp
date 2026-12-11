@@ -1,4 +1,5 @@
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk7F221854.h"
 
 
@@ -200,12 +201,12 @@ TBOOL TUnk7F221854::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius)
     return TTRUE;
 }
 
-TINT TUnk7F221854::Unk7F2220B4(TINT a_iCount) { return a_iCount * 4; }
-TUINT16 TUnk7F221854::GetCount() { return m_uiCount; }
-TINT TUnk7F221854::Unk7F2220C4() { return 0; }
-void TUnk7F221854::SetUnk2(TUINT16 a_uiValue) { m_uiUnk2 = a_uiValue; }
-TFLOAT TUnk7F221854::Unk7F2220D4() { return 1.0f / 90000.0f; }
-void TUnk7F221854::Unk7F2220E0(TFLOAT, TFLOAT) {}
-TINT TUnk7F221854::Unk7F2220E4() { return 0; }
-void *TUnk7F221854::Unk7F2220EC() { return TNULL; }
-void TUnk7F221854::Unk7F2220F4() {}
+inline TINT TUnk7F221854::Unk7F2220B4(TINT a_iCount) { return a_iCount * 4; }
+inline TUINT16 TUnk7F221854::GetCount() { return m_uiCount; }
+inline TINT TUnk7F221854::Unk7F2220C4() { return 0; }
+inline void TUnk7F221854::SetUnk2(TUINT16 a_uiValue) { m_uiUnk2 = a_uiValue; }
+inline TFLOAT TUnk7F221854::Unk7F2220D4() { return 1.0f / 90000.0f; }
+inline void TUnk7F221854::Unk7F2220E0(TFLOAT, TFLOAT) {}
+inline TINT TUnk7F221854::Unk7F2220E4() { return 0; }
+inline void *TUnk7F221854::Unk7F2220EC() { return TNULL; }
+inline void TUnk7F221854::Unk7F2220F4() {}
