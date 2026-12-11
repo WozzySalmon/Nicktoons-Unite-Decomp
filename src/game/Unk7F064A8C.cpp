@@ -1,5 +1,6 @@
 // Unit 0x7F064A8C-0x7F067CF8: the collision mesh sets and the collision material manager.
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk801958E8.h"
 #include "game/AEntityHash.h"
 #include "game/ANTWorldEntity.h"

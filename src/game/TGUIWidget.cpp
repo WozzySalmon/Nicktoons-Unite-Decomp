@@ -3,6 +3,8 @@
 // TGUIWidgetInfo.cpp). The class is abstract in this game (its create
 // functions return TNULL).
 #include <new>
+#include "toshi/TTextureFactory.h"
+#include "game/TUnk7F20EFA4.h"
 #include "toshi/TGUIWidget.h"
 #include "toshi/TGUIPropertySpec.h"
 #include "toshi/TGUIManager.h"

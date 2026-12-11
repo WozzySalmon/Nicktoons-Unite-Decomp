@@ -1,7 +1,6 @@
 // Unit 0x7F21863C-0x7F218C84: the button prompt.
-
-
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TMath.h"
 #include "game/TUnk7F038DD8.h"
 #include "game/TUnk8019565C.h"
@@ -22,7 +21,6 @@
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F218C84.h"
-
 
 // ---- TUnk7F21863C: the button prompt ----
 
@@ -84,6 +82,36 @@ void TUnk7F21863C::Unk7F218894(const TWCHAR *a_wszText, TINT a_iBlink)
     SetDimensions(fRootWidth * 0.8f, TMath::Max(fBoxHeight + 50.0f + fTextHeight, 100.0f));
 }
 
+// Puts the text of the first key bound to command 1 into the prompt.
+void TUnk7F21863C::Unk7F218A1C()
+{
+    m_pText->RemoveFromParent();
+    m_pText->m_oTransform.SetIdentity();
+    m_pUnkB8->AddChildTail(m_pText);
+
+    AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
+    AInputMapManager::ms_pSingleton->PushInputMap(pMap);
+    TINT iDoodad = AInputMapManager::ms_pSingleton->Unk7F02D18C(1);
+    AInputMapManager::ms_pSingleton->PopInputMap();
+    TINT iAction;
+    TString16 *pString;
+    if (!AInputMapManager::ms_pSingleton->Unk7F02CD4C((AInputMapManager::Doodad)iDoodad, iAction)) {
+        pString = &m_strUnkC8;
+        *pString = "[*not found*]";
+    } else {
+        pString = &m_strUnkC8;
+        *pString = (const TWCHAR *)L"";
+        *pString += (const TWCHAR *)iAction;
+    }
+    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
+    pFont->GetWidth(pString->GetString(0), 1.0f);
+    Unk7F2AE9D0(m_pText, TUnk801956C0::ms_pUnk801956C4, 1.0f);
+    const TWCHAR *pChars = pString->GetString(0);
+    m_pText->m_iUnk5C = 1;
+    m_pText->m_pUnk4C = (void *)pChars;
+}
+
 void TUnk7F21863C::Unk7F218BB4(TINT a_iEnabled)
 {
     m_iEnabled = a_iEnabled;
@@ -113,34 +141,4 @@ void TUnk7F21863C::Tick(TFLOAT a_fDeltaTime)
             pPos[5] = fY - 2.0f;
         }
     }
-}
-
-// Puts the text of the first key bound to command 1 into the prompt.
-void TUnk7F21863C::Unk7F218A1C()
-{
-    m_pText->RemoveFromParent();
-    m_pText->m_oTransform.SetIdentity();
-    m_pUnkB8->AddChildTail(m_pText);
-
-    AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
-    AInputMapManager::ms_pSingleton->PushInputMap(pMap);
-    TINT iDoodad = AInputMapManager::ms_pSingleton->Unk7F02D18C(1);
-    AInputMapManager::ms_pSingleton->PopInputMap();
-    TINT iAction;
-    TString16 *pString;
-    if (!AInputMapManager::ms_pSingleton->Unk7F02CD4C((AInputMapManager::Doodad)iDoodad, iAction)) {
-        pString = &m_strUnkC8;
-        *pString = "[*not found*]";
-    } else {
-        pString = &m_strUnkC8;
-        *pString = (const TWCHAR *)L"";
-        *pString += (const TWCHAR *)iAction;
-    }
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
-    pFont->GetWidth(pString->GetString(0), 1.0f);
-    Unk7F2AE9D0(m_pText, TUnk801956C0::ms_pUnk801956C4, 1.0f);
-    const TWCHAR *pChars = pString->GetString(0);
-    m_pText->m_iUnk5C = 1;
-    m_pText->m_pUnk4C = (void *)pChars;
 }

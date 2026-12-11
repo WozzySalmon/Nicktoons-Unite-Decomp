@@ -1,8 +1,8 @@
 // Unit 0x7F0489D4-0x7F04A5A8 (was game/Unk7F0489D4.cpp): the GameCube
 // skin shader, material and mesh (include/game/ASkinShaderHAL.h,
 // ASkinMaterialHAL.h and ASkinMeshHAL.h).
-
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "dolphin/gx.h"
 #include "game/AApplication.h"
 #include "toshi/TTexture.h"
@@ -19,6 +19,7 @@
 extern TFLOAT lbl_801957BC __asm__("lbl_801957BC");
 
 extern TUnk30 s_aSkinMatrices[] __asm__("lbl_800E9260");
+
 extern TUnk30 s_aSkinEndMatrices[] __asm__("lbl_800EC230");
 
 // What Render reads past TRenderPacket's 0x80 bytes, as the decompiled
@@ -34,10 +35,13 @@ struct ASkinRenderPacket : public TRenderPacket {
 };
 
 TMatrix44 s_oSkinMatrix = TMatrix44::IDENTITY;
+
 static const TFLOAT s_fLerp = 0.74f;
 
 TDEFINE_CLASS(ASkinShaderHAL, ASkinShader, 0x10000, 16);
+
 TDEFINE_CLASS(ASkinMaterialHAL, ASkinMaterial, 0x10000, 4);
+
 TDEFINE_CLASS(ASkinMeshHAL, ASkinMesh, 0x10000, 4);
 
 ASkinShaderHAL::ASkinShaderHAL()
@@ -46,11 +50,6 @@ ASkinShaderHAL::ASkinShaderHAL()
 
 ASkinShaderHAL::~ASkinShaderHAL()
 {
-}
-
-void ASkinShaderHAL::OnDestroy()
-{
-    TShader::OnDestroy();
 }
 
 TBOOL ASkinShaderHAL::Create()
@@ -69,11 +68,9 @@ TBOOL ASkinShaderHAL::Create()
     return TTRUE;
 }
 
-ASkinMaterial *ASkinShaderHAL::CreateMaterial(const TCHAR *a_szName)
+void ASkinShaderHAL::OnDestroy()
 {
-    ASkinMaterialHAL *pMaterial = new ASkinMaterialHAL();
-    pMaterial->m_pShader = this;
-    return pMaterial;
+    TShader::OnDestroy();
 }
 
 ASkinMesh *ASkinShaderHAL::CreateMesh(const TCHAR *a_szName)
@@ -81,6 +78,13 @@ ASkinMesh *ASkinShaderHAL::CreateMesh(const TCHAR *a_szName)
     ASkinMeshHAL *pMesh = new ASkinMeshHAL();
     pMesh->m_pOwnerShader = this;
     return pMesh;
+}
+
+ASkinMaterial *ASkinShaderHAL::CreateMaterial(const TCHAR *a_szName)
+{
+    ASkinMaterialHAL *pMaterial = new ASkinMaterialHAL();
+    pMaterial->m_pShader = this;
+    return pMaterial;
 }
 
 void ASkinShaderHAL::Flush()
@@ -129,6 +133,12 @@ void ASkinShaderHAL::EndFlush()
 ASkinMaterialHAL::ASkinMaterialHAL()
     : m_pOrderTable(TNULL), m_iUnk60(0)
 {
+}
+
+TBOOL ASkinMaterialHAL::Create(BLENDMODE a_eBlendMode)
+{
+    SetBlendMode(a_eBlendMode);
+    return ASkinMaterial::Create(a_eBlendMode);
 }
 
 void ASkinMaterialHAL::OnDestroy()
@@ -187,12 +197,6 @@ void ASkinMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
         break;
     }
     ASkinMaterial::SetBlendMode(a_eBlendMode);
-}
-
-TBOOL ASkinMaterialHAL::Create(BLENDMODE a_eBlendMode)
-{
-    SetBlendMode(a_eBlendMode);
-    return ASkinMaterial::Create(a_eBlendMode);
 }
 
 void ASkinMaterialHAL::PreRender()
@@ -384,11 +388,6 @@ TBOOL ASkinMeshHAL::Render()
     return TTRUE;
 }
 
-void ASkinMeshHAL::OnDestroy()
-{
-    ASkinMesh::OnDestroy();
-}
-
 void ASkinShaderHAL::Render(void *a_pRenderPacket)
 {
     ASkinRenderPacket *pOriginal = (ASkinRenderPacket *)a_pRenderPacket;
@@ -523,9 +522,17 @@ TBOOL ASkinMaterialHAL::Unk7F04A264(TTexture *a_pTexture)
     return TTRUE;
 }
 
-inline TINT ASkinShaderHAL::AddLight(const TVector3 &, TFLOAT) { return -1; }
-inline void ASkinShaderHAL::SetLight(TINT, const TVector3 &, TFLOAT) {}
-inline void ASkinShaderHAL::RemoveLight(TINT) {}
-inline void ASkinShaderHAL::Unk24() {}
-inline TFLOAT ASkinShaderHAL::Unk25() { return 0.0f; }
+void ASkinMeshHAL::OnDestroy()
+{
+    ASkinMesh::OnDestroy();
+}
 
+inline TINT ASkinShaderHAL::AddLight(const TVector3 &, TFLOAT) { return -1; }
+
+inline void ASkinShaderHAL::SetLight(TINT, const TVector3 &, TFLOAT) {}
+
+inline void ASkinShaderHAL::RemoveLight(TINT) {}
+
+inline void ASkinShaderHAL::Unk24() {}
+
+inline TFLOAT ASkinShaderHAL::Unk25() { return 0.0f; }

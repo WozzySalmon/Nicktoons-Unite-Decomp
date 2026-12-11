@@ -1,4 +1,5 @@
 #include <new>
+#include "toshi/TRenderName.h"
 
 #include "toshi/TGUIComponent.h"
 #include "toshi/TGUIComponentCache.h"
