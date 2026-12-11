@@ -1517,3 +1517,6 @@ Unk7F2B5154__12TUnk7F2B45F4	toshi/TVertexFactoryResource	7F2B5154	deepseek-v4.1-
 Unk7F2B4B9C__12TUnk7F2B45F4Ui	toshi/TVertexFactoryResource	7F2B4B9C	muse-ember-1.1-free	2026-12-10	matched	job:toshi_TVertexFactoryResource_r2 landed a56c86705
 Unk7F2B4DB8__12TUnk7F2B45F4	toshi/TVertexFactoryResource	7F2B4DB8	muse-ember-1.1-free	2026-12-10	nochange	job:toshi_TVertexFactoryResource_r2
 __12TUnk7F2B45F4UiUiUiUiUiUiPvN27	toshi/TVertexFactoryResource	7F2B45F4	muse-ember-1.1-free	2026-12-10	nochange	job:toshi_TVertexFactoryResource_r2
+_._13PPropertyName	game/AInputMap	7F0288D4	claude	2026-12-11	parked	unit won't link: dtor must follow the static initialiser; #pragma interface/implementation places it but also emits Compare/GetName/GetSubName (see comment in AInputMap.cpp)
+Unk7F244548__15GCSaveLoadStatePCUsiiiiii	game/GCSaveLoadState	7F244548	claude	2026-12-11	parked	unit won't link: each of the three menu functions' pool has 0.0f second in the original (150,0,10,-1,50), ours fourth; an extra 0.0f created early and folded away (inline argument?) - source of it unknown
+fn_7F0061DC	game/AApplication	7F0061DC	claude	2026-12-11	parked	unit won't link: its 21 -frepo template copies come out in a different order (first-needed order depends on the original's include order); code and data otherwise match

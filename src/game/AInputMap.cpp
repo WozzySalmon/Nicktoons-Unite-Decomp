@@ -133,9 +133,14 @@ AInputMap::CommandMap::Iterator AInputMap::CommandMap::Insert(const TINT &a_rDoo
 }
 
 // The original writes this destructor after the static initialiser (as a
-// compiler-written or deferred inline function would be), but nothing in
-// this file calls it; written out of line here, it comes before. So the
-// unit doesn't link yet.
+// deferred inline function would be), but nothing in this file calls it;
+// written out of line here, it comes before. So the unit doesn't link yet.
+// A compiler-written destructor can't be it: GCC 2.95 makes those local
+// (import_export_decl), and this one is global. An inline one under
+// `#pragma interface` in PPropertyName.h, with `#pragma implementation`
+// here, comes out in the right place, but then the header's other inline
+// members (Compare, GetName, GetSubName) are written here too, and the
+// original has none of them.
 PPropertyName::~PPropertyName()
 {
 }

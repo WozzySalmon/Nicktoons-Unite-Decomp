@@ -470,6 +470,7 @@ game/AInputMap.cpp:
 	.ctors      start:0x7F3149B0 end:0x7F3149B4
 	.dtors      start:0x7F3152A4 end:0x7F3152A8
 	.rodata     start:0x800482E8 end:0x80048330
+	.bss        start:0x800E8C74 end:0x800E8CA4
 
 game/AInputMapManager.cpp:
 	.vmtext     start:0x7F0289C8 end:0x7F02E34C
