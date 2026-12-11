@@ -5,6 +5,8 @@
 #define ANICKTOONSWORLDSTATE_SOURCE 1
 
 #include <new>
+#include "toshi/TRenderName.h"
+#include "game/TUnk7F20EFA4.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector2.h"
@@ -290,6 +292,11 @@ TBOOL ANickToonsWorldState::Unk7(void *a_pUnk)
     return TTRUE;
 }
 
+TBOOL ANickToonsWorldState::Unk25(TInputDevice *a_pDevice)
+{
+    return TTRUE;
+}
+
 TBOOL ANickToonsWorldState::Unk8(void *a_pUnk)
 {
     return TTRUE;
@@ -298,22 +305,6 @@ TBOOL ANickToonsWorldState::Unk8(void *a_pUnk)
 void ANickToonsWorldState::Unk7F06E2DC(TFLOAT a_fDeltaTime)
 {
     m_pUnk64->Unk7F0705A8(a_fDeltaTime);
-}
-
-TBOOL ANickToonsWorldState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
-{
-    TINT iUnk = 1;
-    if (m_iUnk98 <= 0)
-        iUnk = 0;
-    if (iUnk != 0)
-        return TTRUE;
-
-    TINT iResult = 0;
-    if (m_pUnk64->m_iUnk160 == 0)
-        iResult = Unk7F06F2A4(a_pInputEvent);
-    if (iResult == 0)
-        return AGameState::ProcessInput(a_pInputEvent);
-    return TTRUE;
 }
 
 TBOOL ANickToonsWorldState::Unk7F06E314(TINT a_iCommand)
@@ -335,6 +326,22 @@ TBOOL ANickToonsWorldState::Unk7F06E314(TINT a_iCommand)
     default:
         return TFALSE;
     }
+    return TTRUE;
+}
+
+TBOOL ANickToonsWorldState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
+{
+    TINT iUnk = 1;
+    if (m_iUnk98 <= 0)
+        iUnk = 0;
+    if (iUnk != 0)
+        return TTRUE;
+
+    TINT iResult = 0;
+    if (m_pUnk64->m_iUnk160 == 0)
+        iResult = Unk7F06F2A4(a_pInputEvent);
+    if (iResult == 0)
+        return AGameState::ProcessInput(a_pInputEvent);
     return TTRUE;
 }
 
@@ -453,6 +460,10 @@ void ANickToonsWorldState::Unk7F06E820()
         ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D1FC(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk1DC);
     }
 }
+
+// The original has two unread constants here, 1.0f and -1.0f (a stripped
+// function's).
+static TSTRIPPED TFLOAT ANickToonsWorldState_Stripped(TBOOL a_bFlag) { return a_bFlag ? 1.0f : -1.0f; }
 
 void ANickToonsWorldState::Unk7F06E900(TFLOAT a_fDeltaTime)
 {
@@ -580,3 +591,7 @@ void ANickToonsWorldState::Unk7F06EFF8()
 
 inline TBOOL ANickToonsWorldState::Unk23() { return TTRUE; }
 inline TINT ANickToonsWorldState::Unk24() { return 1; }
+
+// The original's last constant is the int-to-float double of a stripped
+// function.
+static TSTRIPPED TFLOAT ANickToonsWorldState_StrippedToFloat(TINT a_iValue) { return (TFLOAT)a_iValue; }

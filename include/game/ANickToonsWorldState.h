@@ -185,6 +185,4 @@ public:
     TUINT8 m_aUnk128[4];   // 0x128..0x12B
 };
 
-inline TBOOL ANickToonsWorldState::Unk25(TInputDevice *a_pDevice) { return TTRUE; }
-
 #endif

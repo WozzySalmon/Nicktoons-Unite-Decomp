@@ -21292,3 +21292,12 @@ Not fixed:
   `Unk7F0B6D54`. The direction table is 16-aligned in the original (8 zero
   bytes before it): `__attribute__((aligned(16)))`.
 - A trailing -1.0f stand-in before the vtables.
+
+### game/ANickToonsWorldState `.rodata`
+
+- Header strings: `toshi/TRenderName.h` (`""`, `[ERROR]`), `game/TUnk7F20EFA4.h`
+  (its `L""`), then `toshi/TTextureFactory.h`.
+- `Unk25` is out of line after `Unk7` (it was inline in the header, written
+  after the static initialiser); `ProcessInput` after `Unk7F06E314`.
+- Stand-ins: unread 1.0f, -1.0f before `Unk7F06E900`, and a trailing
+  int-to-float double.
