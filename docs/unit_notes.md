@@ -20954,3 +20954,13 @@ Not fixed:
   int-to-float double after it, 1.5f after Unk7F016258.
 - `TGUIColour::Get` writes `(1.0f / 255.0f)` in each line instead of a
   local const: the original pools the int-to-float double first.
+
+## game/Unk7F27ADA4 (TGUIElement: .rodata, .data, .bss counted)
+
+- `.rodata 0x800AC390-0x800AC7A8` (its own "bad_alloc" block; the block
+  before is TGUIComponent's), `.data 0x800B8550-0x800B8584`, `.bss`.
+- The four `ms_csa...NameStr` tables are `const TCHAR *` arrays (in
+  `.data`), not `const TCHAR *const` (which put them in `.rodata`).
+- TGUIComponent tried the same way and reverted: its error strings differ
+  from the original's ("TGUIComponent: Element parameter '...", "Unspecified
+  type for function", "Unknown function type") and its code is 0xCC short.

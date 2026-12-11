@@ -1634,6 +1634,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   pointer to a string goes with the file whose `.rodata` holds the string.
   `dtk` refuses a split inside a symbol: shrink the crossing `lbl_` and add
   a new label at the boundary.
+- **String pointer tables: `.data` or `.rodata`:** `const TCHAR *const
+  a[] = {"x", "y"};` goes to `.rodata` (after the strings), `const TCHAR
+  *a[]` (pointers not const) to `.data`. If the original has the table in
+  `.data` and its `.rodata` has only the strings, drop the second `const`
+  (TGUIElement's `ms_csa...NameStr`, game/Unk7F27ADA4.cpp).
 - **Where a constant array lands in `.rodata`:** a file `static const TFLOAT a[3]` is
   written at the end of the unit's `.rodata` (after the vtables and the
   static initialiser's constants); a class static member
