@@ -368,23 +368,24 @@ void AAbilityPod::Unk7F11FFF4()
 
 void AAbilityPod::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
-    const char *pStr = TNULL;
-    a_pProperties->Unk7F06A0F4(pStr, "AbilityId");
-    m_iUnk174 = Unk7F19C85C(pStr);
+    const char *pAbility;
+    a_pProperties->Unk7F06A0F4(pAbility, "Ability");
+    m_iUnk174 = Unk7F19C85C(pAbility);
     m_iUnk190 = TUnk80195C40::Unk7F196500(m_iUnk174);
 
-    a_pProperties->Unk7F069ED8(pStr, "HintId");
-    m_iUnk1B8 = TUnk80195F28::ms_pSingleton->Unk7F245634(pStr);
+    const char *pHint;
+    a_pProperties->Unk7F069ED8(pHint, "HintID");
+    m_iUnk1B8 = TUnk80195F28::ms_pSingleton->Unk7F245634(pHint);
 
     Unk7F11EE58();
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
-    TVector4 v;
-    v.x = 0.0f;
-    v.y = 2.0f;
-    v.z = 0.0f;
-    v.w = 1.0f;
-    Unk7F082B04(v);
+    // Only x, y and z are set.
+    TVector4 vColour;
+    vColour.x = 1.0f;
+    vColour.y = 1.2f;
+    vColour.z = 1.0f;
+    Unk7F082B04(vColour);
     Unk7F0827A0();
     Unk7F08461C(1);
 }
