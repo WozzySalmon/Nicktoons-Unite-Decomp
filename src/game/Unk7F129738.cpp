@@ -340,3 +340,7 @@ TUnk7F12AB08::TUnk7F12AB08(TUnk7F12AA80 *a_pList, TUnk7F12AAE0 *a_pIndex)
     m_iIndex = a_pIndex->m_iIndex;
     m_pList = a_pList;
 }
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT Unk7F129738_StrippedMinusOne() { return -1.0f; }

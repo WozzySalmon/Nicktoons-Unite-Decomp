@@ -188,3 +188,7 @@ TBOOL APropShrinkable::Unk7F16BDA4()
 }
 
 TVector4 APropShrinkable::ms_vUnk(1.0f, 1.0f, 1.0f, 1.0f);
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT APropShrinkable_StrippedMinusOne() { return -1.0f; }

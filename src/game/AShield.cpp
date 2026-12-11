@@ -283,3 +283,7 @@ void AShield::Unk7F1ED36C()
     static_cast<ANTWorldEntityAnimated *>(m_pUnk160)->Unk7F086BE8(vOffset);
     Unk7F084118(m_pUnk160->m_vTranslation + vOffset);
 }
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT AShield_StrippedMinusOne() { return -1.0f; }

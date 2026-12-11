@@ -360,3 +360,7 @@ void AProjectileVlad::Unk7F174824()
     m_pUnk4C->Unk7F02322C(&lbl_80196E60, m_pUnk48->GetModelRef()->Unk7F05BBAC(), oVec);
     pSet->Unk7F023B34(m_pUnk4C);
 }
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT AProjectileVlad_StrippedMinusOne() { return -1.0f; }

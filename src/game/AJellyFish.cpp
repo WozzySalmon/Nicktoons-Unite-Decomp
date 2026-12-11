@@ -384,3 +384,7 @@ TINT TUnk7F0D5074::Unk7F0D5074()
 {
     return m_iNumElements;
 }
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT AJellyFish_StrippedMinusOne() { return -1.0f; }
