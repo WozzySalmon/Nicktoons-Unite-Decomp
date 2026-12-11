@@ -1,6 +1,5 @@
 // Unit 0x7F0091A0-0x7F009F24 (was game/Unk7F0091A0.cpp): ALoadingScreenState
 // (include/game/ALoadingScreenState.h).
-
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
@@ -19,12 +18,6 @@ const TCHAR *const s_apszLoadingScreens[] = {
     "LoadIconJN", "LoadTrailJN", "LoadGoalJN", "data/matlibs/gui_LoadJN.ttl",
 };
 
-
-
-ALoadingScreenState::~ALoadingScreenState()
-{
-}
-
 ALoadingScreenState::ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass)
 {
     m_pUnk58 = TNULL;
@@ -42,6 +35,10 @@ ALoadingScreenState::ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_
     m_pTextD4 = TNULL;
     m_iUnkD8 = 0;
     m_iUnkDC = 2;
+}
+
+ALoadingScreenState::~ALoadingScreenState()
+{
 }
 
 TBOOL ALoadingScreenState::Unk5(const TInputInterface::InputEvent *a_pEvent)
@@ -279,5 +276,3 @@ void ALoadingScreenState::OnDeactivate()
 {
     AGameState::OnDeactivate();
 }
-
-

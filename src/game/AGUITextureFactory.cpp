@@ -3,7 +3,6 @@
 // are OpenJPOG's PGUITRTextureFactory; LoadTTexture reads a PNM header.
 // The error message and the two HAL names after "bad_alloc" come from
 // toshi/TTextureFactory.h, which the original file included.
-
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/AGUITextureFactory.h"
@@ -15,22 +14,6 @@ extern const TUINT8 lbl_800B6591[] __asm__("lbl_800B6591");
 TINT Unk80009374(const TCHAR *a_szString) __asm__("fn_80009374");
 
 TDEFINE_CLASS(AGUITextureFactory, TGUITextureFactory, 0x10000, 4);
-
-AGUITextureFactory::AGUITextureFactory()
-    : m_oTextures(10, 0), m_oUnk14((T2Allocator *)TNULL)
-{}
-
-AGUITextureFactory::~AGUITextureFactory()
-{
-    TINT i;
-    TArray<Texture *> *pList = &m_oTextures;
-    TINT n = pList->m_iNumElements;
-    for (i = 0; i < n; i++) {
-        if (m_oTextures[i])
-            delete m_oTextures[i];
-    }
-    m_oTextures.FreeData();
-}
 
 AGUITextureFactory::Texture::Texture(const TPString8 &a_rName, AGUITextureFactory *a_pFactory, TBOOL a_bValidate)
     : m_sName(a_rName), m_pFactory(a_pFactory), m_iHeight(-1), m_pUnk1C(TNULL), m_pMaterial(TNULL), m_pTextureResource(TNULL), m_iWidth(-1)
@@ -111,6 +94,30 @@ void AGUITextureFactory::Texture::SetFlag(TextureFlag a_eFlag, TBOOL a_bValue)
         m_eFlags |= a_eFlag;
     else
         m_eFlags &= a_eFlag;
+}
+
+static TINT Unk7F0379D8(AGUITextureFactory *, const TUINT8 *, TINT, TINT &, TINT &);
+
+static inline TINT GetPowerOfTwo(TINT a_iValue)
+{
+    TFLOAT fValue = (TFLOAT)((a_iValue << 1) - 1);
+    return 1 << ((*(TINT *)&fValue >> 23) - 127);
+}
+
+AGUITextureFactory::AGUITextureFactory()
+    : m_oTextures(10, 0), m_oUnk14((T2Allocator *)TNULL)
+{}
+
+AGUITextureFactory::~AGUITextureFactory()
+{
+    TINT i;
+    TArray<Texture *> *pList = &m_oTextures;
+    TINT n = pList->m_iNumElements;
+    for (i = 0; i < n; i++) {
+        if (m_oTextures[i])
+            delete m_oTextures[i];
+    }
+    m_oTextures.FreeData();
 }
 
 void AGUITextureFactory::Create(void *a_pDisplayContext)
@@ -205,18 +212,6 @@ void AGUITextureFactory::SetTextureFlag(TINT16 a_iID, TextureFlag a_eFlag, TBOOL
     (*pp)->SetFlag(a_eFlag, a_bValue);
 }
 
-TINT16 AGUITextureFactory::GetFirstTextureID() const
-{
-    return 0;
-}
-
-TINT16 AGUITextureFactory::GetNextTextureID(TINT16 a_iID) const
-{
-    if (a_iID < m_oTextures.m_iNumElements - 1)
-        return a_iID + 1;
-    return -1;
-}
-
 TBOOL AGUITextureFactory::IsTextureIDValid(TINT16 a_iID) const
 {
     TBOOL result = TFALSE;
@@ -231,8 +226,17 @@ TBOOL AGUITextureFactory::IsTextureIDValid(TINT16 a_iID) const
     return result;
 }
 
+TINT16 AGUITextureFactory::GetFirstTextureID() const
+{
+    return 0;
+}
 
-static TINT Unk7F0379D8(AGUITextureFactory *, const TUINT8 *, TINT, TINT &, TINT &);
+TINT16 AGUITextureFactory::GetNextTextureID(TINT16 a_iID) const
+{
+    if (a_iID < m_oTextures.m_iNumElements - 1)
+        return a_iID + 1;
+    return -1;
+}
 
 AGUITextureFactory::Texture *AGUITextureFactory::GetTexture(TINT16 a_iID) const
 {
@@ -274,7 +278,6 @@ TINT AGUITextureFactory::LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth,
     return TUnk80196130::ms_pSingleton->m_iUnk8;
 }
 
-
 const TCHAR *Unk7F03795C(const TCHAR *a_szString, TINT *a_pOut)
 {
     TCHAR a_szNumber[10];
@@ -290,12 +293,6 @@ const TCHAR *Unk7F03795C(const TCHAR *a_szString, TINT *a_pOut)
         }
     }
     return a_szString;
-}
-
-static inline TINT GetPowerOfTwo(TINT a_iValue)
-{
-    TFLOAT fValue = (TFLOAT)((a_iValue << 1) - 1);
-    return 1 << ((*(TINT *)&fValue >> 23) - 127);
 }
 
 static TINT Unk7F0379D8(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, TINT a_iSize, TINT &a_rWidth, TINT &a_rHeight)

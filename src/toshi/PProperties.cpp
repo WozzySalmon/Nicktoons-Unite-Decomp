@@ -1,46 +1,10 @@
 // Unit 0x7F284E8C-0x7F2867F0: PProperties and the property-value converter,
 // from OpenBarnyard's Plugins/PPropertyParser/PProperties.cpp.
-
 #include <new>
 #include "toshi/PPropertyReader.h"
 #include "toshi/TStringManager.h"
 
 TDEFINE_CLASS(PProperties, TObject, 0x10000, 4);
-
-PProperties::PProperties()
-    : m_pParent(TNULL), m_iNumProperties(0)
-{
-}
-
-PProperties::PProperties(PProperties *a_pParent)
-    : m_pParent(a_pParent), m_iNumProperties(0)
-{
-}
-
-PProperties::~PProperties()
-{
-    Clear();
-}
-
-void PProperties::Clear()
-{
-    TDList<PProperty>::Iterator it = m_llProperties.IteratorBegin();
-    TDList<PProperty>::Iterator end = m_llProperties.IteratorEnd();
-    while (it != end) {
-        PProperty *pCurrent = it++;
-        if (pCurrent) {
-            pCurrent->~PProperty();
-            pCurrent->Remove();
-            TFree(pCurrent);
-        }
-    }
-    m_iNumProperties = 0;
-}
-
-PProperty::PProperty(const PPropertyName &a_rcName, const PPropertyValue &a_rcValue)
-    : m_oName(a_rcName), m_oValue(a_rcValue)
-{
-}
 
 PProperties *TUnk7F284E8C::Unk7F284E8C(void *a_pSymbol)
 {
@@ -129,6 +93,41 @@ TBOOL PProperties::Unk7F2854F0(void *a_pSymbol, PProperties &a_rOut)
     return TTRUE;
 }
 
+PProperty::PProperty(const PPropertyName &a_rcName, const PPropertyValue &a_rcValue)
+    : m_oName(a_rcName), m_oValue(a_rcValue)
+{
+}
+
+PProperties::PProperties()
+    : m_pParent(TNULL), m_iNumProperties(0)
+{
+}
+
+PProperties::PProperties(PProperties *a_pParent)
+    : m_pParent(a_pParent), m_iNumProperties(0)
+{
+}
+
+PProperties::~PProperties()
+{
+    Clear();
+}
+
+void PProperties::Clear()
+{
+    TDList<PProperty>::Iterator it = m_llProperties.IteratorBegin();
+    TDList<PProperty>::Iterator end = m_llProperties.IteratorEnd();
+    while (it != end) {
+        PProperty *pCurrent = it++;
+        if (pCurrent) {
+            pCurrent->~PProperty();
+            pCurrent->Remove();
+            TFree(pCurrent);
+        }
+    }
+    m_iNumProperties = 0;
+}
+
 const PPropertyValue *PProperties::GetProperty(const PPropertyName &a_rcName) const
 {
     TDList<PProperty> &rList = const_cast<TDList<PProperty> &>(m_llProperties);
@@ -155,6 +154,19 @@ const PPropertyValue *PProperties::GetProperty(const TPString8 &a_rcName,
     return GetProperty(oName);
 }
 
+void PProperties::AddCommentedProperty(const PPropertyName &a_rcName,
+                                       const PPropertyValue &a_rcValue,
+                                       const TPString8 &a_rcComment, TINT a_iLine)
+{
+    PProperty *pProperty = new PProperty(a_rcName, a_rcValue);
+    TGenericDList::TNode *pRoot = &m_llProperties.m_oRoot;
+    pProperty->m_pNext = pRoot;
+    pProperty->m_pPrev = pRoot->m_pPrev;
+    pProperty->m_pPrev->m_pNext = pProperty;
+    pRoot->m_pPrev = pProperty;
+    m_iNumProperties++;
+}
+
 void PProperties::AddProperty(const PPropertyName &a_rcName, const PPropertyValue &a_rcValue)
 {
     PProperty *pProperty = new PProperty(a_rcName, a_rcValue);
@@ -177,17 +189,32 @@ void PProperties::AddProperty(const TPString8 &a_rcName, const TPString8 &a_rcSu
     AddProperty(PPropertyName(a_rcName, a_rcSubName), a_rcValue);
 }
 
-void PProperties::AddCommentedProperty(const PPropertyName &a_rcName,
-                                       const PPropertyValue &a_rcValue,
-                                       const TPString8 &a_rcComment, TINT a_iLine)
+const PPropertyValue *PProperties::GetOptionalProperty(const TPString8 &a_rcName,
+                                                        const TClass *a_pType) const
 {
-    PProperty *pProperty = new PProperty(a_rcName, a_rcValue);
-    TGenericDList::TNode *pRoot = &m_llProperties.m_oRoot;
-    pProperty->m_pNext = pRoot;
-    pProperty->m_pPrev = pRoot->m_pPrev;
-    pProperty->m_pPrev->m_pNext = pProperty;
-    pRoot->m_pPrev = pProperty;
-    m_iNumProperties++;
+    const PPropertyValue *pValue = GetProperty(a_rcName);
+    if (pValue == TNULL)
+        return TNULL;
+    return pValue->GetType() == a_pType ? pValue : TNULL;
+}
+
+const PPropertyValue *PProperties::GetOptionalProperty(const TPString8 &a_rcName,
+                                                        const TPString8 &a_rcSubName,
+                                                        const TClass *a_pType) const
+{
+    const PPropertyValue *pValue = GetProperty(a_rcName, a_rcSubName);
+    if (pValue == TNULL)
+        return TNULL;
+    return pValue->GetType() == a_pType ? pValue : TNULL;
+}
+
+const PPropertyValue *PProperties::GetRequiredProperty(const TPString8 &a_rcName,
+                                                        const TClass *a_pType) const
+{
+    const PPropertyValue *pValue = GetProperty(a_rcName);
+    if (pValue == TNULL)
+        return TNULL;
+    return pValue->GetType() == a_pType ? pValue : TNULL;
 }
 
 const PProperty *PProperties::FindProperty(const TPString8 &a_rcName,
@@ -215,32 +242,20 @@ PProperties *PProperties::Unk7F285CBC(const TPString8 &a_rcName, void **a_ppStat
     return pProperty ? pProperty->GetValue().GetProperties() : TNULL;
 }
 
-const PPropertyValue *PProperties::GetOptionalProperty(const TPString8 &a_rcName,
-                                                        const TClass *a_pType) const
+void PProperties::Sort()
 {
-    const PPropertyValue *pValue = GetProperty(a_rcName);
-    if (pValue == TNULL)
-        return TNULL;
-    return pValue->GetType() == a_pType ? pValue : TNULL;
-}
-
-const PPropertyValue *PProperties::GetRequiredProperty(const TPString8 &a_rcName,
-                                                        const TClass *a_pType) const
-{
-    const PPropertyValue *pValue = GetProperty(a_rcName);
-    if (pValue == TNULL)
-        return TNULL;
-    return pValue->GetType() == a_pType ? pValue : TNULL;
-}
-
-const PPropertyValue *PProperties::GetOptionalProperty(const TPString8 &a_rcName,
-                                                        const TPString8 &a_rcSubName,
-                                                        const TClass *a_pType) const
-{
-    const PPropertyValue *pValue = GetProperty(a_rcName, a_rcSubName);
-    if (pValue == TNULL)
-        return TNULL;
-    return pValue->GetType() == a_pType ? pValue : TNULL;
+    PPropertySortedArray oSorted(m_iNumProperties);
+    while (!m_llProperties.IsEmpty()) {
+        PProperty *pProperty = m_llProperties.Begin();
+        pProperty->Remove();
+        oSorted.Insert(pProperty->GetName(), pProperty);
+    }
+    TArray<PPropertySortEntry>::Iterator it = oSorted.Begin();
+    TArray<PPropertySortEntry>::Iterator end = oSorted.End();
+    while (it != end) {
+        m_llProperties.InsertTail(it->pProperty);
+        ++it;
+    }
 }
 
 PProperties *PProperties::Unk7F2862CC(const TPString8 &a_rcName)
@@ -309,22 +324,6 @@ TBOOL PProperties::GetRequiredPropertyValue(TPString8 &a_rOut, const TPString8 &
 TBOOL PProperties::GetRequiredPropertyValue(TVector4 &a_rOut, const TPString8 &a_rcName) const
 {
     return Unk7F286660(a_rOut, a_rcName, TTRUE);
-}
-
-void PProperties::Sort()
-{
-    PPropertySortedArray oSorted(m_iNumProperties);
-    while (!m_llProperties.IsEmpty()) {
-        PProperty *pProperty = m_llProperties.Begin();
-        pProperty->Remove();
-        oSorted.Insert(pProperty->GetName(), pProperty);
-    }
-    TArray<PPropertySortEntry>::Iterator it = oSorted.Begin();
-    TArray<PPropertySortEntry>::Iterator end = oSorted.End();
-    while (it != end) {
-        m_llProperties.InsertTail(it->pProperty);
-        ++it;
-    }
 }
 
 TBOOL PProperties::Unk7F2864D0(TBOOL &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const

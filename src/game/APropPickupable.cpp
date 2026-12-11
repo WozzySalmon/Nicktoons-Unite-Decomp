@@ -1,5 +1,4 @@
 // Unit 0x7F1684F4-0x7F16A238 (was game/Unk7F1684F4.cpp): APropPickupable.
-
 #include <new>
 // Nothing here calls them, but the original's .rodata has TRenderName.h's
 // "[ERROR] %s is to long..." and TTextureFactory.h's two HAL names after
@@ -25,8 +24,8 @@
 
 TDEFINE_CLASS(APropPickupable, AWorldPropAnimated, 0x10000, 16);
 
-
 extern TQuaternion lbl_8012EEC0;
+
 extern TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
 // The static initialiser builds this search volume from (4, -8, 4, 1).
@@ -266,64 +265,6 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropPickupable::Unk7F169CE0(TObject &a_rObject)
-{
-    TClass *pClass = &ANTWorldEntity::ms_oClass;
-    if (a_rObject.GetClass()->IsA(pClass) == 1)
-        m_pUnk208 = &static_cast<ANTWorldEntity &>(a_rObject);
-}
-
-void APropPickupable::Unk7F169F20(TObject &a_rObject)
-{
-    Unk7F169CE0(*((TUnk7F068444 *)&a_rObject)->m_pUnk34);
-    Unk7F084650(static_cast<TObject *>(this), 0x6E, TNULL);
-    m_pUnk208 = TNULL;
-}
-
-void APropPickupable::Unk7F169F7C()
-{
-    TUINT32 uiCount = 0;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vTranslation, &uiCount, TNULL, 0, 0x1F4, 0, 1.0f);
-    // The original tests the first result on every pass (a game bug).
-    for (TUINT32 i = 0; i < uiCount; i++) {
-        if (pResults->m_pEntity != this)
-            pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6F, &m_vTranslation);
-    }
-}
-
-ANTWorldEntity *APropPickupable::Unk7F169D44()
-{
-    TUnk7F0A7C68 oFilter;
-    TUINT32 uiCount;
-    TFLOAT fRadius; // passed unset, as in the original
-    AEntityHashResult *pResults =
-        AEntityHash::ms_pSingleton->Unk7F07596C(this, &uiCount, &oFilter, 1, 0x1F4, fRadius);
-    ANTWorldEntity *pFound = TNULL;
-    TFLOAT fMaxDistSq = lbl_801984EC;
-    for (TUINT32 i = 0; i < uiCount; i++) {
-        if (static_cast<APropSnapTo *>(pResults[i].m_pEntity)->CanSnap() != TTRUE)
-            continue;
-        if (TVector4::DistanceSq(m_pUnk194->m_vTranslation, pResults[i].m_pEntity->m_vTranslation) >= fMaxDistSq)
-            continue;
-        TVector4 vA = m_pUnk194->Unk7F0847A8();
-        TVector4 vB = pResults[i].m_pEntity->Unk7F0847A8();
-        if (Unk7F169EA4(&vA, &vB, pResults[i].m_pEntity->Unk7F084640()))
-            pFound = pResults[i].m_pEntity;
-    }
-    return pFound;
-}
-
-TBOOL APropPickupable::Unk7F169EA4(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_pC)
-{
-    TBOOL bResult = TFALSE;
-    if (!(a_pA->x < a_pB->x - a_pC->x || a_pA->x > a_pB->x + a_pC->x ||
-          a_pA->y < a_pB->y - a_pC->y || a_pA->y > a_pB->y + a_pC->y ||
-          a_pA->z < a_pB->z - a_pC->z))
-        bResult = a_pA->z <= a_pB->z + a_pC->z;
-    return bResult;
-}
-
 void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
 {
     if (a_iId == 0x88) {
@@ -471,6 +412,64 @@ void APropPickupable::Unk7F084654()
     }
     m_oMat1B0 = Unk7F083F24();
     AWorldPropAnimated::Unk7F084654();
+}
+
+void APropPickupable::Unk7F169CE0(TObject &a_rObject)
+{
+    TClass *pClass = &ANTWorldEntity::ms_oClass;
+    if (a_rObject.GetClass()->IsA(pClass) == 1)
+        m_pUnk208 = &static_cast<ANTWorldEntity &>(a_rObject);
+}
+
+ANTWorldEntity *APropPickupable::Unk7F169D44()
+{
+    TUnk7F0A7C68 oFilter;
+    TUINT32 uiCount;
+    TFLOAT fRadius; // passed unset, as in the original
+    AEntityHashResult *pResults =
+        AEntityHash::ms_pSingleton->Unk7F07596C(this, &uiCount, &oFilter, 1, 0x1F4, fRadius);
+    ANTWorldEntity *pFound = TNULL;
+    TFLOAT fMaxDistSq = lbl_801984EC;
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (static_cast<APropSnapTo *>(pResults[i].m_pEntity)->CanSnap() != TTRUE)
+            continue;
+        if (TVector4::DistanceSq(m_pUnk194->m_vTranslation, pResults[i].m_pEntity->m_vTranslation) >= fMaxDistSq)
+            continue;
+        TVector4 vA = m_pUnk194->Unk7F0847A8();
+        TVector4 vB = pResults[i].m_pEntity->Unk7F0847A8();
+        if (Unk7F169EA4(&vA, &vB, pResults[i].m_pEntity->Unk7F084640()))
+            pFound = pResults[i].m_pEntity;
+    }
+    return pFound;
+}
+
+TBOOL APropPickupable::Unk7F169EA4(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_pC)
+{
+    TBOOL bResult = TFALSE;
+    if (!(a_pA->x < a_pB->x - a_pC->x || a_pA->x > a_pB->x + a_pC->x ||
+          a_pA->y < a_pB->y - a_pC->y || a_pA->y > a_pB->y + a_pC->y ||
+          a_pA->z < a_pB->z - a_pC->z))
+        bResult = a_pA->z <= a_pB->z + a_pC->z;
+    return bResult;
+}
+
+void APropPickupable::Unk7F169F20(TObject &a_rObject)
+{
+    Unk7F169CE0(*((TUnk7F068444 *)&a_rObject)->m_pUnk34);
+    Unk7F084650(static_cast<TObject *>(this), 0x6E, TNULL);
+    m_pUnk208 = TNULL;
+}
+
+void APropPickupable::Unk7F169F7C()
+{
+    TUINT32 uiCount = 0;
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
+        &m_vTranslation, &uiCount, TNULL, 0, 0x1F4, 0, 1.0f);
+    // The original tests the first result on every pass (a game bug).
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (pResults->m_pEntity != this)
+            pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6F, &m_vTranslation);
+    }
 }
 
 void APropPickupable::Unk91()

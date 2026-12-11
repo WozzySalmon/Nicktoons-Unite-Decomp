@@ -1,6 +1,5 @@
 // Unit 0x7F15C208-0x7F15D3E0 (was game/Unk7F15C208.cpp): APropTramp
 // (include/game/APropTramp.h), a trampoline world prop.
-
 #include <new>
 // The original's .rodata has these strings after "bad_alloc".
 #include "toshi/TTextureFactory.h"
@@ -19,7 +18,9 @@
 #include "toshi/TRef.h"
 
 extern T2GlobalAllocator lbl_80197624;
+
 extern TPString8 lbl_80196E4C __asm__("lbl_80196E4C");
+
 extern TPString8 lbl_80197128 __asm__("lbl_80197128");
 
 // A helper in the named-animation unit; the matrix is built from the prop's
@@ -59,6 +60,20 @@ APropTramp::~APropTramp()
     }
     if (m_pUnk194 != TNULL)
         delete m_pUnk194;
+}
+
+void APropTramp::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+{
+    AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
+    TVector4 v = Unk7F0847A8();
+    m_pUnk20->m_vUnk10 = v;
+}
+
+void APropTramp::Unk7F084118(const TVector4 &a_rcPosition)
+{
+    AWorldPropAnimated::Unk7F084118(a_rcPosition);
+    TVector4 v = Unk7F0847A8();
+    m_pUnk20->m_vUnk10 = v;
 }
 
 void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -117,20 +132,6 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_aUnk174.Clear();
     if (m_pAnimD0->Unk7F020ECC(lbl_80196E4C) != TFALSE && m_iUnk170 != 0)
         m_iUnk170 = 0;
-}
-
-void APropTramp::Unk7F083FF4(const TMatrix44 &a_rcTransform)
-{
-    AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
-    TVector4 v = Unk7F0847A8();
-    m_pUnk20->m_vUnk10 = v;
-}
-
-void APropTramp::Unk7F084118(const TVector4 &a_rcPosition)
-{
-    AWorldPropAnimated::Unk7F084118(a_rcPosition);
-    TVector4 v = Unk7F0847A8();
-    m_pUnk20->m_vUnk10 = v;
 }
 
 void APropTramp::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk,

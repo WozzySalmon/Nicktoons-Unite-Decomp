@@ -1,6 +1,5 @@
 // Unit 0x7F0E25F8-0x7F0E76A0 (was game/Unk7F0E25F8.cpp): AJellyFishHarvester
 // (include/game/AJellyFishHarvester.h).
-
 #include <new>
 // These two headers emit the strings that follow "bad_alloc" in this unit's
 // original .rodata.
@@ -41,36 +40,67 @@
 #include "game/AShield.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+
 extern TPString8 lbl_801970B4 __asm__("lbl_801970B4");
+
 extern TPString8 lbl_801970B8 __asm__("lbl_801970B8");
+
 extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+
 extern TPString8 lbl_801970BC __asm__("lbl_801970BC");
+
 extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+
 extern TPString8 lbl_8019728C __asm__("lbl_8019728C");
+
 extern TPString8 lbl_80197290 __asm__("lbl_80197290");
+
 extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+
 extern TPString8 lbl_80196F7C __asm__("lbl_80196F7C");
+
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+
 extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
+
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+
 extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
+
 extern void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+
 // Builds a_pOut looking along a_pUp with a_pDir as its up (Unk7F055728.cpp).
 void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("fn_7F05C418");
 
 static const TFLOAT s_fUnk80067B08 = 60.0f;
+
 static const TFLOAT s_fUnk80067B0C = 60.0f;
 
 typedef char AssertBossSize[sizeof(AEnemyBoss) == 0x410 ? 1 : -1];
 
 static TPString8Static s_strSoundImpact = "SoundImpact";
 
+static const TFLOAT s_oUnk8006743C[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
+
+TClass AJellyFishHarvester::ms_oClass("AJellyFishHarvester", &AEnemyBoss::ms_oClass,
+                                      AJellyFishHarvester::CreateTObject,
+                                      AJellyFishHarvester::CreateTObjectInPlace,
+                                      AJellyFishHarvester::InitialiseClass,
+                                      AJellyFishHarvester::DeinitialiseClass, 0x10000,
+                                      sizeof(AJellyFishHarvester), 16);
+
 TClass *AJellyFishHarvester::GetClass() const { return &ms_oClass; }
+
 TObject *AJellyFishHarvester::CreateTObject() { return new AJellyFishHarvester(); }
+
 TObject *AJellyFishHarvester::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AJellyFishHarvester(); }
+
 void AJellyFishHarvester::InitialiseClass() {}
+
 void AJellyFishHarvester::DeinitialiseClass() {}
 
 AJellyFishHarvester::AJellyFishHarvester()
@@ -141,6 +171,17 @@ AJellyFishHarvester::~AJellyFishHarvester()
         m_vec480.Reallocate(0, 4);
     else
         m_vec480.m_poElements = TNULL;
+}
+
+void AJellyFishHarvester::Unk7F0E33C0(TINT a_iUnk)
+{
+    if (a_iUnk == 1) {
+        if (m_iUnk560 == -1)
+            m_iUnk560 = ASoundManager::ms_pSingleton->Unk7F03CE84(0x104, m_vTranslation.AsVector3(), -1.0f);
+    } else if (m_iUnk560 != -1) {
+        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk560);
+        m_iUnk560 = -1;
+    }
 }
 
 void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -312,6 +353,44 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
     AEnemyBoss::Unk7F082B5C(a_fDeltaTime);
 }
 
+void AJellyFishHarvester::Unk7F0E486C(TFLOAT a_fDeltaTime)
+{
+    TFLOAT fPeriod = Unk7F0C0840() != 0 ? TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk24
+                                        : TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk20;
+    m_pModel558->Unk7F05C010(1);
+    if (m_oComponents.m_pBehaviour->Unk7F1B9338() != 0 && !(m_fUnk438 < 0.0f)) {
+        TUnk80195B1C *pConfig = TUnk80195B1C::ms_pUnk80195B1C;
+        TFLOAT fScale;
+        if (!(m_fUnk438 >= fPeriod - pConfig->m_pUnkC->m_fUnk28)) {
+            m_fUnk438 += a_fDeltaTime;
+            fScale = m_fUnk438 / (fPeriod - pConfig->m_pUnkC->m_fUnk28);
+        } else {
+            fScale = 1.0f - (m_fUnk438 - fPeriod + pConfig->m_pUnkC->m_fUnk28) / pConfig->m_pUnkC->m_fUnk28;
+            m_fUnk438 += a_fDeltaTime;
+            if (!(fScale >= 0.0f))
+                fScale = 0.0f;
+            if (!(m_fUnk438 <= fPeriod)) {
+                Unk7F0E5774();
+                m_fUnk438 = 0.0f;
+            }
+        }
+        m_fUnk448 = fScale * 0.19f + 0.01f;
+        m_pModel558->m_vUnk20.Set(m_fUnk448, m_fUnk448, m_fUnk448, 1.0f);
+    } else {
+        m_fUnk448 = 0.001f;
+        m_fUnk438 = 0.0f;
+        m_pModel558->m_vUnk20.Set(0.001f, 0.001f, 0.001f, 1.0f);
+    }
+}
+
+TBOOL AJellyFishHarvester::Unk7F0E4A24()
+{
+    if (m_vec480.Size() > 0)
+        return m_afUnk498[0] > TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk3C
+            || m_fUnk440 < 0.0f || !(m_fUnk444 >= 0.0f);
+    return TFALSE;
+}
+
 // Aims the water cannon (base, barrel and bubble models) at the target:
 // blends the aiming animation by the target's side and angle, turns the aim
 // direction (m_vec460) towards it by at most 0.15 a frame, leads it by its
@@ -421,100 +500,6 @@ void AJellyFishHarvester::Unk7F0E4AA8()
     m_pModel558->Unk7F05BEC0(vPos);
 }
 
-void AJellyFishHarvester::Unk7F0E5A24(ANTWorldEntity *a_pEntity)
-{
-    if (a_pEntity == TNULL)
-        return;
-    TObject *pObject = static_cast<TObject *>(a_pEntity);
-    if (pObject->GetClass()->IsA(&APlayerEntity::ms_oClass) != 0) {
-        APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
-        if (pPlayer->Unk7F0A6F0C() != 0) {
-            AShield *pShield = pPlayer->Unk7F0A5660();
-            pShield->Unk7F084650(pObject, 0x52, &m_vTranslation);
-            pPlayer->Unk7F0A5668(0);
-            pPlayer->Unk7F08461C(2);
-        }
-        if (pPlayer->m_iUnk340 != 0) {
-            APropBomb *pBomb = pPlayer->m_pUnk320;
-            pPlayer->Unk7F0A5498(0);
-            pBomb->Unk7F084650(pObject, 0x52, &m_vTranslation);
-            if (!pBomb->Unk7F127424())
-                pBomb->Unk7F1274CC();
-            pPlayer->Unk7F08461C(2);
-        }
-    }
-    a_pEntity->m_pUnk20->m_iUnk38 = 0;
-    a_pEntity->m_iUnk24 = 0;
-    ANTWorldEntity *pInputOwner = a_pEntity;
-    if (a_pEntity->Unk7F0846BC() != 0) {
-        if (((ANTCharEntity *)a_pEntity)->m_iUnk2B4 != 0)
-            pInputOwner = static_cast<ANTWorldEntity *>(((ANTCharEntity *)a_pEntity)->m_pUnk2B8);
-        APlayerInputComponent *pInput = pInputOwner->FindComponent<APlayerInputComponent>();
-        if (pInput != TNULL)
-            pInput->m_iUnk64 = 1;
-    } else {
-        AAISchedule *pSchedule = a_pEntity->FindComponent<AAISchedule>();
-        if (pSchedule != TNULL)
-            pSchedule->SetUnk10(0);
-    }
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pInputOwner, 0);
-    if (!Unk7F0E5EA0(a_pEntity)) {
-        m_vec480.PushBack(static_cast<ANTCharEntity *>(a_pEntity));
-        m_afUnk498[m_vec480.Size() - 1] = 0.0f;
-    }
-}
-
-void AJellyFishHarvester::Unk7F0E33C0(TINT a_iUnk)
-{
-    if (a_iUnk == 1) {
-        if (m_iUnk560 == -1)
-            m_iUnk560 = ASoundManager::ms_pSingleton->Unk7F03CE84(0x104, m_vTranslation.AsVector3(), -1.0f);
-    } else if (m_iUnk560 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk560);
-        m_iUnk560 = -1;
-    }
-}
-
-void AJellyFishHarvester::Unk7F0E486C(TFLOAT a_fDeltaTime)
-{
-    TFLOAT fPeriod = Unk7F0C0840() != 0 ? TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk24
-                                        : TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk20;
-    m_pModel558->Unk7F05C010(1);
-    if (m_oComponents.m_pBehaviour->Unk7F1B9338() != 0 && !(m_fUnk438 < 0.0f)) {
-        TUnk80195B1C *pConfig = TUnk80195B1C::ms_pUnk80195B1C;
-        TFLOAT fScale;
-        if (!(m_fUnk438 >= fPeriod - pConfig->m_pUnkC->m_fUnk28)) {
-            m_fUnk438 += a_fDeltaTime;
-            fScale = m_fUnk438 / (fPeriod - pConfig->m_pUnkC->m_fUnk28);
-        } else {
-            fScale = 1.0f - (m_fUnk438 - fPeriod + pConfig->m_pUnkC->m_fUnk28) / pConfig->m_pUnkC->m_fUnk28;
-            m_fUnk438 += a_fDeltaTime;
-            if (!(fScale >= 0.0f))
-                fScale = 0.0f;
-            if (!(m_fUnk438 <= fPeriod)) {
-                Unk7F0E5774();
-                m_fUnk438 = 0.0f;
-            }
-        }
-        m_fUnk448 = fScale * 0.19f + 0.01f;
-        m_pModel558->m_vUnk20.Set(m_fUnk448, m_fUnk448, m_fUnk448, 1.0f);
-    } else {
-        m_fUnk448 = 0.001f;
-        m_fUnk438 = 0.0f;
-        m_pModel558->m_vUnk20.Set(0.001f, 0.001f, 0.001f, 1.0f);
-    }
-}
-
-TBOOL AJellyFishHarvester::Unk7F0E4A24()
-{
-    if (m_vec480.Size() > 0)
-        return m_afUnk498[0] > TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk3C
-            || m_fUnk440 < 0.0f || !(m_fUnk444 >= 0.0f);
-    return TFALSE;
-}
-
-static const TFLOAT s_oUnk8006743C[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
-
 void AJellyFishHarvester::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 {
     a_rOut = *(const TVector4 *)s_oUnk8006743C;
@@ -581,6 +566,49 @@ void AJellyFishHarvester::Unk7F0E5774()
     vShot.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk2C);
     TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x15, vStart, vShot);
     ASoundManager::ms_pSingleton->Unk7F03CE84(0x105, vStart.AsVector3(), -1.0f);
+}
+
+void AJellyFishHarvester::Unk7F0E5A24(ANTWorldEntity *a_pEntity)
+{
+    if (a_pEntity == TNULL)
+        return;
+    TObject *pObject = static_cast<TObject *>(a_pEntity);
+    if (pObject->GetClass()->IsA(&APlayerEntity::ms_oClass) != 0) {
+        APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
+        if (pPlayer->Unk7F0A6F0C() != 0) {
+            AShield *pShield = pPlayer->Unk7F0A5660();
+            pShield->Unk7F084650(pObject, 0x52, &m_vTranslation);
+            pPlayer->Unk7F0A5668(0);
+            pPlayer->Unk7F08461C(2);
+        }
+        if (pPlayer->m_iUnk340 != 0) {
+            APropBomb *pBomb = pPlayer->m_pUnk320;
+            pPlayer->Unk7F0A5498(0);
+            pBomb->Unk7F084650(pObject, 0x52, &m_vTranslation);
+            if (!pBomb->Unk7F127424())
+                pBomb->Unk7F1274CC();
+            pPlayer->Unk7F08461C(2);
+        }
+    }
+    a_pEntity->m_pUnk20->m_iUnk38 = 0;
+    a_pEntity->m_iUnk24 = 0;
+    ANTWorldEntity *pInputOwner = a_pEntity;
+    if (a_pEntity->Unk7F0846BC() != 0) {
+        if (((ANTCharEntity *)a_pEntity)->m_iUnk2B4 != 0)
+            pInputOwner = static_cast<ANTWorldEntity *>(((ANTCharEntity *)a_pEntity)->m_pUnk2B8);
+        APlayerInputComponent *pInput = pInputOwner->FindComponent<APlayerInputComponent>();
+        if (pInput != TNULL)
+            pInput->m_iUnk64 = 1;
+    } else {
+        AAISchedule *pSchedule = a_pEntity->FindComponent<AAISchedule>();
+        if (pSchedule != TNULL)
+            pSchedule->SetUnk10(0);
+    }
+    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pInputOwner, 0);
+    if (!Unk7F0E5EA0(a_pEntity)) {
+        m_vec480.PushBack(static_cast<ANTCharEntity *>(a_pEntity));
+        m_afUnk498[m_vec480.Size() - 1] = 0.0f;
+    }
 }
 
 TBOOL AJellyFishHarvester::Unk7F0E5EA0(ANTWorldEntity *a_pEntity)
@@ -844,21 +872,24 @@ TBOOL AJellyFishHarvester::Unk7F0C0800()
     return TFALSE;
 }
 
-TClass AJellyFishHarvester::ms_oClass("AJellyFishHarvester", &AEnemyBoss::ms_oClass,
-                                      AJellyFishHarvester::CreateTObject,
-                                      AJellyFishHarvester::CreateTObjectInPlace,
-                                      AJellyFishHarvester::InitialiseClass,
-                                      AJellyFishHarvester::DeinitialiseClass, 0x10000,
-                                      sizeof(AJellyFishHarvester), 16);
-
 void AJellyFishHarvester::Unk7F07A364(TFLOAT a_fDeltaTime) {}
+
 TINT AJellyFishHarvester::Unk145() { return 0xC; }
+
 TFLOAT AJellyFishHarvester::Unk7F0C3D00() { return m_fUnk430; }
+
 TFLOAT AJellyFishHarvester::Unk7F07FAA4() { return s_fUnk80067B08; }
+
 TFLOAT AJellyFishHarvester::Unk7F07FAB0() { return s_fUnk80067B0C; }
-TINT AJellyFishHarvester::Unk7F08466C() { return m_iUnk410 != 0; }
-TINT AJellyFishHarvester::Unk7F084674() { return m_iUnk410 == 2; }
-TINT AJellyFishHarvester::Unk7F0C0840() { return Unk7F084674(); }
-TINT AJellyFishHarvester::Unk7F08470C() { return 0; }
-void AJellyFishHarvester::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
+
 TINT AJellyFishHarvester::Unk7F084664() { return 1; }
+
+TINT AJellyFishHarvester::Unk7F08466C() { return m_iUnk410 != 0; }
+
+TINT AJellyFishHarvester::Unk7F084674() { return m_iUnk410 == 2; }
+
+TINT AJellyFishHarvester::Unk7F0C0840() { return Unk7F084674(); }
+
+TINT AJellyFishHarvester::Unk7F08470C() { return 0; }
+
+void AJellyFishHarvester::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }

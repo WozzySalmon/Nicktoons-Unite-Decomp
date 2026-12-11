@@ -1,6 +1,5 @@
 // game/Unk7F1E7DC8.cpp (0x7F1E7DC8-0x7F1E8A5C): the plankton boss's
 // shockwave (include/game/TUnk7F1E7DC8.h).
-
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
 // two HAL names between "bad_alloc" and this unit's first float.
@@ -19,6 +18,7 @@
 #include "toshi/TString8.h"
 
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+
 extern const TFLOAT lbl_80198388;
 
 // The animated value every wave's update reads in one place (a static of
@@ -33,25 +33,6 @@ TUnk7F1E7DC8::TUnk7F1E7DC8()
 TUnk7F1E7DC8::~TUnk7F1E7DC8()
 {
     Release();
-}
-
-void TUnk7F1E7DC8::Release()
-{
-    for (TINT i = 0; i < 2; i++) {
-        AModelInstance *pModel = m_aoRefs[i].Get();
-        if (pModel) {
-            m_aoRefs[i] = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
-        }
-    }
-}
-
-TBOOL TUnk7F1E7DC8::IsActive()
-{
-    TBOOL bResult = TFALSE;
-    if (m_aoRefs[0] && m_aoRefs[1])
-        bResult = TTRUE;
-    return bResult;
 }
 
 void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity)
@@ -171,6 +152,25 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
             pPlayer->Unk7F084650(pSender, 0x57, &m_vUnk30);
         }
     }
+}
+
+void TUnk7F1E7DC8::Release()
+{
+    for (TINT i = 0; i < 2; i++) {
+        AModelInstance *pModel = m_aoRefs[i].Get();
+        if (pModel) {
+            m_aoRefs[i] = TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
+    }
+}
+
+TBOOL TUnk7F1E7DC8::IsActive()
+{
+    TBOOL bResult = TFALSE;
+    if (m_aoRefs[0] && m_aoRefs[1])
+        bResult = TTRUE;
+    return bResult;
 }
 
 void Unk7F1E8978(TFLOAT a_fDeltaTime)

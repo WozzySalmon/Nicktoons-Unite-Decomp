@@ -1,3 +1,4 @@
+// game/APopper
 #include <new>
 #include "game/APopper.h"
 #include "game/APlayerBehaviour.h"
@@ -27,27 +28,59 @@
 #include "toshi/TVector4.h"
 
 extern TPString8 lbl_801971B8 __asm__("lbl_801971B8");
+
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+
 extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+
 extern TPString8 lbl_80196F7C __asm__("lbl_80196F7C");
+
 extern TPString8 lbl_80196F80 __asm__("lbl_80196F80");
+
 extern TPString8 lbl_801970A0 __asm__("lbl_801970A0");
+
 extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+
 extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+
 extern TPString8 lbl_8019722C __asm__("lbl_8019722C");
+
 extern TPString8 lbl_8019726C __asm__("lbl_8019726C");
+
 extern TPString8 lbl_80197270 __asm__("lbl_80197270");
+
 extern TPString8 lbl_8019728C __asm__("lbl_8019728C");
+
 extern TPString8 lbl_80197290 __asm__("lbl_80197290");
+
 extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+
 extern TPooledString8 *lbl_80197224 __asm__("lbl_80197224");
+
 extern TPooledString8 *lbl_80197228 __asm__("lbl_80197228");
+
 extern TUnk80195B70 **lbl_80195B70 __asm__("lbl_80195B70");
+
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
 
 static TPString8Static s_strSoundImpact __asm__("lbl_8012965C") = "SoundImpact";
 
 TDEFINE_CLASS(APopper, AEnemy, 0x10000, 16);
+
+// The entity's model, through its animated object (an inline the original
+// expands with its own copy of the base pointer).
+static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
+{
+    return a_pEntity->m_pAnimD0->GetModelRef();
+}
+
+// Starts an animation unless it is already playing (called with the entity
+// pointer, so the original reads m_pAnimD0 through this + 0x10).
+static inline void PlayAnimationOnce(ANTWorldEntityAnimated *a_pEntity, const TPString8 &a_rName)
+{
+    if (a_pEntity->m_pAnimD0->Unk7F020E64(a_rName) == 0)
+        a_pEntity->m_pAnimD0->PlayAnimation(a_rName);
+}
 
 APopper::APopper()
     : AEnemy(lbl_801971B8)
@@ -82,13 +115,6 @@ APopper::~APopper()
             m_pUnk41C->Unk7F1ECBF8();
         delete m_pUnk41C;
     }
-}
-
-// The entity's model, through its animated object (an inline the original
-// expands with its own copy of the base pointer).
-static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
-{
-    return a_pEntity->m_pAnimD0->GetModelRef();
 }
 
 void APopper::Unk7F103634()
@@ -334,14 +360,6 @@ void APopper::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     }
 }
 
-// Starts an animation unless it is already playing (called with the entity
-// pointer, so the original reads m_pAnimD0 through this + 0x10).
-static inline void PlayAnimationOnce(ANTWorldEntityAnimated *a_pEntity, const TPString8 &a_rName)
-{
-    if (a_pEntity->m_pAnimD0->Unk7F020E64(a_rName) == 0)
-        a_pEntity->m_pAnimD0->PlayAnimation(a_rName);
-}
-
 void APopper::Unk7F07C2F0(TINT a_iUnk)
 {
     // Slot 137: entering a state plays its animation; turning (0x69) picks
@@ -468,13 +486,6 @@ void APopper::Unk7F0BCCC0(TINT a_iUnk)
     pSchedule2->m_pUnk18->Unk7F1C2854();
 }
 
-void APopper::Unk7F083414(void *a_pUnk, TINT a_iCount)
-{
-    AEnemy::Unk7F083414(a_pUnk, a_iCount);
-    if (m_pUnk41C != TNULL && m_pUnk41C->Unk7F1ED4DC() != 0)
-        m_pUnk41C->Unk7F083C50();
-}
-
 void APopper::Unk7F08048C()
 {
     m_oComponents.m_pMotor->Unk7F0BB174(0);
@@ -500,10 +511,23 @@ void APopper::Unk7F080490(TINT a_iUnk)
     Unk7F084810(0x68, -1.0f);
 }
 
+void APopper::Unk7F083414(void *a_pUnk, TINT a_iCount)
+{
+    AEnemy::Unk7F083414(a_pUnk, a_iCount);
+    if (m_pUnk41C != TNULL && m_pUnk41C->Unk7F1ED4DC() != 0)
+        m_pUnk41C->Unk7F083C50();
+}
+
 inline void APopper::Unk7F0BEBC0(const TVector4 &a_rcFrom) {}
+
 inline TINT APopper::Unk145() { return 0x17; }
+
 inline TINT APopper::Unk7F08470C() { return Unk7F0C0840(); }
+
 inline void APopper::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
+
 inline void APopper::Unk7F07F1A4(TINT /*a_iType*/) {}
+
 inline TFLOAT APopper::Unk7F080494() { return -1.0f; }
+
 inline TINT APopper::Unk7F080484() { return 1; }

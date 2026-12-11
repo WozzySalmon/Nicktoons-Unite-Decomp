@@ -1,6 +1,5 @@
 // Unit 0x7F1EB0BC-0x7F1EC14C: AWalkerShockwave
 // (include/game/AWalkerShockwave.h, was game/Unk7F1EB0BC.cpp).
-
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
 // two HAL names between "bad_alloc" and this unit's first string.
@@ -22,6 +21,7 @@
 #include "toshi/TMath.h"
 
 extern TPString8 lbl_80197038 __asm__("lbl_80197038");
+
 extern TPString8 lbl_80196E64 __asm__("lbl_80196E64");
 
 extern const TFLOAT lbl_80198388;
@@ -61,6 +61,7 @@ AWalkerShockwave::~AWalkerShockwave()
 
     delete m_pAnim;
 }
+
 void AWalkerShockwave::Unk7F1EB470()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
@@ -73,24 +74,6 @@ void AWalkerShockwave::Unk7F1EB470()
 
     m_pAnim->Unk7F02322C(&lbl_80196E64, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
     pSet->Unk7F023B34(m_pAnim);
-}
-
-void AWalkerShockwave::Unk7F08461C(TINT a_iUnk)
-{
-    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
-    m_pModel->Unk7F05C010(a_iUnk);
-}
-
-void AWalkerShockwave::Unk7F083FF4(const TMatrix44 &a_rcTransform)
-{
-    ANTWorldEntityAnimated::Unk7F083FF4(a_rcTransform);
-    m_pModel->Unk7F05BBDC(a_rcTransform);
-}
-
-void AWalkerShockwave::Unk7F084118(const TVector4 &a_rcPosition)
-{
-    ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
-    m_pModel->Unk7F05BEC0(a_rcPosition);
 }
 
 void AWalkerShockwave::Unk7F1EB610(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iUnk)
@@ -228,4 +211,22 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
             pShield->Unk7F084650(pSender, 0x49, &vOwner);
         }
     }
+}
+
+void AWalkerShockwave::Unk7F08461C(TINT a_iUnk)
+{
+    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
+    m_pModel->Unk7F05C010(a_iUnk);
+}
+
+void AWalkerShockwave::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+{
+    ANTWorldEntityAnimated::Unk7F083FF4(a_rcTransform);
+    m_pModel->Unk7F05BBDC(a_rcTransform);
+}
+
+void AWalkerShockwave::Unk7F084118(const TVector4 &a_rcPosition)
+{
+    ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
+    m_pModel->Unk7F05BEC0(a_rcPosition);
 }

@@ -187,6 +187,12 @@ TUnk7F20B2E8::~TUnk7F20B2E8()
     }
 }
 
+void TUnk7F20B2E8::Unk7F20BBA8(TUINT32 a_uiColour)
+{
+    if (m_pUnkBC)
+        m_pUnkBC->m_oPicture.m_iUnk3C = a_uiColour;
+}
+
 void TUnk7F20B2E8::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pUnkB4) {
@@ -213,12 +219,6 @@ void TUnk7F20B2E8::Tick(TFLOAT a_fDeltaTime)
         m_iUnkB8 = iCharacter;
     }
     TUnk7F20DA24::Tick(a_fDeltaTime);
-}
-
-void TUnk7F20B2E8::Unk7F20BBA8(TUINT32 a_uiColour)
-{
-    if (m_pUnkBC)
-        m_pUnkBC->m_oPicture.m_iUnk3C = a_uiColour;
 }
 
 void TUnk7F20B2E8::Unk7F20BDA0()

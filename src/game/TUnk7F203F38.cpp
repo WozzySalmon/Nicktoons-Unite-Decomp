@@ -211,6 +211,18 @@ void TUnk7F203F38::Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk)
     pB->SetDimensions(fW, fA);
 }
 
+void TUnk7F203F38::Unk18(TINT a_iActive)
+{
+    if (m_pUnkB8->m_iUnk4C == 0)
+        m_pUnkB8->Unk7F20DC08(a_iActive, 1);
+    if (m_pUnkBC->m_iUnk4C == 0)
+        m_pUnkBC->Unk7F20DC08(a_iActive, 1);
+    if (a_iActive == 0) {
+        m_pUnkB8->Unk7F20DC08(0, 0);
+        m_pUnkBC->Unk7F20DC08(0, 0);
+    }
+}
+
 void TUnk7F203F38::Unk7F2049D8(TINT a_iRunning)
 {
     m_pUnkB8->Unk14(a_iRunning, 0, 1);
@@ -247,17 +259,5 @@ void TUnk7F203F38::Unk13()
     if (m_pUnkB8) {
         m_pUnkB8->m_oPicture.m_iUnk3C = m_uiUnkC0;
         m_pUnkB8->Unk15(m_pUnkBC->Unk16());
-    }
-}
-
-void TUnk7F203F38::Unk18(TINT a_iActive)
-{
-    if (m_pUnkB8->m_iUnk4C == 0)
-        m_pUnkB8->Unk7F20DC08(a_iActive, 1);
-    if (m_pUnkBC->m_iUnk4C == 0)
-        m_pUnkBC->Unk7F20DC08(a_iActive, 1);
-    if (a_iActive == 0) {
-        m_pUnkB8->Unk7F20DC08(0, 0);
-        m_pUnkBC->Unk7F20DC08(0, 0);
     }
 }

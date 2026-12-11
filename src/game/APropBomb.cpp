@@ -1,6 +1,5 @@
 // Unit 0x7F124A04-0x7F1277E8 (will be game/APropBomb.cpp): APropBomb, the
 // bubble bomb thrown by the bubble wand.
-
 #include <new>
 // These headers' inline functions leave strings in this unit's .rodata.
 #include "toshi/TRenderName.h"
@@ -36,14 +35,21 @@
 #include "game/APropInteractable.h"
 
 extern TPString8 g_strUnk80196BE4 __asm__("lbl_80196BE4");
+
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+
 extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
+
 extern TPString8 g_strUnk80196E94 __asm__("lbl_80196E94");
+
 extern TPString8 g_strUnk80196E98 __asm__("lbl_80196E98");
 
 static const TFLOAT s_fPickupScale0 = 0.9f;
+
 static const TFLOAT s_fPickupScale1 = 0.65f;
+
 static const TFLOAT s_fPickupScale2 = 0.05f;
 
 TDEFINE_CLASS(APropBomb, APropPickupable, 0x10000, 16);
@@ -108,6 +114,43 @@ APropBomb::~APropBomb()
         m_aRefs268[1] = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
+}
+
+void APropBomb::Unk92(TINT a_iUnk)
+{
+    m_iUnk278 = a_iUnk;
+    m_fUnk258 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk4C;
+    if (a_iUnk == 1) {
+        m_iUnk254 = 2;
+        m_fUnk258 += 2.0f;
+    } else {
+        m_iUnk254 = 1;
+    }
+    m_vUnk170 = TVector4::VEC_ZERO;
+    m_iUnk204 = 0;
+    m_iUnk198 = 1;
+    Unk7F0823C4(TTRUE);
+    Unk7F082B04(m_vUnk280);
+    m_pUnk20->m_vUnk20 = m_vUnk280;
+}
+
+void APropBomb::Unk93()
+{
+    m_iUnk254 = 0;
+    Unk7F08461C(0);
+    m_pUnk20->m_iUnk38 = 0;
+    m_oRef260->Unk7F05C010(0);
+    m_oRef264->Unk7F05C010(0);
+    Unk7F0823C4(TFALSE);
+}
+
+void APropBomb::Unk7F1253F8()
+{
+    if (m_iUnk254 == 2)
+        m_iUnk278 = 0;
+    m_iUnk254 = 4;
+    m_iUnk198 = 0;
+    m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
 }
 
 // The bomb's update. States 1 and 2 grow the bomb (2 is the big bomb, 1.8
@@ -320,43 +363,6 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
     Unk7F126DE0();
 }
 
-void APropBomb::Unk92(TINT a_iUnk)
-{
-    m_iUnk278 = a_iUnk;
-    m_fUnk258 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk4C;
-    if (a_iUnk == 1) {
-        m_iUnk254 = 2;
-        m_fUnk258 += 2.0f;
-    } else {
-        m_iUnk254 = 1;
-    }
-    m_vUnk170 = TVector4::VEC_ZERO;
-    m_iUnk204 = 0;
-    m_iUnk198 = 1;
-    Unk7F0823C4(TTRUE);
-    Unk7F082B04(m_vUnk280);
-    m_pUnk20->m_vUnk20 = m_vUnk280;
-}
-
-void APropBomb::Unk93()
-{
-    m_iUnk254 = 0;
-    Unk7F08461C(0);
-    m_pUnk20->m_iUnk38 = 0;
-    m_oRef260->Unk7F05C010(0);
-    m_oRef264->Unk7F05C010(0);
-    Unk7F0823C4(TFALSE);
-}
-
-void APropBomb::Unk7F1253F8()
-{
-    if (m_iUnk254 == 2)
-        m_iUnk278 = 0;
-    m_iUnk254 = 4;
-    m_iUnk198 = 0;
-    m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
-}
-
 void APropBomb::Unk7F126804()
 {
     if (m_iUnk180 == 0)
@@ -536,16 +542,6 @@ TBOOL APropBomb::Unk7F127424() const
     return TFALSE;
 }
 
-TVector4 APropBomb::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
-{
-    if (!(a_rcVec.y <= 0.0f)) {
-        TVector4 vDir = ((ANTWorldEntity *)a_pMotor->m_pUnk0C)->GetTranslation() - GetTranslation();
-        vDir.NormaliseXZ();
-        return vDir;
-    }
-    return TVector4::VEC_ZERO;
-}
-
 void APropBomb::Unk7F127444()
 {
     m_fUnk258 = 1.0f;
@@ -562,6 +558,16 @@ void APropBomb::Unk7F1274CC()
     m_fUnk258 = 0.0f;
     m_iUnk254 = 6;
     m_pUnk20->m_iUnk38 = 0;
+}
+
+TVector4 APropBomb::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
+{
+    if (!(a_rcVec.y <= 0.0f)) {
+        TVector4 vDir = ((ANTWorldEntity *)a_pMotor->m_pUnk0C)->GetTranslation() - GetTranslation();
+        vDir.NormaliseXZ();
+        return vDir;
+    }
+    return TVector4::VEC_ZERO;
 }
 
 inline TBOOL APropBomb::Unk90() { return TTRUE; }

@@ -14,9 +14,10 @@
 #include "game/ASpriteMaterial.h"
 #include "game/ASpriteMesh.h"
 
-
 TDEFINE_CLASS_NORUNTIME(ASpriteShader, TShader, 0x10000, 1);
+
 TDEFINE_CLASS_NORUNTIME(ASpriteMaterial, TMaterial, 0x10000, 1);
+
 TDEFINE_CLASS_NORUNTIME(ASpriteMesh, TMesh, 0x10000, 1);
 
 ASpriteShader::ASpriteShader()
@@ -94,6 +95,14 @@ void ASpriteShader::SetTransform(const TMatrix44 &a_rcTransform)
     m_mTransform = a_rcTransform;
 }
 
+void ASpriteShader::Unk7F04AA80(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
+                                 const TVector2 &a_rUV2, const TVector2 &a_rPos3, const TVector2 &a_rUV3,
+                                 TFLOAT a_fZ)
+{
+    Unk7F04AAFC(a_rPos1.x, a_rPos1.y, a_rPos2.x, a_rPos2.y, a_rPos3.x, a_rPos3.y, a_fZ, a_rUV1.x, a_rUV1.y, a_rUV2.x,
+                a_rUV2.y, a_rUV3.x, a_rUV3.y);
+}
+
 void ASpriteShader::Unk7F04AAFC(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fX3, TFLOAT a_fY3,
                                  TFLOAT a_fZ, TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2, TFLOAT a_fU3,
                                  TFLOAT a_fV3)
@@ -162,12 +171,10 @@ void ASpriteShader::Unk7F04AAFC(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT
     Unk8003E07C(1, 3, 0);
 }
 
-void ASpriteShader::Unk7F04AA80(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
-                                 const TVector2 &a_rUV2, const TVector2 &a_rPos3, const TVector2 &a_rUV3,
-                                 TFLOAT a_fZ)
+void ASpriteShader::Unk7F04AE44(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
+                                 const TVector2 &a_rUV2, TFLOAT a_fZ)
 {
-    Unk7F04AAFC(a_rPos1.x, a_rPos1.y, a_rPos2.x, a_rPos2.y, a_rPos3.x, a_rPos3.y, a_fZ, a_rUV1.x, a_rUV1.y, a_rUV2.x,
-                a_rUV2.y, a_rUV3.x, a_rUV3.y);
+    Unk7F04AEA0(a_rPos1.x, a_rPos1.y, a_rPos2.x, a_rPos2.y, a_fZ, a_rUV1.x, a_rUV1.y, a_rUV2.x, a_rUV2.y);
 }
 
 void ASpriteShader::Unk7F04AEA0(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ, TFLOAT a_fU1,
@@ -263,12 +270,6 @@ void ASpriteShader::Unk7F04AEA0(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT
     Unk8003E0B0(1);
 }
 
-void ASpriteShader::Unk7F04AE44(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
-                                 const TVector2 &a_rUV2, TFLOAT a_fZ)
-{
-    Unk7F04AEA0(a_rPos1.x, a_rPos1.y, a_rPos2.x, a_rPos2.y, a_fZ, a_rUV1.x, a_rUV1.y, a_rUV2.x, a_rUV2.y);
-}
-
 void ASpriteShader::Unk7F04B288(const TVector2 *a_pPositions, const TVector2 *a_pUVs, TINT a_iNumVertices)
 {
     TUnk30 oModelView;
@@ -336,19 +337,19 @@ void ASpriteShader::Unk7F04B288(const TVector2 *a_pPositions, const TVector2 *a_
     Unk8003E0B0(1);
 }
 
-void ASpriteShader::Unk7F04B63C(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ)
-{
-    ASpriteMaterial *pOldMaterial = m_pMaterial;
-    SetMaterial(m_pLineMaterial);
-    Unk7F04B8B8(a_fX1, a_fY1, a_fX2, a_fY2, a_fZ);
-    SetMaterial(pOldMaterial);
-}
-
 void ASpriteShader::Unk7F04B5A8(const TVector2 &a_rFrom, const TVector2 &a_rTo, TFLOAT a_fZ)
 {
     ASpriteMaterial *pOldMaterial = m_pMaterial;
     SetMaterial(m_pLineMaterial);
     Unk7F04B8B8(a_rFrom.x, a_rFrom.y, a_rTo.x, a_rTo.y, a_fZ);
+    SetMaterial(pOldMaterial);
+}
+
+void ASpriteShader::Unk7F04B63C(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ)
+{
+    ASpriteMaterial *pOldMaterial = m_pMaterial;
+    SetMaterial(m_pLineMaterial);
+    Unk7F04B8B8(a_fX1, a_fY1, a_fX2, a_fY2, a_fZ);
     SetMaterial(pOldMaterial);
 }
 

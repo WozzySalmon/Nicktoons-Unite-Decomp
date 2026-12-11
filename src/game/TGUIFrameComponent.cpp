@@ -1,6 +1,5 @@
 // Unit 0x7F27C82C-0x7F27DB0C (was game/Unk7F27C82C.cpp): TGUIFrameComponent
 // (include/toshi/TGUIFrameComponent.h), the "3x3 Frame" GUI component.
-
 #include <new>
 
 #include "toshi/TGUIFrameComponent.h"
@@ -10,6 +9,12 @@
 #include "toshi/TGUIStyle.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TStringManager.h"
+
+TClass TGUIFrameComponent::ms_oClass("TGUIFrameComponent", &TGUIComponent::ms_oClass, TGUIFrameComponent::CreateTObject, TGUIFrameComponent::CreateTObjectInPlace,
+                                       TGUIFrameComponent::InitialiseClass, TGUIFrameComponent::DeinitialiseClass, 0x10000,
+                                       sizeof(TGUIFrameComponent), 4);
+
+TGUIComponentInfo TGUIFrameComponent::ms_component_info;
 
 // ---------------------------------------------------------------------------
 // Class registration (OpenBarnyard's TGUI/TGUIFrameComponent.cpp)
@@ -169,29 +174,6 @@ void TGUIFrameComponent::Paint(TGUIDisplayContext *a_pDisplayContext, PPropertyV
     }
 }
 
-void TGUIFrameComponent::CalculateDimensions(PPropertyValue *a_pParameters, Cache *a_pCache) const
-{
-    struct Size {
-        TINT m_iWidth;
-        TINT m_iHeight;
-    } aSizes[Element_NUMOF];
-
-    for (TINT i = 0; i < Element_NUMOF; i++) {
-        m_aElements[i].GetPreferredSize(a_pParameters, aSizes[i].m_iWidth, aSizes[i].m_iHeight);
-    }
-
-    a_pCache->m_uiTopHeight = (TUINT16)TMath::Max(aSizes[Element_TopLeft].m_iHeight, TMath::Max(aSizes[Element_TopRight].m_iHeight, aSizes[Element_Top].m_iHeight));
-    a_pCache->m_uiBottomHeight = (TUINT16)TMath::Max(aSizes[Element_BottomLeft].m_iHeight, TMath::Max(aSizes[Element_BottomRight].m_iHeight, aSizes[Element_Bottom].m_iHeight));
-    a_pCache->m_uiLeftWidth = (TUINT16)TMath::Max(aSizes[Element_TopLeft].m_iWidth, TMath::Max(aSizes[Element_BottomLeft].m_iWidth, aSizes[Element_Left].m_iWidth));
-    a_pCache->m_uiRightWidth = (TUINT16)TMath::Max(aSizes[Element_TopRight].m_iWidth, TMath::Max(aSizes[Element_BottomRight].m_iWidth, aSizes[Element_Right].m_iWidth));
-
-    TINT iMiddleWidth = TMath::Max(aSizes[Element_Top].m_iWidth, TMath::Max(aSizes[Element_Bottom].m_iWidth, aSizes[Element_Middle].m_iWidth)) - m_iMarginLeft - m_iMarginRight;
-    a_pCache->m_uiMiddleWidth = (TUINT16)TMath::Max(0, iMiddleWidth);
-
-    TINT iMiddleHeight = TMath::Max(aSizes[Element_Left].m_iWidth, TMath::Max(aSizes[Element_Right].m_iWidth, aSizes[Element_Middle].m_iWidth)) - m_iMarginTop - m_iMarginBottom;
-    a_pCache->m_uiMiddleHeight = (TUINT16)TMath::Max(0, iMiddleHeight);
-}
-
 void TGUIFrameComponent::CalculateOptimisedSize(PPropertyValue *a_pParameters, TINT &a_rWidth, TINT &a_rHeight) const
 {
     struct Size {
@@ -221,9 +203,25 @@ void TGUIFrameComponent::CalculateOptimisedSize(PPropertyValue *a_pParameters, T
     a_rHeight = aSizes[Element_TopLeft].m_iHeight + aSizes[Element_BottomLeft].m_iHeight + iNumRows * aSizes[Element_Left].m_iHeight;
 }
 
-TClass TGUIFrameComponent::ms_oClass("TGUIFrameComponent", &TGUIComponent::ms_oClass, TGUIFrameComponent::CreateTObject, TGUIFrameComponent::CreateTObjectInPlace,
-                                       TGUIFrameComponent::InitialiseClass, TGUIFrameComponent::DeinitialiseClass, 0x10000,
-                                       sizeof(TGUIFrameComponent), 4);
+void TGUIFrameComponent::CalculateDimensions(PPropertyValue *a_pParameters, Cache *a_pCache) const
+{
+    struct Size {
+        TINT m_iWidth;
+        TINT m_iHeight;
+    } aSizes[Element_NUMOF];
 
-TGUIComponentInfo TGUIFrameComponent::ms_component_info;
+    for (TINT i = 0; i < Element_NUMOF; i++) {
+        m_aElements[i].GetPreferredSize(a_pParameters, aSizes[i].m_iWidth, aSizes[i].m_iHeight);
+    }
 
+    a_pCache->m_uiTopHeight = (TUINT16)TMath::Max(aSizes[Element_TopLeft].m_iHeight, TMath::Max(aSizes[Element_TopRight].m_iHeight, aSizes[Element_Top].m_iHeight));
+    a_pCache->m_uiBottomHeight = (TUINT16)TMath::Max(aSizes[Element_BottomLeft].m_iHeight, TMath::Max(aSizes[Element_BottomRight].m_iHeight, aSizes[Element_Bottom].m_iHeight));
+    a_pCache->m_uiLeftWidth = (TUINT16)TMath::Max(aSizes[Element_TopLeft].m_iWidth, TMath::Max(aSizes[Element_BottomLeft].m_iWidth, aSizes[Element_Left].m_iWidth));
+    a_pCache->m_uiRightWidth = (TUINT16)TMath::Max(aSizes[Element_TopRight].m_iWidth, TMath::Max(aSizes[Element_BottomRight].m_iWidth, aSizes[Element_Right].m_iWidth));
+
+    TINT iMiddleWidth = TMath::Max(aSizes[Element_Top].m_iWidth, TMath::Max(aSizes[Element_Bottom].m_iWidth, aSizes[Element_Middle].m_iWidth)) - m_iMarginLeft - m_iMarginRight;
+    a_pCache->m_uiMiddleWidth = (TUINT16)TMath::Max(0, iMiddleWidth);
+
+    TINT iMiddleHeight = TMath::Max(aSizes[Element_Left].m_iWidth, TMath::Max(aSizes[Element_Right].m_iWidth, aSizes[Element_Middle].m_iWidth)) - m_iMarginTop - m_iMarginBottom;
+    a_pCache->m_uiMiddleHeight = (TUINT16)TMath::Max(0, iMiddleHeight);
+}

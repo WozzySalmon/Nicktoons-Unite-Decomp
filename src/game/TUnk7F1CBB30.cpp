@@ -195,29 +195,6 @@ void TUnk7F1CBB30::Unk02()
 {
 }
 
-void TUnk7F1CBB30::Unk09()
-{
-}
-
-void TUnk7F1CBB30::Unk10()
-{
-}
-
-void TUnk7F1CBB30::Unk7F1CCFDC(TUnk7F1CBB30Entry *a_pEntry)
-{
-    a_pEntry->m_pScreen->m_iUnk08 = 2;
-}
-
-TFLOAT TUnk7F1CBB30::Unk7F1CCFEC()
-{
-    return m_pUnk124->m_fValue;
-}
-
-TFLOAT TUnk7F1CBB30::Unk7F1CCFF8()
-{
-    return m_pUnk128->m_fValue;
-}
-
 TBOOL TUnk7F1CBB30::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     TBOOL bResult = TFALSE;
@@ -361,6 +338,29 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
             ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
                                                       fMusic, 0.0f);
     }
+}
+
+void TUnk7F1CBB30::Unk09()
+{
+}
+
+void TUnk7F1CBB30::Unk10()
+{
+}
+
+void TUnk7F1CBB30::Unk7F1CCFDC(TUnk7F1CBB30Entry *a_pEntry)
+{
+    a_pEntry->m_pScreen->m_iUnk08 = 2;
+}
+
+TFLOAT TUnk7F1CBB30::Unk7F1CCFEC()
+{
+    return m_pUnk124->m_fValue;
+}
+
+TFLOAT TUnk7F1CBB30::Unk7F1CCFF8()
+{
+    return m_pUnk128->m_fValue;
 }
 
 void TUnk7F1CBB30::Unk7F1CD004()

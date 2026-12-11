@@ -167,11 +167,6 @@ void TUnk7F20DA24::Unk11(TUINT32 a_uiColour)
     m_iUnk3C = a_uiColour;
 }
 
-TUINT32 TUnk7F20DA24::Unk12()
-{
-    return Unk12();
-}
-
 void TUnk7F20DA24::Unk13()
 {
     if (m_pUnkB0)
@@ -245,20 +240,6 @@ void TUnk7F20DA24::Unk7F20E028(TFLOAT a_fDeltaTime)
     Unk7F20E14C(m_fUnk8C);
 }
 
-void TUnk7F20DA24::Unk7F20E1F0(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC)
-{
-    m_fUnk9C = a_fA;
-    m_fUnkA8 = a_fB;
-    m_fUnkA4 = a_fC;
-}
-
-void TUnk7F20DA24::Unk7F20E200(TINT a_iUnk)
-{
-    m_iUnk94 = a_iUnk;
-    if (a_iUnk == 0)
-        Unk7F20E10C();
-}
-
 void TUnk7F20DA24::Unk7F20E10C()
 {
     m_iUnk94 = 0;
@@ -288,4 +269,23 @@ void TUnk7F20DA24::Unk7F20E14C(TFLOAT a_fScale)
     oScale.m_aVectors[2].x = 0.0f;
     oScale.m_aVectors[2].y = 0.0f;
     ((T2GUITransform *)pfTransform)->PreMultiply(oScale);
+}
+
+void TUnk7F20DA24::Unk7F20E1F0(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC)
+{
+    m_fUnk9C = a_fA;
+    m_fUnkA8 = a_fB;
+    m_fUnkA4 = a_fC;
+}
+
+void TUnk7F20DA24::Unk7F20E200(TINT a_iUnk)
+{
+    m_iUnk94 = a_iUnk;
+    if (a_iUnk == 0)
+        Unk7F20E10C();
+}
+
+TUINT32 TUnk7F20DA24::Unk12()
+{
+    return Unk12();
 }

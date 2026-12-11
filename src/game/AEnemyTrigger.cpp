@@ -1,6 +1,5 @@
 // Unit 0x7F0C7748-0x7F0C877C (was game/Unk7F0C7748.cpp): AEnemyTrigger
 // (include/game/AEnemyTrigger.h). A world entity that spawns enemy waves.
-
 #include <new>
 #include "game/AEnemyTrigger.h"
 #include "game/TUnk7F16C240.h"
@@ -13,6 +12,7 @@
 #include "toshi/TUtil.h"
 
 extern T2GlobalAllocator lbl_80197624;
+
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 
 static TPString8Static s_strAEnemyTrigger = "";
@@ -51,20 +51,6 @@ AEnemyTrigger::AEnemyTrigger()
     }
     m_szUnk1C0 = 0;
     m_ucUnkB8 |= 0x40;
-}
-
-TUnk7F0C84BC::TUnk7F0C84BC(const TUnk7F0C84BC &a_rOther)
-    : m_iUnk00(a_rOther.m_iUnk00)
-    , m_vUnk10(a_rOther.m_vUnk10)
-    , m_qUnk20(a_rOther.m_qUnk20)
-    , m_ucUnk30(a_rOther.m_ucUnk30)
-    , m_ucUnk31(a_rOther.m_ucUnk31)
-    , m_ucUnk32(a_rOther.m_ucUnk32)
-    , m_strUnk34(a_rOther.m_strUnk34)
-    , m_pUnk38(a_rOther.m_pUnk38)
-    , m_iUnk3C(a_rOther.m_iUnk3C)
-    , m_pUnk40(a_rOther.m_pUnk40)
-{
 }
 
 AEnemyTrigger::~AEnemyTrigger()
@@ -292,4 +278,18 @@ void AEnemyTrigger::Unk7F0C8380()
         if (iCount > 0)
             pManager->Unk7F08186C(i, iCount + 4, 0);
     }
+}
+
+TUnk7F0C84BC::TUnk7F0C84BC(const TUnk7F0C84BC &a_rOther)
+    : m_iUnk00(a_rOther.m_iUnk00)
+    , m_vUnk10(a_rOther.m_vUnk10)
+    , m_qUnk20(a_rOther.m_qUnk20)
+    , m_ucUnk30(a_rOther.m_ucUnk30)
+    , m_ucUnk31(a_rOther.m_ucUnk31)
+    , m_ucUnk32(a_rOther.m_ucUnk32)
+    , m_strUnk34(a_rOther.m_strUnk34)
+    , m_pUnk38(a_rOther.m_pUnk38)
+    , m_iUnk3C(a_rOther.m_iUnk3C)
+    , m_pUnk40(a_rOther.m_pUnk40)
+{
 }

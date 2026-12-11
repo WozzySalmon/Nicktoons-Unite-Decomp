@@ -41,6 +41,29 @@
 
 extern TCHAR lbl_800A5004[];
 
+// The angle where the element is fully open (pi - 0.9, set up when the game
+// starts; defined at the end of the unit).
+extern TFLOAT g_fUnk80197494 __asm__("lbl_80197494");
+
+// The sine (main.dol's maths library).
+TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
+
+// The element's size while it opens or closes: grows with the sine of the
+// angle at 0xE4.
+
+inline void TUnk7F1CF054::Unk7F1CF350Resize()
+{
+    TFLOAT fGrowX = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk80 * 0.9f;
+    TFLOAT fGrowY = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk84 * 0.9f;
+    m_pUnk68->SetDimensions(m_fUnk80 + fGrowX, m_fUnk84 + fGrowY);
+    fGrowX = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk78 * 0.9f;
+    fGrowY = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk7C * 0.9f;
+    m_pUnk50->SetDimensions(m_fUnk78 + fGrowX, m_fUnk7C + fGrowY);
+}
+
+// Built when the game starts (fn_7F1D06AC).
+TFLOAT g_fUnk80197494 __asm__("lbl_80197494") = lbl_801984C8 - 0.9f;
+
 TUnk7F1CF054::TUnk7F1CF054(AWeaponUpgradeState *a_pState)
     : TUnk7F1CEFE4(a_pState), m_iUnk64(13), m_pUnk8C(TNULL), m_fUnkE8(0.0f), m_pUnk50(TNULL),
       m_ppUnk54(TNULL), m_iUnk5C(0), m_iUnk60(0), m_pUnk68(TNULL), m_pUnk6C(TNULL), m_pUnk70(TNULL),
@@ -72,88 +95,6 @@ TUnk7F1CF054::~TUnk7F1CF054()
     delete[] m_ppUnk58;
     m_pUnk50->RemoveFromParent();
     delete m_pUnk50;
-}
-
-void TUnk7F1D0668::Push(TUnkGUIElement *const *a_ppElement)
-{
-    TINT iIndex = ++m_iLast;
-    if (iIndex > 19)
-        return;
-    m_apElements[iIndex] = *a_ppElement;
-}
-
-TINT TUnk7F1D0668::GetCount()
-{
-    return m_iLast + 1;
-}
-
-TUnkGUIElement **TUnk7F1D0668::At(TINT a_iIndex)
-{
-    return &m_apElements[a_iIndex];
-}
-
-// 6 instructions differ: the original sets up the update's constant before
-// the loop counter in each case (lis, then li).
-TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
-{
-    const TFLOAT fDt = 0.01f;
-    if (a_pEvent->m_eEventType == 0 && m_iUnk88 == 2) {
-        switch (a_iCommand) {
-        case 0x10:
-        case 0x22: {
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
-            TINT iCount = 1;
-            do {
-                ASoundManager::ms_pSingleton->Update(fDt);
-            } while (--iCount);
-            m_iUnk60--;
-            if (m_iUnk60 < 0)
-                m_iUnk60 = m_iUnk5C - 1;
-            return TTRUE;
-        }
-        case 0x11:
-        case 0x23: {
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
-            TINT iCount = 1;
-            do {
-                ASoundManager::ms_pSingleton->Update(fDt);
-            } while (--iCount);
-            m_iUnk60++;
-            if (m_iUnk60 >= m_iUnk5C)
-                m_iUnk60 = 0;
-            return TTRUE;
-        }
-        case 0xA: {
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
-            TINT iCount = 1;
-            m_iUnk64 = Unk14(m_iUnk60);
-            do {
-                ASoundManager::ms_pSingleton->Update(fDt);
-            } while (--iCount);
-            return TTRUE;
-        }
-        }
-    }
-    return TFALSE;
-}
-
-// The angle where the element is fully open (pi - 0.9, set up when the game
-// starts; defined at the end of the unit).
-extern TFLOAT g_fUnk80197494 __asm__("lbl_80197494");
-// The sine (main.dol's maths library).
-TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
-
-// The element's size while it opens or closes: grows with the sine of the
-// angle at 0xE4.
-
-inline void TUnk7F1CF054::Unk7F1CF350Resize()
-{
-    TFLOAT fGrowX = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk80 * 0.9f;
-    TFLOAT fGrowY = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk84 * 0.9f;
-    m_pUnk68->SetDimensions(m_fUnk80 + fGrowX, m_fUnk84 + fGrowY);
-    fGrowX = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk78 * 0.9f;
-    fGrowY = (Unk7F312518(m_fUnkE4) - 0.9f) * m_fUnk7C * 0.9f;
-    m_pUnk50->SetDimensions(m_fUnk78 + fGrowX, m_fUnk7C + fGrowY);
 }
 
 void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
@@ -207,6 +148,51 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     TUnkGUIElement::Tick(a_fDeltaTime);
+}
+
+// 6 instructions differ: the original sets up the update's constant before
+// the loop counter in each case (lis, then li).
+TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    const TFLOAT fDt = 0.01f;
+    if (a_pEvent->m_eEventType == 0 && m_iUnk88 == 2) {
+        switch (a_iCommand) {
+        case 0x10:
+        case 0x22: {
+            ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+            TINT iCount = 1;
+            do {
+                ASoundManager::ms_pSingleton->Update(fDt);
+            } while (--iCount);
+            m_iUnk60--;
+            if (m_iUnk60 < 0)
+                m_iUnk60 = m_iUnk5C - 1;
+            return TTRUE;
+        }
+        case 0x11:
+        case 0x23: {
+            ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+            TINT iCount = 1;
+            do {
+                ASoundManager::ms_pSingleton->Update(fDt);
+            } while (--iCount);
+            m_iUnk60++;
+            if (m_iUnk60 >= m_iUnk5C)
+                m_iUnk60 = 0;
+            return TTRUE;
+        }
+        case 0xA: {
+            ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
+            TINT iCount = 1;
+            m_iUnk64 = Unk14(m_iUnk60);
+            do {
+                ASoundManager::ms_pSingleton->Update(fDt);
+            } while (--iCount);
+            return TTRUE;
+        }
+        }
+    }
+    return TFALSE;
 }
 
 void TUnk7F1CF054::Unk7F1CF844()
@@ -362,22 +348,6 @@ void TUnk7F1D06E4::Unk12()
     TUnk7F1CF054::Unk12();
 }
 
-TINT TUnk7F1D06E4::Unk14(TINT a_iIndex)
-{
-    switch (a_iIndex) {
-    case 0:
-        return 2;
-    case 1:
-        return 5;
-    case 2:
-        return 3;
-    case 3:
-        return 4;
-    default:
-        return 13;
-    }
-}
-
 void TUnk7F1D0704::Unk12()
 {
     static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
@@ -417,6 +387,22 @@ void TUnk7F1D0704::Unk12()
     TUnk7F1CF054::Unk12();
 }
 
+TINT TUnk7F1D06E4::Unk14(TINT a_iIndex)
+{
+    switch (a_iIndex) {
+    case 0:
+        return 2;
+    case 1:
+        return 5;
+    case 2:
+        return 3;
+    case 3:
+        return 4;
+    default:
+        return 13;
+    }
+}
+
 TINT TUnk7F1D0704::Unk14(TINT a_iIndex)
 {
     switch (a_iIndex) {
@@ -433,10 +419,25 @@ TINT TUnk7F1D0704::Unk14(TINT a_iIndex)
     }
 }
 
+void TUnk7F1D0668::Push(TUnkGUIElement *const *a_ppElement)
+{
+    TINT iIndex = ++m_iLast;
+    if (iIndex > 19)
+        return;
+    m_apElements[iIndex] = *a_ppElement;
+}
+
+TINT TUnk7F1D0668::GetCount()
+{
+    return m_iLast + 1;
+}
+
+TUnkGUIElement **TUnk7F1D0668::At(TINT a_iIndex)
+{
+    return &m_apElements[a_iIndex];
+}
+
 TINT TUnk7F1CF054::Unk13()
 {
     return m_iUnk64;
 }
-
-// Built when the game starts (fn_7F1D06AC).
-TFLOAT g_fUnk80197494 __asm__("lbl_80197494") = lbl_801984C8 - 0.9f;

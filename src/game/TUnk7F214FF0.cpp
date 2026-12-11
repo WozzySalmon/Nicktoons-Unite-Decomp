@@ -58,59 +58,7 @@
 
 TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
-// ---- TUnk7F214FF0: the menu's text box ----
-
-TUnk7F214FF0::TUnk7F214FF0()
-    : m_pFont(TNULL)
-{
-    m_fUnkD0 = 0.0f;
-    m_fUnkE0 = 0.5f;
-    m_fUnkE4 = 0.75f;
-    m_iUnkCC = 0;
-    m_pwszCopy = TNULL;
-    m_iUnkD8 = 0;
-    m_iUnkE8 = 0;
-}
-
-TUnk7F214FF0::~TUnk7F214FF0()
-{
-    m_pFrame->RemoveFromParent();
-    if (m_pFrame)
-        delete m_pFrame;
-    for (TINT i = 0; i < 2; i++) {
-        m_apKnob[i]->RemoveFromParent();
-        if (m_apKnob[i])
-            delete m_apKnob[i];
-    }
-    TFree(m_pwszCopy);
-}
-
-void TUnk7F214FF0::SetEnabled(TBOOL a_bEnabled)
-{
-    m_bEnabled = a_bEnabled;
-    if (m_iUnkD8 == 0)
-        m_oText.m_iUnk3C = (a_bEnabled != 0 ? 0xFF0000 : 0x7F0000) | 0xFF;
-}
-
-void TUnk7F214FF0::Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed)
-{
-    m_oText.m_iUnk3C = a_uiColour;
-    m_iUnkD8 = a_iFixed;
-    m_bEnabled = a_iFixed ^ 1;
-}
-
-TINT TUnk7F214FF0::Unk16()
-{
-    return 1;
-}
-
 void Unk7F2156A0(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
-
-void Unk7F2156A0(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
-{
-    *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
-    *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
-}
 
 void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fMargin,
                            TFLOAT a_fScale, TFLOAT a_fScaleSelected)
@@ -160,6 +108,33 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOA
     m_pFrame->SetDimensions(m_fUnkDC, fHeight);
 }
 
+// ---- TUnk7F214FF0: the menu's text box ----
+
+TUnk7F214FF0::TUnk7F214FF0()
+    : m_pFont(TNULL)
+{
+    m_fUnkD0 = 0.0f;
+    m_fUnkE0 = 0.5f;
+    m_fUnkE4 = 0.75f;
+    m_iUnkCC = 0;
+    m_pwszCopy = TNULL;
+    m_iUnkD8 = 0;
+    m_iUnkE8 = 0;
+}
+
+TUnk7F214FF0::~TUnk7F214FF0()
+{
+    m_pFrame->RemoveFromParent();
+    if (m_pFrame)
+        delete m_pFrame;
+    for (TINT i = 0; i < 2; i++) {
+        m_apKnob[i]->RemoveFromParent();
+        if (m_apKnob[i])
+            delete m_apKnob[i];
+    }
+    TFree(m_pwszCopy);
+}
+
 void TUnk7F214FF0::Unk11()
 {
     TUnk7F2AE940 *pText = &m_oText;
@@ -206,6 +181,20 @@ void TUnk7F214FF0::Unk12()
     m_iUnkCC = 0;
 }
 
+void TUnk7F214FF0::SetEnabled(TBOOL a_bEnabled)
+{
+    m_bEnabled = a_bEnabled;
+    if (m_iUnkD8 == 0)
+        m_oText.m_iUnk3C = (a_bEnabled != 0 ? 0xFF0000 : 0x7F0000) | 0xFF;
+}
+
+void TUnk7F214FF0::Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed)
+{
+    m_oText.m_iUnk3C = a_uiColour;
+    m_iUnkD8 = a_iFixed;
+    m_bEnabled = a_iFixed ^ 1;
+}
+
 void TUnk7F214FF0::Render()
 {
     TUnkGUIElement::Render();
@@ -213,6 +202,22 @@ void TUnk7F214FF0::Render()
         m_oText.Unk7F2AEAB8((void *)Unk7F2156A0);
     else
         m_oText.Unk7F2AEAB8(TNULL);
+}
+
+void Unk7F2156A0(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
+{
+    *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
+    *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
+}
+
+TFLOAT TUnk7F214FF0::Unk17()
+{
+    return m_iUnkE8 != 0 ? m_fUnkD0 : Unk7F2AD200(m_pFont) + m_fUnkD0;
+}
+
+TFLOAT TUnk7F214FF0::Unk18()
+{
+    return m_iUnkE8 != 0 ? m_fUnkD0 : Unk7F2AD200(m_pFont) + m_fUnkD0;
 }
 
 void TUnk7F214FF0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
@@ -225,16 +230,6 @@ void TUnk7F214FF0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     m_apKnob[0]->GetDimensions(fKnobWidth, fKnobHeight);
     TFLOAT fMinWidth = fKnobWidth * 0.5f + fFrameWidth;
     a_rfWidth = TMath::Max(a_rfWidth, fMinWidth);
-}
-
-TFLOAT TUnk7F214FF0::Unk17()
-{
-    return m_iUnkE8 != 0 ? m_fUnkD0 : Unk7F2AD200(m_pFont) + m_fUnkD0;
-}
-
-TFLOAT TUnk7F214FF0::Unk18()
-{
-    return m_iUnkE8 != 0 ? m_fUnkD0 : Unk7F2AD200(m_pFont) + m_fUnkD0;
 }
 
 void TUnk7F214FF0::Unk19(TFLOAT a_fWidth)
@@ -250,4 +245,9 @@ void TUnk7F214FF0::Unk13(TFLOAT a_fUnk)
 {
     TUnk7F038B90::Unk13(a_fUnk);
     m_pFrame->Unk13(a_fUnk);
+}
+
+TINT TUnk7F214FF0::Unk16()
+{
+    return 1;
 }

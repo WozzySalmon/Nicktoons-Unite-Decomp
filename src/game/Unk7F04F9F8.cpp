@@ -1,6 +1,5 @@
 // Unit 0x7F04F9F8-0x7F0511F0 (was game/Unk7F04F9F8.cpp): the GameCube HAL
 // effects shader, its material and its mesh (include/game/AFXShaderHAL.h).
-
 #include <new>
 // Nothing here uses it, but the original's .rodata has its strings after
 // "bad_alloc", so the file includes it or a header that does.
@@ -24,11 +23,15 @@
 #include "game/AApplication.h"
 
 extern TMatrix44 s_aUnk800EF800;
+
 extern TUnk30 s_aUnk800EF8D0[0x500];
+
 extern TUnk30 s_aUnk800FE8D0[0x500];
 
 extern TINT lbl_80195820 __asm__("lbl_80195820");
+
 extern TUINT8 lbl_80195858[] __asm__("lbl_80195858");
+
 extern TFLOAT lbl_80195824 __asm__("lbl_80195824");
 
 static struct SUnk800EF800Init {
@@ -39,7 +42,9 @@ static struct SUnk800EF800Init {
 } s_Unk800EF800Init;
 
 TDEFINE_CLASS(AFXShaderHAL, AFXShader, 0x10000, 16);
+
 TDEFINE_CLASS(AFXMaterialHAL, AFXMaterial, 0x10000, 4);
+
 TDEFINE_CLASS(AFXMeshHAL, AFXMesh, 0x10000, 4);
 
 AFXShaderHAL::AFXShaderHAL()
@@ -330,11 +335,6 @@ void AFXMaterialHAL::PostRender()
 {
 }
 
-AFXMeshHAL::AFXMeshHAL()
-{
-    m_pUnk20 = TNULL;
-}
-
 void Unk7F050810(TUnk7F050818 *p)
 {
     for (TINT i = 0; i <= 9 && p->m_aUnkC[i] != 0xFF; i++) {
@@ -343,6 +343,11 @@ void Unk7F050810(TUnk7F050818 *p)
         Unk8003E508(&s_aUnk800FE8D0[b], i * 3);
     }
     Unk8003E2D0(p->m_iUnk0, p->m_iUnk4);
+}
+
+AFXMeshHAL::AFXMeshHAL()
+{
+    m_pUnk20 = TNULL;
 }
 
 TBOOL AFXMeshHAL::Render()
@@ -466,4 +471,3 @@ void AFXMeshHAL::OnDestroy()
 {
     AFXMesh::OnDestroy();
 }
-

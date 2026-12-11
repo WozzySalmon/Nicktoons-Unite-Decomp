@@ -62,6 +62,182 @@
 // TTRUE when it is there. Compares two colours.
 extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
 
+// The camera HUD element at a player's 0x310 (class in game/ACamera.h, which
+// this unit cannot include): its energy and second bars.
+TINT Unk7F01D5C8(TINT a_pHud) __asm__("Unk7F01D5C8__12TUnk7F01D234");
+
+// The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
+// this unit cannot include): flashes it.
+void Unk7F01D4EC(TINT a_pHud) __asm__("Unk7F01D4EC__12TUnk7F01D234");
+
+void Unk7F01D518(TINT a_pHud, TINT a_iFlag) __asm__("Unk7F01D518__12TUnk7F01D234i");
+
+TINT Unk7F01D5D4(TINT a_pHud) __asm__("Unk7F01D5D4__12TUnk7F01D234");
+
+// AFlyThroughState's class (its header defines classes this unit has too).
+extern TClass g_oFlyThroughStateClass __asm__("_16AFlyThroughState.ms_oClass");
+
+// ---- TUnk80195DE0: the in-game HUD's manager ----
+
+TUnk80195DE0::TUnk80195DE0()
+    : m_oUnk04(10, 0), m_oUnk14(10, 0)
+{
+    m_aiUnk30[0] = 0;
+    m_aiUnk30[1] = 0;
+    m_aiUnk30[2] = 0;
+    m_aiUnk30[3] = 0;
+    m_fUnk2C = 0.0f;
+    m_pUnk24 = TNULL;
+    m_pUnk28 = TNULL;
+
+    TUnkGUIElement *pRoot = AGUISystem::GetSingleton()->m_pRootElement;
+    TFLOAT fWidth, fHeight;
+    pRoot->GetDimensions(fWidth, fHeight);
+
+    m_pUnk24 = new TUnkGUIElement();
+    m_pUnk24->SetDimensions(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk13C, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk140);
+    m_pUnk24->SetAttachment(6, 6);
+    m_pUnk24->m_uiUnk44 = 1;
+    pRoot->AddChildTail(m_pUnk24);
+
+    m_pUnk28 = new TUnkGUIElement();
+    m_pUnk28->SetDimensions(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk21C, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk220);
+    m_pUnk28->SetAttachment(2, 2);
+    m_pUnk28->m_uiUnk44 = 1;
+    pRoot->AddChildTail(m_pUnk28);
+
+    Unk7F205DE8();
+    Unk7F208C7C();
+    Unk7F20A01C(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk138);
+    Unk7F20A088(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk144, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk148);
+}
+
+TUnk80195DE0::~TUnk80195DE0()
+{
+    m_oUnk04.FreeData();
+    m_oUnk14.FreeData();
+    if (m_pUnk24) {
+        m_pUnk24->RemoveFromParent();
+        if (m_pUnk24)
+            delete m_pUnk24;
+        m_pUnk24 = TNULL;
+    }
+    if (m_pUnk28) {
+        m_pUnk28->RemoveFromParent();
+        if (m_pUnk28)
+            delete m_pUnk28;
+        m_pUnk28 = TNULL;
+    }
+}
+
+// Fills the table of the power-up icons' texture section names.
+void TUnk80195DE0::Unk7F205DE8()
+{
+    m_oUnk04.Insert(TUnk80195DE0Icon(0, "GhostPunch"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(1, "OverShadow"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(2, "GhostThingy"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(3, "GhostWail"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(4, "BubbleBomb"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(5, "Soak"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(6, "DoodleBob"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(7, "KarateIcon"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(8, "VortexBlower"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(9, "ShrinkAScope"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(10, "FlareGun"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(11, "Helmet"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(12, "PocketPoofer"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(13, "Remedy"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(14, "CleftBoyWonder"));
+    m_oUnk04.Insert(TUnk80195DE0Icon(15, "FreezeRay"));
+}
+
+// Fills the table of the characters' names and their "bad" variants.
+void TUnk80195DE0::Unk7F208C7C()
+{
+    m_oUnk14.Insert(TUnk80195DE0Icon2(0, TUnk80195DE0Names("Jimmy", "JimmyBad")));
+    m_oUnk14.Insert(TUnk80195DE0Icon2(1, TUnk80195DE0Names("Timmy", "TimmyBad")));
+    m_oUnk14.Insert(TUnk80195DE0Icon2(3, TUnk80195DE0Names("Danny", "DannyBad")));
+    m_oUnk14.Insert(TUnk80195DE0Icon2(2, TUnk80195DE0Names("Bob", "BobBad")));
+}
+
+// The three lookups are 7 instructions too long: the original copies the
+// iterators differently (see docs/unit_notes.md).
+TUnk7F2AECAC *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
+{
+    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator itEnd = m_oUnk04.End();
+    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator it = m_oUnk04.Find(TUnk80195DE0Icon(a_iKey));
+    if (it.Index() != itEnd.Index())
+        return T2GUITextureSectionManager::GetTextureSection(it->m_szName);
+    return TNULL;
+}
+
+TUnk7F2AECAC *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
+{
+    TUnk80195DE0Icon2 oKey;
+    oKey.m_iKey = a_iKey;
+    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
+    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.Find(oKey);
+    if (it.Index() != itEnd.Index())
+        return T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName);
+    return TNULL;
+}
+
+TUnk7F2AECAC *TUnk80195DE0::Unk7F209C0C(TINT a_iKey)
+{
+    TUnk80195DE0Icon2 oKey;
+    oKey.m_iKey = a_iKey;
+    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
+    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.Find(oKey);
+    if (it.Index() != itEnd.Index())
+        return T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName2);
+    return TNULL;
+}
+
+// ---- TUnk7F21171C: a menu entry with a text ----
+
+// The colour's parts, 0 to 1 (each divided by the int 255, converted at run
+// time).
+void TUnkGUIElement::GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA)
+{
+    TUINT32 uiColour = m_iUnk3C;
+    TINT iMax = 0xFF;
+    *a_pfR = (TFLOAT)(TINT)(uiColour >> 24) / (TFLOAT)iMax;
+    *a_pfG = (TFLOAT)(TINT)((uiColour >> 16) & 0xFF) / (TFLOAT)iMax;
+    *a_pfB = (TFLOAT)(TINT)((uiColour >> 8) & 0xFF) / (TFLOAT)iMax;
+    *a_pfA = (TFLOAT)(TINT)(uiColour & 0xFF) / (TFLOAT)iMax;
+}
+
+void TUnkGUIElement::SetAlpha(TFLOAT a_fAlpha)
+{
+    TFLOAT fR, fG, fB, fA;
+    GetColour(&fR, &fG, &fB, &fA);
+    m_iUnk3C = Unk7F211480Colour(fR, fG, fB, a_fAlpha);
+}
+
+TFLOAT TUnkGUIElement::GetAlpha()
+{
+    TFLOAT fR, fG, fB, fA;
+    GetColour(&fR, &fG, &fB, &fA);
+    return fA;
+}
+
+void TUnkGUIElement::SetRGB(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
+{
+    TFLOAT fR, fG, fB, fA;
+    GetColour(&fR, &fG, &fB, &fA);
+    m_iUnk3C = Unk7F211480Colour(a_fR, a_fG, a_fB, fA);
+}
+
+void TUnk80195DE0::Unk7F20A01C(TFLOAT a_fScale)
+{
+    m_pUnk24->m_oTransform.Scale(a_fScale, a_fScale);
+}
+
+void TUnk80195DE0::Unk7F20A088(TFLOAT a_fX, TFLOAT a_fY)
+{
+    m_pUnk24->m_oTransform.SetTranslation(a_fX, a_fY);
+}
+
 // Moves a colour's parts towards a target's by a_fStep (alpha too when
 // a_iAlpha is 1) into *a_puiOut; TTRUE once it is the target.
 TINT Unk7F20A09C(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT a_iAlpha, TFLOAT a_fStep)
@@ -172,18 +348,6 @@ const TWCHAR *Unk7F20A504(TINT a_iPlayer)
     return wszText;
 }
 
-// The camera HUD element at a player's 0x310 (class in game/ACamera.h, which
-// this unit cannot include): its energy and second bars.
-TINT Unk7F01D5C8(TINT a_pHud) __asm__("Unk7F01D5C8__12TUnk7F01D234");
-
-// The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
-// this unit cannot include): flashes it.
-void Unk7F01D4EC(TINT a_pHud) __asm__("Unk7F01D4EC__12TUnk7F01D234");
-
-void Unk7F01D518(TINT a_pHud, TINT a_iFlag) __asm__("Unk7F01D518__12TUnk7F01D234i");
-
-TINT Unk7F01D5D4(TINT a_pHud) __asm__("Unk7F01D5D4__12TUnk7F01D234");
-
 // Starts or stops each player's energy bar flashing (below huddata block 0's
 // 0x218 share of the maximum, or dead), and every 0x224 seconds flashes the
 // bars that are on.
@@ -234,9 +398,6 @@ void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-// AFlyThroughState's class (its header defines classes this unit has too).
-extern TClass g_oFlyThroughStateClass __asm__("_16AFlyThroughState.ms_oClass");
-
 // TTRUE while a fly-through plays (the pushed state, else the current one).
 TBOOL TUnk80195DE0::Unk7F20A7EC()
 {
@@ -248,165 +409,4 @@ TBOOL TUnk80195DE0::Unk7F20A7EC()
         return TTRUE;
     }
     return TFALSE;
-}
-
-// The three lookups are 7 instructions too long: the original copies the
-// iterators differently (see docs/unit_notes.md).
-TUnk7F2AECAC *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
-{
-    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator itEnd = m_oUnk04.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator it = m_oUnk04.Find(TUnk80195DE0Icon(a_iKey));
-    if (it.Index() != itEnd.Index())
-        return T2GUITextureSectionManager::GetTextureSection(it->m_szName);
-    return TNULL;
-}
-
-TUnk7F2AECAC *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
-{
-    TUnk80195DE0Icon2 oKey;
-    oKey.m_iKey = a_iKey;
-    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.Find(oKey);
-    if (it.Index() != itEnd.Index())
-        return T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName);
-    return TNULL;
-}
-
-TUnk7F2AECAC *TUnk80195DE0::Unk7F209C0C(TINT a_iKey)
-{
-    TUnk80195DE0Icon2 oKey;
-    oKey.m_iKey = a_iKey;
-    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.Find(oKey);
-    if (it.Index() != itEnd.Index())
-        return T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName2);
-    return TNULL;
-}
-
-void TUnk80195DE0::Unk7F20A01C(TFLOAT a_fScale)
-{
-    m_pUnk24->m_oTransform.Scale(a_fScale, a_fScale);
-}
-
-void TUnk80195DE0::Unk7F20A088(TFLOAT a_fX, TFLOAT a_fY)
-{
-    m_pUnk24->m_oTransform.SetTranslation(a_fX, a_fY);
-}
-
-// ---- TUnk80195DE0: the in-game HUD's manager ----
-
-TUnk80195DE0::TUnk80195DE0()
-    : m_oUnk04(10, 0), m_oUnk14(10, 0)
-{
-    m_aiUnk30[0] = 0;
-    m_aiUnk30[1] = 0;
-    m_aiUnk30[2] = 0;
-    m_aiUnk30[3] = 0;
-    m_fUnk2C = 0.0f;
-    m_pUnk24 = TNULL;
-    m_pUnk28 = TNULL;
-
-    TUnkGUIElement *pRoot = AGUISystem::GetSingleton()->m_pRootElement;
-    TFLOAT fWidth, fHeight;
-    pRoot->GetDimensions(fWidth, fHeight);
-
-    m_pUnk24 = new TUnkGUIElement();
-    m_pUnk24->SetDimensions(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk13C, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk140);
-    m_pUnk24->SetAttachment(6, 6);
-    m_pUnk24->m_uiUnk44 = 1;
-    pRoot->AddChildTail(m_pUnk24);
-
-    m_pUnk28 = new TUnkGUIElement();
-    m_pUnk28->SetDimensions(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk21C, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk220);
-    m_pUnk28->SetAttachment(2, 2);
-    m_pUnk28->m_uiUnk44 = 1;
-    pRoot->AddChildTail(m_pUnk28);
-
-    Unk7F205DE8();
-    Unk7F208C7C();
-    Unk7F20A01C(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk138);
-    Unk7F20A088(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk144, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk148);
-}
-
-// Fills the table of the power-up icons' texture section names.
-void TUnk80195DE0::Unk7F205DE8()
-{
-    m_oUnk04.Insert(TUnk80195DE0Icon(0, "GhostPunch"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(1, "OverShadow"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(2, "GhostThingy"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(3, "GhostWail"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(4, "BubbleBomb"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(5, "Soak"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(6, "DoodleBob"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(7, "KarateIcon"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(8, "VortexBlower"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(9, "ShrinkAScope"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(10, "FlareGun"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(11, "Helmet"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(12, "PocketPoofer"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(13, "Remedy"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(14, "CleftBoyWonder"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(15, "FreezeRay"));
-}
-
-// Fills the table of the characters' names and their "bad" variants.
-void TUnk80195DE0::Unk7F208C7C()
-{
-    m_oUnk14.Insert(TUnk80195DE0Icon2(0, TUnk80195DE0Names("Jimmy", "JimmyBad")));
-    m_oUnk14.Insert(TUnk80195DE0Icon2(1, TUnk80195DE0Names("Timmy", "TimmyBad")));
-    m_oUnk14.Insert(TUnk80195DE0Icon2(3, TUnk80195DE0Names("Danny", "DannyBad")));
-    m_oUnk14.Insert(TUnk80195DE0Icon2(2, TUnk80195DE0Names("Bob", "BobBad")));
-}
-
-TUnk80195DE0::~TUnk80195DE0()
-{
-    m_oUnk04.FreeData();
-    m_oUnk14.FreeData();
-    if (m_pUnk24) {
-        m_pUnk24->RemoveFromParent();
-        if (m_pUnk24)
-            delete m_pUnk24;
-        m_pUnk24 = TNULL;
-    }
-    if (m_pUnk28) {
-        m_pUnk28->RemoveFromParent();
-        if (m_pUnk28)
-            delete m_pUnk28;
-        m_pUnk28 = TNULL;
-    }
-}
-
-// ---- TUnk7F21171C: a menu entry with a text ----
-
-// The colour's parts, 0 to 1 (each divided by the int 255, converted at run
-// time).
-void TUnkGUIElement::GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA)
-{
-    TUINT32 uiColour = m_iUnk3C;
-    TINT iMax = 0xFF;
-    *a_pfR = (TFLOAT)(TINT)(uiColour >> 24) / (TFLOAT)iMax;
-    *a_pfG = (TFLOAT)(TINT)((uiColour >> 16) & 0xFF) / (TFLOAT)iMax;
-    *a_pfB = (TFLOAT)(TINT)((uiColour >> 8) & 0xFF) / (TFLOAT)iMax;
-    *a_pfA = (TFLOAT)(TINT)(uiColour & 0xFF) / (TFLOAT)iMax;
-}
-
-void TUnkGUIElement::SetAlpha(TFLOAT a_fAlpha)
-{
-    TFLOAT fR, fG, fB, fA;
-    GetColour(&fR, &fG, &fB, &fA);
-    m_iUnk3C = Unk7F211480Colour(fR, fG, fB, a_fAlpha);
-}
-
-TFLOAT TUnkGUIElement::GetAlpha()
-{
-    TFLOAT fR, fG, fB, fA;
-    GetColour(&fR, &fG, &fB, &fA);
-    return fA;
-}
-
-void TUnkGUIElement::SetRGB(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
-{
-    TFLOAT fR, fG, fB, fA;
-    GetColour(&fR, &fG, &fB, &fA);
-    m_iUnk3C = Unk7F211480Colour(a_fR, a_fG, a_fB, fA);
 }

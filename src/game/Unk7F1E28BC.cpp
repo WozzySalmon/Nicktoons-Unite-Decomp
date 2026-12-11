@@ -12,13 +12,6 @@
 
 extern TPString8 lbl_8019711C __asm__("lbl_8019711C");
 
-TUnk7F1E30B4::TUnk7F1E30B4()
-{
-    TString8 oName1("fx_shrinkray", 0);
-    TString8 oName2("fx_shrinkrayadd", 0);
-    m_oBeam.Unk7F1DEA7C(oName1, oName2, lbl_8019711C, 1.0f, 2.5f, 0.5f);
-}
-
 TUnk7F1E28BC::TUnk7F1E28BC()
 {
     m_iState = 0;
@@ -177,4 +170,11 @@ TVector4 TUnk7F1E28BC::Unk7F1E3000(TINT a_iBeam)
     TVector4 vPosition = pEntity->m_vTranslation;
     vPosition.y -= pEntity->Unk7F084640()->y * 0.5f;
     return vPosition;
+}
+
+TUnk7F1E30B4::TUnk7F1E30B4()
+{
+    TString8 oName1("fx_shrinkray", 0);
+    TString8 oName2("fx_shrinkrayadd", 0);
+    m_oBeam.Unk7F1DEA7C(oName1, oName2, lbl_8019711C, 1.0f, 2.5f, 0.5f);
 }

@@ -1,6 +1,5 @@
 // Unit 0x7F1339CC-0x7F134934 (was game/Unk7F1339CC.cpp): APropPrism
 // (include/game/APropPrism.h).
-
 #include <new>
 // Nothing here uses it, but the original's .rodata has its
 // "[ERROR] %s is to long..." after "bad_alloc", so the file includes it or a
@@ -192,11 +191,6 @@ void APropPrism::Unk7F083C50()
     }
 }
 
-TINT APropPrism::Unk7F084614()
-{
-    return 1;
-}
-
 void APropPrism::Unk7F134740()
 {
     m_iUnk170 = 1;
@@ -208,6 +202,11 @@ void APropPrism::Unk7F134740()
         m_refUnk13C->Unk7F05C010(1);
     m_fUnk80 = 54.1061630f;
     m_fUnk144 = 0.0f;
+}
+
+TINT APropPrism::Unk7F084614()
+{
+    return 1;
 }
 
 void APropPrism::Unk7F1347CC(TINT a_iUnk)

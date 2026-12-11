@@ -1,6 +1,5 @@
 // Unit 0x7F1771B4-0x7F17845C (was game/Unk7F1771B4.cpp): AProjectileAirBlast
 // (include/game/AProjectileAirBlast.h).
-
 #include <new>
 // The original's .rodata has TTextureFactory's strings after "bad_alloc",
 // before this unit's strings and floats.
@@ -17,15 +16,18 @@
 
 // Pooled names filled in by a TPString8Initialiser table.
 extern TPString8 lbl_801970C4;
+
 extern TPString8 lbl_80196E60;
+
 extern TPString8 lbl_80196E30;
+
 extern TPString8 lbl_80196E34;
 
 extern T2GlobalAllocator lbl_80197624;
+
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 
 static TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
-
 
 TDEFINE_CLASS(AProjectileAirBlast, AProjectile, 0x10000, 16);
 
@@ -76,18 +78,6 @@ AProjectileAirBlast::~AProjectileAirBlast()
     }
     if (m_pUnk44)
         delete m_pUnk44;
-}
-
-void AProjectileAirBlast::Unk7F1781D8()
-{
-    ANamedAnimationSet *pSet = m_pUnk40->m_oUnk18.GetNamedAnimationSet();
-
-    m_pUnk44 = new TUnk7F022F6C(&lbl_80197624);
-
-    TUnk7F023748 oVec;
-    oVec.m_iUnk10 = 0;
-    m_pUnk44->Unk7F02322C(&lbl_80196E60, m_pUnk40->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pUnk44);
 }
 
 void AProjectileAirBlast::Unk7F1776BC(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const TMatrix44 &a_rcTransform)
@@ -217,4 +207,16 @@ void AProjectileAirBlast::Unk07()
 {
     m_pUnk40->KillAllAnimations();
     Unk06();
+}
+
+void AProjectileAirBlast::Unk7F1781D8()
+{
+    ANamedAnimationSet *pSet = m_pUnk40->m_oUnk18.GetNamedAnimationSet();
+
+    m_pUnk44 = new TUnk7F022F6C(&lbl_80197624);
+
+    TUnk7F023748 oVec;
+    oVec.m_iUnk10 = 0;
+    m_pUnk44->Unk7F02322C(&lbl_80196E60, m_pUnk40->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->Unk7F023B34(m_pUnk44);
 }

@@ -1,6 +1,5 @@
 // Unit 0x7F26245C-0x7F2631C8 (was game/Unk7F26245C.cpp): Toshi's GUI input
 // context, with the font text-layout functions emitted in the same object.
-
 #include <new>
 
 #include "toshi/TGUIManager.h"
@@ -15,6 +14,28 @@
 #include "toshi/TUnk7F26245C.h"
 
 TDEFINE_CLASS_NORUNTIME(TGUIInputContext, TObject, 0x10000, 1);
+
+static inline void AddLineSegment(TGUIFormattedText *a_pText, TPString16Pool *a_pPool,
+                                  const TString16 &a_rString, TINT a_iFirst, TINT a_iCount,
+                                  TINT a_iWidth, TINT a_iHeight, const TGUIColour &a_rcColour,
+                                  const TGUIFont *a_pFont, TGUIAlignment a_eAlignment)
+{
+    TGUIFormattedText::Segment *pSegment = (TGUIFormattedText::Segment *)TMalloc(0x20, TNULL, TNULL, -1);
+    TString16 strMid = a_rString.Mid(a_iFirst, a_iCount);
+    TPString16 strText = TPString16::Create(a_pPool, strMid);
+    pSegment->m_uiWidth = (TUINT16)a_iWidth;
+    pSegment->m_uiHeight = (TUINT16)a_iHeight;
+    pSegment->m_pNext = pSegment;
+    pSegment->m_pPrev = pSegment;
+    pSegment->m_pList = TNULL;
+    pSegment->m_oColour = a_rcColour;
+    pSegment->m_pFont = a_pFont;
+    TRef<TPooledString16> oText(strText.m_pPtr);
+    pSegment->m_strText.m_pPtr = (TPooledString16 *)oText;
+    pSegment->m_pList = (TNodeList<TGUIFormattedText::Segment> *)a_pText;
+    pSegment->m_eAlignment = a_eAlignment;
+    a_pText->InsertTail(pSegment);
+}
 
 // ---- Functions of the 0x14-byte listener object (FMOD) ----
 
@@ -38,55 +59,9 @@ TINT TUnk7F26245C::Unk7F26251C() { return 0; }
 
 TINT TUnk7F26245C::Unk7F262524() { return 0; }
 
-TUnk7F263134::~TUnk7F263134() {}
-
 // ---- TGUIInputContext ----
 
 void *TGUIInputContext::Unk7F26252C() { return &m_oCommands.m_oRoot.m_pNext; }
-
-TGUIInputContext::TGUIInputContext() : m_aInputMappings(10, 0) {}
-
-TGUIInputContext::~TGUIInputContext() {}
-
-void TGUIInputContext::SetScreen(TGUIScreen *a_pScreen) { m_pScreen = a_pScreen; }
-
-void TGUIInputContext::UpdateStatusDisplay()
-{
-    if (!m_pScreen)
-        return;
-
-    TGUIWidget *pWidget = m_pScreen->m_pFocusedWidget;
-    if (!pWidget)
-        return;
-
-    TGUIActionMap &rActionMap = TGUIManager::GetSingleton()->m_oActionMap;
-    TGUIWidgetInfo *pInfo = (TGUIWidgetInfo *)pWidget->GetWidgetInfo();
-    TUINT uiActions = pInfo->m_uiActions;
-
-    TNodeList<ContextCommandInfo>::Iterator it = m_oCommands.Begin();
-    TNodeList<ContextCommandInfo>::Iterator itEnd = m_oCommands.End();
-    for (; it != itEnd; it++) {
-        ContextCommandInfo *pCommand = it;
-        TINT iCommandActions = rActionMap.FindMapping(pCommand->m_iCommand);
-        if (uiActions & iCommandActions)
-            SetContextCommand(*pCommand, 0, rActionMap.GetActionLabel(uiActions & iCommandActions));
-
-        TGUIWidgetAction *pAction = m_pScreen->m_pFocusedWidget->m_oActions.Begin();
-        if (pAction != (TGUIWidgetAction *)m_pScreen->m_pFocusedWidget->m_oActions.End()) {
-            do {
-                if (pAction->m_iDoodad == pCommand->m_iCommand && pAction->m_bEnabled) {
-                    SetContextCommand(*pCommand, pAction->m_iCommand, pAction->m_pLabel);
-                    break;
-                }
-                pAction = (TGUIWidgetAction *)pAction->m_pNext;
-            } while (pAction != (TGUIWidgetAction *)m_pScreen->m_pFocusedWidget->m_oActions.End());
-        }
-    }
-}
-
-inline void TGUIInputContext::FireWidgetAction(TGUIWidget *a_pWidget, TGUIWidgetAction *a_pAction) {}
-
-inline void TGUIInputContext::Unknown_0x1C() {}
 
 // ---- TGUIFont ----
 
@@ -103,6 +78,22 @@ TGUIFontGlyph *TGUIFont::GetGlyph(TUINT16 a_uiCharacter) const
         return &pData->m_pGlyphs[pData->m_piGlyphIndices[a_uiCharacter - pData->m_uiMinCharacter]];
     }
     return TNULL;
+}
+
+void TGUIFont::GetStringDimensions(const TWCHAR *a_wszString, TINT &a_rWidth, TINT &a_rHeight, TINT a_iCount) const
+{
+    a_rWidth = 0;
+    a_rHeight = GetFontHeight();
+    if (a_iCount == -1)
+        a_iCount = TStringManager::String16Length(a_wszString);
+
+    for (TINT i = 0; i < a_iCount; i++) {
+        TINT iChar = a_wszString[i];
+        TINT iWidth = 0;
+        TINT iHeight = 0;
+        GetCharacterDimensions(iChar, iWidth, iHeight);
+        a_rWidth += iWidth + GetSpacing();
+    }
 }
 
 void TGUIFont::GetCharacterDimensions(TUINT16 a_uiCharacter, TINT &a_rWidth, TINT &a_rHeight) const
@@ -126,49 +117,11 @@ TBOOL TGUIFont::IsCharacterDefined(TUINT16 a_uiCharacter) const
     return pData->m_piGlyphIndices[a_uiCharacter - pData->m_uiMinCharacter] >= 0;
 }
 
-void TGUIFont::GetStringDimensions(const TWCHAR *a_wszString, TINT &a_rWidth, TINT &a_rHeight, TINT a_iCount) const
-{
-    a_rWidth = 0;
-    a_rHeight = GetFontHeight();
-    if (a_iCount == -1)
-        a_iCount = TStringManager::String16Length(a_wszString);
-
-    for (TINT i = 0; i < a_iCount; i++) {
-        TINT iChar = a_wszString[i];
-        TINT iWidth = 0;
-        TINT iHeight = 0;
-        GetCharacterDimensions(iChar, iWidth, iHeight);
-        a_rWidth += iWidth + GetSpacing();
-    }
-}
-
 void TGUIFont::BreakString(const TString16 &a_rString, TGUIFormattedText *a_pText, TGUIAlignment a_eAlignment,
                            const TGUIColour &a_rcColour, TINT &a_rWidth, TINT &a_rHeight, TINT a_iMaxWidth,
                            TINT a_iMaxHeight) const
 {
     BreakStringEuropean(a_rString, a_pText, a_eAlignment, a_rcColour, a_rWidth, a_rHeight, a_iMaxWidth, a_iMaxHeight);
-}
-
-static inline void AddLineSegment(TGUIFormattedText *a_pText, TPString16Pool *a_pPool,
-                                  const TString16 &a_rString, TINT a_iFirst, TINT a_iCount,
-                                  TINT a_iWidth, TINT a_iHeight, const TGUIColour &a_rcColour,
-                                  const TGUIFont *a_pFont, TGUIAlignment a_eAlignment)
-{
-    TGUIFormattedText::Segment *pSegment = (TGUIFormattedText::Segment *)TMalloc(0x20, TNULL, TNULL, -1);
-    TString16 strMid = a_rString.Mid(a_iFirst, a_iCount);
-    TPString16 strText = TPString16::Create(a_pPool, strMid);
-    pSegment->m_uiWidth = (TUINT16)a_iWidth;
-    pSegment->m_uiHeight = (TUINT16)a_iHeight;
-    pSegment->m_pNext = pSegment;
-    pSegment->m_pPrev = pSegment;
-    pSegment->m_pList = TNULL;
-    pSegment->m_oColour = a_rcColour;
-    pSegment->m_pFont = a_pFont;
-    TRef<TPooledString16> oText(strText.m_pPtr);
-    pSegment->m_strText.m_pPtr = (TPooledString16 *)oText;
-    pSegment->m_pList = (TNodeList<TGUIFormattedText::Segment> *)a_pText;
-    pSegment->m_eAlignment = a_eAlignment;
-    a_pText->InsertTail(pSegment);
 }
 
 void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText *a_pText, TGUIAlignment a_eAlignment,
@@ -268,3 +221,49 @@ void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText
     a_rWidth = iMaxWidth;
     a_rHeight = iTotalHeight;
 }
+
+TGUIInputContext::TGUIInputContext() : m_aInputMappings(10, 0) {}
+
+TGUIInputContext::~TGUIInputContext() {}
+
+void TGUIInputContext::SetScreen(TGUIScreen *a_pScreen) { m_pScreen = a_pScreen; }
+
+void TGUIInputContext::UpdateStatusDisplay()
+{
+    if (!m_pScreen)
+        return;
+
+    TGUIWidget *pWidget = m_pScreen->m_pFocusedWidget;
+    if (!pWidget)
+        return;
+
+    TGUIActionMap &rActionMap = TGUIManager::GetSingleton()->m_oActionMap;
+    TGUIWidgetInfo *pInfo = (TGUIWidgetInfo *)pWidget->GetWidgetInfo();
+    TUINT uiActions = pInfo->m_uiActions;
+
+    TNodeList<ContextCommandInfo>::Iterator it = m_oCommands.Begin();
+    TNodeList<ContextCommandInfo>::Iterator itEnd = m_oCommands.End();
+    for (; it != itEnd; it++) {
+        ContextCommandInfo *pCommand = it;
+        TINT iCommandActions = rActionMap.FindMapping(pCommand->m_iCommand);
+        if (uiActions & iCommandActions)
+            SetContextCommand(*pCommand, 0, rActionMap.GetActionLabel(uiActions & iCommandActions));
+
+        TGUIWidgetAction *pAction = m_pScreen->m_pFocusedWidget->m_oActions.Begin();
+        if (pAction != (TGUIWidgetAction *)m_pScreen->m_pFocusedWidget->m_oActions.End()) {
+            do {
+                if (pAction->m_iDoodad == pCommand->m_iCommand && pAction->m_bEnabled) {
+                    SetContextCommand(*pCommand, pAction->m_iCommand, pAction->m_pLabel);
+                    break;
+                }
+                pAction = (TGUIWidgetAction *)pAction->m_pNext;
+            } while (pAction != (TGUIWidgetAction *)m_pScreen->m_pFocusedWidget->m_oActions.End());
+        }
+    }
+}
+
+TUnk7F263134::~TUnk7F263134() {}
+
+inline void TGUIInputContext::FireWidgetAction(TGUIWidget *a_pWidget, TGUIWidgetAction *a_pAction) {}
+
+inline void TGUIInputContext::Unknown_0x1C() {}
