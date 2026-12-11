@@ -1547,3 +1547,4 @@ Unk7F06EE14__20ANickToonsWorldStatePCc	game/ANickToonsWorldState	7F06EE14	claude
 fn_7F042E44	game/Unk7F042AD0	7F042E44	claude	2026-12-11	matched	same TPString8 copy ctor fix, plus oName copy-initialised
 fn_7F271FD4	game/TGUIWidget	7F271FD4	claude	2026-12-11	nochange	4 off: r28/r29 swapped for &m_strName and &strName in m_strName = strName; TPString8 operator= forms (OpenBarnyard Decrement, no pOther, pMine) and strName declaration position tried; permute.py can't take the asm-named method
 fn_7F0207F8	game/AAnimatableObject	7F0207F8	claude	2026-12-11	matched	TRef::operator=(const TRef &) reads the other pointer first (also matched a PPropertyReader function)
+__20AProjectileDoodleBob	game/AProjectileDoodleBob	7F17BAC0	claude	2026-12-11	nochange	2 off: li r0/li r11 order before the Clear loop of m_oFlagsB4 (value first in the original); Clear loop forms (while, pointer, i-- > 0) don't change it
