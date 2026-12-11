@@ -1,5 +1,4 @@
 #include <new>
-#include "toshi/TRenderName.h"
 
 #include "toshi/TGUIComponent.h"
 #include "toshi/TGUIComponentCache.h"
@@ -14,6 +13,8 @@
 #include "toshi/TClass.h"
 
 extern TPString8 lbl_80197568 __asm__("lbl_80197568");
+
+const TCHAR *TGUIComponent::ms_csaFunctionNameStr[TGUIComponent::Function_NUMOF] = { "alpha", "size" };
 
 // TGUIComponent registration (OpenBarnyard's TGUI/TGUIComponent.cpp)
 TClass *TGUIComponent::GetClass() const
@@ -137,54 +138,57 @@ TBOOL TGUIComponent::Deserialise(const PProperties *a_pProperties, TGUIStyle *a_
     pValue = a_pProperties->GetRequiredProperty(str_marginbottom.m_oString, PPropertyValue::TYPE_INT);
     if (pValue) m_iMarginBottom = (TINT8)pValue->GetInteger();
 
-    pValue = a_pProperties->GetOptionalProperty(lbl_80197568, PPropertyValue::TYPE_BOOL);
+    pValue = a_pProperties->GetRequiredProperty(lbl_80197568, PPropertyValue::TYPE_BOOL);
     if (pValue) m_bOptimise = pValue->GetBoolean();
 
-    TGUIElement *pElements = GetElements();
     TINT iNumElements = GetComponentInfo()->GetElementCount();
+    TGUIElement *pElements = GetElements();
 
     for (TINT i = 0; i < iNumElements; i++) {
         pValue = a_pProperties->GetOptionalProperty(str_element.m_oString, GetComponentInfo()->GetElementName(i), PPropertyValue::TYPE_PROPS);
-        if (pValue) {
-            PProperties *pElementProps = pValue->GetProperties();
-            if (pElements[i].GetParameter(pElementProps)) {
-                const PPropertyValue *pParam = pElementProps->GetRequiredProperty(str_param.m_oString, PPropertyValue::TYPE_TPSTRING8);
-                if (pParam) {
-                    const TPString8 *pParamName = &pParam->GetTPString8();
-                    if (a_pStyle->FindParameter(*pParamName) == -1) {
-                        a_pStyle->DeclareParameter(*pParamName, *pParam, 0);
-                    }
-                }
-            }
+        if (!pValue)
+            continue;
+
+        const PProperties *pElementProps = pValue->GetProperties();
+        if (!pElements[i].Deserialise(pElementProps))
+            continue;
+
+        pValue = pElementProps->GetRequiredProperty(str_param.m_oString, PPropertyValue::TYPE_TPSTRING8);
+        if (!pValue)
+            continue;
+
+        TINT iParam = a_pStyle->FindParameter(pValue->GetTPString8());
+        if (iParam == -1 || a_pStyle->GetParameterInfo(iParam)->m_pType == PPropertyValue::TYPE_UNDEF) {
+            iParam = a_pStyle->DeclareParameter(pValue->GetTPString8(), pElements[i].GetType());
+        } else if (pElements[i].GetType() != a_pStyle->GetParameterInfo(iParam)->m_pType) {
+            TGUIManager::Error(TString8("TGUIComponent: Element parameter '") + pValue->GetTPString8() +
+                               "' for element already declared in style with different type");
+            return TFALSE;
         }
+        pElements[i].SetParameter(iParam);
     }
 
     for (TINT i = 0; i < Function_NUMOF; i++) {
         pValue = a_pProperties->GetOptionalProperty(str_function.m_oString, ms_saFunctionName.m_aStrings[i].m_oString, PPropertyValue::TYPE_PROPS);
         if (pValue) {
-            PProperties *pFuncProps = pValue->GetProperties();
-            const PPropertyValue *pType = pFuncProps->GetOptionalProperty(str_type.m_oString, PPropertyValue::TYPE_TPSTRING8);
-            if (!pType) {
-                TGUIManager::Error("The 'type' parameter for a function of a component was not found.");
+            const PProperties *pFuncProps = pValue->GetProperties();
+            TPString8 strType;
+            pValue = pFuncProps->GetOptionalProperty(str_type.m_oString, PPropertyValue::TYPE_TPSTRING8);
+            if (!pValue) {
+                TGUIManager::Error(TString8("TGUIComponent: Unspecified type for function '"));
                 return TFALSE;
             }
 
-            const TPString8 *pTypeName = &pType->GetTPString8();
-            const TClass *pClass = TClass::Find(pTypeName->GetString8().GetString(), &TGUIFunction::ms_oClass);
+            const TClass *pClass = TClass::Find(pValue->GetTPString8().GetString8().m_pBuffer, &TGUIFunction::ms_oClass);
             if (!pClass) {
-                TString8 str;
-                str += "Unknown function type '";
-                str += pTypeName->GetString8().GetString();
-                str += "'.";
-                TGUIManager::Error(str);
+                TGUIManager::Error(TString8("TGUIComponent: Unknown function type '") + pValue->GetTPString8().GetString8().m_pBuffer + "'");
                 return TFALSE;
             }
 
-            if (m_apFunctions[i]) {
-                delete m_apFunctions[i];
-            }
-            m_apFunctions[i] = (TGUIFunction *)pClass->CreateObject();
-            m_apFunctions[i]->Deserialise(pFuncProps);
+            TGUIFunction *pFunction = (TGUIFunction *)pClass->CreateObject();
+            if (!pFunction->Deserialise(pFuncProps))
+                return TFALSE;
+            m_apFunctions[i] = pFunction;
         }
     }
 
@@ -350,7 +354,6 @@ TGUIComponentCache::Data *TGUIComponentCache::FindData(const TGUIComponent *a_pC
 }
 
 // Static data
-const TCHAR *TGUIComponent::ms_csaFunctionNameStr[TGUIComponent::Function_NUMOF] = { "alpha", "size" };
 
 TClass TGUIComponent::ms_oClass("TGUIComponent", &TObject::ms_oClass, TGUIComponent::CreateTObject, TGUIComponent::CreateTObjectInPlace,
                                 TGUIComponent::InitialiseClass, TGUIComponent::DeinitialiseClass, 0x10000, sizeof(TGUIComponent), 1);
