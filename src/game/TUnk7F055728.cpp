@@ -374,6 +374,20 @@ void TUnk7F055728::Unk7F056314()
     m_oEmitter.Throw(&iData);
 }
 
+// Two stripped functions' constants (1/30, 0.1, 0; 0.1, 0) sit here in the
+// original's .rodata.
+static TSTRIPPED TFLOAT TUnk7F055728_StrippedStep(TFLOAT a_fTime)
+{
+    if (a_fTime > 1.0f / 30.0f)
+        return 0.1f;
+    return 0.0f;
+}
+
+static TSTRIPPED TFLOAT TUnk7F055728_StrippedStep2(TBOOL a_bOn)
+{
+    return a_bOn ? 0.1f : 0.0f;
+}
+
 // Renders the world through the camera object into the main viewport:
 // sets the camera and the fog up, then lets the managers draw.
 void TUnk7F055728::Unk7F05633C(TFLOAT a_fDeltaTime)
@@ -522,6 +536,18 @@ void TUnk7F055728::Unk7F056888(TFLOAT *a_pOut)
     a_pOut[1] = pParams[3];
 }
 
+// Two stripped functions' constants (the int-to-float double, 0; 0).
+static TSTRIPPED TFLOAT TUnk7F055728_StrippedToFloat(TINT a_iValue)
+{
+    TFLOAT fValue = (TFLOAT)a_iValue;
+    return fValue > 0.0f ? fValue : 0.0f;
+}
+
+static TSTRIPPED TFLOAT TUnk7F055728_StrippedZero()
+{
+    return 0.0f;
+}
+
 // Projects a view-space point to the screen (x and y of the point are
 // replaced; both are 0 if it is in front of the near plane).
 void TUnk7F055728::Unk7F0568A8(TVector3 *a_pPoint)
@@ -596,7 +622,7 @@ TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a
     TVector4 vDelta;
     vDelta.Substract(*a_pPoint, vCamera);
     vDelta.Normalise();
-    if (!(vDelta.AsVector3().MagnitudeSq() >= 0.01f)) {
+    if (!(vDelta.AsVector3().MagnitudeSq() >= 0.1f * 0.1f)) {
         a_pScreen->y = a_pScreen->x = -1.0f;
         return 9;
     }
@@ -704,6 +730,12 @@ void TUnk7F055728::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot
     a_pDir->Normalize();
 }
 
+// A stripped function's constants (4, 0.5).
+static TSTRIPPED TFLOAT TUnk7F055728_StrippedScale(TBOOL a_bOn)
+{
+    return a_bOn ? 4.0f : 0.5f;
+}
+
 // Makes the two viewports and the camera object.
 void TUnk7F055728::Unk7F05724C()
 {
@@ -742,3 +774,7 @@ void TUnk7F055728::Unk7F057484()
     m_pUnk10->Unk01();
     m_pUnk8->Unk01();
 }
+
+// The original's last function constant, -1.0f, belongs to no function left
+// in the file (a stripped one).
+static TSTRIPPED TFLOAT TUnk7F055728_StrippedMinusOne() { return -1.0f; }
