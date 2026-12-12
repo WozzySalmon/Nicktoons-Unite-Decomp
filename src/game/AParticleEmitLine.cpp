@@ -66,9 +66,11 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
             vAxis.Normalise();
         }
 
-        TFLOAT fAngle = m_fUnk4;
+        TFLOAT fAngle;
         if (m_fUnk4 != m_fUnk8)
             fAngle = m_fUnk4 + (m_fUnk8 - m_fUnk4) * pRandom->GetFloat();
+        else
+            fAngle = m_fUnk4;
         if (pRandom->GetInt(2) == 0)
             fAngle = -fAngle;
 

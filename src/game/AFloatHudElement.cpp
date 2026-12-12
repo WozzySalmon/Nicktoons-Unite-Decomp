@@ -139,9 +139,11 @@ TBOOL AFloatHudElement::Unk7F01BC98(void *a_pOwner, void *a_pData)
 // the fog distance into m_oVector650, nearest first, keeping at most 64.
 void AFloatHudElement::Unk7F01BE10()
 {
-    TFLOAT fDeltaTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_DeltaTime;
+    TFLOAT fDeltaTime;
     if (g_oTheApp.m_unk78 == 1)
         fDeltaTime = 0.0f;
+    else
+        fDeltaTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_DeltaTime;
 
     TUnk7F055728 *pViewport = TUnk7F055728::ms_pSingleton;
     TFLOAT fMaxDistanceSq = pViewport->m_fUnk14 * pViewport->m_fUnk14;

@@ -157,14 +157,18 @@ TUnk7F038B90 *TUnk7F20EFA4::Unk7F20F5DC(const TWCHAR *a_wszText, void (*a_pCallb
                                         TUnk801956C0 *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     TUnk7F214FF0 *pEntry = new TUnk7F214FF0();
-    TUnk801956C0 *pFont = a_pFont;
+    TUnk801956C0 *pFont;
     if (!a_pFont)
         pFont = m_pFont;
+    else
+        pFont = a_pFont;
     TFLOAT fWidth, fHeight;
     m_pUnkC->GetDimensions(fWidth, fHeight);
-    TFLOAT fUnk1 = m_fUnk20;
+    TFLOAT fUnk1;
     if (a_fUnk1 != -1.0f)
         fUnk1 = a_fUnk1;
+    else
+        fUnk1 = m_fUnk20;
     TFLOAT fUnk2;
     if (a_fUnk2 == -1.0f) {
         TFLOAT fTextWidth = m_pFont->GetWidth(a_wszText, 1.0f);

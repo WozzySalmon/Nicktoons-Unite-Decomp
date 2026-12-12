@@ -257,9 +257,11 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     if (m_iUnkC0 == 1) {
         ASSeqFade *pFade = TUnk80195F00::ms_pSingleton->m_pFade;
-        TBOOL bSkip = TFALSE;
+        TBOOL bSkip;
         if (!(pFade->m_fTime > pFade->m_fDuration))
             bSkip = !pFade->m_bFadingIn;
+        else
+            bSkip = TFALSE;
         if (bSkip || g_oTheApp.m_unkBC) {
             const TCHAR *szName = m_oUnk5C.m_pBuffer;
             if (m_oUnk5C.CompareNoCase("L1_CS1", -1) == 0) {

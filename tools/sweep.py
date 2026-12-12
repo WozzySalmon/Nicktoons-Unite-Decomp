@@ -32,6 +32,9 @@ Rewrites that paid off in Nicktoons Unite: `a.Unk7F299154(b)` ->
 `TVector4::DotProduct3(a, b)`, `v.Multiply(f);` -> `v *= f;`,
 `v.Multiply(a, b);` -> `v = a * b;`, `TVector4 v = x;` <-> `TVector4 v; v = x;`,
 bare `m_vTranslation` -> `GetTranslation()`.
+`T v = a; if (c) v = b;` -> `T v; if (c) v = b; else v = a;` (only where
+neither `c` nor `b` reads `v`: a rewrite that leaves `v` unset there reads
+garbage, and the compiler then drops code, which also looks "better").
 """
 import argparse
 import glob
