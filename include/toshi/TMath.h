@@ -45,7 +45,7 @@ TINT RayVsCircle3D(const TVector3 &a_rcRayOrigin, const TVector3 &a_rcRayDir, co
 // TTRUE if the line from a_rcStart1 to a_rcEnd1 crosses the one from
 // a_rcStart2 to a_rcEnd2 (not parallel); a_rfT is where, along the first.
 TBOOL LineVsLine2D(const TVector2 &a_rcStart1, const TVector2 &a_rcEnd1, const TVector2 &a_rcStart2,
-                   const TVector2 &a_rcEnd2, TFLOAT &a_rfT) __asm__("fn_7F28F74C");
+                   const TVector2 &a_rcEnd2, TFLOAT &a_rfT);
 
 // The squared distance from a_rcPoint to the line through a_rcStart and
 // a_rcEnd; a_rfT is the closest point's place along the line.

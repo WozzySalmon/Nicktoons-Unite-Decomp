@@ -58,10 +58,8 @@ static TSTRIPPED void TMath_Stripped08(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
 TBOOL TMath::LineVsLine2D(const TVector2 &a_rcStart1, const TVector2 &a_rcEnd1, const TVector2 &a_rcStart2,
                           const TVector2 &a_rcEnd2, TFLOAT &a_rfT)
 {
-    TVector2 vLine1;
-    TVector2 vLine2;
-    vLine1 = a_rcEnd1;
-    vLine2 = a_rcEnd2;
+    TVector2 vLine1 = a_rcEnd1;
+    TVector2 vLine2 = a_rcEnd2;
     vLine1 -= a_rcStart1;
     vLine2 -= a_rcStart2;
     TFLOAT fDenom = vLine2.y * vLine1.x - vLine2.x * vLine1.y;
@@ -69,8 +67,7 @@ TBOOL TMath::LineVsLine2D(const TVector2 &a_rcStart1, const TVector2 &a_rcEnd1, 
     if (fDenom == 0.0f)
         return TFALSE;
 
-    TVector2 vDiff;
-    vDiff = a_rcStart1;
+    TVector2 vDiff = a_rcStart1;
     vDiff -= a_rcStart2;
     a_rfT = (vLine2.x * vDiff.y - vLine2.y * vDiff.x) / fDenom;
     return TTRUE;
