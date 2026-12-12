@@ -922,7 +922,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F1DF694.cpp"),
             Object(NonMatching, "game/TUnk7F1D517C.cpp"),
             Object(Matching, "game/AWeaponUpgradeInfoState.cpp"),
-            Object(NonMatching, "game/AProjectileVlad.cpp"),
+            Object(Matching, "game/AProjectileVlad.cpp"),
             Object(NonMatching, "game/AProjectileDoodleBob.cpp"),
             Object(Matching, "game/APropLift.cpp"),
             Object(NonMatching, "game/Unk7F1522BC.cpp"),

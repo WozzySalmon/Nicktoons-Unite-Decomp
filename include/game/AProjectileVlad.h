@@ -30,7 +30,7 @@ public:
     virtual void Unk7F174A54(AActor *a_pActor);
 
     void Unk7F1739E0(const TVector4 &a_rPosition);
-    void Unk7F174750(TINT a_iIndex, TFLOAT a_fDeltaTime);
+    void Unk7F174750(TFLOAT a_fDeltaTime, TINT a_iIndex);
     void Unk7F174824();
 
     AActor *m_pActor;                 // 0x40: the actor that fired it (slot 11)

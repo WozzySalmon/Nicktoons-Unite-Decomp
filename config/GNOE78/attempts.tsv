@@ -1652,3 +1652,5 @@ Unk7F1F6ED4__12TUnk7F1F6C94f	TUnk7F1F6C94	7F1F6CD0	claude	2026-12-12	matched	m_o
 Unk7F1E9014__12TUnk7F1E8F14f	Unk7F1E8EDC	7F1E9014	claude	2026-12-12	matched	two plain while loops (g_fTwoPi <= m_fAngle; m_fAngle < 0) + -ffast-math
 Unk7F1F6ED4__12TUnk7F1F6E64f	TUnk7F1F6E64	7F1F6ED4	claude	2026-12-12	matched	plain while loops (x > 1 / x < 0) + -ffast-math
 Unk7F05CFAC__14AModelInstancefifi	AModelInstance	7F05CFAC	claude	2026-12-12	matched	parameter order (float, int, float, int); callee AFXMaterialHAL::Unk7F050248 is (float, int, float)
+fn_7F05C0D0	AModelInstance	7F05C0D0	claude	2026-12-12	nochange	12 differ: original tests the 2nd flag read with extrwi. and stores that r0 as the event (1); tail loads the byte in each arm. Tried event = flag value (13), split ifs, TUINT8 tails, bitfield struct (23)
+Unk03__15AProjectileVladf	AProjectileVlad	7F173240	claude	2026-12-12	matched	Unk7F174750 takes (TFLOAT, TINT): call set-up order follows parameter order

@@ -159,9 +159,9 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
             Unk06();
             return;
         }
-        Unk7F174750(0, a_fDeltaTime);
+        Unk7F174750(a_fDeltaTime, 0);
         if (!(m_fUnk88 < 0.25f))
-            Unk7F174750(1, a_fDeltaTime);
+            Unk7F174750(a_fDeltaTime, 1);
         break;
     }
 }
@@ -334,7 +334,7 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_iUnk44 = 1;
 }
 
-void AProjectileVlad::Unk7F174750(TINT a_iIndex, TFLOAT a_fDeltaTime)
+void AProjectileVlad::Unk7F174750(TFLOAT a_fDeltaTime, TINT a_iIndex)
 {
     m_afUnk6C[a_iIndex] = a_fDeltaTime * 1.5f + m_afUnk6C[a_iIndex];
     TFLOAT fValue = m_afUnk6C[a_iIndex];
