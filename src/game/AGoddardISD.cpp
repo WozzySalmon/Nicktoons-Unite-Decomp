@@ -281,11 +281,11 @@ void AGoddardISD::Unk7F0E966C()
         vTarget = m_vTranslation + vDirection;
     } else {
         vTarget = pTargetModel->m_vUnk60;
-        TFLOAT fDistance = 140.0f;
-        TUnk801958E8::ms_pSingleton->Unk7F063D0C(vTarget, TVector4::VEC_POSY, fDistance,
+        TFLOAT fDistance = 5.0f;
+        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vTarget, TVector4::VEC_POSY, fDistance,
                     m_pUnk20, TNULL, 1, -0xB1, 0);
-        if (fDistance != 0.0f)
-            vTarget.Add(TVector4(0.0f, fDistance, 0.0f, 0.0f));
+        if (pHit && pHit->m_iUnk3C == 0)
+            vTarget.y += fDistance;
     }
     TVector4 vDelta = vTarget - vStart;
     m_vUnk420 = vDelta;
@@ -532,3 +532,7 @@ inline void AGoddardISD::Unk7F0804C4()
 {
     m_fUnk178 = g_pUnk80195B4C->m_pUnk0->m_afUnk04[5];
 }
+
+// Stand-in for a stripped function: its -1.0f sits after Unk7F07BB8C's
+// constants, before the vtables.
+static TSTRIPPED void AGoddardISD_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }

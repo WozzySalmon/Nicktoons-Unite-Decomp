@@ -149,7 +149,7 @@ void AParticleEmitterMesh::Unk9()
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     AParticle *pParticle;
     TFLOAT fAlpha = pContext->m_fUnk3B0;
-    TFLOAT fMinLife = 1.0f / 255.0f;
+    TFLOAT fUnusedLife = -1.0f;
 
     pParticle = (AParticle *)(((char *)this + 0x10) + 4);
     m_pUnkC->m_pUnk4->m_pUnkE4->UpdateState();
@@ -158,7 +158,7 @@ void AParticleEmitterMesh::Unk9()
 
     while ((char *)pParticle != (char *)this + 0xC) {
         if (pParticle != TNULL) {
-            if (!(pParticle->m_fLifeTime == fMinLife) && !(pParticle->m_fAge >= pParticle->m_fLifeTime)) {
+            if (!(pParticle->m_fLifeTime == fUnusedLife) && !(pParticle->m_fAge >= pParticle->m_fLifeTime)) {
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.RotateX(pParticle->m_vUnk40.x);
                 oMatrix.RotateY(pParticle->m_vUnk40.y);

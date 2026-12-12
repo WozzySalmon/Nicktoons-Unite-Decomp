@@ -80,7 +80,7 @@ AJackFenton::AJackFenton()
     pEntity->FindComponent<AMotorComponent>()->Unk19(1.0f);
     pChar->m_iUnk22C = 1;
 
-    m_pUnk3B4 = new TUnk7F1E5D34(pEntity, 0.1f);
+    m_pUnk3B4 = new TUnk7F1E5D34(pEntity, -1.0f);
 
     TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Jack01", TNULL), TNULL);
     ANTEntityManager::ms_pSingleton->Unk7F081A3C(oName);

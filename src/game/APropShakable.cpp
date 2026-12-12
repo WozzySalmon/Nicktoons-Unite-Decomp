@@ -207,7 +207,7 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 }
                 m_iUnk1AC++;
             }
-            m_fUnk1A8 = 0.1f;
+            m_fUnk1A8 = 1.6f;
         }
     } else if (m_pUnk180) {
         m_pUnk180->m_iUnk24 = m_iUnk1BC;

@@ -21482,3 +21482,12 @@ Not fixed:
 ## game/AProjectileWaterCannon (.rodata matches)
 - The constants in `Unk03` and `Unk7F189BE0` had been read one label off. The original: `Unk03` sets `m_vUnk20` to (0, 0, 0, 1); `Unk7F189BE0` probes 3.0 down, rejects a hit when `fabs(normal . VEC_POSZ) >= 0.9f`, moves the hit point by `vHit.y += -0.02f` and uses it as the matrix translation, calls `Unk7F05C5A0(0.0f)`, sets `m_fUnk4C = 1.0f - fDistance * 0.33333334f` and `m_fUnk50 = 0.0f`.
 - No `game/TUnk7F20EFA4.h` (its `L""`), and a `TSTRIPPED` -1.0f stand-in before the vtable: the pool matches word for word (+100, the constructor). Both functions are still far off in structure.
+
+## Wrong float constants found by comparing each function's loaded values
+- A scan of every unit (the float values each function loads with `lfs`/`lfd`, ours against the original) found constants taken from the wrong label. Fixed so far:
+  - game/AGoddardISD `Unk7F0E966C`: the probe distance is 5.0 (not 140.0), and the target moves up by it only when the probe returns a hit whose `m_iUnk3C` is 0. With a `TSTRIPPED` -1.0f stand-in before the vtables the pool matches word for word (+1584).
+  - game/APropShakable `Unk7F084650`: the timer is reset to 1.6f (not 0.1f).
+  - game/AJackFenton constructor: `new TUnk7F1E5D34(pEntity, -1.0f)` (not 0.1f).
+  - game/AParticleEmitterMesh `fn_7F2350EC`: a lifetime of -1.0f marks an unused particle (not 1/255).
+  - game/Unk7F11C6BC `AAbilityPod::Unk7F082B5C`: case 2 tests `m_fUnk18C < 3.0f` (not 0.15f).
+  - game/AProjectileWaterCannon and TUnk7F057970: see their own entries.
