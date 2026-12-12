@@ -28,36 +28,20 @@ void TUnk7F1F6E64::Unk7F1F6ED4(TFLOAT a_fDelta)
 {
     if (m_fUnkC != 0.0f) {
         m_fUnk0 = m_fUnkC * a_fDelta + m_fUnk0;
-        if (!(m_fUnk0 <= 1.0f)) {
-            TFLOAT fValue = m_fUnk0;
-            do {
-                fValue -= 1.0f;
-            } while (fValue > 1.0f);
-            m_fUnk0 = fValue;
+        while (m_fUnk0 > 1.0f) {
+            m_fUnk0 -= 1.0f;
         }
-        if (!(m_fUnk0 >= 0.0f)) {
-            TFLOAT fValue = m_fUnk0;
-            do {
-                fValue += 1.0f;
-            } while (fValue < 0.0f);
-            m_fUnk0 = fValue;
+        while (m_fUnk0 < 0.0f) {
+            m_fUnk0 += 1.0f;
         }
     }
     if (m_fUnk10 != 0.0f) {
         m_fUnk4 = m_fUnk10 * a_fDelta + m_fUnk4;
-        if (!(m_fUnk4 <= 1.0f)) {
-            TFLOAT fValue = m_fUnk4;
-            do {
-                fValue -= 1.0f;
-            } while (fValue > 1.0f);
-            m_fUnk4 = fValue;
+        while (m_fUnk4 > 1.0f) {
+            m_fUnk4 -= 1.0f;
         }
-        if (!(m_fUnk4 >= 0.0f)) {
-            TFLOAT fValue = m_fUnk4;
-            do {
-                fValue += 1.0f;
-            } while (fValue < 0.0f);
-            m_fUnk4 = fValue;
+        while (m_fUnk4 < 0.0f) {
+            m_fUnk4 += 1.0f;
         }
     }
 }

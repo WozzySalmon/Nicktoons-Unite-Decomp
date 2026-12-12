@@ -767,7 +767,7 @@ config.libs = [
             Object(Matching, "game/TUnk7F1F69B8.cpp"),
             Object(Matching, "game/TUnk7F1F6A24.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/TUnk7F1F6C94.cpp", cflags=cflags_game_fastmath),
-            Object(NonMatching, "game/TUnk7F1F6E64.cpp"),
+            Object(Matching, "game/TUnk7F1F6E64.cpp", cflags=cflags_game_fastmath),
             Object(NonMatching, "game/AWalkerShield.cpp"),
             Object(Matching, "game/Unk7F14934C.cpp"),
             Object(Matching, "game/TUnk7F149AF8.cpp"),
