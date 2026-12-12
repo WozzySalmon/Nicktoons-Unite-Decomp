@@ -551,7 +551,7 @@ TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a
     }
 
     TVector4 vecBackDir = vecSegmentDir;
-    vecBackDir.Negate3();
+    vecBackDir.Negate3(vecBackDir);
 
     if (RayVsTriangle(a_rcEnd, vecBackDir, a_ppVertices, fT) && !(fT < 0.0f) &&
         !(fT > a_fLength)) {

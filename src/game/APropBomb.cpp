@@ -280,7 +280,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
                 TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
                 oMatrix.AsBasisVector4(BASISVECTOR_UP) = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-                vUp.Negate3();
+                vUp.Negate3(vUp);
                 oMatrix.SetBasisVector4(BASISVECTOR_FORWARD, vUp);
                 vPos.y += -0.02f;
                 oMatrix.GetTranslation() = vPos;
