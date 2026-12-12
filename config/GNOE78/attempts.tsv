@@ -1895,3 +1895,4 @@ Unk7F01BE10__16AFloatHudElement	game/AFloatHudElement	7F01BE10	claude	2026-12-12
 fn_7F23015C	game/AParticleEmitLine	7F23015C	claude	2026-12-12	closer	default-then-override local written as if/else (sweep): (5, 229) -> (1, 228) (count gap, differ)
 OnUpdate__10ASSeqStatef	game/ASSeqState	7F23DDB4	claude	2026-12-12	closer	default-then-override local written as if/else (sweep): (12, 172) -> (11, 172) (count gap, differ)
 fn_7F20F5DC	game/TUnk7F20EFA4	7F20F5DC	claude	2026-12-12	closer	default-then-override local written as if/else (sweep): (1, 84) -> (0, 17) (count gap, differ)
+fn_7F20F5DC	game/TUnk7F20EFA4	7F20F5DC	claude	2026-12-12	closer	2 off (was 17): pFont as if/else, fUnk1 default-then-override; left: mr r3 (pEntry) vs fmr f2 order before SetText; tried statement orders, ternaries
