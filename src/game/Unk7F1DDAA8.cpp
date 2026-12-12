@@ -135,17 +135,14 @@ void TUnk7F1DDAA8Aim::Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
             m_fUnk70 = m_fUnk78;
             TVector4 vTarget = m_pTarget->m_vTranslation;
             TFLOAT fHeight = a_rPos.y;
-            TFLOAT fExtent = m_pTarget->Unk7F084640()->y;
-            TMath::Clip(fHeight, vTarget.y - (fExtent + fExtent), vTarget.y);
+            TMath::Clip(fHeight, vTarget.y - m_pTarget->Unk7F084640()->y * 2.0f, vTarget.y);
             vTarget.y = fHeight;
             TVector4 vDirection = vTarget - a_rPos;
             TFLOAT fLength = vDirection.Magnitude();
             vDirection.Multiply(1.0f / fLength);
             TVector4 vPosition;
             if (m_pTarget->m_pUnk20->Unk7F068684(a_rPos, vDirection, fLength, 2) == 1) {
-                TVector4 vScaled = vDirection * fLength;
-                TVector4 vHit = a_rPos + vScaled;
-                vPosition = vHit;
+                vPosition = a_rPos + vDirection * fLength;
             } else {
                 vPosition = vTarget;
             }
