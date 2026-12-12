@@ -108,8 +108,8 @@ public:
     TGUIWidget() __asm__("fn_7F26E594");
     TGUIWidget(const TGUIWidget &a_rOther) __asm__("fn_7F26E6A8");
     virtual ~TGUIWidget();
-    // From the GUI's pile (toshi/TGUIMemory.h).
-    TSTRIPPED void operator delete(void *a_pThis);
+    // From the GUI's pile (toshi/TGUIMemory.h); inlined, defined below.
+    void operator delete(void *a_pThis);
 
     virtual TBOOL Deserialise(const PProperties *a_pProperties) __asm__("fn_7F271FD4");
     virtual TINT GetPropertyCount() const __asm__("fn_7F2737B4");
@@ -388,5 +388,11 @@ public:
     t_Validator m_fnValidate; // 0x38: never set
     TUINT m_uiMask;         // 0x40
 };
+
+// The deleting destructors inline the call (no out-of-line copy is linked).
+inline void TGUIWidget::operator delete(void *a_pThis)
+{
+    TGUIDelete(a_pThis);
+}
 
 #endif

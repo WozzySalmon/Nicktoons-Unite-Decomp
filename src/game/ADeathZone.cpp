@@ -370,7 +370,7 @@ ADeathZoneEntry *TDeathZoneList::Unk7F15FA10()
 
 TUINT TDeathZoneList::Unk7F15FA18()
 {
-    return Size();
+    return T2GenericDList::Size();
 }
 
 // The original's last function constant, -1.0f, is read by no code: a
