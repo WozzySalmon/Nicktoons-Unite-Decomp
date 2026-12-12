@@ -1659,3 +1659,6 @@ fn_7F07BFF8	game/ANTCharEntity	7F07BFF8	claude	2026-12-12	matched	callee ANTWorl
 fn_7F1DB3D8	game/Unk7F1DB3D8	7F1DB3D8	claude	2026-12-12	matched	TUnk7F1DB0E0 ctor takes the name first (call set-up order); scale vector passed as a temporary
 Unk7F1AAA8C__FR8TVector4iffi	game/Unk7F1AA84C	7F1AAA8C	claude	2026-12-12	matched	parameter order (TVector4 &, TINT, TFLOAT, TFLOAT, TINT): prologue copies follow parameter order
 Unk7F0A76E4__4ABobi	game/ABob	7F08D2C4	claude	2026-12-12	matched	const TFLOAT fDistance = 0.15f declared before the direction call (lis kept in r30 across calls)
+HideMessage__10ASSeqState	game/ASSeqState	7F23E240	claude	2026-12-12	nochange	4 off: r22/r23 swapped for m_oUnk318's transform vector addresses; reordered SetFlag/SetIdentity, transform/element references, icon reference (worse)
+fn_7F05B5C0	game/TUnk7F05ABDC	7F05B5C0	claude	2026-12-12	nochange	interblock: matches with -fno-sched-interblock; loop region is 69 insns+notes, needs >100. (*it)-> through new operator* gives 77; TRef refs/locals/Get() no change
+MakeUpper__8TString8	toshi/TString	7F2A0BB4	claude	2026-12-12	nochange	original loads m_pBuffer into r0 then mr r3,r0; inline null-check wrappers, local copy, GetString(), -fno-regmove, -O1, all ProDG versions: no change
