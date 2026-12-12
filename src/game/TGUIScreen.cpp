@@ -42,11 +42,11 @@ extern void Unk7F273F5C(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("fn_7F273F5C
 
 extern void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
-static void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget);
+void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget);
 
-static TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack);
+TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack);
 
-static TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack);
+TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack);
 
 TClass TGUIScreen::ms_oClass("TGUIScreen", &TGUIWidget::ms_oClass, TGUIScreen::CreateTObject,
                              TGUIScreen::CreateTObjectInPlace, TGUIScreen::InitialiseClass,
@@ -57,6 +57,13 @@ TGUIWidgetInfo TGUIScreen::ms_pWidgetInfo;
 TGUIDeserialisable::PropertySet *TGUIScreen::ms_oPropertySet = TNULL;
 
 TGUIDeserialisable::PropertySet *TGUIScreen::ms_oPropertySetOrdered = TNULL;
+
+// OpenBarnyard's GetInputManager() as the game compiles it: the input
+// manager stack's out-of-line Top().
+static inline TGUIInputManager *TopInputManager(TGUIScreen *a_pScreen)
+{
+    return *(TGUIInputManager **)Unk7F0060D4(&a_pScreen->m_iInputManagerTop);
+}
 
 // ---------------------------------------------------------------------------
 // TGUIScreen
@@ -156,21 +163,6 @@ void TGUIScreen::SetInputContext(TGUIInputContext *a_pInputContext)
     m_pInputContext = a_pInputContext;
     if (a_pInputContext)
         a_pInputContext->SetScreen(this);
-}
-
-// The input manager at the top of the stack (the screen itself at index 0).
-TGUIInputManager *TGUIScreen::GetInputManager() { return m_apInputManagers[m_iInputManagerTop]; }
-
-void TGUIScreen::PushInputManager(TGUIInputManager *a_pManager)
-{
-    if (++m_iInputManagerTop < MAX_INPUT_MANAGERS)
-        m_apInputManagers[m_iInputManagerTop] = a_pManager;
-}
-
-void TGUIScreen::PopInputManager(TGUIInputManager *a_pManager)
-{
-    if (--m_iInputManagerTop < 0)
-        m_iInputManagerTop = 0;
 }
 
 void TGUIScreen::Unk7F266CE8(TGUIWidget *a_pFrom)
@@ -309,6 +301,30 @@ void TGUIScreen::Unk7F26734C(TGUIWidget *a_pWidget)
     }
 }
 
+TBOOL TGUIScreen::NotifyInputEvent(TInputInterface::InputEvent *a_pEvent)
+{
+    TUINT uiActions = TGUIManager::GetSingleton()->m_oActionMap.FindMapping(a_pEvent->m_iDoodad);
+    if (uiActions & Action_PointerMove) {
+        TBOOL bResult = TopInputManager(this)->DoPointerMove(a_pEvent, uiActions);
+        if (m_bAllowRolloverUpdate)
+            TopInputManager(this)->DoRolloverUpdate();
+        return bResult;
+    }
+    switch (a_pEvent->m_eEventType) {
+        case TInputInterface::EVENT_TYPE_GONE_DOWN:
+            return TopInputManager(this)->DoButtonPress(a_pEvent, uiActions);
+        case TInputInterface::EVENT_TYPE_REPEAT:
+            return TopInputManager(this)->DoButtonRepeat(a_pEvent, uiActions);
+        case TInputInterface::EVENT_TYPE_GONE_UP:
+            return TopInputManager(this)->DoButtonRelease(a_pEvent, uiActions);
+        case TInputInterface::EVENT_TYPE_VIRTUAL:
+        case TInputInterface::EVENT_TYPE_MOVED:
+            return TopInputManager(this)->DoAxisMove(a_pEvent, uiActions);
+        default:
+            return TFALSE;
+    }
+}
+
 TBOOL TGUIScreen::DoButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
 {
     if (a_uiActions & Action_PointerClick) {
@@ -364,37 +380,6 @@ void TGUIScreen::DoRolloverUpdate()
     TINT iX = 0, iY = 0;
     TGUIWidget *pWidget = Unk7F2746FC(m_iPointerX, m_iPointerY, &iX, &iY, 4, 4);
     Unk7F267C1C(pWidget, iX, iY);
-}
-
-// OpenBarnyard's GetInputManager() as the game compiles it: the input
-// manager stack's out-of-line Top().
-static inline TGUIInputManager *TopInputManager(TGUIScreen *a_pScreen)
-{
-    return *(TGUIInputManager **)Unk7F0060D4(&a_pScreen->m_iInputManagerTop);
-}
-
-TBOOL TGUIScreen::NotifyInputEvent(TInputInterface::InputEvent *a_pEvent)
-{
-    TUINT uiActions = TGUIManager::GetSingleton()->m_oActionMap.FindMapping(a_pEvent->m_iDoodad);
-    if (uiActions & Action_PointerMove) {
-        TBOOL bResult = TopInputManager(this)->DoPointerMove(a_pEvent, uiActions);
-        if (m_bAllowRolloverUpdate)
-            TopInputManager(this)->DoRolloverUpdate();
-        return bResult;
-    }
-    switch (a_pEvent->m_eEventType) {
-        case TInputInterface::EVENT_TYPE_GONE_DOWN:
-            return TopInputManager(this)->DoButtonPress(a_pEvent, uiActions);
-        case TInputInterface::EVENT_TYPE_REPEAT:
-            return TopInputManager(this)->DoButtonRepeat(a_pEvent, uiActions);
-        case TInputInterface::EVENT_TYPE_GONE_UP:
-            return TopInputManager(this)->DoButtonRelease(a_pEvent, uiActions);
-        case TInputInterface::EVENT_TYPE_VIRTUAL:
-        case TInputInterface::EVENT_TYPE_MOVED:
-            return TopInputManager(this)->DoAxisMove(a_pEvent, uiActions);
-        default:
-            return TFALSE;
-    }
 }
 
 // Moves the pointer by a relative move (accelerated) or to an absolute
@@ -622,15 +607,15 @@ TGUIDeserialisable::PropertySet *TGUIScreen::GetPropertyInfoOrderedSet() const {
 // therefore emitted after the static initialiser.
 // ---------------------------------------------------------------------------
 
-static void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget)
+void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget)
 {
     a_pStack->m_apWidgets[a_pStack->m_iSize] = *a_ppWidget;
     ++a_pStack->m_iSize;
 }
 
-static TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack) { return a_pStack->m_iSize == 0; }
+TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack) { return a_pStack->m_iSize == 0; }
 
-static TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack)
+TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack)
 {
     TINT iSize = a_pStack->m_iSize - 1;
     a_pStack->m_iSize = iSize;
@@ -639,11 +624,12 @@ static TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack)
     return &a_pStack->m_apWidgets[a_pStack->m_iSize];
 }
 
-void *TGUIScreen::GetWidgetInfo() { return &ms_pWidgetInfo; }
+// Inline in the original: the virtual functions defined in the class are
+// emitted after the static initialiser.
+inline void *TGUIScreen::GetWidgetInfo() { return &ms_pWidgetInfo; }
 
-TBOOL TGUIScreen::Serialise(PProperties *a_pProperties) { return TFALSE; }
+inline TBOOL TGUIScreen::Serialise(PProperties *a_pProperties) { return TFALSE; }
 
-// Inline in the original, emitted after the static initialiser.
-TBOOL TGUIScreen::Deserialise(const PProperties *a_pProperties) { return TFALSE; }
+inline TBOOL TGUIScreen::Deserialise(const PProperties *a_pProperties) { return TFALSE; }
 
-TGUIWidget *TGUIScreen::AllowsFocus(TGUIWidget *a_pWidget) { return a_pWidget; }
+inline TGUIWidget *TGUIScreen::AllowsFocus(TGUIWidget *a_pWidget) { return a_pWidget; }

@@ -127,9 +127,6 @@ public:
     void NotifyFocusGained();
     // The same function (a four-byte one) called with the widget.
     void NotifyDescendantCanFocus(TGUIWidget *a_pWidget) __asm__("NotifyFocusGained__10TGUIScreen");
-    TGUIInputManager *GetInputManager();
-    void PushInputManager(TGUIInputManager *a_pManager);
-    void PopInputManager(TGUIInputManager *a_pManager);
 
     TEmitter<TGUIScreen, TGUIFocusChangeEvent> m_oFocusChangeEmitter; // 0xA8
     TGenericEmitter m_oRolloverEmitter;      // 0xB4

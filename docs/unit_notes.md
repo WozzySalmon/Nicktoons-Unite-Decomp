@@ -10424,6 +10424,18 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   (0x7F26546C-0x7F266088, TGUIPropertySpec and TGUIPropertySpecSimple in one
   file), and TGUIScreen starts at 0x7F266088 with block 0x800AB150. Its pool
   only differs from NotifyInputEvent's int-to-float constant on.
+- `game/TGUIScreen.cpp` is now linked as Matching (all 51 functions). What
+  the link needed: the focus path is a function-local static of
+  ChangeWidgetFocus (`s_oFocusPath.1137` and its `.sbss` guard
+  `_.tmp_0.1138`; the numbers change when declarations above it change, so
+  re-read them from the object after editing); the guard's `.sbss` split line
+  needs `align:4`; the three focus-stack helpers (`Unk7F268580`,
+  `Unk7F2685A4`, `Unk7F2685B4`) are global because original-bytes TGUIWidget
+  calls them; `GetInputManager`/`Push`/`PopInputManager` don't exist in the
+  original; `GetWidgetInfo`, `Serialise`, `Deserialise` and `AllowsFocus` are
+  inline (emitted after the static initialiser); and `TGUIWidgetInfo` is
+  0x4C bytes (a field at 0x48 that the constructor doesn't set, JPOG's
+  instance count), as the `.bss` of TGUIScreen and TGUIWindow shows.
 
 - The unit holds three classes. `TGUIPropertySpec` and
   `TGUIPropertySpecSimple` (OpenBarnyard's `TGUI/TGUIPropertySpec*.cpp`) are

@@ -4605,6 +4605,7 @@ game/TGUIScreen.cpp:
 	.rodata     start:0x800AB150 end:0x800AB388
 	.bss        start:0x8012DFF4 end:0x8012E0F4
 	.sdata      start:0x80195F7C end:0x80195F84
+	.sbss       start:0x80197528 end:0x8019752C align:4
 
 toshi/TGUISoundFactory.cpp:
 	.vmtext     start:0x7F268718 end:0x7F268898

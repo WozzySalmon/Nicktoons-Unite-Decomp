@@ -344,6 +344,9 @@ struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
     PropertySet *m_pOrderedProperties;      // 0x3C
     TUINT m_uiActions;                      // 0x40
     TBOOL m_bConcrete;                      // 0x44
+    // Not set by the constructor; the static infos take 0x4C bytes of .bss.
+    // OpenBarnyard notes JPOG's m_iInstanceCount here.
+    TINT m_iUnk48;                          // 0x48
 };
 
 inline const TPString8 &TGUIWidget::GetName() const { return m_strName; }
