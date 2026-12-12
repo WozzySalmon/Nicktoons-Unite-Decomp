@@ -21459,3 +21459,6 @@ Not fixed:
 ## game/TUnk7F203B2C (linked)
 - fn_7F203D2C matches only with no `TString16 *` local: append to `m_strLabel` and call `m_strLabel.GetString(0)` directly (a pointer local, or `&(m_strLabel += x)`, moves `mr r28` around the append call).
 - `game/TUnk7F20EFA4.h` puts a 4-byte `L""` after `"bad_alloc"`; the original has none, so the unit includes the three small headers it needs instead.
+
+## game/TUnk7F2029D8 (.rodata matches)
+- The unit no longer includes `game/TUnk7F20EFA4.h`, whose `L""` the original doesn't have, and a `TSTRIPPED` stand-in gives the unreferenced 0.0f between fn_7F202D54's constants and the vtable. The whole `.rodata` now matches (+144 code, +240 data); fn_7F202B1C and fn_7F202D54 still differ. The other units split from game/Unk7F202744 that copied the same include list may have the same extra `L""`.
