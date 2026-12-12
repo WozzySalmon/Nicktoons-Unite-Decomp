@@ -2342,7 +2342,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
         TUnk7F0A0CE8Results oResults(&lbl_80197624, uiCount);
         Unk7F076240((TUnk7F076240Elem *)pFound, uiCount, &oResults);
         TINT i = 0;
-        while (i < oResults.Size()) {
+        while (i < oResults.m_iNumElements) {
             Unk7F09D4EC((ANTWorldEntity *)oResults[i]->m_pUnk0, &oQuery, a_iMode, iFlag);
             i++;
         }

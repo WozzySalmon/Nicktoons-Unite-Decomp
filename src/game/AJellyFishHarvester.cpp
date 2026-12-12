@@ -246,7 +246,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (m_vec480.Size() > 0) {
+    if (m_vec480.m_iNumElements > 0) {
         m_fUnk440 -= a_fDeltaTime;
         if (!(m_fUnk440 >= 0.0f) &&
             ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->m_iUnk120 != 3) {

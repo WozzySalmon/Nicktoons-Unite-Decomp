@@ -237,7 +237,7 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 void AEnemyTrigger::Unk7F084654()
 {
     AEnemyTriggerWaveVector *pWaves = &m_oWaves;
-    for (TINT i = 0; i < pWaves->Size(); i++) {
+    for (TINT i = 0; i < pWaves->m_iNumElements; i++) {
         TUnk7F0C84BC *pWave = &(*pWaves)[i];
         if (pWave->m_pUnk40 != TNULL) {
             TPString8 str = TPString8::Create(TUnk80196050::GetTPString8Pool(), (const TCHAR *)pWave->m_pUnk40, 0);

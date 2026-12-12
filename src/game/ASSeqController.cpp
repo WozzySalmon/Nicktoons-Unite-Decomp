@@ -396,7 +396,7 @@ void ASSeqController::Unk7F23B5A0()
                 Unk7F23AF1C(iActor, pShip, 0);
                 continue;
             }
-            if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetId().m_pBuffer, "CalamitousB1", -1) == 0) {
+            if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "CalamitousB1", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -404,7 +404,7 @@ void ASSeqController::Unk7F23B5A0()
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
-            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetId().m_pBuffer, "CalamitousB2", -1) == 0) {
+            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "CalamitousB2", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -412,7 +412,7 @@ void ASSeqController::Unk7F23B5A0()
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
-            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetId().m_pBuffer, "CalamitousB3", -1) == 0) {
+            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "CalamitousB3", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -420,7 +420,7 @@ void ASSeqController::Unk7F23B5A0()
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
-            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetId().m_pBuffer, "CalamitousB4", -1) == 0) {
+            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "CalamitousB4", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -445,11 +445,11 @@ void ASSeqController::Unk7F23B5A0()
                 pEntity->Unk7F08461C(0);
             } else {
                 itActor->GetSecond();
-                if (itActor->GetSecond().GetMesh().Length() > 0) {
+                if (itActor->GetSecond().GetMesh().m_iStrLen > 0) {
                     AActor *pActor = static_cast<AActor *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&AActor::ms_oClass));
                     if (pActor->Unk7F19D670(itActor->GetSecond().GetMesh(), iActor) == TTRUE) {
                         Unk7F23AF1C(iActor, pActor, 0);
-                        pActor->Unk7F23A134(itActor->GetSecond().GetId().m_pBuffer);
+                        pActor->Unk7F23A134(itActor->GetSecond().m_strId.m_pBuffer);
                     } else {
                         ANTEntityManager::ms_pSingleton->Unk7F0807D8(pActor);
                     }

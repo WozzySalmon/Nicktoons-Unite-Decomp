@@ -412,7 +412,7 @@ TBOOL TUnk7F064C68::Unk7F064D8C(TINT a_iIndex, TModel *a_pModel)
         return bBuilt;
 
     TModelCollisionData::CollGroupVector *pGroups = &pCollision->m_vecCollGroups;
-    for (TINT i = 0; i < pGroups->Size(); i++) {
+    for (TINT i = 0; i < pGroups->m_iNumElements; i++) {
         TModelCollisionData::CollGroup *pGroup = &(*pGroups)[i];
         pGroup->uiUnk3 |= 0x27;
         if ((*pGroups)[i].strName == s_strCollisionChar.m_oString) {
@@ -1039,7 +1039,7 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
             oHits.Push(oHit);
         }
 
-        TINT iSize = oHits.Size();
+        TINT iSize = oHits.m_iNumElements;
         TVector4 vPoint;
         for (TINT j = 0; j < iSize; j++) {
             TUnk7F065644Hit &rHit = oHits.m_aItems[j];

@@ -1864,3 +1864,9 @@ HideMessage__10ASSeqState	game/ASSeqState	7F23E240	claude	2026-12-12	matched	inl
 Unk7F1BFBC0__13AAIPathFinderRC8TVector4T1R8TVector4fi	game/AAIPathFinder	7F1BFBC0	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 34 -> 33, differ 254 -> 254
 Unk7F0828CC__10APropWaterP12TUnk7F069E78	game/APropWater	7F13B9F8	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 1 -> 0, differ 98 -> 20
 Unk7F23B5A0__15ASSeqController	game/ASSeqController	7F23B5A0	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 17 -> 16, differ 598 -> 588
+Unk7F23B5A0__15ASSeqController	game/ASSeqController	7F23B5A0	claude	2026-12-12	closer	direct field read for an inline getter (reverse getter sweep): count off 16 -> 7, differ 588 -> 507
+Unk7F084654__13AEnemyTrigger	game/AEnemyTrigger	7F0C817C	claude	2026-12-12	closer	direct field read for an inline getter (reverse getter sweep): count off 11 -> 10, differ 112 -> 99
+fn_7F0A0CE8	game/APlayerEntity	7F0A0CE8	claude	2026-12-12	closer	direct field read for an inline getter (reverse getter sweep): count off 6 -> 3, differ 352 -> 350
+fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-12	closer	direct field read for an inline getter (reverse getter sweep): count off 2 -> 2, differ 501 -> 490
+fn_7F064D8C	game/Unk7F064A8C	7F064D8C	claude	2026-12-12	closer	direct field read for an inline getter (reverse getter sweep): count off 2 -> 2, differ 185 -> 182
+Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	2026-12-12	closer	direct field read for an inline getter (reverse getter sweep): count off 0 -> 0, differ 474 -> 436
