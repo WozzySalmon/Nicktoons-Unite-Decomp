@@ -169,6 +169,9 @@ public:
     // copy of the forward row needs the out parameter.
     void GetBasisVector4(BASISVECTOR a_iIndex, TVector4 &a_rOut) const { a_rOut = AsBasisVector4(a_iIndex); }
     void SetTranslation(const TVector4 &a_rTranslation) { AsBasisVector4(BASISVECTOR_TRANSLATION) = a_rTranslation; }
+    // OpenToshi's SetBasisVector4: copies a whole row (APropBomb's decal
+    // matrix; written out, the source vector's address stays in a register).
+    void SetBasisVector4(BASISVECTOR a_iIndex, const TVector4 &a_rcVector) { AsBasisVector4(a_iIndex) = a_rcVector; }
     // OpenBarnyard's TMatrix44 has these too; the first three floats of a
     // row are a TVector3.
     TVector3 &AsBasisVector3(BASISVECTOR a_iIndex) { return *(TVector3 *)((TUINT8 *)this + a_iIndex * 0x10); }

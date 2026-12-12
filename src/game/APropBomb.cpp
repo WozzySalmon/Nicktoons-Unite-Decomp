@@ -245,7 +245,8 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 fAnim = 2.0f - m_fUnk258;
                 fScale = fAnim * 0.39999998f + 0.5f;
             } else {
-                fScale = (Unk7F312518(m_fUnk258 * (lbl_801984D0 * 4.0f)) * 0.1f + 0.9f) * 0.9f;
+                TFLOAT fPulse = 0.9f;
+                fScale = (Unk7F312518(m_fUnk258 * (lbl_801984D0 * 4.0f)) * 0.1f + fPulse) * fPulse;
             }
             if (m_iUnk278 == 1)
                 fScale *= 1.8f;
@@ -270,8 +271,8 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
         TVector4 vPos;
         TVector4 vNormal;
-        TVector4 vStart = m_vTranslation + TVector4::VEC_NEGY;
         TFLOAT fDistance = 3.0f;
+        TVector4 vStart = m_vTranslation + TVector4::VEC_NEGY;
         if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, m_pUnk20, &vStart, &vPos, &vNormal) == 1) {
             if (!(TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
                 vNormal.Negate3(vNormal);
@@ -280,7 +281,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
                 oMatrix.AsBasisVector4(BASISVECTOR_UP) = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
                 vUp.Negate3();
-                oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = vUp;
+                oMatrix.SetBasisVector4(BASISVECTOR_FORWARD, vUp);
                 vPos.y += -0.02f;
                 oMatrix.GetTranslation() = vPos;
                 m_aRefs268[0]->Unk7F05BBDC(oMatrix);
@@ -315,7 +316,9 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     TUnk801956B8::ms_pSingleton->Unk7F02F6F4(pPlayer->m_pUnk318, 0, 2, 1, 0);
             }
         }
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x99, vPos.AsVector3(), -1.0f);
+        // A cast, not AsVector3: through the inline the address goes into a
+        // register that GCSE then sets on the paths that skip the decal too.
+        ASoundManager::ms_pSingleton->Unk7F03CE84(0x99, *(const TVector3 *)&vPos, -1.0f);
         break;
     }
     case 7: {
