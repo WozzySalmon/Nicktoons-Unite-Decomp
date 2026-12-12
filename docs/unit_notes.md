@@ -21462,3 +21462,6 @@ Not fixed:
 
 ## game/TUnk7F2029D8 (.rodata matches)
 - The unit no longer includes `game/TUnk7F20EFA4.h`, whose `L""` the original doesn't have, and a `TSTRIPPED` stand-in gives the unreferenced 0.0f between fn_7F202D54's constants and the vtable. The whole `.rodata` now matches (+144 code, +240 data); fn_7F202B1C and fn_7F202D54 still differ. The other units split from game/Unk7F202744 that copied the same include list may have the same extra `L""`.
+
+## game/TUnk7F05ABDC (.rodata matches)
+- No `game/TUnk7F20EFA4.h` (its `L""` isn't in the original); a `TSTRIPPED` stand-in gives the unreferenced 1.0f before Unk7F05B034's `".trb"` (+200 data).

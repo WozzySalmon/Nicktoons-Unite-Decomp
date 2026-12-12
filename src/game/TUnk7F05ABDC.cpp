@@ -1,7 +1,6 @@
 // Unit 0x7F05ABDC-0x7F05B9F8: TUnk7F05ABDC.
 #include <new>
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F20EFA4.h"
 #include "game/AApplication.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F057970.h"
@@ -162,6 +161,10 @@ TManagedModel *TUnk7F05ABDC::Unk7F05AFAC(TFile *a_pFile, const TString8 &a_rPath
 }
 
 // Loads the model for a path (a lower-case name ending in ".trb").
+// Stand-in for a stripped function: the original has an unreferenced 1.0f
+// before Unk7F05B034's ".trb".
+static TSTRIPPED void TUnk7F05ABDC_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; }
+
 TManagedModel *TUnk7F05ABDC::Unk7F05B034(const TString8 &a_rPath)
 {
     TString8 oShort((T2Allocator *)TNULL);
