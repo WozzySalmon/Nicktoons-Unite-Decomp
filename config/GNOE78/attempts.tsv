@@ -1654,3 +1654,4 @@ Unk7F1F6ED4__12TUnk7F1F6E64f	game/TUnk7F1F6E64	7F1F6ED4	claude	2026-12-12	matche
 Unk7F05CFAC__14AModelInstancefifi	game/AModelInstance	7F05CFAC	claude	2026-12-12	matched	parameter order (float, int, float, int); callee AFXMaterialHAL::Unk7F050248 is (float, int, float)
 fn_7F05C0D0	game/AModelInstance	7F05C0D0	claude	2026-12-12	nochange	12 differ: original tests the 2nd flag read with extrwi. and stores that r0 as the event (1); tail loads the byte in each arm. Tried event = flag value (13), split ifs, TUINT8 tails, bitfield struct (23)
 Unk03__15AProjectileVladf	game/AProjectileVlad	7F173240	claude	2026-12-12	matched	Unk7F174750 takes (TFLOAT, TINT): call set-up order follows parameter order
+Unk7F032BCC__18AGUIDisplayContextPC18TGUITextureSectionRC10TGUIColouriiiiii	game/AGUIDisplayContext	7F032BCC	claude	2026-12-12	matched	callee Unk7F032190 takes its int after the floats (call set-up order); objdiff 99.94 (data labels)

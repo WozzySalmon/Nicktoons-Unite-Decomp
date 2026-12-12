@@ -404,8 +404,8 @@ void AGUIDisplayContext::Unk7F032008(TINT a_iDirection, TFLOAT a_fX1, TFLOAT a_f
     m_pShader->Unk7F04AEA0(fX1, fY1, fX2, fY2, a_fDepth, a_fU1, a_fV1, a_fU2, a_fV2);
 }
 
-void AGUIDisplayContext::Unk7F032190(TINT a_iDirection, TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2,
-                                     TFLOAT a_fDepth, TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2)
+void AGUIDisplayContext::Unk7F032190(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fDepth,
+                                     TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2, TINT a_iDirection)
 {
     TFLOAT fX1 = a_fX1 + (TFLOAT)m_oClipStack.Top().m_iX;
     TFLOAT fY1 = a_fY1 + (TFLOAT)m_oClipStack.Top().m_iY;
@@ -572,7 +572,7 @@ void AGUIDisplayContext::Unk7F032BCC(const TGUITextureSection *a_pTextureSection
             fY1 += fTileHeight;
             fY2 += fTileHeight;
             for (TINT iRow = 1; iRow < iNumY; iRow++) {
-                Unk7F032190(1, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+                Unk7F032190(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 1);
                 fY1 += fTileHeight;
                 fY2 += fTileHeight;
             }
@@ -590,7 +590,7 @@ void AGUIDisplayContext::Unk7F032BCC(const TGUITextureSection *a_pTextureSection
             fX1 += fTileWidth;
             fX2 += fTileWidth;
             for (TINT iColumn = 1; iColumn < iNumX; iColumn++) {
-                Unk7F032190(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+                Unk7F032190(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
                 fX1 += fTileWidth;
                 fX2 += fTileWidth;
             }
@@ -672,7 +672,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
             fY1 += (TFLOAT)iTileHeight;
             fY2 += (TFLOAT)iTileHeight;
             for (TINT iRow = 1; iRow < iNumY; iRow++) {
-                Unk7F032190(1, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+                Unk7F032190(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 1);
                 fY1 += (TFLOAT)iTileHeight;
                 fY2 += (TFLOAT)iTileHeight;
             }
@@ -690,7 +690,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
             fX1 += (TFLOAT)iTileWidth;
             fX2 += (TFLOAT)iTileWidth;
             for (TINT iColumn = 1; iColumn < iNumX; iColumn++) {
-                Unk7F032190(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+                Unk7F032190(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
                 fX1 += (TFLOAT)iTileWidth;
                 fX2 += (TFLOAT)iTileWidth;
             }
@@ -714,7 +714,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fY1 += (TFLOAT)iTileHeight;
         fY2 += (TFLOAT)iTileHeight;
         for (TINT iRow = 1; iRow < iNumY; iRow++) {
-            Unk7F032190(1, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+            Unk7F032190(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 1);
             fY1 += (TFLOAT)iTileHeight;
             fY2 += (TFLOAT)iTileHeight;
         }
@@ -735,7 +735,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fY1 += (TFLOAT)iTileHeight;
         fY2 += (TFLOAT)iTileHeight;
         for (TINT iRow = 1; iRow < iNumY; iRow++) {
-            Unk7F032190(1, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+            Unk7F032190(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 1);
             fY1 += (TFLOAT)iTileHeight;
             fY2 += (TFLOAT)iTileHeight;
         }
@@ -756,7 +756,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fX1 += (TFLOAT)iTileWidth;
         fX2 += (TFLOAT)iTileWidth;
         for (TINT iColumn = 1; iColumn < iNumX; iColumn++) {
-            Unk7F032190(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+            Unk7F032190(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
             fX1 += (TFLOAT)iTileWidth;
             fX2 += (TFLOAT)iTileWidth;
         }
@@ -777,7 +777,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fX1 += (TFLOAT)iTileWidth;
         fX2 += (TFLOAT)iTileWidth;
         for (TINT iColumn = 1; iColumn < iNumX; iColumn++) {
-            Unk7F032190(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+            Unk7F032190(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
             fX1 += (TFLOAT)iTileWidth;
             fX2 += (TFLOAT)iTileWidth;
         }

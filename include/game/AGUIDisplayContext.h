@@ -95,8 +95,10 @@ public:
     void Unk7F03032C();
     void Unk7F032008(TINT a_iDirection, TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fDepth,
                      TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2);
-    void Unk7F032190(TINT a_iDirection, TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fDepth,
-                     TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2);
+    // a_iDirection comes after at least two floats: Unk7F032BCC's calls set
+    // f1/f2 up before r4. Any later place gives the same code; last is a guess.
+    void Unk7F032190(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fDepth, TFLOAT a_fU1,
+                     TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2, TINT a_iDirection);
     void Unk7F032BCC(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour, TINT a_iX, TINT a_iY,
                      TINT a_iWidth, TINT a_iHeight, TINT a_iOffsetX, TINT a_iOffsetY);
     void Unk7F0330B4(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour, TINT a_iX, TINT a_iY,
