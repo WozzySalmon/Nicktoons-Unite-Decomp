@@ -84,7 +84,7 @@ inline void TUnk7F057970::FillDome(const TVector4 *a_pRow0, const TVector4 *a_pR
     TFLOAT fHeightScale = 1.0f / m_fUnk10;
     TUINT16 uiVertices = iRows * uiColumns;
     TUINT16 uiIndices = iRows * 4 + uiColumns * ((iRows - 1) * 2) - 4;
-    TFLOAT fColumnScale = 1.0f / (TFLOAT)(TINT)uiColumns;
+    TFLOAT fColumnScale = 1.0f / (TFLOAT)uiColumns;
     ASysMesh *pMesh = (ASysMesh *)m_pUnk124;
     ASysMesh::LockBuffer oLock;
     pMesh->Lock(oLock);
@@ -102,7 +102,7 @@ inline void TUnk7F057970::FillDome(const TVector4 *a_pRow0, const TVector4 *a_pR
         TUINT uiColumn = iVertex % m_iUnk0C;
         if (uiColumn > uiHalf)
             uiColumn = uiHalf - (iVertex % uiHalf);
-        TFLOAT fColumnBlend = (TFLOAT)(TINT)uiColumn / (TFLOAT)(TINT)uiHalf;
+        TFLOAT fColumnBlend = (TFLOAT)uiColumn / (TFLOAT)uiHalf;
         TVector4 vLow, vHigh, vColour;
         vLow.Lerp4(*a_pRow0, *a_pRow2, fColumnBlend);
         vHigh.Lerp4(*a_pRow1, *a_pRow3, fColumnBlend);
