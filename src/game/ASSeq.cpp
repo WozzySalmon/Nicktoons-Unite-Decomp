@@ -382,17 +382,17 @@ void ASSeq::StartCommand(TINT a_iTrack)
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "popUp", -1) == 0) {
         ((ASSeqState *)TUnk7F0115C4::ms_pSingleton->GetCurrentState())->Unk7F23E46C(1);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "fog", -1) == 0) {
+        TFLOAT fStart = TStringManager::String8ToFloat(pInst->m_szArg1);
+        TFLOAT fEnd = TStringManager::String8ToFloat(pInst->m_szArg2);
         ASSeqController *pController = m_pController;
         pController->m_iUnk7C = 1;
-        pController->m_fUnk84 = TStringManager::String8ToFloat(pInst->m_szArg2);
-        pController->m_fUnk80 = TStringManager::String8ToFloat(pInst->m_szArg1);
+        pController->m_fUnk80 = fStart;
+        pController->m_fUnk84 = fEnd;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "hidePickup", -1) == 0) {
         ANTEntityManager::ms_pSingleton->Unk7F081A64(1);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "TriggerProp", -1) == 0) {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(),
-                                            pInst->m_szArg1, TNULL);
-        ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(oName);
-        oName.Release(TNULL);
+        ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(
+            TPString8::Create(TUnk80196050::GetTPString8Pool(), pInst->m_szArg1, TNULL));
         if (pEntity)
             pEntity->Unk7F08467C(TNULL, TNULL);
     } else {
