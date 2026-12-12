@@ -52,6 +52,9 @@ struct AEnemyBehaviourTask {
 // bytes before it.
 class AEnemyBehaviour : public AAIBehaviour {
     TDECLARE_CLASS();
+    // The line-of-sight callback InitialiseClass makes (a common symbol in
+    // .sbss, no initialiser).
+    static TUnk8005D1E8 *ms_pLOSCallback;
 
 public:
     AEnemyBehaviour();
@@ -75,7 +78,7 @@ public:
     ANTCharEntity *Unk7F0C13B8(TINT a_iId);
     virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
     virtual TBOOL Unk7F1B9CA0(); // slot 39
-    TBOOL NeedsNewTarget();
+    TBOOL NeedsNewTarget() TSTRIPPED;
     virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget); // slot 40
     virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
     virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity); // slot 42

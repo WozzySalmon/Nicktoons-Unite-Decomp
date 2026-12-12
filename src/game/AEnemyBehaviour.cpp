@@ -35,7 +35,7 @@ extern TFLOAT g_fUnk80195ADC __asm__("lbl_80195ADC");
 extern const TFLOAT lbl_801981D4 __asm__("lbl_801981D4");
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
-static TUnk8005D1E8 *s_pLOSCallback;
+TUnk8005D1E8 *AEnemyBehaviour::ms_pLOSCallback;
 
 TClass *AEnemyBehaviour::GetClass() const { return &ms_oClass; }
 TObject *AEnemyBehaviour::CreateTObject() { return new AEnemyBehaviour(); }
@@ -43,13 +43,13 @@ TObject *AEnemyBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPt
 
 void AEnemyBehaviour::InitialiseClass()
 {
-    s_pLOSCallback = new TUnk8005D1E8();
+    ms_pLOSCallback = new TUnk8005D1E8();
 }
 
 void AEnemyBehaviour::DeinitialiseClass()
 {
-    if (s_pLOSCallback != TNULL)
-        delete s_pLOSCallback;
+    if (ms_pLOSCallback != TNULL)
+        delete ms_pLOSCallback;
 }
 
 AEnemyBehaviour::AEnemyBehaviour() : m_fUnkE0(0.0f), m_iNumTasks(0) {}
@@ -611,7 +611,7 @@ inline void AEnemyBehaviour::Unk7F0C35D4() { m_fUnkE0 = 12.0f; }
 inline TBOOL AEnemyBehaviour::Unk7F0C35E4() { return TTRUE; }
 inline TINT AEnemyBehaviour::Unk7F0C35EC() { return 6; }
 inline TFLOAT AEnemyBehaviour::Unk7F0C35F4() { return 1.75f; }
-inline void *AEnemyBehaviour::Unk7F1B9C5C() { return s_pLOSCallback; }
+inline void *AEnemyBehaviour::Unk7F1B9C5C() { return ms_pLOSCallback; }
 inline TINT AEnemyBehaviour::Unk7F0C3608(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) { return 0; }
 inline TINT AEnemyBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) { return 0; }
 inline void AEnemyBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget) { m_pUnkC4 = a_pTarget; }

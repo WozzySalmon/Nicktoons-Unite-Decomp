@@ -1599,6 +1599,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   function with float parameters subtracts at run time, so AFairy uses a
   macro. `TRandom::GetFloatMinMax(-1.0f, 1.0f)` does fold (its `2.0f`
   multiply becomes `fadds f0,f0,f0`).
+- **A unit's zero-initialised pointer that sits among the template statics
+  at the end of `.sbss`** (with `_t14TGlobalEmitter...` and `__sn_` guards,
+  not in the unit's own `.sbss` range) is a common symbol: a static class
+  member defined without an initialiser (`TUnk8005D1E8
+  *AEnemyBehaviour::ms_pLOSCallback;`, `nm` shows `C`). A file-scope
+  `static` goes into the unit's `.sbss`, and a plain global without
+  `static` is `B` (C++ has no tentative definitions), so both move the
+  `r13` offsets of everything after them when the unit links.
 - **Function-local statics with a non-constant initialiser** (an `extern
   const` float) are zero-filled with `memset` and then stored field by
   field behind a `.sbss` guard. The compiled names are `NAME.N` for the

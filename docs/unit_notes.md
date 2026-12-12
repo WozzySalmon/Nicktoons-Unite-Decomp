@@ -13702,6 +13702,15 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 
 ## game/AEnemyBehaviour.cpp (was a class stub, NonMatching: 52 of 54 match)
 
+- **Linked (Matching), all functions match.** `Unk7F1B91EC` matched with the
+  friend test written `if (IsA(&AFriendEntity::ms_oClass)) return ...;` and
+  the distance test as `!(a_pEntity->m_fUnk168 <= g_fUnk80195ADC)` (the
+  original's `cror eq,lt`). Linking needed `NeedsNewTarget` declared
+  `TSTRIPPED` (it was emitted out of line) and the callback pointer as the
+  common symbol `AEnemyBehaviour::ms_pLOSCallback` (0x80197BE0, among the
+  template statics at the end of `.sbss`), not a file `static`. The older
+  notes below predate this.
+
 - AEnemyBehaviour (0x120 bytes, an AAIBehaviour): the parent of the enemy
   behaviours. `include/game/AEnemyBehaviour.h` was rewritten from the code:
   slots 47-66, the task history `T2Array<AEnemyBehaviourTask, 5>` at 0xE4
