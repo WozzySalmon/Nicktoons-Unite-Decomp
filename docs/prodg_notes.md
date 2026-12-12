@@ -718,6 +718,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   0xFF`, pools only 255.0 there, and a later 1.0 lands after it
   (game/AWeaponUpgradeState.cpp, `Unk7F211480Colour`).
 
+- **Pool order shows a branch written once per test:** when a constant of an
+  `if (A || B)` body sits in the pool between A's and B's constants, the
+  source wrote the body twice, `if (A) { body } else if (B) { body } else
+  ...`; GCC's cross-jumping merges the copies into the same code as `||`, but
+  the first copy is expanded before B. An inline helper called twice gives
+  the pool order too, but its reference parameters change the registers
+  (AModelInstance fn_7F05D5AC).
+
 - **A struct copy that reads the source from the frame means an inline
   setter with a reference parameter:** `p->m_v = v;` (v a named local)
   copies through `v`'s address register (`lwz rN, 4(rV)`); the original's
