@@ -19,7 +19,7 @@ public:
     void Unk7F204528(TUINT32 a_uiColour);
     // Sets the second picture's colour.
     void Unk7F204548(TUINT32 a_uiColour);
-    void Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F204564");
+    void Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk);
     void Unk7F2049D8(TINT a_iRunning);
     void Unk7F204A50(TFLOAT a_fUnk);
     void Unk7F204A64(TFLOAT a_fUnk);

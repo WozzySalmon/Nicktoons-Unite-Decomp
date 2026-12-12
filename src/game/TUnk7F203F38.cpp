@@ -167,6 +167,11 @@ void TUnk7F203F38::Unk7F204548(TUINT32 a_uiColour)
     }
 }
 
+// The index test of Unk7F204564 is an inline call: the argument's copy gives
+// the original's saved-register assignment (a plain `a_iUnk == 1` swaps
+// three of them).
+static inline TBOOL IsSecondIndex(TINT a_iIndex) { return a_iIndex == 1; }
+
 void TUnk7F203F38::Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk)
 {
     TVector2 vA0, vA1, vA2, vA3;
@@ -182,7 +187,7 @@ void TUnk7F203F38::Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk)
     T2GUITransform *pTrans = &m_pUnkC4->m_oTransform;
     TFLOAT fX = pTrans->m_aVectors[2].x;
     TFLOAT fY = pTrans->m_aVectors[2].y;
-    if (a_iUnk == 1) {
+    if (IsSecondIndex(a_iUnk)) {
         vA0 = vA3 - vStep1;
         vA1 = vA2 - vStep1;
         vB3 = vB0 + vStep2;
@@ -197,7 +202,7 @@ void TUnk7F203F38::Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk)
     m_pUnkBC->m_oPicture.Unk7F2AE6CC(&vB0, &vB1, &vB2, &vB3);
     TFLOAT fB = fH * a_fUnk;
     TFLOAT fA = fH * (1.0f - a_fUnk);
-    if (a_iUnk == 1) {
+    if (IsSecondIndex(a_iUnk)) {
         TFLOAT fW1, fH1;
         m_pUnkB8->GetDimensions(fW1, fH1);
         m_pUnkB8->m_oTransform.SetTranslation(fX, fY + fH - fB);
