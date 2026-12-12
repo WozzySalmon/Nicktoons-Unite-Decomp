@@ -71,7 +71,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-TUnk7F1DB0E0::TUnk7F1DB0E0(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName, TFLOAT a_fPeriod)
+TUnk7F1DB0E0::TUnk7F1DB0E0(const TPString8 &a_rName, TFLOAT a_fMin, TFLOAT a_fMax, TFLOAT a_fPeriod)
     : TUnk7F1DAB10(a_fMin, a_fMax, a_rName)
 {
     m_fPeriod = a_fPeriod * 0.5f;

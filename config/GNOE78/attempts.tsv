@@ -1656,3 +1656,4 @@ fn_7F05C0D0	game/AModelInstance	7F05C0D0	claude	2026-12-12	nochange	12 differ: o
 Unk03__15AProjectileVladf	game/AProjectileVlad	7F173240	claude	2026-12-12	matched	Unk7F174750 takes (TFLOAT, TINT): call set-up order follows parameter order
 Unk7F032BCC__18AGUIDisplayContextPC18TGUITextureSectionRC10TGUIColouriiiiii	game/AGUIDisplayContext	7F032BCC	claude	2026-12-12	matched	callee Unk7F032190 takes its int after the floats (call set-up order); objdiff 99.94 (data labels)
 fn_7F07BFF8	game/ANTCharEntity	7F07BFF8	claude	2026-12-12	matched	callee ANTWorldEntity::Unk7F082520 takes the frame time before the TFLOAT & (call set-up order)
+fn_7F1DB3D8	game/Unk7F1DB3D8	7F1DB3D8	claude	2026-12-12	matched	TUnk7F1DB0E0 ctor takes the name first (call set-up order); scale vector passed as a temporary

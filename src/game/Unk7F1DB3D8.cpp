@@ -63,7 +63,7 @@ static inline TBOOL HitIsCharacter(TUnk7F063540WaterBombResult *a_pHit)
 TUnk7F1DB3D8::TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                            TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
     : m_pOwner(TNULL)
-    , m_oEffect(a_f1, a_f2, a_rEffectName, (a_f3 + 0.25f + 0.25f) * 0.33333334f)
+    , m_oEffect(a_rEffectName, a_f1, a_f2, (a_f3 + 0.25f + 0.25f) * 0.33333334f)
     , m_iUnk7C(0)
     , m_fUnk80(-1.0f)
     , m_iUnk84(0)
@@ -76,8 +76,7 @@ TUnk7F1DB3D8::TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, c
         m_aoModels[i]->m_uiUnk14 |= 0x10;
         m_aoModels[i]->Unk7F05C808();
         m_aoModels[i]->Unk7F05CEC8(0, 0);
-        TVector4 vScale(0.0f, 0.0f, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk00);
-        m_aoModels[i]->Unk7F05D2F0(vScale);
+        m_aoModels[i]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk00));
     }
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;

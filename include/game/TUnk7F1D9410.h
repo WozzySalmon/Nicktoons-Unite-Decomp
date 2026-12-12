@@ -150,7 +150,7 @@ public:
 // A pulsing version (vtable lbl_8009AFB8): its size swings over a period.
 class TUnk7F1DB0E0 : public TUnk7F1DAB10 {
 public:
-    TUnk7F1DB0E0(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName, TFLOAT a_fPeriod);
+    TUnk7F1DB0E0(const TPString8 &a_rName, TFLOAT a_fMin, TFLOAT a_fMax, TFLOAT a_fPeriod);
     virtual ~TUnk7F1DB0E0() {}
     // Not a virtual: the vtable lbl_8009AFB8 keeps the base's Init (fn_7F1DAD54).
     void Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection);
