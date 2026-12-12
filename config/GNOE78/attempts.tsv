@@ -1785,3 +1785,4 @@ Unk03__20AProjectileGhostFistf	game/AProjectileGhostFist	7F184698	claude	2026-12
 Unk7F080534__12AFleabotBossP20AAnimationBreakpointPv	game/AFleabotBoss	7F100FA0	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 253 -> 252
 fn_7F1DC20C	game/Unk7F1DB3D8	7F1DC20C	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 33 -> 32
 Unk7F1DD090__16TUnk7F1DC898BeamRC8TVector4f	game/Unk7F1DC898	7F1DD090	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 3 -> 2 insns off
+fn_7F1BC054	game/AAIMoveProbe	7F1BC054	claude	2026-12-12	closer	45 -> 8: pWorld = ms_pSingleton local before vNormal. Left: stack argument store order (0x14 first in the original); 0/TTRUE/(void*) args, ?: iFlags no change; permuter can't load the unit

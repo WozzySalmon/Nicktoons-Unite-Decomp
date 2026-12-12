@@ -707,9 +707,10 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, T
     if (a_uiFlags & 2)
         iFlags = 8;
 
+    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
     TVector4 vNormal;
     TINT iOut;
-    TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
+    TUnk7F068444 *pHit = (TUnk7F068444 *)pWorld->Unk7F063110(
         static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0847A8(), *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640(),
         vDirection, &fDistance, &vNormal, 0.0f, &iOut, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20, TNULL, iFlags,
         static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnk24, 1);
