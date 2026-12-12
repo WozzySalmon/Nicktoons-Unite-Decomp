@@ -21600,3 +21600,12 @@ Not fixed:
   value (they were modelled as the constructors of three cursor classes).
   The iterator's `operator*` returns a const reference (the item is then
   read as `list + (index * 4 + 4)`).
+
+### toshi/PPropertyReader: GetValue matches (+2916)
+
+- `GetValue` matches once every token type test calls the inline
+  `Token::GetType()` (OpenBarnyard's form) rather than reading `m_eType`; the
+  inline call keeps `&oToken` in r19, which the `$` branch's `Error` call
+  reuses. `Load` (53 off, block order of the `Warning` path vs the EOF return)
+  is the only differing function left; GetType() and if/else/early-return/for
+  forms don't move it.

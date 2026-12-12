@@ -449,13 +449,13 @@ TBOOL PPropertyReader::GetValue(PPropertyValue &a_rValue)
 {
     TFileLexerUTF8::Token oToken = m_pLexer->PeekNextToken(0);
 
-    if (oToken.m_eType == TFileLexer::TOKEN_OPENBRACE) {
+    if (oToken.GetType() == TFileLexer::TOKEN_OPENBRACE) {
         // An array: { value, value... }
         PPropertyValueArray *pArray = new PPropertyValueArray(3);
         m_pLexer->GetNextToken();
 
         while (TTRUE) {
-            if (m_pLexer->PeekNextToken(0).m_eType == TFileLexer::TOKEN_CLOSEBRACE) {
+            if (m_pLexer->PeekNextToken(0).GetType() == TFileLexer::TOKEN_CLOSEBRACE) {
                 m_pLexer->GetNextToken();
                 break;
             }
@@ -467,10 +467,10 @@ TBOOL PPropertyReader::GetValue(PPropertyValue &a_rValue)
 
             TFileLexerUTF8::Token oNextToken = m_pLexer->GetNextToken();
 
-            if (oNextToken.m_eType == TFileLexer::TOKEN_COMMA)
+            if (oNextToken.GetType() == TFileLexer::TOKEN_COMMA)
                 continue;
 
-            if (oNextToken.m_eType == TFileLexer::TOKEN_CLOSEBRACE)
+            if (oNextToken.GetType() == TFileLexer::TOKEN_CLOSEBRACE)
                 break;
 
             Error(oNextToken, "Expected a comma or close brace inside a list");
@@ -480,13 +480,13 @@ TBOOL PPropertyReader::GetValue(PPropertyValue &a_rValue)
 
         a_rValue = pArray;
     }
-    else if (oToken.m_eType == TFileLexer::TOKEN_DOLLAR) {
+    else if (oToken.GetType() == TFileLexer::TOKEN_DOLLAR) {
         // A localised string: $123 (a name, $Name, leaves the value unchanged)
         m_pLexer->GetNextToken();
         oToken = m_pLexer->GetNextToken();
 
-        if (oToken.m_eType != TFileLexer::TOKEN_IDENT) {
-            if (oToken.m_eType == TFileLexer::TOKEN_INTEGER) {
+        if (oToken.GetType() != TFileLexer::TOKEN_IDENT) {
+            if (oToken.GetType() == TFileLexer::TOKEN_INTEGER) {
                 const TWCHAR *wszString = T2Locale::ms_pSingleton->GetString(oToken.GetInteger());
 
                 if (wszString) {
@@ -504,7 +504,7 @@ TBOOL PPropertyReader::GetValue(PPropertyValue &a_rValue)
             }
         }
     }
-    else if (m_pLexer->PeekNextToken(1).m_eType == TFileLexer::TOKEN_OPENSQR) {
+    else if (m_pLexer->PeekNextToken(1).GetType() == TFileLexer::TOKEN_OPENSQR) {
         // A reference to a property: name[subname]
         TPString8 strName;
         TPString8 strSubName;
