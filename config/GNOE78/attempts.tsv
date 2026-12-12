@@ -1991,3 +1991,4 @@ fn_7F2A3710	toshi/TSkeleton	7F2A3710	claude	2026-12-12	closer	102 differ (was 14
 Unk7F0828CC__13APropPlatformP12TUnk7F069E78	game/APropPlatform	7F14ED44	claude	2026-12-12	closer	fabs as __builtin_fabsf (sweep): (19, 282) -> (18, 280) (count gap, differ)
 Unk7F084834__11APropSeesawRC8TVector4P15AMotorComponent	game/APropSeesaw	7F15BEB4	claude	2026-12-12	closer	33 differ (was 46): compare forms picked from all 64 combinations (!(fValue < 0), !(oVec.x < 0), !(oVec.x >= 0), !(m_fUnk174 >= 1)); left: original loads m_fUnk174 once and branches the factor
 fn_7F1D1D40	game/Unk7F1D08E0	7F1D1D40	claude	2026-12-12	matched	objdiff counts it now: the step 50.0f as a literal (a const local pooled it before 48.0f)
+Unk7F0F3AF4__7AWalker	game/AWalker	7F0F3AF4	claude	2026-12-12	closer	const float local inlined as a literal (sweep): (3, 263) -> (1, 219) (count gap, differ)

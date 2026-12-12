@@ -315,12 +315,11 @@ void AWalker::Unk7F0F3AF4()
             ANTWorldEntity *pFound = pResults[i].m_pEntity;
             vTo = pFound->m_vTranslation;
             vDir = vTo - GetTranslation();
-            const TFLOAT fMaxHeight = 0.2f;
             TFLOAT fHeight = vDir.y;
             vDir.NormaliseXZ();
             vFace = pChar->Unk7F084050();
             vFace.NormaliseXZ();
-            if (!(vFace.GetAngleBetweenVector(vDir) >= 0.87266469f) && !(fHeight >= fMaxHeight)) {
+            if (!(vFace.GetAngleBetweenVector(vDir) >= 0.87266469f) && !(fHeight >= 0.2f)) {
                 TVector4 vPush = mHand.GetTranslation();
                 if (pFound->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
                     if (static_cast<APlayerEntity *>(pFound)->Unk7F0A5660()->Unk7F1ED4DC())
