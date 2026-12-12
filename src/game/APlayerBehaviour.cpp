@@ -50,14 +50,6 @@
 #include <string.h>
 
 
-// Constants this unit owns. The .sdata ones are defined here; the .rodata
-// ones are written as literals in the functions that use them.
-static TFLOAT s_fAPlayerBehaviourSpeed = 2.0f;
-static TFLOAT s_fAPlayerBehaviourBound = 2.0f;
-static TFLOAT s_fAPlayerBehaviourAccel = 3.0f;
-static TFLOAT s_fAPlayerBehaviourCloseRange = 1.2f;
-static TFLOAT s_fAPlayerBehaviourSearchRange = 5.0f;
-static TINT s_iAPlayerBehaviourMaxNodes = 20;
 // FLT_MAX, in .sdata2 (another unit's constant).
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 // 0x7FFFFFFF, in .sdata2 (another unit's constant, next to FLT_MAX).
@@ -97,11 +89,6 @@ TFLOAT Unk7F299154(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("Un
 
 // Globals read by this unit (sdata).
 extern TINT *lbl_80195A54 __asm__("lbl_80195A54");
-extern TClass *lbl_80195A68[1];
-// The most candidate nodes of the target search (100; two floats, 0.5f and
-// 1.0f, follow it).
-extern TINT lbl_80195A70;
-extern TUnk7F0B2034 *lbl_80195A7C __asm__("lbl_80195A7C");
 extern TINT lbl_80195CC0 __asm__("lbl_80195CC0");
 
 
@@ -127,6 +114,26 @@ static const TAPlayerBehaviourEnemyTable s_oAPlayerBehaviourEnemyTable __asm__("
 };
 
 TClass *APlayerBehaviour::GetClass() const { return &ms_oClass; }
+
+// Constants this unit owns. The .sdata ones are defined here, in address
+// order (the unreferenced ones too) and after GetClass, which names the
+// unit's _GLOBAL_ functions; the .rodata ones are written as literals
+// in the functions that use them.
+TFLOAT s_fAPlayerBehaviourSpeed = 2.0f;
+TFLOAT s_fAPlayerBehaviourBound = 2.0f;
+TFLOAT s_fAPlayerBehaviourAccel = 3.0f;
+// The classes slot 27 tests the entity against.
+TClass *lbl_80195A68[1] = { &AEnemy::ms_oClass };
+TFLOAT s_fAPlayerBehaviourCloseRange = 1.2f;
+// The most candidate nodes of the target search.
+TINT lbl_80195A70 = 100;
+TFLOAT lbl_80195A74 = 0.5f;
+TFLOAT lbl_80195A78 = 1.0f;
+TUnk7F0B2034 *lbl_80195A7C __asm__("lbl_80195A7C") = TNULL;
+TFLOAT s_fAPlayerBehaviourSearchRange = 5.0f;
+TFLOAT lbl_80195A84 = 40.0f;
+TINT s_iAPlayerBehaviourMaxNodes = 20;
+TINT lbl_80195A8C = 0;
 TObject *APlayerBehaviour::CreateTObject() { return new APlayerBehaviour(); }
 TObject *APlayerBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APlayerBehaviour(); }
 
@@ -304,6 +311,36 @@ TBOOL APlayerBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
     return TFALSE;
 }
 
+TINT APlayerBehaviour::Unk7F0B05B4()
+{
+    TINT iValue = ((ANTCharEntity *)m_pUnk0C)->m_iUnk180;
+    if (iValue > 0x59)
+        return lbl_80195A54[0];
+    if (iValue > 0x4F)
+        return lbl_80195A54[1];
+    if (iValue > 0x45)
+        return lbl_80195A54[2];
+    if (iValue > 0x3B)
+        return lbl_80195A54[3];
+    if (iValue > 0x31)
+        return lbl_80195A54[4];
+    if (iValue > 0x27)
+        return lbl_80195A54[5];
+    if (iValue > 0x1D)
+        return lbl_80195A54[6];
+    if (iValue > 0x13)
+        return lbl_80195A54[7];
+    if (iValue > 9)
+        return lbl_80195A54[8];
+    return lbl_80195A54[9];
+}
+
+TBOOL APlayerBehaviour::Unk7F0B067C()
+{
+    TINT iThreshold = Unk7F0B05B4();
+    return ARandom::GetSingleton()->m_oRandom.GetInt(100) < iThreshold;
+}
+
 void APlayerBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
     if (m_iUnkF0 != 0)
@@ -358,36 +395,6 @@ void APlayerBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector
     }
 }
 
-TINT APlayerBehaviour::Unk7F0B05B4()
-{
-    TINT iValue = ((ANTCharEntity *)m_pUnk0C)->m_iUnk180;
-    if (iValue > 0x59)
-        return lbl_80195A54[0];
-    if (iValue > 0x4F)
-        return lbl_80195A54[1];
-    if (iValue > 0x45)
-        return lbl_80195A54[2];
-    if (iValue > 0x3B)
-        return lbl_80195A54[3];
-    if (iValue > 0x31)
-        return lbl_80195A54[4];
-    if (iValue > 0x27)
-        return lbl_80195A54[5];
-    if (iValue > 0x1D)
-        return lbl_80195A54[6];
-    if (iValue > 0x13)
-        return lbl_80195A54[7];
-    if (iValue > 9)
-        return lbl_80195A54[8];
-    return lbl_80195A54[9];
-}
-
-TBOOL APlayerBehaviour::Unk7F0B067C()
-{
-    TINT iThreshold = Unk7F0B05B4();
-    return ARandom::GetSingleton()->m_oRandom.GetInt(100) < iThreshold;
-}
-
 void APlayerBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
 {
     TUnk7F0AEBDCNode *pOld = m_pUnkC4;
@@ -427,16 +434,6 @@ TFLOAT APlayerBehaviour::Unk7F1B9C44()
     return 2.5f;
 }
 
-TFLOAT APlayerBehaviour::Unk7F1B9C14()
-{
-    TINT iUnk = 1;
-    if (!(m_oFlags1C.m_Values[0] & 0x10))
-        iUnk = 0;
-    if (iUnk == 1)
-        return 25.0f;
-    return 6.0f;
-}
-
 TBOOL APlayerBehaviour::Unk7F0B0E4C(ANTWorldEntity *a_pCaller)
 {
     if (m_iUnkF0 != 0)
@@ -445,6 +442,16 @@ TBOOL APlayerBehaviour::Unk7F0B0E4C(ANTWorldEntity *a_pCaller)
     if (pSchedule->Unk7F1C168C(2))
         return pSchedule->Unk7F1C1548(2);
     return TFALSE;
+}
+
+TFLOAT APlayerBehaviour::Unk7F1B9C14()
+{
+    TINT iUnk = 1;
+    if (!(m_oFlags1C.m_Values[0] & 0x10))
+        iUnk = 0;
+    if (iUnk == 1)
+        return 25.0f;
+    return 6.0f;
 }
 
 // Slot 48: sends the owner's schedule to the end of a_pSeesaw farther from a_pEntity.
@@ -620,6 +627,8 @@ TINT APlayerBehaviour::Unk7F0B1CB0()
         ANTWorldEntity *pTarget = (ANTWorldEntity *)m_pUnk128;
         if (pTarget == TNULL)
             return 0;
+        // Unused: the original's frame keeps 16 bytes for a vector local.
+        TVector4 vUnused;
         TUnk7F0B2034 *pSearch = &m_oUnk130;
         const TVector4 *pPosition = TUnk80195960::ms_pSingleton->Unk7F0729A4();
         TFLOAT fRange = TUnk80195960::ms_pSingleton->Unk7F07293C();
@@ -663,15 +672,6 @@ TFLOAT APlayerBehaviour::Unk7F1B9C50()
     return 1.5f;
 }
 
-void APlayerBehaviour::SetUnk10(TINT a_iUnk)
-{
-    m_iUnk10 = a_iUnk;
-    if (a_iUnk == 0 && m_pUnk128 != TNULL) {
-        ((APlayerEntity *)m_pUnk128)->Unk7F0A69BC((ANTWorldEntity *)m_pUnk0C);
-        m_pUnk128 = (void *)a_iUnk;
-    }
-}
-
 void APlayerBehaviour::Unk8()
 {
     if (m_pUnk128 != TNULL) {
@@ -682,6 +682,15 @@ void APlayerBehaviour::Unk8()
     if (pUnk->m_bUnkFB8 != 0)
         pUnk->Unk7F0B2194();
     AAIBehaviour::Unk8();
+}
+
+void APlayerBehaviour::SetUnk10(TINT a_iUnk)
+{
+    m_iUnk10 = a_iUnk;
+    if (a_iUnk == 0 && m_pUnk128 != TNULL) {
+        ((APlayerEntity *)m_pUnk128)->Unk7F0A69BC((ANTWorldEntity *)m_pUnk0C);
+        m_pUnk128 = (void *)a_iUnk;
+    }
 }
 
 TUnk7F0B2034::TUnk7F0B2034()
@@ -787,9 +796,9 @@ TClass APlayerBehaviour::ms_oClass("APlayerBehaviour", &AAIBehaviour::ms_oClass,
                                    sizeof(APlayerBehaviour), 16);
 TUnk7F1C2928 s_aAPlayerBehaviourList;
 
-// Written after the class registration so that GCC emits it after the
-// static initialiser, as in the original unit.
-TBOOL TUnk7F0B2760::Unk5(TUnk7F068444 *a_pHit)
+// Inline (only the vtable needs it), so GCC writes it after the static
+// initialiser, as in the original unit.
+inline TBOOL TUnk7F0B2760::Unk5(TUnk7F068444 *a_pHit)
 {
     if (a_pHit->m_pUnk34->IsExactly(&ATeleportBlocker::ms_oClass)) {
         ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(

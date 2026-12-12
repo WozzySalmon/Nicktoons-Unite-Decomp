@@ -21515,3 +21515,24 @@ Not fixed:
   - game/AProjectileGhostFist: `Unk7F1842F0` resets `m_fUnk40` to 0.0f (not 1.0f), builds the direction with w = 0.0f, and sets `m_fUnkA0 = pi * 0.25f` before `m_fUnkE0 = pi * 1.75f` (not 0.4375f); `Unk03` ends the shot at `m_fUnk40 >= 0.4f` (not 1.0f) and steps by pi/60 (not pi * 0.025). The pool also needs a stand-in returning `"ribbon_particles"` before the constructor (GCC shares one literal per file, so the first user decides where it sits) and a -1.0f stand-in before the vtable (+252).
   - game/AProjectileCrockerToyBlast `Unk03`: the helper is first ticked with `a_fDeltaTime` (not 0.0f), the impact point moves by `y += -0.02f` (not -0.01f) and the blast size is `m_fUnkA4 * 0.55f` (not 0.05f). A `case 0: break;` in the state switch gives the original's compare tree (`beq 1; ble default; cmpwi 2`). With a -1.0f stand-in before the vtable the pool matches (+152); the function is one instruction short, with one more saved register than the original.
   - game/AProjectileWaterCannon and TUnk7F057970: see their own entries.
+
+### APlayerBehaviour is LINKED; the playerAIParams data unit
+
+- `Unk7F0B1CB0` matches with an unused `TVector4` local (the original's frame
+  has 16 more bytes; see prodg_notes "unused locals").
+- The `"bad_alloc"` at 0x8005AFE8 (before APlayerBehaviour's own at
+  0x8005B018) with `"data/Common/playerAIParams.trb"` after it is a unit with
+  no code: game/Unk8005AFE8.cpp owns that `.rodata` and `.sdata`
+  0x80195A50-0x80195A5C (the file's TRB, its symbol, the file name pointer).
+  game/Unk7F06A114.cpp loads and frees the file; APlayerBehaviour reads the
+  symbol as an int array (`lbl_80195A54`).
+- APlayerBehaviour's `.sdata` (0x80195A5C-0x80195A90) holds four words no code
+  reads (0.5f, 1.0f after the 100 at 0x70, 40.0f after the search range,
+  a 0 after the node count). `.sdata` objects are at most 8 bytes, so the old
+  12- and 8-byte labels were split into 4-byte ones. They are globals (an
+  unreferenced static is not written) defined after `GetClass` (the first
+  global names `_GLOBAL_.I/.D`).
+- Link order needed three swaps (`Unk7F0B05B4`/`Unk7F0B067C` before
+  `Unk7F1B88AC`, `Unk7F0B0E4C` before `Unk7F1B9C14`, `Unk8` before
+  `SetUnk10`), and `TUnk7F0B2760::Unk5` is `inline` so it comes after the
+  static initialiser.

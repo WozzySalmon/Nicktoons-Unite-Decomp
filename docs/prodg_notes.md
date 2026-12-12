@@ -1719,6 +1719,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   (AGiantClam `Unk145`, `Unk7F08470C`).
 - `_GLOBAL_.I/.D.<name>` is named after the file's first global, which for
   a class file is `GetClass__C<class>`; rename the pair after a split.
+  An initialised global variable counts too: defined above `GetClass` it
+  names the pair (`_GLOBAL_.I.s_fAPlayerBehaviourSpeed`), so a unit's
+  `.sdata` definitions go after the first function when the original's
+  pair is named after `GetClass` (APlayerBehaviour).
 - **A 1-byte stack temporary passed as `this` (`stb r27,0x20(r1)` with
   `r27 = 0`, then `addi r3,r1,0x20`)** is a value-initialised empty functor,
   `SortResults()(a, b)`: OpenToshi's `T2SortedVector::FindInsertionPoint`.
