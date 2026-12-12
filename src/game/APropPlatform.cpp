@@ -93,7 +93,7 @@ void APropPlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
             oEntry.m_af20[3] = p[6];
             if (fabs(oEntry.m_af20[2]) < g_fEpsilon)
                 oEntry.m_af20[2] = 0.3f;
-            if (oEntry.m_af20[1] > 0.0f && oEntry.m_af20[1] <= oEntry.m_af20[3])
+            if (oEntry.m_af20[1] > 0.0f && !(oEntry.m_af20[1] > oEntry.m_af20[3]))
                 oEntry.m_af20[3] = oEntry.m_af20[1] - 0.1f;
             m_oEntries.PushBack(oEntry);
         }

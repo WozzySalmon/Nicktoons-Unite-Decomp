@@ -127,7 +127,7 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     if (m_eFlags & FLAGS_OPACITY) {
         if (m_fOpacity <= 0.0f)
             return TFALSE;
-    } else if ((m_eFlags & FLAGS_DISTANCE_CULLING) && fDistance >= m_fFadeStart && m_fFadeStart < m_fFadeEnd &&
+    } else if ((m_eFlags & FLAGS_DISTANCE_CULLING) && fDistance >= m_fFadeStart && !(m_fFadeStart >= m_fFadeEnd) &&
                fDistance > m_fFadeEnd) {
         return TFALSE;
     }
@@ -145,7 +145,7 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     TINT iLOD = 0;
     TFLOAT fLODDistance = fDistance;
     TFLOAT fFOV = pContext->m_pCamera->GetFOV();
-    if (fFOV < 1.0f)
+    if (!(fFOV >= 1.0f))
         fLODDistance = fDistance - (1.0f - fFOV) * 16.0f;
 
     for (TINT i = pModel->m_iNumLODs - 1; i > 0; i--) {

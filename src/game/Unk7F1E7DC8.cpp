@@ -132,7 +132,7 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
         if (!pPlayer->m_oComponents.m_pMotor->Unk15())
             continue;
         TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, m_vUnk30);
-        if (fRadius < fDist || fMin > fDist)
+        if (!(fRadius >= fDist) || !(fMin <= fDist))
             continue;
         AShield *pShield = pPlayer->Unk7F0A5660();
         TObject *pSender = static_cast<TObject *>(m_pUnk40);

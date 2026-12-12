@@ -153,7 +153,7 @@ void APropCalamitousBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_fUnk17C += a_fDeltaTime;
         TFLOAT fAlpha = (Unk7F312518(0x10, m_fUnk17C * lbl_801984D0 * m_fUnk178) + 1.0f) * 0.5f *
                             (m_fUnk184 - m_fUnk180) + m_fUnk180;
-        if (fAlpha > fMaxAlpha)
+        if (!(fAlpha <= fMaxAlpha))
             fAlpha = fMaxAlpha;
 
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();

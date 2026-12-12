@@ -511,7 +511,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
             break;
         case 0:
-            if (!(vDiff.y > -0.13831878f) && !(vDiff.y < -1.9896696f)) {
+            if (vDiff.y <= -0.13831878f && vDiff.y >= -1.9896696f) {
                 TFLOAT fZ = (vDiff.y - -0.13831878f) * -0.54014617f;
                 TVector4 v20;
                 v20.Set(1.0f, 1.0f, fZ, 1.0f);

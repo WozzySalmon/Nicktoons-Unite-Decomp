@@ -172,11 +172,11 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     if (!(fX <= 1.0f))
         fX = 1.0f;
     TFLOAT fSin = TMath::Unk7F312088(1.0f - fX * fX);
-    if (vRight.x > 1.0f || vDir.z > 1.0f)
+    if (!(vRight.x <= 1.0f) || !(vDir.z <= 1.0f))
         fSin = -fSin;
 
     TFLOAT fAngleX, fAngleY, fAngleZ;
-    if (fSin > 0.001f || fSin < -0.001f) {
+    if (!(fSin <= 0.001f) || !(fSin >= -0.001f)) {
         TFLOAT fInv = 1.0f / fSin;
         fAngleX = TMath::Unk7F3115AC(vDir.y * fInv, vDir.z * fInv);
         fAngleY = TMath::Unk7F3115AC(fX, fSin);

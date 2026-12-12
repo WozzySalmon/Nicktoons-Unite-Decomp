@@ -397,7 +397,7 @@ void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     vDirection.NormaliseXZ();
     vFacing.NormaliseXZ();
     TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
-    if ((!(fAngle < -lbl_801984CC) && !(fAngle > lbl_801984CC)) || Unk7F084674() != 0) {
+    if ((fAngle >= -lbl_801984CC && fAngle <= lbl_801984CC) || Unk7F084674() != 0) {
         Unk7F0E9BCC();
         AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
         TUnk80195D48::ms_pSingleton->Unk7F1D9870(pEntity);

@@ -213,7 +213,7 @@ TVector2 &Unk7F0BBCA8(TVector2 &a_rOut, TInputInterface::InputEvent *a_pEvent, T
 
 TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent)
 {
-    if (m_iUnk10 == 0 || m_fUnk98 > 0.0f)
+    if (m_iUnk10 == 0 || !(m_fUnk98 <= 0.0f))
         return 0;
 
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;

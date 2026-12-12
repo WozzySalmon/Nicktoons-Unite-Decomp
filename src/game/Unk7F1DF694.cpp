@@ -126,7 +126,7 @@ void TUnk7F1DF694::Unk7F1DF8B0()
         TFLOAT fDistance = 10.0f;
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 2, -0xB1, 0x27);
-        if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {
+        if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
             if (Unk7F069704(pHit)->m_ucUnkB8 & 0x80) {
                 TVector4 vOffset = TVector4::VEC_POSY * fDistance;
                 TVector4 vGround = vPosition + vOffset;

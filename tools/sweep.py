@@ -13,15 +13,16 @@ expression over the whole file, and its replacement). The script:
    (with --all: replaces every match in the file at once instead, for
    rewrites that only pay off together, since one extra instruction moves
    every later branch target and makes a single change look worse);
-3. compares each changed file with its committed copy (`git show HEAD:`)
-   using `fncmp --all`, and puts the committed copy back unless a function
+3. compares each changed file with its copy from before the run (so
+   sweeps can be chained without committing in between) using
+   `fncmp --all`, and puts that copy back unless a function
    became VERIFIED, or the file's total of differing instructions did not go
    up while the total instruction-count gap or the differing total went down.
    trysub ranks the count gap first, so a change can pass it while making
    many more instructions differ; this step drops those.
 
-Run it on a clean tree (it compares with HEAD) and don't build while it
-runs. Read the kept changes before committing: a rewrite can compile to the
+Don't build or edit the files while it runs.
+Read the kept changes before committing: a rewrite can compile to the
 same code for a different reason, or change behaviour. In particular, a
 write through a getter that returns a copy (`GetPosition().y += f` with
 `TVector3 GetPosition() const`) compiles, drops the store and so can look
@@ -72,10 +73,10 @@ def score(path):
     return verified, gap, differ
 
 
-def judge(path):
+def judge(path, before):
     new = score(path)
     cur = open(path).read()
-    head = subprocess.run(["git", "show", "HEAD:" + path], capture_output=True, text=True).stdout
+    head = before
     open(path, "w").write(head)
     old = score(path)
     if new[0] + new[2] == 0:  # nothing compiled (a compile error): never keep
@@ -98,6 +99,7 @@ def main():
 
     files = args.files or candidate_files(args.pattern)
     print(f"sweep: {len(files)} files", flush=True)
+    before = {path: open(path).read() for path in files}
 
     def run_all(path):
         text = open(path).read()
@@ -116,10 +118,9 @@ def main():
     with ThreadPoolExecutor(args.jobs) as ex:
         list(ex.map(run, files))
 
-    changed = subprocess.run(["git", "diff", "--name-only", "--"] + files,
-                             capture_output=True, text=True).stdout.split()
+    changed = [path for path in files if open(path).read() != before[path]]
     with ThreadPoolExecutor(args.jobs) as ex:
-        for path, keep, old, new in ex.map(judge, changed):
+        for path, keep, old, new in ex.map(lambda path: judge(path, before[path]), changed):
             print(f"{path} {'KEEP' if keep else 'REVERT'} (verified, gap, differ) {old} -> {new}", flush=True)
 
 

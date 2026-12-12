@@ -846,7 +846,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
         TUnk7F06FAC0Node *pNode = itNode;
         ++itNode;
         pNode->m_fValue = pNode->m_fValue + a_fDeltaTime;
-        if (!(pNode->m_fValue < 1.0f)) {
+        if (pNode->m_fValue >= 1.0f) {
             pNode->m_pEntity->Unk7F084620(1.0f);
             pNode->m_pEntity->m_pUnkBCList = TNULL;
             pNode->Remove();

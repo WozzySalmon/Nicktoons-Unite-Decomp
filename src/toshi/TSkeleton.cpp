@@ -531,7 +531,7 @@ void TSkeletonInstance::UpdateState()
     lbl_801960B4 = lbl_801960B8 == this || lbl_801960BC;
 
     TFLOAT fOneOverTotalWeight = 1.0f;
-    if (!(m_fTotalWeight <= 1.0f))
+    if (m_fTotalWeight > 1.0f)
         fOneOverTotalWeight = 1.0f / m_fTotalWeight;
 
     TKeyframeLibraryInstance &rKeyLibrary = m_pSkeleton->m_KeyLibraryInstance;
@@ -549,7 +549,7 @@ void TSkeletonInstance::UpdateState()
             TFLOAT fLerpProgress = pSeqBone->GetKeyPair(it->m_fSeqTime, it->GetBones()[i], iLerpFromIndex, iLerpToIndex);
             TFLOAT fWeightRatio = it->m_fWeight * fOneOverTotalWeight;
 
-            if (!(fWeightRatio <= 0.0f) && pSeqBone->m_iNumKeys != 0) {
+            if (fWeightRatio > 0.0f && pSeqBone->m_iNumKeys != 0) {
                 TSkeletonSequenceBone::Key *pFromKey = &pSeqBone->m_aKeys[(TUINT16)iLerpFromIndex];
                 TSkeletonSequenceBone::Key *pToKey = &pSeqBone->m_aKeys[(TUINT16)iLerpToIndex];
                 const TAnimQuaternionKey *pFromQuat = &rKeyLibrary.m_pQuaternions[pFromKey->m_uiQuaternion];
@@ -720,7 +720,7 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
     m_fSeqTime += fDelta;
 
     if (pSequence->m_eMode == 0 && !(m_eFlags & Flags_Managed)) {
-        if (!(m_fSpeed >= 0.0f) && !(m_fSeqTime >= 0.0f)) {
+        if (m_fSpeed < 0.0f && m_fSeqTime < 0.0f) {
             m_fSeqTime = pSequence->m_fDuration;
         } else if (!(m_fSeqTime < pSequence->m_fDuration)) {
             m_fSeqTime -= fn_7F28FD88(m_fSeqTime / pSequence->m_fDuration) * pSequence->m_fDuration;
@@ -728,11 +728,11 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
                 GetBones()[i] = 0;
         }
     } else {
-        if (!(m_fSeqTime >= 0.0f) && !(m_fSpeed >= 0.0f))
+        if (m_fSeqTime < 0.0f && m_fSpeed < 0.0f)
             m_fSeqTime = pSequence->m_fDuration;
-        if (!(m_fSeqTime >= 0.0f))
+        if (m_fSeqTime < 0.0f)
             m_fSeqTime = 0.0f;
-        else if (!(m_fSeqTime <= pSequence->m_fDuration))
+        else if (m_fSeqTime > pSequence->m_fDuration)
             m_fSeqTime = pSequence->m_fDuration;
     }
 
@@ -745,7 +745,7 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
         }
         break;
     case STATE_PLAYING:
-        if ((m_eFlags & Flags_Managed) && m_fTotalTime >= pSequence->m_fDuration)
+        if ((m_eFlags & Flags_Managed) && !(m_fTotalTime < pSequence->m_fDuration))
             m_eState = STATE_BLENDING_OUT;
         break;
     case STATE_BLENDING_OUT:
