@@ -73,69 +73,6 @@ TFLOAT T2GUIFont::GetTextWidth(const TWCHAR *a_wszText, TFLOAT a_fScale)
     return 0.0f;
 }
 
-TFLOAT T2GUIFont::GetTextWidth(const TWCHAR *a_wszText, TINT a_iTextLength, TFLOAT a_fScale)
-{
-    TINT iWidth = 0;
-    for (TINT i = 0; i < a_iTextLength; i++, a_wszText++) {
-        T2GUIFontDef *pDef = m_pFontDef;
-        TUINT uiChar = *a_wszText;
-        if (uiChar >= pDef->m_uiMinCharacter && uiChar <= pDef->m_uiMaxCharacter) {
-            TINT iIndex = pDef->m_pCharactersMap[uiChar - pDef->m_uiMinCharacter];
-            if (iIndex >= 0) {
-                T2GUIFontDefCharacterData *pData = &pDef->m_pCharactersData[iIndex];
-                iWidth += pData->m_iLeftPadding + pData->m_uiCharWidth + pData->m_iRightPadding + pDef->m_iLetterSpacing;
-            }
-        }
-    }
-    return (TFLOAT)iWidth * a_fScale;
-}
-
-void T2GUIFont::DrawTextSingleLine(const TWCHAR *a_wszText, TINT a_iTextLength, TFLOAT a_fX, TFLOAT a_fY, TINT a_iColour,
-                                   TFLOAT a_fScale, CharCallback a_fnCallback)
-{
-    TFLOAT fOffsetX = 0.0f;
-    TFLOAT fOffsetY = 0.0f;
-    TUnk7F2AE894 *pRenderer = GetRenderer();
-    TFLOAT fX = a_fX;
-    pRenderer->SetMaterial(m_pMaterial);
-    pRenderer->Unk11(a_iColour);
-    TFLOAT fXToUV = 1.0f / pRenderer->GetWidth(m_pMaterial);
-    TFLOAT fYToUV = 1.0f / pRenderer->GetHeight(m_pMaterial);
-    const TWCHAR *pChar = a_wszText;
-    for (TINT i = 0; i < a_iTextLength; i++, pChar++) {
-        T2GUIFontDef *pDef = m_pFontDef;
-        TUINT uiChar = *pChar;
-        if (uiChar >= pDef->m_uiMinCharacter && uiChar <= pDef->m_uiMaxCharacter) {
-            TINT iIndex = pDef->m_pCharactersMap[uiChar - pDef->m_uiMinCharacter];
-            if (iIndex >= 0) {
-                T2GUIFontDefCharacterData *pData = &pDef->m_pCharactersData[iIndex];
-                fX += pData->m_iLeftPadding * a_fScale;
-                if (pData->m_uiCharWidth != 0 && pData->m_uiCharHeight != 0) {
-                    TFLOAT fU0 = pData->m_uiPosX * fXToUV;
-                    TFLOAT fV0 = pData->m_uiPosY * fYToUV;
-                    TFLOAT fU1 = (pData->m_uiPosX + pData->m_uiCharWidth + 1) * fXToUV;
-                    TFLOAT fV1 = (pData->m_uiPosY + pData->m_uiCharHeight + 1) * fYToUV;
-                    TFLOAT fTop = (pDef->m_uiLineHeight - pData->m_uiCharHeight + pData->m_iYOffset) * a_fScale + a_fY;
-                    TFLOAT fRight = (pData->m_uiCharWidth + 1) * a_fScale + fX;
-                    TFLOAT fBottom = (pData->m_uiCharHeight + 1) * a_fScale + fTop;
-                    if (a_fnCallback)
-                        a_fnCallback(i, &fOffsetX, &fOffsetY);
-                    TVector2 vecMin;
-                    TVector2 vecMax;
-                    TVector2 vecUV0;
-                    TVector2 vecUV1;
-                    vecMin.Set(fX + fOffsetX, fTop + fOffsetY);
-                    vecUV0.Set(fU0, fV0);
-                    vecMax.Set(fRight + fOffsetX, fBottom + fOffsetY);
-                    vecUV1.Set(fU1, fV1);
-                    pRenderer->RenderRectangle(vecMin, vecMax, vecUV0, vecUV1);
-                }
-                fX += (pData->m_uiCharWidth + pData->m_iRightPadding + m_pFontDef->m_iLetterSpacing) * a_fScale;
-            }
-        }
-    }
-}
-
 TFLOAT T2GUIFont::GetTextHeightWrapped(const TWCHAR *a_wszText, TFLOAT a_fMaxWidth, TFLOAT a_fScale)
 {
     TFLOAT fHeight = 0.0f;
@@ -259,4 +196,81 @@ void T2GUIFont::DrawTextWrapped(const TWCHAR *a_wszText, TFLOAT a_fX, TFLOAT a_f
             a_fY += fLineStep;
         }
     }
+}
+
+// Stand-ins for two functions the original linker removed: their
+// constants sit after DrawTextWrapped's and after DrawTextSingleLine's.
+static TSTRIPPED TFLOAT T2GUIFont_StrippedA(TINT a_iValue, TFLOAT a_fValue)
+{
+    return (TFLOAT)a_iValue * 0.5f + (a_fValue > 0.0f ? a_fValue : 0.0f);
+}
+
+void T2GUIFont::DrawTextSingleLine(const TWCHAR *a_wszText, TINT a_iTextLength, TFLOAT a_fX, TFLOAT a_fY, TINT a_iColour,
+                                   TFLOAT a_fScale, CharCallback a_fnCallback)
+{
+    TFLOAT fOffsetX = 0.0f;
+    TFLOAT fOffsetY = 0.0f;
+    TUnk7F2AE894 *pRenderer = GetRenderer();
+    TFLOAT fX = a_fX;
+    pRenderer->SetMaterial(m_pMaterial);
+    pRenderer->Unk11(a_iColour);
+    TFLOAT fXToUV = 1.0f / pRenderer->GetWidth(m_pMaterial);
+    TFLOAT fYToUV = 1.0f / pRenderer->GetHeight(m_pMaterial);
+    const TWCHAR *pChar = a_wszText;
+    for (TINT i = 0; i < a_iTextLength; i++, pChar++) {
+        T2GUIFontDef *pDef = m_pFontDef;
+        TUINT uiChar = *pChar;
+        if (uiChar >= pDef->m_uiMinCharacter && uiChar <= pDef->m_uiMaxCharacter) {
+            TINT iIndex = pDef->m_pCharactersMap[uiChar - pDef->m_uiMinCharacter];
+            if (iIndex >= 0) {
+                T2GUIFontDefCharacterData *pData = &pDef->m_pCharactersData[iIndex];
+                fX += pData->m_iLeftPadding * a_fScale;
+                if (pData->m_uiCharWidth != 0 && pData->m_uiCharHeight != 0) {
+                    TFLOAT fU0 = pData->m_uiPosX * fXToUV;
+                    TFLOAT fV0 = pData->m_uiPosY * fYToUV;
+                    TFLOAT fU1 = (pData->m_uiPosX + pData->m_uiCharWidth + 1) * fXToUV;
+                    TFLOAT fV1 = (pData->m_uiPosY + pData->m_uiCharHeight + 1) * fYToUV;
+                    TFLOAT fTop = (pDef->m_uiLineHeight - pData->m_uiCharHeight + pData->m_iYOffset) * a_fScale + a_fY;
+                    TFLOAT fRight = (pData->m_uiCharWidth + 1) * a_fScale + fX;
+                    TFLOAT fBottom = (pData->m_uiCharHeight + 1) * a_fScale + fTop;
+                    if (a_fnCallback)
+                        a_fnCallback(i, &fOffsetX, &fOffsetY);
+                    TVector2 vecMin;
+                    TVector2 vecMax;
+                    TVector2 vecUV0;
+                    TVector2 vecUV1;
+                    vecMin.Set(fX + fOffsetX, fTop + fOffsetY);
+                    vecUV0.Set(fU0, fV0);
+                    vecMax.Set(fRight + fOffsetX, fBottom + fOffsetY);
+                    vecUV1.Set(fU1, fV1);
+                    pRenderer->RenderRectangle(vecMin, vecMax, vecUV0, vecUV1);
+                }
+                fX += (pData->m_uiCharWidth + pData->m_iRightPadding + m_pFontDef->m_iLetterSpacing) * a_fScale;
+            }
+        }
+    }
+}
+
+static TSTRIPPED TFLOAT T2GUIFont_StrippedB(TINT a_iValue, TFLOAT a_fValue)
+{
+    if (a_fValue > 0.0f)
+        return (TFLOAT)a_iValue - 1.0f;
+    return a_fValue;
+}
+
+TFLOAT T2GUIFont::GetTextWidth(const TWCHAR *a_wszText, TINT a_iTextLength, TFLOAT a_fScale)
+{
+    TINT iWidth = 0;
+    for (TINT i = 0; i < a_iTextLength; i++, a_wszText++) {
+        T2GUIFontDef *pDef = m_pFontDef;
+        TUINT uiChar = *a_wszText;
+        if (uiChar >= pDef->m_uiMinCharacter && uiChar <= pDef->m_uiMaxCharacter) {
+            TINT iIndex = pDef->m_pCharactersMap[uiChar - pDef->m_uiMinCharacter];
+            if (iIndex >= 0) {
+                T2GUIFontDefCharacterData *pData = &pDef->m_pCharactersData[iIndex];
+                iWidth += pData->m_iLeftPadding + pData->m_uiCharWidth + pData->m_iRightPadding + pDef->m_iLetterSpacing;
+            }
+        }
+    }
+    return (TFLOAT)iWidth * a_fScale;
 }
