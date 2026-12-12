@@ -371,7 +371,7 @@ TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pM
     TFLOAT fValue = m_fUnk170 * oVec.x;
     TFLOAT fDiff = 0.0f;
     bool bNegative = false;
-    if (fValue >= 0.0f) {
+    if (!(fValue < 0.0f)) {
         if (fValue >= a_rcVec.y) {
             return TVector4(0.0f, 0.0f, 0.0f, -1.0f);
         } else {
@@ -382,7 +382,7 @@ TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pM
         fDiff = fValue - oOut.y;
     }
     TFLOAT fFactor = 0.0f;
-    bool bPositive = (oVec.x >= 0.0f && m_fUnk174 > 0.0f) || (oVec.x < 0.0f && m_fUnk174 < 1.0f);
+    bool bPositive = (!(oVec.x < 0.0f) && m_fUnk174 > 0.0f) || (!(oVec.x >= 0.0f) && !(m_fUnk174 >= 1.0f));
     if (bPositive && !bNegative)
         fFactor = (fabs(m_fUnk170) > g_fUnk801984F0) ? g_fUnk80195C10 : g_fUnk80195C0C;
     fDiff = fDiff * (1.0f - fFactor);
