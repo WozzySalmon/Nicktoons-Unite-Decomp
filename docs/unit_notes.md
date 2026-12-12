@@ -21579,3 +21579,15 @@ Not fixed:
   `TUnk7F059C10::Unk7F059C54` match with the one-argument
   `TMatrix44::Multiply(const TMatrix44 &)` (inline in TMatrix44.h) instead
   of a named copy and the two-argument call.
+
+### game/Unk7F11C6BC: AAbilityPod::Unk7F084834 matches (behaviour fixes)
+
+- The old source was wrong in three places, now fixed from the
+  disassembly: the closed/owner case returns (0, 0, 0, 1), not (0, 0, 1, 1);
+  the push direction (owner minus pod, normalised in XZ, times 4) is used
+  when `a_rcVec.y > 0.95` (NaN-safe `!(y <= 0.95f)`), not when `y >= 0.95`;
+  and the other case scales by `a_pMotor->Unk11()` (slot 0x58 on the motor
+  itself), not by its owner's. The returns construct in the return slot
+  (`return TVector4(...)`, `return v * 4.0f`), and both positions come from
+  `ANTWorldEntity::GetTranslation()` (a reference: the pod's components are
+  loaded first).

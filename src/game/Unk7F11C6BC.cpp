@@ -590,29 +590,15 @@ TBOOL AAbilityPod::Unk7F121040()
 
 TVector4 AAbilityPod::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    TVector4 oOut;
-    ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C);
     if ((m_iUnk170 == 0 && m_pAnimD0->Unk7F020E64(s_strAnimClose.m_oString) == 0) ||
-        (m_pPlayer194 != TNULL && pOwner == static_cast<ANTWorldEntity *>(m_pPlayer194))) {
-        oOut.x = 0.0f;
-        oOut.y = 0.0f;
-        oOut.z = 1.0f;
-        oOut.w = 1.0f;
-        return oOut;
+        (m_pPlayer194 != TNULL && static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C) == static_cast<ANTWorldEntity *>(m_pPlayer194)))
+        return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
+    if (!(a_rcVec.y <= 0.95f)) {
+        TVector4 v = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C)->GetTranslation() - GetTranslation();
+        v.NormaliseXZ();
+        return v * 4.0f;
     }
-    if (a_rcVec.y >= 0.95f) {
-        AMotorComponent *pOther = static_cast<AMotorComponent *>(a_pMotor->m_pUnk0C);
-        oOut.Multiply(a_rcVec, pOther->Unk11());
-        return oOut;
-    }
-    TVector4 v;
-    v.x = pOwner->m_vTranslation.x - m_vTranslation.x;
-    v.y = pOwner->m_vTranslation.y - m_vTranslation.y;
-    v.z = pOwner->m_vTranslation.z - m_vTranslation.z;
-    v.w = pOwner->m_vTranslation.w - m_vTranslation.w;
-    v.NormaliseXZ();
-    oOut.Multiply(v, 4.0f);
-    return oOut;
+    return a_rcVec * a_pMotor->Unk11();
 }
 
 // A stripped function's constant (-1.0) after Unk7F084834's.
