@@ -495,7 +495,7 @@ void AMiniFleabot::Unk7F0FC574()
     TFLOAT fHeight = TVector4::DistanceXZ(vTarget, m_vTranslation) / g_pUnk80195B58->m_pUnk0->m_fUnk4 + 2.0f;
     m_oUnk420.m_fUnk38 = 0.7f;
     const TFLOAT &rLowest = TMath::Min(m_vTranslation.y, vTarget.y);
-    TFLOAT fApex = (m_vTranslation.y + vTarget.y) * 0.5f - fHeight;
+    TFLOAT fApex = (GetTranslation().y + vTarget.y) * 0.5f - fHeight;
     if (!(fApex < rLowest))
         fApex = rLowest - 0.1f;
     m_oUnk420.Unk7F1ACD90(vGravity, m_vTranslation, vTarget, fApex);
@@ -627,7 +627,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
                 TVector4 vDirection = pShield->m_vTranslation;
                 vDirection.x -= m_vTranslation.x;
                 vDirection.y -= m_vTranslation.y;
-                vDirection.z -= m_vTranslation.z;
+                vDirection.z -= GetTranslation().z;
                 vDirection.w = 0.0f;
                 vDirection.Normalise();
                 TVector4 vHit = m_vTranslation + vDirection * fRadius;

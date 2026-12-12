@@ -303,7 +303,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 
     if (m_oUnk4B0.IsGrowing()) {
-        TVector4 vSearch = m_vTranslation + Unk7F084050() * 2.0f;
+        TVector4 vSearch = GetTranslation() + Unk7F084050() * 2.0f;
         TUINT32 uiCount;
         AEntityHashResult *pResults =
             AEntityHash::ms_pSingleton->Unk7F075B94(&vSearch, &uiCount, TNULL, 0, 0x1F4, 0, 1.3f);
@@ -346,7 +346,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         vDir.w = 1.0f;
         static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
         vPos = oMatrix.GetTranslation();
-        m_oUnk4B0.Unk7F1E5BF8(a_fDeltaTime, &vPos, &vDir, m_vTranslation + Unk7F084050() * 2.0f);
+        m_oUnk4B0.Unk7F1E5BF8(a_fDeltaTime, &vPos, &vDir, GetTranslation() + Unk7F084050() * 2.0f);
     }
     if (m_iUnk560 != -1)
         ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk560, m_vTranslation, 0.0f);
@@ -416,7 +416,7 @@ void AJellyFishHarvester::Unk7F0E4AA8()
     vFacing.NormaliseXZ();
     if (pTarget != TNULL) {
         pTarget->Unk7F0840F0(vTarget);
-        vDelta = vTarget - (m_vTranslation + Unk7F084050());
+        vDelta = vTarget - (GetTranslation() + Unk7F084050());
         vDelta.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDelta);
         vCross.CrossProduct(vDelta, vFacing);

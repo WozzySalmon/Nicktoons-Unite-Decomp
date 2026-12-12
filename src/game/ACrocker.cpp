@@ -550,7 +550,7 @@ void ACrocker::Unk7F07BFF8(TFLOAT a_fDeltaTime)
         Unk7F0840F0(vDirection);
         vDirection.x = 0.0f;
         vDirection.z = 0.0f;
-        vDirection -= m_vTranslation;
+        vDirection -= GetTranslation();
         vDirection.y = 0.0f;
         vDirection.NormaliseXZ();
         Unk7F085164(vDirection);

@@ -21660,3 +21660,11 @@ Not fixed:
   (biggest: AAIMoveProbe fn_7F1BADFC count off 31 -> 2, AGoddardISD,
   APopper, AWeaponShrinkGun 14 -> 2, Unk7F1E3E68 535 -> 400 differing);
   no new matches.
+
+### GetTranslation() sweep (closer only)
+
+- `tools/trysub.py` tried the inline `GetTranslation()` for `m_vTranslation`
+  reads in 88 units. `p->m_vTranslation` never improved; a bare
+  `m_vTranslation` (on `this`) did in 6 files (AJellyFish 69 -> 40,
+  ADoomsdayTrooper 41 -> 25, AJellyFishHarvester 2848 -> 2685, ACrocker,
+  AMiniFleabot, APropGeneratorMain). No new matches.

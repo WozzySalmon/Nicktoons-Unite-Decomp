@@ -306,7 +306,7 @@ void AJellyFish::Unk7F0D4A50(TFLOAT a_fDeltaTime)
 TINT AJellyFish::Unk7F0D4B14()
 {
     if (m_pUnk260 != TNULL) {
-        TVector4 vDir = m_vTranslation - m_pUnk260->Unk7F12A1E4();
+        TVector4 vDir = GetTranslation() - m_pUnk260->Unk7F12A1E4();
         vDir.Normalise();
         vDir.Multiply(m_fUnk80);
         TVector4 vResult = m_pUnk260->Unk7F12A1E4() + vDir;

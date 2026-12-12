@@ -817,7 +817,7 @@ void ADoomsdayTrooper::Unk7F0D0AF4(TFLOAT a_fDeltaTime)
     // Near miss (21 of 91): the original loads the goal and the position
     // before it stores any of the three sums.
     TVector4 vGoal = vVelocity * a_fDeltaTime * 5.0f;
-    vGoal.Add(m_vTranslation);
+    vGoal.Add(GetTranslation());
     if (m_oComponents.GetNavigator()->DestinationValid(vGoal, TNULL) == 0) {
         m_fUnk5F0 = 0.0f;
         vVelocity.x = 0.0f;

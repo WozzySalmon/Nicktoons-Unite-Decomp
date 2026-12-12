@@ -220,7 +220,7 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
             if (!pPlayer || pPlayer->Unk7F080388() != 1)
                 continue;
-            TFLOAT fDz = pPlayer->m_vTranslation.z - m_vTranslation.z;
+            TFLOAT fDz = pPlayer->m_vTranslation.z - GetTranslation().z;
             TFLOAT fDx = pPlayer->m_vTranslation.x - m_vTranslation.x;
             TFLOAT fDistSq = fDx * fDx + fDz * fDz;
             if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 <= fDistSq) {
