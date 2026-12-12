@@ -93,11 +93,12 @@ void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 
 void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnk40) {
+    case 0:
+        break;
     case 1: {
-        TUnk7F1ACC00 *pHelper = &m_oUnk50;
-        pHelper->Unk7F1ACF14(0.0f);
+        m_oUnk50.Unk7F1ACF14(a_fDeltaTime);
         TVector4 oTarget;
-        pHelper->Unk7F1ACF3C(oTarget, 0.0f);
+        m_oUnk50.Unk7F1ACF3C(oTarget, 0.0f);
         TVector4 oDirection = oTarget - m_vUnk10;
         oDirection.Normalise();
         TFLOAT fDistance = TVector4::Distance(oTarget, m_vUnk10);
@@ -106,7 +107,7 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
         TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pUnk44->m_iUnk30, TNULL, 0,
             -0x93, lbl_80198068);
-        if ((pHelper->m_fUnk30 > pHelper->m_fUnk34) || (pRayHit != 0)) {
+        if ((m_oUnk50.m_fUnk30 > m_oUnk50.m_fUnk34) || (pRayHit != 0)) {
             m_pUnk90->Unk7F05C010(0);
             m_pUnk94->Unk7F05C010(0);
 
@@ -130,11 +131,11 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
             oImpact.Add(m_vUnk10);
             oImpact.w = oOffset.w;
             TVector4 oPosition(oImpact.x, oImpact.y, oImpact.z, oImpact.w);
-            oPosition.y += -0.01f;
+            oPosition.y += -0.02f;
 
             m_pUnk98->Unk7F05BEC0(oPosition);
             m_pUnk9C->Unk7F05BEC0(oPosition);
-            TFLOAT fSize = m_fUnkA4 * 0.05f;
+            TFLOAT fSize = m_fUnkA4 * 0.55f;
             m_pUnk98->m_vUnk20 = TVector4(fSize, fSize, fSize, 1.0f);
             m_pUnk9C->m_vUnk20 = TVector4(fSize, fSize, fSize, 1.0f);
             m_pUnk98->Unk7F05C010(1);
@@ -153,7 +154,7 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
         Unk7F171DA8(a_fDeltaTime);
         Unk7F171E5C();
         {
-            TFLOAT fSize = m_fUnkA4 * 0.05f;
+            TFLOAT fSize = m_fUnkA4 * 0.55f;
             m_pUnk98->m_vUnk20 = TVector4(fSize, fSize, fSize, 1.0f);
             m_pUnk9C->m_vUnk20 = TVector4(fSize, fSize, fSize, 1.0f);
         }
@@ -267,3 +268,6 @@ void AProjectileCrockerToyBlast::Unk7F171E5C()
         }
     }
 }
+
+// Stand-in for a stripped function: its -1.0f sits before the vtable.
+static TSTRIPPED void AProjectileCrockerToyBlast_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }
