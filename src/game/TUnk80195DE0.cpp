@@ -307,6 +307,9 @@ TINT Unk7F20A424(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha)
     return uiR1 == uiR2 && uiG1 == uiG2 && uiB1 == uiB2;
 }
 
+// A stripped function's int-to-float constant comes before Unk7F20A47C's.
+static TSTRIPPED TFLOAT TUnk80195DE0_StrippedToFloat(TINT a_iValue) { return (TFLOAT)a_iValue; }
+
 // Player a_iPlayer's name (texts 0x178 to 0x17B; TS16_LITERAL("") for another number).
 const TWCHAR *Unk7F20A47C(TINT a_iPlayer)
 {
