@@ -725,7 +725,7 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
         } else if (!(m_fSeqTime < pSequence->m_fDuration)) {
             m_fSeqTime -= fn_7F28FD88(m_fSeqTime / pSequence->m_fDuration) * pSequence->m_fDuration;
             TINT iCount = m_pSkeletonInstance->m_pSkeleton->GetAutoBoneCount();
-            for (TUINT i = 0; i < iCount; i++)
+            for (TINT i = 0; i < iCount; i++)
                 GetBones()[i] = 0;
         }
     } else {
