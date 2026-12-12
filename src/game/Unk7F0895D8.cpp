@@ -53,9 +53,7 @@ TINT TUnk7F0895D8::Unk10(ANTWorldEntity &a_rTarget)
     if (a_rTarget.GetClass()->IsA(pAbilityPod)) {
         if (a_rTarget.Unk7F08469C()) {
             if (((AAbilityPod &)a_rTarget).Unk7F121038() == 0) {
-                if (((APlayerEntity *)GetOwner())->m_pUnk318 != ((AAbilityPod &)a_rTarget).m_iUnk190)
-                    return 1;
-                return 2;
+                return (((APlayerEntity *)GetOwner())->m_pUnk318 != ((AAbilityPod &)a_rTarget).m_iUnk190) ? 1 : 2;
             }
             return 2;
         }
@@ -72,7 +70,5 @@ TINT TUnk7F0895D8::Unk10(ANTWorldEntity &a_rTarget)
         }
         return 0;
     }
-    if (a_rTarget.Unk7F08469C())
-        return 2;
-    return 0;
+    return (a_rTarget.Unk7F08469C()) ? 2 : 0;
 }

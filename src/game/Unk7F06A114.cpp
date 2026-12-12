@@ -515,9 +515,9 @@ TBOOL TUnk7F06A114Region::Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const
         return TFALSE;
     if (__builtin_fabsf(afT[1] * afR[0][0] - afT[0] * afR[1][0]) > (pA->m_afExtents[0] * afAbsR[1][0] + pA->m_afExtents[1] * afAbsR[0][0] + (pB->m_afExtents[1] * afAbsR[2][2] + pB->m_afExtents[2] * afAbsR[2][1])))
         return TFALSE;
-    if (__builtin_fabsf(afT[1] * afR[0][1] - afT[0] * afR[1][1]) > (pA->m_afExtents[0] * afAbsR[1][1] + pA->m_afExtents[1] * afAbsR[0][1] + (pB->m_afExtents[0] * afAbsR[2][2] + pB->m_afExtents[2] * afAbsR[2][0])))
-        return TFALSE;
-    return __builtin_fabsf(afT[1] * afR[0][2] - afT[0] * afR[1][2]) <= (pA->m_afExtents[0] * afAbsR[1][2] + pA->m_afExtents[1] * afAbsR[0][2] + (pB->m_afExtents[0] * afAbsR[2][1] + pB->m_afExtents[1] * afAbsR[2][0]));
+    if (!(__builtin_fabsf(afT[1] * afR[0][1] - afT[0] * afR[1][1]) > (pA->m_afExtents[0] * afAbsR[1][1] + pA->m_afExtents[1] * afAbsR[0][1] + (pB->m_afExtents[0] * afAbsR[2][2] + pB->m_afExtents[2] * afAbsR[2][0]))))
+        return __builtin_fabsf(afT[1] * afR[0][2] - afT[0] * afR[1][2]) <= (pA->m_afExtents[0] * afAbsR[1][2] + pA->m_afExtents[1] * afAbsR[0][2] + (pB->m_afExtents[0] * afAbsR[2][1] + pB->m_afExtents[1] * afAbsR[2][0]));
+    return TFALSE;
 }
 
 TBOOL TUnk7F06A114Region::Unk7F06BDA4(const TVector4 &a_rPoint) const
