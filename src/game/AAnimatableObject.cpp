@@ -40,7 +40,7 @@ TBOOL AAnimatableObject::Update(TFLOAT a_fDeltaTime)
         UpdateAnimControllers(a_fDeltaTime);
         TINT iNumEvents = oEvents.Size();
         if (iNumEvents > 0) {
-            for (TINT i = 0; i < iNumEvents; i++) {
+            for (TUINT i = 0; i < iNumEvents; i++) {
                 TUnk7F022DFC &rEvent = oEvents.m_aEvents[i];
                 if (rEvent.m_iKind == 2)
                     ((AAnimationBreakpoint *)rEvent.m_iUnkC)->Execute(this, rEvent.m_fTime);
@@ -162,7 +162,7 @@ void AAnimatableObject::KillAllAnimations()
     m_oUnk18.KillAllAnimations(oEvents);
     TINT iNumEvents = oEvents.Size();
     if (iNumEvents > 0) {
-        for (TINT i = 0; i < iNumEvents; i++) {
+        for (TUINT i = 0; i < iNumEvents; i++) {
             TUnk7F022DFC &rEvent = oEvents.m_aEvents[i];
             if (rEvent.m_iKind == 2)
                 ((AAnimationBreakpoint *)rEvent.m_iUnkC)->Execute(this, rEvent.m_fTime);

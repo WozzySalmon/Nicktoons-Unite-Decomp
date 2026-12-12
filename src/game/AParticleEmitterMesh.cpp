@@ -170,7 +170,7 @@ void AParticleEmitterMesh::Unk9()
 
                 char *pManager = (char *)m_pUnkC->m_pUnk4->m_pUnkE0->GetModel() + 0x20;
                 TINT iNum = *(TINT *)(pManager + 0x10);
-                for (TINT i = 0; i < iNum; i++) {
+                for (TUINT i = 0; i < iNum; i++) {
                     TUnk7F2352D8 *pListener = *(TUnk7F2352D8 **)(*(char **)(pManager + 0x14) + i * 4);
                     pListener->Unk6(oResult);
                 }

@@ -442,7 +442,7 @@ void ACalamitous::Unk7F084708()
     // Near miss (70 vs 71 instructions): the original indexes the two arrays
     // with two separate counters.
     ANTCharEntity *pChar = this;
-    for (TINT i = 0; i < 4; i++) {
+    for (TUINT i = 0; i < 4; i++) {
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());

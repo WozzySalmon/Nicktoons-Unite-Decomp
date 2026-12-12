@@ -305,7 +305,7 @@ void AIceCube::Unk7F1FD130()
     TVector4 oBaseDirection = oDirection;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
 
-    for (TINT i = 0; i < 10; i++) {
+    for (TUINT i = 0; i < 10; i++) {
         TVector4 *pBounds = Unk7F084640();
         Unk7F1AAA8C(oRandom, 2, pBounds->x + 7.0f, pBounds->y + 10.0f, 4);
         oDirection.Multiply(pRandom->GetFloatMinMax(0.01f, 1.0f));

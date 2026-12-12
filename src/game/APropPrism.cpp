@@ -66,7 +66,7 @@ void APropPrism::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     TString8 strOn = "tt_" + strBase;
     strBeam = strOn + "on";
 
-    for (TINT i = 0; i < 11; i++) {
+    for (TUINT i = 0; i < 11; i++) {
         if (m_arefUnk110[i] == TNULL) {
             m_arefUnk110[i] = lbl_801958A0->Unk7F05F25C(strPrism);
             AModelInstance *pModel = m_arefUnk110[i];

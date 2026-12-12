@@ -75,7 +75,7 @@ TUnk7F194918 &TUnk7F194918::Unk7F194C70(const TUnk7F194918 &a_rOther)
 {
     TUnk7F1948BC *p = m_aGroup0.GetArray();
     const TUnk7F1948BC *q = &a_rOther.m_aGroup0[0];
-    for (TINT i = 0; i < 4; i++) {
+    for (TUINT i = 0; i < 4; i++) {
         p[0].m_iUnk0 = q[0].m_iUnk0;
         p[0].m_oUnk4 = q[0].m_oUnk4;
         p[0].m_iUnk10 = q[0].m_iUnk10;

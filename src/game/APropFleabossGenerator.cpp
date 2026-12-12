@@ -74,7 +74,7 @@ void APropFleabossGenerator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     AWorldPropStatic::Unk7F0828CC(a_pProperties);
 
-    for (TINT i = 0; i < 3; i++) {
+    for (TUINT i = 0; i < 3; i++) {
         if (!m_aUnk118[i]) {
             TString8 strName("fx_fleabossgenimpact");
             AModelInstance *pModel = lbl_801958A0->Unk7F05F25C(strName);

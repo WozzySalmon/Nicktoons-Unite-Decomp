@@ -359,7 +359,7 @@ void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
 {
     TUnk7F20E260 *pPicture;
     if (TUnk80195D14::IsSingletonCreated()) {
-        for (TINT i = 0; i <= 3; i++) {
+        for (TUINT i = 0; i <= 3; i++) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
             if (pPlayer->m_iUnk310) {
                 TUnk7F20CD9C *pBar = (TUnk7F20CD9C *)Unk7F01D5C8(pPlayer->m_iUnk310);
