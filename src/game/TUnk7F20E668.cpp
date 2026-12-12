@@ -120,12 +120,16 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pUnkC4->m_iUnk30 = m_pUnkC4->m_iUnk2C = 4;
     m_pUnkC4->Unk7F20E35C(pEntry);
     m_pUnkC4->m_uiFlags |= 1;
+    T2GUITransform *pTransform = &m_pUnkC4->m_oTransform;
     TFLOAT fHudScale = pBlock->m_fUnk18C;
     T2GUITransform oTransform;
-    oTransform.m_aVectors[0].Set(fHudScale, fZero);
-    oTransform.m_aVectors[1].Set(fZero, fHudScale);
-    oTransform.m_aVectors[2].Set(fZero, fZero);
-    m_pUnkC4->m_oTransform.PreMultiply(oTransform);
+    oTransform.m_aVectors[0].x = fHudScale;
+    oTransform.m_aVectors[0].y = fZero;
+    oTransform.m_aVectors[1].x = fZero;
+    oTransform.m_aVectors[1].y = fHudScale;
+    oTransform.m_aVectors[2].x = fZero;
+    oTransform.m_aVectors[2].y = fZero;
+    pTransform->PreMultiply(oTransform);
     TFLOAT fW2, fH2;
     m_pUnkC4->GetDimensions(fW2, fH2);
 
