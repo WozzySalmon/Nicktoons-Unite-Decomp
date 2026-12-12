@@ -2288,6 +2288,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   shared class changes every class that contains it: their implicit copy
   constructors become memberwise and copy float members through FPRs, so
   give those a `*this = o` copy constructor too (TSphere).
+- **Pointer-out stand-ins for by-value returns.** A function the original
+  declares as returning a class by value takes the return slot in r3 and
+  `this` in r4. Modelled as `T *T::F(Owner *a_pOwner, ...)` returning `this`
+  (or as a constructor of a cursor class), the callee compiles the same, but
+  callers load r4 before r3, put the temporaries in other slots, and don't
+  share a slot between an `End()` temporary and a later discarded result.
+  When a caller of such a function is a near miss, rewrite the callee as a
+  member returning by value (Nicktoons Unite!'s fixed arrays: `Begin`,
+  `End`, `Remove(Iterator)`).
 - **A discarded by-value class result: a destructor puts its slot address in
   a saved register.** Repeated `tree.Insert(k, v);` statements whose
   non-POD result is dropped pass the return slot as `addi r3,r1,off` before

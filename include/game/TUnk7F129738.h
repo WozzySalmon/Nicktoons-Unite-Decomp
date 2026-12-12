@@ -67,53 +67,50 @@ public:
 // fn_7F12AA80 is not a constructor: it reads the list count before writing.
 class TUnk7F12AA80 {
 public:
-    TINT m_iCount;            // 0
-    ANTWorldEntity *m_apItems[200]; // 4
-
-    void Unk7F12AA80(ANTWorldEntity *const *a_ppItem);
-    void Unk7F12AAA4();
-};
-
-class TUnk7F12AAE0 {
-public:
-    TUnk7F12AAE0() : m_iIndex(0), m_pList(TNULL) {}
-    TUnk7F12AAE0(const TUnk7F12AAE0 &a_rOther)
-    {
-        m_pList = a_rOther.m_pList;
-        m_iIndex = a_rOther.m_iIndex;
-    }
-    ANTWorldEntity *operator*() const { return *(m_pList->m_apItems + m_iIndex); }
-    TUnk7F12AAE0(TUnk7F12AA80 *a_pList);
-    TUnk7F12AAE0 &operator=(const TUnk7F12AAE0 &a_rOther)
-    {
-        if (this != &a_rOther) {
+    // A position: the index and the list. The copy and assignment are
+    // member by member (pointer first); assignment skips a self-copy.
+    class Iterator {
+    public:
+        Iterator() : m_iIndex(0), m_pList(TNULL) {}
+        Iterator(TINT a_iIndex, TUnk7F12AA80 *a_pList) : m_iIndex(a_iIndex), m_pList(a_pList) {}
+        Iterator(const Iterator &a_rOther)
+        {
             m_pList = a_rOther.m_pList;
             m_iIndex = a_rOther.m_iIndex;
         }
-        return *this;
-    }
-    TBOOL operator!=(const TUnk7F12AAF4 &a_rOther) const;
-    TINT m_iIndex;            // 0
-    TUnk7F12AA80 *m_pList;    // 4
-};
+        Iterator &operator=(const Iterator &a_rOther)
+        {
+            if (this != &a_rOther) {
+                m_pList = a_rOther.m_pList;
+                m_iIndex = a_rOther.m_iIndex;
+            }
+            return *this;
+        }
+        TBOOL operator!=(const Iterator &a_rOther) const
+        {
+            return m_iIndex != a_rOther.m_iIndex || m_pList != a_rOther.m_pList;
+        }
+        Iterator &operator++()
+        {
+            m_iIndex++;
+            return *this;
+        }
+        // A reference: the item is then read as list + (index * 4 + 4).
+        ANTWorldEntity *const &operator*() const { return m_pList->m_apItems[m_iIndex]; }
 
-class TUnk7F12AAF4 {
-public:
-    TUnk7F12AAF4(TUnk7F12AA80 *a_pList);
-    TINT m_iIndex;            // 0
-    TUnk7F12AA80 *m_pList;    // 4
-};
+        TINT m_iIndex;            // 0
+        TUnk7F12AA80 *m_pList;    // 4
+    };
 
-inline TBOOL TUnk7F12AAE0::operator!=(const TUnk7F12AAF4 &a_rOther) const
-{
-    return m_iIndex != a_rOther.m_iIndex || m_pList != a_rOther.m_pList;
-}
+    void Unk7F12AA80(ANTWorldEntity *const *a_ppItem);
+    void Unk7F12AAA4();
+    // The three functions after them return an iterator by value.
+    Iterator Begin();                // fn_7F12AAE0
+    Iterator End();                  // fn_7F12AAF4
+    Iterator Remove(Iterator a_oIt); // fn_7F12AB08: closes the gap
 
-class TUnk7F12AB08 {
-public:
-    TUnk7F12AB08(TUnk7F12AA80 *a_pList, TUnk7F12AAE0 *a_pIndex);
-    TINT m_iIndex;            // 0
-    TUnk7F12AA80 *m_pList;    // 4
+    TINT m_iCount;            // 0
+    ANTWorldEntity *m_apItems[200]; // 4
 };
 
 #endif

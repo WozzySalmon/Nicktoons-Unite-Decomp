@@ -21591,3 +21591,12 @@ Not fixed:
   (`return TVector4(...)`, `return v * 4.0f`), and both positions come from
   `ANTWorldEntity::GetTranslation()` (a reference: the pod's components are
   loaded first).
+
+### game/Unk7F129738: Unk7F12A908 matches
+
+- The result list (`TUnk7F12AA80`, a count and 200 entity pointers) is the
+  same kind of fixed array as TUnk7F1277E8Array: `fn_7F12AAE0`/`AAF4`/`AB08`
+  are its `Begin`, `End` and `Remove(Iterator)`, returning the iterator by
+  value (they were modelled as the constructors of three cursor classes).
+  The iterator's `operator*` returns a const reference (the item is then
+  read as `list + (index * 4 + 4)`).

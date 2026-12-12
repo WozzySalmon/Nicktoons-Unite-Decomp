@@ -280,21 +280,17 @@ ANTWorldEntity *TUnk7F129738::Unk7F12A908(TUnk7F12AA80 *a_pList)
 {
     ANTWorldEntity *pResult = TNULL;
     TFLOAT fBest = 3.402823466e+38f;
-    TUnk7F12AAE0 oBest;
-    TUnk7F12AAE0 oIndex(a_pList);
-    while (oIndex != TUnk7F12AAF4(a_pList)) {
-        TFLOAT fDist = TVector4::Distance((*oIndex)->m_vTranslation, Unk7F12A1E4());
+    TUnk7F12AA80::Iterator itBest;
+    for (TUnk7F12AA80::Iterator it = a_pList->Begin(); it != a_pList->End(); ++it) {
+        TFLOAT fDist = TVector4::Distance((*it)->m_vTranslation, Unk7F12A1E4());
         if (!(fDist >= fBest)) {
-            pResult = *oIndex;
-            oBest = oIndex;
+            pResult = *it;
+            itBest = it;
             fBest = fDist;
         }
-        oIndex.m_iIndex++;
     }
-    if (pResult != TNULL) {
-        TUnk7F12AAE0 oBestIndex = oBest;
-        TUnk7F12AB08 oRemoved(a_pList, &oBestIndex);
-    }
+    if (pResult != TNULL)
+        a_pList->Remove(itBest);
     return pResult;
 }
 
@@ -320,25 +316,24 @@ void TUnk7F12AA80::Unk7F12AAA4()
     m_iCount = 0;
 }
 
-TUnk7F12AAE0::TUnk7F12AAE0(TUnk7F12AA80 *a_pList)
-    : m_iIndex(0), m_pList(a_pList)
+TUnk7F12AA80::Iterator TUnk7F12AA80::Begin()
 {
+    return Iterator(0, this);
 }
 
-TUnk7F12AAF4::TUnk7F12AAF4(TUnk7F12AA80 *a_pList)
-    : m_iIndex(a_pList->m_iCount), m_pList(a_pList)
+TUnk7F12AA80::Iterator TUnk7F12AA80::End()
 {
+    return Iterator(m_iCount, this);
 }
 
-TUnk7F12AB08::TUnk7F12AB08(TUnk7F12AA80 *a_pList, TUnk7F12AAE0 *a_pIndex)
+TUnk7F12AA80::Iterator TUnk7F12AA80::Remove(Iterator a_oIt)
 {
-    TINT iIndex = a_pIndex->m_iIndex;
-    for (TINT i = iIndex; i < a_pList->m_iCount - 1; i++)
-        a_pList->m_apItems[i] = a_pList->m_apItems[i + 1];
-    a_pList->m_apItems[a_pList->m_iCount - 1] = TNULL;
-    a_pList->m_iCount--;
-    m_iIndex = a_pIndex->m_iIndex;
-    m_pList = a_pList;
+    TINT iIndex = a_oIt.m_iIndex;
+    for (TINT i = iIndex; i < m_iCount - 1; i++)
+        m_apItems[i] = m_apItems[i + 1];
+    m_apItems[m_iCount - 1] = TNULL;
+    m_iCount--;
+    return Iterator(a_oIt.m_iIndex, this);
 }
 
 // The original's last function constant, -1.0f, belongs to no function left
