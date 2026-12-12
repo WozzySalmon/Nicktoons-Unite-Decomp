@@ -714,7 +714,7 @@ TINT AGndMotorComponent::Unk7F0B957C(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
             m_vVelocity.z *= fScale;
         }
         TFLOAT fStep = m_fUnk64 * a_fDeltaTime;
-        vToGoal.Multiply(TMath::Max(fStep, g_fUnk80195AB8));
+        vToGoal.Multiply(TMath::Max(g_fUnk80195AB8, fStep));
         vToGoal.ClampLength(fDistance);
         TVector4 vStart;
         TVector4 vGoal = TVector4::VEC_ZERO;

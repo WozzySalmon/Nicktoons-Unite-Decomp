@@ -2013,3 +2013,4 @@ fn_7F2A35A4	toshi/TSkeleton	7F2A35A4	claude	2026-12-12	closer	compare operands s
 fn_7F2A3710	toshi/TSkeleton	7F2A3710	claude	2026-12-12	closer	compare operands swapped (sweep): (2, 102) -> (2, 101) (count gap, differ)
 fn_7F060420	game/Unk7F05EF50	7F060420	claude	2026-12-12	closer	30 differ, same size (operand swap sweep); left: the original copies the sphere as words through &oInfo.m_aSphere (a TSphere-typed copy?) and compares the LOD count against a zero register; a cast struct copy and a loop without the outer if are worse
 Define__14TFileLexerUTF8PCc	game/LexerT	7F2B893C	claude	2026-12-12	closer	compare operands swapped (sweep): (36, 283) -> (35, 282) (count gap, differ)
+fn_7F0B957C	game/Unk7F0B6614	7F0B957C	claude	2026-12-12	closer	Min/Max arguments swapped (sweep): (10, 140) -> (9, 135) (count gap, differ)
