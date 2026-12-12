@@ -31,7 +31,7 @@ public:
 };
 
 // The split-screen viewfinder (0x24 bytes), whose one instance is in
-// lbl_80195844. It is made by the model manager (fn_7F05EF50) and deleted
+// 0x80195844 (TSingleton's ms_pSingleton). It is made by the model manager (fn_7F05EF50) and deleted
 // through fn_7F053870.
 class TUnk7F05ABDC;
 class TUnk7F053798 : public TSingleton<TUnk7F053798> {

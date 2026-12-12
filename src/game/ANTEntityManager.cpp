@@ -33,7 +33,7 @@ extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &
 extern void Unk7F05D294(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("fn_7F05D294");
 extern void Unk7F0C8A98(TINT a_iKey);
 
-extern void *lbl_80195844 __asm__("lbl_80195844");
+extern void *lbl_80195844 __asm__("_t10TSingleton1Z12TUnk7F053798.ms_pSingleton");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TCHAR *lbl_801959D8[] __asm__("lbl_801959D8");
 extern TINT lbl_801959E0 __asm__("lbl_801959E0");

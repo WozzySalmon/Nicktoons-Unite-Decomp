@@ -37,7 +37,7 @@
 #include "toshi/TUnk7F2B45F4.h"
 
 extern T2GlobalAllocator lbl_80197624;
-extern TUnk7F053798 *lbl_80195844 __asm__("lbl_80195844");
+extern TUnk7F053798 *lbl_80195844 __asm__("_t10TSingleton1Z12TUnk7F053798.ms_pSingleton");
 
 typedef TUnk7F05EF50::ModelMap ModelMap;
 typedef ModelMap::Tree TreeUnk;

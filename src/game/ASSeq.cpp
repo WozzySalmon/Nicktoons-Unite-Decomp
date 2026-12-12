@@ -42,6 +42,10 @@ ASSeq::UpdateFunction ASSeq::ms_apfnUpdate[NUM_TRACKS_TABLE] = {
     &ASSeq::UpdateReturnFalse,
 };
 
+// A stripped function's 0.0 comes before the constructors' (both
+// unreferenced: they store it as an integer zero).
+static TSTRIPPED TFLOAT ASSeq_StrippedZero() { return 0.0f; }
+
 ASSeq::ASSeq()
     : m_szFileName(TNULL), m_pData(TNULL), m_pScript(TNULL),
       m_pScriptHeader(TNULL), m_bPlaying(TFALSE), m_oFlags(256),
@@ -75,9 +79,6 @@ ASSeq::~ASSeq()
             TFree(m_pTrackTimes);
     }
 }
-
-// A stripped function's 0.0 constant comes before Update's.
-static TSTRIPPED TFLOAT ASSeq_StrippedZero() { return 0.0f; }
 
 void ASSeq::Update(TFLOAT a_fDeltaTime)
 {
