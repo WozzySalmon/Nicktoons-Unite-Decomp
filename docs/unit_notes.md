@@ -21410,3 +21410,13 @@ Not fixed:
   `lbl_80053D10` symbol, size 0x30, covers both of the last two). Here
   TUnk7F076068's comes first and the abstract one isn't emitted (no unit
   emits it; an explicit inline base constructor didn't change that).
+
+### game/Unk7F1522BC (APropTravelator) pool
+
+- The "TriggerBy" name table `lbl_800B81C0` ("alwaysMove", "trigger",
+  "touch") is defined here after Unk7F0828CC (its strings follow that
+  function's constants; `.data` 0x800B81C0-0x800B81CC), plus a trailing
+  -1.0 stand-in (+508 code, +12 data). Still open: the original's vtables
+  start with TUnk7F1538B0Vector's (0x18, referenced by Unk7F0828CC), then
+  APropTravelator's three; here the two local vector vtables come after
+  them.

@@ -16,7 +16,8 @@
 extern T2GlobalAllocator lbl_80197624;
 
 // The travelator's three "TriggerBy" names (the table after
-// APropMiniGameTrigger's).
+// APropMiniGameTrigger's), defined below Unk7F0828CC: its strings follow
+// that function's constants.
 extern const TCHAR *lbl_800B81C0[3];
 
 // OPCODE's overlap test (its owner is in another unit).
@@ -121,6 +122,8 @@ void APropTravelator::Unk7F082B5C(TFLOAT a_fDeltaTime)
         break;
     }
 }
+
+const TCHAR *lbl_800B81C0[3] = { "alwaysMove", "trigger", "touch" };
 
 void APropTravelator::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
@@ -322,4 +325,5 @@ void TUnk7F1537D0Vector::PushBack(const TUnk7F153668Entry &a_rValue)
     m_iNumElements++;
 }
 
-
+// A stripped function's constant (-1.0) after the last function's.
+static TSTRIPPED TFLOAT APropTravelator_StrippedMinusOne() { return -1.0f; }
