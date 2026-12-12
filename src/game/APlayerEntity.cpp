@@ -2178,18 +2178,20 @@ void APlayerEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     if (a_iState == 9) {
         m_oComponents.m_pMotor->Unk26();
         ANTWorldEntity *pTarget = Unk7F0A0CE8(9, 1);
+        // The second test shares the no-target path; the facing test's
+        // temporary lives until the end of the if statement, so the call in
+        // the else branch gets a new slot.
+        TVector4 vDirection;
         if (pTarget != TNULL) {
-            TVector4 vDirection;
             vDirection = pTarget->m_vTranslation - GetTranslation();
             vDirection.NormaliseXZ();
-            if (!(DotXZ(vDirection, Unk7F084050()) <= 0.0f)) {
-                Unk7F085164(vDirection);
-                m_oComponents.m_pMotor->Unk25(vDirection);
-                goto turned;
-            }
         }
-        m_oComponents.m_pMotor->Unk25(Unk7F084050());
-    turned:
+        if (pTarget != TNULL && !(DotXZ(vDirection, Unk7F084050()) <= 0.0f)) {
+            Unk7F085164(vDirection);
+            m_oComponents.m_pMotor->Unk25(vDirection);
+        } else {
+            m_oComponents.m_pMotor->Unk25(Unk7F084050());
+        }
         m_oComponents.m_pMotor->Unk43(0);
         m_oComponents.m_pMotor->Unk41(1);
     }
