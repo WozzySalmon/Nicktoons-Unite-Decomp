@@ -1974,6 +1974,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `this` in r4). If its calls have `crclr`, it is the by-value function
   (Nicktoons Unite!: two `T2DList<AAIWaypoint>::Iterator` "constructors"
   were `Begin()` and another by-value member).
+  The reverse also holds: a by-value return of a class with a user-declared
+  copy constructor (non-POD) goes through an invisible reference and its
+  calls have no `crclr`. A function that writes an 8-byte iterator through
+  r3 and returns r3, called without `crclr`, returns a non-POD by value
+  (game/Unk7F0A8010's `fn_7F0A8644`).
 - **The order of the saved argument copies gives the order of mixed
   parameters:** the prologue copies parameters to saved registers in
   declaration order across both register files, so `fmr f31,f1` before
