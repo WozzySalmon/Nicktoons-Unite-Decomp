@@ -10439,9 +10439,11 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 
 - The unit holds three classes. `TGUIPropertySpec` and
   `TGUIPropertySpecSimple` (OpenBarnyard's `TGUI/TGUIPropertySpec*.cpp`) are
-  the pooled-string property descriptions; their first constructors write the
-  type before the vtable pointer at +0x24, so the fields live in a data-only
-  base (`TUnk7F26546C`). `TGUIScreen` is OpenBarnyard's root GUI widget: it
+  the pooled-string property descriptions. The vtable pointer is at +0x24,
+  after the fields; the constructors store it first in source order and then
+  construct the fields from the init list (an earlier data-only base
+  `TUnk7F26546C` for the fields was wrong: the copy constructor needs the
+  vtable store before the type's copy). `TGUIScreen` is OpenBarnyard's root GUI widget: it
   owns three generic emitters, the input-manager stack, the focus grabs, the
   pointer and the navigation focus. It derives from `TGUIWidget` (0x98 bytes)
   and `TGUIInputManager`, whose vtable is the one at +0x98. `TGUIScreen.h`

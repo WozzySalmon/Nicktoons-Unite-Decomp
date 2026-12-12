@@ -21,12 +21,8 @@
 extern TPString8 lbl_80197534 __asm__("lbl_80197534");
 
 TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName)
-    : TUnk7F26546C(PPropertyValue::TYPE_UNDEF)
+    : m_pType(PPropertyValue::TYPE_UNDEF), m_strName(a_rName), m_strUnknown(lbl_80197534)
 {
-    m_strName.m_pPtr = TNULL;
-    m_strName = a_rName;
-    m_strUnknown.m_pPtr = TNULL;
-    m_strUnknown = lbl_80197534;
     m_bAutoInstall = TFALSE;
     m_pSourceClass = TNULL;
     m_iSortHint = 0;
@@ -36,12 +32,8 @@ TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName)
 TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName, const TClass *a_pType,
                                    const TPString8 &a_rcUnknown, TBOOL a_bAutoInstall,
                                    const TClass *a_pSourceClass, TINT a_iSortHint)
-    : TUnk7F26546C(a_pType)
+    : m_pType(a_pType), m_strName(a_rName), m_strUnknown(a_rcUnknown)
 {
-    m_strName.m_pPtr = TNULL;
-    m_strName = a_rName;
-    m_strUnknown.m_pPtr = TNULL;
-    m_strUnknown = a_rcUnknown;
     m_bAutoInstall = a_bAutoInstall;
     m_pSourceClass = a_pSourceClass;
     m_iSortHint = a_iSortHint;
@@ -52,7 +44,7 @@ TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName, const TClass *a_pTy
                                    const TPString8 &a_rcUnknown, TBOOL a_bAutoInstall,
                                    const TClass *a_pSourceClass, TINT a_iSortHint,
                                    TINT a_iEnumCount, const TCHAR *const *a_ppEnumNames)
-    : TUnk7F26546C(a_pType, a_rName, a_rcUnknown)
+    : m_pType(a_pType), m_strName(a_rName), m_strUnknown(a_rcUnknown)
 {
     m_bAutoInstall = a_bAutoInstall;
     m_pSourceClass = a_pSourceClass;
@@ -65,7 +57,7 @@ TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName, const TClass *a_pTy
 }
 
 TGUIPropertySpec::TGUIPropertySpec(const TGUIPropertySpec &a_rcOther)
-    : TUnk7F26546C(a_rcOther)
+    : m_pType(a_rcOther.m_pType), m_strName(a_rcOther.m_strName), m_strUnknown(a_rcOther.m_strUnknown)
 {
     m_bAutoInstall = a_rcOther.m_bAutoInstall;
     m_pSourceClass = a_rcOther.m_pSourceClass;

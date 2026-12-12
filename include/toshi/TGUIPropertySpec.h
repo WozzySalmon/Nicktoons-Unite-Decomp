@@ -12,31 +12,10 @@ class TGUIPropertySpec;
 // TGUI/TGUIPropertySpec.h (which notes the vtable pointer is after the fields
 // in Nicktoons). The base class's functions live in another unit and keep
 // their addresses; this unit calls set/get and reads the fields directly.
-// In the original the fields come from a data-only base and the vtable
-// pointer is stored after them, at +0x24. The base's constructor writes the
-// type first; the derived constructor then writes its vtable pointer.
-class TUnk7F26546C {
-public:
-    TUnk7F26546C() {}
-    TUnk7F26546C(const TClass *a_pType) : m_pType(a_pType) {}
-    // The property specifications initialise the data members (the two
-    // strings by copy) in declaration order.
-    TUnk7F26546C(const TGUIPropertySpec &a_rOther);
-    // The same without the scalar fields, which the caller assigns itself.
-    TUnk7F26546C(const TClass *a_pType, const TPString8 &a_rName, const TPString8 &a_rUnknown)
-        : m_pType(a_pType), m_strName(a_rName), m_strUnknown(a_rUnknown) {}
-    const TClass *m_pType;       // 0x00
-    TPString8 m_strName;         // 0x04
-    TPString8 m_strUnknown;      // 0x08
-    TBOOL m_bAutoInstall;        // 0x0C
-    const TClass *m_pSourceClass;// 0x10
-    TINT m_iSortHint;            // 0x14
-    TINT m_eKind;                // 0x18
-    TINT m_iEnumCount;           // 0x1C
-    TPString8 *m_pEnumNames;     // 0x20
-};
-
-class TGUIPropertySpec : public TUnk7F26546C {
+// The vtable pointer is at +0x24: g++ 2.95 puts it after the fields of the
+// class that declares the first virtual function. The constructors write it
+// before they construct the fields.
+class TGUIPropertySpec {
 public:
     enum Kind {
         KIND_VALUE = 0,
@@ -92,16 +71,20 @@ public:
     TSTRIPPED TINT GetEnumCount() const;
     const TClass *GetSourceClass() const { return m_pSourceClass; }
 
+    const TClass *m_pType;       // 0x00
+    TPString8 m_strName;         // 0x04
+    TPString8 m_strUnknown;      // 0x08
+    TBOOL m_bAutoInstall;        // 0x0C
+    const TClass *m_pSourceClass;// 0x10
+    TINT m_iSortHint;            // 0x14
+    TINT m_eKind;                // 0x18
+    TINT m_iEnumCount;           // 0x1C
+    TPString8 *m_pEnumNames;     // 0x20
 };
 
 inline TINT TGUIPropertySpec::GetEnumCount() const
 {
     return (m_eKind == KIND_ENUMERATED) ? m_iEnumCount : 0;
-}
-
-inline TUnk7F26546C::TUnk7F26546C(const TGUIPropertySpec &a_rOther)
-    : m_pType(a_rOther.m_pType), m_strName(a_rOther.m_strName), m_strUnknown(a_rOther.m_strUnknown)
-{
 }
 
 // The key the ordered set is searched with (OpenBarnyard's
