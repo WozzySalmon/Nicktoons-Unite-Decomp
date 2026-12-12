@@ -1596,3 +1596,4 @@ fn_7F219740	game/Unk7F219740	7F219740	claude	2026-12-11	closer	const TFLOAT fTex
 fn_7F20A894	game/TUnk7F20A894	7F20A894	claude	2026-12-11	closer	"const TFLOAT fTextScale = 1.0f between fZero and fScale, stand-ins for -1.0f/int->float and ""0"": pool matches, 235->208 off"
 fn_7F20B2E8	game/TUnk7F20B2E8	7F20B2E8	claude	2026-12-11	closer	TFLOAT fZero = 0.0f declared before fScale and the last Scale written out with it (original keeps 0.0 in f25 from entry): pool matches, 431->102 off, insn count equal
 fn_7F20E668	game/TUnk7F20E668	7F20E668	claude	2026-12-11	closer	fZero/fTextScale/fScale declared after m_fUnkCC = (TFLOAT)a_iUnk (pool order: int->float double, 0, 1, 255): pool matches, 272->228 off
+__12TUnk7F20C4B8P13APlayerEntityf	game/TUnk7F20C4B8	7F20C4B8	claude	2026-12-11	closer	colour from Unk7F211480Colour(r, g, b, 1.0f) instead of a 1.0f const local: pool still matches, 276->202 off (same helper changes nothing in Unk7F219740/TUnk7F20E668)

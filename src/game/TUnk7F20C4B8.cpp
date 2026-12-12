@@ -63,16 +63,14 @@ TUnk7F20C4B8::TUnk7F20C4B8(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     : m_pFont(TNULL), m_pUnkB8(TNULL), m_pUnkBC(TNULL), m_pUnkC0(TNULL), m_pUnkC4(TNULL), m_pUnkC8(TNULL),
       m_iUnkCC(0), m_pPlayer(a_pPlayer), m_iUnkD4(4)
 {
-    const TFLOAT fTextScale = 1.0f;
     TUnk8019565C38 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk38;
     m_pFont = TUnk801956C0::ms_pUnk801956C4;
     Unk7F20CD20(a_pPlayer);
     Unk7F0124B0(m_awszUnkD8, 0x20, 0x5D, PPropertyValue(m_iUnkCC));
-    TUINT32 uiColour = (TINT)(pBlock->m_fNameR * 255.0f) << 24 | (TINT)(pBlock->m_fNameG * 255.0f) << 16 |
-                       (TINT)(pBlock->m_fNameB * 255.0f) << 8 | 0xFF;
+    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fNameR, pBlock->m_fNameG, pBlock->m_fNameB, 1.0f);
 
     m_pUnkB8 = new TUnk7F20E4B0();
-    m_pUnkB8->Unk7F20E544((TINT)m_pFont, m_awszUnkD8, m_pFont->GetWidth(m_awszUnkD8, fTextScale));
+    m_pUnkB8->Unk7F20E544((TINT)m_pFont, m_awszUnkD8, m_pFont->GetWidth(m_awszUnkD8, 1.0f));
     m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 8;
     m_pUnkB8->m_uiFlags |= 1;
     m_pUnkB8->m_oTransform.Scale(pBlock->m_fNameScale, pBlock->m_fNameScale);
