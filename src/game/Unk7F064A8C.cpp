@@ -1057,7 +1057,7 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
             TVector4 vDelta = vPoint - vCentre;
             if (!(vDelta.MagnitudeSq() <= g_fEpsilon)) {
                 TFLOAT afAxis[3];
-                afAxis[0] = vDelta.Unk7F299154(*s_apUnk800B7FEC[0]) / vExtents.x;
+                afAxis[0] = TVector4::DotProduct3(vDelta, *s_apUnk800B7FEC[0]) / vExtents.x;
                 afAxis[1] = vDelta.Unk7F299154(*s_apUnk800B7FEC[1]) / vExtents.y;
                 afAxis[2] = vDelta.Unk7F299154(*s_apUnk800B7FEC[2]) / vExtents.z;
                 TINT iAxis;

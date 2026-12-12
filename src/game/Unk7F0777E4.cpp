@@ -302,7 +302,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
             vMoveDir.Normalise();
             for (TINT j = 0; j < oFilter.m_oNormals.GetCount(); j++) {
                 TVector4 &rNormal = oFilter.m_oNormals[j];
-                if (!(-rNormal.y >= g_fUnk801981D0) && rNormal.Unk7F299154(vMoveDir) < 0.0f) {
+                if (!(-rNormal.y >= g_fUnk801981D0) && TVector4::DotProduct3(rNormal, vMoveDir) < 0.0f) {
                     bAllUp = TFALSE;
                     break;
                 }
@@ -319,7 +319,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
         } else {
             Unk7F07802C(a_rvMove, vNormal, fLength - fDist);
         }
-        if (!(a_rvMove.Unk7F299154(vOriginal) > g_cvCollisionOscillateDot.m_fValue))
+        if (!(TVector4::DotProduct3(a_rvMove, vOriginal) > g_cvCollisionOscillateDot.m_fValue))
             return TFALSE;
         if (a_pHits)
             a_pHits->Unk7F077F10(pHit, vNormal, oFilter.m_strGroup);

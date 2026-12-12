@@ -62,7 +62,7 @@ void AParticleEmitBox::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection
     vVelocity.w = 1.0f;
 
     TMatrix44 oMatrix;
-    if (__builtin_fabsf(vVelocity.Unk7F299154(TVector4::VEC_NEGY)) <= 0.9f)
+    if (__builtin_fabsf(TVector4::DotProduct3(vVelocity, TVector4::VEC_NEGY)) <= 0.9f)
         oMatrix.Unk7F2933F8(vVelocity, TVector4::VEC_POSZ);
     else
         oMatrix.Unk7F2933F8(vVelocity, TVector4::VEC_NEGY);
@@ -109,7 +109,7 @@ void AParticleEmitBox::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection
             vResult = vVelocity;
         } else {
             vResult = TVector4::VEC_ZERO;
-            TFLOAT fDot = vVelocity.Unk7F299154(s_oCameraDirection);
+            TFLOAT fDot = TVector4::DotProduct3(vVelocity, s_oCameraDirection);
             Unk7F28FC74(fDot, -1.0f, 1.0f);
 
             if (1.0f - __builtin_fabsf(fDot) < 0.001f) {

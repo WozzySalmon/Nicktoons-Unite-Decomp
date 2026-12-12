@@ -55,7 +55,7 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     if (m_fUnk4 == 0.0f && m_fUnk8 == 0.0f) {
         vResult = vDirection;
     } else {
-        TFLOAT fDot = vDirection.Unk7F299154(g_vUnk800E8A70);
+        TFLOAT fDot = TVector4::DotProduct3(vDirection, g_vUnk800E8A70);
         TMath::Clip(fDot, -1.0f, 1.0f);
 
         TVector4 vAxis;
@@ -79,7 +79,7 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
 
     *a_pDirection = vResult;
 
-    TFLOAT fDotY = TMath::Abs(a_pDirection->Unk7F299154(TVector4::VEC_NEGY));
+    TFLOAT fDotY = TMath::Abs(TVector4::DotProduct3(*a_pDirection, TVector4::VEC_NEGY));
 
     TMatrix44 mMatrix;
     if (!(fDotY <= 0.9f))

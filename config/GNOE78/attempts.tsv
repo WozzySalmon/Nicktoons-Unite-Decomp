@@ -1767,3 +1767,12 @@ Unk7F0C8380__13AEnemyTrigger	game/AEnemyTrigger	7F0C8380	claude	2026-12-12	nocha
 Unk7F084654__13APropShakable	game/APropShakable	7F16A890	claude	2026-12-12	matched	store through m_oVector.Data()[i] (OpenBarnyard's T2DynamicVector::Data()): the inline result keeps the element base across the call and adds the index after it
 fn_7F0A8644	game/Unk7F0A8010	7F0A8644	claude	2026-12-12	nochange	1 off (ctor of the temp Entry gets addi r3,r1,8, original mr r3,r28): named local before/after loop, for loop, pointer/reference to last, inline ClearEntry/EmptyEntry helpers, decrement first: no better
 fn_7F164210	game/Unk7F1617F0	7F164210	claude	2026-12-12	matched	TVector4::DotProduct3(a, b) (inline over Unk7F299154: the parameter pseudo keeps &vNormal for the later copy) and vReflect *= fDot + fDot
+fn_7F056B20	game/TUnk7F055728	7F056B20	claude	2026-12-12	matched	TVector4::DotProduct3 for its dot products, width then height read through GetViewportParams()
+Unk7F10ED68__8ACrockerR8TVector4T1	game/ACrocker	7F10ED68	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 74 -> 72
+fn_7F22D8F4	game/AParticleAttractor	7F22D8F4	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 269 -> 261
+fn_7F22F164	game/AParticleEmitBox	7F22F164	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 463 -> 437, 7 -> 5 insns
+fn_7F22FB44	game/AParticleEmitCone	7F22FB44	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 221 -> 156
+fn_7F23015C	game/AParticleEmitLine	7F23015C	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 286 -> 229
+Unk10__22AParticleEmitterSpriteP9AParticlePvR8TVector4N33f	game/AParticleEmitterSprite	7F2375E8	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 372 -> 368
+fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 502 -> 501
+fn_7F078188	game/Unk7F0777E4	7F078188	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 310 -> 294

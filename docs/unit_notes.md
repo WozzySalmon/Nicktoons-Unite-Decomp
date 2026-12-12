@@ -21624,3 +21624,12 @@ Not fixed:
   `vReflect *= fDot + fDot;` (operator*=; with `.Multiply(...)` the
   strName/vReflect slot address stayed in r22 and the virtual call's
   arguments were set up in another order).
+
+### TVector4::DotProduct3 sweep: TUnk7F055728 fn_7F056B20 matches (+1388)
+
+- `tools/trysub.py` rewrote `a.Unk7F299154(b)` as `TVector4::DotProduct3(a, b)`
+  in every unit with differing functions and kept 14 places (ACrocker,
+  AParticleAttractor, AParticleEmitBox/Cone/Line, AParticleEmitterSprite,
+  TUnk7F055728, Unk7F064A8C, Unk7F0777E4). fn_7F056B20 went 339 -> 2 and
+  matched once width and height are read as `rParams.fWidth` then
+  `rParams.fHeight` from `GetViewportParams()`.

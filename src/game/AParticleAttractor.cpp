@@ -63,7 +63,7 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     TUnkAttractorEmitter *pEmitter = ((TUnkAttractorParticleData *)a_pParticle->m_pUnk50)->m_pEmitter;
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
 
-    if (!(__builtin_fabsf(pEmitter->m_vUnk90.Unk7F299154(TVector4::VEC_NEGY)) <= 0.9f))
+    if (!(__builtin_fabsf(TVector4::DotProduct3(pEmitter->m_vUnk90, TVector4::VEC_NEGY)) <= 0.9f))
         oMatrix.Unk7F2933F8(pEmitter->m_vUnk90, TVector4::VEC_POSZ);
     else
         oMatrix.Unk7F2933F8(pEmitter->m_vUnk90, TVector4::VEC_NEGY);

@@ -609,9 +609,9 @@ TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a
     TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
     m_pUnkC->Render();
     TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
-    TFLOAT *pParams = (TFLOAT *)&m_pUnk8->m_pRenderCtx->m_oParams;
-    TFLOAT fHeight = pParams[3];
-    TFLOAT fWidth = pParams[2];
+    const TRenderContext::VIEWPORTPARAMS &rParams = m_pUnk8->m_pRenderCtx->GetViewportParams();
+    TFLOAT fWidth = rParams.fWidth;
+    TFLOAT fHeight = rParams.fHeight;
 
     TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vForward = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
@@ -639,7 +639,7 @@ TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a
     TFLOAT fMaxRight = fHalfFOV * (fHalfWidth - a_fRight) / fHalfWidth;
     TFLOAT fMaxTop = fHalfFOVY * (fHalfHeight - a_fTop) / fHalfHeight;
     TFLOAT fMaxBottom = fHalfFOVY * (fHalfHeight - a_fBottom) / fHalfHeight;
-    TFLOAT fUp = vDown.Unk7F299154(vDelta);
+    TFLOAT fUp = TVector4::DotProduct3(vDown, vDelta);
     TVector4 vFlat = vDelta - vDown * fUp;
     if (!(vFlat.MagnitudeSq() >= 0.0001f)) {
         a_pScreen->x = fHalfWidth;
@@ -651,7 +651,7 @@ TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a
             a_pScreen->y = fHeight - a_fBottom;
     } else {
         vFlat.Normalise();
-        TFLOAT fCos = vFlat.Unk7F299154(vForward);
+        TFLOAT fCos = TVector4::DotProduct3(vFlat, vForward);
         TMath::Clip(fCos, -1.0f, 1.0f);
         TVector4 vSide;
         vSide.CrossProduct(vFlat, vForward);
@@ -669,7 +669,7 @@ TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a
             bInX = TFALSE;
         }
 
-        TFLOAT fCosY = vFlat.Unk7F299154(vDelta);
+        TFLOAT fCosY = TVector4::DotProduct3(vFlat, vDelta);
         TMath::Clip(fCosY, -1.0f, 1.0f);
         TFLOAT fAngleY = Unk7F311134(fCosY) * TMath::Sign(-fUp);
         if (!(fAngleY < -fMaxTop) && !(fAngleY > fMaxBottom)) {

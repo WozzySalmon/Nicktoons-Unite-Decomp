@@ -188,7 +188,7 @@ TINT AParticleEmitterSprite::Unk10(AParticle *a_pParticle, void *a_pUnused, TVec
         vCameraDir.y = -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD).y;
         vCameraDir.z = -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD).z;
         vCameraDir.w = 1.0f;
-        TFLOAT fDot = vScale.Unk7F299154(vCameraDir);
+        TFLOAT fDot = TVector4::DotProduct3(vScale, vCameraDir);
 
         TMatrix44 oMatrix;
         if (TMath::Abs(fDot) <= 0.99f) {

@@ -1188,7 +1188,7 @@ void ACrocker::Unk7F10ED68(TVector4 &a_rOut1, TVector4 &a_rOut2)
         TFLOAT fScore = 0.0f;
         TVector4 *pPlayer = avPlayers;
         for (TINT l = 0; l < 4; l++, pPlayer++) {
-            fScore += TMath::Abs(vNormal.Unk7F299154(*pPlayer) - fPlane);
+            fScore += TMath::Abs(TVector4::DotProduct3(vNormal, *pPlayer) - fPlane);
             TVector4 vOffset = *pPlayer - rcPoint;
             fScore += vOffset.Magnitude() * 0.05f;
         }

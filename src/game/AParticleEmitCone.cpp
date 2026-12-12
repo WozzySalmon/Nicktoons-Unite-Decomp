@@ -54,7 +54,7 @@ void AParticleEmitCone::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     if (m_fUnk4 == 0.0f && m_fUnk8 == 0.0f) {
         vDirection = vEmitterDirection;
     } else {
-        TFLOAT fDot = vEmitterDirection.Unk7F299154(g_vUnk800E8A70);
+        TFLOAT fDot = TVector4::DotProduct3(vEmitterDirection, g_vUnk800E8A70);
         TMath::Clip(fDot, -1.0f, 1.0f);
 
         TVector4 vAxis;
