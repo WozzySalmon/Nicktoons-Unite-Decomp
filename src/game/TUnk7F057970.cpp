@@ -136,9 +136,6 @@ inline void TUnk7F057970::FillDome(const TVector4 *a_pRow0, const TVector4 *a_pR
 // The sky's constructor: the four sky texture names and its default state.
 TUnk7F057970::TUnk7F057970() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
 {
-    m_iUnk19C = 1;
-    m_iUnk198 = 0;
-    m_fUnk10 = 0.0f;
     m_pUnk18C = TNULL;
     m_pUnk1A0 = TNULL;
     m_pUnk1A4 = TNULL;
@@ -146,8 +143,16 @@ TUnk7F057970::TUnk7F057970() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
     m_iUnk0C = 0;
     m_iUnk1C = 0;
     m_iUnk18 = 0;
+    m_iUnk198 = 0;
     m_fUnk14 = 0.0f;
-    m_oUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    m_fUnk10 = 0.0f;
+    m_iUnk19C = 1;
+    // Row by row, through a TVector4 view of the matrix (AsBasisVector4
+    // gives other registers).
+    ((TVector4 *)&m_oUnk20)[2].Set(1.0f, 1.0f, 1.0f, 1.0f);
+    ((TVector4 *)&m_oUnk20)[3].Set(1.0f, 1.0f, 1.0f, 1.0f);
+    ((TVector4 *)&m_oUnk20)[0].Set(1.0f, 1.0f, 1.0f, 1.0f);
+    ((TVector4 *)&m_oUnk20)[1].Set(1.0f, 1.0f, 1.0f, 1.0f);
     m_oUnk60 = m_oUnk20;
     m_oUnkA0 = m_oUnk60;
     m_oUnkE0 = m_oUnkA0;

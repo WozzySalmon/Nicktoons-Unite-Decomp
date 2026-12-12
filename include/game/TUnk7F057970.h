@@ -33,7 +33,7 @@ class TUnk7F05A510;
 // object is 8-aligned (its size is 0x1B0).
 class TUnk7F057970 {
 public:
-    TUnk7F057970() __asm__("fn_7F057970");
+    TUnk7F057970();
     void Unk7F0593E4();
     TBOOL Unk7F0592D4(TFLOAT a_fDeltaTime);
     void Unk7F058B70(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2,
