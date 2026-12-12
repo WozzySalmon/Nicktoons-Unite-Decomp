@@ -21609,3 +21609,10 @@ Not fixed:
   reuses. `Load` (53 off, block order of the `Warning` path vs the EOF return)
   is the only differing function left; GetType() and if/else/early-return/for
   forms don't move it.
+
+### game/APropShakable: Unk7F084654 matches (+280)
+
+- The entity store is `m_oVector.Data()[i].m_pUnk38 = ...` (OpenBarnyard's
+  `T2DynamicVector::Data()`, added to include/toshi/T2DynamicVector.h): the
+  original loads the element base before the call and adds the index after.
+  Left: Unk7F16A690 (53 off) and Unk7F084650 (274 vs 290).

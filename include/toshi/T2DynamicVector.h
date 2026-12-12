@@ -143,6 +143,8 @@ public:
 
     // The two element accesses: the original's code adds the element
     // pointer and the offset in the order of each.
+    // OpenBarnyard's Data(): the element pointer.
+    T *Data() { return (T *)m_poElements; }
     T &operator[](TINT a_iIndex) { return ((T *)m_poElements)[a_iIndex]; }
     T &At(TINT a_iIndex) { return *(T *)(a_iIndex * sizeof(T) + (TUINT)m_poElements); }
 };

@@ -141,7 +141,7 @@ void APropShakable::Unk7F084654()
 {
     for (TINT i = 0; i < m_oVector.Size(); i++) {
         if (!m_oVector.At(i).m_strUnk34.IsEmpty()) {
-            m_oVector.At(i).m_pUnk38 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_oVector.At(i).m_strUnk34.GetString(), TNULL));
+            m_oVector.Data()[i].m_pUnk38 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_oVector.At(i).m_strUnk34.GetString(), TNULL));
         } else {
             m_oVector.At(i).m_pUnk38 = TNULL;
         }
