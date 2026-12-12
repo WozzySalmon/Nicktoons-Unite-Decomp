@@ -334,7 +334,7 @@ void TUnk7F1FE5D0::Unk7F1FF6C8()
             // its scope ends here.
             {
                 TVector4 vRandom;
-                Unk7F1AAA8C(vRandom, 2, 4, 3.0f, 6.0f);
+                Unk7F1AAA8C(vRandom, 2, 3.0f, 6.0f, 4);
                 vVelocity = vRandom;
             }
             TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, vPosition, vVelocity);

@@ -787,7 +787,7 @@ config.libs = [
             Object(Matching, "game/ASysShaderHAL.cpp"),
             Object(Matching, "game/APropPortal.cpp"),
             Object(Matching, "game/ADoomsdayTrooperSchedule.cpp"),
-            Object(NonMatching, "game/Unk7F1AA84C.cpp"),
+            Object(Matching, "game/Unk7F1AA84C.cpp"),
             Object(Matching, "game/ATeleportBlocker.cpp"),
             Object(Matching, "game/AZombieBehaviour.cpp"),
             Object(NonMatching, "game/AWeaponFreezeRay.cpp"),

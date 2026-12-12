@@ -35,7 +35,7 @@ TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
 // docs/prodg_notes.md, "An unused return value changes the order of
 // constant arguments"). The mangled name is unchanged, as the return type
 // is not mangled.
-void Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+void Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 TDEFINE_CLASS(APropBreakable, APropPickupable, 0x10000, 16);
 
 APropBreakable::APropBreakable()
@@ -168,7 +168,7 @@ void APropBreakable::Unk96()
         for (TINT i = 0; i < 10; i++) {
             {
                 TVector4 vRandom;
-                Unk7F1AAA8C(vRandom, 2, 4, m_fUnk250, m_fUnk254);
+                Unk7F1AAA8C(vRandom, 2, m_fUnk250, m_fUnk254, 4);
                 vDir = vRandom;
             }
             aDebris[i] = (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, vPos, vDir);
@@ -200,7 +200,7 @@ void APropBreakable::Unk7F160F98(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 void APropBreakable::Unk7F161004()
 {
     TVector4 vUnk;
-    Unk7F1AAA8C(vUnk, 2, 4, 3.0f, 6.0f);
+    Unk7F1AAA8C(vUnk, 2, 3.0f, 6.0f, 4);
     ANTWorldEntity *pPickup = TUnk7F14A874::ms_pSingleton->Unk7F14AA28(m_iUnk260);
     if (pPickup) {
         // Slot 74 is the pickup's: it is passed this and the offset.

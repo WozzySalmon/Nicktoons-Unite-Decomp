@@ -9,7 +9,7 @@
 // from a box; the third draws a random integer in [a_iMin, a_iMax). They are
 // defined in game/Unk7F1AA84C.cpp, so symbols.txt holds their mangled names.
 TVector4 &Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
-TVector4 &Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+TVector4 &Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 TINT Unk7F1AAE10(TINT a_iMin, TINT a_iMax);
 
 // Stand-in for a member of a class in this source file that the original

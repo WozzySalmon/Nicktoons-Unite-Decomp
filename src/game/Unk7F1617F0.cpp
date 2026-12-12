@@ -81,7 +81,7 @@ TINT Unk7F16C240(TINT a_iType) __asm__("fn_7F16C240");
 // mangled name is unchanged, as the return type is not mangled.
 void Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
-TVector4 &Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+TVector4 &Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 
 TINT Unk7F1AAE10(TINT a_iMin, TINT a_iMax);
 
@@ -1343,7 +1343,7 @@ void APropInteractable::Unk7F1670AC()
         for (TINT j = 0; j < s_aaiAPropInteractableDebrisCounts[m_iUnk348][iKind]; j++) {
             {
                 TVector4 vRandom;
-                Unk7F1AAA8C(vRandom, 2, 4, 4.0f, 7.0f);
+                Unk7F1AAA8C(vRandom, 2, 4.0f, 7.0f, 4);
                 vDir = vRandom;
             }
             AProjectileDebris *pDebris =

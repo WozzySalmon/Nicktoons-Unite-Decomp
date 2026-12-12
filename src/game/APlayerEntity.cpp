@@ -2773,7 +2773,7 @@ void APlayerEntity::Unk7F0A2940(ANTWorldEntity *a_pSender)
         pToken->Unk7F083FF4(Unk7F083F24());
         TVector4 vPosition = GetTranslation() + TVector4::VEC_NEGY;
         pToken->Unk7F084118(vPosition);
-        Unk7F1AAA8C(vPosition, 2, 4, 7.0f, 7.0f);
+        Unk7F1AAA8C(vPosition, 2, 7.0f, 7.0f, 4);
         vOffset = vPosition;
         static_cast<APickupSolid *>(pToken)->Unk7F1429D8((TUnk801958E8 *)static_cast<ANTWorldEntity *>(this), vOffset);
         static_cast<APickupSolid *>(pToken)->Unk7F147E90();

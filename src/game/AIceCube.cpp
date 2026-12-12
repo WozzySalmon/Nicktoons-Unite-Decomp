@@ -307,7 +307,7 @@ void AIceCube::Unk7F1FD130()
 
     for (TINT i = 0; i < 10; i++) {
         TVector4 *pBounds = Unk7F084640();
-        Unk7F1AAA8C(oRandom, 2, 4, pBounds->x + 7.0f, pBounds->y + 10.0f);
+        Unk7F1AAA8C(oRandom, 2, pBounds->x + 7.0f, pBounds->y + 10.0f, 4);
         oDirection.Multiply(pRandom->GetFloatMinMax(0.01f, 1.0f));
 
         TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, oPosition, oRandom);
