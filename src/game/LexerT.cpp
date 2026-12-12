@@ -667,7 +667,7 @@ void TFileLexerUTF8::Define(const TCHAR *a_szDefinition)
     TINT iHigh = m_aDefines.Size() - 1;
     TBOOL bFound = TFALSE;
 
-    while (iHigh >= iLow) {
+    while (iLow <= iHigh) {
         TINT iMiddle = (iLow + iHigh) / 2;
         TINT iCompare = -m_aDefines[iMiddle].Compare(strDefinition);
         if (iCompare < 0) {
