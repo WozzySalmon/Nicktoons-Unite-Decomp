@@ -148,11 +148,11 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
     TFLOAT fTotal = 0.0f;
     for (SNode *pNode = (SNode *)m_oList1A0.List()->Begin(); pNode != (SNode *)m_oList1A0.List()->End(); pNode = (SNode *)pNode->m_pNext) {
         fTotal = fTotal + pNode->m_fUnk8 * (g_fUnk80195BF0 * 9.8f) * a_fDeltaTime;
-        if (pNode->m_fUnkC > 0.0f) {
+        if (!(pNode->m_fUnkC <= 0.0f)) {
             TFLOAT fTime = pNode->m_fUnkC / a_fDeltaTime;
-            if (fTime > g_fUnk80195BF4)
+            if (!(fTime <= g_fUnk80195BF4))
                 fTime = fTime - g_fUnk80195BF4;
-            if (fTime > g_fUnk80195BF8)
+            if (!(fTime <= g_fUnk80195BF8))
                 fTime = g_fUnk80195BF8;
             if (pNode->m_fUnk8 < 0.0f)
                 fTime = -fTime;
@@ -165,7 +165,7 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (!(m_fUnk174 > 0.0f)) {
         m_fUnk170 = 0.0f;
         m_fUnk174 = 0.0f;
-    } else if (m_fUnk174 > 1.0f) {
+    } else if (!(m_fUnk174 <= 1.0f)) {
         m_fUnk174 = 1.0f;
         m_fUnk170 = 0.0f;
     }
@@ -182,7 +182,7 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
             pMotor->Unk17(oPos);
             if (oPos.y < -fValue * g_fUnk80195BFC) {
                 oPos.y = -fValue * g_fUnk80195BFC;
-                if (oPos.y > g_fUnk80195C08)
+                if (!(oPos.y <= g_fUnk80195C08))
                     oPos.y = g_fUnk80195C08;
                 pMotor->Unk18(oPos);
             }

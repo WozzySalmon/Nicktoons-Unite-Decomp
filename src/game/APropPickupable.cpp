@@ -257,7 +257,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_vUnk170.z -= oScaled.z;
             m_vUnk170.Multiply(m_fUnk1F8);
             TFLOAT fDot2 = TMath::Abs(oDir.Unk7F299154(TVector4::VEC_NEGY));
-            if (fDot2 >= 1.0f) {
+            if (!(fDot2 < 1.0f)) {
                 m_vUnk170.x -= m_vUnk170.x * m_fUnk200 * fDot2;
                 m_vUnk170.w -= m_vUnk170.w * m_fUnk200 * fDot2;
             }

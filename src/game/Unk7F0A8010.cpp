@@ -76,7 +76,7 @@ void TUnk7F0A8010::Unk7F0A81DC()
         pLook = m_pPlayer->m_pUnk44C->Unk7F084640();
     TVector4 vLook = *pLook;
     TFLOAT fReach = TMath::Max(vLook.x, vLook.z);
-    if (fReach > 0.15f)
+    if (!(fReach <= 0.15f))
         vForward.Multiply(fReach + lbl_80195A40);
     else
         vForward.Multiply(lbl_80195A40);
@@ -108,7 +108,7 @@ void TUnk7F0A8010::Unk7F0A81DC()
             vDirection = pTarget->m_vTranslation - m_pPlayer->m_vTranslation;
             vDirection.Normalise();
             TFLOAT fDot = vDirection.Unk7F299154(vWanted);
-            if (fDot < fBest)
+            if (!(fDot >= fBest))
                 continue;
             fBest = fDot;
             iBest = j;

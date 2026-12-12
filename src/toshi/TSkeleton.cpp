@@ -688,7 +688,7 @@ TFLOAT TSkeletonSequenceBone::GetKeyPair(TFLOAT a_fTime, TUINT16 &a_rCurrentKey,
         }
         a_rLerpFromIndex = a_rCurrentKey;
         a_rLerpToIndex = iNext;
-    } else if (a_fTime < m_aKeys[iKey].m_fTime) {
+    } else if (!(a_fTime >= m_aKeys[iKey].m_fTime)) {
         TINT iPrev = iKey - 1;
         while (a_fTime <= m_aKeys[iPrev].m_fTime) {
             a_rCurrentKey = iPrev;
@@ -722,7 +722,7 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
     if (pSequence->m_eMode == 0 && !(m_eFlags & Flags_Managed)) {
         if (!(m_fSpeed >= 0.0f) && !(m_fSeqTime >= 0.0f)) {
             m_fSeqTime = pSequence->m_fDuration;
-        } else if (m_fSeqTime >= pSequence->m_fDuration) {
+        } else if (!(m_fSeqTime < pSequence->m_fDuration)) {
             m_fSeqTime -= fn_7F28FD88(m_fSeqTime / pSequence->m_fDuration) * pSequence->m_fDuration;
             for (TINT i = 0; i < m_pSkeletonInstance->m_pSkeleton->GetAutoBoneCount(); i++)
                 GetBones()[i] = 0;
@@ -739,7 +739,7 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
     switch (m_eState) {
     case STATE_BLENDING_IN:
         m_fWeight = (m_fBlendInSpeed == 0.0f) ? m_fDestWeight : m_fWeight + (1.0f / m_fBlendInSpeed) * a_fDeltaTime;
-        if (m_fWeight >= m_fDestWeight) {
+        if (!(m_fWeight < m_fDestWeight)) {
             m_fWeight = m_fDestWeight;
             m_eState = STATE_PLAYING;
         }
@@ -750,7 +750,7 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
         break;
     case STATE_BLENDING_OUT:
         m_fWeight = (m_fBlendOutSpeed == 0.0f) ? -1.0f : m_fWeight - (1.0f / m_fBlendOutSpeed) * a_fDeltaTime;
-        if (m_fWeight <= 0.0f) {
+        if (!(m_fWeight > 0.0f)) {
             bResult = (m_eFlags >> 3) & 1;
             m_pSkeletonInstance->RemoveAnimation(this, 0.0f);
         }

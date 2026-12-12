@@ -124,7 +124,7 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
             oModel->Unk7F05C5A0(0.0f);
         }
     } else {
-        if (fTime < 1.0f)
+        if (!(fTime >= 1.0f))
             fScale = fTime * 11.0f + 1.0f;
         else
             fScale = (fTime - 1.0f) * 3.0303025245666504f * 2.0f + 12.0f;
@@ -152,7 +152,7 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_fUnk158 >= 0.16500000655651093f) {
         TFLOAT fVal;
         TFLOAT fBase;
-        if (m_fUnk158 < 1.1649999618530273f) {
+        if (!(m_fUnk158 >= 1.1649999618530273f)) {
             fBase = 1.0f;
             fVal = 8.500000953674316f;
         } else {

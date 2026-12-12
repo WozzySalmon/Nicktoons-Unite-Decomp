@@ -167,9 +167,9 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     vDir.w = 0.0f;
 
     TFLOAT fX = vDir.x;
-    if (fX < -1.0f)
+    if (!(fX >= -1.0f))
         fX = -1.0f;
-    if (fX > 1.0f)
+    if (!(fX <= 1.0f))
         fX = 1.0f;
     TFLOAT fSin = TMath::Unk7F312088(1.0f - fX * fX);
     if (vRight.x > 1.0f || vDir.z > 1.0f)

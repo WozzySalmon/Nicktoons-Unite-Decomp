@@ -172,7 +172,7 @@ void AFloatHudElement::Unk7F01BE10()
         vOffset.y -= vCameraPos.y;
         vOffset.z -= vCameraPos.z;
         TFLOAT fDistanceSq = vOffset.MagnitudeSq();
-        if (fDistanceSq > fMaxDistanceSq)
+        if (!(fDistanceSq <= fMaxDistanceSq))
             continue;
         if (TVector3::DotProduct(vCameraDir, vOffset) <= 0.0f)
             continue;

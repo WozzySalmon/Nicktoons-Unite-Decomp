@@ -1262,7 +1262,7 @@ void ACalamitous::Unk7F118A78(TFLOAT a_fDeltaTime)
     case 0xA9:
         if (!(m_fUnk4A4 <= 0.0f)) {
             m_fUnk4A4 -= a_fDeltaTime;
-            if (m_fUnk4A4 > 0.0f)
+            if (!(m_fUnk4A4 <= 0.0f))
                 break;
         }
         m_fUnk4A0 += a_fDeltaTime;

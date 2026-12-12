@@ -373,7 +373,7 @@ void AAIBehaviour::Unk7F1B8A80(TFLOAT a_fDeltaTime)
         TFLOAT fRange = vDir.Magnitude();
         vDir.Divide(fRange);
         TUnk7F068444 *pHit = pWorld->Unk7F063D0C(vEye, vDir, fRange, pIgnore, Unk7F1B9C5C(), 0, -0xB1, 0x27);
-        if (fRange > Unk7F1B9C14() || (pHit != TNULL && pHit->m_pUnk34 != pEnemy->m_pEnemy)) {
+        if (!(fRange <= Unk7F1B9C14()) || (pHit != TNULL && pHit->m_pUnk34 != pEnemy->m_pEnemy)) {
             pEnemy->m_fLostTime += a_fDeltaTime;
             if (!(pEnemy->m_fLostTime <= 10.0f)) {
                 pEnemy->Remove();

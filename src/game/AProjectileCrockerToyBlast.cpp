@@ -107,7 +107,7 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
         TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pUnk44->m_iUnk30, TNULL, 0,
             -0x93, lbl_80198068);
-        if ((m_oUnk50.m_fUnk30 > m_oUnk50.m_fUnk34) || (pRayHit != 0)) {
+        if (!(m_oUnk50.m_fUnk30 <= m_oUnk50.m_fUnk34) || (pRayHit != 0)) {
             m_pUnk90->Unk7F05C010(0);
             m_pUnk94->Unk7F05C010(0);
 

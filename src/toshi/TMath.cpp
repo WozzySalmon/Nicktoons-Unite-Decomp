@@ -444,7 +444,7 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
     const TVector4 *pCorners = reinterpret_cast<const TVector4 *>(s_afCornerDims);
 
     for (const TVector4 *pCorner = pCorners; pCorner <= &pCorners[7]; pCorner++) {
-        if (pCorner->Unk7F299154(a_rcDirection) < 0.0f)
+        if (!(pCorner->Unk7F299154(a_rcDirection) >= 0.0f))
             continue;
 
         TVector4 vecCorner = *pCorner;
@@ -494,7 +494,7 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
         const TVector4 &rcEdgeEnd = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2 + 1];
 
         TVector4 vecMid = rcEdgeStart + rcEdgeEnd;
-        if (vecMid.Unk7F299154(a_rcDirection) < 0.0f)
+        if (!(vecMid.Unk7F299154(a_rcDirection) >= 0.0f))
             continue;
 
         TVector4 vecStart = rcEdgeStart * a_rcHalfExtents;
@@ -959,7 +959,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
         if (fAbsX > fAbsY && fAbsX > fAbsZ) {
             iAxis1 = 1;
             iAxis2 = 2;
-        } else if (fAbsY > fAbsZ) {
+        } else if (!(fAbsY <= fAbsZ)) {
             iAxis1 = 0;
             iAxis2 = 2;
         }
