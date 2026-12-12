@@ -933,7 +933,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
         TFLOAT fEdgeDist = a_rcCenter.x * rcEdgeNormal.x + a_rcCenter.y * rcEdgeNormal.y +
                            a_rcCenter.z * rcEdgeNormal.z - oEdgePlane.m_fDistance;
 
-        if (fEdgeDist > a_fRadius || fEdgeDist < fNegRadius)
+        if (a_fRadius < fEdgeDist || fEdgeDist < fNegRadius)
             continue;
 
         // The circle where the sphere cuts that plane.
@@ -956,7 +956,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
         TINT iAxis1 = 0;
         TINT iAxis2 = 1;
 
-        if (fAbsX > fAbsY && fAbsX > fAbsZ) {
+        if (fAbsX > fAbsY && fAbsZ < fAbsX) {
             iAxis1 = 1;
             iAxis2 = 2;
         } else if (!(fAbsY <= fAbsZ)) {

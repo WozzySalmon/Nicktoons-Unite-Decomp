@@ -680,7 +680,7 @@ TFLOAT TSkeletonSequenceBone::GetKeyPair(TFLOAT a_fTime, TUINT16 &a_rCurrentKey,
     }
 
     TINT iKey = a_rCurrentKey;
-    if (a_fTime > m_aKeys[iKey].m_fTime) {
+    if (m_aKeys[iKey].m_fTime < a_fTime) {
         TINT iNext = iKey + 1;
         while (a_fTime >= m_aKeys[iNext].m_fTime) {
             a_rCurrentKey = iNext;
@@ -722,7 +722,7 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
     if (pSequence->m_eMode == 0 && !(m_eFlags & Flags_Managed)) {
         if (!(m_fSpeed >= 0.0f) && !(m_fSeqTime >= 0.0f)) {
             m_fSeqTime = pSequence->m_fDuration;
-        } else if (!(m_fSeqTime < pSequence->m_fDuration)) {
+        } else if (!(pSequence->m_fDuration > m_fSeqTime)) {
             m_fSeqTime -= fn_7F28FD88(m_fSeqTime / pSequence->m_fDuration) * pSequence->m_fDuration;
             TINT iCount = m_pSkeletonInstance->m_pSkeleton->GetAutoBoneCount();
             for (TINT i = 0; i < iCount; i++)

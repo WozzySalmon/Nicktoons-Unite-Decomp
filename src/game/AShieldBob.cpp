@@ -107,7 +107,7 @@ void AShieldBob::Unk7F082B5C(TFLOAT a_fDeltaTime)
     TFLOAT fMin = Unk7F1EDE8C(m_apUnk150[0]);
     for (TINT i = 1; i < 3; i++) {
         TFLOAT f = Unk7F1EDE8C(m_apUnk150[i]);
-        if (f < fMin)
+        if (fMin > f)
             fMin = f;
     }
     if (0.5f == fMin)

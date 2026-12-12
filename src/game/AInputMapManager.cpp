@@ -66,7 +66,7 @@ template <> AInputMap *&InputMapStack::Top();
 
 inline void AInputCommandArray::AddCommand(TINT a_iCommand)
 {
-    if (Size() < m_oCommands.Capacity())
+    if (m_oCommands.Capacity() > Size())
         m_oCommands.PushBack(a_iCommand);
 }
 

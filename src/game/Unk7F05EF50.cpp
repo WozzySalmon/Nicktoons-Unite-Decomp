@@ -1248,7 +1248,7 @@ TBOOL AModelLoader::Unk7F060420(TFile *a_pFile, TModel *a_pModel, void *a_pUser)
     a_pFile->Read(&oHeader, 8);
     a_pModel->m_iNumLODs = oHeader.m_uiNumLODs;
     a_pModel->m_fUnk0C = oHeader.m_fUnk04;
-    if (uiLOD < oHeader.m_uiNumLODs) {
+    if (oHeader.m_uiNumLODs > uiLOD) {
         TModelLOD *pLOD = &a_pModel->m_LODs[0];
         TUnk7F0605D0Lod oInfo;
         while (uiLOD < oHeader.m_uiNumLODs) {
@@ -1337,7 +1337,7 @@ TBOOL TUnk7F060FA4::Unk7F061178(void *a_pTextures)
         TINT i = 0;
         TUnk7F060BF0 *pLoader = TUnk7F060BF0::ms_pSingleton;
         pArray = &m_oTextures;
-        if (i < pTextures->m_iNum) {
+        if (pTextures->m_iNum > i) {
             TINT iOffset = 0;
             do {
                 if (pLoader->Unk7F060C84(pTextures->m_pItems[iOffset / 0x34].m_szName, TNULL, TNULL) == TNULL)
