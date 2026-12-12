@@ -4863,6 +4863,7 @@ toshi/TManagedPtr.cpp:
 toshi/TMath.cpp:
 	.vmtext     start:0x7F28F5D8 end:0x7F292AE8
 	.ctors      start:0x7F315158 end:0x7F31515C
+	.rodata     start:0x800ADA50 end:0x800ADF30
 
 toshi/TMatrix44.cpp:
 	.vmtext     start:0x7F292AE8 end:0x7F293CE8

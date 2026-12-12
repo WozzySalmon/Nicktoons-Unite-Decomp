@@ -11721,6 +11721,17 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   loop test twice). IsReset is out of line (the watcher calls it).
   Callers (AApplication, AAINetwork, ATerrainInterface) use the singleton.
   - `toshi/TMath.cpp` (was `game/Unk7F28F5D8.cpp`, 0x7F28F5D8-0x7F292AE8): OpenToshi's TMath.cpp, all 35 functions written, NonMatching. 18 VERIFIED; `HermitePosition` (fn_7F28FEE8), the `TVector3` `SweptSphereVsTriangle` wrapper (fn_7F291E64) and the static initialiser (fn_7F292A20) have 0 differences but stay UNVERIFIED (`s_mHermite` `lbl_8012EDD0`, the wrapper's `s_aVertices` `lbl_8012ED50` and guard `lbl_801975D0` are unnamed). Declarations are in `include/toshi/TMath.h` with their `fn_` labels; no `symbols.txt` renames yet.
+  - TMath now owns `.rodata` 0x800ADA50-0x800ADF30 (`lbl_800ADA44` split:
+    its first 12 bytes are padding after TManagedPtr). The definitions are
+    in address order (they were in OpenToshi's order) and 47
+    `TMath_StrippedNN` stand-ins (each stores its constants through a
+    pointer, in pool order) fill the slots of the stripped functions
+    between them; `HermiteLength` names its step first
+    (`const TFLOAT fStep = 0.1f;`) so 0.1f takes the first slot. The
+    static constructor is `_GLOBAL_.I.RayVsCircle3D__5TMathRC8TVector3N21fRfT5`
+    (scope:local). Still off: `SweptAABBVsAABB` (fn_7F291528) makes 1e-4
+    before -1e-4 in the original although it tests -1e-4 first, and its
+    constant loads are scheduled differently.
     - The game's versions differ from OpenToshi's: `RayVsTriangle`, `GetSweptSegmentTriangleEdgeDirs`, `TriangleUnscaledNormalCounterClockwise`, `SweptSegmentVsTriangle` and `SweptAABBVsTriangle` take `const TVector3 *const *` vertices; `SweptAABBVsTriangle` first tests the triangle's box with `SweptAABBVsAABB` (box grown by 0.01), tests the vertices with `RayVsAABB`, writes the hitting vertex to an optional `TVector4 *`, and keeps OpenToshi's never-read `s_fOneOverSqrt8` (`lbl_801975C8`, guard `lbl_801975CC`); `SweptSphereVsTriangle` has no "already touching" restore and only pushes back by `s_fPushBack` (`lbl_801975D4`, guard `lbl_801975D8`, built from the `.sdata` float 0.001f at `lbl_80196014`, a non-const file static).
     - The box tables (`lbl_800ADD30` corners, `lbl_800ADDB0` edges) are float arrays cast to `TVector4 *`: as `TVector4` arrays the static initialiser builds them.
     - Forms that matched: float tests as `!(a <= b)` / `!(a >= b)` where the original has `cror`; `TBOOL b = a > c; i = b * 2;` for the `mfcr` axis pick; locals declared at the top of `RayVsTriangle` for the stack order; `HermitePosition`'s powers as direct member stores and `s_mHermite * vPowers` through a file-local `operator*(const TMatrix44 &, const TVector4 &)` around `TMatrix44::TransformVector`; the wrapper's vertices through a new `TVector4::Set(const TVector3 &)` (w = 1.0f), each pointer stored right after its vertex.

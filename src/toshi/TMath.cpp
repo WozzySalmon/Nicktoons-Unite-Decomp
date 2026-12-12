@@ -16,6 +16,11 @@ extern "C" TFLOAT fn_7F312518(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F312390(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F3115AC(TFLOAT a_fY, TFLOAT a_fX);
 
+static TSTRIPPED void TMath_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
+static TSTRIPPED void TMath_Stripped02(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TMath_Stripped03(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.1920929e-07f; a_pOut[2] = -1.0f; }
+static TSTRIPPED void TMath_Stripped04(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 4.0f; a_pOut[2] = 0.5f; }
+
 TINT TMath::RayVsCircle3D(const TVector3 &a_rcRayOrigin, const TVector3 &a_rcRayDir, const TVector3 &a_rcCenter,
                           TFLOAT a_fRadius, TFLOAT &a_rfNear, TFLOAT &a_rfFar)
 {
@@ -44,6 +49,11 @@ TINT TMath::RayVsCircle3D(const TVector3 &a_rcRayOrigin, const TVector3 &a_rcRay
     a_rfFar = (-fB + fRoot) * 0.5f;
     return 2;
 }
+
+static TSTRIPPED void TMath_Stripped05(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = -1.0f; a_pOut[2] = 4.0f; a_pOut[3] = 0.5f; a_pOut[4] = 1.0f; }
+static TSTRIPPED void TMath_Stripped06(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = -1.0f; a_pOut[2] = 4.0f; a_pOut[3] = 0.5f; }
+static TSTRIPPED void TMath_Stripped07(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
+static TSTRIPPED void TMath_Stripped08(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
 
 TBOOL TMath::LineVsLine2D(const TVector2 &a_rcStart1, const TVector2 &a_rcEnd1, const TVector2 &a_rcStart2,
                           const TVector2 &a_rcEnd2, TFLOAT &a_rfT)
@@ -81,6 +91,14 @@ TFLOAT TMath::DistancePointToLineSq(const TVector3 &a_rcPoint, const TVector3 &a
     return vClosest.MagnitudeSq();
 }
 
+static TSTRIPPED void TMath_Stripped09(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
+static TSTRIPPED void TMath_Stripped10(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TMath_Stripped11(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TMath_Stripped12(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TMath_Stripped13(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TMath_Stripped14(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TMath_Stripped15(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+
 TFLOAT TMath::DistanceAlongSegment(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd)
 {
     TVector4 vToPoint = a_rcPoint - a_rcStart;
@@ -91,6 +109,8 @@ TFLOAT TMath::DistanceAlongSegment(const TVector4 &a_rcPoint, const TVector4 &a_
     Clip(fDistance, 0.0f, fLength);
     return fDistance;
 }
+
+static TSTRIPPED void TMath_Stripped16(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 0.001f; a_pOut[2] = -0.001f; }
 
 TBOOL TMath::LineIntersectsPlane3D(const TPlane &a_rcPlane, const TVector3 &a_rcStart, const TVector3 &a_rcEnd,
                                    TVector3 &a_rOut)
@@ -119,6 +139,9 @@ TFLOAT TMath::Lerp(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fT)
 {
     return (a_fB - a_fA) * a_fT + a_fA;
 }
+
+static TSTRIPPED void TMath_Stripped17(TFLOAT *a_pOut) { a_pOut[0] = -3.1415927f; a_pOut[1] = 3.1415927f; a_pOut[2] = 1e-06f; a_pOut[3] = 1.0f; }
+static TSTRIPPED void TMath_Stripped18(TFLOAT *a_pOut) { a_pOut[0] = 3.1415927f; a_pOut[1] = 6.2831855f; }
 
 void TMath::NormaliseAngle(TFLOAT &a_rfValue)
 {
@@ -151,6 +174,11 @@ void TMath::Wrap(TINT &a_riValue, TINT a_iMin, TINT a_iMax)
     else if (a_riValue < a_iMin)
         a_riValue = a_iMax;
 }
+
+static TSTRIPPED void TMath_Stripped19(TFLOAT *a_pOut) { a_pOut[0] = 3.1415927f; a_pOut[1] = 6.2831855f; a_pOut[2] = 0.0f; }
+static TSTRIPPED void TMath_Stripped20(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 6.2831855f; a_pOut[2] = 0.25f; a_pOut[3] = 0.5f; a_pOut[4] = 1.0f; a_pOut[5] = 2.0f; }
+static TSTRIPPED void TMath_Stripped21(TFLOAT *a_pOut) { a_pOut[0] = 0.5f; a_pOut[1] = 1.0f; a_pOut[2] = 2.0f; }
+static TSTRIPPED void TMath_Stripped22(TFLOAT *a_pOut) { a_pOut[0] = 0.5f; a_pOut[1] = 1.0f; }
 
 TFLOAT TMath::Sign(TFLOAT a_fVal)
 {
@@ -207,6 +235,64 @@ TFLOAT TMath::AngleBetweenXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
     TFLOAT fCross = a_rcA.x * a_rcB.z - a_rcA.z * a_rcB.x;
     return -fn_7F3115AC(fCross, fDot);
 }
+
+static TSTRIPPED void TMath_Stripped23(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TMath_Stripped24(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TMath_Stripped25(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+static TSTRIPPED void TMath_Stripped26(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
+static TSTRIPPED void TMath_Stripped27(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1e-08f; }
+static TSTRIPPED void TMath_Stripped28(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; a_pOut[2] = 1e-08f; }
+static TSTRIPPED void TMath_Stripped29(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; a_pOut[2] = 2.0f; }
+static TSTRIPPED void TMath_Stripped30(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; a_pOut[2] = 999999.9f; }
+static TSTRIPPED void TMath_Stripped31(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 0.01f; a_pOut[2] = 1.0f; a_pOut[3] = 0.1f; }
+static TSTRIPPED void TMath_Stripped32(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; }
+
+// The Hermite basis (OpenToshi's s_mHermite), built by the file's static
+// initialiser.
+static TMatrix44 s_mHermite(2.0f, -2.0f, 1.0f, 1.0f, -3.0f, 3.0f, -2.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f,
+                            0.0f, 0.0f);
+
+// The matrix times a vector, by value.
+static inline TVector4 operator*(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
+{
+    TVector4 vResult;
+    TMatrix44::TransformVector(vResult, a_rcMatrix, a_rcVector);
+    return vResult;
+}
+
+void TMath::HermitePosition(TVector4 &a_rvOut, const TVector4 &a_rvStart, const TVector4 &a_rvStartTangent,
+                            const TVector4 &a_rvEnd, const TVector4 &a_rvEndTangent, TFLOAT a_fT)
+{
+    TVector4 vPowers;
+    vPowers.x = a_fT * a_fT * a_fT;
+    vPowers.y = a_fT * a_fT;
+    vPowers.z = a_fT;
+    vPowers.w = 1.0f;
+    TVector4 vBasis = s_mHermite * vPowers;
+    a_rvOut = a_rvStart * vBasis.x + a_rvEnd * vBasis.y + a_rvStartTangent * vBasis.z + a_rvEndTangent * vBasis.w;
+}
+
+TFLOAT TMath::HermiteLength(const TVector4 &a_rvStart, const TVector4 &a_rvStartTangent, const TVector4 &a_rvEnd,
+                            const TVector4 &a_rvEndTangent)
+{
+    const TFLOAT fStep = 0.1f;
+    TVector4 vPrevious = a_rvStart;
+    TFLOAT fLength = 0.0f;
+
+    for (TFLOAT fT = 0.0f; fT <= 1.0f;) {
+        TVector4 vPoint;
+        HermitePosition(vPoint, a_rvStart, a_rvStartTangent, a_rvEnd, a_rvEndTangent, fT);
+        fT += fStep;
+        fLength += TVector4::Distance(vPrevious, vPoint);
+        vPrevious = vPoint;
+    }
+
+    return fLength;
+}
+
+static TSTRIPPED void TMath_Stripped33(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = -1.0f; a_pOut[2] = 1.0f; }
+static TSTRIPPED void TMath_Stripped34(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; a_pOut[2] = -1.0f; }
+static TSTRIPPED void TMath_Stripped35(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
 
 TBOOL TMath::RayVsAABB(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, const TVector4 &a_rcCenter,
                        const TVector4 &a_rcHalfExtents, TFLOAT &a_rfDistance)
@@ -292,6 +378,263 @@ TBOOL TMath::RayVsTriangle(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirec
     return TTRUE;
 }
 
+// The corners of the unit box, then its 12 edges (start, end); scaled by
+// the half extents. Float arrays: a TVector4 array would be built by the
+// static initialiser, but the tables are in .rodata.
+static const TFLOAT s_afCornerDims[8][4] = {
+    {-1.0f, -1.0f, 1.0f, 1.0f},  {-1.0f, 1.0f, 1.0f, 1.0f},  {1.0f, -1.0f, 1.0f, 1.0f},
+    {1.0f, 1.0f, 1.0f, 1.0f},    {-1.0f, -1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, -1.0f, 1.0f},
+    {1.0f, -1.0f, -1.0f, 1.0f},  {1.0f, 1.0f, -1.0f, 1.0f},
+};
+
+// Pairs (start, end).
+static const TFLOAT s_afEdgeDims[24][4] = {
+    {-1.0f, -1.0f, -1.0f, 1.0f}, {1.0f, -1.0f, -1.0f, 1.0f},
+    {-1.0f, -1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, -1.0f, 1.0f},
+    {1.0f, 1.0f, -1.0f, 1.0f}, {1.0f, -1.0f, -1.0f, 1.0f},
+    {1.0f, 1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, -1.0f, 1.0f},
+    {-1.0f, -1.0f, 1.0f, 1.0f}, {1.0f, -1.0f, 1.0f, 1.0f},
+    {-1.0f, -1.0f, 1.0f, 1.0f}, {-1.0f, 1.0f, 1.0f, 1.0f},
+    {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, -1.0f, 1.0f, 1.0f},
+    {1.0f, 1.0f, 1.0f, 1.0f}, {-1.0f, 1.0f, 1.0f, 1.0f},
+    {-1.0f, -1.0f, -1.0f, 1.0f}, {-1.0f, -1.0f, 1.0f, 1.0f},
+    {-1.0f, 1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, 1.0f, 1.0f},
+    {1.0f, -1.0f, -1.0f, 1.0f}, {1.0f, -1.0f, 1.0f, 1.0f},
+    {1.0f, 1.0f, -1.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 1.0f},
+};
+
+TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfExtents,
+                                 const TVector4 &a_rcDirection, const TVector3 *const *a_ppVertices,
+                                 TFLOAT &a_rfDistance, TVector4 *a_pOutNormal)
+{
+    TVector4 vecNormal;
+    TriangleUnscaledNormalCounterClockwise(vecNormal, a_ppVertices);
+    TBOOL bHit = TFALSE;
+
+    // Moving away from the triangle.
+    if (a_rcDirection.Unk7F299154(vecNormal) >= 0.0f)
+        return bHit;
+
+    {
+        // The triangle's box first.
+        TVector4 vecMin;
+        TVector4 vecMax;
+        vecMin.x = Min(Min(a_ppVertices[0]->x, a_ppVertices[1]->x), a_ppVertices[2]->x);
+        vecMin.y = Min(Min(a_ppVertices[0]->y, a_ppVertices[1]->y), a_ppVertices[2]->y);
+        vecMin.z = Min(Min(a_ppVertices[0]->z, a_ppVertices[1]->z), a_ppVertices[2]->z);
+        vecMax.x = Max(Max(a_ppVertices[0]->x, a_ppVertices[1]->x), a_ppVertices[2]->x);
+        vecMax.y = Max(Max(a_ppVertices[0]->y, a_ppVertices[1]->y), a_ppVertices[2]->y);
+        vecMax.z = Max(Max(a_ppVertices[0]->z, a_ppVertices[1]->z), a_ppVertices[2]->z);
+
+        TVector4 vecCenter = vecMax + vecMin;
+        vecCenter.Multiply(0.5f);
+        TVector4 vecHalfExtents = vecMax - vecMin;
+        vecHalfExtents.Multiply(0.5f);
+        vecHalfExtents.x += 0.01f;
+        vecHalfExtents.y += 0.01f;
+        vecHalfExtents.z += 0.01f;
+        TFLOAT fDistance = a_rfDistance + 0.01f;
+
+        if (!SweptAABBVsAABB(a_rcCenter, a_rcHalfExtents, a_rcDirection, vecCenter, vecHalfExtents, fDistance, 0.0f,
+                             TNULL))
+            return bHit;
+    }
+
+    TFLOAT fT;
+
+    // The box's leading corners against the triangle.
+    const TVector4 *pCorners = reinterpret_cast<const TVector4 *>(s_afCornerDims);
+
+    for (const TVector4 *pCorner = pCorners; pCorner <= &pCorners[7]; pCorner++) {
+        if (pCorner->Unk7F299154(a_rcDirection) < 0.0f)
+            continue;
+
+        TVector4 vecCorner = *pCorner;
+        vecCorner.Multiply(a_rcHalfExtents);
+        vecCorner.Add(a_rcCenter);
+
+        if (RayVsTriangle(vecCorner, a_rcDirection, a_ppVertices, fT) && fT > -1.1920929e-7f && fT < a_rfDistance) {
+            a_rfDistance = fT;
+            bHit = TTRUE;
+
+            if (fT <= 0.0f)
+                return bHit;
+        }
+    }
+
+    // The triangle's vertices moving the other way against the box.
+    TVector4 vecBackDir = a_rcDirection;
+    vecBackDir.Negate3();
+
+    for (TINT i = 0; i < 3; i++) {
+        TVector4 vecVertex;
+        vecVertex.Set(*a_ppVertices[i]);
+
+        if (RayVsAABB(vecVertex, vecBackDir, a_rcCenter, a_rcHalfExtents, fT) && fT > -1.1920929e-7f &&
+            fT < a_rfDistance) {
+            if (a_pOutNormal)
+                *a_pOutNormal = vecVertex;
+
+            a_rfDistance = fT;
+            bHit = TTRUE;
+
+            if (fT <= 0.0f)
+                return bHit;
+        }
+    }
+
+    // The box's leading edges against the triangle.
+    TVector3 aEdgeDirs[3];
+    GetSweptSegmentTriangleEdgeDirs(a_ppVertices, aEdgeDirs);
+    const TVector3 *apEdgeDirs[3] = {&aEdgeDirs[0], &aEdgeDirs[1], &aEdgeDirs[2]};
+
+    // Never read.
+    static TFLOAT s_fOneOverSqrt8 = 1.0f / fn_7F312088(8.0f);
+
+    for (TINT i = 0; i < 12; i++) {
+        const TVector4 &rcEdgeStart = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2];
+        const TVector4 &rcEdgeEnd = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2 + 1];
+
+        TVector4 vecMid = rcEdgeStart + rcEdgeEnd;
+        if (vecMid.Unk7F299154(a_rcDirection) < 0.0f)
+            continue;
+
+        TVector4 vecStart = rcEdgeStart * a_rcHalfExtents;
+        TVector4 vecEnd = rcEdgeEnd * a_rcHalfExtents;
+        vecStart.Add(a_rcCenter);
+        vecEnd.Add(a_rcCenter);
+
+        // The edge's axis.
+        TVector4 vecEdge = rcEdgeEnd - rcEdgeStart;
+        vecEdge.Abs4();
+        TINT iAxis;
+
+        if (!(vecEdge.x <= vecEdge.y)) {
+            TBOOL bGreater = vecEdge.z > vecEdge.x;
+            iAxis = bGreater * 2;
+        } else {
+            iAxis = !(vecEdge.z <= vecEdge.y) ? 2 : 1;
+        }
+
+        if (SweptSegmentVsTriangle(vecStart, vecEnd, (&a_rcHalfExtents.x)[iAxis] * 2.0f, a_rcDirection,
+                                   a_ppVertices, apEdgeDirs, a_rfDistance))
+            bHit = TTRUE;
+    }
+
+    return bHit;
+}
+
+void TMath::GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices, TVector3 *a_pOutEdgeDirs)
+{
+    for (TINT i = 0; i < 3; i++) {
+        TINT iNext = (i == 2) ? 0 : i + 1;
+
+        a_pOutEdgeDirs[i].Substract(*a_ppVertices[iNext], *a_ppVertices[i]);
+        a_pOutEdgeDirs[i].Normalize();
+    }
+}
+
+static TSTRIPPED void TMath_Stripped36(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = -1.1920929e-07f; a_pOut[2] = 1.1920929e-07f; }
+
+TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TFLOAT a_fLength,
+                                    const TVector4 &a_rcDirection, const TVector3 *const *a_ppVertices,
+                                    const TVector3 *const *a_ppEdgeDirs, TFLOAT &a_rfDistance)
+{
+    TVector4 vecSegment = a_rcEnd - a_rcStart;
+    TVector4 vecSegmentDir = vecSegment;
+    vecSegmentDir.Divide(a_fLength);
+
+    // The segment itself crosses the triangle.
+    TFLOAT fT;
+
+    if (RayVsTriangle(a_rcStart, vecSegmentDir, a_ppVertices, fT) && !(fT < 0.0f) &&
+        fT <= a_fLength) {
+        a_rfDistance = 0.0f;
+        return TTRUE;
+    }
+
+    TVector4 vecBackDir = vecSegmentDir;
+    vecBackDir.Negate3();
+
+    if (RayVsTriangle(a_rcEnd, vecBackDir, a_ppVertices, fT) && !(fT < 0.0f) &&
+        !(fT > a_fLength)) {
+        a_rfDistance = 0.0f;
+        return TTRUE;
+    }
+
+    // The plane swept by the segment.
+    TVector4 vecNormal;
+    vecNormal.CrossProduct(vecSegment, a_rcDirection);
+    vecNormal.Normalise();
+    TFLOAT fPlaneD = vecNormal.Unk7F299154(a_rcStart);
+
+    // Drops the normal's largest axis.
+    TVector4 vecAbsNormal = vecNormal;
+    vecAbsNormal.Abs4();
+    TINT iDominantAxis;
+
+    if (!(vecAbsNormal.x <= vecAbsNormal.y)) {
+        TBOOL bGreater = vecAbsNormal.z > vecAbsNormal.x;
+        iDominantAxis = bGreater * 2;
+    } else {
+        iDominantAxis = !(vecAbsNormal.z <= vecAbsNormal.y) ? 2 : 1;
+    }
+
+    TINT iAxis1 = iDominantAxis == 0;
+    TINT iAxis2 = (iDominantAxis == 2) ? 1 : 2;
+    TBOOL bHit = TFALSE;
+
+    for (TINT i = 0; i < 3; i++) {
+        TINT iNext = (i == 2) ? 0 : i + 1;
+        const TVector3 &rcVertex = *a_ppVertices[i];
+        const TVector3 &rcNextVertex = *a_ppVertices[iNext];
+
+        TFLOAT fVertexDist = TVector3::DotProduct(vecNormal.AsVector3(), rcVertex);
+        TFLOAT fNextDist = TVector3::DotProduct(vecNormal.AsVector3(), rcNextVertex);
+
+        // The edge has to cross the plane.
+        if ((fVertexDist - fPlaneD) * (fNextDist - fPlaneD) >= 0.0f)
+            continue;
+
+        const TVector3 &rcEdgeDir = *a_ppEdgeDirs[i];
+        TFLOAT fEdgeDot = TVector3::DotProduct(vecNormal.AsVector3(), rcEdgeDir);
+
+        if (!(fEdgeDot <= -1.1920929e-7f) && fEdgeDot < 1.1920929e-7f)
+            continue;
+
+        // Where the edge crosses the plane.
+        TVector4 vecPoint;
+        vecPoint.Set(rcVertex);
+        vecPoint.Add(rcEdgeDir * ((fPlaneD - fVertexDist) / fEdgeDot));
+
+        const TFLOAT *pPoint = &vecPoint.x;
+        const TFLOAT *pStart = &a_rcStart.x;
+        const TFLOAT *pSegment = &vecSegment.x;
+        const TFLOAT *pDir = &a_rcDirection.x;
+
+        TFLOAT fDist = (pSegment[iAxis1] * (pPoint[iAxis2] - pStart[iAxis2]) -
+                        pSegment[iAxis2] * (pPoint[iAxis1] - pStart[iAxis1])) /
+                       (pSegment[iAxis1] * pDir[iAxis2] - pSegment[iAxis2] * pDir[iAxis1]);
+
+        if (fDist < 0.0f)
+            continue;
+
+        // The point moved back by fDist has to be on the segment.
+        vecPoint.Substract(a_rcDirection * fDist);
+
+        if ((a_rcStart.x - vecPoint.x) * (a_rcEnd.x - vecPoint.x) + (a_rcStart.y - vecPoint.y) * (a_rcEnd.y - vecPoint.y) +
+                    (a_rcStart.z - vecPoint.z) * (a_rcEnd.z - vecPoint.z) >=
+                0.0f ||
+            fDist > a_rfDistance)
+            continue;
+
+        a_rfDistance = fDist;
+        bHit = TTRUE;
+    }
+
+    return bHit;
+}
+
 TBOOL TMath::AABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfExtents1, const TVector4 &a_rcCenter2,
                         const TVector4 &a_rcHalfExtents2, TBOOL *a_pCenter1Inside)
 {
@@ -316,45 +659,6 @@ TBOOL TMath::AABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfExt
     }
 
     return TTRUE;
-}
-
-void TMath::GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices, TVector3 *a_pOutEdgeDirs)
-{
-    for (TINT i = 0; i < 3; i++) {
-        TINT iNext = (i == 2) ? 0 : i + 1;
-
-        a_pOutEdgeDirs[i].Substract(*a_ppVertices[iNext], *a_ppVertices[i]);
-        a_pOutEdgeDirs[i].Normalize();
-    }
-}
-
-void TMath::TriangleNormalCounterClockwise(TVector3 &a_rNormal, const TVector3 &a_rcVertex1, const TVector3 &a_rcVertex2,
-                                           const TVector3 &a_rcVertex3)
-{
-    TVector3 vEdge1;
-    TVector3 vEdge2;
-    vEdge1.Substract(a_rcVertex2, a_rcVertex1);
-    vEdge2.Substract(a_rcVertex3, a_rcVertex1);
-
-    a_rNormal.CrossProduct(vEdge1, vEdge2);
-    a_rNormal.Normalize();
-}
-
-void TMath::TriangleUnscaledNormalCounterClockwise(TVector4 &a_rNormal, const TVector3 *const *a_ppVertices)
-{
-    TVector4 vEdge1;
-    TVector4 vEdge2;
-    TVector4 *pEdge1 = &vEdge1;
-    pEdge1->x = a_ppVertices[1]->x - a_ppVertices[0]->x;
-    pEdge1->y = a_ppVertices[1]->y - a_ppVertices[0]->y;
-    pEdge1->z = a_ppVertices[1]->z - a_ppVertices[0]->z;
-    pEdge1->w = 1.0f;
-    vEdge2.x = a_ppVertices[2]->x - a_ppVertices[0]->x;
-    vEdge2.y = a_ppVertices[2]->y - a_ppVertices[0]->y;
-    vEdge2.z = a_ppVertices[2]->z - a_ppVertices[0]->z;
-    vEdge2.w = 1.0f;
-
-    a_rNormal.CrossProduct(vEdge1, vEdge2);
 }
 
 TBOOL TMath::SweptAABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfExtents1, const TVector4 &a_rcDirection,
@@ -408,6 +712,39 @@ TBOOL TMath::SweptAABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHa
     return TFALSE;
 }
 
+void TMath::TriangleNormalCounterClockwise(TVector3 &a_rNormal, const TVector3 &a_rcVertex1, const TVector3 &a_rcVertex2,
+                                           const TVector3 &a_rcVertex3)
+{
+    TVector3 vEdge1;
+    TVector3 vEdge2;
+    vEdge1.Substract(a_rcVertex2, a_rcVertex1);
+    vEdge2.Substract(a_rcVertex3, a_rcVertex1);
+
+    a_rNormal.CrossProduct(vEdge1, vEdge2);
+    a_rNormal.Normalize();
+}
+
+static TSTRIPPED void TMath_Stripped37(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; }
+static TSTRIPPED void TMath_Stripped38(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; }
+static TSTRIPPED void TMath_Stripped39(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; }
+
+void TMath::TriangleUnscaledNormalCounterClockwise(TVector4 &a_rNormal, const TVector3 *const *a_ppVertices)
+{
+    TVector4 vEdge1;
+    TVector4 vEdge2;
+    TVector4 *pEdge1 = &vEdge1;
+    pEdge1->x = a_ppVertices[1]->x - a_ppVertices[0]->x;
+    pEdge1->y = a_ppVertices[1]->y - a_ppVertices[0]->y;
+    pEdge1->z = a_ppVertices[1]->z - a_ppVertices[0]->z;
+    pEdge1->w = 1.0f;
+    vEdge2.x = a_ppVertices[2]->x - a_ppVertices[0]->x;
+    vEdge2.y = a_ppVertices[2]->y - a_ppVertices[0]->y;
+    vEdge2.z = a_ppVertices[2]->z - a_ppVertices[0]->z;
+    vEdge2.w = 1.0f;
+
+    a_rNormal.CrossProduct(vEdge1, vEdge2);
+}
+
 TBOOL TMath::IsPointInTriangle(const TVector4 &a_rcVertex1, const TVector4 &a_rcVertex2, const TVector4 &a_rcVertex3,
                                const TVector4 &a_rcPoint)
 {
@@ -434,6 +771,8 @@ TBOOL TMath::IsPointInTriangle(const TVector4 &a_rcVertex1, const TVector4 &a_rc
 
     return TTRUE;
 }
+
+static TSTRIPPED void TMath_Stripped40(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; }
 
 TBOOL TMath::SphereVsLine(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcLineStart,
                           const TVector4 &a_rcLineEnd, TINT *a_pNumHits, TFLOAT *a_pNearIntersection,
@@ -488,51 +827,26 @@ TFLOAT TMath::DistancePointToLineSq(const TVector4 &a_rcPoint, const TVector4 &a
     return vStartToPoint.MagnitudeSq();
 }
 
-// The Hermite basis (OpenToshi's s_mHermite), built by the file's static
-// initialiser.
-static TMatrix44 s_mHermite(2.0f, -2.0f, 1.0f, 1.0f, -3.0f, 3.0f, -2.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f,
-                            0.0f, 0.0f);
-
-// The matrix times a vector, by value.
-static inline TVector4 operator*(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
-{
-    TVector4 vResult;
-    TMatrix44::TransformVector(vResult, a_rcMatrix, a_rcVector);
-    return vResult;
-}
-
-void TMath::HermitePosition(TVector4 &a_rvOut, const TVector4 &a_rvStart, const TVector4 &a_rvStartTangent,
-                            const TVector4 &a_rvEnd, const TVector4 &a_rvEndTangent, TFLOAT a_fT)
-{
-    TVector4 vPowers;
-    vPowers.x = a_fT * a_fT * a_fT;
-    vPowers.y = a_fT * a_fT;
-    vPowers.z = a_fT;
-    vPowers.w = 1.0f;
-    TVector4 vBasis = s_mHermite * vPowers;
-    a_rvOut = a_rvStart * vBasis.x + a_rvEnd * vBasis.y + a_rvStartTangent * vBasis.z + a_rvEndTangent * vBasis.w;
-}
-
-TFLOAT TMath::HermiteLength(const TVector4 &a_rvStart, const TVector4 &a_rvStartTangent, const TVector4 &a_rvEnd,
-                            const TVector4 &a_rvEndTangent)
-{
-    TVector4 vPrevious = a_rvStart;
-    TFLOAT fLength = 0.0f;
-
-    for (TFLOAT fT = 0.0f; fT <= 1.0f;) {
-        TVector4 vPoint;
-        HermitePosition(vPoint, a_rvStart, a_rvStartTangent, a_rvEnd, a_rvEndTangent, fT);
-        fT += 0.1f;
-        fLength += TVector4::Distance(vPrevious, vPoint);
-        vPrevious = vPoint;
-    }
-
-    return fLength;
-}
-
 // 0.001f, in .sdata (not const: the push back below is computed from it at
 // run time).
 static TFLOAT s_fEpsilon = 0.001f;
+
+TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
+                                  const TVector3 *const *a_ppVertices, TFLOAT &a_rfDistance, const TPlane &a_rcPlane,
+                                  TVector4 &a_rNormal)
+{
+    static TVector4 s_aVertices[3];
+
+    const TVector4 *apVertices[3];
+    s_aVertices[0].Set(*a_ppVertices[0]);
+    apVertices[0] = &s_aVertices[0];
+    s_aVertices[1].Set(*a_ppVertices[1]);
+    apVertices[1] = &s_aVertices[1];
+    s_aVertices[2].Set(*a_ppVertices[2]);
+    apVertices[2] = &s_aVertices[2];
+
+    return SweptSphereVsTriangle(a_rcCenter, a_fRadius, a_rcDirection, apVertices, a_rfDistance, a_rcPlane, a_rNormal);
+}
 
 TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                                   const TVector4 *const *a_ppVertices, TFLOAT &a_rfDistance, const TPlane &a_rcPlane,
@@ -685,264 +999,10 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
     return iResult;
 }
 
-TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
-                                  const TVector3 *const *a_ppVertices, TFLOAT &a_rfDistance, const TPlane &a_rcPlane,
-                                  TVector4 &a_rNormal)
-{
-    static TVector4 s_aVertices[3];
-
-    const TVector4 *apVertices[3];
-    s_aVertices[0].Set(*a_ppVertices[0]);
-    apVertices[0] = &s_aVertices[0];
-    s_aVertices[1].Set(*a_ppVertices[1]);
-    apVertices[1] = &s_aVertices[1];
-    s_aVertices[2].Set(*a_ppVertices[2]);
-    apVertices[2] = &s_aVertices[2];
-
-    return SweptSphereVsTriangle(a_rcCenter, a_fRadius, a_rcDirection, apVertices, a_rfDistance, a_rcPlane, a_rNormal);
-}
-
-TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TFLOAT a_fLength,
-                                    const TVector4 &a_rcDirection, const TVector3 *const *a_ppVertices,
-                                    const TVector3 *const *a_ppEdgeDirs, TFLOAT &a_rfDistance)
-{
-    TVector4 vecSegment = a_rcEnd - a_rcStart;
-    TVector4 vecSegmentDir = vecSegment;
-    vecSegmentDir.Divide(a_fLength);
-
-    // The segment itself crosses the triangle.
-    TFLOAT fT;
-
-    if (RayVsTriangle(a_rcStart, vecSegmentDir, a_ppVertices, fT) && !(fT < 0.0f) &&
-        fT <= a_fLength) {
-        a_rfDistance = 0.0f;
-        return TTRUE;
-    }
-
-    TVector4 vecBackDir = vecSegmentDir;
-    vecBackDir.Negate3();
-
-    if (RayVsTriangle(a_rcEnd, vecBackDir, a_ppVertices, fT) && !(fT < 0.0f) &&
-        !(fT > a_fLength)) {
-        a_rfDistance = 0.0f;
-        return TTRUE;
-    }
-
-    // The plane swept by the segment.
-    TVector4 vecNormal;
-    vecNormal.CrossProduct(vecSegment, a_rcDirection);
-    vecNormal.Normalise();
-    TFLOAT fPlaneD = vecNormal.Unk7F299154(a_rcStart);
-
-    // Drops the normal's largest axis.
-    TVector4 vecAbsNormal = vecNormal;
-    vecAbsNormal.Abs4();
-    TINT iDominantAxis;
-
-    if (!(vecAbsNormal.x <= vecAbsNormal.y)) {
-        TBOOL bGreater = vecAbsNormal.z > vecAbsNormal.x;
-        iDominantAxis = bGreater * 2;
-    } else {
-        iDominantAxis = !(vecAbsNormal.z <= vecAbsNormal.y) ? 2 : 1;
-    }
-
-    TINT iAxis1 = iDominantAxis == 0;
-    TINT iAxis2 = (iDominantAxis == 2) ? 1 : 2;
-    TBOOL bHit = TFALSE;
-
-    for (TINT i = 0; i < 3; i++) {
-        TINT iNext = (i == 2) ? 0 : i + 1;
-        const TVector3 &rcVertex = *a_ppVertices[i];
-        const TVector3 &rcNextVertex = *a_ppVertices[iNext];
-
-        TFLOAT fVertexDist = TVector3::DotProduct(vecNormal.AsVector3(), rcVertex);
-        TFLOAT fNextDist = TVector3::DotProduct(vecNormal.AsVector3(), rcNextVertex);
-
-        // The edge has to cross the plane.
-        if ((fVertexDist - fPlaneD) * (fNextDist - fPlaneD) >= 0.0f)
-            continue;
-
-        const TVector3 &rcEdgeDir = *a_ppEdgeDirs[i];
-        TFLOAT fEdgeDot = TVector3::DotProduct(vecNormal.AsVector3(), rcEdgeDir);
-
-        if (!(fEdgeDot <= -1.1920929e-7f) && fEdgeDot < 1.1920929e-7f)
-            continue;
-
-        // Where the edge crosses the plane.
-        TVector4 vecPoint;
-        vecPoint.Set(rcVertex);
-        vecPoint.Add(rcEdgeDir * ((fPlaneD - fVertexDist) / fEdgeDot));
-
-        const TFLOAT *pPoint = &vecPoint.x;
-        const TFLOAT *pStart = &a_rcStart.x;
-        const TFLOAT *pSegment = &vecSegment.x;
-        const TFLOAT *pDir = &a_rcDirection.x;
-
-        TFLOAT fDist = (pSegment[iAxis1] * (pPoint[iAxis2] - pStart[iAxis2]) -
-                        pSegment[iAxis2] * (pPoint[iAxis1] - pStart[iAxis1])) /
-                       (pSegment[iAxis1] * pDir[iAxis2] - pSegment[iAxis2] * pDir[iAxis1]);
-
-        if (fDist < 0.0f)
-            continue;
-
-        // The point moved back by fDist has to be on the segment.
-        vecPoint.Substract(a_rcDirection * fDist);
-
-        if ((a_rcStart.x - vecPoint.x) * (a_rcEnd.x - vecPoint.x) + (a_rcStart.y - vecPoint.y) * (a_rcEnd.y - vecPoint.y) +
-                    (a_rcStart.z - vecPoint.z) * (a_rcEnd.z - vecPoint.z) >=
-                0.0f ||
-            fDist > a_rfDistance)
-            continue;
-
-        a_rfDistance = fDist;
-        bHit = TTRUE;
-    }
-
-    return bHit;
-}
-
-// The corners of the unit box, then its 12 edges (start, end); scaled by
-// the half extents. Float arrays: a TVector4 array would be built by the
-// static initialiser, but the tables are in .rodata.
-static const TFLOAT s_afCornerDims[8][4] = {
-    {-1.0f, -1.0f, 1.0f, 1.0f},  {-1.0f, 1.0f, 1.0f, 1.0f},  {1.0f, -1.0f, 1.0f, 1.0f},
-    {1.0f, 1.0f, 1.0f, 1.0f},    {-1.0f, -1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, -1.0f, 1.0f},
-    {1.0f, -1.0f, -1.0f, 1.0f},  {1.0f, 1.0f, -1.0f, 1.0f},
-};
-
-// Pairs (start, end).
-static const TFLOAT s_afEdgeDims[24][4] = {
-    {-1.0f, -1.0f, -1.0f, 1.0f}, {1.0f, -1.0f, -1.0f, 1.0f},
-    {-1.0f, -1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, -1.0f, 1.0f},
-    {1.0f, 1.0f, -1.0f, 1.0f}, {1.0f, -1.0f, -1.0f, 1.0f},
-    {1.0f, 1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, -1.0f, 1.0f},
-    {-1.0f, -1.0f, 1.0f, 1.0f}, {1.0f, -1.0f, 1.0f, 1.0f},
-    {-1.0f, -1.0f, 1.0f, 1.0f}, {-1.0f, 1.0f, 1.0f, 1.0f},
-    {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, -1.0f, 1.0f, 1.0f},
-    {1.0f, 1.0f, 1.0f, 1.0f}, {-1.0f, 1.0f, 1.0f, 1.0f},
-    {-1.0f, -1.0f, -1.0f, 1.0f}, {-1.0f, -1.0f, 1.0f, 1.0f},
-    {-1.0f, 1.0f, -1.0f, 1.0f}, {-1.0f, 1.0f, 1.0f, 1.0f},
-    {1.0f, -1.0f, -1.0f, 1.0f}, {1.0f, -1.0f, 1.0f, 1.0f},
-    {1.0f, 1.0f, -1.0f, 1.0f}, {1.0f, 1.0f, 1.0f, 1.0f},
-};
-
-TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfExtents,
-                                 const TVector4 &a_rcDirection, const TVector3 *const *a_ppVertices,
-                                 TFLOAT &a_rfDistance, TVector4 *a_pOutNormal)
-{
-    TVector4 vecNormal;
-    TriangleUnscaledNormalCounterClockwise(vecNormal, a_ppVertices);
-    TBOOL bHit = TFALSE;
-
-    // Moving away from the triangle.
-    if (a_rcDirection.Unk7F299154(vecNormal) >= 0.0f)
-        return bHit;
-
-    {
-        // The triangle's box first.
-        TVector4 vecMin;
-        TVector4 vecMax;
-        vecMin.x = Min(Min(a_ppVertices[0]->x, a_ppVertices[1]->x), a_ppVertices[2]->x);
-        vecMin.y = Min(Min(a_ppVertices[0]->y, a_ppVertices[1]->y), a_ppVertices[2]->y);
-        vecMin.z = Min(Min(a_ppVertices[0]->z, a_ppVertices[1]->z), a_ppVertices[2]->z);
-        vecMax.x = Max(Max(a_ppVertices[0]->x, a_ppVertices[1]->x), a_ppVertices[2]->x);
-        vecMax.y = Max(Max(a_ppVertices[0]->y, a_ppVertices[1]->y), a_ppVertices[2]->y);
-        vecMax.z = Max(Max(a_ppVertices[0]->z, a_ppVertices[1]->z), a_ppVertices[2]->z);
-
-        TVector4 vecCenter = vecMax + vecMin;
-        vecCenter.Multiply(0.5f);
-        TVector4 vecHalfExtents = vecMax - vecMin;
-        vecHalfExtents.Multiply(0.5f);
-        vecHalfExtents.x += 0.01f;
-        vecHalfExtents.y += 0.01f;
-        vecHalfExtents.z += 0.01f;
-        TFLOAT fDistance = a_rfDistance + 0.01f;
-
-        if (!SweptAABBVsAABB(a_rcCenter, a_rcHalfExtents, a_rcDirection, vecCenter, vecHalfExtents, fDistance, 0.0f,
-                             TNULL))
-            return bHit;
-    }
-
-    TFLOAT fT;
-
-    // The box's leading corners against the triangle.
-    const TVector4 *pCorners = reinterpret_cast<const TVector4 *>(s_afCornerDims);
-
-    for (const TVector4 *pCorner = pCorners; pCorner <= &pCorners[7]; pCorner++) {
-        if (pCorner->Unk7F299154(a_rcDirection) < 0.0f)
-            continue;
-
-        TVector4 vecCorner = *pCorner;
-        vecCorner.Multiply(a_rcHalfExtents);
-        vecCorner.Add(a_rcCenter);
-
-        if (RayVsTriangle(vecCorner, a_rcDirection, a_ppVertices, fT) && fT > -1.1920929e-7f && fT < a_rfDistance) {
-            a_rfDistance = fT;
-            bHit = TTRUE;
-
-            if (fT <= 0.0f)
-                return bHit;
-        }
-    }
-
-    // The triangle's vertices moving the other way against the box.
-    TVector4 vecBackDir = a_rcDirection;
-    vecBackDir.Negate3();
-
-    for (TINT i = 0; i < 3; i++) {
-        TVector4 vecVertex;
-        vecVertex.Set(*a_ppVertices[i]);
-
-        if (RayVsAABB(vecVertex, vecBackDir, a_rcCenter, a_rcHalfExtents, fT) && fT > -1.1920929e-7f &&
-            fT < a_rfDistance) {
-            if (a_pOutNormal)
-                *a_pOutNormal = vecVertex;
-
-            a_rfDistance = fT;
-            bHit = TTRUE;
-
-            if (fT <= 0.0f)
-                return bHit;
-        }
-    }
-
-    // The box's leading edges against the triangle.
-    TVector3 aEdgeDirs[3];
-    GetSweptSegmentTriangleEdgeDirs(a_ppVertices, aEdgeDirs);
-    const TVector3 *apEdgeDirs[3] = {&aEdgeDirs[0], &aEdgeDirs[1], &aEdgeDirs[2]};
-
-    // Never read.
-    static TFLOAT s_fOneOverSqrt8 = 1.0f / fn_7F312088(8.0f);
-
-    for (TINT i = 0; i < 12; i++) {
-        const TVector4 &rcEdgeStart = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2];
-        const TVector4 &rcEdgeEnd = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2 + 1];
-
-        TVector4 vecMid = rcEdgeStart + rcEdgeEnd;
-        if (vecMid.Unk7F299154(a_rcDirection) < 0.0f)
-            continue;
-
-        TVector4 vecStart = rcEdgeStart * a_rcHalfExtents;
-        TVector4 vecEnd = rcEdgeEnd * a_rcHalfExtents;
-        vecStart.Add(a_rcCenter);
-        vecEnd.Add(a_rcCenter);
-
-        // The edge's axis.
-        TVector4 vecEdge = rcEdgeEnd - rcEdgeStart;
-        vecEdge.Abs4();
-        TINT iAxis;
-
-        if (!(vecEdge.x <= vecEdge.y)) {
-            TBOOL bGreater = vecEdge.z > vecEdge.x;
-            iAxis = bGreater * 2;
-        } else {
-            iAxis = !(vecEdge.z <= vecEdge.y) ? 2 : 1;
-        }
-
-        if (SweptSegmentVsTriangle(vecStart, vecEnd, (&a_rcHalfExtents.x)[iAxis] * 2.0f, a_rcDirection,
-                                   a_ppVertices, apEdgeDirs, a_rfDistance))
-            bHit = TTRUE;
-    }
-
-    return bHit;
-}
+static TSTRIPPED void TMath_Stripped41(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 0.01f; a_pOut[2] = 1e+04f; }
+static TSTRIPPED void TMath_Stripped42(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
+static TSTRIPPED void TMath_Stripped43(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1e+04f; }
+static TSTRIPPED void TMath_Stripped44(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; a_pOut[2] = 0.1f; a_pOut[3] = 0.004f; }
+static TSTRIPPED void TMath_Stripped45(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; a_pOut[1] = 0.0f; }
+static TSTRIPPED void TMath_Stripped46(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; a_pOut[1] = 0.0f; }
+static TSTRIPPED void TMath_Stripped47(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; a_pOut[1] = 0.5f; }
