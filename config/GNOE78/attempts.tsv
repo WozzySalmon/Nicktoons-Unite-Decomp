@@ -1908,3 +1908,4 @@ fn_7F0587AC	game/TUnk7F057970	7F0587AC	claude	2026-12-12	closer	TQuaternion/TMat
 fn_7F28F824	toshi/TMath	7F28F824	claude	2026-12-12	closer	TQuaternion/TMatrix44/TVector3 declared then assigned (sweep): (2, 76) -> (0, 27) (count gap, differ)
 fn_7F291F40	toshi/TMath	7F291F40	claude	2026-12-12	closer	TQuaternion/TMatrix44/TVector3 declared then assigned (sweep): (11, 594) -> (1, 606) (count gap, differ)
 IntersectsSphere__C12TUnk7F28DF4CRC7TSphere	toshi/TUnk7F28DF4C	7F28E008	claude	2026-12-12	closer	TQuaternion/TMatrix44/TVector3 declared then assigned (sweep): (1, 44) -> (0, 27) (count gap, differ)
+IntersectsSphere__C12TUnk7F28DF4CRC7TSphere	toshi/TUnk7F28DF4C	7F28E008	claude	2026-12-12	closer	27 differ, same size: vOffset declared then assigned; left: original computes vMin x first (ours z first, ctor args) and walks the loop on vOffset with vMin indexed; Substract/Add and declare-assign forms of vMin/vMax worse
