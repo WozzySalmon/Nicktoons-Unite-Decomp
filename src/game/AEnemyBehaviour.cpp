@@ -81,7 +81,7 @@ TINT AEnemyBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
                 TBOOL bFlag = IsUnk1CSet(4);
                 if (bFlag)
                     return a_pEntity->Unk7F084688();
-                if ((a_pEntity->Unk7F0803D4() == 0 || a_pEntity->m_fUnk168 > g_fUnk80195ADC) &&
+                if ((a_pEntity->Unk7F0803D4() == 0 || !(a_pEntity->m_fUnk168 <= g_fUnk80195ADC)) &&
                     a_pEntity->Unk7F084688() == 0)
                     goto players;
                 goto friends;
@@ -96,9 +96,9 @@ TINT AEnemyBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
             return 0;
     }
 friends:
-    if (!a_pEntity->IsA(&AFriendEntity::ms_oClass))
-        return AAIBehaviour::Unk7F1B91EC(a_pEntity);
-    return static_cast<AFriendEntity *>(a_pEntity)->Unk145() == 0;
+    if (a_pEntity->IsA(&AFriendEntity::ms_oClass))
+        return static_cast<AFriendEntity *>(a_pEntity)->Unk145() == 0;
+    return AAIBehaviour::Unk7F1B91EC(a_pEntity);
 }
 
 TUnk7F0AEBDCNode *AEnemyBehaviour::Unk7F1B9C6C()

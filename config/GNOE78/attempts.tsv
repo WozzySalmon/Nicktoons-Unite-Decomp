@@ -1919,3 +1919,4 @@ fn_7F22403C	game/Unk7F2220F8	7F22403C	claude	2026-12-12	closer	vertex position w
 Unk15__12TUnk7F2247B0	game/Unk7F2247B0	7F22585C	claude	2026-12-12	closer	vertex position writes as TVector3::Set (sweep): (5, 323) -> (1, 317) (count gap, differ)
 fn_7F06B7FC	game/Unk7F06A114	7F06B7FC	claude	2026-12-12	closer	last test as if (!c) return b; ternary return (sweep): (6, 361) -> (2, 361) (count gap, differ)
 Unk10__12TUnk7F0895D8R14ANTWorldEntity	game/Unk7F0895D8	7F0896B8	claude	2026-12-12	closer	last test as if (!c) return b; ternary return (sweep): (4, 114) -> (1, 114) (count gap, differ)
+Unk7F1B91EC__15AEnemyBehaviourP13ANTCharEntity	game/AEnemyBehaviour	7F0C0CBC	claude	2026-12-12	matched	friend test as if (IsA) return ...; and the distance test as !(a <= b)
