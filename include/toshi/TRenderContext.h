@@ -16,6 +16,9 @@ extern "C" TFLOAT fn_7F3125F4(TFLOAT a_fValue);
 // A bounding sphere (OpenBarnyard's TSphere: the origin and the radius).
 struct TSphere {
     TSphere() {}
+    // A whole-object copy: memberwise (OpenBarnyard's) copies the radius
+    // through a float register, and game/Unk7F1ABBCC.cpp copies it as a word.
+    TSphere(const TSphere &a_rOther) { *this = a_rOther; }
     TSphere(const TVector3 &a_rOrigin, TFLOAT a_fRadius) : m_Origin(a_rOrigin), m_fRadius(a_fRadius) {}
     TSphere(TFLOAT a_fOriginX, TFLOAT a_fOriginY, TFLOAT a_fOriginZ, TFLOAT a_fRadius)
         : m_Origin(a_fOriginX, a_fOriginY, a_fOriginZ), m_fRadius(a_fRadius)
@@ -131,6 +134,12 @@ public:
     TFLOAT GetWidth() const { return m_oParams.fWidth; }
     TFLOAT GetHeight() const { return m_oParams.fHeight; }
     const PROJECTIONPARAMS &GetProjectionParams() const { return m_ProjParams; }
+    // OpenBarnyard's SetAmbientColour; the other three are the lighting
+    // values next to it (TLightingNode sets and restores all four).
+    void SetAmbientColour(const TVector4 &a_rcColour) { m_AmbientColor = a_rcColour; }
+    void SetUnk180(const TVector4 &a_rcValue) { m_vUnk180 = a_rcValue; }
+    void SetUnk190(const TVector3 &a_rcValue) { m_vUnk190 = a_rcValue; }
+    void SetUnk19C(const TVector2 &a_rcValue) { m_vUnk19C = a_rcValue; }
 #endif
 
     TRenderInterface *m_pRenderer;            // 0x0

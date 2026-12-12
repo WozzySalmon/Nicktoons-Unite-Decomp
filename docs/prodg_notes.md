@@ -2257,6 +2257,21 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `off(r1)` directly. Binding the local to a `const T &` (an `operator-=`
   or other inline taking a reference) has the same effect as the copy
   constructor; write those uses per component.
+- **A local saved and restored around a call: plain assignments keep its
+  address in a saved register.** `vOld = p->m_v; ... p->m_v = vOld;` with
+  struct assignments (block moves) puts `r1+off` in a pseudo at the save,
+  CSE reuses it at the restore, and it lives across the call in a saved
+  register (`stw rN,4(r25)` with `r25 = r1+off`). When both copies go
+  through inline functions with reference parameters (the local
+  copy-initialised through a user-declared `T(const T &o) { *this = o; }`,
+  and restored through an inline setter `void SetX(const T &v) { m_x = v; }`)
+  every word is addressed as `off(r1)` and only the source object's field
+  address stays in a register. A struct whose class has no user-declared
+  copy constructor (implicit, bitwise) still gets the register (Nicktoons
+  Unite!'s TLightingNode::Render: TVector3 needed one). Adding one to a
+  shared class changes every class that contains it: their implicit copy
+  constructors become memberwise and copy float members through FPRs, so
+  give those a `*this = o` copy constructor too (TSphere).
 - **An inline iterator's copy constructor decides whether a by-value
   argument stays in memory.** With a member-by-member copy constructor the
   result of an inlined search is stored straight into the by-value

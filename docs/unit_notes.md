@@ -10127,10 +10127,8 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     a layout-only copy. `TGUIVerticalTripletComponent` now declares
     `operator new` with `fn_7F265318` directly, like the other TGUI
     components,.
-- `game/TLightingNode.cpp` (TLightingNode, 0x7F2B0324-0x7F2B086C): the
-  constructor and the class functions match; `Render` has the right calls and
-  data flow but not the original's register allocation (see below), so the
-  unit stays NonMatching.
+- `game/TLightingNode.cpp` (TLightingNode, 0x7F2B0324-0x7F2B086C): every
+  function matches and the unit is linked (`Matching`).
   - The renderer's slots 0xC8/0xD0 (`fn_7F2B1584`/`fn_7F2B15F0`) are
     OpenBarnyard's `SetLightDirectionMatrix` / `SetLightColourMatrix`: each
     copies a `TMatrix44` to `TRenderInterface` 0xA0 (`m_LightDirection`) or
@@ -10138,13 +10136,14 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     matrix's first row (`m_f11..m_f13`, packet `m_afUnk64`).
   - The context's 0x19C/0x1A0 pair (0.6, 0.4) is copied as one 8-byte value
     in `Render`, as is the node's 0xDC/0xE0: both are `TVector2`.
-  - `Render`'s remaining difference: the original keeps the six saved values
-    at fixed stack offsets (the 2-float one at 0xB8, in memory) and holds
-    pointers to the context's and the node's fields in registers; ours holds
-    the locals' addresses in three registers and the 2-float copy in two.
-    Not changed by: declaring the locals first or at the top, an early
-    return, a struct of the saved values, a member-wise copy for TVector2,
-    or any ProDG version.
+  - `Render` saves the four context vectors with copy-initialised locals
+    (`TVector4 vOldAmbient = pContext->m_AmbientColor;`) and sets and
+    restores them through inline setters on TRenderContext
+    (`SetAmbientColour`, OpenBarnyard's, and `SetUnk180/190/19C`). Plain
+    assignments (`pContext->m_AmbientColor = vOldAmbient;`) keep each local's
+    address in a saved register (4 extra instructions). The TVector3 local
+    needed a user-declared TVector3 copy constructor; TSphere then got one
+    too, so game/Unk7F1ABBCC.cpp's sphere copy stays a word copy.
 - `game/APhaseSoldierSummon.cpp` (0x7F1E715C-0x7F1E7DC8) is real source,
   NonMatching. APhaseSoldierSummon is a 0x1F0-byte ANTWorldEntityAnimated:
   it owns a named model (0x15C), a 0x70-byte charge effect (`TUnk7F1E8F14`

@@ -990,7 +990,7 @@ config.libs = [
             Object(NonMatching, "game/AGoddardISD.cpp"),
             Object(Matching, "game/AGhostBehaviour.cpp"),
             Object(Matching, "game/TGUITextComponent.cpp"),
-            Object(NonMatching, "game/TLightingNode.cpp"),
+            Object(Matching, "game/TLightingNode.cpp"),
             Object(Matching, "game/APhaseSoldierSummon.cpp"),
             Object(Matching, "game/AControllerRemovedState.cpp"),
             Object(NonMatching, "game/APlayerSchedule.cpp"),

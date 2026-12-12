@@ -17,6 +17,11 @@ public:
     }
 
     TVector3() {}
+    // User-declared, like TVector4's and TVector2's: a local initialised
+    // from another vector then goes through this inline, and GCC addresses
+    // the local from the stack pointer instead of keeping its address in a
+    // saved register (TLightingNode::Render matches only with it).
+    TVector3(const TVector3 &a_rcOther) { *this = a_rcOther; }
     TVector3(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) { Set(a_fX, a_fY, a_fZ); }
 
     TFLOAT MagnitudeSq() const { return x * x + y * y + z * z; }

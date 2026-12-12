@@ -1741,3 +1741,5 @@ fn_7F0566D0	game/TUnk7F055728	7F0566D0	claude	2026-12-12	nochange	orig keeps the
 Render__12ASkinMeshHAL	game/ASkinShaderHAL	7F049AF4	claude	2026-12-12	nochange	regs/scheduling only: orig loads 255.0f late via r29 (lis) and its copy addresses take r6..r3; ours r5..r3+r29
 Reset__12TUnk7F229F98	game/TUnk7F229F98	7F22B574	claude	2026-12-12	matched	ClearState is the class inline (moved from TUnk7F229810.cpp into the header) with m_iUnk84 stored last
 Unk12__12TUnk7F229F98	game/TUnk7F229F98	7F22B4F8	claude	2026-12-12	matched	same ClearState inline
+Render__13TLightingNodeR6TScene	game/TLightingNode	7F2B0468	claude	2026-12-12	matched	copy-init locals + inline TRenderContext setters for set and restore; TVector3 copy ctor (TSphere got one too); unit linked
+SetParameterCount__9TGUIStylei	game/TGUIStyle	7F26C1FC	claude	2026-12-12	nochange	1 extra insn: &a_iCount pseudo (Min's reference) made available on the zero path for the final byte store; delete without if, store before delete, swapped Min args: no change; permuter can't parse new/delete

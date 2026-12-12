@@ -28,32 +28,28 @@ TBOOL TLightingNode::Render(TScene &a_rScene)
         TRenderContext *pContext = GetRenderer()->GetCurrentContext();
         TMatrix44 oOldDirection;
         TMatrix44 oOldColour;
-        TVector4 vOldAmbient;
-        TVector4 vOld180;
-        TVector3 vOld190;
-        TVector2 vOld19C;
         oOldDirection = pRenderer->m_LightDirection;
         oOldColour = pRenderer->m_LightColour;
-        vOldAmbient = pContext->m_AmbientColor;
-        vOld180 = pContext->m_vUnk180;
-        vOld190 = pContext->m_vUnk190;
-        vOld19C = pContext->m_vUnk19C;
+        TVector4 vOldAmbient = pContext->m_AmbientColor;
+        TVector4 vOld180 = pContext->m_vUnk180;
+        TVector3 vOld190 = pContext->m_vUnk190;
+        TVector2 vOld19C = pContext->m_vUnk19C;
 
         pRenderer->SetLightDirectionMatrix(m_oLightDirection);
         pRenderer->SetLightColourMatrix(m_oLightColour);
-        pContext->m_AmbientColor = m_vAmbientColour;
-        pContext->m_vUnk180 = m_vUnkC0;
-        pContext->m_vUnk190 = m_vUnkD0;
-        pContext->m_vUnk19C = m_vUnkDC;
+        pContext->SetAmbientColour(m_vAmbientColour);
+        pContext->SetUnk180(m_vUnkC0);
+        pContext->SetUnk190(m_vUnkD0);
+        pContext->SetUnk19C(m_vUnkDC);
 
         TBOOL bResult = TSceneObject::Render(a_rScene);
 
         pRenderer->SetLightDirectionMatrix(oOldDirection);
         pRenderer->SetLightColourMatrix(oOldColour);
-        pContext->m_AmbientColor = vOldAmbient;
-        pContext->m_vUnk180 = vOld180;
-        pContext->m_vUnk190 = vOld190;
-        pContext->m_vUnk19C = vOld19C;
+        pContext->SetAmbientColour(vOldAmbient);
+        pContext->SetUnk180(vOld180);
+        pContext->SetUnk190(vOld190);
+        pContext->SetUnk19C(vOld19C);
         return bResult;
     }
     return TTRUE;
