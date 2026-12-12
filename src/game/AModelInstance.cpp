@@ -622,22 +622,27 @@ void AModelInstance::Unk7F05D2F0(const TVector4 &a_rVec)
 }
 
 // Sets flag 8 on every material.
-void AModelInstance::Unk7F05D374()
+// Sets material flag 8 on every mesh of every LOD (inlined by both
+// Unk7F05D374 and fn_7F05D414).
+static inline void SetMeshMaterialFlag8(TModel *a_pModel)
 {
-    TModel *pModel = ModelOf(this);
-    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
-        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+    for (TINT iLOD = 0; iLOD < a_pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &a_pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++)
             pLOD->ppMeshes[iMesh]->m_pMaterial->SetFlags(8, 1);
     }
 }
 
+void AModelInstance::Unk7F05D374()
+{
+    SetMeshMaterialFlag8(ModelOf(this));
+}
+
 void Unk7F05D414(AModelInstance *a_pThis, TFLOAT a_fOpacity)
 {
-    a_pThis->Unk7F05D374();
-    TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)a_pThis->m_pUnk04;
-    pObject->SetTextureStages(0, -1, -1, -1);
-    pObject->SetTextureAlphas(0x80, 0, 0, 0);
+    SetMeshMaterialFlag8(ModelOf(a_pThis));
+    ((TUnk7F2A40E0 *)a_pThis->m_pUnk04)->SetTextureStages(0, -1, -1, -1);
+    ((TUnk7F2A40E0 *)a_pThis->m_pUnk04)->SetTextureAlphas(0x80, 0, 0, 0);
     TUINT8 *pBytes = (TUINT8 *)a_pThis->m_pUnk04;
     *(TFLOAT *)(pBytes + 0x88) = a_fOpacity;
     *(TUINT32 *)(pBytes + 0x70) |= 4;
