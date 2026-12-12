@@ -1879,3 +1879,4 @@ GetMaterial__12AModelLoaderP7TShaderPCcT2i	game/AModelLoader	7F05DF8C	claude	202
 Unk7F17D104__20AProjectileDoodleBobR8TVector4f	game/AProjectileDoodleBob	7F17D104	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (77, 287) -> (76, 287) (count gap, differ)
 Unk03__21AProjectilePopperMinef	game/AProjectilePopperMine	7F1879F8	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (1, 405) -> (0, 104) (count gap, differ)
 Unk7F12A46C__12TUnk7F129738	game/Unk7F129738	7F12A46C	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (15, 258) -> (7, 252) (count gap, differ)
+Unk03__21AProjectilePopperMinef	game/AProjectilePopperMine	7F1879F8	claude	2026-12-12	matched	IsA(&AShieldPopper::ms_oClass) (TObject inline), row swap as Negate3(v) + SetBasisVector4 (as APropBomb), model scale through AModelInstance::SetUnk20(f), m_fUnk60 zeroed before m_fUnk64

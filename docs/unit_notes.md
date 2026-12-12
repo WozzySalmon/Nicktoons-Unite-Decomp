@@ -21678,3 +21678,14 @@ Not fixed:
   104 -> 39, APropWater 207 -> 129, ANickToonsWorldState 98 -> 75, ...).
 - Rejected by hand: AFloatHudElement's `GetPosition()` returns a TVector3
   copy, so `GetPosition().y += ...` dropped the write and only looked better.
+
+### game/AProjectilePopperMine: Unk03 matches (+2644)
+
+- Four natural forms together: `p->IsA(&AShieldPopper::ms_oClass)` (the
+  TObject inline keeps the class address in r30 across the GetClass call),
+  the matrix row swap as `vForward.Negate3(vForward); oMatrix.SetBasisVector4(
+  BASISVECTOR_UP, vForward);` (as APropBomb), every model scale through
+  `AModelInstance::SetUnk20(f)` instead of `m_vUnk20.Set(f, f, f, 1.0f)`, and
+  `m_fUnk60 = 0.0f;` before `m_fUnk64 = 0.0f;`. Each one alone left the
+  function hundreds of instructions off (a one-instruction size difference
+  moves every branch target), which is why the sweeps rejected them singly.

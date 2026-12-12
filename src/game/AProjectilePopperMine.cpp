@@ -129,7 +129,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         if (pHit) {
             TFLOAT fHeight = m_vUnk20.y + 0.25f;
             if (pHit->m_pUnk34->IsA(&AShield::ms_oClass) &&
-                !pHit->m_pUnk34->GetClass()->IsA(&AShieldPopper::ms_oClass)) {
+                !pHit->m_pUnk34->IsA(&AShieldPopper::ms_oClass)) {
                 Unk7F1888E0();
             } else {
                 TVector4 vHit;
@@ -141,8 +141,8 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
                         oMatrix.Unk7F2933F8(vHitNormal, TVector4::VEC_POSZ);
                         TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
                         oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = oMatrix.AsBasisVector4(BASISVECTOR_UP);
-                        vForward.Negate3();
-                        oMatrix.AsBasisVector4(BASISVECTOR_UP) = vForward;
+                        vForward.Negate3(vForward);
+                        oMatrix.SetBasisVector4(BASISVECTOR_UP, vForward);
                     }
                     m_vUnk10 = vHit;
                     vHit.y += -0.09f;
@@ -178,23 +178,23 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
             fScale = m_fUnk60 * 10.0f * 0.75f + 0.5f;
         } else if (!(m_fUnk60 > 0.2f)) {
             fScale = (m_fUnk60 - 0.1f) * 10.0f * -0.25f + 1.25f;
-            m_pUnk4C->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+            m_pUnk4C->SetUnk20(fScale);
         } else {
             if (m_pUnk54) {
                 m_pUnk54->Unk7F05C5A0(0.0f);
                 m_pUnk54->Unk7F05C010(1);
             }
             if (m_pUnk50) {
-                m_pUnk50->m_vUnk20.Set(0.01f, 0.01f, 0.01f, 1.0f);
+                m_pUnk50->SetUnk20(0.01f);
                 m_pUnk50->Unk7F05C5A0(1.0f);
                 m_pUnk50->Unk7F05C010(1);
             }
             m_iUnk5C = 3;
-            m_fUnk64 = 0.0f;
             m_fUnk60 = 0.0f;
+            m_fUnk64 = 0.0f;
         }
         if (m_pUnk4C)
-            m_pUnk4C->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+            m_pUnk4C->SetUnk20(fScale);
         break;
     }
     case 3: {
@@ -204,12 +204,12 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         if (m_pUnk50) {
             if (!(m_fUnk64 <= 1.0f)) {
                 m_fUnk64 = 0.0f;
-                m_pUnk50->m_vUnk20.Set(0.01f, 0.01f, 0.01f, 1.0f);
+                m_pUnk50->SetUnk20(0.01f);
                 m_pUnk50->Unk7F05C5A0(1.0f);
                 m_pUnk50->Unk7F05C010(1);
             } else {
                 TFLOAT fSize = m_fUnk64 * 3.0f;
-                m_pUnk50->m_vUnk20.Set(fSize, fSize, fSize, 1.0f);
+                m_pUnk50->SetUnk20(fSize);
                 TFLOAT fAlpha = 1.0f - m_fUnk64;
                 if (!(fAlpha > 0.0f))
                     m_pUnk50->Unk7F05C010(0);
@@ -233,7 +233,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
                 if (m_pUnk54) {
                     m_pUnk54->Unk7F05C5A0(fSin * (fMax - fMin) + fMin);
                     TFLOAT fGlow = fSin * 0.5f + 1.0f;
-                    m_pUnk54->m_vUnk20.Set(fGlow, fGlow, fGlow, 1.0f);
+                    m_pUnk54->SetUnk20(fGlow);
                 }
                 m_fUnk68 = fSin * 0.5f + 1.0f;
             }
@@ -370,7 +370,7 @@ void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rU
 {
     if (!m_pUnk4C) {
         m_pUnk4C = lbl_801958A0->Unk7F05F25C(TString8("planktonpoppermine"));
-        m_pUnk4C->m_vUnk20.Set(0.5f, 0.5f, 0.5f, 1.0f);
+        m_pUnk4C->SetUnk20(0.5f);
         m_pUnk4C->Unk7F05C010(1);
     }
     if (!m_pUnk50) {
