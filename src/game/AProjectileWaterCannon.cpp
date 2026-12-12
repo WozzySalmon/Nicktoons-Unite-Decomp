@@ -2,7 +2,6 @@
 
 #include <new>
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F20EFA4.h"
 // Nothing here uses them, but the original's .rodata has these strings after
 // "bad_alloc", before this unit's floats and vtable.
 #include "game/AProjectileWaterCannon.h"
@@ -78,10 +77,10 @@ void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
                     TVector4 vScaled;
                     vScaled.Multiply(vDirection, fDistance);
                     TVector4 vHit = vStart + vScaled;
-                    m_vUnk20.x = 1.0f;
-                    m_vUnk20.y = 1.0f;
-                    m_vUnk20.z = 1.0f;
-                    m_vUnk20.w = 3.0f;
+                    m_vUnk20.x = 0.0f;
+                    m_vUnk20.y = 0.0f;
+                    m_vUnk20.z = 0.0f;
+                    m_vUnk20.w = 1.0f;
                     Unk7F189BE0(vHit);
                 }
             }
@@ -119,11 +118,11 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
     TVector4 vStart(m_vUnk10);
     vStart.Add(TVector4::VEC_NEGY);
     TVector4 vPosition(vStart);
-    TFLOAT fDistance = 0.9f;
+    TFLOAT fDistance = 3.0f;
     TVector4 vHit;
     TVector4 vNormal;
     if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, TNULL, &vPosition, &vHit, &vNormal) == 1) {
-        if (!(__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= -0.02f)) {
+        if (!(__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
             vNormal = TVector4(-vNormal.x, -vNormal.y, -vNormal.z, vNormal.w);
             TMatrix44 mtx(TMatrix44::IDENTITY);
             mtx.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
@@ -132,14 +131,13 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
             mtx.AsBasisVector4(BASISVECTOR_UP) = mtx.AsBasisVector4(BASISVECTOR_FORWARD);
             TVector4 vBack(-vOld.x, -vOld.y, -vOld.z, vOld.w);
             mtx.AsBasisVector4(BASISVECTOR_FORWARD) = vBack;
-            m_vUnk10.w += 0.0f;
-            mtx.GetTranslation() = vPosition;
+            vHit.y += -0.02f;
+            mtx.GetTranslation() = vHit;
 
             m_pUnk48->Unk7F05BBDC(mtx);
-            m_pUnk48->Unk7F05C5A0(0.33333334f);
+            m_pUnk48->Unk7F05C5A0(0.0f);
             m_pUnk48->Unk7F05C010(1);
-            TFLOAT fOne = 1.00000001f;
-            m_fUnk4C = 2.9f - fDistance * fOne;
+            m_fUnk4C = 1.0f - fDistance * 0.33333334f;
         }
         else {
             m_pUnk48->Unk7F05C010(0);
@@ -149,7 +147,7 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
         m_pUnk48->Unk7F05C010(0);
     }
     m_iUnk54 = 2;
-    m_fUnk50 = 0.33333334f;
+    m_fUnk50 = 0.0f;
 }
 
 void AProjectileWaterCannon::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
@@ -218,3 +216,7 @@ void AProjectileWaterCannon::Unk7F18A24C(TFLOAT a_fDeltaTime)
         Unk06();
     }
 }
+
+// Stand-in for a stripped function: its -1.0f sits after Unk7F18A24C's
+// constants, before the vtable.
+static TSTRIPPED void AProjectileWaterCannon_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }

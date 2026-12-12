@@ -21478,3 +21478,7 @@ Not fixed:
 
 ## game/Unk7F218EAC (.rodata matches)
 - fn_7F219108's swap temporary `Entry oTemp` is declared at the top of the outer loop body: the original keeps its constructor's 1.0f and -1 stores (1.0 hoisted to f13 at entry, -1 in r28), which gives the pool's second 1.0 (+92 code, +136 data). The function is still 16 instructions short (the original's `operator=` copies through a return temporary at 0x18 three times).
+
+## game/AProjectileWaterCannon (.rodata matches)
+- The constants in `Unk03` and `Unk7F189BE0` had been read one label off. The original: `Unk03` sets `m_vUnk20` to (0, 0, 0, 1); `Unk7F189BE0` probes 3.0 down, rejects a hit when `fabs(normal . VEC_POSZ) >= 0.9f`, moves the hit point by `vHit.y += -0.02f` and uses it as the matrix translation, calls `Unk7F05C5A0(0.0f)`, sets `m_fUnk4C = 1.0f - fDistance * 0.33333334f` and `m_fUnk50 = 0.0f`.
+- No `game/TUnk7F20EFA4.h` (its `L""`), and a `TSTRIPPED` -1.0f stand-in before the vtable: the pool matches word for word (+100, the constructor). Both functions are still far off in structure.
