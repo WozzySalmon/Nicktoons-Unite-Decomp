@@ -791,6 +791,16 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   local value read before the store (`if (p) ...`). Toshi's `TPString8`
   copy constructor is written that way (ANickToonsWorldState, ASoundBank::
   LoadBank).
+- **A loop on a member keeps an invariant inside it (`load_mems`):** when the
+  original copies a value into a fresh register before a loop (`fmr f13,f0`),
+  stores it back after the loop, and recomputes an expression of other
+  loaded values in every pass (`fadds f0,f12,f12` inside a two-instruction
+  loop), the source loops on the members themselves (`while (2.0f *
+  m_fPeriod <= m_fPhase) m_fPhase -= 2.0f * m_fPeriod;`). The loop pass
+  does not hoist the expression because it reads memory the loop stores to;
+  its last step (`load_mems`) then moves the loads and the store out of the
+  loop but leaves the arithmetic in it. Written with locals, CSE and the
+  loop pass hoist the doubling and the copy disappears (Unk7F1DB0E0::Update).
 
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 
