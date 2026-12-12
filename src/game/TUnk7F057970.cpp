@@ -188,8 +188,8 @@ TUnk7F057970::~TUnk7F057970()
             m_apUnk13C[i] = TNULL;
         }
     }
-    for (ASysMaterial **ppShader = m_apUnk12C; ppShader < m_apUnk12C + 4; ppShader++) {
-        ASysMaterial *pShader = *ppShader;
+    for (TINT i = 0; i < 4; i++) {
+        ASysMaterial *pShader = m_apUnk12C[i];
         if (pShader != TNULL) {
             pShader->OnDestroy();
             delete pShader;
@@ -197,8 +197,8 @@ TUnk7F057970::~TUnk7F057970()
     }
     if (m_pUnk1A0)
         delete m_pUnk1A0;
-    m_pUnk1A4 = TNULL;
     m_pUnk1A0 = TNULL;
+    m_pUnk1A4 = TNULL;
 }
 
 // Loads the sky file, builds the dome's vertices, makes the materials and
