@@ -750,7 +750,7 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
         for (TINT k = 0; k < iHits; k++) {
             TFLOAT fHit = pQuery->m_pUnk98[k].m_fUnk4;
             TINT iFace = pQuery->m_pUnk98[k].m_iUnk0;
-            if (!(fHit >= fBest)) {
+            if (fHit < fBest) {
                 TINT iGroup = pGroupData->Unk7F2A4EE0(iFace);
                 TBOOL bMatch = (pGroupData->m_vecCollGroups[iGroup].uiUnk3 & a_iMask) != 0;
                 if (bMatch) {
@@ -762,7 +762,7 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
         if (iBest != -1) {
             if (bHasHits) {
                 for (TINT i = 0; i < a_pHits->Unk7F00FCA4(); i++) {
-                    if (!(a_pHits->m_aHits[i].m_fUnkC <= fBest)) {
+                    if (a_pHits->m_aHits[i].m_fUnkC > fBest) {
                         TUnk7F063540HitsIterator itHit(a_pHits, i);
                         a_pHits->Unk7F0675DC(itHit);
                     }

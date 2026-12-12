@@ -180,7 +180,7 @@ void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
 
         pInstance = a_pData->m_pModel;
         const TVector4 &rExtra = pInstance->m_vUnk50;
-        if (!(rExtra.MagnitudeSq() <= lbl_801984F0)) {
+        if (rExtra.MagnitudeSq() > lbl_801984F0) {
             bSun = TTRUE;
             TINT iRed = TMath::Round(rExtra.x * 255.0f);
             TINT iGreen = TMath::Round(rExtra.y * 255.0f);

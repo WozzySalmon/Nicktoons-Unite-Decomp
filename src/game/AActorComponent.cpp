@@ -31,7 +31,7 @@ void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
         pOwner->Unk7F083FF4(oTransform);
         pOwner->m_oComponents.m_pMotor->Unk25(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
 
-        if (!(m_fUnk1C < m_fUnk24))
+        if (m_fUnk1C >= m_fUnk24)
             m_iUnk18 = 0;
     }
     if (m_iUnk44) {

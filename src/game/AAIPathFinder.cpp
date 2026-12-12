@@ -158,9 +158,9 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
                 TBOOL bMoveSameWay = 0;
                 if (pOurMotor != TNULL) {
                     TFLOAT fFacingDistance = pTheirMotor->Unk23().Unk7F299154(pOurMotor->Unk23());
-                    if (!(fFacingDistance < 0.2f)) {
+                    if (fFacingDistance >= 0.2f) {
                         TFLOAT fTheirSpeed = pOurMotor->Unk11();
-                        if (!(fTheirSpeed > 0.1f))
+                        if (fTheirSpeed <= 0.1f)
                             bMoveSameWay = 0;
                         else
                             bMoveSameWay = 1;

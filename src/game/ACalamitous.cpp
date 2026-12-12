@@ -1254,7 +1254,7 @@ void ACalamitous::Unk7F118A78(TFLOAT a_fDeltaTime)
             }
             m_fUnk49C = 0.0f;
         }
-        if (!(m_fUnk4A0 < 14.0f))
+        if (m_fUnk4A0 >= 14.0f)
             Unk7F084810(0xA8, -1.0f);
         break;
     }

@@ -128,7 +128,7 @@ void APropCalamitousBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
     switch (m_iUnk170) {
     case 1: {
         m_fUnk174 += a_fDeltaTime;
-        if (!(m_fUnk174 < 2.0f)) {
+        if (m_fUnk174 >= 2.0f) {
             for (TINT i = 0; i < 3; i++) {
                 if (m_aModels19C[i])
                     m_aModels19C[i]->Unk7F05C010(0);

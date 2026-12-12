@@ -203,7 +203,7 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
     TVector4 vSavedEnd = vEnd;
     if (!(vNormal.y > -g_fUnk801981D0)) {
         TFLOAT fUp = -vNormal.y;
-        if (!(fUp >= 1.0f))
+        if (fUp < 1.0f)
             fSlope = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
         fRadius = Unk7F084634() + fSlope * g_fUnk801984E0;
     } else {

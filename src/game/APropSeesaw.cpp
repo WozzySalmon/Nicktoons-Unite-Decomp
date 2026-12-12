@@ -162,7 +162,7 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     m_fUnk170 = fTotal * a_fDeltaTime + m_fUnk170;
     m_fUnk174 = m_fUnk174 - m_fUnk170 * a_fDeltaTime;
-    if (!(m_fUnk174 > 0.0f)) {
+    if (m_fUnk174 <= 0.0f) {
         m_fUnk170 = 0.0f;
         m_fUnk174 = 0.0f;
     } else if (!(m_fUnk174 <= 1.0f)) {
@@ -209,7 +209,7 @@ void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
     TFLOAT fDot = ((TVector4 *)a_pUnk2)->Unk7F299154(TVector4::VEC_NEGY);
     if (TMath::Abs(fDot) < 0.1f)
         return;
-    if (!(fDot > 0.0f)) {
+    if (fDot <= 0.0f) {
         TMatrix44 oInverse;
         oInverse.InvertOrthogonal(Unk7F083F24());
         TVector4 oVec = *a_pUnk;
@@ -371,7 +371,7 @@ TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pM
     TFLOAT fValue = m_fUnk170 * oVec.x;
     TFLOAT fDiff = 0.0f;
     bool bNegative = false;
-    if (!(fValue < 0.0f)) {
+    if (fValue >= 0.0f) {
         if (fValue >= a_rcVec.y) {
             return TVector4(0.0f, 0.0f, 0.0f, -1.0f);
         } else {

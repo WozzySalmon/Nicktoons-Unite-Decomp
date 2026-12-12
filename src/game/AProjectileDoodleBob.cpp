@@ -347,7 +347,7 @@ ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity
         vTo = vDiff;
         vTo.NormaliseXZ();
         TFLOAT fAngle = vDirection.GetAngleBetweenVector(vTo);
-        if (!(fAngle >= fBestAngle))
+        if (fAngle < fBestAngle)
             pBest = it.Value();
         fBestAngle = fAngle;
     }

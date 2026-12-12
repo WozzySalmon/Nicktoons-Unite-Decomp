@@ -488,7 +488,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
         case 2:
             if (m_pPlayer194->Unk7F080388() == 0) {
                 Unk7F11FD24(1);
-            } else if (!(m_fUnk18C < 3.0f)) {
+            } else if (m_fUnk18C >= 3.0f) {
                 m_iUnk188 = 1;
                 {
                     T2GenericSList::Node *pNode = m_oList.Begin();

@@ -203,7 +203,7 @@ void AWalker::Unk7F082B5C(TFLOAT a_fDeltaTime)
         FindComponent<AWalkerSchedule>()->Unk7F1C1548(0x10);
     }
 
-    if (!(m_fUnkA7C <= 0.0f))
+    if (m_fUnkA7C > 0.0f)
         m_fUnkA7C -= a_fDeltaTime;
     TVector4 vPosition = GetTranslation();
     vPosition.y += -0.2f;

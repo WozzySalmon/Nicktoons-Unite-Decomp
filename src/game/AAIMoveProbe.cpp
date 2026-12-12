@@ -667,7 +667,7 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
         vNext.y -= pBBox->y;
         vStep = vNext - vPosition;
         fDistance = fLength = vStep.Magnitude();
-        if (!(fLength > g_fEpsilon))
+        if (fLength <= g_fEpsilon)
             break;
 
         vStep.Divide(fLength);

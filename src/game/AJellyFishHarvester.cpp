@@ -462,7 +462,7 @@ void AJellyFishHarvester::Unk7F0E4AA8()
         if (!(m_vec460.GetAngleBetweenVector(vFacing) <= 0.15f)) {
             vCross.CrossProduct(vDelta, vFacing);
             vFacing = m_vec460;
-            if (!(vCross.y > 0.0f))
+            if (vCross.y <= 0.0f)
                 vFacing.RotateY(0.15f);
             else
                 vFacing.RotateY(-0.15f);

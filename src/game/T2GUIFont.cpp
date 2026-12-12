@@ -170,7 +170,7 @@ void T2GUIFont::DrawTextWrapped(const TWCHAR *a_wszText, TFLOAT a_fX, TFLOAT a_f
                 pText++;
                 if (*pText == 0)
                     break;
-                if (!(fWidth < a_fWidth))
+                if (fWidth >= a_fWidth)
                     break;
             }
             if (*pText == 0)

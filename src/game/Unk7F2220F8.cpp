@@ -133,7 +133,7 @@ void TUnk7F2220F8::Unk15()
                     if (!(fOne <= fStep))
                         pMin = &fStep;
                     fStep = *pMin;
-                    if (!(m_oAges[i] <= 0.0f))
+                    if (m_oAges[i] > 0.0f)
                         iFrame = (TUINT)(fStep * 10.0f);
                     else
                         iFrame = 10;

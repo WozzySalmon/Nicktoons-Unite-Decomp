@@ -117,7 +117,7 @@ void AShieldBob::Unk7F082B5C(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < 2; i++)
         m_apUnk150[i]->Unk7F1EDC80();
     m_fUnk190 -= a_fDeltaTime;
-    if (!(m_fUnk190 > 0.0f)) {
+    if (m_fUnk190 <= 0.0f) {
         m_fUnk190 = (0.65f - 0.45f) * ARandom::ms_pSingleton->m_oRandom.GetFloat() + 0.45f;
         if (m_pUnk18C != TNULL) {
             AParticle *pParticle = m_pUnk18C->Unk7F233D80();

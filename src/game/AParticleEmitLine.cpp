@@ -84,7 +84,7 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     TFLOAT fDotY = TMath::Abs(TVector4::DotProduct3(*a_pDirection, TVector4::VEC_NEGY));
 
     TMatrix44 mMatrix;
-    if (!(fDotY <= 0.9f))
+    if (fDotY > 0.9f)
         mMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_POSZ);
     else
         mMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_NEGY);

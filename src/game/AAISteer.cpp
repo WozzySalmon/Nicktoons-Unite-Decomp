@@ -266,7 +266,7 @@ void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
             fYaw += 30.0f;
             fProbed += 30.0f;
 
-            if (!(fYaw < 360.0f))
+            if (fYaw >= 360.0f)
                 fYaw -= 360.0f;
         }
     }

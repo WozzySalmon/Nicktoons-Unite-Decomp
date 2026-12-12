@@ -182,11 +182,11 @@ void TUnk7F229F98::Unk15()
             TINT iCount = m_uiUnk2;
             if (iPoint + iFadeOut > iCount) {
                 TFLOAT fFade = TMath::Lerp(1.0f, 0.0f, ((TFLOAT)iPoint + 1.0f + (TFLOAT)iFadeOut - (TFLOAT)iCount) / (TFLOAT)iFadeOut);
-                if (!(fFade >= fAlpha))
+                if (fFade < fAlpha)
                     fAlpha = fFade;
             }
             if (m_usFlags & 1) {
-                if (!(m_oAges[uiIndex] >= fAlpha))
+                if (m_oAges[uiIndex] < fAlpha)
                     fAlpha = m_oAges[uiIndex];
             }
             TUINT32 uiColour = (uiR << 24) | (uiG << 16) | (uiB << 8) | (TINT)(m_fUnk80 * (fAlpha * 255.0f));

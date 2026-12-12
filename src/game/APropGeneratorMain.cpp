@@ -234,7 +234,7 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
         } else if (m_fUnk238 != 0.0f) {
             m_fUnk238 += a_fDeltaTime;
             fScale = (1.0f - Unk7F312390(m_fUnk238 * lbl_801984D0)) * 0.5f;
-            if (!(fScale > 0.1f)) {
+            if (fScale <= 0.1f) {
                 m_fUnk238 = 0.0f;
                 bSkip = TTRUE;
             }
@@ -267,7 +267,7 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_pModel1C0)
         m_pModel1C0->Unk7F05CFAC(m_oValue224.m_fUnk0, 0, m_oValue224.GetUnk4(), 0);
     m_fTimer1F4 -= a_fDeltaTime;
-    if (!(m_fTimer1F4 > 0.0f)) {
+    if (m_fTimer1F4 <= 0.0f) {
         if (m_pModel1B8)
             m_pModel1B8->Unk7F05C010(0);
         m_fTimer1F4 = 0.0f;
@@ -277,7 +277,7 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iState1E0 == 1) {
         m_fTimer1E4 += a_fDeltaTime;
         Unk7F12F144(a_fDeltaTime);
-        if (!(m_fTimer1E4 > m_fUnk23C)) {
+        if (m_fTimer1E4 <= m_fUnk23C) {
             if (m_iSaved258 == 1 && m_iIndex1F8 == 0)
                 Unk7F12D9A8(0);
             return;

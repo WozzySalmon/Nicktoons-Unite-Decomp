@@ -159,7 +159,7 @@ void TUnk7F2204E4::Unk14()
                     if (!(fOne <= fStep))
                         pMin = &fStep;
                     fStep = *pMin;
-                    if (!(m_oAges.At(i) <= 0.0f))
+                    if (m_oAges.At(i) > 0.0f)
                         iFrame = (TUINT)(fStep * 10.0f);
                     else
                         iFrame = 10;
