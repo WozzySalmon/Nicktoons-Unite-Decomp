@@ -1609,3 +1609,5 @@ Unk7F084650__13APropShakablePviP8TVector4	game/APropShakable	7F16A9E8	claude	202
 __11AJackFenton	game/AJackFenton	7F0F8FC0	claude	2026-12-11	closer	TUnk7F1E5D34 offset is -1.0f (was 0.1f)
 fn_7F2350EC	game/AParticleEmitterMesh	7F2350EC	claude	2026-12-11	closer	unused-particle lifetime sentinel is -1.0f (was 1/255)
 Unk7F082B5C__11AAbilityPodf	game/Unk7F11C6BC	7F120670	claude	2026-12-11	closer	case 2 compares m_fUnk18C with 3.0f (was 0.15f)
+Unk7F1842F0__20AProjectileGhostFistPvii	game/AProjectileGhostFist	7F1842F0	claude	2026-12-11	closer	constants from the right labels: m_fUnk40 = 0.0f, direction w = 0.0f before Normalise, m_fUnkA0 = pi*0.25 then m_fUnkE0 = pi*1.75; 208->197 off
+Unk03__20AProjectileGhostFistf	game/AProjectileGhostFist	7F184698	claude	2026-12-11	closer	"lifetime test m_fUnk40 < 0.4f (was 1.0f) and step pi/60 (was pi*0.025); pool now matches with a ""ribbon_particles"" stand-in before the constructor and a -1.0f one before the vtable (+252)"

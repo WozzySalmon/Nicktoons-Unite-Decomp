@@ -21490,4 +21490,5 @@ Not fixed:
   - game/AJackFenton constructor: `new TUnk7F1E5D34(pEntity, -1.0f)` (not 0.1f).
   - game/AParticleEmitterMesh `fn_7F2350EC`: a lifetime of -1.0f marks an unused particle (not 1/255).
   - game/Unk7F11C6BC `AAbilityPod::Unk7F082B5C`: case 2 tests `m_fUnk18C < 3.0f` (not 0.15f).
+  - game/AProjectileGhostFist: `Unk7F1842F0` resets `m_fUnk40` to 0.0f (not 1.0f), builds the direction with w = 0.0f, and sets `m_fUnkA0 = pi * 0.25f` before `m_fUnkE0 = pi * 1.75f` (not 0.4375f); `Unk03` ends the shot at `m_fUnk40 >= 0.4f` (not 1.0f) and steps by pi/60 (not pi * 0.025). The pool also needs a stand-in returning `"ribbon_particles"` before the constructor (GCC shares one literal per file, so the first user decides where it sits) and a -1.0f stand-in before the vtable (+252).
   - game/AProjectileWaterCannon and TUnk7F057970: see their own entries.

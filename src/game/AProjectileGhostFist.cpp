@@ -16,6 +16,11 @@ extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 
 TDEFINE_CLASS(AProjectileGhostFist, AProjectile, 0x10000, 16);
 
+// Stand-in for a stripped function that used "ribbon_particles" first (GCC
+// shares the literal with Unk7F1842F0's, so the text sits before the
+// constructor's constants).
+static TSTRIPPED const TCHAR *AProjectileGhostFist_StrippedRibbon() { return "ribbon_particles"; }
+
 AProjectileGhostFist::AProjectileGhostFist()
     : AProjectile(0xD)
     , m_fUnk40(-1.0f)
@@ -33,7 +38,7 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
     m_pUnk44 = a_pEntity;
     m_iUnk48 = a_iUnk1;
     m_iUnk30 = 1;
-    m_fUnk40 = 1.0f;
+    m_fUnk40 = 0.0f;
     m_iUnk4C = a_iUnk2;
     TFLOAT fSpeed;
     if (a_iUnk2)
@@ -61,7 +66,7 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
         TVector4 oStart(m_vUnk10);
         m_pUnkD0->m_vUnk10 = oStart;
 
-        TVector4 oDir(m_vUnk20.x, m_vUnk20.y, m_vUnk20.z);
+        TVector4 oDir(m_vUnk20.x, m_vUnk20.y, m_vUnk20.z, 0.0f);
         oDir.Normalise();
         TVector4 oScaled;
         oScaled.Multiply(oDir, fHalf);
@@ -74,8 +79,8 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
         m_mtx60 = TMatrix44::IDENTITY;
         m_mtx60.Unk7F2933F8(oDir, TVector4::VEC_POSY);
 
-        m_fUnkE0 = lbl_801984C8 * 0.4375f;
         m_fUnkA0 = lbl_801984C8 * 0.25f;
+        m_fUnkE0 = lbl_801984C8 * 1.75f;
         m_fUnkE4 = lbl_801984D0;
         m_fUnkDC = m_fUnkA0;
     }
@@ -99,7 +104,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
     m_vUnk10.Add(oPos - m_vUnkC0);
     m_vUnkC0 = oPos;
     m_fUnk40 += a_fDeltaTime;
-    if (!(m_fUnk40 < 1.0f)) {
+    if (!(m_fUnk40 < 0.4f)) {
         Unk06();
         return;
     }
@@ -116,7 +121,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
     TUnk7F2346A0 *pHolder = m_pUnkD4->m_pUnkC;
     ((AParticle *)pHolder->m_pUnk0)->m_vUnk20 = oPosB0;
 
-    TFLOAT fStep = lbl_801984C8 * 0.025f;
+    TFLOAT fStep = lbl_801984C8 * (1.0f / 60.0f);
     TFLOAT fEnd = m_fUnkE4 * m_fUnk40 * 2.5f + m_fUnkDC;
     TINT iMax = (TINT)((fEnd - m_fUnkA0) / (fStep * 6.0f)) + 1;
     TINT iStep = 0;
@@ -199,3 +204,7 @@ void AProjectileGhostFist::Unk7F184CE4(TFLOAT a_fValue)
 {
     m_fUnkE4 = a_fValue;
 }
+
+// Stand-in for a stripped function: its -1.0f sits after Unk03's constants,
+// before the vtable.
+static TSTRIPPED void AProjectileGhostFist_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }
