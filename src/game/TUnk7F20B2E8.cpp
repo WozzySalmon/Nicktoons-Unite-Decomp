@@ -138,11 +138,16 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkD0->m_uiFlags |= 1;
     m_pUnkD0->SetDimensions(fW * pBlock->m_fUnk14C, fH * pBlock->m_fUnk14C);
     m_pUnkD0->Unk11((TINT)(pBlock->m_fUnk158 * fScale) << 24 | (TINT)(pBlock->m_fUnk15C * fScale) << 16 | (TINT)(pBlock->m_fUnk160 * fScale) << 8 | 0xFF);
+    T2GUITransform *pTransform = &m_pUnkD0->m_oTransform;
+    TFLOAT fIconScale = pBlock->m_fUnk164;
     T2GUITransform oScale;
-    oScale.m_aVectors[0].Set(pBlock->m_fUnk164, fZero);
-    oScale.m_aVectors[1].Set(fZero, pBlock->m_fUnk164);
-    oScale.m_aVectors[2].Set(fZero, fZero);
-    m_pUnkD0->m_oTransform.PreMultiply(oScale);
+    oScale.m_aVectors[0].x = fIconScale;
+    oScale.m_aVectors[0].y = fZero;
+    oScale.m_aVectors[1].x = fZero;
+    oScale.m_aVectors[1].y = fIconScale;
+    oScale.m_aVectors[2].x = fZero;
+    oScale.m_aVectors[2].y = fZero;
+    pTransform->PreMultiply(oScale);
     m_pUnkD0->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkD0->m_fUnk80 = pBlock->m_fUnkD8;
 
