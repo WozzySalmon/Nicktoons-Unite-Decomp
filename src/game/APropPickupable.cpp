@@ -282,23 +282,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
     }
 
     ANTWorldEntity *pEntity = Unk7F169D44();
-    if (pEntity == TNULL) {
-        m_pUnk210 = TNULL;
-        m_iUnk20C = 0;
-        TVector4 oDir = Unk7F084050();
-        m_vUnk170 = oDir;
-        m_vUnk170.w = 1.0f;
-        m_vUnk170.NormaliseXZ();
-        if (a_iId == 0x89) {
-            m_vUnk170.x *= 1.5f;
-            m_vUnk170.y *= 1.5f;
-            m_vUnk170.w = -1.5f;
-        } else {
-            m_vUnk170.x *= s_vAPropPickupable.x / m_fUnk190;
-            m_vUnk170.y *= s_vAPropPickupable.z / m_fUnk190;
-            m_vUnk170.w = s_vAPropPickupable.y / m_fUnk190;
-        }
-    } else {
+    if (pEntity != TNULL) {
         TVector4 oDiff = pEntity->m_vTranslation - m_vTranslation;
         TVector4 oDir = oDiff;
         oDir.NormaliseXZ();
@@ -313,7 +297,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
             m_vUnk170.w = 0.0f;
             m_vUnk170.Divide(fScale);
             TFLOAT fMag = m_vUnk170.Magnitude();
-            if (fMag > 0.5f) {
+            if (fMag > 5.0f || fMag < 0.5f) {
                 TMath::Clip(fMag, 0.5f, 5.0f);
                 TVector4 oStep = oDiff;
                 oStep.Divide(TVector4::DistanceXZ(m_vTranslation, pEntity->m_vTranslation) / fMag);
@@ -354,6 +338,22 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
                 m_vUnk170.y *= s_vAPropPickupable.z / m_fUnk190;
                 m_vUnk170.w = s_vAPropPickupable.y / m_fUnk190;
             }
+        }
+    } else {
+        m_pUnk210 = TNULL;
+        m_iUnk20C = 0;
+        TVector4 oDir = Unk7F084050();
+        m_vUnk170 = oDir;
+        m_vUnk170.w = 1.0f;
+        m_vUnk170.NormaliseXZ();
+        if (a_iId == 0x89) {
+            m_vUnk170.x *= 1.5f;
+            m_vUnk170.y *= 1.5f;
+            m_vUnk170.w = -1.5f;
+        } else {
+            m_vUnk170.x *= s_vAPropPickupable.x / m_fUnk190;
+            m_vUnk170.y *= s_vAPropPickupable.z / m_fUnk190;
+            m_vUnk170.w = s_vAPropPickupable.y / m_fUnk190;
         }
     }
 
@@ -515,3 +515,7 @@ inline void APropPickupable::Unk87()
 {
     Unk91();
 }
+
+// Stand-in for a stripped function: its -1.0f sits after Unk7F169F7C's
+// constants, before the vtables.
+static TSTRIPPED void APropPickupable_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }
