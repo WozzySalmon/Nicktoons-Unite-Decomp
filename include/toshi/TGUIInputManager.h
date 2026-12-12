@@ -9,6 +9,9 @@
 
 class TGUIInputManager {
 public:
+    // Declared: TGUIScreen's constructor stores this vtable before its own.
+    TGUIInputManager() {}
+
     virtual TBOOL DoButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions) = 0;
     virtual TBOOL DoButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions) = 0;
     virtual TBOOL DoButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions) = 0;

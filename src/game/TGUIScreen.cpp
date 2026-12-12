@@ -18,7 +18,6 @@ extern TPString8 lbl_80197534 __asm__("lbl_80197534");
 
 static TINT lbl_80197528 __asm__("lbl_80197528");
 
-
 // Provided by other units; their owners aren't visible in this one.
 extern void Unk7F273224(TGUIWidget *a_pWidget) __asm__("fn_7F273224");
 
@@ -95,32 +94,31 @@ TObject *TGUIScreen::CreateTObjectInPlace(void *a_pPtr) { return TNULL; }
 
 TGUIScreen::TGUIScreen()
     : TGUIWidget(), TGUIInputManager(),
-      m_pUnk9C(TNULL), m_pUnkA0(this), m_pUnkA4(this),
       m_oFocusChangeEmitter(this), m_oRolloverEmitter(this), m_oScreenPaintEmitter(this),
       m_pDisplayContext(TNULL), m_pAudioContext(TNULL), m_pInputContext(TNULL),
       m_iInputManagerTop(0), m_pFocusedWindow(TNULL), m_pFocusedWidget(TNULL),
       m_pPointerGrabWidget(TNULL), m_aFocusGrabs(4, 4), m_pWidgetUnderPointer(this),
       m_bRolloverUpdated(TTRUE), m_bAllowRolloverUpdate(TTRUE), m_iPointerX(0), m_iPointerY(0),
-      m_fPointerSpeed(1.0f), m_iNavigateSound(0), m_iNavigateFailSound(0),
-      m_pPointerImage(TNULL), m_iPointerHotSpotX(0), m_iPointerHotSpotY(0),
+      m_fPointerSpeed(1.0f), m_pPointerImage(TNULL),
       m_bPointerVisible(TFALSE), m_pPaintContinuation(TNULL), m_iUnknown(0),
       m_iPointerAccelThreshold1(6), m_iPointerAccelThreshold2(10), m_iPointerAccelMode(1)
 {
     m_aFocusGrabs.Push(TNULL);
-    m_apInputManagers[m_iInputManagerTop] = this;
+    *(TGUIInputManager **)Unk7F0060D4(&m_iInputManagerTop) = this;
 
-    TGUISoundFactory *pFactory = TGUIManager::GetSingleton()->GetSoundFactory();
-    m_iNavigateSound = pFactory->GetSoundID(PPropertyName(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIScreen", TNULL),
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "navigate", TNULL)));
-    m_iNavigateFailSound = pFactory->GetSoundID(PPropertyName(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIScreen", TNULL),
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "navigate_fail", TNULL)));
+    Unk7F273F5C(this, TGUIWidget::State_Enabled, TGUIWidget::State_Enabled);
+    Unk7F273F5C(this, TGUIWidget::State_Visible, TGUIWidget::State_Visible);
+
+    TGUIManager *pManager = TGUIManager::GetSingleton();
+    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    m_iNavigateSound = pManager->GetSoundFactory()->GetSoundID(
+        PPropertyName(TPString8::Create(pPool, "TGUIScreen", TNULL), TPString8::Create(pPool, "navigate", TNULL)));
+    m_iNavigateFailSound = pManager->GetSoundFactory()->GetSoundID(
+        PPropertyName(TPString8::Create(pPool, "TGUIScreen", TNULL), TPString8::Create(pPool, "navigate_fail", TNULL)));
 }
 
 TGUIScreen::TGUIScreen(const TGUIScreen &a_rcOther)
     : TGUIWidget(a_rcOther), TGUIInputManager(),
-      m_pUnk9C(TNULL), m_pUnkA0(this), m_pUnkA4(this),
       m_oFocusChangeEmitter(this), m_oRolloverEmitter(this), m_oScreenPaintEmitter(this),
       m_pDisplayContext(a_rcOther.m_pDisplayContext), m_pAudioContext(a_rcOther.m_pAudioContext),
       m_pInputContext(a_rcOther.m_pInputContext), m_iInputManagerTop(0),

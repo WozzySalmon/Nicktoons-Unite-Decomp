@@ -4,6 +4,7 @@
 #include "toshi/TGUIMemory.h"
 #include "toshi/TGUIWidget.h"
 #include "toshi/TGUIInputManager.h"
+#include "toshi/TNodeList.h"
 #include "toshi/TEvent.h"
 #include "toshi/TArray.h"
 #include "toshi/TClass.h"
@@ -39,9 +40,10 @@ struct TGUIRolloverEvent {
 // it paints the widgets, keeps the focused widget (and the focus grabs),
 // moves the focus with the navigation actions and dispatches the input
 // events to the input managers, the first of which is the screen itself.
-// In this game it has no TNodeList base: the three words after the input
-// manager's vtable at +0x98 are its own list links.
-class TGUIScreen : public TGUIWidget, public TGUIInputManager {
+// It is a node of a TNodeList too (the three words after the input
+// manager's vtable at +0x98): its constructor stores the screen's own
+// address as the node's links.
+class TGUIScreen : public TGUIWidget, public TGUIInputManager, public TNodeList<TGUIScreen>::TNode {
     TDECLARE_CLASS();
 
 public:
@@ -112,11 +114,6 @@ public:
     void PushInputManager(TGUIInputManager *a_pManager);
     void PopInputManager(TGUIInputManager *a_pManager);
 
-    // The three words between the input manager's vtable and the first
-    // emitter are the screen's links in its owner's list.
-    void *m_pUnk9C;                          // 0x9C
-    TGUIScreen *m_pUnkA0;                    // 0xA0
-    TGUIScreen *m_pUnkA4;                    // 0xA4
     TGenericEmitter m_oFocusChangeEmitter;   // 0xA8
     TGenericEmitter m_oRolloverEmitter;      // 0xB4
     TGenericEmitter m_oScreenPaintEmitter;   // 0xC0
