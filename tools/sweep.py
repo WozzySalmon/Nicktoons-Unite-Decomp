@@ -19,7 +19,11 @@ expression over the whole file, and its replacement). The script:
 
 Run it on a clean tree (it compares with HEAD) and don't build while it
 runs. Read the kept changes before committing: a rewrite can compile to the
-same code for a different reason, or change behaviour.
+same code for a different reason, or change behaviour. In particular, a
+write through a getter that returns a copy (`GetPosition().y += f` with
+`TVector3 GetPosition() const`) compiles, drops the store and so can look
+"better"; check every kept getter used on the left of an assignment or
+with a modifying call.
 
 Rewrites that paid off in Nicktoons Unite: `a.Unk7F299154(b)` ->
 `TVector4::DotProduct3(a, b)`, `v.Multiply(f);` -> `v *= f;`,
