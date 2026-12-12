@@ -715,30 +715,34 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TTRUE;
     TSkeletonSequence *pSequence = GetSequencePtr();
-    TFLOAT fDelta = m_fSpeed * a_fDeltaTime;
-    m_fTotalTime += __builtin_fabs(fDelta);
+    TFLOAT fDelta = a_fDeltaTime * m_fSpeed;
+    m_fTotalTime += __builtin_fabsf(fDelta);
     m_fSeqTime += fDelta;
 
     if (pSequence->m_eMode == 0 && !(m_eFlags & Flags_Managed)) {
-        if (m_fSpeed < 0.0f && m_fSeqTime < 0.0f) {
+        if (!(m_fSpeed >= 0.0f) && !(m_fSeqTime >= 0.0f)) {
             m_fSeqTime = pSequence->m_fDuration;
         } else if (!(m_fSeqTime < pSequence->m_fDuration)) {
             m_fSeqTime -= fn_7F28FD88(m_fSeqTime / pSequence->m_fDuration) * pSequence->m_fDuration;
-            for (TINT i = 0; i < m_pSkeletonInstance->m_pSkeleton->GetAutoBoneCount(); i++)
+            TINT iCount = m_pSkeletonInstance->m_pSkeleton->GetAutoBoneCount();
+            for (TINT i = 0; i < iCount; i++)
                 GetBones()[i] = 0;
         }
     } else {
-        if (m_fSeqTime < 0.0f && m_fSpeed < 0.0f)
+        if (!(m_fSeqTime >= 0.0f) && !(m_fSpeed >= 0.0f))
             m_fSeqTime = pSequence->m_fDuration;
-        if (m_fSeqTime < 0.0f)
+        if (!(m_fSeqTime >= 0.0f))
             m_fSeqTime = 0.0f;
-        else if (m_fSeqTime > pSequence->m_fDuration)
+        else if (!(m_fSeqTime <= pSequence->m_fDuration))
             m_fSeqTime = pSequence->m_fDuration;
     }
 
     switch (m_eState) {
     case STATE_BLENDING_IN:
-        m_fWeight = (m_fBlendInSpeed == 0.0f) ? m_fDestWeight : m_fWeight + (1.0f / m_fBlendInSpeed) * a_fDeltaTime;
+        if (m_fBlendInSpeed == 0.0f)
+            m_fWeight = m_fDestWeight;
+        else
+            m_fWeight += a_fDeltaTime * (1.0f / m_fBlendInSpeed);
         if (!(m_fWeight < m_fDestWeight)) {
             m_fWeight = m_fDestWeight;
             m_eState = STATE_PLAYING;
@@ -749,7 +753,10 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
             m_eState = STATE_BLENDING_OUT;
         break;
     case STATE_BLENDING_OUT:
-        m_fWeight = (m_fBlendOutSpeed == 0.0f) ? -1.0f : m_fWeight - (1.0f / m_fBlendOutSpeed) * a_fDeltaTime;
+        if (m_fBlendOutSpeed == 0.0f)
+            m_fWeight = -1.0f;
+        else
+            m_fWeight -= a_fDeltaTime * (1.0f / m_fBlendOutSpeed);
         if (!(m_fWeight > 0.0f)) {
             bResult = (m_eFlags >> 3) & 1;
             m_pSkeletonInstance->RemoveAnimation(this, 0.0f);
