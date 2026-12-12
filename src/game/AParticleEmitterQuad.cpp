@@ -256,7 +256,8 @@ TINT AParticleEmitterQuad::Unk10(AParticle *a_pParticle, void *a_pUnused, TVecto
     qY.RotateAroundAxis(TVector3::VEC_POSY, rRotation.y);
     TQuaternion qZ = lbl_8012EEC0;
     qZ.RotateAroundAxis(TVector3::VEC_POSZ, rRotation.z);
-    TQuaternion q = qZ * qY * qX;
+    TQuaternion q;
+    q = qZ * qY * qX;
     TQuaternion::RotateVector(a_rA.AsVector3(), q, a_rA.AsVector3());
     TQuaternion::RotateVector(a_rB.AsVector3(), q, a_rB.AsVector3());
     TQuaternion::RotateVector(a_rC.AsVector3(), q, a_rC.AsVector3());

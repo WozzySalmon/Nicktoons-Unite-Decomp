@@ -81,7 +81,8 @@ TFLOAT TMath::DistancePointToLineSq(const TVector3 &a_rcPoint, const TVector3 &a
     TVector3 vLine = a_rcEnd;
     vLine -= a_rcStart;
     a_rfT = TVector3::DotProduct(vToPoint, vLine) / vLine.MagnitudeSq();
-    TVector3 vClosest = vLine;
+    TVector3 vClosest;
+    vClosest = vLine;
     vClosest.Multiply(a_rfT);
     vClosest += a_rcStart;
     vClosest -= a_rcPoint;
@@ -937,7 +938,8 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
 
         // The circle where the sphere cuts that plane.
         TFLOAT fCircleRadius = fn_7F312088(a_fRadius * a_fRadius - fEdgeDist * fEdgeDist);
-        TVector3 vecOffset = rcEdgeNormal * fEdgeDist;
+        TVector3 vecOffset;
+        vecOffset = rcEdgeNormal * fEdgeDist;
         TVector4 vecCircleCenter(a_rcCenter.x - vecOffset.x, a_rcCenter.y - vecOffset.y, a_rcCenter.z - vecOffset.z,
                                  1.0f);
         TVector4 vecClosest;

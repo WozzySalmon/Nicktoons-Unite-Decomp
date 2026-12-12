@@ -295,7 +295,8 @@ void TUnk7F057970::Unk7F0587AC()
         bFog = TFALSE;
     TMatrix44 mTurn;
     mTurn.Set(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-    TMatrix44 mView = mSaved;
+    TMatrix44 mView;
+    mView = mSaved;
     mView.GetTranslation().Set(0.0f, 0.0f, 0.0f, 1.0f);
     TMatrix44 mResult;
     mResult = mView * mTurn;

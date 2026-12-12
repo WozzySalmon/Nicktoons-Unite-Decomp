@@ -28,7 +28,8 @@ TBOOL TUnk7F28DF4C::IntersectsSphere(const TSphere &a_rcSphere) const
 {
     TVector3 vMin = m_oCentre - m_oHalfExtents;
     TVector3 vMax = m_oCentre + m_oHalfExtents;
-    TVector3 vOffset = TVector3::VEC_ZERO;
+    TVector3 vOffset;
+    vOffset = TVector3::VEC_ZERO;
 
     for (TINT i = 0; i < 3; i++) {
         TFLOAT fValue = (&a_rcSphere.m_Origin.x)[i];
