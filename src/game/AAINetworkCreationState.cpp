@@ -344,8 +344,7 @@ TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInter
             mRotation.SetFromQuaternion(qRotation);
             vTranslation = mCamera.GetTranslation();
             mCamera.GetTranslation() = TVector4::VEC_ZERO;
-            TMatrix44 mTemp = mRotation;
-            mRotation.Multiply(mTemp, mCamera);
+            mRotation.Multiply(mCamera);
             mRotation.GetTranslation() = vTranslation;
             m_pCamera->SetMatrix(mRotation);
             m_vCameraForward = mRotation.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -361,8 +360,7 @@ TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInter
             mRotation.SetFromQuaternion(qRotation);
             TVector4 vTranslation = mCamera.GetTranslation();
             mCamera.GetTranslation() = TVector4::VEC_ZERO;
-            TMatrix44 mTemp = mRotation;
-            mRotation.Multiply(mTemp, mCamera);
+            mRotation.Multiply(mCamera);
             mRotation.GetTranslation() = vTranslation;
             m_pCamera->SetMatrix(mRotation);
             m_vCameraForward = mRotation.AsBasisVector4(BASISVECTOR_FORWARD);

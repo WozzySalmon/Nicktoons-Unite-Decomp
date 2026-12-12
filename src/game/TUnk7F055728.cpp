@@ -234,8 +234,8 @@ void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
     }
     TINT iUnk74 = g_oTheApp.m_unk74;
     TRenderInterfaceSlots *pRenderer = (TRenderInterfaceSlots *)TRenderInterface::ms_pSingleton;
-    AMoviePlayerSlots *pSingleton = AMoviePlayerSlots::ms_pSingleton;
     TBOOL bPlayer = TTRUE;
+    AMoviePlayerSlots *pSingleton = AMoviePlayerSlots::ms_pSingleton;
     if (pSingleton == TNULL)
         bPlayer = TFALSE;
     AMoviePlayerSlots *pPlayer = TNULL;
@@ -266,8 +266,7 @@ void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
         } else {
             AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
             TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
-            TMatrix44 mCopy = mView;
-            mView.Multiply(mCopy, ((ACamera *)pCamera)->m_oMatrix.m_mShakeMatrix);
+            mView.Multiply(((ACamera *)pCamera)->m_oMatrix.m_mShakeMatrix);
             Unk7F05680C(&mView, (ACamera *)pCamera);
             Unk7F2B2580(m_pUnk8, 0);
             Unk7F05633C(a_fDeltaTime);

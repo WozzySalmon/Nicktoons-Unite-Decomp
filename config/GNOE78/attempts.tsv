@@ -1751,3 +1751,5 @@ fn_7F0566D0	game/TUnk7F055728	7F0566D0	claude	2026-12-12	matched	empty dtor on t
 fn_7F05C25C	game/AModelInstance	7F05C25C	claude	2026-12-12	matched	a_rMatrix.Multiply(rhs): one-arg TMatrix44::Multiply inline (copy of this, then the two-arg one)
 fn_7F059C54	game/TUnk7F059C10	7F059C54	claude	2026-12-12	matched	a_rMatrix.Multiply(rhs): one-arg TMatrix44::Multiply inline (copy of this, then the two-arg one)
 fn_7F05BDBC	game/AModelInstance	7F05BDBC	claude	2026-12-12	matched	a_rMatrix.Multiply(rhs): one-arg TMatrix44::Multiply inline (copy of this, then the two-arg one)
+fn_7F055958	game/TUnk7F055728	7F055958	claude	2026-12-12	matched	one-arg TMatrix44::Multiply for the camera shake product; movie singleton loaded after bPlayer = TTRUE (stmtswap)
+fn_7F1B222C	game/AAINetworkCreationState	7F1B222C	claude	2026-12-12	closer	one-arg TMatrix44::Multiply for the two camera turns: 336->329 differ, 666 vs 660
