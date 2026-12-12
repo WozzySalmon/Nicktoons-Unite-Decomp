@@ -1914,3 +1914,6 @@ Unk7__20AParticleEmitterQuadf	game/AParticleEmitterQuad	7F2354F8	claude	2026-12-
 __16AWeaponFreezeRay	game/AWeaponFreezeRay	7F191E00	claude	2026-12-12	closer	component writes as Set(x,y,z,w) / SetUnk20 (sweep): (12, 192) -> (11, 192) (count gap, differ)
 Unk7F082B5C__11AAbilityPodf	game/Unk7F11C6BC	7F120670	claude	2026-12-12	closer	component writes as Set(x,y,z,w) / SetUnk20 (sweep): (61, 553) -> (59, 552) (count gap, differ)
 fn_7F1E47F4	game/Unk7F1E3E68	7F1E47F4	claude	2026-12-12	closer	component writes as Set(x,y,z,w) / SetUnk20 (sweep): (0, 173) -> (0, 166) (count gap, differ)
+Unk14__12TUnk7F2204E4	game/Unk7F2204E4	7F220F7C	claude	2026-12-12	closer	vertex position writes as TVector3::Set (sweep): (4, 466) -> (1, 465) (count gap, differ)
+fn_7F22403C	game/Unk7F2220F8	7F22403C	claude	2026-12-12	closer	vertex position writes as TVector3::Set (sweep): (7, 355) -> (1, 347) (count gap, differ)
+Unk15__12TUnk7F2247B0	game/Unk7F2247B0	7F22585C	claude	2026-12-12	closer	vertex position writes as TVector3::Set (sweep): (5, 323) -> (1, 317) (count gap, differ)

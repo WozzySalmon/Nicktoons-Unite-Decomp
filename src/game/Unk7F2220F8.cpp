@@ -154,15 +154,11 @@ void TUnk7F2220F8::Unk15()
                 vCorner3 = g_pUnk7F221854View->m_aCorners[3] * fSize;
                 TVector4 &rPos = m_oPositions[i];
                 i++;
-                pBatch->m_pPositions[iVertex].x = vCorner0.x + rPos.x;
-                pBatch->m_pPositions[iVertex].y = vCorner0.y + rPos.y;
-                pBatch->m_pPositions[iVertex].z = vCorner0.z + rPos.z;
+                pBatch->m_pPositions[iVertex].Set(vCorner0.x + rPos.x, vCorner0.y + rPos.y, vCorner0.z + rPos.z);
                 pBatch->m_pPositions[iVertex1].x = vCorner1.x + rPos.x;
                 pBatch->m_pPositions[iVertex1].y = vCorner1.y + rPos.y;
                 pBatch->m_pPositions[iVertex1].z = vCorner1.z + rPos.z;
-                pBatch->m_pPositions[iVertex2].x = vCorner2.x + rPos.x;
-                pBatch->m_pPositions[iVertex2].y = vCorner2.y + rPos.y;
-                pBatch->m_pPositions[iVertex2].z = vCorner2.z + rPos.z;
+                pBatch->m_pPositions[iVertex2].Set(vCorner2.x + rPos.x, vCorner2.y + rPos.y, vCorner2.z + rPos.z);
                 pBatch->m_pPositions[iVertex3].x = vCorner3.x + rPos.x;
                 pBatch->m_pPositions[iVertex3].y = vCorner3.y + rPos.y;
                 pBatch->m_pPositions[iVertex3].z = vCorner3.z + rPos.z;
