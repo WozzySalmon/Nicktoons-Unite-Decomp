@@ -375,11 +375,11 @@ void AJellyFishHarvester::Unk7F0E486C(TFLOAT a_fDeltaTime)
             }
         }
         m_fUnk448 = fScale * 0.19f + 0.01f;
-        m_pModel558->m_vUnk20.Set(m_fUnk448, m_fUnk448, m_fUnk448, 1.0f);
+        m_pModel558->SetUnk20(m_fUnk448);
     } else {
         m_fUnk448 = 0.001f;
         m_fUnk438 = 0.0f;
-        m_pModel558->m_vUnk20.Set(0.001f, 0.001f, 0.001f, 1.0f);
+        m_pModel558->SetUnk20(0.001f);
     }
 }
 
