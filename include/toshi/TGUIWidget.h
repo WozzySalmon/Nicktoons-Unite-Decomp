@@ -319,12 +319,20 @@ struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
     const TGUIStateVarInfo *GetStateVarInfo(const TPString8 &a_rName) const __asm__("fn_7F26E3AC");
 
     void AddComponentName(const TPString8 &a_rName) { m_aComponentNames.Push(a_rName); }
+    // Gives back the component name array's unused capacity (the name is made
+    // up; OpenBarnyard notes the shrink in TGUIScreen::InitialiseClass). As a
+    // member, the info's address stays in a register for the calls around it.
+    void ShrinkComponentNames() { m_aComponentNames.Resize(m_aComponentNames.Size()); }
     TINT GetComponentCount() const { return m_aComponentNames.Size(); }
     const TPString8 &GetComponentName(TINT a_iIndex) const { return m_aComponentNames[a_iIndex]; }
         const TPString8 &GetWidgetName() const { return m_strWidgetName; }
     PropertySet *GetProperties() const { return m_pProperties; }
     const TGUIPropertySpec *GetPropertyInfo(const TPString8 &a_rName) const __asm__("fn_7F26E3FC");
     TINT GetStateVarCount() const { return m_aStateVars.Size(); }
+    // OpenBarnyard's: through it the caller adds 0x28 to the info's address
+    // instead of folding it into the symbol (TGUIScreen::InitialiseClass).
+    TArray<TGUIStateVarInfo> &GetStateVarSet() { return m_aStateVars; }
+    const TArray<TGUIStateVarInfo> &GetStateVarSet() const { return m_aStateVars; }
     const TGUIStateVarInfo *GetStateVarInfo(TINT a_iIndex) const { return &m_aStateVars[a_iIndex]; }
 
     TPString8 m_strWidgetName;              // 0xC

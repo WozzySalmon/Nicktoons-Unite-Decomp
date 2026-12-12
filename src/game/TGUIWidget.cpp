@@ -1618,7 +1618,7 @@ void TGUIWidget::InitialiseClass()
     ms_oWidgetInfo.SetConcrete(TFALSE);
 
     // The component names array gives back its unused capacity.
-    ms_oWidgetInfo.m_aComponentNames.Resize(ms_oWidgetInfo.m_aComponentNames.Size());
+    ms_oWidgetInfo.ShrinkComponentNames();
 
     TGUIManager::AddWidgetClass(&ms_oWidgetInfo);
 }

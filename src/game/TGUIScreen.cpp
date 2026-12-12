@@ -18,7 +18,6 @@ extern TPString8 lbl_80197534 __asm__("lbl_80197534");
 
 static TINT lbl_80197528 __asm__("lbl_80197528");
 
-extern TGUIWidgetInfo lbl_8012E28C __asm__("lbl_8012E28C");
 
 // Provided by other units; their owners aren't visible in this one.
 extern void Unk7F273224(TGUIWidget *a_pWidget) __asm__("fn_7F273224");
@@ -144,13 +143,12 @@ TGUIScreen::~TGUIScreen()
 void TGUIScreen::InitialiseClass()
 {
     TGUIDeserialisable::CreatePropertySets(ms_oPropertySet, ms_oPropertySetOrdered, *TGUIWidget::ms_oPropertySet);
-    TPString8 strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIScreen", TNULL);
-    ms_pWidgetInfo.SetWidgetName(strCategory);
+    ms_pWidgetInfo.SetWidgetName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIScreen", TNULL));
     ms_pWidgetInfo.SetWidgetLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Screen", TNULL));
     ms_pWidgetInfo.SetProperties(ms_oPropertySet, ms_oPropertySetOrdered);
-    ms_pWidgetInfo.AddStateVars(lbl_8012E28C.m_aStateVars);
+    ms_pWidgetInfo.AddStateVars(TGUIWidget::ms_oWidgetInfo.GetStateVarSet());
     ms_pWidgetInfo.SetConcrete(TFALSE);
-    ms_pWidgetInfo.m_aComponentNames.Clear();
+    ms_pWidgetInfo.ShrinkComponentNames();
     TGUIManager::AddWidgetClass(&ms_pWidgetInfo);
 }
 
