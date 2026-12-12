@@ -201,7 +201,7 @@ void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
 
         vAmbient.Set(iAmbientR, iAmbientG, iAmbientB, 0.0f);
         vAmbient.Multiply(1.0f / 255.0f);
-        pContext->m_AmbientColor = vAmbient;
+        pContext->SetAmbientColour(vAmbient);
         if (bSun) {
             TVector4 &rColour = mColour.AsBasisVector4(BASISVECTOR_RIGHT);
             rColour.Set(iSunR, iSunG, iSunB, 0.0f);
