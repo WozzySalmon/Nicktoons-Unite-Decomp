@@ -21401,3 +21401,12 @@ Not fixed:
 - `lbl_8005E2C8` is AEnemyTrigger's copy of
   `_vt.t15T2DynamicVector1Z12TUnk7F0C84BC`; with the name, prodg_cc emits
   it and the constructor/destructors verify. +760 counted.
+
+### game/AEntityHash pool
+
+- A stripped 0.0 goes before `Unk7F07550C` (+328 counted). Still open: the
+  original's vtables are AEntityHash, TUnk7F075044, TUnk7F076068, then a
+  one-slot `__pure_virtual` vtable (most likely AEntityHashCallback's; the
+  `lbl_80053D10` symbol, size 0x30, covers both of the last two). Here
+  TUnk7F076068's comes first and the abstract one isn't emitted (no unit
+  emits it; an explicit inline base constructor didn't change that).

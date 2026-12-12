@@ -62,6 +62,9 @@ AEntityHashRef *AEntityHash::Unk7F075498(ANTWorldEntity *a_pEntity, AEntityHashR
     return pRef;
 }
 
+// A stripped function's 0.0 comes before Unk7F07550C's constants.
+static TSTRIPPED TFLOAT AEntityHash_StrippedZero() { return 0.0f; }
+
 TINT AEntityHash::Unk7F07550C(TFLOAT a_fValue)
 {
     TFLOAT fValue = a_fValue * m_fInvCellWidth;
