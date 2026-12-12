@@ -47,10 +47,7 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     {
         AModelInstance *pModel = m_oUnk10;
         TFLOAT fValue = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk88;
-        pModel->m_vUnk20.x = fValue;
-        pModel->m_vUnk20.y = fValue;
-        pModel->m_vUnk20.z = fValue;
-        pModel->m_vUnk20.w = 1.0f;
+        pModel->m_vUnk20.Set(fValue, fValue, fValue, 1.0f);
     }
     {
         TString8 oName("fx_glowwhite", 0);

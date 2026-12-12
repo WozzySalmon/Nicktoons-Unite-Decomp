@@ -190,10 +190,7 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     if (pParticle->m_uiUnk68 & 1) {
         pParticle->m_vUnk40.z = fAngleZ;
     } else if (!(pParticle->m_uiUnk68 & 4)) {
-        pParticle->m_vUnk40.x = fAngleX;
-        pParticle->m_vUnk40.y = fAngleY;
-        pParticle->m_vUnk40.z = fAngleZ;
-        pParticle->m_vUnk40.w = 1.0f;
+        pParticle->m_vUnk40.Set(fAngleX, fAngleY, fAngleZ, 1.0f);
     }
     return pParticle;
 }

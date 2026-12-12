@@ -457,10 +457,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if (vDiff.y >= -1.9896696f && vDiff.y <= -0.13831878f && m_iUnk188 == 0) {
                 m_pModel1C0->Unk7F05C010(1);
                 TVector4 v20;
-                v20.x = 1.0f;
-                v20.y = 1.0f;
-                v20.z = (vDiff.y - -0.13831878f) * -0.54014617f;
-                v20.w = 1.0f;
+                v20.Set(1.0f, 1.0f, (vDiff.y - -0.13831878f) * -0.54014617f, 1.0f);
                 m_pModel1C0->Unk7F05BBDC(mBone);
                 // color on m_oUnk1D0 from s_avAbilityPodColours
                 TINT iColour = ((TINT)(s_avAbilityPodColours[m_iUnk190].x * 255.0f) << 24) |
@@ -517,10 +514,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if (!(vDiff.y > -0.13831878f) && !(vDiff.y < -1.9896696f)) {
                 TFLOAT fZ = (vDiff.y - -0.13831878f) * -0.54014617f;
                 TVector4 v20;
-                v20.x = 1.0f;
-                v20.y = 1.0f;
-                v20.z = fZ;
-                v20.w = 1.0f;
+                v20.Set(1.0f, 1.0f, fZ, 1.0f);
                 m_pModel1C0->Unk7F05C010(1);
                 m_pModel1C0->Unk7F05BBDC(mBone);
                 TINT iColour = ((TINT)(s_avAbilityPodColours[m_iUnk190].x * 255.0f) << 24) |
