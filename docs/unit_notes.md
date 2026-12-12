@@ -21157,6 +21157,11 @@ Not fixed:
   has a signed int-to-float constant at the end that ours lacks).
 - ANetworkEditState: its block also holds a float table and the vtable of
   an `ANTWorldEntity`-derived class (MI header `ffe80000`) not written yet.
+  The unreferenced `"ANetworkEditState"` between the destructor and
+  OnUpdate's constants is a stripped function's text: a `TSTRIPPED`
+  stand-in returning it lines up OnInsertion's constants (+656). The float
+  table (0x80096FEC-0x80097104) and the other class's vtable after it are
+  still missing, so the unit can't link yet.
 
 ## game/AWalkerShield split into five files
 

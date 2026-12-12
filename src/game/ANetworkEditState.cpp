@@ -59,6 +59,10 @@ ANetworkEditState::~ANetworkEditState()
 {
 }
 
+// Stand-in for the stripped function that used the class name: the text
+// sits between the destructor and OnUpdate's constants.
+static TSTRIPPED const TCHAR *ANetworkEditState_StrippedName() { return "ANetworkEditState"; }
+
 TBOOL ANetworkEditState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_pModel->Unk7F05C010(1);
