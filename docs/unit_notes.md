@@ -19943,6 +19943,15 @@ copies differ and are not merged (75-85 instructions).
   in a register). The frame has 64 unused bytes at 0xC8 (`TMatrix44 mUnused`).
   Left: register choice for `this + 0x10` and scheduling in the
   `vTarget - (m_vTranslation + Unk7F084050())` and barrel-direction copies.
+- `game/AJellyFishHarvester.cpp` `.rodata` pool (all but the last 6 words
+  now match; +1348): `s_oUnk8006743C.2595` is a function-local static in
+  `Unk7F07BE88` (it sits between two functions' constants); `Unk7F0E4AA8`
+  names `const TFLOAT fHalf = 0.5f` first; `Unk7F0E5A24`'s two state calls
+  are slot 25 `Unk7F084810(2, -1.0f)`, not slot 18; a `TSTRIPPED` stand-in
+  gives the unreferenced -1.0, 0.0 before the vtable; the 11 small virtuals
+  after the static initialiser are `inline` in the `.cpp`, so their 60.0s
+  follow the class name. Left: six unreferenced zero words between the last
+  vtable and `"SoundImpact"`.
 - `game/APropBomb.cpp`: slot 11 (`Unk7F082B5C__9APropBombf`) was rewritten
   from the asm: 1275 vs 1270 instructions, 95.3% fuzzy (was 42.8%). States 1
   and 2 grow the bomb with `TVector4(s, s, s, 1.0f)` written to the models'

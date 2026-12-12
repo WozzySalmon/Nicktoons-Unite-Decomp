@@ -84,7 +84,6 @@ typedef char AssertBossSize[sizeof(AEnemyBoss) == 0x410 ? 1 : -1];
 
 static TPString8Static s_strSoundImpact = "SoundImpact";
 
-static const TFLOAT s_oUnk8006743C[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
 
 TClass AJellyFishHarvester::ms_oClass("AJellyFishHarvester", &AEnemyBoss::ms_oClass,
                                       AJellyFishHarvester::CreateTObject,
@@ -398,6 +397,7 @@ TBOOL AJellyFishHarvester::Unk7F0E4A24()
 // of the barrel.
 void AJellyFishHarvester::Unk7F0E4AA8()
 {
+    const TFLOAT fHalf = 0.5f;
     if (m_pBottom == TNULL || m_pModel550 == TNULL || m_pModel554 == TNULL)
         return;
     ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338();
@@ -425,12 +425,12 @@ void AJellyFishHarvester::Unk7F0E4AA8()
         TFLOAT fBlend;
         if (!(vCross.y > 0.0f)) {
             if (!(fAngle >= lbl_801984CC))
-                fBlend = 0.5f - fAngle / lbl_801984C8;
+                fBlend = fHalf - fAngle / lbl_801984C8;
             else
                 fBlend = 0.0f;
         } else {
             if (!(fAngle >= lbl_801984CC))
-                fBlend = fAngle / lbl_801984C8 + 0.5f;
+                fBlend = fAngle / lbl_801984C8 + fHalf;
             else
                 fBlend = 1.0f;
         }
@@ -502,6 +502,7 @@ void AJellyFishHarvester::Unk7F0E4AA8()
 
 void AJellyFishHarvester::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 {
+    static const TFLOAT s_oUnk8006743C[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
     a_rOut = *(const TVector4 *)s_oUnk8006743C;
 }
 
@@ -579,7 +580,7 @@ void AJellyFishHarvester::Unk7F0E5A24(ANTWorldEntity *a_pEntity)
             AShield *pShield = pPlayer->Unk7F0A5660();
             pShield->Unk7F084650(pObject, 0x52, &m_vTranslation);
             pPlayer->Unk7F0A5668(0);
-            pPlayer->Unk7F08461C(2);
+            pPlayer->Unk7F084810(2, -1.0f);
         }
         if (pPlayer->m_iUnk340 != 0) {
             APropBomb *pBomb = pPlayer->m_pUnk320;
@@ -587,7 +588,7 @@ void AJellyFishHarvester::Unk7F0E5A24(ANTWorldEntity *a_pEntity)
             pBomb->Unk7F084650(pObject, 0x52, &m_vTranslation);
             if (!pBomb->Unk7F127424())
                 pBomb->Unk7F1274CC();
-            pPlayer->Unk7F08461C(2);
+            pPlayer->Unk7F084810(2, -1.0f);
         }
     }
     a_pEntity->m_pUnk20->m_iUnk38 = 0;
@@ -872,24 +873,28 @@ TBOOL AJellyFishHarvester::Unk7F0C0800()
     return TFALSE;
 }
 
-void AJellyFishHarvester::Unk7F07A364(TFLOAT a_fDeltaTime) {}
+// Stand-in for a stripped function whose two constants (-1.0f, 0.0f) sit
+// between Unk7F0BCCC0's constants and the vtable.
+static TSTRIPPED void AJellyFishHarvester_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; a_pOut[1] = 0.0f; }
 
-TINT AJellyFishHarvester::Unk145() { return 0xC; }
+inline void AJellyFishHarvester::Unk7F07A364(TFLOAT a_fDeltaTime) {}
 
-TFLOAT AJellyFishHarvester::Unk7F0C3D00() { return m_fUnk430; }
+inline TINT AJellyFishHarvester::Unk145() { return 0xC; }
 
-TFLOAT AJellyFishHarvester::Unk7F07FAA4() { return s_fUnk80067B08; }
+inline TFLOAT AJellyFishHarvester::Unk7F0C3D00() { return m_fUnk430; }
 
-TFLOAT AJellyFishHarvester::Unk7F07FAB0() { return s_fUnk80067B0C; }
+inline TFLOAT AJellyFishHarvester::Unk7F07FAA4() { return s_fUnk80067B08; }
 
-TINT AJellyFishHarvester::Unk7F084664() { return 1; }
+inline TFLOAT AJellyFishHarvester::Unk7F07FAB0() { return s_fUnk80067B0C; }
 
-TINT AJellyFishHarvester::Unk7F08466C() { return m_iUnk410 != 0; }
+inline TINT AJellyFishHarvester::Unk7F084664() { return 1; }
 
-TINT AJellyFishHarvester::Unk7F084674() { return m_iUnk410 == 2; }
+inline TINT AJellyFishHarvester::Unk7F08466C() { return m_iUnk410 != 0; }
 
-TINT AJellyFishHarvester::Unk7F0C0840() { return Unk7F084674(); }
+inline TINT AJellyFishHarvester::Unk7F084674() { return m_iUnk410 == 2; }
 
-TINT AJellyFishHarvester::Unk7F08470C() { return 0; }
+inline TINT AJellyFishHarvester::Unk7F0C0840() { return Unk7F084674(); }
 
-void AJellyFishHarvester::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
+inline TINT AJellyFishHarvester::Unk7F08470C() { return 0; }
+
+inline void AJellyFishHarvester::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
