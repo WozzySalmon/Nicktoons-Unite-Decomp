@@ -1881,3 +1881,5 @@ Unk03__21AProjectilePopperMinef	game/AProjectilePopperMine	7F1879F8	claude	2026-
 Unk7F12A46C__12TUnk7F129738	game/Unk7F129738	7F12A46C	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (15, 258) -> (7, 252) (count gap, differ)
 Unk03__21AProjectilePopperMinef	game/AProjectilePopperMine	7F1879F8	claude	2026-12-12	matched	IsA(&AShieldPopper::ms_oClass) (TObject inline), row swap as Negate3(v) + SetBasisVector4 (as APropBomb), model scale through AModelInstance::SetUnk20(f), m_fUnk60 zeroed before m_fUnk64
 Unk7F0E486C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E486C	claude	2026-12-12	matched	AModelInstance::SetUnk20(f) for m_vUnk20.Set(f, f, f, 1.0f) (sweep): (0, 11) -> (0, 0) (count gap, differ)
+Unk7F0FD15C__12AMiniFleabot	game/AMiniFleabot	7F0FD15C	claude	2026-12-12	closer	row swap as Negate3(v) + SetBasisVector4 (sweep): (2, 163) -> (1, 159) (count gap, differ)
+Unk7F12E6C4__18APropGeneratorMain	game/APropGeneratorMain	7F12E6C4	claude	2026-12-12	closer	row swap as Negate3(v) + SetBasisVector4 (sweep): (3, 608) -> (3, 606) (count gap, differ)
