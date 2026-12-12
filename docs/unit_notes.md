@@ -21616,3 +21616,11 @@ Not fixed:
   `T2DynamicVector::Data()`, added to include/toshi/T2DynamicVector.h): the
   original loads the element base before the call and adds the index after.
   Left: Unk7F16A690 (53 off) and Unk7F084650 (274 vs 290).
+
+### game/Unk7F1617F0: APropInteractable::Unk7F164210 matches (+1872)
+
+- Both dot products are `TVector4::DotProduct3(a, b)` (the inline keeps
+  `&vNormal` in r30 for the copy into vReflect), and the reflection is
+  `vReflect *= fDot + fDot;` (operator*=; with `.Multiply(...)` the
+  strName/vReflect slot address stayed in r22 and the virtual call's
+  arguments were set up in another order).

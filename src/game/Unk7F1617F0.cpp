@@ -670,13 +670,13 @@ void APropInteractable::Unk7F164210(TFLOAT a_fDeltaTime)
                 m_iUnk1A0 = pHit->m_iUnk3C;
             m_oFlags1D0.Set(30, TTRUE);
         } else {
-            TFLOAT fDot = m_vUnk170.Unk7F299154(vNormal);
+            TFLOAT fDot = TVector4::DotProduct3(m_vUnk170, vNormal);
             TVector4 vReflect = vNormal;
-            vReflect.Multiply(fDot + fDot);
+            vReflect *= fDot + fDot;
             m_vUnk170 -= vReflect;
             m_vUnk170.Multiply(m_fUnk1AC);
             TVector4 vDown = TVector4::VEC_NEGY;
-            TFLOAT fUp = TMath::Abs(vNormal.Unk7F299154(vDown));
+            TFLOAT fUp = TMath::Abs(TVector4::DotProduct3(vNormal, vDown));
             if (!(fUp <= lbl_801984F0)) {
                 m_vUnk170.x -= m_vUnk170.x * m_fUnk1B0 * fUp;
                 m_vUnk170.z -= m_vUnk170.z * m_fUnk1B0 * fUp;
