@@ -918,7 +918,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F1DB3D8.cpp"),
             Object(NonMatching, "game/Unk7F1DC898.cpp"),
             Object(NonMatching, "game/Unk7F1DDAA8.cpp"),
-            Object(NonMatching, "game/Unk7F1DE9D0.cpp"),
+            Object(Matching, "game/Unk7F1DE9D0.cpp"),
             Object(NonMatching, "game/Unk7F1DF694.cpp"),
             Object(NonMatching, "game/TUnk7F1D517C.cpp"),
             Object(Matching, "game/AWeaponUpgradeInfoState.cpp"),

@@ -135,7 +135,7 @@ void TUnk7F1DE9D0::Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
             m_fUnk7C = m_fUnk84;
             TVector4 vDirection = m_vUnk40 - a_rStart;
             vDirection.Multiply(1.0f / vDirection.Magnitude());
-            vDirection.Set(-vDirection.x, -vDirection.y, -vDirection.z, vDirection.w);
+            vDirection.Negate3(vDirection);
             m_oEffect.Init(m_vUnk40, vDirection, 0);
         }
         break;
