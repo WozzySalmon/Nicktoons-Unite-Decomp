@@ -166,11 +166,15 @@ public:
     void SetSize(TINT a_iSize) { m_iNumElements = a_iSize; }
 
     // Removes the element at a_rIterator, moving the later ones down
-    // (TGUIWindow's focus map).
+    // (TGUIWindow's focus map). The first test reads the iterator, not the
+    // loop's counter: TGUIScreen's focus-grab loops copy the index into the
+    // counter only after it.
     void Erase(Iterator a_rIterator)
     {
-        for (TINT i = a_rIterator.Index(); i < m_iNumElements - 1; i++)
-            m_pData[i] = m_pData[i + 1];
+        if (a_rIterator.Index() < m_iNumElements - 1) {
+            for (TINT i = a_rIterator.Index(); i < m_iNumElements - 1; i++)
+                m_pData[i] = m_pData[i + 1];
+        }
         m_iNumElements--;
     }
 
