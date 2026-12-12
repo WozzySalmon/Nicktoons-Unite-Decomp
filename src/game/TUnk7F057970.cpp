@@ -279,7 +279,7 @@ void TUnk7F057970::Init(const TCHAR *a_szPath)
     for (TINT i = 0; i < 8; i++) {
         aColours[i].Set((TFLOAT)m_pUnk1A4->m_aucColours[i][0], (TFLOAT)m_pUnk1A4->m_aucColours[i][1],
                         (TFLOAT)m_pUnk1A4->m_aucColours[i][2], (TFLOAT)m_pUnk1A4->m_aucColours[i][3]);
-        aColours[i].Divide(255.0f);
+        aColours[i] /= 255.0f;
     }
     Unk7F059058(0.0f, (const TMatrix44 *)&aColours[0], (const TMatrix44 *)&aColours[4], 0);
 }

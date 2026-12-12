@@ -9,7 +9,10 @@ expression over the whole file, and its replacement). The script:
 1. picks the units whose fncmp snapshot (build/GNOE78/fncmp/) has a
    differing function and whose source matches PATTERN (or takes --files);
 2. runs tools/trysub.py on each file, JOBS at a time (default 10), which
-   keeps a single change only when some function gets better and none worse;
+   keeps a single change only when some function gets better and none worse
+   (with --all: replaces every match in the file at once instead, for
+   rewrites that only pay off together, since one extra instruction moves
+   every later branch target and makes a single change look worse);
 3. compares each changed file with its committed copy (`git show HEAD:`)
    using `fncmp --all`, and puts the committed copy back unless a function
    became VERIFIED, or the file's total of differing instructions did not go
@@ -72,7 +75,10 @@ def judge(path):
     head = subprocess.run(["git", "show", "HEAD:" + path], capture_output=True, text=True).stdout
     open(path, "w").write(head)
     old = score(path)
-    keep = new[0] > old[0] or (new[2] <= old[2] and (new[1] < old[1] or new[2] < old[2]))
+    if new[0] + new[2] == 0:  # nothing compiled (a compile error): never keep
+        keep = False
+    else:
+        keep = new[0] > old[0] or (new[2] <= old[2] and (new[1] < old[1] or new[2] < old[2]))
     open(path, "w").write(cur if keep else head)
     return path, keep, old, new
 
@@ -83,12 +89,22 @@ def main():
     ap.add_argument("replacement")
     ap.add_argument("-j", "--jobs", type=int, default=10)
     ap.add_argument("--files", nargs="*")
+    ap.add_argument("--all", action="store_true",
+                    help="replace every match in a file at once (no trysub), then judge the file")
     args = ap.parse_args()
 
     files = args.files or candidate_files(args.pattern)
     print(f"sweep: {len(files)} files", flush=True)
 
+    def run_all(path):
+        text = open(path).read()
+        new = re.sub(args.pattern, args.replacement, text)
+        if new != text:
+            open(path, "w").write(new)
+
     def run(path):
+        if args.all:
+            return run_all(path)
         out = subprocess.run(["nice", sys.executable, "tools/trysub.py", args.pattern, args.replacement, path],
                              capture_output=True, text=True).stdout
         if out:

@@ -101,10 +101,10 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
             fScale = TMath::Lerp(m_fMagnitude, 0.0f, fDistance / m_fRadius);
     }
 
-    vDelta.Multiply(fScale * a_fDeltaTime / fDistance);
+    vDelta *= fScale * a_fDeltaTime / fDistance;
     TVector4 vVelocity = a_pParticle->m_vUnk20 + vDelta;
     TVector4 vStep = vVelocity;
-    vStep.Multiply(a_fDeltaTime);
+    vStep *= a_fDeltaTime;
 
     if (vStep.MagnitudeSq() < fDistance * fDistance) {
         a_pParticle->m_vUnk20 = vVelocity;

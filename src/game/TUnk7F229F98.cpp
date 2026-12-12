@@ -211,7 +211,7 @@ void TUnk7F229F98::Unk15()
                     rOut.y = pDir->y + rPos.y;
                     rOut.z = pDir->z + rPos.z;
                 } else {
-                    vSide.Multiply(*pDir, 2.0f);
+                    vSide = *pDir * 2.0f;
                     TVector3 &rOut = pBatch->m_pPositions[iVertex1];
                     rOut.x = vSide.x + rPos.x;
                     rOut.y = vSide.y + rPos.y;

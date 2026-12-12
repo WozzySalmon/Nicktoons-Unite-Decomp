@@ -188,7 +188,7 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
         return a_vMove;
     }
     TFLOAT fDist = fLength;
-    vDir.Divide(fLength);
+    vDir /= fLength;
     TINT iUnk;
     TFLOAT fRadius = Unk7F084634();
     TUnk80054388 oHitFilter;
@@ -262,7 +262,7 @@ void Unk7F07802C(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
 {
     TVector4 vDir = a_rvMove;
     vDir.Normalise();
-    TFLOAT fPush = -a_vNormal.Unk7F299154(vDir);
+    TFLOAT fPush = -TVector4::DotProduct3(a_vNormal, vDir);
     if (!(-a_vNormal.y >= g_fUnk801981D0)) {
         if (!(a_vNormal.y >= 0.0f)) {
             a_vNormal.y = 0.0f;
@@ -290,7 +290,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
             return TFALSE;
         vDir = a_rvMove;
         fDist = fLength;
-        vDir.Divide(fLength);
+        vDir /= fLength;
         oFilter.m_oNormals.Clear();
         TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
             a_rcStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, &oFilter, 0, m_iUnk24, 4);
@@ -313,7 +313,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
             } else {
                 for (TINT k = 0; k < oFilter.m_oNormals.GetCount(); k++) {
                     TVector4 &rNormal = oFilter.m_oNormals[k];
-                    if (!(-rNormal.y > g_fUnk801981D0) && !(rNormal.Unk7F299154(vMoveDir) >= 0.0f))
+                    if (!(-rNormal.y > g_fUnk801981D0) && !(TVector4::DotProduct3(rNormal, vMoveDir) >= 0.0f))
                         Unk7F07802C(a_rvMove, rNormal, fLength - fDist);
                 }
             }
@@ -330,7 +330,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
         return TFALSE;
     vDir = a_rvMove;
     fDist = fLength;
-    vDir.Divide(fLength);
+    vDir /= fLength;
     return TUnk801958E8::GetSingleton()->Unk7F063110(a_rcStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk,
                                                      m_pUnk20, &oFilter, 0, m_iUnk24, 4) == TNULL;
 }

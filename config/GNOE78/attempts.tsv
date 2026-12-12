@@ -1883,3 +1883,4 @@ Unk03__21AProjectilePopperMinef	game/AProjectilePopperMine	7F1879F8	claude	2026-
 Unk7F0E486C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E486C	claude	2026-12-12	matched	AModelInstance::SetUnk20(f) for m_vUnk20.Set(f, f, f, 1.0f) (sweep): (0, 11) -> (0, 0) (count gap, differ)
 Unk7F0FD15C__12AMiniFleabot	game/AMiniFleabot	7F0FD15C	claude	2026-12-12	closer	row swap as Negate3(v) + SetBasisVector4 (sweep): (2, 163) -> (1, 159) (count gap, differ)
 Unk7F12E6C4__18APropGeneratorMain	game/APropGeneratorMain	7F12E6C4	claude	2026-12-12	closer	row swap as Negate3(v) + SetBasisVector4 (sweep): (3, 608) -> (3, 606) (count gap, differ)
+fn_7F078188	game/Unk7F0777E4	7F078188	claude	2026-12-12	closer	engine operator/DotProduct3 forms applied at every place at once (sweep --all): (1, 286) -> (1, 223) (count gap, differ)
