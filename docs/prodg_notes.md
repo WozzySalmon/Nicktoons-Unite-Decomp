@@ -2257,6 +2257,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `off(r1)` directly. Binding the local to a `const T &` (an `operator-=`
   or other inline taking a reference) has the same effect as the copy
   constructor; write those uses per component.
+- **An 8-byte local object passed by address to several calls: a
+  destructor decides whether its address stays in a register.** A class of
+  8 bytes or less with no user-declared destructor or copy constructor is a
+  register (DImode) candidate: each `&obj` is an `ADDRESSOF`, CSE merges
+  them into one pseudo, and the address lives in a saved register
+  (`addi r29,r1,8` once, then `mr r3,r29` at each call). With a declared
+  destructor (even empty `~T() {}`) the object is an ordinary stack slot and
+  every call forms `addi r3,r1,8` again (Nicktoons Unite!'s
+  TUnk7F055728::Unk7F0566D0 and its 8-byte GUI walker).
 - **A local saved and restored around a call: plain assignments keep its
   address in a saved register.** `vOld = p->m_v; ... p->m_v = vOld;` with
   struct assignments (block moves) puts `r1+off` in a pseudo at the save,

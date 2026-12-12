@@ -140,6 +140,11 @@ public:
 class TUnk7F03534C {
 public:
     void Unk7F03534C(AGUIRenderObject *a_pUnk4) __asm__("Unk7F03534C__12TUnk7F03534CP16AGUIRenderObject");
+    // Declared (empty): with it a local is an ordinary stack object and
+    // each call forms its address again (addi r3,r1,8); without it the
+    // 8-byte local is a DImode candidate whose address GCC keeps in a
+    // saved register.
+    ~TUnk7F03534C() {}
     TUINT8 m_aUnk00[8];
 };
 
@@ -485,16 +490,12 @@ void TUnk7F055728::Unk7F05633C(TFLOAT a_fDeltaTime)
 // Draws one of the GUI manager's render objects (a_iIndex picks it).
 void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
 {
-    AGUIRenderObject **ppObjects = (AGUIRenderObject **)((TUINT8 *)TUnk801956D8::ms_pSingleton + 0xC4);
-    AGUIRenderObject *pObject = ppObjects[a_iIndex];
+    AGUIRenderObject *pObject = TUnk801956D8::ms_pSingleton->m_apUnkC4[a_iIndex];
     TViewport *pViewport = pObject->Unk7F0351C4();
-    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
-    TRenderInterface::ms_pSingleton->SetCurrentContext(pViewport->m_pRenderCtx);
-    TVector4 &rAmbient = pViewport->m_pRenderCtx->m_AmbientColor;
-    rAmbient.x = 1.0f;
-    rAmbient.w = 0.0f;
-    rAmbient.z = 1.0f;
-    rAmbient.y = 1.0f;
+    TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
+    TRenderContext *pOld = pRenderer->GetCurrentContext();
+    pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
+    pViewport->m_pRenderCtx->SetAmbientColour(1.0f, 1.0f, 1.0f);
     pViewport->Begin();
     TUnk7F03534C oUnk;
     oUnk.Unk7F03534C(pObject);
@@ -502,8 +503,8 @@ void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
     Unk7F0353A8(&oUnk, pViewport);
     Unk7F03540C(&oUnk, pViewport);
     pViewport->End();
-    TRenderInterface::ms_pSingleton->BeginEndSceneHAL();
-    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
+    pRenderer->BeginEndSceneHAL();
+    pRenderer->SetCurrentContext(pOld);
 }
 
 void TUnk7F055728::Unk7F0567A8(TFLOAT a_fDeltaTime)

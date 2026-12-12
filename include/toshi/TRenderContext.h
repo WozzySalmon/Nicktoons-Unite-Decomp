@@ -137,6 +137,11 @@ public:
     // OpenBarnyard's SetAmbientColour; the other three are the lighting
     // values next to it (TLightingNode sets and restores all four).
     void SetAmbientColour(const TVector4 &a_rcColour) { m_AmbientColor = a_rcColour; }
+    // OpenBarnyard's: the colour with w 0.0f.
+    void SetAmbientColour(TFLOAT a_fRed, TFLOAT a_fGreen, TFLOAT a_fBlue)
+    {
+        m_AmbientColor.Set(a_fRed, a_fGreen, a_fBlue, 0.0f);
+    }
     void SetUnk180(const TVector4 &a_rcValue) { m_vUnk180 = a_rcValue; }
     void SetUnk190(const TVector3 &a_rcValue) { m_vUnk190 = a_rcValue; }
     void SetUnk19C(const TVector2 &a_rcValue) { m_vUnk19C = a_rcValue; }

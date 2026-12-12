@@ -15,6 +15,7 @@ class TGUIDisplayContext;
 // m_uiUnkD0. Only one definition is active in a translation unit.
 #ifndef GAME_ALETTERBOXHUDELEMENT_H
 class AGUITextureFactory;
+class AGUIRenderObject;
 
 class TUnk801956D8 {
 public:
@@ -31,7 +32,9 @@ public:
     TUINT8 m_aUnk3C[0x30];
     TINT16 m_iUnk6C;
     TINT16 m_iUnk6E;
-    TUINT8 m_aUnk70[0x5C];
+    TUINT8 m_aUnk70[0x54];
+    // 0xC4: two render objects (TUnk7F055728::Unk7F0566D0 draws one).
+    AGUIRenderObject *m_apUnkC4[2];
     TGUIDisplayContext *m_pUnkCC; // 0xCC
     TUINT32 m_uiUnkD0; // 0xD0: 0xF while the main menu is active
     // Other units use the same pointer as the root TUnkGUIElement.

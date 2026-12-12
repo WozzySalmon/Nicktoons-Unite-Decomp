@@ -21559,3 +21559,13 @@ Not fixed:
   `Unk7F1B88AC`, `Unk7F0B0E4C` before `Unk7F1B9C14`, `Unk8` before
   `SetUnk10`), and `TUnk7F0B2760::Unk5` is `inline` so it comes after the
   static initialiser.
+
+### game/TUnk7F055728: Unk7F0566D0 matches
+
+- `Unk7F0566D0` (draw one of the GUI system's two render objects) matches
+  with: the object from `TUnk801956D8::m_apUnkC4[a_iIndex]` (a member array
+  at 0xC4; a cast pointer puts the index first in `lwzx`), the renderer
+  singleton in a local, `SetAmbientColour(1.0f, 1.0f, 1.0f)` (OpenBarnyard's
+  overload, added to TRenderContext.h), and an empty destructor on the local
+  TUnk7F03534C declaration so the 8-byte walker is a stack object (see
+  prodg_notes, "An 8-byte local object passed by address").
