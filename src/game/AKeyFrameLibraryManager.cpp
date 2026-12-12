@@ -80,12 +80,12 @@ AKeyFrameLibraryManager::~AKeyFrameLibraryManager()
 void AKeyFrameLibraryManager::UnloadAllLibraries()
 {
     TMutexLock oLock(&m_oMutex);
-    LibraryMap::Node *pNode = m_oLibraries.Begin().GetNode();
-    LibraryMap::Node *pEnd = m_oLibraries.End().GetNode();
+    LibraryMap::Iterator it = m_oLibraries.Begin();
+    LibraryMap::Iterator end = m_oLibraries.End();
     LibraryMap::Node *pCurrent = TNULL;
-    while (pNode != pEnd) {
-        pCurrent = pNode;
-        pNode = static_cast<LibraryMap::Node *>(T2GenericRedBlackTree::GetSuccessorOf(pCurrent));
+    while (it != end) {
+        pCurrent = it.GetNode();
+        ++it;
         oLock.Destroy();
         UnloadLibrary(pCurrent);
         oLock.Create(&m_oMutex);
