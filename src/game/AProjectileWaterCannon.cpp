@@ -47,6 +47,8 @@ void AProjectileWaterCannon::Unk07()
 void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnk54) {
+    case 0:
+        break;
     case 1: {
         TVector4 vStart(m_vUnk10);
         TVector4 vDirection(m_vUnk20);
@@ -55,32 +57,18 @@ void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
 
         if (m_pUnk44) {
             m_pUnk44->m_vPosition = vStart;
-            m_pUnk44->m_vDirection = vDirection;
+            m_pUnk44->SetDirection(vDirection);
         }
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
-        TUnk7F0649HitArray oHits;
-        oHits.m_pUnk0 = TNULL;
-        for (TINT i = 0; i < 256; ++i) {
-            oHits.m_aNodes[i].m_iUnk0 = 0;
-            oHits.m_aNodes[i].m_oHit.m_iUnk4 = -1;
-            oHits.m_aNodes[i].m_oHit.m_iUnk8 = -1;
-            oHits.m_aNodes[i].m_oHit.m_fUnkC = -1.0f;
-            oHits.m_aNodes[i].m_oHit.m_iUnk10 = 0;
-        }
+        TUnk7F063540Hits oHits;
         TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(
             vStart, vDirection, fDistance, &oHits, 0, 0, 0, 0x16C, 0x27);
         if (pResult) {
-            TObject *pTarget = pResult->m_pUnk34;
-            if (!pTarget->GetClass()->IsA(&AJellyFishHarvester::ms_oClass)) {
-                if (!pTarget->GetClass()->IsA(&ACalamitous::ms_oClass)) {
-                    TVector4 vScaled;
-                    vScaled.Multiply(vDirection, fDistance);
-                    TVector4 vHit = vStart + vScaled;
-                    m_vUnk20.x = 0.0f;
-                    m_vUnk20.y = 0.0f;
-                    m_vUnk20.z = 0.0f;
-                    m_vUnk20.w = 1.0f;
+            if (!pResult->m_pUnk34->IsA(&AJellyFishHarvester::ms_oClass)) {
+                if (!pResult->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
+                    TVector4 vHit = vStart + vDirection * fDistance;
+                    m_vUnk20.Set(0.0f, 0.0f, 0.0f, 1.0f);
                     Unk7F189BE0(vHit);
                 }
             }

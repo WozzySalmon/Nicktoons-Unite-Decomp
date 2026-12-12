@@ -9,14 +9,14 @@
 
 class AProjectileFlare;
 
-// The callback's vtable has slot 5 and slot 8 replaced; slot 7 is the copy in
-// this unit (fn_7F069940). The two functions defined in this unit's .cpp are
-// emitted after its static initialiser.
+// The callback's vtable has slot 5 and slot 8 replaced. All its virtual
+// functions are inline, so it has no key function: its vtable and the copies
+// of the destructor and Unk5 are local to AProjectileFlare's unit, emitted
+// after the static initialiser, and Unk03 inlines the destructor.
 class TUnk7F1808E0 : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("Unk7__19TUnk8004FF50DeleterP14ANTWorldEntity");
-    virtual ~TUnk7F1808E0();
+    inline virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    virtual ~TUnk7F1808E0() {}
 
     AProjectileFlare *m_pOwner; // 0x4
 };

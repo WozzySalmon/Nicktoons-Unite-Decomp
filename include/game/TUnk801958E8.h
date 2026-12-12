@@ -140,7 +140,8 @@ struct TUnk7F0649List {
 };
 
 // The count followed by 0x100 records passed to fn_7F063540 by the crocker
-// projectiles (main's TUnk7F0649HitArray is the flare's different layout).
+// projectiles, the flare and the water cannon (constructed on the stack: the
+// records' constructor loop is inlined).
 struct TUnk7F063540Hits;
 struct TUnk7F063540HitsIterator {
     TUnk7F063540HitsIterator(TINT a_iIndex, TUnk7F063540Hits *a_pHits) : m_iIndex(a_iIndex), m_pHits(a_pHits) {}
@@ -192,12 +193,6 @@ inline TUnk7F0649Hit *TUnk7F063540HitsIterator::operator->() const
 {
     return &m_pHits->m_aHits[m_iIndex];
 }
-
-// The flare's search passes a list header followed by the 0x14-byte records.
-struct TUnk7F0649HitArray {
-    TUnk7F0649Node *m_pUnk0;
-    TUnk7F0649Node m_aNodes[256];
-};
 
 void Unk7F0649E0(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
 void Unk7F0649F4(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");

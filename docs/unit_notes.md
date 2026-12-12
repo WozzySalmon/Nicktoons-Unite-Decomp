@@ -6571,6 +6571,28 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - AProjectileFlare's `.rodata` (0x8008B5D0-0x8008B750) has one 1.0f and one
   -1.0f constant whose producing inline members the original linker removed;
   no stand-in is included, so the data is not byte-identical yet.
+- **Update: AProjectileFlare is LINKED** (all 21 functions match). What fixed
+  `Unk03`, found by comparing the constants each function loads:
+  - The ray-cast hit buffer is `TUnk7F063540Hits` (a count, then 0x100
+    0x14-byte records whose constructor loop is inlined). The old
+    `TUnk7F0649HitArray` used 0x18-byte nodes and is deleted;
+    AProjectileWaterCannon's `Unk03` had the same mistake and now matches too.
+  - The callback class `TUnk7F1808E0` has only inline virtuals (no
+    asm-named `Unk7` declaration, which had made it the key function), so
+    its destructor inlines in `Unk03` and its copies come after the static
+    initialiser (see docs/prodg_notes.md "Functions after the static
+    initialiser").
+  - The spin vector is written by `SinCos(m_fUnk54, vRot.x, vRot.z)` and
+    transformed in place; gravity goes to `m_vUnk20.y`, and the end test reads
+    `.y` too. The ray direction reuses the `vDirection` local.
+  - Compare forms decide the branch shape: `!(m_fUnk80 < 0.0f)` (`blt`),
+    `!(lbl_801984D0 > m_fUnk54)` (`fcmpu lbl, x; bgt`),
+    `!(fabs(dot) <= 0.9f)` (`cror un,eq,lt; bso`), and
+    `!(TVector4::DistanceSqXZ(m_vUnkC0, m_vUnk10) > 1.0f)` (its `&m_vUnk10`
+    stays in r30 from `m_vUnk10 + vRot * 0.2f`).
+  - `SetDirection(vDirection)` instead of a field copy (the setter reads the
+    local from the stack, the copy through a held pointer).
+  - The stray -1.0f before the vtables is a stripped stand-in at the end.
 - `game/APropAnemone.cpp` (was `game/Unk7F159C30.cpp`) has its real source but
   stays NonMatching: the class registration, static initialiser, create
   functions and eleven virtual/inline functions verify; the constructor,

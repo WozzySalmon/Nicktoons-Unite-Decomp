@@ -77,77 +77,67 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
 
     if (m_iUnk7C == 1) {
         m_fUnk80 -= a_fDeltaTime;
-        if (m_fUnk80 >= 0.0f) {
+        if (!(m_fUnk80 < 0.0f)) {
             TVector4 vDirection(m_vUnk20);
             vDirection.Normalise();
+            vDirection.w = 1.0f;
             vDirection.Multiply(a_fDeltaTime * 25.0f);
-            m_vUnk20.x += vDirection.x;
-            m_vUnk20.y += vDirection.y;
-            m_vUnk20.z += vDirection.z;
+            m_vUnk20 += vDirection;
         }
-        m_vUnk20.w += a_fDeltaTime * 9.8f;
+        m_vUnk20.y += a_fDeltaTime * 9.8f;
 
         TVector4 vStart(m_vUnk60);
         AProjectile::Unk03(a_fDeltaTime);
 
         m_fUnk54 = 2.0f * m_vUnk20.Magnitude() * a_fDeltaTime + m_fUnk54;
-        if (m_fUnk54 >= lbl_801984D0)
+        if (!(lbl_801984D0 > m_fUnk54))
             m_fUnk54 -= lbl_801984D0;
 
-        TFLOAT fSin, fCos;
-        TMath::SinCos(m_fUnk54, fSin, fCos);
-        TVector4 vDirection(m_vUnk20.x, m_vUnk20.y, m_vUnk20.z, 0.0f);
-        vDirection.z = 1.0f;
+        TVector4 vRot;
+        TMath::SinCos(m_fUnk54, vRot.x, vRot.z);
+        TVector4 vDirection(m_vUnk20);
+        vRot.y = 0.0f;
+        vRot.w = 1.0f;
         vDirection.Normalise();
-        TVector4 vNegY(TVector4::VEC_NEGY);
-        if (TMath::Abs(vDirection.Unk7F299154(vNegY)) >= 0.9f)
-            vNegY = TVector4::VEC_POSZ;
-
+        vDirection.w = 1.0f;
         TMatrix44 oMatrix;
-        oMatrix.Unk7F2933F8(vDirection, vNegY);
-        TVector4 vTransformed;
-        TMatrix44::TransformVector(vTransformed, oMatrix, vDirection);
-        TVector4 vScaled;
-        vScaled.Multiply(vTransformed, 0.2f);
-        m_vUnk60 = m_vUnk10 + vScaled;
+        oMatrix.GetTranslation() = TVector4::VEC_ZERO;
+        const TVector4 &rNegY = TVector4::VEC_NEGY;
+        if (!(TMath::Abs(vDirection.Unk7F299154(rNegY)) <= 0.9f))
+            oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_POSZ);
+        else
+            oMatrix.Unk7F2933F8(vDirection, rNegY);
+        oMatrix.TransformVector(vRot);
+        m_vUnk60 = m_vUnk10 + vRot * 0.2f;
 
         if (m_pUnk44) {
             m_pUnk44->m_vUnk10 = m_vUnk60;
         }
         if (m_pUnk4C) {
             m_pUnk4C->m_vPosition = m_vUnk60;
-            m_pUnk4C->m_vDirection = vDirection;
+            m_pUnk4C->SetDirection(vDirection);
         }
         if (m_pUnk50) {
             m_pUnk50->m_vPosition = m_vUnk60;
         }
 
         m_oUnk88.Unk7F1E18F0();
-        if (m_vUnk20.w >= 1.0f || (m_iUnkB4 != 0 &&
-            (m_vUnkC0.z - m_vUnk10.z) * (m_vUnkC0.z - m_vUnk10.z) +
-            (m_vUnkC0.x - m_vUnk10.x) * (m_vUnkC0.x - m_vUnk10.x) <= 1.0f)) {
+        if (m_vUnk20.y >= 1.0f || (m_iUnkB4 != 0 &&
+            !(TVector4::DistanceSqXZ(m_vUnkC0, m_vUnk10) > 1.0f))) {
             Unk7F1802D0();
             return;
         }
 
-        TVector4 vDelta = m_vUnk60 - vStart;
-        TFLOAT fDistance = vDelta.Magnitude();
-        vDelta.Multiply(1.0f / fDistance);
-
-        TUnk7F0649HitArray oHits;
-        oHits.m_pUnk0 = TNULL;
-        for (TINT i = 0; i < 256; ++i) {
-            oHits.m_aNodes[i].m_iUnk0 = 0;
-            oHits.m_aNodes[i].m_oHit.m_iUnk4 = -1;
-            oHits.m_aNodes[i].m_oHit.m_iUnk8 = -1;
-            oHits.m_aNodes[i].m_oHit.m_fUnkC = -1.0f;
-            oHits.m_aNodes[i].m_oHit.m_iUnk10 = 0;
-        }
+        vDirection = m_vUnk60;
+        vDirection -= vStart;
+        TFLOAT fDistance = vDirection.Magnitude();
+        vDirection.Multiply(1.0f / fDistance);
 
         TUnk7F1808E0 oCallback;
         oCallback.m_pOwner = this;
+        TUnk7F063540Hits oHits;
         if (TUnk801958E8::ms_pSingleton->Unk7F063540(
-                vStart, vDelta, fDistance, &oHits, (void *)m_pUnk40->m_iUnk20,
+                vStart, vDirection, fDistance, &oHits, (void *)m_pUnk40->m_iUnk20,
                 &oCallback, 0x20, 0xC1, lbl_80198068) != 0) {
             Unk7F1802D0();
         }
@@ -268,7 +258,7 @@ TFLOAT AProjectileFlare::Unk08()
     return 1.5625f;
 }
 
-TBOOL TUnk7F1808E0::Unk5(TUnk7F068444 *a_pHit)
+inline TBOOL TUnk7F1808E0::Unk5(TUnk7F068444 *a_pHit)
 {
     TClass *pTriggerClass = &APropTrigger::ms_oClass;
     if (a_pHit->m_pUnk34->GetClass()->IsA(pTriggerClass)) {
@@ -279,4 +269,7 @@ TBOOL TUnk7F1808E0::Unk5(TUnk7F068444 *a_pHit)
     return TFALSE;
 }
 
-TUnk7F1808E0::~TUnk7F1808E0() {}
+
+// Stand-in for a stripped function: its -1.0f sits after Unk08's constant,
+// before the vtables.
+static TSTRIPPED void AProjectileFlare_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }
