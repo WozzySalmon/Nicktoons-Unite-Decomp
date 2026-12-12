@@ -791,6 +791,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   local value read before the store (`if (p) ...`). Toshi's `TPString8`
   copy constructor is written that way (ANickToonsWorldState, ASoundBank::
   LoadBank).
+- **Saved registers holding local addresses in a different order, nothing
+  else wrong:** a test of a parameter written through an inline function
+  (`static inline TBOOL IsSecondIndex(TINT i) { return i == 1; }`, used in
+  both `if`s) gives the inline's argument its own pseudo-register, which
+  changes the allocation priorities: TUnk7F203F38::Unk7F204564 went from 9
+  differing instructions (three swapped `addi rN,r1,X` registers) to a
+  match. A local copy (`TINT iMode = a_iUnk;`) or a `TBOOL` local does not
+  do it. The permuter found this one (`inline_fn`).
 - **A compare whose result nothing reads (`fcmpu cr0,f1,f0` then `b`):**
   the source has an `if` whose body only stores to a variable that is dead
   by then (`if (dist < 6.0f) fAngle = 0.0f;` after the last read of
