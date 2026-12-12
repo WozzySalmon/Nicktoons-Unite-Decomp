@@ -106,11 +106,10 @@ TBOOL AKeyFrameLibraryManager::UnrefLibrary(const TCHAR *a_szName)
 void AKeyFrameLibraryManager::UnloadLibrary(LibraryMap::Node *&a_rpNode)
 {
     TMutexLock oLock(&m_oMutex);
-    LibraryMap::Node *pEnd = m_oLibraries.End().GetNode();
-    if (a_rpNode != pEnd) {
-        GetLibraryManager()->UnloadLibrary(a_rpNode->m_Value.m_Second);
-        m_oLibraries.Remove(LibraryMap::Iterator(a_rpNode));
-    }
+    if (a_rpNode == m_oLibraries.End().GetNode())
+        return;
+    GetLibraryManager()->UnloadLibrary(a_rpNode->m_Value.m_Second);
+    m_oLibraries.Remove(LibraryMap::Iterator(a_rpNode));
 }
 
 TBOOL AKeyFrameLibraryManager::LoadLibrary(const TCHAR *a_szName, TTRB *a_pTRB)
