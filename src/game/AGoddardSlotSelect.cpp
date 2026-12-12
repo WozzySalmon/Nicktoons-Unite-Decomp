@@ -32,17 +32,19 @@ AGoddardSlotSelect::AGoddardSlotSelect()
     m_pInputMap = pMap;
 
     TFLOAT fWidth, fHeight;
-    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    const TFLOAT fScale = 1.0f;
+    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    pRoot->GetDimensions(fWidth, fHeight);
 
     TUnkGUIElement *pElement = new TUnkGUIElement();
     m_pElement14C = pElement;
     pElement->m_iUnk2C = 4;
     pElement->m_iUnk30 = 4;
-    pElement->SetDimensions(fWidth, fHeight);
-    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildHead(m_pElement14C);
+    m_pElement14C->SetDimensions(fWidth, fHeight);
+    pRoot->AddChildHead(m_pElement14C);
 
-    m_pMenu148 = new TUnk7F20EFA4(3, pElement, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
-    m_pMenu148->Unk7F20F5D0(0.9f, 1.0f);
+    m_pMenu148 = new TUnk7F20EFA4(3, m_pElement14C, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
+    m_pMenu148->Unk7F20F5D0(0.9f, fScale);
 }
 
 AGoddardSlotSelect::~AGoddardSlotSelect()
