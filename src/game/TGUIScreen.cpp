@@ -519,11 +519,9 @@ void TGUIScreen::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
         (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
         Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&Unk7F267EB4,
                     (void *)&Unk7F267EE8);
-        TGUIWidget *aEvent[2];
-        aEvent[0] = m_pWidgetUnderPointer;
-        aEvent[1] = a_pWidget;
+        TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, a_pWidget);
         m_pWidgetUnderPointer = a_pWidget->m_pParent;
-        m_oRolloverEmitter.Throw((void *)aEvent);
+        m_oRolloverEmitter.Throw((void *)&oEvent);
     }
     TGUIWidget::NotifyDescendantRemoval(a_pWidget);
 }
@@ -533,14 +531,12 @@ void TGUIScreen::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pO
     if (m_pWidgetUnderPointer &&
         (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
         TINT iX, iY;
-        TGUIWidget *aEvent[2];
         TGUIWidget *pWidget = Unk7F2746FC(m_iPointerX, m_iPointerY, &iX, &iY, 5, 5);
         if (!pWidget)
             pWidget = this;
-        aEvent[0] = m_pWidgetUnderPointer;
-        aEvent[1] = pWidget;
+        TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, pWidget);
         m_pWidgetUnderPointer = pWidget;
-        m_oRolloverEmitter.Throw((void *)aEvent);
+        m_oRolloverEmitter.Throw((void *)&oEvent);
         Unk7F274908(a_pOldParent, m_pWidgetUnderPointer, (void *)&Unk7F267EB4,
                     (void *)&Unk7F267EE8);
     }

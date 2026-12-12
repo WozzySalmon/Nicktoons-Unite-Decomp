@@ -15,6 +15,26 @@ class TGUIDisplayContext;
 class TGUIAudioContext;
 class TGUITextureSection;
 
+// Thrown by the rollover emitter of a screen when the widget under the
+// pointer changes (OpenBarnyard's TGUIEvents.h). The user-declared copy
+// constructor gives the event its stack slot where it is declared, below
+// the address-taken locals (TGUIScreen::NotifyDescendantRemoved), and the
+// constructor stores the new widget through the event's address.
+struct TGUIRolloverEvent {
+    TGUIRolloverEvent(TGUIWidget *a_pOldWidget, TGUIWidget *a_pNewWidget)
+    {
+        pOldWidget = a_pOldWidget;
+        pNewWidget = a_pNewWidget;
+    }
+    TGUIRolloverEvent(const TGUIRolloverEvent &a_rOther)
+        : pOldWidget(a_rOther.pOldWidget), pNewWidget(a_rOther.pNewWidget)
+    {
+    }
+
+    TGUIWidget *pOldWidget; // 0x0
+    TGUIWidget *pNewWidget; // 0x4
+};
+
 // The root widget of a GUI, as in OpenBarnyard's Toshi/TGUI/TGUIScreen.h:
 // it paints the widgets, keeps the focused widget (and the focus grabs),
 // moves the focus with the navigation actions and dispatches the input
