@@ -807,14 +807,16 @@ void AParticleEmitter::Unk7F233FCC()
         if (pMatrix == TNULL)
             continue;
 
-        TVector4 vDirection = it->m_vUnk20;
+        TVector4 vDirection;
+        vDirection = it->m_vUnk20;
         vDirection.Normalise();
         TVector4 vToCamera;
         vToCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation() - it->m_vUnk10;
         vToCamera.Normalise();
 
         if (!(TMath::Abs(vDirection.Unk7F299154(vToCamera)) <= 0.99f)) {
-            TVector4 vRight = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_RIGHT);
+            TVector4 vRight;
+            vRight = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_RIGHT);
             vRight.w = 1.0f;
             pMatrix->Unk7F2933F8(vToCamera, vRight);
         } else {

@@ -452,8 +452,10 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
     // Gather the collision objects around the whole walk.
     s_pCollisionCache->Unk7F062AB0();
     {
-        TVector4 vExtents = vGoal - vPosition;
-        TVector4 vCentre = vPosition + vExtents * 0.5f;
+        TVector4 vExtents;
+        vExtents = vGoal - vPosition;
+        TVector4 vCentre;
+        vCentre = vPosition + vExtents * 0.5f;
         vExtents.Abs4();
         vExtents.Multiply(0.5f);
         const TVector4 *pBBox = static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640();
@@ -490,11 +492,13 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
     vGoal.y = vPosition.y;
 
     for (TINT i = 0; i < iSteps; i++) {
-        TVector4 vDirection = vGoal - vPosition;
+        TVector4 vDirection;
+        vDirection = vGoal - vPosition;
         TFLOAT fLength = vDirection.Magnitude();
         TFLOAT fStep = TMath::Min(a_fUnk, fLength);
         vDirection.NormaliseXZ();
-        TVector4 vNext = vPosition + vDirection * fStep;
+        TVector4 vNext;
+        vNext = vPosition + vDirection * fStep;
         if (TestGroundStep(vPosition, vDirection, vNext, fStep, a_fStepHeight, uiStepFlags, s_pCollisionCache) != 1) {
             a_rvGoal = vPosition;
             a_rvGoal.y += static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->y;

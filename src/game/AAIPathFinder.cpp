@@ -188,7 +188,8 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
     if (pEntity->m_oUnk84.IsSet(0)) {
         TVector4 vDelta(a_rvGoal.x - a_rvStart.x, a_rvGoal.y - a_rvStart.y,
                         a_rvGoal.z - a_rvStart.z, a_rvGoal.w);
-        TVector4 vMagnitude = vDelta;
+        TVector4 vMagnitude;
+        vMagnitude = vDelta;
         TFLOAT fDistance = vMagnitude.Magnitude();
         TVector4 vApex;
         if (Unk7F1BFBC0(a_rvStart, a_rvGoal, vApex, fDistance, a_eMoveKind)) {
@@ -342,7 +343,8 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
     // Built from the bounding box and never read (a stripped debug use).
     TVector4 vOffset(0.0f, -((ANTCharEntity *)m_pUnk0C)->Unk7F084640()->y, 0.0f, 1.0f);
     TINT iNumNodes = a_rCache.m_iFilledSize;
-    TVector4 vGoal = a_rvPosition;
+    TVector4 vGoal;
+    vGoal = a_rvPosition;
     TVector4 vStart = a_rvPosition;
     TBOOL bJump = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(2);
     TBOOL bGround = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(4);
@@ -438,7 +440,8 @@ TBOOL AAIPathFinder::Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rv
         if (IsBlocked(iResult))
             continue;
         if (iResult == 5) {
-            TVector4 vGoal = a_rvGoal;
+            TVector4 vGoal;
+            vGoal = a_rvGoal;
             iResult = pProbe->CheckGroundMove(a_rvOutApex, vGoal, 2);
             if (IsBlocked(iResult))
                 continue;

@@ -38,7 +38,8 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     TMatrix44 oMatrix;
     m_pUnk04->Unk7F05C25C(m_iUnk2E0, oMatrix);
-    TVector4 oPos = *(const TVector4 *)&oMatrix.m_f41;
+    TVector4 oPos;
+    oPos = *(const TVector4 *)&oMatrix.m_f41;
     TUnk7F1DDAA8 *pEffects = m_aUnk10;
     TBOOL bActive = pEffects[0].m_iUnk6C != 0;
     pEffects[0].Unk7F1DE254(oPos, a_fDeltaTime);
@@ -90,10 +91,12 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 }
                 if (pBest != TNULL) {
                     m_iUnk2E4++;
-                    TVector4 oBestPos = pBest->m_vTranslation;
+                    TVector4 oBestPos;
+                    oBestPos = pBest->m_vTranslation;
                     pRadius = pBest->Unk7F084640();
                     oBestPos.y -= pRadius->y;
-                    TVector4 oDiff = oBestPos - oBase;
+                    TVector4 oDiff;
+                    oDiff = oBestPos - oBase;
                     if (!(oDiff.Magnitude() <= 0.0f)) {
                         pEffects[m_iUnk2E4].Unk7F1DDF50(oBase, pBest);
                         void *pArg = TNULL;

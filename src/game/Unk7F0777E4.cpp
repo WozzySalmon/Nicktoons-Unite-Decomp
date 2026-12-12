@@ -297,7 +297,8 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
         if (pHit == TNULL)
             return TTRUE;
         if (oFilter.m_oNormals.GetCount() > 0) {
-            TVector4 vMoveDir = a_rvMove;
+            TVector4 vMoveDir;
+            vMoveDir = a_rvMove;
             TBOOL bAllUp = TTRUE;
             vMoveDir.Normalise();
             for (TINT j = 0; j < oFilter.m_oNormals.GetCount(); j++) {

@@ -129,7 +129,8 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                         TFLOAT fMaxTilt = s_fMaxTilt;
                         TFLOAT fNegTilt = -fMaxTilt;
                         TVector4 vOffset = TVector4::VEC_POSY * fDistance2;
-                        TVector4 vGround = vPosition + vOffset;
+                        TVector4 vGround;
+                        vGround = vPosition + vOffset;
                         vGround.y += -0.02f;
                         m_pParticle->m_vUnk10 = vGround;
                         TUnk7F0649Hit *pHitData = &((TUnk7F0649Node *)oCur.m_pUnk4)[oCur.m_iUnk0].m_oHit;

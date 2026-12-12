@@ -68,7 +68,8 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     m_fUnk94 = vPosition.y;
     a_pParticle->m_vUnk10 = vPosition;
 
-    TVector4 vNormal = TVector4::VEC_NEGY;
+    TVector4 vNormal;
+    vNormal = TVector4::VEC_NEGY;
     TUnk7F063540Hits oHits;
     TFLOAT fDistance = 3.0f;
     TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
@@ -98,7 +99,8 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     m_iUnk80 = m_pParticle->m_uiColour;
     vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
     TMatrix44 oMatrix;
-    TVector4 vUp = vPosition;
+    TVector4 vUp;
+    vUp = vPosition;
     if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_NEGY)) <= 0.9f)
         oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
     else

@@ -164,7 +164,8 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         m_pAnimD0->PlayAnimation(lbl_80196E78);
     if (m_iUnk17C == 0 && Unk7F0776EC(a_pUnk)) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(Unk7F076FD0(a_pUnk));
-        TVector4 vecDir = pPlayer->m_vTranslation - m_vTranslation;
+        TVector4 vecDir;
+        vecDir = pPlayer->m_vTranslation - m_vTranslation;
         vecDir.Normalise();
         for (TINT i = 0; i < m_iUnk178; i++) {
             TINT iType = Unk7F16C240(Unk7F16C368(m_strUnk174.GetString8().m_pBuffer));

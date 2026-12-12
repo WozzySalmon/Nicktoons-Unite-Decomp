@@ -892,7 +892,8 @@ void AAINetworkCreationState::UpdateHover()
         m_pHoverLink = pLink;
     } else if (bOnNode) {
         m_pHoverNode = pNode;
-        TVector4 vNode = pNode->m_vPosition;
+        TVector4 vNode;
+        vNode = pNode->m_vPosition;
     }
 }
 

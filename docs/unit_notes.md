@@ -21651,3 +21651,12 @@ Not fixed:
   51 -> 5 short, AModelInstance fn_7F05C418 16 -> 0, AProjectileAirBlast
   Unk03 24 -> 8, AWeaponAirBlaster Unk7F18C500 22 -> 5, TUnk7F2204E4 Unk14
   25 -> 4). The `Add`/`Substract` forms (one and two arguments) kept nothing.
+
+### TVector4 copy-init vs declare-then-assign sweep (closer only)
+
+- `tools/trysub.py` tried `TVector4 v = x;` <-> `TVector4 v; v = x;` at
+  every place in units with differing functions; a file kept its changes
+  only if its total differing instructions did not go up. 20 files kept
+  (biggest: AAIMoveProbe fn_7F1BADFC count off 31 -> 2, AGoddardISD,
+  APopper, AWeaponShrinkGun 14 -> 2, Unk7F1E3E68 535 -> 400 differing);
+  no new matches.

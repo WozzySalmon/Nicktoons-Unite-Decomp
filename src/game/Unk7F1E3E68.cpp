@@ -222,8 +222,10 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
         AShield *pShield = pPlayer->Unk7F0A5660();
         if (pShield->Unk7F1ED4DC()) {
             if (!pShield->Unk7F1ED4D4()) {
-                TVector4 vShield = pShield->m_vTranslation;
-                TVector4 vDirection = m_vUnk40;
+                TVector4 vShield;
+                vShield = pShield->m_vTranslation;
+                TVector4 vDirection;
+                vDirection = m_vUnk40;
                 vDirection.x -= vShield.x;
                 vDirection.y -= vShield.y;
                 vDirection.z -= vShield.z;

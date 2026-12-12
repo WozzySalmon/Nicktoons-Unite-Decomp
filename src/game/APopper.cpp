@@ -283,7 +283,8 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_aUnk408[0], mGun);
         }
-        TVector4 vStart = mGun.GetTranslation();
+        TVector4 vStart;
+        vStart = mGun.GetTranslation();
         ANTWorldEntity *pTarget = pChar->m_iUnk2B4 == 0
             ? (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338()
             : reinterpret_cast<APlayerEntity *>(pChar->m_pUnk2B8)->Unk7F0A0CE8(5, 0);
@@ -313,7 +314,8 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             TVector4 vVelocity;
             TVector4 vTarget;
             pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aUnk408[i], mGun);
-            TVector4 vStart = mGun.GetTranslation();
+            TVector4 vStart;
+            vStart = mGun.GetTranslation();
             vVelocity = vStart - GetTranslation();
             vVelocity.NormaliseXZ();
             m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);

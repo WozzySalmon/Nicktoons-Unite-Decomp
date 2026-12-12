@@ -247,17 +247,20 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->Unk7F05C25C(m_iBone408, oBoneMatrix);
     }
-    TVector4 vStart = oBoneMatrix.GetTranslation();
+    TVector4 vStart;
+    vStart = oBoneMatrix.GetTranslation();
     TVector4 vTarget;
     AModelInstance *pTargetModel = (AModelInstance *)m_oComponents.m_pBehaviour->Unk7F1B9338();
     if (pTargetModel == TNULL) {
-        TVector4 vDirection = Unk7F084050();
+        TVector4 vDirection;
+        vDirection = Unk7F084050();
         vDirection = vDirection * 3.0f;
         vTarget = m_vTranslation + vDirection;
     } else {
         vTarget = pTargetModel->m_vUnk60;
     }
-    TVector4 vDelta = vTarget - vStart;
+    TVector4 vDelta;
+    vDelta = vTarget - vStart;
     vDelta.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[1] * -0.5f);
     vDelta.NormaliseXZ();
     m_oComponents.m_pMotor->Unk25(vDelta);
@@ -271,12 +274,14 @@ void AGoddardISD::Unk7F0E966C()
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->Unk7F05C25C(m_iBone408, oBoneMatrix);
     }
-    TVector4 vStart = oBoneMatrix.GetTranslation();
+    TVector4 vStart;
+    vStart = oBoneMatrix.GetTranslation();
     ANTCharEntity *pEntity = this;
     TINT iState = pEntity->Unk7F084614();
     TVector4 vTarget;
     if (pTargetModel == TNULL) {
-        TVector4 vDirection = Unk7F084050();
+        TVector4 vDirection;
+        vDirection = Unk7F084050();
         vDirection = vDirection * 3.0f;
         vTarget = m_vTranslation + vDirection;
     } else {
@@ -287,7 +292,8 @@ void AGoddardISD::Unk7F0E966C()
         if (pHit && pHit->m_iUnk3C == 0)
             vTarget.y += fDistance;
     }
-    TVector4 vDelta = vTarget - vStart;
+    TVector4 vDelta;
+    vDelta = vTarget - vStart;
     m_vUnk420 = vDelta;
     m_vUnk420.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[1] * -0.5f);
     m_oUnk430.Unk7F1DCDE4(&vStart, &m_vUnk420);
@@ -386,7 +392,8 @@ void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     } else {
         TUnk80195D48::ms_pSingleton->Unk7F1D9870(pEntity);
     }
-    TVector4 vFacing = pEntity->Unk7F084050();
+    TVector4 vFacing;
+    vFacing = pEntity->Unk7F084050();
     vDirection.NormaliseXZ();
     vFacing.NormaliseXZ();
     TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);

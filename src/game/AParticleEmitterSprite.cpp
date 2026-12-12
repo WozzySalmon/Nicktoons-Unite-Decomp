@@ -207,7 +207,8 @@ TINT AParticleEmitterSprite::Unk10(AParticle *a_pParticle, void *a_pUnused, TVec
         a_rCorner0 = vPosition;
 
         TVector4 vRow1 = oMatrix.AsBasisVector4(BASISVECTOR_UP);
-        TVector4 vRow2 = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+        TVector4 vRow2;
+        vRow2 = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         oMatrix.AsBasisVector4(BASISVECTOR_UP) = vRow2;
         oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = vRow1;
         TVector4 &rRow0 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);

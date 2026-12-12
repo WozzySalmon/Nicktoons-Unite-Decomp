@@ -211,7 +211,8 @@ void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
     TBOOL bVisible = TTRUE;
     TUnk7F2A7624 *pTransform = pModel->m_pUnk04;
     TUnk7F2A7624 *pBounds = pTransform->m_pUnk04->m_pUnk00;
-    TVector4 vSphere = pBounds->m_Matrix.AsBasisVector4(BASISVECTOR_UP);
+    TVector4 vSphere;
+    vSphere = pBounds->m_Matrix.AsBasisVector4(BASISVECTOR_UP);
     TFLOAT fZ = vSphere.z;
     vSphere.z = vSphere.y;
     vSphere.y = -fZ;

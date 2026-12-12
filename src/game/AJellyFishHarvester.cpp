@@ -282,7 +282,8 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         pEntity->m_pUnk20->m_iUnk38 = 0;
         pEntity->m_iUnk24 = 0;
         if (!(m_afUnk498[i] >= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk34)) {
-            TVector4 vPos = pEntity->m_vTranslation;
+            TVector4 vPos;
+            vPos = pEntity->m_vTranslation;
             pEntity->Unk7F084118(vPos + (vNozzle - vPos) * (m_afUnk498[i] / TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk34));
         } else {
             pEntity->Unk7F084118(vNozzle);
@@ -441,7 +442,8 @@ void AJellyFishHarvester::Unk7F0E4AA8()
         vTarget = TVector4::VEC_POSX;
         vDelta = TVector4::VEC_POSX;
     }
-    TVector4 vPos = m_vTranslation;
+    TVector4 vPos;
+    vPos = m_vTranslation;
     if (Unk7F0C0840() == 0) {
         m_pBottom->Unk7F084118(vPos);
         m_pBottom->Unk7F085164(vFacing);
@@ -552,7 +554,8 @@ void AJellyFishHarvester::Unk7F0E5774()
     TMatrix44 oMatrix;
     m_pModel554->Unk7F05C25C(m_iUnk42C, oMatrix);
     TVector4 vShot;
-    TVector4 vStart = oMatrix.GetTranslation();
+    TVector4 vStart;
+    vStart = oMatrix.GetTranslation();
     TVector4 vFacing;
     vFacing = Unk7F084050();
     vFacing.w = 1.0f;
@@ -745,9 +748,11 @@ void AJellyFishHarvester::Unk7F07C2F0(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x47: {
         AJellyFishHarvesterBehaviour *pBehaviour = (AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour;
-        TVector4 v = pBehaviour->Unk7F0E7C08() - GetTranslation();
+        TVector4 v;
+        v = pBehaviour->Unk7F0E7C08() - GetTranslation();
         v.NormaliseXZ();
-        TVector4 vFacing = Unk7F084050();
+        TVector4 vFacing;
+        vFacing = Unk7F084050();
         vFacing.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(v);
         v.CrossProduct(v, vFacing);
