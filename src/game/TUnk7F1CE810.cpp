@@ -1,6 +1,5 @@
 // Unit 0x7F1CE810-0x7F1CEA3C: the start-up screen TUnk7F1CE810.
 #include <new>
-#include "toshi/TRenderName.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TInputGCDeviceController.h"
 #include "toshi/TPString8.h"
