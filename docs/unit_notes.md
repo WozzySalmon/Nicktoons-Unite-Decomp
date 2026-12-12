@@ -21569,3 +21569,7 @@ Not fixed:
   overload, added to TRenderContext.h), and an empty destructor on the local
   TUnk7F03534C declaration so the 8-byte walker is a stack object (see
   prodg_notes, "An 8-byte local object passed by address").
+- Follow-up: `AModelInstance` `fn_7F05BDBC`/`fn_7F05C25C` and
+  `TUnk7F059C10::Unk7F059C54` match with the one-argument
+  `TMatrix44::Multiply(const TMatrix44 &)` (inline in TMatrix44.h) instead
+  of a named copy and the two-argument call.

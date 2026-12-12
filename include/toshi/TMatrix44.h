@@ -75,6 +75,13 @@ public:
     void Unk7F292CC4(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2);
     // this = a_rcLeft * a_rcRight.
     void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight);
+    // this = this * a_rcRight (OpenBarnyard's, out of line there; inline
+    // here: AModelInstance and TUnk7F059C10 copy the matrix inline).
+    void Multiply(const TMatrix44 &a_rcRight)
+    {
+        TMatrix44 matCopy = *this;
+        Multiply(matCopy, a_rcRight);
+    }
     // OpenBarnyard's and OpenToshi's operator*: a matrix product by value.
     TMatrix44 operator*(const TMatrix44 &a_rcRight) const
     {

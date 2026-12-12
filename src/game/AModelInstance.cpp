@@ -215,8 +215,7 @@ void AModelInstance::Unk7F05BDBC(TMatrix44 &a_rMatrix)
 {
     ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
     TVector4 vTranslation = a_rMatrix.GetTranslation();
-    TMatrix44 mCopy = a_rMatrix;
-    a_rMatrix.Multiply(mCopy, lbl_8010DB30);
+    a_rMatrix.Multiply(lbl_8010DB30);
     a_rMatrix.GetTranslation() = vTranslation;
 }
 
@@ -322,8 +321,7 @@ void AModelInstance::Unk7F05C25C(TINT a_iBone, TMatrix44 &a_rMatrix)
     ((TUnk7F2A40E0 *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
     mBone.GetTranslation().Multiply(m_vUnk20);
     ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
-    TMatrix44 mModel = a_rMatrix;
-    a_rMatrix.Multiply(mModel, mBone);
+    a_rMatrix.Multiply(mBone);
 }
 
 // Stand-ins for the constants of two functions stripped from the retail build.

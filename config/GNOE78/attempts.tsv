@@ -1748,3 +1748,6 @@ SweptAABBVsAABB__5TMathRC8TVector4N22N21RffP8TVector4	toshi/TMath		claude	2026-1
 fn_7F0206E8	game/AAnimatableObject	7F0206E8	claude	2026-12-12	closer	58->5 off with pointer-walk loop and the processing through a reference (TUnk7F022DFCList &rEvents = oEvents after Update, or a static inline helper): original keeps &oEvents in r27 for Size/Throw/dtor but not Update's arg; dtor still uses addi r3,r1,8 and the loop pointer copy is scheduled before the guard. Not committed (no match)
 fn_7F0210AC	game/AAnimatableObject	7F0210AC	claude	2026-12-12	nochange	same shape as fn_7F0206E8 (see its note)
 fn_7F0566D0	game/TUnk7F055728	7F0566D0	claude	2026-12-12	matched	empty dtor on the 8-byte local (no DImode address pseudo), member array at 0xC4, renderer local, SetAmbientColour(r,g,b)
+fn_7F05C25C	game/AModelInstance	7F05C25C	claude	2026-12-12	matched	a_rMatrix.Multiply(rhs): one-arg TMatrix44::Multiply inline (copy of this, then the two-arg one)
+fn_7F059C54	game/TUnk7F059C10	7F059C54	claude	2026-12-12	matched	a_rMatrix.Multiply(rhs): one-arg TMatrix44::Multiply inline (copy of this, then the two-arg one)
+fn_7F05BDBC	game/AModelInstance	7F05BDBC	claude	2026-12-12	matched	a_rMatrix.Multiply(rhs): one-arg TMatrix44::Multiply inline (copy of this, then the two-arg one)

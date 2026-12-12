@@ -105,8 +105,7 @@ void TUnk7F059C10::Unk7F059C54(TINT a_iBone, TMatrix44 &a_rOut)
     mBone.GetTranslation().Multiply(m_vUnk10);
     a_rOut.SetFromQuaternion(*(const TQuaternion *)m_pUnk4);
     a_rOut.GetTranslation() = m_pUnk8->m_vUnk00;
-    TMatrix44 mOwner = a_rOut;
-    a_rOut.Multiply(mOwner, mBone);
+    a_rOut.Multiply(mBone);
 }
 
 void TUnk7F059C10::Unk7F059D54(TFLOAT a_fValue)

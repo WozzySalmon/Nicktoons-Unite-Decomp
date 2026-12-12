@@ -2257,6 +2257,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `off(r1)` directly. Binding the local to a `const T &` (an `operator-=`
   or other inline taking a reference) has the same effect as the copy
   constructor; write those uses per component.
+- **A matrix copied to a local and passed to the next call: an inline
+  helper re-forms its address.** `TMatrix44 m = a_r; a_r.Multiply(m, b);`
+  keeps the block copy's start pointer for the call (`addi r9,r1,72` ...
+  `mr r4,r9`). The original's `addi r4,r1,0x48` again at the call comes from
+  the copy inside an inline member (Toshi's one-argument
+  `TMatrix44::Multiply(const TMatrix44 &)`: copy `*this`, then the
+  two-argument Multiply).
 - **An 8-byte local object passed by address to several calls: a
   destructor decides whether its address stays in a register.** A class of
   8 bytes or less with no user-declared destructor or copy constructor is a
