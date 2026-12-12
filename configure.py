@@ -255,6 +255,14 @@ cflags_game = [
 # static initialiser (toshi/TGlobalEmitter.cpp): -frepo gives a plain object.
 cflags_game_norepo = [flag for flag in cflags_game if flag != "-frepo"]
 
+# With -ffast-math, for the source files the original built with it (see
+# docs/compiler.md, "-ffast-math in some files"): their floating-point
+# branches are reversed outright (a loop's first test is the reverse of its
+# last one), which plain -O2 never does, and with the flag they match. The
+# other files don't use it: it breaks matching functions there (it also
+# reorders float arithmetic).
+cflags_game_fastmath = [*cflags_game, "-ffast-math"]
+
 # Metrowerks flags, for Nintendo's SDK (built by Nintendo with CodeWarrior).
 cflags_base = [
     "-nodefaults",
@@ -757,7 +765,7 @@ config.libs = [
             Object(NonMatching, "game/APropFleabossGenerator.cpp"),
             Object(NonMatching, "game/APropSeesaw.cpp"),
             Object(Matching, "game/TUnk7F1F69B8.cpp"),
-            Object(NonMatching, "game/TUnk7F1F6A24.cpp"),
+            Object(Matching, "game/TUnk7F1F6A24.cpp", cflags=cflags_game_fastmath),
             Object(NonMatching, "game/TUnk7F1F6C94.cpp"),
             Object(NonMatching, "game/TUnk7F1F6E64.cpp"),
             Object(NonMatching, "game/AWalkerShield.cpp"),
@@ -772,7 +780,7 @@ config.libs = [
             Object(NonMatching, "game/ASpriteShader.cpp"),
             Object(NonMatching, "game/APropPrism.cpp"),
             Object(Matching, "game/Unk7F16C7F8.cpp"),
-            Object(NonMatching, "game/Unk7F16D8D4.cpp"),
+            Object(NonMatching, "game/Unk7F16D8D4.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/AProjectileCrockerPowerDrain.cpp"),
             Object(NonMatching, "game/AZombieBase.cpp"),
             Object(NonMatching, "game/AProjectileCrockerSeekerMissile.cpp"),
@@ -826,7 +834,7 @@ config.libs = [
             Object(NonMatching, "game/AActor.cpp"),
             Object(NonMatching, "game/TGUIActionMap.cpp"),
             Object(Matching, "game/ADamageBarrier.cpp"),
-            Object(NonMatching, "game/Unk7F13ED24.cpp"),
+            Object(Matching, "game/Unk7F13ED24.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/APropDoor.cpp"),
             Object(NonMatching, "game/Unk7F135708.cpp"),
             Object(Matching, "game/AProjectileVladFastAttackMissile.cpp"),
@@ -905,7 +913,7 @@ config.libs = [
             Object(Matching, "game/Unk7F1D9EBC.cpp"),
             Object(Matching, "game/Unk7F1DA5E4.cpp"),
             Object(Matching, "game/Unk7F1DAB10.cpp"),
-            Object(NonMatching, "game/Unk7F1DB0E0.cpp"),
+            Object(Matching, "game/Unk7F1DB0E0.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/Unk7F1DB2C4.cpp"),
             Object(NonMatching, "game/Unk7F1DB3D8.cpp"),
             Object(NonMatching, "game/Unk7F1DC898.cpp"),

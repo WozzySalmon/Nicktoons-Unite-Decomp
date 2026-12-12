@@ -87,6 +87,40 @@ Still to test as functions get matched, based on the other ProDG GameCube decomp
   even though its preprocessor defines `__CHAR_UNSIGNED__`. So a header that tests
   `__CHAR_UNSIGNED__` gets the wrong answer.
 
+### `-ffast-math` in some files
+
+Some of the original's source files were built with `-ffast-math`, and the
+others without it. configure.py gives those units `cflags_game_fastmath`, and
+`tools/fncmp.py` adds the flag for them on its own.
+
+The evidence:
+
+- In GCC 2.95 a floating-point compare can only be reversed outright (`a < b`
+  into `a >= b`) under `-ffast-math`. Without it, jump optimisation inverts a
+  float branch by swapping its arms. That gives `bge`/`ble` (which also take
+  unordered values) or `cror` + `bns`. The original's game and Toshi code has
+  none of those after an `fcmpu`: all 2,149 `cror`s are followed by `bso`, and
+  the branches are `blt`, `bgt`, `beq` and `bne`. Most files get the same code
+  from source written with `!(a < b)`, so this alone does not say which files
+  used the flag.
+- A `while` loop on a float shows it: with `-ffast-math` its first test is the
+  outright reverse of its last one (top `cror eq,gt` + `bso`, bottom `blt`).
+  No source form gives that code without the flag.
+- Compiling every unit with `-ffast-math` (fncmp `--all -- -ffast-math`) breaks
+  59 functions that match today. The flag also reorders float arithmetic
+  (`(b - a) * k * r + a`), so most files did not use it. It made these units
+  match completely: `TUnk7F1F6A24`, `Unk7F13ED24`, `Unk7F1DB0E0` (all three
+  now linked). It also made 2 more functions of `Unk7F16D8D4` match.
+
+Rule: give a unit `cflags_game_fastmath` only when its functions match with
+it and the plain build does not, and none of its matching functions break.
+To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
+`-- -ffast-math`. Candidates from the same scan:
+
+- `TUnk7F1F6C94::Unk7F1F6ED4`: 18 to 5 differing instructions.
+- `Unk7F1E9014` (`game/Unk7F1E8EDC.cpp`): it has the loop shape described
+  above.
+
 ## Useful references
 
 - The Sims: Bustin' Out decomp (ProDG, C++):

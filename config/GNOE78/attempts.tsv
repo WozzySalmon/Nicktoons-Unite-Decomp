@@ -1643,3 +1643,8 @@ Unk7F204564__12TUnk7F203F38if	TUnk7F203F38	7F204564	claude	2026-12-11	matched	in
 fn_7F203F38	TUnk7F203F38	7F203F38	claude	2026-12-11	nochange	11 off: early member stores and the 255.0f load scheduled differently; init list, stmtswap: no change
 Unk7F1B713C__14ANTWorldEntityPC8TVector4	Unk7F1B6EEC	7F1B713C	claude	2026-12-11	matched	vDir = Unk7F082C48() - pos (temp then copy), fHit copy of the length, TVector4 &rDir taken after it for Divide and the call
 fn_7F1B6FD8	Unk7F1B6EEC	7F1B6FD8	claude	2026-12-11	nochange	31 off: original copies the difference into vDir through frame addresses and keeps &vDir only for Divide/the calls; 18 forms (subtract/ctor/-=, fHit copy, reference): no change
+Unk7F1E9014__12TUnk7F1E8F14f	Unk7F1E8EDC	7F1E9014	claude	2026-12-11	nochange	second loop is load_mems-shaped (fmr copies of 0.0 and the angle); while(!(m>=0)) gets the body and top test but bottom bns instead of blt; while(m<0) gets bottom but top bgelr; if+while, if+for, for(;;) forms: 9-14 off (same top/bottom problem as Unk7F1DB0E0::Update)
+Unk7F13F020__12TUnk7F13ED24P14ANTWorldEntityi	Unk7F13ED24	7F13F020	claude	2026-12-12	matched	the unit was built with -ffast-math (cflags_game_fastmath); committed source matches with it
+Update__12TUnk7F1DB0E0f	Unk7F1DB0E0	7F1DB18C	claude	2026-12-12	matched	matches with -ffast-math (the while loop's first test is the reverse of its last)
+Unk7F1F6ED4__12TUnk7F1F6A24f	TUnk7F1F6A24	7F1F6AEC	claude	2026-12-12	matched	matches with -ffast-math
+Unk7F16D8D4__FPfT0RC8TVector4N22	Unk7F16D8D4	7F16D8D4	claude	2026-12-12	matched	matches with -ffast-math (also Unk7F16DA10)

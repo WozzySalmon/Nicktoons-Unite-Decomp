@@ -39,7 +39,7 @@ public:
     // Adds a target holding a_pEntity (TFALSE for none).
     TBOOL Unk7F13EFD0(ANTWorldEntity *a_pEntity);
     // Sets the entity of the target at a_iIndex.
-    void Unk7F13F020(ANTWorldEntity *a_pEntity, TINT a_iIndex) __asm__("fn_7F13F020");
+    void Unk7F13F020(ANTWorldEntity *a_pEntity, TINT a_iIndex);
     // Forgets every target.
     void Unk7F13F060();
     // The entity of the first target (TNULL when there are none).

@@ -201,7 +201,9 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
 - **No codegen hacks:** never use `volatile` locals (non-MMIO), register pins
   (`register ... asm("rN")`), `noinline`, `#pragma optimize`, inline-asm
   barriers, or per-file/per-method compiler flag overrides to force a match.
-  Write clean, natural C++; if a function is still off by a few instructions,
+  The one exception is a flag the original build used for that file, with the
+  evidence in docs/compiler.md (`cflags_game_fastmath`, "-ffast-math in some
+  files"). Write clean, natural C++; if a function is still off by a few instructions,
   leave it `NonMatching` with a note instead of faking a match.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in `docs/prodg_notes.md`,

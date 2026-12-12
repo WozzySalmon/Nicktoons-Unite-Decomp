@@ -2051,6 +2051,7 @@ game/Unk7F13ED24.cpp:
 	.ctors      start:0x7F314CAC end:0x7F314CB0
 	.dtors      start:0x7F315590 end:0x7F315594
 	.rodata     start:0x8007A7B0 end:0x8007A848
+	.sbss       start:0x80197400 end:0x80197404
 
 game/APropDoor.cpp:
 	.vmtext     start:0x7F13F35C end:0x7F1401C0
