@@ -791,6 +791,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   local value read before the store (`if (p) ...`). Toshi's `TPString8`
   copy constructor is written that way (ANickToonsWorldState, ASoundBank::
   LoadBank).
+- **A compare whose result nothing reads (`fcmpu cr0,f1,f0` then `b`):**
+  the source has an `if` whose body only stores to a variable that is dead
+  by then (`if (dist < 6.0f) fAngle = 0.0f;` after the last read of
+  `fAngle`). Flow removes the store after the first jump pass, and the
+  later jump pass drops the now-empty branch but leaves the compare. An
+  empty `if`, `x = x;` or a store that is read later all give different code
+  (AWalker::Unk7F07C86C, 61 to 3 instructions off).
 - **A loop on a member keeps an invariant inside it (`load_mems`):** when the
   original copies a value into a fresh register before a loop (`fmr f13,f0`),
   stores it back after the loop, and recomputes an expression of other
