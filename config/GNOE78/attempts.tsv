@@ -1641,3 +1641,5 @@ Unk7F027054__12TUnk80195698	TUnk80195698	7F027054	claude	2026-12-11	nochange	inn
 string_needs_quotes__C15PPropertyWriterPCci	PPropertyWriter	7F28D19C	claude	2026-12-11	nochange	original keeps a_iLength == -1 in cr3 across the two String8Compare calls (one compare); ours compares again. Nested if, bool local, length-first branch, OpenBarnyard's iLength copy: no change
 Unk7F204564__12TUnk7F203F38if	TUnk7F203F38	7F204564	claude	2026-12-11	matched	index test through an inline predicate (permuter hint: the argument copy fixes the saved-register assignment)
 fn_7F203F38	TUnk7F203F38	7F203F38	claude	2026-12-11	nochange	11 off: early member stores and the 255.0f load scheduled differently; init list, stmtswap: no change
+Unk7F1B713C__14ANTWorldEntityPC8TVector4	Unk7F1B6EEC	7F1B713C	claude	2026-12-11	matched	vDir = Unk7F082C48() - pos (temp then copy), fHit copy of the length, TVector4 &rDir taken after it for Divide and the call
+fn_7F1B6FD8	Unk7F1B6EEC	7F1B6FD8	claude	2026-12-11	nochange	31 off: original copies the difference into vDir through frame addresses and keeps &vDir only for Divide/the calls; 18 forms (subtract/ctor/-=, fHit copy, reference): no change

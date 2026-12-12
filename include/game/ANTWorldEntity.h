@@ -237,8 +237,8 @@ public:
     // or z, whichever faces the camera less.
     virtual TVector4 Unk7F083B04(); // slot 71
 
-    // Collision proximity test (fn_7F1B713C) on this entity's position.
-    TBOOL Unk7F1B713C(const TVector4 *a_pPosition) __asm__("fn_7F1B713C");
+    // Collision proximity test on this entity's position.
+    TBOOL Unk7F1B713C(const TVector4 *a_pPosition);
     const TVector4 &GetTranslation() const TSTRIPPED;
     // The word at 0x24, which the sweep and box tests take as their mask.
     TINT GetUnk24() const TSTRIPPED;

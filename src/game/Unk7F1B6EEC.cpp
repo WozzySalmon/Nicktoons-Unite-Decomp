@@ -66,13 +66,17 @@ TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWor
     return TFALSE;
 }
 
+// The hit distance is a copy of the length (the original's fmr before the
+// store), and the reference taken after it puts the vector's address in the
+// original's saved register.
 TBOOL ANTWorldEntity::Unk7F1B713C(const TVector4 *a_pPosition)
 {
-    TVector4 vTarget = Unk7F082C48();
-    TVector4 vDir = vTarget - *a_pPosition;
+    TVector4 vDir = Unk7F082C48() - *a_pPosition;
     TFLOAT fDistance = vDir.Magnitude();
-    vDir.Divide(fDistance);
-    return TUnk801958E8::ms_pSingleton->Unk7F063D0C(*a_pPosition, vDir, fDistance, m_pUnk20, TNULL, 0, -0xB1, 0x27) ==
+    TFLOAT fHit = fDistance;
+    TVector4 &rDir = vDir;
+    rDir.Divide(fDistance);
+    return TUnk801958E8::ms_pSingleton->Unk7F063D0C(*a_pPosition, rDir, fHit, m_pUnk20, TNULL, 0, -0xB1, 0x27) ==
            TNULL;
 }
 
