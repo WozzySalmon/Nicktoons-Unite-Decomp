@@ -1658,3 +1658,4 @@ Unk7F032BCC__18AGUIDisplayContextPC18TGUITextureSectionRC10TGUIColouriiiiii	game
 fn_7F07BFF8	game/ANTCharEntity	7F07BFF8	claude	2026-12-12	matched	callee ANTWorldEntity::Unk7F082520 takes the frame time before the TFLOAT & (call set-up order)
 fn_7F1DB3D8	game/Unk7F1DB3D8	7F1DB3D8	claude	2026-12-12	matched	TUnk7F1DB0E0 ctor takes the name first (call set-up order); scale vector passed as a temporary
 Unk7F1AAA8C__FR8TVector4iffi	game/Unk7F1AA84C	7F1AAA8C	claude	2026-12-12	matched	parameter order (TVector4 &, TINT, TFLOAT, TFLOAT, TINT): prologue copies follow parameter order
+Unk7F0A76E4__4ABobi	game/ABob	7F08D2C4	claude	2026-12-12	matched	const TFLOAT fDistance = 0.15f declared before the direction call (lis kept in r30 across calls)

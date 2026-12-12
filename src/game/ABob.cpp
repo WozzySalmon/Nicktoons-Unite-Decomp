@@ -668,9 +668,9 @@ void ABob::Unk7F0A76E4(TINT a_iUnk)
                 break;
             }
 
+            const TFLOAT fDistance = 0.15f;
             TVector4 vDirection = Unk7F0A58D0(this, m_vTranslation);
             vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk40);
-            TFLOAT fDistance = 0.15f;
             TVector4 vTarget = Unk7F0847A8() + vDirection * fDistance;
             if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, Unk7F084634(), 2, 1.0f) == TTRUE) {
                 m_fUnk15C = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk40;
