@@ -645,7 +645,7 @@ TBOOL TUnk801958E8::Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter, TVec
         TUnk7F063950Hits oHits;
         TUnk7F068444 *pHit = ms_pSingleton->Unk7F063540(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
                                          10, -0xB1, 0x27);
-        if (pHit && (TUINT32)(pHit->m_iUnk3C - 1) <= 1U && *pfDistance >= 0.0f) {
+        if (pHit && (TUINT32)(pHit->m_iUnk3C - 1) <= 1U && !(*pfDistance < 0.0f)) {
             ANTWorldEntity *pEntity = Unk7F069704(pHit);
             TBOOL bGround = pEntity->TestUnkB8(0x80);
             if (bGround) {
@@ -661,8 +661,9 @@ TBOOL TUnk801958E8::Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter, TVec
         TUnk7F068444 *pHit = ms_pSingleton->Unk7F063540(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
                                          1, -0xB1, 0x27);
         if (pHit) {
-            TUnk7F063540HitsIterator itBegin = ((TUnk7F063540Hits *)&oHits)->Begin();
-            TUnk7F063540HitsIterator itEnd = ((TUnk7F063540Hits *)&oHits)->End();
+            TUnk7F063540Hits *pHits = (TUnk7F063540Hits *)&oHits;
+            TUnk7F063540HitsIterator itBegin = pHits->Begin();
+            TUnk7F063540HitsIterator itEnd = pHits->End();
             if (itBegin != itEnd) {
                 *a_pHit = *a_pStart + TVector4::VEC_POSY * *pfDistance;
                 TVector4 vNormal = Unk7F067D3C(itBegin.operator->());
