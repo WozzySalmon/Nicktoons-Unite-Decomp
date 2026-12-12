@@ -1667,3 +1667,10 @@ fn_7F1DE254	game/Unk7F1DDAA8	7F1DE254	claude	2026-12-12	matched	Clip's min writt
 fn_7F1DD554	game/Unk7F1DC898	7F1DD554	claude	2026-12-12	nochange	26 off: direction subtraction scheduled differently, weights loop registers; stmtswap nothing; Substract/-=/assign forms worse
 fn_7F1E2180	game/Unk7F1E20F8	7F1E2180	claude	2026-12-12	matched	plain while loop and ifs written naturally + -ffast-math
 fn_7F1E2370	game/Unk7F1E2298	7F1E2370	claude	2026-12-12	matched	plain while loop, the three axis tests written out, GetFloatMinMax through GetFloat(), -ffast-math
+fn_7F2725B4	game/TGUIWidget	7F2725B4	claude	2026-12-12	nochange	pool blocked: TGUIWidget's .rodata starts with fixed/preferred/free/managed/horizontal/vertical/before/after/default/' and '/'not ' (no TTextureFactory.h strings), and ~120 functions are out of address order; splitunit misplaces the asm-labelled ones
+fn_7F2307DC	game/AParticleEmitRing	7F2307DC	claude	2026-12-12	closer	const float locals (trysub): 251->201 differing
+fn_7F204E20	game/TUnk7F204E20	7F204E20	claude	2026-12-12	closer	const float locals (trysub): 290->224 differing
+fn_7F21515C	game/TUnk7F214FF0	7F21515C	claude	2026-12-12	closer	const float locals (trysub): 186->163 differing
+fn_7F072400	game/Unk7F06FAC0	7F072400	claude	2026-12-12	closer	const float locals (trysub): 230->187 differing
+fn_7F1D8D90	game/Unk7F1D8D04	7F1D8D90	claude	2026-12-12	closer	const float locals (trysub): 356->346 differing
+Unk7F1EDCD8__12TUnk7F1F4810f	game/Unk7F1F4810	7F1F4A70	claude	2026-12-12	closer	const float locals (trysub): 173->125 differing

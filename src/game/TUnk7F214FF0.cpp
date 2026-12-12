@@ -103,7 +103,7 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOA
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_fUnk54 = m_fUnkE0;
     TFLOAT fZero = 0.0f;
-    TFLOAT fOne = 1.0f;
+    const TFLOAT fOne = 1.0f;
     m_pFrame = new TUnk7F037D6C(3, 0.05f);
     TUnk7F2AECAC *pEntry = Unk7F2AECAC("zap1");
     m_pFrame->Unk7F037E50((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));

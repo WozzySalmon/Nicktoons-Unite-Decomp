@@ -63,8 +63,8 @@ void AParticleEmitRing::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     vSum.w = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition.w;
     *a_pPosition = vSum;
 
-    TFLOAT fMinusOne = -1.0f;
-    TFLOAT fOne = 1.0f;
+    const TFLOAT fMinusOne = -1.0f;
+    const TFLOAT fOne = 1.0f;
     a_pDirection->x = 2.0f * pRandom->GetFloat() + fMinusOne;
     a_pDirection->y = 2.0f * pRandom->GetFloat() + fMinusOne;
     a_pDirection->w = fOne;

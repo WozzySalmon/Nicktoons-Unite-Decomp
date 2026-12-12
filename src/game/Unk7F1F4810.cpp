@@ -85,7 +85,7 @@ void TUnk7F1F4810::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
                 TFLOAT fX = fMinusX + pRandom->GetFloat();
                 TFLOAT fMinusY = -0.5f;
                 TFLOAT fY = fMinusY + pRandom->GetFloat();
-                TFLOAT fMinusZ = -0.5f;
+                const TFLOAT fMinusZ = -0.5f;
                 TFLOAT fZ = fMinusZ + pRandom->GetFloat();
                 TVector4 vDirection(fX, fY, fZ, 1.0f);
                 vDirection.Add(m_vUnk50);

@@ -787,7 +787,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
     TUnk7F063540Hits oHits;
     TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
     TFLOAT fRange = TMath::Max(1.0f, TVector4::Distance(m_vUnk190, m_vUnk1A0));
-    TFLOAT fFade = 1.0f;
+    const TFLOAT fFade = 1.0f;
     ACamera *pCamera = (ACamera *)m_pUnk164;
     pWorld->Unk7F063540(pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD), fRange, &oHits, TNULL, TNULL, 2, -0xB1, 0x27);
     for (TINT i = 0; i < oHits.Unk7F00FCA4(); i++) {

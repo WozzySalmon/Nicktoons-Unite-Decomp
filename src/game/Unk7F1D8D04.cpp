@@ -100,7 +100,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                 }
             }
             if (bClear == TTRUE) {
-                TFLOAT fDistance2 = 3.0f;
+                const TFLOAT fDistance2 = 3.0f;
                 oHits.m_iCount = 0;
                 for (TINT j = 0; j < 0x100; j++) {
                     TUnk7F0649Hit *pHitData = &oHits.m_aHits[j];

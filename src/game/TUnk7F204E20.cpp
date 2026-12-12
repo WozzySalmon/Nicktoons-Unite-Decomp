@@ -91,7 +91,7 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
     m_pUnk50->m_uiFlags |= 1;
     m_pUnk50->m_iUnk3C = 0;
 
-    TFLOAT fScale = 255.0f;
+    const TFLOAT fScale = 255.0f;
     const TCHAR *szBar = "Bar";
     m_pUnk60 = new TUnk7F2AE5C0();
     m_pUnk60->Unk7F2AE640(fW * pBlock->m_fUnk70, fH);
