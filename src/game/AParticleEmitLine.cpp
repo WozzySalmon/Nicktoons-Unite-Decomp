@@ -92,7 +92,6 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     TFLOAT fMin = -fWidth;
     TFLOAT fDiff = fWidth - fMin;
     TFLOAT fOffset = fMin + fDiff * pRandom->GetFloat();
-    TVector4 vOffset = vLineDirection * fOffset;
-    TVector4 vPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition + vOffset;
+    TVector4 vPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition + vLineDirection * fOffset;
     *a_pPosition = vPosition;
 }

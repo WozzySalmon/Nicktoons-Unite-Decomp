@@ -123,8 +123,7 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
     if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rStart, vDirection, fLength, &oHits,
                                                  m_pOwner != TNULL ? m_pOwner->m_pUnk20 : TNULL,
                                                  TNULL, 0, -0x93, 0x27) != TNULL) {
-        TVector4 vScaled = vDirection * fLength;
-        TVector4 vHit = a_rStart + vScaled;
+        TVector4 vHit = a_rStart + vDirection * fLength;
         m_vUnk40 = vHit;
     }
 

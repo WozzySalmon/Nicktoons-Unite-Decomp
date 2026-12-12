@@ -1674,3 +1674,7 @@ fn_7F21515C	game/TUnk7F214FF0	7F21515C	claude	2026-12-12	closer	const float loca
 fn_7F072400	game/Unk7F06FAC0	7F072400	claude	2026-12-12	closer	const float locals (trysub): 230->187 differing
 fn_7F1D8D90	game/Unk7F1D8D04	7F1D8D90	claude	2026-12-12	closer	const float locals (trysub): 356->346 differing
 Unk7F1EDCD8__12TUnk7F1F4810f	game/Unk7F1F4810	7F1F4A70	claude	2026-12-12	closer	const float locals (trysub): 173->125 differing
+Unk7F08467C__13AEnemyTriggerP14ANTWorldEntityPv	game/AEnemyTrigger	7F0C7C58	claude	2026-12-12	closer	12 off: store m_bUnkF8 before m_iUnk10C in source gives the original's store order; the tail is a switch tree (cmpwi 2 bgt, cmpwi 1 bge, cmpwi 0 bne) whose case 1/2 bodies GCC drops when empty (switch forms 13-15, if-chain 12); not applied
+fn_7F1DBA54	game/Unk7F1DB3D8	7F1DBA54	claude	2026-12-12	closer	vector temporaries as one expression (a + v * f) (trysub): 222->128
+Unk7F1DD090__16TUnk7F1DC898BeamRC8TVector4f	game/Unk7F1DC898	7F1DD090	claude	2026-12-12	closer	vector temporaries as one expression (a + v * f) (trysub): 225->223
+fn_7F23015C	game/AParticleEmitLine	7F23015C	claude	2026-12-12	closer	vector temporaries as one expression (a + v * f) (trysub): 286

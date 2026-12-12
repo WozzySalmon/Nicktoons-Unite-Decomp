@@ -188,8 +188,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                     TMath::SinCos(fAngle, fSin, fCos);
                     if (pParticle1) {
                         TVector4 vSide = TVector4::VEC_POSX * (fCos * 0.4f);
-                        TVector4 vFront = TVector4::VEC_POSZ * (fSin * 0.4f);
-                        TVector4 vAround = vSide + vFront;
+                        TVector4 vAround = vSide + TVector4::VEC_POSZ * (fSin * 0.4f);
                         TVector4 vDrop = TVector4::VEC_NEGY * fDrop;
                         TVector4 vPosition = vAround + vDrop;
                         pParticle1->SetUnk10(vPosition);
