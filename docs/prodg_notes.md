@@ -1428,6 +1428,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   address in a register (`addi r9,r31,0x20; lfs f0,0xc(r9)`); the plain
   field (`m.m_f24`) folds the offset (APlankton's constructor, APropDoor's
   slot 34).
+  With several rows set one after another, the accessor also derives one
+  row's address from another (`addi r9,r11,32`); `((TVector4 *)&m)[r].Set(...)`
+  gives every row its own `addi rN,r30,off` and folds element 0 into
+  `stfs f0,off(r30)` (TUnk7F057970's constructor).
 - **Calling a method and then storing a field on one array element in a
   loop:** `a[i].F(); a[i].m_p = x;` makes two induction pointers (a `stwx`);
   an inline setter (`a[i].SetOwner(x)`) shares one pointer and keeps the
