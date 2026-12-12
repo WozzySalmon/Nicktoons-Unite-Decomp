@@ -819,7 +819,7 @@ config.libs = [
             Object(NonMatching, "game/APropWater.cpp"),
             Object(Matching, "game/TUnk7F015BD8.cpp"),
             Object(Matching, "game/TUnk7F015E8C.cpp"),
-            Object(NonMatching, "game/ABarHudElement.cpp"),
+            Object(Matching, "game/ABarHudElement.cpp"),
             Object(Matching, "game/TUnk7F016E88.cpp"),
             Object(NonMatching, "game/TUnk7F017890.cpp"),
             Object(Matching, "game/AShieldTimmy.cpp"),
