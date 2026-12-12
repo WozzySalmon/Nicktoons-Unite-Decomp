@@ -1225,12 +1225,9 @@ TBOOL TGUIWidget::SerialiseChildren(PProperties *a_pProperties)
 
 TINT TGUIWidget::GetPropertyCount() const
 {
-    TINT iCount;
-    if (m_pStyle)
-        iCount = ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties->Size() + m_pStyle->GetParameterCount();
-    else
-        iCount = ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties->Size();
-    return iCount;
+    if (!m_pStyle)
+        return ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties->Size();
+    return ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties->Size() + m_pStyle->GetParameterCount();
 }
 
 const TGUIPropertySpec *TGUIWidget::FindPropertyInfo(const TPString8 &a_rName) const
