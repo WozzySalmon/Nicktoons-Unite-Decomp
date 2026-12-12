@@ -475,20 +475,26 @@ void Unk7F267EB4(TGUIWidget *a_pWidget) { a_pWidget->OnPointerExit(); }
 
 void Unk7F267EE8(TGUIWidget *a_pWidget) { a_pWidget->OnPointerEnter(); }
 
-void TGUIScreen::Unk7F267F1C(TGUIWidget *a_pWidget)
+// As in OpenBarnyard (its RemoveFocusGrabs inlined): the widget and its descendants
+// lose their focus grabs and the focus, and the pointer leaves them (the
+// event names the widget itself as the new one).
+void TGUIScreen::NotifyDescendantCantFocus(TGUIWidget *a_pWidget)
 {
-    Unk7F26734C(a_pWidget);
-    if (m_pFocusedWidget && IsWidgetOrDescendant(m_pFocusedWidget, a_pWidget))
+    for (TINT i = m_aFocusGrabs.Size() - 1; i >= 0; i--) {
+        TGUIWidget *pGrab = m_aFocusGrabs[i];
+        if (pGrab && (pGrab == a_pWidget || pGrab->IsDescendantOf(a_pWidget)))
+            m_aFocusGrabs.Erase(m_aFocusGrabs.IteratorAt(i));
+    }
+    if (m_pFocusedWidget &&
+        (m_pFocusedWidget == a_pWidget || m_pFocusedWidget->IsDescendantOf(a_pWidget)))
         ChangeWidgetFocus(a_pWidget->m_pParent, TFALSE);
-    if (m_pPointerGrabWidget && IsWidgetOrDescendant(m_pPointerGrabWidget, a_pWidget))
-        Unk7F2672C0(m_pPointerGrabWidget);
-    if (m_pWidgetUnderPointer && IsWidgetOrDescendant(m_pWidgetUnderPointer, a_pWidget)) {
-        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent,
-                    (void *)&Unk7F267EB4, (void *)&Unk7F267EE8);
-        TGUIWidget *pOld = m_pWidgetUnderPointer;
+    if (m_pWidgetUnderPointer &&
+        (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
+        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&Unk7F267EB4,
+                    (void *)&Unk7F267EE8);
+        TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, a_pWidget);
         m_pWidgetUnderPointer = a_pWidget->m_pParent;
-        TGUIWidget *aEvent[2] = { pOld, m_pWidgetUnderPointer };
-        m_oRolloverEmitter.Throw((void *)aEvent);
+        m_oRolloverEmitter.Throw((void *)&oEvent);
     }
 }
 

@@ -754,7 +754,7 @@ void TGUIWidget::SetState(TUINT a_uiMask, TUINT a_uiValue)
         if ((uiNewState & uiCanFocus) != uiCanFocus) {
             TGUIScreen *pScreen = GetScreen();
             if (pScreen)
-                pScreen->Unk7F267F1C(this);
+                pScreen->NotifyDescendantCantFocus(this);
         }
     } else if ((uiNewState & uiCanFocus) == uiCanFocus && CanFocus()) {
         TGUIScreen *pScreen = GetScreen();

@@ -101,7 +101,7 @@ public:
     void SetPointerVisible(TBOOL a_bVisible);
     TBOOL Unk7F267C1C(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY);
     void ApplyPointerAccel(TINT &a_rX, TINT &a_rY);
-    void Unk7F267F1C(TGUIWidget *a_pWidget);
+    void NotifyDescendantCantFocus(TGUIWidget *a_pWidget);
     TGUIWidget *Unk7F2746FC(TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY,
                             TINT a_iMask1, TINT a_iMask2) __asm__("fn_7F2746FC");
     void NotifyFocusGained();
