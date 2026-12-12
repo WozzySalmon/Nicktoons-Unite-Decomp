@@ -1,10 +1,15 @@
 // Unit 0x7F240314-0x7F240980: TUnk7F240314.
 #include <new>
+#include "toshi/TStringManager.h"
+#include "toshi/TUtil.h"
+#include "toshi/TMemory.h"
 #include "game/AApplication.h"
-#include "game/AKeyFrameLibraryManager.h"
 #include "game/ALoadingScreenState.h"
 
 // --- TUnk7F240314 / TUnk7F2402AC ---
+
+// A stripped function's zero word comes before the constructor's "NT".
+static TSTRIPPED TFLOAT TUnk7F240314_StrippedZero() { return 0.0f; }
 
 TUnk7F240314::TUnk7F240314(TUINT a_uiAlignment, TUINT a_uiSize, TUINT a_uiDataOffset, TUINT a_uiHeaderSize)
 {
