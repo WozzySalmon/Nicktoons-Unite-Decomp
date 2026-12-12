@@ -1743,3 +1743,4 @@ Reset__12TUnk7F229F98	game/TUnk7F229F98	7F22B574	claude	2026-12-12	matched	Clear
 Unk12__12TUnk7F229F98	game/TUnk7F229F98	7F22B4F8	claude	2026-12-12	matched	same ClearState inline
 Render__13TLightingNodeR6TScene	game/TLightingNode	7F2B0468	claude	2026-12-12	matched	copy-init locals + inline TRenderContext setters for set and restore; TVector3 copy ctor (TSphere got one too); unit linked
 SetParameterCount__9TGUIStylei	game/TGUIStyle	7F26C1FC	claude	2026-12-12	nochange	1 extra insn: &a_iCount pseudo (Min's reference) made available on the zero path for the final byte store; delete without if, store before delete, swapped Min args: no change; permuter can't parse new/delete
+Unk7F195E80__12TUnk80195C40	game/TUnk80195C40	7F195E80	claude	2026-12-12	matched	callees are by-value iterator returns (map insert), Iterator gets an empty destructor

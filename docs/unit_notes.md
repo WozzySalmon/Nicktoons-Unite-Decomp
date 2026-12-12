@@ -8732,6 +8732,16 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `fn_7F1969A8` calls the tree's destructor (`fn_7F196958`) with its own
   flag still in r4, which an explicit destructor call can't write; the
   header declares `DestroyWithFlag(TINT) __asm__("_._12TUnk7F196928")`.
+- The tree is a map from weapon name to index: `fn_7F196C18` is its
+  insert by key and value (`Iterator Unk7F196C18(TCHAR *const &, const TINT &)`,
+  a T2Map::Insert) and `fn_7F196AFC` the tree's insert of the pair
+  (`Iterator Unk7F196AFC(const TUnk7F196C18 &)`); both return the iterator
+  by value (return slot in r3, the tree in r4). `Unk7F195E80` calls the
+  first sixteen times and drops the result; it matches only when Iterator
+  has a declared (empty) destructor, which keeps the discarded result's
+  slot address in a saved register. The old pointer-out forms
+  (`TUnk7F196C18::Unk7F196C18(tree, ...)` returning `this`) gave the same
+  callee code but loaded r4 before r3 in the caller.
 - `TUnk7F2402AC` (AApplication+0x6C) holds 16 weapon-state bytes at 0x8
   (`stbx` in `fn_7F1966F4`) and 16 `TUINT16` timers at 0x18.
 - The object at a player's 0x554 is Danny's (`ADanny::m_pUnk554`; ADanny is

@@ -242,88 +242,22 @@ void TUnk80195C40::Unk7F1952B4()
 
 void TUnk80195C40::Unk7F195E80()
 {
-    TUnk7F196C18 oOut;
-    TUnk7F196C18 *pOut = &oOut;
-    {
-        const TCHAR *pz = "GhostPunch";
-        TINT iValue = 0;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "OverShadow";
-        TINT iValue = 1;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "PhaseShift";
-        TINT iValue = 2;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "SplitKick";
-        TINT iValue = 3;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "BubbleBlower";
-        TINT iValue = 4;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "SoakSponge";
-        TINT iValue = 5;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "KrabbyPattyThrower";
-        TINT iValue = 6;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "FoamGlovesOfDoom";
-        TINT iValue = 7;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "VortexBlower";
-        TINT iValue = 8;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "ShrinkAScope";
-        TINT iValue = 9;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "NeutronFlare";
-        TINT iValue = 10;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "QuarterBackGear";
-        TINT iValue = 11;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "PocketPoofer";
-        TINT iValue = 12;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "ToyZapper";
-        TINT iValue = 13;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "SuperSizer";
-        TINT iValue = 14;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
-    {
-        const TCHAR *pz = "SlowTime";
-        TINT iValue = 15;
-        pOut->Unk7F196C18(&m_oUnk4.m_oUnk260, (TCHAR **)&pz, &iValue);
-    }
+    m_oUnk4.m_oUnk260.Unk7F196C18("GhostPunch", 0);
+    m_oUnk4.m_oUnk260.Unk7F196C18("OverShadow", 1);
+    m_oUnk4.m_oUnk260.Unk7F196C18("PhaseShift", 2);
+    m_oUnk4.m_oUnk260.Unk7F196C18("SplitKick", 3);
+    m_oUnk4.m_oUnk260.Unk7F196C18("BubbleBlower", 4);
+    m_oUnk4.m_oUnk260.Unk7F196C18("SoakSponge", 5);
+    m_oUnk4.m_oUnk260.Unk7F196C18("KrabbyPattyThrower", 6);
+    m_oUnk4.m_oUnk260.Unk7F196C18("FoamGlovesOfDoom", 7);
+    m_oUnk4.m_oUnk260.Unk7F196C18("VortexBlower", 8);
+    m_oUnk4.m_oUnk260.Unk7F196C18("ShrinkAScope", 9);
+    m_oUnk4.m_oUnk260.Unk7F196C18("NeutronFlare", 10);
+    m_oUnk4.m_oUnk260.Unk7F196C18("QuarterBackGear", 11);
+    m_oUnk4.m_oUnk260.Unk7F196C18("PocketPoofer", 12);
+    m_oUnk4.m_oUnk260.Unk7F196C18("ToyZapper", 13);
+    m_oUnk4.m_oUnk260.Unk7F196C18("SuperSizer", 14);
+    m_oUnk4.m_oUnk260.Unk7F196C18("SlowTime", 15);
     Unk7F1966F4();
 }
 
@@ -578,9 +512,10 @@ void TUnk7F196928::Unk7F196AA8()
     Unk7F196A0C(Unk7F1969C8(), Unk7F196A00());
 }
 
-TUnk7F196928 **TUnk7F196928::Unk7F196AFC(TUnk7F196928 **a_ppOut, TUnk7F196928 *a_pTree, TUnk7F1948BC *a_pValue)
+TUnk7F196928::Iterator TUnk7F196928::Unk7F196AFC(const TUnk7F196C18 &a_rValue)
 {
-    TUnk7F196C18 *pValue = (TUnk7F196C18 *)a_pValue;
+    TUnk7F196928 *a_pTree = this;
+    const TUnk7F196C18 *pValue = &a_rValue;
     T2RedBlackTreeNode<TUnk7F196C18> *pNode =
         a_pTree->m_pAllocator->New<T2RedBlackTreeNode<TUnk7F196C18> >(*pValue);
     pNode->m_pRight = &ms_oNil;
@@ -602,15 +537,12 @@ TUnk7F196928 **TUnk7F196928::Unk7F196AFC(TUnk7F196928 **a_ppOut, TUnk7F196928 *a
     else
         pInsertTo->m_pRight = (T2GenericRedBlackTreeNode *)pNode;
     a_pTree->T2GenericRedBlackTree::Insert((T2GenericRedBlackTreeNode *)pNode);
-    *a_ppOut = (TUnk7F196928 *)pNode;
-    return a_ppOut;
+    return Iterator((T2GenericRedBlackTreeNode *)pNode);
 }
 
-TUnk7F196C18 *TUnk7F196C18::Unk7F196C18(TUnk7F196928 *a_pTree, TCHAR **a_ppName, TINT *a_pIndex)
+TUnk7F196928::Iterator TUnk7F196928::Unk7F196C18(TCHAR *const &a_rpzName, const TINT &a_riIndex)
 {
-    TUnk7F196C18 oValue(*a_ppName, *a_pIndex);
-    TUnk7F196928::Unk7F196AFC((TUnk7F196928 **)this, a_pTree, (TUnk7F1948BC *)&oValue);
-    return this;
+    return Unk7F196AFC(TUnk7F196C18(a_rpzName, a_riIndex));
 }
 
 TUnk7F194918::~TUnk7F194918()

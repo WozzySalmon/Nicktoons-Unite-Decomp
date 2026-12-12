@@ -2272,6 +2272,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   shared class changes every class that contains it: their implicit copy
   constructors become memberwise and copy float members through FPRs, so
   give those a `*this = o` copy constructor too (TSphere).
+- **A discarded by-value class result: a destructor puts its slot address in
+  a saved register.** Repeated `tree.Insert(k, v);` statements whose
+  non-POD result is dropped pass the return slot as `addi r3,r1,off` before
+  each call. When the type has a declared destructor (even empty `~T() {}`),
+  the slot's address is computed once (`addi r3,r1,8; mr r30,r3`) and every
+  later call does `mr r3,r30`. Pointer-out forms (`Ret *f(Ret *pOut, ...)`)
+  give the same callee but load the arguments in the other order
+  (r4 before r3).
 - **An inline iterator's copy constructor decides whether a by-value
   argument stays in memory.** With a member-by-member copy constructor the
   result of an inlined search is stored straight into the by-value

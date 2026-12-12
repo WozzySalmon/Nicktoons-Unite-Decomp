@@ -34,6 +34,8 @@ public:
 // keeps the declaration readable; the class adds no data of its own.
 typedef T2GenericRedBlackTree TUnk7F196928Base;
 
+class TUnk7F196C18;
+
 class TUnk7F196928 : public TUnk7F196928Base {
 public:
     TUnk7F196928() {}
@@ -47,6 +49,10 @@ public:
         Iterator() {}
         Iterator(T2GenericRedBlackTreeNode *a_pNode) : m_pNode(a_pNode) {}
         Iterator(const Iterator &a_rOther) : m_pNode(a_rOther.m_pNode) {}
+        // Declared: the discarded iterator Unk7F196C18 returns then has a
+        // destructor to run, and GCC keeps its slot's address in a saved
+        // register across TUnk80195C40::Unk7F195E80's sixteen calls.
+        ~Iterator() {}
         T2GenericRedBlackTreeNode *GetNode() const { return m_pNode; }
         TBOOL operator==(const Iterator &a_rOther) const { return m_pNode == a_rOther.m_pNode; }
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
@@ -63,7 +69,10 @@ public:
     Iterator Unk7F196A00();
     void Unk7F196A0C(Iterator a_oIt, Iterator a_oEnd);
     void Unk7F196AA8();
-    static TUnk7F196928 **Unk7F196AFC(TUnk7F196928 **a_ppOut, TUnk7F196928 *a_pTree, TUnk7F1948BC *a_pValue);
+    // Inserts a copy of the value and returns its node.
+    Iterator Unk7F196AFC(const TUnk7F196C18 &a_rValue);
+    // Inserts the name and index.
+    Iterator Unk7F196C18(TCHAR *const &a_rpzName, const TINT &a_riIndex);
 };
 
 // The tree the block keeps at 0x260: TUnk7F196928 with an out-of-line
@@ -92,9 +101,6 @@ public:
 
     TCHAR *m_pzUnk0;
     TINT m_iUnk4;
-
-    TUnk7F196C18 *Unk7F196C18(TUnk7F196928 *a_pTree,
-                              TCHAR **a_ppName, TINT *a_pIndex);
 };
 
 // One entry of the block's sorted array: a group number and the group's
