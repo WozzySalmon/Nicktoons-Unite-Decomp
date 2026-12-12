@@ -34,6 +34,14 @@ block_relocations:
 # The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
 # through a symbol; dtk only finds relocations into sections.
 add_relocations:
+# AGiantClam::Unk7F082B5C: the loop's two @ha loads are hoisted away from
+# their lfs, so dtk does not pair them.
+- source: .vmtext:0x7F0E01C4
+  type: ha
+  target: lbl_800667A0
+- source: .vmtext:0x7F0E01C8
+  type: ha
+  target: lbl_800667A4
 - source: .vmtext:0x7F133528
   type: ha
   target: lbl_80077038
