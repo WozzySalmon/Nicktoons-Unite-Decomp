@@ -76,6 +76,7 @@ void TUnk7F218EAC::Unk7F219108()
     for (TINT i = 0; i < 3; i++) {
         TINT iBest = i + 1;
         TINT iBestValue = -1;
+        Entry oTemp;
         for (TINT j = i + 1; j < 4; j++) {
             if (pEntries[j].m_iUnk8 > iBestValue) {
                 iBestValue = pEntries[j].m_iUnk8;
@@ -83,7 +84,6 @@ void TUnk7F218EAC::Unk7F219108()
             }
         }
         if (pEntries[iBest].m_iUnk8 > pEntries[i].m_iUnk8) {
-            Entry oTemp;
             oTemp = pEntries[i];
             pEntries[i] = pEntries[iBest];
             pEntries[iBest] = oTemp;

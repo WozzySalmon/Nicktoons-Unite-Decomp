@@ -21475,3 +21475,6 @@ Not fixed:
 - TUnk7F20E668: the same rewrite gives 228 to 135 off. In both it and TUnk7F20A894 our `&oTransform` (r1+16) is computed once near the top into a saved register (one more saved GPR, a bigger frame), where the original recomputes it at each use; not interblock scheduling (`-fno-sched-interblock` changes nothing), and a block scope, a pointer to the local, the inline `Scale` and shared width/height locals don't help.
 - TUnk7F20A894's pool ends with stripped functions' -1.0f, int-to-float double and `"0"` (two stand-ins: strings are written when expanded, floats at the end of their function).
 - All five units' `.rodata` now match (+1448 data); only the constructors still differ.
+
+## game/Unk7F218EAC (.rodata matches)
+- fn_7F219108's swap temporary `Entry oTemp` is declared at the top of the outer loop body: the original keeps its constructor's 1.0f and -1 stores (1.0 hoisted to f13 at entry, -1 in r28), which gives the pool's second 1.0 (+92 code, +136 data). The function is still 16 instructions short (the original's `operator=` copies through a return temporary at 0x18 three times).
