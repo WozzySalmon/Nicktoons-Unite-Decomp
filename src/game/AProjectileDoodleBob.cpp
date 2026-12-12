@@ -320,7 +320,7 @@ TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
     oVector.Clear();
     if (pBest) {
         pBest->Unk7F084640();
-        if (pBest->GetClass()->IsA(&APropSwitchPressure::ms_oClass)) {
+        if (pBest->IsA(&APropSwitchPressure::ms_oClass)) {
             TVector4 *pUnk = pBest->Unk7F084640();
             TVector4 v(0.0f, -pUnk->y, 0.0f, 1.0f);
             a_rOut = pBest->m_vTranslation + v;

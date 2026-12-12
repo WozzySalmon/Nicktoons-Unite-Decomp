@@ -1872,3 +1872,10 @@ fn_7F064D8C	game/Unk7F064A8C	7F064D8C	claude	2026-12-12	closer	direct field read
 Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	2026-12-12	closer	direct field read for an inline getter (reverse getter sweep): count off 0 -> 0, differ 474 -> 436
 Unk7F23BF28__15ASSeqController	game/ASSeqController	7F23BF28	claude	2026-12-12	nochange	3 off: original indexes from this (mr r9,r3; 0xa4(r9)), ours from this+0xa4; pointer, pSlot, m_aUnkA0 + i, ! forms no better
 Unk7F23BF64__15ASSeqControllerP12TUnk7F23BF28	game/ASSeqController	7F23BF64	claude	2026-12-12	nochange	original has no loop optimisation (mulli i*0x60, first slot tested outside, stw of i=0 as the zero); plain for/do/break forms are strength-reduced (13 or 21 insns)
+Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (0, 436) -> (0, 390) (count gap, differ)
+Unk7F0E5A24__19AJellyFishHarvesterP14ANTWorldEntity	game/AJellyFishHarvester	7F0E5A24	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (69, 280) -> (68, 276) (count gap, differ)
+Unk7F0FD650__12AMiniFleabotf	game/AMiniFleabot	7F0FD650	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (0, 200) -> (0, 196) (count gap, differ)
+GetMaterial__12AModelLoaderP7TShaderPCcT2i	game/AModelLoader	7F05DF8C	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (60, 621) -> (50, 603) (count gap, differ)
+Unk7F17D104__20AProjectileDoodleBobR8TVector4f	game/AProjectileDoodleBob	7F17D104	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (77, 287) -> (76, 287) (count gap, differ)
+Unk03__21AProjectilePopperMinef	game/AProjectilePopperMine	7F1879F8	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (1, 405) -> (0, 104) (count gap, differ)
+Unk7F12A46C__12TUnk7F129738	game/Unk7F129738	7F12A46C	claude	2026-12-12	closer	obj->IsA(&X::ms_oClass) for obj->GetClass()->IsA(...) (sweep): (15, 258) -> (7, 252) (count gap, differ)

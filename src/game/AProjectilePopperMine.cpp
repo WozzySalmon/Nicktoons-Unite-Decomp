@@ -129,7 +129,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         if (pHit) {
             TFLOAT fHeight = m_vUnk20.y + 0.25f;
             if (pHit->m_pUnk34->IsA(&AShield::ms_oClass) &&
-                !pHit->m_pUnk34->IsA(&AShieldPopper::ms_oClass)) {
+                !pHit->m_pUnk34->GetClass()->IsA(&AShieldPopper::ms_oClass)) {
                 Unk7F1888E0();
             } else {
                 TVector4 vHit;

@@ -167,15 +167,15 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
     const TCHAR *szName1, *szName2;
 
     const TCHAR *szPrefixSrc;
-    if (a_pShader->GetClass()->IsA(&ASkinShader::ms_oClass))
+    if (a_pShader->IsA(&ASkinShader::ms_oClass))
         szPrefixSrc = "ss_";
-    else if (a_pShader->GetClass()->IsA(&AStaticInstanceShader::ms_oClass))
+    else if (a_pShader->IsA(&AStaticInstanceShader::ms_oClass))
         szPrefixSrc = "si_";
-    else if (a_pShader->GetClass()->IsA(&AWorldShader::ms_oClass))
+    else if (a_pShader->IsA(&AWorldShader::ms_oClass))
         szPrefixSrc = "ws_";
-    else if (a_pShader->GetClass()->IsA(&ANTWorldShader::ms_oClass))
+    else if (a_pShader->IsA(&ANTWorldShader::ms_oClass))
         szPrefixSrc = "ws_";
-    else if (a_pShader->GetClass()->IsA(&AFXShader::ms_oClass))
+    else if (a_pShader->IsA(&AFXShader::ms_oClass))
         szPrefixSrc = "fx_";
     else
         return TNULL;
@@ -255,7 +255,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
 
     szName1 = pEntry->m_aNames[2];
     szName2 = pEntry->m_aNames[3];
-    if (a_pShader->GetClass()->IsA(&ASkinShader::ms_oClass)) {
+    if (a_pShader->IsA(&ASkinShader::ms_oClass)) {
         ASkinMaterialHAL *pSkin = static_cast<ASkinMaterialHAL *>(ASkinShader::ms_pSingleton->CreateMaterial(0));
         if (TStringManager::String8CompareNoCase(a_szName, "Crab_Glass", -1) == 0)
             pSkin->Create(2);
@@ -278,13 +278,13 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
         if (iNum > 1)
             pSkin->m_iUnk60 = 1;
         pResult = pSkin;
-    } else if (a_pShader->GetClass()->IsA(&AStaticInstanceShader::ms_oClass)) {
+    } else if (a_pShader->IsA(&AStaticInstanceShader::ms_oClass)) {
         AStaticInstanceMaterial *pInst = AStaticInstanceShader::ms_pSingleton->CreateMaterial(0);
         pInst->Create(bSpecial ? 3 : (bAlpha ? 1 : 0));
         pInst->m_pTextures[0] = (TTexture *)pTex;
         pInst->m_Flags = 1;
         pResult = pInst;
-    } else if (a_pShader->GetClass()->IsA(&AWorldShader::ms_oClass)) {
+    } else if (a_pShader->IsA(&AWorldShader::ms_oClass)) {
         AWorldMaterial *pWorld = AWorldShader::ms_pSingleton->CreateMaterial(0);
         if (TStringManager::String8CompareNoCase(a_szName, "D_floor2", -1) == 0)
             pWorld->Create(6);
@@ -295,13 +295,13 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
         pWorld->m_pTextures[0] = (TTexture *)pTex;
         pWorld->m_Flags = 1;
         pResult = pWorld;
-    } else if (a_pShader->GetClass()->IsA(&ANTWorldShader::ms_oClass)) {
+    } else if (a_pShader->IsA(&ANTWorldShader::ms_oClass)) {
         ANTWorldMaterial *pWorld = ANTWorldShader::ms_pSingleton->CreateMaterial(0);
         pWorld->Create(bSpecial ? 3 : (bAlpha ? 1 : 0));
         pWorld->m_pTextures[0] = (TTexture *)pTex;
         pWorld->m_Flags = 1;
         pResult = pWorld;
-    } else if (a_pShader->GetClass()->IsA(&AFXShader::ms_oClass)) {
+    } else if (a_pShader->IsA(&AFXShader::ms_oClass)) {
         AFXMaterial *pFX = AFXShader::ms_pSingleton->CreateMaterial(0);
         if (TStringManager::String8CompareNoCase(a_szName, "Material_50", -1) == 0 ||
             TStringManager::String8CompareNoCase(a_szName, "Fanray", -1) == 0 || bAlpha)

@@ -635,7 +635,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
             }
         } else if (apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
             apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x55, &m_vTranslation);
-        } else if (apFound[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
+        } else if (apFound[i].m_pEntity->GetClass()->IsA(&AIceCube::ms_oClass)) {
             apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x55, &m_vTranslation);
         }
     }

@@ -308,19 +308,19 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         AEntityHashResult *pResults =
             AEntityHash::ms_pSingleton->Unk7F075B94(&vSearch, &uiCount, TNULL, 0, 0x1F4, 0, 1.3f);
         for (TUINT32 j = 0; j < uiCount; j++) {
-            if (pResults[j].m_pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
+            if (pResults[j].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pResults[j].m_pEntity);
                 if (!pChar->Unk7F0803B8() &&
-                    ((pChar->GetClass()->IsA(&APlayerEntity::ms_oClass) && pChar->m_iUnk2B4 == 0) ||
-                     (pChar->GetClass()->IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0))) {
+                    ((pChar->IsA(&APlayerEntity::ms_oClass) && pChar->m_iUnk2B4 == 0) ||
+                     (pChar->IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0))) {
                     TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
-                    if (pMotor->GetClass()->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15() &&
+                    if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15() &&
                         !Unk7F0E5EA0(pChar))
                         Unk7F0E5A24(pChar);
                 }
             } else if (pResults[j].m_pEntity->GetClass()->IsA(&APropInteractable::ms_oClass)) {
                 pResults[j].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x52, &m_vTranslation);
-            } else if (pResults[j].m_pEntity->GetClass()->IsA(&APropBomb::ms_oClass)) {
+            } else if (pResults[j].m_pEntity->IsA(&APropBomb::ms_oClass)) {
                 APropBomb *pBomb = static_cast<APropBomb *>(pResults[j].m_pEntity);
                 if (!pBomb->Unk7F127424())
                     pBomb->Unk7F1274CC();
@@ -577,7 +577,7 @@ void AJellyFishHarvester::Unk7F0E5A24(ANTWorldEntity *a_pEntity)
     if (a_pEntity == TNULL)
         return;
     TObject *pObject = static_cast<TObject *>(a_pEntity);
-    if (pObject->GetClass()->IsA(&APlayerEntity::ms_oClass) != 0) {
+    if (pObject->IsA(&APlayerEntity::ms_oClass) != 0) {
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
         if (pPlayer->Unk7F0A6F0C() != 0) {
             AShield *pShield = pPlayer->Unk7F0A5660();

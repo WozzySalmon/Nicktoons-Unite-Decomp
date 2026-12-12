@@ -240,8 +240,8 @@ void TUnk7F129738::Unk7F12A46C()
         for (TUINT32 i = 0; i < uiCount; i++) {
             ANTWorldEntity *pEntity = oResults[i];
             if (pEntity->Unk7F084614() == 1
-                && ((static_cast<TObject *>(pEntity)->GetClass()->IsA(&AEnemy::ms_oClass)
-                         && !static_cast<TObject *>(pEntity)->GetClass()->IsA(&APlankton::ms_oClass))
+                && ((static_cast<TObject *>(pEntity)->IsA(&AEnemy::ms_oClass)
+                         && !static_cast<TObject *>(pEntity)->IsA(&APlankton::ms_oClass))
                     || static_cast<TObject *>(pEntity)->GetClass() == &AJellyFish::ms_oClass)) {
                 TVector4 oArea = Unk7F12A84C();
                 if (pEntity->Unk7F1B713C(&oArea) != 0)
