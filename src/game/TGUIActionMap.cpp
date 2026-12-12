@@ -91,6 +91,9 @@ TINT TGUIActionMap::FindMapping(TINT a_iDoodad) const
     return (*it).m_uiActions;
 }
 
+// A stripped function's int-to-float constant comes before GetActionLabel's.
+static TSTRIPPED TFLOAT TGUIActionMap_StrippedToFloat(TINT a_iValue) { return (TFLOAT)a_iValue; }
+
 const TWCHAR *TGUIActionMap::GetActionLabel(TUINT a_uiActions) const
 {
     if (a_uiActions != 0) {

@@ -4523,6 +4523,7 @@ game/TGUIActionMap.cpp:
 	.vmtext     start:0x7F25F2D8 end:0x7F25FB18
 	.ctors      start:0x7F3150BC end:0x7F3150C0
 	.dtors      start:0x7F315968 end:0x7F31596C
+	.rodata     start:0x800AA7C0 end:0x800AA818
 
 toshi/TGUIAudioContext.cpp:
 	.vmtext     start:0x7F25FB18 end:0x7F25FC98
