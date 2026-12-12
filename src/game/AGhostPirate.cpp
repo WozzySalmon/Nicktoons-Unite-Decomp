@@ -241,12 +241,6 @@ void AGhostPirate::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     }
 }
 
-// Stand-ins for the removed inline members whose constants follow slot 126.
-void AGhostPirate::UnkStripped3()
-{
-    TVector4 v(0.7f, 0.0f, 0.0f, -1.0f);
-}
-
 // The product comes back by value: the original copies it to a temporary
 // and then into mOut.
 static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight)
@@ -436,3 +430,6 @@ inline void AGhostPirate::Unk7F0804C4()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     pChar->m_fUnk178 = TUnk80195B34::ms_pSingleton->m_fUnk4;
 }
+
+// A stripped function's constant (-1.0) after Unk7F0DDEF0's.
+static TSTRIPPED TFLOAT AGhostPirate_StrippedMinusOne() { return -1.0f; }

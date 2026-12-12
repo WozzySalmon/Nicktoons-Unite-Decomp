@@ -52,7 +52,6 @@ public:
     void Unk7F0DDEF0(TINT a_iUnk);
     void UnkStripped() TSTRIPPED;
     void UnkStripped2() TSTRIPPED;
-    void UnkStripped3() TSTRIPPED;
 
     TINT m_iUnk470;          // 0x470: set when a trigger counter is touched
     TFLOAT m_fUnk474;        // 0x474: attack timer
