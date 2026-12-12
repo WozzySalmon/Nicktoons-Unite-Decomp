@@ -666,8 +666,13 @@ void AModelInstance::Unk7F05D520(TFLOAT a_fUnk)
             m_fUnk30 -= lbl_801984D0;
         } while (lbl_801984D0 < m_fUnk30);
     }
-    while (!(m_fUnk30 >= 0.0f))
-        m_fUnk30 += lbl_801984D0;
+    TFLOAT fAngle = m_fUnk30;
+    if (!(fAngle >= 0.0f)) {
+        do {
+            fAngle += lbl_801984D0;
+            m_fUnk30 = fAngle;
+        } while (fAngle < 0.0f);
+    }
 }
 
 void AModelInstance::Unk7F05D584(const TVector4 &a_rVec)
@@ -689,7 +694,7 @@ void AModelInstance::Unk7F05D5AC()
     vDirection.z -= vPosition.z;
     vDirection.Normalise();
     TMatrix44 mTurn = TMatrix44::IDENTITY;
-    if (m_vUnk40.MagnitudeSq() < 0.01f || !(__builtin_fabsf(m_vUnk40.Unk7F299154(vDirection)) <= 0.99f)) {
+    if (m_vUnk40.MagnitudeSq() < 0.01f || !(__builtin_fabsf(TVector4::DotProduct3(m_vUnk40, vDirection)) <= 0.99f)) {
         ACamera *pCamera2 = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
         TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
         vForward.x = -vForward.x;

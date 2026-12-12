@@ -1617,3 +1617,5 @@ Unk03__16AProjectileFlaref	AProjectileFlare	7F17FD64	claude	2026-12-11	matched	r
 Unk03__22AProjectileWaterCannonf	AProjectileWaterCannon	7F189914	claude	2026-12-11	matched	TUnk7F063540Hits, case 0, TObject::IsA, vStart + vDirection * fDistance, Set(0,0,0,1), SetDirection
 fn_7F18E808	AWeaponCleftBoyWonder	7F18E808	claude	2026-12-11	closer	hit-entity call before the bool (3 saved regs like the original); second cast re-constructs the hits with placement new (loop order matches). Left: original keeps &oHits in r30 for Begin/End and a_rcFrom in r29; frame 16 bytes bigger. Permuter can't parse placement new.
 fn_7F05D414	AModelInstance	7F05D414	claude	2026-12-11	matched	the mesh-flag loop is an inline helper shared with Unk7F05D374 (the original inlines it); m_pUnk04 reloaded for each call
+fn_7F05D520	AModelInstance	7F05D520	claude	2026-12-11	matched	second wrap loop: local fAngle, if (!(fAngle >= 0)) do { fAngle += 2pi; m_fUnk30 = fAngle; } while (fAngle < 0)
+fn_7F05D5AC	AModelInstance	7F05D5AC	claude	2026-12-11	matched	TVector4::DotProduct3(m_vUnk40, vDirection) (inline wrapper recomputes &vDirection)
