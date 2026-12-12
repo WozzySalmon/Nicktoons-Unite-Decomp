@@ -2011,3 +2011,4 @@ fn_7F21D8F0	game/Unk7F21C73C	7F21D8F0	claude	2026-12-12	closer	compare operands 
 fn_7F291F40	toshi/TMath	7F291F40	claude	2026-12-12	closer	compare operands swapped (sweep): (0, 565) -> (0, 563) (count gap, differ)
 fn_7F2A35A4	toshi/TSkeleton	7F2A35A4	claude	2026-12-12	closer	compare operands swapped (sweep): (4, 86) -> (3, 86) (count gap, differ)
 fn_7F2A3710	toshi/TSkeleton	7F2A3710	claude	2026-12-12	closer	compare operands swapped (sweep): (2, 102) -> (2, 101) (count gap, differ)
+fn_7F060420	game/Unk7F05EF50	7F060420	claude	2026-12-12	closer	30 differ, same size (operand swap sweep); left: the original copies the sphere as words through &oInfo.m_aSphere (a TSphere-typed copy?) and compares the LOD count against a zero register; a cast struct copy and a loop without the outer if are worse
