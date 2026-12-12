@@ -60,6 +60,11 @@ void Unk7F045D98(TModelInstance *a_pInstance)
         pLOD->GetMeshResource(i)->DestroyResource();
 }
 
+// Stand-ins for inline members the original linker removed: their strings
+// follow Unk7F045D98's constant.
+const TCHAR *ATerrainInterface::UnkStripped1() { return "Database"; }
+const TCHAR *ATerrainInterface::UnkStripped2() { return "POOL_ATerrainInterface"; }
+
 ATerrainInterface::ATerrainInterface()
     : m_bUnk30(Unk7F29C820())
 {
@@ -71,33 +76,6 @@ ATerrainInterface::ATerrainInterface()
 ATerrainInterface::~ATerrainInterface()
 {
     ::Unk7F064D54();
-}
-
-void ATerrainInterface::DestroyResource()
-{
-    TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
-    if (pRenderer->BeginScene() == 1)
-        pRenderer->EndScene();
-    T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
-    T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
-    while (m_llSections3C.Begin() != m_llSections3C.End()) {
-        ATerrainSection *pSection = static_cast<ATerrainSection *>(m_llSections3C.PopFront());
-        TUnk7F068444 *pFilter = &pSection->m_oFilter2900;
-        if (pFilter->m_oNode.IsLinked()) {
-            pFilter->m_pList = TNULL;
-            pFilter->m_oNode.Remove();
-        }
-        delete pSection->m_pCollisionSet28E0;
-        pSection->m_pCollisionSet28E0 = TNULL;
-        delete pSection;
-    }
-    while (m_llModels50.Begin() != m_llModels50.End()) {
-        TUnk7F045FB4 *pNode = static_cast<TUnk7F045FB4 *>(m_llModels50.PopFront());
-        TUnk801958A0::ms_pSingleton->Unk7F05F410(pNode->m_pModel);
-        TFree(pNode);
-    }
-    pRenderer->FlushDyingResources();
-    TResource::DestroyResource();
 }
 
 ATerrainSection *ATerrainInterface::Unk7F045F84(const TCHAR *a_szName)
@@ -167,7 +145,7 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
             szName = a_pArg->m_apszNames00[i];
         else
             szName = (*a_pArg->m_pNameVector08)[i];
-        sName.Format(szName, i);
+        sName.Format("Terrain_%d", i);
         TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_pUnk800E86D0[0], 0, -1);
         pNode->m_pNext = pNode;
         pNode->InsertAfter(&m_llModels50.m_oRoot);
@@ -210,6 +188,33 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
     pResource->m_Prev = pRoot;
 }
 
+void ATerrainInterface::DestroyResource()
+{
+    TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
+    if (pRenderer->BeginScene() == 1)
+        pRenderer->EndScene();
+    T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
+    T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
+    while (m_llSections3C.Begin() != m_llSections3C.End()) {
+        ATerrainSection *pSection = static_cast<ATerrainSection *>(m_llSections3C.PopFront());
+        TUnk7F068444 *pFilter = &pSection->m_oFilter2900;
+        if (pFilter->m_oNode.IsLinked()) {
+            pFilter->m_pList = TNULL;
+            pFilter->m_oNode.Remove();
+        }
+        delete pSection->m_pCollisionSet28E0;
+        pSection->m_pCollisionSet28E0 = TNULL;
+        delete pSection;
+    }
+    while (m_llModels50.Begin() != m_llModels50.End()) {
+        TUnk7F045FB4 *pNode = static_cast<TUnk7F045FB4 *>(m_llModels50.PopFront());
+        TUnk801958A0::ms_pSingleton->Unk7F05F410(pNode->m_pModel);
+        TFree(pNode);
+    }
+    pRenderer->FlushDyingResources();
+    TResource::DestroyResource();
+}
+
 void ATerrainInterface::Unk7F0465F0(T2GenericSList::Node *a_pNode)
 {
     T2SList<TUnk7F045FB4>::Iterator it(m_llModels50.Begin());
@@ -225,23 +230,6 @@ void ATerrainInterface::Unk7F0465F0(T2GenericSList::Node *a_pNode)
         }
         it++;
     }
-}
-
-void ATerrainSection::Unk7F046890()
-{
-    m_pUnk08->EnableSkeletonUpdate();
-    TUnk7F0674F8 *pEntity = m_pUnk08;
-    pEntity->GetFadeDistances().y = 1.0f;
-    pEntity->EnableOpacity();
-    TUnk7F0674F8 *pEntity2 = m_pUnk08;
-    pEntity2->GetFadeParams().x = 10000000.0f;
-    pEntity2->GetFadeParams().y = 10000001.0f;
-    pEntity2->GetFadeDistances().x = 1.0f;
-}
-
-ATerrainSection::~ATerrainSection()
-{
-    ATerrainInterface::GetSingleton()->Unk7F0465F0(m_pNode2950);
 }
 
 ATerrainSection *ATerrainInterface::Unk7F046684(TUnk7F0674F8 *a_pEntity, const TCHAR *a_szName2)
@@ -283,6 +271,29 @@ void ATerrainInterface::Unk7F046804()
     }
 }
 
+// Stand-ins for functions the original linker removed: their constants sit
+// between Unk7F046684's and Unk7F046890's, and after the last function's.
+static TSTRIPPED TFLOAT ATerrainInterface_StrippedA(TBOOL a_bFlag) { return a_bFlag ? -100.0f : 0.0f; }
+static TSTRIPPED TFLOAT ATerrainInterface_StrippedB() { return 0.0f; }
+static TSTRIPPED TFLOAT ATerrainInterface_StrippedC(TBOOL a_bFlag) { return a_bFlag ? 0.0f : -1.0f; }
+
+void ATerrainSection::Unk7F046890()
+{
+    m_pUnk08->EnableSkeletonUpdate();
+    TUnk7F0674F8 *pEntity = m_pUnk08;
+    pEntity->GetFadeDistances().y = 1.0f;
+    pEntity->EnableOpacity();
+    TUnk7F0674F8 *pEntity2 = m_pUnk08;
+    pEntity2->GetFadeParams().x = 10000000.0f;
+    pEntity2->GetFadeParams().y = 10000001.0f;
+    pEntity2->GetFadeDistances().x = 1.0f;
+}
+
+ATerrainSection::~ATerrainSection()
+{
+    ATerrainInterface::GetSingleton()->Unk7F0465F0(m_pNode2950);
+}
+
 // TNodeTree<TResource>::Remove with the "move children to the parent" flag.
 // GCC writes this inline function after the static initialiser, as in the
 // original. The first argument is the tree (renderer+0x13C). Not matching
@@ -321,3 +332,5 @@ inline TResource *TUnk7F046A64::Remove(TResource *a_pNode, TBOOL a_bFlag)
     a_pNode->m_Prev = a_pNode;
     return a_pNode;
 }
+
+static TSTRIPPED TFLOAT ATerrainInterface_StrippedMinusOne() { return -1.0f; }
