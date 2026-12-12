@@ -434,7 +434,6 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
     TFLOAT fY = -8.0f;
     TFLOAT fArrowWidth, fArrowHeight;
     m_pUnk98->GetDimensions(fArrowWidth, fArrowHeight);
-    const TFLOAT fStep = 50.0f;
     TINT k = 0;
     for (TINT j = a_iSelected; j <= a_iSelected + 1 && j < m_iCount; j++, k++) {
         TUnkGUIElement *pItem = (TUnkGUIElement *)m_ppItems[j];
@@ -443,8 +442,8 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
         ((TUnkGUIElement *)m_ppItems[j])->Unk7F2AC944(0.0f, fHeight, 0.0f);
         m_pUnk80->AddChildTail((TUnkGUIElement *)m_ppItems[j]);
         m_apUnk90[k]->Unk7F2AC944(0.0f, fY, 0.0f);
-        fHeight += fStep;
-        fY += fArrowHeight + fStep;
+        fHeight += 50.0f;
+        fY += fArrowHeight + 50.0f;
     }
     const TFLOAT *pfRect = (const TFLOAT *)&m_apUnk90[0]->m_oTransform;
     fWidth = pfRect[4];
