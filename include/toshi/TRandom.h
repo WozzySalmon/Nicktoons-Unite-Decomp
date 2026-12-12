@@ -43,10 +43,12 @@ public:
         return (TFLOAT)(TINT)(RandRaw() >> 1) * 9.3132257E-10f - 1.0f;
     }
 
-    // OpenBarnyard's TRandom::GetFloatMinMax.
+    // OpenBarnyard's TRandom::GetFloatMinMax. Through GetFloat(): under
+    // -ffast-math (game/Unk7F1E2298.cpp) a written-out product folds
+    // (a_fUpper - a_fLower) into the scale constant; the original doesn't.
     TFLOAT GetFloatMinMax(TFLOAT a_fLower, TFLOAT a_fUpper)
     {
-        return (a_fUpper - a_fLower) * ((TFLOAT)(TINT)(RandRaw() >> 1) * 4.6566129E-10f) + a_fLower;
+        return (a_fUpper - a_fLower) * GetFloat() + a_fLower;
     }
 
     // (a_fUpper - a_fLower) times a random float in [0, 1): GetFloatMinMax
