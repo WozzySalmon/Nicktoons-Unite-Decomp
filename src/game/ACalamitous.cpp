@@ -698,7 +698,7 @@ void ACalamitous::Unk7F07BFF8(TFLOAT a_fDeltaTime)
         vTuning.y = 0.1f;
         vTuning.z = 9.0f;
         vTuning.w = 18.0f;
-        if (Unk7F082520(vDirection, m_fUnk234, a_fDeltaTime, 0.05f, vTuning.x, vTuning.y, vTuning.z, vTuning.w) == 1)
+        if (Unk7F082520(vDirection, a_fDeltaTime, m_fUnk234, 0.05f, vTuning.x, vTuning.y, vTuning.z, vTuning.w) == 1)
             m_fUnk234 = 0.0f;
     }
     TRef<AModelInstance> oModel(GetModelRef(this));

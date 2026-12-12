@@ -245,7 +245,7 @@ void AJellyFish::Unk7F0D4604(TFLOAT a_fDeltaTime)
     vDir.NormaliseXZ();
 
     TFLOAT fOut = 0.5f;
-    this->Unk7F082520(vDir, fOut, a_fDeltaTime, 0.05f, lbl_801984C8, 0.1f, 1.0f, 18.0f);
+    this->Unk7F082520(vDir, a_fDeltaTime, fOut, 0.05f, lbl_801984C8, 0.1f, 1.0f, 18.0f);
 
     m_pAnimD0->GetModelRef()->Unk7F05BD54(m_vTranslation, Unk7F084050());
 }

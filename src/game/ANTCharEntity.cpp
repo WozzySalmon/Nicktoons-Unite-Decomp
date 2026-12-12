@@ -840,7 +840,7 @@ void ANTCharEntity::Unk7F07BFF8(TFLOAT a_fDeltaTime)
         vDirection.NormaliseXZ();
         TVector4 vUnk;
         Unk7F07BE88(Unk7F084624(), vUnk);
-        if (Unk7F082520(vDirection, m_fUnk234, a_fDeltaTime, Unk7F0804F8(), vUnk.x, vUnk.y, vUnk.z, vUnk.w) == 1)
+        if (Unk7F082520(vDirection, a_fDeltaTime, m_fUnk234, Unk7F0804F8(), vUnk.x, vUnk.y, vUnk.z, vUnk.w) == 1)
             m_fUnk234 = 0.0f;
     }
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());

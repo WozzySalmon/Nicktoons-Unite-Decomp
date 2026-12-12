@@ -100,7 +100,7 @@ void ANTWorldEntity::Unk7F082450(TFLOAT a_fDeltaTime)
     }
 }
 
-TINT ANTWorldEntity::Unk7F082520(const TVector4 &a_rcDirection, TFLOAT &a_rfOut, TFLOAT a_fDeltaTime,
+TINT ANTWorldEntity::Unk7F082520(const TVector4 &a_rcDirection, TFLOAT a_fDeltaTime, TFLOAT &a_rfOut,
                                  TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5)
 {
     TVector4 vForward = Unk7F083F24().AsBasisVector4(BASISVECTOR_FORWARD);

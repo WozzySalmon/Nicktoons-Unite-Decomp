@@ -107,9 +107,10 @@ public:
     void Unk7F0827A0();
     // Calls slot 8 of every component.
     void Unk7F082720();
-    // AJellyFish's slot 97 passes a normalised direction, a float written
-    // through r5, the frame time and five tuning floats.
-    TINT Unk7F082520(const TVector4 &a_rcDirection, TFLOAT &a_rfOut, TFLOAT a_fDeltaTime,
+    // AJellyFish's slot 97 passes a normalised direction, the frame time, a
+    // float written through r5 and five tuning floats (ANTCharEntity's call
+    // sets f1 up before r5, so the frame time comes first).
+    TINT Unk7F082520(const TVector4 &a_rcDirection, TFLOAT a_fDeltaTime, TFLOAT &a_rfOut,
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5);
     // The index of a knockback name ("kb_none"...), 0 if unknown.
     TINT Unk7F082A9C(const TCHAR *a_szName);
