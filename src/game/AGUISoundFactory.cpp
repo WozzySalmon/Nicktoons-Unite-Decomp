@@ -13,44 +13,26 @@ AGUISoundFactory::AGUISoundFactory() : m_oUnk4(10, 0)
 
 AGUISoundFactory::~AGUISoundFactory()
 {
-    TUnk4 *pUnk = &m_oUnk4;
-    if (pUnk->m_pUnk10 != TNULL) {
-        TINT iCount = *(TINT *)((TUINT8 *)pUnk->m_pUnk10 - 8);
-        TUnk7F035610 *pEntry = pUnk->m_pUnk10 + iCount;
-        if (pUnk->m_pUnk10 != pEntry) {
-            do {
-                pEntry--;
-                pEntry->m_oName0.~PPropertyName();
-            } while (pUnk->m_pUnk10 != pEntry);
-        }
-        TFree((TUINT8 *)pUnk->m_pUnk10 - 8);
-    }
 }
 
+// NonMatching (1 word): the original keeps the key's address in a second
+// register (`mr r18, r28`) for the key's destructor after the search; here
+// the destructor forms it again (tried an inline key destructor, Find taking
+// the key by value or without its pointer copy).
 TINT16 AGUISoundFactory::GetSoundID(const PPropertyName &a_rcName)
 {
-    PPropertyName oName;
-    oName = a_rcName;
-
-    TUnk7F0356A0 it;
-    it = Unk7F0356A0(oName);
-    TINT16 iResult = -1;
-    if (!it.Unk7F035914())
-        iResult = it.Unk7F035B88().m_iUnkA;
-    return iResult;
+    SoundArray::Iterator it = m_oUnk4.Find(TUnk7F035610(a_rcName));
+    if (!(it == m_oUnk4.End()))
+        return it->m_iUnkA;
+    return -1;
 }
 
 TINT16 AGUISoundFactory::Unknown_0x18(const PPropertyName &a_rcName)
 {
-    PPropertyName oName;
-    oName = a_rcName;
-
-    TUnk7F0356A0 it;
-    it = Unk7F0356A0(oName);
-    TINT16 iResult = -1;
-    if (!it.Unk7F035914())
-        iResult = it.Unk7F035B88().m_iUnkA;
-    return iResult;
+    SoundArray::Iterator it = m_oUnk4.Find(TUnk7F035610(a_rcName));
+    if (!(it == m_oUnk4.End()))
+        return it->m_iUnkA;
+    return -1;
 }
 
 PPropertyName AGUISoundFactory::Unknown_0x1C()
