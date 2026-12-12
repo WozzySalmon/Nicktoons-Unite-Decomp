@@ -1694,3 +1694,4 @@ NotifyDescendantRemoved__10TGUIScreenP10TGUIWidgetT1	game/TGUIScreen	7F2682C0	cl
 NotifyDescendantCantFocus__10TGUIScreenP10TGUIWidget	game/TGUIScreen	7F267F1C	claude	2026-12-12	matched	rewritten as OpenBarnyard's NotifyDescendantCantFocus (focus-grab loop inlined, no pointer-grab test, event new widget = a_pWidget); renamed from Unk7F267F1C
 SetPointerPosition__10TGUIScreenii	game/TGUIScreen	7F267AF0	claude	2026-12-12	matched	clamped values assigned back to the parameters (the original stores them in the parameters' slots)
 DeinitialiseClass__10TGUIScreen	game/TGUIScreen	7F266AB0	claude	2026-12-12	matched	ms_oPropertySet/Ordered names were swapped in symbols.txt (GetPropertyInfoSet loads 0x80195F7C); the set is cleared first
+DeinitialiseClass__10TGUIWidget	game/TGUIWidget	7F271E24	claude	2026-12-12	matched	written out as TGUIScreen's (no DestroyPropertySets inline), set cleared first

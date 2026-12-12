@@ -64,6 +64,9 @@ public:
     static TPString8Static ms_strType;
 };
 
+// Unused: TGUIWidget and TGUIScreen write it out in DeinitialiseClass. Through
+// this inline the loop doesn't keep the iterator's address in a register, as
+// the original does.
 inline void TGUIDeserialisable::DestroyPropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet)
 {
     PropertySet::Iterator it = a_rpSet->Begin();
@@ -78,8 +81,8 @@ inline void TGUIDeserialisable::DestroyPropertySets(PropertySet *&a_rpSet, Prope
     if (a_rpOrderedSet)
         delete a_rpOrderedSet;
 
-    a_rpOrderedSet = TNULL;
     a_rpSet = TNULL;
+    a_rpOrderedSet = TNULL;
 }
 
 inline void TGUIDeserialisable::AddPropertySpec(PropertySet *&a_pSet, PropertySet *&a_pOrderedSet, TGUIPropertySpec *a_pSpec)

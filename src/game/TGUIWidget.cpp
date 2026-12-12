@@ -1626,6 +1626,17 @@ void TGUIWidget::InitialiseClass()
 void TGUIWidget::DeinitialiseClass()
 {
     ms_oWidgetInfo.Clear();
-    DestroyPropertySets(ms_oPropertySet, ms_oPropertySetOrdered);
+    TGUIDeserialisable::PropertySet::Iterator it = ms_oPropertySet->Begin();
+    TGUIDeserialisable::PropertySet::Iterator itEnd = ms_oPropertySet->End();
+    for (; it.Index() != itEnd.Index(); ++it) {
+        if (*it)
+            delete *it;
+    }
+    if (ms_oPropertySet)
+        delete ms_oPropertySet;
+    if (ms_oPropertySetOrdered)
+        delete ms_oPropertySetOrdered;
+    ms_oPropertySet = TNULL;
+    ms_oPropertySetOrdered = TNULL;
     TGUIMemory::ms_oMemoryPile.Free();
 }
