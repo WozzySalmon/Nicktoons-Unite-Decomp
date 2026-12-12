@@ -20,8 +20,8 @@ void TUnk7F1F6C94::Unk7F1F6ED4(TFLOAT a_fDelta)
         } while (iRandom == m_iIndex);
         m_iIndex = iRandom;
     }
-    m_fUnk0 = m_oVector[m_iIndex].m_fFirst;
-    m_fUnk4 = m_oVector[m_iIndex].m_fSecond;
+    m_fUnk0 = m_oVector.At(m_iIndex).m_fFirst;
+    m_fUnk4 = m_oVector.At(m_iIndex).m_fSecond;
 }
 
 TUnk7F1F6C94::~TUnk7F1F6C94()

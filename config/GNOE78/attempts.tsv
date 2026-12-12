@@ -1648,3 +1648,4 @@ Unk7F13F020__12TUnk7F13ED24P14ANTWorldEntityi	Unk7F13ED24	7F13F020	claude	2026-1
 Update__12TUnk7F1DB0E0f	Unk7F1DB0E0	7F1DB18C	claude	2026-12-12	matched	matches with -ffast-math (the while loop's first test is the reverse of its last)
 Unk7F1F6ED4__12TUnk7F1F6A24f	TUnk7F1F6A24	7F1F6AEC	claude	2026-12-12	matched	matches with -ffast-math
 Unk7F16D8D4__FPfT0RC8TVector4N22	Unk7F16D8D4	7F16D8D4	claude	2026-12-12	matched	matches with -ffast-math (also Unk7F16DA10)
+Unk7F1F6ED4__12TUnk7F1F6C94f	TUnk7F1F6C94	7F1F6CD0	claude	2026-12-12	matched	m_oVector.At(m_iIndex) reads + -ffast-math (cflags_game_fastmath)

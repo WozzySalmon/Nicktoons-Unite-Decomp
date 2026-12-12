@@ -109,15 +109,14 @@ The evidence:
 - Compiling every unit with `-ffast-math` (fncmp `--all -- -ffast-math`) breaks
   59 functions that match today. The flag also reorders float arithmetic
   (`(b - a) * k * r + a`), so most files did not use it. It made these units
-  match completely: `TUnk7F1F6A24`, `Unk7F13ED24`, `Unk7F1DB0E0` (all three
-  now linked). It also made 2 more functions of `Unk7F16D8D4` match.
+  match completely: `TUnk7F1F6A24`, `Unk7F13ED24`, `Unk7F1DB0E0` and
+  `TUnk7F1F6C94` (all now linked). It also made 2 more functions of `Unk7F16D8D4` match.
 
 Rule: give a unit `cflags_game_fastmath` only when its functions match with
 it and the plain build does not, and none of its matching functions break.
 To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
 `-- -ffast-math`. Candidates from the same scan:
 
-- `TUnk7F1F6C94::Unk7F1F6ED4`: 18 to 5 differing instructions.
 - `Unk7F1E9014` (`game/Unk7F1E8EDC.cpp`): it has the loop shape described
   above.
 
