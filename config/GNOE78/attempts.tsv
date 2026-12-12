@@ -1884,3 +1884,6 @@ Unk7F0E486C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E486C	claude	202
 Unk7F0FD15C__12AMiniFleabot	game/AMiniFleabot	7F0FD15C	claude	2026-12-12	closer	row swap as Negate3(v) + SetBasisVector4 (sweep): (2, 163) -> (1, 159) (count gap, differ)
 Unk7F12E6C4__18APropGeneratorMain	game/APropGeneratorMain	7F12E6C4	claude	2026-12-12	closer	row swap as Negate3(v) + SetBasisVector4 (sweep): (3, 608) -> (3, 606) (count gap, differ)
 fn_7F078188	game/Unk7F0777E4	7F078188	claude	2026-12-12	closer	engine operator/DotProduct3 forms applied at every place at once (sweep --all): (1, 286) -> (1, 223) (count gap, differ)
+Unk7F07C86C__7AWalkerf	game/AWalker	7F0F4E30	claude	2026-12-12	nochange	vFace copy store order: TVector4(...) temp, named temp, Unk7F298D20 copy: no better
+fn_7F1A4FF8	game/AZombieBase	7F1A4FF8	claude	2026-12-12	nochange	2 off: original sets r4 (this) before r3 (pSpawned) for AGhost::Unk7F0D8158; casts of this to ANTWorldEntity/ANTCharEntity/TObject/void* no change
+Unk7F179210__26AProjectileAirBlastGrenadef	game/AProjectileAirBlastGrenade	7F179210	claude	2026-12-12	nochange	4 off (r20/r21 class registers): entity local 159, IsA-first condition 17, GetClass()->IsA for either class 34/64
