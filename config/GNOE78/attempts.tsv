@@ -1715,3 +1715,4 @@ Update__5ASSeqf	game/ASSeq	7F238914	claude	2026-12-12	matched	ActivateActors tak
 __12TUnk7F057970	game/TUnk7F057970	7F057970	claude	2026-12-12	matched	matrix rows set through ((TVector4*)&m)[r] in order 2,3,0,1 (AsBasisVector4's inline this gives other regs); scalar order from stmtswap
 _._12TUnk7F057970	game/TUnk7F057970	7F057C4C	claude	2026-12-12	matched	shader loop is a counted i<4 loop (biv eliminated to cmpw p<=last); 1A0 cleared before 1A4
 CreateSurfaces__16ABINKMoviePlayer	game/ABINKMoviePlayer	7F051D04	claude	2026-12-12	matched	frame had 32 untouched bytes below the conversion slot: two unused TVector4 locals
+DrawMovie__16ABINKMoviePlayerP9TViewport	game/ABINKMoviePlayer	7F051BC4	claude	2026-12-12	matched	colour is &TGUIColour(0xFFFFFFFF, ARGB) temporary in the call; rect vectors copy-initialised inside the loop

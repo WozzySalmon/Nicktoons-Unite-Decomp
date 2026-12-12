@@ -12,6 +12,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TFile.h"
 #include "toshi/TViewport.h"
+#include "toshi/TGUIColour.h"
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TUnk7F2B45F4.h"
 #include "toshi/TStringManager.h"
@@ -163,18 +164,15 @@ TBOOL ABINKMoviePlayer::DrawMovie(TViewport *a_pViewport)
 {
     if (IsMoviePlaying()) {
         ASpriteShader *pShader = ASpriteShader::ms_pSingleton;
-        TUINT8 aColour[4];
-        aColour[0] = 0xFF;
-        aColour[3] = 0xFF;
-        aColour[1] = 0xFF;
-        aColour[2] = 0xFF;
-        pShader->SetColour(aColour);
-        TVector2 vPos1, vPos2, vUV1, vUV2;
+        // Opaque white, built as a temporary in the call (ProDG takes the
+        // address of a temporary): the shader's vtable is loaded before the
+        // colour's stores, as in the original.
+        pShader->SetColour(&TGUIColour(0xFFFFFFFF, TGUIColour::ARGB));
         for (TINT i = 0; i < 6; i++) {
-            vPos1 = m_oRect.Pos1;
-            vPos2 = m_oRect.Pos2;
-            vUV1 = m_oRect.UV1;
-            vUV2 = m_oRect.UV2;
+            TVector2 vPos1 = m_oRect.Pos1;
+            TVector2 vPos2 = m_oRect.Pos2;
+            TVector2 vUV1 = m_oRect.UV1;
+            TVector2 vUV2 = m_oRect.UV2;
             pShader->SetMaterial(m_oRect.pMaterial);
             pShader->Unk7F04AEA0(vPos1.x, vPos1.y, vPos2.x, vPos2.y, -10.0f, vUV1.x, vUV1.y, vUV2.x, vUV2.y);
         }
