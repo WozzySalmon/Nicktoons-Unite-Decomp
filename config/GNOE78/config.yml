@@ -34,6 +34,29 @@ block_relocations:
 # The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
 # through a symbol; dtk only finds relocations into sections.
 add_relocations:
+# Raw `lis` loads dtk could not pair with their @l (hoisted, or on one of
+# two paths into a shared lfs/addi); the target is the @l use that follows.
+- source: .vmtext:0x7F1361D8
+  type: ha
+  target: _9TMatrix44.IDENTITY
+- source: .vmtext:0x7F23E8C8
+  type: ha
+  target: lbl_800A7E6C
+- source: .vmtext:0x7F22B8C0
+  type: ha
+  target: lbl_800A62C8
+- source: .vmtext:0x7F22B8D0
+  type: ha
+  target: lbl_800A62CC
+- source: .vmtext:0x7F182DF4
+  type: ha
+  target: _vt.12TUnk7F182EBC
+- source: .vmtext:0x7F078388
+  type: ha
+  target: g_cvCollisionOscillateDot
+- source: .vmtext:0x7F18E918
+  type: ha
+  target: lbl_8008CEAC
 # AGiantClam::Unk7F082B5C: the loop's two @ha loads are hoisted away from
 # their lfs, so dtk does not pair them.
 - source: .vmtext:0x7F0E01C4
