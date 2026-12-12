@@ -29,6 +29,9 @@ class TUnk7F0A8010;
 struct TUnk7F0A8010Iterator {
     TUnk7F0A8010Iterator() {}
     TUnk7F0A8010Iterator(TUnk7F0A8010 *a_pList, TINT a_iIndex);
+    // User-declared: the iterator is returned through a hidden pointer
+    // argument with no `crclr` at the call (a plain struct return has one).
+    TUnk7F0A8010Iterator(const TUnk7F0A8010Iterator &a_rcOther) : m_iIndex(a_rcOther.m_iIndex), m_pList(a_rcOther.m_pList) {}
 
     TINT m_iIndex;          // 0x0
     TUnk7F0A8010 *m_pList;  // 0x4
@@ -53,10 +56,9 @@ public:
     // positions (fn_7F0A81DC puts them in a fan around the player).
     void Unk7F0A81DC() __asm__("fn_7F0A81DC");
     TUnk7F0A8010Entry *Unk7F0A8614();
-    // Takes an entry out and moves the later ones down (fn_7F0A8644).
-    // (The result goes through a pointer, not a hidden return slot.)
-    static void Unk7F0A8644(TUnk7F0A8010Iterator *a_pOut, TUnk7F0A8010 *a_pList,
-                            const TUnk7F0A8010Iterator *a_pIterator) __asm__("fn_7F0A8644");
+    // Takes an entry out and moves the later ones down (fn_7F0A8644);
+    // returns an iterator to the same index.
+    TUnk7F0A8010Iterator Unk7F0A8644(const TUnk7F0A8010Iterator &a_rcIterator) __asm__("fn_7F0A8644");
 
     TINT m_iUnk00;                 // 0x0: the number of entries
     TUINT8 m_aUnk04[0xC];          // 0x4..0xF

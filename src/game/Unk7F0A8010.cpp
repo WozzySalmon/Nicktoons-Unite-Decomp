@@ -46,13 +46,12 @@ void *TUnk7F0A8010::Unk7F0A80D0(ANTCharEntity *a_pTarget)
 void TUnk7F0A8010::Unk7F0A8144(ANTWorldEntity *a_pOwner)
 {
     for (TINT i = 0; i < Unk7F0A7104(); i++) {
-        if (m_aEntries[i].m_pTarget == (ANTCharEntity *)a_pOwner) {
-            m_aEntries[i].m_pTarget = TNULL;
-            TUnk7F0A8010Iterator oResult;
-            TUnk7F0A8010Iterator oIterator(this, i);
-            Unk7F0A8644(&oResult, this, &oIterator);
+        TUnk7F0A8010Entry *pEntries = m_aEntries;
+        if (pEntries[i].m_pTarget == (ANTCharEntity *)a_pOwner) {
+            pEntries[i].m_pTarget = TNULL;
+            Unk7F0A8644(TUnk7F0A8010Iterator(this, i));
             Unk7F0A81DC();
-            break;
+            return;
         }
     }
 }
@@ -124,26 +123,22 @@ TUnk7F0A8010Entry *TUnk7F0A8010::Unk7F0A8614()
     return &m_aEntries[m_iUnk00++];
 }
 
-TUnk7F0A8010Iterator::TUnk7F0A8010Iterator(TUnk7F0A8010 *a_pList, TINT a_iIndex)
+inline TUnk7F0A8010Iterator::TUnk7F0A8010Iterator(TUnk7F0A8010 *a_pList, TINT a_iIndex)
 {
     m_iIndex = a_iIndex;
     m_pList = a_pList;
 }
 
-void TUnk7F0A8010::Unk7F0A8644(TUnk7F0A8010Iterator *a_pOut, TUnk7F0A8010 *a_pList,
-                               const TUnk7F0A8010Iterator *a_pIterator)
+TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8644(const TUnk7F0A8010Iterator &a_rcIterator)
 {
-    TINT i = a_pIterator->m_iIndex;
-    while (i < a_pList->m_iUnk00 - 1) {
-        a_pList->m_aEntries[i] = a_pList->m_aEntries[i + 1];
+    TINT i = a_rcIterator.m_iIndex;
+    while (i < m_iUnk00 - 1) {
+        m_aEntries[i] = m_aEntries[i + 1];
         i++;
     }
-    TUnk7F0A8010Entry *pLast = &a_pList->m_aEntries[a_pList->m_iUnk00 - 1];
-    TUnk7F0A8010Entry oEmpty;
-    *pLast = oEmpty;
-    a_pList->m_iUnk00--;
-    a_pOut->m_pList = a_pList;
-    a_pOut->m_iIndex = a_pIterator->m_iIndex;
+    m_aEntries[m_iUnk00 - 1] = TUnk7F0A8010Entry();
+    m_iUnk00--;
+    return TUnk7F0A8010Iterator(this, a_rcIterator.m_iIndex);
 }
 
 inline TUnk7F0A8010Entry::TUnk7F0A8010Entry()
