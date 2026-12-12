@@ -154,7 +154,7 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 fTime = fTime - g_fUnk80195BF4;
             if (!(fTime <= g_fUnk80195BF8))
                 fTime = g_fUnk80195BF8;
-            if (pNode->m_fUnk8 < 0.0f)
+            if (!(pNode->m_fUnk8 >= 0.0f))
                 fTime = -fTime;
             fTotal = fTotal + fTime;
         }
@@ -174,7 +174,7 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
         SNode *pNode = (SNode *)m_oList1A0.List()->PopBack();
         if (m_fUnk170 >= 0.0f) {
             TFLOAT fValue = m_fUnk170 * pNode->m_fUnk8;
-            if (fabs(fValue) < g_fUnk80195C04)
+            if (!(fabs(fValue) >= g_fUnk80195C04))
                 fValue = g_fUnk80195C04;
 
             TVector4 oPos;

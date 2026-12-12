@@ -1986,3 +1986,4 @@ Update__12TUnk7F1F53C4f	game/Unk7F1F53C4	7F1F59A4	claude	2026-12-12	closer	float
 fn_7F2A2D4C	toshi/TSkeleton	7F2A2D4C	claude	2026-12-12	closer	float compares inside conditions flipped to the negated/plain form (sweep): (10, 389) -> (8, 400) (count gap, differ)
 fn_7F2A3710	toshi/TSkeleton	7F2A3710	claude	2026-12-12	closer	float compares inside conditions flipped to the negated/plain form (sweep): (7, 168) -> (0, 143) (count gap, differ)
 fn_7F2A428C	toshi/Unk7F2A40E0	7F2A428C	claude	2026-12-12	closer	float compares inside conditions flipped to the negated/plain form (sweep): (15, 287) -> (13, 287) (count gap, differ)
+Unk7F082B5C__11APropSeesawf	game/APropSeesaw	7F15AE4C	claude	2026-12-12	closer	float compare flipped (sweep round 2): (34, 349) -> (32, 349) (count gap, differ)
