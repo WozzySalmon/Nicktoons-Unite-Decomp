@@ -192,8 +192,8 @@ TBOOL ABarHudElement::Unk7F01671C(void *a_pOwner, TINT *a_pData)
     m_iUnk6C = (TINT)((TFLOAT)m_iUnk5C * m_fUnk84);
     m_iUnk78 = (TINT)((TFLOAT)m_iUnk68 * m_fUnk80);
     m_iUnk70 = (TINT)((TFLOAT)m_iUnk60 * m_fUnk88);
-    m_oRect3C.Set((TINT)m_fUnk18, (TINT)m_fUnk1C, m_iUnk70, m_iUnk78);
-    m_oRect4C.Set((TINT)m_fUnk18, (TINT)m_fUnk1C, m_iUnk74, m_iUnk6C);
+    m_oRect3C.Set((TINT)m_fUnk18, (TINT)m_fUnk1C, m_iUnk74, m_iUnk6C);
+    m_oRect4C.Set((TINT)m_fUnk18, (TINT)m_fUnk1C, m_iUnk78, m_iUnk70);
     pContext->DrawFilledRectangle(m_oRect3C, m_oColour8C);
     pContext->DrawFilledRectangle(m_oRect4C, m_oColour90);
     return TTRUE;
