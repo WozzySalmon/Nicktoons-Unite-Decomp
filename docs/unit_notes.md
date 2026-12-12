@@ -21431,3 +21431,12 @@ Not fixed:
   start with TUnk7F1538B0Vector's (0x18, referenced by Unk7F0828CC), then
   APropTravelator's three; here the two local vector vtables come after
   them.
+
+### game/Unk7F062D44 linked
+
+- All 18 functions verify: `fn_7F064734` reads the query's mask into a local
+  and tests `object & mask`; `fn_7F063950` tests `!(d < 0.0f)` and keeps the
+  hit list's address in a local for `Begin`/`End`.
+- The unit wrote an out-of-line copy of `TUnk801958E8::GetSingleton` (the
+  class's vtable is here, so `-fno-weak` writes every inline member):
+  it is `TSTRIPPED` and defined after the class now.

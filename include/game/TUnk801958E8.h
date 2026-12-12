@@ -97,8 +97,15 @@ public:
                       TVector4 *a_pStart, TVector4 *a_pHit, TVector4 *a_pScaled) __asm__("fn_7F063950");
 
     static TUnk801958E8 *ms_pSingleton __asm__("lbl_801958E8");
-    static TUnk801958E8 *GetSingleton() { return ms_pSingleton; }
+    // Inline everywhere; the original writes no copy of it (defined after
+    // the class: GCC ignores the section attribute on an in-class body).
+    static TSTRIPPED TUnk801958E8 *GetSingleton();
 };
+
+inline TUnk801958E8 *TUnk801958E8::GetSingleton()
+{
+    return ms_pSingleton;
+}
 
 inline TUnk801958E8Singleton::TUnk801958E8Singleton()
 {
