@@ -317,9 +317,9 @@ TINT AJellyFish::Unk7F0D4B14()
 
     if (m_oEntries.Unk7F0D5074() > 1) {
         if (m_iUnk194 + 1 >= m_oEntries.Unk7F0D5074())
-            m_oUnk1C0 = m_oEntries.m_pEntries[0].m_oUnk10.m_oPos;
+            m_oUnk1C0 = m_oEntries.GetEntries()[0].m_oUnk10.m_oPos;
         else
-            m_oUnk1C0 = m_oEntries.m_pEntries[m_iUnk194 + 1].m_oUnk10.m_oPos;
+            m_oUnk1C0 = m_oEntries.GetEntries()[m_iUnk194 + 1].m_oUnk10.m_oPos;
         m_iUnk268 = 1;
         return 1;
     }

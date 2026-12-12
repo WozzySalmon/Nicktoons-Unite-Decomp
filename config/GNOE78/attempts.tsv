@@ -1838,3 +1838,4 @@ Unk7F0FC574__12AMiniFleabot	game/AMiniFleabot	7F0FC574	claude	2026-12-12	closer	
 Unk7F0E4AA8__19AJellyFishHarvester	game/AJellyFishHarvester	7F0E4AA8	claude	2026-12-12	closer	GetTranslation() for a bare m_vTranslation read (trysub): count off 1 -> 1, differ 200 -> 165
 Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	2026-12-12	closer	GetTranslation() for a bare m_vTranslation read (trysub): count off 1 -> 1, differ 756 -> 628
 Unk7F082B5C__18APropGeneratorMainf	game/APropGeneratorMain	7F12D230	claude	2026-12-12	closer	GetTranslation() for a bare m_vTranslation read (trysub): count off 82 -> 81, differ 396 -> 396
+Unk7F0D4B14__10AJellyFish	game/AJellyFish	7F0D4B14	claude	2026-12-12	matched	entries read through m_oEntries.GetEntries()[i] (inline: keeps &m_oEntries in r29 from the size loop)
