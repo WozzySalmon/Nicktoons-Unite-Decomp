@@ -47,9 +47,7 @@
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnkGUIElement.h"
 #include "game/AKeyFrameLibraryManager.h"
-#include "game/AModelLoader.h"
 #include "game/ASkinShaderHAL.h"
-#include "game/ASpriteShaderHAL.h"
 #include "game/ASysShaderHAL.h"
 #include "game/AWorldShaderHAL.h"
 #include "game/AModelInstance.h"
@@ -66,7 +64,6 @@
 
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
-extern const TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
 
 void Unk7F05F410(TUnk7F05EF50 *a_pManager, TINT a_iKey) __asm__("Unk7F05F410__12TUnk7F05EF50P14AModelInstance");
 
@@ -83,6 +80,9 @@ static inline TFLOAT PlaneDistance(const TVector4 &a_rPlane, const TVector4 &a_r
 {
     return a_rPlane.x * a_rPoint.x + a_rPlane.y * a_rPoint.y + a_rPlane.z * a_rPoint.z - a_rPlane.w;
 }
+
+// A stripped function's 0.0 comes before the constructor's 1.0.
+static TSTRIPPED TFLOAT TUnk7F059C10_StrippedZero() { return 0.0f; }
 
 TUnk7F059C10::TUnk7F059C10(void *a_pUnk4, void *a_pUnk8)
     : m_pUnk4(a_pUnk4), m_pUnk8((TUnk7F086FF4 *)a_pUnk8)
@@ -210,7 +210,7 @@ void TUnk80195870::Unk7F05A07C()
             TUnk80195870Item *pItem = (TUnk80195870Item *)it.m_pNode;
             ((AModelInstance *)pItem->m_iKey)->Unk7F05BBDC(pItem->m_oMatrix);
             ((AModelInstance *)pItem->m_iKey)->Unk7F05C010(1);
-            ((AModelInstance *)pItem->m_iKey)->Unk7F05C5A0(lbl_8004F1B0);
+            ((AModelInstance *)pItem->m_iKey)->Unk7F05C5A0(1.0f);
             ((AModelInstance *)pItem->m_iKey)->Unk7F05D8B4();
             ((TUnk7F2A40E0 *)((AModelInstance *)pItem->m_iKey)->m_pUnk04)->RenderIfVisible();
             ((AModelInstance *)pItem->m_iKey)->Unk7F05C010(0);
