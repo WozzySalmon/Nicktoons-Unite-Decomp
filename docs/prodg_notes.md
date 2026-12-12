@@ -1603,6 +1603,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   const` float) are zero-filled with `memset` and then stored field by
   field behind a `.sbss` guard. The compiled names are `NAME.N` for the
   object and `_.tmp_0.N+1` for the guard (AGhostPirate's colour table).
+  `N` counts the declarations compiled before it in the unit, so adding or
+  removing an earlier function, local or include shifts it, and the names
+  in `symbols.txt` stop pairing (objdiff shows `NAME.1966` against
+  `NAME.1975`). Rename the symbols to the current numbers after such a
+  change (Unk7F1D08E0 and AAINetworkCreationState had drifted by 9 and 18).
 - **Base sub-object pointers:** in the AGhost classes `ANTCharEntity` sits
   at `this + 0x10`. Taking `static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))`
   into a local before `new` gives the original's early
