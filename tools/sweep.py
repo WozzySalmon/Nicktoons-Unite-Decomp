@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Try one source rewrite in every unit that still has differing functions.
+
+Usage: tools/sweep.py PATTERN REPLACEMENT [-j JOBS] [--files FILE...]
+
+PATTERN and REPLACEMENT are as in tools/trysub.py (a Python regular
+expression over the whole file, and its replacement). The script:
+
+1. picks the units whose fncmp snapshot (build/GNOE78/fncmp/) has a
+   differing function and whose source matches PATTERN (or takes --files);
+2. runs tools/trysub.py on each file, JOBS at a time (default 10), which
+   keeps a single change only when some function gets better and none worse;
+3. compares each changed file with its committed copy (`git show HEAD:`)
+   using `fncmp --all`, and puts the committed copy back unless a function
+   became VERIFIED, or the file's total of differing instructions did not go
+   up while the total instruction-count gap or the differing total went down.
+   trysub ranks the count gap first, so a change can pass it while making
+   many more instructions differ; this step drops those.
+
+Run it on a clean tree (it compares with HEAD) and don't build while it
+runs. Read the kept changes before committing: a rewrite can compile to the
+same code for a different reason, or change behaviour.
+
+Rewrites that paid off in Nicktoons Unite: `a.Unk7F299154(b)` ->
+`TVector4::DotProduct3(a, b)`, `v.Multiply(f);` -> `v *= f;`,
+`v.Multiply(a, b);` -> `v = a * b;`, `TVector4 v = x;` <-> `TVector4 v; v = x;`,
+bare `m_vTranslation` -> `GetTranslation()`.
+"""
+import argparse
+import glob
+import os
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+
+def candidate_files(pattern):
+    rx = re.compile(pattern)
+    files = []
+    for snap in sorted(glob.glob("build/GNOE78/fncmp/*.txt")):
+        if " differs " not in open(snap).read():
+            continue
+        unit = os.path.basename(snap)[:-4].replace("_", "/", 1)
+        src = f"src/{unit}.cpp"
+        if os.path.exists(src) and rx.search(open(src).read()):
+            files.append(src)
+    return files
+
+
+def score(path):
+    out = subprocess.run([sys.executable, "tools/fncmp.py", path, "--all", "-q"],
+                         capture_output=True, text=True).stdout
+    verified = gap = differ = 0
+    for line in out.splitlines():
+        if " VERIFIED " in line:
+            verified += 1
+        m = re.search(r"(\d+) vs (\d+) insns, (\d+) differ", line)
+        if m and " differs " in line:
+            gap += abs(int(m.group(1)) - int(m.group(2)))
+            differ += int(m.group(3))
+    return verified, gap, differ
+
+
+def judge(path):
+    new = score(path)
+    cur = open(path).read()
+    head = subprocess.run(["git", "show", "HEAD:" + path], capture_output=True, text=True).stdout
+    open(path, "w").write(head)
+    old = score(path)
+    keep = new[0] > old[0] or (new[2] <= old[2] and (new[1] < old[1] or new[2] < old[2]))
+    open(path, "w").write(cur if keep else head)
+    return path, keep, old, new
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("pattern")
+    ap.add_argument("replacement")
+    ap.add_argument("-j", "--jobs", type=int, default=10)
+    ap.add_argument("--files", nargs="*")
+    args = ap.parse_args()
+
+    files = args.files or candidate_files(args.pattern)
+    print(f"sweep: {len(files)} files", flush=True)
+
+    def run(path):
+        out = subprocess.run(["nice", sys.executable, "tools/trysub.py", args.pattern, args.replacement, path],
+                             capture_output=True, text=True).stdout
+        if out:
+            print(out, end="", flush=True)
+
+    with ThreadPoolExecutor(args.jobs) as ex:
+        list(ex.map(run, files))
+
+    changed = subprocess.run(["git", "diff", "--name-only", "--"] + files,
+                             capture_output=True, text=True).stdout.split()
+    with ThreadPoolExecutor(args.jobs) as ex:
+        for path, keep, old, new in ex.map(judge, changed):
+            print(f"{path} {'KEEP' if keep else 'REVERT'} (verified, gap, differ) {old} -> {new}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -92,7 +92,11 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      existing inline setter instead of the field writes:
      `tools/trysub.py PATTERN REPLACEMENT FILES...` tries a regex rewrite at
      each place separately and keeps the ones that make a function better
-     and none worse.
+     and none worse. `tools/sweep.py PATTERN REPLACEMENT` runs it in
+     parallel over every unit with differing functions and then drops the
+     files whose total differing instructions went up (engine inline
+     forms such as `DotProduct3`, `*=` and `a * b` matched several
+     functions this way).
    - For register or order differences that resist that, run decomp-permuter:
      `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
      `nice 19`; only fncmp's `VERIFIED` on its tries counts). Its matches are
