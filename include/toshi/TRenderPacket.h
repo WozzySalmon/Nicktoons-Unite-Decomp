@@ -35,7 +35,7 @@ public:
     TMesh *m_pMesh;       // 0x8
     TUINT8 m_aUnk0C[0x4]; // 0xC..0xF
     TMatrix44 m_oModelViewMatrix; // 0x10
-    TUINT32 m_uiUnk50;    // 0x50: flags (world) / skeleton pointer (skin)
+    TUINT32 m_uiUnk50;    // 0x50: the context's skeleton instance (world and skin meshes)
     TMaterial *m_pUnk54;  // 0x54
     TVector3 m_oUnk58;     // 0x58: ambient/skin colour
     TVector3 m_oUnk64;    // 0x64: the renderer's light colour, first row

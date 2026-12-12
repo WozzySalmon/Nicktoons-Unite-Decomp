@@ -358,7 +358,7 @@ TBOOL AWorldMeshHAL::Render()
     TRenderPacket *pPacket = pReg->AddRenderPacket(this);
     pPacket->SetModelViewMatrix(*pMatrix);
 
-    pPacket->m_uiUnk50 = pContext->m_eFlags;
+    pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
     pPacket->m_oUnk58 = pContext->m_AmbientColor.AsVector3();
     pPacket->m_oUnk64 = pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT);
 
