@@ -21633,3 +21633,12 @@ Not fixed:
   TUnk7F055728, Unk7F064A8C, Unk7F0777E4). fn_7F056B20 went 339 -> 2 and
   matched once width and height are read as `rParams.fWidth` then
   `rParams.fHeight` from `GetViewportParams()`.
+
+### operator*= / operator/= sweep (+2520)
+
+- `tools/trysub.py` rewrote `v.Multiply(f);` as `v *= f;` and `v.Divide(f);`
+  as `v /= f;` in the 59 units with differing functions; 9 places kept.
+  Matched: Unk7F0B6614 fn_7F0B856C (+1620), TUnk7F053E80::Unk7F054054
+  (+900). Closer: TMath fn_7F290F14 (267 -> 19), AAIMoveProbe fn_7F1BC054
+  (102 -> 45), AProjectileGhostFist Unk03, Unk7F0B6614 fn_7F0B7290,
+  AFleabotBoss, Unk7F1DB3D8 fn_7F1DC20C, TUnk7F1DC898Beam::Unk7F1DD090.

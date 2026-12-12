@@ -224,7 +224,7 @@ void TUnk7F1DB3D8::Unk7F1DC20C(TVector4 a_vTarget)
     TFLOAT fLength = vDirection.Magnitude() + 0.075f;
     vDirection.Normalise();
     TVector4 vSide = vDirection;
-    vSide.Multiply(0.4f);
+    vSide *= 0.4f;
     vSide.RotateY(-lbl_801984CC);
     vLeft.x += vSide.x;
     vLeft.y += vSide.y;

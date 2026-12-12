@@ -703,7 +703,7 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, T
     TINT iFlags = 0;
     TVector4 vDirection = a_rvGoal - a_rvStart;
     TFLOAT fDistance = vDirection.Magnitude();
-    vDirection.Divide(fDistance);
+    vDirection /= fDistance;
     if (a_uiFlags & 2)
         iFlags = 8;
 

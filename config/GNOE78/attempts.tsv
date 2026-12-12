@@ -1776,3 +1776,12 @@ fn_7F23015C	game/AParticleEmitLine	7F23015C	claude	2026-12-12	closer	DotProduct3
 Unk10__22AParticleEmitterSpriteP9AParticlePvR8TVector4N33f	game/AParticleEmitterSprite	7F2375E8	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 372 -> 368
 fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 502 -> 501
 fn_7F078188	game/Unk7F0777E4	7F078188	claude	2026-12-12	closer	DotProduct3 rewrite (trysub): 310 -> 294
+fn_7F0B856C	game/Unk7F0B6614	7F0B856C	claude	2026-12-12	matched	operator*= / operator/= rewrite (trysub)
+Unk7F054054__12TUnk7F053E80RC8TVector4fRUcN23R8TVector4	game/TUnk7F053798	7F054054	claude	2026-12-12	matched	operator*= / operator/= rewrite (trysub)
+fn_7F0B7290	game/Unk7F0B6614	7F0B7290	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 405 -> 392
+fn_7F1BC054	game/AAIMoveProbe	7F1BC054	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 102 -> 45, insn count now equal
+fn_7F290F14	toshi/TMath	7F290F14	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 267 -> 19, insn count now equal
+Unk03__20AProjectileGhostFistf	game/AProjectileGhostFist	7F184698	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 317 -> 251
+Unk7F080534__12AFleabotBossP20AAnimationBreakpointPv	game/AFleabotBoss	7F100FA0	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 253 -> 252
+fn_7F1DC20C	game/Unk7F1DB3D8	7F1DC20C	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 33 -> 32
+Unk7F1DD090__16TUnk7F1DC898BeamRC8TVector4f	game/Unk7F1DC898	7F1DD090	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 3 -> 2 insns off

@@ -230,7 +230,7 @@ void TUnk7F053E80::Unk7F054054(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_
     a_ruc2 = (TINT)(m_aUnk14[2] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucDest0[2]);
 
     TVector4 vDir = m_vec00 - a_rVec;
-    vDir.Divide(a_fUnk);
+    vDir /= a_fUnk;
     TVector4 vSun = lbl_80195864->m_vNormal;
     vSun.Normalise();
     a_rOut = vDir * fBlend + vSun * (1.0f - fBlend);

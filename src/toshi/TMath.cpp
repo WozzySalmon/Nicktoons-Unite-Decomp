@@ -539,7 +539,7 @@ TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a
 {
     TVector4 vecSegment = a_rcEnd - a_rcStart;
     TVector4 vecSegmentDir = vecSegment;
-    vecSegmentDir.Divide(a_fLength);
+    vecSegmentDir /= a_fLength;
 
     // The segment itself crosses the triangle.
     TFLOAT fT;

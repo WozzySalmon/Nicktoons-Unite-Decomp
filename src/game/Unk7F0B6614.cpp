@@ -281,7 +281,7 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
     TVector4 vDir = m_vUnk40;
     if (m_bUnk140 == TTRUE) {
         if (!(vDir.NormaliseXZ() <= 0.0f)) {
-            m_vUnk150.Multiply(5.0f);
+            m_vUnk150 *= 5.0f;
             m_vUnk150.Add(vDir);
             m_vUnk150.Divide(6.0f);
         } else {
@@ -456,7 +456,7 @@ void AGndMotorComponent::Unk7F0B856C(TFLOAT a_fDeltaTime)
     TVector4 vDir = m_vUnk40;
     if (m_bUnk140 == TTRUE) {
         if (!(vDir.NormaliseXZ() <= 0.0f)) {
-            m_vUnk150.Multiply(5.0f);
+            m_vUnk150 *= 5.0f;
             m_vUnk150.Add(vDir);
             m_vUnk150.Divide(6.0f);
         } else {

@@ -593,7 +593,7 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
         else
             fSpeed = g_pUnk80195B1C->m_pUnk8->m_afUnk10[0];
         vVelocity.Normalise();
-        vVelocity.Multiply(fSpeed * 1.2f);
+        vVelocity *= fSpeed * 1.2f;
         vVelocity.y = -5.0f;
         if (m_pUnk510 == TNULL) {
             m_pUnk510 = (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vVelocity);

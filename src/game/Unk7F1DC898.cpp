@@ -142,7 +142,7 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
     TFLOAT fLength = vDirection.Magnitude();
     if (fLength == 0.0f)
         return;
-    vDirection.Multiply(1.0f / fLength);
+    vDirection *= 1.0f / fLength;
 
     void *pFilter = TNULL;
     if (m_pOwner != TNULL)

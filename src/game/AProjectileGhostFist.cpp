@@ -136,7 +136,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
 
             TVector4 oRot;
             TQuaternion::RotateVector(oRot, oQuat, m_mtx60.AsBasisVector4(BASISVECTOR_FORWARD));
-            oRot.Multiply(1.0f);
+            oRot *= 1.0f;
             TVector4 oOut = oRot;
             if (!(pHolder->m_pUnk4->m_uiUnkDC & 0x10))
                 oOut.Add(oPosB0);
