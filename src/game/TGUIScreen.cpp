@@ -365,7 +365,7 @@ TBOOL TGUIScreen::DoAxisMove(TInputInterface::InputEvent *a_pEvent, TUINT a_uiAc
 
 TBOOL TGUIScreen::DoPointerMove(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
 {
-    return NotifyInputEvent(a_pEvent);
+    return UpdatePointerPosition(a_pEvent, a_uiActions);
 }
 
 void TGUIScreen::DoRolloverUpdate()
@@ -375,29 +375,67 @@ void TGUIScreen::DoRolloverUpdate()
     Unk7F267C1C(pWidget, iX, iY);
 }
 
+// OpenBarnyard's GetInputManager() as the game compiles it: the input
+// manager stack's out-of-line Top().
+static inline TGUIInputManager *TopInputManager(TGUIScreen *a_pScreen)
+{
+    return *(TGUIInputManager **)Unk7F0060D4(&a_pScreen->m_iInputManagerTop);
+}
+
 TBOOL TGUIScreen::NotifyInputEvent(TInputInterface::InputEvent *a_pEvent)
 {
     TUINT uiActions = TGUIManager::GetSingleton()->m_oActionMap.FindMapping(a_pEvent->m_iDoodad);
-    TGUIInputManager *pManager = *(TGUIInputManager **)Unk7F0060D4(&m_iInputManagerTop);
     if (uiActions & Action_PointerMove) {
-        TBOOL bResult = pManager->DoPointerMove(a_pEvent, uiActions);
+        TBOOL bResult = TopInputManager(this)->DoPointerMove(a_pEvent, uiActions);
         if (m_bAllowRolloverUpdate)
-            pManager->DoRolloverUpdate();
+            TopInputManager(this)->DoRolloverUpdate();
         return bResult;
     }
     switch (a_pEvent->m_eEventType) {
         case TInputInterface::EVENT_TYPE_GONE_DOWN:
-            return pManager->DoButtonPress(a_pEvent, uiActions);
-        case TInputInterface::EVENT_TYPE_GONE_UP:
-            return pManager->DoButtonRelease(a_pEvent, uiActions);
+            return TopInputManager(this)->DoButtonPress(a_pEvent, uiActions);
         case TInputInterface::EVENT_TYPE_REPEAT:
-            return pManager->DoButtonRepeat(a_pEvent, uiActions);
+            return TopInputManager(this)->DoButtonRepeat(a_pEvent, uiActions);
+        case TInputInterface::EVENT_TYPE_GONE_UP:
+            return TopInputManager(this)->DoButtonRelease(a_pEvent, uiActions);
         case TInputInterface::EVENT_TYPE_VIRTUAL:
         case TInputInterface::EVENT_TYPE_MOVED:
-            return pManager->DoAxisMove(a_pEvent, uiActions);
+            return TopInputManager(this)->DoAxisMove(a_pEvent, uiActions);
         default:
             return TFALSE;
     }
+}
+
+// Moves the pointer by a relative move (accelerated) or to an absolute
+// position, as in OpenBarnyard (the absolute float case takes the vertical
+// magnitude as an integer there too).
+TBOOL TGUIScreen::UpdatePointerPosition(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+{
+    if (a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_MOVED) {
+        TINT iX = 0;
+        TINT iY = 0;
+        if (a_pEvent->m_bIsMagnitudeFloat != TTRUE) {
+            iX = a_pEvent->GetMagnitudeInt(0);
+            iY = a_pEvent->GetMagnitudeInt(1);
+        }
+        else {
+            iX = (TINT)a_pEvent->GetMagnitudeFloat(0);
+            iY = (TINT)a_pEvent->GetMagnitudeFloat(1);
+        }
+        ApplyPointerAccel(iX, iY);
+        iX = (TINT)((TFLOAT)iX * m_fPointerSpeed);
+        iY = (TINT)((TFLOAT)iY * m_fPointerSpeed);
+        return SetPointerPosition(m_iPointerX + iX, m_iPointerY + iY);
+    }
+    else if (a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_VIRTUAL) {
+        if (a_pEvent->m_bIsMagnitudeFloat != TTRUE)
+            return SetPointerPosition((TINT)((TFLOAT)a_pEvent->GetMagnitudeInt(0) * m_fPointerSpeed),
+                                      (TINT)((TFLOAT)a_pEvent->GetMagnitudeInt(1) * m_fPointerSpeed));
+        TINT iX = m_iPointerX + (TINT)(a_pEvent->GetMagnitudeFloat(0) * m_fPointerSpeed);
+        TINT iY = m_iPointerY + (TINT)((TFLOAT)a_pEvent->GetMagnitudeInt(1) * m_fPointerSpeed);
+        return SetPointerPosition(iX, iY);
+    }
+    return TFALSE;
 }
 
 TBOOL TGUIScreen::SetPointerPosition(TINT a_iX, TINT a_iY)

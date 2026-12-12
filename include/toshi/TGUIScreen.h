@@ -96,6 +96,7 @@ public:
     void Unk7F2672C0(TGUIWidget *a_pWidget);
     void Unk7F26734C(TGUIWidget *a_pWidget);
     TBOOL NotifyInputEvent(TInputInterface::InputEvent *a_pEvent);
+    TBOOL UpdatePointerPosition(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
     void SetInputContext(TGUIInputContext *a_pInputContext);
     TBOOL SetPointerPosition(TINT a_iX, TINT a_iY);
     void SetPointerVisible(TBOOL a_bVisible);

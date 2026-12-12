@@ -1695,3 +1695,6 @@ NotifyDescendantCantFocus__10TGUIScreenP10TGUIWidget	game/TGUIScreen	7F267F1C	cl
 SetPointerPosition__10TGUIScreenii	game/TGUIScreen	7F267AF0	claude	2026-12-12	matched	clamped values assigned back to the parameters (the original stores them in the parameters' slots)
 DeinitialiseClass__10TGUIScreen	game/TGUIScreen	7F266AB0	claude	2026-12-12	matched	ms_oPropertySet/Ordered names were swapped in symbols.txt (GetPropertyInfoSet loads 0x80195F7C); the set is cleared first
 DeinitialiseClass__10TGUIWidget	game/TGUIWidget	7F271E24	claude	2026-12-12	matched	written out as TGUIScreen's (no DestroyPropertySets inline), set cleared first
+_._14TGUIWidgetInfo	game/TGUIWidget	7F26E01C	claude	2026-12-12	nochange	original calls the out-of-line TArray<TGUIStateVarInfo> dtor (the only TArray dtor instance in the game) but inlines the component-name array's; implicit, late-defined and inline dtor forms: no change
+NotifyInputEvent__10TGUIScreenPQ215TInputInterface10InputEvent	game/TGUIScreen	7F267400	claude	2026-12-12	matched	was fn_7F267400 (the old NotifyInputEvent name sat on UpdatePointerPosition); Top() per call, cases DOWN, REPEAT, UP, VIRTUAL/MOVED
+UpdatePointerPosition__10TGUIScreenPQ215TInputInterface10InputEventUi	game/TGUIScreen	7F26784C	claude	2026-12-12	matched	OpenBarnyard's UpdatePointerPosition with the integer branches first (!= TTRUE)
