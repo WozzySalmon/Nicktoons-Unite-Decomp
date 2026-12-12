@@ -2619,3 +2619,9 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   computing a colour with 255.0; the original's pool has 1.0 first, which
   `TFLOAT fNear = 1.0f;` declared before the colour code gives (a literal
   in the call puts it after 255.0). Same instructions either way.
+- **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
+  with a separate `li r3,0` for the earlier failure):** an `if / else if /
+  else` chain of returns, `if (!A()) return FALSE; else if (!B()) return
+  FALSE; else return TRUE;`. Nested ifs give a shared `li r3,0` after one
+  branch; `return B() ? TRUE : FALSE`, `B() != FALSE` and `!!B()` give
+  `li r3,1; bne; li r3,0` (TGUIWidget::Serialise).

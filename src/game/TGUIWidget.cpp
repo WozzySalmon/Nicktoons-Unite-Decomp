@@ -1169,12 +1169,12 @@ TBOOL TGUIWidget::Serialise(PProperties *a_pProperties)
         m_pLayoutManager->Serialise(pLayoutProperties);
     }
 
-    if (SerialiseParameters(a_pProperties)) {
-        if (SerialiseChildren(a_pProperties))
-            return TTRUE;
-    }
-
-    return TFALSE;
+    if (!SerialiseParameters(a_pProperties))
+        return TFALSE;
+    else if (!SerialiseChildren(a_pProperties))
+        return TFALSE;
+    else
+        return TTRUE;
 }
 
 TBOOL TGUIWidget::SerialiseState(PProperties *a_pProperties)
