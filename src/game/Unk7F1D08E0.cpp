@@ -464,10 +464,12 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
                 break;
             }
         }
-        TUINT32 uiColour = s_uiColourB;
+        TUINT32 uiColour;
         m_apUnk90[0]->m_iUnk3C = s_uiColourB;
         if (bFound)
             uiColour = s_uiColourA;
+        else
+            uiColour = s_uiColourB;
         m_apUnk90[1]->m_iUnk3C = uiColour;
     } else if (a_iSelected == m_iCount - 1 || a_iSelected == m_iCount - 2) {
         TBOOL bFound = TFALSE;
@@ -477,10 +479,12 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
                 break;
             }
         }
-        TUINT32 uiColour = s_uiColourB;
+        TUINT32 uiColour;
         m_apUnk90[1]->m_iUnk3C = s_uiColourB;
         if (bFound)
             uiColour = s_uiColourA;
+        else
+            uiColour = s_uiColourB;
         m_apUnk90[0]->m_iUnk3C = uiColour;
     } else {
         m_apUnk90[1]->m_iUnk3C = s_uiColourA;
