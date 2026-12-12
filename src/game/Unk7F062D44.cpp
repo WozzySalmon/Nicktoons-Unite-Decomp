@@ -913,7 +913,8 @@ void TUnk801958E8::Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk)
             pObject = (TUnk7F068444 *)itNode.m_pNode;
             if (pQuery->m_pUnk3C == pObject)
                 continue;
-            TBOOL bMask = (pQuery->m_iUnk34 & pObject->m_iUnk38) != 0;
+            TINT iMask = pQuery->m_iUnk34;
+            TBOOL bMask = (pObject->m_iUnk38 & iMask) != 0;
             if (!bMask)
                 continue;
             TUnk7F064734Entry *pEntry = pCache->Unk7F0629E0(pObject);
@@ -947,7 +948,8 @@ void TUnk801958E8::Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk)
             pObject = pResults[i].m_pEntity->m_pUnk20;
             if (pQuery->m_pUnk3C == pObject || pObject == TNULL)
                 continue;
-            TBOOL bMask = (pQuery->m_iUnk34 & pObject->m_iUnk38) != 0;
+            TINT iMask = pQuery->m_iUnk34;
+            TBOOL bMask = (pObject->m_iUnk38 & iMask) != 0;
             if (!bMask)
                 continue;
             TUnk7F064734Entry *pEntry = pCache->Unk7F0629E0(pObject);

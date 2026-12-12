@@ -1583,3 +1583,4 @@ Unk8__12AAIBehaviour	game/AAIBehaviour	7F1B944C	claude	2026-12-11	nochange	5 off
 fn_7F1D3094	game/Unk7F1D08E0	7F1D3094	claude	2026-12-11	nochange	4 off: TMath::Min's two stack addresses swap r9/r11. A named difference, Min<TINT>, a reference to the result: no change; an open-coded if is worse.
 __12TUnk7F2B45F4UiUiUiUiUiUiPvN27	toshi/TUnk7F2B45F4	7F2B45F4	claude	2026-12-11	nochange	6 off: the halfword store to 0x6C is scheduled first here, last of the zero stores in the original. Moving m_uiUnk6C = 0 to each place among them: at best 5 off.
 Unk7F082B5C__10AGiantClamf	game/AGiantClam	7F0DFD7C	claude	2026-12-11	matched	The two hoisted @ha loads at 0x7F0E01C4/C8 had no relocation in the original object (dtk could not pair them): config.yml add_relocations.
+fn_7F064734	game/Unk7F062D44	7F064734	claude	2026-12-11	matched	The mask is read into a local first, then object & mask (load order query then object, and. object, query).
