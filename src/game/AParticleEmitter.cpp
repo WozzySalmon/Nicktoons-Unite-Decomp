@@ -534,8 +534,7 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 void Unk7F221C08(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle);
-void Unk7F221E00(TUINT a_iMode, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD, TFLOAT a_fT)
-    __asm__("fn_7F221E00");
+void Unk7F221E00(TFLOAT a_fT, TUINT a_iMode, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
 
 // Slot 9: culls the emitter by the sphere around its particles, then writes
 // the live particles into quad batches: colour, the UV rectangle (the type's
@@ -654,8 +653,8 @@ void AParticleEmitter::Unk9()
 
                     Unk7F221C08(&uiQuarter, &fFraction, pParticle->m_vUnk40.z);
                     if (Unk10(pParticle, (void *)uiQuarter, vCorner0, vCorner1, vCorner2, vCorner3, fFraction) == 1)
-                        Unk7F221E00(uiQuarter, &pBatch->m_pUVs[iVertex], &pBatch->m_pUVs[iVertex1],
-                                    &pBatch->m_pUVs[iVertex2], &pBatch->m_pUVs[iVertex3], fFraction);
+                        Unk7F221E00(fFraction, uiQuarter, &pBatch->m_pUVs[iVertex], &pBatch->m_pUVs[iVertex1],
+                                    &pBatch->m_pUVs[iVertex2], &pBatch->m_pUVs[iVertex3]);
                     i++;
                     iDrawn++;
                     pBatch->m_pPositions[iVertex].x = vCorner1.x;

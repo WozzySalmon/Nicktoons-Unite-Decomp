@@ -35,7 +35,7 @@ extern TPString8 lbl_8019714C __asm__("lbl_8019714C");
 
 extern TPString8 lbl_80197150 __asm__("lbl_80197150");
 
-extern TFLOAT Unk7F311134(TFLOAT a_fAngle);
+TFLOAT Unk7F311134(TFLOAT a_fAngle) __asm__("fn_7F311134");
 
 static TPString8Static s_strPhaseSoldier = "phasesoldier";
 

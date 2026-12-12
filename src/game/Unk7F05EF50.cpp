@@ -932,7 +932,7 @@ void Unk8003C1F4(void *a_p0, TINT a_i1, TUINT16 a_i2, TUINT16 a_i3, TINT a_i4, T
 void Unk8003C488(void *a_p0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_8003C488");
 void Unk8003C788(void *a_p0, TINT a_i1) __asm__("fn_8003C788");
 void Unk8003DFD0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3);
-void GXInitTexCacheRegion(TUINT8 *a_pRegion, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
+extern "C" void GXInitTexCacheRegion(TUINT8 *a_pRegion, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
 
 extern TUINT8 lbl_80125780[] __asm__("lbl_80125780");
 extern TUINT8 lbl_801257E0[] __asm__("lbl_801257E0");

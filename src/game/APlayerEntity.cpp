@@ -323,7 +323,7 @@ TBOOL Unk7F0777D0Event(TINT a_iEvent) __asm__("fn_7F0777D0");
 
 void Unk7F076240(TUnk7F076240Elem *a_pElems, TINT a_iCount, T2DynamicVector<TUnk7F076240Elem *> *a_pVector);
 
-void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
+extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 
 extern TFLOAT lbl_80195A34;
 

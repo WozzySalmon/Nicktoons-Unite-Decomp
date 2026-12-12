@@ -13,6 +13,7 @@
 #include "game/ASpriteShader.h"
 #include "game/ASpriteMaterial.h"
 #include "game/ASpriteMesh.h"
+#include "toshi/TTexture.h"
 
 TDEFINE_CLASS_NORUNTIME(ASpriteShader, TShader, 0x10000, 1);
 
@@ -129,10 +130,10 @@ void ASpriteShader::Unk7F04AAFC(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT
     Unk8003BEBC(0, 0, 1, 1, 0, 0, 2);
     Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
 
-    void *pTexture = m_pMaterial->m_pTextures[0];
+    TTexture *pTexture = m_pMaterial->m_pTextures[0];
     Unk8003E024(1);
     if (pTexture != TNULL) {
-        Unk7F2B4AC8(pTexture, 0, 3);
+        pTexture->Unk7F2B4AC8(0, 3);
         Unk8003BE80(1);
         Unk8003D640(0, 0);
         Unk8003A21C(1);
@@ -222,9 +223,9 @@ void ASpriteShader::Unk7F04AEA0(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT
         Unk8003DFD0(1, 4, 5, 0xF);
     }
 
-    void *pTexture = m_pMaterial->m_pTextures[0];
+    TTexture *pTexture = m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
-        Unk7F2B4AC8(pTexture, 0, 3);
+        pTexture->Unk7F2B4AC8(0, 3);
         Unk8003BE80(1);
         Unk8003D640(0, 0);
         Unk8003A21C(1);
@@ -303,9 +304,9 @@ void ASpriteShader::Unk7F04B288(const TVector2 *a_pPositions, const TVector2 *a_
         Unk8003DFD0(1, 4, 5, 0xF);
     }
 
-    void *pTexture = m_pMaterial->m_pTextures[0];
+    TTexture *pTexture = m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
-        Unk7F2B4AC8(pTexture, 0, 3);
+        pTexture->Unk7F2B4AC8(0, 3);
         Unk8003BE80(1);
         Unk8003D640(0, 0);
         Unk8003A21C(1);
