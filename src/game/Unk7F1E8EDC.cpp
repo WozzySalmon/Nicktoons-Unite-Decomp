@@ -49,16 +49,11 @@ void TUnk7F1E8F14::Unk7F1E8FDC()
 void TUnk7F1E8F14::Unk7F1E9014(TFLOAT a_fDeltaTime)
 {
     m_fAngle = a_fDeltaTime * m_fSpinSpeed + m_fAngle;
-    TFLOAT fTwoPi = g_fTwoPi;
-    if (!(fTwoPi > m_fAngle)) {
-        do
-            m_fAngle -= fTwoPi;
-        while (fTwoPi <= m_fAngle);
+    while (g_fTwoPi <= m_fAngle) {
+        m_fAngle -= g_fTwoPi;
     }
-    if (!(m_fAngle >= 0.0f)) {
-        do
-            m_fAngle += g_fTwoPi;
-        while (m_fAngle < 0.0f);
+    while (m_fAngle < 0.0f) {
+        m_fAngle += g_fTwoPi;
     }
 }
 

@@ -117,8 +117,9 @@ it and the plain build does not, and none of its matching functions break.
 To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
 `-- -ffast-math`. Candidates from the same scan:
 
-- `Unk7F1E9014` (`game/Unk7F1E8EDC.cpp`): it has the loop shape described
-  above.
+- `Unk7F1E8EDC`: `Unk7F1E9014` matches with the flag (two plain `while`
+  loops); the unit has the flag but does not link yet (`Unk7F1E90B8` differs
+  either way).
 
 ## Useful references
 
