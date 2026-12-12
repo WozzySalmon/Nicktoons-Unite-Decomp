@@ -16,6 +16,23 @@ class TGUIDisplayContext;
 class TGUIAudioContext;
 class TGUITextureSection;
 
+// Thrown by the focus change emitter of a screen (OpenBarnyard's
+// TGUIEvents.h); declared like TGUIRolloverEvent.
+struct TGUIFocusChangeEvent {
+    TGUIFocusChangeEvent(TGUIWidget *a_pOldFocus, TGUIWidget *a_pNewFocus)
+    {
+        pOldFocus = a_pOldFocus;
+        pNewFocus = a_pNewFocus;
+    }
+    TGUIFocusChangeEvent(const TGUIFocusChangeEvent &a_rOther)
+        : pOldFocus(a_rOther.pOldFocus), pNewFocus(a_rOther.pNewFocus)
+    {
+    }
+
+    TGUIWidget *pOldFocus; // 0x0
+    TGUIWidget *pNewFocus; // 0x4
+};
+
 // Thrown by the rollover emitter of a screen when the widget under the
 // pointer changes (OpenBarnyard's TGUIEvents.h). The user-declared copy
 // constructor gives the event its stack slot where it is declared, below
@@ -114,7 +131,7 @@ public:
     void PushInputManager(TGUIInputManager *a_pManager);
     void PopInputManager(TGUIInputManager *a_pManager);
 
-    TGenericEmitter m_oFocusChangeEmitter;   // 0xA8
+    TEmitter<TGUIScreen, TGUIFocusChangeEvent> m_oFocusChangeEmitter; // 0xA8
     TGenericEmitter m_oRolloverEmitter;      // 0xB4
     TGenericEmitter m_oScreenPaintEmitter;   // 0xC0
     TGUIDisplayContext *m_pDisplayContext;   // 0xCC

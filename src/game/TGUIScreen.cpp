@@ -16,18 +16,10 @@
 
 extern TPString8 lbl_80197534 __asm__("lbl_80197534");
 
-static TINT lbl_80197528 __asm__("lbl_80197528");
-
 // Provided by other units; their owners aren't visible in this one.
 extern void Unk7F273224(TGUIWidget *a_pWidget) __asm__("fn_7F273224");
 
 extern TBOOL CanFocus__7TGUIWidget(TGUIWidget *a_pWidget) __asm__("fn_7F273E0C");
-
-extern TBOOL Unk7F273CA0(TGUIWidget *a_pWidget) __asm__("fn_7F273CA0");
-
-extern TGUIWidget *Unk7F273AE4(TGUIWidget *a_pWidget) __asm__("fn_7F273AE4");
-
-extern TGUIWidget *Unk7F2749C0(TGUIWidget *a_pWidget) __asm__("fn_7F2749C0");
 
 extern TGUIWidget *FindFocusNeighbour__10TGUIWindowP10TGUIWidgetQ210TGUIWidget18NeighbourDirection(
     TGUIWidget *a_pWidget, TGUIWidget *a_pFrom, TGUIWidget::NeighbourDirection a_eDirection);
@@ -50,25 +42,11 @@ extern void Unk7F273F5C(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("fn_7F273F5C
 
 extern void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
-static TBOOL IsWidgetOrDescendant(TGUIWidget *a_pWidget, TGUIWidget *a_pAncestor);
-
-// The focus path is a stack of at most 32 widgets; its count is the first word.
-extern TUnk8012DFF4 s_oFocusPath;
-
 static void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget);
 
 static TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack);
 
 static TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack);
-
-static TBOOL IsWidgetOrDescendant(TGUIWidget *a_pWidget, TGUIWidget *a_pAncestor)
-{
-    for (TGUIWidget *p = a_pWidget; p; p = p->m_pParent) {
-        if (p == a_pAncestor)
-            return TTRUE;
-    }
-    return TFALSE;
-}
 
 TClass TGUIScreen::ms_oClass("TGUIScreen", &TGUIWidget::ms_oClass, TGUIScreen::CreateTObject,
                              TGUIScreen::CreateTObjectInPlace, TGUIScreen::InitialiseClass,
@@ -79,8 +57,6 @@ TGUIWidgetInfo TGUIScreen::ms_pWidgetInfo;
 TGUIDeserialisable::PropertySet *TGUIScreen::ms_oPropertySet = TNULL;
 
 TGUIDeserialisable::PropertySet *TGUIScreen::ms_oPropertySetOrdered = TNULL;
-
-TUnk8012DFF4 s_oFocusPath;
 
 // ---------------------------------------------------------------------------
 // TGUIScreen
@@ -224,57 +200,76 @@ void TGUIScreen::Unk7F266CE8(TGUIWidget *a_pFrom)
     }
 }
 
+// As in OpenBarnyard: the widget actually focused is what its parent allows
+// (none if it doesn't accept the focus and is a window), and it can't leave
+// the focus grab. The widgets losing the focus lose it up to the common
+// ancestor; the ones gaining it get it from there down, through the
+// function's static stack.
 void TGUIScreen::ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact)
 {
     TGUIWidget *pWidget = a_pWidget;
-    TGUIWidget *pGrab = m_aFocusGrabs[m_aFocusGrabs.Size() - 1];
-    if (pGrab) {
-        if (!pWidget || !IsWidgetOrDescendant(pWidget, pGrab))
-            pWidget = pGrab;
+    if (m_aFocusGrabs[m_aFocusGrabs.Size() - 1]) {
+        if (!pWidget || (!pWidget->IsDescendantOf(m_aFocusGrabs[m_aFocusGrabs.Size() - 1]) &&
+                           pWidget != m_aFocusGrabs[m_aFocusGrabs.Size() - 1]))
+            pWidget = m_aFocusGrabs[m_aFocusGrabs.Size() - 1];
     }
     if (pWidget && pWidget != this) {
-        pWidget = pWidget->AllowsFocus(pWidget);
-        if (!pWidget->AcceptsFocus() && pWidget == Unk7F273AE4(pWidget))
-            pWidget = TNULL;
+        pWidget = pWidget->m_pParent->AllowsFocus(pWidget);
+        if (!pWidget->AcceptsFocus())
+            pWidget = (pWidget == (TGUIWidget *)pWidget->GetWindow()) ? TNULL : pWidget;
     }
     if (!pWidget) {
+        // The last child that can be focused.
         pWidget = this;
-        for (TINT i = m_aFocusGrabs.Size() - 1; i >= 0; i--)
-            pWidget = m_aFocusGrabs[i];
-    }
-    if (!CanFocus__7TGUIWidget(pWidget) || !pWidget->AcceptsFocus())
-        pWidget = this;
-    if (!a_bExact && pWidget->GetClass()->IsA(&TGUIWindow::ms_oClass))
-        pWidget = ((TGUIWindow *)pWidget)->GetAutoFocus();
-    if (pWidget == m_pFocusedWidget)
-        return;
-
-    TGUIWidget *pOldFocus = m_pFocusedWidget;
-    TGUIWidget *pCommonAncestor = this;
-    if (pOldFocus) {
-        pCommonAncestor = Unk7F2749C0(pWidget);
-        for (TGUIWidget *pLosing = pOldFocus; pLosing != pCommonAncestor; pLosing = Unk7F273AE4(pLosing)) {
-            Unk7F273F5C(pLosing, TGUIWidget::State_Focused, 0);
-            pLosing->NotifyFocusLost(pWidget, pOldFocus);
+        TNodeList<TGUIWidget>::Iterator it = m_oChildren.Tail();
+        TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
+        for (; it != itEnd; it--) {
+            TGUIWidget *pChild = it;
+            if (pChild != m_pFocusedWindow && pChild->AcceptsFocus() && pChild->CanFocus()) {
+                pWidget = pChild;
+                break;
+            }
         }
     }
-    m_pFocusedWidget = pWidget;
-    m_pFocusedWindow = Unk7F273AE4(pWidget);
-    if (pWidget != pCommonAncestor) {
-        for (TGUIWidget *pGaining = pWidget; pGaining != pCommonAncestor; pGaining = Unk7F273AE4(pGaining))
-            Unk7F268580(&s_oFocusPath, &pGaining);
+    if (!pWidget->CanFocus() || !pWidget->AcceptsFocus())
+        pWidget = this;
+    if (!a_bExact && pWidget->IsA(&TGUIWindow::ms_oClass))
+        pWidget = ((TGUIWindow *)pWidget)->GetAutoFocus();
+    TGUIWidget *pOldFocus = m_pFocusedWidget;
+    if (pWidget == pOldFocus)
+        return;
+
+    static TUnk8012DFF4 s_oFocusPath;
+    TGUIWidget *pCommonAncestor;
+    TGUIWidget *pLoop;
+    if (m_pFocusedWidget) {
+        pCommonAncestor = FindCommonAncestor(m_pFocusedWidget, pWidget);
+        for (pLoop = m_pFocusedWidget; pLoop != pCommonAncestor; pLoop = pLoop->m_pParent) {
+            Unk7F273F5C(pLoop, TGUIWidget::State_Focused, 0);
+            pLoop->NotifyFocusLost(pWidget, pOldFocus);
+        }
     }
     else {
+        pCommonAncestor = this;
+    }
+    m_pFocusedWidget = pWidget;
+    m_pFocusedWindow = pWidget->GetWindow();
+    if (pWidget == pCommonAncestor) {
         Unk7F268580(&s_oFocusPath, &pWidget);
     }
+    else {
+        for (pLoop = pWidget; pLoop != pCommonAncestor; pLoop = pLoop->m_pParent)
+            Unk7F268580(&s_oFocusPath, &pLoop);
+    }
     while (!Unk7F2685A4(&s_oFocusPath)) {
-        TGUIWidget *pGaining = *Unk7F2685B4(&s_oFocusPath);
-        Unk7F273F5C(pGaining, TGUIWidget::State_Focused, TGUIWidget::State_Focused);
-        pGaining->NotifyFocusGained(pWidget, pOldFocus);
+        pLoop = *Unk7F2685B4(&s_oFocusPath);
+        Unk7F273F5C(pLoop, TGUIWidget::State_Focused, TGUIWidget::State_Focused);
+        pLoop->NotifyFocusGained(pWidget, pOldFocus);
     }
     if (m_pInputContext)
         m_pInputContext->UpdateStatusDisplay();
-    m_oFocusChangeEmitter.Throw((void *)&pOldFocus);
+    TGUIFocusChangeEvent oEvent(pOldFocus, m_pFocusedWidget);
+    m_oFocusChangeEmitter.Throw(oEvent);
 }
 
 TBOOL TGUIScreen::MoveFocus(TGUIWidget::NeighbourDirection a_eDirection)
