@@ -56,7 +56,7 @@ public:
 
     // The four WATER_LEVEL_* strings of lbl_800B818C are read by no code in
     // this unit; they are the data of a removed inline member.
-    static TFLOAT UnkStripped() TSTRIPPED;
+    static const TCHAR *UnkStripped(TINT a_iLevel) TSTRIPPED;
 
     TFLOAT m_fUnk110;                  // 0x110
     TFLOAT m_fUnk114;                  // 0x114: current water height

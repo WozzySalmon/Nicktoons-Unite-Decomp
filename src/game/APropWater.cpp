@@ -275,13 +275,15 @@ TINT APropWater::Unk7F13C00C(const TCHAR *a_szName)
     return 5;
 }
 
-TSTRIPPED TFLOAT APropWater::UnkStripped()
+TSTRIPPED const TCHAR *APropWater::UnkStripped(TINT a_iLevel)
 {
-    TString8 a("WATER_LEVEL_EMPTY", TNULL);
-    TString8 b("WATER_LEVEL_ONE", TNULL);
-    TString8 c("WATER_LEVEL_TWO", TNULL);
-    TString8 d("WATER_LEVEL_FULL", TNULL);
-    return (TFLOAT)a.GetString(TNULL)[0] + b.GetString(TNULL)[0] + c.GetString(TNULL)[0] + d.GetString(TNULL)[0] - 1.0f;
+    if (a_iLevel == 0)
+        return "WATER_LEVEL_EMPTY";
+    if (a_iLevel == 1)
+        return "WATER_LEVEL_ONE";
+    if (a_iLevel == 2)
+        return "WATER_LEVEL_TWO";
+    return "WATER_LEVEL_FULL";
 }
 
 void APropWater::Unk7F084118(const TVector4 &a_rcPosition)
@@ -311,3 +313,6 @@ TINT APropWater::Unk7F0846B4() { return 1; }
 TINT APropWater::Unk7F08470C() { return 1; }
 void APropWater::Unk7F084714(TINT a_iUnk) { m_iUnk160 = a_iUnk; }
 TINT APropWater::Unk7F08471C() { return 0; }
+
+// A stripped function's constant (-1.0) after Unk7F084118's.
+static TSTRIPPED TFLOAT APropWater_StrippedMinusOne() { return -1.0f; }
