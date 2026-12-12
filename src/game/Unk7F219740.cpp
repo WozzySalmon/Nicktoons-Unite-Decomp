@@ -51,6 +51,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     m_fUnkE0 = 0.0f;
     m_pUnk124 = TNULL;
 
+    const TFLOAT fTextScale = 1.0f;
     TUnk8019565C2C *pData = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     T2GUIFont *pFont = lbl_801956C8;
     TUINT32 uiColour = ((TINT)(pData->m_afUnkE8[0] * 255.0f) << 24) | ((TINT)(pData->m_afUnkE8[1] * 255.0f) << 16) |
@@ -108,7 +109,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
                               ((TINT)(pData->m_afUnkF4[1] * 255.0f) << 16) |
                               ((TINT)(pData->m_afUnkF4[2] * 255.0f) << 8) | 0xFF;
     m_pUnkC8 = new TUnk7F20E4B0();
-    m_pUnkC8->Unk7F20E544((TINT)m_pUnk124, m_awszUnkE4, m_pUnk124->GetTextWidth(m_awszUnkE4, 1.0f));
+    m_pUnkC8->Unk7F20E544((TINT)m_pUnk124, m_awszUnkE4, m_pUnk124->GetTextWidth(m_awszUnkE4, fTextScale));
     m_pUnkC8->SetAttachment(3, 5);
     m_pUnkC8->Show();
     m_pUnkC8->m_oText.m_iUnk3C = uiCounterColour;

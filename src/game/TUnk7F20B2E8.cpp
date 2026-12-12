@@ -70,6 +70,7 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkCC = TNULL;
     m_pUnkD0 = TNULL;
     m_uiUnkD4 = 0xFF;
+    TFLOAT fZero = 0.0f;
     TFLOAT fScale = 255.0f;
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
     TUnk7F2AECAC *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
@@ -137,7 +138,11 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkD0->m_uiFlags |= 1;
     m_pUnkD0->SetDimensions(fW * pBlock->m_fUnk14C, fH * pBlock->m_fUnk14C);
     m_pUnkD0->Unk11((TINT)(pBlock->m_fUnk158 * fScale) << 24 | (TINT)(pBlock->m_fUnk15C * fScale) << 16 | (TINT)(pBlock->m_fUnk160 * fScale) << 8 | 0xFF);
-    m_pUnkD0->m_oTransform.Scale(pBlock->m_fUnk164, pBlock->m_fUnk164);
+    T2GUITransform oScale;
+    oScale.m_aVectors[0].Set(pBlock->m_fUnk164, fZero);
+    oScale.m_aVectors[1].Set(fZero, pBlock->m_fUnk164);
+    oScale.m_aVectors[2].Set(fZero, fZero);
+    m_pUnkD0->m_oTransform.PreMultiply(oScale);
     m_pUnkD0->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkD0->m_fUnk80 = pBlock->m_fUnkD8;
 

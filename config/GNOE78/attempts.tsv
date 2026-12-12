@@ -1591,3 +1591,8 @@ Unk7F0E5A24__19AJellyFishHarvesterP14ANTWorldEntity	game/AJellyFishHarvester	7F0
 Unk7F0E4AA8__19AJellyFishHarvester	game/AJellyFishHarvester	7F0E4AA8	claude	2026-12-11	closer	pool only: const TFLOAT fHalf = 0.5f at the top gives the original 0.5, 1.0, 0.0 order; code still ~208 off
 OnInsertion__17ANetworkEditState	game/ANetworkEditState	7F1B5844	claude	2026-12-11	matched	"counted once a TSTRIPPED stand-in returns ""ANetworkEditState"" between the destructor and OnUpdate (the unreferenced class-name text in the original's pool)"
 __12TUnk7F2029D8PCcN31	game/TUnk7F2029D8	7F2029D8	claude	2026-12-11	matched	"counted once TUnk7F20EFA4.h (an L"""" the original lacks) is no longer included and a TSTRIPPED stand-in adds the unreferenced 0.0f before the vtable; whole .rodata matches"
+__12TUnk7F20C4B8P13APlayerEntityf	game/TUnk7F20C4B8	7F20C4B8	claude	2026-12-11	closer	const TFLOAT fTextScale = 1.0f at the top (original hoists its lis to r19 at entry): pool matches, 278->276 off
+fn_7F219740	game/Unk7F219740	7F219740	claude	2026-12-11	closer	const TFLOAT fTextScale = 1.0f after m_pUnk124 = TNULL: pool matches, 258->164 off
+fn_7F20A894	game/TUnk7F20A894	7F20A894	claude	2026-12-11	closer	"const TFLOAT fTextScale = 1.0f between fZero and fScale, stand-ins for -1.0f/int->float and ""0"": pool matches, 235->208 off"
+fn_7F20B2E8	game/TUnk7F20B2E8	7F20B2E8	claude	2026-12-11	closer	TFLOAT fZero = 0.0f declared before fScale and the last Scale written out with it (original keeps 0.0 in f25 from entry): pool matches, 431->102 off, insn count equal
+fn_7F20E668	game/TUnk7F20E668	7F20E668	claude	2026-12-11	closer	fZero/fTextScale/fScale declared after m_fUnkCC = (TFLOAT)a_iUnk (pool order: int->float double, 0, 1, 255): pool matches, 272->228 off

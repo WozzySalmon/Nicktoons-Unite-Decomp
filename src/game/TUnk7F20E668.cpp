@@ -63,8 +63,6 @@
 
 TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    TFLOAT fZero = 0.0f;
-    TFLOAT fScale = 255.0f;
     m_pUnkB4 = TNULL;
     m_pUnkB8 = TNULL;
     m_pUnkBC = TNULL;
@@ -74,6 +72,9 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_iUnk11C = 1;
     m_iUnk118 = -1;
     m_fUnkCC = (TFLOAT)a_iUnk;
+    TFLOAT fZero = 0.0f;
+    const TFLOAT fTextScale = 1.0f;
+    TFLOAT fScale = 255.0f;
     m_fUnkD0 = fZero;
     m_iUnk114 = 0;
     TUnk8019565C2C *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk2C;
@@ -98,7 +99,7 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     Unk7F0124B0(m_awszUnkD4, 0x20, 0x171, PPropertyValue(0));
     m_iUnk114 = (TINT)TUnk801956C0::ms_pUnk801956C4;
     m_pUnkBC = new TUnk7F20E4B0();
-    m_pUnkBC->Unk7F20E544(m_iUnk114, m_awszUnkD4, ((TUnk801956C0 *)m_iUnk114)->GetWidth(m_awszUnkD4, 1.0f));
+    m_pUnkBC->Unk7F20E544(m_iUnk114, m_awszUnkD4, ((TUnk801956C0 *)m_iUnk114)->GetWidth(m_awszUnkD4, fTextScale));
     m_pUnkBC->m_iUnk30 = m_pUnkBC->m_iUnk2C = 5;
     m_pUnkBC->m_uiFlags |= 1;
     m_pUnkBC->m_oText.m_iUnk3C = uiColour;

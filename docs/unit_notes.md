@@ -21465,3 +21465,9 @@ Not fixed:
 
 ## game/TUnk7F05ABDC (.rodata matches)
 - No `game/TUnk7F20EFA4.h` (its `L""` isn't in the original); a `TSTRIPPED` stand-in gives the unreferenced 1.0f before Unk7F05B034's `".trb"` (+200 data).
+
+## HUD constructors split from game/Unk7F202744 (.rodata pools match)
+- TUnk7F20C4B8, Unk7F219740, TUnk7F20A894, TUnk7F20B2E8 and TUnk7F20E668: each constructor's pool had 255.0 (the colour scale) before the 1.0 or 0.0 the original makes first. The original loads the address of the 1.0 that it passes to `GetWidth(..., 1.0f)` into a saved register at entry, so the 1.0 is a `const TFLOAT fTextScale = 1.0f;` local declared before `fScale` (place it so the pool order matches: in TUnk7F20E668 the declarations follow `m_fUnkCC = (TFLOAT)a_iUnk;`, because the int-to-float double comes first).
+- TUnk7F20B2E8 keeps 0.0 in `f25` from entry and uses it only in the last `Scale`: the original wrote that scale out with a `TFLOAT fZero = 0.0f;` declared before `fScale` (`oScale.m_aVectors[0].Set(s, fZero)` ...), which takes the constructor from 431 to 102 instructions off.
+- TUnk7F20A894's pool ends with stripped functions' -1.0f, int-to-float double and `"0"` (two stand-ins: strings are written when expanded, floats at the end of their function).
+- All five units' `.rodata` now match (+1448 data); only the constructors still differ.

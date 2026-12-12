@@ -64,6 +64,7 @@
 TUnk7F20A894::TUnk7F20A894()
 {
     TFLOAT fZero = 0.0f;
+    const TFLOAT fTextScale = 1.0f;
     TFLOAT fScale = 255.0f;
     m_iUnk108 = -1;
     m_iUnkB4 = 0;
@@ -81,7 +82,7 @@ TUnk7F20A894::TUnk7F20A894()
     m_pUnkB8 = new TUnk7F20E4B0();
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
     m_iUnkB4 = (TINT)pFont;
-    m_pUnkB8->Unk7F20E544((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszUnkC4, 1.0f));
+    m_pUnkB8->Unk7F20E544((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszUnkC4, fTextScale));
     m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 4;
     m_pUnkB8->m_uiFlags |= 1;
     TFLOAT fHudScale = pBlock->m_fUnk18C;
@@ -218,3 +219,13 @@ void TUnk7F20A894::Unk13()
         m_pUnkB8->m_oText.m_iUnk3C = m_uiUnk10C;
     }
 }
+
+// Stand-ins for stripped functions: -1.0f and a signed int-to-float
+// conversion, then "0", sit after Unk7F20AF50's constants, before the vtable.
+static TSTRIPPED void TUnk7F20A894_Stripped01(TFLOAT *a_pOut, TINT a_iValue)
+{
+    a_pOut[0] = -1.0f;
+    a_pOut[1] = (TFLOAT)a_iValue;
+}
+
+static TSTRIPPED const TCHAR *TUnk7F20A894_Stripped02() { return "0"; }
