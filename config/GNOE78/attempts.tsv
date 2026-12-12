@@ -1664,3 +1664,5 @@ fn_7F05B5C0	game/TUnk7F05ABDC	7F05B5C0	claude	2026-12-12	nochange	interblock: ma
 MakeUpper__8TString8	toshi/TString	7F2A0BB4	claude	2026-12-12	nochange	original loads m_pBuffer into r0 then mr r3,r0; inline null-check wrappers, local copy, GetString(), -fno-regmove, -O1, all ProDG versions: no change
 fn_7F1DF154	game/Unk7F1DE9D0	7F1DF154	claude	2026-12-12	matched	vDirection.Negate3(vDirection) (OpenBarnyard's Set-based form) instead of a written-out Set
 fn_7F1DE254	game/Unk7F1DDAA8	7F1DE254	claude	2026-12-12	matched	Clip's min written inline (Unk7F084640()->y * 2.0f) so &fHeight is taken before the virtual call; vPosition = a_rPos + vDirection * fLength
+fn_7F1DD554	game/Unk7F1DC898	7F1DD554	claude	2026-12-12	nochange	26 off: direction subtraction scheduled differently, weights loop registers; stmtswap nothing; Substract/-=/assign forms worse
+fn_7F1E2180	game/Unk7F1E20F8	7F1E2180	claude	2026-12-12	matched	plain while loop and ifs written naturally + -ffast-math
