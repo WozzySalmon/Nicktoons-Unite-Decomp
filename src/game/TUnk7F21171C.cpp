@@ -112,7 +112,11 @@ void TUnk7F21171C::Unk11()
     if (m_bEnabled != 0) {
         TUnk7F2AE940 *pText = &m_oText;
         pText->SetScale(m_oStyle.m_fUnk10);
-        m_oText.SetColour(m_iUnkC0 == 1 ? m_oStyle.m_uiUnk20 : m_oStyle.m_uiUnk14);
+        if (m_iUnkC0 == 1) {
+            m_oText.SetColour(m_oStyle.m_uiUnk20);
+        } else {
+            m_oText.SetColour(m_oStyle.m_uiUnk14);
+        }
         m_oText.SetLayoutWidth(m_oStyle.m_fUnk24 * m_oStyle.m_fUnk10);
         m_iUnkBC = 1;
     }
