@@ -73,10 +73,12 @@ void AParticleEmitCone::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
         else
             fAngle = fMinAngle + (fMaxAngle - fMinAngle) * oRandom.GetFloat();
 
-        TQuaternion qTilt = g_oIdentityQuat;
+        TQuaternion qTilt;
+        qTilt = g_oIdentityQuat;
         qTilt.RotateAroundAxis((const TVector3 &)vAxis, fAngle);
 
-        TQuaternion qTurn = g_oIdentityQuat;
+        TQuaternion qTurn;
+        qTurn = g_oIdentityQuat;
         qTurn.RotateAroundAxis((const TVector3 &)vEmitterDirection, g_fTwoPi * oRandom.GetFloat());
         qTurn *= qTilt;
 
