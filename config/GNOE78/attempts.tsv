@@ -1586,3 +1586,4 @@ Unk7F082B5C__10AGiantClamf	game/AGiantClam	7F0DFD7C	claude	2026-12-11	matched	Th
 fn_7F064734	game/Unk7F062D44	7F064734	claude	2026-12-11	matched	The mask is read into a local first, then object & mask (load order query then object, and. object, query).
 fn_7F063950	game/Unk7F062D44	7F063950	claude	2026-12-11	matched	!(d < 0.0f) for the second test (blt), and the hits pointer kept in a local for Begin/End.
 fn_7F203D2C	game/TUnk7F203B2C	7F203D2C	claude	2026-12-11	matched	"no string pointer: m_strLabel += ... then m_strLabel.GetString(0) directly; L"""" from TUnk7F20EFA4.h dropped by including only TUnk801956C0/TUnk7F2AE940/TString16"
+Unk7F23E474__10ASSeqStateii	game/ASSeqState	7F23E474	claude	2026-12-11	closer	pool only: const TFLOAT fIconOffset = 25.0f at the top puts 25.0 before the int->float double as in the original; whole .rodata pool now word-for-word, Unk7F23E918 and Unk7F23EC34 counted; code still 290 off

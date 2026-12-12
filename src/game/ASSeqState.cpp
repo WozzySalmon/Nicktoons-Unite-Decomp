@@ -359,6 +359,7 @@ void ASSeqState::Unk7F23E46C(TINT a_iMode)
 
 void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
 {
+    const TFLOAT fIconOffset = 25.0f;
     TUnk7F2AE5C0 *pIcon = TNULL;
     TINT iSlot = 0;
     if (m_aiUnk148[0] == 0) {
@@ -415,7 +416,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         } else {
             pIcon->m_iUnk2C = 3;
             pIcon->m_iUnk30 = 5;
-            pIcon->m_oTransform.m_aVectors[0].y = 25.0f;
+            pIcon->m_oTransform.m_aVectors[0].y = fIconOffset;
             pIcon->m_oTransform.m_aVectors[1].x = 0.0f;
             m_pUnk134->AddChildTail(pIcon);
         }
