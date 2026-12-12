@@ -86,15 +86,9 @@ void TUnk7F1DB0E0::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirectio
 
 void TUnk7F1DB0E0::Update(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fPeriod = m_fPeriod;
-    TFLOAT fPhase = m_fPhase + a_fDeltaTime;
-    m_fPhase = fPhase;
-    if (!(2.0f * fPeriod > fPhase)) {
-        TFLOAT fWrapped = fPhase;
-        do {
-            fWrapped -= 2.0f * fPeriod;
-        } while (2.0f * fPeriod <= fWrapped);
-        m_fPhase = fWrapped;
+    m_fPhase += a_fDeltaTime;
+    while (2.0f * m_fPeriod <= m_fPhase) {
+        m_fPhase -= 2.0f * m_fPeriod;
     }
     TFLOAT fScale;
     if (!(m_fPeriod < m_fPhase))
