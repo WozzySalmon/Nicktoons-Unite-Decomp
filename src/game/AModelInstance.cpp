@@ -694,7 +694,17 @@ void AModelInstance::Unk7F05D5AC()
     vDirection.z -= vPosition.z;
     vDirection.Normalise();
     TMatrix44 mTurn = TMatrix44::IDENTITY;
-    if (m_vUnk40.MagnitudeSq() < 0.01f || !(__builtin_fabsf(TVector4::DotProduct3(m_vUnk40, vDirection)) <= 0.99f)) {
+    // The camera-up case is written twice; GCC merges the copies, but the
+    // first one's 1.0f comes before 0.99f in the pool.
+    if (m_vUnk40.MagnitudeSq() < 0.01f) {
+        ACamera *pCamera2 = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+        TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
+        vForward.x = -vForward.x;
+        vForward.y = -vForward.y;
+        vForward.z = -vForward.z;
+        vForward.w = 1.0f;
+        mTurn.Unk7F2933F8(vDirection, vForward);
+    } else if (!(__builtin_fabsf(TVector4::DotProduct3(m_vUnk40, vDirection)) <= 0.99f)) {
         ACamera *pCamera2 = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
         TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
         vForward.x = -vForward.x;
