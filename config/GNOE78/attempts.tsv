@@ -1870,3 +1870,5 @@ fn_7F0A0CE8	game/APlayerEntity	7F0A0CE8	claude	2026-12-12	closer	direct field re
 fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-12	closer	direct field read for an inline getter (reverse getter sweep): count off 2 -> 2, differ 501 -> 490
 fn_7F064D8C	game/Unk7F064A8C	7F064D8C	claude	2026-12-12	closer	direct field read for an inline getter (reverse getter sweep): count off 2 -> 2, differ 185 -> 182
 Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	2026-12-12	closer	direct field read for an inline getter (reverse getter sweep): count off 0 -> 0, differ 474 -> 436
+Unk7F23BF28__15ASSeqController	game/ASSeqController	7F23BF28	claude	2026-12-12	nochange	3 off: original indexes from this (mr r9,r3; 0xa4(r9)), ours from this+0xa4; pointer, pSlot, m_aUnkA0 + i, ! forms no better
+Unk7F23BF64__15ASSeqControllerP12TUnk7F23BF28	game/ASSeqController	7F23BF64	claude	2026-12-12	nochange	original has no loop optimisation (mulli i*0x60, first slot tested outside, stw of i=0 as the zero); plain for/do/break forms are strength-reduced (13 or 21 insns)
