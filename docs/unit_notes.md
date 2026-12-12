@@ -21391,3 +21391,13 @@ Not fixed:
 - ASSeq needs a third unreferenced 0.0 before Update's constants (the two
   constructors' `m_fUnk40(0.0f)` entries are the others): a
   `static TSTRIPPED` stand-in after the destructor. +1,596 counted.
+
+### game/AEnemyTrigger pool and game/Unk8005E2F0 (data only, linked)
+
+- AEnemyTrigger's `.rodata` range ran into a second `bad_alloc` block
+  (0x8005E2F0-0x8005E348: TRenderName's strings and an unread
+  "centreway") that no code reads: a file whose code the linker removed.
+  It is now the data-only unit `game/Unk8005E2F0.cpp` (Matching).
+- `lbl_8005E2C8` is AEnemyTrigger's copy of
+  `_vt.t15T2DynamicVector1Z12TUnk7F0C84BC`; with the name, prodg_cc emits
+  it and the constructor/destructors verify. +760 counted.
