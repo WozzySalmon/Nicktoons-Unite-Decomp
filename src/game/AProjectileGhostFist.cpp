@@ -40,11 +40,9 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
     m_iUnk30 = 1;
     m_fUnk40 = 0.0f;
     m_iUnk4C = a_iUnk2;
-    TFLOAT fSpeed;
+    TFLOAT fSpeed = 1.0f;
     if (a_iUnk2)
         fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk154;
-    else
-        fSpeed = 1.0f;
     m_fUnk50 = fSpeed;
     m_vUnk20.Multiply(m_fUnk50 * 0.2f);
     ((ANTWorldEntity *)m_pUnk44)->Unk7F0840F0(m_vUnkC0);

@@ -587,11 +587,9 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
         }
         oTransform.GetTranslation(vGun);
         vVelocity = (pTarget->GetTranslation() + pTarget->Unk7F082C48()) / 2.0f - vGun;
-        TFLOAT fSpeed;
+        TFLOAT fSpeed = g_pUnk80195B1C->m_pUnk8->m_afUnk10[0];
         if (!(vVelocity.Magnitude() <= g_pUnk80195B1C->m_pUnk8->m_afUnk10[0]))
             fSpeed = vVelocity.Magnitude();
-        else
-            fSpeed = g_pUnk80195B1C->m_pUnk8->m_afUnk10[0];
         vVelocity.Normalise();
         vVelocity *= fSpeed * 1.2f;
         vVelocity.y = -5.0f;

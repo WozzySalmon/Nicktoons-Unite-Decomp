@@ -530,11 +530,9 @@ void TSkeletonInstance::UpdateState()
     TINT iLerpToIndex;
     lbl_801960B4 = lbl_801960B8 == this || lbl_801960BC;
 
-    TFLOAT fOneOverTotalWeight;
+    TFLOAT fOneOverTotalWeight = 1.0f;
     if (!(m_fTotalWeight <= 1.0f))
         fOneOverTotalWeight = 1.0f / m_fTotalWeight;
-    else
-        fOneOverTotalWeight = 1.0f;
 
     TKeyframeLibraryInstance &rKeyLibrary = m_pSkeleton->m_KeyLibraryInstance;
     const TVector3 &rScale = rKeyLibrary.m_pLibrary->m_SomeVector;
