@@ -44,7 +44,17 @@ public:
 
 private:
     // Zeroes the ring and the state (Unk12's and Reset's tail).
-    void ClearState() TSTRIPPED;
+    void ClearState()
+    {
+        m_uiUnk2 = 0;
+        m_uiHead = 0;
+        m_uiTail = 0;
+        m_iUnk20 = 0;
+        m_usUnk74 = 0;
+        m_usUnk76 = 0;
+        m_usFlags = 0;
+        m_iUnk84 = 0;
+    }
 
 public:
     TUnkVec4Pages m_oPositions;   // 0x30

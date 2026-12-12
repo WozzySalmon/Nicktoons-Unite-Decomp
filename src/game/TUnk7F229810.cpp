@@ -6,18 +6,6 @@
 #include "game/AModelInstance.h"
 #include "toshi/TMath.h"
 
-inline void TUnk7F229F98::ClearState()
-{
-    m_uiUnk2 = 0;
-    m_uiHead = 0;
-    m_uiTail = 0;
-    m_iUnk20 = 0;
-    m_usUnk74 = 0;
-    m_usUnk76 = 0;
-    m_usFlags = 0;
-    m_iUnk84 = 0;
-}
-
 // --- "bone_ribbon_particles" --------------------------------------------------
 
 TUnk7F229810::TUnk7F229810()
