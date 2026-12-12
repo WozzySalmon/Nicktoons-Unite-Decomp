@@ -87,7 +87,7 @@ void ASSeq::Update(TFLOAT a_fDeltaTime)
     if (m_bUnk4C == 0) {
         if (m_bStarted == TFALSE) {
             m_bStarted = TTRUE;
-            ActivateActors(1);
+            ActivateActors();
             Unk7F239244(1);
             for (TINT i = 0; i < m_pScriptHeader->m_iNumTracks; i++) {
                 m_pTrackTimes[i] = 0.0f;
@@ -99,15 +99,17 @@ void ASSeq::Update(TFLOAT a_fDeltaTime)
         m_fUnk5C -= a_fDeltaTime;
         for (TINT i = 0; i < m_pScriptHeader->m_iNumTracks; i++) {
             Instruction *pInst = m_ppTracks[i];
-            if (pInst->m_uiFlags & 2)
-                m_oFlags.Set(pInst->m_iFlag);
-            if ((this->*ms_apfnUpdate[pInst->m_iType])(i, a_fDeltaTime) == TFALSE)
-                continue;
-            if (pInst->m_uiFlags & 4)
-                m_oFlags.Set(pInst->m_iFlag);
-            m_ppTracks[i] = (Instruction *)((TUINT)pInst + ms_aInstructionSizes[pInst->m_iType]);
-            m_pTrackTimes[i] = 0.0f;
-            (this->*ms_apfnStart[m_ppTracks[i]->m_iType])(i);
+            if ((pInst->m_uiFlags & 2) && !m_oFlags.IsSet(pInst->m_aUnk08))
+                m_oFlags.Set(pInst->m_aUnk08);
+            TBOOL bFinished = (this->*ms_apfnUpdate[pInst->m_iType])(i, a_fDeltaTime);
+            m_pTrackTimes[i] += a_fDeltaTime;
+            if (bFinished) {
+                if ((pInst->m_uiFlags & 4) && !m_oFlags.IsSet(pInst->m_aUnk08))
+                    m_oFlags.Set(pInst->m_aUnk08);
+                m_ppTracks[i] = (Instruction *)((TUINT)m_ppTracks[i] + ms_aInstructionSizes[pInst->m_iType]);
+                m_pTrackTimes[i] = 0.0f;
+                (this->*ms_apfnStart[m_ppTracks[i]->m_iType])(i);
+            }
         }
         if (m_iNumFinishedTracks == m_pScriptHeader->m_iNumTracks) {
             OnFinished();
@@ -117,8 +119,8 @@ void ASSeq::Update(TFLOAT a_fDeltaTime)
         if (m_pController->m_pFade->m_fTime < m_pController->m_pFade->m_fDuration)
             return;
         OnFinished();
-        m_bUnk4C = TFALSE;
         m_bPlaying = TFALSE;
+        m_bUnk4C = TFALSE;
     }
 }
 
@@ -232,7 +234,7 @@ void ASSeq::DeactivateActors()
     }
 }
 
-TBOOL ASSeq::ActivateActors(TINT a_iUnk)
+TBOOL ASSeq::ActivateActors()
 {
     for (TINT i = 0; i < m_pScriptHeader->m_iNumTracks; i++)
         Unk7F2391D0(m_pScriptHeader->m_apTrackActors[i]);

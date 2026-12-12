@@ -166,7 +166,7 @@ public:
     TBOOL RelocatePointers();
     void ResetTracks();
     void DeactivateActors();
-    TBOOL ActivateActors(TINT a_iUnk);
+    TBOOL ActivateActors();
     TINT Unk7F2391D0(TINT a_iActor);
     void Unk7F239244(TINT a_iUnk);
     const TCHAR *GetName() const;
