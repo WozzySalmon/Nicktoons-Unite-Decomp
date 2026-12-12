@@ -6247,6 +6247,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `APropBomb` derives from `APropPickupable`, which already declares slots 84-91; declaring those slots again in a placeholder produced duplicate `__asm__` labels for the same original functions. Only its own slots 92 and 93 are needed for the manager's virtual call at vtable offset 0x2EC.
 - The original's `fcmpu`/`cror un,eq,lt`/`bso` sequence for the fade cutoff is not reproduced by any tested spelling of the `> 2.0f` comparison with ProDG 3.7 (`ble`, `bns` or `blt` come out instead). The two-byte difference in `fn_7F127B5C` is the order of the last cursor-index load and the result's array store.
 - The manager is its own source file, now `game/TUnk7F1277E8.cpp` (0x7F1277E8-0x7F127BD8): the original has a separate `"bad_alloc"` block at 0x80074A40 holding "bad_alloc", TRenderName's "[ERROR]" string and `_vt.12TUnk7F1277E8`, before the barrier's own block at 0x80074AA8. With the split the barrier's static initialisers are `_GLOBAL_.I/D.GetClass__C22APropCalamitousBarrier` in both, and the extra vtable no longer sits at the end of the barrier's `.rodata`.
+- `game/TUnk7F1277E8.cpp` matches and is linked: the array's three cursor
+  functions are members returning an iterator by value
+  (`TUnk7F1277E8Array::Begin`, `End`, `Remove(Iterator)`; their pointer-out
+  forms gave the same code but not the caller's), the iterator has a
+  member-by-member copy constructor (the by-value argument), and its `!=`
+  is `index != || array !=`.
 - `game/ASpriteShader.cpp` (was `game/Unk7F04A5A8.cpp`) has its real source
   but stays NonMatching: 42/51 functions verify, 7 differ
   (`__13ASpriteShader`, `_._13ASpriteShader`, `Create__13ASpriteShader`,

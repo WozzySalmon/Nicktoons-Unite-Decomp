@@ -59,19 +59,14 @@ void TUnk7F1277E8::Unk7F127998(APropBomb *a_pBomb)
 {
     a_pBomb->Unk93();
 
-    TUnk7F127B34 oBegin;
-    TUnk7F127B34 oEnd;
-    oBegin.Unk7F127B34(&m_oArray18);
-    oEnd.Unk7F127B48(&m_oArray18);
-    do {
-        APropBomb *pBomb = oBegin.m_pArray->m_apEntities[oBegin.m_iIndex];
-        if (pBomb->m_iUnk250 == a_pBomb->m_iUnk250) {
-            TUnk7F127B34 oRemoved;
-            oRemoved.Unk7F127B5C(&m_oArray18, &oBegin);
+    TUnk7F1277E8Array::Iterator it = m_oArray18.Begin();
+    TUnk7F1277E8Array::Iterator itEnd = m_oArray18.End();
+    for (; it != itEnd; ++it) {
+        if ((*it)->m_iUnk250 == a_pBomb->m_iUnk250) {
+            m_oArray18.Remove(it);
             break;
         }
-        oBegin.m_iIndex++;
-    } while (oBegin.m_iIndex != oEnd.m_iIndex || oBegin.m_pArray != oEnd.m_pArray);
+    }
     Unk7F127A94(&m_oArray8, &a_pBomb);
 }
 
@@ -105,29 +100,21 @@ void TUnk7F1277E8::Unk7F127B14(TUnk7F1277E8Array *a_pArray)
     a_pArray->m_apEntities[i] = TNULL;
 }
 
-TUnk7F127B34 *TUnk7F127B34::Unk7F127B34(TUnk7F1277E8Array *a_pArray)
+TUnk7F1277E8Array::Iterator TUnk7F1277E8Array::Begin()
 {
-    m_iIndex = 0;
-    m_pArray = a_pArray;
-    return this;
+    return Iterator(0, this);
 }
 
-TUnk7F127B34 *TUnk7F127B34::Unk7F127B48(TUnk7F1277E8Array *a_pArray)
+TUnk7F1277E8Array::Iterator TUnk7F1277E8Array::End()
 {
-    TINT i = a_pArray->m_iCount;
-    TUnk7F127B34 *p = this;
-    p->m_pArray = a_pArray;
-    p->m_iIndex = i;
-    return p;
+    return Iterator(m_iCount, this);
 }
 
-TUnk7F127B34 *TUnk7F127B34::Unk7F127B5C(TUnk7F1277E8Array *a_pArray, TUnk7F127B34 *a_pCursor)
+TUnk7F1277E8Array::Iterator TUnk7F1277E8Array::Remove(Iterator a_oIt)
 {
-    for (TINT i = a_pCursor->m_iIndex; i < a_pArray->m_iCount - 1; i++)
-        a_pArray->m_apEntities[i] = a_pArray->m_apEntities[i + 1];
-    a_pArray->m_apEntities[a_pArray->m_iCount - 1] = TNULL;
-    a_pArray->m_iCount = a_pArray->m_iCount - 1;
-    m_iIndex = a_pCursor->m_iIndex;
-    m_pArray = a_pArray;
-    return this;
+    for (TINT i = a_oIt.m_iIndex; i < m_iCount - 1; i++)
+        m_apEntities[i] = m_apEntities[i + 1];
+    m_apEntities[m_iCount - 1] = TNULL;
+    m_iCount = m_iCount - 1;
+    return Iterator(a_oIt.m_iIndex, this);
 }
