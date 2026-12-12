@@ -586,7 +586,6 @@ void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
 
     if (m_pAnimD0->Unk7F020E64(lbl_80196F7C) == 0)
         m_pAnimD0->PlayAnimation(lbl_80196F7C);
-    ANTCharEntity *pChar = this;
     if (Unk7F084624() == 2) {
         if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
             if (!(m_fUnkA7C >= 0.0f)) {
@@ -608,6 +607,7 @@ void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
         TVector4 vDir;
         TVector4 vFace;
         TVector4 vCross;
+        ANTCharEntity *pChar = this;
         vFace = pChar->Unk7F084050();
         m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
         vDir = vTarget - GetTranslation();
@@ -628,9 +628,11 @@ void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
                 fSpeed = 1.0f;
         }
         // The original also tests the distance to the target against 6.0f
-        // here, with nothing left in the branch (the compare stays in the
-        // code; an empty if loses it).
+        // here, with nothing left in the branch: the compare stays in the
+        // code. An empty if loses it; a store to a variable that is dead by
+        // then (removed after the first jump pass) keeps it.
         if (TVector4::DistanceXZ(vTarget, GetTranslation()) < 6.0f) {
+            fAngle = 0.0f;
         }
     } else {
         fSpeed = 1.0f;
