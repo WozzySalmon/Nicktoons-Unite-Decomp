@@ -59,8 +59,6 @@ extern TPooledString8 *lbl_80197224 __asm__("lbl_80197224");
 
 extern TPooledString8 *lbl_80197228 __asm__("lbl_80197228");
 
-extern TUnk80195B70 **lbl_80195B70 __asm__("lbl_80195B70");
-
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
 
 static TPString8Static s_strSoundImpact __asm__("lbl_8012965C") = "SoundImpact";
@@ -95,14 +93,15 @@ APopper::APopper()
     Unk7F082B04(TVector4(0.65f, 1.2f, 0.65f, 1.0f));
     FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
     ANTCharEntity *pChar = this;
-    pChar->m_fUnk15C = 1.0f;
     pChar->m_fUnk158 = 1.0f;
-    pChar->m_iUnk17C = (*lbl_80195B70)->m_pUnk0->m_iUnk0;
+    pChar->m_fUnk15C = 1.0f;
+    pChar->m_iUnk17C = TUnk80195B70::ms_pSingleton->m_pUnk0->m_iUnk0;
     m_iUnk180 = pChar->m_iUnk17C;
     FindComponent<AMotorComponent>()->Unk13(0.6f);
     m_oUnk84.Set(2, TFALSE);
-    m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.5f);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 2.5f);
+    ANTCharEntity *pSelf = this;
+    m_pUnk3B4 = new TUnk7F1E5D34(pSelf, -0.5f);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pSelf, 2.5f);
     Unk7F103634();
 }
 
@@ -298,8 +297,8 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             fDistance = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
         }
         vVelocity.Normalise();
-        vVelocity.Multiply((*lbl_80195B70)->m_pUnk0->m_fUnk1C);
-        vVelocity.y -= (*lbl_80195B70)->m_pUnk0->m_fUnk18 * fDistance;
+        vVelocity.Multiply(TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk1C);
+        vVelocity.y -= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk18 * fDistance;
         vVelocity.w = 1.0f;
         AProjectilePopperMine *pMine =
             (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);
@@ -319,9 +318,9 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             vVelocity.NormaliseXZ();
             m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
             if (pFrame->m_strName.m_pPtr == lbl_80197228)
-                vVelocity.Multiply((*lbl_80195B70)->m_pUnk0->m_fUnk14);
+                vVelocity.Multiply(TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14);
             else if (pFrame->m_strName.m_pPtr == lbl_80197224)
-                vVelocity.Multiply((*lbl_80195B70)->m_pUnk0->m_fUnk14 + (*lbl_80195B70)->m_pUnk0->m_fUnk14);
+                vVelocity.Multiply(TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14 + TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14);
             AProjectilePopperMine *pMine =
                 (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);
             if (pMine != TNULL) {
