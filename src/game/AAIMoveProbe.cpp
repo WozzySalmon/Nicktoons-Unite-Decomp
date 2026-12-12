@@ -495,7 +495,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         TVector4 vDirection;
         vDirection = vGoal - vPosition;
         TFLOAT fLength = vDirection.Magnitude();
-        TFLOAT fStep = TMath::Min(a_fUnk, fLength);
+        TFLOAT fStep = (a_fUnk <= fLength ? a_fUnk : fLength);
         vDirection.NormaliseXZ();
         TVector4 vNext;
         vNext = vPosition + vDirection * fStep;

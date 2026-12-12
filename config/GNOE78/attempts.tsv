@@ -1845,3 +1845,5 @@ Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	202
 Unk7F080534__7APopperP20AAnimationBreakpointPv	game/APopper	7F10419C	claude	2026-12-12	closer	m_oComponents.m_pBehaviour instead of GetBehaviour() (trysub): count off 1 -> 0, differ 240 -> 129
 Unk7F080534__7APopperP20AAnimationBreakpointPv	game/APopper	7F10419C	claude	2026-12-12	nochange	129 off: original copies this+0x10 into r24 after the state call; a shared pChar before the if (with or without pChar-> calls) and a state local no better
 fn_7F20F5DC	game/TUnk7F20EFA4	7F20F5DC	claude	2026-12-12	nochange	84 off (1 insn short): pFont copy before the new and the float registers; pFont placement no change, ?: for fUnk1 78
+fn_7F1BADFC	game/AAIMoveProbe	7F1BADFC	claude	2026-12-12	closer	Min as a ternary (sweep): count off 2 -> 0, 491 differ
+fn_7F1D2A68	game/Unk7F1D08E0	7F1D2A68	claude	2026-12-12	closer	Min as a ternary (sweep): count off 11 -> 7, 402 -> 386

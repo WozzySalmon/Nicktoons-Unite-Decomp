@@ -752,7 +752,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     TFLOAT fWidth = TUnk801956C0::ms_pSingleton->GetWidth(wszName, 0.75f);
     TFLOAT fWidthB = TUnk801956C0::ms_pSingleton->GetWidth(g_pwszUnk80195D20, 0.75f);
     m_pUnk4C->m_iUnk5C = 1;
-    m_pUnk4C->m_fUnk34 = TMath::Min(fWidth, fWidthB);
+    m_pUnk4C->m_fUnk34 = (fWidth <= fWidthB ? fWidth : fWidthB);
     AddChildTail(m_pUnk4C);
 
     TUnk7F2AECAC *pBar = Unk7F2AECAC("WeaponProgressBar");
