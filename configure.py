@@ -1034,7 +1034,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F02E34C.cpp"),
             Object(Matching, "game/Unk7F02FE88.cpp"),
             Object(Matching, "game/AGUIAudioContext.cpp"),
-            Object(NonMatching, "toshi/TGUIPropertySpec.cpp"),
+            Object(Matching, "toshi/TGUIPropertySpec.cpp"),
             Object(Matching, "game/TGUIScreen.cpp"),
             Object(Matching, "game/TGUIManager.cpp"),
             Object(NonMatching, "game/TGUIStyle.cpp"),

@@ -58,18 +58,20 @@ public:
 
     // OpenBarnyard's GetEnumValue (0x7F265CA4).
     TINT GetEnumValue(const TPString8 &a_rName) const;
-    const TPString8 &GetEnumName(TINT a_iIndex) const { return m_pEnumNames[a_iIndex]; }
+    // The accessors are inline; stripped, as this unit (the vtable's) would
+    // emit a copy of each.
+    TSTRIPPED const TPString8 &GetEnumName(TINT a_iIndex) const;
 
-    const TPString8 &GetName() const { return m_strName; }
-    const TClass *GetType() const { return m_pType; }
-    void SetName(const TPString8 &a_rName) { m_strName = a_rName; }
-    void SetType(const TClass *a_pType) { m_pType = a_pType; }
-    TBOOL AllowsAutoInstall() const { return m_bAutoInstall; }
-    TBOOL IsEnumerated() const { return m_eKind == KIND_ENUMERATED && m_iEnumCount > 0; }
+    TSTRIPPED const TPString8 &GetName() const;
+    TSTRIPPED const TClass *GetType() const;
+    TSTRIPPED void SetName(const TPString8 &a_rName);
+    TSTRIPPED void SetType(const TClass *a_pType);
+    TSTRIPPED TBOOL AllowsAutoInstall() const;
+    TSTRIPPED TBOOL IsEnumerated() const;
     // The enumeration's value count, 0 for other kinds (Deserialise tests it
     // with > 0). Stripped: the vtable unit would emit a copy.
     TSTRIPPED TINT GetEnumCount() const;
-    const TClass *GetSourceClass() const { return m_pSourceClass; }
+    TSTRIPPED const TClass *GetSourceClass() const;
 
     const TClass *m_pType;       // 0x00
     TPString8 m_strName;         // 0x04
@@ -86,6 +88,15 @@ inline TINT TGUIPropertySpec::GetEnumCount() const
 {
     return (m_eKind == KIND_ENUMERATED) ? m_iEnumCount : 0;
 }
+
+inline const TPString8 &TGUIPropertySpec::GetEnumName(TINT a_iIndex) const { return m_pEnumNames[a_iIndex]; }
+inline const TPString8 &TGUIPropertySpec::GetName() const { return m_strName; }
+inline const TClass *TGUIPropertySpec::GetType() const { return m_pType; }
+inline void TGUIPropertySpec::SetName(const TPString8 &a_rName) { m_strName = a_rName; }
+inline void TGUIPropertySpec::SetType(const TClass *a_pType) { m_pType = a_pType; }
+inline TBOOL TGUIPropertySpec::AllowsAutoInstall() const { return m_bAutoInstall; }
+inline TBOOL TGUIPropertySpec::IsEnumerated() const { return m_eKind == KIND_ENUMERATED && m_iEnumCount > 0; }
+inline const TClass *TGUIPropertySpec::GetSourceClass() const { return m_pSourceClass; }
 
 // The key the ordered set is searched with (OpenBarnyard's
 // TGUIPropertySpecSimple), with the virtual functions from the vtable at
