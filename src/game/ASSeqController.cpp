@@ -447,7 +447,7 @@ void ASSeqController::Unk7F23B5A0()
                 itActor->GetSecond();
                 if (itActor->GetSecond().GetMesh().Length() > 0) {
                     AActor *pActor = static_cast<AActor *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&AActor::ms_oClass));
-                    if (pActor->Unk7F19D670(itActor->GetSecond().m_strMesh, iActor) == TTRUE) {
+                    if (pActor->Unk7F19D670(itActor->GetSecond().GetMesh(), iActor) == TTRUE) {
                         Unk7F23AF1C(iActor, pActor, 0);
                         pActor->Unk7F23A134(itActor->GetSecond().GetId().m_pBuffer);
                     } else {

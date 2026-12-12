@@ -433,7 +433,7 @@ TBOOL AAIPathFinder::Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rv
         iApex++;
     } while (iApex <= 1);
 
-    AAIMoveProbe *pProbe = pEntity->m_oComponents.m_pMoveProbe;
+    AAIMoveProbe *pProbe = pEntity->m_oComponents.GetMoveProbe();
     for (TINT i = 0; i < iNumApexes; i++) {
         a_rvOutApex = avApexes[i];
         TINT iResult = pProbe->CheckGroundMove(a_rvStart, a_rvOutApex, 2);

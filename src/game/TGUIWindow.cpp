@@ -44,7 +44,7 @@ void TGUIWindow::InitialiseClass()
     ms_pWidgetInfo.SetWidgetName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIWindow"));
     ms_pWidgetInfo.SetWidgetLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Window"));
     ms_pWidgetInfo.SetProperties(ms_oPropertySet, ms_oPropertySetOrdered);
-    ms_pWidgetInfo.AddStateVars(TGUIWidget::ms_oWidgetInfo.m_aStateVars);
+    ms_pWidgetInfo.AddStateVars(TGUIWidget::ms_oWidgetInfo.GetStateVarSet());
     ms_pWidgetInfo.SetConcrete(TFALSE);
     TGUIManager::AddWidgetClass(&ms_pWidgetInfo);
 }

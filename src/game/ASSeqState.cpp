@@ -327,7 +327,7 @@ void ASSeqState::HideMessage()
                 m_aiUnk148[i] = 0;
                 m_aUnk158[i].RemoveFromParent();
                 m_aUnk158[i].SetFlag(1, TFALSE);
-                m_aUnk158[i].m_oTransform.SetIdentity();
+                m_aUnk158[i].GetTransform().SetIdentity();
                 if (m_aiUnk138[i]) {
                     TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_aiUnk138[i]);
                     m_aiUnk138[i] = 0;

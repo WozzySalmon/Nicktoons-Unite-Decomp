@@ -179,7 +179,7 @@ void ANickToonsWorldState::OnInsertion()
     Unk7F06EF64();
     m_oUnkB4.m_iUnk2C = 3;
     m_oUnkB4.m_iUnk30 = 6;
-    Unk7F2AF2A4((const TFLOAT *)&m_oUnkB4.m_oTransform, DegreesToRadians(90.0f));
+    Unk7F2AF2A4((const TFLOAT *)&m_oUnkB4.GetTransform(), DegreesToRadians(90.0f));
     Unk7F218080(m_pMessageBox, &m_oUnkB4);
     m_oUnkB4.m_uiFlags &= ~1U;
     if (TUnk80195C40::ms_pSingleton->m_iUnk518 == 1)

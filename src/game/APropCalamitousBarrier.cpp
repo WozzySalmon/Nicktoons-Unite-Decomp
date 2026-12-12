@@ -161,7 +161,7 @@ void APropCalamitousBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
         oModel->Unk7F05C5A0(fAlpha);
         if (oModel->Unk7F05C5C4() == 1) {
             m_oUnk188.Unk7F1F6ED4(a_fDeltaTime);
-            oModel->Unk7F05CFAC(m_oUnk188.m_fUnk0, 0, m_oUnk188.m_fUnk4, 0);
+            oModel->Unk7F05CFAC(m_oUnk188.m_fUnk0, 0, m_oUnk188.GetUnk4(), 0);
         }
         for (TINT i = 0; i < 3; i++) {
             if (m_aModels19C[i]) {

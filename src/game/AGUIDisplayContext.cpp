@@ -478,7 +478,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
     TGUIColour oShadow(0, 0, 0, 255);
     TINT iDepth = m_iDepth - 1;
     TINT iX = a_pRect->m_iX;
-    TINT iOffsetY = a_pOffset->m_iY + a_pFont->GetFontHeight();
+    TINT iOffsetY = a_pOffset->GetY() + a_pFont->GetFontHeight();
     m_pShader->SetColour(&a_rcColour);
     m_pShader->SetMaterial((ASpriteMaterial *)a_pFont->m_pMaterial);
 

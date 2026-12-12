@@ -21668,3 +21668,13 @@ Not fixed:
   `m_vTranslation` (on `this`) did in 6 files (AJellyFish 69 -> 40,
   ADoomsdayTrooper 41 -> 25, AJellyFishHarvester 2848 -> 2685, ACrocker,
   AMiniFleabot, APropGeneratorMain). No new matches.
+
+### Inline getter sweep (+1108)
+
+- tools/sweep.py tried every one-line inline getter in include/
+  (`T GetX() const { return m_x; }`, 139 field/getter pairs) in place of
+  direct reads of its field. Matched: AWalkerShield::Unk7F082B5C (+688) and
+  one ASSeqState function (+420); closer in 13 more units (Unk7F27ADA4
+  104 -> 39, APropWater 207 -> 129, ANickToonsWorldState 98 -> 75, ...).
+- Rejected by hand: AFloatHudElement's `GetPosition()` returns a TVector3
+  copy, so `GetPosition().y += ...` dropped the write and only looked better.

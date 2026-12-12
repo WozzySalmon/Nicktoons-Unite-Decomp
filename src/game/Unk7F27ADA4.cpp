@@ -144,7 +144,7 @@ void TGUIElement::PaintTextureSection(TGUIDisplayContext *a_pDisplayContext,
     }
 
     a_pDisplayContext->Imp_DrawTextureSection(a_pTextureSection, a_rcColour, oRect.m_iX, oRect.m_iY, oRect.m_iWidth,
-                                              oRect.m_iHeight, eAlignX, eAlignY);
+                                              oRect.GetHeight(), eAlignX, eAlignY);
 }
 
 TGUIElement::TGUIElement()

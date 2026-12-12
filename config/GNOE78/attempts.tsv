@@ -1850,3 +1850,17 @@ fn_7F1D2A68	game/Unk7F1D08E0	7F1D2A68	claude	2026-12-12	closer	Min as a ternary 
 Unk7F082B5C__9APropBombf	game/APropBomb	7F12542C	claude	2026-12-12	closer	vUp.Negate3(vUp) (sweep): 33 -> 22
 fn_7F290F14	toshi/TMath	7F290F14	claude	2026-12-12	closer	vecBackDir.Negate3(vecBackDir) (sweep): 19 -> 13; left lfsx operand order and r27/r29 (unsigned axes, casts: no change; TVector4 has no operator[])
 Unk7F189BE0__22AProjectileWaterCannonRC8TVector4	game/AProjectileWaterCannon	7F189BE0	claude	2026-12-12	closer	normal negated in place (Negate3(vNormal), same code as Set): count off 19 -> 8, 250 -> 239
+InitialiseClass__10TGUIWindow	game/TGUIWindow	7F27672C	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 123 -> 122, differ 554 -> 554
+Unk7F082B5C__22APropCalamitousBarrierf	game/APropCalamitousBarrier	7F128730	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 114 -> 113, differ 268 -> 268
+Unk7F082B5C__13AWalkerShieldf	game/AWalkerShield	7F1F7C84	claude	2026-12-12	matched	inline getter for a direct field read (getter sweep): count off 0 -> 0, differ 39 -> 0
+Unk7F082B5C__18APropGeneratorMainf	game/APropGeneratorMain	7F12D230	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 81 -> 80, differ 396 -> 396
+Unk7F0FD650__12AMiniFleabotf	game/AMiniFleabot	7F0FD650	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 1 -> 0, differ 248 -> 200
+fn_7F27C218	game/Unk7F27ADA4	7F27C218	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 1 -> 0, differ 104 -> 39
+Unk7F0215AC__12TUnk7F02132CP17AAnimatableObject	game/Unk7F02132C	7F0215AC	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 13 -> 11, differ 216 -> 212
+fn_7F1BC054	game/AAIMoveProbe	7F1BC054	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 0 -> 0, differ 8 -> 2
+DrawLabel__18AGUIDisplayContextPC13TGUIRectanglePC8TGUIFontRC10TGUIColourPCUsT1	game/AGUIDisplayContext	7F03270C	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 8 -> 8, differ 286 -> 280
+OnInsertion__20ANickToonsWorldState	game/ANickToonsWorldState	7F06DC20	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 1 -> 0, differ 98 -> 75
+HideMessage__10ASSeqState	game/ASSeqState	7F23E240	claude	2026-12-12	matched	inline getter for a direct field read (getter sweep): count off 0 -> 0, differ 4 -> 0
+Unk7F1BFBC0__13AAIPathFinderRC8TVector4T1R8TVector4fi	game/AAIPathFinder	7F1BFBC0	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 34 -> 33, differ 254 -> 254
+Unk7F0828CC__10APropWaterP12TUnk7F069E78	game/APropWater	7F13B9F8	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 1 -> 0, differ 98 -> 20
+Unk7F23B5A0__15ASSeqController	game/ASSeqController	7F23B5A0	claude	2026-12-12	closer	inline getter for a direct field read (getter sweep): count off 17 -> 16, differ 598 -> 588

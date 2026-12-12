@@ -265,7 +265,7 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     m_oValue224.Unk7F1F6ED4(a_fDeltaTime);
     if (m_pModel1C0)
-        m_pModel1C0->Unk7F05CFAC(m_oValue224.m_fUnk0, 0, m_oValue224.m_fUnk4, 0);
+        m_pModel1C0->Unk7F05CFAC(m_oValue224.m_fUnk0, 0, m_oValue224.GetUnk4(), 0);
     m_fTimer1F4 -= a_fDeltaTime;
     if (!(m_fTimer1F4 > 0.0f)) {
         if (m_pModel1B8)

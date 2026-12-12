@@ -216,7 +216,7 @@ void APropWater::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069E98(m_iUnk148, "InfiniteWater");
     m_pUnk20->m_iUnk38 = 0;
     TVector4 v(0.0f, 0.0f, 0.0f, m_fUnk80);
-    m_oUnkD0.m_pUnk2C->Unk7F05D2F0(v);
+    m_oUnkD0.GetModel()->Unk7F05D2F0(v);
 }
 
 void APropWater::Unk7F084654()

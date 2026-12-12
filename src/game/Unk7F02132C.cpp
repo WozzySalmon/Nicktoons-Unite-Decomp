@@ -230,7 +230,7 @@ void TUnk7F02132C::Unk7F0215AC(AAnimatableObject *a_pObject)
         TBOOL bFound = TFALSE;
         TINT j = 0;
         TUnk7F022F6C::BreakpointList &oBreakpoints = pAnimation->m_oBreakpoints;
-        while (j < oBreakpoints.m_iNumElements) {
+        while (j < oBreakpoints.Size()) {
             AAnimationBreakpointSound *pBreakpoint = ((AAnimationBreakpointSound **)oBreakpoints.m_poElements)[j];
             if (pBreakpoint->GetClass() == &AAnimationBreakpointSound::ms_oClass &&
                 pBreakpoint->m_iSoundId == pEntry->m_iSound &&
