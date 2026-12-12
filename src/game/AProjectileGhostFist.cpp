@@ -69,7 +69,7 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
         TVector4 oDir(m_vUnk20.x, m_vUnk20.y, m_vUnk20.z, 0.0f);
         oDir.Normalise();
         TVector4 oScaled;
-        oScaled.Multiply(oDir, fHalf);
+        oScaled = oDir * fHalf;
         m_vUnkB0 = oScaled;
         oDir.x = -oDir.x;
         oDir.y = -oDir.y;

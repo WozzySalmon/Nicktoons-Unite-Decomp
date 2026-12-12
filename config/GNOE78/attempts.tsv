@@ -1786,3 +1786,18 @@ Unk7F080534__12AFleabotBossP20AAnimationBreakpointPv	game/AFleabotBoss	7F100FA0	
 fn_7F1DC20C	game/Unk7F1DB3D8	7F1DC20C	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 33 -> 32
 Unk7F1DD090__16TUnk7F1DC898BeamRC8TVector4f	game/Unk7F1DC898	7F1DD090	claude	2026-12-12	closer	operator*= / operator/= rewrite (trysub): 3 -> 2 insns off
 fn_7F1BC054	game/AAIMoveProbe	7F1BC054	claude	2026-12-12	closer	45 -> 8: pWorld = ms_pSingleton local before vNormal. Left: stack argument store order (0x14 first in the original); 0/TTRUE/(void*) args, ?: iFlags no change; permuter can't load the unit
+Unk7F1BFBC0__13AAIPathFinderRC8TVector4T1R8TVector4fi	game/AAIPathFinder	7F1BFBC0	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 82 -> 35, differ 254 -> 254
+Unk7F0E966C__11AGoddardISD	game/AGoddardISD	7F0E966C	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 41 -> 26, differ 235 -> 235
+Unk7F0E9270__11AGoddardISDf	game/AGoddardISD	7F0E9270	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 80 -> 65, differ 254 -> 254
+fn_7F05C418	game/AModelInstance	7F05C418	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 16 -> 0, differ 95 -> 93
+Unk10__20AParticleEmitterQuadP9AParticlePvR8TVector4N33f	game/AParticleEmitterQuad	7F236450	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 97 -> 32, differ 367 -> 371
+Unk7__20AParticleEmitterQuadf	game/AParticleEmitterQuad	7F2354F8	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 86 -> 71, differ 970 -> 979
+Unk03__19AProjectileAirBlastf	game/AProjectileAirBlast	7F177B00	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 24 -> 8, differ 328 -> 328
+Unk7F1842F0__20AProjectileGhostFistPvii	game/AProjectileGhostFist	7F1842F0	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 9 -> 4, differ 197 -> 215
+Unk7F082B5C__18APropGeneratorMainf	game/APropGeneratorMain	7F12D230	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 99 -> 82, differ 395 -> 396
+Render__14ASkinShaderHALPv	game/ASkinShaderHAL	7F049C5C	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 51 -> 5, differ 385 -> 389
+Unk7F18C500__17AWeaponAirBlasterPC8TVector4	game/AWeaponAirBlaster	7F18C500	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 22 -> 5, differ 293 -> 289
+Unk7F18BA0C__17AWeaponFoamGlovesf	game/AWeaponFoamGloves	7F190894	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 7 -> 4, differ 319 -> 324
+fn_7F0587AC	game/TUnk7F057970	7F0587AC	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 34 -> 23, differ 188 -> 256
+Unk14__12TUnk7F2204E4	game/Unk7F2204E4	7F220F7C	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 25 -> 4, differ 464 -> 466
+fn_7F22403C	game/Unk7F2220F8	7F22403C	claude	2026-12-12	closer	v = a * b (operator*, OpenBarnyard) for v.Multiply(a, b) (trysub): count off 10 -> 7, differ 352 -> 355

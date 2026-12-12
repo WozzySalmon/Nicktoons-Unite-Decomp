@@ -252,7 +252,7 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
     AModelInstance *pTargetModel = (AModelInstance *)m_oComponents.m_pBehaviour->Unk7F1B9338();
     if (pTargetModel == TNULL) {
         TVector4 vDirection = Unk7F084050();
-        vDirection.Multiply(vDirection, 3.0f);
+        vDirection = vDirection * 3.0f;
         vTarget = m_vTranslation + vDirection;
     } else {
         vTarget = pTargetModel->m_vUnk60;
@@ -277,7 +277,7 @@ void AGoddardISD::Unk7F0E966C()
     TVector4 vTarget;
     if (pTargetModel == TNULL) {
         TVector4 vDirection = Unk7F084050();
-        vDirection.Multiply(vDirection, 3.0f);
+        vDirection = vDirection * 3.0f;
         vTarget = m_vTranslation + vDirection;
     } else {
         vTarget = pTargetModel->m_vUnk60;

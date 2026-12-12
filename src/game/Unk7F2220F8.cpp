@@ -151,7 +151,7 @@ void TUnk7F2220F8::Unk15()
                 vCorner0.Multiply(g_pUnk7F221854View->m_aCorners[0], fSize);
                 vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
                 vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
-                vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
+                vCorner3 = g_pUnk7F221854View->m_aCorners[3] * fSize;
                 TVector4 &rPos = m_oPositions[i];
                 i++;
                 pBatch->m_pPositions[iVertex].x = vCorner0.x + rPos.x;

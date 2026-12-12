@@ -71,7 +71,7 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     pParticle->m_vUnk20 = vDirection;
 
     TVector4 vScaled;
-    vScaled.Multiply(vDirection, a_fUnused);
+    vScaled = vDirection * a_fUnused;
     vPosition.Add(vScaled);
 
     if (m_pUnkC->m_iUnk14 == 0) {
@@ -214,13 +214,13 @@ TINT AParticleEmitterQuad::Unk10(AParticle *a_pParticle, void *a_pUnused, TVecto
                         a_pParticle->m_fUnk5C;
         TUnk7F21D4E8 *pManager = TUnk7F21D4E8::ms_pSingleton;
         TVector4 v0;
-        v0.Multiply(pManager->m_vUnkF0, fScale);
+        v0 = pManager->m_vUnkF0 * fScale;
         TVector4 v1;
-        v1.Multiply(pManager->m_vUnk110, fScale);
+        v1 = pManager->m_vUnk110 * fScale;
         TVector4 v2;
-        v2.Multiply(pManager->m_vUnk100, fScale);
+        v2 = pManager->m_vUnk100 * fScale;
         TVector4 v3;
-        v3.Multiply(pManager->m_vUnk120, fScale);
+        v3 = pManager->m_vUnk120 * fScale;
         a_rB.AsVector3().Set(v0.x + vPosition.x, v0.y + vPosition.y, v0.z + vPosition.z);
         a_rA.AsVector3().Set(v1.x + vPosition.x, v1.y + vPosition.y, v1.z + vPosition.z);
         a_rD.AsVector3().Set(v2.x + vPosition.x, v2.y + vPosition.y, v2.z + vPosition.z);

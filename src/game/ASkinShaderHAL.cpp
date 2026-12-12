@@ -491,7 +491,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
                 oTemp.Unk7F292D94(pPacket->m_pBones[pEntry->m_auiBones[1 + j]].m_oTransform, pEntry->m_afWeights[1 + j]);
                 oWeighted.Unk7F292CC4(oWeighted, oTemp);
             }
-            oMatrix.Multiply(pPacket->m_oModelViewMatrix, oWeighted);
+            oMatrix = pPacket->m_oModelViewMatrix * oWeighted;
         }
         Unk7F2BA4B0(&s_aSkinMatrices[i], &oMatrix);
         Unk8001FA6C(&s_aSkinMatrices[i], &oColour);

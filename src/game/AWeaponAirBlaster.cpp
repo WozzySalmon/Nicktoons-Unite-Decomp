@@ -224,7 +224,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         TVector4 vScaled;
         vScaled.Multiply(vAim, fDamage * 0.5f);
         TVector4 vExtra;
-        vExtra.Multiply(vAim, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk48);
+        vExtra = vAim * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk48;
         vScaled.Add(vExtra);
         vScaled.w = 1.0f;
         AProjectileAirBlastGrenade *pProjectile = (AProjectileAirBlastGrenade *)

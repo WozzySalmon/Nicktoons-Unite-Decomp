@@ -248,7 +248,7 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (!bSkip) {
         TVector4 oScale;
         if (fScale != 0.0f)
-            oScale.Multiply(lbl_8012A6D0, fScale);
+            oScale = lbl_8012A6D0 * fScale;
         else
             oScale = TVector4::VEC_ZERO;
         if (m_pAnimD0->GetModelInstance()) {

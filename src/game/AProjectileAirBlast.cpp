@@ -187,7 +187,7 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
     if (pEntity) {
         if ((TUINT)(pEntity->m_iUnk3C - 1) <= 1U) {
             TVector4 vScaled;
-            vScaled.Multiply(vDirection, fDist);
+            vScaled = vDirection * fDist;
             TVector4 vSum = vPos + vScaled;
             vSum.w = 1.0f;
             TObject &oObject = *pEntity->m_pUnk34;

@@ -210,7 +210,7 @@ void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         vResult.Multiply(vScaledCopy, m_fUnk4C);
             TVector4 vResultCopy2 = vResult;
         m_pUnk28->m_vUnk20 = vResultCopy2;
-            vScaled.Multiply(s_oFoamGloveScale, m_fUnk20);
+            vScaled = s_oFoamGloveScale * m_fUnk20;
             TVector4 vScaledCopy2 = vScaled;
         vResult.Multiply(vScaledCopy2, m_fUnk50);
             TVector4 vResultCopy12 = vResult;

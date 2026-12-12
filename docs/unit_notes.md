@@ -21642,3 +21642,12 @@ Not fixed:
   (+900). Closer: TMath fn_7F290F14 (267 -> 19), AAIMoveProbe fn_7F1BC054
   (102 -> 45), AProjectileGhostFist Unk03, Unk7F0B6614 fn_7F0B7290,
   AFleabotBoss, Unk7F1DB3D8 fn_7F1DC20C, TUnk7F1DC898Beam::Unk7F1DD090.
+
+### v = a * b sweep (closer only)
+
+- `tools/trysub.py` rewrote `v.Multiply(a, b);` as `v = a * b;` (the
+  operator builds a temporary and copies it) in 33 units and kept 21 places
+  in 13 units; most of them fix the instruction count (ASkinShaderHAL::Render
+  51 -> 5 short, AModelInstance fn_7F05C418 16 -> 0, AProjectileAirBlast
+  Unk03 24 -> 8, AWeaponAirBlaster Unk7F18C500 22 -> 5, TUnk7F2204E4 Unk14
+  25 -> 4). The `Add`/`Substract` forms (one and two arguments) kept nothing.

@@ -354,7 +354,7 @@ void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDi
 {
     TFLOAT fDot = a_pUp->Unk7F299154(*a_pDir);
     TVector4 vAlong;
-    vAlong.Multiply(*a_pUp, fDot);
+    vAlong = *a_pUp * fDot;
     TVector4 vForward(a_pDir->x - vAlong.x, a_pDir->y - vAlong.y, a_pDir->z - vAlong.z, a_pDir->w);
     vForward.Normalise();
     TVector4 vRight;

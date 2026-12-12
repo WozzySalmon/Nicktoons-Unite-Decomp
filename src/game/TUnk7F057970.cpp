@@ -298,7 +298,7 @@ void TUnk7F057970::Unk7F0587AC()
     TMatrix44 mView = mSaved;
     mView.GetTranslation().Set(0.0f, 0.0f, 0.0f, 1.0f);
     TMatrix44 mResult;
-    mResult.Multiply(mView, mTurn);
+    mResult = mView * mTurn;
     pContext->SetModelViewMatrix(mResult);
     pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
     if (m_iUnk198 != 0) {

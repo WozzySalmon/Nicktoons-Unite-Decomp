@@ -176,8 +176,8 @@ void TUnk7F2204E4::Unk14()
                 TVector4 vCorner0, vCorner1, vCorner2, vCorner3;
                 vCorner0.Multiply(g_pUnk7F221854View->m_aCorners[0], fSize);
                 vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
-                vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
-                vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
+                vCorner2 = g_pUnk7F221854View->m_aCorners[1] * fSize;
+                vCorner3 = g_pUnk7F221854View->m_aCorners[3] * fSize;
                 if (m_iUnk14C != 0) {
                     TFLOAT fTime = m_fUnkE8 - m_oUnk1A4.At(i);
                     vCorner0 = Unk7F2209B8(m_vUnk170, vCorner0, fTime);

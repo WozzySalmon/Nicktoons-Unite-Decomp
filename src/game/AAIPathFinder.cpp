@@ -413,9 +413,9 @@ TBOOL AAIPathFinder::Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rv
     ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
     TFLOAT fStep = -pEntity->Unk7F084640()->y * 4.0f;
     TVector4 vAlong;
-    vAlong.Multiply(vSide, fStep);
+    vAlong = vSide * fStep;
     TVector4 vOffset;
-    vOffset.Multiply(vAlong, 1.0f);
+    vOffset = vAlong * 1.0f;
     TVector4 vApex(a_rvStart.x - vOffset.x, a_rvStart.y - vOffset.y,
                    a_rvStart.z - vOffset.z, a_rvStart.w);
     TVector4 avApexes[2];
@@ -424,7 +424,7 @@ TBOOL AAIPathFinder::Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rv
     do {
         if (iApex != 0)
             avApexes[iNumApexes++] = vApex;
-        vAlong.Multiply(vSide, fStep);
+        vAlong = vSide * fStep;
         vApex.x += vAlong.x;
         vApex.y += vAlong.y;
         vApex.z += vAlong.z;
