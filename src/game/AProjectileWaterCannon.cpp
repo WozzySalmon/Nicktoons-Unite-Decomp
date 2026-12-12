@@ -111,7 +111,7 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
     TVector4 vNormal;
     if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, TNULL, &vPosition, &vHit, &vNormal) == 1) {
         if (!(__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
-            vNormal = TVector4(-vNormal.x, -vNormal.y, -vNormal.z, vNormal.w);
+            vNormal.Negate3(vNormal);
             TMatrix44 mtx(TMatrix44::IDENTITY);
             mtx.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
 

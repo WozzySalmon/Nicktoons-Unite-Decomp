@@ -1849,3 +1849,4 @@ fn_7F1BADFC	game/AAIMoveProbe	7F1BADFC	claude	2026-12-12	closer	Min as a ternary
 fn_7F1D2A68	game/Unk7F1D08E0	7F1D2A68	claude	2026-12-12	closer	Min as a ternary (sweep): count off 11 -> 7, 402 -> 386
 Unk7F082B5C__9APropBombf	game/APropBomb	7F12542C	claude	2026-12-12	closer	vUp.Negate3(vUp) (sweep): 33 -> 22
 fn_7F290F14	toshi/TMath	7F290F14	claude	2026-12-12	closer	vecBackDir.Negate3(vecBackDir) (sweep): 19 -> 13; left lfsx operand order and r27/r29 (unsigned axes, casts: no change; TVector4 has no operator[])
+Unk7F189BE0__22AProjectileWaterCannonRC8TVector4	game/AProjectileWaterCannon	7F189BE0	claude	2026-12-12	closer	normal negated in place (Negate3(vNormal), same code as Set): count off 19 -> 8, 250 -> 239
