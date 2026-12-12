@@ -2613,3 +2613,9 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `r0`. A colour picked into a local first (`c = b ? 0xFF0000 : 0x7F0000;
   p->m = c | 0xFF;`) is merged before allocation: the `lis` is scheduled
   above the compare and gets another register (TUnk7F214FF0 fn_7F215554).
+- **A constant's place in the pool follows where its value is first
+  named, not where it is used:** fncmp can say VERIFIED while the pool
+  order is wrong. ASkinShaderHAL::StartFlush passes 1.0 to a call after
+  computing a colour with 255.0; the original's pool has 1.0 first, which
+  `TFLOAT fNear = 1.0f;` declared before the colour code gives (a literal
+  in the call puts it after 255.0). Same instructions either way.

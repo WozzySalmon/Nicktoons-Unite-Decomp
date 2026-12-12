@@ -108,13 +108,14 @@ void ASkinShaderHAL::StartFlush()
     TVector4 oFog = pContext->m_FogColor;
     TFLOAT fStart = pContext->m_fFogDistanceStart;
     TFLOAT fEnd = pContext->m_fFogDistanceEnd;
+    TFLOAT fNear = 1.0f;
     TFLOAT fFar = TUnk7F055728::ms_pSingleton->m_fUnk14;
     GXColor colour = { 0, 0, 0, 0 };
     colour.r = (TUINT8)(TINT)(oFog.x * 255.0f);
     colour.g = (TUINT8)(TINT)(oFog.y * 255.0f);
     colour.b = (TUINT8)(TINT)(oFog.z * 255.0f);
     colour.a = 0xFF;
-    Unk8003DC98(2, fStart, fEnd, 1.0f, fFar, colour);
+    Unk8003DC98(2, fStart, fEnd, fNear, fFar, colour);
     Unk8003DEAC(0, 0, 0);
 }
 
