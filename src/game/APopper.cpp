@@ -318,7 +318,7 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             vStart = mGun.GetTranslation();
             vVelocity = vStart - GetTranslation();
             vVelocity.NormaliseXZ();
-            m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+            m_oComponents.m_pBehaviour->Unk7F1B7F84(&vTarget);
             if (pFrame->m_strName.m_pPtr == lbl_80197228)
                 vVelocity.Multiply(TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14);
             else if (pFrame->m_strName.m_pPtr == lbl_80197224)

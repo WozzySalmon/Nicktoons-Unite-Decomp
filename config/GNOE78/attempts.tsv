@@ -1839,3 +1839,7 @@ Unk7F0E4AA8__19AJellyFishHarvester	game/AJellyFishHarvester	7F0E4AA8	claude	2026
 Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	2026-12-12	closer	GetTranslation() for a bare m_vTranslation read (trysub): count off 1 -> 1, differ 756 -> 628
 Unk7F082B5C__18APropGeneratorMainf	game/APropGeneratorMain	7F12D230	claude	2026-12-12	closer	GetTranslation() for a bare m_vTranslation read (trysub): count off 82 -> 81, differ 396 -> 396
 Unk7F0D4B14__10AJellyFish	game/AJellyFish	7F0D4B14	claude	2026-12-12	matched	entries read through m_oEntries.GetEntries()[i] (inline: keeps &m_oEntries in r29 from the size loop)
+Unk7F0D0AF4__16ADoomsdayTrooperf	game/ADoomsdayTrooper	7F0D0AF4	claude	2026-12-12	nochange	5 off now (GetTranslation): navigator load scheduled before the sum stores in the original; += / navigator local / operator+ forms no better
+Unk7F07C2F0__16ADoomsdayTrooperi	game/ADoomsdayTrooper	7F0CF8C4	claude	2026-12-12	nochange	5 off: original loads m_pAnimD0 and copies this+0x10 before the TRef's null store; separate anim local same, member copy not accessible
+Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	2026-12-12	closer	component getters (trysub): count off 1 -> 0, differ 628 -> 474
+Unk7F080534__7APopperP20AAnimationBreakpointPv	game/APopper	7F10419C	claude	2026-12-12	closer	m_oComponents.m_pBehaviour instead of GetBehaviour() (trysub): count off 1 -> 0, differ 240 -> 129

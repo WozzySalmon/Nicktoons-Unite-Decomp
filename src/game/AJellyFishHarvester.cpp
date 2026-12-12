@@ -250,7 +250,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_fUnk440 -= a_fDeltaTime;
         if (!(m_fUnk440 >= 0.0f) &&
             ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->m_iUnk120 != 3) {
-            ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->Unk7F0E7DB8(3);
+            ((AJellyFishHarvesterBehaviour *)m_oComponents.GetBehaviour())->Unk7F0E7DB8(3);
             FindComponent<AJellyFishHarvesterSchedule>()->Unk7F1C1548(0x43);
         }
     } else {
