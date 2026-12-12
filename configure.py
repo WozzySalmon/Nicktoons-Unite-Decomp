@@ -930,7 +930,7 @@ config.libs = [
             Object(NonMatching, "game/APropCurvePlatform.cpp"),
             Object(Matching, "game/AWalkerBehaviour.cpp"),
             Object(Matching, "game/Unk7F238680.cpp"),
-            Object(NonMatching, "game/ASSeq.cpp"),
+            Object(Matching, "game/ASSeq.cpp"),
             Object(NonMatching, "game/AGhostPirate.cpp"),
             Object(NonMatching, "game/TGUIWidget.cpp"),
             Object(NonMatching, "game/TGUIWindow.cpp"),
