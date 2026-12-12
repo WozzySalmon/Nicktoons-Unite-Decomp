@@ -167,8 +167,8 @@ void TGUIScreen::DeinitialiseClass()
         delete ms_oPropertySet;
     if (ms_oPropertySetOrdered)
         delete ms_oPropertySetOrdered;
-    ms_oPropertySetOrdered = TNULL;
     ms_oPropertySet = TNULL;
+    ms_oPropertySetOrdered = TNULL;
 }
 
 TGUIWidget *TGUIScreen::Clone() const { return new TGUIScreen(*this); }
@@ -402,12 +402,12 @@ TBOOL TGUIScreen::NotifyInputEvent(TInputInterface::InputEvent *a_pEvent)
 
 TBOOL TGUIScreen::SetPointerPosition(TINT a_iX, TINT a_iY)
 {
-    TINT iX = TMath::Max(0, TMath::Min((TINT)m_iWidth - 1, a_iX));
-    TINT iY = TMath::Max(0, TMath::Min((TINT)m_iHeight - 1, a_iY));
-    if (iX == m_iPointerX && iY == m_iPointerY)
+    a_iX = TMath::Max(0, TMath::Min((TINT)m_iWidth - 1, a_iX));
+    a_iY = TMath::Max(0, TMath::Min((TINT)m_iHeight - 1, a_iY));
+    if (a_iX == m_iPointerX && a_iY == m_iPointerY)
         return TFALSE;
-    m_iPointerX = iX;
-    m_iPointerY = iY;
+    m_iPointerX = a_iX;
+    m_iPointerY = a_iY;
     return TTRUE;
 }
 
