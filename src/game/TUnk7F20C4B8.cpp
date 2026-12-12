@@ -82,8 +82,7 @@ TUnk7F20C4B8::TUnk7F20C4B8(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     TUnk7F2AECAC *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(a_pPlayer->m_pUnk318);
     m_pUnkBC = new TUnk7F20E260();
     m_pUnkBC->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkBC->m_iUnk30 = 7;
-    m_pUnkBC->m_iUnk2C = 4;
+    m_pUnkBC->SetAttachment(4, 7);
     m_pUnkBC->Unk7F20E35C(pEntry);
     m_pUnkBC->m_uiFlags |= 1;
     m_pUnkBC->Unk7F2AC944(pBlock->m_fUnk48, pBlock->m_fUnk44, 0.0f);
