@@ -81,7 +81,7 @@ void TUnk7F1415D0::Unk7F14193C(TFLOAT a_fUnk)
         TUnk7F1F6C94 *pState = &m_oState;
         TINT iOldIndex = pState->m_iIndex;
         pState->TUnk7F1F6C94::Unk7F1F6ED4(a_fUnk);
-        m_oModel->Unk7F05CFAC(0, 0, pState->m_fUnk0, pState->m_fUnk4);
+        m_oModel->Unk7F05CFAC(pState->m_fUnk0, 0, pState->m_fUnk4, 0);
 
         if (iOldIndex != pState->m_iIndex && ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0) {
             TVector4 oVec = m_oModel->m_vUnk40;

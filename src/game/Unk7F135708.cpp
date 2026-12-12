@@ -267,9 +267,9 @@ void APropShieldGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_oUnk190.Unk7F1F6ED4(a_fDeltaTime);
             m_oUnk1A4.Unk7F1F6ED4(a_fDeltaTime);
             if (m_pUnk178)
-                m_pUnk178->Unk7F05CFAC(0, 0, m_oUnk190.GetUnk0(), m_oUnk190.GetUnk4());
+                m_pUnk178->Unk7F05CFAC(m_oUnk190.GetUnk0(), 0, m_oUnk190.GetUnk4(), 0);
             if (m_pUnk17C)
-                m_pUnk17C->Unk7F05CFAC(0, 0, m_oUnk1A4.GetUnk0(), m_oUnk1A4.GetUnk4());
+                m_pUnk17C->Unk7F05CFAC(m_oUnk1A4.GetUnk0(), 0, m_oUnk1A4.GetUnk4(), 0);
             break;
         }
         case 2:

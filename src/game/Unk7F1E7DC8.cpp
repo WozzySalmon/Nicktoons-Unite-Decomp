@@ -120,7 +120,7 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
         fValue = 0.0f;
     m_oUnk14.Set(fValue, 0.0f);
     m_oUnk14.Unk7F1F6ED4(a_fDeltaTime);
-    m_aoRefs[0]->Unk7F05CFAC(0, 0, s_oUnk7F1E8978.m_fUnk0, s_oUnk7F1E8978.m_fUnk4);
+    m_aoRefs[0]->Unk7F05CFAC(s_oUnk7F1E8978.m_fUnk0, 0, s_oUnk7F1E8978.m_fUnk4, 0);
 
     TFLOAT fRadius = m_fUnk10 * 2.4974401f;
     TFLOAT fMin = 0.0f;

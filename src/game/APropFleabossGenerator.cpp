@@ -181,19 +181,19 @@ void APropFleabossGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TUnk7F1F6E64 *pUnk = &m_oUnk13C;
         pUnk->TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk110;
-        pModel->Unk7F05CFAC(0, 0, pUnk->m_fUnk0, pUnk->m_fUnk4);
+        pModel->Unk7F05CFAC(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
     }
     if (m_oUnk114) {
         TUnk7F1F6E64 *pUnk = &m_oUnk150;
         pUnk->TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk114;
-        pModel->Unk7F05CFAC(0, 0, pUnk->m_fUnk0, pUnk->m_fUnk4);
+        pModel->Unk7F05CFAC(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
     }
     if (m_oUnk128) {
         TUnk7F1F6E64 *pUnk = &m_oUnk164;
         pUnk->TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk128;
-        pModel->Unk7F05CFAC(0, 0, pUnk->m_fUnk0, pUnk->m_fUnk4);
+        pModel->Unk7F05CFAC(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
     }
 }
 

@@ -450,7 +450,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_pModel1C8->Unk7F05C5A0(((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f) + 0.5f);
         }
 
-        m_pModel1C4->Unk7F05CFAC(0, 0, m_oUnk268.m_fUnk0, m_oUnk268.m_fUnk4);
+        m_pModel1C4->Unk7F05CFAC(m_oUnk268.m_fUnk0, 0, m_oUnk268.m_fUnk4, 0);
 
         switch (m_iUnk170) {
         case 1:
@@ -529,7 +529,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
                                ((TINT)(fZ * s_avAbilityPodColours[m_iUnk190].w * 255.0f));
                 m_oUnk1D0.Unk7F1E1F4C(iColour);
                 m_pModel1C4->Unk7F05C5A0(1.0f - fZ);
-                m_pModel1C0->Unk7F05CFAC(0, 0, m_oUnk27C.m_fUnk0, m_oUnk27C.m_fUnk4);
+                m_pModel1C0->Unk7F05CFAC(m_oUnk27C.m_fUnk0, 0, m_oUnk27C.m_fUnk4, 0);
                 if (m_iUnk188 == 0)
                     m_pModel1C4->Unk7F05C5A0(1.0f - fZ);
             } else {
@@ -550,7 +550,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             break;
         }
 
-        m_pModel1C0->Unk7F05CFAC(0, 0, m_oUnk27C.m_fUnk0, m_oUnk27C.m_fUnk4);
+        m_pModel1C0->Unk7F05CFAC(m_oUnk27C.m_fUnk0, 0, m_oUnk27C.m_fUnk4, 0);
     }
 }
 

@@ -161,14 +161,14 @@ void APropCalamitousBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
         oModel->Unk7F05C5A0(fAlpha);
         if (oModel->Unk7F05C5C4() == 1) {
             m_oUnk188.Unk7F1F6ED4(a_fDeltaTime);
-            oModel->Unk7F05CFAC(0, 0, m_oUnk188.m_fUnk0, m_oUnk188.m_fUnk4);
+            oModel->Unk7F05CFAC(m_oUnk188.m_fUnk0, 0, m_oUnk188.m_fUnk4, 0);
         }
         for (TINT i = 0; i < 3; i++) {
             if (m_aModels19C[i]) {
                 m_aModels19C[i]->Unk7F05C5A0(fAlpha);
                 if (m_aModels19C[i]->Unk7F05C5C4() == 1) {
                     m_aUnk1A8[i].Unk7F1F6ED4(a_fDeltaTime);
-                    m_aModels19C[i]->Unk7F05CFAC(0, 0, m_aUnk1A8[i].m_fUnk0, m_aUnk1A8[i].m_fUnk4);
+                    m_aModels19C[i]->Unk7F05CFAC(m_aUnk1A8[i].m_fUnk0, 0, m_aUnk1A8[i].m_fUnk4, 0);
                 }
             }
         }

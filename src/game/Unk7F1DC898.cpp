@@ -256,7 +256,7 @@ void TUnk7F1DC898Beam::Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
             m_aoModels[i][j]->SetUnk20(vScale);
             m_aoModels[i][j]->Unk7F05D584(vDirection);
             m_aoModels[i][j]->Unk7F05BEC0(vPosition);
-            m_aoModels[i][j]->Unk7F05CFAC(0, 0, pValue->m_fUnk0, pValue->m_fUnk4);
+            m_aoModels[i][j]->Unk7F05CFAC(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
             pValue++;
         }
     }

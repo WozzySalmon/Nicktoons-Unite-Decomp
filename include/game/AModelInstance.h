@@ -144,7 +144,7 @@ public:
     void Unk7F05C25C(TINT a_iUnk, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
     // Walks the child list and sets two float properties on the AFXMesh
     // nodes (ACrystalFireCrack).
-    void Unk7F05CFAC(TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F05CFAC");
+    void Unk7F05CFAC(TFLOAT a_fUnk1, TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
     // APropPrismMain's constructor and slot 34 call these three on its
     // two models; their arguments and return types come from those calls.
     void Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F05CEC8");

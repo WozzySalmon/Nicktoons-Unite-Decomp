@@ -1376,7 +1376,7 @@ void ACrocker::Unk7F10FDD4(TFLOAT a_fDeltaTime)
         // member's address in a register, as the original does.
         TUnk7F1F6E64 &rFade = m_oUnk570;
         rFade.TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
-        m_oRecharge564->Unk7F05CFAC(0, 0, rFade.m_fUnk0, rFade.m_fUnk4);
+        m_oRecharge564->Unk7F05CFAC(rFade.m_fUnk0, 0, rFade.m_fUnk4, 0);
         m_fUnk568 += a_fDeltaTime;
         TFLOAT fAlpha = 0.0f;
         if (!(m_fUnk568 > 1.0f))

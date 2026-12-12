@@ -109,7 +109,7 @@ void APropPrismMain::Unk7F082B5C(TFLOAT a_fDelta)
     pUnk130->TUnk7F1F6E64::Unk7F1F6ED4(a_fDelta);
 
     TUnk7F059C10 *pUnk = &m_oUnkD0;
-    pUnk->m_pUnk2C->Unk7F05CFAC(0, 0, pUnk130->m_fUnk0, pUnk130->m_fUnk4);
+    pUnk->m_pUnk2C->Unk7F05CFAC(pUnk130->m_fUnk0, 0, pUnk130->m_fUnk4, 0);
     m_fUnk118 += a_fDelta;
     TFLOAT fAngle = g_fTwoPi * (m_fUnk118 * 0.066666f);
     TMatrix44 mTransform = TMatrix44::IDENTITY;
@@ -121,7 +121,7 @@ void APropPrismMain::Unk7F082B5C(TFLOAT a_fDelta)
 
     if (m_pModel110) {
         m_pModel110->Unk7F05BBDC(mTransform);
-        m_pModel110->Unk7F05CFAC(0, 0, pUnk11C->m_fUnk0, pUnk11C->m_fUnk4);
+        m_pModel110->Unk7F05CFAC(pUnk11C->m_fUnk0, 0, pUnk11C->m_fUnk4, 0);
     }
     if (m_pModel114)
         m_pModel114->Unk7F05BBDC(mTransform);

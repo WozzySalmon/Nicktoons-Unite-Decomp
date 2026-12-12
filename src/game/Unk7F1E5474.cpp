@@ -123,10 +123,10 @@ void TUnk7F1E5474::Unk7F1E5BF8(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVect
         TUnk7F1F6E64 *pScale2 = &m_aScales[1];
         m_aScales[0].Unk7F1F6ED4(a_fDeltaTime);
         m_aScales[1].Unk7F1F6ED4(a_fDeltaTime);
-        m_pModel1->Unk7F05CFAC(0, 0, 0.0f, pScale1->m_fUnk4);
+        m_pModel1->Unk7F05CFAC(0.0f, 0, pScale1->m_fUnk4, 0);
         m_pModel1->Unk7F05BEC0(*a_pPosition);
         m_pModel1->Unk7F05BF78(*a_pDirection);
-        m_pModel2->Unk7F05CFAC(0, 0, 0.0f, pScale2->m_fUnk4);
+        m_pModel2->Unk7F05CFAC(0.0f, 0, pScale2->m_fUnk4, 0);
         m_pModel2->Unk7F05BEC0(*a_pPosition);
         m_pModel2->Unk7F05BF78(*a_pDirection);
         m_oBurst.Unk7F1E7084(a_fDeltaTime);

@@ -154,7 +154,7 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
 
     for (TINT i = 0; i < 2; i++) {
         m_aScales[i].Unk7F1F6ED4(a_fDeltaTime);
-        m_aFists[i]->Unk7F05CFAC(0, 0, (m_aScales + i)->m_fUnk0, 0.0f);
+        m_aFists[i]->Unk7F05CFAC((m_aScales + i)->m_fUnk0, 0, 0.0f, 0);
     }
     // The glow grows and shrinks once per period.
     m_fGlowTime += a_fDeltaTime;

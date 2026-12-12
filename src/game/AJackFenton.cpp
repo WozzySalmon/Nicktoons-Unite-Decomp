@@ -181,9 +181,9 @@ void AJackFenton::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_aGloves[i]->Unk7F05C5A0(fScale);
     }
     m_oUnk41C.Unk7F1F6ED4(a_fDeltaTime);
-    m_aGloves[0]->Unk7F05CFAC(0, 0, m_oUnk41C.GetUnk0(), m_oUnk41C.GetUnk4());
+    m_aGloves[0]->Unk7F05CFAC(m_oUnk41C.GetUnk0(), 0, m_oUnk41C.GetUnk4(), 0);
     m_oUnk430.Unk7F1F6ED4(a_fDeltaTime);
-    m_aGloves[1]->Unk7F05CFAC(0, 0, m_oUnk430.GetUnk0(), m_oUnk430.GetUnk4());
+    m_aGloves[1]->Unk7F05CFAC(m_oUnk430.GetUnk0(), 0, m_oUnk430.GetUnk4(), 0);
 
     if (Unk7F0803D4() != 0) {
         TUnk7F076068 oCallback(this);

@@ -70,7 +70,7 @@ public:
 
     void Unk7F050114(void *a_pUnk, TINT a_iUnk);
     void Unk7F050240(TINT a_iUnk);
-    void Unk7F050248(TINT a_iIndex, TFLOAT a_fUnk0, TFLOAT a_fUnk1);
+    void Unk7F050248(TFLOAT a_fUnk0, TINT a_iIndex, TFLOAT a_fUnk1);
     void Unk7F050260(TINT a_iIndex, TINT a_iUnk);
 
     void *m_pUnk54;             // 0x54

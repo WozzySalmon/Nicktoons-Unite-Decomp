@@ -199,9 +199,9 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
             fValue = 0.0f;
         m_oUnk1C.Set(fValue, 0.0f);
         m_oUnk1C.Unk7F1F6ED4(a_fDeltaTime);
-        m_aModels[1]->Unk7F05CFAC(0, 0, m_oUnk1C.m_fUnk0, m_oUnk1C.m_fUnk4);
+        m_aModels[1]->Unk7F05CFAC(m_oUnk1C.m_fUnk0, 0, m_oUnk1C.m_fUnk4, 0);
     }
-    m_aModels[2]->Unk7F05CFAC(0, 0, s_oUnk7F1E3E68.m_fUnk0, s_oUnk7F1E3E68.m_fUnk4);
+    m_aModels[2]->Unk7F05CFAC(s_oUnk7F1E3E68.m_fUnk0, 0, s_oUnk7F1E3E68.m_fUnk4, 0);
 
     TFLOAT fMax = m_fUnk18 * (g_pUnk80195B1C->m_pUnk10->m_fUnk5C * 1.65f);
     TFLOAT fMin;

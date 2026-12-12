@@ -120,12 +120,12 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
         if (m_ucUnkB8 & 0x10) {
             if (m_oUnkD0.m_pUnk2C->Unk7F05C5C4() == 1) {
                 m_oUnk164.Unk7F1F6ED4(a_fDelta);
-                m_oUnkD0.m_pUnk2C->Unk7F05CFAC(0, 0, m_oUnk164.m_fUnk0, m_oUnk164.m_fUnk4);
+                m_oUnkD0.m_pUnk2C->Unk7F05CFAC(m_oUnk164.m_fUnk0, 0, m_oUnk164.m_fUnk4, 0);
             }
             for (TINT i = 0; i < 3; i++) {
                 if (m_aRef178[i].Get() && m_aRef178[i].Get()->Unk7F05C5C4() == 1) {
                     m_aUnk184[i].Unk7F1F6ED4(a_fDelta);
-                    m_aRef178[i].Get()->Unk7F05CFAC(0, 0, m_aUnk184[i].m_fUnk0, m_aUnk184[i].m_fUnk4);
+                    m_aRef178[i].Get()->Unk7F05CFAC(m_aUnk184[i].m_fUnk0, 0, m_aUnk184[i].m_fUnk4, 0);
                 }
             }
         }

@@ -196,5 +196,5 @@ void AWalkerShield::Unk7F082B5C(TFLOAT a_fDelta)
 
     m_oModel15C->Unk7F05C5A0(fStrength * fScale);
     m_oValue160.Unk7F1F6ED4(a_fDelta);
-    m_oModel15C->Unk7F05CFAC(0, 0, m_oValue160.m_fUnk0, m_oValue160.m_fUnk4);
+    m_oModel15C->Unk7F05CFAC(m_oValue160.m_fUnk0, 0, m_oValue160.m_fUnk4, 0);
 }

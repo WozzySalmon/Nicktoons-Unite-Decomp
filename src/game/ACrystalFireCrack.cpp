@@ -41,8 +41,8 @@ void ACrystalFireCrack::Unk7F1FB274(const TVector4 &a_rcVec, const TVector4 &a_r
     oTransform.Unk7F293218(-g_fHalfPi);
 
     Unk7F083FF4(oTransform);
-    pMesh->m_pUnk2C->Unk7F05CFAC(0, 0, 0.0f, 0.0f);
-    pMesh->m_pUnk2C->Unk7F05CFAC(0, 0, 0.5f, 0.0f);
+    pMesh->m_pUnk2C->Unk7F05CFAC(0.0f, 0, 0.0f, 0);
+    pMesh->m_pUnk2C->Unk7F05CFAC(0.5f, 0, 0.0f, 0);
     Unk7F1FA0E4();
 }
 

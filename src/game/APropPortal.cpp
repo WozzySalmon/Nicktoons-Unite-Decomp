@@ -124,10 +124,10 @@ void APropPortal::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_oUnk178.Unk7F1F6ED4(a_fDeltaTime);
         if (m_iUnk174 == 1) {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-            ref->Unk7F05CFAC(0, 1, m_oUnk178.GetUnk0(), m_oUnk178.GetUnk4());
+            ref->Unk7F05CFAC(m_oUnk178.GetUnk0(), 0, m_oUnk178.GetUnk4(), 1);
         } else {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-            ref->Unk7F05CFAC(0, 0, m_oUnk178.GetUnk0(), m_oUnk178.GetUnk4());
+            ref->Unk7F05CFAC(m_oUnk178.GetUnk0(), 0, m_oUnk178.GetUnk4(), 0);
         }
         if (m_refUnk18C.Get()) {
             TMatrix44 m = Unk7F083F24();

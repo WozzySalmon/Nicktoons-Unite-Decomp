@@ -541,7 +541,7 @@ void AModelInstance::Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2)
     }
 }
 
-void AModelInstance::Unk7F05CFAC(TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AModelInstance::Unk7F05CFAC(TFLOAT a_fUnk1, TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
@@ -551,7 +551,7 @@ void AModelInstance::Unk7F05CFAC(TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFL
             if (pMesh->IsA(&AFXMesh::ms_oClass)) {
                 AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2];
                 if (pMaterial)
-                    pMaterial->Unk7F050248(a_iUnk1, a_fUnk1, a_fUnk2);
+                    pMaterial->Unk7F050248(a_fUnk1, a_iUnk1, a_fUnk2);
             }
         }
     }

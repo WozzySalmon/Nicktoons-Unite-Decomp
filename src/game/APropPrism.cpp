@@ -172,12 +172,12 @@ void APropPrism::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_oUnk15C.Unk7F1F6ED4(a_fDeltaTime);
         if (m_refUnk13C) {
             m_refUnk13C->Unk7F05BBDC(oMatrix);
-            m_refUnk13C->Unk7F05CFAC(0, 0, m_oUnk15C.m_fUnk0, m_oUnk15C.GetUnk4());
+            m_refUnk13C->Unk7F05CFAC(m_oUnk15C.m_fUnk0, 0, m_oUnk15C.GetUnk4(), 0);
         }
         m_oUnk148.Unk7F1F6ED4(a_fDeltaTime);
         for (TINT i = 0; i < 11; i++) {
             if (m_arefUnk110[i])
-                m_arefUnk110[i]->Unk7F05CFAC(0, 0, m_oUnk148.m_fUnk0, m_oUnk148.GetUnk4());
+                m_arefUnk110[i]->Unk7F05CFAC(m_oUnk148.m_fUnk0, 0, m_oUnk148.GetUnk4(), 0);
         }
     }
 }

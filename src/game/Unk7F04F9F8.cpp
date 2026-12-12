@@ -200,7 +200,7 @@ void AFXMaterialHAL::Unk7F050240(TINT a_iUnk)
     m_iUnk94 = a_iUnk;
 }
 
-void AFXMaterialHAL::Unk7F050248(TINT a_iIndex, TFLOAT a_fUnk0, TFLOAT a_fUnk1)
+void AFXMaterialHAL::Unk7F050248(TFLOAT a_fUnk0, TINT a_iIndex, TFLOAT a_fUnk1)
 {
     m_aUnk58[a_iIndex].x = a_fUnk0;
     m_aUnk58[a_iIndex].y = a_fUnk1;
