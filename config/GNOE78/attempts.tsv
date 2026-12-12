@@ -1585,3 +1585,4 @@ __12TUnk7F2B45F4UiUiUiUiUiUiPvN27	toshi/TUnk7F2B45F4	7F2B45F4	claude	2026-12-11	
 Unk7F082B5C__10AGiantClamf	game/AGiantClam	7F0DFD7C	claude	2026-12-11	matched	The two hoisted @ha loads at 0x7F0E01C4/C8 had no relocation in the original object (dtk could not pair them): config.yml add_relocations.
 fn_7F064734	game/Unk7F062D44	7F064734	claude	2026-12-11	matched	The mask is read into a local first, then object & mask (load order query then object, and. object, query).
 fn_7F063950	game/Unk7F062D44	7F063950	claude	2026-12-11	matched	!(d < 0.0f) for the second test (blt), and the hits pointer kept in a local for Begin/End.
+fn_7F203D2C	game/TUnk7F203B2C	7F203D2C	claude	2026-12-11	matched	"no string pointer: m_strLabel += ... then m_strLabel.GetString(0) directly; L"""" from TUnk7F20EFA4.h dropped by including only TUnk801956C0/TUnk7F2AE940/TString16"

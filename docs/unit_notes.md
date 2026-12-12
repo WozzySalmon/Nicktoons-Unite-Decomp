@@ -21440,3 +21440,7 @@ Not fixed:
 - The unit wrote an out-of-line copy of `TUnk801958E8::GetSingleton` (the
   class's vtable is here, so `-fno-weak` writes every inline member):
   it is `TSTRIPPED` and defined after the class now.
+
+## game/TUnk7F203B2C (linked)
+- fn_7F203D2C matches only with no `TString16 *` local: append to `m_strLabel` and call `m_strLabel.GetString(0)` directly (a pointer local, or `&(m_strLabel += x)`, moves `mr r28` around the append call).
+- `game/TUnk7F20EFA4.h` puts a 4-byte `L""` after `"bad_alloc"`; the original has none, so the unit includes the three small headers it needs instead.
