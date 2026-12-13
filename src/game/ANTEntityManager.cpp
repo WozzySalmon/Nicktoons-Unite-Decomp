@@ -227,40 +227,46 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
     }
 }
 
+// Links each prop and trigger to the entities named in its target list
+// (up to 33 names; an empty first name is skipped, a later one ends it).
+// NonMatching: the inner loop is a 9-block, ~80-insn scheduling region here,
+// so the TPString8's zero and the `i > 0` test move up a block; the
+// original's loop was over 100 insns and notes at that point.
 void ANTEntityManager::Unk7F0811DC()
 {
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++) {
-        ANTWorldEntity *pEntity = it;
-        if (!pEntity->GetClass()->IsA(&AWorldPropStatic::ms_oClass) &&
-            !pEntity->GetClass()->IsA(&AWorldPropAnimated::ms_oClass) &&
-            !pEntity->GetClass()->IsA(&APropTrigger::ms_oClass) &&
-            !pEntity->GetClass()->IsA(&AEnemyTrigger::ms_oClass) &&
-            !pEntity->GetClass()->IsA(&ATimer::ms_oClass) &&
-            !pEntity->GetClass()->IsA(&ATriggerCounter::ms_oClass))
-            continue;
+        if (it->IsA(&AWorldPropStatic::ms_oClass) == TTRUE ||
+            it->IsA(&AWorldPropAnimated::ms_oClass) == TTRUE ||
+            it->IsA(&APropTrigger::ms_oClass) == TTRUE ||
+            it->IsA(&AEnemyTrigger::ms_oClass) == TTRUE ||
+            it->IsA(&ATimer::ms_oClass) == TTRUE ||
+            it->IsA(&ATriggerCounter::ms_oClass) == TTRUE) {
+            TUnk7F13ED24 *pList;
+            if (it->IsA(&AWorldPropStatic::ms_oClass) == TTRUE)
+                pList = static_cast<AWorldPropStatic *>((ANTWorldEntity *)it);
+            else if (it->IsA(&AWorldPropAnimated::ms_oClass) == TTRUE)
+                pList = static_cast<AWorldPropAnimated *>((ANTWorldEntity *)it);
+            else if (it->IsA(&APropTrigger::ms_oClass) == TTRUE)
+                pList = static_cast<APropTrigger *>((ANTWorldEntity *)it);
+            else if (it->IsA(&AEnemyTrigger::ms_oClass) == TTRUE)
+                pList = static_cast<AEnemyTrigger *>((ANTWorldEntity *)it);
+            else if (it->IsA(&ATimer::ms_oClass) == TTRUE)
+                pList = static_cast<ATimer *>((ANTWorldEntity *)it);
+            else
+                pList = static_cast<ATriggerCounter *>((ANTWorldEntity *)it);
 
-        TUnk7F13ED24 *pList;
-        if (pEntity->GetClass()->IsA(&AWorldPropStatic::ms_oClass))
-            pList = (TUnk7F13ED24 *)(AWorldPropStatic *)pEntity;
-        else if (pEntity->GetClass()->IsA(&AWorldPropAnimated::ms_oClass))
-            pList = (TUnk7F13ED24 *)(AWorldPropAnimated *)pEntity;
-        else
-            pList = (TUnk7F13ED24 *)(APropTrigger *)pEntity;
-
-        TString8 strName;
-        for (TINT i = 0; i <= 0x20; i++) {
-            TString8 strNode = pList->Unk7F13EF18(i);
-            strName = strNode;
-            if (strName.m_iExcessLen) {
-                TPString8 strPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), strName, TNULL);
-                ANTWorldEntity *pFound = Unk7F081A3C(strPooled);
-                strPooled = TNULL;
-                if (pFound)
-                    pList->Unk7F13F020(pFound, i);
-            } else if (i <= 0) {
-                break;
+            TString8 strName;
+            for (TINT i = 0; i <= 0x20; i++) {
+                strName = pList->Unk7F13EF18(i);
+                if (strName.Length()) {
+                    ANTWorldEntity *pFound = Unk7F081A3C(TPString8::Create(TUnk80196050::GetTPString8Pool(), strName, TNULL));
+                    if (pFound)
+                        pList->Unk7F13F020(pFound, i);
+                } else if (i > 0) {
+                    break;
+                }
             }
         }
     }
