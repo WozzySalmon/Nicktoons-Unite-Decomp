@@ -893,7 +893,7 @@ config.libs = [
             Object(NonMatching, "game/APropIgnitableBreakable.cpp"),
             Object(NonMatching, "game/ANTEntityManager.cpp"),
             Object(NonMatching, "game/ASSeqState.cpp"),
-            Object(NonMatching, "game/TGUIComponent.cpp"),
+            Object(Matching, "game/TGUIComponent.cpp"),
             Object(Matching, "game/AGoddardISDBehaviour.cpp"),
             Object(Matching, "game/TUnk7F1CAEC0.cpp"),
             Object(NonMatching, "game/TUnk7F1CBB30.cpp"),

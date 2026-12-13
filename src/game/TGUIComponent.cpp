@@ -168,8 +168,9 @@ TBOOL TGUIComponent::Deserialise(const PProperties *a_pProperties, TGUIStyle *a_
         pElements[i].SetParameter(iParam);
     }
 
-    for (TINT i = 0; i < Function_NUMOF; i++) {
-        pValue = a_pProperties->GetOptionalProperty(str_function.m_oString, ms_saFunctionName.m_aStrings[i].m_oString, PPropertyValue::TYPE_PROPS);
+    TGUIFunction **ppFunction = m_apFunctions;
+    for (TINT i = 0; i < Function_NUMOF; ppFunction++, i++) {
+        pValue = a_pProperties->GetOptionalProperty(str_function.m_oString, ms_saFunctionName[i], PPropertyValue::TYPE_PROPS);
         if (pValue) {
             const PProperties *pFuncProps = pValue->GetProperties();
             TPString8 strType;
@@ -188,7 +189,7 @@ TBOOL TGUIComponent::Deserialise(const PProperties *a_pProperties, TGUIStyle *a_
             TGUIFunction *pFunction = (TGUIFunction *)pClass->CreateObject();
             if (!pFunction->Deserialise(pFuncProps))
                 return TFALSE;
-            m_apFunctions[i] = pFunction;
+            *ppFunction = pFunction;
         }
     }
 
@@ -198,51 +199,38 @@ TBOOL TGUIComponent::Deserialise(const PProperties *a_pProperties, TGUIStyle *a_
 
 TBOOL TGUIComponent::Serialise(PProperties *a_pProperties, TGUIStyle *a_pStyle)
 {
-    PPropertyValue oValue;
     TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
 
-    oValue = PPropertyValue(GetComponentInfo()->GetComponentName());
-    a_pProperties->AddProperty(str_type.m_oString, oValue);
+    a_pProperties->AddProperty(str_type.m_oString, PPropertyValue(GetComponentInfo()->GetComponentName()));
 
-    if (m_iMarginLeft != 0) {
-        oValue = PPropertyValue((TINT)m_iMarginLeft);
-        a_pProperties->AddProperty(str_marginleft.m_oString, oValue);
-    }
-    if (m_iMarginRight != 0) {
-        oValue = PPropertyValue((TINT)m_iMarginRight);
-        a_pProperties->AddProperty(str_marginright.m_oString, oValue);
-    }
-    if (m_iMarginTop != 0) {
-        oValue = PPropertyValue((TINT)m_iMarginTop);
-        a_pProperties->AddProperty(str_margintop.m_oString, oValue);
-    }
-    if (m_iMarginBottom != 0) {
-        oValue = PPropertyValue((TINT)m_iMarginBottom);
-        a_pProperties->AddProperty(str_marginbottom.m_oString, oValue);
-    }
-    if (m_bOptimise == 1) {
-        oValue = PPropertyValue((unsigned char)TTRUE);
-        a_pProperties->AddProperty(lbl_80197568, oValue);
-    }
+    if (m_iMarginLeft != 0)
+        a_pProperties->AddProperty(str_marginleft.m_oString, PPropertyValue((TINT)m_iMarginLeft));
+    if (m_iMarginRight != 0)
+        a_pProperties->AddProperty(str_marginright.m_oString, PPropertyValue((TINT)m_iMarginRight));
+    if (m_iMarginTop != 0)
+        a_pProperties->AddProperty(str_margintop.m_oString, PPropertyValue((TINT)m_iMarginTop));
+    if (m_iMarginBottom != 0)
+        a_pProperties->AddProperty(str_marginbottom.m_oString, PPropertyValue((TINT)m_iMarginBottom));
+    if (m_bOptimise == 1)
+        a_pProperties->AddProperty(lbl_80197568, PPropertyValue((unsigned char)TTRUE));
 
-    TGUIElement *pElements = GetElements();
     TINT iNumElements = GetComponentInfo()->GetElementCount();
+    TGUIElement *pElements = GetElements();
 
     for (TINT i = 0; i < iNumElements; i++) {
-        if (pElements[i].GetElementType() != 0) {
+        TGUIElement &rElement = pElements[i];
+        if (rElement.GetElementType() != 0) {
             PProperties *pElementProps = new PProperties();
 
-            oValue = PPropertyValue(pElementProps);
-            a_pProperties->AddProperty(str_element.m_oString, GetComponentInfo()->GetElementName(i), oValue);
+            a_pProperties->AddProperty(str_element.m_oString, GetComponentInfo()->GetElementName(i), PPropertyValue(pElementProps));
 
-            if (!pElements[i].Serialise(pElementProps)) {
+            if (!rElement.Serialise(pElementProps)) {
                 return TFALSE;
             }
 
-            if (pElements[i].GetParameterID() - 1 >= 0) {
-                oValue = PPropertyValue(*a_pStyle->GetParameterName(pElements[i].GetParameterID()));
-                pElementProps->AddProperty(str_param.m_oString, oValue);
-            }
+            TINT iParam = rElement.GetParameterID() - 1;
+            if (iParam >= 0)
+                pElementProps->AddProperty(str_param.m_oString, PPropertyValue(*a_pStyle->GetParameterName(iParam)));
         }
     }
 
@@ -251,15 +239,10 @@ TBOOL TGUIComponent::Serialise(PProperties *a_pProperties, TGUIStyle *a_pStyle)
         if (pFunction) {
             PProperties *pFuncProps = new PProperties();
 
-            oValue = PPropertyValue(pFuncProps);
-            a_pProperties->AddProperty(str_function.m_oString, ms_saFunctionName.m_aStrings[i].m_oString, oValue);
+            a_pProperties->AddProperty(str_function.m_oString, ms_saFunctionName[i], PPropertyValue(pFuncProps));
 
-            TClass *pClass = pFunction->GetClass();
-            TString8 strName(pClass->GetName(), TNULL);
-            TPString8 oType;
-            oType.Create(pPool, strName, 0);
-            oValue = PPropertyValue(oType);
-            pFuncProps->AddProperty(str_type.m_oString, oValue);
+            pFuncProps->AddProperty(str_type.m_oString,
+                                    PPropertyValue(TPString8::Create(pPool, TString8(pFunction->GetClass()->GetName(), TNULL))));
 
             if (!pFunction->Serialise(pFuncProps)) {
                 return TFALSE;

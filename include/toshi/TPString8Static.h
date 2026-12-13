@@ -43,6 +43,8 @@ public:
             m_aStrings[i].Unk7F29F33C(a_pNames[i]);
     }
 
+    const TPString8 &operator[](TINT a_iIndex) const { return m_aStrings[a_iIndex].m_oString; }
+
     TPString8Static m_aStrings[N];
 };
 
