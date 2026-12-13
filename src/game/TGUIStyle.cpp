@@ -136,8 +136,12 @@ TGUIStyle::~TGUIStyle()
     delete[] m_pParameters;
 }
 
+// Each spec is its own variable, pushed straight onto both sets (with
+// AddPropertySpec the spec is copied into the inline's parameter after the
+// name temporary is destroyed, and both pushes share one address register).
 void TGUIStyle::InitialiseClass()
 {
+    TINT iSortHint = 0;
     TPString8 strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIStyle");
     ms_oPropertySet = new PropertySet(4, 0);
     ms_oPropertySetOrdered = new PropertySet(4, 0);
@@ -145,34 +149,36 @@ void TGUIStyle::InitialiseClass()
     typedef TGUIPropertySpecSimple::t_Setter t_Setter;
     typedef TGUIPropertySpecSimple::t_Getter t_Getter;
 
-    TINT iSortHint = 0;
-    TGUIPropertySpec *pSpec;
-
-    pSpec = new TGUIPropertySpecSimple(
+    TGUIPropertySpec *pName = new TGUIPropertySpecSimple(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), "name"),
         (t_Setter)&TGUIStyle::Set_name_property, (t_Getter)&TGUIStyle::Get_name_property,
         PPropertyValue::TYPE_TPSTRING8, strCategory, TFALSE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec);
-    pSpec = new TGUIPropertySpecSimple(
+    ms_oPropertySet->Push(pName);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pName);
+    TGUIPropertySpec *pMarginLeft = new TGUIPropertySpecSimple(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), "marginleft"),
         (t_Setter)&TGUIStyle::Set_marginleft_property, (t_Getter)&TGUIStyle::Get_marginleft_property,
         PPropertyValue::TYPE_INT, strCategory, TTRUE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec);
-    pSpec = new TGUIPropertySpecSimple(
+    ms_oPropertySet->Push(pMarginLeft);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pMarginLeft);
+    TGUIPropertySpec *pMarginRight = new TGUIPropertySpecSimple(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), "marginright"),
         (t_Setter)&TGUIStyle::Set_marginright_property, (t_Getter)&TGUIStyle::Get_marginright_property,
         PPropertyValue::TYPE_INT, strCategory, TTRUE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec);
-    pSpec = new TGUIPropertySpecSimple(
+    ms_oPropertySet->Push(pMarginRight);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pMarginRight);
+    TGUIPropertySpec *pMarginTop = new TGUIPropertySpecSimple(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), "margintop"),
         (t_Setter)&TGUIStyle::Set_margintop_property, (t_Getter)&TGUIStyle::Get_margintop_property,
         PPropertyValue::TYPE_INT, strCategory, TTRUE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec);
-    pSpec = new TGUIPropertySpecSimple(
+    ms_oPropertySet->Push(pMarginTop);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pMarginTop);
+    TGUIPropertySpec *pMarginBottom = new TGUIPropertySpecSimple(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), "marginbottom"),
         (t_Setter)&TGUIStyle::Set_marginbottom_property, (t_Getter)&TGUIStyle::Get_marginbottom_property,
         PPropertyValue::TYPE_INT, strCategory, TTRUE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec);
+    ms_oPropertySet->Push(pMarginBottom);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pMarginBottom);
 }
 
 void TGUIStyle::DeinitialiseClass()

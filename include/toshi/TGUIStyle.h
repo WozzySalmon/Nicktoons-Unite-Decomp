@@ -367,10 +367,13 @@ TSTRIPPED     TINT GetMarginLeft() const { return m_iMarginLeft; }
     TGUIStyleParameterInfo *m_pParameters;     // 0x20
     TNodeList<FixedWidgetProperty> m_oFixedWidgetProperties; // 0x24
     TUINT8 m_aUnk34[4];                        // 0x34: the margins start at 0x38
+    // The order is the game's, not OpenBarnyard's: InitialiseClass gives
+    // "marginright" the setter that writes 0x3E and "marginbottom" the one
+    // that writes 0x3A.
     TINT16 m_iMarginTop;                       // 0x38
-    TINT16 m_iMarginRight;                     // 0x3A: the order here is the
-    TINT16 m_iMarginLeft;                      // 0x3C: game's, not the one in
-    TINT16 m_iMarginBottom;                    // 0x3E: OpenBarnyard's header
+    TINT16 m_iMarginBottom;                    // 0x3A
+    TINT16 m_iMarginLeft;                      // 0x3C
+    TINT16 m_iMarginRight;                     // 0x3E
 };
 
 // The out-of-line copies GCC emits with the vtable were left out by the
