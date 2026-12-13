@@ -136,9 +136,18 @@ TUnk80129B00 s_aStrafeLines[3] __asm__("lbl_80129B00") = {
     TUnk80129B00(5, 0.0f, 0.0f, 1.0f),
 };
 
+// TMath::PI, read from memory.
+extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+
+// The two turn speeds of TUnk7F10F500 (radians per second), set by the
+// static initialiser. As const, Unk7F10F524 reads them in the original's
+// order, but our pool then ends with an unreferenced copy of 0.9f and 0.5f
+// the original lacks (only matters once the unit links).
 extern const TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
+const TFLOAT lbl_801973F8 = lbl_801984C8 * 0.9f;
 
 extern const TFLOAT lbl_801973FC __asm__("lbl_801973FC");
+const TFLOAT lbl_801973FC = lbl_801984C8 * 0.5f;
 
 extern TPString8 lbl_800E86DC __asm__("lbl_800E86DC");
 

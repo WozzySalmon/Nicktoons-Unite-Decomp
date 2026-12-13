@@ -2277,3 +2277,4 @@ fn_7F21A918	game/Unk7F21A4EC	7F21A918	claude	2026-12-13	closer	0.0 locals before
 __static_initialization_and_destruction_0	game/AJellyFishHarvester	7F0E74B4	claude	2026-12-13	matched	third copy of the T2DynamicVector<ANTCharEntity*> vtable named in symbols.txt; pool matches, counted
 __static_initialization_and_destruction_0	game/ASkinShaderHAL	7F04A320	claude	2026-12-13	closer	lbl_800E9190 renamed s_oSkinMatrix: VERIFIED; pool still off at the Render constants
 fn_7F1C53B8	game/TUnk80195D08	7F1C53B8	claude	2026-12-13	matched	token name table defined in the unit (owns .data 0x800B8280); pool and data match
+__static_initialization_and_destruction_0	game/ACrocker	7F1110E8	claude	2026-12-13	closer	PI*0.9/PI*0.5 turn speeds defined (dynamic init): 313->322 insns, 288->178 differ; left: the strafe-line point numbers live in r26-r28 across memset (original rematerialises li r0); const params, arg order, Set helper, hard-coded direction all the same
