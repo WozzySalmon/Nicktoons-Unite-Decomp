@@ -462,7 +462,7 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
 
     // The triangle's vertices moving the other way against the box.
     TVector4 vecBackDir = a_rcDirection;
-    vecBackDir.Negate3();
+    vecBackDir.Negate3(vecBackDir);
 
     for (TINT i = 0; i < 3; i++) {
         TVector4 vecVertex;

@@ -364,7 +364,7 @@ void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDi
     vRight.CrossProduct(vForward, *a_pUp);
     vRight.Normalise();
     TVector4 vDown = *a_pUp;
-    vDown.Negate3();
+    vDown.Negate3(vDown);
     a_pOut->Identity();
     a_pOut->AsBasisVector3(BASISVECTOR_RIGHT) = (const TVector3 &)vRight;
     a_pOut->AsBasisVector3(BASISVECTOR_UP) = (const TVector3 &)vDown;
