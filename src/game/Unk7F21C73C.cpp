@@ -342,7 +342,7 @@ TUnk7F05A510 *TUnk7F21D4E8::Unk7F21D2C8(ASysMaterial **a_ppMaterial, const TCHAR
     (*a_ppMaterial)->Create(0);
     TString8 oName;
     oName.Format("%s.tga", a_szName);
-    TUnk7F05A510 *pTexture = TUnk7F05A498::ms_pSingleton->Unk7F05A510(oName);
+    TUnk7F05A510 *pTexture = TUnk7F05A498::ms_pSingleton->Unk7F05A510((const TCHAR *)oName);
     TINT iTexture = (TINT)pTexture->m_pTexture;
     if (iTexture == 0)
         iTexture = TUnk80196130::ms_pSingleton->m_iUnk8;
