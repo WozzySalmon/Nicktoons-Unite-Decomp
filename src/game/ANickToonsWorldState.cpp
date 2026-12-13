@@ -50,7 +50,6 @@ extern TPString8 s_strUnk80196B8C __asm__("lbl_80196B8C");
 extern TINT lbl_80195F34;
 extern TINT lbl_80195DE4;
 
-TINT Unk7F006238(void *a_pUnk) __asm__("fn_7F006238");
 // TUnk801959B8's constructor (game/AFloatHudElement.cpp).
 void *Unk7F01A1A0(void) __asm__("__12TUnk801959B8");
 // TUnk7F01CC28's constructor (game/ACamera.cpp).
@@ -100,7 +99,7 @@ void ANickToonsWorldState::OnActivate()
     }
     ((TGUIScreen *)TUnk801956D8::ms_pSingleton->m_pUnk4)->SetPointerVisible(TFALSE);
     m_iUnk78 = 0;
-    if (Unk7F006238(&TUnk801956B4::ms_pSingleton->m_oUnk04) == 1)
+    if (TUnk801956B4::ms_pSingleton->m_oUnk04.IsEmpty() == TTRUE)
         TUnk801956B4::ms_pSingleton->Unk7F02EB94(0);
 }
 

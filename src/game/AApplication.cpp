@@ -1002,14 +1002,14 @@ template <> TINT T2Vector<TRef<ANamedAnimationSet>, 4>::Size() const
 }
 
 // The command array of the input manager (game/Unk7F1C8B04.cpp calls them).
-TBOOL TUnk7F02F0BCArray::IsEmpty()
+template <> TBOOL T2Vector<TUnk7F02E34CEntry, 4>::IsEmpty() const
 {
-    return m_iCount == 0;
+    return m_iNumElements == 0;
 }
 
-TUnk7F02E34CEntry &TUnk7F02F0BCArray::Back()
+template <> TUnk7F02E34CEntry &T2Vector<TUnk7F02E34CEntry, 4>::Back()
 {
-    return m_aEntries[m_iCount - 1];
+    return m_aItems[m_iNumElements - 1];
 }
 
 // The model instance references of a loaded model (game/Unk7F05EF50.cpp calls it).

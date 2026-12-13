@@ -15,7 +15,7 @@ public:
     TBOOL Unk7F02E58C(TUnkCommand a_oCommand, TINT *a_pOut);
     void Unk7F02E6FC(const TUnkCommand *a_pCommand);
     TBOOL Unk7F02E7E8(TUnkCommand a_oCommand);
-    TBOOL Unk7F02E908(const TUnkCommand *a_pCommand);
+    TBOOL Unk7F02E908(TUnkCommand a_oCommand);
     TBOOL Unk7F02EA28(const TUnkCommand *a_pCommand, TINT a_i0, TINT a_i1, TINT a_i2);
     void Update(TFLOAT a_fDeltaTime);
     void Unk7F02EB94(TINT a_iUnk);

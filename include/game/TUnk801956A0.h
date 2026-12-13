@@ -22,6 +22,12 @@ struct TUnkCommand {
     TINT m_iUnk04;   // 0x4
     TINT m_iCommand; // 0x8
     TInputDevice *m_pUnk0C; // 0xC: the device the command came from
+
+    // The same device and index (the command queue compares copies).
+    TBOOL operator==(TUnkCommand a_oOther) const
+    {
+        return m_iUnk00 == a_oOther.m_iUnk00 && m_iUnk04 == a_oOther.m_iUnk04;
+    }
 };
 
 // A command from no device (as Unk7F012F1C returns). Callers store the
