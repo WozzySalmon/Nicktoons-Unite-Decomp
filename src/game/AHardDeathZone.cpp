@@ -13,7 +13,7 @@
 #include "toshi/TPString8.h"
 
 extern TINT lbl_80195C18 __asm__("lbl_80195C18");
-extern TUINT32 lbl_80197CFC __asm__("lbl_80197CFC");
+extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
 
 // Loaded into f30/f31 in fn_7F160038.
 static const TFLOAT s_fZero = 0.0f;
@@ -31,30 +31,20 @@ AHardDeathZone::~AHardDeathZone() {}
 
 void AHardDeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (m_oList.IsEmpty())
+    if (!m_oList.IsEmpty())
         return;
-
-    ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(a_rObject);
-    if (!rEntity.GetClass()->IsA(&APlayerEntity::ms_oClass))
+    if (!a_rObject.IsA(&APlayerEntity::ms_oClass))
         return;
-    // The node is the player's TObject subobject, 0x18 into the entity.
-    APlayerEntity *pPlayer = static_cast<APlayerEntity *>(&static_cast<ANTWorldEntity &>(a_rObject));
+    APlayerEntity *pPlayer = &static_cast<APlayerEntity &>(a_rObject);
     if (!pPlayer->Unk7F080388())
         return;
 
     TDeathZoneNodeRef it = m_oList.Begin();
     TBOOL bFound = TFALSE;
     TDeathZoneNodeRef end = m_oList.End();
-
-    while (it.m_pNode != end.m_pNode) {
-        TINT iCompare;
-        {
-            TPString8 strFirst;
-            strFirst = rEntity.m_strUnkB4;
-            TPString8 strSecond(it.m_pNode->m_pUnk08->m_strUnkB4);
-            iCompare = ((const TString8 *)strFirst)->CompareNoCase(((const TString8 *)strSecond)->m_pBuffer, -1);
-        }
-
+    while (it != end) {
+        TINT iCompare = TPString8(static_cast<ANTWorldEntity &>(a_rObject).m_strUnkB4).GetString8().CompareNoCase(
+            TPString8(it.m_pNode->m_pUnk08->m_strUnkB4).GetString8().m_pBuffer, -1);
         if (iCompare == 0) {
             if (it.m_pNode->m_iUnk14 == 2)
                 bFound = TTRUE;
@@ -67,9 +57,10 @@ void AHardDeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_p
     }
 
     if (m_iState1C8 == 3 && !bFound) {
-        m_pEntity1D4 = pPlayer;
+        APlayerEntity *pVictim = &static_cast<APlayerEntity &>(a_rObject);
+        m_pEntity1D4 = pVictim;
         m_iState1C8 = 2;
-        pPlayer->m_uiFlags528 = 1;
+        pVictim->m_uiFlags528 = 1;
         TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     }
 }
@@ -105,26 +96,18 @@ void AHardDeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void AHardDeathZone::Unk7F160038()
 {
-    APlayerEntity *pPlayer = m_pEntity1D4;
-    if (!pPlayer)
+    if (!m_pEntity1D4)
         return;
 
-    pPlayer->m_uiFlags528 = 0;
-    pPlayer->m_iUnk24 = lbl_80197CFC | 0x108;
+    m_pEntity1D4->m_uiFlags528 = 0;
+    m_pEntity1D4->m_iUnk24 = lbl_80197CFC | 0x108;
     TVector4 vPos = Unk7F15EED4();
-
     TUnk80195D14::ms_pSingleton->m_apPlayers[0]->Unk7F084118(vPos);
-    TVector4 v1 = vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f);
-    TUnk80195D14::ms_pSingleton->m_apPlayers[1]->Unk7F084118(v1);
-    TVector4 v2 = vPos + TVector4(1.0f, 0.0f, 0.0f, 1.0f);
-    TUnk80195D14::ms_pSingleton->m_apPlayers[2]->Unk7F084118(v2);
-    TVector4 v3 = vPos + TVector4(1.0f, 0.0f, 1.0f, 1.0f);
-    TUnk80195D14::ms_pSingleton->m_apPlayers[3]->Unk7F084118(v3);
-    for (;;) {
-        if (m_oList.IsEmpty())
-            break;
+    TUnk80195D14::ms_pSingleton->m_apPlayers[1]->Unk7F084118(vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f));
+    TUnk80195D14::ms_pSingleton->m_apPlayers[2]->Unk7F084118(vPos + TVector4(1.0f, 0.0f, 0.0f, 1.0f));
+    TUnk80195D14::ms_pSingleton->m_apPlayers[3]->Unk7F084118(vPos + TVector4(1.0f, 0.0f, 1.0f, 1.0f));
+    while (!m_oList.IsEmpty())
         s_aADeathZoneFreeList80197404.PushBack(m_oList.PopFront());
-    }
     m_pEntity1D4 = TNULL;
 }
 

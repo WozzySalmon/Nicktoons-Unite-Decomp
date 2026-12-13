@@ -94,8 +94,8 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
         if (pRayHit) {
             TUnk7F063540Result *pResult = (TUnk7F063540Result *)pRayHit;
             TObject &rObject = *pResult;
-            if (!rObject.GetClass()->IsA(&ACalamitous::ms_oClass)) {
-                if (rObject.GetClass()->IsA(&APlayerEntity::ms_oClass)) {
+            if (!rObject.IsA(&ACalamitous::ms_oClass)) {
+                if (rObject.IsA(&APlayerEntity::ms_oClass)) {
                     TVector4 oScaled = oDirection * fDistance;
                     TVector4 oHit = oPrevious + oScaled;
                     void *pUnk = m_pUnk50 ? (void *)m_pUnk50->m_pUnk18 : TNULL;
