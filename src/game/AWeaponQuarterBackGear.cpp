@@ -83,21 +83,18 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                     ((AJimmy *)m_pEntity)->Unk7F099AB4(1);
 
                     TVector4 vDirection = ((AJimmy *)m_pEntity)->Unk7F084050();
-                    pMotor = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>();
-                    TVector4 vNormal = pMotor->m_vUnk170;
-                    TVector4 vReflected = vNormal;
+                    TVector4 vNormal = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>()->m_vUnk170;
                     TFLOAT fDot = vDirection.Unk7F299154(vNormal);
+                    TVector4 vReflected = vNormal;
                     vReflected.Multiply(fDot + fDot);
-                    vDirection.x -= vReflected.x;
-                    vDirection.y -= vReflected.y;
-                    vDirection.z -= vReflected.z;
+                    vDirection -= vReflected;
                     vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20 * 0.6f);
                     vDirection.y = -4.0f;
                     ((AJimmy *)m_pEntity)->m_oComponents.m_pMotor->Unk7F0BB154(vDirection,
                         TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48 * 0.5f, -15.0f);
                     Unk7F18B8E0(1, 2, 2);
                 }
-                else if (m_fUnk18 <= 0.0f) {
+                else if (!(m_fUnk18 > 0.0f)) {
                     ((ANTWorldEntity *)m_pEntity)->Unk7F084810(0x88, -1.0f);
                     TVector4 vDirection = ((ANTWorldEntity *)m_pEntity)->Unk7F084050();
                     Unk7F198024(vDirection, TTRUE);
@@ -122,14 +119,13 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         }
     }
 
-    TINT iState = ((APlayerEntity *)m_pEntity)->Unk7F084624();
-    if (iState == 0x87 || iState == 0x88) {
-        if (!(m_fUnk28 > 0.0f)) {
-            Unk7F19839C();
-            m_fUnk28 = 1.0f / TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20;
+    if (((APlayerEntity *)m_pEntity)->Unk7F084624() == 0x87 || ((APlayerEntity *)m_pEntity)->Unk7F084624() == 0x88) {
+        if (!(m_fUnk28 <= 0.0f)) {
+            m_fUnk28 = 0.0f;
         }
         else {
-            m_fUnk28 = 0.0f;
+            Unk7F19839C();
+            m_fUnk28 = 1.0f / TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20;
         }
         Unk7F198BD0(a_fDeltaTime);
     }
@@ -258,7 +254,7 @@ void AWeaponQuarterBackGear::Unk7F1986A4(TINT a_iUnk)
 
 void AWeaponQuarterBackGear::Unk7F198708()
 {
-    TMatrix44 mBone, mLocal, mResult, mMiddle, mOut;
+    TMatrix44 mBone, mLocal, mOut;
 
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
@@ -268,9 +264,7 @@ void AWeaponQuarterBackGear::Unk7F198708()
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
         ref->m_pUnk04->GetLocalMatrixImp(mLocal);
     }
-    mResult.Multiply(mLocal, mBone);
-    mMiddle = mResult;
-    mOut = mMiddle;
+    mOut = mLocal * mBone;
     m_pUnk30->Unk7F05BBDC(mOut);
 
     {
@@ -281,9 +275,7 @@ void AWeaponQuarterBackGear::Unk7F198708()
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
         ref->m_pUnk04->GetLocalMatrixImp(mLocal);
     }
-    mResult.Multiply(mLocal, mBone);
-    mMiddle = mResult;
-    mOut = mMiddle;
+    mOut = mLocal * mBone;
     m_pUnk04->Unk7F05BBDC(mOut);
 }
 
