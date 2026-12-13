@@ -199,8 +199,12 @@ void TGUIFrameComponent::CalculateOptimisedSize(PPropertyValue *a_pParameters, T
         iNumRows = (TINT)((TFLOAT)iSpace / (TFLOAT)aSizes[Element_Left].m_iHeight) + 1;
     }
 
-    a_rWidth = aSizes[Element_TopLeft].m_iWidth + aSizes[Element_TopRight].m_iWidth + iNumColumns * aSizes[Element_Top].m_iWidth;
-    a_rHeight = aSizes[Element_TopLeft].m_iHeight + aSizes[Element_BottomLeft].m_iHeight + iNumRows * aSizes[Element_Left].m_iHeight;
+    // Both sums are taken before either store: the row height read for the
+    // second stays in a register past the store through a_rWidth.
+    TINT iWidth = aSizes[Element_TopLeft].m_iWidth + aSizes[Element_TopRight].m_iWidth + iNumColumns * aSizes[Element_Top].m_iWidth;
+    TINT iHeight = aSizes[Element_TopLeft].m_iHeight + aSizes[Element_BottomLeft].m_iHeight + iNumRows * aSizes[Element_Left].m_iHeight;
+    a_rWidth = iWidth;
+    a_rHeight = iHeight;
 }
 
 void TGUIFrameComponent::CalculateDimensions(PPropertyValue *a_pParameters, Cache *a_pCache) const
@@ -219,9 +223,6 @@ void TGUIFrameComponent::CalculateDimensions(PPropertyValue *a_pParameters, Cach
     a_pCache->m_uiLeftWidth = (TUINT16)TMath::Max(aSizes[Element_TopLeft].m_iWidth, TMath::Max(aSizes[Element_BottomLeft].m_iWidth, aSizes[Element_Left].m_iWidth));
     a_pCache->m_uiRightWidth = (TUINT16)TMath::Max(aSizes[Element_TopRight].m_iWidth, TMath::Max(aSizes[Element_BottomRight].m_iWidth, aSizes[Element_Right].m_iWidth));
 
-    TINT iMiddleWidth = TMath::Max(aSizes[Element_Top].m_iWidth, TMath::Max(aSizes[Element_Bottom].m_iWidth, aSizes[Element_Middle].m_iWidth)) - m_iMarginLeft - m_iMarginRight;
-    a_pCache->m_uiMiddleWidth = (TUINT16)TMath::Max(0, iMiddleWidth);
-
-    TINT iMiddleHeight = TMath::Max(aSizes[Element_Left].m_iWidth, TMath::Max(aSizes[Element_Right].m_iWidth, aSizes[Element_Middle].m_iWidth)) - m_iMarginTop - m_iMarginBottom;
-    a_pCache->m_uiMiddleHeight = (TUINT16)TMath::Max(0, iMiddleHeight);
+    a_pCache->m_uiMiddleWidth = (TUINT16)TMath::Max(0, TMath::Max(aSizes[Element_Top].m_iWidth, TMath::Max(aSizes[Element_Bottom].m_iWidth, aSizes[Element_Middle].m_iWidth)) - m_iMarginLeft - m_iMarginRight);
+    a_pCache->m_uiMiddleHeight = (TUINT16)TMath::Max(0, TMath::Max(aSizes[Element_Left].m_iWidth, TMath::Max(aSizes[Element_Right].m_iWidth, aSizes[Element_Middle].m_iWidth)) - m_iMarginTop - m_iMarginBottom);
 }
