@@ -196,46 +196,44 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
     TMatrix44 oMatrix;
     m_pUnk04->Unk7F05C25C(m_iNozzle, oMatrix);
     if (a_pVec) {
-        TVector4 vNeg;
-        vNeg = *a_pVec;
+        TVector4 vNeg = *a_pVec;
         vNeg.x = -vNeg.x;
         vNeg.y = -vNeg.y;
         vNeg.z = -vNeg.z;
         oMatrix.Unk7F2933F8(vNeg, TVector4::VEC_NEGY);
     }
-    TVector4 vForward;
-    vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-    oMatrix.Unk7F293358(lbl_801984D0 * ARandom::ms_pSingleton->m_oRandom.GetFloat());
+    TVector4 vPosition = oMatrix.GetTranslation();
+    oMatrix.Unk7F293358(ARandom::ms_pSingleton->m_oRandom.GetFloatMax(lbl_801984D0));
     if (m_iState == 2)
         Unk7F18B8E0(1, 2, 4);
-    TINT iValue = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(8), 8) ^ 2;
-    if (m_iState == 2) {
-      if (iValue == 1) {
-        TVector4 vDir = vForward;
+    TBOOL bGrenade = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(8), 8) == 2;
+    if (m_iState == 2 && bGrenade == TTRUE) {
+        TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         vDir.NormaliseXZ();
-        vDir.Set(-vDir.x, -vDir.y, -vDir.z, 1.0f);
+        vDir.Negate3();
+        vDir.w = 1.0f;
         TMatrix44 oDirection;
         oDirection.Unk7F2933F8(vDir, TVector4::VEC_NEGY);
         oDirection.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk44 * 0.017453294f);
-        TVector4 vAim;
-        vAim = oDirection.AsBasisVector4(BASISVECTOR_FORWARD);
+        vDir = oDirection.AsBasisVector4(BASISVECTOR_FORWARD);
         // The motor at ANTWorldEntity+0x9C answers the damage query in slot 11.
-        TFLOAT fDamage = static_cast<ANTWorldEntity *>(m_pEntity)->m_oComponents.m_pMotor->Unk11();
-        TVector4 vScaled;
-        vScaled.Multiply(vAim, fDamage * 0.5f);
-        TVector4 vExtra;
-        vExtra = vAim * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk48;
-        vScaled.Add(vExtra);
-        vScaled.w = 1.0f;
+        ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pEntity);
+        TFLOAT fDamage = pEntity->m_oComponents.m_pMotor->Unk11();
+        TVector4 vVelocity = vDir * (fDamage * 0.5f);
+        vVelocity += vDir * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk48;
+        vVelocity.w = 1.0f;
         AProjectileAirBlastGrenade *pProjectile = (AProjectileAirBlastGrenade *)
-            TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vForward, vScaled);
+            TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vPosition, vVelocity);
         if (pProjectile)
-            pProjectile->Unk7F1789E8(static_cast<ANTWorldEntity *>(m_pEntity), 3, m_fAngle);
-      }
-      else {
-        TBOOL bUnk = (iValue == 1);
+            pProjectile->Unk7F1789E8(pEntity, 3, m_fAngle);
+    } else {
+        TBOOL bUnk;
+        if (m_iState == 2 || bGrenade == TTRUE)
+            bUnk = TTRUE;
+        else
+            bUnk = TFALSE;
         AProjectileAirBlast *pProjectile = (AProjectileAirBlast *)
-            TUnk80195C20::ms_pSingleton->Unk7F16D5C4(8, vForward, TVector4::VEC_ZERO);
+            TUnk80195C20::ms_pSingleton->Unk7F16D5C4(8, vPosition, TVector4::VEC_ZERO);
         if (pProjectile) {
             static_cast<ANTWorldEntity *>(m_pEntity)->m_oComponents.m_pMotor->Unk11();
             pProjectile->Unk7F1776BC(static_cast<ANTWorldEntity *>(m_pEntity), bUnk, oMatrix);
@@ -246,7 +244,6 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         if (m_iState == 2)
             iMode = 2;
         Unk7F18B644(*a_pVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk4C, iMode, s_fUnk);
-      }
     }
     if (m_iState == 2)
         Unk7F18B524(1, 1);

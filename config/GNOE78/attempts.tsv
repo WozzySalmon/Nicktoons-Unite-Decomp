@@ -2182,3 +2182,5 @@ fn_7F0616E8	game/Unk7F05EF50	7F0616E8	claude	2026-12-12	nochange	only differs in
 fn_7F061CC8	game/Unk7F05EF50	7F061CC8	claude	2026-12-12	matched	projection matrix is 0x40 bytes (Mtx44), width an int (640) converted at run time
 fn_7F062310	game/Unk7F05EF50	7F062310	claude	2026-12-12	nochange	original keeps &oFormat, &oIndexFormat and the stream format addresses in saved registers from the start; not reproduced
 __17AWeaponAirBlaster	game/AWeaponAirBlaster	7F18BB70	claude	2026-12-12	closer	157->2: members in the initialiser list, nozzle lookup with a TString8 temporary, angle read before the colour vector; left: f1 (1.0f) set after r4 in the call
+Unk7F18BA0C__17AWeaponAirBlasterf	game/AWeaponAirBlaster	7F18CA1C	claude	2026-12-12	nochange	10 differ: induction increments (effect before charge) and lis registers; tried local order, explicit effect pointer, charge pointer
+Unk7F18C500__17AWeaponAirBlasterPC8TVector4	game/AWeaponAirBlaster	7F18C500	claude	2026-12-12	closer	244->27: spawn position from translation, upgrade test ==2, airblast also when not charged, vDir init form; left: vNeg word copy order, RandRaw decrement reg, oDirection row copy via r30
