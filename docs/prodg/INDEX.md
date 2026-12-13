@@ -232,6 +232,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:594` (L2724-L2726) — Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables
 - `rodata_linker.md:610` (L2727-L2730) — A `static const` table
 - `rodata_linker.md:616` (L2731-L2735) — An inline getter that converts an int to a float
+- `rodata_linker.md:624` — A dropped function's strings stay where it was defined: TGUIWindow's pool opens with its stripped copy constructor's strings
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 
@@ -670,4 +671,3 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `newlib_gui_misc.md:53` (L1008-L1008) — The object of a call is loaded after its by-value arguments
 - `newlib_gui_misc.md:56` (L1010-L1010) — `memset` then field stores is a brace initialiser
 - `newlib_gui_misc.md:61` (L1569-L1578) — A clamped int stored as a byte: go through a `TUINT8` local.
-- `rodata_linker.md:624` — A dropped function's strings stay where it was defined: TGUIWindow's pool opens with its stripped copy constructor's strings
