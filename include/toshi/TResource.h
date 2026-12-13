@@ -37,11 +37,17 @@ public:
 
     TRenderInterface *GetRenderer() const;
     void SetName(const TCHAR *a_szName);
+    TBOOL IsDying() const TSTRIPPED;
 
     TCHAR m_szName[MAXNAMELEN + 1]; // 0x18
     TUINT8 m_eState;                // 0x27
     TUINT32 m_uiUId;                // 0x28
 };
+
+inline TBOOL TResource::IsDying() const
+{
+    return m_eState & STATE_DYING;
+}
 
 // The renderer's resource tree (TRenderInterface::m_Resources): Toshi's
 // TNodeTree<TResource> as the original compiled it. Remove (with the flag
@@ -50,7 +56,8 @@ public:
 // InsertBefore when the parent has children (as OpenToshi's InsertBefore).
 class TUnk7F046A64 : public TNodeTree<TResource> {
 public:
-    ~TUnk7F046A64() {}
+    // Defined in toshi/TRenderInterface.h after TRenderInterface (see there).
+    ~TUnk7F046A64();
 
     TResource *Remove(TResource *a_pNode, TBOOL a_bFlag);
 

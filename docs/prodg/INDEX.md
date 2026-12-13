@@ -50,6 +50,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:185` (L1066-L1067) — Named locals and operator temporaries share stack slots in a fixed order
 - `class_vtables_templates.md:190` (L1838-L1838) — An inline virtual used by another unit's vtable means `#pragma interface`
 - `class_vtables_templates.md:195` (L2081-L2081) — Base call in the `else`
+- `class_vtables_templates.md:200` — A chosen template instance after the class's inline virtual functions (define the inline body that first uses it after the class)
 
 ### [`ctors_dtors_abi.md`](ctors_dtors_abi.md) — Constructors, destructors, and by-value ABI
 
@@ -369,6 +370,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:613` — Reading a loop's induction registers: pointer compare with no entry test = index loop; increment order follows explicit `p++, i++`; sums through two references; a reversed `for` puts its counter `li` after hoisted constants; a constant hoisted only in loop pass 2 means the loop was smaller
 - `loops_branches_sched.md:651` — A local struct declared inside a loop keeps its address in a saved register; declared before it, each call recomputes `addi rN,r1,off`
 - `loops_branches_sched.md:656` — Replace hand-made byte offsets with plain indexing in loops
+- `loops_branches_sched.md:663` — A compiled-out assert can leave its null test behind (`cmpwi cr4` before a call)
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

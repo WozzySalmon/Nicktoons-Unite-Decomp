@@ -194,3 +194,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L2081-L2081 -->
 - **Base call in the `else`:** an override whose original tests `!= N` with `bne` to a base-class call at the end of the function is `if (x == N) { ... } else Base::F();`; an early `if (x != N) { Base::F(); return; }` puts the base call first.
 
+
+## Findings from TRenderInterface
+
+- **A chosen template instance after the class's inline virtual functions:**
+  out-of-line inline functions (including `-frepo` instances that are
+  inline) come out in the order their bodies were first compiled. When the
+  original writes `TNodeTree<TResource>::DeleteRecurse` after
+  `TRenderInterface`'s inline virtuals, the first inline body that uses it
+  (`~TUnk7F046A64`, through `~TNodeTree` and `DeleteAll`) was compiled after
+  the `TRenderInterface` class: declare that destructor in its class and
+  define it `inline` after `TRenderInterface`. Defined in its own class
+  (parsed first), it puts `DeleteRecurse` ahead of the virtuals. Leaving the
+  destructor implicit also moves `DeleteRecurse`, but writes an
+  out-of-line `_._12TUnk7F046A64` the original lacks.

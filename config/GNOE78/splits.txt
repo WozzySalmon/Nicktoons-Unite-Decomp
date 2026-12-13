@@ -5282,6 +5282,8 @@ toshi/TRenderInterface.cpp:
 	.ctors      start:0x7F3151DC end:0x7F3151E0
 	.dtors      start:0x7F315A64 end:0x7F315A68
 	.rodata     start:0x800B0DE8 end:0x800B1000
+	.bss        start:0x80133890 end:0x801338C0
+	.sdata      start:0x80196108 end:0x80196110
 
 toshi/TScene.cpp:
 	.vmtext     start:0x7F2B17C0 end:0x7F2B1AA0

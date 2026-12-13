@@ -63,12 +63,14 @@ TSTRIPPED const TCHAR *TRenderInterface_FindDeviceMessage()
 }
 
 // The same for a function that printed the resource tree: each resource's
-// name, class and UID, marked when it is dying.
+// name, class and UID, marked when it is dying. Its two-pointer table
+// ({ 0, "\\/" }) is the 8 bytes of .sdata at 0x80196108.
 TSTRIPPED void TRenderInterface_DumpStrings(const TCHAR **a_ppOut)
 {
     a_ppOut[0] = "\"%s\" : class=\"%s\" : UID = %d %s %s\n";
     a_ppOut[1] = "[Dying]";
-    a_ppOut[2] = "\\/";
+    static const TCHAR *s_apszTreeMarks[2] = { TNULL, "\\/" };
+    a_ppOut[2] = s_apszTreeMarks[1];
 }
 
 TBOOL TRenderInterface::Destroy()
@@ -154,6 +156,10 @@ TResource *TRenderInterface::CreateResource(const TClass *a_pClass, const TCHAR 
 {
     TResource *pResource = static_cast<TResource *>(a_pClass->CreateObject());
     if (pResource) {
+        // OpenJPOG asserts here; the assert is compiled out, but the null
+        // test stays and the insertion below reuses it.
+        if (a_pParent && a_pParent->IsDying()) {
+        }
         GetResources()->ReInsert(a_pParent, pResource);
         pResource->m_uiUId = m_uiResourceCount++;
         pResource->SetName(a_szName);

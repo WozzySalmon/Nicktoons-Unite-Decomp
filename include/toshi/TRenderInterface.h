@@ -209,4 +209,13 @@ public:
     static TRenderInterface *ms_pSingleton __asm__("lbl_80197BCC");
 };
 
+// The resource tree's destructor (it deletes the whole tree through
+// TNodeTree::DeleteRecurse). Defined after TRenderInterface so that
+// TRenderInterface.cpp writes DeleteRecurse after the class's inline
+// virtual functions, as the original does: GCC keeps out-of-line copies of
+// inline functions in the order their bodies were first compiled.
+inline TUnk7F046A64::~TUnk7F046A64()
+{
+}
+
 #endif

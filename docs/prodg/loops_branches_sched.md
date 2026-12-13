@@ -657,3 +657,13 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   cast) should become plain indexing, `for (i = 0; i < Size(); i++)
   m_pData[i].F();`: the loop pass makes the offset register itself, and
   the indexed form can order the setup differently (fn_7F061054).
+
+## Findings from TRenderInterface
+
+- **A compiled-out assert can leave its null test behind:** when the
+  original compares a pointer into a saved CR field (`cmpwi cr4, rN, 0`,
+  with `mfcr`/`mtcrf` around the function) before a call and branches on it
+  after the call, look for an assert block in the reference source. OpenJPOG's
+  `if (a_pParent && a_pParent->IsDying()) { TASSERT(...); }` with the assert
+  compiled out still evaluates `a_pParent != 0`, and the later
+  `if (a_pParent == TNULL)` reuses that compare (`TRenderInterface::CreateResource`).
