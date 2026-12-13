@@ -105,115 +105,110 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
     TINT iResult = 3;
     TVector4 vStart = a_rvStart;
     TVector4 vGoal = a_rvGoal;
-    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
 
     switch (a_eMoveKind) {
     case 0:
-        iResult = m_pProbe->CheckGroundMove(vStart, vGoal, pEntity->Unk7F0803CC());
+        iResult = m_pProbe->CheckGroundMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->Unk7F0803CC());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
             pWaypoint->m_vPosition = vGoal;
             pWaypoint->m_fRadius = a_fRadius;
             pWaypoint->m_pNode = TNULL;
-            AAIWaypointClearFlags(pWaypoint);
-            a_pPath->m_Path.PushBack(pWaypoint);
+            for (TINT i = 0; i >= 0; i--)
+                (&pWaypoint->m_uiFlags)[i] = 0;
+            static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
             return 1;
         }
         break;
     case 1:
-        iResult = m_pProbe->CheckJumpMove(vStart, vGoal, pEntity->Unk7F0803CC());
+        iResult = m_pProbe->CheckJumpMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->Unk7F0803CC());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
             pWaypoint->m_vPosition = vGoal;
             pWaypoint->m_fRadius = a_fRadius;
             pWaypoint->m_pNode = TNULL;
-            AAIWaypointClearFlags(pWaypoint);
-            pWaypoint->m_uiFlags |= 2;
-            a_pPath->m_Path.PushBack(pWaypoint);
+            for (TINT i = 0; i >= 0; i--)
+                (&pWaypoint->m_uiFlags)[i] = 0;
+            AAIWaypointSetFlag(pWaypoint->m_auiFlags, 1);
+            static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
             return 1;
         }
         break;
     case 2:
-        iResult = m_pProbe->CheckFlyMove(vStart, vGoal, pEntity->Unk7F0803CC());
+        iResult = m_pProbe->CheckFlyMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->Unk7F0803CC());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
             pWaypoint->m_vPosition = a_rvGoal;
             pWaypoint->m_fRadius = a_fRadius;
             pWaypoint->m_pNode = TNULL;
-            AAIWaypointClearFlags(pWaypoint);
-            pWaypoint->m_uiFlags |= 4;
-            a_pPath->m_Path.PushBack(pWaypoint);
+            for (TINT i = 0; i >= 0; i--)
+                (&pWaypoint->m_uiFlags)[i] = 0;
+            AAIWaypointSetFlag(pWaypoint->m_auiFlags, 2);
+            static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
             return 1;
         }
         break;
     }
 
-    if (m_pProbe->m_oObstruction.m_pObject != TNULL && m_pProbe->m_oObstruction.m_pObject->m_iUnk3C == 2) {
-            ANTCharEntity *pObstruction = static_cast<ANTCharEntity *>(m_pProbe->m_oObstruction.m_pObject->m_pUnk34);
-            AMotorComponent *pTheirMotor = pObstruction->m_oComponents.m_pMotor;
-            if (pTheirMotor != TNULL) {
-                TFLOAT fDistSq = (vGoal.x - a_rvStart.x) * (vGoal.x - a_rvStart.x) +
-                                 (vGoal.z - a_rvStart.z) * (vGoal.z - a_rvStart.z);
-                AMotorComponent *pOurMotor = ((ANTCharEntity *)m_pUnk0C)->FindComponent<AMotorComponent>();
-                TBOOL bMoveSameWay = 0;
-                if (pOurMotor != TNULL) {
-                    TFLOAT fFacingDistance = pTheirMotor->Unk23().Unk7F299154(pOurMotor->Unk23());
-                    if (fFacingDistance >= 0.2f) {
-                        TFLOAT fTheirSpeed = pOurMotor->Unk11();
-                        if (fTheirSpeed <= 0.1f)
-                            bMoveSameWay = 0;
-                        else
-                            bMoveSameWay = 1;
-                    } else {
-                        bMoveSameWay = 1;
-                    }
-                }
-                if (bMoveSameWay || Unk7F1BE650(a_rvStart, a_rvGoal, m_pProbe->m_oObstruction.m_pObject->m_pUnk34)) {
-                    TVector4 vGoalCopy = a_rvGoal;
-                    iResult = m_pProbe->CheckGroundMove(vStart, vGoalCopy, 2);
-                    if (!IsBlocked(iResult)) {
-                        AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
-                        pWaypoint->m_vPosition = vGoalCopy;
-                        pWaypoint->m_fRadius = a_fRadius;
-                        pWaypoint->m_pNode = TNULL;
-                        AAIWaypointClearFlags(pWaypoint);
-                        a_pPath->m_Path.PushBack(pWaypoint);
-                        return 1;
-                    }
-                }
+    if (IsBlocked(iResult) && a_eMoveKind == 0 && m_pProbe->m_oObstruction.m_pObject != TNULL &&
+        m_pProbe->m_oObstruction.m_pObject->m_iUnk3C == 2) {
+        ANTCharEntity *pObstruction = static_cast<ANTCharEntity *>(m_pProbe->m_oObstruction.m_pObject->m_pUnk34);
+        AMotorComponent *pTheirMotor = pObstruction->m_oComponents.m_pMotor;
+        if (pTheirMotor != TNULL) {
+            TFLOAT fDistSq = (vGoal.x - vStart.x) * (vGoal.x - vStart.x) + (vGoal.z - vStart.z) * (vGoal.z - vStart.z);
+            AMotorComponent *pOurMotor = ((ANTCharEntity *)m_pUnk0C)->FindComponent<AMotorComponent>();
+            if (!(fDistSq <= 4.0f)) {
+                iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
+            } else if ((!(pTheirMotor->Unk23().Unk7F299154(pOurMotor->Unk23()) <= 0.0f) &&
+                        !(pOurMotor->Unk11() <= 0.1f) &&
+                        (TMath::Abs(pOurMotor->Unk11() - pTheirMotor->Unk11()) < 0.2f ||
+                         pTheirMotor->Unk11() > pOurMotor->Unk11())) ||
+                       Unk7F1BE650(a_rvStart, a_rvGoal, m_pProbe->m_oObstruction.m_pObject->m_pUnk34)) {
+                vGoal = a_rvGoal;
+                iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
+            }
+            if (!IsBlocked(iResult)) {
+                AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+                pWaypoint->m_vPosition = vGoal;
+                pWaypoint->m_fRadius = a_fRadius;
+                pWaypoint->m_pNode = TNULL;
+                for (TINT i = 0; i >= 0; i--)
+                    (&pWaypoint->m_uiFlags)[i] = 0;
+                static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
+                return 1;
             }
         }
-    if (iResult == 5)
+    }
+    if (!IsBlocked(iResult))
         return 1;
-    if (pEntity->m_oUnk84.IsSet(0)) {
-        TVector4 vDelta(a_rvGoal.x - a_rvStart.x, a_rvGoal.y - a_rvStart.y,
-                        a_rvGoal.z - a_rvStart.z, a_rvGoal.w);
-        TVector4 vMagnitude;
-        vMagnitude = vDelta;
-        TFLOAT fDistance = vMagnitude.Magnitude();
+    if (((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(0)) {
         TVector4 vApex;
-        if (Unk7F1BFBC0(a_rvStart, a_rvGoal, vApex, fDistance, a_eMoveKind)) {
+        TVector4 vDelta;
+        vDelta = TVector4(vGoal.x - a_rvStart.x, vGoal.y - a_rvStart.y, vGoal.z - a_rvStart.z, vGoal.w);
+        if (Unk7F1BFBC0(a_rvStart, a_rvGoal, vApex, vDelta.Magnitude(), a_eMoveKind)) {
             AAIWaypoint *pGoal = AAIWaypoint::GetFreeWaypoint();
             AAIWaypoint *pApex = AAIWaypoint::GetFreeWaypoint();
-            pGoal->m_fRadius = 0.01f;
             pGoal->m_vPosition = a_rvGoal;
+            pGoal->m_fRadius = 0.01f;
             pGoal->m_pNode = TNULL;
-            AAIWaypointClearFlags(pGoal);
-            pApex->m_fRadius = 0.01f;
+            for (TINT i = 0; i >= 0; i--)
+                (&pGoal->m_uiFlags)[i] = 0;
             pApex->m_vPosition = vApex;
+            pApex->m_fRadius = 0.01f;
             pApex->m_pNode = TNULL;
-            AAIWaypointClearFlags(pApex);
-            a_pPath->m_Path.PushBack(pApex);
-            a_pPath->m_Path.PushBack(pGoal);
+            for (TINT i = 0; i >= 0; i--)
+                (&pApex->m_uiFlags)[i] = 0;
+            static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pApex);
+            static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pGoal);
             return 1;
         }
     }
     if (m_pProbe->m_oObstruction.m_pObject != TNULL) {
-        pEntity->Unk7F084610(m_pProbe->m_oObstruction.m_pObject);
+        ((ANTCharEntity *)m_pUnk0C)->Unk7F084610(m_pProbe->m_oObstruction.m_pObject);
         TUINT uiType = m_pProbe->m_oObstruction.m_pObject->m_iUnk3C;
         if ((uiType - 1) <= 1)
             return -2;
-        if (uiType != 0)
+        if (uiType == 0)
             return -1;
     }
     return -1;

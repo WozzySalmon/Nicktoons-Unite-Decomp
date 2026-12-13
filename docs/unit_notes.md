@@ -21069,8 +21069,24 @@ Not fixed:
   order (one-piece splitunit), trailing -1.0f; `_vt.13AAIPathFinder` is 0x58
   and is followed by a second copy of `_vt.t15T2DynamicVector1ZP7AAINode`
   (0x80097F70). Still open: PathFindLocal_Imp, GetClosestReachableNode and
-  Unk7F1BFBC0 differ a lot; the original pools 4.0f, 0.0f at the start of
-  PathFindLocal_Imp (here they come with GetClosestReachableNode).
+  Unk7F1BFBC0 differ a lot.
+- AAIPathFinder `PathFindLocal_Imp` (514 of 510, pool now right through
+  PathFindNetwork, so the three PathFindNetwork functions count):
+  - Waypoints are cleared with the pointer loop and flagged with
+    `AAIWaypointSetFlag` (bit 1 jump, bit 2 fly), as AAIWaypoint.h says.
+  - The owner is read from `m_pUnk0C` at each use (no entity local).
+  - After the switch: `if (IsBlocked(iResult) && a_eMoveKind == 0 && obstruction
+    is a character with a motor)`; the squared XZ distance uses the local
+    `vStart`; over 4.0f it re-probes `vGoal` directly, otherwise when
+    `facing > 0 && our speed > 0.1 && (|our - their speed| < 0.2 || theirs >
+    ours) || Unk7F1BE650(...)` it sets `vGoal = a_rvGoal` and re-probes.
+  - `vApex` is declared before the delta, which is assigned from a
+    temporary (slots 0x30, 0x40, temporary 0x50); PushBack goes through
+    `static_cast<T2GenericDList &>` (not T2DList's template wrapper).
+  - Left: every success path in the original jumps to one shared
+    `li r3,1` (ours keeps one per `return 1`, so the cross-jump merges all
+    PushBack tails into the last one; a `goto success` gives the shared
+    block but pairs the tails the other way round).
 
 ## game/ABarHudElement (.rodata counted)
 
