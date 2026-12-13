@@ -269,7 +269,10 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
         TBOOL bLowerCase = m_oFlags.IsSet(FLAG_LOWERCASE);
         TINT iLength = 1;
 
-        s_acTFileLexerUTF8WordBuffer[0] = bLowerCase ? CharToLower(iChar) : TCHAR(iChar);
+        if (bLowerCase)
+            s_acTFileLexerUTF8WordBuffer[0] = CharToLower(iChar);
+        else
+            s_acTFileLexerUTF8WordBuffer[0] = TCHAR(iChar);
         advance();
 
         while (TTRUE) {
