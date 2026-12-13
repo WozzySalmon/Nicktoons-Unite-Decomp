@@ -2282,6 +2282,22 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `off(r1)` directly. Binding the local to a `const T &` (an `operator-=`
   or other inline taking a reference) has the same effect as the copy
   constructor; write those uses per component.
+- **`mr rS, r9` in every branch, then `rS` passed after the join: GCSE
+  carried a frame address across.** When each branch of an `if` chain
+  forms `r1+off` (an inline member's `this`) and the code after the join
+  needs the same address, GCSE (`-fgcse`, on at `-O2`) copies it into one
+  saved register in each branch. That only says the slot is the same, not
+  the variable: in TUnk7F1E939C's `fn_7F1E9F34` the original declares a
+  separate `TVector4 vOffset` in each branch (one in an inner `{ }` block)
+  and the camera point and the velocity after it are new locals
+  (`TVector4 vCamera = ...;`, `TVector4 vVelocity = VEC_POSY * f;`) that
+  take the freed slot. One function-level `vOffset` assigned three times
+  copied through address registers and left 298 instructions different;
+  the block-scoped form matched.
+- **`(const TVector3 &)v` vs `v.AsVector3()` as a call argument:** the
+  inline accessor's `this` makes GCC reuse a saved register already holding
+  `&v` (`mr r5,r27`); the reference cast forms the address again at the
+  call (`addi r5,r1,8`), as the original's sound call in `fn_7F1E9F34` did.
 - **A matrix copied to a local and passed to the next call: an inline
   helper re-forms its address.** `TMatrix44 m = a_r; a_r.Multiply(m, b);`
   keeps the block copy's start pointer for the call (`addi r9,r1,72` ...

@@ -183,7 +183,6 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
                                              TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk2C);
 
     TVector4 vPosition = m_pOwner->m_vTranslation;
-    TVector4 vOffset;
     ANTCharEntity *pTarget = TNULL;
     if (m_pOwner->IsA(&AVlad::ms_oClass)) {
         ANTCharEntity &rOwner = *m_pOwner;
@@ -194,8 +193,11 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
         pTarget = static_cast<ANTCharEntity *>(m_pOwner->m_oComponents.m_pBehaviour->Unk7F1B9338());
     }
 
+    // Each branch's vectors are block-scoped: the original reuses their
+    // stack slot (0x18) for the camera point and the velocity.
     if (pTarget) {
         // Around the target, ahead of it.
+        TVector4 vOffset;
         TFLOAT fX = pRandom->GetFloatMinMax(-2.0f, 2.0f);
         TUnk80195B1CObject *pValues = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10;
         TFLOAT fZ = pRandom->GetFloatMinMax(-2.0f, 2.0f);
@@ -206,16 +208,20 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
         vPosition.Add(vOffset);
     } else if (m_pOwner->IsA(&ACalamitous::ms_oClass)) {
         // Around the camera's point.
-        TFLOAT fX = pRandom->GetFloatMinMax(-2.0f, 2.0f);
-        TUnk80195B1CObject *pValues = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10;
-        TFLOAT fZ = pRandom->GetFloatMinMax(-2.0f, 2.0f);
-        vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
-        vPosition = vOffset;
-        vOffset = TUnk80195960::ms_pSingleton->m_vUnk1A0;
-        vPosition.Add(vOffset);
+        {
+            TVector4 vOffset;
+            TFLOAT fX = pRandom->GetFloatMinMax(-2.0f, 2.0f);
+            TUnk80195B1CObject *pValues = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10;
+            TFLOAT fZ = pRandom->GetFloatMinMax(-2.0f, 2.0f);
+            vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
+            vPosition = vOffset;
+        }
+        TVector4 vCamera = TUnk80195960::ms_pSingleton->m_vUnk1A0;
+        vPosition.Add(vCamera);
     } else {
         // In front of the owner.
         TFLOAT fRangeX = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk30;
+        TVector4 vOffset;
         TFLOAT fX = pRandom->GetFloatMinMax(-fRangeX, fRangeX);
         TUnk80195B1CObject *pValues = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10;
         TFLOAT fRangeZ = pValues->m_fUnk34;
@@ -225,16 +231,13 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
         TMatrix44::TransformVector(vPosition, m_pOwner->Unk7F083F24(), vPosition);
     }
 
-    {
-        TVector4 vVelocity;
-        vVelocity.Multiply(TVector4::VEC_POSY, TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk40);
-        vOffset = vVelocity;
-    }
+    TVector4 vVelocity = TVector4::VEC_POSY * TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk40;
     AProjectileVladFastAttackMissile *pMissile =
-        (AProjectileVladFastAttackMissile *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x14, vPosition, vOffset);
+        (AProjectileVladFastAttackMissile *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x14, vPosition, vVelocity);
     if (pMissile) {
         pMissile->Unk7F174E4C((TINT)m_pOwner, 0x26F);
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x251, vPosition.AsVector3(), -1.0f);
+        // A reference cast: AsVector3() keeps &vPosition in a saved register.
+        ASoundManager::ms_pSingleton->Unk7F03CE84(0x251, (const TVector3 &)vPosition, -1.0f);
     }
 }
 
