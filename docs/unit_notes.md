@@ -1600,6 +1600,13 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   `fMaxAngle` as named locals reproduces the original's f30/f31 spills and its
   `fsubs`/`fcmpu`/`cror un,eq,gt` sequence; the shorter `fAngle = m_fUnk4`
   form gives 225 differing instructions.
+  Now 68 differ: the 16 extra frame bytes are an unused slot at 0xE0
+  between the two quaternions (an unused `TVector4` there gives the
+  original's 0x148 frame). Left: the original copies the identity into both
+  quaternions straight to `r1` offsets (ours through a register holding the
+  quaternion's address), keeps 2*pi in f31 from before the random call, and
+  passes the emitter direction from a saved register; `TFLOAT fTwoPi`,
+  `AsVector3()` and copy-initialised quaternions each made it worse.
 - The class uses the real parent declarations: `Unk4(const PProperties*)`
   and `Unk5(AParticleEmitter*, TVector4*, TVector4*)`; the emitter's velocity is
   `a_pEmitter->m_pUnkC->m_vUnk90` and its position is
