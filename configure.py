@@ -803,7 +803,7 @@ config.libs = [
             Object(Matching, "game/AProjectilePlanktonPulseGrenade.cpp"),
             Object(NonMatching, "game/AParticleEmitterSprite.cpp"),
             Object(Matching, "game/AProjectileFleabotBossBomb.cpp"),
-            Object(NonMatching, "game/AShield.cpp"),
+            Object(Matching, "game/AShield.cpp"),
             Object(Matching, "game/APropTrigger.cpp"),
             Object(Matching, "game/ANTWorldEntity.cpp"),
             Object(NonMatching, "game/ANTWorldEntityAnimated.cpp"),

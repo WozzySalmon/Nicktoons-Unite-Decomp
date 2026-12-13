@@ -2133,3 +2133,5 @@ Unk7F1C9470__12TUnk7F1C8B04G11TUnkCommand	game/Unk7F1C8B04	7F1C9470	claude	2026-
 Unk7F17CCCC__20AProjectileDoodleBobR8TVector4ff	game/AProjectileDoodleBob	7F17CCCC	claude	2026-12-12	matched	TRandom::GetFloatMax(a)*dt (arg read before the random number) and a_rVelocity += v
 Unk7F17D584__20AProjectileDoodleBobPt15T2DynamicVector1ZP14ANTWorldEntity	game/AProjectileDoodleBob	7F17D584	claude	2026-12-12	closer	decl order + !(fAngle >= fBest): 1 extra mr r27,r29 left
 Unk7F082B5C__14AHardDeathZonef	game/AHardDeathZone	7F15FED8	claude	2026-12-12	matched	SetColour(1, Colour(0,0,0,a)): the folded 0.0f puts 0.0 before 255.0 in the pool; unit links
+fn_7F203F38	game/TUnk7F203F38	7F203F38	claude	2026-12-12	nochange	fScale position (4 places), literal 255.0f, pBlock/pEntry before the member stores: li r25,0xff still scheduled first
+__7AShieldRC9TPString8RC8TString8Pvf	game/AShield	7F1EC170	claude	2026-12-12	matched	colour vector and model refs as temporaries (slots reused by vUnk), vUnk w = 1.0f, glow model called without a TRef, members in the init list; unit links

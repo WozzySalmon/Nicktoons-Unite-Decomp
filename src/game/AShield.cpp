@@ -31,15 +31,9 @@ extern const TFLOAT lbl_80198398;
 TDEFINE_CLASS_NORUNTIME(AShield, ANTWorldEntityAnimated, 0x10000, 1);
 
 AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_pOwner, TFLOAT a_fUnk)
-    : ANTWorldEntityAnimated(a_rName)
+    : ANTWorldEntityAnimated(a_rName), m_iUnk15C(0), m_pUnk160(static_cast<ANTWorldEntity *>(a_pOwner)), m_iUnk164(0),
+      m_iUnk16C(-1), m_iUnk170(-1), m_fUnk174(a_fUnk)
 {
-    m_pUnk160 = static_cast<ANTWorldEntity *>(a_pOwner);
-    m_iUnk15C = 0;
-    m_iUnk164 = 0;
-    m_pModel168 = TNULL;
-    m_fUnk174 = a_fUnk;
-    m_iUnk170 = -1;
-    m_iUnk16C = -1;
     ANTWorldEntityAnimated::Unk7F083FF4(TMatrix44::IDENTITY);
     m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
 
@@ -57,27 +51,12 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
         m_pUnk20->m_pList = pList;
     }
 
-    TVector4 vColour(lbl_80198388, lbl_80198388, lbl_80198388, 1.0f);
-    Unk7F082B04(vColour);
+    Unk7F082B04(TVector4(lbl_80198388, lbl_80198388, lbl_80198388, 1.0f));
     ANTWorldEntityAnimated::Unk7F08461C(0);
-
-    {
-        TRef<AModelInstance> oModel3(m_pAnimD0->GetModelRef());
-        oModel3->Unk7F05C808();
-    }
-    {
-        TRef<AModelInstance> oModel4(m_pAnimD0->GetModelRef());
-        oModel4->Unk7F05CD80(1);
-    }
-    TVector4 vUnk;
-    vUnk.z = a_fUnk;
-    vUnk.w = lbl_80198388;
-    vUnk.x = a_fUnk;
-    vUnk.y = a_fUnk;
-    {
-        TRef<AModelInstance> oModel5(m_pAnimD0->GetModelRef());
-        oModel5->SetUnk20(vUnk);
-    }
+    m_pAnimD0->GetModelRef()->Unk7F05C808();
+    m_pAnimD0->GetModelRef()->Unk7F05CD80(1);
+    TVector4 vUnk(a_fUnk, a_fUnk, a_fUnk, 1.0f);
+    m_pAnimD0->GetModelRef()->SetUnk20(vUnk);
 
     Unk7F1EC8E0();
 
@@ -87,10 +66,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     m_pModel168->Unk7F05C010(0);
     m_pModel168->Unk7F05C808();
     m_pModel168->Unk7F05CD80(1);
-    {
-        TRef<AModelInstance> oModel(m_pModel168);
-        oModel->SetUnk20(vUnk);
-    }
+    m_pModel168->SetUnk20(vUnk);
     Unk7F0823C4(0);
 }
 
