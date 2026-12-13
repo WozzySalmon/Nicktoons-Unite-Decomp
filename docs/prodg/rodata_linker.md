@@ -631,3 +631,10 @@ look at what is missing, extra, or in another order:
   opens with strings that only a later function uses, look in the
   reference decomps for an earlier function (often a copy constructor or a
   debug dump) that uses them too.
+- **A string a dropped function shared with a later one moves to the
+  dropped function's place.** String literals are emitted once per unit,
+  at their first use, so a literal a dropped function and a kept one both
+  use sits with the dropped function's data. Unk7F1D08E0's pool has
+  `L"Maximum weapon name width"` and `L"???"` before `Create`'s data,
+  though only `Unk7F1D3274` (later) still uses `L"???"`; a `TSTRIPPED`
+  placeholder returning both, defined before `Create`, matched the pool.

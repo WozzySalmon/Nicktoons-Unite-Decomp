@@ -233,6 +233,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:610` (L2727-L2730) — A `static const` table
 - `rodata_linker.md:616` (L2731-L2735) — An inline getter that converts an int to a float
 - `rodata_linker.md:624` — A dropped function's strings stay where it was defined: TGUIWindow's pool opens with its stripped copy constructor's strings
+- `rodata_linker.md:634` — A literal a dropped function shared with a later one sits at the dropped function's place (strings go out once per unit, at first use)
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 
