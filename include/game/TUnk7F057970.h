@@ -41,7 +41,6 @@ public:
                      const TVector4 *a_pRow3, TFLOAT a_fUnk, TINT a_iMaterial) __asm__("fn_7F058B70");
     void Unk7F05954C(TINT a_iMaterial) __asm__("fn_7F05954C");
     void Unk7F0587AC() __asm__("fn_7F0587AC");
-    inline void FillDome(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2, const TVector4 *a_pRow3);
     void Unk7F059A40() __asm__("fn_7F059A40");
     void Unk7F05949C() __asm__("fn_7F05949C");
     void Unk7F059058(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState);
