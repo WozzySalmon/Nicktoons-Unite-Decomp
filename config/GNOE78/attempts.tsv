@@ -2036,3 +2036,4 @@ Unk7F086BE8__16ADoomsdayTrooperR8TVector4	game/ADoomsdayTrooper	7F0D0C7C	claude	
 PreRender__14AFXMaterialHAL	game/Unk7F04F9F8	7F050270	claude	2026-12-12	closer	17->5: unused TFLOAT[3][4] after the matrix (orig frame +48); left: mr r3 before li r4/r5 at the two texture calls after Unk8003D824
 fn_7F0587AC	game/TUnk7F057970	7F0587AC	claude	2026-12-12	nochange	orig keeps Multiply's inline matCopy slot (0xC8) so mA/mB sit at 0x108/0x148; ours reuses it; explicit copy local gives the layout but loses the call's re-formed addi r3/r4/r5 (239/241)
 fn_7F22FB44	game/AParticleEmitCone	7F22FB44	claude	2026-12-12	closer	87->68: unused TVector4 between the quaternions (orig frame +16); fTwoPi local, AsVector3, copy-init quats all worse
+fn_7F164BF8	game/Unk7F1617F0	7F164BF8	claude	2026-12-12	nochange	the fallback's Unk7F084050 temporary sits at 0x30 (matrix slot) in the original, 0x8 here; vDir at function scope: 450 off
