@@ -294,19 +294,18 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
     {
         TVector4 v;
-        TUnk7F1E8F14 *pEffect = m_aEffects;
-        const TFLOAT *pfDirection = s_aAirBlasterSphereDirections;
-        const TFLOAT *pfEnd = pfDirection + 4;
-        for (TINT i = 0; pfDirection <= pfEnd; i++) {
+        for (TINT i = 0; i < 3; i++) {
+            TUnk7F1E8F14 *pEffect = &m_aEffects[i];
+            const TFLOAT *pfDirection = &s_aAirBlasterSphereDirections[i * 2];
             TBOOL bActive = TTRUE;
             if (pEffect->m_pParticle == 0)
                 bActive = TFALSE;
             if (bActive) {
                 TFLOAT fValue = m_afCharge[i];
-                if (fValue < 0.75f) {
+                if (!(fValue >= 0.75f)) {
                     fValue += a_fDeltaTime;
                     m_afCharge[i] = fValue;
-                    if (m_afCharge[i] > 0.75f)
+                    if (!(m_afCharge[i] <= 0.75f))
                         m_afCharge[i] = 0.75f;
                 }
                 pEffect->Unk7F1E9388(m_afCharge[i] * 1.33333337f);
@@ -314,8 +313,6 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 TMatrix44::TransformVector(v, oMatrix, v);
                 pEffect->Unk7F1E907C(v, a_fDeltaTime);
             }
-            ++pEffect;
-            pfDirection += 2;
         }
     }
     m_fAngle += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk24 * a_fDeltaTime;
