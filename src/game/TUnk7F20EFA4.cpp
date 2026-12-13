@@ -310,25 +310,28 @@ TINT TUnk7F20EFA4::Unk7F20FE48(TFLOAT a_fDeltaTime)
 
 TBOOL TUnk7F20EFA4::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
+    // A const local: its constant's high half is formed once at the top
+    // and each case loads the value (a literal is formed in each case).
+    const TFLOAT fDelay = 0.5f;
     if (a_pEvent->m_eEventType == 0 || a_pEvent->m_eEventType == 2) {
         switch (a_iCommand) {
         case 0x10:
             m_iUnk14 |= 1;
-            a_pEvent->StartRepeat(0.5f, 0.1f);
+            a_pEvent->StartRepeat(fDelay, 0.1f);
             ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
             return TTRUE;
         case 0x11:
             m_iUnk14 |= 2;
-            a_pEvent->StartRepeat(0.5f, 0.1f);
+            a_pEvent->StartRepeat(fDelay, 0.1f);
             ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
             return TTRUE;
         case 0x12:
             m_iUnk14 |= 4;
-            a_pEvent->StartRepeat(0.5f, 0.1f);
+            a_pEvent->StartRepeat(fDelay, 0.1f);
             return TTRUE;
         case 0x13:
             m_iUnk14 |= 8;
-            a_pEvent->StartRepeat(0.5f, 0.1f);
+            a_pEvent->StartRepeat(fDelay, 0.1f);
             return TTRUE;
         case 1:
             m_iUnk14 |= 0x10;
