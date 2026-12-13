@@ -430,7 +430,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from the platform units (APropPlatform)
 
 <!-- archive: L2082-L2082 -->
-- **Small object in `.sdata2` reached with `lis`/`addi`:** a call that passes an 8-byte table with absolute addressing although the table sits in `.sdata2` means the table was declared without a size (`extern const T a[];`) where it is used and defined later in the unit. A sized declaration gives `li rN, a@sda21`. Define such tables after the unit's first global function so the `_GLOBAL_.I/.D` names stay the same.
+- **Small object in `.sdata2` (or `.sdata`) reached with `lis`/`addi`:** a call that passes an 8-byte table with absolute addressing although the table sits in `.sdata2` or `.sdata` (TGUIWidget's place-mode names) means the table was declared without a size (`extern const T a[];`) where it is used and defined later in the unit. A sized declaration gives `li rN, a@sda21`. Define such tables after the unit's first global function so the `_GLOBAL_.I/.D` names stay the same.
 
 ## Struct copies into locals, and loop counters
 

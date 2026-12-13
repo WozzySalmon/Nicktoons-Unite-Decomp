@@ -1524,7 +1524,10 @@ TGUIWidget::NeighbourDirection TGUIWidget::GetDirectionEnum(const TPString8 &a_r
 //-----------------------------------------------------------------------------
 
 static const TCHAR *const s_apszSizeModeNames[3] = {"fixed", "preferred", "free"};
-static const TCHAR *const s_apszPlaceModeNames[2] = {"fixed", "managed"};
+// Declared without a size first: the original reaches this .sdata table with
+// lis/addi, not through r13.
+extern const TCHAR *const s_apszPlaceModeNames[];
+const TCHAR *const s_apszPlaceModeNames[2] = {"fixed", "managed"};
 
 void TGUIWidget::InitialiseClass()
 {
@@ -1539,65 +1542,75 @@ void TGUIWidget::InitialiseClass()
 
     strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Design");
 
-    TGUIPropertySpecSimple *pSpec0 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "name"),
+    TGUIPropertySpec *pSpec0 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "name"),
                                                (t_Setter)&TGUIWidget::Set_name_property,
                                                (t_Getter)&TGUIWidget::Get_name_property, PPropertyValue::TYPE_TPSTRING8,
                                                strCategory, TFALSE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec0);
+    ms_oPropertySet->Push(pSpec0);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec0);
 
     strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Layout");
 
-    TGUIPropertySpecSimple *pSpec1 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "sizemode_horiz"),
+    TGUIPropertySpec *pSpec1 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "sizemode_horiz"),
                                                (t_Setter)&TGUIWidget::Set_sizemode_horiz_property,
                                                (t_Getter)&TGUIWidget::Get_sizemode_horiz_property,
                                                PPropertyValue::TYPE_INT, strCategory, TTRUE, &ms_oClass, iSortHint++,
                                                3, s_apszSizeModeNames);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec1);
-    TGUIPropertySpecSimple *pSpec2 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "sizemode_vert"),
+    ms_oPropertySet->Push(pSpec1);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec1);
+    TGUIPropertySpec *pSpec2 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "sizemode_vert"),
                                                (t_Setter)&TGUIWidget::Set_sizemode_vert_property,
                                                (t_Getter)&TGUIWidget::Get_sizemode_vert_property,
                                                PPropertyValue::TYPE_INT, strCategory, TTRUE, &ms_oClass, iSortHint++,
                                                3, s_apszSizeModeNames);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec2);
-    TGUIPropertySpecSimple *pSpec3 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "placemode"),
+    ms_oPropertySet->Push(pSpec2);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec2);
+    TGUIPropertySpec *pSpec3 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "placemode"),
                                                (t_Setter)&TGUIWidget::Set_placemode_property,
                                                (t_Getter)&TGUIWidget::Get_placemode_property, PPropertyValue::TYPE_INT,
                                                strCategory, TTRUE, &ms_oClass, iSortHint++, 2, s_apszPlaceModeNames);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec3);
-    TGUIPropertySpecSimple *pSpec4 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "xpos"),
+    ms_oPropertySet->Push(pSpec3);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec3);
+    TGUIPropertySpec *pSpec4 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "xpos"),
                                                (t_Setter)&TGUIWidget::Set_xpos_property,
                                                (t_Getter)&TGUIWidget::Get_xpos_property, PPropertyValue::TYPE_INT,
                                                strCategory, TFALSE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec4);
-    TGUIPropertySpecSimple *pSpec5 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "ypos"),
+    ms_oPropertySet->Push(pSpec4);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec4);
+    TGUIPropertySpec *pSpec5 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "ypos"),
                                                (t_Setter)&TGUIWidget::Set_ypos_property,
                                                (t_Getter)&TGUIWidget::Get_ypos_property, PPropertyValue::TYPE_INT,
                                                strCategory, TFALSE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec5);
-    TGUIPropertySpecSimple *pSpec6 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "width"),
+    ms_oPropertySet->Push(pSpec5);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec5);
+    TGUIPropertySpec *pSpec6 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "width"),
                                                (t_Setter)&TGUIWidget::Set_width_property,
                                                (t_Getter)&TGUIWidget::Get_width_property, PPropertyValue::TYPE_INT,
                                                strCategory, TFALSE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec6);
-    TGUIPropertySpecSimple *pSpec7 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "height"),
+    ms_oPropertySet->Push(pSpec6);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec6);
+    TGUIPropertySpec *pSpec7 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "height"),
                                                (t_Setter)&TGUIWidget::Set_height_property,
                                                (t_Getter)&TGUIWidget::Get_height_property, PPropertyValue::TYPE_INT,
                                                strCategory, TFALSE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec7);
+    ms_oPropertySet->Push(pSpec7);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec7);
 
     strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Appearance");
 
-    TGUIPropertySpecSimple *pSpec8 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "animsync"),
+    TGUIPropertySpec *pSpec8 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "animsync"),
                                                (t_Setter)&TGUIWidget::Set_animsync_property,
                                                (t_Getter)&TGUIWidget::Get_animsync_property,
                                                PPropertyValue::TYPE_FLOAT, strCategory, TFALSE, &ms_oClass,
                                                iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec8);
-    TGUIPropertySpecSimple *pSpec9 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "alpha"),
+    ms_oPropertySet->Push(pSpec8);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec8);
+    TGUIPropertySpec *pSpec9 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "alpha"),
                                                (t_Setter)&TGUIWidget::Set_alpha_property,
                                                (t_Getter)&TGUIWidget::Get_alpha_property, PPropertyValue::TYPE_FLOAT,
                                                strCategory, TFALSE, &ms_oClass, iSortHint++);
-    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec9);
+    ms_oPropertySet->Push(pSpec9);
+    static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec9);
 
     strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "State");
 
