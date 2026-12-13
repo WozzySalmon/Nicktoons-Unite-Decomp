@@ -58,6 +58,13 @@ public:
         return (a_fUpper - a_fLower) * GetFloat();
     }
 
+    // a_fMax times a random float in [0, 1): the argument is read before the
+    // random number (AProjectileDoodleBob's Unk7F17CCCC).
+    TFLOAT GetFloatMax(TFLOAT a_fMax)
+    {
+        return a_fMax * GetFloat();
+    }
+
     void Isaac();
     void RandInit();
 

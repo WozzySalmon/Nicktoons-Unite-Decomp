@@ -264,13 +264,11 @@ void AProjectileDoodleBob::Unk7F17CCCC(TVector4 &a_rVelocity, TFLOAT a_fUnk1, TF
     TFLOAT fAngle = a_fUnk1;
     fAngle += ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-0.1f, 0.1f);
     TMath::Clip(fAngle, 0.0f, fAngle);
-    TFLOAT fX = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
-    TFLOAT fY = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
-    TFLOAT fZ = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
+    TFLOAT fX = ARandom::GetSingleton()->m_oRandom.GetFloatMax(fAngle) * a_fDeltaTime;
+    TFLOAT fY = ARandom::GetSingleton()->m_oRandom.GetFloatMax(fAngle) * a_fDeltaTime;
+    TFLOAT fZ = ARandom::GetSingleton()->m_oRandom.GetFloatMax(fAngle) * a_fDeltaTime;
     TVector4 v(fX, fY, fZ, 1.0f);
-    a_rVelocity.x += v.x;
-    a_rVelocity.y += v.y;
-    a_rVelocity.z += v.z;
+    a_rVelocity += v;
 }
 
 void AProjectileDoodleBob::Unk7F17CF94(TVector4 &a_rVelocity, TFLOAT a_fAcceleration, TFLOAT a_fDeltaTime)
@@ -335,19 +333,18 @@ TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
 
 ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity *> *a_pVector)
 {
-    TVector4 vTo = TVector4::VEC_ZERO;
-    TVector4 vDirection;
-    vDirection = m_vUnk20;
-    vDirection.NormaliseXZ();
     TFLOAT fBestAngle = 3.402823466e38f;
     ANTWorldEntity *pBest = TNULL;
+    TVector4 vTo = TVector4::VEC_ZERO;
+    TVector4 vDirection = m_vUnk20;
+    vDirection.NormaliseXZ();
     for (T2DynamicVector<ANTWorldEntity *>::Iterator it = a_pVector->Begin(); it != a_pVector->End(); ++it) {
         const TVector4 &rcPos = m_vUnk10;
         TVector4 vDiff = it.Value()->m_vTranslation - rcPos;
         vTo = vDiff;
         vTo.NormaliseXZ();
         TFLOAT fAngle = vDirection.GetAngleBetweenVector(vTo);
-        if (fAngle < fBestAngle)
+        if (!(fAngle >= fBestAngle))
             pBest = it.Value();
         fBestAngle = fAngle;
     }
