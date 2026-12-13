@@ -289,28 +289,19 @@ void APropSeesaw::Unk7F084654()
 
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        TString8 strName("nodea", TNULL);
-        m_iUnk194 = oModel->Unk7F05C16C(strName);
+        m_iUnk194 = oModel->Unk7F05C16C(TString8("nodea", TNULL));
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        TString8 strName("nodeb", TNULL);
-        m_iUnk198 = oModel->Unk7F05C16C(strName);
+        m_iUnk198 = oModel->Unk7F05C16C(TString8("nodeb", TNULL));
     }
 
     if (m_iUnk194 >= 0 && m_iUnk198 >= 0) {
-        {
-            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-            TMatrix44 oMatrix;
-            oModel->Unk7F05C25C(m_iUnk194, oMatrix);
-            m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
-        }
-        {
-            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-            TMatrix44 oMatrix;
-            oModel->Unk7F05C25C(m_iUnk198, oMatrix);
-            m_pUnk190->m_vPosition = oMatrix.GetTranslation();
-        }
+        TMatrix44 oMatrix;
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk194, oMatrix);
+        m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk198, oMatrix);
+        m_pUnk190->m_vPosition = oMatrix.GetTranslation();
         AAINodeHash::GetSingleton()->Hash(m_pUnk18C);
         AAINodeHash::GetSingleton()->Hash(m_pUnk190);
 
@@ -333,8 +324,8 @@ void APropSeesaw::Unk7F084654()
         }
         m_pUnk190->m_uiFlags |= 0x10;
         m_pUnk18C->m_uiFlags |= 0x10;
-        m_pUnk190->m_uiFlags &= ~0x8;
-        m_pUnk18C->m_uiFlags &= ~0x8;
+        m_pUnk190->ClearFlag(0x8);
+        m_pUnk18C->ClearFlag(0x8);
     }
     AWorldPropAnimated::Unk7F084654();
 }
