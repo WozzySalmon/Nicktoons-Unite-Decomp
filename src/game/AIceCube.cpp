@@ -169,10 +169,12 @@ void AIceCube::Unk7F1FC928()
 
 void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk230 == -1)
+    if (!IsInUse())
         return;
 
     switch (m_iUnk230) {
+    case -1:
+        break;
     case 0: {
         TUnk7F1E4F50 *pUnk = &m_oUnk100;
         pUnk->Unk7F1E504C(a_fDeltaTime);
@@ -187,9 +189,9 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
         break;
     }
     case 1: {
-        TUnk7F1E4F50 *pUnk = &m_oUnk100;
         m_fUnk234 -= a_fDeltaTime;
         if (!(m_fUnk234 > 0.0f)) {
+            TUnk7F1E4F50 *pUnk = &m_oUnk100;
             pUnk->m_fStart = 1.0f;
             pUnk->Unk7F1E5010();
             pUnk->Unk7F1E4F90(0.1f, 1.0f);
@@ -206,31 +208,26 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
         pUnk100->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fGrow = pUnk100->m_fUnk38;
         TMath::Clip(fGrow, 0.001f, 1.0f);
-        // The original keeps this scaled temporary although the colour below
-        // is rebuilt from m_vUnk220 with only y scaled.
+        // The original computes this scaled colour and never reads it.
         TVector4 oScaled = m_vUnk220 * fGrow;
-        TVector4 oColour = m_vUnk220;
-        oColour.y *= fGrow;
-        oColour.w = 1.0f;
+        TVector4 oColour(m_vUnk220.x, m_vUnk220.y, m_vUnk220.z * fGrow, 1.0f);
         m_oUnkD0.m_vUnk10 = oColour;
-        Unk7F082B04(oColour);
-
-        oColour = m_vUnk240;
-        oColour.y *= fGrow;
-        oColour.w = 1.0f;
+        oColour.Set(m_vUnk240.x, m_vUnk240.y * fGrow, m_vUnk240.z, 1.0f);
         Unk7F082B04(oColour);
 
         pUnk188->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fFade = pUnk188->m_fUnk38;
         TMath::Clip(fFade, 0.001f, 1.0f);
         m_pUnk238->SetUnk20(m_vUnk220 * fFade);
-        if (fFade > 0.7f) {
-            m_oUnk144.Unk7F1E504C(a_fDeltaTime);
-            m_oUnkD0.m_fUnk28 = m_oUnk144.m_fUnk38;
+        if (!(fGrow >= 0.7f)) {
+            TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
+            pUnk144->Unk7F1E504C(a_fDeltaTime);
+            m_oUnkD0.m_fUnk28 = pUnk144->m_fUnk38;
         }
-        if (fGrow > 0.3f) {
-            m_oUnk1CC.Unk7F1E504C(a_fDeltaTime);
-            TFLOAT fAlpha = m_oUnk1CC.m_fUnk38;
+        if (!(fGrow >= 0.3f)) {
+            TUnk7F1E4F50 *pUnk1CC = &m_oUnk1CC;
+            pUnk1CC->Unk7F1E504C(a_fDeltaTime);
+            TFLOAT fAlpha = pUnk1CC->m_fUnk38;
             m_pUnk238->Unk7F05C5A0(fAlpha);
             if (m_pUnk210)
                 Unk7F1FCF00();

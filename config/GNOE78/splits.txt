@@ -3931,7 +3931,7 @@ game/AIceCube.cpp:
 	.dtors      start:0x7F3158B0 end:0x7F3158B4
 	.rodata     start:0x800A1EB8 end:0x800A2278
 	.bss        start:0x8012D43C end:0x8012D46C
-	.sdata      start:0x80195D98 end:0x80195D9C
+	.sdata      start:0x80195D98 end:0x80195D9C align:4
 
 game/Unk7F1FD52C.cpp:
 	.vmtext     start:0x7F1FD52C end:0x7F1FD720
