@@ -24,8 +24,14 @@ TUnk7F1E20F8 g_oUnk8012CEF4(8.0f, 2.0f, 2.0f, 30.0f);
 TFLOAT g_fUnk80195D28 __asm__("lbl_80195D28") = 0.0f;
 TFLOAT g_fUnk80195D2C __asm__("lbl_80195D2C") = 0.0f;
 
-// Two random offsets in [-1, 1) for the drawing of the text.
-void Unk7F1D5004(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
+// Two random offsets in [-1, 1) for the drawing of the text. Inline: only
+// the drawing callback's address is taken, so GCC writes it out at the end
+// of the unit, after the vtable (its constants follow the vtable too).
+inline void Unk7F1D5004(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
+{
+    *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
+    *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
+}
 
 class TUnk7F1D4F50 : public TUnk7F2AE940 {
 public:
@@ -288,9 +294,3 @@ TINT TUnk7F1D41B4::Unk13()
 }
 
 // The original's static initialiser also makes the wobble (g_oUnk8012CEF4).
-
-void Unk7F1D5004(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
-{
-    *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
-    *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
-}
