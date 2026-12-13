@@ -171,11 +171,21 @@ AJellyFishHarvester::~AJellyFishHarvester()
 {
     Unk7F0E33C0(0);
     delete m_pBottom;
-    m_vec480.Clear();
-    if (m_vec480.m_pAllocator != TNULL)
-        m_vec480.Reallocate(0, 4);
-    else
-        m_vec480.m_poElements = TNULL;
+    if (m_pModel550) {
+        AModelInstance *pModel = m_pModel550;
+        m_pModel550 = TNULL;
+        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+    }
+    if (m_pModel554) {
+        AModelInstance *pModel = m_pModel554;
+        m_pModel554 = TNULL;
+        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+    }
+    if (m_pModel558) {
+        AModelInstance *pModel = m_pModel558;
+        m_pModel558 = TNULL;
+        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+    }
 }
 
 void AJellyFishHarvester::Unk7F0E33C0(TINT a_iUnk)
