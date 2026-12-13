@@ -527,6 +527,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:682` (L2530-L2533) — Stand-in constants
 - `inlines_calls_args.md:689` (L2542-L2546) — A sum passed straight to a `const &` parameter
 - `inlines_calls_args.md:696` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
+- `inlines_calls_args.md:703` — An inline getter keeps a load after earlier stores
+- `inlines_calls_args.md:708` — Initialiser list vs body for plain members (store order before a `TRef` member)
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

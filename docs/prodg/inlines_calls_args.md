@@ -697,3 +697,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   through, for an original that jumps forward on `bgt` to a call placed after
   the other path.
 
+
+## Findings from AIceCube
+
+- **An inline getter keeps a load after earlier stores:** when the original
+  stores a local vector and only then loads the object for the call
+  (`stfs` x4, then `lwz r3,0x2c(r24)`), but your build loads `m_pUnk2C` first,
+  call through the getter (`m_oUnkD0.GetModel()->Unk7F05D2F0(oVec)`). The
+  direct member read is moved above the stores; the getter's read is not.
+- **Initialiser list vs body for plain members:** the original's stores follow
+  declaration order when the members are in the initialiser list, ahead of a
+  later `TRef` member's null store. Put them in the body and the `TRef` null
+  store comes first instead (AIceCube's constructor: `m_pUnk210(TNULL),
+  m_vUnk220(1,1,1,1), m_iUnk230(-1), m_fUnk234(0.0f)`).
