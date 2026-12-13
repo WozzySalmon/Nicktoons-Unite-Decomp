@@ -1,0 +1,590 @@
+# ProDG notes: Loops, branches, switches, and instruction scheduling
+
+Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). See [`INDEX.md`](INDEX.md) for the full topic/rule map.
+
+## Codegen, scheduling, and matching idioms
+
+<!-- archive: L377-L383 -->
+- **`const` on an extern float moves its load:** the scheduler places a load
+  of an `extern const TFLOAT` differently from the same load of a non-const
+  `extern TFLOAT`. In AShieldVlad::Unk7F1ECAC4 the non-const declaration
+  hoisted the `lfs` above an unrelated store; `const` put it after the store,
+  as in the original. When an sdata2 float load is one slot off, try the
+  other qualifier.
+
+<!-- archive: L401-L404 -->
+- **Duplicate branch bodies are merged:** `if (s == -1) X; else if (s == -2)
+  Y; else if (s == -3) X;` compiles to one copy of X that the `-1` test
+  jumps into (cross-jumping), keeping the tests in source order. A `switch`
+  with the same cases builds a compare tree instead.
+
+<!-- archive: L418-L421 -->
+- **Store scheduling:** ProDG's scheduler reorders independent stores, so source
+  order doesn't always match emitted order (try permuting adjacent stores). A
+  store overwritten later in the function is scheduled first — preserve
+  "redundant" stores seen in the original.
+
+<!-- archive: L429-L431 -->
+- **A loop index in its own variable:** `for (TINT i = 0; ...)` per loop, not
+  one `TINT i` shared by all loops, gives the original's register numbers for
+  the index and the byte-offset induction variable (`r28`/`r29`).
+
+<!-- archive: L432-L434 -->
+- **`switch` over `if`/`else if` on small constants:** `cmpwi; beq; cmpwi; beq;
+  b` is a `switch` (also when the cases leave a variable unassigned); `if`
+  chains lay the blocks out differently (`TUnk7F213EE8::Unk7F214DA4`).
+
+<!-- archive: L442-L447 -->
+- **Cross-jumping (tail merging):** Identical exits are merged *after*
+  scheduling, which schedules differently from a single shared exit. If the
+  original jumps into the middle of a `delete p; return 0;` tail with odd
+  instruction scheduling before the branch, write separate `if (...) { ...;
+  delete p; return 0; }` exits rather than combining conditions. (`m2c` cannot
+  show this.)
+
+<!-- archive: L448-L454 -->
+- **Cases that share one call in a block order fallthrough can't give:**
+  when the original has a single call site reached from a case placed
+  *before* another case (a `b` over it into the shared block) and from a
+  case that jumps into the middle of that block, write labels (`goto check;`
+  / `goto change;`). Three copies of the same `if (f()) g(a, 0); return;` tail
+  are not cross-jumped into one (85 instructions against 69); the labels
+  match exactly (AWalkerSchedule `Unk7F1C0358`).
+
+<!-- archive: L465-L469 -->
+- **Order of independent statements:** When several outputs read the same
+  inputs (matrix rotations, swaps), the order of the assignments decides the
+  register allocation even though the scheduler interleaves them. Try
+  alternating the statements of the two outputs (`m21 =`, `m31 =`, `m22 =`,
+  `m32 =` ...) and loading swap pairs together (`f12 = m_f12; f21 = m_f21;`).
+
+<!-- archive: L484-L488 -->
+- **Switch trees and explicit cases:** cases that only `return` the default's
+  value still count in GCC's balanced compare tree. A run of adjacent ones
+  (`case A: case B: ... return TFALSE;`) becomes one range node that counts
+  twice, which moves the split point; at a leaf whose lower bound is already
+  known it is tested with a single `cmpwi` (PPropertyWriter::PutToken).
+
+<!-- archive: L489-L494 -->
+- **Case labels on `default:` are dropped:** `case 2: case 400: default:`
+  compiles as if the cases were not there. When the original tests values
+  whose branch lands in the default's code anyway (`cmpwi r29, -0x7d0;
+  b .L_default`), those cases had their own body, identical to the
+  default's; cross-jumping merges the two bodies afterwards, but the compares
+  stay (the message box's `SetText` in game/TUnk7F215A70.cpp).
+
+<!-- archive: L515-L522 -->
+- **Float tests in `&&`/`||` chains:** a test that branches *to the body*
+  uses its own sense (`a < b` gives `blt`, `a >= b` gives `cror un, eq, gt;
+  bso`), but a test that branches *past the body* is the naive opposite
+  (`a < b` gives `bge`, `a >= b` gives `cror so, eq, gt; bns`). To get `blt`
+  (or `cror un, eq, gt; bso`) to the skip label, write the negation:
+  `if (!(fHit < -eps || fHit >= fMax)) { ... } else ...` (TMath's
+  `SweptSphereVsTriangle`). The block order of nested `if`/`else` follows
+  the source.
+
+<!-- archive: L537-L540 -->
+- **Comparison operand order & `?:` vs `if`:** `a > b` and `b < a` produce
+  opposite `cmpw` operand orders. When a branch loads or calls something, an
+  early `if (...) return ...;` can compile differently from `?:`, and vice versa
+  (`return cond ? x : TFALSE;` vs `if` changes register allocation).
+
+<!-- archive: L547-L550 -->
+- **Two-case `switch` vs a balanced tree:** `switch (x) { case 0: ...; case 1:
+  ...; }` compiles to `mr.; beq; cmpwi 1; beq`. The original's
+  `cmpwi 1; beq; bgt; cmpwi 0; bne` came from a third, empty case
+  (`case TSEEK_END: break;`, `toshi/TNativeFile_GC.cpp`).
+
+<!-- archive: L551-L556 -->
+- **Two answers with the same code:** `if (x == 0 || x == 1)` gives a range
+  test (`cmplwi 1; bgt`) and `case 0: case 1:` a two-sided one (`cmpwi 1;
+  bgt; cmpwi 0; blt`). The original's `cmpwi 0; beq A; cmpwi 1; bne end`
+  with one body came from two cases each with its own copy of the body:
+  cross-jumping merges them (`TUnk7F0147DC::OnUpdate`, as in
+  `TUnk7F00BD3C::OnUpdate`).
+
+<!-- archive: L588-L591 -->
+- **`const` file-scope globals hoist out of loops:** a global made `const` (it
+  can still have a dynamic initialiser) has its loads hoisted into the loop
+  preheader (`lwz r26, lbl_..` before the loop); a non-const one is reloaded
+  each iteration.
+
+<!-- archive: L598-L604 -->
+- **`switch` shape follows the case set and the source order:** the compare
+  tree is balanced over the case values, so a trailing `case 4:` that only
+  falls into `default` changes the tree (`Unk7F1D2688`: values 0..3 plus 4
+  compile to `cmpwi 2; beq; bgt; cmpwi 0; cmpwi 1`, not a tree rooted at 1).
+  The case bodies are emitted in source order, so reorder them to match the
+  original's address order (`TUnk7F1D08E0::Tick`: 0, 2, 5, 3, 1, then `case 4:
+  break;`).
+
+<!-- archive: L605-L611 -->
+- **Range tests that keep their constants are a `switch`.** A switch over
+  case ranges emits `cmpwi hi; bgt default; cmpwi lo; blt default` and
+  `cmpwi lo; bge` with the source constants. An `if` with `a <= hi && a >= lo`
+  folds into `addi; cmplwi`, and `a < lo` becomes `cmpwi lo-1; bgt`. When
+  one case body sits right after its own range test, with more of the
+  compare tree after it, that case is the first in the source
+  (APropBreakable `Unk7F084650`: cases 0x88-0x8A, 0x1A-0x1C, 0x6A-0x6C).
+
+<!-- archive: L615-L617 -->
+- **Loops:** `for (j = a; j <= a + 1 && j < n; j++)` gets the original's
+  rotated loop (test before the loop, constants hoisted into callee-saved
+  registers); a `do { } while` with the same test does not.
+
+<!-- archive: L756-L771 -->
+- **Loop-invariant motion is a size test; `tools/loopdump.sh` shows it.**
+  When a constant is computed once before a loop here and at each use in
+  the original (or the other way round), run `tools/loopdump.sh SRC FUNC`:
+  it compiles with `-dL` and prints each loop's "real insns" and, for each
+  invariant, "moved" or "not desirable". GCC 2.95's `loop.c` moves an
+  invariant only if `threshold * savings * lifetime >= insns in the loop`,
+  where `threshold` is about 70-74 for a loop with calls (measured below)
+  and `lifetime` is 1 for a string address's high half used once. At -O2
+  the loop pass runs twice (`-frerun-loop-opt`), and the second pass
+  decides again with the smaller loop CSE leaves: `TFile::SimplifyPath`'s
+  `"./"` is "not desirable" at 75 insns in pass 1 and moved at 70 in pass
+  2, while the original leaves it in the loop (with `-fno-rerun-loop-opt`
+  the function matches, but per-file flags are not allowed). So the
+  original's loop is a few RTL insns bigger at that point; the
+  OpenBarnyard/OpenJPOG body, repeated `Length()` calls and separate loop
+  variables all still give 70.
+
+<!-- archive: L772-L792 -->
+- **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`
+  shows it.** When the first instructions of a loop body (argument moves,
+  a `li rN,0`, an `fmr`) sit in the loop's test block here but at the top
+  of the body in the original, the first scheduling pass moved them
+  between blocks ("interblock" motion). If `fncmp ... -- -fno-sched-interblock`
+  matches, that is the cause (diagnosis only: per-file flags are not
+  allowed). The game was compiled with interblock scheduling on: with it
+  off, 111 functions that match now stop matching. GCC 2.95's
+  `haifa-sched.c` makes an inner loop a "region" (blocks it may move
+  instructions between) only if it has at most 10 blocks and at most 100
+  insns, and that count includes notes: deleted insns and the block notes
+  of inlined functions. So the original's loop was bigger at that point,
+  typically from deeper inline nesting in a header. Proof:
+  `T2RedBlackTree<T2Pair<TPString8, ...>>::DeleteNodes` matches once eight
+  extra trivial inline levels are wrapped around `TPString8`'s reference
+  count decrement (region about 83 -> over 100), though no natural header
+  change found so far adds that much. `tools/scheddump.sh SRC FUNC` prints
+  each region's blocks and estimated size, the block probabilities
+  (speculative motion needs 40 or more) and the motion count. The whole
+  function gets no interblock motion if a block is unreachable at that
+  point, or if it has a jump table or other label reference.
+
+## Naming discipline and C library (`newlib`)
+
+<!-- archive: L933-L936 -->
+- **State range tests:** "state in 0-2 or 15-16" written as `a >= 0 && (a <= 2 ||
+  (a <= 0x10 && a >= 0xF))` is merged into an unsigned range compare; a
+  `switch (state) { case 0: case 1: case 2: case 15: case 16: return 1; }` gives
+  the original's separate compares.
+
+<!-- archive: L983-L986 -->
+- **Tails that share a store:** when three branches end in `m_a = 0` and
+  (two of them) `m_a = 0; m_b = 0`, and the original shares one `stw m_a`
+  among all three while emitting `m_b`'s store first, write the two-store
+  tails as `m_a = 0; m_b = 0;` (APlayerEntity slot 11's lever reset).
+
+<!-- archive: L1000-L1000 -->
+- **A pointer loop that ends with a signed `cmpw ptr, end` was written as a counted loop** (`for (i = 0; i <= 4; i++) ... table[i]`): GCC replaces the counter with the pointer and keeps the signed compare, while a loop written over the pointer compares with `cmplw` (Nicktoons Unite! `Unk7F0626F4`, the collision group names).
+
+<!-- archive: L1003-L1003 -->
+- **Indexed loops over two parallel arrays** (`for (i = 0; i < 2; i++) a[i]...b[i]`) come out as two pointer inductions with a signed `cmpw`; if the original has `li rN, lbl_...@sda21` pairs and `cmpw ptr, end; ble`, write the plain counted loop over a `static const TFLOAT s_af[2]`.
+
+## A float constant used several times in a constructor
+
+<!-- archive: L1031-L1031 -->
+- **`if (f(x) == -2) { while (f(x) == -2) ... }`:** the original's shape for a wait loop that starts with a test and then `b .L_test` into the loop; a plain `while` has no first test.
+
+<!-- archive: L1046-L1046 -->
+- **`x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop** (the original has `li rN,1; slw r0,rN,k; and.`): not reproduced yet (`TUnk7F1E28BC::Unk7F1E2B98`).
+
+## Findings from the walk-bar and TGUIElement units
+
+<!-- archive: L1049-L1049 -->
+- A `switch` over an enum with a case that does nothing keeps its compare tree: `case ElementType_Undefined: break;` in `TGUIElement::Assign` is what makes the original's `beq`, `ble`, `cmpwi 2` (without the case GCC tests `1` and `2` directly).
+
+<!-- archive: L1050-L1050 -->
+- `if (p) { ...; return x; } Error(...); return y;` puts the error block first in the output (the branch skips it); `if (!p) { Error(...); return y; } ...` puts it last. Pick the source order that gives the original's layout. `if (!p) { A } else { B }` likewise emits A first.
+
+<!-- archive: L1053-L1053 -->
+- The list scheduler emits equally ready stores in a rotated order: the last two stores of a constructor come first, so write them earlier in the source. A float store whose value comes later in the chain (an `fsubs`) and one from an earlier load swap when written in the other order.
+
+## Findings from the camera controller unit (Unk7F06FAC0)
+
+<!-- archive: L1081-L1081 -->
+- A switch tree with the original's `cmpwi 4; beq; blt` shape (the case below 4 reached without its own compare) came out only after adding an empty `case 5: break;`: the extra node makes 4 the pivot of the upper half. The jump to the end is merged, so the case costs no code. Why: GCC 2.95 splits a switch's cases by count (the middle case becomes the pivot) unless every case value is printable ASCII (-1..127 with no control character), in which case it weighs them with a character cost table. Small state numbers such as 2, 3, 6, 7 are control characters, so the count rule applies and one extra case moves the pivot (Nicktoons Unite `AGoddardSaveState::OnUpdate`: an empty `case 1:` turns pivot 3 into the original's pivot 2).
+
+<!-- archive: L1082-L1082 -->
+- **The character cost table only applies to integer switch indexes.** A switch over an enum type always splits its cases by count, even when every case value is printable ASCII. So when an int switch over values such as -1, 8, 9 picks the wrong pivot, try switching over an enum. In Nicktoons Unite, `ADoomsdayTrooperBehaviour::Unk7F0D20E8` returns `TUnkAttackId`, and slot 14's switch over it gets the original's pivot 8; switched as an int, the pivot is 9.
+
+<!-- archive: L1087-L1088 -->
+- `if (a) {A} else {B}` puts B first in the object when the test is written the other way round; when the original's else-branch directly follows the loop, write the condition as the negation (`if (uiArea >= uiAreas) {B} else {A}`).
+
+## Idioms found in the Unk7F21863C pieces
+
+<!-- archive: L1090-L1090 -->
+- A loop `for (i = 0; i < 4; i++) v[i].Rotate(a)` is strength-reduced to a pointer that is compared with the end pointer using a signed `cmpw ... ble` (Unk7F21B410's corners); a pointer loop written with `<=` gives `cmplw`.
+
+<!-- archive: L1095-L1095 -->
+- Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or in a block after the success path); it was not reproduced by early return, an extra result variable or an else branch (TUnk7F21D4E8's `Unk7F21D3C0` and `Unk7F21D4E8`).
+
+## Switch on an unsigned value, struct copy forms, and statement-order hill climbs (particle units)
+
+<!-- archive: L1099-L1099 -->
+- `switch (a_uiMode)` with a `TUINT` selector and a `case 0` makes the tree `cmpwi 1; beq; cmplwi 1; blt; cmpwi 2; beq ...`; a `TINT` selector gives `cmpwi 1; beq; bgt; ...`. When the original has `cmplwi rN, 1; blt`, the selector is unsigned.
+
+<!-- archive: L1101-L1101 -->
+- `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` with the operands swapped against the original in the page arrays). The ternary form `a <= b ? a : b` in a private array class gives the original's registers (`TParticleBlockArray`, `TUnkBlockArray`).
+
+## Findings from AEnemy
+
+<!-- archive: L1203-L1205 -->
+- `switch (x) { case 4: case 5: case 6: ...; case 7: case 8: case 9: ... }`
+  gives `cmpwi 4; blt; cmpwi 6; bgt; ...`. The `if (x >= 4)` form gives
+  `cmpwi 3; ble`.
+
+## Findings from AEnemyBehaviour
+
+<!-- archive: L1252-L1262 -->
+- **Write a counted loop over a member array as `for (i = 0; i < n; i++) a[i].F();`:**
+  GCC strength-reduces it to the pointer and count-down form the
+  disassembly shows (`addi rP,rP,size; subic. rN,rN,1; bne`), but a
+  hand-written pointer `do { if (p->G() == 0) p->F(); p++; } while (--i)`
+  lets the scheduler hoist the call's `mr r3,rP` above the `bne` (two lines
+  off). (ADPL1RatCatchingState's three rat loops.)
+  The same holds with no array: a `subic. rN,rN,1; bne` loop around a call
+  that counts 1024 times is `for (i = 0; i < 1024; i++)`. A hand-written
+  `for (i = 1024; i != 0; i--)` gives the same loop but gives the counter
+  its register before the body's constants (`li r30,0x400` before
+  `li r29,0`, not after). (AAINodeHash::AddFreeRefs.)
+
+<!-- archive: L1297-L1302 -->
+- **A search loop whose found block sits inside the loop** (the earlier
+  `if (empty) found = true;` and every other match jump into it):
+  APropTrigger's class check is `if (!match1) { if (!IsA) continue; if
+  (!match2) continue; } bFound = TTRUE; break;`. Writing each match as
+  `if (match) { bFound = TTRUE; break; }` lays the loop out differently
+  (the found block moves before the loop or after it).
+
+<!-- archive: L1319-L1324 -->
+- **A merged duplicate tail keeps its argument move.** `if (a || b) {F();
+  return 1;} else if (c) {G(); return 0;} else {F(); return 1;}` puts `G`
+  first, `F` once at the end, and keeps `mr r3,r31` before both calls:
+  the calls follow labels at reload time, so the `this` copy in r3 isn't
+  reused. `if (!a && !b && c) {G(); return 0;} F(); return 1;` drops the
+  move before `G`.
+
+<!-- archive: L1333-L1335 -->
+- **`if (p) return p->F(); return 0;`** puts the null case first
+  (`bne; li r3,0; b`); `if (p == NULL) return 0; return p->F();` puts it
+  last.
+
+<!-- archive: L1350-L1353 -->
+- **Loop exits:** `if (ok) { ...; return TTRUE; } Mark(); /* next */` puts the
+  success blocks out of line as the original does; `if (!ok) { Mark();
+  continue; }` before the success code moves the failing block instead.
+
+## Findings from ACalamitous
+
+<!-- archive: L1359-L1360 -->
+- **`if (a) X; else if (b) X;`** keeps the `1` of a later `1 << i` in a
+  register (two uses); `if (a || b) X;` folds it into `rotlw`.
+
+<!-- archive: L1365-L1367 -->
+- **A zero test before a `switch`:** `cmpwi 0; beq end` followed by the
+  compare tree of the other values is `if (x == 0) break; switch (x) {...}`;
+  `case 0: break;` puts 0 inside the tree instead (TUnk7F24272C::Unk27).
+
+<!-- archive: L1371-L1378 -->
+- **Which copy cross-jumping keeps:** when whole `case` blocks are
+  identical, GCC keeps the last one in source order and turns the earlier
+  copies into jumps to it. So when a switch's early cases jump forward into
+  another case's block, write every case in full, in the order of the blocks
+  that survive (`TUnk7F24187C::Unk27`: four nested switches, each `case 0`,
+  `case -13: case -6`, `case -5`, `case -2`, `default`). A copy that differs
+  only in the register holding a pointer stays, and jumps into the later block
+  after its first differing store.
+
+<!-- archive: L1379-L1381 -->
+- **Switch case order sets the block layout:** the order the cases are
+  written in is the order of their blocks (Unk7F11688C: 0, 2, 1, 3;
+  Unk7F084810: 0xAA, 0xA2, 0xA1, 0xA3...0xA7, 0xA9, 0xA8).
+
+<!-- archive: L1401-L1404 -->
+- **Loops over a component list that keep the iterator and the end on the
+  stack** (`stw r0,0x54(r1); stw r25,0x50(r1)`) declare the end as its own
+  iterator (`Iterator end = &m_oRoot; ... it != end`), as `FindComponent`
+  does; `it != &m_oRoot` keeps both in registers.
+
+<!-- archive: L1405-L1408 -->
+- **Early `return TFALSE` that branches to a shared `li r3,0` at the end:**
+  the original nests the work under the opposite test and has one
+  `return TFALSE` at the end. Two early returns put `li r3,0` before each
+  branch.
+
+<!-- archive: L1409-L1413 -->
+- **Unresolved:** slot 6's component-flag loops index the `TBitField<32>`
+  at 0x50 of the sequence slot with `1 << i` and no word-index division,
+  but the clear branch still uses `lwzx` with a register known to be 0.
+  Neither `TBitField::Set` (division) nor a raw `m_Values[0]` (no index
+  register) matches.
+
+## Findings from ACrocker, APlankton, APropDoor and the prop units
+
+<!-- archive: L1420-L1423 -->
+- **A reference to a member vector** (`const TVector4 &rcPosition =
+  m_vTranslation;`) lets the scheduler hoist the member's y/z loads above
+  stores to stack locals (APlankton Unk180, Unk7F108260, ACrocker
+  Unk7F082B5C). It also fixed APropSwitchSlamRepeating's distance test.
+
+<!-- archive: L1433-L1434 -->
+- **`for (...) { if (!x) { ...; break; } }`** matches where the same loop
+  with `return` does not.
+
+## Findings from the projectile, pickup and weapon units (second round)
+
+<!-- archive: L1704-L1708 -->
+- **Float tests and their branches:** for a jump past an `if` body,
+  `x > c` gives `ble`, while `!(x <= c)` gives `cror un,eq,lt; bso`
+  (likewise `x < c` gives `bge`, `!(x >= c)` gives `cror un,eq,gt; bso`).
+  Two tests that share one `Unk06(); return;` body with the first branching
+  *into* it are one `if (A || !(B))` (AProjectilePocketPoofer).
+
+## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+
+<!-- archive: L1820-L1825 -->
+- **Float loop tests:** `while (a < b)` gives `bge` (exit) at the top and
+  `blt` at the bottom; `while (!(a >= b))` gives `cror eq,gt` + `bso` at the
+  top and `cror` + `bns` at the bottom. The rotated `while` lets the body
+  reuse the test's load of `b` (one register across the back edge); a
+  `do { } while` after an `if` reloads it. Unk7F1E2370 has `cror` at the top,
+  `blt` at the bottom and the reuse, which none of these forms gives.
+
+<!-- archive: L1851-L1851 -->
+- **An empty case can leave no compare and still shape the tree:** `case 5: break;` at the top of a switch whose cases are 0-5 gets its `cmpwi 5; beq end` removed by jump optimisation (the branch goes where the fall-through goes), but it is still a node when the tree is built. With it, the upper half [3, 4, 5] splits at 4 (`cmpwi 4; beq case4; blt case3`); without it, [3, 4] gives `cmpwi 3; beq; cmpwi 4; beq` (`TUnk7F1CF054::Tick`). When the original uses a `blt`/`bgt` straight to a case, look for such a missing empty case.
+
+<!-- archive: L1852-L1852 -->
+- **A case with its own copy of another case's body is its own tree node:** `case 1: case 2: case 3: X; break;` is one range node (1-3), but `case 1: X; break;` written apart from `case 2: case 3: X; break;` is two nodes, though cross-jumping later leaves one copy of `X`. The node count moves the root of the balanced compare tree, so a root or a `cmpwi 1; beq` the original has and the build lacks can mean a split case (ANTCharEntity slot 25, `fn_7F07AF30`).
+
+<!-- archive: L1859-L1865 -->
+- **Loop bound in a local (`blt N` vs `ble N-1`):** combine rewrites
+  `i < 691` into `i <= 690` (`cmpwi 690; ble`). When the original ends a
+  loop with `cmpwi N; blt` (the full bound and `blt`), the bound was a local
+  variable: `TINT iEnd = 0x2B3; for (i = 0x293; i < iEnd; i++)`. The
+  constant reaches the compare only after combine, so it stays `<`. (Sound
+  manager OnCreate and Reset, whose counter lives on the stack for a
+  `const TINT &` call.)
+
+<!-- archive: L1875-L1884 -->
+- **A loop entered with `b` to a test at its bottom:** GCC 2.95's
+  `expand_end_loop` moves the code from the loop's start up to its first
+  conditional jump to the loop's end label to the bottom, and enters the
+  loop with a `b` to it. So when the original's loop is `b TEST; BODY; INC;
+  TEST: ...; bne BODY`, the source's first exit from the loop is a plain
+  `if (...) break;` and everything before it ends up in TEST. A block such
+  as `{ i = -1; break; }` is not a conditional jump to the end, so the
+  rotation runs on to a later `break` and the layout changes. The voice
+  search `Unk7F03F2BC` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
+  break;` with the found case as `goto found;` past the `i = -1`.
+
+<!-- archive: L1896-L1902 -->
+- **A reference local in a loop keeps a separate pointer induction
+  variable:** in `for (i = 0; i < 4; i++) { Entry &rEntry = m_aEntries[i];
+  if (rEntry.f <= 0) { ...; return i; } }` GCC's loop pass keeps the entry
+  pointer and `i * sizeof(Entry)` as two registers, each stepped by `addi`.
+  Writing `pEntry = &m_aEntries[i];` (or using `m_aEntries[i]` directly)
+  instead computes the pointer with `add rP, rThis, rOffset` in each pass.
+  (`TUnk7F0958F0::Unk7F095A74` in game/AJimmy.cpp.)
+
+## Findings from the platform units (APropPlatform)
+
+<!-- archive: L2075-L2075 -->
+- **Float tests in an `||` of `&&`s:** each half shows its own form: `!(a <= b)` (`cror un,eq,lt`), `a >= b` jumping to the body (`cror un,eq,gt; bso`), `!(a >= b)` and `!(a > b)` (plain `bgt` past the body). Write each comparison in the form its branch shows; `a > b` gives `ble` and `a <= b` gives `cror ...; bns`.
+
+<!-- archive: L2083-L2085 -->
+- **Empty `case` labels in a switch:** a compare tree that sends values to the default code through an explicit range test (`cmpwi 0x12; bge default`) can be a `case 0x12: case 0x13: break;`. The order of the case bodies in the original follows the source order of the cases.
+
+## Findings from AWalkerShield, AWeaponShrinkGun and APhaseSoldierSummon
+
+<!-- archive: L2115-L2117 -->
+- **Reading a singleton per branch:** a `TUnk8019599CInner *p =
+  Singleton->m_pUnk34;` hoisted above an `if`/`switch` loads it before the
+  test; the original reads `ms_pSingleton->m_pUnk34->m_f...` inside each branch.
+
+<!-- archive: L2124-L2127 -->
+- **Block order of a two-value tail:** `if (!a || !b) return 1; return 2;` puts
+  `li r3, 1; b end` before `li r3, 2`; `if (a && b) return 2; return 1;` and the
+  `?:` form put the 2 first and save an instruction.
+
+## An int constant converted to float at run time
+
+<!-- archive: L2148-L2153 -->
+- **Duplicated tails merge only with one variable:** a jump from inside a
+  loop to a block after the loop's fall-through code, the two ending the
+  same way, is `for (...) if (found) { p = A(); Tail(p); return x; } p =
+  B(); Tail(p); return x;`. With `p` one variable for both paths
+  (`mr r8,r10` on the found path), GCC merges the tails; two variables
+  leave two copies (particle manager's `Unk7F21E884`).
+
+<!-- archive: L2154-L2160 -->
+- **A search loop with an early exit: inline with `return`, not `break`.**
+  `for (TUINT8 i = 0; i <= 3; i++) if (a[i] == x) { a[i] = y; break; }`
+  written in the function makes GCC peel the first test (`lbz off(rThis)`
+  before the loop, indexed loads after). The same loop in an inline member
+  that `return`s instead of `break`ing compiles as one plain loop
+  (`lbzx` from index 0), as the original has (Nicktoons Unite!
+  `TUnk80195D14::ReplaceUnk2DC`).
+
+<!-- archive: L2161-L2165 -->
+- **A counted fill loop written forwards comes out backwards.**
+  `for (TINT i = 0; i < 4; i++) a[i] = 4;` on a member array compiles to a
+  `bdnz` loop that starts at the last element and steps down
+  (`addi r9,rBase,3; stb; subi r9,r9,1`); a loop written backwards gives an
+  indexed store instead.
+
+## Struct copies into locals, and loop counters
+
+<!-- archive: L2370-L2373 -->
+- **A `for` loop with its own counter is turned into `mtctr`/`bdnz`; a
+  counter shared with the function's other loops (`TINT i;` at the top,
+  `for (i = 0; i < n; i++)`) is reversed into `subic. rN,rN,1; bne`
+  instead.**
+
+<!-- archive: L2410-L2416 -->
+- **A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`:**
+  when a loop calls a method on the same object at its top, the original's
+  bottom test can read `bl IsEmpty; cmpwi r3,0; mr r3,rX; beq top` (no
+  `mr` at the loop top). If the source returns a value (even `rX`
+  itself), r3 is live on the exit path and the `mr` stays at the loop top
+  plus one more at the exit, one instruction longer. (Unk7F05EF50's four
+  pool drains.)
+
+<!-- archive: L2424-L2430 -->
+- **A switch whose compare tree starts at the larger value:** with every
+  case value in -1..127, GCC 2.95 balances the tree with its character cost
+  table (`estimate_case_costs`), so two cases 0x2A and 0x57 test 0x2A first
+  and then 0x57. The original's `cmpwi 0x57; beq; bgt default; cmpwi 0x2A;
+  beq; b default` comes from one more case label on the default's body
+  (`case 0x59: default:`); the label adds no code. Look for the value in a
+  sibling switch of the same class. (AGhostPirateSchedule.)
+
+<!-- archive: L2435-L2442 -->
+- **A switch branch that lands inside another case's code:** when a compare
+  (`blt`, `beq`) jumps into the body of a different case, GCC's
+  cross-jumping merged two identical bodies: look for a missing case that
+  does the same thing (AJellyFish's `case 0x2F` plays the same animation as
+  an inner `case 4`). To find a missing label, compile the switch with each
+  candidate extra value and compare the compare tree with the original's
+  (a small script over -5..0x60 takes one compile).
+
+## Findings from AGhostSchedule and AGhostRatSchedule
+
+<!-- archive: L2478-L2480 -->
+- **Separate cases with identical bodies:** two `beq`s from the compare tree to
+  one block (instead of one range test) are two `case`s whose bodies were merged
+  by cross-jumping; write them as separate cases.
+
+## Findings from the behaviour units (AGiantClam, AFleabotBoss, AWalker, ACrocker, AZombie)
+
+<!-- archive: L2515-L2518 -->
+- **Range tests:** `x >= 0 && x <= 2` is folded to one unsigned compare
+  (`cmplwi`). A `switch` with `case 0`/`case 1: case 2:` gives the signed
+  tree (`cmpwi 0; beq; blt default; cmpwi 2; bgt default`), and its case-0
+  store can be cross-jumped with an identical store elsewhere.
+
+## Findings from AEnemySchedule (schedule slots 16 and 17)
+
+<!-- archive: L2536-L2541 -->
+- **Where a shared tail lands:** when several `case`s end with the same call
+  (`Unk7F1C1A70(dt)`), ProDG cross-jumps them into one copy placed at the last
+  occurrence in source order. A statement after the `switch` puts the copy at
+  the end of the function instead. If the original's copy sits inside a case
+  (here right after case 0x1D's own call), write `f(dt); return;` in each case
+  that uses it and nothing after the switch.
+
+## Findings from ACrockerBehaviour, AAIDefaultSchedules and APlayerSchedule
+
+<!-- archive: L2571-L2573 -->
+- **Explicit cases that do nothing:** a compare tree that tests a range (here
+  3-4) on its way to the default comes from listed cases
+  (`case 3: case 4: break;`); without them the tree is shorter.
+
+<!-- archive: L2581-L2584 -->
+- **Declaring a vector before the loop:** `TVector4 v; v = VEC_POSZ;` inside a
+  loop, or vectors declared at the top of the function, change which pointer
+  gets which saved register; try both when only register numbers differ in a
+  loop.
+
+<!-- archive: L2585-L2591 -->
+- **A reference to a member taken inside the loop body copies its base.**
+  `for (...) { const TVector4 &rPos = pOwner->m_vTranslation; ... }` makes
+  the loop's own copy of the owner pointer (`mr r8,r11`), reads `x` as
+  `0x60(r8)` and `y`/`z` through a hoisted `addi r10,r8,0x60`. The same
+  reference declared before the loop reuses the register from an earlier
+  test with no copy. Try both when the original has a lone `mr` before a
+  loop (APlayerBehaviour `Unk7F0AFDF0`).
+
+<!-- archive: L2598-L2600 -->
+- **Two blocks the original repeats are written out twice:** GCC 2.95 at
+  `-O2` does not unroll loops, so `if (a[0]) ...; if (a[1]) ...;` in the
+  asm (no counter, no hoisted base) is written that way in the source.
+
+## Neighbouring case labels become a range test
+
+<!-- archive: L2737-L2746 -->
+`case 0x6F: case 0x70:` sharing one body is compiled as a range test
+(`subi`/`cmplwi` or `cmpwi 0x70; ... cmpwi 0x6F; blt`). When the original
+tests each value with its own `cmpwi`/`beq` and both jump to one body, the
+source had two `case` blocks with identical bodies, which cross-jumping
+merged into one. Likewise, a float constant that the original loads into
+a saved register just before an inline call (such as a random draw that
+can call `Isaac`) is often an inline function's parameter evaluated at
+entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
+`GetFloat() * 2.0f + 3.0f` loads it after the call.
+
+<!-- archive: L2747-L2752 -->
+- **Bit toggle shape:** `if (m_Values[i / 32] & bit) m_Values[i / 32] &= ~bit; else m_Values[i / 32] |= bit;`
+  (index computed like Toshi's `TBitField::Set`) keeps two separate stores:
+  the clear path stores straight to `off(rThis)`, the set path uses
+  `stwx rV,rP,rT` where `rT` is the tested bit (known zero there) and `rP`
+  comes from `mr rP,rThis; lwzu rV,off(rP)`. A pointer-based toggle
+  (`*p & bit`) merges the stores into one; an `^=` gives no branch at all.
+
+<!-- archive: L2753-L2757 -->
+- **Vtable order follows class definition order (reversed):** two classes
+  in one unit whose vtables both land there come out last-defined first.
+  To put a small helper's vtable before the main class's (ADanny's enemy
+  callback), define the helper after the main class (for example in the
+  `.cpp` after the header include).
+
+<!-- archive: L2758-L2767 -->
+- **Two constant stores in an if/else become "load one, maybe the other,
+  one shared `ori`/store":** when the original shows
+  `lwz r0,flag; cmpwi r0,0; lis r0,HI_A; beq L; lis r0,HI_B; L: ori r0,r0,LO; stw r0,...`
+  (the second constant reuses `r0` right after the compare), the source
+  stored a whole constant in each arm:
+  `if (m_bEnabled) p->m = 0xFF00FF; else p->m = 0x7F00FF;`. Cross-jumping
+  after register allocation shares the `ori`/`stw` tail, so both arms use
+  `r0`. A colour picked into a local first (`c = b ? 0xFF0000 : 0x7F0000;
+  p->m = c | 0xFF;`) is merged before allocation: the `lis` is scheduled
+  above the compare and gets another register (TUnk7F214FF0 fn_7F215554).
+
+<!-- archive: L2768-L2773 -->
+- **A constant's place in the pool follows where its value is first
+  named, not where it is used:** fncmp can say VERIFIED while the pool
+  order is wrong. ASkinShaderHAL::StartFlush passes 1.0 to a call after
+  computing a colour with 255.0; the original's pool has 1.0 first, which
+  `TFLOAT fNear = 1.0f;` declared before the colour code gives (a literal
+  in the call puts it after 255.0). Same instructions either way.
+
+<!-- archive: L2774-L2779 -->
+- **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
+  with a separate `li r3,0` for the earlier failure):** an `if / else if /
+  else` chain of returns, `if (!A()) return FALSE; else if (!B()) return
+  FALSE; else return TRUE;`. Nested ifs give a shared `li r3,0` after one
+  branch; `return B() ? TRUE : FALSE`, `B() != FALSE` and `!!B()` give
+  `li r3,1; bne; li r3,0` (TGUIWidget::Serialise).
+

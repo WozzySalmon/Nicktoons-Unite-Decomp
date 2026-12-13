@@ -1,0 +1,609 @@
+# ProDG notes: Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
+
+Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). See [`INDEX.md`](INDEX.md) for the full topic/rule map.
+
+## Inlines, `.rodata`, and `TSTRIPPED`
+
+<!-- archive: L231-L233 -->
+- **Out-of-line emission under `-fno-weak`:** In the unit that emits a class's
+  vtable, GCC (`-fno-weak`) emits an out-of-line copy of *every* inline member
+  function of that class, called or not, even when all call sites are inlined.
+
+<!-- archive: L234-L270 -->
+- **Dead-stripped functions and `TSTRIPPED`:** The retail binary was linked with
+  SN `ngcld`'s `--strip-unused`, which removed uncalled functions while leaving
+  their strings and float constants in `.rodata` (we cannot enable
+  `--strip-unused` globally because it alters the rest of the binary).
+  - GCC writes strings from *every* inline function it parses into `.rodata`
+    even if never emitted, but float constants are only emitted for compiled
+    code (deduplicated per function, in order of first use; floats of stripped
+    inline functions appear after the static initialiser's).
+  - **A constant pooled before its first visible use** (a function that
+    matches but whose pool has, say, 0.9 before 255 although 255 is read
+    first) comes from a `const TFLOAT` local declared earlier: its
+    initialisation pools the constant at the declaration, the uses are
+    folded to the same slot, and the code doesn't change. Declare the
+    local where the original's slot order puts it (`TUnk7F1D08E0::Tick`:
+    `fPulseBase = 0.9f` at the top, `fZero = 0.0f` before the selection
+    test; `ProcessCommand`: `fDelay = 0.5f` at the top of its case). A
+    non-`const` local changes the code; try a few positions with
+    `fncmp --variants`.
+  - **A constant pooled in the middle of a call's arguments** (between two
+    argument constants, but read only later) comes from an inline function
+    that took it as an argument and dropped it: integrate copies a constant
+    argument into a pseudo, which pools it at that point, and the unused
+    copy (or a compare of two constants) folds away, leaving the code
+    unchanged. A `const` local can't sit inside an expression, and a
+    precomputed argument moves its load above earlier calls
+    (game/GCSaveLoadState.cpp, `MenuWidth(fWidth - 150.0f, 0.0f)`).
+  - Declare dead-stripped functions with `TSTRIPPED` (`include/toshi/Defines.h`),
+    which places them in `.stripped` so `tools/project.py` drops the code while
+    preserving their `.rodata` constants in place.
+  - For a class member, declare `TSTRIPPED` inside the class and define it
+    `inline` *after* the class (the attribute is ignored on an in-class
+    definition). If other units include the header, define the stripped inline
+    in the owning `.cpp` instead so its strings don't leak into other units.
+  - If a class's create functions zero members inline without leaving float
+    constants in `.rodata`, the class had no constructor of its own: wrap the
+    zeroed members in a small helper struct with an inline constructor (no
+    vtable, so nothing is emitted out of line).
+
+<!-- archive: L271-L280 -->
+- **No orphan float constants from constructors:** an explicit constructor
+  that sets float defaults (even `TSTRIPPED`) leaves its constants in `.rodata`
+  and its code in the object. If the original's `.rodata` has none, give the
+  class no constructor of its own and put the defaults in small member structs
+  with inline constructors (no vtable): the implicit constructors are inlined
+  into the create and Clone functions and nothing is emitted out of line. A
+  member struct's constructor and copy constructor also fix the copy order.
+  Two members of one struct fold into plain `this+offset` accesses; a
+  base-class struct (multiple inheritance) or one struct holding all four does
+  not (it adds `addi rX,r30,4`).
+
+<!-- archive: L281-L284 -->
+- **Inline function order:** members defined inside a class are emitted
+  together per class (destructor, then the others in declaration order) after
+  the static initialiser. Defining them `inline` after the class puts all the
+  destructors first.
+
+<!-- archive: L285-L289 -->
+- **Inline evaluation order:** Inline functions evaluate their arguments before
+  their body, so an argument expression can execute before calls inside the
+  inlined body. Default arguments of an inline constructor are likewise
+  evaluated at the call site before the inlined body (their constants load
+  before a base constructor call and stay in `f30`/`f31` across it).
+
+<!-- archive: L290-L300 -->
+- **Order of data and strings in a unit:** functions and namespace-scope
+  globals with external linkage (non-`const`, or `extern const`) are written as
+  they are parsed, each one's strings just before it. `static` and plain
+  namespace-scope `const` objects (internal linkage) wait until the end of the
+  unit. There GCC writes first the ones compiled code refers to, in declaration
+  order, then on a second pass the ones only those objects point to, again in
+  declaration order. So a `static const` table that functions use comes before
+  the smaller tables it points to, even though they are declared above it.
+  Literals are shared within a unit: a string already written is not written
+  again. Internal-linkage objects of 8 bytes or less go to `.sdata2`
+  (`game/Unk7F06D3C0.cpp`, the level table).
+
+<!-- archive: L301-L304 -->
+- **`stdarg.h`:** `include/stdarg.h` implements `va_start` as a struct copy,
+  which ProDG inlines; GCC's bundled header uses `__builtin_memcpy`, which
+  ProDG turns into a `memcpy` call.
+
+<!-- archive: L305-L310 -->
+- **An inline function is inlined only into code compiled after it.** In-class
+  inline bodies are compiled in the order they are defined: an inline member
+  that calls one defined later in the class gets a real `bl` (and an
+  out-of-line copy). `TFileLexerUTF8::Token::IsStringType` is defined before
+  `~Token` for this reason.
+
+## Codegen, scheduling, and matching idioms
+
+<!-- archive: L530-L533 -->
+- **Arrays of local addresses:** `const T *ap[3] = {&a[0], &a[1], &a[2]};`
+  is built in a temporary and copied; with static addresses it is loaded
+  from `.rodata`. If the original stores each pointer right after filling
+  its element, assign them one by one.
+
+<!-- archive: L622-L625 -->
+- **Short wide strings:** `static const TWCHAR a[] = { '-', 0 }` (4 bytes) goes
+  to small data and is reached with `li rX, sym@sda21`; a `TS16_LITERAL("\000-\000")`
+  lands in `.rodata` (`lis`/`addi`), which is what the original has.
+
+<!-- archive: L632-L633 -->
+- **An explicit `= TNULL` / `= 0` on a static goes to `.sdata`:** a static
+  without an initialiser is `.sbss` (`TGUIWidget::ms_oPropertySet`).
+
+<!-- archive: L749-L755 -->
+- **A file whose only `.rodata` is a string table nobody reads** (its own
+  `"bad_alloc"` followed by names) is a removed lookup function: a
+  `TSTRIPPED` `switch` that returns each string in order gives the same bytes.
+  The `switch`'s jump table is emitted with the code (into `.stripped`), not
+  into `.rodata`. A new `"bad_alloc"` in `.rodata` always starts a new source
+  file, even when the code between two units shows no other sign of a split.
+
+## Linker (`ngcld`), small data, and toolchain quirks
+
+<!-- archive: L841-L858 -->
+- **Empty objects with exit 0:** a class defined twice in one compile (a local
+  stand-in in a `.cpp` for a class an included header also defines, or two
+  headers defining the same class) can make `ngccc` write an object with no
+  code at all and exit 0, with no message. `AApplication.cpp` and
+  `Unk7F055728.cpp` sat like that unnoticed (NonMatching units can't "get
+  worse" from nothing). `tools/prodg_cc.py` now fails when a unit with a code
+  range compiles to an empty `.text`. To find the duplicate, preprocess with
+  `ngccc -E` and count the `class NAME {` definitions. Through
+  `prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus.exe`) the same
+  mistake can instead make `cc1plus` segfault: the build stops with
+  `ProDG 3.7 failed:` and no message (seen with two headers both defining
+  `TUnk7F221854`).
+  In `tools/prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus`), the
+  same mistake can instead crash `cc1plus` with signal 11 (exit 245 or -11,
+  no output) while a plain `ngccc` compile of the file still works:
+  `include/game/TUnk7F21C30C.h` crashed `Unk7F21C30C.cpp` by including
+  `game/TUnk7F221854.h` next to `game/TUnk7F226548.h`, which declares the
+  same class.
+
+<!-- archive: L859-L863 -->
+- **Missing symbols in `ngcld`:** SN's linker can silently resolve a missing
+  symbol to `0` or exit with code `99` and no error message after reading all
+  objects (e.g. when a symbol is renamed in `symbols.txt` while a `Matching`
+  unit still calls its old `__asm__("fn_...")` name). Always run
+  `tools/check_link.py` to list missing symbols.
+
+<!-- archive: L864-L867 -->
+- **Small data (`r13` / `_SDA_BASE_`):** Globals of 8 bytes or less default to
+  `.sdata`/`.sbss`/`.sdata2` (reached through `r13`). For an unknown global in
+  `.bss`/`.data` (reached via `lis`/`addi`), declare it as an incomplete type
+  (`class TUnkX; extern TUnkX lbl_X;`) so ProDG does not use `r13`.
+
+<!-- archive: L868-L872 -->
+- **Unreferenced bytes at the end of a unit's `.bss`:** a placeholder
+  `static TUINT8 s_aUnk[N];` recreates them only when N is more than 8 (ProDG
+  puts 8 bytes or less in `.sbss`). For 8 or fewer, end the unit's `.bss`
+  range before them in `splits.txt` and leave them to dtk's automatic split
+  (`game/ANTWorldEntity.cpp`: 8 bytes after `ms_oNameMap`).
+
+<!-- archive: L873-L875 -->
+- **Multi-file units:** Original splits end at each `_GLOBAL_.I` function, so a
+  single unit can contain multiple original `.cpp` files when some lacked static
+  initialisers (each original file generally starts `.rodata` with `"bad_alloc"`).
+
+<!-- archive: L876-L879 -->
+- **Truncated ProDG assembly output:** ProDG under `wibo` occasionally truncates
+  its temporary assembly output (`FileNotFoundError` on `out_3.7.o` in `fncmp`,
+  or `ngcas` crashing on a truncated label). Recompiling clears it; watch out
+  for stale `.o` files hiding a missing include or truncated compile.
+
+<!-- archive: L880-L890 -->
+- **Compile errors with no message:** Some compile errors make ProDG stop
+  writing its output partway through the file, with no message and exit code
+  0, so `ninja` reports success. Using a member a header no longer declares
+  (in `game/ASkinShaderHAL.cpp`) did it: the object ended inside an earlier
+  function, whose symbol had size 0. After changing a shared header, check the
+  units that use it with `fncmp` (a function compiled as 0 instructions is the
+  sign).
+  Defining a class under a name an included header already defines does the
+  same (a local `TUnk7F067434` next to `ACameraCollisionEdge.h` in
+  `game/Unk7F055728.cpp`); rename the local class.
+
+## Naming discipline and C library (`newlib`)
+
+<!-- archive: L992-L992 -->
+- **`""` and the error string in `.rodata`:** `TRenderName.h` alone gives `"bad_alloc"`, `""`, `"[ERROR]..."`; `TSkeleton.h` alone gives `"bad_alloc"`, `"[ERROR]..."`; `TSkeleton.h` then `TRenderName.h` gives `"bad_alloc"`, `"[ERROR]..."`, `""`. Match the order of the original's `.rodata`.
+
+<!-- archive: L994-L994 -->
+- **A float constant with no code:** a 0.0f (or `""`) before the first function's constants, with no instruction reading it, is a function the linker removed: add a `TSTRIPPED` function that returns it (`Unk7F0873E0Stripped`, `Unk7F08AB2CStripped`).
+
+## A float constant used several times in a constructor
+
+<!-- archive: L1038-L1038 -->
+- **`#include <new>` in a unit that only has data:** without it the object has no "bad_alloc" at the start of `.rodata`, and the linked rodata is 8 bytes short (the unit's `.rodata` range starts at the string).
+
+<!-- archive: L1039-L1039 -->
+- **Several "bad_alloc" strings in one unit's `.rodata` mean several source files; none before the first function means the first file has no `<new>`.** A unit whose floats come before "bad_alloc" (0x7F1E37D8's first five functions) is a file without `<new>` followed by one with it: split `splits.txt` at the first function of the second file and move `.ctors`/`.dtors` with it.
+
+## Source files merged in one unit, and which headers a file includes
+
+<!-- archive: L1070-L1070 -->
+- A unit whose `.rodata` has several `"bad_alloc"` strings is several source files; the code boundaries are found from what the rodata between two `"bad_alloc"`s holds: the float constants are in function order, the vtables come after them (a vtable for a class with all-inline virtuals comes before the constants of its inline members), and a file's own static-initialiser strings come last. A file with only a `"bad_alloc"` has code that needs no data.
+
+<!-- archive: L1071-L1071 -->
+- **Every included header can add to `.rodata`**: the `[ERROR] %s is to long...` text and the `TTextureFactoryHAL`/`TTextureResourceHAL` strings come from the stripped inline members of headers (`TSkeleton.h`, `TRenderName.h`, `ANTEntityManager.h`, `TTexture*`...). A linked unit has to include exactly the headers the original file did; check with `build/binutils/powerpc-eabi-objdump -s -j .rodata` on a manual `ngccc` compile before linking. The `[ERROR]` text starts 8-aligned after an empty `""` (one byte at +0xC after `"bad_alloc"`) and 4-aligned (+0xC) otherwise.
+
+<!-- archive: L1072-L1072 -->
+- **A second base's vtable**: ProDG reuses the base's own vtable when the derived class overrides nothing from it, and a fresh copy has the subobject offset (e.g. `-0x18`) in slot 0. A local vtable with the base's exact slots and a 0 in slot 0 is an intermediate class; give it one `inline virtual` slot redeclared with the base function's `__asm__` name and no body (game/AAIMoveProbe.cpp, `TUnk80097BC0`). Local vtables of classes with only inline virtuals come out in the reverse order of the class declarations.
+
+<!-- archive: L1073-L1073 -->
+- **Functions after the static initialiser:** a unit-local helper class (a collision query built on the stack) whose destructor and overrides sit *after* `__static_initialization_and_destruction_0` has only inline virtual functions and no `#pragma interface`. ProDG then writes its vtable and the inline functions as local copies at the end of the unit (destructor first, then the other members), and inlines the destructor (a single vtable store) where a local object goes out of scope. Declaring any virtual non-inline makes it the key function and moves it before the static initialiser (Nicktoons Unite `TUnk7F182EBC`, game/AProjectileFreezeRay). That includes a virtual redeclared only to give it a base function's `__asm__` name: drop such declarations and let the slot inherit the base's (AProjectileFlare's `TUnk7F1808E0`).
+
+<!-- archive: L1074-L1074 -->
+- **A class with only inline virtual functions** (`#pragma interface` header + `#pragma implementation "NAME.h"` in one unit): the unit emits the vtable, then the inline members in declaration order. Definitions with `__asm__` labels have to be `inline` outside the class body.
+
+<!-- archive: L1075-L1075 -->
+- **A base class that must not emit its own vtable**: don't define its virtuals as `Base::Fn` (that makes the base's vtable appear in `.rodata`). Declare the slots in the derived class (same asm labels) and define them `inline` after it: they are emitted with the derived vtable, in declaration order.
+
+<!-- archive: L1076-L1076 -->
+- **A first base class with an inline constructor for the singleton store**: `ms_pSingleton = this` before the vtable pointer store means an empty base (`TUnk801958E8Singleton`).
+
+<!-- archive: L1077-L1078 -->
+- **Min of three floats through pointer variables** (`pfY = &v.y; pfZ = &v.z; pfMax = pfY; if (!(*pfY >= *pfZ)) pfMax = pfZ; pfR = &v.x; if (!(*pfR >= *pfMax)) pfR = pfMax;`) gives the original's loads-then-addresses order; the `&v.y`-then-`v.y >= v.z` form makes an `lfsu`.
+
+## Findings from the named animation unit (Unk7F022DFC / ANamedAnimation)
+
+<!-- archive: L1110-L1110 -->
+- A **stripped function's `printf` text** sits after the float constants of the functions written before it; keep a `TSTRIPPED` member at the end of the unit and don't include headers with `TSTRIPPED` inline members that add strings (`AAnimationBreakpointSound.h`: an empty string).
+
+## The game's operator delete and include order
+
+<!-- archive: L1115-L1115 -->
+- `toshi/TMemory.h` defines the game's global `operator delete` inline (it calls `TFree`). A unit whose destructors free the object (`andi. r0, flag, 1; bl TFree`) must include it: without it the call goes to `__builtin_delete`, which nothing defines (ngcld resolves it to 0; `tools/check_link.py` reports it).
+
+<!-- archive: L1116-L1117 -->
+- Include `toshi/TMemory.h` **before** any header whose inline code deletes something. If GCC sees a use of `operator delete` first, it later emits the inline definition as a local out-of-line function `__builtin_delete` at the end of `.text`: the object grows by one function, every later address shifts, and the build fails the `OK` check (game/Unk7F245558.cpp, the locale name table).
+
+## Addends written into data words
+
+<!-- archive: L1120-L1120 -->
+- ProDG's assembler writes `RELA` relocations and *also* stores the addend in the relocated word of a data section: a static pointer to a string at `.rodata+0xC` holds `0x0000000C` in the object. ngcld uses only the `RELA` addend (the game links the same either way), but dtk's objects of the original hold 0 there, so objdiff counted the bytes as different and code that loads such a pointer (`lwz r0, s_wsz@sda21`) failed the strict report. `tools/prodg_cc.py` now zeroes those words after compiling (`clear_data_addends`, only `R_PPC_ADDR32` in non-code sections, only when the word equals the addend). A full rebuild with it still gives both `OK`s.
+
+<!-- archive: L1121-L1122 -->
+- Wide string literals: `L"..."` makes 4-byte characters here. Write them with `TS16_LITERAL("\000a\000b\000")` (the last `\000` and the implicit terminator make the 16-bit null).
+
+## Findings from the GUI system unit (AGUISystem)
+
+<!-- archive: L1129-L1130 -->
+- A template's static member that should be a plain defined object in a `-fno-repo` unit (here `TSingleton<AGUISystem>::ms_pSingleton` in `.sdata`) needs an explicit specialisation: `template <> AGUISystem *TSingleton<AGUISystem>::ms_pSingleton = TNULL;`. Without it nothing is emitted.
+
+## Findings from ACalamitous
+
+<!-- archive: L1384-L1384 -->
+- **`0.010000001f` in `.rodata`** is `0.1f * 0.1f` folded.
+
+<!-- archive: L1414-L1417 -->
+- **dtk misses an `@ha` relocation** when a cross-jumped tail separates it
+  from its `@l` (two paths share the `lfs ...@l(r9)`): add it with
+  `add_relocations` in `config.yml`.
+
+## Unit boundaries, `.sdata` sizes and string alignment
+
+<!-- archive: L1482-L1487 -->
+- **Every unit's `.rodata` starts with `"bad_alloc"`.** A `"bad_alloc"` in a
+  gap between two units' `.rodata` marks a unit of its own. ATimmyWeapon's
+  first two functions (the "PowerupData" loader) were such a unit
+  (game/Unk7F18ADD0.cpp), and a second `"bad_alloc"` right after it is a
+  unit with no code at all (game/Unk8008C860.cpp, which also owns 8 zero
+  bytes of `.sdata`).
+
+<!-- archive: L1488-L1490 -->
+- **`.sdata` holds objects of up to 8 bytes.** A 12-byte object goes to
+  `.data` and the code addresses it with `lis`/`addi`, so an `@sda21`
+  access proves the object is at most 8 bytes.
+
+<!-- archive: L1491-L1493 -->
+- **The "[ERROR] %s is to long" string after `"bad_alloc"`** is 8-aligned
+  (4 zero bytes between) when `toshi/TRenderName.h` is the first header after
+  `<new>`; through `toshi/TSkeleton.h` first it is only 4-aligned.
+
+<!-- archive: L1494-L1502 -->
+- **Inline members defined in a header leak their strings into every unit
+  that includes it.** Define a stripped inline whose strings belong to one
+  unit in that unit's `.cpp` (TUnk800A6170's two ribbon strings live in
+  APickupSolid.cpp).
+  This includes a constructor's member initialisers: `TUnk7F23A0D8()
+  : m_strUnk8("") {}` in `ANTWorldEntity.h` put an unused `""` into the
+  `.rodata` of every includer and shifted four linked units by 8 bytes.
+  Declare such a constructor in the class and define it `inline` in the one
+  `.cpp` that uses it.
+
+<!-- archive: L1503-L1507 -->
+- **Emission order:** a member declared in the class with an inline body is
+  emitted after the static initialiser in declaration order, so swap the
+  declarations to swap them (APropSwitchTarget). Defining an empty virtual
+  out of line early in the `.cpp` emits it there; `inline` after the class
+  moves it to the group after the static initialiser (ATimmyWeapon).
+
+<!-- archive: L1508-L1516 -->
+- **Copies called, not inlined, and where they land:** a copy constructor
+  declared in the class but defined `inline` at the end of the `.cpp`, after
+  the functions that copy the struct, is called from them and written after
+  the static initialiser. A large implicit constructor (a struct of nine
+  sub-structs, 0x478 bytes of code) isn't inlined either and is written
+  there too, as `__<len><Name>`. GCC 2.95 also doesn't inline a member into
+  an inline function defined before it in the class: put `operator=` before
+  a copy constructor written as `{ *this = o; }` to inline both (the message
+  box's pieces and background in game/TUnk7F215A70.cpp).
+
+<!-- archive: L1517-L1522 -->
+- **Small effect classes with their own `"bad_alloc"` block are their own
+  units.** Two `"bad_alloc"` blocks in what looked like one unit's `.rodata`
+  (AShieldInvulnerability) means two source files: the impact effect
+  TUnk7F1F2734 is game/Unk7F1F2734.cpp. Like the other effect units
+  (Unk7F1EDF54, Unk7F1F31EC) it has no `<new>`, and its range starts at its
+  own string, after the `"bad_alloc"` and padding.
+
+<!-- archive: L1523-L1525 -->
+- **An unowned `"bad_alloc"` + `"[ERROR]"` + TTexture block right before a
+  unit's floats belongs to that unit** (Unk7F1E37D8 includes `<new>` and
+  `toshi/TTextureFactory.h`; its old "no `<new>`" comment was wrong).
+
+<!-- archive: L1526-L1530 -->
+- **`ngcld` exits 99 with no message** when a linked unit defines a function
+  under its mangled name while `symbols.txt` still calls it `fn_...`: the
+  original-bytes objects still reference the `fn_` name, and
+  `tools/check_link.py` doesn't report it. Rename the symbols before linking
+  (Unk7F1E37D8's T2Vector `Begin`/`End`).
+
+<!-- archive: L1531-L1539 -->
+- **The same silent exit 99 from a false pointer:** dtk reads a word of a
+  binary data blob that happens to equal an address inside a unit's
+  `.rodata` as a pointer, and makes a label there (APhaseSoldierSummon's
+  vtable got `lbl_8009C282`, at an odd offset). Once the unit is linked from
+  source no object defines that label. Add the word's address to
+  `block_relocations` in `config.yml` and merge the label back into the real
+  object in `symbols.txt`. `tools/check_link.py` now reads every object in the
+  link (original-bytes ones too) and names such a label.
+
+## Findings from the shield, weapon and GUI units
+
+<!-- archive: L1542-L1545 -->
+- **A `TSTRIPPED` inline member defined in a class's header still emits its
+  float constants in the class's own `.cpp`** (an `AParticle::UpdateAge`
+  helper put a `-1.0f` into AParticle.cpp's `.rodata`). A helper inline that
+  only one unit uses belongs in that unit's `.cpp` (`static inline`).
+
+## Findings from the projectile, pickup and weapon units (second round)
+
+<!-- archive: L1694-L1703 -->
+- **A `const` float defined after its use is loaded, not folded.** A
+  namespace-scope `static const TFLOAT` defined above the function is folded
+  into a `.rodata` literal; `extern const TFLOAT lbl_X;` above and
+  `const TFLOAT lbl_X = 2.0f;` at the end of the file gives the original's
+  `lfs fN, lbl_X@sda21(r0)` from `.sdata2` (APickupMega). The unit then owns
+  that `.sdata2` word in `splits.txt`. The same holds for an integer
+  (`lwz rN, lbl_X@sda21(r0)`: `g_iSaveFileBytes` in game/Unk7F24214C.cpp).
+  A small `const char` array goes to `.sdata2` with a brace initialiser
+  (`{ '7', '8' }`) but to `.rodata` with a string initialiser (`"78"`)
+  (game/Unk7F243160.cpp).
+
+## Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)
+
+<!-- archive: L1725-L1734 -->
+- **Signs that one unit holds more than one source file:** two
+  `"bad_alloc"` strings inside one unit's `.rodata`; template instances
+  (`__t15T2DynamicVector...`, `T2DList` copies) followed by another class's
+  `GetClass` (template instances only come at the end of a file); or a
+  vtable/string block whose functions sit in the middle of a range. The
+  file before the boundary ends with its template instances; the next one
+  starts with its `TDEFINE_CLASS` functions. A file without constants has
+  only `"bad_alloc"` (12 bytes, padded to 16) as its `.rodata`, so it
+  needs `<new>` but none of the headers that add the `[ERROR]` or HAL
+  strings.
+
+<!-- archive: L1740-L1744 -->
+- **String pointer tables: `.data` or `.rodata`:** `const TCHAR *const
+  a[] = {"x", "y"};` goes to `.rodata` (after the strings), `const TCHAR
+  *a[]` (pointers not const) to `.data`. If the original has the table in
+  `.data` and its `.rodata` has only the strings, drop the second `const`
+  (TGUIElement's `ms_csa...NameStr`, game/Unk7F27ADA4.cpp).
+
+<!-- archive: L1745-L1758 -->
+- **Where a constant array lands in `.rodata`:** a file `static const TFLOAT a[3]` is
+  written at the end of the unit's `.rodata` (after the vtables and the
+  static initialiser's constants); a class static member
+  (`const TFLOAT AClass::ms_afX[3] = {...};`) is written where it is defined,
+  among the functions' constants. Define it after `TDEFINE_CLASS`, or the
+  `_GLOBAL_.I/.D` pair takes the array's name (game/APropDoorElectric.cpp).
+  A function-local `static const TFLOAT a[4]` is also written in place,
+  among the constants of the function that declares it; an array the
+  original has between two functions' constants is usually one
+  (AGiantClam `Unk7F07BE88`, `s_afUnk800667A8`).
+  A small one (8 bytes or less) goes to `.sdata2` instead, but ProDG
+  still writes an unused copy of its initialiser into `.rodata` among the
+  function's constants. If the original reads the table through `r13` and
+  has no such copy, it was a file-level `static const` (game/Unk7F1DDAA8.cpp).
+
+## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+
+<!-- archive: L1808-L1811 -->
+- **`TSTRIPPED inline` functions in a header put their strings in every
+  file that includes it** (ATerrainInterface.h's "Database" and
+  "POOL_ATerrainInterface"). A file that only needs a class from such a
+  header needs the class moved to its own header.
+
+<!-- archive: L1812-L1814 -->
+- **Constants of stripped functions:** GCC folds `x * 1.0f`, so a stripped
+  stand-in that must leave `1.0f` in `.rodata` should add it (`x + 1.0f`).
+  Constants are pooled per function in order of first use.
+
+<!-- archive: L1841-L1841 -->
+- **Start a unit's `.rodata` range at its `"bad_alloc"`, not at the padding before it:** the string is 8-aligned, so when the unit before ends on a 4-byte boundary there are 4 bytes of padding first. A range that includes them still links byte for byte (the linker aligns the object to 8), but dtk's split of the original then starts 4 bytes earlier than the compiled `.rodata`, and objdiff's strict report pairs every constant 4 bytes off (`toshi/TScheduler.cpp`: the constructor and `Update` at 98-99% until the range moved from 0x800AE264 to 0x800AE268; split the label that crosses the new start with `link_unit.py`'s `split_labels`).
+
+## Findings from the platform units (APropPlatform)
+
+<!-- archive: L2082-L2082 -->
+- **Small object in `.sdata2` reached with `lis`/`addi`:** a call that passes an 8-byte table with absolute addressing although the table sits in `.sdata2` means the table was declared without a size (`extern const T a[];`) where it is used and defined later in the unit. A sized declaration gives `li rN, a@sda21`. Define such tables after the unit's first global function so the `_GLOBAL_.I/.D` names stay the same.
+
+## Struct copies into locals, and loop counters
+
+<!-- archive: L2431-L2434 -->
+- **`static const` vs `extern const` arrays in `.rodata`:** a file-scope
+  `static const` table is written at the end of the unit's `.rodata` (after
+  the class name string); an `extern const` one is written where it is
+  defined.
+
+## Findings from AGhostSchedule and AGhostRatSchedule
+
+<!-- archive: L2481-L2484 -->
+- **Tables declared before their definition:** external-linkage `const` tables
+  declared `extern const T a[];` and defined later are written to `.rodata` in
+  definition order before the code's constants, and an 8-byte one lands in
+  `.sdata2` but is reached with `lis`/`addi`.
+
+<!-- archive: L2485-L2489 -->
+- **4 unreferenced bytes between two linked units' `.bss`:** compiled ProDG
+  objects align `.bss` to 4, but dtk treats a 4-byte gap before an 8-aligned
+  split as padding and links nothing there. End the first unit's range before
+  the gap and add `align:4` to the next unit's `.bss` split line; dtk then
+  links the gap as padding.
+
+## Findings from AEnemySchedule (schedule slots 16 and 17)
+
+<!-- archive: L2550-L2553 -->
+- **`.sdata2` objects, sized or not:** a declaration with a size before the use
+  (`extern const TINT a[1];`) gives `li rX, a@sda21`; a declaration without a
+  size gives `lis`/`addi`, even for the same section. Both can be defined later
+  to fix their order.
+
+<!-- archive: L2554-L2557 -->
+- **A 4-byte `.sdata2` object followed by another unit's data:** a "pair"
+  whose second word looks like a stray int (`{0x10, 0x37}`) may be a 4-byte
+  array followed by the next unit's object. Check who uses the next word.
+
+## An inline function's strings are written where it is defined
+
+<!-- archive: L2628-L2641 -->
+A string literal in an inline member function goes into `.rodata` at the
+point where the compiler reads the function's definition, even when the
+function itself is emitted at the end of the file (an inline virtual that
+the unit's vtable needs). So the string's place among the other strings
+follows the `#include` order, while the function's place in the code
+follows the order of the out-of-class `inline` definitions. Every unit that
+includes the header gets the string, used or not. A function-local `static
+const` array is likewise written among that function's constants, while a
+file-level one is written at the end. This holds for a `static inline`
+helper in the `.cpp` that nothing calls: its strings still land where it
+is defined (an unused `GetCalamitousBoss()` put `"CalamitousBoss"` ahead
+of `Unk7F23B5A0`'s other strings in ASSeqController).
+
+## Fixing `.rodata` when a fully matched unit won't link
+
+<!-- archive: L2643-L2647 -->
+When every function of a unit verifies but the unit can't link, compare
+its sections word by word with the original (relocated words masked) and
+look at what is missing, extra, or in another order:
+
+<!-- archive: L2648-L2657 -->
+- **The strings after `"bad_alloc"`** come from inline functions in the
+  headers, in `#include` order. TRenderName.h writes `""` then
+  `"[ERROR] %s is to long..."`; TSkeleton.h writes only the `"[ERROR]"`
+  message; TTextureFactory.h writes `"TTextureFactoryHAL"` and
+  `"TTextureResourceHAL"`. So `""` before `"[ERROR]"` means TRenderName.h
+  came first (APropPlayerTeleport), `"[ERROR]"` before `""` means
+  AAnimatableObject.h (TSkeleton.h) came first (Unk7F0C4D80), and missing
+  TTexture names mean TTextureFactory.h is missing. A header that pulls
+  in `<new>` gives `"bad_alloc"` to a unit whose original has none
+  (ACameraHelper had to stop including AApplication.h through ACamera.h).
+
+<!-- archive: L2658-L2660 -->
+- **A function-local `static const TCHAR *p = "..."`** goes into `.sdata`,
+  and its string is written at the declaration's place among the
+  function's strings (ASBL1BoulderChaseState's "Bstart"/"Bend").
+
+<!-- archive: L2661-L2663 -->
+- **An unreferenced constant first in the unit** (ACameraHelper's -0.9f)
+  also fixes the alignment: a unit whose 8-aligned vtable sits 4 bytes
+  after the start begins 4 bytes before its first referenced constant.
+
+<!-- archive: L2664-L2666 -->
+- **A second `"bad_alloc"` inside one unit's range** means two source
+  files: AShieldBob's impact effect (`game/TUnk7F1F1AF4.cpp`) ends with
+  its vtable before AShieldVlad's own `"bad_alloc"`.
+
+<!-- archive: L2667-L2674 -->
+- **An out-of-line copy the original lacks**, such as an inline `const`
+  member used only by other units, is declared `TSTRIPPED` and defined
+  `inline` after the class (APropSnapTo::CanSnap).
+  The `TSTRIPPED` copy is still compiled at the end of the file, so its
+  float constants land at the end of `.rodata`, after the vtables. When the
+  original has nothing there, the helper was not a member: a file-local
+  `static inline` function taking the object gives the same inlined code and
+  no copy (game/TUnk7F1CF054.cpp's resize helper).
+
+<!-- archive: L2675-L2679 -->
+- **A header's strings sit where it is included.** When a header's `L""` or
+  `[ERROR]` text is in the original's `.rodata` after some functions'
+  constants, include that header just before the first function that needs
+  it (forward-declare its classes in the other headers if they only hold
+  pointers) (game/TUnk7F1CF054.cpp and `game/TUnk7F20EFA4.h`).
+
+<!-- archive: L2680-L2682 -->
+- **An inline destructor in the `.cpp`** is emitted at the end of the
+  file; the original's place right after the constructor needs it out of
+  line (AFxGlow).
+
+<!-- archive: L2683-L2690 -->
+- **A constant that sits too early in a function's pool** was named by an
+  inlined call whose use of it then folded away. ProDG inlines at the RTL
+  level, so a constant argument gets its pool entry when the call is
+  expanded, before `1.0f * 255.0f` folds to a constant; a later use of the
+  same value reuses that early entry. Opaque white with a computed alpha
+  (`(TINT)(a * 255.0f) | 0xFFFFFF00`) is `Unk7F211480Colour(1.0f, 1.0f,
+  1.0f, a)` from `toshi/TColor.h` (AProjectileFlareFalling, TUnk7F1F6434,
+  whose register choice changed too).
+
+<!-- archive: L2691-L2695 -->
+- **A GUI translation changed in place** (`t.m_aVectors[2].y += d`) is
+  `t.SetTranslation(t.m_aVectors[2].x, t.m_aVectors[2].y + d)`: the store of
+  the unchanged x is dropped, and the register choice and store order of a
+  preceding `SetIdentity` follow the original (GCSaveLoadState,
+  TUnk7F1C976C, TUnk7F1CD46C).
+
+<!-- archive: L2696-L2698 -->
+- **dtk can miss a relocation**: a `lis` whose paired `lfs` sits after a
+  branch is left without one, and fncmp shows `~~` on an identical
+  instruction. Add it under `add_relocations` in `config.yml` (APropPortal).
+
+<!-- archive: L2699-L2701 -->
+- **A missing `toshi/TMemory.h`** makes a deleting destructor call
+  `__builtin_delete` instead of `TFree`; fncmp doesn't flag it (`??`), but
+  ngcld can't link the unit.
+
+<!-- archive: L2702-L2713 -->
+- **Function order:** a one-piece `tools/splitunit.py` spec
+  (`{"keep": U, "pieces": [{"name": U, "vm": FIRST_CODE, "ro": [LO, HI]}]}`)
+  rewrites a unit with its definitions in original address order, taking
+  each declaration along with its first user (`reorder_defs.py` can't handle
+  one-line definitions). Add forward declarations where a call now comes
+  before its callee (ACalamitous, ABob, AVlad, ACrocker).
+  It also moves file-level declarations and constants (e.g. `const TFLOAT`
+  in `.sdata2`) up to where they are first needed, and that can change what
+  GCC inlines: AParticleEmitter's `fn_7F231638` stopped inlining a template
+  `PushBack`. objdiff won't flag this when the function wasn't counted yet,
+  so run `fncmp --all -q` before and after a reorder; if a function got
+  worse, move only the functions that are out of place by hand.
+
+<!-- archive: L2714-L2717 -->
+- **`{0, 0, 0, &_._t15T2DynamicVector1Z..., 0, 0}` before a unit's own
+  vtable** is a second template vtable copy, not a cleanup record (see the
+  bullet on second copies above): name it in `symbols.txt`
+  (AProjectileDoodleBob).
+
+<!-- archive: L2718-L2721 -->
+- **Functions after the static initialiser** are inline functions written
+  out at the end (small virtuals defined in the class, or `inline` in the
+  `.cpp`); their constants come after the vtables. An out-of-line one in
+  source order needs `inline` (APlayerEntity, ANTCharEntity).
+
+<!-- archive: L2722-L2723 -->
+- **Deferred inline order** is definition order: the original's search
+  callbacks' `Unk1` before a class defined later (APlayerEntity).
+
+<!-- archive: L2724-L2726 -->
+- **Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables** is the
+  constant of a removed function: a `static TSTRIPPED` stand-in at the end
+  of the file gives it (most player and enemy units).
+
+<!-- archive: L2727-L2730 -->
+- **A `static const` table** (internal linkage) waits for the end of the
+  unit: one the original writes where it is defined is `extern const`
+  (ANTCharEntity's trail times), and one written with a function's strings
+  is a static of that function (ACalamitous's cage names).
+
+<!-- archive: L2731-L2735 -->
+- **An inline getter that converts an int to a float** leaves its
+  int-to-float double in the unit that writes the class's vtable even when
+  `TSTRIPPED`: define it in its only reader's `.cpp` instead
+  (ANTCharEntity::GetUnk17C in ABarHudElement.cpp).
+

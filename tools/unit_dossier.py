@@ -8,7 +8,7 @@ Replaces dozens of serial grep/sed/find calls at the start of decompiling a unit
   - Toshi class registration summary (when present)
   - external callees & data labels with any existing declarations in include/
   - matching files in OpenBarnyard / OpenJPOG / OpenToshi
-  - existing line-numbered hits in docs/unit_notes.md
+  - per-unit notes from docs/units/<UNIT>.md (fallback: docs/archive/unit_notes.md)
 
 Usage:
   python3 tools/unit_dossier.py UNIT [--no-notes] [--no-refs] [--max-callees N]
@@ -240,24 +240,48 @@ def find_ref_files(stem: str) -> list[str]:
     return out
 
 
-def grep_unit_notes(terms: list[str], limit: int = 8) -> list[tuple[int, str]]:
-    notes = ROOT / "docs/unit_notes.md"
-    if not notes.exists():
-        return []
+def read_unit_notes(unit: str, terms: list[str], max_lines: int = 35, archive_limit: int = 8) -> tuple[str | None, list[str]]:
+    """Prefer the dedicated split file docs/units/<unit>.md; fall back to archive grep."""
+    rel_no_ext = unit.rsplit(".", 1)[0]
+    split_note = ROOT / "docs/units" / f"{rel_no_ext}.md"
+    if split_note.exists():
+        raw_lines = split_note.read_text(encoding="utf-8", errors="ignore").splitlines()
+        # Filter out HTML archive-line comments and blank-line runs for compact output
+        body = [l for l in raw_lines[3:] if not l.startswith("<!-- archive:")]
+        preview = []
+        for l in body:
+            if not l.strip() and (not preview or not preview[-1].strip()):
+                continue
+            preview.append(l[:200] + ("..." if len(l) > 200 else ""))
+            if len(preview) >= max_lines:
+                break
+        hdr = f"docs/units/{rel_no_ext}.md ({len(raw_lines)} lines, {split_note.stat().st_size} bytes)"
+        if len(body) > max_lines:
+            preview.append(f"... ({len(body) - max_lines} more lines; read docs/units/{rel_no_ext}.md directly)")
+        return hdr, preview
+
+    archive = ROOT / "docs/archive/unit_notes.md"
+    if not archive.exists():
+        archive = ROOT / "docs/unit_notes.md"
+    if not archive.exists():
+        return None, []
     pat = re.compile("|".join(re.escape(t) for t in terms if t))
     hits = []
-    for i, line in enumerate(notes.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+    for i, line in enumerate(archive.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
         if pat.search(line):
-            hits.append((i, line.strip()[:140]))
-            if len(hits) >= limit:
+            hits.append(f"L{i}: {line.strip()[:140]}")
+            if len(hits) >= archive_limit:
                 break
-    return hits
+    if not hits:
+        return None, []
+    rel_arch = archive.relative_to(ROOT)
+    return f"{rel_arch} archive hits (showing up to {archive_limit})", hits
 
 
 def main():
     p = argparse.ArgumentParser(description="Compact one-shot dossier for a decomp unit.")
     p.add_argument("unit", help="Unit path or basename (e.g. game/APlayerEntity.cpp or Unk7F135708)")
-    p.add_argument("--no-notes", action="store_true", help="Skip docs/unit_notes.md search")
+    p.add_argument("--no-notes", action="store_true", help="Skip docs/units/ notes lookup")
     p.add_argument("--no-refs", action="store_true", help="Skip OpenBarnyard/OpenJPOG/OpenToshi search")
     p.add_argument("--max-callees", type=int, default=35, help="Max external callees to list (default 35)")
     args = p.parse_args()
@@ -374,11 +398,11 @@ def main():
 
     if not args.no_notes:
         terms = [unit, stem]
-        nhits = grep_unit_notes(terms)
-        if nhits:
-            print(f"\n--- docs/unit_notes.md hits (showing up to 8) ---")
-            for ln, txt in nhits:
-                print(f"  L{ln}: {txt}")
+        nhdr, nlines = read_unit_notes(unit, terms)
+        if nhdr and nlines:
+            print(f"\n--- {nhdr} ---")
+            for l in nlines:
+                print(f"  {l}")
 
 
 if __name__ == "__main__":

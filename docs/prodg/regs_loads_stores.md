@@ -1,0 +1,717 @@
+# ProDG notes: Register allocation, CSE barriers, load/store order, indexing, and aliasing
+
+Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). See [`INDEX.md`](INDEX.md) for the full topic/rule map.
+
+## Codegen, scheduling, and matching idioms
+
+<!-- archive: L384-L389 -->
+- **`lwzx rIndex, rBase` vs `lwzx rBase, rIndex`:** indexing an array member
+  (`p->m_aItems[i]`) builds base + index, so the indexed load lists the base
+  first. Indexing a pointer variable (`TINT *aItems = p->m_aItems;
+  aItems[i]`) lists the scaled index first. Declare the pointer where it is
+  used (inside the loop or branch) so it doesn't take a register for the
+  whole function (ASoundManager `Unk7F03EB58`).
+
+<!-- archive: L396-L400 -->
+- **Element pointer before the value:** `T *p = &vec[0]; f = <value>;
+  p[n].x = f;` loads the elements pointer first and adds the offset after the
+  value; `vec[n].x = <value>;` computes the whole address first, and `f =
+  <value>; vec[n].x = f;` loads the pointer after the value (the sound
+  parser's float arrays).
+
+<!-- archive: L422-L428 -->
+- **One load for a group of member stores:** two stores through a pointer
+  member (`m_pText->a = x; m_pText->b = y;`) reload the member between them
+  (ProDG assumes an int or pointer store may change `this->m_pText`). When the
+  original shares one `lwz` for the stores, write `T *p = m_pText; p->a = x;
+  p->b = y;`. A later group after a call uses a *new* local (`pText2`): reusing
+  the first one changes the register numbers, because the original reloads
+  after the call. Menu code: `TUnk7F20EFA4::Unk7F2102EC`.
+
+<!-- archive: L438-L441 -->
+- **Brute-force store order:** when a block of 4 to 6 independent stores differs
+  only in order, try every permutation with `tools/fncmp.py -q` (24 to 720
+  compiles). The match is often the natural order (`TUnk7F20EFA4::Unk7F210674`
+  and `TUnk7F20DA24::Unk7F20E14C`: matrix stores in index order).
+
+<!-- archive: L470-L473 -->
+- **Results stored last:** When the original computes all of a vector
+  result before storing any of it (stores bunched at the end), compute into
+  locals first, then store: writing the members one by one makes GCC store
+  each as soon as it is ready (it can't rule out aliasing with the input).
+
+<!-- archive: L495-L500 -->
+- **A member reloaded in a long `if` chain:** CSE follows a limited number of
+  branches, so a chain of `if (m_pType == X) return ...;` tests reloads
+  `m_pType` partway down. Writing a group as separate `if`s with the same
+  return (`if (a) return TFALSE; if (b) return TFALSE;`, merged into one
+  block later) instead of `if (a || b) return TFALSE;` gives the same code
+  but a longer path, so the reload moves earlier (PPropertyValue::IsEmpty).
+
+<!-- archive: L523-L524 -->
+- **`(a > b) * 2`:** `TBOOL b = a > c; i = b * 2;` gives `fcmpu cr7; mfcr;
+  rlwinm rX, rX, 31, 30, 30`; `?:` with constants gives branches.
+
+<!-- archive: L541-L543 -->
+- **Pointer reloads:** Separate statements storing through a member or global
+  pointer reload it (aliasing); caching in a local pointer or using an inline
+  setter keeps it in a register.
+
+<!-- archive: L544-L546 -->
+- **Address arithmetic shape:** `(TUINT)p + size + 0xC` emits `add; addi`,
+  whereas an inline returning `(void *)((TUINT)this + 0xC)` followed by `+ size`
+  emits `addi; add` on the same register.
+
+<!-- archive: L557-L560 -->
+- **Saved condition register (`mfcr` / `mtcrf 128`):** A pointer compared with
+  0 once and tested again in a loop (`TThread *p = ...; while (...) { if (p ==
+  TNULL) ... }`) keeps the comparison in a saved CR; a `TBOOL` local becomes
+  `li 1` / `li 0` instead (`TNativeFile::ReadAligned`).
+
+<!-- archive: L561-L563 -->
+- **One local for two results:** When the original keeps two calls' results in
+  the same saved register, declare one local at the top and assign it in both
+  blocks (`TNativeFile::ReadFile`).
+
+<!-- archive: L564-L567 -->
+- **`add rD, rOffset, rBase`:** In `TOrderTable::Unk7F2B30A4`, `&p[i]`,
+  `p + i`, `i + p`, `(TUINT8 *)p + i * size` and `(TUINT)p + i * size` all
+  gave `add rD, rBase, rOffset`. Only `(void *)(i * sizeof(T) + (TUINT)p)`
+  (integers, offset written first) gave the original's offset-first `add`.
+
+<!-- archive: L612-L614 -->
+- **`return x > 2` through `cr7`:** `cmpwi cr7, r0, 2; mfcr r3; extrwi r3, r3,
+  1, 29` is a plain `x > 2` (bit 29 is cr7's GT); `x == 2` is `xori; subfic;
+  adde`.
+
+<!-- archive: L651-L657 -->
+- **Zero index in a register (`li rN,0; lwzx; ori|rlwinm; stwx`):** a word
+  chosen by `a_iBit / 32` in an inline function keeps the index in a register
+  even for a constant bit. This is Toshi's `TBitField<N>::Set`
+  (`include/toshi/TBitField.h`): the lexer flags (`TFileLexerUTF8::m_oFlags`,
+  `PPropertyReader::Load`) and `ANTWorldEntity::m_oUnk84` (APatrick, AVlad,
+  AGorilla, ...). Several `Set(bit, TTRUE)` calls in a row merge into one
+  `ori` (`ANTCharEntity`'s `0x17`).
+
+<!-- archive: L658-L661 -->
+- **A bool kept in a register before a test (`li r11,0 ... li r11,1;
+  cmpwi r11,0`):** an inline function returning `a == X || a == Y`, called
+  from another inline function (`~Token` calls `IsStringType`). The same
+  `||` written in the caller gives only branches.
+
+<!-- archive: L671-L673 -->
+- **Store order of independent member stores:** the scheduler tends to move
+  the first source store to the end: `a = 0; b = 0; c = 1;` comes out as
+  `b, c, a`. Write the original's last store first (ADanny).
+
+<!-- archive: L674-L677 -->
+- **A downcast pointer through a local:** `AEnemy *p = (AEnemy *)((TUINT8 *)q
+  - 0x10); p->Virtual();` gives `subi r3,r3,0x10; lwz r9,0x24(r3)`; the same
+  cast inline in the call loads the vtable from `q` first (`lwz r9,0x14(r3);
+  addi r3,r3,-16`).
+
+<!-- archive: L678-L694 -->
+- **The high half of a float constant hoisted into a saved register**
+  (`lis rN,K@ha` early, often before a call, and `lfs fX,K@l(rN)` at each
+  later use; the constant also comes first in the function's `.rodata`).
+  The source names the constant once before any real use, and the later
+  uses share that address (CSE). Three forms matched:
+  - a `const` local: `const TFLOAT fMinSpeed = 0.1f;` declared in the same
+    block just before `if (!(pMotor->Speed() <= fMinSpeed))` (ADanny, three
+    functions: the `lis` then comes before the virtual call);
+  - a dead store: `TFLOAT fWidth = 0.0f;` before a loop that sets
+    `fWidth` each time round, with `0.0f` also used inside the loop (the
+    loop's `0.0f` then loads through the saved `r16`);
+  - an inline helper whose constant argument folds away:
+    `UnkColour(r, g, b, 1.0f)` returning `... | (TINT)(a * 255.0f)` gives
+    `ori rX, rY, 0xff`, yet 1.0f is already in the pool and its address
+    is kept for the later `1.0f` stores. The same colour written with
+    `| 0xFF` puts 255.0f first and loads 1.0f fresh each time.
+  A local float holding the constant does not do it (it gets a saved FPR).
+
+<!-- archive: L793-L801 -->
+- **A null test jumping past a later identical test (jump threading):** when
+  an inline stores a pointer to memory and then tests it (`m_pPtr = p; if
+  (m_pPtr) ...`), GCC knows the stored word equals `p`, so a following
+  inline that reloads and tests the same word (`if (!m_pPtr) return
+  empty;`) is threaded: the first `beq` jumps straight to the "null" path.
+  If the original's first `beq` goes to the reload instead, it tested the
+  local value read before the store (`if (p) ...`). Toshi's `TPString8`
+  copy constructor is written that way (ANickToonsWorldState, ASoundBank::
+  LoadBank).
+
+<!-- archive: L802-L809 -->
+- **Saved registers holding local addresses in a different order, nothing
+  else wrong:** a test of a parameter written through an inline function
+  (`static inline TBOOL IsSecondIndex(TINT i) { return i == 1; }`, used in
+  both `if`s) gives the inline's argument its own pseudo-register, which
+  changes the allocation priorities: TUnk7F203F38::Unk7F204564 went from 9
+  differing instructions (three swapped `addi rN,r1,X` registers) to a
+  match. A local copy (`TINT iMode = a_iUnk;`) or a `TBOOL` local does not
+  do it. The permuter found this one (`inline_fn`).
+
+<!-- archive: L817-L827 -->
+- **A loop on a member keeps an invariant inside it (`load_mems`):** when the
+  original copies a value into a fresh register before a loop (`fmr f13,f0`),
+  stores it back after the loop, and recomputes an expression of other
+  loaded values in every pass (`fadds f0,f12,f12` inside a two-instruction
+  loop), the source loops on the members themselves (`while (2.0f *
+  m_fPeriod <= m_fPhase) m_fPhase -= 2.0f * m_fPeriod;`). The loop pass
+  does not hoist the expression because it reads memory the loop stores to;
+  its last step (`load_mems`) then moves the loads and the store out of the
+  loop but leaves the arithmetic in it. Written with locals, CSE and the
+  loop pass hoist the doubling and the copy disappears (Unk7F1DB0E0::Update).
+
+## Naming discipline and C library (`newlib`)
+
+<!-- archive: L929-L930 -->
+- **Indexed stores:** `p[i] = x` gives `stwx rX, idx, base` (index first);
+  `T **pSlot = p + i; *pSlot = x` gives `stwx rX, base, idx`.
+
+<!-- archive: L937-L940 -->
+- **Stores of constants** to different fields come out in an order unrelated to
+  the source (the scheduler reorders them); search the permutations of the
+  statements (4 statements: 24 compiles) before giving up on a store-order
+  difference.
+
+<!-- archive: L947-L954 -->
+- **Store order of a constructor follows the members' offsets:** the original
+  source assigns members in declaration order (offset order). Writing the
+  stores in any other order makes GCC's scheduler emit a different, hard to
+  predict order (`TUnk7F20DA24`'s 26 stores, `Unk7F20E1F0`'s three: only the
+  offset order matched; try it first before permuting). It is not a rule:
+  `ASpriteShader`'s constructor only matched with OpenToshi-like grouping
+  (counts, materials, limits, flags, render state...), found with a
+  statement-order hill climb (move one line at a time, keep the best).
+
+<!-- archive: L967-L974 -->
+- **Calls on a member object are direct:** `m_oPicture.GetDimensions(...)`
+  compiles to a direct call of the base function (not a vtable call) when the
+  member's class does not override it, so the original's `bl fn_7F2AC9C4` on
+  `this + 0xB4` comes from a member, not a pointer.
+
+---
+
+*Per-unit decompilation findings live in [`unit_notes.md`](unit_notes.md).*
+
+<!-- archive: L976-L982 -->
+- **One set of loads, two sets of stores:** when the original loads a
+  vector's four words once and stores them to a member *and* to an unused
+  stack slot, the copy went through an inline setter that takes the
+  `TVector4` by value (`void SetX(TVector4 v) { m_vX = v; }`): the by-value
+  temporary is stored, and the member gets the same registers. A plain
+  assignment gives only the member's stores; a named local copy stores the
+  local and reloads it (APlayerEntity slot 11, `SetRespawnPoint`).
+
+<!-- archive: L991-L991 -->
+- **Alignment 16 of a base class with a `TVector4` first member:** the derived class's data starts at the next 16 (0x30 for a 0x28-byte base), but the vtable pointer stays at 0x24. Use `__attribute__((aligned(16)))` on the member (`TUnk7F0882E4::m_vPos`); a padding member would move the vtable.
+
+<!-- archive: L995-L995 -->
+- **A temporary `TVector4` copied into a model field (`m_vUnk20 = TVector4(...)`) is compiled differently in the original (direct frame loads and stores, no register for its address) than by this compiler (loads through a register or the last store through a register).** Not solved: named locals, `Set`, one shared local and per-block locals were tried (`Unk7F089CDC::Unk8`, `Unk7F087768`).
+
+<!-- archive: L996-L997 -->
+- **The same for a local `TRenderContext::PROJECTIONPARAMS` filled field by field (`ABINKMoviePlayer::BeginRender`):** this compiler keeps `addi r27, r1, 0x8` from the start and passes `mr r4, r27`; the original passes `addi r4, r1, 0x8` at the call. The register comes from the inline `TVector2()` constructor's `this`: with `TVector2`'s constructors removed (a test only), the function matches. So the original's `TVector2` (or its use here) had no constructor call; not solved without changing the shared header.
+
+<!-- archive: L999-L999 -->
+- **A `TClass *pClass = &T::ms_oClass;` local before `obj->GetClass()->IsA(pClass)`** makes ProDG load the class address (`lis/addi` into a callee-saved register) before the virtual call, as in the original. Passing `&T::ms_oClass` directly loads it after the call.
+
+<!-- archive: L1002-L1002 -->
+- **A fixed-count loop over a member array: down-counter or end pointer.** `for (i = 0; i < 3; i++) if (pObj->m_ap[i]) ...` with the element read into a local through the object pointer gives the original's down-counter (`li r30,3 ... subic. r30,r30,1; bne`); taking the array into a local first (`T **pp = pObj->m_ap;` then `pp[i]`) gives an end-pointer compare (`cmpw r31,r29; ble`) instead (game/Unk7F055728.cpp's FX material loops).
+
+<!-- archive: L1006-L1006 -->
+- **A small local matrix built from setters vs member stores:** `m.m_aVectors[0].Set(x, y)` on a stack local puts `&m.m_aVectors[0]` in a register and stores through it; direct member stores (`m.m_aVectors[0].x = x;`) are frame-relative. When the original computes the destination (`&obj->m_oTransform`) and loads the scale once before building the local, take both into locals first. A 0.0 held in a saved FPR from entry and used only for the local's zeros is a `TFLOAT fZero = 0.0f;` declared at the top. (HUD constructors split from game/Unk7F202744, see unit_notes.)
+
+<!-- archive: L1009-L1009 -->
+- **Indexing a vector's components:** `v.AsArray()[i]` (an inline member returning `(TFLOAT *)this`, as in OpenToshi) makes ProDG keep `&v` in a saved register across the loop (`addi r28,r1,0x38` once, then `lfsx f0,r28,rI`); a cast `((const TFLOAT *)&v)[i]` folds the frame offset into each access and leaves no such register (AGndMotorComponent fn_7F0B6918).
+
+<!-- archive: L1012-L1012 -->
+- **`T::GetSingleton()->F(...)` vs `T::ms_pSingleton->F(...)`:** when the arguments contain calls (`*Owner()->Box()`), an inline `GetSingleton()` call in the object expression is precomputed with them, left to right, so the singleton is loaded first into a saved register (`lwz r30,lbl_801958E8` before the argument's virtual call); a plain `ms_pSingleton->` is loaded last, straight into r3 (ANTCharEntity fn_7F0777E4, AGndMotorComponent fn_7F0B7290).
+
+<!-- archive: L1013-L1013 -->
+- **An array base kept in a register:** `T &operator[](int i) { T *p = m_aItems; return p[i]; }` makes ProDG keep `&array.m_aItems[0]` (from the constructor loop) in a saved register and index it with `mulli; lwzx base,off`; `return m_aItems[i];` folds the member offset into the index instead (`addi off,off,0x10; lwzx this,off`).
+
+## A float constant used several times in a constructor
+
+<!-- archive: L1022-L1029 -->
+- **Where that local is declared decides where the load goes.** When the
+  original loads a constant into a saved FPR between two calls, before any
+  use there (`TUnk7F213EE8::Init`: `lfs f29` right after one call, used
+  only after two more), declare the local in that stretch:
+  `TFLOAT fKnobStart = 0.0f;` just after the first call. As a literal at
+  its first use, the load sat after the later calls (20 instructions off);
+  declared at the top of the function, it moved too early; a `const` local
+  there instead keeps only the address high half in a saved register.
+
+<!-- archive: L1032-L1032 -->
+- **An inline constructor keeps `&local` in a register:** a `TNativeFileInfo` (TString8 and two ints) with an inline constructor that zeroes the two ints (`ASoundFileInfo`) makes ProDG keep its address in a saved register for the constructor, the call and the destructor; the plain struct is addressed from `r1` each time. The constructor can be empty and belong to a member: a local `TRenderContext::PROJECTIONPARAMS` whose centre and scale were `TVector2`s (empty `TVector2() {}`) kept `addi r29, r1, 8` from its declaration to the call; with plain float pairs it is `addi r4, r1, 8` at the call (AGUIDisplayContext::BeginScene, ABINKMoviePlayer::BeginRender).
+
+<!-- archive: L1034-L1034 -->
+- **`v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`:** an inline accessor that returns the element pointer (`T *Data()`) puts the base in a pseudo before the call, and the index add (`add r9, r28, r29`) comes after the call at the store; with `At(i)` (or pointer arithmetic written out) the whole element address is computed before the call. If the original loads the base before a call and adds the index after it, use `Data()[i]` (APropShakable::Unk7F084654).
+
+<!-- archive: L1045-L1045 -->
+- **A pointer variable per lookup stops GCC from folding the field offset into the base** (`pTo = &m_aoBeams[pBeam->m_iUnkA0]; pTo->m_pUnkA4` gives `add; lwz 0xA4(rX)`, where `m_aoBeams[idx].m_pUnkA4` gives `addi base,0xA4; lwzx`). Two induction pointers in a loop (`pFollower` returned, `pCheck` tested) come from keeping both variables in the source.
+
+## Findings from the walk-bar and TGUIElement units
+
+<!-- archive: L1051-L1051 -->
+- `TString8::Format` returns `*this`: `TGUIManager::Error(str.Format(...))` leaves the address in r3 for the call (no reload), `str.Format(...); Error(str)` reloads it.
+
+## Findings from the camera controller unit (Unk7F06FAC0)
+
+<!-- archive: L1083-L1083 -->
+- A local that must live on the stack (floats the original stores and reloads around calls) is best declared as a `TVector3` and assigned member by member; plain `TFLOAT` locals stay in callee-saved registers. Stack slot order follows declaration order, so declare scratch vectors (`vDelta`) before the ones copied from the camera.
+
+## Idioms found in the Unk7F21863C pieces
+
+<!-- archive: L1093-L1093 -->
+- A virtual call through `((T *)((TUINT8 *)base + 0xB8))->F()` folds the offset into the vtable load (`lwz r9,0x100(r3)`); the original's `addi r3,r3,0xB8; lwz r9,0x48(r3)` needs a named local pointer first.
+
+## Switch on an unsigned value, struct copy forms, and statement-order hill climbs (particle units)
+
+<!-- archive: L1102-L1102 -->
+- A run of independent member stores in a reset function (28 default values in `TUnk7F226548::Unk12`) has one source order that gives the original's schedule, and the original's `addi rN, r31, off` pointer registers show an inline `TVector4::Set(...)` of a member vector. Find the order by script: compile each swap of two statements with `tools/fncmp.py FILE SYM TARGET -q -- -fno-repo`, keep the swap if the differing count drops, repeat until it stops (about 2 rounds of 400 compiles, each 0.6 s).
+
+<!-- archive: L1103-L1103 -->
+- A block of independent local computations (positions from a rectangle and margins) has one source order whose register allocation matches: the scheduler hides the order, but the register numbers follow it (which value gets the volatile `r12` and which a saved register). Write every permutation as a whole file and run `tools/fncmp.py SRC SYM SYM --sweep FILES...` (720 orders of 6 statements compile in about 5 s; split more than ~2000 files into chunks, or the argument list is too long). Five GUI `Paint` functions went from about 40 to 2 differing instructions this way.
+
+<!-- archive: L1104-L1105 -->
+- A field read through an inline accessor (`oOffset.GetWidth()`) uses the object's address register (`lwz r0, 0x8(r30)`, `this` of the accessor); the plain field read (`oOffset.m_iWidth`) addresses the stack directly (`lwz r0, 0x10(r1)`).
+
+## Findings from the GUI system unit (AGUISystem)
+
+<!-- archive: L1126-L1126 -->
+- **Order of locals decides which saved register each loop constant gets.** `TClass *pClass = &X::ms_oClass; const TCHAR *szName = "..."; Create(pClass, szName, TNULL);` inside the loop matched the original's `r22`/`r21` for the two `lis` halves; the literal arguments in the call, or the locals in the other order, swap them.
+
+<!-- archive: L1128-L1128 -->
+- **A 16-byte aligned member rounds the class size up.** The original allocates `TViewport` with 0x440 bytes and its subclass's data starts at 0x440, while its vtable pointer is at 0x430: the projection matrix in its render context is `__attribute__((aligned(16)))`, which pads the class from 0x434 to 0x440.
+
+## Findings from ATimmy
+
+<!-- archive: L1133-L1133 -->
+- **A global's full address in a saved register (`lis r9; addi r30, r9, X@l`, then `mr r5, r30` and later `mr r4, r30`)** comes from passing the global by reference to an inline function that uses it twice or passes it on. Written directly at both calls, GCC shares only the `lis` and repeats the `addi` at each use. ATimmy slot 141: `static inline TUnk7F02496C *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)`.
+
+<!-- archive: L1134-L1134 -->
+- **Global first in `==` gives `cmpw r0, r11`:** `g_strX.m_oString == pFrame->m_strName` loads the global into r0 and compares it first; the other order gives `cmpw r11, r0`.
+
+<!-- archive: L1135-L1135 -->
+- **A known zero reused for a store:** after `cmpwi r28, 0; bne` the compiler stores `r28` for a later `= 0` on that path (`stw r28, 0x524(r31)`); the source has a plain `= 0`.
+
+<!-- archive: L1136-L1137 -->
+- **`new T` with the wrong `li r3, N`** means the class's declared size is wrong: pad the header class to the original's size.
+
+## Findings from AMiniFleabot
+
+<!-- archive: L1176-L1180 -->
+- A file-local inline that takes the entity pointer
+  (`GetModelRef(ANTWorldEntityAnimated *)`) gives the base pointer its own
+  register (`addi r9,r31,0x10; lwz r11,0xd0(r9); mr r28,r9`) that a later
+  `ANTCharEntity *pChar = this` shares. Reading `m_pAnimD0` directly folds
+  the base offset into the load.
+
+<!-- archive: L1181-L1184 -->
+- A float constant held in a callee-saved register across a call it is
+  not an argument of (`lfs f31,...` before the call, `fmr f1,f31` after)
+  is a local initialised before the call: `TFLOAT f = 0.0f; Call1();
+  Call2(f);`. A literal argument is loaded after the call.
+
+## Findings from AEnemy
+
+<!-- archive: L1194-L1199 -->
+- A virtual call through a base subobject puts `this+0x10` in a
+  callee-saved register. A field read through `ANTCharEntity *pChar = this`
+  declared in the same block reuses it (`lwz r0,0x294(r29)`); a `pChar`
+  declared earlier in the function gets its own register and a copy
+  (`addi r27,r31,16; mr r29,r27`). Declare `pChar` just before its first
+  use, once per block, and keep the virtual calls on `this`.
+
+<!-- archive: L1218-L1220 -->
+- `TBOOL b = TTRUE; if (!(x & m)) b = TFALSE; if (b)` gives the original's
+  `li r11,1; andi.; bne; li r11,0; cmpwi r11,0`; the `b = TFALSE` first
+  form puts `li 0` first.
+
+## Findings from AEnemyBehaviour
+
+<!-- archive: L1240-L1251 -->
+- **Indexed-access operand order:** `p[i]` through a pointer local gives
+  `lwzx rD,rIdx,rBase`; a member array indexed directly, an inline
+  `T &operator[]`, or `T *pElem = &p[i]; *pElem` gives `lwzx rD,rBase,rIdx`;
+  Toshi's `(T *)(i * sizeof(T) + (TUINT)m_pData)` (dynamic vector
+  `At`/`PushBack`) gives `add rD,rOff,rBase`. A lone swapped indexed load
+  or `add` is usually one of these (19 functions matched this way).
+  Calling an inline member function on an element of a member array
+  (`m_pParameters[i].GetName()`, `m_pRootComponents[i].GetMarginLeft()`)
+  also gives `add rD,rOff,rBase`; the field read directly, a pointer local
+  or a reference local give base first. Index again at every use instead of
+  caching the element (TGUIStyle `Serialise`, `HitTest`, `Paint`,
+  `DeclareParameter`).
+
+<!-- archive: L1288-L1290 -->
+- **`bool b = expr;`** gives `li 1; test; bne; li 0`, and `!b` for a `bool`
+  gives `xori r3,r3,1`. `bool` is 4 bytes with this compiler, so a field
+  read with `lwz` then `xori 1` is a `bool`.
+
+<!-- archive: L1291-L1293 -->
+- **`p->IsA(&X::ms_oClass)`** (TObject's inline) loads the class address into
+  a saved register before the `GetClass` call; `p->GetClass()->IsA(...)`
+  loads it after. `IsExactly` is `GetClass() == &X::ms_oClass`.
+
+<!-- archive: L1303-L1305 -->
+- **An unused postfix `it++`** that returns a copy still stores the old node
+  to a stack temporary; `++it` doesn't. Give iterators both and use the one
+  the original's code shows.
+
+<!-- archive: L1306-L1307 -->
+- **Return order:** `if (p == NULL) return -1; return F(p);` lays out the
+  `F` path first; write the test the other way round for the other order.
+
+<!-- archive: L1336-L1341 -->
+- **`T *p = a ? a : F();`** into a new local, then `if (p == NULL) return`,
+  keeps one null test that later code can reuse: a base-class conversion of
+  `p` in a loop (`p != q` with `q` of a base type at offset 0x18) reads the
+  saved test from `cr4` (`mfcr`/`mtcrf` in the prologue/epilogue). Writing
+  `if (!a) a = F(); if (!a) return` on the parameter lets GCC thread the
+  first test into the second (`mr.` twice), and the loop tests again.
+
+## Findings from ACalamitous
+
+<!-- archive: L1368-L1370 -->
+- **Storing one of two constants through a pointer:** `if (c) p->m = -2;
+  else p->m = -3;` gives `cmpwi; li r0,-3; bne; li r0,-2; stw r0`. The `?:`
+  form loads the first constant into another register before the compare.
+
+<!-- archive: L1398-L1400 -->
+- **A pointer kept in a second register** (`addi r30,r31,0x10; mr r28,r30`)
+  is a local `Base *p = this` declared after the first uses of `this`
+  converted to that base: the earlier uses take r30, the later ones r28.
+
+## Findings from the shield, weapon and GUI units
+
+<!-- archive: L1561-L1568 -->
+- **`&array[i]` of a member array: (i*size + this) + offset needs a
+  reference.** The C++ front end turns `&m_aArr[i]` (and `m_aArr + i`) into
+  pointer arithmetic, which folds the member offset into the index first:
+  `slwi; addi rX,rX,0x70; add rX,this,rX`. The original's `slwi; add
+  rX,rX,this; addi rX,rX,0x70` is an array reference whose address is
+  taken by binding a reference: pass `m_aArr[i]` to an inline taking
+  `T &` (AParticle's `SetMatrix`). A local reference
+  (`T &r = m_aArr[i]; p = &r;`) does not help.
+
+## Findings from the ghost units and AFairy
+
+<!-- archive: L1581-L1593 -->
+- **A struct copied from a by-value parameter uses direct stack loads.**
+  Copying a call's or an inline operator's returned `TVector4` straight into
+  a reference or member (`a_rOut = Unk7F0847A8();`,
+  `p->m_vUnk10 = a + b;`) reads the temporary through a base register
+  (`addi r9,r1,8; lwz r8,8(r1); lwz r0,12(r9)...`), so GCC tail-merges the
+  copy with a matching one or reloads the words. When the original reads all
+  four words with `lwz rN,off(r1)` (or reuses the registers it just stored),
+  the value went through a by-value parameter of a small inline:
+  `static inline void CopyVector(TVector4 &o, TVector4 v) { o = v; }`
+  (ABoxGhost, AFlyingDutchman slot 61) or
+  `SetPosition(AParticle *p, TVector4 v) { p->m_vUnk10 = v; }` (AFairy). A
+  named local (`TVector4 v = f(); o = v;`) does not help: it is the same
+  temporary.
+
+<!-- archive: L1610-L1617 -->
+- **A unit's zero-initialised pointer that sits among the template statics
+  at the end of `.sbss`** (with `_t14TGlobalEmitter...` and `__sn_` guards,
+  not in the unit's own `.sbss` range) is a common symbol: a static class
+  member defined without an initialiser (`TUnk8005D1E8
+  *AEnemyBehaviour::ms_pLOSCallback;`, `nm` shows `C`). A file-scope
+  `static` goes into the unit's `.sbss`, and a plain global without
+  `static` is `B` (C++ has no tentative definitions), so both move the
+  `r13` offsets of everything after them when the unit links.
+
+<!-- archive: L1627-L1631 -->
+- **Base sub-object pointers:** in the AGhost classes `ANTCharEntity` sits
+  at `this + 0x10`. Taking `static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))`
+  into a local before `new` gives the original's early
+  `addi rN,r31,0x10`; members reached through `this` fold the offset
+  (`stw r0,0x18c(r31)`).
+
+## Findings from the bomb projectile units
+
+<!-- archive: L1637-L1640 -->
+- **Consecutive stores often come out in reverse source order.** Two
+  member stores (`m_pUnk48[0] = a; m_pUnk48[1] = b;`) or the x/y/z of a
+  vector can be emitted last-first. Try every order of the statements
+  before changing anything else.
+
+<!-- archive: L1641-L1645 -->
+- **In a longer run of stores of one constant, the last one moves to the
+  top.** `a = 0; b = 0; ... h = 0;` comes out as `h, a, b, ..., g`, and when
+  the run starts with a halfword store the first statement gets its own
+  `li rN,0`. So find the store the original emits first and write it last
+  (the ribbon particles' state clear and constructor, game/Unk7F229810).
+
+## Findings from the projectile, pickup and weapon units (second round)
+
+<!-- archive: L1689-L1693 -->
+- **A TRef getter's result kept as a raw pointer:** `ANamedAnimationSet
+  *pSet = x.m_oUnk18.GetNamedAnimationSet();` builds the TRef temporary,
+  copies its pointer to a saved register and releases the temporary at the
+  end of the statement; later calls use the register (`mr r3,r28`). A named
+  `TRef` block with `pSet = oSet.Get();` inside gives a different order.
+
+<!-- archive: L1709-L1711 -->
+- **A temporary argument is built after the object pointer is loaded;** a
+  block-scoped named object (`{ TString8 s(p, 0); i = q->m_p->F(s); }`) is
+  built first and the pointer loaded after (APickupMega's locator loop).
+
+<!-- archive: L1719-L1722 -->
+- **Function order is not checked by `fncmp`.** A unit whose functions all
+  verify can still fail the checksum because two definitions are swapped;
+  compare the `.o` symbol order with `symbols.txt` before linking.
+
+## Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)
+
+<!-- archive: L1765-L1770 -->
+- `_GLOBAL_.I/.D.<name>` is named after the file's first global, which for
+  a class file is `GetClass__C<class>`; rename the pair after a split.
+  An initialised global variable counts too: defined above `GetClass` it
+  names the pair (`_GLOBAL_.I.s_fAPlayerBehaviourSpeed`), so a unit's
+  `.sdata` definitions go after the first function when the original's
+  pair is named after `GetClass` (APlayerBehaviour).
+
+<!-- archive: L1785-L1790 -->
+- `&m_aArray[i]` is turned into pointer arithmetic by the front end and
+  emits `addi rX,rX,offset; add rX,this,rX`; the original's
+  `add rX,rX,this; addi rX,rX,offset` (AProjectileCleft and
+  AProjectileFreezeRay trail matrices) is not reproduced by references,
+  casts, accessors or `+ i` forms; only an explicit integer sum gives it.
+
+## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+
+<!-- archive: L1832-L1832 -->
+- **`u16 field = u16 + u32` loads only the low half of the u32:** the front end narrows the sum to 16 bits, so a `TUINT` member is read with `lhz +2`. The original's `lwz` and full `add` come from a sum the front end can't see into, such as an inline function that returns `TUINT` (`field = GetMeshVertex(v)`; inlining is done on RTL, after the narrowing). A local `TUINT` temporary does the same but doesn't schedule the same way (game/Unk7F21BEE4.cpp).
+
+<!-- archive: L1844-L1844 -->
+- **`if (a != 0) x = a; else x = m;` vs `if (a == 0) a = m;`:** the if/else into a new local gives the original's `mr r0,rA; cmpwi rA,0; bne; lwz r0,...` (the switch value in r0, the argument kept in its saved register); assigning to the parameter, `?:`, or a copied local all reuse the argument's register (fn_7F07F1A4).
+
+<!-- archive: L1846-L1846 -->
+- **`&member_struct` in a saved register before a loop:** when the original computes `addi rN,this,off` (a member object's address) just before a loop and uses it only after, the source reads the member's pointer through an inline getter of the member object (`m_oComponents.GetNavigator()`): the getter's `this` is the address, and the loop pass hoists it. Reading the pointer member directly folds the offset into the load (ANTCharEntity slots 6 and 11).
+
+<!-- archive: L1847-L1847 -->
+- **A local pointer to a member object that the match seems to need (`T *p = &m_oX; p->Update(); f(p->m_fY);`) is usually an inline member function of that object's class:** the inline's `this` keeps `this + off` in its own register the same way. `m_oX.Update(); f(m_oX.GetY());` matched in APickupSphere and APickupInvulnerability (`TUnk7F1E6C70::GetValue`, `TUnk7F1E50DC::IsFinished`/`GetValue`, `TUnk7F1E8F14::HasParticle`). A new inline in a class whose vtable a Matching unit emits must be `TSTRIPPED` and defined after the class, or that unit gains an out-of-line copy.
+
+<!-- archive: L1855-L1855 -->
+- **A base class's inline virtual called by name** (`ANTWorldEntity::Unk7F084810(a_iState, a_fTime);`) gives the base's store order inside an override; writing the same stores out may schedule them differently (ANTCharEntity slots 25 and 61).
+
+<!-- archive: L1866-L1874 -->
+- **A member struct's fields stored through their own pointer register:**
+  when the original writes a member struct's fields as
+  `addi r11,this,off; stw rA,off(this); stw rB,8(r11); ...` (the first
+  field through `this`, the rest through the new register), the source
+  called an inline member of the struct (`m_oUnk2C.Reset()`); the same
+  stores written field by field all go through `this`. In the same
+  constructor the other scalars had to be in the initialiser list, not the
+  body, to get the original's store order. (Music manager constructor
+  `fn_7F039DC4`.)
+
+<!-- archive: L1907-L1913 -->
+- **A by-value class parameter can be what makes a store reuse registers:**
+  `p->v = a + b;` (TVector4 with a user copy constructor) copies the sum's
+  temporary into `p->v` through a pointer register (`addi r7, r1, 8; lwz r0,
+  12(r7)`, only the first word taken from a register). An inline setter
+  taking the vector by value, `void SetPosition(TVector4 v) { m_v = v; }`,
+  stores the same four loaded registers into the parameter's slot and into
+  `m_v`, with no reloads (AParticle in Timmy's shield units).
+
+<!-- archive: L1918-L1925 -->
+- **One variable reused by two loops gets one register for both:** a
+  pointer declared at function scope and assigned in two loops
+  (`AProjectile *p;` then `p = it; ++it; p->F();` and `p = list.Back();
+  ... calls ...`) lives across calls in the second loop, so the first loop
+  also keeps it in a callee-saved register (`mr r30, r3` at the loop top,
+  where `r3` held the comparison's load). A separate block-local pointer in
+  the first loop uses a scratch register and no copy (TUnk80195C20's
+  destructor).
+
+<!-- archive: L1947-L1955 -->
+- **Two flags in swapped saved registers** (APlayerEntity slot 173): the
+  declaration order of the two locals does not change which gets r24 and
+  which r25. decomp-permuter "fixed" it by wrapping one assignment in
+  `do { } while (0)`, which is banned here; that hints the register goes by
+  how heavily GCC weights each variable (uses against live length), not by
+  declaration order. Moving a flag's initialisation to the top of the
+  function changes the scheduling instead (75 words off). An inline helper
+  computing the flag also did not swap them in this case.
+
+## Findings from the platform units (APropPlatform)
+
+<!-- archive: L2074-L2074 -->
+- **Read before the increment:** with the list pointer read through such an inline, `list[++i]` reads the list pointer before storing `i` (as the original does); `i++; list[i]` reads it after the store (the compiler can't move a load through a register past the store).
+
+<!-- archive: L2077-L2077 -->
+- **Base-class virtuals called through `this` vs data through a base pointer:** in a class whose `ANTCharEntity` part is at +0x10, the original's `lwz r9, 0x24(r31)` (vtable from `this`) with `add r3, r30, r3` (`r30 = this + 0x10`) is a call written without the `pChar` local (`Unk7F08461C(0)`); data reads through `pChar` use `r30`. Calling through `pChar->` loads the vtable from `r30 + 0x14` instead.
+
+<!-- archive: L2079-L2079 -->
+- **Early `return false` for a failed test:** `if (!f()) return false; ... return expr;` gives `beq` to a shared `li r3,0` at the end. `if (f()) { ... return expr; } return false;` loads `li r3,0` before the `beq` instead.
+
+<!-- archive: L2080-L2080 -->
+- **Inline `TObject::IsA(pClass)`:** the original loading `&X::ms_oClass` into a saved register before the `GetClass()` call is the inline `obj.IsA(&X::ms_oClass)`; `obj.GetClass()->IsA(&X::ms_oClass)` loads the class address after the call.
+
+## Findings from AWalkerShield, AWeaponShrinkGun and APhaseSoldierSummon
+
+<!-- archive: L2103-L2106 -->
+- **A method called through an inline operator reuses a saved register.**
+  `oAverage /= iCount;` (inline `operator/=` calling `Divide`) passes
+  `mr r3, r28` where `r28` already holds `&oAverage`; `oAverage.Divide(iCount)`
+  recomputes `addi r3, r1, 8`.
+
+<!-- archive: L2118-L2123 -->
+- **A constant set inside an inline method is loaded late.** `p->m_iCount++;
+  p->m_fTime = 1.5f;` written out loads 1.5 (`lis`/`lfs`) before the count's
+  update; the same two statements in an inline member (`m_oTimer.Restart()`)
+  load it after the count's store, and the struct's address stays in one
+  register (`addi r11, r10, 0x42c; lwz 4(r11); stw 4(r11); stfs 0x42c(r10)`).
+  The permuter shows it as "the value comes from an inline function".
+
+## An int constant converted to float at run time
+
+<!-- archive: L2130-L2138 -->
+- `li r0,32; xoris r0,r0,0x8000; ... lfd; fsub; frsp` converts a constant
+  int at run time. A literal, or a variable whose value CSE can see in the
+  same block, is folded to a float constant (and a bit cast of it to an int
+  constant). The original's form is an int local set once (`TINT iPage =
+  32;`) before a loop and converted after it: CSE loses the value at the
+  loop, and the later constant propagation cannot simplify a conversion, so
+  reload rematerialises the `li`. Assigning one variable several times
+  keeps it in a saved register instead (no rematerialised `li`). Nicktoons
+  Unite!'s particle manager start-up (the page shift from `(TFLOAT)iPage`).
+
+<!-- archive: L2199-L2202 -->
+- **A product stored to a member: through a named local or not changes the
+  order.** `TFLOAT f = a * k; p[i].m_f = f;` loads `a` before the array
+  pointer (`lfs; lwz; fmuls; add; stfs`); `p[i].m_f = a * k;` loads the
+  pointer first and swaps later registers.
+
+## Struct copies into locals, and loop counters
+
+<!-- archive: L2284-L2288 -->
+- **A nested plain struct member is block-copied.** The implicit copy
+  constructor copies scalar members one at a time (load, store, load,
+  store) but a plain struct member as a block (all its loads, then all its
+  stores). Three loads in a row before their stores mean those fields are
+  one struct member (game/Unk7F1D9410.cpp's `TUnk7F1D8D04::m_oLink`).
+
+<!-- archive: L2299-L2310 -->
+- **`mr rS, r9` in every branch, then `rS` passed after the join: GCSE
+  carried a frame address across.** When each branch of an `if` chain
+  forms `r1+off` (an inline member's `this`) and the code after the join
+  needs the same address, GCSE (`-fgcse`, on at `-O2`) copies it into one
+  saved register in each branch. That only says the slot is the same, not
+  the variable: in TUnk7F1E939C's `fn_7F1E9F34` the original declares a
+  separate `TVector4 vOffset` in each branch (one in an inner `{ }` block)
+  and the camera point and the velocity after it are new locals
+  (`TVector4 vCamera = ...;`, `TVector4 vVelocity = VEC_POSY * f;`) that
+  take the freed slot. One function-level `vOffset` assigned three times
+  copied through address registers and left 298 instructions different;
+  the block-scoped form matched.
+
+<!-- archive: L2322-L2330 -->
+- **An 8-byte local object passed by address to several calls: a
+  destructor decides whether its address stays in a register.** A class of
+  8 bytes or less with no user-declared destructor or copy constructor is a
+  register (DImode) candidate: each `&obj` is an `ADDRESSOF`, CSE merges
+  them into one pseudo, and the address lives in a saved register
+  (`addi r29,r1,8` once, then `mr r3,r29` at each call). With a declared
+  destructor (even empty `~T() {}`) the object is an ordinary stack slot and
+  every call forms `addi r3,r1,8` again (Nicktoons Unite!'s
+  TUnk7F055728::Unk7F0566D0 and its 8-byte GUI walker).
+
+<!-- archive: L2394-L2400 -->
+- **A constant held in a saved register across a call means an extra
+  inline level.** In `Push(T(9, GetString(x)))` the inline constructor's
+  constant argument is substituted, so `li rN,9` comes after the call.
+  When the constant first passes through an inline function's parameter
+  (`AddHint(9, 0x83)`, whose body builds `T(a_iId, GetString(a_iString))`),
+  it is copied into a pseudo before the call and stays in a saved
+  register (`li r27,9` before the call, `stw r27` after it).
+
+<!-- archive: L2401-L2403 -->
+- **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
+  user-written member-wise `operator=`.** The implicit assignment of such a
+  struct is a block copy (both loads, then both stores).
+
+<!-- archive: L2404-L2409 -->
+- **One zero register for stores of different widths means a chained
+  assignment.** `a16 = 0; b32 = 0; c16 = 0;` loads 0 into one register for
+  the halfword stores and another for the word store; `b32 = 0; a16 = c16
+  = 0;` (or any chain mixing them) stores all three from one `li r0,0`
+  (Nicktoons Unite!'s TUnk7F2204E4::Unk11; three different chain orders
+  give the same code).
+
+## Findings from APhaseSoldier and ACamera's HUD elements
+
+<!-- archive: L2449-L2452 -->
+- **`delete m_pX` on a member rereads it:** `if (m_pX) { m_pX->Remove();
+  delete m_pX; m_pX = 0; }` reloads `m_pX` and tests it again before the
+  virtual destructor call (the call in between may have changed it). Copying
+  the member into a local first tests it once.
+
+<!-- archive: L2453-L2455 -->
+- **`a[i]` in a loop with calls reloads the slot:** a `for (i = 0; i < 6;
+  i++)` over a member array whose body makes calls loads `m_a[i]` again after
+  each call; a local copy of the element loads it once.
+
+<!-- archive: L2456-L2460 -->
+- **A static aggregate with a non-constant member:** a function-local static
+  POD struct with a brace initialiser that names a variable is built by the
+  guarded initialiser as `memset(&s, 0, sizeof s)` then member stores. A
+  `TFLOAT[4]` static with the same initialiser, or a class with a
+  constructor, gives different code.
+
+## Findings from the behaviour units (AGiantClam, AFleabotBoss, AWalker, ACrocker, AZombie)
+
+<!-- archive: L2510-L2514 -->
+- **CSE substitutes registers that hold the same constant:** after
+  `if (iRoll == 1)`, storing `iRoll` may come out as a store of another
+  register known to hold 1 (here the task variable, initialised to 1). Doing
+  the other assignment first (`iTask = 0x55; m_iUnk128 = iRoll;`) keeps the
+  store of `r3`.
+
+## Findings from ACrockerBehaviour, AAIDefaultSchedules and APlayerSchedule
+
+<!-- archive: L2564-L2567 -->
+- **A constant's address half in a saved register:** when the original loads
+  `lis rN, const@ha` into a saved register right after an earlier call and
+  uses it after a later call, name the constant as a `const` local at the top
+  of the function (`const TFLOAT fLimit = 0.1f * 0.1f;`).
+
+<!-- archive: L2568-L2570 -->
+- **Separate pointer locals for separate tables:** two lists passed to many
+  calls in turn are two locals (`pList`, `pHit`); one local reassigned gives
+  one register fewer (r29-r31 instead of r28-r30).
+
+<!-- archive: L2601-L2605 -->
+- **`a_iCount > i` vs `i < a_iCount`:** with `i = 0` and a sum in another
+  register holding 0, `i < n` compares that register with `n` (`cmpw
+  rSum,rN`); `n > i` folds the 0 and compares `n` with an immediate
+  (`cmpwi rN,0; ble`). Use the form whose compare matches (APickupUnlimitedPower
+  `TUnk7F14A874::Unk7F14AA28`).
+
+<!-- archive: L2606-L2616 -->
+- **Base-pointer local read early, virtual calls on `this`:** in a class
+  whose base sits at `this + 0x10`, the original sometimes computes
+  `addi rB,this,16` in the first block, then calls virtuals by loading the
+  vtable through `this` (`lwz r9,0x24(this)`) and adjusting with `rB`. That
+  comes from `ANTCharEntity *pChar = this;` used for an early member read
+  (`pChar->m_vTranslation`, `pChar->m_oComponents.GetMotor()`), with the
+  later virtual calls written on `this`. Calling them on `pChar` loads the
+  vtable through `pChar` (`lwz r9,0x14(rB)`); with no early `pChar` read the
+  `addi` lands just before the first call (APlankton and ADoomsdayTrooper
+  slot 25).
+
+## A global read as a struct member is not moved above a pointer store
+
+<!-- archive: L2618-L2626 -->
+A load of a global scalar (`extern TINT g` or `static TINT g`) can be moved
+above an earlier store through `this` (for example `m_p = new X(...);
+m_p->F(g);` loads `g` before storing `m_p`, keeping the new pointer in a copy
+`mr r0,r3`). If the same word is read as a member of a struct global
+(`g_oColour.m_uiValue`), GCC 2.95 keeps the load after the store. A global
+set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
+.m_uiValue;`) keeps the dynamic initialiser and gives the scalar read.
+

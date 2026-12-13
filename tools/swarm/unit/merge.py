@@ -234,14 +234,16 @@ def main():
         if rc:
             print(f"merge: CONFLICT in {p}:\n{out}")
     if (wt / "notes.md").exists():
-        # Without the worker's own headings ("# Findings ..."): the entries
-        # are bullets under docs/prodg_notes.md's per-unit section.
+        # Append uncategorized worker findings to docs/prodg/recent_findings.md
+        # (leaving docs/prodg_notes.md as a compact topic router and
+        # docs/archive/prodg_notes.md untouched).
         notes = "\n".join(l for l in (wt / "notes.md").read_text().splitlines()
                           if not l.startswith("#")).strip()
         if notes:
-            doc = REPO / "docs/prodg_notes.md"
-            doc.write_text(doc.read_text().rstrip("\n") + "\n" + notes + "\n")
-            paths.append("docs/prodg_notes.md")
+            doc = REPO / "docs/prodg/recent_findings.md"
+            existing = doc.read_text().rstrip("\n") if doc.exists() else "# Recent swarm findings"
+            doc.write_text(existing + "\n\n" + notes + "\n")
+            paths.append("docs/prodg/recent_findings.md")
     state.write_text(json.dumps(st))
 
     rc, out = sh("python3 configure.py >/dev/null && rm -f build/GNOE78/ok && timeout 1200 ninja 2>&1 | grep -E ': OK|FAILED|error:' | head -8")

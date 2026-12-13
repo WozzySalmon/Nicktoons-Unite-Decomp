@@ -69,7 +69,7 @@ its patches for hacks.
 ## What the gate checks (`tools/swarm/gate.py`)
 
 1. Paths: only `src/UNIT.cpp`, `include/`, `symbols.txt` and
-   `docs/unit_notes.md`; anything else is reverted.
+   `docs/units/UNIT.md` (or `docs/unit_notes.md`); anything else is reverted.
 2. Hack scan of added lines (comments and strings left out): `volatile`,
    `register`, any `asm`/`__asm__` except a declaration's
    `__asm__("label")` (after `)`, `]` or a name, on the same line or the

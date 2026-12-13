@@ -1,0 +1,334 @@
+# ProDG notes: Stack frames, frame gaps, temporaries, and struct copies
+
+Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). See [`INDEX.md`](INDEX.md) for the full topic/rule map.
+
+## Naming discipline and C library (`newlib`)
+
+<!-- archive: L987-L987 -->
+- **Iterators passed by value:** the original's `T2DynamicVector<T>` `Erase`/`Insert` take the iterator by value (the caller passes a stack copy). Write `Iterator itCopy(it); vec.Erase(itCopy);`. A discarded `Erase` result shares the stack temporary with the loop condition's `End()`.
+
+<!-- archive: L990-L990 -->
+- **Temporaries of nested vector operators:** `vPos = a + b * f;` (one expression, `operator+` and `operator*` inline) gives a return-slot temporary for the assignment (lowest address), one for the `operator*` result, and the inlined bodies' own locals above them, each copied once. A named `TVector4 vDelta = b * f;` followed by `vPos = a + vDelta;` adds a copy.
+
+<!-- archive: L1004-L1005 -->
+- **Stack slot order:** aggregates get their frame slot when they are declared (first declared, lowest address); an address-taken scalar such as `TFLOAT fLength` passed by reference gets its slot at the end of the function, above everything else. A `TMatrix44 m = TMatrix44::IDENTITY; ... m.m_f41 = start` is how the translation row of such a matrix overlaps a separate-looking vector copy in the asm. The same holds for a by-value call result: `TVector4 vTry = Owner()->Get() + vDir * f;` gives `vTry` its slot before the call's temporary, while a named `TVector4 vCentre = Owner()->Get();` on the line before puts `vCentre` first. When the asm keeps several copies of one vector in separate slots (`0x28 -> 0x8 -> 0x18`), declaring the copies (`TVector4 vTest; TVector4 vPos;`) at the top of the function and assigning them later reproduces it; initialising each at its use lets GCC reuse dead inline temporaries' slots (AGndMotorComponent fn_7F0B6D54).
+  - **An 8-byte plain struct or two-pointer array is not an "aggregate" here:** it fits a register pair, so like an address-taken scalar it gets its slot where its address is first taken as a whole (`h(ev)`, `&ev`; `ev[0] = p` doesn't count), and such objects are laid out in that order, lowest first, whatever the declaration order. A 12-byte struct, or an 8-byte one with a user-declared copy constructor or destructor, gets its slot at the declaration, below all of them. So when a two-word event sits below `TINT iX, iY` whose addresses go to a call before the event is filled, the event type has a user copy constructor (TGUIScreen's `TGUIRolloverEvent`). An empty default constructor or a two-argument one alone doesn't change the slot.
+
+<!-- archive: L1011-L1011 -->
+- **Padding that the copies skip is alignment:** if the original's compiler-generated `operator=` copies only some words of a struct (gaps at 0x4-0xF before a vector), the gap is alignment, not a padding member (a `TUINT8 m_aUnk[0xC]` member is copied too). `TVector4 m_v __attribute__((aligned(16)));` reproduces it; ProDG doesn't align stack locals past 8, so frames don't change.
+
+## Idioms found in the Unk7F21863C pieces
+
+<!-- archive: L1094-L1094 -->
+- Two floats copied from one object to another are `dst->Set(src->x, src->y)`; a plain struct copy of an 8-byte class becomes two `lwz`/`stw`.
+
+## Findings from AGhost
+
+<!-- archive: L1142-L1142 -->
+- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `TUnk7F068444 *pHit = pCollision->Unk7F063D0C(GHOST_CHAR->Unk7F0847A8(), ...); if (pHit == TNULL)` (AGhost `Unk7F0D8904`, AGhostPirate `Unk7F0DD3C4`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
+
+## Findings from AEnemyBehaviour
+
+<!-- archive: L1342-L1349 -->
+- **Stack slots of locals follow declaration order, and a local declared
+  after a statement reuses that statement's freed temporary slot** (same
+  type). Where a local is declared decides the frame layout: in slot 51,
+  `TVector4 vDir = a - b;` right after `*a_pOut = F();` reuses `F`'s return
+  slot, and `vTry`, `vPoint` and `vHit` declared together after `vDir` give
+  the original's 0x100 frame. `x = a + b` into an existing variable takes
+  two copies (temporary, then a copy for `operator=`); `T x = a + b` takes
+  one.
+
+## Findings from ACrocker, APlankton, APropDoor and the prop units
+
+<!-- archive: L1430-L1432 -->
+- **Locals declared per `case`** share one stack slot; one declared outside
+  the `switch` keeps its own. An explicit empty `case N: break;` reshapes the
+  binary search tree of the switch.
+
+<!-- archive: L1460-L1466 -->
+- **A TRef returned by value and used as a call temporary**
+  (`x.GetNamedAnimationSet()`, `m_pAnimD0->GetModelRef()->F()`) is built in
+  the call's return slot: no register holds its address, and each later
+  TRef in the same stack slot computes its own (`addi r28,r1,8;
+  mr r25,r28`). A named local TRef makes one hoisted address register
+  that every later TRef in that slot reuses. For a raw pointer, a small
+  inline that returns `TRef<T>(p)` gives the same return-slot form.
+
+<!-- archive: L1467-L1469 -->
+- **Call temporaries vs a block:** `if (m_p->F(&s, GetModelRef()->G(), v)
+  == 1)` loads `m_p` before the TRef temporary is built; a block with a
+  named TRef loads it after.
+
+## Findings from the shield, weapon and GUI units
+
+<!-- archive: L1556-L1560 -->
+- **Stack slots of block-scoped aggregates are shared.** Three
+  `T2GUITransform` scales and a `PPropertyValue` temporary all live at
+  `0x8(r1)` in Unk7F219740's constructor: each transform is in its own
+  `{ }` block. A float whose address is taken (`GetDimensions(fW, fH)`) gets
+  its slot after the aggregates, in declaration order.
+
+## Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)
+
+<!-- archive: L1771-L1778 -->
+- **A 1-byte stack temporary passed as `this` (`stb r27,0x20(r1)` with
+  `r27 = 0`, then `addi r3,r1,0x20`)** is a value-initialised empty functor,
+  `SortResults()(a, b)`: OpenToshi's `T2SortedVector::FindInsertionPoint`.
+  Each call gets its own byte (0x20, 0x21). `Push` initialises
+  `bNotUnique = TFALSE` before `FindInsertionPoint` stores `TFALSE` again,
+  which explains two stores of 0 to the same slot. Scalars whose address is
+  taken (`const T &` value, `TBOOL &` flag) get their slots after the
+  aggregate temporaries.
+
+## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+
+<!-- archive: L1840-L1840 -->
+- **A dtk gap before a unit's small-data range can vanish as padding:** 4 unreferenced bytes at 0x8019564C before game/Unk7F0115C4.cpp's `.sdata` weren't linked until the split line had `align:4`, and every later `r13` offset moved by 4. If `bindiff` shows many 1-byte differences in `r13` offsets, check for a gap right before a newly assigned range.
+
+<!-- archive: L1849-L1849 -->
+- **A pointer argument to a temporary, `f(g(), &(a - b))`:** GCC 2.95 accepts the address of a temporary, and the call then evaluates in argument order: the virtual function's vtable entry, `g()`, and only then the vector (built in one slot and copied into another). A named local, `TVector4 v = a - b; f(g(), &v);`, builds the vector before the vtable load and the `g()` call. (ANTCharEntity slot 33 `fn_7F07B414`, AEnemy `fn_7F0BDD88`.)
+
+<!-- archive: L1854-L1854 -->
+- **A frame smaller than the build's, with two objects at one offset:** the original ended the first object's scope with `{ }` before the second was declared, so ProDG gave both the same slot (ANTCharEntity `fn_7F07BFF8`: the vectors, then the `TRef`).
+
+<!-- archive: L1926-L1933 -->
+- **A temporary made in an `if` condition keeps its stack slot through the
+  body's first statement:** `if (!p || !(Dot(Get(), v) >= k)) { v = F();
+  TVector4 a = G(); ... }` puts `F()`'s temporary in a fresh slot (the
+  condition's temporary is freed only after that statement), and `a` then
+  reuses `F()`'s. Written as a separate `if (p) { TVector4 f = Get(); if
+  (...) return v; }`, the facing's slot is free again and the body's
+  vectors move down a slot. Stack slot reuse in a function is a strong hint
+  about where temporaries and block-scoped variables were.
+
+## Findings from AAISteer::AttemptSteer (stack slots of vector temporaries)
+
+<!-- archive: L1958-L1962 -->
+- **An inline operator returning a class by value costs one copy when it
+  initialises a variable and two when it is assigned:** `TVector4 v = a - b;`
+  copies the operator's local into `v`; `m = a - b;` copies it into a
+  return temporary and then into `m`. Count the copies in the disassembly to
+  tell the two apart.
+
+<!-- archive: L1963-L1969 -->
+- **Variables of a nested block get their stack slots when the block is
+  entered, before its first statement runs.** A `TVector4 vCross` declared
+  after `TVector4 vToBlocker = a - b;` in the same `if` block takes a slot
+  before the operator's local does. When the original's `CrossProduct`
+  output shares the operator's slot, `vCross` was in an inner scope (an inner
+  `{ }` block gives it). Variables of the function's own body are allocated
+  where they are declared (AAISteer::AddNPCConstraint).
+
+<!-- archive: L1970-L1974 -->
+- **One expression versus a named intermediate moves the slots:**
+  `g = p + Dir() * d;` allocates `operator+`'s return temporary first (the
+  lowest free slot), then `operator*`'s; with `TVector4 vMove = Dir() * d;`
+  `vMove` takes the lowest free slot instead. A frame 16 bytes smaller than
+  the original's, with the temporaries in other slots, is the sign.
+
+<!-- archive: L1975-L1978 -->
+- **The left operand of an overloaded operator is loaded before the right
+  operand's calls only through an inline call:** `pEntity->GetTranslation() +
+  f()` loads `pEntity` into a saved register before `f()`; `pEntity->m_vTranslation
+  + f()` loads it after.
+
+<!-- archive: L1979-L1983 -->
+- **Assignment copies padding, copy construction does not:** a struct whose
+  0x2C bytes of members are aligned to 16 (`__attribute__((aligned(16)))`)
+  is assigned with a block move of 0x30 bytes but copy-constructed member by
+  member (0x2C bytes). A trailing `TUINT8 m_aUnk2C[4]` member instead makes
+  the copy constructor copy those four bytes in a byte loop (AIMoveGoal_t).
+
+<!-- archive: L1984-L1994 -->
+- **`addi rB,rP,off; li rN,0; lbzx/stbx rB,rN` is a bit-set indexed by a
+  bit number:** `a[b / 8] |= TUINT8(1 << (b % 8))` with `a` an array (an
+  array member, or an array reference parameter of an inline function) keeps
+  the zero index in a register; the same through a pointer
+  (`(&m_uiFlags)[b / 8]`) folds to `lbz off(rP)`. Two such sets in a row
+  (bits 0 and 3) become one `ori 9`. A free inline function taking
+  `TUINT8 (&a)[1]` puts the base in the first register like a member
+  function's `this` would. A clearing loop written in place through a
+  pointer is strength-reduced (`stb; subic.; subi; bge`); the same loop in an
+  inline function, or over the array, uses `stbx` (AAIWaypoint flags,
+  AAISteer::AttemptSteer).
+
+<!-- archive: L1995-L2006 -->
+- **A `crclr` before a call means the callee returns a class by value; a
+  constructor call never has one.** A small out-of-line body that looks
+  like an iterator constructor (`lwz r0,0(r4); mr r9,r3; stw r0,0(r9)`) is
+  just as likely a `Begin() const` copy (hidden return pointer in r3,
+  `this` in r4). If its calls have `crclr`, it is the by-value function
+  (Nicktoons Unite!: two `T2DList<AAIWaypoint>::Iterator` "constructors"
+  were `Begin()` and another by-value member).
+  The reverse also holds: a by-value return of a class with a user-declared
+  copy constructor (non-POD) goes through an invisible reference and its
+  calls have no `crclr`. A function that writes an 8-byte iterator through
+  r3 and returns r3, called without `crclr`, returns a non-POD by value
+  (game/Unk7F0A8010's `fn_7F0A8644`).
+
+<!-- archive: L2007-L2012 -->
+- **The order of the saved argument copies gives the order of mixed
+  parameters:** the prologue copies parameters to saved registers in
+  declaration order across both register files, so `fmr f31,f1` before
+  `mr r28,r6` means the float parameter comes before the pointer in r6
+  (Nicktoons Unite!'s `BuildPathLocal(AAINode *, void *, TFLOAT, const
+  TVector4 *)`, de Blob's has the same order).
+
+<!-- archive: L2013-L2018 -->
+- **A bit-test helper's result negated into a variable:** with `return (x &
+  m) != 0;`, `TBOOL b = !Test(...)` combines into `mfcr`/`rlwinm`. Written
+  as `if ((x & m) == 0) return TFALSE; return TTRUE;`, it keeps the
+  original's `li rN,1; andi.; bne; li rN,0` and an `xori rN,rN,1` for the
+  `!`. `if (x & m) return TTRUE; return TFALSE;` gives `li rN,0; beq;
+  li rN,1` instead.
+
+<!-- archive: L2019-L2020 -->
+- **`!(flags & 1)` on a `TUINT8` member as an `if` test can give `xori`;
+  `(flags & 1) == 0` gives the plain `andi.; bne`.**
+
+<!-- archive: L2021-L2024 -->
+- **An empty `case N: break;` changes a switch's compare tree.** Cases
+  {0, 1, 2} plus a `default` that does nothing gave `cmpwi 0; blt; cmpwi 1;
+  ble; cmpwi 2; bne`. Adding `case 3: break;` gave the original's `cmpwi 2;
+  beq; bgt; cmpwi 0; blt` (Nicktoons Unite! AAINavigator tick).
+
+<!-- archive: L2025-L2028 -->
+- **One `if` with `||` puts an early `return` inline:** `if (a || b)
+  return TFALSE; ...; return TTRUE;` keeps `li r3,0; b end` right after
+  the tests. Two separate `if`s (or `&&` around the body) move the false
+  return to the end of the function.
+
+<!-- archive: L2029-L2031 -->
+- **The same holds the other way round:** `if (p != TNULL) { ...; return
+  TTRUE; } return TFALSE;` puts the false return straight after the test.
+  `if (p == TNULL) return TFALSE;` moves it to the end.
+
+<!-- archive: L2032-L2035 -->
+- `obj->Set(TVector4(0, 0, 0, pSingleton->m_pData->m_fScale));` (a temporary
+  argument) loads the singleton into r9 and the member pointer into r11; a
+  named `TVector4 vScale(...)` local passed by name swaps them
+  (`Unk7F1D9410`, three functions).
+
+<!-- archive: L2036-L2037 -->
+- `p->SetAlpha(m_iOn != 0 ? 1.0f : 0.0f);` loads `p` before testing `m_iOn`;
+  a float local set before the call tests first.
+
+<!-- archive: L2038-L2041 -->
+- `L""` and `""` are separate `.rodata` constants (narrow strings are merged,
+  the 4-byte wide one is not): a zero word between two strings, after an
+  earlier `""`, is usually an `L""` from a header parsed between them
+  (`Unk7F00F128`: `TRenderName.h`, `TUnk7F20EFA4.h`, `TTextureFactory.h`).
+
+<!-- archive: L2042-L2046 -->
+- Vtable `$$` on a constructor can mean wrongly named functions in
+  `symbols.txt`, not wrong code: `tools/vtcheck.py` now compares tables that
+  still have `lbl_` names in the original. A derived class with nothing to
+  destroy has a destructor that stores only the base vtable, so two
+  destructors look alike; each vtable's slot 1 says which is which.
+
+<!-- archive: L2047-L2051 -->
+- **A constant object with a constructor is built at run time.**
+  `static const TVector4 s_v(1, 0.1f, 2.5f, 9);` goes to `.bss` with a
+  constructor call in the static initialiser. A 16-byte `.rodata` constant
+  copied as one block (`lwz` words 0, 3, 1, 2) is a plain
+  `static const TFLOAT s_af[4]` read as `*(const TVector4 *)s_af`.
+
+<!-- archive: L2052-L2057 -->
+- **Case ranges kept apart in the compare tree are separate cases.**
+  `cmpwi 9; blt; cmpwi 0xb; ble A; cmpwi 0xe; bgt end` (then `A`) is
+  `case 9..0xB:` and `case 0xC..0xE:` with the same code, merged afterwards
+  by cross-jumping; one combined range gives a different tree pivot. A case
+  body placed right after its own test (`cmpwi 0x1d; bne next; ...; b shared`)
+  is a case with its own copy of the shared code (AEnemySchedule).
+
+<!-- archive: L2058-L2064 -->
+- **A by-value return's hidden slot is allocated when the call is expanded,
+  before the arguments.** A callee written as `static Node **F(Node **a_pOut,
+  ...)` with a declared `Node *pOut` gives the caller a different stack slot
+  order from the original's `Iterator F(...)` (an Iterator with a user copy
+  constructor), even when every other instruction matches. If only a call's
+  out-pointer and argument slots are shuffled, declare the callee as
+  returning the class (ANTEntityManager's id map: Begin, End, Insert).
+
+<!-- archive: L2065-L2070 -->
+- **`it != Iterator(list.End())` keeps `End()` inside the loop.** Comparing
+  against a temporary Iterator (with a constructor and destructor) recomputes
+  `addi r0, rThis, 8` on every pass; `it != list.End()` against the raw node
+  pointer lets loop optimisation hoist it into a saved register
+  (ANTEntityManager `Unk7F0809E4`).
+
+## A small struct with a destructor gets 8-byte stack slots
+
+<!-- archive: L2088-L2094 -->
+- A one-word iterator struct (`struct It { Entry *m_pNode; };`) is an
+  integer-mode value: its locals and call-result temporaries get 4-byte
+  slots next to each other. Give it a destructor (`~It() {}`, even an
+  empty one) and every local or temporary of it takes an 8-byte-aligned
+  slot. When the original's frame has such a value at 0x8 and the next
+  temporary at 0x10 (and a call's result at 0x18), the type had a
+  destructor.
+
+<!-- archive: L2095-L2098 -->
+- The destructor also changes a function that returns the struct:
+  `It oRef; oRef.m_pNode = x; return oRef;` then builds a local and copies
+  it (7 instructions instead of 4). Construct it in the return statement
+  instead (`return It(x);` with an `It(Entry *)` constructor).
+
+<!-- archive: L2099-L2100 -->
+- Nicktoons Unite `ADeathZone::Unk7F15EFE4` (the death-zone list iterator).
+
+## An int constant converted to float at run time
+
+<!-- archive: L2166-L2174 -->
+- **Unexplained zeroed stack words or a gap in the frame can be unused locals.**
+  An unused local with an inline constructor keeps its stack slot and its
+  constructor's stores (two `TDList<T>::Iterator`s: `stw r0,0x8(r1)` and
+  `0xc(r1)` with nothing reading them); an unused `TVector4` (empty
+  constructor) leaves only 16 bytes of frame. Look at sibling functions of
+  the same unit: Nicktoons Unite!'s regions reader has a 32-byte gap
+  exactly where the cameras reader keeps its target and eye. Locals whose
+  constructor emits code (as the iterators above) are real and stay; ones
+  that emit nothing are not written here (see "Frame gaps" below).
+
+<!-- archive: L2175-L2186 -->
+- **Frame gaps (`FRAMEGAP`):** when the original's frame has a slot no
+  instruction touches and only an unused local reproduces it, the project
+  does not write that local (CLAUDE.md, "No padding locals"). The spot gets a
+  `// FRAMEGAP:` comment saying the slot's size and offset, and the function
+  is logged `parked`. Find them with `rg FRAMEGAP src/`; the aim is to find
+  what real code left the slot (a temporary, an inline's local, a block
+  scope).
+  The older padding locals were removed the same way (12 files; APlayerBehaviour
+  and AGiantClam stopped linking). A second opinion (the Neon review) judged
+  most of them likely dead locals in the original source, so the gaps may
+  come back later as an owner-approved exception with their own tag; until
+  then they stay parked.
+
+<!-- archive: L2203-L2207 -->
+- **Locals in `{ }` blocks share stack slots; locals declared one after
+  another at function scope don't.** When the original's frame grows with
+  each repeated section (each section's locals sitting where the previous
+  section's argument copies were), declare the locals at function scope with
+  different names instead of wrapping each section in a block.
+
+## Findings from APhaseSoldier and ACamera's HUD elements
+
+<!-- archive: L2464-L2466 -->
+- **Locals and freed temporary slots:** a temporary's stack slot is free at
+  the end of its statement, and the next declared local takes it; declaring a
+  local before a statement that makes temporaries moves it to the lower slot.
+
+## Findings from ACrockerBehaviour, AAIDefaultSchedules and APlayerSchedule
+
+<!-- archive: L2574-L2575 -->
+- **Two identical "else" paths keep the condition's compare:** see
+  AEnemyBehaviour's slot 42 in unit_notes (not solved).
+
+<!-- archive: L2576-L2580 -->
+- **Temporaries versus address-taken locals in the frame:** a local whose
+  address is taken gets its stack slot late (after all temporaries), while a
+  temporary made by binding a converted pointer to a `T *const &` parameter
+  gets its slot when the expression is expanded. If the original has the slot
+  early, pass the value through a reference-taking inline helper.
+

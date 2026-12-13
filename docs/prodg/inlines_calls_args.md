@@ -1,0 +1,699 @@
+# ProDG notes: Inline helpers/getters/setters, call arguments, references, and return values
+
+Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). See [`INDEX.md`](INDEX.md) for the full topic/rule map.
+
+## Codegen, scheduling, and matching idioms
+
+<!-- archive: L390-L395 -->
+- **`p[n + 1]` directly vs through an inline accessor:** `p->m_pValues[n +
+  1]` written out is distributed by the front end (`p + n*8 + 8`), so the
+  loop keeps one `n*8` induction register and reaches the second element
+  with `lwzu r,8(rX)`. Through an inline `GetValue(n + 1)`, `n + 1` is a
+  value of its own that CSE merges with the loop's `n++` (`mr rN,rTmp`), and
+  the offset is recomputed with `slwi` (ASoundManager's sound parser).
+
+<!-- archive: L405-L409 -->
+- **Component stores through a pointer:** an inline helper with a reference
+  parameter (`void F(TVector3 &a_rOut, const TVector4 &a_rcIn)`) stores the
+  components one by one through a pointer register (x folded into the
+  frame offset). Writing the same statements inline stores straight to the
+  frame; a constructor call loads all components first.
+
+<!-- archive: L410-L417 -->
+- **An unused return value changes the order of constant arguments:** for
+  `f(10, 1);` a callee declared `void` gives `li r3,10; li r4,1`, one that
+  returns a value (ignored by the caller) gives `li r4,1; li r3,10`. Declare
+  library functions with their real return type (FMOD's `FSOUND_SetReserved`
+  and `FSOUND_SetPriority` return `signed char`; ASoundManager's constructor).
+  Toshi's `TUtil::MemClear` returns `void *` here (memset's result, unlike
+  OpenBarnyard's `void`): declared `void`, every `MemClear(&m_a, size)` call
+  set up the address before the size, which kept seven constructors off.
+
+<!-- archive: L474-L481 -->
+- **Loads before every store: an inline setter.** When the original loads
+  all the values (members of `this`, a pointer reloaded after an earlier
+  store) before the first of a group of stores through another pointer, the
+  group was probably one inline call with those values as arguments: the
+  arguments are evaluated before the body's stores. `pModel->SetUnk20(m_fA4)`
+  instead of `pModel->m_vUnk20.Set(m_fA4, m_fA4, m_fA4, 1.0f)` matched
+  AProjectileCrockerToyBlast::Unk05, and one `SetUp(owner, i84, pB0)` on the
+  projectile matched both AWeaponFlareGun and AProjectileFlare.
+
+<!-- archive: L482-L483 -->
+- **`mr r9, r3` at the start:** A function returning `*this` (`T &f()`)
+  copies `this` out of `r3` even if it never calls anything.
+
+<!-- archive: L501-L505 -->
+- **A constant 0 passed to an inline function:** the argument's zero is set up
+  at the start of the inlined body (`li rN, 0`) and CSE then uses that
+  register for every later `= 0` store in the caller (`stw rN` instead of
+  `li r0, 0; stw r0`). If the original has the plain form, the shared code
+  doesn't take a 0 argument (PPropertyValue's destructor and ChangeType).
+
+<!-- archive: L568-L569 -->
+- **Parameter types affect setup order:** Nintendo SDK calls matched only with
+  the SDK's `u32` parameter types, not pointer types.
+
+<!-- archive: L570-L576 -->
+- **Offset-base pointer vs reference casts:** Casting a pointer to a class whose
+  base sits at an offset (e.g. an entity from its `TObject` at `+0x18`) emits a
+  null check (`cmpwi rX, 0; beq; subi r4, rX, 0x18`), and ProDG does *not* drop
+  the check even after dereferencing the pointer. Converting a reference
+  (`&static_cast<ANTWorldEntity &>(rObj)`) or `static_cast<T *>(&rObj)` emits a
+  bare `subi` with no null check; copying `&rObj` into a local pointer brings
+  the check back.
+
+<!-- archive: L577-L587 -->
+- **A colour built by an inline function (`or rX, rX, rY`):** `x | 0xE5333300`
+  with a literal compiles to `oris` + `ori` (and `| -256` to `oris` + `ori`
+  too). The original's `lis r0, 0xe533; ori r0, r0, 0x3300; ...; or r9, r9, r0`
+  (constant loaded early, register `or`) comes from an inline
+  `MakeColour(r, g, b, a) { return (r << 24) | (g << 16) | (b << 8) | a; }`
+  called with constants and a variable alpha (`game/Unk7F1D08E0.cpp`). The
+  same inline makes a file-scope colour (`TUINT32 g = MakeColour(...)`) a
+  dynamic initialiser (`__static_initialization_and_destruction_0`, verified)
+  and a function-local `static TUINT32 s = MakeColour(...)` a guarded
+  initialiser (a `.sbss` value plus guard word); a plain literal initialiser
+  gives neither.
+
+<!-- archive: L592-L597 -->
+- **Ints read back a byte at a time (`lbz rX, 3(rY)`):** passing `r`, `g`, `b`
+  to an inline function taking `const TINT &` and converting with
+  `(TUINT8)` keeps the locals in memory; the pointers are hoisted into
+  registers and each channel is read with `lbz 3(addr)` (big-endian low byte).
+  `TMath::Min(const T &, const T &)` on two such ints returns a pointer
+  (`cmpw; ble; mr rA, rB`), read with `lbz 3(rA)` for the `(TUINT8)` use.
+
+<!-- archive: L618-L621 -->
+- **Same `__asm__` label, two prototypes:** declaring two overloads of one
+  member with the same `__asm__` name in one class is rejected ("has already
+  been declared"). Declare the second overload in a derived class
+  (`TUnk7F21A4EC_NoScale::Create` omits the float argument).
+
+<!-- archive: L626-L631 -->
+- **Declaration order of iterators and call-argument order:** two `TNodeList`
+  iterators (`it` from `Begin()`, `itEnd` from `End()`) are placed on the stack
+  in the order they are declared; declare `Begin()` first when the original
+  keeps the current position below the end (`FindNamedChild`, `ResetParameters`).
+  In `a()->b()->c(x())` the receiver chain is evaluated before the arguments,
+  so a local that holds `x()` from an earlier line moves the call order.
+
+<!-- archive: L662-L665 -->
+- **`!= 18 && != 19` as two compares:** written on the member
+  (`t.m_eType != ...`), GCC folds the adjacent constants into `subi; cmplwi 1`;
+  through the inline getter (`t.GetType() != ...`) it keeps two `cmpwi`/`beq`
+  (`PPropertyReader::LoadPropertyName`).
+
+<!-- archive: L704-L704 -->
+- **`v *= f()` and `v.Multiply(f())` differ:** the inline `operator*=` evaluates the scalar first and forms `&v` at the call; an explicit `Multiply(expr)` forms `&v` first and keeps it in a saved register across the calls inside `expr` (AProjectileFreezeRay `Unk03`).
+
+<!-- archive: L705-L706 -->
+- **A global `const float` copied into a named local** (`TFLOAT fTwoPi = lbl_801984D0;`) is loaded before an inline call in the same expression, into a saved FPR; the global written directly in `fTwoPi * GetFloat()` is loaded after the call. Several units use this for 2π.
+
+<!-- archive: L707-L707 -->
+- **A float constant passed to an inline function takes a pool slot even when it folds away.** Integration copies the constant argument into a register (forcing it into `.rodata`), then folds the uses: `GetFloatRange(0.0f, 1.0f)` (`(1.0 - 0.0) * x`) compiles like `GetFloat()` but puts a `0.0f` into the pool at that point (AProjectileFreezeRayCharged).
+
+<!-- archive: L708-L708 -->
+- **A product of two constants computed at run time (`lfs 5.0; lfs k; fmuls`) came through an inline parameter.** `5.0f * k` written out is folded to one constant; `DegToRad(5.0f)` with `static inline TFLOAT DegToRad(TFLOAT d) { return d * k; }` keeps both constants and the `fmuls`, once per call (AProjectilePopperMine `Unk05`).
+
+<!-- archive: L709-L709 -->
+- **Passing a local through a static inline wrapper** (`TVector4::DotProduct3(v, w)` calling `v.Unk7F299154(w)`) forms `&v` again at the call (`addi r3, r1, N`) instead of reusing the saved register that holds it for other calls. In a loop this also keeps the address out of loop-invariant motion: `qRotation.Slerp(qEnd, t)` (an inline member over the static `Slerp(out, start, end, t)`) and `oRotation.TransformVector(v)` form `&qEnd` and `&oRotation` at each call where the direct static calls hoist them into saved registers (AWeaponWaterSpray). A plain assignment `p->m_vPos = vLocal;` can also copy through a register holding `&vLocal` (the address formed once for an earlier call such as `RotateVector(v, m, v)`); an inline setter (`p->SetPosition(vLocal)`) reads the local straight from the frame (AProjectileAirBlastVortex).
+
+<!-- archive: L710-L711 -->
+- **An in-class inline calls a later in-class inline out of line.** `operator+=` written above `Add` in TVector4 compiled to `bl Add`; define the wrapper after the function it calls.
+
+<!-- archive: L721-L728 -->
+- **Pool order shows a float colour helper:** an RGBA colour packed from a
+  float shade puts its constants in the pool as the arguments come, so
+  `Colour(f, f, f, 1.0f)` (each channel `(TINT)(x * 255.0f)`, inlined on
+  RTL) pools 1.0 before 255.0 even though both fold away into the `0xFF`
+  alpha. The same code written with an integer shade, `(i << 24) | ... |
+  0xFF`, pools only 255.0 there, and a later 1.0 lands after it
+  (game/AWeaponUpgradeState.cpp, `Unk7F211480Colour`).
+
+<!-- archive: L729-L736 -->
+- **Pool order shows a branch written once per test:** when a constant of an
+  `if (A || B)` body sits in the pool between A's and B's constants, the
+  source wrote the body twice, `if (A) { body } else if (B) { body } else
+  ...`; GCC's cross-jumping merges the copies into the same code as `||`, but
+  the first copy is expanded before B. An inline helper called twice gives
+  the pool order too, but its reference parameters change the registers
+  (AModelInstance fn_7F05D5AC).
+
+<!-- archive: L737-L748 -->
+- **A struct copy that reads the source from the frame means an inline
+  setter with a reference parameter:** `p->m_v = v;` (v a named local)
+  copies through `v`'s address register (`lwz rN, 4(rV)`); the original's
+  `lwz rN, 0x1c(r1)` loads come from an inline such as
+  `void SetUnk20(const TVector4 &a) { m_vUnk20 = a; }`. To find such places,
+  substitute a throwaway inline `Copy(dst, src)` in a scratch copy and keep
+  the lines where the differing count drops, then give the class a named
+  setter (AModelInstance::SetUnk20/SetUnk50, AParticle::SetUnk10/SetUnk20).
+  A by-value parameter gives yet another copy. In a class whose unit emits
+  the vtable, declare the setter `TSTRIPPED` and define it `inline` after
+  the class, or that unit gets out-of-line copies.
+
+## Naming discipline and C library (`newlib`)
+
+<!-- archive: L893-L897 -->
+- **Name from the function's own code:** Never name a function solely from what
+  a caller seems to expect (`strchr` and `strstr` were once swapped alongside
+  two `TString8::Find` overloads and passed every check because both sides
+  agreed). For overload pairs (`Find(char)` vs `Find(const char *)`, `const` vs
+  non-`const` `operator[]`), verify both the callee's code and a caller's usage.
+
+<!-- archive: L925-L928 -->
+- **A helper that must not be emitted:** a private inline member of a class whose
+  vtable is in the unit is emitted out of line (`-fno-weak`) even when every call
+  is inlined; declare it `TSTRIPPED` in the class and define it `inline` before
+  its first use in the `.cpp`.
+
+<!-- archive: L931-L932 -->
+- **`subfic r0,rX,0 ; adde rY,r0,rX`** is `rX == 0` (m2c prints it as
+  `(0 - x) + x + carry`); `xori r3,r3,1` after a call is `== 0` of a 0/1 value.
+
+<!-- archive: L941-L943 -->
+- **Virtuals read r4/r5 that the callers never set:** write the function as a
+  free function with the `__asm__` label and parameters, and keep the member
+  declaration without them.
+
+<!-- archive: L988-L988 -->
+- **Iterator passed by reference:** a call that passes a named iterator's own stack address (no copy first) means a reference parameter. `T2DList<T>::InsertBefore` takes `const Iterator &` (mangled `RC`): the sound manager's sorted insert passes its loop iterator directly. Temporaries look the same either way.
+
+<!-- archive: L989-L989 -->
+- **An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier):** `TMatrix44::Unk7F293890(q, m)` written directly, with `&q` also passed to a later call, makes GCC keep `fp+offset` in a callee-saved register across the call (one extra `stmw` register, every later offset differs). The original does not: wrap the first call in `inline void GetRotation(TQuaternion &, const TMatrix44 &)`. A by-value return of the inline function adds a copy; an out-parameter does not (`Unk7F089CDC::Unk8`).
+
+## A float constant used several times in a constructor
+
+<!-- archive: L1030-L1030 -->
+- **A local that needs a stack slot at its declaration:** an object whose class has a constructor gets its slot where it is declared. A plain struct (like `TDList<T>::Iterator`, a pointer) that is passed by reference later gets its slot where the address is first taken, after the locals of the loop body before it, and the usual tricks (a pointer to it, a helper struct with a constructor, `for` forms) didn't move it (`ASoundBank::ReadEntries`).
+
+<!-- archive: L1033-L1033 -->
+- **An inline getter on a local keeps `&local` for a later call:** `oToken.GetType()` (inline, returns `m_eType`) instead of reading `oToken.m_eType` gives the inline call a `this`, so `&oToken` stays in a pseudo (`mr r19, r30` after the copy) and a later `Error(oToken, ...)` passes `mr r4, r19`; with the field reads that call recomputes `addi r4, r1, 8`, scheduled before `mr r3, r22` (PPropertyReader::GetValue, 2 off until every type test used `GetType()`, as OpenBarnyard writes it).
+
+<!-- archive: L1035-L1035 -->
+- **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.Unk7F299154(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::Unk7F164210, 16 off until both dot products used `DotProduct3`).
+
+## Findings from the walk-bar and TGUIElement units
+
+<!-- archive: L1052-L1052 -->
+- A converting `static_cast` from a base to a derived pointer adds a null test; `(D *)((TUINT8 *)p - 0x10)` doesn't. The original's virtual calls on an `AEnemy` held as an `ANTCharEntity *` have no test.
+
+## Findings from the camera controller unit (Unk7F06FAC0)
+
+<!-- archive: L1084-L1084 -->
+- A literal bound to a `const T &` (e.g. passed to `TMath::Max`) makes ProDG copy it through a memory temporary with `lwz`/`stw` (integer registers), as the original does for such temporaries; a plain `1.0f` is kept in a float register. Don't fake that with a meaningless call such as `TMath::Max(1.0f, 1.0f)` (tried in fn_7F072400 and removed: not natural code).
+
+<!-- archive: L1086-L1086 -->
+- `T2DList::Begin()` and `End()` are out-of-line copies (the two-word and four-word functions at the end of a unit's list copies); `Iterator(const T2DList *)` and `Iterator(Node *)` are not what the original calls there.
+
+## Findings from the named animation unit (Unk7F022DFC / ANamedAnimation)
+
+<!-- archive: L1108-L1108 -->
+- **`extsh r3,r3; mr r11,r3; sth r3,N(rX); cmpwi r11,-1`** after a call whose result is a short sequence number comes from an *inline function that returns `TINT16`* (`static inline TINT16 Id(...) { return p->GetId(...); } m_s = Id(...); if (m_s == -1)`). A `TINT16` local, an `(TINT16)` cast or a short return type on the callee itself give `extsh r3,r3; sth; cmpwi r3,-1` (no copy) or `extsh r11,r3`.
+
+## Findings from the GUI system unit (AGUISystem)
+
+<!-- archive: L1125-L1125 -->
+- **A temporary passed to an inline function by `const T &` gets its address in a register.** `m_pTextureFactory->SetPath(TString8("..."))` with an inline `SetPath(const TString8 &a_rPath) { m_oUnk14 = a_rPath; }` gives the original's `addi r29, r1, 0x8` once and `mr r4, r29` / `mr r3, r29` for the assignment and the destructor. Writing the assignment out (`m_oUnk14 = TString8(...)`, or a named local in a block) gives `addi rX, r1, 0x8` at each use, and the full-expression temporary also took an extra 8-byte stack slot.
+
+## Findings from AGhost
+
+<!-- archive: L1140-L1140 -->
+- **The order of a virtual function's float and integer parameters shows in the caller's scheduling.** Floats go to f1/f2 and integers to r4/r5/... whatever their order, so a wrong order still links, but the caller's argument set-up is scheduled in parameter order: `lfs f1` before `mr r7` means the float parameter comes before the pointer one. AEnemy's slot 173 matched in all four callers only with `(const TVector4 &, TFLOAT, TFLOAT, TINT, TINT, TVector4)`; trying the orders of the later parameters found it.
+
+<!-- archive: L1141-L1141 -->
+- **A by-value `TVector4` parameter:** the caller copies the vector (`TVector4::VEC_ZERO`'s four words) to its stack and passes the copy's address. A named `TVector4 vZero = VEC_ZERO;` passed by const reference gives the same copy but keeps its stack slot for the rest of the function.
+
+<!-- archive: L1143-L1143 -->
+- **`a == 5 || a == 6` becomes one range check** (`addi r9, r9, -5; cmplwi r9, 1`); a local, a switch, `!=` with `&&` or the constant first all fold the same way. The original's separate `cmpwi 5; beq; cmpwi 6; bne` comes from an inline getter (`GetUnk430() == 5 || GetUnk430() == 6`, AGhost slot 179), as the vault's "adjacent-constant compares" note says. Inside a longer `||` chain (`x == 0x83 || a == 5 || a == 6`) the tests also stay separate.
+
+<!-- archive: L1146-L1147 -->
+- **An override that ignores its arguments still declares them** when a caller passes them: AGhost slot 179 passes its three arguments to AGhostBehaviour's slot 67, which only calls another member.
+
+## Findings from ASSeqController
+
+<!-- archive: L1157-L1162 -->
+- A temporary that an inline member function is called on (`Get().GetId()`,
+  `Get().GetMesh().Length()`) keeps its stack slot until the end of the
+  enclosing statement, including every `else if` of an `if` chain. Reading a
+  member of the temporary directly (`Get().m_strId.m_pBuffer`) frees the slot
+  after the condition. The slot offsets of later temporaries show which form
+  the original used.
+
+<!-- archive: L1165-L1168 -->
+- A by-value class parameter: the caller copies a named object to its stack
+  and passes the copy's address, but passes a function's returned temporary
+  straight through. A copy before a call is the sign of a by-value parameter.
+
+## Findings from AMiniFleabot
+
+<!-- archive: L1171-L1175 -->
+- An inline accessor that returns a reference (`const TVector4
+  &GetTranslation() const`) puts the member's address in a register before
+  the other operands are evaluated (`addi r28,r31,0x70` before a call,
+  then loads through r28). Reading the member directly folds the offset
+  into each load. The register holding `&member` is the sign.
+
+<!-- archive: L1185-L1186 -->
+- A literal passed to a `const TFLOAT &` parameter gets a temporary at the
+  top of the frame (after every local), not a named slot.
+
+## Findings from AEnemy
+
+<!-- archive: L1209-L1213 -->
+- A local object constructed in one statement from a `?:` expression (a
+  two-argument constructor) gets its stack slot before the locals of an
+  inline function called inside that expression (`FindComponent`'s
+  iterator); declared first and assigned field by field, its slot comes
+  after them.
+
+<!-- archive: L1221-L1224 -->
+- An inline parameter is not constant-folded, so a helper like
+  `(a_fUpper - a_fLower) * GetFloat()` called with `(0.0f, 100.0f)` keeps the
+  `fsubs` of two loaded constants (`TRandom::GetFloatRange`).
+
+## Findings from AEnemyBehaviour
+
+<!-- archive: L1227-L1230 -->
+- **Inline constants aren't canonicalised:** `i < m_aTasks.GetCapacity()`
+  (an inline returning 5) keeps `cmpwi 5; bge`; a literal `4 >= i` style
+  compare gives `cmpwi 4; bgt`. GCC 2.95 inlines at the RTL level, after the
+  tree folding that would rewrite the constant.
+
+<!-- archive: L1231-L1239 -->
+- **Prologue parameter copies follow the declaration order:** the moves
+  that save incoming parameters (`mr r27,r4`, `fmr f31,f1`) come in the
+  order the parameters are declared, across the int and float register
+  files. If the original copies a float before an int, the float was
+  declared first. The registers stay the same, so callers keep working;
+  only the mangled name and the source order of arguments change.
+  (TUnk7F1E5474 `Unk7F1E5BF8(TFLOAT, TVector4 *, TVector4 *, const
+  TVector4 &)`; AWeapon `Unk7F18B644(const TVector4 &, TFLOAT, TINT,
+  TFLOAT)`, which also fixed the call in AWeaponCleftBoyWonder.)
+
+<!-- archive: L1263-L1269 -->
+- **A local holding the constant isn't canonicalised either:** `TINT iFirst =
+  0x16; ... x >= iFirst` keeps `cmpwi 0x16; bge`, where `x >= 0x16` becomes
+  `cmpwi 0x15; bgt` (the value is propagated at RTL level, after folding).
+  When the original's `bge`/`blt` constant is not the one a literal would
+  give and no inline is in sight, try a local declared at the top of the
+  function (ANTCharEntity `fn_7F079990`, ACalamitous `Unk7F07C2F0`; the
+  permuter found both as a dummy temporary).
+
+<!-- archive: L1270-L1274 -->
+- **`T2Array::operator[]`** (a member array behind an inline accessor)
+  computes the array's address first (`addi rB,this,off; slwi; lwzx rD,rB,rI`)
+  and doesn't fold `[n - 1]` into the displacement (`subi; slwi; lwzx`). A
+  plain member array gives `slwi; add; lwz off(r)`. `TUnk80195D14`'s player
+  array is one (`GetPlayer`'s base/index register order).
+
+<!-- archive: L1294-L1296 -->
+- **`p->IsExactly(v[i])`** loads `v[i]` before the `GetClass` call (the
+  inline's argument is evaluated first); `p->GetClass() == v[i]` loads it
+  after.
+
+<!-- archive: L1308-L1310 -->
+- **A singleton held in a local** before a call whose result indexes it
+  (`TUnk80195D14 *p = ms_pSingleton; p->GetPlayer(F(x))`) is loaded before
+  the call into a saved register; written inline, it is loaded after.
+
+<!-- archive: L1311-L1313 -->
+- **A flag computed in an inline helper** (`return a || helper();` where the
+  helper has its own `TBOOL` local) gets a different register from the same
+  flag as a local of the caller: the two flags' registers swap.
+
+<!-- archive: L1314-L1316 -->
+- **Pointer parameters:** a parameter declared `TINT` and cast to
+  `const TVector4 *` gives a different float register order from a real
+  `const TVector4 *` parameter (the `(TINT)&v` call sites become `&v`).
+
+## Findings from ACalamitous
+
+<!-- archive: L1356-L1358 -->
+- **Reading a member vector through a `const T &` local** makes an inlined
+  `operator-` load x, y and z first and then store them; reading the member
+  directly interleaves the loads and stores.
+
+<!-- archive: L1361-L1364 -->
+- **Bit-field setters on a `u16`:** `x = (TUINT16)((x & ~(3 << 2)) | (0 << 2))`
+  (the GameCube SDK's `CARDSetIconSpeed` macro shape) keeps the 32-bit mask
+  `rlwinm rN,rN,0,30,27`; the same update without the cast (`x &= ~0xC`,
+  `(x | 3) & ~0xC`) gives `andi. rN,rN,0xFFF3` (game/Unk7F243BF8.cpp).
+
+<!-- archive: L1382-L1383 -->
+- **`TObject::IsA` inline vs `GetClass()->IsA(...)`:** the inline loads the
+  class address before the virtual `GetClass` call; the explicit form after.
+
+<!-- archive: L1389-L1393 -->
+- **The base conversion of `this` has no null check.** A cast of another
+  pointer (`(ANTWorldEntity *)a_pBoss`, or `(ANTWorldEntity &)*a_pBoss`)
+  does. When the original calls a base-class inline on a parameter with no
+  null check, the call is inside an inline member of the derived class
+  (`a_pBoss->GetSchedule()` returning `FindComponent<...>()`).
+
+## Findings from ACrocker, APlankton, APropDoor and the prop units
+
+<!-- archive: L1426-L1427 -->
+- **An if/else with two `operator-` expansions** (cross-jumped) matches where
+  a ternary of lvalues does not.
+
+<!-- archive: L1438-L1446 -->
+- **A field reached through an inline accessor that returns a reference**
+  (`m.AsBasisVector4(BASISVECTOR_UP).w *= 2.0f`) puts the sub-object's
+  address in a register (`addi r9,r31,0x20; lfs f0,0xc(r9)`); the plain
+  field (`m.m_f24`) folds the offset (APlankton's constructor, APropDoor's
+  slot 34).
+  With several rows set one after another, the accessor also derives one
+  row's address from another (`addi r9,r11,32`); `((TVector4 *)&m)[r].Set(...)`
+  gives every row its own `addi rN,r30,off` and folds element 0 into
+  `stfs f0,off(r30)` (TUnk7F057970's constructor).
+
+<!-- archive: L1447-L1450 -->
+- **Calling a method and then storing a field on one array element in a
+  loop:** `a[i].F(); a[i].m_p = x;` makes two induction pointers (a `stwx`);
+  an inline setter (`a[i].SetOwner(x)`) shares one pointer and keeps the
+  count-down loop.
+
+<!-- archive: L1451-L1453 -->
+- **A temporary passed to an inline operator's `const &` parameter is
+  copied** into its own stack slot (`rcPosition + VEC_NEGY * y`: the
+  product's x/y/z copied as words, w later), which the original showed.
+
+<!-- archive: L1470-L1472 -->
+- **Inside a `new` expression the allocation comes first:**
+  `m_p = new A(TPString8::Create(...GetModelRef()...), this);` calls
+  `TMalloc` before the pool and the model ref (APropTrampPlatform).
+
+## Findings from the shield, weapon and GUI units
+
+<!-- archive: L1546-L1551 -->
+- **An inline helper changes load order against written-out code.** The
+  particle-ageing code in Unk7F1E37D8's fn_7F1E3D3C loads the member before
+  the `-1.0f` only through an inline function, and AWeaponBubbleWand's
+  in-place `TransformVector(v, m, v)` passes the vector's address as
+  `addi r3; mr r5, r3` only through an inline wrapper (a direct call reuses
+  a saved address register).
+
+<!-- archive: L1552-L1555 -->
+- **Call an inline on the member itself, not through a local pointer to the
+  member**: `m_oUnkD0.m_vUnk10.Set(...)` (ACrystalCentre) and
+  `m_oTransform.GetTranslation(v)` (Unk7F2AE940) give the original's store
+  and load order; `TVector4 *p = &m_oUnkD0.m_vUnk10; p->x = ...` does not.
+
+## Findings from the ghost units and AFairy
+
+<!-- archive: L1594-L1597 -->
+- **Keep such helpers out of class headers.** An inline member function in a
+  class header is emitted out of line in the class's own unit (an
+  `AParticle::SetUnk10` grew AParticle.cpp by 0x28 bytes); use a
+  `static inline` in the one `.cpp`.
+
+<!-- archive: L1598-L1603 -->
+- **A by-value return through an inline helper gives two struct copies.**
+  `mOut = Multiply(mLocal, mBone)` with
+  `static inline TMatrix44 Multiply(a, b) { TMatrix44 r; r.Multiply(a, b); return r; }`
+  copies the result to a temporary and then into `mOut` (two 16-word loops),
+  and puts the temporaries after the declared matrices on the stack (the
+  ghost units' slot 61).
+
+<!-- archive: L1632-L1634 -->
+- **Deferred inline functions are emitted in source order** after the
+  static initialiser (AGhostGuard's three trailing inlines).
+
+## Findings from the bomb projectile units
+
+<!-- archive: L1646-L1648 -->
+- **`TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.** The inline
+  wrapper loads the class address (`lis/addi`) before the `GetClass()`
+  call; the spelled-out form loads it after.
+
+<!-- archive: L1649-L1657 -->
+- **A reference cast has no null check.** `TObject &rObject = *p;
+  X &r = static_cast<X &>(rObject);` adjusts the pointer directly, while
+  `&static_cast<X &>(*p)` and a pointer `static_cast` keep the
+  `cmpwi/beq` null test. When the original reloads the pointer at each use
+  (a field read inside a condition, `lwz r9,0x34(r31); lwz r0,0x29c(r9)`),
+  a named local changes the registers; an inline function that casts its
+  reference parameter (`static inline X &AsX(TObject &a_r) { return
+  static_cast<X &>(a_r); }`, called as `AsX(*p->m_pObj).m_iField`) gives the
+  bare offset with nothing else changed.
+
+<!-- archive: L1658-L1661 -->
+- **Argument order follows variables, not literals.** A mask held in a local
+  (`TINT iMask = -0x93;`) is loaded where the original loads it; the same
+  literal written in the call moves to the end of the argument setup. A
+  ternary written inside the call puts the vtable load before the ternary.
+
+<!-- archive: L1662-L1668 -->
+- **One call, arguments set in both arms:** when the original sets the
+  arguments (including `this`) in each arm of a test and branches to one
+  shared `bl` (`mr r4, rA; mr r3, r30; b L` / `mr r3, r30; li r4, -1; L: bl`),
+  the source made the call twice: `if (c) p = f(a); else p = f(b);`.
+  Cross-jumping merges the two calls. `f(c ? a : b)`, or a local set in an
+  `if`/`else`, gives one argument setup with `li; bne; mr` instead
+  (`AProjectileDoomsdayLaser::Unk03`).
+
+<!-- archive: L1671-L1680 -->
+- **Inline members of a class with a vtable are emitted in that class's
+  unit** even when only another unit calls them (`FollowBone` in the
+  FleabotBomb header grew its unit by 0x10). A plain struct without a
+  vtable (`TUnk7F063540HitsIterator`) does not emit its inline operators.
+  Their float constants follow the vtable in `.rodata`, even when the
+  function is `TSTRIPPED`. So an inline helper the original has no copy of
+  belongs to a class whose vtable is in another unit: the TGUI components'
+  `ComputeAlphaFunction`/`ComputeSizeFunction` are `TGUIComponent`
+  members (as in OpenBarnyard), not members of each component, or each
+  unit gets a stray `255.0f` after its vtable.
+
+## Findings from the projectile, pickup and weapon units (second round)
+
+<!-- archive: L1715-L1718 -->
+- **A by-value inline parameter is copied into its own slot;** a named
+  block-scoped vector initialised from an expression and passed by `const &`
+  is read through a saved address register (AProjectileDrip's drag step:
+  `{ TVector4 vStep = v * -k * dt; m_vUnk20.Add(vStep); }`).
+
+## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+
+<!-- archive: L1797-L1802 -->
+- **OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`** (`TMatrix44 temp
+  = *this; Multiply(temp, rhs);`) copies through the `this` pseudo: the
+  64-byte copy loop uses `r9` for the source and `r11` for the destination,
+  and the call recomputes `addi r4,r1,temp`. A plain `TMatrix44 tmp = *p;
+  p->Multiply(tmp, x)` swaps the two registers. Unk7F067CF8 has it as a
+  file-local static inline helper.
+
+<!-- archive: L1803-L1807 -->
+- **Adding an inline function to a widely included header renumbers
+  function-local statics** (`s_aColours.837` became `.840` in AGhostPirate):
+  the `NAME.N` suffix counts declarations in the translation unit. The
+  linked binary doesn't change, but `symbols.txt` names stop pairing. Put a
+  helper that only one file needs into that file.
+
+<!-- archive: L1833-L1833 -->
+- **A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`:** the old value is copied before the parameter's conversion, and CSE doesn't merge it with another conversion of the same variable. Passing `v` twice without the increment gives one `clrlwi` and a `mr` of its result instead (game/Unk7F21BEE4.cpp, `SetIndex(i++, v++)`).
+
+<!-- archive: L1837-L1837 -->
+- **Out-of-line-looking functions mixed in with template instances at the end of a unit** were template instances themselves (written in the order first needed) or `inline` functions defined after their callers (written last, as called local copies). game/TUnk7F05A498.cpp has both.
+
+<!-- archive: L1839-L1839 -->
+- **Template functions another unit calls, in a `-fno-repo` unit:** with `-fno-weak` and no repository, an implicit template instance is a local symbol, so the link fails (`ngcld` exits 99 silently; GNU `powerpc-eabi-ld -T build/GNOE78/main_vm.elf.ld` names the undefined reference). An explicit instantiation of just those members (`template void T2DynamicVector<TINT>::Clear();`) makes them global and leaves the others in place.
+
+<!-- archive: L1842-L1842 -->
+- **Subtracting the translation through `GetTranslation()`:** `a - GetTranslation()` (the inline accessor returning `const TVector4 &`) loads the entity's y and z before the other operand and keeps `this + 0x60` in its own register; `a - m_vTranslation` interleaves the loads. ANTCharEntity's fn_7F07B1D0 and fn_7F07DBD4 only match with the accessor, on both sides when both are entities.
+
+<!-- archive: L1848-L1848 -->
+- **A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call:** a by-value parameter of an inline setter (`static inline void SetCentre(TUnk7F068444 *p, TVector4 v) { p->m_vUnk10 = v; }`). `p->m = f();` loads `p` before the call; a named local copies through a register.
+
+<!-- archive: L1850-L1850 -->
+- **An unchecked downcast that is then tested:** `subic. rN,rP,0x18; beq` tests the result of `p - 0x18`, which a `static_cast` to the derived class never gives (it tests `p` first). The source did the pointer arithmetic itself (a small inline helper returning `(Derived *)((TUINT8 *)p - 0x18)`) and compared that with `TNULL`. (ANTCharEntity slot 33.)
+
+<!-- archive: L1853-L1853 -->
+- **A reference-returning helper passed straight as an argument** (`p->F(name, TMath::Max(a, b))`) loads `p` before the compare; a float local (`TFLOAT f = TMath::Max(a, b); p->F(name, f);`) loads it after the compare and dereferences the chosen pointer at the call (ANTCharEntity `fn_7F07C86C`).
+
+<!-- archive: L1885-L1895 -->
+- **An inline helper that returns a value costs a register copy:** a
+  helper such as `p = Find(name); if (!p) p = Play(name); return p;` called
+  as `pRef = Helper(name);` keeps its own `p` and copies it into `pRef` at
+  the end (`mr. r3,r3` and a later `mr r30,r3`). The original's code with
+  the same body written out at each call site gives `mr. r30,r3` straight
+  into `pRef`. GCC's cross-jumping then merges the written-out copies'
+  identical tails, so the original shows one shared find-or-play block
+  that each `case` jumps to after loading its own name. A float parameter
+  of such a helper is also loaded at the inline's entry and kept in an
+  `f` register across the calls, instead of right before its use. (AJimmy's
+  move helpers `Unk7F098020` and `Unk7F0983E8`.)
+
+<!-- archive: L1914-L1917 -->
+- **Copying a member through a const-reference accessor changes the load
+  order:** `TVector4 v = GetTranslation();` (returns `const TVector4 &`) and
+  `TVector4 v = m_vTranslation;` schedule the four word loads differently
+  around a following `v.y += h;` (AShieldTimmy's slot 11).
+
+<!-- archive: L1934-L1938 -->
+- **A class returned by value ends with `mr r3, rN`:** the callee returns
+  the hidden return-slot pointer it was given. A `void F(T &out, ...)`
+  declaration compiles the same at the callers (`T v; F(v, ...)` and `T v =
+  F(...)` both pass `&v` in r3) but not in the callee, and `T &F(T &out,
+  ...)` changes the order of the callers' argument set-up.
+
+<!-- archive: L1939-L1946 -->
+- **An inline accessor in a call's argument list is evaluated before the
+  stack arguments are stored:** for a call with more than eight integer
+  arguments, `F(..., TNULL, 0, p->m_iMask, 0x27)` stores the constant stack
+  arguments first and loads `p->m_iMask` after them (the loads can't move
+  above the stores), while `F(..., TNULL, 0, p->GetMask(), 0x27)` (an
+  inline `return m_iMask;`) loads it first, like any call-type argument.
+  When the original loads a member before storing constant stack
+  arguments, look for an accessor (APlayerEntity slot 149).
+
+## Findings from the platform units (APropPlatform)
+
+<!-- archive: L2073-L2073 -->
+- **Address of a member kept in a register:** `lwz rX, 0x10(r23)` with `r23 = this + 0x230` (the address passed to an earlier call on the member) means the member's field is read through an inline member function of the member's class (`m_oEntries.GetEntries()[i]`); a direct `m_oEntries.m_pEntries[i]` folds to `this + 0x240`. An inline `operator[](i)` is not it: the index becomes its own pseudo and `[i - 1]` stops folding into a negative displacement.
+
+<!-- archive: L2076-L2076 -->
+- **Two-level clamp written per component:** `if (!(x <= -e) && x < 0) x = -e; else if (!(x >= e) && !(x <= 0)) x = e;` shares one `stfs` for both stores. A shared `static inline` helper taking `TFLOAT &` gives the same first component but addresses the others through a pointer (`lfsu`).
+
+## An int constant converted to float at run time
+
+<!-- archive: L2187-L2192 -->
+- **Constants passed to inline functions inside a loop end up in saved
+  registers.** `mat->SetTextureNum(3); mat->SetTexture(1, TNULL);` puts 3
+  and 0 in callee-saved registers before the loop (`li r21,3; li r22,0`);
+  the same stores written as `mat->m_iNumTex = 3;` load each constant with
+  `li r0` at its use. The `SetTexture(1, ...)` store also goes through the
+  array's address (`addi r9,r9,0x14; stw r22,4(r9)`).
+
+<!-- archive: L2193-L2198 -->
+- **Copying x, y and z of a local vector through a reference keeps each
+  load after the previous store.** `dst.Set((const TVector3 &)v)` (an inline
+  that reads `a_rcVec.x` etc. and sets w to `1.0f`) gives `lfs x; stfs x;
+  lfs y; stfs y; ...`, still addressing the local through `r1`;
+  `dst.Set(v.x, v.y, v.z, 1.0f)` loads all three first. Through a helper
+  such as `v.AsVector3()` GCC keeps `&v` in a saved register instead.
+
+<!-- archive: L2208-L2212 -->
+- **No anonymous structs in GCC 2.95 C++** (`anonymous class type not used to
+  declare any objects`). To give a word two names (a pointer in some blocks,
+  a float in another), use one anonymous union per word:
+  `union { void *m_pUnk00; TFLOAT m_fUnk00; };`. An inline accessor that
+  returns a reference to a reinterpreted view changes the scheduling.
+
+## An inline helper's pointer parameters keep a local's address in a register
+
+<!-- archive: L2240-L2247 -->
+- An inline helper that writes through pointer parameters
+  (`Parts(c, &fR, &fG, &fB, &fA)`) leaves `&fR` (`addi rN, r1, 8`) in a
+  pseudo; a later call taking `fR` by reference in both arms of an if/else
+  then reuses it, computed once before the branch. The original computes
+  the address in each arm: write the assignments in the function itself
+  (`TFLOAT fR = ...;`). Nicktoons Unite!'s front-end colour step
+  (Unk7F20A09C: one instruction more, 161 off, until the helper went).
+
+## Struct copies into locals, and loop counters
+
+<!-- archive: L2289-L2298 -->
+- **Copy-initialising a local struct from a reference stores through the
+  local's address.** `TVector3 v = m.AsBasisVector4(i).AsVector3();` (the
+  implicit copy constructor, so `&v` is taken) copies the first word to
+  `off(r1)` and the rest through a register holding `r1+off`, and makes `v`
+  addressable for the rest of the function. Copied from a by-value return
+  (`static inline TVector3 Row(...) { return ...; }`,
+  `TVector3 GetPosition() const { return m_vPosition; }`), all words go to
+  `off(r1)` directly. Binding the local to a `const T &` (an `operator-=`
+  or other inline taking a reference) has the same effect as the copy
+  constructor; write those uses per component.
+
+<!-- archive: L2311-L2314 -->
+- **`(const TVector3 &)v` vs `v.AsVector3()` as a call argument:** the
+  inline accessor's `this` makes GCC reuse a saved register already holding
+  `&v` (`mr r5,r27`); the reference cast forms the address again at the
+  call (`addi r5,r1,8`), as the original's sound call in `fn_7F1E9F34` did.
+
+<!-- archive: L2315-L2321 -->
+- **A matrix copied to a local and passed to the next call: an inline
+  helper re-forms its address.** `TMatrix44 m = a_r; a_r.Multiply(m, b);`
+  keeps the block copy's start pointer for the call (`addi r9,r1,72` ...
+  `mr r4,r9`). The original's `addi r4,r1,0x48` again at the call comes from
+  the copy inside an inline member (Toshi's one-argument
+  `TMatrix44::Multiply(const TMatrix44 &)`: copy `*this`, then the
+  two-argument Multiply).
+
+<!-- archive: L2331-L2345 -->
+- **A local saved and restored around a call: plain assignments keep its
+  address in a saved register.** `vOld = p->m_v; ... p->m_v = vOld;` with
+  struct assignments (block moves) puts `r1+off` in a pseudo at the save,
+  CSE reuses it at the restore, and it lives across the call in a saved
+  register (`stw rN,4(r25)` with `r25 = r1+off`). When both copies go
+  through inline functions with reference parameters (the local
+  copy-initialised through a user-declared `T(const T &o) { *this = o; }`,
+  and restored through an inline setter `void SetX(const T &v) { m_x = v; }`)
+  every word is addressed as `off(r1)` and only the source object's field
+  address stays in a register. A struct whose class has no user-declared
+  copy constructor (implicit, bitwise) still gets the register (Nicktoons
+  Unite!'s TLightingNode::Render: TVector3 needed one). Adding one to a
+  shared class changes every class that contains it: their implicit copy
+  constructors become memberwise and copy float members through FPRs, so
+  give those a `*this = o` copy constructor too (TSphere).
+
+## Findings from APhaseSoldier and ACamera's HUD elements
+
+<!-- archive: L2445-L2448 -->
+- **An inline wrapper changes register use:** `vPos /= 2.0f` (inline
+  `operator/=` calling `Divide`) recomputes `&vPos` (`addi r3,r1,N`) for each
+  call, while a direct `vPos.Divide(2.0f)` next to another use keeps `&vPos`
+  in a saved register (one more instruction and one more `stmw` register).
+
+<!-- archive: L2467-L2470 -->
+- **Inline float colour helpers:** `MakeColour(r, g, b, a)` with int
+  arguments and a float helper `Colour(fR, fG, fB, 1.0f)` that converts inside
+  give the same instructions with the green and blue registers swapped.
+
+## Findings from AGhostSchedule and AGhostRatSchedule
+
+<!-- archive: L2473-L2477 -->
+- **A getter called at every use:** when the original calls a small getter
+  (`Unk7F0DAF60()`, 2-3 instructions) before each use instead of once, write the
+  call at each use. When both the object and an argument come from the getter,
+  the object (and its vtable entry) is read first, then the getter is called
+  again for the argument.
+
+## Findings from the behaviour units (AGiantClam, AFleabotBoss, AWalker, ACrocker, AZombie)
+
+<!-- archive: L2499-L2504 -->
+- **A call in one argument:** when one argument of a call is itself a call
+  (`Hash->Query(&pos, &count, &cb, ..., Range())`), ProDG works out the
+  other non-constant arguments (`&pos`, `&count`) before that call and keeps
+  them in saved registers. If the original computes `&count` right at the
+  call, read the singleton, the position pointer and the inner call's result
+  into locals first and pass the locals.
+
+<!-- archive: L2519-L2524 -->
+- **Vector temporaries:** `v = a - b;` (a declared earlier) puts the inline
+  `operator-` result in one slot, its return temporary in a second and then
+  copies into `v`; passing `a - b` straight to a `const TVector4 &` parameter
+  later reuses the same two slots. Vectors declared inside an `if` block free
+  their space for later temporaries (a `FindComponent` iterator after the
+  block reuses the first one).
+
+<!-- archive: L2530-L2533 -->
+- **Stand-in constants:** an out-of-line stand-in puts its constant before
+  the vtable; an inline one (defined in the header) puts it after the class
+  name.
+
+## Findings from AEnemySchedule (schedule slots 16 and 17)
+
+<!-- archive: L2542-L2546 -->
+- **A sum passed straight to a `const &` parameter:** `g(pos + v, ...)` and
+  `TVector4 t = pos + v; g(t, ...)` give the same instructions, but the first
+  loads the object pointer for `pos` earlier (between the `fadds` of the
+  previous statement). A few scheduling differences around a vector sum fed to
+  a call: try passing the expression directly.
+
+<!-- archive: L2547-L2549 -->
+- **`if (!(a > b)) { ...; return; } X;`** gives `bgt X` with the block falling
+  through, for an original that jumps forward on `bgt` to a call placed after
+  the other path.
+

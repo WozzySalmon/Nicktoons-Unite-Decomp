@@ -7,7 +7,7 @@ slot's base commit) and fn/out/JOBID.json (gained functions).
 
 Checks, in order:
 1. Paths: only src/UNIT.cpp, include/, config/GNOE78/symbols.txt and
-   docs/unit_notes.md. Other paths are reverted (noted).
+   docs/units/UNIT.md (or docs/unit_notes.md). Other paths are reverted (noted).
 2. Hack scan of added lines (volatile, register pins, asm other than
    `__asm__("label")`, pragma, noinline, goto, do-while(0), VARIANT blocks).
 3. Build: both OKs; tools/check_link.py.
@@ -29,7 +29,7 @@ JID = sys.argv[2]
 D = F / 'jobs' / JID
 job = json.loads((D / 'job.json').read_text())  # saved by fnswarm.py when the job started
 UNIT = job['unit']
-ALLOWED = {f'src/{UNIT}.cpp', 'config/GNOE78/symbols.txt', 'docs/unit_notes.md'}
+ALLOWED = {f'src/{UNIT}.cpp', 'config/GNOE78/symbols.txt', f'docs/units/{UNIT}.md', 'docs/unit_notes.md'}
 
 
 def sh(cmd, **kw):

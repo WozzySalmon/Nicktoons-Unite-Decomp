@@ -1,0 +1,649 @@
+# ProDG (GCC 2.95) notes — Topic & Rule Index
+
+Compact 1-line-per-rule lookup across all split ProDG topic files (every rule preserved verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md)).
+
+**How to use (token-efficient):** `grep -i <keyword> docs/prodg/INDEX.md` to find the exact file and line, then read only that 10–30 line slice.
+
+## Topic files
+
+| File | Rules | Lines | Size | Covers |
+|---|---:|---:|---:|---|
+| [`class_vtables_templates.md`](class_vtables_templates.md) | 28 | 196 | 12.9 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
+| [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 90 | 604 | 35.4 KB | Constructors, destructors, and by-value ABI |
+| [`rodata_linker.md`](rodata_linker.md) | 83 | 609 | 36.7 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
+| [`stack_frames_temps.md`](stack_frames_temps.md) | 46 | 334 | 20.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 82 | 590 | 33.7 KB | Loops, branches, switches, and instruction scheduling |
+| [`floats_math.md`](floats_math.md) | 47 | 293 | 16.9 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
+| [`inlines_calls_args.md`](inlines_calls_args.md) | 105 | 699 | 42.5 KB | Inline helpers/getters/setters, call arguments, references, and return values |
+| [`regs_loads_stores.md`](regs_loads_stores.md) | 106 | 717 | 44.1 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
+| [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
+
+## All rules (1 line per entry)
+
+### [`class_vtables_templates.md`](class_vtables_templates.md) — Class layout, vtables, mangling, and templates (`-frepo`)
+
+- `class_vtables_templates.md:8` (L68-L73) — Vtable pointer placement
+- `class_vtables_templates.md:16` (L74-L80) — Vtable entries
+- `class_vtables_templates.md:25` (L81-L86) — Mangling (GCC 2.95 old ABI)
+- `class_vtables_templates.md:33` (L87-L91) — No key method
+- `class_vtables_templates.md:40` (L92-L105) — `#pragma interface` / `#pragma implementation`
+- `class_vtables_templates.md:57` (L313-L316) — Under `-frepo`, each template function exists once in the binary, as a global
+- `class_vtables_templates.md:63` (L317-L318) — Emitted template instances sit after the unit's ordinary functions and before
+- `class_vtables_templates.md:67` (L319-L322) — `tools/prodg_cc.py` replays the link step by emitting exactly the offered
+- `class_vtables_templates.md:73` (L323-L331) — A template's virtual functions need the unit's `.rodata` range.
+- `class_vtables_templates.md:84` (L332-L342) — **Template instances mixed with unnamed (`fn_`) functions that must stay
+- `class_vtables_templates.md:97` (L343-L350) — **A small class's functions sitting among the template instances (after
+- `class_vtables_templates.md:107` (L351-L356) — **A unit calling its own unnamed copy of a template function means another
+- `class_vtables_templates.md:115` (L357-L366) — A second copy of a template vtable, with the destructor elsewhere
+- `class_vtables_templates.md:127` (L367-L369) — Mangling adds `_` after a class name that ends in a digit
+- `class_vtables_templates.md:132` (L370-L374) — Define template member functions *outside* the class body in `include/toshi/`
+- `class_vtables_templates.md:140` (L910-L916) — Verifying a unit's static initialiser
+- `class_vtables_templates.md:149` (L917-L924) — Which template statics a unit sets up
+- `class_vtables_templates.md:161` (L1058-L1058) — The in-class (inline) virtual functions of several classes, and their implicit destructors, are emit
+- `class_vtables_templates.md:164` (L1059-L1059) — A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of
+- `class_vtables_templates.md:167` (L1060-L1060) — A class that derives from `TSingleton<T>` has the 4 empty-base bytes at 0 and its constructor stores
+- `class_vtables_templates.md:170` (L1061-L1061) — `TVector4::Negate3()` for a flipped direction and `TUnkGUIElement::SetFlag(flag, bool)` (the shared
+- `class_vtables_templates.md:173` (L1062-L1062) — A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).
+- `class_vtables_templates.md:176` (L1063-L1063) — A `switch` with only a few case nodes is a linear chain of range tests; with enough nodes GCC builds a compare tree
+- `class_vtables_templates.md:179` (L1064-L1064) — A static `const float` array walked by a loop is one `.sdata2` object
+- `class_vtables_templates.md:182` (L1065-L1065) — A loop that tests `x != 0` on an invariant (`a_rModel.Length() != 0`) is unswitched
+- `class_vtables_templates.md:185` (L1066-L1067) — Named locals and operator temporaries share stack slots in a fixed order
+- `class_vtables_templates.md:190` (L1838-L1838) — An inline virtual used by another unit's vtable means `#pragma interface`
+- `class_vtables_templates.md:195` (L2081-L2081) — Base call in the `else`
+
+### [`ctors_dtors_abi.md`](ctors_dtors_abi.md) — Constructors, destructors, and by-value ABI
+
+- `ctors_dtors_abi.md:8` (L108-L113) — A destructor that loads 0 into a saved register before its first call
+- `ctors_dtors_abi.md:16` (L114-L119) — Constructors return `this`
+- `ctors_dtors_abi.md:24` (L120-L125) — One destruction loop per member array
+- `ctors_dtors_abi.md:32` (L126-L127) — Member initialisation order
+- `ctors_dtors_abi.md:36` (L128-L133) — Stores through `this+N` mean a sub-object with its own constructor
+- `ctors_dtors_abi.md:44` (L134-L141) — A destructor that stores only its base's vtables
+- `ctors_dtors_abi.md:54` (L142-L147) — Member arrays of a class with a destructor
+- `ctors_dtors_abi.md:62` (L148-L152) — An interface base that declares no destructor
+- `ctors_dtors_abi.md:69` (L153-L159) — Derived constructors and base vtable stores
+- `ctors_dtors_abi.md:78` (L160-L162) — Destructor in-charge flag
+- `ctors_dtors_abi.md:83` (L163-L169) — `if (p) delete p;` is not the same code as `delete p;`
+- `ctors_dtors_abi.md:92` (L170-L175) — Member object vs base class (destructor and constructor shape)
+- `ctors_dtors_abi.md:100` (L176-L179) — Inline vs implicit destructors
+- `ctors_dtors_abi.md:106` (L180-L186) — Implicit destructor of a member's class is called, not inlined
+- `ctors_dtors_abi.md:115` (L187-L189) — Copy constructors with default arguments
+- `ctors_dtors_abi.md:120` (L190-L194) — By-value class parameters
+- `ctors_dtors_abi.md:127` (L195-L198) — Temporaries vs scoped locals
+- `ctors_dtors_abi.md:133` (L199-L201) — File-scope objects
+- `ctors_dtors_abi.md:138` (L202-L205) — `__asm__` labels on destructors
+- `ctors_dtors_abi.md:144` (L206-L208) — Member arrays of a class with a constructor
+- `ctors_dtors_abi.md:149` (L209-L216) — A hand-written fill loop is often an inlined constructor
+- `ctors_dtors_abi.md:159` (L217-L222) — `delete[]` in an inline function
+- `ctors_dtors_abi.md:167` (L223-L228) — Class `operator new`/`delete` that call a free function
+- `ctors_dtors_abi.md:176` (L435-L437) — Inline base-class constructor for member init order
+- `ctors_dtors_abi.md:181` (L506-L514) — Function-local statics
+- `ctors_dtors_abi.md:192` (L525-L529) — Constant tables of classes
+- `ctors_dtors_abi.md:199` (L634-L638) — A static array of pointers filled with `&obj` constants
+- `ctors_dtors_abi.md:205` (L639-L643) — Struct returned by value
+- `ctors_dtors_abi.md:212` (L712-L720) — A class destructor written after the unit's template instances
+- `ctors_dtors_abi.md:224` (L955-L959) — A member object of a class with a renamed destructor
+- `ctors_dtors_abi.md:231` (L960-L966) — Drafts show the automatic destructor calls; don't write them
+- `ctors_dtors_abi.md:240` (L993-L993) — Offering a template instance with an inline destructor
+- `ctors_dtors_abi.md:243` (L1016-L1017) — A member destructor inlined into another
+- `ctors_dtors_abi.md:248` (L1037-L1037) — An explicit empty virtual destructor stores the vtable
+- `ctors_dtors_abi.md:251` (L1041-L1042) — A class with an explicit `__asm__` label on its destructor breaks array destruction
+- `ctors_dtors_abi.md:254` (L1043-L1043) — A non-polymorphic member array of a class with a non-virtual destructor is destroyed with flag 2; a base class gets 0.
+- `ctors_dtors_abi.md:259` (L1054-L1054) — A member struct with a user-declared `operator=` copies field by field; a plain structure is copied
+- `ctors_dtors_abi.md:262` (L1055-L1056) — A static array of strings set from a table in the same static initialiser is: array constructor loop
+- `ctors_dtors_abi.md:267` (L1085-L1085) — Loops over a `T2DList` with the original's `bl Begin; bl End` shape need `Iterator it; Iterator end;
+- `ctors_dtors_abi.md:272` (L1091-L1091) — A float local initialised from a constant in a constructor's mem-initialiser list (`m_fTime(0.0f)`)
+- `ctors_dtors_abi.md:275` (L1096-L1096) — `TString8 oName;` calls the one-argument constructor with a null allocator (`__8TString8P11T2Allocat
+- `ctors_dtors_abi.md:280` (L1100-L1100) — A local `TVector2 v = *p;` (the user-declared copy constructor, float loads and stores through the s
+- `ctors_dtors_abi.md:285` (L1109-L1109) — A **dynamic vector without a virtual destructor** (the word after its five data words is an ordinary
+- `ctors_dtors_abi.md:288` (L1111-L1112) — A constructor that is called out of line by other units (`fn_7F023748`) and builds a global in the s
+- `ctors_dtors_abi.md:293` (L1127-L1127) — A run of zero stores in a constructor body came out rotated
+- `ctors_dtors_abi.md:298` (L1144-L1144) — Two shapes of `TVector4` subtraction
+- `ctors_dtors_abi.md:303` (L1150-L1152) — An object whose class has a user copy constructor is given an 8-byte
+- `ctors_dtors_abi.md:308` (L1153-L1156) — `TDList<T>::Iterator` has an empty destructor and compares through
+- `ctors_dtors_abi.md:314` (L1163-L1164) — `a || b` where both sides build temporaries with destructors adds cleanup
+- `ctors_dtors_abi.md:320` (L1187-L1191) — A `TVector4 v = Func();` constructs in place; the original's copy from a
+- `ctors_dtors_abi.md:327` (L1206-L1208) — Members set in the constructor's mem-initialiser list are stored before
+- `ctors_dtors_abi.md:334` (L1275-L1282) — **A member array of `TString8` (or any class with a destructor) in a
+- `ctors_dtors_abi.md:344` (L1283-L1284) — A struct element with a constructor
+- `ctors_dtors_abi.md:348` (L1317-L1318) — `v.Negate3(v)`
+- `ctors_dtors_abi.md:352` (L1329-L1332) — A class passed by value mangles with `G`
+- `ctors_dtors_abi.md:360` (L1385-L1386) — A by-value accessor
+- `ctors_dtors_abi.md:364` (L1394-L1397) — A one-word clearing loop in a constructor
+- `ctors_dtors_abi.md:372` (L1424-L1425) — Assignment vs initialisation
+- `ctors_dtors_abi.md:376` (L1428-L1429) — Arrays of empty-constructor types
+- `ctors_dtors_abi.md:380` (L1454-L1459) — TRef copy vs TRef from a pointer
+- `ctors_dtors_abi.md:388` (L1473-L1475) — Members a TPString8 member's constructor sets
+- `ctors_dtors_abi.md:395` (L1712-L1714) — Returning a named local
+- `ctors_dtors_abi.md:402` (L1735-L1739) — Splitting a range moves `.ctors`/`.dtors`, `.bss` (`ms_oClass`) and the
+- `ctors_dtors_abi.md:409` (L1759-L1764) — Inline virtuals and template destructors
+- `ctors_dtors_abi.md:419` (L1815-L1819) — **Inline destructors defined in the class are emitted after everything
+- `ctors_dtors_abi.md:426` (L1826-L1831) — A member array destroyed in a singleton destructor
+- `ctors_dtors_abi.md:433` (L1834-L1834) — Order of inline functions that only a vtable needs (end of a unit)
+- `ctors_dtors_abi.md:436` (L1835-L1835) — A base class's vtable and destructor too late at the end of a unit
+- `ctors_dtors_abi.md:439` (L1836-L1836) — `__asm__` labels on class template members are ignored
+- `ctors_dtors_abi.md:442` (L1843-L1843) — How many times a vector result is copied tells the form
+- `ctors_dtors_abi.md:445` (L1856-L1856) — Small structs passed by value
+- `ctors_dtors_abi.md:448` (L1903-L1906) — **A zeroing loop before a constructor's body can be the array's element
+- `ctors_dtors_abi.md:456` (L2072-L2072) — Constructor member order
+- `ctors_dtors_abi.md:459` (L2078-L2078) — A local holding a call result whose argument is a temporary
+- `ctors_dtors_abi.md:464` (L2145-L2147) — `new Block[n]` where `Block` is a struct of 32 elements with a
+- `ctors_dtors_abi.md:471` (L2223-L2226) — An inline constructor whose fields are themselves class objects (here
+- `ctors_dtors_abi.md:477` (L2227-L2231) — With plain `TUINT32` fields in the mem-initialiser list, the same stores
+- `ctors_dtors_abi.md:484` (L2232-L2237) — A struct used both ways may be two types in the original: the slider's
+- `ctors_dtors_abi.md:493` (L2266-L2271) — `delete[] p` of items with a destructor, even an empty inline one, reads
+- `ctors_dtors_abi.md:501` (L2272-L2281) — An empty inline constructor on the items matters even when the `new T[n]`
+- `ctors_dtors_abi.md:514` (L2346-L2354) — Pointer-out stand-ins for by-value returns.
+- `ctors_dtors_abi.md:525` (L2355-L2362) — **A discarded by-value class result: a destructor puts its slot address in
+- `ctors_dtors_abi.md:535` (L2363-L2369) — **An inline iterator's copy constructor decides whether a by-value
+- `ctors_dtors_abi.md:544` (L2380-L2393) — A user-declared copy constructor moves small structs into memory.
+- `ctors_dtors_abi.md:560` (L2417-L2423) — An empty counted loop right after a store is a constructor
+- `ctors_dtors_abi.md:571` (L2461-L2463) — By-value struct return
+- `ctors_dtors_abi.md:578` (L2490-L2491) — `!(x > y)` with an XZ distance
+- `ctors_dtors_abi.md:582` (L2492-L2496) — Returning a vector by value
+- `ctors_dtors_abi.md:589` (L2525-L2529) — Function order
+- `ctors_dtors_abi.md:598` (L2592-L2597) — **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
+
+### [`rodata_linker.md`](rodata_linker.md) — Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
+
+- `rodata_linker.md:8` (L231-L233) — Out-of-line emission under `-fno-weak`
+- `rodata_linker.md:13` (L234-L270) — Dead-stripped functions and `TSTRIPPED`
+- `rodata_linker.md:52` (L271-L280) — No orphan float constants from constructors
+- `rodata_linker.md:64` (L281-L284) — Inline function order
+- `rodata_linker.md:70` (L285-L289) — Inline evaluation order
+- `rodata_linker.md:77` (L290-L300) — Order of data and strings in a unit
+- `rodata_linker.md:90` (L301-L304) — `stdarg.h`
+- `rodata_linker.md:95` (L305-L310) — An inline function is inlined only into code compiled after it.
+- `rodata_linker.md:104` (L530-L533) — Arrays of local addresses
+- `rodata_linker.md:110` (L622-L625) — Short wide strings
+- `rodata_linker.md:115` (L632-L633) — An explicit `= TNULL` / `= 0` on a static goes to `.sdata`
+- `rodata_linker.md:119` (L749-L755) — A file whose only `.rodata` is a string table nobody reads
+- `rodata_linker.md:129` (L841-L858) — Empty objects with exit 0
+- `rodata_linker.md:149` (L859-L863) — Missing symbols in `ngcld`
+- `rodata_linker.md:156` (L864-L867) — Small data (`r13` / `_SDA_BASE_`)
+- `rodata_linker.md:162` (L868-L872) — Unreferenced bytes at the end of a unit's `.bss`
+- `rodata_linker.md:169` (L873-L875) — Multi-file units
+- `rodata_linker.md:174` (L876-L879) — Truncated ProDG assembly output
+- `rodata_linker.md:180` (L880-L890) — Compile errors with no message
+- `rodata_linker.md:194` (L992-L992) — `""` and the error string in `.rodata`
+- `rodata_linker.md:197` (L994-L994) — A float constant with no code
+- `rodata_linker.md:202` (L1038-L1038) — `#include <new>` in a unit that only has data
+- `rodata_linker.md:205` (L1039-L1039) — Several "bad_alloc" strings in one unit's `.rodata` mean several source files; none before the first function means the first f...
+- `rodata_linker.md:210` (L1070-L1070) — A unit whose `.rodata` has several `"bad_alloc"` strings is several source files; the code boundarie
+- `rodata_linker.md:213` (L1071-L1071) — Every included header can add to `.rodata`
+- `rodata_linker.md:216` (L1072-L1072) — A second base's vtable
+- `rodata_linker.md:219` (L1073-L1073) — Functions after the static initialiser
+- `rodata_linker.md:222` (L1074-L1074) — A class with only inline virtual functions
+- `rodata_linker.md:225` (L1075-L1075) — A base class that must not emit its own vtable
+- `rodata_linker.md:228` (L1076-L1076) — A first base class with an inline constructor for the singleton store
+- `rodata_linker.md:231` (L1077-L1078) — Min of three floats through pointer variables
+- `rodata_linker.md:236` (L1110-L1110) — A **stripped function's `printf` text** sits after the float constants of the functions written befo
+- `rodata_linker.md:241` (L1115-L1115) — `toshi/TMemory.h` defines the game's global `operator delete` inline (it calls `TFree`). A unit whos
+- `rodata_linker.md:244` (L1116-L1117) — Include `toshi/TMemory.h` **before** any header whose inline code deletes something. If GCC sees a u
+- `rodata_linker.md:249` (L1120-L1120) — ProDG's assembler writes `RELA` relocations and *also* stores the addend in the relocated word of a
+- `rodata_linker.md:252` (L1121-L1122) — Wide string literals: `L"..."` makes 4-byte characters here. Write them with `TS16_LITERAL("\000a\00
+- `rodata_linker.md:257` (L1129-L1130) — A template's static member that should be a plain defined object in a `-fno-repo` unit (here `TSingl
+- `rodata_linker.md:262` (L1384-L1384) — `0.010000001f` in `.rodata`
+- `rodata_linker.md:265` (L1414-L1417) — dtk misses an `@ha` relocation
+- `rodata_linker.md:272` (L1482-L1487) — Every unit's `.rodata` starts with `"bad_alloc"`.
+- `rodata_linker.md:280` (L1488-L1490) — `.sdata` holds objects of up to 8 bytes.
+- `rodata_linker.md:285` (L1491-L1493) — The "[ERROR] %s is to long" string after `"bad_alloc"`
+- `rodata_linker.md:290` (L1494-L1502) — **Inline members defined in a header leak their strings into every unit
+- `rodata_linker.md:301` (L1503-L1507) — Emission order
+- `rodata_linker.md:308` (L1508-L1516) — Copies called, not inlined, and where they land
+- `rodata_linker.md:319` (L1517-L1522) — **Small effect classes with their own `"bad_alloc"` block are their own
+- `rodata_linker.md:327` (L1523-L1525) — **An unowned `"bad_alloc"` + `"[ERROR]"` + TTexture block right before a
+- `rodata_linker.md:332` (L1526-L1530) — `ngcld` exits 99 with no message
+- `rodata_linker.md:339` (L1531-L1539) — The same silent exit 99 from a false pointer
+- `rodata_linker.md:351` (L1542-L1545) — **A `TSTRIPPED` inline member defined in a class's header still emits its
+- `rodata_linker.md:359` (L1694-L1703) — A `const` float defined after its use is loaded, not folded.
+- `rodata_linker.md:373` (L1725-L1734) — Signs that one unit holds more than one source file
+- `rodata_linker.md:385` (L1740-L1744) — String pointer tables: `.data` or `.rodata`
+- `rodata_linker.md:392` (L1745-L1758) — Where a constant array lands in `.rodata`
+- `rodata_linker.md:410` (L1808-L1811) — **`TSTRIPPED inline` functions in a header put their strings in every
+- `rodata_linker.md:416` (L1812-L1814) — Constants of stripped functions
+- `rodata_linker.md:421` (L1841-L1841) — Start a unit's `.rodata` range at its `"bad_alloc"`, not at the padding before it
+- `rodata_linker.md:426` (L2082-L2082) — Small object in `.sdata2` reached with `lis`/`addi`
+- `rodata_linker.md:431` (L2431-L2434) — `static const` vs `extern const` arrays in `.rodata`
+- `rodata_linker.md:439` (L2481-L2484) — Tables declared before their definition
+- `rodata_linker.md:445` (L2485-L2489) — 4 unreferenced bytes between two linked units' `.bss`
+- `rodata_linker.md:454` (L2550-L2553) — `.sdata2` objects, sized or not
+- `rodata_linker.md:460` (L2554-L2557) — A 4-byte `.sdata2` object followed by another unit's data
+- `rodata_linker.md:467` (L2628-L2641) — An inline function's strings are written where it is defined
+- `rodata_linker.md:483` (L2643-L2647) — Fixing `.rodata` when a fully matched unit won't link
+- `rodata_linker.md:488` (L2648-L2657) — The strings after `"bad_alloc"`
+- `rodata_linker.md:500` (L2658-L2660) — A function-local `static const TCHAR *p = "..."`
+- `rodata_linker.md:505` (L2661-L2663) — An unreferenced constant first in the unit
+- `rodata_linker.md:510` (L2664-L2666) — A second `"bad_alloc"` inside one unit's range
+- `rodata_linker.md:515` (L2667-L2674) — An out-of-line copy the original lacks
+- `rodata_linker.md:525` (L2675-L2679) — A header's strings sit where it is included.
+- `rodata_linker.md:532` (L2680-L2682) — An inline destructor in the `.cpp`
+- `rodata_linker.md:537` (L2683-L2690) — A constant that sits too early in a function's pool
+- `rodata_linker.md:547` (L2691-L2695) — A GUI translation changed in place
+- `rodata_linker.md:554` (L2696-L2698) — dtk can miss a relocation
+- `rodata_linker.md:559` (L2699-L2701) — A missing `toshi/TMemory.h`
+- `rodata_linker.md:564` (L2702-L2713) — Function order
+- `rodata_linker.md:578` (L2714-L2717) — **`{0, 0, 0, &_._t15T2DynamicVector1Z..., 0, 0}` before a unit's own
+- `rodata_linker.md:584` (L2718-L2721) — Functions after the static initialiser
+- `rodata_linker.md:590` (L2722-L2723) — Deferred inline order
+- `rodata_linker.md:594` (L2724-L2726) — Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables
+- `rodata_linker.md:599` (L2727-L2730) — A `static const` table
+- `rodata_linker.md:605` (L2731-L2735) — An inline getter that converts an int to a float
+
+### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
+
+- `stack_frames_temps.md:8` (L987-L987) — Iterators passed by value
+- `stack_frames_temps.md:11` (L990-L990) — Temporaries of nested vector operators
+- `stack_frames_temps.md:14` (L1004-L1005) — Stack slot order
+- `stack_frames_temps.md:18` (L1011-L1011) — Padding that the copies skip is alignment
+- `stack_frames_temps.md:23` (L1094-L1094) — Two floats copied from one object to another are `dst->Set(src->x, src->y)`; a plain struct copy of
+- `stack_frames_temps.md:28` (L1142-L1142) — Temporaries in an `if` condition live until the end of the `if` statement.
+- `stack_frames_temps.md:33` (L1342-L1349) — **Stack slots of locals follow declaration order, and a local declared
+- `stack_frames_temps.md:45` (L1430-L1432) — Locals declared per `case`
+- `stack_frames_temps.md:50` (L1460-L1466) — A TRef returned by value and used as a call temporary
+- `stack_frames_temps.md:59` (L1467-L1469) — Call temporaries vs a block
+- `stack_frames_temps.md:66` (L1556-L1560) — Stack slots of block-scoped aggregates are shared.
+- `stack_frames_temps.md:75` (L1771-L1778) — **A 1-byte stack temporary passed as `this` (`stb r27,0x20(r1)` with
+- `stack_frames_temps.md:87` (L1840-L1840) — A dtk gap before a unit's small-data range can vanish as padding
+- `stack_frames_temps.md:90` (L1849-L1849) — A pointer argument to a temporary, `f(g(), &(a - b))`
+- `stack_frames_temps.md:93` (L1854-L1854) — A frame smaller than the build's, with two objects at one offset
+- `stack_frames_temps.md:96` (L1926-L1933) — **A temporary made in an `if` condition keeps its stack slot through the
+- `stack_frames_temps.md:108` (L1958-L1962) — **An inline operator returning a class by value costs one copy when it
+- `stack_frames_temps.md:115` (L1963-L1969) — **Variables of a nested block get their stack slots when the block is
+- `stack_frames_temps.md:124` (L1970-L1974) — One expression versus a named intermediate moves the slots
+- `stack_frames_temps.md:131` (L1975-L1978) — **The left operand of an overloaded operator is loaded before the right
+- `stack_frames_temps.md:137` (L1979-L1983) — Assignment copies padding, copy construction does not
+- `stack_frames_temps.md:144` (L1984-L1994) — **`addi rB,rP,off; li rN,0; lbzx/stbx rB,rN` is a bit-set indexed by a
+- `stack_frames_temps.md:157` (L1995-L2006) — **A `crclr` before a call means the callee returns a class by value; a
+- `stack_frames_temps.md:171` (L2007-L2012) — **The order of the saved argument copies gives the order of mixed
+- `stack_frames_temps.md:179` (L2013-L2018) — A bit-test helper's result negated into a variable
+- `stack_frames_temps.md:187` (L2019-L2020) — **`!(flags & 1)` on a `TUINT8` member as an `if` test can give `xori`;
+- `stack_frames_temps.md:191` (L2021-L2024) — An empty `case N: break;` changes a switch's compare tree.
+- `stack_frames_temps.md:197` (L2025-L2028) — One `if` with `||` puts an early `return` inline
+- `stack_frames_temps.md:203` (L2029-L2031) — The same holds the other way round
+- `stack_frames_temps.md:208` (L2032-L2035) — `obj->Set(TVector4(0, 0, 0, pSingleton->m_pData->m_fScale));` (a temporary
+- `stack_frames_temps.md:214` (L2036-L2037) — `p->SetAlpha(m_iOn != 0 ? 1.0f : 0.0f);` loads `p` before testing `m_iOn`;
+- `stack_frames_temps.md:218` (L2038-L2041) — `L""` and `""` are separate `.rodata` constants (narrow strings are merged,
+- `stack_frames_temps.md:224` (L2042-L2046) — Vtable `$$` on a constructor can mean wrongly named functions in
+- `stack_frames_temps.md:231` (L2047-L2051) — A constant object with a constructor is built at run time.
+- `stack_frames_temps.md:238` (L2052-L2057) — Case ranges kept apart in the compare tree are separate cases.
+- `stack_frames_temps.md:246` (L2058-L2064) — **A by-value return's hidden slot is allocated when the call is expanded,
+- `stack_frames_temps.md:255` (L2065-L2070) — `it != Iterator(list.End())` keeps `End()` inside the loop.
+- `stack_frames_temps.md:264` (L2088-L2094) — A one-word iterator struct (`struct It { Entry *m_pNode; };`) is an
+- `stack_frames_temps.md:273` (L2095-L2098) — The destructor also changes a function that returns the struct:
+- `stack_frames_temps.md:279` (L2099-L2100) — Nicktoons Unite `ADeathZone::Unk7F15EFE4` (the death-zone list iterator).
+- `stack_frames_temps.md:284` (L2166-L2174) — Unexplained zeroed stack words or a gap in the frame can be unused locals.
+- `stack_frames_temps.md:295` (L2175-L2186) — Frame gaps (`FRAMEGAP`)
+- `stack_frames_temps.md:309` (L2203-L2207) — **Locals in `{ }` blocks share stack slots; locals declared one after
+- `stack_frames_temps.md:318` (L2464-L2466) — Locals and freed temporary slots
+- `stack_frames_temps.md:325` (L2574-L2575) — Two identical "else" paths keep the condition's compare
+- `stack_frames_temps.md:329` (L2576-L2580) — Temporaries versus address-taken locals in the frame
+
+### [`loops_branches_sched.md`](loops_branches_sched.md) — Loops, branches, switches, and instruction scheduling
+
+- `loops_branches_sched.md:8` (L377-L383) — `const` on an extern float moves its load
+- `loops_branches_sched.md:16` (L401-L404) — Duplicate branch bodies are merged
+- `loops_branches_sched.md:22` (L418-L421) — Store scheduling
+- `loops_branches_sched.md:28` (L429-L431) — A loop index in its own variable
+- `loops_branches_sched.md:33` (L432-L434) — `switch` over `if`/`else if` on small constants
+- `loops_branches_sched.md:38` (L442-L447) — Cross-jumping (tail merging)
+- `loops_branches_sched.md:46` (L448-L454) — Cases that share one call in a block order fallthrough can't give
+- `loops_branches_sched.md:55` (L465-L469) — Order of independent statements
+- `loops_branches_sched.md:62` (L484-L488) — Switch trees and explicit cases
+- `loops_branches_sched.md:69` (L489-L494) — Case labels on `default:` are dropped
+- `loops_branches_sched.md:77` (L515-L522) — Float tests in `&&`/`||` chains
+- `loops_branches_sched.md:87` (L537-L540) — Comparison operand order & `?:` vs `if`
+- `loops_branches_sched.md:93` (L547-L550) — Two-case `switch` vs a balanced tree
+- `loops_branches_sched.md:99` (L551-L556) — Two answers with the same code
+- `loops_branches_sched.md:107` (L588-L591) — `const` file-scope globals hoist out of loops
+- `loops_branches_sched.md:113` (L598-L604) — `switch` shape follows the case set and the source order
+- `loops_branches_sched.md:122` (L605-L611) — Range tests that keep their constants are a `switch`.
+- `loops_branches_sched.md:131` (L615-L617) — Loops
+- `loops_branches_sched.md:136` (L756-L771) — Loop-invariant motion is a size test; `tools/loopdump.sh` shows it.
+- `loops_branches_sched.md:154` (L772-L792) — **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`
+- `loops_branches_sched.md:179` (L933-L936) — State range tests
+- `loops_branches_sched.md:185` (L983-L986) — Tails that share a store
+- `loops_branches_sched.md:191` (L1000-L1000) — A pointer loop that ends with a signed `cmpw ptr, end` was written as a counted loop
+- `loops_branches_sched.md:194` (L1003-L1003) — Indexed loops over two parallel arrays
+- `loops_branches_sched.md:199` (L1031-L1031) — `if (f(x) == -2) { while (f(x) == -2) ... }`
+- `loops_branches_sched.md:202` (L1046-L1046) — `x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop
+- `loops_branches_sched.md:207` (L1049-L1049) — A `switch` over an enum with a case that does nothing keeps its compare tree: `case ElementType_Unde
+- `loops_branches_sched.md:210` (L1050-L1050) — `if (p) { ...; return x; } Error(...); return y;` puts the error block first in the output (the bran
+- `loops_branches_sched.md:213` (L1053-L1053) — The list scheduler emits equally ready stores in a rotated order: the last two stores of a construct
+- `loops_branches_sched.md:218` (L1081-L1081) — A switch tree with the original's `cmpwi 4; beq; blt` shape (the case below 4 reached without its ow
+- `loops_branches_sched.md:221` (L1082-L1082) — The character cost table only applies to integer switch indexes.
+- `loops_branches_sched.md:224` (L1087-L1088) — `if (a) {A} else {B}` puts B first in the object when the test is written the other way round; when
+- `loops_branches_sched.md:229` (L1090-L1090) — A loop `for (i = 0; i < 4; i++) v[i].Rotate(a)` is strength-reduced to a pointer that is compared wi
+- `loops_branches_sched.md:232` (L1095-L1095) — Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or i
+- `loops_branches_sched.md:237` (L1099-L1099) — `switch (a_uiMode)` with a `TUINT` selector and a `case 0` makes the tree `cmpwi 1; beq; cmplwi 1; b
+- `loops_branches_sched.md:240` (L1101-L1101) — `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` wi
+- `loops_branches_sched.md:245` (L1203-L1205) — `switch (x) { case 4: case 5: case 6: ...; case 7: case 8: case 9: ... }`
+- `loops_branches_sched.md:252` (L1252-L1262) — Write a counted loop over a member array as `for (i = 0; i < n; i++) a[i].F();`
+- `loops_branches_sched.md:265` (L1297-L1302) — A search loop whose found block sits inside the loop
+- `loops_branches_sched.md:273` (L1319-L1324) — A merged duplicate tail keeps its argument move.
+- `loops_branches_sched.md:281` (L1333-L1335) — `if (p) return p->F(); return 0;`
+- `loops_branches_sched.md:286` (L1350-L1353) — Loop exits
+- `loops_branches_sched.md:293` (L1359-L1360) — `if (a) X; else if (b) X;`
+- `loops_branches_sched.md:297` (L1365-L1367) — A zero test before a `switch`
+- `loops_branches_sched.md:302` (L1371-L1378) — Which copy cross-jumping keeps
+- `loops_branches_sched.md:312` (L1379-L1381) — Switch case order sets the block layout
+- `loops_branches_sched.md:317` (L1401-L1404) — **Loops over a component list that keep the iterator and the end on the
+- `loops_branches_sched.md:323` (L1405-L1408) — Early `return TFALSE` that branches to a shared `li r3,0` at the end
+- `loops_branches_sched.md:329` (L1409-L1413) — Unresolved
+- `loops_branches_sched.md:338` (L1420-L1423) — A reference to a member vector
+- `loops_branches_sched.md:344` (L1433-L1434) — `for (...) { if (!x) { ...; break; } }`
+- `loops_branches_sched.md:350` (L1704-L1708) — Float tests and their branches
+- `loops_branches_sched.md:359` (L1820-L1825) — Float loop tests
+- `loops_branches_sched.md:367` (L1851-L1851) — An empty case can leave no compare and still shape the tree
+- `loops_branches_sched.md:370` (L1852-L1852) — A case with its own copy of another case's body is its own tree node
+- `loops_branches_sched.md:373` (L1859-L1865) — Loop bound in a local (`blt N` vs `ble N-1`)
+- `loops_branches_sched.md:382` (L1875-L1884) — A loop entered with `b` to a test at its bottom
+- `loops_branches_sched.md:394` (L1896-L1902) — **A reference local in a loop keeps a separate pointer induction
+- `loops_branches_sched.md:405` (L2075-L2075) — Float tests in an `||` of `&&`s
+- `loops_branches_sched.md:408` (L2083-L2085) — Empty `case` labels in a switch
+- `loops_branches_sched.md:413` (L2115-L2117) — Reading a singleton per branch
+- `loops_branches_sched.md:418` (L2124-L2127) — Block order of a two-value tail
+- `loops_branches_sched.md:425` (L2148-L2153) — Duplicated tails merge only with one variable
+- `loops_branches_sched.md:433` (L2154-L2160) — A search loop with an early exit: inline with `return`, not `break`.
+- `loops_branches_sched.md:442` (L2161-L2165) — A counted fill loop written forwards comes out backwards.
+- `loops_branches_sched.md:451` (L2370-L2373) — **A `for` loop with its own counter is turned into `mtctr`/`bdnz`; a
+- `loops_branches_sched.md:457` (L2410-L2416) — A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`
+- `loops_branches_sched.md:466` (L2424-L2430) — A switch whose compare tree starts at the larger value
+- `loops_branches_sched.md:475` (L2435-L2442) — A switch branch that lands inside another case's code
+- `loops_branches_sched.md:486` (L2478-L2480) — Separate cases with identical bodies
+- `loops_branches_sched.md:493` (L2515-L2518) — Range tests
+- `loops_branches_sched.md:501` (L2536-L2541) — Where a shared tail lands
+- `loops_branches_sched.md:511` (L2571-L2573) — Explicit cases that do nothing
+- `loops_branches_sched.md:516` (L2581-L2584) — Declaring a vector before the loop
+- `loops_branches_sched.md:522` (L2585-L2591) — A reference to a member taken inside the loop body copies its base.
+- `loops_branches_sched.md:531` (L2598-L2600) — Two blocks the original repeats are written out twice
+- `loops_branches_sched.md:538` (L2737-L2746) — Neighbouring case labels become a range test
+- `loops_branches_sched.md:549` (L2747-L2752) — Bit toggle shape
+- `loops_branches_sched.md:557` (L2753-L2757) — Vtable order follows class definition order (reversed)
+- `loops_branches_sched.md:564` (L2758-L2767) — **Two constant stores in an if/else become "load one, maybe the other,
+- `loops_branches_sched.md:576` (L2768-L2773) — **A constant's place in the pool follows where its value is first
+- `loops_branches_sched.md:584` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
+
+### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
+
+- `floats_math.md:8` (L455-L457) — Booleans and bit tests
+- `floats_math.md:13` (L458-L460) — Unordered-aware float comparisons
+- `floats_math.md:18` (L461-L464) — Sums of products
+- `floats_math.md:24` (L534-L536) — Float constants across calls
+- `floats_math.md:29` (L644-L646) — A float or `TBOOL` result with a constant in a `||` chain
+- `floats_math.md:34` (L647-L650) — Parameter order with floats
+- `floats_math.md:39` (L666-L670) — Clearing a bit in a byte (`lbz; rlwinm rD,rS,0,29,27; stb`)
+- `floats_math.md:46` (L695-L703) — Int-to-float conversions through a getter
+- `floats_math.md:56` (L810-L816) — A compare whose result nothing reads (`fcmpu cr0,f1,f0` then `b`)
+- `floats_math.md:67` (L944-L946) — Float `> 0` with the zero case out of line
+- `floats_math.md:71` (L998-L998) — `!(x > 0.0f)` is the skip form that compiles to a lone `bgt`
+- `floats_math.md:74` (L1001-L1001) — `(n - 1) * 2` inside a larger expression is folded
+- `floats_math.md:77` (L1014-L1014) — A negated vector with `w` copied through
+- `floats_math.md:80` (L1015-L1015) — Float static initialisers that must stay run-time
+- `floats_math.md:85` (L1019-L1021) — A float constant used several times in a constructor
+- `floats_math.md:88` (L1036-L1036) — `v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`)
+- `floats_math.md:91` (L1040-L1040) — Two consecutive stores of one kind come out in reverse source order
+- `floats_math.md:94` (L1044-L1044) — `!(a < b)` in an early return gives the `blt`-to-the-next-test form
+- `floats_math.md:99` (L1092-L1092) — `if (!(a <= b))` is what gives `fcmpu; cror un,eq,lt; bso` (skip when the compare is not strictly gr
+- `floats_math.md:104` (L1145-L1145) — `!(a >= b) ? a : b` in a `TFLOAT` local
+- `floats_math.md:109` (L1200-L1202) — Two `TBitField::Set(n, TFALSE)` calls in a row compile to one
+- `floats_math.md:114` (L1214-L1217) — A comparison result used by a later call (`Start(i, fSide >= 0.0f)`)
+- `floats_math.md:122` (L1285-L1287) — `TBitField::IsSet(n)` with a constant bit
+- `floats_math.md:127` (L1325-L1328) — `if (!(f >= c))`
+- `floats_math.md:135` (L1387-L1388) — `memset` declared `extern "C" void *memset(void *, int, unsigned, ...)`
+- `floats_math.md:141` (L1435-L1436) — `!(x <= K)`
+- `floats_math.md:145` (L1437-L1437) — `x *= 2.0f`
+- `floats_math.md:148` (L1476-L1479) — Unused float constants between two functions' pools
+- `floats_math.md:155` (L1604-L1609) — Lerps with constant ends were written so `(b - a)` folds.
+- `floats_math.md:163` (L1618-L1626) — Function-local statics with a non-constant initialiser
+- `floats_math.md:176` (L1669-L1670) — `v.Set(-v.x, -v.y, -v.z, v.w)`
+- `floats_math.md:180` (L1681-L1686) — A stripped function's float constant can sit before the vtable.
+- `floats_math.md:189` (L1779-L1780) — **A float constant one bit above the expected value (0x3F23D70B, not
+- `floats_math.md:193` (L1781-L1784) — A `TBOOL` set to `TFALSE` and then, under `if (call())`, to a float
+- `floats_math.md:201` (L1793-L1796) — **A constant read through a named array (`extern const TFLOAT lbl[]`,
+- `floats_math.md:207` (L1845-L1845) — A vector built from another's x, y and z then negated
+- `floats_math.md:210` (L1857-L1857) — Int and float parameter order
+- `floats_math.md:213` (L1858-L1858) — A float `while` loop whose first test is the exact reverse of its last
+- `floats_math.md:218` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
+- `floats_math.md:224` (L2111-L2114) — A float wrap loop that stores once
+- `floats_math.md:232` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
+- `floats_math.md:240` (L2213-L2220) — A value picked in an if/else and passed on once
+- `floats_math.md:251` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
+- `floats_math.md:261` (L2258-L2263) — Written without that earlier use, the load sits right before its first
+- `floats_math.md:270` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
+- `floats_math.md:280` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
+- `floats_math.md:289` (L2560-L2563) — A float constant one unit off in the last place
+
+### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
+
+- `inlines_calls_args.md:8` (L390-L395) — `p[n + 1]` directly vs through an inline accessor
+- `inlines_calls_args.md:16` (L405-L409) — Component stores through a pointer
+- `inlines_calls_args.md:23` (L410-L417) — An unused return value changes the order of constant arguments
+- `inlines_calls_args.md:33` (L474-L481) — Loads before every store: an inline setter.
+- `inlines_calls_args.md:43` (L482-L483) — `mr r9, r3` at the start
+- `inlines_calls_args.md:47` (L501-L505) — A constant 0 passed to an inline function
+- `inlines_calls_args.md:54` (L568-L569) — Parameter types affect setup order
+- `inlines_calls_args.md:58` (L570-L576) — Offset-base pointer vs reference casts
+- `inlines_calls_args.md:67` (L577-L587) — A colour built by an inline function (`or rX, rX, rY`)
+- `inlines_calls_args.md:80` (L592-L597) — Ints read back a byte at a time (`lbz rX, 3(rY)`)
+- `inlines_calls_args.md:88` (L618-L621) — Same `__asm__` label, two prototypes
+- `inlines_calls_args.md:94` (L626-L631) — Declaration order of iterators and call-argument order
+- `inlines_calls_args.md:102` (L662-L665) — `!= 18 && != 19` as two compares
+- `inlines_calls_args.md:108` (L704-L704) — `v *= f()` and `v.Multiply(f())` differ
+- `inlines_calls_args.md:111` (L705-L706) — A global `const float` copied into a named local
+- `inlines_calls_args.md:114` (L707-L707) — A float constant passed to an inline function takes a pool slot even when it folds away.
+- `inlines_calls_args.md:117` (L708-L708) — A product of two constants computed at run time (`lfs 5.0; lfs k; fmuls`) came through an inline parameter.
+- `inlines_calls_args.md:120` (L709-L709) — Passing a local through a static inline wrapper
+- `inlines_calls_args.md:123` (L710-L711) — An in-class inline calls a later in-class inline out of line.
+- `inlines_calls_args.md:126` (L721-L728) — Pool order shows a float colour helper
+- `inlines_calls_args.md:135` (L729-L736) — Pool order shows a branch written once per test
+- `inlines_calls_args.md:144` (L737-L748) — **A struct copy that reads the source from the frame means an inline
+- `inlines_calls_args.md:159` (L893-L897) — Name from the function's own code
+- `inlines_calls_args.md:166` (L925-L928) — A helper that must not be emitted
+- `inlines_calls_args.md:172` (L931-L932) — `subfic r0,rX,0 ; adde rY,r0,rX`
+- `inlines_calls_args.md:176` (L941-L943) — Virtuals read r4/r5 that the callers never set
+- `inlines_calls_args.md:181` (L988-L988) — Iterator passed by reference
+- `inlines_calls_args.md:184` (L989-L989) — An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier)
+- `inlines_calls_args.md:189` (L1030-L1030) — A local that needs a stack slot at its declaration
+- `inlines_calls_args.md:192` (L1033-L1033) — An inline getter on a local keeps `&local` for a later call
+- `inlines_calls_args.md:195` (L1035-L1035) — An inline wrapper's reference parameter keeps `&local` too
+- `inlines_calls_args.md:200` (L1052-L1052) — A converting `static_cast` from a base to a derived pointer adds a null test; `(D *)((TUINT8 *)p - 0
+- `inlines_calls_args.md:205` (L1084-L1084) — A literal bound to a `const T &` (e.g. passed to `TMath::Max`) makes ProDG copy it through a memory
+- `inlines_calls_args.md:208` (L1086-L1086) — `T2DList::Begin()` and `End()` are out-of-line copies (the two-word and four-word functions at the e
+- `inlines_calls_args.md:213` (L1108-L1108) — `extsh r3,r3; mr r11,r3; sth r3,N(rX); cmpwi r11,-1`
+- `inlines_calls_args.md:218` (L1125-L1125) — A temporary passed to an inline function by `const T &` gets its address in a register.
+- `inlines_calls_args.md:223` (L1140-L1140) — The order of a virtual function's float and integer parameters shows in the caller's scheduling.
+- `inlines_calls_args.md:226` (L1141-L1141) — A by-value `TVector4` parameter
+- `inlines_calls_args.md:229` (L1143-L1143) — `a == 5 || a == 6` becomes one range check
+- `inlines_calls_args.md:232` (L1146-L1147) — An override that ignores its arguments still declares them
+- `inlines_calls_args.md:237` (L1157-L1162) — A temporary that an inline member function is called on (`Get().GetId()`,
+- `inlines_calls_args.md:245` (L1165-L1168) — A by-value class parameter: the caller copies a named object to its stack
+- `inlines_calls_args.md:252` (L1171-L1175) — An inline accessor that returns a reference (`const TVector4
+- `inlines_calls_args.md:259` (L1185-L1186) — A literal passed to a `const TFLOAT &` parameter gets a temporary at the
+- `inlines_calls_args.md:265` (L1209-L1213) — A local object constructed in one statement from a `?:` expression (a
+- `inlines_calls_args.md:272` (L1221-L1224) — An inline parameter is not constant-folded, so a helper like
+- `inlines_calls_args.md:279` (L1227-L1230) — Inline constants aren't canonicalised
+- `inlines_calls_args.md:285` (L1231-L1239) — Prologue parameter copies follow the declaration order
+- `inlines_calls_args.md:296` (L1263-L1269) — A local holding the constant isn't canonicalised either
+- `inlines_calls_args.md:305` (L1270-L1274) — `T2Array::operator[]`
+- `inlines_calls_args.md:312` (L1294-L1296) — `p->IsExactly(v[i])`
+- `inlines_calls_args.md:317` (L1308-L1310) — A singleton held in a local
+- `inlines_calls_args.md:322` (L1311-L1313) — A flag computed in an inline helper
+- `inlines_calls_args.md:327` (L1314-L1316) — Pointer parameters
+- `inlines_calls_args.md:334` (L1356-L1358) — Reading a member vector through a `const T &` local
+- `inlines_calls_args.md:339` (L1361-L1364) — Bit-field setters on a `u16`
+- `inlines_calls_args.md:345` (L1382-L1383) — `TObject::IsA` inline vs `GetClass()->IsA(...)`
+- `inlines_calls_args.md:349` (L1389-L1393) — The base conversion of `this` has no null check.
+- `inlines_calls_args.md:358` (L1426-L1427) — An if/else with two `operator-` expansions
+- `inlines_calls_args.md:362` (L1438-L1446) — A field reached through an inline accessor that returns a reference
+- `inlines_calls_args.md:373` (L1447-L1450) — **Calling a method and then storing a field on one array element in a
+- `inlines_calls_args.md:379` (L1451-L1453) — **A temporary passed to an inline operator's `const &` parameter is
+- `inlines_calls_args.md:384` (L1470-L1472) — Inside a `new` expression the allocation comes first
+- `inlines_calls_args.md:391` (L1546-L1551) — An inline helper changes load order against written-out code.
+- `inlines_calls_args.md:399` (L1552-L1555) — **Call an inline on the member itself, not through a local pointer to the
+- `inlines_calls_args.md:407` (L1594-L1597) — Keep such helpers out of class headers.
+- `inlines_calls_args.md:413` (L1598-L1603) — A by-value return through an inline helper gives two struct copies.
+- `inlines_calls_args.md:421` (L1632-L1634) — Deferred inline functions are emitted in source order
+- `inlines_calls_args.md:427` (L1646-L1648) — `TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.
+- `inlines_calls_args.md:432` (L1649-L1657) — A reference cast has no null check.
+- `inlines_calls_args.md:443` (L1658-L1661) — Argument order follows variables, not literals.
+- `inlines_calls_args.md:449` (L1662-L1668) — One call, arguments set in both arms
+- `inlines_calls_args.md:458` (L1671-L1680) — **Inline members of a class with a vtable are emitted in that class's
+- `inlines_calls_args.md:472` (L1715-L1718) — A by-value inline parameter is copied into its own slot;
+- `inlines_calls_args.md:480` (L1797-L1802) — OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`
+- `inlines_calls_args.md:488` (L1803-L1807) — **Adding an inline function to a widely included header renumbers
+- `inlines_calls_args.md:495` (L1833-L1833) — A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`
+- `inlines_calls_args.md:498` (L1837-L1837) — Out-of-line-looking functions mixed in with template instances at the end of a unit
+- `inlines_calls_args.md:501` (L1839-L1839) — Template functions another unit calls, in a `-fno-repo` unit
+- `inlines_calls_args.md:504` (L1842-L1842) — Subtracting the translation through `GetTranslation()`
+- `inlines_calls_args.md:507` (L1848-L1848) — A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call
+- `inlines_calls_args.md:510` (L1850-L1850) — An unchecked downcast that is then tested
+- `inlines_calls_args.md:513` (L1853-L1853) — A reference-returning helper passed straight as an argument
+- `inlines_calls_args.md:516` (L1885-L1895) — An inline helper that returns a value costs a register copy
+- `inlines_calls_args.md:529` (L1914-L1917) — **Copying a member through a const-reference accessor changes the load
+- `inlines_calls_args.md:535` (L1934-L1938) — A class returned by value ends with `mr r3, rN`
+- `inlines_calls_args.md:542` (L1939-L1946) — **An inline accessor in a call's argument list is evaluated before the
+- `inlines_calls_args.md:554` (L2073-L2073) — Address of a member kept in a register
+- `inlines_calls_args.md:557` (L2076-L2076) — Two-level clamp written per component
+- `inlines_calls_args.md:562` (L2187-L2192) — **Constants passed to inline functions inside a loop end up in saved
+- `inlines_calls_args.md:570` (L2193-L2198) — **Copying x, y and z of a local vector through a reference keeps each
+- `inlines_calls_args.md:578` (L2208-L2212) — No anonymous structs in GCC 2.95 C++
+- `inlines_calls_args.md:587` (L2240-L2247) — An inline helper that writes through pointer parameters
+- `inlines_calls_args.md:598` (L2289-L2298) — **Copy-initialising a local struct from a reference stores through the
+- `inlines_calls_args.md:610` (L2311-L2314) — `(const TVector3 &)v` vs `v.AsVector3()` as a call argument
+- `inlines_calls_args.md:616` (L2315-L2321) — **A matrix copied to a local and passed to the next call: an inline
+- `inlines_calls_args.md:625` (L2331-L2345) — **A local saved and restored around a call: plain assignments keep its
+- `inlines_calls_args.md:644` (L2445-L2448) — An inline wrapper changes register use
+- `inlines_calls_args.md:650` (L2467-L2470) — Inline float colour helpers
+- `inlines_calls_args.md:657` (L2473-L2477) — A getter called at every use
+- `inlines_calls_args.md:666` (L2499-L2504) — A call in one argument
+- `inlines_calls_args.md:674` (L2519-L2524) — Vector temporaries
+- `inlines_calls_args.md:682` (L2530-L2533) — Stand-in constants
+- `inlines_calls_args.md:689` (L2542-L2546) — A sum passed straight to a `const &` parameter
+- `inlines_calls_args.md:696` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
+
+### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
+
+- `regs_loads_stores.md:8` (L384-L389) — `lwzx rIndex, rBase` vs `lwzx rBase, rIndex`
+- `regs_loads_stores.md:16` (L396-L400) — Element pointer before the value
+- `regs_loads_stores.md:23` (L422-L428) — One load for a group of member stores
+- `regs_loads_stores.md:32` (L438-L441) — Brute-force store order
+- `regs_loads_stores.md:38` (L470-L473) — Results stored last
+- `regs_loads_stores.md:44` (L495-L500) — A member reloaded in a long `if` chain
+- `regs_loads_stores.md:52` (L523-L524) — `(a > b) * 2`
+- `regs_loads_stores.md:56` (L541-L543) — Pointer reloads
+- `regs_loads_stores.md:61` (L544-L546) — Address arithmetic shape
+- `regs_loads_stores.md:66` (L557-L560) — Saved condition register (`mfcr` / `mtcrf 128`)
+- `regs_loads_stores.md:72` (L561-L563) — One local for two results
+- `regs_loads_stores.md:77` (L564-L567) — `add rD, rOffset, rBase`
+- `regs_loads_stores.md:83` (L612-L614) — `return x > 2` through `cr7`
+- `regs_loads_stores.md:88` (L651-L657) — Zero index in a register (`li rN,0; lwzx; ori|rlwinm; stwx`)
+- `regs_loads_stores.md:97` (L658-L661) — **A bool kept in a register before a test (`li r11,0 ... li r11,1;
+- `regs_loads_stores.md:103` (L671-L673) — Store order of independent member stores
+- `regs_loads_stores.md:108` (L674-L677) — A downcast pointer through a local
+- `regs_loads_stores.md:114` (L678-L694) — The high half of a float constant hoisted into a saved register
+- `regs_loads_stores.md:133` (L793-L801) — A null test jumping past a later identical test (jump threading)
+- `regs_loads_stores.md:144` (L802-L809) — **Saved registers holding local addresses in a different order, nothing
+- `regs_loads_stores.md:154` (L817-L827) — A loop on a member keeps an invariant inside it (`load_mems`)
+- `regs_loads_stores.md:168` (L929-L930) — Indexed stores
+- `regs_loads_stores.md:172` (L937-L940) — Stores of constants
+- `regs_loads_stores.md:178` (L947-L954) — Store order of a constructor follows the members' offsets
+- `regs_loads_stores.md:188` (L967-L974) — Calls on a member object are direct
+- `regs_loads_stores.md:198` (L976-L982) — One set of loads, two sets of stores
+- `regs_loads_stores.md:207` (L991-L991) — Alignment 16 of a base class with a `TVector4` first member
+- `regs_loads_stores.md:210` (L995-L995) — A temporary `TVector4` copied into a model field (`m_vUnk20 = TVector4(...)`) is compiled differently in the original (direct f...
+- `regs_loads_stores.md:213` (L996-L997) — The same for a local `TRenderContext::PROJECTIONPARAMS` filled field by field (`ABINKMoviePlayer::BeginRender`)
+- `regs_loads_stores.md:216` (L999-L999) — A `TClass *pClass = &T::ms_oClass;` local before `obj->GetClass()->IsA(pClass)`
+- `regs_loads_stores.md:219` (L1002-L1002) — A fixed-count loop over a member array: down-counter or end pointer.
+- `regs_loads_stores.md:222` (L1006-L1006) — A small local matrix built from setters vs member stores
+- `regs_loads_stores.md:225` (L1009-L1009) — Indexing a vector's components
+- `regs_loads_stores.md:228` (L1012-L1012) — `T::GetSingleton()->F(...)` vs `T::ms_pSingleton->F(...)`
+- `regs_loads_stores.md:231` (L1013-L1013) — An array base kept in a register
+- `regs_loads_stores.md:236` (L1022-L1029) — Where that local is declared decides where the load goes.
+- `regs_loads_stores.md:246` (L1032-L1032) — An inline constructor keeps `&local` in a register
+- `regs_loads_stores.md:249` (L1034-L1034) — `v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`
+- `regs_loads_stores.md:252` (L1045-L1045) — A pointer variable per lookup stops GCC from folding the field offset into the base
+- `regs_loads_stores.md:257` (L1051-L1051) — `TString8::Format` returns `*this`: `TGUIManager::Error(str.Format(...))` leaves the address in r3 f
+- `regs_loads_stores.md:262` (L1083-L1083) — A local that must live on the stack (floats the original stores and reloads around calls) is best de
+- `regs_loads_stores.md:267` (L1093-L1093) — A virtual call through `((T *)((TUINT8 *)base + 0xB8))->F()` folds the offset into the vtable load (
+- `regs_loads_stores.md:272` (L1102-L1102) — A run of independent member stores in a reset function (28 default values in `TUnk7F226548::Unk12`)
+- `regs_loads_stores.md:275` (L1103-L1103) — A block of independent local computations (positions from a rectangle and margins) has one source or
+- `regs_loads_stores.md:278` (L1104-L1105) — A field read through an inline accessor (`oOffset.GetWidth()`) uses the object's address register (`
+- `regs_loads_stores.md:283` (L1126-L1126) — Order of locals decides which saved register each loop constant gets.
+- `regs_loads_stores.md:286` (L1128-L1128) — A 16-byte aligned member rounds the class size up.
+- `regs_loads_stores.md:291` (L1133-L1133) — A global's full address in a saved register (`lis r9; addi r30, r9, X@l`, then `mr r5, r30` and later `mr r4, r30`)
+- `regs_loads_stores.md:294` (L1134-L1134) — Global first in `==` gives `cmpw r0, r11`
+- `regs_loads_stores.md:297` (L1135-L1135) — A known zero reused for a store
+- `regs_loads_stores.md:300` (L1136-L1137) — `new T` with the wrong `li r3, N`
+- `regs_loads_stores.md:305` (L1176-L1180) — A file-local inline that takes the entity pointer
+- `regs_loads_stores.md:312` (L1181-L1184) — A float constant held in a callee-saved register across a call it is
+- `regs_loads_stores.md:320` (L1194-L1199) — A virtual call through a base subobject puts `this+0x10` in a
+- `regs_loads_stores.md:328` (L1218-L1220) — `TBOOL b = TTRUE; if (!(x & m)) b = TFALSE; if (b)` gives the original's
+- `regs_loads_stores.md:335` (L1240-L1251) — Indexed-access operand order
+- `regs_loads_stores.md:349` (L1288-L1290) — `bool b = expr;`
+- `regs_loads_stores.md:354` (L1291-L1293) — `p->IsA(&X::ms_oClass)`
+- `regs_loads_stores.md:359` (L1303-L1305) — An unused postfix `it++`
+- `regs_loads_stores.md:364` (L1306-L1307) — Return order
+- `regs_loads_stores.md:368` (L1336-L1341) — `T *p = a ? a : F();`
+- `regs_loads_stores.md:378` (L1368-L1370) — Storing one of two constants through a pointer
+- `regs_loads_stores.md:383` (L1398-L1400) — A pointer kept in a second register
+- `regs_loads_stores.md:390` (L1561-L1568) — **`&array[i]` of a member array: (i*size + this) + offset needs a
+- `regs_loads_stores.md:402` (L1581-L1593) — A struct copied from a by-value parameter uses direct stack loads.
+- `regs_loads_stores.md:417` (L1610-L1617) — **A unit's zero-initialised pointer that sits among the template statics
+- `regs_loads_stores.md:427` (L1627-L1631) — Base sub-object pointers
+- `regs_loads_stores.md:436` (L1637-L1640) — Consecutive stores often come out in reverse source order.
+- `regs_loads_stores.md:442` (L1641-L1645) — **In a longer run of stores of one constant, the last one moves to the
+- `regs_loads_stores.md:451` (L1689-L1693) — A TRef getter's result kept as a raw pointer
+- `regs_loads_stores.md:458` (L1709-L1711) — A temporary argument is built after the object pointer is loaded;
+- `regs_loads_stores.md:463` (L1719-L1722) — Function order is not checked by `fncmp`.
+- `regs_loads_stores.md:470` (L1765-L1770) — `_GLOBAL_.I/.D.<name>` is named after the file's first global, which for
+- `regs_loads_stores.md:478` (L1785-L1790) — `&m_aArray[i]` is turned into pointer arithmetic by the front end and
+- `regs_loads_stores.md:487` (L1832-L1832) — `u16 field = u16 + u32` loads only the low half of the u32
+- `regs_loads_stores.md:490` (L1844-L1844) — `if (a != 0) x = a; else x = m;` vs `if (a == 0) a = m;`
+- `regs_loads_stores.md:493` (L1846-L1846) — `&member_struct` in a saved register before a loop
+- `regs_loads_stores.md:496` (L1847-L1847) — A local pointer to a member object that the match seems to need (`T *p = &m_oX; p->Update(); f(p->m_fY);`) is usually an inline...
+- `regs_loads_stores.md:499` (L1855-L1855) — A base class's inline virtual called by name
+- `regs_loads_stores.md:502` (L1866-L1874) — A member struct's fields stored through their own pointer register
+- `regs_loads_stores.md:513` (L1907-L1913) — A by-value class parameter can be what makes a store reuse registers
+- `regs_loads_stores.md:522` (L1918-L1925) — One variable reused by two loops gets one register for both
+- `regs_loads_stores.md:532` (L1947-L1955) — Two flags in swapped saved registers
+- `regs_loads_stores.md:544` (L2074-L2074) — Read before the increment
+- `regs_loads_stores.md:547` (L2077-L2077) — Base-class virtuals called through `this` vs data through a base pointer
+- `regs_loads_stores.md:550` (L2079-L2079) — Early `return false` for a failed test
+- `regs_loads_stores.md:553` (L2080-L2080) — Inline `TObject::IsA(pClass)`
+- `regs_loads_stores.md:558` (L2103-L2106) — A method called through an inline operator reuses a saved register.
+- `regs_loads_stores.md:564` (L2118-L2123) — A constant set inside an inline method is loaded late.
+- `regs_loads_stores.md:574` (L2130-L2138) — `li r0,32; xoris r0,r0,0x8000; ... lfd; fsub; frsp` converts a constant
+- `regs_loads_stores.md:585` (L2199-L2202) — **A product stored to a member: through a named local or not changes the
+- `regs_loads_stores.md:593` (L2284-L2288) — A nested plain struct member is block-copied.
+- `regs_loads_stores.md:600` (L2299-L2310) — **`mr rS, r9` in every branch, then `rS` passed after the join: GCSE
+- `regs_loads_stores.md:614` (L2322-L2330) — **An 8-byte local object passed by address to several calls: a
+- `regs_loads_stores.md:625` (L2394-L2400) — **A constant held in a saved register across a call means an extra
+- `regs_loads_stores.md:634` (L2401-L2403) — **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
+- `regs_loads_stores.md:639` (L2404-L2409) — **One zero register for stores of different widths means a chained
+- `regs_loads_stores.md:649` (L2449-L2452) — `delete m_pX` on a member rereads it
+- `regs_loads_stores.md:655` (L2453-L2455) — `a[i]` in a loop with calls reloads the slot
+- `regs_loads_stores.md:660` (L2456-L2460) — A static aggregate with a non-constant member
+- `regs_loads_stores.md:669` (L2510-L2514) — CSE substitutes registers that hold the same constant
+- `regs_loads_stores.md:678` (L2564-L2567) — A constant's address half in a saved register
+- `regs_loads_stores.md:684` (L2568-L2570) — Separate pointer locals for separate tables
+- `regs_loads_stores.md:689` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
+- `regs_loads_stores.md:696` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
+- `regs_loads_stores.md:710` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
+
+### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
+
+- `newlib_gui_misc.md:8` (L830-L830) — A unit's `.rodata` starts with its `"bad_alloc"`, but dtk's labels put it at the end of the previous label
+- `newlib_gui_misc.md:11` (L831-L831) — `new (&member) T` always tests for null
+- `newlib_gui_misc.md:14` (L832-L832) — `!(a <= b)` and `!(a >= b)` give `cror un,eq,lt` / `cror un,eq,gt` and `bso`
+- `newlib_gui_misc.md:17` (L833-L833) — Argument order of an external function
+- `newlib_gui_misc.md:20` (L834-L834) — Inline helpers with reference parameters change the scheduling
+- `newlib_gui_misc.md:23` (L835-L835) — Stores come out in the reverse of the source order
+- `newlib_gui_misc.md:26` (L836-L836) — A function with several `return 0` paths
+- `newlib_gui_misc.md:29` (L837-L838) — Out-of-line inline members of a class with a vtable
+- `newlib_gui_misc.md:34` (L898-L909) — C library functions (`newlib 1.8.2`)
+- `newlib_gui_misc.md:47` (L975-L975) — Inline virtuals of a base class that derived units also include
+- `newlib_gui_misc.md:50` (L1007-L1007) — Block-local slots are reused
+- `newlib_gui_misc.md:53` (L1008-L1008) — The object of a call is loaded after its by-value arguments
+- `newlib_gui_misc.md:56` (L1010-L1010) — `memset` then field stores is a brace initialiser
+- `newlib_gui_misc.md:61` (L1569-L1578) — A clamped int stored as a byte: go through a `TUINT8` local.

@@ -7,9 +7,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 
 - [`README.md`](README.md) — setup, build requirements, and current progress.
 - [`docs/compiler.md`](docs/compiler.md) — ProDG toolchain versions, flags, and external ProDG references.
-- [`docs/prodg_notes.md`](docs/prodg_notes.md) — durable ProDG (GCC 2.95) C++ codegen, ABI, `-frepo`, `TSTRIPPED`, `ngcld`, and `newlib` rules.
+- [`docs/prodg_notes.md`](docs/prodg_notes.md) — index/router to split ProDG (GCC 2.95) topic files under [`docs/prodg/`](docs/prodg/INDEX.md) (`grep -i <keyword> docs/prodg/INDEX.md` first, then read only the matching slice).
 - [`docs/toshi_engine.md`](docs/toshi_engine.md) — Toshi engine conventions (`TClass` macros, generated stubs, `TSingleton`, `TRef`, `.rodata` `"bad_alloc"`, core types).
-- [`docs/unit_notes.md`](docs/unit_notes.md) — per-unit decompilation log (**grep-only**; do not load the whole file into context).
+- [`docs/unit_notes.md`](docs/unit_notes.md) — router to per-unit notes under [`docs/units/`](docs/units/README.md) (`docs/units/<UNIT>.md`, mirroring `src/` for active `NonMatching` units).
+- [`docs/archive/`](docs/archive/README.md) — complete, unedited originals of `unit_notes.md` (2.07 MB) and `prodg_notes.md` (235 KB) kept as a historical reference (**never edit or load whole into context**).
 - [`docs/swarm.md`](docs/swarm.md) — the model swarm (`tools/swarm/`): running it, its gate, the review checklist.
 - [`docs/dtk/`](docs/dtk/) — upstream `dtk-template` format references (`splits.md`, `symbols.md`, and Metrowerks SDK-only notes).
 
@@ -52,7 +53,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 1. **Research:** Start with `python3 tools/unit_dossier.py UNIT` for a one-shot
    summary (`splits.txt`, per-function `report.json` match %, strings, `TClass`,
    external callees/globals annotated with existing `include/` headers, Toshi
-   reference repo matches, and `docs/unit_notes.md` line hits) instead of dozens
+   reference repo matches, and `docs/units/<UNIT>.md` notes) instead of dozens
    of serial greps. (`tools/strrefs.py` and `rg` still work for targeted lookups.)
    Cross-check Toshi classes against both OpenJPOG (Toshi 1.0) and OpenBarnyard
    (Toshi 2.0), plus OpenToshi for AI/pathfinding (see
@@ -214,11 +215,16 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
   function `NonMatching` with a `// FRAMEGAP:` comment at the spot, log it
   `parked`, and come back to it with `rg FRAMEGAP src/`.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
-  rules. Put general ProDG compiler/linker rules in `docs/prodg_notes.md`,
-  engine-wide Toshi conventions in `docs/toshi_engine.md`, and per-unit
-  findings in `docs/unit_notes.md`. When a discovery applies across games
-  (ProDG GCC 2.95, `ngcld`, `newlib`, Toshi, GameCube/`dtk`), also add an
-  atomic note to the shared vault at `/root/projects/decomp-vault`.
+  rules. Put general ProDG compiler/linker rules in the matching topic file
+  under `docs/prodg/` (and add a 1-line pointer in `docs/prodg/INDEX.md`),
+  engine-wide Toshi conventions in `docs/toshi_engine.md`, and active
+  `NonMatching` per-unit blockers/layout notes in `docs/units/<UNIT>.md` (skip
+  prose-log churn when `config/GNOE78/attempts.tsv`, inline code comments, and
+  commit messages already record the outcome; remove `docs/units/<UNIT>.md`
+  once a unit links `Matching`). Keep `docs/archive/` strictly unedited. When a
+  discovery applies across games (ProDG GCC 2.95, `ngcld`, `newlib`, Toshi,
+  GameCube/`dtk`), also add an atomic note to the shared vault at
+  `/root/projects/decomp-vault`.
 
 ## Tools on this machine (pi)
 

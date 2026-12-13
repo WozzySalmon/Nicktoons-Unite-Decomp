@@ -18,6 +18,9 @@ from common import DATA as F, HERE, REPO, sync_mtimes  # noqa: E402
 from nulib import build  # noqa: E402
 
 MODEL = 'opencode-go/muse-ember-1.1-free'
+THINKING = 'high'
+MAX_TURNS = 80
+VCC_EXT = Path('/root/.pi/agent/npm/node_modules/@sting8k/pi-vcc/index.ts')
 AGENT_TIMEOUT = 45 * 60
 lock = threading.Lock()
 main_lock = threading.Lock()
@@ -152,14 +155,26 @@ def run_job(job, k):
     model, acct = choice
     (d / 'account').write_text(f'{model} {acct}\n')
     start = time.time()
+    sys_prompt = HERE / 'system.md' if (HERE / 'system.md').exists() else wt / 'CLAUDE.md'
+    thinking = job.get('thinking') or THINKING
+    max_turns = int(job.get('max_turns') or MAX_TURNS)
+    warn_turn = max(20, max_turns - 20)
+    run_env = dict(env, SWARM_UNIT=unit, SWARM_WT=str(wt),
+                   SWARM_MAX_TURNS=str(max_turns), SWARM_WARN_TURN=str(warn_turn))
+    tools = 'read,bash,edit,write,grep,find'
+    cmd = ['pi', '-p', '-nc', '-ne', '-ns', '--no-mcp',
+           '-e', str(HERE / 'worker_guard.ts')]
+    if VCC_EXT.exists():
+        cmd += ['-e', str(VCC_EXT)]
+        tools += ',vcc_recall'
+    cmd += ['--tools', tools,
+            '--session-dir', str(d / 'session'),
+            '--model', model, '--thinking', thinking,
+            '--api-key', acct_key(acct),
+            '--append-system-prompt', str(sys_prompt), brief]
     with open(d / 'pi.out', 'w') as out, open(d / 'pi.err', 'w') as err:
         try:
-            p = subprocess.run(['pi', '-p', '-nc', '-ne', '-ns', '--no-mcp',
-                                '--session-dir', str(d / 'session'),
-                                '--model', model, '--thinking', 'high',
-                                '--api-key', acct_key(acct),
-                                '--append-system-prompt', str(wt / 'CLAUDE.md'), brief],
-                               cwd=wt, env=env, stdout=out, stderr=err, timeout=AGENT_TIMEOUT)
+            p = subprocess.run(cmd, cwd=wt, env=run_env, stdout=out, stderr=err, timeout=AGENT_TIMEOUT)
             rc = p.returncode
         except subprocess.TimeoutExpired:
             rc = 'timeout'
@@ -188,9 +203,13 @@ def main():
     ap.add_argument('--first', type=int, default=0, help='first slot number (for a second runner)')
     ap.add_argument('--queue', default='queue.jsonl', help='queue file in fn/')
     ap.add_argument('--jobs', default=None, help='regex: only job ids that match (default: jobs without a model of their own)')
+    ap.add_argument('--thinking', default='high', help='default thinking level for workers (e.g. medium, high)')
+    ap.add_argument('--max-turns', type=int, default=80, help='turn budget before worker_guard wraps up a worker')
     a = ap.parse_args()
-    global PREFER
+    global PREFER, THINKING, MAX_TURNS
     PREFER = a.model
+    THINKING = a.thinking
+    MAX_TURNS = a.max_turns
     started = time.time()
     claimed = set()
 
