@@ -4,6 +4,7 @@
 #include "toshi/TUtil.h"
 #include "toshi/TMemory.h"
 #include "game/AApplication.h"
+#include "game/ASoundManager.h"
 #include "game/ALoadingScreenState.h"
 
 // --- TUnk7F240314 / TUnk7F2402AC ---
@@ -100,28 +101,16 @@ void TUnk7F240314_C0::Unk7F2405E8()
 
 void Unk7F240648(TUnk7F240314_C0 *a_pThis)
 {
-    if (g_oTheApp.m_pUnk48) {
-        TPString8 str = TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame", TNULL);
-        g_oTheApp.m_pUnk48->Unk7F03D4A4(str, a_pThis->m_fUnk0, 0.0f);
-        str = TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI", TNULL);
-        g_oTheApp.m_pUnk48->Unk7F03D4A4(str, a_pThis->m_fUnk0, 0.0f);
-        str = TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO", TNULL);
-        g_oTheApp.m_pUnk48->Unk7F03D4A4(str, a_pThis->m_fUnk0, 0.0f);
-        str = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", TNULL);
-        g_oTheApp.m_pUnk48->Unk7F03D4A4(str, a_pThis->m_fUnk4, 0.0f);
-
-        TINT8 iVal = 4;
-        if (Unk8001A008() == 0) {
-            iVal = 2;
-        }
-        a_pThis->m_iUnk8 = iVal;
-        g_oTheApp.m_pUnk48->Unk7F03FD24(a_pThis->Unk7F240914());
+    if (ASoundManager::IsSingletonCreated()) {
+        ASoundManager::GetSingleton()->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame", TNULL), a_pThis->m_fUnk0, 0.0f);
+        ASoundManager::GetSingleton()->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI", TNULL), a_pThis->m_fUnk0, 0.0f);
+        ASoundManager::GetSingleton()->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO", TNULL), a_pThis->m_fUnk0, 0.0f);
+        ASoundManager::GetSingleton()->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", TNULL), a_pThis->m_fUnk4, 0.0f);
+        a_pThis->m_iUnk8 = Unk8001A008() == 0 ? 2 : 4;
+        ASoundManager::GetSingleton()->Unk7F03FD24(a_pThis->Unk7F240914());
     }
-    if (TUnk7F02FA7C::ms_pSingleton) {
-        TINT b = a_pThis->m_bUnk9 ^ 1;
-        TBOOL bNeg = (TBOOL)(b != 0);
-        TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(!bNeg);
-    }
+    if (TUnk7F02FA7C::ms_pSingleton)
+        TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(a_pThis->m_bUnk9 == TTRUE);
 }
 
 TBOOL TUnk7F240314_C0::Unk7F240878()
