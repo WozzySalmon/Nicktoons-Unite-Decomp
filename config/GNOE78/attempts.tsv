@@ -2033,3 +2033,4 @@ GetClosestReachableNode__13AAIPathFinderRC8TVector4R12TUnk7F1BF6C0RiiUi	game/AAI
 Unk7F19D9CC__6AActorP17AAnimatableObjectP25AAnimationBreakpointFrame	game/AActor	7F19D9CC	claude	2026-12-12	matched	unused TVector4 between vDirection and the matrix (orig frame slot 0x28); unit linked
 Unk7F053CF8__12TUnk7F053798P12TUnk7F05ABDC	game/TUnk7F053798	7F053CF8	claude	2026-12-12	matched	unused TVector4 after itEnd (orig slot 0x10)
 Unk7F086BE8__16ADoomsdayTrooperR8TVector4	game/ADoomsdayTrooper	7F0D0C7C	claude	2026-12-12	matched	unused TVector4 below the matrix (orig frame +16)
+PreRender__14AFXMaterialHAL	game/Unk7F04F9F8	7F050270	claude	2026-12-12	closer	17->5: unused TFLOAT[3][4] after the matrix (orig frame +48); left: mr r3 before li r4/r5 at the two texture calls after Unk8003D824
