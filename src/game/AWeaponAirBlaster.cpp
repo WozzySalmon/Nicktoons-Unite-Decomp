@@ -43,13 +43,9 @@ extern const TFLOAT s_aAirBlasterSphereDirections[6] = {
     0.0f, 0.0f, 0.1f, 0.1f, -0.17f, 0.03f
 };
 
-AWeaponAirBlaster::AWeaponAirBlaster() : AWeapon()
+AWeaponAirBlaster::AWeaponAirBlaster()
+    : AWeapon(), m_iState(0), m_pEffect(TNULL), m_iSound(-1), m_bSound(TFALSE), m_fSoundValue(0.0f)
 {
-    m_pEffect = TNULL;
-    m_iState = 0;
-    m_iSound = -1;
-    m_bSound = TFALSE;
-    m_fSoundValue = 0.0f;
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("jimmy_airgun", 0);
@@ -57,10 +53,7 @@ AWeaponAirBlaster::AWeaponAirBlaster() : AWeapon()
     }
     m_pUnk04->Unk7F05C010(0);
     m_pUnk04->Unk7F05D0AC();
-    {
-        TString8 oNozzle("nozzle", 0);
-        m_iNozzle = m_pUnk04->Unk7F05C1C0(oNozzle);
-    }
+    m_iNozzle = m_pUnk04->Unk7F05C1C0(TString8("nozzle", 0));
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("jimmy_wpnsphere", 0);
@@ -77,8 +70,9 @@ AWeaponAirBlaster::AWeaponAirBlaster() : AWeapon()
     m_pUnk14->Unk7F05C808();
     m_pUnk14->m_uiUnk14 |= 0x10;
     for (TINT i = 0; i < 3; i++) {
+        TFLOAT fAngle = s_aAirBlasterSphereAngles[i];
         TVector4 v(0.69f, 0.82f, 1.0f, 0.0f);
-        m_aEffects[i].Unk7F1E8F20(v, 1.0f, s_aAirBlasterSphereAngles[i]);
+        m_aEffects[i].Unk7F1E8F20(v, 1.0f, fAngle);
     }
 }
 

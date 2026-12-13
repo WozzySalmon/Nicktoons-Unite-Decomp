@@ -2180,3 +2180,5 @@ fn_7F061F68	game/Unk7F05EF50	7F061F68	claude	2026-12-12	matched	TUINT8 alpha loc
 fn_7F061178	game/Unk7F05EF50	7F061178	claude	2026-12-12	matched	plain indexing instead of offset/0x34 division, pArray set in both branches, m_pBlock stored before m_pData, texture index pre-incremented from -1
 fn_7F0616E8	game/Unk7F05EF50	7F0616E8	claude	2026-12-12	nochange	only differs in loop-invariant motion: here the whole texture-object address is hoisted in pass 2 (71 real insns), the original hoists only its lis; tried typed/1D arrays, pointer local, struct arrays
 fn_7F061CC8	game/Unk7F05EF50	7F061CC8	claude	2026-12-12	matched	projection matrix is 0x40 bytes (Mtx44), width an int (640) converted at run time
+fn_7F062310	game/Unk7F05EF50	7F062310	claude	2026-12-12	nochange	original keeps &oFormat, &oIndexFormat and the stream format addresses in saved registers from the start; not reproduced
+__17AWeaponAirBlaster	game/AWeaponAirBlaster	7F18BB70	claude	2026-12-12	closer	157->2: members in the initialiser list, nozzle lookup with a TString8 temporary, angle read before the colour vector; left: f1 (1.0f) set after r4 in the call
