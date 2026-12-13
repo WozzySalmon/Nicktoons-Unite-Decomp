@@ -17,10 +17,13 @@ public:
         m_pPtr = a_pPtr;
         Increment();
     }
+    // Through operator=, which reads a_rOther's pointer twice: once a copy
+    // source sits in a saved register (three GetModelRef() temporaries in
+    // AAnimationBreakpointParticles' Execute) the store rereads it.
     TRef(const TRef &a_rOther)
     {
         m_pPtr = TNULL;
-        Create(a_rOther.m_pPtr);
+        *this = a_rOther;
     }
     // Releasing is an assignment of null: the original's release code
     // stores the new value and then tests it for the increment, even

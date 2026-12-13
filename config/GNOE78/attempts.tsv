@@ -2114,3 +2114,6 @@ Unk7F160038__14AHardDeathZone	game/AHardDeathZone	7F160038	claude	2026-12-12	mat
 Unk03__31AProjectileCrockerSeekerMissilef	game/AProjectileCrockerSeekerMissile	7F16FBB8	claude	2026-12-12	closer	sweep: X.GetClass()->IsA(c) -> X.IsA(c) (the class pointer is evaluated before the GetClass call)
 Unk7F0F3AF4__7AWalker	game/AWalker	7F0F3AF4	claude	2026-12-12	closer	sweep: X.GetClass()->IsA(c) -> X.IsA(c) (the class pointer is evaluated before the GetClass call)
 fn_7F0B6204	game/AActorComponent	7F0B6204	claude	2026-12-12	matched	rewritten from the original: owner reread each time, !(a<b), stop when CLOSE (old code had the test inverted), TVector2 temporaries subtracted, Multiply(1e9), FindComponent<AGndMotorComponent>
+fn_7F026500	game/AAnimationBreakpointParticles	7F026500	claude	2026-12-12	matched	GetModelRef() temporaries for each use (TString8 temporary too); TRef's copy constructor is m_pPtr = TNULL; *this = a_rOther (reads the source twice)
+Unk7F084708__11ACalamitous	game/ACalamitous	7F1152B4	claude	2026-12-12	closer	TRef copy constructor through operator= (engine-wide change)
+Unk7F1E621C__12TUnk7F1E5D34f	game/Unk7F1E5D34	7F1E621C	claude	2026-12-12	closer	TRef copy constructor through operator= (engine-wide change)

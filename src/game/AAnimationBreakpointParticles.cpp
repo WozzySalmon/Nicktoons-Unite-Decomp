@@ -44,27 +44,17 @@ void AAnimationBreakpointParticles::Execute(AAnimatableObject *a_pObject, TFLOAT
     if (m_iMode == 0) {
         AAnimatableObject *pTarget = m_oUnk08.Unk7F026334(a_pObject);
         if (pTarget) {
-            TINT iBone;
-            {
-                TRef<AModelInstance> oModel(*(AModelInstance **)((TUINT8 *)pTarget + 0x3C));
-                TString8 strBone(m_strUnk14.GetString8().m_pBuffer);
-                iBone = oModel->Unk7F05C16C(strBone);
-            }
-
+            TINT iBone = pTarget->GetModelRef()->Unk7F05C16C(TString8(m_strUnk14.GetString8().m_pBuffer));
             if (iBone != -1) {
                 TMatrix44 oMatrix;
-                TRef<AModelInstance> oModel2(*(AModelInstance **)((TUINT8 *)pTarget + 0x3C));
-                oModel2->Unk7F05C25C(iBone, oMatrix);
-
+                pTarget->GetModelRef()->Unk7F05C25C(iBone, oMatrix);
                 TVector4 vecPosition;
                 vecPosition = *(const TVector4 *)&oMatrix.m_f41;
                 AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     m_strUnk18, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 m_pEffect = pEffect;
-                if (pEffect) {
-                    TRef<AModelInstance> oModel3(*(AModelInstance **)((TUINT8 *)pTarget + 0x3C));
-                    pEffect->AttachToBone(oModel3.Get(), iBone, TTRUE, TTRUE);
-                }
+                if (pEffect)
+                    pEffect->AttachToBone(pTarget->GetModelRef(), iBone, TTRUE, TTRUE);
             }
         }
     } else if (m_iMode == 1) {
