@@ -122,9 +122,15 @@ AJellyFishHarvester::AJellyFishHarvester()
     Unk7F07A5C4(0);
     ANTCharEntity::Unk7F082B04(TVector4(1.05f, 1.95f, 1.05f, 1.0f));
     FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
-    ANTCharEntity *pChar = this;
-    pChar->m_iUnk164 = 7;
+    // The original stores 0x164 through its own pointer and only then, after
+    // the motor lookup, takes the long-lived char-entity pointer (a copy of
+    // it that GCC hoists ahead of the lookup's loop).
+    {
+        ANTCharEntity *pThis = this;
+        pThis->m_iUnk164 = 7;
+    }
     FindComponent<AMotorComponent>()->Unk13(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C);
+    ANTCharEntity *pChar = this;
     pChar->m_fUnk158 = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C;
     pChar->m_fUnk15C = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C;
     pChar->m_iUnk17C = TUnk80195B1C::ms_pUnk80195B1C->m_piUnk0[2];
