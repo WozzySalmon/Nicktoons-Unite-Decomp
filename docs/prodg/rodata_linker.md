@@ -591,7 +591,11 @@ look at what is missing, extra, or in another order:
 - **Functions after the static initialiser** are inline functions written
   out at the end (small virtuals defined in the class, or `inline` in the
   `.cpp`); their constants come after the vtables. An out-of-line one in
-  source order needs `inline` (APlayerEntity, ANTCharEntity).
+  source order needs `inline` (APlayerEntity, ANTCharEntity). A free
+  function used only through its address (a draw callback passed as a
+  pointer) works the same way: defined `inline`, it is written after the
+  inline virtuals with its constants after the vtable (game/Unk7F1D41B4's
+  `Unk7F1D5004`).
 
 <!-- archive: L2722-L2723 -->
 - **Deferred inline order** is definition order: the original's search
