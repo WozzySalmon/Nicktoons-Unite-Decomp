@@ -535,6 +535,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:703` — An inline getter keeps a load after earlier stores
 - `inlines_calls_args.md:708` — Initialiser list vs body for plain members (store order before a `TRef` member)
 - `inlines_calls_args.md:716` — `m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`: copy through `r1`, address taken later
+- `inlines_calls_args.md:724` — An inline helper's by-value pointer parameter is copied after the temporaries die; the original's direct `stw r3,slot` means one variable per spec, pushed directly
+- `inlines_calls_args.md:737` — `obj.F()` on a global loads `&obj` at its use; a block-scoped `pObj` per statement loads it first
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

@@ -721,3 +721,26 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   assignment form makes `&v` a pseudo before the copy; the output-parameter
   inline copies through the frame. (`Unk7F0E5774` matched, `Unk7F0E5554` 19
   -> 2; a `tools/sweep.py` run over all units also improved two more.)
+- **An inline helper's by-value pointer parameter vs the caller's own
+  variable.** When an inline takes a pointer by value and passes it on by
+  reference (`AddPropertySpec(set, ordered, TGUIPropertySpec *p)` calling
+  `Push(const T &)`), the parameter gets a stack slot and the caller's value
+  is copied into it at the call: `mr r29,r3` after `new`, the temporaries'
+  destructors, then `stw r29,slot`. When the original stores `new`'s result
+  straight into the slot (`stw r3,0x40(r1)` before the name temporary's
+  destructor, a different slot for each spec), the caller's variable is the
+  one whose address is taken: give each spec its own variable and call
+  `Push(spec)` on both sets directly (TGUIStyle, TGUIWindow and TGUIWidget
+  `InitialiseClass`, 12.5 KB of code). Two pushes of the same variable then
+  each copy `&spec` into their own parameter register (`addi r31,r1,0x40;
+  mr r17,r31`), as the original does.
+- **`obj.F()` on a global loads `&obj` where it is used; `pObj->F()` loads it
+  where `pObj` is set.** GCC 2.95 substitutes a constant `this` into an
+  inline lazily, so `ms_oInfo.AddComponentName(Create(...))` computes
+  `&ms_oInfo` after the argument's call. When the original computes the
+  address (and `&ms_oInfo.m_aMember`) before the argument's calls, and again
+  before the next such statement, call through a block-scoped pointer per
+  statement: `{ TGUIWidgetInfo *pInfo = &ms_pWidgetInfo;
+  pInfo->AddComponentName(...); }` (TGUIWindow `InitialiseClass`). One
+  pointer shared by both statements is not the same: its register is then
+  tied differently in the inlined array code.
