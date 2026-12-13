@@ -33,6 +33,8 @@ public:
     // TTRUE while running and growing (AJellyFishHarvester's update tests
     // it as a TBOOL). TSTRIPPED: defined after the class.
     TBOOL IsGrowing() const TSTRIPPED;
+    // Hides the models if running (AJellyFishHarvester's fn_7F0E5554).
+    void HideIfRunning() TSTRIPPED;
 
     TINT m_iUnk00;                   // 0x00: 1 while running
     TINT m_iUnk04;                   // 0x04: 1 while growing
@@ -46,5 +48,11 @@ public:
 };
 
 inline TBOOL TUnk7F1E5474::IsGrowing() const { return m_iUnk00 != 0 && m_iUnk04 != 0; }
+
+inline void TUnk7F1E5474::HideIfRunning()
+{
+    if (m_iUnk00 != 0)
+        Unk7F1E5AB0();
+}
 
 #endif

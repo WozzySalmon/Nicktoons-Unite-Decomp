@@ -551,8 +551,8 @@ void AJellyFishHarvester::Unk7F0E5554(TINT a_iUnk)
             vPos = oMatrix.GetTranslation();
             m_oUnk4B0.Unk7F1E59D8(&vPos, &vDir, GetTranslation() + Unk7F084050() * 2.0f);
         }
-    } else if (m_oUnk4B0.m_iUnk00 != 0) {
-        m_oUnk4B0.Unk7F1E5AB0();
+    } else {
+        m_oUnk4B0.HideIfRunning();
     }
 }
 
