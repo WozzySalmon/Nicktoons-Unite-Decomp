@@ -39,7 +39,7 @@ extern const TUnk7F1C2378Pair s_aAGhostScheduleRetreatTasks[];
 extern const TUnk7F1C2378Pair s_aAGhostScheduleDeathTasks[];
 
 // Task lists (unit's own data), written out as literals.
-static const TINT s_aiUnkTasks[11] = {
+static const TINT s_aiUnkTasksGhost[11] = {
     54, 50, 55, 56, 4, 22, 23, 16, 9, 10, 11,
 };
 static const TINT s_aiSideStepTasks[9] = {
@@ -90,12 +90,12 @@ AGhostSchedule::AGhostSchedule()
     m_fUnk64 = 0.0f;
     m_iUnk58 = 0;
     m_vUnk70 = TVector4::VEC_ZERO;
-    Unk7F1C17FC(0, s_aiUnkTasks, 0xB);
-    Unk7F1C17FC(1, s_aiUnkTasks, 0xB);
+    Unk7F1C17FC(0, s_aiUnkTasksGhost, 0xB);
+    Unk7F1C17FC(1, s_aiUnkTasksGhost, 0xB);
     Unk7F1C17FC(4, s_aiHitShieldTasks, 0xA);
-    Unk7F1C17FC(0xF, s_aiUnkTasks, 0xB);
-    Unk7F1C17FC(0xD, s_aiUnkTasks, 0xB);
-    Unk7F1C17FC(0x11, s_aiUnkTasks, 0xB);
+    Unk7F1C17FC(0xF, s_aiUnkTasksGhost, 0xB);
+    Unk7F1C17FC(0xD, s_aiUnkTasksGhost, 0xB);
+    Unk7F1C17FC(0x11, s_aiUnkTasksGhost, 0xB);
     Unk7F1C17FC(0x13, &s_iInitExorcisedTask, 1);
     Unk7F0C591C(&s_iGhostTask);
 }
@@ -113,7 +113,7 @@ AAIBehaviour *AGhostSchedule::Unk7F0DAF6C()
 
 void AGhostSchedule::InitialiseClass()
 {
-    const void *pList = s_aiUnkTasks;
+    const void *pList = s_aiUnkTasksGhost;
     g_oUnk801288B0.m_iUnk0 = 0x30;
     g_oUnk801288B0.Get(0x30)->Unk7F1C27E4(0x30, s_aAGhostScheduleSwingAttackTasks, 5, pList, 0xB, "GHOSTSCHEDULE_SwingAttack");
     g_oUnk801288B0.Get(0x31)->Unk7F1C27E4(0x31, s_aAGhostScheduleChargeAttackTasks, 3, pList, 0xB, "GHOSTSCHEDULE_ChargeAttack");
