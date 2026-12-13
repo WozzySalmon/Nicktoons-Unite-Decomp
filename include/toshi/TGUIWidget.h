@@ -9,6 +9,7 @@
 #include "toshi/TFreeList.h"
 #include "toshi/TGUIMemory.h"
 #include "toshi/PPropertyReader.h"
+#include "toshi/TSortedArray.h"
 
 // The base of GUI widgets, as in OpenBarnyard (TGUI/TGUIWidget.h). The slots
 // below are the ones the game's input context calls; they are listed here so
@@ -32,6 +33,15 @@ struct TGUIStateVarInfo {
     TGUIStateVarInfo() {}
     TGUIStateVarInfo(const TPString8 &a_rName, TUINT a_uiMask) : m_strName(a_rName), m_uiMask(a_uiMask) {}
     ~TGUIStateVarInfo() {}
+
+    // Orders the state variables by their bits (OpenBarnyard's
+    // TGUIStateVarInfo::Comparator).
+    struct Comparator {
+        TINT operator()(const TGUIStateVarInfo &a_rcA, const TGUIStateVarInfo &a_rcB) const
+        {
+            return TINT(a_rcA.m_uiMask - a_rcB.m_uiMask);
+        }
+    };
 };
 
 // Thrown by the input emitter of a widget (OpenBarnyard's TGUIEvents.h).
@@ -313,7 +323,7 @@ struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
     void SetWidgetLabel(const TPString8 &a_rLabel) __asm__("fn_7F26DF98");
     void SetProperties(PropertySet *a_pSet, PropertySet *a_pOrderedSet) __asm__("fn_7F26DEE0");
     void SetConcrete(TBOOL a_bConcrete) __asm__("fn_7F26E014");
-    void AddStateVars(const TArray<TGUIStateVarInfo> &a_rStateVars) __asm__("fn_7F26D9B8");
+    void AddStateVars(const TArray<TGUIStateVarInfo> &a_rStateVars);
     // Inlined into AddStateVars and TGUIWidget::DeclareStateVar: inserts the
     // variable after the ones with the same bit.
     void AddStateVar(const TGUIStateVarInfo &a_rVar);
@@ -340,7 +350,7 @@ struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
     TPString8 m_strWidgetLabel;             // 0x10
     const TClass *m_pClass;                 // 0x14
     TArray<TPString8> m_aComponentNames;    // 0x18
-    TArray<TGUIStateVarInfo> m_aStateVars;  // 0x28
+    TSortedArray<TGUIStateVarInfo, TGUIStateVarInfo::Comparator> m_aStateVars; // 0x28
     PropertySet *m_pProperties;             // 0x38
     PropertySet *m_pOrderedProperties;      // 0x3C
     TUINT m_uiActions;                      // 0x40

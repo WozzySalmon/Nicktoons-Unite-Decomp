@@ -308,7 +308,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - `TDList<T>::Iterator` has an empty destructor and compares through
   `operator T *()` (OpenJPOG's). With a `TBOOL operator!=` the loop test
   becomes `li 1 / cmpw / li 0 / cmpwi`; with the conversion GCC tests the two
-  pointers directly and copies the test to the top of the loop.
+  pointers directly and copies the test to the top of the loop. The same
+  holds for `TArray<T>::Iterator`: `for (; it.Index() != itEnd.Index(); ++it)`
+  gives the original's top test against -1 (TGUIWidgetInfo::AddStateVars).
 
 <!-- archive: L1163-L1164 -->
 - `a || b` where both sides build temporaries with destructors adds cleanup

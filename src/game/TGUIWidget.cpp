@@ -78,33 +78,16 @@ void TGUIWidgetInfo::SetProperties(PropertySet *a_pSet, PropertySet *a_pOrderedS
 
 void TGUIWidgetInfo::SetConcrete(TBOOL a_bConcrete) { m_bConcrete = a_bConcrete; }
 
-inline void TGUIWidgetInfo::AddStateVar(const TGUIStateVarInfo &a_rVar)
-{
-    TINT iLow = 0;
-    TINT iHigh = m_aStateVars.Size() - 1;
-    while (iLow <= iHigh) {
-        TINT iMiddle = (iLow + iHigh) / 2;
-        TINT iCompare = a_rVar.m_uiMask - m_aStateVars[iMiddle].m_uiMask;
-        if (iCompare < 0) {
-            iHigh = iMiddle - 1;
-        } else if (iCompare > 0) {
-            iLow = iMiddle + 1;
-        } else {
-            iLow = iMiddle + 1;
-            while (iLow <= iHigh && m_aStateVars[iLow].m_uiMask == a_rVar.m_uiMask)
-                iLow++;
-            break;
-        }
-    }
-    m_aStateVars.InsertBefore(TArray<TGUIStateVarInfo>::Iterator(iLow, &m_aStateVars), a_rVar);
-}
+inline void TGUIWidgetInfo::AddStateVar(const TGUIStateVarInfo &a_rVar) { m_aStateVars.Push(a_rVar); }
 
 void TGUIWidgetInfo::AddStateVars(const TArray<TGUIStateVarInfo> &a_rStateVars)
 {
     typedef TArray<TGUIStateVarInfo>::Iterator Iterator;
-    Iterator itEnd = a_rStateVars.End();
+    // Index() rather than operator!=: the TBOOL operator keeps its 0/1
+    // value, and the bigger loop test isn't copied above the loop.
     Iterator it = a_rStateVars.Begin();
-    for (; it != itEnd; ++it)
+    Iterator itEnd = a_rStateVars.End();
+    for (; it.Index() != itEnd.Index(); ++it)
         AddStateVar(*it);
 }
 
@@ -1498,15 +1481,18 @@ void TGUIWidget::DeclareStateVar(const TClass *a_pClass, const TCHAR *a_szName, 
                                  const TPString8 &a_rcCategory, TINT &a_rSortHint, TGUIWidgetInfo *a_pWidgetInfo,
                                  PropertySet *a_pPropertySet, PropertySet *a_pOrderedSet)
 {
-    TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName);
-    a_pWidgetInfo->AddStateVar(TGUIStateVarInfo(strName, a_uiMask));
+    // The info is a named object made from the created name, so the
+    // created string is released before the insert and the info at the end.
+    TGUIStateVarInfo oInfo(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName), a_uiMask);
+    a_pWidgetInfo->AddStateVar(oInfo);
 
     TGUIStateVarSpec *pSpec = new TGUIStateVarSpec(
-        strName, PPropertyValue::TYPE_BOOL, a_rcCategory, TTRUE, a_pClass, a_rSortHint++,
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName), PPropertyValue::TYPE_BOOL, a_rcCategory, TTRUE, a_pClass, a_rSortHint++,
         (TGUIStateVarSpec::t_Setter)&TGUIWidget::Set_state_property,
         (TGUIStateVarSpec::t_Getter)&TGUIWidget::Get_state_property, a_uiMask);
 
-    AddPropertySpec(a_pPropertySet, a_pOrderedSet, pSpec);
+    a_pPropertySet->Push(pSpec);
+    static_cast<OrderedPropertySet *>(a_pOrderedSet)->Push(pSpec);
 }
 
 TPString8 *TGUIWidget::GetDirectionName(NeighbourDirection a_eDirection) { return ms_apDirectionNames[a_eDirection]; }
