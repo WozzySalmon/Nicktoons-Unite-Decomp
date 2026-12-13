@@ -385,23 +385,26 @@ TBOOL TUnk7F067434::Unk7F0674F8(TModel *a_pSource)
     return bResult;
 }
 
+// FLT_MAX (in .sdata2).
+extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
+
 TBOOL TUnk7F064C68::Unk7F064D8C(TINT a_iIndex, TModel *a_pModel)
 {
     m_pUnk14 = a_pModel;
     TBOOL bValid = TFALSE;
     m_iUnk18 = a_iIndex;
     TModelCollisionData *pCollision = &a_pModel->m_pCollisionMeshes[a_iIndex];
-    if (pCollision->m_uiNumVertices > 0 && pCollision->m_uiNumIndices > 0)
+    if ((TINT)pCollision->m_uiNumVertices > 0 && (TINT)pCollision->m_uiNumIndices > 0)
         bValid = TTRUE;
     if (!bValid)
         return TFALSE;
 
     m_vUnk00.z = 0.0f;
     m_vUnk00.w = 1.0f;
-    m_fUnk10 = 3.4028235e38f;
+    m_fUnk10 = g_fMaxFloat;
     m_vUnk00.x = 0.0f;
     m_vUnk00.y = 0.0f;
-    m_oUnk30.m_iUnk0 = pCollision->m_uiNumIndices / 3;
+    m_oUnk30.m_iUnk0 = (TINT)pCollision->m_uiNumIndices / 3;
     m_oUnk30.m_iUnk4 = pCollision->m_uiNumVertices;
     m_oUnk30.Unk7F251EB4((TINT)pCollision->m_pIndices, (TINT)pCollision->m_pVertices);
     TUnk7F24C23C oSettings;
@@ -460,21 +463,6 @@ struct TUnk7F064A34 {
 // argument registers.
 void Unk7F064A40(const TCHAR *a_szFormat, ...) __asm__("fn_7F064A40");
 
-
-TUnk7F063540HitsIterator::TUnk7F063540HitsIterator(TUnk7F063540Hits *a_pHits, TINT a_iIndex)
-    : m_iIndex(a_iIndex), m_pHits(a_pHits)
-{
-}
-
-TUnk7F063540HitsIterator TUnk7F063540Hits::Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator)
-{
-    for (TINT i = a_rIterator.m_iIndex; i < m_iCount - 1; i++)
-        m_aHits[i] = m_aHits[i + 1];
-    TUnk7F0649Hit oEmpty;
-    m_aHits[m_iCount - 1] = oEmpty;
-    m_iCount--;
-    return TUnk7F063540HitsIterator(a_rIterator.m_iIndex, this);
-}
 
 // A triangle the sphere test (fn_7F065644) touches: its collision group,
 // its plane's normal and its three vertices. 0x30 bytes and 16-aligned, so
@@ -971,8 +959,14 @@ void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("fn_7F291824");
 // The three axes, for the side of the box a sweep hit.
 extern const TVector4 *const s_apUnk800B7FEC[3] __asm__("lbl_800B7FEC");
 extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
-// FLT_MAX (in .sdata2).
-extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
+
+// Functions the original linker dropped left -1.0f and 0.0f here.
+static TSTRIPPED TFLOAT Unk7F064A8C_StrippedConstants(TFLOAT a_fValue)
+{
+    if (a_fValue == -1.0f)
+        return 0.0f;
+    return a_fValue;
+}
 
 // The box (centre and half extents) swept along a_pDirection for the time
 // *a_pfTime against the mesh: the triangles facing the sweep are sorted,
@@ -1097,6 +1091,12 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
         }
     }
     return bHit;
+}
+
+// A function the original linker dropped left 1.0f here.
+static TSTRIPPED TFLOAT Unk7F064A8C_StrippedOne()
+{
+    return 1.0f;
 }
 
 // The sphere (radius a_fRadius) swept from a_pStart along a_pDirection for
@@ -1280,6 +1280,27 @@ TUnk7F251EE0 *TUnk7F064C68::Unk7F067414()
 TModelCollisionData *TUnk7F064C68::Unk7F06741C()
 {
     return &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+}
+
+// A function the original linker dropped left -1.0f here.
+static TSTRIPPED TFLOAT Unk7F064A8C_StrippedMinusOne()
+{
+    return -1.0f;
+}
+
+TUnk7F063540HitsIterator::TUnk7F063540HitsIterator(TUnk7F063540Hits *a_pHits, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pHits(a_pHits)
+{
+}
+
+TUnk7F063540HitsIterator TUnk7F063540Hits::Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator)
+{
+    for (TINT i = a_rIterator.m_iIndex; i < m_iCount - 1; i++)
+        m_aHits[i] = m_aHits[i + 1];
+    TUnk7F0649Hit oEmpty;
+    m_aHits[m_iCount - 1] = oEmpty;
+    m_iCount--;
+    return TUnk7F063540HitsIterator(a_rIterator.m_iIndex, this);
 }
 
 // The box tests build the box in the 0x110 member of the query object: its
