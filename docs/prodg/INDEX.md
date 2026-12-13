@@ -364,6 +364,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:549` (L2747-L2752) — Bit toggle shape
 - `loops_branches_sched.md:557` (L2753-L2757) — Vtable order follows class definition order (reversed)
 - `loops_branches_sched.md:564` (L2758-L2767) — **Two constant stores in an if/else become "load one, maybe the other,
+- `loops_branches_sched.md:575` — A ternary store vs an if/else of stores: the if/else lets the next statement's global load move above `mr r3,this`
 - `loops_branches_sched.md:576` (L2768-L2773) — **A constant's place in the pool follows where its value is first
 - `loops_branches_sched.md:584` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
 - `loops_branches_sched.md:592` — A loop's `if (c) { ...; break; }` block moved to the end of the function needs a barrier there (`return;`)

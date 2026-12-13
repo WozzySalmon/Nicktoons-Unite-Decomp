@@ -572,6 +572,14 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   p->m = c | 0xFF;`) is merged before allocation: the `lis` is scheduled
   above the compare and gets another register (TUnk7F214FF0 fn_7F215554).
 
+- **A ternary store vs an if/else of stores moves the next load:** with
+  `p->m = f() == 0 ? 2 : 4;` the two constants merge into one store, and a
+  global load from the following statement (a singleton for the next call)
+  is scheduled after `mr r3,this`. Writing the same store in each arm
+  (`if (f() == 0) p->m = 2; else p->m = 4;`, the stores share one `stb`
+  after cross-jumping) lets that load move above `mr r3` as in the original
+  (TUnk7F240314 `Unk7F240648`).
+
 <!-- archive: L2768-L2773 -->
 - **A constant's place in the pool follows where its value is first
   named, not where it is used:** fncmp can say VERIFIED while the pool

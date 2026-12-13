@@ -1000,7 +1000,7 @@ config.libs = [
             Object(Matching, "game/TUnk80195F10.cpp"),
             Object(Matching, "game/TUnk7F23FA40.cpp"),
             Object(Matching, "game/TUnk7F2402AC.cpp"),
-            Object(NonMatching, "game/TUnk7F240314.cpp"),
+            Object(Matching, "game/TUnk7F240314.cpp"),
             Object(Matching, "game/SaveLoad.cpp"),
             Object(Matching, "game/SaveLoadSKU.cpp"),
             Object(Matching, "game/Unk7F24187C.cpp"),

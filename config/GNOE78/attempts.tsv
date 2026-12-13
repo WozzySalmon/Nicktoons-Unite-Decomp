@@ -2200,3 +2200,4 @@ Unk7F0E5774__19AJellyFishHarvester	game/AJellyFishHarvester	7F0E5774	claude	2026
 Unk7F0E5554__19AJellyFishHarvesteri	game/AJellyFishHarvester	7F0E5554	claude	2026-12-13	closer	19->2: oMatrix.GetTranslation(vPos); left: two hoisted copies (mr r25,r30 / mr r27,r29) in the other order; tried operand orders, pChar receivers, vDir forms, stmtswap
 fn_7F1B222C	game/AAINetworkCreationState	7F1B222C	claude	2026-12-13	closer	sweep: mCamera.GetTranslation(vTranslation) (out form): (3,329)->(2,311)
 __22APickupInvulnerability	game/APickupInvulnerability	7F143DF0	claude	2026-12-13	matched	"third string arg is """" (original points at the empty string before [ERROR]); vector in a {} block; Unk73 inline (after static init); unit links"
+Unk7F240648__FP15TUnk7F240314_C0	game/TUnk7F240314	7F240648	claude	2026-12-13	matched	m_iUnk8 set in an if/else instead of a ternary; unit links
