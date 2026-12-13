@@ -354,18 +354,19 @@ void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir)
 void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir)
 {
     TFLOAT fDot = a_pUp->Unk7F299154(*a_pDir);
-    TVector4 vAlong;
-    vAlong = *a_pUp * fDot;
-    TVector4 vForward(a_pDir->x - vAlong.x, a_pDir->y - vAlong.y, a_pDir->z - vAlong.z, a_pDir->w);
+    // One expression: the original keeps the product's temporary at 0x18,
+    // which the right vector takes after it.
+    TVector4 vForward = *a_pDir - *a_pUp * fDot;
     vForward.Normalise();
     TVector4 vRight;
     vRight.CrossProduct(vForward, *a_pUp);
     vRight.Normalise();
-    TVector4 vDown(-a_pUp->x, -a_pUp->y, -a_pUp->z, a_pUp->w);
+    TVector4 vDown = *a_pUp;
+    vDown.Negate3();
     a_pOut->Identity();
-    a_pOut->AsBasisVector4(BASISVECTOR_RIGHT) = vRight;
-    a_pOut->AsBasisVector4(BASISVECTOR_UP) = vDown;
-    a_pOut->AsBasisVector4(BASISVECTOR_FORWARD) = vForward;
+    a_pOut->AsBasisVector3(BASISVECTOR_RIGHT) = (const TVector3 &)vRight;
+    a_pOut->AsBasisVector3(BASISVECTOR_UP) = (const TVector3 &)vDown;
+    a_pOut->AsBasisVector3(BASISVECTOR_FORWARD) = (const TVector3 &)vForward;
 }
 
 void AModelInstance::Unk7F05C5A0(TFLOAT a_fUnk)

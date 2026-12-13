@@ -21740,3 +21740,14 @@ Not fixed:
   `m_fUnk60 = 0.0f;` before `m_fUnk64 = 0.0f;`. Each one alone left the
   function hundreds of instructions off (a one-instruction size difference
   moves every branch target), which is why the sweeps rejected them singly.
+
+## game/AModelInstance.cpp: fn_7F05C418 (look-at matrix)
+
+- 11 differ (was 93): the forward vector is one expression,
+  `TVector4 vForward = *a_pDir - *a_pUp * fDot;` (the product's temporary
+  sits at 0x18, which `vRight` takes after it; `vForward` is the first
+  slot, 0x8), `vDown` is a copy of the up vector negated in place
+  (`Negate3()`), and the rows are set as `TVector3` copies. Left: the
+  original loads all four words of the up vector before storing any of
+  them into `vDown`; ours loads w after the negation's loads (copy forms,
+  reference locals and per-component negation: no change).
