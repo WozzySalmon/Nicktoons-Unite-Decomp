@@ -603,7 +603,7 @@ config.libs = [
             Object(Matching, "game/APropGlowStatic.cpp"),
             Object(Matching, "game/APickupNickToken.cpp"),
             Object(Matching, "game/AEnemyBoss.cpp"),
-            Object(NonMatching, "game/Unk7F0C3DA8.cpp"),
+            Object(Matching, "game/Unk7F0C3DA8.cpp"),
             Object(Matching, "game/Unk7F0C4D80.cpp"),
             Object(Matching, "game/AActorGary.cpp"),
             Object(Matching, "game/APickupMegaHealth.cpp"),

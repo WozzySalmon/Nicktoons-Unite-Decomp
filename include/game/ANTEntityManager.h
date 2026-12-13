@@ -123,7 +123,9 @@ public:
     void Unk7F08186C(TINT a_iKey, TINT a_iCount, TBOOL a_bAdd);
     void Unk7F081990();
     ANTWorldEntity *Unk7F081A3C(const TPString8 &a_rName);
-    void Unk7F081A60();
+    // Empty in the retail build; both callers pass the matrix they are
+    // about to give an entity (r3), so it is not a member call.
+    static void Unk7F081A60(TMatrix44 &a_rMatrix);
     void Unk7F081A64(TINT a_iUnk);
 
     // Stand-ins for members removed by the original linker. Their strings

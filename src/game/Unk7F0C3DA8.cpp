@@ -41,6 +41,7 @@
 #include "toshi/TTRB.h"
 #include "toshi/TUtil.h"
 #include "toshi/TString8.h"
+#include "game/APlayerBehaviour.h"
 
 // The nine TRB files of the enemies (a TRB, its "Main" symbol and the file's
 // name for each), in the original's .sdata.
@@ -120,8 +121,9 @@ TUnk80195AE0::~TUnk80195AE0()
         T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnk04[i].Begin();
         T2DList<TUnk7F0C4D4C>::Iterator itEnd = m_aoUnk04[i].End();
         for (; it != itEnd; ++it) {
-            if (it->m_pUnk08)
-                delete static_cast<ANTWorldEntity *>(it->m_pUnk08);
+            AEnemy *pEnemy = it->m_pUnk08;
+            if (pEnemy)
+                delete pEnemy;
         }
         m_aoUnk04[i].DeleteAll();
     }
@@ -131,7 +133,7 @@ TUnk80195AE0::~TUnk80195AE0()
         delete TUnk80195D50::ms_pSingleton;
     if (TUnk7F0C8CD0::ms_pSingleton)
         delete TUnk7F0C8CD0::ms_pSingleton;
-    ms_pSingleton = TNULL;
+    // ms_pSingleton is cleared by ~TSingleton.
 }
 
 void TUnk80195AE0::Unk7F0C4028(TFLOAT a_fDeltaTime)
@@ -192,9 +194,7 @@ void TUnk80195AE0::Unk7F0C404C(TINT a_iKey, TINT a_iCount)
     case 15:
         pClass = &AGhostGuard::ms_oClass;
         break;
-    case 16:
-        pClass = &AGhostGeneric::ms_oClass;
-        break;
+    // Cases 16 and 25 come after the next ones in the original's code.
     case 17:
         pClass = &AVlad::ms_oClass;
         break;
@@ -203,6 +203,9 @@ void TUnk80195AE0::Unk7F0C404C(TINT a_iKey, TINT a_iCount)
         break;
     case 19:
         pClass = &AGhostRat::ms_oClass;
+        break;
+    case 16:
+        pClass = &AGhostGeneric::ms_oClass;
         break;
     case 20:
         pClass = &AJackFenton::ms_oClass;
@@ -219,22 +222,23 @@ void TUnk80195AE0::Unk7F0C404C(TINT a_iKey, TINT a_iCount)
     case 24:
         pClass = &ACrocker::ms_oClass;
         break;
-    case 25:
-        pClass = &APlankton::ms_oClass;
-        break;
     case 26:
         pClass = &ACalamitous::ms_oClass;
+        break;
+    case 25:
+        pClass = &APlankton::ms_oClass;
         break;
     }
 
     if (pClass != TNULL) {
         for (TINT i = 0; i < a_iCount; i++) {
             TUnk7F0C4D4C *pNode = new TUnk7F0C4D4C;
-            ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(pClass);
-            pNode->m_pUnk08 = static_cast<AEnemy *>(pEntity);
+            // The cast is made once, with its null check, before the store.
+            AEnemy *pEnemy = static_cast<AEnemy *>(ANTEntityManager::ms_pSingleton->Unk7F080774(pClass));
+            pNode->m_pUnk08 = pEnemy;
             pNode->m_pUnk08->Unk7F0BCCC0(0);
             pNode->m_pUnk08->Unk7F0823C4(0);
-            pNode->m_pUnk08->m_oUnk3D4.m_Values[0] |= 0x80;
+            pNode->m_pUnk08->m_oUnk3D4.Set(7, TTRUE);
             ANTEntityManager::ms_pSingleton->Unk7F080878(pNode->m_pUnk08);
             m_aoUnk04[a_iKey].PushBack(pNode);
         }
@@ -256,12 +260,11 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
     }
 
     if (pEnemy == TNULL) {
-        T2DList<TUnk7F0C4D4C>::Iterator it;
-        for (it = m_aoUnkDC[a_iType].Begin(); it != m_aoUnkDC[a_iType].End(); ++it) {
-            AEnemy *pOut = it->m_pUnk08;
-            if ((pOut->m_oUnk3D4.m_Values[0] & 0x40) != 0 && pOut->m_pUnk3F0 != TNULL) {
-                pOut->m_pUnk3F0->Unk7F0C7E1C(pOut);
-                TUnk7F0C4D4C *pNode = it;
+        T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnkDC[a_iType].Begin(), itEnd = m_aoUnkDC[a_iType].End();
+        for (; it != itEnd; ++it) {
+            TUnk7F0C4D4C *pNode = it;
+            if (pNode->m_pUnk08->m_oUnk3D4.IsSet(6) && pNode->m_pUnk08->m_pUnk3F0 != TNULL) {
+                pNode->m_pUnk08->m_pUnk3F0->Unk7F0C7E1C(pNode->m_pUnk08);
                 pNode->Remove();
                 pEnemy = pNode->m_pUnk08;
                 ANTEntityManager::ms_pSingleton->Unk7F080828(pEnemy);
@@ -272,24 +275,24 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
     }
 
     if (pEnemy != TNULL) {
-        ANTWorldEntity *pEntity = pEnemy;
         TMatrix44 oMatrix;
         oMatrix.SetFromQuaternion(a_rQuat);
-        pEntity->Unk7F083FF4(oMatrix);
-        pEntity->Unk7F084118(a_rVec);
+        ANTEntityManager::Unk7F081A60(oMatrix);
+        pEnemy->Unk7F083FF4(oMatrix);
+        pEnemy->Unk7F084118(a_rVec);
         pEnemy->m_iUnk3D8 = a_iUnk30;
         pEnemy->m_iUnk3DC = a_iUnk31;
         pEnemy->m_uiUnk3E0 = a_iUnk32;
         pEnemy->Unk7F13EFD0(static_cast<ANTWorldEntity *>(a_pUnk38));
         if (a_pUnk40 != TNULL)
-            pEnemy->m_oComponents.m_pUnk14->Unk7F1B9C04(static_cast<ANTWorldEntity *>(a_pUnk40));
+            pEnemy->m_oComponents.GetBehaviour()->Unk7F1B9C04(static_cast<ANTWorldEntity *>(a_pUnk40));
         pEnemy->Unk7F0BCCC0(1);
-        pEntity->Unk7F0823C4(1);
-        pEntity->Unk7F084708();
+        pEnemy->Unk7F0823C4(1);
+        pEnemy->Unk7F084708();
         pEnemy->Unk7F0BFB04(m_iUnk1B4);
-        pEntity->m_ucUnkB8 |= 0x40;
+        pEnemy->SetUnkB8Bit6();
         if (a_iUnk == 1)
-            TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(pEntity);
+            TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(static_cast<ANTWorldEntity *>(pEnemy));
     }
     return reinterpret_cast<TUnk7F0C4380 *>(pEnemy);
 }
@@ -299,7 +302,10 @@ void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
 {
     TUnk7F0C4D4C *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
-        for (T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnkDC[i].Begin(), itEnd = m_aoUnkDC[i].End(); it != itEnd; ++it) {
+        // The iterators are declared before the inner loop: with them in
+        // its init, ProDG drops the pFound test after the outer loop.
+        T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnkDC[i].Begin(), itEnd = m_aoUnkDC[i].End();
+        for (; it != itEnd; ++it) {
             if (it->m_pUnk08 == a_pEnemy) {
                 pFound = it;
                 break;
@@ -313,7 +319,7 @@ void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
         pFound->Remove();
         a_pEnemy->Unk7F0BCCC0(0);
         a_pEnemy->Unk7F0823C4(0);
-        a_pEnemy->m_ucUnkB8 &= ~0x40;
+        a_pEnemy->ClearUnkB8Bit6();
         ANTEntityManager::ms_pSingleton->Unk7F080878(a_pEnemy);
         m_aoUnk04[a_pEnemy->Unk145()].PushBack(pFound);
     }
@@ -409,7 +415,8 @@ ANTWorldEntity *TUnk80195AE0::Unk7F0C4AF8(const TString8 &a_rName)
     return pFound;
 }
 
-TUnk7F0C4D4C::~TUnk7F0C4D4C()
+// Inline, so it is written after the T2DList instances, as in the original.
+inline TUnk7F0C4D4C::~TUnk7F0C4D4C()
 {
 }
 

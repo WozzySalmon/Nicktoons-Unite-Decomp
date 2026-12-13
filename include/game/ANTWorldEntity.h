@@ -308,6 +308,8 @@ public:
     // Clears bit 6 (0x40) of m_ucUnkB8. A member: called through a derived
     // pointer, the base adjustment is a separate `addi` (AZombieBase).
     void ClearUnkB8Bit6() TSTRIPPED;
+    // Sets the same bit (TUnk80195AE0's spawn: through the base address).
+    void SetUnkB8Bit6() TSTRIPPED;
     // TTRUE if a bit of m_ucUnkB8 is set (an inline call: the original
     // builds the TBOOL with a branch).
     TBOOL TestUnkB8(TINT a_iMask) const TSTRIPPED;
@@ -330,6 +332,11 @@ inline T2SList<ANTWorldEntity>::Node *ANTWorldEntity::GetEntityNode() { return t
 inline void ANTWorldEntity::ClearUnkB8Bit6()
 {
     m_ucUnkB8 &= ~0x40;
+}
+
+inline void ANTWorldEntity::SetUnkB8Bit6()
+{
+    m_ucUnkB8 |= 0x40;
 }
 
 inline TBOOL ANTWorldEntity::TestUnkB8(TINT a_iMask) const { return (m_ucUnkB8 & a_iMask) ? TTRUE : TFALSE; }

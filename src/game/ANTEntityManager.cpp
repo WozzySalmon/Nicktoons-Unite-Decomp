@@ -196,7 +196,7 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
                     pEntity->Unk7F0828CC(rEntry.m_pProperties);
                 if (rEntry.m_pTransform) {
                     transform = *(TMatrix44 *)rEntry.m_pTransform;
-                    Unk7F081A60();
+                    Unk7F081A60(transform);
                     pEntity->Unk7F083FF4(transform);
                 }
                 if (rEntry.m_pProperties)
@@ -339,7 +339,7 @@ ANTWorldEntity *ANTEntityManager::Unk7F081A3C(const TPString8 &a_rName)
     return ANTWorldEntity::Unk7F0835F0(a_rName);
 }
 
-void ANTEntityManager::Unk7F081A60() {}
+void ANTEntityManager::Unk7F081A60(TMatrix44 &a_rMatrix) {}
 
 const TCHAR *ANTEntityManager::UnkStripped02() { return "PowerupMega"; }
 const TCHAR *ANTEntityManager::UnkStripped03() { return "healthmega"; }
