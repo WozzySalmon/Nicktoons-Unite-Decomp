@@ -436,6 +436,8 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
         m_pShader->SetMaterial((ASpriteMaterial *)a_pFont->m_pMaterial);
 
         TINT iLength = TStringManager::String16Length(a_wszLabel);
+        // Its 1.0f comes first in the original's constants.
+        const TFLOAT fOne = 1.0f;
         for (; i < iLength; i++) {
             TUINT16 wcChar = a_wszLabel[i];
             TGUIFontGlyph *pGlyph;
@@ -455,7 +457,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
             TFLOAT fV2 = (TFLOAT)(pGlyph->m_uiY + pGlyph->m_uiHeight + 1) / fTexHeight;
             TFLOAT fX1 = (TFLOAT)(iX + pGlyph->m_iKerningLeft);
             TFLOAT fY1 = (TFLOAT)(iY + a_pFont->GetFontHeight() - pGlyph->m_uiHeight + pGlyph->m_iBaseline);
-            Unk7F032008(0, fX1, fY1, fX1 + (TFLOAT)pGlyph->m_uiWidth + 1.0f, fY1 + (TFLOAT)pGlyph->m_uiHeight + 1.0f,
+            Unk7F032008(0, fX1, fY1, fX1 + (TFLOAT)pGlyph->m_uiWidth + fOne, fY1 + (TFLOAT)pGlyph->m_uiHeight + fOne,
                         (TFLOAT)iDepth, fU1, fV1, fU2, fV2);
             iX += pGlyph->m_uiWidth + a_pFont->GetSpacing() + pGlyph->m_iKerningLeft + pGlyph->m_iKerningRight;
         }
@@ -481,6 +483,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
     TINT iOffsetY = a_pOffset->GetY() + a_pFont->GetFontHeight();
     m_pShader->SetColour(&a_rcColour);
     m_pShader->SetMaterial((ASpriteMaterial *)a_pFont->m_pMaterial);
+    const TFLOAT fOne = 1.0f;
 
     for (; i < TStringManager::String16Length(a_wszLabel); i++) {
         TUINT16 wcChar = a_wszLabel[i];
@@ -501,8 +504,8 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
         TFLOAT fV2 = (TFLOAT)(pGlyph->m_uiY + pGlyph->m_uiHeight + 1) / fTexHeight;
         TFLOAT fX1 = (TFLOAT)iX + (TFLOAT)iOffsetX + (TFLOAT)pGlyph->m_iKerningLeft;
         TFLOAT fY1 = (TFLOAT)iY + (TFLOAT)iOffsetY - (TFLOAT)pGlyph->m_uiHeight + (TFLOAT)pGlyph->m_iBaseline;
-        Unk7F032008(0, fX1, fY1, fX1 + (TFLOAT)a_pOffset->m_iWidth + (TFLOAT)pGlyph->m_uiWidth + 1.0f,
-                    fY1 + (TFLOAT)a_pOffset->m_iHeight + (TFLOAT)pGlyph->m_uiHeight + 1.0f, (TFLOAT)iDepth, fU1, fV1,
+        Unk7F032008(0, fX1, fY1, fX1 + (TFLOAT)a_pOffset->m_iWidth + (TFLOAT)pGlyph->m_uiWidth + fOne,
+                    fY1 + (TFLOAT)a_pOffset->m_iHeight + (TFLOAT)pGlyph->m_uiHeight + fOne, (TFLOAT)iDepth, fU1, fV1,
                     fU2, fV2);
         iX += pGlyph->m_uiWidth + a_pFont->GetSpacing() + pGlyph->m_iKerningLeft + pGlyph->m_iKerningRight;
     }
