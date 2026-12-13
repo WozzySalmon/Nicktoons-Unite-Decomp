@@ -2113,3 +2113,4 @@ Unk7F0836B8__14AHardDeathZoneR7TObjectP8TVector4PvT3	game/AHardDeathZone	7F15FC8
 Unk7F160038__14AHardDeathZone	game/AHardDeathZone	7F160038	claude	2026-12-12	matched	m_pEntity1D4 read each time, vPos + TVector4(...) passed directly, while-not-empty loop, lbl_80197CFC is const (.sdata2)
 Unk03__31AProjectileCrockerSeekerMissilef	game/AProjectileCrockerSeekerMissile	7F16FBB8	claude	2026-12-12	closer	sweep: X.GetClass()->IsA(c) -> X.IsA(c) (the class pointer is evaluated before the GetClass call)
 Unk7F0F3AF4__7AWalker	game/AWalker	7F0F3AF4	claude	2026-12-12	closer	sweep: X.GetClass()->IsA(c) -> X.IsA(c) (the class pointer is evaluated before the GetClass call)
+fn_7F0B6204	game/AActorComponent	7F0B6204	claude	2026-12-12	matched	rewritten from the original: owner reread each time, !(a<b), stop when CLOSE (old code had the test inverted), TVector2 temporaries subtracted, Multiply(1e9), FindComponent<AGndMotorComponent>
