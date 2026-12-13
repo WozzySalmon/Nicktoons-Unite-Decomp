@@ -7,17 +7,8 @@
 
 // A command plus the three fields the manager adds to it.
 struct TUnk7F02E34CEntry : public TUnkCommand {
-    TUnkCommand GetCommand() const { return *this; }
-    // Sets the command part and returns a copy of it (nobody reads it).
-    TUnkCommand Set(const TUnkCommand &a_rCommand)
-    {
-        m_iUnk00 = a_rCommand.m_iUnk00;
-        m_iUnk04 = a_rCommand.m_iUnk04;
-        m_iCommand = a_rCommand.m_iCommand;
-        m_pUnk0C = a_rCommand.m_pUnk0C;
-        return *this;
-    }
-    void SetCommand(TUnkCommand a_oCommand) { Set(a_oCommand); }
+    // By value: the copy is made before the assignment's.
+    void SetCommand(TUnkCommand a_oCommand) { TUnkCommand::operator=(a_oCommand); }
     // The defaults: a command from no device, then 5, 4 and 0.
     TUnk7F02E34CEntry()
     {
@@ -27,14 +18,6 @@ struct TUnk7F02E34CEntry : public TUnkCommand {
         m_i18 = 0;
     }
     ~TUnk7F02E34CEntry() {}
-    TUnk7F02E34CEntry &operator=(const TUnk7F02E34CEntry &a_rOther)
-    {
-        Set(a_rOther);
-        m_i10 = a_rOther.m_i10;
-        m_i14 = a_rOther.m_i14;
-        m_i18 = a_rOther.m_i18;
-        return *this;
-    }
     TBOOL IsSet() const { return m_i10 != 5 && m_i14 != 4; }
     void Reset()
     {

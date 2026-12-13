@@ -50,21 +50,10 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
 }
 
 AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind, TUnk7F1CA0A4Command a_oCommand)
+    : m_pUnk58(TNULL), m_pMenu(TNULL), m_iUnk64(0), m_iUnk68(0), m_iUnk6C(0), m_pDevice(TNULL),
+      m_iKind(a_iKind), m_oCommand(a_oCommand), m_iUnk88(0), m_iUnk8C(0), m_fUnk94(0.0f),
+      m_pUnk98(TNULL), m_pUnk9C(TNULL), m_fUnkA0(0.0f)
 {
-    m_iKind = a_iKind;
-    m_pUnk58 = TNULL;
-    m_pMenu = TNULL;
-    m_iUnk64 = 0;
-    m_iUnk68 = 0;
-    m_iUnk6C = 0;
-    m_pDevice = TNULL;
-    m_oCommand = a_oCommand;
-    m_iUnk88 = 0;
-    m_iUnk8C = 0;
-    m_pUnk98 = TNULL;
-    m_pUnk9C = TNULL;
-    m_fUnk94 = 0.0f;
-    m_fUnkA0 = 0.0f;
     void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }

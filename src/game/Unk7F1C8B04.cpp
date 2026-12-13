@@ -187,7 +187,7 @@ TBOOL TUnk7F1C8B04::Unk7F1C9470(TUnkCommand a_oCommand)
     ClearCommand(&oNext);
     if (pManager->m_oUnk04.IsEmpty() == TTRUE)
         return TTRUE;
-    oNext = (TUnkCommand)pManager->m_oUnk04.Back();
+    oNext = pManager->m_oUnk04.Back().GetCommand();
     TUnk7F1C9628 *pScreen = new TUnk7F1C9628(m_pState, oNext);
     pScreen->SetDevice(m_pDevice);
     SwitchTo(pScreen);

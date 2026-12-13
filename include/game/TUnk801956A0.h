@@ -28,6 +28,18 @@ struct TUnkCommand {
     {
         return m_iUnk00 == a_oOther.m_iUnk00 && m_iUnk04 == a_oOther.m_iUnk04;
     }
+    TUnkCommand GetCommand() const { return *this; }
+    // Returns by value: every assignment also copies the result to a stack
+    // temporary nobody reads (the command queue in game/TUnk801956B4.cpp,
+    // TUnk7F1C8B04::Unk7F1C9470).
+    TUnkCommand operator=(const TUnkCommand &a_rOther)
+    {
+        m_iUnk00 = a_rOther.m_iUnk00;
+        m_iUnk04 = a_rOther.m_iUnk04;
+        m_iCommand = a_rOther.m_iCommand;
+        m_pUnk0C = a_rOther.m_pUnk0C;
+        return *this;
+    }
 };
 
 // A command from no device (as Unk7F012F1C returns). Callers store the
