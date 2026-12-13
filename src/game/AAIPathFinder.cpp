@@ -15,13 +15,12 @@
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 
-// The cache search's node range (.sdata2, defined at the end of the file so
-// that it is loaded rather than folded).
+// The cache search's node range (4.0f in .sdata2, outside this unit's data:
+// declared only, so that it is loaded rather than folded).
 extern const TFLOAT lbl_801981C4;
 
 TDEFINE_CLASS(AAIPathFinder, ANavigatingComponent, 0x10000, 16);
 
-const TFLOAT lbl_801981C4 = 4.0f;
 
 AAIPathFinder::AAIPathFinder()
     : ANTEntityComponent(), m_pProbe(TNULL), m_iUnk1C(0xFF), m_oNodes(&lbl_80197624, 0x10, 0x10)
@@ -338,8 +337,7 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
     // Built from the bounding box and never read (a stripped debug use).
     TVector4 vOffset(0.0f, -((ANTCharEntity *)m_pUnk0C)->Unk7F084640()->y, 0.0f, 1.0f);
     TINT iNumNodes = a_rCache.m_iFilledSize;
-    TVector4 vGoal;
-    vGoal = a_rvPosition;
+    TVector4 vGoal = a_rvPosition;
     TVector4 vStart = a_rvPosition;
     TBOOL bJump = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(2);
     TBOOL bGround = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(4);
@@ -401,46 +399,42 @@ TBOOL AAIPathFinder::Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rv
     if (a_eMoveKind != 0)
         return TFALSE;
 
-    TVector4 vDirection(a_rvGoal.x - a_rvStart.x, a_rvGoal.y - a_rvStart.y,
-                        a_rvGoal.z - a_rvStart.z, a_rvGoal.w);
+    TINT iResult = 3;
+    TVector4 vDirection = a_rvGoal - a_rvStart;
     vDirection.NormaliseXZ();
     TVector4 vSide;
     vSide.CrossProduct(vDirection, TVector4::VEC_NEGY);
+    TVector4 vEnd;
+    TVector4 vGoal;
+    vEnd = a_rvStart + vDirection * a_fDistance;
 
-    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
-    TFLOAT fStep = -pEntity->Unk7F084640()->y * 4.0f;
-    TVector4 vAlong;
-    vAlong = vSide * fStep;
-    TVector4 vOffset;
-    vOffset = vAlong * 1.0f;
-    TVector4 vApex(a_rvStart.x - vOffset.x, a_rvStart.y - vOffset.y,
-                   a_rvStart.z - vOffset.z, a_rvStart.w);
+    TFLOAT fStep = ((ANTCharEntity *)m_pUnk0C)->Unk7F084640()->x * 4.0f;
     TVector4 avApexes[2];
     TINT iNumApexes = 0;
     TINT iApex = -1;
+    TVector4 vApex = vEnd - vSide * fStep * 1.0f;
     do {
         if (iApex != 0)
             avApexes[iNumApexes++] = vApex;
-        vAlong = vSide * fStep;
-        vApex.x += vAlong.x;
-        vApex.y += vAlong.y;
-        vApex.z += vAlong.z;
         iApex++;
+        vApex += vSide * fStep;
     } while (iApex <= 1);
 
-    AAIMoveProbe *pProbe = pEntity->m_oComponents.GetMoveProbe();
     for (TINT i = 0; i < iNumApexes; i++) {
         a_rvOutApex = avApexes[i];
-        TINT iResult = pProbe->CheckGroundMove(a_rvStart, a_rvOutApex, 2);
-        if (IsBlocked(iResult))
-            continue;
-        if (iResult == 5) {
-            TVector4 vGoal;
+        switch (a_eMoveKind) {
+        case 0:
+            iResult = m_pProbe->CheckGroundMove(a_rvStart, a_rvOutApex, 2);
+            break;
+        }
+        if (!IsBlocked(iResult)) {
             vGoal = a_rvGoal;
-            iResult = pProbe->CheckGroundMove(a_rvOutApex, vGoal, 2);
-            if (IsBlocked(iResult))
-                continue;
-            if (iResult == 5)
+            switch (a_eMoveKind) {
+            case 0:
+                iResult = m_pProbe->CheckGroundMove(a_rvOutApex, vGoal, 2);
+                break;
+            }
+            if (!IsBlocked(iResult))
                 return TTRUE;
         }
     }

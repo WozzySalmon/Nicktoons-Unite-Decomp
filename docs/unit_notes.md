@@ -15243,9 +15243,13 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `IsFlagged(8)`. The ground loop resets the goal to the position when it
   searches from the node. The jump and fly loops start with
   `vStart = vGoal = a_rvPosition`. The 4.0f range is `.sdata2`'s
-  `lbl_801981C4` (an `extern const` defined at the end of the file). An
-  unused TVector4 local would fill the gap, but that is a dummy, so it is
-  not used.
+  `lbl_801981C4` (declared only: it is outside this unit's data, and a
+  definition in the file folds it to a pooled 4.0f). Both vectors are
+  copy-initialised (`TVector4 vGoal = a_rvPosition;`): an assignment copies
+  through an address register and shifts every register after it. Left:
+  8 instructions, the frame only (0x80 vs 0x90); the original has a 16-byte
+  slot at 0x38, right after `vStart`, that nothing touches. A
+  `TVector4 vUnused;` there verifies, but it is a dummy, so it is not used.
 - **AAIPath::ShortcutPath** (NonMatching): rewritten in the original's
   order: the not-equal case first, the position copied before the radius,
   the one-byte flag loop, and `m_Path.Unk7F1BD934(a_pTarget)` (the
