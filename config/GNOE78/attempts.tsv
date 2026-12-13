@@ -2274,3 +2274,5 @@ Unk7F0675DC__16TUnk7F063540HitsRC24TUnk7F063540HitsIterator	game/Unk7F064A8C	7F0
 Unk7F1D3588__12TUnk7F1D2778iUl	game/Unk7F1D08E0	7F1D3588	claude	2026-12-13	matched	"pool aligned: stripped placeholder for L""Maximum weapon name width""/L""???"", const locals for the bar sizes in Create; counted"
 Unk7F21AF44__12TUnk7F21A4ECRfT1	game/Unk7F21A4EC	7F21AF44	claude	2026-12-13	matched	pool aligned: trimmed includes (TTexture strings), stripped placeholders for metalbar/metalcorner and the grid cell tables; counted
 fn_7F21A918	game/Unk7F21A4EC	7F21A918	claude	2026-12-13	closer	0.0 locals before the 0.5 product: pool order and 52->46
+__static_initialization_and_destruction_0	game/AJellyFishHarvester	7F0E74B4	claude	2026-12-13	matched	third copy of the T2DynamicVector<ANTCharEntity*> vtable named in symbols.txt; pool matches, counted
+__static_initialization_and_destruction_0	game/ASkinShaderHAL	7F04A320	claude	2026-12-13	closer	lbl_800E9190 renamed s_oSkinMatrix: VERIFIED; pool still off at the Render constants
