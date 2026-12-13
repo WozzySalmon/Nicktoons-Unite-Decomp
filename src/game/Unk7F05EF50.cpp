@@ -1077,6 +1077,7 @@ void TUnk7F0613D4::EndSKU()
 
 void TUnk7F0613D4::Unk7F061CC8()
 {
+    TINT iWidth = 640;
     Unk8003AD0C(0);
     Unk8003DA04(7, 0x80, 1, 0, 0);
     Unk8003D93C(0, 0, 0);
@@ -1084,10 +1085,10 @@ void TUnk7F0613D4::Unk7F061CC8()
     TINT iHeight = m_iHeight;
     Unk8003BEBC(0, 0, 0, 1, 1, 0, 2);
     Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
-    TFLOAT fWidth = 640.0f;
+    TFLOAT fWidth = static_cast<TFLOAT>(iWidth);
     TFLOAT fHeight = static_cast<TFLOAT>(iHeight);
     Unk8003E728(1.0f, 1.0f, fWidth, fHeight, 0.0f, 1.0f);
-    TUINT8 aProjection[0x30];
+    TUINT8 aProjection[0x40];
     TUINT8 aIdentity[0x30];
     Unk8001FBC0(aProjection, 0.0f, fHeight, 0.0f, fWidth, 0.0f, -16777215.0f);
     Unk8003E340(aProjection, 1);
