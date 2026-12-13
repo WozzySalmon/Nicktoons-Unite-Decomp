@@ -88,7 +88,7 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
 
     TTransformObject *pTransform = &m_TransformObject;
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
-    TFLOAT *pBounding = m_pModelInstance->GetModel()->m_LODs[0].m_aBoundingSphere;
+    TFLOAT *pBounding = &m_pModelInstance->GetModel()->m_LODs[0].m_BoundingSphere.m_Origin.x;
     TUINT32 uiOldClipFlags = pContext->m_uiClipFlags;
     TINT iClipFlags = uiOldClipFlags;
 

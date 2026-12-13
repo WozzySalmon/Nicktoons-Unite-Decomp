@@ -601,7 +601,7 @@ void AModelInstance::Unk7F05D294(TFLOAT a_fScale)
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++)
-            pLOD->m_aBoundingSphere[3] *= a_fScale;
+            pLOD->m_BoundingSphere.m_fRadius *= a_fScale;
     }
 }
 
@@ -612,9 +612,9 @@ void AModelInstance::Unk7F05D2F0(const TVector4 &a_rVec)
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
-            *(TVector3 *)pLOD->m_aBoundingSphere = a_rVec.AsVector3();
-            if (!(pLOD->m_aBoundingSphere[3] >= a_rVec.w))
-                pLOD->m_aBoundingSphere[3] = a_rVec.w;
+            pLOD->m_BoundingSphere.m_Origin = a_rVec.AsVector3();
+            if (!(pLOD->m_BoundingSphere.m_fRadius >= a_rVec.w))
+                pLOD->m_BoundingSphere.m_fRadius = a_rVec.w;
         }
     }
 }

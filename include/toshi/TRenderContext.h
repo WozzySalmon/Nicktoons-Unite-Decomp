@@ -3,6 +3,7 @@
 
 #include "toshi/TMatrix44.h"
 #include "toshi/TPlane.h"
+#include "toshi/TSphere.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
@@ -12,21 +13,6 @@ class TRenderInterface;
 
 // tanf, in the C library at the end of vmtext.bin.
 extern "C" TFLOAT fn_7F3125F4(TFLOAT a_fValue);
-
-// A bounding sphere (OpenBarnyard's TSphere: the origin and the radius).
-struct TSphere {
-    TSphere() {}
-    // A whole-object copy: memberwise (OpenBarnyard's) copies the radius
-    // through a float register, and game/Unk7F1ABBCC.cpp copies it as a word.
-    TSphere(const TSphere &a_rOther) { *this = a_rOther; }
-    TSphere(const TVector3 &a_rOrigin, TFLOAT a_fRadius) : m_Origin(a_rOrigin), m_fRadius(a_fRadius) {}
-    TSphere(TFLOAT a_fOriginX, TFLOAT a_fOriginY, TFLOAT a_fOriginZ, TFLOAT a_fRadius)
-        : m_Origin(a_fOriginX, a_fOriginY, a_fOriginZ), m_fRadius(a_fRadius)
-    {}
-
-    TVector3 m_Origin; // 0x0
-    TFLOAT m_fRadius;  // 0xC
-};
 
 // The renderer's state for one view (0x3D0 bytes), as in OpenBarnyard's
 // TRenderContext without the light IDs and the lighting bounds. The code is

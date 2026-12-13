@@ -6,6 +6,7 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TPString8.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "toshi/TSphere.h"
 
 class TFile;
 class TModelInstance;
@@ -121,10 +122,7 @@ public:
 struct TModelLOD {
     TModelLOD()
     {
-        m_aBoundingSphere[0] = 0.0f;
-        m_aBoundingSphere[1] = 0.0f;
-        m_aBoundingSphere[2] = 0.0f;
-        m_aBoundingSphere[3] = 0.0f;
+        m_BoundingSphere.Set(0.0f, 0.0f, 0.0f, 0.0f);
         iNumMeshes = 0;
         ppMeshes = TNULL;
     }
@@ -133,7 +131,7 @@ struct TModelLOD {
     // the terrain callback destroys the meshes through it).
     TResource *GetMeshResource(TINT a_iIndex) { return (TResource *)ppMeshes[a_iIndex]; }
 
-    TFLOAT m_aBoundingSphere[4]; // 0x0: the centre and the radius
+    TSphere m_BoundingSphere;    // 0x0
     TINT iNumMeshes;             // 0x10
     TMesh **ppMeshes;            // 0x14
     TUINT8 m_aUnk18[8];          // 0x18

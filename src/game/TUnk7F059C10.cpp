@@ -264,7 +264,7 @@ void TUnk80195870::Unk7F05A320(const TPlane *a_pPlanes, TINT a_iNumPlanes)
     for (; it != end; it++) {
         TUnk80195870Item *pItem = it;
         vCentre = pItem->m_oMatrix.GetTranslation();
-        vSphere = *(TVector4 *)ModelOf((AModelInstance *)pItem->m_iKey)->m_LODs[0].m_aBoundingSphere;
+        vSphere = *(TVector4 *)&ModelOf((AModelInstance *)pItem->m_iKey)->m_LODs[0].m_BoundingSphere;
         TFLOAT fY = vSphere.y;
         vSphere.y = -vSphere.z;
         vSphere.z = fY;

@@ -2,6 +2,7 @@
 #define GAME_AMODELLOADER_H
 
 #include "toshi/Defines.h"
+#include "toshi/TSphere.h"
 #include "toshi/TObject.h"
 #include "toshi/TSingleton.h"
 #include "toshi/T2DList.h"
@@ -26,7 +27,7 @@ struct TUnk7F0605D0Lod {
     TUINT8 m_aUnk08[2];      // 0x8
     TUINT16 m_uiType;        // 0xA: 0 skin, 2 world, 7 effect
     TUINT8 m_aUnk0C[4];      // 0xC
-    TFLOAT m_aSphere[4];     // 0x10
+    TSphere m_oSphere;       // 0x10
 };
 
 struct TUnk7F0605D0Header {

@@ -392,15 +392,14 @@ TBOOL AModelLoader::Unk7F0605D0(TTRB *a_pTRB, TModel *a_pModel)
     lbl_8017FE10 = *pMaterials;
     a_pModel->m_iNumLODs = pHeader->m_uiNumLODs;
     a_pModel->m_fUnk0C = pHeader->m_fUnk04;
-    TModelLOD *pLOD = &a_pModel->m_LODs[0];
     TUnk7F0605D0Lod *pInfo = pHeader->m_pLODs;
-    while (uiLOD < pHeader->m_uiNumLODs) {
+    for (; uiLOD < pHeader->m_uiNumLODs; uiLOD++, pInfo++) {
+        TModelLOD *pLOD = &a_pModel->m_LODs[uiLOD];
         pLOD->iNumMeshes = pInfo->m_uiNumMeshes;
-        pLOD->ppMeshes = static_cast<TMesh **>(TMalloc(pInfo->m_uiNumMeshes * 4, TNULL, TNULL, -1));
-        pLOD->m_aBoundingSphere[0] = pInfo->m_aSphere[0];
-        pLOD->m_aBoundingSphere[1] = pInfo->m_aSphere[1];
-        pLOD->m_aBoundingSphere[2] = pInfo->m_aSphere[2];
-        pLOD->m_aBoundingSphere[3] = pInfo->m_aSphere[3];
+        pLOD->ppMeshes = static_cast<TMesh **>(TMalloc(pLOD->iNumMeshes * 4, TNULL, TNULL, -1));
+        pLOD->m_BoundingSphere.m_Origin.Set(pInfo->m_oSphere.m_Origin.x, pInfo->m_oSphere.m_Origin.y,
+                                            pInfo->m_oSphere.m_Origin.z);
+        pLOD->m_BoundingSphere.m_fRadius = pInfo->m_oSphere.m_fRadius;
         if (pInfo->m_uiType == 2) {
             Unk7F060AB4(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
         } else if (pInfo->m_uiType == 0) {
@@ -410,9 +409,6 @@ TBOOL AModelLoader::Unk7F0605D0(TTRB *a_pTRB, TModel *a_pModel)
                 return TFALSE;
             Unk7F060754(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
         }
-        uiLOD++;
-        pLOD++;
-        pInfo++;
     }
     return TTRUE;
 }
@@ -1256,10 +1252,10 @@ TBOOL AModelLoader::Unk7F060420(TFile *a_pFile, TModel *a_pModel, void *a_pUser)
             TINT iNumMeshes = oInfo.m_uiNumMeshes + oInfo.m_uiNumMeshes2;
             pLOD->iNumMeshes = iNumMeshes;
             pLOD->ppMeshes = static_cast<TMesh **>(TMalloc(iNumMeshes * 4, TNULL, TNULL, -1));
-            pLOD->m_aBoundingSphere[0] = oInfo.m_aSphere[0];
-            pLOD->m_aBoundingSphere[1] = oInfo.m_aSphere[1];
-            pLOD->m_aBoundingSphere[2] = oInfo.m_aSphere[2];
-            pLOD->m_aBoundingSphere[3] = oInfo.m_aSphere[3];
+            pLOD->m_BoundingSphere.m_Origin.x = oInfo.m_oSphere.m_Origin.x;
+            pLOD->m_BoundingSphere.m_Origin.y = oInfo.m_oSphere.m_Origin.y;
+            pLOD->m_BoundingSphere.m_Origin.z = oInfo.m_oSphere.m_Origin.z;
+            pLOD->m_BoundingSphere.m_fRadius = oInfo.m_oSphere.m_fRadius;
             if (oInfo.m_uiType != 0) {
                 a_pFile->Seek(uiPosition, TSEEK_SET);
                 return TFALSE;
