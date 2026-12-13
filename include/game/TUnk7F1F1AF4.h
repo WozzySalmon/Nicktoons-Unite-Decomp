@@ -31,7 +31,8 @@ public:
     AParticleEmitter *m_pUnk40;  // 0x40: a particle effect, with a list at +0x10
     TUnk7F1F1AF4Record *m_pUnk44; // 0x44: 15 records of 0x40 bytes
     TINT m_iUnk48;              // 0x48
-}; // 0x4C, allocated as 0x50
+    TUINT8 m_aUnk4C[0x4];       // 0x4C..0x4F: not touched by its own code
+}; // 0x50 (AShieldBob's constructor allocates that much)
 
 // The name passed to the particle effect and the impact-effect constant.
 extern TPString8 lbl_8019724C __asm__("lbl_8019724C");

@@ -981,7 +981,7 @@ config.libs = [
             Object(Matching, "game/AGorilla.cpp"),
             Object(Matching, "game/TUnk7F1F0768.cpp"),
             Object(Matching, "game/TUnk7F1F0CBC.cpp"),
-            Object(NonMatching, "game/AShieldBob.cpp"),
+            Object(Matching, "game/AShieldBob.cpp"),
             Object(Matching, "game/AEnemySchedule.cpp"),
             Object(Matching, "game/APickupMega.cpp"),
             Object(NonMatching, "game/AWalker.cpp"),

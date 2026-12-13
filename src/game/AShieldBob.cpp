@@ -31,22 +31,16 @@ AShieldBob::AShieldBob(void *a_pUnk)
     : AShield(lbl_80197024, TString8("fx_sbshieldglow"), a_pUnk, 1.0f)
 {
     m_pUnk18C = TNULL;
-    for (TINT i = 0; i < 3; i++) {
-        void *p = TMalloc(0x50);
-        m_apUnk150[i] = new (p) TUnk7F1F1AF4();
+    for (TINT i = 0; i < 3; i++)
+        m_apUnk150[i] = new TUnk7F1F1AF4();
+    m_aModel[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_sbshieldadd"));
+    m_aModel[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_sbshieldadd2"));
+    for (TINT i = 0; i < 2; i++) {
+        m_aModel[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aModel[i]->Unk7F05C010(0);
+        m_aModel[i]->Unk7F05C808();
+        m_aModel[i]->Unk7F05CD80(1);
     }
-    TString8 sGlow("fx_sbshieldadd");
-    m_aModel[0] = lbl_801958A0->Unk7F05F25C(sGlow);
-    TString8 sAdd("fx_sbshieldadd2");
-    m_aModel[1] = lbl_801958A0->Unk7F05F25C(sAdd);
-    m_aModel[0]->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_aModel[0]->Unk7F05C010(0);
-    m_aModel[0]->Unk7F05C808();
-    m_aModel[0]->Unk7F05CD80(1);
-    m_aModel[1]->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_aModel[1]->Unk7F05C010(0);
-    m_aModel[1]->Unk7F05C808();
-    m_aModel[1]->Unk7F05CD80(1);
     m_iUnk170 = 0x4A;
 }
 
