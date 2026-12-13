@@ -11,6 +11,20 @@
 // the vector's 0x40-byte stride and the fields from the code that copies it.
 class TUnk7F153668Entry {
 public:
+    TUnk7F153668Entry() {}
+    // Six separate clears, not a loop: the original stores each in turn.
+    TUnk7F153668Entry(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity)
+    {
+        m_afUnk20[0] = 0.0f;
+        m_vecUnk10 = TVector4::VEC_ZERO;
+        m_afUnk20[1] = 0.0f;
+        m_afUnk20[2] = 0.0f;
+        m_afUnk20[3] = 0.0f;
+        m_afUnk20[4] = 0.0f;
+        m_afUnk20[5] = 0.0f;
+        m_afUnk20[6] = 0.0f;
+        m_fUnk04 = 0.0f;
+    }
     TBOOL operator==(const TUnk7F153668Entry &a_rOther) const
     {
         return m_pEntity == a_rOther.m_pEntity;

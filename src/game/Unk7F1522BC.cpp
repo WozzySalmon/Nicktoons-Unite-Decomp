@@ -143,18 +143,16 @@ void APropTravelator::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_
     if (a_rObject.IsA(&ANTWorldEntity::ms_oClass) == TFALSE)
         return;
 
-    TUnk7F153668Entry oEntry;
-    oEntry.m_pEntity = static_cast<ANTWorldEntity *>(&a_rObject);
-    oEntry.m_afUnk20[0] = 0.0f;
+    // The constructor already clears these two; the original sets them again.
+    TUnk7F153668Entry oEntry(static_cast<ANTWorldEntity *>(&a_rObject));
     oEntry.m_vecUnk10 = TVector4::VEC_ZERO;
-    for (TINT i = 1; i < 7; i++)
-        oEntry.m_afUnk20[i] = 0.0f;
-    oEntry.m_fUnk04 = 0.0f;
+    oEntry.m_afUnk20[0] = 0.0f;
     if (oEntry.m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
         oEntry.m_afUnk20[1] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_oComponents.m_pMotor->Unk12();
         oEntry.m_afUnk20[3] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fUnk15C;
         oEntry.m_afUnk20[5] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fUnk158;
-        oEntry.m_afUnk20[2] = TMath::Max(TMath::Max(oEntry.m_afUnk20[1], oEntry.m_afUnk20[3]),
+        // The original picks [3] when [1] and [3] are equal.
+        oEntry.m_afUnk20[2] = TMath::Max(TMath::Max(oEntry.m_afUnk20[3], oEntry.m_afUnk20[1]),
                                          oEntry.m_afUnk20[5]) + m_fUnk110;
     }
     m_oEntries.PushBack(oEntry);
