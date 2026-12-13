@@ -994,7 +994,7 @@ TBOOL TGUIWidget::Deserialise(const PProperties *a_pProperties)
         return TFALSE;
 
     SetStyle(pStyle);
-    m_strName = strName;
+    SetName(strName);
 
     if (!DeserialiseParameters(a_pProperties))
         return TFALSE;

@@ -257,6 +257,7 @@ public:
     static TPString8 *GetDirectionName(NeighbourDirection a_eDirection) __asm__("fn_7F2754A0");
 
     // Inline in the original; its linker dropped the copies.
+    void SetName(const TPString8 &a_rName) TSTRIPPED;
     const TPString8 &GetName() const TSTRIPPED;
     TBOOL IsState(TUINT a_uiMask) const TSTRIPPED;
     TBOOL IsEnabled() const TSTRIPPED;
@@ -350,6 +351,7 @@ struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
 };
 
 inline const TPString8 &TGUIWidget::GetName() const { return m_strName; }
+inline void TGUIWidget::SetName(const TPString8 &a_rName) { m_strName = a_rName; }
 inline TBOOL TGUIWidget::IsState(TUINT a_uiMask) const { return (m_uiState & a_uiMask) != 0; }
 inline TBOOL TGUIWidget::IsEnabled() const { return IsState(State_Enabled); }
 inline TBOOL TGUIWidget::IsVisible() const { return IsState(State_Visible); }
