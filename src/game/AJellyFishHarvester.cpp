@@ -558,7 +558,7 @@ void AJellyFishHarvester::Unk7F0E5554(TINT a_iUnk)
             vDir = pChar->Unk7F084050();
             vDir.NormaliseXZ();
             pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
-            vPos = oMatrix.GetTranslation();
+            oMatrix.GetTranslation(vPos);
             m_oUnk4B0.Unk7F1E59D8(&vPos, &vDir, GetTranslation() + Unk7F084050() * 2.0f);
         }
     } else {
@@ -573,7 +573,7 @@ void AJellyFishHarvester::Unk7F0E5774()
     m_pModel554->Unk7F05C25C(m_iUnk42C, oMatrix);
     TVector4 vShot;
     TVector4 vStart;
-    vStart = oMatrix.GetTranslation();
+    oMatrix.GetTranslation(vStart);
     TVector4 vFacing;
     vFacing = Unk7F084050();
     vFacing.w = 1.0f;
@@ -581,7 +581,7 @@ void AJellyFishHarvester::Unk7F0E5774()
         vShot = (pTarget->GetTranslation() + pTarget->Unk7F082C48()) / 2.0f - vStart;
     } else {
         Unk7F05BF24(m_pModel554, vStart);
-        vShot = oMatrix.GetTranslation();
+        oMatrix.GetTranslation(vShot);
         vShot -= vStart;
     }
     vShot.Normalise();
