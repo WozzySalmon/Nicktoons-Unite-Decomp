@@ -332,3 +332,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   gets its slot when the expression is expanded. If the original has the slot
   early, pass the value through a reference-taking inline helper.
 
+
+## Struct copies that tell how a struct got there (TUnk801956B4's command queue)
+
+- **A dead 16-byte stack copy after every struct assignment is a setter that returns the struct by value.** When each element copy stores the source words to the destination and then the same registers to a stack temporary nobody reads (frame 8 + 16), the assignment calls something like `TUnkCommand Set(const TUnkCommand &a) { ...; return *this; }`. A by-value *parameter* gives the other order (copy to the stack first, then reload it). Put the setter in the element type, not in the struct's own `operator=`, when other units assign the struct with no temporary (AInGameMainMenuState).
+- **How a stack copy is addressed shows where it came from.** A by-value argument copy stores its first word at a fixed offset and the rest through a pointer register (`addi r30,r1,8; stw r10,8(r1); stw r11,4(r30)`). A function's by-value return value (`x.GetCommand()`, `return *this;`) stores all words at fixed offsets. So a compare whose left copy uses fixed offsets and right copy a pointer is `a.GetCommand() == b` with `TBOOL operator==(TUnkCommand) const`.
+- **A temporary bound to `this` or a reference keeps its slot to the end of the block**, so a later temporary (an `Iterator(it)` copy for `Erase`) takes the other freed slot. Use that to choose between a free `operator==(T, T)` and a member one.

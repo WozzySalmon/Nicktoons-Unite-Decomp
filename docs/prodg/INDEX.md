@@ -279,6 +279,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:318` (L2464-L2466) — Locals and freed temporary slots
 - `stack_frames_temps.md:325` (L2574-L2575) — Two identical "else" paths keep the condition's compare
 - `stack_frames_temps.md:329` (L2576-L2580) — Temporaries versus address-taken locals in the frame
+- `stack_frames_temps.md:336` — Struct copies: a dead stack copy after each assignment is a setter returning by value; fixed-offset vs pointer-addressed copies (return value vs by-value argument)
 
 ### [`loops_branches_sched.md`](loops_branches_sched.md) — Loops, branches, switches, and instruction scheduling
 
