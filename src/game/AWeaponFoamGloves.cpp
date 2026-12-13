@@ -253,46 +253,33 @@ void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 
 void AWeaponFoamGloves::Unk7F190DB8()
 {
+    TMatrix44 oBone, oLocal, oOut;
     TMatrix44 oBase = TMatrix44::IDENTITY;
-    ANTWorldEntityAnimated *pEntity = (ANTWorldEntityAnimated *)m_pEntity;
-    TMatrix44 oBone;
     {
-        TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
         oRef.Get()->Unk7F05C214(m_iUnk18, oBone);
     }
-    TVector4 vTranslate(0.026f, 0.048f, 0.002f, 1.0f);
-    TVector4 vTranslated;
-    TMatrix44::TransformVector(vTranslated, oBase, vTranslate);
-    oBase.AsBasisVector4(BASISVECTOR_RIGHT) = vTranslated;
-    oBase.Rotate(-0.0069f, -0.0151f, -3.1378f);
-    TMatrix44 oLocal;
     {
-        TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
+        TVector4 vTranslate(0.026f, 0.048f, 0.002f, 1.0f);
+        TMatrix44::TransformVector(oBase.GetTranslation(), oBase, vTranslate);
+    }
+    oBase.Rotate(-0.0069f, -0.0151f, -3.1378f);
+    {
+        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
         oRef.Get()->m_pUnk04->GetLocalMatrixImp(oLocal);
     }
-    TMatrix44 oResult;
-    oResult.Multiply(oLocal, oBone);
-    TMatrix44 oCopy = oResult;
-    oResult.Multiply(oCopy, oBase);
-    oCopy = oResult;
-    oResult.Multiply(oCopy, oBase);
-    oCopy = oResult;
-    m_pUnk2C->Unk7F05BBDC(oCopy);
+    oOut = oLocal * oBone * oBase;
+    m_pUnk2C->Unk7F05BBDC(oOut);
     {
-        TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
         oRef.Get()->Unk7F05C214(m_iUnk1C, oBone);
     }
     {
-        TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
         oRef.Get()->m_pUnk04->GetLocalMatrixImp(oLocal);
     }
-    oResult.Multiply(oLocal, oBone);
-    oCopy = oResult;
-    oResult.Multiply(oCopy, oBase);
-    oCopy = oResult;
-    oResult.Multiply(oCopy, oBase);
-    oCopy = oResult;
-    m_pUnk28->Unk7F05BBDC(oCopy);
+    oOut = oLocal * oBone;
+    m_pUnk28->Unk7F05BBDC(oOut);
 }
 
 void AWeaponFoamGloves::Unk7F1913E0(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fUnk)

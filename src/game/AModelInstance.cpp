@@ -200,11 +200,7 @@ void AModelInstance::Unk7F05BBDC(const TMatrix44 &a_rcTransform)
 {
     if (lbl_80197338 == 0)
         lbl_80197338 = 1;
-    TMatrix44 mResult;
-    mResult.Multiply(a_rcTransform, lbl_8010DAF0);
-    TMatrix44 mTurned;
-    mTurned = mResult;
-    lbl_8010DA40 = mTurned;
+    lbl_8010DA40 = a_rcTransform * lbl_8010DAF0;
     lbl_8010DA40.GetTranslation() = a_rcTransform.GetTranslation();
     ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->SetMatrix(lbl_8010DA40);
 }
