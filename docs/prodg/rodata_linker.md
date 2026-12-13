@@ -618,3 +618,16 @@ look at what is missing, extra, or in another order:
   `TSTRIPPED`: define it in its only reader's `.cpp` instead
   (ANTCharEntity::GetUnk17C in ABarHudElement.cpp).
 
+
+## Strings of a function the linker dropped
+
+- **A dropped function's strings stay in `.rodata`, where it was defined.**
+  TGUIWindow's `.rodata` opens with the focus-map error strings of
+  OpenBarnyard's copy constructor (`"TGUIWindow '"`, `"': Source widget
+  has no name!"`, ...), before the class name, though this game never
+  copies a window and the function is gone. Written back as a `TSTRIPPED`
+  copy constructor before `InitialiseClass`, it made the unit's pool match
+  word for word and objdiff count three more functions. When a unit's pool
+  opens with strings that only a later function uses, look in the
+  reference decomps for an earlier function (often a copy constructor or a
+  debug dump) that uses them too.

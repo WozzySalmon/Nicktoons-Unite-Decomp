@@ -20,6 +20,32 @@ TObject *TGUIWindow::CreateTObjectInPlace(void *a_pPtr) { return TNULL; }
 TGUIDeserialisable::PropertySet *TGUIWindow::GetPropertyInfoSet() const { return ms_oPropertySet; }
 TGUIDeserialisable::PropertySet *TGUIWindow::GetPropertyInfoOrderedSet() const { return ms_oPropertySetOrdered; }
 
+// The focus map of the copy uses the copied children (OpenBarnyard's copy
+// constructor; its RecurseTree call with clone_stateslaves_callback is left
+// out, that callback is not known in this game).
+TGUIWindow::TGUIWindow(const TGUIWindow &a_rcOther)
+    : TGUIWidget(a_rcOther), m_pDefaultFocus(TNULL), m_pLastFocus(TNULL), m_aFocusMap(10, 0)
+{
+    if (a_rcOther.m_pDefaultFocus)
+        m_pDefaultFocus = FindNamedChild(a_rcOther.m_pDefaultFocus->GetName());
+
+    for (TINT i = 0; i < a_rcOther.m_aFocusMap.Size(); i++) {
+        const FocusNeighbour &rcEntry = a_rcOther.m_aFocusMap[i];
+        if (rcEntry.m_pWidget->GetName().GetString8().Length() == 0) {
+            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Source widget has no name!");
+        }
+        else if (rcEntry.m_pNeighbour->GetName().GetString8().Length() == 0) {
+            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "':" +
+                               *GetDirectionName(rcEntry.m_eDirection) + " neighbour of widget '" +
+                               rcEntry.m_pWidget->GetName() + "' does not have a name!");
+        }
+        else {
+            SetFocusNeighbour(FindNamedChild(rcEntry.m_pWidget->GetName()), rcEntry.m_eDirection,
+                              FindNamedChild(rcEntry.m_pNeighbour->GetName()));
+        }
+    }
+}
+
 TGUIWindow::~TGUIWindow() {}
 
 void TGUIWindow::ResetParameters()

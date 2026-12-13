@@ -47,6 +47,9 @@ public:
     typedef void (TGUIWindow::*t_Setter)(const PPropertyValue &);
     typedef PPropertyValue (TGUIWindow::*t_Getter)() const;
 
+    // OpenBarnyard's copy constructor; the original linker dropped it (the
+    // class is abstract here), but its strings open the unit's .rodata.
+    TSTRIPPED TGUIWindow(const TGUIWindow &a_rcOther);
     virtual ~TGUIWindow();
     TSTRIPPED void operator delete(void *a_pThis);
     virtual TBOOL Deserialise(const PProperties *a_pProperties);
