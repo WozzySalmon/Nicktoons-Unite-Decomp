@@ -341,6 +341,15 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `rlwinm rN,rN,0,30,27`; the same update without the cast (`x &= ~0xC`,
   `(x | 3) & ~0xC`) gives `andi. rN,rN,0xFFF3` (game/Unk7F243BF8.cpp).
 
+- **An unsigned bit-field read through a narrow getter is a shift.** A
+  2-bit field at the top of a word (`TUINT32 m_uiRotation : 2`) returned
+  as `TUINT32` (or `TINT`) is read with an extract (`zero_extract`), so a
+  test `r == 0 || r == 2` gives `srwi rN,r0,30; cmpwi rN,0`. Returned as
+  `TUINT16` or `TUINT8`, GCC reads it with a plain shift, which combine
+  merges with the test into `srwi. r0,r0,30` as the original has
+  (`TGUITextureSection::GetRotation`, TGUIElement::PaintTextureSection).
+  A signed field gives `srawi.` instead.
+
 <!-- archive: L1382-L1383 -->
 - **`TObject::IsA` inline vs `GetClass()->IsA(...)`:** the inline loads the
   class address before the virtual `GetClass` call; the explicit form after.

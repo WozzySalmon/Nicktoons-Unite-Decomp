@@ -484,60 +484,61 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:327` (L1314-L1316) — Pointer parameters
 - `inlines_calls_args.md:334` (L1356-L1358) — Reading a member vector through a `const T &` local
 - `inlines_calls_args.md:339` (L1361-L1364) — Bit-field setters on a `u16`
-- `inlines_calls_args.md:345` (L1382-L1383) — `TObject::IsA` inline vs `GetClass()->IsA(...)`
-- `inlines_calls_args.md:349` (L1389-L1393) — The base conversion of `this` has no null check.
-- `inlines_calls_args.md:358` (L1426-L1427) — An if/else with two `operator-` expansions
-- `inlines_calls_args.md:362` (L1438-L1446) — A field reached through an inline accessor that returns a reference
-- `inlines_calls_args.md:373` (L1447-L1450) — **Calling a method and then storing a field on one array element in a
-- `inlines_calls_args.md:379` (L1451-L1453) — **A temporary passed to an inline operator's `const &` parameter is
-- `inlines_calls_args.md:384` (L1470-L1472) — Inside a `new` expression the allocation comes first
-- `inlines_calls_args.md:391` (L1546-L1551) — An inline helper changes load order against written-out code.
-- `inlines_calls_args.md:399` (L1552-L1555) — **Call an inline on the member itself, not through a local pointer to the
-- `inlines_calls_args.md:407` (L1594-L1597) — Keep such helpers out of class headers.
-- `inlines_calls_args.md:413` (L1598-L1603) — A by-value return through an inline helper gives two struct copies.
-- `inlines_calls_args.md:421` (L1632-L1634) — Deferred inline functions are emitted in source order
-- `inlines_calls_args.md:427` (L1646-L1648) — `TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.
-- `inlines_calls_args.md:432` (L1649-L1657) — A reference cast has no null check.
-- `inlines_calls_args.md:443` (L1658-L1661) — Argument order follows variables, not literals.
-- `inlines_calls_args.md:449` (L1662-L1668) — One call, arguments set in both arms
-- `inlines_calls_args.md:458` (L1671-L1680) — **Inline members of a class with a vtable are emitted in that class's
-- `inlines_calls_args.md:472` (L1715-L1718) — A by-value inline parameter is copied into its own slot;
-- `inlines_calls_args.md:480` (L1797-L1802) — OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`
-- `inlines_calls_args.md:488` (L1803-L1807) — **Adding an inline function to a widely included header renumbers
-- `inlines_calls_args.md:495` (L1833-L1833) — A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`
-- `inlines_calls_args.md:498` (L1837-L1837) — Out-of-line-looking functions mixed in with template instances at the end of a unit
-- `inlines_calls_args.md:501` (L1839-L1839) — Template functions another unit calls, in a `-fno-repo` unit
-- `inlines_calls_args.md:504` (L1842-L1842) — Subtracting the translation through `GetTranslation()`
-- `inlines_calls_args.md:507` (L1848-L1848) — A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call
-- `inlines_calls_args.md:510` (L1850-L1850) — An unchecked downcast that is then tested
-- `inlines_calls_args.md:513` (L1853-L1853) — A reference-returning helper passed straight as an argument
-- `inlines_calls_args.md:516` (L1885-L1895) — An inline helper that returns a value costs a register copy
-- `inlines_calls_args.md:529` (L1914-L1917) — **Copying a member through a const-reference accessor changes the load
-- `inlines_calls_args.md:535` (L1934-L1938) — A class returned by value ends with `mr r3, rN`
-- `inlines_calls_args.md:542` (L1939-L1946) — **An inline accessor in a call's argument list is evaluated before the
-- `inlines_calls_args.md:554` (L2073-L2073) — Address of a member kept in a register
-- `inlines_calls_args.md:557` (L2076-L2076) — Two-level clamp written per component
-- `inlines_calls_args.md:562` (L2187-L2192) — **Constants passed to inline functions inside a loop end up in saved
-- `inlines_calls_args.md:570` (L2193-L2198) — **Copying x, y and z of a local vector through a reference keeps each
-- `inlines_calls_args.md:578` (L2208-L2212) — No anonymous structs in GCC 2.95 C++
-- `inlines_calls_args.md:587` (L2240-L2247) — An inline helper that writes through pointer parameters
-- `inlines_calls_args.md:598` (L2289-L2298) — **Copy-initialising a local struct from a reference stores through the
-- `inlines_calls_args.md:610` (L2311-L2314) — `(const TVector3 &)v` vs `v.AsVector3()` as a call argument
-- `inlines_calls_args.md:616` (L2315-L2321) — **A matrix copied to a local and passed to the next call: an inline
-- `inlines_calls_args.md:625` (L2331-L2345) — **A local saved and restored around a call: plain assignments keep its
-- `inlines_calls_args.md:644` (L2445-L2448) — An inline wrapper changes register use
-- `inlines_calls_args.md:650` (L2467-L2470) — Inline float colour helpers
-- `inlines_calls_args.md:657` (L2473-L2477) — A getter called at every use
-- `inlines_calls_args.md:666` (L2499-L2504) — A call in one argument
-- `inlines_calls_args.md:674` (L2519-L2524) — Vector temporaries
-- `inlines_calls_args.md:682` (L2530-L2533) — Stand-in constants
-- `inlines_calls_args.md:689` (L2542-L2546) — A sum passed straight to a `const &` parameter
-- `inlines_calls_args.md:696` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
-- `inlines_calls_args.md:703` — An inline getter keeps a load after earlier stores
-- `inlines_calls_args.md:708` — Initialiser list vs body for plain members (store order before a `TRef` member)
-- `inlines_calls_args.md:716` — `m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`: copy through `r1`, address taken later
-- `inlines_calls_args.md:724` — An inline helper's by-value pointer parameter is copied after the temporaries die; the original's direct `stw r3,slot` means one variable per spec, pushed directly
-- `inlines_calls_args.md:737` — `obj.F()` on a global loads `&obj` at its use; a block-scoped `pObj` per statement loads it first
+- `inlines_calls_args.md:344` — An unsigned bit-field read through a `TUINT16`/`TUINT8` getter is a shift (record-form `srwi.` test), through `TUINT32` an extract
+- `inlines_calls_args.md:354` (L1382-L1383) — `TObject::IsA` inline vs `GetClass()->IsA(...)`
+- `inlines_calls_args.md:358` (L1389-L1393) — The base conversion of `this` has no null check.
+- `inlines_calls_args.md:367` (L1426-L1427) — An if/else with two `operator-` expansions
+- `inlines_calls_args.md:371` (L1438-L1446) — A field reached through an inline accessor that returns a reference
+- `inlines_calls_args.md:382` (L1447-L1450) — **Calling a method and then storing a field on one array element in a
+- `inlines_calls_args.md:388` (L1451-L1453) — **A temporary passed to an inline operator's `const &` parameter is
+- `inlines_calls_args.md:393` (L1470-L1472) — Inside a `new` expression the allocation comes first
+- `inlines_calls_args.md:400` (L1546-L1551) — An inline helper changes load order against written-out code.
+- `inlines_calls_args.md:408` (L1552-L1555) — **Call an inline on the member itself, not through a local pointer to the
+- `inlines_calls_args.md:416` (L1594-L1597) — Keep such helpers out of class headers.
+- `inlines_calls_args.md:422` (L1598-L1603) — A by-value return through an inline helper gives two struct copies.
+- `inlines_calls_args.md:430` (L1632-L1634) — Deferred inline functions are emitted in source order
+- `inlines_calls_args.md:436` (L1646-L1648) — `TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.
+- `inlines_calls_args.md:441` (L1649-L1657) — A reference cast has no null check.
+- `inlines_calls_args.md:452` (L1658-L1661) — Argument order follows variables, not literals.
+- `inlines_calls_args.md:458` (L1662-L1668) — One call, arguments set in both arms
+- `inlines_calls_args.md:467` (L1671-L1680) — **Inline members of a class with a vtable are emitted in that class's
+- `inlines_calls_args.md:481` (L1715-L1718) — A by-value inline parameter is copied into its own slot;
+- `inlines_calls_args.md:489` (L1797-L1802) — OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`
+- `inlines_calls_args.md:497` (L1803-L1807) — **Adding an inline function to a widely included header renumbers
+- `inlines_calls_args.md:504` (L1833-L1833) — A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`
+- `inlines_calls_args.md:507` (L1837-L1837) — Out-of-line-looking functions mixed in with template instances at the end of a unit
+- `inlines_calls_args.md:510` (L1839-L1839) — Template functions another unit calls, in a `-fno-repo` unit
+- `inlines_calls_args.md:513` (L1842-L1842) — Subtracting the translation through `GetTranslation()`
+- `inlines_calls_args.md:516` (L1848-L1848) — A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call
+- `inlines_calls_args.md:519` (L1850-L1850) — An unchecked downcast that is then tested
+- `inlines_calls_args.md:522` (L1853-L1853) — A reference-returning helper passed straight as an argument
+- `inlines_calls_args.md:525` (L1885-L1895) — An inline helper that returns a value costs a register copy
+- `inlines_calls_args.md:538` (L1914-L1917) — **Copying a member through a const-reference accessor changes the load
+- `inlines_calls_args.md:544` (L1934-L1938) — A class returned by value ends with `mr r3, rN`
+- `inlines_calls_args.md:551` (L1939-L1946) — **An inline accessor in a call's argument list is evaluated before the
+- `inlines_calls_args.md:563` (L2073-L2073) — Address of a member kept in a register
+- `inlines_calls_args.md:566` (L2076-L2076) — Two-level clamp written per component
+- `inlines_calls_args.md:571` (L2187-L2192) — **Constants passed to inline functions inside a loop end up in saved
+- `inlines_calls_args.md:579` (L2193-L2198) — **Copying x, y and z of a local vector through a reference keeps each
+- `inlines_calls_args.md:587` (L2208-L2212) — No anonymous structs in GCC 2.95 C++
+- `inlines_calls_args.md:596` (L2240-L2247) — An inline helper that writes through pointer parameters
+- `inlines_calls_args.md:607` (L2289-L2298) — **Copy-initialising a local struct from a reference stores through the
+- `inlines_calls_args.md:619` (L2311-L2314) — `(const TVector3 &)v` vs `v.AsVector3()` as a call argument
+- `inlines_calls_args.md:625` (L2315-L2321) — **A matrix copied to a local and passed to the next call: an inline
+- `inlines_calls_args.md:634` (L2331-L2345) — **A local saved and restored around a call: plain assignments keep its
+- `inlines_calls_args.md:653` (L2445-L2448) — An inline wrapper changes register use
+- `inlines_calls_args.md:659` (L2467-L2470) — Inline float colour helpers
+- `inlines_calls_args.md:666` (L2473-L2477) — A getter called at every use
+- `inlines_calls_args.md:675` (L2499-L2504) — A call in one argument
+- `inlines_calls_args.md:683` (L2519-L2524) — Vector temporaries
+- `inlines_calls_args.md:691` (L2530-L2533) — Stand-in constants
+- `inlines_calls_args.md:698` (L2542-L2546) — A sum passed straight to a `const &` parameter
+- `inlines_calls_args.md:705` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
+- `inlines_calls_args.md:712` — An inline getter keeps a load after earlier stores
+- `inlines_calls_args.md:717` — Initialiser list vs body for plain members (store order before a `TRef` member)
+- `inlines_calls_args.md:725` — `m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`: copy through `r1`, address taken later
+- `inlines_calls_args.md:733` — An inline helper's by-value pointer parameter is copied after the temporaries die; the original's direct `stw r3,slot` means one variable per spec, pushed directly
+- `inlines_calls_args.md:746` — `obj.F()` on a global loads `&obj` at its use; a block-scoped `pObj` per statement loads it first
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

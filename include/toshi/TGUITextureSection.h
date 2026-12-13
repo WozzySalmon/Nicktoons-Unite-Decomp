@@ -39,7 +39,9 @@ public:
     // OpenBarnyard's accessors, inlined into TGUIElement's painting.
     TUINT16 GetWidth() const TSTRIPPED;
     TUINT16 GetHeight() const TSTRIPPED;
-    TUINT32 GetRotation() const TSTRIPPED;
+    // A 16-bit result: the 2-bit field is then read with a shift, not an
+    // extract (TGUIElement::PaintTextureSection tests it with srwi.).
+    TUINT16 GetRotation() const TSTRIPPED;
 
     void Assign(const TGUITextureSection &a_rcOther);
 
@@ -63,7 +65,7 @@ protected:
 inline const TPString8 &TGUITextureSection::GetName() const { return m_strName; }
 inline TUINT16 TGUITextureSection::GetWidth() const { return m_uiWidth; }
 inline TUINT16 TGUITextureSection::GetHeight() const { return m_uiHeight; }
-inline TUINT32 TGUITextureSection::GetRotation() const { return m_uiRotation; }
+inline TUINT16 TGUITextureSection::GetRotation() const { return m_uiRotation; }
 inline TINT16 TGUITextureSection::GetTexture() const { return m_iTexture; }
 inline TBOOL TGUITextureSection::GetMirrorX() const { return m_bMirrorX; }
 inline TBOOL TGUITextureSection::GetMirrorY() const { return m_bMirrorY; }

@@ -88,65 +88,6 @@ static inline const TWCHAR *GetElementLabel(const TGUIElement *a_pElement, PProp
     return reinterpret_cast<const TWCHAR *>(&a_pElement->m_wszLabel);
 }
 
-// Fill none: the size of the texture section, placed by the alignment;
-// repeat: the section is repeated from the alignment; stretch: the section is
-// stretched (the alignment is TGUIAlignment_NUMOF).
-void TGUIElement::PaintTextureSection(TGUIDisplayContext *a_pDisplayContext,
-                                      const TGUITextureSection *a_pTextureSection, const TGUIRectangle *a_pRect,
-                                      const TGUIColour &a_rcColour) const
-{
-    TGUIRectangle oRect = *a_pRect;
-
-    // Rotated by 90 or 270 degrees, the width and the height are swapped.
-    TINT iWidth;
-    TINT iHeight;
-
-    if (a_pTextureSection->GetRotation() == 0 || a_pTextureSection->GetRotation() == 2) {
-        iWidth = a_pTextureSection->GetWidth();
-        iHeight = a_pTextureSection->GetHeight();
-    }
-    else {
-        iWidth = a_pTextureSection->GetHeight();
-        iHeight = a_pTextureSection->GetWidth();
-    }
-
-    TGUIAlignment eAlignX;
-    TGUIAlignment eAlignY;
-
-    if (m_eFillX == Fill_None) {
-        eAlignX = TGUIAlignment_Left;
-        oRect.m_iWidth = iWidth;
-
-        if (m_eAlignX == TGUIAlignment_Right)
-            oRect.m_iX = a_pRect->m_iX + a_pRect->m_iWidth - iWidth;
-        else if (m_eAlignX == TGUIAlignment_Left)
-            oRect.m_iX = a_pRect->m_iX;
-        else
-            oRect.m_iX = a_pRect->m_iX + (a_pRect->m_iWidth - iWidth) / 2;
-    }
-    else {
-        eAlignX = (m_eFillX == Fill_Repeat) ? m_eAlignX : TGUIAlignment_NUMOF;
-    }
-
-    if (m_eFillY == Fill_None) {
-        eAlignY = TGUIAlignment_Left;
-        oRect.m_iHeight = iHeight;
-
-        if (m_eAlignY == TGUIAlignment_Bottom)
-            oRect.m_iY = a_pRect->m_iY + a_pRect->m_iHeight - iHeight;
-        else if (m_eAlignY == TGUIAlignment_Top)
-            oRect.m_iY = a_pRect->m_iY;
-        else
-            oRect.m_iY = a_pRect->m_iY + (a_pRect->m_iHeight - iHeight) / 2;
-    }
-    else {
-        eAlignY = (m_eFillY == Fill_Repeat) ? m_eAlignY : TGUIAlignment_NUMOF;
-    }
-
-    a_pDisplayContext->Imp_DrawTextureSection(a_pTextureSection, a_rcColour, oRect.m_iX, oRect.m_iY, oRect.m_iWidth,
-                                              oRect.GetHeight(), eAlignX, eAlignY);
-}
-
 TGUIElement::TGUIElement()
     : m_eType(ElementType_Undefined)
     , m_iParameter(0)
@@ -617,4 +558,63 @@ void TGUIElement::Paint(TGUIDisplayContext *a_pDisplayContext, const PPropertyVa
         break;
     }
     }
+}
+
+// Fill none: the size of the texture section, placed by the alignment;
+// repeat: the section is repeated from the alignment; stretch: the section is
+// stretched (the alignment is TGUIAlignment_NUMOF).
+void TGUIElement::PaintTextureSection(TGUIDisplayContext *a_pDisplayContext,
+                                      const TGUITextureSection *a_pTextureSection, const TGUIRectangle *a_pRect,
+                                      const TGUIColour &a_rcColour) const
+{
+    TGUIRectangle oRect = *a_pRect;
+
+    // Rotated by 90 or 270 degrees, the width and the height are swapped.
+    TINT iWidth;
+    TINT iHeight;
+
+    if (a_pTextureSection->GetRotation() == 0 || a_pTextureSection->GetRotation() == 2) {
+        iWidth = a_pTextureSection->GetWidth();
+        iHeight = a_pTextureSection->GetHeight();
+    }
+    else {
+        iHeight = a_pTextureSection->GetWidth();
+        iWidth = a_pTextureSection->GetHeight();
+    }
+
+    TGUIAlignment eAlignX;
+    TGUIAlignment eAlignY;
+
+    if (m_eFillX == Fill_None) {
+        eAlignX = TGUIAlignment_Left;
+        oRect.m_iWidth = iWidth;
+
+        if (m_eAlignX == TGUIAlignment_Right)
+            oRect.m_iX = a_pRect->m_iX + a_pRect->m_iWidth - iWidth;
+        else if (m_eAlignX == TGUIAlignment_Left)
+            oRect.m_iX = a_pRect->m_iX;
+        else
+            oRect.m_iX = a_pRect->m_iX + (a_pRect->m_iWidth - iWidth) / 2;
+    }
+    else {
+        eAlignX = (m_eFillX == Fill_Repeat) ? m_eAlignX : TGUIAlignment_NUMOF;
+    }
+
+    if (m_eFillY == Fill_None) {
+        eAlignY = TGUIAlignment_Left;
+        oRect.m_iHeight = iHeight;
+
+        if (m_eAlignY == TGUIAlignment_Bottom)
+            oRect.m_iY = a_pRect->m_iY + a_pRect->m_iHeight - iHeight;
+        else if (m_eAlignY == TGUIAlignment_Top)
+            oRect.m_iY = a_pRect->m_iY;
+        else
+            oRect.m_iY = a_pRect->m_iY + (a_pRect->m_iHeight - iHeight) / 2;
+    }
+    else {
+        eAlignY = (m_eFillY == Fill_Repeat) ? m_eAlignY : TGUIAlignment_NUMOF;
+    }
+
+    a_pDisplayContext->Imp_DrawTextureSection(a_pTextureSection, a_rcColour, oRect.GetX(), oRect.GetY(), oRect.GetWidth(),
+                                              oRect.GetHeight(), eAlignX, eAlignY);
 }

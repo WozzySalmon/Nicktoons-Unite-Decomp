@@ -71,7 +71,7 @@ public:
     // note on Nicktoons) and returns the element.
     TGUIElement &SetLabel(const TWCHAR *a_wszLabel);
     void PaintTextureSection(TGUIDisplayContext *a_pDisplayContext, const TGUITextureSection *a_pTextureSection,
-                             const TGUIRectangle *a_pRect, const TGUIColour &a_rcColour) const __asm__("fn_7F27C218");
+                             const TGUIRectangle *a_pRect, const TGUIColour &a_rcColour) const;
 
     const TClass *GetType() const;
     void SetParameter(TINT a_iIndex);
