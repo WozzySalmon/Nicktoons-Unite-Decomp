@@ -245,6 +245,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 ## Addends written into data words
 
+- **End-of-array pointer named as the next object:** the stop pointer of a
+  static array's constructor loop (`s_aNodes + 0x200`) has the address of the
+  next object, so dtk writes `lbl_NEXT` where the compiled object has
+  `lbl_ARRAY+SIZE`; the function matches in fncmp but not in strict objdiff.
+  Add the `@ha`/`@l` pair to `add_relocations` in `config.yml` with the array
+  as target and `addend: 0xSIZE` (AModelLoader's static initialiser).
+
 <!-- archive: L1120-L1120 -->
 - ProDG's assembler writes `RELA` relocations and *also* stores the addend in the relocated word of a data section: a static pointer to a string at `.rodata+0xC` holds `0x0000000C` in the object. ngcld uses only the `RELA` addend (the game links the same either way), but dtk's objects of the original hold 0 there, so objdiff counted the bytes as different and code that loads such a pointer (`lwz r0, s_wsz@sda21`) failed the strict report. `tools/prodg_cc.py` now zeroes those words after compiling (`clear_data_addends`, only `R_PPC_ADDR32` in non-code sections, only when the word equals the addend). A full rebuild with it still gives both `OK`s.
 

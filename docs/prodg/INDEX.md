@@ -180,6 +180,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:236` (L1110-L1110) — A **stripped function's `printf` text** sits after the float constants of the functions written befo
 - `rodata_linker.md:241` (L1115-L1115) — `toshi/TMemory.h` defines the game's global `operator delete` inline (it calls `TFree`). A unit whos
 - `rodata_linker.md:244` (L1116-L1117) — Include `toshi/TMemory.h` **before** any header whose inline code deletes something. If GCC sees a u
+- `rodata_linker.md:248` — End-of-array pointer named as the next object by dtk: `add_relocations` with the array as target and an `addend`
 - `rodata_linker.md:249` (L1120-L1120) — ProDG's assembler writes `RELA` relocations and *also* stores the addend in the relocated word of a
 - `rodata_linker.md:252` (L1121-L1122) — Wide string literals: `L"..."` makes 4-byte characters here. Write them with `TS16_LITERAL("\000a\00
 - `rodata_linker.md:257` (L1129-L1130) — A template's static member that should be a plain defined object in a `-fno-repo` unit (here `TSingl
