@@ -24,21 +24,24 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
-// The three numbers used to aim the sphere effects, in the order of the
-// "jimmy_wpnsphere" models' keyframe arrays in the original's .rodata.
-static const TFLOAT s_aAirBlasterSphereAngles[3] = { -9.425f, -18.85f, -9.425f };
-// The size written into each sphere particle.
-static const TFLOAT s_aAirBlasterSphereSizes[3] = { 1.0f, 0.85f, 0.85f };
-// Three (x, z) directions through which the charged spheres move.
-static const TFLOAT s_aAirBlasterSphereDirections[6] = {
-    0.0f, 0.0f, 0.1f, 0.1f, -0.17f, 0.03f
-};
-
 extern TPString8 lbl_80196E20 __asm__("lbl_80196E20");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 extern TPString8 lbl_80196E24 __asm__("lbl_80196E24");
 
 TDEFINE_CLASS(AWeaponAirBlaster, TObject, 0x10000, 16);
+
+// Defined after the first global function (GetClass) so the unit's
+// _GLOBAL_.I/.D names stay the same; extern so they are written to .rodata
+// here, before the constructor's strings, as in the original.
+// The three numbers used to aim the sphere effects, in the order of the
+// "jimmy_wpnsphere" models' keyframe arrays in the original's .rodata.
+extern const TFLOAT s_aAirBlasterSphereAngles[3] = { -9.425f, -18.85f, -9.425f };
+// The size written into each sphere particle.
+extern const TFLOAT s_aAirBlasterSphereSizes[3] = { 1.0f, 0.85f, 0.85f };
+// Three (x, z) directions through which the charged spheres move.
+extern const TFLOAT s_aAirBlasterSphereDirections[6] = {
+    0.0f, 0.0f, 0.1f, 0.1f, -0.17f, 0.03f
+};
 
 AWeaponAirBlaster::AWeaponAirBlaster() : AWeapon()
 {
@@ -208,7 +211,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
     }
     TVector4 vForward;
     vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-    oMatrix.Unk7F293358(6.2831855f * ARandom::ms_pSingleton->m_oRandom.GetFloat());
+    oMatrix.Unk7F293358(lbl_801984D0 * ARandom::ms_pSingleton->m_oRandom.GetFloat());
     if (m_iState == 2)
         Unk7F18B8E0(1, 2, 4);
     TINT iValue = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(8), 8) ^ 2;
@@ -327,4 +330,11 @@ void AWeaponAirBlaster::Unk7F18CCB4()
 {
     if ((m_pUnk14->m_uiUnk14 & 1) != 0)
         m_pUnk14->Unk7F05D8B4();
+}
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT AWeaponAirBlaster_StrippedConstant()
+{
+    return -1.0f;
 }

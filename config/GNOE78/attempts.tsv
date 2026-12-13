@@ -2063,3 +2063,5 @@ fn_7F065F5C	game/Unk7F064A8C	7F065F5C	claude	2026-12-12	parked	FRAMEGAP: padding
 fn_7F065CCC	game/Unk7F064A8C	7F065CCC	claude	2026-12-12	parked	FRAMEGAP: padding local removed (32 untouched bytes in the original's frame); find the real source of the slot
 Unk7F06B528__12TUnk7F06A114PC11PProperties	game/Unk7F06A114	7F06B528	claude	2026-12-12	parked	FRAMEGAP: padding local removed (32 untouched bytes in the original's frame); find the real source of the slot
 ProbeGround__12AAIMoveProbeRfRC8TVector4T2P12TUnk7F0628F4i	game/AAIMoveProbe	7F1BB6E4	claude	2026-12-12	parked	FRAMEGAP: padding local removed (16 untouched bytes in the original's frame); find the real source of the slot
+Unk7F18C154__17AWeaponAirBlaster	game/AWeaponAirBlaster	7F18C154	claude	2026-12-12	matched	pool fixed: sphere tables extern const after GetClass, 2pi from lbl_801984D0, stripped -1.0f stand-in; now counted
+Unk7F18BA1C__17AWeaponAirBlaster	game/AWeaponAirBlaster	7F18C360	claude	2026-12-12	matched	counted after the unit's .rodata pool fix
