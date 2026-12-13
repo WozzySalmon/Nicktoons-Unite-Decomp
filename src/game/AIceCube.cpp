@@ -37,12 +37,9 @@ template <> TUnk7F1FBFBC *TSingleton<TUnk7F1FBFBC>::ms_pSingleton = TNULL;
 TDEFINE_CLASS(AIceCube, ANTWorldEntityStaticMesh, 0x10000, 16);
 
 AIceCube::AIceCube()
-    : ANTWorldEntityStaticMesh(lbl_8019700C), m_oUnk100(0.0f), m_oUnk144(1.0f), m_oUnk188(0.0f), m_oUnk1CC(1.0f)
+    : ANTWorldEntityStaticMesh(lbl_8019700C), m_oUnk100(0.0f), m_oUnk144(1.0f), m_oUnk188(0.0f), m_oUnk1CC(1.0f),
+      m_pUnk210(TNULL), m_vUnk220(1.0f, 1.0f, 1.0f, 1.0f), m_iUnk230(-1), m_fUnk234(0.0f)
 {
-    m_pUnk210 = TNULL;
-    m_vUnk220.Set(1.0f, 1.0f, 1.0f, 1.0f);
-    m_fUnk234 = 0.0f;
-    m_iUnk230 = -1;
     m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
 
     m_oUnk100.Unk7F1E4F90(4.0f, 1.0f);
@@ -54,18 +51,20 @@ AIceCube::AIceCube()
     m_oUnk188.Unk7F1E4F90(0.05f, 1.0f);
     m_oUnk1CC.Unk7F1E4F90(-0.2f, 0.0f);
 
-    TUnk7F059C10 *pMesh = &m_oUnkD0;
-    pMesh->m_pUnk2C->Unk7F05C808();
-    pMesh->m_pUnk2C->Unk7F05CD80(1);
-    TVector4 oVec(0.0f, 0.0f, 0.5f, 1.0f);
-    pMesh->m_pUnk2C->Unk7F05D2F0(oVec);
-    oVec.Set(1.0f, 1.0f, 1.0f, 1.0f);
-    Unk7F082B04(oVec);
+    // The block ends the vector before the name temporary below, which
+    // takes the same stack slot in the original.
+    {
+        m_oUnkD0.GetModel()->Unk7F05C808();
+        m_oUnkD0.GetModel()->Unk7F05CD80(1);
+        TVector4 oVec(0.0f, 0.0f, 0.5f, 1.0f);
+        m_oUnkD0.GetModel()->Unk7F05D2F0(oVec);
+        oVec.Set(1.0f, 1.0f, 1.0f, 1.0f);
+        Unk7F082B04(oVec);
+    }
     Unk7F083FF4(TMatrix44::IDENTITY);
     Unk7F08461C(0);
 
-    TString8 oName("fx_waterpool");
-    m_pUnk238 = lbl_801958A0->Unk7F05F25C(oName);
+    m_pUnk238 = lbl_801958A0->Unk7F05F25C(TString8("fx_waterpool"));
     m_pUnk238->Unk7F05C010(0);
     m_pUnk238->m_vUnk20.Set(0.1f, 0.1f, 0.1f, 1.0f);
     m_pUnk238->Unk7F05C808();
@@ -300,26 +299,28 @@ void AIceCube::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 void AIceCube::Unk7F1FD130()
 {
     TVector4 oPosition = Unk7F0847A8();
-    TVector4 oRandom = TVector4::VEC_ZERO;
-    TVector4 oDirection(3.0f, 3.0f, 3.0f, 1.0f);
-    TVector4 oBaseDirection = oDirection;
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TVector4 oVelocity = TVector4::VEC_ZERO;
+    TVector4 oBaseScale(3.0f, 3.0f, 3.0f, 1.0f);
+    TVector4 oScale = oBaseScale;
 
-    for (TUINT i = 0; i < 10; i++) {
-        TVector4 *pBounds = Unk7F084640();
-        Unk7F1AAA8C(oRandom, 2, pBounds->x + 7.0f, pBounds->y + 10.0f, 4);
-        oDirection.Multiply(pRandom->GetFloatMinMax(0.01f, 1.0f));
+    for (TINT i = 0; i < 10; i++) {
+        {
+            TVector4 oRandom;
+            Unk7F1AAA8C(oRandom, 2, Unk7F084640()->x + 7.0f, Unk7F084640()->y + 10.0f, 4);
+            oVelocity = oRandom;
+        }
+        TFLOAT fScale = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.01f, 1.0f);
+        oScale.Multiply(fScale);
 
-        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, oPosition, oRandom);
+        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, oPosition, oVelocity);
         if (pProjectile) {
-            TVector4 oScale = oDirection;
+            TVector4 oProjectileScale = oScale;
             TVector4 oZero = TVector4::VEC_ZERO;
-            TString8 oName("fx_iceshred");
             // fn_7F16D5C4 made an AProjectileDebris (type 7).
-            ((AProjectileDebris *)pProjectile)->Unk7F17AFBC(oName, oScale, oZero);
+            ((AProjectileDebris *)pProjectile)->Unk7F17AFBC(TString8("fx_iceshred"), oProjectileScale, oZero);
             pProjectile->m_pUnk40 = this;
         }
-        oDirection = oBaseDirection;
+        oScale = oBaseScale;
     }
 }
 
