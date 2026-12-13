@@ -38,14 +38,15 @@ TBOOL AAnimatableObject::Update(TFLOAT a_fDeltaTime)
         TUnk7F022DFCList oEvents;
         m_oUnk18.Update(a_fDeltaTime, oEvents);
         UpdateAnimControllers(a_fDeltaTime);
-        TINT iNumEvents = oEvents.Size();
+        TUnk7F022DFCList *pEvents = &oEvents;
+        TUnk7F022DFC *pEvent = pEvents->m_aEvents;
+        TINT iNumEvents = pEvents->Size();
         if (iNumEvents > 0) {
-            for (TUINT i = 0; i < iNumEvents; i++) {
-                TUnk7F022DFC &rEvent = oEvents.m_aEvents[i];
-                if (rEvent.m_iKind == 2)
-                    ((AAnimationBreakpoint *)rEvent.m_iUnkC)->Execute(this, rEvent.m_fTime);
+            for (TINT i = 0; i < iNumEvents; i++) {
+                if (pEvent[i].m_iKind == 2)
+                    ((AAnimationBreakpoint *)pEvent[i].m_iUnkC)->Execute(this, pEvent[i].m_fTime);
             }
-            m_oEmitter44.Throw(&oEvents);
+            m_oEmitter44.Throw(pEvents);
         }
     }
     return TTRUE;
@@ -160,14 +161,15 @@ void AAnimatableObject::KillAllAnimations()
 {
     TUnk7F022DFCList oEvents;
     m_oUnk18.KillAllAnimations(oEvents);
-    TINT iNumEvents = oEvents.Size();
+    TUnk7F022DFCList *pEvents = &oEvents;
+    TUnk7F022DFC *pEvent = pEvents->m_aEvents;
+    TINT iNumEvents = pEvents->Size();
     if (iNumEvents > 0) {
-        for (TUINT i = 0; i < iNumEvents; i++) {
-            TUnk7F022DFC &rEvent = oEvents.m_aEvents[i];
-            if (rEvent.m_iKind == 2)
-                ((AAnimationBreakpoint *)rEvent.m_iUnkC)->Execute(this, rEvent.m_fTime);
+        for (TINT i = 0; i < iNumEvents; i++) {
+            if (pEvent[i].m_iKind == 2)
+                ((AAnimationBreakpoint *)pEvent[i].m_iUnkC)->Execute(this, pEvent[i].m_fTime);
         }
-        m_oEmitter44.Throw(&oEvents);
+        m_oEmitter44.Throw(pEvents);
     }
 }
 

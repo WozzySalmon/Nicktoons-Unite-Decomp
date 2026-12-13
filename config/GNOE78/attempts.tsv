@@ -2202,3 +2202,9 @@ fn_7F1B222C	game/AAINetworkCreationState	7F1B222C	claude	2026-12-13	closer	sweep
 __22APickupInvulnerability	game/APickupInvulnerability	7F143DF0	claude	2026-12-13	matched	"third string arg is """" (original points at the empty string before [ERROR]); vector in a {} block; Unk73 inline (after static init); unit links"
 Unk7F240648__FP15TUnk7F240314_C0	game/TUnk7F240314	7F240648	claude	2026-12-13	matched	m_iUnk8 set in an if/else instead of a ternary; unit links
 get_next_token__14TFileLexerUTF8	game/LexerT	7F2B71F8	claude	2026-12-13	closer	sweep: ternary store -> if/else (366->363)
+fn_7F1D0050	game/TUnk7F1CF054	7F1D0050	claude	2026-12-13	nochange	Push arg add order (base,giv vs giv,base): i[a], a+i, i+a, cast-then-index, reference locals, &(T*const&)a[i], &*(a+i) all the same
+fn_7F055CD0	game/TUnk7F055728	7F055CD0	claude	2026-12-13	nochange	fog store x vs 0.0f load order is scheduler-only: reference/pointer/direct member, Set(), locals, stmtswap 420 moves all 2 differ
+fn_7F00793C	game/AFrontEndMovieState	7F00793C	claude	2026-12-13	nochange	with 'if (m_fTimer > 0.0f) break;' the branch matches (bgt) but case 0's zero stores still reuse r31 (1 short); iStep local, default first, unsigned switch no help
+fn_7F0206E8	game/AAnimatableObject	7F0206E8	claude	2026-12-13	closer	signed i, list pointer pEvents and event pointer pEvent (pEvent[i]): 57 -> 1; left: the event list's destructor gets &oEvents from r1 here, a saved register (r27) in the original
+fn_7F0210AC	game/AAnimatableObject	7F0210AC	claude	2026-12-13	closer	same as fn_7F0206E8: 52 -> 6 (dtor arg from r1, r27/r28 swapped)
+_._17AAnimatableObject	game/AAnimatableObject	7F020568	claude	2026-12-13	nochange	original loads m_refModelInstance into r0, tests, then mr r30 in the if; Get(), GetModelInstance() inline (TSTRIPPED), local before if, != TNULL: all load straight into r30
