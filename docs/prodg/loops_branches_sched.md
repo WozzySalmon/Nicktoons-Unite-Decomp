@@ -648,3 +648,12 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   few RTL insns smaller in pass 1. An existing inline setter for two
   stores of the constant (`SetAttachment(4, 4)` instead of
   `m_iUnk30 = m_iUnk2C = 4;`) was enough (TUnk7F1D06E4::Unk12).
+- **A local struct whose address a loop passes to calls** sits in a saved
+  register (`addi r28,r1,8` before the loop, `mr r4,r28` at each call)
+  when it is declared inside the loop body; declared before the loop,
+  each call gets its own `addi r4,r1,8`. Its fields are still read
+  through `r1` either way (AModelLoader's file LOD loader, fn_7F060420).
+- **Hand-made byte offsets from old drafts** (`iOffset += 0x14` and a
+  cast) should become plain indexing, `for (i = 0; i < Size(); i++)
+  m_pData[i].F();`: the loop pass makes the offset register itself, and
+  the indexed form can order the setup differently (fn_7F061054).
