@@ -43,19 +43,21 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vDirection = vNormal;
     vDirection.Add(m_vUnk50);
     vDirection.Normalise();
-    TFLOAT *pDst = &m_pUnk60->m_fUnk6C;
+    AParticle *pParticle = m_pUnk60;
     for (TINT i = 0; i < 4; i++)
-        pDst[i] = vDirection.AsArray()[i];
+        (&pParticle->m_fUnk6C)[i] = vDirection.AsArray()[i];
 
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
-    TUnk8008C780Obj oCallback(this);
+    TUnk8008C780Obj oCallback;
+    oCallback.m_pUnk04 = this;
     TUnk7F063540Hits oHits;
 
+    TUnk801958E8 *pManager = TUnk801958E8::GetSingleton();
     TObject *pIgnore = TNULL;
     if (m_pUnk40 != TNULL)
         pIgnore = m_pUnk40->m_pUnk20;
 
-    TUnk7F068444 *pResult = TUnk801958E8::GetSingleton()->Unk7F063540(
+    TUnk7F068444 *pResult = pManager->Unk7F063540(
         vStart, vDir, fDistance, &oHits, pIgnore, &oCallback, TNULL, 0x41, lbl_80198068);
     if (pResult != TNULL) {
         TVector4 vHit = vStart + vDir * fDistance;
@@ -83,9 +85,13 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
 
         if ((TUINT)(pResult->m_iUnk3C - 1) <= 1) {
             TObject &rObject = *pResult->m_pUnk34;
-            static_cast<ANTWorldEntity &>(rObject).Unk7F084650(static_cast<TObject *>(this), 0x22, &vHit);
+            ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
+            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x22, &vHit);
         }
         Unk06();
+        // The jump this return makes is where the loop pass moves the
+        // found-a-surface block to (the original has it at the end).
+        return;
     }
 }
 
@@ -125,7 +131,7 @@ void AProjectileWaterSpray::Unk7F18AB18(AParticle *a_pParticle, void *a_pEntity,
 }
 
 
-TBOOL TUnk8008C780Obj::Unk5(TUnk7F068444 *a_pHit)
+inline TBOOL TUnk8008C780Obj::Unk5(TUnk7F068444 *a_pHit)
 {
     if (a_pHit->m_pUnk34->IsA(&APropTrigger::ms_oClass)) {
         TObject &rObject = *a_pHit->m_pUnk34;

@@ -10,14 +10,14 @@
 
 // The callback passed to the collision query fn_7F063540. It is the same
 // interface as AProjectileFlare's callback: main's TUnk7F1808E0Base supplies
-// slots 0-3, 5 (fn_7F069900) and the destructor's slot; this vtable is at
-// 0x8008C780 and replaces slot 4 with fn_7F18AC54 and slot 6 with
-// fn_7F069940.
+// slots 0-3, 5 (fn_7F069900), 6 (fn_7F069940) and the destructor's slot;
+// this vtable is at 0x8008C780 and replaces slot 4 with fn_7F18AC54. Its
+// own functions are inline and there is no constructor (the original has
+// no out-of-line copy of one), so ProDG writes the vtable, the destructor
+// and Unk5 as local copies after the static initialiser.
 class TUnk8008C780Obj : public TUnk7F1808E0Base {
 public:
-    TUnk8008C780Obj(AProjectile *a_pOwner) : m_pUnk04(a_pOwner) {}
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("Unk7__19TUnk8004FF50DeleterP14ANTWorldEntity");
+    inline virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
     virtual ~TUnk8008C780Obj() {}
 
     // The spray projectile: its TObject part (at +8) is passed to what it

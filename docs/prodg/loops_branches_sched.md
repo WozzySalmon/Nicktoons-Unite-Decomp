@@ -588,3 +588,24 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   branch; `return B() ? TRUE : FALSE`, `B() != FALSE` and `!!B()` give
   `li r3,1; bne; li r3,0` (TGUIWidget::Serialise).
 
+
+## A loop's `if (...) { ...; break; }` block placed at the end of the function
+
+- **The block sits after the function's last statement and jumps back:**
+  GCC 2.95's loop pass (`find_and_verify_loops`) moves a block that is
+  entered by a conditional jump and leaves the loop with an unconditional
+  jump (`if (c) { f(); bFound = TRUE; break; }`) out of the loop, to just
+  after the next barrier at the loop's outer depth, and inverts the test
+  (`cror un,eq,gt; bso` to the block instead of `bns` around it). It only
+  moves it when such a barrier exists: with no jump after the loop the
+  block stays inline and its constants get hoisted out of the loop. A
+  `return;` as the last statement of the enclosing `if` body, before the
+  function's cleanups, makes that barrier and puts the block where the
+  original has it (AProjectileWaterSpray::Unk03).
+- In the same function: a copy loop `for (i < 4) dst[i] = v.AsArray()[i];`
+  with `dst` a local `TFLOAT *` shares one index register for both sides;
+  the original's separate destination pointer (`stfs 0(r9); addi r9,4`)
+  came from indexing through a local object pointer,
+  `(&pParticle->m_fUnk6C)[i]`. And a singleton read before an `if` that
+  picks a call argument (`lwz` before the `cmpwi`) is a local taken first:
+  `TUnk801958E8 *pManager = GetSingleton();` above the `if`.
