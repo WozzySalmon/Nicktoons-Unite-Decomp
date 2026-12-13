@@ -139,3 +139,19 @@ original's order. Not changed:
   TUnk7F076068's comes first and the abstract one isn't emitted (no unit
   emits it; an explicit inline base constructor didn't change that).
 
+
+## `.rodata`: the original's fourth vtable is AEntityHashCallback's
+
+The original's `.rodata` has four vtables: AEntityHash (0x80053C88),
+TUnk7F075044, TUnk7F076068 (0x80053D10, 0x18 bytes) and then a 0x18-byte
+one at 0x80053D28 whose one slot is `__pure_virtual`: AEntityHashCallback's.
+`symbols.txt` still has `_vt.12TUnk7F076068` as one 0x30-byte object over
+both. Ours emits only the first three, in a different order (TUnk7F076068,
+AEntityHash, TUnk7F075044), so the class-name string lands 0x18 early.
+A toy test reproduces the base vtable: declare `AEntityHashCallback();` in
+the class and define it `inline` only after the derived class's inline
+constructor; GCC then writes a local out-of-line base constructor (the
+original's linker dropped it, so it would be `TSTRIPPED`) and the base
+vtable after the derived one. The units that construct TUnk7F076068 would
+need checking for the same extra vtable. Not applied: the unit still has
+three differing functions.
