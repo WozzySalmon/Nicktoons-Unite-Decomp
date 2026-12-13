@@ -206,8 +206,6 @@ extern TINT lbl_80195A04 __asm__("lbl_80195A04");
 extern TFLOAT lbl_80195A38 __asm__("lbl_80195A38");
 // The original's callers leave the argument of these virtuals in r4; their
 // code reads it, so they are written as functions that take it.
-void Unk7F0A2D5CImpl(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("fn_7F0A2D5C");
-
 void Unk7F0A2DE0Impl(APlayerEntity *a_pPlayer, TINT a_iPlayer) __asm__("fn_7F0A2DE0");
 
 TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C");
@@ -2815,17 +2813,17 @@ void APlayerEntity::Unk7F084690()
 }
 
 // Slot 151.
-void Unk7F0A2D5CImpl(APlayerEntity *a_pPlayer, TINT a_iUnk)
+void APlayerEntity::Unk7F0A2D5C(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
-        a_pPlayer->m_iUnk394 = 1;
-        a_pPlayer->m_fUnk398 = 0.0f;
-    } else if (a_pPlayer->m_iUnk394 != 0) {
-        a_pPlayer->m_iUnk394 = 0;
-        if (!(a_pPlayer->m_fUnk398 > lbl_80195A38)) {
-            a_pPlayer->Unk7F0A2F74();
+        m_iUnk394 = 1;
+        m_fUnk398 = 0.0f;
+    } else if (m_iUnk394 != 0) {
+        m_iUnk394 = 0;
+        if (!(m_fUnk398 > lbl_80195A38)) {
+            Unk7F0A2F74();
         } else {
-            a_pPlayer->m_iUnk39C = 0;
+            m_iUnk39C = 0;
         }
     }
 }

@@ -874,10 +874,10 @@ void ADanny::Unk7F09B9C8(TINT a_iUnk)
     }
 }
 
-void ADanny::Unk7F0A2D5C()
+void ADanny::Unk7F0A2D5C(TINT a_iUnk)
 {
     if (!m_pUnk44C)
-        APlayerEntity::Unk7F0A2D5C();
+        APlayerEntity::Unk7F0A2D5C(a_iUnk);
 }
 
 TINT ADanny::Unk7F09D14C(TINT a_iOn, TINT a_iRetry)

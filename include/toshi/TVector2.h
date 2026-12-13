@@ -38,6 +38,12 @@ public:
         y += a_rcVec.y;
     }
     void operator+=(const TVector2 &a_rcVec) { Add(a_rcVec); }
+    // OpenBarnyard's Multiply by a scalar.
+    void Multiply(TFLOAT a_fScalar)
+    {
+        x *= a_fScalar;
+        y *= a_fScalar;
+    }
     TVector2 &operator-=(const TVector2 &a_rcVec)
     {
         x -= a_rcVec.x;

@@ -69,8 +69,9 @@ void APlayerInputComponent::Unk7(TBOOL a_bVisible)
 
 void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
 {
-    TINT iPlayer = (TINT)((APlayerEntity *)m_pUnk0C)->m_pUnk318;
-    if (!((TInputDevice *)TUnk80195D14::ms_pSingleton->m_aiControllers[iPlayer])->IsEnabled())
+    if (!((TInputDevice *)TUnk80195D14::ms_pSingleton
+              ->m_aiControllers[(TINT)((APlayerEntity *)m_pUnk0C)->m_pUnk318])
+             ->IsEnabled())
         Unk7F0BC4B0();
 
     if (!(m_fUnk98 <= 0.0f))
@@ -80,49 +81,38 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         return;
 
     APlayerEntity *pPlayer = (APlayerEntity *)m_pUnk0C;
-    TINT iPlayerState = pPlayer->Unk7F084688();
-    pPlayer->Unk7F07EA70();
-    if (iPlayerState != 0) {
+    if (pPlayer->Unk7F084688() != 0 || pPlayer->Unk7F07EA70()) {
         Unk7F0BBC78();
         return;
     }
 
-    if (m_vUnk1C.MagnitudeSq() >= lbl_801984F0) {
+    if (!(m_vUnk1C.MagnitudeSq() < lbl_801984F0)) {
         TFLOAT fScale = 40.0f;
-        if (m_iUnk30 != 0) {
-            TFLOAT fFactor = 1.0f / (TFLOAT)m_iUnk30;
-            m_vUnk1C.x *= fFactor;
-            m_vUnk1C.y *= fFactor;
-        }
+        if (m_iUnk30 != 0)
+            m_vUnk1C.Multiply(1.0f / (TFLOAT)m_iUnk30);
 
         TINT iState = pPlayer->Unk7F084624();
         if (iState == 0x10)
             fScale = 10.0f;
         if (iState != 0xB && iState != 0x81) {
-            TVector2 oMove(m_vUnk1C.x * fScale, m_vUnk1C.y * fScale);
-            ((AMotorComponent *)m_pUnk18)->Unk7F0BB14C(oMove, a_fDeltaTime);
+            ((AMotorComponent *)m_pUnk18)->Unk7F0BB14C(m_vUnk1C * fScale, a_fDeltaTime);
         }
 
-        switch (iState) {
-        case 0x17:
-            if (pPlayer->m_pAnimD0->Unk7F020E64(lbl_801970D8) != 0)
-                break;
-        case 2:
-        case 0:
-        case 1:
-        case 0xF:
+        if (iState == 2 || iState == 0 || iState == 1 || iState == 0xF ||
+            (iState == 0x17 && ((APlayerEntity *)m_pUnk0C)->m_pAnimD0->Unk7F020E64(lbl_801970D8) == 0)) {
+            TFLOAT fLimit = (pPlayer->m_fUnk158 * pPlayer->m_fUnk160 + pPlayer->m_fUnk158) /
+                            (pPlayer->m_fUnk15C * pPlayer->m_fUnk160 + pPlayer->m_fUnk15C);
             if (((AMotorComponent *)m_pUnk18)->Unk36() == 0) {
-                TFLOAT fLimit = (pPlayer->m_fUnk158 * pPlayer->m_fUnk160 + pPlayer->m_fUnk158) /
-                                (pPlayer->m_fUnk15C * pPlayer->m_fUnk160 + pPlayer->m_fUnk15C);
-                TBOOL bFast = TFALSE;
                 if (!(m_vUnk1C.Magnitude() <= fLimit))
-                    bFast = TTRUE;
-                pPlayer->Unk7F084810(bFast, -1.0f);
+                    pPlayer->Unk7F084810(1, -1.0f);
+                else
+                    pPlayer->Unk7F084810(0, -1.0f);
             }
-            break;
         }
-    } else if (pPlayer->Unk7F084624() <= 1) {
-        pPlayer->Unk7F084810(2, -1.0f);
+    } else {
+        TINT iState = pPlayer->Unk7F084624();
+        if (iState == 0 || iState == 1)
+            pPlayer->Unk7F084810(2, -1.0f);
     }
 
     if (m_iUnk24 != 0) {
@@ -133,15 +123,15 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         pPlayer->Unk7F0A3D8C(0);
     if (m_iUnk2C != 0) {
         pPlayer->Unk7F0A3D8C(1);
-        m_iUnk28 = 0;
         m_iUnk2C = 0;
+        m_iUnk28 = 0;
     }
     if (m_iUnk34 != 0) {
-        pPlayer->Unk7F0A2D5C();
+        pPlayer->Unk7F0A2D5C(0);
         m_iUnk34 = 0;
     }
     if (m_iUnk38 != 0) {
-        pPlayer->Unk7F0A2D5C();
+        pPlayer->Unk7F0A2D5C(1);
         m_iUnk38 = 0;
     }
     if (m_iUnk54 != 0) {
@@ -149,11 +139,11 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         m_iUnk54 = 0;
     }
     if (m_iUnk58 != 0) {
-        pPlayer->Unk7F09B9C8(0);
+        pPlayer->Unk7F09C968(1);
         m_iUnk58 = 0;
     }
     if (m_iUnk5C != 0) {
-        pPlayer->Unk7F09C968(1);
+        pPlayer->Unk7F09B9C8(0);
         m_iUnk5C = 0;
     }
     if (m_iUnk60 != 0) {
@@ -164,14 +154,11 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         if (!(m_fUnk90 <= 0.0f)) {
             m_fUnk90 -= a_fDeltaTime;
         } else {
-            m_fUnk90 = 0.0f;
-            pPlayer->Unk7F0A3BDC(); // main declares slot 155 without a result
-            {
-                TUnk80195C40::ms_pSingleton->Unk7F19519C(iPlayer);
-                APlayerEntity *pOther = TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer);
-                if (pOther != TNULL) {
-                    pOther->Unk7F0803DC(TUnk80195C40::ms_pSingleton->Unk7F194FCC(iPlayer));
-                }
+            m_fUnk90 = 0.3f;
+            if (pPlayer->Unk7F0A3BDC()) {
+                TUnk80195C40::ms_pSingleton->Unk7F19519C(pPlayer->m_pUnk318);
+                TUnk80195D14::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
+                    ->Unk7F0803DC(TUnk80195C40::ms_pSingleton->Unk7F194FCC(pPlayer->m_pUnk318));
             }
         }
     }
@@ -179,14 +166,11 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         if (!(m_fUnk94 <= 0.0f)) {
             m_fUnk94 -= a_fDeltaTime;
         } else {
-            m_fUnk94 = 0.0f;
-            pPlayer->Unk7F0A3BDC(); // main declares slot 155 without a result
-            {
-                TUnk80195C40::ms_pSingleton->Unk7F195204(iPlayer);
-                APlayerEntity *pOther = TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer);
-                if (pOther != TNULL) {
-                    pOther->Unk7F0803DC(TUnk80195C40::ms_pSingleton->Unk7F194FCC(iPlayer));
-                }
+            m_fUnk94 = 0.3f;
+            if (pPlayer->Unk7F0A3BDC()) {
+                TUnk80195C40::ms_pSingleton->Unk7F195204(pPlayer->m_pUnk318);
+                TUnk80195D14::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
+                    ->Unk7F0803DC(TUnk80195C40::ms_pSingleton->Unk7F194FCC(pPlayer->m_pUnk318));
             }
         }
     }
@@ -211,6 +195,7 @@ TVector2 &Unk7F0BBCA8(TVector2 &a_rOut, TInputInterface::InputEvent *a_pEvent, T
     oAxes.y = -a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 1);
     return a_rOut = oAxes;
 }
+
 
 TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent)
 {
