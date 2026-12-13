@@ -77,9 +77,9 @@ void TUnk7F0A8010::Unk7F0A81DC()
     TVector4 vLook = *pLook;
     TFLOAT fReach = TMath::Max(vLook.x, vLook.z);
     if (!(fReach <= 0.15f))
-        vForward.Multiply(fReach + lbl_80195A40);
+        vForward.Multiply(vForward, fReach + lbl_80195A40);
     else
-        vForward.Multiply(lbl_80195A40);
+        vForward.Multiply(vForward, lbl_80195A40);
     if (Unk7F0A7104() <= 1)
         vForward.RotateY(lbl_801984C8);
     else

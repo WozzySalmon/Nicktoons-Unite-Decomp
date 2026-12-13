@@ -2096,3 +2096,4 @@ fn_7F1D9754	game/Unk7F1D9754	7F1D9754	claude	2026-12-12	matched	constructor loop
 fn_7F2B6150	toshi/TViewport_GC	7F2B6150	claude	2026-12-12	nochange	13 off: the original loads the 0.0f before the colour bytes; colour after the first stores, fZero/fZ locals, SDK GXPosition3f32/GXColor1u32 inlines: 13 or worse
 fn_7F07DD00	game/ANTCharEntity	7F07DD00	claude	2026-12-12	matched	vFacing copy-initialised from vJump, then Negate3(vFacing) (the one-argument form)
 fn_7F05C418	game/AModelInstance	7F05C418	claude	2026-12-12	matched	vDown.Negate3(vDown) (trysub sweep after ANTCharEntity's fn_7F07DD00)
+fn_7F0A81DC	game/Unk7F0A8010	7F0A81DC	claude	2026-12-12	closer	two-argument Multiply(v, s): 2 -> 0 instruction gap, 193 -> 176 differ (sweep)
