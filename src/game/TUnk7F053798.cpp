@@ -174,6 +174,9 @@ void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
 void TUnk7F053798::Unk7F053CF8(TUnk7F05ABDC *a_pModel)
 {
     TUnk7F05ABDC::RefVector::Iterator itEnd = a_pModel->m_oRefs.End();
+    // The original has an unused 16-byte slot here (0x10) that no
+    // instruction touches.
+    TVector4 vUnused;
     for (TUnk7F05ABDC::RefVector::Iterator it = a_pModel->m_oRefs.Begin(); it != itEnd; ++it) {
         AModelInstance *pInstance = it.Value();
         if (pInstance->m_uiUnk14 & 1) {
