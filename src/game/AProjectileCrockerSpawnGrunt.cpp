@@ -77,7 +77,11 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
         TUnk7F063540Hits oHits;
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             m_vUnk10, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
-        if (pHit) {
+        // No hit: the shared Unk06() call follows the hit case, and the
+        // no-hit case is placed after it.
+        if (!pHit)
+            goto noHit;
+        {
             TINT iMode = 1;
             if (m_pUnk40 && m_pUnk40->m_iUnk410 == 0)
                 iMode = 2;
@@ -88,14 +92,15 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
             TVector4 vHitPoint = m_vUnk10 + vDirection * fDistance;
             TVector4 vNormal = vDirection;
             vNormal.Negate3();
-        } else {
-            m_pUnk90->Unk7F05BEC0(m_vUnk10);
-            m_pUnk94->Unk7F05BEC0(m_vUnk10);
-            m_vUnk10 = vPredict;
-            return;
         }
     }
     Unk06();
+    return;
+
+noHit:
+    m_pUnk90->Unk7F05BEC0(m_vUnk10);
+    m_pUnk94->Unk7F05BEC0(m_vUnk10);
+    m_vUnk10 = vPredict;
 }
 
 void AProjectileCrockerSpawnGrunt::Unk04()
