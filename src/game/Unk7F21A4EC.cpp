@@ -1,28 +1,37 @@
 // Unit 0x7F21A4EC-0x7F21B410: the glow picture.
 #include <new>
-#include "toshi/TTextureFactory.h"
-#include "game/TUnk7F20EFA4.h"
-#include "game/TUnk7F2AECAC.h"
-#include "toshi/TMemory.h"
+#include "toshi/TRenderName.h"
 #include "toshi/Helpers.h"
-#include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
-#include "game/ALetterBoxHudElement.h"
-#include "game/TUnk7F21B410.h"
-#include "game/TUnk7F21863C.h"
-#include "game/TUnk7F219FDC.h"
-#include "game/ASoundManager.h"
-#include "game/AInputMapManager.h"
-#include "game/TUnk801956C0.h"
-#include "toshi/TStringManager.h"
-#include "toshi/TString8.h"
-#include "game/AParticle.h"
-#include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F218C84.h"
 
 // ---- TUnk7F21A4EC: the glowing picture with eight icons ----
 
 void Unk7F209E5C(TUnkGUIElement *a_pElement, TFLOAT a_fAlpha) __asm__("SetAlpha__14TUnkGUIElementf");
+
+// Functions the original linker dropped left these here: a frame of
+// "metalbar" and "metalcorner" pieces, the edge and corner cells of a 3x3
+// grid, and their constants.
+static TSTRIPPED void TUnk7F21A4EC_StrippedNames(const TCHAR **a_ppName)
+{
+    a_ppName[0] = "metalbar";
+    a_ppName[1] = "metalcorner";
+}
+
+static TSTRIPPED TFLOAT TUnk7F21A4EC_StrippedCells(TINT a_iCell, TINT *a_pCells, TFLOAT a_fValue)
+{
+    static const TINT s_aUnk[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
+    static const TINT s_aEdges[4] = { 1, 7, 3, 5 };
+    static const TINT s_aCorners[4] = { 0, 2, 6, 8 };
+    a_pCells[0] = s_aUnk[a_iCell];
+    a_pCells[1] = s_aEdges[a_iCell];
+    a_pCells[2] = s_aCorners[a_iCell];
+    return a_fValue - 2.0f;
+}
+
+static TSTRIPPED TFLOAT TUnk7F21A4EC_StrippedConstants(TFLOAT a_fValue)
+{
+    return (a_fValue - 2.0f) * 5.0f;
+}
 
 TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
                            const TCHAR **a_ppNames)
@@ -115,9 +124,9 @@ void TUnk7F21A4EC::Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     TFLOAT fHeight = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
     TFLOAT fWidthB = (TFLOAT)(pEntryB->m_iUnk10 - pEntryB->m_iUnk08);
     TFLOAT fWidthC = (TFLOAT)(pEntryC->m_iUnk10 - pEntryC->m_iUnk08);
-    TFLOAT fPos = a_fPos * 0.5f;
     TFLOAT fY0 = 0.0f;
     TFLOAT fY1 = 0.0f;
+    TFLOAT fPos = a_fPos * 0.5f;
     if (a_iUnk != 0)
         fPos -= m_fUnkA8 * 10.0f;
     if (a_iFlip != 0)
@@ -156,9 +165,9 @@ void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     TUnk7F2AECAC *pEntryB = m_apEntry[a_iIconB];
     TUnk7F2AECAC *pEntryC = m_apEntry[a_iIconC];
     TFLOAT fHeight = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
-    TFLOAT fPos = a_fPos * 0.5f;
     TFLOAT fX0 = 0.0f;
     TFLOAT fX1 = 0.0f;
+    TFLOAT fPos = a_fPos * 0.5f;
     if (a_iFlip != 0)
         fX0 = fHeight;
     else
