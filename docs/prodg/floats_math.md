@@ -291,3 +291,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   product, here `0.1f * 0.1f`. Check the original's bytes when a `$$` sits on
   a float load.
 
+
+## Float to unsigned conversion adds a 2^31 constant
+
+- **`(TUINT32)fValue` makes GCC compare against 2^31 first:** it loads the
+  double `0x41E0000000000000` from `.rodata` and branches to subtract it
+  before `fctiwz` (an extra pool word pair and about ten instructions per
+  conversion). `(TUINT32)(TINT)fValue` converts with `fctiwz` alone. The
+  particle emitters' colour lerps (AParticleEmitterMesh/Quad/Sprite) had
+  the unsigned form; with the `(TINT)` cast the extra pool double went away,
+  the units' `.rodata` lined up and their static initialisers became
+  counted. A stray `41e00000 00000000` in `tools/poolmap.py` output points
+  here.

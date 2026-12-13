@@ -138,10 +138,10 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
         TUINT8 uiToC = (TUINT8)(uiTo >> 8);
         TUINT8 uiToD = (TUINT8)uiTo;
         TFLOAT fT = pRandom->GetFloat();
-        pParticle->m_uiColour = (TUINT32)((TINT)(uiToA - uiFromA) * fT + uiFromA) << 24 |
-                                (TUINT32)((TINT)(uiToB - uiFromB) * fT + uiFromB) << 16 |
-                                (TUINT32)((TINT)(uiToC - uiFromC) * fT + uiFromC) << 8 |
-                                (TUINT32)((TINT)(uiToD - uiFromD) * fT + uiFromD);
+        pParticle->m_uiColour = (TUINT32)(TINT)((TINT)(uiToA - uiFromA) * fT + uiFromA) << 24 |
+                                (TUINT32)(TINT)((TINT)(uiToB - uiFromB) * fT + uiFromB) << 16 |
+                                (TUINT32)(TINT)((TINT)(uiToC - uiFromC) * fT + uiFromC) << 8 |
+                                (TUINT32)(TINT)((TINT)(uiToD - uiFromD) * fT + uiFromD);
     }
 
     if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == 1)

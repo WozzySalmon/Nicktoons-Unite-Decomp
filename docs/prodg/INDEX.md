@@ -425,6 +425,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `floats_math.md:270` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
 - `floats_math.md:280` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
 - `floats_math.md:289` (L2560-L2563) — A float constant one unit off in the last place
+- `floats_math.md:297` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
 
 ### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
 
