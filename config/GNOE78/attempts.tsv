@@ -2067,3 +2067,6 @@ Unk7F18C154__17AWeaponAirBlaster	game/AWeaponAirBlaster	7F18C154	claude	2026-12-
 Unk7F18BA1C__17AWeaponAirBlaster	game/AWeaponAirBlaster	7F18C360	claude	2026-12-12	matched	counted after the unit's .rodata pool fix
 __14AModelInstanceP12TUnk7F05ABDCP12TUnk7F2A7624i	game/AModelInstance	7F05B9F8	claude	2026-12-12	matched	pool: stripped (1.0,0.0) stand-in before the constructor; SetUnk20(float) is a free inline SetModelUnk20 (no copy/1.0f in this unit)
 GetTextWidth__9T2GUIFontPCUsf	game/T2GUIFont	7F2AD250	claude	2026-12-12	matched	pool: stripped 0.0f stand-in between GetLinesMargin and GetTextWidth
+Unk7F082B5C__14AHardDeathZonef	game/AHardDeathZone	7F15FED8	claude	2026-12-12	nochange	pool order only: original has 0.0 (case 1 compare) before 255.0 (first used in case 2); switch with either case order changes the code
+__static_initialization_and_destruction_0	game/AEntityHash	7F075FCC	claude	2026-12-12	nochange	pool: original emits AEntityHashCallback's vtable (0,__pure_virtual) after TUnk7F076068's; no form tried emits it (in-class TSTRIPPED ctor, stripped helper constructing the callback)
+__static_initialization_and_destruction_0	game/Unk7F1E7DC8	7F1E89A0	claude	2026-12-12	matched	pool: stripped -1.0f stand-in at the end; now counted

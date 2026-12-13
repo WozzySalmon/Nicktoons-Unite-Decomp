@@ -177,3 +177,10 @@ void Unk7F1E8978(TFLOAT a_fDeltaTime)
 {
     s_oUnk7F1E8978.Unk7F1F6ED4(a_fDeltaTime);
 }
+
+// The original's last function constant, -1.0f, is read by no code: a
+// constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
+static TSTRIPPED TFLOAT Unk7F1E7DC8_StrippedConstant()
+{
+    return -1.0f;
+}
