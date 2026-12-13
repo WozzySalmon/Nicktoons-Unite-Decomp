@@ -224,16 +224,16 @@ TUnk80195960::TUnk80195960(TUnk7F06BDA4World *a_pWorld)
         const TString8 *pString = oName.m_pPtr ? &oName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
         m_pAnimD0 = pTable->Unk7F021524(pString->m_pBuffer, (TINT)this, 0);
         if (m_pAnimD0 != TNULL) {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
             m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
         }
     } else {
         m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
     }
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         TVector3 vEuler(lbl_801984CC, 0.0f, 0.0f);
         oModel->m_pUnk04->SetEuler(vEuler);
     }

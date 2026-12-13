@@ -123,13 +123,13 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
 
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         TMatrix44 oMatrix = Unk7F083F24();
         oModel->Unk7F05BBDC(oMatrix);
     }
 
     if (m_iUnk194 >= 0) {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         TMatrix44 oMatrix;
         oModel->Unk7F05C25C(m_iUnk194, oMatrix);
         m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
@@ -137,7 +137,7 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_pUnk18C->m_vPosition = m_vTranslation;
     }
     if (m_iUnk198 >= 0) {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         TMatrix44 oMatrix;
         oModel->Unk7F05C25C(m_iUnk198, oMatrix);
         m_pUnk190->m_vPosition = oMatrix.GetTranslation();
@@ -288,25 +288,25 @@ void APropSeesaw::Unk7F084654()
     m_pUnk190->m_uiFlags |= 4;
 
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         TString8 strName("nodea", TNULL);
         m_iUnk194 = oModel->Unk7F05C16C(strName);
     }
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         TString8 strName("nodeb", TNULL);
         m_iUnk198 = oModel->Unk7F05C16C(strName);
     }
 
     if (m_iUnk194 >= 0 && m_iUnk198 >= 0) {
         {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
             TMatrix44 oMatrix;
             oModel->Unk7F05C25C(m_iUnk194, oMatrix);
             m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
         }
         {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
             TMatrix44 oMatrix;
             oModel->Unk7F05C25C(m_iUnk198, oMatrix);
             m_pUnk190->m_vPosition = oMatrix.GetTranslation();

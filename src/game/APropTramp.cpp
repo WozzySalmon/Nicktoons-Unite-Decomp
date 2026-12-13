@@ -80,7 +80,7 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
 
-    TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+    TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
     TMatrix44 m = Unk7F083F24();
     oModel->Unk7F05BBDC(m);
     TFLOAT f = -13.0f - m.m_f44;
