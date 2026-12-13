@@ -304,75 +304,76 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:122` (L605-L611) — Range tests that keep their constants are a `switch`.
 - `loops_branches_sched.md:131` (L615-L617) — Loops
 - `loops_branches_sched.md:136` (L756-L771) — Loop-invariant motion is a size test; `tools/loopdump.sh` shows it.
-- `loops_branches_sched.md:154` (L772-L792) — **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`
-- `loops_branches_sched.md:179` (L933-L936) — State range tests
-- `loops_branches_sched.md:185` (L983-L986) — Tails that share a store
-- `loops_branches_sched.md:191` (L1000-L1000) — A pointer loop that ends with a signed `cmpw ptr, end` was written as a counted loop
-- `loops_branches_sched.md:194` (L1003-L1003) — Indexed loops over two parallel arrays
-- `loops_branches_sched.md:199` (L1031-L1031) — `if (f(x) == -2) { while (f(x) == -2) ... }`
-- `loops_branches_sched.md:202` (L1046-L1046) — `x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop
-- `loops_branches_sched.md:207` (L1049-L1049) — A `switch` over an enum with a case that does nothing keeps its compare tree: `case ElementType_Unde
-- `loops_branches_sched.md:210` (L1050-L1050) — `if (p) { ...; return x; } Error(...); return y;` puts the error block first in the output (the bran
-- `loops_branches_sched.md:213` (L1053-L1053) — The list scheduler emits equally ready stores in a rotated order: the last two stores of a construct
-- `loops_branches_sched.md:218` (L1081-L1081) — A switch tree with the original's `cmpwi 4; beq; blt` shape (the case below 4 reached without its ow
-- `loops_branches_sched.md:221` (L1082-L1082) — The character cost table only applies to integer switch indexes.
-- `loops_branches_sched.md:224` (L1087-L1088) — `if (a) {A} else {B}` puts B first in the object when the test is written the other way round; when
-- `loops_branches_sched.md:229` (L1090-L1090) — A loop `for (i = 0; i < 4; i++) v[i].Rotate(a)` is strength-reduced to a pointer that is compared wi
-- `loops_branches_sched.md:232` (L1095-L1095) — Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or i
-- `loops_branches_sched.md:237` (L1099-L1099) — `switch (a_uiMode)` with a `TUINT` selector and a `case 0` makes the tree `cmpwi 1; beq; cmplwi 1; b
-- `loops_branches_sched.md:240` (L1101-L1101) — `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` wi
-- `loops_branches_sched.md:245` (L1203-L1205) — `switch (x) { case 4: case 5: case 6: ...; case 7: case 8: case 9: ... }`
-- `loops_branches_sched.md:252` (L1252-L1262) — Write a counted loop over a member array as `for (i = 0; i < n; i++) a[i].F();`
-- `loops_branches_sched.md:265` (L1297-L1302) — A search loop whose found block sits inside the loop
-- `loops_branches_sched.md:273` (L1319-L1324) — A merged duplicate tail keeps its argument move.
-- `loops_branches_sched.md:281` (L1333-L1335) — `if (p) return p->F(); return 0;`
-- `loops_branches_sched.md:286` (L1350-L1353) — Loop exits
-- `loops_branches_sched.md:293` (L1359-L1360) — `if (a) X; else if (b) X;`
-- `loops_branches_sched.md:297` (L1365-L1367) — A zero test before a `switch`
-- `loops_branches_sched.md:302` (L1371-L1378) — Which copy cross-jumping keeps
-- `loops_branches_sched.md:312` (L1379-L1381) — Switch case order sets the block layout
-- `loops_branches_sched.md:317` (L1401-L1404) — **Loops over a component list that keep the iterator and the end on the
-- `loops_branches_sched.md:323` (L1405-L1408) — Early `return TFALSE` that branches to a shared `li r3,0` at the end
-- `loops_branches_sched.md:329` (L1409-L1413) — Unresolved
-- `loops_branches_sched.md:338` (L1420-L1423) — A reference to a member vector
-- `loops_branches_sched.md:344` (L1433-L1434) — `for (...) { if (!x) { ...; break; } }`
-- `loops_branches_sched.md:350` (L1704-L1708) — Float tests and their branches
-- `loops_branches_sched.md:359` (L1820-L1825) — Float loop tests
-- `loops_branches_sched.md:367` (L1851-L1851) — An empty case can leave no compare and still shape the tree
-- `loops_branches_sched.md:370` (L1852-L1852) — A case with its own copy of another case's body is its own tree node
-- `loops_branches_sched.md:373` (L1859-L1865) — Loop bound in a local (`blt N` vs `ble N-1`)
-- `loops_branches_sched.md:382` (L1875-L1884) — A loop entered with `b` to a test at its bottom
-- `loops_branches_sched.md:394` (L1896-L1902) — **A reference local in a loop keeps a separate pointer induction
-- `loops_branches_sched.md:405` (L2075-L2075) — Float tests in an `||` of `&&`s
-- `loops_branches_sched.md:408` (L2083-L2085) — Empty `case` labels in a switch
-- `loops_branches_sched.md:413` (L2115-L2117) — Reading a singleton per branch
-- `loops_branches_sched.md:418` (L2124-L2127) — Block order of a two-value tail
-- `loops_branches_sched.md:425` (L2148-L2153) — Duplicated tails merge only with one variable
-- `loops_branches_sched.md:433` (L2154-L2160) — A search loop with an early exit: inline with `return`, not `break`.
-- `loops_branches_sched.md:442` (L2161-L2165) — A counted fill loop written forwards comes out backwards.
-- `loops_branches_sched.md:451` (L2370-L2373) — **A `for` loop with its own counter is turned into `mtctr`/`bdnz`; a
-- `loops_branches_sched.md:457` (L2410-L2416) — A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`
-- `loops_branches_sched.md:466` (L2424-L2430) — A switch whose compare tree starts at the larger value
-- `loops_branches_sched.md:475` (L2435-L2442) — A switch branch that lands inside another case's code
-- `loops_branches_sched.md:486` (L2478-L2480) — Separate cases with identical bodies
-- `loops_branches_sched.md:493` (L2515-L2518) — Range tests
-- `loops_branches_sched.md:501` (L2536-L2541) — Where a shared tail lands
-- `loops_branches_sched.md:511` (L2571-L2573) — Explicit cases that do nothing
-- `loops_branches_sched.md:516` (L2581-L2584) — Declaring a vector before the loop
-- `loops_branches_sched.md:522` (L2585-L2591) — A reference to a member taken inside the loop body copies its base.
-- `loops_branches_sched.md:531` (L2598-L2600) — Two blocks the original repeats are written out twice
-- `loops_branches_sched.md:538` (L2737-L2746) — Neighbouring case labels become a range test
-- `loops_branches_sched.md:549` (L2747-L2752) — Bit toggle shape
-- `loops_branches_sched.md:557` (L2753-L2757) — Vtable order follows class definition order (reversed)
-- `loops_branches_sched.md:564` (L2758-L2767) — **Two constant stores in an if/else become "load one, maybe the other,
-- `loops_branches_sched.md:575` — A ternary store vs an if/else of stores: the if/else lets the next statement's global load move above `mr r3,this`
-- `loops_branches_sched.md:576` (L2768-L2773) — **A constant's place in the pool follows where its value is first
-- `loops_branches_sched.md:584` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
-- `loops_branches_sched.md:592` — A loop's `if (c) { ...; break; }` block moved to the end of the function needs a barrier there (`return;`)
-- `loops_branches_sched.md:613` — Reading a loop's induction registers: pointer compare with no entry test = index loop; increment order follows explicit `p++, i++`; sums through two references; a reversed `for` puts its counter `li` after hoisted constants; a constant hoisted only in loop pass 2 means the loop was smaller
-- `loops_branches_sched.md:651` — A local struct declared inside a loop keeps its address in a saved register; declared before it, each call recomputes `addi rN,r1,off`
-- `loops_branches_sched.md:656` — Replace hand-made byte offsets with plain indexing in loops
-- `loops_branches_sched.md:663` — A compiled-out assert can leave its null test behind (`cmpwi cr4` before a call)
+- `loops_branches_sched.md:152` — Each invariant moved lowers `loop.c`'s threshold by 3: of two equal constants, the first in insn order is moved.
+- `loops_branches_sched.md:163` (L772-L792) — **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`
+- `loops_branches_sched.md:188` (L933-L936) — State range tests
+- `loops_branches_sched.md:194` (L983-L986) — Tails that share a store
+- `loops_branches_sched.md:200` (L1000-L1000) — A pointer loop that ends with a signed `cmpw ptr, end` was written as a counted loop
+- `loops_branches_sched.md:203` (L1003-L1003) — Indexed loops over two parallel arrays
+- `loops_branches_sched.md:208` (L1031-L1031) — `if (f(x) == -2) { while (f(x) == -2) ... }`
+- `loops_branches_sched.md:211` (L1046-L1046) — `x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop
+- `loops_branches_sched.md:216` (L1049-L1049) — A `switch` over an enum with a case that does nothing keeps its compare tree: `case ElementType_Unde
+- `loops_branches_sched.md:219` (L1050-L1050) — `if (p) { ...; return x; } Error(...); return y;` puts the error block first in the output (the bran
+- `loops_branches_sched.md:222` (L1053-L1053) — The list scheduler emits equally ready stores in a rotated order: the last two stores of a construct
+- `loops_branches_sched.md:227` (L1081-L1081) — A switch tree with the original's `cmpwi 4; beq; blt` shape (the case below 4 reached without its ow
+- `loops_branches_sched.md:230` (L1082-L1082) — The character cost table only applies to integer switch indexes.
+- `loops_branches_sched.md:233` (L1087-L1088) — `if (a) {A} else {B}` puts B first in the object when the test is written the other way round; when
+- `loops_branches_sched.md:238` (L1090-L1090) — A loop `for (i = 0; i < 4; i++) v[i].Rotate(a)` is strength-reduced to a pointer that is compared wi
+- `loops_branches_sched.md:241` (L1095-L1095) — Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or i
+- `loops_branches_sched.md:246` (L1099-L1099) — `switch (a_uiMode)` with a `TUINT` selector and a `case 0` makes the tree `cmpwi 1; beq; cmplwi 1; b
+- `loops_branches_sched.md:249` (L1101-L1101) — `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` wi
+- `loops_branches_sched.md:254` (L1203-L1205) — `switch (x) { case 4: case 5: case 6: ...; case 7: case 8: case 9: ... }`
+- `loops_branches_sched.md:261` (L1252-L1262) — Write a counted loop over a member array as `for (i = 0; i < n; i++) a[i].F();`
+- `loops_branches_sched.md:274` (L1297-L1302) — A search loop whose found block sits inside the loop
+- `loops_branches_sched.md:282` (L1319-L1324) — A merged duplicate tail keeps its argument move.
+- `loops_branches_sched.md:290` (L1333-L1335) — `if (p) return p->F(); return 0;`
+- `loops_branches_sched.md:295` (L1350-L1353) — Loop exits
+- `loops_branches_sched.md:302` (L1359-L1360) — `if (a) X; else if (b) X;`
+- `loops_branches_sched.md:306` (L1365-L1367) — A zero test before a `switch`
+- `loops_branches_sched.md:311` (L1371-L1378) — Which copy cross-jumping keeps
+- `loops_branches_sched.md:321` (L1379-L1381) — Switch case order sets the block layout
+- `loops_branches_sched.md:326` (L1401-L1404) — **Loops over a component list that keep the iterator and the end on the
+- `loops_branches_sched.md:332` (L1405-L1408) — Early `return TFALSE` that branches to a shared `li r3,0` at the end
+- `loops_branches_sched.md:338` (L1409-L1413) — Unresolved
+- `loops_branches_sched.md:347` (L1420-L1423) — A reference to a member vector
+- `loops_branches_sched.md:353` (L1433-L1434) — `for (...) { if (!x) { ...; break; } }`
+- `loops_branches_sched.md:359` (L1704-L1708) — Float tests and their branches
+- `loops_branches_sched.md:368` (L1820-L1825) — Float loop tests
+- `loops_branches_sched.md:376` (L1851-L1851) — An empty case can leave no compare and still shape the tree
+- `loops_branches_sched.md:379` (L1852-L1852) — A case with its own copy of another case's body is its own tree node
+- `loops_branches_sched.md:382` (L1859-L1865) — Loop bound in a local (`blt N` vs `ble N-1`)
+- `loops_branches_sched.md:391` (L1875-L1884) — A loop entered with `b` to a test at its bottom
+- `loops_branches_sched.md:403` (L1896-L1902) — **A reference local in a loop keeps a separate pointer induction
+- `loops_branches_sched.md:414` (L2075-L2075) — Float tests in an `||` of `&&`s
+- `loops_branches_sched.md:417` (L2083-L2085) — Empty `case` labels in a switch
+- `loops_branches_sched.md:422` (L2115-L2117) — Reading a singleton per branch
+- `loops_branches_sched.md:427` (L2124-L2127) — Block order of a two-value tail
+- `loops_branches_sched.md:434` (L2148-L2153) — Duplicated tails merge only with one variable
+- `loops_branches_sched.md:442` (L2154-L2160) — A search loop with an early exit: inline with `return`, not `break`.
+- `loops_branches_sched.md:451` (L2161-L2165) — A counted fill loop written forwards comes out backwards.
+- `loops_branches_sched.md:460` (L2370-L2373) — **A `for` loop with its own counter is turned into `mtctr`/`bdnz`; a
+- `loops_branches_sched.md:466` (L2410-L2416) — A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`
+- `loops_branches_sched.md:475` (L2424-L2430) — A switch whose compare tree starts at the larger value
+- `loops_branches_sched.md:484` (L2435-L2442) — A switch branch that lands inside another case's code
+- `loops_branches_sched.md:495` (L2478-L2480) — Separate cases with identical bodies
+- `loops_branches_sched.md:502` (L2515-L2518) — Range tests
+- `loops_branches_sched.md:510` (L2536-L2541) — Where a shared tail lands
+- `loops_branches_sched.md:520` (L2571-L2573) — Explicit cases that do nothing
+- `loops_branches_sched.md:525` (L2581-L2584) — Declaring a vector before the loop
+- `loops_branches_sched.md:531` (L2585-L2591) — A reference to a member taken inside the loop body copies its base.
+- `loops_branches_sched.md:540` (L2598-L2600) — Two blocks the original repeats are written out twice
+- `loops_branches_sched.md:547` (L2737-L2746) — Neighbouring case labels become a range test
+- `loops_branches_sched.md:558` (L2747-L2752) — Bit toggle shape
+- `loops_branches_sched.md:566` (L2753-L2757) — Vtable order follows class definition order (reversed)
+- `loops_branches_sched.md:573` (L2758-L2767) — **Two constant stores in an if/else become "load one, maybe the other,
+- `loops_branches_sched.md:584` — A ternary store vs an if/else of stores: the if/else lets the next statement's global load move above `mr r3,this`
+- `loops_branches_sched.md:585` (L2768-L2773) — **A constant's place in the pool follows where its value is first
+- `loops_branches_sched.md:593` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
+- `loops_branches_sched.md:601` — A loop's `if (c) { ...; break; }` block moved to the end of the function needs a barrier there (`return;`)
+- `loops_branches_sched.md:622` — Reading a loop's induction registers: pointer compare with no entry test = index loop; increment order follows explicit `p++, i++`; sums through two references; a reversed `for` puts its counter `li` after hoisted constants; a constant hoisted only in loop pass 2 means the loop was smaller
+- `loops_branches_sched.md:660` — A local struct declared inside a loop keeps its address in a saved register; declared before it, each call recomputes `addi rN,r1,off`
+- `loops_branches_sched.md:665` — Replace hand-made byte offsets with plain indexing in loops
+- `loops_branches_sched.md:672` — A compiled-out assert can leave its null test behind (`cmpwi cr4` before a call)
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

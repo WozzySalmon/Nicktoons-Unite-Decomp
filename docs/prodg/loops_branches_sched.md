@@ -149,6 +149,15 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   original's loop is a few RTL insns bigger at that point; the
   OpenBarnyard/OpenJPOG body, repeated `Length()` calls and separate loop
   variables all still give 70.
+- **Each invariant moved lowers the threshold for the next one.** `loop.c`'s
+  `move_movables` subtracts 3 from `threshold` after every move ("the more
+  regs we move, the less we like moving them") and walks the invariants in
+  insn order. So of two constants with the same savings and lifetime, the
+  one whose load comes first in the loop body is moved out of an outer loop
+  and the other is left in the inner preheader. `APropInteractable`'s
+  `fn_7F1670AC` moves `1.5f` (first in the body) out of both loops where the
+  original moves `GetFloat`'s scale; writing the scale first in `GetFloat`
+  or `1.5f * x` doesn't change the RTL order (`fold` puts constants second).
 
 <!-- archive: L772-L792 -->
 - **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`
