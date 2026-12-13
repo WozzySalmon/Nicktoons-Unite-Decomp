@@ -221,8 +221,7 @@ TUnk80195960::TUnk80195960(TUnk7F06BDA4World *a_pWorld)
     TUnk80195678 *pTable = TUnk80195678::ms_pSingleton;
     void *pFound = pTable->Unk7F021938(&oName);
     if (pFound == TNULL) {
-        const TString8 *pString = oName.m_pPtr ? &oName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
-        m_pAnimD0 = pTable->Unk7F021524(pString->m_pBuffer, (TINT)this, 0);
+        m_pAnimD0 = pTable->Unk7F021524(oName.GetString8().m_pBuffer, (TINT)this, 0);
         if (m_pAnimD0 != TNULL) {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
             m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
@@ -234,44 +233,38 @@ TUnk80195960::TUnk80195960(TUnk7F06BDA4World *a_pWorld)
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        TVector3 vEuler(lbl_801984CC, 0.0f, 0.0f);
-        oModel->m_pUnk04->SetEuler(vEuler);
+        oModel->m_pUnk04->SetEuler(TVector3(lbl_801984CC, 0.0f, 0.0f));
     }
     m_oListener1C0.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F07186C, 0);
-    for (TINT i = 20; i != 0; i--) {
+    for (TINT i = 0; i < 20; i++) {
         TUnk7F06FAC0Node *pNode = new TUnk7F06FAC0Node();
         m_oUnk3DC.PushBack(pNode);
     }
     {
-        TRef<AModelInstance> oModel;
-        oModel = m_pAnimD0->GetModelInstance();
-        TString8 oBone("ss_cam", TNULL);
-        m_iUnk174 = oModel->Unk7F05C1C0(oBone);
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        m_iUnk174 = oModel->Unk7F05C1C0(TString8("ss_cam", TNULL));
     }
 
-    if (pTable->Unk7F021938(&s_strUnk80126A80.m_oString) == TNULL) {
+    pFound = pTable->Unk7F021938(&s_strUnk80126A80.m_oString);
+    if (pFound == TNULL) {
         const TString8 *pString = s_strUnk80126A80.m_oString.m_pPtr ? &s_strUnk80126A80.m_oString.m_pPtr->m_oString : &TPString8::ms_sEmpty;
         m_pUnk51C = pTable->Unk7F021524((const TCHAR *)*pString, (TINT)this, 0);
     } else {
-        m_pUnk51C = pTable->Unk7F02149C(this, TNULL, 0);
+        m_pUnk51C = pTable->Unk7F02149C(pFound, (TINT)this, 0);
     }
     {
-        TRef<AModelInstance> oModel;
-        oModel = m_pUnk51C->GetModelInstance();
-        TString8 oBone("ss_cam", TNULL);
-        m_iUnk518 = oModel->Unk7F05C1C0(oBone);
+        TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
+        m_iUnk518 = oModel->Unk7F05C1C0(TString8("ss_cam", TNULL));
     }
     m_pUnk51C->Unk7F021188(0);
     TMatrix44 oMatrix;
     {
-        TRef<AModelInstance> oModel;
-        oModel = m_pUnk51C->GetModelInstance();
+        TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
         oModel->Unk7F05BDBC(oMatrix);
     }
     oMatrix.Unk7F293218(-lbl_801984CC);
     {
-        TRef<AModelInstance> oModel;
-        oModel = m_pUnk51C->GetModelInstance();
+        TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
         oModel->Unk7F05BBDC(oMatrix);
     }
     m_pUnk520 = new TUnk7F022F6C(&lbl_80197624);
