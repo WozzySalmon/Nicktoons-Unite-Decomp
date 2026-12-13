@@ -14156,6 +14156,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     `0.0f` constant's `lis` in r15 for the whole loop and gives the three
     scaled frame times other float registers. The alpha and frame tests
     are `!(x <= c)`; the grey level is computed before the alpha test.
+    The frame: 8 unused bytes at 0x8 (the conversions use 0x10) plus r15;
+    an unused 8-byte local first in the function (`TVector2`) gives the
+    conversion slot (102 -> 88) but not the hoist (loopdump: the `lis` is
+    "not desirable" at 330 loop insns), so it is not written.
   - `Unk15` (the quads): the original keeps the colour offsets of corners
     1-3 as byte offsets on the stack and corner 0's as an index; the
     four-index form gives 347 instructions against 342, a single index
