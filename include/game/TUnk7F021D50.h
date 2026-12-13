@@ -30,7 +30,7 @@ public:
     TUnk7F021D50();
     ~TUnk7F021D50();
 
-    void Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName);
+    TBOOL Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName);
     TBOOL Unk7F022520(PProperties *a_pProperties);
     void Unk7F0227B8();
     TRef<ANamedAnimationSet> Unk7F022808();

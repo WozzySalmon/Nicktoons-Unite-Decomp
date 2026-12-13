@@ -865,7 +865,7 @@ config.libs = [
             Object(Matching, "game/ATriggerCounter.cpp"),
             Object(Matching, "game/APropValve.cpp"),
             Object(Matching, "game/Unk7F02132C.cpp"),
-            Object(NonMatching, "game/Unk7F021D50.cpp"),
+            Object(Matching, "game/Unk7F021D50.cpp"),
             Object(Matching, "game/AAnimationBreakpoint.cpp"),
             Object(Matching, "game/Unk7F022DFC.cpp"),
             Object(Matching, "game/ANamedAnimation.cpp"),

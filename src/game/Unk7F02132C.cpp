@@ -56,8 +56,6 @@ extern TPString8 g_strNamedAnimationSet __asm__("lbl_80196D04");
 extern TPString8 g_strSound __asm__("lbl_80196D6C");
 extern TPString8 g_strType __asm__("lbl_80196DD8");
 extern TPString8 g_strTime __asm__("lbl_80196DCC");
-extern TPString8 *lbl_80195688 __asm__("lbl_80195688");
-extern TPString8 *lbl_8019568C __asm__("lbl_8019568C");
 
 TUnk7F02132C::TUnk7F02132C()
 {
@@ -85,8 +83,9 @@ TBOOL TUnk7F02132C::Init(const TCHAR *a_szFile)
     return TTRUE;
 }
 
-// The sound breakpoints' dump file (nothing left in the code reads it).
-const TCHAR *g_szUnk80195680 __asm__("lbl_80195680") = "CurrentSoundBPs.txt";
+// The sound breakpoints' dump file and a null after it (nothing left in the
+// code reads them).
+const TCHAR *g_aszUnk80195680[2] __asm__("lbl_80195680") = { "CurrentSoundBPs.txt", TNULL };
 
 // The original's .rodata has these strings next, from a debug dump of the
 // sound breakpoints that the linker stripped.
