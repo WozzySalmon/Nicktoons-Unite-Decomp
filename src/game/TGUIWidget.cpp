@@ -1102,22 +1102,23 @@ TBOOL TGUIWidget::DeserialiseChildren(const PProperties *a_pProperties)
     TDList<PProperty>::Iterator it = const_cast<PProperties *>(a_pProperties)->GetProperties().Begin();
 
     while (const PProperty *pProperty = a_pProperties->FindProperty(s_strWidget, it)) {
-        if (!pProperty->m_oValue.IsType(PPropertyValue::TYPE_PROPS)) {
+        const PPropertyValue *pValue = &pProperty->m_oValue;
+        if (!pValue->IsType(PPropertyValue::TYPE_PROPS)) {
             TString8 strError;
             TGUIManager::Error(strError.Format("TGUIWidget: Incorrect type of 'widget' property"));
             return TFALSE;
         }
 
-        PProperties *pChildProperties = pProperty->m_oValue.GetProperties();
+        PProperties *pChildProperties = pValue->GetProperties();
 
-        const PPropertyValue *pStyleName = pChildProperties->GetProperty(s_strStyle);
-        if (pStyleName) {
-            TGUIStyle *pStyle = pManager->FindStyleInstance(pStyleName->GetTPString8());
+        pValue = pChildProperties->GetProperty(s_strStyle);
+        if (pValue) {
+            TGUIStyle *pStyle = pManager->FindStyleInstance(pValue->GetTPString8());
 
             if (!pStyle) {
                 TString8 strError;
                 TGUIManager::Error(strError.Format("TGUIWidget: Unknown widget style '%s'",
-                                                   pStyleName->GetTPString8().GetString()));
+                                                   pValue->GetTPString8().GetString()));
                 return TFALSE;
             }
 

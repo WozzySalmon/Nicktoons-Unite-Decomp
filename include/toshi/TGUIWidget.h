@@ -160,7 +160,7 @@ public:
     virtual void Layout(TINT16 a_iMaxWidth, TINT16 a_iMaxHeight) = 0; // slot 36, pure in this game
     virtual TBOOL DeserialiseState(const PProperties *a_pProperties) __asm__("fn_7F272474");
     virtual TBOOL DeserialiseParameters(const PProperties *a_pProperties) __asm__("fn_7F2725B4");
-    virtual TBOOL DeserialiseChildren(const PProperties *a_pProperties) __asm__("fn_7F2728E0");
+    virtual TBOOL DeserialiseChildren(const PProperties *a_pProperties);
     virtual TBOOL SerialiseState(PProperties *a_pProperties) __asm__("fn_7F272D28");
     virtual TBOOL SerialiseParameters(PProperties *a_pProperties) __asm__("fn_7F272DEC");
     virtual TBOOL SerialiseChildren(PProperties *a_pProperties) __asm__("fn_7F272EE4");
