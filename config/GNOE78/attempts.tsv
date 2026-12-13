@@ -2177,3 +2177,4 @@ fn_7F062284	game/Unk7F05EF50	7F062284	claude	2026-12-12	matched	CreateDisplay ta
 fn_7F05F9DC	game/Unk7F05EF50	7F05F9DC	claude	2026-12-12	closer	frame and size now match (null iterator at 0xC, return !IsEmpty()); left: the null for m_pEntry is set in the loop test block in the original, before the loop here; tried 6 forms
 fn_7F05F45C	game/Unk7F05EF50	7F05F45C	claude	2026-12-12	nochange	original keeps &pNode->m_oJob in a register for both the busy-wait load and the job destructor; here the load folds to pNode+12; tried reference, inline member, == TFALSE
 fn_7F061F68	game/Unk7F05EF50	7F061F68	claude	2026-12-12	matched	TUINT8 alpha local assigned after the GX setup calls; V+1 before U+1
+fn_7F061178	game/Unk7F05EF50	7F061178	claude	2026-12-12	matched	plain indexing instead of offset/0x34 division, pArray set in both branches, m_pBlock stored before m_pData, texture index pre-incremented from -1

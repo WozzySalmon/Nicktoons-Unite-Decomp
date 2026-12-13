@@ -1315,14 +1315,10 @@ TBOOL TUnk7F060FA4::Unk7F061178(void *a_pTextures)
         TINT i = 0;
         TUnk7F060BF0 *pLoader = TUnk7F060BF0::ms_pSingleton;
         pArray = &m_oTextures;
-        if (pTextures->m_iNum > i) {
-            TINT iOffset = 0;
-            do {
-                if (pLoader->Unk7F060C84(pTextures->m_pItems[iOffset / 0x34].m_szName, TNULL, TNULL) == TNULL)
-                    iCount++;
-                i++;
-                iOffset += 0x34;
-            } while (i < pTextures->m_iNum);
+        for (; i < pTextures->m_iNum; i++) {
+            TUnk7F061178Description *pDesc = &pTextures->m_pItems[i];
+            if (pLoader->Unk7F060C84(pDesc->m_szName, TNULL, TNULL) == TNULL)
+                iCount++;
         }
     } else {
         iCount = pTextures->m_iNum;
@@ -1330,23 +1326,16 @@ TBOOL TUnk7F060FA4::Unk7F061178(void *a_pTextures)
     }
     TUnk7F060FA4Texture *pBlock = new TUnk7F060FA4Texture[iCount];
     m_pBlock = pBlock;
-    TINT j = 0;
     m_oTextures.m_pData = pBlock;
     pArray->m_iCount = iCount;
-    if (j < pTextures->m_iNum) {
-        TINT iOffset = 0;
-        TINT iElement = -0x14;
-        do {
-            TUnk7F061178Description *pDesc = &pTextures->m_pItems[iOffset / 0x34];
-            if (TUnk7F060BF0::ms_iUnk801958BC == 0 || TUnk7F060BF0::ms_pSingleton->Unk7F060C84(pDesc->m_szName, TNULL, TNULL) == TNULL) {
-                iElement += 0x14;
-                TUnk7F060FA4Texture *pTexture = reinterpret_cast<TUnk7F060FA4Texture *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iElement);
-                pTexture->m_oName = pDesc->m_szName;
-                pTexture->m_oUnk00.Unk7F060DD0(pDesc);
-            }
-            j++;
-            iOffset += 0x34;
-        } while (j < pTextures->m_iNum);
+    TINT iTexture = -1;
+    for (TINT j = 0; j < pTextures->m_iNum; j++) {
+        TUnk7F061178Description *pDesc = &pTextures->m_pItems[j];
+        if (TUnk7F060BF0::ms_iUnk801958BC == 0 || TUnk7F060BF0::ms_pSingleton->Unk7F060C84(pDesc->m_szName, TNULL, TNULL) == TNULL) {
+            TUnk7F060FA4Texture *pTexture = &m_oTextures.m_pData[++iTexture];
+            pTexture->m_oName = pDesc->m_szName;
+            pTexture->m_oUnk00.Unk7F060DD0(pDesc);
+        }
     }
     return TTRUE;
 }
