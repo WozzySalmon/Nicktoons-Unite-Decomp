@@ -2015,3 +2015,4 @@ fn_7F060420	game/Unk7F05EF50	7F060420	claude	2026-12-12	closer	30 differ, same s
 Define__14TFileLexerUTF8PCc	game/LexerT	7F2B893C	claude	2026-12-12	closer	compare operands swapped (sweep): (36, 283) -> (35, 282) (count gap, differ)
 fn_7F0B957C	game/Unk7F0B6614	7F0B957C	claude	2026-12-12	closer	Min/Max arguments swapped (sweep): (10, 140) -> (9, 135) (count gap, differ)
 Unk7F244548__15GCSaveLoadStatePCUsiiiiii	game/GCSaveLoadState	7F244548	claude	2026-12-12	matched	pool order 150,0,10 fixed: 0.0f passed through an inline helper (MenuWidth(fWidth - 150.0f, 0.0f), fixed width or the space left) is pooled during the constructor's arguments and folds away; unit linked Matching
+_._12TUnk7F1D9754	game/Unk7F1D9754	7F1D9DF4	claude	2026-12-12	matched	verifies once lbl_80195D48 is named _t10TSingleton1Z12TUnk7F1D9754.ms_pSingleton (the constructor stores this there)
