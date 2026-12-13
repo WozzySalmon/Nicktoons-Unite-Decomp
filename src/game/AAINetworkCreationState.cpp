@@ -342,7 +342,7 @@ TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInter
             TVector4 vTranslation;
             TMatrix44 mRotation;
             mRotation.SetFromQuaternion(qRotation);
-            vTranslation = mCamera.GetTranslation();
+            mCamera.GetTranslation(vTranslation);
             mCamera.GetTranslation() = TVector4::VEC_ZERO;
             mRotation.Multiply(mCamera);
             mRotation.GetTranslation() = vTranslation;

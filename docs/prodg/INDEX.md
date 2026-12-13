@@ -531,6 +531,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:696` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
 - `inlines_calls_args.md:703` — An inline getter keeps a load after earlier stores
 - `inlines_calls_args.md:708` — Initialiser list vs body for plain members (store order before a `TRef` member)
+- `inlines_calls_args.md:716` — `m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`: copy through `r1`, address taken later
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

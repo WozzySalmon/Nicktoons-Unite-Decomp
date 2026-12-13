@@ -361,7 +361,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         vDir = Unk7F084050();
         vDir.w = 1.0f;
         static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
-        vPos = oMatrix.GetTranslation();
+        oMatrix.GetTranslation(vPos);
         m_oUnk4B0.Unk7F1E5BF8(a_fDeltaTime, &vPos, &vDir, GetTranslation() + Unk7F084050() * 2.0f);
     }
     if (m_iUnk560 != -1)
@@ -466,7 +466,7 @@ void AJellyFishHarvester::Unk7F0E4AA8()
     }
     TMatrix44 oMatrix;
     static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk414, oMatrix);
-    vPos = oMatrix.GetTranslation();
+    oMatrix.GetTranslation(vPos);
     m_pModel550->Unk7F05BEC0(vPos);
     vPos.y -= 0.5f;
     // FRAMEGAP: the original's frame has a 64-byte slot here (0xC8-0x107, a

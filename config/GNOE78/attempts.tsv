@@ -2198,3 +2198,4 @@ Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	202
 _._19AJellyFishHarvester	game/AJellyFishHarvester	7F0E3058	claude	2026-12-13	matched	releases the three models as AIceCube does (if (m) { p = m; m = TNULL; Unk7F05F410(p); }); the vector cleanup is T2DynamicVector's own destructor
 Unk7F0E5774__19AJellyFishHarvester	game/AJellyFishHarvester	7F0E5774	claude	2026-12-13	matched	TMatrix44::GetTranslation(out) for vStart and vShot (an assignment keeps the vector's address in a saved register; the out form copies through r1)
 Unk7F0E5554__19AJellyFishHarvesteri	game/AJellyFishHarvester	7F0E5554	claude	2026-12-13	closer	19->2: oMatrix.GetTranslation(vPos); left: two hoisted copies (mr r25,r30 / mr r27,r29) in the other order; tried operand orders, pChar receivers, vDir forms, stmtswap
+fn_7F1B222C	game/AAINetworkCreationState	7F1B222C	claude	2026-12-13	closer	sweep: mCamera.GetTranslation(vTranslation) (out form): (3,329)->(2,311)

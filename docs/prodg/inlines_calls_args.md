@@ -710,3 +710,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   later `TRef` member's null store. Put them in the body and the `TRef` null
   store comes first instead (AIceCube's constructor: `m_pUnk210(TNULL),
   m_vUnk220(1,1,1,1), m_iUnk230(-1), m_fUnk234(0.0f)`).
+
+## Findings from AJellyFishHarvester
+
+- **`m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`:**
+  when the original copies a matrix row into a declared vector with stores
+  relative to `r1` and only later puts the vector's address in a register,
+  but your build computes `&v` first (often into a saved register that the
+  rest of the function then uses), call `TMatrix44::GetTranslation(v)`. The
+  assignment form makes `&v` a pseudo before the copy; the output-parameter
+  inline copies through the frame. (`Unk7F0E5774` matched, `Unk7F0E5554` 19
+  -> 2; a `tools/sweep.py` run over all units also improved two more.)
