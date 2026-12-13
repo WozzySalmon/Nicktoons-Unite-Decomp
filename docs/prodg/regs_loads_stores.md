@@ -610,6 +610,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   copied through address registers and left 298 instructions different;
   the block-scoped form matched.
 
+- **`subi r31, r26, 0x18` then `mr r25, r31` at once: the source cast the
+  object twice.** When a pointer is computed once and copied straight into
+  a second saved register, and the copy is only read much later, GCSE has
+  replaced a second, identical expression with a copy of the first. Write
+  the second use as its own cast (a new local such as
+  `APlayerEntity *pVictim = &static_cast<APlayerEntity &>(a_rObject);`)
+  instead of reusing the first variable; one variable gives one register
+  and drops the `mr` (ADeathZone and AHardDeathZone's slot 34). The same
+  happens to a member address (`addi r30, r27, 0x1c0` then `mr r28, r30`).
+
 <!-- archive: L2322-L2330 -->
 - **An 8-byte local object passed by address to several calls: a
   destructor decides whether its address stays in a register.** A class of

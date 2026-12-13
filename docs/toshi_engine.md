@@ -47,6 +47,11 @@ Units that register a Toshi class construct a static `TClass` object
   `.rodata` after `"bad_alloc"`, followed by the class name string. (Exception:
   `toshi/TObject.cpp` has `"TObject"` before its vtable, reproduced with a
   never-emitted inline function referencing `"TObject"`.)
+- **Class tests: write `p->IsA(&T::ms_oClass)`** (the inline
+  `TObject::IsA`), not `p->GetClass()->IsA(...)`: the original loads the
+  class address before the `GetClass` call (docs/prodg/inlines_calls_args.md).
+  Many units still spell it out; `tools/sweep.py` keeps only the places that
+  get better.
 - Minimal examples: `game/ANavigatingComponent.cpp` and
   `game/AParticleEmitStrategy.cpp` (registration only); `game/ARandom.cpp`
   (adds constructor and destructor).
