@@ -2170,6 +2170,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   constructor) leaves only 16 bytes of frame. Look at sibling functions of
   the same unit: Nicktoons Unite!'s regions reader has two unused vectors
   exactly where the cameras reader keeps its target and eye.
+- **Frame gaps (`FRAMEGAP`):** when the original's frame has a slot no
+  instruction touches and only an unused local reproduces it, the project
+  does not write that local (CLAUDE.md, "No padding locals"). The spot gets a
+  `// FRAMEGAP:` comment saying the slot's size and offset, and the function
+  is logged `parked`. Find them with `rg FRAMEGAP src/`; the aim is to find
+  what real code left the slot (a temporary, an inline's local, a block
+  scope).
 - **Constants passed to inline functions inside a loop end up in saved
   registers.** `mat->SetTextureNum(3); mat->SetTexture(1, TNULL);` puts 3
   and 0 in callee-saved registers before the loop (`li r21,3; li r22,0`);

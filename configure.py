@@ -831,7 +831,7 @@ config.libs = [
             Object(Matching, "game/TUnk7F016E88.cpp"),
             Object(NonMatching, "game/TUnk7F017890.cpp"),
             Object(Matching, "game/AShieldTimmy.cpp"),
-            Object(Matching, "game/AActor.cpp"),
+            Object(NonMatching, "game/AActor.cpp"),
             Object(NonMatching, "game/TGUIActionMap.cpp"),
             Object(Matching, "game/ADamageBarrier.cpp"),
             Object(Matching, "game/Unk7F13ED24.cpp", cflags=cflags_game_fastmath),

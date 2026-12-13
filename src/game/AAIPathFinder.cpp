@@ -339,9 +339,9 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
     TINT iNumNodes = a_rCache.m_iFilledSize;
     TVector4 vGoal = a_rvPosition;
     TVector4 vStart = a_rvPosition;
-    // The original's frame has an unused 16-byte slot here (0x80 vs 0x90
-    // without it); no instruction touches it.
-    TVector4 vUnused;
+    // FRAMEGAP: the original's frame has an unused 16-byte slot here (frame 0x90, ours 0x80) that no
+    // instruction touches. An unused local here matches, but it is not
+    // written (no padding locals); see docs/prodg_notes.md "Frame gaps".
     TBOOL bJump = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(2);
     TBOOL bGround = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(4);
     TBOOL bFly = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(3);

@@ -209,6 +209,10 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
   evidence in docs/compiler.md (`cflags_game_fastmath`, "-ffast-math in some
   files"). Write clean, natural C++; if a function is still off by a few instructions,
   leave it `NonMatching` with a note instead of faking a match.
+- **No padding locals:** don't declare an unused local (one no instruction
+  touches) only to recreate a gap in the original's stack frame. Leave the
+  function `NonMatching` with a `// FRAMEGAP:` comment at the spot, log it
+  `parked`, and come back to it with `rg FRAMEGAP src/`.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in `docs/prodg_notes.md`,
   engine-wide Toshi conventions in `docs/toshi_engine.md`, and per-unit

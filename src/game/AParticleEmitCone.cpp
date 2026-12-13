@@ -77,9 +77,9 @@ void AParticleEmitCone::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
         qTilt = g_oIdentityQuat;
         qTilt.RotateAroundAxis((const TVector3 &)vAxis, fAngle);
 
-        // The original's frame has an unused 16-byte slot here (0xE0, between
-        // the two quaternions) that no instruction touches.
-        TVector4 vUnused;
+        // FRAMEGAP: the original's frame has an unused 16-byte slot here (0xE0, between the quaternions) that no
+        // instruction touches. An unused local here matches, but it is not
+        // written (no padding locals); see docs/prodg_notes.md "Frame gaps".
         TQuaternion qTurn;
         qTurn = g_oIdentityQuat;
         qTurn.RotateAroundAxis((const TVector3 &)vEmitterDirection, g_fTwoPi * oRandom.GetFloat());

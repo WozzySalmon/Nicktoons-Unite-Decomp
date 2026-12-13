@@ -245,6 +245,10 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 TFLOAT fRangeZ = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk12C;
                 TFLOAT fX = pRandom->GetFloatMinMax(-fRangeX, fRangeX);
                 TFLOAT fZ = pRandom->GetFloatMinMax(-fRangeZ, fRangeZ);
+                // FRAMEGAP: the original's frame has 64 unused bytes between
+                // vStart (0x48) and vVelocity (0xA0) that no instruction
+                // touches. An unused TMatrix44 here gives the frame (46 off),
+                // but it is not written; see docs/prodg_notes.md "Frame gaps".
                 TVector4 vStart(fX, 0.0f, fZ, 1.0f);
                 TMatrix44::TransformVector(vStart, oMat, vStart);
 

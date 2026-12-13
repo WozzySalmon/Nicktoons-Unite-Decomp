@@ -270,9 +270,9 @@ void AFXMaterialHAL::PreRender()
         Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
     } else {
         TFLOAT afMatrix[3][4];
-        // The original's frame has 48 more bytes after the matrix that no
-        // instruction touches.
-        TFLOAT afUnused[3][4];
+        // FRAMEGAP: the original's frame has an unused 48 bytes after the matrix that no
+        // instruction touches. An unused local here matches, but it is not
+        // written (no padding locals); see docs/prodg_notes.md "Frame gaps".
         Unk8001FB64(&afMatrix[0][0], m_aUnk58[0].x, m_aUnk58[0].y, 0.0f);
         Unk8003E58C(&afMatrix[0][0], 0x1E, 1);
         Unk8003A21C(1);
