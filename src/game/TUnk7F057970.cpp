@@ -213,75 +213,96 @@ void TUnk7F057970::Init(const TCHAR *a_szPath)
         return;
     }
     m_pUnk1A4 = (TUnk7F057970File *)m_pUnk1A0->GetSymbolAddress("Main");
-    TUINT8 ucRows = m_pUnk1A4->m_ucUnk11;
-    m_iUnk08 = ucRows;
+    m_iUnk08 = m_pUnk1A4->m_ucUnk11;
     m_iUnk0C = m_pUnk1A4->m_ucUnk10;
-    TINT iCount = ucRows * m_pUnk1A4->m_ucUnk10;
+    TINT iCount = m_iUnk08 * m_iUnk0C;
     m_fUnk10 = m_pUnk1A4->m_fUnk0C;
     m_fUnk14 = m_pUnk1A4->m_fUnk08;
     m_pUnk18C = new TVector3[iCount];
     TINT iVertex = 0;
-    TFLOAT fStep = lbl_801984D0 / (TFLOAT)m_iUnk0C;
+    TFLOAT fStep = lbl_801984D0 / (TFLOAT)(TUINT)m_iUnk0C;
     for (TINT iRow = 0; iRow < m_iUnk08; iRow++) {
-        TFLOAT fRow = (TFLOAT)(iRow - 1) / (TFLOAT)(m_iUnk08 - 2);
+        TFLOAT fRow = (TFLOAT)(iRow - 1) / (TFLOAT)(TUINT)(m_iUnk08 - 2);
         TFLOAT fHeight = fRow * m_fUnk10;
         if (iRow == 0)
             fHeight = -35.0f;
         TFLOAT fRadius = Unk7F312390(fRow * lbl_801984CC) * m_fUnk14;
         TFLOAT fAngle = 0.0f;
         for (TINT iColumn = 0; iColumn < m_iUnk0C; iColumn++) {
-            TFLOAT fThis = fAngle;
             m_pUnk18C[iVertex].x = Unk7F312518(fAngle) * fRadius;
-            fAngle += fStep;
-            m_pUnk18C[iVertex].y = Unk7F312390(fThis) * fRadius;
+            m_pUnk18C[iVertex].y = Unk7F312390(fAngle) * fRadius;
             m_pUnk18C[iVertex].z = fHeight;
+            fAngle += fStep;
             iVertex++;
         }
     }
     ASysShader *pShader = ASysShader::ms_pSingleton;
     m_pUnk128 = pShader->CreateMaterial(TNULL);
-    m_pUnk128->SetBlendMode(6);
+    m_pUnk128->Create(6);
     m_pUnk128->SetFlags(1, 1);
     m_pUnk128->m_iNumTex = 0;
-    m_iUnk04 = 1;
     m_iUnk00 = 1;
+    m_iUnk04 = 1;
     m_ppUnk120 = (TResource **)TMalloc(4, TNULL, TNULL, -1);
     for (TUINT i = 0; i < (TUINT)m_iUnk00; i++)
         m_ppUnk120[i] = TNULL;
-    for (TINT i = 0; i < 4; i++) {
+    TINT i;
+    for (i = 0; i < 4; i++) {
         m_apUnk12C[i] = pShader->CreateMaterial(TNULL);
-        m_apUnk12C[i]->SetBlendMode(5);
+        m_apUnk12C[i]->Create(5);
         m_apUnk12C[i]->SetFlags(1, 1);
         m_apUnk12C[i]->m_iNumTex = 0;
     }
-    for (TINT i = 0; i < m_iUnk00; i++)
+    for (i = 0; i < m_iUnk00; i++)
         m_ppUnk120[i] = TNULL;
     Unk7F059A40();
     Unk7F05949C();
-    m_iUnk1C = 0;
     m_iUnk18 = 2;
+    m_iUnk1C = 0;
     TUnk7F05A498 *pTextures = TUnk7F05A498::ms_pSingleton;
-    TString8 oName(m_pUnk1A4->m_szName0, TNULL);
-    oName.Concat(".tga", -1);
-    m_apUnk13C[2] = pTextures->Unk7F05A510(oName);
-    m_apUnk13C[2]->m_iUnk18++;
-    m_aiUnk14C[2] = (TINT)m_apUnk13C[2]->m_pTexture;
-    TString8 oName2(m_pUnk1A4->m_szName1, TNULL);
-    oName2.Concat(".tga", -1);
-    m_apUnk13C[0] = pTextures->Unk7F05A510(oName2);
-    m_apUnk13C[0]->m_iUnk18++;
-    m_aiUnk14C[0] = (TINT)m_apUnk13C[2]->m_pTexture;
-    m_apUnk12C[1]->m_pTextures[0] = (TTexture *)m_aiUnk14C[2];
-    m_apUnk12C[0]->m_pTextures[0] = (TTexture *)m_aiUnk14C[0];
-    m_apUnk12C[1]->m_iNumTex = 1;
-    m_apUnk12C[0]->m_iNumTex = 1;
-    TVector4 aColours[8];
-    for (TINT i = 0; i < 8; i++) {
-        aColours[i].Set((TFLOAT)m_pUnk1A4->m_aucColours[i][0], (TFLOAT)m_pUnk1A4->m_aucColours[i][1],
-                        (TFLOAT)m_pUnk1A4->m_aucColours[i][2], (TFLOAT)m_pUnk1A4->m_aucColours[i][3]);
-        aColours[i] /= 255.0f;
+    {
+        TString8 oName(m_pUnk1A4->m_szName0, TNULL);
+        oName.Concat(".tga", -1);
+        m_apUnk13C[2] = pTextures->Unk7F05A510(oName);
+        m_apUnk13C[2]->m_iUnk18++;
+        m_aiUnk14C[2] = (TINT)m_apUnk13C[2]->m_pTexture;
     }
-    Unk7F059058(0.0f, (const TMatrix44 *)&aColours[0], (const TMatrix44 *)&aColours[4], 0);
+    {
+        TString8 oName(m_pUnk1A4->m_szName1, TNULL);
+        oName.Concat(".tga", -1);
+        m_apUnk13C[0] = pTextures->Unk7F05A510(oName);
+        m_apUnk13C[0]->m_iUnk18++;
+        m_aiUnk14C[0] = (TINT)m_apUnk13C[2]->m_pTexture;
+    }
+    m_apUnk12C[2]->m_pTextures[0] = (TTexture *)m_aiUnk14C[2];
+    m_apUnk12C[0]->m_pTextures[0] = (TTexture *)m_aiUnk14C[0];
+    m_apUnk12C[2]->m_iNumTex = 1;
+    m_apUnk12C[0]->m_iNumTex = 1;
+    TVector4 vColour0;
+    TVector4 vColour1;
+    TVector4 vColour2;
+    TVector4 vColour3;
+    TVector4 vColour4;
+    TVector4 vColour5;
+    TVector4 vColour6;
+    TVector4 vColour7;
+    vColour0.Set((TFLOAT)m_pUnk1A4->m_aucColours[0][0], (TFLOAT)m_pUnk1A4->m_aucColours[0][1], (TFLOAT)m_pUnk1A4->m_aucColours[0][2], (TFLOAT)m_pUnk1A4->m_aucColours[0][3]);
+    vColour0.Divide(255.0f);
+    vColour1.Set((TFLOAT)m_pUnk1A4->m_aucColours[1][0], (TFLOAT)m_pUnk1A4->m_aucColours[1][1], (TFLOAT)m_pUnk1A4->m_aucColours[1][2], (TFLOAT)m_pUnk1A4->m_aucColours[1][3]);
+    vColour1.Divide(255.0f);
+    vColour2.Set((TFLOAT)m_pUnk1A4->m_aucColours[2][0], (TFLOAT)m_pUnk1A4->m_aucColours[2][1], (TFLOAT)m_pUnk1A4->m_aucColours[2][2], (TFLOAT)m_pUnk1A4->m_aucColours[2][3]);
+    vColour2.Divide(255.0f);
+    vColour3.Set((TFLOAT)m_pUnk1A4->m_aucColours[3][0], (TFLOAT)m_pUnk1A4->m_aucColours[3][1], (TFLOAT)m_pUnk1A4->m_aucColours[3][2], (TFLOAT)m_pUnk1A4->m_aucColours[3][3]);
+    vColour3.Divide(255.0f);
+    vColour4.Set((TFLOAT)m_pUnk1A4->m_aucColours[4][0], (TFLOAT)m_pUnk1A4->m_aucColours[4][1], (TFLOAT)m_pUnk1A4->m_aucColours[4][2], (TFLOAT)m_pUnk1A4->m_aucColours[4][3]);
+    vColour4.Divide(255.0f);
+    vColour5.Set((TFLOAT)m_pUnk1A4->m_aucColours[5][0], (TFLOAT)m_pUnk1A4->m_aucColours[5][1], (TFLOAT)m_pUnk1A4->m_aucColours[5][2], (TFLOAT)m_pUnk1A4->m_aucColours[5][3]);
+    vColour5.Divide(255.0f);
+    vColour6.Set((TFLOAT)m_pUnk1A4->m_aucColours[6][0], (TFLOAT)m_pUnk1A4->m_aucColours[6][1], (TFLOAT)m_pUnk1A4->m_aucColours[6][2], (TFLOAT)m_pUnk1A4->m_aucColours[6][3]);
+    vColour6.Divide(255.0f);
+    vColour7.Set((TFLOAT)m_pUnk1A4->m_aucColours[7][0], (TFLOAT)m_pUnk1A4->m_aucColours[7][1], (TFLOAT)m_pUnk1A4->m_aucColours[7][2], (TFLOAT)m_pUnk1A4->m_aucColours[7][3]);
+    vColour7.Divide(255.0f);
+    Unk7F059058(0.0f, (const TMatrix44 *)&vColour0, (const TMatrix44 *)&vColour4, 0);
 }
 
 // Draws the sky around the camera: the model-view matrix without its

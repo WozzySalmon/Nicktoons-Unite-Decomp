@@ -55,6 +55,7 @@ public:
     void Unk7F05A778(TINT a_iLibrary);
     // Looks a name up in its tables (fn_7F05A510), used by AGUITextureFactory.
     TUnk7F05A510 *Unk7F05A510(const TCHAR *a_szName) __asm__("fn_7F05A510");
+    TUnk7F05A510 *Unk7F05A510(const TString8 &a_rName) { return Unk7F05A510(a_rName.m_pBuffer); }
     void *Unk7F05A644(TTRB *a_pTRB) __asm__("fn_7F05A644");
 
     T2DList<TUnk7F05A510Node> m_oActive;  // 0x4: the texture records in use
