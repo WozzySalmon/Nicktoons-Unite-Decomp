@@ -2271,3 +2271,4 @@ Unk7F060D94	game/Unk7F060D94		claude	2026-12-13	matched	split piece linked after
 Unk7F05EF50	game/Unk7F05EF50		claude	2026-12-13	closer	split into ten units; pool of the first piece matches (31/33 verified)
 fn_7F064D8C	game/Unk7F064A8C	7F064D8C	claude	2026-12-13	closer	FLT_MAX from g_fMaxFloat (sdata2), signed count tests; loop still differs
 Unk7F0675DC__16TUnk7F063540HitsRC24TUnk7F063540HitsIterator	game/Unk7F064A8C	7F0675DC	claude	2026-12-13	matched	pool aligned: moved after Unk7F06741C, stripped-constant placeholders; counted
+Unk7F1D3588__12TUnk7F1D2778iUl	game/Unk7F1D08E0	7F1D3588	claude	2026-12-13	matched	"pool aligned: stripped placeholder for L""Maximum weapon name width""/L""???"", const locals for the bar sizes in Create; counted"

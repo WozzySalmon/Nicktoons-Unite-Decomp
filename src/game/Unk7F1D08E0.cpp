@@ -722,6 +722,14 @@ TBOOL TUnk7F1D2778::Unk7F1D2A54()
     return m_iUnkB8 > 2;
 }
 
+// A function the original linker dropped left these two strings here.
+static TSTRIPPED const TWCHAR *TUnk7F1D2778_StrippedStrings(TBOOL a_bTooWide)
+{
+    if (a_bTooWide)
+        return TS16_LITERAL("\000M\000a\000x\000i\000m\000u\000m\000 \000w\000e\000a\000p\000o\000n\000 \000n\000a\000m\000e\000 \000w\000i\000d\000t\000h\000");
+    return TS16_LITERAL("\000?\000?\000?\000");
+}
+
 void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0)
 {
     m_iUnkA0 = a_iUnkA0;
@@ -761,18 +769,22 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     TUnk7F2AECAC *pBar = Unk7F2AECAC("WeaponProgressBar");
     TFLOAT fX = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) + 8.0f;
     TFLOAT fLeft = 0.0f;
+    const TFLOAT fFrameWidth = 44.0f;
+    const TFLOAT fFrameHeight = 16.0f;
+    const TFLOAT fBarWidth = 40.0f;
+    const TFLOAT fBarHeight = 12.0f;
     for (TINT i = 0; i < 3; i++) {
         m_apUnk5C[i] = new TUnk7F2AE5C0();
-        m_apUnk5C[i]->Unk7F2AE640(40.0f, 12.0f);
+        m_apUnk5C[i]->Unk7F2AE640(fBarWidth, fBarHeight);
         Unk7F2AE710(m_apUnk5C[i], pBar);
         m_apUnk5C[i]->m_iUnk30 = m_apUnk5C[i]->m_iUnk2C = 3;
         m_apUnk5C[i]->Unk7F2AC944(fX + 2.0f, 8.0f, 0.0f);
         m_apUnk5C[i]->m_iUnk3C = g_uiUnk801974C4;
-        m_aUnk74[i].x = 40.0f;
-        m_aUnk74[i].y = 12.0f;
+        m_aUnk74[i].x = fBarWidth;
+        m_aUnk74[i].y = fBarHeight;
 
         m_apUnk68[i] = new TUnk7F2AE5C0();
-        m_apUnk68[i]->Unk7F2AE640(44.0f, 16.0f);
+        m_apUnk68[i]->Unk7F2AE640(fFrameWidth, fFrameHeight);
         Unk7F2AE710(m_apUnk68[i], pBar);
         m_apUnk68[i]->m_iUnk30 = m_apUnk68[i]->m_iUnk2C = 3;
         m_apUnk68[i]->Unk7F2AC944(fX, 8.0f, 0.0f);
