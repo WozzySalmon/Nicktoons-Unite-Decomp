@@ -450,12 +450,12 @@ void AModelLoader::Unk7F06095C(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
                 pMaterial = pShader->CreateMaterial(0);
                 static_cast<ASkinMaterial *>(pMaterial)->Create(0);
                 pMaterial->SetFlags(1, 0);
-                pMaterial->m_iNumTex = 1;
                 pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
+                pMaterial->m_iNumTex = 1;
             }
-            pMesh->m_apMaterials[0] = pMaterial;
-            TMaterial **ppMaterials = &pMesh->m_apMaterials[0];
             pMesh->m_pMaterial = pMaterial;
+            TMaterial **ppMaterials = &pMesh->m_apMaterials[0];
+            ppMaterials[0] = pMaterial;
             iMesh++;
             ppMaterials[1] = apVariants[0];
             ppMaterials[2] = apVariants[1];
@@ -485,12 +485,12 @@ void AModelLoader::Unk7F060754(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
                 pMaterial = pShader->CreateMaterial(0);
                 static_cast<AFXMaterial *>(pMaterial)->Create(0);
                 pMaterial->SetFlags(1, 0);
-                pMaterial->m_iNumTex = 1;
                 pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
+                pMaterial->m_iNumTex = 1;
             }
-            pMesh->m_apMaterials[0] = pMaterial;
-            TMaterial **ppMaterials = &pMesh->m_apMaterials[0];
             pMesh->m_pMaterial = pMaterial;
+            TMaterial **ppMaterials = &pMesh->m_apMaterials[0];
+            ppMaterials[0] = pMaterial;
             iMesh++;
             ppMaterials[1] = apVariants[0];
             ppMaterials[2] = apVariants[1];
@@ -506,27 +506,22 @@ void AModelLoader::Unk7F060AB4(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
     AWorldShader *pShader = AWorldShader::ms_pSingleton;
     TINT iNumMeshes = a_pInfo->m_uiNumMeshes + a_pInfo->m_uiNumMeshes2;
     TUnk80196130 *pDefault = TUnk80196130::ms_pSingleton;
-    if (iMesh < iNumMeshes) {
-        TINT iOffset = 0;
-        do {
-            TCHAR szName[0x80];
-            TStringManager::String8Format(szName, 0x80, "W%dC%dM%d", 0, 0, iMesh);
-            TUnkWorldMeshData *pData = static_cast<TUnkWorldMeshData *>(a_pTRB->GetSymbolAddress(szName));
-            AWorldMesh *pMesh = pShader->CreateMesh(0);
-            static_cast<AWorldMeshHAL *>(pMesh)->Unk7F04E78C(reinterpret_cast<TUnk7F04E78C *>(pData));
-            TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, TNULL);
-            if (pMaterial == TNULL) {
-                pMaterial = pShader->CreateMaterial(0);
-                static_cast<AWorldMaterial *>(pMaterial)->Create(0);
-                pMaterial->SetFlags(1, 0);
-                pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
-                pMaterial->m_iNumTex = 1;
-            }
-            pMesh->m_pMaterial = pMaterial;
-            iMesh++;
-            *reinterpret_cast<TMesh **>(iOffset + reinterpret_cast<TUINT>(a_pLOD->ppMeshes)) = pMesh;
-            iOffset += 4;
-        } while (iMesh < iNumMeshes);
+    for (; iMesh < iNumMeshes; iMesh++) {
+        TCHAR szName[0x80];
+        TStringManager::String8Format(szName, 0x80, "W%dC%dM%d", 0, 0, iMesh);
+        TUnkWorldMeshData *pData = static_cast<TUnkWorldMeshData *>(a_pTRB->GetSymbolAddress(szName));
+        AWorldMesh *pMesh = pShader->CreateMesh(0);
+        static_cast<AWorldMeshHAL *>(pMesh)->Unk7F04E78C(reinterpret_cast<TUnk7F04E78C *>(pData));
+        TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, TNULL);
+        if (pMaterial == TNULL) {
+            pMaterial = pShader->CreateMaterial(0);
+            static_cast<AWorldMaterial *>(pMaterial)->Create(0);
+            pMaterial->SetFlags(1, 0);
+            pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
+            pMaterial->m_iNumTex = 1;
+        }
+        pMesh->m_pMaterial = pMaterial;
+        a_pLOD->ppMeshes[iMesh] = pMesh;
     }
 }
 
@@ -652,16 +647,9 @@ TUnk7F060FA4::~TUnk7F060FA4()
 
 void TUnk7F060FA4::Unk7F061054()
 {
-    TINT i = 0;
-    if (i < m_oTextures.Size()) {
-        TINT iOffset = 0;
-        do {
-            i++;
-            (*reinterpret_cast<TUnk7F060FA4Texture *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iOffset)).m_oUnk00.Unk7F060F64();
-            TUnk7F060FA4Texture *pTexture = reinterpret_cast<TUnk7F060FA4Texture *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iOffset);
-            iOffset += 0x14;
-            pTexture->m_oName = "";
-        } while (i < m_oTextures.Size());
+    for (TINT i = 0; i < m_oTextures.Size(); i++) {
+        m_oTextures.m_pData[i].m_oUnk00.Unk7F060F64();
+        m_oTextures.m_pData[i].m_oName = "";
     }
     m_oTextures.m_pData = TNULL;
     m_oTextures.m_iCount = 0;
@@ -1244,26 +1232,19 @@ TBOOL AModelLoader::Unk7F060420(TFile *a_pFile, TModel *a_pModel, void *a_pUser)
     a_pFile->Read(&oHeader, 8);
     a_pModel->m_iNumLODs = oHeader.m_uiNumLODs;
     a_pModel->m_fUnk0C = oHeader.m_fUnk04;
-    if (oHeader.m_uiNumLODs > uiLOD) {
-        TModelLOD *pLOD = &a_pModel->m_LODs[0];
+    for (; uiLOD < oHeader.m_uiNumLODs; uiLOD++) {
         TUnk7F0605D0Lod oInfo;
-        while (uiLOD < oHeader.m_uiNumLODs) {
-            a_pFile->Read(&oInfo, 0x20);
-            TINT iNumMeshes = oInfo.m_uiNumMeshes + oInfo.m_uiNumMeshes2;
-            pLOD->iNumMeshes = iNumMeshes;
-            pLOD->ppMeshes = static_cast<TMesh **>(TMalloc(iNumMeshes * 4, TNULL, TNULL, -1));
-            pLOD->m_BoundingSphere.m_Origin.x = oInfo.m_oSphere.m_Origin.x;
-            pLOD->m_BoundingSphere.m_Origin.y = oInfo.m_oSphere.m_Origin.y;
-            pLOD->m_BoundingSphere.m_Origin.z = oInfo.m_oSphere.m_Origin.z;
-            pLOD->m_BoundingSphere.m_fRadius = oInfo.m_oSphere.m_fRadius;
-            if (oInfo.m_uiType != 0) {
-                a_pFile->Seek(uiPosition, TSEEK_SET);
-                return TFALSE;
-            }
-            uiLOD++;
-            Unk7F060958(a_pFile, a_pModel, pLOD, &oInfo, a_pUser);
-            pLOD++;
+        TModelLOD *pLOD = &a_pModel->m_LODs[uiLOD];
+        a_pFile->Read(&oInfo, 0x20);
+        TINT iNumMeshes = oInfo.m_uiNumMeshes + oInfo.m_uiNumMeshes2;
+        pLOD->iNumMeshes = iNumMeshes;
+        pLOD->ppMeshes = static_cast<TMesh **>(TMalloc(iNumMeshes * 4, TNULL, TNULL, -1));
+        pLOD->m_BoundingSphere = oInfo.m_oSphere;
+        if (oInfo.m_uiType != 0) {
+            a_pFile->Seek(uiPosition, TSEEK_SET);
+            return TFALSE;
         }
+        Unk7F060958(a_pFile, a_pModel, pLOD, &oInfo, a_pUser);
     }
     return TTRUE;
 }
