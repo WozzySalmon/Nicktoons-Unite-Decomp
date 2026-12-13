@@ -53,8 +53,8 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 TUnk7F1D9754::TUnk7F1D9754()
     : m_pUnk14(TNULL)
 {
-    for (TINT i = 3; i >= 0; i--)
-        m_apUnk04[i] = TNULL;
+    for (TINT i = 4; i > 0; i--)
+        m_apUnk04[i - 1] = TNULL;
 }
 
 void TUnk7F1D9754::Unk7F1D9818(TINT a_iKey)

@@ -2091,3 +2091,5 @@ GetDoodadFromKey__16AInputMapManagerRC9TPString8	game/AInputMapManager	7F02D07C	
 Unk7F02E6FC__12TUnk801956B4PC11TUnkCommand	game/TUnk801956B4	7F02E6FC	claude	2026-12-12	closer	54 -> 8: entry Init() (ClearCommand, 5, 4, 0) then SetCommand(TUnkCommand by value) through a temporary; left: the temporary's stores come after the entry's
 _._12TUnk80195AE0	game/Unk7F0C3DA8	7F0C3E60	claude	2026-12-12	nochange	original deletes m_pUnk08 as AEnemy* (no cast: no null-checked +0x10), vptr read at +0x24 before the this adjust; without the cast the registers shift (44 -> 58 differ)
 __9AGhostRat	game/AGhostRat	7F0F7448	claude	2026-12-12	nochange	58 off: registers and the TRef copy's two null/equal branches (one shared target in the original, two here) after GetModelRef()
+Unk7F026F08__12TUnk80195698RCQ215TInputInterface10InputEvent	game/TUnk80195698	7F026F08	claude	2026-12-12	nochange	6 off, registers only; permuter matches only with the body in do{}while(0) (loop weighting); braces, switch, if/else, ++ in the index: no change
+fn_7F1D9754	game/Unk7F1D9754	7F1D9754	claude	2026-12-12	matched	constructor loop counts down from 4 and stores [i - 1] (permuter hint)
