@@ -279,7 +279,8 @@ TBOOL TUnk7F05EF50::Unk7F05F858(const TString8 &a_rName, const TString8 &a_rFile
 TBOOL TUnk7F05EF50::Unk7F05F9DC()
 {
     T2SList<JobNode>::Iterator it = m_oActive.Begin();
-    JobNode *pUnused = TNULL;
+    // Set to null and never read again: the original's frame has it.
+    T2SList<JobNode>::Iterator itUnused;
     T2SList<JobNode>::Iterator pNode;
     while (it != m_oActive.End()) {
         pNode = it;
@@ -291,7 +292,7 @@ TBOOL TUnk7F05EF50::Unk7F05F9DC()
             m_oFree.PushBack(pNode);
         }
     }
-    return m_oActive.Begin() != m_oActive.End();
+    return !m_oActive.IsEmpty();
 }
 
 TUnk7F05ABDC *TUnk7F05EF50::Unk7F05FAA0(const TString8 &a_rName, const TString8 &a_rFile, TTRB::t_MemoryFuncAlloc a_fnAlloc, TTRB::t_MemoryFuncDealloc a_fnDealloc)

@@ -2174,3 +2174,4 @@ fn_7F060AB4	game/Unk7F05EF50	7F060AB4	claude	2026-12-12	closer	8->5: for loop wi
 fn_7F06095C	game/Unk7F05EF50	7F06095C	claude	2026-12-12	closer	19->15: m_pMaterial stored before m_apMaterials; the clean for loop matches except li 1 (m_iNumTex) is not hoisted: pass-2 loop is 72 real insns, needs 71
 fn_7F060754	game/Unk7F05EF50	7F060754	claude	2026-12-12	closer	19->15: same as fn_7F06095C
 fn_7F062284	game/Unk7F05EF50	7F062284	claude	2026-12-12	matched	CreateDisplay takes OpenJPOG's display params (the game passes TNULL)
+fn_7F05F9DC	game/Unk7F05EF50	7F05F9DC	claude	2026-12-12	closer	frame and size now match (null iterator at 0xC, return !IsEmpty()); left: the null for m_pEntry is set in the loop test block in the original, before the loop here; tried 6 forms
