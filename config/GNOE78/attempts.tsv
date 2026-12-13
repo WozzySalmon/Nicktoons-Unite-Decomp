@@ -2276,3 +2276,4 @@ Unk7F21AF44__12TUnk7F21A4ECRfT1	game/Unk7F21A4EC	7F21AF44	claude	2026-12-13	matc
 fn_7F21A918	game/Unk7F21A4EC	7F21A918	claude	2026-12-13	closer	0.0 locals before the 0.5 product: pool order and 52->46
 __static_initialization_and_destruction_0	game/AJellyFishHarvester	7F0E74B4	claude	2026-12-13	matched	third copy of the T2DynamicVector<ANTCharEntity*> vtable named in symbols.txt; pool matches, counted
 __static_initialization_and_destruction_0	game/ASkinShaderHAL	7F04A320	claude	2026-12-13	closer	lbl_800E9190 renamed s_oSkinMatrix: VERIFIED; pool still off at the Render constants
+fn_7F1C53B8	game/TUnk80195D08	7F1C53B8	claude	2026-12-13	matched	token name table defined in the unit (owns .data 0x800B8280); pool and data match

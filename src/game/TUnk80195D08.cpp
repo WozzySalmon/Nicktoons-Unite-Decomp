@@ -103,8 +103,11 @@ TINT TUnk80195D08::Unk7F1C5268()
     return 0;
 }
 
-// The ten names of the sub-quest tokens ("GHOSTRAT", "ZOMBIE", ...).
-extern const TCHAR *lbl_800B8280[10];
+// The ten names of the sub-quest tokens.
+const TCHAR *s_apszSubQuestTokenNames[10] = {
+    "SUBQUESTTOKEN", "GHOSTRAT", "ZOMBIE", "FAIRY", "RESISTANCE_FIGHTER",
+    "PRISM", "GENERATOR", "GHOST_PIRATE", "GODDARD", "LEVER",
+};
 
 TINT Unk7F1C53B8(const TCHAR *a_szName) __asm__("fn_7F1C53B8");
 
@@ -112,7 +115,7 @@ TINT Unk7F1C53B8(const TCHAR *a_szName) __asm__("fn_7F1C53B8");
 TINT Unk7F1C53B8(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 10; i++) {
-        if (TStringManager::String8CompareNoCase(lbl_800B8280[i], a_szName, -1) == 0)
+        if (TStringManager::String8CompareNoCase(s_apszSubQuestTokenNames[i], a_szName, -1) == 0)
             return i;
     }
     return 11;
