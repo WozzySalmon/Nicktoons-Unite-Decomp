@@ -461,9 +461,10 @@ void TUnk7F20EFA4::Unk7F2103A4(const TUnk7F2103A4 *a_pData)
     TFLOAT *pfPos = &m_pUnkC->m_oTransform.m_aVectors[0].x;
     TFLOAT fY = fHeight * 0.5f + pfPos[5] + TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk14 +
                 TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk18;
+    TFLOAT fX = pfPos[4];
     TFLOAT *pfDest = &m_pUnk68->m_oTransform.m_aVectors[0].x;
     pfDest[5] = fY;
-    pfDest[4] = pfPos[4];
+    pfDest[4] = fX;
 }
 
 void TUnk7F20EFA4::Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour)
