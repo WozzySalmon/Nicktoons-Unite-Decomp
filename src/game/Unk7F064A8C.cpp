@@ -1004,7 +1004,7 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
     TVector4 vMiddle = vDirection;
     vMiddle.Multiply(*a_pfTime * 0.5f);
     TVector4 vSize = vMiddle;
-    vSize.Abs4();
+    vSize.Abs4(vSize);
     vSize.Add(vExtents);
     vMiddle.Add(vCentre);
     oBox.m_vCentre = vMiddle.AsVector3();

@@ -534,7 +534,7 @@ void APlankton::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     m_vUnk690.RotateY(a_fDeltaTime * 0.7f);
                 const TVector4 &rcPosition = m_vTranslation;
                 TVector4 vEnd(rcPosition);
-                vEnd.Add(m_vUnk690);
+                vEnd.Add(vEnd, m_vUnk690);
                 m_aUnk510[i].m_vUnkA0.Set(vEnd.x, vEnd.y, vEnd.z, vEnd.w);
                 GetModelRef(this)->Unk7F05C25C(aiEyes[i], aMatrices[i]);
                 avStarts[i] = aMatrices[i].GetTranslation();

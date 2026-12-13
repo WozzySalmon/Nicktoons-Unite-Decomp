@@ -494,7 +494,7 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
             vSpin.x *= a_fDeltaTime;
             vSpin.y *= a_fDeltaTime;
             vSpin.z *= a_fDeltaTime;
-            vAngle.Add(vSpin);
+            vAngle.Add(vAngle, vSpin);
             if (!(TMath::Abs(vAngle.x) < lbl_801984D0))
                 vAngle.x = 0.0f;
             if (!(TMath::Abs(vAngle.y) < lbl_801984D0))

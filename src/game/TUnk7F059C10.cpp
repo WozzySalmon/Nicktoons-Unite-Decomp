@@ -268,7 +268,7 @@ void TUnk80195870::Unk7F05A320(const TPlane *a_pPlanes, TINT a_iNumPlanes)
         TFLOAT fY = vSphere.y;
         vSphere.y = -vSphere.z;
         vSphere.z = fY;
-        vCentre.Add(vSphere);
+        vCentre.Add(vCentre, vSphere);
         vCentre.w = 1.0f;
         TBOOL bVisible = TTRUE;
         for (TINT i = 0; i < a_iNumPlanes; i++) {

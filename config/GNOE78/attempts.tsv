@@ -2097,3 +2097,7 @@ fn_7F2B6150	toshi/TViewport_GC	7F2B6150	claude	2026-12-12	nochange	13 off: the o
 fn_7F07DD00	game/ANTCharEntity	7F07DD00	claude	2026-12-12	matched	vFacing copy-initialised from vJump, then Negate3(vFacing) (the one-argument form)
 fn_7F05C418	game/AModelInstance	7F05C418	claude	2026-12-12	matched	vDown.Negate3(vDown) (trysub sweep after ANTCharEntity's fn_7F07DD00)
 fn_7F0A81DC	game/Unk7F0A8010	7F0A81DC	claude	2026-12-12	closer	two-argument Multiply(v, s): 2 -> 0 instruction gap, 193 -> 176 differ (sweep)
+Unk6__16AParticleEmitterf	game/AParticleEmitter	7F232B60	claude	2026-12-12	closer	sweep: two-argument TVector4 Add(v, x) / Abs4(v); small objdiff gain
+Unk7F082B5C__9APlanktonf	game/APlankton	7F107BB4	claude	2026-12-12	closer	sweep: two-argument TVector4 Add(v, x) / Abs4(v); small objdiff gain
+fn_7F05A320	game/TUnk7F059C10	7F05A320	claude	2026-12-12	closer	sweep: two-argument TVector4 Add(v, x) / Abs4(v); small objdiff gain
+fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-12	closer	sweep: two-argument TVector4 Add(v, x) / Abs4(v); small objdiff gain

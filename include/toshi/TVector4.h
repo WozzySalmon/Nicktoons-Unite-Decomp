@@ -166,6 +166,14 @@ public:
         y += a_rcVec.y;
         z += a_rcVec.z;
     }
+    // OpenBarnyard's: a + b (x, y and z), with a's w.
+    void Add(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
+    {
+        x = a_rcVec1.x + a_rcVec2.x;
+        y = a_rcVec1.y + a_rcVec2.y;
+        z = a_rcVec1.z + a_rcVec2.z;
+        w = a_rcVec1.w;
+    }
     // OpenBarnyard's operator+=: Add (x, y and z only). Defined after Add so
     // that ProDG inlines it.
     void operator+=(const TVector4 &a_rcVec) { Add(a_rcVec); }
