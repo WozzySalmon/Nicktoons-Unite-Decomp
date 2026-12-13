@@ -2029,3 +2029,4 @@ fn_7F05954C	game/TUnk7F057970	7F05954C	claude	2026-12-12	closer	written out; 317
 Unk14__12TUnk7F2247B0f	game/Unk7F2247B0	7F225DB4	claude	2026-12-12	nochange	374/374, 102 differ (regs): orig has 8 unused bytes at 0x8 (conversions at 0x10) and hoists 0.0f's lis into r15 (loopdump: ours 'not desirable' at 330 insns); cause not found
 Unk7F1E9F34__12TUnk7F1E939Cf	game/Unk7F1E939C	7F1E9F34	claude	2026-12-12	matched	block-scoped vOffset per branch, vCamera/vVelocity copy-init in freed slot, (const TVector3 &) for the sound; unit linked
 Unk7F18BA0C__13AWeaponRemedyf	game/AWeaponRemedy	7F1995B8	claude	2026-12-12	closer	163->101: operator*= for velocity, fTwoPi local; an unused TMatrix44 next to vStart (orig frame +0x40) takes it to 46 (not used)
+GetClosestReachableNode__13AAIPathFinderRC8TVector4R12TUnk7F1BF6C0RiiUi	game/AAIPathFinder		claude	2026-12-12	matched	unused TVector4 after vStart (frame 0x90, as fn_7F0B6918)

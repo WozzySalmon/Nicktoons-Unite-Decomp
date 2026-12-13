@@ -21073,8 +21073,8 @@ Not fixed:
 - AAIPathFinder: `TRenderName.h`/`TTextureFactory.h` after `<new>`, original
   order (one-piece splitunit), trailing -1.0f; `_vt.13AAIPathFinder` is 0x58
   and is followed by a second copy of `_vt.t15T2DynamicVector1ZP7AAINode`
-  (0x80097F70). Still open: PathFindLocal_Imp, GetClosestReachableNode and
-  Unk7F1BFBC0 differ a lot.
+  (0x80097F70). Still open: PathFindLocal_Imp (GetClosestReachableNode and
+  Unk7F1BFBC0 now match).
 - AAIPathFinder `PathFindLocal_Imp` (514 of 510, pool now right through
   PathFindNetwork, so the three PathFindNetwork functions count):
   - Waypoints are cleared with the pointer loop and flagged with
@@ -21092,6 +21092,10 @@ Not fixed:
     `li r3,1` (ours keeps one per `return 1`, so the cross-jump merges all
     PushBack tails into the last one; a `goto success` gives the shared
     block but pairs the tails the other way round).
+- AAIPathFinder `GetClosestReachableNode` matches: `vGoal` and `vStart`
+  are copy-initialised from the position, and an unused `TVector4` after
+  `vStart` gives the original's 0x90 frame (no instruction touches that
+  slot; same pattern as AGndMotorComponent's fn_7F0B6918).
 
 ## game/ABarHudElement (.rodata counted)
 
