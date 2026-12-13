@@ -159,7 +159,10 @@ void AWalker::Unk7F082B5C(TFLOAT a_fDeltaTime)
         // The beam follows the point between the two fingers.
         TVector4 vFirst;
         TVector4 vSecond;
-        TVector4 vUnused; // the original frame has an unused vector here (0x28)
+        // FRAMEGAP: the original's frame has a 16-byte slot here (0x28)
+        // that no instruction touches. An unused local here matches but is
+        // not written (no padding locals); see docs/prodg_notes.md "Frame
+        // gaps".
         TMatrix44 mFirst;
         TMatrix44 mSecond;
         {
@@ -394,7 +397,10 @@ void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         ANTCharEntity *pChar = this;
         TVector4 vFirst;
         TVector4 vSecond;
-        TVector4 vUnused; // the original frame has an unused vector here (0x28)
+        // FRAMEGAP: the original's frame has a 16-byte slot here (0x28)
+        // that no instruction touches. An unused local here matches but is
+        // not written (no padding locals); see docs/prodg_notes.md "Frame
+        // gaps".
         TMatrix44 mFirst;
         TMatrix44 mSecond;
         {

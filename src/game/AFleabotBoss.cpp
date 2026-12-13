@@ -211,7 +211,10 @@ TVector4 AFleabotBoss::Unk7F0FF8CC()
     }
     if (GetUnk410() == 3 || GetUnk410() == 4) {
         TString8 oName((T2Allocator *)TNULL);
-        TVector4 vUnused; // a 16-byte local the original never touches
+        // FRAMEGAP: the original's frame has a 16-byte slot here (0x28)
+        // that no instruction touches. An unused local here matches but is
+        // not written (no padding locals); see docs/prodg_notes.md "Frame
+        // gaps".
         oName.Format("FleabBossPropTrigger");
         ANTWorldEntity *pTrigger = ANTWorldEntity::Unk7F0835F0(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
@@ -578,7 +581,10 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
             return;
         }
         TVector4 vVelocity;
-        TVector4 vUnused; // a 16-byte local the original never touches (as AMiniFleabot's)
+        // FRAMEGAP: the original's frame has a 16-byte slot here (0x18), as
+        // AMiniFleabot's, that no instruction touches. An unused local here
+        // matches but is not written (no padding locals); see
+        // docs/prodg_notes.md "Frame gaps".
         TVector4 vGun;
         TMatrix44 oTransform;
         {

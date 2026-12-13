@@ -905,7 +905,10 @@ TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLO
     if (iCount > 100)
         iCount = 100;
 
-    TVector4 vUnused; // a 16-byte local the original never touches (the box test declares a vNormal here)
+    // FRAMEGAP: the original's frame has a 16-byte slot here (the box test
+    // declares a vNormal at this point) that no instruction touches. An
+    // unused local here matches but is not written (no padding locals); see
+    // docs/prodg_notes.md "Frame gaps".
     TVector4 vWorld;
     TUnk7F065644Hits oHits;
     TUnk7F065644Hit oHit;
@@ -1323,7 +1326,10 @@ TBOOL TUnk7F064C68::Unk7F065F5C(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
     TINT iCount = pBox->GetNbTouchedPrimitives();
     const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
     TVector4 vWorld;
-    TVector4 vUnused; // a 16-byte local the original never touches
+    // FRAMEGAP: the original's frame has a 16-byte slot here, between
+    // vWorld and vNormal, that no instruction touches. An unused local here
+    // matches but is not written (no padding locals); see
+    // docs/prodg_notes.md "Frame gaps".
     TVector4 vNormal;
     for (TINT i = 0; i < iCount; i++) {
         void *apVertices[3];
@@ -1371,8 +1377,10 @@ void TUnk7F064C68::Unk7F065CCC(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVect
         return;
     TINT iCount = pBox->GetNbTouchedPrimitives();
     const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
-    TVector4 vWorld;
-    TVector4 vUnused; // a 16-byte local the original never touches
+    // FRAMEGAP: the original's frame has 32 bytes here, before vNormal,
+    // that no instruction touches (this function never uses a vWorld, as
+    // Unk7F065F5C does). Unused locals here match but are not written (no
+    // padding locals); see docs/prodg_notes.md "Frame gaps".
     TVector4 vNormal;
     for (TINT i = 0; i < iCount; i++) {
         TINT iFace = *pFaces++;

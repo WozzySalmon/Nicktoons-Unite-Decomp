@@ -21751,3 +21751,28 @@ Not fixed:
   original loads all four words of the up vector before storing any of
   them into `vDown`; ours loads w after the negation's loads (copy forms,
   reference locals and per-component negation: no change).
+
+## FRAMEGAP sweep (padding locals removed)
+
+- Every unused local that only padded the stack frame is gone (CLAUDE.md,
+  "No padding locals"); each spot has a `// FRAMEGAP:` comment and the
+  function is logged `parked`. `rg FRAMEGAP src/` lists them. Older notes in
+  this file that say a function "matches with an unused `TVector4`" describe
+  the state before this sweep.
+- Matches lost: ABINKMoviePlayer `CreateSurfaces` (16 off, 32 bytes; maybe
+  four `TVector2` temporaries for `m_oRect`), AGndMotorComponent
+  `fn_7F0B6918` (87), APlayerBehaviour `Unk7F0B1CB0` (6; unit unlinked),
+  AGiantClam `Unk7F082B5C` (32; unit unlinked), ACalamitous `Unk7F11757C`
+  (15), AFleabotBoss `Unk7F0FF8CC` (23), TUnk7F06A114 `Unk7F06B528` (32;
+  the camera reader keeps a target and eye at those offsets), AAIMoveProbe
+  `ProbeGround` (46; OpenToshi's has a `vNormal` there), plus this
+  session's AAIPathFinder, AActor, TUnk7F053798 and ADoomsdayTrooper ones.
+- Already near misses, now marked too: AJellyFishHarvester `Unk7F0E4AA8`
+  (64 bytes), AMiniFleabot and AFleabotBoss `Unk7F080534`, AWalker
+  `Unk7F082B5C` and `Unk7F080534`, Unk7F064A8C `fn_7F065644`,
+  `fn_7F065F5C`, `fn_7F065CCC` (32 bytes: neither its `vWorld` nor the
+  padding vector was ever used).
+- Not padding (their constructors or initialisers emit code, so they stay):
+  ASSeqController's two strings, AAINetwork's vector and `avUnused`,
+  ANamedAnimationSet, AEnemyTrigger's `TPString8`, AGoddardISD's `Unk24()`
+  result, AAINetworkCreationState's `PickGround` out-parameter.

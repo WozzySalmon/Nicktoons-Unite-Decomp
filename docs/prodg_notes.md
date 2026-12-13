@@ -2168,8 +2168,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   constructor's stores (two `TDList<T>::Iterator`s: `stw r0,0x8(r1)` and
   `0xc(r1)` with nothing reading them); an unused `TVector4` (empty
   constructor) leaves only 16 bytes of frame. Look at sibling functions of
-  the same unit: Nicktoons Unite!'s regions reader has two unused vectors
-  exactly where the cameras reader keeps its target and eye.
+  the same unit: Nicktoons Unite!'s regions reader has a 32-byte gap
+  exactly where the cameras reader keeps its target and eye. Locals whose
+  constructor emits code (as the iterators above) are real and stay; ones
+  that emit nothing are not written here (see "Frame gaps" below).
 - **Frame gaps (`FRAMEGAP`):** when the original's frame has a slot no
   instruction touches and only an unused local reproduces it, the project
   does not write that local (CLAUDE.md, "No padding locals"). The spot gets a
@@ -2177,6 +2179,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   is logged `parked`. Find them with `rg FRAMEGAP src/`; the aim is to find
   what real code left the slot (a temporary, an inline's local, a block
   scope).
+  The older padding locals were removed the same way (12 files; APlayerBehaviour
+  and AGiantClam stopped linking). A second opinion (the Neon review) judged
+  most of them likely dead locals in the original source, so the gaps may
+  come back later as an owner-approved exception with their own tag; until
+  then they stay parked.
 - **Constants passed to inline functions inside a loop end up in saved
   registers.** `mat->SetTextureNum(3); mat->SetTexture(1, TNULL);` puts 3
   and 0 in callee-saved registers before the loop (`li r21,3; li r22,0`);

@@ -136,9 +136,10 @@ const TFLOAT s_aafAGndMotorComponentAxes[3][4] = {
 void AGndMotorComponent::Unk7F0B6918()
 {
     TVector4 vCentre = GetOwner()->Unk7F0847A8();
-    // Never used: the original's frame has an unused 16-byte slot here,
-    // between the centre (0x8) and the box (0x28).
-    TVector4 vUnused;
+    // FRAMEGAP: the original's frame has a 16-byte slot here (0x18),
+    // between the centre (0x8) and the box (0x28), that no instruction
+    // touches. An unused local here matches but is not written (no padding
+    // locals); see docs/prodg_notes.md "Frame gaps".
     TVector4 vBox = *GetOwner()->Unk7F084640();
     ANTCharEntity *pOwner = GetOwner();
     TUnk7F068444 *pHit =

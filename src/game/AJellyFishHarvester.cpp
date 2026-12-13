@@ -453,8 +453,10 @@ void AJellyFishHarvester::Unk7F0E4AA8()
     vPos = oMatrix.GetTranslation();
     m_pModel550->Unk7F05BEC0(vPos);
     vPos.y -= 0.5f;
-    // 0xC8..0x107 of the original frame: a matrix nothing uses.
-    TMatrix44 mUnused;
+    // FRAMEGAP: the original's frame has a 64-byte slot here (0xC8-0x107, a
+    // matrix's size) that no instruction touches. An unused local here
+    // matches but is not written (no padding locals); see
+    // docs/prodg_notes.md "Frame gaps".
     TMatrix44 oBase;
     if (pTarget != TNULL) {
         vFacing = pTarget->m_vTranslation - m_vTranslation;

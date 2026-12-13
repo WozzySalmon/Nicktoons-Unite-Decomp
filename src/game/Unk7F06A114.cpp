@@ -406,10 +406,12 @@ void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
     TDList<PProperty>::Iterator itEnd = (PProperty *)a_pRegions->m_llProperties.End();
     for (TINT i = 0; it != itEnd; ++it, i++) {
         const PProperties *pProperties = it->GetValue().GetProperties();
-        // Unused: the camera reader (fn_7F06B158) has its target and eye at
-        // the same stack offsets, and the original frame keeps their space.
-        TVector4 vTarget;
-        TVector4 vEye;
+        // FRAMEGAP: the original's frame has 32 bytes here that no
+        // instruction touches. The camera reader (fn_7F06B158) keeps its
+        // target and eye at the same offsets, so they may be leftover
+        // vTarget/vEye locals. An unused local here matches but is not
+        // written (no padding locals); see docs/prodg_notes.md "Frame
+        // gaps".
         TVector4 vCenter;
         TVector4 vAxis0;
         TVector4 vAxis1;
