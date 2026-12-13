@@ -345,17 +345,12 @@ void ASkinMaterialHAL::PostRender()
     Unk8003E024(1);
 }
 
-TUnk7F049A14Entry::TUnk7F049A14Entry()
+void TUnk7F049A14Entry::Unk7F049A14()
 {
-    TINT i = 0, j = 0;
-
-    if (m_aUnk0C[0] != 0xFF) {
-        do {
-            TUINT8 idx = m_aUnk0C[i++];
-            Unk8003E4B8(&s_aSkinMatrices[idx], j);
-            Unk8003E508(&s_aSkinEndMatrices[idx], j);
-            j += 3;
-        } while (i <= 9 && m_aUnk0C[i] != 0xFF);
+    for (TINT i = 0; i <= 9 && m_aUnk0C[i] != 0xFF; i++) {
+        TUINT8 idx = m_aUnk0C[i];
+        Unk8003E4B8(&s_aSkinMatrices[idx], i * 3);
+        Unk8003E508(&s_aSkinEndMatrices[idx], i * 3);
     }
     Unk8003E2D0((TINT)(TUINT)m_pUnk00, (TINT)m_uiUnk04);
 }
@@ -505,7 +500,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
     Unk80015744(s_aSkinMatrices, iNum * 0x30);
     Unk80015744(s_aSkinEndMatrices, iNum * 0x30);
     for (TINT i = 0; i < pTex->m_iUnk10; i++)
-        new (&pTex->m_pUnk0C[i]) TUnk7F049A14Entry;
+        pTex->m_pUnk0C[i].Unk7F049A14();
 }
 
 TBOOL ASkinMaterialHAL::Unk7F04A264(TTexture *a_pTexture)

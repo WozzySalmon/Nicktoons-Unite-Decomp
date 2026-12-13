@@ -6,7 +6,10 @@
 // The 0x18-byte texture-list entry read by ASkinMaterialHAL's helpers.
 class TUnk7F049A14Entry {
 public:
-    TUnk7F049A14Entry();
+    // Loads the matrix pair of each bone index in m_aUnk0C (up to ten,
+    // 0xFF ends the list), then hands m_pUnk00/m_uiUnk04 to fn_8003E2D0.
+    // Not a constructor: it does not return this.
+    void Unk7F049A14();
     void *m_pUnk00;             // 0x0: data passed to fn_80015714
     TUINT m_uiUnk04;            // 0x4: its size
     TUINT8 m_aUnk08[0x4];       // 0x8..0xB
