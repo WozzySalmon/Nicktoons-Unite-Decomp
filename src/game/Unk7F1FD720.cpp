@@ -181,7 +181,7 @@ void TUnk7F1FD720::Unk7F1FE190(TFLOAT a_fDeltaTime, TINT a_iRing)
 {
     m_afScale[a_iRing - 5] += a_fDeltaTime * 1.5f;
     TFLOAT fScale = m_afScale[a_iRing - 5];
-    m_aModels[a_iRing]->SetUnk20(fScale);
+    SetModelUnk20(m_aModels[a_iRing], fScale);
     m_afLife[a_iRing] -= a_fDeltaTime;
     if (!(m_afLife[a_iRing] >= 0.0f))
         m_afLife[a_iRing] = 0.0f;

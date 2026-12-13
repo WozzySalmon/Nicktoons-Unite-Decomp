@@ -178,14 +178,14 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
             fScale = m_fUnk60 * 10.0f * 0.75f + 0.5f;
         } else if (!(m_fUnk60 > 0.2f)) {
             fScale = (m_fUnk60 - 0.1f) * 10.0f * -0.25f + 1.25f;
-            m_pUnk4C->SetUnk20(fScale);
+            SetModelUnk20(m_pUnk4C, fScale);
         } else {
             if (m_pUnk54) {
                 m_pUnk54->Unk7F05C5A0(0.0f);
                 m_pUnk54->Unk7F05C010(1);
             }
             if (m_pUnk50) {
-                m_pUnk50->SetUnk20(0.01f);
+                SetModelUnk20(m_pUnk50, 0.01f);
                 m_pUnk50->Unk7F05C5A0(1.0f);
                 m_pUnk50->Unk7F05C010(1);
             }
@@ -194,7 +194,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
             m_fUnk64 = 0.0f;
         }
         if (m_pUnk4C)
-            m_pUnk4C->SetUnk20(fScale);
+            SetModelUnk20(m_pUnk4C, fScale);
         break;
     }
     case 3: {
@@ -204,12 +204,12 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         if (m_pUnk50) {
             if (!(m_fUnk64 <= 1.0f)) {
                 m_fUnk64 = 0.0f;
-                m_pUnk50->SetUnk20(0.01f);
+                SetModelUnk20(m_pUnk50, 0.01f);
                 m_pUnk50->Unk7F05C5A0(1.0f);
                 m_pUnk50->Unk7F05C010(1);
             } else {
                 TFLOAT fSize = m_fUnk64 * 3.0f;
-                m_pUnk50->SetUnk20(fSize);
+                SetModelUnk20(m_pUnk50, fSize);
                 TFLOAT fAlpha = 1.0f - m_fUnk64;
                 if (!(fAlpha > 0.0f))
                     m_pUnk50->Unk7F05C010(0);
@@ -233,7 +233,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
                 if (m_pUnk54) {
                     m_pUnk54->Unk7F05C5A0(fSin * (fMax - fMin) + fMin);
                     TFLOAT fGlow = fSin * 0.5f + 1.0f;
-                    m_pUnk54->SetUnk20(fGlow);
+                    SetModelUnk20(m_pUnk54, fGlow);
                 }
                 m_fUnk68 = fSin * 0.5f + 1.0f;
             }
@@ -370,7 +370,7 @@ void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rU
 {
     if (!m_pUnk4C) {
         m_pUnk4C = lbl_801958A0->Unk7F05F25C(TString8("planktonpoppermine"));
-        m_pUnk4C->SetUnk20(0.5f);
+        SetModelUnk20(m_pUnk4C, 0.5f);
         m_pUnk4C->Unk7F05C010(1);
     }
     if (!m_pUnk50) {

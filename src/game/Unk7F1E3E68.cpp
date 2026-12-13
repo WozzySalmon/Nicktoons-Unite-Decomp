@@ -185,7 +185,7 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
     m_aModels[3]->Unk7F05C5A0(fAlpha);
 
     m_fUnk18 = m_fUnk14 * a_fDeltaTime + m_fUnk18;
-    m_aModels[0]->SetUnk20(m_fUnk18);
+    SetModelUnk20(m_aModels[0], m_fUnk18);
     TVector4 vScale = TVector4::VEC_ZERO;
     vScale.x = vScale.z = m_fUnk18 * 1.65f;
     vScale.y = 1.5f;

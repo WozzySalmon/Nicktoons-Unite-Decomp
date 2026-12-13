@@ -99,8 +99,6 @@ public:
     // Sets the vector at 0x20 (TUnk7F1D9EBC's glow scale goes through an
     // inline like this: the copy reads the source from the frame).
     void SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
-    // The same value in x, y and z and 1 in w (APropShieldGenerator's glow).
-    void SetUnk20(TFLOAT a_fValue) { m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f); }
     void SetUnk50(const TVector4 &a_rVec) { m_vUnk50 = a_rVec; }
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     // Applies a vector to the model's FX state (AProjectileDebris).
@@ -152,6 +150,16 @@ public:
     // Scales the model's size (called by the two pickup helpers).
     void Unk7F05D520(TFLOAT a_fUnk) __asm__("fn_7F05D520");
 };
+
+// The same value in x, y and z of the vector at 0x20 and 1 in w (the glow
+// scale of APropShieldGenerator and APropPortal). A free inline function,
+// not a member: as a member of this class with a vtable it would get an
+// out-of-line copy in AModelInstance's unit, whose original has no copy
+// and no trailing 1.0f.
+inline void SetModelUnk20(AModelInstance *a_pModel, TFLOAT a_fValue)
+{
+    a_pModel->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
+}
 
 // Compares the first word of a TRef's pointer with a_iUnk (defined in game/ADoomsdayTrooper.cpp).
 TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<AModelInstance> *a_pRef);

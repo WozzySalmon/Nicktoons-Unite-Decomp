@@ -257,11 +257,11 @@ void APropShieldGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_pUnk180->Unk7F05C5A0(fPulse * 0.125f + 0.875f);
             TFLOAT fGlow = sinf(m_fUnk1C0 * (ms_fTwoPi * 1.5f)) * 0.10000000149011612f + 1.100000023841858f;
             if (m_pUnk184)
-                m_pUnk184->SetUnk20(fGlow);
+                SetModelUnk20(m_pUnk184, fGlow);
             for (TINT i = 0; i < 2; i++) {
                 AModelInstance *pPart = m_apUnk188[i].Get();
                 if (pPart)
-                    pPart->SetUnk20(fGlow);
+                    SetModelUnk20(pPart, fGlow);
             }
 
             m_oUnk190.Unk7F1F6ED4(a_fDeltaTime);

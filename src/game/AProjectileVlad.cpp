@@ -95,7 +95,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
 
         if (m_pUnk48) {
             m_pUnk48->GetModelRef()->Unk7F05BEC0(m_vUnk10);
-            m_pUnk48->GetModelRef()->SetUnk20(fScale);
+            SetModelUnk20(m_pUnk48->GetModelRef(), fScale);
         }
 
         TFLOAT fTwoPi = lbl_801984D0;
@@ -106,13 +106,13 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
             m_aModel50[0]->Unk7F05BEC0(m_vUnk10);
             m_aModel50[0]->Unk7F05C5A0(fSin * 0.5f + 0.5f);
             m_aModel50[0]->m_fUnk30 = fSpread;
-            m_aModel50[0]->SetUnk20(fScale);
+            SetModelUnk20(m_aModel50[0], fScale);
         }
         if (m_aModel50[1]) {
             m_aModel50[1]->Unk7F05BEC0(m_vUnk10);
             m_aModel50[1]->Unk7F05C5A0(fCos * 0.5f + 0.5f);
             m_aModel50[1]->m_fUnk30 = -fSpread;
-            m_aModel50[1]->SetUnk20(fScale);
+            SetModelUnk20(m_aModel50[1], fScale);
         }
         if (m_pUnk74) {
             m_pUnk74->SetPosition(vStart);
@@ -338,7 +338,7 @@ void AProjectileVlad::Unk7F174750(TFLOAT a_fDeltaTime, TINT a_iIndex)
 {
     m_afUnk6C[a_iIndex] = a_fDeltaTime * 1.5f + m_afUnk6C[a_iIndex];
     TFLOAT fValue = m_afUnk6C[a_iIndex];
-    m_aModel5C[a_iIndex]->SetUnk20(fValue);
+    SetModelUnk20(m_aModel5C[a_iIndex], fValue);
     m_afUnk64[a_iIndex] -= a_fDeltaTime;
     if (!(m_afUnk64[a_iIndex] >= 0.0f))
         m_afUnk64[a_iIndex] = 0.0f;

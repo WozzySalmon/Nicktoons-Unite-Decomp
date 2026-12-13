@@ -66,6 +66,10 @@ TFLOAT T2GUIFont::GetLinesMargin()
     return 0.0f;
 }
 
+// The original has an unread 0.0f between GetLinesMargin's and
+// GetTextWidth's constants: a function the linker removed (TSTRIPPED).
+static TSTRIPPED TFLOAT T2GUIFont_StrippedC() { return 0.0f; }
+
 TFLOAT T2GUIFont::GetTextWidth(const TWCHAR *a_wszText, TFLOAT a_fScale)
 {
     if (a_wszText && m_pFontDef)

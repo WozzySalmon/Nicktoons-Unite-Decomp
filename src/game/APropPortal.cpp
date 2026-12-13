@@ -187,10 +187,10 @@ void APropPortal::Unk7F1336C4(TFLOAT a_fScale)
 {
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->SetUnk20(a_fScale);
+        SetModelUnk20(ref.Get(), a_fScale);
     }
     if (m_refUnk18C.Get())
-        m_refUnk18C->SetUnk20(a_fScale);
+        SetModelUnk20(m_refUnk18C.Get(), a_fScale);
 }
 
 TBOOL APropPortal::Unk5(TINT a_iUnk, void *a_pUnk)

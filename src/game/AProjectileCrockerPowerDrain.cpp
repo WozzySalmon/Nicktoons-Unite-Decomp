@@ -259,7 +259,7 @@ void AProjectileCrockerPowerDrain::Unk7F16F2D0()
 void AProjectileCrockerPowerDrain::Unk7F16F350(TFLOAT a_fDeltaTime, TINT a_iIndex)
 {
     m_afRingScales[a_iIndex] += a_fDeltaTime * 1.5f;
-    m_aRings[a_iIndex]->SetUnk20(m_afRingScales[a_iIndex]);
+    SetModelUnk20(m_aRings[a_iIndex], m_afRingScales[a_iIndex]);
     m_afRingTimes[a_iIndex] -= a_fDeltaTime;
     if (!(m_afRingTimes[a_iIndex] >= 0.0f))
         m_afRingTimes[a_iIndex] = 0.0f;

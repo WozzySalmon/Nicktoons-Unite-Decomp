@@ -137,6 +137,14 @@ void Unk7F05D258(AModelInstance *a_pThis) __asm__("fn_7F05D258");
 // LookAtDirection does the same (TMatrix44::Unk7F2933F8).
 void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("fn_7F05C418");
 
+// Stand-in for the constants of a function stripped from the retail build
+// (the original has them just before the constructor's).
+static TSTRIPPED void AModelInstance_StrippedUnitA(TFLOAT *a_pValues)
+{
+    a_pValues[0] = 1.0f;
+    a_pValues[1] = 0.0f;
+}
+
 // The model instance's constructor: the defaults of its transform state and
 // the hook it leaves in the transform object.
 AModelInstance::AModelInstance(TUnk7F05ABDC *a_pModel, TUnk7F2A7624 *a_pTransform, TINT a_iUnk)
@@ -325,13 +333,7 @@ void AModelInstance::Unk7F05C25C(TINT a_iBone, TMatrix44 &a_rMatrix)
     a_rMatrix.Multiply(mBone);
 }
 
-// Stand-ins for the constants of two functions stripped from the retail build.
-static TSTRIPPED void AModelInstance_StrippedUnitA(TFLOAT *a_pValues)
-{
-    a_pValues[0] = 1.0f;
-    a_pValues[1] = 0.0f;
-}
-
+// Stand-in for the constants of a function stripped from the retail build.
 static TSTRIPPED TFLOAT AModelInstance_StrippedOne() { return 1.0f; }
 
 // Builds a matrix that looks along a direction, with the up axis +Y (the
