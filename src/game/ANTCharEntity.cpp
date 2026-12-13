@@ -1289,9 +1289,8 @@ void ANTCharEntity::Unk7F07DD00(TINT a_iState, const TVector4 *a_pTarget)
         vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk08 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk08);
         m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk08, -15.0f);
         m_oComponents.m_pMotor->Unk7F0BB154(vJump * 0.1f, 0.0f, -15.0f);
-        TVector4 vFacing;
-        vFacing = vJump;
-        vFacing.Negate3();
+        TVector4 vFacing = vJump;
+        vFacing.Negate3(vFacing);
         vFacing.NormaliseXZ();
         m_oComponents.m_pMotor->Unk25(vFacing);
         m_oComponents.m_pMotor->Unk7F0BB174(0);
