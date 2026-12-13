@@ -11,6 +11,7 @@
 #include "toshi/TRef.h"
 #include "game/TUnk8010DBA0.h"
 #include "game/TUnk7F05DBBC.h"
+#include "game/AGUITextureFactory.h"
 #include "game/AModelLoader.h"
 #include "game/ASkinShader.h"
 #include "game/ASkinMaterial.h"

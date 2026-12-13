@@ -8,7 +8,7 @@
 #include "toshi/T2DList.h"
 #include "toshi/TString8.h"
 #include "toshi/TRef.h"
-#include "game/AGUITextureFactory.h"
+#include "toshi/TRefCounted.h"
 
 class TMaterial;
 class ASpriteTexture;

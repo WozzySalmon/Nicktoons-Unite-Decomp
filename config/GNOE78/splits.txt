@@ -841,8 +841,46 @@ game/AModelLoader.cpp:
 	.rodata     start:0x8004F478 end:0x8004F588
 
 game/Unk7F05EF50.cpp:
-	.vmtext     start:0x7F05EF50 end:0x7F062D44
+	.vmtext     start:0x7F05EF50 end:0x7F060420
+	.rodata     start:0x8004F588 end:0x8004F5D4
+
+game/Unk7F060420.cpp:
+	.vmtext     start:0x7F060420 end:0x7F060754
+	.rodata     start:0x8004F5D4 end:0x8004F65C
+
+game/Unk7F060754.cpp:
+	.vmtext     start:0x7F060754 end:0x7F06095C
+	.rodata     start:0x8004F65C end:0x8004F6E0
+
+game/Unk7F06095C.cpp:
+	.vmtext     start:0x7F06095C end:0x7F060AB4
+	.rodata     start:0x8004F6E0 end:0x8004F764
+
+game/Unk7F060AB4.cpp:
+	.vmtext     start:0x7F060AB4 end:0x7F060BF0
+	.rodata     start:0x8004F764 end:0x8004F7E4
+
+game/Unk7F060BF0.cpp:
+	.vmtext     start:0x7F060BF0 end:0x7F060D94
+	.rodata     start:0x8004F7E4 end:0x8004F7F0
+
+game/Unk7F060D94.cpp:
+	.vmtext     start:0x7F060D94 end:0x7F06139C
+	.rodata     start:0x8004F7F0 end:0x8004F840
+
+game/Unk7F06139C.cpp:
+	.vmtext     start:0x7F06139C end:0x7F062284
+	.rodata     start:0x8004F840 end:0x8004F920
+
+game/Unk7F062310.cpp:
+	.vmtext     start:0x7F062284 end:0x7F062634
+	.rodata     start:0x8004F920 end:0x8004FA30
+
+game/Unk7F062634.cpp:
+	.vmtext     start:0x7F062634 end:0x7F062D44
 	.ctors      start:0x7F314A3C end:0x7F314A40
+	.rodata     start:0x8004FA30 end:0x8004FAE0
+	.bss        start:0x80125800 end:0x80126804
 
 game/Unk7F062D44.cpp:
 	.vmtext     start:0x7F062D44 end:0x7F064A8C

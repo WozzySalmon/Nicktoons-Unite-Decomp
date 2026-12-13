@@ -1,0 +1,64 @@
+// Unit 0x7F060AB4-0x7F060BF0.
+#include <new>
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TRenderInterface.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnk7F053798.h"
+#include "game/TUnk80195870.h"
+#include "game/ALoadingScreenState.h"
+#include "toshi/TTRB.h"
+#include "toshi/TModel.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TUtil.h"
+#include "game/AModelLoader.h"
+#include "game/ASkinShader.h"
+#include "game/ASkinMesh.h"
+#include "game/ASkinMaterialHAL.h"
+#include "game/AWorldShader.h"
+#include "game/AWorldMesh.h"
+#include "game/AWorldShaderHAL.h"
+#include "game/AFXShader.h"
+#include "game/AFXMesh.h"
+#include "game/AFXShaderHAL.h"
+#include "game/AGUITextureFactory.h"
+#include "game/TUnk7F060BF0.h"
+#include "game/TUnk7F062634.h"
+#include "game/TUnk7F0613D4.h"
+#include "toshi/TVertexFactoryResourceInterface.h"
+#include "toshi/TIndexFactoryResourceInterface.h"
+#include "toshi/TScene.h"
+#include "dolphin/gx.h"
+#include "toshi/TFile.h"
+#include "game/ASkinMaterial.h"
+#include "toshi/TRenderGCInterface.h"
+#include "toshi/TUnk7F2B45F4.h"
+
+struct TUnkWorldMeshData {
+    TUINT8 m_aUnk00[0x28];
+    const TCHAR *m_szMaterial; // 0x28
+};
+
+void AModelLoader::Unk7F060AB4(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
+{
+    TINT iMesh = 0;
+    AWorldShader *pShader = AWorldShader::ms_pSingleton;
+    TINT iNumMeshes = a_pInfo->m_uiNumMeshes + a_pInfo->m_uiNumMeshes2;
+    TUnk80196130 *pDefault = TUnk80196130::ms_pSingleton;
+    for (; iMesh < iNumMeshes; iMesh++) {
+        TCHAR szName[0x80];
+        TStringManager::String8Format(szName, 0x80, "W%dC%dM%d", 0, 0, iMesh);
+        TUnkWorldMeshData *pData = static_cast<TUnkWorldMeshData *>(a_pTRB->GetSymbolAddress(szName));
+        AWorldMesh *pMesh = pShader->CreateMesh(0);
+        static_cast<AWorldMeshHAL *>(pMesh)->Unk7F04E78C(reinterpret_cast<TUnk7F04E78C *>(pData));
+        TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, TNULL);
+        if (pMaterial == TNULL) {
+            pMaterial = pShader->CreateMaterial(0);
+            static_cast<AWorldMaterial *>(pMaterial)->Create(0);
+            pMaterial->SetFlags(1, 0);
+            pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
+            pMaterial->m_iNumTex = 1;
+        }
+        pMesh->m_pMaterial = pMaterial;
+        a_pLOD->ppMeshes[iMesh] = pMesh;
+    }
+}

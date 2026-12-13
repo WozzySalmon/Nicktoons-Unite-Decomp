@@ -2,6 +2,23 @@
 
 Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.md) (active `NonMatching` unit; remove this file once `Matching`).
 
+## Split into ten units
+
+- The original was ten source files (ten `"bad_alloc"` blocks in its
+  `.rodata`); it is now `Unk7F05EF50`, `Unk7F060420`, `Unk7F060754`
+  (effect mesh maker), `Unk7F06095C` (skin), `Unk7F060AB4` (world),
+  `Unk7F060BF0`, `Unk7F060D94`, `Unk7F06139C`, `Unk7F062310` (code from
+  0x7F062284) and `Unk7F062634`. The notes below that say
+  `game/Unk7F05EF50.cpp` refer to the whole range.
+- Linked: `Unk7F060420`, `Unk7F060BF0`, `Unk7F060D94`, `Unk7F062634`.
+  `Unk7F062634` owns `.bss` 0x80125800-0x80126804 (the block pool), defines
+  the CollisionMask table, and its `_GLOBAL_.I` was renamed
+  (the original's is named after the map tree's constructor, a template
+  instance the original emitted in that file and the linker dropped).
+- `AModelLoader.h` no longer includes `AGUITextureFactory.h`: its
+  `TTextureFactory.h` static inlines put two HAL name strings into every
+  pool. `AModelLoader.cpp` and `TUnk7F057970.cpp` include it themselves.
+
 ## game/Unk7F055728.cpp (0x7F055728-0x7F05DBBC, in progress, NonMatching)
 
 <!-- archive: L12297-L12303 -->

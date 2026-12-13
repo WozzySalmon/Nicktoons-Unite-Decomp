@@ -49,6 +49,7 @@
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnkGUIElement.h"
 #include "game/AKeyFrameLibraryManager.h"
+#include "game/AGUITextureFactory.h"
 #include "game/AModelLoader.h"
 #include "game/ASkinShaderHAL.h"
 #include "game/ASpriteShaderHAL.h"
