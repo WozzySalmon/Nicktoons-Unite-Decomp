@@ -109,7 +109,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   initialises a variable and two when it is assigned:** `TVector4 v = a - b;`
   copies the operator's local into `v`; `m = a - b;` copies it into a
   return temporary and then into `m`. Count the copies in the disassembly to
-  tell the two apart.
+  tell the two apart. In the assigned form the return temporary takes its
+  slot before the operator's local, so both sit above every named local and
+  above a block-scoped TRef declared earlier (`mOut = mLocal * mBone;` in
+  AWeaponQuarterBackGear::Unk7F198708: named matrices at 0x8-0x88, TRef at
+  0xC8, temporary 0xD0, the operator's local 0x110).
 
 <!-- archive: L1963-L1969 -->
 - **Variables of a nested block get their stack slots when the block is
