@@ -366,6 +366,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:576` (L2768-L2773) — **A constant's place in the pool follows where its value is first
 - `loops_branches_sched.md:584` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
 - `loops_branches_sched.md:592` — A loop's `if (c) { ...; break; }` block moved to the end of the function needs a barrier there (`return;`)
+- `loops_branches_sched.md:613` — Reading a loop's induction registers: pointer compare with no entry test = index loop; increment order follows explicit `p++, i++`; sums through two references
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

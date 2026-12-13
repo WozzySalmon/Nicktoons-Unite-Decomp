@@ -609,3 +609,29 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `(&pParticle->m_fUnk6C)[i]`. And a singleton read before an `if` that
   picks a call argument (`lwz` before the `cmpwi`) is a local taken first:
   `TUnk801958E8 *pManager = GetSingleton();` above the `if`.
+
+## Reading a loop's induction registers
+
+- **A pointer compared against an end address with no test before the
+  first pass** (`cmpw rP, rEnd; ble top` at the bottom, `rEnd = base + 16`)
+  is an index loop with a constant count, `for (i = 0; i < 3; i++)`, whose
+  counter GCC's loop pass replaced by one of its derived pointers
+  (`&table[i * 2]`). A source loop over the pointer itself
+  (`for (p = table; p <= end; p += 2)`) keeps an entry test and compares
+  unsigned (`cmplw`) (AWeaponAirBlaster::Unk7F18BA0C).
+- **The order of the increments at the bottom of a loop** follows the
+  source: an explicit pointer written in the `for` increment comes out
+  where it is written (`ppFunction++, i++` gives the pointer's `addi`
+  before the counter's), and the derived pointers GCC makes itself come
+  after the counter. When a slot pointer's `addi` sits between the
+  counter's and a derived one's, the source had that pointer explicitly
+  (TGUIComponent::Deserialise).
+- **A reference to the loop's element** (`TGUIElement &rElement =
+  pElements[i];`) instead of repeating `pElements[i]` changed which derived
+  pointer was increased first and let GCC hoist the loop's string
+  addresses (TGUIComponent::Serialise).
+- **Sums stored through two reference parameters:** `a_rWidth = ...;
+  a_rHeight = ...;` reloads every array value the second sum reads after
+  the first store (the reference may point into the array). When the
+  original keeps one in a register across the first store, both sums were
+  computed into locals first (TGUIFrameComponent::CalculateOptimisedSize).
