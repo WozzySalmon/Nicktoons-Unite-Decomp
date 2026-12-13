@@ -277,6 +277,13 @@ public:
 
     static PropertySet *ms_oPropertySet __asm__("lbl_80195F8C");
     static PropertySet *ms_oPropertySetOrdered __asm__("lbl_80195F90");
+    // OpenBarnyard's name tables. The pointers aren't const (the original
+    // keeps the tables in .data and .sdata), and the sizes are left out here
+    // so that the code reaches the .sdata ones with lis/addi, not r13.
+    static const TCHAR *ms_csaSizeModeNameStr[];
+    static const TCHAR *ms_csaPlaceModeNameStr[];
+    static const TCHAR *ms_csaOrientationNameStr[];
+    static const TCHAR *ms_csaPlacementNameStr[];
     static TGUIWidgetInfo ms_oWidgetInfo __asm__("lbl_8012E28C");
     static TINT ms_iNumInstances __asm__("lbl_80195FAC");
     static TPString8 *ms_apDirectionNames[NeighbourDirection_NUMOF] __asm__("lbl_8012E3E0");
@@ -328,6 +335,8 @@ struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
     // variable after the ones with the same bit.
     void AddStateVar(const TGUIStateVarInfo &a_rVar);
     const TGUIStateVarInfo *GetStateVarInfo(const TPString8 &a_rName) const __asm__("fn_7F26E3AC");
+    // OpenBarnyard's; the original linker dropped it, its strings remain.
+    TPString8 GetStateExpression(TUINT a_uiMask, TUINT a_uiValue) const TSTRIPPED;
 
     void AddComponentName(const TPString8 &a_rName) { m_aComponentNames.Push(a_rName); }
     // Gives back the component name array's unused capacity (the name is made

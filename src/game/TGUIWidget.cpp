@@ -3,8 +3,6 @@
 // TGUIWidgetInfo.cpp). The class is abstract in this game (its create
 // functions return TNULL).
 #include <new>
-#include "toshi/TTextureFactory.h"
-#include "game/TUnk7F20EFA4.h"
 #include "toshi/TGUIWidget.h"
 #include "toshi/TGUIPropertySpec.h"
 #include "toshi/TGUIManager.h"
@@ -49,6 +47,15 @@ TClass TGUIWidget::ms_oClass("TGUIWidget", &TGUIDeserialisable::ms_oClass, TGUIW
                        sizeof(TGUIWidget), 1);
 
 TFreeList TGUIWidgetAction::ms_oFreeList(0x24, 0, 8, "TGUIWidgetAction");
+
+// Defined before the code: their strings open the unit's .rodata.
+TGUIDeserialisable::PropertySet *TGUIWidget::ms_oPropertySet = TNULL;
+TGUIDeserialisable::PropertySet *TGUIWidget::ms_oPropertySetOrdered = TNULL;
+const TCHAR *TGUIWidget::ms_csaSizeModeNameStr[3] = {"fixed", "preferred", "free"};
+const TCHAR *TGUIWidget::ms_csaPlaceModeNameStr[2] = {"fixed", "managed"};
+const TCHAR *TGUIWidget::ms_csaOrientationNameStr[2] = {"horizontal", "vertical"};
+const TCHAR *TGUIWidget::ms_csaPlacementNameStr[2] = {"before", "after"};
+TINT TGUIWidget::ms_iNumInstances = 0;
 
 //-----------------------------------------------------------------------------
 // TGUIWidgetInfo
@@ -129,13 +136,33 @@ const TGUIStateVarInfo *TGUIWidgetInfo::GetStateVarInfo(const TPString8 &a_rName
     return TNULL;
 }
 
+// The state rule as text ("default", or the state variables joined with
+// " and ", each with "not " when it must be clear).
+TPString8 TGUIWidgetInfo::GetStateExpression(TUINT a_uiMask, TUINT a_uiValue) const
+{
+    if (a_uiMask == 0)
+        return TPString8::Create(TUnk80196050::GetTPString8Pool(), "default");
+
+    TString8 strExpression;
+    TBOOL bFirst = TTRUE;
+    for (TINT i = 0; i < m_aStateVars.Size(); i++) {
+        TUINT uiMask = m_aStateVars[i].m_uiMask;
+        if (uiMask & a_uiMask) {
+            if (!bFirst)
+                strExpression += " and ";
+            if (!(uiMask & a_uiValue))
+                strExpression += "not ";
+            strExpression += m_aStateVars[i].m_strName.GetString();
+            bFirst = TFALSE;
+        }
+    }
+    return TPString8::Create(TUnk80196050::GetTPString8Pool(), strExpression);
+}
+
 //-----------------------------------------------------------------------------
 // TGUIWidget
 //-----------------------------------------------------------------------------
 
-TGUIDeserialisable::PropertySet *TGUIWidget::ms_oPropertySet = TNULL;
-TGUIDeserialisable::PropertySet *TGUIWidget::ms_oPropertySetOrdered = TNULL;
-TINT TGUIWidget::ms_iNumInstances = 0;
 TGUIWidgetInfo TGUIWidget::ms_oWidgetInfo;
 
 // The two stacks of ancestors (lbl_8012E2D8 and lbl_8012E35C): the same
@@ -1510,11 +1537,6 @@ TGUIWidget::NeighbourDirection TGUIWidget::GetDirectionEnum(const TPString8 &a_r
 // The class
 //-----------------------------------------------------------------------------
 
-static const TCHAR *const s_apszSizeModeNames[3] = {"fixed", "preferred", "free"};
-// Declared without a size first: the original reaches this .sdata table with
-// lis/addi, not through r13.
-extern const TCHAR *const s_apszPlaceModeNames[];
-const TCHAR *const s_apszPlaceModeNames[2] = {"fixed", "managed"};
 
 void TGUIWidget::InitialiseClass()
 {
@@ -1542,20 +1564,20 @@ void TGUIWidget::InitialiseClass()
                                                (t_Setter)&TGUIWidget::Set_sizemode_horiz_property,
                                                (t_Getter)&TGUIWidget::Get_sizemode_horiz_property,
                                                PPropertyValue::TYPE_INT, strCategory, TTRUE, &ms_oClass, iSortHint++,
-                                               3, s_apszSizeModeNames);
+                                               3, ms_csaSizeModeNameStr);
     ms_oPropertySet->Push(pSpec1);
     static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec1);
     TGUIPropertySpec *pSpec2 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "sizemode_vert"),
                                                (t_Setter)&TGUIWidget::Set_sizemode_vert_property,
                                                (t_Getter)&TGUIWidget::Get_sizemode_vert_property,
                                                PPropertyValue::TYPE_INT, strCategory, TTRUE, &ms_oClass, iSortHint++,
-                                               3, s_apszSizeModeNames);
+                                               3, ms_csaSizeModeNameStr);
     ms_oPropertySet->Push(pSpec2);
     static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec2);
     TGUIPropertySpec *pSpec3 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "placemode"),
                                                (t_Setter)&TGUIWidget::Set_placemode_property,
                                                (t_Getter)&TGUIWidget::Get_placemode_property, PPropertyValue::TYPE_INT,
-                                               strCategory, TTRUE, &ms_oClass, iSortHint++, 2, s_apszPlaceModeNames);
+                                               strCategory, TTRUE, &ms_oClass, iSortHint++, 2, ms_csaPlaceModeNameStr);
     ms_oPropertySet->Push(pSpec3);
     static_cast<OrderedPropertySet *>(ms_oPropertySetOrdered)->Push(pSpec3);
     TGUIPropertySpec *pSpec4 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "xpos"),
