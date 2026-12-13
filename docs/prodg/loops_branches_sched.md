@@ -635,3 +635,16 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   the first store (the reference may point into the array). When the
   original keeps one in a register across the first store, both sums were
   computed into locals first (TGUIFrameComponent::CalculateOptimisedSize).
+- **A count-down loop with `subic.`/`bne` whose counter `li` comes after a
+  hoisted constant** (`lis rC; li rN,1` before the loop) was written as a
+  counting `for (i = 0; i < N; i++)`: GCC reverses it in the loop pass and
+  emits the new counter's start after the constants it moved out. A
+  hand-written `do { } while (--n)` keeps the `li` first
+  (TUnk7F1CF054::Unk11, `for (i = 0; i < 1; i++) Update(fDt);`).
+- **A hoisted constant that comes after a derived pointer's `li rN,0`**
+  was moved only in the second loop pass, after the first pass had added
+  the derived pointer's start. `tools/loopdump.sh` shows it as "not
+  desirable" in pass 1 and "moved" in pass 2: the original's loop was a
+  few RTL insns smaller in pass 1. An existing inline setter for two
+  stores of the constant (`SetAttachment(4, 4)` instead of
+  `m_iUnk30 = m_iUnk2C = 4;`) was enough (TUnk7F1D06E4::Unk12).

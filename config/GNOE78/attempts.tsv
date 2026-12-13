@@ -2151,3 +2151,8 @@ fn_7F0C404C	game/Unk7F0C3DA8	7F0C404C	claude	2026-12-12	matched	type switch: cas
 fn_7F0C4630	game/Unk7F0C3DA8	7F0C4630	claude	2026-12-12	matched	iterators declared before the inner loop; ClearUnkB8Bit6 through the base
 fn_7F0C4380	game/Unk7F0C3DA8	7F0C4380	claude	2026-12-12	matched	node local from the iterator, IsSet(6), calls through AEnemy*, the empty ANTEntityManager::Unk7F081A60(matrix) call, m_pBehaviour, SetUnkB8Bit6
 _._12TUnk80195AE0	game/Unk7F0C3DA8	7F0C3E60	claude	2026-12-12	matched	delete through AEnemy*; no explicit ms_pSingleton = TNULL (TSingleton's dtor does it)
+fn_7F20DCDC	game/TUnk7F20DA24	7F20DCDC	claude	2026-12-12	nochange	all 6 orders of the three stores, with and without a local for m_uiUnk60: 4 or 5 differ (scheduler keeps 58 before 6c)
+AdjustSuggestions__8AAISteer	game/AAISteer	7F1B64C4	claude	2026-12-12	nochange	j++ moves up by interblock scheduling (inner loop is a 10-block, 88-insn region here; -fno-sched-interblock puts it at the bottom, so the original's loop was bigger); gcse makes &vDirection a reaching reg that is rematerialised (original keeps it in r24); a reference to vDirection/the list, Set, other declaration places: no gain
+fn_7F1CF6AC	game/TUnk7F1CF054	7F1CF6AC	claude	2026-12-12	matched	for (i = 0; i < 1; i++) instead of the do/while count-down (GCC's loop reversal puts li after the hoisted lis)
+fn_7F1D0050	game/TUnk7F1CF054	7F1D0050	claude	2026-12-12	closer	SetAttachment(4, 4): the 4 is hoisted in loop pass 1 (3 -> 1 differ); left: the Push argument's add operand order (cast, + i, local pointer forms all the same)
+fn_7F1D035C	game/TUnk7F1CF054	7F1D035C	claude	2026-12-12	closer	same as fn_7F1D0050 (3 -> 1 differ)

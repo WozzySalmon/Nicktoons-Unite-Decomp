@@ -149,8 +149,8 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
     TUnkGUIElement::Tick(a_fDeltaTime);
 }
 
-// 6 instructions differ: the original sets up the update's constant before
-// the loop counter in each case (lis, then li).
+// The sound manager is updated in a counting loop: GCC reverses it, which
+// puts the counter's li after the hoisted constant's lis.
 TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     const TFLOAT fDt = 0.01f;
@@ -159,10 +159,8 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
         case 0x10:
         case 0x22: {
             ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
-            TINT iCount = 1;
-            do {
+            for (TINT i = 0; i < 1; i++)
                 ASoundManager::ms_pSingleton->Update(fDt);
-            } while (--iCount);
             m_iUnk60--;
             if (m_iUnk60 < 0)
                 m_iUnk60 = m_iUnk5C - 1;
@@ -171,10 +169,8 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
         case 0x11:
         case 0x23: {
             ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
-            TINT iCount = 1;
-            do {
+            for (TINT i = 0; i < 1; i++)
                 ASoundManager::ms_pSingleton->Update(fDt);
-            } while (--iCount);
             m_iUnk60++;
             if (m_iUnk60 >= m_iUnk5C)
                 m_iUnk60 = 0;
@@ -182,11 +178,9 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
         }
         case 0xA: {
             ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
-            TINT iCount = 1;
             m_iUnk64 = Unk14(m_iUnk60);
-            do {
+            for (TINT i = 0; i < 1; i++)
                 ASoundManager::ms_pSingleton->Update(fDt);
-            } while (--iCount);
             return TTRUE;
         }
         }
@@ -313,7 +307,9 @@ static TSTRIPPED TFLOAT TUnk7F1CF054_StrippedOne() { return 1.0f; }
 // The rows of upgrade texts in the frame (the two variants have the same
 // code, each with its own table). fWidth's dead 0.0f start value puts 0.0f
 // first in the constants and keeps its address in r16 for the loop's
-// 0.0f. 5 instructions differ: two li's swap and one add's operands.
+// 0.0f. The text's SetAttachment(4, 4) keeps the loop small enough for its
+// 4 to be hoisted in the first loop pass. 1 instruction differs: the Push
+// argument's add has its operands the other way round.
 void TUnk7F1D06E4::Unk12()
 {
     static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
@@ -331,7 +327,7 @@ void TUnk7F1D06E4::Unk12()
         const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aiTexts[i]);
         fWidth = pFont->GetWidth(wszText, 0.7f);
         m_ppUnk58[i] = new TUnkGUIElement();
-        m_ppUnk58[i]->m_iUnk30 = m_ppUnk58[i]->m_iUnk2C = 1;
+        m_ppUnk58[i]->SetAttachment(1, 1);
         m_ppUnk58[i]->Unk7F2AC944(0.0f, fY, 0.0f);
         m_ppUnk58[i]->SetDimensions(fWidth, fStep);
         m_pUnk50->m_pUnk9C->AddChildTail(m_ppUnk58[i]);
@@ -340,7 +336,7 @@ void TUnk7F1D06E4::Unk12()
         m_ppUnk54[i]->SetText(wszText);
         m_ppUnk54[i]->SetScale(0.7f);
         m_ppUnk54[i]->SetColour(0x15E28FFF);
-        m_ppUnk54[i]->m_iUnk30 = m_ppUnk54[i]->m_iUnk2C = 4;
+        m_ppUnk54[i]->SetAttachment(4, 4);
         m_ppUnk58[i]->AddChildTail(m_ppUnk54[i]);
         m_oStack.Push((TUnkGUIElement *const *)&m_ppUnk54[i]);
         fY += fStep;
@@ -371,7 +367,7 @@ void TUnk7F1D0704::Unk12()
         const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aiTexts[i]);
         fWidth = pFont->GetWidth(wszText, 0.7f);
         m_ppUnk58[i] = new TUnkGUIElement();
-        m_ppUnk58[i]->m_iUnk30 = m_ppUnk58[i]->m_iUnk2C = 1;
+        m_ppUnk58[i]->SetAttachment(1, 1);
         m_ppUnk58[i]->Unk7F2AC944(0.0f, fY, 0.0f);
         m_ppUnk58[i]->SetDimensions(fWidth, fStep);
         m_pUnk50->m_pUnk9C->AddChildTail(m_ppUnk58[i]);
@@ -380,7 +376,7 @@ void TUnk7F1D0704::Unk12()
         m_ppUnk54[i]->SetText(wszText);
         m_ppUnk54[i]->SetScale(0.7f);
         m_ppUnk54[i]->SetColour(0x15E28FFF);
-        m_ppUnk54[i]->m_iUnk30 = m_ppUnk54[i]->m_iUnk2C = 4;
+        m_ppUnk54[i]->SetAttachment(4, 4);
         m_ppUnk58[i]->AddChildTail(m_ppUnk54[i]);
         m_oStack.Push((TUnkGUIElement *const *)&m_ppUnk54[i]);
         fY += fStep;
