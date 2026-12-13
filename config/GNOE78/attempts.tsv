@@ -2071,3 +2071,4 @@ Unk7F082B5C__14AHardDeathZonef	game/AHardDeathZone	7F15FED8	claude	2026-12-12	no
 __static_initialization_and_destruction_0	game/AEntityHash	7F075FCC	claude	2026-12-12	nochange	pool: original emits AEntityHashCallback's vtable (0,__pure_virtual) after TUnk7F076068's; no form tried emits it (in-class TSTRIPPED ctor, stripped helper constructing the callback)
 __static_initialization_and_destruction_0	game/Unk7F1E7DC8	7F1E89A0	claude	2026-12-12	matched	pool: stripped -1.0f stand-in at the end; now counted
 __static_initialization_and_destruction_0	game/AModelLoader	7F05EDC4	claude	2026-12-12	matched	end pointer of the s_aNodes loop: add_relocations lbl_80114F40+0x10800 (dtk named it lbl_80125740)
+Unk7F11ED24__11AAbilityPod	game/Unk7F11C6BC	7F11ED24	claude	2026-12-12	matched	s_avAbilityPodColours is 4 vectors: merged lbl_8012A0B0 into it (size 0x40)
