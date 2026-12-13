@@ -396,7 +396,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
 
     if (bRepeat)
         a_pEvent->StartRepeat();
-    oAxes.ClampMagnitude(0.3f);
+    oAxes.ClampMagnitude(1.0f);
     m_vUnk1C += oAxes;
     return iResult;
 }
