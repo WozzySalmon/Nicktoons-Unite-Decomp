@@ -208,3 +208,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (parsed first), it puts `DeleteRecurse` ahead of the virtuals. Leaving the
   destructor implicit also moves `DeleteRecurse`, but writes an
   out-of-line `_._12TUnk7F046A64` the original lacks.
+
+## Duplicate entity-search callback vtables
+
+- APlayerEntity's search callbacks (`_vt.12TUnk7F0A7C68`,
+  `_vt.12TUnk7F0A7CCC`, 0x18 bytes, one `Unk1` slot) have unreferenced
+  second copies in other units' `.rodata`: APropPickupable (+0x138),
+  Unk7F1617F0 (+0x760) and AWeaponShrinkGun (0x8008E198, merged by dtk into
+  `lbl_8008E190`). AWeaponShrinkGun's own code loads APlayerEntity's copy,
+  so the copies were global and resolved to the first in link order: the
+  pattern of a second template vtable copy (see above), which suggests the
+  callbacks are instances of one class template. Our compiles emit no copy
+  (the classes are plain classes), so each of these units' pools is 0x18
+  short from that point on. Not changed yet: it needs a template whose
+  mangled vtable name the repository replay can emit in each unit.
