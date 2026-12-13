@@ -9,9 +9,23 @@
 // The 0x40-byte record fn_7F16B0DC copies into the vector: a target type,
 // two vectors, three flag bytes, a pooled name and the entity found by that
 // name.
+// The quaternion a new record starts with (in .bss).
+extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+
 class TUnk7F16B0DC {
 public:
-    TUnk7F16B0DC() {}
+    // A new record: the original sets every field through the record's
+    // address (an inline constructor), the pooled name last but one.
+    TUnk7F16B0DC()
+    {
+        m_iUnk0 = -1;
+        m_vUnk10 = TVector4::VEC_ZERO;
+        m_qUnk20 = lbl_8012EEC0;
+        m_ucUnk30 = 1;
+        m_ucUnk31 = 1;
+        m_ucUnk32 = 2;
+        m_pUnk38 = TNULL;
+    }
     TUnk7F16B0DC(const TUnk7F16B0DC &a_rOther)
         : m_iUnk0(a_rOther.m_iUnk0), m_vUnk10(a_rOther.m_vUnk10), m_qUnk20(a_rOther.m_qUnk20),
           m_ucUnk30(a_rOther.m_ucUnk30), m_ucUnk31(a_rOther.m_ucUnk31), m_ucUnk32(a_rOther.m_ucUnk32)

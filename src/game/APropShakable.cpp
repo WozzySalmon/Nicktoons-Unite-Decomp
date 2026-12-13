@@ -35,7 +35,6 @@
 // the spawn records and the global allocator.
 extern TPString8 lbl_80196E78;
 extern TPString8 lbl_80196F54;
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern T2GlobalAllocator lbl_80197624;
 
 // Helpers in other units (names from their addresses).
@@ -110,14 +109,6 @@ void APropShakable::Unk7F16A690(TUnk7F069E78 *a_pProperties)
         if (!pClass)
             continue;
         TUnk7F16B0DC record;
-        record.m_iUnk0 = -1;
-        record.m_vUnk10 = TVector4::VEC_ZERO;
-        record.m_qUnk20 = lbl_8012EEC0;
-        record.m_ucUnk30 = 1;
-        record.m_ucUnk31 = 1;
-        record.m_ucUnk32 = 2;
-        record.m_strUnk34.m_pPtr = TNULL;
-        record.m_pUnk38 = TNULL;
         record.m_iUnk0 = Unk7F0C877C(pClass);
         record.m_qUnk20.Unk7F293890(*pTarget->m_pMatrix);
         record.m_vUnk10 = *pTarget->m_pVector;
