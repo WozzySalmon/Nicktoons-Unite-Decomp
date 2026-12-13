@@ -2030,3 +2030,4 @@ Unk14__12TUnk7F2247B0f	game/Unk7F2247B0	7F225DB4	claude	2026-12-12	nochange	374/
 Unk7F1E9F34__12TUnk7F1E939Cf	game/Unk7F1E939C	7F1E9F34	claude	2026-12-12	matched	block-scoped vOffset per branch, vCamera/vVelocity copy-init in freed slot, (const TVector3 &) for the sound; unit linked
 Unk7F18BA0C__13AWeaponRemedyf	game/AWeaponRemedy	7F1995B8	claude	2026-12-12	closer	163->101: operator*= for velocity, fTwoPi local; an unused TMatrix44 next to vStart (orig frame +0x40) takes it to 46 (not used)
 GetClosestReachableNode__13AAIPathFinderRC8TVector4R12TUnk7F1BF6C0RiiUi	game/AAIPathFinder		claude	2026-12-12	matched	unused TVector4 after vStart (frame 0x90, as fn_7F0B6918)
+Unk7F19D9CC__6AActorP17AAnimatableObjectP25AAnimationBreakpointFrame	game/AActor	7F19D9CC	claude	2026-12-12	matched	unused TVector4 between vDirection and the matrix (orig frame slot 0x28); unit linked
