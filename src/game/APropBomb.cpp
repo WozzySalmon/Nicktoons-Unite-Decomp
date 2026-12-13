@@ -452,6 +452,14 @@ void APropBomb::Unk7F126DE0()
     m_oRef264->Unk7F05BEC0(vPosition);
 }
 
+// A function the original linker dropped left 0.0f, -0.5f and 1.0f here.
+static TSTRIPPED TFLOAT APropBomb_StrippedConstants(TFLOAT a_fValue)
+{
+    if (a_fValue > 0.0f)
+        return -0.5f;
+    return 1.0f;
+}
+
 void APropBomb::Unk7F126EE8()
 {
     TINT iUnk;
@@ -572,6 +580,9 @@ TVector4 APropBomb::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMot
     }
     return TVector4::VEC_ZERO;
 }
+
+// Another dropped function left -1.0f here.
+static TSTRIPPED TFLOAT APropBomb_StrippedMinusOne() { return -1.0f; }
 
 inline TBOOL APropBomb::Unk90() { return TTRUE; }
 
