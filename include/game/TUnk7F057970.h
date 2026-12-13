@@ -36,8 +36,9 @@ public:
     TUnk7F057970();
     void Unk7F0593E4();
     TBOOL Unk7F0592D4(TFLOAT a_fDeltaTime);
+    // a_fUnk is never read (the draw passes 1.0f).
     void Unk7F058B70(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2,
-                     const TVector4 *a_pRow3, TINT a_iMaterial) __asm__("fn_7F058B70");
+                     const TVector4 *a_pRow3, TFLOAT a_fUnk, TINT a_iMaterial) __asm__("fn_7F058B70");
     void Unk7F05954C(TINT a_iMaterial) __asm__("fn_7F05954C");
     void Unk7F0587AC() __asm__("fn_7F0587AC");
     inline void FillDome(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2, const TVector4 *a_pRow3);

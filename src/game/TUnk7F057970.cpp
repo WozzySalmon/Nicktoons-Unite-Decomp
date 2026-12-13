@@ -315,36 +315,35 @@ void TUnk7F057970::Unk7F0587AC()
     if (!(pContext->m_eFlags & TRenderContext::FLAG_FOG))
         bFog = TFALSE;
     TMatrix44 mTurn;
-    mTurn.Set(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+    mTurn.Set(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 10.0f, 0.0f, 1.0f);
     TMatrix44 mView;
     mView = mSaved;
     mView.GetTranslation().Set(0.0f, 0.0f, 0.0f, 1.0f);
-    TMatrix44 mResult;
-    mResult = mView * mTurn;
-    pContext->SetModelViewMatrix(mResult);
+    mView.Multiply(mTurn);
+    pContext->SetModelViewMatrix(mView);
     pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
     if (m_iUnk198 != 0) {
         TFLOAT fT = m_fUnk194 / m_fUnk190;
         TMatrix44 mA, mB;
         Unk7F0578F4(&mA, &m_oUnk20, &m_oUnkA0, fT);
         Unk7F0578F4(&mB, &m_oUnk60, &m_oUnkE0, fT);
-        Unk7F058B70(&mA.AsBasisVector4(BASISVECTOR_RIGHT), &mB.AsBasisVector4(BASISVECTOR_RIGHT),
-                    &mA.AsBasisVector4(BASISVECTOR_FORWARD), &mB.AsBasisVector4(BASISVECTOR_FORWARD), m_iUnk18);
+        Unk7F058B70(&mA.AsBasisVector4(BASISVECTOR_RIGHT), &mA.AsBasisVector4(BASISVECTOR_UP),
+                    &mA.AsBasisVector4(BASISVECTOR_FORWARD), &mA.AsBasisVector4(BASISVECTOR_TRANSLATION), 1.0f,
+                    m_iUnk18);
     } else {
         if (m_iUnk19C != 0) {
             Unk7F05954C(m_iUnk1C);
             m_iUnk19C = 0;
         }
         for (TUINT i = 0; i < (TUINT)m_iUnk04; i++) {
-            ASysMesh *pMesh = (ASysMesh *)m_ppUnk120[i];
-            if (pMesh != TNULL) {
-                pMesh->m_pMaterial = m_pUnk128;
-                pMesh->Render();
+            if (m_ppUnk120[i] != TNULL) {
+                ((ASysMesh *)m_ppUnk120[i])->m_pMaterial = m_pUnk128;
+                ((ASysMesh *)m_ppUnk120[i])->Render();
             }
         }
         Unk7F058B70(&m_oUnk60.AsBasisVector4(BASISVECTOR_RIGHT), &m_oUnk60.AsBasisVector4(BASISVECTOR_UP),
                     &m_oUnk60.AsBasisVector4(BASISVECTOR_FORWARD), &m_oUnk60.AsBasisVector4(BASISVECTOR_TRANSLATION),
-                    m_iUnk1C);
+                    1.0f, m_iUnk1C);
     }
     pContext->SetModelViewMatrix(mSaved);
     if (bFog)
@@ -355,7 +354,7 @@ void TUnk7F057970::Unk7F0587AC()
 
 // Rebuilds the dome with colours from the given rows and a material.
 void TUnk7F057970::Unk7F058B70(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2,
-                               const TVector4 *a_pRow3, TINT a_iMaterial)
+                               const TVector4 *a_pRow3, TFLOAT a_fUnk, TINT a_iMaterial)
 {
     if (a_iMaterial < 0)
         ((ASysMesh *)m_pUnk124)->m_pMaterial = m_pUnk128;
