@@ -528,6 +528,7 @@ config.libs = [
             Object(NonMatching, "game/AParticleEmitBox.cpp"),
             Object(Matching, "game/TUnk7F01C4FC.cpp"),
             Object(NonMatching, "game/ALetterBoxHudElement.cpp"),
+            Object(Matching, "game/TUnk7F026294.cpp"),
             Object(NonMatching, "game/AAnimationBreakpointParticles.cpp"),
             Object(NonMatching, "game/ASBL1SandyEscortState.cpp"),
             Object(Matching, "game/TUnk7F1D7108.cpp"),

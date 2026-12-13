@@ -106,8 +106,8 @@ TUnk801956B8::TUnk801956B8()
         p->m_i0C = TNULL;
         p->m_i10 = 0;
         p->m_i14 = -1;
-        p->m_i18 = 0;
-        p->m_i1C = 0;
+        p->m_pSounds = TNULL;
+        p->m_iNumSounds = 0;
         p++;
     }
     m_i404 = -1;
@@ -139,8 +139,8 @@ void TUnk801956B8::Unk7F02F408(TFLOAT a_fDeltaTime)
                 p->m_i0C = TNULL;
                 p->m_i10 = 0;
                 p->m_i14 = -1;
-                p->m_i18 = 0;
-                p->m_i1C = 0;
+                p->m_pSounds = TNULL;
+                p->m_iNumSounds = 0;
             }
         }
         if (p->m_f04 == p->m_f08 && p->m_i00 != 5) {
@@ -164,7 +164,7 @@ void TUnk801956B8::Unk7F02F408(TFLOAT a_fDeltaTime)
                     if (pMap != TNULL && m_iUnk408 == 0) {
                         TUnk7F02F74CEntry *p = &pEntries[iIndex];
                         reinterpret_cast<TUnk7F2ABEBCEntry *>(pMap)->Unk7F2AC144(
-                            reinterpret_cast<TInputGCDeviceController::MotorCommand *>(p->m_i18), p->m_i1C);
+                            (TInputGCDeviceController::MotorCommand *)p->m_pSounds, p->m_iNumSounds);
                     }
                 }
             }
@@ -187,23 +187,17 @@ void TUnk801956B8::Unk7F02F654()
         p->m_i0C = TNULL;
         p->m_i10 = 0;
         p->m_i14 = -1;
-        p->m_i18 = 0;
-        p->m_i1C = 0;
+        p->m_pSounds = TNULL;
+        p->m_iNumSounds = 0;
         p++;
     }
 }
 
 void TUnk801956B8::Unk7F02F6A8(TINT a_iIndex)
 {
-    TUnk7F02F74CEntry *p = &m_aEntries[a_iIndex];
-    p->m_i00 = 5;
-    p->m_f04 = -1.0f;
-    p->m_f08 = 0.0f;
-    p->m_i0C = TNULL;
-    p->m_i10 = 0;
-    p->m_i14 = -1;
-    p->m_i18 = 0;
-    p->m_i1C = 0;
+    TUnk7F02F74CEntry *pEntries = m_aEntries;
+    TUnk7F02F74CEntry *pEntry = &pEntries[a_iIndex];
+    pEntry->Reset();
 }
 
 TINT TUnk801956B8::Unk7F02F6F4(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
@@ -214,20 +208,12 @@ TINT TUnk801956B8::Unk7F02F6F4(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT 
 TINT TUnk801956B8::Unk7F02F74C(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3)
 {
     TUnk7F02F74CEntry entry;
-    entry.m_i00 = 5;
-    entry.m_f04 = -1.0f;
-    entry.m_f08 = 0.0f;
-    entry.m_i0C = 0;
-    entry.m_i10 = 0;
-    entry.m_i14 = -1;
-    entry.m_i18 = 0;
-    entry.m_i1C = 0;
-    entry.m_i00 = a_iSound;
-    entry.m_i18 = a_i2;
-    const TUnk800B7048Float *pSounds;
-    TINT iCount;
-    Unk7F02FA48(a_i0, &pSounds, &iCount);
-    TFLOAT f = Unk7F02F9EC(a_i0);
+    entry.Reset();
+    entry.m_i00 = a_i0;
+    entry.m_i0C = a_i2;
+    entry.m_i14 = a_iSound;
+    Unk7F02FA48(a_iSound, &entry.m_pSounds, &entry.m_iNumSounds);
+    TFLOAT f = Unk7F02F9EC(entry.m_i14);
     entry.m_i10 = a_i3;
     entry.m_f04 = f;
     entry.m_f08 = f;
@@ -246,31 +232,29 @@ TINT TUnk801956B8::Unk7F02F81C(const TUnk7F02F74CEntry &a_rEntry)
     TINT i = Unk7F02F8A8();
     if (i == -1)
         return -1;
-    m_aEntries[i] = a_rEntry;
+    TUnk7F02F74CEntry *pEntries = m_aEntries;
+    pEntries[i] = a_rEntry;
     return i;
 }
 
 TINT TUnk801956B8::Unk7F02F8A8()
 {
-    TINT i = m_i404 + 1;
-    TUnk7F02F74CEntry *p = &m_aEntries[i];
-    if (i == 32) {
-        p = m_aEntries;
-        i = 0;
-    }
-    for (;;) {
-        if (i == m_i404)
-            return -1;
-        if (p->m_f04 < 0.0f)
-            break;
-        p++;
-        i++;
-        if (i == 32) {
-            p = m_aEntries;
+    TINT iLast = m_i404;
+    TINT i = iLast + 1;
+    do {
+        if (i == 32)
             i = 0;
+        if (i == iLast) {
+            i = -1;
+            break;
         }
-    }
-    m_i404 = i;
+        TUnk7F02F74CEntry *pEntry = &m_aEntries[i];
+        if (pEntry->m_f04 < 0.0f)
+            break;
+        i++;
+    } while (TTRUE);
+    if (i != -1)
+        m_i404 = i;
     return i;
 }
 
