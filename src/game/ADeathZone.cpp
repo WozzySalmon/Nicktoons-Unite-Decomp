@@ -120,11 +120,10 @@ void ADeathZone::Unk7F084654()
 
 void ADeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (a_rObject.GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
+    if (a_rObject.IsA(&ANTCharEntity::ms_oClass)) {
         ANTCharEntity *pChar = &static_cast<ANTCharEntity &>(a_rObject);
         TVector4 oVector = *a_pUnk;
-        TVector4 oOtherPos = pChar->Unk7F0847A8();
-        oVector.y -= oOtherPos.y;
+        oVector.y -= pChar->Unk7F084640()->y;
         TVector4 oThisPos = Unk7F0847A8();
         TVector4 *pThisPos = Unk7F084640();
         TVector4 *pOtherPos = pChar->Unk7F084640();
@@ -133,19 +132,15 @@ void ADeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
 
         TDeathZoneNodeRef oIt = m_oList.Begin();
         TDeathZoneNodeRef oEnd = m_oList.End();
-        ADeathZoneEntry *pNode = oIt.m_pNode;
-        ADeathZoneEntry *pEnd = oEnd.m_pNode;
-        while (pNode != pEnd) {
-            ADeathZoneEntry *pEntry = pNode;
-            TPString8 strChar = pChar->m_strUnkB4;
-            TPString8 strEntry = pEntry->m_pUnk08->m_strUnkB4;
-            TINT iCompare = strChar.GetString8().CompareNoCase(strEntry.GetString8().m_pBuffer, -1);
+        while (oIt != oEnd) {
+            TINT iCompare = TPString8(pChar->m_strUnkB4).GetString8().CompareNoCase(
+                TPString8(oIt.m_pNode->m_pUnk08->m_strUnkB4).GetString8().m_pBuffer, -1);
             if (iCompare == 0) {
-                if (pEntry->m_iUnk14 != 2) {
-                    pEntry->m_fUnk0C = m_fUnk1CC;
-                    pEntry->m_iUnk14 = 0;
-                    pEntry->m_fUnk10 = 0.0f;
-                    if (pChar->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
+                if (oIt.m_pNode->m_iUnk14 != 2) {
+                    oIt.m_pNode->m_fUnk0C = m_fUnk1CC;
+                    oIt.m_pNode->m_iUnk14 = 0;
+                    oIt.m_pNode->m_fUnk10 = 0.0f;
+                    if (pChar->IsA(&APlayerEntity::ms_oClass)) {
                         pChar->m_iUnk24 = 0;
                         (static_cast<APlayerEntity *>(pChar))->m_uiFlags528 = 1;
                     }
@@ -153,29 +148,30 @@ void ADeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
                 }
                 return;
             }
-            pNode = pNode->NextEntry();
+            oIt.m_pNode = oIt.m_pNode->NextEntry();
         }
 
-        if (s_aADeathZoneFreeList80197404.IsEmpty() == 0) {
+        if (s_aADeathZoneFreeList80197404.IsEmpty()) {
             for (TINT i = 0; i < 4; i++) {
                 ADeathZoneEntry *pFree = new ADeathZoneEntry;
                 s_aADeathZoneFreeList80197404.PushBack(pFree);
             }
         }
         ADeathZoneEntry *pEntry = s_aADeathZoneFreeList80197404.PopFront();
-        pEntry->m_pUnk08 = pChar;
+        ANTCharEntity *pNew = &static_cast<ANTCharEntity &>(a_rObject);
+        pEntry->m_pUnk08 = pNew;
         pEntry->m_fUnk0C = m_fUnk1CC;
         pEntry->m_fUnk10 = 0.0f;
         pEntry->m_iUnk14 = 0;
-        if (a_rObject.GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-            pChar->m_iUnk24 = 0;
-            (static_cast<APlayerEntity *>(pChar))->m_uiFlags528 = 1;
+        if (a_rObject.IsA(&APlayerEntity::ms_oClass)) {
+            pNew->m_iUnk24 = 0;
+            (static_cast<APlayerEntity *>(pNew))->m_uiFlags528 = 1;
         }
         m_oList.PushBack(pEntry);
         return;
     }
-    if (a_rObject.GetClass()->IsA(&APropInteractable::ms_oClass)
-        || a_rObject.GetClass()->IsA(&APropPickupable::ms_oClass)) {
+    if (a_rObject.IsA(&APropInteractable::ms_oClass)
+        || a_rObject.IsA(&APropPickupable::ms_oClass)) {
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(a_rObject);
         rEntity.Unk7F084650(static_cast<TObject *>(this), 0x68, a_pUnk);
     }

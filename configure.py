@@ -878,7 +878,7 @@ config.libs = [
             Object(Matching, "game/Unk7F246108.cpp"),
             Object(Matching, "game/ABikiniBottomRebelEntity.cpp"),
             Object(Matching, "game/AGhostRatBehaviour.cpp"),
-            Object(NonMatching, "game/ADeathZone.cpp"),
+            Object(Matching, "game/ADeathZone.cpp"),
             Object(Matching, "game/APropTrampPlatform.cpp"),
             Object(Matching, "game/Unk7F14746C.cpp"),
             Object(Matching, "game/APickupSmall.cpp"),
