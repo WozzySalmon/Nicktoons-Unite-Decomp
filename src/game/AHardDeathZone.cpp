@@ -4,6 +4,7 @@
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
+#include "toshi/TColor.h"
 #include "game/AHardDeathZone.h"
 #include "game/APlayerEntity.h"
 #include "game/AApplication.h"
@@ -80,7 +81,7 @@ void AHardDeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (!(m_fUnk1D0 < 1.0f))
             m_iState1C8 = 1;
         else
-            AGameState::SetColour(1, (TUINT32)(TINT)(m_fUnk1D0 * 255.0f));
+            AGameState::SetColour(1, Unk7F211480Colour(0.0f, 0.0f, 0.0f, m_fUnk1D0));
     } else if (m_iState1C8 == 1) {
         Unk7F160038();
         m_fUnk1D0 -= a_fDeltaTime;
@@ -88,7 +89,7 @@ void AHardDeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
             pState->SetColourIndex(0);
             m_iState1C8 = 3;
         } else {
-            AGameState::SetColour(1, (TUINT32)(TINT)(TMath::Min(1.0f, m_fUnk1D0) * 255.0f));
+            AGameState::SetColour(1, Unk7F211480Colour(0.0f, 0.0f, 0.0f, TMath::Min(1.0f, m_fUnk1D0)));
         }
     }
     Unk7F15F814();
