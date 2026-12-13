@@ -249,6 +249,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
     test; `ProcessCommand`: `fDelay = 0.5f` at the top of its case). A
     non-`const` local changes the code; try a few positions with
     `fncmp --variants`.
+  - **A constant pooled in the middle of a call's arguments** (between two
+    argument constants, but read only later) comes from an inline function
+    that took it as an argument and dropped it: integrate copies a constant
+    argument into a pseudo, which pools it at that point, and the unused
+    copy (or a compare of two constants) folds away, leaving the code
+    unchanged. A `const` local can't sit inside an expression, and a
+    precomputed argument moves its load above earlier calls
+    (game/GCSaveLoadState.cpp, `MenuWidth(fWidth - 150.0f, 0.0f)`).
   - Declare dead-stripped functions with `TSTRIPPED` (`include/toshi/Defines.h`),
     which places them in `.stripped` so `tools/project.py` drops the code while
     preserving their `.rodata` constants in place.

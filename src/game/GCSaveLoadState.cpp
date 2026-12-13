@@ -31,6 +31,14 @@ GCSaveLoadState::~GCSaveLoadState()
         delete m_pMenu;
 }
 
+// A fixed menu width when one is given, otherwise the space left. The menu
+// builders pass 0 (no fixed width); the original pools that 0.0f while the
+// menu's constructor arguments are built, before 10.0f.
+static inline TFLOAT MenuWidth(TFLOAT a_fSpace, TFLOAT a_fFixed)
+{
+    return a_fFixed > 0.0f ? a_fFixed : a_fSpace;
+}
+
 void GCSaveLoadState::Unk7F244548(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iSelected,
                                   TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2)
 {
@@ -46,7 +54,7 @@ void GCSaveLoadState::Unk7F244548(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     TFLOAT fWidth, fHeight;
     TUnkGUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, fWidth - 150.0f, fHeight);
+    m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {
@@ -100,7 +108,7 @@ void GCSaveLoadState::Unk7F244880(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     TFLOAT fWidth, fHeight;
     TUnkGUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, fWidth - 150.0f, fHeight);
+    m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {
@@ -166,7 +174,7 @@ void GCSaveLoadState::Unk7F244C64(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     TFLOAT fWidth, fHeight;
     TUnkGUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, fWidth - 150.0f, fHeight);
+    m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {

@@ -20539,7 +20539,7 @@ copies differ and are not merged (75-85 instructions).
   give the removed functions' constants (an int-to-float conversion with
   0.5f; one with -5.0f and 1.0f; -1.0f after `Unk7F055488`'s 160.0f).
 
-### GCSaveLoadState: .rodata constant order (not linked)
+### GCSaveLoadState: .rodata constant order (linked)
 
 - Every function verifies and the function order matches, but the three
   menu builders (`Unk7F244548`, `Unk7F244880`, the third at 0x7F244E..)
@@ -20549,8 +20549,13 @@ copies differ and are not merged (75-85 instructions).
   (after `fWidth - 150.0f`, before 10.0f), although its only reader is the
   later `Unk7F20F970(.., 0.0f, 0.0f, -1.0f, 50.0f)`. Writing the last
   argument as `fHeight - 0.0f` gives the right `.rodata` but keeps an
-  `fsubs`. Probably an inline helper took 0.0f as an argument and folded it
-  (see the vault note on folded constant arguments); not found yet.
+  `fsubs`.
+- **Fixed, linked Matching:** an inline helper that takes 0.0f gives the
+  original's order with unchanged code: `MenuWidth(fWidth - 150.0f, 0.0f)`
+  (`a_fFixed > 0.0f ? a_fFixed : a_fSpace`). Integrate copies the constant
+  argument into a pseudo (pooling it there, inside the constructor's
+  arguments), then the compare of two constants folds away. Any helper that
+  drops the 0.0f gives the same bytes; the helper's real form is unknown.
 
 ### Near-miss pass (one or two functions a few instructions off), not matched
 
