@@ -13,6 +13,8 @@
 #include "game/ATriggerCounter.h"
 #include "game/APickup2.h"
 #include "game/TUnk7F069E78.h"
+#include "game/TUnk7F069A64.h"
+#include "game/TUnk7F053798.h"
 #include "game/TUnk7F13ED24.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195AE0.h"
@@ -25,19 +27,14 @@
 
 extern void *Unk7F0067F4(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("fn_7F0067F4");
 extern void Unk7F006820(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("fn_7F006820");
-extern void Unk7F0538E4(void *a_pUnk, TBOOL a_bPoint, const TCHAR *a_szName, TUINT8 a_ucRed,
-                        TUINT8 a_ucGreen, TUINT8 a_ucBlue, TFLOAT a_fRadius)
-    __asm__("Unk7F0538E4__12TUnk7F053798ifRC8TVector4UcUcUc");
-extern void Unk7F05392C(void *a_pUnk) __asm__("Unk7F05392C__12TUnk7F053798");
 extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("fn_7F059AFC");
 extern void Unk7F05D294(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("fn_7F05D294");
 extern void Unk7F0C8A98(TINT a_iKey);
 
-extern void *lbl_80195844 __asm__("_t10TSingleton1Z12TUnk7F053798.ms_pSingleton");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
-extern const TCHAR *lbl_801959D8[] __asm__("lbl_801959D8");
+extern const TCHAR *lbl_801959D8[2] __asm__("lbl_801959D8");
 extern TINT lbl_801959E0 __asm__("lbl_801959E0");
-extern const TFLOAT lbl_80197CF0[] __asm__("lbl_80197CF0");
+extern const TFLOAT lbl_80197CF0[2] __asm__("lbl_80197CF0");
 
 TDEFINE_CLASS(ANTEntityManager, TObject, 0x10000, 4);
 
@@ -139,88 +136,101 @@ void ANTEntityManager::Unk7F080B2C(TUINT a_uiUnk)
         it->m_uiUnk94 = a_uiUnk;
 }
 
+// Loads a level's entity file: the detail meshes, section volumes and lights
+// are handled here, every other entry makes the entity of its class.
+// NonMatching: only the stack offsets differ (see FRAMEGAP below).
 void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
 {
     m_oTree.Unk7F081CE0();
     TTRB trb;
     trb.SetMemoryFunctions(Unk7F0067F4, Unk7F006820, TNULL);
     trb.Load(a_rName, 0);
-    Unk7F05392C(lbl_80195844);
-    TUnk7F0805A8Table *pTable = (TUnk7F0805A8Table *)trb.GetSymbolAddress("Main");
-    TPString8 strUnk;
+    TUnk7F053798::ms_pSingleton->Unk7F05392C();
+    TUnk7F069A64List *pTable = (TUnk7F069A64List *)trb.GetSymbolAddress("Main");
 
-    for (TINT i = 0; i < pTable->m_iNumEntries;) {
-        TUnk7F0805A8Entry &rEntry = pTable->m_pEntries[i];
-        const TCHAR *szModel;
-        TMatrix44 transform;
-        TVector4 vDimensions;
-        TVector4 vPosition;
-        if (TStringManager::String8CompareNoCase("ADetailInstanceMesh", rEntry.m_szName, -1) == 0) {
-            i++;
-            rEntry.m_pProperties->Unk7F06A0F4(szModel, "Model");
-            vPosition = *rEntry.m_pPosition;
-            transform = *(TMatrix44 *)rEntry.m_pTransform;
-            void *pMesh = TMalloc(0x60, TNULL, TNULL, -1);
-            Unk7F059AFC(pMesh, szModel, transform);
-        } else if (TStringManager::String8CompareNoCase("AWorldSectionVolume", rEntry.m_szName, -1) == 0) {
-            i++;
-            vPosition = *rEntry.m_pPosition;
-            rEntry.m_pProperties->Unk7F069EB8(vDimensions, "AABBDimensions");
-            TUnk7F0699C0 *pSections = rEntry.m_pProperties->Unk7F0699C0("Sections");
-            TINT iCount = pSections->m_iUnk08 == 7 ? pSections->m_iUnk0C : 1;
-            TUnk80195C50::ms_pSingleton->Unk7F1ABD14(vPosition, vDimensions, pSections->m_pUnk10, iCount, 1);
-        } else if (TStringManager::String8CompareNoCase("ALightAmbient", rEntry.m_szName, -1) == 0) {
-            i++;
-            TINT iBlue, iGreen, iRed;
-            rEntry.m_pProperties->Unk7F069EB8(vDimensions, "Radius");
-            rEntry.m_pProperties->Unk7F069E58(iRed, "Red");
-            rEntry.m_pProperties->Unk7F069E58(iGreen, "Green");
-            rEntry.m_pProperties->Unk7F069E58(iBlue, "Blue");
-            vDimensions.Abs4();
-            Unk7F0538E4(lbl_80195844, TFALSE, rEntry.m_szName, iRed, iGreen, iBlue, vDimensions.x);
-        } else if (TStringManager::String8CompareNoCase("ALightPointSource", rEntry.m_szName, -1) == 0) {
-            i++;
-            TINT iBlue, iGreen, iRed;
-            rEntry.m_pProperties->Unk7F069EB8(vDimensions, "Radius");
-            rEntry.m_pProperties->Unk7F069E58(iRed, "Red");
-            rEntry.m_pProperties->Unk7F069E58(iGreen, "Green");
-            rEntry.m_pProperties->Unk7F069E58(iBlue, "Blue");
-            vDimensions.Abs4();
-            Unk7F0538E4(lbl_80195844, TTRUE, rEntry.m_szName, iRed, iGreen, iBlue, vDimensions.x);
-        } else {
-            i++;
-            const TClass *pClass = TClass::Find(rEntry.m_szName, &ANTWorldEntity::ms_oClass);
-            if (pClass) {
-                ANTWorldEntity *pEntity = Unk7F080774((TClass *)pClass);
-                if (rEntry.m_iNumProperties > 0)
-                    pEntity->Unk7F0828CC(rEntry.m_pProperties);
-                if (rEntry.m_pTransform) {
-                    transform = *(TMatrix44 *)rEntry.m_pTransform;
-                    Unk7F081A60(transform);
-                    pEntity->Unk7F083FF4(transform);
+    {
+        TPString8 strUnk;
+        for (TINT i = 0; i < pTable->m_iCount;) {
+            TUnk7F069E78 &rEntry = pTable->m_pEntries[i];
+            // FRAMEGAP: the original's frame has 32 more bytes here, after
+            // strUnk and before the branches' locals (they start at 0x1F0,
+            // not 0x1D0); an unused loop-level aggregate that size gives
+            // every other instruction.
+            if (TStringManager::String8CompareNoCase("ADetailInstanceMesh", rEntry.m_szClassName, -1) == 0) {
+                const TCHAR *szModel;
+                rEntry.Unk7F06A0F4(szModel, "Model");
+                i++;
+                TMatrix44 transform = *rEntry.m_pMatrix;
+                transform.SetTranslation(*rEntry.m_pVector);
+                void *pMesh = TMalloc(0x60, TNULL, TNULL, -1);
+                Unk7F059AFC(pMesh, szModel, transform);
+            } else if (TStringManager::String8CompareNoCase("AWorldSectionVolume", rEntry.m_szClassName, -1) == 0) {
+                TVector4 vDimensions;
+                TVector4 vPosition = *rEntry.m_pVector;
+                rEntry.Unk7F069EB8(vDimensions, "AABBDimensions");
+                TUnk7F0699C0 *pSections = rEntry.Unk7F0699C0("Sections");
+                const char **ppNames;
+                TINT iCount;
+                if (pSections->m_iUnk08 == 7) {
+                    ppNames = pSections->m_pUnk10;
+                    iCount = pSections->m_iUnk0C;
+                } else {
+                    ppNames = pSections->m_pUnk10;
+                    iCount = 1;
                 }
-                if (rEntry.m_pProperties)
-                    pEntity->Unk7F084118(*rEntry.m_pPosition);
-                AEntityHash::ms_pSingleton->Unk7F075594(pEntity, 0);
+                TUnk80195C50::ms_pSingleton->Unk7F1ABD14(vPosition, vDimensions, ppNames, iCount);
+                i++;
+            } else if (TStringManager::String8CompareNoCase("ALightAmbient", rEntry.m_szClassName, -1) == 0) {
+                TVector4 vRadius;
+                rEntry.Unk7F069EB8(vRadius, "Radius");
+                i++;
+                TINT iRed, iGreen, iBlue;
+                rEntry.Unk7F069E58(iRed, "Red");
+                rEntry.Unk7F069E58(iGreen, "Green");
+                rEntry.Unk7F069E58(iBlue, "Blue");
+                vRadius.Abs4();
+                TUnk7F053798::ms_pSingleton->Unk7F0538E4(0, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
+            } else if (TStringManager::String8CompareNoCase("ALightPointSource", rEntry.m_szClassName, -1) == 0) {
+                TVector4 vRadius;
+                rEntry.Unk7F069EB8(vRadius, "Radius");
+                i++;
+                TINT iRed, iGreen, iBlue;
+                rEntry.Unk7F069E58(iRed, "Red");
+                rEntry.Unk7F069E58(iGreen, "Green");
+                rEntry.Unk7F069E58(iBlue, "Blue");
+                vRadius.Abs4();
+                TUnk7F053798::ms_pSingleton->Unk7F0538E4(1, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
+            } else {
+                i++;
+                const TClass *pClass = TClass::Find(rEntry.m_szClassName, &ANTWorldEntity::ms_oClass);
+                if (pClass) {
+                    ANTWorldEntity *pEntity = Unk7F080774((TClass *)pClass);
+                    if (rEntry.HasProperties())
+                        pEntity->Unk7F0828CC(&rEntry);
+                    if (rEntry.HasMatrix()) {
+                        TMatrix44 transform = *rEntry.m_pMatrix;
+                        Unk7F081A60(transform);
+                        pEntity->Unk7F083FF4(transform);
+                    }
+                    if (rEntry.HasVector())
+                        pEntity->Unk7F084118(*rEntry.m_pVector);
+                    AEntityHash::ms_pSingleton->Unk7F075594(pEntity, 0);
+                }
             }
         }
     }
 
-    T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
-    T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
-    for (; it != end; it++)
+    for (T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin(); it != m_oEntities.End(); it++)
         it->Unk7F084654();
 
     Unk7F0811DC();
     trb.Close();
     Unk7F081990();
 
+    TUnk7F05EF50 *pModels = lbl_801958A0;
     for (TINT i = 0; i < lbl_801959E0; i++) {
-        TString8 strName(lbl_801959D8[i]);
-        TBOOL bExists = lbl_801958A0->Unk7F05F15C(strName);
-        if (bExists) {
-            TString8 strName2(lbl_801959D8[i]);
-            AModelInstance *pInstance = lbl_801958A0->Unk7F05F25C(strName2);
+        if (pModels->Unk7F05F15C(TString8(lbl_801959D8[i]))) {
+            AModelInstance *pInstance = lbl_801958A0->Unk7F05F25C(TString8(lbl_801959D8[i]));
             Unk7F05D294(pInstance, lbl_80197CF0[i]);
             lbl_801958A0->Unk7F05F410(pInstance);
         }

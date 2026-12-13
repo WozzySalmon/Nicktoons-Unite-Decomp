@@ -43,6 +43,12 @@ public:
     // These three read an int, a TBOOL and a byte out of a property entry.
     TBOOL Unk7F069B5C(TBOOL &a_rValue, const char *a_pName) const;
 
+    // Inline tests (ANTEntityManager's level loader builds each TBOOL with
+    // a branch before testing it).
+    TBOOL HasProperties() const { return m_iUnk4 > 0; }
+    TBOOL HasMatrix() const { return m_pMatrix != TNULL; }
+    TBOOL HasVector() const { return m_pVector != TNULL; }
+
     // The type-8 entries returned by Unk7F069A64 are property lists with a
     // class name at 0, a matrix at 0xC and a vector at 0x10.
     const char *m_szClassName; // 0x0

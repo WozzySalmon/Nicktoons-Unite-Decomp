@@ -68,7 +68,7 @@ TUnk80195C50::~TUnk80195C50()
 }
 
 void TUnk80195C50::Unk7F1ABD14(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const char **a_pUnk3,
-                               TINT a_iUnk4, TINT a_iUnk5)
+                               TINT a_iUnk4)
 {
     m_oAreas.Push()->Init((const TVector3 *)&a_rUnk1, (const TVector3 *)&a_rUnk2, a_pUnk3, a_iUnk4);
 }

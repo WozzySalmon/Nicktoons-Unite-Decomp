@@ -22,20 +22,6 @@ inline ANTWorldEntity *EntityFromObject(TObject &a_rObject)
     return &static_cast<ANTWorldEntity &>(a_rObject);
 }
 
-// One entry in the TRB's "Main" table (0x14 bytes).
-struct TUnk7F0805A8Entry {
-    const TCHAR *m_szName;       // 0x00
-    TINT m_iNumProperties;       // 0x04
-    TUnk7F069E78 *m_pProperties; // 0x08
-    void *m_pTransform;          // 0x0C
-    TVector4 *m_pPosition;       // 0x10
-};
-
-struct TUnk7F0805A8Table {
-    TUnk7F0805A8Entry *m_pEntries; // 0x00
-    TINT m_iNumEntries;            // 0x04
-};
-
 // The data the manager keeps per entity id: a count and a total.
 struct TUnk7F0805A8Data {
     TINT m_iCount;

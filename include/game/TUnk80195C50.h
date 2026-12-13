@@ -68,7 +68,7 @@ public:
     ~TUnk80195C50();
 
     void Unk7F1ABD14(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const char **a_pUnk3,
-                     TINT a_iUnk4, TINT a_iUnk5);
+                     TINT a_iUnk4);
     void Unk7F1ABD64();
     void Unk7F1ABDD8();
     // TTRUE while it still has work; AGameLoader calls it until it is done.
