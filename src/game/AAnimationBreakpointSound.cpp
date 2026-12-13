@@ -40,7 +40,7 @@ TBOOL AAnimationBreakpointSound::Unk7F026B00(const TPString8 &a_rName)
     return TTRUE;
 }
 
-TBOOL AAnimationBreakpointSound::Unk7F026C10(TFLOAT a_fTime, TINT a_iSound)
+TBOOL AAnimationBreakpointSound::Unk7F026C10(TINT a_iSound, TFLOAT a_fTime)
 {
     AAnimationBreakpoint::SetTime(a_fTime);
     m_iSoundId = a_iSound;

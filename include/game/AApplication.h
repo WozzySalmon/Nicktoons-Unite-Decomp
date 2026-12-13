@@ -137,7 +137,7 @@ public:
     };
     struct Data {
         TINT m_iCount;             // 0x0
-        Entry m_aEntries[1];       // 0x4, stride 0x10
+        Entry *m_pEntries;         // 0x4, 0x10 bytes each
     };
     TUnk7F02132C();
     ~TUnk7F02132C();                  // fn_7F021360

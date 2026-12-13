@@ -392,7 +392,7 @@ game/AAnimatableObject.cpp:
 game/Unk7F02132C.cpp:
 	.vmtext     start:0x7F02132C end:0x7F021D50
 	.rodata     start:0x80047858 end:0x8004792C
-	.sdata      start:0x8019567C end:0x80195680
+	.sdata      start:0x8019567C end:0x80195684
 
 game/Unk7F021D50.cpp:
 	.vmtext     start:0x7F021D50 end:0x7F022AB0

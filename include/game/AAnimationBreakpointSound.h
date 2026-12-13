@@ -19,7 +19,7 @@ public:
 
     // Looks the sound up by name; the other sets the ID and the time.
     virtual TBOOL Unk7F026B00(const TPString8 &a_rName);
-    virtual TBOOL Unk7F026C10(TFLOAT a_fTime, TINT a_iSound);
+    virtual TBOOL Unk7F026C10(TINT a_iSound, TFLOAT a_fTime);
 
     TINT m_iSoundId; // 0x8
 
