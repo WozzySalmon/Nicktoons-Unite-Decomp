@@ -249,11 +249,12 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 TMatrix44::TransformVector(vStart, oMat, vStart);
 
                 TVector4 vVelocity = TVector4::VEC_NEGY;
-                vVelocity.Multiply(pRandom->GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk10C,
-                                                           TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk110));
+                vVelocity *= pRandom->GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk10C,
+                                                     TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk110);
                 TFLOAT fSpread = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk108;
                 vVelocity.RotateX(pRandom->GetFloatMinMax(-fSpread, fSpread));
-                vVelocity.RotateY(lbl_801984D0 * pRandom->GetFloat());
+                TFLOAT fTwoPi = lbl_801984D0;
+                vVelocity.RotateY(fTwoPi * pRandom->GetFloat());
 
                 TUnk80195C20::ms_pSingleton->Unk7F16D5C4(1, vStart, vVelocity);
             }
