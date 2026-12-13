@@ -88,23 +88,23 @@ TBOOL AAIMoveSolver::Solve(ConstraintList &a_rSuggestions, TFLOAT &a_rfSolution)
 
         TINT iStart = TINT(fStart * (60.0f / 360.0f));
 
-        for (TINT j = 0; j <= iNumSteps; j++, iOffset--) {
-            TFLOAT fBaseWeight = pCur->m_fWeight;
+        for (TINT j = 0; j <= iNumSteps; j++) {
+            TINT iDist = iOffset - j;
             TFLOAT fWeight;
 
-            if (!(fBaseWeight <= 0.0f)) {
-                TFLOAT fFalloff = TFLOAT(iOffset < 0 ? -iOffset : iOffset) * 0.0016666668f;
+            if (!(pCur->m_fWeight <= 0.0f)) {
+                TFLOAT fFalloff = TFLOAT(iDist < 0 ? -iDist : iDist) * 0.0016666668f;
 
                 // Steering away from what blocks the move falls off slower.
-                if ((iOffset > 0 && (pCur->m_uiSide & SIDE_Left)) || (iOffset < 0 && (pCur->m_uiSide & SIDE_Right)))
+                if ((iDist > 0 && (pCur->m_uiSide & SIDE_Left)) || (iDist < 0 && (pCur->m_uiSide & SIDE_Right)))
                     fFalloff *= 0.8f;
 
-                fWeight = fBaseWeight - fBaseWeight * fFalloff;
+                fWeight = pCur->m_fWeight - pCur->m_fWeight * fFalloff;
             } else {
-                fWeight = fBaseWeight;
+                fWeight = pCur->m_fWeight;
             }
 
-            TINT iBucket = (j + iStart) % 60;
+            TINT iBucket = (iStart + j) % 60;
             aBuckets[iBucket].fSum += fWeight;
 
             if (!(fWeight <= aBuckets[iBucket].fMax)) {
