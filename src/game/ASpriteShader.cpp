@@ -67,7 +67,7 @@ TBOOL ASpriteShader::Create()
         m_pInitialMeshAllocation = CreateMeshPool(256, &uiStride);
         for (TINT i = 0; i < 256; i++) {
             ASpriteMesh *pMesh = (ASpriteMesh *)((TUINT8 *)m_pInitialMeshAllocation + i * uiStride);
-            pMesh->Create(m_uiMeshFlags | 0x4000);
+            pMesh->Create(m_uiMeshFlags | 0x4000, m_uiMaxVertices, m_uiMaxIndices);
             m_lMeshes.InsertTail(new ASpriteMeshNode(pMesh));
         }
     }

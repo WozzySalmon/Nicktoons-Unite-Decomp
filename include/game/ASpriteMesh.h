@@ -37,7 +37,7 @@ public:
     virtual TBOOL Validate();
     virtual void Invalidate();
 
-    virtual TBOOL Create(TUINT32 a_uiFlags) = 0;
+    virtual TBOOL Create(TUINT32 a_uiFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices) = 0;
     virtual TBOOL Lock(void *a_pLockBuffer);
     virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices);
 

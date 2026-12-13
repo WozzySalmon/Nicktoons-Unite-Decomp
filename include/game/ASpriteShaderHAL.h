@@ -70,7 +70,7 @@ public:
     ASpriteMeshHAL();
     virtual ~ASpriteMeshHAL();
 
-    virtual TBOOL Create(TUINT32 a_uiFlags);
+    virtual TBOOL Create(TUINT32 a_uiFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices);
     virtual TBOOL Render();
 };
 
