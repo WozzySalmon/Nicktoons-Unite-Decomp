@@ -362,18 +362,19 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:525` (L2581-L2584) — Declaring a vector before the loop
 - `loops_branches_sched.md:531` (L2585-L2591) — A reference to a member taken inside the loop body copies its base.
 - `loops_branches_sched.md:540` (L2598-L2600) — Two blocks the original repeats are written out twice
-- `loops_branches_sched.md:547` (L2737-L2746) — Neighbouring case labels become a range test
+- `loops_branches_sched.md:544` (L2737-L2746) — Neighbouring case labels become a range test
 - `loops_branches_sched.md:558` (L2747-L2752) — Bit toggle shape
 - `loops_branches_sched.md:566` (L2753-L2757) — Vtable order follows class definition order (reversed)
 - `loops_branches_sched.md:573` (L2758-L2767) — **Two constant stores in an if/else become "load one, maybe the other,
 - `loops_branches_sched.md:584` — A ternary store vs an if/else of stores: the if/else lets the next statement's global load move above `mr r3,this`
-- `loops_branches_sched.md:585` (L2768-L2773) — **A constant's place in the pool follows where its value is first
-- `loops_branches_sched.md:593` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
-- `loops_branches_sched.md:601` — A loop's `if (c) { ...; break; }` block moved to the end of the function needs a barrier there (`return;`)
-- `loops_branches_sched.md:622` — Reading a loop's induction registers: pointer compare with no entry test = index loop; increment order follows explicit `p++, i++`; sums through two references; a reversed `for` puts its counter `li` after hoisted constants; a constant hoisted only in loop pass 2 means the loop was smaller
-- `loops_branches_sched.md:660` — A local struct declared inside a loop keeps its address in a saved register; declared before it, each call recomputes `addi rN,r1,off`
-- `loops_branches_sched.md:665` — Replace hand-made byte offsets with plain indexing in loops
-- `loops_branches_sched.md:672` — A compiled-out assert can leave its null test behind (`cmpwi cr4` before a call)
+- `loops_branches_sched.md:592` — A float picked from one of two globals: an `extern const` load is hoisted above the branch, a non-`const` (`.sdata`) global keeps one load per arm
+- `loops_branches_sched.md:605` (L2768-L2773) — **A constant's place in the pool follows where its value is first
+- `loops_branches_sched.md:613` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
+- `loops_branches_sched.md:621` — A loop's `if (c) { ...; break; }` block moved to the end of the function needs a barrier there (`return;`)
+- `loops_branches_sched.md:642` — Reading a loop's induction registers: pointer compare with no entry test = index loop; increment order follows explicit `p++, i++`; sums through two references; a reversed `for` puts its counter `li` after hoisted constants; a constant hoisted only in loop pass 2 means the loop was smaller
+- `loops_branches_sched.md:680` — A local struct declared inside a loop keeps its address in a saved register; declared before it, each call recomputes `addi rN,r1,off`
+- `loops_branches_sched.md:685` — Replace hand-made byte offsets with plain indexing in loops
+- `loops_branches_sched.md:692` — A compiled-out assert can leave its null test behind (`cmpwi cr4` before a call)
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

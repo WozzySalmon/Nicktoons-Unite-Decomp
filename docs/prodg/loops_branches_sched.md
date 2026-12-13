@@ -589,6 +589,18 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   after cross-jumping) lets that load move above `mr r3` as in the original
   (TUnk7F240314 `Unk7F240648`).
 
+- **A float picked from one of two globals: `const` decides the shape.**
+  When the original reads `bgt L1; lfs f12,A; b L2; L1: lfs f12,B; L2:`
+  (one load in each arm) but the build loads one value before the compare
+  and overwrites it in one arm (`lfs f12,A; ...; ble L2; lfs f12,B`), check
+  how the two globals are declared. A load from an `extern const` float is
+  treated as free of side effects and is hoisted above the branch; a
+  non-`const` global (one that sits in `.sdata`, not `.sdata2`, is a
+  writable variable anyway) keeps a load in each arm. Making
+  `lbl_80195C0C`/`lbl_80195C10` non-`const` took APropSeesaw `Unk7F084834`
+  from 22 to 1 differing instruction; the ternary and if/else forms gave
+  the same code either way.
+
 <!-- archive: L2768-L2773 -->
 - **A constant's place in the pool follows where its value is first
   named, not where it is used:** fncmp can say VERIFIED while the pool

@@ -36,9 +36,9 @@ extern const TFLOAT g_fUnk80195C04 __asm__("lbl_80195C04");
 
 extern const TFLOAT g_fUnk80195C08 __asm__("lbl_80195C08");
 
-extern const TFLOAT g_fUnk80195C0C __asm__("lbl_80195C0C");
+extern TFLOAT g_fUnk80195C0C __asm__("lbl_80195C0C");
 
-extern const TFLOAT g_fUnk80195C10 __asm__("lbl_80195C10");
+extern TFLOAT g_fUnk80195C10 __asm__("lbl_80195C10");
 
 extern const TFLOAT g_fUnk80195C14 __asm__("lbl_80195C14");
 
@@ -363,19 +363,24 @@ TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pM
     TFLOAT fDiff = 0.0f;
     bool bNegative = false;
     if (!(fValue < 0.0f)) {
-        if (fValue >= a_rcVec.y) {
-            return TVector4(0.0f, 0.0f, 0.0f, -1.0f);
-        } else {
+        if (!(fValue >= a_rcVec.y)) {
             fDiff = fValue - oOut.y;
+        } else {
+            return TVector4(0.0f, 0.0f, 0.0f, -1.0f);
         }
     } else {
         bNegative = true;
         fDiff = fValue - oOut.y;
     }
     TFLOAT fFactor = 0.0f;
-    bool bPositive = (!(oVec.x < 0.0f) && m_fUnk174 > 0.0f) || (!(oVec.x >= 0.0f) && !(m_fUnk174 >= 1.0f));
-    if (bPositive && !bNegative)
-        fFactor = (fabs(m_fUnk170) > g_fUnk801984F0) ? g_fUnk80195C10 : g_fUnk80195C0C;
+    TFLOAT fUnk174 = m_fUnk174;
+    bool bPositive = (!(oVec.x < 0.0f) && fUnk174 > 0.0f) || (!(oVec.x >= 0.0f) && !(fUnk174 >= 1.0f));
+    if (bPositive && !bNegative) {
+        if (!(fabs(m_fUnk170) > g_fUnk801984F0))
+            fFactor = g_fUnk80195C0C;
+        else
+            fFactor = g_fUnk80195C10;
+    }
     fDiff = fDiff * (1.0f - fFactor);
     fDiff = TMath::Max(fDiff, -g_fUnk80195C14);
     fDiff = TMath::Min(fDiff, g_fUnk80195C14);
