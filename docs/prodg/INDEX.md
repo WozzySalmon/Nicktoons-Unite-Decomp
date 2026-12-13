@@ -227,11 +227,11 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:559` (L2699-L2701) — A missing `toshi/TMemory.h`
 - `rodata_linker.md:564` (L2702-L2713) — Function order
 - `rodata_linker.md:578` (L2714-L2717) — **`{0, 0, 0, &_._t15T2DynamicVector1Z..., 0, 0}` before a unit's own
-- `rodata_linker.md:584` (L2718-L2721) — Functions after the static initialiser
+- `rodata_linker.md:591` (L2718-L2721) — Functions after the static initialiser
 - `rodata_linker.md:590` (L2722-L2723) — Deferred inline order
 - `rodata_linker.md:594` (L2724-L2726) — Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables
-- `rodata_linker.md:599` (L2727-L2730) — A `static const` table
-- `rodata_linker.md:605` (L2731-L2735) — An inline getter that converts an int to a float
+- `rodata_linker.md:610` (L2727-L2730) — A `static const` table
+- `rodata_linker.md:616` (L2731-L2735) — An inline getter that converts an int to a float
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 
