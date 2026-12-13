@@ -644,6 +644,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:699` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
 - `regs_loads_stores.md:706` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
 - `regs_loads_stores.md:720` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
+- `regs_loads_stores.md:731` — A constant in its own register before a divide (`fdivs f11,f13,f1`): the result is a variable shared across blocks
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

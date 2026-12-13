@@ -725,3 +725,15 @@ m_p->F(g);` loads `g` before storing `m_p`, keeping the new pointer in a copy
 set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
 .m_uiValue;`) keeps the dynamic initialiser and gives the scalar read.
 
+
+## Findings from TMatrix44
+
+- **A constant loaded into its own register before a divide (`lfs f13,K;
+  fdivs f11,f13,f1`) where yours reuses the result register (`lfs f11,K;
+  fdivs f11,f11,f1`)** means the result is a variable shared by several
+  blocks (a global pseudo), not one declared in the block: local-alloc only
+  ties a dying input to the output when both are block-local. In
+  `TMatrix44`'s matrix-to-quaternion, the trace case declares its own
+  `fRoot`/`fScale` (tied) and the three diagonal cases share two variables
+  declared after it (not tied). The z case there is written once and reached
+  with a `goto` from the "x is largest" test, as the original's layout shows.

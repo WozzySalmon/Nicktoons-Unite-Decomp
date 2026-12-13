@@ -1,8 +1,7 @@
 // Unit 0x7F292AE8-0x7F293CE8 (was game/Unk7F292AE8.cpp): TMatrix44
-// (include/toshi/TMatrix44.h), as in OpenToshi (de Blob). NonMatching: 28 of
-// 29 functions match. Unk7F293890 (MatToQuat: the original has one copy of
-// the z branch in the middle) differs. Unk7F2933F8 (LookAtDirection) sets
-// the three rows with the inline SetBasisVector, as OpenToshi does.
+// (include/toshi/TMatrix44.h), as in OpenToshi (de Blob). Unk7F2933F8
+// (LookAtDirection) sets the three rows with the inline SetBasisVector, as
+// OpenToshi does.
 
 #include <new>
 #include "toshi/TMatrix44.h"
@@ -394,6 +393,9 @@ void TMatrix44::TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMa
     a_rOut.m_fDistance = a_rcPlane.m_fDistance + a_rOut.AsVector4().Unk7F299154(a_rcMatrix.GetTranslation());
 }
 
+// OpenToshi's matrix-to-quaternion: the largest diagonal element picks the
+// case. The original has the z case once, reached from both the "y is
+// larger than x" and the "x is larger" tests, so the second test jumps to it.
 void TMatrix44::Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
 {
     TFLOAT fTrace = a_rcMatrix.m_f11 + a_rcMatrix.m_f22 + a_rcMatrix.m_f33;
@@ -406,39 +408,37 @@ void TMatrix44::Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
         a_rOut.z = (a_rcMatrix.m_f12 - a_rcMatrix.m_f21) * fScale;
         return;
     }
+
+    TFLOAT fRoot;
+    TFLOAT fScale;
     if (!(a_rcMatrix.m_f22 <= a_rcMatrix.m_f11)) {
         if (!(a_rcMatrix.m_f33 <= a_rcMatrix.m_f22)) {
-            TFLOAT fRoot = fn_7F312088(a_rcMatrix.m_f33 - a_rcMatrix.m_f11 - a_rcMatrix.m_f22 + 1.0f) * 0.5f;
+        caseZ:
+            fRoot = fn_7F312088(a_rcMatrix.m_f33 - a_rcMatrix.m_f11 - a_rcMatrix.m_f22 + 1.0f) * 0.5f;
             a_rOut.z = fRoot;
-            TFLOAT fScale = 0.25f / fRoot;
+            fScale = 0.25f / fRoot;
             a_rOut.w = (a_rcMatrix.m_f12 - a_rcMatrix.m_f21) * fScale;
             a_rOut.x = (a_rcMatrix.m_f31 + a_rcMatrix.m_f13) * fScale;
             a_rOut.y = (a_rcMatrix.m_f32 + a_rcMatrix.m_f23) * fScale;
             return;
         }
-        TFLOAT fRoot = fn_7F312088(a_rcMatrix.m_f22 - a_rcMatrix.m_f33 - a_rcMatrix.m_f11 + 1.0f) * 0.5f;
+        fRoot = fn_7F312088(a_rcMatrix.m_f22 - a_rcMatrix.m_f33 - a_rcMatrix.m_f11 + 1.0f) * 0.5f;
         a_rOut.y = fRoot;
-        TFLOAT fScale = 0.25f / fRoot;
+        fScale = 0.25f / fRoot;
         a_rOut.w = (a_rcMatrix.m_f31 - a_rcMatrix.m_f13) * fScale;
         a_rOut.z = (a_rcMatrix.m_f23 + a_rcMatrix.m_f32) * fScale;
         a_rOut.x = (a_rcMatrix.m_f21 + a_rcMatrix.m_f12) * fScale;
         return;
     }
-    if (!(a_rcMatrix.m_f33 >= a_rcMatrix.m_f11)) {
-        TFLOAT fRoot = fn_7F312088(a_rcMatrix.m_f11 - a_rcMatrix.m_f22 - a_rcMatrix.m_f33 + 1.0f) * 0.5f;
-        a_rOut.x = fRoot;
-        TFLOAT fScale = 0.25f / fRoot;
-        a_rOut.w = (a_rcMatrix.m_f23 - a_rcMatrix.m_f32) * fScale;
-        a_rOut.y = (a_rcMatrix.m_f12 + a_rcMatrix.m_f21) * fScale;
-        a_rOut.z = (a_rcMatrix.m_f13 + a_rcMatrix.m_f31) * fScale;
-        return;
-    }
-    TFLOAT fRoot = fn_7F312088(a_rcMatrix.m_f33 - a_rcMatrix.m_f11 - a_rcMatrix.m_f22 + 1.0f) * 0.5f;
-    a_rOut.z = fRoot;
-    TFLOAT fScale = 0.25f / fRoot;
-    a_rOut.w = (a_rcMatrix.m_f12 - a_rcMatrix.m_f21) * fScale;
-    a_rOut.x = (a_rcMatrix.m_f31 + a_rcMatrix.m_f13) * fScale;
-    a_rOut.y = (a_rcMatrix.m_f32 + a_rcMatrix.m_f23) * fScale;
+    if (a_rcMatrix.m_f33 >= a_rcMatrix.m_f11)
+        goto caseZ;
+
+    fRoot = fn_7F312088(a_rcMatrix.m_f11 - a_rcMatrix.m_f22 - a_rcMatrix.m_f33 + 1.0f) * 0.5f;
+    a_rOut.x = fRoot;
+    fScale = 0.25f / fRoot;
+    a_rOut.w = (a_rcMatrix.m_f23 - a_rcMatrix.m_f32) * fScale;
+    a_rOut.y = (a_rcMatrix.m_f12 + a_rcMatrix.m_f21) * fScale;
+    a_rOut.z = (a_rcMatrix.m_f13 + a_rcMatrix.m_f31) * fScale;
 }
 
 TMatrix44 &TMatrix44::SetFromQuaternion(const TQuaternion &a_rcQuat)
