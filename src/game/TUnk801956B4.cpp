@@ -105,16 +105,10 @@ TBOOL TUnk801956B4::Unk7F02E58C(TUnkCommand a_oCommand, TINT *a_pOut)
 
 void TUnk801956B4::Unk7F02E6FC(const TUnkCommand *a_pCommand)
 {
-    const TUnkCommand &key = *a_pCommand;
-    TUnk7F02E34CEntry e;
-    if (Unk7F02E7E8(key) == TFALSE) {
-        e.m_iUnk00 = key.m_iUnk00;
-        e.m_iUnk04 = key.m_iUnk04;
-        e.m_iCommand = key.m_iCommand;
-        e.m_pUnk0C = key.m_pUnk0C;
-        e.m_i10 = 5;
-        e.m_i14 = 4;
-        e.m_i18 = 0;
+    if (Unk7F02E7E8(*a_pCommand) == TFALSE) {
+        TUnk7F02E34CEntry e;
+        e.Init();
+        e.SetCommand(*a_pCommand);
         m_oUnk78.Unk7F02F170(e);
     }
 }

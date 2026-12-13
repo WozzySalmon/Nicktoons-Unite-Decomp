@@ -6,7 +6,16 @@
 
 // A command plus the three fields the manager adds to it.
 struct TUnk7F02E34CEntry : public TUnkCommand {
+    // The defaults: a command from no device, then 5, 4 and 0.
+    void Init()
+    {
+        ClearCommand(this);
+        m_i10 = 5;
+        m_i14 = 4;
+        m_i18 = 0;
+    }
     ~TUnk7F02E34CEntry() {}
+    void SetCommand(TUnkCommand a_oCommand) { *(TUnkCommand *)this = TUnkCommand(a_oCommand); }
     TINT m_i10; // 5
     TINT m_i14; // 4
     TINT m_i18; // 0
