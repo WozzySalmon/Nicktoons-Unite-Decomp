@@ -2173,3 +2173,4 @@ fn_7F060420	game/Unk7F05EF50	7F060420	claude	2026-12-12	matched	for loop with pL
 fn_7F060AB4	game/Unk7F05EF50	7F060AB4	claude	2026-12-12	closer	8->5: for loop with ppMeshes[iMesh]; left: the szName address is scheduled later
 fn_7F06095C	game/Unk7F05EF50	7F06095C	claude	2026-12-12	closer	19->15: m_pMaterial stored before m_apMaterials; the clean for loop matches except li 1 (m_iNumTex) is not hoisted: pass-2 loop is 72 real insns, needs 71
 fn_7F060754	game/Unk7F05EF50	7F060754	claude	2026-12-12	closer	19->15: same as fn_7F06095C
+fn_7F062284	game/Unk7F05EF50	7F062284	claude	2026-12-12	matched	CreateDisplay takes OpenJPOG's display params (the game passes TNULL)

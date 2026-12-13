@@ -87,7 +87,7 @@ public:
     TRenderGCInterface();
     virtual ~TRenderGCInterface();
 
-    virtual TINT CreateDisplay();
+    virtual TINT CreateDisplay(const DisplayParams *a_pParams);
     virtual TINT DestroyDisplay();
     virtual TINT Update(TFLOAT a_fDeltaTime);
     virtual TINT BeginScene();

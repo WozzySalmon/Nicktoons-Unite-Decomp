@@ -69,12 +69,16 @@ class TRenderInterface : public TObject, public TRefCounted {
 public:
     enum { SYSRESOURCE_NUMOF = 28 };
 
+    // OpenJPOG's display settings; the GameCube renderer ignores them (the
+    // game passes TNULL).
+    struct DisplayParams;
+
     TRenderInterface();
     virtual ~TRenderInterface() = 0;
 
     // The base versions of slots 4-7 have bodies (the vtable holds
     // __pure_virtual); TRenderGCInterface's overrides call them.
-    virtual TBOOL CreateDisplay() = 0;                    // 0x20
+    virtual TBOOL CreateDisplay(const DisplayParams *a_pParams) = 0; // 0x20
     virtual TBOOL DestroyDisplay() = 0;                   // 0x28
     virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0;        // 0x30
     virtual TBOOL BeginScene() = 0;                       // 0x38

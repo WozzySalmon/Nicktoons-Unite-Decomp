@@ -57,7 +57,7 @@ TUnk7F2B0E04 *TRenderGCInterface::CreateUnknown(const TCHAR *a_szName, TINT a_iU
     return TNULL;
 }
 
-TINT TRenderGCInterface::CreateDisplay()
+TINT TRenderGCInterface::CreateDisplay(const DisplayParams *a_pParams)
 {
     m_oMode6A0.m_ui04 = lbl_800E8550.m_uUnk1C;
     m_oMode6A0.m_ui00 = lbl_800E8550.m_uUnk18;

@@ -1177,7 +1177,7 @@ TBOOL TUnk7F062284::Unk7F062284()
     TRenderGCInterface *pRender = new TRenderGCInterface;
     pRender->m_bCreateSystemResources = TFALSE;
     pRender->Create();
-    pRender->CreateDisplay();
+    pRender->CreateDisplay(TNULL);
     Unk7F062310();
     return TTRUE;
 }
