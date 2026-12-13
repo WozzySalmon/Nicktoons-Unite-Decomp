@@ -60,11 +60,10 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
         m_aoRefs[1]->Unk7F05C5A0(0.0f);
         m_aoRefs[1]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
-        TVector4 vStart = a_rPosition + TVector4::VEC_NEGY;
-        TVector4 vFrom(vStart);
         TFLOAT fDistance = 5.0f;
         TVector4 vHit;
         TVector4 vNormal;
+        TVector4 vFrom(a_rPosition + TVector4::VEC_NEGY);
         if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, a_pFilter, &vFrom, &vHit, &vNormal) == 1) {
             if (!(__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
                 TMatrix44 mtx(TMatrix44::IDENTITY);
