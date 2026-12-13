@@ -480,7 +480,7 @@ public:
 
     TBOOL Load(const TString8 &a_rcFileName, PProperties &a_rProperties, TBOOL a_bLowerCase);
     // The reported line of the last block's opening brace (m_aBlockLines).
-    TINT GetLastBlockLine() const { return m_aBlockLines.m_pData[m_aBlockLines.Size() - 1]; }
+    TINT GetLastBlockLine() const TSTRIPPED;
 
     PProperties *LoadPropertyBlock();
     TBOOL LoadPropertyBlock(PProperties &a_rProperties) TSTRIPPED;
@@ -496,8 +496,10 @@ public:
     void Warning(const TString8 &a_rcMessage);
     void Warning(const TFileLexerUTF8::Token &a_rcToken, const TString8 &a_rcMessage);
 
-    Emitter *GetParseErrorEmitter() { return &m_oEmitter; }
-    TFileLexerUTF8 *GetLexer() const { return m_pLexer; }
+    // Inline, defined after the class (declared TSTRIPPED so this unit,
+    // which writes the vtable, doesn't emit out-of-line copies).
+    Emitter *GetParseErrorEmitter() TSTRIPPED;
+    TFileLexerUTF8 *GetLexer() const TSTRIPPED;
 
 private:
     TBOOL ResolveIncludePath(const TString8 &a_rcIncludeName, TString8 &a_rOutPath);
@@ -522,5 +524,9 @@ public:
     TGenericListener m_oLexerListener;     // 0x4C
 
 };
+
+inline TINT PPropertyReader::GetLastBlockLine() const { return m_aBlockLines.m_pData[m_aBlockLines.Size() - 1]; }
+inline PPropertyReader::Emitter *PPropertyReader::GetParseErrorEmitter() { return &m_oEmitter; }
+inline TFileLexerUTF8 *PPropertyReader::GetLexer() const { return m_pLexer; }
 
 #endif

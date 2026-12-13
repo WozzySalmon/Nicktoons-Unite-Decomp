@@ -132,24 +132,31 @@ TBOOL PPropertyReader::Load(const TString8 &a_rcFileName, PProperties &a_rProper
         m_aBlockLines.FreeData();
 
         if (LoadProperty(&a_rProperties)) {
-            TFileLexerUTF8::Token oNextToken = m_pLexer->PeekNextToken(0);
+            {
+                TFileLexerUTF8::Token oNextToken = m_pLexer->PeekNextToken(0);
+
+                if (oNextToken.m_eType != TFileLexer::TOKEN_EOF) {
+                    // A walk over the loaded properties whose body is compiled
+                    // out (the original keeps both iterators on the stack).
+                    TDList<PProperty>::Iterator it = a_rProperties.m_llProperties.IteratorBegin();
+                    TDList<PProperty>::Iterator end = a_rProperties.m_llProperties.IteratorEnd();
+                    while (it != end)
+                        ++it;
+
+                    Warning("Unexpected data at end of file!");
+                    // Out of oNextToken's scope: its destructor runs here,
+                    // before the shared Close() (OpenBarnyard's early return
+                    // puts the success path first instead).
+                    goto failed;
+                }
+            }
 
             // NOTE: the file isn't closed when it succeeds
-            if (oNextToken.m_eType != TFileLexer::TOKEN_EOF) {
-                // A walk over the loaded properties whose body is compiled out
-                // (the original keeps both iterators on the stack).
-                TDList<PProperty>::Iterator it = a_rProperties.m_llProperties.IteratorBegin();
-                TDList<PProperty>::Iterator end = a_rProperties.m_llProperties.IteratorEnd();
-                while (it != end)
-                    ++it;
-
-                Warning("Unexpected data at end of file!");
-            } else {
-                return TTRUE;
-            }
+            return TTRUE;
         }
     }
 
+failed:
     Close();
     return TFALSE;
 }
@@ -536,16 +543,6 @@ TBOOL PPropertyReader::OnLexerParseError(PPropertyReader *a_pReader, TFileLexerU
     return TTRUE;
 }
 
-void PPropertyReader::Error(const TString8 &a_rcMessage)
-{
-    PPropertyReaderParseError oError;
-    oError.m_oToken = TFileLexerUTF8::Token(TFileLexer::TOKEN_EOF, 0);
-    oError.m_szMessage = a_rcMessage.m_pBuffer;
-    oError.m_szFileName = m_strFileName.m_pBuffer;
-
-    m_oEmitter.Throw(oError);
-}
-
 void PPropertyReader::Warning(const TString8 &a_rcMessage)
 {
     PPropertyReaderParseError oError;
@@ -568,6 +565,16 @@ void PPropertyReader::Error(const TFileLexerUTF8::Token &a_rcToken, const TStrin
         TString8 strError;
         strError.Format("%s(%d) : error : %s\n", m_strFileName.m_pBuffer, a_rcToken.m_iLine, a_rcMessage.m_pBuffer);
     }
+}
+
+void PPropertyReader::Error(const TString8 &a_rcMessage)
+{
+    PPropertyReaderParseError oError;
+    oError.m_oToken = TFileLexerUTF8::Token(TFileLexer::TOKEN_EOF, 0);
+    oError.m_szMessage = a_rcMessage.m_pBuffer;
+    oError.m_szFileName = m_strFileName.m_pBuffer;
+
+    m_oEmitter.Throw(oError);
 }
 
 void PPropertyReader::Warning(const TFileLexerUTF8::Token &a_rcToken, const TString8 &a_rcMessage)

@@ -1172,7 +1172,7 @@ config.libs = [
             Object(Matching, "toshi/TObject.cpp"),
             Object(Matching, "toshi/PPropertyName.cpp"),
             Object(Matching, "toshi/PPropertyValue.cpp"),
-            Object(NonMatching, "toshi/PPropertyReader.cpp"),
+            Object(Matching, "toshi/PPropertyReader.cpp"),
             Object(Matching, "toshi/TUnk7F2B38EC.cpp"),
             Object(Matching, "toshi/TUnk7F2B3F60.cpp"),
             Object(NonMatching, "toshi/TUnk7F2B45F4.cpp"),

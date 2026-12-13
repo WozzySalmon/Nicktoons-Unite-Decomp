@@ -602,3 +602,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   as in the original (APickupUnlimitedPower slot 14, and one ASyndicateGrunt
   constructor started matching with no other change).
 
+
+## Findings from PPropertyReader
+
+- **A local's destructor right after an error call, then a jump to shared
+  cleanup code, is a `goto` out of the local's scope.** In
+  `PPropertyReader::Load` the original destroys `oNextToken` straight after
+  `Warning(...)` and branches to the common `Close(); return TFALSE;`, with
+  the success return (`return TTRUE;`, the outer token's destructor) placed
+  after that block. ProDG runs a scope's cleanups where a `goto` or `return`
+  leaves it, so `{ Token t = ...; if (bad) { ...; Warning(...); goto failed; } }
+  return TTRUE; ... failed: Close();` gives that layout. An if/else with the
+  return in the else puts the return block first and shares one destructor
+  block (53 differ); OpenBarnyard's early return puts the success path before
+  the warning (114). On the success path the token's type is known to be EOF,
+  so its destructor's type test folds away entirely.

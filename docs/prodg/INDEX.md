@@ -144,6 +144,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:582` (L2492-L2496) — Returning a vector by value
 - `ctors_dtors_abi.md:589` (L2525-L2529) — Function order
 - `ctors_dtors_abi.md:598` (L2592-L2597) — **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
+- `ctors_dtors_abi.md:608` — A local's destructor right after an error call, then a jump to shared cleanup: a `goto` out of the local's scope
 
 ### [`rodata_linker.md`](rodata_linker.md) — Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
 
