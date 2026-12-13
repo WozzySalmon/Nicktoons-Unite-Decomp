@@ -124,17 +124,16 @@ void ATerrainInterface::Unk7F046080(T2GenericSList::Node *a_pNode)
 
 void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
 {
-    TFLOAT fUnk = 10000.0f;
-    m_fUnk4C = fUnk;
+    TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
+    m_fUnk48 = 10000.0f;
+    m_iUnk40 = 10000;
+    m_fUnk4C = 10000.0f;
     m_iUnk44 = 10000;
-    m_fUnk48 = fUnk;
-    m_fUnk40 = fUnk;
-    TString8 sName(TNULL);
+    TString8 sName;
     TINT iCount;
-    TBOOL bFromArray;
+    TBOOL bFromArray = TFALSE;
     if (a_pArg->m_pNameVector08 != TNULL && a_pArg->m_pNameVector08->Size() > 0) {
         iCount = a_pArg->m_pNameVector08->Size();
-        bFromArray = TFALSE;
     } else {
         iCount = a_pArg->m_iNumNames04;
         bFromArray = TTRUE;
@@ -144,48 +143,48 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
         if (bFromArray)
             szName = a_pArg->m_apszNames00[i];
         else
-            szName = (*a_pArg->m_pNameVector08)[i];
+            szName = (*a_pArg->m_pNameVector08)[i].m_pBuffer;
         sName.Format("Terrain_%d", i);
         TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_pUnk800E86D0[0], 0, -1);
         pNode->m_pNext = pNode;
         pNode->InsertAfter(&m_llModels50.m_oRoot);
         {
             TString8 sModelName(szName, 0);
-            TString8 sCopy(sModelName, 0);
-            pNode->m_pModel = TUnk801958A0::ms_pSingleton->Unk7F05F25C(sCopy);
+            pNode->m_pModel = TUnk801958A0::ms_pSingleton->Unk7F05F25C(TString8(sModelName.m_pBuffer, 0));
+            pNode->m_pModel->m_uiFlags14 |= 4;
         }
         TUnk7F0674F8 *pEntity = pNode->m_pModel->m_pEntity;
-        pEntity->m_pSkeleton04->m_pfnUnk08 = Unk7F045D98;
+        TUnk7F2A2D4C *pSkeleton = pEntity->m_pSkeleton04;
+        if (pSkeleton->m_pUnk00->m_iUnk8 > 0 && pSkeleton->m_pUnk00->m_iUnk30 > 0) {
+            pSkeleton->m_pfnUnk0C = Unk7F05B9B0;
+            pSkeleton->m_pUnk10 = TNULL;
+        } else {
+            TUnk7F2A2D4C *pSkeleton2 = pEntity->m_pSkeleton04;
+            pSkeleton2->m_pfnUnk0C = TNULL;
+            pSkeleton2->m_pUnk10 = TNULL;
+            pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
+        }
         ATerrainSection *pSection = Unk7F046684(pEntity, sName);
         pSection->m_pNode2950 = pNode;
         TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
         TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
-        TUnk7F0674F8 *pOther = pEntity->m_pSkeleton04->m_pUnk04;
-        if (pOther->m_pUnk00 != TNULL) {
-            TUnk7F067434 *pSet = new TUnk7F067434();
-            pSection->m_pCollisionSet28E0 = pSet;
-            pSet->Unk7F0674F8(*pOther->m_pUnk00);
-            pSet->Unk7F00FCC8();
-            pSection->m_oList28E4.Unk7F067E24(pSet, *pOther->m_pUnk00);
-            (&pSection->m_oFilter2900)->m_pList = (&pSection->m_oList28E4);
-            TUnk801958E8::ms_pSingleton->Unk7F064710(&pSection->m_oFilter2900);
+        if ((*pEntity->m_ppModel)->m_iNumCollisionMeshes > 0) {
+            pSection->m_pCollisionSet28E0 = new TUnk7F067434();
+            pSection->m_pCollisionSet28E0->Unk7F0674F8(*pEntity->m_ppModel);
+            pSection->m_pCollisionSet28E0->Unk7F00FCC8();
+            pSection->m_oList28E4.Unk7F067E24(pSection->m_pCollisionSet28E0, pEntity);
+            TUnk7F068444 *pFilter = &pSection->m_oFilter2900;
+            pFilter->m_pList = &pSection->m_oList28E4;
+            TUnk801958E8::ms_pSingleton->Unk7F064710(pFilter);
         }
     }
-    TResource *pResource = static_cast<TResource *>(this);
-    TUnk7F046A64 *pTree = TRenderInterface::GetSingleton()->GetResources();
-    TResource *pRoot = pTree->GetRoot();
-    pTree->Remove(pResource, TFALSE);
-    if (pRoot->m_Next != TNULL) {
-        pResource->m_Next = pRoot->m_Next;
-        pResource->m_Prev = pRoot->m_Next->m_Prev;
-        pRoot->m_Next->m_Prev->m_Next = pResource;
-        pRoot->m_Next = pRoot->m_Next->m_Prev;
-    } else {
-        pRoot->m_Child = pResource;
-    }
-    pTree->m_Count++;
-    pResource->m_Next = pRoot;
-    pResource->m_Prev = pRoot;
+
+    // Moves the interface to the end of the renderer's top-level resources.
+    TResource *pResource = this;
+    if (Tree() != TNULL)
+        Tree()->Remove(*pResource);
+    TUnk7F046A64 *pTree = pRenderer->GetResources();
+    pTree->Insert(pTree->GetRoot(), pResource);
 }
 
 void ATerrainInterface::DestroyResource()

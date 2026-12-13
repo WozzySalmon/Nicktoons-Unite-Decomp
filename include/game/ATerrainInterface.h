@@ -86,7 +86,7 @@ public:
     TBOOL m_bUnk30;                // 0x30
     TUnk800AEA30 m_oAllocator34;   // 0x34: vtable at 0x34, memory block at 0x38
     T2SList<ATerrainSection> m_llSections3C; // 0x3C
-    TFLOAT m_fUnk40;               // 0x40
+    TINT m_iUnk40;                 // 0x40
     TINT m_iUnk44;                 // 0x44
     TFLOAT m_fUnk48;               // 0x48
     TFLOAT m_fUnk4C;               // 0x4C

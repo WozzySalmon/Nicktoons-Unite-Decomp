@@ -21,6 +21,7 @@ class TResource;
 class TUnk7F0674F8;
 class TModelCollisionData;
 class TMatrix44;
+class TModel;
 
 class TUnk7F05F25C {
 public:
@@ -38,7 +39,7 @@ public:
     TVector2 &GetFadeDistances() { return m_vFadeDistances; }
     TVector2 &GetFadeParams() { return m_vFadeParams; }
 
-    TUnk7F0674F8 **m_pUnk00;          // 0x0
+    TModel **m_ppModel;               // 0x0: the model (its collision count at 0xD0)
     TUnk7F2A2D4C *m_pSkeleton04;      // 0x4
     TINT m_iMeshIndex14;              // 0x8
     TResource **m_apMeshes18;         // 0xC
@@ -80,7 +81,7 @@ public:
 class TUnk7F067434 {
 public:
     TUnk7F067434() __asm__("fn_7F067434");
-    void Unk7F0674F8(void *a_pObject) __asm__("Unk7F0674F8__12TUnk7F067434P6TModel");
+    void Unk7F0674F8(TModel *a_pModel) __asm__("Unk7F0674F8__12TUnk7F067434P6TModel");
     TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
     virtual ~TUnk7F067434(); // fn_7F06745C
     // The mesh array's address, as an inline (the searches add the offset of

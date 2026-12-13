@@ -144,7 +144,7 @@ TBOOL TUnk7F05ABDC::Unk7F05AF44()
 {
     if (*(TINT *)((TUINT8 *)*(TINT **)m_pModel + 0xD0) > 0) {
         m_pCollision = new TUnk7F067434;
-        m_pCollision->Unk7F0674F8(*(void **)m_pModel);
+        m_pCollision->Unk7F0674F8(*(TModel **)m_pModel);
     }
     return TFALSE;
 }

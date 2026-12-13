@@ -99,7 +99,7 @@ void ANetworkEditState::OnInsertion()
         m_pList = new TUnk7F067DE0();
         m_pCollision = new TUnk7F068444(this, -1);
         TUnk7F0674F8 *pEntity = (TUnk7F0674F8 *)m_pModel->m_pUnk04;
-        m_pSet->Unk7F0674F8(*pEntity->m_pUnk00);
+        m_pSet->Unk7F0674F8(*pEntity->m_ppModel);
         m_pList->Unk7F067E24(m_pSet, (TUnk7F0674F8 *)m_pModel->m_pUnk04);
         m_pCollision->m_pList = m_pList;
         TUnk801958E8::ms_pSingleton->Unk7F064710(m_pCollision);

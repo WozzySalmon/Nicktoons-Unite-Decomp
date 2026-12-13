@@ -42,7 +42,7 @@ ACameraCollisionEdge::ACameraCollisionEdge()
     m_pList = new TUnk7F067DE0();
     m_pFilter = new TUnk7F06FA48(this, 8);
 
-    m_pSet->Unk7F0674F8(*m_pObject->m_pEntity->m_pUnk00);
+    m_pSet->Unk7F0674F8(*m_pObject->m_pEntity->m_ppModel);
     m_pList->Unk7F067E24(m_pSet, m_pObject->m_pEntity);
     m_pFilter->m_pList = m_pList;
     m_pObject->m_pEntity->m_oTransform.SetMode(2);
