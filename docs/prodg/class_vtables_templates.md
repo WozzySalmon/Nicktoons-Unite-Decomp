@@ -222,3 +222,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (the classes are plain classes), so each of these units' pools is 0x18
   short from that point on. Not changed yet: it needs a template whose
   mangled vtable name the repository replay can emit in each unit.
+  Declaring `Unk1` `inline` in the shared header without a body (so the
+  class has no key function) does put a copy at APropPickupable+0x138, but
+  as a local symbol that the unit's own code then loads, and the slot of
+  APropInteractable's callback copy (`TUnk7F168320`, next to it in the same
+  pool) still points at Unk7F1617F0's destructor although callers inline it.
+  Only a template instance (repository-chosen vtable, inline members kept
+  external by `-fno-implicit-inline-templates`) gives both. The units
+  already count all their other matching functions, so only the three static
+  initialisers are at stake.
