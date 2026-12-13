@@ -197,8 +197,7 @@ void ASoundBank::ReadEntries(PProperties *a_pProperties, TINT a_iUnk)
 
         const PPropertyValue *pValue = pWave->GetProperty(strFlags);
         if (pValue) {
-            const TString8 *pString = oEntry.m_strName;
-            if (pString->Mid(0, 6).CompareNoCase("phr_ss") == 0)
+            if (((const TString8 *)oEntry.m_strName)->Mid(0, 6).CompareNoCase("phr_ss") == 0)
                 oEntry.m_uiFlags = 1;
             else if (a_iUnk == 0)
                 oEntry.m_uiFlags = pValue->GetInteger();

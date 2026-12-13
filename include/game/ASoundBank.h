@@ -8,14 +8,7 @@
 
 // One sound of a bank (0x18 bytes): what the bank's "Wave" property says.
 struct ASoundBankEntry {
-    ASoundBankEntry()
-    {
-        m_uiFlags = 0;
-        m_iFrequency = 0x5622;
-        m_fLength = 0.0f;
-        m_iHandle = 0;
-        m_iIndex = -1;
-    }
+    ASoundBankEntry() : m_uiFlags(0), m_iFrequency(0x5622), m_fLength(0.0f), m_iHandle(0), m_iIndex(-1) {}
 
     TUINT32 m_uiFlags;      // 0x0 (bit 0: streamed, bit 1: ..., bit 2: loaded, bit 3: playing)
     TPString8 m_strName;    // 0x4
