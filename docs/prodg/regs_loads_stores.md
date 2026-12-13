@@ -528,6 +528,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the first loop uses a scratch register and no copy (TUnk80195C20's
   destructor).
 
+- **Two values of one type in one register: the source reused a variable.**
+  When three pointers live across calls and the original gives the first
+  and the third the same callee-saved register (`addi r31,r3,0x10` for
+  `&pProperty->m_oValue`, later `mr. r31,r3` for a `GetProperty` result,
+  while the value between them gets `r29`), write one variable for both:
+  `const PPropertyValue *pValue = &pProperty->m_oValue; ... pValue =
+  pChildProperties->GetProperty(s_strStyle);`. Two variables get three
+  registers in a different order (TGUIWidget `DeserialiseChildren`, 14 to
+  0 differing).
+
 <!-- archive: L1947-L1955 -->
 - **Two flags in swapped saved registers** (APlayerEntity slot 173): the
   declaration order of the two locals does not change which gets r24 and
