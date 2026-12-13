@@ -1121,13 +1121,13 @@ void TUnk7F0613D4::Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeig
     TINT16 iRight = (a_iX + a_iWidth) - 1;
     TINT16 iTop = a_iY - 1;
     TINT16 iBottom = (a_iY + a_iHeight) - 1;
-    TUINT8 uiAlpha = a_iAlpha;
-    TFLOAT fU2 = a_fU + 1.0f;
     TFLOAT fV2 = a_fV + 1.0f;
+    TFLOAT fU2 = a_fU + 1.0f;
 
     Unk8003A6FC();
     Unk8003A720();
     Unk8003AAEC(0x80, 1, 4);
+    TUINT8 uiAlpha = a_iAlpha;
     GXFIFO *pFIFO = reinterpret_cast<GXFIFO *>(0xCC000000);
 #define GX_VERTEX(X, Y, U, V) \
     *reinterpret_cast<volatile TINT16 *>(&pFIFO->m_oData) = X; \
