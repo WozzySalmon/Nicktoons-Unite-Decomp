@@ -753,3 +753,15 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   pInfo->AddComponentName(...); }` (TGUIWindow `InitialiseClass`). One
   pointer shared by both statements is not the same: its register is then
   tied differently in the inlined array code.
+
+- **Under `-frepo`, a template member defined out of the class with
+  `inline` is never inlined.** A toy test: `template<class T> struct A {
+  ~A(); };` with `template<class T> inline A<T>::~A() {...}` (before or
+  after the caller) gives `bl _._t1A1Zi` from every caller when compiled
+  with `-frepo`, and inlines it without `-frepo` (with or without
+  `-fno-implicit-inline-templates`). Defined inside the class body, it is
+  inlined either way. So a called template instance in the original (a
+  `bl` to a `-frepo` global) can mean that member was written out of the
+  class; it changes every instance of that template at once (it did not
+  fit TGUIWidgetInfo's destructor, which inlines `TArray<TPString8>`'s
+  destructor but calls `TArray<TGUIStateVarInfo>`'s).
