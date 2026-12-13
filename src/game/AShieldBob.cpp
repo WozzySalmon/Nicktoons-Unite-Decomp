@@ -19,6 +19,9 @@
 
 extern TFLOAT Unk7F1EDE8C(TUnk7F1ED53C *a_pUnk) __asm__("fn_7F1EDE8C");
 extern TPString8 lbl_80196EA4 __asm__("lbl_80196EA4");
+extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
+extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
+extern const TFLOAT lbl_80198398 __asm__("lbl_80198398");
 extern TPString8 lbl_801971FC __asm__("lbl_801971FC");
 extern TPString8 lbl_80197024 __asm__("lbl_80197024");
 
@@ -99,44 +102,40 @@ void AShieldBob::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk15C == 0)
         return;
-    Unk7F084650(m_pUnk160, 0, &m_vTranslation);
+    Unk7F084118(((ANTWorldEntity *)m_pUnk160)->m_vTranslation);
     ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
     m_fUnk188 += a_fDeltaTime;
     if (!(m_fUnk188 < 6.0f))
         m_fUnk188 -= 6.0f;
-    TFLOAT fMin = Unk7F1EDE8C(m_apUnk150[0]);
+    TFLOAT fMax = Unk7F1EDE8C(m_apUnk150[0]);
     for (TINT i = 1; i < 3; i++) {
         TFLOAT f = Unk7F1EDE8C(m_apUnk150[i]);
-        if (fMin > f)
-            fMin = f;
+        if (!(fMax >= f))
+            fMax = f;
     }
-    if (0.5f == fMin)
-        fMin = Unk7F1F18F4();
-    TRef<AModelInstance> refModel = m_pAnimD0->GetModelRef();
-    refModel->Unk7F05C5A0(fMin);
-    for (TINT i = 0; i < 2; i++)
-        m_apUnk150[i]->Unk7F1EDC80();
+    if (lbl_80198398 == fMax)
+        fMax = Unk7F1F18F4();
+    {
+        TRef<AModelInstance> refModel = m_pAnimD0->GetModelRef();
+        refModel->Unk7F05C5A0(fMax);
+    }
+    for (TINT i = 0; i < 3; i++)
+        m_apUnk150[i]->Unk7F1EDCD8(a_fDeltaTime);
     m_fUnk190 -= a_fDeltaTime;
-    if (m_fUnk190 <= 0.0f) {
-        m_fUnk190 = (0.65f - 0.45f) * ARandom::ms_pSingleton->m_oRandom.GetFloat() + 0.45f;
+    if (!(m_fUnk190 > 0.0f)) {
+        TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;
+        m_fUnk190 = rRandom.GetFloatMinMax(0.45f, 0.65f);
         if (m_pUnk18C != TNULL) {
             AParticle *pParticle = m_pUnk18C->Unk7F233D80();
             if (pParticle != TNULL) {
-                TVector4 vDir;
-                TFLOAT r1 = ARandom::ms_pSingleton->m_oRandom.GetFloat();
-                TFLOAT r2 = ARandom::ms_pSingleton->m_oRandom.GetFloat();
-                TFLOAT r3 = ARandom::ms_pSingleton->m_oRandom.GetFloat();
-                vDir.x = r1 + r1 + -1.0f;
-                vDir.y = r2 + -1.0f;
-                vDir.z = r3 + r3 + -1.0f;
-                vDir.w = 1.0f;
+                TFLOAT fX = rRandom.GetFloatMinMax(-1.0f, 1.0f);
+                TFLOAT fY = rRandom.GetFloatMinMax(-1.0f, 0.0f);
+                TFLOAT fZ = rRandom.GetFloatMinMax(-1.0f, 1.0f);
+                TVector4 vDir(fX, fY, fZ, 1.0f);
                 vDir.Normalise();
-                TVector4 vPos = m_vTranslation;
-                vPos.y += -0.65f;
-                TVector4 vScaled;
-                vScaled.Multiply(vDir, 0.775f);
-                TVector4 vResult = vPos + vScaled;
-                pParticle->m_vUnk10 = vResult;
+                TVector4 vPos = GetTranslation();
+                vPos.y += lbl_80198384;
+                pParticle->SetPosition(vPos + vDir * lbl_80198388);
             }
         }
     }
