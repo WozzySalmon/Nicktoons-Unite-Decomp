@@ -122,8 +122,10 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
     m_aoRefs[0]->Unk7F05CFAC(s_oUnk7F1E8978.m_fUnk0, 0, s_oUnk7F1E8978.m_fUnk4, 0);
 
     TFLOAT fRadius = m_fUnk10 * 2.4974401f;
-    TFLOAT fMin = 0.0f;
-    if (!bUnk)
+    TFLOAT fMin;
+    if (bUnk)
+        fMin = 0.0f;
+    else
         fMin = TMath::Max(fRadius - g_pUnk80195B1C->m_pUnk10->m_fUnk60, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
@@ -131,24 +133,21 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
         if (!pPlayer->m_oComponents.m_pMotor->Unk15())
             continue;
         TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, m_vUnk30);
-        if (!(fRadius >= fDist) || !(fMin <= fDist))
+        if (fRadius < fDist || fMin > fDist)
             continue;
         AShield *pShield = pPlayer->Unk7F0A5660();
-        TObject *pSender = static_cast<TObject *>(m_pUnk40);
         if (pShield->Unk7F1ED4DC()) {
             if (pShield->Unk7F1ED4D4() == 0) {
                 TVector4 vShield = pShield->m_vTranslation;
                 TVector4 vDir = m_vUnk30;
-                vDir.x -= vShield.x;
-                vDir.y -= vShield.y;
-                vDir.z -= vShield.z;
+                vDir -= vShield;
                 vDir.w = 0.0f;
                 vDir.Normalise();
                 TVector4 vTarget = vShield + vDir * lbl_80198388;
-                pShield->Unk7F084650(pSender, 0x57, &vTarget);
+                pShield->Unk7F084650(static_cast<TObject *>(m_pUnk40), 0x57, &vTarget);
             }
-        } else if (pPlayer->Unk7F084688() == 0) {
-            pPlayer->Unk7F084650(pSender, 0x57, &m_vUnk30);
+        } else if (pPlayer->Unk7F0803B8() == TNULL) {
+            pPlayer->Unk7F084650(static_cast<TObject *>(m_pUnk40), 0x57, &m_vUnk30);
         }
     }
 }
