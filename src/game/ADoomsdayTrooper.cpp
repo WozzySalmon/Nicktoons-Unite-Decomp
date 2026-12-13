@@ -841,8 +841,9 @@ TINT ADoomsdayTrooper::Unk7F0D0C68()
 void ADoomsdayTrooper::Unk7F086BE8(TVector4 &a_rOut)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    // Near miss (15 of 77): the original's frame has 16 more bytes below
-    // the matrix (a leading unused TVector4 gives that layout).
+    // The original's frame has an unused 16-byte slot below the matrix
+    // that no instruction touches.
+    TVector4 vUnused;
     TMatrix44 mBone;
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());

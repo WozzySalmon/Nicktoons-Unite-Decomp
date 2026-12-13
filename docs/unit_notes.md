@@ -18926,8 +18926,8 @@ copies differ and are not merged (75-85 instructions).
   bone matrix is read through a `TRef` assigned in a block (released at the
   block's end), and the offset is from the position (0x70); the draft
   subtracted ANTWorldEntity's `m_vUnk70`. The original's frame has 16 more
-  bytes below the matrix; only an unused leading `TVector4` reproduces it
-  (4 differ), so it stays a near miss.
+  bytes below the matrix; an unused leading `TVector4` reproduces it and
+  the function now matches (unused-slot pattern, as fn_7F0B6918).
 - ADoomsdayTrooper slot 46 `Unk7F084690` (death) verified, rewritten from
   the original: clears ANTCharEntity's 0x294 and 0x180, calls slot 172
   (`Unk7F0BE268(0)`), plays `fx_ddaytrooperexplosion`/`...add` at slot 29's
