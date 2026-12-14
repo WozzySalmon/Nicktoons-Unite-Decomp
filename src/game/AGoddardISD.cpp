@@ -228,11 +228,11 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
     switch (m_iUnk418) {
     case 0: {
         TVector4 vTarget;
-        AModelInstance *pTargetModel = (AModelInstance *)m_oComponents.m_pBehaviour->Unk7F1B9338();
-        if (pTargetModel == TNULL)
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pBehaviour->Unk7F1B9338();
+        if (pTarget == TNULL)
             vTarget = GetTranslation() + Unk7F084050() * 3.0f;
         else
-            vTarget = pTargetModel->m_vUnk60;
+            vTarget = pTarget->m_vTranslation;
         vDirection = vTarget - vStart;
         vDirection.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] * -0.5f);
         vDirection.NormaliseXZ();
@@ -263,7 +263,7 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
 void AGoddardISD::Unk7F0E966C()
 {
     ANTCharEntity *pChar = this;
-    AModelInstance *pTargetModel = (AModelInstance *)m_oComponents.m_pBehaviour->Unk7F1B9338();
+    ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pBehaviour->Unk7F1B9338();
     TMatrix44 oBoneMatrix;
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
@@ -275,11 +275,11 @@ void AGoddardISD::Unk7F0E966C()
     TVector4 vVelocity;
     // Read and not used (the original copies the motor's vector too).
     vVelocity = m_oComponents.m_pMotor->Unk24();
-    if (pTargetModel == TNULL) {
+    if (pTarget == TNULL) {
         vTarget = GetTranslation() + pSelf->Unk7F084050() * 3.0f;
     } else {
         TFLOAT fDistance = 5.0f;
-        vTarget = pTargetModel->m_vUnk60;
+        vTarget = pTarget->m_vTranslation;
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vTarget, TVector4::VEC_POSY, fDistance,
                     pSelf->m_pUnk20, TNULL, 1, -0xB1, 0x27);
         if (pHit && pHit->m_iUnk3C == 0)
