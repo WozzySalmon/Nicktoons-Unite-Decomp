@@ -767,16 +767,21 @@ void AJellyFishHarvester::Unk7F07C2F0(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x47: {
-        AJellyFishHarvesterBehaviour *pBehaviour = (AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour;
         TVector4 v;
-        v = pBehaviour->Unk7F0E7C08() - GetTranslation();
-        v.NormaliseXZ();
+        TVector4 vTarget;
         TVector4 vFacing;
+        TVector4 vSide;
+        m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+        v = vTarget - GetTranslation();
+        v = ((AJellyFishHarvesterBehaviour *)m_oComponents.GetBehaviour())->Unk7F0E7C08();
+        v -= GetTranslation();
+        v.NormaliseXZ();
         vFacing = Unk7F084050();
         vFacing.NormaliseXZ();
-        TFLOAT fAngle = vFacing.GetAngleBetweenVector(v);
-        v.CrossProduct(v, vFacing);
-        if (!(v.w < 0.0f)) {
+        vFacing.GetAngleBetweenVector(v);
+        v.NormaliseXZ();
+        vSide.CrossProduct(v, vFacing);
+        if (!(vSide.y < 0.0f)) {
             if (m_pAnimD0->Unk7F020E64(lbl_80197290) == 0)
                 m_pAnimD0->PlayAnimation(lbl_80197290);
             if (m_pBottom->m_pAnimD0->Unk7F020E64(lbl_80197290) == 0)
