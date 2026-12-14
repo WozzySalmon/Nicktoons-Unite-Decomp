@@ -206,20 +206,18 @@ void AWorldPropAnimated::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 }
             }
         }
-        TFLOAT fGlow;
         if (bNear == TTRUE) {
             m_fGlowTime += a_fDeltaTime;
-            fGlow = (1.0f - Unk7F312390(m_fGlowTime * lbl_801984D0)) * 0.5f;
-            goto apply;
-        }
-        if (m_fGlowTime != 0.0f) {
+            TFLOAT fGlow = (1.0f - Unk7F312390(m_fGlowTime * lbl_801984D0)) * 0.5f;
+            TVector4 vColour = lbl_8012A6E0 * fGlow;
+            m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
+        } else if (m_fGlowTime != 0.0f) {
             m_fGlowTime += a_fDeltaTime;
-            fGlow = (1.0f - Unk7F312390(m_fGlowTime * lbl_801984D0)) * 0.5f;
-            if (fGlow <= 0.1f) {
+            TFLOAT fGlow = (1.0f - Unk7F312390(m_fGlowTime * lbl_801984D0)) * 0.5f;
+            if (!(fGlow > 0.1f)) {
                 m_fGlowTime = 0.0f;
                 return;
             }
-        apply:
             TVector4 vColour = lbl_8012A6E0 * fGlow;
             m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
         } else {

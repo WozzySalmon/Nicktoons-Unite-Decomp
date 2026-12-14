@@ -2486,3 +2486,4 @@ Unk7F118A78__11ACalamitousf	game/ACalamitous	7F118A78	claude	2026-12-14	closer	f
 Unk7F18BA0C__13AWeaponRemedyf	game/AWeaponRemedy	7F1995B8	claude	2026-12-14	closer	float compare written in the original's branch form (scan for bge/ble/bns after fcmpu, which the original never has)
 Unk7F1E621C__12TUnk7F1E5D34f	game/Unk7F1E5D34	7F1E621C	claude	2026-12-14	closer	float compare written in the original's branch form (scan for bge/ble/bns after fcmpu, which the original never has)
 fn_7F2A3710	toshi/TSkeleton	7F2A3710	claude	2026-12-14	closer	float compare written in the original's branch form (scan for bge/ble/bns after fcmpu, which the original never has)
+fn_7F13DE64	game/AWorldPropAnimated	7F13DE64	claude	2026-12-14	matched	glow colour written in both the near and the fading branch (cross-jumping merges them at the Multiply call); !(fGlow > 0.1f); unit linked (ATimer .bss ends at 0x8012A69C, align:4 gap)
