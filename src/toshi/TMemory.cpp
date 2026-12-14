@@ -346,12 +346,12 @@ TMemory::MemBlock *TMemory::CreateMemBlockInPlace(void *a_pMem, TUINT a_uiSize, 
         pHole->uiSize = uiHoleSize;
         pMemBlock->m_apHoles[MapSizeToFreeList(uiHoleSize & ~3)] = pHole;
 
-        pHole = (MemNode *)((TUINT)pMemBlock + a_uiSize) - 1;
-        pHole->pNextHole = TNULL;
-        pHole->pPrevHole = TNULL;
-        pHole->pOwner = TNULL;
-        pHole->uiSize = GetSingleton()->m_uiGlobalFlags | 1;
-        pHole->pMemBlock = pBlock;
+        MemBlockFooter *pFooter = (MemBlockFooter *)((TUINT)pMemBlock + a_uiSize) - 1;
+        pFooter->m_pBlockOwner = TNULL;
+        pFooter->m_uiUnk4 = 0;
+        pFooter->m_uiUnk1 = 0;
+        pFooter->m_uiSize = GetSingleton()->m_uiGlobalFlags | 1;
+        pFooter->m_pBlockOwner = pBlock;
 
         pBlock->m_pNextBlock = pBlock;
         pBlock->m_uiTotalSize2 = a_uiSize;
