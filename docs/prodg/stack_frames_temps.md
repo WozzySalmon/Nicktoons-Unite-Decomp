@@ -371,3 +371,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   has a member-wise user `operator=` (`m_iNumber = o.m_iNumber; m_oInfo =
   o.m_oInfo;`). The implicit one lets the scheduler load all three words
   first (same function).
+- **A float read as an int (`*(TINT *)&fValue`) shares one slot per
+  function here:** at -O2 the local becomes an `ADDRESSOF`, the
+  `addressof` pass turns the read into `(subreg:SI (reg:SF))`, and reload
+  moves it through its one secondary-memory slot, so every bit cast in
+  the function uses the same `stfs`/`lwz` slot (`-da` dumps:
+  `.addressof`, `.greg`). The original sometimes has a separate slot for
+  each cast (AGUITextureFactory `Unk7F0379D8`: 0x14..0x20; Unk7F21C73C
+  `fn_7F21EAB0`). Not found yet: a union, a float array, a pointer or
+  reference to the float, a float parameter (by value or const
+  reference), a template, function-scope locals and
+  `-fno-strict-aliasing` all keep the shared slot.
