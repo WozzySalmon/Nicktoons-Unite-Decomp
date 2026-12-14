@@ -699,6 +699,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:354` — exit 99 from an undefined virtual (original slot `__pure_virtual`: declare it `= 0`); list the object's undefined names first
 - `loops_branches_sched.md:795` — two induction registers in a `"...%d"` name loop: loop from 0 and pass `i + 2`
 - `inlines_calls_args.md:824` — object loaded before a temporary argument: build the temporary inside the call; call a model getter once per call instead of a `TRef` local; a packed colour constant one instruction off: an inline colour helper with float arguments
+- `inlines_calls_args.md:846` — `lhz` of a 32-bit field's low half: the value goes through an inline's `TUINT16` parameter; packed-colour alpha in its own `TINT` local; `v.Multiply(a, s)` instead of `v = a * s` (no temporary copy)
 - `class_vtables_templates.md:254` — small virtuals after the static initialiser: define them `inline` at the end of the `.cpp`
 - `floats_math.md:307` — guarded static float with run-time int conversion: initialised from a non-const int local
 - `rodata_linker.md:669` — array of string pointers in `.data` (exit 99): file-static array plus the unit's `.data` split

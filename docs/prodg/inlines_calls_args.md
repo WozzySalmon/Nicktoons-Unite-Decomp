@@ -842,3 +842,20 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   through an extra `int` variable). Check whether the bytes are
   `(int)(f * 255)` of round floats: 0x7F7FE57F is
   `Unk7F211480Colour(0.5f, 0.5f, 0.9f, 0.5f)` (Unk7F2220F8 `fn_7F22338C`).
+
+- **`lhz` of the low half of a 32-bit field:** a halfword store of a
+  `TUINT` value that is only a load (`a_uiVertex + m_uiNumVertices` with
+  the vertex the constant 0) gives `lhz 18` instead of `lwz 16` when the
+  value passes through an inline's `TUINT16` parameter (a setter): the
+  parameter's zero-extension combines with the load. The same setter with a
+  real add still gives `lwz; add; sth`, so the setter is safe for every
+  caller. A `TUINT16` return type instead narrows the adds too (`lhz` +
+  `add`) (TUnk7F229F98::Unk15 `SetIndex(0, 0)`).
+- **Alpha of a packed colour in its own `TINT` local**
+  (`TINT iAlpha = f * 255.0f; c = (r << 24) | (g << 16) | (b << 8) | iAlpha;`)
+  lets the loop pass hoist `(r << 24) | (g << 16)` as one invariant; with
+  the cast inline it hoists `r << 24` and `b << 8` separately
+  (TUnk7F229F98::Unk15).
+- **`v.Multiply(a, s)` vs `v = a * s`:** the inline `operator*` returns
+  through a temporary that is then copied (four `lwz`/`stw` pairs); the
+  original calling `Multiply` straight into the local has no copy.

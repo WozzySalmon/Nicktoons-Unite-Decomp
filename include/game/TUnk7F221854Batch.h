@@ -24,6 +24,11 @@ struct TUnk7F221854Index {
     TUINT16 m_uiPosition; // 0x0
     TUINT16 m_uiColour;   // 0x2
     TUINT16 m_uiUV;       // 0x4
+    // The setters take TUINT16, so an index that is only a load (vertex 0
+    // of the batch) is read as the low half of the count (lhz).
+    void SetColour(TUINT16 a_uiIndex) { m_uiColour = a_uiIndex; }
+    void SetPosition(TUINT16 a_uiIndex) { m_uiPosition = a_uiIndex; }
+    void SetUV(TUINT16 a_uiIndex) { m_uiUV = a_uiIndex; }
 };
 
 // A block of quad vertices in a locked ASysMesh (OpenBarnyard's particle mesh
@@ -56,9 +61,9 @@ struct TUnk7F221854Batch : public TNodeList<TUnk7F221854Batch>::TNode {
     // Points index a_iIndex at vertex a_uiVertex of this batch.
     void SetIndex(TINT a_iIndex, TUINT a_uiVertex)
     {
-        m_pIndices[a_iIndex].m_uiColour = GetMeshVertex(a_uiVertex);
-        m_pIndices[a_iIndex].m_uiPosition = GetMeshVertex(a_uiVertex);
-        m_pIndices[a_iIndex].m_uiUV = GetMeshVertex(a_uiVertex);
+        m_pIndices[a_iIndex].SetColour(GetMeshVertex(a_uiVertex));
+        m_pIndices[a_iIndex].SetPosition(GetMeshVertex(a_uiVertex));
+        m_pIndices[a_iIndex].SetUV(GetMeshVertex(a_uiVertex));
     }
 
     ASysMesh *m_pMesh;                 // 0xC
