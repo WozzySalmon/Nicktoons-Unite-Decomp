@@ -798,3 +798,17 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   is a real load. `(c) & 0xFF` gives the signed `cmpwi` of the original;
   `(TUINT8)(c)` gives `cmplwi` (TFileLexerUTF8::skipWhiteSpace,
   `LEXER_ISSPACE`).
+
+## Indexed loads in straight-line code: one running index
+
+- **Four copies of the same block over a table (`a[0]`, `a[1]`, ...)
+  where the original uses indexed loads and stores (`lwzx r7,r17,r18`,
+  `lfsx f0,r20,r29`, `stwx r0,r30,r26`) with `i * 16` and `i * 4` held in
+  saved registers (`li r29,16; li r28,32; li r27,48; li r26,4 ...`):** the
+  source used one running variable: `TINT i = 0; m_ap[i] = new A(...a[i]...);
+  i++; m_ap[i] = new B(...a[i]...); i++; ...`. CSE knows each `i`, but the
+  addresses stay base + register, and loop/CSE keep the scaled constants in
+  registers (even reusing a copy loop's counter that ended at 0 for index
+  0). Written with constant indices, every address folds into a
+  displacement and the register allocation differs everywhere
+  (TUnk7F1D41B4's constructor: 519 differing instructions to 0).

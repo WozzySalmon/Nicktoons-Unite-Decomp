@@ -777,3 +777,17 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   reference, `wcChar = a_rString[iPos]`), whose result pseudo is copied
   into the variable. Reading `a_rString.m_pBuffer[iPos]` directly loads
   into the variable's register.
+
+## A constant hoisted out of a loop because an inline sets it early
+
+- **The original keeps a constant (`lis r18,0xFF00; ori r18,r18,0xFF`)
+  in a saved register before the loop, but it's built inside the loop here
+  (`tools/loopdump.sh` says "life 3 ... not desirable"):** loop.c moves a
+  constant only if threshold × savings × lifetime reaches the loop's real
+  insns, and the lifetime is counted from its set to its last use. In the
+  original the value was set earlier than its one store: an inline
+  constructor that computes its default colours into locals first
+  (`TUINT32 uiRed = Colour(1, 0, 0, 1); ... m_ui1C = uiRed;`) gives the
+  longer lifetime, the hoist, and the original's frame size
+  (TUnk7F1D7E78's constructor in TUnk7F00E674::Unk01 and
+  AGoddardSlotSelect::OnInsertion).
