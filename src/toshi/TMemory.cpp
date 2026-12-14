@@ -168,20 +168,23 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
 
             // The node address is computed in the else branch and again
             // after the if (GCSE then adds it to the owner branch as well).
-            if (MemNode *pOwner = pMemNode->pOwner)
-                pOwner->uiSize = (pOwner->uiSize & 3) | ((TUINT)pAllocatedAddress - (TUINT)pOwner - 24);
+            MemNode *pOwner = pMemNode->pOwner;
+            if (pOwner)
+                pOwner->uiSize = (pOwner->uiSize & 3) | ((TUINT)pAllocatedAddress - 0xC - (TUINT)pOwner->GetDataRegionStart());
             else if ((MemNode *)((TUINT)pAllocatedAddress - 0xC) != pMemNode)
                 a_pMemBlock->m_pFirstHole = (MemNode *)((TUINT)pAllocatedAddress - 0xC);
 
             MemNode *pAllocNode = (MemNode *)((TUINT)pAllocatedAddress - 0xC);
 
             if (uiDataRegionSize <= uiRequiredSize) {
-                if (MemNode *pPrev = pMemNode->pPrevHole)
+                MemNode *pPrev = pMemNode->pPrevHole;
+                if (pPrev)
                     pPrev->pNextHole = pMemNode->pNextHole;
                 else
                     a_pMemBlock->m_apHoles[uiNodeId] = pMemNode->pNextHole;
 
-                if (MemNode *pNext = pMemNode->pNextHole)
+                MemNode *pNext = pMemNode->pNextHole;
+                if (pNext)
                     pNext->pPrevHole = pMemNode->pPrevHole;
 
                 // From here on pMemNode is the allocated node.
@@ -189,43 +192,45 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
                 pMemNode = pAllocNode;
                 if (pHole != pMemNode) {
                     TUINT uiNodeSize = GetNodeSize(pHole);
-                    pMemNode->pOwner = pHole->pOwner;
+                    ((MemNode *)(uiDataRegionStart - 0xC))->pOwner = pHole->pOwner;
                     *(MemNode **)((TUINT)pHole + uiNodeSize + 0xC) = pMemNode;
                 }
 
-                pAllocNode->uiSize = uiDataRegionSize | GetSingleton()->m_uiGlobalFlags | 1;
+                pAllocNode->uiSize = uiDataRegionSize | 1 | GetSingleton()->m_uiGlobalFlags;
                 pAllocNode->pMemBlock = a_pMemBlock;
                 return (void *)uiDataRegionStart;
             }
             else {
-                if (MemNode *pPrev = pMemNode->pPrevHole)
+                MemNode *pPrev = pMemNode->pPrevHole;
+                if (pPrev)
                     pPrev->pNextHole = pMemNode->pNextHole;
                 else
                     a_pMemBlock->m_apHoles[uiNodeId] = pMemNode->pNextHole;
 
-                if (MemNode *pNext = pMemNode->pNextHole)
+                MemNode *pNext = pMemNode->pNextHole;
+                if (pNext)
                     pNext->pPrevHole = pMemNode->pPrevHole;
 
                 MemNode *pHole = pMemNode;
                 pMemNode = pAllocNode;
                 if (pHole != pMemNode) {
                     TUINT uiNodeSize = GetNodeSize(pHole);
-                    pMemNode->pOwner = pHole->pOwner;
+                    ((MemNode *)(uiDataRegionStart - 0xC))->pOwner = pHole->pOwner;
                     *(MemNode **)((TUINT)pHole + uiNodeSize + 0xC) = pMemNode;
                 }
 
                 MemNode *pNewNode = (MemNode *)(uiDataRegionStart + uiAlignedSize);
 
-                pAllocNode->uiSize = uiDataRegionSize | GetSingleton()->m_uiGlobalFlags | 1;
+                pAllocNode->uiSize = uiDataRegionSize | 1 | GetSingleton()->m_uiGlobalFlags;
                 pAllocNode->pMemBlock = a_pMemBlock;
                 pNewNode->uiSize = (TUINT)pAllocNode + GetNodeSize(pAllocNode) - uiDataRegionStart - uiAlignedSize;
-                pAllocNode->uiSize = (uiAlignedSize + uiDataRegionStart - (TUINT)pAllocNode - 0xC) |
-                                     GetSingleton()->m_uiGlobalFlags | 1;
+                pAllocNode->uiSize = (uiAlignedSize + uiDataRegionStart - (TUINT)pAllocNode - 0xC) | 1 |
+                                     GetSingleton()->m_uiGlobalFlags;
                 pAllocNode->pMemBlock = a_pMemBlock;
                 pNewNode->pOwner = pAllocNode;
 
                 // The list index reuses the loop counter (the original
-                // doesn't strength-reduce the m_apHoles index in the loop).
+                // does not strength-reduce the m_apHoles index in the loop).
                 uiNodeId = MapSizeToFreeList(GetNodeSize(pNewNode));
                 MemNode *pOldNode = a_pMemBlock->m_apHoles[uiNodeId];
                 pNewNode->pNextHole = pOldNode;
