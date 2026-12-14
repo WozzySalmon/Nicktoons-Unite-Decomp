@@ -28,9 +28,11 @@ public:
     virtual AWorldMaterial *CreateMaterial(const TCHAR *a_szName);
     virtual AWorldMesh *CreateMesh(const TCHAR *a_szName);
 
-    virtual TINT Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
+    // Defined in the class: GCC writes in-class inline virtuals out before
+    // the implicit destructors at the end of the unit, as the original has.
+    virtual TINT Unk22() { return -1; }
+    virtual void Unk23() {}
+    virtual void Unk24() {}
 
     void Unk7F04E5AC();
 
@@ -74,9 +76,5 @@ public:
     TUnk7F04E78C *m_pUnk14; // 0x14
     TUINT8 m_bUnk18; // 0x18
 };
-
-inline TINT AWorldShaderHAL::Unk22() { return -1; }
-inline void AWorldShaderHAL::Unk23() {}
-inline void AWorldShaderHAL::Unk24() {}
 
 #endif

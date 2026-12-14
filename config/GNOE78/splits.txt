@@ -719,7 +719,7 @@ game/AWorldShaderHAL.cpp:
 	.ctors      start:0x7F314A10 end:0x7F314A14
 	.dtors      start:0x7F315300 end:0x7F315304
 	.rodata     start:0x8004D718 end:0x8004D968
-	.bss        start:0x800EF530 end:0x800EF5C0
+	.bss        start:0x800EF4D0 end:0x800EF5C0
 
 game/AWaterShader.cpp:
 	.vmtext     start:0x7F04EA24 end:0x7F04EDF0

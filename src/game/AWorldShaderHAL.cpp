@@ -359,12 +359,13 @@ TBOOL AWorldMeshHAL::Render()
     pPacket->SetModelViewMatrix(*pMatrix);
 
     pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
-    pPacket->m_oUnk58 = pContext->m_AmbientColor.AsVector3();
-    pPacket->m_oUnk64 = pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT);
-
-    TVector3 oUnk70(iClip == 0 ? 1.0f : 0.0f, 0.0f, 0.0f);
-    pPacket->m_oUnk70 = oUnk70;
-    pPacket->m_auiUnk7C = (TUINT8)(pContext->m_fUnk3B0 * 255.0f);
+    pPacket->SetAmbientColour(pContext->m_AmbientColor.AsVector3());
+    pPacket->SetLightColour(pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT));
+    if (iClip == 0)
+        pPacket->SetLightDirection(TVector3(1.0f, 0.0f, 0.0f));
+    else
+        pPacket->SetLightDirection(TVector3(0.0f, 0.0f, 0.0f));
+    pPacket->SetAlpha(pContext->m_fUnk3B0);
     return TTRUE;
 }
 
