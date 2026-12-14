@@ -175,15 +175,11 @@ void ASSeqState::OnRemoval()
     ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
         pEntity->Unk7F08461C(1);
-    TPString8 sNext = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NPC Sandy");
-    sName = sNext;
-    sNext.Release(TNULL);
+    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NPC Sandy");
     pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
         pEntity->Unk7F08461C(1);
-    sNext = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NToons Entity Instance31");
-    sName = sNext;
-    sNext.Release(TNULL);
+    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NToons Entity Instance31");
     pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
         pEntity->Unk7F08461C(1);
@@ -198,7 +194,6 @@ void ASSeqState::OnRemoval()
     TUnk80195710::ms_pSingleton->Unk7F03A324(0, 1.0f);
     Unk7F23EE44(0);
     AGameState::OnRemoval();
-    sName.Release(TNULL);
 }
 
 void ASSeqState::OnActivate()
