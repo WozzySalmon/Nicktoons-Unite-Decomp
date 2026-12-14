@@ -232,12 +232,17 @@ TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosi
 // slot at 0x18 (a TVector4 declared but never used gives it).
 void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
 {
+    // FRAMEGAP: the original's frame is 16 bytes larger (0x88): 16 untouched
+    // bytes after vFacing, so its int-to-float temporary sits at 0x30.
     TVector4 vFacing = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk23();
 
     if (!(vFacing.MagnitudeSqXZ() <= 0.0f)) {
         const TVector4 &rcPosition = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
 
-        static TFLOAT cfObstructionArc = 30.0f;
+        // The original sets this up at run time (a guard and an int-to-float
+        // conversion of 30), so its initialiser is not a constant.
+        TINT iObstructionArc = 30;
+        static TFLOAT cfObstructionArc = iObstructionArc;
 
         TINT iYaw = AAIMoveSolver::DirectionToYaw(vFacing);
         TFLOAT fYaw = iYaw;
@@ -266,7 +271,7 @@ void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
             fYaw += 30.0f;
             fProbed += 30.0f;
 
-            if (fYaw >= 360.0f)
+            if (!(fYaw < 360.0f))
                 fYaw -= 360.0f;
         }
     }
