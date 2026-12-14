@@ -133,7 +133,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                         vGround = vPosition + vOffset;
                         vGround.y += -0.02f;
                         m_pParticle->m_vUnk10 = vGround;
-                        TUnk7F0649Hit *pHitData = &((TUnk7F0649Node *)oCur.m_pUnk4)[oCur.m_iUnk0].m_oHit;
+                        TUnk7F0649Hit *pHitData = &((TUnk7F063540Hits *)oCur.m_pUnk4)->m_aHits[oCur.m_iUnk0];
                         TVector4 vNormal = Unk7F067D3C(pHitData);
                         TFLOAT fAngleX = Unk7F311380(-vNormal.z);
                         TMath::Clip(fAngleX, fNegTilt, fMaxTilt);
