@@ -53,10 +53,14 @@ def main():
             else:
                 print(f"{u}: no ({why})", flush=True)
                 set_matching(u, False)
+                # The split step doesn't notice the switch back on its own:
+                # without this the restore build can stay FAILED.
+                (ROOT / "config/GNOE78/splits.txt").touch()
             current = None
     finally:
         if current:  # interrupted mid-try: put the unit back
             set_matching(current, False)
+            (ROOT / "config/GNOE78/splits.txt").touch()
         build()
         shutil.rmtree(base.parent, ignore_errors=True)
 

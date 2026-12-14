@@ -2058,6 +2058,7 @@ game/APropWater.cpp:
 	.ctors      start:0x7F314C98 end:0x7F314C9C
 	.dtors      start:0x7F31557C end:0x7F315580
 	.rodata     start:0x80079678 end:0x80079A60
+	.data       start:0x800B818C end:0x800B819C
 	.bss        start:0x8012A60C end:0x8012A63C
 
 game/APropWaterCrater.cpp:

@@ -18,8 +18,6 @@ class TMatrix44;
 class TVector4;
 class TUnk7F059C10;
 
-extern const TCHAR *lbl_800B818C[4];
-
 // A static water prop (0x1C0 bytes). The "WaterLevel", "WaterDepth" and
 // "InfiniteWater" properties set its rise/fall; "Model%d" names up to three
 // extra models whose UV scroll is set with "UVScroll%d_U"/"UVScroll%d_V".
@@ -54,8 +52,8 @@ public:
     void Unk7F13BF70();
     static TINT Unk7F13C00C(const TCHAR *a_szName);
 
-    // The four WATER_LEVEL_* strings of lbl_800B818C are read by no code in
-    // this unit; they are the data of a removed inline member.
+    // Returns the WATER_LEVEL_* names: the data of a removed inline member.
+    // Its strings are the ones Unk7F13C00C's table points to.
     static const TCHAR *UnkStripped(TINT a_iLevel) TSTRIPPED;
 
     TFLOAT m_fUnk110;                  // 0x110

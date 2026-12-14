@@ -186,9 +186,8 @@ void APropWater::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TPString8 sModel;
     TString8 sName((T2Allocator *)TNULL);
-    TINT iIndex = 2;
-    for (TINT i = 0; i < 3; i++, iIndex++) {
-        sName.Format("Model%d", iIndex);
+    for (TINT i = 0; i < 3; i++) {
+        sName.Format("Model%d", i + 2);
         if (a_pProperties->Unk7F069F8C(sModel, sName) && sModel.GetString8().Length() > 0 && !m_aRef178[i]) {
             m_aRef178[i] = lbl_801958A0->Unk7F05F25C(sModel.GetString8());
             m_aRef178[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
@@ -197,14 +196,13 @@ void APropWater::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
             m_aRef178[i]->Unk7F05C010(1);
             if (m_aRef178[i]->Unk7F05C5C4() == 1)
                 m_aRef178[i]->Unk7F05CEC8(0, 0);
-            TVector4 v(0.0f, 0.0f, 0.0f, m_fUnk80);
-            m_aRef178[i]->Unk7F05D2F0(v);
+            m_aRef178[i]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
         }
         fDefault = 0.0f;
         fV = 0.0f;
-        sName.Format("UVScroll%d_U", iIndex);
+        sName.Format("UVScroll%d_U", i + 2);
         a_pProperties->Unk7F069C10(fDefault, sName);
-        sName.Format("UVScroll%d_V", iIndex);
+        sName.Format("UVScroll%d_V", i + 2);
         a_pProperties->Unk7F069C10(fV, sName);
         m_aUnk184[i].Set(fDefault, fV);
     }
@@ -217,8 +215,7 @@ void APropWater::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069E78(m_fUnk128, "WaterDepth");
     a_pProperties->Unk7F069E98(m_iUnk148, "InfiniteWater");
     m_pUnk20->m_iUnk38 = 0;
-    TVector4 v(0.0f, 0.0f, 0.0f, m_fUnk80);
-    m_oUnkD0.GetModel()->Unk7F05D2F0(v);
+    m_oUnkD0.GetModel()->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
 }
 
 void APropWater::Unk7F084654()
@@ -268,10 +265,13 @@ void APropWater::Unk7F13BF70()
     }
 }
 
+// The level names WaterLevel takes, by level number.
+static const TCHAR *s_aszWaterLevels[] = { "WATER_LEVEL_EMPTY", "WATER_LEVEL_ONE", "WATER_LEVEL_TWO", "WATER_LEVEL_FULL" };
+
 TINT APropWater::Unk7F13C00C(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 4; i++) {
-        if (TStringManager::String8CompareNoCase(lbl_800B818C[i], a_szName, -1) == 0)
+        if (TStringManager::String8CompareNoCase(s_aszWaterLevels[i], a_szName, -1) == 0)
             return i;
     }
     return 5;
@@ -310,11 +310,12 @@ void APropWater::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     m_iUnk15C ^= 1;
 }
 
-TBOOL APropWater::Unk7F08469C() { return 0; }
-TINT APropWater::Unk7F0846B4() { return 1; }
-TINT APropWater::Unk7F08470C() { return 1; }
-void APropWater::Unk7F084714(TINT a_iUnk) { m_iUnk160 = a_iUnk; }
-TINT APropWater::Unk7F08471C() { return 0; }
+// Inline: the original emits them after the static initialiser, in this order.
+inline TBOOL APropWater::Unk7F08469C() { return 0; }
+inline TINT APropWater::Unk7F0846B4() { return 1; }
+inline void APropWater::Unk7F084714(TINT a_iUnk) { m_iUnk160 = a_iUnk; }
+inline TINT APropWater::Unk7F08470C() { return 1; }
+inline TINT APropWater::Unk7F08471C() { return 0; }
 
 // A stripped function's constant (-1.0) after Unk7F084118's.
 static TSTRIPPED TFLOAT APropWater_StrippedMinusOne() { return -1.0f; }
