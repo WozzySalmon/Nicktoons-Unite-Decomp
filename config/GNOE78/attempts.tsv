@@ -2598,3 +2598,4 @@ Unk7F1176B0__11ACalamitous	game/ACalamitous	7F1176B0	claude	2026-12-14	matched	f
 Unk7F119A98__11ACalamitous	game/ACalamitous	7F119A98	claude	2026-12-14	nochange	TVector3 cast for the sound position, fTwoPi without the TRandom local: 178
 fn_7F1E194C	game/Unk7F1E16F0	7F1E194C	claude	2026-12-14	closer	72 -> 37: vPosition += a_rOffset (sweep)
 Unk7F01BE10__16AFloatHudElement	game/AFloatHudElement	7F01BE10	claude	2026-12-14	closer	count gap 5 -> 4: vOffset -= vCameraPos (sweep)
+fn_7F18E808	game/AWeaponCleftBoyWonder	7F18E808	claude	2026-12-14	closer	101 -> 81: the second hit list read through a local reference (Begin/End share &oHits in r30 as the original). Left: the frame is 16 bytes smaller here (fDistance at 0x1458 vs 0x1468); no-name hit vectors: same

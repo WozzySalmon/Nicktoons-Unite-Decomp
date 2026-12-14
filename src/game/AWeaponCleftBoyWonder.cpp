@@ -307,7 +307,8 @@ void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rO
     new (&oHits) TUnk7F063540Hits;
     if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance2, &oHits, TNULL, TNULL, 1,
                                                  -0xB1, 0x27)) {
-        if (oHits.Begin() != oHits.End()) {
+        TUnk7F063540Hits &rHits = oHits;
+        if (rHits.Begin() != rHits.End()) {
             TVector4 vGround = a_rcFrom + TVector4::VEC_POSY * fDistance2;
             a_rOut = vGround;
             a_rOut.y += -0.02f;
