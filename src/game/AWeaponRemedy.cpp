@@ -276,7 +276,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 m_pUnk88->m_pUnkC->m_vUnk90 = vDir;
             }
 
-            if (m_fUnkCC > 0.0f) {
+            if (!(m_fUnkCC <= 0.0f)) {
                 m_fUnkCC -= a_fDeltaTime;
                 if (!(m_fUnkCC > 0.0f))
                     m_pUnk84 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(

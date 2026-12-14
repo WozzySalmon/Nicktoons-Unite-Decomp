@@ -131,7 +131,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
     switch (m_iStep) {
     case 0:
         m_fTimer -= a_fDeltaTime;
-        if (!(m_fTimer <= 0.0f))
+        if (m_fTimer > 0.0f)
             break;
 
         m_bSkip = TFALSE;
