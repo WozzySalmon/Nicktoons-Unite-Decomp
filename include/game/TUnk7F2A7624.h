@@ -3,18 +3,21 @@
 
 #include "game/AModelInstance.h"
 #include "toshi/TRef.h"
+#include "toshi/TManagedModel.h"
 #include "toshi/TModel.h"
 #include "toshi/TTransformObject.h"
 
 // The transform object at AModelInstance's 0x4, which a bone matrix is
 // read from (its unit is not decompiled). Only what the ghost units use is
 // declared.
-// Its first members are those of OpenBarnyard's TSceneObject: the Toshi
-// model instance at 0x4 (whose TModel holds the bounding sphere the
-// entities cull with, and whose skeleton instance AAnimatableObject animates).
+// It is the scene object of toshi/Unk7F2A40E0.h (TUnk7F2A40E0, OpenBarnyard's
+// TSceneObject) declared a second time: the managed model at 0x0, the Toshi
+// model instance at 0x4 (whose TModel holds the bounding sphere the entities
+// cull with, and whose skeleton instance AAnimatableObject animates), the
+// transform at 0x10 and the flags at 0x70.
 class TUnk7F2A7624Base {
 public:
-    TUnk7F2A7624 *m_pUnk00;           // 0x0
+    TManagedModel *m_pModelRef;       // 0x0
     TModelInstance *m_pModelInstance; // 0x4
     TUINT8 m_aUnk08[0x4];             // 0x8..0xB
     TFLOAT m_fUnk0C;                  // 0xC
