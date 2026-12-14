@@ -232,6 +232,9 @@ public:
 struct TUnk7F1D7E78 {
     TUnk7F1D7E78()
     {
+        TUINT32 uiRed = Unk7F211480Colour(1.0f, 0.0f, 0.0f, 1.0f);
+        TUINT32 uiWhite = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
+        TUINT32 uiGreen = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
         m_p00 = TUnk801956C0::ms_pUnk801956C4;
         m_p04 = TUnk801956C0::ms_pUnk801956C4;
         m_p08 = TUnk801956C0::ms_pUnk801956C4;
@@ -239,12 +242,11 @@ struct TUnk7F1D7E78 {
         m_p10 = TNULL;
         m_p14 = TNULL;
         m_p18 = TNULL;
-        // Float colours: the pool holds 1.0, 0.0 and 255.0 from these.
-        m_ui1C = Unk7F211480Colour(1.0f, 0.0f, 0.0f, 1.0f);
-        m_ui20 = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
-        m_ui24 = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
-        m_ui28 = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
-        m_ui2C = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
+        m_ui1C = uiRed;
+        m_ui20 = uiWhite;
+        m_ui24 = uiWhite;
+        m_ui28 = uiGreen;
+        m_ui2C = uiGreen;
         m_wsz30 = (const TWCHAR *)L"";
         m_wsz34 = (const TWCHAR *)L"";
         m_wsz38 = (const TWCHAR *)L"";

@@ -203,9 +203,7 @@ void AGoddardSlotSelect::OnInsertion()
         m_aCallback[i].m_iIndex = i;
 
         TUnk7F2402AC oSlot = m_pUnk60->m_pUnkC->GetSlot(i)->m_oData;
-        if (oSlot.m_aUnk00[2] & 0x8000)
-            oSlot.m_aUnk00[2] = 0;
-        TINT16 iLevel = oSlot.m_aUnk00[2];
+        TINT16 iLevel = oSlot.GetLevel();
         if (iLevel > 13)
             iLevel = 12;
 

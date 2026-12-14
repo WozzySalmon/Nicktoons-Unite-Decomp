@@ -76,9 +76,7 @@ void TUnk7F00E674::Unk01()
         m_aEntries[i].m_iIndex = i;
 
         TUnk7F2402AC oSlot = m_pMemory->m_pUnkC->GetSlot(i)->m_oData;
-        if (oSlot.m_aUnk00[2] & 0x8000)
-            oSlot.m_aUnk00[2] = 0;
-        TINT16 iLevel = oSlot.m_aUnk00[2];
+        TINT16 iLevel = oSlot.GetLevel();
         if (iLevel > 13)
             iLevel = 12;
 
