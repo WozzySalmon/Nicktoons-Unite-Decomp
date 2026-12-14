@@ -60,6 +60,10 @@ void AProjectileCrockerSeekerMissile::Unk05(const TVector4 &a_rUnk10, const TVec
     }
 }
 
+// The object a hit found, as a player (the caller tests IsA first). Casting a
+// reference parameter leaves out the pointer cast's null test.
+static inline APlayerEntity &AsPlayer(TObject &a_rObject) { return static_cast<APlayerEntity &>(a_rObject); }
+
 void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
 {
     TVector4 oVector(m_pUnk54->m_vTranslation);
@@ -72,7 +76,7 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fAngle = 450.0f;
     Unk7F170134(a_fDeltaTime, fAngle * 0.0174532942f, 10.0f, oVector, 8.0f);
 
-    TVector4 oPrevious(m_vUnk10.x, m_vUnk10.y, m_vUnk10.z, m_vUnk10.w);
+    TVector4 oPrevious(m_vUnk10);
     AProjectile::Unk03(a_fDeltaTime);
 
     if (m_pUnk64) {
@@ -86,22 +90,16 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     oDirection.Normalise();
     TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
     if (!(lbl_801984F0 >= fDistance)) {
-        TUnk7F0649Hit aHits[0x100];
+        TUnk7F063540Hits oHits;
 
         TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-            oPrevious, oDirection, fDistance, aHits, m_pUnk50->m_pUnk20,
+            oPrevious, oDirection, fDistance, &oHits, m_pUnk50->m_pUnk20,
             TNULL, 0, -0x294, lbl_80198068);
         if (pRayHit) {
-            TUnk7F063540Result *pResult = (TUnk7F063540Result *)pRayHit;
-            TObject &rObject = *pResult;
-            if (!rObject.IsA(&ACalamitous::ms_oClass)) {
-                if (rObject.IsA(&APlayerEntity::ms_oClass)) {
-                    TVector4 oScaled = oDirection * fDistance;
-                    TVector4 oHit = oPrevious + oScaled;
-                    void *pUnk = m_pUnk50 ? (void *)m_pUnk50->m_pUnk18 : TNULL;
-                    TVector4 oFinal(oHit);
-                    ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rObject);
-                    rChar.Unk7F084650(pUnk, 0x5A, &oFinal);
+            if (!pRayHit->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
+                if (pRayHit->m_pUnk34->IsA(&APlayerEntity::ms_oClass)) {
+                    TVector4 oHit = oPrevious + oDirection * fDistance;
+                    AsPlayer(*pRayHit->m_pUnk34).Unk7F084650(static_cast<TObject *>(m_pUnk50), 0x5A, &oHit);
                 }
                 Unk06();
             }

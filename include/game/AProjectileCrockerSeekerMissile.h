@@ -48,7 +48,7 @@ public:
     // "bad_alloc"; the function that used it was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
 
-    TUnk7F16D5C4 *m_pUnk50; // 0x50: the owner of the projectile
+    ANTWorldEntity *m_pUnk50; // 0x50: the owner of the projectile (passed to the hit entity as its TObject)
     ANTWorldEntity *m_pUnk54; // 0x54: Unk03 reads the vector from its slot 28
     TFLOAT m_fUnk58;     // 0x58
     TFLOAT m_fUnk5C;     // 0x5C
