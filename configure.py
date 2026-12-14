@@ -809,7 +809,7 @@ config.libs = [
             Object(NonMatching, "game/ANTWorldEntityAnimated.cpp"),
             Object(NonMatching, "game/ANTWorldEntityStaticMesh.cpp"),
             Object(Matching, "game/APickupDamageBoost.cpp"),
-            Object(NonMatching, "game/TUnk7F1FBFBC.cpp"),
+            Object(Matching, "game/TUnk7F1FBFBC.cpp"),
             Object(Matching, "game/AIceCube.cpp"),
             Object(Matching, "game/TUnk7F1F1AF4.cpp"),
             Object(Matching, "game/AShieldVlad.cpp"),

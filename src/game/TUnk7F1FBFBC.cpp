@@ -98,8 +98,9 @@ void TUnk7F1FBFBC::Unk7F1FBD74(TFLOAT a_fDeltaTime)
             m_apUnk184[i]->Unk7F082B5C(a_fDeltaTime);
 
         TBOOL bActive = TFALSE;
+        ACrystalFire **ppFires = m_apUnk184;
         for (TINT i = 0; i < 0x20; i++) {
-            if (m_apUnk184[i]->m_iUnk188) {
+            if (ppFires[i]->m_iUnk188) {
                 bActive = TTRUE;
                 break;
             }

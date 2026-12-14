@@ -488,7 +488,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   entry test `0 < n` (the counter is the compare's first operand, where a
   constant can't go). Writing the bound first, `n > i`, puts the counter
   second and the 0 folds into `cmpwi` (ASoundManager::Unk7F03F370, both
-  loops).
+  loops). The same substitution hits the first element read of a search
+  loop after a flag set to 0 (`lwzx r9,rBase,rFlag` here, `lwz r9,0x184(r29)`
+  in the original): reading the array through a local pointer
+  (`ACrystalFire **ppFires = m_apUnk184; ... ppFires[i]`) folds it
+  (TUnk7F1FBFBC::Unk7F1FBD74).
 
 <!-- archive: L2410-L2416 -->
 - **A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`:**
