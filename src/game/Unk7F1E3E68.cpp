@@ -108,7 +108,7 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
 
                 TVector4 vPosition = vHit;
                 vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
-                oMatrix.GetTranslation() = vPosition;
+                oMatrix.SetTranslation(vPosition);
                 m_aModels[1]->Unk7F05BBDC(oMatrix);
 
                 vHit.y += -0.02f;
@@ -117,8 +117,8 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
                 TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
                 vUp.Negate3();
                 TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_UP);
-                oMatrix.AsBasisVector4(BASISVECTOR_UP) = vUp;
-                oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = vForward;
+                oMatrix.SetBasisVector4(BASISVECTOR_UP, vUp);
+                oMatrix.SetBasisVector4(BASISVECTOR_FORWARD, vForward);
 
                 m_aModels[0]->Unk7F05BBDC(oMatrix);
                 m_aModels[2]->Unk7F05BBDC(oMatrix);
