@@ -509,6 +509,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:430` (L1632-L1634) — Deferred inline functions are emitted in source order
 - `inlines_calls_args.md:436` (L1646-L1648) — `TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.
 - `inlines_calls_args.md:441` (L1649-L1657) — A reference cast has no null check.
+- `inlines_calls_args.md:467` — A virtual call on a reference cast loads the vtable from the unadjusted pointer (bind a named reference to load it after the `subi`)
+- `inlines_calls_args.md:474` — `TMath::Max(a, b)` / `Min(a, b)` argument order shows in the compare
 - `inlines_calls_args.md:452` (L1658-L1661) — Argument order follows variables, not literals.
 - `inlines_calls_args.md:458` (L1662-L1668) — One call, arguments set in both arms
 - `inlines_calls_args.md:467` (L1671-L1680) — **Inline members of a class with a vtable are emitted in that class's

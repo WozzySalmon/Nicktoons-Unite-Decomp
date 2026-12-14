@@ -464,6 +464,19 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   reference parameter (`static inline X &AsX(TObject &a_r) { return
   static_cast<X &>(a_r); }`, called as `AsX(*p->m_pObj).m_iField`) gives the
   bare offset with nothing else changed.
+- **A virtual call on a reference cast loads the vtable from the unadjusted
+  pointer** (`lwz r9,-4(r3); addi r3,r3,-24`) when the cast is written in the
+  call (`static_cast<X &>(rObj).Virt()`). Bound to a named reference first
+  (`X &rX = static_cast<X &>(rObj); rX.Virt();`), it subtracts first and
+  loads from the adjusted pointer (`subi r3,r3,24; lwz r9,20(r3)`), as the
+  original does in AGndMotorComponent `fn_7F0B957C`. `static_cast<X &>(*p)`
+  written on a dereference brings the null check back.
+- **`TMath::Max(a, b)` / `Min(a, b)` argument order shows in the compare:**
+  the inline compares `a` against `b` (`fcmpu cr0, a, b` / `cmpw a, b`) and
+  takes `&a` first (`addi r9, r1, a`, then `li r9, &b` in the other arm).
+  When the operands are the other way round, swap the arguments
+  (`Max(fStep, g_fMin)`, `Max(iLineWidth, iMaxWidth)` matched two functions'
+  compares).
 
 <!-- archive: L1658-L1661 -->
 - **Argument order follows variables, not literals.** A mask held in a local
