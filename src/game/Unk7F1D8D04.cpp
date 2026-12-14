@@ -86,7 +86,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                     }
                     TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                     vGround.y += -0.02f;
-                    m_pParticle->m_vUnk10 = vGround;
+                    m_pParticle->SetUnk10(vGround);
                     if (m_pParticle->m_uiUnk68 & 1) {
                         m_pParticle->m_vUnk40.z = 0.0f;
                     } else if (!(m_pParticle->m_uiUnk68 & 4)) {

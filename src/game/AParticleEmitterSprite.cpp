@@ -124,19 +124,19 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     if (uiFrom == uiTo) {
         pParticle->m_uiColour = uiTo;
     } else {
-        TUINT8 uiFromA = (TUINT8)(uiFrom >> 24);
-        TUINT8 uiFromB = (TUINT8)(uiFrom >> 16);
-        TUINT8 uiFromC = (TUINT8)(uiFrom >> 8);
-        TUINT8 uiFromD = (TUINT8)uiFrom;
-        TUINT8 uiToA = (TUINT8)(uiTo >> 24);
-        TUINT8 uiToB = (TUINT8)(uiTo >> 16);
-        TUINT8 uiToC = (TUINT8)(uiTo >> 8);
-        TUINT8 uiToD = (TUINT8)uiTo;
+        TINT iFromA = uiFrom >> 24;
+        TINT iFromB = (uiFrom >> 16) & 0xFF;
+        TINT iFromC = (uiFrom >> 8) & 0xFF;
+        TINT iFromD = uiFrom & 0xFF;
+        TINT iToA = uiTo >> 24;
+        TINT iToB = (uiTo >> 16) & 0xFF;
+        TINT iToC = (uiTo >> 8) & 0xFF;
+        TINT iToD = uiTo & 0xFF;
         TFLOAT fT = pRandom->GetFloat();
-        pParticle->m_uiColour = ((TINT)((TINT)(uiToA - uiFromA) * fT) + uiFromA) << 24 |
-                                ((TINT)((TINT)(uiToB - uiFromB) * fT) + uiFromB) << 16 |
-                                ((TINT)((TINT)(uiToC - uiFromC) * fT) + uiFromC) << 8 |
-                                ((TINT)((TINT)(uiToD - uiFromD) * fT) + uiFromD);
+        pParticle->m_uiColour = ((TINT)((iToA - iFromA) * fT) + iFromA) << 24 |
+                                ((TINT)((iToB - iFromB) * fT) + iFromB) << 16 |
+                                ((TINT)((iToC - iFromC) * fT) + iFromC) << 8 |
+                                ((TINT)((iToD - iFromD) * fT) + iFromD);
     }
 
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 8) {

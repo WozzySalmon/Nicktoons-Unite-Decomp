@@ -162,29 +162,30 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     if (uiFrom == uiTo) {
         pParticle->m_uiColour = uiTo;
     } else {
-        TUINT8 uiFromA = (TUINT8)(uiFrom >> 24);
-        TUINT8 uiFromB = (TUINT8)(uiFrom >> 16);
-        TUINT8 uiFromC = (TUINT8)(uiFrom >> 8);
-        TUINT8 uiFromD = (TUINT8)uiFrom;
-        TUINT8 uiToA = (TUINT8)(uiTo >> 24);
-        TUINT8 uiToB = (TUINT8)(uiTo >> 16);
-        TUINT8 uiToC = (TUINT8)(uiTo >> 8);
-        TUINT8 uiToD = (TUINT8)uiTo;
+        TINT iFromA = uiFrom >> 24;
+        TINT iFromB = (uiFrom >> 16) & 0xFF;
+        TINT iFromC = (uiFrom >> 8) & 0xFF;
+        TINT iFromD = uiFrom & 0xFF;
+        TINT iToA = uiTo >> 24;
+        TINT iToB = (uiTo >> 16) & 0xFF;
+        TINT iToC = (uiTo >> 8) & 0xFF;
+        TINT iToD = uiTo & 0xFF;
         TFLOAT fT = pRandom->GetFloat();
-        pParticle->m_uiColour = ((TINT)((TINT)(uiToA - uiFromA) * fT) + uiFromA) << 24 |
-                                ((TINT)((TINT)(uiToB - uiFromB) * fT) + uiFromB) << 16 |
-                                ((TINT)((TINT)(uiToC - uiFromC) * fT) + uiFromC) << 8 |
-                                ((TINT)((TINT)(uiToD - uiFromD) * fT) + uiFromD);
+        pParticle->m_uiColour = ((TINT)((iToA - iFromA) * fT) + iFromA) << 24 |
+                                ((TINT)((iToB - iFromB) * fT) + iFromB) << 16 |
+                                ((TINT)((iToC - iFromC) * fT) + iFromC) << 8 |
+                                ((TINT)((iToD - iFromD) * fT) + iFromD);
     }
 
     // The quad's remaining data: an orthonormal basis around the emitter's
     // direction, turned into the Euler angles the particle renders with.
+    TVector3 vEuler;
     TVector4 vDir = m_pUnkC->m_pUnk0->m_vDirection;
+    TVector4 vRight;
     TVector4 vUp = TVector4::VEC_NEGY;
-    if (!(lbl_801984E8 >= TMath::Abs(vDir.Unk7F299154(vUp))))
+    if (!(lbl_801984E8 >= TMath::Abs(TVector4::DotProduct3(vDir, vUp))))
         vUp = TVector4::VEC_POSZ;
 
-    TVector4 vRight;
     vRight.CrossProduct(vDir, vUp);
     vRight.Normalise();
     vUp.CrossProduct(vDir, vRight);
@@ -194,16 +195,15 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     vDir.w = 0.0f;
 
     TMatrix44 oBasis;
-    oBasis.AsBasisVector4(BASISVECTOR_RIGHT) = vRight;
-    oBasis.AsBasisVector4(BASISVECTOR_UP) = vUp;
-    oBasis.AsBasisVector4(BASISVECTOR_FORWARD) = vDir;
-    TVector3 vEuler;
+    oBasis.SetBasisVector4(BASISVECTOR_RIGHT, vRight);
+    oBasis.SetBasisVector4(BASISVECTOR_UP, vUp);
+    oBasis.SetBasisVector4(BASISVECTOR_FORWARD, vDir);
     GetEulerXYZ(oBasis, vEuler);
     TVector4 vAngles(vEuler.x, vEuler.y, vEuler.z, 1.0f);
     if (pParticle->m_uiUnk68 & 1)
         pParticle->m_vUnk40.z = vAngles.z;
     else if (!(pParticle->m_uiUnk68 & 4))
-        pParticle->m_vUnk40 = vAngles;
+        pParticle->SetUnk40(vAngles);
     return pParticle;
 }
 
