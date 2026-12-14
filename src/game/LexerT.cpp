@@ -87,49 +87,19 @@ inline TFileLexerUTF8::Token::Token(TokenType a_eType, TINT a_iLine, const TPStr
     *(TPString8 *)&m_uValue.pString = a_rcString;
 }
 
-static inline TBOOL IsAlpha(TINT a_iChar)
-{
-    TINT8 iChar = (TINT8)a_iChar;
-    return iChar >= 0 && ((iChar >= 'a' && iChar <= 'z') || (iChar >= 'A' && iChar <= 'Z'));
-}
-
-static inline TBOOL IsAlNum(TINT a_iChar)
-{
-    TINT8 iChar = (TINT8)a_iChar;
-    return iChar >= 0 && ((iChar >= 'a' && iChar <= 'z') || (iChar >= 'A' && iChar <= 'Z') ||
-                          (iChar >= '0' && iChar <= '9'));
-}
-
-static inline TBOOL IsDigit(TINT a_iChar)
-{
-    TINT8 iChar = (TINT8)a_iChar;
-    return iChar >= 0 && iChar >= '0' && iChar <= '9';
-}
-
-static inline TBOOL IsXDigit(TINT a_iChar)
-{
-    TINT8 iChar = (TINT8)a_iChar;
-    return iChar >= 0 && ((iChar >= '0' && iChar <= '9') || (iChar >= 'a' && iChar <= 'f') ||
-                          (iChar >= 'A' && iChar <= 'F'));
-}
-
-// The whitespace test of skipWhiteSpace: a macro, so each use of its
-// argument is evaluated again. The original passes `iChar = peek()`: the
-// character is read once for the 9-13/space tests (the two range tests stay
-// two compares, being on separate reads) and read again after the join for
-// the sign test.
-#define LEXER_ISSPACE(c) (((((c) & 0xFF) >= 9 && ((c) & 0xFF) <= 13) || ((c) & 0xFF) == ' ') && !((TCHAR)(c) & ~0xFF))
+// The character tests: macros, so each use of the argument is evaluated
+// again. Passed `iChar = peek()`, the character is read once for the range
+// tests (two compares each, being on separate reads) and read again after a
+// join for the sign test; passed a plain variable, each range folds into one
+// unsigned compare. The TCHAR cast before `& 0xFF` puts the extsb first where
+// the sign test needs it in the same block (LEXER_ISDIGIT).
+#define LEXER_ISSPACE(c) (((((TCHAR)(c) & 0xFF) >= 9 && ((TCHAR)(c) & 0xFF) <= 13) || ((TCHAR)(c) & 0xFF) == ' ') && !((TCHAR)(c) & ~0xFF))
 #define LEXER_ISALPHA(c) \
-    (((((c) & 0xFF) >= 'a' && ((c) & 0xFF) <= 'z') || (((c) & 0xFF) >= 'A' && ((c) & 0xFF) <= 'Z')) && !((TCHAR)(c) & ~0xFF))
-#define LEXER_ISDIGIT(c) (((c) & 0xFF) >= '0' && ((c) & 0xFF) <= '9' && !((TCHAR)(c) & ~0xFF))
+    (((((TCHAR)(c) & 0xFF) >= 'a' && ((TCHAR)(c) & 0xFF) <= 'z') || (((TCHAR)(c) & 0xFF) >= 'A' && ((TCHAR)(c) & 0xFF) <= 'Z')) && !((TCHAR)(c) & ~0xFF))
+#define LEXER_ISDIGIT(c) (((TCHAR)(c) & 0xFF) >= '0' && ((TCHAR)(c) & 0xFF) <= '9' && !((TCHAR)(c) & ~0xFF))
 #define LEXER_ISXDIGIT(c) \
-    (((((c) & 0xFF) >= '0' && ((c) & 0xFF) <= '9') || (((c) & 0xFF) >= 'A' && ((c) & 0xFF) <= 'F') || \
-      (((c) & 0xFF) >= 'a' && ((c) & 0xFF) <= 'f')) && !((TCHAR)(c) & ~0xFF))
-
-static inline TCHAR ToLower(TINT a_iChar)
-{
-    return (IsAlpha(a_iChar) && a_iChar >= 'A' && a_iChar <= 'Z') ? TCHAR(a_iChar + 32) : TCHAR(a_iChar);
-}
+    (((((TCHAR)(c) & 0xFF) >= '0' && ((TCHAR)(c) & 0xFF) <= '9') || (((TCHAR)(c) & 0xFF) >= 'A' && ((TCHAR)(c) & 0xFF) <= 'F') || \
+      (((TCHAR)(c) & 0xFF) >= 'a' && ((TCHAR)(c) & 0xFF) <= 'f')) && !((TCHAR)(c) & ~0xFF))
 
 void TFileLexerUTF8::SetCharacterLookaheadSize(TINT a_iLookaheadSize)
 {
@@ -281,7 +251,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
         }
     }
 
-    if (LEXER_ISALPHA((TCHAR)iChar) || iChar == '_') {
+    if (LEXER_ISALPHA(iChar) || iChar == '_') {
         TBOOL bLowerCase = m_oFlags.IsSet(FLAG_LOWERCASE);
         TINT iLength = 1;
 
@@ -301,7 +271,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
         return Token(TFileLexer::TOKEN_IDENT, m_iLine, TPString8::Create(TUnk80196050::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
     }
 
-    if (LEXER_ISDIGIT((TCHAR)iChar) || iChar == '-' || (iChar == '.' && LEXER_ISDIGIT(peek(1)))) {
+    if (LEXER_ISDIGIT(iChar) || iChar == '-' || (iChar == '.' && LEXER_ISDIGIT(peek(1)))) {
         TBOOL bHasDigits = iChar != '-' && iChar != '.';
         TINT iLength = 0;
         TBOOL bFloat = TFALSE;
