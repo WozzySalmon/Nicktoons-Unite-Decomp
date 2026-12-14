@@ -811,3 +811,10 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   str.Format("...%d", i + 2);`. Strength reduction then makes the second
   register. A loop written `for (i = 2; i < 5; i++)` has one counter and
   different compares (APropCalamitousBarrier, APropWater `Unk7F0828CC`).
+
+- **`mr r3, rThis` before the first call: early return vs body inside an
+  `if`.** With `if (a && b) { Call(); ... } return 1;` the first call reuses
+  the incoming r3 (post-reload CSE knows r3 still holds `this`, as no label
+  lies between). The original's `if (!a || !b) return 1; Call(); ...` leaves
+  a label before the call, so `this` is copied back (`mr r3, r29`)
+  (AFloatHudElement::Unk7F01BC98, 93 -> 94 insns, matched).

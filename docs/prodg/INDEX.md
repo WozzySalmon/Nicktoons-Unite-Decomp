@@ -698,6 +698,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:813` — `mr r4` before `mr r3` ahead of a call whose result is unused: the callee returns a class by value, not through a returned reference out-parameter (APlayerInputComponent)
 - `rodata_linker.md:354` — exit 99 from an undefined virtual (original slot `__pure_virtual`: declare it `= 0`); list the object's undefined names first
 - `loops_branches_sched.md:795` — two induction registers in a `"...%d"` name loop: loop from 0 and pass `i + 2`
+- `loops_branches_sched.md:815` — `mr r3, rThis` before the first call: the original has an early return (a label before the call), not the body inside an `if`
 - `inlines_calls_args.md:824` — object loaded before a temporary argument: build the temporary inside the call; call a model getter once per call instead of a `TRef` local; a packed colour constant one instruction off: an inline colour helper with float arguments
 - `inlines_calls_args.md:846` — `lhz` of a 32-bit field's low half: the value goes through an inline's `TUINT16` parameter; packed-colour alpha in its own `TINT` local; `v.Multiply(a, s)` instead of `v = a * s` (no temporary copy)
 - `class_vtables_templates.md:254` — small virtuals after the static initialiser: define them `inline` at the end of the `.cpp`

@@ -96,41 +96,41 @@ TBOOL AFloatHudElement::Unk7F01BC78(void *a_pCaller, void *a_pOwner, void *a_pDa
     return ((AFloatHudElement *)a_pCaller)->Unk7F01BC98(a_pOwner, a_pData);
 }
 
-// Near miss (93 vs 94 instructions): the original copies `this` back into r3
-// for the Unk7F01BE10 call (`mr r3, r29`); ProDG reuses the incoming r3 here.
 TBOOL AFloatHudElement::Unk7F01BC98(void *a_pOwner, void *a_pData)
 {
-    if (*(TINT *)a_pData == 0 && m_bForceHide != TTRUE) {
-        Unk7F01BE10();
-        // Draws the numbers of both sorted lists, the farthest first.
-        TINT i = m_iUnk62C - 1;
-        TINT j = m_iUnk660 - 1;
-        while (i >= 0 || j >= 0) {
-            AFloatHudItem *pItem;
-            if (i < 0) {
-                pItem = m_oVector650[j];
-                j--;
-            } else if (j < 0) {
-                pItem = m_oVector61C[i];
+    // An early return, not the body inside an if: the original copies
+    // `this` into r3 again for the update call (`mr r3, r29`).
+    if (*(TINT *)a_pData != 0 || m_bForceHide == TTRUE)
+        return TTRUE;
+    Unk7F01BE10();
+    // Draws the numbers of both sorted lists, the farthest first.
+    TINT i = m_iUnk62C - 1;
+    TINT j = m_iUnk660 - 1;
+    while (i >= 0 || j >= 0) {
+        AFloatHudItem *pItem;
+        if (i < 0) {
+            pItem = m_oVector650[j];
+            j--;
+        } else if (j < 0) {
+            pItem = m_oVector61C[i];
+            i--;
+        } else {
+            AFloatHudItem *pFirst = m_oVector61C[i];
+            AFloatHudItem *pSecond = m_oVector650[j];
+            if (!(pFirst->m_fDistanceSq <= pSecond->m_fDistanceSq)) {
+                pItem = pFirst;
                 i--;
             } else {
-                AFloatHudItem *pFirst = m_oVector61C[i];
-                AFloatHudItem *pSecond = m_oVector650[j];
-                if (!(pFirst->m_fDistanceSq <= pSecond->m_fDistanceSq)) {
-                    pItem = pFirst;
-                    i--;
-                } else {
-                    pItem = pSecond;
-                    j--;
-                }
+                pItem = pSecond;
+                j--;
             }
-            TGUIRectangle oRect(pItem->m_iX, pItem->m_iY, 0, 0);
-            ((TGUIScreen *)a_pOwner)->m_pDisplayContext->DrawLabel(&oRect, m_pFont, pItem->m_oColour,
-                                                                   (const TWCHAR *)pItem->m_pUnkC);
         }
-        m_oVector61C.Clear();
-        m_iUnk62C = 0;
+        TGUIRectangle oRect(pItem->m_iX, pItem->m_iY, 0, 0);
+        ((TGUIScreen *)a_pOwner)->m_pDisplayContext->DrawLabel(&oRect, m_pFont, pItem->m_oColour,
+                                                               (const TWCHAR *)pItem->m_pUnkC);
     }
+    m_oVector61C.Clear();
+    m_iUnk62C = 0;
     return TTRUE;
 }
 
