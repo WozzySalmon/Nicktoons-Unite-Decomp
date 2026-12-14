@@ -267,20 +267,19 @@ TBOOL TGUIWindow::SerialiseFocusMap(PProperties *a_pProperties)
     TArray<FocusNeighbour>::Iterator it = m_aFocusMap.Begin();
     TArray<FocusNeighbour>::Iterator itEnd = m_aFocusMap.End();
     for (; it.Index() != itEnd.Index(); ++it) {
-        const FocusNeighbour &rcEntry = *it;
-        TGUIWidget *pWidget = rcEntry.m_pWidget;
-        NeighbourDirection eDirection = rcEntry.m_eDirection;
-        TGUIWidget *pNeighbour = rcEntry.m_pNeighbour;
-        if (pWidget->GetName().GetString8().Length() == 0) {
+        // The key part is copied out (three loads, then the widget twice).
+        FocusKey oKey = *it;
+        TGUIWidget *pNeighbour = (*it).m_pNeighbour;
+        if (oKey.m_pWidget->GetName().GetString8().Length() == 0) {
             TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Source widget has no name!");
         }
         else if (pNeighbour->GetName().GetString8().Length() == 0) {
             TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "':" +
-                               *GetDirectionName(eDirection) + " neighbour of widget '" +
-                               pWidget->GetName() + "' does not have a name!");
+                               *GetDirectionName(oKey.m_eDirection) + " neighbour of widget '" +
+                               oKey.m_pWidget->GetName() + "' does not have a name!");
         }
         else {
-            pProperties->AddProperty(pWidget->GetName(), *GetDirectionName(eDirection),
+            pProperties->AddProperty(oKey.m_pWidget->GetName(), *GetDirectionName(oKey.m_eDirection),
                                      PPropertyValue(pNeighbour->GetName()));
         }
     }
