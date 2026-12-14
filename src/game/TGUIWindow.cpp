@@ -290,29 +290,34 @@ TBOOL TGUIWindow::SerialiseFocusMap(PProperties *a_pProperties)
 
 TBOOL TGUIWidget::serialise_stateslaves_callback(TGUIWidget *a_pWidget, void *a_pUserData)
 {
-    TGUIWindow::SerialiseStateSlavesData *pData = (TGUIWindow::SerialiseStateSlavesData *)a_pUserData;
+    PProperties *pProperties = ((TGUIWindow::SerialiseStateSlavesData *)a_pUserData)->pProperties;
     if (a_pWidget->GetName().GetString8().Length() == 0) {
         if (!a_pWidget->GetStateSlaveList().IsEmpty())
             TGUIManager::Error(TString8("TGUIWindow: Can't store slave states of widget without a name!"));
         return TTRUE;
     }
 
-    for (TDList<TGUIWidget::StateSlaveInfo>::Iterator it = (TGUIWidget::StateSlaveInfo *)a_pWidget->GetStateSlaveList().Begin();
-         it != (TGUIWidget::StateSlaveInfo *)a_pWidget->GetStateSlaveList().End(); ++it) {
-        TGUIWidget *pSlave = it->m_pSlave;
+    TDList<StateSlaveInfo> &rSlaves = a_pWidget->GetStateSlaveList();
+    // The original spills a plain end pointer at 0x28
+    // (after the Push temporaries and pProperties); an end iterator object
+    // gives the same code with the slot at 0x18 instead.
+    TDList<StateSlaveInfo>::Iterator itEnd = rSlaves.IteratorEnd();
+    for (StateSlaveInfo *pInfo = rSlaves.Begin(); pInfo != itEnd; pInfo = static_cast<StateSlaveInfo *>(pInfo->Next())) {
+        TGUIWidget *pSlave = pInfo->m_pSlave;
+        TUINT uiMask = pInfo->m_uiMask;
         if (pSlave->GetName().GetString8().Length() == 0) {
             TGUIManager::Error(TString8("TGUIWindow: Can't store slave widget withou a name!"));
             continue;
         }
 
-        PPropertyValueArray *pStates = new PPropertyValueArray();
+        PPropertyValueArray *pStates = new PPropertyValueArray(8);
         const TGUIWidgetInfo *pWidgetInfo = (TGUIWidgetInfo *)pSlave->GetWidgetInfo();
         for (TINT i = 0; i < pWidgetInfo->GetStateVarCount(); i++) {
             const TGUIStateVarInfo *pStateVar = pWidgetInfo->GetStateVarInfo(i);
-            if (pStateVar->m_uiMask & it->m_uiMask)
+            if (pStateVar->m_uiMask & uiMask)
                 pStates->Push(PPropertyValue(pStateVar->m_strName));
         }
-        pData->pProperties->AddProperty(a_pWidget->GetName(), pSlave->GetName(), PPropertyValue(pStates));
+        pProperties->AddProperty(a_pWidget->GetName(), pSlave->GetName(), PPropertyValue(pStates));
     }
 
     return TTRUE;
