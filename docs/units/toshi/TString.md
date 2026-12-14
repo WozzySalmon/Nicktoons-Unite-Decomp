@@ -22,12 +22,11 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
     None of these changed it: a local pointer, assigning strupr's result,
     other `strupr` prototypes, an in-class or `inline` conversion operator,
     inline helpers (one or two levels), `GetStringUnsafe`-style `p + i`.
-    FindThread's original peels the first iteration (test and body copied
-    before the loop, `mr r11, r9` after the next-pointer load). `for`,
-    `while`, `do`/`while` under an `if`, `goto` out, a flag and an inline
-    search function all gave the jump-to-test form or 30 instructions
-    against 35. `-v all` can't be used here (other ProDG versions fail to
-    assemble this unit's `.l_f*` labels).
+    `-v all` can't be used here (other ProDG versions fail to assemble this
+    unit's `.l_f*` labels). FindThread matches: a `TThread *` loop pointer
+    from the typed `TDList<TThread>::Begin()`, compared with `End()` (a
+    base-class `TNode *`) and stepped with `(TThread *)pThread->Next()`;
+    that gives the original's copied first test.
   - An inline helper evaluates its argument once, before its body:
     TString16's "free with the allocator or TFree" is written out at each
     use (`TSTRING16_FREE`), because the original loads the pointer in
@@ -71,6 +70,5 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - Near-matching units round (TViewport, TFile, TString, TInputGCDeviceController, TInputDeviceController, TModel, AFriendEntity, AParticleEffectTrigger, AFxTorch, APatrick, ANamedAnimationSet, APropLever): none could be linked; all still NonMatching with the differences their earlier notes describe. The `_GLOBAL_.I/D` TClass initialisers show UNVERIFIED only because their target (`__static_initialization_and_destruction_0`) is local; they match once linked. New variants tried this round, all without effect:
   - TViewport `fn_7F2B1F6C` (2 instructions: the original loads `-1.0f` into `f1` before `mr r3,r31` for the first `SetWidth`): inline helper, direct array read, a float local used for one or both calls.
   - TInputGCDeviceController `Initialise` (3 stores out of order): the original's store order written directly as source (29 differ, GCC reschedules), plus 300 random swaps of the 18 stores (best stays 3).
-  - TString `TThreadManager::FindThread` (`fn_7F2A1634`): the original peels the first end test and duplicates the end test in the loop (35 instructions). `for`, `while`, `do/while` inside an `if`, `for(;;)` with a break, a `TThread *` iterator, `TDList<TThread>::Iterator` (36 instructions but different shape), a hoisted end pointer and a combined while condition all give 27-30 instructions with a jump into the loop test.
   - ANamedAnimationSet `fn_7F023C48` (4 differing stack offsets: the original keeps the null animation pointer at 0x64 and the map iterator copy at 0x60, ours the other way): swapping the two declarations, scoping `pNull` or `it` into their blocks.
 

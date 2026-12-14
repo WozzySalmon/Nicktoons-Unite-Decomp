@@ -4,9 +4,8 @@
 // - 0x7F29FF84: TString8
 // - 0x7F2A0F9C: TSemaphore, TMutex, TGenericFifo, TThread and TThreadManager
 //   on the OS's semaphores, mutexes, threads and alarms
-// Four functions don't match yet: TString8::MakeUpper, MakeLower and
-// operator[] (the original copies a register once more) and
-// TThreadManager::FindThread (the loop's shape).
+// Three functions don't match yet: TString8::MakeUpper, MakeLower and
+// operator[] (the original copies a register once more).
 
 #include "toshi/TPString8Static.h"
 #include "toshi/TFifo.h"
@@ -1066,9 +1065,9 @@ TThread *TThreadManager::FindThread(OSThread *a_hThreadHnd)
     m_oMutex.Lock();
     TThread *pResult = TNULL;
 
-    for (TGenericDList::TNode *pNode = m_Threads.Begin(); pNode != m_Threads.End(); pNode = pNode->m_pNext) {
-        if (static_cast<TThread *>(pNode)->m_hThreadHnd == a_hThreadHnd) {
-            pResult = static_cast<TThread *>(pNode);
+    for (TThread *pThread = m_Threads.Begin(); pThread != m_Threads.End(); pThread = (TThread *)pThread->Next()) {
+        if (pThread->m_hThreadHnd == a_hThreadHnd) {
+            pResult = pThread;
             break;
         }
     }
