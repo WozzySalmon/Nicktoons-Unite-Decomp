@@ -109,23 +109,24 @@ TBOOL ASSeqState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEv
 void ASSeqState::OnInsertion()
 {
     Unk7F23EE44(1);
-    TUnk80195958::ms_pSingleton->Unk13();
+    TUnk80195958::ms_pSingleton->HideMessage();
     m_iUnk3A0 = m_HUDParams.m_uiFlags;
     TFLOAT fWidth, fHeight;
     TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
     TUnk7F218C84 *pOverlay = &m_oUnkD0;
-    pOverlay->m_iUnk30 = 7;
     pOverlay->m_iUnk2C = 7;
-    pOverlay->Unk7F2AC9D8( fWidth, fHeight * 0.125f);
+    pOverlay->m_iUnk30 = 7;
+    pOverlay->Unk7F2AC9D8(fWidth, fHeight * 0.125f);
     if (g_oTheApp.m_unkBC)
-        pOverlay->Unk7F2AC9D8( fWidth, fHeight * 0.1f);
+        pOverlay->Unk7F2AC9D8(fWidth, fHeight * 0.1f);
     pOverlay->Unk7F218D74(fWidth * 0.9f);
     pRoot->AddChildTail(pOverlay);
 
-    m_pUnkC4 = TUnk80195F00::ms_pSingleton->Unk7F23AB94(m_oUnk5C.m_pBuffer);
+    TUnk80195F00 *pController = TUnk80195F00::ms_pSingleton;
+    m_pUnkC4 = pController->Unk7F23AB94(m_oUnk5C.m_pBuffer);
     if (m_pUnkC4 && m_iUnk388)
-        m_pUnkC4->m_bPlaying = m_iUnk388;
+        m_pUnkC4->m_bUnk48 = m_iUnk388;
 
     m_fUnkC8 = TUnk80195960::ms_pSingleton->m_pUnk164->m_fUnk98;
     m_pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(lbl_80196C1C);
@@ -134,31 +135,27 @@ void ASSeqState::OnInsertion()
     m_iUnkC0 = 1;
     TUnk80195710::ms_pSingleton->Unk7F03A324(1, 1.0f);
     AGameState::OnInsertion();
-    TUnk7F21863C *pOverlay2 = (TUnk7F21863C *)TMalloc(0xDC, TNULL, "", -1);
-    pOverlay2 = new (pOverlay2) TUnk7F21863C();
-    m_pUnk38C = pOverlay2;
-    (TUnk801956D8::ms_pSingleton->GetRootElement())->AddChildTail(pOverlay2);
-    pOverlay2->m_uiFlags &= ~1u;
-    pOverlay2->m_oTransform.m_aVectors[1].x = 64.0f;
-    pOverlay2->m_oTransform.m_aVectors[0].y = 0.0f;
+
+    m_pUnk38C = new TUnk7F21863C;
+    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk38C);
+    m_pUnk38C->m_uiFlags &= ~1u;
+    m_pUnk38C->GetTransform().SetTranslation(0.0f, 64.0f);
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
 
-    TPString8 sName;
-    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Godray", TNULL);
+    TPString8 sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Godray");
     ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
-        pEntity->Unk7F08461C(TFALSE);
-    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NPC Sandy", TNULL);
+        pEntity->Unk7F08461C(0);
+    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NPC Sandy");
     pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
-        pEntity->Unk7F08461C(TFALSE);
-    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NToons Entity Instance31", TNULL);
+        pEntity->Unk7F08461C(0);
+    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NToons Entity Instance31");
     pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
-        pEntity->Unk7F08461C(TFALSE);
+        pEntity->Unk7F08461C(0);
     if (!g_oTheApp.m_unkBC)
-        (TUnk80195F00::ms_pSingleton->m_pFade)->Reset(TTRUE);
-    sName.Release(TNULL);
+        pController->m_pFade->Reset(TTRUE);
 }
 
 void ASSeqState::OnRemoval()

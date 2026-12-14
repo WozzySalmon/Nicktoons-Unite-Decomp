@@ -107,7 +107,7 @@ public:
     void Unk7F23BFB0(ASSeq *a_pSeq);
     TBOOL Unk7F23AC40();
     ASSeq *Unk7F23AC6C(const TCHAR *a_szName);
-    ASSeq *Unk7F23AB94(const TCHAR *a_szName, const TCHAR *a_szFileName = TNULL);
+    ASSeq *Unk7F23AB94(const TCHAR *a_szName);
 
     void Unk7F23A4AC(TFLOAT a_fDeltaTime);
     void Unk7F23A678();

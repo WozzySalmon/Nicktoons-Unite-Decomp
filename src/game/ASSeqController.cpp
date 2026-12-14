@@ -180,7 +180,7 @@ TBOOL ASSeqController::Unk7F23A89C(const TCHAR *a_szFileName)
     return TTRUE;
 }
 
-ASSeq *ASSeqController::Unk7F23AB94(const TCHAR *a_szName, const TCHAR *a_szFileName)
+ASSeq *ASSeqController::Unk7F23AB94(const TCHAR *a_szName)
 {
     ASSeq *pScript = Unk7F23ACBC(m_vecUnk08, a_szName);
     if (pScript != TNULL) {
