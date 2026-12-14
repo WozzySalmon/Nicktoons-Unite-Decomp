@@ -180,6 +180,7 @@ public:
     // into one unsigned compare).
     // Read through a getter by AGhost (the call keeps `this` in a register).
     TINT GetUnk2B4() const TSTRIPPED;
+    TObject *GetUnk2B8() const TSTRIPPED;
     TINT GetUnk174() const TSTRIPPED;
     // Defined in game/ABarHudElement.cpp, the only reader: the original's
     // ANTCharEntity has no constants for them.
@@ -264,6 +265,7 @@ inline void ANTCharEntity::SetUnk2D0(TVector4 a_vPosition)
 }
 
 inline TINT ANTCharEntity::GetUnk2B4() const { return m_iUnk2B4; }
+inline TObject *ANTCharEntity::GetUnk2B8() const { return m_pUnk2B8; }
 inline TINT ANTCharEntity::GetUnk174() const { return m_iUnk174; }
 
 #endif

@@ -946,7 +946,7 @@ TBOOL AEnemy::Unk7F0C00D4(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
                           TINT a_iUnk2, TVector4 a_vVector)
 {
     TUnk7F0C09E0 oCallback(this, (GetUnk2B4() != 0)
-                                     ? reinterpret_cast<ANTWorldEntity *>(m_pUnk2B8)->FindComponent<AAIBehaviour>()
+                                     ? reinterpret_cast<ANTWorldEntity *>(GetUnk2B8())->FindComponent<AAIBehaviour>()
                                      : m_oComponents.m_pBehaviour);
     TUINT32 uiCount = 0;
     TINT iHits = 0;
