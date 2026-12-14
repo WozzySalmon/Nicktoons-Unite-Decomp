@@ -222,25 +222,21 @@ void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
     vCentre.w = 1.0f;
     vCentre.z = vSphere.z + rcTranslation.z;
 
-    const TVector4 *pPlane = (const TVector4 *)a_pPlanes;
-    for (TINT i = 0; i < a_iCount; i++, pPlane++) {
-        if (pPlane->x * vCentre.x + pPlane->y * vCentre.y + pPlane->z * vCentre.z - pPlane->w < -vSphere.w) {
+    const TVector4 *pPlanes = (const TVector4 *)a_pPlanes;
+    for (TINT i = 0; i < a_iCount; i++) {
+        if (pPlanes[i].x * vCentre.x + pPlanes[i].y * vCentre.y + pPlanes[i].z * vCentre.z - pPlanes[i].w < -vSphere.w) {
             bVisible = TFALSE;
             break;
         }
     }
 
-    TINT iState;
-    if (!bVisible) {
-        iState = 0;
-    } else if (!(TVector4::DistanceSq(TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre) >= 2500.0f)) {
-        iState = 1;
-    } else {
-        iState = 2;
-    }
-    if (iState != m_iUnkCC)
-        Unk7F084790((void *)m_iUnkCC, iState);
-    m_iUnkCC = iState;
+    // On screen: detail 0; off screen: 1 near the camera, 2 far from it.
+    if (bVisible)
+        SetUnkCC(0);
+    else if (!(TVector4::DistanceSq(TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre) >= 2500.0f))
+        SetUnkCC(1);
+    else
+        SetUnkCC(2);
 
     pModel->Unk7F05C0D0(bVisible);
     TUINT32 uiShown = 0;

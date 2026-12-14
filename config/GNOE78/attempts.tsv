@@ -2508,3 +2508,4 @@ fn_7F228200	game/Unk7F226548	7F228200	claude	2026-12-14	closer	float compare(s) 
 fn_7F2AD2C0	game/T2GUIFont	7F2AD2C0	claude	2026-12-14	closer	float compare(s) in the original's branch form (tools/fpbranches.py)
 fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-14	closer	float compare in the original's branch form (tools/fpbranches.py)
 fn_7F202D54	game/TUnk7F2029D8	7F202D54	claude	2026-12-14	closer	float compare in the original's branch form (tools/fpbranches.py)
+fn_7F08568C	game/ANTWorldEntityAnimated	7F08568C	claude	2026-12-14	closer	157 -> 50 differ: the detail state was inverted (visible is 0; off screen is 1 near / 2 far), SetUnkCC inline in each branch, indexed plane loop; left: the bounds row address (+16+16 vs +32) and the loop's register use
