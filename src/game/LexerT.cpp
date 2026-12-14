@@ -104,11 +104,12 @@ static inline TBOOL IsXDigit(TINT a_iChar)
                           (iChar >= 'A' && iChar <= 'F'));
 }
 
-static inline TBOOL IsSpace(TINT a_iChar)
-{
-    TINT8 iChar = (TINT8)a_iChar;
-    return iChar >= 0 && ((iChar >= 9 && iChar <= 13) || iChar == ' ');
-}
+// The whitespace test of skipWhiteSpace: a macro, so each use of its
+// argument is evaluated again. The original passes `iChar = peek()`: the
+// character is read once for the 9-13/space tests (the two range tests stay
+// two compares, being on separate reads) and read again after the join for
+// the sign test.
+#define LEXER_ISSPACE(c) (((((c) & 0xFF) >= 9 && ((c) & 0xFF) <= 13) || ((c) & 0xFF) == ' ') && !((TCHAR)(c) & ~0xFF))
 
 static inline TCHAR ToLower(TINT a_iChar)
 {
@@ -479,9 +480,9 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
 
     while (TTRUE) {
         TBOOL bNewLine = TFALSE;
-        TINT iChar = peek();
+        TINT iChar;
 
-        while (IsSpace(iChar) || iChar == 0xFEFF) {
+        while (LEXER_ISSPACE(iChar = peek()) || iChar == 0xFEFF) {
             advance();
             if (iChar == '\n') {
                 bNewLine = TTRUE;
@@ -489,11 +490,11 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
             } else {
                 bNewLine = TFALSE;
             }
-            iChar = peek();
         }
 
-        TBOOL bDirective;
         if (!m_oFlags.IsSet(FLAG_ALLOWPREPROCESSOR)) {
+            // Inside a disabled block: everything up to the next '#' at the
+            // start of a line.
             iChar = peek();
             while (iChar != '#' || !bNewLine) {
                 advance();
@@ -505,19 +506,14 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                 }
                 iChar = peek();
             }
-            bDirective = TTRUE;
-        } else {
-            bDirective = bNewLine;
         }
 
-        if (bDirective && peek() == '#') {
+        if (bNewLine && peek() == '#') {
             advance();
             TINT iLength = 0;
-            iChar = peek();
-            while (!IsSpace(iChar) && iChar != -1) {
+            while (!LEXER_ISSPACE(iChar = peek()) && iChar != -1) {
                 s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
                 advance();
-                iChar = peek();
             }
             s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
 
@@ -545,23 +541,19 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                 eDirective = DIRECTIVE_INCLUDE;
             else {
                 TString8 strError;
-                strError.Format("Unknown preprocessor command '#%s'", s_acTFileLexerUTF8WordBuffer);
-                ThrowError(strError.GetString());
+                ThrowError(strError.Format("Unknown preprocessor command '#%s'", s_acTFileLexerUTF8WordBuffer));
                 continue;
             }
 
             switch (eDirective) {
                 case DIRECTIVE_IFDEF:
                 case DIRECTIVE_IFNDEF: {
-                    if (peek() == ' ') {
-                        do advance(); while (peek() == ' ');
-                    }
+                    while ((iChar = peek()) == ' ')
+                        advance();
                     iLength = 0;
-                    iChar = peek();
-                    while (!IsSpace(iChar) && iChar != -1) {
+                    while (!LEXER_ISSPACE(iChar = peek()) && iChar != -1) {
                         s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
                         advance();
-                        iChar = peek();
                     }
                     s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
 
@@ -570,9 +562,18 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                         continue;
                     }
 
-                    TBOOL bDefined = IfDef(s_acTFileLexerUTF8WordBuffer);
-                    TINT iState = (eDirective == DIRECTIVE_IFNDEF) ? !bDefined : bDefined;
-                    m_oPreprocessorStack.Push(iState);
+                    if (IfDef(s_acTFileLexerUTF8WordBuffer)) {
+                        if (eDirective == DIRECTIVE_IFDEF)
+                            m_oPreprocessorStack.Push(TTRUE);
+                        else
+                            m_oPreprocessorStack.Push(TFALSE);
+                    } else {
+                        if (eDirective == DIRECTIVE_IFDEF)
+                            m_oPreprocessorStack.Push(TFALSE);
+                        else
+                            m_oPreprocessorStack.Push(TTRUE);
+                    }
+                    m_oFlags.SetBit(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
                     break;
                 }
                 case DIRECTIVE_ELSE:
@@ -581,6 +582,7 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                         continue;
                     }
                     *m_oPreprocessorStack.Top() = *m_oPreprocessorStack.Top() ^ 1;
+                    m_oFlags.SetBit(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
                     break;
                 case DIRECTIVE_ENDIF:
                     if (m_oPreprocessorStack.IsEmpty()) {
@@ -588,6 +590,7 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                         continue;
                     }
                     m_oPreprocessorStack.Pop();
+                    m_oFlags.SetBit(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
                     break;
                 case DIRECTIVE_STOP:
                     if (m_oFlags.IsSet(FLAG_ALLOWPREPROCESSOR)) {
@@ -599,18 +602,10 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                     }
                     break;
                 case DIRECTIVE_INCLUDE:
-                    if (peek() == ' ') {
-                        do advance(); while (peek() == ' ');
-                    }
+                    while ((iChar = peek()) == ' ')
+                        advance();
                     *a_pbInclude = TTRUE;
                     return;
-            }
-
-            if (eDirective != DIRECTIVE_STOP) {
-                if (ComputePreprocessorAllow())
-                    m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, TTRUE);
-                else
-                    m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, TFALSE);
             }
 
             iChar = peek();
@@ -623,31 +618,31 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
 
         if (m_oFlags.IsSet(FLAG_COMMENTS))
             return;
-        if (peek(0) != '/')
-            return;
-        if (peek(1) == '/') {
+
+        // A line comment.
+        if (peek(0) == '/' && peek(1) == '/') {
             advance(1);
-            do {
+            do
                 advance();
-                iChar = peek(0);
-            } while (iChar != -1 && iChar != '\n');
+            while (peek(0) != -1 && peek(0) != '\n');
             continue;
         }
-        if (peek(1) != '*')
+
+        if (peek(0) != '/' || peek(1) != '*')
             return;
 
+        // A block comment; they nest.
         TINT iDepth = 1;
         advance(2);
-        while (TTRUE) {
-            iChar = peek(0);
-            if (iChar == -1) {
+        do {
+            if (peek(0) == -1) {
                 ThrowError("Unterminated block comment /* ... */");
                 return;
             }
-            if (iChar == '*' && peek(1) == '/') {
+            if (peek(0) == '*' && peek(1) == '/') {
                 iDepth--;
                 advance(2);
-            } else if (iChar == '/' && peek(1) == '*') {
+            } else if (peek(0) == '/' && peek(1) == '*') {
                 iDepth++;
                 advance(2);
             } else {
@@ -655,12 +650,9 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                     m_iLine++;
                 advance();
             }
-            if (iDepth == 0)
-                break;
-        }
+        } while (iDepth != 0);
     }
 }
-
 
 void TFileLexerUTF8::Define(const TCHAR *a_szDefinition)
 {
