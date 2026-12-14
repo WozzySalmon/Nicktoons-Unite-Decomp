@@ -10,6 +10,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AVlad.h"
 #include "game/AVladSchedule.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk7F076068.h"
 #include "game/TUnk80195D48.h"
 

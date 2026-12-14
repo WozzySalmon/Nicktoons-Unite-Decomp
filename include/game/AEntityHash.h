@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TVector3.h"
+#include "game/AEntityHashCallback.h"
 class ANTEntityManager;
 class ANTWorldEntity;
 
@@ -124,10 +125,6 @@ public:
     TUINT8 m_aRefs[0x400 * sizeof(AEntityHashRef)]; // 0x10
 };
 
-class AEntityHashCallback {
-public:
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) = 0;
-};
 
 struct AEntityHashResult {
     ANTWorldEntity *m_pEntity;

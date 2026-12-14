@@ -1,10 +1,11 @@
 // Unit 0x7F075134-0x7F076214 (was game/Unk7F075134.cpp): AEntityHash,
 // the spatial hash of the world entities, as in OpenToshi (de Blob).
 
+#pragma implementation "AEntityHashCallback.h"
 #include <new>
+#include "game/TUnk7F076068.h"
 #include "game/AEntityHash.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk7F076068.h"
 
 
 TDEFINE_CLASS(AEntityHash, TObject, 0x10000, 16);

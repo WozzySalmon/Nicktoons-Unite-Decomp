@@ -36,22 +36,22 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:107` (L351-L356) — **A unit calling its own unnamed copy of a template function means another
 - `class_vtables_templates.md:115` (L357-L366) — A second copy of a template vtable, with the destructor elsewhere
 - `class_vtables_templates.md:126` — A second copy of a non-template vtable (`#pragma interface`/`implementation`, `TSTRIPPED` constructor)
-- `class_vtables_templates.md:141` (L367-L369) — Mangling adds `_` after a class name that ends in a digit
-- `class_vtables_templates.md:146` (L370-L374) — Define template member functions *outside* the class body in `include/toshi/`
-- `class_vtables_templates.md:154` (L910-L916) — Verifying a unit's static initialiser
-- `class_vtables_templates.md:163` (L917-L924) — Which template statics a unit sets up
-- `class_vtables_templates.md:175` (L1058-L1058) — The in-class (inline) virtual functions of several classes, and their implicit destructors, are emit
-- `class_vtables_templates.md:178` (L1059-L1059) — A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of
-- `class_vtables_templates.md:181` (L1060-L1060) — A class that derives from `TSingleton<T>` has the 4 empty-base bytes at 0 and its constructor stores
-- `class_vtables_templates.md:184` (L1061-L1061) — `TVector4::Negate3()` for a flipped direction and `TUnkGUIElement::SetFlag(flag, bool)` (the shared
-- `class_vtables_templates.md:187` (L1062-L1062) — A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).
-- `class_vtables_templates.md:190` (L1063-L1063) — A `switch` with only a few case nodes is a linear chain of range tests; with enough nodes GCC builds a compare tree
-- `class_vtables_templates.md:193` (L1064-L1064) — A static `const float` array walked by a loop is one `.sdata2` object
-- `class_vtables_templates.md:196` (L1065-L1065) — A loop that tests `x != 0` on an invariant (`a_rModel.Length() != 0`) is unswitched
-- `class_vtables_templates.md:199` (L1066-L1067) — Named locals and operator temporaries share stack slots in a fixed order
-- `class_vtables_templates.md:204` (L1838-L1838) — An inline virtual used by another unit's vtable means `#pragma interface`
-- `class_vtables_templates.md:209` (L2081-L2081) — Base call in the `else`
-- `class_vtables_templates.md:214` — A chosen template instance after the class's inline virtual functions (define the inline body that first uses it after the class)
+- `class_vtables_templates.md:146` (L367-L369) — Mangling adds `_` after a class name that ends in a digit
+- `class_vtables_templates.md:151` (L370-L374) — Define template member functions *outside* the class body in `include/toshi/`
+- `class_vtables_templates.md:159` (L910-L916) — Verifying a unit's static initialiser
+- `class_vtables_templates.md:168` (L917-L924) — Which template statics a unit sets up
+- `class_vtables_templates.md:180` (L1058-L1058) — The in-class (inline) virtual functions of several classes, and their implicit destructors, are emit
+- `class_vtables_templates.md:183` (L1059-L1059) — A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of
+- `class_vtables_templates.md:186` (L1060-L1060) — A class that derives from `TSingleton<T>` has the 4 empty-base bytes at 0 and its constructor stores
+- `class_vtables_templates.md:189` (L1061-L1061) — `TVector4::Negate3()` for a flipped direction and `TUnkGUIElement::SetFlag(flag, bool)` (the shared
+- `class_vtables_templates.md:192` (L1062-L1062) — A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).
+- `class_vtables_templates.md:195` (L1063-L1063) — A `switch` with only a few case nodes is a linear chain of range tests; with enough nodes GCC builds a compare tree
+- `class_vtables_templates.md:198` (L1064-L1064) — A static `const float` array walked by a loop is one `.sdata2` object
+- `class_vtables_templates.md:201` (L1065-L1065) — A loop that tests `x != 0` on an invariant (`a_rModel.Length() != 0`) is unswitched
+- `class_vtables_templates.md:204` (L1066-L1067) — Named locals and operator temporaries share stack slots in a fixed order
+- `class_vtables_templates.md:209` (L1838-L1838) — An inline virtual used by another unit's vtable means `#pragma interface`
+- `class_vtables_templates.md:214` (L2081-L2081) — Base call in the `else`
+- `class_vtables_templates.md:219` — A chosen template instance after the class's inline virtual functions (define the inline body that first uses it after the class)
 
 ### [`ctors_dtors_abi.md`](ctors_dtors_abi.md) — Constructors, destructors, and by-value ABI
 

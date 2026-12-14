@@ -136,6 +136,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   include the header after the classes whose vtables come after it
   (`TUnk7F0A7C68.h` in game/Unk7F1617F0.cpp, `TUnk7F0A7CCC.h` in
   game/AWeaponShrinkGun.cpp).
+  The same pragmas give an abstract base's vtable (`{0, 0, 0,
+  __pure_virtual, 0, 0}`) that no code stores (game/AEntityHash.cpp's
+  `AEntityHashCallback`). The reverse-definition order holds for vtables of
+  classes with a key function too: to put one later in `.rodata`, define its
+  class earlier (include its header first).
 
 <!-- archive: L367-L369 -->
 - **Mangling adds `_` after a class name that ends in a digit** when another
