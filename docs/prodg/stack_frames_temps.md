@@ -357,3 +357,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   call's by-value return) reuse the slots (TUnk7F064C68 `fn_7F0650D0`,
   frame 208 to the original's 200). `tools`: compare `stwu r1,-N` of ours and
   the original to find these.
+- **Ten inlined sorted inserts, frame 32 bytes too big:** `Push(Entry(n,
+  info))` ten times keeps extra iterator/temporary slots; the original wraps
+  each insert in a small inline helper with a named entry and the
+  `bNotUnique` flag (`AddEntry(table, n, info) { TBOOL b = TFALSE; Entry
+  e(n, info); table.Insert(table.FindInsertionPoint(e, b), e); }`), as
+  PPropertyReader::AddDefinitionBlock does (TUnk80195D08 `fn_7F1C305C`, 8 KB,
+  frame 232 to 200).
+- **Copy order of a struct holding a struct:** when the original copies an
+  element as `lwz w0; stw w0; lwz w1; lwz w2; stw w1; stw w2` (the nested
+  struct's words loaded only after the first member is stored), the element
+  has a member-wise user `operator=` (`m_iNumber = o.m_iNumber; m_oInfo =
+  o.m_oInfo;`). The implicit one lets the scheduler load all three words
+  first (same function).

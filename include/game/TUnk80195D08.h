@@ -20,6 +20,14 @@ struct TUnk80195D08Entry {
     TUnk80195D08Entry(TINT a_iNumber) : m_iUnk0(a_iNumber) {}
     TUnk80195D08Entry(TINT a_iNumber, const TUnk80195D08Info &a_rcInfo) : m_iUnk0(a_iNumber), m_oUnk4(a_rcInfo) {}
     ~TUnk80195D08Entry() {}
+    // Member by member: the info's two words are then copied after the
+    // number is stored (fn_7F1C305C's inserts).
+    TUnk80195D08Entry &operator=(const TUnk80195D08Entry &a_rcOther)
+    {
+        m_iUnk0 = a_rcOther.m_iUnk0;
+        m_oUnk4 = a_rcOther.m_oUnk4;
+        return *this;
+    }
 
     TINT m_iUnk0;             // 0x0
     TUnk80195D08Info m_oUnk4; // 0x4
@@ -63,14 +71,6 @@ public:
     TINT Unk7F1C5268();
 
     typedef TUnk80195D08Table::Iterator Iterator;
-
-    // The entry at a_rIterator (null for the end).
-    static TUnk80195D08Entry *Get(const Iterator &a_rIterator)
-    {
-        if (a_rIterator.m_iIndex < 0)
-            return TNULL;
-        return &a_rIterator.m_poArray->m_pData[a_rIterator.m_iIndex];
-    }
 
     TUnk80195D08Table m_oUnk4; // 0x4
     TINT m_iUnk14;                     // 0x14: the current item, 11 for none

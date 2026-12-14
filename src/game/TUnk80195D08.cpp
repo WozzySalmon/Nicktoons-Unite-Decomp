@@ -26,6 +26,22 @@
 #include "game/TUnk801956A0.h"
 #include "toshi/TMath.h"
 
+// The entry at a_rIterator (null for the end).
+static inline TUnk80195D08Entry *Get(const TUnk80195D08::Iterator &a_rIterator)
+{
+    if (a_rIterator.m_iIndex < 0)
+        return TNULL;
+    return &a_rIterator.m_poArray->m_pData[a_rIterator.m_iIndex];
+}
+
+// Adds an entry to the sorted table (after any with the same number).
+static inline void AddEntry(TUnk80195D08Table &a_rTable, TINT a_iNumber, const TUnk80195D08Info &a_rcInfo)
+{
+    TBOOL bNotUnique = TFALSE;
+    TUnk80195D08Entry oEntry(a_iNumber, a_rcInfo);
+    a_rTable.Insert(a_rTable.FindInsertionPoint(oEntry, bNotUnique), oEntry);
+}
+
 TUnk80195D08::TUnk80195D08() : m_oUnk4(10, 0), m_iUnk14(11)
 {
     Unk7F1C305C();
@@ -41,34 +57,34 @@ void TUnk80195D08::Unk7F1C305C()
 
     oInfo.m_pUnk0 = "GhostRat";
     oInfo.m_uiUnk4 = 0x28E500FF;
-    m_oUnk4.Push(TUnk80195D08Entry(0, oInfo));
+    AddEntry(m_oUnk4, 0, oInfo);
     oInfo.m_pUnk0 = "GhostRat";
     oInfo.m_uiUnk4 = 0xFFFFFFFF;
-    m_oUnk4.Push(TUnk80195D08Entry(1, oInfo));
+    AddEntry(m_oUnk4, 1, oInfo);
     oInfo.m_pUnk0 = "zombie";
     oInfo.m_uiUnk4 = 0xFFFFFFFF;
-    m_oUnk4.Push(TUnk80195D08Entry(2, oInfo));
+    AddEntry(m_oUnk4, 2, oInfo);
     oInfo.m_pUnk0 = "fairy";
     oInfo.m_uiUnk4 = 0xFFFFFFFF;
-    m_oUnk4.Push(TUnk80195D08Entry(3, oInfo));
+    AddEntry(m_oUnk4, 3, oInfo);
     oInfo.m_pUnk0 = "resistance_fighter";
     oInfo.m_uiUnk4 = 0xFFFFFFFF;
-    m_oUnk4.Push(TUnk80195D08Entry(4, oInfo));
+    AddEntry(m_oUnk4, 4, oInfo);
     oInfo.m_pUnk0 = "prism";
     oInfo.m_uiUnk4 = 0xFFFFFFFF;
-    m_oUnk4.Push(TUnk80195D08Entry(5, oInfo));
+    AddEntry(m_oUnk4, 5, oInfo);
     oInfo.m_pUnk0 = "generator";
     oInfo.m_uiUnk4 = 0xFFFFFFFF;
-    m_oUnk4.Push(TUnk80195D08Entry(6, oInfo));
+    AddEntry(m_oUnk4, 6, oInfo);
     oInfo.m_pUnk0 = "ghost_pirate";
     oInfo.m_uiUnk4 = 0xFFFFFFFF;
-    m_oUnk4.Push(TUnk80195D08Entry(7, oInfo));
+    AddEntry(m_oUnk4, 7, oInfo);
     oInfo.m_pUnk0 = "goddard";
     oInfo.m_uiUnk4 = 0xFFFFFFFF;
-    m_oUnk4.Push(TUnk80195D08Entry(8, oInfo));
+    AddEntry(m_oUnk4, 8, oInfo);
     oInfo.m_pUnk0 = "lever";
     oInfo.m_uiUnk4 = 0xFFFFFFFF;
-    m_oUnk4.Push(TUnk80195D08Entry(9, oInfo));
+    AddEntry(m_oUnk4, 9, oInfo);
 }
 
 TINT TUnk80195D08::Unk7F1C5084()
