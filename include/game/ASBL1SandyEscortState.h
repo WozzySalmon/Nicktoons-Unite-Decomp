@@ -42,15 +42,17 @@ class ASBL1SandyEscortState : public AMiniGameState {
 
 public:
     ASBL1SandyEscortState();
-    virtual ~ASBL1SandyEscortState() {}
+    virtual ~ASBL1SandyEscortState();
 
     virtual TBOOL Unk27(TFLOAT a_fDeltaTime) __asm__("fn_7F202140");
 
     // These two inline functions are not called. The original's .rodata
-    // keeps their "Sandy" string and their 1.0f/0.0f constants. Defined in
-    // the .cpp: other units that read this header don't have the string.
+    // keeps their "Sandy" string (and no float constants: with float
+    // arguments, the deferred inline adds them at the end of the unit's
+    // .rodata). Defined in the .cpp: other units that read this header
+    // don't have the string.
     void UnkStripped() TSTRIPPED;
-    static void UnkPrint(const TCHAR *a_szName, TFLOAT a_fA, TFLOAT a_fB) TSTRIPPED;
+    static void UnkPrint(const TCHAR *a_szName) TSTRIPPED;
 
     ANTWorldEntity *m_pUnk5C; // 0x5C
     TINT m_iState60;        // 0x60: 3, 0, 1, 2

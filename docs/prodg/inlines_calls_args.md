@@ -773,3 +773,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `TTexture` stubs aliased to `TUnk7F2B45F4`'s methods returned `TBOOL`, and
   both skin and effects material `PreRender`s were off by this until they
   returned `void`.
+
+- **A float conversion done inside an inline with a float parameter is
+  scheduled later than the same expression written at the call:** with
+  `SetColour(1, (TINT)(m_fUnk64 * 255.0f))` written out, the `255.0f`
+  load and multiply come before `li r3,1` and the `TMath::Min` result
+  pointer takes `r11`; with `static inline void SetFadeAlpha(TFLOAT a)
+  { SetColour(1, (TINT)(a * 255.0f)); }`, `li r3,1` comes first and the
+  registers match (ASBL1SandyEscortState `fn_7F202140`, 16 -> 0). The same
+  goes for setters: AWorldMeshHAL::Render matched with the TRenderPacket
+  setters and `if (iClip == 0) SetLightDirection(TVector3(1,0,0)); else
+  SetLightDirection(TVector3(0,0,0));` in place of a ternary into a local.

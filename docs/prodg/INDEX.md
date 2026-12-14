@@ -686,3 +686,5 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:741` — `it != end` loop with a materialised TBOOL test: write `operator!=` as `!(*this == it)`
 - `loops_branches_sched.md:751` — loop tested at the top and ending `b top` (not rotated): put the exit in the body's `else break;`
 - `loops_branches_sched.md:760` — `lhz r0; mr rN,r0` copy: the char comes from an inline `operator[]`, not a direct array read
+- `rodata_linker.md:487` — an unused inline's float literals go to the END of `.rodata` in every unit that sees its definition
+- `inlines_calls_args.md:777` — a float conversion inside an inline with a float parameter is scheduled after the other arguments (SetFadeAlpha, TRenderPacket setters)

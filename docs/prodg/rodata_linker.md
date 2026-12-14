@@ -484,6 +484,15 @@ helper in the `.cpp` that nothing calls: its strings still land where it
 is defined (an unused `GetCalamitousBoss()` put `"CalamitousBoss"` ahead
 of `Unk7F23B5A0`'s other strings in ASSeqController).
 
+Float literals behave differently: an inline function that is never
+emitted still puts its float constants into `.rodata`, but at the **end**
+of the unit, after everything else (8 bytes for one `1.0f`). An in-class
+`static` helper with `a * 255.0f` in `AGameState.h` grew `.rodata` in every
+unit that includes the header, so the build no longer matched. A stripped
+stand-in (`TSTRIPPED` inline that nothing calls) must therefore pass no
+float literals unless the original's `.rodata` ends with them
+(ASBL1SandyEscortState's `UnkPrint("Sandy")`).
+
 ## Fixing `.rodata` when a fully matched unit won't link
 
 <!-- archive: L2643-L2647 -->

@@ -5,8 +5,8 @@
 #include "toshi/TRenderName.h"
 #include "game/ASBL1SandyEscortState.h"
 #include "game/AGameLoader.h"
-inline void ASBL1SandyEscortState::UnkStripped() { UnkPrint("Sandy", 1.0f, 0.0f); }
-inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *, TFLOAT, TFLOAT) {}
+inline void ASBL1SandyEscortState::UnkStripped() { UnkPrint("Sandy"); }
+inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *) {}
 #include "game/TUnk80195960.h"
 #include "toshi/TMath.h"
 
@@ -31,6 +31,16 @@ ASBL1SandyEscortState::ASBL1SandyEscortState()
         m_iState60 = 0;
 }
 
+ASBL1SandyEscortState::~ASBL1SandyEscortState() {}
+
+// The fade's alpha, 0 to 1, as SetColour's 0-255 value (the name is
+// unknown). Converted inside an inline, the float is multiplied after the
+// index argument is set, as in the original.
+static inline void SetFadeAlpha(TFLOAT a_fAlpha)
+{
+    AGameState::SetColour(1, (TUINT32)(TINT)(a_fAlpha * 255.0f));
+}
+
 TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
 {
     TUnk80195960 *pController = TUnk80195960::ms_pSingleton;
@@ -42,7 +52,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
             pController->Unk7F070FF4(5);
             SetColourIndex(1);
             m_fUnk64 = 0.0f;
-            SetColour(1, (TUINT32)(TINT)(m_fUnk64 * 255.0f));
+            SetFadeAlpha(m_fUnk64);
 
             // Every other mini-game state of the owner stops.
             T2DList<AGameState> &rStates = m_pOwnerState->m_ChildStates;
@@ -61,7 +71,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
     case 1: {
         m_fUnk64 += a_fDeltaTime * 0.5f;
         m_fUnk64 = TMath::Min(1.0f, m_fUnk64);
-        SetColour(1, (TUINT32)(TINT)(m_fUnk64 * 255.0f));
+        SetFadeAlpha(m_fUnk64);
 
         if (m_fUnk64 < 1.0f)
             return TTRUE;
@@ -84,7 +94,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
         if (!(m_fUnk64 <= 0.0f)) {
             m_fUnk64 -= a_fDeltaTime * 0.5f;
             m_fUnk64 = TMath::Max(0.0f, m_fUnk64);
-            SetColour(1, (TUINT32)(TINT)(m_fUnk64 * 255.0f));
+            SetFadeAlpha(m_fUnk64);
         } else {
             SetColourIndex(0);
         }
