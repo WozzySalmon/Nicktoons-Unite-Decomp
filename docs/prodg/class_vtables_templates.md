@@ -259,3 +259,22 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   static initialiser, in the order they are defined. Define them `inline`
   at the end of the `.cpp` (out-of-class definitions work) instead of as
   ordinary member functions (APropWater: five getters at the end).
+
+## A base class that is not at offset 0 (AEnemy's ANTCharEntity at 0x10)
+
+- **The original computes `addi rX,this,0x10` and reads members as
+  `0xD0(rX)` where we read `0xE0(this)`:** it keeps `this` converted to the
+  base in a register. A plain member access (`m_pAnimD0`, `m_iUnk24`) or
+  `static_cast<Base *>(this)->m` folds the offset into one displacement;
+  a local `ANTCharEntity *pSelf = this;` used for those accesses and for
+  the base's calls (`pSelf->Unk7F084050()`) gives the original's register.
+- **`addi r9,this,0x10` then `mr rN,r9`:** the conversion was computed for
+  an earlier use (an implicit call such as `Unk7F084050()`, or an inline
+  base method such as `GetAnimatable()`), and the local base pointer is
+  declared after it; CSE turns the local into a copy.
+- **A second copy of `this + 0x10` live only in one branch:** that branch
+  declares its own base pointer (`ANTCharEntity *pChar = this;`), and the
+  other code uses implicit calls (AJellyFishHarvester `Unk7F0BCCC0`).
+- Found on AJellyFishHarvester (`Unk7F0BCCC0` matched; `Unk7F0E5FD8`,
+  `Unk7F0E4AA8`) and AGoddardISD (`Unk7F0E9270`, `Unk7F0E966C`,
+  `Unk7F084650`).

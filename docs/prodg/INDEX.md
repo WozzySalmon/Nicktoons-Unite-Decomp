@@ -701,3 +701,4 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:254` — small virtuals after the static initialiser: define them `inline` at the end of the `.cpp`
 - `floats_math.md:307` — guarded static float with run-time int conversion: initialised from a non-const int local
 - `rodata_linker.md:669` — array of string pointers in `.data` (exit 99): file-static array plus the unit's `.data` split
+- `class_vtables_templates.md:263` — `addi rX,this,0x10` kept for a base not at offset 0 (AEnemy's ANTCharEntity): a local base pointer; `mr` copy = declared after an implicit use; a branch-only copy = a branch-local pointer
