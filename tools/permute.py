@@ -33,7 +33,7 @@ in a declaration) are refused at `setup`.
 
 Usage:
   tools/permute.py setup SRC SYMBOL TARGET        make build/permuter/TARGET/
-  tools/permute.py run SRC SYMBOL TARGET [-s SECONDS] [-j THREADS]
+  tools/permute.py run SRC SYMBOL TARGET [-s SECONDS] [-j THREADS] [--legacy] [--no-cache]
                                                   setup, permute (nice 19), judge
   tools/permute.py judge SRC SYMBOL TARGET        fncmp the best tries of a run
   tools/permute.py compile DIR IN.c OUT.o         (compile.sh's step)
@@ -310,10 +310,12 @@ def setup(src, symbol, target):
     if re.search(r"\bnew\b|\bdelete\b|::|<\w|\bstatic_cast\b|\breinterpret_cast\b", body):
         sys.exit(f"permute.py: {qname}'s body is C++ the C parser can't read (new/delete, ::, templates, casts)")
     (d / "header.txt").write_text(header.rstrip() + "\n")
+    all_types = type_names(text[:start])
+    c_hdr = c_header(header, qname)
     base = (
         f"PERM_IGNORE({balance_comment_free(text[:start])})\n"
-        f"PERM_PRETEND({' '.join(f'typedef int {n};' for n in type_names(text[:start]))})\n"
-        f"{c_header(header, qname)}\n{body}\n"
+        f"PERM_PRETEND({' '.join(f'typedef int {n};' for n in all_types)})\n"
+        f"{c_hdr}\n{body}\n"
         f"PERM_IGNORE({balance_comment_free(text[end:])})\n"
     )
     (d / "base.c").write_text(base)
@@ -321,7 +323,8 @@ def setup(src, symbol, target):
     (d / "qname.txt").write_text(qname + "\n")
     (d / "flags.txt").write_text(shlex.join([str(info["cc_dir"]), *info["cc1_flags"], "--", *info["as_flags"]]) + "\n")
     theirs = fncmp.target_words(target, hint_unit=fncmp.source_unit(src))
-    write_words_object([masked(w, k) for w, k, _, _ in theirs], symbol, d / "target.o")
+    target_masked = [masked(w, k) for w, k, _, _ in theirs]
+    write_words_object(target_masked, symbol, d / "target.o")
     (d / "compile.sh").write_text(f"#!/bin/bash\nexec python3 {ROOT / 'tools/permute.py'} compile {d} \"$1\" \"$3\"\n")
     os.chmod(d / "compile.sh", 0o755)
     (d / "settings.toml").write_text(
@@ -344,7 +347,17 @@ def setup(src, symbol, target):
         ours = [masked(w, k) for w, k, _, _, _ in fncmp.object_words(elf, obj, symbol, need_text=False)]
     if text_words(d / "base.o") != ours:
         sys.exit("permute.py: the permuter's base.c compiles to other words than the source does")
-    (d / "base_score.txt").write_text(m.group(1) + "\n")
+    py_base_score = int(m.group(1))
+    (d / "base_score.txt").write_text(f"{py_base_score}\n")
+    if os.environ.get("NU_PERMUTE_LEGACY") != "1":
+        try:
+            import permute_fast
+            permute_fast.prepare_fast_workspace(
+                d, src, symbol, qname, info, header, body, c_hdr, all_types,
+                ours, target_masked, py_base_score,
+            )
+        except Exception as exc:
+            (d / "fast_setup.err").write_text(f"{type(exc).__name__}: {exc}\n")
     return d
 
 
@@ -459,8 +472,34 @@ def judge(src, symbol, target, quiet=False):
     return r.returncode
 
 
-def run(src, symbol, target, seconds, threads):
+def run(src, symbol, target, seconds, threads, legacy=False, no_cache=False):
     d = setup(src, symbol, target)
+    use_fast = (
+        not legacy
+        and os.environ.get("NU_PERMUTE_LEGACY") != "1"
+        and (d / "fast_meta.json").is_file()
+    )
+    if use_fast:
+        import json
+        meta = json.loads((d / "fast_meta.json").read_text())
+        if meta.get("fast_ok"):
+            import permute_fast
+            res = permute_fast.run_fast(
+                d, seconds, threads,
+                use_cache=not no_cache,
+                best_only=True,
+                better_only=True,
+                stop_on_zero=True,
+                nice_level=19,
+            )
+            rate = res["iterations"] / max(res["elapsed"], 1e-6)
+            print(
+                f"{target}: base score {res['base_score']}, best {res['best_score']}, "
+                f"{res['iterations']} tries ({res['fresh_compiles']} fresh, {res['cache_hits']} cached) "
+                f"in {res['elapsed']:.1f} s ({rate:.1f}/s, {res['mode']}[k={res['batch_k']}])"
+            )
+            return judge(src, symbol, target, quiet=True)
+
     log = d / "permuter.log"
     start = time.time()
     run_tmp = Path(tempfile.mkdtemp(prefix="nu_permute_run_", dir=prodg_cc.SHM_ROOT))
@@ -489,6 +528,14 @@ def run(src, symbol, target, seconds, threads):
 def main():
     args = sys.argv[1:]
     seconds, threads = 600, max(1, (os.cpu_count() or 4) - 4)
+    legacy = False
+    no_cache = False
+    if "--legacy" in args:
+        legacy = True
+        args.remove("--legacy")
+    if "--no-cache" in args:
+        no_cache = True
+        args.remove("--no-cache")
     if "-s" in args:
         i = args.index("-s")
         seconds = int(args[i + 1])
@@ -507,7 +554,7 @@ def main():
     elif cmd == "judge" and len(rest) == 3:
         sys.exit(judge(*rest))
     elif cmd == "run" and len(rest) == 3:
-        sys.exit(run(*rest, seconds, threads))
+        sys.exit(run(*rest, seconds, threads, legacy=legacy, no_cache=no_cache))
     else:
         sys.exit(__doc__)
 
