@@ -683,3 +683,4 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:778` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose
 - `rodata_linker.md:642` — Function-local `static const` float: its word comes before later literals, its `lis` is held early
 - `inlines_calls_args.md:769` — `mr r3` scheduled after the `li` arguments: the callee is declared non-void but is `void`
+- `loops_branches_sched.md:741` — `it != end` loop with a materialised TBOOL test: write `operator!=` as `!(*this == it)`

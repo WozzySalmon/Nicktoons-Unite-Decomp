@@ -737,3 +737,11 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `if (a_pParent && a_pParent->IsDying()) { TASSERT(...); }` with the assert
   compiled out still evaluates `a_pParent != 0`, and the later
   `if (a_pParent == TNULL)` reuses that compare (`TRenderInterface::CreateResource`).
+
+- **A loop on `it != end` that jumps to its test at the bottom and builds a
+  0/1 there (`li 1; cmpw; bne; li 0; cmpwi`), where the original has the
+  test at the top against a constant and a plain `cmpw; bne` at the
+  bottom:** the iterator's `operator!=` is written `return !(*this == it);`.
+  The materialised value makes the exit test too complex for the jump pass
+  to copy to the top of the loop. Written through `==`, the test stays
+  simple and the loop is rotated (`TArray::Iterator`, PProperties::Sort).
