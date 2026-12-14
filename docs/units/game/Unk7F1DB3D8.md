@@ -72,3 +72,11 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   (102 -> 45), AProjectileGhostFist Unk03, Unk7F0B6614 fn_7F0B7290,
   AFleabotBoss, Unk7F1DB3D8 fn_7F1DC20C, TUnk7F1DC898Beam::Unk7F1DD090.
 
+
+## Current state
+
+- `fn_7F1DC20C` matches (`vLeft += vSide;` and `vRight += vSide;`, the inline
+  `Add`). Only `fn_7F1DBA54` differs (42): the filter is a local set before
+  `oHits` (as in `fn_7F1DC20C`), but the original's frame is 16 bytes bigger.
+  Its `operator-` result slot (0x20) is never reused, so the hit vector and
+  the scale vector sit at 0x1438, where ours reuse 0x20.

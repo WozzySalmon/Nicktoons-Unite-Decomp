@@ -119,9 +119,11 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
     TFLOAT fLength = vDirection.Magnitude() + 0.075f;
     vDirection.Normalise();
 
+    void *pFilter = TNULL;
+    if (m_pOwner != TNULL)
+        pFilter = m_pOwner->m_pUnk20;
     TUnk7F063540Hits oHits;
-    if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rStart, vDirection, fLength, &oHits,
-                                                 m_pOwner != TNULL ? m_pOwner->m_pUnk20 : TNULL,
+    if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rStart, vDirection, fLength, &oHits, pFilter,
                                                  TNULL, 0, -0x93, 0x27) != TNULL) {
         TVector4 vHit = a_rStart + vDirection * fLength;
         m_vUnk40 = vHit;
@@ -226,13 +228,9 @@ void TUnk7F1DB3D8::Unk7F1DC20C(TVector4 a_vTarget)
     TVector4 vSide = vDirection;
     vSide *= 0.4f;
     vSide.RotateY(-lbl_801984CC);
-    vLeft.x += vSide.x;
-    vLeft.y += vSide.y;
-    vLeft.z += vSide.z;
+    vLeft += vSide;
     vSide.RotateY(lbl_801984C8);
-    vRight.x += vSide.x;
-    vRight.y += vSide.y;
-    vRight.z += vSide.z;
+    vRight += vSide;
 
     void *pFilter = TNULL;
     if (m_pOwner != TNULL)
