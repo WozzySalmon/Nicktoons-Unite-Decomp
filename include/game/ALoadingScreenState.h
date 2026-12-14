@@ -150,7 +150,7 @@ public:
     TUnk7F2AE5C0 *m_pIconC0;         // 0xC0
     TINT m_iUnkC4;                      // 0xC4
     TUnk7F2AECAC *m_pEntryC8;   // 0xC8
-    TUnkGUIElement *m_pParentCC;        // 0xCC
+    TUnk7F2AECAC *m_pEntryCC;   // 0xCC: the first icon's texture section
     TUnk7F2AE940 *m_pTextD0;         // 0xD0
     TUnk7F2AE940 *m_pTextD4;         // 0xD4
     TINT m_iUnkD8;                      // 0xD8
