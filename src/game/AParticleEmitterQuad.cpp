@@ -219,77 +219,64 @@ TINT AParticleEmitterQuad::Unk10(AParticle *a_pParticle, void *a_pUnused, TVecto
 {
     TVector4 vPosition = a_pParticle->m_vUnk10;
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vPosition;
-        vPosition.x += rOrigin.x;
-        vPosition.y += rOrigin.y;
-        vPosition.z += rOrigin.z;
+        TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
+        vPosition += vOrigin;
     }
 
     if (a_pParticle->m_uiUnk68 & 1) {
         TFLOAT fScale = TMath::Lerp(0.70710677f, 1.0f, 2.0f * TMath::Abs(a_fAngle - 0.5f)) *
                         a_pParticle->m_fUnk5C;
         TUnk7F21D4E8 *pManager = TUnk7F21D4E8::ms_pSingleton;
-        TVector4 v0;
-        v0 = pManager->m_vUnkF0 * fScale;
-        TVector4 v1;
-        v1 = pManager->m_vUnk110 * fScale;
-        TVector4 v2;
-        v2 = pManager->m_vUnk100 * fScale;
-        TVector4 v3;
-        v3 = pManager->m_vUnk120 * fScale;
-        a_rB.AsVector3().Set(v0.x + vPosition.x, v0.y + vPosition.y, v0.z + vPosition.z);
-        a_rA.AsVector3().Set(v1.x + vPosition.x, v1.y + vPosition.y, v1.z + vPosition.z);
-        a_rD.AsVector3().Set(v2.x + vPosition.x, v2.y + vPosition.y, v2.z + vPosition.z);
-        a_rC.AsVector3().Set(v3.x + vPosition.x, v3.y + vPosition.y, v3.z + vPosition.z);
+        TVector4 v0, v1, v2, v3;
+        v0.Multiply(pManager->m_vUnkF0, fScale);
+        v2.Multiply(pManager->m_vUnk110, fScale);
+        v1.Multiply(pManager->m_vUnk100, fScale);
+        v3.Multiply(pManager->m_vUnk120, fScale);
+        a_rB.AsVector3() = (v0 + vPosition).AsVector3();
+        a_rA.AsVector3() = (v2 + vPosition).AsVector3();
+        a_rD.AsVector3() = (v1 + vPosition).AsVector3();
+        a_rC.AsVector3() = (v3 + vPosition).AsVector3();
         return 1;
     }
 
     TFLOAT fHalf = a_pParticle->m_fUnk5C * 0.5f;
     a_rA.AsVector3().Set(-fHalf, fHalf, 0.0f);
-    a_rB.AsVector3().Set(-fHalf, -fHalf, 0.0f);
     a_rC.AsVector3().Set(fHalf, fHalf, 0.0f);
+    a_rB.AsVector3().Set(-fHalf, -fHalf, 0.0f);
     a_rD.AsVector3().Set(fHalf, -fHalf, 0.0f);
 
-    const TVector4 &rRotation = a_pParticle->m_vUnk40;
+    TVector4 vRotation = a_pParticle->m_vUnk40;
     if (a_pParticle->m_pUnk6C != TNULL) {
-        if (rRotation.z != 0.0f) {
-            a_rA.AsVector3().RotateZ(rRotation.z);
-            a_rB.AsVector3().RotateZ(rRotation.z);
-            a_rC.AsVector3().RotateZ(rRotation.z);
-            a_rD.AsVector3().RotateZ(rRotation.z);
+        if (vRotation.z != 0.0f) {
+            a_rA.AsVector3().RotateZ(vRotation.z);
+            a_rC.AsVector3().RotateZ(vRotation.z);
+            a_rB.AsVector3().RotateZ(vRotation.z);
+            a_rD.AsVector3().RotateZ(vRotation.z);
         }
         TMatrix44 *pMatrix = (TMatrix44 *)a_pParticle->m_pUnk6C;
+        pMatrix->GetTranslation() = vPosition;
         TMatrix44::TransformVector(a_rA.AsVector3(), *pMatrix, a_rA.AsVector3());
-        TMatrix44::TransformVector(a_rB.AsVector3(), *pMatrix, a_rB.AsVector3());
         TMatrix44::TransformVector(a_rC.AsVector3(), *pMatrix, a_rC.AsVector3());
+        TMatrix44::TransformVector(a_rB.AsVector3(), *pMatrix, a_rB.AsVector3());
         TMatrix44::TransformVector(a_rD.AsVector3(), *pMatrix, a_rD.AsVector3());
-        return 0;
+    } else {
+        TQuaternion qX = lbl_8012EEC0;
+        TQuaternion qY = lbl_8012EEC0;
+        TQuaternion qZ = lbl_8012EEC0;
+        qX.RotateAroundAxis(TVector3::VEC_POSX, vRotation.x);
+        qY.RotateAroundAxis(TVector3::VEC_POSY, vRotation.y);
+        qZ.RotateAroundAxis(TVector3::VEC_POSZ, vRotation.z);
+        qZ = qZ * qY * qX;
+        TQuaternion::RotateVector(a_rA.AsVector3(), qZ, a_rA.AsVector3());
+        TQuaternion::RotateVector(a_rC.AsVector3(), qZ, a_rC.AsVector3());
+        TQuaternion::RotateVector(a_rB.AsVector3(), qZ, a_rB.AsVector3());
+        TQuaternion::RotateVector(a_rD.AsVector3(), qZ, a_rD.AsVector3());
+        TVector3 vOffset = vPosition.AsVector3();
+        a_rA.AsVector3() += vOffset;
+        a_rC.AsVector3() += vOffset;
+        a_rB.AsVector3() += vOffset;
+        a_rD.AsVector3() += vOffset;
     }
-
-    TQuaternion qX = lbl_8012EEC0;
-    qX.RotateAroundAxis(TVector3::VEC_POSX, rRotation.x);
-    TQuaternion qY = lbl_8012EEC0;
-    qY.RotateAroundAxis(TVector3::VEC_POSY, rRotation.y);
-    TQuaternion qZ = lbl_8012EEC0;
-    qZ.RotateAroundAxis(TVector3::VEC_POSZ, rRotation.z);
-    TQuaternion q;
-    q = qZ * qY * qX;
-    TQuaternion::RotateVector(a_rA.AsVector3(), q, a_rA.AsVector3());
-    TQuaternion::RotateVector(a_rB.AsVector3(), q, a_rB.AsVector3());
-    TQuaternion::RotateVector(a_rC.AsVector3(), q, a_rC.AsVector3());
-    TQuaternion::RotateVector(a_rD.AsVector3(), q, a_rD.AsVector3());
-    a_rA.x += vPosition.x;
-    a_rA.y += vPosition.y;
-    a_rA.z += vPosition.z;
-    a_rB.x += vPosition.x;
-    a_rB.y += vPosition.y;
-    a_rB.z += vPosition.z;
-    a_rC.x += vPosition.x;
-    a_rC.y += vPosition.y;
-    a_rC.z += vPosition.z;
-    a_rD.x += vPosition.x;
-    a_rD.y += vPosition.y;
-    a_rD.z += vPosition.z;
     return 0;
 }
 
