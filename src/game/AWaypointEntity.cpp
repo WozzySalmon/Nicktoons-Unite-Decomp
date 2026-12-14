@@ -53,13 +53,11 @@ void AWaypointEntity::Unk7F084654()
         TUINT8 c = szName[i];
         if ((TUINT)(c - '1') <= 8)
             break;
-        if (c != '0')
-            continue;
-        if ((TUINT)((TUINT8)szName[i - 1] - '1') > 8) {
+        if (c == '0') {
+            if ((TUINT)((TUINT8)szName[i - 1] - '1') <= 8)
+                break;
             iLast = i;
-            continue;
         }
-        break;
     }
 
     TStringManager::Unk80007FF0(acName, "%s", szName + i);

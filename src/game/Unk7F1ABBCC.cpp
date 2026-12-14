@@ -179,10 +179,11 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
             }
         }
         if (!bFound) {
+            TUnk7F1ABBCCLoaded *pLoaded = oCur;
             Unk7F2BA138(TRenderInterface::ms_pSingleton);
-            ATerrainInterface::ms_pSingleton->Unk7F046080(oCur->m_pSection);
-            TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(oCur->m_oName);
-            TUnk7F05A498::ms_pSingleton->Unk7F05A778(oCur->m_iMatLib);
+            ATerrainInterface::ms_pSingleton->Unk7F046080(pLoaded->m_pSection);
+            TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(pLoaded->m_oName);
+            TUnk7F05A498::ms_pSingleton->Unk7F05A778(pLoaded->m_iMatLib);
             m_oLoaded.Erase(oCur);
             s_oFreeLoaded.PushBack(oCur);
         }
