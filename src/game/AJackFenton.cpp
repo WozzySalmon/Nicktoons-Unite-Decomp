@@ -60,30 +60,31 @@ AJackFenton::AJackFenton()
     : AEnemy(lbl_801970AC), m_iUnk400(0),
       m_oUnk41C(0.0f, 1.5f), m_oUnk430(0.0f, 1.5f)
 {
-    ANTWorldEntity *pEntity = this;
-    ANTCharEntity *pChar = this;
     static_cast<ANTCharEntity *>(this)->Unk7F079494();
     static_cast<ANTCharEntity *>(this)->Unk7F079564();
-    pEntity->Unk7F082720();
+    static_cast<ANTWorldEntity *>(this)->Unk7F082720();
     static_cast<ANTCharEntity *>(this)->Unk7F07A5C4(0);
-    pEntity->Unk7F082B04(TVector4(0.5f, 1.0f, 0.5f, 1.0f));
+    static_cast<ANTCharEntity *>(this)->ANTCharEntity::Unk7F082B04(TVector4(0.5f, 1.0f, 0.5f, 1.0f));
 
-    AAIPathFinder *pPath = pEntity->FindComponent<AAIPathFinder>();
+    AAIPathFinder *pPath = FindComponent<AAIPathFinder>();
+    ANTWorldEntity *pEntity = this;
+    ANTCharEntity *pChar = this;
     pPath->m_iUnk1C = 4;
     pChar->m_fUnk158 = 1.0f;
     pChar->m_fUnk15C = 1.0f;
 
     void *pGlobal = TUnk8019599C::ms_pSingleton->m_pUnk00->m_pUnk14;
     pChar->m_iUnk17C = (TINT)pGlobal;
-    pChar->m_iUnk180 = (TINT)pGlobal;
+    m_iUnk180 = (TINT)pGlobal;
 
-    pEntity->FindComponent<AMotorComponent>()->Unk19(1.0f);
+    FindComponent<AGndMotorComponent>()->Unk19(1.0f);
     pChar->m_iUnk22C = 1;
 
     m_pUnk3B4 = new TUnk7F1E5D34(pEntity, -1.0f);
 
-    TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Jack01", TNULL), TNULL);
-    ANTEntityManager::ms_pSingleton->Unk7F081A3C(oName);
+    ANTWorldEntity *pJack = ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Jack01", TNULL), TNULL));
+    ((AAIBehaviour *)m_oComponents.GetBehaviour())->Unk7F1B9C04(pJack);
 
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pEntity, 1.5f);
 
@@ -95,7 +96,7 @@ AJackFenton::AJackFenton()
     m_aGloves[0]->Unk7F05CD80(1);
     m_afGloveTimes[0] = 0.0f;
     {
-        TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
         m_iUnk414 = ref->Unk7F05C1C0(TString8("c_l_hand", TNULL));
     }
     m_aGloves[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_jackfentongloveright", TNULL));
@@ -106,7 +107,7 @@ AJackFenton::AJackFenton()
     m_aGloves[1]->Unk7F05CD80(1);
     m_afGloveTimes[1] = 0.0f;
     {
-        TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
         m_iUnk418 = ref->Unk7F05C1C0(TString8("c_r_hand", TNULL));
     }
     Unk7F08461C(1);
@@ -359,14 +360,13 @@ void AJackFenton::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
     if (m_iUnk2B4 == 1 && (pEvent->m_strName == lbl_80196F84 || pEvent->m_strName == lbl_80196F88 ||
                            pEvent->m_strName == lbl_80196F8C)) {
         ANTCharEntity *pChar = this;
-        TINT iState = 2;
         if (m_iUnk400 != 0) {
             if (pEvent->m_strName == lbl_80196F84) {
-                pChar->Unk7F084810(0x5C, -1.0f);
+                Unk7F084810(0x5C, -1.0f);
                 return;
             }
             if (pEvent->m_strName == lbl_80196F88) {
-                pChar->Unk7F084810(0x5D, -1.0f);
+                Unk7F084810(0x5D, -1.0f);
                 return;
             }
             if (pEvent->m_strName == lbl_801971D8) {
@@ -377,7 +377,7 @@ void AJackFenton::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
             }
         }
         m_oComponents.m_pMotor->Unk41(0);
-        pChar->Unk7F084810(iState, -1.0f);
+        Unk7F084810(2, -1.0f);
     } else {
         AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
     }
