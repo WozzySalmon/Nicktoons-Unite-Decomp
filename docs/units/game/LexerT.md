@@ -168,7 +168,8 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - `skipWhiteSpace` (98.0%, 730 vs 731): the whitespace test is the
   `LEXER_ISSPACE` macro over `iChar = peek()`. Left: the original keeps a
   zero in r21 (the TBitField index of `Set(FLAG_EOF)` and the
-  `Push(TFALSE)` temporary) and saves r18 (frame 0x88 vs 0x80); its first
-  two inner loops are not "phony" in loop.c as ours are. get_next_token
+  `Push(TFALSE)` temporary) and saves r18 (frame 0x88 vs 0x80). `tools/loopdump.sh` calls our first
+  two inner loops "phony" (GCSE loads sit between their LOOP_BEG and entry
+  jump); the 0xFEFF constant is still hoisted, by the outer loop. get_next_token
   (24%) and Define (52%) likely use the same macro style for their
   character tests (IsAlpha/IsDigit are inline functions here).

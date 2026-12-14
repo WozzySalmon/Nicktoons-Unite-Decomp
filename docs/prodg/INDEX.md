@@ -688,4 +688,4 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:760` — `lhz r0; mr rN,r0` copy: the char comes from an inline `operator[]`, not a direct array read
 - `rodata_linker.md:487` — an unused inline's float literals go to the END of `.rodata` in every unit that sees its definition
 - `inlines_calls_args.md:777` — a float conversion inside an inline with a float parameter is scheduled after the other arguments (SetFadeAlpha, TRenderPacket setters)
-- `regs_loads_stores.md:788` — a reread after a join plus a range test as two `cmpwi`: a macro called with `iChar = peek()`; a GCSE load after LOOP_BEG makes the loop phony
+- `regs_loads_stores.md:788` — a reread after a join plus a range test as two `cmpwi`: a macro called with `iChar = peek()`

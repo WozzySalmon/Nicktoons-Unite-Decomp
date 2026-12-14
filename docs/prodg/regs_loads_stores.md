@@ -798,9 +798,3 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   is a real load. `(c) & 0xFF` gives the signed `cmpwi` of the original;
   `(TUINT8)(c)` gives `cmplwi` (TFileLexerUTF8::skipWhiteSpace,
   `LEXER_ISSPACE`).
-- **The same loads moved into a loop preheader make the loop "phony" for
-  loop.c** (`tools/loopdump.sh` prints `Loop from A to B is phony`): GCSE
-  put the index/array loads between `NOTE_INSN_LOOP_BEG` and the entry jump,
-  so loop-invariant motion skips the loop and its constants (`0xFEFF`) stay
-  inside. A redundant `iChar = peek()` at the end of the body caused it;
-  without it the constant is hoisted as in the original.
