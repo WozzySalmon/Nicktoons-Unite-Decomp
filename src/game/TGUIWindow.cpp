@@ -133,8 +133,9 @@ TBOOL TGUIWindow::DeserialiseFocusMap(const PProperties *a_pProperties)
         return TTRUE;
 
     PProperties *pProperties = pFocusMap->GetProperties();
-    for (TDList<PProperty>::Iterator it = (PProperty *)pProperties->GetProperties().Begin();
-         it != (PProperty *)pProperties->GetProperties().End(); ++it) {
+    TDList<PProperty>::Iterator it = pProperties->GetProperties().IteratorBegin();
+    TDList<PProperty>::Iterator itEnd = pProperties->GetProperties().IteratorEnd();
+    for (; it != itEnd; ++it) {
         TPString8 strWidget = it->GetName().GetName();
         TPString8 strDirection = it->GetName().GetSubName();
         const PPropertyValue &rcValue = it->GetValue();
