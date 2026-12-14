@@ -1014,7 +1014,7 @@ config.libs = [
             Object(Matching, "game/Unk7F243BF8.cpp"),
             Object(Matching, "game/Unk7F2441E0.cpp"),
             Object(Matching, "game/GCSaveLoadState.cpp"),
-            Object(NonMatching, "game/AJellyFishHarvester.cpp"),
+            Object(NonMatching, "game/AJellyFishHarvester.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/AWeaponUpgradeState.cpp"),
             Object(Matching, "game/Unk7F062D44.cpp"),
             Object(NonMatching, "game/Unk7F064A8C.cpp"),
