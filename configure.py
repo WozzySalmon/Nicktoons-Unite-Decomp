@@ -519,7 +519,7 @@ config.libs = [
             Object(NonMatching, "game/AParticleEmitLine.cpp"),
             Object(Matching, "game/AWeaponFlareGun.cpp"),
             Object(NonMatching, "game/AParticleEmitCone.cpp"),
-            Object(NonMatching, "game/AParticleEmitRing.cpp"),
+            Object(Matching, "game/AParticleEmitRing.cpp"),
             Object(Matching, "game/Unk7F18ADD0.cpp"),
             Object(Matching, "game/Unk8008C860.cpp"),
             Object(Matching, "game/ATimmyWeapon.cpp"),

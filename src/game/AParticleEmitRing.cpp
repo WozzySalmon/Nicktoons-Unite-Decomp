@@ -31,43 +31,28 @@ void AParticleEmitRing::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     const TFLOAT fTwoPi = g_fTwoPi;
-
     TFLOAT fSin, fCos;
     TMath::SinCos(fTwoPi * pRandom->GetFloat(), fSin, fCos);
 
     TVector4 vDirection = a_pEmitter->m_pUnkC->m_vUnk90;
     TMatrix44 oMatrix;
-    if (! (__builtin_fabsf(vDirection.Unk7F299154(TVector4::VEC_NEGY)) <= 0.9f))
+    if (!(TMath::Abs(TVector4::DotProduct3(vDirection, TVector4::VEC_NEGY)) <= 0.9f))
         oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_POSZ);
     else
         oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
 
-    TVector4 vY;
-    *(TVector4 *)&vY = *(TVector4 *)&oMatrix.m_f21;
+    TVector4 vY = oMatrix.AsBasisVector4(BASISVECTOR_UP);
     vY.Multiply(fCos);
-
-    TVector4 vX;
-    *(TVector4 *)&vX = *(TVector4 *)&oMatrix.m_f11;
+    TVector4 vX = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     vX.Multiply(fSin);
-
-    vX.x += vY.x;
-    vX.y += vY.y;
-    vX.z += vY.z;
+    vX.Add(vY);
     vX.Multiply(m_fRadius);
+    TVector4 vPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition + vX;
+    *a_pPosition = vPosition;
 
-    TVector4 vPosition = vX;
-    TVector4 vSum;
-    vSum.x = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition.x + vPosition.x;
-    vSum.y = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition.y + vPosition.y;
-    vSum.z = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition.z + vPosition.z;
-    vSum.w = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition.w;
-    *a_pPosition = vSum;
-
-    const TFLOAT fMinusOne = -1.0f;
-    const TFLOAT fOne = 1.0f;
-    a_pDirection->x = 2.0f * pRandom->GetFloat() + fMinusOne;
-    a_pDirection->y = 2.0f * pRandom->GetFloat() + fMinusOne;
-    a_pDirection->w = fOne;
-    a_pDirection->z = 2.0f * pRandom->GetFloat() + fMinusOne;
+    a_pDirection->x = pRandom->GetFloatMinMax(-1.0f, 1.0f);
+    a_pDirection->y = pRandom->GetFloatMinMax(-1.0f, 1.0f);
+    a_pDirection->z = pRandom->GetFloatMinMax(-1.0f, 1.0f);
+    a_pDirection->w = 1.0f;
     a_pDirection->Normalise();
 }
