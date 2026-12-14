@@ -644,21 +644,23 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:603` (L2284-L2288) — A nested plain struct member is block-copied.
 - `regs_loads_stores.md:610` (L2299-L2310) — **`mr rS, r9` in every branch, then `rS` passed after the join: GCSE
 - `regs_loads_stores.md:623` (new) — **`subi r31, r26, 0x18` then `mr r25, r31` at once: the source cast the
+- `regs_loads_stores.md:632` (new) — **`addi r11,r31,0x10; mr r29,r11`: an inline base member called on `this` in each statement (GCSE copy of the adjusted this)**
+- `regs_loads_stores.md:643` (new) — **Virtual calls on `this` in a constructor are direct calls; through a base pointer local they stay virtual**
 - `regs_loads_stores.md:632` (new) — **`subi r0; mr r3,r0` in the else, `subi r3` in the then: GCSE (PRE) of an expression used in the else and after the join**
 - `regs_loads_stores.md:639` (new) — **`& ~(a - 1)` vs `& -a` for alignment masks: different scheduling and register choice**
-- `regs_loads_stores.md:646` (L2322-L2330) — **An 8-byte local object passed by address to several calls: a
-- `regs_loads_stores.md:657` (L2394-L2400) — **A constant held in a saved register across a call means an extra
-- `regs_loads_stores.md:666` (L2401-L2403) — **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
-- `regs_loads_stores.md:671` (L2404-L2409) — **One zero register for stores of different widths means a chained
-- `regs_loads_stores.md:681` (L2449-L2452) — `delete m_pX` on a member rereads it
-- `regs_loads_stores.md:687` (L2453-L2455) — `a[i]` in a loop with calls reloads the slot
-- `regs_loads_stores.md:692` (L2456-L2460) — A static aggregate with a non-constant member
-- `regs_loads_stores.md:701` (L2510-L2514) — CSE substitutes registers that hold the same constant
-- `regs_loads_stores.md:710` (L2564-L2567) — A constant's address half in a saved register
-- `regs_loads_stores.md:716` (L2568-L2570) — Separate pointer locals for separate tables
-- `regs_loads_stores.md:721` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
-- `regs_loads_stores.md:728` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
-- `regs_loads_stores.md:739` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
+- `regs_loads_stores.md:661` (L2322-L2330) — **An 8-byte local object passed by address to several calls: a
+- `regs_loads_stores.md:672` (L2394-L2400) — **A constant held in a saved register across a call means an extra
+- `regs_loads_stores.md:681` (L2401-L2403) — **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
+- `regs_loads_stores.md:686` (L2404-L2409) — **One zero register for stores of different widths means a chained
+- `regs_loads_stores.md:696` (L2449-L2452) — `delete m_pX` on a member rereads it
+- `regs_loads_stores.md:702` (L2453-L2455) — `a[i]` in a loop with calls reloads the slot
+- `regs_loads_stores.md:707` (L2456-L2460) — A static aggregate with a non-constant member
+- `regs_loads_stores.md:716` (L2510-L2514) — CSE substitutes registers that hold the same constant
+- `regs_loads_stores.md:725` (L2564-L2567) — A constant's address half in a saved register
+- `regs_loads_stores.md:731` (L2568-L2570) — Separate pointer locals for separate tables
+- `regs_loads_stores.md:736` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
+- `regs_loads_stores.md:743` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
+- `regs_loads_stores.md:754` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
 - `regs_loads_stores.md:741` — A constant in its own register before a divide (`fdivs f11,f13,f1`): the result is a variable shared across blocks
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc

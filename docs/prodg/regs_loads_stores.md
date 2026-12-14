@@ -629,6 +629,21 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   instead of reusing the first variable; one variable gives one register
   and drops the `mr` (ADeathZone and AHardDeathZone's slot 34). The same
   happens to a member address (`addi r30, r27, 0x1c0` then `mr r28, r30`).
+- **`addi r11, r31, 0x10` then `mr r29, r11` at once, with `r11` used
+  first and `r29` only after a branch: a base-adjusted `this` taken again
+  in each later statement.** Member access through `this` folds the base
+  offset into each displacement (`0xe0(r31)`), and one local pointer gives
+  one register with no copy. The copy comes from an inline member of the
+  base called on `this` in each statement (its own `this` is the adjusted
+  pointer), with GCSE reusing the first computation. AGoddardISD's
+  constructor: `GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("..."))`
+  four times, and a fresh `static_cast<ANTCharEntity *>(this)` for the last
+  call's argument (reusing the earlier `pChar` there kept it alive and
+  dropped the copy).
+- **Virtual calls on `this` in a constructor are direct calls; the same
+  calls through a base pointer local (`pEntity->Unk7F08461C(1)`) stay
+  virtual.** A `bl Base::Method` sequence right after the base constructor
+  means the source called the methods on `this` (AGoddardISD).
 - **`subi r0, rA, 0xc; mr r3, r0` in an `else` branch and `subi r3, rA,
   0xc` in the `then` branch: GCSE moved an expression used after the
   join into both branches.** The source computes the value only in the
