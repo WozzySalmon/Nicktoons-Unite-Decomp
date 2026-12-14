@@ -6,6 +6,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AGoddardISD.h"
 #include "game/AGoddardISDBehaviour.h"
+#include "game/AEnemyBehaviour.h"
 #include "game/AGoddardISDSchedule.h"
 #include "game/AAIPathFinder.h"
 #include "game/AAnimationBreakpointFrame.h"
@@ -27,7 +28,6 @@
 
 // Functions of units that are still the original's code.
 TINT Unk7F0777D0(TINT a_iState) __asm__("fn_7F0777D0");
-void *Unk7F0C13B8(TINT a_iGroup, TINT a_iState) __asm__("Unk7F0C13B8__15AEnemyBehaviouri"); // AEnemyBehaviour::Unk7F0C13B8
 
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
 extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
@@ -340,57 +340,63 @@ void AGoddardISD::Unk7F0E9C18(TINT a_iUnk)
 
 void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
-    TBOOL bNoTargetChecks = (m_oUnk3D4.m_Values[0] & 8) != 0;
-    if (bNoTargetChecks != 0) {
-        TBOOL bValid = this->AEnemy::Unk7F0BDF80(a_iState) != 0;
-        if (bValid != 0) {
+    if (m_oUnk3D4.IsSet(3)) {
+        if (Unk7F0BDF80(a_iState) != 0) {
             Unk7F0BE470();
             return;
         }
     }
-    if (a_iState > 0x1C) {
-        if (a_iState == 0x68 || (a_iState >= 0x8B && a_iState <= 0x8C)) {
-            Unk7F0E9BCC();
-            AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+    switch (a_iState) {
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        if (m_iUnk404 != 0)
             return;
-        }
-    } else if (a_iState < 0x1A) {
-        if ((a_iState >= 4 && a_iState <= 7) && m_iUnk404 == 0) {
-            Unk7F0E9BCC();
-            AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
-            return;
-        }
-    } else if (m_iUnk404 != 0) {
+        // fall through
+    case 0x68:
+    case 0x8B:
+    case 0x8C:
         Unk7F0E9BCC();
-        Unk7F0EA0B8(0);
+        AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
         return;
+    case 0x1A:
+    case 0x1B:
+    case 0x1C:
+        if (m_iUnk404 != 0) {
+            Unk7F0E9BCC();
+            Unk7F0EA0B8(0);
+            return;
+        }
+        break;
     }
     ANTCharEntity *pEntity = this;
-    if (pEntity->m_iUnk2B4 != 0 && Unk7F0777D0(a_iState) != 0) {
-        ((ANTCharEntity *)pEntity->m_pUnk2B8)->Unk7F084650(a_pUnk, a_iState, a_pOut);
+    if (m_iUnk2B4 != 0 && Unk7F0777D0(a_iState) != 0) {
+        reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8)->Unk7F084650(a_pUnk, a_iState, a_pOut);
         return;
     }
-    if (this->AEnemy::Unk7F0BDF80(a_iState) == 0) {
-        AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+    if (Unk7F0BDF80(a_iState) == 0) {
+        pEntity->ANTCharEntity::Unk7F084650(a_pUnk, a_iState, a_pOut);
         return;
     }
     TVector4 vDirection;
+    TVector4 vFacing;
     if (m_iUnk404 == 0) {
-        if (Unk7F0C13B8(m_iUnk180, a_iState) != TNULL)
-            vDirection = m_vTranslation;
+        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pUnk170)->Unk7F0C13B8(a_iState);
+        if (pTarget != TNULL)
+            vDirection = pTarget->m_vTranslation - GetTranslation();
         else
             vDirection = *a_pOut;
+        vFacing = pEntity->Unk7F084050();
+        vFacing.NormaliseXZ();
+        vDirection.NormaliseXZ();
+        TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
+        if ((!(fAngle < -lbl_801984CC) && fAngle <= lbl_801984CC) || Unk7F084674() != 0) {
+            Unk7F0E9BCC();
+            AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+            TUnk80195D48::ms_pSingleton->Unk7F1D9870(pEntity);
+        }
     } else {
-        TUnk80195D48::ms_pSingleton->Unk7F1D9870(pEntity);
-    }
-    TVector4 vFacing;
-    vFacing = pEntity->Unk7F084050();
-    vDirection.NormaliseXZ();
-    vFacing.NormaliseXZ();
-    TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
-    if ((fAngle >= -lbl_801984CC && fAngle <= lbl_801984CC) || Unk7F084674() != 0) {
-        Unk7F0E9BCC();
-        AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
         TUnk80195D48::ms_pSingleton->Unk7F1D9870(pEntity);
     }
 }
