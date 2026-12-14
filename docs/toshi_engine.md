@@ -175,7 +175,15 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
   `TMatrix44 m; TVector4 v; { TRef<AModelInstance> r(...); r->Unk7F05C25C(i, m); } m.GetTranslation(v);`.
   `TVector4 v = m.GetTranslation();` after the block puts the `TRef` first,
   and `v = m.GetTranslation();` keeps the vector's address in a register
-  (AVlad, ADanny).
+  (AVlad, ADanny). The same holds for any row: OpenBarnyard's
+  `m.GetBasisVector4(BASISVECTOR_UP, v)` stores straight to the vector's
+  slot where `v = m.AsBasisVector4(...)` goes through an address register
+  (ANTWorldEntityAnimated 115 -> 9 differing, AWalker 296 -> 51, a sweep
+  with `tools/sweep.py` found four more).
+- A model's bounding sphere is `TModel::GetLOD(0).m_BoundingSphere`, reached
+  from an `AModelInstance` as `m_pUnk04->m_pModelInstance->m_pModel` (the
+  scene object's Toshi model instance). Read through the wrong type (a
+  matrix row of a second base class) the copy adds the base offset twice.
 
 ## Core Toshi types and idioms
 
