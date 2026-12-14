@@ -663,6 +663,14 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `return;` as the last statement of the enclosing `if` body, before the
   function's cleanups, makes that barrier and puts the block where the
   original has it (AProjectileWaterSpray::Unk03).
+- **Reading it backwards:** an error block (`ThrowError(...); return ...;`)
+  that sits at the end of the function, far from its test, was inside a loop
+  in the source and ended it; one that sits right after a loop's back jump
+  was the `else` of an `if` whose `then` continues the loop (`if (!bFloat) {
+  ...; } else { error }`): the jump before it is then unconditional, so it is
+  not moved. A suffix block that ends a loop with `break` moves the same way,
+  next to an identical block elsewhere, where cross-jumping merges them
+  (TFileLexerUTF8::get_next_token: f/u suffixes inside the digit loop).
 - In the same function: a copy loop `for (i < 4) dst[i] = v.AsArray()[i];`
   with `dst` a local `TFLOAT *` shares one index register for both sides;
   the original's separate destination pointer (`stfs 0(r9); addi r9,4`)
@@ -745,6 +753,13 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   The materialised value makes the exit test too complex for the jump pass
   to copy to the top of the loop. Written through `==`, the test stays
   simple and the loop is rotated (`TArray::Iterator`, PProperties::Sort).
+- **A `while (test)` that reads through an inline function is never copied
+  to the top:** the jump pass copies a loop's exit test only if it has no
+  label, no call and at most 20 insns, and an inlined function (even
+  `peek() { return a[i]; }`) leaves its return label in the test until a
+  later pass. Its loop starts with a jump to the test at the bottom. A
+  direct read (`a[i]`) is copied (TFileLexerUTF8::get_next_token's digit
+  loop; the original's still differs there).
 
 ## Findings from TGUIFont::BreakStringEuropean
 

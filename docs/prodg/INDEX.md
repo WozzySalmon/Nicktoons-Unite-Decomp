@@ -376,6 +376,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:637` (L2768-L2773) — **A constant's place in the pool follows where its value is first
 - `loops_branches_sched.md:645` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
 - `loops_branches_sched.md:621` — A loop's `if (c) { ...; break; }` block moved to the end of the function needs a barrier there (`return;`)
+- `loops_branches_sched.md` — Error block at the function end = it ended a loop; inline after the back jump = an `else`; a `while` test read through an inline function is never copied to the top (return label)
 - `loops_branches_sched.md:674` — Reading a loop's induction registers: pointer compare with no entry test = index loop; increment order follows explicit `p++, i++`; sums through two references; a reversed `for` puts its counter `li` after hoisted constants; a constant hoisted only in loop pass 2 means the loop was smaller
 - `loops_branches_sched.md:680` — A local struct declared inside a loop keeps its address in a saved register; declared before it, each call recomputes `addi rN,r1,off`
 - `loops_branches_sched.md:685` — Replace hand-made byte offsets with plain indexing in loops
