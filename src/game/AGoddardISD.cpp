@@ -219,27 +219,43 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
         s_fAttackRatio = g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] / g_pUnk80195B4C->m_pUnk4->m_afUnk0[4];
     }
     TMatrix44 oBoneMatrix;
+    TVector4 vDirection;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
         oModel->Unk7F05C25C(m_iBone408, oBoneMatrix);
     }
-    TVector4 vStart;
-    vStart = oBoneMatrix.GetTranslation();
-    TVector4 vTarget;
-    AModelInstance *pTargetModel = (AModelInstance *)m_oComponents.m_pBehaviour->Unk7F1B9338();
-    if (pTargetModel == TNULL) {
-        TVector4 vDirection;
-        vDirection = Unk7F084050();
-        vDirection = vDirection * 3.0f;
-        vTarget = m_vTranslation + vDirection;
-    } else {
-        vTarget = pTargetModel->m_vUnk60;
+    TVector4 vStart = oBoneMatrix.GetTranslation();
+    switch (m_iUnk418) {
+    case 0: {
+        TVector4 vTarget;
+        AModelInstance *pTargetModel = (AModelInstance *)m_oComponents.m_pBehaviour->Unk7F1B9338();
+        if (pTargetModel == TNULL)
+            vTarget = GetTranslation() + Unk7F084050() * 3.0f;
+        else
+            vTarget = pTargetModel->m_vUnk60;
+        vDirection = vTarget - vStart;
+        vDirection.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] * -0.5f);
+        vDirection.NormaliseXZ();
+        m_oComponents.m_pMotor->Unk25(vDirection);
+        break;
     }
-    TVector4 vDelta;
-    vDelta = vTarget - vStart;
-    vDelta.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[1] * -0.5f);
-    vDelta.NormaliseXZ();
-    m_oComponents.m_pMotor->Unk25(vDelta);
+    case 2:
+        m_vUnk420.RotateY(a_fDeltaTime * s_fAttackRatio);
+        // fall through
+    case 1: {
+        vDirection = m_vUnk420;
+        vDirection.NormaliseXZ();
+        m_oComponents.m_pMotor->Unk25(vDirection);
+        TVector4 vEnd;
+        Unk7F0E9A24(vStart, m_vUnk420, vEnd);
+        m_vUnk4D0 = vEnd;
+        m_oUnk430.Unk7F1DD090(vStart, a_fDeltaTime);
+        break;
+    }
+    case 3:
+        Unk7F0E9BCC();
+        break;
+    }
 }
 
 void AGoddardISD::Unk7F0E966C()
