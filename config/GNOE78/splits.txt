@@ -3450,6 +3450,7 @@ game/TUnk7F1CF054.cpp:
 	.vmtext     start:0x7F1CF054 end:0x7F1D0750
 	.ctors      start:0x7F314F58 end:0x7F314F5C
 	.rodata     start:0x800996B0 end:0x80099968
+	.sbss       start:0x80197494 end:0x80197498
 
 game/TUnk7F1D0750.cpp:
 	.vmtext     start:0x7F1D0750 end:0x7F1D08E0

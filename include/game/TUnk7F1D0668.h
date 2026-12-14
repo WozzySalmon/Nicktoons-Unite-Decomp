@@ -11,6 +11,10 @@ class TUnk7F1D0668 {
 public:
     TUnk7F1D0668() : m_iLast(-1) {}
     void Push(TUnkGUIElement *const *a_ppElement);
+    // Push by reference (the name is made up): through it the slot's
+    // address is the offset plus the base (`add r4, rIndex, rBase`), as in
+    // the upgrade lists' loops (fn_7F1D0050, fn_7F1D035C).
+    void PushRef(TUnkGUIElement *const &a_rpElement) { Push(&a_rpElement); }
     TINT GetCount();
     TUnkGUIElement **At(TINT a_iIndex);
     void Clear();

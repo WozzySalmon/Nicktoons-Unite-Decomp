@@ -308,8 +308,8 @@ static TSTRIPPED TFLOAT TUnk7F1CF054_StrippedOne() { return 1.0f; }
 // code, each with its own table). fWidth's dead 0.0f start value puts 0.0f
 // first in the constants and keeps its address in r16 for the loop's
 // 0.0f. The text's SetAttachment(4, 4) keeps the loop small enough for its
-// 4 to be hoisted in the first loop pass. 1 instruction differs: the Push
-// argument's add has its operands the other way round.
+// 4 to be hoisted in the first loop pass. The text is pushed by reference
+// (PushRef), which puts the slot's offset first in its address add.
 void TUnk7F1D06E4::Unk12()
 {
     static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
@@ -338,7 +338,7 @@ void TUnk7F1D06E4::Unk12()
         m_ppUnk54[i]->SetColour(0x15E28FFF);
         m_ppUnk54[i]->SetAttachment(4, 4);
         m_ppUnk58[i]->AddChildTail(m_ppUnk54[i]);
-        m_oStack.Push((TUnkGUIElement *const *)&m_ppUnk54[i]);
+        m_oStack.PushRef(m_ppUnk54[i]);
         fY += fStep;
         fHeight += fStep;
     }
@@ -348,6 +348,22 @@ void TUnk7F1D06E4::Unk12()
     m_pUnk50->GetDimensions(fMenuWidth, fOldHeight);
     m_pUnk50->SetDimensions(fMenuWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
     TUnk7F1CF054::Unk12();
+}
+
+TINT TUnk7F1D06E4::Unk14(TINT a_iIndex)
+{
+    switch (a_iIndex) {
+    case 0:
+        return 2;
+    case 1:
+        return 5;
+    case 2:
+        return 3;
+    case 3:
+        return 4;
+    default:
+        return 13;
+    }
 }
 
 void TUnk7F1D0704::Unk12()
@@ -378,7 +394,7 @@ void TUnk7F1D0704::Unk12()
         m_ppUnk54[i]->SetColour(0x15E28FFF);
         m_ppUnk54[i]->SetAttachment(4, 4);
         m_ppUnk58[i]->AddChildTail(m_ppUnk54[i]);
-        m_oStack.Push((TUnkGUIElement *const *)&m_ppUnk54[i]);
+        m_oStack.PushRef(m_ppUnk54[i]);
         fY += fStep;
         fHeight += fStep;
     }
@@ -388,22 +404,6 @@ void TUnk7F1D0704::Unk12()
     m_pUnk50->GetDimensions(fMenuWidth, fOldHeight);
     m_pUnk50->SetDimensions(fMenuWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
     TUnk7F1CF054::Unk12();
-}
-
-TINT TUnk7F1D06E4::Unk14(TINT a_iIndex)
-{
-    switch (a_iIndex) {
-    case 0:
-        return 2;
-    case 1:
-        return 5;
-    case 2:
-        return 3;
-    case 3:
-        return 4;
-    default:
-        return 13;
-    }
 }
 
 TINT TUnk7F1D0704::Unk14(TINT a_iIndex)
@@ -438,9 +438,4 @@ TINT TUnk7F1D0668::GetCount()
 TUnkGUIElement **TUnk7F1D0668::At(TINT a_iIndex)
 {
     return &m_apElements[a_iIndex];
-}
-
-TINT TUnk7F1CF054::Unk13()
-{
-    return m_iUnk64;
 }

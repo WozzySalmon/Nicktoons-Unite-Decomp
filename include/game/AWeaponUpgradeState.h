@@ -37,8 +37,10 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1CF6AC");
     virtual void Unk12();
-    virtual TINT Unk13();
-    virtual TINT Unk14(TINT a_iIndex);
+    // In the class: written out after the static initialiser, as the
+    // original has it.
+    virtual TINT Unk13() { return m_iUnk64; }
+    virtual TINT Unk14(TINT a_iIndex) = 0;
 
     TUnk7F21A4EC *m_pUnk50;     // 0x50: the frame
     TUnk7F2AE940 **m_ppUnk54;   // 0x54: the entries' texts
