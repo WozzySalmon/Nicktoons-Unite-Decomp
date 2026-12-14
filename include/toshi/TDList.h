@@ -54,6 +54,17 @@ public:
     TBOOL IsEmpty() const { return m_oRoot.m_pNext == &m_oRoot; }
     void InsertHead(TNode *a_pNode) { a_pNode->InsertAfter(&m_oRoot); }
     void InsertTail(TNode *a_pNode) { a_pNode->InsertBefore(&m_oRoot); }
+    // Unlinks the first node and returns it, or TNULL when the list is
+    // empty (PProperties::Sort; OpenJPOG's returns nothing).
+    TNode *RemoveHead()
+    {
+        if (!IsEmpty()) {
+            TNode *pNode = m_oRoot.m_pNext;
+            pNode->Remove();
+            return pNode;
+        }
+        return TNULL;
+    }
 
     TNode m_oRoot; // 0x0
 };
@@ -94,6 +105,7 @@ public:
     T *Begin() const { return static_cast<T *>(m_oRoot.m_pNext); }
     TNode *End() const { return const_cast<TNode *>(&m_oRoot); }
     T *Tail() const { return static_cast<T *>(m_oRoot.m_pPrev); }
+    T *RemoveHead() { return static_cast<T *>(TGenericDList::RemoveHead()); }
 
     Iterator IteratorBegin() const { return Iterator(static_cast<T *>(m_oRoot.m_pNext)); }
     Iterator IteratorEnd() { return Iterator(static_cast<T *>(&m_oRoot)); }

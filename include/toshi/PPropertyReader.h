@@ -310,6 +310,18 @@ public:
 
     TDList<PProperty> &GetProperties() TSTRIPPED;
 
+    // Links a property at the end of the list. The original sets the old
+    // tail's next pointer before the root's previous pointer, the other way
+    // round from TNode::InsertBefore.
+    void LinkTail(PProperty *a_pProperty)
+    {
+        TGenericDList::TNode *pRoot = &m_llProperties.m_oRoot;
+        a_pProperty->m_pNext = pRoot;
+        a_pProperty->m_pPrev = pRoot->m_pPrev;
+        a_pProperty->m_pPrev->m_pNext = a_pProperty;
+        pRoot->m_pPrev = a_pProperty;
+    }
+
     PProperties *m_pParent;           // 0x8
     TDList<PProperty> m_llProperties; // 0xC
     TINT m_iNumProperties;            // 0x14
@@ -321,6 +333,10 @@ inline TDList<PProperty> &PProperties::GetProperties() { return m_llProperties; 
 // PPropertySortedArray). Its TArray base has the original's four-word layout.
 struct PPropertySortEntry {
     PPropertySortEntry() {}
+    PPropertySortEntry(const PPropertyName &a_rcName, PProperty *a_pProperty)
+        : m_oName(a_rcName), pProperty(a_pProperty)
+    {
+    }
     ~PPropertySortEntry() {}
     PPropertySortEntry &operator=(const PPropertySortEntry &a_rOther)
     {
@@ -334,93 +350,106 @@ struct PPropertySortEntry {
 
 class PPropertySortedArray {
 public:
+    typedef TArray<PPropertySortEntry>::Iterator Iterator;
+
     PPropertySortedArray(TINT a_iGrowSize) : m_oEntries(a_iGrowSize, 0) {}
     ~PPropertySortedArray() {}
 
-    TINT FindInsertIndex(const PPropertyName &a_rcName, TBOOL &a_rbFound) const
+    // Compares an entry's name with a_rcName; an empty sub name sorts first.
+    static TINT Compare(const PPropertyName &a_rcEntryName, const PPropertyName &a_rcName)
+    {
+        TINT iResult = a_rcEntryName.GetName().CompareStrings(a_rcName.GetName());
+        if (iResult == 0) {
+            if (a_rcEntryName.GetSubName().GetString8().Length() == 0)
+                iResult = -1;
+            else if (a_rcName.GetSubName().GetString8().Length() == 0)
+                iResult = 1;
+            else
+                iResult = a_rcEntryName.GetSubName().CompareStrings(a_rcName.GetSubName());
+        }
+        return iResult;
+    }
+
+    // The place to insert a_rcName at: after the entries with the same
+    // name. The original tests the negated comparison (`neg.`) and reads
+    // the entries as pointer sums.
+    Iterator FindInsertIndex(const PPropertyName &a_rcName, TBOOL &a_rbFound)
     {
         TINT iLow = 0;
         TINT iHigh = m_oEntries.Size() - 1;
         a_rbFound = TFALSE;
         while (iLow <= iHigh) {
             TINT iMiddle = (iLow + iHigh) / 2;
-            const PPropertyName &rcEntryName = m_oEntries[iMiddle].m_oName;
-            TINT iResult = rcEntryName.GetName().CompareStrings(a_rcName.GetName());
-            if (iResult == 0) {
-                if (rcEntryName.GetSubName().GetString8().Length() == 0)
-                    iResult = -1;
-                else if (a_rcName.GetSubName().GetString8().Length() == 0)
-                    iResult = 1;
-                else
-                    iResult = rcEntryName.GetSubName().CompareStrings(a_rcName.GetSubName());
-            }
-            if (iResult > 0) {
+            TINT iResult = -Compare((m_oEntries.m_pData + iMiddle)->m_oName, a_rcName);
+            if (iResult < 0) {
                 iHigh = iMiddle - 1;
-            } else if (iResult < 0) {
+            } else if (iResult > 0) {
                 iLow = iMiddle + 1;
             } else {
                 TINT iIndex = iMiddle + 1;
                 while (iIndex <= iHigh) {
-                    const PPropertyName &rcNextName = m_oEntries[iIndex].m_oName;
-                    TINT iNextResult = rcNextName.GetName().CompareStrings(a_rcName.GetName());
-                    if (iNextResult == 0) {
-                        if (rcNextName.GetSubName().GetString8().Length() == 0)
-                            iNextResult = -1;
-                        else if (a_rcName.GetSubName().GetString8().Length() == 0)
-                            iNextResult = 1;
-                        else
-                            iNextResult = rcNextName.GetSubName().CompareStrings(a_rcName.GetSubName());
-                    }
+                    TINT iNextResult = -Compare((m_oEntries.m_pData + iIndex)->m_oName, a_rcName);
                     if (iNextResult != 0)
                         break;
                     iIndex++;
                 }
                 a_rbFound = TTRUE;
-                return iIndex;
+                return m_oEntries.IteratorAt(iIndex);
             }
         }
-        return iLow;
+        return m_oEntries.IteratorAt(iLow);
     }
 
+    // Makes room for a_iCount entries at a_iIndex.
     void InsertEmpty(TINT a_iIndex, TINT a_iCount)
     {
-        if (m_oEntries.Size() + a_iCount <= m_oEntries.m_iNumAllocElements) {
-            for (TINT i = m_oEntries.Size() - 1; i >= a_iIndex; i--)
-                m_oEntries[i + a_iCount] = m_oEntries[i];
+        TINT i;
+        if (m_oEntries.m_iNumElements + a_iCount > m_oEntries.m_iNumAllocElements) {
+            TINT iNumAlloc = m_oEntries.m_iNumAllocElements +
+                             TArray<PPropertySortEntry>::TArrayMax(a_iCount, m_oEntries.m_iGrowSize);
+            PPropertySortEntry *pNewEntries = new PPropertySortEntry[iNumAlloc];
+            TINT iNumOld = m_oEntries.m_iNumElements;
+            if (m_oEntries.m_pData) {
+                if (a_iIndex > 0) {
+                    for (i = 0; i < a_iIndex; i++)
+                        pNewEntries[i] = m_oEntries.m_pData[i];
+                }
+                if (iNumOld - a_iIndex > 0) {
+                    for (i = a_iIndex; i < iNumOld; i++)
+                        pNewEntries[i + a_iCount] = m_oEntries.m_pData[i];
+                }
+                delete[] m_oEntries.m_pData;
+            }
+            m_oEntries.m_iNumAllocElements = iNumAlloc;
+            m_oEntries.m_pData = pNewEntries;
             m_oEntries.m_iNumElements += a_iCount;
-            return;
+        } else {
+            if (a_iIndex < m_oEntries.m_iNumElements) {
+                for (i = m_oEntries.m_iNumElements - 1; i >= a_iIndex; i--)
+                    m_oEntries.m_pData[i + a_iCount] = m_oEntries.m_pData[i];
+            }
+            m_oEntries.m_iNumElements += a_iCount;
         }
+    }
 
-        TINT iNumAlloc = m_oEntries.m_iNumAllocElements +
-                         ((a_iCount < m_oEntries.m_iGrowSize) ? m_oEntries.m_iGrowSize : a_iCount);
-        PPropertySortEntry *pNewEntries = new PPropertySortEntry[iNumAlloc];
-        TINT iNumOld = m_oEntries.Size();
-        if (m_oEntries.m_pData) {
-            for (TINT i = 0; i < a_iIndex; i++)
-                pNewEntries[i] = m_oEntries[i];
-            for (TINT i = a_iIndex; i < iNumOld; i++)
-                pNewEntries[i + a_iCount] = m_oEntries[i];
-            delete[] m_oEntries.m_pData;
-        }
-        m_oEntries.m_iNumAllocElements = iNumAlloc;
-        m_oEntries.m_pData = pNewEntries;
-        m_oEntries.m_iNumElements += a_iCount;
+    void InsertAt(const Iterator &a_rIt, const PPropertySortEntry &a_rcEntry)
+    {
+        InsertEmpty(a_rIt.Index(), 1);
+        m_oEntries[a_rIt.Index()] = a_rcEntry;
     }
 
     void Insert(const PPropertyName &a_rcName, PProperty *a_pProperty)
     {
-        PPropertyName oName(a_rcName);
-        TBOOL bFound;
-        TINT iIndex = FindInsertIndex(oName, bFound);
-        InsertEmpty(iIndex, 1);
-        m_oEntries[iIndex].m_oName = oName;
-        m_oEntries[iIndex].pProperty = a_pProperty;
+        TBOOL bFound = TFALSE;
+        PPropertySortEntry oEntry(a_rcName, a_pProperty);
+        Iterator it = FindInsertIndex(oEntry.m_oName, bFound);
+        InsertAt(it, oEntry);
     }
 
     TINT GetNumEntries() const { return m_oEntries.Size(); }
     PProperty *GetProperty(TINT a_iIndex) const { return m_oEntries[a_iIndex].pProperty; }
-    TArray<PPropertySortEntry>::Iterator Begin() { return m_oEntries.Begin(); }
-    TArray<PPropertySortEntry>::Iterator End() { return m_oEntries.End(); }
+    Iterator Begin() { return m_oEntries.Begin(); }
+    Iterator End() { return m_oEntries.End(); }
 
 private:
     TArray<PPropertySortEntry> m_oEntries;

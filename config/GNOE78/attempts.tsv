@@ -2361,3 +2361,6 @@ PreRender__16ASkinMaterialHAL	game/ASkinShaderHAL	7F049244	claude	2026-12-14	noc
 Render__12AFXShaderHALPv	game/Unk7F04F9F8	7F050A58	claude	2026-12-14	closer	TUnk30 m_af[3][4] index [j][k]: fuzzy 92.4 -> 93.6
 Render__12AFXShaderHALPv	game/Unk7F04F9F8	7F050A58	claude	2026-12-14	matched	function-local static const 1e6 after the first if; const TVector3 & colour reads; const TMatrix44 & model-view
 PreRender__16ASkinMaterialHAL	game/ASkinShaderHAL	7F049244	claude	2026-12-14	matched	TTexture::Unk7F2B4AC8/459C return void (the TBOOL return changed the mr r3 scheduling)
+Sort__11PProperties	toshi/PProperties	7F285CF4	claude	2026-12-14	closer	rewritten from the original (372 -> 2 differ): RemoveHead returning the node, entry local + InsertAt by reference, negated Compare, pointer sums, InsertEmpty(index, count) with one loop counter, LinkTail (prev->next before root->prev), TArray Iterator != as !(==). Left: ++it loads index after array
+OnDetach__12TUnk7F018898	game/TUnk7F018898	7F018AC8	claude	2026-12-14	closer	TArray Iterator operator!= as !(*this == it): fuzzy 89.8 -> 96.1
+DeserialiseStateSlaves__10TGUIWindowPC11PProperties	game/TGUIWindow	7F277F8C	claude	2026-12-14	closer	TArray Iterator operator!= as !(*this == it): fuzzy 89.4 -> 94.5

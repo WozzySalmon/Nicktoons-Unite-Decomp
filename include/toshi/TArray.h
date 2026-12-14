@@ -31,7 +31,10 @@ public:
         }
         T &operator*() const { return m_poArray->m_pData[m_iIndex]; }
 
-        TBOOL operator!=(const Iterator &a_rIt) const { return m_iIndex != a_rIt.m_iIndex; }
+        // Written through ==, as OpenBarnyard has it: a loop on `it != end`
+        // then keeps its test at the bottom without a materialised TBOOL
+        // (PProperties::Sort, TGUIWindow::DeserialiseStateSlaves).
+        TBOOL operator!=(const Iterator &a_rIt) const { return !(*this == a_rIt); }
         TBOOL operator==(const Iterator &a_rIt) const { return m_iIndex == a_rIt.m_iIndex; }
 
         Iterator &operator++()

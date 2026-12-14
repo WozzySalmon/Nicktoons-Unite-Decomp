@@ -161,22 +161,14 @@ void PProperties::AddCommentedProperty(const PPropertyName &a_rcName,
                                        const TPString8 &a_rcComment, TINT a_iLine)
 {
     PProperty *pProperty = new PProperty(a_rcName, a_rcValue);
-    TGenericDList::TNode *pRoot = &m_llProperties.m_oRoot;
-    pProperty->m_pNext = pRoot;
-    pProperty->m_pPrev = pRoot->m_pPrev;
-    pProperty->m_pPrev->m_pNext = pProperty;
-    pRoot->m_pPrev = pProperty;
+    LinkTail(pProperty);
     m_iNumProperties++;
 }
 
 void PProperties::AddProperty(const PPropertyName &a_rcName, const PPropertyValue &a_rcValue)
 {
     PProperty *pProperty = new PProperty(a_rcName, a_rcValue);
-    TGenericDList::TNode *pRoot = &m_llProperties.m_oRoot;
-    pProperty->m_pNext = pRoot;
-    pProperty->m_pPrev = pRoot->m_pPrev;
-    pProperty->m_pPrev->m_pNext = pProperty;
-    pRoot->m_pPrev = pProperty;
+    LinkTail(pProperty);
     m_iNumProperties++;
 }
 
@@ -248,16 +240,13 @@ void PProperties::Sort()
 {
     PPropertySortedArray oSorted(m_iNumProperties);
     while (!m_llProperties.IsEmpty()) {
-        PProperty *pProperty = m_llProperties.Begin();
-        pProperty->Remove();
+        PProperty *pProperty = m_llProperties.RemoveHead();
         oSorted.Insert(pProperty->GetName(), pProperty);
     }
     TArray<PPropertySortEntry>::Iterator it = oSorted.Begin();
     TArray<PPropertySortEntry>::Iterator end = oSorted.End();
-    while (it != end) {
-        m_llProperties.InsertTail(it->pProperty);
-        ++it;
-    }
+    for (; it != end; ++it)
+        LinkTail(it->pProperty);
 }
 
 PProperties *PProperties::Unk7F2862CC(const TPString8 &a_rcName)
