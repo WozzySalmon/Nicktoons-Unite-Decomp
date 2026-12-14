@@ -127,6 +127,16 @@ To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
 - `Unk7F1E8EDC`: `Unk7F1E9014` matches with the flag (two plain `while`
   loops); the unit has the flag but does not link yet (`Unk7F1E90B8` differs
   either way).
+- `ACrocker`: `Unk7F07BFF8` sets `x = 0.0f` and then subtracts, and the
+  original has `fneg` for that `0.0f - t.x` (only `-ffast-math` folds it).
+  Has the flag; no matching function changed.
+- `APropSeesaw`: `Unk7F084834` matches only with the flag, and 3 other
+  functions get closer. Has the flag.
+- A later scan (every `NonMatching` unit, with and without the flag) also
+  found functions that get much closer with it but don't match yet, so their
+  units keep the plain flags until one does: `AJellyFishHarvester`
+  `Unk7F0E4AA8` (183 to 94 differing), `AWalkerShockwave` `Unk7F082B5C`
+  (455 to 375), `AWeaponFoamGloves` `Unk7F18BA0C` (316 to 258).
 
 ## Useful references
 
