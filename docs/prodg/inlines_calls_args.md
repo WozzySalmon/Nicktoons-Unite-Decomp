@@ -784,3 +784,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   goes for setters: AWorldMeshHAL::Render matched with the TRenderPacket
   setters and `if (iClip == 0) SetLightDirection(TVector3(1,0,0)); else
   SetLightDirection(TVector3(0,0,0));` in place of a ternary into a local.
+- **`add rD, rIndex, rBase` (offset first) for an array element's address
+  where ours has `add rD, rBase, rIndex`:** pass the element by reference to
+  an inline instead of calling the method on it directly.
+  `(p + i)->Compare(v)` and `p[i].Compare(v)` both give base first;
+  `static TINT Compare(const T &a, const T &b) { return a.Compare(b); }`
+  called as `Compare(*(p + i), v)` gives the offset first, in the binary
+  search and in the strength-reduced scan loop alike
+  (TFileLexerUTF8::Define). A member access through the element
+  (`(p + i)->m_oName`) also gave offset first (PPropertySortedArray).
