@@ -858,34 +858,36 @@ void AJellyFishHarvester::Unk7F084690()
 void AJellyFishHarvester::Unk7F0BCCC0(TINT a_iUnk)
 {
     AEnemyBoss::Unk7F0BCCC0(a_iUnk);
-    AJellyFishHarvesterSchedule *pSchedule = FindComponent<AJellyFishHarvesterSchedule>();
-    if (pSchedule)
-        pSchedule->Unk7F1C1548(1);
+    FindComponent<AJellyFishHarvesterSchedule>()->Unk7F1C1548(1);
     m_pBottom->Unk7F08461C(a_iUnk);
     m_pModel550->Unk7F05C010(a_iUnk);
     m_pModel554->Unk7F05C010(a_iUnk);
     m_vec460 = Unk7F084050();
-    m_pModel550->Unk7F05BF78(m_vec460);
-    m_pModel554->Unk7F05BF78(m_vec460);
+    m_pModel550->Unk7F05BF78(Unk7F084050());
+    m_pModel554->Unk7F05BF78(Unk7F084050());
+    // Each branch works on the ANTCharEntity base through its own pointer
+    // (the original keeps a second copy of this + 0x10 for the first one).
     if (a_iUnk == 1) {
         Unk7F0E33C0(1);
-        TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-        oAnim = m_pAnimD0->GetModelRef();
-        m_iUnk190 = 5;
-        m_vec460 = Unk7F084050();
+        SetModelUnk20(m_pBottom->m_pAnimD0->GetModelRef(), 1.0f);
+        ANTCharEntity *pChar = this;
+        m_pUnk20->m_iUnk38 = 5;
+        pChar->m_iUnk24 = 0x40;
         if (m_iUnk410 != 0)
             Unk7F0E652C(0);
         m_fUnk430 = 1.0f;
         m_fUnk444 = 10.0f;
         m_fUnk440 = 11.0f;
-        m_vec460 = Unk7F084050();
-        return;
+        m_vec460 = pChar->Unk7F084050();
+    } else {
+        Unk7F0E33C0(0);
+        ANTCharEntity *pChar = this;
+        m_pUnk20->m_iUnk38 = 0x40;
+        pChar->m_iUnk24 = 0x40;
+        Unk7F0E5F94();
+        if (m_iUnk410 != 4)
+            Unk7F0E652C(4);
     }
-    Unk7F0E33C0(0);
-    m_iUnk190 = 0x40;
-    Unk7F0E5F94();
-    if (m_iUnk410 != 4)
-        Unk7F0E652C(4);
 }
 
 TBOOL AJellyFishHarvester::Unk7F0C0800()
