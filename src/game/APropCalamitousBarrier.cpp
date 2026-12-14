@@ -16,7 +16,7 @@
 #include "game/APropCalamitousBarrier.h"
 #include "game/ACameraCollisionEdge.h"
 
-extern TFLOAT Unk7F312518(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F312518");
+extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
@@ -114,13 +114,13 @@ void APropCalamitousBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
     switch (m_iUnk170) {
     case 1: {
         m_fUnk174 += a_fDeltaTime;
-        if (m_fUnk174 >= 2.0f) {
+        if (!(m_fUnk174 <= 2.0f)) {
             for (TINT i = 0; i < 3; i++) {
                 if (m_aModels19C[i])
                     m_aModels19C[i]->Unk7F05C010(0);
             }
             m_iUnk170 = 2;
-            Unk7F084614();
+            Unk7F08461C(0);
             Unk7F0823C4(TFALSE);
             return;
         } else {
@@ -137,24 +137,24 @@ void APropCalamitousBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (m_ucUnkB8 & 0x10) {
         m_fUnk17C += a_fDeltaTime;
-        TFLOAT fAlpha = (Unk7F312518(0x10, m_fUnk17C * lbl_801984D0 * m_fUnk178) + 1.0f) * 0.5f *
-                            (m_fUnk184 - m_fUnk180) + m_fUnk180;
+        TFLOAT fAlpha = Unk7F312518(m_fUnk17C * lbl_801984D0 * m_fUnk178) + 1.0f;
+        fAlpha *= 0.5f;
+        fAlpha = fAlpha * (m_fUnk184 - m_fUnk180) + m_fUnk180;
         if (!(fAlpha <= fMaxAlpha))
             fAlpha = fMaxAlpha;
 
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05C808();
-        oModel->Unk7F05C5A0(fAlpha);
-        if (oModel->Unk7F05C5C4() == 1) {
+        m_pAnimD0->GetModelRef()->Unk7F05C808();
+        m_pAnimD0->GetModelRef()->Unk7F05C5A0(fAlpha);
+        if (m_pAnimD0->GetModelRef()->Unk7F05C5C4() == 1) {
             m_oUnk188.Unk7F1F6ED4(a_fDeltaTime);
-            oModel->Unk7F05CFAC(m_oUnk188.m_fUnk0, 0, m_oUnk188.GetUnk4(), 0);
+            m_pAnimD0->GetModelRef()->Unk7F05CFAC(m_oUnk188.m_fUnk0, 0, m_oUnk188.GetUnk4(), 0);
         }
         for (TINT i = 0; i < 3; i++) {
             if (m_aModels19C[i]) {
                 m_aModels19C[i]->Unk7F05C5A0(fAlpha);
                 if (m_aModels19C[i]->Unk7F05C5C4() == 1) {
                     m_aUnk1A8[i].Unk7F1F6ED4(a_fDeltaTime);
-                    m_aModels19C[i]->Unk7F05CFAC(m_aUnk1A8[i].m_fUnk0, 0, m_aUnk1A8[i].m_fUnk4, 0);
+                    m_aModels19C[i]->Unk7F05CFAC(m_aUnk1A8[i].m_fUnk0, 0, m_aUnk1A8[i].GetUnk4(), 0);
                 }
             }
         }
