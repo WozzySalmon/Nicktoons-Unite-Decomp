@@ -835,3 +835,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   getter that returns a member of an embedded object (`m_oUnkD0.GetModel()`)
   keeps the base pointer in a register across the calls
   (APropCalamitousBarrier, APropWater `Unk7F082B5C`).
+- **A packed colour constant (`lis`/`ori`) placed one instruction off in a
+  loop preheader:** the source may have built it with an inline helper
+  that folds to the constant. Its return value goes through an extra
+  pseudo, which moves the `ori` (permuter hint: the constant assigned
+  through an extra `int` variable). Check whether the bytes are
+  `(int)(f * 255)` of round floats: 0x7F7FE57F is
+  `Unk7F211480Colour(0.5f, 0.5f, 0.9f, 0.5f)` (Unk7F2220F8 `fn_7F22338C`).
