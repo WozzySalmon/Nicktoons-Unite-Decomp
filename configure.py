@@ -949,7 +949,7 @@ config.libs = [
             Object(NonMatching, "game/AEntityHash.cpp"),
             Object(NonMatching, "game/AProjectileWaterCannon.cpp"),
             Object(Matching, "game/AWeaponStarFlinger.cpp"),
-            Object(NonMatching, "game/AProjectileFreezeRay.cpp"),
+            Object(Matching, "game/AProjectileFreezeRay.cpp"),
             Object(NonMatching, "game/TUnk80195698.cpp"),
             Object(Matching, "game/TUnk801956A0.cpp"),
             Object(Matching, "game/TUnk7F028174.cpp"),

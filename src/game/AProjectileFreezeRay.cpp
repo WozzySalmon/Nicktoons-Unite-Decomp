@@ -183,6 +183,10 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
     return 0;
 }
 
+// The original's .rodata has one more -1.0f after Unk7F182A04's constants:
+// the constant of a function the linker removed.
+static TSTRIPPED TFLOAT AProjectileFreezeRay_StrippedNegOne() { return -1.0f; }
+
 inline TBOOL TUnk7F182EBC::Unk5(TUnk7F068444 *a_pHit)
 {
     if ((TUINT)(a_pHit->m_iUnk3C - 1) <= 1U) {
