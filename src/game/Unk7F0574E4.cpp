@@ -119,7 +119,7 @@ void TUnk7F055728::Unk7F057650()
     TVector4 vColour((TFLOAT)(TINT)lbl_80195864->m_aucDest0[0] * (1.0f / 255.0f),
                      (TFLOAT)(TINT)lbl_80195864->m_aucDest0[1] * (1.0f / 255.0f),
                      (TFLOAT)(TINT)lbl_80195864->m_aucDest0[2] * (1.0f / 255.0f), 0.0f);
-    mColour.AsBasisVector4(BASISVECTOR_RIGHT) = vColour;
+    mColour.SetBasisVector4(BASISVECTOR_RIGHT, vColour);
     pRenderer->SetLightColourMatrix(mColour);
 }
 

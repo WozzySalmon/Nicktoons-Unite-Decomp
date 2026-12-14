@@ -2524,3 +2524,8 @@ fn_7F1B222C	game/AAINetworkCreationState	7F1B222C	claude	2026-12-14	matched	SetT
 fn_7F1B4050	game/AAINetworkCreationState	7F1B4050	claude	2026-12-14	closer	DotProduct3(vLink, vToPointer) re-forms &vToPointer in the loop as the original. Left: the original strength-reduces the link index (i*4 with a copy) and hoists &vLink, and copies &pNode->m_vPosition for the loop; Substract/-=/assign forms worse
 Unk7F189BE0__22AProjectileWaterCannonRC8TVector4	game/AProjectileWaterCannon	7F189BE0	claude	2026-12-14	closer	SetTranslation(vHit) (sweep): 239 -> 238 differ
 fn_7F1E3FBC	game/Unk7F1E3E68	7F1E3FBC	claude	2026-12-14	closer	SetTranslation for the first model, SetBasisVector4 for the swapped rows: 531 -> 525 (526), 228 -> 178 differ; SetTranslation on the second store and GetBasisVector4 worse. Left: stack slot order
+Unk7F0FC574__12AMiniFleabot	game/AMiniFleabot	7F0FC574	claude	2026-12-14	closer	sweep: matrix row stores with SetBasisVector4 (OpenToshi's) instead of AsBasisVector4() =
+Unk7F189BE0__22AProjectileWaterCannonRC8TVector4	game/AProjectileWaterCannon	7F189BE0	claude	2026-12-14	closer	sweep: matrix row stores with SetBasisVector4 (OpenToshi's) instead of AsBasisVector4() =
+Unk7F12E6C4__18APropGeneratorMain	game/APropGeneratorMain	7F12E6C4	claude	2026-12-14	closer	sweep: matrix row stores with SetBasisVector4 (OpenToshi's) instead of AsBasisVector4() =
+Unk7F054764__12TUnk7F053798P12TUnk7F054400	game/Unk7F054400	7F054764	claude	2026-12-14	closer	sweep: matrix row stores with SetBasisVector4 (OpenToshi's) instead of AsBasisVector4() =
+fn_7F1E7F18	game/Unk7F1E7DC8	7F1E7F18	claude	2026-12-14	closer	sweep: matrix row stores with SetBasisVector4 (OpenToshi's) instead of AsBasisVector4() =

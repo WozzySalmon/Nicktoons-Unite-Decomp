@@ -561,7 +561,7 @@ void AMiniFleabot::Unk7F0FD15C()
                 TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
                 vForward.Negate3(vForward);
                 oMatrix.SetBasisVector4(BASISVECTOR_UP, vForward);
-                oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = vUp;
+                oMatrix.SetBasisVector4(BASISVECTOR_FORWARD, vUp);
                 m_oModelRefs[0]->Unk7F05BBDC(oMatrix);
             } else {
                 m_oModelRefs[0]->Unk7F05C010(0);

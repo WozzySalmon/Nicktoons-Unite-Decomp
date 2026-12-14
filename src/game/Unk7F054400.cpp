@@ -171,7 +171,7 @@ void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
             TVector4 vDirection = a_pData->m_pModel->m_vUnk70;
             vDirection.w = 0.0f;
             vDirection.Normalise();
-            mDirection.AsBasisVector4(BASISVECTOR_RIGHT) = vDirection;
+            mDirection.SetBasisVector4(BASISVECTOR_RIGHT, vDirection);
             pRenderer->SetLightDirectionMatrix(mDirection);
         } else {
             TUnk7F055728::Unk7F057650();

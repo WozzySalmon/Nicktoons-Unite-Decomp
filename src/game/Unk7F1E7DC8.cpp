@@ -73,8 +73,8 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
                 TVector4 vNeg = mtx.AsBasisVector4(BASISVECTOR_FORWARD);
                 vNeg.Negate3();
                 TVector4 vOld = mtx.AsBasisVector4(BASISVECTOR_UP);
-                mtx.AsBasisVector4(BASISVECTOR_UP) = vNeg;
-                mtx.AsBasisVector4(BASISVECTOR_FORWARD) = vOld;
+                mtx.SetBasisVector4(BASISVECTOR_UP, vNeg);
+                mtx.SetBasisVector4(BASISVECTOR_FORWARD, vOld);
                 m_aoRefs[0]->Unk7F05BBDC(mtx);
                 m_aoRefs[1]->Unk7F05BBDC(mtx);
             } else {

@@ -578,7 +578,7 @@ void APropGeneratorMain::Unk7F12E6C4()
     TVector4 vRow = mFrame.AsBasisVector4(BASISVECTOR_UP);
     vRow.Negate3();
     mFrame.AsBasisVector4(BASISVECTOR_UP) = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
-    mFrame.AsBasisVector4(BASISVECTOR_FORWARD) = vRow;
+    mFrame.SetBasisVector4(BASISVECTOR_FORWARD, vRow);
     mFrame.GetTranslation() = m_vTranslation;
     if (m_pModel1B0) {
         m_pModel1B0->Unk7F05BBDC(mFrame);
