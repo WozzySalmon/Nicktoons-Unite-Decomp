@@ -59,40 +59,35 @@ void APropPrism::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F06A0D4(strType, "PrismType");
 
     TString8 strBase(strType.GetString8().m_pBuffer, 0);
-    TString8 strPrism = strBase.MakeLower() + "prism";
-    strBase = strPrism;
-    TString8 strBeam = "tt_" + strBase;
-    strPrism = strBeam + "beam";
-    TString8 strOn = "tt_" + strBase;
-    strBeam = strOn + "on";
+    strBase = strBase.MakeLower() + "prism";
+    TString8 strBeamName = "tt_" + strBase + "beam";
+    TString8 strOnName = "tt_" + strBase + "on";
 
-    for (TUINT i = 0; i < 11; i++) {
+    for (TINT i = 0; i < 11; i++) {
         if (m_arefUnk110[i] == TNULL) {
-            m_arefUnk110[i] = lbl_801958A0->Unk7F05F25C(strPrism);
-            AModelInstance *pModel = m_arefUnk110[i];
-            pModel->Unk7F05C010(0);
-            pModel->Unk7F05C808();
-            pModel->Unk7F05BBDC(TMatrix44::IDENTITY);
-            pModel->Unk7F05CEC8(0, 0);
-            pModel->m_uiUnk14 |= 0x10;
+            m_arefUnk110[i] = lbl_801958A0->Unk7F05F25C(strBeamName);
+            m_arefUnk110[i]->Unk7F05C010(0);
+            m_arefUnk110[i]->Unk7F05C808();
+            m_arefUnk110[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+            m_arefUnk110[i]->Unk7F05CEC8(0, 0);
+            m_arefUnk110[i]->m_uiUnk14 |= 0x10;
             TVector4 oGlow(1.0f, 0.938719213f, 1.0f, 1.0f);
-            pModel->m_vUnk20 = oGlow;
+            m_arefUnk110[i]->m_vUnk20 = oGlow;
         }
     }
     for (TINT i = 0; i < 5; i++) {
         if (m_arefUnk110[i])
             m_arefUnk110[i]->Unk7F05D584(TVector4::VEC_NEGY);
     }
-    TVector4 oBeam(0.0f, 0.0f, 0.0f, 9.65566635f);
-    for (TINT i = 0; i < 6; i++) {
-        AModelInstance *pModel = m_arefUnk110[i + 5];
-        if (pModel) {
-            pModel->Unk7F05D2F0(oBeam);
-            pModel->Unk7F05D584(TVector4::VEC_POSZ);
+    for (TINT i = 5; i < 11; i++) {
+        if (m_arefUnk110[i]) {
+            TVector4 oBeam(0.0f, 0.0f, 0.0f, 9.65566635f);
+            m_arefUnk110[i]->Unk7F05D2F0(oBeam);
+            m_arefUnk110[i]->Unk7F05D584(TVector4::VEC_POSZ);
         }
     }
     if (m_refUnk13C == TNULL) {
-        m_refUnk13C = lbl_801958A0->Unk7F05F25C(strBeam);
+        m_refUnk13C = lbl_801958A0->Unk7F05F25C(strOnName);
         m_refUnk13C->Unk7F05C010(1);
         m_refUnk13C->Unk7F05BBDC(TMatrix44::IDENTITY);
         m_refUnk13C->Unk7F05CEC8(0, 0);
