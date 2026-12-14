@@ -4,11 +4,12 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L8966-L9035 -->
 - `game/AProjectileFreezeRay.cpp` (was `game/Unk7F1820F8.cpp`) has its real
-  source but stays NonMatching: `Unk03`, `Unk7F182A04` and the callback's
-  `Unk04` still differ. The constructor, destructor, `Unk05`, `Unk06`,
-  `Unk07`, `Unk7F182934`, the class registration and the static initialiser
-  are VERIFIED, as is `fn_7F182EBC` (13 instructions); the two
-  `_GLOBAL_.I/.D` stubs are UNVERIFIED as usual before a Matching link.
+  source and every function VERIFIES, but it doesn't link yet: the
+  original's `.rodata` has one more word, an unreferenced -1.0f at
+  0x8008BA54 after `Unk7F182A04`'s constants (-1.0f, 0.0f) and before the
+  vtables. Nothing found so far puts it there (two comparison forms tried); APlayerInputComponent has the same unreferenced -1.0f.
+  The vtables come out in the original's order (TUnk7F182EBC first) since
+  its class is defined after AProjectileFreezeRay's.
   The 0x480-byte, 16-aligned projectile derives from `AProjectile` (the
   `T2GenericDList::Node` at 0 puts its vtable pointer at +8). It overrides
   `Unk03` (trace the segment travelled and release on a hit), `Unk05`

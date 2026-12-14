@@ -26,21 +26,6 @@ public:
 class APropTrigger;
 class AProjectileFreezeRay;
 
-// The collision-query callback. Slots 1-4, 6 and 7 come from main's
-// TUnk7F1808E0Base; slot 5 and the destructor (slot 8) are this unit's. All
-// its virtual functions are inline: the trace helper inlines the
-// destructor, and ProDG writes the vtable and both functions as local
-// copies after the static initialiser, as in the original. The data
-// follows the inherited vtable pointer at +4, so ProDG keeps that pointer
-// at 0.
-class TUnk7F182EBC : public TUnk7F1808E0Base {
-public:
-    inline virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
-    virtual ~TUnk7F182EBC() {}
-
-    AProjectileFreezeRay *m_pOwner; // 0x4: the projectile that owns the query
-};
-
 #include "game/APropTrigger.h"
 #include "toshi/TMemory.h"
 
@@ -75,6 +60,24 @@ public:
     TINT m_iUnk474;                // 0x474: hit flag
     TINT m_iUnk478;                // 0x478: set by the query callback when it hits an entity that slot 0x1C0 accepts
     TUINT8 m_aUnk47C[4];           // 0x47C..0x47F, alignment padding
+};
+
+
+// The collision-query callback (defined after AProjectileFreezeRay: ProDG
+// writes the vtables in the reverse order of class definition, and the
+// original has this one first). Slots 1-4, 6 and 7 come from main's
+// TUnk7F1808E0Base; slot 5 and the destructor (slot 8) are this unit's. All
+// its virtual functions are inline: the trace helper inlines the
+// destructor, and ProDG writes the vtable and both functions as local
+// copies after the static initialiser, as in the original. The data
+// follows the inherited vtable pointer at +4, so ProDG keeps that pointer
+// at 0.
+class TUnk7F182EBC : public TUnk7F1808E0Base {
+public:
+    inline virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    virtual ~TUnk7F182EBC() {}
+
+    AProjectileFreezeRay *m_pOwner; // 0x4: the projectile that owns the query
 };
 
 

@@ -170,8 +170,9 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
         oQuery.m_pOwner = this;
         if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rUnk10, TVector4::VEC_POSY, fDistance,
                         &oHits, m_pUnk40->m_pUnk20, &oQuery, 1, -0xB1, 0x27) != 0) {
-            TUnk7F063540HitsIterator oCur = oHits.Begin();
-            if (oCur != oHits.End()) {
+            TUnk7F063540Hits *pHits = &oHits;
+            TUnk7F063540HitsIterator oCur = pHits->Begin();
+            if (oCur != pHits->End()) {
                 a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
                 a_rNormal = Unk7F067D3C(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
                 if (!(lbl_8019847C > a_rNormal.Unk7F299154(TVector4::VEC_NEGY)))
