@@ -303,3 +303,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   the units' `.rodata` lined up and their static initialisers became
   counted. A stray `41e00000 00000000` in `tools/poolmap.py` output points
   here.
+
+## A static float set from an int
+
+- **A function-local `static TFLOAT` guarded by a flag byte and converted
+  from an int at run time (the `0x43300000` conversion sequence inside a
+  guard):** the source initialised it from a non-const int local:
+  `TINT iArc = 30; static TFLOAT cfArc = iArc;`. With a constant
+  initialiser the float is static data with no guard (AAISteer
+  `AddMoveConstraints`).

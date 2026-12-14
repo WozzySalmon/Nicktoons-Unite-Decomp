@@ -250,3 +250,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   external by `-fno-implicit-inline-templates`) gives both. The units
   already count all their other matching functions, so only the three static
   initialisers are at stake.
+
+## Small virtuals after the static initialiser
+
+- **The unit's last functions are small virtual overrides placed after
+  `__static_initialization_and_destruction_0`:** they were `inline`
+  definitions. ProDG emits an inline that a vtable needs after the unit's
+  static initialiser, in the order they are defined. Define them `inline`
+  at the end of the `.cpp` (out-of-class definitions work) instead of as
+  ordinary member functions (APropWater: five getters at the end).

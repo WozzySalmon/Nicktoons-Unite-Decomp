@@ -820,3 +820,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   tie-break (`rank_for_schedule`: more dependants first) puts r4 first.
   `TVector2 oStick = F(pEvent, i);` gave the original's order
   (APlayerInputComponent `Unk7F0BBCA8`, now `__FPQ215...InputEventi`).
+
+## Temporaries and getters in call expressions
+
+- **The object pointer is loaded before a temporary argument is built in
+  the original, but after it here:** build the temporary inside the call
+  (`m_pUnk18->GetModelRef()->F(TString8("x", 0))`,
+  `obj->F(TVector4(0, 0, 0, a))`) instead of in a named local declared
+  first. A named local is built at its declaration, so everything for it
+  comes before the object load (APropWater, AWeaponFreezeRay constructor).
+- **The original reloads a model pointer before each call:** call the
+  getter again for each call (`m_pAnimD0->GetModelRef()->A();
+  m_pAnimD0->GetModelRef()->B();`) instead of keeping a `TRef` local. A
+  getter that returns a member of an embedded object (`m_oUnkD0.GetModel()`)
+  keeps the base pointer in a register across the calls
+  (APropCalamitousBarrier, APropWater `Unk7F082B5C`).

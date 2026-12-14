@@ -791,3 +791,12 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   longer lifetime, the hoist, and the original's frame size
   (TUnk7F1D7E78's constructor in TUnk7F00E674::Unk01 and
   AGoddardSlotSelect::OnInsertion).
+
+## Two induction registers for a numbered-name loop
+
+- **The original keeps two counters in a loop that builds names like
+  `"tt_part%d"` from 2 up (one compared, one passed to `Format`):** write
+  the loop from 0 and pass `i + 2`: `for (TINT i = 0; i < 3; i++)
+  str.Format("...%d", i + 2);`. Strength reduction then makes the second
+  register. A loop written `for (i = 2; i < 5; i++)` has one counter and
+  different compares (APropCalamitousBarrier, APropWater `Unk7F0828CC`).

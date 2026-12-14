@@ -665,3 +665,12 @@ look at what is missing, extra, or in another order:
   use. Declare it where the original's `lis` first appears. A literal, a
   float local (which goes to f31) and a file-scope static all differ
   (`AFXShaderHAL::Render`).
+
+## A file-static string table
+
+- **A unit's `.data` holds an array of string pointers (`ngcld` exits 99
+  with the strings undefined when the unit links):** write it as a
+  file-static array in the unit (`static const TCHAR *s_asz[] = {"A", ...};`)
+  instead of an `extern` label, and give the unit that `.data` range in
+  `splits.txt`. The strings then land in the unit's `.rodata` and the
+  pointers in its `.data` (APropWater's water-level names).
