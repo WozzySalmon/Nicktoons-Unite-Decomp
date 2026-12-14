@@ -877,7 +877,7 @@ void AAINetworkCreationState::UpdateHover()
             AAINode *pOther = (pNode == pCur->m_pNodeA) ? pCur->m_pNodeB : pCur->m_pNodeA;
             TVector4 vLink = pOther->m_vPosition - pNode->m_vPosition;
             vLink.Normalise();
-            if (!(vLink.Unk7F299154(vToPointer) <= s_fLinkPickCos)) {
+            if (vLink.Unk7F299154(vToPointer) >= s_fLinkPickCos) {
                 pLink = pNode->m_oLinks.At(i);
                 break;
             }

@@ -17,13 +17,17 @@ TINT fn_7F28FD88(TFLOAT a_fValue) __asm__("fn_7F28FD88");
 template <class T>
 static inline const T &AnimMax(const T &a_rA, const T &a_rB)
 {
-    return (a_rA >= a_rB) ? a_rA : a_rB;
+    if (!(a_rA >= a_rB))
+        return a_rB;
+    return a_rA;
 }
 
 template <class T>
 static inline const T &AnimMin(const T &a_rA, const T &a_rB)
 {
-    return (a_rA <= a_rB) ? a_rA : a_rB;
+    if (!(a_rA <= a_rB))
+        return a_rB;
+    return a_rA;
 }
 
 // The forward matrices of the bones while a skeleton's state is updated

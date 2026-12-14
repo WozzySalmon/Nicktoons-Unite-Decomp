@@ -105,7 +105,7 @@ void TUnk7F08861C::Unk7F0887D8()
         TINT iRating = Unk10(*pEntity);
         if (iRating == 0)
             continue;
-        if (!(fDistance < fRadius))
+        if (fDistance >= fRadius)
             continue;
         iFound++;
         if (Unk6() != 0) {
@@ -125,14 +125,14 @@ void TUnk7F08861C::Unk7F0887D8()
             --itLast;
             TUnk7F08861CEntry oLast = itLast.Value();
             m_oTargets.PopBack();
-            if (oLast.m_fDistance >= oNew.m_fDistance) {
+            if (!(oLast.m_fDistance >= oNew.m_fDistance)) {
+                m_oTargets.PushBack(oLast);
+            } else {
                 TUnk7F0882E4 *pMarker = oLast.m_pEntity->Unk7F08394C(Unk3());
                 if (iRating == 1)
                     pMarker->SetUnk10(0.5f);
                 pEntity->Unk7F083804(pMarker);
                 Unk7F0891AC(oNew);
-            } else {
-                m_oTargets.PushBack(oLast);
             }
         } else {
             TUnk7F0882E4 *pMarker = Unk7F0890E0();

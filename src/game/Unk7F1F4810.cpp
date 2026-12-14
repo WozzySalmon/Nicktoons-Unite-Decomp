@@ -94,7 +94,7 @@ void TUnk7F1F4810::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
                 pParticle->m_vUnk10 = vBase + vOffset;
             }
         }
-    } while (!(fInterval > m_fUnk60));
+    } while (fInterval <= m_fUnk60);
 }
 
 void TUnk7F1F4810::Unk7F1ED944(const TVector4 &a_rcPosition)

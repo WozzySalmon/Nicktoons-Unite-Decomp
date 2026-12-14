@@ -286,7 +286,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
     TINT iUnk;
     for (TINT i = 0; i <= 3; i++) {
         TFLOAT fLength = a_rvMove.Magnitude();
-        if (!(fLength > 0.0f))
+        if (fLength <= 0.0f)
             return TFALSE;
         vDir = a_rvMove;
         fDist = fLength;

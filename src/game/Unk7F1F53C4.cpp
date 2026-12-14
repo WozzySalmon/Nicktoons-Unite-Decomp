@@ -132,11 +132,11 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
                     m_pSplashEmitter->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
                     m_pSplashEmitter = TNULL;
                 }
-            } while (!(m_fSpawnTime < 0.166f));
+            } while (m_fSpawnTime >= 0.166f);
         }
     }
 
-    if (m_fTime < 1.0f) {
+    if (!(m_fTime >= 1.0f)) {
         TVector4 vSphere = m_vPosition;
         vSphere.w = m_fTime * m_fRadius;
         TFLOAT fDistance = 0.0f;

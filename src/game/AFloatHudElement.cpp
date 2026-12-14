@@ -161,7 +161,7 @@ void AFloatHudElement::Unk7F01BE10()
         it++;
         pEntry->m_vPosition.y += fDeltaTime * pEntry->m_fUnk34;
         pEntry->m_fUnk30 -= fDeltaTime;
-        if (pEntry->m_fUnk30 <= 0.0f) {
+        if (!(pEntry->m_fUnk30 > 0.0f)) {
             m_oShown.Remove(pEntry);
             m_oFree.InsertHead(pEntry);
             continue;
@@ -172,7 +172,7 @@ void AFloatHudElement::Unk7F01BE10()
         vOffset.y -= vCameraPos.y;
         vOffset.z -= vCameraPos.z;
         TFLOAT fDistanceSq = vOffset.MagnitudeSq();
-        if (!(fDistanceSq <= fMaxDistanceSq))
+        if (fDistanceSq > fMaxDistanceSq)
             continue;
         if (TVector3::DotProduct(vCameraDir, vOffset) <= 0.0f)
             continue;

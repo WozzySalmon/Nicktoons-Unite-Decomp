@@ -164,7 +164,7 @@ void AAINetwork::GetClosestNodes(const TVector4 &a_rvPosition, ClosestNodes &a_r
         oRef.pNode = pNodes[i].pNode;
         oRef.fDistSq = pNodes[i].fDistSq;
 
-        if (!(oRef.fDistSq <= fRangeSq))
+        if (oRef.fDistSq > fRangeSq)
             continue;
 
         if (a_rNodes.Size() == a_iMaxNodes) {
