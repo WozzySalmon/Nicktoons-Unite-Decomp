@@ -135,6 +135,10 @@ To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
 - `AJellyFishHarvester`: `Unk7F0E4AA8` has the plain `while` loop shape
   (top `cror un,eq,lt` + `bso`, bottom `bgt`) and gets much closer with the
   flag (183 to 94 differing). Has the flag; no matching function changed.
+- `AProjectileGhostFist`: `Unk03`'s `while (m_fUnkA0 < m_fUnkE0 &&
+  m_fUnkA0 < fEnd)` has the shape (top two `cror un,eq,gt` + `bso`, bottom
+  `bso` then `blt`), which the plain build can't give from any form of the
+  compare. Has the flag; no matching function changed.
 - A later scan (every `NonMatching` unit, with and without the flag) also
   found functions that get much closer with it but don't match yet, so their
   units keep the plain flags until one does: `AWeaponFoamGloves`
