@@ -682,3 +682,4 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `newlib_gui_misc.md:61` (L1569-L1578) — A clamped int stored as a byte: go through a `TUINT8` local.
 - `regs_loads_stores.md:778` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose
 - `rodata_linker.md:642` — Function-local `static const` float: its word comes before later literals, its `lis` is held early
+- `inlines_calls_args.md:769` — `mr r3` scheduled after the `li` arguments: the callee is declared non-void but is `void`

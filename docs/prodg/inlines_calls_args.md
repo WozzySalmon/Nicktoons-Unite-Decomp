@@ -765,3 +765,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   class; it changes every instance of that template at once (it did not
   fit TGUIWidgetInfo's destructor, which inlines `TArray<TPString8>`'s
   destructor but calls `TArray<TGUIStateVarInfo>`'s).
+
+- **`mr r3, rX` after the `li r4`/`li r5` arguments where the original has
+  it first:** check the callee's return type. A call declared to return a
+  value (`TBOOL`) when the real function returns `void` changes the
+  scheduling of the argument moves, even when the value is never used. The
+  `TTexture` stubs aliased to `TUnk7F2B45F4`'s methods returned `TBOOL`, and
+  both skin and effects material `PreRender`s were off by this until they
+  returned `void`.
