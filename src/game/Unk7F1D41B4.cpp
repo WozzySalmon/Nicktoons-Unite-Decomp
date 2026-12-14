@@ -58,54 +58,64 @@ struct TUnk7F1D41B4Slot {
 
 TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pState)
 {
-    m_iUnk7C = 0;
     m_iUnk78 = 13;
+    m_iUnk7C = 0;
 
     TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
+    // The margin comes from the screen height before scaling (0.05f is the
+    // first constant in the original's pool).
+    TFLOAT fMargin = fHeight * 0.05f;
     fWidth *= 0.45f;
     fHeight *= 0.4f;
-    TFLOAT fMargin = fHeight * 0.05f;
     TUnk7F1D41B4Slot aSlots[4] = {
-        { -fWidth * 0.5f, -fHeight * 0.5f - fMargin, 0xF4EBAFF, 0x408080FF },
-        { fWidth * 0.5f, -fHeight * 0.5f - fMargin, 0xF4EBAFF, 0xE8E863FF },
-        { fWidth * 0.5f, fHeight * 0.5f - fMargin, 0xF4EBAFF, 0xE169B0FF },
-        { -fWidth * 0.5f, fHeight * 0.5f - fMargin, 0xF4EBAFF, 0xE28B3CFF },
+        { -fWidth * 0.5f, -fHeight * 0.5f - fMargin, 0xF4EB0AFF, 0x408080FF },
+        { fWidth * 0.5f, -fHeight * 0.5f - fMargin, 0xF4EB0AFF, 0xE8E863FF },
+        { fWidth * 0.5f, fHeight * 0.5f - fMargin, 0xF4EB0AFF, 0xE169B0FF },
+        { -fWidth * 0.5f, fHeight * 0.5f - fMargin, 0xF4EB0AFF, 0xE28B3CFF },
     };
+    // The prompts' and the hint's scale (named here: its 1.0f comes right
+    // after the slots' 0.5f in the original's constant pool).
+    const TFLOAT fScale = 1.0f;
 
-    m_apUnk50[0] = new TUnk7F1D3B0C(4, 4, aSlots[0].m_iColourA, aSlots[0].m_iColourB, fWidth, fHeight);
-    m_apUnk50[0]->Unk7F1D0D3C(pRoot, aSlots[0].m_fX < 0.0f);
-    m_apUnk50[0]->m_pUnk78->Unk7F2AC944(aSlots[0].m_fX, aSlots[0].m_fY, 0.0f);
+    // One running index for the four lists: the original addresses aSlots
+    // and m_apUnk50 through registers holding i * 16 and i * 4.
+    TINT i = 0;
+    m_apUnk50[i] = new TUnk7F1D3B0C(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apUnk50[i]->m_pUnk78->Unk7F2AC944(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    i++;
 
-    m_apUnk50[1] = new TUnk7F1D3B48(4, 4, aSlots[1].m_iColourA, aSlots[1].m_iColourB, fWidth, fHeight);
-    m_apUnk50[1]->Unk7F1D0D3C(pRoot, aSlots[1].m_fX < 0.0f);
-    m_apUnk50[1]->m_pUnk78->Unk7F2AC944(aSlots[1].m_fX, aSlots[1].m_fY, 0.0f);
+    m_apUnk50[i] = new TUnk7F1D3B48(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apUnk50[i]->m_pUnk78->Unk7F2AC944(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    i++;
 
-    m_apUnk50[2] = new TUnk7F1D3AD0(4, 4, aSlots[2].m_iColourA, aSlots[2].m_iColourB, fWidth, fHeight);
-    m_apUnk50[2]->Unk7F1D0D3C(pRoot, aSlots[2].m_fX < 0.0f);
-    m_apUnk50[2]->m_pUnk78->Unk7F2AC944(aSlots[2].m_fX, aSlots[2].m_fY, 0.0f);
+    m_apUnk50[i] = new TUnk7F1D3AD0(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apUnk50[i]->m_pUnk78->Unk7F2AC944(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    i++;
 
-    m_apUnk50[3] = new TUnk7F1D3A94(4, 4, aSlots[3].m_iColourA, aSlots[3].m_iColourB, fWidth, fHeight);
-    m_apUnk50[3]->Unk7F1D0D3C(pRoot, aSlots[3].m_fX < 0.0f);
-    m_apUnk50[3]->m_pUnk78->Unk7F2AC944(aSlots[3].m_fX, aSlots[3].m_fY, 0.0f);
+    m_apUnk50[i] = new TUnk7F1D3A94(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
+    m_apUnk50[i]->m_pUnk78->Unk7F2AC944(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
 
     // The row the prompts are in, under the last list.
-    TFLOAT fListWidth, fListHeight;
     TFLOAT fListY = m_apUnk50[3]->m_pUnk78->m_oTransform.m_aVectors[2].y;
-    m_apUnk50[3]->m_pUnk78->GetDimensions(fListWidth, fListHeight);
+    m_apUnk50[3]->m_pUnk78->GetDimensions(fWidth, fHeight);
 
     m_pUnk74 = new TUnkGUIElement();
-    m_pUnk74->SetDimensions(fListWidth * 1.9f, 48.0f);
+    m_pUnk74->SetDimensions(fWidth * 1.9f, 48.0f);
     m_pUnk74->SetAttachment(4, 4);
     TFLOAT fGap = 10.0f;
-    m_pUnk74->Unk7F2AC944(0.0f, fListHeight * 0.5f + fListY + fGap, 0.0f);
+    m_pUnk74->Unk7F2AC944(0.0f, fHeight * 0.5f + fListY + fGap, 0.0f);
     pRoot->AddChildTail(m_pUnk74);
 
     TFLOAT fPromptX;
     TFLOAT fPromptWidth, fPromptHeight;
 
-    m_apUnk60[0] = new TUnk7F203B2C(10, T2Locale::ms_pSingleton->GetString(0x5F), 1.0f);
+    m_apUnk60[0] = new TUnk7F203B2C(10, T2Locale::ms_pSingleton->GetString(0x5F), fScale);
     m_apUnk60[0]->Unk7F203D2C();
     m_apUnk60[0]->SetAttachment(3, 0);
     m_apUnk60[0]->Unk7F2AC944(0.0f, 0.0f, 0.0f);
@@ -113,7 +123,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     fPromptX = fPromptWidth + fGap;
     m_pUnk74->AddChildTail(m_apUnk60[0]);
 
-    m_apUnk60[1] = new TUnk7F203B2C(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), 1.0f);
+    m_apUnk60[1] = new TUnk7F203B2C(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), fScale);
     m_apUnk60[1]->Unk7F203D2C();
     m_apUnk60[1]->SetAttachment(3, 0);
     m_apUnk60[1]->Unk7F2AC944(fPromptX, 0.0f, 0.0f);
@@ -121,7 +131,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     fPromptX += fPromptWidth + fGap;
     m_pUnk74->AddChildTail(m_apUnk60[1]);
 
-    m_apUnk60[2] = new TUnk7F203B2C(2, T2Locale::ms_pSingleton->GetString(0x61), 1.0f);
+    m_apUnk60[2] = new TUnk7F203B2C(2, T2Locale::ms_pSingleton->GetString(0x61), fScale);
     m_apUnk60[2]->Unk7F203D2C();
     m_apUnk60[2]->SetAttachment(3, 0);
     m_apUnk60[2]->Unk7F2AC944(fPromptX, 0.0f, 0.0f);
@@ -130,23 +140,21 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_pUnk74->AddChildTail(m_apUnk60[2]);
 
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x3B8);
-    m_apUnk60[3] = new TUnk7F203B2C(wszText, T2Locale::ms_pSingleton->GetString(0x7A), 1.0f);
+    m_apUnk60[3] = new TUnk7F203B2C(wszText, T2Locale::ms_pSingleton->GetString(0x7A), fScale);
     m_apUnk60[3]->Unk7F203D2C();
     m_apUnk60[3]->SetAttachment(3, 0);
     m_apUnk60[3]->Unk7F2AC944(fPromptX, 0.0f, 0.0f);
     m_apUnk60[3]->GetDimensions(fPromptWidth, fPromptHeight);
     m_pUnk74->AddChildTail(m_apUnk60[3]);
 
-    m_pUnk74->GetDimensions(fListWidth, fListHeight);
+    m_pUnk74->GetDimensions(fWidth, fHeight);
 
     m_pUnk70 = new TUnk7F1D4F50();
-    Unk7F2AE9D0(m_pUnk70, TUnk801956C0::ms_pSingleton, fListWidth);
+    Unk7F2AE9D0(m_pUnk70, TUnk801956C0::ms_pSingleton, fWidth);
     m_pUnk70->SetAttachment(3, 0);
-    m_pUnk70->m_pUnk4C = (void *)T2Locale::ms_pSingleton->GetString(0x407);
-    m_pUnk70->m_iUnk5C = 1;
-    m_pUnk70->m_iUnk5C = 1;
-    m_pUnk70->m_fUnk54 = 1.0f;
-    m_pUnk70->m_iUnk58 = 0;
+    m_pUnk70->SetText(T2Locale::ms_pSingleton->GetString(0x407));
+    m_pUnk70->SetScale(fScale);
+    m_pUnk70->SetUnk58(0);
     m_pUnk70->Unk7F2AC944(0.0f, 15.0f, 0.0f);
     m_pUnk74->AddChildTail(m_pUnk70);
 

@@ -106,13 +106,13 @@ class TUnk7F1D4F50;
 // TUnk7F1CEFE4 (not TUnk7F1CF054), as the constructor shows.
 class TUnk7F1D41B4 : public TUnk7F1CEFE4 {
 public:
-    TUnk7F1D41B4(AWeaponUpgradeState *a_pState) __asm__("fn_7F1D41B4");
+    TUnk7F1D41B4(AWeaponUpgradeState *a_pState);
     virtual ~TUnk7F1D41B4();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual TINT Unk13();
 
-    TBOOL Unk7F1D4E3C(TINT a_iDirection, TINT a_iList) __asm__("fn_7F1D4E3C");
+    TBOOL Unk7F1D4E3C(TINT a_iDirection, TINT a_iList);
 
     TUnk7F1D08E0 *m_apUnk50[4];   // 0x50: the lists (Danny, Bob, Timmy, Jimmy)
     TUnk7F203B2C *m_apUnk60[4];   // 0x60: the prompts
