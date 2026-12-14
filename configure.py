@@ -1066,7 +1066,7 @@ config.libs = [
             Object(Matching, "game/ACamera.cpp"),
             Object(Matching, "game/Unk8005AFE8.cpp"),
             Object(NonMatching, "game/APlayerBehaviour.cpp"),
-            Object(NonMatching, "game/ABob.cpp"),
+            Object(Matching, "game/ABob.cpp"),
             Object(Matching, "game/ADanny.cpp"),
             Object(NonMatching, "game/ATimmy.cpp"),
             Object(NonMatching, "game/ACalamitous.cpp"),

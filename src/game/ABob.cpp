@@ -854,14 +854,17 @@ void ABob::Unk7F0A76F8()
 void ABob::Unk7F08E154()
 {
     TUnk7F02132C *pMgr = TUnk7F02132C::ms_pSingleton;
-    TPString8 strName;
+    // Made from a null pointer (OpenBarnyard's TPString8(TPooledString8 *)):
+    // the original's assignments reread the source, as they do when CSE
+    // doesn't see the null.
+    TPString8 strName(TNULL);
     if (lbl_80195920 != 0)
         strName = s_strBobSquirtcs.m_oString;
     else
         strName = s_strBobSquirt.m_oString;
     void *pFound = pMgr->Unk7F021938(&strName);
     if (pFound == TNULL) {
-        m_pUnk560 = pMgr->Unk7F021524(((const TString8 *)strName)->m_pBuffer, (TINT)this, 0);
+        m_pUnk560 = pMgr->Unk7F021524(strName.GetString(), (TINT)this, 0);
     } else {
         m_pUnk560 = pMgr->Unk7F02149C(pFound, (TINT)this, 0);
     }

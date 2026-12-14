@@ -244,6 +244,12 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
   through the copy constructor (null, then assign): a store of 0 and a
   `cmpw r0, rNew` against the old value. A `TPooledString8 *` global goes
   through the pointer constructor and has no compare.
+- **A local `TPString8` that is assigned right after its declaration may be
+  `TPString8 strName(TNULL);`** (the pointer constructor). Its folded
+  `Increment()` ends a block for CSE, so the `operator=` that follows keeps
+  its second read of the source (`lwz rX,0(rSrc)` after the compare) and
+  `this` sits in a register (`addi r8,r1,8`). A plain `TPString8 strName;`
+  lets CSE fold both (ABob's `Unk7F08E154`).
 
 ## `TBitField<N>`
 
