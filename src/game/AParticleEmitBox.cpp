@@ -55,83 +55,66 @@ void AParticleEmitBox::Unk4(const PProperties *a_pProperties, AParticleEmitterTy
 
 void AParticleEmitBox::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
+    TVector4 vVelocity = a_pEmitter->m_pUnkC->m_vUnk90;
+    vVelocity.w = 1.0f;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
 
-    TVector4 vVelocity;
-    vVelocity = a_pEmitter->m_pUnkC->m_vUnk90;
-    vVelocity.w = 1.0f;
-
     TMatrix44 oMatrix;
-    if (__builtin_fabsf(TVector4::DotProduct3(vVelocity, TVector4::VEC_NEGY)) <= 0.9f)
+    if (!(__builtin_fabsf(TVector4::DotProduct3(vVelocity, TVector4::VEC_NEGY)) <= 0.9f))
         oMatrix.Unk7F2933F8(vVelocity, TVector4::VEC_POSZ);
     else
         oMatrix.Unk7F2933F8(vVelocity, TVector4::VEC_NEGY);
 
-    TVector4 vAxis = *(const TVector4 *)&oMatrix.m_f21;
-    TVector4 vOffsets = vAxis;
-    TVector4 vResult;
-    TVector4 vScaled;
+    TVector4 vRight = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+    TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
 
     *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
-
-    {
-        TFLOAT fMin = -m_fUnk4;
-        TFLOAT fMax = m_fUnk4;
-        vScaled.Multiply(vAxis, fMin + (fMax - fMin) * pRandom->GetFloat());
-        vResult = vScaled;
-        a_pPosition->Add(vResult);
-    }
-    {
-        TFLOAT fMin = -m_fUnk8;
-        TFLOAT fMax = m_fUnk8;
-        vScaled.Multiply(vOffsets, fMin + (fMax - fMin) * pRandom->GetFloat());
-        vResult = vScaled;
-        a_pPosition->Add(vResult);
-    }
-    {
-        TFLOAT fMin = -m_fUnkC;
-        TFLOAT fMax = m_fUnkC;
-        vScaled.Multiply(vVelocity, fMin + (fMax - fMin) * pRandom->GetFloat());
-        vResult = vScaled;
-        a_pPosition->Add(vResult);
-    }
+    *a_pPosition += vRight * pRandom->GetFloatMinMax(-m_fUnk4, m_fUnk4);
+    *a_pPosition += vUp * pRandom->GetFloatMinMax(-m_fUnk8, m_fUnk8);
+    *a_pPosition += vVelocity * pRandom->GetFloatMinMax(-m_fUnkC, m_fUnkC);
 
     if (m_iUnk18 == 1) {
         if (TVector4::DistanceSq(*a_pPosition, a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition) == 0.0f) {
             *a_pDirection = vVelocity;
         } else {
-            vResult = *a_pPosition - a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
-            *a_pDirection = vResult;
+            *a_pDirection = *a_pPosition - a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
             a_pDirection->Normalise();
         }
     } else {
+        TVector4 vResult = TVector4::VEC_ZERO;
         if (m_fUnk10 == 0.0f && m_fUnk14 == 0.0f) {
             vResult = vVelocity;
         } else {
-            vResult = TVector4::VEC_ZERO;
             TFLOAT fDot = TVector4::DotProduct3(vVelocity, s_oCameraDirection);
             Unk7F28FC74(fDot, -1.0f, 1.0f);
 
-            if (1.0f - __builtin_fabsf(fDot) < 0.001f) {
-                vScaled = TVector4::VEC_POSX;
+            TVector4 vAxis;
+            if (!(1.0f - __builtin_fabsf(fDot) >= 0.001f)) {
+                vAxis = TVector4::VEC_POSX;
             } else {
-                vScaled.CrossProduct(vVelocity, s_oCameraDirection);
-                vScaled.Normalise();
+                vAxis.CrossProduct(vVelocity, s_oCameraDirection);
+                vAxis.Normalise();
             }
 
-            TFLOAT fAngle = m_fUnk10;
-            if (m_fUnk14 != m_fUnk10)
-                fAngle = m_fUnk10 + (m_fUnk14 - m_fUnk10) * pRandom->GetFloat();
+            TFLOAT fMinAngle = m_fUnk10;
+            TFLOAT fMaxAngle = m_fUnk14;
+            TFLOAT fAngle;
+            if (fMinAngle == fMaxAngle)
+                fAngle = fMinAngle;
+            else
+                fAngle = fMinAngle + (fMaxAngle - fMinAngle) * pRandom->GetFloat();
 
-            TQuaternion q1(lbl_8012EEC0);
-            q1.RotateAroundAxis(*(const TVector3 *)&vScaled, fAngle);
+            TQuaternion qTilt = lbl_8012EEC0;
+            qTilt.RotateAroundAxis(vAxis.AsVector3(), fAngle);
 
-            TFLOAT fTwoPi = lbl_801984D0;
-            TQuaternion q2(lbl_8012EEC0);
-            q2.RotateAroundAxis(*(const TVector3 *)&vVelocity, fTwoPi * pRandom->GetFloat());
-            q2 *= q1;
+            // FRAMEGAP: the original's frame has an unused 16-byte slot here
+            // (0xA8, between the quaternions), as in AParticleEmitCone.
+            const TFLOAT fTwoPi = lbl_801984D0;
+            TQuaternion qTurn = lbl_8012EEC0;
+            qTurn.RotateAroundAxis(vVelocity.AsVector3(), fTwoPi * pRandom->GetFloat());
+            qTurn *= qTilt;
 
-            TQuaternion::RotateVector(vResult, q2, vVelocity);
+            TQuaternion::RotateVector(vResult, qTurn, vVelocity);
         }
         *a_pDirection = vResult;
     }

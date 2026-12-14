@@ -4,13 +4,12 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L1690-L1715 -->
 - `game/AParticleEmitBox.cpp` (was `game/Unk7F22EFC8.cpp`) has its real source
-  but stays NonMatching: only `Unk5` (fn_7F22F164) differs, with the same logic
-  in another register allocation (472 vs 478 instructions; the original saves
-  r24-r31, keeps the random pointer in r31 and leaves 8 bytes unused between
-  the two quaternions, ours saves r21-r31 with a 0x110-byte frame). The other
+  but stays NonMatching: only `Unk5` (fn_7F22F164, 479 vs 478 instructions,
+  98.9%) differs. FRAMEGAP: the original leaves a 16-byte slot unused
+  between the two quaternions (qTurn at 0xB8, ours 0xA8), as in
+  AParticleEmitCone; everything before the quaternions matches. The other
   9 functions are VERIFIED, and the `.rodata` (0x800A6B90-0x800A6C80) and
-  `.bss` (0x8012D784-0x8012D7B4) bytes match; the linked unit is
-  `Object(NonMatching, ...)`.
+  `.bss` (0x8012D784-0x8012D7B4) bytes match.
   - The 0x1c-byte box emitter halves the required "Width", "Length" and
     "Height" floats into 0x4/0x8/0xC, reads "EmitFromCenter" into 0x18, and
     converts the first two integers of the "HalfAngle" array from degrees to
