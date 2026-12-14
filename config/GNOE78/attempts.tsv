@@ -2399,3 +2399,4 @@ Unk7F182A04__20AProjectileFreezeRayRC8TVector4R8TVector4T2	game/AProjectileFreez
 Unk7__22AParticleEmitterSpritef	game/AParticleEmitterSprite	7F236C1C	claude	2026-12-14	closer	87.5->94.8%: pRandom before Unk7F233E44, block-scoped vRandom (frame 168->152), SetUnk10(vPosition), size/lifetime via named min/max + GetFloatMinMax, m_oUnkD0 read each time; left: &vDirection reuse for Multiply, lifetime fmr copy, angle stores
 fn_7F234604	game/AParticleEmitterMesh	7F234604	claude	2026-12-14	closer	92.7->96.6%: SetUnk10(vPosition), one m_vUnk10 copy, size/lifetime via named min/max + GetFloatMinMax
 Unk7__20AParticleEmitterQuadf	game/AParticleEmitterQuad	7F2354F8	claude	2026-12-14	closer	87.7->90.0%: one m_vUnk10 copy, size/lifetime via named min/max + GetFloatMinMax
+fn_7F234604	game/AParticleEmitterMesh	7F234604	claude	2026-12-14	closer	angle/rotation stores as if(&1) z; else if(!(&4)) {x,y,z} (cross-jumped z): 96.6 -> 97.5%
