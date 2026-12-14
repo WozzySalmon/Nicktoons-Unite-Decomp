@@ -443,7 +443,7 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
         Unk8001FA6C(&s_aUnk800EF8D0[i], &oScratch.oInverse);
         for (TINT j = 0; j < 3; j++)
             for (TINT k = 0; k < 3; k++)
-                s_aUnk800FE8D0[i].m_af[j * 4 + k] = oScratch.oInverse.m_af[k * 4 + j];
+                s_aUnk800FE8D0[i].m_af[j][k] = oScratch.oInverse.m_af[k][j];
     }
 
     Unk80015744(s_aUnk800EF8D0, iNumBones * 0x30);

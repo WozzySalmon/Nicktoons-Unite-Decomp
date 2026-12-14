@@ -14,6 +14,7 @@
 #include "toshi/TRenderContext.h"
 #include "game/TUnk7F049C5C.h"
 #include "game/AGUITextureFactory.h"
+#include "toshi/TSkeleton.h"
 
 // The 0.2f the skin mesh's Render tests is a shared writable global in
 // .sdata (sda21), not a literal: .rodata would give a lis/lfs pair.
@@ -23,21 +24,13 @@ extern TUnk30 s_aSkinMatrices[] __asm__("lbl_800E9260");
 
 extern TUnk30 s_aSkinEndMatrices[] __asm__("lbl_800EC230");
 
-// What Render reads past TRenderPacket's 0x80 bytes, as the decompiled
-// code has it so far.
-struct ASkinRenderPacket : public TRenderPacket {
-    TRegMaterial *m_pRegMaterial; // 0x80
-    TINT32 m_aiUnk84[0xA];        // 0x84..0xAB
-    TUINT8 m_aUnkAC[0x2];         // 0xAC..0xAD
-    TUINT8 m_aUnkAE[0x2];         // 0xAE..0xAF
-    ASkinMeshHAL *m_pSkinMesh;    // 0xB0
-    TUnk7F049C5CBone *m_pBones;   // 0xB4
-    TUnk7F049C5CTex *m_pSkin;     // 0xB8
-};
-
 TMatrix44 s_oSkinMatrix = TMatrix44::IDENTITY;
 
-static const TFLOAT s_fLerp = 0.74f;
+// The skin render's light distance and two light colours: shared writable
+// globals in .sdata (sda21 loads), not literals.
+extern TFLOAT s_fLightDistance __asm__("lbl_801957C0");
+extern GXColor s_oLight1Colour __asm__("lbl_801957C4");
+extern GXColor s_oLight0Colour __asm__("lbl_801957C8");
 
 TDEFINE_CLASS(ASkinShaderHAL, ASkinShader, 0x10000, 16);
 
@@ -398,10 +391,10 @@ TBOOL ASkinMeshHAL::Render()
     pPacket->SetModelViewMatrix(pContext->m_oModelViewMatrix);
 
     pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
-    pPacket->m_oUnk58 = pContext->m_AmbientColor.AsVector3();
-    pPacket->m_oUnk64 = pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT);
-    pPacket->m_oUnk70 = pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT);
-    pPacket->m_auiUnk7C = (TUINT8)(TINT)(pContext->m_fUnk3B0 * 255.0f);
+    pPacket->SetAmbientColour(pContext->m_AmbientColor.AsVector3());
+    pPacket->SetLightColour(pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT));
+    pPacket->SetLightDirection(pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT));
+    pPacket->SetAlpha(pContext->m_fUnk3B0);
 
     s_oSkinMatrix = pContext->m_oWorldViewMatrix;
     return TTRUE;
@@ -409,121 +402,124 @@ TBOOL ASkinMeshHAL::Render()
 
 void ASkinShaderHAL::Render(void *a_pRenderPacket)
 {
-    ASkinRenderPacket *pOriginal = (ASkinRenderPacket *)a_pRenderPacket;
-    ASkinMaterialHAL *pMaterial = static_cast<ASkinMaterialHAL *>(pOriginal->m_pUnk54);
-    ASkinMeshHAL *pMesh = pOriginal->m_pSkinMesh;
-    TUnk7F049C5CTex *pSkin = pOriginal->m_pSkin;
-    TRegMaterial *pReg = (TRegMaterial *)pMaterial->m_pRegMaterial;
-    ASkinRenderPacket *pPacket = (ASkinRenderPacket *)pReg->AddRenderPacket(pMesh);
-    pPacket->SetModelViewMatrix(TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
+    TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
 
     Unk8003A2EC();
     Unk80039F8C();
 
+    ASkinMaterialHAL *pMaterial = static_cast<ASkinMaterialHAL *>(pPacket->m_pUnk54);
+    ASkinMeshHAL *pMesh = static_cast<ASkinMeshHAL *>(pPacket->m_pMesh);
+
     if (pMaterial->m_iUnk60 == 0) {
-        if (pMaterial->m_Flags & 8)
+        TBOOL bAlpha = TTRUE;
+        if (!(pMaterial->m_Flags & 8))
+            bAlpha = TFALSE;
+        if (bAlpha)
             Unk8003E1E4(1, pPacket->m_auiUnk7C);
         else
             Unk8003E1E4(1, 0);
     }
 
-    GXColor oColour;
-    oColour.r = pPacket->m_auiUnk7C;
-    oColour.g = 0xFF;
-    oColour.b = 0xFF;
-    oColour.a = 0;
-    Unk8003D824(1, &oColour);
+    {
+        GXLightObj oLight0;
+        GXLightObj oLight1;
+        GXLightObj oLight2;
 
-    GXColor oBlend;
-    oBlend.r = (TUINT8)(TINT)(pPacket->m_oUnk58.x * 255.0f);
-    oBlend.g = (TUINT8)(TINT)(pPacket->m_oUnk58.y * 255.0f);
-    oBlend.b = (TUINT8)(TINT)(pPacket->m_oUnk58.z * 255.0f);
+        GXColor oColour = { 0xFF, 0xFF, 0xFF, pPacket->m_auiUnk7C };
+        Unk8003D824(1, oColour);
 
-    TFLOAT oOther[3];
-    oOther[0] = 0.47f;
-    oOther[1] = 0.74f;
-    oOther[2] = 0.47f;
+        const TVector3 &rAmbient = pPacket->m_oUnk58;
+        GXColor oAmbient = { (TUINT8)(rAmbient.x * 255.0f), (TUINT8)(rAmbient.y * 255.0f),
+                             (TUINT8)(rAmbient.z * 255.0f), 0 };
+        const TVector3 &rLight = pPacket->m_oUnk64;
+        GXColor oLightColour = { (TUINT8)(rLight.x * 255.0f), (TUINT8)(rLight.y * 255.0f),
+                                 (TUINT8)(rLight.z * 255.0f), 0 };
 
-    // The packet's three floats at 0x70 are a direction here, rotated into
-    // view space.
-    TVector3 vDir;
-    TMatrix44::RotateVector(vDir, s_oSkinMatrix, pOriginal->m_oUnk70);
-    vDir.x *= 1000000.0f;
-    vDir.y = -vDir.y * 1000000.0f;
-    vDir.z = -vDir.z * 1000000.0f;
+        TVector3 vDir;
+        TVector3 vUnused(0.47f, 0.74f, 0.47f);
+        TMatrix44::RotateVector(vDir, s_oSkinMatrix, pPacket->m_oUnk70);
+        vDir.x *= s_fLightDistance;
+        vDir.y = -(vDir.y * s_fLightDistance);
+        vDir.z = -(vDir.z * s_fLightDistance);
 
-    if (pMaterial->m_iUnk60 != 0) {
-        TINT32 c0 = (TINT32)0x00FF0000, c1 = (TINT32)0xFF000000, o1Colour;
-        Unk8003BC28(&oColour, &c0);
-        Unk8003BC28(&o1Colour, &c1);
-        Unk8003BC18(&o1Colour, vDir.x, vDir.y, vDir.z);
-        Unk8003BC18(&oColour, 0.0f, 0.0f, 1000000.0f);
-        Unk8003BC34(&oColour, 1);
-        Unk8003BC34(&o1Colour, 2);
-        TINT32 cAlpha = 0xFF000000 | (TINT32)oColour.r;
-        Unk8003BCB0(0, &oColour);
-        Unk8003BCB0(2, &oColour);
-        Unk8003BCB0(1, &cAlpha);
-        Unk8003BCB0(3, &oColour);
-    } else {
-        Unk8003BC28(&oColour, &oColour);
-        Unk8003BC18(&oColour, vDir.x, vDir.y, vDir.z);
-        Unk8003BC34(&oColour, 4);
-        Unk8003BCB0(0, &oColour);
-        Unk8003BCB0(2, &oColour);
-        Unk8003BCB0(1, &oColour);
-        Unk8003BCB0(3, &oColour);
+        if (pMaterial->m_iUnk60 != 0) {
+            Unk8003BC28(&oLight0, s_oLight0Colour);
+            Unk8003BC28(&oLight1, s_oLight1Colour);
+            Unk8003BC18(&oLight1, vDir.x, vDir.y, vDir.z);
+            Unk8003BC18(&oLight0, 0.0f, 0.0f, s_fLightDistance);
+            Unk8003BC34(&oLight0, 1);
+            Unk8003BC34(&oLight1, 2);
+            GXColor oBlack = { 0, 0, 0, pPacket->m_auiUnk7C };
+            Unk8003BCB0(0, oBlack);
+            Unk8003BCB0(2, oColour);
+            Unk8003BCB0(1, oBlack);
+            Unk8003BCB0(3, oColour);
+        } else {
+            Unk8003BC28(&oLight2, oLightColour);
+            Unk8003BC18(&oLight2, vDir.x, vDir.y, vDir.z);
+            Unk8003BC34(&oLight2, 4);
+            Unk8003BCB0(0, oAmbient);
+            Unk8003BCB0(2, oColour);
+            Unk8003BCB0(1, oAmbient);
+            Unk8003BCB0(3, oColour);
+        }
+
+        Unk8003BD98(4, oColour);
+        Unk8003BD98(5, oColour);
+        Unk8003D824(1, oColour);
     }
-
-    Unk8003BD98(4, &oColour);
-    Unk8003BD98(5, &oColour);
-    Unk8003D824(1, &oColour);
     Unk8003972C();
 
-    TUnk7F049C5CTex *pTex = pSkin->m_pUnk20;
+    TUnk7F049C5CTex *pTex = pMesh->m_pUnk20;
     Unk80038EA4(0, 1);
     Unk80038EA4(9, pTex->m_bUnk1D);
     Unk80038EA4(0xA, pTex->m_bUnk1E);
     Unk80038EA4(0xD, pTex->m_bUnk1F);
-    Unk80039764(0, 9, 1, 3, pTex->m_bUnk1C);
+
+    TUnk7F049C5CTex *pData = pMesh->m_pUnk20;
+    Unk80039764(0, 9, 1, 3, pData->m_bUnk1C);
     Unk80039764(0, 0xA, 0, 1, 6);
     Unk80039764(0, 0xD, 1, 3, 8);
-    Unk80039F48(9, pTex->m_iUnk00, 6);
-    Unk80039F48(0xA, pTex->m_iUnk04, 3);
-    Unk80039F48(0xD, pTex->m_iUnk08, 4);
+    Unk80039F48(9, pData->m_iUnk00, 6);
+    Unk80039F48(0xA, pData->m_iUnk04, 3);
+    Unk80039F48(0xD, pData->m_iUnk08, 4);
 
-    TUnk7F049C5CTable *pTable = pTex->m_pTable;
-    TINT iNum = pTable->m_iCount;
+    const TMatrix44 &rModelView = pPacket->m_oModelViewMatrix;
+    TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiUnk50;
+    TUnk7F049C5CTable *pTable = pMesh->m_pUnk20->m_pTable;
     TUnk7F049C5CEntry *pEntries = pTable->m_pEntries;
+    TINT iNum = pTable->m_iCount;
+
     for (TINT i = 0; i < iNum; i++) {
         TUnk7F049C5CEntry *pEntry = &pEntries[i];
+        TUnk30 oInverse;
         TMatrix44 oMatrix;
-        if (pEntry->m_auiBones[0] == 1) {
-            oMatrix.Multiply(pPacket->m_oModelViewMatrix,
-                             pPacket->m_pBones[pEntry->m_auiBones[1]].m_oTransform);
+        TINT iCount = pEntry->m_uiNumBones;
+
+        if (iCount == 1) {
+            oMatrix.Multiply(rModelView, pSkeleton->m_pBones[pEntry->m_auiBones[0]].m_Transform);
         } else {
             TMatrix44 oWeighted;
-            oWeighted.Unk7F292D94(pPacket->m_pBones[pEntry->m_auiBones[1]].m_oTransform, pEntry->m_afWeights[0]);
-            for (TINT j = 1; j < pEntry->m_auiBones[0]; j++) {
+            oWeighted.Unk7F292D94(pSkeleton->m_pBones[pEntry->m_auiBones[0]].m_Transform, pEntry->m_afWeights[0]);
+            for (TINT j = 1; j < iCount; j++) {
                 TMatrix44 oTemp;
-                oTemp.Unk7F292D94(pPacket->m_pBones[pEntry->m_auiBones[1 + j]].m_oTransform, pEntry->m_afWeights[1 + j]);
-                oWeighted.Unk7F292CC4(oWeighted, oTemp);
+                oTemp.Unk7F292D94(pSkeleton->m_pBones[pEntry->m_auiBones[j]].m_Transform, pEntry->m_afWeights[j]);
+                oWeighted += oTemp;
             }
-            oMatrix = pPacket->m_oModelViewMatrix * oWeighted;
+            oMatrix.Multiply(rModelView, oWeighted);
         }
+
         Unk7F2BA4B0(&s_aSkinMatrices[i], &oMatrix);
-        Unk8001FA6C(&s_aSkinMatrices[i], &oColour);
-        TUnk30 &oOut = s_aSkinEndMatrices[i];
-        oOut.m_af[0] = (TFLOAT)oColour.r;
-        oOut.m_af[1] = (TFLOAT)oColour.g;
-        oOut.m_af[2] = (TFLOAT)oColour.b;
-        oOut.m_af[4] = (TFLOAT)oColour.a;
+        Unk8001FA6C(&s_aSkinMatrices[i], &oInverse);
+        for (TINT k = 0; k < 3; k++)
+            for (TINT m = 0; m < 3; m++)
+                s_aSkinEndMatrices[i].m_af[k][m] = oInverse.m_af[m][k];
     }
 
     Unk80015744(s_aSkinMatrices, iNum * 0x30);
     Unk80015744(s_aSkinEndMatrices, iNum * 0x30);
-    for (TINT i = 0; i < pTex->m_iUnk10; i++)
-        pTex->m_pUnk0C[i].Unk7F049A14();
+    for (TINT i = 0; i < pData->m_iUnk10; i++)
+        pData->m_pUnk0C[i].Unk7F049A14();
 }
 
 TBOOL ASkinMeshHAL::Unk7F04A264(TUnk7F049C5CTex *a_pData)

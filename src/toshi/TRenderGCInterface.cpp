@@ -168,14 +168,14 @@ void Unk7F2BA4B0(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix)
         for (TINT j = 0; j < 4; j++)
             *((TFLOAT *)a_pOut + i * 4 + j) = *((const TFLOAT *)a_pMatrix + i + j * 4);
     }
-    a_pOut->m_af[4] = -a_pOut->m_af[4];
-    a_pOut->m_af[5] = -a_pOut->m_af[5];
-    a_pOut->m_af[6] = -a_pOut->m_af[6];
-    a_pOut->m_af[7] = -a_pOut->m_af[7];
-    a_pOut->m_af[8] = -a_pOut->m_af[8];
-    a_pOut->m_af[9] = -a_pOut->m_af[9];
-    a_pOut->m_af[10] = -a_pOut->m_af[10];
-    a_pOut->m_af[11] = -a_pOut->m_af[11];
+    a_pOut->m_af[1][0] = -a_pOut->m_af[1][0];
+    a_pOut->m_af[1][1] = -a_pOut->m_af[1][1];
+    a_pOut->m_af[1][2] = -a_pOut->m_af[1][2];
+    a_pOut->m_af[1][3] = -a_pOut->m_af[1][3];
+    a_pOut->m_af[2][0] = -a_pOut->m_af[2][0];
+    a_pOut->m_af[2][1] = -a_pOut->m_af[2][1];
+    a_pOut->m_af[2][2] = -a_pOut->m_af[2][2];
+    a_pOut->m_af[2][3] = -a_pOut->m_af[2][3];
 
 }
 void TRenderGCInterface::Unk7F2BA554()

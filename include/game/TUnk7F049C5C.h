@@ -10,14 +10,9 @@
 
 class TUnk7F049C5CEntry {
 public:
-    TUINT8 m_auiBones[4];  // 0x0..0x3
+    TUINT8 m_uiNumBones;   // 0x0
+    TUINT8 m_auiBones[3];  // 0x1..0x3
     TFLOAT m_afWeights[3]; // 0x4..0xF
-};
-
-class TUnk7F049C5CBone {
-public:
-    TUINT8 m_aUnk00[0x20]; // 0x0..0x1F
-    TMatrix44 m_oTransform; // 0x20
 };
 
 class TUnk7F049C5CTable {
