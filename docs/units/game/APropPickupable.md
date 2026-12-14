@@ -86,3 +86,16 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
     returns that call's result (1 when there is no actor). StartCommand's
     "TriggerProp" calls slot 43 `Unk7F08467C(TNULL, TNULL)`, not slot 42.
 
+
+## `.rodata` pool: three vtable copies the unit can't write yet
+
+- The original pool has global copies of `_vt.12TUnk7F0A7C68` (0x138),
+  `_vt.12TUnk7F168320` (0x150) and, after `_vt.15APropPickupable.7TObject`,
+  the three `TUnk7F168064` vtables, all pointing at functions that live
+  only in `game/Unk7F1617F0.cpp`. `#pragma implementation` of
+  `TUnk7F168064.h`, `TUnk7F168320.h` and `TUnk7F0A7C68.h` (in that order,
+  first in the file) makes the pool match word for word, but also writes
+  `_._12TUnk7F168064` and `_._12TUnk7F168320` here (0xE8 bytes of code the
+  original doesn't have). Until there is a natural way to keep those two
+  destructors out (`TSTRIPPED` would also drop Unk7F1617F0's copies), the
+  pool stays shifted and the static initialiser isn't counted.

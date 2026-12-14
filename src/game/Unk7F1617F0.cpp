@@ -2,6 +2,7 @@
 // destructor and vtables of its abstract base, TUnk7F168064.
 #pragma implementation "TUnk7F168064.h"
 #pragma implementation "TUnk7F168320.h"
+#pragma implementation "TUnk7F0A7C68.h"
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
@@ -15,7 +16,6 @@
 #include "game/AProjectileGhostWail.h"
 #include "game/ATimmy.h"
 #include "game/APropSnapTo.h"
-#include "game/TUnk7F0A7C68.h"
 #include "game/APickup2.h"
 #include "game/TUnk7F14A874.h"
 #include "game/TUnk80197CFC.h"
@@ -121,9 +121,10 @@ public:
     ANTWorldEntity *m_pEntity4; // 0x4
 };
 
-// After TUnk7F168248: the original writes this class's vtable first (the
-// last class defined comes first).
+// After TUnk7F168248: the original writes these classes' vtables first (the
+// last class defined comes first: TUnk7F0A7C68, TUnk7F168320, TUnk7F168248).
 #include "game/TUnk7F168320.h"
+#include "game/TUnk7F0A7C68.h"
 
 // The entity whose TObject part (at 0x18) a slot-33 event names.
 static inline ANTWorldEntity *SenderEntity(void *a_pUnk) { return (ANTWorldEntity *)((TUINT8 *)a_pUnk - 0x18); }
