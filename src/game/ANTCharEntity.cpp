@@ -483,7 +483,8 @@ void ANTCharEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
             Unk7F0840F0(m_vUnk2D0);
             m_vUnk2D0.y -= 0.2f;
             if (m_iUnk2B4 != 0) {
-                SetRespawn(reinterpret_cast<ANTCharEntity *>(m_pUnk2B8), m_vUnk2D0);
+                ANTCharEntity *pOther = reinterpret_cast<ANTCharEntity *>(m_pUnk2B8);
+                SetRespawn(pOther, m_vUnk2D0);
             }
         }
     }
