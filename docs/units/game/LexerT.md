@@ -164,3 +164,11 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   for (; it.Index() != end.Index(); ++it)` (see `docs/toshi_engine.md`).
   Both units stay NonMatching for their other functions.
 
+
+- `skipWhiteSpace` (98.0%, 730 vs 731): the whitespace test is the
+  `LEXER_ISSPACE` macro over `iChar = peek()`. Left: the original keeps a
+  zero in r21 (the TBitField index of `Set(FLAG_EOF)` and the
+  `Push(TFALSE)` temporary) and saves r18 (frame 0x88 vs 0x80); its first
+  two inner loops are not "phony" in loop.c as ours are. get_next_token
+  (24%) and Define (52%) likely use the same macro style for their
+  character tests (IsAlpha/IsDigit are inline functions here).

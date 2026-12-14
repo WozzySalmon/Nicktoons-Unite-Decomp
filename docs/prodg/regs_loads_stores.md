@@ -784,3 +784,23 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   (`ASkinShaderHAL::Render`). A transposed 3x4 copy
   (`(k*16 + i*48) + base`) needs a 2D member, `s[i].m[k][j] = inv.m[j][k]`
   (GX `Mtx`, `TUnk30`).
+
+## A value read again after a join, and range tests left as two compares
+
+- **The original reads the same memory word twice in one condition (once
+  before a branch join, once after it) and tests `c >= 9 && c <= 13` as two
+  signed compares (`cmpwi 8; ble; cmpwi 0xd; ble`) instead of GCC's folded
+  `addi -9; cmplwi 4`:** the test is a macro whose argument is evaluated at
+  each use, called with an expression that reads memory (`iChar = peek()`).
+  `fold` merges a range test only when both compares are on the same
+  expression; separate reads (or calls) are not, so they stay two compares.
+  CSE then merges the reads inside one block, and the read after the join
+  is a real load. `(c) & 0xFF` gives the signed `cmpwi` of the original;
+  `(TUINT8)(c)` gives `cmplwi` (TFileLexerUTF8::skipWhiteSpace,
+  `LEXER_ISSPACE`).
+- **The same loads moved into a loop preheader make the loop "phony" for
+  loop.c** (`tools/loopdump.sh` prints `Loop from A to B is phony`): GCSE
+  put the index/array loads between `NOTE_INSN_LOOP_BEG` and the entry jump,
+  so loop-invariant motion skips the loop and its constants (`0xFEFF`) stay
+  inside. A redundant `iChar = peek()` at the end of the body caused it;
+  without it the constant is hoisted as in the original.
