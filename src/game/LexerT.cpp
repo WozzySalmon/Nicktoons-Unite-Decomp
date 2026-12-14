@@ -337,10 +337,12 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
                         ThrowError("Exponential number not of form e+ or e-");
                         return Token(TFileLexer::TOKEN_EOF, 0);
                     }
-                    do {
+                    s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                    advance();
+                    while (LEXER_ISDIGIT(iChar = peek())) {
                         s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
                         advance();
-                    } while (LEXER_ISDIGIT(iChar = peek()));
+                    }
                     if (iChar == 'f')
                         advance();
                     bFloat = TTRUE;
@@ -403,28 +405,26 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
         advance();
         iChar = peek();
 
-        if (iChar != '"') {
-            TINT iPrevChar;
-            do {
-                if (iChar == '\\' && m_iStringMode == 0) {
-                    advance();
-                    iChar = peek();
-                    if (iChar == '\n')
-                        m_iLine++;
-                    else if (iChar == 'n')
-                        iChar = '\n';
-                    s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
-                    advance();
-                    iPrevChar = 0;
-                } else {
-                    if (iChar == '\n')
-                        m_iLine++;
-                    s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
-                    advance();
-                    iPrevChar = TCHAR(iChar);
-                }
+        TINT iPrevChar = 0;
+        while (iChar != '"' || (iPrevChar == '\\' && m_iStringMode == 0)) {
+            if (iChar == '\\' && m_iStringMode == 0) {
+                advance();
                 iChar = peek();
-            } while (iChar != '"' || (iPrevChar == '\\' && m_iStringMode == 0));
+                if (iChar == '\n')
+                    m_iLine++;
+                else if (iChar == 'n')
+                    iChar = '\n';
+                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                advance();
+                iPrevChar = 0;
+            } else {
+                if (iChar == '\n')
+                    m_iLine++;
+                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                advance();
+                iPrevChar = TCHAR(iChar);
+            }
+            iChar = peek();
         }
 
         advance();
