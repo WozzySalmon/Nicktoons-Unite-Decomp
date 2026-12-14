@@ -41,6 +41,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   instruction scheduling before the branch, write separate `if (...) { ...;
   delete p; return 0; }` exits rather than combining conditions. (`m2c` cannot
   show this.)
+  The merged tail is a block of its own, so the scheduler can't mix it with
+  the code after it: when the original keeps one store in source order ahead
+  of a later one (`lfs; stfs; stw` where the build gives `stw; lfs; stfs`),
+  try writing the first store at the end of each branch of the `if`/`else`
+  and the rest after it (ANTCharEntity `fn_7F07A5C4`, `m_fUnk160 = 0.0f`).
 
 <!-- archive: L448-L454 -->
 - **Cases that share one call in a block order fallthrough can't give:**

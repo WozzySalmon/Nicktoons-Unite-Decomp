@@ -541,6 +541,7 @@ void ANTCharEntity::Unk7F07A5C4(TINT a_iMode)
         FindComponent<AAINavigator>()->SetUnk10(0);
         if (FindComponent<APlayerInputComponent>())
             FindComponent<APlayerInputComponent>()->SetUnk10(1);
+        m_fUnk160 = 0.0f;
     } else {
         FindComponent<AAISchedule>()->SetUnk10(1);
         FindComponent<AAIBehaviour>()->SetUnk10(1);
@@ -549,8 +550,8 @@ void ANTCharEntity::Unk7F07A5C4(TINT a_iMode)
             FindComponent<APlayerInputComponent>()->SetUnk10(0);
         if (!Unk7F084688())
             Unk7F082720();
+        m_fUnk160 = 0.0f;
     }
-    m_fUnk160 = 0.0f;
     m_iUnk284 = a_iMode;
     if (!Unk7F084688())
         Unk7F084810(2, -1.0f);
