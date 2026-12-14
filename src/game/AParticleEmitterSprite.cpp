@@ -42,7 +42,7 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     if (pStrategy) {
         pStrategy->Unk5(this, &vDirection, &vPosition);
     } else {
-        vPosition = m_pUnkC->m_pUnk0->m_vPosition;
+        m_pUnkC->m_pUnk0->GetPosition(vPosition);
         vDirection = m_pUnkC->m_vUnk90;
     }
 
@@ -60,9 +60,9 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
         fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
     }
     if (fMin == fMax)
-        vDirection.Multiply(fMin);
+        vDirection *= fMin;
     else
-        vDirection.Multiply(fMin + (fMax - fMin) * pRandom->GetFloat());
+        vDirection *= fMin + (fMax - fMin) * pRandom->GetFloat();
     pParticle->m_vUnk20 = vDirection;
 
     vPosition += vDirection * a_fUnused;
@@ -76,7 +76,7 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
         vScaled.Multiply(m_pUnkC->m_avUnk50[1], pRandom->GetFloat());
         vRandom.Lerp4(vRandom, vScaled, pRandom->GetFloat());
         vRandom.Add(m_pUnkC->m_avUnk20[0]);
-        pParticle->m_vUnk10 = vRandom;
+        pParticle->SetUnk10(vRandom);
     }
 
     TFLOAT fMinSize = m_pUnkC->m_pUnk4->m_afSize[0];
