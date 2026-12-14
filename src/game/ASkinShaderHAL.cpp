@@ -13,6 +13,7 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TRenderContext.h"
 #include "game/TUnk7F049C5C.h"
+#include "game/AGUITextureFactory.h"
 
 // The 0.2f the skin mesh's Render tests is a shared writable global in
 // .sdata (sda21), not a literal: .rodata would give a lis/lfs pair.
@@ -202,59 +203,65 @@ void ASkinMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
 
 void ASkinMaterialHAL::PreRender()
 {
-    TTexture *pLight0 = m_pTextures[1];
-    TTexture *pLight1 = m_pTextures[2];
-    TTexture *pTexture = m_pTextures[0];
-    TINT iHasLighting = 0, iNumLights = 1, iHasTex0 = 0;
-
-    Unk8003A2EC();
-    Unk80039F8C();
+    TBOOL bLit = TFALSE;
+    TBOOL bLight0 = TFALSE;
+    TINT iNumStages = 1;
+    TTexture **ppTextures = m_pTextures;
+    TTexture *pLight0 = ppTextures[1];
+    TTexture *pLight1 = ppTextures[2];
 
     if (m_iUnk60 != 0) {
         if (pLight0 != TNULL) {
             pLight0->Unk7F2B459C(0, 0);
-            iHasLighting = 1;
-            iHasTex0 = 1;
+            bLight0 = TTRUE;
+            bLit = TTRUE;
             pLight0->Unk7F2B4AC8(1, 3);
-            iNumLights = 2;
+            iNumStages = 2;
         }
         if (pLight1 != TNULL) {
             pLight1->Unk7F2B459C(0, 0);
-            if (pLight1->Unk7F2B4AC8(2, 3) == TFALSE)
+            if (pLight0 != TNULL)
+                pLight1->Unk7F2B4AC8(2, 3);
+            else
                 pLight1->Unk7F2B4AC8(1, 3);
-            iHasLighting = 1;
-            iNumLights++;
+            bLit = TTRUE;
+            iNumStages++;
         }
     }
 
+    TTexture *pTexture = m_pTextures[0];
     if (pTexture != TNULL) {
         Unk8003DC70(1);
         Unk8003DAD4(0, 0, 0, 4);
         Unk8003D640(0, 0);
         pTexture->Unk7F2B4AC8(0, 0);
-        if (pTexture->Unk7F2B4AC8(0, 0) == TFALSE) {
+        if (bLit) {
             Unk8003A21C(2);
             Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
             Unk80039F9C(1, 0xA, 0x13, 0x3C, 0, 0x7D);
-            Unk8003DC70(iNumLights);
+            Unk8003DC70((TUINT8)iNumStages);
             Unk8003D640(0, 3);
             Unk8003D640(1, 3);
             Unk8003D640(2, 3);
             Unk8003DAD4(0, 0, 0, 0xFF);
             Unk8003DAD4(1, 1, 1, 0xFF);
             Unk8003DAD4(2, 1, 2, 0xFF);
-        } else {
+        }
+        else {
             Unk8003A21C(1);
             Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
         }
     }
+    else {
+        pTexture = (TTexture *)TUnk80196130::ms_pSingleton->m_iUnk8;
+    }
 
-    if (iHasLighting != 0) {
+    if (bLit) {
         Unk8003D6CC(0, 0xF, 0xF, 0xF, 8);
         Unk8003D754(0, 0, 0, 0, 1, 0);
         Unk8003D710(0, 7, 7, 7, 1);
         Unk8003D7BC(0, 0, 0, 0, 1, 0);
-        if (iHasTex0 != 0) {
+        if (bLight0) {
             Unk8003D6CC(1, 0xF, 8, 0xC, 0);
             Unk8003D754(1, 1, 0, 0, 1, 0);
             Unk8003D710(1, 7, 7, 7, 1);
@@ -262,20 +269,24 @@ void ASkinMaterialHAL::PreRender()
             Unk8003D754(2, 0, 0, 0, 1, 0);
             Unk8003D710(2, 7, 7, 7, 1);
             Unk8003D7BC(2, 0, 0, 0, 1, 0);
-        } else {
+        }
+        else {
             Unk8003D6CC(1, 0xF, 8, 0xC, 0);
             Unk8003D754(1, 0, 0, 0, 1, 0);
             Unk8003D710(1, 7, 7, 7, 6);
             Unk8003D7BC(1, 0, 0, 0, 1, 0);
         }
     }
-    Unk8003BE80(1);
-    if (iHasLighting != 0) {
+
+    if (bLit) {
+        Unk8003BE80(1);
         Unk8003BEBC(0, 1, 0, 0, 3, 2, 2);
         Unk8003BEBC(2, 0, 0, 0, 2, 2, 2);
         Unk8003BEBC(1, 0, 0, 0, 0, 2, 2);
         Unk8003BEBC(3, 0, 0, 0, 0, 2, 2);
-    } else {
+    }
+    else {
+        Unk8003BE80(1);
         Unk8003BEBC(0, 1, 0, 0, 4, 2, 2);
         Unk8003BEBC(2, 0, 0, 0, 2, 2, 2);
     }
@@ -287,42 +298,19 @@ void ASkinMaterialHAL::PreRender()
     switch (m_eBlendMode) {
     case 0:
         Unk8003E0B0(1);
-        if (pLight0 != TNULL && pLight0->m_iUnk70 == 2)
+        if (pTexture != TNULL &&
+            (pTexture->GetGXFormat() == 5 || pTexture->GetGXFormat() == 6 || pTexture->GetGXFormat() == 14 ||
+             ((pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9) &&
+              (pTexture->GetGXTlutFormat() == 2 || pTexture->GetGXTlutFormat() == 0)))) {
             Unk8003E0B0(0);
-        else
+            Unk8003AD0C(0);
+            Unk8003DA04(6, 0x7F, 1, 0, 0);
+            Unk8003E07C(1, 3, 1);
+            Unk8003DFD0(1, 4, 5, 0xF);
+        }
+        else {
             Unk8003E0B0(1);
-        break;
-    case 1:
-        Unk8003E0B0(0);
-        Unk8003E07C(1, 3, 0);
-        break;
-    case 2:
-    case 3:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 1, 1, 0, 0);
-        Unk8003E07C(1, 3, 1);
-        Unk8003AD0C(0);
-        Unk8003DFD0(1, 4, 5, 0xF);
-        break;
-    case 4:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 1, 1, 0, 0);
-        Unk8003E07C(1, 3, 1);
-        Unk8003AD0C(0);
-        Unk8003DFD0(1, 4, 5, 0xF);
-        Unk8003D710(0, 7, 4, 1, 7);
-        Unk8003D7BC(0, 0, 0, 0, 1, 0);
-        break;
-    case 5:
-    case 7:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 1, 1, 0, 0);
-        break;
-    case 6:
-    case 8:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 1, 1, 0, 0);
-        Unk8003E07C(1, 3, 0);
+        }
         break;
     case 9:
         Unk8003E0B0(0);
@@ -331,6 +319,41 @@ void ASkinMaterialHAL::PreRender()
         Unk8003E07C(1, 3, 1);
         Unk8003DFD0(0, 4, 5, 0xF);
         Unk8003E024(0);
+        // fall through
+    case 5:
+    case 7:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 1, 1, 0, 0);
+        Unk8003DFD0(1, 4, 1, 0xF);
+        break;
+    case 1:
+    case 2:
+        Unk8003E0B0(0);
+        Unk8003AD0C(0);
+        Unk8003DA04(6, 0, 1, 0, 0);
+        Unk8003E07C(1, 3, 0);
+        Unk8003DFD0(1, 4, 5, 0xF);
+        break;
+    case 3:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 1, 1, 0, 0);
+        Unk8003E07C(1, 3, 1);
+        Unk8003AD0C(0);
+        Unk8003DFD0(1, 4, 5, 0xF);
+        Unk8003D710(0, 7, 4, 1, 7);
+        Unk8003D7BC(0, 0, 0, 0, 1, 0);
+        break;
+    case 4:
+    case 6:
+    case 8:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 1, 1, 0, 0);
+        Unk8003E07C(1, 3, 0);
+        break;
+    default:
+        Unk8003E0B0(0);
+        Unk8003E07C(1, 3, 1);
+        Unk8003DA04(6, 0x80, 1, 0, 0);
         break;
     }
     if (m_iUnk5C == 3)
