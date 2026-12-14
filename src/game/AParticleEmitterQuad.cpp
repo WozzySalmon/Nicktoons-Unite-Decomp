@@ -121,15 +121,14 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
                           (m_pUnkC->m_pUnk4->m_afSize[1] - m_pUnkC->m_pUnk4->m_afSize[0]) * pRandom->GetFloat();
 
     if (m_pUnkC->m_pUnk4->m_afLifeTime[0] == -1.0f && m_pUnkC->m_pUnk4->m_afLifeTime[1] == -1.0f)
-        pParticle->m_fAge = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+        pParticle->m_fLifeTime = m_pUnkC->m_pUnk4->m_afLifeTime[1];
     else
-        pParticle->m_fAge = m_pUnkC->m_pUnk4->m_afLifeTime[0] +
+        pParticle->m_fLifeTime = m_pUnkC->m_pUnk4->m_afLifeTime[0] +
                             (m_pUnkC->m_pUnk4->m_afLifeTime[1] - m_pUnkC->m_pUnk4->m_afLifeTime[0]) * pRandom->GetFloat();
 
-    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == 1)
-        pParticle->m_iUnk60 = 0;
-    else
-        pParticle->m_iUnk60 = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
+    pParticle->m_iUnk60 = ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == 1)
+                              ? 0
+                              : pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
 
     TUnk7F2346A0 *pData = m_pUnkC;
     TFLOAT afAngleRange[6];

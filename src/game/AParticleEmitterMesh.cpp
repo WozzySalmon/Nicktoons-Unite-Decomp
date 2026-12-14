@@ -89,9 +89,9 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
                           (m_pUnkC->m_pUnk4->m_afSize[1] - m_pUnkC->m_pUnk4->m_afSize[0]) * pRandom->GetFloat();
 
     if (m_pUnkC->m_pUnk4->m_afLifeTime[0] == -1.0f && m_pUnkC->m_pUnk4->m_afLifeTime[1] == -1.0f)
-        pParticle->m_fAge = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+        pParticle->m_fLifeTime = m_pUnkC->m_pUnk4->m_afLifeTime[1];
     else
-        pParticle->m_fAge = m_pUnkC->m_pUnk4->m_afLifeTime[0] +
+        pParticle->m_fLifeTime = m_pUnkC->m_pUnk4->m_afLifeTime[0] +
                             (m_pUnkC->m_pUnk4->m_afLifeTime[1] - m_pUnkC->m_pUnk4->m_afLifeTime[0]) * pRandom->GetFloat();
 
     TFLOAT fMinScale = m_pUnkC->m_pUnk4->m_afInitAngle[4];
