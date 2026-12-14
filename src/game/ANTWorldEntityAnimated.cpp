@@ -210,21 +210,22 @@ void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
     Unk7F05BF24(pModel, vCentre);
     TBOOL bVisible = TTRUE;
     TUnk7F2A7624 *pTransform = pModel->m_pUnk04;
-    TUnk7F2A7624 *pBounds = pTransform->m_pUnk04->m_pUnk00;
-    TVector4 vSphere;
-    vSphere = pBounds->m_Matrix.AsBasisVector4(BASISVECTOR_UP);
-    TFLOAT fZ = vSphere.z;
-    vSphere.z = vSphere.y;
-    vSphere.y = -fZ;
+    // The model's bounding sphere, turned from the file's z-up axes.
+    TSphere oSphere;
+    oSphere = pTransform->m_pModelInstance->m_pModel->GetLOD(0).m_BoundingSphere;
+    TFLOAT fZ = oSphere.m_Origin.z;
+    oSphere.m_Origin.z = oSphere.m_Origin.y;
+    oSphere.m_Origin.y = -fZ;
     const TVector3 &rcTranslation = pTransform->GetTranslation();
-    vCentre.x = vSphere.x + rcTranslation.x;
-    vCentre.y = vSphere.y + rcTranslation.y;
-    vCentre.w = 1.0f;
-    vCentre.z = vSphere.z + rcTranslation.z;
+    TVector4 &rCentre = vCentre;
+    rCentre.x = oSphere.m_Origin.x + rcTranslation.x;
+    rCentre.y = oSphere.m_Origin.y + rcTranslation.y;
+    rCentre.z = oSphere.m_Origin.z + rcTranslation.z;
+    rCentre.w = 1.0f;
 
     const TVector4 *pPlanes = (const TVector4 *)a_pPlanes;
     for (TINT i = 0; i < a_iCount; i++) {
-        if (pPlanes[i].x * vCentre.x + pPlanes[i].y * vCentre.y + pPlanes[i].z * vCentre.z - pPlanes[i].w < -vSphere.w) {
+        if (pPlanes[i].x * rCentre.x + pPlanes[i].y * rCentre.y + pPlanes[i].z * rCentre.z - pPlanes[i].w < -oSphere.m_fRadius) {
             bVisible = TFALSE;
             break;
         }

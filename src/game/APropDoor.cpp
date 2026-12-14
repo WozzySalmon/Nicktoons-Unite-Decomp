@@ -202,13 +202,14 @@ void APropDoor::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069CC4(m_bUnk188, "StayOpen");
     Unk7F13FE44();
 
-    TUnk7F2A7624 *pTransform;
+    TModel *pModel;
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        pTransform = oRef->m_pUnk04->m_pUnk04->m_pUnk00;
+        pModel = oRef->m_pUnk04->m_pModelInstance->m_pModel;
     }
-    pTransform->m_Matrix.AsBasisVector4(BASISVECTOR_UP).w *= 2.0f;
-    pTransform->m_fUnk0C *= 2.0f;
+    // Doubles the radius the model is culled with.
+    pModel->GetLOD(0).m_BoundingSphere.m_fRadius *= 2.0f;
+    pModel->m_fUnk0C *= 2.0f;
 }
 
 // Another stripped member: its -1.0f follows slot 34's constants.

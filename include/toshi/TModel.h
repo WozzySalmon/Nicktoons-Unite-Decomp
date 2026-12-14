@@ -164,12 +164,15 @@ public:
     TBOOL LoadTRB();
     TModelInstance *CreateInstance();
 
+    TModelLOD &GetLOD(TINT a_iLOD) { return m_LODs[a_iLOD]; }
+    const TModelLOD &GetLOD(TINT a_iLOD) const { return m_LODs[a_iLOD]; }
+
     static t_ModelLoaderTRBCallback ms_cbModelLoaderTRB __asm__("lbl_801960D8");
 
     TUINT32 m_eFlags;                          // 0x0
     TINT m_iNumInstances;                      // 0x4
     TINT m_iNumLODs;                           // 0x8
-    TFLOAT m_fUnk0C;                           // 0xC
+    TFLOAT m_fUnk0C;                           // 0xC: APropDoor doubles it with LOD 0's radius
     TSkeleton *m_pSkeleton;                    // 0x10
     TUINT8 m_aUnk14[0xC];                      // 0x14
     TModelLOD m_LODs[MAX_NUM_LODS];            // 0x20

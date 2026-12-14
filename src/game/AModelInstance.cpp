@@ -165,9 +165,9 @@ AModelInstance::AModelInstance(TUnk7F05ABDC *a_pModel, TUnk7F2A7624 *a_pTransfor
     Unk7F05C010(a_iUnk);
     m_pUnk90 = &m_vUnk20;
     m_pUnk94 = this;
-    TUINT8 *pHook = (TUINT8 *)m_pUnk04->m_pUnk04;
-    *(void **)(pHook + 0xC) = (void *)Unk7F05B9B0;
-    *(TVector4 ***)(pHook + 0x10) = (TVector4 **)&m_pUnk90;
+    TModelInstance *pInstance = m_pUnk04->m_pModelInstance;
+    pInstance->m_fnCustomRenderCb = (TModelInstance::t_CustomRenderCB)Unk7F05B9B0;
+    pInstance->m_pCustomRenderCbUserData = &m_pUnk90;
 }
 
 // The destructor: deletes the transform object. TRefCounted's destructor

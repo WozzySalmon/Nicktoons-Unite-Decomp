@@ -812,3 +812,17 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   0). Written with constant indices, every address folds into a
   displacement and the register allocation differs everywhere
   (TUnk7F1D41B4's constructor: 519 differing instructions to 0).
+
+- **Fields of a local vector written through a local reference
+  (`TVector4 &rCentre = vCentre;`).** The stores go out as `stfs f,4(rN)`
+  with `rN = r1 + offset` in a register (the first field as `offset(r1)`),
+  and a later loop that reads the fields through the same reference reuses
+  the stored values (`fmr f7,f12`) instead of reloading them; written to
+  `vCentre` directly, every field is reloaded from `offset(r1)`. Both
+  ANTWorldEntity culling overrides (`fn_7F08568C` 50 to 2 differing,
+  ANTWorldEntityStaticMesh) have it. A 16-byte copy from `lwz r7,32(r9);
+  addi r9,r9,32` (one folded offset) is a plain member at 0x20; the same
+  row reached through `TTransformObject::m_Matrix.AsBasisVector4` of a
+  second base class gives `addi r9,r9,16` twice, which means the pointer's
+  type is wrong (it was `TModel`'s LOD 0 bounding sphere, through
+  `TModel::GetLOD(0)`).

@@ -70,74 +70,63 @@ void ANTWorldEntityStaticMesh::Unk7F084118(const TVector4 &a_rcPosition)
     ANTWorldEntity::Unk7F084118(a_rcPosition);
 }
 
-void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pUnk, TINT a_iCount)
+void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pPlanes, TINT a_iCount)
 {
-    TINT iCount = a_iCount;
     TUnk7F059C10 *pMesh = &m_oUnkD0;
-    TBOOL bInside = TFALSE;
     if (!pMesh->Unk2C()) {
-        ANTWorldEntity::Unk7F083414(a_pUnk, a_iCount);
+        ANTWorldEntity::Unk7F083414(a_pPlanes, a_iCount);
         return;
     }
-    bInside = TTRUE;
+    TVector4 vCentre;
+    vCentre = m_oUnkD0.m_pUnk8->m_vUnk00;
+    TVector4 &rCentre = vCentre;
+    TBOOL bVisible = TTRUE;
+    // The model's bounding sphere, turned from the file's z-up axes.
+    TSphere oSphere;
+    oSphere = pMesh->m_pUnk2C->m_pUnk04->m_pModelInstance->m_pModel->GetLOD(0).m_BoundingSphere;
+    TFLOAT fZ = oSphere.m_Origin.z;
+    oSphere.m_Origin.z = oSphere.m_Origin.y;
+    oSphere.m_Origin.y = -fZ;
+    rCentre.x = oSphere.m_Origin.x + rCentre.x;
+    rCentre.y = oSphere.m_Origin.y + rCentre.y;
+    rCentre.z = oSphere.m_Origin.z + rCentre.z;
+    rCentre.w = 1.0f;
 
-    TUnk7F086FF4 *pFirst = pMesh->m_pUnk8;
-    TVector4 oSphere = pFirst->m_vUnk00;
-    TUnk7F2A7624 *pTransform = pMesh->m_pUnk2C->m_pUnk04;
-    TUnk7F2A7624 *pNext = pTransform->m_pUnk04;
-    TUnk7F2A7624 *pSecond = pNext->m_pUnk00;
-    TVector4 oOther;
-    oOther.x = pSecond->m_Matrix.m_f21;
-    oOther.y = pSecond->m_Matrix.m_f22;
-    oOther.z = pSecond->m_Matrix.m_f23;
-    oOther.w = pSecond->m_Matrix.m_f24;
-
-    oSphere.x = oOther.x + oSphere.x;
-    oSphere.y = -oOther.z + oSphere.y;
-    oSphere.z = oOther.y + oSphere.z;
-    oSphere.w = 1.0f;
-    TFLOAT fLimit = -oOther.w;
-
-    TVector4 *pPlane = (TVector4 *)a_pUnk;
-    for (TINT i = 0; i < iCount; i++, pPlane++) {
-        TFLOAT fDistance = pPlane->x * oSphere.x + pPlane->y * oSphere.z +
-                           pPlane->z * oSphere.y - pPlane->w;
-        if (fDistance < fLimit) {
-            bInside = TFALSE;
+    const TVector4 *pPlanes = (const TVector4 *)a_pPlanes;
+    for (TINT i = 0; i < a_iCount; i++) {
+        if (pPlanes[i].x * rCentre.x + pPlanes[i].y * rCentre.y + pPlanes[i].z * rCentre.z - pPlanes[i].w < -oSphere.m_fRadius) {
+            bVisible = TFALSE;
             break;
         }
     }
 
-    TINT iState;
-    if (!bInside) {
-        iState = 0;
-    } else {
-        TFLOAT fDistanceSq = TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), oSphere);
-        if (!(fDistanceSq >= 2500.0f))
-            iState = 2;
-        else
-            iState = 1;
-    }
+    // On screen: detail 0; off screen: 1 near the camera, 2 far from it.
+    if (bVisible)
+        SetUnkCC(0);
+    else if (!(TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), vCentre) >= 2500.0f))
+        SetUnkCC(1);
+    else
+        SetUnkCC(2);
 
-    if (iState != m_iUnkCC)
-        Unk7F084790((void *)iState, iCount);
-    m_iUnkCC = iState;
-
-    if (pMesh->m_iUnk24 != 0) {
-        if (!bInside)
+    if (m_oUnkD0.m_iUnk24 != 0) {
+        if (!bVisible)
             Unk7F082814(0);
-    } else if (bInside) {
+    } else if (bVisible) {
         Unk7F082814(1);
     }
 
-    if (bInside)
+    if (bVisible)
         m_ucUnkB8 |= 0x10;
     else
         m_ucUnkB8 &= ~0x10;
-    pMesh->m_iUnk24 = bInside;
+    m_oUnkD0.m_iUnk24 = bVisible;
 
-    if (Unk7F084614() != 0 && (m_ucUnkB8 & 0x10))
-        Unk7F083C50();
+    if (Unk7F084614()) {
+        if (m_ucUnkB8 & 0x10)
+            Unk7F083C50();
+        else
+            Unk7F084708();
+    }
 }
 
 void ANTWorldEntityStaticMesh::Unk7F084620(TFLOAT a_fUnk)

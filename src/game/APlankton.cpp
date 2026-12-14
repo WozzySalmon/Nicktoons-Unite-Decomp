@@ -160,13 +160,14 @@ APlankton::APlankton()
     Unk7F0C3BF4(0x260);
     Unk7F0C3C08(TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk10->m_fUnk04,
                 TUnk80195718::ms_pSingleton->m_pUnk10->m_fUnk08);
-    TUnk7F2A7624 *pTransform;
+    TModel *pModel;
     {
         TRef<AModelInstance> oRef(GetModelRef(this));
-        pTransform = oRef->m_pUnk04->m_pUnk04->m_pUnk00;
+        pModel = oRef->m_pUnk04->m_pModelInstance->m_pModel;
     }
-    pTransform->m_Matrix.AsBasisVector4(BASISVECTOR_UP).w *= 2.0f;
-    pTransform->m_fUnk0C *= 2.0f;
+    // Doubles the radius the model is culled with.
+    pModel->GetLOD(0).m_BoundingSphere.m_fRadius *= 2.0f;
+    pModel->m_fUnk0C *= 2.0f;
 }
 
 // Slot 35: limits the minions to half the spawn count each, and finds the

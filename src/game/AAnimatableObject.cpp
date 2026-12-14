@@ -67,7 +67,7 @@ TBOOL AAnimatableObject::Unk7F0207F8(const TCHAR *a_szName, TINT a_iUnk10, TINT 
         pTransform->m_uiFlags70 |= 4;
         pTransform->m_fUnk88 = 1.0f;
         m_bCreated = TTRUE;
-        m_oUnk18.SetSkeletonInstance((TSkeletonInstance *)m_refModelInstance->m_pUnk04->m_pUnk04->m_pUnk04);
+        m_oUnk18.SetSkeletonInstance(m_refModelInstance->m_pUnk04->m_pModelInstance->m_pSkeletonInstance);
         m_refAnimationSet = new ANamedAnimationSet(&lbl_80197624);
         ANamedAnimationSet *pSet = m_refAnimationSet;
         pSet->m_strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "default", TNULL);
@@ -86,7 +86,7 @@ TBOOL AAnimatableObject::Unk7F020AA0(TUnk7F021D50 *a_pType, TINT a_iUnk10, TINT 
         pTransform->m_uiFlags70 |= 4;
         pTransform->m_fUnk88 = 1.0f;
         m_bCreated = TTRUE;
-        m_oUnk18.SetSkeletonInstance((TSkeletonInstance *)m_refModelInstance->m_pUnk04->m_pUnk04->m_pUnk04);
+        m_oUnk18.SetSkeletonInstance(m_refModelInstance->m_pUnk04->m_pModelInstance->m_pSkeletonInstance);
         m_oUnk18.m_pNamedAnimationSet = a_pType->Unk7F022808();
     }
     return m_bCreated;
