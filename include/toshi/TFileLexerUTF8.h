@@ -57,12 +57,8 @@ public:
     public:
         Token() : m_eType(TFileLexer::TOKEN_EOF), m_iLine(0) {}
         Token(TokenType a_eType, TINT a_iLine) : m_eType(a_eType), m_iLine(a_iLine) {}
-        Token(TokenType a_eType, TINT a_iLine, const TPString8 &a_rcString)
-            : m_eType(a_eType), m_iLine(a_iLine)
-        {
-            m_uValue.pString = TNULL;
-            *(TPString8 *)&m_uValue.pString = a_rcString;
-        }
+        // Inline, defined in LexerT.cpp (it needs <new>).
+        Token(TokenType a_eType, TINT a_iLine, const TPString8 &a_rcString);
         Token(TINT a_iLine, TINT a_iValue) : m_eType(TFileLexer::TOKEN_INTEGER), m_iLine(a_iLine)
         {
             m_uValue.iValue = a_iValue;

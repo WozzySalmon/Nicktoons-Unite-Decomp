@@ -78,6 +78,15 @@ TFileLexerUTF8::~TFileLexerUTF8()
     // The emitter's and the defines' own destructors do the rest.
 }
 
+// The value is built in place and then assigned: the original tests the
+// placement address for null, stores 0 and compares it with the new string.
+inline TFileLexerUTF8::Token::Token(TokenType a_eType, TINT a_iLine, const TPString8 &a_rcString)
+    : m_eType(a_eType), m_iLine(a_iLine)
+{
+    new (&m_uValue.pString) TPString8();
+    *(TPString8 *)&m_uValue.pString = a_rcString;
+}
+
 static inline TBOOL IsAlpha(TINT a_iChar)
 {
     TINT8 iChar = (TINT8)a_iChar;
@@ -110,6 +119,12 @@ static inline TBOOL IsXDigit(TINT a_iChar)
 // two compares, being on separate reads) and read again after the join for
 // the sign test.
 #define LEXER_ISSPACE(c) (((((c) & 0xFF) >= 9 && ((c) & 0xFF) <= 13) || ((c) & 0xFF) == ' ') && !((TCHAR)(c) & ~0xFF))
+#define LEXER_ISALPHA(c) \
+    (((((c) & 0xFF) >= 'a' && ((c) & 0xFF) <= 'z') || (((c) & 0xFF) >= 'A' && ((c) & 0xFF) <= 'Z')) && !((TCHAR)(c) & ~0xFF))
+#define LEXER_ISDIGIT(c) (((c) & 0xFF) >= '0' && ((c) & 0xFF) <= '9' && !((TCHAR)(c) & ~0xFF))
+#define LEXER_ISXDIGIT(c) \
+    (((((c) & 0xFF) >= '0' && ((c) & 0xFF) <= '9') || (((c) & 0xFF) >= 'A' && ((c) & 0xFF) <= 'F') || \
+      (((c) & 0xFF) >= 'a' && ((c) & 0xFF) <= 'f')) && !((TCHAR)(c) & ~0xFF))
 
 static inline TCHAR ToLower(TINT a_iChar)
 {
@@ -266,21 +281,19 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
         }
     }
 
-    if (IsAlpha(iChar) || iChar == '_') {
+    if (LEXER_ISALPHA((TCHAR)iChar) || iChar == '_') {
         TBOOL bLowerCase = m_oFlags.IsSet(FLAG_LOWERCASE);
         TINT iLength = 1;
 
         if (bLowerCase)
-            s_acTFileLexerUTF8WordBuffer[0] = CharToLower(iChar);
+            s_acTFileLexerUTF8WordBuffer[0] = CharToLower((TCHAR)iChar);
         else
             s_acTFileLexerUTF8WordBuffer[0] = TCHAR(iChar);
         advance();
 
-        while (TTRUE) {
-            iChar = peek();
-            if (!IsAlNum(iChar) && iChar != '_' && (iChar != '\\' || m_iStringMode != 1))
-                break;
-            s_acTFileLexerUTF8WordBuffer[iLength++] = bLowerCase ? CharToLower(iChar) : TCHAR(iChar);
+        while (LEXER_ISALPHA(iChar = peek()) || LEXER_ISDIGIT(iChar = peek()) || iChar == '_' ||
+               (iChar == '\\' && m_iStringMode == 1)) {
+            s_acTFileLexerUTF8WordBuffer[iLength++] = bLowerCase ? CharToLower((TCHAR)iChar) : TCHAR(iChar);
             advance();
         }
 
@@ -288,13 +301,126 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
         return Token(TFileLexer::TOKEN_IDENT, m_iLine, TPString8::Create(TUnk80196050::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
     }
 
-    TBOOL bHasDigits;
+    if (LEXER_ISDIGIT((TCHAR)iChar) || iChar == '-' || (iChar == '.' && LEXER_ISDIGIT(peek(1)))) {
+        TBOOL bHasDigits = iChar != '-' && iChar != '.';
+        TINT iLength = 0;
+        TBOOL bFloat = TFALSE;
+        TBOOL bHex = TFALSE;
+        TBOOL bUnsigned = TFALSE;
 
-    if (IsDigit(iChar) || iChar == '-') {
-        bHasDigits = iChar != '-';
-    } else if (iChar == '.' && IsDigit(peek(1))) {
-        bHasDigits = TFALSE;
-    } else if (iChar == '"') {
+        if (iChar == '.') {
+            s_acTFileLexerUTF8WordBuffer[0] = '0';
+            bFloat = TTRUE;
+            iLength = 1;
+        }
+
+        s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+        advance();
+
+        if (peek() == 'x' || peek() == 'X') {
+            bHex = TTRUE;
+            iLength = 0;
+            if (LEXER_ISXDIGIT(peek(1))) {
+                advance();
+                bHasDigits = TTRUE;
+                while (LEXER_ISXDIGIT(iChar = peek())) {
+                    s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                    advance();
+                }
+                if (iChar == 'u') {
+                    bUnsigned = TTRUE;
+                    advance();
+                }
+            }
+        } else {
+            while (TTRUE) {
+                while (LEXER_ISDIGIT(iChar = peek())) {
+                    s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                    bHasDigits = TTRUE;
+                    advance();
+                }
+                if (iChar != '.')
+                    break;
+                if (bFloat) {
+                    ThrowError("Floating point number has multiple decimal places");
+                    return Token(TFileLexer::TOKEN_EOF, 0);
+                }
+                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                bFloat = TTRUE;
+                advance();
+            }
+
+            if (iChar == 'f' && bHasDigits) {
+                bFloat = TTRUE;
+                advance();
+            } else if (iChar == 'u' && bHasDigits) {
+                bUnsigned = TTRUE;
+                advance();
+            } else if ((iChar == 'e' || iChar == 'E') && bHasDigits) {
+                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                advance();
+                iChar = peek();
+                if (iChar != '+' && iChar != '-') {
+                    ThrowError("Exponential number not of form e+ or e-");
+                    return Token(TFileLexer::TOKEN_EOF, 0);
+                }
+                do {
+                    s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                    advance();
+                } while (LEXER_ISDIGIT(iChar = peek()));
+                if (iChar == 'f')
+                    advance();
+                bFloat = TTRUE;
+            } else if (iChar == '#') {
+                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                advance();
+                while (LEXER_ISALPHA(iChar = peek())) {
+                    s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                    advance();
+                }
+                bFloat = TTRUE;
+            }
+        }
+
+        s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
+
+        if (!bHasDigits)
+            return Token(TFileLexer::TOKEN_HYPHEN, m_iLine);
+
+        if (bUnsigned == TTRUE) {
+            if (bHex == TTRUE) {
+                TUINT32 uiValue;
+                Unk800080D0(s_acTFileLexerUTF8WordBuffer, "%x", &uiValue);
+                return Token(m_iLine, uiValue);
+            } else {
+                TUINT32 uiValue;
+                Unk800080D0(s_acTFileLexerUTF8WordBuffer, "%u", &uiValue);
+                return Token(m_iLine, uiValue);
+            }
+        }
+        if (bHex == TTRUE) {
+            TINT iValue;
+            Unk800080D0(s_acTFileLexerUTF8WordBuffer, "%x", &iValue);
+            return Token(m_iLine, iValue);
+        }
+        if (bFloat == TTRUE) {
+            TFLOAT fValue;
+            Unk800080D0(s_acTFileLexerUTF8WordBuffer, "%f", &fValue);
+            return Token(m_iLine, fValue);
+        }
+
+        TINT iValue = 0;
+        TINT i = s_acTFileLexerUTF8WordBuffer[0] == '-';
+        while (s_acTFileLexerUTF8WordBuffer[i] != '\0') {
+            iValue = iValue * 10 + s_acTFileLexerUTF8WordBuffer[i] - '0';
+            i++;
+        }
+        if (s_acTFileLexerUTF8WordBuffer[0] == '-')
+            iValue = -iValue;
+        return Token(m_iLine, iValue);
+    }
+
+    if (iChar == '"') {
         TINT iLength = 0;
         advance();
         iChar = peek();
@@ -325,152 +451,38 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
 
         advance();
         s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
-        return Token(bInclude ? TFileLexer::TOKEN_INCLUDE : TFileLexer::TOKEN_STRING, m_iLine,
-                     TPString8::Create(TUnk80196050::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
-    } else {
-        TokenType eType;
-
-        switch (iChar) {
-            case '!': eType = TFileLexer::TOKEN_EXCLAMATION; break;
-            case '#':
-                ThrowError("Found '#' in wrong place.  '#ifdef' statements must be at the start of a new line.");
-                return Token(TFileLexer::TOKEN_EOF, 0);
-            case '$': eType = TFileLexer::TOKEN_DOLLAR; break;
-            case '(': eType = TFileLexer::TOKEN_OPENPAREN; break;
-            case ')': eType = TFileLexer::TOKEN_CLOSEPAREN; break;
-            case '*': eType = TFileLexer::TOKEN_ASTERISK; break;
-            case ',': eType = TFileLexer::TOKEN_COMMA; break;
-            case '.': eType = TFileLexer::TOKEN_DOT; break;
-            case ':': eType = TFileLexer::TOKEN_COLON; break;
-            case ';': eType = TFileLexer::TOKEN_SEMI; break;
-            case '<': eType = TFileLexer::TOKEN_LESSTHAN; break;
-            case '=': eType = TFileLexer::TOKEN_EQUAL; break;
-            case '>': eType = TFileLexer::TOKEN_GREATERTHAN; break;
-            case '[': eType = TFileLexer::TOKEN_OPENSQR; break;
-            case ']': eType = TFileLexer::TOKEN_CLOSESQR; break;
-            case '{': eType = TFileLexer::TOKEN_OPENBRACE; break;
-            case '}': eType = TFileLexer::TOKEN_CLOSEBRACE; break;
-            default: {
-                TCHAR szError[128];
-                TStringManager::String8Format(szError, sizeof(szError), "Invalid character 0x%04x '%c'", iChar, iChar);
-                ThrowError(szError);
-                return Token(TFileLexer::TOKEN_EOF, 0);
-            }
-        }
-        advance();
-        return Token(eType, m_iLine);
+        TokenType eType = bInclude ? TFileLexer::TOKEN_INCLUDE : TFileLexer::TOKEN_STRING;
+        return Token(eType, m_iLine, TPString8::Create(TUnk80196050::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
     }
 
-    TINT iLength = 0;
-    TBOOL bFloat = TFALSE;
-    TBOOL bHex = TFALSE;
-    TBOOL bUnsigned = TFALSE;
-
-    if (iChar == '.') {
-        s_acTFileLexerUTF8WordBuffer[0] = '0';
-        bFloat = TTRUE;
-        iLength = 1;
-    }
-
-    s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
-    advance();
-    iChar = peek();
-
-    if (iChar == 'x' || iChar == 'X') {
-        iLength = 0;
-        bHex = TTRUE;
-        if (IsXDigit(peek(1))) {
-            bHasDigits = TTRUE;
-            while (TTRUE) {
-                advance();
-                iChar = peek();
-                if (!IsXDigit(iChar))
-                    break;
-                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
-            }
-            if (iChar == 'u') {
-                bUnsigned = TTRUE;
-                advance();
-            }
-        }
-    } else {
-        while (TTRUE) {
-            iChar = peek();
-            if (IsDigit(iChar)) {
-                bHasDigits = TTRUE;
-            } else if (iChar == '.') {
-                if (bFloat) {
-                    ThrowError("Floating point number has multiple decimal places");
-                    return Token(TFileLexer::TOKEN_EOF, 0);
-                }
-                bFloat = TTRUE;
-            } else {
-                break;
-            }
-            s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
-            advance();
-        }
-
-        if (iChar == 'f' && bHasDigits) {
-            bFloat = TTRUE;
-            advance();
-        } else if (iChar == 'u' && bHasDigits) {
-            bUnsigned = TTRUE;
-            advance();
-        } else if ((iChar == 'e' || iChar == 'E') && bHasDigits) {
-            s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
-            advance();
-            iChar = peek();
-            if (iChar != '+' && iChar != '-') {
-                ThrowError("Exponential number not of form e+ or e-");
-                return Token(TFileLexer::TOKEN_EOF, 0);
-            }
-            do {
-                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
-                advance();
-                iChar = peek();
-            } while (IsDigit(iChar));
-            bFloat = TTRUE;
-            if (iChar == 'f')
-                advance();
-        } else if (iChar == '#') {
-            s_acTFileLexerUTF8WordBuffer[iLength++] = '#';
-            advance();
-            while (IsAlpha(peek())) {
-                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(peek());
-                advance();
-            }
-            bFloat = TTRUE;
+    switch (iChar) {
+        case ';': advance(); return Token(TFileLexer::TOKEN_SEMI, m_iLine);
+        case ':': advance(); return Token(TFileLexer::TOKEN_COLON, m_iLine);
+        case ',': advance(); return Token(TFileLexer::TOKEN_COMMA, m_iLine);
+        case '.': advance(); return Token(TFileLexer::TOKEN_DOT, m_iLine);
+        case '*': advance(); return Token(TFileLexer::TOKEN_ASTERISK, m_iLine);
+        case '$': advance(); return Token(TFileLexer::TOKEN_DOLLAR, m_iLine);
+        case '[': advance(); return Token(TFileLexer::TOKEN_OPENSQR, m_iLine);
+        case ']': advance(); return Token(TFileLexer::TOKEN_CLOSESQR, m_iLine);
+        case '{': advance(); return Token(TFileLexer::TOKEN_OPENBRACE, m_iLine);
+        case '}': advance(); return Token(TFileLexer::TOKEN_CLOSEBRACE, m_iLine);
+        case '(': advance(); return Token(TFileLexer::TOKEN_OPENPAREN, m_iLine);
+        case ')': advance(); return Token(TFileLexer::TOKEN_CLOSEPAREN, m_iLine);
+        case '<': advance(); return Token(TFileLexer::TOKEN_LESSTHAN, m_iLine);
+        case '>': advance(); return Token(TFileLexer::TOKEN_GREATERTHAN, m_iLine);
+        case '=': advance(); return Token(TFileLexer::TOKEN_EQUAL, m_iLine);
+        case '!': advance(); return Token(TFileLexer::TOKEN_EXCLAMATION, m_iLine);
+        case '-': advance(); return Token(TFileLexer::TOKEN_HYPHEN, m_iLine);
+        case '#':
+            ThrowError("Found '#' in wrong place.  '#ifdef' statements must be at the start of a new line.");
+            return Token(TFileLexer::TOKEN_EOF, 0);
+        default: {
+            TCHAR szError[128];
+            TStringManager::String8Format(szError, sizeof(szError), "Invalid character 0x%04x '%c'", iChar, iChar);
+            ThrowError(szError);
+            return Token(TFileLexer::TOKEN_EOF, 0);
         }
     }
-
-    s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
-
-    if (!bHasDigits)
-        return Token(TFileLexer::TOKEN_HYPHEN, m_iLine);
-
-    if (bUnsigned) {
-        TUINT32 uiValue = 0;
-        Unk800080D0(s_acTFileLexerUTF8WordBuffer, bHex ? "%x" : "%u", &uiValue);
-        return Token(m_iLine, uiValue);
-    }
-    if (bHex) {
-        TINT iValue = 0;
-        Unk800080D0(s_acTFileLexerUTF8WordBuffer, "%x", &iValue);
-        return Token(m_iLine, iValue);
-    }
-    if (bFloat) {
-        TFLOAT fValue = 0.0f;
-        Unk800080D0(s_acTFileLexerUTF8WordBuffer, "%f", &fValue);
-        return Token(m_iLine, fValue);
-    }
-
-    TINT iValue = 0;
-    TBOOL bNegate = s_acTFileLexerUTF8WordBuffer[0] == '-';
-    const TCHAR *pcChar = &s_acTFileLexerUTF8WordBuffer[bNegate ? 1 : 0];
-    while (*pcChar != '\0')
-        iValue = iValue * 10 + *(pcChar++) - '0';
-    return Token(m_iLine, bNegate ? -iValue : iValue);
 }
 
 
