@@ -53,12 +53,13 @@ AAIWaypoint *AAIPath::ShortcutPath(AAIWaypoint *a_pStart, AAIWaypoint *a_pTarget
 {
     if (a_pTarget->m_vPosition.IsEqual(a_rvPosition) != 1) {
         AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+        T2DList<AAIWaypoint> &rPath = m_Path;
         pWaypoint->m_vPosition = a_rvPosition;
         pWaypoint->m_fRadius = 0.01f;
         pWaypoint->m_pNode = TNULL;
         for (TINT i = 0; i >= 0; i--)
             (&pWaypoint->m_uiFlags)[i] = 0;
-        m_Path.InsertAfter(m_Path.Unk7F1BD934(a_pTarget), pWaypoint);
+        rPath.InsertAfter(rPath.Unk7F1BD934(a_pTarget), pWaypoint);
         RemoveWaypoints(a_pStart, a_pTarget);
         return pWaypoint;
     }
