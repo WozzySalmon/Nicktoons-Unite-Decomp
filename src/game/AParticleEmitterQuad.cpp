@@ -6,6 +6,7 @@
 // after "bad_alloc", so the file includes the header that brings them.
 #include "toshi/TTextureFactory.h"
 #include "game/AParticleEmitterQuad.h"
+#include "toshi/TVector2.h"
 #include "toshi/TVector3.h"
 #include "game/AParticleEmitStrategy.h"
 #include "game/ARandom.h"
@@ -127,43 +128,34 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     else
         pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMaxLife);
 
-    pParticle->m_iUnk60 = ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == 1)
-                              ? 0
-                              : pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
+    TINT iIndex;
+    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == TTRUE)
+        iIndex = 0;
+    else
+        iIndex = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
+    pParticle->m_iUnk60 = iIndex;
 
     TUnk7F2346A0 *pData = m_pUnkC;
-    TFLOAT afAngleRange[6];
-    afAngleRange[0] = pData->m_pUnk4->m_afInitAngularSpeed[0];
-    afAngleRange[1] = pData->m_pUnk4->m_afInitAngularSpeed[1];
-    afAngleRange[2] = pData->m_pUnk4->m_afInitAngularSpeed[2];
-    afAngleRange[3] = pData->m_pUnk4->m_afInitAngularSpeed[3];
-    afAngleRange[4] = pData->m_pUnk4->m_afInitAngularSpeed[4];
-    afAngleRange[5] = pData->m_pUnk4->m_afInitAngularSpeed[5];
-    TFLOAT fAngle1 = afAngleRange[0] + (afAngleRange[1] - afAngleRange[0]) * pRandom->GetFloat();
-    TFLOAT fAngle2 = afAngleRange[2] + (afAngleRange[3] - afAngleRange[2]) * pRandom->GetFloat();
-    TVector4 vAngle(fAngle1, fAngle2,
-                    afAngleRange[4] + (afAngleRange[5] - afAngleRange[4]) * pRandom->GetFloat(), 1.0f);
+    TVector2 vAngleRangeX(&pData->m_pUnk4->m_afInitAngularSpeed[0]);
+    TVector2 vAngleRangeY(&pData->m_pUnk4->m_afInitAngularSpeed[2]);
+    TVector2 vAngleRangeZ(&pData->m_pUnk4->m_afInitAngularSpeed[4]);
+    TVector4 vAngle(pRandom->GetFloatMinMax(vAngleRangeX.x, vAngleRangeX.y), pRandom->GetFloatMinMax(vAngleRangeY.x, vAngleRangeY.y),
+                    pRandom->GetFloatMinMax(vAngleRangeZ.x, vAngleRangeZ.y), 1.0f);
     if (pParticle->m_uiUnk68 & 1)
         pParticle->m_vUnk40.z = vAngle.z;
     else if (!(pParticle->m_uiUnk68 & 4))
-        pParticle->m_vUnk40 = vAngle;
+        pParticle->SetUnk40(vAngle);
 
     pData = m_pUnkC;
-    TFLOAT afSpeedRange[6];
-    afSpeedRange[0] = pData->m_pUnk4->m_afInitAngularSpeed[0];
-    afSpeedRange[1] = pData->m_pUnk4->m_afInitAngularSpeed[1];
-    afSpeedRange[2] = pData->m_pUnk4->m_afInitAngularSpeed[2];
-    afSpeedRange[3] = pData->m_pUnk4->m_afInitAngularSpeed[3];
-    afSpeedRange[4] = pData->m_pUnk4->m_afInitAngularSpeed[4];
-    afSpeedRange[5] = pData->m_pUnk4->m_afInitAngularSpeed[5];
-    TFLOAT fSpeed1 = afSpeedRange[0] + (afSpeedRange[1] - afSpeedRange[0]) * pRandom->GetFloat();
-    TFLOAT fSpeed2 = afSpeedRange[2] + (afSpeedRange[3] - afSpeedRange[2]) * pRandom->GetFloat();
-    TVector4 vSpeed(fSpeed1, fSpeed2,
-                    afSpeedRange[4] + (afSpeedRange[5] - afSpeedRange[4]) * pRandom->GetFloat(), 1.0f);
+    TVector2 vSpeedRangeX(&pData->m_pUnk4->m_afInitAngularSpeed[0]);
+    TVector2 vSpeedRangeY(&pData->m_pUnk4->m_afInitAngularSpeed[2]);
+    TVector2 vSpeedRangeZ(&pData->m_pUnk4->m_afInitAngularSpeed[4]);
+    TVector4 vSpeed(pRandom->GetFloatMinMax(vSpeedRangeX.x, vSpeedRangeX.y), pRandom->GetFloatMinMax(vSpeedRangeY.x, vSpeedRangeY.y),
+                    pRandom->GetFloatMinMax(vSpeedRangeZ.x, vSpeedRangeZ.y), 1.0f);
     if ((pParticle->m_uiUnk68 & 1) || (pParticle->m_uiUnk68 & 4))
         pParticle->m_vUnk30.z = vSpeed.z;
     else if (!(pParticle->m_uiUnk68 & 4))
-        pParticle->m_vUnk30 = vSpeed;
+        pParticle->SetUnk30(vSpeed);
 
     TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiUnk74;
     TUINT32 uiTo = m_pUnkC->m_pUnk4->m_uiUnk78;

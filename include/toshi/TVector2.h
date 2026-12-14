@@ -14,9 +14,17 @@ public:
         x = a_fX;
         y = a_fY;
     }
+    // OpenJPOG's Set from a two-float array.
+    void Set(const TFLOAT a_pfVec[2])
+    {
+        x = a_pfVec[0];
+        y = a_pfVec[1];
+    }
 
     TVector2() {}
     TVector2(TFLOAT a_fX, TFLOAT a_fY) { Set(a_fX, a_fY); }
+    // OpenJPOG's constructor from a two-float array.
+    TVector2(const TFLOAT a_pfVec[2]) { Set(a_pfVec); }
     // As in OpenBarnyard. With it a TVector2 local gets its stack slot where
     // it is declared (the AI network editor's PickGround needs that).
     TVector2(const TVector2 &a_rcOther) { *this = a_rcOther; }

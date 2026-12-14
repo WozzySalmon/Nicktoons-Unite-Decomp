@@ -90,9 +90,12 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     else
         pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMaxLife);
 
-    pParticle->m_iUnk60 = ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == TTRUE)
-                              ? 0
-                              : pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
+    TINT iIndex;
+    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == TTRUE)
+        iIndex = 0;
+    else
+        iIndex = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
+    pParticle->m_iUnk60 = iIndex;
 
     TFLOAT fMinAngle = m_pUnkC->m_pUnk4->m_afInitAngle[4];
     TFLOAT fMaxAngle = m_pUnkC->m_pUnk4->m_afInitAngle[5];
