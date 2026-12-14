@@ -265,105 +265,93 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
+// The holder passed as a TObject. Casting a reference parameter leaves out
+// the pointer cast's null test.
+static inline ANTWorldEntity &AsWorldEntity(TObject &a_rObject)
+{
+    return static_cast<ANTWorldEntity &>(a_rObject);
+}
+
 void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
 {
-    if (a_iId == 0x88) {
-        m_pUnk194 = static_cast<ANTWorldEntity *>(static_cast<TObject *>(a_pObject));
+    switch (a_iId) {
+    case 0x88:
+        // Picked up: remember the holder.
+        m_pUnk194 = &AsWorldEntity(*static_cast<TObject *>(a_pObject));
         m_iUnk198 = 1;
         return;
-    }
-    if (a_iId < 0x68 || a_iId > 0x8A)
-        return;
-
-    if (a_iId == 0x68) {
-        Unk7F08461C(0);
-        m_iUnk248 = 1;
-        return;
-    }
-
-    ANTWorldEntity *pEntity = Unk7F169D44();
-    if (pEntity != TNULL) {
-        TVector4 oDiff = pEntity->m_vTranslation - m_vTranslation;
-        TVector4 oDir = oDiff;
-        oDir.NormaliseXZ();
-        TVector4 oUp = Unk7F084050();
-        TBOOL bFound = 0;
-        if (oDir.Unk7F299154(oUp) + oDir.Unk7F299154(oDiff) > 0.0f ||
-            TVector4::DistanceXZ(pEntity->m_vTranslation, m_vTranslation) <= 0.25f)
-            bFound = 1;
-        if (bFound) {
-            TFLOAT fScale = Unk7F312088(2.0f * TMath::Abs(oUp.y - pEntity->m_vTranslation.y) / m_fUnk184);
-            m_vUnk170 = oDiff;
-            m_vUnk170.w = 0.0f;
-            m_vUnk170.Divide(fScale);
-            TFLOAT fMag = m_vUnk170.Magnitude();
-            if (fMag > 5.0f || fMag < 0.5f) {
-                TMath::Clip(fMag, 0.5f, 5.0f);
-                TVector4 oStep = oDiff;
-                oStep.Divide(TVector4::DistanceXZ(m_vTranslation, pEntity->m_vTranslation) / fMag);
-                m_vUnk170 = oStep;
-                m_vUnk170.w = 0.0f;
-                m_vUnk170.w = TMath::Abs(oUp.y - pEntity->m_vTranslation.y) / fMag - fMag * 9.0f;
-            }
-            m_iUnk20C = 1;
-            m_pUnk210 = pEntity;
-            if (fScale > 0.3f) {
-                m_vUnk170.x = pEntity->m_vTranslation.x - m_vTranslation.x;
-                m_vUnk170.y = pEntity->m_vTranslation.y - m_vTranslation.y;
-                m_vUnk170.z = pEntity->m_vTranslation.z - m_vTranslation.z;
-                Unk7F083FF4(pEntity->Unk7F083F24());
-            } else {
-                TMatrix44 oMatrix = pEntity->Unk7F083F24();
-                m_vTranslation = Unk7F084050();
-                TQuaternion oQuat;
-                oQuat.Unk7F293890(oMatrix);
-                m_qUnk230 = oQuat;
-                m_qUnk220.Unk7F293890(pEntity->Unk7F083F24());
-                m_fUnk244 = 0.0f;
-                m_fUnk240 = 1.0f / fScale;
-            }
-        } else {
-            m_pUnk210 = TNULL;
-            m_iUnk20C = 0;
-            TVector4 oDir = Unk7F084050();
-            m_vUnk170 = oDir;
-            m_vUnk170.w = 1.0f;
-            m_vUnk170.NormaliseXZ();
-            if (a_iId == 0x89) {
-                m_vUnk170.x *= 1.5f;
-                m_vUnk170.y *= 1.5f;
-                m_vUnk170.w = -1.5f;
-            } else {
-                m_vUnk170.x *= s_vAPropPickupable.x / m_fUnk190;
-                m_vUnk170.y *= s_vAPropPickupable.z / m_fUnk190;
-                m_vUnk170.w = s_vAPropPickupable.y / m_fUnk190;
+    case 0x89:
+    case 0x8A: {
+        // Thrown: at the target in front of the holder if there is one,
+        // otherwise forwards.
+        TVector4 oDir;
+        ANTWorldEntity *pEntity = Unk7F169D44();
+        if (pEntity != TNULL) {
+            TBOOL bFound = TFALSE;
+            oDir = pEntity->m_vTranslation - m_vTranslation;
+            oDir.NormaliseXZ();
+            TVector4 oFacing = m_pUnk194->Unk7F084050();
+            if (oDir.x * oFacing.x + oDir.z * oFacing.z > 0.0f ||
+                !(TVector4::DistanceXZ(pEntity->m_vTranslation, m_vTranslation) >= 0.25f))
+                bFound = TTRUE;
+            if (bFound) {
+                TFLOAT fTime = Unk7F312088(2.0f * TMath::Abs(m_vTranslation.y - pEntity->m_vTranslation.y) / m_fUnk184);
+                m_vUnk170 = pEntity->m_vTranslation - m_vTranslation;
+                m_vUnk170.y = 0.0f;
+                m_vUnk170.Divide(fTime);
+                TFLOAT fSpeed = m_vUnk170.Magnitude();
+                if (fSpeed > 5.0f || !(fSpeed >= 0.5f)) {
+                    TMath::Clip(fSpeed, 0.5f, 5.0f);
+                    fTime = TVector4::DistanceXZ(m_vTranslation, pEntity->m_vTranslation) / fSpeed;
+                    m_vUnk170 = (pEntity->m_vTranslation - m_vTranslation) / fTime;
+                    m_vUnk170.y = TMath::Abs(m_vTranslation.y - pEntity->m_vTranslation.y) / fTime - fTime * 9.0f;
+                }
+                m_iUnk20C = 1;
+                m_pUnk210 = pEntity;
+                if (!(fTime <= 0.3f)) {
+                    m_qUnk230.Unk7F293890(Unk7F083F24());
+                    m_qUnk220.Unk7F293890(pEntity->Unk7F083F24());
+                    m_fUnk244 = 0.0f;
+                    m_fUnk240 = 1.0f / fTime;
+                } else {
+                    TMatrix44 oMatrix = pEntity->Unk7F083F24();
+                    oMatrix.SetTranslation(m_vTranslation);
+                    Unk7F083FF4(oMatrix);
+                }
+                goto done;
             }
         }
-    } else {
         m_pUnk210 = TNULL;
         m_iUnk20C = 0;
-        TVector4 oDir = Unk7F084050();
-        m_vUnk170 = oDir;
+        m_vUnk170 = m_pUnk194->Unk7F084050();
         m_vUnk170.w = 1.0f;
         m_vUnk170.NormaliseXZ();
         if (a_iId == 0x89) {
             m_vUnk170.x *= 1.5f;
-            m_vUnk170.y *= 1.5f;
-            m_vUnk170.w = -1.5f;
+            m_vUnk170.z *= 1.5f;
+            m_vUnk170.y = -1.5f;
         } else {
-            m_vUnk170.x *= s_vAPropPickupable.x / m_fUnk190;
-            m_vUnk170.y *= s_vAPropPickupable.z / m_fUnk190;
-            m_vUnk170.w = s_vAPropPickupable.y / m_fUnk190;
+            TFLOAT fX = s_vAPropPickupable.x / m_fUnk190;
+            TFLOAT fZ = s_vAPropPickupable.z / m_fUnk190;
+            m_vUnk170.y = s_vAPropPickupable.y / m_fUnk190;
+            m_vUnk170.x *= fX;
+            m_vUnk170.z *= fZ;
         }
+    done:
+        m_iUnk198 = 0;
+        m_ucUnkB8 |= 0x40;
+        m_iUnk180 = a_iId == 0x8A;
+        m_fUnk1F4 = 5.0f;
+        m_iUnk1F0 = 1;
+        m_iUnk204 = 0;
+        m_iUnk19C = 1;
+        return;
     }
-
-    m_iUnk198 = 0;
-    m_ucUnkB8 |= 0x40;
-    m_iUnk180 = (a_iId > 0x8A) ? 1 : 0;
-    m_fUnk1F4 = 5.0f;
-    m_iUnk1F0 = 1;
-    m_iUnk204 = 0;
-    m_iUnk19C = 1;
+    case 0x68:
+        Unk7F08461C(0);
+        m_iUnk248 = 1;
+        return;
+    }
 }
 
 void APropPickupable::Unk84(TINT a_iUnk)
