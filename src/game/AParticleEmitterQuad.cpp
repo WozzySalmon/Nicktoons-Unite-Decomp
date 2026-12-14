@@ -6,6 +6,7 @@
 // after "bad_alloc", so the file includes the header that brings them.
 #include "toshi/TTextureFactory.h"
 #include "game/AParticleEmitterQuad.h"
+#include "toshi/TVector3.h"
 #include "game/AParticleEmitStrategy.h"
 #include "game/ARandom.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -34,6 +35,34 @@ TObject *AParticleEmitterQuad::CreateTObject() { return new (g_pUnk800E86D0[0]) 
 
 AParticleEmitterQuad::AParticleEmitterQuad() {}
 
+// OpenBarnyard's TMatrix44::GetEulerXYZ, inlined here (its compares in the
+// negated forms the original's cror/bso branches come from). Kept out of
+// TMatrix44.h: an unused inline's float constants would be added to the
+// .rodata of every unit that includes it.
+static inline void GetEulerXYZ(const TMatrix44 &a_rMatrix, TVector3 &a_rOutVec)
+{
+    TFLOAT fVal1 = a_rMatrix.m_f31;
+    if (!(fVal1 >= -1.0f))
+        fVal1 = -1.0f;
+    if (!(fVal1 <= 1.0f))
+        fVal1 = 1.0f;
+
+    TFLOAT fVal2 = TMath::Unk7F312088(1.0f - fVal1 * fVal1);
+    if (!(a_rMatrix.m_f11 >= 0.0f) && !(a_rMatrix.m_f33 >= 0.0f))
+        fVal2 = -fVal2;
+
+    if (fVal2 > 0.001f || !(fVal2 >= -0.001f)) {
+        TFLOAT fVal3 = 1.0f / fVal2;
+        a_rOutVec.x = TMath::Unk7F3115AC(a_rMatrix.m_f32 * fVal3, a_rMatrix.m_f33 * fVal3);
+        a_rOutVec.y = TMath::Unk7F3115AC(fVal1, fVal2);
+        a_rOutVec.z = TMath::Unk7F3115AC(a_rMatrix.m_f21 * fVal3, a_rMatrix.m_f11 * fVal3);
+    } else {
+        a_rOutVec.x = TMath::Unk7F3115AC(-a_rMatrix.m_f32, a_rMatrix.m_f22);
+        a_rOutVec.y = -TMath::Unk7F311380(fVal1);
+        a_rOutVec.z = 0.0f;
+    }
+}
+
 AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
 {
     if (Unk7F233F84() == 0)
@@ -55,27 +84,28 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     }
 
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vPosition;
-        vPosition.x -= rOrigin.x;
-        vPosition.y -= rOrigin.y;
-        vPosition.z -= rOrigin.z;
+        TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
+        vPosition -= vOrigin;
     }
 
-    TFLOAT fMin = m_pUnkC->m_afUnk70[0];
-    TFLOAT fMax = m_pUnkC->m_afUnk70[1];
-    if (fMin == -1.0f || fMax == -1.0f) {
+    TFLOAT fMin, fMax;
+    if (m_pUnkC->m_afUnk70[0] != -1.0f && m_pUnkC->m_afUnk70[1] != -1.0f) {
+        fMin = m_pUnkC->m_afUnk70[0];
+        fMax = m_pUnkC->m_afUnk70[1];
+    } else {
         fMin = m_pUnkC->m_pUnk4->m_afInitSpeed[0];
         fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
     }
-    vDirection.Multiply(fMin == fMax ? fMin : fMin + (fMax - fMin) * pRandom->GetFloat());
+    if (fMin == fMax)
+        vDirection.Multiply(fMin);
+    else
+        vDirection.Multiply(fMin + (fMax - fMin) * pRandom->GetFloat());
     pParticle->m_vUnk20 = vDirection;
 
-    TVector4 vScaled;
-    vScaled = vDirection * a_fUnused;
-    vPosition.Add(vScaled);
+    vPosition += vDirection * a_fUnused;
 
     if (m_pUnkC->m_iUnk14 == 0) {
-        pParticle->m_vUnk10 = vPosition;
+        pParticle->SetPosition(vPosition + m_pUnkC->m_pUnk0->m_vDirection * 0.005f);
     } else {
         TVector4 vRandom;
         vRandom.Multiply(m_pUnkC->m_avUnk50[0], pRandom->GetFloat());
@@ -96,33 +126,44 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
         pParticle->m_fAge = m_pUnkC->m_pUnk4->m_afLifeTime[0] +
                             (m_pUnkC->m_pUnk4->m_afLifeTime[1] - m_pUnkC->m_pUnk4->m_afLifeTime[0]) * pRandom->GetFloat();
 
-    TFLOAT fMinScale = m_pUnkC->m_pUnk4->m_afInitAngle[4];
-    TFLOAT fMaxScale = m_pUnkC->m_pUnk4->m_afInitAngle[5];
-    TFLOAT fScale1 = fMinScale + (fMaxScale - fMinScale) * pRandom->GetFloat();
-    TFLOAT fScale2 = fMinScale + (fMaxScale - fMinScale) * pRandom->GetFloat();
-    TFLOAT fScale3 = fMinScale + (fMaxScale - fMinScale) * pRandom->GetFloat();
-    if (!(pParticle->m_uiUnk68 & 1) && !(pParticle->m_uiUnk68 & 4)) {
-        pParticle->m_vUnk40.x = fScale1;
-        pParticle->m_vUnk40.y = fScale2;
-    }
-    if ((pParticle->m_uiUnk68 & 1) || (pParticle->m_uiUnk68 & 4))
-        pParticle->m_vUnk40.z = fScale3;
+    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == 1)
+        pParticle->m_iUnk60 = 0;
+    else
+        pParticle->m_iUnk60 = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
 
-    TFLOAT fRotMin1 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[0];
-    TFLOAT fRotMax1 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[1];
-    TFLOAT fRotMin2 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[2];
-    TFLOAT fRotMax2 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[3];
-    TFLOAT fRotMin3 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[4];
-    TFLOAT fRotMax3 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[5];
-    TFLOAT fRot1 = fRotMin1 + (fRotMax1 - fRotMin1) * pRandom->GetFloat();
-    TFLOAT fRot2 = fRotMin2 + (fRotMax2 - fRotMin2) * pRandom->GetFloat();
-    TFLOAT fRot3 = fRotMin3 + (fRotMax3 - fRotMin3) * pRandom->GetFloat();
-    if (!(pParticle->m_uiUnk68 & 1) && !(pParticle->m_uiUnk68 & 4)) {
-        pParticle->m_vUnk30.x = fRot1;
-        pParticle->m_vUnk30.y = fRot2;
-    }
+    TUnk7F2346A0 *pData = m_pUnkC;
+    TFLOAT afAngleRange[6];
+    afAngleRange[0] = pData->m_pUnk4->m_afInitAngularSpeed[0];
+    afAngleRange[1] = pData->m_pUnk4->m_afInitAngularSpeed[1];
+    afAngleRange[2] = pData->m_pUnk4->m_afInitAngularSpeed[2];
+    afAngleRange[3] = pData->m_pUnk4->m_afInitAngularSpeed[3];
+    afAngleRange[4] = pData->m_pUnk4->m_afInitAngularSpeed[4];
+    afAngleRange[5] = pData->m_pUnk4->m_afInitAngularSpeed[5];
+    TFLOAT fAngle1 = afAngleRange[0] + (afAngleRange[1] - afAngleRange[0]) * pRandom->GetFloat();
+    TFLOAT fAngle2 = afAngleRange[2] + (afAngleRange[3] - afAngleRange[2]) * pRandom->GetFloat();
+    TVector4 vAngle(fAngle1, fAngle2,
+                    afAngleRange[4] + (afAngleRange[5] - afAngleRange[4]) * pRandom->GetFloat(), 1.0f);
+    if (pParticle->m_uiUnk68 & 1)
+        pParticle->m_vUnk40.z = vAngle.z;
+    else if (!(pParticle->m_uiUnk68 & 4))
+        pParticle->m_vUnk40 = vAngle;
+
+    pData = m_pUnkC;
+    TFLOAT afSpeedRange[6];
+    afSpeedRange[0] = pData->m_pUnk4->m_afInitAngularSpeed[0];
+    afSpeedRange[1] = pData->m_pUnk4->m_afInitAngularSpeed[1];
+    afSpeedRange[2] = pData->m_pUnk4->m_afInitAngularSpeed[2];
+    afSpeedRange[3] = pData->m_pUnk4->m_afInitAngularSpeed[3];
+    afSpeedRange[4] = pData->m_pUnk4->m_afInitAngularSpeed[4];
+    afSpeedRange[5] = pData->m_pUnk4->m_afInitAngularSpeed[5];
+    TFLOAT fSpeed1 = afSpeedRange[0] + (afSpeedRange[1] - afSpeedRange[0]) * pRandom->GetFloat();
+    TFLOAT fSpeed2 = afSpeedRange[2] + (afSpeedRange[3] - afSpeedRange[2]) * pRandom->GetFloat();
+    TVector4 vSpeed(fSpeed1, fSpeed2,
+                    afSpeedRange[4] + (afSpeedRange[5] - afSpeedRange[4]) * pRandom->GetFloat(), 1.0f);
     if ((pParticle->m_uiUnk68 & 1) || (pParticle->m_uiUnk68 & 4))
-        pParticle->m_vUnk30.z = fRot3;
+        pParticle->m_vUnk30.z = vSpeed.z;
+    else if (!(pParticle->m_uiUnk68 & 4))
+        pParticle->m_vUnk30 = vSpeed;
 
     TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiUnk74;
     TUINT32 uiTo = m_pUnkC->m_pUnk4->m_uiUnk78;
@@ -144,54 +185,33 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
                                 (TUINT32)(TINT)((TINT)(uiToD - uiFromD) * fT + uiFromD);
     }
 
-    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == 1)
-        pParticle->m_iUnk60 = 0;
-    else
-        pParticle->m_iUnk60 = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
-
     // The quad's remaining data: an orthonormal basis around the emitter's
     // direction, turned into the Euler angles the particle renders with.
     TVector4 vDir = m_pUnkC->m_pUnk0->m_vDirection;
     TVector4 vUp = TVector4::VEC_NEGY;
-    if (lbl_801984E8 >= TMath::Abs(vDir.Unk7F299154(TVector4::VEC_NEGY)))
+    if (!(lbl_801984E8 >= TMath::Abs(vDir.Unk7F299154(vUp))))
         vUp = TVector4::VEC_POSZ;
 
     TVector4 vRight;
     vRight.CrossProduct(vDir, vUp);
     vRight.Normalise();
-    TVector4 vNormal;
-    vNormal.CrossProduct(vDir, vRight);
-    vNormal.Normalise();
+    vUp.CrossProduct(vDir, vRight);
+    vUp.Normalise();
     vRight.w = 0.0f;
-    vNormal.w = 0.0f;
+    vUp.w = 0.0f;
     vDir.w = 0.0f;
 
-    TFLOAT fX = vDir.x;
-    if (!(fX >= -1.0f))
-        fX = -1.0f;
-    if (!(fX <= 1.0f))
-        fX = 1.0f;
-    TFLOAT fSin = TMath::Unk7F312088(1.0f - fX * fX);
-    if (!(vRight.x <= 1.0f) || !(vDir.z <= 1.0f))
-        fSin = -fSin;
-
-    TFLOAT fAngleX, fAngleY, fAngleZ;
-    if (!(fSin <= 0.001f) || !(fSin >= -0.001f)) {
-        TFLOAT fInv = 1.0f / fSin;
-        fAngleX = TMath::Unk7F3115AC(vDir.y * fInv, vDir.z * fInv);
-        fAngleY = TMath::Unk7F3115AC(fX, fSin);
-        fAngleZ = TMath::Unk7F3115AC(vNormal.x * fInv, vRight.x * fInv);
-    } else {
-        fAngleX = TMath::Unk7F3115AC(-vDir.y, vNormal.y);
-        fAngleY = -TMath::Unk7F311380(fX);
-        fAngleZ = 0.0f;
-    }
-
-    if (pParticle->m_uiUnk68 & 1) {
-        pParticle->m_vUnk40.z = fAngleZ;
-    } else if (!(pParticle->m_uiUnk68 & 4)) {
-        pParticle->m_vUnk40.Set(fAngleX, fAngleY, fAngleZ, 1.0f);
-    }
+    TMatrix44 oBasis;
+    oBasis.AsBasisVector4(BASISVECTOR_RIGHT) = vRight;
+    oBasis.AsBasisVector4(BASISVECTOR_UP) = vUp;
+    oBasis.AsBasisVector4(BASISVECTOR_FORWARD) = vDir;
+    TVector3 vEuler;
+    GetEulerXYZ(oBasis, vEuler);
+    TVector4 vAngles(vEuler.x, vEuler.y, vEuler.z, 1.0f);
+    if (pParticle->m_uiUnk68 & 1)
+        pParticle->m_vUnk40.z = vAngles.z;
+    else if (!(pParticle->m_uiUnk68 & 4))
+        pParticle->m_vUnk40 = vAngles;
     return pParticle;
 }
 
