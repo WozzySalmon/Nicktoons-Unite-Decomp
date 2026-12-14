@@ -710,37 +710,49 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
     TMatrix44 oMatrix;
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
     Unk7F067DE0Bone(a_pList, pCollision->m_iBoneID, &oMatrix);
-    TVector4 vCentre = m_vUnk00;
-    TMatrix44::TransformVector(vCentre, oMatrix, vCentre);
-    TFLOAT fNear;
-    TFLOAT fFar;
-    if (!TMath::RayVsCircle3D(*(TVector3 *)a_pStart, *(TVector3 *)a_pDirection, *(TVector3 *)&vCentre, m_fUnk10, fNear, fFar))
-        return TFALSE;
-    if (!(fNear <= *a_pfDistance))
-        return TFALSE;
+    {
+        TVector4 vCentre = m_vUnk00;
+        TMatrix44::TransformVector(vCentre, oMatrix, vCentre);
+        TFLOAT fNear;
+        TFLOAT fFar;
+        if (!TMath::RayVsCircle3D(*(TVector3 *)a_pStart, *(TVector3 *)a_pDirection, *(TVector3 *)&vCentre, m_fUnk10, fNear, fFar))
+            return TFALSE;
+        if (!(fNear <= *a_pfDistance))
+            return TFALSE;
+    }
 
-    TBOOL bFound = TTRUE;
-    TFLOAT aRay[6] = {a_pStart->x, a_pStart->y, a_pStart->z, a_pDirection->x, a_pDirection->y, a_pDirection->z};
+    TBOOL bFound;
+    TFLOAT aRay[6];
+    aRay[0] = a_pStart->x;
+    aRay[1] = a_pStart->y;
+    aRay[2] = a_pStart->z;
+    aRay[3] = a_pDirection->x;
+    aRay[4] = a_pDirection->y;
+    aRay[5] = a_pDirection->z;
     TUnk80195910Query *pQuery = (TUnk80195910Query *)lbl_80195910;
-    pQuery->m_iUnk8C = 0;
     pQuery->m_iUnk88 = 0;
-    pQuery->m_pUnk5C = (TUINT8 *)pQuery + 0x90;
+    pQuery->m_iUnk8C = 0;
     pQuery->m_fUnk84 = *a_pfDistance;
-    Unk7F2546E8(lbl_80195910, aRay, Unk7F067414(), &oMatrix, (TINT *)((TUINT8 *)lbl_80195910 + 0xA0));
-    if (!(pQuery->m_iUnk0 & 4))
+    pQuery->m_pUnk5C = (TUINT8 *)lbl_80195910 + 0x90;
+    bFound = TTRUE;
+    TUnk7F251EE0 *pMesh = Unk7F067414();
+    Unk7F2546E8(lbl_80195910, aRay, pMesh, &oMatrix, (TINT *)((TUINT8 *)lbl_80195910 + 0xA0));
+    if (!(((TUnk80195910Query *)lbl_80195910)->m_iUnk0 & 4))
         bFound = TFALSE;
     if (bFound) {
         TModelCollisionData *pGroupData = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-        TINT iHits = pQuery->m_iUnk94 >> 2;
+        TINT iHits = ((TUnk80195910Query *)lbl_80195910)->m_iUnk94 >> 2;
         TFLOAT fBest = *a_pfDistance;
         TINT iBest = -1;
-        TBOOL bHasHits = a_pHits != TNULL;
         for (TINT k = 0; k < iHits; k++) {
-            TFLOAT fHit = pQuery->m_pUnk98[k].m_fUnk4;
-            TINT iFace = pQuery->m_pUnk98[k].m_iUnk0;
-            if (fHit < fBest) {
+            TUnk80195910Hit *pHit = &((TUnk80195910Query *)lbl_80195910)->m_pUnk98[k];
+            TFLOAT fHit = pHit->m_fUnk4;
+            if (!(fHit >= fBest)) {
+                TINT iFace = pHit->m_iUnk0;
                 TINT iGroup = pGroupData->Unk7F2A4EE0(iFace);
-                TBOOL bMatch = (pGroupData->m_vecCollGroups[iGroup].uiUnk3 & a_iMask) != 0;
+                TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
+                TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
+                TBOOL bMatch = (pGroup->uiUnk3 & a_iMask) != 0;
                 if (bMatch) {
                     fBest = fHit;
                     iBest = iFace;
@@ -748,27 +760,27 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
             }
         }
         if (iBest != -1) {
-            if (bHasHits) {
+            if (a_pHits) {
                 for (TINT i = 0; i < a_pHits->Unk7F00FCA4(); i++) {
-                    if (a_pHits->m_aHits[i].m_fUnkC > fBest) {
-                        TUnk7F063540HitsIterator itHit(a_pHits, i);
-                        a_pHits->Unk7F0675DC(itHit);
+                    if (!(a_pHits->m_aHits[i].m_fUnkC <= fBest)) {
+                        a_pHits->Unk7F0675DC(TUnk7F063540HitsIterator(a_pHits, i));
                     }
                 }
             }
         } else {
             bFound = TFALSE;
         }
-        if (bHasHits) {
+        if (a_pHits) {
             for (TINT k = 0; k < iHits; k++) {
-                TFLOAT fHit = pQuery->m_pUnk98[k].m_fUnk4;
-                TINT iGroup = pGroupData->Unk7F2A4EE0(pQuery->m_pUnk98[k].m_iUnk0);
+                TUnk80195910Hit *pHit = &((TUnk80195910Query *)lbl_80195910)->m_pUnk98[k];
+                TFLOAT fHit = pHit->m_fUnk4;
+                TINT iGroup = pGroupData->Unk7F2A4EE0(pHit->m_iUnk0);
                 if (pGroupData->m_vecCollGroups[iGroup].uiUnk3 & a_iMask) {
                     TUnk7F0649Hit *pRecord = a_pHits->Unk7F00FCAC();
                     pRecord->m_iUnk0 = (TINT)a_pList;
                     pRecord->m_iUnk4 = m_iUnk18;
+                    pRecord->m_iUnk8 = pHit->m_iUnk0;
                     pRecord->m_fUnkC = fHit;
-                    pRecord->m_iUnk8 = pQuery->m_pUnk98[k].m_iUnk0;
                 }
             }
             if (bFound) {
