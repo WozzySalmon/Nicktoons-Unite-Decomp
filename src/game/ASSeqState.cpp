@@ -2,6 +2,7 @@
 // (include/game/ASSeqState.h), the state that plays a scripted sequence.
 
 #include <new>
+#include "toshi/TVector2.h"
 // Nothing here uses them, but the original's .rodata has these strings
 // after "bad_alloc".
 #include "toshi/TRenderName.h"
@@ -355,34 +356,27 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
 {
     const TFLOAT fIconOffset = 25.0f;
     TUnk7F2AE5C0 *pIcon = TNULL;
-    TINT iSlot = 0;
-    if (m_aiUnk148[0] == 0) {
-        m_aiUnk148[0] = 1;
-        pIcon = &m_aUnk158[0];
-    } else {
-        for (iSlot = 1; iSlot <= 3; iSlot++) {
-            if (m_aiUnk148[iSlot] == 0) {
-                m_aiUnk148[iSlot] = 1;
-                pIcon = &m_aUnk158[iSlot];
-                break;
-            }
+    TINT iSlot;
+    for (iSlot = 0; iSlot < 4; iSlot++) {
+        if (m_aiUnk148[iSlot] == 0) {
+            m_aiUnk148[iSlot] = 1;
+            pIcon = &m_aUnk158[iSlot];
+            break;
         }
     }
-    const TCHAR *szMatlib = Unk7F23EC34(a_iCharacter);
-    if (szMatlib) {
-        m_aiUnk138[iSlot] = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(szMatlib);
+    if (Unk7F23EC34(a_iCharacter)) {
+        m_aiUnk138[iSlot] = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(Unk7F23EC34(a_iCharacter));
         Unk7F2AEFB4();
     }
     TUnk7F2AECAC *pEntry = Unk7F23E918(a_iCharacter);
     pIcon->Unk7F2AE640((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                 (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    TFLOAT af0[2], af1[2], af2[2], af3[2];
-    if (a_iUnk == 0) {
-        af0[0] = (TFLOAT)pEntry->m_fUnk1C; af0[1] = (TFLOAT)pEntry->m_fUnk20;
-        af1[0] = (TFLOAT)pEntry->m_fUnk24; af1[1] = (TFLOAT)pEntry->m_fUnk28;
-        af2[0] = (TFLOAT)pEntry->m_fUnk2C; af2[1] = (TFLOAT)pEntry->m_fUnk30;
-        af3[0] = (TFLOAT)pEntry->m_fUnk34; af3[1] = (TFLOAT)pEntry->m_fUnk38;
-        pIcon->Unk7F2AE684( pEntry->m_pUnk18, af0, af1, af2, af3);
+        if (a_iUnk == 0) {
+        TVector2 vUV0(pEntry->m_fUnk1C, pEntry->m_fUnk20);
+        TVector2 vUV1(pEntry->m_fUnk24, pEntry->m_fUnk28);
+        TVector2 vUV2(pEntry->m_fUnk2C, pEntry->m_fUnk30);
+        TVector2 vUV3(pEntry->m_fUnk34, pEntry->m_fUnk38);
+        pIcon->Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         if (m_pUnk130 == TNULL) {
             pIcon->m_iUnk2C = a_iUnk;
             pIcon->m_iUnk30 = 6;
@@ -391,17 +385,16 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         } else {
             pIcon->m_iUnk2C = 5;
             pIcon->m_iUnk30 = 3;
-            pIcon->m_oTransform.m_aVectors[0].y = -25.0f;
-            pIcon->m_oTransform.m_aVectors[1].x = 0.0f;
+            pIcon->GetTransform().SetTranslation(-25.0f, 0.0f);
             m_pUnk130->AddChildTail(pIcon);
         }
         m_pUnk130 = pIcon;
     } else {
-        af0[0] = (TFLOAT)pEntry->m_fUnk24; af0[1] = (TFLOAT)pEntry->m_fUnk28;
-        af1[0] = (TFLOAT)pEntry->m_fUnk1C; af1[1] = (TFLOAT)pEntry->m_fUnk20;
-        af2[0] = (TFLOAT)pEntry->m_fUnk34; af2[1] = (TFLOAT)pEntry->m_fUnk38;
-        af3[0] = (TFLOAT)pEntry->m_fUnk2C; af3[1] = (TFLOAT)pEntry->m_fUnk30;
-        pIcon->Unk7F2AE684( pEntry->m_pUnk18, af0, af1, af2, af3);
+        TVector2 vUV0(pEntry->m_fUnk24, pEntry->m_fUnk28);
+        TVector2 vUV1(pEntry->m_fUnk1C, pEntry->m_fUnk20);
+        TVector2 vUV2(pEntry->m_fUnk34, pEntry->m_fUnk38);
+        TVector2 vUV3(pEntry->m_fUnk2C, pEntry->m_fUnk30);
+        pIcon->Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         if (m_pUnk134 == TNULL) {
             pIcon->m_iUnk2C = 2;
             pIcon->m_iUnk30 = 8;
@@ -410,8 +403,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         } else {
             pIcon->m_iUnk2C = 3;
             pIcon->m_iUnk30 = 5;
-            pIcon->m_oTransform.m_aVectors[0].y = fIconOffset;
-            pIcon->m_oTransform.m_aVectors[1].x = 0.0f;
+            pIcon->GetTransform().SetTranslation(fIconOffset, 0.0f);
             m_pUnk134->AddChildTail(pIcon);
         }
         m_pUnk134 = pIcon;
@@ -419,20 +411,29 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
     pIcon->m_uiFlags |= 1u;
     if ((TUINT)(a_iCharacter - 5) <= 3U) {
         TUnk7F2AE5C0 *pName = &m_oUnk318;
-        TUnk7F2AECAC *pTitle = Unk7F2AECAC("JimmyHair");
-        pName->Unk7F2AE640((TFLOAT)(TINT)(pTitle->m_iUnk10 - pTitle->m_iUnk08),
-                    (TFLOAT)(TINT)(pTitle->m_iUnk14 - pTitle->m_iUnk0C));
-        pName->Unk7F2AE684( pTitle->m_pUnk18, af0, af1, af2, af3);
+        pEntry = Unk7F2AECAC("JimmyHair");
+        pName->Unk7F2AE640((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
+                    (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+        if (a_iUnk == 0) {
+            TVector2 vUV0(pEntry->m_fUnk1C, pEntry->m_fUnk20);
+            TVector2 vUV1(pEntry->m_fUnk24, pEntry->m_fUnk28);
+            TVector2 vUV2(pEntry->m_fUnk2C, pEntry->m_fUnk30);
+            TVector2 vUV3(pEntry->m_fUnk34, pEntry->m_fUnk38);
+            pName->Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+        } else {
+            TVector2 vUV0(pEntry->m_fUnk24, pEntry->m_fUnk28);
+            TVector2 vUV1(pEntry->m_fUnk1C, pEntry->m_fUnk20);
+            TVector2 vUV2(pEntry->m_fUnk34, pEntry->m_fUnk38);
+            TVector2 vUV3(pEntry->m_fUnk2C, pEntry->m_fUnk30);
+            pName->Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+        }
         pName->m_iUnk2C = 1;
         pName->m_iUnk30 = 7;
         pName->m_uiFlags |= 1u;
-        if (a_iUnk == 0) {
-            m_oUnk318.m_oTransform.m_aVectors[2].x = 9.0f;
-            m_oUnk318.m_oTransform.m_aVectors[2].y = 1.0f;
-        } else {
-            m_oUnk318.m_oTransform.m_aVectors[2].x = -9.0f;
-            m_oUnk318.m_oTransform.m_aVectors[2].y = 1.0f;
-        }
+        if (a_iUnk == 0)
+            m_oUnk318.GetTransform().SetTranslation(9.0f, 1.0f);
+        else
+            m_oUnk318.GetTransform().SetTranslation(-9.0f, 1.0f);
         pIcon->AddChildTail(pName);
     }
 }
