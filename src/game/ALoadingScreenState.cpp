@@ -58,10 +58,6 @@ void ALoadingScreenState::OnInsertion()
     TINT iGroup;
     TINT iSeven;
     TINT iColour;
-    // FRAMEGAP: the original's frame is 16 bytes bigger (an unused 8-byte
-    // slot at sp+0x20 before the int-to-float temporary, and r19 saved), and
-    // it keeps &oString in a saved register (addi r20,r1,8, set beside
-    // pGroup) for the destructor call. Everything else matches.
     m_iUnkD8 = g_oTheApp.GetUnkD0Flag();
     g_oTheApp.SetUnkD0Flag(iZero);
 
@@ -114,7 +110,10 @@ void ALoadingScreenState::OnInsertion()
     }
 
     oString += "NTSC";
-    m_pPictureB4->SetTexture(oString.m_pBuffer);
+    // Read through a reference (it keeps &oString in a saved register for
+    // the destructor, as in the original).
+    TString8 &rString = oString;
+    m_pPictureB4->SetTexture(rString.m_pBuffer);
 
     const TCHAR *const *pGroup = s_apszLoadingScreens[iGroup];
     pRoot->GetDimensions(fWidth, fHeight);
@@ -162,10 +161,10 @@ void ALoadingScreenState::OnInsertion()
 
     TFLOAT fScale = Unk7F2AD1B8(pFontCC);
     void *pString = T2Locale::ms_pSingleton->GetString(0xF2);
-    pText = new TUnk7F2AE940();
+    TUnk7F2AE940 *pText2 = new TUnk7F2AE940();
     TUnk801956C0 *pFontC0 = TUnk801956C0::ms_pSingleton;
-    m_pTextD4 = pText;
-    Unk7F2AE9D0(pText, pFontC0, Unk7F2AD250(pFontC0, pString, fOne));
+    m_pTextD4 = pText2;
+    Unk7F2AE9D0(pText2, pFontC0, Unk7F2AD250(pFontC0, pString, fOne));
     m_pTextD4->SetText((const TWCHAR *)pString);
     m_pTextD4->Unk7F2AC944(0.0f, fScale * 0.75f, 0.0f);
     m_pTextD4->SetUnk58(1);

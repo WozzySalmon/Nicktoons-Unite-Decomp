@@ -128,7 +128,7 @@ class ALoadingScreenState : public ANTGameState {
     TDECLARE_CLASS();
 
 public:
-    ALoadingScreenState();
+    ALoadingScreenState() TSTRIPPED;
     ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass);
     virtual ~ALoadingScreenState();
 
