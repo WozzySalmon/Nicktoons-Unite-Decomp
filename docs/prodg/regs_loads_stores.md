@@ -629,6 +629,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   instead of reusing the first variable; one variable gives one register
   and drops the `mr` (ADeathZone and AHardDeathZone's slot 34). The same
   happens to a member address (`addi r30, r27, 0x1c0` then `mr r28, r30`).
+- **`subi r0, rA, 0xc; mr r3, r0` in an `else` branch and `subi r3, rA,
+  0xc` in the `then` branch: GCSE moved an expression used after the
+  join into both branches.** The source computes the value only in the
+  `else` (`else if (NODE(p) != pHole) m_pFirstHole = NODE(p);`) and again
+  after the `if`; partial redundancy elimination adds it to the other
+  branch and passes it on in one register. A variable defined before the
+  `if` gives a single `subi` ahead of the branch instead (TMemory::Alloc).
+- **`& ~(a - 1)` and `& -a` give the same value but not the same code:**
+  `-a` comes out as `neg` scheduled in the middle of the address sum,
+  `~(a - 1)` as a `neg` placed first, and the different register use
+  changed which parameter got which saved register (TMemory::Alloc's
+  `TAlignPointerUp`).
 
 <!-- archive: L2322-L2330 -->
 - **An 8-byte local object passed by address to several calls: a

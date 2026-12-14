@@ -718,6 +718,15 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   cast) should become plain indexing, `for (i = 0; i < Size(); i++)
   m_pData[i].F();`: the loop pass makes the offset register itself, and
   the indexed form can order the setup differently (fn_7F061054).
+- **An array index rebuilt each pass (`slwi r0,rI,2; lwzx rX,rBase,r0`,
+  base hoisted, the shifted index kept in a register for a later `stwx`)
+  where we get one derived pointer stepped by 4:** the original's loop
+  counter is assigned again inside the loop, so the loop pass doesn't
+  treat it as an induction variable and doesn't strength-reduce the
+  index. In TMemory::Alloc the split path stores the new hole's free-list
+  index in the loop counter itself (`uiNodeId = MapSizeToFreeList(...)`
+  before returning) instead of a new local.
+
 
 ## Findings from TRenderInterface
 
