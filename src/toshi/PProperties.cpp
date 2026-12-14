@@ -38,36 +38,38 @@ TPString8 TUnk7F284E8C::Unk7F285290(const TUnk7F285290 &a_rcString)
 PPropertyValue *TUnk7F284E8C::Unk7F2852D8(const TUnk7F2852D8Value &a_rcValue)
 {
     PPropertyValue *pResult = TNULL;
-    switch (a_rcValue.m_sRaw.m_iType) {
+    switch ((TUINT)a_rcValue.m_sRaw.m_iType) {
     case 0:
-        return new PPropertyValue((TINT)a_rcValue.m_sRaw.m_uValue.m_iValue);
+        pResult = new PPropertyValue((TINT)a_rcValue.m_sRaw.m_uValue.m_iValue);
+        break;
     case 1:
-        return new PPropertyValue((TUINT32)a_rcValue.m_sRaw.m_uValue.m_uiValue);
+        pResult = new PPropertyValue((TUINT32)a_rcValue.m_sRaw.m_uValue.m_uiValue);
+        break;
     case 2:
-        return new PPropertyValue(a_rcValue.m_sRaw.m_uValue.m_fValue);
+        pResult = new PPropertyValue(a_rcValue.m_sRaw.m_uValue.m_fValue);
+        break;
     case 3: {
         TINT bValue = 1;
         if (a_rcValue.m_sRaw.m_uValue.m_iValue == 0)
             bValue = 0;
-        return new PPropertyValue((unsigned char)bValue);
+        pResult = new PPropertyValue((unsigned char)bValue);
+        break;
     }
     case 4:
-        return new PPropertyValue(Unk7F284E8C(a_rcValue.m_sRaw.m_uValue.m_pSymbol));
+        pResult = new PPropertyValue(Unk7F284E8C(a_rcValue.m_sRaw.m_uValue.m_pSymbol));
+        break;
     case 5: {
         PPropertyName *pName = Unk7F284EE0(*a_rcValue.m_sRaw.m_uValue.m_pName);
         pResult = new PPropertyValue(*pName);
         if (pName != TNULL)
             delete pName;
-        return pResult;
-    }
-    case 6:
-        return new PPropertyValue(Unk7F284FCC(*a_rcValue.m_sRaw.m_uValue.m_pArray));
-    case 7: {
-        TPString8 strString = Unk7F285290(a_rcValue.m_oString);
-        pResult = new PPropertyValue(strString);
         break;
     }
-    default:
+    case 7:
+        pResult = new PPropertyValue(Unk7F285290(a_rcValue.m_oString));
+        break;
+    case 6:
+        pResult = new PPropertyValue(Unk7F284FCC(*a_rcValue.m_sRaw.m_uValue.m_pArray));
         break;
     }
     return pResult;
