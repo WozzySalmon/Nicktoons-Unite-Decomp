@@ -680,3 +680,4 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `newlib_gui_misc.md:53` (L1008-L1008) — The object of a call is loaded after its by-value arguments
 - `newlib_gui_misc.md:56` (L1010-L1010) — `memset` then field stores is a brace initialiser
 - `newlib_gui_misc.md:61` (L1569-L1578) — A clamped int stored as a byte: go through a `TUINT8` local.
+- `regs_loads_stores.md:778` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose

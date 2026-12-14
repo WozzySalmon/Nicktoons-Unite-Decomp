@@ -774,3 +774,13 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   `fRoot`/`fScale` (tied) and the three diagonal cases share two variables
   declared after it (not tied). The z case there is written once and reached
   with a `goto` from the "x is largest" test, as the original's layout shows.
+
+- **`addi rT, rP, OFF` then `OFF(rP)`, `4(rT)`, `8(rT)`:** the fields are
+  read through a reference local (`const TVector3 &r = p->m_v;`); CSE folds
+  only the first use back into `OFF(rP)`. `p->m_v.y` gives `OFF+4(rP)`.
+  An `addi r3, r1, N; mr r4, r3` before `F(this, this, other)` is an inline
+  member (`operator+=(a) { F(*this, a); }`): written as `m.F(m, other)` at
+  the call site, `&m` gets hoisted into a saved register instead
+  (`ASkinShaderHAL::Render`). A transposed 3x4 copy
+  (`(k*16 + i*48) + base`) needs a 2D member, `s[i].m[k][j] = inv.m[j][k]`
+  (GX `Mtx`, `TUnk30`).
