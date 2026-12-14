@@ -13,6 +13,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Unordered-aware float comparisons:** `cror un, eq, lt` (`so` in objdump)
   before a branch comes from `<=` (`if (!(a <= b))`), and `cror un, eq, gt`
   comes from `>=` (`if (!(a >= b))`). `a > b` / `a < b` compile differently.
+  The original never branches with `bge`/`ble`/`bns` after `fcmpu`, so any
+  of those in our code is a compare written the wrong way:
+  `tools/fpbranches.py` lists the near misses that have one (it fixed seven
+  functions and, with the rest of the compares, matched AWalkerShockwave).
 
 <!-- archive: L461-L464 -->
 - **Sums of products:** In `a * b + c * d`, GCC computes the *second*

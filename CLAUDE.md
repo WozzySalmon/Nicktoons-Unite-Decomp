@@ -89,6 +89,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      block here but not in the original (or the reverse), check
      `fncmp ... -- -fno-sched-interblock` and run `tools/scheddump.sh SRC
      FUNC_REGEX` to see the scheduler's regions (see `docs/prodg_notes.md`).
+   - When float branches differ: the original never has `bge`/`ble`/`bns`
+     after `fcmpu`; `tools/fpbranches.py` lists near misses that do (rewrite
+     the compare as `!(a < b)`, `!(a <= b)` or `!(a >= b)`, see
+     `docs/prodg/floats_math.md`).
    - When the original loads every value before a group of stores, try an
      existing inline setter instead of the field writes:
      `tools/trysub.py PATTERN REPLACEMENT FILES...` tries a regex rewrite at

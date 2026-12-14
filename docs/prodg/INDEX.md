@@ -386,7 +386,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 
 - `floats_math.md:8` (L455-L457) — Booleans and bit tests
-- `floats_math.md:13` (L458-L460) — Unordered-aware float comparisons
+- `floats_math.md:13` (L458-L460) — Unordered-aware float comparisons; `tools/fpbranches.py` finds compiled `bge`/`ble`/`bns` after `fcmpu` (never in the original)
 - `floats_math.md:18` (L461-L464) — Sums of products
 - `floats_math.md:24` (L534-L536) — Float constants across calls
 - `floats_math.md:29` (L644-L646) — A float or `TBOOL` result with a constant in a `||` chain
