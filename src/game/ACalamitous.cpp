@@ -1042,8 +1042,11 @@ void ACalamitous::Unk7F1176B0()
     AProjectileAirBlastGrenade *pGrenade =
         (AProjectileAirBlastGrenade *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vPosition, vVelocity);
     if (pGrenade) {
-        pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, g_fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x9C, vPosition.AsVector3(), -1.0f);
+        TFLOAT fTwoPi = g_fTwoPi;
+        pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
+        // A plain cast, not AsVector3(): the inline's this register would
+        // stand in for the position's address here.
+        ASoundManager::ms_pSingleton->Unk7F03CE84(0x9C, reinterpret_cast<TVector3 &>(vPosition), -1.0f);
     }
 }
 
