@@ -2529,3 +2529,4 @@ Unk7F189BE0__22AProjectileWaterCannonRC8TVector4	game/AProjectileWaterCannon	7F1
 Unk7F12E6C4__18APropGeneratorMain	game/APropGeneratorMain	7F12E6C4	claude	2026-12-14	closer	sweep: matrix row stores with SetBasisVector4 (OpenToshi's) instead of AsBasisVector4() =
 Unk7F054764__12TUnk7F053798P12TUnk7F054400	game/Unk7F054400	7F054764	claude	2026-12-14	closer	sweep: matrix row stores with SetBasisVector4 (OpenToshi's) instead of AsBasisVector4() =
 fn_7F1E7F18	game/Unk7F1E7DC8	7F1E7F18	claude	2026-12-14	closer	sweep: matrix row stores with SetBasisVector4 (OpenToshi's) instead of AsBasisVector4() =
+Unk7F12E6C4__18APropGeneratorMain	game/APropGeneratorMain	7F12E6C4	claude	2026-12-14	closer	Negate3(vRow) for the up row, timers cleared 1EC then 1F0: 20 -> 11 differ. Left: the right/forward Negate3 schedule (in-place Negate3 there is worse)

@@ -576,7 +576,7 @@ void APropGeneratorMain::Unk7F12E6C4()
     TMatrix44 mFrame = TMatrix44::IDENTITY;
     mFrame.Unk7F2933F8(TVector4::VEC_POSY, vDir);
     TVector4 vRow = mFrame.AsBasisVector4(BASISVECTOR_UP);
-    vRow.Negate3();
+    vRow.Negate3(vRow);
     mFrame.AsBasisVector4(BASISVECTOR_UP) = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
     mFrame.SetBasisVector4(BASISVECTOR_FORWARD, vRow);
     mFrame.GetTranslation() = m_vTranslation;
@@ -640,8 +640,8 @@ void APropGeneratorMain::Unk7F12E6C4()
         vForward.w = 1.0f;
         m_pEffect1DC = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019703C, vPos, vForward, 1);
     }
-    m_fTimer1F0 = 0.0f;
     m_fTimer1EC = 0.0f;
+    m_fTimer1F0 = 0.0f;
 }
 
 void APropGeneratorMain::Unk7F12F144(TFLOAT a_fDeltaTime)
