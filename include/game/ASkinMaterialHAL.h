@@ -22,7 +22,6 @@ public:
     virtual void SetBlendMode(BLENDMODE a_eBlendMode);
 
     void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk);
-    TBOOL Unk7F04A264(TTexture *a_pTexture);
 
     TOrderTable *m_pOrderTable; // 0x58
     TINT m_iUnk5C;              // 0x5C, not set by the constructor

@@ -4,6 +4,7 @@
 #include "toshi/TRenderInterface.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk7F053798.h"
+#include "game/ASkinMeshHAL.h"
 #include "game/TUnk80195870.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/TTRB.h"
@@ -54,7 +55,7 @@ void AModelLoader::Unk7F06095C(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
             TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
             TUnkSkinMeshData *pData = static_cast<TUnkSkinMeshData *>(a_pTRB->GetSymbolAddress(szName));
             ASkinMesh *pMesh = pShader->CreateMesh(0);
-            static_cast<ASkinMaterialHAL *>(reinterpret_cast<TMaterial *>(pMesh))->Unk7F04A264(reinterpret_cast<TTexture *>(pData));
+            static_cast<ASkinMeshHAL *>(pMesh)->Unk7F04A264(reinterpret_cast<TUnk7F049C5CTex *>(pData));
             TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
             if (pMaterial == TNULL) {
                 pMaterial = pShader->CreateMaterial(0);

@@ -356,7 +356,7 @@ void TUnk7F049A14Entry::Unk7F049A14()
 }
 
 ASkinMeshHAL::ASkinMeshHAL()
-    : m_iUnk20(0)
+    : m_pUnk20(TNULL)
 {
 }
 
@@ -503,19 +503,18 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         pTex->m_pUnk0C[i].Unk7F049A14();
 }
 
-TBOOL ASkinMaterialHAL::Unk7F04A264(TTexture *a_pTexture)
+TBOOL ASkinMeshHAL::Unk7F04A264(TUnk7F049C5CTex *a_pData)
 {
-    OnDestroy();
-    m_pTextures[3] = a_pTexture;
+    Validate();
+    m_pUnk20 = a_pData;
 
-    // The original re-reads m_pTextures[3] (not the argument) on every
+    // The original re-reads m_pUnk20 (not the argument) on every
     // iteration: the loop's base and count come from the member.
-    for (TINT i = 0; i < m_pTextures[3]->m_iUnk10; i++) {
-        TUnk7F049A14Entry *pEntry = &m_pTextures[3]->m_pUnk0C[i];
+    for (TINT i = 0; i < m_pUnk20->m_iUnk10; i++) {
+        TUnk7F049A14Entry *pEntry = &m_pUnk20->m_pUnk0C[i];
         Unk80015714(pEntry->m_pUnk00, pEntry->m_uiUnk04);
     }
-    m_Flags |= 1;
-    return TTRUE;
+    return TMesh::Create();
 }
 
 void ASkinMeshHAL::OnDestroy()
