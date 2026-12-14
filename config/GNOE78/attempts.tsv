@@ -2443,3 +2443,4 @@ Unk7F11051C__FP8ACrocker	game/ACrocker	7F11051C	claude	2026-12-14	matched	switch
 Unk7F07BFF8__8ACrockerf	game/ACrocker	7F10CDF8	claude	2026-12-14	matched	unit built with -ffast-math (0.0f - t.x -> fneg)
 Unk7F084834__11APropSeesawRC8TVector4P15AMotorComponent	game/APropSeesaw	7F15BEB4	claude	2026-12-14	matched	unit built with -ffast-math
 AddMoveConstraints__8AAISteerf	game/AAISteer	7F1B6888	claude	2026-12-14	parked	137->34 differ: static arc initialised at run time from an int (guard + li 30), wrap test !(fYaw < 360); FRAMEGAP: 16 untouched bytes after vFacing (frame 0x88 vs 0x78)
+Unk7F1B8028__12AAIBehaviour	game/AAIBehaviour	7F1B8028	claude	2026-12-14	closer	187->85 differ: far-range bit through SetBit, boss bit through Set(4, TTRUE) (index register known zero); left: callback setup order, 5.0f not hoisted, flags base pointer kept in r27

@@ -223,9 +223,9 @@ void AAIBehaviour::Unk7F1B8028()
         else
             m_oFlags1C.m_Values[0] &= ~1;
         if (!(fDistSq <= m_fUnkD0 * m_fUnkD0))
-            m_oFlags1C.m_Values[0] |= 2;
+            m_oFlags1C.SetBit(1, TTRUE);
         else
-            m_oFlags1C.m_Values[0] &= ~2;
+            m_oFlags1C.SetBit(1, TFALSE);
     } else {
         m_oFlags1C.SetBit(0, TFALSE);
         m_oFlags1C.SetBit(1, TFALSE);
@@ -244,7 +244,7 @@ void AAIBehaviour::Unk7F1B8028()
             continue;
         if (pResults[i].m_pEntity->GetClass()->IsA(&AEnemyBoss::ms_oClass) &&
             pResults[i].m_pEntity->Unk7F084688() == 0) {
-            m_oFlags1C.SetBit(4, TTRUE);
+            m_oFlags1C.Set(4, TTRUE);
             m_fUnkDC = 5.0f;
         }
         if (pResults[i].m_pEntity->Unk7F084614() != 0) {
