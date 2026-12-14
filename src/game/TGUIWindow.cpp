@@ -346,7 +346,10 @@ void TGUIWindow::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
     FocusMap::Iterator it = m_aFocusMap.Begin();
     FocusMap::Iterator itEnd = m_aFocusMap.End();
     for (; it.Index() != itEnd.Index(); ++it) {
-        if (it->m_pWidget == a_pWidget || it->m_pNeighbour == a_pWidget) {
+        // Both pointers are read before either test.
+        TGUIWidget *pWidget = it->m_pWidget;
+        TGUIWidget *pNeighbour = it->m_pNeighbour;
+        if (pWidget == a_pWidget || pNeighbour == a_pWidget) {
             FocusMap::Iterator itPrev = it;
             --itPrev;
             m_aFocusMap.Erase(it);
