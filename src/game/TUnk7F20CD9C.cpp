@@ -99,7 +99,7 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
     m_pUnkB4->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD4;
 
     m_pUnkB8 = new TUnk7F20E260();
-    TINT iKey = TUnk80195C40::ms_pSingleton->Unk7F196324(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174, 0);
+    TINT iKey = TUnk80195C40::ms_pSingleton->Unk7F196324(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174);
     pEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(iKey);
     m_pUnkB8->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 4;

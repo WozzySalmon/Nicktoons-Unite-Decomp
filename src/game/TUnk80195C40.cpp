@@ -316,7 +316,7 @@ TINT TUnk80195C40::Unk7F1962EC(TINT a_iPlayer, TINT a_iGroup)
     return p[a_iGroup].m_iUnk10;
 }
 
-TINT TUnk80195C40::Unk7F196324(TINT a_iWeapon, TINT a_iUnused)
+TINT TUnk80195C40::Unk7F196324(TINT a_iWeapon)
 {
     for (TINT i = 0; i < 4; i++) {
         TUnk7F1948BC *p = Unk7F19501C(i);

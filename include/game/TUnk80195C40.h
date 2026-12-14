@@ -35,7 +35,7 @@ public:
     TINT Unk7F19624C(TINT a_iPlayer, TINT a_iWeapon);
     TINT Unk7F196290(TINT a_iPlayer, TINT a_iWeapon);
     TINT Unk7F1962EC(TINT a_iPlayer, TINT a_iGroup);
-    TINT Unk7F196324(TINT a_iWeapon, TINT a_iUnused);
+    TINT Unk7F196324(TINT a_iWeapon);
     TINT Unk7F196394(TINT a_iPlayer, TINT a_iWeapon);
     void Unk7F1963E8(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue);
     TINT Unk7F19643C(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue);
