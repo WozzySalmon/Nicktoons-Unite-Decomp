@@ -1,4 +1,5 @@
 #include <new>
+#include "toshi/TColor.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ARandom.h"
 #include "game/TUnk7F2220F8.h"
@@ -49,8 +50,7 @@ TBOOL TUnk7F2220F8::Unk14(TFLOAT a_fDeltaTime)
         m_oPositions[i].x += fn_7F312518(fIndex);
         m_oPositions[i].z += fn_7F312390(fIndex);
         m_oAges[i] = 0.8f;
-        TUINT uiColour = 0x7F7FE57F;
-        m_oColours[i] = uiColour;
+        m_oColours[i] = Unk7F211480Colour(0.5f, 0.5f, 0.9f, 0.5f);
     }
     return TTRUE;
 }
