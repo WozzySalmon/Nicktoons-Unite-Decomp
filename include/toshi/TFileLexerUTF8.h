@@ -127,6 +127,90 @@ public:
         ParseError &operator=(const ParseError &a_rOther) TSTRIPPED;
     };
 
+    // The defined symbols, sorted. Define's code is a sorted array's insert
+    // (as PPropertySortedArray's): a binary search that, on a match, moves
+    // past the equal entries and reports it, then room is made at the
+    // index. OpenBarnyard writes it out in Define with a plain TArray.
+    class DefineArray {
+    public:
+        typedef TArray<TPString8>::Iterator Iterator;
+
+        DefineArray(TINT a_iGrowSize, TINT a_iSize) : m_oArray(a_iGrowSize, a_iSize) {}
+
+        // Through an inline taking the entry by reference: the entry's
+        // address is then the offset plus the base (`add rD, rIndex, rBase`).
+        static TINT Compare(const TPString8 &a_rcEntry, const TPString8 &a_rcValue) { return a_rcEntry.Compare(a_rcValue); }
+
+        Iterator FindInsertIndex(const TPString8 &a_rcValue, TBOOL &a_rbFound)
+        {
+            TINT iLow = 0;
+            TINT iHigh = m_oArray.Size() - 1;
+            a_rbFound = TFALSE;
+            while (iLow <= iHigh) {
+                TINT iMiddle = (iLow + iHigh) / 2;
+                TINT iResult = -Compare(*(m_oArray.m_pData + iMiddle), a_rcValue);
+                if (iResult < 0) {
+                    iHigh = iMiddle - 1;
+                } else if (iResult > 0) {
+                    iLow = iMiddle + 1;
+                } else {
+                    TINT iIndex = iMiddle + 1;
+                    while (iIndex <= iHigh) {
+                        TINT iNextResult = -Compare(*(m_oArray.m_pData + iIndex), a_rcValue);
+                        if (iNextResult != 0)
+                            break;
+                        iIndex++;
+                    }
+                    a_rbFound = TTRUE;
+                    return m_oArray.IteratorAt(iIndex);
+                }
+            }
+            return m_oArray.IteratorAt(iLow);
+        }
+
+        // Makes room for a_iCount entries at a_iIndex.
+        void InsertEmpty(TINT a_iIndex, TINT a_iCount)
+        {
+            TINT i;
+            if (m_oArray.m_iNumElements + a_iCount > m_oArray.m_iNumAllocElements) {
+                TINT iNumAlloc = m_oArray.m_iNumAllocElements + TArray<TPString8>::TArrayMax(a_iCount, m_oArray.m_iGrowSize);
+                TPString8 *pNewData = new TPString8[iNumAlloc];
+                TINT iNumOld = m_oArray.m_iNumElements;
+                if (m_oArray.m_pData) {
+                    if (a_iIndex > 0) {
+                        for (i = 0; i < a_iIndex; i++)
+                            pNewData[i] = m_oArray.m_pData[i];
+                    }
+                    if (iNumOld - a_iIndex > 0) {
+                        for (i = a_iIndex; i < iNumOld; i++)
+                            pNewData[i + a_iCount] = m_oArray.m_pData[i];
+                    }
+                    delete[] m_oArray.m_pData;
+                }
+                m_oArray.m_iNumAllocElements = iNumAlloc;
+                m_oArray.m_pData = pNewData;
+                m_oArray.m_iNumElements += a_iCount;
+            } else {
+                if (a_iIndex < m_oArray.m_iNumElements) {
+                    for (i = m_oArray.m_iNumElements - 1; i >= a_iIndex; i--)
+                        m_oArray.m_pData[i + a_iCount] = m_oArray.m_pData[i];
+                }
+                m_oArray.m_iNumElements += a_iCount;
+            }
+        }
+
+        void InsertAt(const Iterator &a_rIt, const TPString8 &a_rcValue)
+        {
+            InsertEmpty(a_rIt.Index(), 1);
+            m_oArray[a_rIt.Index()] = a_rcValue;
+        }
+
+        Iterator Begin() { return m_oArray.Begin(); }
+        Iterator End() { return m_oArray.End(); }
+
+        TArray<TPString8> m_oArray;
+    };
+
     // The older, top-index-first stack in OpenBarnyard (its methods are
     // out of line in this game: fn_7F2B9CD0 and the ones after it).
     struct PreprocessorStack {
@@ -219,7 +303,7 @@ private:
     TINT m_iTokenLookaheadBack;       // 0x48
     PreprocessorStack m_oPreprocessorStack; // 0x4C
     TINT m_aUnknown[2];               // 0xD0
-    TArray<TPString8> m_aDefines;     // 0xD8
+    DefineArray m_aDefines;           // 0xD8
     // A TBitField: its constructor's zeroing loop and Set's indexed
     // lwzx/stwx are in the constructors, SetInputStream and
     // PPropertyReader::Load.

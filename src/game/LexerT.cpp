@@ -657,39 +657,10 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
 void TFileLexerUTF8::Define(const TCHAR *a_szDefinition)
 {
     TPString8 strDefinition = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szDefinition);
-
-    TINT iLow = 0;
-    TINT iHigh = m_aDefines.Size() - 1;
-    TBOOL bFound = TFALSE;
-
-    while (iLow <= iHigh) {
-        TINT iMiddle = (iLow + iHigh) / 2;
-        TINT iCompare = -m_aDefines[iMiddle].Compare(strDefinition);
-        if (iCompare < 0) {
-            iHigh = iMiddle - 1;
-        } else if (iCompare > 0) {
-            iLow = iMiddle + 1;
-        } else {
-            bFound = TTRUE;
-            break;
-        }
-    }
-    if (bFound)
-        return;
-
-    if (m_aDefines.m_iNumAllocElements < m_aDefines.Size() + 1) {
-        TINT iGrowSize = (m_aDefines.GetGrowSize() > 1) ? m_aDefines.GetGrowSize() : 1;
-        m_aDefines.Resize(m_aDefines.m_iNumAllocElements + iGrowSize);
-    }
-
-    TINT iSize = m_aDefines.Size();
-    m_aDefines.SetSize(iSize + 1);
-    new (&m_aDefines[iSize]) TPString8();
-
-    for (TINT i = iSize - 1; i >= iLow; i--)
-        m_aDefines[i + 1] = m_aDefines[i];
-
-    m_aDefines[iLow] = strDefinition;
+    TBOOL bFound;
+    DefineArray::Iterator it = m_aDefines.FindInsertIndex(strDefinition, bFound);
+    if (!bFound)
+        m_aDefines.InsertAt(it, strDefinition);
 }
 
 TBOOL TFileLexerUTF8::IfDef(const TCHAR *a_szDefinition)
