@@ -610,10 +610,10 @@ void APropGeneratorMain::Unk7F12E6C4()
         m_pEffect1D8 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019703C, vPos, vForward, 1);
     }
 
-    vRow = mFrame.AsBasisVector4(BASISVECTOR_RIGHT);
+    mFrame.GetBasisVector4(BASISVECTOR_RIGHT, vRow);
     vRow.Negate3(vRow);
     mFrame.SetBasisVector4(BASISVECTOR_RIGHT, vRow);
-    vRow = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
+    mFrame.GetBasisVector4(BASISVECTOR_FORWARD, vRow);
     vRow.Negate3(vRow);
     mFrame.SetBasisVector4(BASISVECTOR_FORWARD, vRow);
     mFrame.GetTranslation() = pTarget->m_vTranslation;

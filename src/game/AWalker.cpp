@@ -173,8 +173,8 @@ void AWalker::Unk7F082B5C(TFLOAT a_fDeltaTime)
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_iBoneA60, mSecond);
         }
-        vFirst = mFirst.GetTranslation();
-        vSecond = mSecond.GetTranslation();
+        mFirst.GetTranslation(vFirst);
+        mSecond.GetTranslation(vSecond);
         m_oUnk6F0.Unk7F1DBDFC((vFirst + vSecond) * 0.5f, a_fDeltaTime);
     }
 
@@ -411,7 +411,7 @@ void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_iBoneA60, mSecond);
         }
-        vFirst = mFirst.GetTranslation();
+        mFirst.GetTranslation(vFirst);
         vSecond = mSecond.GetTranslation();
         vFirst.y += 0.5f;
         vSecond.y += 0.5f;

@@ -513,7 +513,7 @@ void AJellyFishHarvester::Unk7F0E4AA8()
     TMatrix44 oBarrel;
     m_pModel554->Unk7F05C25C(m_iUnk42C, oBarrel);
     Unk7F05BF24(m_pModel554, vPos);
-    vFacing = oBarrel.GetTranslation();
+    oBarrel.GetTranslation(vFacing);
     vFacing -= vPos;
     vFacing.Normalise();
     vPos.y += m_fUnk448 * 1.2f;
