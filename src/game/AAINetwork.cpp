@@ -1134,8 +1134,9 @@ void AAINetwork::Unk7F1B0ED0(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEnt
         AAINode *pOther = a_pNearby->ppNodes[i];
         const TVector4 &rOtherPosition = pOther->m_vPosition;
         vToOther = pOther->m_vPosition;
-        vToNode = a_pNode->m_vPosition;
-        if (pProbe->CheckGroundMove(a_pNode->m_vPosition, vToOther, 2) == 5 &&
+        const TVector4 &rNodePosition = a_pNode->m_vPosition;
+        vToNode = rNodePosition;
+        if (pProbe->CheckGroundMove(rNodePosition, vToOther, 2) == 5 &&
             pProbe->CheckGroundMove(rOtherPosition, vToNode, 2) == 5) {
             TFLOAT fRise1 = vToOther.y - rOtherPosition.y;
             TFLOAT fRise2 = vToNode.y - rOtherPosition.y;
