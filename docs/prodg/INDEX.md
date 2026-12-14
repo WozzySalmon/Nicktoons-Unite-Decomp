@@ -703,3 +703,4 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:669` — array of string pointers in `.data` (exit 99): file-static array plus the unit's `.data` split
 - `class_vtables_templates.md:263` — `addi rX,this,0x10` kept for a base not at offset 0 (AEnemy's ANTCharEntity): a local base pointer; `mr` copy = declared after an implicit use; a branch-only copy = a branch-local pointer
 - `regs_loads_stores.md:816` — Local reference to a vector (`TVector4 &r = v;`): stores through a register base, a later loop reuses the values (`fmr`); an unfolded `addi 16` twice on a row copy means the pointer type is wrong
+- `stack_frames_temps.md:346` — our frame bigger than the original: a repeated named temp (`TString8`) in sibling `if` blocks keeps its slot (use an inline helper); a block around a test's locals lets later temporaries reuse them

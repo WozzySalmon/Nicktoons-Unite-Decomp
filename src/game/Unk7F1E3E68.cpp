@@ -34,32 +34,27 @@ TUnk7F1E3E68::~TUnk7F1E3E68()
     Unk7F1E4D84();
 }
 
+static inline void LoadModel(TRef<AModelInstance> &a_rModel, const TCHAR *a_szName)
+{
+    TUnk7F05EF50 *pManager = lbl_801958A0;
+    TString8 oName(a_szName, 0);
+    a_rModel = pManager->Unk7F05F25C(oName);
+}
+
 void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner)
 {
     m_iUnk30 = a_iMode;
     m_vUnk40 = a_rPosition;
     m_pUnk50 = a_pOwner;
 
-    if (!m_aModels[0]) {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
-        TString8 oName("fx_flearobotshockwave", 0);
-        m_aModels[0] = pManager->Unk7F05F25C(oName);
-    }
-    if (!m_aModels[1]) {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
-        TString8 oName("fx_fleabossvolumelight", 0);
-        m_aModels[1] = pManager->Unk7F05F25C(oName);
-    }
-    if (!m_aModels[2]) {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
-        TString8 oName("fx_fleabossshockwave", 0);
-        m_aModels[2] = pManager->Unk7F05F25C(oName);
-    }
-    if (!m_aModels[3]) {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
-        TString8 oName("fx_fleabossshockwaveadd", 0);
-        m_aModels[3] = pManager->Unk7F05F25C(oName);
-    }
+    if (!m_aModels[0])
+        LoadModel(m_aModels[0], "fx_flearobotshockwave");
+    if (!m_aModels[1])
+        LoadModel(m_aModels[1], "fx_fleabossvolumelight");
+    if (!m_aModels[2])
+        LoadModel(m_aModels[2], "fx_fleabossshockwave");
+    if (!m_aModels[3])
+        LoadModel(m_aModels[3], "fx_fleabossshockwaveadd");
 
     if (m_aModels[0] && m_aModels[1] && m_aModels[2] && m_aModels[3]) {
         TVector4 vHit;

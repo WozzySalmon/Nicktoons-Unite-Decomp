@@ -342,3 +342,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A dead 16-byte stack copy after every struct assignment is an `operator=` that returns the struct by value.** When each copy stores the source words to the destination and then the same registers to a stack temporary nobody reads, the struct has `TUnkCommand operator=(const TUnkCommand &a) { ...; return *this; }` (TUnk801956B4's queue, `TUnk7F1C8B04::Unk7F1C9470`). A by-value *parameter* gives the other order (copy to the stack first, then reload it). A unit that copies the same struct with no temporary copy-constructs it instead: AInGameMainMenuState's constructor puts `m_oCommand(a_oCommand)` in its initialiser list (the other members there too keep the store order).
 - **How a stack copy is addressed shows where it came from.** A by-value argument copy stores its first word at a fixed offset and the rest through a pointer register (`addi r30,r1,8; stw r10,8(r1); stw r11,4(r30)`). A function's by-value return value (`x.GetCommand()`, `return *this;`) stores all words at fixed offsets. So a compare whose left copy uses fixed offsets and right copy a pointer is `a.GetCommand() == b` with `TBOOL operator==(TUnkCommand) const`.
 - **A temporary bound to `this` or a reference keeps its slot to the end of the block**, so a later temporary (an `Iterator(it)` copy for `Erase`) takes the other freed slot. Use that to choose between a free `operator==(T, T)` and a member one.
+
+## Frames larger than the original's (slots that should have been reused)
+
+- **Ours bigger by 16 with every later local 16 bytes higher:** a slot used
+  early (a `TString8` named in each of four `if (!m_aModels[i]) { ...
+  TString8 oName(...); m = mgr->Load(oName); }` blocks) stays reserved in
+  ours; the original reuses it for the first local of the next block. Moving
+  the repeated block into a small inline helper (`LoadModel(m_aModels[i],
+  "name")`) frees it: Unk7F1E3E68 `fn_7F1E3FBC` frame 264 to 248 and 148 to
+  120 differing. A temporary in the call (`Load(TString8(...))`) does not.
+- **A block around a test's locals:** a ray-sphere test's centre vector and
+  near/far floats in their own `{ }` let later temporaries (an iterator, a
+  call's by-value return) reuse the slots (TUnk7F064C68 `fn_7F0650D0`,
+  frame 208 to the original's 200). `tools`: compare `stwu r1,-N` of ours and
+  the original to find these.
