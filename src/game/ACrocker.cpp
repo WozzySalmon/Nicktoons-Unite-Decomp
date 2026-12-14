@@ -1493,11 +1493,11 @@ static void Unk7F11051C(ACrocker *a_pBoss)
     TUnk80195AE0::ms_pSingleton->Unk7F0C4894(2);
     TUnk80195AE0::ms_pSingleton->Unk7F0C4894(1);
     lbl_80195960->m_iUnk178 = 1;
-    TINT iStage = a_pBoss->m_iUnk410;
-    switch (iStage) {
+    switch (a_pBoss->m_iUnk410) {
     case 0:
     case 1: {
         ANTWorldEntity *pSpawn;
+        TINT iStage = a_pBoss->m_iUnk410;
         sName.Format("Stage%dbobspawn", iStage + 2);
         pSpawn = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
         TUnk80195D14::ms_pSingleton->m_apPlayers[2]->Unk7F084118(pSpawn->m_vTranslation);
