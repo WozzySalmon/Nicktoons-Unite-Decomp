@@ -134,9 +134,11 @@ void TUnk7F1FFB9C::Unk7F1FFE94()
         TFLOAT fSide = pRandom->GetFloatMinMax(-5.0f, 5.0f);
         TFLOAT fAhead = pRandom->GetFloatMinMax(3.0f, 15.0f);
         TMatrix44 &rMatrix = pCamera->GetMatrix();
-        TVector4 vForward = rMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+        TVector4 vForward;
+        rMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vForward);
         vForward.w = 1.0f;
-        TVector4 vRight = rMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+        TVector4 vRight;
+        rMatrix.GetBasisVector4(BASISVECTOR_RIGHT, vRight);
         vForward.y = 0.0f;
         vRight.w = 1.0f;
         vRight.Multiply(fSide);
