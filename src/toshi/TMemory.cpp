@@ -19,7 +19,7 @@ extern "C" TINT fn_80015094(TINT a_iHeap);
 
 static inline void *TAlignPointerUp(void *a_pPtr, TUINT a_uiAlignment)
 {
-    return (void *)(((TUINT)a_pPtr + a_uiAlignment - 1) & -a_uiAlignment);
+    return (void *)(((TUINT)a_pPtr + a_uiAlignment - 1) & ~(a_uiAlignment - 1));
 }
 
 const TCHAR *lbl_80196074 = "_unused";
@@ -191,9 +191,10 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
                 MemNode *pHole = pMemNode;
                 pMemNode = pAllocNode;
                 if (pHole != pMemNode) {
-                    TUINT uiNodeSize = GetNodeSize(pHole);
+                    // The node after the hole now belongs to the allocated one.
+                    TUINT uiNextOffset = GetNodeSize(pHole) + 0xC;
                     ((MemNode *)(uiDataRegionStart - 0xC))->pOwner = pHole->pOwner;
-                    *(MemNode **)((TUINT)pHole + uiNodeSize + 0xC) = pMemNode;
+                    ((MemNode *)((TUINT)pHole + uiNextOffset))->pOwner = pMemNode;
                 }
 
                 pAllocNode->uiSize = uiDataRegionSize | 1 | GetSingleton()->m_uiGlobalFlags;
@@ -214,9 +215,10 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
                 MemNode *pHole = pMemNode;
                 pMemNode = pAllocNode;
                 if (pHole != pMemNode) {
-                    TUINT uiNodeSize = GetNodeSize(pHole);
+                    // The node after the hole now belongs to the allocated one.
+                    TUINT uiNextOffset = GetNodeSize(pHole) + 0xC;
                     ((MemNode *)(uiDataRegionStart - 0xC))->pOwner = pHole->pOwner;
-                    *(MemNode **)((TUINT)pHole + uiNodeSize + 0xC) = pMemNode;
+                    ((MemNode *)((TUINT)pHole + uiNextOffset))->pOwner = pMemNode;
                 }
 
                 MemNode *pNewNode = (MemNode *)(uiDataRegionStart + uiAlignedSize);
