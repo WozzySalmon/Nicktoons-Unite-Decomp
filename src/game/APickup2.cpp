@@ -214,10 +214,11 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
     TVector4 vResult;
     TINT iOut;
 
-    if (pWorld->Unk7F063110(
+    void *pHit = pWorld->Unk7F063110(
             Unk7F0847A8() + TVector4(0.0f, m_fUnk110, 0.0f), *Unk7F084640(), vScaled, &fMag, &vResult, 0.0f, &iOut,
             reinterpret_cast<TUnk7F063540Source *>(m_pUnk170)->m_pUnk20,
-            TNULL, 8, -0xB1, 0x27) != TNULL) {
+            TNULL, 8, -0xB1, 0x27);
+    if (pHit != TNULL) {
         if (!(m_vUnk120.Magnitude() > 1.5f)) {
             m_vUnk120 = TVector4::VEC_ZERO;
             Unk7F142F50();

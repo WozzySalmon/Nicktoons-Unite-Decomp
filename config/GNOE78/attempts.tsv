@@ -2569,3 +2569,10 @@ fn_7F009388	game/ALoadingScreenState	7F009388	claude	2026-12-14	parked	OnInserti
 fn_7F009388	game/ALoadingScreenState	7F009388	claude	2026-12-14	matched	TString8 &rString = oString for the SetTexture read (keeps &oString in r20 and the frame slot), separate pText2 for the second text; ctor TSTRIPPED; unit linked
 fn_7F0206E8	game/AAnimatableObject	7F0206E8	claude	2026-12-14	nochange	reference forms (TUnk7F022DFCList &rEvents before/after Update, pointer before Update, const ref for the array): dtor still addi r3,r1,8 (1-4 off)
 fn_7F0A8644	game/Unk7F0A8010	7F0A8644	claude	2026-12-14	nochange	named oEmpty first/after loop, reference to it, const ref to temp, reference to the last entry: 3-81 off
+Unk01__12TUnk7F1CBB30	game/TUnk7F1CBB30	7F1CBC00	claude	2026-12-14	nochange	local reference to the third/second record (whole block or after the sections): 31-83 differ (was 15)
+Unk7F19D9CC__6AActorP17AAnimatableObjectP25AAnimationBreakpointFrame	game/AActor	7F19D9CC	claude	2026-12-14	nochange	FRAMEGAP hunt: *= / * operator, TVector4(GetTranslation()) copy, const references to the up row and translation: no slot (24 off or worse)
+fn_7F05C0D0	game/AModelInstance	7F05C0D0	claude	2026-12-14	nochange	bitfield struct over the flag byte (word accesses, 23), bit local per branch, event = the bit expression, assignment in the test, |=/&= tail: 13-33 (was 12)
+fn_7F05B4E8	game/TUnk7F05ABDC	7F05B4E8	claude	2026-12-14	matched	TString8 &rShort = oShort for the Format read keeps &oShort in r26 for its destructor
+Unk7F142A1C__8APickup2f	game/APickup2	7F142A1C	claude	2026-12-14	matched	raycast result in a void * local (if (pHit != TNULL)) frees the call's temporaries so vPush reuses their slot
+Unk7F082B5C__8APickup2f	game/APickup2	7F1424C8	claude	2026-12-14	nochange	vVelocity/vMove slots swapped vs the original: hit result local, copy-init forms, vDir split or reference: 37 or worse
+fn_7F0356A0	game/AGUISoundFactory	7F0356A0	claude	2026-12-14	nochange	named key, key + reference, const ref temp, Find with a reference before its pointer: 143-154 (the original copies pValue into r18 for the key's destructor)

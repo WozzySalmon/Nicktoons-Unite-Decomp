@@ -254,7 +254,8 @@ TString8 TUnk7F05ABDC::Unk7F05B4E8(const TString8 &a_rPath)
     TString8 oName((T2Allocator *)TNULL);
     Unk7F05B3CC(a_rPath, oShort);
     TINT iNumber = lbl_8019587C++;
-    oName.Format("%s%i", oShort.m_pBuffer, iNumber % 1000);
+    TString8 &rShort = oShort;
+    oName.Format("%s%i", rShort.m_pBuffer, iNumber % 1000);
     return oName;
 }
 
