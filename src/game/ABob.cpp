@@ -14,7 +14,7 @@
 #include "game/AProjectileDrip.h"
 #include "game/TUnk7F1E5D34.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F08FDEC.h"
+#include "game/TUnk7F1D9410.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk7F1E6BEC.h"
 #include "game/TUnk7F1F53C4.h"
@@ -161,11 +161,6 @@ static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_r
     oResult.Multiply(a_rcLeft, a_rcRight);
     return oResult;
 }
-
-// The projectile unit at 0x7F1D9410 calls this helper on an object with a
-// counter at +0x8 (a busy wait, then the counter is cleared). Its name is
-// unknown, so it keeps the original's.
-void Unk7F08FDEC(TUnk7F08FDEC *a_pObject) __asm__("fn_7F08FDEC");
 
 ABob::ABob()
     : APlayerEntity(2, lbl_80195920 != 0 ? lbl_80196E8C : lbl_80196E84)
@@ -1368,12 +1363,9 @@ void ABob::Unk7F0A7704()
     ASoundManager::ms_pSingleton->Unk7F03CE84(0xAD, *(const TVector3 *)((TUINT8 *)this + 0x60), -1.0f);
 }
 
-void Unk7F08FDEC(TUnk7F08FDEC *a_pObject)
-{
-    for (TINT i = 0; i < a_pObject->m_iUnk8; i++) {
-    }
-    a_pObject->m_iUnk8 = 0;
-}
+// The repository chose this unit for the projectile list's Clear
+// (game/Unk7F1D9410.cpp calls it).
+template void T2DynamicVector<TUnk7F1D8D04>::Clear();
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
