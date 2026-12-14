@@ -212,96 +212,83 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnkCC == 2)
         return;
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
-    TFLOAT fScale;
-    TBOOL bSkip = TFALSE;
-    if (Unk7F084614() && m_iState1E0 != 3) {
+    if (Unk7F08470C() && m_iState1E0 != 3) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i < 4; i++) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-            if (!pPlayer || pPlayer->Unk7F080388() != 1)
-                continue;
-            TFLOAT fDz = pPlayer->m_vTranslation.z - GetTranslation().z;
-            TFLOAT fDx = pPlayer->m_vTranslation.x - m_vTranslation.x;
-            TFLOAT fDistSq = fDx * fDx + fDz * fDz;
-            if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 <= fDistSq) {
-                bNear = TTRUE;
-                break;
+            if (pPlayer && pPlayer->Unk7F080388() == 1) {
+                TFLOAT fDx = m_vTranslation.x - pPlayer->m_vTranslation.x;
+                TFLOAT fDz = GetTranslation().z - pPlayer->m_vTranslation.z;
+                if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 >= fDx * fDx + fDz * fDz) {
+                    bNear = TTRUE;
+                    break;
+                }
             }
         }
-        if (bNear) {
+        if (bNear == TTRUE) {
             m_fUnk238 += a_fDeltaTime;
-            fScale = (1.0f - Unk7F312390(m_fUnk238 * lbl_801984D0)) * 0.5f;
+            TFLOAT fScale = (1.0f - Unk7F312390(m_fUnk238 * lbl_801984D0)) * 0.5f;
+            TVector4 vScale = lbl_8012A6D0 * fScale;
+            m_pAnimD0->GetModelRef()->SetUnk50(vScale);
         } else if (m_fUnk238 != 0.0f) {
             m_fUnk238 += a_fDeltaTime;
-            fScale = (1.0f - Unk7F312390(m_fUnk238 * lbl_801984D0)) * 0.5f;
-            if (fScale <= 0.1f) {
+            TFLOAT fScale = (1.0f - Unk7F312390(m_fUnk238 * lbl_801984D0)) * 0.5f;
+            if (!(fScale > 0.1f)) {
                 m_fUnk238 = 0.0f;
-                bSkip = TTRUE;
+            } else {
+                TVector4 vScale = lbl_8012A6D0 * fScale;
+                m_pAnimD0->GetModelRef()->SetUnk50(vScale);
             }
         } else {
-            m_fUnk238 = 0.0f;
+            m_pAnimD0->GetModelRef()->SetUnk50(TVector4::VEC_ZERO);
         }
     } else {
-        fScale = 0.0f;
+        m_pAnimD0->GetModelRef()->SetUnk50(TVector4::VEC_ZERO);
         m_fUnk238 = 0.0f;
-    }
-    if (!bSkip) {
-        TVector4 oScale;
-        if (fScale != 0.0f)
-            oScale = lbl_8012A6D0 * fScale;
-        else
-            oScale = TVector4::VEC_ZERO;
-        if (m_pAnimD0->GetModelInstance()) {
-            TRef<AModelInstance> ref(m_pAnimD0->GetModelInstance());
-            ref->Unk7F05D2F0(oScale);
-        }
     }
     if (m_iState1E0 == 0)
         return;
     if (m_iState1E0 == 3) {
-        if (m_pUnk38 && m_pUnk38->m_iUnk230 == 2 && m_pUnk38->m_oUnk100.m_fUnk38 > 0.7f)
+        if (m_pUnk38 && m_pUnk38->m_iUnk230 == 2 && !(m_pUnk38->m_oUnk100.m_fUnk38 >= 0.7f))
             m_pUnk38->Unk7F1FD024();
         return;
     }
     m_oValue224.Unk7F1F6ED4(a_fDeltaTime);
-    if (m_pModel1C0)
-        m_pModel1C0->Unk7F05CFAC(m_oValue224.m_fUnk0, 0, m_oValue224.GetUnk4(), 0);
-    m_fTimer1F4 -= a_fDeltaTime;
-    if (m_fTimer1F4 <= 0.0f) {
-        if (m_pModel1B8)
-            m_pModel1B8->Unk7F05C010(0);
-        m_fTimer1F4 = 0.0f;
-    } else if (m_pModel1B8) {
-        m_pModel1B8->Unk7F05C5A0(2.0f * m_fTimer1F4);
+    if (m_pModel1C4)
+        m_pModel1C4->Unk7F05CFAC(m_oValue224.m_fUnk0, 0, m_oValue224.GetUnk4(), 0);
+    if (!(m_fTimer1F4 <= 0.0f)) {
+        m_fTimer1F4 -= a_fDeltaTime;
+        if (!(m_fTimer1F4 > 0.0f)) {
+            if (m_pModel1CC)
+                m_pModel1CC->Unk7F05C010(0);
+            m_fTimer1F4 = 0.0f;
+        } else if (m_pModel1CC) {
+            m_pModel1CC->Unk7F05C5A0(2.0f * m_fTimer1F4);
+        }
     }
     if (m_iState1E0 == 1) {
         m_fTimer1E4 += a_fDeltaTime;
         Unk7F12F144(a_fDeltaTime);
-        if (m_fTimer1E4 <= m_fUnk23C) {
+        if (!(m_fTimer1E4 <= m_fUnk23C)) {
+            m_iState1E0 = 2;
+            m_fTimer1E8 = 0.0f;
+            Unk7F12F3F4(1);
             if (m_iSaved258 == 1 && m_iIndex1F8 == 0)
                 Unk7F12D9A8(0);
-            return;
         }
-        m_iState1E0 = 2;
-        m_fTimer1E8 = 0.0f;
-        Unk7F12F3F4(1);
-        if (m_iSaved258 == 1 && m_iIndex1F8 == 0)
-            Unk7F12D9A8(0);
     }
     if (m_iState1E0 == 2) {
         TINT iCount = Unk7F12F624();
         m_fTimer1E8 += a_fDeltaTime;
-        if (!(iCount == 1 || m_fTimer1E8 > m_fUnk240)) {
-            if (iCount != 1 && m_fTimer1E8 > m_fUnk244)
-                return;
+        if ((iCount > 1 && m_fTimer1E8 > m_fUnk240) || (iCount == 1 && !(m_fTimer1E8 <= m_fUnk244))) {
+            m_iState1E0 = 1;
+            m_fTimer1E4 = 0.0f;
+            m_iIndex1F8++;
+            if (m_iIndex1F8 >= iCount)
+                m_iIndex1F8 = 0;
+            Unk7F12E6C4();
+            ASoundManager::ms_pSingleton->Unk7F03CE84(0x7F, m_vTranslation.AsVector3(), -1.0f);
         }
-        m_iState1E0 = 1;
-        m_fTimer1E4 = 0.0f;
-        m_iIndex1F8++;
-        if (m_iIndex1F8 >= iCount)
-            m_iIndex1F8 = 0;
-        Unk7F12E6C4();
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x7F, m_vTranslation.AsVector3(), -1.0f);
     }
 }
 
