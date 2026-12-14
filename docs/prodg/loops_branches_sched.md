@@ -158,6 +158,19 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `fn_7F1670AC` moves `1.5f` (first in the body) out of both loops where the
   original moves `GetFloat`'s scale; writing the scale first in `GetFloat`
   or `1.5f * x` doesn't change the RTL order (`fold` puts constants second).
+- **Strength reduction is a size test too (`-dL` shows it).** `loop.c`
+  turns an index product (a "giv" such as `i * 8 + 8`) into its own
+  register, increased each pass, only if `lifetime * threshold * (benefit
+  - 2) >= insns in the loop` (the 2 is the add that increases the new
+  register; threshold 73 in a loop with calls). The dump prints
+  `giv of insn N not worth while, X vs Y` or `giv at N reduced`. A plain
+  `slwi` from the counter (benefit 3) is rarely reduced; `(i + k) * 8`
+  (benefit 5) is reduced when its register lives 2 insns, but not when the
+  shift is followed straight by its add (lifetime 1). Block notes of an
+  inline function don't count in the lifetime. So when the original keeps
+  byte offsets for `a[i + 1]`, `a[i + 2]` in their own registers or stack
+  slots and yours shifts the index at each use, the original's products
+  lived longer (or its loop was smaller) (TUnk7F2204E4::Unk14, still open).
 
 <!-- archive: L772-L792 -->
 - **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`

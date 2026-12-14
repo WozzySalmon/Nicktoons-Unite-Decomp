@@ -10,8 +10,18 @@ class TVertexPoolResourceInterface : public TResource {
 
 public:
     // What Lock fills in (0x28 bytes, OpenBarnyard's): ASysMesh's lock
-    // buffer has the index pool's right after it.
+    // buffer has the index pool's right after it. The constructor is
+    // inline here: it clears the streams in a loop.
     struct LockBuffer {
+        LockBuffer()
+        {
+            uiNumStreams = 0;
+            uiOffset = 0;
+            TUINT8 **pStream = apStreams;
+            for (TINT i = 0; i < 8; i++)
+                *pStream++ = TNULL;
+        }
+
         TUINT uiNumStreams;   // 0x0
         TUINT32 uiOffset;     // 0x4
         TUINT8 *apStreams[8]; // 0x8

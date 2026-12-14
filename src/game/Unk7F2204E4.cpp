@@ -107,6 +107,8 @@ TBOOL TUnk7F2204E4::Unk13(TFLOAT a_fDelta)
     return bResult;
 }
 
+
+
 void TUnk7F2204E4::Unk14()
 {
     if (m_usUnk2 == 0)
@@ -115,7 +117,9 @@ void TUnk7F2204E4::Unk14()
     TUINT i = 0;
     TINT iFrame = 0;
     TINT iDone = 0;
+    TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
     do {
+        ASysMesh::LockBuffer oLock;
         TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiBytesLeft, Unk1(1), m_iUnk24);
         if (!pBatch) {
             iDone = 1;
@@ -168,17 +172,15 @@ void TUnk7F2204E4::Unk14()
                 }
                 }
                 GetFrameUVs(&pBatch->m_pUVs[iVertex1], &pBatch->m_pUVs[iVertex3], &pBatch->m_pUVs[iVertex], &pBatch->m_pUVs[iVertex2], iFrame, iMode);
-                TUINT uiColour = m_oColours.At(i);
-                pBatch->m_pColours[iVertex] = uiColour;
-                pBatch->m_pColours[iVertex1] = uiColour;
-                pBatch->m_pColours[iVertex2] = uiColour;
-                pBatch->m_pColours[iVertex3] = uiColour;
+                pBatch->m_pColours[iVertex] = m_oColours.At(i);
+                pBatch->m_pColours[iVertex1] = m_oColours.At(i);
+                pBatch->m_pColours[iVertex2] = m_oColours.At(i);
+                pBatch->m_pColours[iVertex3] = m_oColours.At(i);
                 TFLOAT fSize = (1.0f - m_oAges.At(i)) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
-                TVector4 vCorner0, vCorner1, vCorner2, vCorner3;
                 vCorner0.Multiply(g_pUnk7F221854View->m_aCorners[0], fSize);
                 vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
-                vCorner2 = g_pUnk7F221854View->m_aCorners[1] * fSize;
-                vCorner3 = g_pUnk7F221854View->m_aCorners[3] * fSize;
+                vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
+                vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
                 if (m_iUnk14C != 0) {
                     TFLOAT fTime = m_fUnkE8 - m_oUnk1A4.At(i);
                     vCorner0 = Unk7F2209B8(m_vUnk170, vCorner0, fTime);

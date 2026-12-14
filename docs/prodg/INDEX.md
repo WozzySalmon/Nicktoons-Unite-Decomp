@@ -307,6 +307,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:131` (L615-L617) — Loops
 - `loops_branches_sched.md:136` (L756-L771) — Loop-invariant motion is a size test; `tools/loopdump.sh` shows it.
 - `loops_branches_sched.md:152` — Each invariant moved lowers `loop.c`'s threshold by 3: of two equal constants, the first in insn order is moved.
+- `loops_branches_sched.md:161` — Strength reduction of index products is a size test: `lifetime * 73 * (benefit - 2) >= loop insns`; `-dL` prints the decision.
 - `loops_branches_sched.md:163` (L772-L792) — **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`
 - `loops_branches_sched.md:188` (L933-L936) — State range tests
 - `loops_branches_sched.md:194` (L983-L986) — Tails that share a store

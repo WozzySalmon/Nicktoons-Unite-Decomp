@@ -8,18 +8,8 @@
 // What Lock fills in (OpenToshi's ASpriteMeshLockBuffer): the vertex streams
 // and the index buffer of the shader's current mesh.
 struct ASpriteMeshLockBuffer {
-    // Inline (as in OpenToshi): the shader's constructor builds it in place.
-    ASpriteMeshLockBuffer()
-    {
-        oVertices.uiNumStreams = 0;
-        oVertices.uiOffset = 0;
-        TUINT8 **pStream = oVertices.apStreams;
-        for (TINT i = 0; i < 8; i++)
-            *pStream++ = TNULL;
-        oIndices.pBuffer = TNULL;
-        oIndices.uiOffset = 0;
-    }
-
+    // The shader's constructor builds it in place; the two locks' own
+    // constructors clear them.
     TVertexPoolResourceInterface::LockBuffer oVertices; // 0x0
     TIndexPoolResourceInterface::LockBuffer oIndices;   // 0x28
 };

@@ -11,8 +11,15 @@ class TIndexPoolResourceInterface : public TResource {
     TDECLARE_CLASS();
 
 public:
-    // What Lock fills in (OpenBarnyard's).
+    // What Lock fills in (OpenBarnyard's). The constructor clears the
+    // buffer before the offset.
     struct LockBuffer {
+        LockBuffer()
+        {
+            pBuffer = TNULL;
+            uiOffset = 0;
+        }
+
         TUINT uiOffset;     // 0x0
         TUINT16 *pBuffer;   // 0x4
     };
