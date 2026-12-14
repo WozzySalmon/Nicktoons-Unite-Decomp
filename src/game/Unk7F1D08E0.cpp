@@ -130,8 +130,8 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     if (iCharacter == 4) {
         iColourA = g_uiUnk801974B8;
         iColourB = g_uiUnk801974BC;
-        m_iUnkB0 = 0;
         m_iUnk9C = 0;
+        m_iUnkB0 = 0;
     } else {
         pPlayers = TUnk80195D14::ms_pSingleton;
         m_iUnkB0 = pPlayers->m_aiControllers[GetPlayerIndex()];
