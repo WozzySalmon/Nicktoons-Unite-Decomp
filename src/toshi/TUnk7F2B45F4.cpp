@@ -58,13 +58,13 @@ TUnk7F2B45F4::TUnk7F2B45F4(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
 {
     TUINT32 uiFlags = a_ui4;
     m_iUnk74 = a_ui1;
-    m_uiUnk80 = 0;
     m_pData = TNULL;
     m_uiUnk60 = 0;
     m_pUnk64 = TNULL;
     m_pUnk68 = TNULL;
     m_uiUnk6C = 0;
     m_iUnk70 = a_ui0;
+    m_uiUnk80 = 0;
     m_uiUnk78 = 1;
     m_uiUnk7C = 1;
     if ((TUINT)(a_ui0 - 8) <= 2U)
