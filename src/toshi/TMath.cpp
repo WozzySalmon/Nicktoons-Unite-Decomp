@@ -534,6 +534,7 @@ void TMath::GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices,
 
 static TSTRIPPED void TMath_Stripped36(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = -1.1920929e-07f; a_pOut[2] = 1.1920929e-07f; }
 
+
 TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TFLOAT a_fLength,
                                     const TVector4 &a_rcDirection, const TVector3 *const *a_ppVertices,
                                     const TVector3 *const *a_ppEdgeDirs, TFLOAT &a_rfDistance)
@@ -605,14 +606,9 @@ TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a
         vecPoint.Set(rcVertex);
         vecPoint.Add(rcEdgeDir * ((fPlaneD - fVertexDist) / fEdgeDot));
 
-        const TFLOAT *pPoint = &vecPoint.x;
-        const TFLOAT *pStart = &a_rcStart.x;
-        const TFLOAT *pSegment = &vecSegment.x;
-        const TFLOAT *pDir = &a_rcDirection.x;
-
-        TFLOAT fDist = (pSegment[iAxis1] * (pPoint[iAxis2] - pStart[iAxis2]) -
-                        pSegment[iAxis2] * (pPoint[iAxis1] - pStart[iAxis1])) /
-                       (pSegment[iAxis1] * pDir[iAxis2] - pSegment[iAxis2] * pDir[iAxis1]);
+        TFLOAT fDist = (vecSegment[iAxis1] * (vecPoint[iAxis2] - a_rcStart[iAxis2]) -
+                        vecSegment[iAxis2] * (vecPoint[iAxis1] - a_rcStart[iAxis1])) /
+                       (vecSegment[iAxis1] * a_rcDirection[iAxis2] - vecSegment[iAxis2] * a_rcDirection[iAxis1]);
 
         if (fDist < 0.0f)
             continue;
