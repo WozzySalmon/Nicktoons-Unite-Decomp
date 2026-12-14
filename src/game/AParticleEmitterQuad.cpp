@@ -114,17 +114,18 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
         vRandom.Lerp4(vRandom, vRandom2, pRandom->GetFloat());
         vRandom.Add(m_pUnkC->m_avUnk20[0]);
         pParticle->m_vUnk10 = vRandom;
-        pParticle->m_vUnk10.w = vRandom.w;
     }
 
-    pParticle->m_fUnk5C = m_pUnkC->m_pUnk4->m_afSize[0] +
-                          (m_pUnkC->m_pUnk4->m_afSize[1] - m_pUnkC->m_pUnk4->m_afSize[0]) * pRandom->GetFloat();
+    TFLOAT fMinSize = m_pUnkC->m_pUnk4->m_afSize[0];
+    TFLOAT fMaxSize = m_pUnkC->m_pUnk4->m_afSize[1];
+    pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMinSize, fMaxSize);
 
-    if (m_pUnkC->m_pUnk4->m_afLifeTime[0] == -1.0f && m_pUnkC->m_pUnk4->m_afLifeTime[1] == -1.0f)
-        pParticle->m_fLifeTime = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+    TFLOAT fMinLife = m_pUnkC->m_pUnk4->m_afLifeTime[0];
+    TFLOAT fMaxLife = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+    if (fMinLife == -1.0f && fMaxLife == -1.0f)
+        pParticle->m_fLifeTime = fMaxLife;
     else
-        pParticle->m_fLifeTime = m_pUnkC->m_pUnk4->m_afLifeTime[0] +
-                            (m_pUnkC->m_pUnk4->m_afLifeTime[1] - m_pUnkC->m_pUnk4->m_afLifeTime[0]) * pRandom->GetFloat();
+        pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMaxLife);
 
     pParticle->m_iUnk60 = ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == 1)
                               ? 0
