@@ -119,6 +119,23 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L709-L709 -->
 - **Passing a local through a static inline wrapper** (`TVector4::DotProduct3(v, w)` calling `v.Unk7F299154(w)`) forms `&v` again at the call (`addi r3, r1, N`) instead of reusing the saved register that holds it for other calls. In a loop this also keeps the address out of loop-invariant motion: `qRotation.Slerp(qEnd, t)` (an inline member over the static `Slerp(out, start, end, t)`) and `oRotation.TransformVector(v)` form `&qEnd` and `&oRotation` at each call where the direct static calls hoist them into saved registers (AWeaponWaterSpray). A plain assignment `p->m_vPos = vLocal;` can also copy through a register holding `&vLocal` (the address formed once for an earlier call such as `RotateVector(v, m, v)`); an inline setter (`p->SetPosition(vLocal)`) reads the local straight from the frame (AProjectileAirBlastVortex).
 
+- **Why a direct call keeps `&local` in a saved register.** At `-O2`
+  (`flag_expensive_optimizations`) `calls.c` `precompute_register_parameters`
+  copies every argument costing more than a register (`r1 + N` included)
+  into a pseudo before the call, and CSE then reuses that pseudo for every
+  later `r1 + N` in the same extended block, so it lives across the calls in
+  a saved register. An inline's parameter pseudo is not reused by later
+  calls. So when the original forms `addi rX, r1, N` at each call, the
+  *first* call taking `&local` was made through an inline (AParticleEmitterSprite
+  `Unk10`: `vAxis.Unk7F298D20(...)` direct kept `&vAxis` in `r31` for two
+  later calls; an inline getter `p->GetUnk6C(vAxis)` wrapping the same call
+  matched).
+- **A local copied from an inline `const T &` getter** (`TVector4 v =
+  p->GetUnk40();`, the getter returning `m_vUnk40`) loads the source words
+  in a different order than `TVector4 v = p->m_vUnk40;` (both AParticleEmitter
+  `Unk10`s: `z, w, y, x` with the stored `z` first, 8 instructions of
+  register numbers).
+
 <!-- archive: L710-L711 -->
 - **An in-class inline calls a later in-class inline out of line.** `operator+=` written above `Add` in TVector4 compiled to `bl Add`; define the wrapper after the function it calls.
 

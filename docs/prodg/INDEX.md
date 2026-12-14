@@ -454,6 +454,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:114` (L707-L707) — A float constant passed to an inline function takes a pool slot even when it folds away.
 - `inlines_calls_args.md:117` (L708-L708) — A product of two constants computed at run time (`lfs 5.0; lfs k; fmuls`) came through an inline parameter.
 - `inlines_calls_args.md:120` (L709-L709) — Passing a local through a static inline wrapper
+- `inlines_calls_args.md` — Why a direct call keeps `&local` in a saved register (argument precompute + CSE); make the first call through an inline; a local copied from an inline `const T &` getter loads in another order
 - `inlines_calls_args.md:123` (L710-L711) — An in-class inline calls a later in-class inline out of line.
 - `inlines_calls_args.md:126` (L721-L728) — Pool order shows a float colour helper
 - `inlines_calls_args.md:135` (L729-L736) — Pool order shows a branch written once per test
