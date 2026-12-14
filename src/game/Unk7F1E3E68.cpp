@@ -118,7 +118,7 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
                 vUp.Negate3();
                 TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_UP);
                 oMatrix.SetBasisVector4(BASISVECTOR_UP, vUp);
-                oMatrix.SetBasisVector4(BASISVECTOR_FORWARD, vForward);
+                oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = vForward;
 
                 m_aModels[0]->Unk7F05BBDC(oMatrix);
                 m_aModels[2]->Unk7F05BBDC(oMatrix);
