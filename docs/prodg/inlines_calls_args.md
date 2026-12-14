@@ -810,3 +810,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   search and in the strength-reduced scan loop alike
   (TFileLexerUTF8::Define). A member access through the element
   (`(p + i)->m_oName`) also gave offset first (PPropertySortedArray).
+- **`mr r3` scheduled after `mr r4` before a call whose result is unused,
+  where the original has r3 first: the callee may return a class by value.**
+  `TVector2 F(Event *, TINT)` (hidden return pointer in r3, returned in r3)
+  and `TVector2 &F(TVector2 &a_rOut, Event *, TINT)` compile to the same
+  callee code, but only the reference form's call sets r3. Then a later
+  `mr r3,...` depends on the call instead of on the argument move, the r3
+  move has one dependant fewer than the r4 move, and the scheduler's
+  tie-break (`rank_for_schedule`: more dependants first) puts r4 first.
+  `TVector2 oStick = F(pEvent, i);` gave the original's order
+  (APlayerInputComponent `Unk7F0BBCA8`, now `__FPQ215...InputEventi`).

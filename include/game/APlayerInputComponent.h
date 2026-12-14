@@ -67,6 +67,6 @@ inline void APlayerInputComponent::SetUnk64(TINT a_iValue)
 }
 
 // A free function in this unit (it has no `this` argument).
-TVector2 &Unk7F0BBCA8(TVector2 &a_rOut, TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad);
+TVector2 Unk7F0BBCA8(TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad);
 
 #endif

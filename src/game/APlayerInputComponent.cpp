@@ -188,12 +188,12 @@ void APlayerInputComponent::Unk7F0BBC9C()
     m_iUnk4C = 0;
 }
 
-TVector2 &Unk7F0BBCA8(TVector2 &a_rOut, TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad)
+TVector2 Unk7F0BBCA8(TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad)
 {
     TVector2 oAxes;
     oAxes.x = a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 0);
     oAxes.y = -a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 1);
-    return a_rOut = oAxes;
+    return oAxes;
 }
 
 
@@ -230,8 +230,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
             m_vUnk70.Normalize();
             m_vUnk80.Normalize();
         }
-        TVector2 oStick;
-        Unk7F0BBCA8(oStick, a_pEvent, TInputDeviceController::STICK_LEFT);
+        TVector2 oStick = Unk7F0BBCA8(a_pEvent, TInputDeviceController::STICK_LEFT);
         if (((APlayerEntity *)m_pUnk0C)->HasUnk4E0() && !(oStick.MagnitudeSq() <= 0.0f)) {
             m_iUnk68 = 1;
             ((APlayerEntity *)m_pUnk0C)->Unk7F09C8C8();
@@ -249,9 +248,8 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
     }
 
     case 0x19: {
-        TVector2 oStick;
         TUnk80195960 *pCamera = TUnk80195960::ms_pSingleton;
-        Unk7F0BBCA8(oStick, a_pEvent, TInputDeviceController::STICK_RIGHT);
+        TVector2 oStick = Unk7F0BBCA8(a_pEvent, TInputDeviceController::STICK_RIGHT);
         pCamera->Unk7F071614(oStick);
         break;
     }
@@ -400,6 +398,10 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
     m_vUnk1C += oAxes;
     return iResult;
 }
+
+// The original's .rodata has one more -1.0f after Unk7F0BBD40's constants:
+// the constant of a function the linker removed.
+static TSTRIPPED TFLOAT APlayerInputComponent_StrippedNegOne() { return -1.0f; }
 
 void APlayerInputComponent::Unk10(void *a_pUnk)
 {
