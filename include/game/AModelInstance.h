@@ -40,7 +40,9 @@ public:
     // itself; its name at 0x8 and collision set at 0x44 are read through it).
     TUnk7F05ABDC *m_pUnk18;
     TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F
-    TVector4 m_vUnk20;     // 0x20..0x2F: the four floats fn_7F1EDF00 writes
+    // The original's TVector4 members are 16-aligned: the class is 0xC0
+    // bytes (TUnk7F05ABDC::Unk7F05B10C allocates 0xC0), not 0xBC.
+    TVector4 m_vUnk20 __attribute__((aligned(16))); // 0x20..0x2F: the four floats fn_7F1EDF00 writes
     TFLOAT m_fUnk30;       // 0x30: AProjectileVlad's charge spread
     TUINT8 m_aUnk34[0xC];  // 0x34..0x3F
     // APropDoorElectric's electric beams reflect this position.
