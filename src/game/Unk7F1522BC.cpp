@@ -179,14 +179,14 @@ void APropTravelator::Unk7F152DD4(TFLOAT a_fDeltaTime)
             TUnk7F074AB4 *pMotor = static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor;
             TVector4 oDirection = m_oEntries.At(i).m_vecUnk10 / m_oEntries.At(i).m_fUnk04;
             pMotor->Unk7F0BB154(m_oEntries.At(i).m_vecUnk10, m_oEntries.At(i).m_fUnk04, -15.0f);
-            if (m_oEntries.At(i).m_afUnk20[0] > 0.0f) {
+            if (!(m_oEntries.At(i).m_afUnk20[0] <= 0.0f)) {
                 m_oEntries.At(i).m_afUnk20[0] -= a_fDeltaTime;
             } else {
                 m_oEntries.At(i).m_afUnk20[0] = m_oEntries.At(i).m_fUnk04;
                 TVector4 oVelocity;
                 pMotor->Unk17(oVelocity);
                 TVector4 oSum = oVelocity + m_vecUnk120;
-                if (oSum.Magnitude() > m_oEntries.At(i).m_afUnk20[2]) {
+                if (!(oSum.Magnitude() <= m_oEntries.At(i).m_afUnk20[2])) {
                     oSum.Normalise();
                     oSum.Multiply(m_oEntries.At(i).m_afUnk20[2]);
                 }
