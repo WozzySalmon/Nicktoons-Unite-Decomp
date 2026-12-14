@@ -675,9 +675,11 @@ void AJellyFishHarvester::Unk7F0E5FD8()
         TVector4 vDir;
         TVector4 vNozzle;
         TMatrix44 oMatrix;
-        static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
+        // The original converts this to its ANTCharEntity base once.
+        ANTCharEntity *pSelf = this;
+        pSelf->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
         vNozzle = oMatrix.GetTranslation();
-        vDir = Unk7F084050() * -1.0f;
+        vDir = pSelf->Unk7F084050() * -1.0f;
         pEntity->Unk7F084118(vNozzle);
         pEntity->m_oComponents.m_pMotor->Unk37(0);
         pEntity->m_oComponents.m_pMotor->Unk25(vDir);
