@@ -86,17 +86,20 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     if (!IsSkeletonUpdateEnabled())
         return TFALSE;
 
+    // FRAMEGAP: the original's frame is 64 bytes larger: 0x18..0x57 is never
+    // touched (a 64-byte local, a matrix, optimised away), and the camera
+    // offset at 0x8 has its own slot below the sphere at 0x58.
     TTransformObject *pTransform = &m_TransformObject;
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
-    TFLOAT *pBounding = &m_pModelInstance->GetModel()->m_LODs[0].m_BoundingSphere.m_Origin.x;
+    const TSphere &rcBounding = m_pModelInstance->GetModel()->GetLOD(0).m_BoundingSphere;
     TUINT32 uiOldClipFlags = pContext->m_uiClipFlags;
     TINT iClipFlags = uiOldClipFlags;
 
-    TVector3 vCentre(pBounding[0] * m_TransformObject.m_vScale.x, pBounding[1] * m_TransformObject.m_vScale.y,
-                     pBounding[2] * m_TransformObject.m_vScale.z);
     TSphere oBounding;
-    oBounding.m_Origin = vCentre;
-    oBounding.m_fRadius = pBounding[3];
+    oBounding.m_Origin = TVector3(rcBounding.m_Origin.x * m_TransformObject.m_vScale.x,
+                                  rcBounding.m_Origin.y * m_TransformObject.m_vScale.y,
+                                  rcBounding.m_Origin.z * m_TransformObject.m_vScale.z);
+    oBounding.m_fRadius = rcBounding.m_fRadius;
     oBounding.m_fRadius *= SceneMax(SceneMax(m_TransformObject.m_vScale.x, m_TransformObject.m_vScale.y),
                                     m_TransformObject.m_vScale.z);
 
@@ -104,7 +107,7 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     pTransform->GetLocalMatrixImp(oMatrix);
     TMatrix44::TransformVector(oBounding.m_Origin, oMatrix, oBounding.m_Origin);
 
-    if (oBounding.m_fRadius > 0.0f) {
+    if (!(oBounding.m_fRadius <= 0.0f)) {
         iClipFlags = TRenderContext::CullSphereToFrustum(oBounding, pContext->GetWorldPlanes(), uiOldClipFlags, -1);
         if (iClipFlags < 0)
             return TFALSE;
@@ -125,9 +128,9 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     TFLOAT fDistance = vDiff.Magnitude();
 
     if (m_eFlags & FLAGS_OPACITY) {
-        if (m_fOpacity <= 0.0f)
+        if (!(m_fOpacity > 0.0f))
             return TFALSE;
-    } else if ((m_eFlags & FLAGS_DISTANCE_CULLING) && fDistance >= m_fFadeStart && !(m_fFadeStart >= m_fFadeEnd) &&
+    } else if ((m_eFlags & FLAGS_DISTANCE_CULLING) && !(fDistance < m_fFadeStart) && !(m_fFadeStart >= m_fFadeEnd) &&
                fDistance > m_fFadeEnd) {
         return TFALSE;
     }
@@ -149,7 +152,7 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
         fLODDistance = fDistance - (1.0f - fFOV) * 16.0f;
 
     for (TINT i = pModel->m_iNumLODs - 1; i > 0; i--) {
-        if (fLODDistance > pModel->m_aLODDistances[i - 1]) {
+        if (!(fLODDistance <= pModel->m_aLODDistances[i - 1])) {
             iLOD = i;
             break;
         }
@@ -158,26 +161,26 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     if (iLOD >= pModel->m_iNumLODs)
         iLOD = pModel->m_iNumLODs - 1;
 
-    if (fDistance >= s_fContextFade1End) {
-        pContext->m_eFlags &= ~0x400;
-        pContext->m_vUnk170.w = 0.0f;
-    } else {
+    if (!(fDistance >= s_fContextFade1End)) {
         pContext->m_eFlags |= 0x400;
         pContext->m_vUnk170.w = (fDistance <= s_fContextFade1Start)
                                   ? 1.0f
                                   : 1.0f - (fDistance - s_fContextFade1Start) /
                                                (s_fContextFade1End - s_fContextFade1Start);
+    } else {
+        pContext->m_eFlags &= ~0x400;
+        pContext->m_vUnk170.w = 0.0f;
     }
 
-    if (fDistance >= s_fContextFade2End) {
-        pContext->m_eFlags &= ~0x800;
-        pContext->m_fUnk3B4 = 0.0f;
-    } else {
+    if (!(fDistance >= s_fContextFade2End)) {
         pContext->m_eFlags |= 0x800;
         pContext->m_fUnk3B4 = (fDistance <= s_fContextFade2Start)
                                   ? 1.0f
                                   : 1.0f - (fDistance - s_fContextFade2Start) /
                                                (s_fContextFade2End - s_fContextFade2Start);
+    } else {
+        pContext->m_eFlags &= ~0x800;
+        pContext->m_fUnk3B4 = 0.0f;
     }
 
     m_pModelInstance->SetLOD(iLOD);

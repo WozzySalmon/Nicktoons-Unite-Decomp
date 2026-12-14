@@ -34,7 +34,13 @@ public:
     // Removed by the linker (TSTRIPPED): only its 0.0f is left.
     void ResetShadeCoeff();
 
-    TBOOL IsSkeletonUpdateEnabled() const { return (m_eFlags & FLAGS_SKELETON_UPDATE) != 0; }
+    TBOOL IsSkeletonUpdateEnabled() const
+    {
+        TBOOL bEnabled = TFALSE;
+        if (m_eFlags & FLAGS_SKELETON_UPDATE)
+            bEnabled = TTRUE;
+        return bEnabled;
+    }
 
     TManagedModel *m_pModelRef;         // 0x0
     TModelInstance *m_pModelInstance;   // 0x4
