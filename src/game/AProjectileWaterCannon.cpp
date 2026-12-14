@@ -120,7 +120,7 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
             TVector4 vBack(-vOld.x, -vOld.y, -vOld.z, vOld.w);
             mtx.AsBasisVector4(BASISVECTOR_FORWARD) = vBack;
             vHit.y += -0.02f;
-            mtx.GetTranslation() = vHit;
+            mtx.SetTranslation(vHit);
 
             m_pUnk48->Unk7F05BBDC(mtx);
             m_pUnk48->Unk7F05C5A0(0.0f);

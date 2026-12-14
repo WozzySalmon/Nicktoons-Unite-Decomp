@@ -296,93 +296,93 @@ extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 // (repeated while the key is held) and the selected node up and down.
 TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent)
 {
-    if (!m_bFreeCamera) {
-        TFLOAT fDeltaTime = g_pKernel->m_pScheduler->m_DeltaTime;
-        switch (a_iCommand) {
-        case 0x1A:
-            m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() + TVector4::VEC_NEGY * fDeltaTime * s_fCameraSpeed);
-            a_pInputEvent->StartRepeat();
-            break;
-        case 0x1B:
-            m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() + TVector4::VEC_POSY * fDeltaTime * s_fCameraSpeed);
-            a_pInputEvent->StartRepeat();
-            break;
-        case 0x14:
-            m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() + m_vCameraForward * fDeltaTime * s_fCameraSpeed);
-            a_pInputEvent->StartRepeat();
-            break;
-        case 0x16:
-            m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() - m_vCameraForward * fDeltaTime * s_fCameraSpeed);
-            a_pInputEvent->StartRepeat();
-            break;
-        case 0x12: {
-            TVector4 vSide;
-            vSide.CrossProduct(TVector4::VEC_POSY, m_vCameraForward);
-            TVector4 vNew;
-            TVector4 vPosition = m_pCamera->GetMatrix().GetTranslation() - vSide * fDeltaTime * s_fCameraSpeed;
-            vNew = vPosition;
-            m_pCamera->SetTranslation(vNew);
-            a_pInputEvent->StartRepeat();
-            break;
+    if (m_bFreeCamera)
+        return AGameState::ProcessCommand(a_iCommand, a_pInputEvent);
+    TFLOAT fDeltaTime = g_pKernel->m_pScheduler->m_DeltaTime;
+    switch (a_iCommand) {
+    case 0x1A:
+        m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() + TVector4::VEC_NEGY * fDeltaTime * s_fCameraSpeed);
+        a_pInputEvent->StartRepeat();
+        break;
+    case 0x1B:
+        m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() + TVector4::VEC_POSY * fDeltaTime * s_fCameraSpeed);
+        a_pInputEvent->StartRepeat();
+        break;
+    case 0x14:
+        m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() + m_vCameraForward * fDeltaTime * s_fCameraSpeed);
+        a_pInputEvent->StartRepeat();
+        break;
+    case 0x16:
+        m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() - m_vCameraForward * fDeltaTime * s_fCameraSpeed);
+        a_pInputEvent->StartRepeat();
+        break;
+    case 0x12: {
+        TVector4 vSide;
+        vSide.CrossProduct(TVector4::VEC_POSY, m_vCameraForward);
+        TVector4 vNew;
+        TVector4 vPosition = m_pCamera->GetMatrix().GetTranslation() - vSide * fDeltaTime * s_fCameraSpeed;
+        vNew = vPosition;
+        m_pCamera->SetTranslation(vNew);
+        a_pInputEvent->StartRepeat();
+        break;
+    }
+    case 0x13: {
+        TVector4 vSide;
+        vSide.CrossProduct(TVector4::VEC_POSY, m_vCameraForward);
+        TVector4 vNew;
+        TVector4 vPosition = m_pCamera->GetMatrix().GetTranslation() + vSide * fDeltaTime * s_fCameraSpeed;
+        vNew = vPosition;
+        m_pCamera->SetTranslation(vNew);
+        a_pInputEvent->StartRepeat();
+        break;
+    }
+    case 0x1C: {
+        TQuaternion qRotation = lbl_8012EEC0;
+        qRotation.Unk7F294BB0(TVector4::VEC_POSY, -fDeltaTime * s_fCameraTurnSpeed);
+        TMatrix44 mCamera = m_pCamera->GetMatrix();
+        TVector4 vTranslation;
+        TMatrix44 mRotation;
+        mRotation.SetFromQuaternion(qRotation);
+        mCamera.GetTranslation(vTranslation);
+        mCamera.GetTranslation() = TVector4::VEC_ZERO;
+        mRotation.Multiply(mCamera);
+        mRotation.SetTranslation(vTranslation);
+        m_pCamera->SetMatrix(mRotation);
+        m_vCameraForward = mRotation.AsBasisVector4(BASISVECTOR_FORWARD);
+        m_vCameraForward.NormaliseXZ();
+        a_pInputEvent->StartRepeat();
+        break;
+    }
+    case 0x1D: {
+        TQuaternion qRotation = lbl_8012EEC0;
+        qRotation.Unk7F294BB0(TVector4::VEC_POSY, fDeltaTime * s_fCameraTurnSpeed);
+        TMatrix44 mCamera = m_pCamera->GetMatrix();
+        TMatrix44 mRotation;
+        mRotation.SetFromQuaternion(qRotation);
+        TVector4 vTranslation = mCamera.GetTranslation();
+        mCamera.GetTranslation() = TVector4::VEC_ZERO;
+        mRotation.Multiply(mCamera);
+        mRotation.SetTranslation(vTranslation);
+        m_pCamera->SetMatrix(mRotation);
+        m_vCameraForward = mRotation.AsBasisVector4(BASISVECTOR_FORWARD);
+        m_vCameraForward.NormaliseXZ();
+        a_pInputEvent->StartRepeat();
+        break;
+    }
+    case 0x32:
+        if (m_pSelectedNode) {
+            TVector4 vPosition = m_pSelectedNode->m_vPosition;
+            vPosition.y += 0.05f;
+            m_pSelectedNode->m_vPosition = vPosition;
         }
-        case 0x13: {
-            TVector4 vSide;
-            vSide.CrossProduct(TVector4::VEC_POSY, m_vCameraForward);
-            TVector4 vNew;
-            TVector4 vPosition = m_pCamera->GetMatrix().GetTranslation() + vSide * fDeltaTime * s_fCameraSpeed;
-            vNew = vPosition;
-            m_pCamera->SetTranslation(vNew);
-            a_pInputEvent->StartRepeat();
-            break;
+        break;
+    case 0x33:
+        if (m_pSelectedNode) {
+            TVector4 vPosition = m_pSelectedNode->m_vPosition;
+            vPosition.y -= 0.05f;
+            m_pSelectedNode->m_vPosition = vPosition;
         }
-        case 0x1C: {
-            TQuaternion qRotation = lbl_8012EEC0;
-            qRotation.Unk7F294BB0(TVector4::VEC_POSY, -fDeltaTime * s_fCameraTurnSpeed);
-            TMatrix44 mCamera = m_pCamera->GetMatrix();
-            TVector4 vTranslation;
-            TMatrix44 mRotation;
-            mRotation.SetFromQuaternion(qRotation);
-            mCamera.GetTranslation(vTranslation);
-            mCamera.GetTranslation() = TVector4::VEC_ZERO;
-            mRotation.Multiply(mCamera);
-            mRotation.GetTranslation() = vTranslation;
-            m_pCamera->SetMatrix(mRotation);
-            m_vCameraForward = mRotation.AsBasisVector4(BASISVECTOR_FORWARD);
-            m_vCameraForward.NormaliseXZ();
-            a_pInputEvent->StartRepeat();
-            break;
-        }
-        case 0x1D: {
-            TQuaternion qRotation = lbl_8012EEC0;
-            qRotation.Unk7F294BB0(TVector4::VEC_POSY, fDeltaTime * s_fCameraTurnSpeed);
-            TMatrix44 mCamera = m_pCamera->GetMatrix();
-            TMatrix44 mRotation;
-            mRotation.SetFromQuaternion(qRotation);
-            TVector4 vTranslation = mCamera.GetTranslation();
-            mCamera.GetTranslation() = TVector4::VEC_ZERO;
-            mRotation.Multiply(mCamera);
-            mRotation.GetTranslation() = vTranslation;
-            m_pCamera->SetMatrix(mRotation);
-            m_vCameraForward = mRotation.AsBasisVector4(BASISVECTOR_FORWARD);
-            m_vCameraForward.NormaliseXZ();
-            a_pInputEvent->StartRepeat();
-            break;
-        }
-        case 0x32:
-            if (m_pSelectedNode) {
-                TVector4 vPosition = m_pSelectedNode->m_vPosition;
-                vPosition.y += 0.05f;
-                m_pSelectedNode->m_vPosition = vPosition;
-            }
-            break;
-        case 0x33:
-            if (m_pSelectedNode) {
-                TVector4 vPosition = m_pSelectedNode->m_vPosition;
-                vPosition.y -= 0.05f;
-                m_pSelectedNode->m_vPosition = vPosition;
-            }
-            break;
-        }
+        break;
     }
     return AGameState::ProcessCommand(a_iCommand, a_pInputEvent);
 }
@@ -877,7 +877,7 @@ void AAINetworkCreationState::UpdateHover()
             AAINode *pOther = (pNode == pCur->m_pNodeA) ? pCur->m_pNodeB : pCur->m_pNodeA;
             TVector4 vLink = pOther->m_vPosition - pNode->m_vPosition;
             vLink.Normalise();
-            if (vLink.Unk7F299154(vToPointer) >= s_fLinkPickCos) {
+            if (TVector4::DotProduct3(vLink, vToPointer) >= s_fLinkPickCos) {
                 pLink = pNode->m_oLinks.At(i);
                 break;
             }
