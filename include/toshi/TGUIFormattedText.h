@@ -8,6 +8,7 @@
 #include "toshi/TPooledString16.h"
 
 class TGUIFont;
+class TPString16;
 
 // TPString16::ms_sEmpty, declared here without toshi/TPString16.h.
 extern const TString16 g_sEmptyString16 __asm__("_10TPString16.ms_sEmpty");
@@ -37,6 +38,11 @@ public:
 // segments are as in OpenBarnyard's TGUIFormattedText.h.
 class TGUIFormattedTextSegment : public TNodeList<TGUIFormattedTextSegment>::TNode {
 public:
+    // OpenBarnyard's; the text is a pooled string here. Defined inline in
+    // src/toshi/TGUIFont.cpp, its only user.
+    TGUIFormattedTextSegment(TUINT16 a_uiWidth, TUINT16 a_uiHeight, const TGUIColour &a_rcColour,
+                             const TGUIFont *a_pFont, const TPString16 &a_rcText, TGUIAlignment a_eAlignment);
+
     TUINT16 m_uiWidth;          // 0xC
     TUINT16 m_uiHeight;         // 0xE
     TGUIColour m_oColour;       // 0x10

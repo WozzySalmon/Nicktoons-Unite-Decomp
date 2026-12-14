@@ -745,3 +745,20 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   The materialised value makes the exit test too complex for the jump pass
   to copy to the top of the loop. Written through `==`, the test stays
   simple and the loop is rotated (`TArray::Iterator`, PProperties::Sort).
+
+## Findings from TGUIFont::BreakStringEuropean
+
+- **A loop that tests at the top and ends with `b top` (not rotated), where
+  ours jumps to the test at the bottom:** `expand_end_loop` (stmt.c) moves
+  the code from the loop top up to the last jump to the loop's end label
+  (found in the first 30 insns) to the bottom, unless that jump is the
+  loop's last insn. Write the exit as the `else` of the body:
+  `while (TTRUE) { c = s[i]; if (test) { n++; i++; } else break; }`. The
+  `break` in the `else` is then the last insn, so nothing moves, and the
+  jump pass threads the test's branch straight to the loop end. A
+  `while (test)` or a leading `if (!test) break;` both come out rotated.
+- **`lhz r0; ... mr rN, r0` where ours loads straight into `rN`:** the value
+  comes back from an inline function (a `TString16::operator[]` returning a
+  reference, `wcChar = a_rString[iPos]`), whose result pseudo is copied
+  into the variable. Reading `a_rString.m_pBuffer[iPos]` directly loads
+  into the variable's register.

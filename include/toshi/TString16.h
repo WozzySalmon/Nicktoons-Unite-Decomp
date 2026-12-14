@@ -53,6 +53,7 @@ public:
     TString16 &operator+=(const TWCHAR *a_wszString);     // fn_7F29FF50
 
     TINT Length() const { return m_iStrLen; }
+    const TWCHAR &operator[](TINT a_iIndex) const { return m_pBuffer[a_iIndex]; }
 
     TWCHAR *m_pBuffer;         // 0x0
     TINT m_iStrLen : 24;       // 0x4

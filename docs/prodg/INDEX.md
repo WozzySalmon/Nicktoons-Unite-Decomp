@@ -684,3 +684,5 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:642` — Function-local `static const` float: its word comes before later literals, its `lis` is held early
 - `inlines_calls_args.md:769` — `mr r3` scheduled after the `li` arguments: the callee is declared non-void but is `void`
 - `loops_branches_sched.md:741` — `it != end` loop with a materialised TBOOL test: write `operator!=` as `!(*this == it)`
+- `loops_branches_sched.md:751` — loop tested at the top and ending `b top` (not rotated): put the exit in the body's `else break;`
+- `loops_branches_sched.md:760` — `lhz r0; mr rN,r0` copy: the char comes from an inline `operator[]`, not a direct array read

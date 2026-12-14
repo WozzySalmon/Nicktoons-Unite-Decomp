@@ -25,3 +25,11 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   no TGUIWidget subclass exists in main's sources, so the two pure virtuals
   added to `TGUIWidget` shift no other vtable (`tools/vtcheck.py`).
 
+
+- `BreakStringEuropean` (96.5%, 408 vs 410): rewritten from the original;
+  the structure matches. Left: the original loads a fresh zero
+  (`li r30,0`) after each segment constructor for the temporary
+  `TPString16`'s destructor (ours reuses the function-wide zero register),
+  and it re-forms `&iLineWidth` (`lhz 0x3a(r1)`, `addi r8,r1,0x38`) in the
+  newline and last-line blocks where ours keeps it in a register from the
+  first block.

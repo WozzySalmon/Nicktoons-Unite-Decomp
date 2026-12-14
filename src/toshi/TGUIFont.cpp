@@ -10,6 +10,7 @@
 #include "toshi/TPString16.h"
 #include "toshi/TRef.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TMath.h"
 #include "toshi/TUnk7F26245C.h"
 
 // Stand-in for a function the original linker removed (a character's
@@ -23,26 +24,20 @@ static TSTRIPPED const TCHAR *TGUIFont_StrippedCharFormat(TINT a_iKind)
     return "%x";
 }
 
-static inline void AddLineSegment(TGUIFormattedText *a_pText, TPString16Pool *a_pPool,
-                                  const TString16 &a_rString, TINT a_iFirst, TINT a_iCount,
-                                  TINT a_iWidth, TINT a_iHeight, const TGUIColour &a_rcColour,
-                                  const TGUIFont *a_pFont, TGUIAlignment a_eAlignment)
+// The text is assigned in the body: the pointer is cleared first, then set
+// and counted if it differs.
+inline TGUIFormattedTextSegment::TGUIFormattedTextSegment(TUINT16 a_uiWidth, TUINT16 a_uiHeight,
+                                                          const TGUIColour &a_rcColour, const TGUIFont *a_pFont,
+                                                          const TPString16 &a_rcText, TGUIAlignment a_eAlignment)
+    : m_uiWidth(a_uiWidth), m_uiHeight(a_uiHeight), m_oColour(a_rcColour), m_pFont(a_pFont)
 {
-    TGUIFormattedText::Segment *pSegment = (TGUIFormattedText::Segment *)TMalloc(0x20, TNULL, TNULL, -1);
-    TString16 strMid = a_rString.Mid(a_iFirst, a_iCount);
-    TPString16 strText = TPString16::Create(a_pPool, strMid);
-    pSegment->m_uiWidth = (TUINT16)a_iWidth;
-    pSegment->m_uiHeight = (TUINT16)a_iHeight;
-    pSegment->m_pNext = pSegment;
-    pSegment->m_pPrev = pSegment;
-    pSegment->m_pList = TNULL;
-    pSegment->m_oColour = a_rcColour;
-    pSegment->m_pFont = a_pFont;
-    TRef<TPooledString16> oText(strText.m_pPtr);
-    pSegment->m_strText.m_pPtr = (TPooledString16 *)oText;
-    pSegment->m_pList = (TNodeList<TGUIFormattedText::Segment> *)a_pText;
-    pSegment->m_eAlignment = a_eAlignment;
-    a_pText->InsertTail(pSegment);
+    m_strText.m_pPtr = TNULL;
+    if (m_strText.m_pPtr != a_rcText.m_pPtr) {
+        m_strText.m_pPtr = a_rcText.m_pPtr;
+        if (m_strText.m_pPtr)
+            m_strText.m_pPtr->m_iRefCount++;
+    }
+    m_eAlignment = a_eAlignment;
 }
 
 // ---- Functions of the 0x14-byte listener object (FMOD) ----
@@ -136,94 +131,96 @@ void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText
                                    const TGUIColour &a_rcColour, TINT &a_rWidth, TINT &a_rHeight, TINT a_iMaxWidth,
                                    TINT a_iMaxHeight) const
 {
-    const TWCHAR *wszString = a_rString.GetString();
-    const TINT iLength = a_rString.Length();
-
-    TINT iLineHeight = GetFontHeight();
     TINT iLineStart = 0;
+    TINT iLineHeight = GetFontHeight();
+    TINT iPos = 0;
     TINT iLineWidth = 0;
     TINT iMaxWidth = 0;
     TINT iTotalHeight = 0;
-    TINT iPos = 0;
 
-    TGUIFontGlyph *pSpaceGlyph = GetGlyph(0x20);
-    const TINT iSpaceWidth = pSpaceGlyph->m_uiWidth + GetSpacing() + pSpaceGlyph->m_iKerningLeft + pSpaceGlyph->m_iKerningRight;
+    TGUIFontGlyph *pSpaceGlyph = GetGlyph(' ');
+    TUINT8 uiSpaceWidth = pSpaceGlyph->m_uiWidth;
+    TINT iSpaceWidth = uiSpaceWidth + GetSpacing() + pSpaceGlyph->m_iKerningLeft + pSpaceGlyph->m_iKerningRight;
     TPString16Pool *pPool = TUnk80196050::GetTPString16Pool();
 
-    if (iLength > 0) {
+    if (a_rString.Length() > 0) {
         do {
+            // The spaces before the word: iswspace's, the C locale's below
+            // 0x100.
+            TWCHAR wcChar;
             TINT iNumSpaces = 0;
-            while (((wszString[iPos] >= 9 && wszString[iPos] <= 0xD) || wszString[iPos] == 0x20) &&
-                   wszString[iPos] != 0xA && iPos != iLength) {
-                iNumSpaces++;
-                iPos++;
+            while (TTRUE) {
+                wcChar = a_rString[iPos];
+                TUINT8 uiSpace = (TUINT8)wcChar;
+                if (((uiSpace >= 9 && uiSpace <= 0xD) || uiSpace == ' ') && !(wcChar & 0xFF00) &&
+                    wcChar != L'\n' && iPos != a_rString.Length()) {
+                    iNumSpaces++;
+                    iPos++;
+                } else
+                    break;
             }
 
-            const TINT iWordStart = iPos;
+            // The word.
+            TINT iWordStart = iPos;
             TINT iWordChars = 0;
             TINT iWordWidth = 0;
-            TWCHAR wcChar;
+            TINT iSpacesWidth = iNumSpaces * iSpaceWidth;
             while (TTRUE) {
-                wcChar = wszString[iPos];
-                if (((wcChar >= 9 && wcChar <= 0xD) || wcChar == 0x20) || iPos == iLength)
+                wcChar = a_rString[iPos];
+                TUINT8 uiChar = (TUINT8)wcChar;
+                if ((((uiChar >= 9 && uiChar <= 0xD) || uiChar == ' ') && !(wcChar & 0xFF00)) ||
+                    wcChar == L'\n' || iPos == a_rString.Length())
                     break;
-
                 TINT iCharWidth = 0;
                 TINT iCharHeight = 0;
-                GetCharacterDimensions(wcChar, iCharWidth, iCharHeight);
                 iWordChars++;
-                iWordWidth += GetSpacing() + iCharWidth;
+                GetCharacterDimensions(wcChar, iCharWidth, iCharHeight);
                 iPos++;
+                iWordWidth += iCharWidth + GetSpacing();
             }
 
-            TINT iNewLineWidth = iWordWidth + iLineWidth + iNumSpaces * iSpaceWidth;
-
-            if (iLineWidth > 0 && iNewLineWidth > a_iMaxWidth && a_iMaxWidth >= 0) {
-                if (a_pText && a_iMaxWidth != 0) {
-                    AddLineSegment(a_pText, pPool, a_rString, iLineStart, iWordStart - iLineStart - iNumSpaces, iLineWidth, iLineHeight,
-                                      a_rcColour, this, a_eAlignment);
-                }
-
-                iTotalHeight += iLineHeight;
-                if (iLineWidth > iMaxWidth)
-                    iMaxWidth = iLineWidth;
+            if (iLineWidth > 0 && iWordWidth + iLineWidth + iSpacesWidth > a_iMaxWidth && a_iMaxWidth >= 0) {
+                // The word starts a new line.
+                if (a_pText)
+                    a_pText->InsertTail(*new TGUIFormattedText::Segment(
+                        (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
+                        TPString16::Create(pPool, a_rString.Mid(iLineStart, iWordStart - iLineStart - iNumSpaces)),
+                        a_eAlignment));
+                iTotalHeight += iLineHeight + m_poData->m_iLineSpacing;
+                iMaxWidth = TMath::Max(iMaxWidth, iLineWidth);
+                iLineStart = iWordStart;
                 iLineHeight = GetFontHeight();
                 iLineWidth = iWordWidth;
-                iLineStart = iWordStart;
                 continue;
             }
 
-            if (wcChar == 0xA) {
-                const TINT iEnd = iWordStart + iWordChars;
-                iLineWidth += iWordWidth + iNumSpaces * iSpaceWidth;
-                if (a_pText) {
-                    AddLineSegment(a_pText, pPool, a_rString, iLineStart, iEnd - iLineStart, iLineWidth, iLineHeight,
-                                      a_rcColour, this, a_eAlignment);
-                }
-
-                iTotalHeight += iLineHeight;
-                if (iLineWidth > iMaxWidth)
-                    iMaxWidth = iLineWidth;
+            if (wcChar == L'\n') {
+                iLineWidth += iSpacesWidth + iWordWidth;
+                TINT iEnd = iWordStart + iWordChars;
+                if (a_pText)
+                    a_pText->InsertTail(*new TGUIFormattedText::Segment(
+                        (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
+                        TPString16::Create(pPool, a_rString.Mid(iLineStart, iEnd - iLineStart)), a_eAlignment));
+                iTotalHeight += iLineHeight + m_poData->m_iLineSpacing;
+                iMaxWidth = TMath::Max(iMaxWidth, iLineWidth);
+                iLineStart = iEnd;
                 iPos++;
                 iLineHeight = GetFontHeight();
                 iLineWidth = 0;
-                iLineStart = iEnd;
+            } else {
+                iLineWidth += iSpacesWidth + iWordWidth;
             }
-            else {
-                iLineWidth += iWordWidth + iNumSpaces * iSpaceWidth;
-            }
-        } while (iPos < iLength);
+        } while (iPos < a_rString.Length());
     }
 
+    // The last line.
     if (iLineStart < iPos) {
-        if (a_pText) {
-            AddLineSegment(a_pText, pPool, a_rString, iLineStart, iPos - iLineStart, iLineWidth, iLineHeight,
-                              a_rcColour, this, a_eAlignment);
-        }
-
+        if (a_pText)
+            a_pText->InsertTail(*new TGUIFormattedText::Segment(
+                (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
+                TPString16::Create(pPool, a_rString.Mid(iLineStart, iPos - iLineStart)), a_eAlignment));
         iTotalHeight += iLineHeight;
-        if (iLineWidth > iMaxWidth)
-            iMaxWidth = iLineWidth;
+        iMaxWidth = TMath::Max(iMaxWidth, iLineWidth);
     }
 
     a_rWidth = iMaxWidth;
