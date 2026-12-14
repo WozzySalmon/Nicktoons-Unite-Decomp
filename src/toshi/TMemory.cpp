@@ -140,22 +140,25 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
     if (a_uiAlignment < 8)
         a_uiAlignment = 8;
 
-    if (a_uiAlignment < 4 || ((a_pMemBlock == TNULL ? (a_pMemBlock = m_pGlobalBlock) : a_pMemBlock), a_uiSize == 0)) {
+    if (a_uiAlignment < 4) {
         TDebug_FinalPrintf("Out of Toshi Memory on block [%s], trying to alloc [%d]\n", a_pMemBlock->m_szName,
-                    uiRequestedSize);
+                           uiRequestedSize);
+        return TNULL;
+    }
+    if (a_pMemBlock == TNULL)
+        a_pMemBlock = m_pGlobalBlock;
+    if (a_uiSize == 0) {
+        TDebug_FinalPrintf("Out of Toshi Memory on block [%s], trying to alloc [%d]\n", a_pMemBlock->m_szName,
+                           uiRequestedSize);
         return TNULL;
     }
 
-    MemBlock *pMemBlock = a_pMemBlock;
-    TUINT uiAlignment = a_uiAlignment;
-    TUINT uiSize = a_uiSize;
-
-    TUINT uiAlignedSize = (uiSize + 3) & ~3;
+    TUINT uiAlignedSize = (a_uiSize + 3) & ~3;
     TUINT uiRequiredSize = uiAlignedSize + sizeof(MemNode);
 
     for (TUINT uiNodeId = MapSizeToFreeList(uiAlignedSize); uiNodeId <= 8; uiNodeId++) {
-        for (pMemNode = pMemBlock->m_apHoles[uiNodeId]; pMemNode != TNULL; pMemNode = pMemNode->pNextHole) {
-            pAllocatedAddress = TAlignPointerUp(pMemNode->GetDataRegionStart(), uiAlignment);
+        for (pMemNode = a_pMemBlock->m_apHoles[uiNodeId]; pMemNode != TNULL; pMemNode = pMemNode->pNextHole) {
+            pAllocatedAddress = TAlignPointerUp(pMemNode->GetDataRegionStart(), a_uiAlignment);
             TUINT uiDataRegionStart = (TUINT)pAllocatedAddress;
             TUINT uiDataRegionEnd = (TUINT)pMemNode->GetDataRegionEnd();
             TUINT uiDataRegionSize = uiDataRegionEnd - uiDataRegionStart;
@@ -163,65 +166,73 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
             if (uiDataRegionEnd <= uiDataRegionStart || uiDataRegionSize < uiAlignedSize)
                 continue;
 
-            MemNode *pAllocNode = (MemNode *)(uiDataRegionStart - 0xC);
-
+            // The node address is computed in the else branch and again
+            // after the if (GCSE then adds it to the owner branch as well).
             if (MemNode *pOwner = pMemNode->pOwner)
-                pOwner->uiSize = (uiDataRegionStart - (TUINT)pOwner - 24) | (pOwner->uiSize & 3);
-            else if (pAllocNode != pMemNode)
-                pMemBlock->m_pFirstHole = pAllocNode;
+                pOwner->uiSize = (pOwner->uiSize & 3) | ((TUINT)pAllocatedAddress - (TUINT)pOwner - 24);
+            else if ((MemNode *)((TUINT)pAllocatedAddress - 0xC) != pMemNode)
+                a_pMemBlock->m_pFirstHole = (MemNode *)((TUINT)pAllocatedAddress - 0xC);
+
+            MemNode *pAllocNode = (MemNode *)((TUINT)pAllocatedAddress - 0xC);
 
             if (uiDataRegionSize <= uiRequiredSize) {
                 if (MemNode *pPrev = pMemNode->pPrevHole)
                     pPrev->pNextHole = pMemNode->pNextHole;
                 else
-                    pMemBlock->m_apHoles[uiNodeId] = pMemNode->pNextHole;
+                    a_pMemBlock->m_apHoles[uiNodeId] = pMemNode->pNextHole;
 
                 if (MemNode *pNext = pMemNode->pNextHole)
                     pNext->pPrevHole = pMemNode->pPrevHole;
 
-                if (pMemNode != pAllocNode) {
-                    TUINT uiNodeSize = pMemNode->uiSize & ~3;
-                    pAllocNode->pOwner = pMemNode->pOwner;
-                    *(MemNode **)((TUINT)pMemNode + uiNodeSize + 0xC) = pAllocNode;
+                // From here on pMemNode is the allocated node.
+                MemNode *pHole = pMemNode;
+                pMemNode = pAllocNode;
+                if (pHole != pMemNode) {
+                    TUINT uiNodeSize = GetNodeSize(pHole);
+                    pMemNode->pOwner = pHole->pOwner;
+                    *(MemNode **)((TUINT)pHole + uiNodeSize + 0xC) = pMemNode;
                 }
 
                 pAllocNode->uiSize = uiDataRegionSize | GetSingleton()->m_uiGlobalFlags | 1;
-                pAllocNode->pMemBlock = pMemBlock;
+                pAllocNode->pMemBlock = a_pMemBlock;
                 return (void *)uiDataRegionStart;
             }
             else {
                 if (MemNode *pPrev = pMemNode->pPrevHole)
                     pPrev->pNextHole = pMemNode->pNextHole;
                 else
-                    pMemBlock->m_apHoles[uiNodeId] = pMemNode->pNextHole;
+                    a_pMemBlock->m_apHoles[uiNodeId] = pMemNode->pNextHole;
 
                 if (MemNode *pNext = pMemNode->pNextHole)
                     pNext->pPrevHole = pMemNode->pPrevHole;
 
-                if (pMemNode != pAllocNode) {
-                    TUINT uiNodeSize = pMemNode->uiSize & ~3;
-                    pAllocNode->pOwner = pMemNode->pOwner;
-                    *(MemNode **)((TUINT)pMemNode + uiNodeSize + 0xC) = pAllocNode;
+                MemNode *pHole = pMemNode;
+                pMemNode = pAllocNode;
+                if (pHole != pMemNode) {
+                    TUINT uiNodeSize = GetNodeSize(pHole);
+                    pMemNode->pOwner = pHole->pOwner;
+                    *(MemNode **)((TUINT)pHole + uiNodeSize + 0xC) = pMemNode;
                 }
 
                 MemNode *pNewNode = (MemNode *)(uiDataRegionStart + uiAlignedSize);
 
                 pAllocNode->uiSize = uiDataRegionSize | GetSingleton()->m_uiGlobalFlags | 1;
-                pAllocNode->pMemBlock = pMemBlock;
-                pNewNode->uiSize =
-                    (TUINT)pAllocNode + (pAllocNode->uiSize & ~3) - uiDataRegionStart - uiAlignedSize;
+                pAllocNode->pMemBlock = a_pMemBlock;
+                pNewNode->uiSize = (TUINT)pAllocNode + GetNodeSize(pAllocNode) - uiDataRegionStart - uiAlignedSize;
                 pAllocNode->uiSize = (uiAlignedSize + uiDataRegionStart - (TUINT)pAllocNode - 0xC) |
                                      GetSingleton()->m_uiGlobalFlags | 1;
-                pAllocNode->pMemBlock = pMemBlock;
+                pAllocNode->pMemBlock = a_pMemBlock;
                 pNewNode->pOwner = pAllocNode;
 
-                TUINT uiNewHoleId = MapSizeToFreeList(pNewNode->uiSize & ~3);
-                MemNode *pOldNode = pMemBlock->m_apHoles[uiNewHoleId];
+                // The list index reuses the loop counter (the original
+                // doesn't strength-reduce the m_apHoles index in the loop).
+                uiNodeId = MapSizeToFreeList(GetNodeSize(pNewNode));
+                MemNode *pOldNode = a_pMemBlock->m_apHoles[uiNodeId];
                 pNewNode->pNextHole = pOldNode;
                 if (pOldNode)
                     pOldNode->pPrevHole = pNewNode;
                 pNewNode->pPrevHole = TNULL;
-                pMemBlock->m_apHoles[uiNewHoleId] = pNewNode;
+                a_pMemBlock->m_apHoles[uiNodeId] = pNewNode;
                 *(MemNode **)pNewNode->GetDataRegionEnd() = pNewNode;
                 return (void *)uiDataRegionStart;
             }
@@ -229,7 +240,7 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
     }
 
     if (pMemNode == TNULL) {
-        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", pMemBlock->m_szName, uiRequestedSize);
+        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, uiRequestedSize);
         pAllocatedAddress = TNULL;
     }
     return pAllocatedAddress;
