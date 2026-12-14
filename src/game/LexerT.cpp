@@ -222,7 +222,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
             if (peek(1) == '*') {
                 TINT iDepth = 1;
                 advance(2);
-                while (TTRUE) {
+                do {
                     if (iChar == -1) {
                         ThrowError("Unterminated block comment /* ... */");
                         return Token(TFileLexer::TOKEN_EOF, 0);
@@ -242,11 +242,9 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
                         s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
                         advance();
                     }
-                    if (iDepth == 0) {
-                        s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
-                        return Token(TFileLexer::TOKEN_COMMENT, m_iLine, TPString8::Create(TUnk80196050::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
-                    }
-                }
+                } while (iDepth != 0);
+                s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
+                return Token(TFileLexer::TOKEN_COMMENT, m_iLine, TPString8::Create(TUnk80196050::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
             }
         }
     }
