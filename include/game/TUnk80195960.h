@@ -128,7 +128,6 @@ public:
     void Unk7F070FF4(TINT a_iUnk);
     void Unk7F071F60(TINT a_iValue, TFLOAT a_f1, TFLOAT a_f2);
     void Unk7F071614(const class TVector2 &a_rAxes);
-    void Unk7F2AC424(TFLOAT a_fDeltaTime) __asm__("Tick__14TUnkGUIElementf");
     // The address of m_vUnk1A0.
     const TVector4 *Unk7F0729A4();
     // A copy of m_vUnk1A0 (ACalamitous::Unk7F07BFF8 inlines it). TSTRIPPED:

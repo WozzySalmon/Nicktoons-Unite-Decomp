@@ -211,7 +211,7 @@ void ASSeqState::OnDeactivate()
 TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
-    if (!(m_fUnk39C < 0.0f))
+    if (!(m_fUnk39C <= 0.0f))
         m_fUnk39C -= a_fDeltaTime;
     if (m_iUnk388 && !m_iUnk390) {
         m_iUnk390 = 1;
@@ -244,18 +244,15 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iUnk3A4 = 1;
         return TFALSE;
     }
-    if (TUnk80195710::ms_pSingleton && m_iUnk3A4 == 1 && TUnk80195710::ms_pSingleton->Unk7F03A3F4() == 0) {
+    TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
+    if (TUnk80195710::IsSingletonCreated() == TTRUE && m_iUnk3A4 == 1 && pMusic->Unk7F03A3F4() == 0) {
         m_iUnk3A4 = 0;
-        TUnk80195710::ms_pSingleton->Unk7F03A324(1, 1.0f);
+        pMusic->Unk7F03A324(1, 1.0f);
     }
     if (m_iUnkC0 == 1) {
         ASSeqFade *pFade = TUnk80195F00::ms_pSingleton->m_pFade;
-        TBOOL bSkip;
-        if (pFade->m_fTime <= pFade->m_fDuration)
-            bSkip = !pFade->m_bFadingIn;
-        else
-            bSkip = TFALSE;
-        if (bSkip || g_oTheApp.m_unkBC) {
+        TBOOL bFadingIn = !pFade->IsOver() && pFade->m_bFadingIn == TTRUE;
+        if (bFadingIn == TTRUE || g_oTheApp.m_unkBC) {
             const TCHAR *szName = m_oUnk5C.m_pBuffer;
             if (m_oUnk5C.CompareNoCase("L1_CS1", -1) == 0) {
                 TUnk80195958::ms_pSingleton->SetColourIndex(1);
@@ -274,23 +271,22 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
     TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
     TUnk80195F00::ms_pSingleton->Unk7F23A4AC(a_fDeltaTime);
-    TUnk80195960::ms_pSingleton->Unk7F2AC424(a_fDeltaTime);
+    TUnk80195960::ms_pSingleton->Unk7F082B5C(a_fDeltaTime);
     TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk80195670::ms_pSingleton->GetUnk4());
 
-    if (m_pUnkC4->m_bPlaying != 0) {
-        TFLOAT fValue = 0.0f;
-        ASSeqFade *pFade = TUnk80195F00::ms_pSingleton->m_pFade;
-        if (pFade->Unk7F23CDAC() && !Unk7(TNULL))
-            fValue = m_fUnk3A8 + a_fDeltaTime;
-        m_fUnk3A8 = fValue;
-        if (m_fUnk3A8 >= 5.0f)
-            m_pUnkC4->Stop(m_iUnk388);
-        m_fUnkCC += a_fDeltaTime;
-        m_oUnkD0.Unk7F218E44(a_fDeltaTime);
-        return AGameState::OnUpdate(a_fDeltaTime);
+    if (m_pUnkC4->m_bPlaying == 0) {
+        Unk7F0111E8();
+        return TTRUE;
     }
-    Unk7F0111E8();
-    return TTRUE;
+    if (TUnk80195F00::ms_pSingleton->m_pFade->Unk7F23CDAC() && !IsMessageShown())
+        m_fUnk3A8 += a_fDeltaTime;
+    else
+        m_fUnk3A8 = 0.0f;
+    if (!(m_fUnk3A8 <= 5.0f))
+        m_pUnkC4->Stop(m_iUnk388);
+    m_fUnkCC += a_fDeltaTime;
+    m_oUnkD0.Unk7F218E44(a_fDeltaTime);
+    return AGameState::OnUpdate(a_fDeltaTime);
 }
 
 void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority)

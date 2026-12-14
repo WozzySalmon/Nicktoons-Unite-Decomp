@@ -98,6 +98,8 @@ public:
     TBOOL IsBusy() const { return !m_oUnk24.IsEmpty() || m_pUnk1C != TNULL; }
 
     static TUnk80195710 *ms_pSingleton __asm__("lbl_80195710");
+    // As TSingleton<T>'s (ASSeqState::OnUpdate tests it against TTRUE).
+    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
 
     TINT m_iUnk4;                   // 0x4, the sound
     TINT m_iUnk8;                   // 0x8, the track
