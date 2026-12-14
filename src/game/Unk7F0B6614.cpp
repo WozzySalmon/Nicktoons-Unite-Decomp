@@ -715,12 +715,16 @@ TINT AGndMotorComponent::Unk7F0B957C(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
             m_vVelocity.z *= fScale;
         }
         TFLOAT fStep = m_fUnk64 * a_fDeltaTime;
-        vToGoal.Multiply(TMath::Max(g_fUnk80195AB8, fStep));
-        vToGoal.ClampLength(fDistance);
+        TVector4 &rStep = vToGoal;
+        rStep.Multiply(TMath::Max(fStep, g_fUnk80195AB8));
+        rStep.ClampLength(fDistance);
         TVector4 vStart;
         TVector4 vGoal = TVector4::VEC_ZERO;
         GetOwner()->Unk7F0840F0(vStart);
-        vGoal = vStart + vToGoal;
+        vGoal = vStart + rStep;
+        // The original then copies vGoal into a stack slot nothing reads
+        // (8 instructions; `TVector4 vEnd = vGoal;` would give them, plus the
+        // final `li r3,0` kept apart from case 3/4's).
         switch (m_pMoveProbe->CheckGroundMove(vStart, vGoal, GetOwner()->Unk7F0803CC())) {
         case 1:
         case 2:
@@ -729,8 +733,10 @@ TINT AGndMotorComponent::Unk7F0B957C(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
                 if (!static_cast<ANTWorldEntity &>(rObject).Unk7F083E80())
                     return 3;
                 if (rObject.IsA(&ANTCharEntity::ms_oClass)) {
+                    ANTCharEntity *pOwner = GetOwner();
                     TObject &rOther = *m_pMoveProbe->m_oObstruction.m_pObject->m_pUnk34;
-                    if (static_cast<ANTCharEntity &>(rOther).Unk7F0803B8() != GetOwner()->Unk7F0803B8())
+                    ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rOther);
+                    if (rChar.Unk7F0803B8() != pOwner->Unk7F0803B8())
                         return 3;
                 }
             }
