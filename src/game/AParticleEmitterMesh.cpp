@@ -53,24 +53,25 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
     }
 
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vPosition;
-        vPosition.x -= rOrigin.x;
-        vPosition.y -= rOrigin.y;
-        vPosition.z -= rOrigin.z;
+        TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
+        vPosition -= vOrigin;
     }
 
-    TFLOAT fMin = m_pUnkC->m_afUnk70[0];
-    TFLOAT fMax = m_pUnkC->m_afUnk70[1];
-    if (fMin == -1.0f || fMax == -1.0f) {
+    TFLOAT fMin, fMax;
+    if (m_pUnkC->m_afUnk70[0] != -1.0f && m_pUnkC->m_afUnk70[1] != -1.0f) {
+        fMin = m_pUnkC->m_afUnk70[0];
+        fMax = m_pUnkC->m_afUnk70[1];
+    } else {
         fMin = m_pUnkC->m_pUnk4->m_afInitSpeed[0];
         fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
     }
-    vDirection.Multiply(fMin == fMax ? fMin : fMin + (fMax - fMin) * pRandom->GetFloat());
+    if (fMin == fMax)
+        vDirection.Multiply(fMin);
+    else
+        vDirection.Multiply(fMin + (fMax - fMin) * pRandom->GetFloat());
     pParticle->m_vUnk20 = vDirection;
 
-    TVector4 vScaled;
-    vScaled.Multiply(vDirection, a_fUnused);
-    vPosition.Add(vScaled);
+    vPosition += vDirection * a_fUnused;
 
     if (m_pUnkC->m_iUnk14 == 0) {
         pParticle->m_vUnk10 = vPosition;
@@ -136,10 +137,10 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
         TUINT8 uiToC = (TUINT8)(uiTo >> 8);
         TUINT8 uiToD = (TUINT8)uiTo;
         TFLOAT fT = pRandom->GetFloat();
-        pParticle->m_uiColour = (TUINT32)(TINT)((TINT)(uiToA - uiFromA) * fT + uiFromA) << 24 |
-                                (TUINT32)(TINT)((TINT)(uiToB - uiFromB) * fT + uiFromB) << 16 |
-                                (TUINT32)(TINT)((TINT)(uiToC - uiFromC) * fT + uiFromC) << 8 |
-                                (TUINT32)(TINT)((TINT)(uiToD - uiFromD) * fT + uiFromD);
+        pParticle->m_uiColour = ((TINT)((TINT)(uiToA - uiFromA) * fT) + uiFromA) << 24 |
+                                ((TINT)((TINT)(uiToB - uiFromB) * fT) + uiFromB) << 16 |
+                                ((TINT)((TINT)(uiToC - uiFromC) * fT) + uiFromC) << 8 |
+                                ((TINT)((TINT)(uiToD - uiFromD) * fT) + uiFromD);
     }
     return pParticle;
 }
