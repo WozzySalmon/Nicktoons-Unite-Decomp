@@ -20,6 +20,7 @@
 #include "game/TUnk7F0C4380.h"
 #include "game/TUnk7F14A874.h"
 #include "game/Unk7F1AA84C.h"
+#include "game/AGhost.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F069A64.h"
 #include "game/TUnk7F16B0DC.h"
@@ -40,8 +41,8 @@ extern T2GlobalAllocator lbl_80197624;
 // Helpers in other units (names from their addresses).
 TINT Unk7F16C240(TINT a_iType) __asm__("fn_7F16C240");
 TINT Unk7F16C368(const TCHAR *a_szName) __asm__("fn_7F16C368");
-TINT Unk7F076FD0(void *a_pValue) __asm__("fn_7F076FD0");
-TBOOL Unk7F0776EC(void *a_pValue) __asm__("fn_7F0776EC");
+TINT Unk7F076FD0(TINT a_iValue) __asm__("fn_7F076FD0");
+TBOOL Unk7F0776EC(TINT a_iValue) __asm__("fn_7F0776EC");
 TINT Unk7F0C877C(const TClass *a_pClass);
 
 TDEFINE_CLASS(APropShakable, AWorldPropAnimated, 0x10000, 16);
@@ -153,15 +154,16 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         return;
     if (m_pUnk170)
         m_pAnimD0->PlayAnimation(lbl_80196E78);
-    if (m_iUnk17C == 0 && Unk7F0776EC(a_pUnk)) {
-        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(Unk7F076FD0(a_pUnk));
-        TVector4 vecDir;
-        vecDir = pPlayer->m_vTranslation - m_vTranslation;
+    if (m_iUnk17C == 0 && Unk7F0776EC(a_iUnk)) {
+        TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+        APlayerEntity *pPlayer = pPlayers->GetPlayer(Unk7F076FD0(a_iUnk));
+        TVector4 vecDir = pPlayer->GetTranslation() - GetTranslation();
         vecDir.Normalise();
         for (TINT i = 0; i < m_iUnk178; i++) {
             TINT iType = Unk7F16C240(Unk7F16C368(m_strUnk174.GetString8().m_pBuffer));
-            TVector4 vecTo(vecDir.x, vecDir.y, vecDir.z, vecDir.w);
-            Unk7F1AA84C(vecTo, a_pOut, 2, 4, 4.0f, 10.0f);
+            TVector4 vecTo;
+            TVector4 vecFrom = vecDir;
+            Unk7F1AA84C(vecTo, &vecFrom, 2, 4, 4.0f, 10.0f);
             // The asm calls slot 74 on the pickup with this and the offset.
             APickup2 *pSpawned = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->Unk7F14AA28(iType));
             if (pSpawned) {
@@ -172,37 +174,40 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         }
         m_iUnk17C = 1;
     } else if (m_iUnk1AC < m_iUnk1B0) {
-        if (m_fUnk1A8 <= 0.0f) {
-            T2DynamicVector<TUnk7F16B0DC>::Iterator itStart = m_oVector.Begin();
-            T2DynamicVector<TUnk7F16B0DC>::Iterator itEnd = m_oVector.End();
-            TINT i = 0;
-            for (;;) {
-                TBOOL bDifferent = itStart.m_iIndex != itEnd.m_iIndex || itStart.m_pVector != itEnd.m_pVector;
-                if (!bDifferent || i >= m_iUnk1B0 || i == m_iUnk1AC)
-                    break;
-                i++;
-                itStart.m_iIndex++;
-            }
-            TUnk7F16B0DC *pRecord = &itStart.Value();
-            m_apUnk19C[m_iUnk1AC] = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
-                pRecord->m_iUnk0, pRecord->m_vUnk10, pRecord->m_qUnk20, (TINT8)pRecord->m_ucUnk30,
-                (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0);
-            if (m_apUnk19C[m_iUnk1AC]) {
-                m_apUnk19C[m_iUnk1AC]->m_pUnk400 = this;
-                m_apUnk19C[m_iUnk1AC]->m_oUnk2F0.Unk7F13EFD0(Unk7F13F218());
-                m_apUnk19C[m_iUnk1AC]->m_iUnk3D4 &= 0xFFFFFF7F;
-                m_apUnk19C[m_iUnk1AC]->ClearUnkB8Bit6();
-                if (m_strUnk1B4.GetString8().Compare("", -1) != 0) {
-                    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-                        m_strUnk1B4, m_apUnk19C[m_iUnk1AC]->m_vUnk70,
-                        TVector4::VEC_NEGY, 1);
-                }
-                m_iUnk1AC++;
-            }
-            m_fUnk1A8 = 1.6f;
+        if (m_fUnk1A8 > 0.0f)
+            return;
+        T2DynamicVector<TUnk7F16B0DC>::Iterator itStart = m_oVector.Begin();
+        T2DynamicVector<TUnk7F16B0DC>::Iterator itEnd = m_oVector.End();
+        TINT i = 0;
+        for (;;) {
+            TBOOL bDifferent = itStart.m_iIndex != itEnd.m_iIndex || itStart.m_pVector != itEnd.m_pVector;
+            if (!bDifferent || i >= m_iUnk1B0 || i == m_iUnk1AC)
+                break;
+            i++;
+            itStart.m_iIndex++;
         }
+        TUnk7F16B0DC *pRecord = &itStart.Value();
+        m_apUnk19C[m_iUnk1AC] = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
+            pRecord->m_iUnk0, pRecord->m_vUnk10, pRecord->m_qUnk20, (TINT8)pRecord->m_ucUnk30,
+            (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0);
+        if (m_apUnk19C[m_iUnk1AC]) {
+            m_apUnk19C[m_iUnk1AC]->m_pUnk400 = this;
+            m_apUnk19C[m_iUnk1AC]->m_oUnk2F0.Unk7F13EFD0(Unk7F13F218());
+            m_apUnk19C[m_iUnk1AC]->m_iUnk3D4 &= 0xFFFFFF7F;
+            m_apUnk19C[m_iUnk1AC]->ClearUnkB8Bit6();
+            if (m_strUnk1B4.GetString8().Compare("", -1) != 0) {
+                TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    m_strUnk1B4, m_apUnk19C[m_iUnk1AC]->m_vUnk70,
+                    TVector4::VEC_NEGY, 1);
+            }
+            m_iUnk1AC++;
+        }
+        m_fUnk1A8 = 1.6f;
     } else if (m_pUnk180) {
-        m_pUnk180->m_iUnk24 = m_iUnk1BC;
+        // The prop holds a ghost (its vtable is at +0x24, as in every AEnemy)
+        // and passes the event on to it, then clears its target.
+        reinterpret_cast<AGhost *>(m_pUnk180)->Unk7F0D71A4((TINT)a_pUnk, a_iUnk, a_pOut);
+        Unk7F16B02C(TNULL);
     }
     m_iUnk1B8 = 1;
 }
