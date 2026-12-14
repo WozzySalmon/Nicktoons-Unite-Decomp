@@ -534,7 +534,6 @@ void TMath::GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices,
 
 static TSTRIPPED void TMath_Stripped36(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = -1.1920929e-07f; a_pOut[2] = 1.1920929e-07f; }
 
-
 TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TFLOAT a_fLength,
                                     const TVector4 &a_rcDirection, const TVector3 *const *a_ppVertices,
                                     const TVector3 *const *a_ppEdgeDirs, TFLOAT &a_rfDistance)
