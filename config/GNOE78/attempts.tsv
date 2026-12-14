@@ -2410,3 +2410,5 @@ Unk7__20AParticleEmitterQuadf	game/AParticleEmitterQuad	7F2354F8	claude	2026-12-
 fn_7F234604	game/AParticleEmitterMesh	7F234604	claude	2026-12-14	closer	98.7->99.3%: colour bytes as TINT with masks. Left: RandRaw count register (r9 vs r0), lifetime fmr.
 Unk7__22AParticleEmitterSpritef	game/AParticleEmitterSprite	7F236C1C	claude	2026-12-14	closer	96.7->97.4%: colour bytes as TINT with masks.
 fn_7F1D8D90	game/Unk7F1D8D04	7F1D8D90	claude	2026-12-14	closer	66.7->71.7%: m_pParticle->SetUnk10(vGround) (sweep).
+Unk7__22AParticleEmitterSpritef	game/AParticleEmitterSprite	7F236C1C	claude	2026-12-14	closer	97.4->99.3%: the x/y 0.0f of the angle and speed stores through a local set before the branch (the original loads the constant before andi.). Left: lifetime fmr f29,f31 and RandRaw count register r9 vs r0.
+fn_7F234604	game/AParticleEmitterMesh	7F234604	claude	2026-12-14	nochange	lifetime: pType local with fields re-read as GetFloatMinMax args (2.95 GCSE doesn't turn the reload into the original's fmr copy): no.
