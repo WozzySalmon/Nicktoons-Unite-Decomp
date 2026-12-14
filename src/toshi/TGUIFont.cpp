@@ -202,7 +202,7 @@ void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText
                         (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
                         TPString16::Create(pPool, a_rString.Mid(iLineStart, iEnd - iLineStart)), a_eAlignment));
                 iTotalHeight += iLineHeight + m_poData->m_iLineSpacing;
-                iMaxWidth = TMath::Max(iMaxWidth, iLineWidth);
+                iMaxWidth = TMath::Max(iLineWidth, iMaxWidth);
                 iLineStart = iEnd;
                 iPos++;
                 iLineHeight = GetFontHeight();
@@ -220,7 +220,7 @@ void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText
                 (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
                 TPString16::Create(pPool, a_rString.Mid(iLineStart, iPos - iLineStart)), a_eAlignment));
         iTotalHeight += iLineHeight;
-        iMaxWidth = TMath::Max(iMaxWidth, iLineWidth);
+        iMaxWidth = TMath::Max(iLineWidth, iMaxWidth);
     }
 
     a_rWidth = iMaxWidth;
