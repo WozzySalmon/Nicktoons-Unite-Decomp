@@ -9,7 +9,7 @@
 // Index = offset / 4: the schedule reads [0..2], slot 29 [1], slot 39 [4]
 // and [11], slot 33 [4]/[6]/[10], and slot 60 [0..2]/[5..7]/[10..12].
 struct TUnk80195B4CFloats {
-    TFLOAT m_afUnk0[0xD]; // 0x00..0x30
+    TFLOAT m_afUnk0[0xF]; // 0x00..0x38 (AGoddardISD::Unk7F0E9A24 reads 0x38)
 };
 
 struct TUnk80195B4C00 {

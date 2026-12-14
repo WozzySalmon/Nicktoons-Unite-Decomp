@@ -303,20 +303,19 @@ void AGoddardISD::Unk7F0E9A24(const TVector4 &a_rFrom, const TVector4 &a_rDirect
 {
     TVector4 vDirection = a_rDirection;
     vDirection.Normalise();
-    TFLOAT fDistance = g_pUnk80195B4C->m_pUnk4->m_afUnk0[0] + 3.0f;
-    TVector4 vFrom = a_rFrom;
-    TUnk7F068444 *pHitData = TUnk801958E8::ms_pSingleton->Unk7F063D0C(
-        a_rFrom, vDirection, fDistance, TNULL, TNULL, 0, -0xB1, 0);
-    if (pHitData != TNULL) {
-        if ((TUINT32)(pHitData->m_iUnk3C - 1) <= 1U) {
-            ANTWorldEntity &oEntity = static_cast<ANTWorldEntity &>(*pHitData->m_pUnk34);
-            oEntity.Unk7F084650(this, 0x48, &vFrom);
+    TFLOAT fDistance = g_pUnk80195B4C->m_pUnk8->m_afUnk0[14] + 3.0f;
+    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(a_rFrom, vDirection, fDistance, m_pUnk20, TNULL,
+                                                                    0, -0xB1, 0x27);
+    if (pHit != TNULL) {
+        if ((TUINT32)(pHit->m_iUnk3C - 1) <= 1U) {
+            TObject &rObject = *pHit->m_pUnk34;
+            ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
+            rEntity.Unk7F084650(static_cast<TObject *>(this), 0x48, const_cast<TVector4 *>(&a_rFrom));
         }
     } else {
-        fDistance = g_pUnk80195B4C->m_pUnk4->m_afUnk0[0];
+        fDistance = g_pUnk80195B4C->m_pUnk8->m_afUnk0[14];
     }
-    TVector4 vOffset = vDirection * fDistance;
-    a_rOut = vFrom + vOffset;
+    a_rOut = a_rFrom + vDirection * fDistance;
 }
 
 void AGoddardISD::Unk7F0E9BCC()
