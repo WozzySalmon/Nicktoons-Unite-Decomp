@@ -168,9 +168,7 @@ void AFloatHudElement::Unk7F01BE10()
         }
 
         TVector3 vOffset = pEntry->GetPosition();
-        vOffset.x -= vCameraPos.x;
-        vOffset.y -= vCameraPos.y;
-        vOffset.z -= vCameraPos.z;
+        vOffset -= vCameraPos;
         TFLOAT fDistanceSq = vOffset.MagnitudeSq();
         if (fDistanceSq > fMaxDistanceSq)
             continue;

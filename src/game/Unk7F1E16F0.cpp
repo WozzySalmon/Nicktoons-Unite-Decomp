@@ -101,9 +101,7 @@ void TUnk7F1E16F0::Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance)
     TFLOAT fAlpha = 0.0f;
     if (!(fHeight <= fAlpha)) {
         TVector4 vPosition = m_pUnk0->m_vUnk10;
-        vPosition.x += a_rOffset.x;
-        vPosition.y += a_rOffset.y;
-        vPosition.z += a_rOffset.z;
+        vPosition += a_rOffset;
 
         TUnk7F063540Hits oHits;
         TFLOAT fDistance = a_fDistance;

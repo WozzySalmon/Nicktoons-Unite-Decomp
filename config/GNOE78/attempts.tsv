@@ -2596,3 +2596,5 @@ fn_7F1DBA54	game/Unk7F1DB3D8	7F1DBA54	claude	2026-12-14	closer	128 -> 42: pFilte
 ShortcutPath__7AAIPathP11AAIWaypointT1RC8TVector4	game/AAIPath	7F1BDD44	claude	2026-12-14	closer	59 -> 54: path reference made after GetFreeWaypoint (&m_Path early, as the original). A const Iterator & bound to InsertAfter's result gives the original's slot order (4 opdiff lines) but is an unused local; the original keeps the result slot's address in r25
 Unk7F1176B0__11ACalamitous	game/ACalamitous	7F1176B0	claude	2026-12-14	matched	fTwoPi local (saved FPR before the random call) and a plain TVector3 cast for the sound position (AsVector3's this register stood in for &vPosition)
 Unk7F119A98__11ACalamitous	game/ACalamitous	7F119A98	claude	2026-12-14	nochange	TVector3 cast for the sound position, fTwoPi without the TRandom local: 178
+fn_7F1E194C	game/Unk7F1E16F0	7F1E194C	claude	2026-12-14	closer	72 -> 37: vPosition += a_rOffset (sweep)
+Unk7F01BE10__16AFloatHudElement	game/AFloatHudElement	7F01BE10	claude	2026-12-14	closer	count gap 5 -> 4: vOffset -= vCameraPos (sweep)
