@@ -13,12 +13,25 @@
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
 
+extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+
 // One 0x50-byte entry of the waves vector. The first word holds the enemy
 // type number (fn_7F0C877C) until the enemy is spawned, then its AEnemy
 // pointer. The copy constructor is fn_7F0C84BC.
 class TUnk7F0C84BC {
 public:
-    TUnk7F0C84BC() {}
+    TUnk7F0C84BC()
+        : m_iUnk00(-1)
+        , m_vUnk10(TVector4::VEC_ZERO)
+        , m_qUnk20(lbl_8012EEC0)
+        , m_ucUnk30(1)
+        , m_ucUnk31(1)
+        , m_ucUnk32(2)
+        , m_pUnk38(TNULL)
+        , m_iUnk3C(0)
+        , m_pUnk40(TNULL)
+    {
+    }
     TUnk7F0C84BC(const TUnk7F0C84BC &a_rOther);
 
     TINT m_iUnk00; // 0x00: enemy type number, then the spawned AEnemy

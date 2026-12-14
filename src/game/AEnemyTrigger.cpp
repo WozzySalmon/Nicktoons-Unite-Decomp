@@ -14,7 +14,6 @@
 
 extern T2GlobalAllocator lbl_80197624;
 
-extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 
 static TPString8Static s_strAEnemyTrigger = "";
 
@@ -195,35 +194,33 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069ED8(szPickupType, "PickupType");
 
     TINT iIndex;
+    const char **pszNextWaypoint = &m_szUnk1C0;
     TPString8 *pStrStopper = &m_strUnkFC;
     TBOOL *pBTriggerOnce = &m_bUnkF8;
     TINT *pIEnemyWaves = &m_iUnk104;
-    const char **pszNextWaypoint = &m_szUnk1C0;
     for (iIndex = 0; iIndex < pList->m_iCount && iIndex <= 0x13; iIndex++) {
         TPString8 strUnused;
         TUnk7F069E78 *pDesc = &pList->m_pEntries[iIndex];
         const TClass *pClass = TClass::Find(pDesc->m_szClassName, &ANTWorldEntity::ms_oClass);
-        if (pClass != TNULL) {
-            TUnk7F0C84BC oEntry;
-            oEntry.m_vUnk10 = TVector4::VEC_ZERO;
-            oEntry.m_qUnk20 = lbl_8012EEC0;
-            oEntry.m_ucUnk30 = 1;
-            oEntry.m_ucUnk31 = 1;
-            oEntry.m_ucUnk32 = 2;
-            oEntry.m_iUnk00 = Unk7F0C877C(pClass);
-            oEntry.m_qUnk20.Unk7F293890(*pDesc->m_pMatrix);
-            oEntry.m_vUnk10 = *pDesc->m_pVector;
+        if (pClass == TNULL)
+            continue;
 
-            pDesc->Unk7F069F8C(oEntry.m_strUnk34, "Target");
-            pDesc->Unk7F069ED8((const char *&)oEntry.m_pUnk40, "NextWaypoint");
+        TUnk7F0C84BC oEntry;
+        oEntry.m_iUnk00 = Unk7F0C877C(pClass);
+        oEntry.m_qUnk20.Unk7F293890(*pDesc->m_pMatrix);
+        oEntry.m_vUnk10 = *pDesc->m_pVector;
+        oEntry.m_ucUnk30 = 1;
+        oEntry.m_ucUnk31 = 1;
 
-            if (szPickupType != TNULL) {
-                Unk7F16C368(szPickupType);
-                oEntry.m_ucUnk32 = (TINT8)Unk7F16C240();
-            }
-            m_iUnk110++;
-            m_oWaves.PushBack(oEntry);
+        pDesc->Unk7F069F8C(oEntry.m_strUnk34, "Target");
+        pDesc->Unk7F069ED8((const char *&)oEntry.m_pUnk40, "NextWaypoint");
+
+        if (szPickupType != TNULL) {
+            Unk7F16C368(szPickupType);
+            oEntry.m_ucUnk32 = (TINT8)Unk7F16C240();
         }
+        m_iUnk110++;
+        m_oWaves.PushBack(oEntry);
     }
 
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
