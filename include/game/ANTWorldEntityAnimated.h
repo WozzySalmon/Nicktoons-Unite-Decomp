@@ -84,6 +84,11 @@ public:
     static AConsoleVar cvShowAnims;
     static AConsoleVar cvRenderSkel;
 
+    // Inline: called on a derived object it adjusts `this` to this base on
+    // its own, which AGoddardISD's constructor needs (GCSE copies the
+    // adjusted pointer between the calls).
+    AAnimatableObject *GetAnimatable() const { return m_pAnimD0; }
+
     // Split out of the 0xD0 pad for AActorPatrick: its slot 86 calls
     // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
     AAnimatableObject *m_pAnimD0;   // 0xD0

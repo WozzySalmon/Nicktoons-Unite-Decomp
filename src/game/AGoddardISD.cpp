@@ -52,13 +52,6 @@ static TPString8Static s_strShootEnd("shoot_end");
 static TPString8Static s_strLaserFlash("laser_flash");
 static TPString8Static s_strGoddardImmShield("Goddard_Imm_Shield");
 
-// A wrapper with the bone name as a literal; the model call is fn_7F05C1C0.
-static inline TINT BoneIndex(AModelInstance *a_pModel, const TCHAR *a_szName)
-{
-    TString8 sName(a_szName);
-    return a_pModel->Unk7F05C1C0(sName);
-}
-
 TClass *AGoddardISD::GetClass() const { return &ms_oClass; }
 TObject *AGoddardISD::CreateTObject() { return new AGoddardISD(); }
 TObject *AGoddardISD::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AGoddardISD(); }
@@ -76,60 +69,43 @@ AGoddardISD::AGoddardISD()
     m_iSound4F4 = -1;
     m_oUnk430.Unk7F1DC960(
         0, 0.1f,
-        g_pUnk80195B4C->m_pUnk4->m_afUnk0[2] + g_pUnk80195B4C->m_pUnk4->m_afUnk0[0] - 0.2f,
+        g_pUnk80195B4C->m_pUnk4->m_afUnk0[3] + g_pUnk80195B4C->m_pUnk4->m_afUnk0[4] - 0.2f,
         0.1f);
     m_oUnk430.m_pOwner = this;
 
-    ANTCharEntity *pEntity = this;
-    pEntity->Unk7F08461C(1);
-    pEntity->Unk7F079494();
-    pEntity->Unk7F079564();
-    pEntity->Unk7F082720();
-    pEntity->Unk7F08461C(1);
-    pEntity->Unk7F07A5C4(0);
+    Unk7F08461C(1);
+    Unk7F079494();
+    Unk7F079564();
+    Unk7F082720();
+    Unk7F08461C(1);
+    Unk7F07A5C4(0);
 
-    TVector4 vColour(0.4f, 0.7f, 0.4f, 1.0f);
-    Unk7F082B04(vColour);
-    pEntity->m_fUnk158 = g_pUnk80195B4C->m_pUnk0->m_afUnk04[1];
-    pEntity->m_fUnk15C = g_pUnk80195B4C->m_pUnk0->m_afUnk04[2];
+    {
+        TVector4 vColour(0.4f, 0.7f, 0.4f, 1.0f);
+        Unk7F082B04(vColour);
+    }
+    {
+        ANTCharEntity *pThis = static_cast<ANTCharEntity *>(this);
+        pThis->m_fUnk158 = g_pUnk80195B4C->m_pUnk0->m_afUnk04[1];
+        pThis->m_fUnk15C = g_pUnk80195B4C->m_pUnk0->m_afUnk04[2];
+    }
 
     Unk7F0EA0B8(1);
 
-    AAIPathFinder *pPath = TNULL;
-    T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next();
-    while (it != T2SList<ANTEntityComponent>::Iterator(&m_oComponentList.m_oRoot)) {
-        if (it->GetClass()->IsA(&AAIPathFinder::ms_oClass) == TTRUE) {
-            pPath = (AAIPathFinder *)(ANTEntityComponent *)it;
-            break;
-        }
-        it++;
-    }
-    pPath->m_iUnk1C = 4;
+    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
 
-    pEntity->m_iUnk17C = g_pUnk80195B4C->m_pUnk0->m_iUnk00;
-    pEntity->m_iUnk180 = g_pUnk80195B4C->m_pUnk0->m_iUnk00;
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    m_iUnk180 = pChar->m_iUnk17C = g_pUnk80195B4C->m_pUnk0->m_iUnk00;
 
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_iBone408 = BoneIndex(oModel.Get(), "ch_slow_missile");
-    }
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_iBone40C = BoneIndex(oModel.Get(), "cb_l_finger02");
-    }
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_iBone410 = BoneIndex(oModel.Get(), "cb_r_finger02");
-    }
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_iBone414 = BoneIndex(oModel.Get(), "cb_body");
-    }
-    pEntity->m_iUnk2C0 = m_iBone414;
+    m_iBone408 = GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("ch_slow_missile"));
+    m_iBone40C = GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("cb_l_finger02"));
+    m_iBone410 = GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("cb_r_finger02"));
+    m_iBone414 = GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("cb_body"));
+    m_iUnk2C0 = m_iBone414;
 
     m_pModel4F0 = new ANTWorldEntityAnimated(s_strGoddardImmShield.m_oString);
     Unk7F0EA0B8(0);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pEntity, 0.85f);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(static_cast<ANTCharEntity *>(this), 0.85f);
 }
 
 AGoddardISD::~AGoddardISD()
