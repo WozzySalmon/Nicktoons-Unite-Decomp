@@ -26,15 +26,13 @@ public:
     TINT Compare(const PPropertyName &a_rOther) const
     {
         TINT iResult = m_strName.Compare(a_rOther.m_strName);
-        if (iResult == 0) {
-            if (m_strSubName.GetString8().Length() == 0)
-                iResult = -1;
-            else if (a_rOther.m_strSubName.GetString8().Length() == 0)
-                iResult = 1;
-            else
-                iResult = m_strSubName.Compare(a_rOther.m_strSubName);
-        }
-        return iResult;
+        if (iResult != 0)
+            return iResult;
+        if (m_strSubName.GetString8().Length() == 0)
+            return -1;
+        if (a_rOther.m_strSubName.GetString8().Length() == 0)
+            return 1;
+        return m_strSubName.Compare(a_rOther.m_strSubName);
     }
 
     const TPString8 &GetName() const { return m_strName; }
