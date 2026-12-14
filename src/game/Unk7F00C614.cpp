@@ -10,10 +10,10 @@
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F2AF1E8.h"
 #include "game/TUnk80195698.h"
 #include "game/TUnk8019565C.h"
 #include "toshi/T2Locale.h"
+#include "toshi/TColor.h"
 
 TUnk7F00C614::TUnk7F00C614(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory)
     : TUnk7F00B270(a_pState, 4)
@@ -241,15 +241,11 @@ TBOOL TUnk7F00C614::Unk7F00CE64()
 
 void TUnk7F00C614::Unk7F00CF20()
 {
-    const TFLOAT fWidthScale = 1.0f;
     TFLOAT fWidth, fHeight;
-    TFLOAT afTransform[6];
     TVector2 oUV0, oUV1, oUV2, oUV3;
 
     TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
-    TUINT32 uiColour = (TINT)(pColours->m_afUnk48[0] * 255.0f) << 24 |
-                       (TINT)(pColours->m_afUnk48[1] * 255.0f) << 16 |
-                       (TINT)(pColours->m_afUnk48[2] * 255.0f) << 8 | 0xFF;
+    TUINT32 uiColour = Unk7F211480Colour(pColours->m_afUnk48[0], pColours->m_afUnk48[1], pColours->m_afUnk48[2], 1.0f);
 
     TUnk7F2AECAC *pMaterial = Unk7F2AECAC("LocationIcon");
 
@@ -301,27 +297,8 @@ void TUnk7F00C614::Unk7F00CF20()
     m_apArrows[1]->Unk7F2AC944(0.0f, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
 
     // Both arrows scaled in height.
-    TFLOAT *pTransform = (TFLOAT *)&m_apArrows[0]->m_oTransform;
-    TFLOAT fScale = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk6C;
-    Unk7F2AF1E8((TVector4 *)afTransform);
-    afTransform[0] = fWidthScale;
-    afTransform[1] = 0.0f;
-    afTransform[2] = 0.0f;
-    afTransform[3] = fScale;
-    afTransform[4] = 0.0f;
-    afTransform[5] = 0.0f;
-    Unk7F2AF228(pTransform, afTransform);
-
-    pTransform = (TFLOAT *)&m_apArrows[1]->GetTransform();
-    fScale = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk6C;
-    Unk7F2AF1E8((TVector4 *)afTransform);
-    afTransform[0] = fWidthScale;
-    afTransform[1] = 0.0f;
-    afTransform[2] = 0.0f;
-    afTransform[3] = fScale;
-    afTransform[4] = 0.0f;
-    afTransform[5] = 0.0f;
-    Unk7F2AF228(pTransform, afTransform);
+    m_apArrows[0]->m_oTransform.Scale(1.0f, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk6C);
+    m_apArrows[1]->m_oTransform.Scale(1.0f, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk6C);
 }
 
 
