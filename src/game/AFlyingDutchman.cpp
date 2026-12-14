@@ -73,7 +73,7 @@ void AFlyingDutchman::Unk7F084724(TVector4 &a_rOut)
     }
 }
 
-void AFlyingDutchman::Unk7F1A1CAC()
+void AFlyingDutchman::Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     TString8 oName("L6_CS2", 0);
     TUnk7F0115C4::ms_pSingleton->Unk7F011918(new ASSeqState(oName, 1));

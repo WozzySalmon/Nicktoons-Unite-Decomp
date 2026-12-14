@@ -16,7 +16,7 @@ public:
 
     virtual TFLOAT Unk7F08479C(); // slot 69
     virtual void Unk7F1A19F8();   // slot 84
-    virtual void Unk7F1A1CAC();   // slot 94
+    virtual void Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);   // slot 94
     virtual TINT Unk7F1A228C();   // slot 96
     virtual TINT Unk7F19EB20();   // slot 97
 };

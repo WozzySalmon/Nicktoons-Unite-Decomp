@@ -52,15 +52,15 @@ public:
     virtual void Unk7F1A19F8(); // slot 84
     virtual TBOOL Unk7F1A1A24(TFLOAT a_fUnk); // slot 85
     virtual void Unk7F1A1AAC(); // slot 86
-    virtual void Unk7F1A2284(); // slot 87
-    virtual void Unk7F1A2288(); // slot 88
+    virtual void Unk7F1A2284(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 87
+    virtual void Unk7F1A2288(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 88
     virtual void Unk7F1A1E54(); // slot 89
     virtual void Unk7F1A1F24(); // slot 90
-    virtual void Unk7F1A1C0C(); // slot 91
-    virtual void Unk7F1A1C48(); // slot 92
-    virtual void Unk7F1A1C70(); // slot 93
-    virtual void Unk7F1A1CAC(); // slot 94
-    virtual void Unk7F1A1CFC(); // slot 95
+    virtual void Unk7F1A1C0C(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 91
+    virtual void Unk7F1A1C48(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 92
+    virtual void Unk7F1A1C70(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 93
+    virtual void Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 94
+    virtual void Unk7F1A1CFC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 95
     virtual TINT Unk7F1A228C(); // slot 96
 
     TUINT8 m_aUnk170[0x100]; // 0x170..0x26F
@@ -85,8 +85,8 @@ public:
 // These four are emitted after the static initialiser in the original, like
 // AActorSandy's inline functions.
 inline TBOOL AActorTokenMiniGame::Unk7F08469C() { return TTRUE; }
-inline void AActorTokenMiniGame::Unk7F1A2284() {}
-inline void AActorTokenMiniGame::Unk7F1A2288() {}
+inline void AActorTokenMiniGame::Unk7F1A2284(ANTWorldEntity *a_pUnk, void *a_pUnk2) {}
+inline void AActorTokenMiniGame::Unk7F1A2288(ANTWorldEntity *a_pUnk, void *a_pUnk2) {}
 inline TINT AActorTokenMiniGame::Unk7F1A228C() { return 0; }
 
 #endif

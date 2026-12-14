@@ -164,42 +164,42 @@ void AActorTokenMiniGame::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
     Unk7F1A20F8((TObject *)a_pUnk);
     switch (m_iUnk284) {
     case 0:
-        Unk7F1A1C0C();
+        Unk7F1A1C0C(a_pUnk, a_iUnk, a_pOut);
         break;
     case 1:
-        Unk7F1A1C48();
+        Unk7F1A1C48(a_pUnk, a_iUnk, a_pOut);
         break;
     case 2:
-        Unk7F1A1C70();
+        Unk7F1A1C70(a_pUnk, a_iUnk, a_pOut);
         break;
     case 3:
-        Unk7F1A1CAC();
+        Unk7F1A1CAC(a_pUnk, a_iUnk, a_pOut);
         break;
     case 4:
-        Unk7F1A1CFC();
+        Unk7F1A1CFC(a_pUnk, a_iUnk, a_pOut);
         break;
     }
 
 }
 
-void AActorTokenMiniGame::Unk7F1A1C0C()
+void AActorTokenMiniGame::Unk7F1A1C0C(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     Unk7F1A2044(m_iUnk270, 1);
     m_fUnk288 = m_fUnk28C;
 }
 
-void AActorTokenMiniGame::Unk7F1A1C48()
+void AActorTokenMiniGame::Unk7F1A1C48(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     Unk7F1A2044(m_iUnk274, 1);
 }
 
-void AActorTokenMiniGame::Unk7F1A1C70()
+void AActorTokenMiniGame::Unk7F1A1C70(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     Unk7F1A2044(m_iUnk278, 0);
     m_iUnk284 = 3;
 }
 
-void AActorTokenMiniGame::Unk7F1A1CAC()
+void AActorTokenMiniGame::Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     Unk7F1A2044(m_iUnk27C, 1);
     m_fUnk288 = m_fUnk290;
@@ -207,7 +207,7 @@ void AActorTokenMiniGame::Unk7F1A1CAC()
         m_pUnk4A4->Unk7F156338(0);
 }
 
-void AActorTokenMiniGame::Unk7F1A1CFC()
+void AActorTokenMiniGame::Unk7F1A1CFC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     Unk7F1A2044(m_iUnk280, 1);
 }
@@ -221,14 +221,14 @@ void AActorTokenMiniGame::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             Unk7F082720();
         }
     } else if (m_iUnk284 == 0) {
-        Unk7F1A2284();
+        Unk7F1A2284(a_pUnk, a_pUnk2);
         Unk7F1A1E54();
         Unk7F1A20F8(TNULL);
-        Unk7F1A1C0C();
+        Unk7F1A1C0C(TNULL, -1, TNULL);
     } else if (m_iUnk284 == 1) {
-        Unk7F1A2288();
+        Unk7F1A2288(a_pUnk, a_pUnk2);
         Unk7F1A20F8(TNULL);
-        Unk7F1A1C70();
+        Unk7F1A1C70(TNULL, -1, TNULL);
     }
 }
 

@@ -14,8 +14,8 @@ public:
     AActorTucker();
     virtual ~AActorTucker();
 
-    virtual void Unk7F1A1C0C(); // slot 91: copies m_fUnk28C to m_fUnk288
-    virtual void Unk7F1A1C70(); // slot 93: stores 3 at 0x284
+    virtual void Unk7F1A1C0C(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 91: copies m_fUnk28C to m_fUnk288
+    virtual void Unk7F1A1C70(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 93: stores 3 at 0x284
     virtual TINT Unk7F1A228C(); // slot 96: returns 0x1d
 };
 
@@ -23,7 +23,7 @@ public:
 // order.
 inline AActorTucker::~AActorTucker() {}
 inline TINT AActorTucker::Unk7F1A228C() { return 0x1d; }
-inline void AActorTucker::Unk7F1A1C0C() { m_fUnk288 = m_fUnk28C; }
-inline void AActorTucker::Unk7F1A1C70() { m_iUnk284 = 3; }
+inline void AActorTucker::Unk7F1A1C0C(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) { m_fUnk288 = m_fUnk28C; }
+inline void AActorTucker::Unk7F1A1C70(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) { m_iUnk284 = 3; }
 
 #endif
