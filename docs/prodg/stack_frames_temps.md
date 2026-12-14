@@ -302,7 +302,8 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `// FRAMEGAP:` comment saying the slot's size and offset, and the function
   is logged `parked`. Find them with `rg FRAMEGAP src/`; the aim is to find
   what real code left the slot (a temporary, an inline's local, a block
-  scope).
+  scope, a local reference: `TString8 &rString = oString;` read once left
+  an 8-byte slot and one more saved register in ALoadingScreenState).
   The older padding locals were removed the same way (12 files; APlayerBehaviour
   and AGiantClam stopped linking). A second opinion (the Neon review) judged
   most of them likely dead locals in the original source, so the gaps may
