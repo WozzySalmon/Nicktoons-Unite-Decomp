@@ -387,13 +387,18 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     else
         Unk8003E1E4(1, 0);
 
+    // A local static, not a literal: its .rodata word comes before the
+    // 255.0f below, and its address is loaded here, ahead of the first call.
+    static const TFLOAT s_fDistance = 1000000.0f;
     GXColor oWhite = { 0xFF, 0xFF, 0xFF, pPacket->m_auiUnk7C };
     Unk8003BD98(4, oWhite);
 
-    GXColor oAmbient = { (TUINT8)(pPacket->m_oUnk58.x * 255.0f), (TUINT8)(pPacket->m_oUnk58.y * 255.0f),
-                         (TUINT8)(pPacket->m_oUnk58.z * 255.0f), pPacket->m_auiUnk7C };
-    GXColor oLight = { (TUINT8)(pPacket->m_oUnk64.x * 255.0f), (TUINT8)(pPacket->m_oUnk64.y * 255.0f),
-                       (TUINT8)(pPacket->m_oUnk64.z * 255.0f), pPacket->m_auiUnk7C };
+    const TVector3 &rAmbient = pPacket->m_oUnk58;
+    GXColor oAmbient = { (TUINT8)(rAmbient.x * 255.0f), (TUINT8)(rAmbient.y * 255.0f),
+                         (TUINT8)(rAmbient.z * 255.0f), pPacket->m_auiUnk7C };
+    const TVector3 &rLight = pPacket->m_oUnk64;
+    GXColor oLight = { (TUINT8)(rLight.x * 255.0f), (TUINT8)(rLight.y * 255.0f),
+                       (TUINT8)(rLight.z * 255.0f), pPacket->m_auiUnk7C };
 
     // The light object's stack space is reused for each bone's inverse
     // matrix below.
@@ -407,9 +412,9 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     TVector3 vDir(0.47f, 0.74f, 0.47f);
     vDir = pPacket->m_oUnk70;
     TMatrix44::RotateVector(vViewDir, s_aUnk800EF800, pPacket->m_oUnk70);
-    vViewDir.x = vViewDir.x * 1000000.0f;
-    vViewDir.y = -(vViewDir.y * 1000000.0f);
-    vViewDir.z = -(vViewDir.z * 1000000.0f);
+    vViewDir.x = vViewDir.x * s_fDistance;
+    vViewDir.y = -(vViewDir.y * s_fDistance);
+    vViewDir.z = -(vViewDir.z * s_fDistance);
 
     Unk8003BC18(&oScratch.oLight, vViewDir.x, vViewDir.y, vViewDir.z);
     Unk8003BC28(&oScratch.oLight, oLight);
@@ -434,11 +439,12 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     Unk80039F48(0xB, (const void *)pData->m_iUnkC, 2);
     Unk80039F48(0xD, (const void *)pData->m_iUnk8, 4);
 
+    const TMatrix44 &rModelView = pPacket->m_oModelViewMatrix;
     TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiUnk50;
     TINT iNumBones = pSkeleton->m_pSkeleton->m_iBoneCount;
     for (TINT i = 0; i < iNumBones; i++) {
         TMatrix44 oMatrix;
-        oMatrix.Multiply(pPacket->m_oModelViewMatrix, pSkeleton->m_pBones[i].m_Transform);
+        oMatrix.Multiply(rModelView, pSkeleton->m_pBones[i].m_Transform);
         Unk7F2BA4B0(&s_aUnk800EF8D0[i], &oMatrix);
         Unk8001FA6C(&s_aUnk800EF8D0[i], &oScratch.oInverse);
         for (TINT j = 0; j < 3; j++)
