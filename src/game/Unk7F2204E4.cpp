@@ -90,10 +90,11 @@ void TUnk7F2204E4::SetCapacity(TINT a_iCount)
 {
     if (!m_oUnk1A4.SetCount(a_iCount))
         m_usCount = m_oUnk1A4.GetCapacity();
+    TUINT16 usCount = a_iCount;
     for (TINT i = 0; i < (TINT)m_oUnk1A4.GetCapacity(); i++)
-        m_oUnk1A4.At(i) = 0.0f;
+        m_oUnk1A4[i] = 0.0f;
     TUnk7F226548::SetCapacity(a_iCount);
-    m_usUnkCC = a_iCount;
+    m_usUnkCC = usCount;
 }
 
 TBOOL TUnk7F2204E4::Unk13(TFLOAT a_fDelta)

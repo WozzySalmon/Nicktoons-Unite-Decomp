@@ -2282,3 +2282,4 @@ CreateMemBlockInPlace__7TMemoryPvUiPCc	toshi/TMemory	7F29CD98	claude	2026-12-13	
 Unk7F082B5C__9APropBombf	game/APropBomb	7F12542C	claude	2026-12-13	nochange	case 7: fNow local, model pointer local, fRange local: 22 (or worse); > / < form 147
 fn_7F060AB4	game/Unk7F060AB4	7F060AB4	claude	2026-12-13	nochange	5 off: String8Format's r3 (szName) set up first here, last in the original; &szName[0], array outside the loop, sizeof, format/zero locals, inline name helpers: same or worse
 fn_7F1B562C	game/ANetworkEditState	7F1B562C	claude	2026-12-13	nochange	4 off (r23/r24 hold oHits and vStart addresses swapped): fDistance before pScreen (noted VERIFIED on 12-11) no longer verifies; split decl, const range, fX first, inline screen reads all 4
+SetCapacity__12TUnk7F2204E4i	game/Unk7F2204E4	7F220B30	claude	2026-12-13	matched	TUINT16 copy of the count taken after the pages' SetCount (stored at the end), fill loop through operator[] (mask load first)
