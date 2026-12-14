@@ -592,45 +592,42 @@ void AJellyFishHarvester::Unk7F0E5774()
 
 void AJellyFishHarvester::Unk7F0E5A24(ANTWorldEntity *a_pEntity)
 {
-    if (a_pEntity == TNULL)
-        return;
-    TObject *pObject = static_cast<TObject *>(a_pEntity);
-    if (pObject->IsA(&APlayerEntity::ms_oClass) != 0) {
-        APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
-        if (pPlayer->Unk7F0A6F0C() != 0) {
-            AShield *pShield = pPlayer->Unk7F0A5660();
-            pShield->Unk7F084650(pObject, 0x52, &m_vTranslation);
+    ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(a_pEntity);
+    if (a_pEntity->IsA(&APlayerEntity::ms_oClass)) {
+        APlayerEntity *pPlayer = static_cast<APlayerEntity *>(pEntity);
+        if (pPlayer->Unk7F0A6F0C()) {
+            pPlayer->Unk7F0A5660()->Unk7F1ECBF8();
             pPlayer->Unk7F0A5668(0);
             pPlayer->Unk7F084810(2, -1.0f);
         }
-        if (pPlayer->m_iUnk340 != 0) {
+        if (pPlayer->m_iUnk340) {
             APropBomb *pBomb = pPlayer->m_pUnk320;
             pPlayer->Unk7F0A5498(0);
-            pBomb->Unk7F084650(pObject, 0x52, &m_vTranslation);
-            if (!pBomb->Unk7F127424())
+            pBomb->Unk7F084650(static_cast<TObject *>(this), 0x52, &m_vTranslation);
+            if (pBomb->IsA(&APropBomb::ms_oClass) && !pBomb->Unk7F127424())
                 pBomb->Unk7F1274CC();
             pPlayer->Unk7F084810(2, -1.0f);
         }
     }
-    a_pEntity->m_pUnk20->m_iUnk38 = 0;
-    a_pEntity->m_iUnk24 = 0;
-    ANTWorldEntity *pInputOwner = a_pEntity;
-    if (a_pEntity->Unk7F0846BC() != 0) {
-        if (((ANTCharEntity *)a_pEntity)->m_iUnk2B4 != 0)
-            pInputOwner = static_cast<ANTWorldEntity *>(((ANTCharEntity *)a_pEntity)->m_pUnk2B8);
-        APlayerInputComponent *pInput = pInputOwner->FindComponent<APlayerInputComponent>();
-        if (pInput != TNULL)
-            pInput->m_iUnk64 = 1;
+    pEntity->m_pUnk20->m_iUnk38 = 0;
+    pEntity->m_iUnk24 = 0;
+    ANTWorldEntity *pController = TNULL;
+    if (pEntity->Unk7F080388()) {
+        if (pEntity->Unk7F0846BC() && pEntity->m_iUnk2B4) {
+            pController = reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8);
+            pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+        } else if (pEntity->Unk7F0846AC()) {
+            pController = pEntity;
+            static_cast<APlayerEntity *>(pEntity)->Unk7F0A3240();
+            pEntity->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+        }
     } else {
-        AAISchedule *pSchedule = a_pEntity->FindComponent<AAISchedule>();
-        if (pSchedule != TNULL)
-            pSchedule->SetUnk10(0);
+        pController = pEntity;
+        pController->FindComponent<AAISchedule>()->SetUnk10(0);
     }
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pInputOwner, 0);
-    if (!Unk7F0E5EA0(a_pEntity)) {
-        m_vec480.PushBack(static_cast<ANTCharEntity *>(a_pEntity));
-        m_afUnk498[m_vec480.Size() - 1] = 0.0f;
-    }
+    TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pController, 0);
+    m_vec480.PushBack(pEntity);
+    m_afUnk498[m_vec480.Size() - 1] = 0.0f;
 }
 
 TBOOL AJellyFishHarvester::Unk7F0E5EA0(ANTWorldEntity *a_pEntity)
