@@ -2611,3 +2611,5 @@ fn_7F0A81DC	game/Unk7F0A8010	7F0A81DC	claude	2026-12-14	closer	sweep: vForward +
 Unk7F1DD090__16TUnk7F1DC898BeamRC8TVector4f	game/Unk7F1DC898	7F1DD090	claude	2026-12-14	closer	sweep: vDirection * fLength + a_rStart (count gap 2 -> 0, 265 -> 256)
 fn_7F291F40	toshi/TMath	7F291F40	claude	2026-12-14	closer	sweep: vecOffset + vecVertex, vecDirection + vecTouch (563 -> 552)
 Unk7F0379D8__FP18AGUITextureFactoryPCUciRiT3	game/AGUITextureFactory	7F0379D8	claude	2026-12-14	nochange	fValue of the four GetPowerOfTwo inlines: original has four slots 0x14..0x20, every form tried shares one (union, array, pointer/reference, float parameter by value or const ref, template, function-scope locals, -fno-strict-aliasing); see the comment at GetPowerOfTwo
+DrawLabel__18AGUIDisplayContextPC13TGUIRectanglePC8TGUIFontRC10TGUIColourPCUs	game/AGUIDisplayContext	7F03233C	claude	2026-12-14	closer	sweep, compare flipped: while (iLength > i) (count gap 1 -> 0, 199 -> 196)
+fn_7F228200	game/Unk7F226548	7F228200	claude	2026-12-14	closer	sweep, compare flipped: m_usCount > m_usUnkCE (gap 4 -> 3, 1100 -> 1055)

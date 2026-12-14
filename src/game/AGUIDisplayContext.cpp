@@ -440,7 +440,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
         const TFLOAT fOne = 1.0f;
         // Two increments, not a for loop: with one the loop counts down. The
         // original also indexes the string (lhzx) where this steps a pointer.
-        while (i < iLength) {
+        while (iLength > i) {
             TUINT16 wcChar = a_wszLabel[i];
             TGUIFontGlyph *pGlyph;
             if (!a_pFont->IsCharacterDefined(wcChar)) {

@@ -178,7 +178,7 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
     SetFlag(1, TTRUE);
     SetFlag(2, TTRUE);
 
-    if (m_usUnkCE < m_usCount) {
+    if (m_usCount > m_usUnkCE) {
         TBOOL bFlat = IsFlagSet(4);
         TBOOL bNormalise = IsFlagSet(0x80);
         for (TUINT i = m_usUnkCE; i < m_usCount; i++) {
