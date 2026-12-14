@@ -442,12 +442,11 @@ TBOOL ANTWorldEntityAnimated::Unk7F086538(const TCHAR *a_szName, const TCHAR *a_
         vPosition = m_vTranslation;
         TMatrix44 mTransform = Unk7F083F24();
         vDirection.Set(mTransform.AsBasisVector3(BASISVECTOR_UP));
-        vDirection.w = 1.0f;
     } else {
         TMatrix44 mBone;
         pModel->Unk7F05C25C(iBone, mBone);
         mBone.GetTranslation(vPosition);
-        vDirection = mBone.AsBasisVector4(BASISVECTOR_UP);
+        mBone.GetBasisVector4(BASISVECTOR_UP, vDirection);
     }
     TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName);
     AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(strName, vPosition, vDirection, TTRUE);
