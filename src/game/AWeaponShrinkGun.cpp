@@ -1,6 +1,7 @@
 // Unit 0x7F19A674-0x7F19B2BC (was game/Unk7F19A674.cpp): AWeaponShrinkGun
 // (include/game/AWeaponShrinkGun.h).
 
+#pragma implementation "TUnk7F0A7CCC.h"
 #include <new>
 // The original's .rodata has TRenderName's message between "bad_alloc" and
 // this unit's strings, so the file includes its header.
@@ -8,6 +9,9 @@
 #include "toshi/TRef.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AWeaponShrinkGun.h"
+#include "game/TUnk7F0A7CCC.h"
+
+TDEFINE_CLASS(AWeaponShrinkGun, AWeapon, 0x10000, 16);
 
 AWeaponShrinkGun::AWeaponShrinkGun()
 {
@@ -38,49 +42,48 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     TMatrix44 oMatrix;
     m_pUnk04->Unk7F05C25C(m_iUnk2E0, oMatrix);
-    TVector4 oPos;
-    oPos = *(const TVector4 *)&oMatrix.m_f41;
-    TUnk7F1DDAA8 *pEffects = m_aUnk10;
-    TBOOL bActive = pEffects[0].m_iUnk6C != 0;
-    pEffects[0].Unk7F1DE254(oPos, a_fDeltaTime);
+    TVector4 oPos(oMatrix.GetTranslation());
+    TBOOL bWasAiming = m_aUnk10[0].IsAiming();
+    m_aUnk10[0].Unk7F1DE254(oPos, a_fDeltaTime);
 
-    TUnk7F1DDAA8 *pEffect = &pEffects[1];
-    ANTWorldEntity **ppTarget = &m_aUnk2E8[1];
-    TVector4 oAdjusted;
-    for (TINT i = 5; i != 0; i--) {
-        ANTWorldEntity *pTarget = ppTarget[-1];
-        if (pTarget != TNULL) {
-            oAdjusted = pTarget->m_vTranslation;
-            TVector4 *pRadius = pTarget->Unk7F084640();
-            oAdjusted.y -= pRadius->y;
+    // Beam i + 1 runs from target i to target i + 1 once there is one.
+    ANTWorldEntity **ppTargets = m_aUnk2E8;
+    TUnk7F1DDAA8 *pEffect = &m_aUnk10[1];
+    ANTWorldEntity **ppTarget = &ppTargets[1];
+    for (TINT i = 0; i < 4; i++) {
+        TVector4 oFrom;
+        if (*ppTarget != TNULL) {
+            ANTWorldEntity *pTarget = ppTarget[-1];
+            oFrom = pTarget->m_vTranslation;
+            oFrom.y -= pTarget->Unk7F084640()->y;
         }
         else {
-            oAdjusted = oPos;
+            oFrom = oPos;
         }
-        pEffect->Unk7F1DE254(oAdjusted, a_fDeltaTime);
-        ppTarget++;
+        pEffect->Unk7F1DE254(oFrom, a_fDeltaTime);
         pEffect++;
+        ppTarget++;
     }
 
-    if (!bActive && pEffects[0].m_iUnk7C == 0 && m_pEntity != TNULL)
+    if (bWasAiming && !m_aUnk10[0].IsAiming() && m_pEntity != TNULL)
         (static_cast<ANTCharEntity *>(m_pEntity))->Unk7F099414();
 
-    TINT iIndex = m_iUnk2E4;
-    if (iIndex > -1) {
-        TUINT uiState = (TUINT)(pEffects[iIndex].m_iUnk7C - 2);
-        if (uiState <= 1 && iIndex <= 3) {
+    if (m_iUnk2E4 > -1) {
+        TUnk7F1DDAA8 &rEffect = m_aUnk10[m_iUnk2E4];
+        TUINT uiState = (TUINT)(rEffect.m_iUnk6C - 2);
+        if (uiState <= 1 && m_iUnk2E4 <= 3) {
             if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(9), 9) == 2) {
                 ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
-                ANTWorldEntity *pCurrent = m_aUnk2E8[iIndex];
-                TVector4 oBase = pCurrent->m_vTranslation;
-                TVector4 *pRadius = pCurrent->Unk7F084640();
-                oBase.y -= pRadius->y;
+                ANTWorldEntity *pCurrent = ppTargets[m_iUnk2E4];
+                TUnk7F0A7CCC oFilter(pCurrent, pEntity->m_oComponents.m_pBehaviour);
                 TUINT32 uiCount;
                 AEntityHashResult *pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&pCurrent->m_vTranslation,
-                    &uiCount, (AEntityHashCallback *)&oBase, 0, 0x1F4, 0,
+                    &uiCount, &oFilter, 0, 0x1F4, 0,
                     TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnkA0);
-                TFLOAT fBest = lbl_801984EC;
                 ANTWorldEntity *pBest = TNULL;
+                TFLOAT fBest = lbl_801984EC;
+                TVector4 oBase = ppTargets[m_iUnk2E4]->m_vTranslation;
+                oBase.y -= ppTargets[m_iUnk2E4]->Unk7F084640()->y;
                 for (TUINT32 i = 0; i < uiCount; i++) {
                     ANTWorldEntity *pCandidate = pFound[i].m_pEntity;
                     TFLOAT fDistance = TVector4::DistanceXZ(oBase, pCandidate->m_vTranslation);
@@ -91,27 +94,17 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 }
                 if (pBest != TNULL) {
                     m_iUnk2E4++;
-                    TVector4 oBestPos;
-                    oBestPos = pBest->m_vTranslation;
-                    pRadius = pBest->Unk7F084640();
-                    oBestPos.y -= pRadius->y;
-                    TVector4 oDiff;
-                    oDiff = oBestPos - oBase;
+                    TVector4 oBestPos = pBest->m_vTranslation;
+                    oBestPos.y -= pBest->Unk7F084640()->y;
+                    TVector4 oDiff = oBestPos - oBase;
                     if (!(oDiff.Magnitude() <= 0.0f)) {
-                        pEffects[m_iUnk2E4].Unk7F1DDF50(oBase, pBest);
-                        void *pArg = TNULL;
-                        if (pEntity)
-                            pArg = &static_cast<TObject &>(*pEntity);
-                        pBest->Unk7F084650(pArg, 5, &oPos);
-                        m_aUnk2E8[m_iUnk2E4] = pBest;
-                    }
-                    else {
-                        m_iUnk2E4 = -1;
+                        m_aUnk10[m_iUnk2E4].Unk7F1DDF50(oBase, pBest);
+                        pBest->Unk7F084650(pEntity ? &static_cast<TObject &>(*pEntity) : TNULL, 5, &oPos);
+                        ppTargets[m_iUnk2E4] = pBest;
+                        return;
                     }
                 }
-                else {
-                    m_iUnk2E4 = -1;
-                }
+                m_iUnk2E4 = -1;
             }
         }
     }
@@ -180,4 +173,3 @@ void AWeaponShrinkGun::Unk7F19B168()
     }
 }
 
-TDEFINE_CLASS(AWeaponShrinkGun, AWeapon, 0x10000, 16);

@@ -123,6 +123,20 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `-fno-implicit-inline-templates` (in `cflags_game`). 24 such copies exist
   (game/Unk7F14152C.cpp, game/APropTrigger.cpp were the first linked).
 
+- **A second copy of a non-template vtable** (no template name, e.g. an
+  entity-hash callback `{0, 0, 0, &fn_..., 0, 0}` whose code reference goes
+  to another unit's copy): a fully inline class compiles to a *local*
+  vtable, which the code would then reference. Give the class's header
+  `#pragma interface` and the unit `#pragma implementation "HEADER.h"`:
+  the copy becomes global, keeps the external slot functions (declared, not
+  defined, in the header) and takes the same `_vt.` name in `symbols.txt`
+  as the first copy. Declare the constructor `TSTRIPPED` (defined `inline`
+  after the class), or the unit also writes it out of line. It lands
+  among the unit's vtables in the reverse order of class definition, so
+  include the header after the classes whose vtables come after it
+  (`TUnk7F0A7C68.h` in game/Unk7F1617F0.cpp, `TUnk7F0A7CCC.h` in
+  game/AWeaponShrinkGun.cpp).
+
 <!-- archive: L367-L369 -->
 - **Mangling adds `_` after a class name that ends in a digit** when another
   name follows it directly: `Erase__t15T2DynamicVector1ZP12TUnk7F23A0D8GQ2t15T2DynamicVector1ZP12TUnk7F23A0D8_8Iterator`.

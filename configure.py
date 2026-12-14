@@ -733,7 +733,7 @@ config.libs = [
             Object(Matching, "game/APropSwitchSlam.cpp"),
             Object(Matching, "game/APropTutorial.cpp"),
             Object(Matching, "game/ASyndicateGruntW.cpp"),
-            Object(NonMatching, "game/AWeaponShrinkGun.cpp"),
+            Object(Matching, "game/AWeaponShrinkGun.cpp"),
             Object(Matching, "game/AShieldPopper.cpp"),
             Object(Matching, "game/AWalkerSchedule.cpp"),
             Object(Matching, "game/AActorFlyingDutchmanShip.cpp"),

@@ -22,7 +22,9 @@ public:
     void Unk7F19AFD8(TVector4 &a_rVec);
     void Unk7F19B168();
     // TTRUE while the first aiming effect is active (AJimmy's slot 25).
-    TBOOL IsAiming() const { return m_aUnk10[0].IsAiming(); }
+    // TSTRIPPED: this unit writes every inline member; the original has no
+    // copy of this one.
+    TBOOL IsAiming() const TSTRIPPED;
 
     TUnk7F1DDAA8 m_aUnk10[5];       // 0x10..0x2E0
     TINT m_iUnk2E0;                 // 0x2E0: the nozzle bone index
@@ -30,6 +32,8 @@ public:
     ANTWorldEntity *m_aUnk2E8[5]; // 0x2E8..0x2FC
     TUINT8 m_aUnk2FC[4];           // 0x2FC
 }; // 0x300
+
+inline TBOOL AWeaponShrinkGun::IsAiming() const { return m_aUnk10[0].IsAiming(); }
 
 // Defined inline: the original emits this copy after the static initialiser.
 inline TINT AWeaponShrinkGun::Unk7F18BA04() { return 9; }
