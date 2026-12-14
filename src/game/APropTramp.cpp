@@ -80,54 +80,45 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
 
-    TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-    TMatrix44 m = Unk7F083F24();
-    oModel->Unk7F05BBDC(m);
-    TFLOAT f = -13.0f - m.m_f44;
+    m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
 
+    // Bounces every character that landed on the trampoline this frame.
     for (TINT i = 0; i < m_aUnk174.Size(); i++) {
-        ANTWorldEntity *pEntity = m_aUnk174[i];
-        TBOOL bSkip = TTRUE;
-        if (pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass) != TFALSE) {
-            TINT iType = pEntity->Unk7F084624();
-            if (iType == 0x85 || iType == 0x86)
-                bSkip = TFALSE;
+        ANTCharEntity *pEntity = m_aUnk174.At(i);
+        AMotorComponent *pMotor = pEntity->m_oComponents.m_pMotor;
+        TBOOL bBounce = TTRUE;
+        if (pEntity->IsA(&APlayerEntity::ms_oClass)) {
+            if (m_aUnk174.At(i)->Unk7F084624() == 0x85 || m_aUnk174.At(i)->Unk7F084624() == 0x86)
+                bBounce = TFALSE;
         } else {
-            bSkip = pEntity->m_oComponents.m_pMotor->Unk7F0BB158();
+            bBounce = pMotor->Unk7F0BB158();
         }
-        if (bSkip == TFALSE)
+        if (!bBounce)
             continue;
 
-        if (pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass) != TFALSE)
-            ((APlayerEntity *)pEntity)->Unk7F0A3240();
+        if (m_aUnk174.At(i)->IsA(&APlayerEntity::ms_oClass))
+            ((APlayerEntity *)(ANTCharEntity *)m_aUnk174.At(i))->Unk7F0A3240();
 
+        // FRAMEGAP: the original leaves 0x18..0x27 unused here (a 16-byte
+        // local, probably a TVector4 with no remaining uses), so its
+        // FindComponent iterator and vector temporaries sit at 0x28 where
+        // ours sit at 0x18. Frame size and every instruction otherwise match.
         TVector4 vPos;
-        pEntity->m_oComponents.m_pMotor->Unk17(vPos);
+        pMotor->Unk17(vPos);
+        TFLOAT fUp = -13.0f - vPos.y;
 
-        APlayerInputComponent *pInput = TNULL;
-        T2SList<ANTEntityComponent>::Iterator it = pEntity->m_oComponentList.m_oRoot.Next();
-        T2SList<ANTEntityComponent>::Iterator end = &pEntity->m_oComponentList.m_oRoot;
-        for (; it != end; it++) {
-            if (it->GetClass()->IsA(&APlayerInputComponent::ms_oClass) == TTRUE) {
-                pInput = (APlayerInputComponent *)(ANTEntityComponent *)it;
-                break;
-            }
-        }
-        if (pInput != TNULL) {
-            TFLOAT fLen = pInput->m_vUnk1C.Magnitude();
-            TFLOAT fDiv = (TFLOAT)pInput->m_iUnk30;
-            if (fLen / fDiv > 0.0f) {
-                TVector4 v(0.0f, f, 1.0f, 1.0f);
-                pEntity->m_oComponents.m_pMotor->Unk7F0BB154(v, 0.0f, -15.0f);
+        if (m_aUnk174.At(i)->Unk7F080388()) {
+            APlayerInputComponent *pInput = m_aUnk174.At(i)->FindComponent<APlayerInputComponent>();
+            if (pInput && !(pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 <= 0.0f)) {
+                // Steering: straight up.
+                pMotor->Unk7F0BB154(TVector4(0.0f, fUp, 0.0f, 1.0f), 0.0f, -15.0f);
             } else {
-                TVector4 v(-vPos.x, f, -m.m_f22, 1.0f);
-                pEntity->m_oComponents.m_pMotor->Unk7F0BB154(v, 0.0f, -15.0f);
+                pMotor->Unk7F0BB154(TVector4(-vPos.x, fUp, -vPos.z, 1.0f), 0.0f, -15.0f);
             }
         } else {
-            TVector4 v(-vPos.x, f, -m.m_f22, 1.0f);
-            pEntity->m_oComponents.m_pMotor->Unk7F0BB154(v, 0.0f, -15.0f);
+            pMotor->Unk7F0BB154(TVector4(-vPos.x, fUp, -vPos.z, 1.0f), 0.0f, -15.0f);
         }
-        pEntity->Unk7F084810(0x14, -1.0f);
+        m_aUnk174.At(i)->Unk7F084810(0x14, -1.0f);
     }
     m_aUnk174.Clear();
     if (m_pAnimD0->Unk7F020ECC(lbl_80196E4C) != TFALSE && m_iUnk170 != 0)
