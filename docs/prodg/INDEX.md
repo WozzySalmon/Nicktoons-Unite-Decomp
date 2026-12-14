@@ -356,6 +356,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:451` (L2161-L2165) — A counted fill loop written forwards comes out backwards.
 - `loops_branches_sched.md:460` (L2370-L2373) — **A `for` loop with its own counter is turned into `mtctr`/`bdnz`; a
 - `loops_branches_sched.md:466` (L2410-L2416) — A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`
+- `loops_branches_sched.md:483` — A loop's entry test compares a register with the bound (`n > i` keeps the folded 0)
 - `loops_branches_sched.md:475` (L2424-L2430) — A switch whose compare tree starts at the larger value
 - `loops_branches_sched.md:484` (L2435-L2442) — A switch branch that lands inside another case's code
 - `loops_branches_sched.md:495` (L2478-L2480) — Separate cases with identical bodies

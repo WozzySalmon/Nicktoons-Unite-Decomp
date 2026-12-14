@@ -480,6 +480,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `for (i = 0; i < n; i++)`) is reversed into `subic. rN,rN,1; bne`
   instead.**
 
+- **A loop's entry test compares a register with the bound where the
+  original compares the bound with 0** (`li r31,0; cmpw r31,r11; bge` here,
+  `li r31,0; cmpwi r11,0; ble` in the original): when another variable
+  holding 0 is live at the loop (`TINT iFirst = 0; for (TINT i = 0; i < n;
+  i++) iFirst += a[i];`), CSE puts that variable's register in the copied
+  entry test `0 < n` (the counter is the compare's first operand, where a
+  constant can't go). Writing the bound first, `n > i`, puts the counter
+  second and the 0 folds into `cmpwi` (ASoundManager::Unk7F03F370, both
+  loops).
+
 <!-- archive: L2410-L2416 -->
 - **A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`:**
   when a loop calls a method on the same object at its top, the original's
