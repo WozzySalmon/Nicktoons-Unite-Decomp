@@ -234,12 +234,11 @@ void TUnk7F215A70::Unk7F2168E8()
     if (!m_pTitle)
         return;
 
-    TVector2 vPos, vTopLeft, vTopRight, vBottomLeft, vBottomRight;
-    vPos = TVector2::VEC_ZERO;
-    vTopLeft = TVector2::VEC_ZERO;
-    vTopRight = TVector2::VEC_ZERO;
-    vBottomLeft = TVector2::VEC_ZERO;
-    vBottomRight = TVector2::VEC_ZERO;
+    TVector2 vPos = TVector2::VEC_ZERO;
+    TVector2 vTopLeft = TVector2::VEC_ZERO;
+    TVector2 vTopRight = TVector2::VEC_ZERO;
+    TVector2 vBottomLeft = TVector2::VEC_ZERO;
+    TVector2 vBottomRight = TVector2::VEC_ZERO;
     m_pTitle->m_oTransform.GetTranslation(vPos);
 
     TFLOAT fWidth, fHeight;
