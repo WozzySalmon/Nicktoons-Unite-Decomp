@@ -176,8 +176,8 @@ TBOOL TGUIWindow::DeserialiseStateSlaves(const PProperties *a_pProperties)
         return TTRUE;
 
     PProperties *pProperties = pStateSlaves->GetProperties();
-    for (TDList<PProperty>::Iterator it = (PProperty *)pProperties->GetProperties().Begin();
-         it != (PProperty *)pProperties->GetProperties().End(); ++it) {
+    TDList<PProperty>::Iterator it;
+    for (it = pProperties->GetProperties().IteratorBegin(); it != pProperties->GetProperties().IteratorEnd(); ++it) {
         const TPString8 &rcMasterName = it->GetName().GetName();
         const TPString8 &rcSlaveName = it->GetName().GetSubName();
         TGUIWidget *pMaster = (m_strName == rcMasterName) ? this : FindNamedChild(rcMasterName);
@@ -206,8 +206,10 @@ TBOOL TGUIWindow::DeserialiseStateSlaves(const PProperties *a_pProperties)
         }
         else if (rcValue.GetType() == PPropertyValue::TYPE_ARRAY) {
             PPropertyValueArray *pArray = rcValue.GetArray();
-            for (TINT i = 0; i < pArray->Size(); i++) {
-                const PPropertyValue *pState = pArray->GetValue(i);
+            TArray<PPropertyValue>::Iterator itState = pArray->Begin();
+            TArray<PPropertyValue>::Iterator itEnd = pArray->End();
+            for (; itState != itEnd; ++itState) {
+                const PPropertyValue *pState = itState.operator->();
                 if (pState->GetType() != PPropertyValue::TYPE_TPSTRING8)
                     continue;
                 const TGUIStateVarInfo *pStateVar = ((TGUIWidgetInfo *)pMaster->GetWidgetInfo())->GetStateVarInfo(pState->GetTPString8());
