@@ -4,15 +4,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L1494-L1520 -->
 - `game/AParticleEmitLine.cpp` (was `game/Unk7F22FFEC.cpp`) has its real source
-  but stays NonMatching: `Unk5` (fn_7F23015C) has the same operations in another
-  register allocation (283 compiled instructions to the original's 290).
-  The original
-  keeps `this` in r24, the direction pointer in r28 and a pointer to the
-  random array in r27; this source's best version has them in r28, r29 and
-  r23/r24. Moving the negation of the velocity before the singleton lookup got
-  the closest result. Every other function, the inline destructor,
-  the static initialiser, `.rodata` (0x800A6D68-0x800A6E58) and `.bss`
-  (0x8012D7E4-0x8012D814) match.
+  but stays NonMatching: `Unk5` (fn_7F23015C) is 12 instructions off, all
+  register numbers: the 0.0f constant in f11 (original f10) with two
+  VEC_ZERO words in r9/r0 swapped, and the second random's counter in r0
+  (original r9). `TRandom &rRandom = ...; TRandom *pRandom = &rRandom;`
+  fixes the counter (7 off) but isn't natural code. Every other function,
+  the inline destructor, the static initialiser, `.rodata`
+  (0x800A6D68-0x800A6E58) and `.bss` (0x8012D7E4-0x8012D814) match.
   - The class (0x10 bytes, parent AParticleEmitStrategy) emits particles along
     the emitter's velocity. `Unk4` reads "Width" (lbl_80196DE8, required,
     halved into +0xC) and "HalfAngle" (lbl_80196C80, an optional array of two

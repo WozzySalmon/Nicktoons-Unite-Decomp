@@ -46,9 +46,7 @@ void AParticleEmitLine::Unk4(const PProperties *a_pProperties, AParticleEmitterT
 void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
     TVector4 vDirection = a_pEmitter->m_pUnkC->m_vUnk90;
-    vDirection.x = -vDirection.x;
-    vDirection.y = -vDirection.y;
-    vDirection.z = -vDirection.z;
+    vDirection.Negate3();
 
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     TVector4 vResult = TVector4::VEC_ZERO;
@@ -66,11 +64,13 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
             vAxis.Normalise();
         }
 
+        TFLOAT fMinAngle = m_fUnk4;
+        TFLOAT fMaxAngle = m_fUnk8;
         TFLOAT fAngle;
-        if (m_fUnk4 != m_fUnk8)
-            fAngle = m_fUnk4 + (m_fUnk8 - m_fUnk4) * pRandom->GetFloat();
+        if (fMinAngle == fMaxAngle)
+            fAngle = fMinAngle;
         else
-            fAngle = m_fUnk4;
+            fAngle = fMinAngle + (fMaxAngle - fMinAngle) * pRandom->GetFloat();
         if (pRandom->GetInt(2) == 0)
             fAngle = -fAngle;
 
@@ -84,16 +84,13 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     TFLOAT fDotY = TMath::Abs(TVector4::DotProduct3(*a_pDirection, TVector4::VEC_NEGY));
 
     TMatrix44 mMatrix;
-    if (fDotY > 0.9f)
+    if (!(fDotY <= 0.9f))
         mMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_POSZ);
     else
         mMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_NEGY);
 
-    TVector4 vLineDirection = *(const TVector4 *)&mMatrix;
-    TFLOAT fWidth = m_fUnkC;
-    TFLOAT fMin = -fWidth;
-    TFLOAT fDiff = fWidth - fMin;
-    TFLOAT fOffset = fMin + fDiff * pRandom->GetFloat();
-    TVector4 vPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition + vLineDirection * fOffset;
+    TVector4 vLineDirection = mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+    const TVector4 &rOrigin = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
+    TVector4 vPosition = rOrigin + vLineDirection * pRandom->GetFloatMinMax(-m_fUnkC, m_fUnkC);
     *a_pPosition = vPosition;
 }
