@@ -307,7 +307,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:127` (L605-L611) — Range tests that keep their constants are a `switch`.
 - `loops_branches_sched.md:136` (L615-L617) — Loops
 - `loops_branches_sched.md:141` (L756-L771) — Loop-invariant motion is a size test; `tools/loopdump.sh` shows it.
-- `loops_branches_sched.md:157` — Each invariant moved lowers `loop.c`'s threshold by 3: of two equal constants, the first in insn order is moved.
+- `loops_branches_sched.md:157` — A "phony" loop (loopdump) gets no invariant motion or strength reduction: GCSE put an address inside the loop start; use a reference made before the loop
+- `loops_branches_sched.md:168` — Each invariant moved lowers `loop.c`'s threshold by 3: of two equal constants, the first in insn order is moved.
 - `loops_branches_sched.md:161` — Strength reduction of index products is a size test: `lifetime * 73 * (benefit - 2) >= loop insns`; `-dL` prints the decision.
 - `loops_branches_sched.md:181` (L772-L792) — **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`
 - `loops_branches_sched.md:206` (L933-L936) — State range tests

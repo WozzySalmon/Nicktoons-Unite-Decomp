@@ -154,6 +154,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   original's loop is a few RTL insns bigger at that point; the
   OpenBarnyard/OpenJPOG body, repeated `Length()` calls and separate loop
   variables all still give 70.
+- **A loop `loopdump.sh` calls "phony" gets no invariant motion and no
+  strength reduction at all.** GCSE's PRE moves a partially redundant
+  address (here `&pNode->m_oLinks`, computed in the `Size()` test and in the
+  body's `At(i)`) onto the loop's entry edge, and the insn lands after the
+  `LOOP_BEG` note, before the jump to the test; `loop.c` then rejects the
+  loop ("Loop from N to M is phony"). When the original hoists invariants
+  and strength-reduces an index that ours leaves in the loop, check for
+  "phony": a reference made before the loop
+  (`T2DynamicVector<AAILink *> &rLinks = pNode->m_oLinks;` then
+  `rLinks.Size()`, `rLinks.At(i)`) fixed AAINetworkCreationState's
+  `fn_7F1B4050` (176 differing to 0).
 - **Each invariant moved lowers the threshold for the next one.** `loop.c`'s
   `move_movables` subtracts 3 from `threshold` after every move ("the more
   regs we move, the less we like moving them") and walks the invariants in

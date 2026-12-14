@@ -872,13 +872,17 @@ void AAINetworkCreationState::UpdateHover()
     vToPointer.Normalise();
     if (!(TVector4::Distance(vPosition, pNode->m_vPosition) < s_fNodePickDistance)) {
         bOnNode = TFALSE;
-        for (TINT i = 0; i < pNode->m_oLinks.Size(); i++) {
-            AAILink *pCur = pNode->m_oLinks.At(i);
+        // Through a reference made before the loop: pNode->m_oLinks in the
+        // loop test leaves GCSE inserting &m_oLinks inside the loop's
+        // start, and loop.c then skips the loop as "phony".
+        T2DynamicVector<AAILink *> &rLinks = pNode->m_oLinks;
+        for (TINT i = 0; i < rLinks.Size(); i++) {
+            AAILink *pCur = rLinks.At(i);
             AAINode *pOther = (pNode == pCur->m_pNodeA) ? pCur->m_pNodeB : pCur->m_pNodeA;
             TVector4 vLink = pOther->m_vPosition - pNode->m_vPosition;
             vLink.Normalise();
             if (TVector4::DotProduct3(vLink, vToPointer) >= s_fLinkPickCos) {
-                pLink = pNode->m_oLinks.At(i);
+                pLink = rLinks.At(i);
                 break;
             }
         }
@@ -891,9 +895,8 @@ void AAINetworkCreationState::UpdateHover()
         TVector4 vEnd = pOther->m_vPosition + vOffset;
         m_pHoverLink = pLink;
     } else if (bOnNode) {
+        TVector4 vNode = pNode->m_vPosition;
         m_pHoverNode = pNode;
-        TVector4 vNode;
-        vNode = pNode->m_vPosition;
     }
 }
 
