@@ -39,6 +39,12 @@ public:
     TUnkAttractorEmitter *m_pEmitter; // 0xC
 };
 
+// The emitter the particle came from.
+static inline TUnkAttractorEmitter *GetEmitter(AParticle *a_pParticle)
+{
+    return ((TUnkAttractorParticleData *)a_pParticle->m_pUnk50)->m_pEmitter;
+}
+
 TDEFINE_CLASS(AParticleAttractor, AParticleAffector, 0x10000, 16);
 
 AParticleAttractor::AParticleAttractor()
@@ -60,38 +66,29 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     if (m_pTest && m_pTest->Test(a_pParticle) != TTRUE)
         return;
 
-    TUnkAttractorEmitter *pEmitter = ((TUnkAttractorParticleData *)a_pParticle->m_pUnk50)->m_pEmitter;
+    const TVector4 &rVelocity = GetEmitter(a_pParticle)->m_vUnk90;
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
-
-    if (!(__builtin_fabsf(TVector4::DotProduct3(pEmitter->m_vUnk90, TVector4::VEC_NEGY)) <= 0.9f))
-        oMatrix.Unk7F2933F8(pEmitter->m_vUnk90, TVector4::VEC_POSZ);
+    if (!(TMath::Abs(TVector4::DotProduct3(rVelocity, TVector4::VEC_NEGY)) <= 0.9f))
+        oMatrix.Unk7F2933F8(rVelocity, TVector4::VEC_POSZ);
     else
-        oMatrix.Unk7F2933F8(pEmitter->m_vUnk90, TVector4::VEC_NEGY);
+        oMatrix.Unk7F2933F8(rVelocity, TVector4::VEC_NEGY);
+    oMatrix.GetTranslation() = GetEmitter(a_pParticle)->m_pHolder->m_vUnk20;
 
-    // The matrix's translation column is the emitter's position.
-    *(TVector4 *)&oMatrix.m_f41 = pEmitter->m_pHolder->m_vUnk20;
-
-    TVector4 vTarget;
-    TMatrix44::TransformVector(vTarget, oMatrix, m_vPosition);
+    TVector4 vTarget = m_vPosition;
+    oMatrix.TransformVector(vTarget);
 
     TVector4 vPosition = a_pParticle->m_vUnk10;
-
-    if (m_pEmitterType->m_uiUnkDC & 0x10) {
-        vPosition.x += pEmitter->m_pHolder->m_vUnk20.x;
-        vPosition.y += pEmitter->m_pHolder->m_vUnk20.y;
-        vPosition.z += pEmitter->m_pHolder->m_vUnk20.z;
-    }
+    if (m_pEmitterType->m_uiUnkDC & 0x10)
+        vPosition += GetEmitter(a_pParticle)->m_pHolder->m_vUnk20;
 
     TVector4 vDelta = vTarget - vPosition;
     TFLOAT fDistance = vDelta.Magnitude();
-
     if (!(fDistance >= 0.001f)) {
-        a_pParticle->m_vUnk20 = TVector4::VEC_ZERO;
+        a_pParticle->SetUnk20(TVector4::VEC_ZERO);
         return;
     }
 
     TFLOAT fScale = 0.0f;
-
     if (!(m_fRadius >= 0.0f)) {
         TFLOAT fRadius = -m_fRadius;
         if (!(fDistance > fRadius))
@@ -101,19 +98,18 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
             fScale = TMath::Lerp(m_fMagnitude, 0.0f, fDistance / m_fRadius);
     }
 
-    vDelta *= fScale * a_fDeltaTime / fDistance;
+    vDelta.Multiply(fScale * a_fDeltaTime / fDistance);
     TVector4 vVelocity = a_pParticle->m_vUnk20 + vDelta;
     TVector4 vStep = vVelocity;
-    vStep *= a_fDeltaTime;
+    vStep.Multiply(a_fDeltaTime);
 
-    if (vStep.MagnitudeSq() < fDistance * fDistance) {
-        a_pParticle->m_vUnk20 = vVelocity;
-        return;
+    if (!(vStep.MagnitudeSq() < fDistance * fDistance)) {
+        a_pParticle->SetUnk20(TVector4::VEC_ZERO);
+        if (m_pEmitterType->m_uiUnkDC & 0x10)
+            a_pParticle->SetPosition(vTarget - GetEmitter(a_pParticle)->m_pHolder->m_vUnk20);
+        else
+            a_pParticle->SetUnk10(vTarget);
+    } else {
+        a_pParticle->SetUnk20(vVelocity);
     }
-
-    a_pParticle->m_vUnk20 = TVector4::VEC_ZERO;
-    if (m_pEmitterType->m_uiUnkDC & 0x10)
-        a_pParticle->m_vUnk10 = vTarget - pEmitter->m_pHolder->m_vUnk20;
-    else
-        a_pParticle->m_vUnk10 = vTarget;
 }

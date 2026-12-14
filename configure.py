@@ -453,7 +453,7 @@ config.libs = [
             Object(Matching, "game/AParticleSystemGeneric.cpp"),
             Object(Matching, "game/AParticleAffector.cpp"),
             Object(Matching, "game/AParticleAlpha.cpp"),
-            Object(NonMatching, "game/AParticleAttractor.cpp"),
+            Object(Matching, "game/AParticleAttractor.cpp"),
             Object(Matching, "game/AParticleColour.cpp"),
             Object(Matching, "game/AParticleDrag.cpp"),
             Object(Matching, "game/AParticleGravity.cpp"),
