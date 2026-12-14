@@ -14,7 +14,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TModel.h"
-#include "game/TUnk7F2352D8.h"
+#include "toshi/TMesh.h"
 
 
 TClass *AParticleEmitterMesh::GetClass() const { return &ms_oClass; }
@@ -145,40 +145,43 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
     return pParticle;
 }
 
+// Draws each live particle's mesh: the model's first level of detail, with
+// the particle's rotation and position on top of the world-view matrix.
 void AParticleEmitterMesh::Unk9()
 {
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
-    AParticle *pParticle;
+    TNodeList<AParticle>::Iterator it = TNULL;
+    TMatrix44 &rWorldView = pContext->m_oWorldViewMatrix;
     TFLOAT fAlpha = pContext->m_fUnk3B0;
-    TFLOAT fUnusedLife = -1.0f;
+    TModelLOD &rLOD = m_pUnkC->m_pUnk4->m_pUnkE0->GetModel()->m_LODs[0];
 
-    pParticle = (AParticle *)(((char *)this + 0x10) + 4);
     m_pUnkC->m_pUnk4->m_pUnkE4->UpdateState();
-    pContext->m_uiClipFlags = 0x3F;
     pContext->m_pCurrentSkeletonInstance = m_pUnkC->m_pUnk4->m_pUnkE4;
+    pContext->m_uiClipFlags = 0x3F;
 
-    while ((char *)pParticle != (char *)this + 0xC) {
-        if (pParticle != TNULL) {
-            if (!(pParticle->m_fLifeTime == fUnusedLife) && !(pParticle->m_fAge >= pParticle->m_fLifeTime)) {
-                TMatrix44 oMatrix = TMatrix44::IDENTITY;
-                oMatrix.RotateX(pParticle->m_vUnk40.x);
-                oMatrix.RotateY(pParticle->m_vUnk40.y);
-                oMatrix.RotateZ(pParticle->m_vUnk40.z);
-                TMatrix44 oResult;
-                oResult.Multiply(pContext->m_oWorldViewMatrix, oMatrix);
-                pContext->SetModelViewMatrix(oResult);
-                pContext->m_fUnk3B0 = pParticle->GetAlpha();
+    for (it = m_oParticleList.Begin(); it != m_oParticleList.End(); it++) {
+        TBOOL bDead;
+        if (it->m_fLifeTime != -1.0f)
+            bDead = it->m_fAge >= it->m_fLifeTime;
+        else
+            bDead = TFALSE;
+        if (bDead)
+            continue;
 
-                char *pManager = (char *)m_pUnkC->m_pUnk4->m_pUnkE0->GetModel() + 0x20;
-                TINT iNum = *(TINT *)(pManager + 0x10);
-                for (TUINT i = 0; i < iNum; i++) {
-                    TUnk7F2352D8 *pListener = *(TUnk7F2352D8 **)(*(char **)(pManager + 0x14) + i * 4);
-                    pListener->Unk6(oResult);
-                }
-            }
-            pParticle = (AParticle *)*(void **)((char *)pParticle + 8);
-        }
+        TMatrix44 oMatrix = TMatrix44::IDENTITY;
+        oMatrix.RotateX(it->m_vUnk40.x);
+        oMatrix.RotateY(it->m_vUnk40.y);
+        oMatrix.RotateZ(it->m_vUnk40.z);
+        oMatrix.SetTranslation(it->m_vUnk10);
+        TMatrix44 oModelView;
+        oModelView.Multiply(rWorldView, oMatrix);
+        pContext->SetModelViewMatrix(oModelView);
+        pContext->m_fUnk3B0 = it->GetAlpha();
+
+        for (TINT i = 0; i < rLOD.iNumMeshes; i++)
+            rLOD.ppMeshes[i]->Render();
     }
+    pContext->m_uiClipFlags = 0x3F;
     pContext->m_fUnk3B0 = fAlpha;
 }
 

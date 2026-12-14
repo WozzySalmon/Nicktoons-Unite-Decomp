@@ -19,7 +19,7 @@ public:
     virtual void Unk6(TFLOAT a_fDeltaTime);
     virtual AParticle *Unk7(TFLOAT a_fUnused) __asm__("fn_7F234604");
     virtual TINT Unk8();
-    virtual void Unk9() __asm__("fn_7F2350EC");
+    virtual void Unk9();
     virtual TINT Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,
                        TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk);
 };
