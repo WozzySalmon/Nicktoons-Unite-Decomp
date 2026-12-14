@@ -427,12 +427,13 @@ void AJellyFishHarvester::Unk7F0E4AA8()
     TVector4 vTarget;
     TVector4 vFacing;
     TVector4 vCross;
-    vFacing = Unk7F084050();
+    ANTCharEntity *pSelf = this;
+    vFacing = pSelf->Unk7F084050();
     vFacing.w = 1.0f;
     vFacing.NormaliseXZ();
     if (pTarget != TNULL) {
         pTarget->Unk7F0840F0(vTarget);
-        vDelta = vTarget - (GetTranslation() + Unk7F084050());
+        vDelta = vTarget - (GetTranslation() + pSelf->Unk7F084050());
         vDelta.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDelta);
         vCross.CrossProduct(vDelta, vFacing);
@@ -465,7 +466,7 @@ void AJellyFishHarvester::Unk7F0E4AA8()
         m_pBottom->Unk7F085164(vFacing);
     }
     TMatrix44 oMatrix;
-    static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk414, oMatrix);
+    pSelf->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk414, oMatrix);
     oMatrix.GetTranslation(vPos);
     m_pModel550->Unk7F05BEC0(vPos);
     vPos.y -= 0.5f;
