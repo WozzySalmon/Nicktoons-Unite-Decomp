@@ -176,8 +176,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AGoddardSlotSelect::OnInsertion()
 {
-    T2Locale *pStrings = T2Locale::ms_pSingleton;
-    m_pMenu148->Unk7F2102EC(pStrings->GetString(0x151));
+    m_pMenu148->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x151));
 
     TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
     TUnk7F1D7E78 oRecord;
@@ -215,10 +214,10 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_p10 = Unk7F2AECAC("HighlightBarMenu");
         oRecord.m_p14 = Unk7F2AECAC(Unk7F00F0F0(iLevel));
         oRecord.m_p18 = Unk7F2AECAC("LivesBg");
-        oRecord.m_ui1C = uiColour1;
-        oRecord.m_ui20 = uiColour2;
+        oRecord.m_ui1C = uiColour2;
+        oRecord.m_ui20 = uiColour1;
         oRecord.m_ui24 = uiColour0;
-        oRecord.m_ui28 = uiColour2;
+        oRecord.m_ui28 = uiColour1;
         oRecord.m_ui2C = uiColour3;
 
         Unk7F0124B0(m_oProp150.m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
@@ -229,13 +228,16 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_wsz38 = m_oProp250.m_wszText;
         oRecord.m_wsz3C = TS16_LITERAL("\000X\000");
 
-        TFLOAT fPercent = (TFLOAT)Unk7F06D50C(iLevel) / (TFLOAT)Unk7F06D4DC() * 100.0f;
+        TINT iTotal = Unk7F06D4DC();
+        TINT iDone = Unk7F06D50C(iLevel);
+        TFLOAT fTotal = (TFLOAT)iTotal;
+        TFLOAT fPercent = (TFLOAT)iDone / fTotal * 100.0f;
         TINT iPercent = (TINT)fPercent;
         if (oSlot.m_aUnk00[3] & 1)
             iPercent = 100;
         Unk7F0124B0(m_oProp2D0.m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
         oRecord.m_wsz40 = m_oProp2D0.m_wszText;
-        oRecord.m_wsz44 = pStrings->GetString(0x11B);
+        oRecord.m_wsz44 = T2Locale::ms_pSingleton->GetString(0x11B);
 
         oRecord.m_f48 = pColours->m_fUnk40;
         oRecord.m_f4C = pColours->m_fUnk4C;
@@ -252,11 +254,10 @@ void AGoddardSlotSelect::OnInsertion()
     Unk7F1D8778();
     m_pMenu148->m_pUnkC->Unk7F21A84C(0);
 
-    TUnk8019565C30 *pUnk30 = TUnk8019565C::ms_pSingleton->m_pUnk30;
-    TUINT32 uiTextColour = ((TINT)(pUnk30->m_fUnk20 * 255.0f) << 24)
-        | ((TINT)(pUnk30->m_fUnk24 * 255.0f) << 16)
-        | ((TINT)(pUnk30->m_fUnk28 * 255.0f) << 8) | 0xFF;
-    m_pMenu148->Unk7F2104F4(pStrings->GetString(0x118), uiTextColour);
+    m_pMenu148->Unk7F2104F4(T2Locale::ms_pSingleton->GetString(0x118),
+                            (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |
+                            (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[1] * 255.0f) << 16 |
+                            (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
 
     TUnk7F2103A4 oData;
     Unk7F2039CC(4, &oData);

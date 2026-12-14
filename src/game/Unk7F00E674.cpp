@@ -88,10 +88,10 @@ void TUnk7F00E674::Unk01()
         oRecord.m_p10 = Unk7F2AECAC("HighlightBarMenu");
         oRecord.m_p14 = Unk7F2AECAC(Unk7F00F0F0(iLevel));
         oRecord.m_p18 = Unk7F2AECAC("LivesBg");
-        oRecord.m_ui1C = uiColour1;
-        oRecord.m_ui20 = uiColour2;
+        oRecord.m_ui1C = uiColour2;
+        oRecord.m_ui20 = uiColour1;
         oRecord.m_ui24 = uiColour0;
-        oRecord.m_ui28 = uiColour2;
+        oRecord.m_ui28 = uiColour1;
         oRecord.m_ui2C = uiColour3;
 
         Unk7F0124B0(m_aTexts[0].m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
@@ -102,7 +102,10 @@ void TUnk7F00E674::Unk01()
         oRecord.m_wsz38 = m_aTexts[2].m_wszText;
         oRecord.m_wsz3C = TS16_LITERAL("\000X\000");
 
-        TFLOAT fPercent = (TFLOAT)Unk7F06D50C(iLevel) / (TFLOAT)Unk7F06D4DC() * 100.0f;
+        TINT iTotal = Unk7F06D4DC();
+        TINT iDone = Unk7F06D50C(iLevel);
+        TFLOAT fTotal = (TFLOAT)iTotal;
+        TFLOAT fPercent = (TFLOAT)iDone / fTotal * 100.0f;
         TINT iPercent = (TINT)fPercent;
         if (oSlot.m_aUnk00[3] & 1)
             iPercent = 100;
@@ -125,11 +128,10 @@ void TUnk7F00E674::Unk01()
     Unk7F00EF78();
     m_pMenu->m_pUnkC->Unk7F21A84C(0);
 
-    TUnk8019565C2C *pTitle = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     m_pMenu->Unk7F2104F4(T2Locale::ms_pSingleton->GetString(0x118),
-                         (TINT)(pTitle->m_afUnk20[0] * 255.0f) << 24 |
-                         (TINT)(pTitle->m_afUnk20[1] * 255.0f) << 16 |
-                         (TINT)(pTitle->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
+                         (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |
+                         (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[1] * 255.0f) << 16 |
+                         (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
 
     m_iUnk10 = 4;
     TUnk7F00B270::Unk01();
