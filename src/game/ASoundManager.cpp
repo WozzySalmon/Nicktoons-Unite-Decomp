@@ -1507,7 +1507,7 @@ void ASoundManager::Unk7F03F370(ASoundCommand *a_pCommand)
                 TINT iLoops = pLoops[a_pCommand->m_iUnk2C];
                 if (iLoops == -1) {
                     TINT iFirst = 0;
-                    for (TINT i = 0; i < a_pCommand->m_iUnk2C; i++)
+                    for (TINT i = 0; a_pCommand->m_iUnk2C > i; i++)
                         iFirst += pSound->m_oUnk30.m_aItems[i];
                     TINT iEnd = iFirst + pSound->m_oUnk30.m_aItems[a_pCommand->m_iUnk2C];
                     for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
@@ -1522,7 +1522,7 @@ void ASoundManager::Unk7F03F370(ASoundCommand *a_pCommand)
                 } else if (iLoops > 0) {
                     pLoops[a_pCommand->m_iUnk2C] = iLoops - 1;
                     TINT iFirst = 0;
-                    for (TINT i = 0; i < a_pCommand->m_iUnk2C; i++)
+                    for (TINT i = 0; a_pCommand->m_iUnk2C > i; i++)
                         iFirst += pSound->m_oUnk30.m_aItems[i];
                     Unk7F0404D4(pVoice, a_pCommand->m_iUnk2C, iFirst, iFirst + pSound->m_oUnk30.m_aItems[a_pCommand->m_iUnk2C], a_pCommand->m_iUnk10, -1.0f, 0);
                 }
