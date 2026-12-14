@@ -31,14 +31,13 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     if (Unk7F233F84() == 0)
         return TNULL;
 
-    AParticle *pParticle = Unk7F233E44();
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    AParticle *pParticle = Unk7F233E44();
     if (!pParticle)
         return TNULL;
 
     TVector4 vDirection;
     TVector4 vPosition;
-    TVector4 vRandom;
     AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pUnkAC;
     if (pStrategy) {
         pStrategy->Unk5(this, &vDirection, &vPosition);
@@ -69,29 +68,31 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     vPosition += vDirection * a_fUnused;
 
     if (m_pUnkC->m_iUnk14 == 0) {
-        pParticle->m_vUnk10 = vPosition;
+        pParticle->SetUnk10(vPosition);
     } else {
+        TVector4 vRandom;
         vRandom.Multiply(m_pUnkC->m_avUnk50[0], pRandom->GetFloat());
         TVector4 vScaled;
         vScaled.Multiply(m_pUnkC->m_avUnk50[1], pRandom->GetFloat());
         vRandom.Lerp4(vRandom, vScaled, pRandom->GetFloat());
         vRandom.Add(m_pUnkC->m_avUnk20[0]);
         pParticle->m_vUnk10 = vRandom;
-        pParticle->m_vUnk10.w = vRandom.w;
     }
 
-    pParticle->m_fUnk5C = m_pUnkC->m_pUnk4->m_afSize[0] +
-                          (m_pUnkC->m_pUnk4->m_afSize[1] - m_pUnkC->m_pUnk4->m_afSize[0]) * pRandom->GetFloat();
+    TFLOAT fMinSize = m_pUnkC->m_pUnk4->m_afSize[0];
+    TFLOAT fMaxSize = m_pUnkC->m_pUnk4->m_afSize[1];
+    pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMinSize, fMaxSize);
 
-    if (m_pUnkC->m_pUnk4->m_afLifeTime[0] == -1.0f && m_pUnkC->m_pUnk4->m_afLifeTime[1] == -1.0f)
-        pParticle->m_fLifeTime = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+    TFLOAT fMinLife = m_pUnkC->m_pUnk4->m_afLifeTime[0];
+    TFLOAT fMaxLife = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+    if (fMinLife == -1.0f && fMaxLife == -1.0f)
+        pParticle->m_fLifeTime = fMaxLife;
     else
-        pParticle->m_fLifeTime = m_pUnkC->m_pUnk4->m_afLifeTime[0] +
-                            (m_pUnkC->m_pUnk4->m_afLifeTime[1] - m_pUnkC->m_pUnk4->m_afLifeTime[0]) * pRandom->GetFloat();
+        pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMaxLife);
 
-    T2DList<TUnk7F234350> &oTest = m_pUnkC->m_pUnk4->m_oUnkD0;
-    pParticle->m_iUnk60 =
-        ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || oTest.IsEmpty() == TTRUE) ? 0 : pRandom->GetInt(oTest.Size());
+    pParticle->m_iUnk60 = ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == TTRUE)
+                              ? 0
+                              : pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
 
     TFLOAT fMinAngle = m_pUnkC->m_pUnk4->m_afInitAngle[4];
     TFLOAT fMaxAngle = m_pUnkC->m_pUnk4->m_afInitAngle[5];
