@@ -3,15 +3,20 @@
 Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.md) (active `NonMatching` unit; remove this file once `Matching`).
 
 <!-- archive: L6705-L6739 -->
-- `game/AParticleEmitterQuad.cpp` (was `game/Unk7F235448.cpp`) has its real
-  source but stays NonMatching: `Unk7__20AParticleEmitterQuadf` and
-  `Unk10__20AParticleEmitterQuadP9AParticlePvR8TVector4N33f` have the right
-  calls, constants and data, but ProDG allocates the live pointers and floats
-  differently (908 vs 982 and 284 vs 381 instructions; `fncmp` reports 969 and
-  367 differing instructions). The other 9 functions are VERIFIED, the vtable,
-  `.rodata` (0x800A7360-0x800A7488) and `.bss` (0x8012D934-0x8012D964) match;
-  the two `_GLOBAL_` functions are UNVERIFIED as usual. The four function
-  renames are in `symbols.txt`; the unit is linked NonMatching.
+- `game/AParticleEmitterQuad.cpp` (was `game/Unk7F235448.cpp`) stays
+  NonMatching. `Unk7` is at 99.6%: the only differences are in the inlined
+  `TRandom::RandRaw`. In 6 of its 7 copies the original keeps the decremented
+  count in r9 (`subi r9,r9,1` ... `slwi r9,r9,2; lwzx r0,r29,r9`, r29 being
+  `&m_pRandrsl` shared by all the calls); ours puts it in r0. Only the first
+  copy (where `&m_pRandrsl` is formed afresh) uses r0 in the original.
+  AParticleEmitRing (Matching) has the same shape and uses r0 throughout, and
+  so do AParticleEmitterMesh, AParticleEmitterSprite, Unk7F2247B0 and
+  Unk7F226548's fn_7F228200. In our compile the shifted index (local-alloc)
+  takes r0, and the count prefers it (global.c preferences: r0, then r9).
+  Spellings of RandRaw (separate decrement, result local, else-return, TINT
+  index, `m_uiRndCnt[m_pRandrsl]`) and of the TRandom pointer (reference,
+  ARandom pointer) don't change it; pointer arithmetic does, but stops the
+  base being shared. `Unk10` matches.
   - No Toshi decomp has this class. Its name is the TClass name string in the
     unit's `.rodata`; the functions keep their parent's slot names or their
     addresses. `Unk7` creates a particle, copies Mesh's basic randomisation,
