@@ -108,17 +108,16 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
     TFLOAT fTime = fOld + a_fDeltaTime;
     bool bWasZero = (fOld == 0.0f);
     m_fUnk158 = fTime;
-    TFLOAT fScale;
+    TFLOAT fScale = -1.0f;
 
-    if (fTime >= 2.0f) {
+    if (!(fTime < 2.0f)) {
         m_fUnk158 = -1.0f;
         Unk7F08461C(0);
         m_pAnimD0->KillAllAnimations();
         return;
     }
 
-    if (fTime >= 1.3300000429153442f) {
-        fScale = -1.0f;
+    if (!(fTime < 1.3300000429153442f)) {
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
             oModel->Unk7F05C5A0(0.0f);
@@ -131,15 +130,14 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-            TVector4 v(fScale, fScale, 1.0f, 1.0f);
-            oModel->m_vUnk20 = v;
+            oModel->SetUnk20(TVector4(fScale, fScale, 1.0f, 1.0f));
         }
 
         TFLOAT fAlpha;
-        if (m_fUnk158 >= 0.5f)
-            fAlpha = 1.0f - (m_fUnk158 - 0.5f) * 1.2048192024230957f;
-        else
+        if (!(m_fUnk158 >= 0.5f))
             fAlpha = 1.0f;
+        else
+            fAlpha = 1.0f - (m_fUnk158 - 0.5f) * 1.2048192024230957f;
 
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -149,23 +147,19 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
 
-    if (m_fUnk158 >= 0.16500000655651093f) {
-        TFLOAT fVal;
-        TFLOAT fBase;
-        if (!(m_fUnk158 >= 1.1649999618530273f)) {
-            fBase = 1.0f;
-            fVal = 8.500000953674316f;
-        } else {
-            fVal = 4.191616535186768f;
-            fBase = 9.5f;
-        }
-        TFLOAT fAnim = (m_fUnk158 - (m_fUnk158 >= 1.1649999618530273f ? 1.1649999618530273f : 0.16500000655651093f)) * fVal + fBase;
+    if (!(m_fUnk158 < 0.16500000655651093f)) {
+        TFLOAT fAnim;
+        if (!(m_fUnk158 >= 1.1649999618530273f))
+            fAnim = (m_fUnk158 - 0.16500000655651093f) * 8.500000953674316f + 1.0f;
+        else
+            fAnim = (m_fUnk158 - 1.1649999618530273f) * 4.191616535186768f + 9.5f;
 
-        TVector4 v(fAnim, fAnim, 1.0f, 1.0f);
-        m_pModel->m_vUnk20 = v;
+        m_pModel->SetUnk20(TVector4(fAnim, fAnim, 1.0f, 1.0f));
 
-        TFLOAT fAlpha2 = 0.8500000238418579f;
-        if (!(m_fUnk158 < 1.0f))
+        TFLOAT fAlpha2;
+        if (!(m_fUnk158 >= 1.0f))
+            fAlpha2 = 0.8500000238418579f;
+        else
             fAlpha2 = (1.0f - (m_fUnk158 - 1.0f)) * 0.8500000238418579f;
 
         m_pModel->Unk7F05C5A0(fAlpha2);
@@ -175,15 +169,13 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
 
     TVector4 vOwner = m_pOwner154->m_vTranslation;
-    m_pModel->m_vUnk20 = vOwner;
 
     TFLOAT fRadius = fScale * 0.5f;
-    TFLOAT fMin = 0.0f;
-    if (!bWasZero) {
-        TFLOAT fDiff = fRadius - g_pUnk80195B1C->m_pUnk10->m_fUnk00;
-        if (fDiff > 0.0f)
-            fMin = fDiff;
-    }
+    TFLOAT fMin;
+    if (bWasZero)
+        fMin = 0.0f;
+    else
+        fMin = TMath::Max(fRadius - g_pUnk80195B1C->m_pUnk10->m_fUnk00, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
@@ -191,24 +183,27 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
             continue;
 
         TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, vOwner);
+        TFLOAT fHeight = pPlayer->GetTranslation().y - vOwner.y;
         if (fRadius < fDist || fMin > fDist)
             continue;
-        if (TMath::Abs(pPlayer->GetTranslation().y - vOwner.y) > 0.10000000149011612f)
+        if (TMath::Abs(fHeight) >= 0.10000000149011612f)
             continue;
 
+        // A raised shield of the right type turns the wave back at the point
+        // in front of it; otherwise the wave hits the player.
         AShield *pShield = pPlayer->Unk7F0A5660();
-        TObject *pSender = static_cast<TObject *>(m_pOwner154);
         if (pShield->Unk7F1ED4DC()) {
             if (pShield->Unk7F1ED4D4() == m_iUnk160) {
-                TVector4 vDir(vOwner.x - pShield->GetTranslation().x,
-                              vOwner.y - pShield->m_vTranslation.y,
-                              vOwner.z - pShield->m_vTranslation.z, 0.0f);
+                TVector4 vShield = pShield->m_vTranslation;
+                TVector4 vDir = vOwner;
+                vDir.Substract(vShield);
+                vDir.w = 0.0f;
                 vDir.Normalise();
-                TVector4 vTarget = pShield->m_vTranslation + vDir * lbl_80198388;
-                pShield->Unk7F084650(pSender, 0x49, &vTarget);
+                TVector4 vTarget = vShield + vDir * lbl_80198388;
+                pShield->Unk7F084650(static_cast<TObject *>(m_pOwner154), 0x49, &vTarget);
             }
-        } else if (pShield->Unk7F1ED4D4() == m_iUnk160) {
-            pShield->Unk7F084650(pSender, 0x49, &vOwner);
+        } else if ((TINT)pPlayer->Unk7F0803B8() == m_iUnk160) {
+            pPlayer->Unk7F084650(static_cast<TObject *>(m_pOwner154), 0x49, &vOwner);
         }
     }
 }

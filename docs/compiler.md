@@ -137,8 +137,12 @@ To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
   flag (183 to 94 differing). Has the flag; no matching function changed.
 - A later scan (every `NonMatching` unit, with and without the flag) also
   found functions that get much closer with it but don't match yet, so their
-  units keep the plain flags until one does: `AWalkerShockwave`
-  `Unk7F082B5C` (455 to 375), `AWeaponFoamGloves` `Unk7F18BA0C` (316 to 258).
+  units keep the plain flags until one does: `AWeaponFoamGloves`
+  `Unk7F18BA0C` (316 to 258). `AWalkerShockwave` `Unk7F082B5C` was on this
+  list (455 to 375 with the flag) but matched with the plain flags once its
+  compares were written as `!(a < b)` / `!(a >= b)` and `>=` (the forms in
+  docs/prodg/floats_math.md): a function that only gets closer with the
+  flag can be a function whose float compares are written the wrong way.
 
 ## Useful references
 
