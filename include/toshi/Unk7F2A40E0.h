@@ -34,6 +34,17 @@ public:
     // Removed by the linker (TSTRIPPED): only its 0.0f is left.
     void ResetShadeCoeff();
 
+    // OpenBarnyard's TSceneObject::EnableDistanceCulling.
+    void EnableDistanceCulling() { m_eFlags |= FLAGS_DISTANCE_CULLING; }
+    // The distances the object fades out between (OpenBarnyard's
+    // m_vFadeDistances), with the reciprocal of the fade range.
+    void SetFadeDistances(TFLOAT a_fStart, TFLOAT a_fEnd)
+    {
+        m_fFadeStart = a_fStart;
+        m_fFadeEnd = a_fEnd;
+        m_fFadeRangeInv = 1.0f / (a_fEnd - a_fStart);
+    }
+
     TBOOL IsSkeletonUpdateEnabled() const
     {
         TBOOL bEnabled = TFALSE;

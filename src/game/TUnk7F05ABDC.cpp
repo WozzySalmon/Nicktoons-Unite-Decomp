@@ -77,6 +77,12 @@ extern const TFLOAT lbl_8004F358 __asm__("lbl_8004F358");
 extern const TFLOAT lbl_8004F35C __asm__("lbl_8004F35C");
 
 TUnk7F2A40E0 *Unk7F2A498C(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
+// The name is passed as a TString8 (the original keeps the temporary's
+// address in a register for its destructor).
+inline TUnk7F2A40E0 *Unk7F2A498C(TManagedModel *a_pModel, const TString8 &a_rName)
+{
+    return Unk7F2A498C(a_pModel, a_rName.m_pBuffer);
+}
 
 void Unk7F05B9B0(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject) __asm__("fn_7F05B9B0");
 
@@ -184,17 +190,12 @@ TManagedModel *TUnk7F05ABDC::Unk7F05B034(const TString8 &a_rPath)
 TRef<AModelInstance> TUnk7F05ABDC::Unk7F05B10C()
 {
     TManagedModel *pModel = m_pModel;
-    TUnk7F2A40E0 *pScene = Unk7F2A498C(pModel, Unk7F05B4E8(m_oName).m_pBuffer);
+    TUnk7F2A40E0 *pScene = Unk7F2A498C(pModel, Unk7F05B4E8(m_oName));
     TRef<AModelInstance> oRef(new AModelInstance(this, (TUnk7F2A7624 *)pScene, 0));
     m_oRefs.PushBack(oRef);
     TFLOAT fFar = TUnk7F055728::ms_pSingleton->m_fUnk14;
-    TFLOAT fNear = fFar * 0.7f;
-    TFLOAT fEnd = fFar * 0.8f;
-    TUINT8 *pScn = (TUINT8 *)pScene;
-    *(TFLOAT *)(pScn + 0x7C) = fNear;
-    *(TFLOAT *)(pScn + 0x80) = fEnd;
-    *(TUINT32 *)(pScn + 0x70) |= 2;
-    *(TFLOAT *)(pScn + 0x84) = 1.0f / (fEnd - fNear);
+    pScene->SetFadeDistances(fFar * 0.7f, fFar * 0.8f);
+    pScene->EnableDistanceCulling();
     return oRef;
 }
 
