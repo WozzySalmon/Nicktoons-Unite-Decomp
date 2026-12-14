@@ -118,14 +118,16 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
 {
     if (m_iUnk160 == 0) {
         if (m_ucUnkB8 & 0x10) {
-            if (m_oUnkD0.m_pUnk2C->Unk7F05C5C4() == 1) {
+            if (m_oUnkD0.GetModel()->Unk7F05C5C4() == 1) {
                 m_oUnk164.Unk7F1F6ED4(a_fDelta);
-                m_oUnkD0.m_pUnk2C->Unk7F05CFAC(m_oUnk164.m_fUnk0, 0, m_oUnk164.m_fUnk4, 0);
+                m_oUnkD0.GetModel()->Unk7F05CFAC(m_oUnk164.m_fUnk0, 0, m_oUnk164.GetUnk4(), 0);
             }
             for (TINT i = 0; i < 3; i++) {
-                if (m_aRef178[i].Get() && m_aRef178[i].Get()->Unk7F05C5C4() == 1) {
-                    m_aUnk184[i].Unk7F1F6ED4(a_fDelta);
-                    m_aRef178[i].Get()->Unk7F05CFAC(m_aUnk184[i].m_fUnk0, 0, m_aUnk184[i].m_fUnk4, 0);
+                if (m_aRef178[i]) {
+                    if (m_aRef178[i]->Unk7F05C5C4() == 1) {
+                        m_aUnk184[i].Unk7F1F6ED4(a_fDelta);
+                        m_aRef178[i]->Unk7F05CFAC(m_aUnk184[i].m_fUnk0, 0, m_aUnk184[i].GetUnk4(), 0);
+                    }
                 }
             }
         }
@@ -138,20 +140,20 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
         case 0: {
             m_fUnk114 -= a_fDelta * m_fUnk158;
             if (!(m_fUnk114 <= m_fUnk118)) {
+                AWorldPropStatic::Unk7F084118(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
+            } else {
                 m_fUnk114 = m_fUnk118;
                 m_iUnk124 = 2;
-            } else {
-                AWorldPropStatic::Unk7F084118(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
             }
             break;
         }
         case 1: {
             m_fUnk114 += a_fDelta * m_fUnk158;
-            if (m_fUnk114 < m_fUnk118) {
-                AWorldPropStatic::Unk7F084118(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
-            } else {
+            if (!(m_fUnk114 < m_fUnk118)) {
                 m_fUnk114 = m_fUnk118;
                 m_iUnk124 = 2;
+            } else {
+                AWorldPropStatic::Unk7F084118(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
             }
             break;
         }
