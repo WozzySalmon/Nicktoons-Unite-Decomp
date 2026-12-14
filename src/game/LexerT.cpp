@@ -270,11 +270,11 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
     }
 
     if (LEXER_ISDIGIT(iChar) || iChar == '-' || (iChar == '.' && LEXER_ISDIGIT(peek(1)))) {
-        TBOOL bHasDigits = iChar != '-' && iChar != '.';
         TINT iLength = 0;
         TBOOL bFloat = TFALSE;
         TBOOL bHex = TFALSE;
         TBOOL bUnsigned = TFALSE;
+        TBOOL bHasDigits = iChar != '-' && iChar != '.';
 
         if (iChar == '.') {
             s_acTFileLexerUTF8WordBuffer[0] = '0';
