@@ -690,3 +690,4 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:777` — a float conversion inside an inline with a float parameter is scheduled after the other arguments (SetFadeAlpha, TRenderPacket setters)
 - `regs_loads_stores.md:788` — a reread after a join plus a range test as two `cmpwi`: a macro called with `iChar = peek()`
 - `inlines_calls_args.md:787` — `add rD,rIndex,rBase` for an element address: pass the element by reference to an inline (Compare(*(p+i), v))
+- `rodata_linker.md:354` — exit 99 from an undefined virtual (original slot `__pure_virtual`: declare it `= 0`); list the object's undefined names first

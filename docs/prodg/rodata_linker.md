@@ -351,6 +351,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `block_relocations` in `config.yml` and merge the label back into the real
   object in `symbols.txt`. `tools/check_link.py` now reads every object in the
   link (original-bytes ones too) and names such a label.
+- **And from an undefined virtual:** a class that declares a virtual it
+  never defines (the original's slot holds `__pure_virtual`) makes its
+  vtable reference a symbol no object defines. Before linking, list the
+  compiled object's undefined names that `symbols.txt` lacks
+  (`powerpc-eabi-nm OBJ | awk '$1=="U"'`); declare such a virtual `= 0`
+  (`tools/vtcheck.py UNIT` shows the slot). A linked unit's own globals
+  (an `.sbss` float) also need the unit's data range, or two objects
+  define the label (TUnk7F1CF054).
 
 ## Findings from the shield, weapon and GUI units
 
