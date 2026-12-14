@@ -638,3 +638,13 @@ look at what is missing, extra, or in another order:
   `L"Maximum weapon name width"` and `L"???"` before `Create`'s data,
   though only `Unk7F1D3274` (later) still uses `L"???"`; a `TSTRIPPED`
   placeholder returning both, defined before `Create`, matched the pool.
+
+- **A float word ahead of the function's other literals, with its `lis` held
+  in a saved register from early on:** a function-local
+  `static const TFLOAT s_f = 1000000.0f;`. Its `.rodata` word is written
+  where the declaration is, so the word comes before the literals the
+  function uses later. The address stays live from that point, so the
+  `lis` is kept in a saved register (r27) and the `lfs` comes at the first
+  use. Declare it where the original's `lis` first appears. A literal, a
+  float local (which goes to f31) and a file-scope static all differ
+  (`AFXShaderHAL::Render`).
