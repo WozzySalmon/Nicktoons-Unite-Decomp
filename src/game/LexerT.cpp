@@ -333,52 +333,60 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
                 }
             }
         } else {
+            // One loop: a suffix ends it with a break, so loop.c moves the
+            // f/u blocks and the exponent error (jumps out of the loop) next
+            // to their targets, as in the original.
             while (TTRUE) {
                 while (LEXER_ISDIGIT(iChar = peek())) {
                     s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
                     bHasDigits = TTRUE;
                     advance();
                 }
-                if (iChar != '.')
+                if (iChar == '.') {
+                    if (!bFloat) {
+                        s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                        bFloat = TTRUE;
+                        advance();
+                    } else {
+                        ThrowError("Floating point number has multiple decimal places");
+                        return Token(TFileLexer::TOKEN_EOF, 0);
+                    }
+                } else if (iChar == 'f' && bHasDigits) {
+                    bFloat = TTRUE;
+                    advance();
                     break;
-                if (bFloat) {
-                    ThrowError("Floating point number has multiple decimal places");
-                    return Token(TFileLexer::TOKEN_EOF, 0);
-                }
-                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
-                bFloat = TTRUE;
-                advance();
-            }
-
-            if (iChar == 'f' && bHasDigits) {
-                bFloat = TTRUE;
-                advance();
-            } else if (iChar == 'u' && bHasDigits) {
-                bUnsigned = TTRUE;
-                advance();
-            } else if ((iChar == 'e' || iChar == 'E') && bHasDigits) {
-                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
-                advance();
-                iChar = peek();
-                if (iChar != '+' && iChar != '-') {
-                    ThrowError("Exponential number not of form e+ or e-");
-                    return Token(TFileLexer::TOKEN_EOF, 0);
-                }
-                do {
+                } else if (iChar == 'u' && bHasDigits) {
+                    bUnsigned = TTRUE;
+                    advance();
+                    break;
+                } else if ((iChar == 'e' || iChar == 'E') && bHasDigits) {
                     s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
                     advance();
-                } while (LEXER_ISDIGIT(iChar = peek()));
-                if (iChar == 'f')
-                    advance();
-                bFloat = TTRUE;
-            } else if (iChar == '#') {
-                s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
-                advance();
-                while (LEXER_ISALPHA(iChar = peek())) {
+                    iChar = peek();
+                    if (iChar != '+' && iChar != '-') {
+                        ThrowError("Exponential number not of form e+ or e-");
+                        return Token(TFileLexer::TOKEN_EOF, 0);
+                    }
+                    do {
+                        s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                        advance();
+                    } while (LEXER_ISDIGIT(iChar = peek()));
+                    if (iChar == 'f')
+                        advance();
+                    bFloat = TTRUE;
+                    break;
+                } else if (iChar == '#') {
                     s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
                     advance();
+                    while (LEXER_ISALPHA(iChar = peek())) {
+                        s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
+                        advance();
+                    }
+                    bFloat = TTRUE;
+                    break;
+                } else {
+                    break;
                 }
-                bFloat = TTRUE;
             }
         }
 
