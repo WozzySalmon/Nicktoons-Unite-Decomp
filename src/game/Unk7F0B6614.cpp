@@ -908,8 +908,9 @@ TINT AGndMotorComponent::Unk14(TFLOAT a_fDistance, void *a_pResult)
     fDistance = a_fDistance;
     TINT iUnk;
     ANTCharEntity *pOwner = GetOwner();
+    TUnk7F068444 *pUnk20 = pOwner->m_pUnk20;
     TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
-        vStart, vBox, TVector4::VEC_POSY, &fDistance, &vNormal, 0.0f, &iUnk, pOwner->m_pUnk20, &oFilter, 0,
+        vStart, vBox, TVector4::VEC_POSY, &fDistance, &vNormal, 0.0f, &iUnk, pUnk20, &oFilter, 0,
         pOwner->GetUnk24(), 0x27);
     if (pHit != TNULL) {
         if (pResult != TNULL) {
