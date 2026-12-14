@@ -27,19 +27,9 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     : m_pEffect20(TNULL), m_iUnk24(0)
 {
     m_pUnk18 = Unk7F18AF44(&g_oAWeaponFreezeRayName.m_oString);
-    {
-        TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
-        ((AModelInstance *)oRef.Get())->Unk7F05D0AC();
-    }
-    {
-        TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
-        TString8 oName("nozzle", 0);
-        m_iUnk1C = ((AModelInstance *)oRef.Get())->Unk7F05C1C0(oName);
-    }
-    {
-        TString8 oName("fx_snowflake", 0);
-        m_oUnk10 = lbl_801958A0->Unk7F05F25C(oName);
-    }
+    m_pUnk18->GetModelRef()->Unk7F05D0AC();
+    m_iUnk1C = m_pUnk18->GetModelRef()->Unk7F05C1C0(TString8("nozzle", 0));
+    m_oUnk10 = lbl_801958A0->Unk7F05F25C(TString8("fx_snowflake", 0));
     m_oUnk10->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_oUnk10->Unk7F05C010(0);
     m_oUnk10->Unk7F05C808();
@@ -49,22 +39,15 @@ AWeaponFreezeRay::AWeaponFreezeRay()
         TFLOAT fValue = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk88;
         pModel->m_vUnk20.Set(fValue, fValue, fValue, 1.0f);
     }
-    {
-        TString8 oName("fx_glowwhite", 0);
-        m_oUnk14 = lbl_801958A0->Unk7F05F25C(oName);
-    }
+    m_oUnk14 = lbl_801958A0->Unk7F05F25C(TString8("fx_glowwhite", 0));
     m_oUnk14->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_oUnk14->Unk7F05C010(0);
     m_oUnk14->Unk7F05C808();
     m_oUnk14->m_uiUnk14 = (TUINT8)(m_oUnk14->m_uiUnk14 | 0x10);
     m_oUnk14->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     {
-        AModelInstance *pModel = m_oUnk14;
         TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
-        pModel->m_vUnk20.x = pInner->m_fUnk8C;
-        pModel->m_vUnk20.y = pInner->m_fUnk90;
-        pModel->m_vUnk20.z = pInner->m_fUnk8C;
-        pModel->m_vUnk20.w = 1.0f;
+        m_oUnk14->m_vUnk20 = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f);
     }
 }
 
