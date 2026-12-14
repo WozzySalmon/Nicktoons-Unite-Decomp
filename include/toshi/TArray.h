@@ -169,7 +169,7 @@ public:
     // (TGUIWindow's focus map). The first test reads the iterator, not the
     // loop's counter: TGUIScreen's focus-grab loops copy the index into the
     // counter only after it.
-    void Erase(Iterator a_rIterator)
+    void Erase(const Iterator &a_rIterator)
     {
         if (a_rIterator.Index() < m_iNumElements - 1) {
             for (TINT i = a_rIterator.Index(); i < m_iNumElements - 1; i++)
