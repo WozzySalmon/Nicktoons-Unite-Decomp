@@ -210,11 +210,11 @@ public:
     // is set.
     TINT16 GetLevel()
     {
-        TUINT16 uiLevel = m_aUnk00[2];
-        if (uiLevel & 0x8000)
-            uiLevel = 0;
-        m_aUnk00[2] = uiLevel;
-        return uiLevel;
+        TINT iLevel = m_aUnk00[2];
+        if (iLevel & 0x8000)
+            iLevel = 0;
+        m_aUnk00[2] = iLevel;
+        return iLevel;
     }
 
     TUINT16 m_aUnk00[4];
