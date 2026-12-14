@@ -972,7 +972,7 @@ config.libs = [
             Object(NonMatching, "game/AProjectileDoomsdayLaser.cpp"),
             Object(NonMatching, "game/AAIPathFinder.cpp"),
             Object(Matching, "game/AShieldJimmy.cpp"),
-            Object(NonMatching, "game/ASkinShaderHAL.cpp"),
+            Object(Matching, "game/ASkinShaderHAL.cpp"),
             Object(NonMatching, "game/AJackFenton.cpp"),
             Object(NonMatching, "game/AGoddardSlotSelect.cpp"),
             Object(Matching, "game/TGUIHorizontalTripletComponent.cpp"),

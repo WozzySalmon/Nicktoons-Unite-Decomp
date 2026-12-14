@@ -2360,3 +2360,4 @@ Render__12ASkinMeshHAL	game/ASkinShaderHAL	7F049AF4	claude	2026-12-14	matched	TR
 PreRender__16ASkinMaterialHAL	game/ASkinShaderHAL	7F049244	claude	2026-12-14	nochange	3 differ (mr r3 order before first Unk7F2B459C); stmtswap, ppTextures[1]/m_pTextures[1], bLight0 first: no change
 Render__12AFXShaderHALPv	game/Unk7F04F9F8	7F050A58	claude	2026-12-14	closer	TUnk30 m_af[3][4] index [j][k]: fuzzy 92.4 -> 93.6
 Render__12AFXShaderHALPv	game/Unk7F04F9F8	7F050A58	claude	2026-12-14	matched	function-local static const 1e6 after the first if; const TVector3 & colour reads; const TMatrix44 & model-view
+PreRender__16ASkinMaterialHAL	game/ASkinShaderHAL	7F049244	claude	2026-12-14	matched	TTexture::Unk7F2B4AC8/459C return void (the TBOOL return changed the mr r3 scheduling)

@@ -29,11 +29,11 @@ public:
 
     virtual ASkinMaterial *CreateMaterial(const TCHAR *a_szName);
     virtual ASkinMesh *CreateMesh(const TCHAR *a_szName);
-    virtual TINT AddLight(const TVector3 &a_rPosition, TFLOAT a_fIntensity);
-    virtual void SetLight(TINT a_iIndex, const TVector3 &a_rPosition, TFLOAT a_fIntensity);
-    virtual void RemoveLight(TINT a_iIndex);
-    virtual void Unk24();
-    virtual TFLOAT Unk25();
+    virtual TINT AddLight(const TVector3 &a_rPosition, TFLOAT a_fIntensity) { return -1; }
+    virtual void SetLight(TINT a_iIndex, const TVector3 &a_rPosition, TFLOAT a_fIntensity) {}
+    virtual void RemoveLight(TINT a_iIndex) {}
+    virtual void Unk24() {}
+    virtual TFLOAT Unk25() { return 0.0f; }
 
     TINT m_iUnk30;           // 0x30
     // Five separate members, not an array: the original's constructor,

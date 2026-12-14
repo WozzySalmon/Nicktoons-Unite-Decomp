@@ -540,13 +540,3 @@ void ASkinMeshHAL::OnDestroy()
 {
     ASkinMesh::OnDestroy();
 }
-
-inline TINT ASkinShaderHAL::AddLight(const TVector3 &, TFLOAT) { return -1; }
-
-inline void ASkinShaderHAL::SetLight(TINT, const TVector3 &, TFLOAT) {}
-
-inline void ASkinShaderHAL::RemoveLight(TINT) {}
-
-inline void ASkinShaderHAL::Unk24() {}
-
-inline TFLOAT ASkinShaderHAL::Unk25() { return 0.0f; }

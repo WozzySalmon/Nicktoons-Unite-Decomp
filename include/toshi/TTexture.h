@@ -20,8 +20,8 @@ public:
 // PreRender uploads it and reads two of its fields to pick a blend mode.
 class TTexture {
 public:
-    TBOOL Unk7F2B4AC8(TINT a_iUnk0, TINT a_iUnk1) __asm__("Unk7F2B4AC8__12TUnk7F2B45F4ii");
-    TBOOL Unk7F2B459C(TINT a_iUnk0, TINT a_iUnk1) __asm__("Unk7F2B459C__12TUnk7F2B45F4UiUi");
+    void Unk7F2B4AC8(TINT a_iUnk0, TINT a_iUnk1) __asm__("Unk7F2B4AC8__12TUnk7F2B45F4ii");
+    void Unk7F2B459C(TUINT a_ui0, TUINT a_ui1) __asm__("Unk7F2B459C__12TUnk7F2B45F4UiUi");
 
     // Inline getters: the effects material's PreRender only matches when
     // its format tests read the fields through calls (GCC 2.95 folds
