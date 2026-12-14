@@ -177,14 +177,14 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
         }
         break;
     case 2:
-        if (m_fUnk70 <= 0.0f) {
+        if (!(m_fUnk70 > 0.0f)) {
             m_iUnk6C = 3;
             m_fUnk70 = m_fUnk84;
         }
         Unk7F1DD960();
         break;
     default:
-        if (m_fUnk70 <= 0.0f) {
+        if (!(m_fUnk70 > 0.0f)) {
             m_iUnk6C = 0;
             for (TINT i = 0; i < 3; i++) {
                 m_aoModels[i][0]->Unk7F05C010(0);

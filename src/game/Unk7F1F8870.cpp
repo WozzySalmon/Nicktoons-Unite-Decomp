@@ -229,7 +229,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
             pEffect1->Unk7F1E9388(fAlpha);
         }
         if (m_aoModels[0]) {
-            if (fSize > 0.0f)
+            if (!(fSize <= 0.0f))
                 m_aoModels[0]->m_vUnk20 = TVector4(1.0f, fSize, 1.0f, 1.0f);
             else
                 fAlpha = 0.0f;

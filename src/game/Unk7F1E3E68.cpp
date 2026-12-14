@@ -102,7 +102,7 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
         TVector4 vStart = a_rPosition + TVector4::VEC_NEGY;
         TFLOAT fDistance = 5.0f;
         if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, a_pFilter, &vStart, &vHit, &vNormal) == 1) {
-            if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
+            if (!(TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
 

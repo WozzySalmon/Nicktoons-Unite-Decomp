@@ -118,7 +118,7 @@ TFLOAT T2GUIFont::GetTextHeightWrapped(const TWCHAR *a_wszText, TFLOAT a_fMaxWid
                 a_wszText++;
                 if (*a_wszText == 0)
                     break;
-                if (!(fWidth < a_fMaxWidth))
+                if (fWidth >= a_fMaxWidth)
                     break;
             }
             if (*a_wszText != 0 && pBreak)

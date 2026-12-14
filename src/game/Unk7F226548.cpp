@@ -134,7 +134,7 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
 
     m_fUnkE8 = m_fUnkE8 + a_fDelta;
     TFLOAT fStep = a_fDelta * m_fUnk60;
-    if (m_fUnkE8 > m_fUnkC8) {
+    if (!(m_fUnkE8 <= m_fUnkC8)) {
         m_usCount = m_usUnkCC;
     } else {
         TUINT16 usMax = m_usUnkCC;
@@ -202,7 +202,7 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
 
     TFLOAT fFade = 1.0f;
     TFLOAT fFadeTime = 1.0f / m_fUnk60 * 0.1f;
-    if (m_fUnkE8 < fFadeTime)
+    if (!(m_fUnkE8 >= fFadeTime))
         fFade = m_fUnkE8 / fFadeTime;
     TBOOL bRespawn = IsFlagSet(0x20);
     TBOOL bFadeColour = IsFlagSet(8);
@@ -270,7 +270,7 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
         if (bRespawnFlag == TTRUE)
             bFinished = TFALSE;
         if (IsFlagSet(0x10) == TTRUE && !bRespawnFlag) {
-            if (m_fUnkE8 > m_fUnkC0) {
+            if (!(m_fUnkE8 <= m_fUnkC0)) {
                 m_fUnkE8 = 0.0f;
                 for (TUINT i = 0; i < m_usCount; i++) {
                     TVector4 &rPosition = m_oPositions.At(i);

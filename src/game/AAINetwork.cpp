@@ -317,7 +317,7 @@ TBOOL AAINetwork::Unk7F1AE83C(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegme
                 }
 
                 TFLOAT fCost = pCurNode->fCost;
-                if (!(fCost <= s_fMaxReachCost))
+                if (fCost > s_fMaxReachCost)
                     continue;
 
                 AStarNode *pOpenNode = TNULL;
@@ -471,7 +471,7 @@ TBOOL AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2DynamicVector<
                 AAINode *pOtherNode = (pCurNode->node == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
 
                 TFLOAT fCost = pCurNode->fCost + MoveCost(pCurNode->node, pOtherNode, a_pEntity, a_iStaleFlags);
-                if (!(fCost <= fMaxCost))
+                if (fCost > fMaxCost)
                     continue;
 
                 AStarNode *pOpenNode = TNULL;
