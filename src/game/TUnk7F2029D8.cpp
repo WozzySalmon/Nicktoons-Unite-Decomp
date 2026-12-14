@@ -185,7 +185,7 @@ void TUnk7F2029D8::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
     case 2: {
         TFLOAT fScroll = a_fDeltaTime * lbl_80195DDC + m_fUnk5C;
         m_fUnk5C = fScroll;
-        if (fScroll >= 1.0f)
+        if (!(fScroll < 1.0f))
             m_fUnk5C = 0.0f;
         TFLOAT *pPos = m_apPicture[a_iIndex]->m_pFloats54;
         pPos[0] = 0.0f;

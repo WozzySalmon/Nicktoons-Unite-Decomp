@@ -1064,7 +1064,7 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
                 if (!(fX <= fY))
                     iAxis = fZ > fX ? 2 : 0;
                 else
-                    iAxis = fZ > fY ? 2 : 1;
+                    iAxis = !(fZ <= fY) ? 2 : 1;
                 vNormal = *s_apUnk800B7FEC[iAxis] * -TMath::Sign(afAxis[iAxis]);
             } else {
                 vNormal = rHit.m_vNormal;
