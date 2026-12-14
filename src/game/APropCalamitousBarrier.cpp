@@ -46,25 +46,11 @@ void APropCalamitousBarrier::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
-    {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05C808();
-    }
-    {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05C010(1);
-    }
-    {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05CD80(1);
-    }
-    {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        if (oModel->Unk7F05C5C4() == 1) {
-            TRef<AModelInstance> oSecond = m_pAnimD0->GetModelRef();
-            oSecond->Unk7F05CEC8(0, 0);
-        }
-    }
+    m_pAnimD0->GetModelRef()->Unk7F05C808();
+    m_pAnimD0->GetModelRef()->Unk7F05C010(1);
+    m_pAnimD0->GetModelRef()->Unk7F05CD80(1);
+    if (m_pAnimD0->GetModelRef()->Unk7F05C5C4() == 1)
+        m_pAnimD0->GetModelRef()->Unk7F05CEC8(0, 0);
 
     m_fUnk178 = 1.0f;
     a_pProperties->Unk7F069C10(m_fUnk178, "FadeCycleTime");
@@ -81,25 +67,25 @@ void APropCalamitousBarrier::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TPString8 oName;
     TString8 oFormat((T2Allocator *)TNULL);
-    for (TINT i = 2; i <= 4; i++) {
-        oFormat.Format("Model%d", i);
+    for (TINT i = 0; i < 3; i++) {
+        oFormat.Format("Model%d", i + 2);
         if (a_pProperties->Unk7F069F8C(oName, oFormat) && oName.GetString8().Length() > 0 &&
-            m_aModels19C[i - 2] == TNULL) {
-            m_aModels19C[i - 2] = lbl_801958A0->Unk7F05F25C(oName.GetString8());
-            m_aModels19C[i - 2]->Unk7F05BBDC(TMatrix44::IDENTITY);
-            m_aModels19C[i - 2]->Unk7F05C808();
-            m_aModels19C[i - 2]->Unk7F05C010(1);
-            m_aModels19C[i - 2]->Unk7F05CD80(1);
-            if (m_aModels19C[i - 2]->Unk7F05C5C4() == 1)
-                m_aModels19C[i - 2]->Unk7F05CEC8(0, 0);
+            m_aModels19C[i] == TNULL) {
+            m_aModels19C[i] = lbl_801958A0->Unk7F05F25C(oName.GetString8());
+            m_aModels19C[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+            m_aModels19C[i]->Unk7F05C808();
+            m_aModels19C[i]->Unk7F05C010(1);
+            m_aModels19C[i]->Unk7F05CD80(1);
+            if (m_aModels19C[i]->Unk7F05C5C4() == 1)
+                m_aModels19C[i]->Unk7F05CEC8(0, 0);
         }
         fU = 0.0f;
         fV = 0.0f;
-        oFormat.Format("UVScroll%d_U", i);
+        oFormat.Format("UVScroll%d_U", i + 2);
         a_pProperties->Unk7F069C10(fU, oFormat);
-        oFormat.Format("UVScroll%d_V", i);
+        oFormat.Format("UVScroll%d_V", i + 2);
         a_pProperties->Unk7F069C10(fV, oFormat);
-        m_aUnk1A8[i - 2].Set(fU, fV);
+        m_aUnk1A8[i].Set(fU, fV);
     }
 }
 
