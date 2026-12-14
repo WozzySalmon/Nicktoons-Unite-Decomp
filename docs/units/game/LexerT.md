@@ -41,14 +41,14 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `fn_` names. `TUnk7F2B3F60::Update` keeps its label on slot 4 of that
   object's vtable (`fn_7F2B3FCC`), which `BeginSKU` calls.
 
-<!-- archive: L9973-L9979 -->
-- `get_next_token`, `Define` and `IfDef` are written in full from
-  OpenBarnyard's `TFileLexerUTF8.cpp` (comment handling, preprocessor
-  directives, the sorted `TArray<TPString8>` insert and the number scanning).
-  They still differ: 1085 vs 1489, 255 vs 293 and 45 vs 77 instructions. The
-  gaps are in the inlined character-class tests and in the compiler's
-  register allocation, not missing source blocks. The first differing lines
-  are the prologues / branch order.
+- `get_next_token` (98.7%, 1489 vs 1489) follows the original's layout,
+  not OpenBarnyard's: character tests as the `LEXER_IS*` macros, the number
+  block before the string block, each punctuation case advancing and
+  returning on its own (with a dead `'-'` case), the decimal suffixes inside
+  the digit loop. Left: the hoisted `&temp` (r1+8) and `&ret.m_uValue`
+  (r27+8) swap r24/r25; the identifier's first-character store is
+  `stbx r30, r9, r23` (the bLowerCase register, 0 on that path, as index) in
+  the original; some scheduling.
 
 <!-- archive: L9980-L9986 -->
 - This unit's `.rodata` is 0x800B1978-0x800B1CF0 (the lexer file's own
@@ -170,6 +170,4 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   zero in r21 (the TBitField index of `Set(FLAG_EOF)` and the
   `Push(TFALSE)` temporary) and saves r18 (frame 0x88 vs 0x80). `tools/loopdump.sh` calls our first
   two inner loops "phony" (GCSE loads sit between their LOOP_BEG and entry
-  jump); the 0xFEFF constant is still hoisted, by the outer loop. get_next_token
-  (24%) and Define (52%) likely use the same macro style for their
-  character tests (IsAlpha/IsDigit are inline functions here).
+  jump); the 0xFEFF constant is still hoisted, by the outer loop.
