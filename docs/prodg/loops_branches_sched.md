@@ -818,3 +818,11 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   lies between). The original's `if (!a || !b) return 1; Call(); ...` leaves
   a label before the call, so `this` is copied back (`mr r3, r29`)
   (AFloatHudElement::Unk7F01BC98, 93 -> 94 insns, matched).
+
+- **`return` instead of `break` in a case that ends like an earlier early
+  return.** When a `switch` case (or an `else` inside one) ends with the same
+  calls as an `if (...) { ...; return TTRUE; }` before the switch, write
+  `return TTRUE;` there too: with `break` the case's copy of the calls is
+  kept (it jumps to the switch's end, not to the shared return), with
+  `return` cross-jumping merges the copies the way the original does
+  (AGoddardSaveState::OnUpdate, matched after a long time 2 instructions off).

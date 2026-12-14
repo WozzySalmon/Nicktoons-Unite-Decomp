@@ -97,7 +97,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
             if (m_iUnk64)
                 ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
             Unk7F0111E8();
-            break;
+            return TTRUE;
         }
         break;
     case 2: {
@@ -119,6 +119,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
             if (m_iUnk64)
                 ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
             Unk7F0111E8();
+            return TTRUE;
         }
         break;
     }
