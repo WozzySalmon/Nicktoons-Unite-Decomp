@@ -23,6 +23,15 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   product first (`fmuls`) and folds the first into an `fmadds`. So the
   original's first `fmuls` names the second term: `fmuls x, m21, y` then
   `fmadds m11, x, ...` is written `m11 * x + m21 * y` (the natural order).
+- **Operand order of `*` and `+` shows in the code** (the `fmuls`/`fadds`
+  register order, which load comes first, and for a `TVector4` sum which
+  operand's `w` is copied: `operator+` keeps the left one's). Swapping the
+  operands of every simple `a * b` and `a + b` with `tools/sweep.py` (a
+  regex with `\2 * \1` / `\2 + \1` as the replacement) improved nine
+  functions, among them `fStep * m_vUnk1E0.x` in APropCurvePlatform and
+  `vDirection * fLength + a_rStart` in TUnk7F1DC898Beam. Keep the swaps
+  consistent inside one function, and check that a swapped vector sum still
+  gives the `w` the code needs.
 
 <!-- archive: L534-L536 -->
 - **Float constants across calls:** A float literal used on both sides of a call

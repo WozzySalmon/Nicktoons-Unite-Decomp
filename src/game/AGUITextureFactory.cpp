@@ -98,6 +98,11 @@ void AGUITextureFactory::Texture::SetFlag(TextureFlag a_eFlag, TBOOL a_bValue)
 
 static TINT Unk7F0379D8(AGUITextureFactory *, const TUINT8 *, TINT, TINT &, TINT &);
 
+// The original gives each of Unk7F0379D8's four calls its own stack slot
+// for fValue (0x14..0x20); here they share one, as in Unk7F21C73C's
+// fn_7F21EAB0. Tried: a union, a float array, a pointer or reference to it,
+// a float parameter (by value and by const reference), a template, four
+// function-scope locals: all share the slot.
 static inline TINT GetPowerOfTwo(TINT a_iValue)
 {
     TFLOAT fValue = (TFLOAT)((a_iValue << 1) - 1);

@@ -2610,3 +2610,4 @@ Unk15__12TUnk7F229F98	game/TUnk7F229F98	7F22B7A0	claude	2026-12-14	closer	sweep:
 fn_7F0A81DC	game/Unk7F0A8010	7F0A81DC	claude	2026-12-14	closer	sweep: vForward + m_pPlayer->m_vTranslation (191 -> 187)
 Unk7F1DD090__16TUnk7F1DC898BeamRC8TVector4f	game/Unk7F1DC898	7F1DD090	claude	2026-12-14	closer	sweep: vDirection * fLength + a_rStart (count gap 2 -> 0, 265 -> 256)
 fn_7F291F40	toshi/TMath	7F291F40	claude	2026-12-14	closer	sweep: vecOffset + vecVertex, vecDirection + vecTouch (563 -> 552)
+Unk7F0379D8__FP18AGUITextureFactoryPCUciRiT3	game/AGUITextureFactory	7F0379D8	claude	2026-12-14	nochange	fValue of the four GetPowerOfTwo inlines: original has four slots 0x14..0x20, every form tried shares one (union, array, pointer/reference, float parameter by value or const ref, template, function-scope locals, -fno-strict-aliasing); see the comment at GetPowerOfTwo
