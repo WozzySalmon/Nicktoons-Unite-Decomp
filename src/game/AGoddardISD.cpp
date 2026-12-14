@@ -258,37 +258,37 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
     }
 }
 
+// The original converts this to its ANTCharEntity base twice (once for the
+// model, once for the later calls), in two registers.
 void AGoddardISD::Unk7F0E966C()
 {
+    ANTCharEntity *pChar = this;
     AModelInstance *pTargetModel = (AModelInstance *)m_oComponents.m_pBehaviour->Unk7F1B9338();
     TMatrix44 oBoneMatrix;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->Unk7F05C25C(m_iBone408, oBoneMatrix);
     }
-    TVector4 vStart;
-    vStart = oBoneMatrix.GetTranslation();
-    ANTCharEntity *pEntity = this;
-    TINT iState = pEntity->Unk7F084614();
+    TVector4 vStart = oBoneMatrix.GetTranslation();
+    ANTCharEntity *pSelf = this;
     TVector4 vTarget;
+    TVector4 vVelocity;
+    // Read and not used (the original copies the motor's vector too).
+    vVelocity = m_oComponents.m_pMotor->Unk24();
     if (pTargetModel == TNULL) {
-        TVector4 vDirection;
-        vDirection = Unk7F084050();
-        vDirection = vDirection * 3.0f;
-        vTarget = m_vTranslation + vDirection;
+        vTarget = GetTranslation() + pSelf->Unk7F084050() * 3.0f;
     } else {
-        vTarget = pTargetModel->m_vUnk60;
         TFLOAT fDistance = 5.0f;
+        vTarget = pTargetModel->m_vUnk60;
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vTarget, TVector4::VEC_POSY, fDistance,
-                    m_pUnk20, TNULL, 1, -0xB1, 0);
+                    pSelf->m_pUnk20, TNULL, 1, -0xB1, 0x27);
         if (pHit && pHit->m_iUnk3C == 0)
             vTarget.y += fDistance;
     }
-    TVector4 vDelta;
-    vDelta = vTarget - vStart;
-    m_vUnk420 = vDelta;
-    m_vUnk420.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[1] * -0.5f);
-    m_oUnk430.Unk7F1DCDE4(&vStart, &m_vUnk420);
+    m_vUnk420 = vTarget - vStart;
+    m_vUnk420.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] * -0.5f);
+    TVector4 vEnd = vStart + m_vUnk420;
+    m_oUnk430.Unk7F1DCDE4(&vStart, &vEnd);
 }
 
 void AGoddardISD::Unk7F0E9A24(const TVector4 &a_rFrom, const TVector4 &a_rDirection, TVector4 &a_rOut)
