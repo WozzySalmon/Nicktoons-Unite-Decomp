@@ -245,7 +245,7 @@ TINT AParticleEmitterQuad::Unk10(AParticle *a_pParticle, void *a_pUnused, TVecto
     a_rB.AsVector3().Set(-fHalf, -fHalf, 0.0f);
     a_rD.AsVector3().Set(fHalf, -fHalf, 0.0f);
 
-    TVector4 vRotation = a_pParticle->m_vUnk40;
+    TVector4 vRotation = a_pParticle->GetUnk40();
     if (a_pParticle->m_pUnk6C != TNULL) {
         if (vRotation.z != 0.0f) {
             a_rA.AsVector3().RotateZ(vRotation.z);

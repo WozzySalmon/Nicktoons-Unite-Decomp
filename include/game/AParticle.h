@@ -36,6 +36,15 @@ public:
     // Stripped and defined after the class, like SetPosition.
     void SetUnk10(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
+    // Copies the four floats at 0x6C out through TVector4's out-of-line copy
+    // (fn_7F298D20). An inline: the sprite emitter's Unk10 forms the local's
+    // address again at each later call, which a direct call doesn't give.
+    // Stripped and defined after the class, like SetPosition.
+    void GetUnk6C(TVector4 &a_rOut) const TSTRIPPED;
+    // The emitters' rotation angles. Read through this, the emitters' copies
+    // of it load and store in the original's order (AParticleEmitterQuad and
+    // AParticleEmitterSprite Unk10). Stripped and defined after the class.
+    const TVector4 &GetUnk40() const TSTRIPPED;
     TVector4 m_vUnk10;    // 0x10
     TVector4 m_vUnk20;    // 0x20
     TVector4 m_vUnk30;    // 0x30
@@ -71,5 +80,7 @@ inline void AParticle::SetPosition(TVector4 a_vPosition) { m_vUnk10 = a_vPositio
 inline void AParticle::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }
 inline void AParticle::SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
 inline void AParticle::SetMatrix(TMatrix44 &a_rMatrix) { m_pUnk6C = &a_rMatrix; }
+inline const TVector4 &AParticle::GetUnk40() const { return m_vUnk40; }
+inline void AParticle::GetUnk6C(TVector4 &a_rOut) const { a_rOut.Unk7F298D20(*(const TVector4 *)&m_fUnk6C); }
 
 #endif

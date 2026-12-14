@@ -13,6 +13,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector3.h"
+#include "toshi/Helpers.h"
 
 TClass *AParticleEmitterSprite::GetClass() const { return &ms_oClass; }
 
@@ -150,73 +151,48 @@ TINT AParticleEmitterSprite::Unk10(AParticle *a_pParticle, void *a_pUnused, TVec
                                    TVector4 &a_rCorner1, TVector4 &a_rCorner2, TVector4 &a_rCorner3,
                                    TFLOAT a_fUnk)
 {
-    TVector4 vPosition;
-    vPosition = a_pParticle->m_vUnk10;
+    TVector4 vPosition = a_pParticle->m_vUnk10;
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vPosition;
-        vPosition.x += rOrigin.x;
-        vPosition.y += rOrigin.y;
-        vPosition.z += rOrigin.z;
+        TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
+        vPosition += vOrigin;
     }
 
     if (a_pParticle->m_uiUnk68 & 4) {
-        TFLOAT fHalfSize = a_pParticle->m_fUnk5C * 0.5f;
-        TFLOAT fNegHalfSize = -fHalfSize;
-        a_rCorner0.x = -fHalfSize;
-        a_rCorner0.y = fHalfSize;
-        a_rCorner0.z = 0.0f;
-        a_rCorner2.x = fHalfSize;
-        a_rCorner2.y = fHalfSize;
-        a_rCorner2.z = 0.0f;
-        a_rCorner1.x = fNegHalfSize;
-        a_rCorner1.y = fNegHalfSize;
-        a_rCorner1.z = 0.0f;
-        a_rCorner3.x = fHalfSize;
-        a_rCorner3.y = fNegHalfSize;
-        a_rCorner3.z = 0.0f;
+        TFLOAT fHalf = a_pParticle->m_fUnk5C * 0.5f;
+        a_rCorner0.AsVector3().Set(-fHalf, fHalf, 0.0f);
+        a_rCorner2.AsVector3().Set(fHalf, fHalf, 0.0f);
+        a_rCorner1.AsVector3().Set(-fHalf, -fHalf, 0.0f);
+        a_rCorner3.AsVector3().Set(fHalf, -fHalf, 0.0f);
 
-        const TVector4 &rRotation = a_pParticle->m_vUnk40;
-        a_rCorner0.AsVector3().RotateZ(rRotation.z);
-        a_rCorner2.AsVector3().RotateZ(rRotation.z);
-        a_rCorner1.AsVector3().RotateZ(rRotation.z);
-        a_rCorner3.AsVector3().RotateZ(rRotation.z);
+        TVector4 vRotation = a_pParticle->GetUnk40();
+        a_rCorner0.AsVector3().RotateZ(vRotation.z);
+        a_rCorner2.AsVector3().RotateZ(vRotation.z);
+        a_rCorner1.AsVector3().RotateZ(vRotation.z);
+        a_rCorner3.AsVector3().RotateZ(vRotation.z);
 
-        // The four floats at 0x6C are the particle's vector, in order.
-        TVector4 vScale(a_pParticle->m_fUnk6C, a_pParticle->m_fUnk70,
-                        a_pParticle->m_fUnk74, a_pParticle->m_fUnk78);
-        AFreeCamera *pCamera = TUnk80195670::ms_pSingleton->GetUnk4();
-        TVector4 vCameraDir;
-        vCameraDir.x = -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD).x;
-        vCameraDir.y = -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD).y;
-        vCameraDir.z = -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD).z;
+        // The four floats at 0x6C are the particle's facing axis.
+        TVector4 vAxis;
+        a_pParticle->GetUnk6C(vAxis);
+        TVector4 vCameraDir =
+            TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+        vCameraDir.x = -vCameraDir.x;
+        vCameraDir.y = -vCameraDir.y;
+        vCameraDir.z = -vCameraDir.z;
         vCameraDir.w = 1.0f;
-        TFLOAT fDot = TVector4::DotProduct3(vScale, vCameraDir);
 
         TMatrix44 oMatrix;
-        if (TMath::Abs(fDot) <= 0.99f) {
-            // The camera's matrix starts at its 0x10 byte; its third row is
-            // also the position at 0x30.
-            AFreeCamera *pCamera2 = TUnk80195670::ms_pSingleton->GetUnk4();
-            TVector4 *pFrom = &pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-            TVector4 *pTo = &oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-            for (TINT i = 0; i < 4; i++)
-                pTo[i] = pFrom[i];
+        if (!(TMath::Abs(TVector4::DotProduct3(vAxis, vCameraDir)) <= 0.99f)) {
+            oMatrix = TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix;
         } else {
-            oMatrix.Unk7F2933F8(vScale, vCameraDir);
+            oMatrix.Unk7F2933F8(vAxis, vCameraDir);
         }
 
         oMatrix.GetTranslation() = vPosition;
-        a_rCorner0 = vPosition;
-
-        TVector4 vRow1 = oMatrix.AsBasisVector4(BASISVECTOR_UP);
-        TVector4 vRow2;
-        vRow2 = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-        oMatrix.AsBasisVector4(BASISVECTOR_UP) = vRow2;
-        oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = vRow1;
-        TVector4 &rRow0 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-        rRow0.x = -rRow0.x;
-        rRow0.y = -rRow0.y;
-        rRow0.z = -rRow0.z;
+        TSwapValues(oMatrix.AsBasisVector4(BASISVECTOR_UP), oMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
+        TVector4 &rRight = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+        rRight.x = -rRight.x;
+        rRight.y = -rRight.y;
+        rRight.z = -rRight.z;
 
         TMatrix44::TransformVector(a_rCorner0.AsVector3(), oMatrix, a_rCorner0.AsVector3());
         TMatrix44::TransformVector(a_rCorner2.AsVector3(), oMatrix, a_rCorner2.AsVector3());
@@ -229,18 +205,13 @@ TINT AParticleEmitterSprite::Unk10(AParticle *a_pParticle, void *a_pUnused, TVec
     TUnk7F21D4E8 *pManager = TUnk7F21D4E8::ms_pSingleton;
     TVector4 v0, v1, v2, v3;
     v0.Multiply(pManager->m_vUnkF0, fSize);
-    v1.Multiply(pManager->m_vUnk110, fSize);
-    v2.Multiply(pManager->m_vUnk100, fSize);
+    v2.Multiply(pManager->m_vUnk110, fSize);
+    v1.Multiply(pManager->m_vUnk100, fSize);
     v3.Multiply(pManager->m_vUnk120, fSize);
-
-    TVector4 vSum = v0 + vPosition;
-    a_rCorner1 = vSum;
-    vSum = v1 + vPosition;
-    a_rCorner0 = vSum;
-    vSum = v2 + vPosition;
-    a_rCorner3 = vSum;
-    vSum = v3 + vPosition;
-    a_rCorner2 = vSum;
+    a_rCorner1.AsVector3() = (v0 + vPosition).AsVector3();
+    a_rCorner0.AsVector3() = (v2 + vPosition).AsVector3();
+    a_rCorner3.AsVector3() = (v1 + vPosition).AsVector3();
+    a_rCorner2.AsVector3() = (v3 + vPosition).AsVector3();
     return 1;
 }
 
