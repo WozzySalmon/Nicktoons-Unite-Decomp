@@ -633,7 +633,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
                 vDirection.z -= GetTranslation().z;
                 vDirection.w = 0.0f;
                 vDirection.Normalise();
-                TVector4 vHit = m_vTranslation + vDirection * fRadius;
+                TVector4 vHit = vDirection * fRadius + m_vTranslation;
                 pShield->Unk7F084650(static_cast<TObject *>(this), 0x55, &vHit);
             }
         } else if (apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {

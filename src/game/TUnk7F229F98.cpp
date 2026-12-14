@@ -230,7 +230,7 @@ void TUnk7F229F98::Unk15()
                 TVector3 &rOut1 = pBatch->m_pPositions[iVertex1];
                 rOut1.x = pDir->x + rPos.x;
                 rOut1.y = pDir->y + rPos.y;
-                rOut1.z = pDir->z + rPos.z;
+                rOut1.z = rPos.z + pDir->z;
             }
             iPoint++;
         }

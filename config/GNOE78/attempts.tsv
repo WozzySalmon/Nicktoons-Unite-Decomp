@@ -2603,3 +2603,10 @@ Unk7F084650__15APropPickupablePviP8TVector4	game/APropPickupable	7F1692E8	claude
 fn_7F0B957C	game/Unk7F0B6614	7F0B957C	claude	2026-12-14	closer	135 -> 28 with a dead copy, 8 opdiff hunks without it: Max(fStep, g), owner read before the obstruction's call, ANTCharEntity reference, step vector reference. Left: an unread copy of vGoal (8 insns) and the default return 0 kept apart from case 3/4
 BreakStringEuropean__C8TGUIFontRC9TString16P17TGUIFormattedText13TGUIAlignmentRC10TGUIColourRiT5ii	toshi/TGUIFont	7F26274C	claude	2026-12-14	closer	TMath::Max(iLineWidth, iMaxWidth) (sweep of swapped Max/Min arguments): count gap 2 -> 0, 269 -> 194 differ; the rest is register numbers (ours one lower from r14 up)
 Unk90__18APropCurvePlatformG8TVector4N21f	game/APropCurvePlatform	7F14CC9C	claude	2026-12-14	closer	fStep * m_vUnk1E0.c (scalar first) in all three curve points: 266 -> 240; still a rewrite (frame 192 vs 200, stmw r24 vs r22)
+Unk10__12TUnk7F0895D8R14ANTWorldEntity	game/Unk7F0895D8	7F0896B8	claude	2026-12-14	closer	38 -> 6: TVector4::DistanceSqXZ(owner, *pPosition). Left: the 0.5625f address is loaded early into r11 (original: late, in r9 after the owner's x load) and li r3,2 sits later; declaration orders, a named result, a ternary, && form all same or worse
+Unk7F0FD650__12AMiniFleabotf	game/AMiniFleabot	7F0FD650	claude	2026-12-14	closer	sweep, + operands swapped: vDirection * fRadius + m_vTranslation (196 -> 186)
+fn_7F09F0B0	game/APlayerEntity	7F09F0B0	claude	2026-12-14	closer	sweep, + operands swapped: vHalf + vMin, m_vUnk350 + vBase (193 -> 189)
+Unk15__12TUnk7F229F98	game/TUnk7F229F98	7F22B7A0	claude	2026-12-14	closer	sweep: rPos.z + pDir->z (count gap 7 -> 1, 418 -> 415)
+fn_7F0A81DC	game/Unk7F0A8010	7F0A81DC	claude	2026-12-14	closer	sweep: vForward + m_pPlayer->m_vTranslation (191 -> 187)
+Unk7F1DD090__16TUnk7F1DC898BeamRC8TVector4f	game/Unk7F1DC898	7F1DD090	claude	2026-12-14	closer	sweep: vDirection * fLength + a_rStart (count gap 2 -> 0, 265 -> 256)
+fn_7F291F40	toshi/TMath	7F291F40	claude	2026-12-14	closer	sweep: vecOffset + vecVertex, vecDirection + vecTouch (563 -> 552)

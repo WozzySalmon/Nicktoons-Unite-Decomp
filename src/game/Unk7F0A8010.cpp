@@ -90,7 +90,7 @@ void TUnk7F0A8010::Unk7F0A81DC()
     for (TINT i = 0; i < Unk7F0A7104(); i++) {
         apTargets[iCount] = m_aEntries[i].m_pTarget;
         iCount++;
-        m_aEntries[i].m_vPosition = m_pPlayer->m_vTranslation + vForward;
+        m_aEntries[i].m_vPosition = vForward + m_pPlayer->m_vTranslation;
         vForward.RotateY(fStep);
     }
 

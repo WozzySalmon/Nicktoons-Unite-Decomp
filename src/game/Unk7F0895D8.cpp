@@ -55,10 +55,7 @@ TINT TUnk7F0895D8::Unk10(ANTWorldEntity &a_rTarget)
         if (a_rTarget.GetClass()->IsA(pFairy)) {
             if (a_rTarget.Unk7F08469C()) {
                 TVector4 *pPosition = &a_rTarget.m_vTranslation;
-                ANTWorldEntity *pOwner = GetOwner();
-                TFLOAT fDz = pOwner->m_vTranslation.z - pPosition->z;
-                TFLOAT fDx = pOwner->m_vTranslation.x - pPosition->x;
-                if (fDx * fDx + fDz * fDz < 0.5625f)
+                if (TVector4::DistanceSqXZ(GetOwner()->m_vTranslation, *pPosition) < 0.5625f)
                     return 2;
             }
             return 0;

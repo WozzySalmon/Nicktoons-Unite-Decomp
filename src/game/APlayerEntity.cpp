@@ -1752,13 +1752,13 @@ void APlayerEntity::Unk7F09F0B0(TINT a_iUnk)
     vMin.x = TMath::Min(vBase.x - m_vUnk330.x, vOffset.x - vBox.x);
     TVector4 vSize = vMax - vMin;
     TVector4 vHalf = vSize / 2.0f;
-    TVector4 vCenter = vMin + vHalf;
+    TVector4 vCenter = vHalf + vMin;
     vHalf.Abs4();
     vHalf.w = 1.0f;
     vCenter.w = 1.0f;
     if (a_iUnk != 1
         && TUnk801958E8::ms_pSingleton->Unk7F062DA0(vCenter, &vHalf, m_pUnk20, TNULL, 0, m_iUnk24, 0x27) != TNULL) {
-        TVector4 vSum = vBase + m_vUnk350;
+        TVector4 vSum = m_vUnk350 + vBase;
         m_vUnk370 = vSum;
     } else {
         m_vUnk360 = vHalf;
