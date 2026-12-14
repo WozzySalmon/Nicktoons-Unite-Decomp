@@ -424,12 +424,12 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel)
 {
     if (a_wszLabel) {
-        TINT i = 0;
-        TGUIFontGlyph *pMissingGlyph = TNULL;
         TUnk7F038FFC *pFactory = lbl_80196140->GetUnk00();
         TINT iY = a_pRect->m_iY;
         // The original fills this colour (opaque black) and never uses it.
         TGUIColour oShadow(0, 0, 0, 255);
+        TINT i = 0;
+        TGUIFontGlyph *pMissingGlyph = TNULL;
         TINT iDepth = m_iDepth - 1;
         TINT iX = a_pRect->m_iX;
         m_pShader->SetColour(&a_rcColour);
@@ -438,15 +438,19 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
         TINT iLength = TStringManager::String16Length(a_wszLabel);
         // Its 1.0f comes first in the original's constants.
         const TFLOAT fOne = 1.0f;
-        for (; i < iLength; i++) {
+        // Two increments, not a for loop: with one the loop counts down. The
+        // original also indexes the string (lhzx) where this steps a pointer.
+        while (i < iLength) {
             TUINT16 wcChar = a_wszLabel[i];
             TGUIFontGlyph *pGlyph;
-            if (a_pFont->IsCharacterDefined(wcChar)) {
-                pGlyph = a_pFont->GetGlyph(wcChar);
-            } else {
-                if (!pMissingGlyph || wcChar == '\r' || wcChar == '\n')
+            if (!a_pFont->IsCharacterDefined(wcChar)) {
+                if (!pMissingGlyph || wcChar == '\r' || wcChar == '\n') {
+                    i++;
                     continue;
+                }
                 pGlyph = pMissingGlyph;
+            } else {
+                pGlyph = a_pFont->GetGlyph(wcChar);
             }
 
             TFLOAT fTexWidth = (TFLOAT)pFactory->GetWidth(a_pFont->m_pMaterial);
@@ -460,6 +464,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
             Unk7F032008(0, fX1, fY1, fX1 + (TFLOAT)pGlyph->m_uiWidth + fOne, fY1 + (TFLOAT)pGlyph->m_uiHeight + fOne,
                         (TFLOAT)iDepth, fU1, fV1, fU2, fV2);
             iX += pGlyph->m_uiWidth + a_pFont->GetSpacing() + pGlyph->m_iKerningLeft + pGlyph->m_iKerningRight;
+            i++;
         }
 
         m_iDepth -= 2;
@@ -488,12 +493,12 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
     for (; i < TStringManager::String16Length(a_wszLabel); i++) {
         TUINT16 wcChar = a_wszLabel[i];
         TGUIFontGlyph *pGlyph;
-        if (a_pFont->IsCharacterDefined(wcChar)) {
-            pGlyph = a_pFont->GetGlyph(wcChar);
-        } else {
+        if (!a_pFont->IsCharacterDefined(wcChar)) {
             if (!pMissingGlyph || wcChar == '\r' || wcChar == '\n')
                 continue;
             pGlyph = pMissingGlyph;
+        } else {
+            pGlyph = a_pFont->GetGlyph(wcChar);
         }
 
         TFLOAT fTexWidth = (TFLOAT)pFactory->GetWidth(a_pFont->m_pMaterial);
