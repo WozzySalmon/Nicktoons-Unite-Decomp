@@ -25,7 +25,7 @@ Make these functions compile to `VERIFIED` (exact instruction and data match):
 
 ## Workflow
 
-Use built-in `grep`, `find`, and `read` (with `offset` + `limit`) instead of `bash` with `rg`/`cat`/`sed`/`nl`.
+Use built-in `grep`, `find`, and `read` (with `offset` + `limit`) instead of `bash` with `rg`/`cat`/`sed`/`nl`. Use the `edit` tool for all `.cpp`/`.h` edits (never `sed`, `perl`, or inline Python via `bash`); use `bash` only to run `tools/`, `ninja`, `git`, and compiler/asm dumps.
 
 1. **Orient:** `python3 tools/unit_dossier.py {UNIT} | head -150`.
    Use `grep` on `docs/prodg/INDEX.md` (1 line per rule) and read only the matching `docs/prodg/<topic>.md` section for your diff.
