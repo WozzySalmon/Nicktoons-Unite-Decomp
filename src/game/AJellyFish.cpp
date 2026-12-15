@@ -185,7 +185,8 @@ void AJellyFish::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
     if (a_rObject.GetClass()->IsA(pCharClass) == 0)
         return;
 
-    switch (m_iUnk264) {
+    TINT iState = m_iUnk264;
+    switch (iState) {
     case 0:
     case 5: {
         if (Unk7F084624() == 0x2D)
@@ -193,7 +194,8 @@ void AJellyFish::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
 
         ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();
         ((AJellyFishSchedule *)pComponent)->Unk7F1C1548(0x29);
-        static_cast<ANTWorldEntity &>(a_rObject).Unk7F084650(static_cast<TObject *>(this), 0x41, &m_vTranslation);
+        ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(a_rObject);
+        rEntity.Unk7F084650(static_cast<TObject *>(this), 0x41, &m_vTranslation);
         break;
     }
     case 2:
@@ -202,7 +204,7 @@ void AJellyFish::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
         m_pTramp->Unk7F084118(m_vTranslation);
         m_pTramp->Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
         if (m_pTramp->m_iUnk170 == 1) {
-            m_pTramp->m_iUnk170 = m_iUnk264;
+            m_pTramp->m_iUnk170 = iState;
 
             ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();
             ((AJellyFishSchedule *)pComponent)->Unk7F1C1548(0x2C);
