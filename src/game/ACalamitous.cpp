@@ -559,11 +559,10 @@ void ACalamitous::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     case 0xA2: {
         m_iUnk874 = 0;
         m_fUnk410 = 0.0f;
-        TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
         TFLOAT fTwoPi = g_fTwoPi;
         m_fUnk414 = g_pUnk80195B1C->m_pUnkC->m_fUnk110;
         m_iUnk860 = 0;
-        m_fUnk870 = fTwoPi * pRandom->GetFloat();
+        m_fUnk870 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
         break;
     }
     case 0xA1:
