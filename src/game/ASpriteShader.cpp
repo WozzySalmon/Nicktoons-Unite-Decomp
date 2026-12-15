@@ -296,12 +296,16 @@ void ASpriteShader::Unk7F04B288(const TVector2 *a_pPositions, const TVector2 *a_
     Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
 
     TINT eBlend = m_pMaterial->m_eBlendMode;
-    if (eBlend == 3) {
-        Unk8003DFD0(1, 4, 1, 0xF);
-    } else if (eBlend == 6) {
+    switch (eBlend) {
+    case 6:
         Unk8003DFD0(1, 1, 0, 0xF);
-    } else {
+        break;
+    case 3:
+        Unk8003DFD0(1, 4, 1, 0xF);
+        break;
+    default:
         Unk8003DFD0(1, 4, 5, 0xF);
+        break;
     }
 
     TTexture *pTexture = m_pMaterial->m_pTextures[0];
@@ -321,16 +325,13 @@ void ASpriteShader::Unk7F04B288(const TVector2 *a_pPositions, const TVector2 *a_
     Unk8003E07C(0, 3, 0);
     Unk8003AAEC(0x98, 0, (TUINT16)a_iNumVertices);
 
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
+    TFLOAT fZ = -10.0f;
     const TVector2 *pPos = a_pPositions;
     const TVector2 *pUV = a_pUVs;
     for (TINT i = 0; i < a_iNumVertices; i++) {
-        pFIFO->m_oData.m_fValue = pPos->x;
-        pFIFO->m_oData.m_fValue = pPos->y;
-        pFIFO->m_oData.m_fValue = -10.0f;
-        pFIFO->m_oData.m_uiValue = uiColour;
-        pFIFO->m_oData.m_fValue = pUV->x;
-        pFIFO->m_oData.m_fValue = pUV->y;
+        GXPosition3f32(pPos->x, pPos->y, fZ);
+        GXColor1u32(uiColour);
+        GXTexCoord2f32(pUV->x, pUV->y);
         pPos++;
         pUV++;
     }

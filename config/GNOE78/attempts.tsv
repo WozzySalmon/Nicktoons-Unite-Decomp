@@ -2618,3 +2618,4 @@ fn_7F043B1C	game/Unk7F042AD0	7F043B1C	deepseek-v4.1-flash	2026-12-14	matched	a0l
 Unk7F084810__11ACalamitousif	game/ACalamitous	7F115928	deepseek-v4.1-flash	2026-12-14	matched	job:game_ACalamitous_ds1214 landed
 __12TUnk7F21B410P14ANTWorldEntityPCc	game/Unk7F21B410	7F21B410	deepseek-v4.1-flash	2026-12-14	matched	job:game_Unk7F21B410_ds1214 landed
 Unk7F0836B8__10AJellyFishR7TObjectP8TVector4PvT3	game/AJellyFish	7F0D40E0	deepseek-v4.1-flash	2026-12-14	matched	job:game_AJellyFish_ds1214 landed
+Unk7F04B288__13ASpriteShaderPC8TVector2T1i	game/ASpriteShader	7F04B288	deepseek-v4.1-flash	2026-12-14	matched	job:game_ASpriteShader_ds1214 landed

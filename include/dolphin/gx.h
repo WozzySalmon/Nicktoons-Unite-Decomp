@@ -29,6 +29,27 @@ struct GXFIFO {
     volatile GXFIFOData m_oData; // 0x8000
 };
 
+static inline void GXPosition3f32(const TFLOAT a_fX, const TFLOAT a_fY, const TFLOAT a_fZ)
+{
+    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
+    pFIFO->m_oData.m_fValue = a_fX;
+    pFIFO->m_oData.m_fValue = a_fY;
+    pFIFO->m_oData.m_fValue = a_fZ;
+}
+
+static inline void GXColor1u32(const TUINT32 a_uiColour)
+{
+    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
+    pFIFO->m_oData.m_uiValue = a_uiColour;
+}
+
+static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
+{
+    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
+    pFIFO->m_oData.m_fValue = a_fS;
+    pFIFO->m_oData.m_fValue = a_fT;
+}
+
 // The copy fn_7F2BA4B0 makes is a 3x4 matrix (0x30 bytes, GX's Mtx), not a
 // TMatrix44. The skin shader's transposed copy indexes it by row and column.
 struct TUnk30 {
