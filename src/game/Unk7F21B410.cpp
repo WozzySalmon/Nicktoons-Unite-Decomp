@@ -42,21 +42,17 @@ TUnk7F21B410::TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
 
     m_pFrame = new TUnk7F2AE338();
     m_pFrame->Unk7F2AE3F0(4);
-    TUnk7F2AECAC *pFrameEntry = Unk7F2AECAC("LocationIcon");
-    m_pFrame->m_pUnk4C = pFrameEntry->m_pUnk18;
+    TUnk7F2AECAC *pEntry = Unk7F2AECAC("LocationIcon");
+    m_pFrame->m_pUnk4C = pEntry->m_pUnk18;
     m_pFrame->m_uiFlags &= ~1u;
     AddChildTail(m_pFrame);
-    TFLOAT *pUV = m_pFrame->m_pFloats58;
-    pUV[0] = pFrameEntry->m_fUnk1C;
-    pUV[1] = pFrameEntry->m_fUnk20;
-    pUV[2] = pFrameEntry->m_fUnk24;
-    pUV[3] = pFrameEntry->m_fUnk28;
-    pUV[4] = pFrameEntry->m_fUnk34;
-    pUV[5] = pFrameEntry->m_fUnk38;
-    pUV[7] = pFrameEntry->m_fUnk30;
-    pUV[6] = pFrameEntry->m_fUnk2C;
+    TVector2 *pUV = (TVector2 *)m_pFrame->m_pFloats58;
+    pUV[0].Set(pEntry->m_fUnk1C, pEntry->m_fUnk20);
+    pUV[1].Set(pEntry->m_fUnk24, pEntry->m_fUnk28);
+    pUV[2].Set(pEntry->m_fUnk34, pEntry->m_fUnk38);
+    pUV[3].Set(pEntry->m_fUnk2C, pEntry->m_fUnk30);
 
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC(a_szName);
+    pEntry = Unk7F2AECAC(a_szName);
     m_fUnk54 = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) * 0.6f;
     m_fUnk58 = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C) * 0.6f;
     m_pIcon = new TUnk7F2AE5C0();

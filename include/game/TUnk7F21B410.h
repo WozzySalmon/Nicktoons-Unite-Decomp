@@ -14,7 +14,7 @@ class TUnk7F2AE5C0;
 
 class TUnk7F21B410 : public TUnkGUIElement {
 public:
-    TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName) __asm__("fn_7F21B410");
+    TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName);
     virtual ~TUnk7F21B410();
     // Slot 1 (fn_7F21B884): shows or hides the icon and moves it.
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F21B884");
