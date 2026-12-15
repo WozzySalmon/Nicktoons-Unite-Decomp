@@ -220,7 +220,7 @@ void ASoundBank::ReadEntries(PProperties *a_pProperties, TINT a_iUnk)
 
     m_pEntries = new (g_pUnk800E86D0[1]) ASoundBankEntry[iCount];
     for (TINT i = 0; i < iCount; i++) {
-        m_pEntries[i] = aEntries[i];
+        m_pEntries[i] = aEntries.Data()[i];
         m_oNames.Insert(m_pEntries[i].m_strName, i);
     }
     aEntries.Clear();
