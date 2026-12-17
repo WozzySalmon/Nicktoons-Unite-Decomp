@@ -140,22 +140,18 @@ void TUnk7F21A4EC::Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
         fY0 -= *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x44);
         fY1 -= *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x44);
     }
-    TFLOAT *pXY = m_apIcon[a_iIcon]->m_pFloats54;
+    TVector2 *pXY = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats54);
     TFLOAT fRight = fPos - fWidthC;
     TFLOAT fLeft = fWidthB - fPos;
-    pXY[7] = fY0;
-    pXY[3] = fY1;
-    pXY[4] = fLeft;
-    pXY[6] = fRight;
-    pXY[0] = fLeft;
-    pXY[1] = fY1;
-    pXY[2] = fRight;
-    pXY[5] = fY0;
-    TFLOAT *pUV = m_apIcon[a_iIcon]->m_pFloats58;
-    ((TVector2 *)&pUV[0])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk1C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk1C)->y);
-    ((TVector2 *)&pUV[2])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk24)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk24)->y);
-    ((TVector2 *)&pUV[4])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk34)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk34)->y);
-    ((TVector2 *)&pUV[6])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->y);
+    pXY[0].Set(fLeft, fY1);
+    pXY[1].Set(fRight, fY1);
+    pXY[2].Set(fLeft, fY0);
+    pXY[3].Set(fRight, fY0);
+    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats58);
+    pUV[0].Set(m_apEntry[a_iIcon]->m_fUnk1C, m_apEntry[a_iIcon]->m_fUnk20);
+    pUV[1].Set(m_apEntry[a_iIcon]->m_fUnk24, m_apEntry[a_iIcon]->m_fUnk28);
+    pUV[2].Set(m_apEntry[a_iIcon]->m_fUnk34, m_apEntry[a_iIcon]->m_fUnk38);
+    pUV[3].Set(m_apEntry[a_iIcon]->m_fUnk2C, m_apEntry[a_iIcon]->m_fUnk30);
 }
 
 void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
@@ -165,6 +161,8 @@ void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     TUnk7F2AECAC *pEntryB = m_apEntry[a_iIconB];
     TUnk7F2AECAC *pEntryC = m_apEntry[a_iIconC];
     TFLOAT fHeight = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
+    TFLOAT fHeightB = (TFLOAT)(pEntryB->m_iUnk14 - pEntryB->m_iUnk0C);
+    TFLOAT fHeightC = (TFLOAT)(pEntryC->m_iUnk14 - pEntryC->m_iUnk0C);
     TFLOAT fX0 = 0.0f;
     TFLOAT fX1 = 0.0f;
     TFLOAT fPos = a_fPos * 0.5f;
@@ -187,22 +185,18 @@ void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     } else {
         fShift = 0.0f;
     }
-    TFLOAT *pXY = m_apIcon[a_iIcon]->m_pFloats54;
-    TFLOAT fTop = fPos - (TFLOAT)(pEntryC->m_iUnk14 - pEntryC->m_iUnk0C);
-    TFLOAT fBottom = (TFLOAT)(pEntryB->m_iUnk14 - pEntryB->m_iUnk0C) - fPos;
-    pXY[7] = fTop;
-    pXY[3] = fBottom;
-    pXY[4] = fX1 + fShift;
-    pXY[6] = fX0 + fShift;
-    pXY[0] = fX1;
-    pXY[1] = fBottom;
-    pXY[2] = fX0;
-    pXY[5] = fTop;
-    TFLOAT *pUV = m_apIcon[a_iIcon]->m_pFloats58;
-    ((TVector2 *)&pUV[0])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk34)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk34)->y);
-    ((TVector2 *)&pUV[2])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk1C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk1C)->y);
-    ((TVector2 *)&pUV[4])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->y);
-    ((TVector2 *)&pUV[6])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk24)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk24)->y);
+    TVector2 *pXY = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats54);
+    TFLOAT fTop = fPos - fHeightC;
+    TFLOAT fBottom = fHeightB - fPos;
+    pXY[0].Set(fX1, fBottom);
+    pXY[1].Set(fX0, fBottom);
+    pXY[2].Set(fX1 + fShift, fTop);
+    pXY[3].Set(fX0 + fShift, fTop);
+    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats58);
+    pUV[0].Set(m_apEntry[a_iIcon]->m_fUnk34, m_apEntry[a_iIcon]->m_fUnk38);
+    pUV[1].Set(m_apEntry[a_iIcon]->m_fUnk1C, m_apEntry[a_iIcon]->m_fUnk20);
+    pUV[2].Set(m_apEntry[a_iIcon]->m_fUnk2C, m_apEntry[a_iIcon]->m_fUnk30);
+    pUV[3].Set(m_apEntry[a_iIcon]->m_fUnk24, m_apEntry[a_iIcon]->m_fUnk28);
 }
 
 void TUnk7F21A4EC::Unk7F21ACAC(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV,
