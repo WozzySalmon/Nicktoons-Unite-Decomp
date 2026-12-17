@@ -368,7 +368,12 @@ TINT ASoundBankDir::LoadSounds()
                     strPath.Concat(strExtension);
                     ASoundFileInfo oInfo;
                     pFileSystem->ToNative(strPath, oInfo);
-                    TINT iHandle = fn_7F2DB614(-1, oInfo.InternalPath.m_pBuffer, (rEntry.m_uiFlags & 2) ? 0x1130 : 0x80130, oInfo.Offset, oInfo.Length);
+                    TUINT uiMode = 0;
+                    if (rEntry.m_uiFlags & 2)
+                        uiMode |= 0x1130;
+                    else
+                        uiMode |= 0x80130;
+                    TINT iHandle = fn_7F2DB614(-1, oInfo.InternalPath.m_pBuffer, uiMode, oInfo.Offset, oInfo.Length);
                     rEntry.m_iHandle = iHandle;
                     rEntry.m_iIndex = iCount;
                     if (g_iNoSample != iHandle) {
