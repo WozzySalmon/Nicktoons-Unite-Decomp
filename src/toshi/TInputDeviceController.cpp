@@ -153,16 +153,13 @@ TINT TInputDeviceController::ProcessVirtualButtons(EventEmitter &a_rEmitter, TFL
 {
     TINT iNumProcessed = 0;
 
-    Doodad iDoodad = VIRTBTN_STICK_LEFT_UP;
     for (TINT i = 0; i < 8; i++) {
         if (m_CurrentState[i] != m_OldState[i]) {
-            a_rEmitter.Throw(TInputInterface::InputEvent(this, iDoodad,
-                                                         m_CurrentState[i] == TTRUE
-                                                             ? TInputInterface::EVENT_TYPE_GONE_DOWN
-                                                             : TInputInterface::EVENT_TYPE_GONE_UP));
+            TInputInterface::EVENT_TYPE eType =
+                m_CurrentState[i] == TTRUE ? TInputInterface::EVENT_TYPE_GONE_DOWN : TInputInterface::EVENT_TYPE_GONE_UP;
+            a_rEmitter.Throw(TInputInterface::InputEvent(this, VIRTBTN_STICK_LEFT_UP + i, eType));
             iNumProcessed += 1;
         }
-        iDoodad++;
     }
 
     a_rEmitter.Throw(TInputInterface::InputEvent(this, VIRTSTK_DPAD, TInputInterface::EVENT_TYPE_VIRTUAL,

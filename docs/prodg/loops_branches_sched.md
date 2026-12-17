@@ -847,6 +847,17 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   emits the new counter's start after the constants it moved out. A
   hand-written `do { } while (--n)` keeps the `li` first
   (TUnk7F1CF054::Unk11, `for (i = 0; i < 1; i++) Update(fDt);`).
+- **A counter that stays a count-up `cmpwi rI,N-1; ble` where the original
+  counts down (`subic.`/`bne`), in a loop whose call takes both a value
+  computed from the counter and a `?:` argument:** with the `?:` written in
+  the argument list (`Throw(InputEvent(this, BASE + i, cur[i] == 1 ? DOWN :
+  UP))`) GCC keeps `i` as a counter; computing the `?:` into a local just
+  before the call (`EVENT_TYPE eType = ...; Throw(InputEvent(this, BASE +
+  i, eType));`) lets it reverse the loop, and `BASE + i` becomes a register
+  that starts at `BASE` and is incremented at the bottom. A separate
+  `iDoodad` variable incremented by hand also counts down, but its start
+  value is then set up before the hoisted event-temporary address instead
+  of after it (TInputDeviceController::ProcessVirtualButtons).
 - **A hoisted constant that comes after a derived pointer's `li rN,0`**
   was moved only in the second loop pass, after the first pass had added
   the derived pointer's start. `tools/loopdump.sh` shows it as "not
