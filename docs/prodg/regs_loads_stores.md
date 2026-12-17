@@ -814,6 +814,12 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   0). Written with constant indices, every address folds into a
   displacement and the register allocation differs everywhere
   (TUnk7F1D41B4's constructor: 519 differing instructions to 0).
+  TUnk7F2029D8's `Init` (three pictures, each `new`, a material lookup and
+  `AddChildTail(m_apPicture[i])`) needs the same running index, and also
+  one local per material (`pGradient`, `pCloud`, `pCloudAdditive`): one
+  reused `pElement` leaves the original's saved registers all one higher
+  (55 differing to 0). A swarm version that wrote `i = 0; ... i = 1;` was
+  rejected as a constant holder; `i++` is the documented idiom.
 
 - **Fields of a local vector written through a local reference
   (`TVector4 &rCentre = vCentre;`).** The stores go out as `stfs f,4(rN)`

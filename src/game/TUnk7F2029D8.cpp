@@ -87,32 +87,37 @@ void TUnk7F2029D8::Tick(TFLOAT a_fDeltaTime)
 
 void TUnk7F2029D8::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive)
 {
-    m_apPicture[0] = new TUnk7F2AE338();
-    m_apPicture[0]->Unk7F2AE3F0(4);
-    m_apPicture[0]->m_iUnk30 = m_apPicture[0]->m_iUnk2C = 0;
-    m_apPicture[0]->m_iUnk3C = 0x911CBCFF;
-    T2GUIMaterial *pElement = Unk7F2AECAC(a_szGradient)->m_pUnk18;
-    pElement->Unk7(0);
-    m_apPicture[0]->m_pUnk4C = pElement;
-    AddChildTail(m_apPicture[0]);
+    // The pictures are filled in order through a running index (the
+    // original indexes m_apPicture with a register holding 0, 4 and 8).
+    TINT iPicture = 0;
+    m_apPicture[iPicture] = new TUnk7F2AE338();
+    m_apPicture[iPicture]->Unk7F2AE3F0(4);
+    m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
+    m_apPicture[iPicture]->m_iUnk3C = 0x911CBCFF;
+    T2GUIMaterial *pGradient = Unk7F2AECAC(a_szGradient)->GetMaterial();
+    pGradient->Unk7(0);
+    m_apPicture[iPicture]->m_pUnk4C = pGradient;
+    AddChildTail(m_apPicture[iPicture]);
 
-    m_apPicture[1] = new TUnk7F2AE338();
-    m_apPicture[1]->Unk7F2AE3F0(4);
-    m_apPicture[1]->m_iUnk30 = m_apPicture[1]->m_iUnk2C = 0;
-    pElement = Unk7F2AECAC(a_szCloud)->GetMaterial();
-    pElement->Unk7(0);
-    m_apPicture[1]->m_pUnk4C = pElement;
-    m_apPicture[1]->m_iUnk3C = 0x911CBCFF;
-    AddChildTail(m_apPicture[1]);
+    iPicture++;
+    m_apPicture[iPicture] = new TUnk7F2AE338();
+    m_apPicture[iPicture]->Unk7F2AE3F0(4);
+    m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
+    T2GUIMaterial *pCloud = Unk7F2AECAC(a_szCloud)->GetMaterial();
+    pCloud->Unk7(0);
+    m_apPicture[iPicture]->m_pUnk4C = pCloud;
+    m_apPicture[iPicture]->m_iUnk3C = 0x911CBCFF;
+    AddChildTail(m_apPicture[iPicture]);
 
-    m_apPicture[2] = new TUnk7F2AE338();
-    m_apPicture[2]->Unk7F2AE3F0(4);
-    m_apPicture[2]->m_iUnk30 = m_apPicture[2]->m_iUnk2C = 0;
-    pElement = Unk7F2AECAC(a_szCloudAdditive)->m_pUnk18;
-    pElement->Unk7(3);
-    m_apPicture[2]->m_pUnk4C = pElement;
-    m_apPicture[2]->m_iUnk3C = 0x911CBCFF;
-    AddChildTail(m_apPicture[2]);
+    iPicture++;
+    m_apPicture[iPicture] = new TUnk7F2AE338();
+    m_apPicture[iPicture]->Unk7F2AE3F0(4);
+    m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
+    T2GUIMaterial *pCloudAdditive = Unk7F2AECAC(a_szCloudAdditive)->GetMaterial();
+    pCloudAdditive->Unk7(3);
+    m_apPicture[iPicture]->m_pUnk4C = pCloudAdditive;
+    m_apPicture[iPicture]->m_iUnk3C = 0x911CBCFF;
+    AddChildTail(m_apPicture[iPicture]);
 }
 
 void TUnk7F2029D8::Clear()
@@ -135,51 +140,34 @@ void TUnk7F2029D8::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
     GetDimensions(fWidth, fHeight);
     switch (a_iIndex) {
     case 0: {
-        TFLOAT *pPos = m_apPicture[a_iIndex]->m_pFloats54;
-        pPos[0] = 0.0f;
-        pPos[1] = 0.0f;
-        pPos[3] = 0.0f;
-        pPos[2] = fWidth;
-        pPos[4] = 0.0f;
-        pPos[5] = fHeight;
-        pPos[6] = fWidth;
-        pPos[7] = fHeight;
-        TFLOAT *pUV = m_apPicture[a_iIndex]->m_pFloats58;
-        pUV[7] = 1.0f;
-        pUV[4] = 0.0f;
-        pUV[0] = 0.0f;
-        pUV[1] = 0.0f;
-        pUV[2] = 1.0f;
-        pUV[3] = 0.0f;
-        pUV[5] = 1.0f;
-        pUV[6] = 1.0f;
+        TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats54);
+        pPos[0].Set(0.0f, 0.0f);
+        pPos[1].Set(fWidth, 0.0f);
+        pPos[2].Set(0.0f, fHeight);
+        pPos[3].Set(fWidth, fHeight);
+        TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats58);
+        pUV[0].Set(0.0f, 0.0f);
+        pUV[1].Set(1.0f, 0.0f);
+        pUV[2].Set(0.0f, 1.0f);
+        pUV[3].Set(1.0f, 1.0f);
         return;
     }
     case 1: {
         m_fUnk58 = a_fDeltaTime * lbl_80195DD8 + m_fUnk58;
         TMath::NormaliseAngle(m_fUnk58);
         TVector2 vOffset;
-        vOffset.x = 0.0f;
-        vOffset.y = 1.0f;
+        vOffset.Set(0.0f, 1.0f);
         vOffset.Rotate(m_fUnk58);
-        TFLOAT *pPos = m_apPicture[a_iIndex]->m_pFloats54;
-        pPos[0] = 0.0f;
-        pPos[1] = 0.0f;
-        pPos[3] = 0.0f;
-        pPos[2] = fWidth;
-        pPos[4] = 0.0f;
-        pPos[5] = fHeight;
-        pPos[6] = fWidth;
-        pPos[7] = fHeight;
-        TFLOAT *pUV = m_apPicture[a_iIndex]->m_pFloats58;
-        pUV[0] = vOffset.x;
-        pUV[1] = vOffset.y;
-        pUV[2] = vOffset.x + 2.0f;
-        pUV[3] = vOffset.y;
-        pUV[4] = vOffset.x;
-        pUV[5] = vOffset.y + 2.0f;
-        pUV[6] = vOffset.x + 2.0f;
-        pUV[7] = vOffset.y + 2.0f;
+        TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats54);
+        pPos[0].Set(0.0f, 0.0f);
+        pPos[1].Set(fWidth, 0.0f);
+        pPos[2].Set(0.0f, fHeight);
+        pPos[3].Set(fWidth, fHeight);
+        TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats58);
+        pUV[0].Set(vOffset.x, vOffset.y);
+        pUV[1].Set(vOffset.x + 2.0f, vOffset.y);
+        pUV[2].Set(vOffset.x, vOffset.y + 2.0f);
+        pUV[3].Set(vOffset.x + 2.0f, vOffset.y + 2.0f);
         return;
     }
     case 2: {
@@ -187,24 +175,16 @@ void TUnk7F2029D8::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
         m_fUnk5C = fScroll;
         if (!(fScroll < 1.0f))
             m_fUnk5C = 0.0f;
-        TFLOAT *pPos = m_apPicture[a_iIndex]->m_pFloats54;
-        pPos[0] = 0.0f;
-        pPos[1] = 0.0f;
-        pPos[3] = 0.0f;
-        pPos[2] = fWidth;
-        pPos[4] = 0.0f;
-        pPos[5] = fHeight;
-        pPos[6] = fWidth;
-        pPos[7] = fHeight;
-        TFLOAT *pUV = m_apPicture[a_iIndex]->m_pFloats58;
-        pUV[1] = m_fUnk5C;
-        pUV[0] = 0.0f;
-        pUV[2] = 1.0f;
-        pUV[3] = m_fUnk5C;
-        pUV[4] = 0.0f;
-        pUV[5] = m_fUnk5C + 1.0f;
-        pUV[6] = 1.0f;
-        pUV[7] = m_fUnk5C + 1.0f;
+        TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats54);
+        pPos[0].Set(0.0f, 0.0f);
+        pPos[1].Set(fWidth, 0.0f);
+        pPos[2].Set(0.0f, fHeight);
+        pPos[3].Set(fWidth, fHeight);
+        TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats58);
+        pUV[0].Set(0.0f, m_fUnk5C);
+        pUV[1].Set(1.0f, m_fUnk5C);
+        pUV[2].Set(0.0f, m_fUnk5C + 1.0f);
+        pUV[3].Set(1.0f, m_fUnk5C + 1.0f);
         return;
     }
     }
