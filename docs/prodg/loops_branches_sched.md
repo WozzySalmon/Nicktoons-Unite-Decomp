@@ -883,7 +883,11 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `r3` setup above the join's store of the result, so the result needs
   another register. TUnk7F1D2778 `fn_7F1D3274` (24 -> 0): an inline
   `UpdateLevelText()` (set the label's text, then its width) called at the
-  end of both branches.
+  end of both branches. Same with one store: AGhost `Unk7F0D76A4` had
+  `x = a ? f | 0x108 : f | 0xA; p->m_iUnk24 = x;` where the original stores
+  in each arm (the shared `stw` sits right at the join label): the store
+  then isn't in the join's block, so a load there whose address may alias
+  it (another base register) is free to go first (1 -> 0, unit linked).
 
 - **Packing four float channels: convert into locals first when the last
   channel's `lwz` comes earlier.** In `(TINT)(r * 255.0f) << 24 | (TINT)(g *
