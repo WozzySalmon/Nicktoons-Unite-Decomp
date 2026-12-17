@@ -819,6 +819,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   assignment form makes `&v` a pseudo before the copy; the output-parameter
   inline copies through the frame. (`Unk7F0E5774` matched, `Unk7F0E5554` 19
   -> 2; a `tools/sweep.py` run over all units also improved two more.)
+  The other way round, a vector copied into a matrix row
+  (`m.GetTranslation() = v`) reads `v` through its address register when
+  `&v` is in one; the original's reads relative to `r1` came from
+  `m.SetTranslation(v)` (`Unk7F0E4AA8`).
 - **An inline helper's by-value pointer parameter vs the caller's own
   variable.** When an inline takes a pointer by value and passes it on by
   reference (`AddPropertySpec(set, ordered, TGUIPropertySpec *p)` calling
