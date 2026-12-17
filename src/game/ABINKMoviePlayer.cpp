@@ -378,13 +378,15 @@ void ABINKMoviePlayer::Mute(TBOOL a_bMute)
 
 void ABINKMoviePlayer::SetVolume(TFLOAT a_fVolume)
 {
-    // Near miss (18 of 42): the original converts the volume after the
-    // loop's first test.
+    // Near miss (9 of 42): the original converts the volume after the
+    // loop's first test (loop.c hoists the conversion out of the loop) and
+    // has a dead `mr r9,r11` there instead of this `fmr f0,f1`; a float
+    // local for the product gives the placement without either (41 insns).
     TINT iMaxVolume = 0x10000;
     m_fVolume = a_fVolume;
-    TINT iVolume = (TINT)(a_fVolume * iMaxVolume);
+    a_fVolume *= iMaxVolume;
     for (TINT i = 0; i < m_hBink->NumTracks; i++)
-        BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], iVolume);
+        BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], (TINT)a_fVolume);
 }
 
 void *BinkAlloc(TUINT a_uiSize)
