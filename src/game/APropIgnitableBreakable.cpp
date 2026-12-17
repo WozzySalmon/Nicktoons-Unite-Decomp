@@ -100,10 +100,7 @@ void APropIgnitableBreakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     TPString8 oIgniteType;
     a_pProperties->Unk7F069F8C(oIgniteType, "IgniteType");
-    const TString8 *pType = &TPString8::ms_sEmpty;
-    if (oIgniteType.m_pPtr)
-        pType = &oIgniteType.m_pPtr->m_oString;
-    m_iUnk2AC = Unk7F1312BC(pType->m_pBuffer);
+    m_iUnk2AC = Unk7F1312BC(oIgniteType.GetString());
 
     const char *szState;
     a_pProperties->Unk7F069ED8(szState, "IgniteState");
@@ -111,58 +108,40 @@ void APropIgnitableBreakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069C10(m_fUnk2A4, "IgniteTime");
     a_pProperties->Unk7F069CC4(m_iUnk2E0, "TriggerOnce");
 
+    // The fire type's default goes to the smoke type (0x2B4) in the
+    // original too; the smoke type then overwrites it.
     if (a_pProperties->Unk7F069F8C(m_strUnk2B0, "FireType") == 0)
-        m_strUnk2B0 = lbl_80196F90;
+        m_strUnk2B4 = lbl_80196F90;
     if (a_pProperties->Unk7F069F8C(m_strUnk2B4, "SmokeType") == 0)
         m_strUnk2B4 = lbl_80197230;
-    if (a_pProperties->Unk7F069F8C(m_strUnk2B8, "SmokeOffType") == 0) {
+    if (a_pProperties->Unk7F069F8C(m_strUnk2B8, "SmokeOffType") == 0)
         m_strUnk2B8 = m_strUnk2B4;
-    }
     if (a_pProperties->Unk7F069C10(m_fUnk2BC, "SmokeOffset") == 0)
         m_fUnk2BC = 0.3f;
 
-    TFLOAT fOffsetX;
-    TFLOAT fOffsetY;
-    if (a_pProperties->Unk7F069C10(fOffsetX, "GlowSize") == 0)
-        fOffsetX = 0.5f;
-    if (a_pProperties->Unk7F069C10(fOffsetY, "GlowOffset") == 0)
-        fOffsetY = 0.5f;
+    TFLOAT fGlowSize;
+    TFLOAT fGlowOffset;
+    if (a_pProperties->Unk7F069C10(fGlowSize, "GlowSize") == 0)
+        fGlowSize = 0.5f;
+    if (a_pProperties->Unk7F069C10(fGlowOffset, "GlowOffset") == 0)
+        fGlowOffset = 0.5f;
 
     TPString8 oModelName;
-    if (a_pProperties->Unk7F069F8C(oModelName, "GlowModel") == 1) {
-        const TString8 *pName = &oModelName.GetString8();
-        if (pName->m_iStrLen > 0) {
-            AModelInstance *pModel = lbl_801958A0->Unk7F05F25C(*pName);
-            m_pUnk2C8 = pModel;
-            m_pUnk2C8->Unk7F05BBDC(TMatrix44::IDENTITY);
-            m_pUnk2C8->Unk7F05C010(0);
-            m_pUnk2C8->Unk7F05C808();
-            m_pUnk2C8->m_uiUnk14 |= 0x10;
-            TVector4 vZero;
-            vZero.x = 0.0f;
-            vZero.y = 0.0f;
-            vZero.z = 0.0f;
-            vZero.w = fOffsetX * 0.5f + fOffsetY;
-            m_pUnk2C8->Unk7F05D2F0(vZero);
-            vZero.x = fOffsetX;
-            vZero.y = fOffsetY;
-            vZero.z = fOffsetX;
-            vZero.w = 1.0f;
-            m_pUnk2C8->SetUnk20(vZero);
-        }
+    if (a_pProperties->Unk7F069F8C(oModelName, "GlowModel") == 1 && ((const TString8 *)oModelName)->Length() > 0) {
+        m_pUnk2C8 = lbl_801958A0->Unk7F05F25C(*(const TString8 *)oModelName);
+        m_pUnk2C8->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pUnk2C8->Unk7F05C010(0);
+        m_pUnk2C8->Unk7F05C808();
+        m_pUnk2C8->m_uiUnk14 |= 0x10;
+        m_pUnk2C8->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, fGlowSize * 0.5f + fGlowOffset));
+        m_pUnk2C8->SetUnk20(TVector4(fGlowSize, fGlowOffset, fGlowSize, 1.0f));
     }
     APropBreakable::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F069F8C(m_strUnk2D0, "AnimationOnIgnite");
     a_pProperties->Unk7F069F8C(m_strUnk2D4, "AnimationOnPutOut");
 
-    TRef<AModelInstance> oRef;
-    if (m_pAnimD0)
-        oRef = ((TUnk7F021524 *)m_pAnimD0)->m_oRef3C;
-    TString8 oBone("flame", 0);
-    m_iUnk2CC = oRef->Unk7F05C16C(oBone);
-
-    oModelName.Release(TNULL);
-    oIgniteType.Release(TNULL);
+    TRef<AModelInstance> oRef(((TUnk7F021524 *)m_pAnimD0)->m_oRef3C);
+    m_iUnk2CC = oRef->Unk7F05C16C(TString8("flame", 0));
 }
 
 void APropIgnitableBreakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
