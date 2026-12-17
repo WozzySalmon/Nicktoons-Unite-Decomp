@@ -210,7 +210,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 <!-- archive: L1779-L1780 -->
 - **A float constant one bit above the expected value (0x3F23D70B, not
-  0.64f = 0x3F23D70A) is a folded product:** `0.8f * 0.8f`.
+  0.64f = 0x3F23D70A) is a folded product:** `0.8f * 0.8f`. A literal
+  itself rounds correctly (`0.225f` is 0x3E666666); the original's
+  0x3E666667 in APlankton `Unk7F108DEC` comes from many pairs
+  (`0.15f * 1.5f`, `0.075f * 3.0f`, `0.3f * 0.75f`; not `0.45f * 0.5f`
+  or `0.9f / 4.0f`), so the factors there are a guess.
 
 <!-- archive: L1781-L1784 -->
 - A `TBOOL` set to `TFALSE` and then, under `if (call())`, to a float
