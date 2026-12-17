@@ -24,37 +24,6 @@ ASoundBank::ASoundBank(const TPString8 &a_rName, const TPString8 &a_rPath, TINT 
     ms_oBanks.Insert(a_rName, this);
 }
 
-ASoundBankEntry &ASoundBank::GetEntry(TINT a_iIndex)
-{
-    return m_pEntries[a_iIndex];
-}
-
-TINT ASoundBank::GetRawHandle(TINT a_iIndex) { return m_pEntries[a_iIndex].m_iHandle; }
-TINT ASoundBank::GetIndex(TINT a_iIndex) { return m_pEntries[a_iIndex].m_iIndex; }
-TPString8 *ASoundBank::GetName(TINT a_iIndex) { return &m_pEntries[a_iIndex].m_strName; }
-TINT ASoundBank::GetFrequency(TINT a_iIndex) { return m_pEntries[a_iIndex].m_iFrequency; }
-TFLOAT ASoundBank::GetLength(TINT a_iIndex) { return m_pEntries[a_iIndex].m_fLength; }
-TINT ASoundBank::GetHandle(TINT a_iIndex, TINT a_iUnk) { return m_pEntries[a_iIndex].m_iHandle; }
-
-void ASoundBank::SetMemory(TINT a_iIndex)
-{
-    m_pEntries[a_iIndex].m_uiFlags &= ~2;
-    m_pEntries[a_iIndex].m_uiFlags |= 1;
-}
-
-void ASoundBank::SetStream(TINT a_iIndex)
-{
-    m_pEntries[a_iIndex].m_uiFlags &= ~1;
-    m_pEntries[a_iIndex].m_uiFlags |= 2;
-}
-
-TINT ASoundBank::LoadHandle(TINT a_iIndex, TINT a_iUnk)
-{
-    if (m_pEntries[a_iIndex].m_iHandle == 0)
-        m_pEntries[a_iIndex].m_iHandle = GetHandle(a_iIndex, a_iUnk);
-    return m_pEntries[a_iIndex].m_iHandle;
-}
-
 ASoundBank::~ASoundBank()
 {
     BankMap::Iterator it = ms_oBanks.Find(m_strName);
@@ -62,39 +31,6 @@ ASoundBank::~ASoundBank()
     if (m_pEntries)
         delete[] m_pEntries;
     m_oNames.Clear();
-}
-
-ASoundBank *ASoundBank::Find(const TPString8 &a_rName)
-{
-    ASoundBank *pBank = TNULL;
-    BankMap::Iterator it = ms_oBanks.Find(a_rName);
-    if (it != ms_oBanks.End())
-        pBank = it->m_Second;
-    return pBank;
-}
-
-TINT ASoundBank::FindIndex(const TPString8 &a_rName)
-{
-    TINT iIndex = -1;
-    NameMap::Iterator it = m_oNames.Find(a_rName);
-    if (it != m_oNames.End())
-        iIndex = it->m_Second;
-    return iIndex;
-}
-
-void ASoundBank::Destroy(ASoundBank *a_pBank)
-{
-    a_pBank->UnloadSounds();
-    delete a_pBank;
-}
-
-void ASoundBank::DestroyAll()
-{
-    BankMap::Iterator it = ms_oBanks.Begin();
-    while (it != ms_oBanks.End()) {
-        Destroy(it->m_Second);
-        ++it;
-    }
 }
 
 TString8 ASoundBank::ms_strExtension;
@@ -153,6 +89,71 @@ ASoundBank *ASoundBank::LoadBank(const TString8 &a_rName, TINT a_iUnk)
         pBank->ReadEntries(pBankProperties, a_iUnk);
     }
     return pBank;
+}
+
+void ASoundBank::Destroy(ASoundBank *a_pBank)
+{
+    a_pBank->UnloadSounds();
+    delete a_pBank;
+}
+
+void ASoundBank::DestroyAll()
+{
+    BankMap::Iterator it = ms_oBanks.Begin();
+    while (it != ms_oBanks.End()) {
+        Destroy(it->m_Second);
+        ++it;
+    }
+}
+
+ASoundBank *ASoundBank::Find(const TPString8 &a_rName)
+{
+    ASoundBank *pBank = TNULL;
+    BankMap::Iterator it = ms_oBanks.Find(a_rName);
+    if (it != ms_oBanks.End())
+        pBank = it->m_Second;
+    return pBank;
+}
+
+TINT ASoundBank::FindIndex(const TPString8 &a_rName)
+{
+    TINT iIndex = -1;
+    NameMap::Iterator it = m_oNames.Find(a_rName);
+    if (it != m_oNames.End())
+        iIndex = it->m_Second;
+    return iIndex;
+}
+
+TINT ASoundBank::GetRawHandle(TINT a_iIndex) { return m_pEntries[a_iIndex].m_iHandle; }
+
+TINT ASoundBank::LoadHandle(TINT a_iIndex, TINT a_iUnk)
+{
+    if (m_pEntries[a_iIndex].m_iHandle == 0)
+        m_pEntries[a_iIndex].m_iHandle = GetHandle(a_iIndex, a_iUnk);
+    return m_pEntries[a_iIndex].m_iHandle;
+}
+
+TINT ASoundBank::GetIndex(TINT a_iIndex) { return m_pEntries[a_iIndex].m_iIndex; }
+TPString8 *ASoundBank::GetName(TINT a_iIndex) { return &m_pEntries[a_iIndex].m_strName; }
+TINT ASoundBank::GetFrequency(TINT a_iIndex) { return m_pEntries[a_iIndex].m_iFrequency; }
+TFLOAT ASoundBank::GetLength(TINT a_iIndex) { return m_pEntries[a_iIndex].m_fLength; }
+TINT ASoundBank::GetHandle(TINT a_iIndex, TINT a_iUnk) { return m_pEntries[a_iIndex].m_iHandle; }
+
+void ASoundBank::SetMemory(TINT a_iIndex)
+{
+    m_pEntries[a_iIndex].m_uiFlags &= ~2;
+    m_pEntries[a_iIndex].m_uiFlags |= 1;
+}
+
+void ASoundBank::SetStream(TINT a_iIndex)
+{
+    m_pEntries[a_iIndex].m_uiFlags &= ~1;
+    m_pEntries[a_iIndex].m_uiFlags |= 2;
+}
+
+ASoundBankEntry &ASoundBank::GetEntry(TINT a_iIndex)
+{
+    return m_pEntries[a_iIndex];
 }
 
 // An unread "" of a function the linker removed (see the .rodata pool).
