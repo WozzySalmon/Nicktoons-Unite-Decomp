@@ -474,6 +474,23 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (a label before the final `return bFound;`), not `break`
   (APropInteractable `Unk7F167960`, 28 -> 0).
 
+- **Why a `while (n-- > 0)` loop keeps its `b TEST` only when unsigned:**
+  jump.c first copies the bottom test to the loop's top (the "duplicated
+  exit test", `cmpwi; addi; ble EXIT` before the body). The last jump pass,
+  after sched2, can turn that copy back into a `b` to the bottom test
+  (cross-jumping of conditional jumps), but only if the two jumps are
+  opposites and the one whose condition must be reversed has its compare
+  right before it (`can_reverse_comparison_p`; EQ and NE are always
+  reversible). With a signed compare sched2 puts the decrement between
+  `cmpwi` and the branch, so the copy stays: 28 instructions with the test
+  at the top, against the original's 26 with `bgt` at the bottom. The
+  original's copy must have had the other jump form (arms swapped, so no
+  reversal is needed), which jump.c makes only when it cannot reverse the
+  condition while copying it; no source form found yet gives that.
+  `TUINT` gives the shape but `bne`. PPropertyWriter `Put` is still 1 off;
+  for, while, `0 < i--`, `!(i-- <= 0)`, `--i >= 0` and the parameter as
+  the counter all keep the copy.
+
 <!-- archive: L1896-L1902 -->
 - **A reference local in a loop keeps a separate pointer induction
   variable:** in `for (i = 0; i < 4; i++) { Entry &rEntry = m_aEntries[i];
