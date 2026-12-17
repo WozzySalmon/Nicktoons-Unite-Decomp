@@ -1002,3 +1002,15 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   every offset into the loads (Unk7F0574E4 `fn_7F057650`, with
   `m.SetBasisVector4(i, v)` instead of `m.AsBasisVector4(i) = v`, which
   kept `&v` in a saved register across the `Normalise` call).
+
+- **`mr. rP, rQ` (copy and null test in one) after a load into `rQ`:
+  something must sit between the load and the copy.** When `p = q;` comes
+  right after `q`'s load and `p` lives longer than `q`, CSE (cse.c,
+  "special handling for (set REG0 REG1)") swaps them: the load goes into
+  `p` and `q` becomes the copy (`lwz r11; mr r30,r11; cmpwi r11,0`). Any
+  real insn in between stops the swap, and `p = q; if (p)` then combines
+  into `mr.`. TSceneObject's child walkers match with `TResource *pFirst =
+  Child(); TResource *pNext = TNULL; for (TResource *p = pFirst; p !=
+  TNULL; p = pNext)`: the dead `pNext = TNULL` (removed later by flow) is
+  the insn in between. Testing `pFirst` itself (`if (pFirst) { p = pFirst;
+  do ... }`) gives `cmpwi; beq; mr` instead.

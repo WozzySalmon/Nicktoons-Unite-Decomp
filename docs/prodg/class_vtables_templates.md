@@ -63,6 +63,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - Emitted template instances sit after the unit's ordinary functions and before
   its static initialiser and its classes' inline virtual functions.
 
+- **`inline` on a virtual member defined outside the class moves its code
+  to the end of the unit** (after the static initialiser), like an
+  in-class inline virtual. When the original has such a function in
+  source order, drop the `inline` (TSceneObject's child walkers only
+  linked once their definitions lost it). The reverse trap: an inline
+  non-virtual member added to a header class whose vtable another unit
+  emits (an `IsSceneObject()` in `TResource.h`) got an out-of-line copy in
+  every unit with a `TResource`-derived vtable and shifted all `.vmtext`
+  code.
+
 <!-- archive: L319-L322 -->
 - `tools/prodg_cc.py` replays the link step by emitting exactly the offered
   instances whose mangled name appears within the unit's ranges in

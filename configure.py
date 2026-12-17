@@ -1207,7 +1207,7 @@ config.libs = [
             Object(Matching, "toshi/TVertexPoolResource.cpp"),
             Object(Matching, "toshi/TGUITextureSection.cpp"),
             Object(Matching, "toshi/TIndexPoolResource.cpp"),
-            Object(NonMatching, "toshi/TSceneObject.cpp"),
+            Object(Matching, "toshi/TSceneObject.cpp"),
             Object(Matching, "toshi/TGUIDisplayContext.cpp"),
             Object(Matching, "toshi/TScene.cpp"),
             Object(Matching, "toshi/PPropertyBlock.cpp"),
