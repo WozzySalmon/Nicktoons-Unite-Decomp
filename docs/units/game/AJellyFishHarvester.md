@@ -143,7 +143,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   search-vector add and several copies are scheduled differently. Splitting the
   search vector into a named offset or assigning it later made it worse.
 
-- `Unk7F0E5FD8` and `Unk7F0E5A24` match. `this + 0x10` computed into a
+- `Unk7F0E5FD8`, `Unk7F0E5A24` and `Unk7F0E5554` match. `this + 0x10` computed into a
   scratch register and then copied to a saved one comes from the inline
   `GetAnimatable()` (its `this` is a new pseudo), not from a cast or a
   base-pointer local; the nozzle copy is `oMatrix.GetTranslation(vNozzle)`.

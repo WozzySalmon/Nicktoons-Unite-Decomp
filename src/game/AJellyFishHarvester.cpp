@@ -552,13 +552,12 @@ void AJellyFishHarvester::Unk7F0E5554(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         if (m_oUnk4B0.m_iUnk00 == 0) {
-            ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
             TMatrix44 oMatrix;
             TVector4 vPos;
             TVector4 vDir;
-            vDir = pChar->Unk7F084050();
+            vDir = Unk7F084050();
             vDir.NormaliseXZ();
-            pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
+            GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
             oMatrix.GetTranslation(vPos);
             m_oUnk4B0.Unk7F1E59D8(&vPos, &vDir, GetTranslation() + Unk7F084050() * 2.0f);
         }
