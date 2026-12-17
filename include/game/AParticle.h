@@ -27,7 +27,10 @@ public:
 
     // Takes the vector by value: the original copies a computed position to
     // the parameter's stack slot and to m_vUnk10 from the same registers
-    // (Timmy's shield effects). Stripped: defined inline after the class, so
+    // (Timmy's shield effects, the shield popper's stars, the soak-slam
+    // splashes). Written as a plain assignment, the copy reads the sum back
+    // through a saved frame address instead. Stripped: defined inline after
+    // the class, so
     // AParticle's unit (which emits the vtable) drops its out-of-line copy.
     void SetPosition(TVector4 a_vPosition) TSTRIPPED;
     // By reference: most callers' copies read the source from the frame, as

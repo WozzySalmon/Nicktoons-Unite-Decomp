@@ -125,7 +125,7 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
                         TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
                         TVector4 vDirection(pRandom->GetFloatMinMax(-1.0f, 1.0f), 0.0f, pRandom->GetFloatMinMax(-1.0f, 1.0f), 1.0f);
                         vDirection.Normalise();
-                        pParticle->m_vUnk10 = m_vPosition + vDirection * pRandom->GetFloatRange(0.0f, 0.75f);
+                        pParticle->SetPosition(m_vPosition + vDirection * pRandom->GetFloatRange(0.0f, 0.75f));
                     }
                 }
                 if (m_iSplashesLeft == 0 && m_pSplashEmitter) {
@@ -142,10 +142,9 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = 0.0f;
         TUINT8 aUnk[0x10];
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F064424(&vSphere, &fDistance, aUnk, m_pOwner->m_pUnk20, TNULL, 0, -0xB1, 0x27);
-        if (pHit && pHit->m_pUnk34->GetClass()->IsA(&AEnemy::ms_oClass)) {
+        if (pHit && pHit->m_pUnk34->IsA(&AEnemy::ms_oClass)) {
             TObject &oObject = *pHit->m_pUnk34;
-            ANTWorldEntity *pTarget = &static_cast<ANTWorldEntity &>(oObject);
-            pTarget->Unk7F084650(static_cast<TObject *>(m_pOwner), 0x23, &m_vPosition);
+            static_cast<ANTWorldEntity &>(oObject).Unk7F084650(static_cast<TObject *>(m_pOwner), 0x23, &m_vPosition);
         }
     }
 
@@ -162,10 +161,8 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
             TNodeList<AParticle> *pList = &m_pRingEmitter->m_oParticleList;
             TNodeList<AParticle>::Iterator it;
             TINT i = 0;
-            for (it = pList->Begin(); it != pList->End(); it++) {
-                it->m_pUnk6C = &m_pMatrices[i];
-                i++;
-            }
+            for (it = pList->Begin(); it != pList->End(); it++, i++)
+                it->SetMatrix(m_pMatrices[i]);
             m_pRingEmitter->Unk7F233FCC();
         }
     }
