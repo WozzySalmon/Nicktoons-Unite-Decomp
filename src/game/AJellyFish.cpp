@@ -317,11 +317,11 @@ TINT AJellyFish::Unk7F0D4B14()
         return 1;
     }
 
-    if (m_oEntries.Unk7F0D5074() > 1) {
-        if (m_iUnk194 + 1 >= m_oEntries.Unk7F0D5074())
-            m_oUnk1C0 = m_oEntries.GetEntries()[0].m_oUnk10.m_oPos;
+    if (m_oEntries.Size() > 1) {
+        if (m_iUnk194 + 1 >= m_oEntries.Size())
+            m_oUnk1C0 = m_oEntries.Data()[0].m_oUnk10.m_oPos;
         else
-            m_oUnk1C0 = m_oEntries.GetEntries()[m_iUnk194 + 1].m_oUnk10.m_oPos;
+            m_oUnk1C0 = m_oEntries.Data()[m_iUnk194 + 1].m_oUnk10.m_oPos;
         m_iUnk268 = 1;
         return 1;
     }
@@ -338,7 +338,7 @@ void AJellyFish::Unk7F0D4D1C(TINT a_iUnk)
             Unk7F0D505C(m_pUnk260);
         if (m_iUnk268 == 1) {
             m_iUnk194++;
-            if (m_iUnk194 >= m_oEntries.Unk7F0D5074() - 1)
+            if (m_iUnk194 >= m_oEntries.Size() - 1)
                 m_iUnk194 = 0;
         }
     }
@@ -380,11 +380,6 @@ void AJellyFish::Unk7F0D505C(TUnk7F129738 *a_pUnk)
 {
     if (m_pUnk260 == a_pUnk)
         m_pUnk260 = TNULL;
-}
-
-TINT TUnk7F0D5074::Unk7F0D5074()
-{
-    return m_iNumElements;
 }
 
 // The original's last function constant, -1.0f, belongs to no function left

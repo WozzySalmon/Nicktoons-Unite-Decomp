@@ -63,6 +63,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - Emitted template instances sit after the unit's ordinary functions and before
   its static initialiser and its classes' inline virtual functions.
 
+- **A hand-written class that is really a template instance** shows itself
+  in the unit's layout. Its in-class inline virtual destructor is compiled
+  when the class closes, so it comes out before the unit's own inline
+  virtuals. A template's destructor is compiled at its first use (the
+  owner's out-of-line constructor or destructor), so the original has it
+  after them. Its non-inline members (`Clear`, `PushBack`, `Size`) also sit
+  in the template-instance slot just before a static initialiser. The
+  platforms' `TUnk7F0D5074` was `T2DynamicVector<TUnk7F14E150>`: once
+  converted, APropPlatform linked (its `Size()` instance is in AJellyFish).
+
 - **`inline` on a virtual member defined outside the class moves its code
   to the end of the unit** (after the static initialiser), like an
   in-class inline virtual. When the original has such a function in

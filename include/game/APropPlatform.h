@@ -2,7 +2,8 @@
 #define GAME_APROGPLATFORM_H
 
 #include "game/AWorldPropAnimated.h"
-#include "game/TUnk7F0D5074.h"
+#include "toshi/T2DynamicVector.h"
+#include "game/TUnk7F14E150.h"
 #include "game/TUnk7F15000C.h"
 #include "game/TUnk7F14FDE4.h"
 
@@ -63,8 +64,10 @@ public:
     void Unk7F150758(TFLOAT a_fDistance);
 
     // The position the platform moves to (returned by value: AJellyFishSchedule
-    // copies it onto the stack before comparing it).
-    TVector4 GetUnk1C0() const { return m_oUnk1C0; }
+    // copies it onto the stack before comparing it). Not in the original's
+    // APropPlatform unit: TSTRIPPED keeps this file's out-of-line copy out of
+    // the link.
+    TVector4 GetUnk1C0() const TSTRIPPED;
 
     TINT m_iUnk170;           // 0x170
     TINT m_iUnk174;           // 0x174
@@ -97,13 +100,20 @@ public:
     TINT m_iUnk224;           // 0x224
     TINT m_iUnk228;           // 0x228
     TINT m_iUnk22C;           // 0x22C
-    TUnk7F0D5074 m_oEntries;  // 0x230
+    // The path's points. Its Size() is instanced in game/AJellyFish.cpp,
+    // Clear() and PushBack() here.
+    T2DynamicVector<TUnk7F14E150> m_oEntries; // 0x230
     TINT m_iSound;            // 0x248
     TINT m_iUnk24C;           // 0x24C
     TFLOAT m_fUnk250;         // 0x250
     TFLOAT m_fUnk254;         // 0x254
     TUINT8 m_aUnk258[0x8];    // 0x258
 };
+
+inline TVector4 APropPlatform::GetUnk1C0() const
+{
+    return m_oUnk1C0;
+}
 
 // Compatibility: keep direct member names for code that accesses the 0x1D4
 // group as flat APropPlatform members.

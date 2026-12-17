@@ -102,16 +102,16 @@ void APropPlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
                 oEntry.m_af20[3] = oEntry.m_af20[1] - 0.1f;
             m_oEntries.PushBack(oEntry);
         }
-        m_vUnk1A0 = m_oEntries.GetEntries()[0].m_oUnk10.m_oPos;
+        m_vUnk1A0 = m_oEntries.Data()[0].m_oUnk10.m_oPos;
 
-        for (TINT j = 1; j < m_oEntries.Unk7F0D5074() - 1; j++) {
+        for (TINT j = 1; j < m_oEntries.Size() - 1; j++) {
             TVector4 vBack;
-            vBack.Substract(m_oEntries.GetEntries()[j - 1].m_oUnk10.m_oPos, m_oEntries.GetEntries()[j].m_oUnk10.m_oPos);
+            vBack.Substract(m_oEntries.Data()[j - 1].m_oUnk10.m_oPos, m_oEntries.Data()[j].m_oUnk10.m_oPos);
             vBack.Normalise();
             TVector4 vForward;
-            vForward.Substract(m_oEntries.GetEntries()[j].m_oUnk10.m_oPos, m_oEntries.GetEntries()[j + 1].m_oUnk10.m_oPos);
+            vForward.Substract(m_oEntries.Data()[j].m_oUnk10.m_oPos, m_oEntries.Data()[j + 1].m_oUnk10.m_oPos);
             vForward.Normalise();
-            m_oEntries.GetEntries()[j].m_af20[4] = Unk7F28FEA4(vBack, vForward);
+            m_oEntries.Data()[j].m_af20[4] = Unk7F28FEA4(vBack, vForward);
         }
     }
 
@@ -147,17 +147,17 @@ void APropPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
 
-    if (m_iUnk170 == 1 && m_oEntries.Unk7F0D5074() > 1) {
+    if (m_iUnk170 == 1 && m_oEntries.Size() > 1) {
         if (m_iUnk1F8 == 0) {
             if (m_iUnk198 == 0) {
                 if (m_iUnk20C == 0 && m_iUnk194 == 0 && m_iUnk178 == 0)
                     Unk7F1505B0();
 
-                if (m_iUnk194 < m_oEntries.Unk7F0D5074() - 1) {
-                    m_oUnk1B0 = m_oEntries.GetEntries()[m_iUnk194].m_oUnk10.m_oPos;
-                    m_oUnk1C0 = m_oEntries.GetEntries()[++m_iUnk194].m_oUnk10.m_oPos;
+                if (m_iUnk194 < m_oEntries.Size() - 1) {
+                    m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
+                    m_oUnk1C0 = m_oEntries.Data()[++m_iUnk194].m_oUnk10.m_oPos;
                     Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
-                                m_oEntries.GetEntries()[m_iUnk194 - 1].m_af20[0]);
+                                m_oEntries.Data()[m_iUnk194 - 1].m_af20[0]);
                 } else {
                     m_iUnk20C = 0;
                     if (m_iUnk174 == 1) {
@@ -165,15 +165,15 @@ void APropPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
                             Unk7F1505B0();
                             Unk7F084118(m_vUnk1A0);
                             m_iUnk194 = 0;
-                            m_oUnk1B0 = m_oEntries.GetEntries()[m_iUnk194].m_oUnk10.m_oPos;
-                            m_oUnk1C0 = m_oEntries.GetEntries()[++m_iUnk194].m_oUnk10.m_oPos;
+                            m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
+                            m_oUnk1C0 = m_oEntries.Data()[++m_iUnk194].m_oUnk10.m_oPos;
                             Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
-                                        m_oEntries.GetEntries()[m_iUnk194 - 1].m_af20[0]);
+                                        m_oEntries.Data()[m_iUnk194 - 1].m_af20[0]);
                         } else {
-                            m_oUnk1B0 = m_oEntries.GetEntries()[m_iUnk194].m_oUnk10.m_oPos;
+                            m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
                             m_oUnk1C0 = m_vUnk1A0;
                             Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
-                                        m_oEntries.GetEntries()[m_iUnk194].m_af20[0]);
+                                        m_oEntries.Data()[m_iUnk194].m_af20[0]);
                         }
                     }
                 }
@@ -181,17 +181,17 @@ void APropPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
         } else {
             if (m_iUnk198 == 2) {
                 m_oUnk1B0 = m_vTranslation;
-                m_oUnk1C0 = m_oEntries.GetEntries()[--m_iUnk194].m_oUnk10.m_oPos;
+                m_oUnk1C0 = m_oEntries.Data()[--m_iUnk194].m_oUnk10.m_oPos;
                 Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
-                            m_oEntries.GetEntries()[m_iUnk194].m_af20[0]);
+                            m_oEntries.Data()[m_iUnk194].m_af20[0]);
                 Unk7F14FE8C();
             }
             if (m_iUnk198 == 0) {
                 if (m_iUnk194 > 0) {
-                    m_oUnk1B0 = m_oEntries.GetEntries()[m_iUnk194].m_oUnk10.m_oPos;
-                    m_oUnk1C0 = m_oEntries.GetEntries()[--m_iUnk194].m_oUnk10.m_oPos;
+                    m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
+                    m_oUnk1C0 = m_oEntries.Data()[--m_iUnk194].m_oUnk10.m_oPos;
                     Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
-                                m_oEntries.GetEntries()[m_iUnk194 + 1].m_af20[0]);
+                                m_oEntries.Data()[m_iUnk194 + 1].m_af20[0]);
                 } else {
                     m_iUnk170 = m_iUnk198;
                     m_iUnk1F8 = m_iUnk198;
@@ -202,9 +202,9 @@ void APropPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
 
         Unk7F14F90C(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
-        Unk7F14FDE4(m_oEntries.GetEntries()[m_iUnk194], a_fDeltaTime);
+        Unk7F14FDE4(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
         if (m_iUnk224 == 0)
-            Unk7F14FC98(m_oEntries.GetEntries()[m_iUnk194], a_fDeltaTime);
+            Unk7F14FC98(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
     }
 
     if (m_iSound != -1)
@@ -327,8 +327,8 @@ void APropPlatform::Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
 
 void APropPlatform::Unk7F14FE8C()
 {
-    TUnk7F0D5074 *pVector = &m_oEntries;
-    for (TINT i = 0; i < pVector->Unk7F0D5074(); i++) {
+    T2DynamicVector<TUnk7F14E150> *pVector = &m_oEntries;
+    for (TINT i = 0; i < pVector->Size(); i++) {
         TUnk7F14E150 *pEntry = (TUnk7F14E150 *)(i * 0x40 + (TUINT)pVector->m_pEntries);
         pEntry->m_af20[4] = -pEntry->m_af20[4];
     }
@@ -430,6 +430,13 @@ TBOOL APropPlatform::Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vS
     return TFALSE;
 }
 
+void APropPlatform::Unk7F150388()
+{
+    m_iUnk1D4 = 0;
+    m_iUnk1D8 = 0;
+    m_iUnk1DC = 0;
+}
+
 #undef m_iUnk1D4
 #undef m_iUnk1D8
 #undef m_iUnk1DC
@@ -437,13 +444,6 @@ TUnk7F15039CGroup::TUnk7F15039CGroup() : m_iUnk1D4(0), m_iUnk1D8(0), m_iUnk1DC(0
 #define m_iUnk1D4 m_oUnk1D4.m_iUnk1D4
 #define m_iUnk1D8 m_oUnk1D4.m_iUnk1D8
 #define m_iUnk1DC m_oUnk1D4.m_iUnk1DC
-
-void APropPlatform::Unk7F150388()
-{
-    m_iUnk1D4 = 0;
-    m_iUnk1D8 = 0;
-    m_iUnk1DC = 0;
-}
 
 void APropPlatform::Unk7F082B04(const TVector4 &a_rcColour)
 {
@@ -469,22 +469,30 @@ void APropPlatform::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         m_iUnk170 = 1;
 }
 
+// The dot product on the XZ plane. Through the inline's reference the
+// direction's x is reused afterwards but its z is read again, as in the
+// original.
+static inline TFLOAT DotProductXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
+{
+    return a_rcVec1.x * a_rcVec2.x + a_rcVec1.z * a_rcVec2.z;
+}
+
 TVector4 APropPlatform::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pUnk)
 {
     TFLOAT x = 0.0f;
     TFLOAT y = 0.0f;
     TFLOAT z = 0.0f;
-    const TFLOAT fOne = 1.0f;
+    TFLOAT fOne = 1.0f;
     if (m_iUnk198 == 1 && m_iUnk22C == 0) {
-        TFLOAT f = a_rcVec.x * m_vUnk1E0.x + a_rcVec.z * m_vUnk1E0.z;
+        TFLOAT f = DotProductXZ(a_rcVec, m_vUnk1E0);
         if (!(f <= 0.0f)) {
             z = m_vUnk1E0.z * 3.0f;
             x = m_vUnk1E0.x * 3.0f;
         }
         if (!(a_rcVec.y <= 0.0f)) {
-            y = m_vUnk1E0.y;
             x = m_vUnk1E0.x;
             z = m_vUnk1E0.z;
+            y = m_vUnk1E0.y;
         }
     }
     return TVector4(x, y, z, fOne);
@@ -538,20 +546,6 @@ void APropPlatform::Unk7F150758(TFLOAT a_fDistance)
         ASoundManager::ms_pSingleton->Unk7F03D2F4(m_iSound,
             fOne - (a_fDistance - m_fUnk254) / (m_fUnk250 - m_fUnk254));
     }
-}
-
-void TUnk7F0D5074::Clear()
-{
-    for (TINT i = 0; i < m_iNumElements; i++)
-        ((TUnk7F14E150 *)m_poElements + i)->~TUnk7F14E150();
-    m_iNumElements = 0;
-}
-
-void TUnk7F0D5074::PushBack(const TUnk7F14E150 &a_rEntry)
-{
-    Grow(1, sizeof(TUnk7F14E150));
-    new (&((TUnk7F14E150 *)m_poElements)[m_iNumElements]) TUnk7F14E150(a_rEntry);
-    m_iNumElements++;
 }
 
 
