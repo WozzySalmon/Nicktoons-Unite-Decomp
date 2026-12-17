@@ -874,5 +874,11 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   setup had the extra dependent: the next call's `mr r4,r30`); declaring
   `Create` as `void`, as OpenBarnyard does, gave the `r3` setup the same
   count and the original order (it and `UnloadLibrary` matched; the
-  callee's own code compiles the same). `tools/schedrank.py` lists the
-  dependents that only one of the two insns has, with their RTL.
+  callee's own code compiles the same). The mirror case: AZombieBase
+  `fn_7F1A4FF8` had `mr r3` first where the original sets `r4` first;
+  `AGhost::Unk7F0D8158` ends with a call, and returning that call's `TBOOL`
+  (`return ...->Unk7F0DAB34(a_pEntity);`, same code for the callee) matched
+  it. Only a callee whose return value can't be seen in its own code (it
+  returns `*this`, or the result of a call at its end) is open to this.
+  `tools/schedrank.py` lists the dependents that only one of the two insns
+  has, with their RTL.
