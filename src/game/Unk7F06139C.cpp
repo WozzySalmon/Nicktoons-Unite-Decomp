@@ -97,57 +97,52 @@ TUINT8 *TUnk7F0613D4::Unk7F06139C()
 TUnk7F0613D4::TUnk7F0613D4()
     : TViewport(TTRUE)
 {
-    TINT iOffset = 0;
-    TINT iSize = 0x80000;
-    TUINT8 *pRegion = lbl_80125780;
-    do {
-        GXInitTexCacheRegion(pRegion, 0, iOffset, 0, iSize, 0);
-        pRegion += 0x10;
-        iSize += 0x8000;
-        iOffset += 0x8000;
-    } while (pRegion <= lbl_80125780 + 0x50);
+    for (TINT i = 0; i <= 5; i++)
+        GXInitTexCacheRegion(lbl_80125780 + i * 0x10, 0, i * 0x8000, 0, 0x80000 + i * 0x8000, 0);
     m_iWidth = 0x280;
     m_iHeight = 0x1C0;
+    // DUMMYLOCAL: the original loads the int-to-float constants (the
+    // 0x4330000080000000 double into f31, 0x43300000 into r30) here, before
+    // the calls: a conversion whose result nothing uses was here, and CSE
+    // gave its constants to the conversions below. An unused
+    // TFLOAT fAspect = (TFLOAT)m_iWidth / (TFLOAT)m_iHeight; here verifies
+    // (any unused int-to-float conversion does), but unused locals are not
+    // written. See docs/prodg/floats_math.md.
     Unk8003C9A0(lbl_801257E0, 0x4B800, 0x1A400, 0xCB800, 0x1A400);
     Unk8003C9A0(lbl_801257F0, 0x65C00, 0x1A400, 0xE5C00, 0x1A400);
-    TINT iWidth = m_iWidth;
-    TINT iHeight = m_iHeight;
-    TINT iHalfWidth = static_cast<TINT>(static_cast<TFLOAT>(iWidth) * 0.5f);
-    m_aiWidth[1] = iHalfWidth;
-    m_aiWidth[0] = iHalfWidth;
     m_aiX[0] = 0;
-    m_aiX[1] = 0;
     m_aiY[0] = 0;
-    m_aiWidth[4] = iWidth;
-    m_aiHeight[0] = iHeight;
+    m_aiWidth[0] = m_iWidth;
+    m_aiHeight[0] = m_iHeight;
     m_aiX[1] = 0;
-    TINT iHalfHeight = static_cast<TINT>(static_cast<TFLOAT>(iHeight) * 0.5f);
     m_aiY[1] = 0;
-    m_aiHeight[1] = iHalfHeight;
-    TINT iQuarterWidth = static_cast<TINT>(static_cast<TFLOAT>(iHalfWidth) * 0.5f);
-    m_aiWidth[2] = iQuarterWidth;
-    TINT iQuarterHeight = static_cast<TINT>(static_cast<TFLOAT>(iHalfHeight) * 0.5f);
-    m_aiHeight[2] = iQuarterHeight;
-    m_aiHeight[3] = iQuarterHeight;
-    m_aiHeight[4] = iQuarterHeight;
-    TINT iEighthWidth = static_cast<TINT>(static_cast<TFLOAT>(iQuarterWidth) * 0.5f);
-    m_aiX[2] = iHalfWidth + iEighthWidth;
-    m_aiY[3] = iEighthWidth;
-    TINT iEighthHeight = static_cast<TINT>(static_cast<TFLOAT>(iQuarterHeight) * 0.5f);
-    m_aiX[3] = iEighthHeight;
-    m_aiY[4] = static_cast<TINT>(static_cast<TFLOAT>(iEighthWidth) * 0.5f);
-    m_aiHeight[4] = static_cast<TINT>(static_cast<TFLOAT>(iEighthHeight) * 0.5f);
+    m_aiWidth[1] = m_aiWidth[0] * 0.5f;
+    m_aiHeight[1] = m_aiHeight[0] * 0.5f;
+    m_aiX[2] = m_aiWidth[1];
+    m_aiY[2] = 0;
+    m_aiWidth[2] = m_aiWidth[1] * 0.5f;
+    m_aiHeight[2] = m_aiHeight[1] * 0.5f;
+    m_aiX[3] = m_aiX[2];
+    m_aiY[3] = m_aiHeight[2];
+    m_aiWidth[3] = m_aiWidth[2] * 0.5f;
+    m_aiHeight[3] = m_aiHeight[2] * 0.5f;
+    m_aiX[4] = m_aiX[3] + m_aiWidth[3];
+    m_aiY[4] = m_aiY[3];
+    m_aiWidth[4] = m_aiWidth[3] * 0.5f;
+    m_aiHeight[4] = m_aiHeight[3] * 0.5f;
+}
+
+// The empty overrides are in the order of the vtable slots they fill
+// (Unk05, Unk06, BeginSKU; ChangeSKU after EndSKU).
+void TUnk7F0613D4::Unk05()
+{
+}
+
+void TUnk7F0613D4::Unk06()
+{
 }
 
 void TUnk7F0613D4::BeginSKU()
-{
-}
-
-void TUnk7F0613D4::ChangeSKU(ChangeEvent *a_pEvent)
-{
-}
-
-void TUnk7F0613D4::Unk05()
 {
 }
 
@@ -220,7 +215,7 @@ void TUnk7F0613D4::EndSKU()
     }
 }
 
-void TUnk7F0613D4::Unk06()
+void TUnk7F0613D4::ChangeSKU(ChangeEvent *a_pEvent)
 {
 }
 

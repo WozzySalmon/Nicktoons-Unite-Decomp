@@ -54,7 +54,7 @@ void AModelLoader::Unk7F06095C(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
         ASkinMesh *pMesh = pShader->CreateMesh(0);
         static_cast<ASkinMeshHAL *>(pMesh)->Unk7F04A264(reinterpret_cast<TUnk7F049C5CTex *>(pData));
         TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
-        // LOOPSIZE: the original's loop is one RTL insn bigger when the loop
+        // DUMMYLOCAL: the original's loop is one RTL insn bigger when the loop
         // pass runs (72 insns in pass 2, here 71), so it leaves the format
         // string's lis in the loop. TINT iStage = 0; TINT iNumTextures = 1;
         // before the if, passed to the setters, matches (the dead set of

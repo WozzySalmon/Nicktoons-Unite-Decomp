@@ -227,7 +227,10 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
 - **No padding locals:** don't declare an unused local (one no instruction
   touches) only to recreate a gap in the original's stack frame. Leave the
   function `NonMatching` with a `// FRAMEGAP:` comment at the spot, log it
-  `parked`, and come back to it with `rg FRAMEGAP src/`.
+  `parked`, and come back to it with `rg FRAMEGAP src/`. The same goes for
+  a function that matches only with a dummy local (one that is never used,
+  or only holds a constant passed instead of the literal): `// DUMMYLOCAL:`
+  at the spot, saying what matched (`rg DUMMYLOCAL src/`).
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in the matching topic file
   under `docs/prodg/` (and add a 1-line pointer in `docs/prodg/INDEX.md`),

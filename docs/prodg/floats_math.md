@@ -277,6 +277,19 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   Nicktoons Unite!'s on/off entry set-up (fn_7F2109F4: 49 off until the
   picture record's default colour was built this way).
 
+- **The int-to-float constants loaded before calls they aren't used across**
+  (`lfd f31` of the 0x4330000080000000 double at the top, `lis r30,0x4330`
+  between two calls, both in saved registers) mean the same thing for a
+  conversion: an earlier int-to-float conversion whose result is unused or
+  folded. Every `floatsidf` makes its own two constant pseudos; CSE gives
+  the first one's to the later conversions, so they stay where the first
+  conversion was. In TUnk7F0613D4's constructor (`fn_7F0613D4`) an unused
+  `TFLOAT fAspect = (TFLOAT)m_iWidth / (TFLOAT)m_iHeight;` after the size
+  stores verifies; `m_iHeight = m_iWidth * 0.7f` (folds to 448) gets it to
+  2 differing. A folded `x * 0.5f` doesn't fit: its `0.5f` would be shared
+  too and kept in another saved FPR. Not kept (an unused local);
+  `// DUMMYLOCAL:` marks it.
+
 ## Struct copies into locals, and loop counters
 
 <!-- archive: L2374-L2379 -->

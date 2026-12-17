@@ -184,7 +184,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   makes pass 2 count 72 insns, so the format string's `lis` (lifetime 1,
   threshold 71) stays in the loop as in the original, and both verify.
   That form is not kept: locals that only hold a constant are dummy
-  temporaries (`// LOOPSIZE:` marks the spot). Use it to measure how many
+  temporaries (`// DUMMYLOCAL:` marks the spot). Use it to measure how many
   insns the original's loop had, then look for the natural code that
   gives them. A literal `1` passed to an inline setter
   (`SetTextureNum(1)`) already lives 3 insns (the inline parameter's
