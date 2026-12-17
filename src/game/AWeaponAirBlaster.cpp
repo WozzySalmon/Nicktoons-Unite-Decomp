@@ -203,7 +203,8 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         oMatrix.Unk7F2933F8(vNeg, TVector4::VEC_NEGY);
     }
     TVector4 vPosition = oMatrix.GetTranslation();
-    oMatrix.Unk7F293358(ARandom::ms_pSingleton->m_oRandom.GetFloatMax(lbl_801984D0));
+    TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
+    oMatrix.Unk7F293358(pRandom->GetFloatMax(lbl_801984D0));
     if (m_iState == 2)
         Unk7F18B8E0(1, 2, 4);
     TBOOL bGrenade = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(8), 8) == 2;
