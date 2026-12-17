@@ -8,6 +8,7 @@
 #include "toshi/TEvent.h"
 #include "toshi/TPString8.h"
 #include "toshi/T2Map.h"
+#include "toshi/T2Array.h"
 #include "toshi/TBitArray.h"
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
@@ -554,7 +555,7 @@ public:
     ASoundCameraData m_oCameraData;     // 0x8DC10
     ASoundVoiceArray m_oVoices;         // 0x8DC50
     T2DList<ASoundStream> m_oStreams;    // 0xA8C50, streams waiting to start
-    ASoundGroup m_aGroups[16];          // 0xA8C58
+    T2Array<ASoundGroup, 16> m_aGroups; // 0xA8C58
     TSoundIndexList m_oUnkA8E18;        // 0xA8E18, the free run-time sounds (0x293 to 0x2B2)
     T2ObjectPool<TSoundIndexList::Node, 0x2B3> m_oUnkA8E18Pool; // 0xA8E30, its nodes
     TINT m_iUnkAAEB0;                   // 0xAAEB0, the voice last handed out

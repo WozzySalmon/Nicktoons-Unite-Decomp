@@ -198,8 +198,7 @@ ASoundManager::~ASoundManager()
     m_oNameMap.Clear();
     m_oGroupMap.Clear();
     for (TINT i = 0; i < 16; i++) {
-        ASoundGroup *pGroups = m_aGroups;
-        Unk7F041504(&pGroups[i].m_oVoices);
+        Unk7F041504(&m_aGroups[i].m_oVoices);
     }
     m_oUnkA8E18.Clear();
     ASoundBank::DestroyAll();
@@ -653,8 +652,7 @@ TINT ASoundManager::Unk7F03CCBC(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLO
             pVoice->m_iUnk34C = a_i2;
             pVoice->m_iUnk350 = a_i3;
             pVoice->m_fUnk14 = Unk7F0412B0();
-            ASoundGroup *pGroups = m_aGroups;
-            pGroups[pSound->m_iGroup].m_oVoices.PushBack(pVoice);
+            m_aGroups[pSound->m_iGroup].m_oVoices.PushBack(pVoice);
             TUINT32 uiFlags = pSound->m_uiFlags;
             if (a_i0 == 1) {
                 uiFlags |= 1;
@@ -792,8 +790,7 @@ void ASoundManager::Unk7F03D31C(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime)
         a_fVolume = 1.0f;
     pVoice->m_fVolume = a_fVolume;
     for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
-        ASoundGroup *pGroups = m_aGroups;
-        TFLOAT fVolume = it->m_pSample->m_fVolume * pGroups[pSound->m_iGroup].m_fVolume;
+        TFLOAT fVolume = it->m_pSample->m_fVolume * m_aGroups[pSound->m_iGroup].m_fVolume;
         if (it->m_iChannel != -1)
             Unk7F03E728(3, a_fTime, pVoice, it->m_pSample, fVolume, it, 0, -1);
         else
@@ -820,8 +817,7 @@ void ASoundManager::Unk7F03D5A8(TINT a_iGroup, TFLOAT a_fVolume, TFLOAT a_fTime)
 {
     if (a_iGroup == -1)
         return;
-    ASoundGroup *pGroups = m_aGroups;
-    ASoundGroup *pGroup = &pGroups[a_iGroup];
+    ASoundGroup *pGroup = &m_aGroups[a_iGroup];
     pGroup->m_fUnk10 = pGroup->m_fVolume;
     pGroup->m_fVolume = a_fVolume;
     T2DList<ASoundVoice> &rVoices = pGroup->m_oVoices;
@@ -869,8 +865,7 @@ TFLOAT ASoundManager::Unk7F03D688(const TPString8 &a_rName)
     NameMap::Iterator it = m_oGroupMap.Find(a_rName);
     NameMap::Iterator oEnd = m_oGroupMap.End();
     if (it != oEnd) {
-        ASoundGroup *pGroups = m_aGroups;
-        fVolume = pGroups[it->m_Second].m_fVolume;
+        fVolume = m_aGroups[it->m_Second].m_fVolume;
     }
     return fVolume;
 }
@@ -967,8 +962,7 @@ void ASoundManager::Unk7F03DA64(TINT a_iVoice, TFLOAT a_fDuration, TBOOL a_bStop
         for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
             ASoundVoicePart *pPart = it;
             TFLOAT fTime = (TFLOAT)i * (a_fDuration / (TFLOAT)iSteps);
-            ASoundGroup *pGroups = m_aGroups;
-            ASoundGroup *pGroup = &pGroups[pVoice->m_pSound->m_iGroup];
+            ASoundGroup *pGroup = &m_aGroups[pVoice->m_pSound->m_iGroup];
             fVolume *= pPart->m_pSample->m_fVolume;
             fVolume *= pGroup->m_fVolume;
             if (pPart->m_iChannel != -1)
@@ -1038,8 +1032,7 @@ void ASoundManager::Unk7F03E060(const TPString8 &a_rName, TINT a_bPause)
 {
     NameMap::Iterator it = m_oGroupMap.Find(a_rName);
     if (it != m_oGroupMap.End()) {
-        ASoundGroup *pGroups = m_aGroups;
-        T2DList<ASoundVoice> *pVoices = &pGroups[it->m_Second].m_oVoices;
+        T2DList<ASoundVoice> *pVoices = &m_aGroups[it->m_Second].m_oVoices;
         for (T2DList<ASoundVoice>::Iterator itVoice = pVoices->Begin(); itVoice != pVoices->End(); ++itVoice) {
             ASoundVoice *pAll = m_oVoices.m_aVoices;
             Unk7F03DD14(itVoice - pAll, a_bPause);
@@ -1059,8 +1052,7 @@ void ASoundManager::Unk7F03E1AC(TINT a_bPause)
             for (TINT i = 0; i < 128; i++) {
                 ASoundVoice *pVoices = m_oVoices.m_aVoices;
                 ASoundVoice *pVoice = &pVoices[i];
-                ASoundGroup *pGroups = m_aGroups;
-                if (pVoice->m_pSound && pGroups[pVoice->m_pSound->m_iGroup].m_iUnk0 == 1) {
+                if (pVoice->m_pSound && m_aGroups[pVoice->m_pSound->m_iGroup].m_iUnk0 == 1) {
                     for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it)
                         fn_7F2D9A88(it->m_iChannel, 1);
                 }
@@ -1789,8 +1781,7 @@ void ASoundManager::Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iSt
         TFLOAT fVolume = pSample->m_fVolume * pRandom->GetFloatMinMax(pSample->m_fMinVolume, pSample->m_fMaxVolume);
         TMath::Clip(fVolume, 0.0f, 1.0f);
         TFLOAT fPitch = pRandom->GetFloatMinMax(pSample->m_fMinPitch, pSample->m_fMaxPitch);
-        ASoundGroup *pGroups = m_aGroups;
-        TFLOAT fGroupVolume = fVolume * pGroups[pSound->m_iGroup].m_fVolume;
+        TFLOAT fGroupVolume = fVolume * m_aGroups[pSound->m_iGroup].m_fVolume;
         TFLOAT fDelay = 0.0f;
         if (!(a_uiFlags & 0x10) && a_pVoice->m_iUnk348 == -1) {
             TFLOAT fVarDelay = pSample->m_fVarDelay;
@@ -1886,9 +1877,8 @@ void ASoundManager::Unk7F040BB8(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iT
     TFLOAT fVolume = pSample->m_fVolume * pRandom->GetFloatMinMax(pSample->m_fMinVolume, pSample->m_fMaxVolume);
     TMath::Clip(fVolume, 0.0f, 1.0f);
     TFLOAT fPitch = pRandom->GetFloatMinMax(pSample->m_fMinPitch, pSample->m_fMaxPitch);
-    ASoundGroup *pGroups = m_aGroups;
     TVector3 vParams;
-    vParams.x = fVolume * pGroups[pSound->m_iGroup].m_fVolume;
+    vParams.x = fVolume * m_aGroups[pSound->m_iGroup].m_fVolume;
     vParams.y = fPitch;
     vParams.z = 0.0f;
     TFLOAT fVarDelay = pSample->m_fVarDelay;

@@ -81,9 +81,10 @@ Follow-up (same unit): `AFadeTransitionState::OnUpdate` (`fn_7F1C7A24`) verifies
   an early `return TFALSE` on a failed load. The group pause `Unk7F03E060`
   matches with the voice array's pointer local declared inside the loop
   (outside it, the subtraction reassociates). The global pause `Unk7F03E1AC`
-  needs both voice loops' pointer locals inside the loop and the group array
-  pointer after the voice; it is still 4 off (group index in r0, word in r9;
-  the original has them the other way round).
+  needs both voice loops' pointer locals inside the loop; it and the
+  destructor verify since the group array is a `T2Array<ASoundGroup, 16>`
+  indexed through `operator[]` (the index then takes r9, as in the original;
+  `docs/prodg/inlines_calls_args.md`, "`T2Array::operator[]`").
 
 <!-- archive: L14598-L14626 -->
 - `game/Unk7F037D6C`: the per-voice pause `Unk7F03DD14` matches. OpenBarnyard's
@@ -179,8 +180,9 @@ Follow-up (same unit): `AFadeTransitionState::OnUpdate` (`fn_7F1C7A24`) verifies
 <!-- archive: L14693-L14724 -->
 - `game/Unk7F037D6C`: the constructor (`__13ASoundManager`, fn_7F03AE80)
   matches, and the create functions are now compiled (`TDEFINE_CLASS`).
-  The destructor (fn_7F03B314) is 5 off: the addresses of the group map
-  (0x9C) and the command pool (0x24) swap r22/r23; the rest matches.
+  The destructor (fn_7F03B314) verifies with the group array as a
+  `T2Array` (it was 5 off: the group map (0x9C) and the command pool (0x24)
+  addresses swapped r22/r23).
   - Layout found: `ASoundManager` derives from `TTask` and
     `TSingleton<ASoundManager>` (the 4 bytes at 0x20; `lbl_80195730` is
     `_t10TSingleton1Z13ASoundManager.ms_pSingleton`). The sounds and the
