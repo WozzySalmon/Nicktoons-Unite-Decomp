@@ -238,6 +238,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   indexing the plain member array gave the original's order
   (TUnk7F059C10 `fn_7F05A23C`, after pointer locals, walks and loop forms
   had all failed). Try it when the givs of a member-array loop swap.
+  It also merged a struct copy's destination giv into the element's
+  pointer (Unk7F1E28BC `fn_7F1E29F0`: `TUnk7F1DE9D0 &rBeam =
+  m_aoBeams[i].m_oBeam; rBeam.m_vUnk40 = Unk7F1E3000(i);`), which with a
+  plain array stayed a second loop pointer whatever the spelling.
 
 <!-- archive: L772-L792 -->
 - **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`

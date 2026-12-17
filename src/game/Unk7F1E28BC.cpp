@@ -50,16 +50,11 @@ void TUnk7F1E28BC::Unk7F1E29F0(TFLOAT a_fDeltaTime)
         break;
     }
     for (TINT i = 0; i < 4; i++) {
-        TUnk7F1E30B4 *pBeam = &m_aoBeams[i];
-        TBOOL bActive = pBeam->m_oBeam.m_iUnk78 != 0;
+        TUnk7F1DE9D0 &rBeam = m_aoBeams[i].m_oBeam;
+        TBOOL bActive = rBeam.m_iUnk78 != 0;
         if (bActive == TTRUE) {
-            TVector4 vStart = Unk7F1E3000(i);
-            pBeam->m_oBeam.m_vUnk40.x = vStart.x;
-            pBeam->m_oBeam.m_vUnk40.y = vStart.y;
-            pBeam->m_oBeam.m_vUnk40.z = vStart.z;
-            pBeam->m_oBeam.m_vUnk40.w = vStart.w;
-            TVector4 vEnd = Unk7F1E2F14(i);
-            pBeam->m_oBeam.Unk7F1DF154(vEnd, a_fDeltaTime);
+            rBeam.m_vUnk40 = Unk7F1E3000(i);
+            rBeam.Unk7F1DF154(Unk7F1E2F14(i), a_fDeltaTime);
         }
     }
 }
@@ -179,3 +174,7 @@ TUnk7F1E30B4::TUnk7F1E30B4()
     TString8 oName2("fx_shrinkrayadd", 0);
     m_oBeam.Unk7F1DEA7C(oName1, oName2, lbl_8019711C, 1.0f, 2.5f, 0.5f);
 }
+
+// Stand-in for the constant of a function stripped from the retail build
+// (the -1.0f between the beam constructor's constants and the vtable).
+static TSTRIPPED TFLOAT Unk7F1E28BC_StrippedMinusOne() { return -1.0f; }
