@@ -507,7 +507,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   An initialised global variable counts too: defined above `GetClass` it
   names the pair (`_GLOBAL_.I.s_fAPlayerBehaviourSpeed`), so a unit's
   `.sdata` definitions go after the first function when the original's
-  pair is named after `GetClass` (APlayerBehaviour).
+  pair is named after `GetClass` (APlayerBehaviour). A `TSTRIPPED`
+  stand-in function above it names the pair unless it is `static`
+  (AWeaponGhostMace).
 
 <!-- archive: L1785-L1790 -->
 - `&m_aArray[i]` is turned into pointer arithmetic by the front end and
