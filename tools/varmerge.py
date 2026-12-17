@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Try one shared variable where a function declares the same one in several blocks.
 
-Usage: tools/varmerge.py [--apply] [--rename | --reuse | --split] FILE...
+Usage: tools/varmerge.py [--apply] [--rename | --reuse | --split | --dead] FILE...
 
 ProDG gives every declaration its own pseudo register, so two sibling
 blocks that each declare `TINT i` (or `TUnk *pProperty`) get two variables
@@ -34,6 +34,13 @@ With --split it tries `TYPE x = a OP b;` as `TYPE x = a; x OP= b;`
 (the operator applied last is split off): one variable assigned twice, so
 the loaded `a` and the result share a register (AAINodeHash::Hash:
 `TFLOAT fYL = vPosition.z; fYL += m_fOffsetY;`, 9 -> 6 differing).
+
+With --dead it tries `TYPE b = <expression>;` where an earlier variable
+`a` of the same type is in scope and not used after that statement (and
+not used around a loop the statement is in): the statement assigns to `a`
+and the rest of `b`'s block uses `a` (TUnk7F21A4EC::Render: one
+`TFLOAT *pFloats` for two objects' arrays, `pFloats = m_pUnk94->...` after
+the first one's stores, 6 -> 0 differing).
 
 Read each kept change: write the declaration where the first use is
 before committing (the top of the body is only where the script puts it).
@@ -219,6 +226,64 @@ def reuse_candidates(text):
                 yield (start, old + "<-" + new_name, typ, text[:start] + new + text[end:])
 
 
+LOOP_RE = re.compile(r"\b(for|while) \(|\bdo\b\s*\{")
+
+
+def loops(body):
+    """(start, end) of each loop statement in a function body."""
+    out = []
+    for m in LOOP_RE.finditer(body):
+        if m.group(1):
+            out.append((m.start(), scope_end(body, m.start(), True)))
+        else:
+            brace = body.index("{", m.start())
+            out.append((m.start(), scope_end(body, brace + 1, False)))
+    return out
+
+
+def dead_candidates(text):
+    """`TYPE b = <expression>;` where an earlier `TYPE a` in scope is not
+    used after it: assign to `a` and use `a` for `b` in the rest of b's block."""
+    for start, end in functions(text):
+        body = text[start:end]
+        sig_start = text.rfind("\n", 0, text.rfind("(", 0, start)) + 1
+        sig = text[sig_start:start]
+        decls = []
+        for m in re.finditer(r"(" + TYPE + r")(\w+)\s*[,)=]", sig):
+            decls.append((-1, m.group(1).strip(), m.group(2), len(body), None))
+        for m in DECL_RE.finditer(body):
+            line_start = body.rfind("\n", 0, m.start()) + 1
+            if body[line_start:m.start()].strip():
+                continue
+            decls.append((m.start(), m.group(1).strip(), m.group(2), scope_end(body, m.start(), False), m))
+        loop_list = loops(body)
+        for pb, typ, nb, eb, mb in decls:
+            if mb is None or mb.group(3) != " = ":
+                continue
+            stmt_end = body.find(";\n", mb.end())
+            if stmt_end < 0 or stmt_end > eb:
+                continue
+            expr = body[mb.end():stmt_end]
+            word_b = re.compile(r"\b" + re.escape(nb) + r"\b")
+            for pa, ta, na, ea, ma in decls:
+                if pa >= pb or ta != typ or na == nb or ea < pb:
+                    continue
+                word_a = re.compile(r"\b" + re.escape(na) + r"\b")
+                if word_a.search(body[stmt_end:]):
+                    continue  # a is still used later
+                if re.search(r"&\s*" + re.escape(na) + r"\b", body):
+                    continue  # its address is taken
+                unsafe = False
+                for ls, le in loop_list:
+                    if ls < pb < le and pa < ls and word_a.search(body[ls:pb]):
+                        unsafe = True  # a is used before b inside a loop around both
+                if unsafe:
+                    continue
+                seg = word_b.sub(na, body[stmt_end:eb])
+                new = body[:mb.start()] + na + " = " + expr + seg + body[eb:]
+                yield (start, na + "<=" + nb, typ, text[:start] + new + text[end:])
+
+
 PRECEDENCE = {"|": 1, "^": 2, "&": 3, "<<": 4, ">>": 4, "+": 5, "-": 5, "*": 6, "/": 6}
 
 
@@ -295,7 +360,8 @@ def main():
     rename = "--rename" in args
     reuse = "--reuse" in args
     split = "--split" in args
-    files = [a for a in args if a not in ("--apply", "--rename", "--reuse", "--split")]
+    dead = "--dead" in args
+    files = [a for a in args if a not in ("--apply", "--rename", "--reuse", "--split", "--dead")]
     if not files:
         sys.exit(__doc__)
     global candidates
@@ -305,6 +371,8 @@ def main():
         candidates = reuse_candidates
     if split:
         candidates = split_candidates
+    if dead:
+        candidates = dead_candidates
     for path in files:
         original = open(path).read()
         if not list(candidates(original)):
