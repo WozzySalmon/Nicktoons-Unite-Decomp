@@ -258,6 +258,11 @@ OpenBarnyard's `Toshi/TBitField.h` (`include/toshi/TBitField.h`): an array of
 compiles to `li rN,0; lwzx; ori|rlwinm; stwx` even for a constant bit, which
 identifies it in the original. `TFileLexerUTF8`'s flags at 0xE8 are a
 `TBitField<32>` (bit numbers `FLAG_COMMENTS` 0 to `FLAG_LOWERCASE` 3).
+`Clear()` is the constructor's up-counting loop again (OpenToshi's
+`T2_FOREACH_ARRAY`). AEnemy's constructor matches with either loop form,
+but AProjectileDoodleBob's constructor and
+`AAIBehaviour::Unk8` (which load the stored 0 before the count) matched only
+with the up-counting form.
 
 
 ## Sorted arrays (`TSortedArray<T, SortResults>`, toshi/TSortedArray.h)

@@ -27,11 +27,15 @@ public:
             m_Values[a_iBitNum / MIN_NUM_BITS] &= ~uiBit;
     }
 
-    // Clears every bit (AEnemy's constructor: the loop counts down with a
-    // compare of the pointer, unlike the constructor's).
+    // Clears every bit: the same loop as the constructor (OpenToshi's
+    // T2_FOREACH_ARRAY). Where it is inlined decides the shape: in a
+    // constructor body after the member initialisers (AProjectileDoodleBob,
+    // AAIBehaviour::Unk8) it counts the index down with `subic.`, loading the
+    // stored 0 before the count; elsewhere (AEnemy's constructor) loop.c
+    // turns it into a pointer compare.
     void Clear()
     {
-        for (TINT i = (TINT)(sizeof(m_Values) / sizeof(*m_Values)) - 1; i >= 0; i--)
+        for (TINT i = 0; i < (TINT)(sizeof(m_Values) / sizeof(*m_Values)); i++)
             m_Values[i] = 0;
     }
     TBOOL IsSet(TINT a_iBitNum) const
