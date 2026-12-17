@@ -2625,3 +2625,5 @@ Unk7F04AAFC__13ASpriteShaderfffffffffffff	game/ASpriteShader	7F04AAFC	deepseek-v
 fn_7F205A24	game/TUnk80195DE0	7F205A24	deepseek-v4.1-flash	2026-12-14	nochange	job:game_TUnk80195DE0_ds1214
 LoadSounds__14ASoundBankFile	game/Unk7F044684	7F0446F4	deepseek-v4.1-flash	2026-12-14	nochange	job:game_Unk7F044684_ds1214
 LoadSounds__13ASoundBankDir	game/Unk7F044684	7F045690	deepseek-v4.1-flash	2026-12-14	nochange	job:game_Unk7F044684_ds1214
+Unk01__12TUnk7F00E674	game/Unk7F00E674	7F00E6CC	claude	2026-12-17	matched	uiColour3's channels converted into TINT locals first: the alpha's lwz then precedes or(r,g) (scheduler tie broken by insn order); linked
+OnInsertion__18AGoddardSlotSelect	game/AGoddardSlotSelect	7F1D7E78	claude	2026-12-17	matched	same uiColour3 channel locals as TUnk7F00E674::Unk01; functions put in the original's order (OnUpdate, OnInsertion first) to link

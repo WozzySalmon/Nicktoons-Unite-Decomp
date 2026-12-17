@@ -826,3 +826,17 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   kept (it jumps to the switch's end, not to the shared return), with
   `return` cross-jumping merges the copies the way the original does
   (AGoddardSaveState::OnUpdate, matched after a long time 2 instructions off).
+
+- **Packing four float channels: convert into locals first when the last
+  channel's `lwz` comes earlier.** In `(TINT)(r * 255.0f) << 24 | (TINT)(g *
+  255.0f) << 16 | (TINT)(b * 255.0f) << 8 | (TINT)(a * 255.0f)` the RTL
+  order is convert r, g, then `or(r, g)`, then convert b, a. The alpha's
+  `lwz` from the shared conversion slot and `or rR,rR,rG` tie in both
+  scheduling passes (same priority, register weight and number of
+  dependents), so the earlier insn wins: the `or`. The original loads the
+  alpha first: `TINT iR = ...; TINT iG = ...; TINT iB = ...; TINT iA = ...;
+  colour = iR << 24 | iG << 16 | iB << 8 | iA;` puts all four conversions
+  before the `or`s (TUnk7F00E674::Unk01 and AGoddardSlotSelect::OnInsertion,
+  2 off each, both matched and linked). To find such a tie, compile with
+  `-dS -dR -fsched-verbose-4` and read the ready lists (the last entry is
+  picked first).

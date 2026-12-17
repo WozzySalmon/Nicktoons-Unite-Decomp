@@ -65,41 +65,7 @@ void AGoddardSlotSelect::Unk7F1D7B78(AGoddardSaveState *a_pState, TUnk7F240314 *
     m_pUnk60 = a_pMemory;
 }
 
-void AGoddardSlotSelect::Unk7F1D8740()
-{
-    if (m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState)
-        m_iStep144 = 2;
-    else
-        m_iStep144 = 1;
-}
-
-void Unk7F1D8838(TUnk7F1D8838Data *a_pData)
-{
-    TINT iIndex = a_pData->m_iIndex;
-    AGoddardSlotSelect *pOwner = a_pData->m_pOwner;
-    pOwner->m_iSlot64 = iIndex;
-    if (iIndex <= 2)
-        a_pData->m_pOwner->Unk7F1D8740();
-}
-
-TBOOL AGoddardSlotSelect::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
-{
-    TBOOL bResult = TTRUE;
-    return AGameState::ProcessCommand(a_iCommand, a_pEvent) ? bResult
-        : m_pMenu148->ProcessCommand(a_iCommand, a_pEvent);
-}
-
-void AGoddardSlotSelect::OnActivate()
-{
-    if (m_pMenu148)
-        m_pMenu148->Unk7F210220(1);
-}
-
-void AGoddardSlotSelect::OnDeactivate()
-{
-    if (m_pMenu148)
-        m_pMenu148->Unk7F210220(0);
-}
+void Unk7F1D8838(TUnk7F1D8838Data *a_pData);
 
 TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
 {
@@ -191,10 +157,11 @@ void AGoddardSlotSelect::OnInsertion()
     TUINT32 uiColour2 = (TINT)(pColours->m_fUnk1C * 255.0f) << 24 |
                         (TINT)(pColours->m_fUnk20 * 255.0f) << 16 |
                         (TINT)(pColours->m_fUnk24 * 255.0f) << 8 | 0xFF;
-    TUINT32 uiColour3 = (TINT)(pColours->m_fUnk00 * 255.0f) << 24 |
-                        (TINT)(pColours->m_fUnk04 * 255.0f) << 16 |
-                        (TINT)(pColours->m_fUnk08 * 255.0f) << 8 |
-                        (TINT)(pColours->m_fUnk0C * 255.0f);
+    TINT iR = (TINT)(pColours->m_fUnk00 * 255.0f);
+    TINT iG = (TINT)(pColours->m_fUnk04 * 255.0f);
+    TINT iB = (TINT)(pColours->m_fUnk08 * 255.0f);
+    TINT iA = (TINT)(pColours->m_fUnk0C * 255.0f);
+    TUINT32 uiColour3 = iR << 24 | iG << 16 | iB << 8 | iA;
 
     TINT i;
     for (i = 0; i <= 2; i++) {
@@ -268,6 +235,33 @@ void AGoddardSlotSelect::OnInsertion()
     AGameState::OnInsertion();
 }
 
+void AGoddardSlotSelect::OnDeactivate()
+{
+    if (m_pMenu148)
+        m_pMenu148->Unk7F210220(0);
+}
+
+void AGoddardSlotSelect::OnActivate()
+{
+    if (m_pMenu148)
+        m_pMenu148->Unk7F210220(1);
+}
+
+TBOOL AGoddardSlotSelect::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    TBOOL bResult = TTRUE;
+    return AGameState::ProcessCommand(a_iCommand, a_pEvent) ? bResult
+        : m_pMenu148->ProcessCommand(a_iCommand, a_pEvent);
+}
+
+void AGoddardSlotSelect::Unk7F1D8740()
+{
+    if (m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState)
+        m_iStep144 = 2;
+    else
+        m_iStep144 = 1;
+}
+
 void AGoddardSlotSelect::Unk7F1D8778()
 {
     for (TINT i = 0; i <= 2; i++) {
@@ -278,4 +272,13 @@ void AGoddardSlotSelect::Unk7F1D8778()
         }
     }
     m_pMenu148->Unk7F20F970(0, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
+}
+
+void Unk7F1D8838(TUnk7F1D8838Data *a_pData)
+{
+    TINT iIndex = a_pData->m_iIndex;
+    AGoddardSlotSelect *pOwner = a_pData->m_pOwner;
+    pOwner->m_iSlot64 = iIndex;
+    if (iIndex <= 2)
+        a_pData->m_pOwner->Unk7F1D8740();
 }

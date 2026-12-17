@@ -66,10 +66,11 @@ void TUnk7F00E674::Unk01()
     TUINT32 uiColour2 = (TINT)(pColours->m_fUnk1C * 255.0f) << 24 |
                         (TINT)(pColours->m_fUnk20 * 255.0f) << 16 |
                         (TINT)(pColours->m_fUnk24 * 255.0f) << 8 | 0xFF;
-    TUINT32 uiColour3 = (TINT)(pColours->m_fUnk00 * 255.0f) << 24 |
-                        (TINT)(pColours->m_fUnk04 * 255.0f) << 16 |
-                        (TINT)(pColours->m_fUnk08 * 255.0f) << 8 |
-                        (TINT)(pColours->m_fUnk0C * 255.0f);
+    TINT iR = (TINT)(pColours->m_fUnk00 * 255.0f);
+    TINT iG = (TINT)(pColours->m_fUnk04 * 255.0f);
+    TINT iB = (TINT)(pColours->m_fUnk08 * 255.0f);
+    TINT iA = (TINT)(pColours->m_fUnk0C * 255.0f);
+    TUINT32 uiColour3 = iR << 24 | iG << 16 | iB << 8 | iA;
 
     for (TINT i = 0; i <= 2; i++) {
         m_aEntries[i].m_pScreen = this;
