@@ -61,8 +61,7 @@ struct TUnk7F23BF28 {
 
     TUINT8 m_cUnk00;
     TINT m_iUnk04;
-    TUINT8 m_aUnk08[0x8];
-    TMatrix44 m_oUnk10;
+    TMatrix44 m_oUnk10 __attribute__((aligned(16))); // 0x10
     TBitField<32> m_oUnk50;
     TINT m_iUnk54;           // 0x54: the entity's 0x24 flags, kept for the end
     TUINT8 m_aUnk58[0x8];

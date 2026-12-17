@@ -287,6 +287,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1128-L1128 -->
 - **A 16-byte aligned member rounds the class size up.** The original allocates `TViewport` with 0x440 bytes and its subclass's data starts at 0x440, while its vtable pointer is at 0x430: the projection matrix in its render context is `__attribute__((aligned(16)))`, which pads the class from 0x434 to 0x440.
 
+- **An array element's field store that reuses the load's `add rX, base, index`:**
+  for `a[i].f = v` with `f` a word, GCC adds the field's offset to the base
+  first and the index last (`addi r9,r3,0xA4; stwx r0,r9,r10`) when the
+  element type's alignment is the field's (4). When the element is 16-aligned
+  the store is `(base + index) + offset` like the load, and CSE shares the
+  sum: `add r10,r3,r0; lbz r9,0xA0(r10); ...; stw r0,0xA4(r10)`. An element
+  with unused bytes before a matrix or vector at 0x10 is a hint: write the
+  member `__attribute__((aligned(16)))` instead of a padding array
+  (ASSeqController `Unk7F23BF64`, 20 -> 0; reference, pointer and `a + i`
+  spellings of the store don't help).
+
 ## Findings from ATimmy
 
 <!-- archive: L1133-L1133 -->

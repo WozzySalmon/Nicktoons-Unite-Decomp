@@ -491,6 +491,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   for, while, `0 < i--`, `!(i-- <= 0)`, `--i >= 0` and the parameter as
   the counter all keep the copy.
 
+- **A search loop the loop pass skips (`mulli` on every pass, invariants
+  reloaded, the first element tested before the loop with `i = 0` folded):**
+  `for (i = 0; i < 16; i++) { if (a[i].f == x) { ...; break; } }`. The
+  `break` makes the compare and the found block part of the rotated exit
+  code, jump.c copies that code to the loop's top, and the copy's `bne`
+  enters the loop at the increment, so loop.c logs "ignored due to
+  multiple entry points" and does no strength reduction. With `return`
+  instead of `break` the loop is strength-reduced (`bdnz`, 13
+  instructions). ASSeqController `Unk7F23BF64` (with the 16-aligned
+  element, see regs_loads_stores.md).
+
 <!-- archive: L1896-L1902 -->
 - **A reference local in a loop keeps a separate pointer induction
   variable:** in `for (i = 0; i < 4; i++) { Entry &rEntry = m_aEntries[i];

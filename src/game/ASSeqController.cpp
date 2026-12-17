@@ -475,16 +475,10 @@ TUnk7F23BF28 *ASSeqController::Unk7F23BF28()
 
 void ASSeqController::Unk7F23BF64(TUnk7F23BF28 *a_pSlot)
 {
-    TUnk7F23BF28 *pSlot = m_aUnkA0;
-    if (pSlot->m_cUnk00 == a_pSlot->m_cUnk00) {
-        pSlot->m_iUnk04 = 0;
-        return;
-    }
-    for (TINT i = 1; i <= 15; i++) {
-        pSlot = &m_aUnkA0[i];
-        if (pSlot->m_cUnk00 == a_pSlot->m_cUnk00) {
-            pSlot->m_iUnk04 = 0;
-            return;
+    for (TINT i = 0; i < 16; i++) {
+        if (m_aUnkA0[i].m_cUnk00 == a_pSlot->m_cUnk00) {
+            m_aUnkA0[i].m_iUnk04 = 0;
+            break;
         }
     }
 }
