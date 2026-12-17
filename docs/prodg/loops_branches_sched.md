@@ -28,6 +28,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A loop index in its own variable:** `for (TINT i = 0; ...)` per loop, not
   one `TINT i` shared by all loops, gives the original's register numbers for
   the index and the byte-offset induction variable (`r28`/`r29`).
+  The reverse happens too: `TUnk80195960::Unk7F071978` (fn_7F071978) matched
+  only with `TINT n;` declared at the top of the block, next to `TINT j;`, and
+  used by two `for (n = 0; ...)` loops. With `for (TINT n = 0; ...)` the
+  copy of `n + 1` and the area pointer computed in the loop body swapped
+  `r25`/`r26`. When the only difference is two registers swapped between a
+  loop's counter and a value in its body, try both places for the counter.
 
 <!-- archive: L432-L434 -->
 - **`switch` over `if`/`else if` on small constants:** `cmpwi; beq; cmpwi; beq;

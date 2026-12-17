@@ -656,6 +656,7 @@ TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOA
         TINT iNeighbours = pArea->m_oNeighbours.GetCount();
         iNodes = m_pUnk168->m_iNodeCount;
         TINT j;
+        TINT n;
         for (j = 0; j < iNodes; j++) {
             if (m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pArea->m_iUnk00) {
                 TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
@@ -666,7 +667,7 @@ TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOA
                 }
             }
         }
-        for (TINT n = 0; n < iNeighbours; n++) {
+        for (n = 0; n < iNeighbours; n++) {
             TUnk7F06BDA4Area *pOther = &m_pUnk168->m_pAreas[pArea->m_oNeighbours.m_aiItems[n]];
             for (j = 0; j < iNodes; j++) {
                 if (m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 3 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pOther->m_iUnk00) {
@@ -689,7 +690,7 @@ TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOA
                 }
             }
         }
-        for (TINT n = 0; n < iNeighbours; n++) {
+        for (n = 0; n < iNeighbours; n++) {
             TUnk7F06BDA4Area *pOther = &m_pUnk168->m_pAreas[pArea->m_oNeighbours.m_aiItems[n]];
             for (j = 0; j < iNodes; j++) {
                 if (j != a_piOut[0] && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 3 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pOther->m_iUnk00) {
