@@ -362,53 +362,53 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:444` (L1851-L1851) — An empty case can leave no compare and still shape the tree
 - `loops_branches_sched.md:447` (L1852-L1852) — A case with its own copy of another case's body is its own tree node
 - `loops_branches_sched.md:450` (L1859-L1865) — Loop bound in a local (`blt N` vs `ble N-1`)
-- `loops_branches_sched.md:459` (L1875-L1884) — A loop entered with `b` to a test at its bottom
-- `loops_branches_sched.md:471` (L1896-L1902) — **A reference local in a loop keeps a separate pointer induction
-- `loops_branches_sched.md:479` — a loop test load that keeps the field offset (two pointer registers): read the field through an inline getter (its `this` is the element base)
-- `loops_branches_sched.md:493` (L2075-L2075) — Float tests in an `||` of `&&`s
-- `loops_branches_sched.md:496` (L2083-L2085) — Empty `case` labels in a switch
-- `loops_branches_sched.md:501` (L2115-L2117) — Reading a singleton per branch
-- `loops_branches_sched.md:506` (L2124-L2127) — Block order of a two-value tail
-- `loops_branches_sched.md:513` (L2148-L2153) — Duplicated tails merge only with one variable
-- `loops_branches_sched.md:521` (L2154-L2160) — A search loop with an early exit: inline with `return`, not `break`.
-- `loops_branches_sched.md:530` (L2161-L2165) — A counted fill loop written forwards comes out backwards.
-- `loops_branches_sched.md:539` (L2370-L2373) — **A `for` loop with its own counter is turned into `mtctr`/`bdnz`; a
-- `loops_branches_sched.md:544` — A loop's entry test compares a register with the bound (`n > i` keeps the folded 0)
-- `loops_branches_sched.md:559` (L2410-L2416) — A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`
-- `loops_branches_sched.md:568` (L2424-L2430) — A switch whose compare tree starts at the larger value
-- `loops_branches_sched.md:577` (L2435-L2442) — A switch branch that lands inside another case's code
-- `loops_branches_sched.md:588` (L2478-L2480) — Separate cases with identical bodies
-- `loops_branches_sched.md:595` (L2515-L2518) — Range tests
-- `loops_branches_sched.md:603` (L2536-L2541) — Where a shared tail lands
-- `loops_branches_sched.md:613` (L2571-L2573) — Explicit cases that do nothing
-- `loops_branches_sched.md:618` (L2581-L2584) — Declaring a vector before the loop
-- `loops_branches_sched.md:624` (L2585-L2591) — A reference to a member taken inside the loop body copies its base.
-- `loops_branches_sched.md:633` (L2598-L2600) — Two blocks the original repeats are written out twice
-- `loops_branches_sched.md:640` (L2737-L2746) — Neighbouring case labels become a range test
-- `loops_branches_sched.md:651` (L2747-L2752) — Bit toggle shape
-- `loops_branches_sched.md:659` (L2753-L2757) — Vtable order follows class definition order (reversed)
-- `loops_branches_sched.md:671` (L2758-L2767) — **Two constant stores in an if/else become "load one, maybe the other,
-- `loops_branches_sched.md:682` — A ternary store vs an if/else of stores: the if/else lets the next statement's global load move above `mr r3,this`
-- `loops_branches_sched.md:690` — A float picked from one of two globals: an `extern const` load is hoisted above the branch, a non-`const` (`.sdata`) global keeps one load per arm
-- `loops_branches_sched.md:703` (L2768-L2773) — **A constant's place in the pool follows where its value is first
-- `loops_branches_sched.md:711` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
-- `loops_branches_sched.md:719` — A loop's `if (c) { ...; break; }` block moved to the end of the function needs a barrier there (`return;`)
-- `loops_branches_sched.md:748` — Reading a loop's induction registers: pointer compare with no entry test = index loop; increment order follows explicit `p++, i++`; sums through two references; a reversed `for` puts its counter `li` after hoisted constants; a constant hoisted only in loop pass 2 means the loop was smaller
-- `loops_branches_sched.md:786` — A local struct declared inside a loop keeps its address in a saved register; declared before it, each call recomputes `addi rN,r1,off`
-- `loops_branches_sched.md:791` — Replace hand-made byte offsets with plain indexing in loops
-- `loops_branches_sched.md:795` (new) — **An array index rebuilt each pass instead of a stepped pointer: the loop counter is assigned again in the loop (no strength reduction)**
-- `loops_branches_sched.md:807` — A compiled-out assert can leave its null test behind (`cmpwi cr4` before a call)
-- `loops_branches_sched.md:815` — `it != end` loop with a materialised TBOOL test: write `operator!=` as `!(*this == it)`
-- `loops_branches_sched.md:832` — loop tested at the top and ending `b top` (not rotated): put the exit in the body's `else break;`
-- `loops_branches_sched.md:841` — `lhz r0; mr rN,r0` copy: the char comes from an inline `operator[]`, not a direct array read
-- `loops_branches_sched.md:849` — A constant hoisted out of a loop in the original: an inline sets it into a local early (longer lifetime)
-- `loops_branches_sched.md:863` — two induction registers in a `"...%d"` name loop: loop from 0 and pass `i + 2`
-- `loops_branches_sched.md:870` — `mr r3, rThis` before the first call: the original has an early return (a label before the call), not the body inside an `if`
-- `loops_branches_sched.md:877` — `return` instead of `break` in a case ending like an earlier early return: the copies cross-jump as in the original
-- `loops_branches_sched.md:885` — code after an if/else scheduled as if in each branch (call arg order, result stored from `r3`): the source had a copy in each branch (cross-jumping runs after sched2)
-- `loops_branches_sched.md:903` — packing four float channels into a colour: convert into locals first when the alpha's `lwz` comes before the first `or` (scheduler tie broken by insn order)
-- `loops_branches_sched.md:924` — a store with extra dependents wins a scheduling tie: the pending-list flush after 33 memory accesses (anti deps on every later access)
-- `loops_branches_sched.md:939` — `r3`/`r4` argument setup swapped before a call: a callee declared non-`void` (should be `void`) moves an output dependence and flips the scheduling tie
+- `loops_branches_sched.md:459` (L1875-L1884) — A loop entered with `b` to a test at its bottom (a `break` within 30 insns of the exit test is rotated too: leave with `goto done;` when the found case jumps out)
+- `loops_branches_sched.md:478` (L1896-L1902) — **A reference local in a loop keeps a separate pointer induction
+- `loops_branches_sched.md:486` — a loop test load that keeps the field offset (two pointer registers): read the field through an inline getter (its `this` is the element base)
+- `loops_branches_sched.md:500` (L2075-L2075) — Float tests in an `||` of `&&`s
+- `loops_branches_sched.md:503` (L2083-L2085) — Empty `case` labels in a switch
+- `loops_branches_sched.md:508` (L2115-L2117) — Reading a singleton per branch
+- `loops_branches_sched.md:513` (L2124-L2127) — Block order of a two-value tail
+- `loops_branches_sched.md:520` (L2148-L2153) — Duplicated tails merge only with one variable
+- `loops_branches_sched.md:528` (L2154-L2160) — A search loop with an early exit: inline with `return`, not `break`.
+- `loops_branches_sched.md:537` (L2161-L2165) — A counted fill loop written forwards comes out backwards.
+- `loops_branches_sched.md:546` (L2370-L2373) — **A `for` loop with its own counter is turned into `mtctr`/`bdnz`; a
+- `loops_branches_sched.md:551` — A loop's entry test compares a register with the bound (`n > i` keeps the folded 0)
+- `loops_branches_sched.md:566` (L2410-L2416) — A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`
+- `loops_branches_sched.md:575` (L2424-L2430) — A switch whose compare tree starts at the larger value
+- `loops_branches_sched.md:584` (L2435-L2442) — A switch branch that lands inside another case's code
+- `loops_branches_sched.md:595` (L2478-L2480) — Separate cases with identical bodies
+- `loops_branches_sched.md:602` (L2515-L2518) — Range tests
+- `loops_branches_sched.md:610` (L2536-L2541) — Where a shared tail lands
+- `loops_branches_sched.md:620` (L2571-L2573) — Explicit cases that do nothing
+- `loops_branches_sched.md:625` (L2581-L2584) — Declaring a vector before the loop
+- `loops_branches_sched.md:631` (L2585-L2591) — A reference to a member taken inside the loop body copies its base.
+- `loops_branches_sched.md:640` (L2598-L2600) — Two blocks the original repeats are written out twice
+- `loops_branches_sched.md:647` (L2737-L2746) — Neighbouring case labels become a range test
+- `loops_branches_sched.md:658` (L2747-L2752) — Bit toggle shape
+- `loops_branches_sched.md:666` (L2753-L2757) — Vtable order follows class definition order (reversed)
+- `loops_branches_sched.md:678` (L2758-L2767) — **Two constant stores in an if/else become "load one, maybe the other,
+- `loops_branches_sched.md:689` — A ternary store vs an if/else of stores: the if/else lets the next statement's global load move above `mr r3,this`
+- `loops_branches_sched.md:697` — A float picked from one of two globals: an `extern const` load is hoisted above the branch, a non-`const` (`.sdata`) global keeps one load per arm
+- `loops_branches_sched.md:710` (L2768-L2773) — **A constant's place in the pool follows where its value is first
+- `loops_branches_sched.md:718` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
+- `loops_branches_sched.md:726` — A loop's `if (c) { ...; break; }` block moved to the end of the function needs a barrier there (`return;`)
+- `loops_branches_sched.md:755` — Reading a loop's induction registers: pointer compare with no entry test = index loop; increment order follows explicit `p++, i++`; sums through two references; a reversed `for` puts its counter `li` after hoisted constants; a constant hoisted only in loop pass 2 means the loop was smaller
+- `loops_branches_sched.md:793` — A local struct declared inside a loop keeps its address in a saved register; declared before it, each call recomputes `addi rN,r1,off`
+- `loops_branches_sched.md:798` — Replace hand-made byte offsets with plain indexing in loops
+- `loops_branches_sched.md:802` (new) — **An array index rebuilt each pass instead of a stepped pointer: the loop counter is assigned again in the loop (no strength reduction)**
+- `loops_branches_sched.md:814` — A compiled-out assert can leave its null test behind (`cmpwi cr4` before a call)
+- `loops_branches_sched.md:822` — `it != end` loop with a materialised TBOOL test: write `operator!=` as `!(*this == it)`
+- `loops_branches_sched.md:839` — loop tested at the top and ending `b top` (not rotated): put the exit in the body's `else break;`
+- `loops_branches_sched.md:848` — `lhz r0; mr rN,r0` copy: the char comes from an inline `operator[]`, not a direct array read
+- `loops_branches_sched.md:856` — A constant hoisted out of a loop in the original: an inline sets it into a local early (longer lifetime)
+- `loops_branches_sched.md:870` — two induction registers in a `"...%d"` name loop: loop from 0 and pass `i + 2`
+- `loops_branches_sched.md:877` — `mr r3, rThis` before the first call: the original has an early return (a label before the call), not the body inside an `if`
+- `loops_branches_sched.md:884` — `return` instead of `break` in a case ending like an earlier early return: the copies cross-jump as in the original
+- `loops_branches_sched.md:892` — code after an if/else scheduled as if in each branch (call arg order, result stored from `r3`): the source had a copy in each branch (cross-jumping runs after sched2)
+- `loops_branches_sched.md:910` — packing four float channels into a colour: convert into locals first when the alpha's `lwz` comes before the first `or` (scheduler tie broken by insn order)
+- `loops_branches_sched.md:931` — a store with extra dependents wins a scheduling tie: the pending-list flush after 33 memory accesses (anti deps on every later access)
+- `loops_branches_sched.md:946` — `r3`/`r4` argument setup swapped before a call: a callee declared non-`void` (should be `void`) moves an output dependence and flips the scheduling tie
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 
@@ -540,54 +540,55 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:458` (L1649-L1657) — A reference cast has no null check.
 - `inlines_calls_args.md:467` — A virtual call on a reference cast loads the vtable from the unadjusted pointer (bind a named reference to load it after the `subi`)
 - `inlines_calls_args.md:474` — `TMath::Max(a, b)` / `Min(a, b)` argument order shows in the compare
-- `inlines_calls_args.md:482` (L1658-L1661) — Argument order follows variables, not literals.
-- `inlines_calls_args.md:488` (L1662-L1668) — One call, arguments set in both arms
-- `inlines_calls_args.md:497` (L1671-L1680) — **Inline members of a class with a vtable are emitted in that class's
-- `inlines_calls_args.md:511` (L1715-L1718) — A by-value inline parameter is copied into its own slot;
-- `inlines_calls_args.md:519` (L1797-L1802) — OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`
-- `inlines_calls_args.md:527` (L1803-L1807) — **Adding an inline function to a widely included header renumbers
-- `inlines_calls_args.md:534` (L1833-L1833) — A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`
-- `inlines_calls_args.md:537` (L1837-L1837) — Out-of-line-looking functions mixed in with template instances at the end of a unit
-- `inlines_calls_args.md:540` (L1839-L1839) — Template functions another unit calls, in a `-fno-repo` unit
-- `inlines_calls_args.md:543` (L1842-L1842) — Subtracting the translation through `GetTranslation()`
-- `inlines_calls_args.md:546` (L1848-L1848) — A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call
-- `inlines_calls_args.md:549` (L1850-L1850) — An unchecked downcast that is then tested
-- `inlines_calls_args.md:552` (L1853-L1853) — A reference-returning helper passed straight as an argument
-- `inlines_calls_args.md:555` (L1885-L1895) — An inline helper that returns a value costs a register copy
-- `inlines_calls_args.md:568` (L1914-L1917) — **Copying a member through a const-reference accessor changes the load
-- `inlines_calls_args.md:574` (L1934-L1938) — A class returned by value ends with `mr r3, rN`
-- `inlines_calls_args.md:581` (L1939-L1946) — **An inline accessor in a call's argument list is evaluated before the
-- `inlines_calls_args.md:593` (L2073-L2073) — Address of a member kept in a register
-- `inlines_calls_args.md:596` (L2076-L2076) — Two-level clamp written per component
-- `inlines_calls_args.md:601` (L2187-L2192) — **Constants passed to inline functions inside a loop end up in saved
-- `inlines_calls_args.md:609` (L2193-L2198) — **Copying x, y and z of a local vector through a reference keeps each
-- `inlines_calls_args.md:617` (L2208-L2212) — No anonymous structs in GCC 2.95 C++
-- `inlines_calls_args.md:626` (L2240-L2247) — An inline helper that writes through pointer parameters
-- `inlines_calls_args.md:637` (L2289-L2298) — **Copy-initialising a local struct from a reference stores through the
-- `inlines_calls_args.md:649` (L2311-L2314) — `(const TVector3 &)v` vs `v.AsVector3()` as a call argument
-- `inlines_calls_args.md:655` (L2315-L2321) — **A matrix copied to a local and passed to the next call: an inline
-- `inlines_calls_args.md:664` (L2331-L2345) — **A local saved and restored around a call: plain assignments keep its
-- `inlines_calls_args.md:683` (L2445-L2448) — An inline wrapper changes register use
-- `inlines_calls_args.md:689` (L2467-L2470) — Inline float colour helpers
-- `inlines_calls_args.md:696` (L2473-L2477) — A getter called at every use
-- `inlines_calls_args.md:705` (L2499-L2504) — A call in one argument
-- `inlines_calls_args.md:713` (L2519-L2524) — Vector temporaries
-- `inlines_calls_args.md:721` (L2530-L2533) — Stand-in constants
-- `inlines_calls_args.md:728` (L2542-L2546) — A sum passed straight to a `const &` parameter
-- `inlines_calls_args.md:735` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
-- `inlines_calls_args.md:742` — An inline getter keeps a load after earlier stores
-- `inlines_calls_args.md:747` — Initialiser list vs body for plain members (store order before a `TRef` member)
-- `inlines_calls_args.md:755` — `m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`: copy through `r1`, address taken later
-- `inlines_calls_args.md:763` — An inline helper's by-value pointer parameter is copied after the temporaries die; the original's direct `stw r3,slot` means one variable per spec, pushed directly
-- `inlines_calls_args.md:776` — `obj.F()` on a global loads `&obj` at its use; a block-scoped `pObj` per statement loads it first
-- `inlines_calls_args.md:787` — Under `-frepo` a template member defined out of the class with `inline` is never inlined (always a `bl` to the instance)
-- `inlines_calls_args.md:799` — `mr r3` scheduled after the `li` arguments: the callee is declared non-void but is `void`
-- `inlines_calls_args.md:878` — Stack-passed parameters loaded late (after FIFO/other stores): declare them `const` (read-only stack slots may be loaded before any store)
-- `inlines_calls_args.md:807` — a float conversion inside an inline with a float parameter is scheduled after the other arguments (SetFadeAlpha, TRenderPacket setters)
-- `inlines_calls_args.md:817` — `add rD,rIndex,rBase` for an element address: pass the element by reference to an inline (Compare(*(p+i), v))
-- `inlines_calls_args.md:826` — `mr r4` before `mr r3` ahead of a call whose result is unused: the callee returns a class by value, not through a returned reference out-parameter (APlayerInputComponent)
-- `inlines_calls_args.md:839` — object loaded before a temporary argument: build the temporary inside the call; call a model getter once per call instead of a `TRef` local; a packed colour constant one instruction off: an inline colour helper with float arguments
-- `inlines_calls_args.md:859` — `lhz` of a 32-bit field's low half: the value goes through an inline's `TUINT16` parameter; packed-colour alpha in its own `TINT` local; `v.Multiply(a, s)` instead of `v = a * s` (no temporary copy)
+- `inlines_calls_args.md:480` — largest of three compared per arm: `!(a <= b) ? Max(a, c) : Max(b, c)` through a const reference, not `Max(Max(a, b), c)`
+- `inlines_calls_args.md:489` (L1658-L1661) — Argument order follows variables, not literals.
+- `inlines_calls_args.md:495` (L1662-L1668) — One call, arguments set in both arms
+- `inlines_calls_args.md:504` (L1671-L1680) — **Inline members of a class with a vtable are emitted in that class's
+- `inlines_calls_args.md:518` (L1715-L1718) — A by-value inline parameter is copied into its own slot;
+- `inlines_calls_args.md:526` (L1797-L1802) — OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`
+- `inlines_calls_args.md:534` (L1803-L1807) — **Adding an inline function to a widely included header renumbers
+- `inlines_calls_args.md:541` (L1833-L1833) — A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`
+- `inlines_calls_args.md:544` (L1837-L1837) — Out-of-line-looking functions mixed in with template instances at the end of a unit
+- `inlines_calls_args.md:547` (L1839-L1839) — Template functions another unit calls, in a `-fno-repo` unit
+- `inlines_calls_args.md:550` (L1842-L1842) — Subtracting the translation through `GetTranslation()`
+- `inlines_calls_args.md:553` (L1848-L1848) — A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call
+- `inlines_calls_args.md:556` (L1850-L1850) — An unchecked downcast that is then tested
+- `inlines_calls_args.md:559` (L1853-L1853) — A reference-returning helper passed straight as an argument
+- `inlines_calls_args.md:562` (L1885-L1895) — An inline helper that returns a value costs a register copy
+- `inlines_calls_args.md:575` (L1914-L1917) — **Copying a member through a const-reference accessor changes the load
+- `inlines_calls_args.md:581` (L1934-L1938) — A class returned by value ends with `mr r3, rN`
+- `inlines_calls_args.md:588` (L1939-L1946) — **An inline accessor in a call's argument list is evaluated before the
+- `inlines_calls_args.md:600` (L2073-L2073) — Address of a member kept in a register
+- `inlines_calls_args.md:603` (L2076-L2076) — Two-level clamp written per component
+- `inlines_calls_args.md:608` (L2187-L2192) — **Constants passed to inline functions inside a loop end up in saved
+- `inlines_calls_args.md:616` (L2193-L2198) — **Copying x, y and z of a local vector through a reference keeps each
+- `inlines_calls_args.md:624` (L2208-L2212) — No anonymous structs in GCC 2.95 C++
+- `inlines_calls_args.md:633` (L2240-L2247) — An inline helper that writes through pointer parameters
+- `inlines_calls_args.md:644` (L2289-L2298) — **Copy-initialising a local struct from a reference stores through the
+- `inlines_calls_args.md:656` (L2311-L2314) — `(const TVector3 &)v` vs `v.AsVector3()` as a call argument
+- `inlines_calls_args.md:662` (L2315-L2321) — **A matrix copied to a local and passed to the next call: an inline
+- `inlines_calls_args.md:671` (L2331-L2345) — **A local saved and restored around a call: plain assignments keep its
+- `inlines_calls_args.md:690` (L2445-L2448) — An inline wrapper changes register use
+- `inlines_calls_args.md:696` (L2467-L2470) — Inline float colour helpers
+- `inlines_calls_args.md:703` (L2473-L2477) — A getter called at every use
+- `inlines_calls_args.md:712` (L2499-L2504) — A call in one argument
+- `inlines_calls_args.md:720` (L2519-L2524) — Vector temporaries
+- `inlines_calls_args.md:728` (L2530-L2533) — Stand-in constants
+- `inlines_calls_args.md:735` (L2542-L2546) — A sum passed straight to a `const &` parameter
+- `inlines_calls_args.md:742` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
+- `inlines_calls_args.md:749` — An inline getter keeps a load after earlier stores
+- `inlines_calls_args.md:754` — Initialiser list vs body for plain members (store order before a `TRef` member)
+- `inlines_calls_args.md:762` — `m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`: copy through `r1`, address taken later
+- `inlines_calls_args.md:770` — An inline helper's by-value pointer parameter is copied after the temporaries die; the original's direct `stw r3,slot` means one variable per spec, pushed directly
+- `inlines_calls_args.md:783` — `obj.F()` on a global loads `&obj` at its use; a block-scoped `pObj` per statement loads it first
+- `inlines_calls_args.md:794` — Under `-frepo` a template member defined out of the class with `inline` is never inlined (always a `bl` to the instance)
+- `inlines_calls_args.md:806` — `mr r3` scheduled after the `li` arguments: the callee is declared non-void but is `void`
+- `inlines_calls_args.md:885` — Stack-passed parameters loaded late (after FIFO/other stores): declare them `const` (read-only stack slots may be loaded before any store)
+- `inlines_calls_args.md:814` — a float conversion inside an inline with a float parameter is scheduled after the other arguments (SetFadeAlpha, TRenderPacket setters)
+- `inlines_calls_args.md:824` — `add rD,rIndex,rBase` for an element address: pass the element by reference to an inline (Compare(*(p+i), v))
+- `inlines_calls_args.md:833` — `mr r4` before `mr r3` ahead of a call whose result is unused: the callee returns a class by value, not through a returned reference out-parameter (APlayerInputComponent)
+- `inlines_calls_args.md:846` — object loaded before a temporary argument: build the temporary inside the call; call a model getter once per call instead of a `TRef` local; a packed colour constant one instruction off: an inline colour helper with float arguments
+- `inlines_calls_args.md:866` — `lhz` of a 32-bit field's low half: the value goes through an inline's `TUINT16` parameter; packed-colour alpha in its own `TINT` local; `v.Multiply(a, s)` instead of `v = a * s` (no temporary copy)
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

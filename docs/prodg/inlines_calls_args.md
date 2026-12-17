@@ -477,6 +477,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   When the operands are the other way round, swap the arguments
   (`Max(fStep, g_fMin)`, `Max(iLineWidth, iMaxWidth)` matched two functions'
   compares).
+- **The largest of three where each arm compares its own register with
+  the third (`fcmpu a,b; ...; bso L; fcmpu a,c; addi r9,&a; b J; L: fcmpu
+  b,c; addi r9,&b; J: cror; bso K; addi r9,&c; K: lfs f0,0(r9)`):** not
+  `Max(Max(a, b), c)` (that compares through the chosen pointer), but a
+  test with one `Max` per arm: `const TFLOAT &rMax = !(a <= b) ? Max(a, c)
+  : Max(b, c);` (the shared tail is cross-jumped). APropTravelator
+  `Unk7F0836B8`, 32 -> 0.
 
 <!-- archive: L1658-L1661 -->
 - **Argument order follows variables, not literals.** A mask held in a local
