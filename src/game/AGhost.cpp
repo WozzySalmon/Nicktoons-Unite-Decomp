@@ -379,14 +379,15 @@ void AGhost::Unk7F0D76A4(TINT a_iUnk)
         pChar->m_iUnk164 = 1;
         GHOST_CHAR->m_oUnk84.Set(0, TTRUE);
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8;
-        TINT iFlags;
+        // The flags are stored in each branch: the two stores are merged
+        // only after scheduling, so the motor load after them is free to
+        // go first in its block.
         if (pChar->m_iUnk2B4 != 0)
-            iFlags = TUnk80197CFC::ms_iFlags | 0x108;
+            pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x108;
         else
-            iFlags = TUnk80197CFC::ms_iFlags | 0xA;
+            pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
         ANTCharEntity *pOwner = GHOST_CHAR;
-        pOwner->m_iUnk24 = iFlags;
-        pOwner->m_oComponents.m_pMotor->Unk13(pOwner->m_fUnk15C * pOwner->m_fUnk160 + pOwner->m_fUnk15C);
+        GHOST_CHAR->m_oComponents.m_pMotor->Unk13(pOwner->m_fUnk15C * pOwner->m_fUnk160 + pOwner->m_fUnk15C);
         GHOST_CHAR->m_oComponents.m_pMotor->Unk26();
         TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor;
         pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();

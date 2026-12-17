@@ -72,8 +72,10 @@ public:
     void Unk7F0D9034();
 
     // Inline: slot 179 tests the state twice through it (two `cmpwi`s
-    // instead of GCC's folded range check).
-    TINT GetUnk430() const { return m_iUnk430; }
+    // instead of GCC's folded range check). Defined after the class: a
+    // definition in the class body is also emitted out of line in this
+    // class's own unit (-fno-weak), which the original doesn't have.
+    TINT GetUnk430() const TSTRIPPED;
 
     // The ghost's weapon: AGhostGeneric has a mace, AGhostGuard a baton.
     AWeaponGhostPhaseable *m_pUnk400; // 0x400
@@ -103,5 +105,10 @@ public:
     TFLOAT m_fUnk468;          // 0x468
     TUINT8 m_aUnk46C[0x4];     // 0x46C..0x46F
 };
+
+inline TINT AGhost::GetUnk430() const
+{
+    return m_iUnk430;
+}
 
 #endif
