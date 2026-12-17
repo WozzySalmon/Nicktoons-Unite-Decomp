@@ -405,9 +405,9 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:859` — `mr r3, rThis` before the first call: the original has an early return (a label before the call), not the body inside an `if`
 - `loops_branches_sched.md:866` — `return` instead of `break` in a case ending like an earlier early return: the copies cross-jump as in the original
 - `loops_branches_sched.md:874` — code after an if/else scheduled as if in each branch (call arg order, result stored from `r3`): the source had a copy in each branch (cross-jumping runs after sched2)
-- `loops_branches_sched.md:893` — packing four float channels into a colour: convert into locals first when the alpha's `lwz` comes before the first `or` (scheduler tie broken by insn order)
-- `loops_branches_sched.md:914` — a store with extra dependents wins a scheduling tie: the pending-list flush after 33 memory accesses (anti deps on every later access)
-- `loops_branches_sched.md:929` — `r3`/`r4` argument setup swapped before a call: a callee declared non-`void` (should be `void`) moves an output dependence and flips the scheduling tie
+- `loops_branches_sched.md:892` — packing four float channels into a colour: convert into locals first when the alpha's `lwz` comes before the first `or` (scheduler tie broken by insn order)
+- `loops_branches_sched.md:913` — a store with extra dependents wins a scheduling tie: the pending-list flush after 33 memory accesses (anti deps on every later access)
+- `loops_branches_sched.md:928` — `r3`/`r4` argument setup swapped before a call: a callee declared non-`void` (should be `void`) moves an output dependence and flips the scheduling tie
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 
