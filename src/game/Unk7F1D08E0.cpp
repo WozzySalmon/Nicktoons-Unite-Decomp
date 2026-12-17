@@ -143,8 +143,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     m_pUnk78 = new TUnkGUIElement();
     a_pParent->AddChildTail(m_pUnk78);
     m_pUnk78->SetDimensions(m_fWidth, m_fHeight);
-    m_pUnk78->m_iUnk30 = m_iUnk70;
-    m_pUnk78->m_iUnk2C = m_iUnk6C;
+    m_pUnk78->SetAttachment(m_iUnk6C, m_iUnk70);
 
     m_pUnk74 = new TUnk7F21A4EC(iColourA, iColourB, 0, 1, (const TCHAR **)lbl_800A5004);
     m_pUnk78->AddChildTail(m_pUnk74);
@@ -222,8 +221,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     m_apUnk90[0] = new TUnk7F2AE5C0();
     m_apUnk90[0]->Unk7F2AE640((TFLOAT)(pIcon->m_iUnk10 - pIcon->m_iUnk08), (TFLOAT)(pIcon->m_iUnk14 - pIcon->m_iUnk0C));
     Unk7F2AE710(m_apUnk90[0], pIcon);
-    m_apUnk90[0]->m_iUnk30 = iAnchorB;
-    m_apUnk90[0]->m_iUnk2C = iAnchorA;
+    m_apUnk90[0]->SetAttachment(iAnchorA, iAnchorB);
     m_pUnk78->AddChildTail(m_apUnk90[0]);
     m_oStack.Push((TUnkGUIElement *const *)&m_apUnk90[0]);
     m_apUnk90[0]->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
@@ -232,8 +230,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     m_apUnk90[1] = new TUnk7F2AE5C0();
     m_apUnk90[1]->Unk7F2AE640((TFLOAT)(pIcon->m_iUnk10 - pIcon->m_iUnk08), (TFLOAT)(pIcon->m_iUnk14 - pIcon->m_iUnk0C));
     Unk7F2AE710(m_apUnk90[1], pIcon);
-    m_apUnk90[1]->m_iUnk30 = iAnchorB;
-    m_apUnk90[1]->m_iUnk2C = iAnchorA;
+    m_apUnk90[1]->SetAttachment(iAnchorA, iAnchorB);
     m_pUnk78->AddChildTail(m_apUnk90[1]);
     m_oStack.Push((TUnkGUIElement *const *)&m_apUnk90[1]);
 
@@ -242,8 +239,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     Unk7F2AE9D0(m_pUnk98, pFont, pFont->GetWidth(lbl_80198208, 1.0f));
     m_pUnk98->m_iUnk5C = 1;
     m_pUnk98->m_pUnk4C = lbl_80198208;
-    m_pUnk98->m_iUnk30 = iAnchorB;
-    m_pUnk98->m_iUnk2C = iAnchorA;
+    m_pUnk98->SetAttachment(iAnchorA, iAnchorB);
     m_pUnk78->AddChildTail(m_pUnk98);
     m_oStack.Push((TUnkGUIElement *const *)&m_pUnk98);
 
@@ -765,8 +761,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     Unk7F2AE9D0(m_pUnk4C, TUnk801956C0::ms_pSingleton, 10.0f);
     m_pUnk4C->m_iUnk5C = 1;
     m_pUnk4C->m_fUnk54 = 0.75f;
-    m_pUnk4C->m_iUnk30 = 6;
-    m_pUnk4C->m_iUnk2C = 3;
+    m_pUnk4C->SetAttachment(3, 6);
     m_pUnk4C->Unk7F2AC944((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) * 0.5f, 0.0f, 0.0f);
     m_pUnk4C->m_iUnk3C = -1;
     if (Unk7F1D39B8()) {
@@ -815,8 +810,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     Unk7F2AE9D0(m_pUnk50, TUnk801956C0::ms_pUnk801956C8, 10.0f);
     m_pUnk50->m_iUnk5C = 1;
     m_pUnk50->m_fUnk54 = 0.75f;
-    m_pUnk50->m_iUnk30 = 5;
-    m_pUnk50->m_iUnk2C = 5;
+    m_pUnk50->SetAttachment(5, 5);
     m_pUnk50->m_iUnk3C = -1;
     m_pUnk50->m_iUnk58 = 1;
     UpdateLevelText();

@@ -34,7 +34,8 @@ Rewrites that paid off in Nicktoons Unite: `a.Unk7F299154(b)` ->
 `v.Multiply(a, b);` -> `v = a * b;`, `TVector4 v = x;` <-> `TVector4 v; v = x;`,
 bare `m_vTranslation` -> `GetTranslation()`,
 `v = m.GetTranslation();` -> `m.GetTranslation(v);`,
-`x = c ? a : b;` -> `if (c) x = a; else x = b;`.
+`x = c ? a : b;` -> `if (c) x = a; else x = b;`,
+`p->m_iUnk2C = a; p->m_iUnk30 = b;` -> `p->SetAttachment(a, b);` (GUI elements).
 `T v = a; if (c) v = b;` -> `T v; if (c) v = b; else v = a;` (only where
 neither `c` nor `b` reads `v`: a rewrite that leaves `v` unset there reads
 garbage, and the compiler then drops code, which also looks "better").

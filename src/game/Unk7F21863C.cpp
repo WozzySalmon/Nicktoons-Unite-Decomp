@@ -36,11 +36,10 @@ TUnk7F21863C::TUnk7F21863C()
     m_pUnkB8 = new TUnk7F038DD8();
     m_pUnkB8->Unk7F038E74(m_pFont, (const TWCHAR *)L"", fScale);
     m_pUnkB8->SetEnabled(1);
-    m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 4;
+    m_pUnkB8->SetAttachment(4, 4);
     m_pUnk9C->AddChildTail(m_pUnkB8);
     m_pText = new TUnk7F2AE940();
-    m_pText->m_iUnk30 = 2;
-    m_pText->m_iUnk2C = 8;
+    m_pText->SetAttachment(8, 2);
     m_pText->m_iUnk58 = 2;
     m_pUnkB8->AddChildTail(m_pText);
 }

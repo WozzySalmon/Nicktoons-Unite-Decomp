@@ -137,8 +137,7 @@ TBOOL TUnk7F017890::OnAttach()
     pElement = m_pUnkA4;
     pElement->Unk7F2AC218();
     pElement->m_pParent = TNULL;
-    m_pUnkA4->m_iUnk30 = 0;
-    m_pUnkA4->m_iUnk2C = 0;
+    m_pUnkA4->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnkA4);
     m_fUnkBC = (TFLOAT)(iRootW + pLayout->m_iUnk18);
     m_fUnkC0 = (TFLOAT)(iTop + pLayout->m_iUnk1C);
@@ -147,8 +146,7 @@ TBOOL TUnk7F017890::OnAttach()
     pElement = m_pUnkA0;
     pElement->Unk7F2AC218();
     pElement->m_pParent = TNULL;
-    m_pUnkA0->m_iUnk30 = 0;
-    m_pUnkA0->m_iUnk2C = 0;
+    m_pUnkA0->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnkA0);
     m_fUnkB4 = (TFLOAT)(iRootW + pLayout->m_iUnk20);
     m_fUnkB8 = (TFLOAT)(iTop + pLayout->m_iUnk24);
