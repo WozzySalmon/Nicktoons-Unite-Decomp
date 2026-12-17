@@ -112,6 +112,13 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      files whose total differing instructions went up (engine inline
      forms such as `DotProduct3`, `*=` and `a * b` matched several
      functions this way).
+   - When the original keeps two values in one register that this source
+     gives two (two blocks' `pProperty`, two loops' `i`, a counter and a
+     later loop's index), the source reused one variable:
+     `tools/varmerge.py [--apply] FILES...` declares each name that several
+     sibling blocks declare once at the top of the function and keeps the
+     merges that make a function better and none worse (move the
+     declaration to its first use afterwards).
    - For register or order differences that resist that, run decomp-permuter:
      `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
      `nice 19`; only fncmp's `VERIFIED` on its tries counts). Its matches are

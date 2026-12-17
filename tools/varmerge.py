@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Try one shared variable where a function declares the same one in several blocks.
+
+Usage: tools/varmerge.py [--apply] FILE...
+
+ProDG gives every declaration its own pseudo register, so two sibling
+blocks that each declare `TINT i` (or `TUnk *pProperty`) get two variables
+that the register allocator places separately. When the original keeps
+them in one register, the source declared one variable and reused it
+(TUnk7F057970::Init: a vertex index and two material loops in one
+`TINT i`; APropInteractable::Unk7F0828CC: one property pointer for five
+lists, 155 -> 2 differing instructions).
+
+For each function and each name declared two or more times with the same
+scalar or pointer type (in `for` headers or as plain declarations, never
+one inside the other's scope), this script declares the variable once at
+the top of the function body, turns the declarations into assignments,
+compiles the unit (`tools/fncmp.py FILE --all -q`) and reports the change
+when a function got better and none got worse. With --apply the kept
+changes stay in the file; without it the file is put back.
+
+Read each kept change: write the declaration where the first use is
+before committing (the top of the body is only where the script puts it).
+"""
+import re
+import subprocess
+import sys
+
+SCALARS = r"(?:TINT|TUINT|TUINT32|TINT32|TUINT16|TINT16|TUINT8|TINT8|TBOOL|TFLOAT|int|unsigned int|float|bool)"
+# A scalar, or a (const) pointer to any type name.
+TYPE = r"(?:const )?(?:" + SCALARS + r"|\w+(?:<[^<>;()]*>)?) ?\*+ ?|" + SCALARS + r" "
+DECL_RE = re.compile(r"(?<![\w.>])(" + TYPE + r")(\w+)( = |;)")
+FOR_RE = re.compile(r"for \((" + TYPE + r")(\w+) = ")
+
+
+def scores(path):
+    out = subprocess.run([sys.executable, "tools/fncmp.py", path, "--all", "-q"],
+                         capture_output=True, text=True).stdout
+    result = {}
+    for line in out.splitlines():
+        parts = line.split()
+        if not line.startswith("  ") or len(parts) < 2:
+            continue
+        m = re.search(r"(\d+) vs (\d+) insns, (\d+) differ", line)
+        if parts[1] in ("VERIFIED", "UNVERIFIED"):
+            result[parts[0]] = (0, 0)
+        elif m:
+            result[parts[0]] = (abs(int(m.group(1)) - int(m.group(2))), int(m.group(3)))
+        else:
+            result[parts[0]] = (999999, 999999)
+    return result
+
+
+def functions(text):
+    """(start, end) of each function body: '{' at column 0 to its '}'."""
+    out = []
+    for m in re.finditer(r"^\{\n", text, re.M):
+        depth = 0
+        for i in range(m.start(), len(text)):
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    out.append((m.start(), i))
+                    break
+    return out
+
+
+def scope_end(body, pos, is_for):
+    """End of the scope of a declaration at pos: its for statement, or its block."""
+    if is_for:
+        i = body.index("(", pos)
+        depth = 0
+        while True:
+            if body[i] == "(":
+                depth += 1
+            elif body[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        j = i + 1
+        while body[j] in " \n\t":
+            j += 1
+        if body[j] != "{":
+            return body.index(";", j)
+        pos = j + 1
+    depth = 0
+    for i in range(pos, len(body)):
+        if body[i] == "{":
+            depth += 1
+        elif body[i] == "}":
+            if depth == 0:
+                return i
+            depth -= 1
+    return len(body)
+
+
+def candidates(text):
+    for start, end in functions(text):
+        body = text[start:end]
+        decls = {}
+        for m in FOR_RE.finditer(body):
+            decls.setdefault((m.group(1).strip(), m.group(2)), []).append((m.start(1), m.end(2), True, m))
+        for m in DECL_RE.finditer(body):
+            pre = body[max(0, m.start() - 5):m.start()]
+            if pre.endswith("for (") or pre.endswith("("):
+                continue  # for headers (above) and parameters
+            line_start = body.rfind("\n", 0, m.start()) + 1
+            if body[line_start:m.start()].strip():
+                continue  # not at the start of a statement
+            decls.setdefault((m.group(1).strip(), m.group(2)), []).append((m.start(1), m.end(2), False, m))
+        for (typ, name), ds in decls.items():
+            if len(ds) < 2:
+                continue
+            ds.sort()
+            ends = [scope_end(body, d[3].start() if d[2] else d[0], d[2]) for d in ds]
+            if any(ends[k] > ds[k + 1][0] for k in range(len(ds) - 1)):
+                continue  # nested: one declaration inside the other's scope
+            new = body
+            for s0, e0, is_for, m in reversed(ds):
+                if is_for or m.group(3) == " = ":
+                    new = new[:s0] + name + new[e0:]
+                else:
+                    # `TYPE name;` on its own line: drop the line.
+                    ls = new.rfind("\n", 0, s0)
+                    le = new.index("\n", e0)
+                    new = new[:ls] + new[le:]
+            new = "{\n    " + typ + (" " if not typ.endswith("*") else "") + name + ";\n" + new[2:]
+            yield (start, name, typ, text[:start] + new + text[end:])
+
+
+def main():
+    args = sys.argv[1:]
+    apply = "--apply" in args
+    files = [a for a in args if a != "--apply"]
+    if not files:
+        sys.exit(__doc__)
+    for path in files:
+        original = open(path).read()
+        if not list(candidates(original)):
+            continue
+        base = scores(path)
+        kept = original
+        done = set()
+        while True:
+            todo = [c for c in candidates(kept) if (c[0], c[1], c[2]) not in done]
+            if not todo:
+                break
+            start, name, typ, new = todo[0]
+            done.add((start, name, typ))
+            open(path, "w").write(new)
+            sc = scores(path)
+            better = [(f, base.get(f), sc[f]) for f in sc if f in base and sc[f] < base[f]]
+            worse = [f for f in base if sc.get(f, (999999, 999999)) > base[f]]
+            if better and not worse:
+                print(path, typ, name, "BETTER", better, flush=True)
+                kept = new
+                base = sc
+                # Function offsets after this one moved: forget them.
+                done = {d for d in done if d[0] <= start}
+            else:
+                print(path, typ, name, "no", flush=True)
+        open(path, "w").write(kept if apply else original)
+
+
+if __name__ == "__main__":
+    main()

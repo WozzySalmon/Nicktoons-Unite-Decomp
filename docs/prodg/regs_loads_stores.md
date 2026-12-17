@@ -571,7 +571,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `const PPropertyValue *pValue = &pProperty->m_oValue; ... pValue =
   pChildProperties->GetProperty(s_strStyle);`. Two variables get three
   registers in a different order (TGUIWidget `DeserialiseChildren`, 14 to
-  0 differing).
+  0 differing). The same holds for sibling blocks and loops: one
+  `TINT i` for a vertex index and two later material loops
+  (TUnk7F057970::Init, 17 to 0), one property pointer for five `if`
+  blocks (APropInteractable::Unk7F0828CC, 155 to 2). `tools/varmerge.py`
+  tries this for every name declared in several sibling blocks.
 
 - **A float chain whose results are not tied to the dying first operand:
   the variable is assigned twice.** Local allocation puts the result of
