@@ -988,3 +988,9 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   goes into a temporary that never gets the flag; the index then takes
   `r9` (APropGeneratorMain's `T2Array` slots; see `inlines_calls_args.md`,
   "`T2Array::operator[]`").
+- **Addresses held as integers.** A buffer walked through a `TUINT32`
+  (`*(TUINT32 *)(uiSrc + i * 4)`) has no pointer flag either: the scaled
+  index is the first operand of `lwzx` (`lwzx r0,r9,r5`) and takes `r9`,
+  where a `TUINT8 *pSrc` gives `lwzx r9,r5,r0`. A byte load without a
+  shift keeps the buffer first (`lbzx r0,r5,r9`). TUnk7F2B45F4's mipmap
+  builder (`Unk7F2B4DB8`) matched this way.
