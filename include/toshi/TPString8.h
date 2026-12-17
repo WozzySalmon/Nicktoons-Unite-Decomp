@@ -129,15 +129,27 @@ public:
         return *this;
     }
 
+    // The other pointer is read first (TPString8Static::DeinitialiseStatic)
+    // and again for the store; the new reference is added through that
+    // second read, held in a local. Testing the stored member instead
+    // (OpenBarnyard's Increment) lets GCC see that a GetString8 test after
+    // a copy is the same test and jump straight to the empty string; the
+    // original doesn't (ANickToonsWorldState's fn_7F06EE14,
+    // ASoundBank::LoadBank). Testing the first read differs where the two
+    // reads stay separate loads (ACalamitous's generator callbacks: the
+    // second goes through an address kept from an earlier copy).
+    // APickupUnlimitedPower's name arrays need the folded release of the
+    // old pointer kept.
     TPString8 &operator=(const TPString8 &a_rOther)
     {
-        // The other pointer is read first (TPString8Static::DeinitialiseStatic).
         TPooledString8 *pOther = a_rOther.m_pPtr;
         if (m_pPtr != pOther) {
             if (m_pPtr && --m_pPtr->m_iRefCount == 0)
                 m_pPtr->Delete();
-            m_pPtr = a_rOther.m_pPtr;
-            Increment();
+            TPooledString8 *pNew = a_rOther.m_pPtr;
+            m_pPtr = pNew;
+            if (pNew)
+                pNew->m_iRefCount++;
         }
         return *this;
     }
@@ -153,29 +165,10 @@ public:
     // (AActorBoxGhost's constructor, passing a TPString8 by value to
     // fn_7F13E2C0). OpenBarnyard's direct copy gives three instructions
     // fewer there; no other unit changed.
-    //
-    // The body is operator= written out, except that the new reference is
-    // added through a local holding the pointer that is stored. Testing the
-    // stored member instead (as operator= does) lets GCC see that the
-    // GetString8 test after the copy is the same test and jump straight to
-    // the empty string; the original doesn't (ANickToonsWorldState's
-    // fn_7F06EE14, ASoundBank::LoadBank). Testing the pointer read for the
-    // comparison instead differs where the two reads stay separate loads
-    // (ACalamitous's generator callbacks: the second read goes through an
-    // address kept from an earlier copy). APickupUnlimitedPower's name
-    // arrays need the folded release of the old pointer kept.
     TPString8(const TPString8 &a_rOther)
     {
         m_pPtr = TNULL;
-        TPooledString8 *pOther = a_rOther.m_pPtr;
-        if (m_pPtr != pOther) {
-            if (m_pPtr && --m_pPtr->m_iRefCount == 0)
-                m_pPtr->Delete();
-            TPooledString8 *pNew = a_rOther.m_pPtr;
-            m_pPtr = pNew;
-            if (pNew)
-                pNew->m_iRefCount++;
-        }
+        *this = a_rOther;
     }
 
     static const TString8 ms_sEmpty;
