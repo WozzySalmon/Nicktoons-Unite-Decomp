@@ -2,6 +2,7 @@
 // declarations are in include/game/AWeaponUpgradeInfoState.h and
 // include/game/TUnk7F1D08E0.h).
 #include <new>
+#include "toshi/TColor.h"
 #include "toshi/TRenderName.h"
 #include "game/TUnk7F1D08E0.h"
 #include "game/AWeaponUpgradeState.h"
@@ -36,7 +37,9 @@ const TUINT32 g_uiUnk801974C4 __asm__("lbl_801974C4") = MakeColour(0xFF, 0xFF, 0
 
 const TUINT32 g_uiUnk801974C8 __asm__("lbl_801974C8") = MakeColour(0xFF, 0xFF, 0x00, 0x4C);
 
-extern TWCHAR lbl_80198208[];
+// The one-character string { 0x017D, 0 } in .sdata2: declared with its size,
+// it is reached through r13 like the original.
+extern TWCHAR lbl_80198208[2];
 
 extern const TWCHAR *g_pwszUnk80195D20 __asm__("lbl_80195D20");
 
@@ -133,11 +136,13 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
         m_iUnk9C = 0;
         m_iUnkB0 = 0;
     } else {
-        pPlayers = TUnk80195D14::ms_pSingleton;
-        m_iUnkB0 = pPlayers->m_aiControllers[GetPlayerIndex()];
-        iColourB = pPlayers->Unk7F1C7440(iCharacter);
-        m_iUnk9C = 1;
+        // A second pointer to the manager (reusing pPlayers gives the
+        // array address its own register).
+        TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
+        m_iUnkB0 = pManager->m_aiControllers[GetPlayerIndex()];
+        iColourB = TUnk80195D14::ms_pSingleton->Unk7F1C7440(iCharacter);
         m_iUnkB4 = 1;
+        m_iUnk9C = 1;
     }
 
     m_pUnk78 = new TUnkGUIElement();
@@ -162,8 +167,8 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     m_pUnk7C->Unk7F2AC944(-13.0f, -7.0f, 0.0f);
     m_pUnk78->AddChildTail(m_pUnk7C);
     TFLOAT fWidth, fHeight;
-    m_pUnk7C->GetDimensions(fWidth, fHeight);
     TFLOAT fListWidth = m_fWidth * 0.9f;
+    m_pUnk7C->GetDimensions(fWidth, fHeight);
 
     m_pUnk80 = new TUnkGUIElement();
     m_pUnk80->SetDimensions(fListWidth, m_fHeight - fHeight);
@@ -189,7 +194,9 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     m_pUnk8C->SetScale(0.6f);
     m_pUnk8C->m_iUnk30 = m_pUnk8C->m_iUnk2C = 6;
     m_pUnk8C->Unk7F2AC944(0.0f, -10.0f, 0.0f);
-    m_pUnk8C->m_iUnk3C = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
+    // Yellow from floats: the inlined 0.0f argument stays in a register
+    // (f31) that m_pUnkA0's position below reuses.
+    m_pUnk8C->m_iUnk3C = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
     m_pUnk7C->AddChildTail(m_pUnk8C);
     m_oStack.Push((TUnkGUIElement *const *)&m_pUnk8C);
 
@@ -200,7 +207,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     m_pUnkA0->SetScale(0.6f);
     m_pUnkA0->m_iUnk30 = m_pUnkA0->m_iUnk2C = 8;
     m_pUnkA0->Unk7F2AC944(0.0f, -10.0f, 0.0f);
-    m_pUnkA0->m_iUnk3C = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
+    m_pUnkA0->m_iUnk3C = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
     m_pUnk7C->AddChildTail(m_pUnkA0);
     m_oStack.Push((TUnkGUIElement *const *)&m_pUnkA0);
 

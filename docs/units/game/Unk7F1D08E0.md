@@ -33,8 +33,12 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   - Colours: the five globals `lbl_801974B8`..`lbl_801974C8` and the two
     function-local statics of `Unk7F1D1D40` come from `MakeColour(...)`
     (see prodg_notes.md); `fn_7F1D3A08` (static init) VERIFIES.
+  - `Unk7F1D0D3C` (builds the GUI, 0x88C) matches: its two yellows are
+    `Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f)` (see
+    `docs/prodg/regs_loads_stores.md`), `lbl_80198208` is declared with its
+    size, and the controller read uses a second local pointer.
   - Still differing (each is a register-allocation or scheduling difference,
-    structure matches): `Unk7F1D0D3C` (builds the GUI, 0x88C), `Unk7F1D1D40`
+    structure matches): `Unk7F1D1D40`
     (59 of 234 differ: the tail colour stores), `Create` (`fn_7F1D2A68`, 0x62C:
     the original reloads `m_pUnk4C` between store groups), `Unk7F1D3094` (4
     instructions: the first `TMath::Min` pointer registers swapped),

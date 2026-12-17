@@ -143,6 +143,19 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
     is kept for the later `1.0f` stores. The same colour written with
     `| 0xFF` puts 255.0f first and loads 1.0f fresh each time.
   A local float holding the constant does not do it (it gets a saved FPR).
+- **A float constant held in a saved FPR across calls, loaded right after
+  a call that has nothing to do with it:** the source passed that constant
+  to an inline function there whose result folds away, and a later use of
+  the same constant reuses the inline's parameter register (CSE keeps
+  constant-pool loads across calls). Unk7F1D08E0 fn_7F1D0D3C: one text's
+  yellow written as `Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f)` (folds to
+  `0xFFFF00FF`) puts `0.0f` into `f31` after the previous position call,
+  and the next text's `Unk7F2AC944(0.0f, -10.0f, 0.0f)` reads it from
+  there. That new register changed the whole function's allocation (an
+  inline's `0.6f` argument moved from `f31` to a GPR, one FPR fewer
+  saved): 183 -> 4 differing with the store order and variable fixes.
+  The integer form `MakeColour(0xFF, 0xFF, 0x00, 0xFF)` leaves no
+  register; a direct call passing `0.0f` loads it into `f1` each time.
 
 <!-- archive: L793-L801 -->
 - **A null test jumping past a later identical test (jump threading):** when
