@@ -13,7 +13,7 @@
 // constant of a function that was emitted, then removed by the linker
 // (TSTRIPPED, include/toshi/Defines.h). This stand-in gives it; what the
 // function was is unknown.
-TSTRIPPED TFLOAT AWeaponGhostMace_StrippedConstant()
+static TSTRIPPED TFLOAT AWeaponGhostMace_StrippedConstant()
 {
     return -1.0f;
 }

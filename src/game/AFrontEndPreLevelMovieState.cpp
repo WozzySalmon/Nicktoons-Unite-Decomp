@@ -113,6 +113,8 @@ public:
 // Returns a level's 0x50-byte entry in a table (ANickToonsWorldState's unit).
 // Loads that level (AGameLoader's unit).
 
+TDEFINE_CLASS(AFrontEndPreLevelMovieState, AFrontEndState, 0x10000, 4);
+
 const TINT AFrontEndPreLevelMovieState::ms_aiLevels[4] = { 14, 4, 17, 18 };
 
 static const TCHAR *s_apszMovies0[3] __asm__("lbl_800B6F78") = { "L0_CS1", "Intro", "L0_CS3" };
@@ -126,8 +128,6 @@ const AFrontEndPreLevelMovieState::LevelMovies AFrontEndPreLevelMovieState::ms_a
     { s_apszMovies2, 1 },
     { s_apszMovies3, 1 },
 };
-
-TDEFINE_CLASS(AFrontEndPreLevelMovieState, AFrontEndState, 0x10000, 4);
 
 AFrontEndPreLevelMovieState::AFrontEndPreLevelMovieState(TBOOL a_bAskFirst)
 {
