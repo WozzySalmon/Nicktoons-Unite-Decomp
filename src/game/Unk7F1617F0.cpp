@@ -1428,11 +1428,14 @@ TBOOL APropInteractable::Unk7F167960(TObject *a_pObject, TClassVector *a_pList)
         for (TINT i = 0; i < a_pList->Size(); i++) {
             const TClass *pClass = a_pList->At(i);
             if (a_pObject->GetClass() == pClass) {
+                // A goto, not a break: a break jumps to the loop's own end,
+                // and GCC then rotates the loop with this block inside it.
                 bFound = TTRUE;
-                break;
+                goto done;
             }
         }
     }
+done:
     return bFound;
 }
 

@@ -151,9 +151,12 @@ void APropTravelator::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_
         oEntry.m_afUnk20[1] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_oComponents.m_pMotor->Unk12();
         oEntry.m_afUnk20[3] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fUnk15C;
         oEntry.m_afUnk20[5] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fUnk158;
-        // The original picks [3] when [1] and [3] are equal.
-        oEntry.m_afUnk20[2] = TMath::Max(TMath::Max(oEntry.m_afUnk20[3], oEntry.m_afUnk20[1]),
-                                         oEntry.m_afUnk20[5]) + m_fUnk110;
+        // The largest of the three: each arm compares its own value with
+        // [5] (the original picks [3] when [1] and [3] are equal).
+        const TFLOAT &rMax = !(oEntry.m_afUnk20[1] <= oEntry.m_afUnk20[3])
+                                 ? TMath::Max(oEntry.m_afUnk20[1], oEntry.m_afUnk20[5])
+                                 : TMath::Max(oEntry.m_afUnk20[3], oEntry.m_afUnk20[5]);
+        oEntry.m_afUnk20[2] = rMax + m_fUnk110;
     }
     m_oEntries.PushBack(oEntry);
 }
