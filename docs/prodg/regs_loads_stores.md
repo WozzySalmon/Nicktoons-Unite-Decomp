@@ -297,6 +297,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   member `__attribute__((aligned(16)))` instead of a padding array
   (ASSeqController `Unk7F23BF64`, 20 -> 0; reference, pointer and `a + i`
   spellings of the store don't help).
+- **`TVector4` itself is not 16-aligned.** Every `TVector4` member in the
+  headers sits at a 16-aligned offset, but `} __attribute__((aligned(16)));`
+  on the class breaks 214 units (AEnemy grows from 0x400 to 0x410, so
+  AEnemyBoss's size check fails, and class sizes and base offsets move
+  everywhere). Align single members or element types instead. APlankton's
+  `m_avUnk470[i]` stores (`(this + i*16) + 0x470` in the original) are still
+  open.
 
 ## Findings from ATimmy
 
