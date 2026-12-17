@@ -156,6 +156,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   saved): 183 -> 4 differing with the store order and variable fixes.
   The integer form `MakeColour(0xFF, 0xFF, 0x00, 0xFF)` leaves no
   register; a direct call passing `0.0f` loads it into `f1` each time.
+  The same goes for colour arguments that look like plain integers:
+  TUnk7F1D517C Create's `new TUnk7F21A4EC(-1, 0xFF, ...)` is
+  `Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f,
+  0.0f, 0.0f, 1.0f)` (the pool starts `1.0f, 0.0f` and `0.0f` sits in
+  `f31` from between `TMalloc` and the constructor call to the last
+  `Unk7F2AC944(5.0f, 0.0f, 0.0f)`).
 
 <!-- archive: L793-L801 -->
 - **A null test jumping past a later identical test (jump threading):** when

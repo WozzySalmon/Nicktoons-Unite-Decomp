@@ -29,7 +29,6 @@ public:
     virtual ~TUnk7F21A4EC();
     virtual void Render() __asm__("fn_7F21AFE0");
 
-    void Create(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, void *a_pUnk, TFLOAT a_fScale) __asm__("fn_7F21A4EC");
     // Set the picture's two colours (0xRRGGBBAA).
     void SetColourA(TUINT32 a_uiColour);
     void SetColourB(TUINT32 a_uiColour);

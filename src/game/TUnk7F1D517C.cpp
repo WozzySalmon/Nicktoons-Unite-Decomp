@@ -1,5 +1,6 @@
 // Unit 0x7F1D517C-0x7F1D56A0: TUnk7F1D517C, the upgrade info text box, split from game/AWeaponUpgradeInfoState.cpp.
 #include <new>
+#include "toshi/TColor.h"
 // Its "[ERROR] %s is to long..." is the second string of this unit's .rodata.
 #include "toshi/TRenderName.h"
 #include "toshi/TUtil.h"
@@ -23,47 +24,42 @@ TUnk7F1D517C::TUnk7F1D517C(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, 
 
 void TUnk7F1D517C::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2)
 {
-    const TWCHAR *pName = a_wszText;
-    TINT iFirst = a_iUnk1;
-    TINT iSecond = a_iUnk2;
-    TUnk7F21A4EC *pPicture = (TUnk7F21A4EC *)TMalloc(sizeof(TUnk7F21A4EC));
-    pPicture->Create(-1, 0xFF, 0, 1, &lbl_800A5004, 0.0f);
-    m_pUnk58 = pPicture;
+    // White and opaque black, written as float colours: their 0.0f stays in
+    // f31 for the offsets at the end.
+    m_pUnk58 = new TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
+                                0, 1, (const TCHAR **)lbl_800A5004);
     AddChildTail(m_pUnk58);
 
-    TUnk7F2AE940 *pText = new TUnk7F2AE940();
-    m_pUnk5C = pText;
-    void *pNameArg = const_cast<TWCHAR *>(pName);
+    m_pUnk5C = new TUnk7F2AE940();
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
-    TFLOAT fWidth = pFont->GetWidth(pName, 1.0f);
-    Unk7F2AE9D0(pText, pFont, fWidth);
-    pText->m_pUnk4C = pNameArg;
-    pText->m_iUnk5C = 1;
-    m_pUnk58->m_pUnk9C->AddChildTail(pText);
-    TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pUnk4C);
+    m_pUnk5C->SetFont(pFont, pFont->GetWidth(a_wszText, 1.0f));
+    m_pUnk5C->SetText(a_wszText);
+    m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk5C);
+    TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pUnk4C->m_pInputMap);
 
     if (m_iUnk50 == 1) {
         const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(0x156);
-        m_pUnk60 = new TUnk7F203B2C(iSecond, pName, 1.0f);
+        m_pUnk60 = new TUnk7F203B2C(a_iUnk2, pName, 1.0f);
         m_pUnk60->Unk7F203D2C();
         m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk60);
 
         pName = T2Locale::ms_pSingleton->GetString(0x157);
-        m_pUnk64 = new TUnk7F203B2C(iFirst, pName, 1.0f);
+        m_pUnk64 = new TUnk7F203B2C(a_iUnk1, pName, 1.0f);
         m_pUnk64->Unk7F203D2C();
         m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk64);
     }
 
-    if (m_iUnk50 == 1) {
-        m_pUnk5C->m_iUnk30 = m_pUnk5C->m_iUnk2C = 4;
-        m_pUnk64->m_iUnk30 = 8;
-        m_pUnk64->m_iUnk2C = 7;
-        m_pUnk64->Unk7F2AC944(-5.0f, 1.0f, 1.0f);
-        m_pUnk60->m_iUnk30 = 6;
-        m_pUnk60->m_iUnk2C = 7;
-        m_pUnk60->Unk7F2AC944(5.0f, 1.0f, 1.0f);
-    } else if (m_iUnk50 == 0) {
-        m_pUnk5C->m_iUnk30 = m_pUnk5C->m_iUnk2C = 4;
+    switch (m_iUnk50) {
+    case 1:
+        m_pUnk5C->SetAttachment(4, 4);
+        m_pUnk64->SetAttachment(7, 8);
+        m_pUnk64->Unk7F2AC944(-5.0f, 0.0f, 0.0f);
+        m_pUnk60->SetAttachment(7, 6);
+        m_pUnk60->Unk7F2AC944(5.0f, 0.0f, 0.0f);
+        break;
+    case 0:
+        m_pUnk5C->SetAttachment(4, 4);
+        break;
     }
     TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
 }
