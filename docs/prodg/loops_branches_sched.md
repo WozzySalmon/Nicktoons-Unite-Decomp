@@ -288,6 +288,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   function gets no interblock motion if a block is unreachable at that
   point, or if it has a jump table or other label reference.
 
+- **A row pointer written by hand vs one the loop pass makes.** When a
+  loop's setup block has the row pointer (`add rP, rX, rBuf`) and another
+  value (here `addi rN, rX, 8`, the next `uiX` that GCSE hoists to the end
+  of the block) in the other order, look at who makes the pointer. A
+  pointer computed in the source before the inner loop (`p = buf + x;`
+  ... `p += w;`) comes before GCSE's insertion, so `x` dies in the hoisted
+  add and the first scheduling pass issues that add first (register
+  weight 0 against 1). Written per row inside the loop
+  (`p = &buf[i * w + x]`), the loop pass makes the walking pointer and
+  puts its setup after the insertion, where `x` dies instead, and the
+  pointer goes first (`TUnk7F2B45F4::Unk7F2B5154`).
+
 ## Naming discipline and C library (`newlib`)
 
 <!-- archive: L933-L936 -->
