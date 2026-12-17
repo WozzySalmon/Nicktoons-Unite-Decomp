@@ -103,6 +103,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Store order of independent member stores:** the scheduler tends to move
   the first source store to the end: `a = 0; b = 0; c = 1;` comes out as
   `b, c, a`. Write the original's last store first (ADanny).
+  Stores of one shared constant work the other way: the store that is the
+  constant's last use (its `REG_DEAD`) lowers register pressure, so the
+  first scheduler pass moves it to the front. With an integer 0 and a float
+  0.0 stored to many members, the last `= 0` and the last `= 0.0f` in the
+  source come out first, then the rest in source order. AEntityHash's
+  constructor: members written in declaration order give the original's
+  `iYDiv, fYOffset, pManager, fMaxX, ...`.
 
 <!-- archive: L674-L677 -->
 - **A downcast pointer through a local:** `AEnemy *p = (AEnemy *)((TUINT8 *)q
