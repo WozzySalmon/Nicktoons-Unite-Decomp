@@ -589,7 +589,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the global allocator places it after the block's locals (`f2`), and its
   loads' registers and a store order before the block change with it.
   A separate `fA` local ties every product to `fAlpha` (TUnk7F1DFF10
-  `Unk7F1E03A8`, 34 to 13 differing).
+  `Unk7F1E03A8`, 34 to 13 differing). The same goes for a loaded value
+  whose arithmetic result gets another register (`lfs f11,0(r5)`;
+  `fsubs f0,f11,f13` where this build gives `lfs f0`; `fsubs f0,f0,f13`):
+  the result went into a variable that is assigned more than once, such
+  as one `fDelta = a_vTo.x - a_vFrom.x` reused for the y and z blocks
+  (APropPlatform `Unk7F15000C`, 6 to 0). A result pseudo that is not
+  local cannot be tied, so the loaded value gets the next free register.
 
 <!-- archive: L1947-L1955 -->
 - **Two flags in swapped saved registers** (APlayerEntity slot 173): the

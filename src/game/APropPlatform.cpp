@@ -378,7 +378,10 @@ TBOOL APropPlatform::Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vS
     else if (!(a_vStep.z >= 0.001f) && !(a_vStep.z <= 0.0f))
         a_vStep.z = 0.001f;
 
-    if (!(TMath::Abs(a_vTo.x - a_vFrom.x) <= 0.0001f)) {
+    // One difference variable for the three axes (the original keeps the
+    // loaded a_vTo component apart from the difference's register).
+    TFLOAT fDelta = a_vTo.x - a_vFrom.x;
+    if (!(TMath::Abs(fDelta) <= 0.0001f)) {
         a_rPos.x += a_vStep.x;
         a_rOffset.x += a_vStep.x;
         if ((!(a_vTo.x <= a_vFrom.x) && a_rPos.x >= a_vTo.x) ||
@@ -391,7 +394,8 @@ TBOOL APropPlatform::Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vS
         m_iUnk1D4 = 1;
     }
 
-    if (!(TMath::Abs(a_vTo.y - a_vFrom.y) <= 0.0001f)) {
+    fDelta = a_vTo.y - a_vFrom.y;
+    if (!(TMath::Abs(fDelta) <= 0.0001f)) {
         a_rPos.y += a_vStep.y;
         a_rOffset.y += a_vStep.y;
         if ((!(a_vTo.y <= a_vFrom.y) && a_rPos.y >= a_vTo.y) ||
@@ -404,7 +408,8 @@ TBOOL APropPlatform::Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vS
         m_iUnk1D8 = 1;
     }
 
-    if (!(TMath::Abs(a_vTo.z - a_vFrom.z) <= 0.0001f)) {
+    fDelta = a_vTo.z - a_vFrom.z;
+    if (!(TMath::Abs(fDelta) <= 0.0001f)) {
         a_rPos.z += a_vStep.z;
         a_rOffset.z += a_vStep.z;
         if ((!(a_vTo.z <= a_vFrom.z) && a_rPos.z >= a_vTo.z) ||
