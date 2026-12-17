@@ -427,13 +427,12 @@ void AJellyFishHarvester::Unk7F0E4AA8()
     TVector4 vTarget;
     TVector4 vFacing;
     TVector4 vCross;
-    ANTCharEntity *pSelf = this;
-    vFacing = pSelf->Unk7F084050();
+    vFacing = Unk7F084050();
     vFacing.w = 1.0f;
     vFacing.NormaliseXZ();
     if (pTarget != TNULL) {
         pTarget->Unk7F0840F0(vTarget);
-        vDelta = vTarget - (GetTranslation() + pSelf->Unk7F084050());
+        vDelta = vTarget - (GetTranslation() + Unk7F084050());
         vDelta.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDelta);
         vCross.CrossProduct(vDelta, vFacing);
@@ -466,14 +465,14 @@ void AJellyFishHarvester::Unk7F0E4AA8()
         m_pBottom->Unk7F085164(vFacing);
     }
     TMatrix44 oMatrix;
-    pSelf->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk414, oMatrix);
+    GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iUnk414, oMatrix);
     oMatrix.GetTranslation(vPos);
     m_pModel550->Unk7F05BEC0(vPos);
     vPos.y -= 0.5f;
     // FRAMEGAP: the original's frame has a 64-byte slot here (0xC8-0x107, a
-    // matrix's size) that no instruction touches. An unused local here
-    // matches but is not written (no padding locals); see
-    // docs/prodg_notes.md "Frame gaps".
+    // matrix's size) that no instruction touches. With an unused TMatrix44
+    // here the whole function matches; it is not written (no padding
+    // locals); see docs/prodg_notes.md "Frame gaps".
     TMatrix44 oBase;
     if (pTarget != TNULL) {
         vFacing = pTarget->m_vTranslation - m_vTranslation;
@@ -503,7 +502,7 @@ void AJellyFishHarvester::Unk7F0E4AA8()
         Unk7F05C418(&oBase, &vFacing, &TVector4::VEC_NEGY);
         vFacing.NormaliseXZ();
         m_pModel550->Unk7F05BF78(vFacing);
-        oBase.GetTranslation() = vPos;
+        oBase.SetTranslation(vPos);
         oBase.RotateY(0.1f);
         oBase.RotateX(1.2f);
         m_pModel554->Unk7F05BBDC(oBase);

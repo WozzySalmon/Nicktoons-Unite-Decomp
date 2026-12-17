@@ -161,8 +161,9 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   pitch in a `while (vFacing.y > PI_HALF * 0.5f)` loop. The behaviour is read
   through `m_oComponents.GetBehaviour()` (the original keeps `&m_oComponents`
   in a register). The frame has 64 unused bytes at 0xC8 (`TMatrix44 mUnused`).
-  Left: register choice for `this + 0x10` and scheduling in the
-  `vTarget - (m_vTranslation + Unk7F084050())` and barrel-direction copies.
+  Now (with `GetAnimatable()` and `oBase.SetTranslation(vPos)`) only the
+  64-byte frame gap is left: with an unused `TMatrix44` at the `FRAMEGAP`
+  comment it matches.
 
 <!-- archive: L20023-L20031 -->
 - `game/AJellyFishHarvester.cpp` `.rodata` pool (all but the last 6 words
