@@ -85,6 +85,8 @@ public:
     void Unk7F1DA6C0(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk);
     void Unk7F1DA7D0();
     void Unk7F1DAA84();
+    // The ring is free while its timer is not above 0 (TUnk7F1D9754::Unk7F1D9D18).
+    TFLOAT GetTimer() const { return m_fTimer; }
 
     TINT m_iKey;            // 0x0
     AParticle *m_apUnk04[3]; // 0x4

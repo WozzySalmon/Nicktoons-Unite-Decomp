@@ -171,7 +171,7 @@ TUnk7F1D9EBC *TUnk7F1D9754::Unk7F1D9CE4()
 TUnk7F1DA5E4 *TUnk7F1D9754::Unk7F1D9D18(TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
-        if (m_aRings[a_iRow][i].m_fTimer <= 0.0f)
+        if (m_aRings[a_iRow][i].GetTimer() <= 0.0f)
             return &m_aRings[a_iRow][i];
     }
     return TNULL;
