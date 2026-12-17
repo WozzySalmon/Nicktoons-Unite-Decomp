@@ -573,6 +573,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `bdnz` loop that starts at the last element and steps down
   (`addi r9,rBase,3; stb; subi r9,r9,1`); a loop written backwards gives an
   indexed store instead.
+  The same one-word clear loop (`for (TINT i = 0; i < 1; i++) a[i] = 0;`)
+  compiles to a pointer compare (`stw; subi r9,r9,4; cmpw r9,r0; bge`) when
+  written in the function body, but to a count-down loop (`li r11,0; li
+  r0,0; addi r9,...; stw; subic. r0,r0,1; subi r9,r9,4; bge`) when it comes
+  from an inline function such as `TBitField::Clear()` (AProjectileDoodleBob's
+  constructor). Written backwards inside the inline, the count's `li` comes
+  before the stored 0's. Put such a loop in the inline the engine has, in
+  the engine's own form.
 
 ## Struct copies into locals, and loop counters
 
