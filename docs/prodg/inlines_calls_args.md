@@ -1030,4 +1030,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   later conversion (`Unk7F084050()` on the base) is found equal by CSE and
   copied from it. A cast (`static_cast<Base *>(this)->m_p`) or a
   base-pointer local computes the base once, straight into the saved
-  register (AJellyFishHarvester `Unk7F0E5FD8`).
+  register (AJellyFishHarvester `Unk7F0E5FD8`). The same holds for a
+  global's address: `lis; addi r27,r9,VEC_NEGY@l` once, then `mr r4,r27`
+  and later `mr r5,r27`, is the address passed through an inline's
+  reference parameter (`TVector4::DotProduct3(v, TVector4::VEC_NEGY)`);
+  passed straight to calls, only the `lis` is shared and each call gets
+  its own `addi` (Unk7F1ED53C `Unk7F1ED9E0`).
