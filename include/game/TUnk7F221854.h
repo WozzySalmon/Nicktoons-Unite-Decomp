@@ -48,7 +48,7 @@ public:
 
     // Texture coordinates of frame a_iFrame of a sprite sheet laid out as
     // a_iLayout, into four corners.
-    void GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout) __asm__("fn_7F22190C");
+    void GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout);
 
     TUINT16 m_uiCount;   // 0x0
     TUINT16 m_uiUnk2;    // 0x2

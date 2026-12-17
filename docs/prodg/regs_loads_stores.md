@@ -623,6 +623,20 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (APropPlatform `Unk7F15000C`, 6 to 0). A result pseudo that is not
   local cannot be tied, so the loaded value gets the next free register.
 
+- **An int-to-float conversion whose `frsp` writes a register other than
+  the `fsub` before it** (`lfd f0,16(r1)`; `fsub f0,f0,f13`;
+  `frsp f11,f0`; `fmuls f11,f11,f10`, where this build gives `frsp f13,f13`)
+  converts straight into a variable that lives past the block, then
+  multiplies it in place. In the sprite-sheet UVs (Unk7F221854
+  `GetFrameUVs`) two switch cases share `fLeft`, `fTop` and `fStep`
+  declared at the top: `fLeft = (TFLOAT)(a_uiFrame & 3); fTop = ...;
+  fStep = 0.25f; fLeft *= fStep; ...`. Case-local variables tie the whole
+  chain into one register, the two cases' tails then get different
+  registers, and cross-jumping (after the second scheduling pass) cannot
+  merge them. Converting before setting the step also puts the 0x4330
+  magic double before 0.25 in `.rodata`, as in the original (198 to 0
+  and the unit linked).
+
 - **The reverse: a loaded value and its sum in one register where this
   build gives two.** When the original has `lfs f10,16(r1)`;
   `fadds f10,f10,f0` and this build has `lfs f13,16(r1)`;

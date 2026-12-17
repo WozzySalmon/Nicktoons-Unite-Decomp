@@ -228,3 +228,15 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   implementation`) after the static initialiser, as in the original.
   game/Unk7F21FFD0.cpp only inlines the destructor.
 
+## game/Unk7F21C73C (particle effect manager) `.rodata`
+
+<!-- archive: L21396-L21399 -->
+- Two headers defined `TUnk7F221854` (`game/TUnk7F221854.h` and
+  `game/TUnk7F226548.h`, with different method names). Including both makes
+  cc1plus segfault with no message; this unit now uses the
+  `TUnk7F226548.h` one (`Unk18` is `Unk7F2220EC`).
+
+<!-- archive: L21400-L21403 -->
+- Left: three template functions from `ASoundManager.h` (`T2DataVector::Clear`,
+  `T2DList::Size`, `Begin`) are written here but not in the original, and
+  five functions differ.

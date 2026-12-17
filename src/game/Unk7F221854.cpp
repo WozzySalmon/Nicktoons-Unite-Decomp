@@ -30,9 +30,16 @@ void TUnk7F221854::SetCount(TINT a_iCount)
 }
 
 // The corners are in the order (left, top), (right, top), (left, bottom),
-// (right, bottom) of the frame's rectangle in the sheet.
+// (right, bottom) of the frame's rectangle in the sheet. Layout 2 (2x2)
+// numbers its frames top right, top left, bottom right, bottom left.
 void TUnk7F221854::GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout)
 {
+    // One set of variables for the two grid layouts: the conversions are
+    // then written straight into them (the original's registers), and the
+    // two cases end in the same code, which the compiler merges.
+    TFLOAT fLeft;
+    TFLOAT fTop;
+    TFLOAT fStep;
     switch (a_iLayout) {
     case 0:
         a_pUV0->Set(0.0f, 0.0f);
@@ -65,49 +72,53 @@ void TUnk7F221854::GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_p
     case 2:
         switch (a_uiFrame) {
         case 0:
-            a_pUV0->Set(0.0f, 1.0f);
-            a_pUV1->Set(0.5f, 1.0f);
-            a_pUV2->Set(0.0f, 0.5f);
-            a_pUV3->Set(0.5f, 0.5f);
-            break;
-        case 1:
             a_pUV0->Set(0.5f, 1.0f);
             a_pUV1->Set(1.0f, 1.0f);
             a_pUV2->Set(0.5f, 0.5f);
             a_pUV3->Set(1.0f, 0.5f);
             break;
-        case 2:
-            a_pUV0->Set(0.0f, 0.5f);
-            a_pUV1->Set(0.5f, 0.5f);
-            a_pUV2->Set(0.0f, 0.0f);
-            a_pUV3->Set(0.5f, 0.0f);
+        case 1:
+            a_pUV0->Set(0.0f, 1.0f);
+            a_pUV1->Set(0.5f, 1.0f);
+            a_pUV2->Set(0.0f, 0.5f);
+            a_pUV3->Set(0.5f, 0.5f);
             break;
-        case 3:
+        case 2:
             a_pUV0->Set(0.5f, 0.5f);
             a_pUV1->Set(1.0f, 0.5f);
             a_pUV2->Set(0.5f, 0.0f);
             a_pUV3->Set(1.0f, 0.0f);
             break;
+        case 3:
+            a_pUV0->Set(0.0f, 0.5f);
+            a_pUV1->Set(0.5f, 0.5f);
+            a_pUV2->Set(0.0f, 0.0f);
+            a_pUV3->Set(0.5f, 0.0f);
+            break;
         }
         break;
-    case 3: {
-        TFLOAT fLeft = (TFLOAT)(a_uiFrame & 3) * 0.25f;
-        TFLOAT fTop = (TFLOAT)(a_uiFrame >> 2) * 0.25f;
-        a_pUV0->Set(fLeft, fTop + 0.25f);
-        a_pUV1->Set(fLeft + 0.25f, fTop + 0.25f);
+    case 3:
+        fLeft = (TFLOAT)(a_uiFrame & 3);
+        fTop = (TFLOAT)(a_uiFrame >> 2);
+        fStep = 0.25f;
+        fLeft *= fStep;
+        fTop *= fStep;
+        a_pUV0->Set(fLeft, fTop + fStep);
+        a_pUV1->Set(fLeft + fStep, fTop + fStep);
         a_pUV2->Set(fLeft, fTop);
-        a_pUV3->Set(fLeft + 0.25f, fTop);
+        a_pUV3->Set(fLeft + fStep, fTop);
         break;
-    }
-    case 4: {
-        TFLOAT fLeft = (TFLOAT)(a_uiFrame % 7) * (1.0f / 7.0f);
-        TFLOAT fTop = (TFLOAT)(a_uiFrame / 7) * (1.0f / 7.0f);
-        a_pUV0->Set(fLeft, fTop + 1.0f / 7.0f);
-        a_pUV1->Set(fLeft + 1.0f / 7.0f, fTop + 1.0f / 7.0f);
+    case 4:
+        fLeft = (TFLOAT)(a_uiFrame % 7);
+        fTop = (TFLOAT)(a_uiFrame / 7);
+        fStep = 1.0f / 7.0f;
+        fLeft *= fStep;
+        fTop *= fStep;
+        a_pUV0->Set(fLeft, fTop + fStep);
+        a_pUV1->Set(fLeft + fStep, fTop + fStep);
         a_pUV2->Set(fLeft, fTop);
-        a_pUV3->Set(fLeft + 1.0f / 7.0f, fTop);
+        a_pUV3->Set(fLeft + fStep, fTop);
         break;
-    }
     }
 }
 
