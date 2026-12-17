@@ -80,18 +80,15 @@ void TUnk7F1F4810::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
             if (pParticle) {
                 TVector4 vBase;
                 Unk7F05BF24(m_refModel0, vBase);
-                TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-                TFLOAT fMinusX = -0.5f;
-                TFLOAT fX = fMinusX + pRandom->GetFloat();
-                TFLOAT fMinusY = -0.5f;
-                TFLOAT fY = fMinusY + pRandom->GetFloat();
-                const TFLOAT fMinusZ = -0.5f;
-                TFLOAT fZ = fMinusZ + pRandom->GetFloat();
+                TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
+                TFLOAT fX = rRandom.GetFloatMinMax(-0.5f, 0.5f);
+                TFLOAT fY = rRandom.GetFloatMinMax(-0.5f, 0.5f);
+                TFLOAT fZ = rRandom.GetFloatMinMax(-0.5f, 0.5f);
                 TVector4 vDirection(fX, fY, fZ, 1.0f);
                 vDirection.Add(m_vUnk50);
                 vDirection.Normalise();
                 TVector4 vOffset = vDirection * lbl_80198388;
-                pParticle->m_vUnk10 = vBase + vOffset;
+                pParticle->SetPosition(vBase + vOffset);
             }
         }
     } while (fInterval <= m_fUnk60);

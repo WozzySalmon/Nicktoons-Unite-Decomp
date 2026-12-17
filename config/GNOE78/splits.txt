@@ -3866,6 +3866,7 @@ game/Unk7F1F4810.cpp:
 	.ctors      start:0x7F314FD8 end:0x7F314FDC
 	.dtors      start:0x7F31588C end:0x7F315890
 	.rodata     start:0x8009FFD0 end:0x800A00E0
+	.bss        start:0x8012D2D4 end:0x8012D2E0
 
 game/AShieldPopper.cpp:
 	.vmtext     start:0x7F1F4EA0 end:0x7F1F53C4

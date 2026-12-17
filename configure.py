@@ -577,7 +577,7 @@ config.libs = [
             Object(Matching, "game/Unk7F1E8EDC.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/Unk7F1E939C.cpp"),
             Object(NonMatching, "game/Unk7F1EA950.cpp"),
-            Object(NonMatching, "game/Unk7F1F4810.cpp"),
+            Object(Matching, "game/Unk7F1F4810.cpp"),
             Object(Matching, "game/AShieldCrockerValve.cpp"),
             Object(Matching, "game/AActorCarl.cpp"),
             Object(Matching, "game/APropDoorTriggerOnce.cpp"),
