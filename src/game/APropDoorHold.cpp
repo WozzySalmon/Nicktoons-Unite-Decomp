@@ -66,9 +66,8 @@ void APropDoorHold::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         const TClass *pClass = &APropSwitchPressure::ms_oClass;
         if (a_pUnk->GetClass()->IsA(pClass)) {
             for (i = 0; i < m_iUnk1B0; i++) {
-                TPString8 strChild = m_apUnk1A8[i]->m_strUnkB4;
-                TPString8 strOther = a_pUnk->m_strUnkB4;
-                TINT iCompare = strChild.GetString8().CompareNoCase(strOther.GetString8().m_pBuffer, -1);
+                TINT iCompare = TPString8(m_apUnk1A8[i]->m_strUnkB4).GetString8().CompareNoCase(
+                    TPString8(a_pUnk->m_strUnkB4).GetString8().m_pBuffer, -1);
                 if (iCompare == 0)
                     m_afUnk1A0[i] = g_fUnk80197FF0;
             }
@@ -84,13 +83,13 @@ void APropDoorHold::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 
     switch (m_iUnk170) {
-    case 2:
-        if (bAllHeld == TTRUE)
-            Unk7F13FA54(g_strUnk80196E74);
-        break;
     case 3:
         if (bAllHeld == TTRUE)
             Unk7F13F9B4();
+        break;
+    case 2:
+        if (bAllHeld == TTRUE)
+            Unk7F13FA54(g_strUnk80196E74);
         break;
     }
 }
