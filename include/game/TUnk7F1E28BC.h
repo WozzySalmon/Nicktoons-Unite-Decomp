@@ -2,6 +2,7 @@
 #define GAME_TUNK7F1E28BC_H
 
 #include "toshi/Defines.h"
+#include "toshi/T2Array.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F1D9410.h"
 
@@ -51,7 +52,7 @@ public:
     // Where beam a_iBeam starts (its character's position, lowered).
     TVector4 Unk7F1E3000(TINT a_iBeam);
 
-    TUnk7F1E30B4 m_aoBeams[4]; // 0x000
+    T2Array<TUnk7F1E30B4, 4> m_aoBeams; // 0x000
     TINT m_iCount;             // 0x2C0: the beams in use
     TINT m_iState;             // 0x2C4: 0 off, 1 on
     TFLOAT m_fUnk2C8;          // 0x2C8: the time the ray has left

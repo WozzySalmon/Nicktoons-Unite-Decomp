@@ -150,3 +150,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   Unk7F07EB78 pools 1.7f first. fn_7F07BFF8 stores 0.0f (was 1.0f), now 2
   instructions off (argument set-up order).
 
+## T2Array trails
+
+- `m_apUnk298` (the trail states) is a `T2Array<TUnkTrailState *, 2>`:
+  read through its `operator[]`, the index takes `r9` and `fn_7F07F010`
+  verifies. `m_apUnk2A0` as a `T2Array` makes the destructor verify too
+  (its index in `r11`), but `fn_7F07EC88` goes from 11 to 195 differing
+  (64 with a `T2SList` pointer local), so it stays a plain array for now.

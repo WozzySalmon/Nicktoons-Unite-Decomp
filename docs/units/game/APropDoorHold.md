@@ -22,3 +22,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `Unk7F13FA54(const TPString8 &)` declaration the asm calls. Vtables are
   renamed `_vt.13APropDoorHold`, `.12TUnk7F13ED24` and `.7TObject`.
 
+## T2Array members
+
+- Both arrays are `T2Array`s. With them slot 43 (`Unk7F08467C`) verifies,
+  and slot 11's two timer loops are plain indexed loops
+  (`m_afUnk1A0[j] -= a_fDeltaTime`). Slot 11 is 9 off, all in the
+  held-trigger search: the original keeps the count in `r9`, the counter
+  in `r10` and its copy of the count in `r8`. A natural `for` loop over
+  `m_apUnk1A8` is not rotated (an inline call in the loop test puts a
+  block note there, and `duplicate_loop_exit_test` refuses it), so the
+  do-while walk stays.

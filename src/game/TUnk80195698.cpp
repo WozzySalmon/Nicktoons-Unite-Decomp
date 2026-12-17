@@ -146,7 +146,7 @@ void TUnk80195698::Unk7F027054()
 
 void TUnk80195698::Unk7F027148()
 {
-    TUtil::MemSet(m_aSequence, 0, sizeof(m_aSequence));
+    TUtil::MemSet(m_aSequence.GetArray(), 0, sizeof(m_aSequence));
     m_iSequenceLength = 0;
 }
 

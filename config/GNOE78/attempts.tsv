@@ -2835,3 +2835,11 @@ fn_7F0A8644	game/Unk7F0A8010	7F0A8644	claude	2026-12-17	nochange	m_aEntries as T
 fn_7F21A918	game/Unk7F21A4EC	7F21A918	claude	2026-12-17	matched	m_apEntry/m_apIcon as T2Array (index r9 through operator[]), fLeft before fRight, fY1 adjusted before fY0
 fn_7F21AAD4	game/Unk7F21A4EC	7F21AAD4	claude	2026-12-17	matched	T2Array icon arrays, fBottom before fTop, fX1 adjusted before fX0
 fn_7F21ACAC	game/Unk7F21A4EC	7F21ACAC	claude	2026-12-17	parked	T2Array arrays: 46 -> 22, all frame offsets: original has an untouched 8-byte slot at 0x28 before TSwapValues' temp (0x30). Tried T temp = a / T temp(a), aUV initialiser list (146), aUV at the top (170). FRAMEGAP
+fn_7F07EC88	game/ANTCharEntity	7F07EC88	claude	2026-12-17	nochange	m_apUnk2A0 as T2Array (the destructor then verifies, index r11): this function goes 11 -> 195, 64 with a T2SList pointer local; plain array kept
+fn_7F07F010	game/ANTCharEntity	7F07F010	claude	2026-12-17	matched	m_apUnk298 as T2Array<TUnkTrailState *, 2>: index through operator[] (r9)
+Unk7F08467C__13APropDoorHoldP14ANTWorldEntityPv	game/APropDoorHold	7F1404B4	claude	2026-12-17	matched	m_afUnk1A0 as T2Array<TFLOAT, 2>
+Unk7F082B5C__13APropDoorHoldf	game/APropDoorHold	7F1406D4	claude	2026-12-17	closer	both arrays as T2Array, timer loops indexed: 56 -> 9 (held-trigger search registers); natural for loop not rotated (inline in the loop test), 70+
+Unk7F1E2B98__12TUnk7F1E28BCi	game/Unk7F1E28BC	7F1E2B98	claude	2026-12-17	matched	m_aoBeams as T2Array<TUnk7F1E30B4, 4>
+Unk7F026F08__12TUnk80195698RCQ215TInputInterface10InputEvent	game/TUnk80195698	7F026F08	claude	2026-12-17	matched	m_aSequence as T2Array<TINT, 10>
+fn_7F205A24	game/TUnk80195DE0	7F205A24	claude	2026-12-17	closer	m_aiUnk30 as T2Array<TINT, 4>: 13 -> 5; all 5040 store orders tried, the 105 that verify move m_aiUnk30[2] away from the others (kept in order)
+fn_7F1E621C	game/Unk7F1E5D34	7F1E621C	claude	2026-12-17	closer	m_apStars as T2Array: 219 -> 218

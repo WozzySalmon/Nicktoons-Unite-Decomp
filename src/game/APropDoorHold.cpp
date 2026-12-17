@@ -101,7 +101,7 @@ void APropDoorHold::Unk7F082B5C(TFLOAT a_fDeltaTime)
     TINT i = 0;
     if (i < m_iUnk1B0 && m_apUnk1A8[0]) {
         TINT iCount = m_iUnk1B0;
-        ANTWorldEntity **ppEntities = m_apUnk1A8;
+        ANTWorldEntity **ppEntities = m_apUnk1A8.GetArray();
         do {
             if ((*ppEntities)->m_ucUnkB8 & 0x10) {
                 bHeld = TTRUE;
@@ -115,15 +115,12 @@ void APropDoorHold::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (!bHeld || m_iUnk170 != 1)
         return;
 
-    TFLOAT *pTimes = m_afUnk1A0;
-    for (TINT j = 0; j < m_iUnk1B0; j++) {
-        *pTimes -= a_fDeltaTime;
-        pTimes++;
-    }
+    for (TINT j = 0; j < m_iUnk1B0; j++)
+        m_afUnk1A0[j] -= a_fDeltaTime;
 
     TBOOL bAllExpired = TTRUE;
     for (TINT k = 0; k < m_iUnk1B0; k++) {
-        if (!(*(m_afUnk1A0 + k) > 0.0f)) {
+        if (!(m_afUnk1A0[k] > 0.0f)) {
             bAllExpired = TFALSE;
             break;
         }

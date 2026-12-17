@@ -2,6 +2,7 @@
 #define GAME_TUNK80195698_H
 
 #include "toshi/TObject.h"
+#include "toshi/T2Array.h"
 #include "toshi/TInputInterface.h"
 
 // The input sequences TUnk80195698 recognises: ten button IDs, their count
@@ -30,7 +31,7 @@ public:
     static TUnk80195698 *ms_pSingleton; // lbl_80195698 in AApplication.cpp
 
     TINT m_iUnk00;                // 0x00
-    TINT m_aSequence[10];           // 0x04
+    T2Array<TINT, 10> m_aSequence; // 0x04
     TINT m_iSequenceLength;         // 0x2C
     TINT m_iEnabled;                // 0x30
     TINT m_iMode;                   // 0x34

@@ -2,6 +2,7 @@
 #define GAME_TUNK7F1E5D34_H
 
 #include "game/ANTWorldEntity.h"
+#include "toshi/T2Array.h"
 #include "toshi/Defines.h"
 #include "toshi/TMatrix44.h"
 
@@ -28,7 +29,7 @@ public:
     static const TFLOAT ms_afStarDirections[5 * 4];
 
     ANTWorldEntity *m_pOwner;     // 0x00
-    AParticle *m_apStars[5];      // 0x04: rings of 3 and 2
+    T2Array<AParticle *, 5> m_apStars; // 0x04: rings of 3 and 2
     TINT m_iUnk18;                // 0x18: 1 while showing
     TUINT8 m_aUnk1C[0x4];         // 0x1C
     TMatrix44 m_aRings[2];        // 0x20: the orbit particles' transforms

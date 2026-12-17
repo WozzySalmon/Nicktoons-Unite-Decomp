@@ -3,6 +3,7 @@
 class AAnimationBreakpoint;
 
 #include "game/ANTWorldEntityAnimated.h"
+#include "toshi/T2Array.h"
 
 class TPString8;
 class TUnk7F0BF9E4;
@@ -234,7 +235,7 @@ public:
     // The two weapon-swing trails (made by fn_7F07F010, sampled by
     // fn_7F07EC88): their state blocks and their lists of samples.
     // APropPlayerTeleport and AProjectileVlad test the second state.
-    TUnkTrailState *m_apUnk298[2];          // 0x298
+    T2Array<TUnkTrailState *, 2> m_apUnk298; // 0x298
     T2SList<TUnkTrailNode> *m_apUnk2A0[2];   // 0x2A0
     TFLOAT m_fUnk2A8;        // 0x2A8
     TFLOAT m_fUnk2AC;        // 0x2AC

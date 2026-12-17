@@ -2,6 +2,7 @@
 #define GAME_TUNK80195DE0_H
 
 #include "game/TUnkGUIElement.h"
+#include "toshi/T2Array.h"
 #include "toshi/TArray.h"
 #include "toshi/TSingleton.h"
 
@@ -174,7 +175,7 @@ public:
     TUnkGUIElement *m_pUnk24;        // 0x24: the HUD's root
     TUnkGUIElement *m_pUnk28;        // 0x28
     TFLOAT m_fUnk2C;                 // 0x2C: time to the next flash
-    TINT m_aiUnk30[4];               // 0x30: each player's energy bar is flashing
+    T2Array<TINT, 4> m_aiUnk30; // 0x30: each player's energy bar is flashing
 };
 
 // The HUD's colour and player-name helpers (code in game/TUnk80195DE0.cpp).

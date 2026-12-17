@@ -206,7 +206,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_iUnk2CC(0)
     , m_vUnk2D0(TVector4::VEC_ZERO)
 {
-    TUtil::MemClear(m_apUnk298, 8);
+    TUtil::MemClear(m_apUnk298.GetArray(), 8);
     TUtil::MemClear(m_apUnk2A0, 8);
     m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), lbl_80197CF8);
 
