@@ -232,6 +232,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   byte offsets for `a[i + 1]`, `a[i + 2]` in their own registers or stack
   slots and yours shifts the index at each use, the original's products
   lived longer (or its loop was smaller) (TUnk7F2204E4::Unk14, still open).
+- **Two strength-reduced pointers into a member array set up in the other
+  order** (`mr r31,r27` before `mr r29,r27` in the original): reading the
+  array through an inline accessor (`T2Array<T, N>::operator[]`) instead of
+  indexing the plain member array gave the original's order
+  (TUnk7F059C10 `fn_7F05A23C`, after pointer locals, walks and loop forms
+  had all failed). Try it when the givs of a member-array loop swap.
 
 <!-- archive: L772-L792 -->
 - **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`

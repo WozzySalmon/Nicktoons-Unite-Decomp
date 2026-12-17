@@ -3,6 +3,7 @@
 
 #include "game/TUnk7F059C10.h"
 #include "toshi/TString8.h"
+#include "toshi/T2Array.h"
 #include "toshi/T2SList.h"
 #include "toshi/TMatrix44.h"
 
@@ -54,7 +55,7 @@ public:
     TUnk80195870Entry *Unk7F05A2F0(TINT a_iKey);
 
     T2SList<T2GenericSList::Node> m_oList4; // 0x4
-    TUnk80195870Entry m_aEntries[100];     // 0x8
+    T2Array<TUnk80195870Entry, 100> m_aEntries; // 0x8
     T2SList<TUnk80195870Item> m_oList328;  // 0x328
 
     static TUnk80195870 *ms_pSingleton __asm__("lbl_80195870");

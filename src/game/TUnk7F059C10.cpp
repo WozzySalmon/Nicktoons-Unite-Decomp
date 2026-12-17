@@ -232,8 +232,7 @@ TUnk80195870Entry *TUnk80195870::Unk7F05A23C(const TString8 &a_rName)
             iFree = i;
         }
     }
-    TUnk80195870Entry *pEntries = m_aEntries;
-    TUnk80195870Entry *pEntry = &pEntries[iFree];
+    TUnk80195870Entry *pEntry = &m_aEntries[iFree];
     pEntry->m_iKey = (TINT)TUnk801958A0::ms_pSingleton->Unk7F05F25C(a_rName);
     return pEntry;
 }
