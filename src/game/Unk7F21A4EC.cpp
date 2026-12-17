@@ -36,51 +36,40 @@ static TSTRIPPED TFLOAT TUnk7F21A4EC_StrippedConstants(TFLOAT a_fValue)
 TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
                            const TCHAR **a_ppNames)
 {
-    TINT iZero = 0;
     m_iUnk98 = a_iUnk98;
     m_iUnkA0 = a_iUnkA0;
     m_ppUnkA4 = a_ppNames;
     m_fUnkA8 = 1.0f;
-    m_iUnkB0 = iZero;
+    m_iUnkB0 = 0;
     m_iUnkAC = 1;
 
     m_pUnk94 = new TUnk7F2AE338();
     m_pUnk94->Unk7F2AE3F0(4);
-    m_pUnk94->m_iUnk30 = m_pUnk94->m_iUnk2C = iZero;
+    m_pUnk94->m_iUnk30 = m_pUnk94->m_iUnk2C = 0;
     m_pUnk94->m_iUnk3C = -0x81;
     TUnk7F2AECAC *pEntry = Unk7F2AECAC("GreenGlow");
     m_pUnk94->m_pUnk4C = pEntry->m_pUnk18;
-    TFLOAT *pUV = m_pUnk94->m_pFloats58;
-    pUV[7] = 1.0f;
-    pUV[4] = 0.0f;
-    pUV[0] = 0.0f;
-    pUV[1] = 0.0f;
-    pUV[2] = 1.0f;
-    pUV[3] = 0.0f;
-    pUV[5] = 1.0f;
-    pUV[6] = 1.0f;
+    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_pUnk94->m_pFloats58);
+    pUV[0].Set(0.0f, 0.0f);
+    pUV[1].Set(1.0f, 0.0f);
+    pUV[2].Set(0.0f, 1.0f);
+    pUV[3].Set(1.0f, 1.0f);
     AddChildHead(m_pUnk94);
 
     m_pUnk90 = new TUnk7F2AE338();
     m_pUnk90->Unk7F2AE3F0(8);
     m_pUnk90->m_iUnk3C = a_iGlowColour;
-    m_pUnk90->m_iUnk30 = m_pUnk90->m_iUnk2C = iZero;
+    m_pUnk90->m_iUnk30 = m_pUnk90->m_iUnk2C = 0;
     AddChildHead(m_pUnk90);
 
-    TINT iOffset = 0;
-    TUnk7F2AE338 **ppIcon = m_apIcon;
-    for (TINT n = 8; n != 0; n--) {
-        ppIcon[8] = (TUnk7F2AE338 *)Unk7F2AECAC(*(const TCHAR **)((TUINT8 *)m_ppUnkA4 + iOffset));
-        *ppIcon = new TUnk7F2AE338();
-        (*ppIcon)->Unk7F2AE3F0(4);
-        (*ppIcon)->m_pUnk4C = ((TUnk7F2AECAC *)ppIcon[8])->m_pUnk18;
-        TINT *pValues = (TINT *)(m_ppUnkA4 + 8);
-        (*ppIcon)->m_iUnk2C = *(TINT *)((TUINT8 *)pValues + iOffset);
-        (*ppIcon)->m_iUnk30 = 4;
-        iOffset += 4;
-        (*ppIcon)->m_iUnk3C = a_iIconColour;
-        AddChildTail(*ppIcon);
-        ppIcon++;
+    for (TINT i = 0; i < 8; i++) {
+        m_apEntry[i] = Unk7F2AECAC(GetStyle()->m_apszNames[i]);
+        m_apIcon[i] = new TUnk7F2AE338();
+        m_apIcon[i]->Unk7F2AE3F0(4);
+        m_apIcon[i]->m_pUnk4C = m_apEntry[i]->m_pUnk18;
+        m_apIcon[i]->SetAttachment(GetStyle()->m_aiCells[i], 4);
+        m_apIcon[i]->m_iUnk3C = a_iIconColour;
+        AddChildTail(m_apIcon[i]);
     }
 
     m_pUnk9C = new TUnkGUIElement();
@@ -134,11 +123,11 @@ void TUnk7F21A4EC::Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     else
         fY1 = -fHeight;
     if (a_iFlip != 0) {
-        fY0 += *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x44);
-        fY1 += *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x44);
+        fY0 += GetStyle()->m_fUnk44;
+        fY1 += GetStyle()->m_fUnk44;
     } else {
-        fY0 -= *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x44);
-        fY1 -= *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x44);
+        fY0 -= GetStyle()->m_fUnk44;
+        fY1 -= GetStyle()->m_fUnk44;
     }
     TVector2 *pXY = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats54);
     TFLOAT fRight = fPos - fWidthC;
@@ -171,11 +160,11 @@ void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     else
         fX1 = -fHeight;
     if (a_iFlip != 0) {
-        fX0 += *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x40);
-        fX1 += *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x40);
+        fX0 += GetStyle()->m_fUnk40;
+        fX1 += GetStyle()->m_fUnk40;
     } else {
-        fX0 -= *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x40);
-        fX1 -= *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x40);
+        fX0 -= GetStyle()->m_fUnk40;
+        fX1 -= GetStyle()->m_fUnk40;
     }
     TFLOAT fShift;
     if (a_iUnk != 0) {
@@ -288,7 +277,7 @@ void TUnk7F21A4EC::Render()
         fShift = m_fUnkA8 * 10.0f;
     else
         fShift = 0.0f;
-    TFLOAT fBorder = *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x48);
+    TFLOAT fBorder = GetStyle()->m_fBorder;
     TFLOAT fInnerW = fWidth - 2.0f * fBorder;
     TFLOAT fInnerH = fHeight - 2.0f * fBorder;
     TFLOAT fRatio = fInnerH / fInnerW;

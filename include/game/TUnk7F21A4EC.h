@@ -11,13 +11,15 @@ class TUnk7F2AECAC;
 
 // The look of a TUnk7F21A4EC (its constructor's a_ppNames): the texture
 // section names of the frame's four edges and four corners, the cells of
-// its 3x3 grid they go in, and the side pieces' offset.
+// its 3x3 grid they go in (each icon's anchor), and the offsets of the
+// vertical side pieces (0x40), the horizontal ones (0x44) and the glow's
+// border (0x48).
 struct TUnk7F21A4ECStyle {
     const TCHAR *m_apszNames[8];  // 0x00
     TINT m_aiCells[8];            // 0x20
-    TINT m_iUnk40;                // 0x40
+    TFLOAT m_fUnk40;              // 0x40
     TFLOAT m_fUnk44;              // 0x44
-    TINT m_iUnk48;                // 0x48
+    TFLOAT m_fBorder;             // 0x48
 };
 
 class TUnk7F21A4EC : public TUnkGUIElement {
@@ -54,10 +56,18 @@ public:
     TINT m_iUnk98;               // 0x98
     TUnkGUIElement *m_pUnk9C; // 0x9C: this picture's children
     TINT m_iUnkA0;
-    const TCHAR **m_ppUnkA4;     // 0xA4
+    // The callers pass the style as its name table (lbl_800A5004).
+    const TUnk7F21A4ECStyle *GetStyle() const TSTRIPPED;
+
+    const TCHAR **m_ppUnkA4;     // 0xA4: the style
     TFLOAT m_fUnkA8;           // 0xA8
     TINT m_iUnkAC;
     TINT m_iUnkB0;
 };
+
+inline const TUnk7F21A4ECStyle *TUnk7F21A4EC::GetStyle() const
+{
+    return reinterpret_cast<const TUnk7F21A4ECStyle *>(m_ppUnkA4);
+}
 
 #endif
