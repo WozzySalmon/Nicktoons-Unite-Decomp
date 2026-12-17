@@ -83,10 +83,9 @@ TINT ASoundBankFile::LoadSounds()
     strFile.Concat("fsb");
     if (strFile.Find("Music", 0) <= 0) {
         TINT iSound = strFile.Find("Sound", 0);
-        TString8 strHead = strFile.Mid(0, iSound);
-        TINT iLength = strFile.Length();
-        TINT iTail = iLength - iSound - 6;
-        TString8 strTail = strFile.Mid(iLength - iTail, iTail);
+        TString8 strHead = strFile.Left(iSound);
+        TINT iTail = strFile.Length() - iSound - 6;
+        TString8 strTail = strFile.Right(iTail);
         strHead.Concat("Sound/Memory/");
         strHead.Concat(strTail);
         strFile = strHead;
@@ -100,10 +99,9 @@ TINT ASoundBankFile::LoadSounds()
         TString8 strAlt(*(const TString8 *)m_strPath, TNULL);
         TINT iPos;
         if ((iPos = strAlt.Find("11", 0)) > 0 || (iPos = strAlt.Find("22", 0)) > 0 || (iPos = strAlt.Find("44", 0)) > 0) {
-            TString8 strHead = strAlt.Mid(0, iPos);
-            TINT iLength = strAlt.Length();
-            TINT iTail = iLength - iPos - 3;
-            TString8 strTail = strAlt.Mid(iLength - iTail, iTail);
+            TString8 strHead = strAlt.Left(iPos);
+            TINT iTail = strAlt.Length() - iPos - 3;
+            TString8 strTail = strAlt.Right(iTail);
             strHead.Concat("Memory/");
             strHead.Concat(strTail);
             strAlt = strHead;

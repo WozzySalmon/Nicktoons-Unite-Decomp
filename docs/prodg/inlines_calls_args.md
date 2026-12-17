@@ -137,6 +137,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `Unk10`: `vAxis.Unk7F298D20(...)` direct kept `&vAxis` in `r31` for two
   later calls; an inline getter `p->GetUnk6C(vAxis)` wrapping the same call
   matched).
+- **The same holds for a class returned by value.** `TString8 s =
+  str.Mid(0, n);` passes the hidden return pointer (`r3`) and `this` (`r4`)
+  from the saved registers that hold `&s` and `&str`; through an inline
+  wrapper (`str.Left(n)`, `return Mid(0, n);`) both are formed fresh
+  (`addi r3,r1,N`, `addi r4,r1,M`) and the variable's later uses take a
+  copy of the returned pointer (`mr rS,r3`). The variable's register then
+  has one use fewer, which can also swap its register with a neighbour's.
+  ASoundBankFile::LoadSounds (21 differing to 0) needed `Left(n)` and
+  `Right(n)` (`Mid(Length() - n, n)`, defined after `Length()` so it is
+  inlined) where the draft had `Mid`.
 - **A local copied from an inline `const T &` getter** (`TVector4 v =
   p->GetUnk40();`, the getter returning `m_vUnk40`) loads the source words
   in a different order than `TVector4 v = p->m_vUnk40;` (both AParticleEmitter

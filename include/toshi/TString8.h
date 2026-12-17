@@ -27,6 +27,8 @@ public:
     const TCHAR *GetString(TINT a_iIndex = 0) const;               // fn_7F2A03AC
     TBOOL IsIndexValid(TINT a_iIndex) const;                       // fn_7F2A03F4
     TString8 Mid(TINT a_iFirst, TINT a_iCount) const;              // fn_7F2A0414
+    // The first a_iCount characters (inline: the call is to Mid).
+    TString8 Left(TINT a_iCount) const { return Mid(0, a_iCount); }
 
     void Copy(const TCHAR *a_szSrc, TINT a_iSize = -1);   // fn_7F2A04E4
     void Copy(const TWCHAR *a_wszSrc, TINT a_iSize = -1); // fn_7F2A0578
@@ -53,6 +55,10 @@ public:
     void Truncate(TINT a_iLength);                               // fn_7F2A0C34
 
     TINT Length() const { return m_iStrLen; }
+    // The last a_iCount characters (inline: the call is to Mid). Toshi 2.0's
+    // Right takes the first index instead. Defined after Length() so that
+    // Length() is inlined into it.
+    TString8 Right(TINT a_iCount) const { return Mid(Length() - a_iCount, a_iCount); }
 
     // These are at the end of the file, after Truncate. OpenBarnyard has them
     // inline in the class, but here other files call them out of line, and so do
