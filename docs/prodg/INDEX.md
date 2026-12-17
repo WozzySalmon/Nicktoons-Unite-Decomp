@@ -452,20 +452,21 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `floats_math.md:216` (L1781-L1784) — A `TBOOL` set to `TFALSE` and then, under `if (call())`, to a float
 - `floats_math.md:224` (L1793-L1796) — **A constant read through a named array (`extern const TFLOAT lbl[]`,
 - `floats_math.md:230` (L1845-L1845) — A vector built from another's x, y and z then negated
-- `floats_math.md:233` (L1857-L1857) — Int and float parameter order
-- `floats_math.md:236` (L1858-L1858) — A float `while` loop whose first test is the exact reverse of its last
-- `floats_math.md:241` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
-- `floats_math.md:247` (L2111-L2114) — A float wrap loop that stores once
-- `floats_math.md:255` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
-- `floats_math.md:263` (L2213-L2220) — A value picked in an if/else and passed on once
-- `floats_math.md:274` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
-- `floats_math.md:284` (L2258-L2263) — Written without that earlier use, the load sits right before its first
-- `floats_math.md:290` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
-- `floats_math.md:306` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
-- `floats_math.md:316` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
-- `floats_math.md:325` (L2560-L2563) — A float constant one unit off in the last place
-- `floats_math.md:333` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
-- `floats_math.md:345` — guarded static float with run-time int conversion: initialised from a non-const int local
+- `floats_math.md:232` — A sum made a point with w stored through the vector's pointer between y and z: `v.Add(a, v); v.Set(v.AsVector3());`
+- `floats_math.md:235` (L1857-L1857) — Int and float parameter order
+- `floats_math.md:238` (L1858-L1858) — A float `while` loop whose first test is the exact reverse of its last
+- `floats_math.md:243` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
+- `floats_math.md:249` (L2111-L2114) — A float wrap loop that stores once
+- `floats_math.md:257` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
+- `floats_math.md:265` (L2213-L2220) — A value picked in an if/else and passed on once
+- `floats_math.md:276` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
+- `floats_math.md:286` (L2258-L2263) — Written without that earlier use, the load sits right before its first
+- `floats_math.md:292` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
+- `floats_math.md:308` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
+- `floats_math.md:318` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
+- `floats_math.md:327` (L2560-L2563) — A float constant one unit off in the last place
+- `floats_math.md:335` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
+- `floats_math.md:347` — guarded static float with run-time int conversion: initialised from a non-const int local
 
 ### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
 

@@ -132,22 +132,17 @@ TUnk80195870::~TUnk80195870()
 void TUnk80195870::Unk7F059E74()
 {
     TUnk80195870 *pSingleton = ms_pSingleton;
-    T2GenericSList::Node *pNode = pSingleton->m_oList328.Begin();
-    while (pNode != pSingleton->m_oList328.End()) {
-        TUnk80195870Item *pItem = (TUnk80195870Item *)pNode;
-        TUnk80195870Entry *pEntry = pSingleton->Unk7F05A2F0(pItem->m_iKey);
+    T2SList<TUnk80195870Item>::Iterator it;
+    T2SList<TUnk80195870Item>::Iterator itEnd;
+    for (it = pSingleton->m_oList328.Begin(), itEnd = pSingleton->m_oList328.End(); it != itEnd; it++) {
+        TUnk80195870Entry *pEntry = pSingleton->Unk7F05A2F0(it->m_iKey);
         if (--pEntry->m_sUsers == 0) {
             Unk7F05F410(lbl_801958A0, pEntry->m_iKey);
             pEntry->m_iKey = 0;
         }
-        pItem->m_iKey = 0;
-        pNode = pNode->Next();
+        it->m_iKey = 0;
     }
-    while (m_oList328.Begin() != m_oList328.End()) {
-        TUnk80195870Item *pItem = (TUnk80195870Item *)m_oList328.PopFront();
-        if (pItem)
-            delete pItem;
-    }
+    m_oList328.DeleteAll();
 }
 
 // Registers a mesh under the model of the given name.
@@ -268,8 +263,10 @@ void TUnk80195870::Unk7F05A320(const TPlane *a_pPlanes, TINT a_iNumPlanes)
         TFLOAT fY = vSphere.y;
         vSphere.y = -vSphere.z;
         vSphere.z = fY;
-        vCentre.Add(vCentre, vSphere);
-        vCentre.w = 1.0f;
+        // The sum, then Set(TVector3) to make it a point (w = 1.0f): the
+        // original stores w through the same pointer as y and z, between them.
+        vCentre.Add(vSphere, vCentre);
+        vCentre.Set(vCentre.AsVector3());
         TBOOL bVisible = TTRUE;
         for (TINT i = 0; i < a_iNumPlanes; i++) {
             if (PlaneDistance(a_pPlanes[i].AsVector4(), vCentre) < -vSphere.w) {
