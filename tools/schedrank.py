@@ -14,6 +14,9 @@ at; tools/scheddump.sh and `-dR` dumps show their RTL). --pass 2 (the
 default) is the pass after register allocation, whose order is final;
 --pass 1 is the one before it.
 
+For A and B it also prints their RTL and the dependents that only one of
+them has (with RTL): that difference is often what decides key 4 below.
+
 GCC 2.95's rank_for_schedule (haifa-sched.c) compares two ready insns by:
   1. priority: the longest latency path to the end of the block
      (higher first);
@@ -92,6 +95,16 @@ def parse(dump):
     return rows, issued
 
 
+def rtl_lines(dump):
+    """Map each insn UID to its RTL from the dump, squeezed onto one line."""
+    out = {}
+    for m in re.finditer(r'^\((?:insn|call_insn|jump_insn)\S* (\d+) .*?(?=^\(|^;|^\s*$)', dump, re.M | re.S):
+        text = re.sub(r'\s+', ' ', m.group(0)).strip()
+        text = re.sub(r'^\((\w+)\S* (\d+) \d+ \d+ ', r'\1 \2: ', text)
+        out[int(m.group(1))] = text[:160]
+    return out
+
+
 def main():
     args = sys.argv[1:]
     flags = []
@@ -119,6 +132,7 @@ def main():
                   f"{r['unit']:6s} dependents {len(r['fwd']):3d}")
         return
     a, b = int(args[2]), int(args[3])
+    rtl = rtl_lines(dump)
     for u in (a, b):
         if u not in rows:
             sys.exit(f"schedrank: insn {u} not in the table (pass {which})")
@@ -129,6 +143,12 @@ def main():
               f"{' '.join(map(str, r['fwd']))}")
         top = sorted(((rows[n]['prio'], n) for n in r['fwd'] if n in rows), reverse=True)[:3]
         print(f"    highest-priority dependents: {', '.join(f'{n} (prio {p})' for p, n in top)}")
+        if u in rtl:
+            print(f"    {rtl[u]}")
+    only = lambda x, y: [n for n in rows[x]['fwd'] if n not in rows[y]['fwd']]
+    for x, y in ((a, b), (b, a)):
+        for n in only(x, y):
+            print(f"  only {x} has dependent {rtl.get(n, n)}")
     ra, rb = rows[a], rows[b]
     if ra['prio'] != rb['prio']:
         hi = a if ra['prio'] > rb['prio'] else b

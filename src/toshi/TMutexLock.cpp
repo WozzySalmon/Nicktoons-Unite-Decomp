@@ -4,10 +4,10 @@
 #include <new>
 #include "toshi/TMutex.h"
 
-TBOOL TMutexLock::Create(TMutex *a_pMutex)
+void TMutexLock::Create(TMutex *a_pMutex)
 {
     m_pMutex = a_pMutex;
-    return m_pMutex->Lock();
+    m_pMutex->Lock();
 }
 
 void TMutexLock::Destroy()

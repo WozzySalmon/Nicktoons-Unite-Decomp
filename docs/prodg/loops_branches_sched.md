@@ -862,3 +862,17 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   the counts; a flush point is a store whose later stores to other offsets
   list it as `REG_DEP_ANTI` in a `-dR` dump. The flush point moves with the
   number of memory accesses before it in the pass's input order.
+
+- **Argument setup swapped before a call: check the callee's return
+  type.** A call to a function that returns a value is `(set (reg r3)
+  (call ...))` in RTL, so the next write to `r3` after it depends on the
+  call; a `void` call only clobbers `r3`, and that next write gets an
+  output dependence on the earlier `mr r3, ...` (argument setup) instead.
+  That one extra dependent decides `rank_for_schedule`'s key 4 between the
+  `r3` and `r4` setups. AKeyFrameLibraryManager::UnloadAllLibraries had
+  `addi r4,r31,32` before `mr r3,r29` for `TMutexLock::Create` (the `r4`
+  setup had the extra dependent: the next call's `mr r4,r30`); declaring
+  `Create` as `void`, as OpenBarnyard does, gave the `r3` setup the same
+  count and the original order (it and `UnloadLibrary` matched; the
+  callee's own code compiles the same). `tools/schedrank.py` lists the
+  dependents that only one of the two insns has, with their RTL.

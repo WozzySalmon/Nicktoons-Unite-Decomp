@@ -28,7 +28,7 @@ public:
     TMutexLock(TMutex *a_pMutex) { Create(a_pMutex); }
     ~TMutexLock() { Destroy(); }
 
-    TBOOL Create(TMutex *a_pMutex);
+    void Create(TMutex *a_pMutex);
     void Destroy();
 
     TMutex *m_pMutex;
