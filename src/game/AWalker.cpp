@@ -698,7 +698,7 @@ void AWalker::Unk7F0F53E4()
                 TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s05")));
         else
             pGhost = TNULL;
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, 0, 1)
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4380Default(0xF, vTarget, lbl_8012EEC0, pGhost)
             ->m_oComponents.m_pUnk14->Unk7F1B8318();
     }
 }

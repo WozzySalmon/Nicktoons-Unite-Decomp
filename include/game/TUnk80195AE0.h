@@ -54,10 +54,10 @@ public:
                              TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
                              void *a_pUnk38, TINT a_iUnk) __asm__("fn_7F0C4380");
     // An inline form of it with the usual flags as default arguments and no
-    // a_pUnk38. AVlad's and AFleabotBoss's summon loops call this one: as
+    // a_pUnk38. AVlad's, AFleabotBoss's and AWalker's summon loops call it: as
     // inline parameters the flags live long enough for the loop pass to
     // move the stack argument 1 out of the loop in its first pass, before
-    // the TNULL, as in the original (AEnemyTrigger and AWalker call
+    // the TNULL, as in the original (AEnemyTrigger and AProjectileCrockerSpawnGrunt call
     // Unk7F0C4380 itself). TSTRIPPED and defined after the class: the
     // class's unit would write out a copy the original doesn't have.
     TSTRIPPED TUnk7F0C4380 *Unk7F0C4380Default(TINT a_iType, const TVector4 &a_rVec,
