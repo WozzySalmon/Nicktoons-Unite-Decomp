@@ -297,12 +297,11 @@ TBOOL TGUIWidget::serialise_stateslaves_callback(TGUIWidget *a_pWidget, void *a_
         return TTRUE;
     }
 
-    TDList<StateSlaveInfo> &rSlaves = a_pWidget->GetStateSlaveList();
-    // The original spills a plain end pointer at 0x28
-    // (after the Push temporaries and pProperties); an end iterator object
-    // gives the same code with the slot at 0x18 instead.
-    TDList<StateSlaveInfo>::Iterator itEnd = rSlaves.IteratorEnd();
-    for (StateSlaveInfo *pInfo = rSlaves.Begin(); pInfo != itEnd; pInfo = static_cast<StateSlaveInfo *>(pInfo->Next())) {
+    // The list is read through the getter in the loop test: the loop pass
+    // hoists the end address and reload spills it after the temporaries
+    // (0x28), where a local end iterator would sit at 0x18.
+    for (StateSlaveInfo *pInfo = a_pWidget->GetStateSlaveList().Begin();
+         pInfo != a_pWidget->GetStateSlaveList().End(); pInfo = static_cast<StateSlaveInfo *>(pInfo->Next())) {
         TGUIWidget *pSlave = pInfo->m_pSlave;
         TUINT uiMask = pInfo->m_uiMask;
         if (pSlave->GetName().GetString8().Length() == 0) {
