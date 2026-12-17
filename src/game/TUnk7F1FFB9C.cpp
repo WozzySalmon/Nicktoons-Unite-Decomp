@@ -129,7 +129,8 @@ void TUnk7F1FFB9C::Unk7F1FFE94()
     if (!pCamera)
         return;
 
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
+    TRandom *pRandom = &rRandom;
     for (TINT i = 0; i < 3; i++) {
         TFLOAT fSide = pRandom->GetFloatMinMax(-5.0f, 5.0f);
         TFLOAT fAhead = pRandom->GetFloatMinMax(3.0f, 15.0f);
