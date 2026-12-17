@@ -918,6 +918,15 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   longer lifetime, the hoist, and the original's frame size
   (TUnk7F1D7E78's constructor in TUnk7F00E674::Unk01 and
   AGoddardSlotSelect::OnInsertion).
+- **The same for a global read in a loop** (`lwz r18, g@sda21` before
+  the loop in the original, `lwz r0, g` before each store here): a
+  `const` global stored straight into a member
+  (`p[i]->m_iUnk3C = g;`) has lifetime 1 and stays in the loop. Through
+  an inline setter (`p[i]->SetColour(g)`) the load comes before the
+  address load, the lifetime is 3, and loop.c hoists it into a saved
+  register. Locals copied from the globals before the loop give the same
+  registers but put the loads in the wrong order in the preheader
+  (Unk7F1D08E0 `Create`).
 
 ## Two induction registers for a numbered-name loop
 
