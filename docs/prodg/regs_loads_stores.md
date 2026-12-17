@@ -712,6 +712,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   it is copied into a pseudo before the call and stays in a saved
   register (`li r27,9` before the call, `stw r27` after it).
 
+- **A global read once and reused after a call is `const`.** A file-scope
+  `static TFLOAT s = DegreesToRadians(50.0f);` is loaded again after every
+  call (`lfs f0,s` before each `Clip(f, -s, s)`), since a call may change
+  it. Declared `static const TFLOAT` (it keeps its run-time initialiser and
+  its `.sbss` slot), its reads are read-only memory: CSE reuses the first
+  load after later calls, so the value and its negation stay in saved FPRs
+  (`lfs f31,s; fneg f30,f31` once, `stfd f30`/`f31` in the prologue).
+  Nicktoons Unite!'s TUnk7F1DFF10::Unk7F1E0024 (the frame grew to the
+  original's size); the loop form is "`const` file-scope globals hoist out
+  of loops" in loops_branches_sched.md.
+
 <!-- archive: L2401-L2403 -->
 - **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
   user-written member-wise `operator=`.** The implicit assignment of such a

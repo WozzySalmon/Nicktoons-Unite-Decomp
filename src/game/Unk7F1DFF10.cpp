@@ -30,7 +30,7 @@ TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 
 // 50 degrees in radians: evaluated by the unit's static initialiser.
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
-static TFLOAT s_fShotMaxTilt = DegreesToRadians(50.0f);
+static const TFLOAT s_fShotMaxTilt = DegreesToRadians(50.0f);
 
 TUnk7F1DFF10::TUnk7F1DFF10(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fUnk)
     : m_pParticle(TNULL), m_fUnk0C(0.0f), m_iUnk18(0), m_iMask1C(a_iMask),
@@ -57,27 +57,26 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     m_fUnk84 = a_fUnk1;
     m_fUnk90 = a_fUnk3;
     m_fUnk14 = a_fUnk2;
-    m_fUnk88 = a_fUnk4 * 0.845714f;
     m_pUnk00 = a_pEntity;
     m_pParticle = a_pParticle;
     m_fUnk0C = a_fUnk4;
     m_fUnk8C = a_fUnk4;
+    m_fUnk88 = a_fUnk4 * 0.845714f;
 
     TVector4 vPosition = a_rPosition;
     vPosition.y += -0.02f;
     m_fUnk94 = vPosition.y;
     a_pParticle->m_vUnk10 = vPosition;
 
-    TVector4 vNormal;
-    vNormal = TVector4::VEC_NEGY;
-    TUnk7F063540Hits oHits;
+    TVector4 vNormal = TVector4::VEC_NEGY;
     TFLOAT fDistance = 3.0f;
+    TUnk7F063540Hits oHits;
     TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
         vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)a_pEntity)->m_pUnk20, TNULL, 1, -0xB1, 0x27);
     if (pHit != TNULL) {
         TUnk7F063540HitsIterator oCur = oHits.Begin();
         TUnk7F063540HitsIterator oEnd = oHits.End();
-        if ((oCur.m_iIndex != oEnd.m_iIndex) | (oCur.m_pHits != oEnd.m_pHits)) {
+        if (oCur != oEnd) {
             TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
             vNormal = Unk7F067D3C(pHitData);
             TFLOAT fAngleX = Unk7F311380(-vNormal.z);
@@ -85,13 +84,15 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
             TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
             TMath::Clip(fAngleZ, -s_fShotMaxTilt, s_fShotMaxTilt);
             TFLOAT fX = -fAngleX - lbl_801984CC;
+            TFLOAT fY = 0.0f;
             TFLOAT fZ = -fAngleZ - lbl_801984C8;
-            if (m_pParticle->m_uiUnk68 & 1) {
-                m_pParticle->m_vUnk40.z = fZ;
-            } else if (!(m_pParticle->m_uiUnk68 & 4)) {
-                m_pParticle->m_vUnk40.x = fX;
-                m_pParticle->m_vUnk40.y = 0.0f;
-                m_pParticle->m_vUnk40.z = fZ;
+            AParticle *pParticle = m_pParticle;
+            if (pParticle->m_uiUnk68 & 1) {
+                pParticle->m_vUnk40.z = fZ;
+            } else if (!(pParticle->m_uiUnk68 & 4)) {
+                pParticle->m_vUnk40.x = fX;
+                pParticle->m_vUnk40.y = fY;
+                pParticle->m_vUnk40.z = fZ;
             }
         }
     }
@@ -99,9 +100,8 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     m_iUnk80 = m_pParticle->m_uiColour;
     vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
     TMatrix44 oMatrix;
-    TVector4 vUp;
-    vUp = vPosition;
-    if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_NEGY)) <= 0.9f)
+    oMatrix.SetTranslation(vPosition);
+    if (!(TMath::Abs(TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY)) <= 0.9f))
         oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
     else
         oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_NEGY);

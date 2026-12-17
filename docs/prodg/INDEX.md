@@ -703,22 +703,23 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:689` (new) — **`& ~(a - 1)` vs `& -a` for alignment masks: different scheduling and register choice**
 - `regs_loads_stores.md:696` (L2322-L2330) — **An 8-byte local object passed by address to several calls: a
 - `regs_loads_stores.md:707` (L2394-L2400) — **A constant held in a saved register across a call means an extra
-- `regs_loads_stores.md:716` (L2401-L2403) — **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
-- `regs_loads_stores.md:721` (L2404-L2409) — **One zero register for stores of different widths means a chained
-- `regs_loads_stores.md:731` (L2449-L2452) — `delete m_pX` on a member rereads it
-- `regs_loads_stores.md:737` (L2453-L2455) — `a[i]` in a loop with calls reloads the slot
-- `regs_loads_stores.md:742` (L2456-L2460) — A static aggregate with a non-constant member
-- `regs_loads_stores.md:751` (L2510-L2514) — CSE substitutes registers that hold the same constant
-- `regs_loads_stores.md:760` (L2564-L2567) — A constant's address half in a saved register
-- `regs_loads_stores.md:766` (L2568-L2570) — Separate pointer locals for separate tables
-- `regs_loads_stores.md:771` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
-- `regs_loads_stores.md:778` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
-- `regs_loads_stores.md:792` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
-- `regs_loads_stores.md:803` — A constant in its own register before a divide (`fdivs f11,f13,f1`): the result is a variable shared across blocks
-- `regs_loads_stores.md:813` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose
-- `regs_loads_stores.md:825` — a reread after a join plus a range test as two `cmpwi`: a macro called with `iChar = peek()`
-- `regs_loads_stores.md:839` — Indexed loads (`lwzx`/`stwx`) with `i*16`, `i*4` in registers in straight-line blocks: one running index `i++`
-- `regs_loads_stores.md:857` — Local reference to a vector (`TVector4 &r = v;`): stores through a register base, a later loop reuses the values (`fmr`); an unfolded `addi 16` twice on a row copy means the pointer type is wrong
+- `regs_loads_stores.md:715` — A global read once and reused after a call (value and negation in saved FPRs) is `const`
+- `regs_loads_stores.md:727` (L2401-L2403) — **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
+- `regs_loads_stores.md:732` (L2404-L2409) — **One zero register for stores of different widths means a chained
+- `regs_loads_stores.md:742` (L2449-L2452) — `delete m_pX` on a member rereads it
+- `regs_loads_stores.md:748` (L2453-L2455) — `a[i]` in a loop with calls reloads the slot
+- `regs_loads_stores.md:753` (L2456-L2460) — A static aggregate with a non-constant member
+- `regs_loads_stores.md:762` (L2510-L2514) — CSE substitutes registers that hold the same constant
+- `regs_loads_stores.md:771` (L2564-L2567) — A constant's address half in a saved register
+- `regs_loads_stores.md:777` (L2568-L2570) — Separate pointer locals for separate tables
+- `regs_loads_stores.md:782` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
+- `regs_loads_stores.md:789` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
+- `regs_loads_stores.md:803` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
+- `regs_loads_stores.md:814` — A constant in its own register before a divide (`fdivs f11,f13,f1`): the result is a variable shared across blocks
+- `regs_loads_stores.md:824` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose
+- `regs_loads_stores.md:836` — a reread after a join plus a range test as two `cmpwi`: a macro called with `iChar = peek()`
+- `regs_loads_stores.md:850` — Indexed loads (`lwzx`/`stwx`) with `i*16`, `i*4` in registers in straight-line blocks: one running index `i++`
+- `regs_loads_stores.md:868` — Local reference to a vector (`TVector4 &r = v;`): stores through a register base, a later loop reuses the values (`fmr`); an unfolded `addi 16` twice on a row copy means the pointer type is wrong
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

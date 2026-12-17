@@ -25,7 +25,7 @@ public:
     // the floor); the derived helper calls it with its owner and the
     // particle it made.
     void Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, const TVector4 &a_rPosition,
-                     TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4) __asm__("fn_7F1E0024");
+                     TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4);
     // Advances the shot; TFALSE when it has ended (fn_7F1E03A8).
     TBOOL Unk7F1E03A8(TFLOAT a_fDeltaTime) __asm__("fn_7F1E03A8");
 
