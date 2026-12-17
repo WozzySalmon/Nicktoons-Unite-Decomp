@@ -37,15 +37,14 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
     `Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f)` (see
     `docs/prodg/regs_loads_stores.md`), `lbl_80198208` is declared with its
     size, and the controller read uses a second local pointer.
-  - Still differing (each is a register-allocation or scheduling difference,
-    structure matches): `Unk7F1D1D40`
-    (59 of 234 differ: the tail colour stores), `Create` (`fn_7F1D2A68`, 0x62C:
-    the original reloads `m_pUnk4C` between store groups), `Unk7F1D3094` (4
-    instructions: the first `TMath::Min` pointer registers swapped),
-    `Unk7F1D3274` (24 instructions: the original stores the `GetString` result
-    straight from r3 before the next call, ours copies it to r0 first),
-    and `Render` (`fn_7F1D366C`: one callee-saved register more than the
-    original; the `const TINT &` pack helpers reproduce its `lbz 3(rX)` loads).
+  - `Render` (`fn_7F1D366C`) matches: the children loop packs through
+    `const TINT &` (byte loads through the saved addresses), the segment
+    loop through `PackColourBytes` (bytes by value, read before the alpha's
+    `TMath::Min` branch).
+  - Still differing: `Create` (`fn_7F1D2A68`, 0x62C, 304 of 395: the
+    original reloads `m_pUnk4C` between store groups) and `Unk7F1D3094`
+    (4 instructions: the first `TMath::Min` result and `&b` registers
+    swapped, a global-alloc tie).
   - Names: TUnkGUIElement's destructor, Tick and Render (`fn_7F2AC2C0`,
     `fn_7F2AC424`, `fn_7F2AC85C`) are now `_._14TUnkGUIElement`,
     `Tick__14TUnkGUIElementf` and `Render__14TUnkGUIElement`; the verified

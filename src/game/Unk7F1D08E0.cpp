@@ -52,9 +52,12 @@ static inline TUINT32 PackColour(const TINT &a_riR, const TINT &a_riG, const TIN
     return ((TUINT8)a_riR << 24) | ((TUINT8)a_riG << 16) | ((TUINT8)a_riB << 8) | a_iA;
 }
 
-static inline TUINT32 PackColourRef(const TINT &a_riR, const TINT &a_riG, const TINT &a_riB, const TINT &a_riA)
+// The same from bytes passed by value: each argument is read (a byte load)
+// before the alpha's TMath::Min branch, and the blue one is copied into the
+// parameter.
+static inline TUINT32 PackColourBytes(TUINT8 a_uiR, TUINT8 a_uiG, TUINT8 a_uiB, TUINT8 a_uiA)
 {
-    return ((TUINT8)a_riR << 24) | ((TUINT8)a_riG << 16) | ((TUINT8)a_riB << 8) | (TUINT8)a_riA;
+    return (a_uiR << 24) | (a_uiG << 16) | (a_uiB << 8) | a_uiA;
 }
 
 // --- TUnk7F1D08E0 ---
@@ -957,14 +960,14 @@ void TUnk7F1D2778::Render()
         iG = (uiA >> 16) & 0xFF;
         iB = (uiA >> 8) & 0xFF;
         iAlphaChild = uiA & 0xFF;
-        m_apUnk5C[i]->m_iUnk3C = PackColourRef(iR, iG, iB, TMath::Min(iAlphaChild, iAlpha));
+        m_apUnk5C[i]->m_iUnk3C = PackColourBytes(iR, iG, iB, TMath::Min(iAlphaChild, iAlpha));
 
         TUINT32 uiB = m_apUnk68[i]->m_iUnk3C;
         iR = uiB >> 24;
         iG = (uiB >> 16) & 0xFF;
         iB = (uiB >> 8) & 0xFF;
         iAlphaChild = uiB & 0xFF;
-        m_apUnk68[i]->m_iUnk3C = PackColourRef(iR, iG, iB, TMath::Min(iAlphaChild, iAlpha));
+        m_apUnk68[i]->m_iUnk3C = PackColourBytes(iR, iG, iB, TMath::Min(iAlphaChild, iAlpha));
     }
     TFLOAT fAlpha = iAlpha * 0.003921569f;
     if (m_iUnkA0 != 0)
