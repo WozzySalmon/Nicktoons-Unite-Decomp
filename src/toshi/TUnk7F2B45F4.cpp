@@ -227,8 +227,9 @@ void TUnk7F2B45F4::Unk7F2B4DB8()
     TUINT16 uiW = m_auiSize98[0];
     TUINT16 uiH = m_auiSize98[1];
     TINT uiBytes = (TINT)Unk7F2B499C(m_iUnk70);
-    TUINT8 *pSrc = m_pData;
-    TUINT8 *pDst = pSrc + ((((TINT)(m_auiSize98[0] * m_auiSize98[1] * uiBytes) >> 3) + 0x1F) & ~0x1F);
+    // The levels are addressed with integers, not pointers.
+    TUINT32 uiSrc = (TUINT32)m_pData;
+    TUINT32 uiDst = uiSrc + ((((TINT)(m_auiSize98[0] * m_auiSize98[1] * uiBytes) >> 3) + 0x1F) & ~0x1F);
     TINT uiLevel = 0;
 
     while (uiLevel < (TINT)m_uiUnk9C) {
@@ -239,23 +240,24 @@ void TUnk7F2B45F4::Unk7F2B4DB8()
         while (uiY < m_auiSize98[1]) {
             TINT uiX = 0;
             while (uiX < m_auiSize98[0]) {
-                TINT uiSrcPos = uiY * m_auiSize98[0] + uiX;
+                TINT uiSrcPos = uiX + uiY * m_auiSize98[0];
                 switch (uiBytes) {
                     case 32:
-                        *(TUINT32 *)(pDst + uiDstPos * 4) = *(TUINT32 *)(pSrc + uiSrcPos * 4);
+                        *(TUINT32 *)(uiDst + uiDstPos * 4) = *(TUINT32 *)(uiSrc + uiSrcPos * 4);
                         break;
                     case 16:
-                        *(TUINT16 *)(pDst + uiDstPos * 2) = *(TUINT16 *)(pSrc + uiSrcPos * 2);
+                        *(TUINT16 *)(uiDst + uiDstPos * 2) = *(TUINT16 *)(uiSrc + uiSrcPos * 2);
                         break;
                     case 8:
-                        pDst[uiDstPos] = pSrc[uiSrcPos];
+                        *(TUINT8 *)(uiDst + uiDstPos) = *(TUINT8 *)(uiSrc + uiSrcPos);
                         break;
                     case 4: {
-                        TINT uiSrcPos2 = (uiY >> 1) * m_auiSize98[0] + (uiX >> 1);
+                        TINT uiSrcPos2 = (uiX >> 1) + (uiY >> 1) * m_auiSize98[0];
                         if (uiDstPos & 1)
-                            pDst[uiDstPos >> 1] = (TUINT8)(pDst[uiDstPos >> 1] | ((pSrc[uiSrcPos2] & 0xF) << 4));
+                            *(TUINT8 *)(uiDst + (uiDstPos >> 1)) =
+                                (TUINT8)(*(TUINT8 *)(uiDst + (uiDstPos >> 1)) | ((*(TUINT8 *)(uiSrc + uiSrcPos2) & 0xF) << 4));
                         else
-                            pDst[uiDstPos >> 1] = (TUINT8)(pSrc[uiSrcPos2] & 0xF);
+                            *(TUINT8 *)(uiDst + (uiDstPos >> 1)) = (TUINT8)(*(TUINT8 *)(uiSrc + uiSrcPos2) & 0xF);
                         break;
                     }
                 }
@@ -266,7 +268,7 @@ void TUnk7F2B45F4::Unk7F2B4DB8()
             uiY += 1 << (uiLevel + 1);
         }
         uiLevel++;
-        pDst += ((((TINT)(uiW * uiH * uiBytes) >> 3) + 0x1F) & ~0x1F);
+        uiDst += ((((TINT)(uiW * uiH * uiBytes) >> 3) + 0x1F) & ~0x1F);
     }
 }
 

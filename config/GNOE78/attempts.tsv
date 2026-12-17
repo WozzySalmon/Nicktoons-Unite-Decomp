@@ -2844,3 +2844,5 @@ Unk7F026F08__12TUnk80195698RCQ215TInputInterface10InputEvent	game/TUnk80195698	7
 fn_7F205A24	game/TUnk80195DE0	7F205A24	claude	2026-12-17	closer	m_aiUnk30 as T2Array<TINT, 4>: 13 -> 5; all 5040 store orders tried, the 105 that verify move m_aiUnk30[2] away from the others (kept in order)
 fn_7F1E621C	game/Unk7F1E5D34	7F1E621C	claude	2026-12-17	closer	m_apStars as T2Array: 219 -> 218
 fn_7F1E29F0	game/Unk7F1E28BC	7F1E29F0	claude	2026-12-17	matched	with m_aoBeams as T2Array: TUnk7F1DE9D0 &rBeam = m_aoBeams[i].m_oBeam; rBeam.m_vUnk40 = Unk7F1E3000(i); rBeam.Unk7F1DF154(Unk7F1E2F14(i), dt) (temporaries share one slot); unit linked with a stripped -1.0f stand-in
+Unk7F2B4DB8__12TUnk7F2B45F4	toshi/TUnk7F2B45F4	7F2B4DB8	claude	2026-12-17	matched	level addresses as TUINT32 integers (no pointer flag: scaled index first and in r9, as in the original); positions written uiX + uiY * width
+Unk7F2B5154__12TUnk7F2B45F4	toshi/TUnk7F2B45F4	7F2B5154	claude	2026-12-17	nochange	integer source/destination addresses, aLocal + uiX, (TUINT)aLocal + uiX: still 2
