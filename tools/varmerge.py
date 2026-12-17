@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Try one shared variable where a function declares the same one in several blocks.
 
-Usage: tools/varmerge.py [--apply] [--rename | --reuse] FILE...
+Usage: tools/varmerge.py [--apply] [--rename | --reuse | --split] FILE...
 
 ProDG gives every declaration its own pseudo register, so two sibling
 blocks that each declare `TINT i` (or `TUnk *pProperty`) get two variables
@@ -29,6 +29,11 @@ or parameter of the same type) is not used after that statement: the
 statement assigns to `a` and the rest of the function uses `a` for `b`
 (TUnk7F1DFF10::Unk7F1E03A8: `fAlpha = fAlpha * (1.0f / 255.0f) * A`, a
 variable assigned twice, so the global allocator places it).
+
+With --split it tries `TYPE x = a OP b;` as `TYPE x = a; x OP= b;`
+(the operator applied last is split off): one variable assigned twice, so
+the loaded `a` and the result share a register (AAINodeHash::Hash:
+`TFLOAT fYL = vPosition.z; fYL += m_fOffsetY;`, 9 -> 6 differing).
 
 Read each kept change: write the declaration where the first use is
 before committing (the top of the body is only where the script puts it).
@@ -214,12 +219,83 @@ def reuse_candidates(text):
                 yield (start, old + "<-" + new_name, typ, text[:start] + new + text[end:])
 
 
+PRECEDENCE = {"|": 1, "^": 2, "&": 3, "<<": 4, ">>": 4, "+": 5, "-": 5, "*": 6, "/": 6}
+
+
+def split_point(expr):
+    """(position, operator) of the top-level binary operator that is applied
+    last in expr (the last one of the lowest precedence), or None when expr
+    has none or has a top-level operator this doesn't split (?:, ==, && ...)."""
+    depth = 0
+    best = None
+    i = 0
+    prev = ""  # last non-space character outside brackets
+    while i < len(expr):
+        c = expr[i]
+        two = expr[i:i + 2]
+        if c in "([":
+            depth += 1
+        elif c in ")]":
+            depth -= 1
+        elif depth == 0:
+            if two in ("&&", "||", "==", "!=", "<=", ">=", "->") or c in "?:<>=!,":
+                if two == "->":
+                    i += 2
+                    prev = ">"
+                    continue
+                if two not in ("<<", ">>"):
+                    return None
+            op = two if two in ("<<", ">>") else c
+            if op in PRECEDENCE and prev and (prev.isalnum() or prev in "_)]."):
+                if best is None or PRECEDENCE[op] <= PRECEDENCE[best[1]]:
+                    best = (i, op)
+                i += len(op)
+                prev = ""
+                continue
+        if not c.isspace():
+            prev = c
+        i += 1
+    return best
+
+
+def split_candidates(text):
+    """`TYPE x = a OP b;` written as `TYPE x = a; x OP= b;`: the variable is
+    assigned twice, so the global allocator places it and the loaded `a`
+    shares its register (AAINodeHash::Hash: `fYL = vPosition.z;
+    fYL += m_fOffsetY;`)."""
+    for start, end in functions(text):
+        body = text[start:end]
+        for m in DECL_RE.finditer(body):
+            if m.group(3) != " = ":
+                continue
+            line_start = body.rfind("\n", 0, m.start()) + 1
+            indent = body[line_start:m.start()]
+            if indent.strip():
+                continue
+            stmt_end = body.find(";\n", m.end())
+            if stmt_end < 0:
+                continue
+            expr = body[m.end():stmt_end]
+            sp = split_point(expr)
+            if sp is None:
+                continue
+            pos, op = sp
+            left, right = expr[:pos].rstrip(), expr[pos + len(op):].strip()
+            if not left or not right:
+                continue
+            name = m.group(2)
+            new = (body[:m.end()] + left + ";\n" + indent + name + " " + op + "= " + right
+                   + body[stmt_end:])
+            yield (start, name + " " + op + "=", m.group(1).strip(), text[:start] + new + text[end:])
+
+
 def main():
     args = sys.argv[1:]
     apply = "--apply" in args
     rename = "--rename" in args
     reuse = "--reuse" in args
-    files = [a for a in args if a not in ("--apply", "--rename", "--reuse")]
+    split = "--split" in args
+    files = [a for a in args if a not in ("--apply", "--rename", "--reuse", "--split")]
     if not files:
         sys.exit(__doc__)
     global candidates
@@ -227,6 +303,8 @@ def main():
         candidates = rename_candidates
     if reuse:
         candidates = reuse_candidates
+    if split:
+        candidates = split_candidates
     for path in files:
         original = open(path).read()
         if not list(candidates(original)):

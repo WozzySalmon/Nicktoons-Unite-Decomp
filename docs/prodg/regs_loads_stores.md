@@ -597,6 +597,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (APropPlatform `Unk7F15000C`, 6 to 0). A result pseudo that is not
   local cannot be tied, so the loaded value gets the next free register.
 
+- **The reverse: a loaded value and its sum in one register where this
+  build gives two.** When the original has `lfs f10,16(r1)`;
+  `fadds f10,f10,f0` and this build has `lfs f13,16(r1)`;
+  `fadds f11,f13,f0`, the sum lives past the block (so it can't be tied
+  to the load) and the source loaded into the variable first and then
+  changed it: `TFLOAT fYL = vPosition.z; fYL += m_fOffsetY;` is one
+  pseudo for both values (AAINodeHash `Hash`, 9 to 6).
+  `tools/varmerge.py --split` tries `TYPE x = a OP b;` as
+  `TYPE x = a; x OP= b;` for every declaration of a unit.
+
 <!-- archive: L1947-L1955 -->
 - **Two flags in swapped saved registers** (APlayerEntity slot 173): the
   declaration order of the two locals does not change which gets r24 and
