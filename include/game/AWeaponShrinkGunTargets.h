@@ -72,7 +72,7 @@ public:
     TBOOL Unk7F0E4A24();
     void Unk7F0E5554(TINT a_iUnk);
     void Unk7F0E5774();
-    void Unk7F0E5A24(ANTWorldEntity *a_pEntity);
+    void Unk7F0E5A24(ANTCharEntity *a_pEntity);
     TBOOL Unk7F0E5EA0(ANTWorldEntity *a_pEntity);
     void Unk7F0E4AA8();
     void Unk7F0E5F94();

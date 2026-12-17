@@ -291,7 +291,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         ANTCharEntity *pEntity = m_vec480.At(i);
         TVector4 vNozzle;
         TMatrix44 oMatrix;
-        static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
+        GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
         vNozzle = oMatrix.GetTranslation();
         vNozzle.y -= 0.3f;
         m_afUnk498[i] += a_fDeltaTime;
@@ -360,7 +360,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vDir;
         vDir = Unk7F084050();
         vDir.w = 1.0f;
-        static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
+        GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
         oMatrix.GetTranslation(vPos);
         m_oUnk4B0.Unk7F1E5BF8(a_fDeltaTime, &vPos, &vDir, GetTranslation() + Unk7F084050() * 2.0f);
     }
@@ -591,11 +591,12 @@ void AJellyFishHarvester::Unk7F0E5774()
     ASoundManager::ms_pSingleton->Unk7F03CE84(0x105, vStart.AsVector3(), -1.0f);
 }
 
-void AJellyFishHarvester::Unk7F0E5A24(ANTWorldEntity *a_pEntity)
+void AJellyFishHarvester::Unk7F0E5A24(ANTCharEntity *a_pEntity)
 {
-    ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(a_pEntity);
+    // a_pEntity itself goes to PushBack, so it lives in the stack and is
+    // read again after every call.
     if (a_pEntity->IsA(&APlayerEntity::ms_oClass)) {
-        APlayerEntity *pPlayer = static_cast<APlayerEntity *>(pEntity);
+        APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
         if (pPlayer->Unk7F0A6F0C()) {
             pPlayer->Unk7F0A5660()->Unk7F1ECBF8();
             pPlayer->Unk7F0A5668(0);
@@ -610,24 +611,24 @@ void AJellyFishHarvester::Unk7F0E5A24(ANTWorldEntity *a_pEntity)
             pPlayer->Unk7F084810(2, -1.0f);
         }
     }
-    pEntity->m_pUnk20->m_iUnk38 = 0;
-    pEntity->m_iUnk24 = 0;
+    a_pEntity->m_pUnk20->m_iUnk38 = 0;
+    a_pEntity->m_iUnk24 = 0;
     ANTWorldEntity *pController = TNULL;
-    if (pEntity->Unk7F080388()) {
-        if (pEntity->Unk7F0846BC() && pEntity->m_iUnk2B4) {
-            pController = reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8);
+    if (a_pEntity->Unk7F080388()) {
+        if (a_pEntity->Unk7F0846BC() && a_pEntity->m_iUnk2B4) {
+            pController = reinterpret_cast<ANTWorldEntity *>(a_pEntity->m_pUnk2B8);
             pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
-        } else if (pEntity->Unk7F0846AC()) {
-            pController = pEntity;
-            static_cast<APlayerEntity *>(pEntity)->Unk7F0A3240();
-            pEntity->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+        } else if (a_pEntity->Unk7F0846AC()) {
+            pController = a_pEntity;
+            static_cast<APlayerEntity *>(a_pEntity)->Unk7F0A3240();
+            a_pEntity->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
         }
     } else {
-        pController = pEntity;
+        pController = a_pEntity;
         pController->FindComponent<AAISchedule>()->SetUnk10(0);
     }
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pController, 0);
-    m_vec480.PushBack(pEntity);
+    m_vec480.PushBack(a_pEntity);
     m_afUnk498[m_vec480.Size() - 1] = 0.0f;
 }
 
@@ -673,11 +674,9 @@ void AJellyFishHarvester::Unk7F0E5FD8()
         TVector4 vDir;
         TVector4 vNozzle;
         TMatrix44 oMatrix;
-        // The original converts this to its ANTCharEntity base once.
-        ANTCharEntity *pSelf = this;
-        pSelf->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
-        vNozzle = oMatrix.GetTranslation();
-        vDir = pSelf->Unk7F084050() * -1.0f;
+        GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iUnk424, oMatrix);
+        oMatrix.GetTranslation(vNozzle);
+        vDir = Unk7F084050() * -1.0f;
         pEntity->Unk7F084118(vNozzle);
         pEntity->m_oComponents.m_pMotor->Unk37(0);
         pEntity->m_oComponents.m_pMotor->Unk25(vDir);

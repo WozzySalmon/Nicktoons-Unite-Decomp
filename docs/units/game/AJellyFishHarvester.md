@@ -3,7 +3,7 @@
 Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.md) (active `NonMatching` unit; remove this file once `Matching`).
 
 <!-- archive: L10303-L10303 -->
-- `game/AJellyFishHarvester.cpp` (was `game/Unk7F0E25F8.cpp`) has its real source but stays NonMatching: 31 of its 49 functions match, while the constructor, destructor, the water-cannon helpers and several state slots still differ. Slot 11 (`fn_7F0E3438`, 1100 vs 1293 instructions), the cannon-aiming callback (`fn_7F0E4AA8`, 322 vs 613) and the player-grab helper (`fn_7F0E5A24`) now have full bodies translated from their m2c drafts and original asm; they still differ in scheduling and in several calls through components whose exact slots are not known.
+- `game/AJellyFishHarvester.cpp` (was `game/Unk7F0E25F8.cpp`) has its real source but stays NonMatching: 31 of its 49 functions match, while the constructor, destructor, the water-cannon helpers and several state slots still differ. Slot 11 (`fn_7F0E3438`, 1100 vs 1293 instructions) and the cannon-aiming callback (`fn_7F0E4AA8`, 322 vs 613) now have full bodies translated from their m2c drafts and original asm; they still differ in scheduling and in several calls through components whose exact slots are not known.
 
 <!-- archive: L10304-L10304 -->
 - The class is a 0x570-byte AEnemyBoss: a jellyfish boss that walks a list of sucked players (0x480/0x498), aims a cannon made of three named models (0x550/0x554/0x558), owns a 0x160-byte `AJellyFishHarvesterBottom`, creates a water crater at 0x4A8, and keeps a harvester-suck state object at 0x4B0. It has a pooled "SoundImpact" `TPString8Static` at 0x80128C10. Its three vtables are the main one (0x80067500), the TObject one (0x80067AA8) and the TUnk7F13ED24 one (0x800674E0).
@@ -143,15 +143,12 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   search-vector add and several copies are scheduled differently. Splitting the
   search vector into a named offset or assigning it later made it worse.
 
-<!-- archive: L20003-L20010 -->
-- `game/AJellyFishHarvester.cpp`: `Unk7F0E5FD8` (releases the last held
-  character) was written from the asm: 340 vs 341 instructions, 97.4% fuzzy
-  (was 14.1%). The value passed to `Unk7F1DFDFC` is a separate controller
-  pointer (the possessing player `m_pUnk2B8`, the character itself, or TNULL
-  when neither input branch runs), not the held character. What is left: the
-  original keeps `this + 0x10` (the ANTCharEntity base) in a register for the
-  bone lookup and `Unk7F084050`; a base-pointer local, explicit casts and an
-  inline helper did not reproduce it.
+- `Unk7F0E5FD8` and `Unk7F0E5A24` match. `this + 0x10` computed into a
+  scratch register and then copied to a saved one comes from the inline
+  `GetAnimatable()` (its `this` is a new pseudo), not from a cast or a
+  base-pointer local; the nozzle copy is `oMatrix.GetTranslation(vNozzle)`.
+  `Unk7F0E5A24`'s parameter is `ANTCharEntity *` and goes to `PushBack`
+  itself (stored at entry, reread after every call).
 
 <!-- archive: L20011-L20022 -->
 - `game/AJellyFishHarvester.cpp`: the cannon-aim callback `Unk7F0E4AA8` was
