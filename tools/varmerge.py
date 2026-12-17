@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Try one shared variable where a function declares the same one in several blocks.
 
-Usage: tools/varmerge.py [--apply] FILE...
+Usage: tools/varmerge.py [--apply] [--rename] FILE...
 
 ProDG gives every declaration its own pseudo register, so two sibling
 blocks that each declare `TINT i` (or `TUnk *pProperty`) get two variables
@@ -18,6 +18,11 @@ the top of the function body, turns the declarations into assignments,
 compiles the unit (`tools/fncmp.py FILE --all -q`) and reports the change
 when a function got better and none got worse. With --apply the kept
 changes stay in the file; without it the file is put back.
+
+With --rename it tries pairs of sibling loops whose counters have the same
+type but different names instead (`for (TINT i ...)`, later
+`for (TINT j ...)`): the later counter is renamed to the earlier one and
+declared once.
 
 Read each kept change: write the declaration where the first use is
 before committing (the top of the body is only where the script puts it).
@@ -131,12 +136,46 @@ def candidates(text):
             yield (start, name, typ, text[:start] + new + text[end:])
 
 
+def rename_candidates(text):
+    """Two sibling loops whose counters have the same type but different names:
+    the later loop's counter renamed to the earlier one's, both declared once."""
+    for start, end in functions(text):
+        body = text[start:end]
+        loops = []
+        for m in FOR_RE.finditer(body):
+            loops.append((m.group(1).strip(), m.group(2), m, scope_end(body, m.start(), True)))
+        for a in range(len(loops)):
+            for b in range(a + 1, len(loops)):
+                typ, name_a, ma, end_a = loops[a]
+                typ_b, name_b, mb, end_b = loops[b]
+                if typ != typ_b or name_a == name_b or end_a > mb.start():
+                    continue
+                word_b = re.compile(r"\b" + re.escape(name_b) + r"\b")
+                word_a = re.compile(r"\b" + re.escape(name_a) + r"\b")
+                inside = body[mb.start():end_b + 1]
+                outside = body[:mb.start()] + body[end_b + 1:]
+                if word_b.search(outside) or word_a.search(inside):
+                    continue  # the names are used elsewhere: not a plain rename
+                if any(l[1] == name_a for l in loops if l[2].start() > ma.start() and l[2] is not mb):
+                    continue  # keep it to one pair at a time
+                inside = word_b.sub(name_a, inside)
+                inside = inside.replace("for (" + mb.group(1) + name_a + " = ", "for (" + name_a + " = ", 1)
+                new = body[:mb.start()] + inside + body[end_b + 1:]
+                new = new[:ma.start()] + new[ma.start():].replace(ma.group(0), "for (" + name_a + " = ", 1)
+                new = "{\n    " + typ + (" " if not typ.endswith("*") else "") + name_a + ";\n" + new[2:]
+                yield (start, name_a + "/" + name_b, typ, text[:start] + new + text[end:])
+
+
 def main():
     args = sys.argv[1:]
     apply = "--apply" in args
-    files = [a for a in args if a != "--apply"]
+    rename = "--rename" in args
+    files = [a for a in args if a not in ("--apply", "--rename")]
     if not files:
         sys.exit(__doc__)
+    global candidates
+    if rename:
+        candidates = rename_candidates
     for path in files:
         original = open(path).read()
         if not list(candidates(original)):
