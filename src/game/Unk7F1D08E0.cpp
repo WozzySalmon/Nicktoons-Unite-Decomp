@@ -176,8 +176,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
 
     m_pUnk88 = new TUnk7F2AE940();
     Unk7F2AE9D0(m_pUnk88, TUnk801956C0::ms_pUnk801956C8, 10.0f);
-    m_pUnk88->m_iUnk5C = 1;
-    m_pUnk88->m_fUnk54 = 0.6f;
+    m_pUnk88->SetScale(0.6f);
     m_pUnk88->m_iUnk30 = m_pUnk88->m_iUnk2C = 0;
     m_pUnk88->Unk7F2AC944(0.0f, fOffset, 0.0f);
     m_pUnk7C->AddChildTail(m_pUnk88);
@@ -187,8 +186,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
 
     m_pUnk8C = new TUnk7F2AE940();
     Unk7F2AE9D0(m_pUnk8C, TUnk801956C0::ms_pUnk801956C8, 10.0f);
-    m_pUnk8C->m_iUnk5C = 1;
-    m_pUnk8C->m_fUnk54 = 0.6f;
+    m_pUnk8C->SetScale(0.6f);
     m_pUnk8C->m_iUnk30 = m_pUnk8C->m_iUnk2C = 6;
     m_pUnk8C->Unk7F2AC944(0.0f, -10.0f, 0.0f);
     m_pUnk8C->m_iUnk3C = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
@@ -199,8 +197,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
 
     m_pUnkA0 = new TUnk7F2AE940();
     Unk7F2AE9D0(m_pUnkA0, TUnk801956C0::ms_pUnk801956C8, 10.0f);
-    m_pUnkA0->m_iUnk5C = 1;
-    m_pUnkA0->m_fUnk54 = 0.6f;
+    m_pUnkA0->SetScale(0.6f);
     m_pUnkA0->m_iUnk30 = m_pUnkA0->m_iUnk2C = 8;
     m_pUnkA0->Unk7F2AC944(0.0f, -10.0f, 0.0f);
     m_pUnkA0->m_iUnk3C = MakeColour(0xFF, 0xFF, 0x00, 0xFF);

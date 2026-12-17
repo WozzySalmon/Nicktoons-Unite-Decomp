@@ -35,7 +35,8 @@ Rewrites that paid off in Nicktoons Unite: `a.Unk7F299154(b)` ->
 bare `m_vTranslation` -> `GetTranslation()`,
 `v = m.GetTranslation();` -> `m.GetTranslation(v);`,
 `x = c ? a : b;` -> `if (c) x = a; else x = b;`,
-`p->m_iUnk2C = a; p->m_iUnk30 = b;` -> `p->SetAttachment(a, b);` (GUI elements).
+`p->m_iUnk2C = a; p->m_iUnk30 = b;` -> `p->SetAttachment(a, b);` and
+`p->m_iUnk5C = 1; p->m_fUnk54 = f;` -> `p->SetScale(f);` (GUI elements and texts).
 `T v = a; if (c) v = b;` -> `T v; if (c) v = b; else v = a;` (only where
 neither `c` nor `b` reads `v`: a rewrite that leaves `v` unset there reads
 garbage, and the compiler then drops code, which also looks "better").
