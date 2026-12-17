@@ -63,11 +63,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   (the position as signed): `(TFLOAT)(TUINT32)uiWidth`.
 
 <!-- archive: L17798-L17803 -->
-- Left: the original computes `fWidth * 0.5f` and adds it to the U/V origin
-  with separate `fmuls`/`fadds`; ours fuses them (`fmadds`, tried a half
-  variable, `/ 2.0f`, operand orders), which frees one float register, so
-  the depth stays in a register instead of being reloaded from 0x48 and
-  every register after it differs.
+- Left (the `fmadds` is gone; 950 vs 944, 833 differ): the original loads
+  0.0f and 1.0f into f28/f26 before `SetColour` and uses them only in the
+  first `GetPieTriangle` of the two-sides branch (ours loads them there).
+  The extra float pressure spills the depth to 0x48 (frame 0x120, ours
+  0x118), so every register after it differs. Something before `SetColour`
+  used both constants: dead `1.0f / fTexWidth` reciprocals give 746,
+  `fX0 = fY0 = 0.0f, fX1 = 1.0f` there 576 but three extra stores.
 
 ## game/AGUIDisplayContext: Unk7F0330B4 (near-miss, 1291 vs 1303)
 
