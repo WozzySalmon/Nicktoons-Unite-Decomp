@@ -114,6 +114,7 @@ void TUnk7F1F8870::Unk7F1F8A7C(TINT a_iType, void *a_pUnk)
 
 void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
 {
+    TINT i;
     switch ((TINT)m_uiUnk10) {
     case 0:
         break;
@@ -141,7 +142,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
             TVector4 vPosition;
             m_pOwner->Unk7F07F95C(vPosition);
             vPosition.y -= 0.1f;
-            for (TINT i = 0; i < 3; i++) {
+            for (i = 0; i < 3; i++) {
                 if (m_aoModels[i])
                     m_aoModels[i]->Unk7F05BEC0(vPosition);
             }
@@ -177,7 +178,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                 TINT iCount = (TINT)((lbl_801984D0 * (m_fTime * 3.0f) - m_fUnk110) / fStep);
                 TFLOAT fScale = 1.0f / (lbl_801984C8 * (lbl_801984C8 * 18.0f));
                 if (iCount > 0) {
-                  TINT i = iCount;
+                  i = iCount;
                   do {
                     AParticle *pParticle1 = m_pEmitter->Unk7F233D80();
                     AParticle *pParticle2 = m_pEmitter->Unk7F233D80();
@@ -297,6 +298,8 @@ void TUnk7F1F8870::Unk7F1F97E4(const TPString8 *a_pName, const TString8 &a_rMode
 void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pName2, const TVector4 *a_pColour,
                                const TPString8 *a_pName3, const TCHAR *a_szModel)
 {
+    AParticle *pParticle;
+    TUnk7F1E8F14 *pEffect;
     AParticleEmitter *pEmitter = TNULL;
     if (a_pName1 != TNULL) {
         AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*a_pName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
@@ -308,8 +311,8 @@ void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pNa
         if (pSystem)
             pEmitter = pSystem->GetEmitter(*a_pName2);
         if (pEmitter) {
-            TUnk7F1E8F14 *pEffect = &m_aoEffects[0];
-            AParticle *pParticle = pEmitter->Unk7F233D80();
+            pEffect = &m_aoEffects[0];
+            pParticle = pEmitter->Unk7F233D80();
             pEmitter->m_pUnkC->m_iUnk88 = 1;
             pEffect->Unk7F1E8F20(*a_pColour, 5.0f, 0.0f);
             if (pParticle)
@@ -323,8 +326,8 @@ void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pNa
         if (pSystem)
             pEmitter = pSystem->GetEmitter(*a_pName3);
         if (pEmitter) {
-            TUnk7F1E8F14 *pEffect = &m_aoEffects[1];
-            AParticle *pParticle = pEmitter->Unk7F233D80();
+            pEffect = &m_aoEffects[1];
+            pParticle = pEmitter->Unk7F233D80();
             pEmitter->m_pUnkC->m_iUnk88 = 1;
             TVector4 oWhite(1.0f, 1.0f, 1.0f, 0.0f);
             pEffect->Unk7F1E8F20(oWhite, 5.0f, 0.0f);
