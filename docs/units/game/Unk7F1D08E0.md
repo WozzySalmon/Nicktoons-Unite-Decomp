@@ -41,8 +41,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
     `const TINT &` (byte loads through the saved addresses), the segment
     loop through `PackColourBytes` (bytes by value, read before the alpha's
     `TMath::Min` branch).
-  - Still differing: `Create` (`fn_7F1D2A68`, 0x62C, 304 of 395: the
-    original reloads `m_pUnk4C` between store groups) and `Unk7F1D3094`
+  - Still differing: `Create` (`fn_7F1D2A68`, 0x62C, 3 of 395: the loop's
+    `lis` for 2.0f gets r14 where the original gives it r16 (44.0f and
+    16.0f take r14/r15). loop.c inserts these high halves in the preheader
+    in body order, so the 2.0f one lives longest and gets the lowest
+    priority; const locals for 2.0f/46.0f, `2.0f + fX`, the loop index
+    declared early and moving `fX += 46.0f` don't change it) and
+    `Unk7F1D3094`
     (4 instructions: the first `TMath::Min` result and `&b` registers
     swapped, a global-alloc tie).
   - Names: TUnkGUIElement's destructor, Tick and Render (`fn_7F2AC2C0`,

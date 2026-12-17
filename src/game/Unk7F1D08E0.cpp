@@ -765,28 +765,22 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     const TWCHAR *wszName = T2Locale::ms_pSingleton->GetString(a_iText);
     m_pUnk4C = new TUnk7F2AE940();
     Unk7F2AE9D0(m_pUnk4C, TUnk801956C0::ms_pSingleton, 10.0f);
-    m_pUnk4C->m_iUnk5C = 1;
-    m_pUnk4C->m_fUnk54 = 0.75f;
+    m_pUnk4C->SetScale(0.75f);
     m_pUnk4C->SetAttachment(3, 6);
     m_pUnk4C->Unk7F2AC944((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) * 0.5f, 0.0f, 0.0f);
     m_pUnk4C->m_iUnk3C = -1;
-    if (Unk7F1D39B8()) {
-        m_pUnk4C->m_iUnk5C = 1;
-        m_pUnk4C->m_pUnk4C = (void *)wszName;
-    } else {
-        m_pUnk4C->m_iUnk5C = 1;
-        m_pUnk4C->m_pUnk4C = (void *)g_pwszUnk80195D24;
-    }
+    if (Unk7F1D39B8())
+        m_pUnk4C->SetText(wszName);
+    else
+        m_pUnk4C->SetText(g_pwszUnk80195D24);
     m_pUnk4C->m_iUnk58 = 0;
     TFLOAT fWidth = TUnk801956C0::ms_pSingleton->GetWidth(wszName, 0.75f);
-    TFLOAT fWidthB = TUnk801956C0::ms_pSingleton->GetWidth(g_pwszUnk80195D20, 0.75f);
-    m_pUnk4C->m_iUnk5C = 1;
-    m_pUnk4C->m_fUnk34 = (fWidth <= fWidthB ? fWidth : fWidthB);
+    m_pUnk4C->SetLayoutWidth(TMath::Min(fWidth, TUnk801956C0::ms_pSingleton->GetWidth(g_pwszUnk80195D20, 0.75f)));
     AddChildTail(m_pUnk4C);
 
     TUnk7F2AECAC *pBar = Unk7F2AECAC("WeaponProgressBar");
-    TFLOAT fX = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) + 8.0f;
-    TFLOAT fLeft = 0.0f;
+    TFLOAT fY = 8.0f;
+    TFLOAT fX = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) + fY;
     const TFLOAT fFrameWidth = 44.0f;
     const TFLOAT fFrameHeight = 16.0f;
     const TFLOAT fBarWidth = 40.0f;
@@ -796,16 +790,16 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
         m_apUnk5C[i]->Unk7F2AE640(fBarWidth, fBarHeight);
         Unk7F2AE710(m_apUnk5C[i], pBar);
         m_apUnk5C[i]->m_iUnk30 = m_apUnk5C[i]->m_iUnk2C = 3;
-        m_apUnk5C[i]->Unk7F2AC944(fX + 2.0f, 8.0f, 0.0f);
-        m_apUnk5C[i]->m_iUnk3C = g_uiUnk801974C4;
+        m_apUnk5C[i]->Unk7F2AC944(fX + 2.0f, fY, 0.0f);
+        m_apUnk5C[i]->SetColour(g_uiUnk801974C4);
         m_aUnk74[i].Set(fBarWidth, fBarHeight);
 
         m_apUnk68[i] = new TUnk7F2AE5C0();
         m_apUnk68[i]->Unk7F2AE640(fFrameWidth, fFrameHeight);
         Unk7F2AE710(m_apUnk68[i], pBar);
         m_apUnk68[i]->m_iUnk30 = m_apUnk68[i]->m_iUnk2C = 3;
-        m_apUnk68[i]->Unk7F2AC944(fX, 8.0f, 0.0f);
-        m_apUnk68[i]->m_iUnk3C = g_uiUnk801974C8;
+        m_apUnk68[i]->Unk7F2AC944(fX, fY, 0.0f);
+        m_apUnk68[i]->SetColour(g_uiUnk801974C8);
         fX += 46.0f;
         AddChildTail(m_apUnk5C[i]);
         AddChildTail(m_apUnk68[i]);
@@ -814,8 +808,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
 
     m_pUnk50 = new TUnk7F2AE940();
     Unk7F2AE9D0(m_pUnk50, TUnk801956C0::ms_pUnk801956C8, 10.0f);
-    m_pUnk50->m_iUnk5C = 1;
-    m_pUnk50->m_fUnk54 = 0.75f;
+    m_pUnk50->SetScale(0.75f);
     m_pUnk50->SetAttachment(5, 5);
     m_pUnk50->m_iUnk3C = -1;
     m_pUnk50->m_iUnk58 = 1;
@@ -824,8 +817,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
 
     TINT iWeapon = m_iUnk9C;
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    m_iUnkB8 = pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) + 1;
-    m_iUnkB4 = m_iUnkB8;
+    m_iUnkB8 = m_iUnkB4 = pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) + 1;
     Unk7F1D3274();
 
     TUnk7F2AECAC *pHighlight = Unk7F2AECAC("HighlightBar");
@@ -833,10 +825,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     m_pUnk58->Unk7F2AE640((TFLOAT)(pHighlight->m_iUnk10 - pHighlight->m_iUnk08), (TFLOAT)(pHighlight->m_iUnk14 - pHighlight->m_iUnk0C));
     Unk7F2AE710(m_pUnk58, pHighlight);
     m_pUnk58->m_iUnk30 = m_pUnk58->m_iUnk2C = 4;
-    if (m_iUnkA0 == 0)
-        m_pUnk58->m_uiFlags |= 1;
-    else
-        m_pUnk58->m_uiFlags &= ~1;
+    m_pUnk58->SetFlag(1, m_iUnkA0 == 0);
     AddChildHead(m_pUnk58);
     TFLOAT fW, fH;
     GetDimensions(fW, fH);
