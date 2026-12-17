@@ -29,10 +29,12 @@ public:
     static TUINT8 *Unk7F06139C();
     // Sets the GX state for the piece drawing.
     void Unk7F061CC8() __asm__("fn_7F061CC8");
-    // Draws piece a_iIndex with a colour.
-    void Unk7F061F18(TINT a_iIndex, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV);
+    // Draws piece a_iIndex with a colour. The alpha comes after the two
+    // floats in both helpers: EndSKU sets up f2 before the alpha's register
+    // when the two tie in the scheduler, so it comes first in the call.
+    void Unk7F061F18(TINT a_iIndex, TFLOAT a_fU, TFLOAT a_fV, TUINT8 a_ucAlpha);
     // Draws one rectangle as a quad.
-    void Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TINT a_iAlpha, TFLOAT a_fU, TFLOAT a_fV)
+    void Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TFLOAT a_fU, TFLOAT a_fV, TINT a_iAlpha)
         __asm__("fn_7F061F68");
     // Sets up the copy of piece a_iIndex into texture object a_iObject.
     void Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode);

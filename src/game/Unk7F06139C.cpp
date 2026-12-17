@@ -161,11 +161,11 @@ void TUnk7F0613D4::EndSKU()
         Unk8003A720();
         Unk8003E050(1);
         for (TINT i = 0; i < 2; i++) {
-            Unk8003AF68((TUINT16)i * 0xF0, 0, 0xF0, (TINT)(m_iHeight * 0.5f));
-            Unk8003B018(0xF0, (TINT)(m_iHeight * 0.5f), 6, 0);
+            Unk8003AF68((TUINT16)i * 0xF0, 0, 0xF0, m_iHeight * 0.5f);
+            Unk8003B018(0xF0, m_iHeight * 0.5f, 6, 0);
             Unk8003B8C4(m_iUnk530, 0);
             Unk8003A6FC();
-            Unk8003C1F4(lbl_80125740[i], m_iUnk530, 0xF0, (TINT)(m_iHeight * 0.5f), 6, 0, 0, 0);
+            Unk8003C1F4(lbl_80125740[i], m_iUnk530, 0xF0, m_iHeight * 0.5f, 6, 0, 0, 0);
             Unk8003C488(lbl_80125740[i], 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
             Unk8003CBF8(lbl_80125740[i], lbl_801257E0 + i * 0x10);
         }
@@ -173,48 +173,48 @@ void TUnk7F0613D4::EndSKU()
         Unk7F0620B0(0, 0, 1);
         Unk8003DFD0(1, 4, 0, 0xF);
         if (lbl_801958C4 != 0) {
-            Unk7F061F18(1, 0xFF, 0.0f, 0.0f);
+            Unk7F061F18(1, 0.0f, 0.0f, 0xFF);
             Unk8003CBD0(lbl_80197354);
             Unk8003A67C();
             TOrderTable::Unk7F2B30F8();
             return;
         }
         for (TINT j = 0; j < 4; j++)
-            Unk7F061F18(j + 1, 0xFF, 0.0f, 0.0f);
+            Unk7F061F18(j + 1, 0.0f, 0.0f, 0xFF);
         Unk8003DFD0(1, 4, 1, 0xF);
         if (lbl_801958C8 != 0) {
             Unk7F0620B0(4, 1, 0);
-            Unk7F061F18(4, 0x7F, lbl_801958CC, 0.0f);
-            Unk7F061F18(4, 0x55, -lbl_801958CC, -lbl_801958CC);
-            Unk7F061F18(5, 0x3F, -lbl_801958CC, lbl_801958CC);
+            Unk7F061F18(4, lbl_801958CC, 0.0f, 0x7F);
+            Unk7F061F18(4, -lbl_801958CC, -lbl_801958CC, 0x55);
+            Unk7F061F18(5, -lbl_801958CC, lbl_801958CC, 0x3F);
         }
         if (lbl_801958D0 != 0) {
             Unk7F0620B0(4, 0, 0);
-            Unk7F061F18(3, 0x7F, lbl_801958D4, 0.0f);
-            Unk7F061F18(3, 0x55, -lbl_801958D4, -lbl_801958D4);
-            Unk7F061F18(3, 0x3F, -lbl_801958D4, lbl_801958D4);
+            Unk7F061F18(3, lbl_801958D4, 0.0f, 0x7F);
+            Unk7F061F18(3, -lbl_801958D4, -lbl_801958D4, 0x55);
+            Unk7F061F18(3, -lbl_801958D4, lbl_801958D4, 0x3F);
         }
         if (lbl_801958D8 != 0) {
             Unk7F0620B0(3, 0, 0);
-            Unk7F061F18(2, 0x7F, lbl_801958DC, 0.0f);
-            Unk7F061F18(2, 0x55, -lbl_801958DC, -lbl_801958DC);
-            Unk7F061F18(2, 0x3F, -lbl_801958DC, lbl_801958DC);
+            Unk7F061F18(2, lbl_801958DC, 0.0f, 0x7F);
+            Unk7F061F18(2, -lbl_801958DC, -lbl_801958DC, 0x55);
+            Unk7F061F18(2, -lbl_801958DC, lbl_801958DC, 0x3F);
         }
         if (lbl_801958E0 != 0) {
             Unk7F0620B0(2, 0, 0);
-            Unk7F061F18(1, 0x7F, lbl_801958E4, 0.0f);
-            Unk7F061F18(1, 0x55, -lbl_801958E4, -lbl_801958E4);
-            Unk7F061F18(1, 0x3F, -lbl_801958E4, lbl_801958E4);
+            Unk7F061F18(1, lbl_801958E4, 0.0f, 0x7F);
+            Unk7F061F18(1, -lbl_801958E4, -lbl_801958E4, 0x55);
+            Unk7F061F18(1, -lbl_801958E4, lbl_801958E4, 0x3F);
         }
         Unk7F0620B0(1, 1, 0);
         Unk8003DFD0(1, 1, 0, 0xF);
         Unk8003C60C(lbl_80125740, lbl_801257E0, 0);
-        Unk7F061F68(0, 0, 0xF0, (TINT)(m_iHeight * 0.5f), 0xFF, 0.0f, 0.0f);
+        Unk7F061F68(0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
         Unk8003C60C(lbl_80125760, lbl_801257F0, 0);
-        Unk7F061F68(0xF0, 0, 0xF0, (TINT)(m_iHeight * 0.5f), 0xFF, 0.0f, 0.0f);
+        Unk7F061F68(0xF0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
         Unk8003C788(m_aObjects[1], 0);
         Unk8003DFD0(1, 1, 1, 0xF);
-        Unk7F061F68(0, 0, 0x280, m_iHeight, 0xFF, 0.0f, 0.0f);
+        Unk7F061F68(0, 0, 0x280, m_iHeight, 0.0f, 0.0f, 0xFF);
         Unk8003CBD0(lbl_80197354);
         TOrderTable::Unk7F2B30F8();
     }
@@ -260,12 +260,12 @@ void TUnk7F0613D4::Unk7F061CC8()
     Unk80038EA4(0xD, 1);
 }
 
-void TUnk7F0613D4::Unk7F061F18(TINT a_iIndex, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV)
+void TUnk7F0613D4::Unk7F061F18(TINT a_iIndex, TFLOAT a_fU, TFLOAT a_fV, TUINT8 a_ucAlpha)
 {
-    Unk7F061F68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_ucAlpha, a_fU, a_fV);
+    Unk7F061F68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_fU, a_fV, a_ucAlpha);
 }
 
-void TUnk7F0613D4::Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TINT a_iAlpha, TFLOAT a_fU, TFLOAT a_fV)
+void TUnk7F0613D4::Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TFLOAT a_fU, TFLOAT a_fV, TINT a_iAlpha)
 {
     TINT16 iLeft = a_iX - 1;
     TINT16 iRight = (a_iX + a_iWidth) - 1;

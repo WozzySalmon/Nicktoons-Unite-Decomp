@@ -321,6 +321,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:157` — A "phony" loop (loopdump) gets no invariant motion or strength reduction: GCSE put an address inside the loop start; use a reference made before the loop
 - `loops_branches_sched.md:168` — Each invariant moved lowers `loop.c`'s threshold by 3: of two equal constants, the first in insn order is moved.
 - `loops_branches_sched.md:177` — A local set to a constant before an `if` (read inside) stays a dead insn in the loop until flow: one more real insn for invariant motion (diagnosis only: such locals are dummy temporaries; `// LOOPSIZE:`).
+- `loops_branches_sched.md:192` — An implicit float-to-int argument conversion is one more loop insn than a `(TINT)` cast (EndSKU: 73 to 4 differing).
+- `loops_branches_sched.md:201` — Int and float argument setups that tie in the scheduler follow the parameter order; reorder the parameters (alpha after the floats).
 - `loops_branches_sched.md:177` — Strength reduction of index products is a size test: `lifetime * 73 * (benefit - 2) >= loop insns`; `-dL` prints the decision.
 - `loops_branches_sched.md:192` (L772-L792) — **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`
 - `loops_branches_sched.md:217` (L933-L936) — State range tests

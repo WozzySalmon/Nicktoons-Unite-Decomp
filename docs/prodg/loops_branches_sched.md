@@ -189,6 +189,21 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   gives them. A literal `1` passed to an inline setter
   (`SetTextureNum(1)`) already lives 3 insns (the inline parameter's
   copy), enough to be moved where a plain store's `1` (lifetime 1) is not.
+- **An implicit float-to-int conversion of an argument is one more insn
+  in the loop than a `(TINT)` cast.** Passing `m_iHeight * 0.5f` straight
+  to a `TINT` parameter converts through an extra RTL insn that is gone by
+  the end; with `(TINT)(m_iHeight * 0.5f)` it isn't there. TUnk7F0613D4's
+  `EndSKU` (`fn_7F0616E8`) has three such arguments in a loop: with the
+  casts the loop pass counts 71 insns in pass 2 and moves a texture
+  array's full address out of the loop; without them it counts 74 and
+  moves only the `lis`, as the original (73 to 4 differing; the
+  permuter found it).
+- **Argument setups that tie in the scheduler follow the parameter order.**
+  `li r8,0xFF` and `fmr f2,f1` before a call had the same priority and
+  dependents, so the order before the pass decided, and that is the order
+  of the parameters. Integers and floats go to separate registers, so
+  moving the alpha parameter after the two floats changes only that order
+  (EndSKU's last 4 differing; the helpers' own code is the same).
 - **Strength reduction is a size test too (`-dL` shows it).** `loop.c`
   turns an index product (a "giv" such as `i * 8 + 8`) into its own
   register, increased each pass, only if `lifetime * threshold * (benefit
