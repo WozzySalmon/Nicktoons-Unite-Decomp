@@ -539,8 +539,8 @@ void AFleabotBoss::Unk7F100E68()
                 iBest = i;
             }
         }
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(0x15, m_apWaypoints[iBest]->m_vTranslation,
-                                  lbl_8012EEC0, 1, 1, TNULL, 1, TNULL, 1);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4380Default(0x15, m_apWaypoints[iBest]->m_vTranslation,
+                                                        lbl_8012EEC0, TNULL);
     }
 }
 void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)

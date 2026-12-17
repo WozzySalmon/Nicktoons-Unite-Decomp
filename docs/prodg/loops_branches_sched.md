@@ -192,7 +192,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   The same goes for call arguments: AVlad's summon loop (`Unk7F0F0EF8`,
   79 to 4 differing) hoists its stack argument 1 only when the flags reach
   `fn_7F0C4380` as parameters of an inline wrapper (default arguments
-  work too); a wrapper with the literals inside it does not.
+  work too); a wrapper with the literals inside it does not. The order in
+  which invariants leave the loop also picks their saved registers (one
+  moved in pass 2 is set later, lives shorter, is allocated first and gets
+  the higher register): AFleabotBoss's `Unk7F100E68` verifies only when the
+  1 is an inline parameter (moved in pass 1) and the TNULL beside it a
+  literal (moved in pass 2).
 - **An implicit float-to-int conversion of an argument is one more insn
   in the loop than a `(TINT)` cast.** Passing `m_iHeight * 0.5f` straight
   to a `TINT` parameter converts through an extra RTL insn that is gone by
