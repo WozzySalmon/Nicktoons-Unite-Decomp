@@ -14,6 +14,9 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   unwritten (nothing there uses them).
 
 <!-- archive: L21258-L21259 -->
-- AAINodeHash: no header strings; `fn_7F1B4F58` still differs (the original
-  has a signed int-to-float constant at the end that ours lacks).
+- AAINodeHash: no header strings; `fn_7F1B4F58` (`Hash`) is 6 off: the
+  original adds the buckets' offset (8) last, `((iX << 8) + this) +
+  (iY << 2) + 8`, where this build (and the matching `GetBucket(TFLOAT,
+  TFLOAT)`) adds it to the row offset first. A row pointer, unsigned or
+  `%` masks, one combined index and `pBucket += iY` give the same order.
 

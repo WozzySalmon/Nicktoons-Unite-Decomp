@@ -35,13 +35,18 @@ AAINodeHash::~AAINodeHash()
     m_oFreeRefs.DeleteAll();
 }
 
-// NonMatching: 9 instructions off. The original keeps fYL in f10 rather
-// than f11 and adds the buckets' offset (8) after the cell's, not before.
+// NonMatching: 6 instructions off. The original adds the buckets' offset
+// (8) after the cell's, not before (GetBucket(TFLOAT, TFLOAT) adds it
+// first, as here, and matches).
 void AAINodeHash::Hash(AAINode *a_pNode)
 {
     TVector4 vPosition = a_pNode->m_vPosition;
-    TFLOAT fXL = vPosition.x + m_fOffsetX;
-    TFLOAT fYL = vPosition.z + m_fOffsetY;
+    // Each coordinate is loaded into its variable and then offset: the
+    // original keeps the loaded z and fYL in one register (f10).
+    TFLOAT fXL = vPosition.x;
+    fXL += m_fOffsetX;
+    TFLOAT fYL = vPosition.z;
+    fYL += m_fOffsetY;
     TINT iX = GetX(fXL);
     TINT iY = GetY(fYL);
 
