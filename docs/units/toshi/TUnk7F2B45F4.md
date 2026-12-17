@@ -19,5 +19,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   pointer flag, so its indexed loads put it first with the index in `r0`,
   where the original has the scaled index first and in `r9`. The positions
   are `uiX + uiY * width`.
-- `Unk7F2B5154` and `Unk7F2B5278` (2 each): one scheduling swap each (see
-  `attempts.tsv`); integer addresses there change nothing.
+- `Unk7F2B5154` verifies with the row pointer written as
+  `&aLocal[i * uiW + uiX]` inside the row loop (the loop pass then makes
+  the walking pointer). `Unk7F2B5278` (2 off) is the last function of the
+  unit: `lhz` of the height and `mr` of the destination tie in both
+  scheduling passes and the original issues the `mr` first; the
+  declaration orders and the same row-pointer form don't fix it (see
+  `attempts.tsv`).

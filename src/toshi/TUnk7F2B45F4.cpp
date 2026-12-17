@@ -340,8 +340,12 @@ void TUnk7F2B45F4::Unk7F2B5154()
         for (TUINT uiRow = 0; uiRow < uiH; uiRow += 4) {
             TUtil::MemCopy(aLocal, pSrc + uiW * uiRow, uiW * 4);
             for (TUINT uiX = 0; uiX < uiW; uiX += 8) {
-                TUINT8 *pLine = (TUINT8 *)(uiX + (TUINT)aLocal);
                 for (TINT i = 0; i < 4; i++) {
+                    // Row i of the 8x4 block. Indexed from aLocal each row
+                    // (the loop pass makes the walking pointer and sets it
+                    // up after the uiX + 8 the global CSE hoists, which
+                    // decides their order).
+                    TUINT8 *pLine = &aLocal[i * uiW + uiX];
                     pDst[0] = pLine[0];
                     pDst[1] = pLine[1];
                     pDst[2] = pLine[2];
@@ -350,7 +354,6 @@ void TUnk7F2B45F4::Unk7F2B5154()
                     pDst[5] = pLine[5];
                     pDst[6] = pLine[6];
                     pDst[7] = pLine[7];
-                    pLine += uiW;
                     pDst += 8;
                 }
             }
