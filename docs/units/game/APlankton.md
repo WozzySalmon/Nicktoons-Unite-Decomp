@@ -49,7 +49,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `TUnk7F1DC898Beam::SetOwner`, the transform's doubled float is the w of
   the matrix's second row through `AsBasisVector4`). Near misses with notes:
   the per-frame update (323 vs 325: the beam end copy), Unk7F084654,
-  Unk7F07C86C, Unk7F108DEC, Unk7F084810. Layout facts: the bone ints at
+  Unk7F07C86C, Unk7F084810 (Unk7F108DEC now matches). Layout facts: the bone ints at
   0x410..0x424, floor points `m_avUnk470[6]`, pulse grenades
   `m_apUnk4E8[4]`, beams `m_aUnk510[2]` (TUnk7F1DC898Beam, the six
   `fn_7F1DC898..7F1DD880` functions renamed), shockwave rings at 0x6B0,

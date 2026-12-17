@@ -706,15 +706,15 @@ void APlankton::Unk7F108B70()
 // Throws the next charged pulse grenade every 0.225 seconds: towards the
 // behaviour's target (a little short of it, by up to 2 units of its
 // clamped distance), or ahead and upwards when there is none.
-// Near miss (178 vs 179 instructions): the original returns the facing
-// into a temporary and copies it, and its frame has 16 more bytes.
 void APlankton::Unk7F108DEC(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pChar = this;
     ANTWorldEntity *pTarget = (ANTWorldEntity *)((APlanktonBehaviour *)m_oComponents.GetBehaviour())->Unk7F1B9338();
     m_fUnk4FC -= a_fDeltaTime;
     if (!(m_fUnk4FC >= 0.0f)) {
-        m_fUnk4FC = 0.225f;
+        // The original's constant is 0x3E666667, one bit above 0.225f: a
+        // folded product (0.15f * 1.5f gives it; the real factors are unknown).
+        m_fUnk4FC = 0.15f * 1.5f;
         if (m_apUnk4E8[m_iUnk500] && m_iUnk500 <= 3) {
             TVector4 vVelocity;
             vVelocity = pChar->Unk7F084050();
@@ -725,10 +725,10 @@ void APlankton::Unk7F108DEC(TFLOAT a_fDeltaTime)
                 vToTarget -= rcPosition;
                 TFLOAT fDistance = vToTarget.MagnitudeXZ();
                 TMath::Clip(fDistance, 2.0f, 13.0f);
-                vVelocity.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fDistance - 2.0f, fDistance));
+                vVelocity *= ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fDistance - 2.0f, fDistance);
             } else {
                 vVelocity.y = -1.5f;
-                vVelocity.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloat() + 3.0f);
+                vVelocity *= ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(3.0f, 4.0f);
             }
             m_apUnk4E8[m_iUnk500]->Unk7F176360(vVelocity);
             m_apUnk4E8[m_iUnk500] = TNULL;
