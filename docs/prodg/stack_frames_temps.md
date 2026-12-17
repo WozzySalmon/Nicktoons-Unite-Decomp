@@ -382,3 +382,20 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   reference to the float, a float parameter (by value or const
   reference), a template, function-scope locals and
   `-fno-strict-aliasing` all keep the shared slot.
+
+- **Spill slots of hoisted addresses come out in another order: count the
+  insns at GCSE time.** GCSE's PRE hoists repeated addresses (`addi rX,r1,N`
+  of stack objects) to the function's start and makes a pseudo for each,
+  walking its hash table bucket by bucket. The table has `(real insns at
+  GCSE / 2) | 1` buckets (notes and labels don't count), and `r31 + N`
+  hashes linearly in N, so the bucket order of the offsets depends on the
+  insn count. Pseudos left without a hard register get stack slots in
+  pseudo order, so the spill slots' order follows. When the original
+  spills the same values to slots in another order, it had a few more or
+  fewer insns at GCSE time that later passes removed.
+  `tools/gcseorder.py SRC FUNC [CANDIDATES...]` prints the bucket count
+  and the pseudo order for each file. TGUIFrameComponent's
+  CalculateDimensions had `&aSizes[4].m_iWidth` spilled first (69 buckets);
+  `Cache &rCache = *a_pCache;` adds the insns for 71 buckets, which puts
+  it after the four `TMath::Max` temporaries as in the original (10 off,
+  matched and linked).
