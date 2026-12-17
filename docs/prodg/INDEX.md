@@ -614,6 +614,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:990` — `(--it).Value()`: a method on the reference an inline operator returns reads the object through its address register, not the frame
 - `inlines_calls_args.md:997` — An inline getter on the right of a compare is loaded first (`preexpand_calls`): `!(seq < pSeq->GetDuration())`
 - `inlines_calls_args.md:1006` — `m_aArray[i].m_fField` on a BLKmode object puts `this+off` in its own register (`lfsx`); the original's `add; lfs 4(r9)` needs another form
+- `inlines_calls_args.md:1014` — A parameter stored at entry (`stw r4,slot`) with an `mr r9,r4` copy and reloads after calls: the parameter itself is passed by reference (`PushBack(a_pEntity)`), not a local copy
+- `inlines_calls_args.md:1023` — `addi r9,this,off`, one use, then `mr rSaved,r9`: an inline member through the base conversion (`GetAnimatable()`), not a cast or base-pointer local
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

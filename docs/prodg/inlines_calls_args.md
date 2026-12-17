@@ -1011,3 +1011,19 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   needs another source form; `(m_aKeys + i)->m_fTime` and an inline `Key
   *GetKey(i) { return m_aKeys + i; }` give it with the `add` operands
   swapped (TSkeleton `GetKeyPair`, still open).
+- **A parameter whose address is taken is stored at entry and reread
+  after every call** (`stw r4,0x10(r1)` straight from the argument
+  register, the first uses through an `mr r9,r4` copy, later uses `lwz
+  rN,0x10(r1)` after each call). That is the parameter itself passed to a
+  `const T &` (`m_vec.PushBack(a_pEntity)`). A local copy of it pushed
+  instead (`T *p = a_p; ... PushBack(p)`) stores the argument register
+  with no copy and is one instruction short; if the copy needs a cast, the
+  parameter's type is probably the cast's (AJellyFishHarvester
+  `Unk7F0E5A24`: `ANTCharEntity *`, not `ANTWorldEntity *`).
+- **`addi r9,rThis,off`, one use, then `mr r27,r9` for later uses** of
+  the same base: an inline member reached through the base conversion
+  (`GetAnimatable()->...`). The inline's `this` is its own pseudo, and the
+  later conversion (`Unk7F084050()` on the base) is found equal by CSE and
+  copied from it. A cast (`static_cast<Base *>(this)->m_p`) or a
+  base-pointer local computes the base once, straight into the saved
+  register (AJellyFishHarvester `Unk7F0E5FD8`).
