@@ -148,6 +148,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:591` (L2525-L2529) — Function order
 - `ctors_dtors_abi.md:600` (L2592-L2597) — **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
 - `ctors_dtors_abi.md:610` — A local's destructor right after an error call, then a jump to shared cleanup: a `goto` out of the local's scope
+- `ctors_dtors_abi.md:623` — an inline virtual destructor after the static initialiser: a stripped function used the class's constructor (`TSTRIPPED`); an element type's empty constructor leaves loop notes that end a scheduling region
 
 ### [`rodata_linker.md`](rodata_linker.md) — Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
 

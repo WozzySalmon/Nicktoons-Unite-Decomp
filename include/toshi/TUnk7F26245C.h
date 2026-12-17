@@ -23,13 +23,4 @@ public:
     TPString8 m_oString; // 0xC
 };
 
-// The object whose deleting destructor is at 0x7F263134: 0x10 bytes of data,
-// then the vptr.
-class TUnk7F263134 {
-public:
-    virtual ~TUnk7F263134();
-
-    TUINT8 m_aUnk[0x10]; // 0x0
-};
-
 #endif

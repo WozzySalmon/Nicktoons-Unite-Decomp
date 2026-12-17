@@ -13,8 +13,9 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   "bad_alloc", the stripped "%c", "U+%04x", "%x" format strings (a `TSTRIPPED`
   stand-in) and the vtable), and TGUIInputContext starts at 0x7F262DB4. `TUnk7F26245C` is one
   class whose 0x10 bytes of data put the vptr at +0x10, so GCC writes the
-  store; its vtable is `_vt.12TUnk7F26245C`. `TUnk7F263134`'s vtable is
-  `_vt.12TUnk7F263134`, in this unit's rodata. The linked rodata range is
+  store; its vtable is `_vt.12TUnk7F26245C`. The old `TUnk7F263134` stand-in
+  is `TGUIInputContext::ContextCommandInfo` (its vtable is in
+  TGUIInputContext's rodata). The linked rodata range is
   0x800AAE38 (this file's `bad_alloc`) to 0x800AAEC0 (the next file's).
 
 <!-- archive: L8376-L8381 -->

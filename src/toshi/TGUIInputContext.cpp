@@ -20,6 +20,11 @@ TGUIInputContext::~TGUIInputContext() {}
 
 void TGUIInputContext::SetScreen(TGUIScreen *a_pScreen) { m_pScreen = a_pScreen; }
 
+// Not in the binary (the linker left it out), but writing a command object
+// here makes this file emit ContextCommandInfo's vtable and its inline
+// destructor (after the static initialiser), as the original does.
+void TGUIInputContext::AddContextCommand(TINT a_iCommand) { m_oCommands.InsertTail(new ContextCommandInfo(a_iCommand)); }
+
 void TGUIInputContext::UpdateStatusDisplay()
 {
     if (!m_pScreen)
@@ -53,8 +58,6 @@ void TGUIInputContext::UpdateStatusDisplay()
         }
     }
 }
-
-TUnk7F263134::~TUnk7F263134() {}
 
 inline void TGUIInputContext::FireWidgetAction(TGUIWidget *a_pWidget, TGUIWidgetAction *a_pAction) {}
 

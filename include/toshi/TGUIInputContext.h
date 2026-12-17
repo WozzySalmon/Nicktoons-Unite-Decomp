@@ -21,12 +21,14 @@ public:
     // A command shown by the input context. The list node is at 0, the
     // doodad at 0xC (as in OpenBarnyard's ContextCommandInfo).
     struct ContextCommandInfo : public TNodeList<ContextCommandInfo>::TNode {
-        virtual ~ContextCommandInfo();
+        ContextCommandInfo(TINT a_iCommand) : m_iCommand(a_iCommand) {}
+        virtual ~ContextCommandInfo() {}
 
         TINT m_iCommand; // 0xC
     };
 
     struct InputMapping {
+        InputMapping() {}
         ~InputMapping() {}
 
         TINT m_iDoodad;  // 0x0
@@ -42,6 +44,7 @@ public:
     virtual void SetContextCommand(ContextCommandInfo &a_rCommand, TINT a_iCommandID, const TWCHAR *a_wszLabel) = 0;
 
     void SetScreen(TGUIScreen *a_pScreen);
+    void AddContextCommand(TINT a_iCommand) TSTRIPPED;
     void *Unk7F26252C();
 
     TGUIScreen *m_pScreen;                       // 0x4

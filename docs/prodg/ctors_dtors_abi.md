@@ -619,3 +619,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   block (53 differ); OpenBarnyard's early return puts the success path before
   the warning (114). On the success path the token's type is known to be EOF,
   so its destructor's type test folds away entirely.
+
+- **A class's inline virtual destructor after the static initialiser: a
+  stripped function used its constructor.** TGUIInputContext's unit ends
+  with `__static_initialization_and_destruction_0`, then
+  `ContextCommandInfo`'s deleting destructor, then the inline virtuals of
+  its own vtable. The destructor is inline (no key function), so GCC 2.95
+  writes the class's vtable and the destructor only in a file that uses
+  the constructor; in the original that was `AddContextCommand`
+  (`new ContextCommandInfo(id)`), which the linker stripped. A `TSTRIPPED`
+  definition of it gives the same vtable and order. The same unit's
+  constructor needed `InputMapping() {}`: the inlined `TArray(10, 0)`
+  keeps the loop notes of its dead `new T[n]` element loop, and they end
+  the scheduling region before `mr r3,this` (the permuter had found
+  `do { } while (0);` in the body, which does the same).
