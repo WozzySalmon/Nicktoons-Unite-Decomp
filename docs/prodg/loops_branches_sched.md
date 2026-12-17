@@ -871,6 +871,20 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `return` cross-jumping merges the copies the way the original does
   (AGoddardSaveState::OnUpdate, matched after a long time 2 instructions off).
 
+- **Code after an if/else scheduled as if it were in each branch: the
+  source had a copy in each branch.** Cross-jumping (jump2) runs after
+  `sched2`, so each copy of a duplicated tail is scheduled together with
+  the code before it in its branch, and only then are the copies merged
+  into one. Signs in the original: a branch ends with a call whose argument
+  setup is in an order only a following call explains (`li r4,0` before
+  `mr r3,rX` for `GetString(0)`, as when another `li r4` follows in the
+  same block), and the join's stores use the call's `r3` directly (no
+  `mr r0,r3`). With one copy after the join, `sched1` moves the next call's
+  `r3` setup above the join's store of the result, so the result needs
+  another register. TUnk7F1D2778 `fn_7F1D3274` (24 -> 0): an inline
+  `UpdateLevelText()` (set the label's text, then its width) called at the
+  end of both branches.
+
 - **Packing four float channels: convert into locals first when the last
   channel's `lwz` comes earlier.** In `(TINT)(r * 255.0f) << 24 | (TINT)(g *
   255.0f) << 16 | (TINT)(b * 255.0f) << 8 | (TINT)(a * 255.0f)` the RTL

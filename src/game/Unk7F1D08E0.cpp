@@ -730,6 +730,23 @@ static TSTRIPPED const TWCHAR *TUnk7F1D2778_StrippedStrings(TBOOL a_bTooWide)
     return TS16_LITERAL("\000?\000?\000?\000");
 }
 
+// Shows m_strUnk90 in the level text and sets the text's width to fit it.
+// Each branch of Unk7F1D3274 calls it: the original has the code twice
+// before the compiler merged the two copies' ends (cross-jumping runs
+// after scheduling, so each copy's argument setup is scheduled with the
+// rest of its copy).
+inline void TUnk7F1D2778::UpdateLevelText()
+{
+    const TWCHAR *pText = m_strUnk90.GetString(0);
+    TUnk7F2AE940 *pLabel = m_pUnk50;
+    pLabel->m_pUnk4C = (void *)pText;
+    pLabel->m_iUnk5C = 1;
+    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(m_strUnk90.GetString(0), 0.75f);
+    pLabel = m_pUnk50;
+    pLabel->m_fUnk34 = fWidth;
+    pLabel->m_iUnk5C = 1;
+}
+
 void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0)
 {
     m_iUnkA0 = a_iUnkA0;
@@ -780,8 +797,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
         m_apUnk5C[i]->m_iUnk30 = m_apUnk5C[i]->m_iUnk2C = 3;
         m_apUnk5C[i]->Unk7F2AC944(fX + 2.0f, 8.0f, 0.0f);
         m_apUnk5C[i]->m_iUnk3C = g_uiUnk801974C4;
-        m_aUnk74[i].x = fBarWidth;
-        m_aUnk74[i].y = fBarHeight;
+        m_aUnk74[i].Set(fBarWidth, fBarHeight);
 
         m_apUnk68[i] = new TUnk7F2AE5C0();
         m_apUnk68[i]->Unk7F2AE640(fFrameWidth, fFrameHeight);
@@ -803,11 +819,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     m_pUnk50->m_iUnk2C = 5;
     m_pUnk50->m_iUnk3C = -1;
     m_pUnk50->m_iUnk58 = 1;
-    m_pUnk50->m_pUnk4C = (void *)m_strUnk90.GetString(0);
-    m_pUnk50->m_iUnk5C = 1;
-    TFLOAT fTextWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(m_strUnk90.GetString(0), 0.75f);
-    m_pUnk50->m_fUnk34 = fTextWidth;
-    m_pUnk50->m_iUnk5C = 1;
+    UpdateLevelText();
     AddChildTail(m_pUnk50);
 
     TINT iWeapon = m_iUnk9C;
@@ -867,8 +879,6 @@ TBOOL TUnk7F1D2778::Unk7F1D3094(TINT a_iAmount)
 
 void TUnk7F1D2778::Unk7F1D3274()
 {
-    const TWCHAR *pText;
-    TINT iShown;
     if ((TUINT32)m_iUnkB8 <= 2) {
         TINT i = 0;
         for (i = 0; i < m_iUnkB8; i++) {
@@ -896,22 +906,13 @@ void TUnk7F1D2778::Unk7F1D3274()
             m_strUnk90.Format(TS16_LITERAL("\000%\000d\000"), iRemaining);
         else
             m_strUnk90.Format(TS16_LITERAL("\000?\000?\000?\000"));
-        pText = m_strUnk90.GetString(0);
-        iShown = 1;
+        UpdateLevelText();
     } else {
         for (TINT i = 0; i <= 2; i++)
             m_apUnk5C[i]->SetDimensions(m_aUnk74[i].x, m_aUnk74[i].y);
         m_strUnk90.Format(TS16_LITERAL("\000\000"));
-        pText = m_strUnk90.GetString(0);
-        iShown = 1;
+        UpdateLevelText();
     }
-    TUnk7F2AE940 *pLabel = m_pUnk50;
-    pLabel->m_pUnk4C = (void *)pText;
-    pLabel->m_iUnk5C = iShown;
-    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(m_strUnk90.GetString(0), 0.75f);
-    pLabel = m_pUnk50;
-    pLabel->m_iUnk5C = iShown;
-    pLabel->m_fUnk34 = fWidth;
 }
 
 void TUnk7F1D2778::Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour)
