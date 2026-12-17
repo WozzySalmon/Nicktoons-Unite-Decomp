@@ -86,9 +86,11 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      the original (or the reverse), run `tools/loopdump.sh SRC FUNC_REGEX`
      to see the loop pass's size test (see `docs/prodg_notes.md`).
    - When two independent instructions are swapped, run
-     `tools/schedrank.py SRC FUNC_SUBSTR UID_A UID_B` (UIDs from `--table`
-     or a `-dR` dump): it prints the scheduler's own priorities and says
-     which tie-break key orders them (see `docs/prodg_notes.md`).
+     `tools/schedrank.py SRC FUNC_SUBSTR UID_A UID_B` (UIDs from `--find
+     REGEX` on the RTL): it prints the scheduler's own priorities and says
+     which tie-break key orders them (see `docs/prodg_notes.md`). When the
+     swapped pair sets up a call's arguments, also check the callee's
+     return type (`void` or not changes which setup wins).
    - When only the stack slots of spilled values differ (same
      instructions), run `tools/gcseorder.py SRC FUNC_SUBSTR [CANDS...]`:
      the slot order can follow GCSE's hash table, whose size comes from
