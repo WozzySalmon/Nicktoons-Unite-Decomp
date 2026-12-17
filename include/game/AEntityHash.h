@@ -25,12 +25,16 @@ class AEntityHash;
 // the links with the root/ref type that owns them.
 class AEntityHashCell {
 public:
-    // An empty list: the links point at the cell itself.
+    // An empty list: the links point at the cell itself. With m_iUnk0 set
+    // first, AEntityHash's constructor gets the original's row loop (the
+    // next row in a register of its own, two copies at the loop end: 62 of
+    // 62 instructions, 18 differ); the original's stores themselves are in
+    // the order next, prev, m_iUnk0, count.
     AEntityHashCell()
     {
-        m_pNext = (AEntityHashRef *)this;
-        m_pPrev = (AEntityHashRef *)this;
         m_iUnk0 = 0;
+        m_pPrev = (AEntityHashRef *)this;
+        m_pNext = (AEntityHashRef *)this;
         m_iCount = 0;
     }
     // Unlinks and deletes every ref still in the list (defined after

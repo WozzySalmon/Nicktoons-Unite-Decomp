@@ -12,17 +12,19 @@ TDEFINE_CLASS(AEntityHash, TObject, 0x10000, 16);
 
 AEntityHash::AEntityHash()
 {
-    m_iYDiv = 0;
-    m_fYOffset = 0.0f;
+    // In declaration order: the scheduler moves the last integer store and
+    // the last float store first, which gives the original's order.
     m_pManager = TNULL;
     m_fMaxX = 0.0f;
     m_fMaxY = 0.0f;
     m_iXDiv = 0;
+    m_iYDiv = 0;
     m_fCellWidth = 0.0f;
     m_fCellHeight = 0.0f;
     m_fInvCellWidth = 0.0f;
     m_fInvCellHeight = 0.0f;
     m_fXOffset = 0.0f;
+    m_fYOffset = 0.0f;
 }
 
 AEntityHash::~AEntityHash()
