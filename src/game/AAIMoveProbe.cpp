@@ -719,7 +719,7 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, T
     TINT iOut;
     TUnk7F068444 *pHit = (TUnk7F068444 *)pWorld->Unk7F063110(
         static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0847A8(), *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640(),
-        vDirection, &fDistance, &vNormal, 0.0f, &iOut, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20, TNULL, iFlags,
+        vDirection, &fDistance, &vNormal, 0.0f, &iOut, static_cast<ANTWorldEntity *>(m_pUnk0C)->GetUnk20(), TNULL, iFlags,
         static_cast<ANTWorldEntity *>(m_pUnk0C)->GetUnk24(), 1);
     if (pHit == TNULL)
         return PROBERESULT_Clear;
