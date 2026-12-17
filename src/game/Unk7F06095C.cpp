@@ -43,35 +43,35 @@ struct TUnkSkinMeshData {
 
 void AModelLoader::Unk7F06095C(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
 {
-    TINT iMesh = 0;
     TINT iNumMeshes = a_pInfo->m_uiNumMeshes + a_pInfo->m_uiNumMeshes2;
     ASkinShader *pShader = ASkinShader::ms_pSingleton;
     TUnk80196130 *pDefault = TUnk80196130::ms_pSingleton;
-    if (iMesh < iNumMeshes) {
-        TINT iOffset = 0;
-        do {
-            TCHAR szName[0x80];
-            TMaterial *apVariants[2];
-            TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
-            TUnkSkinMeshData *pData = static_cast<TUnkSkinMeshData *>(a_pTRB->GetSymbolAddress(szName));
-            ASkinMesh *pMesh = pShader->CreateMesh(0);
-            static_cast<ASkinMeshHAL *>(pMesh)->Unk7F04A264(reinterpret_cast<TUnk7F049C5CTex *>(pData));
-            TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
-            if (pMaterial == TNULL) {
-                pMaterial = pShader->CreateMaterial(0);
-                static_cast<ASkinMaterial *>(pMaterial)->Create(0);
-                pMaterial->SetFlags(1, 0);
-                pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
-                pMaterial->m_iNumTex = 1;
-            }
-            pMesh->m_pMaterial = pMaterial;
-            TMaterial **ppMaterials = &pMesh->m_apMaterials[0];
-            ppMaterials[0] = pMaterial;
-            iMesh++;
-            ppMaterials[1] = apVariants[0];
-            ppMaterials[2] = apVariants[1];
-            *reinterpret_cast<TMesh **>(iOffset + reinterpret_cast<TUINT>(a_pLOD->ppMeshes)) = pMesh;
-            iOffset += 4;
-        } while (iMesh < iNumMeshes);
+    for (TINT iMesh = 0; iMesh < iNumMeshes; iMesh++) {
+        TCHAR szName[0x80];
+        TMaterial *apVariants[2];
+        TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
+        TUnkSkinMeshData *pData = static_cast<TUnkSkinMeshData *>(a_pTRB->GetSymbolAddress(szName));
+        ASkinMesh *pMesh = pShader->CreateMesh(0);
+        static_cast<ASkinMeshHAL *>(pMesh)->Unk7F04A264(reinterpret_cast<TUnk7F049C5CTex *>(pData));
+        TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
+        // No material of that name: make one with the default texture. The
+        // stage and count are locals set before the test: with constants in
+        // the block, the loop pass also moves the format string's address
+        // out of the loop, which the original doesn't.
+        TINT iStage = 0;
+        TINT iNumTextures = 1;
+        if (pMaterial == TNULL) {
+            pMaterial = pShader->CreateMaterial(0);
+            static_cast<ASkinMaterial *>(pMaterial)->Create(0);
+            pMaterial->SetFlags(1, 0);
+            pMaterial->SetTexture(iStage, reinterpret_cast<TTexture *>(pDefault->m_iUnk8));
+            pMaterial->SetTextureNum(iNumTextures);
+        }
+        pMesh->m_pMaterial = pMaterial;
+        TMaterial **ppMaterials = &pMesh->m_apMaterials[0];
+        ppMaterials[0] = pMaterial;
+        ppMaterials[1] = apVariants[0];
+        ppMaterials[2] = apVariants[1];
+        a_pLOD->ppMeshes[iMesh] = pMesh;
     }
 }
