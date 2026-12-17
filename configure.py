@@ -1041,7 +1041,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F062310.cpp"),
             Object(Matching, "game/Unk7F062634.cpp"),
             Object(Matching, "game/TUnk801956B4.cpp"),
-            Object(NonMatching, "game/Unk7F02E34C.cpp"),
+            Object(Matching, "game/Unk7F02E34C.cpp"),
             Object(Matching, "game/Unk7F02FE88.cpp"),
             Object(Matching, "game/AGUIAudioContext.cpp"),
             Object(Matching, "toshi/TGUIPropertySpec.cpp"),

@@ -363,8 +363,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the flag gets `BASE_REGS` (`regs_loads_stores.md`, "`r0` or `r9` for an
   index"). APropGeneratorMain's target and barrier slots verified that way
   (`slwi r9,r9,2; lwzx r10,r8,r9`); ASoundManager's `m_aGroups` lookup in
-  `Unk7F03E1AC` (`mulli r9,r9,0x1c; lwzx r0,r28,r9`) matches through such an
-  accessor as well.
+  `Unk7F03E1AC` (`mulli r9,r9,0x1c; lwzx r0,r28,r9`) and TUnk801956B8's
+  entry store in `Unk7F02F81C` (`slwi r9,r3,5; addi r11,r30,4` before the
+  copy) match through such an accessor as well.
 
 <!-- archive: L1294-L1296 -->
 - **`p->IsExactly(v[i])`** loads `v[i]` before the `GetClass` call (the

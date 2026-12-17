@@ -98,7 +98,7 @@ void Unk7F2ADDA4(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIF
 
 TUnk801956B8::TUnk801956B8()
 {
-    TUnk7F02F74CEntry *p = m_aEntries;
+    TUnk7F02F74CEntry *p = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
         p->m_i00 = 5;
         p->m_f04 = -1.0f;
@@ -126,7 +126,7 @@ void TUnk801956B8::Unk7F02F408(TFLOAT a_fDeltaTime)
         ai00[i] = -1;
         ai18[i] = -1;
     }
-    TUnk7F02F74CEntry *pEntries = m_aEntries;
+    TUnk7F02F74CEntry *pEntries = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
         TUnk7F02F74CEntry *p = &pEntries[i];
         if (!(p->m_f04 >= 0.0f)) {
@@ -179,7 +179,7 @@ void TUnk801956B8::Unk7F02F408(TFLOAT a_fDeltaTime)
 
 void TUnk801956B8::Unk7F02F654()
 {
-    TUnk7F02F74CEntry *p = m_aEntries;
+    TUnk7F02F74CEntry *p = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
         p->m_i00 = 5;
         p->m_f04 = -1.0f;
@@ -195,7 +195,7 @@ void TUnk801956B8::Unk7F02F654()
 
 void TUnk801956B8::Unk7F02F6A8(TINT a_iIndex)
 {
-    TUnk7F02F74CEntry *pEntries = m_aEntries;
+    TUnk7F02F74CEntry *pEntries = m_aEntries.GetArray();
     TUnk7F02F74CEntry *pEntry = &pEntries[a_iIndex];
     pEntry->Reset();
 }
@@ -232,8 +232,7 @@ TINT TUnk801956B8::Unk7F02F81C(const TUnk7F02F74CEntry &a_rEntry)
     TINT i = Unk7F02F8A8();
     if (i == -1)
         return -1;
-    TUnk7F02F74CEntry *pEntries = m_aEntries;
-    pEntries[i] = a_rEntry;
+    m_aEntries[i] = a_rEntry;
     return i;
 }
 

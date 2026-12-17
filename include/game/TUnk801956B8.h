@@ -3,6 +3,7 @@
 
 #include "game/TUnk7F02F74CEntry.h"
 #include "game/TUnk800B7048.h"
+#include "toshi/T2Array.h"
 #include "toshi/TSingleton.h"
 
 // A TSingleton (pointer at lbl_801956B8). Its vtable is at 0x40C.
@@ -27,7 +28,7 @@ public:
     TBOOL Unk7F02FA48(TINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
 
     // 0x000: the empty TSingleton base still takes 4 bytes
-    TUnk7F02F74CEntry m_aEntries[32]; // 0x004
+    T2Array<TUnk7F02F74CEntry, 32> m_aEntries; // 0x004
     TINT m_i404;                      // 0x404
     TINT m_iUnk408;                   // 0x408: toggled by AFlyThroughState
 };
