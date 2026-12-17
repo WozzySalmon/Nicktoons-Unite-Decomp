@@ -1,5 +1,6 @@
 // Unit 0x7F1D56A0-0x7F1D5DCC: AWeaponUpgradeInfoState.
 #include <new>
+#include "toshi/TColor.h"
 // Its "[ERROR] %s is to long..." is the second string of this unit's .rodata.
 #include "toshi/TRenderName.h"
 #include "toshi/TUtil.h"
@@ -91,18 +92,17 @@ void AWeaponUpgradeInfoState::OnInsertion()
     m_pUnk5C->GetDimensions(fWidth2, fHeight2);
     m_pUnk60 = new TUnk7F2AE5C0();
     Unk7F2AE640(m_pUnk60, fWidth * 0.85f, fHeight2 + 116.0f);
-    TFLOAT fZero = 0.0f;
     m_pUnk60->SetAttachment(4, 4);
-    m_pUnk60->m_iUnk3C = -0x100;
+    m_pUnk60->SetColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f));
     m_pUnk60->m_uiFlags |= 1;
 
-    m_pUnk68 = new TUnk7F21A4EC(-1, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
+    m_pUnk68 = new TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)lbl_800A5004);
     TUnk7F2AECAC *pSection = Unk7F2AECAC(m_strUnk2C8.m_pBuffer);
     m_pUnk64 = new TUnk7F2AE5C0();
     Unk7F2AE640(m_pUnk64, 48.0f, 48.0f);
     m_pUnk64->SetAttachment(1, 1);
     Unk7F2AE710(m_pUnk64, pSection);
-    m_pUnk64->Unk7F2AC944(fZero, 15.0f, fZero);
+    m_pUnk64->Unk7F2AC944(0.0f, 15.0f, 0.0f);
 
     m_pUnk60->AddChildTail(m_pUnk68);
     m_pUnk60->AddChildTail(m_pUnk5C);
