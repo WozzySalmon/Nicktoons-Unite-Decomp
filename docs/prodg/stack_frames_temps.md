@@ -420,3 +420,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (0x28 in the original). A `TDList<T> &rList` reference local for
   `Begin()` changed the allocation too; calling the getter for both
   matched (TGUIWidget `serialise_stateslaves_callback`, 12 to 0).
+- **An 8-byte struct copy with a float field written into it** (`T e =
+  it.Value(); e.m_fDistance = d;`) stays in a register pair, and only the
+  float goes through a 4-byte stack temporary (`stfs f1,0x50(r1)`, never
+  reloaded), when the struct is still used after the calls that follow
+  (`e.m_pEntity->F()`). When every later use goes through a pointer copied
+  out of it (`p = e.m_pEntity; p->F()`), the struct dies at the compare and
+  is given an 8-byte slot instead (`stw r10,80(r1); stw r11,84(r1)`, then
+  `stfs f1,84(r1)`), which moves every register after it (TUnk7F08861C
+  `fn_7F0887D8`, 416 to 37 differing).

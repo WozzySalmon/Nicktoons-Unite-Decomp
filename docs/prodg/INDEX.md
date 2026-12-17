@@ -299,6 +299,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:385` — a float read as an int shares one secondary-memory slot per function (ADDRESSOF → subreg); the original sometimes has one slot per cast (not reproduced yet)
 - `stack_frames_temps.md:397` — spill slots of GCSE-hoisted addresses in another order: the insn count at GCSE sets the hash table size and so the pseudo order (`tools/gcseorder.py`)
 - `stack_frames_temps.md:413` — A loop end spilled after the temporaries: call the getter in the loop test (hoisted pseudo) instead of a local end iterator (slot at its declaration)
+- `stack_frames_temps.md:423` — An 8-byte struct copy with a float field written: a register pair while the struct is used after the calls, an 8-byte slot when later uses go through a pointer copied out of it
 
 ### [`loops_branches_sched.md`](loops_branches_sched.md) — Loops, branches, switches, and instruction scheduling
 
@@ -600,6 +601,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:922` — Failure exits that go to the next step, not to the end: a plain `if` instead of `goto done`
 - `inlines_calls_args.md:929` — Values loaded before a flag test and stored in its arms are an inline setter's arguments (`p->SetAngles(fX, 0.0f, fZ)`, not a dummy local)
 - `inlines_calls_args.md:939` — A copy of a global reused across calls may have been a `const` global
+- `inlines_calls_args.md:943` — `(--it).Value()`: a method on the reference an inline operator returns reads the object through its address register, not the frame
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

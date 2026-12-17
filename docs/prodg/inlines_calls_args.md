@@ -940,3 +940,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   have been a `const` global** (see regs_loads_stores.md); a local copy at
   the top (`TFLOAT fMax = s_fMax;`) gives the same code in a loop but not
   across calls in straight-line code.
+- **A method called on the reference an inline operator returns**
+  (`T e = (--it).Value();`) uses the returned pointer as `this`: the
+  object's other fields are then read through the register that holds its
+  address (`lwz r9,0x4(r25)`, where `r25` also held the iterator's address
+  as `End()`'s return slot). Written as two statements (`--it; e =
+  it.Value();`) they are read from the frame (`lwz r9,36(r1)`), and the
+  load is scheduled earlier (TUnk7F08861C `fn_7F0887D8`).

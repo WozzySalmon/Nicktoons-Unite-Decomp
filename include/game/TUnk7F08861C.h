@@ -100,10 +100,10 @@ public:
 #endif
     virtual TINT Unk10(ANTWorldEntity &a_rTarget) = 0;
 
-    // fn_7F0887D8: the per-frame update. It drops the targets that are out
+    // The per-frame update. It drops the targets that are out
     // of range, finds new ones around the owner and gives each a marker
     // object.
-    void Unk7F0887D8() __asm__("fn_7F0887D8");
+    void Unk7F0887D8();
     // fn_7F08875C: fills the stack of markers.
     void Unk7F08875C();
     // fn_7F0890E0: takes a marker from the stack.

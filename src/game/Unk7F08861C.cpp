@@ -83,12 +83,12 @@ void TUnk7F08861C::Unk7F0887D8()
         TUnk7F08861CEntry oEntry = it.Value();
         ANTWorldEntity *pEntity = oEntry.m_pEntity;
         oEntry.m_fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fUnk80;
-        if (!(oEntry.m_fDistance > fRadius) && Unk10(*pEntity) && pEntity->Unk7F084614()) {
-            ++it;
-        } else {
-            TUnk7F0882E4 *pMarker = pEntity->Unk7F08394C(Unk3());
+        if (oEntry.m_fDistance > fRadius || !Unk10(*pEntity) || !oEntry.m_pEntity->Unk7F084614()) {
+            TUnk7F0882E4 *pMarker = oEntry.m_pEntity->Unk7F08394C(Unk3());
             Unk7F089158(pMarker);
             m_oTargets.Erase(it);
+        } else {
+            ++it;
         }
     }
 
@@ -122,8 +122,7 @@ void TUnk7F08861C::Unk7F0887D8()
         oNew.m_fDistance = fDistance;
         if (m_oTargets.Size() == Unk7()) {
             Vector::Iterator itLast = m_oTargets.End();
-            --itLast;
-            TUnk7F08861CEntry oLast = itLast.Value();
+            TUnk7F08861CEntry oLast = (--itLast).Value();
             m_oTargets.PopBack();
             if (!(oLast.m_fDistance >= oNew.m_fDistance)) {
                 m_oTargets.PushBack(oLast);
