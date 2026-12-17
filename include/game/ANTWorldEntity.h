@@ -243,6 +243,12 @@ public:
     const TVector4 &GetTranslation() const TSTRIPPED;
     // The word at 0x24, which the sweep and box tests take as their mask.
     TINT GetUnk24() const TSTRIPPED;
+    // The model at 0x20 and the radius at 0x80. Read through these getters
+    // from a derived class whose ANTWorldEntity part isn't at offset 0, the
+    // base address is shared with the virtual calls' `this` (AMiniFleabot
+    // fn_7F0FB6CC); the members written directly add the full offset.
+    class TUnk7F068444 *GetUnk20() const TSTRIPPED;
+    TFLOAT GetUnk80() const TSTRIPPED;
 
     // The first component of class T (TNULL if none). Inline: the
     // behaviours' slot 12 overrides (AJackFentonBehaviour's fn_7F0FA970)
@@ -326,6 +332,8 @@ public:
 
 inline const TVector4 &ANTWorldEntity::GetTranslation() const { return m_vTranslation; }
 inline TINT ANTWorldEntity::GetUnk24() const { return m_iUnk24; }
+inline TUnk7F068444 *ANTWorldEntity::GetUnk20() const { return m_pUnk20; }
+inline TFLOAT ANTWorldEntity::GetUnk80() const { return m_fUnk80; }
 
 inline T2SList<ANTWorldEntity>::Node *ANTWorldEntity::GetEntityNode() { return this; }
 

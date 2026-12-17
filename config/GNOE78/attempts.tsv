@@ -2723,3 +2723,4 @@ GetCommandLocalisedName__16AInputMapManageriRPCUs	game/AInputMapManager	7F02CE1C
 Unk7F084650__15APropPickupablePviP8TVector4	game/APropPickupable	7F1692E8	claude	2026-12-17	closer	sweep: constant member stores in declaration order (145 -> 144)
 __12AGhostPirate	game/AGhostPirate	7F0DCC5C	claude	2026-12-17	closer	sweep: constant member stores in declaration order (104 -> 102)
 fn_7F00793C	game/AFrontEndMovieState	7F00793C	claude	2026-12-17	closer	sweep: constant member stores in declaration order (218 -> 217)
+Unk7F0FB6CC__12AMiniFleabotf	game/AMiniFleabot	7F0FB6CC	claude	2026-12-17	matched	24 -> 0: the radius (0x80) and model (0x20) read through inline ANTWorldEntity getters GetUnk80()/GetUnk20(): the base conversion this+0x10 is shared with the virtual calls' this (a pChar local gives the shape but other registers)

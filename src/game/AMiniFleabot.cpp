@@ -187,16 +187,16 @@ void AMiniFleabot::Unk7F0FB6CC(TFLOAT a_fDeltaTime)
 
     TVector4 vDirection = vTarget - GetTranslation();
     vDirection.Normalise();
-    TFLOAT fDistance = TVector4::Distance(GetTranslation(), vTarget) + m_fUnk80;
+    TFLOAT fDistance = TVector4::Distance(GetTranslation(), vTarget) + GetUnk80();
     TVector4 vStart = Unk7F0847A8() - Unk7F084050() * 0.3f;
 
     TUnk7F063540Hits oHits;
 
     TUnk7F068444 *pHit1 = TUnk801958E8::GetSingleton()->Unk7F063540(Unk7F0847A8(), vDirection, fDistance, &oHits,
-                                                                   m_pUnk20, TNULL, TNULL, -0x93, 4);
-    fDistance = TVector4::Distance(GetTranslation(), vTarget) + m_fUnk80;
+                                                                   GetUnk20(), TNULL, TNULL, -0x93, 4);
+    fDistance = TVector4::Distance(GetTranslation(), vTarget) + GetUnk80();
     TUnk7F068444 *pHit2 = TUnk801958E8::GetSingleton()->Unk7F063540(vStart, vDirection, fDistance, &oHits,
-                                                                   m_pUnk20, TNULL, TNULL, -0x93, 4);
+                                                                   GetUnk20(), TNULL, TNULL, -0x93, 4);
     if (pHit1 != TNULL || pHit2 != TNULL || !Unk7F1B713C(&vTarget)) {
         Unk7F084810(0x63, -1.0f);
         m_oUnk420.m_iUnk3C = 0;
