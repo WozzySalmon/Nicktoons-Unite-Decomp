@@ -823,6 +823,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`m.GetTranslation() = v`) reads `v` through its address register when
   `&v` is in one; the original's reads relative to `r1` came from
   `m.SetTranslation(v)` (`Unk7F0E4AA8`).
+- **Two calls each given a vector of four values, the next call's `this`
+  load (`lwz r3,off(rThis)`) before some of the vector's stores in the
+  original but after them here:** the original passed temporaries
+  (`p->F(TVector4(0, 0, 0, w)); p->G(TVector4(a, b, a, 1.0f));`). One
+  local filled twice with `Set()` gives the same stores (some through `r1`,
+  some through the vector's address in a saved register) but the load
+  waits for all of them (APropIgnitableBreakable's property reader: 4 ->
+  0).
 - **An inline helper's by-value pointer parameter vs the caller's own
   variable.** When an inline takes a pointer by value and passes it on by
   reference (`AddPropertySpec(set, ordered, TGUIPropertySpec *p)` calling

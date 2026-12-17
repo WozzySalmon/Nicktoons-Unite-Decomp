@@ -114,7 +114,10 @@ public:
     TBOOL IsEmpty() const { return m_pPtr ? m_pPtr->m_oString.Length() == 0 : TTRUE; }
     // OpenBarnyard's. Its test jumps to the empty string, where
     // GetString8's jumps to the pooled one (AParticleScale::Create needs
-    // this one, AParticleAffector::Create GetString8).
+    // this one, AParticleAffector::Create GetString8). Read into a register
+    // for a test (`((const TString8 *)s)->Length() > 0`), jump's first pass
+    // turns its ?: into one branch: `addi rX,rX,4` before the `bne` and the
+    // empty string's address in the fall-through (APropIgnitableBreakable).
     operator const TString8 *() const { return m_pPtr ? &m_pPtr->m_oString : &ms_sEmpty; }
 
     // OpenBarnyard's overload. AHardDeathZone's name comparison assigns a
