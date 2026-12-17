@@ -72,7 +72,7 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     for (TINT i = 0; i < 3; i++) {
         TFLOAT fAngle = s_aAirBlasterSphereAngles[i];
         TVector4 v(0.69f, 0.82f, 1.0f, 0.0f);
-        m_aEffects[i].Unk7F1E8F20(v, 1.0f, fAngle);
+        m_aEffects[i].Unk7F1E8F20(1.0f, fAngle, v);
     }
 }
 

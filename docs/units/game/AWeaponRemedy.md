@@ -40,8 +40,9 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   &colour, TFLOAT spin)`: the float's singleton read is scheduled before the
   vector temporary in both callers (int and float parameters use separate
   register sequences, so only the caller's order shows it). With it
-  APhaseSoldierSummon's constructor verifies. Unk7F1E8F20 keeps (colour, range,
-  spin); nothing shows its order.
+  APhaseSoldierSummon's constructor verifies. Unk7F1E8F20 is `(TFLOAT range,
+  TFLOAT spin, const TVector4 &colour)`: AWeaponAirBlaster's constructor and
+  Unk7F1F8870's `fn_7F1F9978` set the floats before the vector pointer.
 
 <!-- archive: L15375-L15381 -->
 - AWeaponRemedy's constructor: every scalar member is a member initialiser

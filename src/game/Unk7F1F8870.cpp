@@ -314,7 +314,7 @@ void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pNa
             pEffect = &m_aoEffects[0];
             pParticle = pEmitter->Unk7F233D80();
             pEmitter->m_pUnkC->m_iUnk88 = 1;
-            pEffect->Unk7F1E8F20(*a_pColour, 5.0f, 0.0f);
+            pEffect->Unk7F1E8F20(5.0f, 0.0f, *a_pColour);
             if (pParticle)
                 pEffect->Unk7F1E8F50(pParticle);
             m_pParticle = pParticle;
@@ -330,7 +330,7 @@ void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pNa
             pParticle = pEmitter->Unk7F233D80();
             pEmitter->m_pUnkC->m_iUnk88 = 1;
             TVector4 oWhite(1.0f, 1.0f, 1.0f, 0.0f);
-            pEffect->Unk7F1E8F20(oWhite, 5.0f, 0.0f);
+            pEffect->Unk7F1E8F20(5.0f, 0.0f, oWhite);
             if (pParticle)
                 pEffect->Unk7F1E8F50(pParticle);
         }

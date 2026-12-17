@@ -114,7 +114,7 @@ AFleabotBoss::AFleabotBoss()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iUnk424 = oModel->Unk7F05C1C0(TString8("ch_main_locator", TNULL));
     }
-    m_oUnk530.Unk7F1E8F20(TVector4::VEC_ZERO, g_pUnk80195B1C->m_pUnkC->m_fUnk54, 0.0f);
+    m_oUnk530.Unk7F1E8F20(g_pUnk80195B1C->m_pUnkC->m_fUnk54, 0.0f, TVector4::VEC_ZERO);
     m_oUnk530.Unk7F1E9388(1.0f);
     m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
     m_pUnk510 = TNULL;

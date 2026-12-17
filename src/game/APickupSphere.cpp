@@ -51,7 +51,7 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
             m_aUnk180[i]->Unk7F05CD80(1);
         }
     }
-    m_oUnk1A0.Unk7F1E8F20(a_rVector, 1.4f, 0.67f);
+    m_oUnk1A0.Unk7F1E8F20(1.4f, 0.67f, a_rVector);
     m_oUnk1A0.Unk7F1E9388(1.0f);
 }
 

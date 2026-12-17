@@ -114,7 +114,7 @@ void TUnk7F1FE5D0::Unk7F1FE8A4(const TVector4 &a_rPosition, const TPString8 &a_r
             m_oUnk30.Unk7F1E8F50(m_pUnkA4);
         }
     }
-    m_oUnk30.Unk7F1E8F20(a_rColour, 25.0f, 0.0f);
+    m_oUnk30.Unk7F1E8F20(25.0f, 0.0f, a_rColour);
     m_fUnkAC = a_fUnk;
     m_vec00 = a_rPosition;
     m_fUnkA0 = 0.0f;

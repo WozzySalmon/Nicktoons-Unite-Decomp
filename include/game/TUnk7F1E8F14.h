@@ -19,7 +19,7 @@ public:
 
     // Sets the colour, the ray's length and the spin speed (radians per
     // second).
-    void Unk7F1E8F20(const TVector4 &a_rcColour, TFLOAT a_fRange, TFLOAT a_fSpinSpeed);
+    void Unk7F1E8F20(TFLOAT a_fRange, TFLOAT a_fSpinSpeed, const TVector4 &a_rcColour);
     // Takes the particle: it follows m_oMatrix.
     void Unk7F1E8F50(AParticle *a_pParticle);
     // Gives the particle back.

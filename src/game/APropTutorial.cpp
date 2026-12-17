@@ -43,7 +43,7 @@ APropTutorial::APropTutorial()
 
     Unk7F08461C(1);
 
-    m_oUnk180.Unk7F1E8F20(TVector4(0.3137f, 0.53725f, 0.996078f, 0.75f), 1.0f, 0.0f);
+    m_oUnk180.Unk7F1E8F20(1.0f, 0.0f, TVector4(0.3137f, 0.53725f, 0.996078f, 0.75f));
     m_oUnk180.Unk7F1E9388(0.75f);
 }
 

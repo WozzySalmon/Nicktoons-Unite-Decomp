@@ -235,7 +235,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   dependents, so the order before the pass decided, and that is the order
   of the parameters. Integers and floats go to separate registers, so
   moving the alpha parameter after the two floats changes only that order
-  (EndSKU's last 4 differing; the helpers' own code is the same).
+  (EndSKU's last 4 differing; the helpers' own code is the same). When
+  several callers of one unnamed function all show the float setup before
+  a pointer's, declare the floats first: TUnk7F1E8F14::Unk7F1E8F20 as
+  `(range, spin, const TVector4 &colour)` matched AWeaponAirBlaster's
+  constructor and Unk7F1F8870's `fn_7F1F9978` (2 differing each) and kept
+  its five other callers matching.
 - **Strength reduction is a size test too (`-dL` shows it).** `loop.c`
   turns an index product (a "giv" such as `i * 8 + 8`) into its own
   register, increased each pass, only if `lifetime * threshold * (benefit
