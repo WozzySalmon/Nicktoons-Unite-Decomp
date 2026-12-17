@@ -30,7 +30,7 @@ TINT lbl_80195D6C = 0;
 
 // 50 degrees in radians: evaluated by the unit's static initialiser.
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
-static TFLOAT s_fShadowMaxTilt = DegreesToRadians(50.0f);
+static const TFLOAT s_fShadowMaxTilt = DegreesToRadians(50.0f);
 
 TUnk7F1E16F0::TUnk7F1E16F0(AProjectile *a_pOwner, TUINT32 a_uiColour, TFLOAT a_fScale)
 {
@@ -120,25 +120,10 @@ void TUnk7F1E16F0::Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance)
                 TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                 TVector4 vNormal = Unk7F067D3C(pHitData);
                 TFLOAT fAngleX = Unk7F311380(-vNormal.z);
-                TFLOAT fMaxTilt = s_fShadowMaxTilt;
-                TFLOAT fNegTilt = -fMaxTilt;
-                TMath::Clip(fAngleX, fNegTilt, fMaxTilt);
+                TMath::Clip(fAngleX, -s_fShadowMaxTilt, s_fShadowMaxTilt);
                 TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
-                TMath::Clip(fAngleZ, fNegTilt, fMaxTilt);
-                // fY as a local loads the 0.0f before the flag test (a literal
-                // in the else arm loads it there), and one particle pointer
-                // serves the test and every store.
-                TFLOAT fX = -fAngleX - lbl_801984CC;
-                TFLOAT fY = 0.0f;
-                TFLOAT fZ = -fAngleZ - lbl_801984C8;
-                AParticle *pShadow = m_pUnk8;
-                if (pShadow->m_uiUnk68 & 1) {
-                    pShadow->m_vUnk40.z = fZ;
-                } else if (!(pShadow->m_uiUnk68 & 4)) {
-                    pShadow->m_vUnk40.x = fX;
-                    pShadow->m_vUnk40.y = fY;
-                    pShadow->m_vUnk40.z = fZ;
-                }
+                TMath::Clip(fAngleZ, -s_fShadowMaxTilt, s_fShadowMaxTilt);
+                m_pUnk8->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
                 m_pUnk8->m_fUnk5C = fHeight;
                 fAlpha = 1.0f - fDistance / a_fDistance;
             }

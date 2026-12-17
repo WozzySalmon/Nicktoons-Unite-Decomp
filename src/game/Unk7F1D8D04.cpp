@@ -82,15 +82,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                         TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                         vGround.y += -0.02f;
                         m_pParticle->SetUnk10(vGround);
-                        TFLOAT fX = -lbl_801984CC;
-                        AParticle *pParticle = m_pParticle;
-                        if (pParticle->m_uiUnk68 & 1) {
-                            pParticle->m_vUnk40.z = 0.0f;
-                        } else if (!(pParticle->m_uiUnk68 & 4)) {
-                            pParticle->m_vUnk40.x = fX;
-                            pParticle->m_vUnk40.y = 0.0f;
-                            pParticle->m_vUnk40.z = 0.0f;
-                        }
+                        m_pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
                         m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)((1.0f - fDistance * 0.33333334f) * 255.0f));
                         bPlaced = TTRUE;
                     }
@@ -127,17 +119,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                             TMath::Clip(fAngleX, -s_fMaxTilt, s_fMaxTilt);
                             TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
                             TMath::Clip(fAngleZ, -s_fMaxTilt, s_fMaxTilt);
-                            TFLOAT fX = -fAngleX - lbl_801984CC;
-                            TFLOAT fY = 0.0f;
-                            TFLOAT fZ = -fAngleZ - lbl_801984C8;
-                            AParticle *pParticle = m_pParticle;
-                            if (pParticle->m_uiUnk68 & 1) {
-                                pParticle->m_vUnk40.z = fZ;
-                            } else if (!(pParticle->m_uiUnk68 & 4)) {
-                                pParticle->m_vUnk40.x = fX;
-                                pParticle->m_vUnk40.y = fY;
-                                pParticle->m_vUnk40.z = fZ;
-                            }
+                            m_pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
                             m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)((1.0f - fDistance2 * 0.33333334f) * 255.0f));
                         }
                     }

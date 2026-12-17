@@ -926,14 +926,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (p) p->x = y; } if (p) { ... }` gives: CSE follows the jumps, so the path
   where `p` was already set skips the second test and a null result jumps
   straight past the block (the reread after `p->x = y` stays).
-- **Values loaded before a flag test and stored in its arms are locals set
-  before it.** `if (f & 1) v.z = fZ; else if (!(f & 4)) { v.x = fX; v.y =
-  0.0f; v.z = fZ; }` loads the `0.0f` inside the second arm; the original's
-  load before the test (and `-k` negated before it) comes from `TFLOAT fY =
-  0.0f;` (and `TFLOAT fX = -k;`) declared first. One `AParticle *p = m_p;`
-  for the test and the stores keeps the pointer in one register; through
-  the member it is reloaded after each float store. Written `x, y, z`, the
-  stores come out `z, x, y`, as in the original.
+- **Values loaded before a flag test and stored in its arms are an inline
+  setter's arguments.** `if (f & 1) v.z = fZ; else if (!(f & 4)) { v.x = fX;
+  v.y = 0.0f; v.z = fZ; }` written out loads the `0.0f` inside the second
+  arm and rereads the object pointer after each float store. The original's
+  load before the test (and `-k` negated before it, one pointer register for
+  the test and the stores) comes from an inline member taking the values as
+  parameters, `p->SetAngles(fX, 0.0f, fZ)`: integration copies each argument
+  into a register before the body. A local holding only the constant gives
+  the same code but is a dummy local. Written `x, y, z`, the stores come out
+  `z, x, y`, as in the original (AParticle::SetAngles).
 - **A copy of a global that is reused across calls in the original may
   have been a `const` global** (see regs_loads_stores.md); a local copy at
   the top (`TFLOAT fMax = s_fMax;`) gives the same code in a loop but not

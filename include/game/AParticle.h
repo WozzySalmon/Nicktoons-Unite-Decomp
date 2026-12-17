@@ -40,6 +40,12 @@ public:
     // copies its random vectors through them (the source read from the frame).
     void SetUnk30(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk40(const TVector4 &a_rVec) TSTRIPPED;
+    // Sets the rotation angles: only z when flag 1 is set, none when flag 4
+    // is. The arguments are copied before the flag test, so a constant one
+    // (0.0f) is loaded there and the particle pointer is read once (the
+    // shot markers in Unk7F1D8D04, Unk7F1DF694, Unk7F1DFF10 and the shadow
+    // in Unk7F1E16F0). Stripped and defined after the class, like SetPosition.
+    void SetAngles(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) TSTRIPPED;
     // Copies the four floats at 0x6C out through TVector4's out-of-line copy
     // (fn_7F298D20). An inline: the sprite emitter's Unk10 forms the local's
     // address again at each later call, which a direct call doesn't give.
@@ -85,6 +91,16 @@ inline void AParticle::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }
 inline void AParticle::SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
 inline void AParticle::SetUnk30(const TVector4 &a_rVec) { m_vUnk30 = a_rVec; }
 inline void AParticle::SetUnk40(const TVector4 &a_rVec) { m_vUnk40 = a_rVec; }
+inline void AParticle::SetAngles(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    if (m_uiUnk68 & 1) {
+        m_vUnk40.z = a_fZ;
+    } else if (!(m_uiUnk68 & 4)) {
+        m_vUnk40.x = a_fX;
+        m_vUnk40.y = a_fY;
+        m_vUnk40.z = a_fZ;
+    }
+}
 inline void AParticle::SetMatrix(TMatrix44 &a_rMatrix) { m_pUnk6C = &a_rMatrix; }
 inline const TVector4 &AParticle::GetUnk40() const { return m_vUnk40; }
 inline void AParticle::GetUnk6C(TVector4 &a_rOut) const { a_rOut.Unk7F298D20(*(const TVector4 *)&m_fUnk6C); }

@@ -83,17 +83,7 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
             TMath::Clip(fAngleX, -s_fShotMaxTilt, s_fShotMaxTilt);
             TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
             TMath::Clip(fAngleZ, -s_fShotMaxTilt, s_fShotMaxTilt);
-            TFLOAT fX = -fAngleX - lbl_801984CC;
-            TFLOAT fY = 0.0f;
-            TFLOAT fZ = -fAngleZ - lbl_801984C8;
-            AParticle *pParticle = m_pParticle;
-            if (pParticle->m_uiUnk68 & 1) {
-                pParticle->m_vUnk40.z = fZ;
-            } else if (!(pParticle->m_uiUnk68 & 4)) {
-                pParticle->m_vUnk40.x = fX;
-                pParticle->m_vUnk40.y = fY;
-                pParticle->m_vUnk40.z = fZ;
-            }
+            m_pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
         }
     }
     m_pParticle->m_fUnk5C = m_fUnk84 * m_fUnk10;

@@ -131,14 +131,7 @@ void TUnk7F1DF694::Unk7F1DF8B0()
                 TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                 vGround.y += -0.02f;
                 pParticle->SetUnk10(vGround);
-                TFLOAT fX = -lbl_801984CC;
-                if (pParticle->m_uiUnk68 & 1) {
-                    pParticle->m_vUnk40.z = 0.0f;
-                } else if (!(pParticle->m_uiUnk68 & 4)) {
-                    pParticle->m_vUnk40.x = fX;
-                    pParticle->m_vUnk40.y = 0.0f;
-                    pParticle->m_vUnk40.z = 0.0f;
-                }
+                pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
                 bPlaced = TTRUE;
             }
         }
@@ -170,16 +163,7 @@ void TUnk7F1DF694::Unk7F1DF8B0()
                     TMath::Clip(fAngleX, -s_fMaxTilt7F1D9410, s_fMaxTilt7F1D9410);
                     TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
                     TMath::Clip(fAngleZ, -s_fMaxTilt7F1D9410, s_fMaxTilt7F1D9410);
-                    TFLOAT fX = -fAngleX - lbl_801984CC;
-                    TFLOAT fY = 0.0f;
-                    TFLOAT fZ = -fAngleZ - lbl_801984C8;
-                    if (pParticle->m_uiUnk68 & 1) {
-                        pParticle->m_vUnk40.z = fZ;
-                    } else if (!(pParticle->m_uiUnk68 & 4)) {
-                        pParticle->m_vUnk40.x = fX;
-                        pParticle->m_vUnk40.y = fY;
-                        pParticle->m_vUnk40.z = fZ;
-                    }
+                    pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
                     bPlaced = TTRUE;
                 }
             }
