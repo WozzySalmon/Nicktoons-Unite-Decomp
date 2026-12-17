@@ -83,6 +83,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   registers and each channel is read with `lbz 3(addr)` (big-endian low byte).
   `TMath::Min(const T &, const T &)` on two such ints returns a pointer
   (`cmpw; ble; mr rA, rB`), read with `lbz 3(rA)` for the `(TUINT8)` use.
+  When the `lbz` loads come *before* a `Min` branch that is another
+  argument of the same call, and one of them is copied (`lbz r9, 3(rX);
+  mr r10, r9`), the helper takes `TUINT8` by value: each argument's byte is
+  read when the arguments are evaluated, and integration copies one into
+  its parameter. With `const TINT &` the loads come after the branch
+  (Unk7F1D08E0 `Render`, two helpers in one function: the children loop
+  needs the reference form, the segment loop the byte form).
 
 <!-- archive: L618-L621 -->
 - **Same `__asm__` label, two prototypes:** declaring two overloads of one
