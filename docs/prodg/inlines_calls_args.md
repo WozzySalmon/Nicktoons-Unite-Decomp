@@ -872,3 +872,20 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **`v.Multiply(a, s)` vs `v = a * s`:** the inline `operator*` returns
   through a temporary that is then copied (four `lwz`/`stw` pairs); the
   original calling `Multiply` straight into the local has no copy.
+
+## `const` parameters passed on the stack
+
+- **Loads of stack-passed parameters scheduled late (after stores they
+  cannot alias): declare the parameters `const`.** With more than eight
+  float (or int) parameters, the rest arrive in the caller's frame
+  (`lfs f0,0xc8(r1)`). Reload loads them right before each use, after
+  register allocation, when the second scheduling pass sees `r1 + n` and
+  the stores' address register (`stfs -0x8000(r9)` to the GX FIFO) as
+  "may alias", so each load waits for every earlier store. A top-level
+  `const` on the parameter makes its stack slot read-only memory
+  (`RTX_UNCHANGING_P`), and GCC 2.95's `true_dependence` lets such a read
+  pass any ordinary store, so the scheduler loads it early (the original
+  loads the first one before the first FIFO store). Top-level `const`
+  doesn't change the mangled name, so the header may keep plain `TFLOAT`
+  (ASpriteShader `Unk7F04AAFC`, 14 differing to 0; the SDK's GX helpers
+  take `const f32` the same way).

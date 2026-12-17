@@ -104,9 +104,9 @@ void ASpriteShader::Unk7F04AA80(const TVector2 &a_rPos1, const TVector2 &a_rUV1,
                 a_rUV2.y, a_rUV3.x, a_rUV3.y);
 }
 
-void ASpriteShader::Unk7F04AAFC(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fX3, TFLOAT a_fY3,
-                                 TFLOAT a_fZ, TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2, TFLOAT a_fU3,
-                                 TFLOAT a_fV3)
+void ASpriteShader::Unk7F04AAFC(const TFLOAT a_fX1, const TFLOAT a_fY1, const TFLOAT a_fX2, const TFLOAT a_fY2, const TFLOAT a_fX3, const TFLOAT a_fY3,
+                                 const TFLOAT a_fZ, const TFLOAT a_fU1, const TFLOAT a_fV1, const TFLOAT a_fU2, const TFLOAT a_fV2, const TFLOAT a_fU3,
+                                 const TFLOAT a_fV3)
 {
     TUnk30 oModelView;
     TMatrix44 oTransform;

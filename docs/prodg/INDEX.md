@@ -578,6 +578,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:776` — `obj.F()` on a global loads `&obj` at its use; a block-scoped `pObj` per statement loads it first
 - `inlines_calls_args.md:787` — Under `-frepo` a template member defined out of the class with `inline` is never inlined (always a `bl` to the instance)
 - `inlines_calls_args.md:799` — `mr r3` scheduled after the `li` arguments: the callee is declared non-void but is `void`
+- `inlines_calls_args.md:878` — Stack-passed parameters loaded late (after FIFO/other stores): declare them `const` (read-only stack slots may be loaded before any store)
 - `inlines_calls_args.md:807` — a float conversion inside an inline with a float parameter is scheduled after the other arguments (SetFadeAlpha, TRenderPacket setters)
 - `inlines_calls_args.md:817` — `add rD,rIndex,rBase` for an element address: pass the element by reference to an inline (Compare(*(p+i), v))
 - `inlines_calls_args.md:826` — `mr r4` before `mr r3` ahead of a call whose result is unused: the callee returns a class by value, not through a returned reference out-parameter (APlayerInputComponent)
