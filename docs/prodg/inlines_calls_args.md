@@ -199,7 +199,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L931-L932 -->
 - **`subfic r0,rX,0 ; adde rY,r0,rX`** is `rX == 0` (m2c prints it as
-  `(0 - x) + x + carry`); `xori r3,r3,1` after a call is `== 0` of a 0/1 value.
+  `(0 - x) + x + carry`); `xori r3,r3,1` after a call is `!f()` where `f`
+  returns C++ `bool` (declare the virtual `bool`; `f() == 0` on the same
+  `bool` still gives `subfic/adde`, APlayerEntity fn_7F0A7CCC).
 - **`|` of two C++ `bool` comparisons gives a mixed pair:** the first
   operand as `xor/subfic/adde`, the second as `li rB,1 ; cmpw ; beq L ;
   li rB,0 ; L:`, then `or.` and a branch. `||` gives plain branches, and
