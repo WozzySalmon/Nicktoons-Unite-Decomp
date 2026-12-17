@@ -310,6 +310,15 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   most of them likely dead locals in the original source, so the gaps may
   come back later as an owner-approved exception with their own tag; until
   then they stay parked.
+  One real source that leaves such a slot (tested, ProDG 3.7): a local of
+  an inline function in a branch that a constant argument makes dead.
+  `inline const V *Get(int a) { if (a) { V v; v = g; use(&v); } return &g; }`
+  called as `use(s->Get(0))` gives a 24-byte frame with 16 bytes nobody
+  touches, the same as an unused `V v;` in the caller. Integration copies
+  the whole body, so the local gets its slot before jump optimisation
+  removes the dead branch. A local written but never read is not this:
+  its stores stay. So a gap can mean the original called an inline helper
+  with a constant flag; finding that helper is the way to un-park it.
 
 <!-- archive: L2203-L2207 -->
 - **Locals in `{ }` blocks share stack slots; locals declared one after
