@@ -60,3 +60,14 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   The two strings are locals (`szArrow`, `szBar`): the original computes
   each address once in r30 before the `new`.
 
+
+## Still differing
+
+- `fn_7F20CD9C` (the constructor), 23 instructions, all register numbers
+  or store order: the owner argument and the first texture section are in
+  `r29` in the original and `pBlock` in `r28`; here the two are swapped,
+  and the owner's store comes after the black colour's instead of right
+  after the vtable store. The black `0xFF` must be the float colour and
+  come before `m_pUnkBC = a_pOwner;` (later, the frame grows by 8 bytes
+  and a saved register is lost). Every order of the eight setup
+  statements was tried (best 23), as were initialiser-list forms (worse).

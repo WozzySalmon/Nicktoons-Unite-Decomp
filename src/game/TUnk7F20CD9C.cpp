@@ -72,24 +72,23 @@ void Unk7F2AF2A4(void *a_pUnk, TFLOAT a_fUnk) __asm__("Rotate__14T2GUITransformf
 
 TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
 {
-    TFLOAT fScale = 255.0f;
     m_fUnkC4 = 0.0f;
     m_iUnkC0 = -1;
-    m_iUnkCC = 0;
     m_pUnkB4 = TNULL;
     m_pUnkB8 = TNULL;
     m_iUnkC8 = 0;
+    m_iUnkCC = 0;
+    m_uiUnkD0 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     m_pUnkBC = a_pOwner;
-    m_uiUnkD0 = 0xFF;
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
 
     m_pUnkB4 = new TUnk7F20E260();
     TUnk7F2AECAC *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
     m_pUnkB4->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkB4->m_iUnk30 = m_pUnkB4->m_iUnk2C = 4;
+    m_pUnkB4->SetAttachment(4, 4);
     m_pUnkB4->Unk7F20E35C(pEntry);
-    m_pUnkB4->m_uiFlags |= 1;
-    TUINT32 uiColour = (TINT)(pBlock->m_fUnk1C4 * fScale) << 24 | (TINT)(pBlock->m_fUnk1C8 * fScale) << 16 | (TINT)(pBlock->m_fUnk1CC * fScale) << 8 | 0xFF;
+    m_pUnkB4->Show();
+    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk1C4, pBlock->m_fUnk1C8, pBlock->m_fUnk1CC, 1.0f);
     m_uiUnkD0 = uiColour;
     m_pUnkB4->m_uiUnk5C = uiColour;
     m_pUnkB4->m_uiUnk58 = m_uiUnkD0;
@@ -102,7 +101,7 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
     TINT iKey = TUnk80195C40::ms_pSingleton->Unk7F196324(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174);
     pEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(iKey);
     m_pUnkB8->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 4;
+    m_pUnkB8->SetAttachment(4, 4);
     m_pUnkB8->Unk7F20E35C(pEntry);
     m_pUnkB8->m_uiFlags &= ~1;
     m_pUnkB8->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD8;
@@ -203,7 +202,7 @@ void TUnk7F20CD9C::Unk7F20D4DC(TINT a_iShown)
 {
     TUnk7F20E260 *pPicture = m_pUnkB4;
     if (a_iShown == 1) {
-        pPicture->m_uiFlags |= 1;
+        pPicture->Show();
         return;
     }
     pPicture->m_uiFlags &= ~1;
@@ -213,7 +212,7 @@ void TUnk7F20CD9C::Unk7F20D508(TINT a_iShown)
 {
     TUnk7F20E260 *pPicture = m_pUnkB8;
     if (a_iShown == 1) {
-        pPicture->m_uiFlags |= 1;
+        pPicture->Show();
         return;
     }
     pPicture->m_uiFlags &= ~1;
