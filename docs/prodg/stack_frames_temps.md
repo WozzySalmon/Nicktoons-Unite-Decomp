@@ -22,6 +22,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L1094-L1094 -->
 - Two floats copied from one object to another are `dst->Set(src->x, src->y)`; a plain struct copy of an 8-byte class becomes two `lwz`/`stw`.
+- **Floats copied into a local one load and one store at a time** (`lfs f0,0x1c(r30)`; `stfs f0,8(r1)`; `lfs f13,0x20(r30)`; `stfs f13,0xc(r1)` ..., where this build loads each pair first) come from `TVector2`'s array constructor, `TVector2 v0(&pSection->m_fUnk1C)` (OpenJPOG's `TVector2(const TFLOAT[2])`): the stores go through the inline's `this` and the loads through its pointer parameter, so each load waits for the previous store. In TUnk7F1CE810 `fn_7F1CE928` (15 to 0) the material was also read into a local before the four pairs. The same rewrite made ASSeqState and Unk7F21A4EC worse, so check the order first.
 
 ## Findings from AGhost
 
