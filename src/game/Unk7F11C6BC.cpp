@@ -265,7 +265,9 @@ void AAbilityPod::Unk7F11FD24(TINT a_iState)
             m_pPlayer194->m_oComponents.m_pMotor->Unk41(true);
             {
                 TMatrix44 oMatrix = Unk7F083F24();
-                TVector4 v(0.0f, -2.0f, 0.0f, 1.0f);
+                TVector4 v;
+                v.AsVector3().Set(0.0f, -2.0f, 0.0f);
+                v.w = 1.0f;
                 TMatrix44::TransformVector(oMatrix.GetTranslation(), oMatrix, v);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(

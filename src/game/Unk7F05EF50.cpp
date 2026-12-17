@@ -175,15 +175,11 @@ void TUnk7F05EF50::Unk7F05F45C()
 {
     while (m_oActive.Begin() != m_oActive.End()) {
         JobNode *pNode = static_cast<JobNode *>(m_oActive.PopBack());
-        AModelLoaderJob *pJob = &pNode->m_oJob;
-        while (!pJob->IsFinished())
+        while (!pNode->m_oJob.IsFinished())
             ;
         delete pNode;
     }
-    while (m_oFree.Begin() != m_oFree.End()) {
-        JobNode *pNode = static_cast<JobNode *>(m_oFree.PopFront());
-        delete pNode;
-    }
+    m_oFree.DeleteAll();
     ModelMap::Iterator it = m_oModels.Begin();
     ModelMap::Iterator oCurrent;
     while (it != m_oModels.End()) {
