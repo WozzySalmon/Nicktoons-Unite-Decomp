@@ -28,7 +28,7 @@ public:
     virtual ~AModelInstance();
 
     // What TRef<AModelInstance> calls when the count reaches 0.
-    void Delete() { delete this; }
+    void Delete() TSTRIPPED;
 
     TUnk7F2A7624 *m_pUnk04; // 0x4: the transform object a bone matrix is read from
     TGenericEmitter m_oEmitter8; // 0x8..0x13: AActor listens to this
@@ -100,8 +100,8 @@ public:
     void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
     // Sets the vector at 0x20 (TUnk7F1D9EBC's glow scale goes through an
     // inline like this: the copy reads the source from the frame).
-    void SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
-    void SetUnk50(const TVector4 &a_rVec) { m_vUnk50 = a_rVec; }
+    void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
+    void SetUnk50(const TVector4 &a_rVec) TSTRIPPED;
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     // Applies a vector to the model's FX state (AProjectileDebris).
     void Unk7F05BF78(const TVector4 &a_rVec);
@@ -152,6 +152,24 @@ public:
     // Scales the model's size (called by the two pickup helpers).
     void Unk7F05D520(TFLOAT a_fUnk) __asm__("fn_7F05D520");
 };
+
+// Defined after the class: in-class definitions are also emitted out of
+// line in AModelInstance.cpp (it has the vtable; -fno-weak), which the
+// original doesn't have.
+inline void AModelInstance::Delete()
+{
+    delete this;
+}
+
+inline void AModelInstance::SetUnk20(const TVector4 &a_rVec)
+{
+    m_vUnk20 = a_rVec;
+}
+
+inline void AModelInstance::SetUnk50(const TVector4 &a_rVec)
+{
+    m_vUnk50 = a_rVec;
+}
 
 // The same value in x, y and z of the vector at 0x20 and 1 in w (the glow
 // scale of APropShieldGenerator and APropPortal). A free inline function,

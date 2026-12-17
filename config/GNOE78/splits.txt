@@ -834,6 +834,7 @@ game/AModelInstance.cpp:
 	.vmtext     start:0x7F05B9F8 end:0x7F05DBBC
 	.ctors      start:0x7F314A34 end:0x7F314A38
 	.rodata     start:0x8004F3A0 end:0x8004F478
+	.bss        start:0x8010DA80 end:0x8010DB70
 
 game/AModelLoader.cpp:
 	.vmtext     start:0x7F05DBBC end:0x7F05EF50

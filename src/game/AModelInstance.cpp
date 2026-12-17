@@ -282,16 +282,21 @@ void AModelInstance::Unk7F05C0D0(TINT a_iUnk)
     if (a_iUnk == 1 && ((m_uiUnk14 >> 1) & 1) == 0) {
         TINT iEvent = 0;
         m_oEmitter8.Throw(&iEvent);
-    } else if (a_iUnk == 0 && ((m_uiUnk14 >> 1) & 1)) {
-        TINT iEvent = 1;
-        m_oEmitter8.Throw(&iEvent);
+    } else if (a_iUnk == 0) {
+        // The bit is kept and compared with 1: the original stores the
+        // extracted bit as the event (`extrwi.`, then `stw` of it).
+        TBOOL bVisible = (m_uiUnk14 >> 1) & 1;
+        if (bVisible == TTRUE) {
+            TINT iEvent = 1;
+            m_oEmitter8.Throw(&iEvent);
+        }
     }
-    TUINT8 ucFlags = m_uiUnk14;
+    // Each arm reads and writes the byte itself (the original reloads it
+    // in both; only the store is shared).
     if (a_iUnk == 1)
-        ucFlags |= 2;
+        m_uiUnk14 |= 2;
     else
-        ucFlags &= 0xFD;
-    m_uiUnk14 = ucFlags;
+        m_uiUnk14 = (TUINT8)m_uiUnk14 & 0xFD;
 }
 
 // Looks a bone up by name in the skeleton.
