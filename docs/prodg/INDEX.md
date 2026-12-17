@@ -419,49 +419,50 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `floats_math.md:42` (L644-L646) — A float or `TBOOL` result with a constant in a `||` chain
 - `floats_math.md:47` (L647-L650) — Parameter order with floats
 - `floats_math.md:52` (L666-L670) — Clearing a bit in a byte (`lbz; rlwinm rD,rS,0,29,27; stb`)
-- `floats_math.md:59` (L695-L703) — Int-to-float conversions through a getter
-- `floats_math.md:69` (L810-L816) — A compare whose result nothing reads (`fcmpu cr0,f1,f0` then `b`)
-- `floats_math.md:80` (L944-L946) — Float `> 0` with the zero case out of line
-- `floats_math.md:84` (L998-L998) — `!(x > 0.0f)` is the skip form that compiles to a lone `bgt`
-- `floats_math.md:87` (L1001-L1001) — `(n - 1) * 2` inside a larger expression is folded
-- `floats_math.md:90` (L1014-L1014) — A negated vector with `w` copied through
-- `floats_math.md:93` (L1015-L1015) — Float static initialisers that must stay run-time
-- `floats_math.md:98` (L1019-L1021) — A float constant used several times in a constructor
-- `floats_math.md:101` (L1036-L1036) — `v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`)
-- `floats_math.md:104` (L1040-L1040) — Two consecutive stores of one kind come out in reverse source order
-- `floats_math.md:107` (L1044-L1044) — `!(a < b)` in an early return gives the `blt`-to-the-next-test form
-- `floats_math.md:112` (L1092-L1092) — `if (!(a <= b))` is what gives `fcmpu; cror un,eq,lt; bso` (skip when the compare is not strictly gr
-- `floats_math.md:117` (L1145-L1145) — `!(a >= b) ? a : b` in a `TFLOAT` local
-- `floats_math.md:122` (L1200-L1202) — Two `TBitField::Set(n, TFALSE)` calls in a row compile to one
-- `floats_math.md:127` (L1214-L1217) — A comparison result used by a later call (`Start(i, fSide >= 0.0f)`)
-- `floats_math.md:135` (L1285-L1287) — `TBitField::IsSet(n)` with a constant bit
-- `floats_math.md:140` (L1325-L1328) — `if (!(f >= c))`
-- `floats_math.md:148` (L1387-L1388) — `memset` declared `extern "C" void *memset(void *, int, unsigned, ...)`
-- `floats_math.md:154` (L1435-L1436) — `!(x <= K)`
-- `floats_math.md:158` (L1437-L1437) — `x *= 2.0f`
-- `floats_math.md:161` (L1476-L1479) — Unused float constants between two functions' pools
-- `floats_math.md:168` (L1604-L1609) — Lerps with constant ends were written so `(b - a)` folds.
-- `floats_math.md:176` (L1618-L1626) — Function-local statics with a non-constant initialiser
-- `floats_math.md:189` (L1669-L1670) — `v.Set(-v.x, -v.y, -v.z, v.w)`
-- `floats_math.md:193` (L1681-L1686) — A stripped function's float constant can sit before the vtable.
-- `floats_math.md:202` (L1779-L1780) — **A float constant one bit above the expected value (0x3F23D70B, not
-- `floats_math.md:206` (L1781-L1784) — A `TBOOL` set to `TFALSE` and then, under `if (call())`, to a float
-- `floats_math.md:214` (L1793-L1796) — **A constant read through a named array (`extern const TFLOAT lbl[]`,
-- `floats_math.md:220` (L1845-L1845) — A vector built from another's x, y and z then negated
-- `floats_math.md:223` (L1857-L1857) — Int and float parameter order
-- `floats_math.md:226` (L1858-L1858) — A float `while` loop whose first test is the exact reverse of its last
-- `floats_math.md:231` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
-- `floats_math.md:237` (L2111-L2114) — A float wrap loop that stores once
-- `floats_math.md:245` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
-- `floats_math.md:253` (L2213-L2220) — A value picked in an if/else and passed on once
-- `floats_math.md:264` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
-- `floats_math.md:274` (L2258-L2263) — Written without that earlier use, the load sits right before its first
-- `floats_math.md:280` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
-- `floats_math.md:296` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
-- `floats_math.md:306` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
-- `floats_math.md:315` (L2560-L2563) — A float constant one unit off in the last place
-- `floats_math.md:323` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
-- `floats_math.md:335` — guarded static float with run-time int conversion: initialised from a non-const int local
+- `floats_math.md:59` — a tested bit stored as a constant (`extrwi.; beq; stw r0`): keep the bit in a local and compare it `== TTRUE` (CSE stores the register)
+- `floats_math.md:69` (L695-L703) — Int-to-float conversions through a getter
+- `floats_math.md:79` (L810-L816) — A compare whose result nothing reads (`fcmpu cr0,f1,f0` then `b`)
+- `floats_math.md:90` (L944-L946) — Float `> 0` with the zero case out of line
+- `floats_math.md:94` (L998-L998) — `!(x > 0.0f)` is the skip form that compiles to a lone `bgt`
+- `floats_math.md:97` (L1001-L1001) — `(n - 1) * 2` inside a larger expression is folded
+- `floats_math.md:100` (L1014-L1014) — A negated vector with `w` copied through
+- `floats_math.md:103` (L1015-L1015) — Float static initialisers that must stay run-time
+- `floats_math.md:108` (L1019-L1021) — A float constant used several times in a constructor
+- `floats_math.md:111` (L1036-L1036) — `v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`)
+- `floats_math.md:114` (L1040-L1040) — Two consecutive stores of one kind come out in reverse source order
+- `floats_math.md:117` (L1044-L1044) — `!(a < b)` in an early return gives the `blt`-to-the-next-test form
+- `floats_math.md:122` (L1092-L1092) — `if (!(a <= b))` is what gives `fcmpu; cror un,eq,lt; bso` (skip when the compare is not strictly gr
+- `floats_math.md:127` (L1145-L1145) — `!(a >= b) ? a : b` in a `TFLOAT` local
+- `floats_math.md:132` (L1200-L1202) — Two `TBitField::Set(n, TFALSE)` calls in a row compile to one
+- `floats_math.md:137` (L1214-L1217) — A comparison result used by a later call (`Start(i, fSide >= 0.0f)`)
+- `floats_math.md:145` (L1285-L1287) — `TBitField::IsSet(n)` with a constant bit
+- `floats_math.md:150` (L1325-L1328) — `if (!(f >= c))`
+- `floats_math.md:158` (L1387-L1388) — `memset` declared `extern "C" void *memset(void *, int, unsigned, ...)`
+- `floats_math.md:164` (L1435-L1436) — `!(x <= K)`
+- `floats_math.md:168` (L1437-L1437) — `x *= 2.0f`
+- `floats_math.md:171` (L1476-L1479) — Unused float constants between two functions' pools
+- `floats_math.md:178` (L1604-L1609) — Lerps with constant ends were written so `(b - a)` folds.
+- `floats_math.md:186` (L1618-L1626) — Function-local statics with a non-constant initialiser
+- `floats_math.md:199` (L1669-L1670) — `v.Set(-v.x, -v.y, -v.z, v.w)`
+- `floats_math.md:203` (L1681-L1686) — A stripped function's float constant can sit before the vtable.
+- `floats_math.md:212` (L1779-L1780) — **A float constant one bit above the expected value (0x3F23D70B, not
+- `floats_math.md:216` (L1781-L1784) — A `TBOOL` set to `TFALSE` and then, under `if (call())`, to a float
+- `floats_math.md:224` (L1793-L1796) — **A constant read through a named array (`extern const TFLOAT lbl[]`,
+- `floats_math.md:230` (L1845-L1845) — A vector built from another's x, y and z then negated
+- `floats_math.md:233` (L1857-L1857) — Int and float parameter order
+- `floats_math.md:236` (L1858-L1858) — A float `while` loop whose first test is the exact reverse of its last
+- `floats_math.md:241` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
+- `floats_math.md:247` (L2111-L2114) — A float wrap loop that stores once
+- `floats_math.md:255` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
+- `floats_math.md:263` (L2213-L2220) — A value picked in an if/else and passed on once
+- `floats_math.md:274` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
+- `floats_math.md:284` (L2258-L2263) — Written without that earlier use, the load sits right before its first
+- `floats_math.md:290` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
+- `floats_math.md:306` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
+- `floats_math.md:316` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
+- `floats_math.md:325` (L2560-L2563) — A float constant one unit off in the last place
+- `floats_math.md:333` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
+- `floats_math.md:345` — guarded static float with run-time int conversion: initialised from a non-const int local
 
 ### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
 

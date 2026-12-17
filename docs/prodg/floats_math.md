@@ -53,7 +53,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   on a `signed char` member keeps the 32-bit mask (`rlwinm`); on an
   `unsigned char` GCC narrows it to `andi. 0xF7`. Setting (`ori`) and testing
   (`andi.`, `clrlwi`) are the same for both. `AModelInstance::m_uiUnk14` and
-  `ANTWorldEntity::m_ucUnkB8` are `TINT8` for this.
+  `ANTWorldEntity::m_ucUnkB8` are `TINT8` for this. To get `andi. 0xFD` on
+  such a member, write `m = (TUINT8)m & 0xFD`.
+
+- **A tested bit that is then stored as a constant (`extrwi. r0,...;
+  beq; stw r0`):** the source keeps the bit in a local and compares it
+  with 1 (`TBOOL b = (x >> 1) & 1; if (b == TTRUE) { TINT iEvent = 1;
+  ... }`). On the taken path CSE knows the register equals 1 and stores it
+  instead of loading 1; `if ((x >> 1) & 1)` or `== 1` written inline fold
+  to `andi. rT,r0,2` and a `li r0,1` (AModelInstance `fn_7F05C0D0`). The
+  `== 0` mirror (`extrwi; cmpwi 0; bne; stw r0`) comes from a plain
+  `((x >> 1) & 1) == 0`.
 
 <!-- archive: L695-L703 -->
 - **Int-to-float conversions through a getter:** when only an int-to-float
