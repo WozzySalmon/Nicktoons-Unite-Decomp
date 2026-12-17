@@ -54,18 +54,18 @@ void AModelLoader::Unk7F06095C(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
         ASkinMesh *pMesh = pShader->CreateMesh(0);
         static_cast<ASkinMeshHAL *>(pMesh)->Unk7F04A264(reinterpret_cast<TUnk7F049C5CTex *>(pData));
         TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
-        // No material of that name: make one with the default texture. The
-        // stage and count are locals set before the test: with constants in
-        // the block, the loop pass also moves the format string's address
-        // out of the loop, which the original doesn't.
-        TINT iStage = 0;
-        TINT iNumTextures = 1;
+        // LOOPSIZE: the original's loop is one RTL insn bigger when the loop
+        // pass runs (72 insns in pass 2, here 71), so it leaves the format
+        // string's lis in the loop. TINT iStage = 0; TINT iNumTextures = 1;
+        // before the if, passed to the setters, matches (the dead set of
+        // iStage is the extra insn), but locals that only hold a constant
+        // count as dummy temporaries. See docs/prodg/loops_branches_sched.md.
         if (pMaterial == TNULL) {
             pMaterial = pShader->CreateMaterial(0);
             static_cast<ASkinMaterial *>(pMaterial)->Create(0);
             pMaterial->SetFlags(1, 0);
-            pMaterial->SetTexture(iStage, reinterpret_cast<TTexture *>(pDefault->m_iUnk8));
-            pMaterial->SetTextureNum(iNumTextures);
+            pMaterial->SetTexture(0, reinterpret_cast<TTexture *>(pDefault->m_iUnk8));
+            pMaterial->SetTextureNum(1);
         }
         pMesh->m_pMaterial = pMaterial;
         TMaterial **ppMaterials = &pMesh->m_apMaterials[0];

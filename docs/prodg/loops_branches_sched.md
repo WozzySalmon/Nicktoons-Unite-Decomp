@@ -178,16 +178,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   real insn to the loop.** CSE leaves the register in the store's address;
   GCSE's constant propagation then replaces it, so the set stays in the
   loop, dead, until flow deletes it after the loop pass. With literal
-  constants the loop is one insn smaller. AModelLoader's `fn_7F060754` and
-  `fn_7F06095C` (13 differing to 0) need
-  `TINT iStage = 0; TINT iNumTextures = 1;` before
-  `if (pMaterial == TNULL) { ... SetTexture(iStage, ...); SetTextureNum(iNumTextures); }`:
-  the 1 then lives long enough to be moved in pass 1, and pass 2 counts
-  72 insns, so the format string's `lis` (lifetime 1, threshold 71) stays
-  in the loop as in the original. Declared at the top of the loop body,
-  the 1 comes before `&apVariants` in insn order and is moved first (2
-  differing). When `loopdump.sh` says the original's loop must be an insn
-  or two bigger, look for constants it kept in locals.
+  constants the loop is one insn smaller. In AModelLoader's `fn_7F060754`
+  and `fn_7F06095C` (12 differing), `TINT iStage = 0; TINT iNumTextures = 1;`
+  before `if (pMaterial == TNULL) { ... SetTexture(iStage, ...); SetTextureNum(iNumTextures); }`
+  makes pass 2 count 72 insns, so the format string's `lis` (lifetime 1,
+  threshold 71) stays in the loop as in the original, and both verify.
+  That form is not kept: locals that only hold a constant are dummy
+  temporaries (`// LOOPSIZE:` marks the spot). Use it to measure how many
+  insns the original's loop had, then look for the natural code that
+  gives them. A literal `1` passed to an inline setter
+  (`SetTextureNum(1)`) already lives 3 insns (the inline parameter's
+  copy), enough to be moved where a plain store's `1` (lifetime 1) is not.
 - **Strength reduction is a size test too (`-dL` shows it).** `loop.c`
   turns an index product (a "giv" such as `i * 8 + 8`) into its own
   register, increased each pass, only if `lifetime * threshold * (benefit
