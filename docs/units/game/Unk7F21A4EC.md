@@ -63,3 +63,20 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   are renamed; the stand-in declarations in Unk7F21A4EC.cpp,
   TUnk7F20A7EC.h and AFloatHudElement.h now use the new names.
 
+
+## What is left (2 of the unit's functions differ)
+
+- The icon arrays at 0x50 and 0x70 are `T2Array`s: read through
+  `operator[]`, their index takes `r9` as in the original. With that,
+  `fn_7F21A918` and `fn_7F21AAD4` verify. Both also compute the far edge
+  first (`fLeft`/`fBottom`) and adjust the second corner coordinate first
+  (`fY1`/`fX1`).
+- `fn_7F21ACAC` (22 differing): only frame offsets. The original's locals
+  are 8 bytes bigger, with an 8-byte slot at 0x28 that no instruction
+  touches; TSwapValues' temporary is at 0x30 there and at 0x28 here
+  (`// FRAMEGAP:` in the source). Tried: `T temp = a` and `T temp(a)` in
+  TSwapValues, `aUV` built with an initialiser list, and `aUV` declared at
+  the top. None helped.
+- `fn_7F21AFE0` (`Render`, 6 differing): sched1 puts the glow picture's
+  `m_pFloats54` load after the `fdivs` (the original puts it before), so the
+  `m_pUnk90` load gets `r11` instead of sharing `r9`.

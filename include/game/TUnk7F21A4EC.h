@@ -2,6 +2,7 @@
 #define GAME_TUNK7F21A4EC_H
 
 #include "game/TUnkGUIElement.h"
+#include "toshi/T2Array.h"
 
 // A picture GUI element (0xB4 bytes: new fn_7F21A4EC). A glow made of two
 // pictures (0x90 and 0x94) and eight icons (0x50), with a child element
@@ -48,8 +49,8 @@ public:
     void SetShown(TINT a_iShown);
 
     TUINT8 m_aUnk4C[0x4];
-    TUnk7F2AE338 *m_apIcon[8];   // 0x50
-    TUnk7F2AECAC *m_apEntry[8];  // 0x70
+    T2Array<TUnk7F2AE338 *, 8> m_apIcon;  // 0x50
+    T2Array<TUnk7F2AECAC *, 8> m_apEntry; // 0x70
     TUnk7F2AE338 *m_pUnk90;      // 0x90: the glow
     TUnk7F2AE338 *m_pUnk94;      // 0x94
     TINT m_iUnk98;               // 0x98

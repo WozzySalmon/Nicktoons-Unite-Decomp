@@ -2831,3 +2831,7 @@ Unk7F03E1AC__13ASoundManageri	game/ASoundManager	7F03E1AC	claude	2026-12-17	matc
 _._13ASoundManager	game/ASoundManager	7F03B314	claude	2026-12-17	matched	5 -> 0: m_aGroups as T2Array<ASoundGroup, 16> (the group map/command pool registers r22/r23 now as the original)
 Unk7F02F81C__12TUnk801956B8RC17TUnk7F02F74CEntry	game/Unk7F02E34C	7F02F81C	claude	2026-12-17	matched	m_aEntries as T2Array<TUnk7F02F74CEntry, 32>, stored through operator[]: the base (this+4) loses the pointer flag, so slwi r9 comes first as in the original; unit linked
 fn_7F05A23C	game/TUnk7F059C10	7F05A23C	claude	2026-12-17	matched	m_aEntries as T2Array<TUnk80195870Entry, 100>, read through operator[]: the two loop givs come out in the original's order (mr r31 before mr r29); unit linked
+fn_7F0A8644	game/Unk7F0A8010	7F0A8644	claude	2026-12-17	nochange	m_aEntries as T2Array<TUnk7F0A8010Entry, 4> (operator[] or GetArray): 77 off, Unk7F0A8614 7, fn_7F0A81DC 200; the plain array stays
+fn_7F21A918	game/Unk7F21A4EC	7F21A918	claude	2026-12-17	matched	m_apEntry/m_apIcon as T2Array (index r9 through operator[]), fLeft before fRight, fY1 adjusted before fY0
+fn_7F21AAD4	game/Unk7F21A4EC	7F21AAD4	claude	2026-12-17	matched	T2Array icon arrays, fBottom before fTop, fX1 adjusted before fX0
+fn_7F21ACAC	game/Unk7F21A4EC	7F21ACAC	claude	2026-12-17	parked	T2Array arrays: 46 -> 22, all frame offsets: original has an untouched 8-byte slot at 0x28 before TSwapValues' temp (0x30). Tried T temp = a / T temp(a), aUV initialiser list (146), aUV at the top (170). FRAMEGAP

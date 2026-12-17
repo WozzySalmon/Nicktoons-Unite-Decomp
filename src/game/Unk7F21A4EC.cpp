@@ -123,15 +123,15 @@ void TUnk7F21A4EC::Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     else
         fY1 = -fHeight;
     if (a_iFlip != 0) {
-        fY0 += GetStyle()->m_fUnk44;
         fY1 += GetStyle()->m_fUnk44;
+        fY0 += GetStyle()->m_fUnk44;
     } else {
-        fY0 -= GetStyle()->m_fUnk44;
         fY1 -= GetStyle()->m_fUnk44;
+        fY0 -= GetStyle()->m_fUnk44;
     }
     TVector2 *pXY = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats54);
-    TFLOAT fRight = fPos - fWidthC;
     TFLOAT fLeft = fWidthB - fPos;
+    TFLOAT fRight = fPos - fWidthC;
     pXY[0].Set(fLeft, fY1);
     pXY[1].Set(fRight, fY1);
     pXY[2].Set(fLeft, fY0);
@@ -160,11 +160,11 @@ void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     else
         fX1 = -fHeight;
     if (a_iFlip != 0) {
-        fX0 += GetStyle()->m_fUnk40;
         fX1 += GetStyle()->m_fUnk40;
+        fX0 += GetStyle()->m_fUnk40;
     } else {
-        fX0 -= GetStyle()->m_fUnk40;
         fX1 -= GetStyle()->m_fUnk40;
+        fX0 -= GetStyle()->m_fUnk40;
     }
     TFLOAT fShift;
     if (a_iUnk != 0) {
@@ -175,8 +175,8 @@ void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
         fShift = 0.0f;
     }
     TVector2 *pXY = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats54);
-    TFLOAT fTop = fPos - fHeightC;
     TFLOAT fBottom = fHeightB - fPos;
+    TFLOAT fTop = fPos - fHeightC;
     pXY[0].Set(fX1, fBottom);
     pXY[1].Set(fX0, fBottom);
     pXY[2].Set(fX1 + fShift, fTop);
@@ -226,6 +226,10 @@ void TUnk7F21A4EC::Unk7F21ACAC(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT 
     pXY[3] = fY0;
     pXY[6] = fX1 + fShift;
     pXY[7] = fY1;
+    // FRAMEGAP: the original's locals are 8 bytes bigger: aUV at 0x8, an
+    // 8-byte slot at 0x28 that no instruction touches, then TSwapValues'
+    // temporary at 0x30 (here at 0x28). Everything else matches (22 differ,
+    // all frame offsets).
     TVector2 aUV[4];
     aUV[0].Set(m_apEntry[a_iIcon]->m_fUnk1C, m_apEntry[a_iIcon]->m_fUnk20);
     aUV[1].Set(m_apEntry[a_iIcon]->m_fUnk24, m_apEntry[a_iIcon]->m_fUnk28);
