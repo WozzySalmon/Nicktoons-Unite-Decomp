@@ -24,7 +24,7 @@ public:
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
     virtual TINT Unk7F084664() { return 1; } // slot 40
-    virtual TINT Unk7F08466C() { return m_iUnk160 == 1; } // slot 41
+    virtual bool Unk7F08466C() { return m_iUnk160 == 1; } // slot 41
     virtual TINT Unk7F084674() { return m_iUnk160 == 3; } // slot 42
     virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
     virtual void Unk7F16BF0C(TINT a_iUnk) { m_iUnk180 = a_iUnk; } // slot 72: stores at +0x180

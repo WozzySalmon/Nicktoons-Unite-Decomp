@@ -50,7 +50,7 @@ public:
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F07AF30"); // slot 25
     virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual TINT Unk7F08466C(); // slot 41: the original returns a testable int
+    virtual bool Unk7F08466C(); // slot 41
     virtual TINT Unk7F084674(); // slot 42: AProjectileFlare tests the result
     // fn_7F080540 returns 1 (AProjectileVlad tests the slot result).
     virtual TBOOL Unk7F084680(); // slot 44

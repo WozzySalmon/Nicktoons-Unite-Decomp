@@ -1167,7 +1167,7 @@ TINT APropInteractable::Unk7F084664()
     return 1;
 }
 
-TINT APropInteractable::Unk7F08466C()
+bool APropInteractable::Unk7F08466C()
 {
     return (m_iUnk1A0 ^ 2) == 0;
 }

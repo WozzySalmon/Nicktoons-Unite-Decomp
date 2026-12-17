@@ -740,20 +740,22 @@ inline TBOOL TUnk7F0A7CCC::Unk1(ANTWorldEntity *a_pEntity)
     if (a_pEntity->GetClass()->IsA(pEnemy)) {
         ANTWorldEntity &rEntity = *a_pEntity;
         AEnemy *pAsEnemy = static_cast<AEnemy *>(&rEntity);
-        if (a_pEntity->Unk7F084688() != 0) {
+        if (pAsEnemy->Unk7F084688() != 0)
             return 0;
-        }
         TClass *pBoss = &AEnemyBoss::ms_oClass;
         if (a_pEntity->GetClass()->IsA(pBoss)) {
             TClass *pHarvester = &AJellyFishHarvester::ms_oClass;
-            if (a_pEntity->GetClass()->IsA(pHarvester)) {
-                return a_pEntity->Unk7F08466C() == 0;
-            }
+            if (a_pEntity->GetClass()->IsA(pHarvester))
+                return !a_pEntity->Unk7F08466C();
+        } else {
+            if (pAsEnemy->Unk7F0C0840())
+                return 1;
             return 0;
         }
-        return pAsEnemy->Unk7F0C0840() != 0;
+    } else {
+        return a_pEntity->Unk7F084664();
     }
-    return a_pEntity->Unk7F084664();
+    return 0;
 }
 
 

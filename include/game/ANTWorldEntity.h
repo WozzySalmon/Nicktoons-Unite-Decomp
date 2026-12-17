@@ -182,7 +182,9 @@ public:
     virtual void Unk7F08465C(TFLOAT a_fDeltaTime) {} // slot 38
     virtual void Unk7F084660() {} // slot 39
     virtual TINT Unk7F084664() { return 0; } // slot 40
-    virtual TINT Unk7F08466C() { return 0; } // slot 41: AProjectileFlareFalling tests the result
+    // Slot 41 returns a real bool: the player's target filter (fn_7F0A7CCC)
+    // negates it with xori. AProjectileFlareFalling tests the result.
+    virtual bool Unk7F08466C() { return 0; } // slot 41
     virtual TINT Unk7F084674() { return 0; } // slot 42: AProjectileFlare tests the result
     // Slot 43: APropShrinkableWithTrigger calls it on another entity with
     // itself and 0; AActorTokenMiniGame's override reads a_pUnk2 as a

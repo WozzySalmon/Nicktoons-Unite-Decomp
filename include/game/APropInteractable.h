@@ -88,7 +88,7 @@ public:
     virtual void Unk7F084654(); // slot 35
     virtual TFLOAT Unk7F082CE0(); // slot 36
     virtual TINT Unk7F084664(); // slot 40
-    virtual TINT Unk7F08466C(); // slot 41
+    virtual bool Unk7F08466C(); // slot 41
     virtual TINT Unk7F084674(); // slot 42
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual TINT Unk7F084688(); // slot 45

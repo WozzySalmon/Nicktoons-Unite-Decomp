@@ -1701,7 +1701,7 @@ inline TINT ANTCharEntity::Unk7F0803D4() { return 0; }
 
 inline TBOOL ANTCharEntity::Unk7F0803DC(TINT a_iState) { m_iUnk174 = a_iState; return 1; }
 
-inline TINT ANTCharEntity::Unk7F08466C() { return m_fUnk240 != m_fUnk23C; }
+inline bool ANTCharEntity::Unk7F08466C() { return m_fUnk240 != m_fUnk23C; }
 
 inline TINT ANTCharEntity::Unk7F084674() { return m_fUnk240 != 1.0f && !Unk7F08466C(); }
 

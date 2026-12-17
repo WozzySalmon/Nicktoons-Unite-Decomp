@@ -919,7 +919,7 @@ inline TFLOAT AJellyFishHarvester::Unk7F07FAB0() { return s_fUnk80067B0C; }
 
 inline TINT AJellyFishHarvester::Unk7F084664() { return 1; }
 
-inline TINT AJellyFishHarvester::Unk7F08466C() { return m_iUnk410 != 0; }
+inline bool AJellyFishHarvester::Unk7F08466C() { return m_iUnk410 != 0; }
 
 inline TINT AJellyFishHarvester::Unk7F084674() { return m_iUnk410 == 2; }
 

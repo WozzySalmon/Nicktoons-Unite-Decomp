@@ -44,7 +44,7 @@ public:
     virtual void Unk7F083C50(); // slot 22
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TINT Unk7F084664(); // slot 40
-    virtual TINT Unk7F08466C(); // slot 41
+    virtual bool Unk7F08466C(); // slot 41
     virtual TINT Unk7F084674(); // slot 42
     virtual void Unk7F084690(); // slot 46
     virtual TINT Unk7F08470C(); // slot 56
