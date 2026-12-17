@@ -123,14 +123,20 @@ TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
     if (!(m_fUnk88 <= m_fUnk0C)) {
         TUINT32 uiColour = m_iUnk80;
         TFLOAT fAlpha = m_fUnk0C / m_fUnk88;
-        TINT iA = (TINT)(fAlpha * (1.0f / 255.0f) * (TFLOAT)(TINT)(uiColour & 0xFF) * 255.0f);
-        TINT iR = (TINT)((TFLOAT)(TINT)(uiColour >> 24) * (1.0f / 255.0f) * 255.0f);
-        TINT iG = (TINT)((TFLOAT)(TINT)((uiColour >> 16) & 0xFF) * (1.0f / 255.0f) * 255.0f);
-        TINT iB = (TINT)((TFLOAT)(TINT)((uiColour >> 8) & 0xFF) * (1.0f / 255.0f) * 255.0f);
-        m_pParticle->m_uiColour = (iR << 24) | (iG << 16) | (iB << 8) | iA;
+        TINT iR = uiColour >> 24;
+        TINT iG = (uiColour >> 16) & 0xFF;
+        TINT iB = (uiColour >> 8) & 0xFF;
+        TINT iA = uiColour & 0xFF;
+        TFLOAT fA = fAlpha * (1.0f / 255.0f) * (TFLOAT)iA;
+        TFLOAT fR = (TFLOAT)iR * (1.0f / 255.0f);
+        TFLOAT fG = (TFLOAT)iG * (1.0f / 255.0f);
+        TFLOAT fB = (TFLOAT)iB * (1.0f / 255.0f);
+        m_pParticle->m_uiColour = ((TINT)(fR * 255.0f) << 24) | ((TINT)(fG * 255.0f) << 16) |
+                                  ((TINT)(fB * 255.0f) << 8) | (TINT)(fA * 255.0f);
     }
     TVector4 vCentre = m_pParticle->m_vUnk10;
     TFLOAT fRadius = m_fUnk84 * m_fUnk10 * 0.44f;
+    vCentre.w = fRadius;
     TUINT32 uiCount;
     AEntityHashResult *aResults =
         AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, &uiCount, TNULL, 0, 500, 0, fRadius);
