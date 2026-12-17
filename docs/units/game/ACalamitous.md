@@ -37,12 +37,12 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
     - `Unk7F084810` (5 instructions) and `Unk7F1176B0`: the inlined
       `TRandom::RandRaw` keeps the decremented count in r9 in the original
       and in r0 here.
-    - `Unk7F118144` and `Unk7F1185B4` (3 branch targets each): the
-      behaviour's mask is a `TBitField<32>` read with `IsSet` (the `lwzx`
-      with a 0 register), and the schedule is found through the inline
-      `ACalamitous::GetSchedule()` (no null check on `this`). In generator
-      checks 2 to 4 the `TPString8` copy's null test jumps one block further
-      here than in the original.
+    - `Unk7F118144` and `Unk7F1185B4` match: the behaviour's mask is a
+      `TBitField<32>` read with `IsSet` (the `lwzx` with a 0 register), and
+      the schedule is found through the inline `ACalamitous::GetSchedule()`
+      (no null check on `this`). Generator checks 3 and 4 needed the
+      `TPString8` copy constructor's reference added through the pointer
+      it stores (include/toshi/TPString8.h).
   - `Unk7F118144(generator, boss)` and `Unk7F1185B4(generator, on, boss)`
     are static callbacks (renamed with their parameters): the constructor
     stores them with the boss in each "generator_0N" prop (0x1CC..0x1D8).
