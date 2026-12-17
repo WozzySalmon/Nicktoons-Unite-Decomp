@@ -53,7 +53,7 @@ void TUnk7F1D8D04::Unk7F1D8D84()
 
 static inline TBOOL IteratorsDiffer(const TUnk7F0649Iterator &a_rLeft, const TUnk7F0649Iterator &a_rRight)
 {
-    return a_rLeft.m_iUnk0 != a_rRight.m_iUnk0 || a_rLeft.m_pUnk4 != a_rRight.m_pUnk4;
+    return (a_rLeft.m_iUnk0 != a_rRight.m_iUnk0) | (a_rLeft.m_pUnk4 != a_rRight.m_pUnk4);
 }
 
 void TUnk7F1D8D04::Unk7F1D8D90()

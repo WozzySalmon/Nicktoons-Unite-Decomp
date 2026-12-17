@@ -77,7 +77,7 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     if (pHit != TNULL) {
         TUnk7F063540HitsIterator oCur = oHits.Begin();
         TUnk7F063540HitsIterator oEnd = oHits.End();
-        if (oCur.m_iIndex != oEnd.m_iIndex || oCur.m_pHits != oEnd.m_pHits) {
+        if ((oCur.m_iIndex != oEnd.m_iIndex) | (oCur.m_pHits != oEnd.m_pHits)) {
             TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
             vNormal = Unk7F067D3C(pHitData);
             TFLOAT fAngleX = Unk7F311380(-vNormal.z);
