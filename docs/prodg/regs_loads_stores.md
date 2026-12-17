@@ -162,6 +162,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   0.0f, 0.0f, 1.0f)` (the pool starts `1.0f, 0.0f` and `0.0f` sits in
   `f31` from between `TMalloc` and the constructor call to the last
   `Unk7F2AC944(5.0f, 0.0f, 0.0f)`).
+  A plain black member store (`m_uiUnk10C = 0xFF;`) in the HUD
+  constructors is `Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f)`: the pool
+  starts `0.0f, 1.0f, 255.0f`, `255.0f` stays in a saved FPR for the
+  later `Unk7F211480Colour(r, g, b, 1.0f)` colours and `1.0f`'s address
+  high half in a saved GPR (TUnk7F20A894, TUnk7F203F38, TUnk7F20B2E8).
 
 <!-- archive: L793-L801 -->
 - **A null test jumping past a later identical test (jump threading):** when

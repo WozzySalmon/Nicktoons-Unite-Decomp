@@ -881,6 +881,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `obj->F(TVector4(0, 0, 0, a))`) instead of in a named local declared
   first. A named local is built at its declaration, so everything for it
   comes before the object load (APropWater, AWeaponFreezeRay constructor).
+- **The reverse: the original calls the argument's function first and
+  reloads the object pointer after it** (`bl GetTextureSection; mr r5,r3;
+  lwz r3,0xc8(r28)`): the argument was a named local set in its own
+  statement (`TUnk7F2AECAC *pZap2 = Unk7F2AECAC("zap2");
+  m_pFrame->Unk7F037E74(1, pZap2);`). With the call inside the argument
+  list GCC loads `m_pFrame` first and keeps it in a saved register across
+  the call (TUnk7F214FF0 `SetText`, TUnk7F20E668's title string).
 - **The original reloads a model pointer before each call:** call the
   getter again for each call (`m_pAnimD0->GetModelRef()->A();
   m_pAnimD0->GetModelRef()->B();`) instead of keeping a `TRef` local. A
