@@ -54,9 +54,9 @@ void TUnk7F1ED53C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, v
     vDir.Substract(a_rcPosition);
     vDir.Normalise();
     vDir.w = 1.0f;
-    TVector4 vPosition = a_rcPosition;
     TMatrix44 mTransform;
-    if (!(TMath::Abs(vDir.Unk7F299154(TVector4::VEC_NEGY)) <= 0.9f))
+    mTransform.SetTranslation(a_rcPosition);
+    if (!(TMath::Abs(TVector4::DotProduct3(vDir, TVector4::VEC_NEGY)) <= 0.9f))
         mTransform.Unk7F2933F8(vDir, TVector4::VEC_POSZ);
     else
         mTransform.Unk7F2933F8(vDir, TVector4::VEC_NEGY);
@@ -64,7 +64,7 @@ void TUnk7F1ED53C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, v
     m_refModel0->Unk7F05C010(1);
     m_refModel0->Unk7F05C5A0(0.0f);
     m_vec20 = (vDir * m_fUnk30) * 0.775f;
-    vPosition = a_rcPosition + m_vec20;
+    mTransform.SetTranslation(a_rcPosition + m_vec20);
     m_refModel10->Unk7F05BBDC(mTransform);
     m_refModel10->Unk7F05C010(1);
     m_refModel10->Unk7F05C5A0(0.0f);
