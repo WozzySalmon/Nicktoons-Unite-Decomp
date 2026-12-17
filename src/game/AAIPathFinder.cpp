@@ -190,12 +190,13 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             pGoal->m_vPosition = a_rvGoal;
             pGoal->m_fRadius = 0.01f;
             pGoal->m_pNode = TNULL;
-            for (TINT i = 0; i >= 0; i--)
+            TINT i;
+            for (i = 0; i >= 0; i--)
                 (&pGoal->m_uiFlags)[i] = 0;
             pApex->m_vPosition = vApex;
             pApex->m_fRadius = 0.01f;
             pApex->m_pNode = TNULL;
-            for (TINT i = 0; i >= 0; i--)
+            for (i = 0; i >= 0; i--)
                 (&pApex->m_uiFlags)[i] = 0;
             static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pApex);
             static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pGoal);

@@ -63,7 +63,8 @@ void APropPrism::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     TString8 strBeamName = "tt_" + strBase + "beam";
     TString8 strOnName = "tt_" + strBase + "on";
 
-    for (TINT i = 0; i < 11; i++) {
+    TINT i;
+    for (i = 0; i < 11; i++) {
         if (m_arefUnk110[i] == TNULL) {
             m_arefUnk110[i] = lbl_801958A0->Unk7F05F25C(strBeamName);
             m_arefUnk110[i]->Unk7F05C010(0);
@@ -75,7 +76,7 @@ void APropPrism::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
             m_arefUnk110[i]->m_vUnk20 = oGlow;
         }
     }
-    for (TINT i = 0; i < 5; i++) {
+    for (i = 0; i < 5; i++) {
         if (m_arefUnk110[i])
             m_arefUnk110[i]->Unk7F05D584(TVector4::VEC_NEGY);
     }
