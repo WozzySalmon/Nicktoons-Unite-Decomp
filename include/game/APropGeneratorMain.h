@@ -7,6 +7,7 @@
 #include "toshi/TString8.h"
 #include "game/TUnk7F1F6E64.h"
 #include "toshi/TRef.h"
+#include "toshi/T2Array.h"
 
 class ADamageBarrier;
 class AIceCube;
@@ -57,10 +58,10 @@ public:
     void Unk7F12F694();
     void Unk7F12F6E0();
 
-    APropInteractable *m_apTargets170[4];  // 0x170: interactable props; slots 91/92 switch them
-    TCHAR *m_apszTargets180[4];            // 0x180: TMalloc'd copies
-    ADamageBarrier *m_apBarriers190[4];    // 0x190
-    TCHAR *m_apszBarriers1A0[4];           // 0x1A0: TMalloc'd copies
+    T2Array<APropInteractable *, 4> m_apTargets170; // 0x170: interactable props; slots 91/92 switch them
+    T2Array<TCHAR *, 4> m_apszTargets180;           // 0x180: TMalloc'd copies
+    T2Array<ADamageBarrier *, 4> m_apBarriers190;   // 0x190
+    T2Array<TCHAR *, 4> m_apszBarriers1A0;          // 0x1A0: TMalloc'd copies
     // Ten separate references (the destructor releases them member by
     // member, in reverse, not with an array loop).
     TRef<AModelInstance> m_pModel1B0; // 0x1B0

@@ -355,7 +355,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   computes the array's address first (`addi rB,this,off; slwi; lwzx rD,rB,rI`)
   and doesn't fold `[n - 1]` into the displacement (`subi; slwi; lwzx`). A
   plain member array gives `slwi; add; lwz off(r)`. `TUnk80195D14`'s player
-  array is one (`GetPlayer`'s base/index register order).
+  array is one (`GetPlayer`'s base/index register order). It also puts a
+  short-lived index in `r9` (or the next free of `r11`, `r10`, `r8`, ...)
+  where a plain member array puts it in `r0`: the inline's `this` is the
+  member's address (`this + off`, not a register), so it lands in a fresh
+  temporary without the pointer flag, and an index next to a base without
+  the flag gets `BASE_REGS` (`regs_loads_stores.md`, "`r0` or `r9` for an
+  index"). APropGeneratorMain's target and barrier slots verified that way
+  (`slwi r9,r9,2; lwzx r10,r8,r9`); ASoundManager's `m_aGroups` lookup in
+  `Unk7F03E1AC` (`mulli r9,r9,0x1c; lwzx r0,r28,r9`) matches through such an
+  accessor as well.
 
 <!-- archive: L1294-L1296 -->
 - **`p->IsExactly(v[i])`** loads `v[i]` before the `GetClass` call (the

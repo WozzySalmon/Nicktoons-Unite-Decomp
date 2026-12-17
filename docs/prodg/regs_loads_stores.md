@@ -981,3 +981,10 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   linked) and Unk7F2247B0 `Unk12` (22) exactly. Matched units whose
   original uses `r0` for the shared base (AParticleEmitRing, AFairy, the
   shields, ASoundManager) keep the plain pointer form.
+- **Member arrays.** A member array indexed in place has `this + off` as
+  its base, flagged through `this`, so its index can take `r0`. Read
+  through an inline member function of a member object (`T2Array<T, N>`'s
+  `operator[]`), the inline's `this` is the expression `this + off`, which
+  goes into a temporary that never gets the flag; the index then takes
+  `r9` (APropGeneratorMain's `T2Array` slots; see `inlines_calls_args.md`,
+  "`T2Array::operator[]`").

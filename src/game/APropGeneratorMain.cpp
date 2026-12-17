@@ -62,10 +62,10 @@ APropGeneratorMain::APropGeneratorMain()
     , m_fUnk244(3.0f)
     , m_iSaved258(0)
 {
-    TUtil::MemClear(m_apTargets170, 0x10);
-    TUtil::MemClear(m_apszTargets180, 0x10);
-    TUtil::MemClear(m_apBarriers190, 0x10);
-    TUtil::MemClear(m_apszBarriers1A0, 0x10);
+    TUtil::MemClear(m_apTargets170.GetArray(), 0x10);
+    TUtil::MemClear(m_apszTargets180.GetArray(), 0x10);
+    TUtil::MemClear(m_apBarriers190.GetArray(), 0x10);
+    TUtil::MemClear(m_apszBarriers1A0.GetArray(), 0x10);
     m_pEffect1D8 = TNULL;
     m_pEffect1DC = TNULL;
     Unk7F08461C(1);
@@ -491,34 +491,26 @@ void APropGeneratorMain::Unk7F12E540() { Unk7F13F230(this); }
 
 TString8 APropGeneratorMain::Unk7F12E568(TINT a_iIndex) const
 {
-    TCHAR *const *papsz = m_apszTargets180;
-    papsz += a_iIndex;
-    if (!*papsz)
+    if (!m_apszTargets180[a_iIndex])
         return TString8();
-    return TString8(*papsz);
+    return TString8(m_apszTargets180[a_iIndex]);
 }
 
 TString8 APropGeneratorMain::Unk7F12E5C0(TINT a_iIndex) const
 {
-    TCHAR *const *papsz = m_apszBarriers1A0;
-    papsz += a_iIndex;
-    if (!*papsz)
+    if (!m_apszBarriers1A0[a_iIndex])
         return TString8();
-    return TString8(*papsz);
+    return TString8(m_apszBarriers1A0[a_iIndex]);
 }
 
 void APropGeneratorMain::Unk7F12E618(ANTWorldEntity *a_pEntity, TINT a_iIndex)
 {
-    APropInteractable **pp = m_apTargets170;
-    pp += a_iIndex;
-    *pp = (APropInteractable *)a_pEntity;
+    m_apTargets170[a_iIndex] = (APropInteractable *)a_pEntity;
 }
 
 void APropGeneratorMain::Unk7F12E628(ANTWorldEntity *a_pEntity, TINT a_iIndex)
 {
-    ADamageBarrier **pp = m_apBarriers190;
-    pp += a_iIndex;
-    *pp = (ADamageBarrier *)a_pEntity;
+    m_apBarriers190[a_iIndex] = (ADamageBarrier *)a_pEntity;
 }
 
 TINT APropGeneratorMain::Unk7F12E638()

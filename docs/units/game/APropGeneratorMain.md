@@ -19,8 +19,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   changed, Unk7F12D944 (`Unk92` on each target) and Unk7F12F3F4 match.
 
 <!-- archive: L15870-L15872 -->
-- Unk7F084714 is left with 13 register differences (index in r9 / object in r10
-  in the original, r0 / r11 here) around the `Unk91` call.
+- The four arrays at 0x170-0x1AF (targets, their names, barriers, their
+  names) are `T2Array<T, 4>` members: `Unk7F084714` verifies only when the
+  slots are read through `T2Array::operator[]` (the inline's `this` is a
+  temporary without the pointer flag, so the index takes `r9`, not `r0`;
+  see `docs/prodg/regs_loads_stores.md`), and the setters and name getters
+  (`Unk7F12E568`/`E5C0`/`E618`/`E628`) then match written plainly
+  (`m_apTargets170[i] = ...`) instead of through pointer locals.
 
 ## APropGeneratorMain: target setup and save/restore match (25/32)
 
@@ -30,8 +35,6 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 <!-- archive: L16198-L16198 -->
 - `Unk7F12D9A8` verifies when written field by field: saving copies flag, index, then 0x23C/0x240/0x244 and sets 0/0.1/0/0; restoring clears the flag first, then the index, then copies the three floats back.
 
-<!-- archive: L16199-L16200 -->
-- `Unk7F084714` is 13 off: only the order of the two vtable-word loads (the original loads `lha` before `lwz`) and the registers of the index (`r9` vs `r0`) differ for `m_apTargets170[m_iIndex1F8]->Unk91(0)`; a local, a re-read index and a pointer local do not change it, and the permuter cannot parse the unit.
 
 ## game/APlayerEntity.cpp: slot 11 (the update)
 
