@@ -109,13 +109,14 @@ TINT TStringManager::String8Length(const TCHAR *a_szString)
     return strlen(a_szString);
 }
 
-void TStringManager::String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, ...)
+TINT TStringManager::String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, ...)
 {
     va_list vArgs;
     va_start(vArgs, a_szFormat);
-    fn_800091F8(a_szString, a_szFormat, vArgs);
+    TINT iResult = fn_800091F8(a_szString, a_szFormat, vArgs);
     a_szString[a_iSize - 1] = '\0';
     va_end(vArgs);
+    return iResult;
 }
 
 TINT TStringManager::String8FormatV(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, va_list a_vArgs)
