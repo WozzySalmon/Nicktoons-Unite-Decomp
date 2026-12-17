@@ -735,19 +735,20 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:816` (L2453-L2455) — `a[i]` in a loop with calls reloads the slot
 - `regs_loads_stores.md:821` (L2456-L2460) — A static aggregate with a non-constant member
 - `regs_loads_stores.md:830` (L2510-L2514) — CSE substitutes registers that hold the same constant
-- `regs_loads_stores.md:839` (L2564-L2567) — A constant's address half in a saved register
-- `regs_loads_stores.md:845` (L2568-L2570) — Separate pointer locals for separate tables
-- `regs_loads_stores.md:850` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
-- `regs_loads_stores.md:857` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
-- `regs_loads_stores.md:871` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
-- `regs_loads_stores.md:882` — A constant in its own register before a divide (`fdivs f11,f13,f1`): the result is a variable shared across blocks
-- `regs_loads_stores.md:892` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose
-- `regs_loads_stores.md:904` — a reread after a join plus a range test as two `cmpwi`: a macro called with `iChar = peek()`
-- `regs_loads_stores.md:918` — Indexed loads (`lwzx`/`stwx`) with `i*16`, `i*4` in registers in straight-line blocks: one running index `i++`
-- `regs_loads_stores.md:936` — Local reference to a vector (`TVector4 &r = v;`): stores through a register base, a later loop reuses the values (`fmr`); an unfolded `addi 16` twice on a row copy means the pointer type is wrong
-- `regs_loads_stores.md:952` — `r0` or `r9` for an `lwzx` index: the base pseudo's pointer flag (first set in insn order); TRandom's shared `&m_pRandrsl` through `TRandom &rRandom = ...; TRandom *pRandom = &rRandom;`
-- `regs_loads_stores.md:997` — First byte at the full offset, the rest through `addi` of the array: a pointer local to the member array
-- `regs_loads_stores.md:1006` — `mr.` (copy + null test) after a load: CSE swaps `p = q` into the load unless an insn sits between (a dead `pNext = TNULL` init does)
+- `regs_loads_stores.md:835` — a fresh `li r0,0` for one store while a saved register holds 0 for the others: CSE's path ended between them (a label with two jumps, an unmerged if/else; a dead `GetString()` in APropWaterCrater)
+- `regs_loads_stores.md:852` (L2564-L2567) — A constant's address half in a saved register
+- `regs_loads_stores.md:858` (L2568-L2570) — Separate pointer locals for separate tables
+- `regs_loads_stores.md:863` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
+- `regs_loads_stores.md:870` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
+- `regs_loads_stores.md:884` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
+- `regs_loads_stores.md:895` — A constant in its own register before a divide (`fdivs f11,f13,f1`): the result is a variable shared across blocks
+- `regs_loads_stores.md:905` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose
+- `regs_loads_stores.md:917` — a reread after a join plus a range test as two `cmpwi`: a macro called with `iChar = peek()`
+- `regs_loads_stores.md:931` — Indexed loads (`lwzx`/`stwx`) with `i*16`, `i*4` in registers in straight-line blocks: one running index `i++`
+- `regs_loads_stores.md:949` — Local reference to a vector (`TVector4 &r = v;`): stores through a register base, a later loop reuses the values (`fmr`); an unfolded `addi 16` twice on a row copy means the pointer type is wrong
+- `regs_loads_stores.md:965` — `r0` or `r9` for an `lwzx` index: the base pseudo's pointer flag (first set in insn order); TRandom's shared `&m_pRandrsl` through `TRandom &rRandom = ...; TRandom *pRandom = &rRandom;`
+- `regs_loads_stores.md:1010` — First byte at the full offset, the rest through `addi` of the array: a pointer local to the member array
+- `regs_loads_stores.md:1019` — `mr.` (copy + null test) after a load: CSE swaps `p = q` into the load unless an insn sits between (a dead `pNext = TNULL` init does)
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

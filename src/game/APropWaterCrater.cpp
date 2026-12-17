@@ -75,6 +75,13 @@ void APropWaterCrater::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069E78(fWaterScaleY, "WaterScaleY");
     a_pProperties->Unk7F069E78(m_fUnk114, "WaterOffset");
 
+    // DUMMYLOCAL: the original stores this zero with a fresh li r0 rather
+    // than the r31 zero of the string constructors, so CSE's path ended
+    // between the third string and this store. A dead read of one of the
+    // strings here (`const TCHAR *szName = oWaterName.GetString();`, or
+    // `oWaterLevel.GetString();`) does that and the function is VERIFIED:
+    // GetString8's test ends the path and the dead value is deleted later.
+    // Not written (no unused locals or statements).
     m_pUnk20->m_iUnk38 = 0;
 }
 

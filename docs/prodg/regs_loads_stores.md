@@ -832,6 +832,19 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   register known to hold 1 (here the task variable, initialised to 1). Doing
   the other assignment first (`iTask = 0x55; m_iUnk128 = iRoll;`) keeps the
   store of `r3`.
+- **A zero stored with a fresh `li r0,0` while a saved register already
+  holds 0 (and a later store does use that register):** CSE's path ended
+  between them. CSE reuses a constant's register only along one path of
+  blocks; a label reached by two jumps ends the path, and so does an
+  if/else that is still a jump over the else at CSE time (an if/else
+  storing to a member in both arms, merged later by cross-jumping). In
+  APropWaterCrater's property reader the three `TPString8` constructors
+  share `r31 = 0` and the destructor of the last one reuses it, but the
+  `m_pUnk20->m_iUnk38 = 0` store between them has its own `li r0`: a dead
+  `oWaterName.GetString()` (or `if (!oWaterLevel) {}`, the permuter's) just
+  before the store matches, because `GetString8`'s null test ends the path
+  and its unused value is deleted after CSE. Dead code like that is a
+  DUMMYLOCAL here, not written.
 
 ## Findings from ACrockerBehaviour, AAIDefaultSchedules and APlayerSchedule
 
