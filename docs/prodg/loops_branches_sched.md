@@ -213,6 +213,23 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   array's full address out of the loop; without them it counts 74 and
   moves only the `lis`, as the original (73 to 4 differing; the
   permuter found it).
+- **A local struct's address left in the loop (`addi rN,r1,off` inside
+  it) where the original sets it up before the loop with the other
+  addresses:** `loop.c` won't move a register set after the loop's first
+  branch if the register is also used in a later block. The address
+  register belongs to the inlined constructor (`this`), and CSE's first
+  pass hands it to every later use it reaches along one path, including
+  the destructor past an `if`, when the code in between has only simple
+  branches (`-fcse-skip-blocks`). A `?:` between them, or an if/else that
+  only assigns constants (jump's first pass turns it into one branch), is
+  such a simple branch. An if/else whose arms do more than assign (`uiMode
+  = 0; if (f & 2) uiMode |= 0x1130; else uiMode |= 0x80130;`) ends CSE's
+  path, so the address is used only in its own block, `loop.c` moves it,
+  and the second CSE pass then hands the moved register to the destructor,
+  as in the original. ASoundBankDir::LoadSounds went from 93 to 4
+  differing; the sibling function GetHandle builds its mode that way.
+  `-fcse-skip-blocks` off is the quick test (`fncmp ... -- -fno-cse-skip-blocks`
+  moves the address but the destructor then gets its own `addi`).
 - **Argument setups that tie in the scheduler follow the parameter order.**
   `li r8,0xFF` and `fmr f2,f1` before a call had the same priority and
   dependents, so the order before the pass decided, and that is the order
