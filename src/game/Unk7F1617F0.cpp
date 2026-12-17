@@ -247,8 +247,8 @@ void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     rFlags.SetFlag(0x40, (TUnk7F16810C)bValue);
     TINT iHitPoints;
     a_pProperties->Unk7F069E58(iHitPoints, "HitPoints");
-    m_iUnk1B4 = iHitPoints;
     m_iUnk1B6 = iHitPoints;
+    m_iUnk1B4 = iHitPoints;
     bValue = TFALSE;
     a_pProperties->Unk7F069E98(bValue, "Pickupable");
     rFlags.SetFlag(0x2, (TUnk7F16810C)bValue);
@@ -309,72 +309,66 @@ void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         a_pProperties->Unk7F069F8C(m_strPickupTarget24C, "PickupTarget");
     }
     a_pProperties->Unk7F069CC4(m_iUnk2B4, "CauseDamageOnTouch");
-    {
-        TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanTriggerOnTouch");
-        if (pProperty) {
-            if (pProperty->m_iUnk08 == 7) {
-                const char **pNames = pProperty->m_pUnk10;
-                for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
-                    const TClass *pClass = TClass::Find(pNames[i], TNULL);
-                    if (pClass)
-                        m_oClasses254.PushBack(pClass);
-                }
-            } else {
-                const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+    // One property pointer for the five lists below (the original keeps it
+    // in one register throughout).
+    TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanTriggerOnTouch");
+    if (pProperty) {
+        if (pProperty->m_iUnk08 == 7) {
+            const char **pNames = pProperty->m_pUnk10;
+            for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
+                const TClass *pClass = TClass::Find(pNames[i], TNULL);
                 if (pClass)
                     m_oClasses254.PushBack(pClass);
             }
+        } else {
+            const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+            if (pClass)
+                m_oClasses254.PushBack(pClass);
         }
     }
-    {
-        TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanTriggerOnSpecialAttack");
-        if (pProperty) {
-            if (pProperty->m_iUnk08 == 7) {
-                const char **pNames = pProperty->m_pUnk10;
-                for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
-                    const TClass *pClass = TClass::Find(pNames[i], TNULL);
-                    if (pClass)
-                        m_oClasses26C.PushBack(pClass);
-                }
-            } else {
-                const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+    pProperty = a_pProperties->Unk7F0699C0("CanTriggerOnSpecialAttack");
+    if (pProperty) {
+        if (pProperty->m_iUnk08 == 7) {
+            const char **pNames = pProperty->m_pUnk10;
+            for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
+                const TClass *pClass = TClass::Find(pNames[i], TNULL);
                 if (pClass)
                     m_oClasses26C.PushBack(pClass);
             }
+        } else {
+            const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+            if (pClass)
+                m_oClasses26C.PushBack(pClass);
         }
     }
-    {
-        TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanDamageOnAttack");
-        if (pProperty) {
-            if (pProperty->m_iUnk08 == 7) {
-                const char **pNames = pProperty->m_pUnk10;
-                for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
-                    const TClass *pClass = TClass::Find(pNames[i], TNULL);
-                    if (pClass)
-                        m_oClasses284.PushBack(pClass);
-                }
-            } else {
-                const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+    pProperty = a_pProperties->Unk7F0699C0("CanDamageOnAttack");
+    if (pProperty) {
+        if (pProperty->m_iUnk08 == 7) {
+            const char **pNames = pProperty->m_pUnk10;
+            for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
+                const TClass *pClass = TClass::Find(pNames[i], TNULL);
                 if (pClass)
                     m_oClasses284.PushBack(pClass);
             }
+        } else {
+            const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+            if (pClass)
+                m_oClasses284.PushBack(pClass);
         }
     }
-    {
-        TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanAnimateOnAttack");
-        if (pProperty) {
-            if (pProperty->m_iUnk08 == 7) {
-                const char **pNames = pProperty->m_pUnk10;
-                for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
-                    const TClass *pClass = TClass::Find(pNames[i], TNULL);
-                    if (pClass)
-                        m_oClasses29C.PushBack(pClass);
-                }
-            } else {
-                const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+    pProperty = a_pProperties->Unk7F0699C0("CanAnimateOnAttack");
+    if (pProperty) {
+        if (pProperty->m_iUnk08 == 7) {
+            const char **pNames = pProperty->m_pUnk10;
+            for (TINT i = 0; i < pProperty->m_iUnk0C; i++) {
+                const TClass *pClass = TClass::Find(pNames[i], TNULL);
                 if (pClass)
                     m_oClasses29C.PushBack(pClass);
             }
+        } else {
+            const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+            if (pClass)
+                m_oClasses29C.PushBack(pClass);
         }
     }
     a_pProperties->Unk7F069E98(bValue, "Shrinkable");
@@ -401,19 +395,17 @@ void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         }
         rFlags.Set(4, TTRUE);
     }
-    {
-        TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("RandomAnimations");
-        if (pProperty) {
-            if (pProperty->m_iUnk08 == 7) {
-                const char **pNames = pProperty->m_pUnk10;
-                for (TINT i = 0; i < pProperty->m_iUnk0C && i <= 4; i++) {
-                    m_aAnimations2DC[i] = TPString8::Create(TUnk80196050::GetTPString8Pool(), pNames[i]);
-                    m_iUnk2BC++;
-                }
-            } else {
-                m_aAnimations2DC[0] = TPString8::Create(TUnk80196050::GetTPString8Pool(), (const char *)pProperty->m_pUnk10);
+    pProperty = a_pProperties->Unk7F0699C0("RandomAnimations");
+    if (pProperty) {
+        if (pProperty->m_iUnk08 == 7) {
+            const char **pNames = pProperty->m_pUnk10;
+            for (TINT i = 0; i < pProperty->m_iUnk0C && i <= 4; i++) {
+                m_aAnimations2DC[i] = TPString8::Create(TUnk80196050::GetTPString8Pool(), pNames[i]);
                 m_iUnk2BC++;
             }
+        } else {
+            m_aAnimations2DC[0] = TPString8::Create(TUnk80196050::GetTPString8Pool(), (const char *)pProperty->m_pUnk10);
+            m_iUnk2BC++;
         }
     }
     a_pProperties->Unk7F069C10(m_fUnk2CC, "MaxRandomAnimTime");
