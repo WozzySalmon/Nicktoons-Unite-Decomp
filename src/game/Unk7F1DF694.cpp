@@ -54,7 +54,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 // 50 degrees in radians: evaluated by the unit's static initialiser.
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
 
-static TFLOAT s_fMaxTilt7F1D9410 = DegreesToRadians(50.0f);
+static const TFLOAT s_fMaxTilt7F1D9410 = DegreesToRadians(50.0f);
 
 TUnk7F1DF694::TUnk7F1DF694()
 {
@@ -111,72 +111,73 @@ void TUnk7F1DF694::Unk7F1DF864(TINT a_iSlot)
 
 void TUnk7F1DF694::Unk7F1DF8B0()
 {
-    TFLOAT fMaxTilt = s_fMaxTilt7F1D9410;
     for (TINT i = 0; i < 4; i++) {
-        ANTWorldEntity *pEntity = m_aSlots[i].m_pEntity;
+        TUnk7F1DF694Slot *pSlot = &m_aSlots[i];
+        ANTWorldEntity *pEntity = pSlot->m_pEntity;
         if (pEntity == TNULL)
             continue;
-        AParticle *pParticle = m_aSlots[i].m_pParticle;
+        AParticle *pParticle = pSlot->m_pParticle;
         if (pParticle == TNULL)
             continue;
 
         TVector4 vPosition = pEntity->m_vTranslation;
         TBOOL bPlaced = TFALSE;
-        TUnk7F063540Hits oHits;
         TFLOAT fDistance = 10.0f;
+        TUnk7F063540Hits oHits;
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 2, -0xB1, 0x27);
-        if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
-            if (Unk7F069704(pHit)->m_ucUnkB8 & 0x80) {
-                TVector4 vOffset = TVector4::VEC_POSY * fDistance;
-                TVector4 vGround = vPosition + vOffset;
+        if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {
+            if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
+                TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                 vGround.y += -0.02f;
-                pParticle->m_vUnk10 = vGround;
+                pParticle->SetUnk10(vGround);
+                TFLOAT fX = -lbl_801984CC;
                 if (pParticle->m_uiUnk68 & 1) {
                     pParticle->m_vUnk40.z = 0.0f;
                 } else if (!(pParticle->m_uiUnk68 & 4)) {
-                    pParticle->m_vUnk40.x = -lbl_801984CC;
-                    pParticle->m_vUnk40.z = 0.0f;
+                    pParticle->m_vUnk40.x = fX;
                     pParticle->m_vUnk40.y = 0.0f;
+                    pParticle->m_vUnk40.z = 0.0f;
                 }
                 bPlaced = TTRUE;
             }
         }
         if (!bPlaced) {
             TFLOAT fDistance2 = 10.0f;
-            oHits.m_iCount = 0;
-            for (TINT j = 0; j < 0x100; j++) {
-                TUnk7F0649Hit *pHitData = &oHits.m_aHits[j];
-                pHitData->m_iUnk0 = 0;
-                pHitData->m_iUnk4 = -1;
-                pHitData->m_iUnk8 = -1;
-                pHitData->m_fUnkC = -1.0f;
-                pHitData->m_iUnk10 = 0;
-            }
+            // The records are cleared by running the constructor again in
+            // place: the original's loop starts from the address the first
+            // construction left in a register.
+            new (&oHits) TUnk7F063540Hits;
             TUnk7F068444 *pHit2 = TUnk801958E8::ms_pSingleton->Unk7F063540(
                 vPosition, TVector4::VEC_POSY, fDistance2, &oHits, pEntity->m_pUnk20, TNULL, 1, -0xB1, 0x27);
             TUnk7F063540HitsIterator oCur = oHits.Begin();
             if (pHit2 != TNULL) {
                 TUnk7F063540HitsIterator oEnd = oHits.End();
-                if (oCur.m_iIndex != oEnd.m_iIndex || oCur.m_pHits != oEnd.m_pHits) {
-                    TFLOAT fNegTilt = -fMaxTilt;
-                    TVector4 vOffset = TVector4::VEC_POSY * fDistance2;
-                    TVector4 vGround = vPosition + vOffset;
+                if (oCur != oEnd) {
+                    // FRAMEGAP: the original's frame has 16 more bytes here: one
+                    // slot (0x1448, where vNormal goes next) is busy while this
+                    // statement's temporaries are placed (0x1458, 0x1468), yet no
+                    // instruction touches it, so the slots of everything after it
+                    // are 16 bytes lower here. An unused local doesn't reproduce
+                    // it (it stays busy); a temporary the original's expression
+                    // had and then dropped would.
+                    TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance2;
                     vGround.y += -0.02f;
-                    pParticle->m_vUnk10 = vGround;
+                    pParticle->SetUnk10(vGround);
                     TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                     TVector4 vNormal = Unk7F067D3C(pHitData);
                     TFLOAT fAngleX = Unk7F311380(-vNormal.z);
-                    TMath::Clip(fAngleX, fNegTilt, fMaxTilt);
+                    TMath::Clip(fAngleX, -s_fMaxTilt7F1D9410, s_fMaxTilt7F1D9410);
                     TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
-                    TMath::Clip(fAngleZ, fNegTilt, fMaxTilt);
+                    TMath::Clip(fAngleZ, -s_fMaxTilt7F1D9410, s_fMaxTilt7F1D9410);
                     TFLOAT fX = -fAngleX - lbl_801984CC;
+                    TFLOAT fY = 0.0f;
                     TFLOAT fZ = -fAngleZ - lbl_801984C8;
                     if (pParticle->m_uiUnk68 & 1) {
                         pParticle->m_vUnk40.z = fZ;
                     } else if (!(pParticle->m_uiUnk68 & 4)) {
                         pParticle->m_vUnk40.x = fX;
-                        pParticle->m_vUnk40.y = 0.0f;
+                        pParticle->m_vUnk40.y = fY;
                         pParticle->m_vUnk40.z = fZ;
                     }
                     bPlaced = TTRUE;
