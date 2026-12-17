@@ -81,43 +81,42 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
 
     const TCHAR *szArrow = "SelectArrow";
     m_pUnk54 = new TUnk7F20B2E8(a_pOwner, szArrow);
-    m_pUnk54->m_iUnk30 = m_pUnk54->m_iUnk2C = 4;
+    m_pUnk54->SetAttachment(4, 4);
     TFLOAT fW, fH;
     m_pUnk54->GetDimensions(fW, fH);
 
     m_pUnk50 = new TUnk7F2AE5C0();
     m_pUnk50->Unk7F2AE640(fW, fH);
-    m_pUnk50->m_iUnk30 = m_pUnk50->m_iUnk2C = 4;
-    m_pUnk50->m_uiFlags |= 1;
-    m_pUnk50->m_iUnk3C = 0;
+    m_pUnk50->SetAttachment(4, 4);
+    m_pUnk50->Show();
+    m_pUnk50->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
 
-    const TFLOAT fScale = 255.0f;
     const TCHAR *szBar = "Bar";
     m_pUnk60 = new TUnk7F2AE5C0();
     m_pUnk60->Unk7F2AE640(fW * pBlock->m_fUnk70, fH);
-    m_pUnk60->m_iUnk3C = 0;
-    m_pUnk60->m_iUnk30 = m_pUnk60->m_iUnk2C = 5;
-    m_pUnk60->m_uiFlags |= 1;
+    m_pUnk60->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
+    m_pUnk60->SetAttachment(5, 5);
+    m_pUnk60->Show();
 
     m_pUnk58 = new TUnk7F204C60(a_pOwner, szBar, a_iIndex);
-    m_pUnk58->m_iUnk30 = m_pUnk58->m_iUnk2C = 3;
-    m_pUnk58->Unk7F204528((TINT)(pBlock->m_fUnk40 * fScale) << 24 | (TINT)(pBlock->m_fUnk44 * fScale) << 16 | (TINT)(pBlock->m_fUnk48 * fScale) << 8 | 0xFF);
-    m_pUnk58->Unk7F204548((TINT)(pBlock->m_fUnk58 * fScale) << 24 | (TINT)(pBlock->m_fUnk5C * fScale) << 16 | (TINT)(pBlock->m_fUnk60 * fScale) << 8 | 0xFF);
+    m_pUnk58->SetAttachment(3, 3);
+    m_pUnk58->Unk7F204528(Unk7F211480Colour(pBlock->m_fUnk40, pBlock->m_fUnk44, pBlock->m_fUnk48, 1.0f));
+    m_pUnk58->Unk7F204548(Unk7F211480Colour(pBlock->m_fUnk58, pBlock->m_fUnk5C, pBlock->m_fUnk60, 1.0f));
 
     m_pUnk5C = new TUnk7F20B0CC(a_pOwner, szBar, a_iIndex);
-    m_pUnk5C->m_iUnk30 = m_pUnk5C->m_iUnk2C = 5;
-    m_pUnk5C->Unk7F204528((TINT)(pBlock->m_fUnk4C * fScale) << 24 | (TINT)(pBlock->m_fUnk50 * fScale) << 16 | (TINT)(pBlock->m_fUnk54 * fScale) << 8 | 0xFF);
-    m_pUnk5C->Unk7F204548((TINT)(pBlock->m_fUnk58 * fScale) << 24 | (TINT)(pBlock->m_fUnk5C * fScale) << 16 | (TINT)(pBlock->m_fUnk60 * fScale) << 8 | 0xFF);
+    m_pUnk5C->SetAttachment(5, 5);
+    m_pUnk5C->Unk7F204528(Unk7F211480Colour(pBlock->m_fUnk4C, pBlock->m_fUnk50, pBlock->m_fUnk54, 1.0f));
+    m_pUnk5C->Unk7F204548(Unk7F211480Colour(pBlock->m_fUnk58, pBlock->m_fUnk5C, pBlock->m_fUnk60, 1.0f));
     m_pUnk60->AddChildTail(m_pUnk58);
     m_pUnk60->AddChildTail(m_pUnk5C);
 
     m_pUnk68 = new TUnk7F2AE5C0();
     m_pUnk68->Unk7F2AE640(fW * pBlock->m_fUnk78, fH);
-    m_pUnk68->m_iUnk30 = m_pUnk68->m_iUnk2C = 3;
-    m_pUnk68->m_iUnk3C = 0;
-    m_pUnk68->m_uiFlags |= 1;
+    m_pUnk68->SetAttachment(3, 3);
+    m_pUnk68->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
+    m_pUnk68->Show();
     m_pUnk64 = new TUnk7F20CD9C(m_pOwner, -a_fAngle);
-    m_pUnk64->m_iUnk30 = m_pUnk64->m_iUnk2C = 4;
+    m_pUnk64->SetAttachment(4, 4);
     m_pUnk68->AddChildTail(m_pUnk64);
 
     m_pUnk50->AddChildTail(m_pUnk54);
@@ -132,7 +131,7 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
     m_pName = new TUnk7F20E4B0();
     m_pName->Unk7F20E544((TINT)m_pFont, wszName, m_pFont->GetWidth(wszName, 1.0f));
     m_pName->SetAttachment(a_iNameAnchor, a_iNamePivot);
-    m_pName->m_uiFlags |= 1;
+    m_pName->Show();
     m_pName->m_fUnk84 = pBlock->m_fUnk228;
     m_pName->m_fUnk80 = pBlock->m_fUnk22C;
     TBOOL bCreated = TUnk80195D14::IsSingletonCreated();
@@ -143,7 +142,7 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
     rTrans.SetTranslation(rTrans.m_aVectors[2].x + a_vNameOffset.x, rTrans.m_aVectors[2].y + a_vNameOffset.y);
     m_oTransform.Scale(pBlock->m_fUnk3C, pBlock->m_fUnk3C);
     m_pUnk64->Unk7F20D658(pBlock->m_fUnkF4);
-    m_uiFlags |= 1;
+    Show();
 }
 
 TUnk7F204E20::~TUnk7F204E20()
