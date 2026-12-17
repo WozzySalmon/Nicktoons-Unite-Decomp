@@ -85,6 +85,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    - When a constant or address is hoisted out of a loop here but not in
      the original (or the reverse), run `tools/loopdump.sh SRC FUNC_REGEX`
      to see the loop pass's size test (see `docs/prodg_notes.md`).
+   - When two independent instructions are swapped, run
+     `tools/schedrank.py SRC FUNC_SUBSTR UID_A UID_B` (UIDs from `--table`
+     or a `-dR` dump): it prints the scheduler's own priorities and says
+     which tie-break key orders them (see `docs/prodg_notes.md`).
    - When instructions from the top of a loop body sit in the loop's test
      block here but not in the original (or the reverse), check
      `fncmp ... -- -fno-sched-interblock` and run `tools/scheddump.sh SRC
