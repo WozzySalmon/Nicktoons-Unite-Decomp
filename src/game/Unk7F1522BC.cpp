@@ -41,11 +41,12 @@ APropTravelator::~APropTravelator()
 
 void APropTravelator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
+    TINT i;
     TUnk7F0699C0 *pDirection = a_pProperties->Unk7F0699C0("Direction");
     if (pDirection != TNULL) {
         TUnk7F1538B0Vector oPoints(&lbl_80197624, 2, 0);
         const TFLOAT *pPoint = (const TFLOAT *)pDirection->m_pUnk10;
-        for (TINT i = 0; i < pDirection->m_iUnk0C; i += 7) {
+        for (i = 0; i < pDirection->m_iUnk0C; i += 7) {
             TVector4 oValue;
             oValue = TVector4(pPoint[0], pPoint[1], pPoint[2], 1.0f);
             oPoints.PushBack(oValue);
@@ -69,7 +70,7 @@ void APropTravelator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     if (pCanTrigger != TNULL) {
         if (pCanTrigger->m_iUnk08 == 7) {
             const char **ppName = pCanTrigger->m_pUnk10;
-            for (TINT i = 0; i < pCanTrigger->m_iUnk0C; i++) {
+            for (i = 0; i < pCanTrigger->m_iUnk0C; i++) {
                 const TClass *pClass = TClass::Find(*ppName, TNULL);
                 if (pClass != TNULL)
                     m_oClasses.PushBack(pClass);

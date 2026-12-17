@@ -137,6 +137,7 @@ TBOOL TUnk80195C50::Unk7F1ABFCC()
 
 void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
 {
+    TINT i;
     if (m_iUnk48 == 0) {
         m_iUnk48 = 1;
         return;
@@ -156,7 +157,7 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
     if (pList->Size() == 0)
         return;
     TUnk7F1ACA78 **ppArea = pList->m_apItems;
-    for (TINT i = 0; i < pList->Size(); i++) {
+    for (i = 0; i < pList->Size(); i++) {
         if (*ppArea++ == m_pCurrent)
             return;
     }
@@ -172,7 +173,7 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
         oCur = oNext;
         oNext++;
         TBOOL bFound = TFALSE;
-        for (TINT i = 0; i < pOldNames->Size(); i++) {
+        for (i = 0; i < pOldNames->Size(); i++) {
             if (oCur->m_oName.CompareNoCase(*pOldNames->At(i), -1) == 0) {
                 bFound = TTRUE;
                 break;

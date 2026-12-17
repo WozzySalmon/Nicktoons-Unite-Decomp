@@ -417,6 +417,7 @@ void TUnk7F21D4E8::Unk7F21D60C()
 // the loop) and the new node in two registers.
 void TUnk7F21D4E8::Unk7F21D8F0()
 {
+    TINT i;
     ASysShader *pShader = ASysShader::ms_pSingleton;
     if (lbl_80195E00 < m_oListA14.Count()) {
         while (m_oListA14.Count() > lbl_80195E00) {
@@ -425,7 +426,7 @@ void TUnk7F21D4E8::Unk7F21D8F0()
                 delete pNode;
         }
     } else {
-        for (TINT i = m_oListA14.Count(); i < lbl_80195E00; i++) {
+        for (i = m_oListA14.Count(); i < lbl_80195E00; i++) {
             TUnkFxNodeA *pNode = new TUnkFxNodeA;
             pNode->m_pMesh = pShader->CreateMesh(TNULL);
             if (pNode->m_pMesh) {
@@ -449,7 +450,6 @@ void TUnk7F21D4E8::Unk7F21D8F0()
         }
     }
     if (m_oUnk78.m_pValue == TNULL) {
-        TINT i;
         TINT iTotal = 0;
         for (i = 0; i < m_oListB24.Count(); i++)
             iTotal += Unk7F21D1F4(i)->m_iObjects;

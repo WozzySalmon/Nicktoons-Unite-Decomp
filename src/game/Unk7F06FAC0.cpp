@@ -767,6 +767,7 @@ void TUnk80195960::Unk7F071FC8()
 // 0x3C4 (touched, fading to 0.2), 0x3CC (faded) and 0x3D4 (fading back in).
 void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
 {
+    TUnk7F06FAC0Node *pNode;
     TFadeList::Iterator itNode;
     TFadeList::Iterator itEnd;
     itNode = m_oUnk3C4.Begin();
@@ -787,7 +788,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < oHits.Unk7F00FCA4(); i++) {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)oHits.m_aHits[i].m_iUnk10;
         if (pEntity != TNULL && (pEntity->m_ucUnkB8 & 2) != 0) {
-            TUnk7F06FAC0Node *pNode = (TUnk7F06FAC0Node *)pEntity->m_pUnkBCList;
+            pNode = (TUnk7F06FAC0Node *)pEntity->m_pUnkBCList;
             if (pNode == TNULL) {
                 if (m_oUnk3DC.IsEmpty())
                     pNode = new TUnk7F06FAC0Node();
@@ -808,7 +809,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
 
     itNode = m_oUnk3C4.Begin();
     while (itNode != m_oUnk3C4.End()) {
-        TUnk7F06FAC0Node *pNode = itNode;
+        pNode = itNode;
         ++itNode;
         if (pNode->m_iUnk10 == 0) {
             pNode->Remove();
@@ -826,7 +827,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
 
     itNode = m_oUnk3CC.Begin();
     while (itNode != m_oUnk3CC.End()) {
-        TUnk7F06FAC0Node *pNode = itNode;
+        pNode = itNode;
         ++itNode;
         if (pNode->m_iUnk10 == 0) {
             pNode->Remove();
@@ -837,7 +838,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
 
     itNode = m_oUnk3D4.Begin();
     while (itNode != m_oUnk3D4.End()) {
-        TUnk7F06FAC0Node *pNode = itNode;
+        pNode = itNode;
         ++itNode;
         pNode->m_fValue += a_fDeltaTime;
         if (!(pNode->m_fValue < 1.0f)) {
