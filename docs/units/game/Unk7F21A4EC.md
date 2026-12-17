@@ -77,6 +77,6 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   (`// FRAMEGAP:` in the source). Tried: `T temp = a` and `T temp(a)` in
   TSwapValues, `aUV` built with an initialiser list, and `aUV` declared at
   the top. None helped.
-- `fn_7F21AFE0` (`Render`, 6 differing): sched1 puts the glow picture's
-  `m_pFloats54` load after the `fdivs` (the original puts it before), so the
-  `m_pUnk90` load gets `r11` instead of sharing `r9`.
+- `fn_7F21AFE0` (`Render`) verifies with one `TFLOAT *` for both corner
+  arrays (m_pUnk90's, then reassigned to m_pUnk94's); separate pointer
+  locals gave the intermediate loads `r11`.
