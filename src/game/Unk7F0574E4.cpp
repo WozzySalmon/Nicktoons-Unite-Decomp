@@ -114,11 +114,12 @@ void TUnk7F055728::Unk7F057650()
     TVector4 vDirection = lbl_80195864->m_vNormal;
     vDirection.w = 0.0f;
     vDirection.Normalise();
-    mDirection.AsBasisVector4(BASISVECTOR_RIGHT) = vDirection;
+    mDirection.SetBasisVector4(BASISVECTOR_RIGHT, vDirection);
     pRenderer->SetLightDirectionMatrix(mDirection);
-    TVector4 vColour((TFLOAT)(TINT)lbl_80195864->m_aucDest0[0] * (1.0f / 255.0f),
-                     (TFLOAT)(TINT)lbl_80195864->m_aucDest0[1] * (1.0f / 255.0f),
-                     (TFLOAT)(TINT)lbl_80195864->m_aucDest0[2] * (1.0f / 255.0f), 0.0f);
+    const TUINT8 *pColour = lbl_80195864->m_aucDest0;
+    TVector4 vColour((TFLOAT)(TINT)pColour[0] * (1.0f / 255.0f),
+                     (TFLOAT)(TINT)pColour[1] * (1.0f / 255.0f),
+                     (TFLOAT)(TINT)pColour[2] * (1.0f / 255.0f), 0.0f);
     mColour.SetBasisVector4(BASISVECTOR_RIGHT, vColour);
     pRenderer->SetLightColourMatrix(mColour);
 }

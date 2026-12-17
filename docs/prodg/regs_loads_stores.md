@@ -994,3 +994,11 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   where a `TUINT8 *pSrc` gives `lwzx r9,r5,r0`. A byte load without a
   shift keeps the buffer first (`lbzx r0,r5,r9`). TUnk7F2B45F4's mipmap
   builder (`Unk7F2B4DB8`) matched this way.
+- **A pointer to a member byte array:** when the original reads the first
+  byte at the full offset (`lbz r0,0x24(r9)`), then makes the array's
+  address (`addi r9,r9,0x24`) and reads the others from it (`lbz r11,1(r9)`),
+  the source took a pointer to the array first (`const TUINT8 *pColour =
+  p->m_aucDest0;` then `pColour[0..2]`). Indexing the member each time folds
+  every offset into the loads (Unk7F0574E4 `fn_7F057650`, with
+  `m.SetBasisVector4(i, v)` instead of `m.AsBasisVector4(i) = v`, which
+  kept `&v` in a saved register across the `Normalise` call).

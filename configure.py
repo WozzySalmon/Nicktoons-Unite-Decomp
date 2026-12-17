@@ -1094,7 +1094,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F054400.cpp"),
             Object(Matching, "game/AMultiViewportManager.cpp"),
             Object(NonMatching, "game/TUnk7F055728.cpp"),
-            Object(NonMatching, "game/Unk7F0574E4.cpp"),
+            Object(Matching, "game/Unk7F0574E4.cpp"),
             Object(NonMatching, "game/TUnk7F057970.cpp"),
             Object(Matching, "game/TUnk7F059C10.cpp"),
             Object(Matching, "game/TUnk7F05A498.cpp"),
