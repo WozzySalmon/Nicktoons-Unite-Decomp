@@ -30,3 +30,23 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   converts all four bytes (alpha first) before multiplying, ours converts
   and multiplies each byte in turn.
 
+
+## fn_7F1E03A8: 13 of 424 differ (5 of 6 functions verify)
+
+- `Unk7F1E0024` and the unit's `.rodata` pool now match; fn_7F1E03A8 is
+  the last function. Found since: the colour fade unpacks the bytes as ints,
+  scales the alpha in place first (`fAlpha = fAlpha * (1.0f / 255.0f) *
+  (TFLOAT)iA`, one variable assigned twice), then red, green and blue; the
+  query's centre carries the radius (`vCentre.w = fRadius`).
+- Left (scheduling and allocation only):
+  - `fmr f1,f31` comes before `li r8,500` in the original. The first
+    scheduler pass ties them; the original's order fits an f1 source that
+    dies there (a separate argument copy), but an inline wrapper's
+    parameter copy, `vCentre.w` as the argument and the statement orders
+    all fold back to `fRadius`.
+  - The six hoisted class addresses get r18-r23 in another order. Global
+    allocation sorts them by `3 / live length`: ours have 500-510
+    (IceCube gets priority 60, r23); the original's order needs the loop
+    about 9 instructions longer at the first scheduling pass (IceCube at
+    518, all of them 57 but ANTCharEntity 56), with the same final code.
+    `GetClass()->IsA` keeps a class address in the loop (worse).
