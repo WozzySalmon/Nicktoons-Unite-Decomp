@@ -83,8 +83,7 @@ void APropShieldGenerator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     TPString8 oType;
     a_pProperties->Unk7F06A0D4(oType, "Type");
-    const TString8 *pType = oType.m_pPtr ? &oType.m_pPtr->m_oString : &TPString8::ms_sEmpty;
-    TString8 strType(pType->m_pBuffer);
+    TString8 strType(oType.GetString(), TNULL);
     strType = strType.MakeLower();
     Unk7F136F08(strType);
 
@@ -93,77 +92,72 @@ void APropShieldGenerator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TString8 strTerminal = "powersourceterminal_" + strType;
     strType += "powersource";
+    TString8 strFx = "fx_" + strType;
     TString8 strAdd = ("fx_" + strType) + "add";
     TString8 strGlow = ("fx_" + strType) + "glow";
     TString8 strPulse = ("fx_" + strType) + "pulse";
     TString8 strPulseAdd = ("fx_" + strType) + "pulseadd";
 
+    TUnk7F02132C *pTable = TUnk7F02132C::ms_pSingleton;
     void *pFound;
     {
         TPString8 oTerminal = TPString8::Create(TUnk80196050::GetTPString8Pool(), strTerminal);
-        pFound = TUnk80195678::ms_pSingleton->Unk7F021938(&oTerminal);
+        pFound = pTable->Unk7F021938(&oTerminal);
     }
-    if (pFound == TNULL)
-        m_pAnimD0 = TUnk80195678::ms_pSingleton->Unk7F021524(strTerminal.m_pBuffer, (TINT)this, 0);
-    else
-        m_pAnimD0 = TUnk80195678::ms_pSingleton->Unk7F02149C(pFound, (TINT)this, 0);
-
-    {
-        TRef<AModelInstance> refModel = m_pAnimD0->GetModelRef();
-        m_oListenerD4.Connect(&refModel->m_oEmitter8, this, Unk7F084F6C, 0);
+    if (pFound == TNULL) {
+        m_pAnimD0 = pTable->Unk7F021524(strTerminal.m_pBuffer, (TINT)this, 0);
+        if (m_pAnimD0) {
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+        }
+    } else {
+        m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
     }
 
     Unk7F08461C(1);
 
     if (!m_pUnk178) {
-        m_pUnk178 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strAdd);
+        m_pUnk178 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strFx);
         m_pUnk178->Unk7F05C808();
         m_pUnk178->Unk7F05C010(1);
         m_pUnk178->Unk7F05BBDC(TMatrix44::IDENTITY);
         m_pUnk178->Unk7F05CEC8(0, 0);
     }
     if (!m_pUnk17C) {
-        m_pUnk17C = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strGlow);
+        m_pUnk17C = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strAdd);
         m_pUnk17C->Unk7F05C808();
         m_pUnk17C->Unk7F05C010(1);
         m_pUnk17C->Unk7F05BBDC(TMatrix44::IDENTITY);
         m_pUnk17C->Unk7F05CEC8(0, 0);
     }
     if (!m_pUnk180) {
-        m_pUnk180 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strPulse);
+        m_pUnk180 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strGlow);
         m_pUnk180->Unk7F05C808();
         m_pUnk180->Unk7F05C010(1);
         m_pUnk180->Unk7F05BBDC(TMatrix44::IDENTITY);
-        m_pUnk180->Unk7F05CEC8(0, 0);
         m_pUnk180->m_uiUnk14 |= 0x10;
         m_pUnk180->Unk7F05D584(TVector4::VEC_NEGY);
     }
     if (!m_pUnk184) {
-        m_pUnk184 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strPulseAdd);
+        m_pUnk184 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strPulse);
         m_pUnk184->Unk7F05C808();
         m_pUnk184->Unk7F05C010(1);
         m_pUnk184->Unk7F05BBDC(TMatrix44::IDENTITY);
     }
-    if (!m_apUnk188[0]) {
-        m_apUnk188[0] = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strAdd);
-        m_apUnk188[0]->Unk7F05C808();
-        m_apUnk188[0]->Unk7F05C010(1);
-        m_apUnk188[0]->Unk7F05BBDC(TMatrix44::IDENTITY);
-    }
-    if (!m_apUnk188[1]) {
-        m_apUnk188[1] = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strAdd);
-        m_apUnk188[1]->Unk7F05C808();
-        m_apUnk188[1]->Unk7F05C010(1);
-        m_apUnk188[1]->Unk7F05BBDC(TMatrix44::IDENTITY);
+    for (TINT i = 0; i < 2; i++) {
+        if (!m_apUnk188[i]) {
+            m_apUnk188[i] = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strPulseAdd);
+            m_apUnk188[i]->Unk7F05C808();
+            m_apUnk188[i]->Unk7F05C010(1);
+            m_apUnk188[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        }
     }
 
     TMatrix44 mBone = TMatrix44::IDENTITY;
-    {
-        TRef<AModelInstance> refAnimModel = m_pAnimD0->GetModelRef();
-        TString8 strBone("dummy02");
-        TINT iBone = refAnimModel->Unk7F05C1C0(strBone);
-        refAnimModel->Unk7F05C214(iBone, mBone);
-    }
+    TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("dummy02"));
+    m_pAnimD0->GetModelRef()->Unk7F05C214(iBone, mBone);
 
     TVector4 vShieldPosition = mBone.GetTranslation();
     TFLOAT fY = vShieldPosition.y;
@@ -176,7 +170,7 @@ void APropShieldGenerator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         m_oUnk1A4.Set(1.5f, 0.0f);
         if (m_pUnk17C)
             m_pUnk17C->Unk7F05CD80(1);
-        m_pUnk1C8 = new AShieldCalamitousVlad(0, vShieldPosition);
+        m_pUnk1C8 = new AShieldCalamitousVlad((TINT)this, vShieldPosition);
         break;
     case 2:
         m_oUnk190.Set(1.0f, 0.0f);
@@ -209,16 +203,11 @@ void APropShieldGenerator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
-    TVector4 vColour(1.7f, 1.7f, 1.7f, 1.0f);
-    Unk7F082B04(vColour);
+    Unk7F082B04(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
     Unk7F0827A0();
-    if (m_pUnk20)
-        m_pUnk20->m_vUnk20 = vColour;
+    m_pUnk20->SetUnk20(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
 
-    {
-        TRef<AModelInstance> refAnimModel = m_pAnimD0->GetModelRef();
-        refAnimModel->Unk7F05D0AC();
-    }
+    m_pAnimD0->GetModelRef()->Unk7F05D0AC();
 }
 
 void APropShieldGenerator::Unk7F084118(const TVector4 &a_rcPosition)

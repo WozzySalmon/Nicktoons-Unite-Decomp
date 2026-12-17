@@ -837,7 +837,7 @@ config.libs = [
             Object(Matching, "game/ADamageBarrier.cpp"),
             Object(Matching, "game/Unk7F13ED24.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/APropDoor.cpp"),
-            Object(NonMatching, "game/Unk7F135708.cpp"),
+            Object(Matching, "game/Unk7F135708.cpp"),
             Object(Matching, "game/AProjectileVladFastAttackMissile.cpp"),
             Object(Matching, "game/APhaseSoldierBehaviour.cpp"),
             Object(Matching, "game/AFleabotBossBehaviour.cpp"),
