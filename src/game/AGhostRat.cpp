@@ -224,9 +224,7 @@ TBOOL AGhostRat::Unk7F0F7E94()
 void AGhostRat::Unk7F0F7F00()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    TINT iZero = 0;
-
-    Unk7F07F5BC(iZero);
+    Unk7F07F5BC(0);
     pChar->m_iUnk164 = Unk7F0803CC() & ~4;
     Unk7F0C07D8();
 
