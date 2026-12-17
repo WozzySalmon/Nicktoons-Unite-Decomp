@@ -400,6 +400,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:815` — `mr r3, rThis` before the first call: the original has an early return (a label before the call), not the body inside an `if`
 - `loops_branches_sched.md:822` — `return` instead of `break` in a case ending like an earlier early return: the copies cross-jump as in the original
 - `loops_branches_sched.md:830` — packing four float channels into a colour: convert into locals first when the alpha's `lwz` comes before the first `or` (scheduler tie broken by insn order)
+- `loops_branches_sched.md:851` — a store with extra dependents wins a scheduling tie: the pending-list flush after 33 memory accesses (anti deps on every later access)
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

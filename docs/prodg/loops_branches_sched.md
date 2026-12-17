@@ -847,3 +847,18 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   store has 16 through the anti dependence on the z channel's reload of
   `f0`, the `0.0f` load 12), moving statements can't flip the order; the
   original's dependence graph differs.
+
+- **A store with too many dependents: the scheduler's pending-list
+  flush.** `sched_analyze` keeps lists of the memory reads and writes since
+  the last call or flush; at the first store after they reach 33 entries
+  it flushes them (`flush_pending_lists`). That store then depends on every
+  pending access, and every later memory access in the block depends on it
+  (anti dependences even for distinct stack offsets). The extra dependents
+  win `rank_for_schedule`'s key 4 when priorities tie, so the flushing
+  store is issued before an equally urgent load
+  (APropGeneratorMain::Unk7F12E6C4: the row copy's `stw r11,32(r1)`, uid
+  1903, 6 dependents, beats `lfs f0,24(r1)`, 4; the original has the load
+  first, so its flush fell on another store). `tools/schedrank.py` shows
+  the counts; a flush point is a store whose later stores to other offsets
+  list it as `REG_DEP_ANTI` in a `-dR` dump. The flush point moves with the
+  number of memory accesses before it in the pass's input order.
