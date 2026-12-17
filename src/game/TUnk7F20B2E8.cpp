@@ -69,9 +69,7 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkC8 = TNULL;
     m_pUnkCC = TNULL;
     m_pUnkD0 = TNULL;
-    m_uiUnkD4 = 0xFF;
-    TFLOAT fZero = 0.0f;
-    TFLOAT fScale = 255.0f;
+    m_uiUnkD4 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
     TUnk7F2AECAC *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
     TUnk7F2AECAC *pBack = T2GUITextureSectionManager::GetTextureSection("SelectArrowBack");
@@ -80,27 +78,27 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
 
     m_pUnkBC = new TUnk7F20E260();
     m_pUnkBC->Unk7F20E338(fW, fH);
-    m_pUnkBC->m_iUnk30 = m_pUnkBC->m_iUnk2C = 4;
+    m_pUnkBC->SetAttachment(4, 4);
     m_pUnkBC->Unk7F20E35C(pSection);
-    m_pUnkBC->m_uiFlags |= 1;
+    m_pUnkBC->Show();
     m_pUnkBC->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkBC->m_fUnk80 = pBlock->m_fUnkD8;
 
     m_pUnkC0 = new TUnk7F2AE5C0();
     m_pUnkC0->Unk7F2AE640(fW * pBlock->m_fUnk150, fH);
-    m_pUnkC0->m_iUnk30 = m_pUnkC0->m_iUnk2C = 3;
+    m_pUnkC0->SetAttachment(3, 3);
     m_pUnkC0->m_iUnk3C = 0;
-    m_pUnkC0->m_uiFlags |= 1;
+    m_pUnkC0->Show();
     m_pUnkC0->AddChildTail(m_pUnkBC);
 
     TFLOAT fBackW = pBack->GetWidth();
     TFLOAT fBackH = pBack->GetHeight();
     m_pUnkC4 = new TUnk7F20E260();
     m_pUnkC4->Unk7F20E338(fBackW, fBackH);
-    m_pUnkC4->m_iUnk30 = m_pUnkC4->m_iUnk2C = 4;
+    m_pUnkC4->SetAttachment(4, 4);
     m_pUnkC4->Unk7F20E35C(pBack);
-    m_pUnkC4->m_uiFlags |= 1;
-    m_uiUnkD4 = (TINT)(pBlock->m_fUnk124 * fScale) << 24 | (TINT)(pBlock->m_fUnk128 * fScale) << 16 | (TINT)(pBlock->m_fUnk12C * fScale) << 8 | 0xFF;
+    m_pUnkC4->Show();
+    m_uiUnkD4 = Unk7F211480Colour(pBlock->m_fUnk124, pBlock->m_fUnk128, pBlock->m_fUnk12C, 1.0f);
     m_pUnkC4->m_oPicture.m_iUnk3C = m_uiUnkD4;
     m_pUnkC4->m_uiUnk60 = m_uiUnkD4;
     m_pUnkC4->m_fUnk54 = pBlock->m_fUnk130;
@@ -114,18 +112,18 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     fH = pBar->GetHeight();
     m_pUnkC8 = new TUnk7F20E260();
     m_pUnkC8->Unk7F20E338(fW, fH);
-    m_pUnkC8->m_iUnk30 = m_pUnkC8->m_iUnk2C = 4;
+    m_pUnkC8->SetAttachment(4, 4);
     m_pUnkC8->Unk7F20E35C(pBar);
-    m_pUnkC8->m_uiFlags |= 1;
-    m_pUnkC8->Unk11((TINT)(pBlock->m_fUnk64 * fScale) << 24 | (TINT)(pBlock->m_fUnk68 * fScale) << 16 | (TINT)(pBlock->m_fUnk6C * fScale) << 8 | 0xFF);
+    m_pUnkC8->Show();
+    m_pUnkC8->Unk11(Unk7F211480Colour(pBlock->m_fUnk64, pBlock->m_fUnk68, pBlock->m_fUnk6C, 1.0f));
     m_pUnkC8->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkC8->m_fUnk80 = pBlock->m_fUnkD8;
 
     m_pUnkCC = new TUnk7F2AE5C0();
     m_pUnkCC->Unk7F2AE640(fW * pBlock->m_fUnk154, fH);
-    m_pUnkCC->m_iUnk30 = m_pUnkCC->m_iUnk2C = 5;
+    m_pUnkCC->SetAttachment(5, 5);
     m_pUnkCC->m_iUnk3C = 0;
-    m_pUnkCC->m_uiFlags |= 1;
+    m_pUnkCC->Show();
     m_pUnkCC->AddChildTail(m_pUnkC8);
 
     TUnk7F2AECAC *pCircle = T2GUITextureSectionManager::GetTextureSection("CircleBlob");
@@ -133,21 +131,12 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     fH = pCircle->GetHeight();
     m_pUnkD0 = new TUnk7F20E260();
     m_pUnkD0->Unk7F20E338(fW, fH);
-    m_pUnkD0->m_iUnk30 = m_pUnkD0->m_iUnk2C = 3;
+    m_pUnkD0->SetAttachment(3, 3);
     m_pUnkD0->Unk7F20E35C(pCircle);
-    m_pUnkD0->m_uiFlags |= 1;
+    m_pUnkD0->Show();
     m_pUnkD0->SetDimensions(fW * pBlock->m_fUnk14C, fH * pBlock->m_fUnk14C);
-    m_pUnkD0->Unk11((TINT)(pBlock->m_fUnk158 * fScale) << 24 | (TINT)(pBlock->m_fUnk15C * fScale) << 16 | (TINT)(pBlock->m_fUnk160 * fScale) << 8 | 0xFF);
-    T2GUITransform *pTransform = &m_pUnkD0->m_oTransform;
-    TFLOAT fIconScale = pBlock->m_fUnk164;
-    T2GUITransform oScale;
-    oScale.m_aVectors[0].x = fIconScale;
-    oScale.m_aVectors[0].y = fZero;
-    oScale.m_aVectors[1].x = fZero;
-    oScale.m_aVectors[1].y = fIconScale;
-    oScale.m_aVectors[2].x = fZero;
-    oScale.m_aVectors[2].y = fZero;
-    pTransform->PreMultiply(oScale);
+    m_pUnkD0->Unk11(Unk7F211480Colour(pBlock->m_fUnk158, pBlock->m_fUnk15C, pBlock->m_fUnk160, 1.0f));
+    m_pUnkD0->m_oTransform.Scale(pBlock->m_fUnk164, pBlock->m_fUnk164);
     m_pUnkD0->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkD0->m_fUnk80 = pBlock->m_fUnkD8;
 

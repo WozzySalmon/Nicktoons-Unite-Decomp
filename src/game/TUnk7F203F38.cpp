@@ -63,11 +63,10 @@
 
 TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
 {
-    TFLOAT fScale = 255.0f;
     m_iUnkB4 = a_iUnk;
     m_pUnkB8 = TNULL;
     m_pUnkBC = TNULL;
-    m_uiUnkC0 = 0xFF;
+    m_uiUnkC0 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     m_pUnkC4 = TNULL;
     m_pUnkC8 = TNULL;
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
@@ -75,12 +74,12 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
 
     m_pUnkB8 = new TUnk7F20E260();
     m_pUnkB8->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 0;
+    m_pUnkB8->SetAttachment(0, 0);
     m_pUnkB8->Unk7F20E35C(pEntry);
-    m_pUnkB8->m_uiFlags |= 1;
+    m_pUnkB8->Show();
     m_pUnkB8->m_fUnk84 = pBlock->m_fUnkB0;
     m_pUnkB8->m_fUnk80 = pBlock->m_fUnkB4;
-    TUINT32 uiColour = (TINT)(pBlock->m_fUnkC0 * fScale) << 24 | (TINT)(pBlock->m_fUnkC4 * fScale) << 16 | (TINT)(pBlock->m_fUnkC8 * fScale) << 8 | 0xFF;
+    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnkC0, pBlock->m_fUnkC4, pBlock->m_fUnkC8, 1.0f);
     m_pUnkB8->m_uiUnk5C = uiColour;
     m_pUnkB8->m_uiUnk58 = uiColour;
     m_pUnkB8->m_uiUnk60 = 0xFF;
@@ -90,12 +89,12 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
 
     m_pUnkBC = new TUnk7F20E260();
     m_pUnkBC->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkBC->m_iUnk30 = m_pUnkBC->m_iUnk2C = 0;
+    m_pUnkBC->SetAttachment(0, 0);
     m_pUnkBC->Unk7F20E35C(pEntry);
-    m_pUnkBC->m_uiFlags |= 1;
+    m_pUnkBC->Show();
     m_pUnkBC->m_fUnk84 = pBlock->m_fUnkB0;
     m_pUnkBC->m_fUnk80 = pBlock->m_fUnkB4;
-    uiColour = (TINT)(pBlock->m_fUnkC0 * fScale) << 24 | (TINT)(pBlock->m_fUnkC4 * fScale) << 16 | (TINT)(pBlock->m_fUnkC8 * fScale) << 8 | 0xFF;
+    uiColour = Unk7F211480Colour(pBlock->m_fUnkC0, pBlock->m_fUnkC4, pBlock->m_fUnkC8, 1.0f);
     m_pUnkBC->m_uiUnk5C = uiColour;
     m_pUnkBC->m_uiUnk58 = uiColour;
     m_pUnkBC->m_fUnk54 = pBlock->m_fUnkD0;
@@ -103,23 +102,23 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
 
     m_pUnkC4 = new TUnk7F2AE5C0();
     m_pUnkC4->Unk7F2AE640((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkC4->m_iUnk30 = m_pUnkC4->m_iUnk2C = 0;
+    m_pUnkC4->SetAttachment(0, 0);
     m_pUnkC4->Unk7F2AE710(pEntry);
-    m_pUnkC4->m_uiFlags &= ~1;
+    m_pUnkC4->SetFlag(1, TFALSE);
     TFLOAT fW, fH;
     m_pUnkBC->GetDimensions(fW, fH);
 
     m_pUnkC8 = new TUnk7F2AE5C0();
     m_pUnkC8->Unk7F2AE640(fW, fH);
     m_pUnkC8->m_iUnk3C = 0;
-    m_pUnkC8->m_iUnk30 = m_pUnkC8->m_iUnk2C = 4;
-    m_pUnkC8->m_uiFlags |= 1;
+    m_pUnkC8->SetAttachment(4, 4);
+    m_pUnkC8->Show();
     m_pUnkC8->AddChildTail(m_pUnkC4);
     m_pUnkC8->AddChildTail(m_pUnkB8);
     AddChildTail(m_pUnkC8);
     m_pUnkC8->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW * pBlock->m_fUnk74, fH);
-    m_uiFlags |= 1;
+    Show();
 }
 
 TUnk7F203F38::~TUnk7F203F38()
