@@ -78,60 +78,59 @@ void APropPlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TVector4 vDimensions;
     a_pProperties->Unk7F069EB8(vDimensions, "AABBDimensions");
-    Unk7F084794();
+    Unk7F082B04(vDimensions);
 
     TUnk7F0699C0 *pPath = a_pProperties->Unk7F0699C0("Path");
     if (pPath != TNULL && pPath->m_iUnk08 == 7) {
-        for (TINT i = 0; i < pPath->m_iUnk0C; i++) {
-            const TFLOAT *p = (const TFLOAT *)pPath->m_pUnk10[i];
+        const TFLOAT *pData = (const TFLOAT *)pPath->m_pUnk10;
+        for (TINT i = 0; i < pPath->m_iUnk0C; i += 7) {
             TUnk7F14E150 oEntry;
             oEntry.m_i00 = i;
-            oEntry.m_oUnk10 = TVector4(p[0], p[1], p[2], 1.0f);
-            oEntry.m_af20[0] = p[3];
-            oEntry.m_af20[1] = p[4];
-            oEntry.m_af20[2] = p[5];
-            oEntry.m_af20[3] = p[6];
-            if (__builtin_fabsf(oEntry.m_af20[2]) < g_fEpsilon)
+            TVector4 vPosition;
+            vPosition.x = pData[i];
+            vPosition.y = pData[i + 1];
+            vPosition.z = pData[i + 2];
+            vPosition.w = 1.0f;
+            oEntry.m_oUnk10.m_oPos = vPosition;
+            oEntry.m_af20[0] = pData[i + 3];
+            oEntry.m_af20[1] = pData[i + 4];
+            oEntry.m_af20[2] = pData[i + 5];
+            oEntry.m_af20[3] = pData[i + 6];
+            if (!(__builtin_fabsf(oEntry.m_af20[2]) >= g_fEpsilon))
                 oEntry.m_af20[2] = 0.3f;
-            if (oEntry.m_af20[1] > 0.0f && !(oEntry.m_af20[1] > oEntry.m_af20[3]))
+            if (!(oEntry.m_af20[1] <= 0.0f) && !(oEntry.m_af20[1] > oEntry.m_af20[3]))
                 oEntry.m_af20[3] = oEntry.m_af20[1] - 0.1f;
             m_oEntries.PushBack(oEntry);
         }
+        m_vUnk1A0 = m_oEntries.GetEntries()[0].m_oUnk10.m_oPos;
+
+        for (TINT j = 1; j < m_oEntries.Unk7F0D5074() - 1; j++) {
+            TVector4 vBack;
+            vBack.Substract(m_oEntries.GetEntries()[j - 1].m_oUnk10.m_oPos, m_oEntries.GetEntries()[j].m_oUnk10.m_oPos);
+            vBack.Normalise();
+            TVector4 vForward;
+            vForward.Substract(m_oEntries.GetEntries()[j].m_oUnk10.m_oPos, m_oEntries.GetEntries()[j + 1].m_oUnk10.m_oPos);
+            vForward.Normalise();
+            m_oEntries.GetEntries()[j].m_af20[4] = Unk7F28FEA4(vBack, vForward);
+        }
     }
 
-    for (TINT i = 1; i < m_oEntries.Unk7F0D5074() - 1; i++) {
-        TVector4 vBack, vForward;
-        TUnk7F14E150 *pEntries = m_oEntries.m_pEntries;
-        vBack = pEntries[i - 1].m_oUnk10.m_oPos - pEntries[i].m_oUnk10.m_oPos;
-        vBack.Normalise();
-        vForward = pEntries[i + 1].m_oUnk10.m_oPos - pEntries[i].m_oUnk10.m_oPos;
-        vForward.Normalise();
-        pEntries[i].m_af20[4] = Unk7F28FEA4(vBack, vForward);
-    }
-
-    TBOOL bValue;
-    a_pProperties->Unk7F069CC4(bValue, "Loop");
-    m_iUnk174 = bValue;
-    a_pProperties->Unk7F069CC4(bValue, "Snap");
-    m_iUnk178 = bValue;
+    a_pProperties->Unk7F069CC4(m_iUnk174, "Loop");
+    a_pProperties->Unk7F069CC4(m_iUnk178, "Snap");
     const char *pMode;
     a_pProperties->Unk7F069ED8(pMode, "TriggerBy");
     m_iUnk1D0 = Unk7F14F178(pMode);
     if (m_iUnk1D0 == 0)
         m_iUnk170 = 1;
-    a_pProperties->Unk7F069CC4(bValue, "TriggerOnce");
-    m_iUnk208 = bValue;
+    a_pProperties->Unk7F069CC4(m_iUnk208, "TriggerOnce");
     TINT iSound = -1;
     a_pProperties->Unk7F069AA8(iSound, "PlatformSound");
     m_iUnk24C = iSound;
     a_pProperties->Unk7F069C10(m_fUnk254, "MinSoundDistance");
     a_pProperties->Unk7F069C10(m_fUnk250, "MaxSoundDistance");
 
-    if (m_ucUnkB8 & 2) {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        if (oModel)
-            oModel->Unk7F05C808();
-    }
+    if (TestUnkB8(2))
+        m_pAnimD0->GetModelRef()->Unk7F05C808();
 }
 
 TINT APropPlatform::Unk7F14F178(const char *a_pName)
