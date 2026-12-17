@@ -974,3 +974,20 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   as `End()`'s return slot). Written as two statements (`--it; e =
   it.Value();`) they are read from the frame (`lwz r9,36(r1)`), and the
   load is scheduled earlier (TUnk7F08861C `fn_7F0887D8`).
+- **An inline getter on the right of a compare is loaded first.** For `a <
+  b`, GCC 2.95 expands calls inside an expression before the rest of it
+  (`preexpand_calls`), and an inline getter counts as a call. So
+  `!(m_fSeqTime < pSequence->GetDuration())` loads the duration, then
+  `m_fSeqTime`, and still compares `fcmpu seq, dur`; with the plain member
+  (`pSequence->m_fDuration`) `m_fSeqTime` is loaded first, and writing the
+  operands the other way round (`dur > seq`) swaps the `fcmpu` too. When
+  the original loads a compare's second operand first, try a getter there
+  (TSkeleton `TAnimation::UpdateTime`).
+- **`m_aArray[i].m_fField` in a struct that is not 1, 2, 4 or 8 bytes
+  puts `this+off` in its own register** (`addi r9,r3,4` then `lfsx f0,r9,rI`): when the
+  object is `BLKmode` (not 1, 2, 4 or 8 bytes), expand adds the field's
+  constant offset to the base before the variable index. The original's
+  `slwi; add r9,r3,r9; lfs f0,4(r9)` (index first, offset in the load)
+  needs another source form; `(m_aKeys + i)->m_fTime` and an inline `Key
+  *GetKey(i) { return m_aKeys + i; }` give it with the `add` operands
+  swapped (TSkeleton `GetKeyPair`, still open).

@@ -1266,7 +1266,7 @@ config.libs = [
             Object(Matching, "toshi/TInputInterface.cpp"),
             Object(Matching, "toshi/TInputGCDeviceController.cpp"),
             Object(Matching, "toshi/TInputGCInterface.cpp"),
-            Object(NonMatching, "toshi/TSkeleton.cpp"),
+            Object(NonMatching, "toshi/TSkeleton.cpp", cflags=cflags_game_fastmath),
             Object(NonMatching, "toshi/TString.cpp"),
             Object(Matching, "toshi/TStringManager.cpp"),
             Object(Matching, "toshi/TTask.cpp"),

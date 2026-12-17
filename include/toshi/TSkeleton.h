@@ -109,6 +109,7 @@ public:
 class TSkeletonSequence {
 public:
     TBOOL IsOverlay() const { return m_eFlags & 1; }
+    TFLOAT GetDuration() const { return m_fDuration; }
     TBOOL IsName(const TCHAR *a_szName, TINT a_iLength)
     {
         return m_iNameLength == (TUINT8)a_iLength ? TStringManager::String8CompareNoCase(m_szName, a_szName, a_iLength) == 0 : TFALSE;

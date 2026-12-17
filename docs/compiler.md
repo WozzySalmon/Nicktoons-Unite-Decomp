@@ -143,6 +143,9 @@ To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
   m_fUnkA0 < fEnd)` has the shape (top two `cror un,eq,gt` + `bso`, bottom
   `bso` then `blt`), which the plain build can't give from any form of the
   compare. Has the flag; no matching function changed.
+- `TSkeleton` (Toshi): `TAnimation::UpdateTime` matches only with the flag,
+  and `GetKeyPair`'s two `while` loops have the flag's shape (top `blt` /
+  `bgt`, bottom `cror` + `bso`). Has the flag; no matching function changed.
 - `AFleabotBoss`: `Unk7F07C2F0` matches only with the flag (the threaded
   `if`/`else if` on `vCross.y`). Has the flag; no matching function changed.
 - A later scan (every `NonMatching` unit, with and without the flag) also

@@ -726,7 +726,7 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
     if (pSequence->m_eMode == 0 && !(m_eFlags & Flags_Managed)) {
         if (!(m_fSpeed >= 0.0f) && !(m_fSeqTime >= 0.0f)) {
             m_fSeqTime = pSequence->m_fDuration;
-        } else if (!(m_fSeqTime < pSequence->m_fDuration)) {
+        } else if (!(m_fSeqTime < pSequence->GetDuration())) {
             m_fSeqTime -= fn_7F28FD88(m_fSeqTime / pSequence->m_fDuration) * pSequence->m_fDuration;
             TINT iCount = m_pSkeletonInstance->m_pSkeleton->GetAutoBoneCount();
             for (TINT i = 0; i < iCount; i++)
