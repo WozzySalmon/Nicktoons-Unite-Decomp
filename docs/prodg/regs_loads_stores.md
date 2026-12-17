@@ -116,6 +116,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   - 0x10); p->Virtual();` gives `subi r3,r3,0x10; lwz r9,0x24(r3)`; the same
   cast inline in the call loads the vtable from `q` first (`lwz r9,0x14(r3);
   addi r3,r3,-16`).
+- **A base member read at `0x80(rB)` with `rB = this + 0x10` kept in a
+  saved register:** the class's base (here ANTWorldEntity inside AEnemy, at
+  0x10) is reached through a converted pointer that the virtual calls share,
+  so the member was read through an inline getter of the base
+  (`GetUnk80()`), not written as `m_fUnk80` (which folds to `0x90(r31)`).
+  A `ANTWorldEntity *p = this;` local gives the same addressing but other
+  registers. AMiniFleabot fn_7F0FB6CC: 24 -> 0 with `GetUnk80()` and
+  `GetUnk20()`.
 
 <!-- archive: L678-L694 -->
 - **The high half of a float constant hoisted into a saved register**
