@@ -63,18 +63,15 @@
 
 TUnk7F20A894::TUnk7F20A894()
 {
-    TFLOAT fZero = 0.0f;
-    const TFLOAT fTextScale = 1.0f;
-    TFLOAT fScale = 255.0f;
     m_iUnk108 = -1;
     m_iUnkB4 = 0;
     m_pUnkB8 = TNULL;
     m_pUnkBC = TNULL;
     m_pUnkC0 = TNULL;
-    m_fUnk104 = fZero;
-    m_uiUnk10C = 0xFF;
+    m_fUnk104 = 0.0f;
+    m_uiUnk10C = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     m_iUnk110 = 0;
-    m_fUnk114 = fZero;
+    m_fUnk114 = 0.0f;
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
     m_iUnk108 = TUnk80195D0C::ms_pSingleton->Unk7F1C555C();
     Unk7F0124B0(m_awszUnkC4, 0x20, 0x5D, PPropertyValue(m_iUnk108));
@@ -82,22 +79,15 @@ TUnk7F20A894::TUnk7F20A894()
     m_pUnkB8 = new TUnk7F20E4B0();
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
     m_iUnkB4 = (TINT)pFont;
-    m_pUnkB8->Unk7F20E544((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszUnkC4, fTextScale));
-    m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 4;
-    m_pUnkB8->m_uiFlags |= 1;
-    T2GUITransform *pTransform = &m_pUnkB8->m_oTransform;
-    TFLOAT fHudScale = pBlock->m_fUnk18C;
-    T2GUITransform oTransform;
-    oTransform.m_aVectors[0].x = fHudScale;
-    oTransform.m_aVectors[0].y = fZero;
-    oTransform.m_aVectors[1].x = fZero;
-    oTransform.m_aVectors[1].y = fHudScale;
-    oTransform.m_aVectors[2].x = fZero;
-    oTransform.m_aVectors[2].y = fZero;
-    pTransform->PreMultiply(oTransform);
+    m_pUnkB8->Unk7F20E544((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszUnkC4, 1.0f));
+    m_pUnkB8->SetAttachment(4, 4);
+    m_pUnkB8->SetFlag(1, TTRUE);
+    m_pUnkB8->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
     m_pUnkB8->m_fUnk84 = pBlock->m_fUnk174;
     m_pUnkB8->m_fUnk80 = pBlock->m_fUnk16C;
-    m_pUnkB8->m_uiUnk58 = m_pUnkB8->m_uiUnk5C = (TINT)(pBlock->m_fUnk1A4 * fScale) << 24 | (TINT)(pBlock->m_fUnk1A8 * fScale) << 16 | (TINT)(pBlock->m_fUnk1AC * fScale) << 8 | 0xFF;
+    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk1A4, pBlock->m_fUnk1A8, pBlock->m_fUnk1AC, 1.0f);
+    m_pUnkB8->m_uiUnk5C = uiColour;
+    m_pUnkB8->m_uiUnk58 = uiColour;
     m_pUnkB8->m_fUnk54 = pBlock->m_fUnk1B0;
     TFLOAT fUnusedW, fUnusedH;
     m_pUnkB8->GetDimensions(fUnusedW, fUnusedH);
@@ -109,9 +99,9 @@ TUnk7F20A894::TUnk7F20A894()
     TUnk7F2AECAC *pEntry = Unk7F2AECAC("LivesBit");
     m_pUnkBC = new TUnk7F20E260();
     m_pUnkBC->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkBC->m_iUnk30 = m_pUnkBC->m_iUnk2C = 4;
+    m_pUnkBC->SetAttachment(4, 4);
     m_pUnkBC->Unk7F20E35C(pEntry);
-    m_pUnkBC->m_uiFlags |= 1;
+    m_pUnkBC->SetFlag(1, TTRUE);
     m_pUnkBC->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk174;
     m_pUnkBC->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk16C;
     TFLOAT fW, fH;
@@ -120,9 +110,9 @@ TUnk7F20A894::TUnk7F20A894()
 
     m_pUnkC0 = new TUnk7F2AE5C0();
     m_pUnkC0->Unk7F2AE640(fW * pBlock->m_fUnk194, fH);
-    m_pUnkC0->m_iUnk30 = m_pUnkC0->m_iUnk2C = 3;
+    m_pUnkC0->SetAttachment(3, 3);
     m_pUnkC0->m_iUnk3C = 0;
-    m_pUnkC0->m_uiFlags |= 1;
+    m_pUnkC0->SetFlag(1, TTRUE);
     m_pUnkC0->AddChildTail(m_pUnkB8);
     AddChildTail(m_pUnkBC);
     AddChildTail(m_pUnkC0);
