@@ -74,25 +74,20 @@ void APropFleabossGenerator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     AWorldPropStatic::Unk7F0828CC(a_pProperties);
 
-    for (TUINT i = 0; i < 3; i++) {
+    for (TINT i = 0; i < 3; i++) {
         if (!m_aUnk118[i]) {
-            TString8 strName("fx_fleabossgenimpact");
-            AModelInstance *pModel = lbl_801958A0->Unk7F05F25C(strName);
-            m_aUnk118[i] = pModel;
-            pModel->Unk7F05C010(1);
-            pModel->Unk7F05C808();
-            pModel->Unk7F05BBDC(TMatrix44::IDENTITY);
+            m_aUnk118[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgenimpact"));
+            m_aUnk118[i]->Unk7F05C010(1);
+            m_aUnk118[i]->Unk7F05C808();
+            m_aUnk118[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
         }
     }
 
-    if (m_aUnk118[0]) {
-        TString8 strDummy("dummy05");
-        m_iUnk138 = m_aUnk118[0]->Unk7F05C1C0(strDummy);
-    }
+    if (m_aUnk118[0])
+        m_iUnk138 = m_aUnk118[0]->Unk7F05C1C0(TString8("dummy05"));
 
     if (!m_oUnk110) {
-        TString8 strName("fx_fleabossgencharge");
-        m_oUnk110 = lbl_801958A0->Unk7F05F25C(strName);
+        m_oUnk110 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgencharge"));
         m_oUnk110->Unk7F05C010(1);
         m_oUnk110->Unk7F05BBDC(TMatrix44::IDENTITY);
         m_oUnk110->Unk7F05C808();
@@ -100,8 +95,7 @@ void APropFleabossGenerator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         m_oUnk110->Unk7F05CD80(0);
     }
     if (!m_oUnk114) {
-        TString8 strName("fx_fleabossgenchargeadd");
-        m_oUnk114 = lbl_801958A0->Unk7F05F25C(strName);
+        m_oUnk114 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgenchargeadd"));
         m_oUnk114->Unk7F05C010(1);
         m_oUnk114->Unk7F05BBDC(TMatrix44::IDENTITY);
         m_oUnk114->Unk7F05C808();
@@ -109,16 +103,14 @@ void APropFleabossGenerator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         m_oUnk114->Unk7F05CD80(0);
     }
     if (!m_oUnk124) {
-        TString8 strName("fx_fleabossgenglow");
-        m_oUnk124 = lbl_801958A0->Unk7F05F25C(strName);
+        m_oUnk124 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgenglow"));
         m_oUnk124->Unk7F05C010(1);
         m_oUnk124->Unk7F05C808();
         m_oUnk124->Unk7F05BBDC(TMatrix44::IDENTITY);
         m_oUnk124->m_uiUnk14 |= 0x10;
     }
     if (!m_oUnk128) {
-        TString8 strName("fx_fleabossgensphere");
-        m_oUnk128 = lbl_801958A0->Unk7F05F25C(strName);
+        m_oUnk128 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgensphere"));
         m_oUnk128->Unk7F05C010(1);
         m_oUnk128->Unk7F05C808();
         m_oUnk128->Unk7F05BBDC(TMatrix44::IDENTITY);

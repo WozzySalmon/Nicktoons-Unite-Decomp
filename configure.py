@@ -763,7 +763,7 @@ config.libs = [
             Object(Matching, "game/AFairy.cpp"),
             Object(Matching, "game/APlayerInputComponent.cpp"),
             Object(NonMatching, "game/AProjectileAirBlast.cpp"),
-            Object(NonMatching, "game/APropFleabossGenerator.cpp"),
+            Object(Matching, "game/APropFleabossGenerator.cpp"),
             Object(NonMatching, "game/APropSeesaw.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/TUnk7F1F69B8.cpp"),
             Object(Matching, "game/TUnk7F1F6A24.cpp", cflags=cflags_game_fastmath),
