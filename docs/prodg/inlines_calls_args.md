@@ -232,6 +232,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1035-L1035 -->
 - **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.Unk7F299154(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::Unk7F164210, 16 off until both dot products used `DotProduct3`).
 
+- **Colour bytes taken apart early and packed only after a call**
+  (`srwi rA,c,24; extrwi rB,c,8,8; extrwi rC,c,8,16` among earlier calls,
+  then `slwi/or` after `TMalloc` for a `new T(colour)`): the source unpacked
+  the colour through an inline with reference outputs,
+  `GetComponents(c, iR, iG, iB, iA)` (OpenBarnyard's `TColor` helper), and
+  scaled the alpha in place (`iA = iA * 0.75f`). Plain locals
+  (`TINT iR = (c >> 24) & 0xFF; ...`) or one expression let combine merge
+  the parts into `clrrwi`/`rlwinm` masks or use other registers
+  (TUnk7F20EFA4's constructor: 195 -> 63 differing with this, the
+  vtable fix in `ctors_dtors_abi.md` and `SetAttachment`).
+
 ## Findings from the walk-bar and TGUIElement units
 
 <!-- archive: L1052-L1052 -->

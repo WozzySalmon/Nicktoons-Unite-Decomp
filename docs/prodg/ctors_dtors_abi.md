@@ -73,6 +73,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   not). Two vtable stores in a row in the original mean the base constructor
   does work after its vtable store — put that work in the base constructor, not
   the derived body.
+- **The vtable store comes before the member constructors:** GCC 2.95
+  stores a class's own vtable pointer after its bases are built and before
+  its members are. When the original stores the vtable before calling the
+  constructors of members (`TString16` at 0x3C-0x5C), those members belong
+  to the class with the vtable, not to a base class without one
+  (TUnk7F20EFA4: a made-up base holding all the data stored the vtable
+  after the strings).
 
 <!-- archive: L160-L162 -->
 - **Destructor in-charge flag:** Destructors take a hidden flag (`2` = destroy

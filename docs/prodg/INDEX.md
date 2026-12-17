@@ -66,89 +66,90 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:54` (L142-L147) — Member arrays of a class with a destructor
 - `ctors_dtors_abi.md:62` (L148-L152) — An interface base that declares no destructor
 - `ctors_dtors_abi.md:69` (L153-L159) — Derived constructors and base vtable stores
-- `ctors_dtors_abi.md:78` (L160-L162) — Destructor in-charge flag
-- `ctors_dtors_abi.md:83` (L163-L169) — `if (p) delete p;` is not the same code as `delete p;`
-- `ctors_dtors_abi.md:92` (L170-L175) — Member object vs base class (destructor and constructor shape)
-- `ctors_dtors_abi.md:100` (L176-L179) — Inline vs implicit destructors
-- `ctors_dtors_abi.md:106` (L180-L186) — Implicit destructor of a member's class is called, not inlined
-- `ctors_dtors_abi.md:115` (L187-L189) — Copy constructors with default arguments
-- `ctors_dtors_abi.md:120` (L190-L194) — By-value class parameters
-- `ctors_dtors_abi.md:127` (L195-L198) — Temporaries vs scoped locals
-- `ctors_dtors_abi.md:133` (L199-L201) — File-scope objects
-- `ctors_dtors_abi.md:138` (L202-L205) — `__asm__` labels on destructors
-- `ctors_dtors_abi.md:144` (L206-L208) — Member arrays of a class with a constructor
-- `ctors_dtors_abi.md:149` (L209-L216) — A hand-written fill loop is often an inlined constructor
-- `ctors_dtors_abi.md:159` (L217-L222) — `delete[]` in an inline function
-- `ctors_dtors_abi.md:167` (L223-L228) — Class `operator new`/`delete` that call a free function
-- `ctors_dtors_abi.md:176` (L435-L437) — Inline base-class constructor for member init order
-- `ctors_dtors_abi.md:181` (L506-L514) — Function-local statics
-- `ctors_dtors_abi.md:192` (L525-L529) — Constant tables of classes
-- `ctors_dtors_abi.md:199` (L634-L638) — A static array of pointers filled with `&obj` constants
-- `ctors_dtors_abi.md:205` (L639-L643) — Struct returned by value
-- `ctors_dtors_abi.md:212` (L712-L720) — A class destructor written after the unit's template instances
-- `ctors_dtors_abi.md:224` (L955-L959) — A member object of a class with a renamed destructor
-- `ctors_dtors_abi.md:231` (L960-L966) — Drafts show the automatic destructor calls; don't write them
-- `ctors_dtors_abi.md:240` (L993-L993) — Offering a template instance with an inline destructor
-- `ctors_dtors_abi.md:243` (L1016-L1017) — A member destructor inlined into another
-- `ctors_dtors_abi.md:248` (L1037-L1037) — An explicit empty virtual destructor stores the vtable
-- `ctors_dtors_abi.md:251` (L1041-L1042) — A class with an explicit `__asm__` label on its destructor breaks array destruction
-- `ctors_dtors_abi.md:254` (L1043-L1043) — A non-polymorphic member array of a class with a non-virtual destructor is destroyed with flag 2; a base class gets 0.
-- `ctors_dtors_abi.md:259` (L1054-L1054) — A member struct with a user-declared `operator=` copies field by field; a plain structure is copied
-- `ctors_dtors_abi.md:262` (L1055-L1056) — A static array of strings set from a table in the same static initialiser is: array constructor loop
-- `ctors_dtors_abi.md:267` (L1085-L1085) — Loops over a `T2DList` with the original's `bl Begin; bl End` shape need `Iterator it; Iterator end;
-- `ctors_dtors_abi.md:272` (L1091-L1091) — A float local initialised from a constant in a constructor's mem-initialiser list (`m_fTime(0.0f)`)
-- `ctors_dtors_abi.md:275` (L1096-L1096) — `TString8 oName;` calls the one-argument constructor with a null allocator (`__8TString8P11T2Allocat
-- `ctors_dtors_abi.md:280` (L1100-L1100) — A local `TVector2 v = *p;` (the user-declared copy constructor, float loads and stores through the s
-- `ctors_dtors_abi.md:285` (L1109-L1109) — A **dynamic vector without a virtual destructor** (the word after its five data words is an ordinary
-- `ctors_dtors_abi.md:288` (L1111-L1112) — A constructor that is called out of line by other units (`fn_7F023748`) and builds a global in the s
-- `ctors_dtors_abi.md:293` (L1127-L1127) — A run of zero stores in a constructor body came out rotated
-- `ctors_dtors_abi.md:298` (L1144-L1144) — Two shapes of `TVector4` subtraction
-- `ctors_dtors_abi.md:303` (L1150-L1152) — An object whose class has a user copy constructor is given an 8-byte
-- `ctors_dtors_abi.md:308` (L1153-L1156) — `TDList<T>::Iterator` has an empty destructor and compares through
-- `ctors_dtors_abi.md:316` (L1163-L1164) — `a || b` where both sides build temporaries with destructors adds cleanup
-- `ctors_dtors_abi.md:322` (L1187-L1191) — A `TVector4 v = Func();` constructs in place; the original's copy from a
-- `ctors_dtors_abi.md:329` (L1206-L1208) — Members set in the constructor's mem-initialiser list are stored before
-- `ctors_dtors_abi.md:336` (L1275-L1282) — **A member array of `TString8` (or any class with a destructor) in a
-- `ctors_dtors_abi.md:346` (L1283-L1284) — A struct element with a constructor
-- `ctors_dtors_abi.md:350` (L1317-L1318) — `v.Negate3(v)`
-- `ctors_dtors_abi.md:354` (L1329-L1332) — A class passed by value mangles with `G`
-- `ctors_dtors_abi.md:362` (L1385-L1386) — A by-value accessor
-- `ctors_dtors_abi.md:366` (L1394-L1397) — A one-word clearing loop in a constructor
-- `ctors_dtors_abi.md:374` (L1424-L1425) — Assignment vs initialisation
-- `ctors_dtors_abi.md:378` (L1428-L1429) — Arrays of empty-constructor types
-- `ctors_dtors_abi.md:382` (L1454-L1459) — TRef copy vs TRef from a pointer
-- `ctors_dtors_abi.md:390` (L1473-L1475) — Members a TPString8 member's constructor sets
-- `ctors_dtors_abi.md:397` (L1712-L1714) — Returning a named local
-- `ctors_dtors_abi.md:404` (L1735-L1739) — Splitting a range moves `.ctors`/`.dtors`, `.bss` (`ms_oClass`) and the
-- `ctors_dtors_abi.md:411` (L1759-L1764) — Inline virtuals and template destructors
-- `ctors_dtors_abi.md:421` (L1815-L1819) — **Inline destructors defined in the class are emitted after everything
-- `ctors_dtors_abi.md:428` (L1826-L1831) — A member array destroyed in a singleton destructor
-- `ctors_dtors_abi.md:435` (L1834-L1834) — Order of inline functions that only a vtable needs (end of a unit)
-- `ctors_dtors_abi.md:438` (L1835-L1835) — A base class's vtable and destructor too late at the end of a unit
-- `ctors_dtors_abi.md:441` (L1836-L1836) — `__asm__` labels on class template members are ignored
-- `ctors_dtors_abi.md:444` (L1843-L1843) — How many times a vector result is copied tells the form
-- `ctors_dtors_abi.md:447` (L1856-L1856) — Small structs passed by value
-- `ctors_dtors_abi.md:450` (L1903-L1906) — **A zeroing loop before a constructor's body can be the array's element
-- `ctors_dtors_abi.md:458` (L2072-L2072) — Constructor member order
-- `ctors_dtors_abi.md:461` (L2078-L2078) — A local holding a call result whose argument is a temporary
-- `ctors_dtors_abi.md:466` (L2145-L2147) — `new Block[n]` where `Block` is a struct of 32 elements with a
-- `ctors_dtors_abi.md:473` (L2223-L2226) — An inline constructor whose fields are themselves class objects (here
-- `ctors_dtors_abi.md:479` (L2227-L2231) — With plain `TUINT32` fields in the mem-initialiser list, the same stores
-- `ctors_dtors_abi.md:486` (L2232-L2237) — A struct used both ways may be two types in the original: the slider's
-- `ctors_dtors_abi.md:495` (L2266-L2271) — `delete[] p` of items with a destructor, even an empty inline one, reads
-- `ctors_dtors_abi.md:503` (L2272-L2281) — An empty inline constructor on the items matters even when the `new T[n]`
-- `ctors_dtors_abi.md:516` (L2346-L2354) — Pointer-out stand-ins for by-value returns.
-- `ctors_dtors_abi.md:527` (L2355-L2362) — **A discarded by-value class result: a destructor puts its slot address in
-- `ctors_dtors_abi.md:537` (L2363-L2369) — **An inline iterator's copy constructor decides whether a by-value
-- `ctors_dtors_abi.md:546` (L2380-L2393) — A user-declared copy constructor moves small structs into memory.
-- `ctors_dtors_abi.md:562` (L2417-L2423) — An empty counted loop right after a store is a constructor
-- `ctors_dtors_abi.md:573` (L2461-L2463) — By-value struct return
-- `ctors_dtors_abi.md:580` (L2490-L2491) — `!(x > y)` with an XZ distance
-- `ctors_dtors_abi.md:584` (L2492-L2496) — Returning a vector by value
-- `ctors_dtors_abi.md:591` (L2525-L2529) — Function order
-- `ctors_dtors_abi.md:600` (L2592-L2597) — **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
-- `ctors_dtors_abi.md:610` — A local's destructor right after an error call, then a jump to shared cleanup: a `goto` out of the local's scope
-- `ctors_dtors_abi.md:623` — an inline virtual destructor after the static initialiser: a stripped function used the class's constructor (`TSTRIPPED`); an element type's empty constructor leaves loop notes that end a scheduling region
+- `ctors_dtors_abi.md:76` — The vtable store comes before the member constructors: members built after it belong to the class with the vtable
+- `ctors_dtors_abi.md:85` (L160-L162) — Destructor in-charge flag
+- `ctors_dtors_abi.md:90` (L163-L169) — `if (p) delete p;` is not the same code as `delete p;`
+- `ctors_dtors_abi.md:99` (L170-L175) — Member object vs base class (destructor and constructor shape)
+- `ctors_dtors_abi.md:107` (L176-L179) — Inline vs implicit destructors
+- `ctors_dtors_abi.md:113` (L180-L186) — Implicit destructor of a member's class is called, not inlined
+- `ctors_dtors_abi.md:122` (L187-L189) — Copy constructors with default arguments
+- `ctors_dtors_abi.md:127` (L190-L194) — By-value class parameters
+- `ctors_dtors_abi.md:134` (L195-L198) — Temporaries vs scoped locals
+- `ctors_dtors_abi.md:140` (L199-L201) — File-scope objects
+- `ctors_dtors_abi.md:145` (L202-L205) — `__asm__` labels on destructors
+- `ctors_dtors_abi.md:151` (L206-L208) — Member arrays of a class with a constructor
+- `ctors_dtors_abi.md:156` (L209-L216) — A hand-written fill loop is often an inlined constructor
+- `ctors_dtors_abi.md:166` (L217-L222) — `delete[]` in an inline function
+- `ctors_dtors_abi.md:174` (L223-L228) — Class `operator new`/`delete` that call a free function
+- `ctors_dtors_abi.md:183` (L435-L437) — Inline base-class constructor for member init order
+- `ctors_dtors_abi.md:188` (L506-L514) — Function-local statics
+- `ctors_dtors_abi.md:199` (L525-L529) — Constant tables of classes
+- `ctors_dtors_abi.md:206` (L634-L638) — A static array of pointers filled with `&obj` constants
+- `ctors_dtors_abi.md:212` (L639-L643) — Struct returned by value
+- `ctors_dtors_abi.md:219` (L712-L720) — A class destructor written after the unit's template instances
+- `ctors_dtors_abi.md:231` (L955-L959) — A member object of a class with a renamed destructor
+- `ctors_dtors_abi.md:238` (L960-L966) — Drafts show the automatic destructor calls; don't write them
+- `ctors_dtors_abi.md:247` (L993-L993) — Offering a template instance with an inline destructor
+- `ctors_dtors_abi.md:250` (L1016-L1017) — A member destructor inlined into another
+- `ctors_dtors_abi.md:255` (L1037-L1037) — An explicit empty virtual destructor stores the vtable
+- `ctors_dtors_abi.md:258` (L1041-L1042) — A class with an explicit `__asm__` label on its destructor breaks array destruction
+- `ctors_dtors_abi.md:261` (L1043-L1043) — A non-polymorphic member array of a class with a non-virtual destructor is destroyed with flag 2; a base class gets 0.
+- `ctors_dtors_abi.md:266` (L1054-L1054) — A member struct with a user-declared `operator=` copies field by field; a plain structure is copied
+- `ctors_dtors_abi.md:269` (L1055-L1056) — A static array of strings set from a table in the same static initialiser is: array constructor loop
+- `ctors_dtors_abi.md:274` (L1085-L1085) — Loops over a `T2DList` with the original's `bl Begin; bl End` shape need `Iterator it; Iterator end;
+- `ctors_dtors_abi.md:279` (L1091-L1091) — A float local initialised from a constant in a constructor's mem-initialiser list (`m_fTime(0.0f)`)
+- `ctors_dtors_abi.md:282` (L1096-L1096) — `TString8 oName;` calls the one-argument constructor with a null allocator (`__8TString8P11T2Allocat
+- `ctors_dtors_abi.md:287` (L1100-L1100) — A local `TVector2 v = *p;` (the user-declared copy constructor, float loads and stores through the s
+- `ctors_dtors_abi.md:292` (L1109-L1109) — A **dynamic vector without a virtual destructor** (the word after its five data words is an ordinary
+- `ctors_dtors_abi.md:295` (L1111-L1112) — A constructor that is called out of line by other units (`fn_7F023748`) and builds a global in the s
+- `ctors_dtors_abi.md:300` (L1127-L1127) — A run of zero stores in a constructor body came out rotated
+- `ctors_dtors_abi.md:305` (L1144-L1144) — Two shapes of `TVector4` subtraction
+- `ctors_dtors_abi.md:310` (L1150-L1152) — An object whose class has a user copy constructor is given an 8-byte
+- `ctors_dtors_abi.md:315` (L1153-L1156) — `TDList<T>::Iterator` has an empty destructor and compares through
+- `ctors_dtors_abi.md:323` (L1163-L1164) — `a || b` where both sides build temporaries with destructors adds cleanup
+- `ctors_dtors_abi.md:329` (L1187-L1191) — A `TVector4 v = Func();` constructs in place; the original's copy from a
+- `ctors_dtors_abi.md:336` (L1206-L1208) — Members set in the constructor's mem-initialiser list are stored before
+- `ctors_dtors_abi.md:343` (L1275-L1282) — **A member array of `TString8` (or any class with a destructor) in a
+- `ctors_dtors_abi.md:353` (L1283-L1284) — A struct element with a constructor
+- `ctors_dtors_abi.md:357` (L1317-L1318) — `v.Negate3(v)`
+- `ctors_dtors_abi.md:361` (L1329-L1332) — A class passed by value mangles with `G`
+- `ctors_dtors_abi.md:369` (L1385-L1386) — A by-value accessor
+- `ctors_dtors_abi.md:373` (L1394-L1397) — A one-word clearing loop in a constructor
+- `ctors_dtors_abi.md:381` (L1424-L1425) — Assignment vs initialisation
+- `ctors_dtors_abi.md:385` (L1428-L1429) — Arrays of empty-constructor types
+- `ctors_dtors_abi.md:389` (L1454-L1459) — TRef copy vs TRef from a pointer
+- `ctors_dtors_abi.md:397` (L1473-L1475) — Members a TPString8 member's constructor sets
+- `ctors_dtors_abi.md:404` (L1712-L1714) — Returning a named local
+- `ctors_dtors_abi.md:411` (L1735-L1739) — Splitting a range moves `.ctors`/`.dtors`, `.bss` (`ms_oClass`) and the
+- `ctors_dtors_abi.md:418` (L1759-L1764) — Inline virtuals and template destructors
+- `ctors_dtors_abi.md:428` (L1815-L1819) — **Inline destructors defined in the class are emitted after everything
+- `ctors_dtors_abi.md:435` (L1826-L1831) — A member array destroyed in a singleton destructor
+- `ctors_dtors_abi.md:442` (L1834-L1834) — Order of inline functions that only a vtable needs (end of a unit)
+- `ctors_dtors_abi.md:445` (L1835-L1835) — A base class's vtable and destructor too late at the end of a unit
+- `ctors_dtors_abi.md:448` (L1836-L1836) — `__asm__` labels on class template members are ignored
+- `ctors_dtors_abi.md:451` (L1843-L1843) — How many times a vector result is copied tells the form
+- `ctors_dtors_abi.md:454` (L1856-L1856) — Small structs passed by value
+- `ctors_dtors_abi.md:457` (L1903-L1906) — **A zeroing loop before a constructor's body can be the array's element
+- `ctors_dtors_abi.md:465` (L2072-L2072) — Constructor member order
+- `ctors_dtors_abi.md:468` (L2078-L2078) — A local holding a call result whose argument is a temporary
+- `ctors_dtors_abi.md:473` (L2145-L2147) — `new Block[n]` where `Block` is a struct of 32 elements with a
+- `ctors_dtors_abi.md:480` (L2223-L2226) — An inline constructor whose fields are themselves class objects (here
+- `ctors_dtors_abi.md:486` (L2227-L2231) — With plain `TUINT32` fields in the mem-initialiser list, the same stores
+- `ctors_dtors_abi.md:493` (L2232-L2237) — A struct used both ways may be two types in the original: the slider's
+- `ctors_dtors_abi.md:502` (L2266-L2271) — `delete[] p` of items with a destructor, even an empty inline one, reads
+- `ctors_dtors_abi.md:510` (L2272-L2281) — An empty inline constructor on the items matters even when the `new T[n]`
+- `ctors_dtors_abi.md:523` (L2346-L2354) — Pointer-out stand-ins for by-value returns.
+- `ctors_dtors_abi.md:534` (L2355-L2362) — **A discarded by-value class result: a destructor puts its slot address in
+- `ctors_dtors_abi.md:544` (L2363-L2369) — **An inline iterator's copy constructor decides whether a by-value
+- `ctors_dtors_abi.md:553` (L2380-L2393) — A user-declared copy constructor moves small structs into memory.
+- `ctors_dtors_abi.md:569` (L2417-L2423) — An empty counted loop right after a store is a constructor
+- `ctors_dtors_abi.md:580` (L2461-L2463) — By-value struct return
+- `ctors_dtors_abi.md:587` (L2490-L2491) — `!(x > y)` with an XZ distance
+- `ctors_dtors_abi.md:591` (L2492-L2496) — Returning a vector by value
+- `ctors_dtors_abi.md:598` (L2525-L2529) — Function order
+- `ctors_dtors_abi.md:607` (L2592-L2597) — **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
+- `ctors_dtors_abi.md:617` — A local's destructor right after an error call, then a jump to shared cleanup: a `goto` out of the local's scope
+- `ctors_dtors_abi.md:630` — an inline virtual destructor after the static initialiser: a stripped function used the class's constructor (`TSTRIPPED`); an element type's empty constructor leaves loop notes that end a scheduling region
 
 ### [`rodata_linker.md`](rodata_linker.md) — Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
 
@@ -506,102 +507,103 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:227` (L1030-L1030) — A local that needs a stack slot at its declaration
 - `inlines_calls_args.md:230` (L1033-L1033) — An inline getter on a local keeps `&local` for a later call
 - `inlines_calls_args.md:233` (L1035-L1035) — An inline wrapper's reference parameter keeps `&local` too
-- `inlines_calls_args.md:238` (L1052-L1052) — A converting `static_cast` from a base to a derived pointer adds a null test; `(D *)((TUINT8 *)p - 0
-- `inlines_calls_args.md:243` (L1084-L1084) — A literal bound to a `const T &` (e.g. passed to `TMath::Max`) makes ProDG copy it through a memory
-- `inlines_calls_args.md:246` (L1086-L1086) — `T2DList::Begin()` and `End()` are out-of-line copies (the two-word and four-word functions at the e
-- `inlines_calls_args.md:251` (L1108-L1108) — `extsh r3,r3; mr r11,r3; sth r3,N(rX); cmpwi r11,-1`
-- `inlines_calls_args.md:256` (L1125-L1125) — A temporary passed to an inline function by `const T &` gets its address in a register.
-- `inlines_calls_args.md:261` (L1140-L1140) — The order of a virtual function's float and integer parameters shows in the caller's scheduling.
-- `inlines_calls_args.md:264` (L1141-L1141) — A by-value `TVector4` parameter
-- `inlines_calls_args.md:267` (L1143-L1143) — `a == 5 || a == 6` becomes one range check
-- `inlines_calls_args.md:270` (L1146-L1147) — An override that ignores its arguments still declares them
-- `inlines_calls_args.md:275` (L1157-L1162) — A temporary that an inline member function is called on (`Get().GetId()`,
-- `inlines_calls_args.md:283` (L1165-L1168) — A by-value class parameter: the caller copies a named object to its stack
-- `inlines_calls_args.md:290` (L1171-L1175) — An inline accessor that returns a reference (`const TVector4
-- `inlines_calls_args.md:297` (L1185-L1186) — A literal passed to a `const TFLOAT &` parameter gets a temporary at the
-- `inlines_calls_args.md:303` (L1209-L1213) — A local object constructed in one statement from a `?:` expression (a
-- `inlines_calls_args.md:310` (L1221-L1224) — An inline parameter is not constant-folded, so a helper like
-- `inlines_calls_args.md:317` (L1227-L1230) — Inline constants aren't canonicalised
-- `inlines_calls_args.md:323` (L1231-L1239) — Prologue parameter copies follow the declaration order
-- `inlines_calls_args.md:334` (L1263-L1269) — A local holding the constant isn't canonicalised either
-- `inlines_calls_args.md:343` (L1270-L1274) — `T2Array::operator[]`
-- `inlines_calls_args.md:350` (L1294-L1296) — `p->IsExactly(v[i])`
-- `inlines_calls_args.md:355` (L1308-L1310) — A singleton held in a local
-- `inlines_calls_args.md:360` (L1311-L1313) — A flag computed in an inline helper
-- `inlines_calls_args.md:365` (L1314-L1316) — Pointer parameters
-- `inlines_calls_args.md:372` (L1356-L1358) — Reading a member vector through a `const T &` local
-- `inlines_calls_args.md:377` (L1361-L1364) — Bit-field setters on a `u16`
-- `inlines_calls_args.md:382` — An unsigned bit-field read through a `TUINT16`/`TUINT8` getter is a shift (record-form `srwi.` test), through `TUINT32` an extract
-- `inlines_calls_args.md:392` (L1382-L1383) — `TObject::IsA` inline vs `GetClass()->IsA(...)`
-- `inlines_calls_args.md:396` (L1389-L1393) — The base conversion of `this` has no null check.
-- `inlines_calls_args.md:405` (L1426-L1427) — An if/else with two `operator-` expansions
-- `inlines_calls_args.md:409` (L1438-L1446) — A field reached through an inline accessor that returns a reference
-- `inlines_calls_args.md:420` (L1447-L1450) — **Calling a method and then storing a field on one array element in a
-- `inlines_calls_args.md:426` (L1451-L1453) — **A temporary passed to an inline operator's `const &` parameter is
-- `inlines_calls_args.md:431` (L1470-L1472) — Inside a `new` expression the allocation comes first
-- `inlines_calls_args.md:438` (L1546-L1551) — An inline helper changes load order against written-out code.
-- `inlines_calls_args.md:446` (L1552-L1555) — **Call an inline on the member itself, not through a local pointer to the
-- `inlines_calls_args.md:454` (L1594-L1597) — Keep such helpers out of class headers.
-- `inlines_calls_args.md:460` (L1598-L1603) — A by-value return through an inline helper gives two struct copies.
-- `inlines_calls_args.md:468` (L1632-L1634) — Deferred inline functions are emitted in source order
-- `inlines_calls_args.md:474` (L1646-L1648) — `TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.
-- `inlines_calls_args.md:479` (L1649-L1657) — A reference cast has no null check.
-- `inlines_calls_args.md:488` — A virtual call on a reference cast loads the vtable from the unadjusted pointer (bind a named reference to load it after the `subi`)
-- `inlines_calls_args.md:495` — `TMath::Max(a, b)` / `Min(a, b)` argument order shows in the compare
-- `inlines_calls_args.md:501` — largest of three compared per arm: `!(a <= b) ? Max(a, c) : Max(b, c)` through a const reference, not `Max(Max(a, b), c)`
-- `inlines_calls_args.md:510` (L1658-L1661) — Argument order follows variables, not literals.
-- `inlines_calls_args.md:516` (L1662-L1668) — One call, arguments set in both arms
-- `inlines_calls_args.md:525` (L1671-L1680) — **Inline members of a class with a vtable are emitted in that class's
-- `inlines_calls_args.md:539` (L1715-L1718) — A by-value inline parameter is copied into its own slot;
-- `inlines_calls_args.md:547` (L1797-L1802) — OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`
-- `inlines_calls_args.md:555` (L1803-L1807) — **Adding an inline function to a widely included header renumbers
-- `inlines_calls_args.md:562` (L1833-L1833) — A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`
-- `inlines_calls_args.md:565` (L1837-L1837) — Out-of-line-looking functions mixed in with template instances at the end of a unit
-- `inlines_calls_args.md:568` (L1839-L1839) — Template functions another unit calls, in a `-fno-repo` unit
-- `inlines_calls_args.md:571` (L1842-L1842) — Subtracting the translation through `GetTranslation()`
-- `inlines_calls_args.md:574` (L1848-L1848) — A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call
-- `inlines_calls_args.md:577` (L1850-L1850) — An unchecked downcast that is then tested
-- `inlines_calls_args.md:580` (L1853-L1853) — A reference-returning helper passed straight as an argument
-- `inlines_calls_args.md:583` (L1885-L1895) — An inline helper that returns a value costs a register copy
-- `inlines_calls_args.md:596` (L1914-L1917) — **Copying a member through a const-reference accessor changes the load
-- `inlines_calls_args.md:602` (L1934-L1938) — A class returned by value ends with `mr r3, rN`
-- `inlines_calls_args.md:609` (L1939-L1946) — **An inline accessor in a call's argument list is evaluated before the
-- `inlines_calls_args.md:621` (L2073-L2073) — Address of a member kept in a register
-- `inlines_calls_args.md:624` (L2076-L2076) — Two-level clamp written per component
-- `inlines_calls_args.md:629` (L2187-L2192) — **Constants passed to inline functions inside a loop end up in saved
-- `inlines_calls_args.md:637` (L2193-L2198) — **Copying x, y and z of a local vector through a reference keeps each
-- `inlines_calls_args.md:645` (L2208-L2212) — No anonymous structs in GCC 2.95 C++
-- `inlines_calls_args.md:654` (L2240-L2247) — An inline helper that writes through pointer parameters
-- `inlines_calls_args.md:665` (L2289-L2298) — **Copy-initialising a local struct from a reference stores through the
-- `inlines_calls_args.md:677` (L2311-L2314) — `(const TVector3 &)v` vs `v.AsVector3()` as a call argument
-- `inlines_calls_args.md:683` (L2315-L2321) — **A matrix copied to a local and passed to the next call: an inline
-- `inlines_calls_args.md:692` (L2331-L2345) — **A local saved and restored around a call: plain assignments keep its
-- `inlines_calls_args.md:711` (L2445-L2448) — An inline wrapper changes register use
-- `inlines_calls_args.md:717` (L2467-L2470) — Inline float colour helpers
-- `inlines_calls_args.md:724` (L2473-L2477) — A getter called at every use
-- `inlines_calls_args.md:733` (L2499-L2504) — A call in one argument
-- `inlines_calls_args.md:741` (L2519-L2524) — Vector temporaries
-- `inlines_calls_args.md:749` (L2530-L2533) — Stand-in constants
-- `inlines_calls_args.md:756` (L2542-L2546) — A sum passed straight to a `const &` parameter
-- `inlines_calls_args.md:763` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
-- `inlines_calls_args.md:770` — An inline getter keeps a load after earlier stores
-- `inlines_calls_args.md:775` — Initialiser list vs body for plain members (store order before a `TRef` member)
-- `inlines_calls_args.md:783` — `m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`: copy through `r1`, address taken later
-- `inlines_calls_args.md:791` — An inline helper's by-value pointer parameter is copied after the temporaries die; the original's direct `stw r3,slot` means one variable per spec, pushed directly
-- `inlines_calls_args.md:804` — `obj.F()` on a global loads `&obj` at its use; a block-scoped `pObj` per statement loads it first
-- `inlines_calls_args.md:815` — Under `-frepo` a template member defined out of the class with `inline` is never inlined (always a `bl` to the instance)
-- `inlines_calls_args.md:827` — `mr r3` scheduled after the `li` arguments: the callee is declared non-void but is `void`
-- `inlines_calls_args.md:906` — Stack-passed parameters loaded late (after FIFO/other stores): declare them `const` (read-only stack slots may be loaded before any store)
-- `inlines_calls_args.md:835` — a float conversion inside an inline with a float parameter is scheduled after the other arguments (SetFadeAlpha, TRenderPacket setters)
-- `inlines_calls_args.md:845` — `add rD,rIndex,rBase` for an element address: pass the element by reference to an inline (Compare(*(p+i), v))
-- `inlines_calls_args.md:854` — `mr r4` before `mr r3` ahead of a call whose result is unused: the callee returns a class by value, not through a returned reference out-parameter (APlayerInputComponent)
-- `inlines_calls_args.md:867` — object loaded before a temporary argument: build the temporary inside the call; call a model getter once per call instead of a `TRef` local; a packed colour constant one instruction off: an inline colour helper with float arguments
-- `inlines_calls_args.md:887` — `lhz` of a 32-bit field's low half: the value goes through an inline's `TUINT16` parameter; packed-colour alpha in its own `TINT` local; `v.Multiply(a, s)` instead of `v = a * s` (no temporary copy)
-- `inlines_calls_args.md:923` — A local struct cleared again by running its constructor in place (`new (&local) T`: the array address kept in a register)
-- `inlines_calls_args.md:931` — Failure exits that go to the next step, not to the end: a plain `if` instead of `goto done`
-- `inlines_calls_args.md:938` — Values loaded before a flag test and stored in its arms are an inline setter's arguments (`p->SetAngles(fX, 0.0f, fZ)`, not a dummy local)
-- `inlines_calls_args.md:948` — A copy of a global reused across calls may have been a `const` global
-- `inlines_calls_args.md:952` — `(--it).Value()`: a method on the reference an inline operator returns reads the object through its address register, not the frame
+- `inlines_calls_args.md:235` — Colour bytes taken apart early and packed after a call: an inline `GetComponents` with reference outputs, alpha scaled in place
+- `inlines_calls_args.md:249` (L1052-L1052) — A converting `static_cast` from a base to a derived pointer adds a null test; `(D *)((TUINT8 *)p - 0
+- `inlines_calls_args.md:254` (L1084-L1084) — A literal bound to a `const T &` (e.g. passed to `TMath::Max`) makes ProDG copy it through a memory
+- `inlines_calls_args.md:257` (L1086-L1086) — `T2DList::Begin()` and `End()` are out-of-line copies (the two-word and four-word functions at the e
+- `inlines_calls_args.md:262` (L1108-L1108) — `extsh r3,r3; mr r11,r3; sth r3,N(rX); cmpwi r11,-1`
+- `inlines_calls_args.md:267` (L1125-L1125) — A temporary passed to an inline function by `const T &` gets its address in a register.
+- `inlines_calls_args.md:272` (L1140-L1140) — The order of a virtual function's float and integer parameters shows in the caller's scheduling.
+- `inlines_calls_args.md:275` (L1141-L1141) — A by-value `TVector4` parameter
+- `inlines_calls_args.md:278` (L1143-L1143) — `a == 5 || a == 6` becomes one range check
+- `inlines_calls_args.md:281` (L1146-L1147) — An override that ignores its arguments still declares them
+- `inlines_calls_args.md:286` (L1157-L1162) — A temporary that an inline member function is called on (`Get().GetId()`,
+- `inlines_calls_args.md:294` (L1165-L1168) — A by-value class parameter: the caller copies a named object to its stack
+- `inlines_calls_args.md:301` (L1171-L1175) — An inline accessor that returns a reference (`const TVector4
+- `inlines_calls_args.md:308` (L1185-L1186) — A literal passed to a `const TFLOAT &` parameter gets a temporary at the
+- `inlines_calls_args.md:314` (L1209-L1213) — A local object constructed in one statement from a `?:` expression (a
+- `inlines_calls_args.md:321` (L1221-L1224) — An inline parameter is not constant-folded, so a helper like
+- `inlines_calls_args.md:328` (L1227-L1230) — Inline constants aren't canonicalised
+- `inlines_calls_args.md:334` (L1231-L1239) — Prologue parameter copies follow the declaration order
+- `inlines_calls_args.md:345` (L1263-L1269) — A local holding the constant isn't canonicalised either
+- `inlines_calls_args.md:354` (L1270-L1274) — `T2Array::operator[]`
+- `inlines_calls_args.md:361` (L1294-L1296) — `p->IsExactly(v[i])`
+- `inlines_calls_args.md:366` (L1308-L1310) — A singleton held in a local
+- `inlines_calls_args.md:371` (L1311-L1313) — A flag computed in an inline helper
+- `inlines_calls_args.md:376` (L1314-L1316) — Pointer parameters
+- `inlines_calls_args.md:383` (L1356-L1358) — Reading a member vector through a `const T &` local
+- `inlines_calls_args.md:388` (L1361-L1364) — Bit-field setters on a `u16`
+- `inlines_calls_args.md:393` — An unsigned bit-field read through a `TUINT16`/`TUINT8` getter is a shift (record-form `srwi.` test), through `TUINT32` an extract
+- `inlines_calls_args.md:403` (L1382-L1383) — `TObject::IsA` inline vs `GetClass()->IsA(...)`
+- `inlines_calls_args.md:407` (L1389-L1393) — The base conversion of `this` has no null check.
+- `inlines_calls_args.md:416` (L1426-L1427) — An if/else with two `operator-` expansions
+- `inlines_calls_args.md:420` (L1438-L1446) — A field reached through an inline accessor that returns a reference
+- `inlines_calls_args.md:431` (L1447-L1450) — **Calling a method and then storing a field on one array element in a
+- `inlines_calls_args.md:437` (L1451-L1453) — **A temporary passed to an inline operator's `const &` parameter is
+- `inlines_calls_args.md:442` (L1470-L1472) — Inside a `new` expression the allocation comes first
+- `inlines_calls_args.md:449` (L1546-L1551) — An inline helper changes load order against written-out code.
+- `inlines_calls_args.md:457` (L1552-L1555) — **Call an inline on the member itself, not through a local pointer to the
+- `inlines_calls_args.md:465` (L1594-L1597) — Keep such helpers out of class headers.
+- `inlines_calls_args.md:471` (L1598-L1603) — A by-value return through an inline helper gives two struct copies.
+- `inlines_calls_args.md:479` (L1632-L1634) — Deferred inline functions are emitted in source order
+- `inlines_calls_args.md:485` (L1646-L1648) — `TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.
+- `inlines_calls_args.md:490` (L1649-L1657) — A reference cast has no null check.
+- `inlines_calls_args.md:499` — A virtual call on a reference cast loads the vtable from the unadjusted pointer (bind a named reference to load it after the `subi`)
+- `inlines_calls_args.md:506` — `TMath::Max(a, b)` / `Min(a, b)` argument order shows in the compare
+- `inlines_calls_args.md:512` — largest of three compared per arm: `!(a <= b) ? Max(a, c) : Max(b, c)` through a const reference, not `Max(Max(a, b), c)`
+- `inlines_calls_args.md:521` (L1658-L1661) — Argument order follows variables, not literals.
+- `inlines_calls_args.md:527` (L1662-L1668) — One call, arguments set in both arms
+- `inlines_calls_args.md:536` (L1671-L1680) — **Inline members of a class with a vtable are emitted in that class's
+- `inlines_calls_args.md:550` (L1715-L1718) — A by-value inline parameter is copied into its own slot;
+- `inlines_calls_args.md:558` (L1797-L1802) — OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`
+- `inlines_calls_args.md:566` (L1803-L1807) — **Adding an inline function to a widely included header renumbers
+- `inlines_calls_args.md:573` (L1833-L1833) — A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`
+- `inlines_calls_args.md:576` (L1837-L1837) — Out-of-line-looking functions mixed in with template instances at the end of a unit
+- `inlines_calls_args.md:579` (L1839-L1839) — Template functions another unit calls, in a `-fno-repo` unit
+- `inlines_calls_args.md:582` (L1842-L1842) — Subtracting the translation through `GetTranslation()`
+- `inlines_calls_args.md:585` (L1848-L1848) — A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call
+- `inlines_calls_args.md:588` (L1850-L1850) — An unchecked downcast that is then tested
+- `inlines_calls_args.md:591` (L1853-L1853) — A reference-returning helper passed straight as an argument
+- `inlines_calls_args.md:594` (L1885-L1895) — An inline helper that returns a value costs a register copy
+- `inlines_calls_args.md:607` (L1914-L1917) — **Copying a member through a const-reference accessor changes the load
+- `inlines_calls_args.md:613` (L1934-L1938) — A class returned by value ends with `mr r3, rN`
+- `inlines_calls_args.md:620` (L1939-L1946) — **An inline accessor in a call's argument list is evaluated before the
+- `inlines_calls_args.md:632` (L2073-L2073) — Address of a member kept in a register
+- `inlines_calls_args.md:635` (L2076-L2076) — Two-level clamp written per component
+- `inlines_calls_args.md:640` (L2187-L2192) — **Constants passed to inline functions inside a loop end up in saved
+- `inlines_calls_args.md:648` (L2193-L2198) — **Copying x, y and z of a local vector through a reference keeps each
+- `inlines_calls_args.md:656` (L2208-L2212) — No anonymous structs in GCC 2.95 C++
+- `inlines_calls_args.md:665` (L2240-L2247) — An inline helper that writes through pointer parameters
+- `inlines_calls_args.md:676` (L2289-L2298) — **Copy-initialising a local struct from a reference stores through the
+- `inlines_calls_args.md:688` (L2311-L2314) — `(const TVector3 &)v` vs `v.AsVector3()` as a call argument
+- `inlines_calls_args.md:694` (L2315-L2321) — **A matrix copied to a local and passed to the next call: an inline
+- `inlines_calls_args.md:703` (L2331-L2345) — **A local saved and restored around a call: plain assignments keep its
+- `inlines_calls_args.md:722` (L2445-L2448) — An inline wrapper changes register use
+- `inlines_calls_args.md:728` (L2467-L2470) — Inline float colour helpers
+- `inlines_calls_args.md:735` (L2473-L2477) — A getter called at every use
+- `inlines_calls_args.md:744` (L2499-L2504) — A call in one argument
+- `inlines_calls_args.md:752` (L2519-L2524) — Vector temporaries
+- `inlines_calls_args.md:760` (L2530-L2533) — Stand-in constants
+- `inlines_calls_args.md:767` (L2542-L2546) — A sum passed straight to a `const &` parameter
+- `inlines_calls_args.md:774` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
+- `inlines_calls_args.md:781` — An inline getter keeps a load after earlier stores
+- `inlines_calls_args.md:786` — Initialiser list vs body for plain members (store order before a `TRef` member)
+- `inlines_calls_args.md:794` — `m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`: copy through `r1`, address taken later
+- `inlines_calls_args.md:802` — An inline helper's by-value pointer parameter is copied after the temporaries die; the original's direct `stw r3,slot` means one variable per spec, pushed directly
+- `inlines_calls_args.md:815` — `obj.F()` on a global loads `&obj` at its use; a block-scoped `pObj` per statement loads it first
+- `inlines_calls_args.md:826` — Under `-frepo` a template member defined out of the class with `inline` is never inlined (always a `bl` to the instance)
+- `inlines_calls_args.md:838` — `mr r3` scheduled after the `li` arguments: the callee is declared non-void but is `void`
+- `inlines_calls_args.md:917` — Stack-passed parameters loaded late (after FIFO/other stores): declare them `const` (read-only stack slots may be loaded before any store)
+- `inlines_calls_args.md:846` — a float conversion inside an inline with a float parameter is scheduled after the other arguments (SetFadeAlpha, TRenderPacket setters)
+- `inlines_calls_args.md:856` — `add rD,rIndex,rBase` for an element address: pass the element by reference to an inline (Compare(*(p+i), v))
+- `inlines_calls_args.md:865` — `mr r4` before `mr r3` ahead of a call whose result is unused: the callee returns a class by value, not through a returned reference out-parameter (APlayerInputComponent)
+- `inlines_calls_args.md:878` — object loaded before a temporary argument: build the temporary inside the call; call a model getter once per call instead of a `TRef` local; a packed colour constant one instruction off: an inline colour helper with float arguments
+- `inlines_calls_args.md:898` — `lhz` of a 32-bit field's low half: the value goes through an inline's `TUINT16` parameter; packed-colour alpha in its own `TINT` local; `v.Multiply(a, s)` instead of `v = a * s` (no temporary copy)
+- `inlines_calls_args.md:934` — A local struct cleared again by running its constructor in place (`new (&local) T`: the array address kept in a register)
+- `inlines_calls_args.md:942` — Failure exits that go to the next step, not to the end: a plain `if` instead of `goto done`
+- `inlines_calls_args.md:949` — Values loaded before a flag test and stored in its arms are an inline setter's arguments (`p->SetAngles(fX, 0.0f, fZ)`, not a dummy local)
+- `inlines_calls_args.md:959` — A copy of a global reused across calls may have been a `const` global
+- `inlines_calls_args.md:963` — `(--it).Value()`: a method on the reference an inline operator returns reads the object through its address register, not the frame
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

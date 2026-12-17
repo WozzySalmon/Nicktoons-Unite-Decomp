@@ -65,33 +65,44 @@ extern void *lbl_80195DE4;
 
 extern TFLOAT lbl_80195DE8;
 
+// The colour's four bytes (0xRRGGBBAA); OpenBarnyard's TColor::GetComponents
+// with this game's byte order.
+static inline void GetComponents(TUINT32 a_uiColour, TINT &a_riR, TINT &a_riG, TINT &a_riB, TINT &a_riA)
+{
+    a_riR = (a_uiColour >> 24) & 0xFF;
+    a_riG = (a_uiColour >> 16) & 0xFF;
+    a_riB = (a_uiColour >> 8) & 0xFF;
+    a_riA = a_uiColour & 0xFF;
+}
+
 TUnk7F20EFA4::TUnk7F20EFA4(TINT a_iCapacity, TUnkGUIElement *a_pParent, TINT a_iUnk2, TINT a_iUnk3,
                            TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
-    : TUnk7F210220(a_iCapacity, a_fUnk6)
+    : m_iCount(0), m_iCapacity(a_iCapacity), m_iUnk14(0), m_fUnk18(0.0f), m_fUnk1C(0.0f), m_fUnk20(a_fUnk6),
+      m_fUnk24(0.9f), m_fUnk28(1.0f), m_pUnk30(TNULL), m_pUnk38(TNULL), m_pUnk68(TNULL), m_iUnk6C(1)
 {
-    m_pUnk68 = TNULL;
     m_pFont = TUnk801956C0::ms_pUnk801956C4;
-    m_iUnk6C = 1;
-    TUINT32 uiColour = (a_uiColour >> 24) << 24 | ((a_uiColour >> 16) & 0xFF) << 16 | ((a_uiColour >> 8) & 0xFF) << 8 |
-                       (TINT)((TFLOAT)(TINT)(a_uiColour & 0xFF) * 0.75f);
-    m_pUnkC = new TUnk7F038698(uiColour, a_iUnk5);
+    TINT iR, iG, iB, iA;
+    GetComponents(a_uiColour, iR, iG, iB, iA);
+    iA = iA * 0.75f;
+    m_pUnkC = new TUnk7F038698(iR << 24 | iG << 16 | iB << 8 | iA, a_iUnk5);
     m_pSlots = new TUnk7F20EFA4Slot[a_iCapacity];
-    m_pUnkC->m_iUnk30 = a_iUnk3;
-    m_pUnkC->m_iUnk2C = a_iUnk2;
+    m_pUnkC->SetAttachment(a_iUnk2, a_iUnk3);
     m_pUnkC->SetDimensions(a_fWidth, a_fHeight);
-    TFLOAT fZero = 0.0f;
-    m_pUnk38 = new TUnk7F21A4EC(-1, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
+    // White and opaque black as float colours: their 0.0f stays in f31 for
+    // the fonts' widths below.
+    m_pUnk38 = new TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
+                                1, 0, (const TCHAR **)lbl_800A5004);
     m_pUnk38->Unk7F21B3FC();
     m_pUnk38->m_fUnkA8 = 0.2f;
     m_pUnk2C = new TUnk7F2AE940();
-    Unk7F2AE9D0(m_pUnk2C, TUnk801956C0::ms_pUnk801956CC, fZero);
+    Unk7F2AE9D0(m_pUnk2C, TUnk801956C0::ms_pUnk801956CC, 0.0f);
     m_pUnk30 = new TUnk7F2AE940();
-    Unk7F2AE9D0(m_pUnk30, TUnk801956C0::ms_pSingleton, fZero);
+    Unk7F2AE9D0(m_pUnk30, TUnk801956C0::ms_pSingleton, 0.0f);
     m_pUnk34 = new TUnk7F2AE5C0();
     m_pUnk58 = new TUnk7F2AE5C0();
     m_pUnk54 = new TUnk7F2AE940();
-    Unk7F2AE9D0(m_pUnk54, TUnk801956C0::ms_pSingleton, fZero);
+    Unk7F2AE9D0(m_pUnk54, TUnk801956C0::ms_pSingleton, 0.0f);
     a_pParent->AddChildTail(m_pUnkC);
     a_pParent->AddChildTail(m_pUnk38);
 }

@@ -80,3 +80,15 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 <!-- archive: L21563-L21564 -->
 - `game/TUnk7F20EFA4.h` puts a 4-byte `L""` after `"bad_alloc"`; the original has none, so the unit includes the three small headers it needs instead.
 
+
+## Still differing
+
+- `fn_7F20EFA4` (the menu's constructor), 63 instructions: the code body
+  matches; what is left is at the top. The original stores the vtable
+  pointer second (after `m_iCount`) and loads the three float constants
+  after the integer stores; here the float `lis`/`lfs` come first (higher
+  scheduler priority), the vtable store waits, the colour's `srwi`/`extrwi`
+  move ahead of the first `GetAllocator`, and one more saved register
+  (`r18`) follows. The original's frame is also 8 bytes bigger (its
+  conversion temporary is at `0x10`, with nothing at `0x8`).
+- `fn_7F20F5DC` (2) and `fn_7F2103A4` (6), as noted above.

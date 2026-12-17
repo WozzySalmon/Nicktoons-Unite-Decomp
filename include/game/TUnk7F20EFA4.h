@@ -52,40 +52,7 @@ struct TUnk7F20EFA4Slot {
     TUnk7F038B90 *m_pEntry;      // 0x8
 };
 
-// The menu built at fn_7F20EFA4 (0x74 bytes); the vtable pointer is at 0x70.
 class TUnk7F2AE5C0;
-class TUnk7F210220 {
-public:
-    TUnk7F210220(TINT a_iCapacity, TFLOAT a_fUnk20)
-        : m_iCount(0), m_iCapacity(a_iCapacity), m_iUnk14(0), m_fUnk18(0.0f), m_fUnk1C(0.0f), m_fUnk20(a_fUnk20),
-          m_fUnk24(0.9f), m_fUnk28(1.0f), m_pUnk30(TNULL), m_pUnk38(TNULL)
-    {
-    }
-
-    TUnk7F20EFA4Slot *m_pSlots; // 0x0
-    TINT m_iCount;              // 0x4: the entries added
-    TINT m_iCapacity;           // 0x8
-    TUnk7F038698 *m_pUnkC;      // 0xC: the highlight bar
-    TUnk801956C0 *m_pFont;      // 0x10
-    TINT m_iUnk14;              // 0x14
-    TFLOAT m_fUnk18;            // 0x18
-    TFLOAT m_fUnk1C;            // 0x1C
-    TFLOAT m_fUnk20;            // 0x20
-    TFLOAT m_fUnk24;            // 0x24
-    TFLOAT m_fUnk28;            // 0x28
-    TUnk7F2AE940 *m_pUnk2C;     // 0x2C
-    TUnk7F2AE940 *m_pUnk30;     // 0x30
-    TUnk7F2AE5C0 *m_pUnk34;     // 0x34
-    TUnk7F21A4EC *m_pUnk38;     // 0x38: the title
-    TString16 m_oUnk3C;         // 0x3C
-    TString16 m_oUnk48;         // 0x48
-    TUnk7F2AE940 *m_pUnk54;     // 0x54
-    TUnk7F2AE5C0 *m_pUnk58;     // 0x58
-    TString16 m_oUnk5C;         // 0x5C
-    TUnkGUIElement *m_pUnk68;   // 0x68: the text record (TUnk7F2034D0)
-    TINT m_iUnk6C;              // 0x6C
-};
-
 
 // What fn_7F20F818 builds a menu's on/off entry from (0x30 bytes). The
 // empty texts are a 4-byte L"" in the original's .rodata (GCC's wchar_t),
@@ -189,7 +156,10 @@ struct TUnk7F213EE8Record {
     TFLOAT m_fScale;            // 0x48: of the font's line height
 };
 
-class TUnk7F20EFA4 : public TUnk7F210220 {
+// The menu built at fn_7F20EFA4 (0x74 bytes); the vtable pointer is at 0x70,
+// after the data. One class, no base: its constructor stores the vtable
+// pointer before it builds the strings at 0x3C-0x5C.
+class TUnk7F20EFA4 {
 public:
     TUnk7F20EFA4(TINT a_iUnk0, TUnkGUIElement *a_pElement, TINT a_iUnk2, TINT a_iUnk3,
                  TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6,
@@ -225,6 +195,29 @@ public:
     void Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
     // Adds a save slot's entry; choosing it calls a_pCallback(a_pData).
     class TUnk7F211DF8 *Unk7F20F8C4(const struct TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
+
+    TUnk7F20EFA4Slot *m_pSlots; // 0x0
+    TINT m_iCount;              // 0x4: the entries added
+    TINT m_iCapacity;           // 0x8
+    TUnk7F038698 *m_pUnkC;      // 0xC: the highlight bar
+    TUnk801956C0 *m_pFont;      // 0x10
+    TINT m_iUnk14;              // 0x14
+    TFLOAT m_fUnk18;            // 0x18
+    TFLOAT m_fUnk1C;            // 0x1C
+    TFLOAT m_fUnk20;            // 0x20
+    TFLOAT m_fUnk24;            // 0x24
+    TFLOAT m_fUnk28;            // 0x28
+    TUnk7F2AE940 *m_pUnk2C;     // 0x2C
+    TUnk7F2AE940 *m_pUnk30;     // 0x30
+    TUnk7F2AE5C0 *m_pUnk34;     // 0x34
+    TUnk7F21A4EC *m_pUnk38;     // 0x38: the title
+    TString16 m_oUnk3C;         // 0x3C
+    TString16 m_oUnk48;         // 0x48
+    TUnk7F2AE940 *m_pUnk54;     // 0x54
+    TUnk7F2AE5C0 *m_pUnk58;     // 0x58
+    TString16 m_oUnk5C;         // 0x5C
+    TUnkGUIElement *m_pUnk68;   // 0x68: the text record (TUnk7F2034D0)
+    TINT m_iUnk6C;              // 0x6C
 };
 
 // The 0x68-byte record a save slot's menu entry is built from
