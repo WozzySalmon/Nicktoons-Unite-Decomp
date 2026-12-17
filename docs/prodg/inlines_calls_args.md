@@ -908,3 +908,33 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   doesn't change the mangled name, so the header may keep plain `TFLOAT`
   (ASpriteShader `Unk7F04AAFC`, 14 differing to 0; the SDK's GX helpers
   take `const f32` the same way).
+
+## Findings from the particle marker units (Unk7F1DFF10, Unk7F1DF694, Unk7F1D8D04)
+
+- **A local struct cleared again by running its constructor in place.**
+  When the original's second clearing loop starts from a register that has
+  held the array's address since the first (inlined) construction
+  (`mr r22,r9` after the first loop, `mr r9,r22` before the second), the
+  source re-ran the constructor: `new (&oHits) THits;`. Clearing the
+  fields by hand forms the address again from the struct's own address
+  pseudo (`addi r9,r27,4`). For a local's address the placement operator's
+  null test folds away (unlike `new (&member) T`, see newlib_gui_misc.md).
+- **Failure exits that go to the next step, not to the end: a plain `if`.**
+  `if (p == 0) { p = Alloc(); if (p == 0) goto done; p->x = y; if (p == 0)
+  goto done; }` sends both exits to `done`. The original's exits went to
+  the code after the enclosing block, which `if (p == 0) { p = Alloc(); if
+  (p) p->x = y; } if (p) { ... }` gives: CSE follows the jumps, so the path
+  where `p` was already set skips the second test and a null result jumps
+  straight past the block (the reread after `p->x = y` stays).
+- **Values loaded before a flag test and stored in its arms are locals set
+  before it.** `if (f & 1) v.z = fZ; else if (!(f & 4)) { v.x = fX; v.y =
+  0.0f; v.z = fZ; }` loads the `0.0f` inside the second arm; the original's
+  load before the test (and `-k` negated before it) comes from `TFLOAT fY =
+  0.0f;` (and `TFLOAT fX = -k;`) declared first. One `AParticle *p = m_p;`
+  for the test and the stores keeps the pointer in one register; through
+  the member it is reloaded after each float store. Written `x, y, z`, the
+  stores come out `z, x, y`, as in the original.
+- **A copy of a global that is reused across calls in the original may
+  have been a `const` global** (see regs_loads_stores.md); a local copy at
+  the top (`TFLOAT fMax = s_fMax;`) gives the same code in a loop but not
+  across calls in straight-line code.
