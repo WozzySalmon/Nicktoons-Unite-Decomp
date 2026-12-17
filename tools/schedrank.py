@@ -4,6 +4,7 @@
 Usage:
   tools/schedrank.py SRC FUNC_SUBSTR A B [--pass 1|2] [-- FLAGS...]
   tools/schedrank.py SRC FUNC_SUBSTR --table [--pass 1|2] [-- FLAGS...]
+  tools/schedrank.py SRC FUNC_SUBSTR --find REGEX [--pass 1|2] [-- FLAGS...]
 
 Compiles SRC with ProDG 3.7 (-O2, the game's flags) and -fsched-verbose-5,
 which makes cc1plus print each region's dependence table: for every insn its
@@ -14,7 +15,9 @@ at; tools/scheddump.sh and `-dR` dumps show their RTL). --pass 2 (the
 default) is the pass after register allocation, whose order is final;
 --pass 1 is the one before it.
 
-For A and B it also prints their RTL and the dependents that only one of
+--find lists the insns whose RTL matches REGEX (e.g. 'reg:SF 33 f1'),
+with block, issue cycle, priority and number of
+dependents, to get the UIDs. For A and B it also prints their RTL and the dependents that only one of
 them has (with RTL): that difference is often what decides key 4 below.
 
 GCC 2.95's rank_for_schedule (haifa-sched.c) compares two ready insns by:
@@ -119,12 +122,24 @@ def main():
         del args[i:i + 2]
     table = "--table" in args
     args = [a for a in args if a != "--table"]
-    if not ((table and len(args) == 2) or (not table and len(args) == 4)):
+    find = None
+    if "--find" in args:
+        i = args.index("--find")
+        find = args[i + 1]
+        del args[i:i + 2]
+    if not (((table or find) and len(args) == 2) or (not table and not find and len(args) == 4)):
         sys.exit(__doc__)
     dump = compile_dump(args[0], args[1], flags, which)
     rows, issued = parse(dump)
     if not rows:
         sys.exit("schedrank: no dependence table in the dump")
+    if find:
+        rtl = rtl_lines(dump)
+        for uid, r in sorted(rows.items(), key=lambda kv: (issued.get(kv[0], (0, 0)), kv[0])):
+            if uid in rtl and re.search(find, rtl[uid]):
+                blk, t = issued.get(uid, ("?", "?"))
+                print(f"block {blk} t={t:>4}  prio {r['prio']:4d}  dependents {len(r['fwd']):3d}  {rtl[uid][:130]}")
+        return
     if table:
         for uid, r in sorted(rows.items(), key=lambda kv: (issued.get(kv[0], (0, 0)), kv[0])):
             blk, t = issued.get(uid, ("?", "?"))
