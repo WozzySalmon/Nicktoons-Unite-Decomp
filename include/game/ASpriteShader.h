@@ -9,9 +9,12 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVertexPoolResourceInterface.h"
 #include "toshi/TIndexPoolResourceInterface.h"
-#include "game/ASpriteMesh.h"
+#include "game/ASpriteMeshLockBuffer.h"
 
 class ASpriteMaterial;
+// Declared only: the original defines the shader before the mesh (its
+// vtables come out mesh, material, shader: the reverse of definition order).
+class ASpriteMesh;
 
 // OpenToshi's sprite shader. The node of its mesh list holds one mesh of
 // the pool (it has no data of its own before the mesh pointer). The list

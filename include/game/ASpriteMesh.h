@@ -4,15 +4,7 @@
 #include "toshi/TMesh.h"
 #include "toshi/TVertexPoolResourceInterface.h"
 #include "toshi/TIndexPoolResourceInterface.h"
-
-// What Lock fills in (OpenToshi's ASpriteMeshLockBuffer): the vertex streams
-// and the index buffer of the shader's current mesh.
-struct ASpriteMeshLockBuffer {
-    // The shader's constructor builds it in place; the two locks' own
-    // constructors clear them.
-    TVertexPoolResourceInterface::LockBuffer oVertices; // 0x0
-    TIndexPoolResourceInterface::LockBuffer oIndices;   // 0x28
-};
+#include "game/ASpriteMeshLockBuffer.h"
 
 // The sprite mesh (0x20 bytes) from game/Unk7F04A5A8.cpp. It is one mesh of
 // the shader's pool; its pools stay in the shader's lock buffer. TMesh's

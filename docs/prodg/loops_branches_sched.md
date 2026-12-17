@@ -649,7 +649,12 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   in one unit whose vtables both land there come out last-defined first.
   To put a small helper's vtable before the main class's (ADanny's enemy
   callback), define the helper after the main class (for example in the
-  `.cpp` after the header include).
+  `.cpp` after the header include). Headers count too: a class header that
+  includes another class's header for one member struct defines that
+  class first. ASpriteShader.h included ASpriteMesh.h for its lock buffer,
+  so the vtables came out material, shader, mesh instead of the original's
+  mesh, material, shader; moving the struct to its own header and only
+  declaring `class ASpriteMesh;` fixed the unit's `.rodata`.
 
 <!-- archive: L2758-L2767 -->
 - **Two constant stores in an if/else become "load one, maybe the other,

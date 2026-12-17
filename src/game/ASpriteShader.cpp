@@ -178,25 +178,21 @@ void ASpriteShader::Unk7F04AE44(const TVector2 &a_rPos1, const TVector2 &a_rUV1,
     Unk7F04AEA0(a_rPos1.x, a_rPos1.y, a_rPos2.x, a_rPos2.y, a_fZ, a_rUV1.x, a_rUV1.y, a_rUV2.x, a_rUV2.y);
 }
 
-void ASpriteShader::Unk7F04AEA0(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ, TFLOAT a_fU1,
-                                 TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2)
+void ASpriteShader::Unk7F04AEA0(const TFLOAT a_fX1, const TFLOAT a_fY1, const TFLOAT a_fX2, const TFLOAT a_fY2,
+                                 TFLOAT a_fZ, const TFLOAT a_fU1, const TFLOAT a_fV1, const TFLOAT a_fU2,
+                                 const TFLOAT a_fV2)
 {
     TUnk30 oModelView;
     TMatrix44 oTransform;
-    TUINT32 uiShaderColour = m_uiColour;
-    TFLOAT fNeg10 = -10.0f;
-    TFLOAT fLastUV = a_fV2;
-    TFLOAT fY1 = a_fY1, fX2 = a_fX2, fY2 = a_fY2;
-    TFLOAT fU1 = a_fU1, fV1 = a_fV1, fU2 = a_fU2;
-
+    TUINT32 uiColour = m_uiColour;
+    // The quad is always drawn at depth -10: the original never reads the
+    // depth it is given (f5) and loads -10.0f into a saved register here.
+    a_fZ = -10.0f;
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
-    TUINT32 uiColour = 0xFF000000;
-    TUINT8 *pColour = (TUINT8 *)&uiColour;
-    pColour[1] = 0xFF;
-    pColour[2] = 0xFF;
-    pColour[3] = 0xFF;
-    TUINT32 uiColourCopy = uiColour;
+    GXColor oWhite = { 0xFF, 0xFF, 0xFF, 0xFF };
+    Unk8003BCB0(4, oWhite);
+    Unk8003BD98(5, oWhite);
     Unk7F2BA4B0(&oModelView, &oTransform);
     Unk8003E4B8(&oModelView, 0);
     Unk8003E558(0);
@@ -214,13 +210,16 @@ void ASpriteShader::Unk7F04AEA0(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT
     Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
     Unk8003E024(1);
 
-    TINT eBlend = m_pMaterial->m_eBlendMode;
-    if (eBlend == 3) {
-        Unk8003DFD0(1, 4, 1, 0xF);
-    } else if (eBlend == 6) {
+    switch (m_pMaterial->m_eBlendMode) {
+    case 6:
         Unk8003DFD0(1, 1, 0, 0xF);
-    } else {
+        break;
+    case 3:
+        Unk8003DFD0(1, 4, 1, 0xF);
+        break;
+    default:
         Unk8003DFD0(1, 4, 5, 0xF);
+        break;
     }
 
     TTexture *pTexture = m_pMaterial->m_pTextures[0];
@@ -238,35 +237,20 @@ void ASpriteShader::Unk7F04AEA0(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT
         Unk8003D640(0, 4);
     }
     Unk8003E07C(0, 3, 0);
-    Unk8003AAEC(0x98, 0, 4);
-    Unk8003BCB0(4, &uiColourCopy);
-    Unk8003BD98(5, &uiColourCopy);
 
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_fValue = a_fX1;
-    pFIFO->m_oData.m_fValue = fY1;
-    pFIFO->m_oData.m_fValue = fNeg10;
-    pFIFO->m_oData.m_uiValue = uiShaderColour;
-    pFIFO->m_oData.m_fValue = fU1;
-    pFIFO->m_oData.m_fValue = fV1;
-    pFIFO->m_oData.m_fValue = a_fX1;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_fValue = fNeg10;
-    pFIFO->m_oData.m_uiValue = uiShaderColour;
-    pFIFO->m_oData.m_fValue = fU1;
-    pFIFO->m_oData.m_fValue = fLastUV;
-    pFIFO->m_oData.m_fValue = fX2;
-    pFIFO->m_oData.m_fValue = fY1;
-    pFIFO->m_oData.m_fValue = fNeg10;
-    pFIFO->m_oData.m_uiValue = uiShaderColour;
-    pFIFO->m_oData.m_fValue = fV1;
-    pFIFO->m_oData.m_fValue = fU2;
-    pFIFO->m_oData.m_fValue = fX2;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_fValue = fNeg10;
-    pFIFO->m_oData.m_uiValue = uiShaderColour;
-    pFIFO->m_oData.m_fValue = fV1;
-    pFIFO->m_oData.m_fValue = fLastUV;
+    Unk8003AAEC(0x98, 0, 4);
+    GXPosition3f32(a_fX1, a_fY1, a_fZ);
+    GXColor1u32(uiColour);
+    GXTexCoord2f32(a_fU1, a_fV1);
+    GXPosition3f32(a_fX1, a_fY2, a_fZ);
+    GXColor1u32(uiColour);
+    GXTexCoord2f32(a_fU1, a_fV2);
+    GXPosition3f32(a_fX2, a_fY1, a_fZ);
+    GXColor1u32(uiColour);
+    GXTexCoord2f32(a_fU2, a_fV1);
+    GXPosition3f32(a_fX2, a_fY2, a_fZ);
+    GXColor1u32(uiColour);
+    GXTexCoord2f32(a_fU2, a_fV2);
     Unk8003E07C(1, 3, 0);
     Unk8003E0B0(1);
 }
