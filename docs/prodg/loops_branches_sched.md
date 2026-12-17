@@ -189,6 +189,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   gives them. A literal `1` passed to an inline setter
   (`SetTextureNum(1)`) already lives 3 insns (the inline parameter's
   copy), enough to be moved where a plain store's `1` (lifetime 1) is not.
+  The same goes for call arguments: AVlad's summon loop (`Unk7F0F0EF8`,
+  79 to 4 differing) hoists its stack argument 1 only when the flags reach
+  `fn_7F0C4380` as parameters of an inline wrapper (default arguments
+  work too); a wrapper with the literals inside it does not.
 - **An implicit float-to-int conversion of an argument is one more insn
   in the loop than a `(TINT)` cast.** Passing `m_iHeight * 0.5f` straight
   to a `TINT` parameter converts through an extra RTL insn that is gone by

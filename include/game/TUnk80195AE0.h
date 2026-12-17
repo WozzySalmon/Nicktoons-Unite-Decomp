@@ -53,6 +53,17 @@ public:
     TUnk7F0C4380 *Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
                              TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
                              void *a_pUnk38, TINT a_iUnk) __asm__("fn_7F0C4380");
+    // An inline form of it with the usual flags as default arguments.
+    // AVlad's summon loop calls this one: as inline parameters the flags
+    // live long enough for the loop pass to move the stack argument 1 out
+    // of the loop, as in the original (AEnemyTrigger and AWalker call
+    // Unk7F0C4380 itself). TSTRIPPED and defined after the class: the
+    // class's unit would write out a copy the original doesn't have.
+    TSTRIPPED TUnk7F0C4380 *Unk7F0C4380Default(TINT a_iType, const TVector4 &a_rVec,
+                                              const TQuaternion &a_rQuat, void *a_pUnk40,
+                                              TINT a_iUnk30 = 1, TINT a_iUnk31 = 1,
+                                              TINT a_iUnk32 = 1, void *a_pUnk38 = TNULL,
+                                              TINT a_iUnk = 1);
 
     TINT Unk7F0C4794(TINT a_iId);
     void Unk7F0C4630(AEnemy *a_pEnemy) __asm__("fn_7F0C4630");
@@ -63,6 +74,14 @@ public:
     T2DList<TUnk7F0C4D4C> m_aoUnkDC[27]; // 0xDC: enemies out in the level
     TINT m_iUnk1B4;                      // 0x1B4
 };
+
+inline TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380Default(TINT a_iType, const TVector4 &a_rVec,
+                                                      const TQuaternion &a_rQuat, void *a_pUnk40,
+                                                      TINT a_iUnk30, TINT a_iUnk31, TINT a_iUnk32,
+                                                      void *a_pUnk38, TINT a_iUnk)
+{
+    return Unk7F0C4380(a_iType, a_rVec, a_rQuat, a_iUnk30, a_iUnk31, a_pUnk40, a_iUnk32, a_pUnk38, a_iUnk);
+}
 
 // The enemy type number of a class (defined in game/ASyndicateGrunt.cpp).
 TINT Unk7F0C877C(const TClass *a_pClass);
