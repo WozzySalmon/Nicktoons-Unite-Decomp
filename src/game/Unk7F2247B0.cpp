@@ -19,7 +19,8 @@ TUnk7F2247B0::~TUnk7F2247B0() {}
 void TUnk7F2247B0::Unk12()
 {
     TFLOAT fLifeTime = 1.0f / m_fUnk60;
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
+    TRandom *pRandom = &rRandom;
     for (TUINT i = 0; i < m_uiCount; i++) {
         m_oPositions[i] = m_vUnk10;
         m_oPositions[i].x += pRandom->GetFloatSigned() * m_fUnk90;
@@ -124,7 +125,8 @@ TBOOL TUnk7F2247B0::Unk14(TFLOAT a_fDeltaTime)
     TFLOAT fRise = a_fDeltaTime * 6.0f;
     TFLOAT fAge = a_fDeltaTime * m_fUnk60;
     TFLOAT fFrame = a_fDeltaTime * m_fFrameRate;
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
+    TRandom *pRandom = &rRandom;
     for (TUINT i = 0; i < m_uiCount; i++) {
         m_oAges[i] -= fAge;
         TFLOAT &rAge = m_oAges[i];

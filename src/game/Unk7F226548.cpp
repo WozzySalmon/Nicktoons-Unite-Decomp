@@ -129,7 +129,8 @@ void TUnk7F226548::SetCapacity(TINT a_iCount)
 // Slot 13: the per-frame update. Returns TFALSE once every particle is gone.
 TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
 {
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
+    TRandom *pRandom = &rRandom;
     TBOOL bFinished = TTRUE;
 
     m_fUnkE8 = m_fUnkE8 + a_fDelta;

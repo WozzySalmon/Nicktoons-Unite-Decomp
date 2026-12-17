@@ -48,7 +48,8 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     TVector4 vDirection = a_pEmitter->m_pUnkC->m_vUnk90;
     vDirection.Negate3();
 
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
+    TRandom *pRandom = &rRandom;
     TVector4 vResult = TVector4::VEC_ZERO;
     if (m_fUnk4 == 0.0f && m_fUnk8 == 0.0f) {
         vResult = vDirection;

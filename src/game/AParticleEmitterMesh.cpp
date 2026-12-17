@@ -37,7 +37,8 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
     if (Unk7F233F84() == 0)
         return TNULL;
 
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
+    TRandom *pRandom = &rRandom;
     AParticle *pParticle = Unk7F233E44();
     if (!pParticle)
         return TNULL;

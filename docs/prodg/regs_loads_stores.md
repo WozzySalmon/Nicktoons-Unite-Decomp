@@ -946,3 +946,38 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   second base class gives `addi r9,r9,16` twice, which means the pointer's
   type is wrong (it was `TModel`'s LOD 0 bounding sphere, through
   `TModel::GetLOD(0)`).
+
+## `r0` or `r9` for an index: the base register's pointer flag
+
+- **What decides it.** For a load `lwzx rD,rBase,rIdx`, regclass gives the
+  index pseudo `GENERAL_REGS` (so local-alloc can hand it `r0`, first in
+  the allocation order) when the base pseudo carries the "pointer" flag,
+  and `BASE_REGS` (so `r9`, `r11`, ... never `r0`) when neither operand
+  does (`record_address_regs`: two registers with no pointer split the
+  cost between base and index). Values tied to the index through
+  preferences (`subi rX,rY,1` feeding `slwi rIdx,rX,2`) follow it.
+  `-dl` prints the flag at the end of each `Register N ...` line
+  ("; pointer").
+- **Where the flag comes from.** A user variable of pointer or reference
+  type has it from its declaration. Any other pseudo gets it from
+  `reg_scan` when its **first set in insn order** copies a pointer or adds
+  a constant to one (`regclass.c`, `reg_scan_mark_refs`; the flag is never
+  cleared). A pseudo made by GCSE (PRE's reaching register, a value shared
+  by several later uses) is flagged by the first `reg_scan` after GCSE, so
+  the flag follows the register the expression is written in after CSE.
+- **The TRandom case.** The original's inlined `TRandom::RandRaw` keeps
+  the count in `r9` (`subi r9,r11,1; ... slwi r9,r9,2; lwzx r0,r29,r9`)
+  wherever `&m_pRandrsl` is shared from an earlier draw (`r29`), and in
+  `r0` where it is formed afresh. With
+  `TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;` every copy
+  used `r0`: the shared base is `pRandom + 8`, and `pRandom` is a pointer
+  user variable. Written as
+  `TRandom &rRandom = ARandom::GetSingleton()->m_oRandom; TRandom *pRandom = &rRandom;`
+  the reference binding computes the address into a plain temporary that
+  CSE keeps for every use; that temporary (the singleton load plus 8) has
+  no pointer flag, so the shared base has none either, while each inlined
+  copy's own `this + 8` was flagged before CSE (through the user
+  variable). That gave AParticleEmitterQuad `Unk7` (66 differing, now
+  linked) and Unk7F2247B0 `Unk12` (22) exactly. Matched units whose
+  original uses `r0` for the shared base (AParticleEmitRing, AFairy, the
+  shields, ASoundManager) keep the plain pointer form.
