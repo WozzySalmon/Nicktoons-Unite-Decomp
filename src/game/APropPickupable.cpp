@@ -341,10 +341,10 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
         m_iUnk198 = 0;
         m_ucUnkB8 |= 0x40;
         m_iUnk180 = a_iId == 0x8A;
-        m_fUnk1F4 = 5.0f;
-        m_iUnk1F0 = 1;
-        m_iUnk204 = 0;
         m_iUnk19C = 1;
+        m_iUnk1F0 = 1;
+        m_fUnk1F4 = 5.0f;
+        m_iUnk204 = 0;
         return;
     }
     case 0x68:

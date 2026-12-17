@@ -69,10 +69,10 @@ AGhostPirate::AGhostPirate()
         m_iUnk41C = pModel->Unk7F05C1C0(sSecondLocator);
     }
 
-    m_uiUnk420 = 0xBED5E4FF;
-    m_iUnk414 = 1;
-    m_fUnk424 = 0.4f;
     m_iUnk410 = 0;
+    m_iUnk414 = 1;
+    m_uiUnk420 = 0xBED5E4FF;
+    m_fUnk424 = 0.4f;
 
     TINT iTuning = TUnk80195B34::ms_pSingleton->m_iUnk00;
     pChar->m_iUnk180 = iTuning;

@@ -158,9 +158,9 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
         if (AMoviePlayer::ms_pSingleton->IsMoviePlaying())
             AMoviePlayer::ms_pSingleton->StopMovie();
 
+        m_fTimer = 5.0f;
         m_iStep = 3;
         m_bSkip = TFALSE;
-        m_fTimer = 5.0f;
         m_pPicture->Unk7F038488();
         m_pPicture->SetTexture(s_apszNames[3]);
         m_pPicture->m_uiFlags |= 1;
