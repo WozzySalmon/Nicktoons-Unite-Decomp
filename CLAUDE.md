@@ -122,7 +122,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      loops whose counters have different names; `--reuse` tries assigning
      a new value to a variable that is not used afterwards instead of
      declaring another (`x = x * k`, one `iSize` for two sizes);
-     `--split` tries `TYPE x = a OP b;` as `TYPE x = a; x OP= b;`.
+     `--split` tries `TYPE x = a OP b;` as `TYPE x = a; x OP= b;`;
+     `--dead` tries assigning to an earlier variable of the same type
+     that is no longer used instead of declaring a new one.
    - For register or order differences that resist that, run decomp-permuter:
      `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
      `nice 19`; only fncmp's `VERIFIED` on its tries counts). Its matches are
