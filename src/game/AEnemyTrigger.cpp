@@ -140,15 +140,23 @@ void AEnemyTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             iCompare = strSelf.CompareNoCase(strOther.GetString8().m_pBuffer, -1);
         }
         if (iCompare == 0) {
-            m_iUnk10C = 1;
             m_bUnkF8 = 1;
+            m_iUnk10C = 1;
         }
     }
-    if (m_iUnk100 <= 2) {
-        if (m_iUnk100 < 1) {
-            if (m_iUnk100 == 0)
-                m_iUnk100 = 1;
-        }
+    // A switch over the four states: its decision tree (> 2, >= 1, == 0)
+    // stays only with a third case node above 2 whose body differs from
+    // the 1-2 range's when the switch is expanded (here the return), so the
+    // jump optimiser can't fold it into one == 0 test.
+    switch (m_iUnk100) {
+    case 0:
+        m_iUnk100 = 1;
+        break;
+    case 1:
+    case 2:
+        break;
+    case 3:
+        return;
     }
 }
 
