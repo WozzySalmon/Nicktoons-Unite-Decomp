@@ -240,8 +240,8 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   mostly different.
 
 <!-- archive: L19028-L19043 -->
-- ADoomsdayTrooper slot 137 `Unk7F07C2F0` rewritten from the original (5 of
-  324 off). The state animations: 0x2B dash_charge, 0x2C doomsday_dash,
+- ADoomsdayTrooper slot 137 `Unk7F07C2F0` rewritten from the original
+  (verified). The state animations: 0x2B dash_charge, 0x2C doomsday_dash,
   0x24 blockstart (and the 0.8 block time at 0x444), 0x25 blockloop, 0x26
   drops the shield and enters state 2, 0x23 spin (with 0x2B4 == 1 the motor
   stops with slots 26 and 37(1)), 0x27 missile_aim (same stop), 0x28
@@ -252,10 +252,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `Unk7F0D0550`), 0x2A missile_end, 0x7C knockDB_Hit, 0x7A knock_down_back,
   0x81 knockBStart, 0x80 knockStand, 0x83 death, 0x1F/0x20/0x1E the stunned
   set; others go to AEnemy. The draft had most names shifted by one case
-  and never fired the missile. Left: the original reads `m_pAnimD0` and
-  copies `this + 0x10` to r27 before the `TRef`'s null store (an
-  `ANTWorldEntityAnimated *` local in the block and `pChar` after it give
-  the closest result).
+  and never fired the missile. The `addi r9,r31,0x10; lwz r11,0xd0(r9);
+  mr r27,r9` before the `TRef`'s null store is the inline
+  `GetAnimatable()->GetModelRef()` on `this`, with `pChar = this` after the
+  block (GCSE copies the first `this + 0x10`).
 
 <!-- archive: L19044-L19059 -->
 - ADoomsdayTrooper constructor verified, rewritten from the original. The

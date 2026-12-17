@@ -529,14 +529,11 @@ void ADoomsdayTrooper::Unk7F07C2F0(TINT a_iUnk)
             // along the facing at speed 10; on the ground it also aims at
             // the target's height.
             m_pAnimD0->PlayAnimation(s_strMissileFire.m_oString);
-            // Near miss (5 of 324): the original reads m_pAnimD0 and copies
-            // this + 0x10 into r27 before the reference's null store.
             TVector4 vStart;
             TVector4 vVelocity;
             TMatrix44 mBone;
             {
-                ANTWorldEntityAnimated *pAnimated = this;
-                TRef<AModelInstance> oModel(pAnimated->m_pAnimD0->GetModelRef());
+                TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
                 oModel->Unk7F05C25C(m_iUnk430, mBone);
             }
             ANTCharEntity *pChar = this;
