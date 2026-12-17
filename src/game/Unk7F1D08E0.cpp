@@ -234,8 +234,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     m_pUnk98 = new TUnk7F2AE940();
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
     Unk7F2AE9D0(m_pUnk98, pFont, pFont->GetWidth(lbl_80198208, 1.0f));
-    m_pUnk98->m_iUnk5C = 1;
-    m_pUnk98->m_pUnk4C = lbl_80198208;
+    m_pUnk98->SetText(lbl_80198208);
     m_pUnk98->SetAttachment(iAnchorA, iAnchorB);
     m_pUnk78->AddChildTail(m_pUnk98);
     m_oStack.Push((TUnkGUIElement *const *)&m_pUnk98);
