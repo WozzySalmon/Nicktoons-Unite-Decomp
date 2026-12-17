@@ -34,6 +34,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   copy of `n + 1` and the area pointer computed in the loop body swapped
   `r25`/`r26`. When the only difference is two registers swapped between a
   loop's counter and a value in its body, try both places for the counter.
+  A nest of loops can need the whole C-style block: `TUnk7F2B45F4::
+  Unk7F2B5278` matched only with all four counters declared first, then
+  the source and destination pointers, the row pointer and the two sizes
+  (`decomp-permuter` found it through dummy declarations; the real
+  variables in that order give the same pseudo numbers).
 
 <!-- archive: L432-L434 -->
 - **`switch` over `if`/`else if` on small constants:** `cmpwi; beq; cmpwi; beq;

@@ -365,25 +365,32 @@ void TUnk7F2B45F4::Unk7F2B5154()
     }
 }
 
+// Declared C style at the top: the order of the declarations gives the
+// pseudo registers' order, and with it which saved registers the halved
+// sizes and the destination get.
 void TUnk7F2B45F4::Unk7F2B5278()
 {
+    TINT iLevel;
+    TUINT uiRow;
+    TUINT uiX;
+    TINT i;
     TUINT16 aLocal[0x1000];
     TUINT8 *pSrc = m_pData;
+    TUINT16 *pDst = (TUINT16 *)pSrc;
+    TUINT16 *pLine;
     TUINT uiH = m_auiSize98[1];
     TUINT uiW = m_auiSize98[0];
-    TUINT16 *pDst = (TUINT16 *)pSrc;
 
-    for (TINT iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
-        for (TUINT uiRow = 0; uiRow < uiH; uiRow += 4) {
+    for (iLevel = 0; iLevel < (TINT)m_uiUnk9C + 1; iLevel++) {
+        for (uiRow = 0; uiRow < uiH; uiRow += 4) {
             TUtil::MemCopy(aLocal, pSrc + uiW * uiRow * 2, uiW * 8);
-            for (TUINT uiX = 0; uiX < uiW; uiX += 4) {
-                TUINT16 *pLine = (TUINT16 *)(uiX * 2 + (TUINT)aLocal);
-                for (TINT i = 0; i < 4; i++) {
+            for (uiX = 0; uiX < uiW; uiX += 4) {
+                for (i = 0; i < 4; i++) {
+                    pLine = &aLocal[i * uiW + uiX];
                     pDst[0] = pLine[0];
                     pDst[1] = pLine[1];
                     pDst[2] = pLine[2];
                     pDst[3] = pLine[3];
-                    pLine += uiW;
                     pDst += 4;
                 }
             }

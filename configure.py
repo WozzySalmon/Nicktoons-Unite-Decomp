@@ -1184,7 +1184,7 @@ config.libs = [
             Object(Matching, "toshi/PPropertyReader.cpp"),
             Object(Matching, "toshi/TUnk7F2B38EC.cpp"),
             Object(Matching, "toshi/TUnk7F2B3F60.cpp"),
-            Object(NonMatching, "toshi/TUnk7F2B45F4.cpp"),
+            Object(Matching, "toshi/TUnk7F2B45F4.cpp"),
             Object(Matching, "toshi/TVertexFactoryResource.cpp"),
             Object(NonMatching, "toshi/PProperties.cpp"),
             Object(Matching, "toshi/TGUIStretch5x1Component.cpp"),
