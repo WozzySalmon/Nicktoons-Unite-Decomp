@@ -938,7 +938,9 @@ APlayerEntity *ACalamitous::Unk7F116F24(TFLOAT a_fAngle, TFLOAT a_fMinRange, TFL
         if (!(vToTarget.GetAngleBetweenVector(Unk7F084050()) <= a_fAngle))
             uiMask &= ~(1 << i);
         TFLOAT fDistance = vToTarget.MagnitudeSq();
-        if (fDistance < a_fMinRange * a_fMinRange || !(fDistance <= a_fRange * a_fRange))
+        if (fDistance < a_fMinRange * a_fMinRange)
+            uiMask &= ~(1 << i);
+        else if (!(fDistance <= a_fRange * a_fRange))
             uiMask &= ~(1 << i);
     }
 

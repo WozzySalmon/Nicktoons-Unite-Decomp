@@ -156,6 +156,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the first copy is expanded before B. An inline helper called twice gives
   the pool order too, but its reference parameters change the registers
   (AModelInstance fn_7F05D5AC).
+  The registers can show it too: `ACalamitous::Unk7F116F24` had two
+  callee-saved registers swapped (the hoisted `1` of `uiMask &= ~(1 << i)`
+  and a vector's address) until its `if (a < b || !(a <= c)) clear;` was
+  written `if (a < b) clear; else if (!(a <= c)) clear;`, the same code
+  after cross-jumping.
 
 <!-- archive: L737-L748 -->
 - **A struct copy that reads the source from the frame means an inline
