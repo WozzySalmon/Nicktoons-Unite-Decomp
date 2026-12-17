@@ -64,11 +64,14 @@ void TUnk7F1CE810::Unk7F1CE928(const TWCHAR *a_wszText, TINT a_iCharacter)
     if (a_iCharacter) {
         TUnk7F2AECAC *pSection = ASSeqState::Unk7F23E918(a_iCharacter);
         m_pUnk138->Unk7F2AE640(pSection->GetWidth(), pSection->GetHeight());
-        TVector2 v0(pSection->m_fUnk1C, pSection->m_fUnk20);
-        TVector2 v1(pSection->m_fUnk24, pSection->m_fUnk28);
-        TVector2 v2(pSection->m_fUnk2C, pSection->m_fUnk30);
-        TVector2 v3(pSection->m_fUnk34, pSection->m_fUnk38);
-        m_pUnk138->Unk7F2AE684(pSection->GetMaterial(), &v0.x, &v1.x, &v2.x, &v3.x);
+        // The material is read first; each corner's UV pair is copied
+        // through TVector2's array constructor (a load and a store per float).
+        T2GUIMaterial *pMaterial = pSection->GetMaterial();
+        TVector2 v0(&pSection->m_fUnk1C);
+        TVector2 v1(&pSection->m_fUnk24);
+        TVector2 v2(&pSection->m_fUnk2C);
+        TVector2 v3(&pSection->m_fUnk34);
+        m_pUnk138->Unk7F2AE684(pMaterial, &v0.x, &v1.x, &v2.x, &v3.x);
         m_pUnk138->m_uiFlags |= 1;
     }
 }

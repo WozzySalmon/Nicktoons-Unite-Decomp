@@ -96,7 +96,8 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   TUnk7F1CE4A4 and TUnk7F1CEA3C link.
 
 <!-- archive: L20382-L20385 -->
-- TUnk7F1CBB30, TUnk7F1CE810 and TUnk7F1CF054 still have functions that
-  differ (`Unk01`, `fn_7F1CE928`, `fn_7F1CF6AC`, `fn_7F1D0050`,
-  `fn_7F1D035C`).
+- TUnk7F1CBB30 and TUnk7F1CF054 still have functions that differ
+  (`Unk01`, `fn_7F1CF6AC`, `fn_7F1D0050`, `fn_7F1D035C`). TUnk7F1CE810
+  links: `fn_7F1CE928` reads the material into a local first and builds
+  the four UV pairs with `TVector2(const TFLOAT[2])`.
 
