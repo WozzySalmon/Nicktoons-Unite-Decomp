@@ -464,7 +464,14 @@ void AEnemy::Unk7F084690()
     }
     Unk7F0BE268(0);
     ANTCharEntity *pChar = this;
-    pChar->m_iUnk24 = m_oComponents.m_pMotor->m_iUnk80 == 2 ? -0xB1 : 0x40;
+    // One variable for the motor's state and the value stored: the
+    // original's 0x40 then goes into the state's register after the compare.
+    TINT iUnk24 = m_oComponents.m_pMotor->m_iUnk80;
+    if (iUnk24 == 2)
+        iUnk24 = -0xB1;
+    else
+        iUnk24 = 0x40;
+    pChar->m_iUnk24 = iUnk24;
     pChar->m_pUnk20->m_iUnk38 = 0;
     if (Unk7F084674())
         Unk7F07CB10(1.0f);

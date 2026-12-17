@@ -51,9 +51,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   the `ref->m_vUnk50 = Unk7F080504()` temporary keeps its address in a
   register, see the TVector4-temporary note in prodg_notes), fn_7F0BE034 and
   fn_7F0BE5E0 (`GetPlayer`'s base and index registers are swapped:
-  `addi r11,r11,4; slwi r9` in the original), fn_7F0BE2BC (slot 46: the
+  `addi r11,r11,4; slwi r9` in the original), fn_7F0BE2BC (slot 46, 13
+  differing: the motor state and the stored `m_iUnk24` are one variable,
+  which gives the original's `li r0,0x40` after the compare. Left: the
   original keeps the zero for `m_pUnk20->m_iUnk38` in r29 but loads a fresh
-  0 for `m_iUnk180`; every form tried shares r29 for both), fn_7F0C00D4
+  0 for `m_iUnk180`, and loads the next vtable into r9 (r11 here), so CSE's
+  path seems to end right after the `m_iUnk38` store; every form tried
+  shares r29 for both), fn_7F0C00D4
   (slot 173: one `lis` of `TVector4::VEC_ZERO` is hoisted out of the loop in
   the original only).
 
