@@ -27,7 +27,8 @@ targets. Only fncmp's VERIFIED counts.
 A qualified name in the body (`ANTWorldEntity::Unk5(...)`, `TMath::PI`) reaches
 the permuter as one identifier (`ANTWorldEntity__nuq__Unk5`) and is turned back
 before each compile; `delete X;` goes through as `__nudelete__(X);` the same way,
-and `static_cast<T *>(x)` becomes a C cast (same code). Functions the C parser
+and `static_cast<T *>(x)` (or `reinterpret_cast`, `const_cast`) becomes a C
+cast (same code). Functions the C parser
 still can't read (templates, `new`, references, other C++ casts, a qualified type
 in a declaration) are refused at `setup`.
 
@@ -105,7 +106,13 @@ def labelled_name(text, symbol):
         return None
     cls = None
     for c in re.finditer(r"\b(?:class|struct)\s+(\w+)[^;{]*\{", text[: m.start()]):
-        cls = c.group(1)
+        # Only a class whose body is still open at the declaration encloses it.
+        try:
+            end = matching(text, c.end() - 1, "{", "}")
+        except ValueError:
+            end = len(text)
+        if end > m.start():
+            cls = c.group(1)
     return f"{cls}::{m.group(1)}" if cls else m.group(1)
 
 
@@ -260,8 +267,9 @@ def work_dir(target):
 def c_casts(body):
     """Rewrite static_cast<T *>(x) as ((T *)(x)) and static_cast<T &>(x) as
     (*(T *)&(x)), with the outer parentheses so a following -> or . still
-    applies to the cast result."""
-    pattern = re.compile(r"\bstatic_cast<([\w\s*&]+)>\(")
+    applies to the cast result. reinterpret_cast and const_cast the same way
+    (for pointers and integers a C cast gives the same code)."""
+    pattern = re.compile(r"\b(?:static|reinterpret|const)_cast<([\w\s*&]+)>\(")
     while True:
         m = pattern.search(body)
         if not m:
