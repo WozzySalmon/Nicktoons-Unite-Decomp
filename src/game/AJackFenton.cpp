@@ -357,8 +357,11 @@ void AJackFenton::Unk7F08461C(TINT a_iUnk)
 void AJackFenton::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pEvent = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (m_iUnk2B4 == 1 && (pEvent->m_strName == lbl_80196F84 || pEvent->m_strName == lbl_80196F88 ||
-                           pEvent->m_strName == lbl_80196F8C)) {
+    // The last two names are joined with `|`, not `||`: the original
+    // computes both bool results (one by xor/subfic/adde, one by
+    // li 1/beq/li 0) and tests them with or.
+    if (m_iUnk2B4 == 1 && (pEvent->m_strName == lbl_80196F84 ||
+                           (pEvent->m_strName == lbl_80196F88) | (pEvent->m_strName == lbl_80196F8C))) {
         ANTCharEntity *pChar = this;
         if (m_iUnk400 != 0) {
             if (pEvent->m_strName == lbl_80196F84) {

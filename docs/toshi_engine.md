@@ -239,6 +239,9 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
 - **`TPString8` / `TPString16`:** `Create(...)` is a `static` member returning
   by value (caller passes return-slot address in `r3`, pool in `r4`). See
   `toshi/TPString8.cpp` in [`unit_notes.md`](unit_notes.md) for details.
+- **`TPString8::operator==` and `!=` return C++ `bool`**, as in
+  OpenBarnyard, not `TBOOL`: `(a == b) | (a == c)` only matches that way
+  (see `docs/prodg/inlines_calls_args.md`, the mixed store-flag pair).
 - **Pooled-name globals are `TPString8` objects** (`extern TPString8 lbl_X
   __asm__("lbl_X")`), not `TPooledString8 *`. Copying one into a member goes
   through the copy constructor (null, then assign): a store of 0 and a

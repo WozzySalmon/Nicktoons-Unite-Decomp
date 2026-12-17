@@ -1703,6 +1703,7 @@ game/AJackFenton.cpp:
 	.ctors      start:0x7F314BD4 end:0x7F314BD8
 	.dtors      start:0x7F3154B8 end:0x7F3154BC
 	.rodata     start:0x8006C340 end:0x8006CA30
+	.bss        start:0x80129410 end:0x80129440 align:4
 
 game/AJackFentonBehaviour.cpp:
 	.vmtext     start:0x7F0FA87C end:0x7F0FAB60

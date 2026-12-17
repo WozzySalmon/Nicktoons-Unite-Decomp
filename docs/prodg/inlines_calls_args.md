@@ -193,6 +193,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L931-L932 -->
 - **`subfic r0,rX,0 ; adde rY,r0,rX`** is `rX == 0` (m2c prints it as
   `(0 - x) + x + carry`); `xori r3,r3,1` after a call is `== 0` of a 0/1 value.
+- **`|` of two C++ `bool` comparisons gives a mixed pair:** the first
+  operand as `xor/subfic/adde`, the second as `li rB,1 ; cmpw ; beq L ;
+  li rB,0 ; L:`, then `or.` and a branch. `||` gives plain branches, and
+  `|` of two `TBOOL` (int) results gives `xor/subfic/adde` twice. So that
+  pattern means the source wrote `(a == b) | (a == c)` with operators that
+  return `bool` (Toshi's `TPString8::operator==`, as in OpenBarnyard;
+  AJackFenton's animation event handler).
 
 <!-- archive: L941-L943 -->
 - **Virtuals read r4/r5 that the callers never set:** write the function as a

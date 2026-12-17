@@ -89,9 +89,12 @@ public:
     ~TPString8() { Release(TNULL); }
 
     // Pooled strings are equal when they are the same pooled string
-    // (AAnimationBreakpointAnimation::Create).
-    TBOOL operator==(const TPString8 &a_rOther) const { return m_pPtr == a_rOther.m_pPtr; }
-    TBOOL operator!=(const TPString8 &a_rOther) const { return m_pPtr != a_rOther.m_pPtr; }
+    // (AAnimationBreakpointAnimation::Create). They return C++ bool, as
+    // OpenBarnyard's do: `(a == b) | (a == c)` then compiles to the mixed
+    // store-flag pair AJackFenton's event handler has (with TBOOL both
+    // halves are xor/subfic/adde).
+    bool operator==(const TPString8 &a_rOther) const { return m_pPtr == a_rOther.m_pPtr; }
+    bool operator!=(const TPString8 &a_rOther) const { return m_pPtr != a_rOther.m_pPtr; }
     // The pooled pointer itself, for comparisons against a pooled-name global.
     TPooledString8 *GetPtr() const { return m_pPtr; }
 
