@@ -106,6 +106,10 @@ The evidence:
 - A `while` loop on a float shows it: with `-ffast-math` its first test is the
   outright reverse of its last one (top `cror eq,gt` + `bso`, bottom `blt`).
   No source form gives that code without the flag.
+- So does an `if (!(y < 0.0f) && ...) ... else if (!(y >= 0.0f) && ...)`
+  pair whose first `blt` jumps straight into the second body: jump
+  threading reverses the float compare only under `-ffast-math` (see
+  docs/prodg/floats_math.md).
 - Compiling every unit with `-ffast-math` (fncmp `--all -- -ffast-math`) breaks
   59 functions that match today. The flag also reorders float arithmetic
   (`(b - a) * k * r + a`), so most files did not use it. It made these units
@@ -139,6 +143,8 @@ To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
   m_fUnkA0 < fEnd)` has the shape (top two `cror un,eq,gt` + `bso`, bottom
   `bso` then `blt`), which the plain build can't give from any form of the
   compare. Has the flag; no matching function changed.
+- `AFleabotBoss`: `Unk7F07C2F0` matches only with the flag (the threaded
+  `if`/`else if` on `vCross.y`). Has the flag; no matching function changed.
 - A later scan (every `NonMatching` unit, with and without the flag) also
   found functions that get much closer with it but don't match yet, so their
   units keep the plain flags until one does: `AWeaponFoamGloves`

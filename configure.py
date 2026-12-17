@@ -1053,7 +1053,7 @@ config.libs = [
             Object(Matching, "game/TUnk7F0C8CD0.cpp"),
             Object(Matching, "game/ASyndicateGrunt.cpp"),
             Object(NonMatching, "game/APopper.cpp"),
-            Object(NonMatching, "game/AFleabotBoss.cpp"),
+            Object(NonMatching, "game/AFleabotBoss.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/ASandy.cpp"),
             Object(Matching, "game/TUnk7F01CAE0.cpp"),
             Object(Matching, "game/TUnk7F01CC28.cpp"),

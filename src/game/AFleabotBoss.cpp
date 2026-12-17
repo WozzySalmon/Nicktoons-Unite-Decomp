@@ -574,8 +574,8 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
     } else if (pFrame->m_strName.m_pPtr == lbl_80197220.m_pPtr) {
         // Fire: a bomb at the target (the held one, or a new one) and two
         // more turned left and right of it.
-        ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338();
         ANTCharEntity *pChar = this;
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)pChar->m_oComponents.GetBehaviour()->Unk7F1B9338();
         if (pTarget == TNULL) {
             Unk7F101F50();
             return;
@@ -588,7 +588,7 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
         TVector4 vGun;
         TMatrix44 oTransform;
         {
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
             oModel->Unk7F05C25C(m_iUnk424, oTransform);
         }
         oTransform.GetTranslation(vGun);
@@ -603,7 +603,7 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
             m_pUnk510 = (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vVelocity);
             if (m_pUnk510 != TNULL) {
                 m_fUnk438 = 0.0f;
-                m_pUnk510->m_pUnk40 = pChar;
+                m_pUnk510->m_pUnk40 = this;
                 m_pUnk510->SetBone(m_iUnk424);
             }
         }
@@ -619,7 +619,7 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
             AProjectileFleabotBossBomb *pBomb =
                 (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vSide);
             if (pBomb != TNULL) {
-                pBomb->m_pUnk40 = pChar;
+                pBomb->m_pUnk40 = this;
                 pBomb->SetBone(m_iUnk424);
                 pBomb->Unk7F17247C(vSide);
             }
@@ -635,7 +635,8 @@ void AFleabotBoss::Unk7F07C2F0(TINT a_iUnk)
     case 0x64: {
         // Turn towards the behaviour's target (or keep facing ahead): the
         // turn animation depends on the side the target is on.
-        TUnk7F074AC0 &rComponents = m_oComponents;
+        ANTCharEntity *pChar = this;
+        TUnk7F074AC0 &rComponents = pChar->m_oComponents;
         TVector4 vToTarget;
         TVector4 vTarget;
         TVector4 vForward;
@@ -666,7 +667,7 @@ void AFleabotBoss::Unk7F07C2F0(TINT a_iUnk)
         TVector4 vVelocity;
         TMatrix44 oMatrix;
         {
-            TRef<AModelInstance> oModel(static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
             oModel->Unk7F05C25C(m_iUnk424, oMatrix);
         }
         oMatrix.GetTranslation(vGun);
@@ -710,15 +711,17 @@ void AFleabotBoss::Unk7F07C2F0(TINT a_iUnk)
             else
                 Unk7F100590(2);
         }
+        ANTCharEntity *pChar = this;
+        TUnk7F074AC0 &rComponents = pChar->m_oComponents;
         TVector4 vPosition = Unk7F0FF730();
-        m_oComponents.GetMotor()->Unk18(TVector4::VEC_ZERO);
+        rComponents.GetMotor()->Unk18(TVector4::VEC_ZERO);
         vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fUnk54;
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.w = 1.0f;
         vVelocity.y = 50.0f;
         Unk7F084118(vPosition);
-        m_oComponents.GetMotor()->Unk7F0BB154(vVelocity, 0.0f, vVelocity.y);
-        m_oComponents.GetMotor()->Unk25(Unk7F0FF8CC());
+        rComponents.GetMotor()->Unk7F0BB154(vVelocity, 0.0f, vVelocity.y);
+        rComponents.GetMotor()->Unk25(Unk7F0FF8CC());
         if (!m_pAnimD0->Unk7F020E64(lbl_801970CC))
             m_pAnimD0->PlayAnimation(lbl_801970CC);
         break;

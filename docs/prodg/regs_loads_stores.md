@@ -734,7 +734,15 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   constructor: `GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("..."))`
   four times, and a fresh `static_cast<ANTCharEntity *>(this)` for the last
   call's argument (reusing the earlier `pChar` there kept it alive and
-  dropped the copy).
+  dropped the copy). A local used once also starts it: in AFleabotBoss
+  `Unk7F07C2F0`, `ANTCharEntity *pChar = this; TUnk7F074AC0 &rComponents
+  = pChar->m_oComponents;` at the top of a case, then plain `Unk7F084050()`
+  calls on `this`, gives `addi r0,r31,0x10; ...; mr r28,r0` (all uses
+  through `pChar` give one `addi r28`). When the later use is in the same
+  block, the copy is tied away and only an early `addi r29,r31,0x10` shows,
+  with a virtual call's vtable still read through `r31` (`lwz r9,0x24(r31)`
+  rather than `0x14(r29)`): the call was on `this`, the early add came from
+  the local.
 - **Virtual calls on `this` in a constructor are direct calls; the same
   calls through a base pointer local (`pEntity->Unk7F08461C(1)`) stay
   virtual.** A `bl Base::Method` sequence right after the base constructor

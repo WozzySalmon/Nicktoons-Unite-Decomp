@@ -93,7 +93,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - Unk7F0FF730 (36 off) has this/return-slot registers swapped; the
   permuter can't compile it (it returns a TVector4 by value).
 
-## AFleabotBoss slot 133 Unk7F07C2F0 (rewritten, 2 instructions short)
+## AFleabotBoss slot 133 Unk7F07C2F0 (verified)
 
 <!-- archive: L19146-L19150 -->
 - Rewritten from the original. The draft switched on m_iUnk41C instead of
@@ -102,18 +102,15 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   throw (case 0x65), the motor calls of cases 0x61/0x62/0x63 and the turn
   vectors of case 0x64.
 
-<!-- archive: L19151-L19154 -->
-- Matching parts: the turn test is `!(y < 0) && ...` then `!(y >= 0) && ...`;
-  case 0x61's vector sets w before y; case 0x62's state test is an `if`
-  chain (a `switch` merges the three `Unk7F100590` calls); the bomb's bone
-  goes through an inline `SetBone` that stores 0x50 before 0x54.
-
-<!-- archive: L19155-L19159 -->
-- Still off: the original keeps 0.0f in f31 across the IsPlaying call;
-  both subtractions (`vTarget - m_vTranslation`, `vVelocity -=
-  m_vTranslation`) load all of m_vTranslation before storing. A
-  constructor-form `operator-` gives that, but breaks about 70 verified
-  functions in 36 units, so the header keeps the current form.
+- Matches with `-ffast-math` (the unit now has `cflags_game_fastmath`): the
+  turn test `!(y < 0) && ...` then `!(y >= 0) && ...` is jump-threaded only
+  under that flag, which also keeps 0.0f in f31 across the IsPlaying call
+  (docs/prodg/floats_math.md). Cases 0x64 and 0x62 start with
+  `ANTCharEntity *pChar = this; TUnk7F074AC0 &rComponents =
+  pChar->m_oComponents;` and call `Unk7F084050()`/`Unk7F084118()` on
+  `this` (the GCSE copy `addi r0,r31,0x10; mr r28,r0`); case 0x65 reads the
+  model through `GetAnimatable()->GetModelRef()` and stores `this` as the
+  bomb's owner. The same forms brought Unk7F080534's fire event closer.
 
 <!-- archive: L19160-L19164 -->
 - `AFleabotBoss::GetUnk410` and `AProjectileFleabotBossBomb::SetBone` are

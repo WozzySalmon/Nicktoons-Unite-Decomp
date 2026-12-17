@@ -460,18 +460,19 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `floats_math.md:232` — A sum made a point with w stored through the vector's pointer between y and z: `v.Add(a, v); v.Set(v.AsVector3());`
 - `floats_math.md:235` (L1857-L1857) — Int and float parameter order
 - `floats_math.md:238` (L1858-L1858) — A float `while` loop whose first test is the exact reverse of its last
-- `floats_math.md:243` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
-- `floats_math.md:249` (L2111-L2114) — A float wrap loop that stores once
-- `floats_math.md:257` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
-- `floats_math.md:265` (L2213-L2220) — A value picked in an if/else and passed on once
-- `floats_math.md:276` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
-- `floats_math.md:286` (L2258-L2263) — Written without that earlier use, the load sits right before its first
-- `floats_math.md:292` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
-- `floats_math.md:308` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
-- `floats_math.md:318` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
-- `floats_math.md:327` (L2560-L2563) — A float constant one unit off in the last place
-- `floats_math.md:335` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
-- `floats_math.md:347` — guarded static float with run-time int conversion: initialised from a non-const int local
+- `floats_math.md:240` (new) — A float `if`/`else if` pair whose first `blt` jumps into the second body past its compare: jump threading, only with `-ffast-math`
+- `floats_math.md:245` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
+- `floats_math.md:251` (L2111-L2114) — A float wrap loop that stores once
+- `floats_math.md:259` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
+- `floats_math.md:267` (L2213-L2220) — A value picked in an if/else and passed on once
+- `floats_math.md:278` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
+- `floats_math.md:288` (L2258-L2263) — Written without that earlier use, the load sits right before its first
+- `floats_math.md:294` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
+- `floats_math.md:310` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
+- `floats_math.md:320` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
+- `floats_math.md:329` (L2560-L2563) — A float constant one unit off in the last place
+- `floats_math.md:337` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
+- `floats_math.md:349` — guarded static float with run-time int conversion: initialised from a non-const int local
 
 ### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
 
@@ -711,28 +712,28 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:705` (L2299-L2310) — **`mr rS, r9` in every branch, then `rS` passed after the join: GCSE
 - `regs_loads_stores.md:718` (new) — **`subi r31, r26, 0x18` then `mr r25, r31` at once: the source cast the
 - `regs_loads_stores.md:727` (new) — **`addi r11,r31,0x10; mr r29,r11`: an inline base member called on `this` in each statement (GCSE copy of the adjusted this)**
-- `regs_loads_stores.md:738` (new) — **Virtual calls on `this` in a constructor are direct calls; through a base pointer local they stay virtual**
-- `regs_loads_stores.md:742` (new) — **`subi r0; mr r3,r0` in the else, `subi r3` in the then: GCSE (PRE) of an expression used in the else and after the join**
-- `regs_loads_stores.md:749` (new) — **`& ~(a - 1)` vs `& -a` for alignment masks: different scheduling and register choice**
-- `regs_loads_stores.md:756` (L2322-L2330) — **An 8-byte local object passed by address to several calls: a
-- `regs_loads_stores.md:767` (L2394-L2400) — **A constant held in a saved register across a call means an extra
-- `regs_loads_stores.md:775` — A global read once and reused after a call (value and negation in saved FPRs) is `const`
-- `regs_loads_stores.md:787` (L2401-L2403) — **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
-- `regs_loads_stores.md:792` (L2404-L2409) — **One zero register for stores of different widths means a chained
-- `regs_loads_stores.md:802` (L2449-L2452) — `delete m_pX` on a member rereads it
-- `regs_loads_stores.md:808` (L2453-L2455) — `a[i]` in a loop with calls reloads the slot
-- `regs_loads_stores.md:813` (L2456-L2460) — A static aggregate with a non-constant member
-- `regs_loads_stores.md:822` (L2510-L2514) — CSE substitutes registers that hold the same constant
-- `regs_loads_stores.md:831` (L2564-L2567) — A constant's address half in a saved register
-- `regs_loads_stores.md:837` (L2568-L2570) — Separate pointer locals for separate tables
-- `regs_loads_stores.md:842` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
-- `regs_loads_stores.md:849` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
-- `regs_loads_stores.md:863` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
-- `regs_loads_stores.md:874` — A constant in its own register before a divide (`fdivs f11,f13,f1`): the result is a variable shared across blocks
-- `regs_loads_stores.md:884` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose
-- `regs_loads_stores.md:896` — a reread after a join plus a range test as two `cmpwi`: a macro called with `iChar = peek()`
-- `regs_loads_stores.md:910` — Indexed loads (`lwzx`/`stwx`) with `i*16`, `i*4` in registers in straight-line blocks: one running index `i++`
-- `regs_loads_stores.md:928` — Local reference to a vector (`TVector4 &r = v;`): stores through a register base, a later loop reuses the values (`fmr`); an unfolded `addi 16` twice on a row copy means the pointer type is wrong
+- `regs_loads_stores.md:746` (new) — **Virtual calls on `this` in a constructor are direct calls; through a base pointer local they stay virtual**
+- `regs_loads_stores.md:750` (new) — **`subi r0; mr r3,r0` in the else, `subi r3` in the then: GCSE (PRE) of an expression used in the else and after the join**
+- `regs_loads_stores.md:757` (new) — **`& ~(a - 1)` vs `& -a` for alignment masks: different scheduling and register choice**
+- `regs_loads_stores.md:764` (L2322-L2330) — **An 8-byte local object passed by address to several calls: a
+- `regs_loads_stores.md:775` (L2394-L2400) — **A constant held in a saved register across a call means an extra
+- `regs_loads_stores.md:783` — A global read once and reused after a call (value and negation in saved FPRs) is `const`
+- `regs_loads_stores.md:795` (L2401-L2403) — **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
+- `regs_loads_stores.md:800` (L2404-L2409) — **One zero register for stores of different widths means a chained
+- `regs_loads_stores.md:810` (L2449-L2452) — `delete m_pX` on a member rereads it
+- `regs_loads_stores.md:816` (L2453-L2455) — `a[i]` in a loop with calls reloads the slot
+- `regs_loads_stores.md:821` (L2456-L2460) — A static aggregate with a non-constant member
+- `regs_loads_stores.md:830` (L2510-L2514) — CSE substitutes registers that hold the same constant
+- `regs_loads_stores.md:839` (L2564-L2567) — A constant's address half in a saved register
+- `regs_loads_stores.md:845` (L2568-L2570) — Separate pointer locals for separate tables
+- `regs_loads_stores.md:850` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
+- `regs_loads_stores.md:857` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
+- `regs_loads_stores.md:871` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
+- `regs_loads_stores.md:882` — A constant in its own register before a divide (`fdivs f11,f13,f1`): the result is a variable shared across blocks
+- `regs_loads_stores.md:892` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose
+- `regs_loads_stores.md:904` — a reread after a join plus a range test as two `cmpwi`: a macro called with `iChar = peek()`
+- `regs_loads_stores.md:918` — Indexed loads (`lwzx`/`stwx`) with `i*16`, `i*4` in registers in straight-line blocks: one running index `i++`
+- `regs_loads_stores.md:936` — Local reference to a vector (`TVector4 &r = v;`): stores through a register base, a later loop reuses the values (`fmr`); an unfolded `addi 16` twice on a row copy means the pointer type is wrong
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

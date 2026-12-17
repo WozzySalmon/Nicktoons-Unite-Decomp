@@ -237,6 +237,8 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 <!-- archive: L1858-L1858 -->
 - **A float `while` loop whose first test is the exact reverse of its last** (`cror eq,gt` + `bso` at the top, `blt` at the bottom) only comes from a file built with `-ffast-math`: see docs/compiler.md, "`-ffast-math` in some files".
 
+- **A float `if`/`else if` pair whose first `blt` jumps straight into the second body, past its compare** (`fcmpu y,0; blt .Lbody2` and later `fcmpu y,f31; cror un,eq,gt; bso .Lend` with 0.0 kept in a saved FPR across the first branch's call) only comes from `-ffast-math`. The source is `if (!(y < 0.0f) && ...) ... else if (!(y >= 0.0f) && ...)`: jump threading (`thread_jumps`, before CSE) sees two identical compares, and knowing the first was true (`y < 0`) means the second's jump (`y >= 0`) is false, so it points the first branch past the second test. That needs the reverse of a float comparison, which GCC 2.95 allows only under `-ffast-math` (`can_reverse_comparison_p`). Once threaded, the second test's label has one use, so CSE follows the path into it and reuses the first 0.0 register (the saved FPR and the extra `stfd`/`lfd`). No source form gives this without the flag (AFleabotBoss `Unk7F07C2F0`).
+
 ## Findings from AWalkerShield, AWeaponShrinkGun and APhaseSoldierSummon
 
 <!-- archive: L2107-L2110 -->
