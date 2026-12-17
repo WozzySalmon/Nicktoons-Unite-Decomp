@@ -371,12 +371,12 @@ void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         break;
     }
     ANTCharEntity *pEntity = this;
-    if (m_iUnk2B4 != 0 && Unk7F0777D0(a_iState) != 0) {
+    if (pEntity->m_iUnk2B4 != 0 && Unk7F0777D0(a_iState) != 0) {
         reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8)->Unk7F084650(a_pUnk, a_iState, a_pOut);
         return;
     }
     if (Unk7F0BDF80(a_iState) == 0) {
-        pEntity->ANTCharEntity::Unk7F084650(a_pUnk, a_iState, a_pOut);
+        ANTCharEntity::Unk7F084650(a_pUnk, a_iState, a_pOut);
         return;
     }
     TVector4 vDirection;
@@ -387,17 +387,17 @@ void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
             vDirection = pTarget->m_vTranslation - GetTranslation();
         else
             vDirection = *a_pOut;
-        vFacing = pEntity->Unk7F084050();
+        vFacing = Unk7F084050();
         vFacing.NormaliseXZ();
         vDirection.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
         if ((!(fAngle < -lbl_801984CC) && fAngle <= lbl_801984CC) || Unk7F084674() != 0) {
             Unk7F0E9BCC();
             AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
-            TUnk80195D48::ms_pSingleton->Unk7F1D9870(pEntity);
+            TUnk80195D48::ms_pSingleton->Unk7F1D9870(static_cast<ANTCharEntity *>(this));
         }
     } else {
-        TUnk80195D48::ms_pSingleton->Unk7F1D9870(pEntity);
+        TUnk80195D48::ms_pSingleton->Unk7F1D9870(static_cast<ANTCharEntity *>(this));
     }
 }
 
