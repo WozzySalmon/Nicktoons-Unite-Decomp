@@ -584,9 +584,9 @@ void AGhost::Unk7F0BF42C()
 
 // The caller (Unk7F1A43FC.cpp) passes an entity in r4, which goes straight
 // on to the behaviour.
-void AGhost::Unk7F0D8158(void *a_pEntity)
+TBOOL AGhost::Unk7F0D8158(void *a_pEntity)
 {
-    static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->Unk7F0DAB34(a_pEntity);
+    return static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->Unk7F0DAB34(a_pEntity);
 }
 
 TBOOL AGhost::Unk7F0803DC(TINT a_iState)

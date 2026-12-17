@@ -66,7 +66,7 @@ public:
     void Unk7F0D79B4(TINT a_iUnk);
     void Unk7F0D7B20(TINT a_iUnk);
     TBOOL Unk7F0D7F5C();
-    void Unk7F0D8158(void *a_pEntity);
+    TBOOL Unk7F0D8158(void *a_pEntity);
     void Unk7F0D8904();
     void Unk7F0D8EE0();
     void Unk7F0D9034();
