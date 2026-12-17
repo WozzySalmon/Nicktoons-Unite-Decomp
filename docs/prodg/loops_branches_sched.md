@@ -476,6 +476,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   instead computes the pointer with `add rP, rThis, rOffset` in each pass.
   (`TUnk7F0958F0::Unk7F095A74` in game/AJimmy.cpp.)
 
+- **A loop's test load that keeps the field offset (`lfs f0,0x14(r4)`
+  with two pointer registers stepped alike): the field is read through an
+  inline getter.** For `if (m_aRings[r][i].m_fTimer <= 0.0f) return
+  &m_aRings[r][i];` the loop pass folds the field offset into the test
+  pointer (`addi r11,r3,0x704` ... `lfs f0,0(r4)`). With `GetTimer() <=
+  0.0f` (`TFLOAT GetTimer() const { return m_fTimer; }`) the getter's
+  `this` is the element's base, so the test pointer starts at the element
+  and the load keeps 0x14 (TUnk7F1D9754 `fn_7F1D9D18`, 7 -> 0, unit
+  linked). A sibling that reads two fields of the element gets the same
+  shape without a getter.
+
 ## Findings from the platform units (APropPlatform)
 
 <!-- archive: L2075-L2075 -->
