@@ -399,3 +399,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `Cache &rCache = *a_pCache;` adds the insns for 71 buckets, which puts
   it after the four `TMath::Max` temporaries as in the original (10 off,
   matched and linked).
+- **A loop's end in a slot after the temporaries (spilled) instead of at
+  its declaration: read it through the getter in the loop test.** A local
+  end iterator (`TDList<T>::Iterator itEnd = rList.IteratorEnd();`) is a
+  stack object, so its slot comes where it is declared (0x18, before the
+  loop body's temporaries). Written as `p != a_pWidget->GetList().End()`
+  in the test, the loop pass hoists the end address into a new pseudo;
+  when it gets no register, reload gives it a slot after every local
+  (0x28 in the original). A `TDList<T> &rList` reference local for
+  `Begin()` changed the allocation too; calling the getter for both
+  matched (TGUIWidget `serialise_stateslaves_callback`, 12 to 0).
