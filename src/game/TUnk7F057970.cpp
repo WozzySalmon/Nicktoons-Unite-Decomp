@@ -170,7 +170,9 @@ void TUnk7F057970::Init(const TCHAR *a_szPath)
     m_fUnk10 = m_pUnk1A4->m_fUnk0C;
     m_fUnk14 = m_pUnk1A4->m_fUnk08;
     m_pUnk18C = new TVector3[iCount];
-    TINT iVertex = 0;
+    // One counter for the vertex index and the material loops below (the
+    // original keeps all three in one register).
+    TINT i = 0;
     TFLOAT fStep = lbl_801984D0 / (TFLOAT)(TUINT)m_iUnk0C;
     for (TINT iRow = 0; iRow < m_iUnk08; iRow++) {
         TFLOAT fRow = (TFLOAT)(iRow - 1) / (TFLOAT)(TUINT)(m_iUnk08 - 2);
@@ -180,11 +182,11 @@ void TUnk7F057970::Init(const TCHAR *a_szPath)
         TFLOAT fRadius = Unk7F312390(fRow * lbl_801984CC) * m_fUnk14;
         TFLOAT fAngle = 0.0f;
         for (TINT iColumn = 0; iColumn < m_iUnk0C; iColumn++) {
-            m_pUnk18C[iVertex].x = Unk7F312518(fAngle) * fRadius;
-            m_pUnk18C[iVertex].y = Unk7F312390(fAngle) * fRadius;
-            m_pUnk18C[iVertex].z = fHeight;
+            m_pUnk18C[i].x = Unk7F312518(fAngle) * fRadius;
+            m_pUnk18C[i].y = Unk7F312390(fAngle) * fRadius;
+            m_pUnk18C[i].z = fHeight;
             fAngle += fStep;
-            iVertex++;
+            i++;
         }
     }
     ASysShader *pShader = ASysShader::ms_pSingleton;
@@ -197,7 +199,6 @@ void TUnk7F057970::Init(const TCHAR *a_szPath)
     m_ppUnk120 = (TResource **)TMalloc(4, TNULL, TNULL, -1);
     for (TUINT i = 0; i < (TUINT)m_iUnk00; i++)
         m_ppUnk120[i] = TNULL;
-    TINT i;
     for (i = 0; i < 4; i++) {
         m_apUnk12C[i] = pShader->CreateMaterial(TNULL);
         m_apUnk12C[i]->Create(5);
