@@ -2752,3 +2752,4 @@ fn_7F21D8F0	game/Unk7F21C73C	7F21D8F0	claude	2026-12-17	closer	tools/varmerge.py
 fn_7F1AC0D4	game/Unk7F1ABBCC	7F1AC0D4	claude	2026-12-17	closer	tools/varmerge.py: one shared variable (loop counter / node pointer) for the sibling blocks: fewer differing instructions
 Unk7F0828CC__15APropTravelatorP12TUnk7F069E78	game/Unk7F1522BC	7F152544	claude	2026-12-17	closer	tools/varmerge.py: one shared variable (loop counter / node pointer) for the sibling blocks: fewer differing instructions
 Unk7F08467C__13APropDoorHoldP14ANTWorldEntityPv	game/APropDoorHold	7F1404B4	claude	2026-12-17	closer	tools/varmerge.py: one shared variable (loop counter / node pointer) for the sibling blocks: fewer differing instructions
+fn_7F01C7B4	game/ALetterBoxHudElement	7F01C7B4	claude	2026-12-17	matched	one int reused: iSize = w*m_fUnk50, iTop from it, then iSize = w*m_fUnk54 (found by varmerge --reuse + permuter hint); unit links Matching

@@ -118,7 +118,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      `tools/varmerge.py [--apply] FILES...` declares each name that several
      sibling blocks declare once at the top of the function and keeps the
      merges that make a function better and none worse (move the
-     declaration to its first use afterwards).
+     declaration to its first use afterwards). `--rename` tries sibling
+     loops whose counters have different names; `--reuse` tries assigning
+     a new value to a variable that is not used afterwards instead of
+     declaring another (`x = x * k`, one `iSize` for two sizes).
    - For register or order differences that resist that, run decomp-permuter:
      `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
      `nice 19`; only fncmp's `VERIFIED` on its tries counts). Its matches are

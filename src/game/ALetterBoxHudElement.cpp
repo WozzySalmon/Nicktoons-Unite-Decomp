@@ -21,10 +21,10 @@ TBOOL ALetterBoxHudElement::OnAttach()
     TUnk801956D8_4 *pUnk = TUnk801956D8::ms_pSingleton->m_pUnk4;
     TINT iWidth = pUnk->m_iUnk6C;
     TINT iHeight = pUnk->m_iUnk6E;
-    TINT iA = (TINT)((TFLOAT)iWidth * m_fUnk50);
-    TINT iB = (TINT)((TFLOAT)iWidth * m_fUnk54);
-    TINT iTop = (iHeight - iA) >> 1;
-    TINT iBottom = iHeight - iB - iTop;
+    TINT iSize = (TINT)((TFLOAT)iWidth * m_fUnk50);
+    TINT iTop = (iHeight - iSize) >> 1;
+    iSize = (TINT)((TFLOAT)iWidth * m_fUnk54);
+    TINT iBottom = iHeight - iSize - iTop;
 
     m_oUnk30.Set(0, 0, iWidth, iTop);
     m_oUnk40.Set(0, iHeight - iBottom, iWidth, iBottom);

@@ -23,7 +23,7 @@ public:
     ALetterBoxHudElement(TFLOAT a_fUnk0 = 0.5625f, TFLOAT a_fUnk1 = 0.5625f);
     virtual ~ALetterBoxHudElement();
 
-    virtual TBOOL OnAttach() __asm__("fn_7F01C7B4");
+    virtual TBOOL OnAttach();
     virtual void OnDetach();
     virtual TBOOL Show();
     virtual void Hide();

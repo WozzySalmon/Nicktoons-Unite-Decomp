@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Try one shared variable where a function declares the same one in several blocks.
 
-Usage: tools/varmerge.py [--apply] [--rename] FILE...
+Usage: tools/varmerge.py [--apply] [--rename | --reuse] FILE...
 
 ProDG gives every declaration its own pseudo register, so two sibling
 blocks that each declare `TINT i` (or `TUnk *pProperty`) get two variables
@@ -23,6 +23,12 @@ With --rename it tries pairs of sibling loops whose counters have the same
 type but different names instead (`for (TINT i ...)`, later
 `for (TINT j ...)`): the later counter is renamed to the earlier one and
 declared once.
+
+With --reuse it tries `TYPE b = <expression using a>;` where `a` (a local
+or parameter of the same type) is not used after that statement: the
+statement assigns to `a` and the rest of the function uses `a` for `b`
+(TUnk7F1DFF10::Unk7F1E03A8: `fAlpha = fAlpha * (1.0f / 255.0f) * A`, a
+variable assigned twice, so the global allocator places it).
 
 Read each kept change: write the declaration where the first use is
 before committing (the top of the body is only where the script puts it).
@@ -166,16 +172,61 @@ def rename_candidates(text):
                 yield (start, name_a + "/" + name_b, typ, text[:start] + new + text[end:])
 
 
+def reuse_candidates(text):
+    """`TYPE b = <expression using a>;` where `a` has the same type and is not
+    used after it: assign to `a` instead and use `a` for `b` from then on."""
+    for start, end in functions(text):
+        body = text[start:end]
+        sig_start = text.rfind("\n", 0, text.rfind("(", 0, start)) + 1
+        sig = text[sig_start:start]
+        types = {}
+        for m in re.finditer(r"(" + TYPE + r")(\w+)\s*[,)=]", sig):
+            types[m.group(2)] = m.group(1).strip()
+        for m in DECL_RE.finditer(body):
+            line_start = body.rfind("\n", 0, m.start()) + 1
+            if body[line_start:m.start()].strip():
+                continue
+            types.setdefault(m.group(2), m.group(1).strip())
+        for m in DECL_RE.finditer(body):
+            if m.group(3) != " = ":
+                continue
+            line_start = body.rfind("\n", 0, m.start()) + 1
+            if body[line_start:m.start()].strip():
+                continue
+            typ, new_name = m.group(1).strip(), m.group(2)
+            stmt_end = body.find(";\n", m.end())
+            if stmt_end < 0:
+                continue
+            expr = body[m.end():stmt_end]
+            rest = body[stmt_end:]
+            if len(re.findall(r"\b" + re.escape(new_name) + r"\b", body)) != \
+                    1 + len(re.findall(r"\b" + re.escape(new_name) + r"\b", rest)):
+                continue  # the new name is used before its declaration
+            for old in sorted(set(re.findall(r"\b([a-z]_?\w+)\b", expr))):
+                if old == new_name or types.get(old) != typ:
+                    continue
+                if re.search(r"\b" + re.escape(old) + r"\b", rest):
+                    continue  # still used later
+                if re.search(r"&\s*" + re.escape(old) + r"\b", body):
+                    continue  # its address is taken
+                new_rest = re.sub(r"\b" + re.escape(new_name) + r"\b", old, rest)
+                new = body[:m.start()] + old + " = " + expr + new_rest
+                yield (start, old + "<-" + new_name, typ, text[:start] + new + text[end:])
+
+
 def main():
     args = sys.argv[1:]
     apply = "--apply" in args
     rename = "--rename" in args
-    files = [a for a in args if a not in ("--apply", "--rename")]
+    reuse = "--reuse" in args
+    files = [a for a in args if a not in ("--apply", "--rename", "--reuse")]
     if not files:
         sys.exit(__doc__)
     global candidates
     if rename:
         candidates = rename_candidates
+    if reuse:
+        candidates = reuse_candidates
     for path in files:
         original = open(path).read()
         if not list(candidates(original)):
