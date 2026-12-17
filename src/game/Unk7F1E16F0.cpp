@@ -103,8 +103,10 @@ void TUnk7F1E16F0::Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance)
         TVector4 vPosition = m_pUnk0->m_vUnk10;
         vPosition += a_rOffset;
 
-        TUnk7F063540Hits oHits;
+        // Declared before oHits: its stack store comes before the hits
+        // constructor's loop in the original.
         TFLOAT fDistance = a_fDistance;
+        TUnk7F063540Hits oHits;
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             vPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27);
         if (pHit != TNULL) {
@@ -123,14 +125,19 @@ void TUnk7F1E16F0::Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance)
                 TMath::Clip(fAngleX, fNegTilt, fMaxTilt);
                 TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
                 TMath::Clip(fAngleZ, fNegTilt, fMaxTilt);
+                // fY as a local loads the 0.0f before the flag test (a literal
+                // in the else arm loads it there), and one particle pointer
+                // serves the test and every store.
                 TFLOAT fX = -fAngleX - lbl_801984CC;
+                TFLOAT fY = 0.0f;
                 TFLOAT fZ = -fAngleZ - lbl_801984C8;
-                if (m_pUnk8->m_uiUnk68 & 1) {
-                    m_pUnk8->m_vUnk40.z = fZ;
-                } else if (!(m_pUnk8->m_uiUnk68 & 4)) {
-                    m_pUnk8->m_vUnk40.x = fX;
-                    m_pUnk8->m_vUnk40.y = 0.0f;
-                    m_pUnk8->m_vUnk40.z = fZ;
+                AParticle *pShadow = m_pUnk8;
+                if (pShadow->m_uiUnk68 & 1) {
+                    pShadow->m_vUnk40.z = fZ;
+                } else if (!(pShadow->m_uiUnk68 & 4)) {
+                    pShadow->m_vUnk40.x = fX;
+                    pShadow->m_vUnk40.y = fY;
+                    pShadow->m_vUnk40.z = fZ;
                 }
                 m_pUnk8->m_fUnk5C = fHeight;
                 fAlpha = 1.0f - fDistance / a_fDistance;

@@ -12,7 +12,7 @@ class AParticle;
 // faded with the height. Its unit is game/Unk7F1E16F0.cpp.
 class TUnk7F1E16F0 {
 public:
-    TUnk7F1E16F0(AProjectile *a_pOwner, TUINT32 a_uiColour, TFLOAT a_fScale) __asm__("fn_7F1E16F0");
+    TUnk7F1E16F0(AProjectile *a_pOwner, TUINT32 a_uiColour, TFLOAT a_fScale);
     ~TUnk7F1E16F0();
 
     // Takes a particle (and makes the emitter for the first shadow).
@@ -22,9 +22,9 @@ public:
     void Unk7F1E18F0();
     // Lays the particle on the floor below the owner moved by a_rOffset,
     // looking down a_fDistance at most.
-    void Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance) __asm__("fn_7F1E194C");
+    void Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance);
     // Sets the particle's colour, its alpha scaled by a_fAlpha.
-    void Unk7F1E1CBC(TFLOAT a_fAlpha) __asm__("fn_7F1E1CBC");
+    void Unk7F1E1CBC(TFLOAT a_fAlpha);
 
     AProjectile *m_pUnk0; // 0x0: the owner
     TUINT32 m_uiUnk4;     // 0x4: the colour (0xRRGGBBAA)

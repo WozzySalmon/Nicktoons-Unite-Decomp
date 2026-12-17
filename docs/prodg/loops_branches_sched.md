@@ -706,6 +706,18 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   from 22 to 1 differing instruction; the ternary and if/else forms gave
   the same code either way.
 
+- **A constant stored in only one arm but loaded before the branch:** when
+  the original loads a float constant (`lis; lfs`) in the block with the
+  test and stores it in one arm only (`andi.; lfs f12,0.0f; beq; ...;
+  stfs f12` in the `else if` arm), the source named it in a local before
+  the `if` (`TFLOAT fY = 0.0f;` beside `fX` and `fZ`). A literal in the arm
+  loads it in the arm, and the scheduler does not move it up: it moves an
+  insn into an earlier block only when that block reaches it at least 40%
+  of the time (`MIN_PROBABILITY` in haifa-sched.c), and an `else if` arm is
+  two tests down (25%). Both arms using one pointer local (`AParticle
+  *pShadow = m_pUnk8;`) kept one base register for all the stores
+  (TUnk7F1E16F0 `Unk7F1E194C`).
+
 <!-- archive: L2768-L2773 -->
 - **A constant's place in the pool follows where its value is first
   named, not where it is used:** fncmp can say VERIFIED while the pool
