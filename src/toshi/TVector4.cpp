@@ -101,7 +101,7 @@ void TVector4::Divide4(TFLOAT a_fScalar)
     w *= fRatio;
 }
 
-TBOOL TVector4::IsEqual(const TVector4 &a_rcVec) const
+bool TVector4::IsEqual(const TVector4 &a_rcVec) const
 {
     if (x == a_rcVec.x && y == a_rcVec.y && z == a_rcVec.z && w == a_rcVec.w)
         return TTRUE;

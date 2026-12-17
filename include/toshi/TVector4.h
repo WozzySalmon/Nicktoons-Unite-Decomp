@@ -62,7 +62,7 @@ public:
     // one after GetAngleBetweenVector's). Divide4 is a guess; IsNormalised
     // is OpenToshi's, which has only that constant.
     void Divide4(TFLOAT a_fScalar) TSTRIPPED;
-    TBOOL IsEqual(const TVector4 &a_rcVec) const;
+    bool IsEqual(const TVector4 &a_rcVec) const;
     TFLOAT MagnitudeSqXZ() const;
     TFLOAT MagnitudeSq() const;
     TFLOAT Magnitude() const;
