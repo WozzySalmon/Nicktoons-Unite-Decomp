@@ -584,6 +584,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L2083-L2085 -->
 - **Empty `case` labels in a switch:** a compare tree that sends values to the default code through an explicit range test (`cmpwi 0x12; bge default`) can be a `case 0x12: case 0x13: break;`. The order of the case bodies in the original follows the source order of the cases.
+- **A switch whose empty cases all end where the default does collapses.**
+  The jump optimiser deletes conditional jumps that go where the next jump
+  goes, so `switch (x) { case 0: x = 1; break; case 1: case 2: break; }`
+  (root `== 0`, then the 1-2 range) becomes one `cmpwi 0; bne`. The
+  original's `cmpwi 2; bgt end; cmpwi 1; bge end; cmpwi 0; bne end` is
+  `balance_case_nodes` splitting three nodes at the middle one (the 1-2
+  range): it needs a third node above 2 whose body differs from the
+  range's when the switch is expanded, or `group_case_nodes` merges it into
+  the range (`case 3: return;` at the end of a `void` function; an empty
+  `case 3: break;` merges). AEnemyTrigger `Unk7F08467C`.
 
 ## Findings from AWalkerShield, AWeaponShrinkGun and APhaseSoldierSummon
 
