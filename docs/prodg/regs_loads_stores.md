@@ -573,6 +573,20 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   registers in a different order (TGUIWidget `DeserialiseChildren`, 14 to
   0 differing).
 
+- **A float chain whose results are not tied to the dying first operand:
+  the variable is assigned twice.** Local allocation puts the result of
+  `a * b` in `a`'s register when `a` dies there, but only for a pseudo that
+  lives in one block and dies once. When the original gives a product a
+  register of its own (or the second operand's), and a later product lands
+  back in the first value's register (`fdivs f2,f7,f10`; `fmuls f7,f2,f7`;
+  `fmuls f2,f7,f8`; `fmuls f10,f2,f10`), the source reused one variable:
+  `fAlpha = m_fUnk0C / m_fUnk88; ... fAlpha = fAlpha * (1.0f / 255.0f) *
+  (TFLOAT)iA; ... (TINT)(fAlpha * 255.0f)`. The variable dies twice, so
+  the global allocator places it after the block's locals (`f2`), and its
+  loads' registers and a store order before the block change with it.
+  A separate `fA` local ties every product to `fAlpha` (TUnk7F1DFF10
+  `Unk7F1E03A8`, 34 to 13 differing).
+
 <!-- archive: L1947-L1955 -->
 - **Two flags in swapped saved registers** (APlayerEntity slot 173): the
   declaration order of the two locals does not change which gets r24 and
