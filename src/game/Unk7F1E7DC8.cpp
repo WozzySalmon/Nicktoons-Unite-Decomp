@@ -63,16 +63,19 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
         TFLOAT fDistance = 5.0f;
         TVector4 vHit;
         TVector4 vNormal;
+        TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
         TVector4 vFrom(a_rPosition + TVector4::VEC_NEGY);
-        if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, a_pFilter, &vFrom, &vHit, &vNormal) == 1) {
+        if (pCollision->Unk7F063950(fDistance, a_pFilter, &vFrom, &vHit, &vNormal) == 1) {
             if (!(__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
                 TMatrix44 mtx(TMatrix44::IDENTITY);
                 mtx.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
                 vHit.y += -0.02f;
                 mtx.GetTranslation() = vHit;
-                TVector4 vNeg = mtx.AsBasisVector4(BASISVECTOR_FORWARD);
-                vNeg.Negate3();
-                TVector4 vOld = mtx.AsBasisVector4(BASISVECTOR_UP);
+                TVector4 vOld;
+                TVector4 vNeg;
+                mtx.GetBasisVector4(BASISVECTOR_FORWARD, vNeg);
+                vNeg.Negate3(vNeg);
+                mtx.GetBasisVector4(BASISVECTOR_UP, vOld);
                 mtx.SetBasisVector4(BASISVECTOR_UP, vNeg);
                 mtx.SetBasisVector4(BASISVECTOR_FORWARD, vOld);
                 m_aoRefs[0]->Unk7F05BBDC(mtx);
@@ -86,9 +89,9 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
             m_aoRefs[1]->Unk7F05C010(0);
         }
     }
-    m_fUnk10 = 0.1f;
-    m_fUnk0C = 5.0f;
     m_fUnk08 = 0.0f;
+    m_fUnk0C = 5.0f;
+    m_fUnk10 = 0.1f;
     m_oUnk14.Set(0.25f, 0.0f);
 }
 
