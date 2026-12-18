@@ -204,12 +204,15 @@ void TUnk801959B8::Unk7F01AB14(TINT a_iValue)
 void TUnk801959B8::Unk7F01AB70(TFLOAT a_fDeltaTime)
 {
     TUINT32 uiCountColour = m_pUnk28->m_iUnk3C;
+    TUINT32 uiShadowColour = m_pUnk2C->m_iUnk3C;
+    TUINT32 uiBackColour = m_pUnk20->m_iUnk3C;
     TINT iMax = 0xFF;
+    TFLOAT fAlpha = (TFLOAT)(TINT)(uiCountColour & 0xFF);
     TFLOAT fMax = (TFLOAT)iMax;
-    TFLOAT fAlpha = (TFLOAT)(TINT)(uiCountColour & 0xFF) / fMax;
+    fAlpha /= fMax;
     TFLOAT fCountRed = (TFLOAT)(TINT)(uiCountColour >> 24) / fMax;
-    TFLOAT fShadowRed = (TFLOAT)(TINT)((TUINT32)m_pUnk2C->m_iUnk3C >> 24) / fMax;
-    TFLOAT fBackRed = (TFLOAT)(TINT)((TUINT32)m_pUnk20->m_iUnk3C >> 24) / fMax;
+    TFLOAT fShadowRed = (TFLOAT)(TINT)(uiShadowColour >> 24) / fMax;
+    TFLOAT fBackRed = (TFLOAT)(TINT)(uiBackColour >> 24) / fMax;
     fAlpha -= a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk24->m_fUnk04;
     TMath::Clip(fAlpha, 0.0f, 1.0f);
     if (!(fAlpha > 0.0f)) {
