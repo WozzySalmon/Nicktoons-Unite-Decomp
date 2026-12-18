@@ -21,12 +21,14 @@
 #include "game/AEntityHash.h"
 #include "toshi/TMath.h"
 #include "toshi/TQuaternion.h"
+#include "toshi/TPString8.h"
 
 TDEFINE_CLASS(APropPickupable, AWorldPropAnimated, 0x10000, 16);
 
 extern TQuaternion lbl_8012EEC0;
 
 extern TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
 
 // The static initialiser builds this search volume from (4, -8, 4, 1).
 static TVector4 s_vAPropPickupable(4.0f, -8.0f, 4.0f, 1.0f);
@@ -132,6 +134,13 @@ void APropPickupable::Unk88(TVector4 *a_pVectors, TVector4 *a_pVector,
     Unk7F084654();
 }
 
+// The holder passed as a TObject. Casting a reference parameter leaves out
+// the pointer cast's null test.
+static inline ANTWorldEntity &AsWorldEntity(TObject &a_rObject)
+{
+    return static_cast<ANTWorldEntity &>(a_rObject);
+}
+
 void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
@@ -140,7 +149,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         switch (m_iUnk1F0) {
         case 1:
             m_fUnk1F4 -= a_fDeltaTime;
-            if (m_fUnk1F4 <= 0.0f) {
+            if (!(m_fUnk1F4 >= 0.0f)) {
                 Unk7F08461C(0);
                 m_iUnk1F0 = 2;
                 m_fUnk1F4 = 3.0f;
@@ -148,12 +157,12 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             break;
         case 2:
             m_fUnk1F4 -= a_fDeltaTime;
-            if (m_fUnk1F4 <= 0.0f) {
+            if (!(m_fUnk1F4 >= 0.0f)) {
                 Unk7F08461C(1);
                 m_iUnk1F0 = 0;
                 Unk7F083FF4(m_oMat1B0);
                 m_iUnk248 = 0;
-                m_ucUnkB8 &= ~0x40;
+                ClearUnkB8Bit6();
             }
             break;
         }
@@ -163,113 +172,97 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
     if ((m_ucUnkB8 & 0x10) == 0 && m_iUnk204 == 1)
         return;
-    if (m_vTranslation.y > 200.0f)
+    if (GetTranslation().y > 200.0f)
         return;
 
-    if (m_iUnk20C == 1) {
+    // Turning towards the target while it is pulled in.
+    if (m_iUnk20C == 1 && !(m_fUnk244 * m_fUnk240 > 1.0f)) {
         m_fUnk244 += a_fDeltaTime;
-        if (m_fUnk244 * m_fUnk240 <= 1.0f) {
-            TFLOAT fProgress = m_fUnk244 * m_fUnk240;
-            TQuaternion oQuat;
-            TQuaternion::Slerp(oQuat, m_qUnk230, m_qUnk220, fProgress > 1.0f ? 1.0f : fProgress);
-            TMatrix44 oMatrix;
-            oMatrix.SetFromQuaternion(oQuat);
-            TVector4 oPos(m_vTranslation.x, m_vTranslation.y, m_vTranslation.z, m_vTranslation.w);
-            Unk7F084118(oPos);
-        }
+        TFLOAT fProgress = TMath::Min(1.0f, m_fUnk244 * m_fUnk240);
+        TQuaternion oQuat;
+        TQuaternion::Slerp(oQuat, m_qUnk230, m_qUnk220, fProgress);
+        TMatrix44 oMatrix;
+        oMatrix.SetFromQuaternion(oQuat);
+        oMatrix.SetTranslation(GetTranslation());
+        Unk7F083FF4(oMatrix);
     }
 
-    m_vUnk170.w += m_fUnk184 * a_fDeltaTime;
-    if (m_vUnk170.w > 18.0f)
-        m_vUnk170.w = 18.0f;
+    // y grows by the weight each second, up to 18.
+    m_vUnk170.y += m_fUnk184 * a_fDeltaTime;
+    if (!(m_vUnk170.y <= 18.0f))
+        m_vUnk170.y = 18.0f;
+
     if (m_vUnk170.MagnitudeSq() <= 0.0f)
         return;
 
-    TVector4 oDir(m_vUnk170);
-    oDir.Multiply(a_fDeltaTime);
-    TFLOAT fMag = oDir.Magnitude();
-    oDir.Divide(fMag);
-    TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+    TVector4 oHitNormal;
+    TVector4 oDir = m_vUnk170 * a_fDeltaTime;
+    TFLOAT fDistance = oDir.Magnitude();
+    oDir.Divide(fDistance);
+
     TUnk7F168320 oCallback(this);
     if (m_iUnk19C)
         oCallback.m_pUnk8 = m_pUnk194;
 
-    TVector4 oStart = m_vTranslation;
-    TVector4 oEnd = oStart;
-    oEnd.Add(oDir);
-    TVector4 oHitPos;
-    TFLOAT fDelta = fMag;
-    TINT iOut = 0;
-    TUnk7F068444 *pHit = static_cast<TUnk7F068444 *>(TUnk801958E8::ms_pSingleton->Unk7F063110(
-        oStart, oEnd, oDir, &fDelta, &oHitPos, 0.0f, &iOut, m_pUnk20, 0, 0, 0, 0));
+    TINT iOut;
+    TUnk7F068444 *pHit = static_cast<TUnk7F068444 *>(TUnk801958E8::GetSingleton()->Unk7F063110(
+        Unk7F0847A8(), *Unk7F084640(), oDir, &fDistance, &oHitNormal, 0.0f, &iOut, GetUnk20(), &oCallback, 0,
+        GetUnk24(), 0x27));
     if (m_iUnk19C == 1 && oCallback.m_iUnkC == 0)
-        m_iUnk19C = oCallback.m_iUnkC;
+        m_iUnk19C = 0;
 
     if (pHit == TNULL) {
-        TVector4 oOffset(oDir);
-        oOffset.Multiply(fMag * 0.95f);
-        TVector4 oPos(m_vTranslation.x + oOffset.x, m_vTranslation.y + oOffset.y,
-                      m_vTranslation.z + oOffset.z, m_vTranslation.w);
-        Unk7F084118(oPos);
-        if (m_iUnk20C == 1 && m_pUnk210) {
+        // Nothing in the way: move the whole step (less a little).
+        Unk7F084118(GetTranslation() + oDir * (fDistance * 0.95f));
+
+        if (m_iUnk20C == 1) {
             ANTWorldEntity *pTarget = m_pUnk210;
-            if ((m_vTranslation.z - pTarget->m_vTranslation.z) * (m_vTranslation.z - pTarget->m_vTranslation.z) +
-                    (m_vTranslation.x - pTarget->m_vTranslation.x) * (m_vTranslation.x - pTarget->m_vTranslation.x) <= 0.01f) {
-            m_vUnk170 = TVector4::VEC_ZERO;
-            m_vUnk170.w = 0.0f;
-            pTarget->Unk7F08467C(this, 0);
-            m_iUnk20C = 0;
-            m_pUnk210 = TNULL;
-        }
+            if (!(TVector4::DistanceSqXZ(GetTranslation(), pTarget->GetTranslation()) >= 0.01f)) {
+                m_vUnk170.x = m_vUnk170.z = 0.0f;
+                pTarget->Unk7F08467C(this, 0);
+                m_pUnk210 = TNULL;
+                m_iUnk20C = 0;
+            }
         }
     } else {
+        // Unk7F169F20 takes the collision object as a TObject.
         if (m_iUnk180 == 1) {
             if (m_iUnk18C == 1) {
-                Unk7F169F20(*pHit->m_pUnk34);
+                Unk7F169F20(*reinterpret_cast<TObject *>(pHit));
                 m_iUnk248 = 1;
             }
             if (m_iUnk188 == 1)
                 Unk7F169F7C();
         } else if (Unk90() == 1) {
-            Unk7F169F20(*pHit->m_pUnk34);
+            Unk7F169F20(*reinterpret_cast<TObject *>(pHit));
             m_iUnk248 = 1;
             if (m_iUnk188 == 1)
                 Unk7F169F7C();
         }
 
-        TObject *pObject = pHit->m_pUnk34;
-        if (pObject->GetClass()->IsA(&ANTWorldEntity::ms_oClass) != 0) {
-            TVector4 oVec;
-            TPooledString8 *pOldName = TNULL;
-            ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(*pObject);
-            rEntity.Unk7F0836B8(*pObject, &pHit->m_vUnk10, &oVec, &pOldName);
-            delete pOldName;
+        if (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
+            ANTWorldEntity &rEntity = AsWorldEntity(*pHit->m_pUnk34);
+            TPString8 oName;
+            rEntity.Unk7F0836B8(*this, &pHit->m_vUnk10, &oHitNormal, &oName);
         }
-        if (m_vUnk170.Magnitude() <= m_fUnk184 * a_fDeltaTime) {
+
+        if (!(m_vUnk170.Magnitude() > m_fUnk184 * a_fDeltaTime)) {
             m_vUnk170 = TVector4::VEC_ZERO;
             m_iUnk204 = 1;
         } else {
-            TFLOAT fDot = 2.0f * m_vUnk170.Unk7F299154(oDir);
-            TVector4 oScaled(oDir);
-            oScaled.Multiply(fDot);
-            m_vUnk170.x -= oScaled.x;
-            m_vUnk170.y -= oScaled.y;
-            m_vUnk170.z -= oScaled.z;
+            // Bounce off the surface and lose some speed.
+            TFLOAT fDot = 2.0f * TVector4::DotProduct3(m_vUnk170, oHitNormal);
+            TVector4 oReflect = oHitNormal;
+            oReflect *= fDot;
+            m_vUnk170 -= oReflect;
             m_vUnk170.Multiply(m_fUnk1F8);
-            TFLOAT fDot2 = TMath::Abs(oDir.Unk7F299154(TVector4::VEC_NEGY));
-            if (!(fDot2 < 1.0f)) {
-                m_vUnk170.x -= m_vUnk170.x * m_fUnk200 * fDot2;
-                m_vUnk170.w -= m_vUnk170.w * m_fUnk200 * fDot2;
+            TFLOAT fUp = TMath::Abs(oHitNormal.Unk7F299154(TVector4(TVector4::VEC_NEGY)));
+            if (!(fUp <= g_fEpsilon)) {
+                m_vUnk170.x -= m_vUnk170.x * m_fUnk200 * fUp;
+                m_vUnk170.z -= m_vUnk170.z * m_fUnk200 * fUp;
             }
         }
     }
-}
-
-// The holder passed as a TObject. Casting a reference parameter leaves out
-// the pointer cast's null test.
-static inline ANTWorldEntity &AsWorldEntity(TObject &a_rObject)
-{
-    return static_cast<ANTWorldEntity &>(a_rObject);
 }
 
 void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
