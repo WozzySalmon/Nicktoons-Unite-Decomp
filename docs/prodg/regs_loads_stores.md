@@ -1140,3 +1140,14 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   `wc = *p; if (wc == '\n') ...; if (IS_SPACE(wc)) ...`): the local is
   promoted to a word, the `&` stays a word `and`, and `andi.` comes back
   (T2GUIFont's wrapped-text functions, 88 -> 91.5% and 94.7 -> 96.5%).
+
+- **A value loaded for a test and reused after the test's branches
+  (`lwz r9,4(r8); mr r10,r9` ... `lwz r0,8(r10)`) where ours reloads it:**
+  two inline member calls on the same member object (`m_oList.IsEmpty()`,
+  then `m_oList.RemoveHead()`) each copy the object's address into their
+  own `this` pseudo. GCSE's copy propagation replaces the copy only in
+  other blocks, so the two loads keep different address registers and the
+  second isn't removed. Call both through one reference local
+  (`TNodeList<T> &rList = m_oList; while (!rList.IsEmpty())
+  rList.RemoveHead();`): a reference is a user variable, so the inlines use
+  it directly and GCSE reuses the first load (`TUnk7F21D4E8::Shutdown`).

@@ -707,31 +707,32 @@ void TUnk7F21D4E8::Shutdown()
     Unk7F21E78C();
     Unk7F21DC90();
     if (m_oUnk54.m_pValue) {
-        while (!m_oFreeParticles.IsEmpty())
-            m_oFreeParticles.RemoveHead();
+        TNodeList<AParticle> &rList = m_oFreeParticles;
+        while (!rList.IsEmpty())
+            rList.RemoveHead();
         delete[] (AParticle *)m_oUnk54.m_pValue;
         m_oUnk54.m_pValue = TNULL;
     }
     TUnkBlockTable<TFLOAT>::sm_oPool.FreeData();
     delete[] s_pFloatBlocks;
-    s_pFloatBlocks = TNULL;
     s_iFloatBlocks = 0;
+    s_pFloatBlocks = TNULL;
     TUnkBlockTable<TVector4>::sm_oPool.FreeData();
     delete[] s_pVec4Blocks;
-    s_pVec4Blocks = TNULL;
     s_iVec4Blocks = 0;
+    s_pVec4Blocks = TNULL;
     TUnkBlockTable<TUINT8>::sm_oPool.FreeData();
     delete[] s_pByteBlocks;
-    s_pByteBlocks = TNULL;
     s_iByteBlocks = 0;
+    s_pByteBlocks = TNULL;
     TUnkBlockTable<TUINT32>::sm_oPool.FreeData();
     delete[] s_pColourBlocks;
-    s_pColourBlocks = TNULL;
     s_iColourBlocks = 0;
+    s_pColourBlocks = TNULL;
     TUnkBlockTable<TUnkParticlePage16>::sm_oPool.FreeData();
     delete[] s_pPage16Blocks;
-    s_pPage16Blocks = TNULL;
     s_iPage16Blocks = 0;
+    s_pPage16Blocks = TNULL;
 }
 
 TINT TUnk7F21D4E8::Unk7F21F4C8(TFLOAT a_fDelta)
