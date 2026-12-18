@@ -3133,3 +3133,5 @@ fn_7F0A0CE8	game/APlayerEntity	7F0A0CE8	claude	2026-12-18	closer	pointer-local s
 Unk7F23E474__10ASSeqStateii	game/ASSeqState	7F23E474	claude	2026-12-18	closer	pointer-local sweep: a T *pX = &m_member local replaced by the member itself (objdiff fuzzy up; see commit)
 Unk7F083414__24ANTWorldEntityStaticMeshPvi	game/ANTWorldEntityStaticMesh	7F086F9C	claude	2026-12-18	nochange	pointer-local sweep: pMesh = &m_oUnkD0 inlined: fncmp 176 -> 175 but fuzzy 96.5 -> 92.9, not kept
 Unk7F18BA0C__13AWeaponRemedyf	game/AWeaponRemedy	7F1995B8	claude	2026-12-18	nochange	pointer-local sweep: pGlow = &m_oUnk90 inlined: count fixed (673 = 672+1 -> equal) but fuzzy 98.69 -> 98.46, not kept
+Unk03__28AProjectileCrockerSpawnGruntf	game/AProjectileCrockerSpawnGrunt	7F170758	claude	2026-12-18	nochange	permuter 150 s: 7 -> 6 only with a TVector4 *new_var = &vPredict alias local (hack)
+fn_7F20DCDC	game/TUnk7F20DA24	7F20DCDC	claude	2026-12-18	nochange	permuter 150 s: 4 -> 3 only with 0.0f held in a dummy local (DUMMYLOCAL-type hack)
