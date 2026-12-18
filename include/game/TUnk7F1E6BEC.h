@@ -31,7 +31,9 @@ public:
     // Advances the shot and lets the effect go when it has ended.
     void Unk7F1E6BA4(TFLOAT a_fDeltaTime);
     // The foam gloves start a ribbon effect on this helper (fn_7F1E6AEC).
-    void Unk7F1E6AEC(const TVector4 &a_rVec, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk);
+    // The float comes before the two ints: the gloves' calls set f1 before
+    // r5 and r6 (AWeaponFoamGloves::Unk7F191768).
+    void Unk7F1E6AEC(const TVector4 &a_rVec, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2);
     // The -1.0f in the original's .rodata before the vtable: an inline
     // function the linker removed (name and use unknown).
     TFLOAT UnkStripped() TSTRIPPED;

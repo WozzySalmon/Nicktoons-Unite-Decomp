@@ -39,7 +39,7 @@ void TUnk7F1E6BEC::Unk7F1E6A38(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUn
     }
 }
 
-void TUnk7F1E6BEC::Unk7F1E6AEC(const TVector4 &a_rVec, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk)
+void TUnk7F1E6BEC::Unk7F1E6AEC(const TVector4 &a_rVec, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnkA4 = a_iUnk1;
     m_pEffectAC = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(

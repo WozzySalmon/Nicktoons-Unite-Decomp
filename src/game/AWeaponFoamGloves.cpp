@@ -335,28 +335,26 @@ void AWeaponFoamGloves::Unk7F191768()
     TVector4 vRight;
     TMatrix44 oMatrix;
     m_pUnk2C->Unk7F05C25C(m_iUnk30, oMatrix);
-    vLeft = oMatrix.GetTranslation();
+    oMatrix.GetTranslation(vLeft);
     vLeft.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
-    m_pUnk44->Unk7F1E6AEC(vLeft, iType, 0, fSpeed);
+    m_pUnk44->Unk7F1E6AEC(vLeft, fSpeed, iType, 0);
     if (m_pUnk48) {
         m_pUnk48->m_pUnkC->m_pUnk0->m_vPosition = vLeft;
         m_pUnk48->Unk7F233DBC(0x10);
     }
     m_pUnk28->Unk7F05C25C(m_iUnk34, oMatrix);
-    vRight = oMatrix.GetTranslation();
+    oMatrix.GetTranslation(vRight);
     vRight.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
-    m_pUnk40->Unk7F1E6AEC(vRight, iType, 0, fSpeed);
+    m_pUnk40->Unk7F1E6AEC(vRight, fSpeed, iType, 0);
     if (m_pUnk48) {
         m_pUnk48->m_pUnkC->m_pUnk0->SetPosition(vRight);
         m_pUnk48->Unk7F233DBC(0x10);
         if (m_pUnk48) {
-            TNodeList<AParticle> *pList = &m_pUnk48->m_oParticleList;
-            TNodeList<AParticle>::Iterator it = TNULL;
-            TINT iOffset = 0;
-            for (it = pList->Begin(); it != pList->End(); it++) {
-                it->m_iUnk6C = iOffset + (TINT)m_pUnk70;
-                iOffset += 0x40;
-            }
+            TNodeList<AParticle>::Iterator it;
+            TINT i = 0;
+            TNodeList<AParticle> &rList = m_pUnk48->m_oParticleList;
+            for (it = rList.Begin(); it != rList.End(); it++, i++)
+                it->m_iUnk6C = i * 0x40 + (TUINT32)m_pUnk70;
             m_pUnk48->Unk7F233FCC();
         }
     }
