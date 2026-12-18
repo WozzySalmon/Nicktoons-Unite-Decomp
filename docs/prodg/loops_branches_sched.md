@@ -1375,3 +1375,15 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `mtcrf 128`): CSE used the length's register, known to be 0 on that
   side, for the `TNULL`. `IsEmpty()` gave the original's `srwi.` test next
   to the `srawi.` one; `Length() != 0` gives only `srawi.`.
+- **A guard before a `for` loop whose loop has no top test in the
+  original: write the guard as the loop's own condition.** `if (m_usCount
+  > m_usUnkCE) { for (TUINT i = m_usUnkCE; i < m_usCount; i++) ... }`
+  keeps a second, duplicated top test (`cmplw; bge` before the loop
+  label), and the flag tests set up before the loop stay in GPRs. With
+  `if (m_usUnkCE < m_usCount)` (the same operands in the same order as
+  `i < m_usCount` with `i = m_usUnkCE`) jump threading drops the
+  duplicated test, and loop.c hoists the body's invariant flag compares
+  into condition registers (`mfcr`/`mtcrf 128` as the original), in
+  `Unk7F226548`'s `fn_7F228200` (88.6% to 91.2%). fncmp's differ count
+  rose there (a register cascade) while objdiff's fuzzy match went up:
+  check the report when a structural fix shifts registers.
