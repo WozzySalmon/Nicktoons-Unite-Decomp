@@ -779,7 +779,7 @@ config.libs = [
             Object(Matching, "game/TUnk7F1277E8.cpp"),
             Object(Matching, "game/APropCalamitousBarrier.cpp"),
             Object(Matching, "game/ASpriteShader.cpp"),
-            Object(NonMatching, "game/APropPrism.cpp"),
+            Object(Matching, "game/APropPrism.cpp"),
             Object(Matching, "game/Unk7F16C7F8.cpp"),
             Object(Matching, "game/Unk7F16D8D4.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/AProjectileCrockerPowerDrain.cpp"),

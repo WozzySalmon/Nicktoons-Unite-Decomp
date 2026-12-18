@@ -73,14 +73,14 @@ void APropPrism::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
             m_arefUnk110[i]->Unk7F05CEC8(0, 0);
             m_arefUnk110[i]->m_uiUnk14 |= 0x10;
             TVector4 oGlow(1.0f, 0.938719213f, 1.0f, 1.0f);
-            m_arefUnk110[i]->m_vUnk20 = oGlow;
+            m_arefUnk110[i]->SetUnk20(oGlow);
         }
     }
     for (i = 0; i < 5; i++) {
         if (m_arefUnk110[i])
             m_arefUnk110[i]->Unk7F05D584(TVector4::VEC_NEGY);
     }
-    for (TINT i = 5; i < 11; i++) {
+    for (i = 5; i < 11; i++) {
         if (m_arefUnk110[i]) {
             TVector4 oBeam(0.0f, 0.0f, 0.0f, 9.65566635f);
             m_arefUnk110[i]->Unk7F05D2F0(oBeam);

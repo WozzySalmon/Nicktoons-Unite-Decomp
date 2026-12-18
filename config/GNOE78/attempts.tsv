@@ -2945,3 +2945,4 @@ fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-17	closer	TUnk80195910AABB:
 __12TUnk7F16DD94RC8TVector4	game/Unk7F16D8D4	7F16DD94	claude	2026-12-17	matched	four inline member setters SetSide/SetUp/SetAxis/SetOrigin (copies read the frame); unit linked
 Unk7F09F0B0__13APlayerEntityi	game/APlayerEntity	7F09F0B0	claude	2026-12-17	matched	no named vSize ((vMax - vMin) / 2.0f: its slot shifted every later temp by 16), vMin + vHalf and vBase + m_vUnk350 (w comes from the first operand), vCenter.w set before vHalf.w
 fn_7F2333C4	game/AParticleEmitter	7F2333C4	claude	2026-12-17	closer	sweep: single-use named vectors inlined (vStep, vOffset): count gap 7->1
+Unk7F0828CC__10APropPrismP12TUnk7F069E78	game/APropPrism	7F133E14	claude	2026-12-17	matched	glow through AModelInstance::SetUnk20 (copy reads the frame) and the third loop reuses i (one counter register); unit linked
