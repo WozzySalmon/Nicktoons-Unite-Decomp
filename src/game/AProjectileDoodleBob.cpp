@@ -294,40 +294,40 @@ void AProjectileDoodleBob::Unk7F17D00C(TVector4 &a_rVelocity, const TVector4 &a_
     a_rVelocity = vDirection * fMagnitude;
 }
 
+// Finds the pressure switch the doodle should land on: the entities around
+// the projectile are copied into an array, the switches among them below
+// it go into a list, and the one most in line with the flight wins.
+// a_fUnk is not read (the radius is read from the tuning again).
 TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
 {
-    TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
     TUINT32 iCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, &iCount, TNULL, 0, 0, 0x1E, a_fUnk);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
+        &m_vUnk10, &iCount, TNULL, 0, 0x1E, 0, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C);
+    TArray<ANTWorldEntity *> oEntities(iCount, iCount);
+    oEntities.SetNumElements(iCount);
+    for (TUINT32 i = 0; i < iCount; i++)
+        oEntities[i] = pResults[i].m_pEntity;
+    if (iCount == 0)
+        return TFALSE;
 
-    T2DynamicVector<ANTWorldEntity *> oVector(&lbl_80197624, 0, 4);
+    T2DynamicVector<ANTWorldEntity *> oVector(&lbl_80197624, iCount, iCount);
     for (TUINT32 i = 0; i < iCount; i++) {
-        ANTWorldEntity *pEntity = pResults[i].m_pEntity;
-        if (pEntity->Unk7F084614() == 1) {
-            pEntity->Unk7F084640();
-            if (pEntity->GetClass()->IsA(&APropSwitchPressure::ms_oClass) &&
-                pEntity->Unk7F1B713C(&pEntity->m_vTranslation) &&
-                !(m_vUnk20.y - pEntity->GetTranslation().y <= -0.3f)) {
-                ANTWorldEntity *pValue = pEntity;
-                oVector.PushBack(pValue);
-            }
+        if (oEntities[i]->Unk7F084614() == 1 &&
+            oEntities[i]->GetClass()->IsA(&APropSwitchPressure::ms_oClass) &&
+            oEntities[i]->Unk7F1B713C(&oEntities[i]->m_vTranslation)) {
+            const TVector4 &rcPos = m_vUnk10;
+            if (!(rcPos.y - oEntities[i]->m_vTranslation.y >= -0.3f))
+                oVector.PushBack(oEntities[i]);
         }
     }
 
     ANTWorldEntity *pBest = Unk7F17D584(&oVector);
     oVector.Clear();
-    if (pBest) {
-        pBest->Unk7F084640();
-        if (pBest->IsA(&APropSwitchPressure::ms_oClass)) {
-            TVector4 *pUnk = pBest->Unk7F084640();
-            TVector4 v(0.0f, -pUnk->y, 0.0f, 1.0f);
-            a_rOut = pBest->m_vTranslation + v;
-            oVector.Reallocate(0, 4);
-            return TTRUE;
-        }
+    if (pBest && pBest->IsA(&APropSwitchPressure::ms_oClass) == TTRUE) {
+        a_rOut = pBest->GetTranslation() + TVector4(0.0f, -pBest->Unk7F084640()->y, 0.0f, 1.0f);
+        return TTRUE;
     }
     a_rOut = TVector4::VEC_ZERO;
-    oVector.Reallocate(0, 4);
     return TFALSE;
 }
 
