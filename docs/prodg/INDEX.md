@@ -675,6 +675,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1082` — an argument register left unset (or used as scratch) before a call: the callee has fewer parameters than declared; an uninitialised local passed instead keeps the register busy
 - `inlines_calls_args.md:1115` — `mr r4,rTemp` after a call where rTemp is the address passed in r3 (not `mr r4,r3`): the callee returns the class by value (static `TVector4 F(const TVector4 &)`), not `*this` by reference
 - `inlines_calls_args.md:1127` — y and z of a local read through an address register, x as `off(r1)`: the inline's argument came from another inline (`vExtents.AsVector3()`); `&local` passed directly becomes frame offsets. Also `Substract(a, b)` in place of `a - b` plus a word copy
+- `inlines_calls_args.md:1150` — a parameter's `clrlwi` apart from its one use (then `ori`): a 32-bit parameter cut into a 16-bit local (16-bit parameters are trusted extended; casts fold)
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

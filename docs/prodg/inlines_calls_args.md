@@ -1147,3 +1147,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   for every test (`lwz; lwzx` before each call) wrote `a[i]->` each time
   instead of a local (TUnk7F129738::Unk7F12A46C, 86.8% to 100% with a
   constructor clearing the candidate list's count).
+- **A `clrlwi rX,rP,16` of a parameter kept apart from its
+  one use means a 32-bit parameter cut into a 16-bit local.** ProDG
+  trusts a `TUINT16`/`TINT16` parameter to come extended, so
+  `m_uFlags = a_uFlags | 1` with a 16-bit parameter is one `ori`; with a
+  32-bit parameter and a cast inside the expression
+  (`(TUINT16)a_uFlags | 1`) combine also folds the zero-extension into
+  the `ori`. Only `TUINT32 a_uiFlags` plus `TUINT16 eFlags = a_uiFlags;
+  ... = eFlags | 1` (or an inline helper with a `TUINT16` parameter)
+  gives the original's separate `clrlwi` (hoisted by the loop pass) and a
+  late `ori` (TSkeletonInstance::AddAnimationFull, as de Blob's
+  `TUINT32 a_uiFlags`).
