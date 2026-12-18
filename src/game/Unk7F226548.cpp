@@ -293,9 +293,10 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
             bFinished = TFALSE;
         }
     }
+    TBOOL bResult = TTRUE;
     if (m_usCount == m_usUnkCC)
-        return !bFinished;
-    return TTRUE;
+        bResult = !bFinished;
+    return bResult;
 }
 
 void TUnk7F226548::SetFlag(TUINT16 a_usFlag, TBOOL a_bSet)
