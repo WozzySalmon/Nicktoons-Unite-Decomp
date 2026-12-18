@@ -252,8 +252,9 @@ void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
             AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
             if (!rEnemy.Unk7F0803B8())
                 rEnemy.Unk7F084650(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
-        } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass) ||
-                   aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
+        } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass)) {
+            aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+        } else if (aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
             aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
             aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
