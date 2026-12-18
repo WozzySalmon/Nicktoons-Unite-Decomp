@@ -1044,3 +1044,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   reference parameter (`TVector4::DotProduct3(v, TVector4::VEC_NEGY)`);
   passed straight to calls, only the `lis` is shared and each call gets
   its own `addi` (Unk7F1ED53C `Unk7F1ED9E0`).
+
+- **An argument register the original never sets before a call (or uses
+  as a scratch register just before it) is a parameter the callee doesn't
+  have.** An uninitialised local passed in its place doesn't reproduce it:
+  the local is live from the function's entry and keeps the register
+  busy. AWorldPropAnimated slot 81 was declared with a fourth `void *`
+  that its own code never reads; APropTramp's override and
+  APropPickupable `Unk88` copy a matrix with `r7` as the source pointer
+  and then call it with `r3`-`r6` only. Declared with three parameters,
+  both callers matched (the mangled names lose the `Pv`). Check the
+  callee's own code for reads of the register before dropping it.
