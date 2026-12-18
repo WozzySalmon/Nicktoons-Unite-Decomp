@@ -176,6 +176,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   starts `0.0f, 1.0f, 255.0f`, `255.0f` stays in a saved FPR for the
   later `Unk7F211480Colour(r, g, b, 1.0f)` colours and `1.0f`'s address
   high half in a saved GPR (TUnk7F20A894, TUnk7F203F38, TUnk7F20B2E8).
+- **The same constant reloaded half way through a long function with no
+  branches:** CSE empties its table every 1,000 insns (notes not counted)
+  of one block (`cse_basic_block`, `num_insns++ > 1000`), so a constant
+  loaded early is only reused by code within that count. TUnk7F211DF8
+  `fn_7F2121AC` (one straight block of about 1,000 insns at CSE): here the
+  `255.0f` of the first record's colour stays in a saved FPR to the last
+  colour; the original loads it again at the third record, so its count
+  passed 1,000 there. Padding the source moved the load (diagnosis only).
+  A `NOTE_INSN_LOOP_END` (an empty loop) also ends CSE's block, but it is
+  a scheduling barrier too: constants the original moves to the top of the
+  function then stay below it.
 
 <!-- archive: L793-L801 -->
 - **A null test jumping past a later identical test (jump threading):** when

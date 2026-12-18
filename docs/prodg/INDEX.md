@@ -142,18 +142,18 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:493` (L2232-L2237) — A struct used both ways may be two types in the original: the slider's
 - `ctors_dtors_abi.md:502` (L2266-L2271) — `delete[] p` of items with a destructor, even an empty inline one, reads
 - `ctors_dtors_abi.md:508` — `delete p` of a class with an empty inline destructor tests `p` first; without one it calls `TFree` directly
-- `ctors_dtors_abi.md:510` (L2272-L2281) — An empty inline constructor on the items matters even when the `new T[n]`
-- `ctors_dtors_abi.md:523` (L2346-L2354) — Pointer-out stand-ins for by-value returns.
-- `ctors_dtors_abi.md:534` (L2355-L2362) — **A discarded by-value class result: a destructor puts its slot address in
-- `ctors_dtors_abi.md:544` (L2363-L2369) — **An inline iterator's copy constructor decides whether a by-value
-- `ctors_dtors_abi.md:553` (L2380-L2393) — A user-declared copy constructor moves small structs into memory.
-- `ctors_dtors_abi.md:569` (L2417-L2423) — An empty counted loop right after a store is a constructor
-- `ctors_dtors_abi.md:580` (L2461-L2463) — By-value struct return
-- `ctors_dtors_abi.md:587` (L2490-L2491) — `!(x > y)` with an XZ distance
+- `ctors_dtors_abi.md:514` (L2272-L2281) — An empty inline constructor on the items matters even when the `new T[n]`
+- `ctors_dtors_abi.md:527` (L2346-L2354) — Pointer-out stand-ins for by-value returns.
+- `ctors_dtors_abi.md:538` (L2355-L2362) — **A discarded by-value class result: a destructor puts its slot address in
+- `ctors_dtors_abi.md:548` (L2363-L2369) — **An inline iterator's copy constructor decides whether a by-value
+- `ctors_dtors_abi.md:557` (L2380-L2393) — A user-declared copy constructor moves small structs into memory.
+- `ctors_dtors_abi.md:573` (L2417-L2423) — An empty counted loop right after a store is a constructor
+- `ctors_dtors_abi.md:584` (L2461-L2463) — By-value struct return
+- `ctors_dtors_abi.md:591` (L2490-L2491) — `!(x > y)` with an XZ distance
 - `ctors_dtors_abi.md:591` (L2492-L2496) — Returning a vector by value
-- `ctors_dtors_abi.md:598` (L2525-L2529) — Function order
-- `ctors_dtors_abi.md:607` (L2592-L2597) — **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
-- `ctors_dtors_abi.md:617` — A local's destructor right after an error call, then a jump to shared cleanup: a `goto` out of the local's scope
+- `ctors_dtors_abi.md:602` (L2525-L2529) — Function order
+- `ctors_dtors_abi.md:611` (L2592-L2597) — **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
+- `ctors_dtors_abi.md:621` — A local's destructor right after an error call, then a jump to shared cleanup: a `goto` out of the local's scope
 - `ctors_dtors_abi.md:630` — an inline virtual destructor after the static initialiser: a stripped function used the class's constructor (`TSTRIPPED`); an element type's empty constructor leaves loop notes that end a scheduling region
 - `ctors_dtors_abi.md:662` — A sorted-array push that copies the item word by word and reuses one item slot: the item has a copy constructor and a member-wise `operator=`; an index read back from `0x10(r1)` means the insert position is passed by value
 
@@ -224,7 +224,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:460` (L2485-L2489) — 4 unreferenced bytes between two linked units' `.bss`
 - `rodata_linker.md:469` (L2550-L2553) — `.sdata2` objects, sized or not
 - `rodata_linker.md:475` (L2554-L2557) — A 4-byte `.sdata2` object followed by another unit's data
-- `rodata_linker.md:482` (L2628-L2641) — An inline function's strings are written where it is defined
+- `rodata_linker.md:95` (L2628-L2641) — An inline function's strings are written where it is defined
 - `rodata_linker.md:495` — an unused inline's float literals go to the END of `.rodata` in every unit that sees its definition
 - `rodata_linker.md:507` (L2643-L2647) — Fixing `.rodata` when a fully matched unit won't link
 - `rodata_linker.md:512` (L2648-L2657) — The strings after `"bad_alloc"`
@@ -262,7 +262,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:8` (L987-L987) — Iterators passed by value
 - `stack_frames_temps.md:11` (L990-L990) — Temporaries of nested vector operators
 - `stack_frames_temps.md:14` (L1004-L1005) — Stack slot order
-- `stack_frames_temps.md:16` — The store that fills an address-taken scalar stays at its declaration: declare it before an object whose constructor loops
+- `stack_frames_temps.md:14` — The store that fills an address-taken scalar stays at its declaration: declare it before an object whose constructor loops
 - `stack_frames_temps.md:19` (L1011-L1011) — Padding that the copies skip is alignment
 - `stack_frames_temps.md:24` (L1094-L1094) — Two floats copied from one object to another are `dst->Set(src->x, src->y)`; a plain struct copy of
 - `stack_frames_temps.md:25` — Floats copied into a local one load and one store at a time: `TVector2`'s array constructor (`TVector2 v(&p->m_fUnk1C)`)
@@ -303,20 +303,20 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:285` (L2099-L2100) — Nicktoons Unite `ADeathZone::Unk7F15EFE4` (the death-zone list iterator).
 - `stack_frames_temps.md:290` (L2166-L2174) — Unexplained zeroed stack words or a gap in the frame can be unused locals.
 - `stack_frames_temps.md:301` (L2175-L2186) — Frame gaps (`FRAMEGAP`)
-- `stack_frames_temps.md:325` (L2203-L2207) — **Locals in `{ }` blocks share stack slots; locals declared one after
-- `stack_frames_temps.md:334` (L2464-L2466) — Locals and freed temporary slots
-- `stack_frames_temps.md:341` (L2574-L2575) — Two identical "else" paths keep the condition's compare
-- `stack_frames_temps.md:345` (L2576-L2580) — Temporaries versus address-taken locals in the frame
+- `stack_frames_temps.md:335` (L2203-L2207) — **Locals in `{ }` blocks share stack slots; locals declared one after
+- `stack_frames_temps.md:344` (L2464-L2466) — Locals and freed temporary slots
+- `stack_frames_temps.md:351` (L2574-L2575) — Two identical "else" paths keep the condition's compare
+- `stack_frames_temps.md:355` (L2576-L2580) — Temporaries versus address-taken locals in the frame
 - `stack_frames_temps.md:354` — Struct copies: a dead stack copy after each assignment is a setter returning by value; fixed-offset vs pointer-addressed copies (return value vs by-value argument)
 - `stack_frames_temps.md:360` — our frame bigger than the original: a repeated named temp (`TString8`) in sibling `if` blocks keeps its slot (use an inline helper); a block around a test's locals lets later temporaries reuse them
-- `stack_frames_temps.md:372` — ten inlined sorted inserts: an inline AddEntry helper (named entry + flag) gives the original's frame; a member-wise user `operator=` gives the nested-struct copy order (load after the first store)
-- `stack_frames_temps.md:385` — a float read as an int shares one secondary-memory slot per function (ADDRESSOF → subreg); the original sometimes has one slot per cast (not reproduced yet)
-- `stack_frames_temps.md:397` — spill slots of GCSE-hoisted addresses in another order: the insn count at GCSE sets the hash table size and so the pseudo order (`tools/gcseorder.py`)
-- `stack_frames_temps.md:453` — two saved registers of hoisted addresses swapped: the same PRE order; the hash wraps, so try sizes (and entry counts) with gcseorder; a split statement changes the count
+- `stack_frames_temps.md:382` — ten inlined sorted inserts: an inline AddEntry helper (named entry + flag) gives the original's frame; a member-wise user `operator=` gives the nested-struct copy order (load after the first store)
+- `stack_frames_temps.md:395` — a float read as an int shares one secondary-memory slot per function (ADDRESSOF → subreg); the original sometimes has one slot per cast (not reproduced yet)
+- `stack_frames_temps.md:417` — spill slots of GCSE-hoisted addresses in another order: the insn count at GCSE sets the hash table size and so the pseudo order (`tools/gcseorder.py`)
+- `stack_frames_temps.md:463` — two saved registers of hoisted addresses swapped: the same PRE order; the hash wraps, so try sizes (and entry counts) with gcseorder; a split statement changes the count
 - `stack_frames_temps.md:413` — A loop end spilled after the temporaries: call the getter in the loop test (hoisted pseudo) instead of a local end iterator (slot at its declaration)
-- `stack_frames_temps.md:423` — An 8-byte struct copy with a float field written: a register pair while the struct is used after the calls, an 8-byte slot when later uses go through a pointer copied out of it
+- `stack_frames_temps.md:443` — An 8-byte struct copy with a float field written: a register pair while the struct is used after the calls, an 8-byte slot when later uses go through a pointer copied out of it
 - `stack_frames_temps.md:474` — An object whose slot comes after variables declared later is a local of an inline (build a key item inside a `FindKey` helper)
-- `stack_frames_temps.md:432` — A stack address used once after a loop hoisted to the entry by GCSE PRE (no `REG_EQUAL` on the inserted copy, so never rematerialized at the call); unsolved
+- `stack_frames_temps.md:452` — A stack address used once after a loop hoisted to the entry by GCSE PRE (no `REG_EQUAL` on the inserted copy, so never rematerialized at the call); unsolved
 
 ### [`loops_branches_sched.md`](loops_branches_sched.md) — Loops, branches, switches, and instruction scheduling
 
@@ -393,53 +393,53 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:594` (L1896-L1902) — **A reference local in a loop keeps a separate pointer induction
 - `loops_branches_sched.md:602` — `addi rS, rThis, 0x10` in a loop preheader for one field: a reference local declared inside the loop (its place orders the preheader)
 - `loops_branches_sched.md:602` — a loop test load that keeps the field offset (two pointer registers): read the field through an inline getter (its `this` is the element base)
-- `loops_branches_sched.md:616` (L2075-L2075) — Float tests in an `||` of `&&`s
-- `loops_branches_sched.md:619` (L2083-L2085) — Empty `case` labels in a switch
+- `loops_branches_sched.md:617` (L2075-L2075) — Float tests in an `||` of `&&`s
+- `loops_branches_sched.md:620` (L2083-L2085) — Empty `case` labels in a switch
 - `loops_branches_sched.md:620` — A switch whose empty cases end where the default does collapses to one `== 0` test; the original's `> 2 / >= 1 / == 0` tree needs a third case node above the range (`case 3: return;`)
-- `loops_branches_sched.md:634` (L2115-L2117) — Reading a singleton per branch
-- `loops_branches_sched.md:639` (L2124-L2127) — Block order of a two-value tail
-- `loops_branches_sched.md:646` (L2148-L2153) — Duplicated tails merge only with one variable
-- `loops_branches_sched.md:654` (L2154-L2160) — A search loop with an early exit: inline with `return`, not `break`.
-- `loops_branches_sched.md:663` (L2161-L2165) — A counted fill loop written forwards comes out backwards (inlined vs in the body: count-down vs pointer compare)
-- `loops_branches_sched.md:680` (L2370-L2373) — **A `for` loop with its own counter is turned into `mtctr`/`bdnz`; a
-- `loops_branches_sched.md:685` — A loop's entry test compares a register with the bound (`n > i` keeps the folded 0)
-- `loops_branches_sched.md:700` (L2410-L2416) — A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`
-- `loops_branches_sched.md:709` (L2424-L2430) — A switch whose compare tree starts at the larger value
-- `loops_branches_sched.md:718` (L2435-L2442) — A switch branch that lands inside another case's code
-- `loops_branches_sched.md:729` (L2478-L2480) — Separate cases with identical bodies
-- `loops_branches_sched.md:736` (L2515-L2518) — Range tests
-- `loops_branches_sched.md:744` (L2536-L2541) — Where a shared tail lands
-- `loops_branches_sched.md:754` (L2571-L2573) — Explicit cases that do nothing
-- `loops_branches_sched.md:759` (L2581-L2584) — Declaring a vector before the loop
-- `loops_branches_sched.md:765` (L2585-L2591) — A reference to a member taken inside the loop body copies its base.
-- `loops_branches_sched.md:774` (L2598-L2600) — Two blocks the original repeats are written out twice
+- `loops_branches_sched.md:635` (L2115-L2117) — Reading a singleton per branch
+- `loops_branches_sched.md:640` (L2124-L2127) — Block order of a two-value tail
+- `loops_branches_sched.md:647` (L2148-L2153) — Duplicated tails merge only with one variable
+- `loops_branches_sched.md:655` (L2154-L2160) — A search loop with an early exit: inline with `return`, not `break`.
+- `loops_branches_sched.md:664` (L2161-L2165) — A counted fill loop written forwards comes out backwards (inlined vs in the body: count-down vs pointer compare)
+- `loops_branches_sched.md:681` (L2370-L2373) — **A `for` loop with its own counter is turned into `mtctr`/`bdnz`; a
+- `loops_branches_sched.md:686` — A loop's entry test compares a register with the bound (`n > i` keeps the folded 0)
+- `loops_branches_sched.md:701` (L2410-L2416) — A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`
+- `loops_branches_sched.md:710` (L2424-L2430) — A switch whose compare tree starts at the larger value
+- `loops_branches_sched.md:719` (L2435-L2442) — A switch branch that lands inside another case's code
+- `loops_branches_sched.md:730` (L2478-L2480) — Separate cases with identical bodies
+- `loops_branches_sched.md:737` (L2515-L2518) — Range tests
+- `loops_branches_sched.md:745` (L2536-L2541) — Where a shared tail lands
+- `loops_branches_sched.md:755` (L2571-L2573) — Explicit cases that do nothing
+- `loops_branches_sched.md:760` (L2581-L2584) — Declaring a vector before the loop
+- `loops_branches_sched.md:766` (L2585-L2591) — A reference to a member taken inside the loop body copies its base.
+- `loops_branches_sched.md:775` (L2598-L2600) — Two blocks the original repeats are written out twice
 - `loops_branches_sched.md:781` (L2737-L2746) — Neighbouring case labels become a range test
-- `loops_branches_sched.md:792` (L2747-L2752) — Bit toggle shape
-- `loops_branches_sched.md:800` (L2753-L2757) — Vtable order follows class definition order (reversed)
-- `loops_branches_sched.md:812` (L2758-L2767) — **Two constant stores in an if/else become "load one, maybe the other,
-- `loops_branches_sched.md:823` — A ternary store vs an if/else of stores: the if/else lets the next statement's global load move above `mr r3,this`
-- `loops_branches_sched.md:831` — A float picked from one of two globals: an `extern const` load is hoisted above the branch, a non-`const` (`.sdata`) global keeps one load per arm
-- `loops_branches_sched.md:843` — A constant stored in one `else if` arm but loaded before the test: name it in a local before the `if` (`TFLOAT fY = 0.0f;`)
-- `loops_branches_sched.md:856` (L2768-L2773) — **A constant's place in the pool follows where its value is first
-- `loops_branches_sched.md:864` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
+- `loops_branches_sched.md:793` (L2747-L2752) — Bit toggle shape
+- `loops_branches_sched.md:801` (L2753-L2757) — Vtable order follows class definition order (reversed)
+- `loops_branches_sched.md:813` (L2758-L2767) — **Two constant stores in an if/else become "load one, maybe the other,
+- `loops_branches_sched.md:824` — A ternary store vs an if/else of stores: the if/else lets the next statement's global load move above `mr r3,this`
+- `loops_branches_sched.md:832` — A float picked from one of two globals: an `extern const` load is hoisted above the branch, a non-`const` (`.sdata`) global keeps one load per arm
+- `loops_branches_sched.md:844` — A constant stored in one `else if` arm but loaded before the test: name it in a local before the `if` (`TFLOAT fY = 0.0f;`)
+- `loops_branches_sched.md:857` (L2768-L2773) — **A constant's place in the pool follows where its value is first
+- `loops_branches_sched.md:865` (L2774-L2779) — **A last test that returns the flag (`li r3,0; beq end; li r3,1; b end`
 - `loops_branches_sched.md:872` — A loop's `if (c) { ...; break; }` block moved to the end of the function needs a barrier there (`return;`)
 - `loops_branches_sched.md:901` — Reading a loop's induction registers: pointer compare with no entry test = index loop; increment order follows explicit `p++, i++`; sums through two references; a reversed `for` puts its counter `li` after hoisted constants; a constant hoisted only in loop pass 2 means the loop was smaller
-- `loops_branches_sched.md:921` — Derived pointers step in the reverse of the order the loop pass meets them; an element pointer local at the top of the body steps last, indexing the element at each use moved it
-- `loops_branches_sched.md:934` — Hoisted constants' `lis` r11, r9, r11 vs r9, r11, r9: local-alloc order (priority, one-insn life padding); take a table pointer at its use so its `lis` splits the first constant's pair
+- `loops_branches_sched.md:922` — Derived pointers step in the reverse of the order the loop pass meets them; an element pointer local at the top of the body steps last, indexing the element at each use moved it
+- `loops_branches_sched.md:935` — Hoisted constants' `lis` r11, r9, r11 vs r9, r11, r9: local-alloc order (priority, one-insn life padding); take a table pointer at its use so its `lis` splits the first constant's pair
 - `loops_branches_sched.md:958` — A count-up counter where the original counts down, in a loop whose call takes `BASE + i` and a `?:`: compute the `?:` into a local before the call
-- `loops_branches_sched.md:976` — A local struct declared inside a loop keeps its address in a saved register; declared before it, each call recomputes `addi rN,r1,off`
+- `loops_branches_sched.md:977` — A local struct declared inside a loop keeps its address in a saved register; declared before it, each call recomputes `addi rN,r1,off`
 - `loops_branches_sched.md:981` — Replace hand-made byte offsets with plain indexing in loops
-- `loops_branches_sched.md:985` (new) — **An array index rebuilt each pass instead of a stepped pointer: the loop counter is assigned again in the loop (no strength reduction)**
-- `loops_branches_sched.md:997` — A compiled-out assert can leave its null test behind (`cmpwi cr4` before a call)
+- `loops_branches_sched.md:986` (new) — **An array index rebuilt each pass instead of a stepped pointer: the loop counter is assigned again in the loop (no strength reduction)**
+- `loops_branches_sched.md:998` — A compiled-out assert can leave its null test behind (`cmpwi cr4` before a call)
 - `loops_branches_sched.md:1005` — `it != end` loop with a materialised TBOOL test: write `operator!=` as `!(*this == it)`
 - `loops_branches_sched.md:1022` — loop tested at the top and ending `b top` (not rotated): put the exit in the body's `else break;`
 - `loops_branches_sched.md:1031` — `lhz r0; mr rN,r0` copy: the char comes from an inline `operator[]`, not a direct array read
 - `loops_branches_sched.md:1039` — A constant hoisted out of a loop in the original: an inline sets it into a local early (longer lifetime); a global stored in a loop: through an inline setter (lifetime 3) it is hoisted
 - `loops_branches_sched.md:1062` — two induction registers in a `"...%d"` name loop: loop from 0 and pass `i + 2`
-- `loops_branches_sched.md:1069` — `mr r3, rThis` before the first call: the original has an early return (a label before the call), not the body inside an `if`
-- `loops_branches_sched.md:1076` — `return` instead of `break` in a case ending like an earlier early return: the copies cross-jump as in the original
-- `loops_branches_sched.md:1084` — code after an if/else scheduled as if in each branch (call arg order, result stored from `r3`): the source had a copy in each branch (cross-jumping runs after sched2)
-- `loops_branches_sched.md:1102` — Registers of values live across a loop swapped, same code: the loop was longer before cross-jumping (duplicate `else if` bodies); global-alloc priority is cut to an integer, ties go by pseudo number
+- `loops_branches_sched.md:1070` — `mr r3, rThis` before the first call: the original has an early return (a label before the call), not the body inside an `if`
+- `loops_branches_sched.md:1077` — `return` instead of `break` in a case ending like an earlier early return: the copies cross-jump as in the original
+- `loops_branches_sched.md:1085` — code after an if/else scheduled as if in each branch (call arg order, result stored from `r3`): the source had a copy in each branch (cross-jumping runs after sched2)
+- `loops_branches_sched.md:1103` — Registers of values live across a loop swapped, same code: the loop was longer before cross-jumping (duplicate `else if` bodies); global-alloc priority is cut to an integer, ties go by pseudo number
 - `loops_branches_sched.md:1128` — packing four float channels into a colour: convert into locals first when the alpha's `lwz` comes before the first `or` (scheduler tie broken by insn order)
 - `loops_branches_sched.md:1149` — a store with extra dependents wins a scheduling tie: the pending-list flush after 33 memory accesses (anti deps on every later access)
 - `loops_branches_sched.md:1164` — `r3`/`r4` argument setup swapped before a call: a callee declared non-`void` (should be `void`) moves an output dependence and flips the scheduling tie; a constructor counts as non-`void`, a struct returned through the hidden `r3` pointer does not
@@ -485,7 +485,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `floats_math.md:97` (L1001-L1001) — `(n - 1) * 2` inside a larger expression is folded
 - `floats_math.md:100` (L1014-L1014) — A negated vector with `w` copied through
 - `floats_math.md:103` (L1015-L1015) — Float static initialisers that must stay run-time
-- `floats_math.md:108` (L1019-L1021) — A float constant used several times in a constructor
+- `floats_math.md:103` (L1019-L1021) — A float constant used several times in a constructor
 - `floats_math.md:111` (L1036-L1036) — `v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`)
 - `floats_math.md:114` (L1040-L1040) — Two consecutive stores of one kind come out in reverse source order
 - `floats_math.md:117` (L1044-L1044) — `!(a < b)` in an early return gives the `blt`-to-the-next-test form
@@ -514,16 +514,16 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `floats_math.md:259` (L1858-L1858) — A float `while` loop whose first test is the exact reverse of its last
 - `floats_math.md:261` (new) — A float `if`/`else if` pair whose first `blt` jumps into the second body past its compare: jump threading, only with `-ffast-math`
 - `floats_math.md:263` (new) — One float compare kept in `cr7` and branched on twice: `(x >= 0 && m >= 0) || (x <= 0 && m <= 0)` under `-ffast-math`
-- `floats_math.md:266` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
-- `floats_math.md:272` (L2111-L2114) — A float wrap loop that stores once
-- `floats_math.md:280` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
-- `floats_math.md:288` (L2213-L2220) — A value picked in an if/else and passed on once
-- `floats_math.md:299` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
-- `floats_math.md:309` (L2258-L2263) — Written without that earlier use, the load sits right before its first
-- `floats_math.md:315` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
-- `floats_math.md:331` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
-- `floats_math.md:341` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
-- `floats_math.md:350` (L2560-L2563) — A float constant one unit off in the last place
+- `floats_math.md:268` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
+- `floats_math.md:274` (L2111-L2114) — A float wrap loop that stores once
+- `floats_math.md:282` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
+- `floats_math.md:290` (L2213-L2220) — A value picked in an if/else and passed on once
+- `floats_math.md:301` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
+- `floats_math.md:311` (L2258-L2263) — Written without that earlier use, the load sits right before its first
+- `floats_math.md:317` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
+- `floats_math.md:333` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
+- `floats_math.md:343` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
+- `floats_math.md:352` (L2560-L2563) — A float constant one unit off in the last place
 - `floats_math.md:358` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
 - `floats_math.md:370` — guarded static float with run-time int conversion: initialised from a non-const int local
 - `floats_math.md:379` — min/max of three with the third value compared in both arms and a shared tail: `!(a >= b) ? Min(a, c) : Min(b, c)`, not `Min(Min(a, b), c)` or a macro
@@ -532,7 +532,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 ### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
 
 - `inlines_calls_args.md:1081` (new) — An inline's by-value argument is read at the call, before the body; a copy just before a `PushBack` after other calls was an rvalue there
-- `inlines_calls_args.md:1090` (new) — An addressable by-value parameter of an inline gets its stack slot after the caller's later temporaries
+- `inlines_calls_args.md:1104` (new) — An addressable by-value parameter of an inline gets its stack slot after the caller's later temporaries
 - `inlines_calls_args.md:8` (L390-L395) — `p[n + 1]` directly vs through an inline accessor
 - `inlines_calls_args.md:16` (L405-L409) — Component stores through a pointer
 - `inlines_calls_args.md:23` (L410-L417) — An unused return value changes the order of constant arguments
@@ -556,275 +556,276 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:160` (L721-L728) — Pool order shows a float colour helper
 - `inlines_calls_args.md:169` (L729-L736) — Pool order shows a branch written once per test
 - `inlines_calls_args.md:183` (L737-L748) — **A struct copy that reads the source from the frame means an inline
-- `inlines_calls_args.md:208` (L893-L897) — Name from the function's own code
-- `inlines_calls_args.md:215` (L925-L928) — A helper that must not be emitted
-- `inlines_calls_args.md:221` (L931-L932) — `subfic r0,rX,0 ; adde rY,r0,rX`
+- `inlines_calls_args.md:211` (L893-L897) — Name from the function's own code
+- `inlines_calls_args.md:218` (L925-L928) — A helper that must not be emitted
+- `inlines_calls_args.md:224` (L931-L932) — `subfic r0,rX,0 ; adde rY,r0,rX`
 - `inlines_calls_args.md:225` — `|` of two `bool` comparisons: `xor/subfic/adde` for one, `li 1; beq; li 0` for the other, then `or.` (TPString8 `==` returns bool)
-- `inlines_calls_args.md:234` (L941-L943) — Virtuals read r4/r5 that the callers never set
-- `inlines_calls_args.md:239` (L988-L988) — Iterator passed by reference
+- `inlines_calls_args.md:237` (L941-L943) — Virtuals read r4/r5 that the callers never set
+- `inlines_calls_args.md:242` (L988-L988) — Iterator passed by reference
 - `inlines_calls_args.md:242` (L989-L989) — An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier)
-- `inlines_calls_args.md:247` (L1030-L1030) — A local that needs a stack slot at its declaration
+- `inlines_calls_args.md:250` (L1030-L1030) — A local that needs a stack slot at its declaration
 - `inlines_calls_args.md:250` (L1033-L1033) — An inline getter on a local keeps `&local` for a later call
 - `inlines_calls_args.md:253` (L1035-L1035) — An inline wrapper's reference parameter keeps `&local` too
-- `inlines_calls_args.md:255` — Colour bytes taken apart early and packed after a call: an inline `GetComponents` with reference outputs, alpha scaled in place
-- `inlines_calls_args.md:269` (L1052-L1052) — A converting `static_cast` from a base to a derived pointer adds a null test; `(D *)((TUINT8 *)p - 0
-- `inlines_calls_args.md:274` (L1084-L1084) — A literal bound to a `const T &` (e.g. passed to `TMath::Max`) makes ProDG copy it through a memory
+- `inlines_calls_args.md:258` — Colour bytes taken apart early and packed after a call: an inline `GetComponents` with reference outputs, alpha scaled in place
+- `inlines_calls_args.md:272` (L1052-L1052) — A converting `static_cast` from a base to a derived pointer adds a null test; `(D *)((TUINT8 *)p - 0
+- `inlines_calls_args.md:277` (L1084-L1084) — A literal bound to a `const T &` (e.g. passed to `TMath::Max`) makes ProDG copy it through a memory
 - `inlines_calls_args.md:277` (L1086-L1086) — `T2DList::Begin()` and `End()` are out-of-line copies (the two-word and four-word functions at the e
-- `inlines_calls_args.md:282` (L1108-L1108) — `extsh r3,r3; mr r11,r3; sth r3,N(rX); cmpwi r11,-1`
-- `inlines_calls_args.md:287` (L1125-L1125) — A temporary passed to an inline function by `const T &` gets its address in a register.
-- `inlines_calls_args.md:292` (L1140-L1140) — The order of a virtual function's float and integer parameters shows in the caller's scheduling.
+- `inlines_calls_args.md:285` (L1108-L1108) — `extsh r3,r3; mr r11,r3; sth r3,N(rX); cmpwi r11,-1`
+- `inlines_calls_args.md:290` (L1125-L1125) — A temporary passed to an inline function by `const T &` gets its address in a register.
+- `inlines_calls_args.md:295` (L1140-L1140) — The order of a virtual function's float and integer parameters shows in the caller's scheduling.
 - `inlines_calls_args.md:295` (L1141-L1141) — A by-value `TVector4` parameter
 - `inlines_calls_args.md:298` (L1143-L1143) — `a == 5 || a == 6` becomes one range check
 - `inlines_calls_args.md:301` (L1146-L1147) — An override that ignores its arguments still declares them
-- `inlines_calls_args.md:306` (L1157-L1162) — A temporary that an inline member function is called on (`Get().GetId()`,
-- `inlines_calls_args.md:314` (L1165-L1168) — A by-value class parameter: the caller copies a named object to its stack
-- `inlines_calls_args.md:321` (L1171-L1175) — An inline accessor that returns a reference (`const TVector4
-- `inlines_calls_args.md:328` (L1185-L1186) — A literal passed to a `const TFLOAT &` parameter gets a temporary at the
-- `inlines_calls_args.md:334` (L1209-L1213) — A local object constructed in one statement from a `?:` expression (a
-- `inlines_calls_args.md:341` (L1221-L1224) — An inline parameter is not constant-folded, so a helper like
-- `inlines_calls_args.md:348` (L1227-L1230) — Inline constants aren't canonicalised
-- `inlines_calls_args.md:354` (L1231-L1239) — Prologue parameter copies follow the declaration order
-- `inlines_calls_args.md:365` (L1263-L1269) — A local holding the constant isn't canonicalised either
-- `inlines_calls_args.md:374` (L1270-L1274) — `T2Array::operator[]`
-- `inlines_calls_args.md:391` (L1294-L1296) — `p->IsExactly(v[i])`
-- `inlines_calls_args.md:396` (L1308-L1310) — A singleton held in a local
-- `inlines_calls_args.md:401` (L1311-L1313) — A flag computed in an inline helper
-- `inlines_calls_args.md:406` (L1314-L1316) — Pointer parameters
-- `inlines_calls_args.md:413` (L1356-L1358) — Reading a member vector through a `const T &` local
-- `inlines_calls_args.md:418` (L1361-L1364) — Bit-field setters on a `u16`
-- `inlines_calls_args.md:423` — An unsigned bit-field read through a `TUINT16`/`TUINT8` getter is a shift (record-form `srwi.` test), through `TUINT32` an extract
-- `inlines_calls_args.md:433` (L1382-L1383) — `TObject::IsA` inline vs `GetClass()->IsA(...)`
-- `inlines_calls_args.md:437` (L1389-L1393) — The base conversion of `this` has no null check.
+- `inlines_calls_args.md:309` (L1157-L1162) — A temporary that an inline member function is called on (`Get().GetId()`,
+- `inlines_calls_args.md:317` (L1165-L1168) — A by-value class parameter: the caller copies a named object to its stack
+- `inlines_calls_args.md:324` (L1171-L1175) — An inline accessor that returns a reference (`const TVector4
+- `inlines_calls_args.md:331` (L1185-L1186) — A literal passed to a `const TFLOAT &` parameter gets a temporary at the
+- `inlines_calls_args.md:337` (L1209-L1213) — A local object constructed in one statement from a `?:` expression (a
+- `inlines_calls_args.md:344` (L1221-L1224) — An inline parameter is not constant-folded, so a helper like
+- `inlines_calls_args.md:351` (L1227-L1230) — Inline constants aren't canonicalised
+- `inlines_calls_args.md:357` (L1231-L1239) — Prologue parameter copies follow the declaration order
+- `inlines_calls_args.md:368` (L1263-L1269) — A local holding the constant isn't canonicalised either
+- `inlines_calls_args.md:377` (L1270-L1274) — `T2Array::operator[]`
+- `inlines_calls_args.md:394` (L1294-L1296) — `p->IsExactly(v[i])`
+- `inlines_calls_args.md:399` (L1308-L1310) — A singleton held in a local
+- `inlines_calls_args.md:404` (L1311-L1313) — A flag computed in an inline helper
+- `inlines_calls_args.md:409` (L1314-L1316) — Pointer parameters
+- `inlines_calls_args.md:416` (L1356-L1358) — Reading a member vector through a `const T &` local
+- `inlines_calls_args.md:421` (L1361-L1364) — Bit-field setters on a `u16`
+- `inlines_calls_args.md:426` — An unsigned bit-field read through a `TUINT16`/`TUINT8` getter is a shift (record-form `srwi.` test), through `TUINT32` an extract
+- `inlines_calls_args.md:436` (L1382-L1383) — `TObject::IsA` inline vs `GetClass()->IsA(...)`
+- `inlines_calls_args.md:440` (L1389-L1393) — The base conversion of `this` has no null check.
 - `inlines_calls_args.md:1140` — A base method called through the derived pointer has no null test; `static_cast<Base *>(p)->` first has one (re-read `a[i]->` per test)
-- `inlines_calls_args.md:446` (L1426-L1427) — An if/else with two `operator-` expansions
-- `inlines_calls_args.md:450` (L1438-L1446) — A field reached through an inline accessor that returns a reference
-- `inlines_calls_args.md:461` (L1447-L1450) — **Calling a method and then storing a field on one array element in a
-- `inlines_calls_args.md:467` (L1451-L1453) — **A temporary passed to an inline operator's `const &` parameter is
-- `inlines_calls_args.md:472` (L1470-L1472) — Inside a `new` expression the allocation comes first
-- `inlines_calls_args.md:479` (L1546-L1551) — An inline helper changes load order against written-out code.
-- `inlines_calls_args.md:487` (L1552-L1555) — **Call an inline on the member itself, not through a local pointer to the
-- `inlines_calls_args.md:495` (L1594-L1597) — Keep such helpers out of class headers.
-- `inlines_calls_args.md:501` (L1598-L1603) — A by-value return through an inline helper gives two struct copies.
-- `inlines_calls_args.md:509` (L1632-L1634) — Deferred inline functions are emitted in source order
-- `inlines_calls_args.md:515` (L1646-L1648) — `TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.
-- `inlines_calls_args.md:520` (L1649-L1657) — A reference cast has no null check.
-- `inlines_calls_args.md:529` — A virtual call on a reference cast loads the vtable from the unadjusted pointer (bind a named reference to load it after the `subi`)
-- `inlines_calls_args.md:536` — `TMath::Max(a, b)` / `Min(a, b)` argument order shows in the compare
-- `inlines_calls_args.md:542` — largest of three compared per arm: `!(a <= b) ? Max(a, c) : Max(b, c)` through a const reference, not `Max(Max(a, b), c)`
-- `inlines_calls_args.md:551` (L1658-L1661) — Argument order follows variables, not literals.
-- `inlines_calls_args.md:557` (L1662-L1668) — One call, arguments set in both arms
-- `inlines_calls_args.md:566` (L1671-L1680) — **Inline members of a class with a vtable are emitted in that class's
-- `inlines_calls_args.md:580` (L1715-L1718) — A by-value inline parameter is copied into its own slot;
-- `inlines_calls_args.md:588` (L1797-L1802) — OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`
-- `inlines_calls_args.md:596` (L1803-L1807) — **Adding an inline function to a widely included header renumbers
-- `inlines_calls_args.md:603` (L1833-L1833) — A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`
+- `inlines_calls_args.md:449` (L1426-L1427) — An if/else with two `operator-` expansions
+- `inlines_calls_args.md:453` (L1438-L1446) — A field reached through an inline accessor that returns a reference
+- `inlines_calls_args.md:464` (L1447-L1450) — **Calling a method and then storing a field on one array element in a
+- `inlines_calls_args.md:470` (L1451-L1453) — **A temporary passed to an inline operator's `const &` parameter is
+- `inlines_calls_args.md:475` (L1470-L1472) — Inside a `new` expression the allocation comes first
+- `inlines_calls_args.md:482` (L1546-L1551) — An inline helper changes load order against written-out code.
+- `inlines_calls_args.md:490` (L1552-L1555) — **Call an inline on the member itself, not through a local pointer to the
+- `inlines_calls_args.md:498` (L1594-L1597) — Keep such helpers out of class headers.
+- `inlines_calls_args.md:504` (L1598-L1603) — A by-value return through an inline helper gives two struct copies.
+- `inlines_calls_args.md:512` (L1632-L1634) — Deferred inline functions are emitted in source order
+- `inlines_calls_args.md:518` (L1646-L1648) — `TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.
+- `inlines_calls_args.md:523` (L1649-L1657) — A reference cast has no null check.
+- `inlines_calls_args.md:532` — A virtual call on a reference cast loads the vtable from the unadjusted pointer (bind a named reference to load it after the `subi`)
+- `inlines_calls_args.md:539` — `TMath::Max(a, b)` / `Min(a, b)` argument order shows in the compare
+- `inlines_calls_args.md:545` — largest of three compared per arm: `!(a <= b) ? Max(a, c) : Max(b, c)` through a const reference, not `Max(Max(a, b), c)`
+- `inlines_calls_args.md:554` (L1658-L1661) — Argument order follows variables, not literals.
+- `inlines_calls_args.md:560` (L1662-L1668) — One call, arguments set in both arms
+- `inlines_calls_args.md:569` (L1671-L1680) — **Inline members of a class with a vtable are emitted in that class's
+- `inlines_calls_args.md:583` (L1715-L1718) — A by-value inline parameter is copied into its own slot;
+- `inlines_calls_args.md:591` (L1797-L1802) — OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`
+- `inlines_calls_args.md:599` (L1803-L1807) — **Adding an inline function to a widely included header renumbers
+- `inlines_calls_args.md:606` (L1833-L1833) — A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`
 - `inlines_calls_args.md:606` (L1837-L1837) — Out-of-line-looking functions mixed in with template instances at the end of a unit
 - `inlines_calls_args.md:609` (L1839-L1839) — Template functions another unit calls, in a `-fno-repo` unit
 - `inlines_calls_args.md:612` (L1842-L1842) — Subtracting the translation through `GetTranslation()`
-- `inlines_calls_args.md:613` — `GetTranslation() + TVector4(.. vcall ..)`: the accessor's address waits in a saved register across the call
+- `inlines_calls_args.md:616` — `GetTranslation() + TVector4(.. vcall ..)`: the accessor's address waits in a saved register across the call
 - `inlines_calls_args.md:615` (L1848-L1848) — A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call
-- `inlines_calls_args.md:618` (L1850-L1850) — An unchecked downcast that is then tested
-- `inlines_calls_args.md:621` (L1853-L1853) — A reference-returning helper passed straight as an argument
-- `inlines_calls_args.md:624` (L1885-L1895) — An inline helper that returns a value costs a register copy
-- `inlines_calls_args.md:637` (L1914-L1917) — **Copying a member through a const-reference accessor changes the load
-- `inlines_calls_args.md:643` (L1934-L1938) — A class returned by value ends with `mr r3, rN`
-- `inlines_calls_args.md:650` (L1939-L1946) — **An inline accessor in a call's argument list is evaluated before the
-- `inlines_calls_args.md:662` (L2073-L2073) — Address of a member kept in a register
-- `inlines_calls_args.md:665` (L2076-L2076) — Two-level clamp written per component
-- `inlines_calls_args.md:670` (L2187-L2192) — **Constants passed to inline functions inside a loop end up in saved
-- `inlines_calls_args.md:678` (L2193-L2198) — **Copying x, y and z of a local vector through a reference keeps each
-- `inlines_calls_args.md:686` (L2208-L2212) — No anonymous structs in GCC 2.95 C++
-- `inlines_calls_args.md:695` (L2240-L2247) — An inline helper that writes through pointer parameters
-- `inlines_calls_args.md:706` (L2289-L2298) — **Copy-initialising a local struct from a reference stores through the
-- `inlines_calls_args.md:718` (L2311-L2314) — `(const TVector3 &)v` vs `v.AsVector3()` as a call argument
-- `inlines_calls_args.md:724` (L2315-L2321) — **A matrix copied to a local and passed to the next call: an inline
-- `inlines_calls_args.md:733` (L2331-L2345) — **A local saved and restored around a call: plain assignments keep its
-- `inlines_calls_args.md:752` (L2445-L2448) — An inline wrapper changes register use
-- `inlines_calls_args.md:758` (L2467-L2470) — Inline float colour helpers
-- `inlines_calls_args.md:765` (L2473-L2477) — A getter called at every use
-- `inlines_calls_args.md:774` (L2499-L2504) — A call in one argument
-- `inlines_calls_args.md:782` (L2519-L2524) — Vector temporaries
-- `inlines_calls_args.md:790` (L2530-L2533) — Stand-in constants
-- `inlines_calls_args.md:797` (L2542-L2546) — A sum passed straight to a `const &` parameter
-- `inlines_calls_args.md:804` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
-- `inlines_calls_args.md:811` — An inline getter keeps a load after earlier stores
-- `inlines_calls_args.md:816` — Initialiser list vs body for plain members (store order before a `TRef` member)
-- `inlines_calls_args.md:824` — `m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`: copy through `r1`, address taken later; `m.SetTranslation(v)` vs `m.GetTranslation() = v` the same way
+- `inlines_calls_args.md:622` (L1850-L1850) — An unchecked downcast that is then tested
+- `inlines_calls_args.md:625` (L1853-L1853) — A reference-returning helper passed straight as an argument
+- `inlines_calls_args.md:628` (L1885-L1895) — An inline helper that returns a value costs a register copy
+- `inlines_calls_args.md:641` (L1914-L1917) — **Copying a member through a const-reference accessor changes the load
+- `inlines_calls_args.md:647` (L1934-L1938) — A class returned by value ends with `mr r3, rN`
+- `inlines_calls_args.md:654` (L1939-L1946) — **An inline accessor in a call's argument list is evaluated before the
+- `inlines_calls_args.md:666` (L2073-L2073) — Address of a member kept in a register
+- `inlines_calls_args.md:669` (L2076-L2076) — Two-level clamp written per component
+- `inlines_calls_args.md:674` (L2187-L2192) — **Constants passed to inline functions inside a loop end up in saved
+- `inlines_calls_args.md:682` (L2193-L2198) — **Copying x, y and z of a local vector through a reference keeps each
+- `inlines_calls_args.md:690` (L2208-L2212) — No anonymous structs in GCC 2.95 C++
+- `inlines_calls_args.md:699` (L2240-L2247) — An inline helper that writes through pointer parameters
+- `inlines_calls_args.md:710` (L2289-L2298) — **Copy-initialising a local struct from a reference stores through the
+- `inlines_calls_args.md:722` (L2311-L2314) — `(const TVector3 &)v` vs `v.AsVector3()` as a call argument
+- `inlines_calls_args.md:728` (L2315-L2321) — **A matrix copied to a local and passed to the next call: an inline
+- `inlines_calls_args.md:737` (L2331-L2345) — **A local saved and restored around a call: plain assignments keep its
+- `inlines_calls_args.md:756` (L2445-L2448) — An inline wrapper changes register use
+- `inlines_calls_args.md:762` (L2467-L2470) — Inline float colour helpers
+- `inlines_calls_args.md:769` (L2473-L2477) — A getter called at every use
+- `inlines_calls_args.md:778` (L2499-L2504) — A call in one argument
+- `inlines_calls_args.md:786` (L2519-L2524) — Vector temporaries
+- `inlines_calls_args.md:794` (L2530-L2533) — Stand-in constants
+- `inlines_calls_args.md:801` (L2542-L2546) — A sum passed straight to a `const &` parameter
+- `inlines_calls_args.md:808` (L2547-L2549) — `if (!(a > b)) { ...; return; } X;`
+- `inlines_calls_args.md:815` — An inline getter keeps a load after earlier stores
+- `inlines_calls_args.md:820` — Initialiser list vs body for plain members (store order before a `TRef` member)
+- `inlines_calls_args.md:828` — `m.GetTranslation(v)` (output parameter) vs `v = m.GetTranslation()`: copy through `r1`, address taken later; `m.SetTranslation(v)` vs `m.GetTranslation() = v` the same way
 - `inlines_calls_args.md:836` — a call's `this` load after a vector argument's stores here, before them in the original: two `TVector4(...)` temporaries passed straight to the calls, not one local set twice
-- `inlines_calls_args.md:844` — An inline helper's by-value pointer parameter is copied after the temporaries die; the original's direct `stw r3,slot` means one variable per spec, pushed directly
-- `inlines_calls_args.md:857` — `obj.F()` on a global loads `&obj` at its use; a block-scoped `pObj` per statement loads it first
+- `inlines_calls_args.md:848` — An inline helper's by-value pointer parameter is copied after the temporaries die; the original's direct `stw r3,slot` means one variable per spec, pushed directly
+- `inlines_calls_args.md:861` — `obj.F()` on a global loads `&obj` at its use; a block-scoped `pObj` per statement loads it first
 - `inlines_calls_args.md:868` — Under `-frepo` a template member defined out of the class with `inline` is never inlined (always a `bl` to the instance)
-- `inlines_calls_args.md:880` — `mr r3` scheduled after the `li` arguments: the callee is declared non-void but is `void`
-- `inlines_calls_args.md:966` — Stack-passed parameters loaded late (after FIFO/other stores): declare them `const` (read-only stack slots may be loaded before any store)
-- `inlines_calls_args.md:888` — a float conversion inside an inline with a float parameter is scheduled after the other arguments (SetFadeAlpha, TRenderPacket setters)
+- `inlines_calls_args.md:911` — `mr r3` scheduled after the `li` arguments: the callee is declared non-void but is `void`
+- `inlines_calls_args.md:970` — Stack-passed parameters loaded late (after FIFO/other stores): declare them `const` (read-only stack slots may be loaded before any store)
+- `inlines_calls_args.md:892` — a float conversion inside an inline with a float parameter is scheduled after the other arguments (SetFadeAlpha, TRenderPacket setters)
 - `inlines_calls_args.md:898` — `add rD,rIndex,rBase` for an element address: pass the element by reference to an inline (Compare(*(p+i), v))
 - `inlines_calls_args.md:907` — `mr r4` before `mr r3` ahead of a call whose result is unused: the callee returns a class by value, not through a returned reference out-parameter (APlayerInputComponent)
 - `inlines_calls_args.md:920` — object loaded before a temporary argument: build the temporary inside the call; call a model getter once per call instead of a `TRef` local; a packed colour constant one instruction off: an inline colour helper with float arguments
-- `inlines_calls_args.md:926` — The reverse: the argument's call comes before the object reload: the argument was a named local set in its own statement
+- `inlines_calls_args.md:930` — The reverse: the argument's call comes before the object reload: the argument was a named local set in its own statement
 - `inlines_calls_args.md:947` — `lhz` of a 32-bit field's low half: the value goes through an inline's `TUINT16` parameter; packed-colour alpha in its own `TINT` local; `v.Multiply(a, s)` instead of `v = a * s` (no temporary copy)
-- `inlines_calls_args.md:983` — A local struct cleared again by running its constructor in place (`new (&local) T`: the array address kept in a register)
-- `inlines_calls_args.md:991` — Failure exits that go to the next step, not to the end: a plain `if` instead of `goto done`
-- `inlines_calls_args.md:998` — Values loaded before a flag test and stored in its arms are an inline setter's arguments (`p->SetAngles(fX, 0.0f, fZ)`, not a dummy local)
-- `inlines_calls_args.md:1008` — A copy of a global reused across calls may have been a `const` global
+- `inlines_calls_args.md:987` — A local struct cleared again by running its constructor in place (`new (&local) T`: the array address kept in a register)
+- `inlines_calls_args.md:995` — Failure exits that go to the next step, not to the end: a plain `if` instead of `goto done`
+- `inlines_calls_args.md:1002` — Values loaded before a flag test and stored in its arms are an inline setter's arguments (`p->SetAngles(fX, 0.0f, fZ)`, not a dummy local)
+- `inlines_calls_args.md:1012` — A copy of a global reused across calls may have been a `const` global
 - `inlines_calls_args.md:1012` — `(--it).Value()`: a method on the reference an inline operator returns reads the object through its address register, not the frame
-- `inlines_calls_args.md:1019` — An inline getter on the right of a compare is loaded first (`preexpand_calls`): `!(seq < pSeq->GetDuration())`
+- `inlines_calls_args.md:1023` — An inline getter on the right of a compare is loaded first (`preexpand_calls`): `!(seq < pSeq->GetDuration())`
 - `inlines_calls_args.md:1029` — Products computed before a call and summed after it: the products were separate statements (`preexpand_calls` makes the call first otherwise)
-- `inlines_calls_args.md:1038` — `m_aArray[i].m_fField` on a BLKmode object puts `this+off` in its own register (`lfsx`); a byte-aligned (packed) element struct gives the original's `add r9,r3,r9; lfs 4(r9)`
+- `inlines_calls_args.md:1041` — `m_aArray[i].m_fField` on a BLKmode object puts `this+off` in its own register (`lfsx`); a byte-aligned (packed) element struct gives the original's `add r9,r3,r9; lfs 4(r9)`
 - `inlines_calls_args.md:1045` — A parameter stored at entry (`stw r4,slot`) with an `mr r9,r4` copy and reloads after calls: the parameter itself is passed by reference (`PushBack(a_pEntity)`), not a local copy
 - `inlines_calls_args.md:1054` — `addi r9,this,off`, one use, then `mr rSaved,r9`: an inline member through the base conversion (`GetAnimatable()`), not a cast or base-pointer local; a global or stack-local address kept whole (`addi r27,r9,lo` or `addi r21,r1,8`, then `mr`) went through an inline reference parameter (`DotProduct3`)
-- `inlines_calls_args.md:1067` — an argument register left unset (or used as scratch) before a call: the callee has fewer parameters than declared; an uninitialised local passed instead keeps the register busy
-- `inlines_calls_args.md:1101` — `mr r4,rTemp` after a call where rTemp is the address passed in r3 (not `mr r4,r3`): the callee returns the class by value (static `TVector4 F(const TVector4 &)`), not `*this` by reference
+- `inlines_calls_args.md:1082` — an argument register left unset (or used as scratch) before a call: the callee has fewer parameters than declared; an uninitialised local passed instead keeps the register busy
+- `inlines_calls_args.md:1115` — `mr r4,rTemp` after a call where rTemp is the address passed in r3 (not `mr r4,r3`): the callee returns the class by value (static `TVector4 F(const TVector4 &)`), not `*this` by reference
 - `inlines_calls_args.md:1127` — y and z of a local read through an address register, x as `off(r1)`: the inline's argument came from another inline (`vExtents.AsVector3()`); `&local` passed directly becomes frame offsets. Also `Substract(a, b)` in place of `a - b` plus a word copy
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 
 - `regs_loads_stores.md:8` (L384-L389) — `lwzx rIndex, rBase` vs `lwzx rBase, rIndex`; a field of a pointer member's element inside an argument lists the index first, through an element pointer the base first
-- `regs_loads_stores.md:16` (L396-L400) — Element pointer before the value
-- `regs_loads_stores.md:23` (L422-L428) — One load for a group of member stores
-- `regs_loads_stores.md:32` (L438-L441) — Brute-force store order
-- `regs_loads_stores.md:38` (L470-L473) — Results stored last
-- `regs_loads_stores.md:44` (L495-L500) — A member reloaded in a long `if` chain
-- `regs_loads_stores.md:52` (L523-L524) — `(a > b) * 2`
-- `regs_loads_stores.md:56` (L541-L543) — Pointer reloads
+- `regs_loads_stores.md:21` (L396-L400) — Element pointer before the value
+- `regs_loads_stores.md:28` (L422-L428) — One load for a group of member stores
+- `regs_loads_stores.md:37` (L438-L441) — Brute-force store order
+- `regs_loads_stores.md:43` (L470-L473) — Results stored last
+- `regs_loads_stores.md:49` (L495-L500) — A member reloaded in a long `if` chain
+- `regs_loads_stores.md:57` (L523-L524) — `(a > b) * 2`
+- `regs_loads_stores.md:61` (L541-L543) — Pointer reloads
 - `regs_loads_stores.md:61` (L544-L546) — Address arithmetic shape
 - `regs_loads_stores.md:66` (L557-L560) — Saved condition register (`mfcr` / `mtcrf 128`)
-- `regs_loads_stores.md:72` (L561-L563) — One local for two results
+- `regs_loads_stores.md:77` (L561-L563) — One local for two results
 - `regs_loads_stores.md:77` (L564-L567) — `add rD, rOffset, rBase`
-- `regs_loads_stores.md:83` (L612-L614) — `return x > 2` through `cr7`
+- `regs_loads_stores.md:88` (L612-L614) — `return x > 2` through `cr7`
 - `regs_loads_stores.md:88` (L651-L657) — Zero index in a register (`li rN,0; lwzx; ori|rlwinm; stwx`)
-- `regs_loads_stores.md:97` (L658-L661) — **A bool kept in a register before a test (`li r11,0 ... li r11,1;
-- `regs_loads_stores.md:103` (L671-L673) — Store order of independent member stores (and of one shared constant: its last use goes first)
-- `regs_loads_stores.md:115` (L674-L677) — A downcast pointer through a local
-- `regs_loads_stores.md:119` — A base member read through `this + 0x10` kept in a register: an inline getter of the base
-- `regs_loads_stores.md:129` (L678-L694) — The high half of a float constant hoisted into a saved register
-- `regs_loads_stores.md:146` — A float constant in a saved FPR, loaded right after an unrelated call: an inline's folded-away argument that CSE reuses later
-- `regs_loads_stores.md:172` (L793-L801) — A null test jumping past a later identical test (jump threading)
-- `regs_loads_stores.md:183` (L802-L809) — **Saved registers holding local addresses in a different order, nothing
-- `regs_loads_stores.md:193` (L817-L827) — A loop on a member keeps an invariant inside it (`load_mems`)
-- `regs_loads_stores.md:207` (L929-L930) — Indexed stores
-- `regs_loads_stores.md:211` (L937-L940) — Stores of constants
-- `regs_loads_stores.md:217` (L947-L954) — Store order of a constructor follows the members' offsets
+- `regs_loads_stores.md:106` (L658-L661) — **A bool kept in a register before a test (`li r11,0 ... li r11,1;
+- `regs_loads_stores.md:112` (L671-L673) — Store order of independent member stores (and of one shared constant: its last use goes first)
+- `regs_loads_stores.md:124` (L674-L677) — A downcast pointer through a local
+- `regs_loads_stores.md:128` — A base member read through `this + 0x10` kept in a register: an inline getter of the base
+- `regs_loads_stores.md:138` (L678-L694) — The high half of a float constant hoisted into a saved register
+- `regs_loads_stores.md:155` — A float constant in a saved FPR, loaded right after an unrelated call: an inline's folded-away argument that CSE reuses later
+- `regs_loads_stores.md:179` — The same constant reloaded half way through a long branch-free function: CSE empties its table every 1,000 insns of a block
+- `regs_loads_stores.md:192` (L793-L801) — A null test jumping past a later identical test (jump threading)
+- `regs_loads_stores.md:203` (L802-L809) — **Saved registers holding local addresses in a different order, nothing
+- `regs_loads_stores.md:213` (L817-L827) — A loop on a member keeps an invariant inside it (`load_mems`)
+- `regs_loads_stores.md:227` (L929-L930) — Indexed stores
+- `regs_loads_stores.md:231` (L937-L940) — Stores of constants
+- `regs_loads_stores.md:237` (L947-L954) — Store order of a constructor follows the members' offsets
 - `regs_loads_stores.md:227` (L967-L974) — Calls on a member object are direct
 - `regs_loads_stores.md:237` (L976-L982) — One set of loads, two sets of stores
-- `regs_loads_stores.md:246` (L991-L991) — Alignment 16 of a base class with a `TVector4` first member
-- `regs_loads_stores.md:249` (L995-L995) — A temporary `TVector4` copied into a model field (`m_vUnk20 = TVector4(...)`) is compiled differently in the original (direct f...
-- `regs_loads_stores.md:252` (L996-L997) — The same for a local `TRenderContext::PROJECTIONPARAMS` filled field by field (`ABINKMoviePlayer::BeginRender`)
-- `regs_loads_stores.md:255` (L999-L999) — A `TClass *pClass = &T::ms_oClass;` local before `obj->GetClass()->IsA(pClass)`
-- `regs_loads_stores.md:258` (L1002-L1002) — A fixed-count loop over a member array: down-counter or end pointer.
-- `regs_loads_stores.md:261` (L1006-L1006) — A small local matrix built from setters vs member stores
-- `regs_loads_stores.md:264` (L1009-L1009) — Indexing a vector's components
-- `regs_loads_stores.md:267` (L1012-L1012) — `T::GetSingleton()->F(...)` vs `T::ms_pSingleton->F(...)`
-- `regs_loads_stores.md:268` — a global first argument loaded into a saved register before a later argument's call: read the call's result into a local first
-- `regs_loads_stores.md:271` (L1013-L1013) — An array base kept in a register
-- `regs_loads_stores.md:276` (L1022-L1029) — Where that local is declared decides where the load goes.
-- `regs_loads_stores.md:286` (L1032-L1032) — An inline constructor keeps `&local` in a register
+- `regs_loads_stores.md:266` (L991-L991) — Alignment 16 of a base class with a `TVector4` first member
+- `regs_loads_stores.md:269` (L995-L995) — A temporary `TVector4` copied into a model field (`m_vUnk20 = TVector4(...)`) is compiled differently in the original (direct f...
+- `regs_loads_stores.md:272` (L996-L997) — The same for a local `TRenderContext::PROJECTIONPARAMS` filled field by field (`ABINKMoviePlayer::BeginRender`)
+- `regs_loads_stores.md:275` (L999-L999) — A `TClass *pClass = &T::ms_oClass;` local before `obj->GetClass()->IsA(pClass)`
+- `regs_loads_stores.md:278` (L1002-L1002) — A fixed-count loop over a member array: down-counter or end pointer.
+- `regs_loads_stores.md:281` (L1006-L1006) — A small local matrix built from setters vs member stores
+- `regs_loads_stores.md:284` (L1009-L1009) — Indexing a vector's components
+- `regs_loads_stores.md:287` (L1012-L1012) — `T::GetSingleton()->F(...)` vs `T::ms_pSingleton->F(...)`
+- `regs_loads_stores.md:288` — a global first argument loaded into a saved register before a later argument's call: read the call's result into a local first
+- `regs_loads_stores.md:291` (L1013-L1013) — An array base kept in a register
+- `regs_loads_stores.md:296` (L1022-L1029) — Where that local is declared decides where the load goes.
+- `regs_loads_stores.md:306` (L1032-L1032) — An inline constructor keeps `&local` in a register
 - `regs_loads_stores.md:288` — a local reference read (`TString8 &r = s; f(r.m_pBuffer)`) keeps `&s` in a saved register for the destructor and adds an unused frame slot (looks like a FRAMEGAP)
 - `regs_loads_stores.md:291` (L1034-L1034) — `v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`
-- `regs_loads_stores.md:294` (L1045-L1045) — A pointer variable per lookup stops GCC from folding the field offset into the base
-- `regs_loads_stores.md:299` (L1051-L1051) — `TString8::Format` returns `*this`: `TGUIManager::Error(str.Format(...))` leaves the address in r3 f
-- `regs_loads_stores.md:304` (L1083-L1083) — A local that must live on the stack (floats the original stores and reloads around calls) is best de
-- `regs_loads_stores.md:309` (L1093-L1093) — A virtual call through `((T *)((TUINT8 *)base + 0xB8))->F()` folds the offset into the vtable load (
+- `regs_loads_stores.md:314` (L1045-L1045) — A pointer variable per lookup stops GCC from folding the field offset into the base
+- `regs_loads_stores.md:319` (L1051-L1051) — `TString8::Format` returns `*this`: `TGUIManager::Error(str.Format(...))` leaves the address in r3 f
+- `regs_loads_stores.md:324` (L1083-L1083) — A local that must live on the stack (floats the original stores and reloads around calls) is best de
+- `regs_loads_stores.md:329` (L1093-L1093) — A virtual call through `((T *)((TUINT8 *)base + 0xB8))->F()` folds the offset into the vtable load (
 - `regs_loads_stores.md:314` (L1102-L1102) — A run of independent member stores in a reset function (28 default values in `TUnk7F226548::Unk12`)
-- `regs_loads_stores.md:317` (L1103-L1103) — A block of independent local computations (positions from a rectangle and margins) has one source or
-- `regs_loads_stores.md:320` (L1104-L1105) — A field read through an inline accessor (`oOffset.GetWidth()`) uses the object's address register (`
-- `regs_loads_stores.md:325` (L1126-L1126) — Order of locals decides which saved register each loop constant gets.
-- `regs_loads_stores.md:328` (L1128-L1128) — A 16-byte aligned member rounds the class size up.
-- `regs_loads_stores.md:330` — An array element's field store that reuses the load's `add rX, base, index`: the element is 16-aligned
+- `regs_loads_stores.md:337` (L1103-L1103) — A block of independent local computations (positions from a rectangle and margins) has one source or
+- `regs_loads_stores.md:340` (L1104-L1105) — A field read through an inline accessor (`oOffset.GetWidth()`) uses the object's address register (`
+- `regs_loads_stores.md:345` (L1126-L1126) — Order of locals decides which saved register each loop constant gets.
+- `regs_loads_stores.md:348` (L1128-L1128) — A 16-byte aligned member rounds the class size up.
+- `regs_loads_stores.md:350` — An array element's field store that reuses the load's `add rX, base, index`: the element is 16-aligned
 - `regs_loads_stores.md:340` — `TVector4` itself is not 16-aligned (aligning the class breaks 214 units)
-- `regs_loads_stores.md:351` (L1133-L1133) — A global's full address in a saved register (`lis r9; addi r30, r9, X@l`, then `mr r5, r30` and later `mr r4, r30`)
-- `regs_loads_stores.md:354` (L1134-L1134) — Global first in `==` gives `cmpw r0, r11`
-- `regs_loads_stores.md:357` (L1135-L1135) — A known zero reused for a store
+- `regs_loads_stores.md:371` (L1133-L1133) — A global's full address in a saved register (`lis r9; addi r30, r9, X@l`, then `mr r5, r30` and later `mr r4, r30`)
+- `regs_loads_stores.md:374` (L1134-L1134) — Global first in `==` gives `cmpw r0, r11`
+- `regs_loads_stores.md:377` (L1135-L1135) — A known zero reused for a store
 - `regs_loads_stores.md:358` — a flag test whose `andi.` result is not reused as a later zero: the inline compares with the mask (`(s & f) == f`)
-- `regs_loads_stores.md:361` (L1136-L1137) — `new T` with the wrong `li r3, N`
-- `regs_loads_stores.md:366` (L1176-L1180) — A file-local inline that takes the entity pointer
-- `regs_loads_stores.md:373` (L1181-L1184) — A float constant held in a callee-saved register across a call it is
+- `regs_loads_stores.md:381` (L1136-L1137) — `new T` with the wrong `li r3, N`
+- `regs_loads_stores.md:386` (L1176-L1180) — A file-local inline that takes the entity pointer
+- `regs_loads_stores.md:393` (L1181-L1184) — A float constant held in a callee-saved register across a call it is
 - `regs_loads_stores.md:381` (L1194-L1199) — A virtual call through a base subobject puts `this+0x10` in a
-- `regs_loads_stores.md:389` (L1218-L1220) — `TBOOL b = TTRUE; if (!(x & m)) b = TFALSE; if (b)` gives the original's
-- `regs_loads_stores.md:396` (L1240-L1251) — Indexed-access operand order
-- `regs_loads_stores.md:410` (L1288-L1290) — `bool b = expr;`
-- `regs_loads_stores.md:415` (L1291-L1293) — `p->IsA(&X::ms_oClass)`
-- `regs_loads_stores.md:420` (L1303-L1305) — An unused postfix `it++`
-- `regs_loads_stores.md:425` (L1306-L1307) — Return order
-- `regs_loads_stores.md:429` (L1336-L1341) — `T *p = a ? a : F();`
-- `regs_loads_stores.md:439` (L1368-L1370) — Storing one of two constants through a pointer
-- `regs_loads_stores.md:444` (L1398-L1400) — A pointer kept in a second register
-- `regs_loads_stores.md:451` (L1561-L1568) — **`&array[i]` of a member array: (i*size + this) + offset needs a
-- `regs_loads_stores.md:463` (L1581-L1593) — A struct copied from a by-value parameter uses direct stack loads.
-- `regs_loads_stores.md:478` (L1610-L1617) — **A unit's zero-initialised pointer that sits among the template statics
-- `regs_loads_stores.md:488` (L1627-L1631) — Base sub-object pointers
-- `regs_loads_stores.md:497` (L1637-L1640) — Consecutive stores often come out in reverse source order.
-- `regs_loads_stores.md:503` (L1641-L1645) — **In a longer run of stores of one constant, the last one moves to the
-- `regs_loads_stores.md:512` (L1689-L1693) — A TRef getter's result kept as a raw pointer
-- `regs_loads_stores.md:519` (L1709-L1711) — A temporary argument is built after the object pointer is loaded;
-- `regs_loads_stores.md:524` (L1719-L1722) — Function order is not checked by `fncmp`.
-- `regs_loads_stores.md:531` (L1765-L1770) — `_GLOBAL_.I/.D.<name>` is named after the file's first global, which for
-- `regs_loads_stores.md:541` (L1785-L1790) — `&m_aArray[i]` is turned into pointer arithmetic by the front end and
-- `regs_loads_stores.md:550` (L1832-L1832) — `u16 field = u16 + u32` loads only the low half of the u32
-- `regs_loads_stores.md:553` (L1844-L1844) — `if (a != 0) x = a; else x = m;` vs `if (a == 0) a = m;`
-- `regs_loads_stores.md:556` (L1846-L1846) — `&member_struct` in a saved register before a loop
-- `regs_loads_stores.md:559` (L1847-L1847) — A local pointer to a member object that the match seems to need (`T *p = &m_oX; p->Update(); f(p->m_fY);`) is usually an inline...
-- `regs_loads_stores.md:562` (L1855-L1855) — A base class's inline virtual called by name
-- `regs_loads_stores.md:565` (L1866-L1874) — A member struct's fields stored through their own pointer register
+- `regs_loads_stores.md:409` (L1218-L1220) — `TBOOL b = TTRUE; if (!(x & m)) b = TFALSE; if (b)` gives the original's
+- `regs_loads_stores.md:416` (L1240-L1251) — Indexed-access operand order
+- `regs_loads_stores.md:430` (L1288-L1290) — `bool b = expr;`
+- `regs_loads_stores.md:435` (L1291-L1293) — `p->IsA(&X::ms_oClass)`
+- `regs_loads_stores.md:440` (L1303-L1305) — An unused postfix `it++`
+- `regs_loads_stores.md:445` (L1306-L1307) — Return order
+- `regs_loads_stores.md:449` (L1336-L1341) — `T *p = a ? a : F();`
+- `regs_loads_stores.md:459` (L1368-L1370) — Storing one of two constants through a pointer
+- `regs_loads_stores.md:464` (L1398-L1400) — A pointer kept in a second register
+- `regs_loads_stores.md:471` (L1561-L1568) — **`&array[i]` of a member array: (i*size + this) + offset needs a
+- `regs_loads_stores.md:483` (L1581-L1593) — A struct copied from a by-value parameter uses direct stack loads.
+- `regs_loads_stores.md:498` (L1610-L1617) — **A unit's zero-initialised pointer that sits among the template statics
+- `regs_loads_stores.md:508` (L1627-L1631) — Base sub-object pointers
+- `regs_loads_stores.md:517` (L1637-L1640) — Consecutive stores often come out in reverse source order.
+- `regs_loads_stores.md:523` (L1641-L1645) — **In a longer run of stores of one constant, the last one moves to the
+- `regs_loads_stores.md:532` (L1689-L1693) — A TRef getter's result kept as a raw pointer
+- `regs_loads_stores.md:539` (L1709-L1711) — A temporary argument is built after the object pointer is loaded;
+- `regs_loads_stores.md:544` (L1719-L1722) — Function order is not checked by `fncmp`.
+- `regs_loads_stores.md:551` (L1765-L1770) — `_GLOBAL_.I/.D.<name>` is named after the file's first global, which for
+- `regs_loads_stores.md:561` (L1785-L1790) — `&m_aArray[i]` is turned into pointer arithmetic by the front end and
+- `regs_loads_stores.md:570` (L1832-L1832) — `u16 field = u16 + u32` loads only the low half of the u32
+- `regs_loads_stores.md:573` (L1844-L1844) — `if (a != 0) x = a; else x = m;` vs `if (a == 0) a = m;`
+- `regs_loads_stores.md:576` (L1846-L1846) — `&member_struct` in a saved register before a loop
+- `regs_loads_stores.md:579` (L1847-L1847) — A local pointer to a member object that the match seems to need (`T *p = &m_oX; p->Update(); f(p->m_fY);`) is usually an inline...
+- `regs_loads_stores.md:582` (L1855-L1855) — A base class's inline virtual called by name
+- `regs_loads_stores.md:585` (L1866-L1874) — A member struct's fields stored through their own pointer register
 - `regs_loads_stores.md:576` (L1907-L1913) — A by-value class parameter can be what makes a store reuse registers
 - `regs_loads_stores.md:585` (L1918-L1925) — One variable reused by two loops gets one register for both
-- `regs_loads_stores.md:594` — Two values of one type sharing a saved register (first and third of three): the source reused one variable for both
+- `regs_loads_stores.md:614` — Two values of one type sharing a saved register (first and third of three): the source reused one variable for both
 - `regs_loads_stores.md:608` — A float product (or a loaded value's difference) not tied to its dying first operand: the result variable is assigned more than once (dies twice, so global allocation)
 - `regs_loads_stores.md:628` — An int-to-float conversion whose `frsp` writes another register than its `fsub`: convert straight into a variable shared by several cases, then multiply in place
-- `regs_loads_stores.md:642` — A loaded value and its sum in one register where this build gives two: the variable was loaded first, then changed (`x = a; x += b;`, varmerge --split)
-- `regs_loads_stores.md:653` (L1947-L1955) — Two flags in swapped saved registers
-- `regs_loads_stores.md:665` (L2074-L2074) — Read before the increment
-- `regs_loads_stores.md:668` (L2077-L2077) — Base-class virtuals called through `this` vs data through a base pointer
-- `regs_loads_stores.md:671` (L2079-L2079) — Early `return false` for a failed test
-- `regs_loads_stores.md:674` (L2080-L2080) — Inline `TObject::IsA(pClass)`
-- `regs_loads_stores.md:679` (L2103-L2106) — A method called through an inline operator reuses a saved register.
+- `regs_loads_stores.md:662` — A loaded value and its sum in one register where this build gives two: the variable was loaded first, then changed (`x = a; x += b;`, varmerge --split)
+- `regs_loads_stores.md:673` (L1947-L1955) — Two flags in swapped saved registers
+- `regs_loads_stores.md:685` (L2074-L2074) — Read before the increment
+- `regs_loads_stores.md:688` (L2077-L2077) — Base-class virtuals called through `this` vs data through a base pointer
+- `regs_loads_stores.md:691` (L2079-L2079) — Early `return false` for a failed test
+- `regs_loads_stores.md:694` (L2080-L2080) — Inline `TObject::IsA(pClass)`
+- `regs_loads_stores.md:699` (L2103-L2106) — A method called through an inline operator reuses a saved register.
 - `regs_loads_stores.md:685` (L2118-L2123) — A constant set inside an inline method is loaded late.
-- `regs_loads_stores.md:695` (L2130-L2138) — `li r0,32; xoris r0,r0,0x8000; ... lfd; fsub; frsp` converts a constant
-- `regs_loads_stores.md:706` (L2199-L2202) — **A product stored to a member: through a named local or not changes the
-- `regs_loads_stores.md:714` (L2284-L2288) — A nested plain struct member is block-copied.
-- `regs_loads_stores.md:721` (L2299-L2310) — **`mr rS, r9` in every branch, then `rS` passed after the join: GCSE
+- `regs_loads_stores.md:715` (L2130-L2138) — `li r0,32; xoris r0,r0,0x8000; ... lfd; fsub; frsp` converts a constant
+- `regs_loads_stores.md:726` (L2199-L2202) — **A product stored to a member: through a named local or not changes the
+- `regs_loads_stores.md:734` (L2284-L2288) — A nested plain struct member is block-copied.
+- `regs_loads_stores.md:741` (L2299-L2310) — **`mr rS, r9` in every branch, then `rS` passed after the join: GCSE
 - `regs_loads_stores.md:734` (new) — **`subi r31, r26, 0x18` then `mr r25, r31` at once: the source cast the
 - `regs_loads_stores.md:743` (new) — **`addi r11,r31,0x10; mr r29,r11`: an inline base member called on `this` in each statement (GCSE copy of the adjusted this)**
-- `regs_loads_stores.md:762` (new) — **Virtual calls on `this` in a constructor are direct calls; through a base pointer local they stay virtual**
+- `regs_loads_stores.md:782` (new) — **Virtual calls on `this` in a constructor are direct calls; through a base pointer local they stay virtual**
 - `regs_loads_stores.md:766` (new) — **`subi r0; mr r3,r0` in the else, `subi r3` in the then: GCSE (PRE) of an expression used in the else and after the join**
 - `regs_loads_stores.md:773` (new) — **`& ~(a - 1)` vs `& -a` for alignment masks: different scheduling and register choice**
-- `regs_loads_stores.md:780` (L2322-L2330) — **An 8-byte local object passed by address to several calls: a
-- `regs_loads_stores.md:791` (L2394-L2400) — **A constant held in a saved register across a call means an extra
-- `regs_loads_stores.md:799` — A global read once and reused after a call (value and negation in saved FPRs) is `const`
+- `regs_loads_stores.md:800` (L2322-L2330) — **An 8-byte local object passed by address to several calls: a
+- `regs_loads_stores.md:811` (L2394-L2400) — **A constant held in a saved register across a call means an extra
+- `regs_loads_stores.md:819` — A global read once and reused after a call (value and negation in saved FPRs) is `const`
 - `regs_loads_stores.md:811` (L2401-L2403) — **A 2-word struct copied word by word (`lwz; stw; lwz; stw`) has a
-- `regs_loads_stores.md:816` (L2404-L2409) — **One zero register for stores of different widths means a chained
-- `regs_loads_stores.md:826` (L2449-L2452) — `delete m_pX` on a member rereads it
-- `regs_loads_stores.md:832` (L2453-L2455) — `a[i]` in a loop with calls reloads the slot
-- `regs_loads_stores.md:837` (L2456-L2460) — A static aggregate with a non-constant member
+- `regs_loads_stores.md:836` (L2404-L2409) — **One zero register for stores of different widths means a chained
+- `regs_loads_stores.md:846` (L2449-L2452) — `delete m_pX` on a member rereads it
+- `regs_loads_stores.md:852` (L2453-L2455) — `a[i]` in a loop with calls reloads the slot
+- `regs_loads_stores.md:857` (L2456-L2460) — A static aggregate with a non-constant member
 - `regs_loads_stores.md:846` (L2510-L2514) — CSE substitutes registers that hold the same constant
-- `regs_loads_stores.md:851` — a fresh `li r0,0` for one store while a saved register holds 0 for the others: CSE's path ended between them (a label with two jumps, an unmerged if/else; a dead `GetString()` in APropWaterCrater)
-- `regs_loads_stores.md:868` (L2564-L2567) — A constant's address half in a saved register
-- `regs_loads_stores.md:874` (L2568-L2570) — Separate pointer locals for separate tables
-- `regs_loads_stores.md:879` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
-- `regs_loads_stores.md:886` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
+- `regs_loads_stores.md:871` — a fresh `li r0,0` for one store while a saved register holds 0 for the others: CSE's path ended between them (a label with two jumps, an unmerged if/else; a dead `GetString()` in APropWaterCrater)
+- `regs_loads_stores.md:888` (L2564-L2567) — A constant's address half in a saved register
+- `regs_loads_stores.md:894` (L2568-L2570) — Separate pointer locals for separate tables
+- `regs_loads_stores.md:899` (L2601-L2605) — `a_iCount > i` vs `i < a_iCount`
+- `regs_loads_stores.md:906` (L2606-L2616) — Base-pointer local read early, virtual calls on `this`
 - `regs_loads_stores.md:900` (L2618-L2626) — A global read as a struct member is not moved above a pointer store
 - `regs_loads_stores.md:911` — A constant in its own register before a divide (`fdivs f11,f13,f1`): the result is a variable shared across blocks
-- `regs_loads_stores.md:921` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose
+- `regs_loads_stores.md:941` — Reference local for member fields (`addi rT` + `4(rT)`), inline operator `this` copy, 2D `Mtx` transpose
 - `regs_loads_stores.md:933` — a reread after a join plus a range test as two `cmpwi`: a macro called with `iChar = peek()`
 - `regs_loads_stores.md:947` — Indexed loads (`lwzx`/`stwx`) with `i*16`, `i*4` in registers in straight-line blocks: one running index `i++`
-- `regs_loads_stores.md:965` — Local reference to a vector (`TVector4 &r = v;`): stores through a register base, a later loop reuses the values (`fmr`); an unfolded `addi 16` twice on a row copy means the pointer type is wrong
+- `regs_loads_stores.md:985` — Local reference to a vector (`TVector4 &r = v;`): stores through a register base, a later loop reuses the values (`fmr`); an unfolded `addi 16` twice on a row copy means the pointer type is wrong
 - `regs_loads_stores.md:981` — `r0` or `r9` for an `lwzx` index: the base pseudo's pointer flag (first set in insn order); TRandom's shared `&m_pRandrsl` through `TRandom &rRandom = ...; TRandom *pRandom = &rRandom;`
-- `regs_loads_stores.md:1026` — First byte at the full offset, the rest through `addi` of the array: a pointer local to the member array
+- `regs_loads_stores.md:1046` — First byte at the full offset, the rest through `addi` of the array: a pointer local to the member array
 - `regs_loads_stores.md:1035` — `mr.` (copy + null test) after a load: CSE swaps `p = q` into the load unless an insn sits between (a dead `pNext = TNULL` init does)
-- `regs_loads_stores.md:1047` — A four-word struct copy before a call in rotated registers (`r11, r10, r0, r9`): the call's object read into a local before the copied vector
+- `regs_loads_stores.md:1067` — A four-word struct copy before a call in rotated registers (`r11, r10, r0, r9`): the call's object read into a local before the copied vector
 - `regs_loads_stores.md:1064` — A loop constant's `lis` in an early block (PRE copies it from the first block that computes it): a dead `TFLOAT x = K;` initialiser there
-- `regs_loads_stores.md:1075` — A member vector copy with x in the fourth register and loads in x, y, z, w order: copy through a const reference local
+- `regs_loads_stores.md:1095` — A member vector copy with x in the fourth register and loads in x, y, z, w order: copy through a const reference local
 - `regs_loads_stores.md:1081` (new) — `fneg f10; fmr f28,f10`: GCSE copy of a `-x` the source writes again later (no variable)
 - `regs_loads_stores.md:1088` (new) — A value recomputed right after a call: the source wrote the expression twice (an inline getter called twice)
 - `regs_loads_stores.md:1094` (new) — `v.Negate3(v)` vs `v.Negate3()`: reads all three first, so the negated values stay in registers and the stores back come last
-- `regs_loads_stores.md:1100` (new) — a copy into a local whose address is in a saved register: `v = row` goes through a copied register, `GetBasisVector4(i, v)` is all `r1`
-- `regs_loads_stores.md:1113` — which register holding a member array's address is the copy (`addi r30; mr r29,r30`): index the `T2Array` member in the inner loop too, no pointer local
+- `regs_loads_stores.md:1120` (new) — a copy into a local whose address is in a saved register: `v = row` goes through a copied register, `GetBasisVector4(i, v)` is all `r1`
+- `regs_loads_stores.md:1212` — which register holding a member array's address is the copy (`addi r30; mr r29,r30`): index the `T2Array` member in the inner loop too, no pointer local
 - `regs_loads_stores.md:1120` — two saved registers swapped between a pointer local reused for two lookups and another local: give the second lookup its own local
 - `regs_loads_stores.md:1134` — `andi. 0xff00` vs `rlwinm; cmpwi` on a 16-bit char: test a `TWCHAR` local, not `*p` (the front end narrows the `&` on a memory read)
 - `regs_loads_stores.md:1144` — a load reused after a test's branches (`mr r10,r9`) where ours reloads: call both inlines on the member through one reference local
 - `regs_loads_stores.md:1155` — offset-0 store through `base+K` vs the pointer register: CSE swaps the address in the same block; set the pointer before the loop
-- `regs_loads_stores.md:1167` — reassigned parameter in the wrong saved register, intermediate in its register in the original: assign the parameter in two statements
+- `regs_loads_stores.md:1178` — reassigned parameter in the wrong saved register, intermediate in its register in the original: assign the parameter in two statements
 - `regs_loads_stores.md:1176` — a sum in the first call and an `fmr` copy for the loop: `x1 = a + b - c; x2 = a + b;`; a parameter copied into a new local after its first use; a pointer field re-read from its owner; both struct copies before modifying either
-- `regs_loads_stores.md:1199` — which register a later `= 0` store uses (CSE zero class: first set and longest-lived wins; a TNULL result local gives `li r31,0` before a call; declaration order of TNULL locals); a list node pointer taken from the iterator; one pointer variable reused for two values puts the first in a saved register
+- `regs_loads_stores.md:1212` — which register a later `= 0` store uses (CSE zero class: first set and longest-lived wins; a TNULL result local gives `li r31,0` before a call; declaration order of TNULL locals); a list node pointer taken from the iterator; one pointer variable reused for two values puts the first in a saved register
 - `regs_loads_stores.md:1235` — `lhz; clrlwi; cmpwi 0` with the raw register stored elsewhere: read the `TUINT16` member each time, no local; a flag test after an if/else is a `continue`
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
