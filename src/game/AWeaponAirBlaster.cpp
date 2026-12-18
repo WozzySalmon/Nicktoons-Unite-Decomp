@@ -197,9 +197,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
     m_pUnk04->Unk7F05C25C(m_iNozzle, oMatrix);
     if (a_pVec) {
         TVector4 vNeg = *a_pVec;
-        vNeg.x = -vNeg.x;
-        vNeg.y = -vNeg.y;
-        vNeg.z = -vNeg.z;
+        vNeg.Negate3(vNeg);
         oMatrix.Unk7F2933F8(vNeg, TVector4::VEC_NEGY);
     }
     TVector4 vPosition = oMatrix.GetTranslation();
