@@ -2943,3 +2943,4 @@ Unk7F053968__12TUnk7F053798P14AModelInstance	game/TUnk7F053798	7F053968	claude	2
 Unk7F053968__12TUnk7F053798P14AModelInstance	game/TUnk7F053798	7F053968	claude	2026-12-17	matched	AModelInstance::SetUnk60/70/80 inline setters (copies read the frame); sun colour built in a named local before SetUnk70/SetUnk80. A throwaway template TCopyTmp got only to 39 differ; real member setters match
 fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-17	closer	TUnk80195910AABB::SetCentre/SetExtents (reference copies): 512->447 differ
 __12TUnk7F16DD94RC8TVector4	game/Unk7F16D8D4	7F16DD94	claude	2026-12-17	matched	four inline member setters SetSide/SetUp/SetAxis/SetOrigin (copies read the frame); unit linked
+Unk7F09F0B0__13APlayerEntityi	game/APlayerEntity	7F09F0B0	claude	2026-12-17	matched	no named vSize ((vMax - vMin) / 2.0f: its slot shifted every later temp by 16), vMin + vHalf and vBase + m_vUnk350 (w comes from the first operand), vCenter.w set before vHalf.w

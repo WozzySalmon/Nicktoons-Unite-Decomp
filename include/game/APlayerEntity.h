@@ -77,7 +77,7 @@ public:
 
     // Other functions of this unit that subclasses call.
     TBOOL Unk7F0A6934(TINT a_iState, TFLOAT a_fTime);
-    void Unk7F09F0B0(TINT a_iUnk) __asm__("fn_7F09F0B0");
+    void Unk7F09F0B0(TINT a_iUnk);
     void Unk7F0A43A4();
     // Takes control of a_pTarget (its slot 33 with 0x8B); 1 when it did.
     TINT Unk7F0A5ACC(ANTCharEntity *a_pTarget);
