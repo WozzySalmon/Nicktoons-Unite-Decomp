@@ -843,27 +843,26 @@ TBOOL APlankton::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 // with one offset register.
 void APlankton::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity *pChar = this;
     switch (Unk7F084624()) {
-    case 0x77:
-        for (TINT i = 0; i < 2; i++) {
-            if (!m_apUnk754[i]) {
-                TMatrix44 oMatrix;
-                pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aiUnk420[i], oMatrix);
-                m_apUnk754[i] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019707C, oMatrix.GetTranslation(),
-                                                                         TVector4::VEC_NEGY, TTRUE);
-            }
-        }
+    case 0x78:
+        Unk7F109378();
         break;
     case 0x1D:
         if (m_pUnk750)
             m_pUnk750->Unk7F127444();
         break;
-    case 0x78:
-        Unk7F109378();
+    case 0x77:
+        for (TINT i = 0; i < 2; i++) {
+            if (!m_apUnk754[i]) {
+                TMatrix44 oMatrix;
+                GetAnimatable()->GetModelRef()->Unk7F05C25C(m_aiUnk420[i], oMatrix);
+                m_apUnk754[i] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019707C, oMatrix.GetTranslation(),
+                                                                         TVector4::VEC_NEGY, TTRUE);
+            }
+        }
         break;
     }
-    pChar->ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+    ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
 }
 
 // Fires the beam: aimed ahead, off to one side (up or down at random)
