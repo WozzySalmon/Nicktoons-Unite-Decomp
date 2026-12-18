@@ -947,7 +947,7 @@ config.libs = [
             Object(Matching, "game/APropEndLevel.cpp"),
             Object(Matching, "game/APickupInvulnerability.cpp"),
             Object(NonMatching, "game/AEntityHash.cpp"),
-            Object(NonMatching, "game/AProjectileWaterCannon.cpp"),
+            Object(Matching, "game/AProjectileWaterCannon.cpp"),
             Object(Matching, "game/AWeaponStarFlinger.cpp"),
             Object(Matching, "game/AProjectileFreezeRay.cpp"),
             Object(NonMatching, "game/TUnk80195698.cpp"),
