@@ -2854,6 +2854,7 @@ game/AWeaponAirBlaster.cpp:
 	.dtors      start:0x7F315724 end:0x7F315728
 	.rodata     start:0x8008CA78 end:0x8008CC50
 	.bss        start:0x8012BB70 end:0x8012BBA0
+	.sbss       start:0x80197410 end:0x80197418
 
 game/AWeaponBubbleWand.cpp:
 	.vmtext     start:0x7F18CDDC end:0x7F18D698
