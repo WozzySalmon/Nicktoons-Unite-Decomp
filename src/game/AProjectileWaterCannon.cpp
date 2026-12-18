@@ -88,11 +88,10 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
         &m_vUnk10, &uiCount, TNULL, 0, 0x1F4, 0, g_pUnk80195B1C->m_pUnkC->m_fUnk30);
 
     for (TUINT32 i = 0; i < uiCount; ++i) {
-        ANTWorldEntity *pEntity = apFound[i].m_pEntity;
-        if (pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-            APlayerEntity *pPlayer = static_cast<APlayerEntity *>(pEntity);
+        if (apFound[i].m_pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
+            APlayerEntity *pPlayer = static_cast<APlayerEntity *>(apFound[i].m_pEntity);
             if (pPlayer->Unk7F084688() == 0)
-                pPlayer->Unk7F084650((void *)&m_vUnk10, 0x53, const_cast<TVector4 *>(&a_rPosition));
+                pPlayer->Unk7F084650(static_cast<TObject *>(this), 0x53, const_cast<TVector4 *>(&a_rPosition));
         }
     }
 
@@ -103,22 +102,19 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
 
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197078, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
-    TVector4 vStart(m_vUnk10);
-    vStart.Add(TVector4::VEC_NEGY);
-    TVector4 vPosition(vStart);
-    TFLOAT fDistance = 3.0f;
     TVector4 vHit;
     TVector4 vNormal;
+    TFLOAT fDistance = 3.0f;
+    TVector4 vPosition = m_vUnk10 + TVector4::VEC_NEGY;
     if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, TNULL, &vPosition, &vHit, &vNormal) == 1) {
         if (!(__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
-            vNormal.Negate3(vNormal);
-            TMatrix44 mtx(TMatrix44::IDENTITY);
+            vNormal.Negate3();
+            TMatrix44 mtx = TMatrix44::IDENTITY;
             mtx.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
-
-            TVector4 vOld = mtx.AsBasisVector4(BASISVECTOR_UP);
+            TVector4 vUp = mtx.AsBasisVector4(BASISVECTOR_UP);
             mtx.AsBasisVector4(BASISVECTOR_UP) = mtx.AsBasisVector4(BASISVECTOR_FORWARD);
-            TVector4 vBack(-vOld.x, -vOld.y, -vOld.z, vOld.w);
-            mtx.SetBasisVector4(BASISVECTOR_FORWARD, vBack);
+            vUp.Negate3();
+            mtx.SetBasisVector4(BASISVECTOR_FORWARD, vUp);
             vHit.y += -0.02f;
             mtx.SetTranslation(vHit);
 
