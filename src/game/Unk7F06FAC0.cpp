@@ -787,9 +787,8 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
     pWorld->Unk7F063540(pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD), fRange, &oHits, TNULL, TNULL, 2, -0xB1, 0x27);
     for (TINT i = 0; i < oHits.Unk7F00FCA4(); i++) {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)oHits.m_aHits[i].m_iUnk10;
-        if (pEntity != TNULL && (pEntity->m_ucUnkB8 & 2) != 0) {
-            pNode = (TUnk7F06FAC0Node *)pEntity->m_pUnkBCList;
-            if (pNode == TNULL) {
+        if (pEntity != TNULL && pEntity->TestUnkB8(2)) {
+            if (pEntity->m_pUnkBCList == TNULL) {
                 if (m_oUnk3DC.IsEmpty())
                     pNode = new TUnk7F06FAC0Node();
                 else
@@ -800,6 +799,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
                 pNode->m_iUnk10 = 1;
                 m_oUnk3C4.PushBack(pNode);
             } else {
+                pNode = (TUnk7F06FAC0Node *)pEntity->m_pUnkBCList;
                 pNode->m_iUnk10 = 1;
                 pNode->Remove();
                 m_oUnk3C4.PushBack(pNode);
@@ -809,12 +809,9 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
 
     itNode = m_oUnk3C4.Begin();
     while (itNode != m_oUnk3C4.End()) {
-        pNode = itNode;
+        TUnk7F06FAC0Node *pNode = itNode;
         ++itNode;
-        if (pNode->m_iUnk10 == 0) {
-            pNode->Remove();
-            m_oUnk3D4.PushBack(pNode);
-        } else {
+        if (pNode->m_iUnk10 != 0) {
             pNode->m_fValue = pNode->m_fValue - a_fDeltaTime * 4.0f;
             if (!(pNode->m_fValue > 0.2f)) {
                 pNode->m_fValue = 0.2f;
@@ -822,6 +819,9 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
                 m_oUnk3CC.PushBack(pNode);
             }
             pNode->m_pEntity->Unk7F084620(pNode->m_fValue);
+        } else {
+            pNode->Remove();
+            m_oUnk3D4.PushBack(pNode);
         }
     }
 
