@@ -73,42 +73,14 @@ TUnk7F194918::TUnk7F194918()
 
 TUnk7F194918 &TUnk7F194918::Unk7F194C70(const TUnk7F194918 &a_rOther)
 {
-    TUnk7F1948BC *p = m_aGroup0.GetArray();
-    const TUnk7F1948BC *q = &a_rOther.m_aGroup0[0];
-    for (TUINT i = 0; i < 4; i++) {
-        p[0].m_iUnk0 = q[0].m_iUnk0;
-        p[0].m_oUnk4 = q[0].m_oUnk4;
-        p[0].m_iUnk10 = q[0].m_iUnk10;
-        p[0].m_iUnk14 = q[0].m_iUnk14;
-        p[0].m_iUnk18 = q[0].m_iUnk18;
-        p[0].m_iUnk1C = q[0].m_iUnk1C;
-        p[0].m_iUnk20 = q[0].m_iUnk20;
-        p[1].m_iUnk0 = q[1].m_iUnk0;
-        p[1].m_oUnk4 = q[1].m_oUnk4;
-        p[1].m_iUnk10 = q[1].m_iUnk10;
-        p[1].m_iUnk14 = q[1].m_iUnk14;
-        p[1].m_iUnk18 = q[1].m_iUnk18;
-        p[1].m_iUnk1C = q[1].m_iUnk1C;
-        p[1].m_iUnk20 = q[1].m_iUnk20;
-        p[2].m_iUnk0 = q[2].m_iUnk0;
-        p[2].m_oUnk4 = q[2].m_oUnk4;
-        p[2].m_iUnk10 = q[2].m_iUnk10;
-        p[2].m_iUnk14 = q[2].m_iUnk14;
-        p[2].m_iUnk18 = q[2].m_iUnk18;
-        p[2].m_iUnk1C = q[2].m_iUnk1C;
-        p[2].m_iUnk20 = q[2].m_iUnk20;
-        p[3].m_iUnk0 = q[3].m_iUnk0;
-        p[3].m_oUnk4 = q[3].m_oUnk4;
-        p[3].m_iUnk10 = q[3].m_iUnk10;
-        p[3].m_iUnk14 = q[3].m_iUnk14;
-        p[3].m_iUnk18 = q[3].m_iUnk18;
-        p[3].m_iUnk1C = q[3].m_iUnk1C;
-        p[3].m_iUnk20 = q[3].m_iUnk20;
-        p += 4;
-        q += 4;
+    for (TINT i = 0; i < 4; i++) {
+        m_aGroup0[i] = a_rOther.m_aGroup0[i];
+        m_aGroup1[i] = a_rOther.m_aGroup1[i];
+        m_aGroup2[i] = a_rOther.m_aGroup2[i];
+        m_aGroup3[i] = a_rOther.m_aGroup3[i];
     }
     for (TINT i = 0; i < 4; i++)
-        ((TINT *)m_apUnk240)[i] = ((const TINT *)a_rOther.m_apUnk240)[i];
+        m_aiUnk278[i] = a_rOther.m_aiUnk278[i];
     m_apUnk240[0] = &m_aGroup0[0];
     m_apUnk240[1] = &m_aGroup1[0];
     m_apUnk240[2] = &m_aGroup2[0];
