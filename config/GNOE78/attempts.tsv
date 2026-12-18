@@ -3196,3 +3196,5 @@ Unk7F07BB8C__11ACalamitousP20AAnimationBreakpointPv	game/ACalamitous	7F11561C	cl
 __12TUnk801959B8	game/TUnk801959B8	7F01A1A0	claude	2026-12-18	nochange	permuter 600 s: 370 -> 325, every try 34 differ or worse (current 9)
 fn_7F055CD0	game/TUnk7F055728	7F055CD0	claude	2026-12-18	nochange	permuter 600 s: no try kept (base 120)
 Unk7F0F0EF8__5AVlad	game/AVlad	7F0F0EF8	claude	2026-12-18	nochange	permuter 600 s: no try kept (base 20)
+fn_7F2A247C	toshi/TSkeleton	7F2A247C	claude	2026-12-18	nochange	permuter 460 s: 16 -> 0 only with pTranslation++/-- after the if (hack). Cause: the original sets &oTranslation (r30) inside the key loop; here loop.c hoists it (regno 130, life 25, savings 1, moved). In-if pointer/vector (5 forms) put the address straight into r4 (88 insns); ?: pointer 43; quat pointer 16
+fn_7F072AA4	game/Unk7F06FAC0	7F072AA4	claude	2026-12-18	nochange	permuter 600 s: no try kept (base 60)
