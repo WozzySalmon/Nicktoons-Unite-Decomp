@@ -409,9 +409,12 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
     TriangleUnscaledNormalCounterClockwise(vecNormal, a_ppVertices);
     TBOOL bHit = TFALSE;
 
+    // Every early exit goes to the one return of bHit (a return statement
+    // there would load the constant bHit holds instead).
+
     // Moving away from the triangle.
     if (a_rcDirection.Unk7F299154(vecNormal) >= 0.0f)
-        return bHit;
+        goto done;
 
     {
         // The triangle's box first.
@@ -437,97 +440,101 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
 
         if (!SweptAABBVsAABB(a_rcCenter, a_rcHalfExtents, a_rcDirection, vecCenter, vecHalfExtents, fDistance, 0.0f,
                              TNULL))
-            return bHit;
+            goto done;
     }
 
-    TFLOAT fT;
-    TVector4 vecCorner;
+    // The rest is one block so the gotos above don't jump past the
+    // initialisation of its locals.
+    {
+        TFLOAT fT;
+        TVector4 vecCorner;
 
-    // The box's leading corners against the triangle.
-    for (TINT i = 0; i < 8; i++) {
-        const TVector4 &rcCorner = reinterpret_cast<const TVector4 *>(s_afCornerDims)[i];
+        // The box's leading corners against the triangle.
+        for (TINT i = 0; i < 8; i++) {
+            const TVector4 &rcCorner = reinterpret_cast<const TVector4 *>(s_afCornerDims)[i];
 
-        if (rcCorner.Unk7F299154(a_rcDirection) < 0.0f)
-            continue;
+            if (rcCorner.Unk7F299154(a_rcDirection) < 0.0f)
+                continue;
 
-        vecCorner = rcCorner;
-        vecCorner.Multiply(a_rcHalfExtents);
-        vecCorner.Add(a_rcCenter);
+            vecCorner = rcCorner;
+            vecCorner.Multiply(a_rcHalfExtents);
+            vecCorner.Add(a_rcCenter);
 
-        if (RayVsTriangle(vecCorner, a_rcDirection, a_ppVertices, fT) && !(fT <= -1.1920929e-7f) &&
-            !(fT >= a_rfDistance)) {
-            a_rfDistance = fT;
-            bHit = TTRUE;
+            if (RayVsTriangle(vecCorner, a_rcDirection, a_ppVertices, fT) && !(fT <= -1.1920929e-7f) &&
+                !(fT >= a_rfDistance)) {
+                a_rfDistance = fT;
+                bHit = TTRUE;
 
-            if (fT <= 0.0f)
-                return bHit;
-        }
-    }
-
-    // The triangle's vertices moving the other way against the box.
-    TVector4 vecBackDir = a_rcDirection;
-    vecBackDir.Negate3(vecBackDir);
-    TVector4 vecVertex;
-
-    for (TINT i = 0; i < 3; i++) {
-        vecVertex.Set(*a_ppVertices[i]);
-
-        if (RayVsAABB(vecVertex, vecBackDir, a_rcCenter, a_rcHalfExtents, fT) && !(fT <= -1.1920929e-7f) &&
-            !(fT >= a_rfDistance)) {
-            if (a_pOutNormal)
-                *a_pOutNormal = vecVertex;
-
-            a_rfDistance = fT;
-            bHit = TTRUE;
-
-            if (fT <= 0.0f)
-                return bHit;
-        }
-    }
-
-    // The box's leading edges against the triangle.
-    TVector3 aEdgeDirs[3];
-    GetSweptSegmentTriangleEdgeDirs(a_ppVertices, aEdgeDirs);
-    const TVector3 *apEdgeDirs[3] = {&aEdgeDirs[0], &aEdgeDirs[1], &aEdgeDirs[2]};
-
-    // Never read.
-    static TFLOAT s_fOneOverSqrt8 = 1.0f / fn_7F312088(8.0f);
-
-    TVector4 vecMid;
-    TVector4 vecStart;
-    TVector4 vecEnd;
-    TVector4 vecEdge;
-
-    for (TINT i = 0; i < 12; i++) {
-        const TVector4 &rcEdgeStart = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2];
-        const TVector4 &rcEdgeEnd = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2 + 1];
-
-        vecMid = rcEdgeStart + rcEdgeEnd;
-        if (vecMid.Unk7F299154(a_rcDirection) < 0.0f)
-            continue;
-
-        vecStart = rcEdgeStart * a_rcHalfExtents;
-        vecEnd = rcEdgeEnd * a_rcHalfExtents;
-        vecStart.Add(a_rcCenter);
-        vecEnd.Add(a_rcCenter);
-
-        // The edge's axis.
-        vecEdge = rcEdgeEnd - rcEdgeStart;
-        vecEdge.Abs4();
-        TINT iAxis;
-
-        if (!(vecEdge.x <= vecEdge.y)) {
-            TBOOL bGreater = vecEdge.z > vecEdge.x;
-            iAxis = bGreater * 2;
-        } else {
-            iAxis = !(vecEdge.z <= vecEdge.y) ? 2 : 1;
+                if (fT <= 0.0f)
+                    goto done;
+            }
         }
 
-        if (SweptSegmentVsTriangle(vecStart, vecEnd, (&a_rcHalfExtents.x)[iAxis] * 2.0f, a_rcDirection,
-                                   a_ppVertices, apEdgeDirs, a_rfDistance))
-            bHit = TTRUE;
-    }
+        // The triangle's vertices moving the other way against the box.
+        TVector4 vecBackDir = a_rcDirection;
+        vecBackDir.Negate3(vecBackDir);
+        TVector4 vecVertex;
 
+        for (TINT i = 0; i < 3; i++) {
+            vecVertex.Set(*a_ppVertices[i]);
+
+            if (RayVsAABB(vecVertex, vecBackDir, a_rcCenter, a_rcHalfExtents, fT) && !(fT <= -1.1920929e-7f) &&
+                !(fT >= a_rfDistance)) {
+                if (a_pOutNormal)
+                    *a_pOutNormal = vecVertex;
+
+                a_rfDistance = fT;
+                bHit = TTRUE;
+
+                if (fT <= 0.0f)
+                    goto done;
+            }
+        }
+
+        // The box's leading edges against the triangle.
+        TVector3 aEdgeDirs[3];
+        GetSweptSegmentTriangleEdgeDirs(a_ppVertices, aEdgeDirs);
+        const TVector3 *apEdgeDirs[3] = {&aEdgeDirs[0], &aEdgeDirs[1], &aEdgeDirs[2]};
+
+        // Never read.
+        static TFLOAT s_fOneOverSqrt8 = 1.0f / fn_7F312088(8.0f);
+
+        TVector4 vecMid;
+        TVector4 vecStart;
+        TVector4 vecEnd;
+        TVector4 vecEdge;
+
+        for (TINT i = 0; i < 12; i++) {
+            const TVector4 &rcEdgeStart = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2];
+            const TVector4 &rcEdgeEnd = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2 + 1];
+
+            vecMid = rcEdgeStart + rcEdgeEnd;
+            if (vecMid.Unk7F299154(a_rcDirection) < 0.0f)
+                continue;
+
+            vecStart = rcEdgeStart * a_rcHalfExtents;
+            vecEnd = rcEdgeEnd * a_rcHalfExtents;
+            vecStart.Add(a_rcCenter);
+            vecEnd.Add(a_rcCenter);
+
+            // The edge's axis.
+            vecEdge = rcEdgeEnd - rcEdgeStart;
+            vecEdge.Abs4();
+            TINT iAxis;
+
+            if (!(vecEdge.x <= vecEdge.y)) {
+                TBOOL bGreater = vecEdge.z > vecEdge.x;
+                iAxis = bGreater * 2;
+            } else {
+                iAxis = !(vecEdge.z <= vecEdge.y) ? 2 : 1;
+            }
+
+            if (SweptSegmentVsTriangle(vecStart, vecEnd, (&a_rcHalfExtents.x)[iAxis] * 2.0f, a_rcDirection,
+                                       a_ppVertices, apEdgeDirs, a_rfDistance))
+                bHit = TTRUE;
+        }
+    }
+done:
     return bHit;
 }
 
