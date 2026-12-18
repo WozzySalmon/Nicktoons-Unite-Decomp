@@ -497,6 +497,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `floats_math.md:348` (L2560-L2563) — A float constant one unit off in the last place
 - `floats_math.md:356` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
 - `floats_math.md:368` — guarded static float with run-time int conversion: initialised from a non-const int local
+- `floats_math.md:377` — min/max of three with the third value compared in both arms and a shared tail: `!(a >= b) ? Min(a, c) : Min(b, c)`, not `Min(Min(a, b), c)` or a macro
 
 ### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
 

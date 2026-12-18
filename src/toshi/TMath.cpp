@@ -417,16 +417,18 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
         // The triangle's box first.
         TVector4 vecMin;
         TVector4 vecMax;
-        vecMin.x = Min(Min(a_ppVertices[0]->x, a_ppVertices[1]->x), a_ppVertices[2]->x);
-        vecMin.y = Min(Min(a_ppVertices[0]->y, a_ppVertices[1]->y), a_ppVertices[2]->y);
-        vecMin.z = Min(Min(a_ppVertices[0]->z, a_ppVertices[1]->z), a_ppVertices[2]->z);
-        vecMax.x = Max(Max(a_ppVertices[0]->x, a_ppVertices[1]->x), a_ppVertices[2]->x);
-        vecMax.y = Max(Max(a_ppVertices[0]->y, a_ppVertices[1]->y), a_ppVertices[2]->y);
-        vecMax.z = Max(Max(a_ppVertices[0]->z, a_ppVertices[1]->z), a_ppVertices[2]->z);
+        vecMin.x = Min(a_ppVertices[0]->x, a_ppVertices[1]->x, a_ppVertices[2]->x);
+        vecMin.y = Min(a_ppVertices[0]->y, a_ppVertices[1]->y, a_ppVertices[2]->y);
+        vecMin.z = Min(a_ppVertices[0]->z, a_ppVertices[1]->z, a_ppVertices[2]->z);
+        vecMax.x = Max(a_ppVertices[0]->x, a_ppVertices[1]->x, a_ppVertices[2]->x);
+        vecMax.y = Max(a_ppVertices[0]->y, a_ppVertices[1]->y, a_ppVertices[2]->y);
+        vecMax.z = Max(a_ppVertices[0]->z, a_ppVertices[1]->z, a_ppVertices[2]->z);
 
-        TVector4 vecCenter = vecMax + vecMin;
+        TVector4 vecCenter;
+        vecCenter.Add(vecMax, vecMin);
         vecCenter.Multiply(0.5f);
-        TVector4 vecHalfExtents = vecMax - vecMin;
+        TVector4 vecHalfExtents;
+        vecHalfExtents.Substract(vecMax, vecMin);
         vecHalfExtents.Multiply(0.5f);
         vecHalfExtents.x += 0.01f;
         vecHalfExtents.y += 0.01f;
@@ -439,19 +441,21 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
     }
 
     TFLOAT fT;
+    TVector4 vecCorner;
 
     // The box's leading corners against the triangle.
-    const TVector4 *pCorners = reinterpret_cast<const TVector4 *>(s_afCornerDims);
+    for (TINT i = 0; i < 8; i++) {
+        const TVector4 &rcCorner = reinterpret_cast<const TVector4 *>(s_afCornerDims)[i];
 
-    for (const TVector4 *pCorner = pCorners; pCorner <= &pCorners[7]; pCorner++) {
-        if (!(pCorner->Unk7F299154(a_rcDirection) >= 0.0f))
+        if (rcCorner.Unk7F299154(a_rcDirection) < 0.0f)
             continue;
 
-        TVector4 vecCorner = *pCorner;
+        vecCorner = rcCorner;
         vecCorner.Multiply(a_rcHalfExtents);
         vecCorner.Add(a_rcCenter);
 
-        if (RayVsTriangle(vecCorner, a_rcDirection, a_ppVertices, fT) && fT > -1.1920929e-7f && fT < a_rfDistance) {
+        if (RayVsTriangle(vecCorner, a_rcDirection, a_ppVertices, fT) && !(fT <= -1.1920929e-7f) &&
+            !(fT >= a_rfDistance)) {
             a_rfDistance = fT;
             bHit = TTRUE;
 
@@ -463,13 +467,13 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
     // The triangle's vertices moving the other way against the box.
     TVector4 vecBackDir = a_rcDirection;
     vecBackDir.Negate3(vecBackDir);
+    TVector4 vecVertex;
 
     for (TINT i = 0; i < 3; i++) {
-        TVector4 vecVertex;
         vecVertex.Set(*a_ppVertices[i]);
 
-        if (RayVsAABB(vecVertex, vecBackDir, a_rcCenter, a_rcHalfExtents, fT) && fT > -1.1920929e-7f &&
-            fT < a_rfDistance) {
+        if (RayVsAABB(vecVertex, vecBackDir, a_rcCenter, a_rcHalfExtents, fT) && !(fT <= -1.1920929e-7f) &&
+            !(fT >= a_rfDistance)) {
             if (a_pOutNormal)
                 *a_pOutNormal = vecVertex;
 
@@ -489,21 +493,26 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
     // Never read.
     static TFLOAT s_fOneOverSqrt8 = 1.0f / fn_7F312088(8.0f);
 
+    TVector4 vecMid;
+    TVector4 vecStart;
+    TVector4 vecEnd;
+    TVector4 vecEdge;
+
     for (TINT i = 0; i < 12; i++) {
         const TVector4 &rcEdgeStart = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2];
         const TVector4 &rcEdgeEnd = reinterpret_cast<const TVector4 *>(s_afEdgeDims)[i * 2 + 1];
 
-        TVector4 vecMid = rcEdgeStart + rcEdgeEnd;
-        if (!(vecMid.Unk7F299154(a_rcDirection) >= 0.0f))
+        vecMid = rcEdgeStart + rcEdgeEnd;
+        if (vecMid.Unk7F299154(a_rcDirection) < 0.0f)
             continue;
 
-        TVector4 vecStart = rcEdgeStart * a_rcHalfExtents;
-        TVector4 vecEnd = rcEdgeEnd * a_rcHalfExtents;
+        vecStart = rcEdgeStart * a_rcHalfExtents;
+        vecEnd = rcEdgeEnd * a_rcHalfExtents;
         vecStart.Add(a_rcCenter);
         vecEnd.Add(a_rcCenter);
 
         // The edge's axis.
-        TVector4 vecEdge = rcEdgeEnd - rcEdgeStart;
+        vecEdge = rcEdgeEnd - rcEdgeStart;
         vecEdge.Abs4();
         TINT iAxis;
 

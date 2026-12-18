@@ -35,6 +35,21 @@ inline const T &Max(const T &a, const T &b)
     return a;
 }
 
+// The smallest of three: the smaller of a and b is compared with c in each
+// branch (SweptAABBVsTriangle's triangle box).
+template <class T>
+inline const T &Min(const T &a, const T &b, const T &c)
+{
+    return !(a >= b) ? Min(a, c) : Min(b, c);
+}
+
+// The largest of three, in the same shape.
+template <class T>
+inline const T &Max(const T &a, const T &b, const T &c)
+{
+    return !(a <= b) ? Max(a, c) : Max(b, c);
+}
+
 inline TFLOAT Abs(TFLOAT a_fValue) { return __builtin_fabsf(a_fValue); }
 
 // Casts the ray from a_rcRayOrigin along a_rcRayDir against the sphere

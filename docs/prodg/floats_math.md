@@ -373,3 +373,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `TINT iArc = 30; static TFLOAT cfArc = iArc;`. With a constant
   initialiser the float is static data with no guard (AAISteer
   `AddMoveConstraints`).
+
+## The smallest of three, with the third compared in both arms
+
+- **A min (or max) of three floats where the original compares the third
+  value in each arm of the first test and the arms then share one
+  `cror; bso; mr` tail:** a three-argument helper
+  `return !(a >= b) ? Min(a, c) : Min(b, c);` (TMath's `Min(a, b, c)`).
+  Cross-jumping merges the arms' identical tails, which leaves the first
+  arm ending in `b` to the shared `cror`. `Min(Min(a, b), c)` selects a
+  pointer first and compares once after the join; `TMIN`-style macros
+  re-evaluate the inner test and select by value (`fmr`), with `bge`
+  (TMath `SweptAABBVsTriangle`).
