@@ -71,6 +71,26 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    `--sweep CAND1.cpp CAND2.cpp ...` to test many variants in parallel in
    `/dev/shm`). It checks instructions, call/data targets (`@@`), and `.rodata`
    bytes (`$$`).
+   - **Focused diff views (use these before dumping full listings or RTL):**
+     - `--calls`: diffs the `bl`/`blrl`/`bctrl` call sequence and indirect/loop
+       op counts (`bl`, `blrl`, `bctrl`, `bctr`, `mtctr`, `bdnz`). For a
+       repo-wide scan of non-matching functions with wrong calls or op counts,
+       run `tools/callscan.py [--ops] [--top N]` or `tools/callscan.py UNIT [FUNC]`.
+     - `--seg` / `--seg K..K2`: splits the function at `bl`/`blrl`/`bctrl`
+       calls into a compact per-segment table (showing `ours`, `orig`, and
+       register-blind diff count per segment), or diffs only segment(s) `K..K2`.
+     - `--noreg` / `--shape`: register-blind diff (ignores `r3`–`r31`/`f0`–`f31`
+       cascades while keeping `r0`/`r1`/`r13`, offsets, and callees) or
+       structure-only diff. Both combine with `--seg K..K2` and with
+       `--variants` / `--sweep` (ranking candidates by register-blind diff so
+       structural fixes surface even when a saved register is still shifted).
+   - **Single-shot RTL inspection:** Instead of manual `-da` compiles + `sed`/`grep`
+     slices, use `tools/rtlinspect.py SRC FUNC` (isolated in `/dev/shm`,
+     auto-applies `-ffast-math`/`-fno-repo`, understands `fn_HEX` aliases):
+     `--pass gcse|lreg|greg|... --regs` (allocation/conflict summary),
+     `--slots` (stack-frame offsets & gaps), `--reg N` / `--grep RE -C 2`
+     (flattened 1-line-per-insn filter), `--diff cse gcse` (what one pass
+     changed), or `--compare CAND.cpp --pass lreg` (diff two candidates' RTL).
    - For a function a few instructions off, try rewrites in parallel instead of
      one edit per run: wrap each candidate in `#if VARIANT == N` blocks and run
      `--variants 0..N` (compiles with `-DVARIANT=0` … `N`), or write whole
@@ -127,9 +147,18 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      that is no longer used instead of declaring a new one.
    - For register or order differences that resist that, run decomp-permuter:
      `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
-     `nice 19`; only fncmp's `VERIFIED` on its tries counts). Its matches are
-     often hacks (`do { } while (0)`, dummy temporaries): use them as hints
-     and write the natural C++ that gives the same code.
+     `nice 19` using `permute_fast`'s COW fork-server; handles `new`/`delete`,
+     templates, local references, and constructor decls/temporaries; only
+     fncmp's `VERIFIED` on its tries counts). To sweep multiple Group C
+     near-misses automatically, use
+     `tools/permute_batch.py [--top N] [-s SECONDS] [-j THREADS] [--skip-existing]`.
+     Permuter matches are often hacks (`do { } while (0)`, dummy temporaries):
+     use them as hints and write the natural C++ that gives the same code.
+   - **Know when to park and move on:** If a stubborn function hasn't moved
+     after a few distinct compiler hypotheses and a `permute.py` run (or hits
+     an unresolved `FRAMEGAP`), record the exact mechanism/blocker in
+     `config/GNOE78/attempts.tsv` and move to the next highest-leverage target
+     in `tools/backlog.py` instead of burning dozens of RTL-slicing turns.
    - A `$$` on a vtable load means vtable words differ: run `tools/vtcheck.py UNIT`
      after `ninja` (a slot holding the parent's function usually means an
      override's parameter types differ from the base declaration).

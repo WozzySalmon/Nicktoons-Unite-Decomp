@@ -2,7 +2,8 @@
 """Compile a test file with ProDG and compare function(s) with the original.
 
 Usage:
-  tools/fncmp.py SRC SYMBOL TARGET [-v VERSION|all] [-q] [--pairs] [-- extra ngccc flags]
+  tools/fncmp.py SRC SYMBOL TARGET [-v VERSION|all] [-q] [--pairs]
+                 [--noreg | --shape | --calls | --seg [K|K..K2]] [-- extra ngccc flags]
   tools/fncmp.py SRC SYMBOL TARGET --variants SPEC [-j N] [-v VERSION|all] [-q] [-- extra flags]
   tools/fncmp.py SRC SYMBOL TARGET --sweep FILE1 [FILE2 ...] [-j N] [-v VERSION|all] [-q] [-- extra flags]
   tools/fncmp.py SRC --all [-v VERSION] [-q] [--pairs] [-- extra ngccc flags]
@@ -23,6 +24,13 @@ Usage:
   -q      print only the summary line(s)
   --pairs print each compiled name that was only checked for consistency, with
           the original name it pairs with
+  --noreg print a register-blind diff (ignores r3-r31/f0-f31/cr/branch labels/reloc addrs)
+  --shape print a structure-only diff (also ignores immediates, offsets, and shift aliases)
+  --seg [K|K..K2]
+          split at bl/blrl/bctrl calls; with no range (or 'list') print a per-segment
+          summary table, or with K / K..K2 diff only those segments (combinable with
+          --noreg or --shape)
+  --calls diff the sequence of bl/blrl/bctrl calls and indirect/loop op counts
 
 Exit code: 0 = VERIFIED (code and every target checked), 3 = the code matches
 but some targets could not be checked (UNVERIFIED, see below), 1 = it differs.
@@ -69,9 +77,12 @@ and the include paths. The compile goes through tools/prodg_cc.py like the
 build's, and SYMBOL is always emitted if the file offers it as a template
 instance, so a template function can be compared before it is renamed.
 """
+import collections
+import difflib
 import json
 import os
 import re
+import signal
 import struct
 import subprocess
 import sys
@@ -605,6 +616,279 @@ def compare(elf, ours, theirs, verbose, target=None):
     return (UNVERIFIED if unverified else VERIFIED), diffs, unverified
 
 
+# --- alternative diff views (--noreg, --shape, --seg, --calls) ----------------
+
+_NON_TARGET_BRANCHES = {"blr", "blrl", "bctr", "bctrl"}
+_ROTATE_OPS = {"rlwinm", "rlwinm.", "clrlslwi", "extrwi", "clrlwi", "clrrwi", "slwi", "srwi", "rotlwi", "insrwi", "inslwi"}
+
+
+def _raw_text(item):
+    """Compact raw disassembly line for display."""
+    return item[2] if item else ""
+
+
+def _call_label(item):
+    """Display label if `item` is a call (bl/blrl/bctrl), else None."""
+    txt = item[2].strip()
+    op = txt.split()[0] if txt else ""
+    if op in ("blrl", "bctrl"):
+        return op
+    if op == "bl":
+        if item[3]:
+            return item[3]
+        m = re.search(r"<([^>]+)>", txt)
+        return m.group(1) if m else txt.split()[-1]
+    return None
+
+
+def _norm_insn(item, mode="noreg"):
+    """Normalize one instruction tuple for register-blind ('noreg') or structural ('shape') diff."""
+    _, kind, text, tgt = item[0], item[1], item[2], item[3]
+    s = re.sub(r"\s+<[^>]*>", "", text).strip()
+    s = re.sub(r"\s+", " ", s)
+    s = re.sub(r"\s*,\s*", ",", s)
+    if not s:
+        return ""
+    parts = s.split(" ", 1)
+    op = parts[0]
+    rest = parts[1] if len(parts) > 1 else ""
+
+    # Calls & branches
+    if op == "bl":
+        if tgt:
+            addr = symbol_address(tgt)
+            key = f"@{addr:08x}" if addr is not None else tgt
+            return f"bl {key}" if mode != "shape" else "bl CALL"
+        return "bl CALL"
+    if op.startswith("b") and op not in _NON_TARGET_BRANCHES:
+        # Preserve explicit crN condition if present (e.g., "beq cr1,.L_..." -> "beq cr,L")
+        if kind in ("rel24", "rel14") and tgt and op == "b":
+            addr = symbol_address(tgt)
+            key = f"@{addr:08x}" if addr is not None else tgt
+            return f"b {key}" if mode != "shape" else "b L"
+        m_cr = re.match(r"^(cr[0-7]),", rest)
+        cr_prefix = "CR," if m_cr else ""
+        return f"{op} {cr_prefix}L"
+
+    # Relocated immediates / displacements
+    if kind in ("addr16_ha", "addr16_h", "addr16_l", "sda21"):
+        if kind == "sda21" and op in ("li", "la", "addi"):
+            # objdump prints `li rD,0` for R_PPC_EMB_SDA21 on addi rD,0,0 while dtk prints `addi rD,r0,sym@sda21` / `la`
+            reg_d = rest.split(",", 1)[0]
+            op, rest = "la", f"{reg_d},K(sda)"
+        elif "(" in rest:
+            # e.g. "f0,208(r9)" or "f0,lbl_...@l(r9)" or "r3,lbl_...@sda21(r0)" or "r3,0(0)"
+            if kind == "sda21":
+                rest = re.sub(r",[^,(]+\([^)]+\)$", ",K(sda)", rest)
+            else:
+                rest = re.sub(r",[^,(]+\(([^)]+)\)$", r",K(\1)", rest)
+        else:
+            # e.g. "r9,0" or "r9,lbl_...@ha" or "r3,r9,lbl_...@l"
+            rest = re.sub(r",[^,]+$", ",K", rest)
+
+    # Hex literals -> signed decimal
+    rest = re.sub(r"-?0x[0-9a-fA-F]+", lambda m: str(int(m.group(0), 16)), rest)
+
+    # Mnemonic equivalences between objdump and dtk
+    if op == "subi":
+        m = re.match(r"^([^,]+),([^,]+),(-?\d+)$", rest)
+        if m:
+            op, rest = "addi", f"{m.group(1)},{m.group(2)},{-int(m.group(3))}"
+    elif op == "subic.":
+        m = re.match(r"^([^,]+),([^,]+),(-?\d+)$", rest)
+        if m:
+            op, rest = "addic.", f"{m.group(1)},{m.group(2)},{-int(m.group(3))}"
+    elif op == "subis":
+        m = re.match(r"^([^,]+),([^,]+),(-?\d+)$", rest)
+        if m:
+            op, rest = "addis", f"{m.group(1)},{m.group(2)},{-int(m.group(3))}"
+    elif op in ("extrwi", "extrwi.", "clrlwi", "clrlwi.", "clrrwi", "clrrwi.",
+                "slwi", "slwi.", "srwi", "srwi.", "clrlslwi", "clrlslwi."):
+        dot = "." if op.endswith(".") else ""
+        base = op[:-1] if dot else op
+        toks = rest.split(",")
+        if base == "extrwi" and len(toks) == 4:
+            a, s_, n, b = toks[0], toks[1], int(toks[2]), int(toks[3])
+            op, rest = f"rlwinm{dot}", f"{a},{s_},{(b + n) & 31},{32 - n},31"
+        elif base == "clrlwi" and len(toks) == 3:
+            a, s_, n = toks[0], toks[1], int(toks[2])
+            op, rest = f"rlwinm{dot}", f"{a},{s_},0,{n},31"
+        elif base == "clrrwi" and len(toks) == 3:
+            a, s_, n = toks[0], toks[1], int(toks[2])
+            op, rest = f"rlwinm{dot}", f"{a},{s_},0,0,{31 - n}"
+        elif base == "slwi" and len(toks) == 3:
+            a, s_, n = toks[0], toks[1], int(toks[2])
+            op, rest = f"rlwinm{dot}", f"{a},{s_},{n},0,{31 - n}"
+        elif base == "srwi" and len(toks) == 3:
+            a, s_, n = toks[0], toks[1], int(toks[2])
+            op, rest = f"rlwinm{dot}", f"{a},{s_},{(32 - n) & 31},{n},31"
+        elif base == "clrlslwi" and len(toks) == 4:
+            a, s_, b, n = toks[0], toks[1], int(toks[2]), int(toks[3])
+            op, rest = f"rlwinm{dot}", f"{a},{s_},{n},{b - n},{31 - n}"
+
+    if op == "cror":
+        rest = rest.replace("so", "un")
+    if op in ("cmpwi", "cmplwi", "cmpw", "cmplw", "fcmpu", "fcmpo") and rest.startswith("cr0,"):
+        rest = rest[4:]
+
+    s = f"{op} {rest}" if rest else op
+
+    if mode == "noreg":
+        s = re.sub(r"\br([3-9]|[12]\d|3[01])\b", "R", s)
+        s = re.sub(r"\bf\d+\b", "F", s)
+        s = re.sub(r"\bcr[0-7]\b", "CR", s)
+        return s
+
+    if mode == "shape":
+        s = re.sub(r"\br\d+\b", "R", s)
+        s = re.sub(r"\bf\d+\b", "F", s)
+        s = re.sub(r"\bcr[0-7]\b", "CR", s)
+        s = re.sub(r"\bK\b", "N", s)
+        s = re.sub(r"-?\b\d+\b", "N", s)
+        if op in _ROTATE_OPS:
+            return "rlwinm"
+        if op in ("cror", "crclr", "crset", "crnot", "creqv", "crand", "crandc", "crnor", "crxor"):
+            return op
+        return s
+
+    return s
+
+
+def show_norm_diff(ours, theirs, mode, orig_offset=0, ours_offset=0):
+    """Print difflib hunks for `mode` ('noreg' or 'shape') and return total differing lines."""
+    c_norm = [_norm_insn(x, mode) for x in ours]
+    o_norm = [_norm_insn(x, mode) for x in theirs]
+    sm = difflib.SequenceMatcher(None, o_norm, c_norm, autojunk=False)
+    total = 0
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            continue
+        total += max(i2 - i1, j2 - j1)
+        print(f"--- {tag} orig[{orig_offset + i1}:{orig_offset + i2}] ours[{ours_offset + j1}:{ours_offset + j2}]")
+        for k in range(i1, i2):
+            print(f"  - [{orig_offset + k:4d}] {_raw_text(theirs[k])}")
+        for k in range(j1, j2):
+            print(f"  + [{ours_offset + k:4d}] {_raw_text(ours[k])}")
+    print(f"{mode} diff: {total} ({len(ours)} vs {len(theirs)} insns)")
+    return total
+
+
+def _split_segments(items):
+    """Split instruction list into [(start, end, call_label)] ending at each bl/blrl/bctrl."""
+    segs = []
+    start = 0
+    for i, item in enumerate(items):
+        lbl = _call_label(item)
+        if lbl is not None:
+            segs.append((start, i + 1, lbl))
+            start = i + 1
+    if start < len(items) or not segs:
+        segs.append((start, len(items), "END"))
+    return segs
+
+
+def _parse_seg_range(spec, max_idx):
+    m = re.fullmatch(r"(\d+)(?:(?:\.\.|-|:)(\d+))?", spec.strip())
+    if not m:
+        sys.exit(f"Invalid --seg spec {spec!r} (expected 'list', K, or K..K2)")
+    lo = int(m.group(1))
+    hi = int(m.group(2)) if m.group(2) is not None else lo
+    if lo < 0 or hi < lo or lo >= max_idx:
+        sys.exit(f"--seg range {lo}..{hi} out of bounds (0..{max_idx - 1})")
+    return lo, min(hi, max_idx - 1)
+
+
+def show_segments(ours, theirs, spec=None, view_mode=None):
+    """Show call-segment summary table or diff of segment(s) K..K2."""
+    c_segs = _split_segments(ours)
+    o_segs = _split_segments(theirs)
+    n_segs = max(len(c_segs), len(o_segs))
+    if spec is None or spec == "list":
+        print(f"{'seg':>3} {'ours':>5} {'orig':>5} {'nreg':>5}    {'ours_call':<34} orig_call")
+        for i in range(n_segs):
+            cs = c_segs[i] if i < len(c_segs) else None
+            os_ = o_segs[i] if i < len(o_segs) else None
+            c_sub = ours[cs[0]:cs[1]] if cs else []
+            o_sub = theirs[os_[0]:os_[1]] if os_ else []
+            cn = [_norm_insn(x, "noreg") for x in c_sub]
+            on = [_norm_insn(x, "noreg") for x in o_sub]
+            nd = sum(max(i2 - i1, j2 - j1) for t, i1, i2, j1, j2 in difflib.SequenceMatcher(None, on, cn, autojunk=False).get_opcodes() if t != "equal")
+            c_lbl = cs[2] if cs else ""
+            o_lbl = os_[2] if os_ else ""
+            c_addr = symbol_address(c_lbl) if c_lbl not in ("", "END", "blrl", "bctrl") else None
+            o_addr = symbol_address(o_lbl) if o_lbl not in ("", "END", "blrl", "bctrl") else None
+            same_call = (c_lbl == o_lbl) or (c_addr is not None and c_addr == o_addr)
+            mark = "<<" if (len(c_sub) != len(o_sub) or nd > 0 or not same_call) else "  "
+            print(f"{i:3d} {len(c_sub):5d} {len(o_sub):5d} {nd:5d} {mark} {c_lbl[:34]:<34} {o_lbl}")
+        return
+
+    lo, hi = _parse_seg_range(spec, n_segs)
+    c_start = c_segs[lo][0] if lo < len(c_segs) else len(ours)
+    c_end = c_segs[min(hi, len(c_segs) - 1)][1] if lo < len(c_segs) else len(ours)
+    o_start = o_segs[lo][0] if lo < len(o_segs) else len(theirs)
+    o_end = o_segs[min(hi, len(o_segs) - 1)][1] if lo < len(o_segs) else len(theirs)
+    c_slice = ours[c_start:c_end]
+    o_slice = theirs[o_start:o_end]
+    print(f"=== Segment {lo}..{hi}: ours[{c_start}:{c_end}] ({len(c_slice)}) vs orig[{o_start}:{o_end}] ({len(o_slice)}) ===")
+    if view_mode in ("noreg", "shape"):
+        show_norm_diff(c_slice, o_slice, view_mode, orig_offset=o_start, ours_offset=c_start)
+    else:
+        c_lines = [f"[{c_start + k:4d}] {_raw_text(x)}" for k, x in enumerate(c_slice)]
+        o_lines = [f"[{o_start + k:4d}] {_raw_text(x)}" for k, x in enumerate(o_slice)]
+        for k in range(max(len(c_lines), len(o_lines))):
+            a = c_lines[k] if k < len(c_lines) else ""
+            b = o_lines[k] if k < len(o_lines) else ""
+            an = _norm_insn(c_slice[k], "exact") if k < len(c_slice) else None
+            bn = _norm_insn(o_slice[k], "exact") if k < len(o_slice) else None
+            mark = "  " if an == bn else "!!"
+            print(f"{mark} {a:<58} {b}")
+
+
+def show_calls_diff(ours, theirs):
+    """Print indirect/loop op counts and unified diff of bl/blrl/bctrl call sequence."""
+    def op_counts(items):
+        c = collections.Counter()
+        for item in items:
+            op = item[2].strip().split()[0] if item[2].strip() else ""
+            c[op] += 1
+        return c
+
+    cc, oc = op_counts(ours), op_counts(theirs)
+    keys = ["bl", "blrl", "bctrl", "bctr", "mtctr", "bdnz", "bdz"]
+    parts = [f"{k}:{cc[k]}/{oc[k]}" + ("*" if cc[k] != oc[k] else "") for k in keys if cc[k] or oc[k]]
+    print("Op counts (ours/orig): " + "  ".join(parts))
+
+    def call_seq(items):
+        out = []
+        for i, item in enumerate(items):
+            lbl = _call_label(item)
+            if lbl is not None:
+                addr = symbol_address(lbl) if lbl not in ("blrl", "bctrl") else None
+                out.append(f"{lbl} (@{addr:08x})" if addr is not None else lbl)
+        return out
+
+    a, b = call_seq(ours), call_seq(theirs)
+    diff = list(difflib.unified_diff(b, a, fromfile="orig_calls", tofile="ours_calls", n=2, lineterm=""))
+    if diff:
+        print("\n".join(diff))
+    else:
+        print(f"Call sequence matches ({len(a)} calls).")
+
+
+def render_view(elf, ours, theirs, target, view_mode=None, seg_spec=None, show_calls=False, verbose=True):
+    """Run standard compare() plus any requested alternative view."""
+    use_default_listing = verbose and view_mode is None and seg_spec is None and not show_calls
+    result, diffs, unverified = compare(elf, ours, theirs, verbose=use_default_listing, target=target)
+    if verbose and not use_default_listing:
+        if show_calls:
+            show_calls_diff(ours, theirs)
+        if seg_spec is not None:
+            show_segments(ours, theirs, spec=seg_spec, view_mode=view_mode)
+        elif view_mode in ("noreg", "shape"):
+            show_norm_diff(ours, theirs, view_mode)
+    return result, diffs, unverified
+
+
 def find_unit_asm(src):
     """Locate the build/GNOE78/asm/<unit>.s file for `src`."""
     asm_root = ROOT / "build/GNOE78/asm"
@@ -823,7 +1107,8 @@ def short_error(log):
     return re.sub(r"\S*[/\\]", "", line)
 
 
-def run_parallel_sweep(src, symbol, target, jobs_spec, version, base_flags, quiet, max_workers):
+def run_parallel_sweep(src, symbol, target, jobs_spec, version, base_flags, quiet, max_workers,
+                       view_mode=None, seg_spec=None, show_calls=False):
     """Compile and compare many variants/candidate files in parallel in /dev/shm.
 
     `jobs_spec` is [(label, cand_src, extra_flags)]. With `version` "all",
@@ -844,12 +1129,14 @@ def run_parallel_sweep(src, symbol, target, jobs_spec, version, base_flags, quie
     tgt_short = target.rpartition(":")[2]
     rank_of = {VERIFIED: 2, UNVERIFIED: 1, DIFFERS: 0}
     labels = {VERIFIED: "VERIFIED", UNVERIFIED: "UNVERIFIED", DIFFERS: "differs"}
+    score_norm = view_mode in ("noreg", "shape")
+    theirs_norm = [_norm_insn(x, view_mode) for x in theirs] if score_norm else None
 
     with tempfile.TemporaryDirectory(dir=SHM_DIR) as tmp:
         tmp_path = Path(tmp)
 
         def failed(idx, label, obj, message):
-            return (-1, -10**9, -10**9, idx, label, None, 0, 0, 0, obj, message)
+            return (-1, -10**9, -10**9, -10**9, idx, label, None, 0, 0, 0, None, obj, message)
 
         def worker(idx_item):
             idx, (label, cand_src, extra_flags, cand_version) = idx_item
@@ -868,36 +1155,51 @@ def run_parallel_sweep(src, symbol, target, jobs_spec, version, base_flags, quie
             elf = Elf(obj)
             if elf.function(symbol) is None:
                 return failed(idx, label, obj, f"{symbol} not found in object")
-            ours = object_words(elf, obj, symbol, need_text=False)
+            ours = object_words(elf, obj, symbol, need_text=score_norm)
             res, diffs, unv = compare(elf, ours, theirs, verbose=False, target=tgt_short)
-            return (rank_of[res], -diffs, -abs(len(ours) - len(theirs)), idx, label, res, diffs, unv, len(ours), obj, "")
+            nd = None
+            if score_norm:
+                cn = [_norm_insn(x, view_mode) for x in ours]
+                nd = sum(
+                    max(i2 - i1, j2 - j1)
+                    for t, i1, i2, j1, j2 in difflib.SequenceMatcher(None, theirs_norm, cn, autojunk=False).get_opcodes()
+                    if t != "equal"
+                )
+                primary = -nd
+                secondary = -diffs
+            else:
+                primary = -diffs
+                secondary = -abs(len(ours) - len(theirs))
+            return (rank_of[res], primary, secondary, -abs(len(ours) - len(theirs)), idx, label, res, diffs, unv, len(ours), nd, obj, "")
 
         workers = max(1, min(max_workers or (os.cpu_count() or 16), len(jobs_spec)))
         with ThreadPoolExecutor(max_workers=workers) as ex:
             results = list(ex.map(worker, enumerate(jobs_spec)))
 
-        ranked = sorted(results, key=lambda r: (r[0], r[1], r[2], -r[3]), reverse=True)
-        for rank_val, _, _, idx, label, res, diffs, unv, olen, obj, err in ranked:
+        ranked = sorted(results, key=lambda r: (r[0], r[1], r[2], r[3], -r[4]), reverse=True)
+        for rank_val, _, _, _, idx, label, res, diffs, unv, olen, nd, obj, err in ranked:
             if res is None:
                 print(f"  {label:<28} ERROR      {err[:100]}")
             else:
                 unv_note = f", {unv} unverified" if unv else ""
-                print(f"  {label:<28} {labels[res]:<10} {olen} vs {len(theirs)} insns, {diffs} differ{unv_note}")
+                nd_note = f" ({view_mode} {nd})" if nd is not None else ""
+                print(f"  {label:<28} {labels[res]:<10} {olen} vs {len(theirs)} insns, {diffs} differ{nd_note}{unv_note}")
 
         best = ranked[0] if ranked else None
-        if best is None or best[5] is None:
+        if best is None or best[6] is None:
             sys.exit(DIFFERS)
-        best_res = best[5]
+        best_res = best[6]
         if not quiet and best_res == DIFFERS:
-            _, _, _, _, label, _, _, _, _, obj, _ = best
+            _, _, _, _, _, label, _, _, _, _, _, obj, _ = best
             print(f"\n=== Best variant: {label} ===")
             elf = Elf(obj)
             ours = object_words(elf, obj, symbol, need_text=True)
-            compare(elf, ours, theirs, verbose=True, target=tgt_short)
+            render_view(elf, ours, theirs, tgt_short, view_mode=view_mode, seg_spec=seg_spec, show_calls=show_calls, verbose=True)
         sys.exit(best_res)
 
 
 def main():
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
     args = sys.argv[1:]
     flags = []
     if "--" in args:
@@ -916,25 +1218,45 @@ def main():
     show_pairs = "--pairs" in args
     if show_pairs:
         args.remove("--pairs")
+    view_mode = None
+    if "--noreg" in args:
+        view_mode = "noreg"
+        args.remove("--noreg")
+    if "--shape" in args:
+        view_mode = "shape"
+        args.remove("--shape")
+    show_calls = "--calls" in args
+    if show_calls:
+        args.remove("--calls")
+    seg_spec = None
+    if "--seg" in args:
+        si_seg = args.index("--seg")
+        if si_seg + 1 < len(args) and (args[si_seg + 1] == "list" or re.fullmatch(r"\d+(?:(?:\.\.|-|:)\d+)?", args[si_seg + 1])):
+            seg_spec = args[si_seg + 1]
+            del args[si_seg : si_seg + 2]
+        else:
+            seg_spec = "list"
+            del args[si_seg]
     if "--variants" in args:
         vi = args.index("--variants")
         spec = args[vi + 1]
         del args[vi : vi + 2]
         if len(args) != 3:
-            sys.exit("Usage: tools/fncmp.py SRC SYMBOL TARGET --variants SPEC [-j N] [-v VERSION] [-q] [-- extra flags]")
+            sys.exit("Usage: tools/fncmp.py SRC SYMBOL TARGET --variants SPEC [-j N] [-v VERSION] [-q] [--noreg|--shape] [-- extra flags]")
         src, symbol, target = args
         variants = _parse_variant_spec(spec)
         if not variants:
             sys.exit(f"Empty --variants spec: {spec}")
         jobs_spec = [(lbl, src, vflags) for lbl, vflags in variants]
-        run_parallel_sweep(src, symbol, target, jobs_spec, version, flags, quiet, workers)
+        run_parallel_sweep(src, symbol, target, jobs_spec, version, flags, quiet, workers,
+                           view_mode=view_mode, seg_spec=seg_spec, show_calls=show_calls)
         return
     if "--sweep" in args:
         si = args.index("--sweep")
         cand_files = args[si + 1 :]
         args = args[:si]
         if len(args) != 3 or not cand_files:
-            sys.exit("Usage: tools/fncmp.py SRC SYMBOL TARGET --sweep FILE1 [FILE2 ...] [-j N] [-v VERSION] [-q] [-- extra flags]")
+            sys.exit("Usage: tools/fncmp.py SRC SYMBOL TARGET --sweep FILE1 [FILE2 ...] [-j N] [-v VERSION] [-q] [--noreg|--shape] [-- extra flags]")
         src, symbol, target = args
         # ProDG picks the language from the extension: a candidate not named
         # *.cpp would not compile as C++ (and its object would be missing).
@@ -942,7 +1264,8 @@ def main():
         if bad:
             sys.exit(f"--sweep candidates must end in .cpp: {' '.join(bad)}")
         jobs_spec = [(Path(f).name, f, []) for f in cand_files]
-        run_parallel_sweep(src, symbol, target, jobs_spec, version, flags, quiet, workers)
+        run_parallel_sweep(src, symbol, target, jobs_spec, version, flags, quiet, workers,
+                           view_mode=view_mode, seg_spec=seg_spec, show_calls=show_calls)
         return
     batch_all = "--all" in args
     if batch_all:
@@ -966,7 +1289,10 @@ def main():
             compile_src(src, v, flags, obj, symbol)
             elf = Elf(obj)
             ours = object_words(elf, obj, symbol, need_text=verbose)
-            result, diffs, unverified = compare(elf, ours, theirs, verbose=verbose, target=target)
+            result, diffs, unverified = render_view(
+                elf, ours, theirs, target,
+                view_mode=view_mode, seg_spec=seg_spec, show_calls=show_calls, verbose=verbose,
+            )
             worst = max(worst, result, key=[VERIFIED, UNVERIFIED, DIFFERS].index)
             if show_pairs:
                 for ours_name, theirs_name in sorted(compare.pairing.items()):

@@ -64,6 +64,13 @@ BIN = ROOT / "build/binutils"
 FN = "PERMUTED_FN"
 QUAL = "__nuq__"  # stands for `::` inside an identifier the C parser reads
 DELETE = "__nudelete__"  # `delete X;` reaches the C parser as `__nudelete__(X);`
+REF_PFX = "__nuref__"
+REFPTR_PFX = "__nurefptr__"
+NEW_PFX = "__nunew__"
+NEW0_PFX = "__nunew0__"
+CTOR_PFX = "__nuctor__"
+CTORI = "__nuctori__"
+TPL_PFX = "__nutpl_"
 TOP = 8  # best tries judged
 
 C_KEYWORDS = {
@@ -218,7 +225,22 @@ def c_header(header, qname):
 
 def from_c(text):
     """Undo setup's stand-ins for C++ the C parser can't read."""
-    text = text.replace(QUAL, "::")
+    if CTORI in text:
+        text = re.sub(rf"\s*=\s*{CTORI}\s*\(", "(", text)
+    if CTOR_PFX in text:
+        text = re.sub(rf"\b{CTOR_PFX}(\w+)\s*\(", r"\1(", text)
+    if NEW0_PFX in text:
+        text = re.sub(rf"\b{NEW0_PFX}(\w+)\s*\(\s*\)", r"(new \1)", text)
+    if NEW_PFX in text:
+        text = re.sub(rf"\b{NEW_PFX}(\w+)\s*\(", r"new \1(", text)
+    if REFPTR_PFX in text:
+        text = re.sub(rf"\b{REFPTR_PFX}(\w+)\b", r"\1 *&", text)
+    if REF_PFX in text:
+        text = re.sub(rf"\b{REF_PFX}(\w+)\b", r"\1 &", text)
+    if TPL_PFX in text:
+        text = re.sub(rf"{TPL_PFX}([0-9a-f]+)__", lambda m: bytes.fromhex(m.group(1)).decode(), text)
+    if QUAL in text:
+        text = text.replace(QUAL, "::")
     while (i := text.find(DELETE + "(")) >= 0:
         open_i = i + len(DELETE)
         close_i = matching(text, open_i, "(", ")") - 1
@@ -286,6 +308,183 @@ def c_casts(body):
             cast = f"(({ctype})({inner}))"
         body = body[:m.start()] + cast + body[i:]
 
+
+_PRIM_TYPES = {"void", "char", "short", "int", "long", "float", "double", "bool", "signed", "unsigned", "const"}
+
+
+def _encode_templates(body, type_set, extra_types):
+    """Encode template types/calls (`TArray<T>::Iterator`, `FindComponent<T>()`) as `__nutpl_<hex>__`."""
+    out = []
+    i, n = 0, len(body)
+    while i < n:
+        c = body[i]
+        if c in "\"'":
+            j = skip_string(body, i)
+            out.append(body[i:j])
+            i = j
+            continue
+        if c.isalpha() or c == "_":
+            j = i + 1
+            while j < n and (body[j].isalnum() or body[j] == "_"):
+                j += 1
+            name = body[i:j]
+            if j < n and body[j] == "<" and name not in C_KEYWORDS and not name.endswith("_cast"):
+                # Scan balanced <...>
+                depth, k = 1, j + 1
+                valid = True
+                while k < n and depth > 0:
+                    ch = body[k]
+                    if ch == "<":
+                        depth += 1
+                    elif ch == ">":
+                        depth -= 1
+                    elif ch in ";{}()=!?|+-%\"'\n":
+                        valid = False
+                        break
+                    k += 1
+                if valid and depth == 0:
+                    inner = body[j + 1 : k - 1].strip()
+                    first_tok = re.match(r"^(?:const\s+|struct\s+|class\s+)?(\w+)", inner)
+                    first_name = first_tok.group(1) if first_tok else ""
+                    if inner and "&&" not in inner and "||" not in inner and (
+                        name in type_set or first_name in type_set or first_name in _PRIM_TYPES
+                    ):
+                        # Include trailing ::Nested(::Nested)*
+                        end_k = k
+                        while end_k < n:
+                            m_sub = re.match(r"::(\w+)", body[end_k:])
+                            if not m_sub:
+                                break
+                            end_k += m_sub.end()
+                        raw = body[i:end_k]
+                        tok = f"{TPL_PFX}{raw.encode().hex()}__"
+                        # Check if followed by '(' (template function call) or not (template type)
+                        rest = body[end_k:].lstrip()
+                        if not rest.startswith("("):
+                            extra_types.add(tok)
+                            type_set.add(tok)
+                        out.append(tok)
+                        i = end_k
+                        continue
+            out.append(name)
+            i = j
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def _rewrite_ctor_decls(body, type_set):
+    """Rewrite `TYPE var(args);` declarations into `TYPE var = __nuctori__(args);`."""
+    out = []
+    i, n = 0, len(body)
+    # Track whether we are at a statement boundary
+    at_stmt = True
+    while i < n:
+        c = body[i]
+        if c in "\"'":
+            j = skip_string(body, i)
+            out.append(body[i:j])
+            i = j
+            at_stmt = False
+            continue
+        if c in "{};":
+            out.append(c)
+            i += 1
+            at_stmt = True
+            continue
+        if c.isspace():
+            out.append(c)
+            i += 1
+            continue
+        if at_stmt:
+            m = re.match(r"((?:(?:const|static|register)\s+)*)(\w+)\s+(\w+)\s*\(", body[i:])
+            if m and m.group(2) in type_set and m.group(3) not in C_KEYWORDS:
+                paren_open = i + m.end() - 1
+                paren_after = matching(body, paren_open, "(", ")")
+                inner = body[paren_open + 1 : paren_after - 1].strip()
+                after = body[paren_after:].lstrip()
+                if inner and after.startswith(";"):
+                    out.append(f"{m.group(1)}{m.group(2)} {m.group(3)} = {CTORI}({body[paren_open + 1 : paren_after - 1]})")
+                    i = paren_after
+                    at_stmt = False
+                    continue
+        out.append(c)
+        i += 1
+        at_stmt = False
+    return "".join(out)
+
+
+def _rewrite_ctor_temps(body, type_set):
+    """Rewrite `TYPE(args)` expression temporaries into `__nuctor__TYPE(args)`."""
+    out = []
+    i, n = 0, len(body)
+    while i < n:
+        c = body[i]
+        if c in "\"'":
+            j = skip_string(body, i)
+            out.append(body[i:j])
+            i = j
+            continue
+        if c.isalpha() or c == "_":
+            j = i + 1
+            while j < n and (body[j].isalnum() or body[j] == "_"):
+                j += 1
+            name = body[i:j]
+            if name in type_set and j < n and body[j] == "(":
+                prev = "".join(out).rstrip()
+                if not prev.endswith((".", "->", "~", ":")):
+                    out.append(f"{CTOR_PFX}{name}")
+                    i = j
+                    continue
+            out.append(name)
+            i = j
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def cxx_to_c(body, all_types):
+    """Rewrite common C++ body constructs into reversible C stand-ins for pycparser."""
+    type_set = set(all_types)
+    extra_types = set()
+
+    # 1. C++ casts -> C casts (already handled first)
+    body = c_casts(body)
+    # 2. Templates (`TArray<T>::Iterator`, `FindComponent<T>()`) -> `__nutpl_<hex>__`
+    body = _encode_templates(body, type_set, extra_types)
+    # 3. Qualified names (`A::B` -> `A__nuq__B`) and `delete X;`
+    body = re.sub(r"\b(\w+)::(?=\w)", rf"\1{QUAL}", body)
+    body = re.sub(r"\bdelete\s+([^;]+);", rf"{DELETE}(\1);", body)
+    # Qualified nested types in declarations (e.g. `TMemory__nuq__MemNode *p`)
+    for m in re.finditer(rf"(?:^|[;{{}}\n]\s*)(?:(?:const|static|register)\s+)*(\w+{QUAL}\w+)\s+(?:[*&]+\s*)?\w+\s*[=;(]", body):
+        extra_types.add(m.group(1))
+        type_set.add(m.group(1))
+    # 4. `new Type(args)` and bare `new Type` (not array `new Type[n]`)
+    body = re.sub(r"\bnew\s+(\w+)\s*\(", rf"{NEW_PFX}\1(", body)
+    body = re.sub(r"\bnew\s+(\w+)\b(?!\s*[\(\[])", rf"{NEW0_PFX}\1()", body)
+    # 5. Local references: `TYPE &var = ...` / `TYPE *&var = ...`
+    def _ref_sub(m):
+        prefix, tname, ptr, vname = m.group(1), m.group(2), m.group(3), m.group(4)
+        if tname not in type_set:
+            return m.group(0)
+        tok = (REFPTR_PFX if ptr else REF_PFX) + tname
+        extra_types.add(tok)
+        type_set.add(tok)
+        return f"{prefix}{tok} {vname} ="
+
+    body = re.sub(
+        r"((?:^|[;{}\n]\s*)(?:(?:const|static|register)\s+)*)(\w+)\s*(\*)?\s*&\s*(\w+)\s*=",
+        _ref_sub,
+        body,
+    )
+    # 6. Constructor-style local declarations (`TVector4 oVec(x);`) and expression temps (`TString8("x")`)
+    body = _rewrite_ctor_decls(body, type_set)
+    body = _rewrite_ctor_temps(body, type_set)
+    return body, sorted(set(all_types) | extra_types)
+
+
 def setup(src, symbol, target):
     """build/permuter/TARGET/ for the permuter; exits with the reason if the function can't be used."""
     import fncmp
@@ -309,16 +508,13 @@ def setup(src, symbol, target):
         sys.exit(f"permute.py: {found}")
     start, brace, end = found
     header, body = text[start:brace], text[brace:end]
-    if QUAL in text or DELETE in text:
-        sys.exit(f"permute.py: {src} already holds the text {QUAL} or {DELETE}")
-    body = re.sub(r"\b(\w+)::(?=\w)", rf"\1{QUAL}", body)
-    body = re.sub(r"\bdelete\s+([^;]+);", rf"{DELETE}(\1);", body)
-    # static_cast<T>(x) and a C cast give the same code; a match is rewritten by hand anyway.
-    body = c_casts(body)
-    if re.search(r"\bnew\b|\bdelete\b|::|<\w|\bstatic_cast\b|\breinterpret_cast\b", body):
-        sys.exit(f"permute.py: {qname}'s body is C++ the C parser can't read (new/delete, ::, templates, casts)")
-    (d / "header.txt").write_text(header.rstrip() + "\n")
+    if QUAL in text or DELETE in text or TPL_PFX in text:
+        sys.exit(f"permute.py: {src} already holds permute placeholder tokens")
     all_types = type_names(text[:start])
+    body, all_types = cxx_to_c(body, all_types)
+    if re.search(r"\bnew\b|\bdelete\b|::|\bstatic_cast\b|\breinterpret_cast\b|\bconst_cast\b", body):
+        sys.exit(f"permute.py: {qname}'s body is C++ the C parser can't read (new/delete, ::, casts)")
+    (d / "header.txt").write_text(header.rstrip() + "\n")
     c_hdr = c_header(header, qname)
     base = (
         f"PERM_IGNORE({balance_comment_free(text[:start])})\n"

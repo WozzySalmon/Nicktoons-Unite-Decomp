@@ -51,6 +51,13 @@ BIN = ROOT / "build/binutils"
 FN = "PERMUTED_FN"
 QUAL = "__nuq__"
 DELETE = "__nudelete__"
+REF_PFX = "__nuref__"
+REFPTR_PFX = "__nurefptr__"
+NEW_PFX = "__nunew__"
+NEW0_PFX = "__nunew0__"
+CTOR_PFX = "__nuctor__"
+CTORI = "__nuctori__"
+TPL_PFX = "__nutpl_"
 PENALTY_INF = 10**9
 MAX_BATCH_K = 64
 CACHE_SLOTS = 1 << 20  # 1,048,576 slots (16 MB shared memory)
@@ -2061,9 +2068,32 @@ def _install_ast_optimizations(has_rand_pragmas: bool = False):
     _PATCHED = True
 
 
+_CTORI_RE = re.compile(rf"\s*=\s*{CTORI}\s*\(")
+_CTOR_RE = re.compile(rf"\b{CTOR_PFX}(\w+)\s*\(")
+_NEW0_RE = re.compile(rf"\b{NEW0_PFX}(\w+)\s*\(\s*\)")
+_NEW_RE = re.compile(rf"\b{NEW_PFX}(\w+)\s*\(")
+_REFPTR_RE = re.compile(rf"\b{REFPTR_PFX}(\w+)\b")
+_REF_RE = re.compile(rf"\b{REF_PFX}(\w+)\b")
+_TPL_RE = re.compile(rf"{TPL_PFX}([0-9a-f]+)__")
+
+
 def _extract_body_from_c_fn(fn_c: str) -> str:
     brace = fn_c.index("{")
     body = fn_c[brace:]
+    if CTORI in body:
+        body = _CTORI_RE.sub("(", body)
+    if CTOR_PFX in body:
+        body = _CTOR_RE.sub(r"\1(", body)
+    if NEW0_PFX in body:
+        body = _NEW0_RE.sub(r"(new \1)", body)
+    if NEW_PFX in body:
+        body = _NEW_RE.sub(r"new \1(", body)
+    if REFPTR_PFX in body:
+        body = _REFPTR_RE.sub(r"\1 *&", body)
+    if REF_PFX in body:
+        body = _REF_RE.sub(r"\1 &", body)
+    if TPL_PFX in body:
+        body = _TPL_RE.sub(lambda m: bytes.fromhex(m.group(1)).decode(), body)
     if QUAL in body:
         body = body.replace(QUAL, "::")
     while (i := body.find(DELETE + "(")) >= 0:
