@@ -1189,3 +1189,15 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   (diagnostic only) reproduces the original's block exactly, a pointer set
   once from `&m_oUnkD0` does not. Pointers loaded from members
   (`m_pText->m_iUnk2C = ...`) behave like the original by themselves.
+
+## A field store with its own loop pointer: `(a + i)->field`
+
+- **A loop that stores to a field of `a[i]` through a pointer register of
+  its own (`addi r28,r1,0x3c` before the loop, `stfs f30,0(r28)`,
+  `addi r28,r28,0x10`) next to the `&a[i]` it passes to a call: the store
+  was written `(a + i)->w = x`.** `a[i].w = x` shares `i*16` with `&a[i]`
+  and gives `stfsx f30,rCount,rBase` with a counter from 0 and one more
+  saved register; a reference (`TVector4 &r = a[i]; r.w = x;`) folds the
+  store into `12(rPoint)`. Only the pointer-arithmetic form gives the
+  original's separate pointer that starts at the field's address
+  (AZombieBase::Unk7F1A5BB0).

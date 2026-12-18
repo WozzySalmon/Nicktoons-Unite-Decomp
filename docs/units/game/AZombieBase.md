@@ -34,8 +34,6 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   - fn_7F1A4FF8 (slot 33): before `Unk7F0D8158(this)` the original sets r4
     before r3 (2 instructions swapped).
   - fn_7F1A5914: float scheduling of the two spawn positions.
-  - fn_7F1A5BB0: the loop over the two points; the original walks a pointer
-    (r28) to the `.w` fields with no counter.
 
 <!-- archive: L13539-L13544 -->
 - Shared header changes: ANTWorldEntity got `ClearUnkB8Bit6()` and
@@ -82,12 +80,3 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `li r0,0`; ours reuses the saved zero of the unused `TPString8` (`r29`).
   Moving the declaration (before the string, outside the block) doesn't
   change it.
-
-<!-- archive: L19337-L19343 -->
-- fn_7F1A5BB0 (the two side probes): with `TVector4 &rPoint = avPoints[i]`
-  the code is the original's apart from one thing: the original keeps
-  `&avPoints[i].w` in its own pointer register (`addi r28,r1,0x3C`, stepped
-  by 0x10 after the call), where ours folds it into `12(r30)` (with
-  `avPoints[i].w` directly we get an indexed `stfsx`). 2 instructions and
-  one saved register short.
-

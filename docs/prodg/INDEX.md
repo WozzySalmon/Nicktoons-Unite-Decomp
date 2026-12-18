@@ -437,6 +437,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1132` — a store with extra dependents wins a scheduling tie: the pending-list flush after 33 memory accesses (anti deps on every later access)
 - `loops_branches_sched.md:1147` — `r3`/`r4` argument setup swapped before a call: a callee declared non-`void` (should be `void`) moves an output dependence and flips the scheduling tie; a constructor counts as non-`void`, a struct returned through the hidden `r3` pointer does not
 - `loops_branches_sched.md:1176` — stores through a pointer before loads of a local: the pointer had no alias base in sched1 (set twice, loaded, or a call result); `this`-based pointers let the stack loads go first
+- `loops_branches_sched.md:1195` — A loop field store with its own pointer register (`addi r28,r1,0x3c`, `stfs f,0(r28)`) next to the `&a[i]` argument: written `(a + i)->w = x` (`a[i].w` gives `stfsx` with a counter, a reference folds it into `12(rP)`)
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 
@@ -640,6 +641,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1045` — A parameter stored at entry (`stw r4,slot`) with an `mr r9,r4` copy and reloads after calls: the parameter itself is passed by reference (`PushBack(a_pEntity)`), not a local copy
 - `inlines_calls_args.md:1054` — `addi r9,this,off`, one use, then `mr rSaved,r9`: an inline member through the base conversion (`GetAnimatable()`), not a cast or base-pointer local; a global address kept whole (`addi r27,r9,lo`, then `mr`) went through an inline reference parameter (`DotProduct3`)
 - `inlines_calls_args.md:1067` — an argument register left unset (or used as scratch) before a call: the callee has fewer parameters than declared; an uninitialised local passed instead keeps the register busy
+- `inlines_calls_args.md:1101` — `mr r4,rTemp` after a call where rTemp is the address passed in r3 (not `mr r4,r3`): the callee returns the class by value (static `TVector4 F(const TVector4 &)`), not `*this` by reference
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

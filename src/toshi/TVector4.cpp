@@ -288,16 +288,15 @@ void TVector4::ProjectNormalToPlane(const TVector4 &a_rcVec, const TVector4 &a_r
     Normalise();
 }
 
-TVector4 &TVector4::Unk7F2995A8(const TVector4 &a_rcVec)
+TVector4 TVector4::Unk7F2995A8(const TVector4 &a_rcVec)
 {
     if (!(__builtin_fabsf(a_rcVec.x) <= __builtin_fabsf(a_rcVec.y))) {
         TFLOAT fMag = fn_7F312088(a_rcVec.x * a_rcVec.x + a_rcVec.z * a_rcVec.z);
-        Set(a_rcVec.z / fMag, 0.0f, -a_rcVec.x / fMag, 1.0f);
+        return TVector4(a_rcVec.z / fMag, 0.0f, -a_rcVec.x / fMag, 1.0f);
     } else {
         TFLOAT fMag = fn_7F312088(a_rcVec.y * a_rcVec.y + a_rcVec.z * a_rcVec.z);
-        Set(0.0f, a_rcVec.z / fMag, -a_rcVec.y / fMag, 1.0f);
+        return TVector4(0.0f, a_rcVec.z / fMag, -a_rcVec.y / fMag, 1.0f);
     }
-    return *this;
 }
 
 TVector4 TVector4::Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle)

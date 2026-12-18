@@ -1095,3 +1095,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (early, then reused by the next local). A by-reference key comparator
   (`Compare(const Doodad &, const Doodad &)`) is simplified away and keeps
   the key in a register.
+
+## A call result passed on from the caller's own temporary: the callee returns by value
+
+- **`mr r4,rTemp` after a call, where `rTemp` is the address the caller
+  passed in r3 (not `mr r4,r3`): the callee returns the class by value.**
+  With `TVector4 &F(const TVector4 &)` returning `*this`,
+  `TVector4().F(v) * 0.5f` hands the returned r3 to the next call
+  (`mr r4,r3`). With `static TVector4 F(const TVector4 &)` the result sits
+  in the caller's own temporary (passed as the hidden return pointer), and
+  the caller passes that address on (`mr r4,r26`). The callee compiles the
+  same either way (r3 in, stores through it, `mr r3,r30` at the end; build
+  the result with `return TVector4(x, y, z, w);`), and GCC 2.95 mangles a
+  static member like a non-const member, so the name gives nothing away.
+  Callers written `v.F(x);` become `TVector4 v = TVector4::F(x);` with the
+  same code (TVector4::Unk7F2995A8, AZombieBase::Unk7F1A5BB0).

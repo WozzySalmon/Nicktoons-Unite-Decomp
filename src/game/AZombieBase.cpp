@@ -345,8 +345,7 @@ void AZombieBase::Unk7F1A5914()
     vForward.y = 0.0f;
     TQuaternion qRotation;
     qRotation.Unk7F293890(Unk7F083F24());
-    TVector4 vSide;
-    vSide.Unk7F2995A8(vForward);
+    TVector4 vSide = TVector4::Unk7F2995A8(vForward);
     vSide.Multiply(0.5f);
 
     AGhost *pGhost = (AGhost *)TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
@@ -371,13 +370,14 @@ TBOOL AZombieBase::Unk7F1A5BB0()
     vForward.NormaliseXZ();
     TVector4 vHit;
     TVector4 avPoints[2];
-    avPoints[0] = Unk7F0847A8() + vForward + TVector4().Unk7F2995A8(vForward) * 0.5f;
-    avPoints[1] = Unk7F0847A8() + vForward - TVector4().Unk7F2995A8(vForward) * 0.5f;
+    avPoints[0] = Unk7F0847A8() + vForward + TVector4::Unk7F2995A8(vForward) * 0.5f;
+    avPoints[1] = Unk7F0847A8() + vForward - TVector4::Unk7F2995A8(vForward) * 0.5f;
     for (TINT i = 0; i < 2; i++) {
-        TVector4 &rPoint = avPoints[i];
-        rPoint.w = 0.5f;
+        // The store through avPoints + i and the call's &avPoints[i] are
+        // two loop pointers in the original (`stfs f30,0(r28)`).
+        (avPoints + i)->w = 0.5f;
         TFLOAT fValue;
-        if (TUnk801958E8::ms_pSingleton->Unk7F064424(&rPoint, &fValue, &vHit, m_pUnk20, TNULL, 0, -0xB1, 0x27))
+        if (TUnk801958E8::ms_pSingleton->Unk7F064424(&avPoints[i], &fValue, &vHit, m_pUnk20, TNULL, 0, -0xB1, 0x27))
             return TFALSE;
     }
     return TTRUE;

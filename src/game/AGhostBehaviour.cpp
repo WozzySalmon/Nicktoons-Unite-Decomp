@@ -305,8 +305,7 @@ TVector4 AGhostBehaviour::Unk7F0DA3AC()
     vFacing.NormaliseXZ();
     TVector4 vHit;
     TVector4 vDirection;
-    TVector4 vStep;
-    vStep.Unk7F2995A8(vFacing);
+    TVector4 vStep = TVector4::Unk7F2995A8(vFacing);
     TFLOAT fDistance = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk10;
     vDirection = vStep;
     TINT iOut;
