@@ -60,3 +60,17 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   trailing -1.0f stand-in. `Unk7F17ECD4` declares `const TFLOAT fRadius =
   0.2f` first so 0.2f is pooled before 0.5f (same code).
 
+
+## `Unk03`, the last differing function
+
+- The particle trail sets each position with the by-value
+  `AParticle::SetPosition` (458 to 312, same size). With
+  `TINT i = iCount; while (i--)` the `SinCos` output addresses stay in the
+  loop as in the original (207). In the `for (i = iCount; i != 0; i--)` and
+  `do {} while (--i)` forms, which give the original's count shape (no entry
+  test, `subic.`; `bne` at the bottom), GCSE's PRE inserts `&fSin`/`&fCos`
+  in the preheader and they take two saved registers (r19/r20), shifting
+  every register. The original also copies the translation pointer for the
+  loop (`mr r28,r29`; the count in r29). With the `while` form, passing the
+  sum straight to `SetPosition` gives the loop body exactly but 626
+  instructions (the count's code differs).

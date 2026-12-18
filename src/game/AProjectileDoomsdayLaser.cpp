@@ -174,8 +174,13 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
             TFLOAT fDistStep = (TVector4::Distance(m_mUnk60.GetTranslation(), m_vUnk10) - m_fUnkA0) / (TFLOAT)iCount;
             if (iCount > 0) {
                 TFLOAT fScale = 0.25f;
-                TINT i;
-                for (i = iCount; i != 0; i--) {
+                // NONMATCHING: the original steps the count at the bottom
+                // (subic. ; bne) with the sine/cosine addresses computed in
+                // the loop. Written as a for loop with that shape, GCSE
+                // hoists both addresses into saved registers; this form
+                // keeps them in the loop but tests the count at the top.
+                TINT i = iCount;
+                while (i--) {
                     AParticle *pParticle = (AParticle *)m_pUnk4C->Unk7F233D80();
                     TFLOAT fSin;
                     TFLOAT fCos;
@@ -185,7 +190,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
                                         m_mUnk60.AsBasisVector4(BASISVECTOR_RIGHT) * (fSin * fScale) +
                                         m_mUnk60.AsBasisVector4(BASISVECTOR_UP) * (fCos * fScale) +
                                         m_mUnk60.AsBasisVector4(BASISVECTOR_FORWARD) * m_fUnkA0;
-                        pParticle->m_vUnk10 = vPos;
+                        pParticle->SetPosition(vPos);
                     }
                     m_fUnkA0 += fDistStep;
                     m_fUnk50 += fStep;
