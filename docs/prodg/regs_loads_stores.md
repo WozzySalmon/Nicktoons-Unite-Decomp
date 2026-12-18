@@ -1097,3 +1097,11 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   in registers for a following `a + v` and the stores back to `v` are
   scheduled last; the second interleaves loads and stores. The vertex hit
   of TMath::SweptSphereVsTriangle matched only with `Negate3(v)`.
+- **A copy into a local vector whose address is already in a saved
+  register (a call took `&v` earlier in the loop):** `v = m.AsBasisVector4(i);`
+  stores words 1 to 3 through a copy of that register (`mr r26, r30`, one
+  more saved register per local); the original's all-`r1` stores
+  (`stw r8, 0x40(r1)` ... `stw r11, 0x4c(r1)`) and no copies came from the
+  getter `m.GetBasisVector4(i, v)` (`a_rOut = AsBasisVector4(i)`), and the
+  writes back from `SetBasisVector4` (AParticleEmitter Unk7F233FCC, 139 to
+  40 differing instructions, the rest frame offsets).

@@ -802,6 +802,10 @@ void AParticleEmitter::Unk7F233FCC()
         if (pMatrix == TNULL)
             continue;
 
+        // FRAMEGAP: the original has 16 bytes at 0x20, after vDown and before
+        // vDirection, that no instruction touches (so vDirection is at 0x30,
+        // vToCamera at 0x40 and the temporaries at 0x50 and 0x60, 16 bytes
+        // above ours).
         TVector4 vDirection;
         vDirection = it->m_vUnk20;
         vDirection.Normalise();
@@ -811,18 +815,19 @@ void AParticleEmitter::Unk7F233FCC()
 
         if (!(TMath::Abs(vDirection.Unk7F299154(vToCamera)) <= 0.99f)) {
             TVector4 vRight;
-            vRight = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_RIGHT);
+            TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetBasisVector4(BASISVECTOR_RIGHT, vRight);
             vRight.w = 1.0f;
             pMatrix->Unk7F2933F8(vToCamera, vRight);
         } else {
             pMatrix->Unk7F2933F8(vDirection, vToCamera);
         }
 
-        // Swaps the up and forward rows.
-        vToCamera = pMatrix->AsBasisVector4(BASISVECTOR_UP);
-        vDirection = pMatrix->AsBasisVector4(BASISVECTOR_FORWARD);
-        pMatrix->AsBasisVector4(BASISVECTOR_UP) = vDirection;
-        pMatrix->AsBasisVector4(BASISVECTOR_FORWARD) = vToCamera;
+        // Swaps the up and forward rows (through the getter and setter: the
+        // copies into the locals are all r1-based).
+        pMatrix->GetBasisVector4(BASISVECTOR_UP, vToCamera);
+        pMatrix->GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
+        pMatrix->SetBasisVector4(BASISVECTOR_UP, vDirection);
+        pMatrix->SetBasisVector4(BASISVECTOR_FORWARD, vToCamera);
     }
 }
 
