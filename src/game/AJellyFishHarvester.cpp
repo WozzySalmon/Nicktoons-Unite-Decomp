@@ -322,7 +322,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vSearch = GetTranslation() + Unk7F084050() * 2.0f;
         TUINT32 uiCount;
         AEntityHashResult *pResults =
-            AEntityHash::ms_pSingleton->Unk7F075B94(&vSearch, &uiCount, TNULL, 0, 0x1F4, 0, 1.3f);
+            AEntityHash::ms_pSingleton->Unk7F075B94(&vSearch, &uiCount, 1.3f, TNULL, 0, 0x1F4, 0);
         for (TUINT32 j = 0; j < uiCount; j++) {
             if (pResults[j].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pResults[j].m_pEntity);

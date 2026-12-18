@@ -2249,15 +2249,15 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
     AEntityHashResult *pFound = TNULL;
     if (a_iKind == 0) {
         TUnk7F0A77A4 oCallback(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, fRadius, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 6) {
         TUnk7F0A7864 oCallback(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, fRadius, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 3) {
         TUnk7F0A7938 oCallback(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, fRadius, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 5) {
         TVector4 *pPosition = &m_vTranslation;
@@ -2267,7 +2267,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
         m_oComponents.m_pBehaviour->Unk7F1B7F64(&fUnused, &fReach);
         fRadius = fReach;
         TUnk7F0A7A64 oFirst(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oFirst, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, fRadius, &oFirst, 0, 0x1F4, 0);
         if (uiCount != 0) {
             TUnk7F09D4ECQuery oQuery;
             memset(&oQuery, 0, 0x10);
@@ -2285,7 +2285,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
             fRadius = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk0C;
         }
         TUnk7F0A7B3C oSecond(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(pPosition, puiCount, &oSecond, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(pPosition, puiCount, fRadius, &oSecond, 0, 0x1F4, 0);
     }
     if (a_iKind == 10) {
         TUINT32 *puiCount = &uiCount;
@@ -2294,7 +2294,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
         m_oComponents.m_pBehaviour->Unk7F1B7F64(&fUnused, &fReach);
         fRadius = fReach;
         TUnk7F0A7B3C oFirst(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oFirst, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, fRadius, &oFirst, 0, 0x1F4, 0);
         if (uiCount != 0) {
             TUnk7F09D4ECQuery oQuery;
             memset(&oQuery, 0, 0x10);
@@ -2309,7 +2309,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
             }
         }
         TUnk7F0A7A64 oSecond(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, puiCount, &oSecond, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, puiCount, fRadius, &oSecond, 0, 0x1F4, 0);
     }
     if (a_iKind == 1) {
         TUnk7F0A7BC0 oCallback(this);
@@ -2317,23 +2317,23 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
         TFLOAT fReach = 0.0f;
         m_oComponents.m_pBehaviour->Unk7F1B7F64(&fUnused, &fReach);
         fRadius = fReach;
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, fRadius, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 7) {
         TUnk7F0A7CCC oCallback(this);
         TUnk8019599CEntry *pTuning = TUnk8019599C::ms_pSingleton->m_pUnk08;
         iFlag = 1;
         fRadius = pTuning->m_fUnk98 + pTuning->m_fUnk9C;
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, fRadius, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 8) {
         TUnk7F0A78AC oCallback(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, fRadius, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 9) {
         TUnk7F0A7C68 oCallback(this);
         fRadius = 20.0f;
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, fRadius, &oCallback, 0, 0x1F4, 0);
     }
     if (uiCount == 0) {
         return TNULL;

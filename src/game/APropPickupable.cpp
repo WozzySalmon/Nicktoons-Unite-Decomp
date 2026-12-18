@@ -450,8 +450,8 @@ void APropPickupable::Unk7F169F20(TObject &a_rObject)
 void APropPickupable::Unk7F169F7C()
 {
     TUINT32 uiCount = 0;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vTranslation, &uiCount, TNULL, 0, 0x1F4, 0, 1.0f);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, 1.0f,
+                                                                          TNULL, 0, 0x1F4, 0);
     // The original tests the first result on every pass (a game bug).
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (pResults->m_pEntity != this)

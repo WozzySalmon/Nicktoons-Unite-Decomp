@@ -94,7 +94,8 @@ void TUnk7F08861C::Unk7F0887D8()
 
     TINT iFound = 0;
     TUINT32 uiCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vPosition, &uiCount, TNULL, 0, 500, 0, Unk9());
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vPosition, &uiCount, Unk9(),
+                                                                          TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ANTWorldEntity *pEntity = aResults[i].m_pEntity;
         if (!pEntity->Unk7F084614())

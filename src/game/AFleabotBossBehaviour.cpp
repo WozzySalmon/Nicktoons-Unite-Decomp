@@ -98,7 +98,7 @@ TINT AFleabotBossBehaviour::Unk67()
     AEntityHash *pHash = AEntityHash::ms_pSingleton;
     const TVector4 *pPos = &pEntity->m_vTranslation;
     TFLOAT fRange = Unk7F1B9C14();
-    AEntityHashResult *apFound = pHash->Unk7F075B94(pPos, &uiCount, &oCallback, 0, 0x1F4, 0, fRange);
+    AEntityHashResult *apFound = pHash->Unk7F075B94(pPos, &uiCount, fRange, &oCallback, 0, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->GetClass()->IsA(&AMiniFleabot::ms_oClass))
             iCount++;

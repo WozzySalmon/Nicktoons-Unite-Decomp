@@ -245,7 +245,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   a pointer's, declare the floats first: TUnk7F1E8F14::Unk7F1E8F20 as
   `(range, spin, const TVector4 &colour)` matched AWeaponAirBlaster's
   constructor and Unk7F1F8870's `fn_7F1F9978` (2 differing each) and kept
-  its five other callers matching.
+  its five other callers matching. The unnamed function's own prologue
+  pins the position: it copies the incoming argument registers into
+  pseudos in parameter order, so `mr r24,r4; fmr f28,f1; mr r26,r6` puts
+  the float between the second and third pointer. AEntityHash's
+  `Unk7F075B94(key, count, radius, callback, int, int, int)` (the radius
+  had been declared last) matched fn_7F1E03A8 and fixed AEnemy's call
+  setup, with all 40 other calling units unchanged.
 - **Strength reduction is a size test too (`-dL` shows it).** `loop.c`
   turns an index product (a "giv" such as `i * 8 + 8`) into its own
   register, increased each pass, only if `lifetime * threshold * (benefit

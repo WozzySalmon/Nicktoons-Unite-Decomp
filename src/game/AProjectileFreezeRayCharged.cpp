@@ -188,8 +188,8 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
             if (!(TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) < 0.5f)) {
                 TUnk8008BBF0 oCallback;
                 TUINT32 uiCount = 0;
-                AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-                    &vHit, &uiCount, &oCallback, 0, 0x1F4, 0, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC0);
+                AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vHit, &uiCount,
+                        TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC0, &oCallback, 0, 0x1F4, 0);
                 for (TUINT32 i = 0; i < uiCount; ++i) {
                     ANTWorldEntity *pEntity = aResults[i].m_pEntity;
                     if (pEntity->Unk7F08470C())

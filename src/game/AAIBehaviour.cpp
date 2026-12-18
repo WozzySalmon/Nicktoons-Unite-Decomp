@@ -234,8 +234,8 @@ void AAIBehaviour::Unk7F1B8028()
     TUnk7F1B8028Callback oCallback;
     oCallback.m_pUnk04 = m_pUnk0C;
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, Unk7F1B9C14());
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
+            &uiCount, Unk7F1B9C14(), &oCallback, 0, 0x1F4, 0);
     TFLOAT fRangeSq = Unk7F1B9C14();
     fRangeSq *= fRangeSq;
     for (TUINT32 i = 0; i < uiCount; i++) {

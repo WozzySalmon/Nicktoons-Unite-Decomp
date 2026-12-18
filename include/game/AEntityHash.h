@@ -197,9 +197,12 @@ public:
     // The entities near a_pEntity (its translation and its radius at 0x80).
     AEntityHashResult *Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
                                     AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax);
-    AEntityHashResult *Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount,
-                                    AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2,
-                                    TFLOAT a_fRadius);
+    // The radius is the third parameter: the function's prologue copies f1
+    // between r4 and r6, and callers that pass it with an fmr set f1 up
+    // before r7/r8 (argument setups that tie follow the parameter order;
+    // AEnemy::Unk7F0C00D4, fn_7F1E03A8).
+    AEntityHashResult *Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount, TFLOAT a_fRadius,
+                                   AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2);
     TUINT32 Unk7F075EB0();
     void Unk7F075F0C(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX,
                      TFLOAT a_fMaxY, TINT a_iXDiv, TINT a_iYDiv);

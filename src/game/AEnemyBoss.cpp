@@ -44,7 +44,8 @@ TFLOAT AEnemyBoss::Unk7F0C3818(const TVector4 &a_rPosition, TFLOAT a_fRadius)
 {
     TFLOAT fMin = lbl_801984EC;
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rPosition, &uiCount, TNULL, 0, 0x1F4, 0, a_fRadius);
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rPosition, &uiCount, a_fRadius,
+                                                                         TNULL, 0, 0x1F4, 0);
 
     TUINT32 i = 0;
     while (i < uiCount) {

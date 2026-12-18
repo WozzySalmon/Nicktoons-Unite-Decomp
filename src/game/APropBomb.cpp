@@ -374,9 +374,8 @@ void APropBomb::Unk7F126804()
     if (m_vUnk170.MagnitudeSq() <= 0.01f)
         return;
     TUINT32 iCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vTranslation, &iCount, TNULL, 0, 500, 0,
-        TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk60);
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &iCount,
+            TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk60, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < iCount; i++) {
         ANTWorldEntity *pEntity = AEntityHashResultAt(aResults, i).m_pEntity;
         if (pEntity->Unk7F0846BC() && !pEntity->Unk7F084688()) {
@@ -477,8 +476,8 @@ void APropBomb::Unk7F126EE8()
     }
     TUnk7F127678 oCallback(this);
     TUINT32 iCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vTranslation, &iCount, &oCallback, 0, 500, 0, fRadius);
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &iCount, fRadius,
+                                                                          &oCallback, 0, 500, 0);
     TArray<ANTWorldEntity *> oEntities(iCount, iCount);
     oEntities.SetNumElements(iCount);
     for (TUINT32 i = 0; i < iCount; i++)

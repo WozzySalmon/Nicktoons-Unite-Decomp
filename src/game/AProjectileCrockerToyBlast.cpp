@@ -229,8 +229,8 @@ void AProjectileCrockerToyBlast::Unk7F171E5C()
     TUINT32 uiCount;
     TUINT32 i = 0;
     TUINT32 iNext;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vUnk10, &uiCount, TNULL, 0, 0x1F4, 0, m_fUnkA4 * 0.5f);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, &uiCount, m_fUnkA4 * 0.5f,
+                                                                          TNULL, 0, 0x1F4, 0);
     for (; i < uiCount; i = iNext) {
         iNext = i + 1;
         if (pResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {

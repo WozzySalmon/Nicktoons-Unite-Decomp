@@ -571,8 +571,8 @@ void APropInteractable::Unk96()
 {
     TUnk7F168248 oCallback(this);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vTranslation, &uiCount, &oCallback, 1, 0x1F4, 0, m_fUnk1B8);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, m_fUnk1B8,
+                                                                          &oCallback, 1, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; i++)
         pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6A, &m_vTranslation);
 }
@@ -643,8 +643,8 @@ void APropInteractable::Unk7F164210(TFLOAT a_fDeltaTime)
             if (m_oFlags1D0.IsBitSet(24)) {
                 TUnk7F168248 oFinder(this);
                 TUINT32 uiCount = 0;
-                AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-                    &m_vTranslation, &uiCount, &oFinder, 1, 0x1F4, 0, 1.0f);
+                AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, 1.0f,
+                                                                                      &oFinder, 1, 0x1F4, 0);
                 for (TUINT32 i = 0; i < uiCount; i++)
                     pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6F, &m_vTranslation);
             }

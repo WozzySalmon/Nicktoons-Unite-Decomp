@@ -311,7 +311,7 @@ void AWalker::Unk7F0F3AF4()
     {
         AEntityHash *pHash = AEntityHash::ms_pSingleton;
         TVector4 vSearch = GetTranslation() + pChar->Unk7F084050() * 0.5f;
-        pResults = pHash->Unk7F075B94(&vSearch, &uiCount, &oCallback, 0, 0x1F4, 0, 0.95f);
+        pResults = pHash->Unk7F075B94(&vSearch, &uiCount, 0.95f, &oCallback, 0, 0x1F4, 0);
     }
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (pResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {

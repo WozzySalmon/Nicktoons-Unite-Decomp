@@ -77,9 +77,8 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 ANTWorldEntity *pCurrent = ppTargets[m_iUnk2E4];
                 TUnk7F0A7CCC oFilter(pCurrent, pEntity->m_oComponents.m_pBehaviour);
                 TUINT32 uiCount;
-                AEntityHashResult *pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&pCurrent->m_vTranslation,
-                    &uiCount, &oFilter, 0, 0x1F4, 0,
-                    TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnkA0);
+                AEntityHashResult *pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&pCurrent->m_vTranslation, &uiCount,
+                        TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnkA0, &oFilter, 0, 0x1F4, 0);
                 ANTWorldEntity *pBest = TNULL;
                 TFLOAT fBest = lbl_801984EC;
                 TVector4 oBase = ppTargets[m_iUnk2E4]->m_vTranslation;

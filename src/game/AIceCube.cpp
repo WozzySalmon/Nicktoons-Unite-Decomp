@@ -151,8 +151,8 @@ void AIceCube::Unk7F1FC928()
                         ? m_pUnk210->Unk7F084640()->x
                         : m_pUnk210->Unk7F084640()->z;
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vTranslation, &uiCount, TNULL, 0, 0x1F4, 0, fRadius);
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, fRadius,
+                                                                         TNULL, 0, 0x1F4, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {

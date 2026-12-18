@@ -960,8 +960,8 @@ TBOOL AEnemy::Unk7F0C00D4(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
                                      : m_oComponents.m_pBehaviour);
     TUINT32 uiCount = 0;
     TINT iHits = 0;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback,
-                                                                          0, 0x1F4, 0, a_fUnk1);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, a_fUnk1,
+                                                                          &oCallback, 0, 0x1F4, 0);
     TINT iMask;
     if (Unk7F0803B8() != TNULL)
         iMask = 0x10;

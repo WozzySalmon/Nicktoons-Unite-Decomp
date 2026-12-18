@@ -305,8 +305,7 @@ void AProjectilePopperMine::Unk7F18870C()
     TFLOAT fRange = m_iUnk58 == 0 ? TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk8
                                   : TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnkC;
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vUnk10, &uiCount, TNULL, 0, 500, 0, fRange);
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, &uiCount, fRange, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity != m_pUnk7C &&
             apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
@@ -346,8 +345,8 @@ void AProjectilePopperMine::Unk7F1888E0()
     TINT iType = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0x33 : 0x4F;
     TVector4 v(m_vUnk10);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vUnk10, &uiCount, 0, 0, 500, 0, TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk10);
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, &uiCount,
+            TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk10, 0, 0, 500, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {

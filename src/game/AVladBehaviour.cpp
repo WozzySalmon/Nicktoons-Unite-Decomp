@@ -72,7 +72,7 @@ TINT AVladBehaviour::Unk7F0F1A54()
     AEntityHash *pSingleton = AEntityHash::ms_pSingleton;
     TVector4 *pPosition = &pOwner->m_vTranslation;
     TFLOAT fRadius = Unk7F1B9C14();
-    AEntityHashResult *apFound = pSingleton->Unk7F075B94(pPosition, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+    AEntityHashResult *apFound = pSingleton->Unk7F075B94(pPosition, &uiCount, fRadius, &oCallback, 0, 0x1F4, 0);
     TINT iCount = 0;
     for (TUINT32 i = 0; i < uiCount; ++i) {
         if (apFound[i].m_pEntity->GetClass()->IsA(&AGhostGuard::ms_oClass))

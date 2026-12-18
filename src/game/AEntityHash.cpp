@@ -234,9 +234,8 @@ AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *
     return m_apResults;
 }
 
-AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount,
-                                              AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax,
-                                              TINT a_iUnk2, TFLOAT a_fRadius)
+AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount, TFLOAT a_fRadius,
+                                            AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2)
 {
     // FRAMEGAP: the original's frame has 16 bytes nobody touches at 0x8,
     // before the iterator (0x18), and 16 more after it (Unk7F07596C has the

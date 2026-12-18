@@ -359,8 +359,8 @@ TINT AGhostBehaviour::Unk7F0DA7B8()
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
     TUnk7F076068 oCallback(pOwner);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &pOwner->m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, 5.0f);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&pOwner->m_vTranslation, &uiCount, 5.0f,
+                                                                          &oCallback, 0, 0x1F4, 0);
     TINT iBest = -1;
     TVector4 vPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
     TVector4 vDir;

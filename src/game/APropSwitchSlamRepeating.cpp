@@ -95,9 +95,8 @@ TBOOL APropSwitchSlamRepeating::Unk7F158D78()
 {
     TUINT32 uiCount;
     TUINT32 uiIndex = 0;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vTranslation, &uiCount, TNULL, 0, 0x1F4, 0,
-        1.0f);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, 1.0f,
+                                                                          TNULL, 0, 0x1F4, 0);
 
     while (uiIndex < uiCount) {
         const TVector4 &rcPosition = m_vTranslation;

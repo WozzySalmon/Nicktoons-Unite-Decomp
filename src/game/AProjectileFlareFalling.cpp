@@ -99,8 +99,7 @@ void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
 {
     TVector4 oBox(m_vUnk10);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &oBox, &uiCount, TNULL, 0, 500, 0, a_fUnk);
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&oBox, &uiCount, a_fUnk, TNULL, 0, 500, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&APropIgnitableBreakable::ms_oClass) ||
