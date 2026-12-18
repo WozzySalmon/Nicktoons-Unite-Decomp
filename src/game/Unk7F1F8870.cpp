@@ -284,13 +284,14 @@ void TUnk7F1F8870::Unk7F1F97E4(const TPString8 *a_pName, const TString8 &a_rMode
         m_apSystems[0] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*a_pName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     else
         m_apSystems[0] = TNULL;
-    TINT iLen = a_rModel.Length();
-    for (TUINT i = 0; i < 3; i++) {
-        if (iLen != 0) {
+    if (!a_rModel.IsEmpty()) {
+        for (TINT i = 0; i < 3; i++) {
             m_aoModels[i] = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(a_rModel);
             m_aoModels[i]->Unk7F05C010(1);
             m_aoModels[i]->Unk7F05C808();
-        } else
+        }
+    } else {
+        for (TINT i = 0; i < 3; i++)
             m_aoModels[i] = TNULL;
     }
 }
