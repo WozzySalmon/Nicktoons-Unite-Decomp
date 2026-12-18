@@ -97,6 +97,17 @@ TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_r
     return iResult;
 }
 
+// Sets up a new waypoint (inline: the original copies a local position
+// straight from the frame).
+static inline void InitWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 &a_rvPosition, TFLOAT a_fRadius)
+{
+    a_pWaypoint->m_vPosition = a_rvPosition;
+    a_pWaypoint->m_fRadius = a_fRadius;
+    a_pWaypoint->m_pNode = TNULL;
+    for (TINT i = 0; i >= 0; i--)
+        (&a_pWaypoint->m_uiFlags)[i] = 0;
+}
+
 TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
                                       AAIPath *a_pPath, TFLOAT a_fRadius, TINT a_eMoveKind)
 {
@@ -110,11 +121,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         iResult = m_pProbe->CheckGroundMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->Unk7F0803CC());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
-            pWaypoint->m_vPosition = vGoal;
-            pWaypoint->m_fRadius = a_fRadius;
-            pWaypoint->m_pNode = TNULL;
-            for (TINT i = 0; i >= 0; i--)
-                (&pWaypoint->m_uiFlags)[i] = 0;
+            InitWaypoint(pWaypoint, vGoal, a_fRadius);
             static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
             return 1;
         }
@@ -123,11 +130,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         iResult = m_pProbe->CheckJumpMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->Unk7F0803CC());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
-            pWaypoint->m_vPosition = vGoal;
-            pWaypoint->m_fRadius = a_fRadius;
-            pWaypoint->m_pNode = TNULL;
-            for (TINT i = 0; i >= 0; i--)
-                (&pWaypoint->m_uiFlags)[i] = 0;
+            InitWaypoint(pWaypoint, vGoal, a_fRadius);
             AAIWaypointSetFlag(pWaypoint->m_auiFlags, 1);
             static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
             return 1;
@@ -137,11 +140,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         iResult = m_pProbe->CheckFlyMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->Unk7F0803CC());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
-            pWaypoint->m_vPosition = a_rvGoal;
-            pWaypoint->m_fRadius = a_fRadius;
-            pWaypoint->m_pNode = TNULL;
-            for (TINT i = 0; i >= 0; i--)
-                (&pWaypoint->m_uiFlags)[i] = 0;
+            InitWaypoint(pWaypoint, a_rvGoal, a_fRadius);
             AAIWaypointSetFlag(pWaypoint->m_auiFlags, 2);
             static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
             return 1;
@@ -154,7 +153,10 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         ANTCharEntity *pObstruction = static_cast<ANTCharEntity *>(m_pProbe->m_oObstruction.m_pObject->m_pUnk34);
         AMotorComponent *pTheirMotor = pObstruction->m_oComponents.m_pMotor;
         if (pTheirMotor != TNULL) {
-            TFLOAT fDistSq = (vGoal.x - vStart.x) * (vGoal.x - vStart.x) + (vGoal.z - vStart.z) * (vGoal.z - vStart.z);
+            // Through a reference: the original reads vStart.z through the
+            // start's address register here.
+            const TVector4 &rvStart = vStart;
+            TFLOAT fDistSq = (vGoal.x - rvStart.x) * (vGoal.x - rvStart.x) + (vGoal.z - rvStart.z) * (vGoal.z - rvStart.z);
             AMotorComponent *pOurMotor = ((ANTCharEntity *)m_pUnk0C)->FindComponent<AMotorComponent>();
             if (!(fDistSq <= 4.0f)) {
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
@@ -168,50 +170,39 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             }
             if (!IsBlocked(iResult)) {
                 AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
-                pWaypoint->m_vPosition = vGoal;
-                pWaypoint->m_fRadius = a_fRadius;
-                pWaypoint->m_pNode = TNULL;
-                for (TINT i = 0; i >= 0; i--)
-                    (&pWaypoint->m_uiFlags)[i] = 0;
+                InitWaypoint(pWaypoint, vGoal, a_fRadius);
                 static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
                 return 1;
             }
         }
     }
-    if (!IsBlocked(iResult))
-        return 1;
-    if (((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(0)) {
-        TVector4 vApex;
-        TVector4 vDelta;
-        vDelta = TVector4(vGoal.x - a_rvStart.x, vGoal.y - a_rvStart.y, vGoal.z - a_rvStart.z, vGoal.w);
-        if (Unk7F1BFBC0(a_rvStart, a_rvGoal, vApex, vDelta.Magnitude(), a_eMoveKind)) {
-            AAIWaypoint *pGoal = AAIWaypoint::GetFreeWaypoint();
-            AAIWaypoint *pApex = AAIWaypoint::GetFreeWaypoint();
-            pGoal->m_vPosition = a_rvGoal;
-            pGoal->m_fRadius = 0.01f;
-            pGoal->m_pNode = TNULL;
-            TINT i;
-            for (i = 0; i >= 0; i--)
-                (&pGoal->m_uiFlags)[i] = 0;
-            pApex->m_vPosition = vApex;
-            pApex->m_fRadius = 0.01f;
-            pApex->m_pNode = TNULL;
-            for (i = 0; i >= 0; i--)
-                (&pApex->m_uiFlags)[i] = 0;
-            static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pApex);
-            static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pGoal);
-            return 1;
+    // The success return is last: every return 1 jumps to the original's one
+    // `li r3,1` at the end, so the PushBack calls before them stay separate.
+    if (IsBlocked(iResult)) {
+        if (((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(0)) {
+            TVector4 vApex;
+            TVector4 vDelta = vGoal - a_rvStart;
+            if (Unk7F1BFBC0(a_rvStart, a_rvGoal, vApex, vDelta.Magnitude(), a_eMoveKind)) {
+                AAIWaypoint *pGoal = AAIWaypoint::GetFreeWaypoint();
+                AAIWaypoint *pApex = AAIWaypoint::GetFreeWaypoint();
+                InitWaypoint(pGoal, a_rvGoal, 0.01f);
+                InitWaypoint(pApex, vApex, 0.01f);
+                static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pApex);
+                static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pGoal);
+                return 1;
+            }
         }
+        if (m_pProbe->m_oObstruction.m_pObject != TNULL) {
+            ((ANTCharEntity *)m_pUnk0C)->Unk7F084610(m_pProbe->m_oObstruction.m_pObject);
+            TUINT uiType = m_pProbe->m_oObstruction.m_pObject->m_iUnk3C;
+            if ((uiType - 1) <= 1)
+                return -2;
+            if (uiType == 0)
+                return -1;
+        }
+        return -1;
     }
-    if (m_pProbe->m_oObstruction.m_pObject != TNULL) {
-        ((ANTCharEntity *)m_pUnk0C)->Unk7F084610(m_pProbe->m_oObstruction.m_pObject);
-        TUINT uiType = m_pProbe->m_oObstruction.m_pObject->m_iUnk3C;
-        if ((uiType - 1) <= 1)
-            return -2;
-        if (uiType == 0)
-            return -1;
-    }
-    return -1;
+    return 1;
 }
 
 TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, AAINode *a_pEndNode, AAIPath *a_pPath)
