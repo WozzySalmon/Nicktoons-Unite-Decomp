@@ -93,7 +93,7 @@ public:
 
     TBOOL Unk7F1D2A54();
     void Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0) __asm__("fn_7F1D2A68");
-    TBOOL Unk7F1D3094(TINT a_iUnk) __asm__("fn_7F1D3094");
+    TBOOL Unk7F1D3094(TINT a_iUnk);
     void Unk7F1D3274() __asm__("fn_7F1D3274");
     void UpdateLevelText() TSTRIPPED;
     void Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour);

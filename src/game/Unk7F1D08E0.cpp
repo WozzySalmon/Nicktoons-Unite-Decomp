@@ -840,7 +840,8 @@ TBOOL TUnk7F1D2778::Unk7F1D3094(TINT a_iAmount)
         TINT iWeapon = m_iUnk9C;
         TUnk80195C40 *pManager2 = TUnk80195C40::ms_pSingleton;
         TINT iHave = pManager2->Unk7F19624C(TUnk80195C40::Unk7F196500(iWeapon), iWeapon);
-        a_iAmount = TMath::Min(a_iAmount, iTotal - iHave);
+        TINT iAmount = TMath::Min(a_iAmount, iTotal - iHave);
+        a_iAmount = iAmount;
         TINT iAvailable = m_pUnkA4->Unk7F1D16D0();
         a_iAmount = TMath::Min(a_iAmount, iAvailable);
         if (a_iAmount > 0) {
