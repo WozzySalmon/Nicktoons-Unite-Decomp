@@ -19,7 +19,6 @@
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F0C4380.h"
 #include "game/TUnk7F14A874.h"
-#include "game/Unk7F1AA84C.h"
 #include "game/AGhost.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F069A64.h"
@@ -31,6 +30,22 @@
 #include "game/AModelInstance.h"
 #include "toshi/TRef.h"
 #include "game/APickup2.h"
+
+// Declared void here, as in game/Unk7F1617F0.cpp: this TU's caller saw it so
+// in the original (the definition returns the vector), and only the void
+// declaration sets up the arguments in the original's order (see
+// docs/prodg_notes.md, "An unused return value changes the order of constant
+// arguments"). The return type is not mangled.
+void Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+
+// The enemies the prop spawns (fn_7F16A9E8, slot 33): an AEnemy subclass
+// that keeps the prop at 0x400. Its real class is unknown.
+class TUnk7F16A9E8 : public AEnemy {
+public:
+    TUnk7F16A9E8(const TPString8 &a_rName);
+
+    APropShakable *m_pUnk400; // 0x400
+};
 
 // Data in other units: the animation name, the identity quaternion used for
 // the spawn records and the global allocator.
@@ -180,24 +195,24 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         T2DynamicVector<TUnk7F16B0DC>::Iterator itEnd = m_oVector.End();
         TINT i = 0;
         for (;;) {
-            TBOOL bDifferent = itStart.m_iIndex != itEnd.m_iIndex || itStart.m_pVector != itEnd.m_pVector;
+            TBOOL bDifferent = itStart != itEnd;
             if (!bDifferent || i >= m_iUnk1B0 || i == m_iUnk1AC)
                 break;
             i++;
             itStart.m_iIndex++;
         }
         TUnk7F16B0DC *pRecord = &itStart.Value();
-        m_apUnk19C[m_iUnk1AC] = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
+        m_apUnk19C[m_iUnk1AC] = reinterpret_cast<TUnk7F16A9E8 *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
             pRecord->m_iUnk0, pRecord->m_vUnk10, pRecord->m_qUnk20, (TINT8)pRecord->m_ucUnk30,
-            (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0);
+            (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0));
         if (m_apUnk19C[m_iUnk1AC]) {
             m_apUnk19C[m_iUnk1AC]->m_pUnk400 = this;
-            m_apUnk19C[m_iUnk1AC]->m_oUnk2F0.Unk7F13EFD0(Unk7F13F218());
-            m_apUnk19C[m_iUnk1AC]->m_iUnk3D4 &= 0xFFFFFF7F;
+            m_apUnk19C[m_iUnk1AC]->Unk7F13EFD0(Unk7F13F218());
+            m_apUnk19C[m_iUnk1AC]->m_oUnk3D4.Set(7, TFALSE);
             m_apUnk19C[m_iUnk1AC]->ClearUnkB8Bit6();
             if (m_strUnk1B4.GetString8().Compare("", -1) != 0) {
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-                    m_strUnk1B4, m_apUnk19C[m_iUnk1AC]->m_vUnk70,
+                    m_strUnk1B4, m_apUnk19C[m_iUnk1AC]->GetTranslation(),
                     TVector4::VEC_NEGY, 1);
             }
             m_iUnk1AC++;

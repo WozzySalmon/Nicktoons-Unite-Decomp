@@ -8,7 +8,7 @@
 #include "toshi/T2DynamicVector.h"
 
 class TUnk7F069E78;
-class TUnk7F0C4380;
+class TUnk7F16A9E8;
 class TUnk7F022F6C;
 
 // A shakable world prop (0x1D0 bytes, 16-aligned). It builds pickups from the
@@ -43,7 +43,7 @@ public:
     TINT m_iUnk17C;                     // 0x17C
     ANTWorldEntity *m_pUnk180;          // 0x180
     T2DynamicVector<TUnk7F16B0DC> m_oVector; // 0x184..0x19B
-    TUnk7F0C4380 *m_apUnk19C[3];        // 0x19C..0x1A7
+    TUnk7F16A9E8 *m_apUnk19C[3];        // 0x19C..0x1A7: the enemies it spawned
     TFLOAT m_fUnk1A8;                   // 0x1A8
     TINT m_iUnk1AC;                     // 0x1AC
     TINT m_iUnk1B0;                     // 0x1B0

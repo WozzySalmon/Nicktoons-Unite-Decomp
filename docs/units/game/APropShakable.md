@@ -27,3 +27,16 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   original loads the element base before the call and adds the index after.
   Left: Unk7F16A690 (53 off) and Unk7F084650 (274 vs 290).
 
+## Slot 33 (`Unk7F084650`) matches
+
+- The enemies it spawns (`m_apUnk19C`) are an AEnemy subclass,
+  `TUnk7F16A9E8` (defined in the .cpp): `fn_7F0C4380` returns an AEnemy,
+  so the bit clear goes through the ANTCharEntity part (`addi r9,r9,0x10`
+  then `0xB8`), the TUnk7F13ED24 call is AEnemy's base at 0x2F0, the flag
+  word is `m_oUnk3D4.Set(7, TFALSE)` and the particle position is the
+  enemy's translation (0x70 = 0x10 + 0x60). The old `TUnk7F0C4380`
+  stand-in (ANTCharEntity at 0) read 0xB8 instead of 0xC8.
+- The record walk compares `itStart != itEnd` (the iterator's operator,
+  whose `this` keeps `&itStart` in r7), and `Unk7F1AA84C` is declared
+  `void` here, as in game/Unk7F1617F0.cpp, for the argument order.
+
