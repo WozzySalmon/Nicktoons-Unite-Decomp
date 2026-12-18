@@ -885,6 +885,32 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   pElements[i];`) instead of repeating `pElements[i]` changed which derived
   pointer was increased first and let GCC hoist the loop's string
   addresses (TGUIComponent::Serialise).
+- **Derived pointers are stepped (and started) in the reverse of the order
+  the loop pass first meets them in the body**: GCC 2.95 adds each
+  induction value it finds to the front of a list and emits the increments
+  and start values in list order (the scheduler may still move the one the
+  exit test reads first). `-dL` lists them as found ("Insn N: giv reg
+  ...") and then as reduced ("giv at N reduced to"). An element pointer
+  local at the top of the body (`TUnk7F1E8F14 *pEffect = &m_aEffects[i];`)
+  put the element's `addi` after the `m_afCharge[i]` index's; indexing the
+  element at each use and testing its field through the class's inline
+  accessor (`if (m_aEffects[i].HasParticle())`,
+  `m_aEffects[i].Unk7F1E9388(...)`) gave the original's order (the field
+  read as `m_aEffects[i].m_pParticle` instead gave a different loop)
+  (AWeaponAirBlaster::Unk7F18BA0C).
+- **Hoisted float constants whose `lis` registers alternate r11, r9, r11
+  where this build gives r9, r11, r9**: local-alloc takes each `lis`
+  pseudo in order of priority (uses per insn of life after sched1, then
+  birth order), gives it the first free base register, and stretches every
+  life by one insn at each end so that neighbours never share a register.
+  With each `lis` straight before its `lfs`, the first constant goes first
+  and gets r9. In the original, another hoisted `lis` sat between the first
+  constant's `lis` and `lfs` in sched1's order (`-dS`), so the second
+  constant went first. Values leave the loop in the order the body uses
+  them: taking the table pointer (`&s_aAirBlasterSphereDirections[i * 2]`)
+  just before its use, after the call that uses the first constant,
+  instead of at the top of the body put its `lis` there
+  (AWeaponAirBlaster::Unk7F18BA0C; `-dl` prints "Register N in R").
 - **Sums stored through two reference parameters:** `a_rWidth = ...;
   a_rHeight = ...;` reloads every array value the second sum reads after
   the first store (the reference may point into the array). When the
