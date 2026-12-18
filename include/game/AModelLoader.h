@@ -98,8 +98,8 @@ public:
 
     // OpenToshi's name: called by the meshes' OnDestroy.
     static void DestroyMaterial(TMaterial *a_pMaterial);
-    ASpriteTexture *Unk7F060948();
-    ASpriteTexture *Unk7F060950();
+    static ASpriteTexture *Unk7F060948();
+    static ASpriteTexture *Unk7F060950();
 };
 
 inline AModelLoader::TUnk7F05EBC4::TUnk7F05EBC4()

@@ -161,180 +161,204 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
 {
     TMutexLock oLock(lbl_80197BF4);
     TCHAR szPrefix[0x20];
-    TMaterial *pResult = TNULL;
-    TINT iNum = 1;
-    T2DList<AModelLoader::TUnk7F05EBC4>::Iterator itMat, itMatEnd;
-    T2DList<AModelLoader::TUnk7F05EBF0>::Iterator itRef, itRefEnd;
-    const TCHAR *szName1, *szName2;
 
-    const TCHAR *szPrefixSrc;
     if (a_pShader->IsA(&ASkinShader::ms_oClass))
-        szPrefixSrc = "ss_";
+        TStringManager::String8Copy(szPrefix, "ss_", -1);
     else if (a_pShader->IsA(&AStaticInstanceShader::ms_oClass))
-        szPrefixSrc = "si_";
+        TStringManager::String8Copy(szPrefix, "si_", -1);
     else if (a_pShader->IsA(&AWorldShader::ms_oClass))
-        szPrefixSrc = "ws_";
+        TStringManager::String8Copy(szPrefix, "ws_", -1);
     else if (a_pShader->IsA(&ANTWorldShader::ms_oClass))
-        szPrefixSrc = "ws_";
+        TStringManager::String8Copy(szPrefix, "ws_", -1);
     else if (a_pShader->IsA(&AFXShader::ms_oClass))
-        szPrefixSrc = "fx_";
+        TStringManager::String8Copy(szPrefix, "fx_", -1);
     else
         return TNULL;
 
-    TStringManager::String8Copy(szPrefix, szPrefixSrc, -1);
     TString8 oFullName(szPrefix);
     oFullName.Concat(a_szName, -1);
     if (a_szSuffix)
         oFullName += a_szSuffix;
 
-    itRef = s_oRefList.Begin();
-    itRefEnd = s_oRefList.End();
-    while (itRef != itRefEnd) {
-        if (oFullName.Compare(itRef->m_pMaterial->m_szName, -1) == 0) {
-            AModelLoader::TUnk7F05EBF0 *pFound = s_oRefList.PopBack();
-            pFound->m_pMaterial = itRef->m_pMaterial;
-            s_oRefList.InsertAfter(pFound);
-            pResult = itRef->m_pMaterial->m_pMaterial;
+    // A material already handed out under this name: move its reference to
+    // the front and count the use.
+    T2DList<AModelLoader::TUnk7F05EBF0>::Iterator itRef, itRefEnd;
+    for (itRef = s_oRefList.Begin(), itRefEnd = s_oRefList.End(); itRef != itRefEnd; ++itRef) {
+        if (itRef->m_pMaterial && oFullName.Compare(itRef->m_pMaterial->m_szName, -1) == 0) {
+            itRef->Remove();
+            s_oRefList.InsertAfter(itRef);
             itRef->m_pMaterial->AddUse();
-            return pResult;
+            return itRef->m_pMaterial->m_pMaterial;
         }
-        ++itRef;
     }
 
-    TUnk8010DBA0 *pEntry = TNULL;
-    for (TINT i = 0; i < lbl_8017FE18[0]; i++) {
-        TUnk8010DBA0 *pTest = &s_aMaterialEntries[i];
-        if (TStringManager::String8Compare(pTest->m_aNames[0], a_szName, -1) == 0) {
-            pEntry = pTest;
+    // A material made before: give it a reference again.
+    T2DList<AModelLoader::TUnk7F05EBC4>::Iterator itMat = s_oMaterialList.Begin();
+    TMaterial *pResult = TNULL;
+    T2DList<AModelLoader::TUnk7F05EBC4>::Iterator itMatEnd = s_oMaterialList.End();
+    while (itMat != itMatEnd) {
+        if (oFullName.Compare(itMat->m_szName, -1) == 0) {
+            AModelLoader::TUnk7F05EBF0 *pRef = s_oRefList.PopBack();
+            pRef->m_pMaterial = itMat;
+            s_oRefList.InsertAfter(pRef);
+            pResult = itMat->m_pMaterial;
+            itMat->AddUse();
             break;
         }
+        ++itMat;
     }
-    if (pEntry == TNULL)
-        return TNULL;
+    if (pResult == TNULL) {
+        // A new material from the table's record.
+        TUnk8010DBA0 *pEntry = TNULL;
+        for (TINT i = 0; i < lbl_8017FE18[0]; i++) {
+            TUnk8010DBA0 *pTest = &s_aMaterialEntries[i];
+            if (TStringManager::String8Compare(pTest->m_szName, a_szName, -1) == 0) {
+                pEntry = pTest;
+                break;
+            }
+        }
+        if (pEntry != TNULL) {
+            const TCHAR *szTexName = pEntry->m_aNames[a_iType];
+            if (a_iType != 1 && (szTexName == TNULL || TStringManager::String8Length(szTexName) == 0))
+                return TNULL;
 
-    szName1 = pEntry->m_aNames[a_iType];
-    if (a_iType != 1 && (szName1 == TNULL || TStringManager::String8Length(szName1) == 0))
-        return TNULL;
+            AModelLoader::TUnk7F05EBC4 *pNode = s_oFreeMaterials.PopFront();
+            TINT iNumTextures = 1;
+            TUnk7F05A498 *pTextures = TUnk7F05A498::ms_pSingleton;
+            const TCHAR *szTex2 = pEntry->m_aNames[2];
+            const TCHAR *szTex3 = pEntry->m_aNames[3];
+            ASpriteTexture *pTex2 = TNULL, *pTex3 = TNULL;
+            TUnk7F05A510 *pMain = pTextures->Unk7F05A510(szTexName);
+            TTexture *pTex = TNULL;
+            TUnk7F05A510 *pRef3 = TNULL;
+            TUnk7F05A510 *pRef2 = TNULL;
+            if (pMain) {
+                pMain->m_iUnk18++;
+                pTex = (TTexture *)pMain->m_pTexture;
+            }
+            if (TStringManager::String8Length(szTex2) != 0) {
+                pRef2 = pTextures->Unk7F05A510(szTex2);
+                iNumTextures = 2;
+                pRef2->m_iUnk18++;
+                pTex2 = pRef2->m_pTexture;
+            }
+            if (TStringManager::String8Length(szTex3) != 0) {
+                pRef3 = pTextures->Unk7F05A510(szTex3);
+                iNumTextures++;
+                pRef3->m_iUnk18++;
+                pTex3 = pRef3->m_pTexture;
+            }
+            if (pTex == TNULL)
+                pTex = (TTexture *)TUnk80196130::ms_pSingleton->m_iUnk8;
 
-    TUnk7F05A510 *pMain = TUnk7F05A498::ms_pSingleton->Unk7F05A510(szName1);
-    TUnk7F05A510 *pCount1 = TNULL, *pCount2 = TNULL;
-    ASpriteTexture *iAlt1 = TNULL, *iAlt2 = TNULL;
-    if (pMain) {
-        pMain->m_iUnk18++;
-        iAlt1 = pMain->m_pTexture;
-    }
-    if (TStringManager::String8Length(pEntry->m_aNames[2]) != 0) {
-        iNum = 2;
-        pCount1 = TUnk7F05A498::ms_pSingleton->Unk7F05A510(pEntry->m_aNames[2]);
-        pCount1->m_iUnk18++;
-        iAlt1 = pCount1->m_pTexture;
-    }
-    if (TStringManager::String8Length(pEntry->m_aNames[3]) != 0) {
-        iNum++;
-        pCount2 = TUnk7F05A498::ms_pSingleton->Unk7F05A510(pEntry->m_aNames[3]);
-        pCount2->m_iUnk18++;
-        iAlt2 = pCount2->m_pTexture;
-    }
+            TBOOL bAlpha = TFALSE;
+            if (pTex->GetGXFormat() == 5 || pTex->GetGXFormat() == 6 ||
+                ((pTex->GetGXFormat() == 8 || pTex->GetGXFormat() == 9 || pTex->GetGXFormat() == 10) &&
+                 (pTex->GetGXTlutFormat() == 2 || pTex->GetGXTlutFormat() == 0)))
+                bAlpha = TTRUE;
 
-    ASpriteTexture *pTex = pMain ? pMain->m_pTexture : TNULL;
-    if (pTex == TNULL)
-        pTex = (ASpriteTexture *)TUnk80196130::ms_pSingleton->m_iUnk8;
+            TBOOL bSpecial = TFALSE;
+            if (bAlpha) {
+                for (TUINT i = 0; i < 2; i++) {
+                    if (TStringManager::String8Compare(s_apNames[i], a_szName, -1) == 0) {
+                        bSpecial = TTRUE;
+                        break;
+                    }
+                }
+            }
 
-    TBOOL bAlpha = TFALSE;
-    TINT iFormat = pTex->m_iUnk70;
-    if (iFormat == 5 || iFormat == 6 || ((iFormat == 8 || iFormat == 9 || iFormat == 10) &&
-        (pTex->m_iUnk74 == 2 || pTex->m_iUnk74 == 0)))
-        bAlpha = TTRUE;
+                    if (a_pShader->IsA(&ASkinShader::ms_oClass)) {
+                ASkinMaterialHAL *pSkin = static_cast<ASkinMaterialHAL *>(static_cast<ASkinShader *>(a_pShader)->CreateMaterial(TNULL));
+                if (TStringManager::String8CompareNoCase(a_szName, "Crab_Glass", -1) == 0)
+                    pSkin->Create(2);
+                else if (bSpecial)
+                    pSkin->Create(5);
+                else if (bAlpha)
+                    pSkin->Create(1);
+                else
+                    pSkin->Create(0);
 
-    TBOOL bSpecial = TFALSE;
-    if (bAlpha) {
-        for (TINT i = 0; i < 2; i++) {
-            if (TStringManager::String8Compare(s_apNames[i], a_szName, -1) == 0)
-                bSpecial = TTRUE;
+                if (pTex2 == TNULL)
+                    pTex2 = Unk7F060948();
+                if (pTex3 == TNULL)
+                    pTex3 = Unk7F060950();
+
+                pSkin->SetTexture(0, pTex);
+                pSkin->SetTextureNum(3);
+                pSkin->SetTexture(1, (TTexture *)pTex3);
+                pSkin->SetTexture(2, (TTexture *)pTex2);
+                if (iNumTextures > 1)
+                    pSkin->m_iUnk60 = 1;
+                pResult = pSkin;
+            } else if (a_pShader->IsA(&AStaticInstanceShader::ms_oClass)) {
+                AStaticInstanceMaterial *pInst = static_cast<AStaticInstanceShader *>(a_pShader)->CreateMaterial(TNULL);
+                if (bSpecial)
+                    pInst->Create(3);
+                else if (bAlpha)
+                    pInst->Create(1);
+                else
+                    pInst->Create(0);
+                pInst->SetTexture(0, pTex);
+                pInst->SetTextureNum(1);
+                pResult = pInst;
+            } else if (a_pShader->IsA(&AWorldShader::ms_oClass)) {
+                AWorldMaterial *pWorld = static_cast<AWorldShader *>(a_pShader)->CreateMaterial(TNULL);
+                if (TStringManager::String8CompareNoCase(a_szName, "D_floor2", -1) == 0)
+                    pWorld->Create(6);
+                else if (bSpecial)
+                    pWorld->Create(4);
+                else if (bAlpha)
+                    pWorld->Create(1);
+                else
+                    pWorld->Create(0);
+                pWorld->SetTexture(0, pTex);
+                pWorld->SetTextureNum(1);
+                pResult = pWorld;
+            } else if (a_pShader->IsA(&ANTWorldShader::ms_oClass)) {
+                ANTWorldMaterial *pWorld = static_cast<ANTWorldShader *>(a_pShader)->CreateMaterial(TNULL);
+                if (bSpecial)
+                    pWorld->Create(3);
+                else if (bAlpha)
+                    pWorld->Create(1);
+                else
+                    pWorld->Create(0);
+                pWorld->SetTexture(0, pTex);
+                pWorld->SetTextureNum(1);
+                pResult = pWorld;
+            } else if (a_pShader->IsA(&AFXShader::ms_oClass)) {
+                AFXMaterial *pFX = static_cast<AFXShader *>(a_pShader)->CreateMaterial(TNULL);
+                if (TStringManager::String8CompareNoCase(a_szName, "Material_50", -1) == 0 ||
+                    TStringManager::String8CompareNoCase(a_szName, "Fanray", -1) == 0 || bAlpha)
+                    pFX->Create(1);
+                else
+                    pFX->Create(0);
+                pFX->SetTexture(0, pTex);
+                pFX->SetTextureNum(1);
+                pResult = pFX;
+            }
+
+            pNode->m_aRefs[0] = pMain;
+            pNode->m_aRefs[3] = pRef3;
+            pNode->m_aRefs[4] = pRef2;
+            pNode->m_pMaterial = pResult;
+            pNode->m_aRefs[1] = TNULL;
+            pNode->m_aRefs[2] = TNULL;
+            pNode->m_iUseCount = 1;
+            TStringManager::String8Copy(pNode->m_szName2, szTexName, 0x20);
+            TStringManager::String8Copy(pNode->m_szName, oFullName, 0x40);
+            if (oFullName.Length() <= 0x1E)
+                pResult->SetName(oFullName.m_pBuffer);
+            else {
+                oFullName[0x1F] = 0;
+                pResult->SetName(oFullName.m_pBuffer);
+            }
+
+            s_oMaterialList.InsertAfter(pNode);
+            AModelLoader::TUnk7F05EBF0 *pRef = s_oRefList.PopBack();
+            pRef->m_pMaterial = pNode;
+            s_oRefList.InsertAfter(pRef);
         }
     }
-
-    szName1 = pEntry->m_aNames[2];
-    szName2 = pEntry->m_aNames[3];
-    if (a_pShader->IsA(&ASkinShader::ms_oClass)) {
-        ASkinMaterialHAL *pSkin = static_cast<ASkinMaterialHAL *>(ASkinShader::ms_pSingleton->CreateMaterial(0));
-        if (TStringManager::String8CompareNoCase(a_szName, "Crab_Glass", -1) == 0)
-            pSkin->Create(2);
-        else if (bSpecial)
-            pSkin->Create(5);
-        else if (bAlpha)
-            pSkin->Create(1);
-        else
-            pSkin->Create(0);
-
-        if (iAlt1 == 0)
-            iAlt1 = AModelLoader::ms_pSingleton->Unk7F060948();
-        if (iAlt2 == 0)
-            iAlt2 = AModelLoader::ms_pSingleton->Unk7F060950();
-
-        pSkin->m_pTextures[0] = (TTexture *)pTex;
-        pSkin->m_Flags = 3;
-        pSkin->m_pTextures[2] = (TTexture *)iAlt1;
-        pSkin->m_pTextures[1] = (TTexture *)iAlt2;
-        if (iNum > 1)
-            pSkin->m_iUnk60 = 1;
-        pResult = pSkin;
-    } else if (a_pShader->IsA(&AStaticInstanceShader::ms_oClass)) {
-        AStaticInstanceMaterial *pInst = AStaticInstanceShader::ms_pSingleton->CreateMaterial(0);
-        pInst->Create(bSpecial ? 3 : (bAlpha ? 1 : 0));
-        pInst->m_pTextures[0] = (TTexture *)pTex;
-        pInst->m_Flags = 1;
-        pResult = pInst;
-    } else if (a_pShader->IsA(&AWorldShader::ms_oClass)) {
-        AWorldMaterial *pWorld = AWorldShader::ms_pSingleton->CreateMaterial(0);
-        if (TStringManager::String8CompareNoCase(a_szName, "D_floor2", -1) == 0)
-            pWorld->Create(6);
-        else if (bSpecial)
-            pWorld->Create(4);
-        else
-            pWorld->Create(bAlpha ? 1 : 0);
-        pWorld->m_pTextures[0] = (TTexture *)pTex;
-        pWorld->m_Flags = 1;
-        pResult = pWorld;
-    } else if (a_pShader->IsA(&ANTWorldShader::ms_oClass)) {
-        ANTWorldMaterial *pWorld = ANTWorldShader::ms_pSingleton->CreateMaterial(0);
-        pWorld->Create(bSpecial ? 3 : (bAlpha ? 1 : 0));
-        pWorld->m_pTextures[0] = (TTexture *)pTex;
-        pWorld->m_Flags = 1;
-        pResult = pWorld;
-    } else if (a_pShader->IsA(&AFXShader::ms_oClass)) {
-        AFXMaterial *pFX = AFXShader::ms_pSingleton->CreateMaterial(0);
-        if (TStringManager::String8CompareNoCase(a_szName, "Material_50", -1) == 0 ||
-            TStringManager::String8CompareNoCase(a_szName, "Fanray", -1) == 0 || bAlpha)
-            pFX->Create(1);
-        else
-            pFX->Create(0);
-        pFX->m_pTextures[0] = (TTexture *)pTex;
-        pFX->m_Flags = 1;
-        pResult = pFX;
-    }
-
-    AModelLoader::TUnk7F05EBC4 *pNode = s_oFreeMaterials.PopFront();
-    pNode->m_aRefs[0] = pMain;
-    pNode->m_aRefs[3] = pCount2;
-    pNode->m_aRefs[4] = pCount1;
-    pNode->m_pMaterial = pResult;
-    pNode->m_aRefs[1] = TNULL;
-    pNode->m_aRefs[2] = TNULL;
-    pNode->m_iUseCount = 1;
-    TStringManager::String8Copy(pNode->m_szName2, szName1, 0x20);
-    TStringManager::String8Copy(pNode->m_szName, oFullName, 0x40);
-    if (oFullName.Length() <= 0x1E)
-        pResult->SetName(oFullName);
-    else {
-        oFullName[0x1F] = 0;
-        pResult->SetName(oFullName);
-    }
-
-    s_oMaterialList.InsertAfter(pNode);
-    AModelLoader::TUnk7F05EBF0 *pRef = s_oRefList.PopBack();
-    pRef->m_pMaterial = pNode;
-    s_oRefList.InsertAfter(pRef);
     return pResult;
 }
 
