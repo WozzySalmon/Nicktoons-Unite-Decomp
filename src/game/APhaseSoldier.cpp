@@ -288,14 +288,14 @@ void APhaseSoldier::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUn
             TVector4 oDir;
             GetModelRef(this)->Unk7F05C25C(m_iUnk400, oMatrix);
             ANTCharEntity *pChar = this;
-            oDir.Set(oMatrix.AsBasisVector3(BASISVECTOR_RIGHT));
+            oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(-5.0f);
             TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
                 pProjectile->m_pUnkA4 = pChar;
             pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk404, oMatrix);
-            oDir.Set(oMatrix.AsBasisVector3(BASISVECTOR_RIGHT));
+            oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(5.0f);
             pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(5, oMatrix.GetTranslation(), oDir);

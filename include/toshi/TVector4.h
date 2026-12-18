@@ -33,6 +33,11 @@ public:
         w = 1.0f;
     }
 
+    // The TVector3 with w 1.0f, through the four-float Set: the arguments
+    // are read z, y, w, x (Set(const TVector3 &) stores x, y, z, w in
+    // order; ANTWorldEntityAnimated's particle direction needs this one).
+    void operator=(const TVector3 &a_rcVec) { Set(a_rcVec.x, a_rcVec.y, a_rcVec.z, 1.0f); }
+
     TVector4() {}
     // OpenToshi's AsArray: the components as an array.
     TFLOAT *AsArray() { return (TFLOAT *)this; }

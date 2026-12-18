@@ -441,7 +441,7 @@ TBOOL ANTWorldEntityAnimated::Unk7F086538(const TCHAR *a_szName, const TCHAR *a_
     if (iBone == -1) {
         vPosition = m_vTranslation;
         TMatrix44 mTransform = Unk7F083F24();
-        vDirection.Set(mTransform.AsBasisVector3(BASISVECTOR_UP));
+        vDirection = mTransform.AsBasisVector3(BASISVECTOR_UP);
     } else {
         TMatrix44 mBone;
         pModel->Unk7F05C25C(iBone, mBone);
