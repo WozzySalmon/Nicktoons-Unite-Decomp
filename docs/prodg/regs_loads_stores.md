@@ -1110,3 +1110,10 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   getter `m.GetBasisVector4(i, v)` (`a_rOut = AsBasisVector4(i)`), and the
   writes back from `SetBasisVector4` (AParticleEmitter Unk7F233FCC, 139 to
   40 differing instructions, the rest frame offsets).
+- **Which of two registers holding one member array's address is the
+  copy (`addi r30,r27,0x64; mr r29,r30` against `addi r29,...; mr r30,r29`):**
+  a pointer local made first (`Entry *pEntries = m_aEntries.GetArray();`)
+  for an inner loop, beside `m_aEntries[i]` through `T2Array::operator[]`
+  later, is the register set by the `addi` and the array's `this` the copy.
+  The original's order came from indexing `m_aEntries[j]` in the inner
+  loop too, with no pointer local (Unk7F218EAC `fn_7F219108`).

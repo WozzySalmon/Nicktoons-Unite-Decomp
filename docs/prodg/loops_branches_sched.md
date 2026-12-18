@@ -1272,3 +1272,15 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   source was `if (pBox->GetContactStatus()) { ...; return iHits > 0; }
   return TFALSE;`, not an early `if (!...) return TFALSE;` (which puts
   `li r3,0; b` right after the test) (Unk7F064A8C `fn_7F065F5C`).
+- **An assignment's `this != &other` test hoisted out of the loop into a
+  saved condition register (`mr r30,r23; cmpw r30,r20; mfcr r28` before
+  the loop, `mtcrf 128,r28` before the `beq` inside it):** the test
+  compares a copy of `&it` (`r30`), which the loop pass moves out first,
+  so the compare follows it. The copy came from `Iterator itNext = ++it;`:
+  the copy constructor reads through the reference the inlined
+  pre-increment returns (one field is loaded as `lwz r0,4(r30)`), and
+  `it = itPrev;` then uses the same register as `this`. With `++it;
+  Iterator itNext = it;` the compare stays in the loop (`cmpw r23,r22`;
+  `loopdump.sh` prints it with lifetime 1, "not desirable") and the
+  function is 4 instructions shorter (Unk7F218EAC `fn_7F219108`, 151
+  differing to 0).

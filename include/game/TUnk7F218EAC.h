@@ -4,6 +4,7 @@
 #include "game/TUnkGUIElement.h"
 #include "game/TUnk7F219FDC.h"
 #include "toshi/T2Vector.h"
+#include "toshi/T2Array.h"
 
 class APlayerEntity;
 
@@ -47,7 +48,7 @@ public:
 
     ItemList m_oItems;      // 0x4C
     TFLOAT m_fSpacing;      // 0x60
-    Entry m_aEntries[4];    // 0x64
+    T2Array<Entry, 4> m_aEntries; // 0x64
 };
 
 #endif

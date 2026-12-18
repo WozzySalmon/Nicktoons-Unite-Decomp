@@ -72,34 +72,35 @@ TUnk7F218EAC::~TUnk7F218EAC()
 void TUnk7F218EAC::Unk7F219108()
 {
     // The players with the highest value first.
-    Entry *pEntries = m_aEntries;
     for (TINT i = 0; i < 3; i++) {
         TINT iBest = i + 1;
         TINT iBestValue = -1;
-        Entry oTemp;
         for (TINT j = i + 1; j < 4; j++) {
-            if (pEntries[j].m_iUnk8 > iBestValue) {
-                iBestValue = pEntries[j].m_iUnk8;
+            if (m_aEntries[j].m_iUnk8 > iBestValue) {
+                iBestValue = m_aEntries[j].m_iUnk8;
                 iBest = j;
             }
         }
-        if (pEntries[iBest].m_iUnk8 > pEntries[i].m_iUnk8) {
-            oTemp = pEntries[i];
-            pEntries[i] = pEntries[iBest];
-            pEntries[iBest] = oTemp;
+        Entry &rEntry = m_aEntries[i];
+        Entry &rBest = m_aEntries[iBest];
+        if (rBest.m_iUnk8 > rEntry.m_iUnk8) {
+            Entry oTemp;
+            oTemp = rEntry;
+            rEntry = rBest;
+            rBest = oTemp;
         }
     }
 
     for (TINT k = 0; k < 4; k++) {
-        if (pEntries[k].m_pPlayer) {
-            TUnk7F219740 *pItem = new TUnk7F219740(pEntries[k].m_pPlayer, pEntries[k].m_fUnk4, pEntries[k].m_iUnk8);
+        if (m_aEntries[k].m_pPlayer) {
+            TUnk7F219740 *pItem = new TUnk7F219740(m_aEntries[k].m_pPlayer, m_aEntries[k].m_fUnk4, m_aEntries[k].m_iUnk8);
             pItem->SetAttachment(6, 0);
             m_oItems.PushBack(pItem);
         }
     }
 
     ItemList::Iterator itFirst = m_oItems.Begin();
-    itFirst.Value()->SetAttachment(4, 4);
+    itFirst.Value()->SetAttachment(0, 0);
 
     TFLOAT fHeight = 0.0f;
     TFLOAT fWidth = fHeight;
@@ -111,8 +112,7 @@ void TUnk7F218EAC::Unk7F219108()
         it.Value()->SetDimensions(fItemWidth, fItemHeight + m_fSpacing);
 
         ItemList::Iterator itPrev = it;
-        ++it;
-        ItemList::Iterator itNext = it;
+        ItemList::Iterator itNext = ++it;
         it = itPrev;
         if (itNext != itEnd)
             itPrev.Value()->AddChildTail(itNext.Value());
