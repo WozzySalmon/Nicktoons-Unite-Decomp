@@ -1130,3 +1130,13 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   (`TUnk7F2AECAC *pKeyEntry = ...`) gave the original's order
   (TUnk7F20CD9C `fn_7F20CD9C`, 23 differing to 4; the last 4 were the
   owner's store, written before the black colour's).
+
+- **`andi. rX, rC, 0xff00` on a 16-bit character where ours has
+  `rlwinm rX, rC, 0, 16, 23; cmpwi rX, 0`:** the test `(c & 0xFF00) == 0`
+  was written on a `TWCHAR` read straight from memory (`IS_SPACE(*p)`), so
+  the front end narrows the `&` to a halfword operation, which combine can
+  no longer turn into the record form. Read the character into a `TWCHAR`
+  local first (`while ((wc = *p) != 0 && IS_SPACE(wc) && wc != '\n')`,
+  `wc = *p; if (wc == '\n') ...; if (IS_SPACE(wc)) ...`): the local is
+  promoted to a word, the `&` stays a word `and`, and `andi.` comes back
+  (T2GUIFont's wrapped-text functions, 88 -> 91.5% and 94.7 -> 96.5%).

@@ -798,6 +798,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1100` (new) — a copy into a local whose address is in a saved register: `v = row` goes through a copied register, `GetBasisVector4(i, v)` is all `r1`
 - `regs_loads_stores.md:1113` — which register holding a member array's address is the copy (`addi r30; mr r29,r30`): index the `T2Array` member in the inner loop too, no pointer local
 - `regs_loads_stores.md:1120` — two saved registers swapped between a pointer local reused for two lookups and another local: give the second lookup its own local
+- `regs_loads_stores.md:1134` — `andi. 0xff00` vs `rlwinm; cmpwi` on a 16-bit char: test a `TWCHAR` local, not `*p` (the front end narrows the `&` on a memory read)
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 
