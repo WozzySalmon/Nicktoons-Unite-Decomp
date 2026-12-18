@@ -1159,3 +1159,22 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8634(TINT)`, but only the
   second gave the caller its `mr r3` before `mr r4`. `tools/schedrank.py`
   lists the dependents that only one of the two insns has, with their RTL.
+
+## A store through a pointer before a load from a local
+
+- **When the original stores through a pointer and only then loads a local
+  (whose address was passed to a call), the pointer had no known base for
+  the first scheduling pass.** GCC 2.95's alias analysis
+  (`alias.c`, `base_alias_check`) gives every pseudo set once a base: an
+  argument (`this` and anything computed from it, like `&m_oMember`), a
+  symbol, or the stack. A stack reference never aliases a pointer with a
+  known base, so sched1 moves the local's loads (they feed a multiply, so
+  they have the higher priority) above the stores. A pointer with no base
+  (a pseudo set more than once, loaded from memory, or a call result) may
+  alias anything, so the loads wait for the stores, and the second pass
+  keeps that order. ASSeqState::OnInsertion: the original writes
+  `m_oUnkD0`'s 0x2C/0x30 through `addi r30,r31,0xd0` before reloading the
+  dimensions from the stack; reassigning the pointer in an `if`
+  (diagnostic only) reproduces the original's block exactly, a pointer set
+  once from `&m_oUnkD0` does not. Pointers loaded from members
+  (`m_pText->m_iUnk2C = ...`) behave like the original by themselves.
