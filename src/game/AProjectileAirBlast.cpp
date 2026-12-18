@@ -143,53 +143,49 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
 
     TFLOAT fRemaining = m_fUnk58 - (m_iUnk48 != 0 ? TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk30
                                                   : TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk2C);
+    TFLOAT fOld = m_fUnk54;
     m_fUnk54 -= a_fDeltaTime;
-    if (fRemaining >= m_fUnk54) {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
+    // The blast fires once, in the frame its timer passes fRemaining.
+    if (!(fRemaining >= fOld) && !(fRemaining < m_fUnk54)) {
         TMatrix44 oMatrix;
-        oModel->Unk7F05C25C(m_iUnk50, oMatrix);
-        TVector4 vStart = oMatrix.GetTranslation();
-        TVector4 vDirection(-oMatrix.m_f11, -oMatrix.m_f12, -oMatrix.m_f13, oMatrix.m_f14);
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-            m_iUnk48 != 0 ? lbl_80196E34 : lbl_80196E30, vStart, vDirection, TTRUE);
+        m_pUnk40->GetModelRef()->Unk7F05C25C(m_iUnk50, oMatrix);
+        TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+        vDirection.Negate3(vDirection);
+        TVector4 vStart = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
+        if (m_iUnk48 != 0)
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E34, vStart, vDirection, TTRUE);
+        else
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E30, vStart, vDirection, TTRUE);
     }
 
     TFLOAT fDuration = m_fUnk58 - TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk28;
-    if (fDuration >= m_fUnk54) {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
-        oModel->Unk7F05C5A0(m_fUnk54 / fDuration);
+    if (!(fDuration < m_fUnk54)) {
+        TFLOAT fRatio = m_fUnk54 / fDuration;
+        m_pUnk40->GetModelRef()->Unk7F05C5A0(fRatio);
     }
-
-    // The trace writes the hit distance through fDist.
-    TFLOAT fDist = -1.0f;
-    TFLOAT fRadius = m_fUnk5C * 0.279f;
-
-    TVector4 vDirection;
-    {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
-        oModel->Unk7F05BFBC(vDirection);
-    }
-    vDirection.x = -vDirection.x;
-    vDirection.y = -vDirection.y;
-    vDirection.z = -vDirection.z;
-
-    TMatrix44 oMatrix;
-    {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
-        oModel->Unk7F05C25C(m_iUnk50, oMatrix);
-    }
-    TVector4 vPos(oMatrix.m_f41, oMatrix.m_f42, oMatrix.m_f43, oMatrix.m_f44);
-    vPos.w = fRadius;
 
     TUINT8 aUnk10[0x10];
+    TFLOAT fRadius = m_fUnk5C * 0.279f;
+    // The trace writes the hit distance through fDist.
+    TFLOAT fDist = -1.0f;
+
+    TVector4 vDirection;
+    m_pUnk40->GetModelRef()->Unk7F05BFBC(vDirection);
+    vDirection.Negate3(vDirection);
+
+    TMatrix44 oMatrix;
+    m_pUnk40->GetModelRef()->Unk7F05C25C(m_iUnk50, oMatrix);
+    TVector4 vPos = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
+    vPos.w = fRadius;
+
     TUnk7F068444 *pEntity = TUnk801958E8::ms_pSingleton->Unk7F064424(
         &vPos, &fDist, aUnk10, m_pUnk4C->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pEntity) {
         if ((TUINT)(pEntity->m_iUnk3C - 1) <= 1U) {
-            TVector4 vScaled;
-            vScaled = vDirection * fDist;
-            TVector4 vSum = vPos + vScaled;
-            vSum.w = 1.0f;
+            TVector4 vSum = vPos + vDirection * fDist;
+            // The original writes 1 to the trace start's w here (nothing
+            // reads it afterwards); vSum keeps the radius as its w.
+            vPos.w = 1.0f;
             TObject &oObject = *pEntity->m_pUnk34;
             ANTWorldEntity *pTarget = &static_cast<ANTWorldEntity &>(oObject);
             pTarget->Unk7F084650(static_cast<TObject *>(this), m_iUnk48 != 0 ? 2 : 1, &vSum);
