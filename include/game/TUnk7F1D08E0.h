@@ -18,7 +18,41 @@ struct TUnk7F1D1780 {
     void SetAlpha(TFLOAT a_fAlpha);
 };
 
-class TUnk7F1D2778;
+class TUnk7F1D08E0;
+
+// TUnk7F1D2778 comes first: the unit writes the vtables in the reverse
+// order of the class definitions, and the original has the list's first.
+// One entry of the list (0xBC bytes).
+class TUnk7F1D2778 : public TUnkGUIElement {
+public:
+    TUnk7F1D2778(TUnk7F1D08E0 *a_pOwner) __asm__("fn_7F1D2778");
+    virtual ~TUnk7F1D2778();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Render();
+
+    TBOOL Unk7F1D2A54();
+    void Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0) __asm__("fn_7F1D2A68");
+    TBOOL Unk7F1D3094(TINT a_iUnk);
+    void Unk7F1D3274() __asm__("fn_7F1D3274");
+    void Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour);
+    TBOOL Unk7F1D39B8();
+
+    TUnk7F2AE940 *m_pUnk4C;        // 0x4C: the name
+    TUnk7F2AE940 *m_pUnk50;        // 0x50: the level text
+    TUnk7F2AE5C0 *m_pUnk54;        // 0x54: the picture
+    TUnk7F2AE5C0 *m_pUnk58;        // 0x58
+    TUnk7F2AE5C0 *m_apUnk5C[3];    // 0x5C
+    TUnk7F2AE5C0 *m_apUnk68[3];    // 0x68
+    TVector2 m_aUnk74[3];          // 0x74
+    TFLOAT m_fUnk8C;               // 0x8C
+    TString16 m_strUnk90;          // 0x90
+    TINT m_iUnk9C;                 // 0x9C: the weapon
+    TINT m_iUnkA0;                 // 0xA0
+    TUnk7F1D08E0 *m_pUnkA4;        // 0xA4: the list
+    TString8 m_strUnkA8;           // 0xA8
+    TINT m_iUnkB4;                 // 0xB4
+    TINT m_iUnkB8;                 // 0xB8
+};
 
 // The base of the upgrade lists (0xCC bytes): it owns a row of items
 // (TUnk7F1D2778) and a title, a picture, a pointer and some arrows. The
@@ -81,39 +115,6 @@ public:
     TFLOAT m_fUnkBC;               // 0xBC
     TFLOAT m_fUnkC0;               // 0xC0
     TINT m_iUnkC4;                 // 0xC4
-};
-
-// One entry of the list (0xBC bytes).
-class TUnk7F1D2778 : public TUnkGUIElement {
-public:
-    TUnk7F1D2778(TUnk7F1D08E0 *a_pOwner) __asm__("fn_7F1D2778");
-    virtual ~TUnk7F1D2778();
-    virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Render();
-
-    TBOOL Unk7F1D2A54();
-    void Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0) __asm__("fn_7F1D2A68");
-    TBOOL Unk7F1D3094(TINT a_iUnk);
-    void Unk7F1D3274() __asm__("fn_7F1D3274");
-    void UpdateLevelText() TSTRIPPED;
-    void Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour);
-    TBOOL Unk7F1D39B8();
-
-    TUnk7F2AE940 *m_pUnk4C;        // 0x4C: the name
-    TUnk7F2AE940 *m_pUnk50;        // 0x50: the level text
-    TUnk7F2AE5C0 *m_pUnk54;        // 0x54: the picture
-    TUnk7F2AE5C0 *m_pUnk58;        // 0x58
-    TUnk7F2AE5C0 *m_apUnk5C[3];    // 0x5C
-    TUnk7F2AE5C0 *m_apUnk68[3];    // 0x68
-    TVector2 m_aUnk74[3];          // 0x74
-    TFLOAT m_fUnk8C;               // 0x8C
-    TString16 m_strUnk90;          // 0x90
-    TINT m_iUnk9C;                 // 0x9C: the weapon
-    TINT m_iUnkA0;                 // 0xA0
-    TUnk7F1D08E0 *m_pUnkA4;        // 0xA4: the list
-    TString8 m_strUnkA8;           // 0xA8
-    TINT m_iUnkB4;                 // 0xB4
-    TINT m_iUnkB8;                 // 0xB8
 };
 
 #endif

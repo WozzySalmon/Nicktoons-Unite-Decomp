@@ -41,10 +41,6 @@ const TUINT32 g_uiUnk801974C8 __asm__("lbl_801974C8") = MakeColour(0xFF, 0xFF, 0
 // it is reached through r13 like the original.
 extern TWCHAR lbl_80198208[2];
 
-extern const TWCHAR *g_pwszUnk80195D20 __asm__("lbl_80195D20");
-
-extern const TWCHAR *g_pwszUnk80195D24 __asm__("lbl_80195D24");
-
 // Pack the channels into 0xRRGGBBAA (they are passed by reference, so the
 // locals sit in memory and are read back a byte at a time).
 static inline TUINT32 PackColour(const TINT &a_riR, const TINT &a_riG, const TINT &a_riB, TINT a_iA)
@@ -724,27 +720,26 @@ TBOOL TUnk7F1D2778::Unk7F1D2A54()
     return m_iUnkB8 > 2;
 }
 
-// A function the original linker dropped left these two strings here.
-static TSTRIPPED const TWCHAR *TUnk7F1D2778_StrippedStrings(TBOOL a_bTooWide)
-{
-    if (a_bTooWide)
-        return TS16_LITERAL("\000M\000a\000x\000i\000m\000u\000m\000 \000w\000e\000a\000p\000o\000n\000 \000n\000a\000m\000e\000 \000w\000i\000d\000t\000h\000");
-    return TS16_LITERAL("\000?\000?\000?\000");
-}
+// Two pointers in .sdata; their strings sit here in .rodata.
+const TWCHAR *g_pwszUnk80195D20 __asm__("lbl_80195D20") = TS16_LITERAL("\000M\000a\000x\000i\000m\000u\000m\000 \000w\000e\000a\000p\000o\000n\000 \000n\000a\000m\000e\000 \000w\000i\000d\000t\000h\000");
 
-// Shows m_strUnk90 in the level text and sets the text's width to fit it.
-// Each branch of Unk7F1D3274 calls it: the original has the code twice
-// before the compiler merged the two copies' ends (cross-jumping runs
+const TWCHAR *g_pwszUnk80195D24 __asm__("lbl_80195D24") = TS16_LITERAL("\000?\000?\000?\000");
+
+// Shows the level string in the level text and sets the text's width to
+// fit it. Each branch of Unk7F1D3274 calls it: the original has the code
+// twice before the compiler merged the two copies' ends (cross-jumping runs
 // after scheduling, so each copy's argument setup is scheduled with the
-// rest of its copy).
-inline void TUnk7F1D2778::UpdateLevelText()
+// rest of its copy). It is file-local: the original has no out-of-line
+// copy (an inline member of a class whose vtable this unit writes gets
+// one after the static initialiser, with its 0.75f).
+static inline void UpdateLevelText(TUnk7F1D2778 *a_pThis)
 {
-    const TWCHAR *pText = m_strUnk90.GetString(0);
-    TUnk7F2AE940 *pLabel = m_pUnk50;
+    const TWCHAR *pText = a_pThis->m_strUnk90.GetString(0);
+    TUnk7F2AE940 *pLabel = a_pThis->m_pUnk50;
     pLabel->m_pUnk4C = (void *)pText;
     pLabel->m_iUnk5C = 1;
-    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(m_strUnk90.GetString(0), 0.75f);
-    pLabel = m_pUnk50;
+    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(a_pThis->m_strUnk90.GetString(0), 0.75f);
+    pLabel = a_pThis->m_pUnk50;
     pLabel->m_fUnk34 = fWidth;
     pLabel->m_iUnk5C = 1;
 }
@@ -781,11 +776,11 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     TUnk7F2AECAC *pBar = Unk7F2AECAC("WeaponProgressBar");
     TFLOAT fY = 8.0f;
     TFLOAT fX = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) + fY;
-    const TFLOAT fFrameWidth = 44.0f;
-    const TFLOAT fFrameHeight = 16.0f;
-    const TFLOAT fBarWidth = 40.0f;
-    const TFLOAT fBarHeight = 12.0f;
     for (TINT i = 0; i < 3; i++) {
+        const TFLOAT fFrameWidth = 44.0f;
+        const TFLOAT fFrameHeight = 16.0f;
+        const TFLOAT fBarWidth = 40.0f;
+        const TFLOAT fBarHeight = 12.0f;
         m_apUnk5C[i] = new TUnk7F2AE5C0();
         m_apUnk5C[i]->Unk7F2AE640(fBarWidth, fBarHeight);
         Unk7F2AE710(m_apUnk5C[i], pBar);
@@ -812,7 +807,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     m_pUnk50->SetAttachment(5, 5);
     m_pUnk50->m_iUnk3C = -1;
     m_pUnk50->m_iUnk58 = 1;
-    UpdateLevelText();
+    UpdateLevelText(this);
     AddChildTail(m_pUnk50);
 
     TINT iWeapon = m_iUnk9C;
@@ -896,12 +891,12 @@ void TUnk7F1D2778::Unk7F1D3274()
             m_strUnk90.Format(TS16_LITERAL("\000%\000d\000"), iRemaining);
         else
             m_strUnk90.Format(TS16_LITERAL("\000?\000?\000?\000"));
-        UpdateLevelText();
+        UpdateLevelText(this);
     } else {
         for (TINT i = 0; i <= 2; i++)
             m_apUnk5C[i]->SetDimensions(m_aUnk74[i].x, m_aUnk74[i].y);
         m_strUnk90.Format(TS16_LITERAL("\000\000"));
-        UpdateLevelText();
+        UpdateLevelText(this);
     }
 }
 

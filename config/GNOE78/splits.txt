@@ -3474,6 +3474,8 @@ game/Unk7F1D08E0.cpp:
 	.vmtext     start:0x7F1D08E0 end:0x7F1D3A94
 	.ctors      start:0x7F314F5C end:0x7F314F60
 	.rodata     start:0x800999F8 end:0x80099C88
+	.sdata      start:0x80195D20 end:0x80195D28
+	.sbss       start:0x80197498 end:0x801974CC
 
 game/Unk7F1D3A94.cpp:
 	.vmtext     start:0x7F1D3A94 end:0x7F1D41B4
