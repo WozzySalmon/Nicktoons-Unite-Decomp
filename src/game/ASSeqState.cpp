@@ -367,12 +367,16 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
     TUnk7F2AECAC *pEntry = Unk7F23E918(a_iCharacter);
     pIcon->Unk7F2AE640((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                 (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-        if (a_iUnk == 0) {
-        TVector2 vUV0(pEntry->m_fUnk1C, pEntry->m_fUnk20);
-        TVector2 vUV1(pEntry->m_fUnk24, pEntry->m_fUnk28);
-        TVector2 vUV2(pEntry->m_fUnk2C, pEntry->m_fUnk30);
-        TVector2 vUV3(pEntry->m_fUnk34, pEntry->m_fUnk38);
-        pIcon->Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+    // As in TUnk7F1CE810::Unk7F1CE928: the material is read first and each
+    // UV pair is copied with TVector2's array constructor (a load and a
+    // store per float).
+    if (a_iUnk == 0) {
+        T2GUIMaterial *pMaterial = pEntry->GetMaterial();
+        TVector2 vUV0(&pEntry->m_fUnk1C);
+        TVector2 vUV1(&pEntry->m_fUnk24);
+        TVector2 vUV2(&pEntry->m_fUnk2C);
+        TVector2 vUV3(&pEntry->m_fUnk34);
+        pIcon->Unk7F2AE684(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         if (m_pUnk130 == TNULL) {
             pIcon->m_iUnk2C = a_iUnk;
             pIcon->m_iUnk30 = 6;
@@ -386,11 +390,12 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         }
         m_pUnk130 = pIcon;
     } else {
-        TVector2 vUV0(pEntry->m_fUnk24, pEntry->m_fUnk28);
-        TVector2 vUV1(pEntry->m_fUnk1C, pEntry->m_fUnk20);
-        TVector2 vUV2(pEntry->m_fUnk34, pEntry->m_fUnk38);
-        TVector2 vUV3(pEntry->m_fUnk2C, pEntry->m_fUnk30);
-        pIcon->Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+        T2GUIMaterial *pMaterial = pEntry->GetMaterial();
+        TVector2 vUV0(&pEntry->m_fUnk24);
+        TVector2 vUV1(&pEntry->m_fUnk1C);
+        TVector2 vUV2(&pEntry->m_fUnk34);
+        TVector2 vUV3(&pEntry->m_fUnk2C);
+        pIcon->Unk7F2AE684(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         if (m_pUnk134 == TNULL) {
             pIcon->m_iUnk2C = 2;
             pIcon->m_iUnk30 = 8;
@@ -410,26 +415,29 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         m_oUnk318.Unk7F2AE640((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                     (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
         if (a_iUnk == 0) {
-            TVector2 vUV0(pEntry->m_fUnk1C, pEntry->m_fUnk20);
-            TVector2 vUV1(pEntry->m_fUnk24, pEntry->m_fUnk28);
-            TVector2 vUV2(pEntry->m_fUnk2C, pEntry->m_fUnk30);
-            TVector2 vUV3(pEntry->m_fUnk34, pEntry->m_fUnk38);
-            m_oUnk318.Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+            T2GUIMaterial *pMaterial = pEntry->GetMaterial();
+            TVector2 vUV0(&pEntry->m_fUnk1C);
+            TVector2 vUV1(&pEntry->m_fUnk24);
+            TVector2 vUV2(&pEntry->m_fUnk2C);
+            TVector2 vUV3(&pEntry->m_fUnk34);
+            m_oUnk318.Unk7F2AE684(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         } else {
-            TVector2 vUV0(pEntry->m_fUnk24, pEntry->m_fUnk28);
-            TVector2 vUV1(pEntry->m_fUnk1C, pEntry->m_fUnk20);
-            TVector2 vUV2(pEntry->m_fUnk34, pEntry->m_fUnk38);
-            TVector2 vUV3(pEntry->m_fUnk2C, pEntry->m_fUnk30);
-            m_oUnk318.Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+            T2GUIMaterial *pMaterial = pEntry->GetMaterial();
+            TVector2 vUV0(&pEntry->m_fUnk24);
+            TVector2 vUV1(&pEntry->m_fUnk1C);
+            TVector2 vUV2(&pEntry->m_fUnk34);
+            TVector2 vUV3(&pEntry->m_fUnk2C);
+            m_oUnk318.Unk7F2AE684(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         }
-        m_oUnk318.m_iUnk2C = 1;
-        m_oUnk318.m_iUnk30 = 7;
-        m_oUnk318.m_uiFlags |= 1u;
+        TUnk7F2AE5C0 *pHair = &m_oUnk318;
+        pHair->m_iUnk2C = 1;
+        pHair->m_iUnk30 = 7;
+        pHair->m_uiFlags |= 1u;
         if (a_iUnk == 0)
-            m_oUnk318.GetTransform().SetTranslation(9.0f, 1.0f);
+            pHair->GetTransform().SetTranslation(9.0f, 1.0f);
         else
-            m_oUnk318.GetTransform().SetTranslation(-9.0f, 1.0f);
-        pIcon->AddChildTail(&m_oUnk318);
+            pHair->GetTransform().SetTranslation(-9.0f, 1.0f);
+        pIcon->AddChildTail(pHair);
     }
 }
 
