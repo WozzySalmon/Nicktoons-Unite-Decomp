@@ -907,8 +907,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
                 iResult += 2;
                 TVector4 vecOffset = vecDirection * fT;
                 vecOffset.Negate3();
-                TVector4 vecHit = vecOffset + vecVertex;
-                a_rNormal = a_rcCenter - vecHit;
+                a_rNormal = a_rcCenter - (vecOffset + vecVertex);
                 a_rfDistance = fT;
             }
         }

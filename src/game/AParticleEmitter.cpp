@@ -478,8 +478,7 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
         }
 
         TVector4 vPosition = pParticle->m_vUnk10;
-        TVector4 vStep = pParticle->m_vUnk20 * a_fDeltaTime;
-        vPosition.Add(vStep);
+        vPosition.Add(pParticle->m_vUnk20 * a_fDeltaTime);
         pParticle->SetPosition(vPosition);
         m_pUnkC->m_vUnkB0.Add(vPosition);
 
@@ -572,8 +571,7 @@ void AParticleEmitter::Unk9()
         } else {
             TFLOAT fRadius = Unk7F312088(fMaxDistSq);
             if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-                TVector4 vOffset = m_pUnkC->m_pUnk0->m_vPosition;
-                m_pUnkC->m_vUnkB0.Add(vOffset);
+                m_pUnkC->m_vUnkB0.Add(m_pUnkC->m_pUnk0->m_vPosition);
             }
             m_pUnkC->m_iUnk10 = Unk7F233B20(&m_pUnkC->m_vUnkB0, fRadius);
         }
