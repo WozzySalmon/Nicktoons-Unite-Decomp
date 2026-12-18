@@ -436,7 +436,10 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
         vecHalfExtents.x += 0.01f;
         vecHalfExtents.y += 0.01f;
         vecHalfExtents.z += 0.01f;
-        TFLOAT fDistance = a_rfDistance + 0.01f;
+        // Two statements: as one expression, &aEdgeDirs[1] and [2] swap
+        // registers (GCSE's table size follows the instruction count).
+        TFLOAT fDistance = a_rfDistance;
+        fDistance += 0.01f;
 
         if (!SweptAABBVsAABB(a_rcCenter, a_rcHalfExtents, a_rcDirection, vecCenter, vecHalfExtents, fDistance, 0.0f,
                              TNULL))

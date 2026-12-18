@@ -107,12 +107,12 @@ def qualified_name(symbol):
 
 def labelled_name(text, symbol):
     """`Class::Name` of a function declared `Name(...) __asm__("SYMBOL")` in TEXT (the
-    class is the nearest one opened before the declaration), or None."""
+    class or namespace is the nearest one opened before the declaration), or None."""
     m = re.search(rf"(~?\w+)\s*\([^;{{}}]*\)\s*(?:const\s*)?__asm__\s*\(\s*\"{re.escape(symbol)}\"\s*\)", text)
     if not m:
         return None
     cls = None
-    for c in re.finditer(r"\b(?:class|struct)\s+(\w+)[^;{]*\{", text[: m.start()]):
+    for c in re.finditer(r"\b(?:class|struct|namespace)\s+(\w+)[^;{]*\{", text[: m.start()]):
         # Only a class whose body is still open at the declaration encloses it.
         try:
             end = matching(text, c.end() - 1, "{", "}")
