@@ -199,6 +199,16 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **`v.Set(-v.x, -v.y, -v.z, v.w)`** gives the original's in-place
   `fneg` sequence where a `Negate3()` method call does not.
 
+- **`Negate3(v)` can be right even when the code has no `w`:** `v.Negate3(v)`
+  (`Set(-v.x, -v.y, -v.z, v.w)`) on a vector in the frame loads `w` and stores
+  it back unchanged. Reload deletes that store, then the load, so the final
+  code is the same three `fneg`s as `Negate3()`; but the register `w` got
+  during allocation stayed taken, so floats alive at the same time sit one
+  register further down (`AProjectileWaterCannon::Unk7F189BE0`: the
+  `-0.02f` in `f10`, not `f11`, and the normal's x, y, z in `f12`, `f0`,
+  `f13`). When an in-place negation matches but nearby floats are one
+  register off, try `Negate3(v)`.
+
 <!-- archive: L1681-L1686 -->
 - **A stripped function's float constant can sit before the vtable.** When
   the last function's constant pool ends 4 bytes early, a single stripped
