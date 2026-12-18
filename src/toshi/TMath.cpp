@@ -875,7 +875,6 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
     if (!(fPlaneDist >= -a_fRadius))
         return 0;
 
-    TFLOAT fNegRadius = -a_fRadius;
     a_rfDistance += s_fEpsilon;
     TINT iResult = 0;
 
@@ -896,7 +895,9 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
     }
 
     // The vertices.
-    for (TINT i = 0; i < 3; i++) {
+    TINT i;
+
+    for (i = 0; i < 3; i++) {
         TVector4 vecVertex = *a_ppVertices[i];
         TVector4 vecVertexEnd = vecVertex - vecDirection;
         TINT iNumHits;
@@ -921,36 +922,36 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
 
                 iResult += 2;
                 TVector4 vecOffset = vecDirection * fT;
-                vecOffset.Negate3();
-                a_rNormal = a_rcCenter - (vecOffset + vecVertex);
+                vecOffset.Negate3(vecOffset);
+                TVector4 vecPoint = vecVertex + vecOffset;
+                a_rNormal = a_rcCenter - vecPoint;
                 a_rfDistance = fT;
             }
         }
     }
 
     // The edges.
-    for (TINT i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++) {
         TVector4 vecStart = *a_ppVertices[i];
-        TVector4 vecEnd = *a_ppVertices[(i == 2) ? 0 : i + 1];
-        TVector4 vecEndBack = vecEnd - vecDirection;
+        TINT iNext = i + 1;
+        if (i == 2)
+            iNext = 0;
+        TVector4 vecEnd = *a_ppVertices[iNext];
 
         // The plane through the edge, along the movement.
         TPlane oEdgePlane;
-        oEdgePlane.Unk7F294944(vecStart.AsVector3(), vecEnd.AsVector3(), vecEndBack.AsVector3());
+        oEdgePlane.Unk7F294944(vecStart.AsVector3(), vecEnd.AsVector3(), (vecEnd - vecDirection).AsVector3());
         const TVector3 &rcEdgeNormal = oEdgePlane.m_Normal;
 
-        TFLOAT fEdgeDist = a_rcCenter.x * rcEdgeNormal.x + a_rcCenter.y * rcEdgeNormal.y +
-                           a_rcCenter.z * rcEdgeNormal.z - oEdgePlane.m_fDistance;
+        TFLOAT fEdgeDist = oEdgePlane.GetDistance(a_rcCenter);
 
-        if (a_fRadius < fEdgeDist || fEdgeDist < fNegRadius)
+        if (fEdgeDist > a_fRadius || fEdgeDist < -a_fRadius)
             continue;
 
         // The circle where the sphere cuts that plane.
         TFLOAT fCircleRadius = fn_7F312088(a_fRadius * a_fRadius - fEdgeDist * fEdgeDist);
-        TVector3 vecOffset;
-        vecOffset = rcEdgeNormal * fEdgeDist;
-        TVector4 vecCircleCenter(a_rcCenter.x - vecOffset.x, a_rcCenter.y - vecOffset.y, a_rcCenter.z - vecOffset.z,
-                                 1.0f);
+        TVector4 vecCircleCenter;
+        vecCircleCenter.Set(a_rcCenter.AsVector3() - oEdgePlane.m_Normal * oEdgePlane.GetDistance(a_rcCenter));
         TVector4 vecClosest;
         DistancePointToLineSq(vecCircleCenter, vecStart, vecEnd, vecClosest);
 
@@ -965,7 +966,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
         TINT iAxis1 = 0;
         TINT iAxis2 = 1;
 
-        if (fAbsX > fAbsY && fAbsZ < fAbsX) {
+        if (!(fAbsX <= fAbsY) && !(fAbsX <= fAbsZ)) {
             iAxis1 = 1;
             iAxis2 = 2;
         } else if (!(fAbsY <= fAbsZ)) {
@@ -973,15 +974,14 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
             iAxis2 = 2;
         }
 
-        TVector4 vecTouchEnd = vecDirection + vecTouch;
-        TVector2 vecLine1Start((&vecTouch.x)[iAxis1], (&vecTouch.x)[iAxis2]);
-        TVector2 vecLine1End((&vecTouchEnd.x)[iAxis1], (&vecTouchEnd.x)[iAxis2]);
-        TVector2 vecLine2Start((&vecStart.x)[iAxis1], (&vecStart.x)[iAxis2]);
-        TVector2 vecLine2End((&vecEnd.x)[iAxis1], (&vecEnd.x)[iAxis2]);
+        TVector4 vecTouchEnd = vecTouch + vecDirection;
         TFLOAT fT;
 
-        if (LineVsLine2D(vecLine1Start, vecLine1End, vecLine2Start, vecLine2End, fT) && fT >= 0.0f &&
-            fT < a_rfDistance) {
+        TVector2 vecLine1Start(vecTouch[iAxis1], vecTouch[iAxis2]);
+        TVector2 vecLine1End(vecTouchEnd[iAxis1], vecTouchEnd[iAxis2]);
+        TBOOL bCross = LineVsLine2D(vecLine1Start, vecLine1End, TVector2(vecStart[iAxis1], vecStart[iAxis2]),
+                                    TVector2(vecEnd[iAxis1], vecEnd[iAxis2]), fT);
+        if (bCross && !(fT < 0.0f) && !(fT >= a_rfDistance)) {
             TVector4 vecHit = vecTouch + vecDirection * fT;
             TVector4 vecToStart = vecStart - vecHit;
             TVector4 vecToEnd = vecEnd - vecHit;

@@ -1076,3 +1076,22 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   TVector4 v(rPos);` instead of `TVector4 v(m_vPos);` (copy-init,
   assignment and `Set` give `r0, r9, r11, r10` with the stores scheduled
   w, y, x, z). `AProjectilePopperMine::Unk7F1888E0`'s shield branch.
+- **`fneg f10,f30; ...; fmr f28,f10` where we get one `fneg f28,f30`:**
+  the original negates the same value again later (here inside a loop)
+  instead of keeping a variable: GCSE finds the later `-x` redundant and
+  copies the first result into a new register right after it is made.
+  `if (!(d >= -r)) return 0; ... for (...) if (e < -r) continue;`
+  matched; `TFLOAT fNegR = -r;` used in both places, declared before or
+  after the first test, gave the single `fneg` (TMath::SweptSphereVsTriangle).
+- **A value the original works out again right after a call, with the
+  same loads and multiply-adds, where we keep it in a saved register:**
+  the source wrote the expression twice, usually one inline getter called
+  twice (`TPlane::GetDistance(point)` before the `sqrt` call and again in
+  the circle centre after it). A local holding the value gives the saved
+  register (TMath::SweptSphereVsTriangle).
+- **`v.Negate3(v)` (OpenBarnyard's `Set(-v.x, -v.y, -v.z, v.w)`) on its
+  own vector versus `v.Negate3()` (`x = -x; y = -y; z = -z;`):** the first
+  reads all three components before it writes, so the negated values stay
+  in registers for a following `a + v` and the stores back to `v` are
+  scheduled last; the second interleaves loads and stores. The vertex hit
+  of TMath::SweptSphereVsTriangle matched only with `Negate3(v)`.

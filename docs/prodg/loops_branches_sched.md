@@ -1201,3 +1201,11 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   store into `12(rPoint)`. Only the pointer-arithmetic form gives the
   original's separate pointer that starts at the field's address
   (AZombieBase::Unk7F1A5BB0).
+- **The next vertex of a triangle (`i == 2 ? 0 : i + 1`) as an index
+  select:** the original's `addi r7,ri,1; cmpwi ri,2; bne; li r7,0;
+  slwi r0,r7,2; lwzx r9,rBase,r0` comes from `TINT iNext = i + 1; if (i ==
+  2) iNext = 0; ... a[iNext]`. The conditional written inside the
+  subscript, `a[(i == 2) ? 0 : i + 1]`, is folded into the address and
+  gives a pointer select instead (`mr r7,rBase; beq; add r7,r7,r0;
+  lwz r9,0(r7)`). `i + 1` stays in a saved register for the loop's
+  increment either way (TMath::SweptSphereVsTriangle).

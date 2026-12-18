@@ -25,6 +25,14 @@ public:
     void Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
     void Unk7F294944(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
 
+    // The signed distance of a point from the plane. OpenToshi has a
+    // GetDistance too, but its sum starts at y; TMath::SweptSphereVsTriangle
+    // works this out twice for one plane and point, in this order.
+    TFLOAT GetDistance(const TVector4 &a_rcPoint) const
+    {
+        return TVector3::DotProduct(a_rcPoint.AsVector3(), m_Normal) - m_fDistance;
+    }
+
     // The plane as a vector: the normal, then the distance (OpenToshi's).
     TVector4 &AsVector4() { return *(TVector4 *)this; }
     const TVector4 &AsVector4() const { return *(const TVector4 *)this; }
