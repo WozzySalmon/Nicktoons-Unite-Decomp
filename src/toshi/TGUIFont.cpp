@@ -143,74 +143,72 @@ void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText
     TINT iSpaceWidth = uiSpaceWidth + GetSpacing() + pSpaceGlyph->m_iKerningLeft + pSpaceGlyph->m_iKerningRight;
     TPString16Pool *pPool = TUnk80196050::GetTPString16Pool();
 
-    if (a_rString.Length() > 0) {
-        do {
-            // The spaces before the word: iswspace's, the C locale's below
-            // 0x100.
-            TWCHAR wcChar;
-            TINT iNumSpaces = 0;
-            while (TTRUE) {
-                wcChar = a_rString[iPos];
-                TUINT8 uiSpace = (TUINT8)wcChar;
-                if (((uiSpace >= 9 && uiSpace <= 0xD) || uiSpace == ' ') && !(wcChar & 0xFF00) &&
-                    wcChar != L'\n' && iPos != a_rString.Length()) {
-                    iNumSpaces++;
-                    iPos++;
-                } else
-                    break;
-            }
-
-            // The word.
-            TINT iWordStart = iPos;
-            TINT iWordChars = 0;
-            TINT iWordWidth = 0;
-            TINT iSpacesWidth = iNumSpaces * iSpaceWidth;
-            while (TTRUE) {
-                wcChar = a_rString[iPos];
-                TUINT8 uiChar = (TUINT8)wcChar;
-                if ((((uiChar >= 9 && uiChar <= 0xD) || uiChar == ' ') && !(wcChar & 0xFF00)) ||
-                    wcChar == L'\n' || iPos == a_rString.Length())
-                    break;
-                TINT iCharWidth = 0;
-                TINT iCharHeight = 0;
-                iWordChars++;
-                GetCharacterDimensions(wcChar, iCharWidth, iCharHeight);
+    while (iPos < a_rString.Length()) {
+        // The spaces before the word: iswspace's, the C locale's below
+        // 0x100.
+        TWCHAR wcChar;
+        TINT iNumSpaces = 0;
+        while (TTRUE) {
+            wcChar = a_rString[iPos];
+            TUINT8 uiSpace = (TUINT8)wcChar;
+            if (((uiSpace >= 9 && uiSpace <= 0xD) || uiSpace == ' ') && !(wcChar & 0xFF00) &&
+                wcChar != L'\n' && iPos != a_rString.Length()) {
+                iNumSpaces++;
                 iPos++;
-                iWordWidth += iCharWidth + GetSpacing();
-            }
+            } else
+                break;
+        }
 
-            if (iLineWidth > 0 && iWordWidth + iLineWidth + iSpacesWidth > a_iMaxWidth && a_iMaxWidth >= 0) {
-                // The word starts a new line.
-                if (a_pText)
-                    a_pText->InsertTail(*new TGUIFormattedText::Segment(
-                        (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
-                        TPString16::Create(pPool, a_rString.Mid(iLineStart, iWordStart - iLineStart - iNumSpaces)),
-                        a_eAlignment));
-                iTotalHeight += iLineHeight + m_poData->m_iLineSpacing;
-                iMaxWidth = TMath::Max(iMaxWidth, iLineWidth);
-                iLineStart = iWordStart;
-                iLineHeight = GetFontHeight();
-                iLineWidth = iWordWidth;
-                continue;
-            }
+        // The word.
+        TINT iWordStart = iPos;
+        TINT iWordChars = 0;
+        TINT iWordWidth = 0;
+        TINT iSpacesWidth = iNumSpaces * iSpaceWidth;
+        while (TTRUE) {
+            wcChar = a_rString[iPos];
+            TUINT8 uiChar = (TUINT8)wcChar;
+            if ((((uiChar >= 9 && uiChar <= 0xD) || uiChar == ' ') && !(wcChar & 0xFF00)) ||
+                wcChar == L'\n' || iPos == a_rString.Length())
+                break;
+            TINT iCharWidth = 0;
+            TINT iCharHeight = 0;
+            iWordChars++;
+            GetCharacterDimensions(wcChar, iCharWidth, iCharHeight);
+            iPos++;
+            iWordWidth += iCharWidth + GetSpacing();
+        }
 
-            if (wcChar == L'\n') {
-                iLineWidth += iSpacesWidth + iWordWidth;
-                TINT iEnd = iWordStart + iWordChars;
-                if (a_pText)
-                    a_pText->InsertTail(*new TGUIFormattedText::Segment(
-                        (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
-                        TPString16::Create(pPool, a_rString.Mid(iLineStart, iEnd - iLineStart)), a_eAlignment));
-                iTotalHeight += iLineHeight + m_poData->m_iLineSpacing;
-                iMaxWidth = TMath::Max(iLineWidth, iMaxWidth);
-                iLineStart = iEnd;
-                iPos++;
-                iLineHeight = GetFontHeight();
-                iLineWidth = 0;
-            } else {
-                iLineWidth += iSpacesWidth + iWordWidth;
-            }
-        } while (iPos < a_rString.Length());
+        if (iLineWidth > 0 && iWordWidth + iLineWidth + iSpacesWidth > a_iMaxWidth && a_iMaxWidth >= 0) {
+            // The word starts a new line.
+            if (a_pText)
+                a_pText->InsertTail(*new TGUIFormattedText::Segment(
+                    (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
+                    TPString16::Create(pPool, a_rString.Mid(iLineStart, iWordStart - iLineStart - iNumSpaces)),
+                    a_eAlignment));
+            iTotalHeight += iLineHeight + m_poData->m_iLineSpacing;
+            iMaxWidth = TMath::Max(iMaxWidth, iLineWidth);
+            iLineStart = iWordStart;
+            iLineHeight = GetFontHeight();
+            iLineWidth = iWordWidth;
+            continue;
+        }
+
+        if (wcChar == L'\n') {
+            iLineWidth += iSpacesWidth + iWordWidth;
+            TINT iEnd = iWordStart + iWordChars;
+            if (a_pText)
+                a_pText->InsertTail(*new TGUIFormattedText::Segment(
+                    (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
+                    TPString16::Create(pPool, a_rString.Mid(iLineStart, iEnd - iLineStart)), a_eAlignment));
+            iTotalHeight += iLineHeight + m_poData->m_iLineSpacing;
+            iMaxWidth = TMath::Max(iLineWidth, iMaxWidth);
+            iLineStart = iEnd;
+            iPos++;
+            iLineHeight = GetFontHeight();
+            iLineWidth = 0;
+        } else {
+            iLineWidth += iSpacesWidth + iWordWidth;
+        }
     }
 
     // The last line.
