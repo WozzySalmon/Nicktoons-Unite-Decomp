@@ -429,3 +429,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   is given an 8-byte slot instead (`stw r10,80(r1); stw r11,84(r1)`, then
   `stfs f1,84(r1)`), which moves every register after it (TUnk7F08861C
   `fn_7F0887D8`, 416 to 37 differing).
+- **A stack address used once after a loop sits in a saved register from
+  the function's start (`addi r21,r1,0x58` at the top, `mr r4,r21` at the
+  call) where the original computes it at the call:** GCSE's PRE treats
+  `(plus r31 N)` in the block after a loop as anticipated at the entry
+  and hoists it there ("PRE/HOIST: end of bb 0" in the `-dG` dump). The
+  copy it inserts has no `REG_EQUAL` note, so local-alloc's set-once,
+  used-once rule (`REG_EQUIV`, then the use takes `r31+N` again) never
+  applies and global alloc keeps it in a register. Not solved yet: the
+  original hoists some of these addresses but not others in the same
+  function (AWeaponFoamGloves `Unk7F191A30`, `Unk7F190DB8`; see
+  `docs/units/game/AWeaponFoamGloves.md`).
