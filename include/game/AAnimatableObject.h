@@ -66,7 +66,6 @@ public:
     void KillAllAnimations() __asm__("fn_7F0210AC");
     // Passes a_iUnk on to the model's Unk7F05C010.
     void Unk7F021188(TINT a_iUnk);
-    TFLOAT Unk7F024674() const __asm__("Unk7F024674__12TUnk7F02496C");
     // GCC 2.95 would write these out of line in AAnimatableObject.cpp (it
     // emits every inline member of a class whose vtable it writes); the
     // original has no copies.

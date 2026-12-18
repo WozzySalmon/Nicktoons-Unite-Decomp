@@ -30,3 +30,15 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   Unk03 24 -> 8, AWeaponAirBlaster Unk7F18C500 22 -> 5, TUnk7F2204E4 Unk14
   25 -> 4). The `Add`/`Substract` forms (one and two arguments) kept nothing.
 
+
+## Status after the Unk03 and launch rewrites
+
+- `Unk03` matches (rewritten from the original's code). The launch
+  `Unk7F1776BC` is 27 instructions off, all in its last block: a local
+  that is computed and dropped (the cone bone's offset from the launch
+  point, y and z swapped). The original copies the translation's x and
+  subtracts it after y and z; here x goes first (the copy's x store comes
+  first in the source and the scheduler keeps it there). Tried: copy then
+  `-=`, `Substract`, `GetTranslation(out)`, assignment, `Set` with the
+  swap, a pointer to the local: 27 or worse. The permuter can't parse the
+  `SetUnk20(TVector4(...))` functional cast.

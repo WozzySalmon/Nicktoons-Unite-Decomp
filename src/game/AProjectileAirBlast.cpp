@@ -86,44 +86,32 @@ void AProjectileAirBlast::Unk7F1776BC(ANTWorldEntity *a_pEntity, TINT a_iUnk2, c
     m_iUnk48 = a_iUnk2;
     m_vUnk10 = a_rcTransform.GetTranslation();
 
-    {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
-        oModel->Unk7F05BBDC(a_rcTransform);
-    }
-    {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
-        oModel->Unk7F05C5A0(1.0f);
-    }
+    m_pUnk40->GetModelRef()->Unk7F05BBDC(a_rcTransform);
+    m_pUnk40->GetModelRef()->Unk7F05C5A0(1.0f);
     m_pUnk40->Unk7F021188(1);
-    m_pUnk40->PlayAnimation(lbl_80196E60);
 
-    TFLOAT fTime = m_pUnk40->Unk7F024674();
-    m_fUnk54 = fTime;
-    m_fUnk58 = fTime;
+    TFLOAT fTime = m_pUnk40->PlayAnimation(lbl_80196E60)->Unk7F024674();
+    m_fUnk54 = m_fUnk58 = fTime;
     if (m_iUnk48 != 0) {
         m_fUnk5C = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk34;
-        TVector4 vDirection;
-        vDirection.Multiply(a_rcTransform.AsBasisVector4(BASISVECTOR_FORWARD),
-                            -TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk38);
+        TVector4 vDirection = a_rcTransform.AsBasisVector4(BASISVECTOR_FORWARD) *
+                              -TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk38;
         m_vUnk20 = vDirection;
     } else {
         m_fUnk5C = 1.0f;
     }
 
-    {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
-        TVector4 vColour(m_fUnk5C, m_fUnk5C, m_fUnk5C, 1.0f);
-        oModel->m_vUnk20 = vColour;
-    }
-    {
-        TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
-        TMatrix44 oMatrix;
-        oModel->Unk7F05C25C(m_iUnk50, oMatrix);
-        m_vUnk20.Set(oMatrix.GetTranslation().x - m_vUnk10.x,
-                     oMatrix.GetTranslation().z - m_vUnk10.z,
-                     -(oMatrix.GetTranslation().y - m_vUnk10.y),
-                     oMatrix.GetTranslation().w);
-    }
+    m_pUnk40->GetModelRef()->SetUnk20(TVector4(m_fUnk5C, m_fUnk5C, m_fUnk5C, 1.0f));
+
+    TMatrix44 oMatrix;
+    m_pUnk40->GetModelRef()->Unk7F05C25C(m_iUnk50, oMatrix);
+    // Computed and dropped, as in the original (the offset of the cone's
+    // bone from the launch point, y and z swapped).
+    TVector4 vOffset = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
+    vOffset -= m_vUnk10;
+    TFLOAT fY = vOffset.y;
+    vOffset.y = vOffset.z;
+    vOffset.z = -fY;
 }
 
 void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
