@@ -535,6 +535,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (a label before the final `return bFound;`), not `break`
   (APropInteractable `Unk7F167960`, 28 -> 0).
 
+- **Only the first half of a `while (a && b)` test moved to the bottom:**
+  the 30-instruction limit counts RTL insns from the loop's top, not from
+  the first exit. A second test with a temporary (`it != list.End()`: the
+  `End()` iterator, its destructor and the `li 1; ...; li 0` flag) can end
+  past insn 30, and then only `a` is rotated: `cmpw i,n; bge EXIT` before
+  the loop, the iterator test with its exit at the top of the body, and
+  `cmpw; blt TOP` at the bottom. Writing the test one insn shorter (through
+  a `pList` local, `pList->End()`) put both halves at the bottom
+  (AParticleEmitter slot 9: `it != m_oParticleList.End()`).
+
 - **Why a `while (n-- > 0)` loop keeps its `b TEST` only when unsigned:**
   jump.c first copies the bottom test to the loop's top (the "duplicated
   exit test", `cmpwi; addi; ble EXIT` before the body). The last jump pass,

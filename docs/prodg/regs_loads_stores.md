@@ -265,6 +265,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L1012-L1012 -->
 - **`T::GetSingleton()->F(...)` vs `T::ms_pSingleton->F(...)`:** when the arguments contain calls (`*Owner()->Box()`), an inline `GetSingleton()` call in the object expression is precomputed with them, left to right, so the singleton is loaded first into a saved register (`lwz r30,lbl_801958E8` before the argument's virtual call); a plain `ms_pSingleton->` is loaded last, straight into r3 (ANTCharEntity fn_7F0777E4, AGndMotorComponent fn_7F0B7290).
+- **A global first argument loaded before a later argument's call:** `F(g_pView, n, pOwner->Size(1), m)` (or `((T *)g_pView)->F(...)`) loads `g_pView` into a saved register before the virtual call (arguments are expanded left to right, and at `-O2` a memory argument is copied into a pseudo there). The original loaded it last, straight into r3: the call's result was read into a local first (`TINT iSize = pOwner->Size(1); F(g_pView, n, iSize, m);`, AParticleEmitter slot 9; the same `lwz r3,lbl_80195E70` after `mr r5,r3` is in the other `Unk7F21E884` callers).
 
 <!-- archive: L1013-L1013 -->
 - **An array base kept in a register:** `T &operator[](int i) { T *p = m_aItems; return p[i]; }` makes ProDG keep `&array.m_aItems[0]` (from the constructor loop) in a saved register and index it with `mulli; lwzx base,off`; `return m_aItems[i];` folds the member offset into the index instead (`addi off,off,0x10; lwzx this,off`).
