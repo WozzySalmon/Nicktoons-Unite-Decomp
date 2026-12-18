@@ -1358,6 +1358,12 @@ void APlayerEntity::Unk7F09D4EC(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_
         if (!AABBVsAABB(m_vTranslation, *Unk7F084640(), a_pEntity->m_vTranslation, *a_pEntity->Unk7F084640(), TNULL))
             return;
     } else if (!(fDistance >= m_fUnk80 + a_pEntity->m_fUnk80) && fDistance < a_pQuery->m_fRadius) {
+        // Touching and in range: taken whatever the facing.
+        a_pQuery->m_fUnk0 = fDot;
+        a_pQuery->m_fRadius = fDistance;
+        a_pQuery->m_pBest = a_pEntity;
+        a_pQuery->m_iUnkC = bIgnored;
+        return;
     } else {
         if (!bAnyFacing && fDot <= a_pQuery->m_fUnk0)
             return;
