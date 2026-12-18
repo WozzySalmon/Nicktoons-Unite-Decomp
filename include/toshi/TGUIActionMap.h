@@ -41,6 +41,15 @@ public:
     const TWCHAR *GetActionLabel(TUINT a_uiActions) const;
 
 private:
+    // The mapping of a doodad, or End(). The key is a local of this inline,
+    // so its stack slot comes after the caller's iterator (FindMapping).
+    TArray<Mapping>::Iterator FindDoodad(TINT a_iDoodad)
+    {
+        Mapping oKey;
+        oKey.m_iDoodad = a_iDoodad;
+        return m_aMappings.Find(oKey);
+    }
+
     TSortedArray<Mapping, MappingSortResults> m_aMappings;     // 0x4
     const TWCHAR *m_apLabels[32];        // 0x14
 };

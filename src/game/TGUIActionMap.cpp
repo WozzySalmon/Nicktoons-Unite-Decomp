@@ -37,12 +37,10 @@ void TGUIActionMap::AddActionMapping(TINT a_iDoodad, TUINT a_uiActions)
 
 TINT TGUIActionMap::FindMapping(TINT a_iDoodad) const
 {
-    Mapping oKey;
-    oKey.m_iDoodad = a_iDoodad;
-    TArray<Mapping>::Iterator it = const_cast<TGUIActionMap *>(this)->m_aMappings.Find(oKey);
-    if (it.Index() == m_aMappings.End().Index())
-        return 0;
-    return (*it).m_uiActions;
+    TArray<Mapping>::Iterator it = const_cast<TGUIActionMap *>(this)->FindDoodad(a_iDoodad);
+    if (it != m_aMappings.End())
+        return (*it).m_uiActions;
+    return 0;
 }
 
 // A stripped function's int-to-float constant comes before GetActionLabel's.
