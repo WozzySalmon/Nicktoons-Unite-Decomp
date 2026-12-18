@@ -113,6 +113,10 @@ public:
     // Inserts a_pItem after the root (AModelLoader's copies, whose
     // callers pass only the item).
     void InsertAfter(T *a_pItem);
+    // Empties the list without deleting the items (T2GenericDList::Clear).
+    // AModelLoader's unit has the only copy (0x7F05EC1C); the name is not
+    // known.
+    void Unk7F05EC1C();
 };
 
 template <class T>
@@ -206,6 +210,12 @@ template <class T>
 void T2DList<T>::InsertAfter(T *a_pItem)
 {
     a_pItem->InsertAfter(&m_oRoot);
+}
+
+template <class T>
+void T2DList<T>::Unk7F05EC1C()
+{
+    T2GenericDList::Clear();
 }
 
 template <class T>

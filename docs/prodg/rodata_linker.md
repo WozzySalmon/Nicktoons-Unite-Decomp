@@ -674,3 +674,32 @@ look at what is missing, extra, or in another order:
   instead of an `extern` label, and give the unit that `.data` range in
   `splits.txt`. The strings then land in the unit's `.rodata` and the
   pointers in its `.data` (APropWater's water-level names).
+
+## Findings from linking AModelLoader
+
+- **`.bss`/`.sbss` order:** a unit's zero-initialised objects that need
+  construction (dynamic initialisation, including an array of a class with
+  an empty inline constructor) come first, in definition order, then the
+  plain (POD) ones, in definition order: a POD array defined between two
+  constructed objects still goes after both. AModelLoader's `.bss` is
+  `ms_oClass`, its 100-entry table, its 512 node records, then a 0x20-byte
+  POD array.
+- **A bare `li r0,N; mtctr; bdnz` loop in the static initialiser** is the
+  construction of an N-entry array whose class has an empty inline
+  constructor (AModelLoader's 100-entry material table), not a delay loop.
+- **A 12-byte `.sdata` label:** `.sdata` only takes objects of 8 bytes or
+  less, so a 12-byte dtk label there is more than one object. AModelLoader's
+  `lbl_80195894` holds two string pointers (its loop reads `i <= 1`) and then
+  an unreferenced zero word: an 8-byte array plus a separate 4-byte global.
+- **`TSingleton<T>::ms_pSingleton` first in `.sdata`:** the repository's
+  chosen instance is written after the unit's own `.sdata` objects. An
+  explicit specialisation
+  (`template <> T *TSingleton<T>::ms_pSingleton = TNULL;`) is written at its
+  definition, so define it before the other `.sdata` objects, and after
+  `GetClass` so the static initialiser pair keeps the `GetClass` name.
+- **Template copies in the order the original has them:** a `T2DList`
+  member written as a plain function or an explicit specialisation in the
+  unit is emitted where it is defined. Written as a template member in the
+  header, the repository emits it with the other chosen instances after the
+  unit's functions, in the order they were first needed (AModelLoader's
+  `DeleteAll` and its unnamed `Clear` copy).

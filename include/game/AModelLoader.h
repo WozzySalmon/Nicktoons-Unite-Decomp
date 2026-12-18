@@ -69,6 +69,9 @@ public:
 
     // The 0xC-byte record that points back at a MaterialNode.
     struct TUnk7F05EBF0 : public T2DList<TUnk7F05EBF0>::Node {
+        // Empty, but it gives DeleteAll's delete its null test.
+        ~TUnk7F05EBF0() {}
+
         TUnk7F05EBC4 *m_pMaterial; // 0x8
     };
 
@@ -114,15 +117,12 @@ inline AModelLoader::TUnk7F05EBC4::TUnk7F05EBC4()
 
 inline AModelLoader::TUnk7F05EBC4::~TUnk7F05EBC4() {}
 
-// The 100-iteration delay in the file's static initialiser.
+// The 4-byte .sbss object before the material lists (AModelInstance
+// reads and sets it as a flag). Its constructor emits nothing, but it
+// places the object with the constructed statics (before the lists).
 struct TUnk7F05EDC4 {
-    TUnk7F05EDC4() TSTRIPPED;
+    TUnk7F05EDC4() {}
+    TINT m_iUnk0;
 };
-
-inline TUnk7F05EDC4::TUnk7F05EDC4()
-{
-    for (TINT i = 0; i < 0x64; i++)
-        ;
-}
 
 #endif

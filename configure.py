@@ -1029,7 +1029,7 @@ config.libs = [
             Object(NonMatching, "game/ANickToonsWorldState.cpp"),
             Object(NonMatching, "game/Unk7F11C6BC.cpp"),
             Object(Matching, "game/APropPlatform.cpp"),
-            Object(NonMatching, "game/AModelLoader.cpp"),
+            Object(Matching, "game/AModelLoader.cpp"),
             Object(NonMatching, "game/Unk7F05EF50.cpp"),
             Object(Matching, "game/Unk7F060420.cpp"),
             Object(NonMatching, "game/Unk7F060754.cpp"),

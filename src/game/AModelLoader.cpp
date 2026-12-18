@@ -38,44 +38,29 @@ extern TBOOL (*lbl_801960D8)(void *, void *) __asm__("lbl_801960D8");
 TClass AModelLoader::ms_oClass("AModelLoader", &TObject::ms_oClass, AModelLoader::CreateTObject,
                                AModelLoader::CreateTObjectInPlace, AModelLoader::InitialiseClass,
                                AModelLoader::DeinitialiseClass, 0x10000, sizeof(AModelLoader), 4);
-static TUnk7F05EDC4 s_oDelay __asm__("lbl_80197338");
+// The TRB material table of 100 entries and the 512 material records.
+TUnk8010DBA0 s_aMaterialEntries[100] __asm__("lbl_8010DBA0");
+TUnk7F05EDC4 s_oUnk80197338 __asm__("lbl_80197338");
+AModelLoader::TUnk7F05EBC4 s_aNodes[0x200] __asm__("lbl_80114F40");
 // The 0x20-byte .bss object that follows the material node array (its end).
 TUINT8 s_aUnk80125740[0x20] __asm__("lbl_80125740");
-// The 512 material records and the TRB material table of 100 entries.
-AModelLoader::TUnk7F05EBC4 s_aNodes[0x200] __asm__("lbl_80114F40");
-TUnk8010DBA0 s_aMaterialEntries[100] __asm__("lbl_8010DBA0");
 static T2DList<AModelLoader::TUnk7F05EBC4> s_oFreeMaterials __asm__("lbl_8019733C");
 static T2DList<AModelLoader::TUnk7F05EBC4> s_oMaterialList __asm__("lbl_80197344");
 static T2DList<AModelLoader::TUnk7F05EBF0> s_oRefList __asm__("lbl_8019734C");
-extern const TCHAR *s_apNames[2] __asm__("lbl_80195894");
-extern TINT s_iNumRefNodes __asm__("lbl_8019588C");
-extern TMaterial *s_pDefaultMaterial __asm__("lbl_80195890");
 
 // The first global symbol of the unit names its two static initialiser
 // wrappers (_GLOBAL_.I/.D.GetClass), as in the original.
 TClass *AModelLoader::GetClass() const { return &ms_oClass; }
 
-// The T2DList copies ProDG emitted for these node types.
-
-// The out-of-line copy of T2DList<AModelLoader::TUnk7F05EBC4>::Clear (its
-// name is unknown) that the destructor below calls.
-static void Unk7F05EC1C(T2DList<AModelLoader::TUnk7F05EBC4> *a_pList)
-    __asm__("Unk7F05EC1C__t7T2DList1ZQ212AModelLoader12TUnk7F05EBC4");
-
-static void Unk7F05EC1C(T2DList<AModelLoader::TUnk7F05EBC4> *a_pList)
-{
-    a_pList->Clear();
-}
-
-// The out-of-line DeleteAll of the reference list.
-template <> void T2DList<AModelLoader::TUnk7F05EBF0>::DeleteAll()
-{
-    while (!IsEmpty()) {
-        AModelLoader::TUnk7F05EBF0 *pNode = PopFront();
-        if (pNode)
-            TFree(pNode);
-    }
-}
+// After GetClass: as the first global definition, the specialisation would
+// name the static initialiser wrappers instead of GetClass.
+template <> AModelLoader *TSingleton<AModelLoader>::ms_pSingleton = TNULL;
+TINT s_iNumRefNodes __asm__("lbl_8019588C") = 10;
+TMaterial *s_pDefaultMaterial __asm__("lbl_80195890") = TNULL;
+// The materials made with blend mode 5/4/3 when their texture has alpha.
+const TCHAR *s_apNames[2] __asm__("lbl_80195894") = { "SB_VolLight", "SB_Caustics" };
+// A zero word after the names that no code reads.
+TINT s_iUnk8019589C __asm__("lbl_8019589C") = 0;
 
 TObject *AModelLoader::CreateTObject() { return new AModelLoader(); }
 TObject *AModelLoader::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AModelLoader(); }
@@ -133,7 +118,7 @@ AModelLoader::AModelLoader()
 
 AModelLoader::~AModelLoader()
 {
-    Unk7F05EC1C(&s_oFreeMaterials);
+    s_oFreeMaterials.Unk7F05EC1C();
     TMaterial *pDefault = s_pDefaultMaterial;
     if (pDefault) {
         pDefault->OnDestroy();

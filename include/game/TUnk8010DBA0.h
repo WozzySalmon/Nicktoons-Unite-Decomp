@@ -8,6 +8,10 @@
 // 0x48; records 2 and 3 are the two texture names.
 class TUnk8010DBA0 {
 public:
+    // Empty: the static initialiser's bare 100-step loop is the table's
+    // construction (AModelLoader's unit).
+    TUnk8010DBA0() {}
+
     TCHAR m_szName[0x48];    // 0x0
     TCHAR m_aNames[7][0x20]; // 0x48
 };

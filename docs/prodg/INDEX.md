@@ -139,6 +139,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:486` (L2227-L2231) — With plain `TUINT32` fields in the mem-initialiser list, the same stores
 - `ctors_dtors_abi.md:493` (L2232-L2237) — A struct used both ways may be two types in the original: the slider's
 - `ctors_dtors_abi.md:502` (L2266-L2271) — `delete[] p` of items with a destructor, even an empty inline one, reads
+- `ctors_dtors_abi.md:508` — `delete p` of a class with an empty inline destructor tests `p` first; without one it calls `TFree` directly
 - `ctors_dtors_abi.md:510` (L2272-L2281) — An empty inline constructor on the items matters even when the `new T[n]`
 - `ctors_dtors_abi.md:523` (L2346-L2354) — Pointer-out stand-ins for by-value returns.
 - `ctors_dtors_abi.md:534` (L2355-L2362) — **A discarded by-value class result: a destructor puts its slot address in
@@ -245,6 +246,11 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:651` — A literal a dropped function shared with a later one sits at the dropped function's place (strings go out once per unit, at first use)
 - `rodata_linker.md:659` — Function-local `static const` float: its word comes before later literals, its `lis` is held early
 - `rodata_linker.md:671` — array of string pointers in `.data` (exit 99): file-static array plus the unit's `.data` split
+- `rodata_linker.md:680` — `.bss`/`.sbss` order: constructed objects first, then PODs, each in definition order
+- `rodata_linker.md:687` — bare `li r0,N; mtctr; bdnz` in the static initialiser: an N-entry array of a class with an empty constructor
+- `rodata_linker.md:690` — a 12-byte `.sdata` label is several objects (`.sdata` takes 8 bytes or less)
+- `rodata_linker.md:694` — `ms_pSingleton` first in `.sdata`: explicit specialisation, defined after `GetClass`
+- `rodata_linker.md:700` — template copies in the original order: template members in the header, not explicit specialisations in the unit
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 

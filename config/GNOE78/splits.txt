@@ -841,6 +841,9 @@ game/AModelLoader.cpp:
 	.ctors      start:0x7F314A38 end:0x7F314A3C
 	.dtors      start:0x7F315324 end:0x7F315328
 	.rodata     start:0x8004F478 end:0x8004F588
+	.bss        start:0x8010DB70 end:0x80125760
+	.sdata      start:0x80195888 end:0x801958A0
+	.sbss       start:0x80197338 end:0x80197354
 
 game/Unk7F05EF50.cpp:
 	.vmtext     start:0x7F05EF50 end:0x7F060420

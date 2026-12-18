@@ -505,6 +505,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `n * size + 8` and stores the count. Without a destructor `delete[]` is a
   plain free of `p`. So an empty loop before `TFree(p - 8)` means the item
   type declares a destructor.
+- `delete p` of a class with a destructor, even an empty inline one, tests
+  `p` first (`mr. r3,r3; beq` around the `TFree` call); without one it calls
+  `TFree` straight away. AModelLoader's `T2DList<TUnk7F05EBF0>::DeleteAll`
+  has the test, so the node type declares `~TUnk7F05EBF0() {}`.
 
 <!-- archive: L2272-L2281 -->
 - An empty inline constructor on the items matters even when the `new T[n]`
