@@ -48,7 +48,7 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F079B10"); // slot 11
     virtual void Unk7F082814(TBOOL a_bOn); // slot 19
     virtual void Unk7F083C50(); // slot 22
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F07AF30"); // slot 25
+    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual bool Unk7F08466C(); // slot 41

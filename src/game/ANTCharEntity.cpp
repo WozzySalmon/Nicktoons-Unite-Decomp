@@ -581,8 +581,13 @@ void ANTCharEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         case 0x14:
             m_iUnk2B0 = 0;
             break;
+        // Two cases with the same body: jump2 merges them with case 1's,
+        // but before that the extra copy's reads of this keep it ahead of
+        // a_iState in global allocation (this in r31, as in the original).
         case 2:
         case 3:
+            pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            break;
         case 0xB:
         case 0xE:
         case 0x16:
