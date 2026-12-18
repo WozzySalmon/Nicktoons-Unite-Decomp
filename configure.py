@@ -1253,7 +1253,7 @@ config.libs = [
             Object(Matching, "toshi/TPString8.cpp"),
             Object(Matching, "toshi/TScheduler.cpp"),
             Object(Matching, "toshi/TShader.cpp"),
-            Object(NonMatching, "toshi/TTextureFactory.cpp"),
+            Object(Matching, "toshi/TTextureFactory.cpp"),
             Object(Matching, "toshi/TTextureResource.cpp"),
             Object(Matching, "toshi/TTransformObject.cpp"),
             Object(Matching, "toshi/TVertexFactoryResourceInterface.cpp"),

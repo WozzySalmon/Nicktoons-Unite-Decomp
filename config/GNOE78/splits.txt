@@ -5188,6 +5188,7 @@ toshi/TTextureFactory.cpp:
 	.ctors      start:0x7F3151A8 end:0x7F3151AC
 	.dtors      start:0x7F315A30 end:0x7F315A34
 	.rodata     start:0x800AF3C8 end:0x800AF4E8
+	.bss        start:0x801332A0 end:0x801332D0
 
 toshi/TTextureResource.cpp:
 	.vmtext     start:0x7F2A7224 end:0x7F2A73BC

@@ -104,7 +104,7 @@ TBOOL TGUITextureAnimationBlock::Save(PPropertyWriter *a_pWriter)
 
     TNodeList<TGUITextureSection>::Iterator it = pSections->Begin();
     TNodeList<TGUITextureSection>::Iterator itEnd = pSections->End();
-    for (; it != itEnd; it++) {
+    for (; it != itEnd; ++it) {
         TGUITextureSection *pSection = it;
         if (pSection->GetClass() != &TGUITextureAnimation::ms_oClass)
             continue;

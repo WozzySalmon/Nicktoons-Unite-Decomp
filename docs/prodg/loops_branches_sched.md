@@ -308,7 +308,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   instead of the fields. They give the same instructions, but six calls
   took `TUnk80195960::Unk7F072400`'s fade loop from about 79 to over 100
   and it matched; the original moved nothing in its two loops with float
-  work, while its smaller loops kept their interblock motion.
+  work, while its smaller loops kept their interblock motion. Likewise
+  `TTextureFactory::Dump` (75 to over 100 with OpenBarnyard's
+  `NameEntry::GetName()`/`GetTexture()`, an inline wrapper for the trace
+  call, and `TNodeList::Iterator::Get()`/`IsNull()` behind its operators).
   `tools/scheddump.sh SRC FUNC` prints
   each region's blocks and estimated size, the block probabilities
   (speculative motion needs 40 or more) and the motion count. The whole

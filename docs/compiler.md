@@ -170,10 +170,9 @@ instructions for the second loop pass, haifa-sched's 100 instructions and
 notes for an interblock region); the other functions of those files have
 no loop or region the switch could change, so "breaks nothing" proves
 nothing; and the switches break 26 (`-fno-rerun-loop-opt`) and 4
-(`-fno-sched-interblock`) matching Toshi functions elsewhere. `Dump` even
-matches with the plain flags once OpenBarnyard's inline accessors add the
-missing notes (but that iterator change breaks another unit; see
-`config/GNOE78/attempts.tsv`). So give a unit a flag only for a code shape
+(`-fno-sched-interblock`) matching Toshi functions elsewhere. `Dump` matches
+with the plain flags once OpenBarnyard's inline accessors add the missing
+notes (`include/toshi/TNodeList.h`). So give a unit a flag only for a code shape
 that no source can produce without it, as `-ffast-math` has above.
 
 ## Useful references

@@ -10,6 +10,9 @@
 // toshi/TString.cpp).
 void Unk7F2A0A54(const TString8 &a_rString) __asm__("fn_7F2A0A54");
 
+// The debug print (OpenBarnyard's TTRACE) as an inline wrapper.
+static inline void TDebugPrint(const TString8 &a_rString) { Unk7F2A0A54(a_rString); }
+
 TDEFINE_CLASS_NORUNTIME(TTextureFactory, TResource, 0x10000, 1);
 
 TTextureFactory::~TTextureFactory()
@@ -24,8 +27,8 @@ void TTextureFactory::Dump() const
         for (TNodeList<NameEntry>::Iterator it = pList->Begin(); it != pList->End(); it++) {
             NameEntry *pEntry = it;
             TString8 strText;
-            Unk7F2A0A54(strText.Format("[%d] Texture [%s]: W=%d , H=%d\n", uiTexIndex++, pEntry->m_szName,
-                                       pEntry->m_pTexture->GetWidth(), pEntry->m_pTexture->GetHeight()));
+            TDebugPrint(strText.Format("[%d] Texture [%s]: W=%d , H=%d\n", uiTexIndex++, pEntry->GetName(),
+                                       pEntry->GetTexture()->GetWidth(), pEntry->GetTexture()->GetHeight()));
         }
     }
 }

@@ -43,16 +43,31 @@ public:
         Iterator(T *a_pPtr) : m_pPtr(a_pPtr) {}
         ~Iterator() {}
 
-        T *operator->() const { return m_pPtr; }
-        operator T *() const { return m_pPtr; }
+        // OpenBarnyard's and OpenJPOG's accessors, which the operators use.
+        // Their inline notes count toward haifa-sched's 100-insn region
+        // limit: TTextureFactory::Dump's loop is only over it (no
+        // interblock motion, as in the original) with them.
+        T *Get() const { return m_pPtr; }
+        TBOOL IsNull() const { return m_pPtr == TNULL; }
+        T *operator->() const { return Get(); }
+        operator T *() const { return Get(); }
         // OpenBarnyard's TNodeList::Iterator has these; the particle-list
         // loops compare iterators with == (game/AShieldVlad.cpp).
         TBOOL operator==(const Iterator &a_rOther) const { return m_pPtr == a_rOther.m_pPtr; }
         // Checks for TNULL (FindInterface's loop does).
         void operator++(TINT)
         {
+            if (!IsNull())
+                m_pPtr = m_pPtr->Next();
+        }
+        // The prefix form tests the pointer itself: with IsNull,
+        // TGUITextureAnimationBlock::Save's loop has two more insns at GCSE
+        // and its spill slots come out in another order.
+        Iterator &operator++()
+        {
             if (m_pPtr)
                 m_pPtr = m_pPtr->Next();
+            return *this;
         }
         void operator--(TINT)
         {

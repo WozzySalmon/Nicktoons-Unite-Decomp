@@ -17,6 +17,10 @@ class TTextureFactory : public TResource {
 public:
     class NameEntry : public TNodeList<NameEntry>::TNode {
     public:
+        // OpenBarnyard's accessors (Dump uses them).
+        const TCHAR *GetName() const { return m_szName; }
+        TTextureResource *GetTexture() const { return m_pTexture; }
+
         TCHAR m_szName[50];            // 0xC
         TTextureResource *m_pTexture;  // 0x40
     };
