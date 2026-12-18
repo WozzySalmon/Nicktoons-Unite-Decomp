@@ -714,3 +714,12 @@ look at what is missing, extra, or in another order:
   link. Declare the real constructor and destructor (`T(); ~T();`) and let
   the owner construct and destroy the member (APropStamper's collision
   cache).
+- **A `.sdata` pointer to one of the unit's strings** is a global defined
+  in the unit (`const TWCHAR *g_p = L"...";`, not `extern`): the string is
+  written to `.rodata` where the definition stands, between the strings of
+  the functions around it. When the unit is switched to `Matching` with the
+  pointer only declared, the auto `.sdata` split needs the string's label
+  and `tools/check_link.py` reports `needs lbl_8009...` that no object
+  defines (game/Unk7F1D08E0's weapon-name width text and `"???"`, which a
+  `TSTRIPPED` stand-in held until then). Give the unit the pointers'
+  `.sdata` range.

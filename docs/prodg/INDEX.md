@@ -255,6 +255,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:694` — `ms_pSingleton` first in `.sdata`: explicit specialisation, defined after `GetClass`
 - `rodata_linker.md:700` — template copies in the original order: template members in the header, not explicit specialisations in the unit
 - `rodata_linker.md:710` — an empty inline constructor standing in for the real out-of-line one is emitted as a 4-byte `blr`: declare the real constructor and destructor
+- `rodata_linker.md:717` — a `.sdata` pointer to a unit string is a global defined in the unit (check_link `needs lbl_8009...` from the auto `.sdata` split)
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 
