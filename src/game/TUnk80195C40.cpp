@@ -210,6 +210,7 @@ void TUnk80195C40::Unk7F1952B4()
     m_oUnk4.m_oGroups.Push(TUnk7F194918Group(1, &m_oUnk4.m_aGroup1[0]));
     m_oUnk4.m_oGroups.Push(TUnk7F194918Group(2, &m_oUnk4.m_aGroup2[0]));
     m_oUnk4.m_oGroups.Push(TUnk7F194918Group(3, &m_oUnk4.m_aGroup3[0]));
+    Unk7F1966F4();
 }
 
 void TUnk80195C40::Unk7F195E80()
