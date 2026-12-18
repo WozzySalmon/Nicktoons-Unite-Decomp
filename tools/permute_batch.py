@@ -94,7 +94,19 @@ def run_one(item, seconds, threads):
         str(threads),
     ]
     t0 = time.time()
-    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=seconds + 180)
+    try:
+        p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=seconds + 180)
+    except subprocess.TimeoutExpired:
+        # One stuck run (a slow setup compile, or the batch was paused)
+        # shouldn't end the whole batch.
+        return {
+            "status": "SKIP",
+            "elapsed": time.time() - t0,
+            "base_diff": item["ndiff"],
+            "best_diff": item["ndiff"],
+            "detail": f"timed out after {seconds + 180} s",
+            "best_file": None,
+        }
     elapsed = time.time() - t0
     out = (p.stdout or "") + "\n" + (p.stderr or "")
     lines = [l.strip() for l in out.splitlines() if l.strip()]
