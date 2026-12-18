@@ -25,8 +25,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - `fn_7F046A64` is now `TUnk7F046A64::Remove`, a non-static member of the
   renderer's resource-tree class (the object the caller passes as `this`).
   Its body is `TNodeTree<TResource>::Remove` with the "move children to the
-  parent" flag (a `Remove` and `Insert` for each child); it is no longer a
-  stub, though its instruction order and register allocation still differ.
+  parent" flag (a `ReInsert` for each child). It matches with the node as a
+  reference (no null check on its base), the new parent worked out before
+  the child is read (otherwise a copy of the base is hoisted between the
+  loop's copied test and its body, and the last jump pass cannot turn that
+  copy into the original's `b` to the bottom test), the root compared first,
+  and the generic `TNodeTree<T>::Remove` tail (`m_Parent` read directly,
+  `m_Next` stored through a `TNode *`).
 
 <!-- archive: L9149-L9155 -->
 - Both loops over `m_llSections3C` use
@@ -55,8 +60,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `filter->m_pNext == filter` test and `Remove()` are written with real
   members. The allocator vtable is declared as a `TUnk800AEA30` object and
   the lookup result as `TUnk7F05F25C`; no casts between unrelated types
-  remain. `TUnk7F046A64::Remove` now delegates the unlink to
-  `TNodeTree<TResource>::Remove`/`Insert` instead of hand-writing it.
+  remain.
 
 <!-- archive: L9173-L9182 -->
 - ProDG's member-function pointers are 8 bytes while the original's callback

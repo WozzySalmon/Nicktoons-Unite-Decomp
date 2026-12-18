@@ -552,6 +552,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   for, while, `0 < i--`, `!(i-- <= 0)`, `--i >= 0` and the parameter as
   the counter all keep the copy.
 
+- **The copied test also stays when anything sits between it and the
+  body:** the cross-jump needs the bottom test's branch to go to the
+  instruction right after the top copy (`jump_back_p`). An invariant that
+  the loop pass hoists lands there (after the copy, before the loop's
+  start), so the loop keeps `lwz; cmpwi; beq EXIT; mr rA,rB; BODY` instead
+  of the original's `b TEST`. In `TUnk7F046A64::Remove`
+  (game/ATerrainInterface.cpp) `T *pAttached = node.Child();` as the body's
+  first statement left such a copy of the node's base address (`mr
+  r26,r27`); reading the child after the other statement that uses the base
+  (the new parent) removed it and gave `b TEST` (98 -> 9 differ).
+
 - **A search loop the loop pass skips (`mulli` on every pass, invariants
   reloaded, the first element tested before the loop with `i = 0` folded):**
   `for (i = 0; i < 16; i++) { if (a[i].f == x) { ...; break; } }`. The

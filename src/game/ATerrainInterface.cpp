@@ -293,43 +293,47 @@ ATerrainSection::~ATerrainSection()
     ATerrainInterface::GetSingleton()->Unk7F0465F0(m_pNode2950);
 }
 
-// TNodeTree<TResource>::Remove with the "move children to the parent" flag.
-// GCC writes this inline function after the static initialiser, as in the
-// original. The first argument is the tree (renderer+0x13C). Not matching
-// yet: the original converts the tree to its root node with a null check
-// (`tree ? tree - 4 : 0`) and keeps the node in r28.
+// TNodeTree<TResource>::Remove with the "move children to the parent" flag
+// (OpenBarnyard's loop, with the new parent worked out before the child is
+// read and the root compared first). GCC writes this inline function after
+// the static initialiser, as in the original. The first argument is the tree
+// (renderer+0x13C).
 inline TResource *TUnk7F046A64::Remove(TResource *a_pNode, TBOOL a_bFlag)
 {
-    TNodeTree<TResource> *pTree = a_pNode->Tree();
-    if (pTree != TNULL) {
-        if (pTree != this)
-            return a_pNode;
+    TResource &node = *a_pNode;
+    TNodeTree<TResource> *nodeRoot = node.Tree();
+    if (nodeRoot != TNULL) {
+        if (nodeRoot != this)
+            return &node;
         m_Count -= 1;
     }
     if (a_bFlag == TTRUE) {
-        while (a_pNode->Child() != TNULL) {
+        // Move the children of the node to its parent (or to the root).
+        while (node.Child() != TNULL) {
             TResource *pNewParent =
-                (a_pNode->Parent() == a_pNode->Tree()->GetRoot()) ? TNULL : a_pNode->Parent();
-            ReInsert(pNewParent, a_pNode->Child());
+                ((node.Tree() ? node.Tree()->GetRoot() : TNULL) == node.Parent()) ? TNULL : node.Parent();
+            TResource *pAttached = node.Child();
+            ReInsert(pNewParent, pAttached);
         }
     }
-    TResource *pParent = a_pNode->m_Parent;
+    TResource *pParent = node.m_Parent;
     if (pParent != TNULL) {
-        if (pParent->Child() == a_pNode) {
-            if (a_pNode->Next() == a_pNode)
+        if (pParent->Child() == &node) {
+            if (node.Next() == &node)
                 pParent->m_Child = TNULL;
             else
-                pParent->m_Child = a_pNode->Next();
+                pParent->m_Child = node.Next();
         }
-        a_pNode->m_Parent = TNULL;
+        node.m_Parent = TNULL;
     }
-    a_pNode->m_Prev->m_Next = a_pNode->m_Next;
-    a_pNode->m_Next->m_Prev = a_pNode->m_Prev;
-    TNode *pNode = a_pNode;
-    pNode->m_Next = a_pNode;
-    a_pNode->m_Tree = TNULL;
-    a_pNode->m_Prev = a_pNode;
-    return a_pNode;
+    node.m_Prev->m_Next = node.m_Next;
+    node.m_Next->m_Prev = node.m_Prev;
+    // As in TNodeTree<T>::Remove, m_Next is stored through the node's base.
+    TNode *pNode = &node;
+    pNode->m_Next = &node;
+    node.m_Prev = &node;
+    node.m_Tree = TNULL;
+    return &node;
 }
 
 static TSTRIPPED TFLOAT ATerrainInterface_StrippedMinusOne() { return -1.0f; }
