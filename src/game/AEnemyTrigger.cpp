@@ -239,32 +239,28 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069AA8(*pIEnemyWaves, "EnemyWavesCount");
 }
 
+// NonMatching: 38 differ. The original keeps the vector's data pointer
+// (not the wave's address) across the last block's calls and adds the
+// index again for each store; here CSE keeps the wave's address.
 void AEnemyTrigger::Unk7F084654()
 {
-    AEnemyTriggerWaveVector *pWaves = &m_oWaves;
-    for (TINT i = 0; i < pWaves->m_iNumElements; i++) {
-        TUnk7F0C84BC *pWave = &(*pWaves)[i];
-        if (pWave->m_pUnk40 != TNULL) {
-            TPString8 str = TPString8::Create(TUnk80196050::GetTPString8Pool(), (const TCHAR *)pWave->m_pUnk40, 0);
-            pWave->m_pUnk40 = ANTWorldEntity::Unk7F0835F0(str);
-        }
-        pWave = &(*pWaves)[i];
-        void *pEntity = pWave->m_pUnk40;
+    for (TINT i = 0; i < m_oWaves.Size(); i++) {
+        // The wave's name, then the entity it names.
+        if (m_oWaves.At(i).m_pUnk40 != TNULL)
+            m_oWaves.At(i).m_pUnk40 = ANTWorldEntity::Unk7F0835F0(
+                TPString8::Create(TUnk80196050::GetTPString8Pool(), (const TCHAR *)m_oWaves.At(i).m_pUnk40, 0));
+        void *pEntity = m_oWaves.At(i).m_pUnk40;
         if (pEntity == TNULL && m_szUnk1C0 != 0) {
-            TPString8 str = TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnk1C0, 0);
-            pEntity = ANTWorldEntity::Unk7F0835F0(str);
-            if (pEntity != TNULL)
-                pWave->m_pUnk40 = pEntity;
+            ANTWorldEntity *pFound =
+                ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnk1C0, 0));
+            if (pFound != TNULL)
+                m_oWaves.At(i).m_pUnk40 = pFound;
         }
-        pWave = &(*pWaves)[i];
-        TINT iStrLen = pWave->m_strUnk34.GetString8().m_iStrLen;
-        if (iStrLen == 0) {
-            pWave->m_pUnk38 = TNULL;
-        } else {
-            TPString8 str = TPString8::Create(TUnk80196050::GetTPString8Pool(),
-                                              pWave->m_strUnk34.GetString8().m_pBuffer, 0);
-            pWave->m_pUnk38 = ANTWorldEntity::Unk7F0835F0(str);
-        }
+        if (!((const TString8 *)m_oWaves.At(i).m_strUnk34)->IsEmpty())
+            m_oWaves.At(i).m_pUnk38 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(
+                TUnk80196050::GetTPString8Pool(), ((const TString8 *)m_oWaves.At(i).m_strUnk34)->m_pBuffer, 0));
+        else
+            m_oWaves.At(i).m_pUnk38 = TNULL;
     }
     m_szUnk1C0 = 0;
 }

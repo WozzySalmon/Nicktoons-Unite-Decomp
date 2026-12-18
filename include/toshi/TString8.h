@@ -55,6 +55,7 @@ public:
     void Truncate(TINT a_iLength);                               // fn_7F2A0C34
 
     TINT Length() const { return m_iStrLen; }
+    TBOOL IsEmpty() const { return m_iStrLen == 0; }
     // The last a_iCount characters (inline: the call is to Mid). Toshi 2.0's
     // Right takes the first index instead. Defined after Length() so that
     // Length() is inlined into it.
