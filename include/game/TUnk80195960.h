@@ -25,6 +25,18 @@ public:
     ANTWorldEntity *m_pEntity; // 0x08: the entity (a pointer to this node is at its 0xBC)
     TFLOAT m_fValue; // 0x0C: the entity's slot 23 gets it
     TINT m_iUnk10; // 0x10: set while the entity is touched
+
+    // TUnk80195960::Unk7F072400 reads and writes the node through these. They
+    // give the same instructions as the fields, but each call adds notes to
+    // the RTL, and with them its fade loop and its last loop are over the
+    // scheduler's 100-insn limit for moving code between blocks (the
+    // original moves nothing in those two loops).
+    TFLOAT GetValue() const { return m_fValue; }
+    void SetValue(TFLOAT a_fValue) { m_fValue = a_fValue; }
+    ANTWorldEntity *GetEntity() const { return m_pEntity; }
+    void SetEntity(ANTWorldEntity *a_pEntity) { m_pEntity = a_pEntity; }
+    TINT GetUnk10() const { return m_iUnk10; }
+    void SetUnk10(TINT a_iUnk10) { m_iUnk10 = a_iUnk10; }
 };
 class AAnimatableObject;
 

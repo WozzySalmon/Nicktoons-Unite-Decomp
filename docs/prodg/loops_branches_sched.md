@@ -293,7 +293,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `T2RedBlackTree<T2Pair<TPString8, ...>>::DeleteNodes` matches once eight
   extra trivial inline levels are wrapped around `TPString8`'s reference
   count decrement (region about 83 -> over 100), though no natural header
-  change found so far adds that much. `tools/scheddump.sh SRC FUNC` prints
+  change found so far adds that much there. A natural source that does:
+  small inline accessors (`GetValue()`, `SetValue(f)`, `GetEntity()`) used
+  instead of the fields. They give the same instructions, but six calls
+  took `TUnk80195960::Unk7F072400`'s fade loop from about 79 to over 100
+  and it matched; the original moved nothing in its two loops with float
+  work, while its smaller loops kept their interblock motion.
+  `tools/scheddump.sh SRC FUNC` prints
   each region's blocks and estimated size, the block probabilities
   (speculative motion needs 40 or more) and the motion count. The whole
   function gets no interblock motion if a block is unreachable at that
