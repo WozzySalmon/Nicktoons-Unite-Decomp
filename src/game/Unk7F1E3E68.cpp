@@ -34,35 +34,38 @@ TUnk7F1E3E68::~TUnk7F1E3E68()
     Unk7F1E4D84();
 }
 
-static inline void LoadModel(TRef<AModelInstance> &a_rModel, const TCHAR *a_szName)
-{
-    TUnk7F05EF50 *pManager = lbl_801958A0;
-    TString8 oName(a_szName, 0);
-    a_rModel = pManager->Unk7F05F25C(oName);
-}
-
 void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner)
 {
     m_iUnk30 = a_iMode;
     m_vUnk40 = a_rPosition;
     m_pUnk50 = a_pOwner;
 
-    if (!m_aModels[0])
-        LoadModel(m_aModels[0], "fx_flearobotshockwave");
-    if (!m_aModels[1])
-        LoadModel(m_aModels[1], "fx_fleabossvolumelight");
-    if (!m_aModels[2])
-        LoadModel(m_aModels[2], "fx_fleabossshockwave");
-    if (!m_aModels[3])
-        LoadModel(m_aModels[3], "fx_fleabossshockwaveadd");
+    if (!m_aModels[0]) {
+        TUnk7F05EF50 *pManager = lbl_801958A0;
+        TString8 oName("fx_flearobotshockwave", 0);
+        m_aModels[0] = pManager->Unk7F05F25C(oName);
+    }
+    if (!m_aModels[1]) {
+        TUnk7F05EF50 *pManager = lbl_801958A0;
+        TString8 oName("fx_fleabossvolumelight", 0);
+        m_aModels[1] = pManager->Unk7F05F25C(oName);
+    }
+    if (!m_aModels[2]) {
+        TUnk7F05EF50 *pManager = lbl_801958A0;
+        TString8 oName("fx_fleabossshockwave", 0);
+        m_aModels[2] = pManager->Unk7F05F25C(oName);
+    }
+    if (!m_aModels[3]) {
+        TUnk7F05EF50 *pManager = lbl_801958A0;
+        TString8 oName("fx_fleabossshockwaveadd", 0);
+        m_aModels[3] = pManager->Unk7F05F25C(oName);
+    }
 
     if (m_aModels[0] && m_aModels[1] && m_aModels[2] && m_aModels[3]) {
-        TVector4 vHit;
         m_aModels[0]->Unk7F05C010(0);
         m_aModels[0]->Unk7F05CBEC();
         m_aModels[0]->Unk7F05C5A0(0.0f);
-        TVector4 vColour(0.0f, 0.0f, 0.0f, 10.0f);
-        m_aModels[0]->Unk7F05D2F0(vColour);
+        m_aModels[0]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
         switch (m_iUnk30) {
         case 0:
@@ -77,26 +80,25 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
         m_aModels[1]->Unk7F05C5A0(0.0f);
         m_aModels[1]->Unk7F05CD80(0);
         m_aModels[1]->Unk7F05CEC8(0, 0);
-        vHit.Set(0.0f, 0.0f, 0.0f, 10.0f);
-        m_aModels[1]->Unk7F05D2F0(vHit);
+        m_aModels[1]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
         m_aModels[2]->Unk7F05C010(1);
         m_aModels[2]->Unk7F05CBEC();
         m_aModels[2]->Unk7F05C5A0(0.0f);
         m_aModels[2]->Unk7F05CEC8(0, 0);
-        vHit.Set(0.0f, 0.0f, 0.0f, 10.0f);
-        m_aModels[2]->Unk7F05D2F0(vHit);
+        m_aModels[2]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
         m_aModels[3]->Unk7F05C010(1);
         m_aModels[3]->Unk7F05CBEC();
         m_aModels[3]->Unk7F05C5A0(0.0f);
-        vHit.Set(0.0f, 0.0f, 0.0f, 10.0f);
-        m_aModels[3]->Unk7F05D2F0(vHit);
+        m_aModels[3]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
+        TVector4 vHit;
         TVector4 vNormal;
-        TVector4 vStart = a_rPosition + TVector4::VEC_NEGY;
         TFLOAT fDistance = 5.0f;
-        if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, a_pFilter, &vStart, &vHit, &vNormal) == 1) {
+        TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+        TVector4 vStart = a_rPosition + TVector4::VEC_NEGY;
+        if (pCollision->Unk7F063950(fDistance, a_pFilter, &vStart, &vHit, &vNormal) == 1) {
             if (!(TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
@@ -104,16 +106,17 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
                 TVector4 vPosition = vHit;
                 vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
                 oMatrix.SetTranslation(vPosition);
-                m_aModels[1]->Unk7F05BBDC(oMatrix);
-
                 vHit.y += -0.02f;
                 oMatrix.GetTranslation() = vHit;
+                m_aModels[1]->Unk7F05BBDC(oMatrix);
 
-                TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-                vUp.Negate3();
-                TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_UP);
+                TVector4 vForward;
+                TVector4 vUp;
+                oMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vUp);
+                vUp.Negate3(vUp);
+                oMatrix.GetBasisVector4(BASISVECTOR_UP, vForward);
                 oMatrix.SetBasisVector4(BASISVECTOR_UP, vUp);
-                oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = vForward;
+                oMatrix.SetBasisVector4(BASISVECTOR_FORWARD, vForward);
 
                 m_aModels[0]->Unk7F05BBDC(oMatrix);
                 m_aModels[2]->Unk7F05BBDC(oMatrix);

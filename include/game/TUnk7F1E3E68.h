@@ -19,7 +19,7 @@ public:
     ~TUnk7F1E3E68();
     // Makes the four models on first use, hides them when the ground below
     // the position can't take the ring, and starts the ring there.
-    void Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner) __asm__("fn_7F1E3FBC");
+    void Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner);
     void Unk7F1E47F4(TFLOAT a_fDeltaTime) __asm__("fn_7F1E47F4");
     // Gives the four models back.
     void Unk7F1E4D84() __asm__("fn_7F1E4D84");
