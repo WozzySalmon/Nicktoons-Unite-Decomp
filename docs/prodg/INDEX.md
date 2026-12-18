@@ -589,6 +589,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:423` — An unsigned bit-field read through a `TUINT16`/`TUINT8` getter is a shift (record-form `srwi.` test), through `TUINT32` an extract
 - `inlines_calls_args.md:433` (L1382-L1383) — `TObject::IsA` inline vs `GetClass()->IsA(...)`
 - `inlines_calls_args.md:437` (L1389-L1393) — The base conversion of `this` has no null check.
+- `inlines_calls_args.md:1140` — A base method called through the derived pointer has no null test; `static_cast<Base *>(p)->` first has one (re-read `a[i]->` per test)
 - `inlines_calls_args.md:446` (L1426-L1427) — An if/else with two `operator-` expansions
 - `inlines_calls_args.md:450` (L1438-L1446) — A field reached through an inline accessor that returns a reference
 - `inlines_calls_args.md:461` (L1447-L1450) — **Calling a method and then storing a field on one array element in a

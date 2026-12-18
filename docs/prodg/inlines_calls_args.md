@@ -1137,3 +1137,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   place (`vDelta.Substract(a, b)`: no temporary copied word by word) and
   called the out-of-line `Size()` instead of reading the count
   (Unk7F064A8C `fn_7F066200`, 482 to 351 differing).
+- **A base-class method called through the derived pointer has no null
+  test; a `static_cast` to that base first has one.**
+  `p->IsA(&X::ms_oClass)` or `p->GetClass()` (TObject at +0x18 in
+  ANTWorldEntity) adjusts `this` with a plain `addi r3,p,0x18`;
+  `static_cast<TObject *>(p)->IsA(...)` tests `p` for null first
+  (`cmpwi crN,p,0; beq` around the `addi`, the test often kept in a CR
+  field for the next cast). An original that also re-reads the element
+  for every test (`lwz; lwzx` before each call) wrote `a[i]->` each time
+  instead of a local (TUnk7F129738::Unk7F12A46C, 86.8% to 100% with a
+  constructor clearing the candidate list's count).
