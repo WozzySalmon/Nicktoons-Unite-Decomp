@@ -72,7 +72,7 @@ TBOOL TUnk7F017890::OnAttach()
     m_pUnk94->SetSection(pSection);
     TINT iColour = s_oColour80196B60.m_uiValue;
     m_pUnk94->m_iUnk94 = iColour;
-    m_pUnk94->Unk16(1);
+    m_pUnk94->SetEnabled(TTRUE);
     m_pUnk94->m_uiUnk44 = 1;
     m_pUnk94->m_uiFlags &= ~1;
 
@@ -81,7 +81,7 @@ TBOOL TUnk7F017890::OnAttach()
                       (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
     m_pUnk98->SetSection(pSection);
     m_pUnk98->m_iUnk94 = iColour;
-    m_pUnk98->Unk16(1);
+    m_pUnk98->SetEnabled(TTRUE);
     m_pUnk98->m_uiUnk44 = 1;
     m_pUnk98->m_uiFlags &= ~1;
 
@@ -91,7 +91,7 @@ TBOOL TUnk7F017890::OnAttach()
                       (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
     m_pUnkA4->SetSection(pSection);
     m_pUnkA4->m_iUnk94 = s_oColour80196B58.m_uiValue;
-    m_pUnkA4->Unk16(1);
+    m_pUnkA4->SetEnabled(TTRUE);
     m_pUnkA4->m_uiUnk44 = 1;
     m_pUnkA4->m_uiFlags &= ~1;
 
@@ -104,17 +104,15 @@ TBOOL TUnk7F017890::OnAttach()
     m_pUnkA0->m_uiUnk44 = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pUnkA0->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
-    TVector2 vSpan(vUV1.x - vUV0.x, vUV1.y - vUV0.y);
-    m_vUnkA8 = vSpan;
+    m_vUnkA8 = vUV1 - vUV0;
     m_fUnkB0 = (TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08);
-    m_pUnkA0->Unk16(1);
+    m_pUnkA0->SetEnabled(TTRUE);
     m_pUnkA0->m_uiFlags &= ~1;
 
     TUnkGUIElement *pElement = m_pUnk94;
     pElement->Unk7F2AC218();
     pElement->m_pParent = TNULL;
-    m_pUnk94->m_iUnk30 = 0;
-    m_pUnk94->m_iUnk2C = 0;
+    m_pUnk94->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnk94);
     iRootW -= (TINT)m_p8C;
     TINT iTop = pLayout->m_iUnk04;
@@ -126,8 +124,7 @@ TBOOL TUnk7F017890::OnAttach()
     pElement = m_pUnk98;
     pElement->Unk7F2AC218();
     pElement->m_pParent = TNULL;
-    m_pUnk98->m_iUnk30 = 0;
-    m_pUnk98->m_iUnk2C = 0;
+    m_pUnk98->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnk98);
     m_pUnk98->Unk7F2AC944(fLeft, (TFLOAT)(iTop + (TINT)fH), 0.0f);
     TVector2 vFlip0, vFlip1, vFlip2, vFlip3;
@@ -139,18 +136,22 @@ TBOOL TUnk7F017890::OnAttach()
     pElement->m_pParent = TNULL;
     m_pUnkA4->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnkA4);
-    m_fUnkBC = (TFLOAT)(iRootW + pLayout->m_iUnk18);
-    m_fUnkC0 = (TFLOAT)(iTop + pLayout->m_iUnk1C);
-    m_pUnkA4->Unk7F2AC944(m_fUnkBC, m_fUnkC0, 0.0f);
+    TFLOAT fX = (TFLOAT)(iRootW + pLayout->m_iUnk18);
+    TFLOAT fY = (TFLOAT)(iTop + pLayout->m_iUnk1C);
+    m_fUnkBC = fX;
+    m_fUnkC0 = fY;
+    m_pUnkA4->Unk7F2AC944(fX, fY, 0.0f);
 
     pElement = m_pUnkA0;
     pElement->Unk7F2AC218();
     pElement->m_pParent = TNULL;
     m_pUnkA0->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnkA0);
-    m_fUnkB4 = (TFLOAT)(iRootW + pLayout->m_iUnk20);
-    m_fUnkB8 = (TFLOAT)(iTop + pLayout->m_iUnk24);
-    m_pUnkA0->Unk7F2AC944(m_fUnkB4, m_fUnkB8, 0.0f);
+    TFLOAT fX2 = (TFLOAT)(iRootW + pLayout->m_iUnk20);
+    TFLOAT fY2 = (TFLOAT)(iTop + pLayout->m_iUnk24);
+    m_fUnkB4 = fX2;
+    m_fUnkB8 = fY2;
+    m_pUnkA0->Unk7F2AC944(fX2, fY2, 0.0f);
     m_pUnkA0->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
     m_pUnkA0->GetPicture()->Unk7F2AE6CC(&vUV3, &vUV2, &vUV1, &vUV0);
     return TUnk7F018898::OnAttach();
