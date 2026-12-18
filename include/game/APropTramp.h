@@ -31,7 +31,7 @@ public:
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
     virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
     virtual void Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
-                             const TCHAR *a_szName, void *a_pUnk); // slot 81
+                             const TCHAR *a_szName); // slot 81
     virtual void Unk7F07DB8C(); // slot 84
 
     TINT m_iUnk170;            // 0x170

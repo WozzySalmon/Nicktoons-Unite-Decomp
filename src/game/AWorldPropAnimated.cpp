@@ -92,8 +92,7 @@ void AWorldPropAnimated::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         m_pUnk20->m_iUnk38 = bSolid;
 }
 
-void AWorldPropAnimated::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB, const TCHAR *a_szName,
-                                     void *a_pUnused)
+void AWorldPropAnimated::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB, const TCHAR *a_szName)
 {
     TPString8 strName;
     strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName, TNULL);

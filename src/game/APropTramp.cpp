@@ -179,11 +179,11 @@ void APropTramp::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 }
 
 void APropTramp::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
-                             const TCHAR *a_szName, void *a_pUnk)
+                             const TCHAR *a_szName)
 {
     TMatrix44 oMatrix = *a_pTransform;
     TVector4 oVec = *a_pAABB;
-    AWorldPropAnimated::Unk7F13D4A4(&oMatrix, &oVec, a_szName, a_pUnk);
+    AWorldPropAnimated::Unk7F13D4A4(&oMatrix, &oVec, a_szName);
     m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
     m_iUnk19C = 0x46;
     Unk7F07DB8C();
