@@ -658,3 +658,19 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   a saved register (AInputMapManager::GetEventCommands, 66 to 45 differ).
   When the original clears the flag after a call that ours makes after the
   clear, look for the call inside an inline in ours.
+
+- **A sorted-array push of a small struct item: copy constructor, member-wise
+  `operator=`, position by value.** When the original's inlined push stores
+  the item into the array one word at a time (`lwz r0,0(rB); stwx r0,...;
+  lwz r0,4(rB); stw r0,4(...)`) and reuses one stack slot for the item in
+  every push, give the item a member-by-member copy constructor (BLKmode:
+  one reused slot, no `ADDRESSOF` register pair per push) and a member-wise
+  `operator=` (the implicit one loads both words first). When the original
+  reads the insert position's index back from its stack slot
+  (`lwz r9,0x10(r1)`) after the gap code, the insert takes the iterator by
+  value (OpenBarnyard's `T2Vector::InsertBefore(Iterator, const T &)`); a
+  `const Iterator &` keeps the slot's address in a saved register. An item
+  variable set field by field before each push stores straight to the stack
+  (`stw r9,12(r1)`); a constructed temporary stores its constructor's
+  arguments through its address register (Nicktoons Unite! HUD icon tables,
+  70% and 76% to 99.7%).

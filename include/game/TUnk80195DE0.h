@@ -4,18 +4,25 @@
 #include "game/TUnkGUIElement.h"
 #include "toshi/T2Array.h"
 #include "toshi/TArray.h"
+#include "toshi/TSortedArray.h"
 #include "toshi/TSingleton.h"
 
 class TUnk7F2AECAC;
 
-// A TArray kept sorted by its items' m_iKey; Find gives the first item with
+// Orders the HUD's icon table items by their keys.
+template <class T>
+struct TUnk80195DE0Sort {
+    TINT operator()(const T &a_rcA, const T &a_rcB) const { return a_rcA.m_iKey - a_rcB.m_iKey; }
+};
+
+// A TSortedArray of items with an m_iKey; Find gives the first item with
 // the key (binary search, then back over the equal ones), or End().
 template <class T>
-class TUnk80195DE0Table : public TArray<T> {
+class TUnk80195DE0Table : public TSortedArray<T, TUnk80195DE0Sort<T> > {
 public:
     typedef typename TArray<T>::Iterator Iterator;
 
-    TUnk80195DE0Table(TINT a_iGrowSize, TINT a_iSize) : TArray<T>(a_iGrowSize, a_iSize) {}
+    TUnk80195DE0Table(TINT a_iGrowSize, TINT a_iSize) : TSortedArray<T, TUnk80195DE0Sort<T> >(a_iGrowSize, a_iSize) {}
 
     // m_pData indexed directly and the key compared first: the original
     // indexes as offset + base (lwzx rD, rOff, rBase) and keeps the key in
@@ -43,70 +50,22 @@ public:
         return this->End();
     }
 
-    // Where an item with a_rItem's key goes: after the items with that key
-    // (a_rbFound set), else where it would be. The name is made up.
-    Iterator FindInsertPos(const T &a_rItem, TBOOL &a_rbFound)
+    // TSortedArray::Insert with the position passed by value (OpenBarnyard's
+    // T2Vector::InsertBefore): the index is then read from its stack slot
+    // (`lwz r9,0x10(r1)`), not through a register holding the slot's
+    // address. The GUI property sets need TSortedArray's own reference
+    // form, so this table has its own copy.
+    void InsertAt(Iterator a_itInsertBefore, const T &a_rcItem)
     {
-        a_rbFound = TFALSE;
-        TINT iLow = 0;
-        TINT iHigh = this->Size() - 1;
-        while (iLow <= iHigh) {
-            TINT iMiddle = (iLow + iHigh) / 2;
-            TINT iResult = a_rItem.m_iKey - (*this)[iMiddle].m_iKey;
-            if (iResult < 0) {
-                iHigh = iMiddle - 1;
-            } else if (iResult > 0) {
-                iLow = iMiddle + 1;
-            } else {
-                for (iMiddle++; iMiddle <= iHigh && (*this)[iMiddle].m_iKey == a_rItem.m_iKey; iMiddle++)
-                    ;
-                a_rbFound = TTRUE;
-                Iterator it;
-                it.m_iIndex = iMiddle;
-                it.m_poArray = this;
-                return it;
-            }
-        }
-        Iterator it;
-        it.m_iIndex = iLow;
-        it.m_poArray = this;
-        return it;
-    }
-
-    // Opens a_iCount items of room at a_iIndex (made-up name).
-    void MakeRoom(TINT a_iIndex, TINT a_iCount)
-    {
-        if (this->m_iNumElements + a_iCount > this->m_iNumAllocElements) {
-            TINT iNewSize = this->m_iNumAllocElements + TArray<T>::TArrayMax(a_iCount, this->m_iGrowSize);
-            T *pNewBuffer = new T[iNewSize];
-            if (this->m_pData) {
-                for (TINT i = 0; i < a_iIndex; i++)
-                    pNewBuffer[i] = this->m_pData[i];
-                for (TINT i = a_iIndex; i < this->m_iNumElements; i++)
-                    pNewBuffer[i + a_iCount] = this->m_pData[i];
-                delete[] this->m_pData;
-            }
-            this->m_iNumAllocElements = iNewSize;
-            this->m_pData = pNewBuffer;
-        } else if (a_iIndex < this->m_iNumElements) {
-            for (TINT i = this->m_iNumElements - 1; i >= a_iIndex; i--)
-                this->m_pData[i + a_iCount] = this->m_pData[i];
-        }
-        this->m_iNumElements += a_iCount;
-    }
-
-    void InsertBefore(const Iterator &a_rIt, const T &a_rItem)
-    {
-        MakeRoom(a_rIt.m_iIndex, 1);
-        (*this)[a_rIt.m_iIndex] = a_rItem;
+        this->InsertGap(a_itInsertBefore.Index(), 1);
+        (*this)[a_itInsertBefore.Index()] = a_rcItem;
     }
 
     // Adds an item after the ones with the same key.
-    void Insert(const T &a_rItem)
+    void Push(const T &a_rcValue)
     {
-        TBOOL bFound = TFALSE;
-        Iterator it = FindInsertPos(a_rItem, bFound);
-        InsertBefore(it, a_rItem);
+        TBOOL bNotUnique = TFALSE;
+        InsertAt(this->FindInsertionPoint(a_rcValue, bNotUnique), a_rcValue);
     }
 };
 
@@ -114,11 +73,21 @@ public:
 // empty constructor and destructor are needed: the destructor gives new[]
 // its count word and delete[] its (empty) loop over the items, and the
 // constructor makes the table constructor's new[] keep a branch that splits
-// the HUD manager's constructor into blocks.
+// the HUD manager's constructor into blocks. Like AAbilityPodHint, they
+// declare a copy constructor (the item variable then lives in one stack
+// slot that every insert reuses, not a register pair) and a member-wise
+// operator= (the insert copies the item one word at a time).
 struct TUnk80195DE0Icon {
     TUnk80195DE0Icon() {}
     TUnk80195DE0Icon(TINT a_iKey) : m_iKey(a_iKey) {}
     TUnk80195DE0Icon(TINT a_iKey, const TCHAR *a_szName) : m_iKey(a_iKey), m_szName(a_szName) {}
+    TUnk80195DE0Icon(const TUnk80195DE0Icon &a_rOther) : m_iKey(a_rOther.m_iKey), m_szName(a_rOther.m_szName) {}
+    TUnk80195DE0Icon &operator=(const TUnk80195DE0Icon &a_rOther)
+    {
+        m_iKey = a_rOther.m_iKey;
+        m_szName = a_rOther.m_szName;
+        return *this;
+    }
     ~TUnk80195DE0Icon() {}
 
     TINT m_iKey;          // 0x0
@@ -137,6 +106,13 @@ struct TUnk80195DE0Names {
 struct TUnk80195DE0Icon2 {
     TUnk80195DE0Icon2() {}
     TUnk80195DE0Icon2(TINT a_iKey, const TUnk80195DE0Names &a_rNames) : m_iKey(a_iKey), m_oNames(a_rNames) {}
+    TUnk80195DE0Icon2(const TUnk80195DE0Icon2 &a_rOther) : m_iKey(a_rOther.m_iKey), m_oNames(a_rOther.m_oNames) {}
+    TUnk80195DE0Icon2 &operator=(const TUnk80195DE0Icon2 &a_rOther)
+    {
+        m_iKey = a_rOther.m_iKey;
+        m_oNames = a_rOther.m_oNames;
+        return *this;
+    }
     ~TUnk80195DE0Icon2() {}
 
     TINT m_iKey;                 // 0x0

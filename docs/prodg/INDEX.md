@@ -154,6 +154,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:607` (L2592-L2597) — **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
 - `ctors_dtors_abi.md:617` — A local's destructor right after an error call, then a jump to shared cleanup: a `goto` out of the local's scope
 - `ctors_dtors_abi.md:630` — an inline virtual destructor after the static initialiser: a stripped function used the class's constructor (`TSTRIPPED`); an element type's empty constructor leaves loop notes that end a scheduling region
+- `ctors_dtors_abi.md:662` — A sorted-array push that copies the item word by word and reuses one item slot: the item has a copy constructor and a member-wise `operator=`; an index read back from `0x10(r1)` means the insert position is passed by value
 
 ### [`rodata_linker.md`](rodata_linker.md) — Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
 

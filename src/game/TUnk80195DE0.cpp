@@ -131,42 +131,92 @@ TUnk80195DE0::~TUnk80195DE0()
     }
 }
 
-// Fills the table of the power-up icons' texture section names.
+// Fills the table of the power-up icons' texture section names. One item
+// variable set member by member before each push (its stores go straight
+// to the stack slot; a constructed temporary stores through its address).
 void TUnk80195DE0::Unk7F205DE8()
 {
-    m_oUnk04.Insert(TUnk80195DE0Icon(0, "GhostPunch"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(1, "OverShadow"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(2, "GhostThingy"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(3, "GhostWail"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(4, "BubbleBomb"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(5, "Soak"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(6, "DoodleBob"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(7, "KarateIcon"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(8, "VortexBlower"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(9, "ShrinkAScope"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(10, "FlareGun"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(11, "Helmet"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(12, "PocketPoofer"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(13, "Remedy"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(14, "CleftBoyWonder"));
-    m_oUnk04.Insert(TUnk80195DE0Icon(15, "FreezeRay"));
+    TUnk80195DE0Icon oIcon;
+    oIcon.m_iKey = 0;
+    oIcon.m_szName = "GhostPunch";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 1;
+    oIcon.m_szName = "OverShadow";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 2;
+    oIcon.m_szName = "GhostThingy";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 3;
+    oIcon.m_szName = "GhostWail";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 4;
+    oIcon.m_szName = "BubbleBomb";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 5;
+    oIcon.m_szName = "Soak";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 6;
+    oIcon.m_szName = "DoodleBob";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 7;
+    oIcon.m_szName = "KarateIcon";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 8;
+    oIcon.m_szName = "VortexBlower";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 9;
+    oIcon.m_szName = "ShrinkAScope";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 10;
+    oIcon.m_szName = "FlareGun";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 11;
+    oIcon.m_szName = "Helmet";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 12;
+    oIcon.m_szName = "PocketPoofer";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 13;
+    oIcon.m_szName = "Remedy";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 14;
+    oIcon.m_szName = "CleftBoyWonder";
+    m_oUnk04.Push(oIcon);
+    oIcon.m_iKey = 15;
+    oIcon.m_szName = "FreezeRay";
+    m_oUnk04.Push(oIcon);
 }
 
-// Fills the table of the characters' names and their "bad" variants.
+// Fills the table of the characters' names and their "bad" variants (here
+// the names are set before the key, as the original stores them).
 void TUnk80195DE0::Unk7F208C7C()
 {
-    m_oUnk14.Insert(TUnk80195DE0Icon2(0, TUnk80195DE0Names("Jimmy", "JimmyBad")));
-    m_oUnk14.Insert(TUnk80195DE0Icon2(1, TUnk80195DE0Names("Timmy", "TimmyBad")));
-    m_oUnk14.Insert(TUnk80195DE0Icon2(3, TUnk80195DE0Names("Danny", "DannyBad")));
-    m_oUnk14.Insert(TUnk80195DE0Icon2(2, TUnk80195DE0Names("Bob", "BobBad")));
+    TUnk80195DE0Icon2 oItem;
+    oItem.m_oNames = TUnk80195DE0Names("Jimmy", "JimmyBad");
+    oItem.m_iKey = 0;
+    m_oUnk14.Push(oItem);
+    oItem.m_oNames = TUnk80195DE0Names("Timmy", "TimmyBad");
+    oItem.m_iKey = 1;
+    m_oUnk14.Push(oItem);
+    oItem.m_oNames = TUnk80195DE0Names("Danny", "DannyBad");
+    oItem.m_iKey = 3;
+    m_oUnk14.Push(oItem);
+    oItem.m_oNames = TUnk80195DE0Names("Bob", "BobBad");
+    oItem.m_iKey = 2;
+    m_oUnk14.Push(oItem);
 }
 
-// The three lookups are 7 instructions too long: the original copies the
-// iterators differently (see docs/unit_notes.md).
+// The three lookups have the original's instructions, but its stack slots
+// put the key after the two iterators (itEnd 0x8, it 0x10, key 0x18) while
+// keeping the key's address in a register; a key temporary in the Find call
+// gets that slot but is read straight from the stack, and the scan's compare
+// operands are swapped (writing them the other way round adds a register).
 TUnk7F2AECAC *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
 {
+    TUnk80195DE0Icon oKey;
+    oKey.m_iKey = a_iKey;
     TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator itEnd = m_oUnk04.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator it = m_oUnk04.Find(TUnk80195DE0Icon(a_iKey));
+    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator it = m_oUnk04.Find(oKey);
     TUnk7F2AECAC *pSection = TNULL;
     if (itEnd.Index() != it.Index())
         pSection = T2GUITextureSectionManager::GetTextureSection(it->m_szName);
