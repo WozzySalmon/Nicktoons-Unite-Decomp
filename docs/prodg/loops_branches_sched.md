@@ -1397,3 +1397,19 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   blocks per loop let their locals share stack slots (a smaller frame).
   TMath::SweptAABBVsTriangle went from 344 to 4 differing; nested `if`s
   for the exits before the loops give the same code.
+- **`li r3,K` before a null test, then `beq END; mr r3,..; bl f; b END`
+  inside a loop: `iResult = K; if (p) iResult = f(p); return iResult;`.**
+  `if (p) return f(p); return K;` there gives `bne X; li r3,K; b END`
+  with the call block moved out of the loop by `find_and_verify_loops`;
+  a ternary keeps both arms (`beq; call; b; li r3,K; b`). Only a
+  constant assigned first and overwritten in the `if` lets jump.c set
+  it before the test (AAIMoveProbe::SteppedGroundTest).
+- **The last `if`'s block first and the `else` falling into the
+  epilogue in the original, the other way round here:** with `if (c) {
+  A; return X; } B; return Y;`, jump.c's "if (foo) bar; else break;"
+  rewrite sees two ranges that both end in a jump to the return label
+  right after them and swaps them (inverting the test). Assigning a
+  result variable in both arms (`if (c) { A; iResult = X; } else { B;
+  iResult = Y; } return iResult;`) leaves the second arm without a jump
+  and keeps the order (same function, 81.8% to 86.5% with the item
+  above).
