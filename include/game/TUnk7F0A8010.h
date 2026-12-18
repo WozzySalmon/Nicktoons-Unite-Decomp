@@ -25,10 +25,10 @@ struct TUnk7F0A8010Entry {
 
 class TUnk7F0A8010;
 
-// An index into the entries (fn_7F0A8634 makes one).
+// An index into the entries (TUnk7F0A8010::Unk7F0A8634 makes one).
 struct TUnk7F0A8010Iterator {
     TUnk7F0A8010Iterator() {}
-    TUnk7F0A8010Iterator(TUnk7F0A8010 *a_pList, TINT a_iIndex);
+    TUnk7F0A8010Iterator(TUnk7F0A8010 *a_pList, TINT a_iIndex) : m_iIndex(a_iIndex), m_pList(a_pList) {}
     // User-declared: the iterator is returned through a hidden pointer
     // argument with no `crclr` at the call (a plain struct return has one).
     TUnk7F0A8010Iterator(const TUnk7F0A8010Iterator &a_rcOther) : m_iIndex(a_rcOther.m_iIndex), m_pList(a_rcOther.m_pList) {}
@@ -48,7 +48,7 @@ public:
     void Unk7F0A8094(ANTCharEntity *a_pTarget);
     // Looks for a_pTarget (fn_7F0A80D0); returns its entry.
     void *Unk7F0A80D0(ANTCharEntity *a_pTarget) __asm__("fn_7F0A80D0");
-    void Unk7F0A8144(ANTWorldEntity *a_pOwner) __asm__("fn_7F0A8144");
+    void Unk7F0A8144(ANTWorldEntity *a_pOwner);
     // The number of entries.
     TINT Unk7F0A7104();
 
@@ -56,6 +56,9 @@ public:
     // positions (fn_7F0A81DC puts them in a fan around the player).
     void Unk7F0A81DC() __asm__("fn_7F0A81DC");
     TUnk7F0A8010Entry *Unk7F0A8614();
+    // An iterator at a_iIndex. Not a constructor: the call returns nothing
+    // in r3, so the caller sets r3 before r4 (fn_7F0A8144).
+    TUnk7F0A8010Iterator Unk7F0A8634(TINT a_iIndex);
     // Takes an entry out and moves the later ones down (fn_7F0A8644);
     // returns an iterator to the same index.
     TUnk7F0A8010Iterator Unk7F0A8644(const TUnk7F0A8010Iterator &a_rcIterator) __asm__("fn_7F0A8644");

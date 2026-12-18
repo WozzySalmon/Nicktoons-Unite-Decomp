@@ -49,7 +49,7 @@ void TUnk7F0A8010::Unk7F0A8144(ANTWorldEntity *a_pOwner)
         TUnk7F0A8010Entry *pEntries = m_aEntries;
         if (pEntries[i].m_pTarget == (ANTCharEntity *)a_pOwner) {
             pEntries[i].m_pTarget = TNULL;
-            Unk7F0A8644(TUnk7F0A8010Iterator(this, i));
+            Unk7F0A8644(Unk7F0A8634(i));
             Unk7F0A81DC();
             return;
         }
@@ -123,10 +123,9 @@ TUnk7F0A8010Entry *TUnk7F0A8010::Unk7F0A8614()
     return &m_aEntries[m_iUnk00++];
 }
 
-inline TUnk7F0A8010Iterator::TUnk7F0A8010Iterator(TUnk7F0A8010 *a_pList, TINT a_iIndex)
+TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8634(TINT a_iIndex)
 {
-    m_iIndex = a_iIndex;
-    m_pList = a_pList;
+    return TUnk7F0A8010Iterator(this, a_iIndex);
 }
 
 TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8644(const TUnk7F0A8010Iterator &a_rcIterator)
