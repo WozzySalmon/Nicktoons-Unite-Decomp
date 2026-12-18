@@ -463,6 +463,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1390` — Early exits all branching to one `mr r3,rN` before the epilogue: `goto done;` to the one `return bHit;` (a `return` loads the constant CSE knows), later code in one block
 - `loops_branches_sched.md:1400` — `li r3,K` before a null test, then the call, in a loop: `iResult = K; if (p) iResult = f(p); return iResult;`
 - `loops_branches_sched.md:1407` — The last if's block first in the original, swapped here: jump.c swaps two return arms; assign a result variable in both arms instead
+- `loops_branches_sched.md:1416` — a condition re-tested from its saved CR between sibling blocks: flat `if (a && b)` / `if (a && c)` tests, not nested ifs
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 
@@ -819,6 +820,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1144` — a load reused after a test's branches (`mr r10,r9`) where ours reloads: call both inlines on the member through one reference local
 - `regs_loads_stores.md:1155` — offset-0 store through `base+K` vs the pointer register: CSE swaps the address in the same block; set the pointer before the loop
 - `regs_loads_stores.md:1167` — reassigned parameter in the wrong saved register, intermediate in its register in the original: assign the parameter in two statements
+- `regs_loads_stores.md:1176` — a sum in the first call and an `fmr` copy for the loop: `x1 = a + b - c; x2 = a + b;`; a parameter copied into a new local after its first use; a pointer field re-read from its owner; both struct copies before modifying either
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

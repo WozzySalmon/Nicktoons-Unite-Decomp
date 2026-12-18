@@ -1413,3 +1413,10 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   iResult = Y; } return iResult;`) leaves the second arm without a jump
   and keeps the order (same function, 81.8% to 86.5% with the item
   above).
+- **The original re-tests a condition it already passed (`mtcrf 128,rN;
+  ble` twice in a row, the second on the outer test's saved CR) between
+  sibling blocks:** the source wrote flat tests (`if (a > 0 && b > 0)
+  {...} if (a > 0 && c > 0) {...}`), not `if (a > 0) { if (b > 0) {...}
+  if (c > 0) {...} }`. Jump threading doesn't remove the repeated `a > 0`
+  test after the first block (AGUIDisplayContext::Unk7F0330B4's four
+  corners: 1300 -> 1303 instructions, 330 -> 35 differing).

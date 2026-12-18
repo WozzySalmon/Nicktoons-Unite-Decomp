@@ -1170,3 +1170,28 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   assignment as two statements on the parameter (`a_uiSize = (p + a_uiSize)
   & ~3; a_uiSize -= base;`). The extra set gives it the priority order the
   original has, and the intermediate lives in it.
+
+## Findings from AGUIDisplayContext's tiled draw and TMath
+
+- **A sum passed in a register to the first call and a copy of it
+  (`fmr`) used by the loop after it:** the source assigned the difference
+  first and the sum second (`fX1 = fX + fWidth - (TFLOAT)iRight; fX2 = fX +
+  fWidth;`). CSE keeps `fX + fWidth` in a temporary, gives the first call
+  the temporary and copies it into `fX2` for the loop. `fX2 = fX + fWidth;
+  fX1 = fX2 - (TFLOAT)iRight;` puts the sum straight into `fX2` (no copy,
+  every later register shifts). Seen 4 times in
+  `AGUIDisplayContext::Unk7F0330B4` (1264 -> 330 differing).
+- **A parameter copied into another register in one branch only (`mr
+  r22,r29` after a subtraction that still reads the parameter):** a new
+  local set from the parameter after its first use (`iNumX = (a_iWidth -
+  a_iOffsetX) / uiWidth; iLeft = a_iOffsetX; iRight = ... - iLeft;`, `iLeft
+  = 0` in the other branch). Setting the local first, or using the
+  parameter throughout, gives other registers.
+- **A pointer field kept in a saved register here, re-read from its owner
+  in the original (`lwz r4,8(r24)` before the later call):** don't cache
+  it in a local; test and pass `pTexture->m_pMaterial` each time.
+- **Two struct copies (`lwz`/`stw` words) where the original copies both
+  before modifying either:** declare both copies first (`TVector3 a = p;
+  TVector3 b = q; a -= s; b -= s;`). Copy-then-modify for each in turn
+  orders the stores the other way (TMath `DistancePointToLineSq`, 27
+  differing -> 0).
