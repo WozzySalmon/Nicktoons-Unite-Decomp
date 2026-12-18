@@ -212,12 +212,11 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
         break;
     default: {
         TFLOAT fFade = m_fUnk70 / m_fUnk84;
-        TUnk7F1DAB10 *pEffect = &m_oEffect;
         for (TINT i = 0; i < m_iCount; i++) {
             m_aoModels[i][0]->Unk7F05C5A0(fFade);
             m_aoModels[i][1]->Unk7F05C5A0(fFade);
         }
-        pEffect->Update(a_fDeltaTime);
+        m_oEffect.Update(a_fDeltaTime);
         break;
     }
     }

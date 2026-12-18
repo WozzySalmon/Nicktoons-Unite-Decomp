@@ -2346,11 +2346,8 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
     if (uiCount > 1) {
         TUnk7F0A0CE8Results oResults(&lbl_80197624, uiCount);
         Unk7F076240((TUnk7F076240Elem *)pFound, uiCount, &oResults);
-        TINT i = 0;
-        while (i < oResults.m_iNumElements) {
-            Unk7F09D4EC((ANTWorldEntity *)oResults[i]->m_pUnk0, &oQuery, a_iMode, iFlag);
-            i++;
-        }
+        for (TINT i = 0; i < oResults.Size(); i++)
+            Unk7F09D4EC((ANTWorldEntity *)oResults.At(i)->m_pUnk0, &oQuery, a_iMode, iFlag);
     } else {
         Unk7F09D4EC(pFound[0].m_pEntity, &oQuery, a_iMode, iFlag);
     }
