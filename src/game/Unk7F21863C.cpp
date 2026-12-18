@@ -94,21 +94,15 @@ void TUnk7F21863C::Unk7F218A1C()
     TINT iDoodad = AInputMapManager::ms_pSingleton->Unk7F02D18C(1);
     AInputMapManager::ms_pSingleton->PopInputMap();
     TINT iAction;
-    TString16 *pString;
     if (!AInputMapManager::ms_pSingleton->Unk7F02CD4C((AInputMapManager::Doodad)iDoodad, iAction)) {
-        pString = &m_strUnkC8;
-        *pString = "[*not found*]";
+        m_strUnkC8 = "[*not found*]";
     } else {
-        pString = &m_strUnkC8;
-        *pString = TS16_LITERAL("\000 \000");
-        *pString += (const TWCHAR *)iAction;
+        m_strUnkC8 = TS16_LITERAL("\000 \000");
+        m_strUnkC8 += (const TWCHAR *)iAction;
     }
-    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
-    pFont->GetWidth(pString->GetString(0), 1.0f);
-    Unk7F2AE9D0(m_pText, TUnk801956C0::ms_pUnk801956C4, 1.0f);
-    const TWCHAR *pChars = pString->GetString(0);
-    m_pText->m_iUnk5C = 1;
-    m_pText->m_pUnk4C = (void *)pChars;
+    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C4->GetWidth(m_strUnkC8.GetString(0), 1.0f);
+    Unk7F2AE9D0(m_pText, TUnk801956C0::ms_pUnk801956C4, fWidth);
+    m_pText->SetText(m_strUnkC8.GetString(0));
 }
 
 void TUnk7F21863C::Unk7F218BB4(TINT a_iEnabled)
