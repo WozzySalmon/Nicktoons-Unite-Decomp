@@ -1326,3 +1326,18 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   through an address register: the copy was inside an inline function
   taking the vector by reference (`InitWaypoint(p, vGoal, r)`), and
   integration puts the frame address back (486 to 383).
+- **A statement after an `if`/`else` inside a loop, where the original
+  hoists its constant and shares the branches' last call: write it at the
+  end of each branch.** APropTravelator's `Unk7F152DD4` ends its loop body
+  with `m_oEntries.At(i).m_fUnk04 = 0.0f;` after an `if (char) {...} else
+  {...}`. Only the `if` branch loads `0.0f` earlier, so GCSE's PRE gives the
+  constant's high half one pseudo set in three places (one per path,
+  inserted at the end of the `else` blocks): the loop pass can't move a
+  register set more than once (`tools/loopdump.sh` lists the store's load
+  as "not desirable", life 1), and the `lis` inserted after the `else`
+  branch's virtual call stops jump2 from cross-jumping the two branches'
+  `mtlr; blrl`. With the store at the end of both branches, each branch
+  computes the high half once, loop.c combines the equal invariants (their
+  lifetimes add up) and moves the `lis` and the `0.0f` out of the loop,
+  and jump2 merges the identical `mtlr; blrl; store` tails, as in the
+  original (220 differing instructions to 0).

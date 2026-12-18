@@ -2,7 +2,7 @@
 #define GAME_APROPTRAVELATOR_H
 
 #include "game/APropTrigger.h"
-#include "toshi/T2DynamicVectorData.h"
+#include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
 
 // One entry of the travelator's path: the entity standing on it, its time on
@@ -25,6 +25,18 @@ public:
         m_afUnk20[6] = 0.0f;
         m_fUnk04 = 0.0f;
     }
+    // The vector's PushBack copies these fields only.
+    TUnk7F153668Entry(const TUnk7F153668Entry &a_rOther)
+        : m_pEntity(a_rOther.m_pEntity), m_fUnk04(a_rOther.m_fUnk04), m_vecUnk10(a_rOther.m_vecUnk10)
+    {
+        m_afUnk20[0] = a_rOther.m_afUnk20[0];
+        m_afUnk20[1] = a_rOther.m_afUnk20[1];
+        m_afUnk20[2] = a_rOther.m_afUnk20[2];
+        m_afUnk20[3] = a_rOther.m_afUnk20[3];
+        m_afUnk20[4] = a_rOther.m_afUnk20[4];
+        m_afUnk20[5] = a_rOther.m_afUnk20[5];
+        m_afUnk20[6] = a_rOther.m_afUnk20[6];
+    }
     TBOOL operator==(const TUnk7F153668Entry &a_rOther) const
     {
         return m_pEntity == a_rOther.m_pEntity;
@@ -37,90 +49,6 @@ public:
     TFLOAT m_afUnk20[7];       // 0x20..0x38
     TUINT8 m_aUnk3C[4];        // 0x3C..0x3F
 };
-
-// The three dynamic vectors in this file. Their destructors are inline, so
-// GCC writes them after the static initialiser; the other members are defined
-// in src/game/APropTravelator.cpp in the original's order.
-class TUnk7F1537D0Vector : public T2DynamicVectorData {
-public:
-    TUnk7F1537D0Vector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
-        : T2DynamicVectorData(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(TUnk7F153668Entry))
-    {
-    }
-
-    void Clear();
-    TUnk7F153668Entry &operator[](TINT a_iIndex) { return ((TUnk7F153668Entry *)m_poElements)[a_iIndex]; }
-    TUnk7F153668Entry &At(TINT a_iIndex) { return *(TUnk7F153668Entry *)(a_iIndex * sizeof(TUnk7F153668Entry) + (TUINT)m_poElements); }
-
-    virtual ~TUnk7F1537D0Vector()
-    {
-        Clear();
-        if (m_pAllocator != TNULL)
-            Reallocate(0, sizeof(TUnk7F153668Entry));
-        else
-            m_poElements = TNULL;
-    }
-
-    class Iterator;
-    friend class Iterator;
-
-    class Iterator {
-    public:
-        Iterator() : m_iIndex(0), m_pVector(TNULL) {}
-        Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector) {}
-        Iterator(TINT a_iIndex, TUnk7F1537D0Vector *a_pVector)
-            : m_iIndex(a_iIndex), m_pVector(a_pVector)
-        {
-        }
-
-        TINT m_iIndex;
-        TUnk7F1537D0Vector *m_pVector;
-
-        TBOOL operator!=(const Iterator &a_rOther) const
-        {
-            return m_iIndex != a_rOther.m_iIndex || m_pVector != a_rOther.m_pVector;
-        }
-        TUnk7F153668Entry &Value() { return (*m_pVector)[m_iIndex]; }
-        Iterator &operator++()
-        {
-            m_iIndex++;
-            return *this;
-        }
-    };
-
-    TINT Size() const;
-    Iterator Begin();
-    Iterator End();
-    Iterator Find(const TUnk7F153668Entry &a_rValue);
-    Iterator Erase(const Iterator &a_rIterator);
-    void PushBack(const TUnk7F153668Entry &a_rValue);
-    using T2GenericDynamicVector::m_poElements;
-};
-
-class TUnk7F1538B0Vector : public T2DynamicVectorData {
-public:
-    TUnk7F1538B0Vector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
-        : T2DynamicVectorData(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(TVector4))
-    {
-    }
-
-    void Clear();
-    TVector4 *Data() { return (TVector4 *)m_poElements; }
-
-    virtual ~TUnk7F1538B0Vector()
-    {
-        Clear();
-        if (m_pAllocator != TNULL)
-            Reallocate(0, sizeof(TVector4));
-        else
-            m_poElements = TNULL;
-    }
-
-    void PushBack(const TVector4 &a_rValue);
-    TINT Size() const;
-    using T2GenericDynamicVector::m_poElements;
-};
-
 
 // A trigger that carries the entities standing on it along a path read from
 // its "Direction" property. "Speed" sets the rate, "TriggerBy" picks one of
@@ -151,7 +79,7 @@ public:
     TVector4 m_vecUnk120;              // 0x120: direction times speed
     TINT m_iUnk130;                    // 0x130: "TriggerBy" mode
     TINT m_iUnk134;                    // 0x134: "CanTrigger" mode
-    TUnk7F1537D0Vector m_oEntries;     // 0x138
+    T2DynamicVector<TUnk7F153668Entry> m_oEntries; // 0x138
     TClassVector m_oClasses;     // 0x150
     TUINT8 m_aUnk168[8];               // 0x168..0x16F
 };

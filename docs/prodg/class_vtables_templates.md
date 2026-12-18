@@ -298,3 +298,22 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - Found on AJellyFishHarvester (`Unk7F0BCCC0` matched; `Unk7F0E5FD8`,
   `Unk7F0E4AA8`) and AGoddardISD (`Unk7F0E9270`, `Unk7F0E966C`,
   `Unk7F084650`).
+- **Hand-written vector classes whose functions sit among a template's
+  instances were template instances too.** Under `-frepo` the chosen
+  template functions come after the unit's ordinary functions in the order
+  the unit first needed them, across all instances (a local vector's
+  destructor counts as needed where the local is declared). In
+  APropTravelator (`game/Unk7F1522BC.cpp`) the original's tail runs
+  `Clear<Entry>`, `Clear<const TClass *>`, `Clear<TVector4>`,
+  `PushBack<TVector4>`, `Size<TVector4>`, `PushBack<const TClass *>`,
+  `Size<Entry>`, ... `Size<const TClass *>`, and its `.rodata` starts with
+  the TVector4 vector's vtable. Two classes written per element type
+  (`TUnk7F1537D0Vector`, `TUnk7F1538B0Vector`, members defined in the
+  `.cpp`) gave every instruction but put their functions in source order
+  and the `const TClass *` instance's after them, so the unit couldn't
+  link. Declaring the members `T2DynamicVector<TUnk7F153668Entry>` and
+  the local `T2DynamicVector<TVector4>` (the entry got a copy constructor
+  for `PushBack`'s placement new) gave the original's function order and
+  vtable order at once, and the unit linked. When `tools/fnorder.py` shows
+  template instances interleaved with hand-written members, try the
+  template.

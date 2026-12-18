@@ -43,7 +43,7 @@ void APropTravelator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("Direction");
     if (pProperty != TNULL) {
-        TUnk7F1538B0Vector oPoints(&lbl_80197624, 2, 0);
+        T2DynamicVector<TVector4> oPoints(&lbl_80197624, 2, 0);
         const TFLOAT *pData = (const TFLOAT *)pProperty->m_pUnk10;
         for (TINT i = 0; i < pProperty->m_iUnk0C; i += 7) {
             TVector4 oValue;
@@ -110,8 +110,8 @@ void APropTravelator::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
     }
 
-    TUnk7F1537D0Vector::Iterator it = m_oEntries.Begin();
-    TUnk7F1537D0Vector::Iterator oEnd = m_oEntries.End();
+    T2DynamicVector<TUnk7F153668Entry>::Iterator it = m_oEntries.Begin();
+    T2DynamicVector<TUnk7F153668Entry>::Iterator oEnd = m_oEntries.End();
     while (it != oEnd) {
         it.Value().m_fUnk04 += a_fDeltaTime;
         it.Value().m_vecUnk10 = m_vecUnk120 * it.Value().m_fUnk04;
@@ -135,8 +135,8 @@ void APropTravelator::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_
     if (m_iUnk130 == 2)
         m_iUnk134 = 1;
 
-    TUnk7F1537D0Vector::Iterator it = m_oEntries.Begin();
-    TUnk7F1537D0Vector::Iterator oEnd = m_oEntries.End();
+    T2DynamicVector<TUnk7F153668Entry>::Iterator it = m_oEntries.Begin();
+    T2DynamicVector<TUnk7F153668Entry>::Iterator oEnd = m_oEntries.End();
     while (it != oEnd) {
         if (*a_rObject.GetClass() == *it.Value().m_pEntity->GetClass())
             return;
@@ -248,88 +248,6 @@ TBOOL APropTravelator::Unk7F153320(TObject &a_rObject)
             return TFALSE;
     }
     return TTRUE;
-}
-
-void TUnk7F1537D0Vector::Clear()
-{
-    for (TINT i = 0; i < m_iNumElements; i++)
-        (*this)[i].~TUnk7F153668Entry();
-    m_iNumElements = 0;
-}
-
-void TUnk7F1538B0Vector::Clear()
-{
-    for (TINT i = 0; i < m_iNumElements; i++)
-        Data()[i].~TVector4();
-    m_iNumElements = 0;
-}
-
-void TUnk7F1538B0Vector::PushBack(const TVector4 &a_rValue)
-{
-    Grow(1, sizeof(TVector4));
-    TVector4 *pValue = (TVector4 *)(m_iNumElements * sizeof(TVector4) + (TUINT)m_poElements);
-    if (pValue != TNULL)
-        *pValue = a_rValue;
-    m_iNumElements++;
-}
-
-TINT TUnk7F1538B0Vector::Size() const
-{
-    return m_iNumElements;
-}
-
-TINT TUnk7F1537D0Vector::Size() const
-{
-    return m_iNumElements;
-}
-
-TUnk7F1537D0Vector::Iterator TUnk7F1537D0Vector::Begin()
-{
-    return Iterator(0, this);
-}
-
-TUnk7F1537D0Vector::Iterator TUnk7F1537D0Vector::End()
-{
-    return Iterator(m_iNumElements, this);
-}
-
-TUnk7F1537D0Vector::Iterator TUnk7F1537D0Vector::Find(const TUnk7F153668Entry &a_rValue)
-{
-    Iterator it;
-    for (it = Begin(); it != End(); ++it) {
-        if (it.Value() == a_rValue)
-            return it;
-    }
-    return End();
-}
-
-TUnk7F1537D0Vector::Iterator TUnk7F1537D0Vector::Erase(const Iterator &a_rIterator)
-{
-    TINT iIndex = a_rIterator.m_iIndex;
-    TUnk7F153668Entry *pEntry = &(*this)[iIndex];
-    TUtil::MemMove(pEntry, pEntry + 1, (m_iNumElements - iIndex - 1) * sizeof(TUnk7F153668Entry));
-    m_iNumElements--;
-    return Iterator(iIndex, this);
-}
-
-void TUnk7F1537D0Vector::PushBack(const TUnk7F153668Entry &a_rValue)
-{
-    Grow(1, sizeof(TUnk7F153668Entry));
-    TUnk7F153668Entry *pEntry =
-        (TUnk7F153668Entry *)(m_iNumElements * sizeof(TUnk7F153668Entry) + (TUINT)m_poElements);
-    if (pEntry != TNULL) {
-        pEntry->m_pEntity = a_rValue.m_pEntity;
-        pEntry->m_fUnk04 = a_rValue.m_fUnk04;
-        pEntry->m_vecUnk10 = a_rValue.m_vecUnk10;
-        pEntry->m_afUnk20[0] = a_rValue.m_afUnk20[0];
-        pEntry->m_afUnk20[1] = a_rValue.m_afUnk20[1];
-        pEntry->m_afUnk20[2] = a_rValue.m_afUnk20[2];
-        pEntry->m_afUnk20[3] = a_rValue.m_afUnk20[3];
-        pEntry->m_afUnk20[4] = a_rValue.m_afUnk20[4];
-        pEntry->m_afUnk20[5] = a_rValue.m_afUnk20[5];
-        pEntry->m_afUnk20[6] = a_rValue.m_afUnk20[6];
-    }
-    m_iNumElements++;
 }
 
 // A stripped function's constant (-1.0) after the last function's.
