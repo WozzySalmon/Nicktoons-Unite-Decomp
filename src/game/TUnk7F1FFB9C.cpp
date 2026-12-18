@@ -134,6 +134,11 @@ void TUnk7F1FFB9C::Unk7F1FFE94()
     for (TINT i = 0; i < 3; i++) {
         TFLOAT fSide = pRandom->GetFloatMinMax(-5.0f, 5.0f);
         TFLOAT fAhead = pRandom->GetFloatMinMax(3.0f, 15.0f);
+        // DUMMYLOCAL: declaring `TVector4 vForward; TVector4 &rForward =
+        // vForward;` before rMatrix and using rForward for the row copy and
+        // the w store VERIFIES (the w store goes through the hoisted
+        // &vForward, computed before rMatrix). Not kept: the alias does
+        // nothing in the source.
         TMatrix44 &rMatrix = pCamera->GetMatrix();
         TVector4 vForward;
         rMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vForward);
