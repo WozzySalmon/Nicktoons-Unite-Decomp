@@ -481,6 +481,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `floats_math.md:254` (L1857-L1857) — Int and float parameter order
 - `floats_math.md:257` (L1858-L1858) — A float `while` loop whose first test is the exact reverse of its last
 - `floats_math.md:259` (new) — A float `if`/`else if` pair whose first `blt` jumps into the second body past its compare: jump threading, only with `-ffast-math`
+- `floats_math.md:261` (new) — One float compare kept in `cr7` and branched on twice: `(x >= 0 && m >= 0) || (x <= 0 && m <= 0)` under `-ffast-math`
 - `floats_math.md:264` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
 - `floats_math.md:270` (L2111-L2114) — A float wrap loop that stores once
 - `floats_math.md:278` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion

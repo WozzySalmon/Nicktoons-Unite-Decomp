@@ -216,20 +216,18 @@ void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
         oInverse.InvertOrthogonal(Unk7F083F24());
         TVector4 oVec = *a_pUnk;
         TMatrix44::TransformVector(oVec, oInverse, oVec);
-        if ((oVec.x < 0.0f && m_fUnk170 > 0.0f) || (oVec.x > 0.0f && m_fUnk170 < 0.0f))
-            m_fUnk170 = oVec.x * 0.25f + m_fUnk170;
-        else
+        // Same side (or still): the seesaw is set moving; the other
+        // side: the push is added.
+        if ((oVec.x >= 0.0f && m_fUnk170 >= 0.0f) || (oVec.x <= 0.0f && m_fUnk170 <= 0.0f))
             m_fUnk170 = oVec.x * -0.25f;
+        else
+            m_fUnk170 = oVec.x * 0.25f + m_fUnk170;
     } else {
-        T2GenericSList &rList = *m_oList1A0.List();
+        T2SList<SNode>::Iterator it(m_oList1A0.List()->Begin());
+        T2SList<SNode>::Iterator itEnd(m_oList1A0.List()->End());
         SNode *pNode = TNULL;
-        for (T2SList<SNode>::Iterator it = rList.Begin(), end = rList.End(); it != end; it++) {
-            if (it->m_pEntity) {
-                if ((TObject *)((TUINT8 *)it->m_pEntity + 0x18) == &a_rObject) {
-                    pNode = it;
-                    break;
-                }
-            } else if (&a_rObject == TNULL) {
+        for (; it != itEnd; it++) {
+            if (static_cast<TObject *>(it->m_pEntity) == &a_rObject) {
                 pNode = it;
                 break;
             }
@@ -238,16 +236,16 @@ void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
             if (m_oList19C.List()->IsEmpty())
                 return;
             pNode = (SNode *)m_oList19C.List()->PopBack();
-            rList.PushBack(pNode);
+            m_oList1A0.List()->PushBack(pNode);
         }
-        pNode->m_pEntity = (ANTWorldEntity *)((TUINT8 *)&a_rObject - 0x18);
+        pNode->m_pEntity = &static_cast<ANTWorldEntity &>(a_rObject);
         TMatrix44 oInverse;
         oInverse.InvertOrthogonal(Unk7F083F24());
         TVector4 oVec = *a_pUnk;
         TMatrix44::TransformVector(oVec, oInverse, oVec);
         pNode->m_fUnk8 = oVec.x;
 
-        TUnk7F074AB4 *pMotor = ((ANTWorldEntity *)&a_rObject)->m_oComponents.m_pMotor;
+        TUnk7F074AB4 *pMotor = static_cast<ANTWorldEntity &>(a_rObject).m_oComponents.m_pMotor;
         TVector4 oOut;
         pMotor->Unk17(oOut);
         pNode->m_fUnkC = 2.0f * oOut.y;

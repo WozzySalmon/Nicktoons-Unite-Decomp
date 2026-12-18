@@ -258,6 +258,8 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - **A float `if`/`else if` pair whose first `blt` jumps straight into the second body, past its compare** (`fcmpu y,0; blt .Lbody2` and later `fcmpu y,f31; cror un,eq,gt; bso .Lend` with 0.0 kept in a saved FPR across the first branch's call) only comes from `-ffast-math`. The source is `if (!(y < 0.0f) && ...) ... else if (!(y >= 0.0f) && ...)`: jump threading (`thread_jumps`, before CSE) sees two identical compares, and knowing the first was true (`y < 0`) means the second's jump (`y >= 0`) is false, so it points the first branch past the second test. That needs the reverse of a float comparison, which GCC 2.95 allows only under `-ffast-math` (`can_reverse_comparison_p`). Once threaded, the second test's label has one use, so CSE follows the path into it and reuses the first 0.0 register (the saved FPR and the extra `stfd`/`lfd`). No source form gives this without the flag (AFleabotBoss `Unk7F07C2F0`).
 
+- **One float compare kept in `cr7` and branched on twice** (`fcmpu cr7,x,0; blt cr7,.Lsecond`, then the other value's `cror un,eq,gt; bso`, then `bgt cr7` with no second compare of `x`) comes from a `-ffast-math` file and a condition that tests `x` against the same constant in both halves of an `||`: `if ((x >= 0.0f && m >= 0.0f) || (x <= 0.0f && m <= 0.0f)) A; else B;`. With fast-math, jump threading may reverse float compares, so the second `x` test reuses the first compare's `cr7` result. The `-0.25` body (the `if` part) comes first in the original too (APropSeesaw `Unk7F0836B8`).
+
 ## Findings from AWalkerShield, AWeaponShrinkGun and APhaseSoldierSummon
 
 <!-- archive: L2107-L2110 -->
