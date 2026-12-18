@@ -613,8 +613,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
                                      TINT a_iOffsetY)
 {
     AGUITextureFactory::Texture *pTexture = m_pTextureFactory->GetTexture(a_pTextureSection->GetTexture());
-    ASpriteMaterial *pMaterial = pTexture->m_pMaterial;
-    if (!pMaterial)
+    if (!pTexture->m_pMaterial)
         return;
 
     TFLOAT fTexWidth = (TFLOAT)pTexture->m_iWidth;
@@ -626,32 +625,35 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
     TINT iTileWidth = TMath::Min((TINT)uiWidth, a_iWidth);
     TINT iTileHeight = TMath::Min((TINT)uiHeight, a_iHeight);
 
-    // The number of whole sections and the size of the partial ones at the
-    // right and bottom (the left and top ones are the offset).
+    // The number of whole sections and the sizes of the partial ones at the
+    // edges (the left and top ones are the offset).
     TINT iNumX, iNumY, iRight, iBottom;
 
+    TINT iLeft, iTop;
     if (a_iOffsetX >= 0) {
         iNumX = (a_iWidth - a_iOffsetX) / uiWidth;
-        iRight = a_iWidth - uiWidth * iNumX - a_iOffsetX;
+        iLeft = a_iOffsetX;
+        iRight = a_iWidth - uiWidth * iNumX - iLeft;
     } else {
         iTileWidth = a_iWidth;
         iNumX = 1;
-        a_iOffsetX = 0;
+        iLeft = 0;
         iRight = 0;
     }
 
     if (a_iOffsetY >= 0) {
         iNumY = (a_iHeight - a_iOffsetY) / uiHeight;
-        iBottom = a_iHeight - uiHeight * iNumY - a_iOffsetY;
+        iTop = a_iOffsetY;
+        iBottom = a_iHeight - uiHeight * iNumY - iTop;
     } else {
         iTileHeight = a_iHeight;
         iNumY = 1;
-        a_iOffsetY = 0;
+        iTop = 0;
         iBottom = 0;
     }
 
-    TFLOAT fStartX = (TFLOAT)(a_iX + a_iOffsetX);
-    TFLOAT fStartY = (TFLOAT)(a_iY + a_iOffsetY);
+    TFLOAT fStartX = (TFLOAT)(a_iX + iLeft);
+    TFLOAT fStartY = (TFLOAT)(a_iY + iTop);
     TFLOAT fZ = (TFLOAT)m_iDepth;
 
     TFLOAT fU1 = (TFLOAT)uiX / fTexWidth;
@@ -664,7 +666,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
     TFLOAT fY = (TFLOAT)a_iY;
     TFLOAT fWidth = (TFLOAT)a_iWidth;
     TFLOAT fHeight = (TFLOAT)a_iHeight;
-    m_pShader->SetMaterial(pMaterial);
+    m_pShader->SetMaterial(pTexture->m_pMaterial);
     m_pShader->SetColour(&a_rcColour);
 
     // The whole sections
@@ -708,12 +710,12 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
     }
 
     // The left column
-    if (a_iOffsetX > 0) {
+    if (iLeft > 0) {
         fX1 = fX;
         fY1 = fStartY;
-        fX2 = fX1 + (TFLOAT)a_iOffsetX;
+        fX2 = fX1 + (TFLOAT)iLeft;
         fY2 = TMath::Min(fY1 + (TFLOAT)iTileHeight, (TFLOAT)(a_iY + a_iHeight - iBottom));
-        fU1 = (TFLOAT)(uiX + uiWidth - a_iOffsetX) / fTexWidth;
+        fU1 = (TFLOAT)(uiX + uiWidth - iLeft) / fTexWidth;
         fV1 = (TFLOAT)uiY / fTexHeight;
         fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
         fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
@@ -730,8 +732,8 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
 
     // The right column
     if (iRight > 0) {
+        fX1 = fX + fWidth - (TFLOAT)iRight;
         fX2 = fX + fWidth;
-        fX1 = fX2 - (TFLOAT)iRight;
         fY1 = fStartY;
         fY2 = TMath::Min(fY1 + (TFLOAT)iTileHeight, fY + fHeight - (TFLOAT)iBottom);
         fU1 = (TFLOAT)uiX / fTexWidth;
@@ -750,13 +752,13 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
     }
 
     // The top row
-    if (a_iOffsetY > 0) {
+    if (iTop > 0) {
         fX1 = fStartX;
         fY1 = fY;
         fX2 = TMath::Min(fX1 + (TFLOAT)iTileWidth, fX + fWidth - (TFLOAT)iRight);
-        fY2 = fY1 + (TFLOAT)a_iOffsetY;
+        fY2 = fY1 + (TFLOAT)iTop;
         fU1 = (TFLOAT)uiX / fTexWidth;
-        fV1 = (TFLOAT)(uiY + uiHeight - a_iOffsetY) / fTexHeight;
+        fV1 = (TFLOAT)(uiY + uiHeight - iTop) / fTexHeight;
         fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
         fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
         MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
@@ -773,9 +775,9 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
     // The bottom row
     if (iBottom > 0) {
         fX1 = fStartX;
-        fY2 = fY + fHeight;
-        fY1 = fY2 - (TFLOAT)iBottom;
         fX2 = TMath::Min(fX1 + (TFLOAT)iTileWidth, fX + fWidth - (TFLOAT)iRight);
+        fY1 = fY + fHeight - (TFLOAT)iBottom;
+        fY2 = fY + fHeight;
         fU1 = (TFLOAT)uiX / fTexWidth;
         fV1 = (TFLOAT)uiY / fTexHeight;
         fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
@@ -792,62 +794,58 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
     }
 
     // The corners
-    if (a_iOffsetX > 0) {
-        if (a_iOffsetY > 0) {
-            // Top left
-            fX1 = fX;
-            fY1 = fY;
-            fX2 = fX1 + (TFLOAT)a_iOffsetX;
-            fY2 = fY1 + (TFLOAT)a_iOffsetY;
-            fU1 = (TFLOAT)(uiX + uiWidth - a_iOffsetX) / fTexWidth;
-            fV1 = (TFLOAT)(uiY + uiHeight - a_iOffsetY) / fTexHeight;
-            fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
-            fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
-            MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-            Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
-        }
-        if (iBottom > 0) {
-            // Bottom left
-            fX1 = fX;
-            fY2 = fY + fHeight;
-            fY1 = fY2 - (TFLOAT)iBottom;
-            fX2 = fX1 + (TFLOAT)a_iOffsetX;
-            fU1 = (TFLOAT)(uiX + uiWidth - a_iOffsetX) / fTexWidth;
-            fV1 = (TFLOAT)uiY / fTexHeight;
-            fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
-            fV2 = (TFLOAT)(uiY + iBottom) / fTexHeight;
-            MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-            Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
-        }
+    if (iLeft > 0 && iTop > 0) {
+        // Top left
+        fX1 = fX;
+        fY1 = fY;
+        fX2 = fX1 + (TFLOAT)iLeft;
+        fY2 = fY1 + (TFLOAT)iTop;
+        fU1 = (TFLOAT)(uiX + uiWidth - iLeft) / fTexWidth;
+        fV1 = (TFLOAT)(uiY + uiHeight - iTop) / fTexHeight;
+        fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
+        fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
+        MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
+        Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+    }
+    if (iLeft > 0 && iBottom > 0) {
+        // Bottom left
+        fX1 = fX;
+        fX2 = fX1 + (TFLOAT)iLeft;
+        fY1 = fY + fHeight - (TFLOAT)iBottom;
+        fY2 = fY + fHeight;
+        fU1 = (TFLOAT)(uiX + uiWidth - iLeft) / fTexWidth;
+        fV1 = (TFLOAT)uiY / fTexHeight;
+        fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
+        fV2 = (TFLOAT)(uiY + iBottom) / fTexHeight;
+        MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
+        Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
     }
 
-    if (iRight > 0) {
-        if (iBottom > 0) {
-            // Bottom right
-            fX2 = fX + fWidth;
-            fX1 = fX2 - (TFLOAT)iRight;
-            fY2 = fY + fHeight;
-            fY1 = fY2 - (TFLOAT)iBottom;
-            fU1 = (TFLOAT)uiX / fTexWidth;
-            fV1 = (TFLOAT)uiY / fTexHeight;
-            fU2 = (TFLOAT)(uiX + iRight) / fTexWidth;
-            fV2 = (TFLOAT)(uiY + iBottom) / fTexHeight;
-            MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-            Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
-        }
-        if (a_iOffsetY > 0) {
-            // Top right
-            fX2 = fX + fWidth;
-            fX1 = fX2 - (TFLOAT)iRight;
-            fY1 = fY;
-            fY2 = fY1 + (TFLOAT)a_iOffsetY;
-            fU1 = (TFLOAT)uiX / fTexWidth;
-            fV1 = (TFLOAT)(uiY + uiHeight - a_iOffsetY) / fTexHeight;
-            fU2 = (TFLOAT)(uiX + iRight) / fTexWidth;
-            fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
-            MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-            Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
-        }
+    if (iRight > 0 && iBottom > 0) {
+        // Bottom right
+        fX1 = fX + fWidth - (TFLOAT)iRight;
+        fX2 = fX + fWidth;
+        fY1 = fY + fHeight - (TFLOAT)iBottom;
+        fY2 = fY + fHeight;
+        fU1 = (TFLOAT)uiX / fTexWidth;
+        fV1 = (TFLOAT)uiY / fTexHeight;
+        fU2 = (TFLOAT)(uiX + iRight) / fTexWidth;
+        fV2 = (TFLOAT)(uiY + iBottom) / fTexHeight;
+        MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
+        Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+    }
+    if (iRight > 0 && iTop > 0) {
+        // Top right
+        fX1 = fX + fWidth - (TFLOAT)iRight;
+        fX2 = fX + fWidth;
+        fY1 = fY;
+        fY2 = fY1 + (TFLOAT)iTop;
+        fU1 = (TFLOAT)uiX / fTexWidth;
+        fV1 = (TFLOAT)(uiY + uiHeight - iTop) / fTexHeight;
+        fU2 = (TFLOAT)(uiX + iRight) / fTexWidth;
+        fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
+        MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
+        Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
     }
 }
 
