@@ -527,7 +527,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   rotation runs on to a later `break` and the layout changes. The voice
   search `Unk7F03F2BC` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
   break;` with the found case as `goto found;` past the `i = -1`.
-  The scan looks on for 30 instructions after the first exit, so a
+  The scan stops at insn 30 from the loop's top once an exit is found, so a
   `{ bFound = TTRUE; break; }` in the body is part of the rotated code too
   (`b TEST; INC; TEST: ...; bge EXIT; BODY; bne INC; li rX,1`). When the
   original has `beq FOUND` jumping out of the body to a `li rX,1; b END`

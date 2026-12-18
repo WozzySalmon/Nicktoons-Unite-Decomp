@@ -147,7 +147,11 @@ void TUnk7F229F98::Unk15()
     TINT iPoint = 0;
     TUINT uiVertsLeft = Unk7F2220B4(m_uiUnk2);
     TUnk7F221854Batch *pBatch;
-    while (!iDone && (pBatch = Unk7F21E884(g_pUnk7F221854View, uiVertsLeft, Unk7F2220B4(2), m_iUnk24)) != TNULL) {
+    while (!iDone) {
+        TINT iSize = Unk7F2220B4(2);
+        pBatch = Unk7F21E884(g_pUnk7F221854View, uiVertsLeft, iSize, m_iUnk24);
+        if (!pBatch)
+            break;
         TUINT uiVerts = pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices;
         if (uiVerts >= uiVertsLeft) {
             uiVerts = uiVertsLeft;
