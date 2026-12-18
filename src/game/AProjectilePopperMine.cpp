@@ -344,7 +344,8 @@ void AProjectilePopperMine::Unk7F1888E0()
             if (!p->Unk7F084688() && !p->Unk7F0803B8())
                 p->Unk7F084650(m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &v);
         } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
-            TVector4 vPosition(m_vUnk10);
+            const TVector4 &rPosition = m_vUnk10;
+            TVector4 vPosition(rPosition);
             apFound[i].m_pEntity->Unk7F084650(
                 m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &vPosition);
         }

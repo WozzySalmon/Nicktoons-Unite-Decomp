@@ -39,7 +39,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - `Unk7F1888E0` reads the owner's flag (`m_iUnk2B4`) without a null test, passes `&m_vUnk10` itself to `AEntityHash::Unk7F075B94`, indexes the results by `i`, and uses the inline `TObject::IsA`. A character is skipped when slot 45 (`Unk7F084688`) or slot 85 (`Unk7F0803B8`, vtable 0x2A8) returns non-zero; the old code tested slot 52. A shield is hit with a fresh copy of `m_vUnk10`; the owner is re-read for each hit.
 
 <!-- archive: L16211-L16212 -->
-- The 8 differences are only the load/store order of the shield branch's position copy (the original copies x, y, z, w in order); a default-constructed copy, field constructor, `AShield` cast and a local entity pointer are all worse or equal.
+- `Unk7F1888E0` matches: the shield branch copies `m_vUnk10` through a const reference (`const TVector4 &rPosition = m_vUnk10; TVector4 vPosition(rPosition);`), which gives the original's x, y, z, w load order and registers; a default-constructed copy, field constructor, `AShield` cast and a local entity pointer were all worse or equal.
 
 ## AJellyFishHarvester (2026-12-07)
 
