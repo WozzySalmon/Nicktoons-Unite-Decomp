@@ -118,8 +118,6 @@ extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
 extern const TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
 
-extern TObject *lbl_80195888 __asm__("lbl_80195888");
-
 void Unk7F060400() __asm__("Unk7F060400__12TUnk7F05EF50");
 
 template <class T>
@@ -360,13 +358,14 @@ void TUnk7F055728::Shutdown()
     if (m_pUnk10)
         delete m_pUnk10;
     Unk7F060400();
-    if (lbl_80195888)
-        delete lbl_80195888;
+    if (AModelLoader::ms_pSingleton)
+        delete AModelLoader::ms_pSingleton;
     if (AKeyFrameLibraryManager::ms_pSingleton)
         delete AKeyFrameLibraryManager::ms_pSingleton;
     DestroyShader(AWorldShader::ms_pSingleton);
     DestroyShader(ASkinShader::ms_pSingleton);
-    DestroyShader(AFXShader::ms_pSingleton);
+    if (AFXShader::IsSingletonCreated())
+        DestroyShader(AFXShader::ms_pSingleton);
     DestroyShader(AStaticInstanceShader::ms_pSingleton);
     DestroyShader(ASysShader::ms_pSingleton);
     DestroyShader(ASpriteShader::ms_pSingleton);
