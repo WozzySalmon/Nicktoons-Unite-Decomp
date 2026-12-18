@@ -456,6 +456,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1329` — A store after an in-loop `if`/`else` whose constant the original hoists and whose branches share their last call: write the store at the end of each branch (PRE's multi-set high half blocks loop motion and cross-jumping)
 - `loops_branches_sched.md:1344` — Local addresses kept in a count-down loop (`subic.; bne`): plain `for (i = 0; i < n; i++)` with no `if (n > 0)` guard (the guard gives PRE a preheader to hoist them into)
 - `loops_branches_sched.md:1359` — Two `fsubs` of the same difference, constant reloaded later: `x = 1.0f; x -= t;` for each (the self-assignment invalidates CSE's entry)
+- `loops_branches_sched.md:1367` — Two count-down loops where you have one loop with an invariant `if` inside: the `if` was outside two loops (no unswitching in ProDG)
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

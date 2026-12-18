@@ -1364,3 +1364,14 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   entry, so `b -= t` is computed again, and with both registers changed
   a later `1.0f` is loaded again from `.rodata`, as in the original
   (AProjectileDoomsdayLaser `Unk03`'s fade alpha and scale).
+- **Two count-down loops (one after each side of a test) where you wrote
+  one loop with an `if` on a loop-invariant value inside:** ProDG doesn't
+  unswitch loops, so the source had the `if` outside two loops. In
+  `TUnk7F1F8870::fn_7F1F97E4` the original loads three models in one loop
+  when the name isn't empty and clears them in another;
+  `if (!a_rModel.IsEmpty()) { for ... } else { for ... m_aoModels[i] = TNULL; }`
+  verifies (80% to 100%). A sign of it: the else loop tests the `TRef`'s
+  new pointer with a compare saved before the loops (`mcrf`/`mfcr`,
+  `mtcrf 128`): CSE used the length's register, known to be 0 on that
+  side, for the `TNULL`. `IsEmpty()` gave the original's `srwi.` test next
+  to the `srawi.` one; `Length() != 0` gives only `srawi.`.
