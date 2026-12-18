@@ -77,8 +77,8 @@ TFLOAT TMath::DistancePointToLineSq(const TVector3 &a_rcPoint, const TVector3 &a
                                    TFLOAT &a_rfT)
 {
     TVector3 vToPoint = a_rcPoint;
-    vToPoint -= a_rcStart;
     TVector3 vLine = a_rcEnd;
+    vToPoint -= a_rcStart;
     vLine -= a_rcStart;
     a_rfT = TVector3::DotProduct(vToPoint, vLine) / vLine.MagnitudeSq();
     TVector3 vClosest;
