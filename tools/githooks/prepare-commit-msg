@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Git hook: add an `Agent:` line naming the coding agent that made the commit.
+
+Every agent on pi commits as the same git user, so the author field can't
+tell Claude Code, Codex, Antigravity or the swarm's pi agent apart. This hook
+appends lines like these to the end of the commit message:
+
+    Agent: codex (gpt-6.3-astra)
+    Orca-Session: 01a28ad1-...
+
+How it finds the agent:
+- It walks up from git's process to the nearest parent process that is a
+  known agent program (claude, codex, agy, pi, ...).
+- The model and chat ID come from Orca's record of the chat. Orca sets
+  ORCA_AGENT_SESSION_ID for every agent it starts, and child processes
+  inherit it. When no agent process is found but that variable is set
+  (an agent that runs commands from a detached server), the record alone
+  names the agent.
+- Outside Orca, a Codex model comes from its session log (CODEX_THREAD_ID).
+
+A commit made by hand (no agent above git) gets no line. Rebases and
+cherry-picks keep the original commit's lines. The hook never blocks a
+commit: on any error it adds nothing.
+
+Enable it (once per clone; all worktrees share it):
+    git config core.hooksPath "$PWD/tools/githooks"
+Show who made what:
+    git log --format='%h %(trailers:key=Agent,valueonly,separator=%x2C) %s'
+"""
+import glob
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+
+# Program name (argv[0], or the script that node/python runs) -> agent name.
+# The agent names match Orca's provider IDs.
+AGENT_PROGRAMS = {
+    "claude": "claude",
+    "codex": "codex",
+    "agy": "antigravity",
+    "antigravity": "antigravity",
+    "pi": "pi",
+    "opencode": "opencode",
+    "gemini": "gemini",
+}
+INTERPRETERS = {"node", "bun", "deno", "python", "python3"}
+
+
+def read_proc(pid, name):
+    with open(f"/proc/{pid}/{name}", "rb") as f:
+        return f.read()
+
+
+def program_name(argv):
+    """Base name of the program a process runs, looking through interpreters."""
+    if not argv:
+        return ""
+    name = os.path.basename(argv[0])
+    if name in INTERPRETERS:
+        scripts = [a for a in argv[1:] if not a.startswith("-")]
+        name = os.path.basename(scripts[0]) if scripts else name
+    for ext in (".js", ".mjs", ".cjs", ".py"):
+        if name.endswith(ext):
+            name = name[: -len(ext)]
+    return name
+
+
+def nearest_agent(pid):
+    """(agent, argv) of the closest parent process that is an agent, or (None, None)."""
+    seen = set()
+    while pid > 1 and pid not in seen:
+        seen.add(pid)
+        try:
+            argv = [a.decode(errors="replace") for a in read_proc(pid, "cmdline").split(b"\0") if a]
+            agent = AGENT_PROGRAMS.get(program_name(argv))
+            if agent:
+                return agent, argv
+            status = read_proc(pid, "status").decode(errors="replace")
+            pid = int(next(l.split()[1] for l in status.splitlines() if l.startswith("PPid:")))
+        except (OSError, StopIteration, ValueError):
+            break
+    return None, None
+
+
+def orca_record(session_id):
+    """(agent, model) from Orca's record of the chat, or None."""
+    data = os.environ.get("ORCA_USER_DATA") or os.path.expanduser("~/.config/orca")
+    db = os.path.join(data, "agent-session-domain.db")
+    if not session_id or not os.path.exists(db):
+        return None
+    con = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=1)
+    try:
+        row = con.execute("SELECT record_json FROM agent_session_records WHERE session_id = ?",
+                          (session_id,)).fetchone()
+    finally:
+        con.close()
+    if not row:
+        return None
+    record = json.loads(row[0])
+    return record.get("provider"), (record.get("options") or {}).get("model")
+
+
+def codex_model(thread_id):
+    """Model of a Codex thread, from the last turn in its session log."""
+    home = os.environ.get("CODEX_HOME") or os.path.expanduser("~/.codex")
+    logs = glob.glob(os.path.join(home, "sessions", "*", "*", "*", f"rollout-*-{thread_id}.jsonl"))
+    if not thread_id or not logs:
+        return None
+    with open(logs[0], "rb") as f:
+        f.seek(0, os.SEEK_END)
+        f.seek(max(0, f.tell() - (4 << 20)))
+        tail = f.read().decode(errors="replace")
+    model = None
+    for line in tail.splitlines():
+        if '"turn_context"' in line:
+            try:
+                model = json.loads(line)["payload"].get("model") or model
+            except (ValueError, KeyError, AttributeError):
+                pass
+    return model
+
+
+def flag_value(argv, flag):
+    for i, a in enumerate(argv or []):
+        if a == flag and i + 1 < len(argv):
+            return argv[i + 1]
+        if a.startswith(flag + "="):
+            return a.split("=", 1)[1]
+    return None
+
+
+def main():
+    msg_file = sys.argv[1]
+    action = os.environ.get("GIT_REFLOG_ACTION", "")
+    if action.startswith(("rebase", "cherry-pick")):
+        return
+
+    agent, argv = nearest_agent(os.getppid())
+    session = os.environ.get("ORCA_AGENT_SESSION_ID")
+    try:
+        record = orca_record(session)
+    except (sqlite3.Error, ValueError):
+        record = None
+    if agent is None and record is None:
+        return  # made by hand
+    agent = agent or record[0]
+    if not agent:
+        return
+
+    model = None
+    if record and record[0] == agent:
+        model = record[1]
+    else:
+        session = None  # the Orca chat belongs to a different agent further up
+    if not model and agent == "codex":
+        model = codex_model(os.environ.get("CODEX_THREAD_ID"))
+    if not model:
+        model = flag_value(argv, "--model") or flag_value(argv, "-m")
+
+    trailers = ["--trailer", f"Agent: {agent} ({model})" if model else f"Agent: {agent}"]
+    if session:
+        trailers += ["--trailer", f"Orca-Session: {session}"]
+    subprocess.run(["git", "interpret-trailers", "--in-place", "--if-exists", "addIfDifferent",
+                    *trailers, msg_file], check=False, timeout=10)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:  # never block a commit
+        pass

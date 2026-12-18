@@ -68,6 +68,8 @@ downloaded into `build/` by the build.
    ```
 2. Build the patched decomp-toolkit: `tools/build_dtk.sh`
 3. `python3 configure.py && ninja`
+4. Optional: `git config core.hooksPath "$PWD/tools/githooks"` so commits made
+   by coding agents name the agent and model (`Agent:` line).
 
 A successful build ends with:
 

@@ -250,6 +250,11 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
   anything in `orig/GNOE78/` except `.gitkeep`, or anything in `build/`.
 - **Keep the build green:** never commit a change that breaks the `OK` check
   unless the user explicitly asks.
+- **Commits name their agent:** every agent here commits as the same git
+  user, so `tools/githooks/prepare-commit-msg` adds `Agent: <agent> (<model>)`
+  and `Orca-Session: <chat ID>` lines to each commit an agent makes (on in
+  this clone through `core.hooksPath`; never skip or strip them). See who
+  made what: `git log --format='%h %(trailers:key=Agent,valueonly) %s'`.
 - **Limit dtk memory:** run dtk with `ulimit -v` when testing new configs
   (ProDG code has triggered runaway loops/allocations in upstream dtk).
 - **Unique symbol names:** every symbol in `symbols.txt` must be unique
