@@ -119,6 +119,7 @@ VERIFIED, UNVERIFIED, DIFFERS = 0, 3, 1
 # --- symbols.txt and the original game ---------------------------------------
 
 _symbols = None
+_symbol_reads = None
 
 
 def symbols():
@@ -135,12 +136,19 @@ def split_target(target):
     return m.group(1), int(m.group(2) or "0", 16)
 
 
+def symbol_entry(name):
+    if _symbol_reads is not None:
+        # An unresolved lookup matters too: naming it can verify a relocation.
+        _symbol_reads.add(name)
+    return symbols().get(name)
+
+
 def symbol_address(target):
     """Address of `name` or `name+0xN` from symbols.txt, or None if unknown."""
     if not target:
         return None
     name, addend = split_target(target)
-    entry = symbols().get(name)
+    entry = symbol_entry(name)
     return None if entry is None else entry[0] + addend
 
 
@@ -148,7 +156,7 @@ def symbol_size(target):
     if not target:
         return 0
     name, addend = split_target(target)
-    entry = symbols().get(name)
+    entry = symbol_entry(name)
     return max(entry[1] - addend, 0) if entry else 0
 
 
@@ -913,8 +921,10 @@ def find_unit_asm(src):
     sys.exit(f"Could not find build/GNOE78/asm/.s for {src}")
 
 
-def run_batch_all(src, version, flags, quiet, show_pairs):
+def run_batch_all(src, version, flags, quiet, show_pairs, deps_path=None):
     """Compile `src` once and compare every function in its unit's .s file."""
+    global _symbol_reads
+    _symbol_reads = set() if deps_path else None
     asm_unit, asm_path = find_unit_asm(src)
     asm_text = asm_path.read_text()
     theirs_map = functions_in_file(asm_path)
@@ -1034,6 +1044,8 @@ def run_batch_all(src, version, flags, quiet, show_pairs):
                 ours = object_words(elf, obj, sym, all_texts=all_texts, need_text=True)
                 compare(elf, ours, theirs_map[orig_name], verbose=True, target=orig_name)
 
+    if deps_path:
+        Path(deps_path).write_text(json.dumps(sorted(_symbol_reads)))
     sys.exit(worst)
 
 
@@ -1270,9 +1282,16 @@ def main():
     batch_all = "--all" in args
     if batch_all:
         args.remove("--all")
+        deps_path = None
+        if "--symbol-deps" in args:
+            i = args.index("--symbol-deps")
+            if i + 1 >= len(args):
+                sys.exit("--symbol-deps needs an output path")
+            deps_path = args[i + 1]
+            del args[i:i + 2]
         if len(args) != 1:
-            sys.exit("Usage: tools/fncmp.py SRC --all [-v VERSION] [-q] [--pairs] [-- extra flags]")
-        run_batch_all(args[0], version, flags, quiet, show_pairs)
+            sys.exit("Usage: tools/fncmp.py SRC --all [-v VERSION] [-q] [--pairs] [--symbol-deps FILE] [-- extra flags]")
+        run_batch_all(args[0], version, flags, quiet, show_pairs, deps_path)
         return
     if len(args) >= 2 and all("=" in a for a in args[1:]):
         run_batch_pairs(args[0], args[1:], version, flags, quiet, show_pairs)

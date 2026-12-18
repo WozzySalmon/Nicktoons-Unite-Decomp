@@ -213,10 +213,10 @@ def main():
     whole = report["measures"]
     out_of_scope_code = int(whole["total_code"]) - total["code"]
 
-    units, funcs = backlog.collect(report)
-    items = backlog.classify(units, funcs)
     rows = attempts_mod.load()
     att = attempts_mod.summary(rows)
+    units, funcs = backlog.collect(report, att=att)
+    items = backlog.classify(units, funcs)
 
     # who matched what: matched (objdiff strict) functions by contributor
     # (credit: the first match in the attempts log, matched by original address)

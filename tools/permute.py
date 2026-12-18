@@ -34,10 +34,14 @@ in a declaration) are refused at `setup`.
 
 Usage:
   tools/permute.py setup SRC SYMBOL TARGET        make build/permuter/TARGET/
-  tools/permute.py run SRC SYMBOL TARGET [-s SECONDS] [-j THREADS] [--legacy] [--no-cache]
+  tools/permute.py run SRC SYMBOL TARGET [-s SECONDS] [--patience SECONDS] [-j THREADS] [--legacy] [--no-cache]
                                                   setup, permute (nice 19), judge
   tools/permute.py judge SRC SYMBOL TARGET        fncmp the best tries of a run
   tools/permute.py compile DIR IN.c OUT.o         (compile.sh's step)
+
+Runs stop after 45 seconds without a strictly better score. An improvement
+restarts that timer, up to the -s limit (600 seconds by default). Set
+--patience 0 to use only the time limit and the existing zero-score stop.
 
 SRC, SYMBOL and TARGET are fncmp's (src/game/X.cpp, the mangled name, the
 original's name in symbols.txt).
@@ -645,14 +649,20 @@ def body_of(source_c):
     return from_c(text[brace : matching(text, brace, "{", "}")])
 
 
-def judge(src, symbol, target, quiet=False):
-    """fncmp --sweep over the best tries put back into the source; returns fncmp's exit code."""
-    d = work_dir(target)
+def candidates(d):
+    """Completed outputs as (score, sequence number, directory)."""
     tries = []
     for out in d.glob("output-*"):
         m = re.match(r"output-(\d+)-(\d+)$", out.name)
         if m and (out / "source.c").exists():
             tries.append((int(m.group(1)), int(m.group(2)), out))
+    return sorted(tries)
+
+
+def judge(src, symbol, target, quiet=False):
+    """fncmp --sweep over the best tries put back into the source; returns fncmp's exit code."""
+    d = work_dir(target)
+    tries = candidates(d)
     if not tries:
         print(f"{target}: the permuter kept no try")
         return 1
@@ -664,7 +674,7 @@ def judge(src, symbol, target, quiet=False):
     cands = []
     cand_dir = d / "candidates"
     cand_dir.mkdir(exist_ok=True)
-    for score, n, out in sorted(tries)[:TOP]:
+    for score, n, out in tries[:TOP]:
         body = body_of(out / "source.c")
         if body is None:
             continue
@@ -676,7 +686,30 @@ def judge(src, symbol, target, quiet=False):
     return r.returncode
 
 
-def run(src, symbol, target, seconds, threads, legacy=False, no_cache=False):
+def wait_legacy(p, d, seconds, patience, base):
+    """The legacy engine reports new best scores via output-SCORE-N/source.c."""
+    start = last_gain = time.monotonic()
+    best = base
+    while p.poll() is None:
+        now = time.monotonic()
+        remaining = seconds - (now - start)
+        if patience:
+            remaining = min(remaining, patience - (now - last_gain))
+        if remaining <= 0:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
+            return bool(patience and now - last_gain >= patience)
+        try:
+            p.wait(timeout=min(1, remaining) if patience else remaining)
+        except subprocess.TimeoutExpired:
+            tries = candidates(d)
+            if tries and tries[0][0] < best:
+                best = tries[0][0]
+                last_gain = time.monotonic()
+    return False
+
+
+def run(src, symbol, target, seconds, threads, legacy=False, no_cache=False, patience=45):
     d = setup(src, symbol, target)
     use_fast = (
         not legacy
@@ -690,6 +723,7 @@ def run(src, symbol, target, seconds, threads, legacy=False, no_cache=False):
             import permute_fast
             res = permute_fast.run_fast(
                 d, seconds, threads,
+                patience=patience,
                 use_cache=not no_cache,
                 best_only=True,
                 better_only=True,
@@ -702,30 +736,34 @@ def run(src, symbol, target, seconds, threads, legacy=False, no_cache=False):
                 f"{res['iterations']} tries ({res['fresh_compiles']} fresh, {res['cache_hits']} cached) "
                 f"in {res['elapsed']:.1f} s ({rate:.1f}/s, {res['mode']}[k={res['batch_k']}])"
             )
+            if res["stalled"]:
+                print(f"Stopped after {patience}s without a better score.")
             return judge(src, symbol, target, quiet=True)
 
     log = d / "permuter.log"
-    start = time.time()
+    start = time.monotonic()
+    base_score = int((d / "base_score.txt").read_text())
     run_tmp = Path(tempfile.mkdtemp(prefix="nu_permute_run_", dir=prodg_cc.SHM_ROOT))
     with open(log, "w") as f:
-        p = subprocess.Popen(["nice", "-n", "19", PERMUTER_PY, PERMUTER / "permuter.py", "-j", str(threads),
+        p = subprocess.Popen(["nice", "-n", "19", PERMUTER_PY, "-u", PERMUTER / "permuter.py", "-j", str(threads),
                               "--best-only", "--better-only", "--stop-on-zero", str(d)],
                              stdout=f, stderr=subprocess.STDOUT, start_new_session=True, cwd=d,
                              env=dict(os.environ, NU_PERMUTE_TMP=str(run_tmp)))
-        try:
-            p.wait(timeout=seconds)
-        except subprocess.TimeoutExpired:
-            os.killpg(p.pid, signal.SIGKILL)
-            p.wait()
+        if wait_legacy(p, d, seconds, patience, base_score):
+            print(f"Stopped after {patience}s without a better score.")
     shutil.rmtree(run_tmp, ignore_errors=True)
     text = log.read_text(errors="replace")
     base = re.search(r"base score = (\d+)", text)
     iters = re.findall(r"iteration (\d+)", text)
-    print(f"{target}: base score {base.group(1) if base else '?'}, "
-          f"{iters[-1] if iters else '?'} tries in {time.time() - start:.0f} s")
+    elapsed = time.monotonic() - start
     if not base:
-        print(log.read_text()[-1500:])
+        print(text[-1500:])
         return 2
+    outputs = candidates(d)
+    best = outputs[0][0] if outputs else base_score
+    tries = int(iters[-1]) if iters else 0
+    print(f"{target}: base score {base_score}, best {best}, {tries} tries "
+          f"in {elapsed:.1f} s ({tries / max(elapsed, 1e-6):.1f}/s, legacy)")
     return judge(src, symbol, target, quiet=True)
 
 
@@ -740,6 +778,13 @@ def main():
     if "--no-cache" in args:
         no_cache = True
         args.remove("--no-cache")
+    patience = 45
+    if "--patience" in args:
+        i = args.index("--patience")
+        if i + 1 == len(args) or not args[i + 1].isdigit():
+            sys.exit("--patience needs a nonnegative number of seconds")
+        patience = int(args[i + 1])
+        del args[i : i + 2]
     if "-s" in args:
         i = args.index("-s")
         seconds = int(args[i + 1])
@@ -758,7 +803,7 @@ def main():
     elif cmd == "judge" and len(rest) == 3:
         sys.exit(judge(*rest))
     elif cmd == "run" and len(rest) == 3:
-        sys.exit(run(*rest, seconds, threads, legacy=legacy, no_cache=no_cache))
+        sys.exit(run(*rest, seconds, threads, legacy=legacy, no_cache=no_cache, patience=patience))
     else:
         sys.exit(__doc__)
 

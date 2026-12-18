@@ -27,6 +27,7 @@ Usage:
 """
 import csv
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -69,15 +70,61 @@ def tier(who):
 _hist = {}
 
 
+def _history_start(path, head):
+    """Reuse a previous miss only along a linear extension of its history."""
+    try:
+        old = path.read_text().strip()
+    except (OSError, UnicodeError):
+        return None
+    if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", old):
+        return None
+    if old == head:
+        return old
+    if subprocess.run(["git", "merge-base", "--is-ancestor", old, head], cwd=ROOT,
+                      capture_output=True).returncode:
+        return None
+    # A merge can change which parent git log follows for symbols.txt.
+    merges = subprocess.run(["git", "rev-list", "--merges", "-1", f"{old}..{head}"],
+                            cwd=ROOT, capture_output=True)
+    return old if not merges.returncode and not merges.stdout else None
+
+
 def history_address(function):
     """Address a name had in symbols.txt at any point in git history (for names
-    renamed since), or None."""
-    if function not in _hist:
-        out = subprocess.run(["git", "log", "-p", "-S", f"{function} = ", "--format=", "--",
-                              "config/GNOE78/symbols.txt"], cwd=ROOT, capture_output=True, text=True).stdout
-        m = re.search(r"^[-+]" + re.escape(function) + r" = \.\w+:0x([0-9A-Fa-f]+);", out, re.M)
-        _hist[function] = int(m.group(1), 16) if m else None
-    return _hist[function]
+    renamed since), or None. Cache misses across runs so unit-level notes
+    without an address don't each rescan the entire history on every build."""
+    head = subprocess.run(["git", "rev-parse", "--is-shallow-repository", "--verify", "HEAD"], cwd=ROOT,
+                          capture_output=True, text=True)
+    if head.returncode:
+        return None
+    # Fetching more history in a shallow clone can change the result at the same HEAD.
+    shallow, tip = head.stdout.split()
+    cacheable = shallow == "false"
+    if cacheable and (tip, function) in _hist:
+        return _hist[tip, function]
+    path = ROOT / "build/GNOE78/attempts-misses" / hashlib.sha256(function.encode()).hexdigest()
+    old = _history_start(path, tip) if cacheable else None
+    if old == tip:
+        return None
+    rev = f"{old}..{tip}" if old else tip
+    log = subprocess.run(["git", "log", "-p", "-S", f"{function} = ", "--format=", rev, "--",
+                          "config/GNOE78/symbols.txt"], cwd=ROOT, capture_output=True, text=True)
+    if log.returncode:
+        return None
+    m = re.search(r"^[-+]" + re.escape(function) + r" = \.\w+:0x([0-9A-Fa-f]+);", log.stdout, re.M)
+    address = int(m.group(1), 16) if m else None
+    if not cacheable:
+        return address
+    _hist[tip, function] = address
+    if not m:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(tip)
+            os.replace(tmp, path)
+        except OSError:
+            pass  # The cache is optional, including in read-only worktrees.
+    return address
 
 
 def key(unit, function, address=None):
@@ -134,13 +181,14 @@ def append(rows):
 def summary(rows=None):
     """{key: {"tried": set of who, "best": best result, "failed_tier": int,
     "parked": note or None, "matched_by": who of the first match, "matched_date",
-    "last": row}} for every function in the log."""
+    "last": row, "failures": consecutive nochange/rejected rows}} for every function in the log."""
     order = {"matched": 4, "closer": 3, "parked": 2, "nochange": 1, "rejected": 0}
     out = {}
     for r in rows if rows is not None else load():
         s = out.setdefault(row_key(r), {"tried": set(), "best": None, "failed_tier": 0, "parked": None,
                                          "matched_by": None, "matched_date": None, "last": r, "unit": r["unit"]})
         s["tried"].add(model_name(r["who"]))
+        s["failures"] = s.get("failures", 0) + 1 if r["result"] in ("nochange", "rejected") else 0
         s["last"] = r
         if s["best"] is None or order.get(r["result"], 0) > order.get(s["best"], 0):
             s["best"] = r["result"]

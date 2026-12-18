@@ -2922,6 +2922,7 @@ def run_fast(
     seconds: float,
     threads: int,
     *,
+    patience: float = 0,
     keep_prob: float = 0.6,
     use_cache: bool = True,
     best_only: bool = True,
@@ -3039,6 +3040,8 @@ def run_fast(
     c_stop = ctypes.c_int32()
 
     deadline = t_start + seconds
+    last_gain = t_ready
+    stalled = False
     try:
         with open(log_path, "w") as logf:
             logf.write(
@@ -3063,6 +3066,7 @@ def run_fast(
                         continue
                     if sc_val < best_score:
                         best_score = sc_val
+                        last_gain = time.perf_counter()
                         lib.pf_shm_set_best(shm, best_score)
                     if sc_val != 0:
                         seen_hashes.add(ah)
@@ -3076,6 +3080,10 @@ def run_fast(
                             break
                 lib.pf_stats_read(shm, stats_arr, ctypes.byref(c_best), ctypes.byref(c_stop))
                 if c_stop.value or all(not p.is_alive() for p in procs):
+                    break
+                if patience and time.perf_counter() - last_gain >= patience:
+                    stalled = True
+                    logf.write(f"No score improvement for {patience}s. Stopping.\n")
                     break
                 time.sleep(0.05)
 
@@ -3141,6 +3149,7 @@ def run_fast(
         "base_score": base_score,
         "best_score": best_score,
         "found_zero": found_zero,
+        "stalled": stalled,
         "elapsed": elapsed,
         "warmup_ms": (t_ready - t_start) * 1000.0,
         "mode": meta["mode"],

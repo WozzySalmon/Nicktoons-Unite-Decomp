@@ -120,6 +120,38 @@ frames. It needs `dolphin-emu-nogui` on `PATH`.
   compiler, `docs/prodg_notes.md` for ProDG codegen rules, `docs/toshi_engine.md`
   for Toshi conventions, and `docs/unit_notes.md` for per-unit findings).
 
+### Choosing the next function
+
+After `ninja`, group near misses by likely compiler issue and inspect the
+latest attempts before starting a search.
+
+```sh
+tools/backlog.py --refresh --group C --by-blocker -n 2
+tools/backlog.py --blocker registers --history --max-failures 1
+tools/permute_batch.py --blocker registers --max-failures 1 --top 5 --dry-run
+```
+
+The groups use clues in the attempts log. A retry with no diagnosis can
+inherit an earlier clue back to the last recorded improvement. `--history`
+shows that earlier note when used. Groups are ordered by bytes, with
+unclassified and parked work listed separately. `--max-failures` limits
+consecutive `nochange` or `rejected` attempts for C, D and E. The default
+backlog ranking is unchanged.
+
+Remove `--dry-run` to run the selected batch. The batch stops each search
+after 15 seconds without a lower score, up to 45 seconds total. A single
+`tools/permute.py run` uses 45 and 600 seconds respectively. Set
+`--patience` to change the stall timeout or use `--patience 0` to disable
+it. `-s` sets the total search limit. Review the source of any candidate
+and check for `fncmp`'s `VERIFIED` before accepting a match.
+
+The first refresh creates dependency records beside the snapshots in
+`build/GNOE78/fncmp/`. Subsequent refreshes check file contents, template
+ownership and the symbol lookups used by each comparison. Run
+`tools/fncmp_snapshot.py --stale --dry-run` to preview a refresh or
+`tools/fncmp_snapshot.py` to force a full one. Run the workflow tests with
+`python3 -m unittest discover -s tools/tests`.
+
 ## License
 
 The project's own work is dedicated to the public domain under CC0 1.0 (see

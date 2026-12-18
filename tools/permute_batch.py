@@ -9,6 +9,7 @@ matches and best diff reductions.
 Usage:
   tools/permute_batch.py [--top N] [--seconds S] [-j THREADS] [--max-diff D]
                          [--groups C|C,D] [--unit UNIT] [--skip-existing]
+                         [--patience S] [--max-failures N] [--blocker NAME]
                          [--dry-run] [--out FILE]
 """
 
@@ -43,9 +44,8 @@ def compiled_symbol(unit, orig_name):
     return orig_name
 
 
-def select_targets(groups_wanted, max_diff, unit_filter, top_n, skip_existing):
-    units, funcs = backlog.collect()
-    classified = backlog.classify(units, funcs)
+def select_targets(groups_wanted, max_diff, unit_filter, top_n, skip_existing, max_failures=None, blocker=None):
+    _, classified = backlog.work_items(max_failures=max_failures, only=blocker)
     wanted = set(groups_wanted)
     items = []
     for f in classified:
@@ -80,7 +80,7 @@ def select_targets(groups_wanted, max_diff, unit_filter, top_n, skip_existing):
     return items
 
 
-def run_one(item, seconds, threads):
+def run_one(item, seconds, threads, patience=15):
     cmd = [
         sys.executable,
         str(ROOT / "tools/permute.py"),
@@ -90,6 +90,8 @@ def run_one(item, seconds, threads):
         item["target"],
         "-s",
         str(seconds),
+        "--patience",
+        str(patience),
         "-j",
         str(threads),
     ]
@@ -146,9 +148,15 @@ def run_one(item, seconds, threads):
                 best_diff = d
                 best_cand = l.split()[0]
 
-    if ver_hit or p.returncode == 0:
+    # A lower permuter score alone cannot verify relocations or data.
+    expected = 0 if ver_hit else 3 if unv_hit else 1
+    if p.returncode != expected:
+        status = "SKIP"
+        best_cand = None
+        best_diff = item["ndiff"]
+    elif ver_hit:
         status = "VERIFIED"
-    elif unv_hit or p.returncode == 3:
+    elif unv_hit:
         status = "UNVERIFIED"
     elif best_diff < item["ndiff"]:
         status = "CLOSER"
@@ -157,16 +165,17 @@ def run_one(item, seconds, threads):
 
     best_file = None
     if best_cand:
-        cand_dir = ROOT / "build/permuter" / item["target"] / best_cand / "source.c"
-        if cand_dir.is_file():
-            best_file = str(cand_dir.relative_to(ROOT))
+        candidate = ROOT / "build/permuter" / item["target"] / "candidates" / best_cand
+        if candidate.is_file():
+            best_file = str(candidate.relative_to(ROOT))
 
+    stopped = ", stalled" if "without a better score." in out else ""
     return {
         "status": status,
         "elapsed": elapsed,
         "base_diff": item["ndiff"],
         "best_diff": best_diff,
-        "detail": f"score {base_sc}->{best_sc}, {tries} tries @ {rate}/s",
+        "detail": f"score {base_sc}->{best_sc}, {tries} tries @ {rate}/s, {run_s}s{stopped}",
         "best_file": best_file,
     }
 
@@ -178,6 +187,10 @@ def main():
     ap.add_argument("--seconds", "-s", type=int, default=45, help="Permuter time budget per function (default 45)")
     ap.add_argument("-j", "--threads", type=int, default=max(1, min(16, (os.cpu_count() or 8) - 4)),
                     help="Worker threads per permute run (default min(16, cpus-4))")
+    ap.add_argument("--patience", type=int, default=15,
+                    help="stop after this many seconds without a better score (default 15, 0 disables)")
+    ap.add_argument("--max-failures", type=int, help="same consecutive failure filter as backlog.py")
+    ap.add_argument("--blocker", choices=backlog.BLOCKERS, help="same likely blocker filter as backlog.py")
     ap.add_argument("--max-diff", type=int, default=12, help="Max current instruction diff (default 12)")
     ap.add_argument("--groups", default="C", help="Comma-separated backlog groups (default C)")
     ap.add_argument("--unit", default="", help="Only include units matching substring")
@@ -185,15 +198,18 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="Print selected targets without running")
     ap.add_argument("--out", default="", help="Optional path to save summary report")
     args = ap.parse_args()
+    if args.patience < 0 or (args.max_failures is not None and args.max_failures < 0):
+        ap.error("--patience and --max-failures must be nonnegative")
 
     groups_wanted = [g.strip().upper() for g in args.groups.split(",") if g.strip()]
-    items = select_targets(groups_wanted, args.max_diff, args.unit, args.top, args.skip_existing)
+    items = select_targets(groups_wanted, args.max_diff, args.unit, args.top, args.skip_existing,
+                           args.max_failures, args.blocker)
     if not items:
         print("No matching targets found.")
         return
 
     print(f"Selected {len(items)} targets (groups={','.join(groups_wanted)}, max_diff={args.max_diff}, "
-          f"s={args.seconds}, j={args.threads}):")
+          f"s={args.seconds}, patience={args.patience}, j={args.threads}):")
     if args.dry_run:
         for i, it in enumerate(items, 1):
             as_note = f" [as {it['symbol']}]" if it["symbol"] != it["target"] else ""
@@ -204,7 +220,7 @@ def main():
     wins = []
     for i, it in enumerate(items, 1):
         print(f"[{i}/{len(items)}] {it['unit']} :: {it['target']} ({it['ndiff']} differ, {it['size']} B) ...", flush=True)
-        res = run_one(it, args.seconds, args.threads)
+        res = run_one(it, args.seconds, args.threads, args.patience)
         line = (
             f"{res['status']:<10} {it['ndiff']:2d}->{res['best_diff']:<2d}  "
             f"{it['unit']:<28} {it['target']:<42} {res['detail']}"
