@@ -59,7 +59,8 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
 
     // The name.
     m_pUnkB4 = new TUnk7F20E4B0();
-    m_pUnkB4->Unk7F20E544((TINT)pFont, Unk7F20A47C(a_pPlayer->m_iUnk314), pData->m_fUnk110);
+    const TWCHAR *wszName = Unk7F20A47C(a_pPlayer->m_iUnk314);
+    m_pUnkB4->Unk7F20E544((TINT)pFont, wszName, pData->m_fUnk110);
     m_pUnkB4->SetAttachment(3, 3);
     m_pUnkB4->m_oText.SetAttachment(3, 3);
     m_pUnkB4->m_oText.m_iUnk3C = uiColour;
