@@ -108,12 +108,12 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
     TVector4 vPosition = m_vUnk10 + TVector4::VEC_NEGY;
     if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, TNULL, &vPosition, &vHit, &vNormal) == 1) {
         if (!(__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
-            vNormal.Negate3();
+            vNormal.Negate3(vNormal);
             TMatrix44 mtx = TMatrix44::IDENTITY;
             mtx.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
             TVector4 vUp = mtx.AsBasisVector4(BASISVECTOR_UP);
             mtx.AsBasisVector4(BASISVECTOR_UP) = mtx.AsBasisVector4(BASISVECTOR_FORWARD);
-            vUp.Negate3();
+            vUp.Negate3(vUp);
             mtx.SetBasisVector4(BASISVECTOR_FORWARD, vUp);
             vHit.y += -0.02f;
             mtx.SetTranslation(vHit);
