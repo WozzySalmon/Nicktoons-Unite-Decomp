@@ -192,6 +192,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   in `symbols.txt` stop pairing (objdiff shows `NAME.1966` against
   `NAME.1975`). Rename the symbols to the current numbers after such a
   change (Unk7F1D08E0 and AAINetworkCreationState had drifted by 9 and 18).
+  A hand-written flag (`static TINT s_bDone = 0; if (!s_bDone) { s_bDone =
+  1; x = ...; }`) compiles almost the same, but its flag store is
+  scheduled before the value's loads (the guard's after them) and an
+  explicit `= 0` puts both variables in `.sdata`: when the original's pair
+  is in `.sbss`, write `static T x = expr;` (AGoddardISD::Unk7F0E9270).
 
 ## Findings from the bomb projectile units
 
