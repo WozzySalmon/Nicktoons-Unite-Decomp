@@ -807,20 +807,22 @@ void ADoomsdayTrooper::Unk7F0D0AF4(TFLOAT a_fDeltaTime)
     // Slides the trooper along its facing at the speed at 0x5F0; the speed
     // drops to 0 when the point ahead is off the navigation mesh.
     const TVector4 &rDir = static_cast<ANTCharEntity *>(this)->Unk7F084050();
+    // A reference: the components' address is then a pointer to the alias
+    // analysis, so the navigator load is not held behind the vGoal stores
+    // (an inline called on m_oComponents itself would make it a plain copy).
+    TUnk7F074AC0 &rComponents = m_oComponents;
     TVector4 vVelocity;
-    m_oComponents.GetMotor()->Unk17(vVelocity);
+    rComponents.GetMotor()->Unk17(vVelocity);
     vVelocity.z = rDir.z * m_fUnk5F0;
     vVelocity.x = rDir.x * m_fUnk5F0;
-    // Near miss (21 of 91): the original loads the goal and the position
-    // before it stores any of the three sums.
     TVector4 vGoal = vVelocity * a_fDeltaTime * 5.0f;
     vGoal.Add(GetTranslation());
-    if (m_oComponents.GetNavigator()->DestinationValid(vGoal, TNULL) == 0) {
+    if (rComponents.GetNavigator()->DestinationValid(vGoal, TNULL) == 0) {
         m_fUnk5F0 = 0.0f;
         vVelocity.x = 0.0f;
         vVelocity.z = 0.0f;
     }
-    m_oComponents.m_pMotor->Unk18(vVelocity);
+    rComponents.m_pMotor->Unk18(vVelocity);
 }
 
 TINT ADoomsdayTrooper::Unk7F0D0C60()
