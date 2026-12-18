@@ -887,7 +887,7 @@ config.libs = [
             Object(NonMatching, "game/TUnk7F14BA28.cpp"),
             Object(Matching, "game/APropBubblePlatform.cpp"),
             Object(NonMatching, "game/APropBomb.cpp"),
-            Object(NonMatching, "game/AProjectilePopperMine.cpp"),
+            Object(Matching, "game/AProjectilePopperMine.cpp"),
             Object(Matching, "game/AProjectileWaterSpray.cpp"),
             Object(Matching, "game/APropGoddard.cpp"),
             Object(Matching, "game/APropIgnitableBreakable.cpp"),

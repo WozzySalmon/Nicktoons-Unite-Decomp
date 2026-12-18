@@ -312,11 +312,22 @@ void AProjectilePopperMine::Unk7F18870C()
             apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
             TObject &rObject = *pChar;
-            if ((static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 == 0 &&
-                 ((pChar->Unk7F0846BC() && pChar->m_iUnk2B4 != 0) ||
-                  rObject.IsA(&APlayerEntity::ms_oClass))) ||
-                (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 != 0 && pChar->Unk7F0846BC() &&
-                 pChar->m_iUnk2B4 == 0)) {
+            // The two cases have their own copies of the same body (jump2
+            // merges them); the extra uses decide the register order of
+            // this, rObject, apFound and the loop's offset.
+            if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 == 0 &&
+                ((pChar->Unk7F0846BC() && pChar->m_iUnk2B4 != 0) ||
+                 rObject.IsA(&APlayerEntity::ms_oClass))) {
+                if (!apFound[i].m_pEntity->Unk7F084688()) {
+                    if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
+                        Unk7F188B00();
+                        return;
+                    }
+                    Unk7F1888E0();
+                    return;
+                }
+            } else if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 != 0 && pChar->Unk7F0846BC() &&
+                       pChar->m_iUnk2B4 == 0) {
                 if (!apFound[i].m_pEntity->Unk7F084688()) {
                     if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
                         Unk7F188B00();
@@ -404,7 +415,8 @@ void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rU
 // stand-in gives it; the function itself is unknown.
 TFLOAT AProjectilePopperMine::UnkStripped1() { return -1.0f; }
 
-void AProjectilePopperMine::Unk7F189168(ANTWorldEntity *a_pOwner)
+// Inline: written out after the static initialisation, as in the original.
+inline void AProjectilePopperMine::Unk7F189168(ANTWorldEntity *a_pOwner)
 {
     m_pUnk7C = a_pOwner;
 }
