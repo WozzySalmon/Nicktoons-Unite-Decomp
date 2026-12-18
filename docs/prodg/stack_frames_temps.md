@@ -471,3 +471,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   The permuter finds such insn-count changes fast (`iAxis = 2; iAxis =
   b * iAxis;`); turn its hint into a natural split of one statement
   (`TFLOAT fDistance = a_rfDistance; fDistance += 0.01f;`).
+- **An object whose slot comes after variables declared later in the
+  source is a local of an inline function.** Block variables get their
+  slots when the block starts, in declaration order; an inline's locals
+  get theirs when the call is expanded, after them. TUnk80195DE0's icon
+  lookups have `itEnd` at 0x8, `it` at 0x10 and the key item at 0x18 (read
+  through `addi r4,r1,0x18`), then `Find`'s returned iterator at 0x20: a
+  named key declared first takes 0x8, a key temporary in the call is read
+  straight from the stack, but a small inline that builds the key and
+  calls `Find` (`it = m_oTable.FindKey(a_iKey)`) gives the original's
+  slots and register (all three matched; the table's own copy of `Find`
+  was no longer needed).
