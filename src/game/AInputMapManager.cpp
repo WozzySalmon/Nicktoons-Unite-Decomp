@@ -275,14 +275,16 @@ TBOOL AInputMapManager::GetCommandLocalisedName(TINT a_iCommand, const TWCHAR *&
 {
     CommandMap::Iterator it;
     it = m_oCommandMap.Find(a_iCommand);
+    const TWCHAR *pwszName = TNULL;
 
     if (it != m_oCommandMap.End()) {
         Command oCommand = it->m_Second;
-        a_rwszOutName = (const TWCHAR *)oCommand.m_iCode;
+        pwszName = (const TWCHAR *)oCommand.m_iCode;
+        a_rwszOutName = pwszName;
         return TTRUE;
     }
 
-    a_rwszOutName = TNULL;
+    a_rwszOutName = pwszName;
     return TFALSE;
 }
 

@@ -533,11 +533,11 @@ TINT TUnk7F21D4E8::Unk7F21E01C(PProperties &a_rProperties, TINT a_iUnk)
         if (!a_iUnk)
             continue;
         PProperties *pMaterialProperties = pProperty->GetValue().GetProperties();
-        TUnk7F05A510 *pTexture = TNULL;
         TPString8 strName;
         TPString8 strTexture;
         pMaterialProperties->GetRequiredPropertyValue(strName, lbl_80196CFC);
         ASysMaterial *pMaterial = TNULL;
+        TUnk7F05A510 *pTexture = TNULL;
         if (pMaterialProperties->GetOptionalPropertyValue(strTexture, lbl_80196DC4)) {
             pTexture = Unk7F21D2C8(&pMaterial, *(const TString8 *)strTexture);
             TPString8 strBlendMode;
