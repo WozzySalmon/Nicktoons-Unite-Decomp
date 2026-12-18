@@ -97,6 +97,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `PPropertyReader::Load`) and `ANTWorldEntity::m_oUnk84` (APatrick, AVlad,
   AGorilla, ...). Several `Set(bit, TTRUE)` calls in a row merge into one
   `ori` (`ANTCharEntity`'s `0x17`).
+  A mask setter imitating it (`if (on) w[0] |= mask; else w[on] &= ~mask;`)
+  matches the clear path but not the set path, which then stores through
+  `this + offset` instead of the base register (APropInteractable's flags
+  at 0x1D0: 2 off in two functions until every setter became `Set(bit, on)`).
 
 <!-- archive: L658-L661 -->
 - **A bool kept in a register before a test (`li r11,0 ... li r11,1;

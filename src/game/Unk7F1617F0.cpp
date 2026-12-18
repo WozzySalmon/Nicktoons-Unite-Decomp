@@ -188,8 +188,8 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
 {
     m_ucUnkB8 |= 0x80;
     TUnk7F161D0 &rFlags = m_oFlags1D0;
-    rFlags.SetFlag(0x01000000, (TUnk7F16810C)a_iUnk1);
-    rFlags.SetFlag(0x02000000, (TUnk7F16810C)a_iUnk2);
+    rFlags.Set(24, a_iUnk1);
+    rFlags.Set(25, a_iUnk2);
     rFlags.m_au[0] = 2;
     m_pFilter1F8 = new TUnk7F068444(this, -1);
     for (TINT i = 4; i >= 0; i--)
@@ -232,26 +232,26 @@ void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069C10(m_fUnk180, "ObjectWeight");
     TBOOL bThrow;
     a_pProperties->Unk7F069CC4(bThrow, "BreakOnThrow");
-    rFlags.SetFlag(0x02000000, (TUnk7F16810C)bThrow);
+    rFlags.Set(25, bThrow);
     a_pProperties->Unk7F069CC4(bThrow, "DamageEnemies");
-    rFlags.SetFlag(0x01000000, (TUnk7F16810C)bThrow);
+    rFlags.Set(24, bThrow);
     a_pProperties->Unk7F069E78(m_fUnk1A4, "Respawn");
     m_fUnk1A8 = m_fUnk1A4;
     if (!(m_fUnk1A4 < 0.0f))
         rFlags.Set(3, TTRUE);
     TBOOL bCanBeThrown;
     if (a_pProperties->Unk7F069CC4(bCanBeThrown, "CanBeThrown"))
-        rFlags.SetFlag(0x4, (TUnk7F16810C)bCanBeThrown);
+        rFlags.Set(2, bCanBeThrown);
     TBOOL bValue = TFALSE;
     a_pProperties->Unk7F069CC4(bValue, "Freezeable");
-    rFlags.SetFlag(0x40, (TUnk7F16810C)bValue);
+    rFlags.Set(6, bValue);
     TINT iHitPoints;
     a_pProperties->Unk7F069E58(iHitPoints, "HitPoints");
     m_iUnk1B6 = iHitPoints;
     m_iUnk1B4 = iHitPoints;
     bValue = TFALSE;
     a_pProperties->Unk7F069E98(bValue, "Pickupable");
-    rFlags.SetFlag(0x2, (TUnk7F16810C)bValue);
+    rFlags.Set(1, bValue);
     TPString8 strSize;
     a_pProperties->Unk7F06A0D4(strSize, "PropSize");
     m_iType1D4 = Unk7F166A9C(strSize.GetString());
@@ -259,31 +259,31 @@ void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069E78(m_fUnk1C8, "DestructionDelay");
     bValue = TFALSE;
     a_pProperties->Unk7F069E98(bValue, "TriggerOnDestroy");
-    rFlags.SetFlag(0x10000, (TUnk7F16810C)bValue);
+    rFlags.Set(16, bValue);
     bValue = TFALSE;
     a_pProperties->Unk7F069E98(bValue, "TriggerOnInteract");
-    rFlags.SetFlag(0x20000, (TUnk7F16810C)bValue);
+    rFlags.Set(17, bValue);
     bValue = TFALSE;
     a_pProperties->Unk7F069E98(bValue, "TriggerOnTouch");
-    rFlags.SetFlag(0x40000, (TUnk7F16810C)bValue);
+    rFlags.Set(18, bValue);
     bValue = TFALSE;
     a_pProperties->Unk7F069CC4(bValue, "TriggerOnShake");
-    rFlags.SetFlag(0x80000, (TUnk7F16810C)bValue);
+    rFlags.Set(19, bValue);
     bValue = TFALSE;
     a_pProperties->Unk7F069CC4(bValue, "TriggerOnSpecialAttack");
-    rFlags.SetFlag(0x100000, (TUnk7F16810C)bValue);
+    rFlags.Set(20, bValue);
     bValue = TFALSE;
     a_pProperties->Unk7F069CC4(bValue, "TriggerOnFrozen");
-    rFlags.SetFlag(0x200000, (TUnk7F16810C)bValue);
+    rFlags.Set(21, bValue);
     bValue = TFALSE;
     a_pProperties->Unk7F069E98(bValue, "TriggerOnce");
-    rFlags.SetFlag(0x2000, (TUnk7F16810C)bValue);
+    rFlags.Set(13, bValue);
     bValue = TFALSE;
     a_pProperties->Unk7F069CC4(bValue, "ShakeOnce");
-    rFlags.SetFlag(0x4000, (TUnk7F16810C)bValue);
+    rFlags.Set(14, bValue);
     bValue = TFALSE;
     a_pProperties->Unk7F069CC4(bValue, "InteractOnce");
-    rFlags.SetFlag(0x8000, (TUnk7F16810C)bValue);
+    rFlags.Set(15, bValue);
     a_pProperties->Unk7F069F8C(m_strUnk1D8, "AnimationOnDestroy");
     a_pProperties->Unk7F069F8C(m_strUnk1DC, "AnimationOnInteract");
     a_pProperties->Unk7F069F8C(m_strUnk1E0, "AnimationOnTouch");
@@ -292,13 +292,13 @@ void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069F8C(m_strUnk1E8, "AnimationOnAttack");
     bValue = TFALSE;
     a_pProperties->Unk7F069CC4(bValue, "DestroyOnInteract");
-    rFlags.SetFlag(0x800000, (TUnk7F16810C)bValue);
+    rFlags.Set(23, bValue);
     bValue = TFALSE;
     a_pProperties->Unk7F069CC4(bValue, "DestroyOnTrigger");
-    rFlags.SetFlag(0x400000, (TUnk7F16810C)bValue);
+    rFlags.Set(22, bValue);
     bValue = TFALSE;
     a_pProperties->Unk7F069E98(bValue, "Shakable");
-    rFlags.SetFlag(0x20, (TUnk7F16810C)bValue);
+    rFlags.Set(5, bValue);
     if (rFlags.IsBitSet(5)) {
         TPString8 strPickupType;
         a_pProperties->Unk7F069F8C(strPickupType, "PickupType");
@@ -372,7 +372,7 @@ void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         }
     }
     a_pProperties->Unk7F069E98(bValue, "Shrinkable");
-    rFlags.SetFlag(0x1, (TUnk7F16810C)bValue);
+    rFlags.Set(0, bValue);
     if (rFlags.IsBitSet(0)) {
         TPString8 strModel;
         a_pProperties->Unk7F06A0D4(strModel, "ShrukenModel");
@@ -427,9 +427,8 @@ void APropInteractable::Unk7F163144()
     Unk7F08461C(1);
     Unk7F084118(m_vUnk190);
     TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(this);
-    TUnk7F16810C eOn = TUnk7F16810C_0;
     m_iUnk1A0 = 0;
-    m_oFlags1D0.SetFlag(0x20000000, eOn);
+    m_oFlags1D0.Set(29, TFALSE);
     Unk84(0);
     m_iUnk1B6 = m_iUnk1B4;
 }
@@ -1002,7 +1001,7 @@ void APropInteractable::Unk7F165CB4()
 
 void APropInteractable::Unk84(TINT a_iUnk)
 {
-    m_oFlags1D0.SetFlag(0x20000000, (TUnk7F16810C)a_iUnk);
+    m_oFlags1D0.Set(29, a_iUnk);
     TINT iShow = a_iUnk;
     if (iShow != 0) {
         TBOOL bPlain;
@@ -1521,8 +1520,7 @@ void APropInteractable::Unk7F08461C(TINT a_iUnk)
 
 void APropInteractable::Unk87()
 {
-    TUnk7F16810C eOn = TUnk7F16810C_0;
-    m_oFlags1D0.SetFlag(0x04000000, eOn);
+    m_oFlags1D0.Set(26, TFALSE);
     m_pUnk184 = TNULL;
 }
 
@@ -1559,9 +1557,9 @@ inline TBOOL APropInteractable::Unk90()
     return 0;
 }
 
-inline void APropInteractable::Unk91(TUnk7F16810C a_eOn) { m_oFlags1D0.SetFlag(0x80, a_eOn); }
+inline void APropInteractable::Unk91(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(7, a_eOn); }
 
-inline void APropInteractable::Unk92(TUnk7F16810C a_eOn) { m_oFlags1D0.SetFlag(0x100, a_eOn); }
+inline void APropInteractable::Unk92(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(8, a_eOn); }
 
 inline TUnk7F1610D0 *APropInteractable::Unk93() { return (TUnk7F1610D0 *)m_iUnk2D8; }
 
@@ -1572,7 +1570,7 @@ inline TINT APropInteractable::Unk7F08470C()
     return 0;
 }
 
-inline void APropInteractable::Unk95(TUnk7F16810C a_eOn) { m_oFlags1D0.SetFlag(0x40, a_eOn); }
+inline void APropInteractable::Unk95(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(6, a_eOn); }
 
 inline TINT APropInteractable::Unk97() { return m_iUnk1BC; }
 

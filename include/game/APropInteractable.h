@@ -20,24 +20,15 @@ class TUnk7F1610D0;
 
 enum TUnk7F16810C { TUnk7F16810C_0 = 0, TUnk7F16810C_1 = 1 };
 
-// The flags word at 0x1D0 (a one-word bit set). The constructor clears it
-// with a loop that counts down. The setters and tests take a mask; the
-// setters index the word with a local 0 (the original's `li r9, 0; lwzx`).
+// The flags word at 0x1D0 (a one-word bit set, Toshi's TBitField<32>). The
+// constructor clears it with a loop that counts down. The setter takes a bit
+// number and indexes the word with a_iBit / 32 (the original's
+// `li r9, 0; lwzx`); the test IsSet takes a mask.
 struct TUnk7F161D0 {
     TUnk7F161D0()
     {
         for (TINT i = 0; i >= 0; i--)
             m_au[i] = 0;
-    }
-    // Sets (a_eOn != 0) or clears the bits of a_uiMask. The clear indexes
-    // the word with a_eOn, which is how the original's code reads the word
-    // through a zero index register (`li r9, 0; lwzx`).
-    void SetFlag(TUINT32 a_uiMask, TUnk7F16810C a_eOn)
-    {
-        if (a_eOn)
-            m_au[0] |= a_uiMask;
-        else
-            m_au[a_eOn] &= ~a_uiMask;
     }
     // Sets or clears bit a_iBit (TBitField::Set's form: the word index
     // a_iBit / 32 stays in a register, `li r9, 0; lwzx`).
