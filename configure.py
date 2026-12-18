@@ -941,7 +941,7 @@ config.libs = [
             Object(Matching, "game/AWeaponPhaseShift.cpp"),
             Object(Matching, "game/ADoomsdayTrooperBehaviour.cpp"),
             Object(NonMatching, "game/APropShakable.cpp"),
-            Object(NonMatching, "game/AJellyFish.cpp"),
+            Object(Matching, "game/AJellyFish.cpp"),
             Object(Matching, "game/Unk7F129738.cpp"),
             Object(Matching, "game/TUnk7F12AB84.cpp"),
             Object(Matching, "game/APropEndLevel.cpp"),

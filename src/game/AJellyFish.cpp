@@ -143,7 +143,7 @@ void AJellyFish::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     switch (Unk7F084624()) {
     case 0x31:
-        if (TVector4::VEC_ZERO.IsEqual(m_oUnk1C0) != 1) {
+        if ((TVector4::VEC_ZERO == m_oUnk1C0) != TTRUE) {
             Unk7F14F90C(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
         }
         break;

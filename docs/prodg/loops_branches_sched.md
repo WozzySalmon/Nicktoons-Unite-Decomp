@@ -1231,6 +1231,14 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   with `TUnk7F074AC0 &rComponents = m_oComponents;` used for both (and for
   `m_pMotor`) the navigator load goes before the goal's stores as in the
   original (5 -> 0).
+  The member can also be the argument of an inline: `VEC_ZERO == m_oX`
+  makes `&m_oX` the inline `operator==`'s reference parameter, again an
+  unflagged copy. AJellyFish::Unk7F082B5C passes `m_oUnk1B0, m_oUnk1C0` by
+  value right after testing `m_oUnk1C0`; with
+  `(TVector4::VEC_ZERO == m_oUnk1C0) != TTRUE` the second copy's loads
+  wait for the first copy's stack stores as in the original (18 -> 0);
+  `VEC_ZERO.IsEqual(m_oUnk1C0)` puts `&m_oUnk1C0` in a flagged register
+  and lets the scheduler interleave the two copies.
 
 ## A field store with its own loop pointer: `(a + i)->field`
 
