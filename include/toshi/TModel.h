@@ -96,6 +96,9 @@ public:
 
         Iterator Erase(Iterator a_itFrom, Iterator a_itTo) __asm__("Erase__Q219TModelCollisionData15CollGroupVectorGQ319TModelCollisionData15CollGroupVector8IteratorT1");
         void SetSize(TINT a_iNewSize) __asm__("SetSize__Q219TModelCollisionData15CollGroupVectori");
+        // OpenBarnyard's Data(): the element pointer (indexing it adds the
+        // element pointer first, operator[] the offset first).
+        CollGroup *Data() { return (CollGroup *)m_poElements; }
         // The offset comes first in the original's adds.
         CollGroup &operator[](TINT a_iIndex) { return *(CollGroup *)(a_iIndex * sizeof(CollGroup) + (TUINT)m_poElements); }
     };

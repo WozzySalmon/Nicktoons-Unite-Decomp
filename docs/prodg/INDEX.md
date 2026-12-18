@@ -442,6 +442,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1205` — A loop field store with its own pointer register (`addi r28,r1,0x3c`, `stfs f,0(r28)`) next to the `&a[i]` argument: written `(a + i)->w = x` (`a[i].w` gives `stfsx` with a counter, a reference folds it into `12(rP)`)
 - `loops_branches_sched.md:1214` (new) — The next vertex `i == 2 ? 0 : i + 1`: `iNext = i + 1; if (i == 2) iNext = 0;` gives the index select + `lwzx`; inside the subscript it becomes a pointer select
 - `loops_branches_sched.md:1222` — a compare nothing uses: a jump deleted by the last jump pass (after sched2 `delete_computation` keeps the compare); identical if/else calls were not cross-jumped
+- `loops_branches_sched.md:1233` — A loop keeping every `lis` inside and tests sharing one body (`beq` into it): `Size()` in the test and the vector read through its owner (phony loop); a three-way `||` ends CSE's block at its body (label with two uses), write each test its own `else if`
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

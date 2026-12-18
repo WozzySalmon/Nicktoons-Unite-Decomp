@@ -1230,3 +1230,22 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   compare too). Two identical arms with a call are not it here:
   `if (c) f(0); else f(0);` kept both calls (identical after reload, but
   not cross-jumped) (Unk7F2247B0 slot 15, still open).
+- **A chain of name tests whose bodies the original shares (`beq` from
+  several tests into one body) and whose loop keeps every `lis` inside:**
+  two separate causes, both in Unk7F064A8C `fn_7F064D8C` (66% -> 100%).
+  (1) The loop test called the vector's out-of-line `Size()` and each use
+  read the vector through its owner (`pMesh->m_vecGroups.Size()`,
+  `pMesh->m_vecGroups[i]`): GCSE moves the shared `&pMesh->m_vecGroups`
+  onto the loop entry, `tools/loopdump.sh` calls the loop "phony", and
+  nothing is hoisted or strength-reduced (`mulli` each pass, as in the
+  original). A `pGroups` pointer made before the loop hoisted eleven
+  string addresses into saved registers instead. (2) A three-way
+  `a || b || c` test gives its body a label with two uses (the first two
+  tests' `beq`), and a label with more than one use ends CSE's extended
+  basic block (`cse_end_of_basic_block` stops at any `CODE_LABEL` it
+  doesn't jump to itself). The body then recomputes the element offset,
+  GCSE replaces that with a copy (`mr r7,r8` after the `mulli`), and the
+  body no longer equals the earlier `a2 || b2` body, so it isn't
+  cross-jumped. Written as three `else if`s with the same body, each body
+  stays in CSE's path and the copies cross-jump into one after reload. A
+  two-way `||` is fine: only the first test jumps to its body.

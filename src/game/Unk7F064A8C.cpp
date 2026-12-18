@@ -212,6 +212,10 @@ struct TUnk7F251EE0 {
 struct TUnk7F251D94 {
     TUnk7F251D94() __asm__("fn_7F251D94");
     TBOOL Unk7F251EB4(TINT a_iUnk, TINT a_iUnk2) __asm__("fn_7F251EB4");
+    // Inline setters (fn_7F064D8C stores m_iUnk4 through the object's own
+    // address, which it passes on to Unk7F251EB4).
+    void SetUnk0(TINT a_iUnk0) { m_iUnk0 = a_iUnk0; }
+    void SetUnk4(TINT a_iUnk4) { m_iUnk4 = a_iUnk4; }
     TINT m_iUnk0;
     TINT m_iUnk4;
     TINT m_iUnk8;
@@ -403,54 +407,58 @@ TBOOL TUnk7F064C68::Unk7F064D8C(TINT a_iIndex, TModel *a_pModel)
     if (!bValid)
         return TFALSE;
 
-    m_vUnk00.z = 0.0f;
-    m_vUnk00.w = 1.0f;
+    m_vUnk00.Set(0.0f, 0.0f, 0.0f, 1.0f);
     m_fUnk10 = g_fMaxFloat;
-    m_vUnk00.x = 0.0f;
-    m_vUnk00.y = 0.0f;
-    m_oUnk30.m_iUnk0 = (TINT)pCollision->m_uiNumIndices / 3;
-    m_oUnk30.m_iUnk4 = pCollision->m_uiNumVertices;
+    m_oUnk30.SetUnk0((TINT)pCollision->m_uiNumIndices / 3);
+    m_oUnk30.SetUnk4(pCollision->m_uiNumVertices);
     m_oUnk30.Unk7F251EB4((TINT)pCollision->m_pIndices, (TINT)pCollision->m_pVertices);
     TUnk7F24C23C oSettings;
     oSettings.m_pUnk0 = &m_oUnk30;
-    oSettings.m_iUnk10 = 0x22;
+    oSettings.m_iUnk8 = 0x22;
     TBOOL bBuilt = m_oUnk1C.Unk7F251F84(&oSettings);
-    if (!bBuilt)
-        return bBuilt;
-
-    TModelCollisionData::CollGroupVector *pGroups = &pCollision->m_vecCollGroups;
-    for (TINT i = 0; i < pGroups->m_iNumElements; i++) {
-        TModelCollisionData::CollGroup *pGroup = &(*pGroups)[i];
-        pGroup->uiUnk3 |= 0x27;
-        if ((*pGroups)[i].strName == s_strCollisionChar.m_oString) {
-            (*pGroups)[i].uiUnk3 &= ~2;
-        } else if ((*pGroups)[i].strName == s_strCollisionWater.m_oString
-                   || (*pGroups)[i].strName == s_strCollisionGoo.m_oString) {
-            (*pGroups)[i].uiUnk3 &= ~1;
-            (*pGroups)[i].uiUnk3 &= ~4;
-        } else if ((*pGroups)[i].strName == s_strCollisionPhase.m_oString) {
-            (*pGroups)[i].uiUnk3 &= ~1;
-            (*pGroups)[i].uiUnk3 &= ~2;
-            (*pGroups)[i].uiUnk3 &= ~4;
-        } else if ((*pGroups)[i].strName == s_strCollisionDamage.m_oString
-                   || (*pGroups)[i].strName == s_strCollisionKback.m_oString
-                   || (*pGroups)[i].strName == s_strCollisionKbackdam.m_oString) {
-            (*pGroups)[i].uiUnk3 &= ~1;
-            (*pGroups)[i].uiUnk3 &= ~4;
-        } else if ((*pGroups)[i].strName == s_strCollisionNopathfind.m_oString) {
-            (*pGroups)[i].uiUnk3 &= ~1;
-        } else if ((*pGroups)[i].strName == s_strCollisionPathonly.m_oString) {
-            (*pGroups)[i].uiUnk3 &= ~1;
-            (*pGroups)[i].uiUnk3 |= 8;
-            (*pGroups)[i].uiUnk3 &= ~4;
-            (*pGroups)[i].uiUnk3 &= ~2;
-        } else if ((*pGroups)[i].strName == s_strCollisionCameraonly.m_oString) {
-            (*pGroups)[i].uiUnk3 &= ~4;
-            (*pGroups)[i].uiUnk3 &= ~1;
-            (*pGroups)[i].uiUnk3 &= ~2;
-            (*pGroups)[i].uiUnk3 |= 0x10;
-        } else if (pGroup->strName == s_strCollisionNoocclude.m_oString) {
-            (*pGroups)[i].uiUnk3 &= ~0x20;
+    if (bBuilt) {
+        // The test calls Size() and the vector is read through the mesh
+        // each time: the loop pass then leaves the name addresses in the
+        // loop, as the original does. Each of the three damage names has
+        // its own block (one `||` test gives them one block that CSE can't
+        // reach with the offset still known).
+        for (TINT i = 0; i < pCollision->m_vecCollGroups.Size(); i++) {
+            TModelCollisionData::CollGroup *pGroup = &pCollision->m_vecCollGroups.Data()[i];
+            pGroup->uiUnk3 |= 0x27;
+            if (pGroup->strName == s_strCollisionChar.m_oString) {
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~2;
+            } else if (pGroup->strName == s_strCollisionWater.m_oString
+                       || pGroup->strName == s_strCollisionGoo.m_oString) {
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+            } else if (pGroup->strName == s_strCollisionPhase.m_oString) {
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~2;
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+            } else if (pGroup->strName == s_strCollisionDamage.m_oString) {
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+            } else if (pGroup->strName == s_strCollisionKback.m_oString) {
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+            } else if (pGroup->strName == s_strCollisionKbackdam.m_oString) {
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+            } else if (pGroup->strName == s_strCollisionNopathfind.m_oString) {
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
+            } else if (pGroup->strName == s_strCollisionPathonly.m_oString) {
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
+                pCollision->m_vecCollGroups[i].uiUnk3 |= 8;
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~2;
+            } else if (pGroup->strName == s_strCollisionCameraonly.m_oString) {
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~2;
+                pCollision->m_vecCollGroups[i].uiUnk3 |= 0x10;
+            } else if (pGroup->strName == s_strCollisionNoocclude.m_oString) {
+                pCollision->m_vecCollGroups[i].uiUnk3 &= ~0x20;
+            }
         }
     }
     return bBuilt;
