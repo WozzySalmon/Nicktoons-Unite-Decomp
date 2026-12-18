@@ -868,7 +868,7 @@ def show_calls_diff(ours, theirs):
         return out
 
     a, b = call_seq(ours), call_seq(theirs)
-    diff = list(difflib.unified_diff(b, a, fromfile="orig_calls", tofile="ours_calls", n=2, lineterm=""))
+    diff = list(difflib.unified_diff(b, a, fromfile="orig_calls", tofile="ours_calls", n=int(os.environ.get("FNCMP_CALLS_CTX", "2")), lineterm=""))
     if diff:
         print("\n".join(diff))
     else:

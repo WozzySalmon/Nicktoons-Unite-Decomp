@@ -73,7 +73,8 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    bytes (`$$`).
    - **Focused diff views (use these before dumping full listings or RTL):**
      - `--calls`: diffs the `bl`/`blrl`/`bctrl` call sequence and indirect/loop
-       op counts (`bl`, `blrl`, `bctrl`, `bctr`, `mtctr`, `bdnz`). For a
+       op counts (`bl`, `blrl`, `bctrl`, `bctr`, `mtctr`, `bdnz`;
+       `FNCMP_CALLS_CTX=200` shows the whole sequence around each change). For a
        repo-wide scan of non-matching functions with wrong calls or op counts,
        run `tools/callscan.py [--ops] [--top N]` or `tools/callscan.py UNIT [FUNC]`.
      - `--seg` / `--seg K..K2`: splits the function at `bl`/`blrl`/`bctrl`

@@ -440,9 +440,13 @@ void ASSeqController::Unk7F23B5A0()
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "suck", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorHarvesterSuck::ms_oClass);
                 pEntity->Unk7F08461C(0);
+                pEntity->m_iUnk04 = iActor;
+                Unk7F23AF1C(iActor, pEntity, 0);
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "suck02", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorHarvesterSuck::ms_oClass);
                 pEntity->Unk7F08461C(0);
+                pEntity->m_iUnk04 = iActor;
+                Unk7F23AF1C(iActor, pEntity, 0);
             } else {
                 itActor->GetSecond();
                 if (itActor->GetSecond().GetMesh().m_iStrLen > 0) {
@@ -454,10 +458,7 @@ void ASSeqController::Unk7F23B5A0()
                         ANTEntityManager::ms_pSingleton->Unk7F0807D8(pActor);
                     }
                 }
-                continue;
             }
-            pEntity->m_iUnk04 = iActor;
-            Unk7F23AF1C(iActor, pEntity, 0);
         }
     }
 }
