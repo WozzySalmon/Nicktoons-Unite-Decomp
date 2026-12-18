@@ -1079,7 +1079,12 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   is the same, but the longer loop (lengths 364 and 362) gives both 82 and
   the lower pseudo number wins (AProjectileAirBlastGrenade `Unk7F179210`). The live lengths are the
   "Register N used R times across L insns" lines of `-dl`; a permuter result
-  that adds a dead statement (a self-assignment) is a sign of this.
+  that adds a dead statement (a self-assignment) is a sign of this. The
+  same goes for two flags swapped outside any loop: APlayerEntity
+  `Unk7F09D4EC` had an empty `else if (near) { }` branch before the four
+  result stores; the original stored the result in that branch too and
+  returned, so the flag stored last had two more uses before the copies
+  were merged and won the tie.
 
 - **Packing four float channels: convert into locals first when the last
   channel's `lwz` comes earlier.** In `(TINT)(r * 255.0f) << 24 | (TINT)(g *
