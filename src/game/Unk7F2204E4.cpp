@@ -193,7 +193,7 @@ void TUnk7F2204E4::Unk14()
                     vCorner2 = Unk7F2209B8(m_vUnk190, vCorner2, fTime);
                     vCorner3 = Unk7F2209B8(m_vUnk190, vCorner3, fTime);
                 }
-                TVector4 &rPos = m_oPositions.At(i);
+                TVector4 &rPos = m_oPositions[i];
                 i++;
                 pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), rPos.AsVector3());
                 pBatch->m_pPositions[iVertex1].Add(vCorner1.AsVector3(), rPos.AsVector3());

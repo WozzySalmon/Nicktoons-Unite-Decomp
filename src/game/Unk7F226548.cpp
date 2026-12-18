@@ -35,13 +35,14 @@ void TUnk7F226548::Unk11()
 void TUnk7F226548::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-    TUnkVec4Pages *pPositions = &m_oPositions;
-    TUnkFloatPages *pAges = &m_oAges;
-    TUnkColourPages *pColours = &m_oColours;
     for (TUINT i = a_uiFrom; i < a_uiTo; i++) {
-        TVector4 &rPosition = pPositions->At(i);
-        TVector4 &rVelocity = m_oVelocities.At(i);
-        TFLOAT *pAge = &pAges->At(i);
+        TVector4 &rPosition = m_oPositions[i];
+        TVector4 &rVelocity = m_oVelocities[i];
+        TFLOAT *pAge = &m_oAges[i];
+        // FRAMEGAP: the original's frame has 48 untouched bytes here (three
+        // 16-byte slots at 0x08-0x37, below vColour at 0x38 and vStep at
+        // 0x48); with three unused TVector4 locals here this verifies.
+        TVector4 vColour;
 
         rPosition = m_vPosition;
         rPosition.x = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.x;
@@ -67,9 +68,8 @@ void TUnk7F226548::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
         } else {
             *pAge = 1.0f - pRandom->GetFloat() * m_fUnkD8;
         }
-        TVector4 vColour;
-        vColour.Lerp4(m_vColourEnd, m_vColourStart, pAges->At(i));
-        pColours->At(i) = ((TINT)(vColour.x * 255.0f) << 24) | ((TINT)(vColour.y * 255.0f) << 16)
+        vColour.Lerp4(m_vColourEnd, m_vColourStart, m_oAges[i]);
+        m_oColours[i] = ((TINT)(vColour.x * 255.0f) << 24) | ((TINT)(vColour.y * 255.0f) << 16)
                            | ((TINT)(vColour.z * 255.0f) << 8) | (TINT)(vColour.w * 255.0f);
     }
 }
