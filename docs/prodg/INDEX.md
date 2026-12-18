@@ -754,6 +754,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1024` — First byte at the full offset, the rest through `addi` of the array: a pointer local to the member array
 - `regs_loads_stores.md:1033` — `mr.` (copy + null test) after a load: CSE swaps `p = q` into the load unless an insn sits between (a dead `pNext = TNULL` init does)
 - `regs_loads_stores.md:1045` — A four-word struct copy before a call in rotated registers (`r11, r10, r0, r9`): the call's object read into a local before the copied vector
+- `regs_loads_stores.md:1058` — A loop constant's `lis` in an early block (PRE copies it from the first block that computes it): a dead `TFLOAT x = K;` initialiser there
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

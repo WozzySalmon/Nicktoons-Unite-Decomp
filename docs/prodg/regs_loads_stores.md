@@ -1054,3 +1054,14 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   (`pCollision` gets `r3`), and the load goes straight into `r3` as with
   `ms_pSingleton->Call(...)`, so nothing in the final code shows the local
   (`AProjectileWaterCannon::Unk7F189BE0`).
+
+- **A constant's `lis` for a later loop sits in an early block in the
+  original: a dead initialiser with that constant.** GCSE's PRE makes a
+  loop's `lis rN, K@ha` redundant by copying the high part from the first
+  block that already computes it ("PRE/HOIST: end of bb N, copying
+  expression" in the `-dG` dump), and that copy lives in a saved register
+  until the loop. When the original's `lis r22, K@ha` sits in a block
+  before any use of `K` in this source, the original computed `K` there
+  in code that later died: in `TUnk7F1E7DC8::Unk7F1E8444`,
+  `TFLOAT fAlpha = 0.0f;` before an `if`/`else` that assigns `fAlpha` on
+  both paths (flow deletes the dead load later; the `lis` copy stays).

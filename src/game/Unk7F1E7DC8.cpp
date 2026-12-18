@@ -107,7 +107,7 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
         Release();
         return;
     }
-    TFLOAT fAlpha;
+    TFLOAT fAlpha = 0.0f;
     if (!(fTime >= 0.5f))
         fAlpha = fTime + fTime;
     else
@@ -115,8 +115,8 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
     m_aoRefs[0]->Unk7F05C5A0(fAlpha);
     m_aoRefs[1]->Unk7F05C5A0(fAlpha);
     m_fUnk10 = m_fUnk0C * a_fDeltaTime + m_fUnk10;
-    m_aoRefs[0]->m_vUnk20.Set(m_fUnk10, m_fUnk10, m_fUnk10, 1.0f);
-    m_aoRefs[1]->m_vUnk20.Set(m_fUnk10, m_fUnk10, m_fUnk10, 1.0f);
+    SetModelUnk20(m_aoRefs[0], m_fUnk10);
+    SetModelUnk20(m_aoRefs[1], m_fUnk10);
     TFLOAT fValue = a_fDeltaTime * -0.125f + m_oUnk14.GetUnkC();
     if (!(fValue >= 0.0f))
         fValue = 0.0f;

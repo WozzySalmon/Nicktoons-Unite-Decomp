@@ -22,7 +22,7 @@ public:
     // a_pFilter is the ray-cast filter (APlankton passes its collision object).
     void Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity);
     // Grows the ring, fades it and hurts the players it passes over.
-    void Unk7F1E8444(TFLOAT a_fDeltaTime) __asm__("fn_7F1E8444");
+    void Unk7F1E8444(TFLOAT a_fDeltaTime);
     // Gives both models back to the model manager.
     void Release();
     // TTRUE while both models are there.
