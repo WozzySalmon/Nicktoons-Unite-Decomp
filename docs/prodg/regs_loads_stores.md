@@ -1231,3 +1231,18 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   PPropertyValue *pValue` for the optional property and then for each
   list entry's value (`pValue = &pProperty->GetValue();`) puts both in
   r31 (`TGUIWindow::DeserialiseStateSlaves`, 266 differing -> 0).
+
+## `lhz rA; clrlwi rB, rA, 16` before a test against 0
+
+- **The original loads a `TUINT16` member once, tests a zero-extended
+  copy (`clrlwi rB, rA, 16; cmpwi rB, 0`) and stores the raw register
+  elsewhere (`sth rA`):** the source read the member each time
+  (`if (m_usMax == 0) ... case 0: m_usCount = m_usMax;`). CSE merges the
+  reads into one `HImode` value that several insns use, so combine can't
+  fold the zero-extend into the load. A `TUINT16 usMax = m_usMax;` local
+  gives one `lhz` straight into the tested register and no `clrlwi`
+  (TUnk7F226548 `Unk13`).
+- **A flag test (`cmpwi rX, 0; beq`) after an `if`/`else` that the
+  original doesn't have:** the source left the loop with `continue` in
+  the branch that set the flag (`if (!bRespawn) { ...; continue; }`), not
+  `bMove = TFALSE` and `if (bMove)` (same function).

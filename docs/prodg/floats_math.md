@@ -387,3 +387,16 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   pointer first and compares once after the join; `TMIN`-style macros
   re-evaluate the inner test and select by value (`fmr`), with `bge`
   (TMath `SweptAABBVsTriangle`).
+
+## An `fmr` just before `fctiwz`
+
+- **`fmuls f0, ...; fmr f13, f0; fctiwz f12, f13` in some cases of a
+  switch but not in others, and the eased value always in the same
+  register (`f9`) in those cases:** the cases share one float variable
+  declared before the switch (`TFLOAT fT;` then `fT = a / b; fT = fT * fT;
+  m_usCount = (TINT)(fT * n) + 1;` per case). A variable used in several
+  blocks is a global pseudo, so it keeps one register in every case, and
+  the float-to-double extend that `(TINT)` goes through is not tied to the
+  product's register, which leaves the `fmr`. A case with its own
+  block-local variable (or no variable) gets no `fmr` (TUnk7F226548
+  `Unk13`'s easing switch: 1162 -> 71 differing with the rest).
