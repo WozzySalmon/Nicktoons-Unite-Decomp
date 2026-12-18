@@ -1053,7 +1053,11 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   shorter and are allocated first. The move itself is deleted later
   (`pCollision` gets `r3`), and the load goes straight into `r3` as with
   `ms_pSingleton->Call(...)`, so nothing in the final code shows the local
-  (`AProjectileWaterCannon::Unk7F189BE0`).
+  (`AProjectileWaterCannon::Unk7F189BE0`). With `r10, r11, r0, r9` (words
+  0 and 1 swapped as well), a second argument read into a local before it
+  (`void *pFilter = m_pUnk20;`) adds another deleted move between the loads
+  of words 0 and 1 (`AMiniFleabot::Unk7F0FD15C`; `APropBomb` needed only
+  the filter local).
 
 - **A constant's `lis` for a later loop sits in an early block in the
   original: a dead initialiser with that constant.** GCSE's PRE makes a
