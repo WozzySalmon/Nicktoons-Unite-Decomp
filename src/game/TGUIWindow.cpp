@@ -172,16 +172,17 @@ TBOOL TGUIWindow::DeserialiseFocusMap(const PProperties *a_pProperties)
 
 TBOOL TGUIWindow::DeserialiseStateSlaves(const PProperties *a_pProperties)
 {
-    const PPropertyValue *pStateSlaves = GetOptionalProperty(a_pProperties, str_stateslaves.m_oString, PPropertyValue::TYPE_PROPS);
-    if (!pStateSlaves)
+    const PPropertyValue *pValue = GetOptionalProperty(a_pProperties, str_stateslaves.m_oString, PPropertyValue::TYPE_PROPS);
+    if (!pValue)
         return TTRUE;
 
-    PProperties *pProperties = pStateSlaves->GetProperties();
+    PProperties *pProperties = pValue->GetProperties();
     TDList<PProperty>::Iterator it;
     for (it = pProperties->GetProperties().IteratorBegin(); it != pProperties->GetProperties().IteratorEnd(); ++it) {
-        const TPString8 &rcMasterName = it->GetName().GetName();
-        const TPString8 &rcSlaveName = it->GetName().GetSubName();
+        PProperty *pProperty = it;
+        const TPString8 &rcMasterName = pProperty->GetName().GetName();
         TGUIWidget *pMaster = (m_strName == rcMasterName) ? this : FindNamedChild(rcMasterName);
+        const TPString8 &rcSlaveName = pProperty->GetName().GetSubName();
         TGUIWidget *pSlave = (m_strName == rcSlaveName) ? this : FindNamedChild(rcSlaveName);
 
         if (!pMaster) {
@@ -195,18 +196,18 @@ TBOOL TGUIWindow::DeserialiseStateSlaves(const PProperties *a_pProperties)
             continue;
         }
 
-        const PPropertyValue &rcValue = it->GetValue();
+        pValue = &pProperty->GetValue();
         TUINT uiMask = 0;
-        if (rcValue.GetType() == PPropertyValue::TYPE_TPSTRING8) {
-            const TGUIStateVarInfo *pStateVar = ((TGUIWidgetInfo *)pMaster->GetWidgetInfo())->GetStateVarInfo(rcValue.GetTPString8());
+        if (pValue->GetType() == PPropertyValue::TYPE_TPSTRING8) {
+            const TGUIStateVarInfo *pStateVar = ((TGUIWidgetInfo *)pMaster->GetWidgetInfo())->GetStateVarInfo(pValue->GetTPString8());
             if (!pStateVar) {
                 TGUIManager::Error(TString8("TGUIWidget: Unknown state '") + rcSlaveName + "' for state slave");
                 continue;
             }
             uiMask = pStateVar->m_uiMask;
         }
-        else if (rcValue.GetType() == PPropertyValue::TYPE_ARRAY) {
-            PPropertyValueArray *pArray = rcValue.GetArray();
+        else if (pValue->GetType() == PPropertyValue::TYPE_ARRAY) {
+            PPropertyValueArray *pArray = pValue->GetArray();
             TArray<PPropertyValue>::Iterator itState = pArray->Begin();
             TArray<PPropertyValue>::Iterator itEnd = pArray->End();
             for (; itState != itEnd; ++itState) {
@@ -214,10 +215,10 @@ TBOOL TGUIWindow::DeserialiseStateSlaves(const PProperties *a_pProperties)
                 if (pState->GetType() != PPropertyValue::TYPE_TPSTRING8)
                     continue;
                 const TGUIStateVarInfo *pStateVar = ((TGUIWidgetInfo *)pMaster->GetWidgetInfo())->GetStateVarInfo(pState->GetTPString8());
-                if (pStateVar)
-                    uiMask |= pStateVar->m_uiMask;
-                else
+                if (!pStateVar)
                     TGUIManager::Error(TString8("TGUIWidget: Unknown state '") + rcSlaveName + "' for state slave");
+                else
+                    uiMask |= pStateVar->m_uiMask;
             }
         }
         else {
