@@ -46,12 +46,12 @@ public:
     struct TextStyle {
         TextStyle()
         {
-            m_iUnk00 = 0;
-            m_pUnk08 = TNULL;
-            m_iX = 2;
-            m_uiColour = 0x00FF00FF;
             m_iY = 2;
             m_pFont = TNULL;
+            m_pUnk08 = TNULL;
+            m_iX = 2;
+            m_iUnk00 = 0;
+            m_uiColour = 0x00FF00FF;
         }
 
         TINT m_iUnk00;            // 0x0 (0x30)
