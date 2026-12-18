@@ -62,6 +62,9 @@ public:
     // Takes an entry out and moves the later ones down (fn_7F0A8644);
     // returns an iterator to the same index.
     TUnk7F0A8010Iterator Unk7F0A8644(const TUnk7F0A8010Iterator &a_rcIterator) __asm__("fn_7F0A8644");
+    // The entries' address as a value: fn_7F0A81DC's second loop adds the
+    // index to it (kept in a register) and reads the position at +0x10.
+    TUnk7F0A8010Entry *GetEntries() { return m_aEntries; }
 
     TINT m_iUnk00;                 // 0x0: the number of entries
     TUINT8 m_aUnk04[0xC];          // 0x4..0xF

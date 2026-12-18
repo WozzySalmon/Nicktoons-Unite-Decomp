@@ -77,9 +77,9 @@ void TUnk7F0A8010::Unk7F0A81DC()
     TVector4 vLook = *pLook;
     TFLOAT fReach = TMath::Max(vLook.x, vLook.z);
     if (!(fReach <= 0.15f))
-        vForward.Multiply(vForward, fReach + lbl_80195A40);
+        vForward *= fReach + lbl_80195A40;
     else
-        vForward.Multiply(vForward, lbl_80195A40);
+        vForward *= lbl_80195A40;
     if (Unk7F0A7104() <= 1)
         vForward.RotateY(lbl_801984C8);
     else
@@ -90,13 +90,14 @@ void TUnk7F0A8010::Unk7F0A81DC()
     for (TINT i = 0; i < Unk7F0A7104(); i++) {
         apTargets[iCount] = m_aEntries[i].m_pTarget;
         iCount++;
-        m_aEntries[i].m_vPosition = vForward + m_pPlayer->m_vTranslation;
+        m_aEntries[i].m_vPosition = m_pPlayer->m_vTranslation + vForward;
         vForward.RotateY(fStep);
     }
 
     for (TINT i = 0; i < Unk7F0A7104(); i++) {
         TVector4 vWanted;
-        vWanted = m_aEntries[i].m_vPosition - m_pPlayer->m_vTranslation;
+        TVector4 vDirection;
+        vWanted = GetEntries()[i].m_vPosition - m_pPlayer->m_vTranslation;
         vWanted.Normalise();
         TFLOAT fBest = -2.0f;
         TINT iBest = -1;
@@ -104,7 +105,6 @@ void TUnk7F0A8010::Unk7F0A81DC()
             ANTCharEntity *pTarget = apTargets[j];
             if (pTarget == TNULL)
                 continue;
-            TVector4 vDirection;
             vDirection = pTarget->m_vTranslation - m_pPlayer->m_vTranslation;
             vDirection.Normalise();
             TFLOAT fDot = vDirection.Unk7F299154(vWanted);
