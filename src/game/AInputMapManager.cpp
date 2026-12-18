@@ -329,7 +329,7 @@ void AInputMapManager::GetEventCommands(const TInputInterface::InputEvent *a_pEv
             TINT iCommand = it->m_iCommand;
             CommandMap::Iterator itCommand = m_oCommandMap.Find(iCommand);
 
-            TBOOL bAllowed = m_oCommandMap.IsValid(itCommand) && (itCommand->GetSecond().m_iEventType & uiEventFlag);
+            TBOOL bAllowed = itCommand != m_oCommandMap.End() && (itCommand->GetSecond().m_iEventType & uiEventFlag);
             if (bAllowed)
                 a_rCommands.AddCommand(it->m_iCommand);
 

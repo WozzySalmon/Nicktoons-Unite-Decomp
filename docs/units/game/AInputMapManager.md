@@ -23,3 +23,16 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   the `.sdata` order flips); an unreferenced `"Controls"` follows its string
   (a `TSTRIPPED` stand-in).
 
+
+## GetEventCommands (45 differ)
+
+- The loop's command check compares `itCommand != m_oCommandMap.End()`
+  directly; through `IsValid` the flag of the conditional `Command` copy is set
+  before the `End()` call (66 differ).
+- What is left, with the forms that reproduce it (none natural yet, see the
+  attempts log): the doodad key of `FindLast` is a 4-byte slot the frame gets
+  last (0x38) and the search reloads each time (a by-value `Doodad` parameter
+  read as a `Mapping`); the `PushBack` argument is copied to 0x40 only after
+  the `Size() < Capacity()` test (an rvalue at the `PushBack`); and an empty
+  destructor on the tree iterator puts the cleanup flag in r8. With all three,
+  13 instructions differ, all register choices in `FindLast`'s search.
