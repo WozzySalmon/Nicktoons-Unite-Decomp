@@ -169,7 +169,7 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TFLOAT fAlpha;
+    TFLOAT fAlpha = 0.0f;
     if (!(m_fUnk10 >= 0.5f))
         fAlpha = m_fUnk10 + m_fUnk10;
     else
@@ -184,12 +184,12 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
 
     m_fUnk18 = m_fUnk14 * a_fDeltaTime + m_fUnk18;
     SetModelUnk20(m_aModels[0], m_fUnk18);
-    TVector4 vScale = TVector4::VEC_ZERO;
-    vScale.x = vScale.z = m_fUnk18 * 1.65f;
-    vScale.y = 1.5f;
-    m_aModels[1]->m_vUnk20 = vScale;
     m_aModels[2]->m_vUnk20.Set(m_fUnk18, m_fUnk18, m_fUnk18, 1.0f);
     m_aModels[3]->m_vUnk20.Set(m_fUnk18, m_fUnk18, m_fUnk18, 1.0f);
+    TVector4 vScale = TVector4::VEC_ZERO;
+    vScale.z = vScale.x = m_fUnk18 * 1.65f;
+    vScale.y = 1.5f;
+    m_aModels[1]->m_vUnk20 = vScale;
 
     if (m_iUnk30 != 1) {
         TFLOAT fValue = m_oUnk1C.GetUnkC() + a_fDeltaTime * -0.125f;
@@ -197,7 +197,7 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
             fValue = 0.0f;
         m_oUnk1C.Set(fValue, 0.0f);
         m_oUnk1C.Unk7F1F6ED4(a_fDeltaTime);
-        m_aModels[1]->Unk7F05CFAC(m_oUnk1C.m_fUnk0, 0, m_oUnk1C.m_fUnk4, 0);
+        m_aModels[1]->Unk7F05CFAC(m_oUnk1C.GetUnk0(), 0, m_oUnk1C.GetUnk4(), 0);
     }
     m_aModels[2]->Unk7F05CFAC(s_oUnk7F1E3E68.m_fUnk0, 0, s_oUnk7F1E3E68.m_fUnk4, 0);
 
@@ -219,14 +219,10 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
 
         AShield *pShield = pPlayer->Unk7F0A5660();
         if (pShield->Unk7F1ED4DC()) {
-            if (!pShield->Unk7F1ED4D4()) {
-                TVector4 vShield;
-                vShield = pShield->m_vTranslation;
-                TVector4 vDirection;
-                vDirection = m_vUnk40;
-                vDirection.x -= vShield.x;
-                vDirection.y -= vShield.y;
-                vDirection.z -= vShield.z;
+            if (pShield->Unk7F1ED4D4() == 0) {
+                TVector4 vShield = pShield->m_vTranslation;
+                TVector4 vDirection = m_vUnk40;
+                vDirection -= vShield;
                 vDirection.w = 0.0f;
                 vDirection.Normalise();
                 TVector4 vTarget = vShield + vDirection * lbl_80198388;
