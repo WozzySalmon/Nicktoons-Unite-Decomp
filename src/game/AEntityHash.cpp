@@ -205,14 +205,13 @@ AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *
     TFLOAT fRadius = a_pEntity->m_fUnk80;
     a_pEntity->m_uiUnk94 = uiStamp;
 
-    AEntityHashCell *pRoot = &m_oRoot;
-    if (pFirst == TNULL || pFirst->m_pCell == pRoot) {
+    if (pFirst == TNULL || pFirst->m_pCell == &m_oRoot) {
         Unk7F07583C(&vPos, a_pCount, a_iUnk, a_iMax, a_pCallback, fRadius);
         return m_apResults;
     }
 
-    AEntityHashCell::Iterator it = pRoot->m_pNext;
-    while (it != pRoot) {
+    AEntityHashCell::Iterator it = m_oRoot.m_pNext;
+    while (it != &m_oRoot) {
         ANTWorldEntity *pOther = it->m_pEntity;
         if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
             if (Unk7F075704(pOther, vPos.AsVector3(), fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)

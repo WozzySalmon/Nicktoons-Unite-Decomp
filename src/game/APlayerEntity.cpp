@@ -2288,7 +2288,6 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
         pFound = AEntityHash::ms_pSingleton->Unk7F075B94(pPosition, puiCount, &oSecond, 0, 0x1F4, 0, fRadius);
     }
     if (a_iKind == 10) {
-        TVector4 *pPosition = &m_vTranslation;
         TUINT32 *puiCount = &uiCount;
         TFLOAT fUnused = 0.0f;
         TFLOAT fReach = 0.0f;
@@ -2310,7 +2309,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
             }
         }
         TUnk7F0A7A64 oSecond(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(pPosition, puiCount, &oSecond, 0, 0x1F4, 0, fRadius);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, puiCount, &oSecond, 0, 0x1F4, 0, fRadius);
     }
     if (a_iKind == 1) {
         TUnk7F0A7BC0 oCallback(this);

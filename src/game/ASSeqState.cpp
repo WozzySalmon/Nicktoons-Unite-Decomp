@@ -406,31 +406,30 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
     }
     pIcon->m_uiFlags |= 1u;
     if ((TUINT)(a_iCharacter - 5) <= 3U) {
-        TUnk7F2AE5C0 *pName = &m_oUnk318;
         pEntry = Unk7F2AECAC("JimmyHair");
-        pName->Unk7F2AE640((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
+        m_oUnk318.Unk7F2AE640((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                     (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
         if (a_iUnk == 0) {
             TVector2 vUV0(pEntry->m_fUnk1C, pEntry->m_fUnk20);
             TVector2 vUV1(pEntry->m_fUnk24, pEntry->m_fUnk28);
             TVector2 vUV2(pEntry->m_fUnk2C, pEntry->m_fUnk30);
             TVector2 vUV3(pEntry->m_fUnk34, pEntry->m_fUnk38);
-            pName->Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+            m_oUnk318.Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         } else {
             TVector2 vUV0(pEntry->m_fUnk24, pEntry->m_fUnk28);
             TVector2 vUV1(pEntry->m_fUnk1C, pEntry->m_fUnk20);
             TVector2 vUV2(pEntry->m_fUnk34, pEntry->m_fUnk38);
             TVector2 vUV3(pEntry->m_fUnk2C, pEntry->m_fUnk30);
-            pName->Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+            m_oUnk318.Unk7F2AE684(pEntry->m_pUnk18, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         }
-        pName->m_iUnk2C = 1;
-        pName->m_iUnk30 = 7;
-        pName->m_uiFlags |= 1u;
+        m_oUnk318.m_iUnk2C = 1;
+        m_oUnk318.m_iUnk30 = 7;
+        m_oUnk318.m_uiFlags |= 1u;
         if (a_iUnk == 0)
             m_oUnk318.GetTransform().SetTranslation(9.0f, 1.0f);
         else
             m_oUnk318.GetTransform().SetTranslation(-9.0f, 1.0f);
-        pIcon->AddChildTail(pName);
+        pIcon->AddChildTail(&m_oUnk318);
     }
 }
 

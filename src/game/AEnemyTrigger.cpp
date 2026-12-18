@@ -203,9 +203,7 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TINT iIndex;
     const char **pszNextWaypoint = &m_szUnk1C0;
-    TPString8 *pStrStopper = &m_strUnkFC;
     TBOOL *pBTriggerOnce = &m_bUnkF8;
-    TINT *pIEnemyWaves = &m_iUnk104;
     for (iIndex = 0; iIndex < pList->m_iCount && iIndex <= 0x13; iIndex++) {
         TPString8 strUnused;
         TUnk7F069E78 *pDesc = &pList->m_pEntries[iIndex];
@@ -234,9 +232,9 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
     Unk7F0C8380();
     a_pProperties->Unk7F069CC4(*pBTriggerOnce, "TriggerOnce");
-    a_pProperties->Unk7F069F8C(*pStrStopper, "Stopper");
+    a_pProperties->Unk7F069F8C(m_strUnkFC, "Stopper");
     a_pProperties->Unk7F069ED8(*pszNextWaypoint, "NextWaypoint");
-    a_pProperties->Unk7F069AA8(*pIEnemyWaves, "EnemyWavesCount");
+    a_pProperties->Unk7F069AA8(m_iUnk104, "EnemyWavesCount");
 }
 
 // NonMatching: 38 differ. The original keeps the vector's data pointer

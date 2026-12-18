@@ -3127,3 +3127,9 @@ fn_7F1631EC	game/Unk7F1617F0	7F1631EC	claude	2026-12-18	nochange	permuter 150 s 
 Unk03__31AProjectileCrockerSeekerMissilef	game/AProjectileCrockerSeekerMissile	7F16FBB8	claude	2026-12-18	nochange	permuter 150 s VERIFIED only with -0x294 held in a dummy local set before the if (DUMMYLOCAL-type hack); singleton local 19, hits declared outside the if 141, ignore-entity local / ~0x293: 6. The same call in AProjectileCrockerPowerDrain (matching) loads in our order
 __9AGhostRat	game/AGhostRat	7F0F7448	claude	2026-12-18	nochange	permuter 150 s: 5 -> 4 only with m_pAnimD0++/-- (hack)
 Unk07__12TUnk7F1C8B04Pv	game/Unk7F1C8B04	7F1C9164	claude	2026-12-18	nochange	permuter 150 s 'closer' candidate is the unchanged source (score artefact)
+Unk7F0828CC__13AEnemyTriggerP12TUnk7F069E78	game/AEnemyTrigger	7F0C7E90	claude	2026-12-18	closer	pointer-local sweep: a T *pX = &m_member local replaced by the member itself (objdiff fuzzy up; see commit)
+Unk7F07596C__11AEntityHashP14ANTWorldEntityPUlP19AEntityHashCallbackii	game/AEntityHash	7F07596C	claude	2026-12-18	closer	pointer-local sweep: a T *pX = &m_member local replaced by the member itself (objdiff fuzzy up; see commit)
+fn_7F0A0CE8	game/APlayerEntity	7F0A0CE8	claude	2026-12-18	closer	pointer-local sweep: a T *pX = &m_member local replaced by the member itself (objdiff fuzzy up; see commit)
+Unk7F23E474__10ASSeqStateii	game/ASSeqState	7F23E474	claude	2026-12-18	closer	pointer-local sweep: a T *pX = &m_member local replaced by the member itself (objdiff fuzzy up; see commit)
+Unk7F083414__24ANTWorldEntityStaticMeshPvi	game/ANTWorldEntityStaticMesh	7F086F9C	claude	2026-12-18	nochange	pointer-local sweep: pMesh = &m_oUnkD0 inlined: fncmp 176 -> 175 but fuzzy 96.5 -> 92.9, not kept
+Unk7F18BA0C__13AWeaponRemedyf	game/AWeaponRemedy	7F1995B8	claude	2026-12-18	nochange	pointer-local sweep: pGlow = &m_oUnk90 inlined: count fixed (673 = 672+1 -> equal) but fuzzy 98.69 -> 98.46, not kept
