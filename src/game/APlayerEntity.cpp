@@ -918,10 +918,12 @@ void APlayerEntity::Unk7F08461C(TINT a_iUnk)
 }
 
 // Slot 164: the player tries to use a_pTarget (a lever, a door, a pod ...).
-// NonMatching: the instructions are the same but ProDG gives `this` r31 and
-// the target's position pointer r29 (the original: r29 and r31), so most
-// lines differ. Declaring the pointer once at the top, as a reference, or
-// reading the position directly did not change it.
+// NonMatching: the instructions are the same, but jump2's cross-jumping keeps
+// the pod block's `li r3,1` as the one every `return 1` jumps to; the
+// original keeps the fairy block's (after its call), so one instruction sits
+// elsewhere and the branches between differ. Here the pod's join label is
+// gone (the merged m_iUnk40C stores leave `stw; li r3,1`) before its jump is
+// tried, and the fairy's `return 1` is merged into it later.
 TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
 {
     ANTWorldEntity *a_pTarget = static_cast<ANTWorldEntity *>(a_pTargetVoid);
@@ -968,15 +970,13 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
             a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x75, TNULL);
             return 1;
         }
-        TVector4 *pTargetPos = &a_pTarget->m_vTranslation;
         TINT i = 0;
-        TVector4 vStep = GetTranslation() - *pTargetPos;
+        TVector4 vStep = GetTranslation() - a_pTarget->GetTranslation();
         vStep.NormaliseXZ();
         while (m_iUnk400 == 1 && i < lbl_80195A1C) {
             i++;
-            TVector4 vScaled = vStep * (a_pTarget->m_fUnk80 + lbl_80195A20);
-            m_vUnk420 = *pTargetPos + vScaled;
-            TVector4 vFace = *pTargetPos - m_vUnk420;
+            m_vUnk420 = a_pTarget->GetTranslation() + vStep * (a_pTarget->m_fUnk80 + lbl_80195A20);
+            TVector4 vFace = a_pTarget->GetTranslation() - m_vUnk420;
             vFace.NormaliseXZ();
             Unk7F0A4400(&m_vUnk420, &vFace);
             vStep.RotateY(lbl_801984D0 / (TFLOAT)lbl_80195A1C);
