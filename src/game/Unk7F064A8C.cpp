@@ -1102,11 +1102,13 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
                 TFLOAT fX = TMath::Abs(afAxis[0]);
                 TFLOAT fY = TMath::Abs(afAxis[1]);
                 TFLOAT fZ = TMath::Abs(afAxis[2]);
-                if (!(fX <= fY))
-                    iAxis = fZ > fX ? 2 : 0;
-                else
+                if (!(fX <= fY)) {
+                    TBOOL bGreater = fZ > fX;
+                    iAxis = bGreater * 2;
+                } else
                     iAxis = !(fZ <= fY) ? 2 : 1;
-                vNormal = *s_apUnk800B7FEC[iAxis] * -TMath::Sign(afAxis[iAxis]);
+                TFLOAT fSign = -TMath::Sign(afAxis[iAxis]);
+                vNormal = *s_apUnk800B7FEC[iAxis] * fSign;
             } else {
                 vNormal = rHit.m_vNormal;
             }
