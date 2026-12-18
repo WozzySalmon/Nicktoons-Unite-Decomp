@@ -16,6 +16,13 @@ public:
     // Turns a_rVec by a_fAngle round the axis.
     void Rotate(TFLOAT a_fAngle, TVector4 &a_rVec) const;
 
+    // The constructor sets the rows through these (the copies read the
+    // vectors from the frame).
+    void SetSide(const TVector4 &a_rVec) { m_vSide = a_rVec; }
+    void SetUp(const TVector4 &a_rVec) { m_vUp = a_rVec; }
+    void SetAxis(const TVector4 &a_rVec) { m_vAxis = a_rVec; }
+    void SetOrigin(const TVector4 &a_rVec) { m_vOrigin = a_rVec; }
+
     TVector4 m_vSide; // 0x0
     TVector4 m_vUp;   // 0x10
     TVector4 m_vAxis; // 0x20

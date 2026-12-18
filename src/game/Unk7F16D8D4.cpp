@@ -91,10 +91,10 @@ TUnk7F16DD94::TUnk7F16DD94(const TVector4 &a_rAxis)
     vSide.w = 0.0f;
     vUp.w = 0.0f;
     vAxis.w = 0.0f;
-    m_vSide = vSide;
-    m_vUp = vUp;
-    m_vAxis = vAxis;
-    m_vOrigin = TVector4(0.0f, 0.0f, 0.0f, 1.0f);
+    SetSide(vSide);
+    SetUp(vUp);
+    SetAxis(vAxis);
+    SetOrigin(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 
 TFLOAT TUnk7F16DD94::GetAngle(const TVector4 &a_rVec) const
