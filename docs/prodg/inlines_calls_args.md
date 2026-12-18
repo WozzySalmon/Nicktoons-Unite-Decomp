@@ -197,7 +197,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   T C::*m, const T &v) { p->*m = v; }` compiles like the member setter
   (ProDG rejects `&__typeof__(*p)::m_vX` without the typedef). Real
   setters found this way: the TUnk7F16DD94 constructor's four rows,
-  AModelInstance::SetUnk60/70/80, AGoddardISD::SetUnk4D0.
+  AModelInstance::SetUnk60/70/80, AGoddardISD::SetUnk4D0,
+  TUnk7F1DC898Beam::SetUnkA0 (APlankton::Unk7F082B5C: with the setter, CSE
+  also takes the copied w word from the register that copied it into the
+  local, so the original's late `lwz` of the source's w appears).
   A by-value parameter gives yet another copy. In a class whose unit emits
   the vtable, declare the setter `TSTRIPPED` and define it `inline` after
   the class, or that unit gets out-of-line copies.

@@ -181,6 +181,7 @@ public:
 
     TBOOL IsUnk6CSet() const { return m_iUnk6C != 0; }
     void SetOwner(void *a_pOwner) { m_pOwner = a_pOwner; }
+    void SetUnkA0(const TVector4 &a_rcVec) { m_vUnkA0 = a_rcVec; }
 
     void *m_pOwner;                      // 0x0
     TRef<AModelInstance> m_aoModels[3][2]; // 0x4

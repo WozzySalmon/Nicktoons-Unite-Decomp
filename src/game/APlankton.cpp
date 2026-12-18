@@ -483,10 +483,6 @@ TINT APlankton::Unk7F107A98()
 }
 
 // Slot 11: the per-frame update (skipped while a cutscene runs).
-// Near miss (323 vs 325 instructions): in the beam loop the original copies
-// x, y and z of the position into the end vector, adds, then copies the sum
-// into the beam as words with w taken from the position. Assigning the end
-// vector instead keeps its address in one more saved register.
 void APlankton::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AEnemyBoss::Unk7F082B5C(a_fDeltaTime);
@@ -535,8 +531,8 @@ void APlankton::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     m_vUnk690.RotateY(a_fDeltaTime * 0.7f);
                 const TVector4 &rcPosition = m_vTranslation;
                 TVector4 vEnd(rcPosition);
-                vEnd.Add(vEnd, m_vUnk690);
-                m_aUnk510[i].m_vUnkA0.Set(vEnd.x, vEnd.y, vEnd.z, vEnd.w);
+                vEnd += m_vUnk690;
+                m_aUnk510[i].SetUnkA0(vEnd);
                 GetModelRef(this)->Unk7F05C25C(aiEyes[i], aMatrices[i]);
                 avStarts[i] = aMatrices[i].GetTranslation();
                 m_aUnk510[i].Unk7F1DD090(avStarts[i], a_fDeltaTime);
