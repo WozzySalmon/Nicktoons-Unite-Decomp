@@ -1,11 +1,20 @@
 #ifndef GAME_TUNK7F168320_H
 #define GAME_TUNK7F168320_H
 
-// One global vtable and copy of the inline functions, in
-// game/Unk7F1617F0.cpp (#pragma implementation).
+// Global vtables and copies of the inline functions, in game/Unk7F1617F0.cpp
+// and again in game/APropPickupable.cpp (#pragma implementation in both). The
+// linker sent every reference to the first copy and left out the second
+// destructor: game/APropPickupable.cpp defines TUNK7F168320_SECOND_COPY, so
+// it compiles that one TSTRIPPED.
 #pragma interface
 
 #include "game/TUnk7F1808E0Base.h"
+
+#ifdef TUNK7F168320_SECOND_COPY
+#define TUNK7F168320_COPY TSTRIPPED
+#else
+#define TUNK7F168320_COPY
+#endif
 
 // The small search callback the interactable props stack-allocate. Its vtable
 // is lbl_800883E8, written by game/Unk7F1617F0.cpp, which also owns the
@@ -20,7 +29,7 @@ public:
     TUnk7F168320(TUnk7F168064 *a_pOwner) TSTRIPPED;
 
     // Inline (the stack copies end with only the vtable store).
-    virtual ~TUnk7F168320() {}
+    virtual ~TUnk7F168320() TUNK7F168320_COPY;
     virtual TBOOL Unk7(ANTWorldEntity *a_pEntity);
     virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
 
@@ -28,6 +37,10 @@ public:
     ANTWorldEntity *m_pUnk8;   // 0x8
     TINT m_iUnkC;              // 0xC
 };
+
+inline TUnk7F168320::~TUnk7F168320()
+{
+}
 
 inline TUnk7F168320::TUnk7F168320(TUnk7F168064 *a_pOwner)
     : m_pOwner(a_pOwner), m_pUnk8(TNULL), m_iUnkC(0)

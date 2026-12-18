@@ -123,10 +123,23 @@ _symbol_reads = None
 
 
 def symbols():
-    """name -> (address, size) from symbols.txt. A name given twice maps to None."""
+    """name -> (address, size) from symbols.txt. A name given twice maps to None,
+    except a vtable with a second copy (CLAUDE.md, "Unique symbol names"): the
+    linker sends every reference to the first copy in link order, the lowest
+    address, so the name maps to that one."""
     global _symbols
     if _symbols is None:
         _symbols = prodg_cc.symbols_map()
+        copies = {n for n, e in _symbols.items() if e is None and n.startswith("_vt.")}
+        if copies:
+            _symbols = dict(_symbols)
+            sym_re = re.compile(r"^(\S+) = \.\w+:0x([0-9A-Fa-f]+);(?:.*size:0x([0-9A-Fa-f]+))?")
+            for line in SYMBOLS.read_text().splitlines():
+                m = sym_re.match(line)
+                if m and m.group(1) in copies:
+                    entry = (int(m.group(2), 16), int(m.group(3) or "0", 16))
+                    if _symbols[m.group(1)] is None or entry < _symbols[m.group(1)]:
+                        _symbols[m.group(1)] = entry
     return _symbols
 
 

@@ -270,6 +270,40 @@ def elf_undefined_symbols(data):
     return undefs
 
 
+def undefine_stripped_globals(buf, sections, shstr_off):
+    """Make global symbols defined in .stripped undefined references.
+
+    The build removes .stripped (TSTRIPPED functions, include/toshi/Defines.h),
+    and objcopy refuses to when a relocation still names one of its symbols.
+    That happens when a unit writes a second copy of an inline function another
+    unit owns (`#pragma implementation` of a header both units implement): its
+    vtable copy points at the function. The original linker sent such
+    references to the first copy and left the unused second copy out; an
+    undefined symbol gets the same result from ours.
+    """
+    stripped = [
+        i for i, sh in enumerate(sections)
+        if buf[shstr_off + sh[0] : buf.index(b"\0", shstr_off + sh[0])] == b".stripped"
+    ]
+    if not stripped:
+        return
+    # Only symbols that code or data outside .stripped refers to: objcopy
+    # removes the rest with the section, as before.
+    used = set()
+    for sh in sections:
+        if sh[1] == 4 and sh[7] not in stripped:  # SHT_RELA
+            for off in range(sh[4], sh[4] + sh[5], 12):
+                used.add(struct.unpack_from(">I", buf, off + 4)[0] >> 8)
+    for sh in sections:
+        if sh[1] != 2:  # SHT_SYMTAB
+            continue
+        for index, off in enumerate(range(sh[4], sh[4] + sh[5], 16)):
+            _, _, _, info, _, shndx = struct.unpack_from(">IIIBBH", buf, off)
+            if shndx in stripped and info >> 4 != 0 and index in used:  # not STB_LOCAL
+                # st_value = 0, st_size = 0, STT_NOTYPE, st_shndx = SHN_UNDEF
+                struct.pack_into(">IIBBH", buf, off + 4, 0, 0, info & 0xF0, 0, 0)
+
+
 def clear_data_addends_and_text_size(data):
     """Zero R_PPC_ADDR32 addends in non-code sections and return (bytes, text_size).
 
@@ -287,6 +321,7 @@ def clear_data_addends_and_text_size(data):
     shentsize, shnum, shstrndx = struct.unpack_from(">HHH", buf, 0x2E)
     sections = [struct.unpack_from(">10I", buf, shoff + i * shentsize) for i in range(shnum)]
     shstr_off = sections[shstrndx][4]
+    undefine_stripped_globals(buf, sections, shstr_off)
     text_size = 0
     for sh in sections:
         name_pos = shstr_off + sh[0]

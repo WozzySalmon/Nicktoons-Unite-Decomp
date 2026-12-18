@@ -38,25 +38,25 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:127` (L351-L356) — **A unit calling its own unnamed copy of a template function means another
 - `class_vtables_templates.md:135` (L357-L366) — A second copy of a template vtable, with the destructor elsewhere
 - `class_vtables_templates.md:146` — A second copy of a non-template vtable (`#pragma interface`/`implementation`, `TSTRIPPED` constructor)
-- `class_vtables_templates.md:166` (L367-L369) — Mangling adds `_` after a class name that ends in a digit
-- `class_vtables_templates.md:171` (L370-L374) — Define template member functions *outside* the class body in `include/toshi/`
-- `class_vtables_templates.md:179` (L910-L916) — Verifying a unit's static initialiser
-- `class_vtables_templates.md:188` (L917-L924) — Which template statics a unit sets up
-- `class_vtables_templates.md:200` (L1058-L1058) — The in-class (inline) virtual functions of several classes, and their implicit destructors, are emit
-- `class_vtables_templates.md:203` (L1059-L1059) — A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of
-- `class_vtables_templates.md:206` (L1060-L1060) — A class that derives from `TSingleton<T>` has the 4 empty-base bytes at 0 and its constructor stores
-- `class_vtables_templates.md:209` (L1061-L1061) — `TVector4::Negate3()` for a flipped direction and `TUnkGUIElement::SetFlag(flag, bool)` (the shared
-- `class_vtables_templates.md:212` (L1062-L1062) — A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).
-- `class_vtables_templates.md:215` (L1063-L1063) — A `switch` with only a few case nodes is a linear chain of range tests; with enough nodes GCC builds a compare tree
-- `class_vtables_templates.md:218` (L1064-L1064) — A static `const float` array walked by a loop is one `.sdata2` object
-- `class_vtables_templates.md:221` (L1065-L1065) — A loop that tests `x != 0` on an invariant (`a_rModel.Length() != 0`) is unswitched
-- `class_vtables_templates.md:224` (L1066-L1067) — Named locals and operator temporaries share stack slots in a fixed order
-- `class_vtables_templates.md:229` (L1838-L1838) — An inline virtual used by another unit's vtable means `#pragma interface`
-- `class_vtables_templates.md:234` (L2081-L2081) — Base call in the `else`
-- `class_vtables_templates.md:239` — A chosen template instance after the class's inline virtual functions (define the inline body that first uses it after the class)
-- `class_vtables_templates.md:276` — small virtuals after the static initialiser: define them `inline` at the end of the `.cpp`
-- `class_vtables_templates.md:285` — `addi rX,this,0x10` kept for a base not at offset 0 (AEnemy's ANTCharEntity): a local base pointer; `mr` copy = declared after an implicit use; a branch-only copy = a branch-local pointer
-- `class_vtables_templates.md:301` — Hand-written per-type vector classes whose functions fnorder shows among a template's instances: make them `T2DynamicVector<T>` instances (first-use order across all instances, vtable order too)
+- `class_vtables_templates.md:174` (L367-L369) — Mangling adds `_` after a class name that ends in a digit
+- `class_vtables_templates.md:179` (L370-L374) — Define template member functions *outside* the class body in `include/toshi/`
+- `class_vtables_templates.md:187` (L910-L916) — Verifying a unit's static initialiser
+- `class_vtables_templates.md:196` (L917-L924) — Which template statics a unit sets up
+- `class_vtables_templates.md:208` (L1058-L1058) — The in-class (inline) virtual functions of several classes, and their implicit destructors, are emit
+- `class_vtables_templates.md:211` (L1059-L1059) — A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of
+- `class_vtables_templates.md:214` (L1060-L1060) — A class that derives from `TSingleton<T>` has the 4 empty-base bytes at 0 and its constructor stores
+- `class_vtables_templates.md:217` (L1061-L1061) — `TVector4::Negate3()` for a flipped direction and `TUnkGUIElement::SetFlag(flag, bool)` (the shared
+- `class_vtables_templates.md:220` (L1062-L1062) — A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).
+- `class_vtables_templates.md:223` (L1063-L1063) — A `switch` with only a few case nodes is a linear chain of range tests; with enough nodes GCC builds a compare tree
+- `class_vtables_templates.md:226` (L1064-L1064) — A static `const float` array walked by a loop is one `.sdata2` object
+- `class_vtables_templates.md:229` (L1065-L1065) — A loop that tests `x != 0` on an invariant (`a_rModel.Length() != 0`) is unswitched
+- `class_vtables_templates.md:232` (L1066-L1067) — Named locals and operator temporaries share stack slots in a fixed order
+- `class_vtables_templates.md:237` (L1838-L1838) — An inline virtual used by another unit's vtable means `#pragma interface`
+- `class_vtables_templates.md:242` (L2081-L2081) — Base call in the `else`
+- `class_vtables_templates.md:247` — A chosen template instance after the class's inline virtual functions (define the inline body that first uses it after the class)
+- `class_vtables_templates.md:284` — small virtuals after the static initialiser: define them `inline` at the end of the `.cpp`
+- `class_vtables_templates.md:293` — `addi rX,this,0x10` kept for a base not at offset 0 (AEnemy's ANTCharEntity): a local base pointer; `mr` copy = declared after an implicit use; a branch-only copy = a branch-local pointer
+- `class_vtables_templates.md:309` — Hand-written per-type vector classes whose functions fnorder shows among a template's instances: make them `T2DynamicVector<T>` instances (first-use order across all instances, vtable order too)
 
 ### [`ctors_dtors_abi.md`](ctors_dtors_abi.md) — Constructors, destructors, and by-value ABI
 

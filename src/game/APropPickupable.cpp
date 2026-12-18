@@ -1,4 +1,12 @@
 // Unit 0x7F1684F4-0x7F16A238 (was game/Unk7F1684F4.cpp): APropPickupable.
+// The original's .rodata has second copies of these three headers' vtables
+// (game/Unk7F1617F0.cpp has the first) but not of their destructors, which
+// the linker left out: compile those TSTRIPPED here.
+#pragma implementation "TUnk7F168064.h"
+#pragma implementation "TUnk7F168320.h"
+#pragma implementation "TUnk7F0A7C68.h"
+#define TUNK7F168064_SECOND_COPY
+#define TUNK7F168320_SECOND_COPY
 #include <new>
 // Nothing here calls them, but the original's .rodata has TRenderName.h's
 // "[ERROR] %s is to long..." and TTextureFactory.h's two HAL names after

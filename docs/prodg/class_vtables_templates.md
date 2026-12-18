@@ -156,6 +156,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   include the header after the classes whose vtables come after it
   (`TUnk7F0A7C68.h` in game/Unk7F1617F0.cpp, `TUnk7F0A7CCC.h` in
   game/AWeaponShrinkGun.cpp).
+  If the class has inline virtual functions (a destructor), the second
+  unit also writes them, but the original linker left that copy out
+  (nothing calls it): declare them with a macro that is `TSTRIPPED` only
+  when the unit defines `HEADER_SECOND_COPY` before its includes, and
+  define them `inline` after the class (game/APropPickupable.cpp,
+  `TUnk7F168064.h`). `tools/prodg_cc.py` turns a `.stripped` function the
+  vtable still points at into an undefined symbol, so the link sends the
+  slot to the first copy.
   The same pragmas give an abstract base's vtable (`{0, 0, 0,
   __pure_virtual, 0, 0}`) that no code stores (game/AEntityHash.cpp's
   `AEntityHashCallback`). The reverse-definition order holds for vtables of
