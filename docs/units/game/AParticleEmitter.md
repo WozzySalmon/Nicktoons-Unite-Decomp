@@ -34,7 +34,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - `TUnk7F2346A0` (the emitter's state object): the constructor's empty `bdnz` loop (3) and `cmpwi/subi/bne` loop (2) are the array constructions of `TVector4 m_avUnk20[3]` and `TVector4 m_avUnk50[2]`; the descending `-1.0f` loop is `for (i = 0; i < 2; i++) m_afUnk70[i] = -1.0f;` in the body (pointer-compare form in the constructor, counter form in `Reset`). The other fields are mem-initialisers. Both verify (`__12TUnk7F2346A0`, `Reset__12TUnk7F2346A0`).
 
 <!-- archive: L15328-L15328 -->
-- `fn_7F232300` (`AParticleEmitterType::Unk7F232300(TUINT32)`) tints the two initial colours and calls each affector's slot 5 with the colour unless flag 0x20 ("DisableAmbientEffect") is set; it is called by `TUnk7F220354::V2(TUINT32)` (its caller passes `r4` through, so V2 takes the colour; both V2 symbols renamed to `...Ul`: `TUINT32` is `unsigned long`). 208 vs 209 instructions: a `static inline` tint helper gives the original's frame (0x78) but the original tests the flag with `andi. r9` and builds the iterators' zeros with `li r0, 0`, where ours reuses the `andi.` result register as the zero (and a `TBOOL` local gives `rlwinm`+`cmpwi`).
+- `fn_7F232300` (`AParticleEmitterType::Unk7F232300(TUINT32)`) verifies: the flag test is `HasFlags(0x20)` (`(m_uiUnkDC & f) == f`), which keeps the `andi.` result out of the iterators' zeros (`li r0, 0`).
 
 <!-- archive: L15329-L15329 -->
 - Named from the loader's calls: `PushBack__t8T2Vector2ZP17AParticleAffectori10RCP17AParticleAffector` (0x7F23432C), `PushBack__t7T2DList1Z12TUnk7F234350P12TUnk7F234350` (0x7F234350), `Size__Ct7T2DList1Z12TUnk7F234350` (0x7F23437C).

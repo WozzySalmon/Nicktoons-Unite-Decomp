@@ -315,7 +315,7 @@ static inline TUINT32 TintColour(TUINT32 a_uiColour, TFLOAT a_fR, TFLOAT a_fG, T
 
 void AParticleEmitterType::Unk7F232300(TUINT32 a_uiColour)
 {
-    if (m_uiUnkDC & 0x20)
+    if (HasFlags(0x20))
         return;
 
     TFLOAT fR = (TFLOAT)(TINT)(a_uiColour >> 24) * (1.0f / 255.0f);
@@ -325,11 +325,9 @@ void AParticleEmitterType::Unk7F232300(TUINT32 a_uiColour)
     m_uiUnk74 = TintColour(m_uiUnk6C, fR, fG, fB);
     m_uiUnk78 = TintColour(m_uiUnk70, fR, fG, fB);
 
-#if 1
     AffectorVector::Iterator it;
     AffectorVector::Iterator itBegin;
     AffectorVector::Iterator itEnd;
-#endif
     itBegin = m_oAffectors.Begin();
     itEnd = m_oAffectors.End();
     for (it = itBegin; it != itEnd; ++it)

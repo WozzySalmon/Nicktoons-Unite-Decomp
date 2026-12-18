@@ -44,6 +44,11 @@ public:
     // node's second slot (game/Unk7F21FFD0.cpp).
     void Unk7F232300(TUINT32 a_uiColour) __asm__("fn_7F232300");
 
+    // Whether all of a_uiFlags are set in m_uiUnkDC. Unk7F232300 tests
+    // "DisableAmbientEffect" this way: the inlined compare is with the mask,
+    // not with 0, so the compiler does not reuse the masked value as a zero.
+    TBOOL HasFlags(TUINT32 a_uiFlags) const { return (m_uiUnkDC & a_uiFlags) == a_uiFlags; }
+
     // The emitter's class ("ClassName", from AParticleEmitter's subclasses).
     const TClass *m_pUnkC; // 0x0C
     TINT m_iUnk10;     // 0x10: the "MaterialName" index from TUnk7F21D4E8::Unk7F21D230
