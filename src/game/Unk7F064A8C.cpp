@@ -149,6 +149,10 @@ struct TUnk80195910Collider {
 
 // A box for the box collider: centre and half extents.
 struct TUnk80195910AABB {
+    // Copies through a reference (fn_7F066200 reads the sources from the
+    // frame).
+    void SetCentre(const TVector3 &a_rVec) { m_vCentre = a_rVec; }
+    void SetExtents(const TVector3 &a_rVec) { m_vExtents = a_rVec; }
     TVector3 m_vCentre;
     TVector3 m_vExtents;
 };
@@ -1013,8 +1017,8 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
     vSize.Abs4(vSize);
     vSize.Add(vExtents);
     vMiddle.Add(vCentre);
-    oBox.m_vCentre = vMiddle.AsVector3();
-    oBox.m_vExtents = vSize.AsVector3();
+    oBox.SetCentre(vMiddle.AsVector3());
+    oBox.SetExtents(vSize.AsVector3());
     TUnk7F251EE0 *pModel = Unk7F067414();
     lbl_80195910->m_oUnk110.Collide(&lbl_80195910->m_oUnk198, oBox, pModel);
 

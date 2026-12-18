@@ -2937,3 +2937,8 @@ Unk7F084708__11ACalamitous	game/ACalamitous	7F1152B4	claude	2026-12-17	matched	l
 FindMapping__C13TGUIActionMapi	game/TGUIActionMap	7F25F878	claude	2026-12-17	nochange	original slots: it 8, key 0x10, Find temp 0x18, End() reuses key+Find slots (key is a freed temp) and End's temp stores one zero; Find(Mapping(k)) temp, scoped oKey, direct-init: 82-95 differ vs 36
 fn_7F0650D0	game/Unk7F064A8C	7F0650D0	claude	2026-12-17	closer	sweep TINT->TUINT loop counters: k as TUINT (gap 0)
 Unk7F0E9270__11AGoddardISDf	game/AGoddardISD	7F0E9270	claude	2026-12-17	matched	inline SetUnk4D0 (copy reads the frame) + dynamically initialised local static (guard _.tmp_0 in .sbss)
+__12TUnk7F16DD94RC8TVector4	game/Unk7F16D8D4	7F16DD94	claude	2026-12-17	closer	m_vUp copied through an inline reference setter: 72->56 differ (count equal); original loads all three vectors before the stores (vAxis through its address reg, vSide/vUp from the frame)
+fn_7F09F0B0	game/APlayerEntity	7F09F0B0	claude	2026-12-17	closer	m_vUnk360 = vHalf through an inline reference setter: 189->175 differ, gap 1->0 (not applied)
+Unk7F053968__12TUnk7F053798P14AModelInstance	game/TUnk7F053798	7F053968	claude	2026-12-17	closer	a_pObject->m_vUnk70 = vDir through an inline reference setter: 144->130 differ (not applied)
+Unk7F053968__12TUnk7F053798P14AModelInstance	game/TUnk7F053798	7F053968	claude	2026-12-17	matched	AModelInstance::SetUnk60/70/80 inline setters (copies read the frame); sun colour built in a named local before SetUnk70/SetUnk80. A throwaway template TCopyTmp got only to 39 differ; real member setters match
+fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-17	closer	TUnk80195910AABB::SetCentre/SetExtents (reference copies): 512->447 differ

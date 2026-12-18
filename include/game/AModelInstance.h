@@ -102,6 +102,10 @@ public:
     // inline like this: the copy reads the source from the frame).
     void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk50(const TVector4 &a_rVec) TSTRIPPED;
+    // The three lighting vectors (TUnk7F053798::Unk7F053968).
+    void SetUnk60(const TVector4 &a_rVec) TSTRIPPED;
+    void SetUnk70(const TVector4 &a_rVec) TSTRIPPED;
+    void SetUnk80(const TVector4 &a_rVec) TSTRIPPED;
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     // Applies a vector to the model's FX state (AProjectileDebris).
     void Unk7F05BF78(const TVector4 &a_rVec);
@@ -169,6 +173,21 @@ inline void AModelInstance::SetUnk20(const TVector4 &a_rVec)
 inline void AModelInstance::SetUnk50(const TVector4 &a_rVec)
 {
     m_vUnk50 = a_rVec;
+}
+
+inline void AModelInstance::SetUnk60(const TVector4 &a_rVec)
+{
+    m_vUnk60 = a_rVec;
+}
+
+inline void AModelInstance::SetUnk70(const TVector4 &a_rVec)
+{
+    m_vUnk70 = a_rVec;
+}
+
+inline void AModelInstance::SetUnk80(const TVector4 &a_rVec)
+{
+    m_vUnk80 = a_rVec;
 }
 
 // The same value in x, y and z of the vector at 0x20 and 1 in w (the glow

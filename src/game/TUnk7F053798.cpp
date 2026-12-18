@@ -152,7 +152,7 @@ void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
     if (iAmbient >= 0) {
         TUINT8 uiRed, uiGreen, uiBlue;
         m_pUnk1C[iAmbient].Unk7F053E80(vPos, Unk7F312088(fBestAmbient), uiRed, uiGreen, uiBlue);
-        a_pObject->m_vUnk60 = TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f);
+        a_pObject->SetUnk60(TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f));
     } else {
         a_pObject->m_vUnk60 = TVector4::VEC_ZERO;
     }
@@ -160,8 +160,9 @@ void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
         TVector4 vDir;
         TUINT8 uiRed, uiGreen, uiBlue;
         m_pUnk1C[iSun].Unk7F054054(vPos, Unk7F312088(fBestSun), uiRed, uiGreen, uiBlue, vDir);
-        a_pObject->m_vUnk70 = vDir;
-        a_pObject->m_vUnk80 = TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f);
+        TVector4 vColour(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f);
+        a_pObject->SetUnk70(vDir);
+        a_pObject->SetUnk80(vColour);
     } else {
         a_pObject->m_vUnk70 = TVector4::VEC_ZERO;
         a_pObject->m_vUnk80 = TVector4::VEC_ZERO;
