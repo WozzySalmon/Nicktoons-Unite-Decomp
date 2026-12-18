@@ -239,15 +239,9 @@ void T2GUIFont::DrawTextSingleLine(const TWCHAR *a_wszText, TINT a_iTextLength, 
                     TFLOAT fBottom = (pData->m_uiCharHeight + 1) * a_fScale + fTop;
                     if (a_fnCallback)
                         a_fnCallback(i, &fOffsetX, &fOffsetY);
-                    TVector2 vecMin;
-                    TVector2 vecMax;
-                    TVector2 vecUV0;
-                    TVector2 vecUV1;
-                    vecMin.Set(fX + fOffsetX, fTop + fOffsetY);
-                    vecUV0.Set(fU0, fV0);
-                    vecMax.Set(fRight + fOffsetX, fBottom + fOffsetY);
-                    vecUV1.Set(fU1, fV1);
-                    pRenderer->RenderRectangle(vecMin, vecMax, vecUV0, vecUV1);
+                    pRenderer->RenderRectangle(TVector2(fX + fOffsetX, fTop + fOffsetY),
+                                               TVector2(fRight + fOffsetX, fBottom + fOffsetY), TVector2(fU0, fV0),
+                                               TVector2(fU1, fV1));
                 }
                 fX += (pData->m_uiCharWidth + pData->m_iRightPadding + m_pFontDef->m_iLetterSpacing) * a_fScale;
             }
