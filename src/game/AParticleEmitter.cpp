@@ -477,7 +477,7 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
 
         TVector4 vPosition = pParticle->m_vUnk10;
         vPosition.Add(pParticle->m_vUnk20 * a_fDeltaTime);
-        pParticle->SetPosition(vPosition);
+        pParticle->SetUnk10(vPosition);
         m_pUnkC->m_vUnkB0.Add(vPosition);
 
         vAngle = pParticle->m_vUnk40;
