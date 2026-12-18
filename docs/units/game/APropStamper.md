@@ -16,8 +16,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   owns the mangled names, so `TUnk7F17BA28Vector.h` binds them by address.
 
 <!-- archive: L10292-L10293 -->
-- Still differing: the constructor and slot 11 (`Unk7F082B5C`) in register
-  choice; `Unk7F139444` keeps a larger stack frame (592 vs 472 bytes).
+- All 34 functions match. `Unk7F139444` was rewritten from the original:
+  the model references as `GetModelRef()` temporaries, `oWorld = oLocal *
+  oBone`, the translation copied out with `GetTranslation(v)` and into the
+  collision object with `SetUnk10(v)`, the box query through
+  `TUnk801958E8BoxQuery` (AAIMoveProbe's record, now in
+  `TUnk801958E8.h`), and the hit entity told through slot 33
+  (`Unk7F084650(this, 0x59, &vHit)`; the old code called slot 32).
 
 ## Open lead: APropStamper / AProjectileDoodleBob vector element type
 

@@ -231,94 +231,48 @@ void APropStamper::Unk7F139414()
 
 void APropStamper::Unk7F139444()
 {
-    TMatrix44 sp8;
-    {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref.Get()->Unk7F05C214(m_iUnk200, sp8);
-    }
-
-    TMatrix44 sp48;
-    {
-        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref.Get()->m_pUnk04->GetLocalMatrixImp(sp48);
-    }
-
-    TMatrix44 sp120;
-    sp120.Multiply(sp48, sp8);
-
-    TMatrix44 spE0 = sp120;
-    TMatrix44 sp88 = spE0;
-
-    TVector4 spC8;
-    spC8.x = sp88.m_f41;
-    spC8.y = sp88.m_f42;
-    spC8.z = sp88.m_f43;
-    spC8.w = sp88.m_f44;
-    m_pUnk20->m_vUnk10 = spC8;
+    TMatrix44 oBone;
+    TMatrix44 oLocal;
+    TMatrix44 oWorld;
+    TVector4 vPosition;
+    m_pAnimD0->GetModelRef()->Unk7F05C214(m_iUnk200, oBone);
+    m_pAnimD0->GetModelRef()->m_pUnk04->GetLocalMatrixImp(oLocal);
+    oWorld = oLocal * oBone;
+    // The getter and the setter: the copy into vPosition stores through r1
+    // and the setter's copy reuses its four words (a plain assignment goes
+    // through an address register and reloads them).
+    oWorld.GetTranslation(vPosition);
+    m_pUnk20->SetUnk10(vPosition);
 
     m_oUnk1D0.Unk7F062AB0();
 
-    TVector4 spE8 = *Unk7F084640();
-    TVector4 spD8 = m_pUnk20->m_vUnk10;
-    spE8.Abs4();
+    TVector4 vCentre;
+    TVector4 vExtents;
+    vExtents = *Unk7F084640();
+    vCentre = m_pUnk20->m_vUnk10;
+    vExtents.Abs4();
 
-    struct {
-        TINT m_iUnk00;
-        TUINT8 m_aUnk04[0xC];
-        TVector4 m_vUnk10;
-        TVector4 m_vUnk20;
-        TINT m_iUnk30;
-        void *m_pUnk34;
-        TINT m_iUnk38;
-        void *m_pUnk3C;
-        TINT m_iUnk40;
-        TINT m_iUnk44;
-        TFLOAT m_fUnk48;
-        TFLOAT m_fUnk4C;
-        TVector4 m_vUnk50;
-    } query;
+    TUnk801958E8BoxQuery oQuery;
+    oQuery.m_pUnk40 = TNULL;
+    oQuery.m_iUnk00 = 2;
+    oQuery.m_vCentre = vCentre;
+    oQuery.m_vExtents = vExtents;
+    oQuery.m_iMask = m_iUnk24;
+    oQuery.m_iFlags = 0;
+    oQuery.m_pIgnored = m_pUnk20;
+    TUnk801958E8::ms_pSingleton->Unk7F064734(&m_oUnk1D0, &oQuery, 0x27);
 
-    query.m_iUnk00 = 2;
-    query.m_iUnk30 = 0;
-    query.m_pUnk34 = (void *)-1;
-    query.m_iUnk38 = 0x27;
-    query.m_pUnk3C = 0;
-    query.m_iUnk40 = 0;
-    query.m_iUnk44 = 0;
-    query.m_fUnk48 = -1.0f;
-    query.m_fUnk4C = -1.0f;
-    query.m_vUnk50 = TVector4::VEC_ZERO;
-    query.m_vUnk10 = spD8;
-    query.m_vUnk20 = spE8;
-    query.m_pUnk34 = (void *)m_iUnk24;
-    query.m_iUnk30 = 0;
-    query.m_pUnk3C = m_pUnk20;
-
-    Unk7F064734(TUnk801958E8::ms_pSingleton, &m_oUnk1D0, &query, 0x27);
-
-    TINT i = 0;
-    while (i < m_oUnk1D0.m_oStack18.Unk7F139BF8()) {
-        void **pEntry = m_oUnk1D0.m_oStack18.Unk7F139C04(i);
-        TUnk7F068444 *pEnt2 = *(TUnk7F068444 **)*(void **)pEntry;
-        if (pEnt2) {
-            if (((TUINT32)pEnt2->m_iUnk3C - 1) <= 1U) {
-                ANTWorldEntity *pKey = (ANTWorldEntity *)((TUINT8 *)pEnt2->m_pUnk34 - 0x18);
-                T2DynamicVector<ANTWorldEntity *>::Iterator itEnd = m_oUnk1A0.End();
-                T2DynamicVector<ANTWorldEntity *>::Iterator itFind = m_oUnk1A0.Find(pKey);
-                if (itEnd == itFind) {
-                    m_oUnk1A0.PushBack(pKey);
-                    TVector4 vNegY;
-                    vNegY.Multiply(TVector4::VEC_NEGY, (*Unk7F084640()).y);
-                    TVector4 sp170;
-                    sp170.x = m_pUnk20->m_vUnk10.x - vNegY.x;
-                    sp170.y = m_pUnk20->m_vUnk10.y - vNegY.y;
-                    sp170.z = m_pUnk20->m_vUnk10.z - vNegY.z;
-                    sp170.w = m_pUnk20->m_vUnk10.w;
-                    pKey->Unk7F0836B8(*static_cast<TObject *>(this), &sp170, TNULL, TNULL);
-                }
+    for (TINT i = 0; i < m_oUnk1D0.m_oStack18.Unk7F139BF8(); i++) {
+        TUnk7F068444 *pObject = *(TUnk7F068444 **)*m_oUnk1D0.m_oStack18.Unk7F139C04(i);
+        if (pObject && (TUINT32)(pObject->m_iUnk3C - 1) <= 1U) {
+            ANTWorldEntity *pEntity = (ANTWorldEntity *)((TUINT8 *)pObject->m_pUnk34 - 0x18);
+            if (m_oUnk1A0.End() == m_oUnk1A0.Find(pEntity)) {
+                m_oUnk1A0.PushBack(pEntity);
+                const TVector4 &rPosition = m_pUnk20->m_vUnk10;
+                TVector4 vHit = rPosition - TVector4::VEC_NEGY * Unk7F084640()->y;
+                pEntity->Unk7F084650(static_cast<TObject *>(this), 0x59, &vHit);
             }
         }
-        i++;
     }
 }
 

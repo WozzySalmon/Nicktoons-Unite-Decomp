@@ -39,38 +39,6 @@ static TFLOAT s_fJumpLandTime __asm__("lbl_80195CE4") = 0.98f;
 // Toshi's FLT_EPSILON.
 extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
 
-// The record the world's box query (fn_7F064734) reads: the box, the query
-// flags and mask and the collision object to ignore.
-struct AAIProbeQuery {
-    AAIProbeQuery()
-    {
-        m_iUnk00 = 2;
-        m_iFlags = 0;
-        m_iMask = -1;
-        m_iUnk38 = 0x27;
-        m_pIgnored = TNULL;
-        m_pUnk40 = TNULL;
-        m_iUnk44 = 0;
-        m_fUnk48 = -1.0f;
-        m_fUnk4C = -1.0f;
-        m_vUnk50 = TVector4::VEC_ZERO;
-    }
-
-    TINT m_iUnk00;            // 0x0
-    TUINT8 m_aUnk04[0xC];     // 0x4..0xF
-    TVector4 m_vCentre;       // 0x10
-    TVector4 m_vExtents;      // 0x20
-    TINT m_iFlags;            // 0x30
-    TINT m_iMask;             // 0x34
-    TINT m_iUnk38;            // 0x38
-    TUnk7F068444 *m_pIgnored; // 0x3C
-    void *m_pUnk40;           // 0x40
-    TINT m_iUnk44;            // 0x44
-    TFLOAT m_fUnk48;          // 0x48
-    TFLOAT m_fUnk4C;          // 0x4C
-    TVector4 m_vUnk50;        // 0x50
-};
-
 // A polygon of a collision object as the cache keeps it (0x50 bytes): a
 // triangle, or a box (type 1) whose centre is at 0x10 and half extents at
 // 0x20.
@@ -464,7 +432,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         vExtents.y *= 2.0f;
         vExtents.z += pBBox->z;
 
-        AAIProbeQuery oQuery;
+        TUnk801958E8BoxQuery oQuery;
         TINT iQueryFlags = 0;
         if (uiNoGround)
             iQueryFlags = 8;
