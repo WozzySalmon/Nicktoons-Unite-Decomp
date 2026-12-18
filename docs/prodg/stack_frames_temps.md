@@ -402,7 +402,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `fn_7F21EAB0`). Not found yet: a union, a float array, a pointer or
   reference to the float, a float parameter (by value or const
   reference), a template, function-scope locals and
-  `-fno-strict-aliasing` all keep the shared slot.
+  `-fno-strict-aliasing` all keep the shared slot. So do a `memcpy` of 4
+  bytes, a single-float struct, `TFLOAT[1]`/`[2]` (SImode/DImode arrays)
+  and a reference-returning helper. Mechanism of the original's layout:
+  its slots are interleaved, in insn order, with other slots the
+  `addressof` pass makes (fn_7F21EAB0: Resize parameter, float, Resize
+  parameter, float, ...), so its casts went through
+  `put_addressof_into_stack` (function.c `purge_addressof_1`), which only
+  happens for a volatile or BLKmode access or an address that escapes
+  (used outside a MEM). `*(volatile TINT *)&f` reproduces the frame
+  exactly (fn_7F21EAB0: 109 -> 27 differing, the rest registers) but is a
+  banned hack; a `TFLOAT[3]` (BLKmode) gets expand-time 16-byte slots.
 
 - **Spill slots of hoisted addresses come out in another order: count the
   insns at GCSE time.** GCSE's PRE hoists repeated addresses (`addi rX,r1,N`
