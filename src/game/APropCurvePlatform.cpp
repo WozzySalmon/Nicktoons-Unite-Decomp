@@ -70,7 +70,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         vClosest = a_vPos1;
 
     if (m_iUnk270 == 0) {
-        TBOOL bHasCurve = !m_vUnk260.IsEqual(TVector4::VEC_ZERO);
+        TBOOL bHasCurve = !(m_vUnk260 == TVector4::VEC_ZERO);
         if (bHasCurve) {
             Unk7F14FEEC(vClosest, m_vUnk260, &m_vUnk1E0, m_fUnk190);
             TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);

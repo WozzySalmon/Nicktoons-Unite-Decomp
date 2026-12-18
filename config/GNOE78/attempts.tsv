@@ -3148,3 +3148,5 @@ Unk7F07C86C__7AWalkerf	game/AWalker	7F0F4E30	claude	2026-12-18	nochange	permuter
 fn_7F0A8644	game/Unk7F0A8010	7F0A8644	claude	2026-12-18	nochange	permuter 150s: score 200->10 but still 1 differ
 fn_7F1DD554	game/Unk7F1DC898	7F1DD554	claude	2026-12-18	matched	if (m_vUnkA0 == a_rStart) with a new inline TVector4::operator== over IsEqual: the inline's this copy is not marked as a pointer, so the later m_vUnkA0 reads through it can't be moved above the temporary's stores (26 -> 0)
 OnInsertion__10ASSeqState	game/ASSeqState	7F23D5E8	claude	2026-12-18	matched	m_oUnkD0.SetAttachment(7, 7) on the member with no pointer local: the inline's this copy is not marked as a pointer, so the stores keep their place before the fWidth/fHeight loads (9 -> 0)
+fn_7F0C00D4	game/AEnemy	7F0C00D4	claude	2026-12-18	closer	IsEqual through the inline operator== (sweep): 202 -> 18; left: r26/r27 and r16/r17 swaps
+Unk90__18APropCurvePlatformG8TVector4N21f	game/APropCurvePlatform	7F14CC9C	claude	2026-12-18	closer	IsEqual through the inline operator== (sweep): 481 -> 440

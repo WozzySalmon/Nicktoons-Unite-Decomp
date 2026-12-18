@@ -997,7 +997,7 @@ TBOOL AEnemy::Unk7F0C00D4(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
                         pEntity->Unk7F084650(static_cast<TObject *>(this), a_iUnk1, &vHit);
                     }
                 hit:
-                    if (a_vVector.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
+                    if ((a_vVector == TVector4::VEC_ZERO) != TTRUE) {
                         pEntity->m_oComponents.m_pMotor->Unk7F0BB154(a_vVector, 0.5f, -15.0f);
                         pEntity->Unk7F084810(3, -1.0f);
                     }
