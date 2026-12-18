@@ -144,6 +144,16 @@ def matching(text, i, open_c, close_c):
         if c in "\"'":
             i = skip_string(text, i)
             continue
+        # Comments: an apostrophe in one ("the motor's vector") is not a
+        # character literal.
+        if text.startswith("//", i):
+            end = text.find("\n", i)
+            i = len(text) if end < 0 else end
+            continue
+        if text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            i = len(text) if end < 0 else end + 2
+            continue
         if c == open_c:
             depth += 1
         elif c == close_c:

@@ -214,6 +214,15 @@ def _matching(text: str, i: int, open_c: str, close_c: str) -> int:
         if c in "\"'":
             i = _skip_string(text, i)
             continue
+        # Comments: an apostrophe in one is not a character literal.
+        if text.startswith("//", i):
+            end = text.find("\n", i)
+            i = n if end < 0 else end
+            continue
+        if text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            i = n if end < 0 else end + 2
+            continue
         if c == open_c:
             depth += 1
         elif c == close_c:
