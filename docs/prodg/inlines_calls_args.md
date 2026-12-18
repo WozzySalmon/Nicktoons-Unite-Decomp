@@ -1124,3 +1124,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   static member like a non-const member, so the name gives nothing away.
   Callers written `v.F(x);` become `TVector4 v = TVector4::F(x);` with the
   same code (TVector4::Unk7F2995A8, AZombieBase::Unk7F1A5BB0).
+- **An inline's reference argument from another inline (`v.AsVector3()`)
+  stays an address register; `&local` passed directly becomes frame
+  offsets.** When the original adds or copies a local vector with y and z
+  read through an address register and x as `off(r1)` (CSE's offset-0
+  rule), the argument was the result of an inline returning a reference:
+  `vSize.Add(vExtents.AsVector3())` and `oBox.m_vCentre =
+  vMiddle.AsVector3()` read `4(r20)`/`8(r20)`, where `vSize.Add(vExtents)`
+  reads `0x1c(r1)`/`0x20(r1)` (integration substitutes a parameter whose
+  argument is a frame address by that address). The same function had
+  `TVector4 vDelta = a - b` where the original builds the result in
+  place (`vDelta.Substract(a, b)`: no temporary copied word by word) and
+  called the out-of-line `Size()` instead of reading the count
+  (Unk7F064A8C `fn_7F066200`, 482 to 351 differing).
