@@ -1195,3 +1195,39 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   TVector3 b = q; a -= s; b -= s;`). Copy-then-modify for each in turn
   orders the stores the other way (TMath `DistancePointToLineSq`, 27
   differing -> 0).
+
+## Findings from TGUIWindow, AInputMapManager and the effect loader
+
+- **Which register a later `= 0` store uses (CSE's zero source):** CSE
+  puts every register known to hold 0 in one class and rewrites a later
+  zero store to the class's first register. A register joins as first
+  only if it was set before the current block (or lives past its end)
+  and its last use comes after the current first's last use
+  (`make_regs_eqv` in `cse.c`). So the zero source follows which zero
+  local is set first and lives longest, and a register known to be 0
+  from a branch (`if (!pWidget)`, an `!=` result on its false path)
+  counts too.
+  - `li r31,0` before a call, used later for a copied string's
+    `m_pPtr = 0` (`AInputMapManager::GetCommandLocalisedName`): the
+    source has a result local that starts at TNULL (`const TWCHAR
+    *pwszName = TNULL;`), is set from the command when found and is
+    written out on both paths. Without it the copy gets its own `li r0,0`.
+    The permuter found the same thing with a dummy `int` holding 0.
+  - A `!=` result's register (`li r29,1 ... li r29,0`) used for the
+    material's `TPString8` and `TNULL` stores, and the texture pointer's
+    `li r26,0` kept separate (`TUnk7F21D4E8::Unk7F21E01C`): declare
+    `pTexture = TNULL` after the other `TNULL` local, so the `!=` result
+    is still the first register in the class when the stores are seen.
+- **A loop's list node kept in a saved register (`mr r30,r4` in the
+  loop test, `addi r23,r30,0xc` in the body):** take a pointer from the
+  iterator at the top of the body (`PProperty *pProperty = it;`) and use
+  it instead of `it->`, which reloads the iterator from the stack after
+  every call. Read each name right before the lookup that uses it
+  (master name, master lookup, slave name, slave lookup) as the original
+  does.
+- **The first call's result in a saved register though it is used only
+  once (`mr. r31,r3`, then `mr r3,r31`):** the source reused that
+  variable later, where it has to survive calls. One `const
+  PPropertyValue *pValue` for the optional property and then for each
+  list entry's value (`pValue = &pProperty->GetValue();`) puts both in
+  r31 (`TGUIWindow::DeserialiseStateSlaves`, 266 differing -> 0).

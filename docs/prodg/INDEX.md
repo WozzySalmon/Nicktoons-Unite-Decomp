@@ -821,6 +821,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1155` — offset-0 store through `base+K` vs the pointer register: CSE swaps the address in the same block; set the pointer before the loop
 - `regs_loads_stores.md:1167` — reassigned parameter in the wrong saved register, intermediate in its register in the original: assign the parameter in two statements
 - `regs_loads_stores.md:1176` — a sum in the first call and an `fmr` copy for the loop: `x1 = a + b - c; x2 = a + b;`; a parameter copied into a new local after its first use; a pointer field re-read from its owner; both struct copies before modifying either
+- `regs_loads_stores.md:1199` — which register a later `= 0` store uses (CSE zero class: first set and longest-lived wins; a TNULL result local gives `li r31,0` before a call; declaration order of TNULL locals); a list node pointer taken from the iterator; one pointer variable reused for two values puts the first in a saved register
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 
