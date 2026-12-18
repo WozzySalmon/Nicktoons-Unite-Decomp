@@ -40,10 +40,7 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
     m_iUnk30 = 1;
     m_fUnk40 = 0.0f;
     m_iUnk4C = a_iUnk2;
-    TFLOAT fSpeed = 1.0f;
-    if (a_iUnk2)
-        fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk154;
-    m_fUnk50 = fSpeed;
+    m_fUnk50 = a_iUnk2 ? TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk154 : 1.0f;
     m_vUnk20.Multiply(m_fUnk50 * 0.2f);
     ((ANTWorldEntity *)m_pUnk44)->Unk7F0840F0(m_vUnkC0);
 
@@ -61,33 +58,32 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
         m_pUnkD0->m_uUnk74 = 5;
         m_pUnkD0->m_uUnk76 = 5;
         m_pUnkD0->m_uUnk7C = 0xFFFFFFFF;
-        TVector4 oStart(m_vUnk10);
-        m_pUnkD0->m_vUnk10 = oStart;
+        m_pUnkD0->m_vUnk10 = m_vUnk10;
 
-        TVector4 oDir(m_vUnk20.x, m_vUnk20.y, m_vUnk20.z, 0.0f);
+        // The ribbon's direction is the flight direction flattened onto the
+        // ground plane.
+        TVector4 oDir = m_vUnk20;
+        oDir.y = 0.0f;
         oDir.Normalise();
-        TVector4 oScaled;
-        oScaled = oDir * fHalf;
-        m_vUnkB0 = oScaled;
-        oDir.x = -oDir.x;
-        oDir.y = -oDir.y;
-        oDir.z = -oDir.z;
-        m_vUnkB0.y = oStart.y + 0.1f - m_vUnkC0.w;
+        m_vUnkB0 = oDir * fHalf;
+        oDir.Negate3();
+        m_vUnkB0.y = m_vUnk10.y + 0.1f - m_vUnkC0.w;
 
         m_mtx60 = TMatrix44::IDENTITY;
         m_mtx60.Unk7F2933F8(oDir, TVector4::VEC_POSY);
 
         m_fUnkA0 = lbl_801984C8 * 0.25f;
         m_fUnkE0 = lbl_801984C8 * 1.75f;
-        m_fUnkE4 = lbl_801984D0;
         m_fUnkDC = m_fUnkA0;
+        m_fUnkE4 = lbl_801984D0;
     }
-    if (a_iUnk2)
-        m_pUnkD4 = (TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-            lbl_80197054, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->GetEmitter(lbl_80197050);
+    AParticleSystemGeneric *pSystem;
+    if (a_iUnk2 == 0)
+        pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197050, m_vUnkC0, TVector4::VEC_NEGY, TTRUE);
     else
-        m_pUnkD4 = (TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-            lbl_80197050, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->GetEmitter(lbl_80197050);
+        pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197054, m_vUnkC0, TVector4::VEC_NEGY, TTRUE);
+    if (pSystem)
+        m_pUnkD4 = pSystem->GetEmitter(lbl_80197050);
 }
 
 void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
