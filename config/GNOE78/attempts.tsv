@@ -3150,3 +3150,7 @@ fn_7F1DD554	game/Unk7F1DC898	7F1DD554	claude	2026-12-18	matched	if (m_vUnkA0 == 
 OnInsertion__10ASSeqState	game/ASSeqState	7F23D5E8	claude	2026-12-18	matched	m_oUnkD0.SetAttachment(7, 7) on the member with no pointer local: the inline's this copy is not marked as a pointer, so the stores keep their place before the fWidth/fHeight loads (9 -> 0)
 fn_7F0C00D4	game/AEnemy	7F0C00D4	claude	2026-12-18	closer	IsEqual through the inline operator== (sweep): 202 -> 18; left: r26/r27 and r16/r17 swaps
 Unk90__18APropCurvePlatformG8TVector4N21f	game/APropCurvePlatform	7F14CC9C	claude	2026-12-18	closer	IsEqual through the inline operator== (sweep): 481 -> 440
+SetVolume__16ABINKMoviePlayerf	game/ABINKMoviePlayer	7F052524	claude	2026-12-18	nochange	permuter 150s: score 415->205 but still 9 differ
+fn_7F08568C	game/ANTWorldEntityAnimated	7F08568C	claude	2026-12-18	nochange	permuter 150s: no change (2)
+fn_7F290F14	toshi/TMath	7F290F14	claude	2026-12-18	nochange	permuter 150s: score 415->95 but still 5 differ
+fn_7F074348	game/Unk7F06FAC0	7F074348	claude	2026-12-18	matched	m_vUnk190.Set(vBlend.AsVector3()) on the member, pDirection declared after it: the inline Set's this copy has no pointer flag, so the z load waits for the y store as in the original (6 -> 0)

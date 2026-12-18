@@ -1231,14 +1231,14 @@ void TUnk80195960::Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_i
     Unk7F073968(iDirection, a_fDeltaTime, a_fDistance);
     if ((m_pUnk168->Unk7F06CDB0(a_iA, a_iOther)->m_iUnk24 == 2 || m_pUnk168->Unk7F06CDB0(a_iA, a_iOther)->m_iUnk24 == 4)
         && (m_pUnk168->Unk7F06CDB0(a_iB, a_iOther)->m_iUnk24 == 2 || m_pUnk168->Unk7F06CDB0(a_iB, a_iOther)->m_iUnk24 == 4)) {
-        TVector4 *pDirection = &m_vUnk190;
         Unk7F072B04(a_iA, a_iB);
         *a_pfOut = TMath::Lerp(m_fUnk4A0, m_fUnk4D0, a_fBlend);
         TFLOAT fDistanceBlend = TMath::Lerp(m_fUnk4A4, m_fUnk4D4, a_fBlend);
         TVector4 vBlend;
         vBlend.Lerp3(m_vUnk490, m_vUnk4C0, a_fBlend);
         vBlend.Normalise();
-        pDirection->Set(vBlend.AsVector3());
+        m_vUnk190.Set(vBlend.AsVector3());
+        TVector4 *pDirection = &m_vUnk190;
         m_vUnk190.x = -m_vUnk190.x;
         pDirection->y = -pDirection->y;
         pDirection->z = -pDirection->z;
