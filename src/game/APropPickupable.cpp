@@ -265,13 +265,20 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
+// The dot product on the XZ plane. Through the references, the throw's
+// direction keeps its address in a register across the two calls before it.
+static inline TFLOAT DotProductXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
+{
+    return a_rcVec1.x * a_rcVec2.x + a_rcVec1.z * a_rcVec2.z;
+}
+
 void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
 {
     switch (a_iId) {
     case 0x88:
         // Picked up: remember the holder.
-        m_pUnk194 = &AsWorldEntity(*static_cast<TObject *>(a_pObject));
         m_iUnk198 = 1;
+        m_pUnk194 = &AsWorldEntity(*static_cast<TObject *>(a_pObject));
         return;
     case 0x89:
     case 0x8A: {
@@ -284,7 +291,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
             oDir = pEntity->m_vTranslation - m_vTranslation;
             oDir.NormaliseXZ();
             TVector4 oFacing = m_pUnk194->Unk7F084050();
-            if (oDir.x * oFacing.x + oDir.z * oFacing.z > 0.0f ||
+            if (DotProductXZ(oDir, oFacing) > 0.0f ||
                 !(TVector4::DistanceXZ(pEntity->m_vTranslation, m_vTranslation) >= 0.25f))
                 bFound = TTRUE;
             if (bFound) {
