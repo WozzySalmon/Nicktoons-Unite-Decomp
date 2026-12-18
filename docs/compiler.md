@@ -157,6 +157,25 @@ To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
   docs/prodg/floats_math.md): a function that only gets closer with the
   flag can be a function whose float compares are written the wrong way.
 
+### Pass-switch flags are not evidence
+
+A scan that compiled every unit with differing functions with one extra
+`-fno-*` switch at a time found single-function "fixes" that break nothing
+else in their file: `-fno-rerun-loop-opt` for `toshi/TFile`
+(`SimplifyPath`), `game/Unk7F060754` and `game/Unk7F06095C`, and
+`-fno-sched-interblock` for `toshi/TTextureFactory` (`Dump`). An
+independent review rejected all four. Each function only sits 1 or 2 RTL
+instructions on the wrong side of a pass threshold (loop.c's 72 real
+instructions for the second loop pass, haifa-sched's 100 instructions and
+notes for an interblock region); the other functions of those files have
+no loop or region the switch could change, so "breaks nothing" proves
+nothing; and the switches break 26 (`-fno-rerun-loop-opt`) and 4
+(`-fno-sched-interblock`) matching Toshi functions elsewhere. `Dump` even
+matches with the plain flags once OpenBarnyard's inline accessors add the
+missing notes (but that iterator change breaks another unit; see
+`config/GNOE78/attempts.tsv`). So give a unit a flag only for a code shape
+that no source can produce without it, as `-ffast-math` has above.
+
 ## Useful references
 
 - The Sims: Bustin' Out decomp (ProDG, C++):
