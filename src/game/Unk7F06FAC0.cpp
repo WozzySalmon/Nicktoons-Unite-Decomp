@@ -985,15 +985,17 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
         }
         for (TINT i = 0; i < iNames; i++) {
             TBOOL bMatch;
-            TRef<AModelInstance> oModel;
-            oModel = m_pUnk51C->GetModelInstance();
-            const TUINT8 *pEntry = ((TUnk7F05BBACNames *)oModel->Unk7F05BBAC())->m_ppNames[i];
-            const TString8 *pString = a_rName.m_pPtr ? &a_rName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
-            const TCHAR *szName = pString->m_pBuffer;
-            if (pEntry[0] == (TUINT8)TStringManager::String8Length(szName))
-                bMatch = TStringManager::String8CompareNoCase((const TCHAR *)pEntry + 1, szName, pEntry[0]) == 0;
-            else
-                bMatch = 0;
+            {
+                TRef<AModelInstance> oModel;
+                oModel = m_pUnk51C->GetModelInstance();
+                const TUINT8 *pEntry = ((TUnk7F05BBACNames *)oModel->Unk7F05BBAC())->m_ppNames[i];
+                const TString8 *pString = a_rName.m_pPtr ? &a_rName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
+                const TCHAR *szName = pString->m_pBuffer;
+                if (pEntry[0] == (TUINT8)TStringManager::String8Length(szName))
+                    bMatch = TStringManager::String8CompareNoCase((const TCHAR *)pEntry + 1, szName, pEntry[0]) == 0;
+                else
+                    bMatch = 0;
+            }
             if (bMatch)
                 bFoundName = 1;
         }
