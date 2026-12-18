@@ -162,90 +162,58 @@ void AWeaponFoamGloves::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk3C == 1) {
-        if (m_afUnk60[0] > 0.0f) {
+        if (!(m_afUnk60[0] <= 0.0f)) {
             m_fUnk50 = m_fUnk6C * a_fDeltaTime + m_fUnk50;
-            if (m_fUnk50 > 2.5f)
+            if (!(m_fUnk50 <= 2.5f))
                 m_fUnk50 = 2.5f;
         }
-        if (m_afUnk60[1] > 0.0f) {
+        if (!(m_afUnk60[1] <= 0.0f)) {
             m_fUnk4C = m_fUnk6C * a_fDeltaTime + m_fUnk4C;
-            if (m_fUnk4C > 2.5f)
+            if (!(m_fUnk4C <= 2.5f))
                 m_fUnk4C = 2.5f;
         }
-    } else {
-        if (m_fUnk4C != 1.0f || m_fUnk50 != 1.0f) {
-            m_fUnk50 -= a_fDeltaTime * m_fUnk6C;
-            if (m_fUnk50 < 1.0f)
-                m_fUnk50 = 1.0f;
-            m_fUnk4C -= a_fDeltaTime * m_fUnk6C;
-            if (m_fUnk4C < 1.0f)
-                m_fUnk4C = 1.0f;
-        }
+    } else if (m_fUnk4C != 1.0f || m_fUnk50 != 1.0f) {
+        m_fUnk50 -= a_fDeltaTime * m_fUnk6C;
+        if (!(m_fUnk50 >= 1.0f))
+            m_fUnk50 = 1.0f;
+        m_fUnk4C -= a_fDeltaTime * m_fUnk6C;
+        if (!(m_fUnk4C >= 1.0f))
+            m_fUnk4C = 1.0f;
     }
     if (m_iUnk24 != 0) {
         m_fUnk20 += a_fDeltaTime;
-        if (m_fUnk20 > 2.0f)
+        if (!(m_fUnk20 <= 2.0f))
             m_fUnk20 = 2.0f;
-        TVector4 vScaled;
-        vScaled.Multiply(s_oFoamGloveScale, m_fUnk20);
-        TVector4 vResult;
-        TVector4 vScaledCopy = vScaled;
-        vResult.Multiply(vScaledCopy, m_fUnk4C);
-        TVector4 vResultCopy1 = vResult;
-        m_pUnk28->m_vUnk20 = vResultCopy1;
-        vScaled.Multiply(s_oFoamGloveScale, m_fUnk20);
-        TVector4 vScaledCopy2 = vScaled;
-        vResult.Multiply(vScaledCopy2, m_fUnk50);
-        TVector4 vResultCopy11 = vResult;
-        m_pUnk2C->m_vUnk20 = vResultCopy11;
+        m_pUnk28->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk4C;
+        m_pUnk2C->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk50;
+    } else if (m_fUnk20 != 1.0f) {
+        m_fUnk20 -= a_fDeltaTime * 3.0f;
+        if (!(m_fUnk20 >= 1.0f))
+            m_fUnk20 = 1.0f;
+        m_pUnk28->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk4C;
+        m_pUnk2C->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk50;
     } else {
-        if (m_fUnk20 != 1.0f) {
-            m_fUnk20 -= a_fDeltaTime * 3.0f;
-            if (m_fUnk20 < 1.0f)
-                m_fUnk20 = 1.0f;
-            TVector4 vScaled;
-            vScaled.Multiply(s_oFoamGloveScale, m_fUnk20);
-            TVector4 vResult;
-            TVector4 vScaledCopy = vScaled;
-        vResult.Multiply(vScaledCopy, m_fUnk4C);
-            TVector4 vResultCopy2;
-            vResultCopy2 = vResult;
-        m_pUnk28->m_vUnk20 = vResultCopy2;
-            vScaled = s_oFoamGloveScale * m_fUnk20;
-            TVector4 vScaledCopy2 = vScaled;
-        vResult.Multiply(vScaledCopy2, m_fUnk50);
-            TVector4 vResultCopy12 = vResult;
-        m_pUnk2C->SetUnk20(vResultCopy12);
-        } else {
-            TVector4 vResult;
-            vResult.Multiply(s_oFoamGloveScale, m_fUnk4C);
-            TVector4 vResultCopy3;
-            vResultCopy3 = vResult;
-        m_pUnk28->m_vUnk20 = vResultCopy3;
-            vResult.Multiply(s_oFoamGloveScale, m_fUnk50);
-            TVector4 vResultCopy13 = vResult;
-        m_pUnk2C->m_vUnk20 = vResultCopy13;
-        }
+        m_pUnk28->m_vUnk20 = s_oFoamGloveScale * m_fUnk4C;
+        m_pUnk2C->m_vUnk20 = s_oFoamGloveScale * m_fUnk50;
     }
     m_pUnk40->Unk7F1E6BA4(a_fDeltaTime);
     m_pUnk44->Unk7F1E6BA4(a_fDeltaTime);
     Unk7F1914BC(a_fDeltaTime);
     if (m_pUnk48) {
-        TUnk7F2346A0 *pHolder = m_pUnk48->m_pUnkC;
-        AParticleSystemGeneric *pObj = pHolder->m_pUnk0;
+        AParticleSystemGeneric *pObj = m_pUnk48->m_pUnkC->m_pUnk0;
         if (pObj->m_pEmitter->Unk7F233E20() == 0) {
-            for (AParticle *pParticle = m_pUnk48->m_oParticleList.Head();
-                 pParticle != m_pUnk48->m_oParticleList.End(); pParticle = pParticle->Next())
-                pParticle->m_iUnk6C = 0;
+            TNodeList<AParticle>::Iterator it;
+            TNodeList<AParticle> &rList = m_pUnk48->m_oParticleList;
+            for (it = rList.Begin(); it != rList.End(); it++)
+                it->m_iUnk6C = 0;
             pObj->Unk7F22CF78();
             m_pUnk48 = TNULL;
         } else {
-            TINT iOffset = 0;
-            for (AParticle *pParticle = m_pUnk48->m_oParticleList.Head();
-                 pParticle != m_pUnk48->m_oParticleList.End(); pParticle = pParticle->Next()) {
-                pParticle->m_iUnk6C = iOffset + (TUINT32)m_pUnk70;
-                iOffset += 0x40;
-            }
+            TNodeList<AParticle>::Iterator it;
+            TINT i = 0;
+            TNodeList<AParticle> &rList = m_pUnk48->m_oParticleList;
+            for (it = rList.Begin(); it != rList.End(); it++, i++)
+                it->m_iUnk6C = i * 0x40 + (TUINT32)m_pUnk70;
             m_pUnk48->Unk7F233FCC();
         }
     }
