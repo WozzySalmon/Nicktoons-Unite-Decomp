@@ -29,7 +29,10 @@ public:
     // first, AEntityHash's constructor gets the original's row loop (the
     // next row in a register of its own, two copies at the loop end: 62 of
     // 62 instructions, 18 differ); the original's stores themselves are in
-    // the order next, prev, m_iUnk0, count.
+    // the order next, prev, m_iUnk0, count. Written in that order (or as a
+    // node base class with next, prev and m_iUnk0 and the cell's count, the
+    // TNodeList form), the stores match but the row loop loses one of its
+    // two copies (61 of 62, 28 differ).
     AEntityHashCell()
     {
         m_iUnk0 = 0;
@@ -40,6 +43,23 @@ public:
     // Unlinks and deletes every ref still in the list (defined after
     // AEntityHashRef).
     inline ~AEntityHashCell();
+
+    // A position in the list, in the form of de Blob's TNodeList iterator
+    // (OpenToshi): ++ checks for TNULL and != returns a TBOOL, and the empty
+    // destructor keeps the iterator in memory (the queries' loops). The
+    // engine's TNodeList iterator has no != (adding one changes the loops of
+    // eight matched engine units).
+    class Iterator {
+    public:
+        Iterator(AEntityHashRef *a_pRef) : m_pRef(a_pRef) {}
+        ~Iterator() {}
+
+        AEntityHashRef *operator->() const { return m_pRef; }
+        TBOOL operator!=(const AEntityHashCell *a_pEnd) const { return m_pRef != (const AEntityHashRef *)a_pEnd; }
+        inline void operator++();
+
+        AEntityHashRef *m_pRef;
+    };
 
     TINT m_iUnk0;              // 0x0 (unused in a root)
     AEntityHashRef *m_pNext;   // 0x4
@@ -61,6 +81,12 @@ public:
     ANTWorldEntity *m_pEntity;  // 0xC
     AEntityHashRef *m_pNextRef; // 0x10
 };
+
+inline void AEntityHashCell::Iterator::operator++()
+{
+    if (m_pRef)
+        m_pRef = m_pRef->m_pNext;
+}
 
 inline AEntityHashCell::~AEntityHashCell()
 {
@@ -168,9 +194,9 @@ public:
                       TINT a_iUnk, TUINT32 *a_pCount, TINT a_iMax);
     void Unk7F07583C(const TVector4 *a_pPosition, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
                      AEntityHashCallback *a_pCallback, TFLOAT a_fRadius);
+    // The entities near a_pEntity (its translation and its radius at 0x80).
     AEntityHashResult *Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
-                                    AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax,
-                                    TFLOAT a_fRadius);
+                                    AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax);
     AEntityHashResult *Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount,
                                     AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2,
                                     TFLOAT a_fRadius);

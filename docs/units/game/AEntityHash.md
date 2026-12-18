@@ -155,3 +155,21 @@ original's linker dropped it, so it would be `TSTRIPPED`) and the base
 vtable after the derived one. The units that construct TUnk7F076068 would
 need checking for the same extra vtable. Not applied: the unit still has
 three differing functions.
+
+## Status of the queries (rewritten from the asm)
+
+- `Unk7F07596C` takes no radius: the original never reads `f1` and its
+  callers don't set it; the radius is the entity's `m_fUnk80` (0x80), and the
+  entity's stamp is the value `Unk7F075EB0` returns. Its symbol lost the `f`.
+- Both queries walk the lists with an in-memory iterator whose `++` checks for
+  `TNULL` and whose `!=` returns a TBOOL (`li r9,1; cmpw; bne; li r9,0`), the
+  form of de Blob's TNodeList iterator (OpenToshi). The engine's own
+  TNodeList iterator can't have that `!=`: adding it changes the loops of
+  eight matched engine units, so `AEntityHashCell::Iterator` is its own class.
+- Both originals have 16 untouched bytes at the bottom of the frame
+  (`FRAMEGAP` in the source); `Unk7F075B94` has 16 more after the iterator.
+  A by-value inline getter for the position gives a 16-byte slot only with a
+  copy through it (`vPos = Get()`), which the original doesn't have. With the
+  gap, every stack offset and several registers differ (107 and 142 differ).
+- `Unk7F075B94` also keeps the radius in f28 where ours has f31 (global
+  allocation priority: the radius has more uses but a longer life).

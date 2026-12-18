@@ -1485,9 +1485,8 @@ ANTWorldEntity *APropInteractable::Unk7F167B6C()
 {
     TUnk7F0A7C68 oFilter;
     TUINT32 uiCount;
-    TFLOAT fRadius; // passed unset, as in the original
     AEntityHashResult *pResults =
-        AEntityHash::ms_pSingleton->Unk7F07596C(this, &uiCount, &oFilter, 1, 0x1F4, fRadius);
+        AEntityHash::ms_pSingleton->Unk7F07596C(this, &uiCount, &oFilter, 1, 0x1F4);
     ANTWorldEntity *pFound = TNULL;
     TFLOAT fMaxDistSq = lbl_801984EC;
     for (TUINT32 i = 0; i < uiCount; i++) {
