@@ -394,8 +394,8 @@ void AGUIDisplayContext::DrawLine(TINT a_iX1, TINT a_iY1, TINT a_iX2, TINT a_iY2
     m_iDepth--;
 }
 
-void AGUIDisplayContext::Unk7F032008(TINT a_iDirection, TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2,
-                                     TFLOAT a_fDepth, TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2)
+void AGUIDisplayContext::Unk7F032008(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fDepth,
+                                     TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2, TINT a_iDirection)
 {
     TFLOAT fX1 = a_fX1 + (TFLOAT)m_oClipStack.Top().m_iX;
     TFLOAT fY1 = a_fY1 + (TFLOAT)m_oClipStack.Top().m_iY;
@@ -461,8 +461,8 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
             TFLOAT fV2 = (TFLOAT)(pGlyph->m_uiY + pGlyph->m_uiHeight + 1) / fTexHeight;
             TFLOAT fX1 = (TFLOAT)(iX + pGlyph->m_iKerningLeft);
             TFLOAT fY1 = (TFLOAT)(iY + a_pFont->GetFontHeight() - pGlyph->m_uiHeight + pGlyph->m_iBaseline);
-            Unk7F032008(0, fX1, fY1, fX1 + (TFLOAT)pGlyph->m_uiWidth + fOne, fY1 + (TFLOAT)pGlyph->m_uiHeight + fOne,
-                        (TFLOAT)iDepth, fU1, fV1, fU2, fV2);
+            Unk7F032008(fX1, fY1, fX1 + (TFLOAT)pGlyph->m_uiWidth + fOne, fY1 + (TFLOAT)pGlyph->m_uiHeight + fOne,
+                        (TFLOAT)iDepth, fU1, fV1, fU2, fV2, 0);
             iX += pGlyph->m_uiWidth + a_pFont->GetSpacing() + pGlyph->m_iKerningLeft + pGlyph->m_iKerningRight;
             i++;
         }
@@ -509,9 +509,9 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
         TFLOAT fV2 = (TFLOAT)(pGlyph->m_uiY + pGlyph->m_uiHeight + 1) / fTexHeight;
         TFLOAT fX1 = (TFLOAT)iX + (TFLOAT)iOffsetX + (TFLOAT)pGlyph->m_iKerningLeft;
         TFLOAT fY1 = (TFLOAT)iY + (TFLOAT)iOffsetY - (TFLOAT)pGlyph->m_uiHeight + (TFLOAT)pGlyph->m_iBaseline;
-        Unk7F032008(0, fX1, fY1, fX1 + (TFLOAT)a_pOffset->m_iWidth + (TFLOAT)pGlyph->m_uiWidth + fOne,
+        Unk7F032008(fX1, fY1, fX1 + (TFLOAT)a_pOffset->m_iWidth + (TFLOAT)pGlyph->m_uiWidth + fOne,
                     fY1 + (TFLOAT)a_pOffset->m_iHeight + (TFLOAT)pGlyph->m_uiHeight + fOne, (TFLOAT)iDepth, fU1, fV1,
-                    fU2, fV2);
+                    fU2, fV2, 0);
         iX += pGlyph->m_uiWidth + a_pFont->GetSpacing() + pGlyph->m_iKerningLeft + pGlyph->m_iKerningRight;
     }
 
@@ -576,7 +576,7 @@ void AGUIDisplayContext::Unk7F032BCC(const TGUITextureSection *a_pTextureSection
         for (TINT iColumn = 0; iColumn < iNumX; iColumn++) {
             fY1 = fY;
             fY2 = fY1 + fTileHeight;
-            Unk7F032008(1, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+            Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 1);
             fY1 += fTileHeight;
             fY2 += fTileHeight;
             for (TINT iRow = 1; iRow < iNumY; iRow++) {
@@ -594,7 +594,7 @@ void AGUIDisplayContext::Unk7F032BCC(const TGUITextureSection *a_pTextureSection
         for (TINT iRow = 0; iRow < iNumY; iRow++) {
             fX1 = fX;
             fX2 = fX1 + fTileWidth;
-            Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+            Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
             fX1 += fTileWidth;
             fX2 += fTileWidth;
             for (TINT iColumn = 1; iColumn < iNumX; iColumn++) {
@@ -678,7 +678,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         for (TINT iColumn = 0; iColumn < iNumX; iColumn++) {
             fY1 = fStartY;
             fY2 = fY1 + (TFLOAT)iTileHeight;
-            Unk7F032008(1, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+            Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 1);
             fY1 += (TFLOAT)iTileHeight;
             fY2 += (TFLOAT)iTileHeight;
             for (TINT iRow = 1; iRow < iNumY; iRow++) {
@@ -696,7 +696,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         for (TINT iRow = 0; iRow < iNumY; iRow++) {
             fX1 = fStartX;
             fX2 = fX1 + (TFLOAT)iTileWidth;
-            Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+            Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
             fX1 += (TFLOAT)iTileWidth;
             fX2 += (TFLOAT)iTileWidth;
             for (TINT iColumn = 1; iColumn < iNumX; iColumn++) {
@@ -720,7 +720,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
         fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
         MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-        Unk7F032008(1, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+        Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 1);
         fY1 += (TFLOAT)iTileHeight;
         fY2 += (TFLOAT)iTileHeight;
         for (TINT iRow = 1; iRow < iNumY; iRow++) {
@@ -741,7 +741,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fU2 = (TFLOAT)(uiX + iRight) / fTexWidth;
         fV2 = (TFLOAT)(uiY + iTileHeight) / fTexHeight;
         MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-        Unk7F032008(1, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+        Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 1);
         fY1 += (TFLOAT)iTileHeight;
         fY2 += (TFLOAT)iTileHeight;
         for (TINT iRow = 1; iRow < iNumY; iRow++) {
@@ -762,7 +762,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
         fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
         MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-        Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+        Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
         fX1 += (TFLOAT)iTileWidth;
         fX2 += (TFLOAT)iTileWidth;
         for (TINT iColumn = 1; iColumn < iNumX; iColumn++) {
@@ -783,7 +783,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
         fV2 = (TFLOAT)(uiY + iBottom) / fTexHeight;
         MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-        Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+        Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
         fX1 += (TFLOAT)iTileWidth;
         fX2 += (TFLOAT)iTileWidth;
         for (TINT iColumn = 1; iColumn < iNumX; iColumn++) {
@@ -805,7 +805,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
         fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
         MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-        Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+        Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
     }
     if (iLeft > 0 && iBottom > 0) {
         // Bottom left
@@ -818,7 +818,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fU2 = (TFLOAT)(uiX + uiWidth) / fTexWidth;
         fV2 = (TFLOAT)(uiY + iBottom) / fTexHeight;
         MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-        Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+        Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
     }
 
     if (iRight > 0 && iBottom > 0) {
@@ -832,7 +832,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fU2 = (TFLOAT)(uiX + iRight) / fTexWidth;
         fV2 = (TFLOAT)(uiY + iBottom) / fTexHeight;
         MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-        Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+        Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
     }
     if (iRight > 0 && iTop > 0) {
         // Top right
@@ -845,7 +845,7 @@ void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection
         fU2 = (TFLOAT)(uiX + iRight) / fTexWidth;
         fV2 = (TFLOAT)(uiY + uiHeight) / fTexHeight;
         MirrorUV(fU1, fV1, fU2, fV2, a_pTextureSection->GetMirrorX(), a_pTextureSection->GetMirrorY());
-        Unk7F032008(0, fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2);
+        Unk7F032008(fX1, fY1, fX2, fY2, fZ, fU1, fV1, fU2, fV2, 0);
     }
 }
 

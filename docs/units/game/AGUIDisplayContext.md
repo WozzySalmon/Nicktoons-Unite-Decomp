@@ -71,39 +71,12 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   used both constants: dead `1.0f / fTexWidth` reciprocals give 746,
   `fX0 = fY0 = 0.0f, fX1 = 1.0f` there 576 but three extra stores.
 
-## game/AGUIDisplayContext: Unk7F0330B4 (near-miss, 1303 vs 1303, 2 differ)
+## game/AGUIDisplayContext: Unk7F0330B4 (matches)
 
-<!-- archive: L17806-L17811 -->
-- OpenBarnyard's PGUITRDisplayContext::RenderComplex (the tiled draw when
-  the size isn't a whole number of sections; Unk7F032BCC calls it), written
-  in the Nicktoons style of Unk7F032BCC: nothing is drawn without a
-  material; UVs are divided by the texture size; SetMaterial before
-  SetColour; strips through Unk7F032008/Unk7F032190; the whole sections go
-  in columns when `iNumX < iNumY`.
-
-<!-- archive: L17812-L17813 -->
-- The offsets are tested `>= 0` first; the tile sizes are
-  `TMath::Min((TINT)uiWidth, a_iWidth)`.
-
-<!-- archive: L17814-L17819 -->
-- Every part (whole sections, the four sides, the four corners) sets the
-  same `fX1, fY1, fX2, fY2` (as Unk7F032BCC does) and calls the strip
-  function with them. The sides' `TMath::Min` takes the expressions
-  (`fY1 + (TFLOAT)iTileHeight`), not the variables: the original keeps each
-  argument in its own stack temporary and the loop variables in registers.
-  The right/bottom edges are `fX + fWidth - iRight` (not JPOG's order).
-
-- The `fmr` copies came from the right/bottom edges written as `fX1 = fX
-  + fWidth - (TFLOAT)iRight; fX2 = fX + fWidth;` (difference first). Also
-  needed: the material re-read from the texture at `SetMaterial`, the
-  left/top sizes as locals `iLeft`/`iTop` set after the whole-section
-  count, x before y in the bottom row and bottom-left corner, and the four
-  corners as flat `if (a > 0 && b > 0)` tests.
-- Left (2 instructions): `li r4,0` and `fmr f2,f16` before the top row's
-  first `Unk7F032008` call come out swapped. Priority and dependents tie
-  (`tools/schedrank.py`), so the order before the first scheduling pass
-  decides; assignment orders in the top row and the permuter didn't move
-  it.
+- The last 2 instructions (`li r4,0` / `fmr f2,f16` swapped before the top
+  row's first `Unk7F032008` call) came from `Unk7F032008`'s signature: its
+  int is unused, and it goes after at least two floats (put last, like
+  `Unk7F032190`'s). Tied argument setups go in parameter order.
 
 ## game/AGUIDisplayContext: function order
 
@@ -111,5 +84,5 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - Functions in address order (one-piece `splitunit`; `ClipStack::Top` moved
   back to the end by hand, after `Unk7F034524`, where the original has it).
   The pool now matches up to `DrawTexturePie`, which still differs (its 1.0,
-  0.5 come out swapped), as do the two `DrawLabel`s and `Unk7F0330B4`.
+  0.5 come out swapped), as do the two `DrawLabel`s.
 
