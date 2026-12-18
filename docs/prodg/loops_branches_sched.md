@@ -1219,3 +1219,14 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   gives a pointer select instead (`mr r7,rBase; beq; add r7,r7,r0;
   lwz r9,0(r7)`). `i + 1` stays in a saved register for the loop's
   increment either way (TMath::SweptSphereVsTriangle).
+- **A compare whose result nothing uses (`lbzx; cmpwi r0,1` and then straight
+  on):** the leftover of a conditional jump deleted by the last jump pass.
+  That pass runs after sched2, and after reload with sched2 on jump.c's
+  `delete_computation` deletes only the jump ("the schedulers do not keep
+  REG_DEAD notes accurate"), so the compare and the loads feeding it stay.
+  The jump became useless late: a branch around code that was removed
+  between CSE and the last jump pass (flow removes a dead register set;
+  CSE's trivially-dead pass and the jump pass after CSE would remove the
+  compare too). Two identical arms with a call are not it here:
+  `if (c) f(0); else f(0);` kept both calls (identical after reload, but
+  not cross-jumped) (Unk7F2247B0 slot 15, still open).
