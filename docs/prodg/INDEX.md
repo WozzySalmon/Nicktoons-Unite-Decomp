@@ -499,8 +499,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 
 ### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
 
-- `inlines_calls_args.md:1072` (new) — An inline's by-value argument is read at the call, before the body; a copy just before a `PushBack` after other calls was an rvalue there
-- `inlines_calls_args.md:1081` (new) — An addressable by-value parameter of an inline gets its stack slot after the caller's later temporaries
+- `inlines_calls_args.md:1081` (new) — An inline's by-value argument is read at the call, before the body; a copy just before a `PushBack` after other calls was an rvalue there
+- `inlines_calls_args.md:1090` (new) — An addressable by-value parameter of an inline gets its stack slot after the caller's later temporaries
 - `inlines_calls_args.md:8` (L390-L395) — `p[n + 1]` directly vs through an inline accessor
 - `inlines_calls_args.md:16` (L405-L409) — Component stores through a pointer
 - `inlines_calls_args.md:23` (L410-L417) — An unused return value changes the order of constant arguments
@@ -635,10 +635,11 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1008` — A copy of a global reused across calls may have been a `const` global
 - `inlines_calls_args.md:1012` — `(--it).Value()`: a method on the reference an inline operator returns reads the object through its address register, not the frame
 - `inlines_calls_args.md:1019` — An inline getter on the right of a compare is loaded first (`preexpand_calls`): `!(seq < pSeq->GetDuration())`
+- `inlines_calls_args.md:1029` — Products computed before a call and summed after it: the products were separate statements (`preexpand_calls` makes the call first otherwise)
 - `inlines_calls_args.md:1028` — `m_aArray[i].m_fField` on a BLKmode object puts `this+off` in its own register (`lfsx`); the original's `add; lfs 4(r9)` needs another form
-- `inlines_calls_args.md:1036` — A parameter stored at entry (`stw r4,slot`) with an `mr r9,r4` copy and reloads after calls: the parameter itself is passed by reference (`PushBack(a_pEntity)`), not a local copy
-- `inlines_calls_args.md:1045` — `addi r9,this,off`, one use, then `mr rSaved,r9`: an inline member through the base conversion (`GetAnimatable()`), not a cast or base-pointer local; a global address kept whole (`addi r27,r9,lo`, then `mr`) went through an inline reference parameter (`DotProduct3`)
-- `inlines_calls_args.md:1058` — an argument register left unset (or used as scratch) before a call: the callee has fewer parameters than declared; an uninitialised local passed instead keeps the register busy
+- `inlines_calls_args.md:1045` — A parameter stored at entry (`stw r4,slot`) with an `mr r9,r4` copy and reloads after calls: the parameter itself is passed by reference (`PushBack(a_pEntity)`), not a local copy
+- `inlines_calls_args.md:1054` — `addi r9,this,off`, one use, then `mr rSaved,r9`: an inline member through the base conversion (`GetAnimatable()`), not a cast or base-pointer local; a global address kept whole (`addi r27,r9,lo`, then `mr`) went through an inline reference parameter (`DotProduct3`)
+- `inlines_calls_args.md:1067` — an argument register left unset (or used as scratch) before a call: the callee has fewer parameters than declared; an uninitialised local passed instead keeps the register busy
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

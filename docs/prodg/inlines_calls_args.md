@@ -1026,6 +1026,15 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   operands the other way round (`dur > seq`) swaps the `fcmpu` too. When
   the original loads a compare's second operand first, try a getter there
   (TSkeleton `TAnimation::UpdateTime`).
+- **Products worked out before a call and summed after it were separate
+  statements.** In `x*x + y*y + ... - Dot(a, b) * 2.0f`, `preexpand_calls`
+  makes the call first and every product after it, so the inputs are
+  reloaded after the call. When the original loads the inputs once,
+  multiplies them into callee-saved FPRs before the `bl` and only adds
+  them after it, the products were assigned to locals in earlier
+  statements (an inline `Sqr(x)` gives the same code, being a call that
+  is expanded before the real one). TMath `SphereVsLine` (`fn_7F291AC4`,
+  106 -> 115 instructions, matches).
 - **`m_aArray[i].m_fField` in a struct that is not 1, 2, 4 or 8 bytes
   puts `this+off` in its own register** (`addi r9,r3,4` then `lfsx f0,r9,rI`): when the
   object is `BLKmode` (not 1, 2, 4 or 8 bytes), expand adds the field's

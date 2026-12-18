@@ -778,10 +778,16 @@ TBOOL TMath::SphereVsLine(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TV
     TFLOAT fB = (fDX * (a_rcLineStart.x - a_rcCenter.x) + fDY * (a_rcLineStart.y - a_rcCenter.y) +
                  fDZ * (a_rcLineStart.z - a_rcCenter.z)) *
                 2.0f;
-    TFLOAT fC = a_rcCenter.x * a_rcCenter.x + a_rcCenter.y * a_rcCenter.y + a_rcCenter.z * a_rcCenter.z +
-                a_rcLineStart.x * a_rcLineStart.x + a_rcLineStart.y * a_rcLineStart.y +
-                a_rcLineStart.z * a_rcLineStart.z - a_rcCenter.Unk7F299154(a_rcLineStart) * 2.0f -
-                a_fRadius * a_fRadius;
+    // The squares are worked out before the dot product's call, the sum
+    // after it.
+    TFLOAT fCenterXSq = a_rcCenter.x * a_rcCenter.x;
+    TFLOAT fCenterYSq = a_rcCenter.y * a_rcCenter.y;
+    TFLOAT fCenterZSq = a_rcCenter.z * a_rcCenter.z;
+    TFLOAT fStartXSq = a_rcLineStart.x * a_rcLineStart.x;
+    TFLOAT fStartYSq = a_rcLineStart.y * a_rcLineStart.y;
+    TFLOAT fStartZSq = a_rcLineStart.z * a_rcLineStart.z;
+    TFLOAT fC = fCenterXSq + fCenterYSq + fCenterZSq + fStartXSq + fStartYSq + fStartZSq -
+                a_rcCenter.Unk7F299154(a_rcLineStart) * 2.0f - a_fRadius * a_fRadius;
     TFLOAT fDiscriminant = fB * fB - fA * (fC * 4.0f);
 
     if (!(fDiscriminant >= 0.0f))
