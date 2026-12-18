@@ -206,17 +206,10 @@ void TUnk80195DE0::Unk7F208C7C()
     m_oUnk14.Push(oItem);
 }
 
-// The three lookups have the original's instructions, but its stack slots
-// put the key after the two iterators (itEnd 0x8, it 0x10, key 0x18) while
-// keeping the key's address in a register; a key temporary in the Find call
-// gets that slot but is read straight from the stack, and the scan's compare
-// operands are swapped (writing them the other way round adds a register).
 TUnk7F2AECAC *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
 {
-    TUnk80195DE0Icon oKey;
-    oKey.m_iKey = a_iKey;
     TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator itEnd = m_oUnk04.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator it = m_oUnk04.Find(oKey);
+    TUnk80195DE0Table<TUnk80195DE0Icon>::Iterator it = m_oUnk04.FindKey(a_iKey);
     TUnk7F2AECAC *pSection = TNULL;
     if (itEnd.Index() != it.Index())
         pSection = T2GUITextureSectionManager::GetTextureSection(it->m_szName);
@@ -225,10 +218,8 @@ TUnk7F2AECAC *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
 
 TUnk7F2AECAC *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
 {
-    TUnk80195DE0Icon2 oKey;
-    oKey.m_iKey = a_iKey;
     TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.Find(oKey);
+    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.FindKey(a_iKey);
     TUnk7F2AECAC *pSection = TNULL;
     if (itEnd.Index() != it.Index())
         pSection = T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName);
@@ -237,10 +228,8 @@ TUnk7F2AECAC *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
 
 TUnk7F2AECAC *TUnk80195DE0::Unk7F209C0C(TINT a_iKey)
 {
-    TUnk80195DE0Icon2 oKey;
-    oKey.m_iKey = a_iKey;
     TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator itEnd = m_oUnk14.End();
-    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.Find(oKey);
+    TUnk80195DE0Table<TUnk80195DE0Icon2>::Iterator it = m_oUnk14.FindKey(a_iKey);
     TUnk7F2AECAC *pSection = TNULL;
     if (itEnd.Index() != it.Index())
         pSection = T2GUITextureSectionManager::GetTextureSection(it->m_oNames.m_szName2);

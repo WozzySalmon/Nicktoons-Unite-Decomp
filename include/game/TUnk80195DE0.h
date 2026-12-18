@@ -24,30 +24,14 @@ public:
 
     TUnk80195DE0Table(TINT a_iGrowSize, TINT a_iSize) : TSortedArray<T, TUnk80195DE0Sort<T> >(a_iGrowSize, a_iSize) {}
 
-    // m_pData indexed directly and the key compared first: the original
-    // indexes as offset + base (lwzx rD, rOff, rBase) and keeps the key in
-    // one register through the backward scan.
-    Iterator Find(const T &a_rKey)
+    // The first item with the key, or End(). The key item is a local of
+    // this inline: its stack slot then comes after the caller's iterators,
+    // and TSortedArray::Find reads it through its address in a register.
+    Iterator FindKey(TINT a_iKey)
     {
-        TINT iLow = 0;
-        TINT iHigh = this->Size() - 1;
-        while (iLow <= iHigh) {
-            TINT iMiddle = (iLow + iHigh) / 2;
-            TINT iResult = a_rKey.m_iKey - this->m_pData[iMiddle].m_iKey;
-            if (iResult < 0) {
-                iHigh = iMiddle - 1;
-            } else if (iResult > 0) {
-                iLow = iMiddle + 1;
-            } else {
-                for (iMiddle--; iMiddle >= iLow && a_rKey.m_iKey == this->m_pData[iMiddle].m_iKey; iMiddle--)
-                    ;
-                Iterator it;
-                it.m_iIndex = iMiddle + 1;
-                it.m_poArray = this;
-                return it;
-            }
-        }
-        return this->End();
+        T oKey;
+        oKey.m_iKey = a_iKey;
+        return this->Find(oKey);
     }
 
     // TSortedArray::Insert with the position passed by value (OpenBarnyard's
