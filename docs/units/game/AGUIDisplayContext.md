@@ -71,7 +71,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   used both constants: dead `1.0f / fTexWidth` reciprocals give 746,
   `fX0 = fY0 = 0.0f, fX1 = 1.0f` there 576 but three extra stores.
 
-## game/AGUIDisplayContext: Unk7F0330B4 (near-miss, 1291 vs 1303)
+## game/AGUIDisplayContext: Unk7F0330B4 (near-miss, 1303 vs 1303, 2 differ)
 
 <!-- archive: L17806-L17811 -->
 - OpenBarnyard's PGUITRDisplayContext::RenderComplex (the tiled draw when
@@ -93,10 +93,17 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   argument in its own stack temporary and the loop variables in registers.
   The right/bottom edges are `fX + fWidth - iRight` (not JPOG's order).
 
-<!-- archive: L17820-L17823 -->
-- Left: the original copies `fX`/`fY` into the part's variables with
-  `fmr` (12 instructions); ours uses them directly, so the float registers
-  differ.
+- The `fmr` copies came from the right/bottom edges written as `fX1 = fX
+  + fWidth - (TFLOAT)iRight; fX2 = fX + fWidth;` (difference first). Also
+  needed: the material re-read from the texture at `SetMaterial`, the
+  left/top sizes as locals `iLeft`/`iTop` set after the whole-section
+  count, x before y in the bottom row and bottom-left corner, and the four
+  corners as flat `if (a > 0 && b > 0)` tests.
+- Left (2 instructions): `li r4,0` and `fmr f2,f16` before the top row's
+  first `Unk7F032008` call come out swapped. Priority and dependents tie
+  (`tools/schedrank.py`), so the order before the first scheduling pass
+  decides; assignment orders in the top row and the permuter didn't move
+  it.
 
 ## game/AGUIDisplayContext: function order
 
