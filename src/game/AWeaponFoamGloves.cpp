@@ -373,7 +373,7 @@ void AWeaponFoamGloves::Unk7F191A30(const TVector4 *a_pVec, TMatrix44 &a_rMatrix
     for (TINT i = 0; i < 3; i++) {
         vScaled = oEntity.AsBasisVector4(BASISVECTOR_RIGHT);
         vScaled.Multiply(vScaled.Unk7F299154(a_pVec[i]) * -2.0f);
-        a_rMatrix.AsBasisVector4((BASISVECTOR)i) = vScaled + a_pVec[i];
+        a_rMatrix.SetBasisVector4((BASISVECTOR)i, vScaled + a_pVec[i]);
     }
     TVector4 vDelta = a_pVec[3] - oEntity.GetTranslation();
     vScaled = oEntity.AsBasisVector4(BASISVECTOR_RIGHT);
@@ -381,5 +381,5 @@ void AWeaponFoamGloves::Unk7F191A30(const TVector4 *a_pVec, TMatrix44 &a_rMatrix
     vDelta.Add(vScaled);
     vDelta.Add(oEntity.GetTranslation());
     vDelta.w = 1.0f;
-    a_rMatrix.GetTranslation() = vDelta;
+    a_rMatrix.SetTranslation(vDelta);
 }
