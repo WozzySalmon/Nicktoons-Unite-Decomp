@@ -1150,5 +1150,11 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   (`return ...->Unk7F0DAB34(a_pEntity);`, same code for the callee) matched
   it. Only a callee whose return value can't be seen in its own code (it
   returns `*this`, or the result of a call at its end) is open to this.
-  `tools/schedrank.py` lists the dependents that only one of the two insns
-  has, with their RTL.
+  A constructor counts as returning a value (GCC 2.95's constructors
+  return `this`), while a function that returns a struct through the
+  hidden pointer in `r3` doesn't: the four instructions at `fn_7F0A8634`
+  (`mr r9,r3; stw r5,0(r9); stw r4,4(r9); blr`) compile the same as
+  `TUnk7F0A8010Iterator(TUnk7F0A8010 *, TINT)` and as
+  `TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8634(TINT)`, but only the
+  second gave the caller its `mr r3` before `mr r4`. `tools/schedrank.py`
+  lists the dependents that only one of the two insns has, with their RTL.
