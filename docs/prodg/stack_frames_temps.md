@@ -320,6 +320,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   removes the dead branch. A local written but never read is not this:
   its stores stay. So a gap can mean the original called an inline helper
   with a constant flag; finding that helper is the way to un-park it.
+  Where such a slot ends up (tested, ProDG 3.7): the inline's frame is
+  allocated inside the inline's own binding level and freed when the call
+  ends, so a local declared after the call takes the start of it
+  (`V a; F(a, 0); V b;` with a 64-byte dead local in `F`: `b` right after
+  `a`, 48 untouched bytes after `b`). A gap that sits *before* a later
+  local (AWeaponRemedy::Unk7F18BA0C: 64 bytes, then `vVelocity`) was still
+  in use when that local was declared: an object of an enclosing block,
+  or the later local is itself a local of the same inline. An ignored
+  by-value return of an inline is not a gap either: its slot is freed at
+  the end of the statement and the copy into it stays.
 
 <!-- archive: L2203-L2207 -->
 - **Locals in `{ }` blocks share stack slots; locals declared one after
