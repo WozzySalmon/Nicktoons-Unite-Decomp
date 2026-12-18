@@ -124,71 +124,73 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        TMatrix44 oMatrix = Unk7F083F24();
-        oModel->Unk7F05BBDC(oMatrix);
+        oModel->Unk7F05BBDC(Unk7F083F24());
     }
 
     if (m_iUnk194 >= 0) {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         TMatrix44 oMatrix;
-        oModel->Unk7F05C25C(m_iUnk194, oMatrix);
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk194, oMatrix);
         m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
     } else {
         m_pUnk18C->m_vPosition = m_vTranslation;
     }
     if (m_iUnk198 >= 0) {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         TMatrix44 oMatrix;
-        oModel->Unk7F05C25C(m_iUnk198, oMatrix);
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk198, oMatrix);
         m_pUnk190->m_vPosition = oMatrix.GetTranslation();
     } else {
         m_pUnk190->m_vPosition = m_vTranslation;
     }
 
+    // The push of everything standing on the seesaw.
+    SNode *pNode;
     TFLOAT fTotal = 0.0f;
-    for (SNode *pNode = (SNode *)m_oList1A0.List()->Begin(); pNode != (SNode *)m_oList1A0.List()->End(); pNode = (SNode *)pNode->m_pNext) {
-        fTotal = fTotal + pNode->m_fUnk8 * (g_fUnk80195BF0 * 9.8f) * a_fDeltaTime;
+    T2SList<SNode>::Iterator it(m_oList1A0.List()->Begin());
+    T2SList<SNode>::Iterator itEnd(m_oList1A0.List()->End());
+    for (; it != itEnd; it++) {
+        pNode = it;
+        TFLOAT fWeight = g_fUnk80195BF0 * 9.8f;
+        fTotal += pNode->m_fUnk8 * fWeight * a_fDeltaTime;
         if (!(pNode->m_fUnkC <= 0.0f)) {
             TFLOAT fTime = pNode->m_fUnkC / a_fDeltaTime;
-            if (!(fTime <= g_fUnk80195BF4))
-                fTime = fTime - g_fUnk80195BF4;
-            if (!(fTime <= g_fUnk80195BF8))
-                fTime = g_fUnk80195BF8;
-            if (!(pNode->m_fUnk8 >= 0.0f))
-                fTime = -fTime;
-            fTotal = fTotal + fTime;
+            if (!(fTime <= g_fUnk80195BF4)) {
+                fTime -= g_fUnk80195BF4;
+                fTime = TMath::Min(g_fUnk80195BF8, fTime);
+                if (!(pNode->m_fUnk8 >= 0.0f))
+                    fTime = -fTime;
+                fTotal += fTime;
+            }
         }
     }
 
     m_fUnk170 = fTotal * a_fDeltaTime + m_fUnk170;
-    m_fUnk174 = m_fUnk174 - m_fUnk170 * a_fDeltaTime;
-    if (m_fUnk174 <= 0.0f) {
-        m_fUnk170 = 0.0f;
+    m_fUnk174 -= m_fUnk170 * a_fDeltaTime;
+    if (!(m_fUnk174 >= 0.0f)) {
         m_fUnk174 = 0.0f;
+        m_fUnk170 = 0.0f;
     } else if (!(m_fUnk174 <= 1.0f)) {
         m_fUnk174 = 1.0f;
         m_fUnk170 = 0.0f;
     }
 
-    while (m_oList1A0.List()->Begin() != m_oList1A0.List()->End()) {
-        SNode *pNode = (SNode *)m_oList1A0.List()->PopBack();
-        if (m_fUnk170 >= 0.0f) {
-            TFLOAT fValue = m_fUnk170 * pNode->m_fUnk8;
-            if (!(fabs(fValue) >= g_fUnk80195C04))
-                fValue = g_fUnk80195C04;
-
-            TVector4 oPos;
+    // Pushes the ones on the side going down.
+    while (!m_oList1A0.List()->IsEmpty()) {
+        pNode = (SNode *)m_oList1A0.List()->PopBack();
+        if ((!(pNode->m_fUnk8 >= 0.0f) && m_fUnk170 >= 0.0f) ||
+            (!(pNode->m_fUnk8 < 0.0f) && !(m_fUnk170 >= 0.0f))) {
+            TFLOAT fScale = TMath::Min(g_fUnk80195C04, TMath::Abs(m_fUnk170 * pNode->m_fUnk8));
+            TVector4 oVec;
             TUnk7F074AB4 *pMotor = pNode->m_pEntity->m_oComponents.m_pMotor;
+            TVector4 oPos;
             pMotor->Unk17(oPos);
-            if (oPos.y < -fValue * g_fUnk80195BFC) {
-                oPos.y = -fValue * g_fUnk80195BFC;
-                if (!(oPos.y <= g_fUnk80195C08))
+            if (!(oPos.y <= -fScale * g_fUnk80195BFC)) {
+                oPos.y = -fScale * g_fUnk80195BFC;
+                if (!(oPos.y >= g_fUnk80195C08))
                     oPos.y = g_fUnk80195C08;
                 pMotor->Unk18(oPos);
             }
-            TVector4 oVec;
             pNode->m_pEntity->Unk7F0840F0(oVec);
-            oVec.y = oVec.y - fValue * a_fDeltaTime * g_fUnk80195C00;
+            oVec.y -= fScale * a_fDeltaTime * g_fUnk80195C00;
             pNode->m_pEntity->Unk7F084118(oVec);
         }
         m_oList19C.List()->PushBack(pNode);
