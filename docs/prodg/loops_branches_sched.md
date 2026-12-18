@@ -1341,3 +1341,26 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   lifetimes add up) and moves the `lis` and the `0.0f` out of the loop,
   and jump2 merges the identical `mtlr; blrl; store` tails, as in the
   original (220 differing instructions to 0).
+- **A counted loop that keeps a local's address in the loop (`addi r3,r1,N`
+  before a call each pass) and steps the count at the bottom (`subic.;
+  bne`, no test before the first pass beyond one `ble` after the setup):
+  write a plain `for (i = 0; i < n; i++)` with no `if (n > 0)` around it.**
+  The `for` loop's top test, duplicated before the loop, ends the block
+  that falls into the loop label, and its other edge leaves the loop, so
+  GCSE's PRE has no block end where the body's `&fSin`/`&fCos` are
+  anticipated and leaves them in the loop. With an `if (n > 0)` guard jump
+  threading folds the repeated test away, the guard's block becomes a
+  preheader, and PRE moves the addresses into saved registers; a `do`
+  loop does the same, and `while (i--)` keeps them in the loop but tests
+  at the top. loop.c then reverses the unused counter into the
+  `subic.`/`bne` count-down. Invariants loop.c hoists land after the
+  `ble` (AProjectileDoomsdayLaser `Unk03`, 207 differing to 0 with the
+  next note).
+- **The same difference computed twice where the original has two `fsubs`
+  (and reloads the constant later):** write each as `x = 1.0f; x -= t;`.
+  `TFLOAT a = 1.0f - t, b = 1.0f - t;` lets CSE reuse the first result
+  for the second (one `fsubs`, and the `1.0f` stays in a register for a
+  later use). Assigning to `a` itself invalidates CSE's `(minus a t)`
+  entry, so `b -= t` is computed again, and with both registers changed
+  a later `1.0f` is loaded again from `.rodata`, as in the original
+  (AProjectileDoomsdayLaser `Unk03`'s fade alpha and scale).

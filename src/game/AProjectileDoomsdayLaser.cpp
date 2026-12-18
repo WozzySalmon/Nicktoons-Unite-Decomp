@@ -172,29 +172,20 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
             TFLOAT fStep = lbl_801984D0 * 0.1f;
             TINT iCount = (TINT)(((lbl_801984D0 * (m_fUnkAC * 4.0f)) - m_fUnk50) / fStep);
             TFLOAT fDistStep = (TVector4::Distance(m_mUnk60.GetTranslation(), m_vUnk10) - m_fUnkA0) / (TFLOAT)iCount;
-            if (iCount > 0) {
+            for (TINT i = 0; i < iCount; i++) {
                 TFLOAT fScale = 0.25f;
-                // NONMATCHING: the original steps the count at the bottom
-                // (subic. ; bne) with the sine/cosine addresses computed in
-                // the loop. Written as a for loop with that shape, GCSE
-                // hoists both addresses into saved registers; this form
-                // keeps them in the loop but tests the count at the top.
-                TINT i = iCount;
-                while (i--) {
-                    AParticle *pParticle = (AParticle *)m_pUnk4C->Unk7F233D80();
-                    TFLOAT fSin;
-                    TFLOAT fCos;
-                    TMath::SinCos(m_fUnk50 + m_fUnk54, fSin, fCos);
-                    if (pParticle) {
-                        TVector4 vPos = m_mUnk60.GetTranslation() +
-                                        m_mUnk60.AsBasisVector4(BASISVECTOR_RIGHT) * (fSin * fScale) +
-                                        m_mUnk60.AsBasisVector4(BASISVECTOR_UP) * (fCos * fScale) +
-                                        m_mUnk60.AsBasisVector4(BASISVECTOR_FORWARD) * m_fUnkA0;
-                        pParticle->SetPosition(vPos);
-                    }
-                    m_fUnkA0 += fDistStep;
-                    m_fUnk50 += fStep;
+                AParticle *pParticle = (AParticle *)m_pUnk4C->Unk7F233D80();
+                TFLOAT fSin;
+                TFLOAT fCos;
+                TMath::SinCos(m_fUnk50 + m_fUnk54, fSin, fCos);
+                if (pParticle) {
+                    pParticle->SetPosition(m_mUnk60.GetTranslation() +
+                                           m_mUnk60.AsBasisVector4(BASISVECTOR_RIGHT) * (fSin * fScale) +
+                                           m_mUnk60.AsBasisVector4(BASISVECTOR_UP) * (fCos * fScale) +
+                                           m_mUnk60.AsBasisVector4(BASISVECTOR_FORWARD) * m_fUnkA0);
                 }
+                m_fUnkA0 += fDistStep;
+                m_fUnk50 += fStep;
             }
         }
 
@@ -233,8 +224,12 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
     }
     else {
         AProjectile::Unk03(a_fDeltaTime);
-        TFLOAT fAlpha = 1.0f - 2.0f * m_fUnkAC;
-        TFLOAT fScale = 1.0f - 2.0f * m_fUnkAC;
+        // Each starts at 1 and is lowered on its own: the original computes
+        // the two differences separately and loads 1.0f again for the w below.
+        TFLOAT fAlpha = 1.0f;
+        fAlpha -= 2.0f * m_fUnkAC;
+        TFLOAT fScale = 1.0f;
+        fScale -= 2.0f * m_fUnkAC;
 
         if (fAlpha < 0.0f || !(fScale > 0.0f)) {
             Unk06();
