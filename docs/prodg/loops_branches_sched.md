@@ -1090,7 +1090,12 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `Unk7F09D4EC` had an empty `else if (near) { }` branch before the four
   result stores; the original stored the result in that branch too and
   returned, so the flag stored last had two more uses before the copies
-  were merged and won the tie.
+  were merged and won the tie. A `switch` can do the same: in ANTCharEntity
+  slot 25 (`Unk7F084810`) `this` and the state were in each other's
+  registers (23 uses over 141 insns against 24 over 137); writing
+  `case 2: case 3:` and `case 0xB: ... case 0x81:` as two cases with the
+  same body (merged with case 1's copy afterwards) gave `this` the extra
+  field reads that put it first.
 
 - **Packing four float channels: convert into locals first when the last
   channel's `lwz` comes earlier.** In `(TINT)(r * 255.0f) << 24 | (TINT)(g *
