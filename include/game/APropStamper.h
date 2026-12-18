@@ -2,7 +2,7 @@
 #define GAME_APROPSTAMPER_H
 
 #include "game/AWorldPropAnimated.h"
-#include "game/TUnk7F0628F4.h"
+#include "game/TUnk7F062634.h"
 #include "toshi/T2DynamicVector.h"
 
 class TUnk7F022F6C;
@@ -12,6 +12,8 @@ class APropStamper : public AWorldPropAnimated {
 
 public:
     struct TUnk1B8 {
+        TBOOL operator==(const TUnk1B8 &a_rOther) const { return m_pUnk0 == a_rOther.m_pUnk0; }
+
         ANTWorldEntity *m_pUnk0; // 0x0
         TUINT8 m_aUnk4[0xC];     // 0x4
         TVector4 m_vUnk10;       // 0x10
@@ -55,11 +57,5 @@ public:
     TUINT8 m_aUnk234[0xC];                                  // 0x234
 };
 
-template <> void T2DynamicVector<APropStamper::TUnk1B8>::Clear();
-template <> TINT T2DynamicVector<APropStamper::TUnk1B8>::Size() const;
-template <> T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Begin();
-template <> T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::End();
-template <> T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Find(const APropStamper::TUnk1B8 &a_rValue);
-template <> T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Erase(Iterator a_It);
 
 #endif

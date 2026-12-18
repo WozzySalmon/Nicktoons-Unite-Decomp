@@ -703,3 +703,14 @@ look at what is missing, extra, or in another order:
   header, the repository emits it with the other chosen instances after the
   unit's functions, in the order they were first needed (AModelLoader's
   `DeleteAll` and its unnamed `Clear` copy).
+  APropStamper linked the same way: its vector's explicit specialisations
+  (`T2DynamicVector<TUnk1B8>`, with an `operator==` on the element for
+  `Find`) and two stand-in stack functions became header template members
+  (`TStack::Count()`/`AtUnsafe()`), and all fell into the original order.
+- **An empty inline constructor standing in for an out-of-line one** (`T()
+  {}` plus `void Construct() __asm__("__1T")` called in the owner's
+  constructor) is emitted out of line too, as a 4-byte `blr` under the
+  real constructor's name, so the unit's code comes out longer and won't
+  link. Declare the real constructor and destructor (`T(); ~T();`) and let
+  the owner construct and destroy the member (APropStamper's collision
+  cache).

@@ -44,6 +44,15 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   0x80078F38). The `{0, dtor, 0, 0}` words before a unit's vtable that look
   like a cleanup record are such a copy.
 
+- (From APropStamper's notes, now that it links.) APropStamper's
+  `m_oUnk1A0` and `Unk7F17D104`'s local vector call the same copies at
+  0x7F139A3C (Clear), 0x7F139C14 (End), 0x7F139C28 (Begin), 0x7F139C3C
+  (Find), 0x7F139D1C (PushBack) and 0x7F139E18 (destructor), vtable
+  0x80078F38. The `ANTWorldEntity *` copies are in AJellyFishHarvester and
+  APropTramp, later than 0x7F139..., so under `-frepo` these two units'
+  vector may hold another type at the same address (DoodleBob only pushes
+  entities passing `IsA(APropSwitchPressure)`); nothing proves it yet.
+
 
 ## The one function left: `Unk7F17D584`
 

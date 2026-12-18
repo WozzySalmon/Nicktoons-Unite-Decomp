@@ -68,12 +68,9 @@ struct AAIProbeEntry {
     AAIProbePolys m_oPolys;  // 0x4
 };
 
-// The cache's entries in use (its TStack at 0x18). The two functions are
-// the stack's copies in game/APropStamper.cpp.
-struct AAIProbeEntries {
-    TINT Size() __asm__("Unk7F139BF8__Q212TUnk7F0628F45Stack");
-    AAIProbeEntry **At(TINT a_iIndex) __asm__("Unk7F139C04__Q212TUnk7F0628F45Stacki");
-};
+// The cache's entries in use (its TStack at 0x18), read through the
+// stack's Count() and AtUnsafe() (their copies are in game/APropStamper.cpp).
+typedef TStack<TUnk7F062758 *, 5> AAIProbeEntries;
 
 // The collision callbacks of the probes (OpenToshi's StepFilter,
 // StandablePosCollideFunctor2 and GroundProbeCollideFunctor). Their slots
@@ -281,21 +278,21 @@ static TUnk7F068444 *FindBlocker(const TVector4 &a_rvCentre, const TVector4 &a_r
     TUnk7F068444 *pBlocker = TNULL;
     a_ruiFlags &= ~8;
     TBOOL bSkipMarked = (a_ruiFlags >> 5) & 1;
-    AAIProbeEntries *pEntries = (AAIProbeEntries *)&a_pCache->m_oInUse;
+    AAIProbeEntries *pEntries = &a_pCache->m_oInUse;
 
-    for (TINT i = 0; i < pEntries->Size(); i++) {
-        AAIProbePolys *pPolys = &(*pEntries->At(i))->m_oPolys;
-        if (bSkipMarked && IsEntityObject((*pEntries->At(i))->m_pObject) &&
-            GetEntity((*pEntries->At(i))->m_pObject)->Unk7F084648())
+    for (TINT i = 0; i < pEntries->Count(); i++) {
+        AAIProbePolys *pPolys = &((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_oPolys;
+        if (bSkipMarked && IsEntityObject(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject) &&
+            GetEntity(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject)->Unk7F084648())
             continue;
 
         for (TINT j = 0; j < pPolys->Size(); j++) {
             if ((*pPolys->At(j))->m_iType == 1) {
                 if (TMath::AABBVsAABB(a_rvCentre, a_rvExtents, (*pPolys->At(j))->GetBoxCentre(),
                                       (*pPolys->At(j))->GetBoxExtents(), TNULL)) {
-                    pBlocker = (*pEntries->At(i))->m_pObject;
+                    pBlocker = ((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject;
                     a_rvNormal = TVector4::VEC_ZERO;
-                    if (GetEntity((*pEntries->At(i))->m_pObject)->Unk7F084648())
+                    if (GetEntity(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject)->Unk7F084648())
                         a_ruiFlags |= 8;
                     break;
                 }
@@ -305,9 +302,9 @@ static TUnk7F068444 *FindBlocker(const TVector4 &a_rvCentre, const TVector4 &a_r
                 apTriangle[1] = &(*pPolys->At(j))->m_aVertices[1];
                 apTriangle[2] = &(*pPolys->At(j))->m_aVertices[2];
                 if (TriangleIntersectsBox(apTriangle, a_rvCentre, a_rvExtents)) {
-                    pBlocker = (*pEntries->At(i))->m_pObject;
+                    pBlocker = ((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject;
                     a_rvNormal = (*pPolys->At(j))->m_vNormal;
-                    if (IsEntityObject(pBlocker) && GetEntity((*pEntries->At(i))->m_pObject)->Unk7F084648())
+                    if (IsEntityObject(pBlocker) && GetEntity(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject)->Unk7F084648())
                         a_ruiFlags |= 8;
                     break;
                 }
@@ -543,17 +540,17 @@ TBOOL AAIMoveProbe::ProbeGround(TFLOAT &a_rfProbeDst, const TVector4 &a_rvPositi
             return TTRUE;
         }
     } else {
-        AAIProbeEntries *pEntries = (AAIProbeEntries *)&a_pCache->m_oInUse;
+        AAIProbeEntries *pEntries = &a_pCache->m_oInUse;
         TBOOL bFound = TFALSE;
         TVector4 vStart = a_rvPosition;
         vStart.y = vStart.y + a_rvHalfExtents.y - g_fProbeSkin;
         TFLOAT fNearest = a_rfProbeDst;
-        for (TINT i = 0; i < pEntries->Size(); i++) {
-            if (IsEntityObject((*pEntries->At(i))->m_pObject) &&
-                !static_cast<ANTCharEntity *>(m_pUnk0C)->Unk7F07EBF0(GetEntity((*pEntries->At(i))->m_pObject)))
+        for (TINT i = 0; i < pEntries->Count(); i++) {
+            if (IsEntityObject(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject) &&
+                !static_cast<ANTCharEntity *>(m_pUnk0C)->Unk7F07EBF0(GetEntity(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject)))
                 continue;
             TFLOAT fDistance = a_rfProbeDst + a_rvHalfExtents.y + g_fProbeSkin;
-            if (Unk7F0672DC(vStart, TVector4::VEC_POSY, &fDistance, *pEntries->At(i), &oFilter) &&
+            if (Unk7F0672DC(vStart, TVector4::VEC_POSY, &fDistance, (AAIProbeEntry *)pEntries->AtUnsafe(i), &oFilter) &&
                 !(fDistance >= fNearest)) {
                 fNearest = fDistance;
                 bFound = TTRUE;

@@ -30,7 +30,6 @@ extern T2GlobalAllocator lbl_80197624;
 extern TPString8 lbl_80196E58;
 extern TPString8 lbl_80196E7C;
 
-extern void Unk7F064734(TUnk801958E8 *a_pWorld, TUnk7F0628F4 *a_pObj, void *a_pQuery, TINT a_iFlags) __asm__("fn_7F064734");
 
 APropStamper::APropStamper()
     : m_iUnk170(0),
@@ -43,8 +42,6 @@ APropStamper::APropStamper()
       m_oUnk1A0(&lbl_80197624, 8, 8),
       m_oUnk1B8(&lbl_80197624, 8, 8)
 {
-    m_oUnk1D0.Construct();
-
     m_iUnk200 = -1;
     m_vUnk210 = TVector4::VEC_ZERO;
     m_fUnk220 = 0.0f;
@@ -76,7 +73,6 @@ APropStamper::~APropStamper()
 
     m_oUnk1A0.Clear();
     m_oUnk1B8.Clear();
-    m_oUnk1D0.Unk7F062968(2);
 }
 
 void APropStamper::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -262,8 +258,8 @@ void APropStamper::Unk7F139444()
     oQuery.m_pIgnored = m_pUnk20;
     TUnk801958E8::ms_pSingleton->Unk7F064734(&m_oUnk1D0, &oQuery, 0x27);
 
-    for (TINT i = 0; i < m_oUnk1D0.m_oStack18.Unk7F139BF8(); i++) {
-        TUnk7F068444 *pObject = *(TUnk7F068444 **)*m_oUnk1D0.m_oStack18.Unk7F139C04(i);
+    for (TINT i = 0; i < m_oUnk1D0.m_oInUse.Count(); i++) {
+        TUnk7F068444 *pObject = (TUnk7F068444 *)m_oUnk1D0.m_oInUse.AtUnsafe(i)->m_iUnk00;
         if (pObject && (TUINT32)(pObject->m_iUnk3C - 1) <= 1U) {
             ANTWorldEntity *pEntity = (ANTWorldEntity *)((TUINT8 *)pObject->m_pUnk34 - 0x18);
             if (m_oUnk1A0.End() == m_oUnk1A0.Find(pEntity)) {
@@ -283,68 +279,6 @@ void APropStamper::Unk7F082B04(const TVector4 &a_rcColour)
     }
     ANTWorldEntity::Unk7F082B04(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
-}
-
-TINT TUnk7F0628F4::Stack::Unk7F139BF8()
-{
-    return m_iCount + 1;
-}
-
-void **TUnk7F0628F4::Stack::Unk7F139C04(TINT a_iIndex)
-{
-    return &m_apItems[a_iIndex];
-}
-
-// T2DynamicVector specializations for the 0x30-byte TUnk1B8 vector live in this unit.
-
-template <>
-void T2DynamicVector<APropStamper::TUnk1B8>::Clear()
-{
-    if (m_iNumElements > 0) {
-        TINT i = m_iNumElements;
-        do {
-        } while (--i);
-    }
-    m_iNumElements = 0;
-}
-
-template <>
-TINT T2DynamicVector<APropStamper::TUnk1B8>::Size() const
-{
-    return m_iNumElements;
-}
-
-template <>
-T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Begin()
-{
-    return Iterator(0, this);
-}
-
-template <>
-T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::End()
-{
-    return Iterator(m_iNumElements, this);
-}
-
-template <>
-T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Find(const APropStamper::TUnk1B8 &a_rValue)
-{
-    Iterator it;
-    for (it = Begin(); it != End(); ++it) {
-        if (it.Value().m_pUnk0 == a_rValue.m_pUnk0)
-            return it;
-    }
-    return End();
-}
-
-template <>
-T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Erase(Iterator a_It)
-{
-    TINT iIndex = a_It.m_iIndex;
-    APropStamper::TUnk1B8 *pElement = &(*this)[iIndex];
-    TUtil::MemMove(pElement, pElement + 1, (m_iNumElements - iIndex - 1) * sizeof(APropStamper::TUnk1B8));
-    m_iNumElements--;
-    return Iterator(iIndex, this);
 }
 
 // A stripped function's constant (-1.0) after Unk7F139444's.

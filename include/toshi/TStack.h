@@ -20,9 +20,26 @@ public:
     T &Top();
     // True when the stack holds C - 2 items (the pools check it before Push).
     TBOOL IsFull() const;
+    // OpenBarnyard's Count() and AtUnsafe(): the number of items and the
+    // slot at an index (public and out of line here: APropStamper walks a
+    // collision cache's stack with them).
+    TINT Count() const;
+    T &AtUnsafe(TINT a_iIndex);
 
     TINT m_iTop;   // 0x0
     T m_aItems[C]; // 0x4
 };
+
+template <class T, TINT C>
+TINT TStack<T, C>::Count() const
+{
+    return m_iTop + 1;
+}
+
+template <class T, TINT C>
+T &TStack<T, C>::AtUnsafe(TINT a_iIndex)
+{
+    return m_aItems[a_iIndex];
+}
 
 #endif
