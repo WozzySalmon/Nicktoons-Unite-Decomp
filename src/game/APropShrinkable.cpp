@@ -101,19 +101,14 @@ void APropShrinkable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_fUnk184 += a_fDeltaTime;
             TFLOAT fTime = m_fUnk184;
             TFLOAT fScale = TMath::Min(fTime, 1.0f);
-            TVector4 vScaled;
-            TVector4 vDelta;
-            vDelta = ms_vUnk - m_vUnk170;
-            vScaled.Multiply(vDelta, fScale);
-            m_oUnkD0.m_vUnk10 = ms_vUnk - vScaled;
-            TVector4 vColour;
-            vColour.Multiply(m_vUnk150, m_oUnkD0.m_vUnk10);
-            AWorldPropStatic::Unk7F082B04(vColour);
+            TVector4 vPos = ms_vUnk - (ms_vUnk - m_vUnk170) * fScale;
+            m_oUnkD0.m_vUnk10 = vPos;
+            AWorldPropStatic::Unk7F082B04(m_vUnk150 * vPos);
         } else {
             m_iUnk160 = 3;
-            m_oUnk110.m_iUnk20 = m_iUnk160;
+            m_oUnk110.m_iUnk20 = 1;
             m_oUnkD0.m_iUnk20 = 0;
-            m_fUnk184 = 1.0f;
+            m_fUnk184 = 0.0f;
         }
         break;
     case 2:
@@ -121,11 +116,7 @@ void APropShrinkable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_fUnk184 += a_fDeltaTime;
             TFLOAT fTime = 2.0f * m_fUnk184;
             TFLOAT fScale = TMath::Min(fTime, 1.0f);
-            TVector4 vScaled;
-            TVector4 vDelta;
-            vDelta = ms_vUnk - m_vUnk170;
-            vScaled.Multiply(vDelta, fScale);
-            m_oUnkD0.m_vUnk10 = m_vUnk170 + vScaled;
+            m_oUnkD0.m_vUnk10 = m_vUnk170 + (ms_vUnk - m_vUnk170) * fScale;
         } else {
             m_iUnk160 = 0;
         }
@@ -135,10 +126,10 @@ void APropShrinkable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_fUnk164 -= a_fDeltaTime;
             if (!(m_fUnk164 > 0.0f)) {
                 if (Unk7F16BDA4() != 0) {
-                    m_oUnk110.m_iUnk20 = m_iUnk180;
-                    m_oUnkD0.m_iUnk20 = 1;
                     m_iUnk160 = 2;
                     m_pUnk20 = m_pUnk144;
+                    m_oUnk110.m_iUnk20 = 0;
+                    m_oUnkD0.m_iUnk20 = 1;
                     AWorldPropStatic::Unk7F082B04(m_vUnk150);
                     ASoundManager::ms_pSingleton->Unk7F03CE84(0x49, m_vTranslation.AsVector3(), -1.0f);
                 } else {
