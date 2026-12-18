@@ -1145,17 +1145,21 @@ void TUnk80195960::Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOA
     }
     *a_pPosition = m_vUnk190;
     TFLOAT fFOV = ((ACamera *)m_pUnk164)->m_oMatrix.m_fFOV;
+    // The FOV is stored in each branch (one store after jump2 merges them);
+    // the extra use keeps a_pfFOV ahead of the vector copy's pointer in
+    // global allocation.
     TFLOAT fDiff = *a_pfFOV - fFOV;
     if (!(fDiff >= 0.0f)) {
         TFLOAT fLimit = -(a_fDeltaTime * DegToRad(15.0f));
         if (!(fDiff >= fLimit))
             fDiff = fLimit;
+        *a_pfFOV = fFOV + fDiff;
     } else {
         TFLOAT fLimit = a_fDeltaTime * DegToRad(15.0f);
         if (!(fDiff <= fLimit))
             fDiff = fLimit;
+        *a_pfFOV = fFOV + fDiff;
     }
-    *a_pfFOV = fFOV + fDiff;
 }
 
 void TUnk80195960::Unk7F073F6C(TFLOAT a_fDeltaTime, TINT a_iIndex, TFLOAT *a_pfOut)

@@ -170,7 +170,7 @@ public:
     TINT Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut) __asm__("fn_7F071978");
     void Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iA, TINT a_iB, TINT a_iOther, TFLOAT *a_pfOut, TFLOAT a_fBlend) __asm__("fn_7F074348");
     void Unk7F0740C4(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iNode, TINT a_iOther, TFLOAT *a_pfOut) __asm__("fn_7F0740C4");
-    void Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOAT *a_pfOut) __asm__("fn_7F073CFC");
+    void Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOAT *a_pfOut);
     void Unk7F071FC8();
     void Unk7F072400(TFLOAT a_fDeltaTime) __asm__("fn_7F072400");
     void Unk7F070F60(ACamera *a_pCamera);
