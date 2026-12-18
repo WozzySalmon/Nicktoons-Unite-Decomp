@@ -161,7 +161,7 @@ public:
     void Unk7F07D8B4(TFLOAT a_fDeltaTime);
     void Unk7F07F010(TINT a_iIndex, TINT a_iOn) __asm__("fn_7F07F010");
     // Samples the trail a_iIndex (the slot-11 update calls it).
-    void Unk7F07EC88(TINT a_iIndex, TFLOAT a_fDeltaTime) __asm__("fn_7F07EC88");
+    void Unk7F07EC88(TINT a_iIndex, TFLOAT a_fDeltaTime);
     void Unk7F079918(TINT a_iForce);
     // The animation listener at 0x210 calls this (fn_7F07F624 connects it).
     static TBOOL Unk7F07B314(void *a_pCaller, void *a_pOwner, void *a_pData);
@@ -233,10 +233,12 @@ public:
     TFLOAT m_fUnk290;        // 0x290
     TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iUnk180; ACrockerBehaviour's slot 14 reads it
     // The two weapon-swing trails (made by fn_7F07F010, sampled by
-    // fn_7F07EC88): their state blocks and their lists of samples.
+    // Unk7F07EC88): their state blocks and their lists of samples. Both are
+    // T2Arrays: the destructor's loop index and Unk7F07EC88's list reloads
+    // match only through operator[].
     // APropPlayerTeleport and AProjectileVlad test the second state.
     T2Array<TUnkTrailState *, 2> m_apUnk298; // 0x298
-    T2SList<TUnkTrailNode> *m_apUnk2A0[2];   // 0x2A0
+    T2Array<T2SList<TUnkTrailNode> *, 2> m_apUnk2A0; // 0x2A0
     TFLOAT m_fUnk2A8;        // 0x2A8
     TFLOAT m_fUnk2AC;        // 0x2AC
     TINT m_iUnk2B0;          // 0x2B0

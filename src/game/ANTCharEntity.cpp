@@ -207,7 +207,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_vUnk2D0(TVector4::VEC_ZERO)
 {
     TUtil::MemClear(m_apUnk298.GetArray(), 8);
-    TUtil::MemClear(m_apUnk2A0, 8);
+    TUtil::MemClear(m_apUnk2A0.GetArray(), 8);
     m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), lbl_80197CF8);
 
     TINT iSet;
@@ -1439,7 +1439,7 @@ void ANTCharEntity::Unk7F07EC88(TINT a_iIndex, TFLOAT a_fDeltaTime)
     pNode->m_fUnk20 = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
     pNode->InsertAfter(&m_apUnk2A0[a_iIndex]->m_oRoot);
     T2SList<TUnkTrailNode>::Iterator it = m_apUnk2A0[a_iIndex]->Begin();
-    T2SList<TUnkTrailNode>::Iterator itPrev = m_apUnk2A0[a_iIndex]->Begin();
+    T2SList<TUnkTrailNode>::Iterator itPrev = it;
     T2SList<TUnkTrailNode>::Iterator itEnd = m_apUnk2A0[a_iIndex]->End();
     it++;
     pState->m_vUnk10 = TVector4::VEC_ZERO;
