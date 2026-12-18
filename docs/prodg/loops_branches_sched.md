@@ -1199,6 +1199,25 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   (diagnostic only) reproduces the original's block exactly, a pointer set
   once from `&m_oUnkD0` does not. Pointers loaded from members
   (`m_pText->m_iUnk2C = ...`) behave like the original by themselves.
+- **The natural source of such a pointer: an inline member function called
+  on a member object.** Inlining copies `&m_oMember` into a new user
+  variable for the inline's `this` (`integrate.c`, `process_reg_param`),
+  and that copy has no pointer flag (`-dl` shows `user var` without
+  `; pointer`). `find_base_term` only takes an argument's base (`this` and
+  anything computed from it) through a register with the flag, so every
+  access `off(rCopy)` has no base and stays in order with stack stores.
+  CSE then uses that copy for the member's other accesses too, as long as
+  nothing computed `&m_oMember` into a flagged register first (a pointer
+  or reference local, or `&m_oMember` passed to a real call: an
+  `ADDR_EXPR` in a register is flagged). Fixes (ProDG 3.7):
+  ASSeqState::OnInsertion `m_oUnkD0.SetAttachment(7, 7);` with no pointer
+  local (9 -> 0); TUnk7F1DC898Beam::Unk7F1DD554 `if (m_vUnkA0 == a_rStart)`
+  with an inline `TVector4::operator==` that calls `IsEqual`, so the
+  `m_vUnkA0 - a_rStart` temporary is stored component by component
+  before each next `m_vUnkA0` load (26 -> 0); the same `==` brought
+  AEnemy::Unk7F0C00D4 from 202 to 18. So when the original keeps a
+  member's loads after stack stores (or its stores before stack loads),
+  look for an inline called on the member, and drop pointer locals to it.
 
 ## A field store with its own loop pointer: `(a + i)->field`
 
