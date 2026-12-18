@@ -830,7 +830,7 @@ config.libs = [
             Object(Matching, "game/TUnk7F015E8C.cpp"),
             Object(Matching, "game/ABarHudElement.cpp"),
             Object(Matching, "game/TUnk7F016E88.cpp"),
-            Object(NonMatching, "game/TUnk7F017890.cpp"),
+            Object(Matching, "game/TUnk7F017890.cpp"),
             Object(Matching, "game/AShieldTimmy.cpp"),
             Object(NonMatching, "game/AActor.cpp"),
             Object(NonMatching, "game/TGUIActionMap.cpp"),

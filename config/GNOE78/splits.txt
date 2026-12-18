@@ -290,6 +290,7 @@ game/TUnk7F017890.cpp:
 	.vmtext     start:0x7F017890 end:0x7F018898
 	.ctors      start:0x7F314970 end:0x7F314974
 	.rodata     start:0x80046590 end:0x80046690
+	.sbss       start:0x80196B58 end:0x80196B64 align:4
 
 game/TUnk7F018898.cpp:
 	.vmtext     start:0x7F018898 end:0x7F019BD4

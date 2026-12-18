@@ -85,33 +85,31 @@ TBOOL TUnk7F017890::OnAttach()
     m_pUnk98->m_uiUnk44 = 1;
     m_pUnk98->m_uiFlags &= ~1;
 
-    pSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
+    TUnk7F2AECAC *pBarSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
     m_pUnkA4 = new TUnk7F038C88();
-    m_pUnkA4->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                      (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
-    m_pUnkA4->SetSection(pSection);
+    m_pUnkA4->SetSize((TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08),
+                      (TFLOAT)(pBarSection->m_iUnk14 - pBarSection->m_iUnk0C));
+    m_pUnkA4->SetSection(pBarSection);
     m_pUnkA4->m_iUnk94 = s_oColour80196B58.m_uiValue;
     m_pUnkA4->SetEnabled(TTRUE);
     m_pUnkA4->m_uiUnk44 = 1;
     m_pUnkA4->m_uiFlags &= ~1;
 
-    pSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
+    pBarSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
     m_pUnkA0 = new TUnk7F038C88();
-    m_pUnkA0->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                      (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
-    m_pUnkA0->SetSection(pSection);
+    m_pUnkA0->SetSize((TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08),
+                      (TFLOAT)(pBarSection->m_iUnk14 - pBarSection->m_iUnk0C));
+    m_pUnkA0->SetSection(pBarSection);
     m_pUnkA0->m_iUnk94 = s_oColour80196B5C.m_uiValue;
     m_pUnkA0->m_uiUnk44 = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pUnkA0->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
     m_vUnkA8 = vUV1 - vUV0;
-    m_fUnkB0 = (TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08);
+    m_fUnkB0 = (TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08);
     m_pUnkA0->SetEnabled(TTRUE);
     m_pUnkA0->m_uiFlags &= ~1;
 
-    TUnkGUIElement *pElement = m_pUnk94;
-    pElement->Unk7F2AC218();
-    pElement->m_pParent = TNULL;
+    m_pUnk94->RemoveFromParent();
     m_pUnk94->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnk94);
     iRootW -= (TINT)m_p8C;
@@ -121,9 +119,7 @@ TBOOL TUnk7F017890::OnAttach()
     TFLOAT fW, fH;
     m_pUnk94->GetDimensions(fW, fH);
 
-    pElement = m_pUnk98;
-    pElement->Unk7F2AC218();
-    pElement->m_pParent = TNULL;
+    m_pUnk98->RemoveFromParent();
     m_pUnk98->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnk98);
     m_pUnk98->Unk7F2AC944(fLeft, (TFLOAT)(iTop + (TINT)fH), 0.0f);
@@ -131,9 +127,7 @@ TBOOL TUnk7F017890::OnAttach()
     m_pUnk98->GetPicture()->Unk7F2AE748(&vFlip0, &vFlip1, &vFlip2, &vFlip3);
     m_pUnk98->GetPicture()->Unk7F2AE6CC(&vFlip3, &vFlip2, &vFlip1, &vFlip0);
 
-    pElement = m_pUnkA4;
-    pElement->Unk7F2AC218();
-    pElement->m_pParent = TNULL;
+    m_pUnkA4->RemoveFromParent();
     m_pUnkA4->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnkA4);
     TFLOAT fX = (TFLOAT)(iRootW + pLayout->m_iUnk18);
@@ -142,9 +136,7 @@ TBOOL TUnk7F017890::OnAttach()
     m_fUnkC0 = fY;
     m_pUnkA4->Unk7F2AC944(fX, fY, 0.0f);
 
-    pElement = m_pUnkA0;
-    pElement->Unk7F2AC218();
-    pElement->m_pParent = TNULL;
+    m_pUnkA0->RemoveFromParent();
     m_pUnkA0->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnkA0);
     TFLOAT fX2 = (TFLOAT)(iRootW + pLayout->m_iUnk20);

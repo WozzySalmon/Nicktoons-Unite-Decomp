@@ -1141,6 +1141,21 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   (`TUnk7F2AECAC *pKeyEntry = ...`) gave the original's order
   (TUnk7F20CD9C `fn_7F20CD9C`, 23 differing to 4; the last 4 were the
   owner's store, written before the black colour's).
+- **A permuter result that takes a local's address for nothing
+  (`new_var = &pSection;`) means that local's pseudo should be numbered
+  later.** Taking `&x` makes `put_var_into_stack` replace x's register with
+  an `ADDRESSOF` of a new pseudo, and `purge_addressof` later turns it back
+  into that new, higher-numbered register, for every use of x. Where
+  priorities tie, local-alloc and global-alloc then rank x after the
+  pseudos made before that point, which shifts a whole run of saved
+  registers by one. Look for the natural source that makes the pseudo
+  late: a second local for a later lookup (above), or an inline member
+  call in place of a hand-expanded body on a reused local (each inlined
+  `this` is a new pseudo): TUnk7F017890 `OnAttach` (`fn_7F01795C`, every
+  saved register one too low) matched with `m_pUnk94->RemoveFromParent();`
+  for `pElement = m_pUnk94; pElement->Unk7F2AC218(); pElement->m_pParent =
+  TNULL;` (four times) and the two "WalkerBar" lookups in their own
+  pointer local.
 
 - **`andi. rX, rC, 0xff00` on a 16-bit character where ours has
   `rlwinm rX, rC, 0, 16, 23; cmpwi rX, 0`:** the test `(c & 0xFF00) == 0`

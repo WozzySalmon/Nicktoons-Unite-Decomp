@@ -812,21 +812,22 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1046` — First byte at the full offset, the rest through `addi` of the array: a pointer local to the member array
 - `regs_loads_stores.md:1035` — `mr.` (copy + null test) after a load: CSE swaps `p = q` into the load unless an insn sits between (a dead `pNext = TNULL` init does)
 - `regs_loads_stores.md:1067` — A four-word struct copy before a call in rotated registers (`r11, r10, r0, r9`): the call's object read into a local before the copied vector
-- `regs_loads_stores.md:1064` — A loop constant's `lis` in an early block (PRE copies it from the first block that computes it): a dead `TFLOAT x = K;` initialiser there
+- `regs_loads_stores.md:1084` — A loop constant's `lis` in an early block (PRE copies it from the first block that computes it): a dead `TFLOAT x = K;` initialiser there
 - `regs_loads_stores.md:1095` — A member vector copy with x in the fourth register and loads in x, y, z, w order: copy through a const reference local
-- `regs_loads_stores.md:1081` (new) — `fneg f10; fmr f28,f10`: GCSE copy of a `-x` the source writes again later (no variable)
-- `regs_loads_stores.md:1088` (new) — A value recomputed right after a call: the source wrote the expression twice (an inline getter called twice)
-- `regs_loads_stores.md:1094` (new) — `v.Negate3(v)` vs `v.Negate3()`: reads all three first, so the negated values stay in registers and the stores back come last
+- `regs_loads_stores.md:1101` (new) — `fneg f10; fmr f28,f10`: GCSE copy of a `-x` the source writes again later (no variable)
+- `regs_loads_stores.md:1108` (new) — A value recomputed right after a call: the source wrote the expression twice (an inline getter called twice)
+- `regs_loads_stores.md:1114` (new) — `v.Negate3(v)` vs `v.Negate3()`: reads all three first, so the negated values stay in registers and the stores back come last
 - `regs_loads_stores.md:1120` (new) — a copy into a local whose address is in a saved register: `v = row` goes through a copied register, `GetBasisVector4(i, v)` is all `r1`
-- `regs_loads_stores.md:1212` — which register holding a member array's address is the copy (`addi r30; mr r29,r30`): index the `T2Array` member in the inner loop too, no pointer local
-- `regs_loads_stores.md:1120` — two saved registers swapped between a pointer local reused for two lookups and another local: give the second lookup its own local
-- `regs_loads_stores.md:1134` — `andi. 0xff00` vs `rlwinm; cmpwi` on a 16-bit char: test a `TWCHAR` local, not `*p` (the front end narrows the `&` on a memory read)
-- `regs_loads_stores.md:1144` — a load reused after a test's branches (`mr r10,r9`) where ours reloads: call both inlines on the member through one reference local
-- `regs_loads_stores.md:1155` — offset-0 store through `base+K` vs the pointer register: CSE swaps the address in the same block; set the pointer before the loop
-- `regs_loads_stores.md:1178` — reassigned parameter in the wrong saved register, intermediate in its register in the original: assign the parameter in two statements
-- `regs_loads_stores.md:1176` — a sum in the first call and an `fmr` copy for the loop: `x1 = a + b - c; x2 = a + b;`; a parameter copied into a new local after its first use; a pointer field re-read from its owner; both struct copies before modifying either
-- `regs_loads_stores.md:1212` — which register a later `= 0` store uses (CSE zero class: first set and longest-lived wins; a TNULL result local gives `li r31,0` before a call; declaration order of TNULL locals); a list node pointer taken from the iterator; one pointer variable reused for two values puts the first in a saved register
-- `regs_loads_stores.md:1235` — `lhz; clrlwi; cmpwi 0` with the raw register stored elsewhere: read the `TUINT16` member each time, no local; a flag test after an if/else is a `continue`
+- `regs_loads_stores.md:1128` — which register holding a member array's address is the copy (`addi r30; mr r29,r30`): index the `T2Array` member in the inner loop too, no pointer local
+- `regs_loads_stores.md:1135` — two saved registers swapped between a pointer local reused for two lookups and another local: give the second lookup its own local
+- `regs_loads_stores.md:1144` — a permuter hint that takes `&local` for nothing: that local's pseudo should be numbered later (ADDRESSOF renumbers it); a second local or an inline member call instead of a hand-expanded body
+- `regs_loads_stores.md:1160` — `andi. 0xff00` vs `rlwinm; cmpwi` on a 16-bit char: test a `TWCHAR` local, not `*p` (the front end narrows the `&` on a memory read)
+- `regs_loads_stores.md:1170` — a load reused after a test's branches (`mr r10,r9`) where ours reloads: call both inlines on the member through one reference local
+- `regs_loads_stores.md:1181` — offset-0 store through `base+K` vs the pointer register: CSE swaps the address in the same block; set the pointer before the loop
+- `regs_loads_stores.md:1193` — reassigned parameter in the wrong saved register, intermediate in its register in the original: assign the parameter in two statements
+- `regs_loads_stores.md:1202` — a sum in the first call and an `fmr` copy for the loop: `x1 = a + b - c; x2 = a + b;`; a parameter copied into a new local after its first use; a pointer field re-read from its owner; both struct copies before modifying either
+- `regs_loads_stores.md:1227` — which register a later `= 0` store uses (CSE zero class: first set and longest-lived wins; a TNULL result local gives `li r31,0` before a call; declaration order of TNULL locals); a list node pointer taken from the iterator; one pointer variable reused for two values puts the first in a saved register
+- `regs_loads_stores.md:1263` — `lhz; clrlwi; cmpwi 0` with the raw register stored elsewhere: read the `TUINT16` member each time, no local; a flag test after an if/else is a `continue`
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 
