@@ -102,6 +102,7 @@ public:
         TUnk7F12AA80 *m_pList;    // 4
     };
 
+    TUnk7F12AA80() : m_iCount(0) {}
     void Unk7F12AA80(ANTWorldEntity *const *a_ppItem);
     void Unk7F12AAA4();
     // The three functions after them return an iterator by value.
