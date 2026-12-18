@@ -1387,3 +1387,13 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `Unk7F226548`'s `fn_7F228200` (88.6% to 91.2%). fncmp's differ count
   rose there (a register cascade) while objdiff's fuzzy match went up:
   check the report when a structural fix shifts registers.
+- **Early exits that all branch to one `mr r3,rN` before the epilogue
+  (`rN` holding a result flag) are `goto done;` to the function's one
+  `return bHit;`.** `return bHit;` at each exit loads the value CSE knows
+  the flag holds there (`li r3,0; b` / `li r3,1; b` blocks, merged by
+  cross-jumping), even right after `bHit = TTRUE;`. A `goto` may not jump
+  past a local's initialisation (TVector4 has a constructor): put the code
+  after the first exits in one block that ends before `done:`. Separate
+  blocks per loop let their locals share stack slots (a smaller frame).
+  TMath::SweptAABBVsTriangle went from 344 to 4 differing; nested `if`s
+  for the exits before the loops give the same code.
