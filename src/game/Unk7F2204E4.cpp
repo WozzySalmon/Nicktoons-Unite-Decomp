@@ -142,8 +142,7 @@ void TUnk7F2204E4::Unk14()
                 TINT iVertex1 = iVertex + 1;
                 TINT iVertex2 = iVertex + 2;
                 TINT iVertex3 = iVertex + 3;
-                TINT iMode = m_iUnk20;
-                switch (iMode) {
+                switch (m_iUnk20) {
                 case 0:
                     break;
                 case 1:
@@ -175,7 +174,7 @@ void TUnk7F2204E4::Unk14()
                     break;
                 }
                 }
-                GetFrameUVs(&pBatch->m_pUVs[iVertex1], &pBatch->m_pUVs[iVertex3], &pBatch->m_pUVs[iVertex], &pBatch->m_pUVs[iVertex2], iFrame, iMode);
+                GetFrameUVs(&pBatch->m_pUVs[iVertex1], &pBatch->m_pUVs[iVertex3], &pBatch->m_pUVs[iVertex], &pBatch->m_pUVs[iVertex2], iFrame, m_iUnk20);
                 TUINT32 &rColour = m_oColours[i];
                 pBatch->m_pColours[iVertex] = rColour;
                 pBatch->m_pColours[iVertex1] = rColour;
