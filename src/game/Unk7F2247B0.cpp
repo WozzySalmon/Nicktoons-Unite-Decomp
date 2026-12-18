@@ -55,10 +55,11 @@ void TUnk7F2247B0::Unk15()
     if (m_uiUnk2 == 0)
         return;
     TUINT uiBytesLeft = (m_uiUnk2 & 0x3FFF) << 2;
-    TUINT i = 0;
     TINT iDone = 0;
+    TUINT i = 0;
     do {
-        TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiBytesLeft, Unk7F2220B4(1), m_iUnk24);
+        TINT iSize = Unk7F2220B4(1);
+        TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiBytesLeft, iSize, m_iUnk24);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -73,40 +74,34 @@ void TUnk7F2247B0::Unk15()
         TINT iBytes = iQuads * 4;
         uiBytesLeft = (TUINT16)(uiBytesLeft - (TUINT16)iBytes);
         if (iQuads > 0) {
-            TINT iVertex = 0, iVertex1 = 1, iVertex2 = 2, iVertex3 = 3;
+            TINT iVertex = 0;
             TINT iRemaining = iQuads;
             do {
+                TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
+                TINT iVertex1 = iVertex + 1;
+                TINT iVertex2 = iVertex + 2;
+                TINT iVertex3 = iVertex + 3;
                 GetFrameUVs(&pBatch->m_pUVs[iVertex1], &pBatch->m_pUVs[iVertex3], &pBatch->m_pUVs[iVertex], &pBatch->m_pUVs[iVertex2], 0, 0);
-                TVector2 vFirst;
-                vFirst = pBatch->m_pUVs[iVertex];
-                pBatch->m_pUVs[iVertex].Lerp(pBatch->m_pUVs[iVertex], pBatch->m_pUVs[iVertex1], m_oFrameTimes[i]);
-                pBatch->m_pUVs[iVertex1].Lerp(pBatch->m_pUVs[iVertex1], pBatch->m_pUVs[iVertex3], m_oFrameTimes[i]);
-                pBatch->m_pUVs[iVertex3].Lerp(pBatch->m_pUVs[iVertex3], pBatch->m_pUVs[iVertex2], m_oFrameTimes[i]);
-                pBatch->m_pUVs[iVertex2].Lerp(pBatch->m_pUVs[iVertex2], vFirst, m_oFrameTimes[i]);
+                TVector2 vFirst = pBatch->m_pUVs[iVertex];
+                pBatch->m_pUVs[iVertex].Lerp(pBatch->m_pUVs[iVertex1], m_oFrameTimes[i]);
+                pBatch->m_pUVs[iVertex1].Lerp(pBatch->m_pUVs[iVertex3], m_oFrameTimes[i]);
+                pBatch->m_pUVs[iVertex3].Lerp(pBatch->m_pUVs[iVertex2], m_oFrameTimes[i]);
+                pBatch->m_pUVs[iVertex2].Lerp(vFirst, m_oFrameTimes[i]);
                 pBatch->m_pColours[iVertex] = m_oColours[i];
                 pBatch->m_pColours[iVertex1] = m_oColours[i];
                 pBatch->m_pColours[iVertex2] = m_oColours[i];
                 pBatch->m_pColours[iVertex3] = m_oColours[i];
                 TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
-                TVector4 vCorner0, vCorner1, vCorner2, vCorner3;
                 vCorner0.Multiply(g_pUnk7F221854View->m_aCorners[0], fSize);
                 vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
                 vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
                 vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
-                TVector4 &rPos = m_oPositions[i];
+                pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), m_oPositions[i].AsVector3());
+                pBatch->m_pPositions[iVertex1].Add(vCorner1.AsVector3(), m_oPositions[i].AsVector3());
+                pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), m_oPositions[i].AsVector3());
+                pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), m_oPositions[i].AsVector3());
                 i++;
-                pBatch->m_pPositions[iVertex].Set(vCorner0.x + rPos.x, vCorner0.y + rPos.y, vCorner0.z + rPos.z);
-                pBatch->m_pPositions[iVertex1].x = vCorner1.x + rPos.x;
-                pBatch->m_pPositions[iVertex1].y = vCorner1.y + rPos.y;
-                pBatch->m_pPositions[iVertex1].z = vCorner1.z + rPos.z;
-                pBatch->m_pPositions[iVertex2].Set(vCorner2.x + rPos.x, vCorner2.y + rPos.y, vCorner2.z + rPos.z);
-                pBatch->m_pPositions[iVertex3].x = vCorner3.x + rPos.x;
-                pBatch->m_pPositions[iVertex3].y = vCorner3.y + rPos.y;
-                pBatch->m_pPositions[iVertex3].z = vCorner3.z + rPos.z;
                 iVertex += 4;
-                iVertex1 += 4;
-                iVertex2 += 4;
-                iVertex3 += 4;
             } while (--iRemaining != 0);
         }
         pBatch->Unk7F21BF6C(iBytes & 0xFFFC, pBatch->Unk7F21C12C(iQuads));

@@ -73,6 +73,8 @@ public:
     TBOOL IsZero() const TSTRIPPED;
     // Sets the vector to the point a_fT of the way from a_rcStart to a_rcEnd.
     void Lerp(const TVector2 &a_rcStart, const TVector2 &a_rcEnd, TFLOAT a_fT);
+    // From here to a_rcEnd (OpenBarnyard's TVector3 has the same overload).
+    void Lerp(const TVector2 &a_rcEnd, TFLOAT a_fT) { Lerp(*this, a_rcEnd, a_fT); }
     // Rotates the vector clockwise by a_fAngle radians.
     void Rotate(TFLOAT a_fAngle);
     // Scales the vector down to a_fMaxMagnitude if it is longer.
