@@ -26,6 +26,7 @@
 #include "game/TUnk80195F28.h"
 #include "toshi/T2Locale.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "toshi/TColor.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TPString8.h"
@@ -240,6 +241,17 @@ AModelInstance *AAbilityPod::Unk7F11FCE4(TPString8 *a_pName)
     return pManager->Unk7F05F25C(*pString);
 }
 
+// Moves a_rMatrix by (a_fX, a_fY, a_fZ) along its own axes. The original
+// sets the offset's w (1.0f) inside an inline function like this one: when
+// a TVector4's constant w is written where the vector is built, its store
+// goes through the vector's address register, not the stack pointer (a
+// 3-argument TVector4 constructor that sets w itself also matches here, but
+// breaks 8 matched functions elsewhere that build (x, y, z, 1)).
+static inline void TranslateLocal(TMatrix44 &a_rMatrix, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    TMatrix44::TransformVector(a_rMatrix.GetTranslation(), a_rMatrix, TVector4(a_fX, a_fY, a_fZ, 1.0f));
+}
+
 void AAbilityPod::Unk7F11FD24(TINT a_iState)
 {
     TINT iOld = m_iUnk170;
@@ -265,10 +277,7 @@ void AAbilityPod::Unk7F11FD24(TINT a_iState)
             m_pPlayer194->m_oComponents.m_pMotor->Unk41(true);
             {
                 TMatrix44 oMatrix = Unk7F083F24();
-                TVector4 v;
-                v.AsVector3().Set(0.0f, -2.0f, 0.0f);
-                v.w = 1.0f;
-                TMatrix44::TransformVector(oMatrix.GetTranslation(), oMatrix, v);
+                TranslateLocal(oMatrix, 0.0f, -2.0f, 0.0f);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     m_pStr264, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
@@ -384,123 +393,92 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_fUnk18C += a_fDeltaTime;
         m_fUnk198 += a_fDeltaTime;
 
-        TRef<AModelInstance> oModel;
-        oModel = m_pAnimD0->GetModelInstance();
+        TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(*s_strAbilityTop.m_oString);
         TMatrix44 mBone;
-        TINT iBone = oModel->Unk7F05C1C0(s_strAbilityTop.m_oString.GetString8());
-        oModel->Unk7F05C25C(iBone, mBone);
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(iBone, mBone);
         mBone.RotateX(-lbl_801984CC);
         m_pModel1C4->Unk7F05BBDC(mBone);
-        oModel = TNULL;
 
-        TVector4 vDiff;
-        vDiff.x = mBone.GetTranslation().x - m_vUnk1A0.x;
-        vDiff.y = mBone.GetTranslation().y - m_vUnk1A0.y;
-        vDiff.z = mBone.GetTranslation().z - m_vUnk1A0.z;
-        vDiff.w = mBone.GetTranslation().w - m_vUnk1A0.w;
+        TVector4 vDiff = mBone.GetTranslation();
+        vDiff -= m_vUnk1A0;
 
         if (m_pModel1C8->m_uiUnk14 & 1) {
-            TVector4 vTmp(0.0f, -((sinf(m_fUnk198) + 1.0f) * 0.1875f + -0.1f), 0.0f, 1.0f);
-            TMatrix44::TransformVector(mBone.GetTranslation(), mBone, vTmp);
+            TranslateLocal(mBone, 0.0f, -((sinf(m_fUnk198) + 1.0f) * 0.1875f + -0.1f), 0.0f);
             m_pModel1C8->Unk7F05BBDC(mBone);
-            m_pModel1C8->Unk7F05C5A0(((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f) + 0.5f);
+            m_pModel1C8->Unk7F05C5A0((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f + 0.5f);
         }
 
-        m_pModel1C4->Unk7F05CFAC(m_oUnk268.m_fUnk0, 0, m_oUnk268.m_fUnk4, 0);
+        m_pModel1C4->Unk7F05CFAC(m_oUnk268.GetUnk0(), 0, m_oUnk268.GetUnk4(), 0);
 
         switch (m_iUnk170) {
         case 1:
-            if (vDiff.y >= -1.9896696f && vDiff.y <= -0.13831878f && m_iUnk188 == 0) {
+            if (!(vDiff.y <= -1.9896696f) && !(vDiff.y >= -0.13831878f) && m_iUnk188 == 0) {
                 m_pModel1C0->Unk7F05C010(1);
-                TVector4 v20;
-                v20.Set(1.0f, 1.0f, (vDiff.y - -0.13831878f) * -0.54014617f, 1.0f);
-                m_pModel1C0->Unk7F05BBDC(mBone);
-                // color on m_oUnk1D0 from s_avAbilityPodColours
-                TINT iColour = ((TINT)(s_avAbilityPodColours[m_iUnk190].x * 255.0f) << 24) |
-                               ((TINT)(s_avAbilityPodColours[m_iUnk190].y * 255.0f) << 16) |
-                               ((TINT)(s_avAbilityPodColours[m_iUnk190].z * 255.0f) << 8) |
-                               ((TINT)(v20.z * s_avAbilityPodColours[m_iUnk190].w * 255.0f));
-                m_oUnk1D0.Unk7F1E1F4C(iColour);
-                m_pModel1C4->Unk7F05C5A0(1.0f - v20.z);
+                TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
+                m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
+                m_pModel1C4->Unk7F05C5A0(1.0f - fScale);
+                TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
+                m_oUnk1D0.Unk7F1E1F4C(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
             }
 
-            if (m_fUnk18C >= 0.15f && m_iUnk1B0 == 0) {
+            if (!(m_fUnk18C <= 0.15f) && m_iUnk1B0 == 0) {
                 TMatrix44 oMatrix = Unk7F083F24();
-                TVector4 v(0.0f, -0.35f, 0.0f, 1.0f);
-                TVector4 vOut;
-                TMatrix44::TransformVector(vOut, oMatrix, v);
+                TranslateLocal(oMatrix, 0.0f, -0.35f, 0.0f);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
-                TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-                    m_pStr260, vOut, TVector4::VEC_NEGY, 1);
+                TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_pStr260, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
                 m_iUnk1B0 = 1;
             }
 
-            if (m_fUnk18C >= 10.0f && Unk7F121040() == TFALSE) {
+            if (!(m_fUnk18C <= 10.0f) && !Unk7F121040())
                 Unk7F11FD24(0);
-            } else if (m_iUnk188 == 1 && Unk7F121040() == TFALSE) {
+            else if (m_iUnk188 == 1 && !Unk7F121040())
                 Unk7F11FD24(0);
-            }
+
+            m_pModel1C0->Unk7F05CFAC(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
             break;
         case 2:
-            if (m_pPlayer194->Unk7F080388() == 0) {
+            if (!m_pPlayer194->Unk7F080388()) {
                 Unk7F11FD24(1);
-            } else if (m_fUnk18C >= 3.0f) {
+            } else if (!(m_fUnk18C <= 3.0f)) {
                 m_iUnk188 = 1;
-                {
-                    T2GenericSList::Node *pNode = m_oList.Begin();
-                    T2GenericSList::Node *pEnd = m_oList.End();
-                    while (pNode != pEnd) {
-                        ANTWorldEntity *pEnt = ((TUnk7F13F218Node *)pNode)->m_pUnk4;
-                        if (pEnt) {
-                            typedef void (*Fn)(void *, ANTWorldEntity *, TINT);
-                            TUINT8 *vt = *(TUINT8 **)pEnt;
-                            TINT adj = *(TINT *)(vt + 0x158);
-                            Fn fn = *(Fn *)(vt + 0x15C);
-                            fn((TUINT8 *)pEnt + adj, this, 0);
-                        }
-                        pNode = pNode->Next();
-                    }
+                // Every target but the first (the original advances the
+                // iterator once before the loop's first test).
+                List::Iterator it = m_oList.Begin();
+                List::Iterator itEnd = m_oList.End();
+                for (it++; it != itEnd; it++) {
+                    if (it->m_pUnk4)
+                        it->m_pUnk4->Unk7F08467C(this, TNULL);
                 }
                 Unk7F11FFF4();
                 TUnk80195C40::ms_pSingleton->Unk7F194F78(m_iUnk174, m_iUnk190, 1);
                 Unk7F11FD24(1);
             }
+            m_pModel1C0->Unk7F05CFAC(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
             break;
         case 0:
-            if (vDiff.y <= -0.13831878f && vDiff.y >= -1.9896696f) {
-                TFLOAT fZ = (vDiff.y - -0.13831878f) * -0.54014617f;
-                TVector4 v20;
-                v20.Set(1.0f, 1.0f, fZ, 1.0f);
-                m_pModel1C0->Unk7F05C010(1);
-                m_pModel1C0->Unk7F05BBDC(mBone);
-                TINT iColour = ((TINT)(s_avAbilityPodColours[m_iUnk190].x * 255.0f) << 24) |
-                               ((TINT)(s_avAbilityPodColours[m_iUnk190].y * 255.0f) << 16) |
-                               ((TINT)(s_avAbilityPodColours[m_iUnk190].z * 255.0f) << 8) |
-                               ((TINT)(fZ * s_avAbilityPodColours[m_iUnk190].w * 255.0f));
-                m_oUnk1D0.Unk7F1E1F4C(iColour);
-                m_pModel1C4->Unk7F05C5A0(1.0f - fZ);
-                m_pModel1C0->Unk7F05CFAC(m_oUnk27C.m_fUnk0, 0, m_oUnk27C.m_fUnk4, 0);
+            if (!(vDiff.y >= -0.13831878f) && !(vDiff.y < -1.9896696f)) {
+                TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
+                m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
+                TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
+                m_oUnk1D0.Unk7F1E1F4C(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
+                m_pModel1C0->Unk7F05CFAC(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
                 if (m_iUnk188 == 0)
-                    m_pModel1C4->Unk7F05C5A0(1.0f - fZ);
+                    m_pModel1C4->Unk7F05C5A0(1.0f - fScale);
             } else {
                 m_pModel1C8->Unk7F05C010(m_iUnk188 ^ 1);
                 m_pModel1C0->Unk7F05C010(0);
                 m_oUnk1D0.Unk7F1E201C();
             }
 
-            if (m_fUnk18C >= 0.85f && m_iUnk1B4 == 0) {
+            if (!(m_fUnk18C <= 0.85f) && m_iUnk1B4 == 0) {
                 TMatrix44 oMatrix = Unk7F083F24();
-                TVector4 v(0.0f, -0.35f, 0.0f, 1.0f);
-                TVector4 vOut;
-                TMatrix44::TransformVector(vOut, oMatrix, v);
+                TranslateLocal(oMatrix, 0.0f, -0.35f, 0.0f);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 m_oUnk200.Unk7F1E6E70(oMatrix);
                 m_iUnk1B4 = 1;
             }
             break;
         }
-
-        m_pModel1C0->Unk7F05CFAC(m_oUnk27C.m_fUnk0, 0, m_oUnk27C.m_fUnk4, 0);
     }
 }
 
