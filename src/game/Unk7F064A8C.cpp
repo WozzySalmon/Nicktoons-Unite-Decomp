@@ -123,6 +123,8 @@ struct TUnk80195910Faces {
     TINT m_iUnk0;
     TINT m_iCount;
     TINT *m_pItems;
+    TINT GetNbEntries() const { return m_iCount; }
+    TINT *GetEntries() const { return m_pItems; }
 };
 
 // A sphere for the sphere collider: centre and radius.
@@ -139,8 +141,11 @@ struct TUnk7F251EE0;
 // Collider's vtable pointer.
 struct TUnk80195910Collider {
     TUINT GetContactStatus() const { return m_uiFlags & 4; }
-    TINT GetNbTouchedPrimitives() const { return m_pTouched ? m_pTouched->m_iCount : 0; }
-    const TINT *GetTouchedPrimitives() const { return m_pTouched ? m_pTouched->m_pItems : TNULL; }
+    // As in OPCODE, through the Container's own accessors: with the field
+    // read directly, CSE reuses the count test's load for the list's test,
+    // where the original reloads lbl_80195910.
+    TINT GetNbTouchedPrimitives() const { return m_pTouched ? m_pTouched->GetNbEntries() : 0; }
+    const TINT *GetTouchedPrimitives() const { return m_pTouched ? m_pTouched->GetEntries() : TNULL; }
 
     TUINT m_uiFlags;                // 0x0
     TUINT8 m_aUnk04[0xC];
@@ -889,7 +894,14 @@ TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLO
                                 TINT a_iMask, TUnk7F065644Filter *a_pFilter)
 {
     TMatrix44 oMatrix;
-    Unk7F067DE0Bone(a_pList, m_pUnk14->m_pCollisionMeshes[m_iUnk18].m_iBoneID, &oMatrix);
+    // The bone is read through a pointer to the mesh (the queries below do
+    // the same): indexing inside the argument adds the index before the
+    // array pointer (lwzx rD,rIndex,rBase) where the original adds the
+    // pointer first.
+    {
+        TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+    }
     TVector4 vCentre = m_vUnk00;
     TMatrix44::TransformVector(vCentre, oMatrix, vCentre);
     if (TVector4::DistanceSq(vCentre, *a_pSphere) > (m_fUnk10 + a_pSphere->w) * (m_fUnk10 + a_pSphere->w))
@@ -1006,7 +1018,10 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
     TVector4 vExtents;
     TVector4 vDirection;
     TMatrix44 oMatrix;
-    Unk7F067DE0Bone(a_pList, m_pUnk14->m_pCollisionMeshes[m_iUnk18].m_iBoneID, &oMatrix);
+    {
+        TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+    }
     TMatrix44 oInverse = oMatrix;
     TBOOL bHit = TFALSE;
     TINT iGroup = -1;
@@ -1016,8 +1031,8 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
     TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
     vExtents.Abs4();
 
-    lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+    lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
     TUnk80195910AABB oBox;
     TVector4 vMiddle = vDirection;
     vMiddle.Multiply(*a_pfTime * 0.5f);
@@ -1137,7 +1152,10 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
     TVector4 vStart;
     TVector4 vDirection;
     TMatrix44 oMatrix;
-    Unk7F067DE0Bone(a_pList, m_pUnk14->m_pCollisionMeshes[m_iUnk18].m_iBoneID, &oMatrix);
+    {
+        TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+    }
     TMatrix44 oInverse = oMatrix;
     TBOOL bHit = TFALSE;
     TINT iGroup = -1;
@@ -1145,8 +1163,8 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
     TMatrix44::TransformVector(vStart, oInverse, *a_pStart);
     TMatrix44::RotateVector(vDirection, oInverse, *a_pDirection);
 
-    lbl_80195910->m_oUnk1C8.m_uiFlags &= ~3;
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+    lbl_80195910->m_oUnk1C8.m_uiFlags &= ~3;
     TUnk80195910Capsule oCapsule;
     oCapsule.m_vStart = vStart.AsVector3();
     TVector4 vNormal = vStart + vDirection * *a_pfTime;
@@ -1351,49 +1369,56 @@ TBOOL TUnk7F064C68::Unk7F065F5C(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
     TVector4 vCentre;
     TVector4 vExtents;
     TMatrix44 oMatrix;
-    Unk7F067DE0Bone(a_pList, m_pUnk14->m_pCollisionMeshes[m_iUnk18].m_iBoneID, &oMatrix);
+    {
+        TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+    }
     TMatrix44 oInverse = oMatrix;
     oInverse.InvertOrthogonal();
     TMatrix44::TransformVector(vCentre, oInverse, *a_pCentre);
     TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
     vExtents.Abs4();
-    lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+    lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
     TUnk80195910BoxData oData;
     oData.m_vCentre = vCentre.AsVector3();
     oData.m_vExtents = vExtents.AsVector3();
     TUnk7F251EE0 *pMesh = Unk7F067414();
     Unk7F2468BC(&lbl_80195910->m_oUnk110, &lbl_80195910->m_oUnk198, &oData, pMesh);
     TUnk7F246828 *pBox = &lbl_80195910->m_oUnk110;
-    if (!pBox->GetContactStatus())
-        return TFALSE;
-    TINT iHits = 0;
-    TINT iCount = pBox->GetNbTouchedPrimitives();
-    const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
-    TVector4 vWorld;
-    // FRAMEGAP: the original's frame has a 16-byte slot here, between
-    // vWorld and vNormal, that no instruction touches. An unused local here
-    // matches but is not written (no padding locals); see
-    // docs/prodg_notes.md "Frame gaps".
-    TVector4 vNormal;
-    for (TUINT i = 0; i < iCount; i++) {
-        void *apVertices[3];
-        TINT iFace = *pFaces++;
-        pCollision->Unk7F2A4F5C(iFace, apVertices);
-        Unk7F291824(&vNormal, apVertices);
-        if (pFilter) {
-            TMatrix44::RotateVector(vWorld, oMatrix, vNormal);
-            vWorld.Normalise();
-            if (pFilter->Unk4(&vWorld))
-                continue;
+    if (pBox->GetContactStatus()) {
+        TINT iHits = 0;
+        TINT iCount = pBox->GetNbTouchedPrimitives();
+        const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
+        TVector4 vWorld;
+        // FRAMEGAP: the original's frame has a 16-byte slot here, between
+        // vWorld and vNormal, that no instruction touches. It is the only
+        // difference left: an unused TVector3 here matches the whole
+        // function, but is not written (no padding locals); see
+        // docs/prodg_notes.md "Frame gaps".
+        TVector4 vNormal;
+        // pFaces[i], not *pFaces++: the loop pass then makes the pointer
+        // after the loop's entry test, as the original does.
+        for (TINT i = 0; i < iCount; i++) {
+            void *apVertices[3];
+            TINT iFace = pFaces[i];
+            pCollision->Unk7F2A4F5C(iFace, apVertices);
+            Unk7F291824(&vNormal, apVertices);
+            if (pFilter) {
+                TMatrix44::RotateVector(vWorld, oMatrix, vNormal);
+                vWorld.Normalise();
+                if (pFilter->Unk4(&vWorld))
+                    continue;
+            }
+            TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
+            TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
+            TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
+            if (pGroup->uiUnk3 & a_iMask)
+                iHits++;
         }
-        TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
-        TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
-        TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
-        if (pGroup->uiUnk3 & a_iMask)
-            iHits++;
+        return iHits > 0;
     }
-    return iHits > 0;
+    return TFALSE;
 }
 
 TUnk7F0672DCTriangle *Unk7F0627AC(void *a_pPool, TINT a_iUnk) __asm__("Unk7F0627AC__12TUnk7F062758i");
@@ -1404,14 +1429,17 @@ void TUnk7F064C68::Unk7F065CCC(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVect
     TVector4 vCentre;
     TVector4 vExtents;
     TMatrix44 oMatrix;
-    Unk7F067DE0Bone(a_pList, m_pUnk14->m_pCollisionMeshes[m_iUnk18].m_iBoneID, &oMatrix);
+    {
+        TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+    }
     TMatrix44 oInverse = oMatrix;
     oInverse.InvertOrthogonal();
     TMatrix44::TransformVector(vCentre, oInverse, *a_pCentre);
     TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
     vExtents.Abs4();
-    ((TUnk80195910Box *)lbl_80195910)->m_iUnk110 &= ~3;
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+    ((TUnk80195910Box *)lbl_80195910)->m_iUnk110 &= ~3;
     TUnk80195910BoxData oData;
     oData.m_vCentre = vCentre.AsVector3();
     oData.m_vExtents = vExtents.AsVector3();
@@ -1423,19 +1451,20 @@ void TUnk7F064C68::Unk7F065CCC(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVect
     TINT iCount = pBox->GetNbTouchedPrimitives();
     const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
     // FRAMEGAP: the original's frame has 32 bytes here, before vNormal,
-    // that no instruction touches (this function never uses a vWorld, as
-    // Unk7F065F5C does). Unused locals here match but are not written (no
-    // padding locals); see docs/prodg_notes.md "Frame gaps".
+    // that no instruction touches (Unk7F065F5C's vWorld and the slot after
+    // it; this function never uses a vWorld). It is the only difference
+    // left: unused locals here match the whole function, but are not
+    // written (no padding locals); see docs/prodg_notes.md "Frame gaps".
     TVector4 vNormal;
     for (TINT i = 0; i < iCount; i++) {
-        TINT iFace = *pFaces++;
+        TINT iFace = pFaces[i];
         TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
         TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
         TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
         if (pGroup->uiUnk3 & a_iMask) {
             TUnk7F0672DCTriangle *pTriangle = Unk7F0627AC(a_pPool, 0);
             if (!pTriangle)
-                return;
+                break;
             void *apVertices[3];
             pCollision->Unk7F2A4F5C(iFace, apVertices);
             Unk7F291824(&vNormal, apVertices);

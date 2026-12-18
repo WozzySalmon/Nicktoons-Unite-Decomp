@@ -443,6 +443,9 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1214` (new) — The next vertex `i == 2 ? 0 : i + 1`: `iNext = i + 1; if (i == 2) iNext = 0;` gives the index select + `lwzx`; inside the subscript it becomes a pointer select
 - `loops_branches_sched.md:1222` — a compare nothing uses: a jump deleted by the last jump pass (after sched2 `delete_computation` keeps the compare); identical if/else calls were not cross-jumped
 - `loops_branches_sched.md:1233` — A loop keeping every `lis` inside and tests sharing one body (`beq` into it): `Size()` in the test and the vector read through its owner (phony loop); a three-way `||` ends CSE's block at its body (label with two uses), write each test its own `else if`
+- `loops_branches_sched.md:1252` — A second `p ? p->a : 0` test reuses the first's load and compare (no reload): CSE skip-blocks; read the field through one more inline accessor (OPCODE's `Container::GetNbEntries()`)
+- `loops_branches_sched.md:1263` — Pointer copy before a counted loop's entry test instead of after: `p[i]` instead of `*p++` (strength reduction sets it in the preheader)
+- `loops_branches_sched.md:1270` — Early test's `return TFALSE` placed after the final return's code: `if (x) { ...; return y; } return TFALSE;`
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 
@@ -652,7 +655,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 
-- `regs_loads_stores.md:8` (L384-L389) — `lwzx rIndex, rBase` vs `lwzx rBase, rIndex`
+- `regs_loads_stores.md:8` (L384-L389) — `lwzx rIndex, rBase` vs `lwzx rBase, rIndex`; a field of a pointer member's element inside an argument lists the index first, through an element pointer the base first
 - `regs_loads_stores.md:16` (L396-L400) — Element pointer before the value
 - `regs_loads_stores.md:23` (L422-L428) — One load for a group of member stores
 - `regs_loads_stores.md:32` (L438-L441) — Brute-force store order

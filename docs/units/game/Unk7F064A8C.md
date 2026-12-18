@@ -129,4 +129,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `Unk7F082B5C` and `Unk7F080534`, Unk7F064A8C `fn_7F065644`,
   `fn_7F065F5C`, `fn_7F065CCC` (32 bytes: neither its `vWorld` nor the
   padding vector was ever used).
+- `fn_7F065F5C` and `fn_7F065CCC` now differ only in that frame gap (an
+  unused `TVector3` after F5C's `vWorld`, or a `TVector4` and a `TVector3`
+  in CCC, matches each whole function): OPCODE's accessors through
+  `Container::GetNbEntries()`/`GetEntries()`, the bone read through a mesh
+  pointer in an inner block, `pCollision` made before the flags are
+  cleared, `pFaces[i]`, and F5C's body inside `if (GetContactStatus())`.
 

@@ -1249,3 +1249,26 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   cross-jumped. Written as three `else if`s with the same body, each body
   stays in CSE's path and the copies cross-jump into one after reload. A
   two-way `||` is fine: only the first test jumps to its body.
+- **A second `p ? p->a : 0` test on the same field shares the first's
+  load and compare (no reload of the global, one `cmpwi` for both
+  `beq`s) where the original reloads and tests again:** CSE's
+  `-fcse-skip-blocks` follows the first test's jump around its one-load
+  block, so the second accessor's loads are in the same path and become
+  the first's. OPCODE's accessors read the field through one more inline
+  accessor (`mTouchedPrimitives ? mTouchedPrimitives->GetNbEntries() : 0`,
+  `Container::GetNbEntries()` returning the field), and with that the
+  original's reload and second test come back (Unk7F064A8C `fn_7F065CCC`
+  and `fn_7F065F5C`). `fncmp ... -- -fno-cse-skip-blocks` is the quick
+  test.
+- **The pointer copy before a counted loop's entry test (`mr r28,r11;
+  cmpwi; ble`) where the original copies it after (`cmpwi; ble; mr
+  r28,r11`):** the loop read `*pFaces++` with an otherwise unused
+  counter. Read as `pFaces[i]`, the loop pass strength-reduces the index
+  into a new pointer set in the preheader, after the entry test, as in
+  the original (the counter still becomes the `subic.`/`bne` down
+  counter). Same Unk7F064A8C functions.
+- **The `return TFALSE` of an early test placed after the final return's
+  code (`beq` to a `li r3,0` at the end, after `li r3,0; b`):** the
+  source was `if (pBox->GetContactStatus()) { ...; return iHits > 0; }
+  return TFALSE;`, not an early `if (!...) return TFALSE;` (which puts
+  `li r3,0; b` right after the test) (Unk7F064A8C `fn_7F065F5C`).

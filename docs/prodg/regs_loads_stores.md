@@ -11,6 +11,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   aItems[i]`) lists the scaled index first. Declare the pointer where it is
   used (inside the loop or branch) so it doesn't take a register for the
   whole function (ASoundManager `Unk7F03EB58`).
+  A field of an element of a pointer member read inside an expression
+  (`f(m_pModel->m_pMeshes[m_iIndex].m_iBoneID)`) also lists the index
+  first; through a pointer to the element (`T *pMesh =
+  &m_pModel->m_pMeshes[m_iIndex]; f(pMesh->m_iBoneID);`) the base comes
+  first (Unk7F064A8C's five collision queries).
 
 <!-- archive: L396-L400 -->
 - **Element pointer before the value:** `T *p = &vec[0]; f = <value>;
