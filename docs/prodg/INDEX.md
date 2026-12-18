@@ -376,6 +376,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:538` — Why `while (n-- > 0)` keeps its `b TEST` only when unsigned (cross-jumping of the duplicated top test needs a reversible compare right before the jump)
 - `loops_branches_sched.md:555` — A search loop the loop pass skips (no strength reduction, first element tested before the loop): `break` in the found block
 - `loops_branches_sched.md:567` (L1896-L1902) — **A reference local in a loop keeps a separate pointer induction
+- `loops_branches_sched.md:575` — `addi rS, rThis, 0x10` in a loop preheader for one field: a reference local declared inside the loop (its place orders the preheader)
 - `loops_branches_sched.md:575` — a loop test load that keeps the field offset (two pointer registers): read the field through an inline getter (its `this` is the element base)
 - `loops_branches_sched.md:589` (L2075-L2075) — Float tests in an `||` of `&&`s
 - `loops_branches_sched.md:592` (L2083-L2085) — Empty `case` labels in a switch
@@ -575,6 +576,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:606` (L1837-L1837) — Out-of-line-looking functions mixed in with template instances at the end of a unit
 - `inlines_calls_args.md:609` (L1839-L1839) — Template functions another unit calls, in a `-fno-repo` unit
 - `inlines_calls_args.md:612` (L1842-L1842) — Subtracting the translation through `GetTranslation()`
+- `inlines_calls_args.md:613` — `GetTranslation() + TVector4(.. vcall ..)`: the accessor's address waits in a saved register across the call
 - `inlines_calls_args.md:615` (L1848-L1848) — A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call
 - `inlines_calls_args.md:618` (L1850-L1850) — An unchecked downcast that is then tested
 - `inlines_calls_args.md:621` (L1853-L1853) — A reference-returning helper passed straight as an argument

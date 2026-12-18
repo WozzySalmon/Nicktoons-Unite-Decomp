@@ -572,6 +572,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   instead computes the pointer with `add rP, rThis, rOffset` in each pass.
   (`TUnk7F0958F0::Unk7F095A74` in game/AJimmy.cpp.)
 
+- **`addi rS, rThis, 0x10` in a loop's preheader and `lfs f, 4(rS)` in the body (one field of a member vector):** a reference local declared inside the loop (`const TVector4 &rcPos = m_vUnk10;`); loop.c hoists its init. Where it is declared moves the `addi` within the preheader: in AProjectileDoodleBob::Unk7F17D104 it had to sit in a nested `if` after the other tests (declared at the top of the body, the `addi` came before the class address `lis`).
 - **A loop's test load that keeps the field offset (`lfs f0,0x14(r4)`
   with two pointer registers stepped alike): the field is read through an
   inline getter.** For `if (m_aRings[r][i].m_fTimer <= 0.0f) return

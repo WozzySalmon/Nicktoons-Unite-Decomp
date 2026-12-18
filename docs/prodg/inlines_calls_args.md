@@ -610,6 +610,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L1842-L1842 -->
 - **Subtracting the translation through `GetTranslation()`:** `a - GetTranslation()` (the inline accessor returning `const TVector4 &`) loads the entity's y and z before the other operand and keeps `this + 0x60` in its own register; `a - m_vTranslation` interleaves the loads. ANTCharEntity's fn_7F07B1D0 and fn_7F07DBD4 only match with the accessor, on both sides when both are entities.
+- **`addi rS, rE, 0x60` before a virtual call whose result feeds a vector temporary, then `4(rS)`, `8(rS)` after it:** `e->GetTranslation() + TVector4(0, -e->F()->y, 0, 1)`. The accessor's result (the inline operator's `this`) is computed before the temporary is built, so it waits in a saved register across the call; `e->m_vTranslation + TVector4(...)` or a named offset vector computes the address after (AProjectileDoodleBob::Unk7F17D104).
 
 <!-- archive: L1848-L1848 -->
 - **A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call:** a by-value parameter of an inline setter (`static inline void SetCentre(TUnk7F068444 *p, TVector4 v) { p->m_vUnk10 = v; }`). `p->m = f();` loads `p` before the call; a named local copies through a register.
