@@ -184,7 +184,7 @@ void APropTravelator::Unk7F152DD4(TFLOAT a_fDeltaTime)
         if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             TUnk7F074AB4 *pMotor = static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor;
             TVector4 oDirection = m_oEntries.At(i).m_vecUnk10 / m_oEntries.At(i).m_fUnk04;
-            pMotor->Unk7F0BB154(m_oEntries.At(i).m_vecUnk10, m_oEntries.At(i).m_fUnk04, -15.0f);
+            pMotor->Unk7F0BB154(m_oEntries[i].m_vecUnk10, m_oEntries[i].m_fUnk04, -15.0f);
             if (!(m_oEntries.At(i).m_afUnk20[0] <= 0.0f)) {
                 m_oEntries.At(i).m_afUnk20[0] -= a_fDeltaTime;
             } else {
@@ -203,13 +203,16 @@ void APropTravelator::Unk7F152DD4(TFLOAT a_fDeltaTime)
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fUnk158 = fSpeed * 0.66f;
                 pMotor->Unk18(oSum);
             }
-
+            // Each branch clears the time itself: the original keeps the
+            // 0.0f in a register for the whole loop and shares the two
+            // branches' last virtual call.
+            m_oEntries.At(i).m_fUnk04 = 0.0f;
         } else {
             TVector4 oNextPosition = oPosition;
             if (Unk7F1531BC(m_oEntries.At(i).m_pEntity, oNextPosition) == 1)
                 m_oEntries.At(i).m_pEntity->Unk7F084118(oPosition);
+            m_oEntries.At(i).m_fUnk04 = 0.0f;
         }
-        m_oEntries.At(i).m_fUnk04 = 0.0f;
     }
 }
 
