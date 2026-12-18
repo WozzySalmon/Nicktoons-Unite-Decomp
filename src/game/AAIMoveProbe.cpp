@@ -649,18 +649,12 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
                                                   pIgnored, TNULL, iFlags, iMask, 1);
         if (pHit != TNULL) {
             if (IsEntityObject(pHit)) {
-                m_oObstruction.m_vNormal = vNormal;
-                m_oObstruction.m_fUnk20 = TVector4::DistanceXZ(a_rvStart, vPosition);
-                m_oObstruction.m_fUnk24 = 0.0f;
-                m_oObstruction.m_pObject = pHit;
+                m_oObstruction.Set(pHit, vNormal, TVector4::DistanceXZ(a_rvStart, vPosition), 0.0f);
                 return PROBERESULT_PushableObject;
             }
-            if (oTrajectory.m_fUnk30 < oTrajectory.m_fUnk34 * s_fJumpLandTime ||
+            if (oTrajectory.GetTime() < oTrajectory.GetTotalTime() * s_fJumpLandTime ||
                 vNormal.y > -g_fProbeGroundCos || !(fDistance > fLength * 0.5f)) {
-                m_oObstruction.m_vNormal = vNormal;
-                m_oObstruction.m_fUnk20 = TVector4::DistanceXZ(a_rvStart, vPosition);
-                m_oObstruction.m_fUnk24 = -1.0f;
-                m_oObstruction.m_pObject = pHit;
+                m_oObstruction.Set(pHit, vNormal, TVector4::DistanceXZ(a_rvStart, vPosition), -1.0f);
                 return PROBERESULT_Wall;
             }
         }
@@ -668,9 +662,9 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
     }
 
     TFLOAT fProbe = 0.1f;
-    if (!ProbeGround(fProbe, vPosition, *pBBox, TNULL, bNoGround))
-        return PROBERESULT_NoGround;
-    return PROBERESULT_Clear;
+    if (ProbeGround(fProbe, vPosition, *pBBox, TNULL, bNoGround))
+        return PROBERESULT_Clear;
+    return PROBERESULT_NoGround;
 }
 
 TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags)

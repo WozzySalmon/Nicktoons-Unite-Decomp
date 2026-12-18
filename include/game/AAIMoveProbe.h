@@ -16,6 +16,16 @@ class TUnk7F0628F4;
 struct AAIObstruction {
     // Clears it: no object, a zero normal, both distances -1 and no group.
     void Reset();
+    // Records an obstruction (CheckJumpMove: its distance call comes before
+    // every store and the normal is read through a register; the other
+    // probes write the fields themselves, each in its own order).
+    void Set(TUnk7F068444 *a_pObject, const TVector4 &a_rvNormal, TFLOAT a_fUnk20, TFLOAT a_fUnk24)
+    {
+        m_vNormal = a_rvNormal;
+        m_fUnk20 = a_fUnk20;
+        m_fUnk24 = a_fUnk24;
+        m_pObject = a_pObject;
+    }
 
     // 0x0: the collision object of the obstruction; its owner (0x34) is the
     // entity, its owner kind (0x3C) 2 for a moving one.

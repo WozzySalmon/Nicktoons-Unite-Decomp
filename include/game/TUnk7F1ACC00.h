@@ -22,6 +22,9 @@ public:
     // Whether the time is past the end (Unk7F1ACF14's result negated, as
     // AProjectileCrockerToyBlast tests it after its ray cast).
     TBOOL IsFinished() const { return m_fUnk30 > m_fUnk34; }
+    // OpenToshi's AAIJumpTrajectory::GetTime and GetTotalTime.
+    TFLOAT GetTime() const { return m_fUnk30; }
+    TFLOAT GetTotalTime() const { return m_fUnk34; }
 
     // Ends the flight (AGndMotorComponent's walk).
     void Stop()
