@@ -451,6 +451,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1288` — Original enters a `while` loop with `b TEST`, here the test is copied to the top: compute other values before the test so the copy gets the bottom test's registers (the last jump pass merges it back)
 - `loops_branches_sched.md:1299` — One lock release, result in a saved register, failures as `beq NEXT; b FAIL`: `{ bResult = TFALSE; goto end; }` at each failure
 - `loops_branches_sched.md:1307` — A later loop's pointer in an earlier loop's register and allocated last: the source reused the earlier variable
+- `loops_branches_sched.md:1314` — Calls before `return 1` merged into one (cross-jumped) where the original has `bl X; b L` each and one `li r3,1` at the end: make the success return the last statement (`if (blocked) { ...; return -1; } return 1;`); a struct copy from a local read straight from the frame came from an inline helper
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

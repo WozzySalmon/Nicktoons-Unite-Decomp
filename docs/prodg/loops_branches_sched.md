@@ -1311,3 +1311,18 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   put it last (r7, as in the original); a new `pHole` came first (r11) and
   rotated r7-r11 in the second loop (TestMemIntegrity, `tools/varmerge.py
   --reuse` looks for this).
+- **Calls before `return 1` merged into one here, separate in the original
+  (each `bl X; b L` with one `li r3,1` at the very end):** cross-jumping
+  merges the code before a jump with the code that falls into its target,
+  so our tails joined the last `PushBack; return 1;`, which fell into the
+  shared return. In the original nothing falls into the `li r3,1`: the
+  success return is the function's last statement, with the failure path
+  wrapped in the test (`if (IsBlocked(iResult)) { ...; return -1; } return
+  1;` instead of `if (!IsBlocked(iResult)) return 1; ...; return -1;`).
+  The test then becomes `beq` to the end (AAIPathFinder::PathFindLocal_Imp,
+  500 to 486 differing with the call sequence right). The same function's
+  struct copies from a local read the frame directly in the original
+  (`lwz 0x18(r1)` .. `0x24(r1)`) where a plain `p->m_v = vLocal` copies
+  through an address register: the copy was inside an inline function
+  taking the vector by reference (`InitWaypoint(p, vGoal, r)`), and
+  integration puts the frame address back (486 to 383).
