@@ -162,8 +162,10 @@ TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
                     TVector4 vHit = rCentre + vDir * fRadius;
                     pShield->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04, &vHit);
                 }
-            } else if (aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass) ||
-                       aResults[i].m_pEntity->IsA(&APropBreakable::ms_oClass)) {
+            } else if (aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
+                aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                                                   &m_pParticle->m_vUnk10);
+            } else if (aResults[i].m_pEntity->IsA(&APropBreakable::ms_oClass)) {
                 aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
                                                    &m_pParticle->m_vUnk10);
             } else if (aResults[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
