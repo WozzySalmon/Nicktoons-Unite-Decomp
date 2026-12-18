@@ -1066,3 +1066,23 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   and then call it with `r3`-`r6` only. Declared with three parameters,
   both callers matched (the mangled names lose the `Pv`). Check the
   callee's own code for reads of the register before dropping it.
+
+## When an inline's by-value argument is read (AInputMapManager)
+
+- **An inline's argument is read at the call, before the body:** for
+  `void Add(TINT a) { if (Size() < Capacity()) v.PushBack(a); }` called as
+  `Add(it->m_iCommand)`, the load of `it->m_iCommand` (and, since `PushBack`
+  takes `const TINT &`, its store to a stack slot) comes before the `Size`
+  call. A `const TINT a` parameter (readonly) moves the stack slot to where
+  the original has it but still stores at entry. An original that loads the
+  field after the calls and copies it to a stack slot just before `PushBack`
+  passed an rvalue there; an enum, unsigned or long field bound to
+  `const TINT &` does not make that copy (GCC binds it directly).
+- **An addressable by-value parameter of an inline gets its stack slot late:**
+  `FindLast(Doodad a)` reading `a` through a `const Mapping &` gives `a` a
+  4-byte slot after all the caller's later temporaries (0x38 in a frame whose
+  loop temporaries are at 0x18-0x33), reloaded on each pass of the search
+  loop; a `Mapping` local in the inline gets a slot in the inline's frame
+  (early, then reused by the next local). A by-reference key comparator
+  (`Compare(const Doodad &, const Doodad &)`) is simplified away and keeps
+  the key in a register.

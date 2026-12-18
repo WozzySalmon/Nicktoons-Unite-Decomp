@@ -644,3 +644,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   keeps the loop notes of its dead `new T[n]` element loop, and they end
   the scheduling region before `mr r3,this` (the permuter had found
   `do { } while (0);` in the body, which does the same).
+
+## The flag of a temporary destroyed only on one path (AInputMapManager)
+
+- **A temporary in the second operand of `&&` (or `?:`) gets a cleanup flag:**
+  `li rF,0` before the condition, `li rF,1` once the temporary is built, and
+  `cmpwi rF,0` before its destructor. GCC 2.95 (`expand_decl_cleanup`) puts
+  the `li rF,0` right after the last *unconditional* cleanup of the block, not
+  where the `&&` starts. In `it != m.End() && (it->GetSecond().m_iFlags & f)`
+  (a by-value `GetSecond()` of a struct with a `TPString8`) the flag is cleared
+  after the `End()` call; with `m.IsValid(it) && ...` (an inline that calls
+  `End()`) it is cleared before it, the flag lives across the call and takes
+  a saved register (AInputMapManager::GetEventCommands, 66 to 45 differ).
+  When the original clears the flag after a call that ours makes after the
+  clear, look for the call inside an inline in ours.

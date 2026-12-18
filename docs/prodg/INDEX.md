@@ -62,6 +62,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:8` (L108-L113) — A destructor that loads 0 into a saved register before its first call
 - `ctors_dtors_abi.md:16` (L114-L119) — Constructors return `this`
 - `ctors_dtors_abi.md:24` (L120-L125) — One destruction loop per member array
+- `ctors_dtors_abi.md:650` (new) — A temporary in `&&`'s second operand: its cleanup flag is cleared after the block's last unconditional cleanup (an `End()` inside an inline `IsValid` moves it before the call)
 - `ctors_dtors_abi.md:32` (L126-L127) — Member initialisation order
 - `ctors_dtors_abi.md:36` (L128-L133) — Stores through `this+N` mean a sub-object with its own constructor
 - `ctors_dtors_abi.md:44` (L134-L141) — A destructor that stores only its base's vtables
@@ -497,6 +498,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 
 ### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
 
+- `inlines_calls_args.md:1072` (new) — An inline's by-value argument is read at the call, before the body; a copy just before a `PushBack` after other calls was an rvalue there
+- `inlines_calls_args.md:1081` (new) — An addressable by-value parameter of an inline gets its stack slot after the caller's later temporaries
 - `inlines_calls_args.md:8` (L390-L395) — `p[n + 1]` directly vs through an inline accessor
 - `inlines_calls_args.md:16` (L405-L409) — Component stores through a pointer
 - `inlines_calls_args.md:23` (L410-L417) — An unused return value changes the order of constant arguments
