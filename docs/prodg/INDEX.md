@@ -639,7 +639,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1029` — Products computed before a call and summed after it: the products were separate statements (`preexpand_calls` makes the call first otherwise)
 - `inlines_calls_args.md:1028` — `m_aArray[i].m_fField` on a BLKmode object puts `this+off` in its own register (`lfsx`); the original's `add; lfs 4(r9)` needs another form
 - `inlines_calls_args.md:1045` — A parameter stored at entry (`stw r4,slot`) with an `mr r9,r4` copy and reloads after calls: the parameter itself is passed by reference (`PushBack(a_pEntity)`), not a local copy
-- `inlines_calls_args.md:1054` — `addi r9,this,off`, one use, then `mr rSaved,r9`: an inline member through the base conversion (`GetAnimatable()`), not a cast or base-pointer local; a global address kept whole (`addi r27,r9,lo`, then `mr`) went through an inline reference parameter (`DotProduct3`)
+- `inlines_calls_args.md:1054` — `addi r9,this,off`, one use, then `mr rSaved,r9`: an inline member through the base conversion (`GetAnimatable()`), not a cast or base-pointer local; a global or stack-local address kept whole (`addi r27,r9,lo` or `addi r21,r1,8`, then `mr`) went through an inline reference parameter (`DotProduct3`)
 - `inlines_calls_args.md:1067` — an argument register left unset (or used as scratch) before a call: the callee has fewer parameters than declared; an uninitialised local passed instead keeps the register busy
 - `inlines_calls_args.md:1101` — `mr r4,rTemp` after a call where rTemp is the address passed in r3 (not `mr r4,r3`): the callee returns the class by value (static `TVector4 F(const TVector4 &)`), not `*this` by reference
 

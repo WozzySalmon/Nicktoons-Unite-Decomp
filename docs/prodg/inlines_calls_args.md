@@ -1063,7 +1063,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   and later `mr r5,r27`, is the address passed through an inline's
   reference parameter (`TVector4::DotProduct3(v, TVector4::VEC_NEGY)`);
   passed straight to calls, only the `lis` is shared and each call gets
-  its own `addi` (Unk7F1ED53C `Unk7F1ED9E0`).
+  its own `addi` (Unk7F1ED53C `Unk7F1ED9E0`). A stack local's address
+  works the same way: `addi r21,r1,0x8` once in the prologue and
+  `mr r4,r21` at each of six calls is the local passed through
+  `DotProduct3`; passed straight to the member call, each call gets
+  `addi r4,r1,8` (Unk7F06A114 `fn_7F06B7FC`).
 
 - **An argument register the original never sets before a call (or uses
   as a scratch register just before it) is a parameter the callee doesn't

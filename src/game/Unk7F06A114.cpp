@@ -452,74 +452,152 @@ void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
     }
 }
 
-// The separating-axis test of two oriented boxes: the three axes of each
-// box, then the nine cross products of one axis of each. A pair of axes
-// that is nearly parallel makes the cross products useless, so the test
-// stops after the six face axes (the boxes then overlap).
+// The separating-axis test of two oriented boxes, in the shape of Eberly's
+// (Wild Magic) box-box test: the three axes of each box, then the nine
+// cross products of one axis of each. A pair of axes that is nearly
+// parallel makes the cross products useless, so the test stops after the
+// six face axes (the boxes then overlap). The dot products go through
+// DotProduct3: its reference parameters keep &D in one saved register.
 TBOOL TUnk7F06A114Region::Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const
 {
-    const TUnk7F06A114Region *pA = this;
-    const TUnk7F06A114Region *pB = &a_rOther;
-    TFLOAT afR[3][3];
-    TFLOAT afAbsR[3][3];
-    TFLOAT afT[3];
-    TVector4 vDelta = pA->m_vCenter - pB->m_vCenter;
-    TBOOL bParallel = TFALSE;
-    TFLOAT fLimit = 1.0f - lbl_801984F0;
+    const TFLOAT fCutoff = 1.0f - lbl_801984F0;
+    TBOOL bExistsParallelPair = TFALSE;
     TINT i;
-    const TVector4 *pAxis;
-    for (i = 0, pAxis = pB->m_avAxes; pAxis <= &pB->m_avAxes[2]; pAxis++, i++) {
-        afR[0][i] = pA->m_avAxes[0].Unk7F299154(*pAxis);
-        afAbsR[0][i] = __builtin_fabsf(afR[0][i]);
-        if (!(afAbsR[0][i] <= fLimit))
-            bParallel = TTRUE;
+
+    const TVector4 *A = m_avAxes;
+    const TVector4 *B = a_rOther.m_avAxes;
+    const TFLOAT *EA = m_afExtents;
+    const TFLOAT *EB = a_rOther.m_afExtents;
+
+    TVector4 D = m_vCenter - a_rOther.m_vCenter;
+
+    TFLOAT C[3][3];
+    TFLOAT AbsC[3][3];
+    TFLOAT AD[3];
+    TFLOAT r0, r1, r;
+    TFLOAT r01;
+
+    for (i = 0; i < 3; i++) {
+        C[0][i] = TVector4::DotProduct3(A[0], B[i]);
+        AbsC[0][i] = __builtin_fabsf(C[0][i]);
+        if (!(AbsC[0][i] <= fCutoff))
+            bExistsParallelPair = TTRUE;
     }
-    afT[0] = pA->m_avAxes[0].Unk7F299154(vDelta);
-    if (__builtin_fabsf(afT[0]) > pA->m_afExtents[0] + (pB->m_afExtents[2] * afAbsR[0][2] + (pB->m_afExtents[0] * afAbsR[0][0] + pB->m_afExtents[1] * afAbsR[0][1])))
+    AD[0] = TVector4::DotProduct3(A[0], D);
+    r = __builtin_fabsf(AD[0]);
+    r1 = EB[0] * AbsC[0][0] + EB[1] * AbsC[0][1] + EB[2] * AbsC[0][2];
+    r01 = EA[0] + r1;
+    if (r > r01)
         return TFALSE;
-    for (i = 0, pAxis = pB->m_avAxes; pAxis <= &pB->m_avAxes[2]; pAxis++, i++) {
-        afR[1][i] = pA->m_avAxes[1].Unk7F299154(*pAxis);
-        afAbsR[1][i] = __builtin_fabsf(afR[1][i]);
-        if (!(afAbsR[1][i] <= fLimit))
-            bParallel = TTRUE;
+
+    for (i = 0; i < 3; i++) {
+        C[1][i] = TVector4::DotProduct3(A[1], B[i]);
+        AbsC[1][i] = __builtin_fabsf(C[1][i]);
+        if (!(AbsC[1][i] <= fCutoff))
+            bExistsParallelPair = TTRUE;
     }
-    afT[1] = pA->m_avAxes[1].Unk7F299154(vDelta);
-    if (__builtin_fabsf(afT[1]) > pA->m_afExtents[1] + (pB->m_afExtents[2] * afAbsR[1][2] + (pB->m_afExtents[0] * afAbsR[1][0] + pB->m_afExtents[1] * afAbsR[1][1])))
+    AD[1] = TVector4::DotProduct3(A[1], D);
+    r = __builtin_fabsf(AD[1]);
+    r1 = EB[0] * AbsC[1][0] + EB[1] * AbsC[1][1] + EB[2] * AbsC[1][2];
+    r01 = EA[1] + r1;
+    if (r > r01)
         return TFALSE;
-    for (i = 0, pAxis = pB->m_avAxes; pAxis <= &pB->m_avAxes[2]; pAxis++, i++) {
-        afR[2][i] = pA->m_avAxes[2].Unk7F299154(*pAxis);
-        afAbsR[2][i] = __builtin_fabsf(afR[2][i]);
-        if (!(afAbsR[2][i] <= fLimit))
-            bParallel = TTRUE;
+
+    for (i = 0; i < 3; i++) {
+        C[2][i] = TVector4::DotProduct3(A[2], B[i]);
+        AbsC[2][i] = __builtin_fabsf(C[2][i]);
+        if (!(AbsC[2][i] <= fCutoff))
+            bExistsParallelPair = TTRUE;
     }
-    afT[2] = pA->m_avAxes[2].Unk7F299154(vDelta);
-    if (__builtin_fabsf(afT[2]) > pA->m_afExtents[2] + (pB->m_afExtents[2] * afAbsR[2][2] + (pB->m_afExtents[0] * afAbsR[2][0] + pB->m_afExtents[1] * afAbsR[2][1])))
+    AD[2] = TVector4::DotProduct3(A[2], D);
+    r = __builtin_fabsf(AD[2]);
+    r1 = EB[0] * AbsC[2][0] + EB[1] * AbsC[2][1] + EB[2] * AbsC[2][2];
+    r01 = EA[2] + r1;
+    if (r > r01)
         return TFALSE;
-    if (__builtin_fabsf(pB->m_avAxes[0].Unk7F299154(vDelta)) > (pA->m_afExtents[2] * afAbsR[2][0] + (pA->m_afExtents[0] * afAbsR[0][0] + pA->m_afExtents[1] * afAbsR[1][0]) + pB->m_afExtents[0]))
+
+    r = __builtin_fabsf(TVector4::DotProduct3(B[0], D));
+    r0 = EA[0] * AbsC[0][0] + EA[1] * AbsC[1][0] + EA[2] * AbsC[2][0];
+    r01 = r0 + EB[0];
+    if (r > r01)
         return TFALSE;
-    if (__builtin_fabsf(pB->m_avAxes[1].Unk7F299154(vDelta)) > (pA->m_afExtents[2] * afAbsR[2][1] + (pA->m_afExtents[0] * afAbsR[0][1] + pA->m_afExtents[1] * afAbsR[1][1]) + pB->m_afExtents[1]))
+
+    r = __builtin_fabsf(TVector4::DotProduct3(B[1], D));
+    r0 = EA[0] * AbsC[0][1] + EA[1] * AbsC[1][1] + EA[2] * AbsC[2][1];
+    r01 = r0 + EB[1];
+    if (r > r01)
         return TFALSE;
-    if (__builtin_fabsf(pB->m_avAxes[2].Unk7F299154(vDelta)) > (pA->m_afExtents[2] * afAbsR[2][2] + (pA->m_afExtents[0] * afAbsR[0][2] + pA->m_afExtents[1] * afAbsR[1][2]) + pB->m_afExtents[2]))
+
+    r = __builtin_fabsf(TVector4::DotProduct3(B[2], D));
+    r0 = EA[0] * AbsC[0][2] + EA[1] * AbsC[1][2] + EA[2] * AbsC[2][2];
+    r01 = r0 + EB[2];
+    if (r > r01)
         return TFALSE;
-    if (bParallel)
+
+    if (bExistsParallelPair)
         return TTRUE;
-    if (__builtin_fabsf(afT[2] * afR[1][0] - afT[1] * afR[2][0]) > (pA->m_afExtents[1] * afAbsR[2][0] + pA->m_afExtents[2] * afAbsR[1][0] + (pB->m_afExtents[1] * afAbsR[0][2] + pB->m_afExtents[2] * afAbsR[0][1])))
+
+    r = __builtin_fabsf(AD[2] * C[1][0] - AD[1] * C[2][0]);
+    r0 = EA[1] * AbsC[2][0] + EA[2] * AbsC[1][0];
+    r1 = EB[1] * AbsC[0][2] + EB[2] * AbsC[0][1];
+    r01 = r0 + r1;
+    if (r > r01)
         return TFALSE;
-    if (__builtin_fabsf(afT[2] * afR[1][1] - afT[1] * afR[2][1]) > (pA->m_afExtents[1] * afAbsR[2][1] + pA->m_afExtents[2] * afAbsR[1][1] + (pB->m_afExtents[0] * afAbsR[0][2] + pB->m_afExtents[2] * afAbsR[0][0])))
+
+    r = __builtin_fabsf(AD[2] * C[1][1] - AD[1] * C[2][1]);
+    r0 = EA[1] * AbsC[2][1] + EA[2] * AbsC[1][1];
+    r1 = EB[0] * AbsC[0][2] + EB[2] * AbsC[0][0];
+    r01 = r0 + r1;
+    if (r > r01)
         return TFALSE;
-    if (__builtin_fabsf(afT[2] * afR[1][2] - afT[1] * afR[2][2]) > (pA->m_afExtents[1] * afAbsR[2][2] + pA->m_afExtents[2] * afAbsR[1][2] + (pB->m_afExtents[0] * afAbsR[0][1] + pB->m_afExtents[1] * afAbsR[0][0])))
+
+    r = __builtin_fabsf(AD[2] * C[1][2] - AD[1] * C[2][2]);
+    r0 = EA[1] * AbsC[2][2] + EA[2] * AbsC[1][2];
+    r1 = EB[0] * AbsC[0][1] + EB[1] * AbsC[0][0];
+    r01 = r0 + r1;
+    if (r > r01)
         return TFALSE;
-    if (__builtin_fabsf(afT[0] * afR[2][0] - afT[2] * afR[0][0]) > (pA->m_afExtents[0] * afAbsR[2][0] + pA->m_afExtents[2] * afAbsR[0][0] + (pB->m_afExtents[1] * afAbsR[1][2] + pB->m_afExtents[2] * afAbsR[1][1])))
+
+    r = __builtin_fabsf(AD[0] * C[2][0] - AD[2] * C[0][0]);
+    r0 = EA[0] * AbsC[2][0] + EA[2] * AbsC[0][0];
+    r1 = EB[1] * AbsC[1][2] + EB[2] * AbsC[1][1];
+    r01 = r0 + r1;
+    if (r > r01)
         return TFALSE;
-    if (__builtin_fabsf(afT[0] * afR[2][1] - afT[2] * afR[0][1]) > (pA->m_afExtents[0] * afAbsR[2][1] + pA->m_afExtents[2] * afAbsR[0][1] + (pB->m_afExtents[0] * afAbsR[1][2] + pB->m_afExtents[2] * afAbsR[1][0])))
+
+    r = __builtin_fabsf(AD[0] * C[2][1] - AD[2] * C[0][1]);
+    r0 = EA[0] * AbsC[2][1] + EA[2] * AbsC[0][1];
+    r1 = EB[0] * AbsC[1][2] + EB[2] * AbsC[1][0];
+    r01 = r0 + r1;
+    if (r > r01)
         return TFALSE;
-    if (__builtin_fabsf(afT[0] * afR[2][2] - afT[2] * afR[0][2]) > (pA->m_afExtents[0] * afAbsR[2][2] + pA->m_afExtents[2] * afAbsR[0][2] + (pB->m_afExtents[0] * afAbsR[1][1] + pB->m_afExtents[1] * afAbsR[1][0])))
+
+    r = __builtin_fabsf(AD[0] * C[2][2] - AD[2] * C[0][2]);
+    r0 = EA[0] * AbsC[2][2] + EA[2] * AbsC[0][2];
+    r1 = EB[0] * AbsC[1][1] + EB[1] * AbsC[1][0];
+    r01 = r0 + r1;
+    if (r > r01)
         return TFALSE;
-    if (__builtin_fabsf(afT[1] * afR[0][0] - afT[0] * afR[1][0]) > (pA->m_afExtents[0] * afAbsR[1][0] + pA->m_afExtents[1] * afAbsR[0][0] + (pB->m_afExtents[1] * afAbsR[2][2] + pB->m_afExtents[2] * afAbsR[2][1])))
+
+    r = __builtin_fabsf(AD[1] * C[0][0] - AD[0] * C[1][0]);
+    r0 = EA[0] * AbsC[1][0] + EA[1] * AbsC[0][0];
+    r1 = EB[1] * AbsC[2][2] + EB[2] * AbsC[2][1];
+    r01 = r0 + r1;
+    if (r > r01)
         return TFALSE;
-    if (!(__builtin_fabsf(afT[1] * afR[0][1] - afT[0] * afR[1][1]) > (pA->m_afExtents[0] * afAbsR[1][1] + pA->m_afExtents[1] * afAbsR[0][1] + (pB->m_afExtents[0] * afAbsR[2][2] + pB->m_afExtents[2] * afAbsR[2][0]))))
-        return __builtin_fabsf(afT[1] * afR[0][2] - afT[0] * afR[1][2]) <= (pA->m_afExtents[0] * afAbsR[1][2] + pA->m_afExtents[1] * afAbsR[0][2] + (pB->m_afExtents[0] * afAbsR[2][1] + pB->m_afExtents[1] * afAbsR[2][0]));
-    return TFALSE;
+
+    r = __builtin_fabsf(AD[1] * C[0][1] - AD[0] * C[1][1]);
+    r0 = EA[0] * AbsC[1][1] + EA[1] * AbsC[0][1];
+    r1 = EB[0] * AbsC[2][2] + EB[2] * AbsC[2][0];
+    r01 = r0 + r1;
+    if (r > r01)
+        return TFALSE;
+
+    r = __builtin_fabsf(AD[1] * C[0][2] - AD[0] * C[1][2]);
+    r0 = EA[0] * AbsC[1][2] + EA[1] * AbsC[0][2];
+    r1 = EB[0] * AbsC[2][1] + EB[1] * AbsC[2][0];
+    r01 = r0 + r1;
+    return r <= r01;
 }
 
 TBOOL TUnk7F06A114Region::Unk7F06BDA4(const TVector4 &a_rPoint) const
