@@ -91,11 +91,15 @@ public:
 
 class TSkeletonSequenceBone {
 public:
+    // Byte-aligned, as file data: with the struct's 4-byte alignment GCC
+    // adds the array's offset to this before the index (lfsx); the
+    // original adds the index to this and folds the offset into the load
+    // (GetKeyPair's add r9, r3, r9; lfs f0, 0x4(r9)).
     struct Key {
         TFLOAT m_fTime;            // 0x0
         TUINT16 m_uiTranslation;   // 0x4
         TUINT16 m_uiQuaternion;    // 0x6
-    };
+    } __attribute__((packed));
 
     // Finds the two keys around a_fTime, starting at a_rCurrentKey, and
     // returns how far a_fTime is between them.

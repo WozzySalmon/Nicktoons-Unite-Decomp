@@ -1040,9 +1040,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   object is `BLKmode` (not 1, 2, 4 or 8 bytes), expand adds the field's
   constant offset to the base before the variable index. The original's
   `slwi; add r9,r3,r9; lfs f0,4(r9)` (index first, offset in the load)
-  needs another source form; `(m_aKeys + i)->m_fTime` and an inline `Key
-  *GetKey(i) { return m_aKeys + i; }` give it with the `add` operands
-  swapped (TSkeleton `GetKeyPair`, still open).
+  comes from the same `m_aKeys[i].m_fTime` when the element struct is
+  byte-aligned (`struct Key { ... } __attribute__((packed));`, file data):
+  expand_expr only pre-adds the offset when the reference's known
+  alignment equals the field mode's (`(alignment * 8) ==
+  GET_MODE_ALIGNMENT (mode1)` in its ARRAY_REF/COMPONENT_REF offset code),
+  otherwise it builds `(plus this index)` and keeps the offset for the
+  load. A last-key index `m_aKeys[n - 1]` then also keeps its own `subi`
+  (no `-8` folded into the offset). Pointer forms (`(m_aKeys + i)->f`, an
+  inline `GetKey(i)`) give the `add` operands swapped (index first).
+  TSkeleton `GetKeyPair` (24% -> 95%).
 - **A parameter whose address is taken is stored at entry and reread
   after every call** (`stw r4,0x10(r1)` straight from the argument
   register, the first uses through an `mr r9,r4` copy, later uses `lwz

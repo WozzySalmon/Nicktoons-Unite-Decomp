@@ -40,6 +40,18 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   - A name test that keeps its 0/1 value (then `== TTRUE`) is an inline
     member `len == n ? Compare(...) == 0 : TFALSE` (`&&` gives other code),
     and the length comes from `String8Length` before the stored length is read.
+  - `GetKeyPair` (`fn_7F2A35A4`, 95%, 92 vs 91): OpenBarnyard's search
+    with the compares written time first (`a_fTime > key`), the forward and
+    backward searches each ending in its own `return (t - from) / (to -
+    from)` (cross-jumped like the original), the backward one before the
+    "right on the key" case. The keys are `m_aKeys[i].m_fTime` with
+    `TSkeletonSequenceBone::Key` byte-aligned (`packed`): that gives the
+    original's `add r9, r3, r9; lfs f0, 0x4(r9)` and the two separate
+    `subi rX, r11, 1` for the last key. Left: the time is copied to f13
+    (`fmr f13, f1`) because local-alloc gives the "from" time f1 (it is
+    tied to the division's output); the original keeps the time in f1 and
+    the from time in f0. The permuter found nothing but a zero variable
+    (no change to the `fmr`).
 
 ## Named animation units (swarm nw)
 
