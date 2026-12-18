@@ -228,7 +228,7 @@ static const TFLOAT s_afWeights[2] = {1.0f, 2.0f};
 
 void TUnk7F1DC898Beam::Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
-    if (m_vUnkA0.IsEqual(a_rStart)) {
+    if (m_vUnkA0 == a_rStart) {
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
         for (TINT i = 0; i < m_iCount; i++) {
             for (TINT j = 0; j < 2; j++)

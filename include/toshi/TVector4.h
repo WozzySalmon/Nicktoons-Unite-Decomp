@@ -63,6 +63,10 @@ public:
     // is OpenToshi's, which has only that constant.
     void Divide4(TFLOAT a_fScalar) TSTRIPPED;
     bool IsEqual(const TVector4 &a_rcVec) const;
+    // Inline over IsEqual: its this is a copy of the caller's argument (not
+    // marked as a pointer), so ProDG's alias analysis can't tell later reads
+    // through that register from stack stores (TUnk7F1DC898Beam::Unk7F1DD554).
+    bool operator==(const TVector4 &a_rcVec) const { return IsEqual(a_rcVec); }
     TFLOAT MagnitudeSqXZ() const;
     TFLOAT MagnitudeSq() const;
     TFLOAT Magnitude() const;

@@ -115,14 +115,12 @@ void ASSeqState::OnInsertion()
     TFLOAT fWidth, fHeight;
     TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
-    TUnk7F218C84 *pOverlay = &m_oUnkD0;
-    pOverlay->m_iUnk2C = 7;
-    pOverlay->m_iUnk30 = 7;
-    pOverlay->Unk7F2AC9D8(fWidth, fHeight * 0.125f);
+    m_oUnkD0.SetAttachment(7, 7);
+    m_oUnkD0.Unk7F2AC9D8(fWidth, fHeight * 0.125f);
     if (g_oTheApp.m_unkBC)
-        pOverlay->Unk7F2AC9D8(fWidth, fHeight * 0.1f);
-    pOverlay->Unk7F218D74(fWidth * 0.9f);
-    pRoot->AddChildTail(pOverlay);
+        m_oUnkD0.Unk7F2AC9D8(fWidth, fHeight * 0.1f);
+    m_oUnkD0.Unk7F218D74(fWidth * 0.9f);
+    pRoot->AddChildTail(&m_oUnkD0);
 
     TUnk80195F00 *pController = TUnk80195F00::ms_pSingleton;
     m_pUnkC4 = pController->Unk7F23AB94(m_oUnk5C.m_pBuffer);
