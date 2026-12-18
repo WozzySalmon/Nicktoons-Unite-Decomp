@@ -450,3 +450,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   original hoists some of these addresses but not others in the same
   function (AWeaponFoamGloves `Unk7F191A30`, `Unk7F190DB8`; see
   `docs/units/game/AWeaponFoamGloves.md`).
+- **Two saved registers of GCSE-hoisted addresses swapped (same code
+  otherwise): the same bucket order decides it.** Equal-priority pseudos
+  are allocated in pseudo order, so the PRE order also decides registers,
+  not only spill slots. The hash is unsigned and wraps, so you can't tell
+  from one table size where an offset lands in another: try candidates
+  with `tools/gcseorder.py` and fncmp. The number of hash entries matters
+  too (TMath::SweptAABBVsTriangle: 279 buckets put `&aEdgeDirs[2]` before
+  `[1]`; 281 buckets with 185 entries didn't fix it, 281 with 187 did).
+  The permuter finds such insn-count changes fast (`iAxis = 2; iAxis =
+  b * iAxis;`); turn its hint into a natural split of one statement
+  (`TFLOAT fDistance = a_rfDistance; fDistance += 0.01f;`).
