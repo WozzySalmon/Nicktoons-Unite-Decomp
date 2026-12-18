@@ -107,37 +107,33 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
         TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pUnk44->m_iUnk30, TNULL, 0,
             -0x93, lbl_80198068);
-        if (!(m_oUnk50.m_fUnk30 <= m_oUnk50.m_fUnk34) || (pRayHit != 0)) {
+        if (m_oUnk50.IsFinished() || pRayHit != TNULL) {
             m_pUnk90->Unk7F05C010(0);
             m_pUnk94->Unk7F05C010(0);
 
+            // Looks up from the impact for the ground (the distance comes
+            // back shortened to the hit).
             TFLOAT fGroundDistance = 3.0f;
-            oHits.m_iCount = 0;
             TUnk7F068444 *pGroundHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
                 m_vUnk10, TVector4::VEC_POSY, fGroundDistance, &oHits.m_iCount,
                 (void *)m_pUnk44->m_iUnk30, TNULL, 1, -0xB1, 0x27);
+            TVector4 oPosition = TVector4::VEC_ZERO;
             const TVector4 *pDirection;
             TFLOAT fScale;
-            if (pGroundHit == 0) {
-                fScale = fGroundDistance;
+            if (pGroundHit != TNULL) {
                 pDirection = &TVector4::VEC_POSY;
+                fScale = fGroundDistance;
             } else {
-                fScale = fDistance;
                 pDirection = &oDirection;
+                fScale = fDistance;
             }
-            TVector4 oOffset;
-            oOffset.Multiply(*pDirection, fScale);
-            TVector4 oImpact(oOffset.x, oOffset.y, oOffset.z, oOffset.w);
-            oImpact.Add(m_vUnk10);
-            oImpact.w = oOffset.w;
-            TVector4 oPosition(oImpact.x, oImpact.y, oImpact.z, oImpact.w);
+            oPosition = m_vUnk10 + *pDirection * fScale;
             oPosition.y += -0.02f;
 
             m_pUnk98->Unk7F05BEC0(oPosition);
             m_pUnk9C->Unk7F05BEC0(oPosition);
-            TFLOAT fSize = m_fUnkA4 * 0.55f;
-            m_pUnk98->m_vUnk20 = TVector4(fSize, fSize, fSize, 1.0f);
-            m_pUnk9C->m_vUnk20 = TVector4(fSize, fSize, fSize, 1.0f);
+            SetModelUnk20(m_pUnk98, m_fUnkA4 * 0.55f);
+            SetModelUnk20(m_pUnk9C, m_fUnkA4 * 0.55f);
             m_pUnk98->Unk7F05C010(1);
             m_pUnk9C->Unk7F05C010(1);
             m_pUnkA0->Unk7F05BEC0(oPosition);
@@ -153,11 +149,8 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
     case 2:
         Unk7F171DA8(a_fDeltaTime);
         Unk7F171E5C();
-        {
-            TFLOAT fSize = m_fUnkA4 * 0.55f;
-            m_pUnk98->m_vUnk20 = TVector4(fSize, fSize, fSize, 1.0f);
-            m_pUnk9C->m_vUnk20 = TVector4(fSize, fSize, fSize, 1.0f);
-        }
+        SetModelUnk20(m_pUnk98, m_fUnkA4 * 0.55f);
+        SetModelUnk20(m_pUnk9C, m_fUnkA4 * 0.55f);
         m_pUnk98->Unk7F05C5A0(m_pUnkA0->Unk7F05C5B8());
         m_pUnk9C->Unk7F05C5A0(m_pUnkA0->Unk7F05C5B8());
         if (m_fUnkA8 == 0.0f)

@@ -19,6 +19,10 @@ public:
     void Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue);
     void Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue);
 
+    // Whether the time is past the end (Unk7F1ACF14's result negated, as
+    // AProjectileCrockerToyBlast tests it after its ray cast).
+    TBOOL IsFinished() const { return m_fUnk30 > m_fUnk34; }
+
     // Ends the flight (AGndMotorComponent's walk).
     void Stop()
     {
