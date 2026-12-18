@@ -32,6 +32,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
     when the result isn't used, so statement increments are prefix `++it`
     (`void`); AddAnimationFull's frame size matched only with
     `pAnimation = it++` and `it++` in its loop.
+  - `AddAnimationFull` (`fn_7F2A2660`) matches with de Blob's `TUINT32`
+    flags parameter cut to a `TUINT16` local before the OR (a promoted
+    `TUINT16` parameter gives no `clrlwi`, and a cast inside the
+    expression folds into the `ori`), the then-arm weight read back from
+    `m_fDestWeight` (keeps the loaded f0), the blend-in test as
+    `if (speed > 0.0f) {...} else {...}`, and `m_fDestWeight` stored
+    before `m_fBlendOutSpeed`.
   - A static member of a class with constructors that the original has in
     `.data` (`ms_vTranslationScale`) is defined as a plain struct with the
     member's asm name, or the static initialiser builds it.

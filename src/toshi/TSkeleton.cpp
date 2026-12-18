@@ -330,7 +330,7 @@ TAnimation *TSkeletonInstance::AddManagedAnimation(TINT16 a_iSequenceIndex, TFLO
     return AddAnimationFull(a_iSequenceIndex, a_fDestWeight, a_fBlendInSpeed, a_fBlendOutSpeed, TAnimation::Flags_Managed);
 }
 
-TAnimation *TSkeletonInstance::AddAnimationFull(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed, TUINT16 a_eFlags)
+TAnimation *TSkeletonInstance::AddAnimationFull(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed, TUINT32 a_uiFlags)
 {
     TSkeleton *pSkeleton = m_pSkeleton;
     if (a_iSequenceIndex >= pSkeleton->m_iSequenceCount)
@@ -372,22 +372,25 @@ TAnimation *TSkeletonInstance::AddAnimationFull(TINT16 a_iSequenceIndex, TFLOAT 
     pAnimation->m_iSeqID = a_iSequenceIndex;
     a_fDestWeight = AnimMax(a_fDestWeight, 0.0f);
     a_fDestWeight = AnimMin(a_fDestWeight, 1.0f);
-    pAnimation->m_eFlags = a_eFlags | TAnimation::Flags_Active;
+    // The flags come in as 32 bits (as in de Blob) and are cut to 16 before
+    // the OR: the original zero-extends them (clrlwi) apart from the ori.
+    TUINT16 eFlags = a_uiFlags;
+    pAnimation->m_eFlags = eFlags | TAnimation::Flags_Active;
     pAnimation->m_iUnk3 = 0;
     pAnimation->m_fSpeed = 1.0f;
     pAnimation->m_fWeight = 0.0f;
-    pAnimation->m_fBlendOutSpeed = a_fBlendOutSpeed;
     pAnimation->m_fDestWeight = a_fDestWeight;
+    pAnimation->m_fBlendOutSpeed = a_fBlendOutSpeed;
     pAnimation->m_fTotalTime = 0.0f;
     pAnimation->m_fSeqTime = 0.0f;
     pAnimation->m_fBlendInSpeed = a_fBlendInSpeed;
 
-    TINT eState = TAnimation::STATE_BLENDING_IN;
-    if (!(a_fBlendInSpeed > 0.0f)) {
-        pAnimation->m_fWeight = a_fDestWeight;
-        eState = TAnimation::STATE_PLAYING;
+    if (a_fBlendInSpeed > 0.0f) {
+        pAnimation->m_eState = TAnimation::STATE_BLENDING_IN;
+    } else {
+        pAnimation->m_fWeight = pAnimation->m_fDestWeight;
+        pAnimation->m_eState = TAnimation::STATE_PLAYING;
     }
-    pAnimation->m_eState = eState;
 
     TUtil::MemSet(pAnimation->GetBones(), 0, m_pSkeleton->GetAutoBoneCount() * sizeof(TUINT16));
     pAnimation->m_pSkeletonInstance = this;

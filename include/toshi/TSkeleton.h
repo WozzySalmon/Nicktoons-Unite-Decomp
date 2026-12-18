@@ -235,7 +235,7 @@ public:
 
     TAnimation *AddAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed);
     TAnimation *AddManagedAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed);
-    TAnimation *AddAnimationFull(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed, TUINT16 a_eFlags) __asm__("fn_7F2A2660");
+    TAnimation *AddAnimationFull(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed, TUINT32 a_uiFlags) __asm__("fn_7F2A2660");
     void RemoveAnimation(TAnimation *a_pAnimation, TFLOAT a_fBlendOutSpeed);
     void RemoveAllAnimations(TFLOAT a_fBlendOutSpeed);
     TAnimation *GetAnimation(TINT16 a_iSeqId);
