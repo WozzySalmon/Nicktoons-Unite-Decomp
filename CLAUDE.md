@@ -86,8 +86,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
        `--variants` / `--sweep` (ranking candidates by register-blind diff so
        structural fixes surface even when a saved register is still shifted).
    - **Single-shot RTL inspection:** Instead of manual `-da` compiles + `sed`/`grep`
-     slices, use `tools/rtlinspect.py SRC FUNC` (isolated in `/dev/shm`,
-     auto-applies `-ffast-math`/`-fno-repo`, understands `fn_HEX` aliases):
+     slices, use `tools/rtlinspect.py SRC FUNC` (FUNC: the mangled name, a
+     `fn_HEX` alias, or part of the readable `Class::method(` line; compiles
+     in `/dev/shm` with the unit's own flags, such as `-ffast-math`):
      `--pass gcse|lreg|greg|... --regs` (allocation/conflict summary),
      `--slots` (stack-frame offsets & gaps), `--reg N` / `--grep RE -C 2`
      (flattened 1-line-per-insn filter), `--diff cse gcse` (what one pass

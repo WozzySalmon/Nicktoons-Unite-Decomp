@@ -127,11 +127,53 @@ def compile_rtl(src, passes, extra_flags, base_src=None):
         return out
 
 
+def _mangled_class(s):
+    """(class name, rest) for a GCC 2.95 class at the start of `s` ('5AVlad...' or
+    'Q23Foo3Bar...' for Foo::Bar), or None."""
+    names = []
+    m = re.match(r"Q(?:(\d)|_(\d+)_)", s)
+    count = int(m.group(1) or m.group(2)) if m else 1
+    i = m.end() if m else 0
+    for _ in range(count):
+        n = re.match(r"\d+", s[i:])
+        if not n:
+            return None
+        size = int(n.group())
+        i += n.end()
+        if size == 0 or i + size > len(s):
+            return None
+        names.append(s[i:i + size])
+        i += size
+    return "::".join(names), s[i:]
+
+
+def readable_name(mangled):
+    """'Class::method(' as in a ';; Function' line, for a GCC 2.95 mangled method,
+    constructor or destructor name ('Unk7F0F0EF8__5AVlad' -> 'AVlad::Unk7F0F0EF8('),
+    or None."""
+    m = re.fullmatch(r"_\._(\w+)", mangled)  # destructor
+    if m:
+        cls = _mangled_class(m.group(1))
+        return cls and f"{cls[0]}::~{cls[0].rpartition('::')[2]}("
+    m = re.fullmatch(r"(\w*?)__C?((?:Q|\d)\w*)", mangled)  # method, or a constructor when the name is empty
+    if not m:
+        return None
+    cls = _mangled_class(m.group(2))
+    if not cls:
+        return None
+    method = m.group(1) or cls[0].rpartition("::")[2]
+    return f"{cls[0]}::{method}("
+
+
 def extract_function(dump_text, func_query, src=None):
-    """Return the ';; Function ...' section matching `func_query` (substring, regex, or fn_HEX alias)."""
+    """Return the ';; Function ...' section matching `func_query` (mangled name,
+    substring or regex of the ';; Function' line, or fn_HEX alias)."""
     parts = re.split(r"(?=^;; Function )", dump_text, flags=re.M)
     fn_parts = [p for p in parts if p.startswith(";; Function ")]
     queries = [func_query]
+    readable = readable_name(func_query)
+    if readable:
+        queries.append(readable)
     # Also try UnkHEX when given fn_HEX, and check __asm__("...") in src
     m_fn = re.fullmatch(r"fn_([0-9A-Fa-f]{8})", func_query)
     if m_fn:
@@ -147,9 +189,17 @@ def extract_function(dump_text, func_query, src=None):
         hits = [p for p in fn_parts if q in p.split("\n", 1)[0]]
         if hits:
             break
+    if hits and q == readable and len(hits) > 1:
+        # Overloads share Class::method: don't guess which one the mangled name means.
+        names = [h.split("\n", 1)[0] for h in hits]
+        sys.exit(f"rtlinspect: {func_query!r} matches {len(hits)} overloads; pass a longer part of one line:\n  "
+                 + "\n  ".join(names))
     if not hits:
-        rx = re.compile(func_query)
-        hits = [p for p in fn_parts if rx.search(p.split("\n", 1)[0])]
+        try:
+            rx = re.compile(func_query)
+            hits = [p for p in fn_parts if rx.search(p.split("\n", 1)[0])]
+        except re.error:
+            pass  # not a regex either (e.g. 'Foo(int'): report no match below
     if not hits:
         avail = [p.split("\n", 1)[0] for p in fn_parts[-20:]]
         sys.exit(f"rtlinspect: no function matching {func_query!r}.\nLast functions in unit:\n  " + "\n  ".join(avail))
