@@ -467,22 +467,26 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         if (TestGroundStep(vPosition, vDirection, vNext, fStep, a_fStepHeight, uiStepFlags, s_pCollisionCache) != 1) {
             a_rvGoal = vPosition;
             a_rvGoal.y += static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->y;
+            TINT iResult = PROBERESULT_NoGround;
             if (m_oObstruction.m_pObject != TNULL)
-                return ProbeResult(m_oObstruction.m_pObject);
-            return PROBERESULT_NoGround;
+                iResult = ProbeResult(m_oObstruction.m_pObject);
+            return iResult;
         }
         vPosition = vNext;
     }
 
     if (s_bLowerGoal)
         a_rvGoal.y -= static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->y;
+    TINT iResult;
     if (!(TMath::Abs(vPosition.y - a_rvGoal.y) - g_fProbeSkin > 2.0f * a_fStepHeight)) {
         a_rvGoal = vPosition;
         a_rvGoal.y += static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->y;
-        return PROBERESULT_Clear;
+        iResult = PROBERESULT_Clear;
+    } else {
+        a_rvGoal = a_rvStart;
+        iResult = PROBERESULT_Wall;
     }
-    a_rvGoal = a_rvStart;
-    return PROBERESULT_Wall;
+    return iResult;
 }
 
 // Stand-in for a function removed by the linker: its 0.5f and 0.0f
