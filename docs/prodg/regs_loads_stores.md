@@ -1117,3 +1117,12 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   later, is the register set by the `addi` and the array's `this` the copy.
   The original's order came from indexing `m_aEntries[j]` in the inner
   loop too, with no pointer local (Unk7F218EAC `fn_7F219108`).
+- **The reverse of one local for two results: two lookups in one
+  pointer local swap two saved registers.** `pEntry = Find(a); ...
+  pEntry = Find(b); ...` makes one long-lived pseudo, which the allocator
+  ranks below a shorter-lived one (here `pBlock`) and gives the lower
+  register (`r28` for the entry, `r29` for `pBlock`, the original the other
+  way round). A second local for the second lookup
+  (`TUnk7F2AECAC *pKeyEntry = ...`) gave the original's order
+  (TUnk7F20CD9C `fn_7F20CD9C`, 23 differing to 4; the last 4 were the
+  owner's store, written before the black colour's).

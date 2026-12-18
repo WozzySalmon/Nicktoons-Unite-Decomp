@@ -21,7 +21,6 @@
 #include "game/TUnk7F204E20.h"
 #include "game/TUnk7F20E668.h"
 #include "game/TUnk7F203B2C.h"
-#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F2034D0.h"
 #include "game/TUnk7F20BF94.h"
 #include "game/ARandom.h"
@@ -78,8 +77,8 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
     m_pUnkB8 = TNULL;
     m_iUnkC8 = 0;
     m_iUnkCC = 0;
-    m_uiUnkD0 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     m_pUnkBC = a_pOwner;
+    m_uiUnkD0 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
 
     m_pUnkB4 = new TUnk7F20E260();
@@ -99,10 +98,10 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
 
     m_pUnkB8 = new TUnk7F20E260();
     TINT iKey = TUnk80195C40::ms_pSingleton->Unk7F196324(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174);
-    pEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(iKey);
-    m_pUnkB8->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    TUnk7F2AECAC *pKeyEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(iKey);
+    m_pUnkB8->Unk7F20E338((TFLOAT)(pKeyEntry->m_iUnk10 - pKeyEntry->m_iUnk08), (TFLOAT)(pKeyEntry->m_iUnk14 - pKeyEntry->m_iUnk0C));
     m_pUnkB8->SetAttachment(4, 4);
-    m_pUnkB8->Unk7F20E35C(pEntry);
+    m_pUnkB8->Unk7F20E35C(pKeyEntry);
     m_pUnkB8->m_uiFlags &= ~1;
     m_pUnkB8->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD8;
     m_pUnkB8->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD4;

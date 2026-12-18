@@ -417,7 +417,7 @@ config.libs = [
             Object(Matching, "game/TUnk7F20B2E8.cpp"),
             Object(Matching, "game/TUnk7F20BF94.cpp"),
             Object(Matching, "game/TUnk7F20C4B8.cpp"),
-            Object(NonMatching, "game/TUnk7F20CD9C.cpp"),
+            Object(Matching, "game/TUnk7F20CD9C.cpp"),
             Object(Matching, "game/TUnk7F20D7D0.cpp"),
             Object(NonMatching, "game/TUnk7F20DA24.cpp"),
             Object(Matching, "game/TUnk7F20E260.cpp"),
