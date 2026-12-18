@@ -1065,3 +1065,10 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   in code that later died: in `TUnk7F1E7DC8::Unk7F1E8444`,
   `TFLOAT fAlpha = 0.0f;` before an `if`/`else` that assigns `fAlpha` on
   both paths (flow deletes the dead load later; the `lis` copy stays).
+
+- **A member vector's copy with its x word in the fourth register
+  (`r10, r0, r9, r11` for x, y, z, w) and the loads in x, y, z, w order:
+  copy it through a const reference.** `const TVector4 &rPos = m_vPos;
+  TVector4 v(rPos);` instead of `TVector4 v(m_vPos);` (copy-init,
+  assignment and `Set` give `r0, r9, r11, r10` with the stores scheduled
+  w, y, x, z). `AProjectilePopperMine::Unk7F1888E0`'s shield branch.
