@@ -1625,6 +1625,7 @@ game/APhaseSoldier.cpp:
 	.ctors      start:0x7F314BA4 end:0x7F314BA8
 	.dtors      start:0x7F315488 end:0x7F31548C
 	.rodata     start:0x80068FF8 end:0x80069810
+	.bss        start:0x80128ED8 end:0x80128FC8
 
 game/APhaseSoldierBehaviour.cpp:
 	.vmtext     start:0x7F0ED2B0 end:0x7F0EDE60
