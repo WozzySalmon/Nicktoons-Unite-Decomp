@@ -542,8 +542,11 @@ void AMiniFleabot::Unk7F0FD15C()
 
         TVector4 vHit;
         TVector4 vNormal;
+        TFLOAT fDistance = 5.0f;
+        void *pFilter = m_pUnk20;
+        TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
         TVector4 vStart = GetTranslation() + TVector4::VEC_NEGY;
-        if (TUnk801958E8::ms_pSingleton->Unk7F063950(5.0f, m_pUnk20, &vStart, &vHit, &vNormal) == TTRUE) {
+        if (pCollision->Unk7F063950(fDistance, pFilter, &vStart, &vHit, &vNormal) == TTRUE) {
             if (!(TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
@@ -557,9 +560,11 @@ void AMiniFleabot::Unk7F0FD15C()
                 oMatrix.SetTranslation(vHit);
                 m_oModelRefs[1]->Unk7F05BBDC(oMatrix);
 
-                TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
-                TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+                TVector4 vUp;
+                TVector4 vForward;
+                oMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vForward);
                 vForward.Negate3(vForward);
+                oMatrix.GetBasisVector4(BASISVECTOR_UP, vUp);
                 oMatrix.SetBasisVector4(BASISVECTOR_UP, vForward);
                 oMatrix.SetBasisVector4(BASISVECTOR_FORWARD, vUp);
                 m_oModelRefs[0]->Unk7F05BBDC(oMatrix);

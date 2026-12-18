@@ -28,10 +28,12 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   - Near misses written in full: the constructor (register choice around the
     two component searches), `Unk7F082B5C` (one `li r30,0` the original
     loads before the flag test), `Unk7F0FC574` (the jump-target search,
-    630 of 631 instructions, register choice), `Unk7F0FD15C` (the
-    shockwave placement: the swap of the matrix's up and forward rows
-    uses fewer registers in the original), `Unk7F0FD650` (the shockwave
+    630 of 631 instructions, register choice), `Unk7F0FD650` (the shockwave
     damage: the original hoists the class addresses out of the loop).
+  - `Unk7F0FD15C` (the shockwave placement) matches: the distance is a
+    variable, the filter and the collision singleton are read into locals
+    before the start vector, and the two swapped rows are declared first
+    and filled with `GetBasisVector4`.
   - Slot 126 (`Unk7F07BE88`) copies a function-local static vector that is
     zeroed with `memset` before its four floats are stored; a `static
     TVector4` with a constructor gives the same stores without the
