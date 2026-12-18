@@ -188,6 +188,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   substitute a throwaway inline `Copy(dst, src)` in a scratch copy and keep
   the lines where the differing count drops, then give the class a named
   setter (AModelInstance::SetUnk20/SetUnk50, AParticle::SetUnk10/SetUnk20).
+  The throwaway must be a member-style inline: a free
+  `Copy(T &dst, const T &src)` takes the destination's address in the
+  caller and can stay a few dozen instructions off where the member setter
+  matches (TUnk7F053798::Unk7F053968: 39 against 0). To sweep without
+  writing setters, `typedef __typeof__(*p) TP; TSetMem(p, &TP::m_vX, v);`
+  with `template <class P, class C, class T> inline void TSetMem(P *p,
+  T C::*m, const T &v) { p->*m = v; }` compiles like the member setter
+  (ProDG rejects `&__typeof__(*p)::m_vX` without the typedef). Real
+  setters found this way: the TUnk7F16DD94 constructor's four rows,
+  AModelInstance::SetUnk60/70/80, AGoddardISD::SetUnk4D0.
   A by-value parameter gives yet another copy. In a class whose unit emits
   the vtable, declare the setter `TSTRIPPED` and define it `inline` after
   the class, or that unit gets out-of-line copies.
