@@ -1151,3 +1151,22 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   (`TNodeList<T> &rList = m_oList; while (!rList.IsEmpty())
   rList.RemoveHead();`): a reference is a user variable, so the inlines use
   it directly and GCSE reuses the first load (`TUnk7F21D4E8::Shutdown`).
+
+- **An offset-0 store through `base+K` (`stw r30,116(r28)`) where the
+  original stores through the pointer's own register (`stw r30,0(r31)`):**
+  CSE's `find_best_addr` replaces a plain-register address by an
+  equivalent `(plus reg const)` from the same value class (rs6000's
+  `ADDRESS_COST` is 0, and the tie goes to the costlier expression), so a
+  pointer set in the same extended basic block as `p = &obj->m_Member`
+  loses its offset-0 store to `obj+K`. Setting the pointer earlier, before
+  a loop that ends the block, keeps CSE from knowing what it holds there.
+  If the original also reuses that saved register later for an unrelated
+  pointer that doesn't live across a call, the source reused the variable
+  (`TMemory::CreateMemBlockInPlace`: `pHole` set before the free-list loop,
+  later reassigned to the block's last node).
+- **Two saved registers swapped between a reassigned parameter and another
+  local, and the original computes an intermediate straight into the
+  parameter's register (`clrrwi r28,r0,2; subf r28,r27,r28`):** write the
+  assignment as two statements on the parameter (`a_uiSize = (p + a_uiSize)
+  & ~3; a_uiSize -= base;`). The extra set gives it the priority order the
+  original has, and the intermediate lives in it.

@@ -26,6 +26,7 @@ const TCHAR *lbl_80196074 = "_unused";
 const TCHAR *lbl_80196078 = "xxxxxxx";
 const TCHAR *lbl_8019607C = "#MB_uID";
 
+template <> TMemory *TSingleton<TMemory>::ms_pSingleton = TNULL;
 TMutex *TMemory::ms_pGlobalMutex = TNULL;
 
 T2GlobalAllocator lbl_80197624;
@@ -315,6 +316,9 @@ void *TMemory::Realloc(void *a_pMem, TUINT a_uiSize, MemBlock *a_pMemBlock)
     return TNULL;
 }
 
+// pHole is set before the free lists are cleared and is reused for the block's
+// last node (the footer: a node in use, owned by the block, that ends a walk
+// over the regions), as the original's registers show.
 TMemory::MemBlock *TMemory::CreateMemBlockInPlace(void *a_pMem, TUINT a_uiSize, const TCHAR *a_szName)
 {
     TMutexLock oLock(ms_pGlobalMutex);
@@ -323,7 +327,8 @@ TMemory::MemBlock *TMemory::CreateMemBlockInPlace(void *a_pMem, TUINT a_uiSize, 
         return TNULL;
 
     MemBlock *pBlock = (MemBlock *)((TUINT)a_pMem & ~3);
-    a_uiSize = (((TUINT)a_pMem + a_uiSize) & ~3) - (TUINT)pBlock;
+    a_uiSize = ((TUINT)a_pMem + a_uiSize) & ~3;
+    a_uiSize -= (TUINT)pBlock;
     MemBlock *pMemBlock = pBlock;
 
     if (pMemBlock) {
@@ -333,12 +338,12 @@ TMemory::MemBlock *TMemory::CreateMemBlockInPlace(void *a_pMem, TUINT a_uiSize, 
     }
 
     if (a_uiSize != 0) {
+        MemNode *pHole = &pMemBlock->m_RootHole;
         pMemBlock->m_uiTotalSize1 = a_uiSize;
         for (TUINT i = 0; i < 9; i++)
             pMemBlock->m_apHoles[i] = TNULL;
-        pBlock->m_pFirstHole = &pMemBlock->m_RootHole;
+        pBlock->m_pFirstHole = pHole;
 
-        MemNode *pHole = &pMemBlock->m_RootHole;
         TUINT uiHoleSize = a_uiSize - (sizeof(MemBlock) + sizeof(MemNode) - 4);
         pHole->pNextHole = TNULL;
         pHole->pPrevHole = TNULL;
@@ -346,12 +351,12 @@ TMemory::MemBlock *TMemory::CreateMemBlockInPlace(void *a_pMem, TUINT a_uiSize, 
         pHole->uiSize = uiHoleSize;
         pMemBlock->m_apHoles[MapSizeToFreeList(uiHoleSize & ~3)] = pHole;
 
-        MemBlockFooter *pFooter = (MemBlockFooter *)((TUINT)pMemBlock + a_uiSize) - 1;
-        pFooter->m_pBlockOwner = TNULL;
-        pFooter->m_uiUnk4 = 0;
-        pFooter->m_uiUnk1 = 0;
-        pFooter->m_uiSize = GetSingleton()->m_uiGlobalFlags | 1;
-        pFooter->m_pBlockOwner = pBlock;
+        pHole = (MemNode *)((TUINT)pMemBlock + a_uiSize) - 1;
+        pHole->pMemBlock = TNULL;
+        pHole->pPrevHole = TNULL;
+        pHole->pOwner = TNULL;
+        pHole->uiSize = GetSingleton()->m_uiGlobalFlags | 1;
+        pHole->pMemBlock = pBlock;
 
         pBlock->m_pNextBlock = pBlock;
         pBlock->m_uiTotalSize2 = a_uiSize;

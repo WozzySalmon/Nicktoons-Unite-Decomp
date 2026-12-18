@@ -43,14 +43,8 @@ public:
         TCHAR m_szName[52];     // 0x40
         MemNode m_RootHole;     // 0x74
     }; // 0x84
-
-    // The last 0x10 bytes of a block.
-    struct MemBlockFooter {
-        TUINT m_uiUnk1;          // 0x0
-        TUINT m_uiSize;          // 0x4: a size of 0 in use, ends a walk over the regions
-        MemBlock *m_pBlockOwner; // 0x8
-        TUINT m_uiUnk4;          // 0xC
-    };
+    // The last 0x10 bytes of a block are a MemNode in use (pMemBlock is the
+    // block) whose size is 0: it ends a walk over the regions.
 
     struct MemBlockSlot : public TNodeList<MemBlockSlot>::TNode {
         MemBlock *m_pPtr; // 0xC

@@ -30,7 +30,9 @@ public:
 // AMemoryPoolAllocator; the game keeps three at lbl_800E86DC.
 class TUnk800AEA30 : public T2Allocator {
 public:
-    TUnk800AEA30() : m_pMemBlock(TNULL) {}
+    // TSTRIPPED: toshi/TMemory.cpp writes every inline member of this header;
+    // the original has no copy of the constructor.
+    TUnk800AEA30() TSTRIPPED;
 
     virtual void *Malloc(TUINT a_uiSize) { return TMalloc(a_uiSize, m_pMemBlock); }
     virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TMemalign(a_uiAlignment, a_uiSize, m_pMemBlock); }
@@ -44,5 +46,9 @@ public:
 
     TMemory::MemBlock *m_pMemBlock; // 0x4
 };
+
+inline TUnk800AEA30::TUnk800AEA30() : m_pMemBlock(TNULL)
+{
+}
 
 #endif

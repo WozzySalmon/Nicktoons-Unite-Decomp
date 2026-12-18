@@ -5089,6 +5089,8 @@ toshi/TMemory.cpp:
 	.vmtext     start:0x7F29C358 end:0x7F29D968
 	.ctors      start:0x7F315184 end:0x7F315188
 	.rodata     start:0x800AE830 end:0x800AEAD8
+	.sdata      start:0x80196074 end:0x80196088
+	.sbss       start:0x80197624 end:0x80197628
 
 toshi/TPString16.cpp:
 	.vmtext     start:0x7F29D968 end:0x7F29E2B4
