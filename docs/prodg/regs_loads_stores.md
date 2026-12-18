@@ -1041,3 +1041,16 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   TNULL; p = pNext)`: the dead `pNext = TNULL` (removed later by flow) is
   the insn in between. Testing `pFirst` itself (`if (pFirst) { p = pFirst;
   do ... }`) gives `cmpwi; beq; mr` instead.
+
+- **A four-word struct copy in rotated registers (`r11, r10, r0, r9`
+  instead of `r0, r9, r11, r10`) before a call: read the call's object
+  into a local first.** The local allocator gives the copy's four words
+  registers in order of priority, which is higher for a shorter life
+  counted in insns after the first scheduling pass. With
+  `TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;` before the
+  copied vector's declaration, the `pCollision -> r3` move for the call
+  lands between the loads of words 1 and 2, so words 2 and 3 live one insn
+  shorter and are allocated first. The move itself is deleted later
+  (`pCollision` gets `r3`), and the load goes straight into `r3` as with
+  `ms_pSingleton->Call(...)`, so nothing in the final code shows the local
+  (`AProjectileWaterCannon::Unk7F189BE0`).
