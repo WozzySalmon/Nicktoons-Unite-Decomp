@@ -18,21 +18,22 @@ TGUIActionMap::~TGUIActionMap()
 }
 
 // The search and insert are TSortedArray's (OpenBarnyard writes them out).
-// The original materialises `it != End()` as a 0/1 value (subfic/adde/xori)
-// before testing it; no iterator compare form tried gives that.
+// The insert is in the else branch: the condition's End() temporaries are
+// still live there, so the insertion's iterators get new stack slots.
+// NonMatching: the original reads the key in FindInsertionPoint and the item
+// in Insert through a register (addi r5,r1,0x20; mr r27,r5); here both are
+// read with r1 offsets.
 void TGUIActionMap::AddActionMapping(TINT a_iDoodad, TUINT a_uiActions)
 {
-    Mapping oKey;
-    oKey.m_iDoodad = a_iDoodad;
-    TArray<Mapping>::Iterator it = m_aMappings.Find(oKey);
+    TArray<Mapping>::Iterator it = FindDoodad(a_iDoodad);
     if (it != m_aMappings.End()) {
         (*it).m_uiActions |= a_uiActions;
-        return;
+    } else {
+        Mapping oMapping;
+        oMapping.m_iDoodad = a_iDoodad;
+        oMapping.m_uiActions = a_uiActions;
+        m_aMappings.Push(oMapping);
     }
-    Mapping oMapping;
-    oMapping.m_iDoodad = a_iDoodad;
-    oMapping.m_uiActions = a_uiActions;
-    m_aMappings.Push(oMapping);
 }
 
 TINT TGUIActionMap::FindMapping(TINT a_iDoodad) const
