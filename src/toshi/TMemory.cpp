@@ -492,6 +492,11 @@ void TMemory::DebugPrintHALMemInfo(const TCHAR *a_szText)
 {
 }
 
+// Walks every node of the block, then every free list, and checks the links.
+// One exit: each failure clears bResult and jumps to the lock's release (the
+// copies of that are merged after register allocation). The node counter is
+// checked at the end of both branches, pNode walks the free lists too, and an
+// empty list sets bResult again, as in the original.
 TBOOL TMemory::TestMemIntegrity(MemBlock *a_pMemBlock)
 {
     TMutexLock oLock(ms_pGlobalMutex);
@@ -499,17 +504,13 @@ TBOOL TMemory::TestMemIntegrity(MemBlock *a_pMemBlock)
     if (!a_pMemBlock)
         a_pMemBlock = GetSingleton()->m_pGlobalBlock;
 
-    MemInfo oInfo;
-    oInfo.m_uiTotalSize = a_pMemBlock->m_uiTotalSize1;
-    oInfo.m_uiLogicTotalSize = a_pMemBlock->m_uiTotalSize1;
     MemNode *pNode = a_pMemBlock->m_pFirstHole;
+    MemInfo oInfo;
+    TUINT uiTotalSize = a_pMemBlock->m_uiTotalSize1;
+    oInfo.m_uiTotalSize = uiTotalSize;
+    oInfo.m_uiLogicTotalSize = uiTotalSize;
     TUINT uiUnk = (TUINT)pNode - (TUINT)a_pMemBlock - 88;
     TUINT uiMaxNodes = a_pMemBlock->m_uiTotalSize1 / 12;
-    TBOOL bFoundProcess = TFALSE;
-    TBOOL bResult = TTRUE;
-    oInfo.m_uiSmallestHole = (TUINT)-1;
-    oInfo.m_uiLargestHole = 0;
-    oInfo.m_uiLogicTotalUsed = uiUnk;
     oInfo.m_uiTotalSize = 0;
     oInfo.m_uiTotalFree = 0;
     oInfo.m_uiLogicTotalFree = 0;
@@ -517,19 +518,26 @@ TBOOL TMemory::TestMemIntegrity(MemBlock *a_pMemBlock)
     oInfo.m_iNumHoles = 0;
     oInfo.m_iNumProcesses = 0;
     oInfo.m_uiSmallestProcess = (TUINT)-1;
+    oInfo.m_uiSmallestHole = (TUINT)-1;
     oInfo.m_uiLargestProcess = 0;
+    oInfo.m_uiLargestHole = 0;
     oInfo.m_uiUnk3 = uiUnk;
     oInfo.m_uiUnk4 = uiUnk;
+    oInfo.m_uiLogicTotalUsed = uiUnk;
+    TBOOL bFoundProcess = TFALSE;
+    TBOOL bResult = TTRUE;
 
-    while ((pNode->uiSize & ~3) != 0) {
+    while (GetNodeSize(pNode) != 0) {
+        TUINT uiSize = GetNodeSize(pNode);
         oInfo.m_uiLogicTotalUsed += sizeof(MemBlock) - sizeof(MemNode);
-        TUINT uiSize = pNode->uiSize & ~3;
 
         if (IsProcess(pNode)) {
             if (!bFoundProcess)
                 bFoundProcess = TTRUE;
-            if (pNode->pMemBlock != a_pMemBlock)
-                return TFALSE;
+            if (pNode->pMemBlock != a_pMemBlock) {
+                bResult = TFALSE;
+                goto end;
+            }
             oInfo.m_iNumProcesses++;
             oInfo.m_uiTotalUsed += uiSize;
             oInfo.m_uiLogicTotalUsed += uiSize;
@@ -537,6 +545,10 @@ TBOOL TMemory::TestMemIntegrity(MemBlock *a_pMemBlock)
                 oInfo.m_uiLargestProcess = uiSize;
             if (uiSize < oInfo.m_uiSmallestProcess)
                 oInfo.m_uiSmallestProcess = uiSize;
+            if (--uiMaxNodes == 0) {
+                bResult = TFALSE;
+                goto end;
+            }
         }
         else {
             oInfo.m_iNumHoles++;
@@ -545,37 +557,61 @@ TBOOL TMemory::TestMemIntegrity(MemBlock *a_pMemBlock)
                 oInfo.m_uiLargestHole = uiSize;
             if (uiSize < oInfo.m_uiSmallestHole)
                 oInfo.m_uiSmallestHole = uiSize;
+            if (--uiMaxNodes == 0) {
+                bResult = TFALSE;
+                goto end;
+            }
         }
-
-        if (--uiMaxNodes == 0)
-            return TFALSE;
 
         MemNode *pPrev = pNode;
-        pNode = (MemNode *)((TUINT)pNode + 0xC + uiSize);
-        if (pNode->pOwner != pPrev && (pNode->uiSize & ~3) != 0)
-            return TFALSE;
-    }
-
-    TINT iNumListedHoles = 0;
-    uiMaxNodes = a_pMemBlock->m_uiTotalSize1 / 12;
-
-    for (TUINT i = 0; i < 9; i++) {
-        TINT iIndex = 0;
-        bResult = TTRUE;
-        for (MemNode *pHole = a_pMemBlock->m_apHoles[i]; pHole != TNULL; pHole = pHole->pNextHole) {
-            if (IsProcess(pHole))
-                return TFALSE;
-            if (iIndex != 0 ? pHole->pPrevHole->pNextHole != pHole : pHole->pPrevHole != TNULL)
-                return TFALSE;
-            iNumListedHoles++;
-            iIndex++;
-            if (--uiMaxNodes == 0)
-                return TFALSE;
+        pNode = (MemNode *)pNode->GetDataRegionStart();
+        pNode = (MemNode *)((TUINT)pNode + uiSize);
+        if (pNode->pOwner != pPrev && GetNodeSize(pNode) != 0) {
+            bResult = TFALSE;
+            goto end;
         }
     }
 
-    if (iNumListedHoles != oInfo.m_iNumHoles)
-        return TFALSE;
+    {
+        TINT iNumListedHoles = 0;
+        uiMaxNodes = a_pMemBlock->m_uiTotalSize1 / 12;
+
+        for (TUINT i = 0; i < 9; i++) {
+            TINT iIndex = 0;
+            pNode = a_pMemBlock->m_apHoles[i];
+            if (pNode == TNULL) {
+                bResult = TTRUE;
+                continue;
+            }
+            for (; pNode != TNULL; pNode = pNode->pNextHole) {
+                if (IsProcess(pNode)) {
+                    bResult = TFALSE;
+                    goto end;
+                }
+                if (iIndex != 0) {
+                    if (pNode->pPrevHole->pNextHole != pNode) {
+                        bResult = TFALSE;
+                        goto end;
+                    }
+                }
+                else if (pNode->pPrevHole != TNULL) {
+                    bResult = TFALSE;
+                    goto end;
+                }
+                iNumListedHoles++;
+                iIndex++;
+                if (--uiMaxNodes == 0) {
+                    bResult = TFALSE;
+                    goto end;
+                }
+            }
+        }
+
+        if (iNumListedHoles != oInfo.m_iNumHoles)
+            bResult = TFALSE;
+    }
+
+end:
     return bResult;
 }
 

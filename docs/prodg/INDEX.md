@@ -448,6 +448,9 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1263` — Pointer copy before a counted loop's entry test instead of after: `p[i]` instead of `*p++` (strength reduction sets it in the preheader)
 - `loops_branches_sched.md:1270` — Early test's `return TFALSE` placed after the final return's code: `if (x) { ...; return y; } return TFALSE;`
 - `loops_branches_sched.md:1275` — An assignment's `this != &other` test hoisted out of a loop into a saved CR (`mfcr` before, `mtcrf` inside): `Iterator itNext = ++it;`, not `++it; Iterator itNext = it;`
+- `loops_branches_sched.md:1288` — Original enters a `while` loop with `b TEST`, here the test is copied to the top: compute other values before the test so the copy gets the bottom test's registers (the last jump pass merges it back)
+- `loops_branches_sched.md:1299` — One lock release, result in a saved register, failures as `beq NEXT; b FAIL`: `{ bResult = TFALSE; goto end; }` at each failure
+- `loops_branches_sched.md:1307` — A later loop's pointer in an earlier loop's register and allocated last: the source reused the earlier variable
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

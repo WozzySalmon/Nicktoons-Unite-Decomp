@@ -1284,3 +1284,30 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `loopdump.sh` prints it with lifetime 1, "not desirable") and the
   function is 4 instructions shorter (Unk7F218EAC `fn_7F219108`, 151
   differing to 0).
+
+- **A `while` loop the original enters with `b TEST` (test only at the
+  bottom), with an equality test: free the test's registers before it.**
+  jump.c copies the bottom test to the loop's top; the last jump pass turns
+  the copy back into `b TEST` only when the copy and the bottom test got
+  the same hard registers (`lwz r0; clrrwi. r9,r0,2` both times). In
+  TMemory::TestMemIntegrity the `uiMaxNodes = size / 12` chain
+  (`lwz; mulhwu; srwi; mtctr`) was written after the struct stores, so
+  sched1 overlapped it with the copied test and the copy got other
+  registers (the test stayed at the top and the whole entry block was
+  scheduled differently: 144 differ). Computing it right after the values
+  it starts from gave the original's `b TEST` and its entry block (41).
+- **One exit through a flag: `{ bResult = TFALSE; goto end; }` at each
+  failure.** Signs: one call of the lock's destructor, the result kept in a
+  saved register across it (`li r31,0` before the call, `mr r3,r31`
+  after), and failures as `beq NEXT; b FAIL` pairs: each site's
+  `li r31,0; b end` is merged into one copy by cross-jumping after
+  register allocation, too late for the `if` to be inverted into one
+  `bne FAIL`. `return TFALSE` instead gives a destructor call per return
+  and `li r3,0` after it; a shared `fail:` label gives `bne FAIL`.
+- **A later loop's pointer in the same register as an earlier loop's, and
+  allocated after every other variable of its loop: it is the same
+  variable.** Reusing `pNode` (the first loop's node) for the free-list
+  walk gave it the whole function's live range, so global-alloc's priority
+  put it last (r7, as in the original); a new `pHole` came first (r11) and
+  rotated r7-r11 in the second loop (TestMemIntegrity, `tools/varmerge.py
+  --reuse` looks for this).
