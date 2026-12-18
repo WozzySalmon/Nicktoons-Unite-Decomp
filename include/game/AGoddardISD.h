@@ -41,6 +41,8 @@ public:
     void Unk7F0E9BCC();
     void Unk7F0E9C18(TINT a_iUnk);
     void Unk7F0EA0B8(TINT a_iUnk);
+    // Inline: the copy reads the vector from its frame slot (Unk7F0E9270).
+    void SetUnk4D0(const TVector4 &a_rVec) TSTRIPPED;
 
     TINT m_iUnk400; // 0x400
     TINT m_iUnk404; // 0x404
@@ -58,5 +60,7 @@ public:
     TINT m_iSound4F4; // 0x4F4
     TUINT8 m_aUnk4F8[0x8]; // 0x4F8..0x4FF
 };
+
+inline void AGoddardISD::SetUnk4D0(const TVector4 &a_rVec) { m_vUnk4D0 = a_rVec; }
 
 #endif

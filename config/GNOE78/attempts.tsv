@@ -2934,3 +2934,6 @@ Unk7F18870C__21AProjectilePopperMine	game/AProjectilePopperMine	7F18870C	claude	
 Unk7F13D4A4__10APropTrampPC9TMatrix44PC8TVector4PCc	game/APropTramp	7F15CFA0	claude	2026-12-17	matched	slot 81 has three parameters, not four: AWorldPropAnimated's version never reads r7 and both callers leave r7 unset (it holds the matrix copy's source pointer); with the fourth argument gone the copy takes r7/r12 as the original
 Unk88__15APropPickupableP8TVector4T1PCcii	game/APropPickupable	7F168AB8	claude	2026-12-17	matched	same cause as APropTramp::Unk7F13D4A4: AWorldPropAnimated slot 81 called with three arguments
 Unk7F084708__11ACalamitous	game/ACalamitous	7F1152B4	claude	2026-12-17	matched	loop counter back to TINT: matches now (earlier TUINT pick predates the TRef copy change)
+FindMapping__C13TGUIActionMapi	game/TGUIActionMap	7F25F878	claude	2026-12-17	nochange	original slots: it 8, key 0x10, Find temp 0x18, End() reuses key+Find slots (key is a freed temp) and End's temp stores one zero; Find(Mapping(k)) temp, scoped oKey, direct-init: 82-95 differ vs 36
+fn_7F0650D0	game/Unk7F064A8C	7F0650D0	claude	2026-12-17	closer	sweep TINT->TUINT loop counters: k as TUINT (gap 0)
+Unk7F0E9270__11AGoddardISDf	game/AGoddardISD	7F0E9270	claude	2026-12-17	matched	inline SetUnk4D0 (copy reads the frame) + dynamically initialised local static (guard _.tmp_0 in .sbss)

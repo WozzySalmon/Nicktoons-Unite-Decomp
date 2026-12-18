@@ -212,12 +212,8 @@ void AGoddardISD::Unk7F083C50()
 
 void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
 {
-    static TFLOAT s_fAttackRatio = 0.0f;
-    static TINT s_bAttackRatioInitialised = 0;
-    if (s_bAttackRatioInitialised == 0) {
-        s_bAttackRatioInitialised = 1;
-        s_fAttackRatio = g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] / g_pUnk80195B4C->m_pUnk4->m_afUnk0[4];
-    }
+    // Set on the first call (the compiler's guard flag, .sbss).
+    static TFLOAT s_fAttackRatio = g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] / g_pUnk80195B4C->m_pUnk4->m_afUnk0[4];
     TMatrix44 oBoneMatrix;
     TVector4 vDirection;
     {
@@ -248,7 +244,7 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
         m_oComponents.m_pMotor->Unk25(vDirection);
         TVector4 vEnd;
         Unk7F0E9A24(vStart, m_vUnk420, vEnd);
-        m_vUnk4D0 = vEnd;
+        SetUnk4D0(vEnd);
         m_oUnk430.Unk7F1DD090(vStart, a_fDeltaTime);
         break;
     }
