@@ -266,7 +266,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_fUnk440 -= a_fDeltaTime;
         if (!(m_fUnk440 >= 0.0f) &&
             ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->m_iUnk120 != 3) {
-            ((AJellyFishHarvesterBehaviour *)m_oComponents.GetBehaviour())->Unk7F0E7DB8(3);
+            ((AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour)->Unk7F0E7DB8(3);
             FindComponent<AJellyFishHarvesterSchedule>()->Unk7F1C1548(0x43);
         }
     } else {
@@ -309,7 +309,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if (pEntity->Unk7F0846BC() && pEntity->m_iUnk2B4) {
                 reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
             } else if (pEntity->Unk7F0846AC()) {
-                pEntity->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
+                pEntity->FindComponent<APlayerInputComponent>()->SetUnk64(1);
             }
         } else {
             pEntity->FindComponent<AAISchedule>()->SetUnk10(0);
@@ -334,7 +334,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
                         !Unk7F0E5EA0(pChar))
                         Unk7F0E5A24(pChar);
                 }
-            } else if (pResults[j].m_pEntity->GetClass()->IsA(&APropInteractable::ms_oClass)) {
+            } else if (pResults[j].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
                 pResults[j].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x52, &m_vTranslation);
             } else if (pResults[j].m_pEntity->IsA(&APropBomb::ms_oClass)) {
                 APropBomb *pBomb = static_cast<APropBomb *>(pResults[j].m_pEntity);
@@ -345,8 +345,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
     } else if (Unk7F084624() == 0x48) {
         if (!(m_fUnk43C <= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk38)) {
             Unk7F0E5FD8();
-            m_fUnk43C = 0.0f;
-            m_fUnk438 = 0.0f;
+            m_fUnk43C = m_fUnk438 = 0.0f;
         } else {
             m_fUnk43C += a_fDeltaTime;
         }
