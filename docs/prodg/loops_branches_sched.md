@@ -251,7 +251,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the float between the second and third pointer. AEntityHash's
   `Unk7F075B94(key, count, radius, callback, int, int, int)` (the radius
   had been declared last) matched fn_7F1E03A8 and fixed AEnemy's call
-  setup, with all 40 other calling units unchanged.
+  setup, with all 40 other calling units unchanged. A parameter the
+  function never reads gets no copy, so only the calls place it: try it at
+  every position and keep the ones where all callers match
+  (AGUIDisplayContext's `Unk7F032008` int, unused, had been declared first;
+  any place after the second float matched the 5 KB Unk7F0330B4).
 - **Strength reduction is a size test too (`-dL` shows it).** `loop.c`
   turns an index product (a "giv" such as `i * 8 + 8`) into its own
   register, increased each pass, only if `lifetime * threshold * (benefit
