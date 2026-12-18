@@ -269,6 +269,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   pointer (Unk7F1E28BC `fn_7F1E29F0`: `TUnk7F1DE9D0 &rBeam =
   m_aoBeams[i].m_oBeam; rBeam.m_vUnk40 = Unk7F1E3000(i);`), which with a
   plain array stayed a second loop pointer whatever the spelling.
+  When the T2Array member fixes one function but makes another much worse,
+  rework the other under the T2Array instead of giving it up: ANTCharEntity's
+  destructor needed `m_apUnk2A0` as a T2Array (loop index register), and
+  Unk7F07EC88 then went from 11 to 195 differing until its second iterator
+  was copied from the first (`Iterator itPrev = it;` instead of a second
+  `m_apUnk2A0[i]->Begin()`), which matched it.
 
 <!-- archive: L772-L792 -->
 - **Interblock scheduling depends on the loop's size; `tools/scheddump.sh`
