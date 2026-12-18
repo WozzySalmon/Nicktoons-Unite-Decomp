@@ -135,4 +135,14 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `Container::GetNbEntries()`/`GetEntries()`, the bone read through a mesh
   pointer in an inner block, `pCollision` made before the flags are
   cleared, `pFaces[i]`, and F5C's body inside `if (GetContactStatus())`.
+- `fn_7F0650D0` (99.9%): one counter `i` for both hit loops (signed;
+  the middle erase loop has its own `j`), `oMatrix.TransformVector`, the
+  group read through `m_poElements` in both loops, and the final record
+  stored in field order. Left: the erase loop sets up the iterator
+  constructor's arguments `r4, r5, r3`; the original sets `r3` first.
+  `tools/schedrank.py` says key 4 decides: the `r4` setup has one more
+  dependent (the erase call's own `r4` setup) because the constructor call
+  sets `r3` (2.95 constructors return `this`), so the erase call's `mr
+  r3,r18` depends on the call rather than on the first `r3` setup. A named
+  iterator is worse (10 differ).
 

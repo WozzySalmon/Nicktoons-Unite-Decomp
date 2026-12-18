@@ -729,7 +729,7 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
     Unk7F067DE0Bone(a_pList, pCollision->m_iBoneID, &oMatrix);
     {
         TVector4 vCentre = m_vUnk00;
-        TMatrix44::TransformVector(vCentre, oMatrix, vCentre);
+        oMatrix.TransformVector(vCentre);
         TFLOAT fNear;
         TFLOAT fFar;
         if (!TMath::RayVsCircle3D(*(TVector3 *)a_pStart, *(TVector3 *)a_pDirection, *(TVector3 *)&vCentre, m_fUnk10, fNear, fFar))
@@ -761,8 +761,9 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
         TINT iHits = ((TUnk80195910Query *)lbl_80195910)->m_iUnk94 >> 2;
         TFLOAT fBest = *a_pfDistance;
         TINT iBest = -1;
-        for (TINT k = 0; k < iHits; k++) {
-            TUnk80195910Hit *pHit = &((TUnk80195910Query *)lbl_80195910)->m_pUnk98[k];
+        TINT i;
+        for (i = 0; i < iHits; i++) {
+            TUnk80195910Hit *pHit = &((TUnk80195910Query *)lbl_80195910)->m_pUnk98[i];
             TFLOAT fHit = pHit->m_fUnk4;
             if (!(fHit >= fBest)) {
                 TINT iFace = pHit->m_iUnk0;
@@ -778,9 +779,9 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
         }
         if (iBest != -1) {
             if (a_pHits) {
-                for (TINT i = 0; i < a_pHits->Unk7F00FCA4(); i++) {
-                    if (!(a_pHits->m_aHits[i].m_fUnkC <= fBest)) {
-                        a_pHits->Unk7F0675DC(TUnk7F063540HitsIterator(a_pHits, i));
+                for (TINT j = 0; j < a_pHits->Unk7F00FCA4(); j++) {
+                    if (!(a_pHits->m_aHits[j].m_fUnkC <= fBest)) {
+                        a_pHits->Unk7F0675DC(TUnk7F063540HitsIterator(a_pHits, j));
                     }
                 }
             }
@@ -788,11 +789,13 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
             bFound = TFALSE;
         }
         if (a_pHits) {
-            for (TUINT k = 0; k < iHits; k++) {
-                TUnk80195910Hit *pHit = &((TUnk80195910Query *)lbl_80195910)->m_pUnk98[k];
+            for (i = 0; i < iHits; i++) {
+                TUnk80195910Hit *pHit = &((TUnk80195910Query *)lbl_80195910)->m_pUnk98[i];
                 TFLOAT fHit = pHit->m_fUnk4;
                 TINT iGroup = pGroupData->Unk7F2A4EE0(pHit->m_iUnk0);
-                if (pGroupData->m_vecCollGroups[iGroup].uiUnk3 & a_iMask) {
+                TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
+                TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
+                if (pGroup->uiUnk3 & a_iMask) {
                     TUnk7F0649Hit *pRecord = a_pHits->Unk7F00FCAC();
                     pRecord->m_iUnk0 = (TINT)a_pList;
                     pRecord->m_iUnk4 = m_iUnk18;
@@ -803,8 +806,8 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
             if (bFound) {
                 TUnk7F0649Hit *pRecord = a_pHits->Unk7F00FCAC();
                 pRecord->m_iUnk0 = (TINT)a_pList;
-                pRecord->m_iUnk8 = iBest;
                 pRecord->m_iUnk4 = m_iUnk18;
+                pRecord->m_iUnk8 = iBest;
                 pRecord->m_fUnkC = fBest;
             }
         }
@@ -1186,7 +1189,8 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
 
         TUnk7F066A50Hit oHit;
         TPlane oPlane;
-        for (TINT i = 0; i < iCount; i++) {
+        TINT i;
+        for (i = 0; i < iCount; i++) {
             TINT iFace = pFaces[i];
             pCollision->Unk7F2A4F5C(iFace, oHit.m_apVertices);
             oPlane.Unk7F2948EC(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
@@ -1212,8 +1216,8 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
         TFLOAT fNearest = g_fMaxFloat;
         TFLOAT fClosest = fNearest;
         TINT iSize = oHits.Size();
-        for (TINT j = 0; j < iSize; j++) {
-            TUnk7F066A50Hit &rHit = oHits.m_aItems[j];
+        for (i = 0; i < iSize; i++) {
+            TUnk7F066A50Hit &rHit = oHits.m_aItems[i];
             TVector4 vFrom = vStart;
             TVector4 vHitNormal;
             vHitNormal.Set(rHit.m_vPlane.AsVector3());
