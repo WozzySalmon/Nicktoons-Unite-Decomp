@@ -1218,6 +1218,13 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   AEnemy::Unk7F0C00D4 from 202 to 18. So when the original keeps a
   member's loads after stack stores (or its stores before stack loads),
   look for an inline called on the member, and drop pointer locals to it.
+  The reverse holds too: when the original moves a load through the
+  member's register above stack stores and yours keeps it behind them, the
+  original had the address in a flagged register first. ADoomsdayTrooper::
+  Unk7F0D0AF4 calls `GetMotor()` and `GetNavigator()` on `m_oComponents`;
+  with `TUnk7F074AC0 &rComponents = m_oComponents;` used for both (and for
+  `m_pMotor`) the navigator load goes before the goal's stores as in the
+  original (5 -> 0).
 
 ## A field store with its own loop pointer: `(a + i)->field`
 
