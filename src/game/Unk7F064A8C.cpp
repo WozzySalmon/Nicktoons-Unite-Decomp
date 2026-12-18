@@ -771,7 +771,7 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
             bFound = TFALSE;
         }
         if (a_pHits) {
-            for (TINT k = 0; k < iHits; k++) {
+            for (TUINT k = 0; k < iHits; k++) {
                 TUnk80195910Hit *pHit = &((TUnk80195910Query *)lbl_80195910)->m_pUnk98[k];
                 TFLOAT fHit = pHit->m_fUnk4;
                 TINT iGroup = pGroupData->Unk7F2A4EE0(pHit->m_iUnk0);
@@ -1364,7 +1364,7 @@ TBOOL TUnk7F064C68::Unk7F065F5C(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
     // matches but is not written (no padding locals); see
     // docs/prodg_notes.md "Frame gaps".
     TVector4 vNormal;
-    for (TINT i = 0; i < iCount; i++) {
+    for (TUINT i = 0; i < iCount; i++) {
         void *apVertices[3];
         TINT iFace = *pFaces++;
         pCollision->Unk7F2A4F5C(iFace, apVertices);
