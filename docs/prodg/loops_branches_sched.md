@@ -1066,6 +1066,21 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   then isn't in the join's block, so a load there whose address may alias
   it (another base register) is free to go first (1 -> 0, unit linked).
 
+- **Registers of values live across a loop swapped, with the code the same:
+  the loop was longer before cross-jumping.** Global-alloc takes pseudos in
+  order of `floor_log2(refs) * refs / live_length * 10000`, cut to an
+  integer, then by pseudo number. Five class addresses hoisted out of a loop
+  (`lis`, one use each) had live lengths 330, 328, ... 322 (2 per insn), so
+  the first two got priorities 90 and 91 and were allocated in the wrong
+  order. In the original, two of the `else if` branches had the same body
+  (`else if (IsA(&AShield::ms_oClass)) { X } else if
+  (IsA(&APropInteractable::ms_oClass)) { X }`, here written as one `||`
+  test): cross-jumping merges the copies after allocation, so the final code
+  is the same, but the longer loop (lengths 364 and 362) gives both 82 and
+  the lower pseudo number wins (AProjectileAirBlastGrenade `Unk7F179210`). The live lengths are the
+  "Register N used R times across L insns" lines of `-dl`; a permuter result
+  that adds a dead statement (a self-assignment) is a sign of this.
+
 - **Packing four float channels: convert into locals first when the last
   channel's `lwz` comes earlier.** In `(TINT)(r * 255.0f) << 24 | (TINT)(g *
   255.0f) << 16 | (TINT)(b * 255.0f) << 8 | (TINT)(a * 255.0f)` the RTL
