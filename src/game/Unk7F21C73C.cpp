@@ -419,7 +419,7 @@ void TUnk7F21D4E8::Unk7F21D8F0()
 {
     TINT i;
     ASysShader *pShader = ASysShader::ms_pSingleton;
-    if (lbl_80195E00 < m_oListA14.Count()) {
+    if (m_oListA14.Count() > lbl_80195E00) {
         while (m_oListA14.Count() > lbl_80195E00) {
             TUnkFxNodeA *pNode = m_oListA14.RemoveHead();
             if (pNode)
