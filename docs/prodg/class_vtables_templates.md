@@ -17,7 +17,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   with an empty slot 0 (RTTI off) and an empty closing entry after the last
   slot, so a vtable is `8 * (slots + 2)` bytes (a class whose only virtual is
   its destructor has a 0x18-byte vtable; an 8-byte zero after the last
-  function is that closing entry, not a null slot). Dump original vtables from
+  function is that closing entry, not a null slot; dtk sometimes splits it
+  off as an unreferenced 8-byte `lbl_`, and `tools/vtcheck.py` then says
+  "N words, original N-2": give the vtable the full size and drop the
+  label). Dump original vtables from
   `build/GNOE78/asm/auto_05_*_rodata.s` and declare every virtual function in
   order so the vtable layout and destructor slot match.
 
