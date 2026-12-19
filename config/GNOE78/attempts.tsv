@@ -3237,3 +3237,5 @@ _._11PProperties	toshi/PProperties	7F285738	claude	2026-12-18	matched	list as TQ
 Sort__11PProperties	toshi/PProperties	7F285CF4	claude	2026-12-18	matched	TQList::Push for the tail link (InsertBefore order) and RemoveHead: 2 -> 0; unit linked
 Unk01__12TUnk7F1CBB30	game/TUnk7F1CBB30	7F1CBC00	claude	2026-12-18	nochange	second slider block through a static inline AddSlider helper (record as the inline's local): 517 insns, the colour fields stay frame-relative (noreg 40, was 15)
 Unk7F084654__18APropGeneratorMain	game/APropGeneratorMain	7F12DA50	claude	2026-12-18	matched	was Unk7F12DA50 (non-virtual); vtable slot 35 points at it and it calls the base's slot 35 first: it is the slot-35 override
+Unk7F01AB70__12TUnk801959B8f	game/TUnk801959B8	7F01AB70	claude	2026-12-18	closer	67 -> 31 (frame now 72 as the original): the alpha byte's int reuses iMax (varmerge --dead). Left: registers only; colour words reused for the results, OR order, stmtswap (176 moves): no better
+fn_7F065644	game/Unk7F064A8C	7F065644	claude	2026-12-18	closer	the hit count reuses iCount (varmerge --dead): count gap 7 -> 6; the same in fn_7F066200 (308 -> 306) and fn_7F066A50 (397 -> 395)

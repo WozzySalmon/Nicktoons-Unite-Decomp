@@ -956,12 +956,12 @@ TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLO
     }
 
     TINT iHits = 0;
-    TINT iSize = oHits.Size();
+    iCount = oHits.Size();
     TINT iGroup = -1;
     TVector4 vSum = TVector4::VEC_ZERO;
     TFLOAT fDepth = 0.0f;
     TPlane oPlane2;
-    for (TINT j = 0; j < iSize; j++) {
+    for (TINT j = 0; j < iCount; j++) {
         oPlane2.Unk7F2948EC(*(TVector3 *)oHits.At(j).m_apVertices[0], *(TVector3 *)oHits.At(j).m_apVertices[1],
                             *(TVector3 *)oHits.At(j).m_apVertices[2]);
         TFLOAT fDistance = TMath::Abs(TVector3::DotProduct(vCentre.AsVector3(), oPlane2.m_Normal) - oPlane2.m_fDistance);
@@ -1076,9 +1076,9 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
             oHits.Push(oHit);
         }
 
-        TINT iSize = oHits.Size();
+        iCount = oHits.Size();
         TVector4 vPoint;
-        for (TINT j = 0; j < iSize; j++) {
+        for (TINT j = 0; j < iCount; j++) {
             TUnk7F065644Hit &rHit = oHits.m_aItems[j];
             vPoint = vCentre;
             TFLOAT fOldTime = *a_pfTime;
@@ -1216,8 +1216,8 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
         TFLOAT fTime = *a_pfTime;
         TFLOAT fNearest = g_fMaxFloat;
         TFLOAT fClosest = fNearest;
-        TINT iSize = oHits.Size();
-        for (i = 0; i < iSize; i++) {
+        iCount = oHits.Size();
+        for (i = 0; i < iCount; i++) {
             TUnk7F066A50Hit &rHit = oHits.m_aItems[i];
             TVector4 vFrom = vStart;
             TVector4 vHitNormal;
