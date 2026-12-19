@@ -147,6 +147,12 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      `--split` tries `TYPE x = a OP b;` as `TYPE x = a; x OP= b;`;
      `--dead` tries assigning to an earlier variable of the same type
      that is no longer used instead of declaring a new one.
+   - To see which compiler pass is behind a near miss, run
+     `tools/flagdiag.py [--unit UNIT] [--flags=F1,F2]` (after `ninja`): it
+     compiles every unmatched function with each diagnostic flag
+     (`-fno-cse-follow-jumps`, `-fno-sched-interblock`, `-g`, ...) and lists
+     the ones a flag matches or brings closer (`--versions` does the same
+     with each ProDG version). Diagnosis only: the flags break matched units.
    - For register or order differences that resist that, run decomp-permuter:
      `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
      `nice 19` using `permute_fast`'s COW fork-server; handles `new`/`delete`,
