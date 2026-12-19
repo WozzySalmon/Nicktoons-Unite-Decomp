@@ -3378,3 +3378,4 @@ Unk7F01BE10__16AFloatHudElement	game/AFloatHudElement	7F01BE10	claude	2026-12-19
 fn_7F22403C	game/Unk7F2220F8	7F22403C	claude	2026-12-19	nochange	sweep --noreg: case 3's if/else inverted gave noreg 137 -> 103 but objdiff 81.64 -> 81.09%, not kept
 fn_7F234604	game/AParticleEmitterMesh	7F234604	claude	2026-12-19	closer	sweep --noreg --objdiff: if (fMax == fMin): 358 -> 357 differ, objdiff 99.778 -> 99.792%
 Unk7__22AParticleEmitterSpritef	game/AParticleEmitterSprite	7F236C1C	claude	2026-12-19	closer	sweep --noreg --objdiff: if (fMax == fMin): 290 -> 289 differ, objdiff 99.711 -> 99.727%
+fn_7F290F14	toshi/TMath	7F290F14	claude	2026-12-19	matched	the point deltas vecPoint[iAxis1] - a_rcStart[iAxis1] and [iAxis2] as locals before fDist: both iAxis*4 shifts then come before vecSegment's operator[] this-copy in the loop body, so the loop pass hoists them first and the copy's source (r27) conflicts with them (5 -> 0)

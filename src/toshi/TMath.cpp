@@ -624,8 +624,12 @@ TBOOL TMath::SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a
         vecPoint.Set(rcVertex);
         vecPoint.Add(rcEdgeDir * ((fPlaneD - fVertexDist) / fEdgeDot));
 
-        TFLOAT fDist = (vecSegment[iAxis1] * (vecPoint[iAxis2] - a_rcStart[iAxis2]) -
-                        vecSegment[iAxis2] * (vecPoint[iAxis1] - a_rcStart[iAxis1])) /
+        // The point relative to the start, in the two kept axes. Taking these
+        // first computes both axis offsets before vecSegment's first operator[]
+        // copies its address (the order the loop pass hoists them in).
+        TFLOAT fDelta1 = vecPoint[iAxis1] - a_rcStart[iAxis1];
+        TFLOAT fDelta2 = vecPoint[iAxis2] - a_rcStart[iAxis2];
+        TFLOAT fDist = (vecSegment[iAxis1] * fDelta2 - vecSegment[iAxis2] * fDelta1) /
                        (vecSegment[iAxis1] * a_rcDirection[iAxis2] - vecSegment[iAxis2] * a_rcDirection[iAxis1]);
 
         if (fDist < 0.0f)
