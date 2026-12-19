@@ -151,19 +151,17 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
         m_iUnk48 = 1;
     if (m_iUnk50 != 0)
         return;
-    TUnk7F1ABBCCVisible *pVisible = &m_oVisible;
-    Unk7F1AC4F8(pVisible, a_pUnk);
-    TUnk7F1ABBCCVisible *pList = pVisible;
-    if (pList->Size() == 0)
+    Unk7F1AC4F8(&m_oVisible, a_pUnk);
+    if (m_oVisible.Size() == 0)
         return;
-    TUnk7F1ACA78 **ppArea = pList->m_apItems;
-    for (i = 0; i < pList->Size(); i++) {
+    TUnk7F1ACA78 **ppArea = m_oVisible.m_apItems;
+    for (i = 0; i < m_oVisible.Size(); i++) {
         if (*ppArea++ == m_pCurrent)
             return;
     }
-    if (pList->Size() != 1)
+    if (m_oVisible.Size() != 1)
         return;
-    TUnk7F1ACA78 *pNew = pList->m_apItems[0];
+    TUnk7F1ACA78 *pNew = m_oVisible.m_apItems[0];
     TUnk7F1ACBStack *pOldNames = pNew->GetNames();
 
     // Lets go of the pieces the new area doesn't list.
