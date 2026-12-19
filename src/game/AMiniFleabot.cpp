@@ -616,8 +616,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
     m_oModelRefs[1]->m_vUnk20 = vScale;
 
     TFLOAT fRadius = m_fUnk48C * 0.44f;
-    TVector4 vSphere;
-    vSphere = m_vTranslation;
+    TVector4 vSphere = m_vTranslation;
     vSphere.w = fRadius;
     TUINT32 uiCount;
     AEntityHashResult *apFound =
