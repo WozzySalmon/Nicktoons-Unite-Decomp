@@ -122,6 +122,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (...) return v; }`, the facing's slot is free again and the body's
   vectors move down a slot. Stack slot reuse in a function is a strong hint
   about where temporaries and block-scoped variables were.
+- **The same with a temporary that nothing writes (tested, ProDG 3.7):**
+  a `TVector4()` made with the empty default constructor in an `if`
+  condition (in a test, a default argument `const TVector4 & = TVector4()`
+  of an inline wrapper around the ray cast) takes a free 16-byte slot and
+  no instruction touches it; it stays busy through the body's first
+  statement, so a vector declared there gets a fresh slot and the next
+  local reuses the busy one. That is the layout of TUnk7F1DB3D8
+  `fn_7F1DBA54` and TUnk7F1DC898Beam `Unk7F1DD090` (`vHit` after the hits
+  buffer at 0x1438, the subtraction's slot 0x20 skipped, then reused by
+  the next local). The wrapper form itself changes those functions'
+  register allocation (152 differ), so their real source is still open.
 
 ## Findings from AAISteer::AttemptSteer (stack slots of vector temporaries)
 

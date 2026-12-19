@@ -80,3 +80,11 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `oHits` (as in `fn_7F1DC20C`), but the original's frame is 16 bytes bigger.
   Its `operator-` result slot (0x20) is never reused, so the hit vector and
   the scale vector sit at 0x1438, where ours reuse 0x20.
+- 0x20 is reused later in the original, so it is not kept for the whole
+  function: it is busy only through the `if` body's first statement. A
+  16-byte temporary that no instruction writes, made in the `if` condition,
+  gives exactly this layout (docs/prodg/stack_frames_temps.md, "The same
+  with a temporary that nothing writes"). Tested source: an inline wrapper
+  around `Unk7F063540` with a `const TVector4 & = TVector4()` default
+  argument, which gets the slots right but changes register allocation
+  (152 differ). TUnk7F1DC898Beam::Unk7F1DD090 has the same layout.
