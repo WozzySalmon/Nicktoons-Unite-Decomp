@@ -286,33 +286,38 @@ void AWeaponCleftBoyWonder::Unk7F18E538()
 
 void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rOut)
 {
-    TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
-    TUnk7F063540Hits oHits;
-    TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance, &oHits,
-                                                                       TNULL, TNULL, 0xA, -0xB1, 0x27);
-    if (pResult && (TUINT)(pResult->m_iUnk3C - 1) <= 1 && !(fDistance < 0.0f)) {
-        ANTWorldEntity *pGround = Unk7F069704(pResult);
-        TBOOL bGround = TTRUE;
-        if (!(pGround->m_ucUnkB8 & 0x80))
-            bGround = TFALSE;
-        if (bGround) {
-            TVector4 vGround = a_rcFrom + TVector4::VEC_POSY * fDistance;
-            a_rOut = vGround;
-            a_rOut.y += -0.02f;
-            return;
+    // Two ground probes, each in its own block: the second probe's hits
+    // buffer reuses the first one's frame slot once that block ends.
+    {
+        TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
+        TUnk7F063540Hits oHits;
+        TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance,
+                                                                           &oHits, TNULL, TNULL, 0xA, -0xB1, 0x27);
+        if (pResult && (TUINT)(pResult->m_iUnk3C - 1) <= 1 && !(fDistance < 0.0f)) {
+            ANTWorldEntity *pGround = Unk7F069704(pResult);
+            TBOOL bGround = TTRUE;
+            if (!(pGround->m_ucUnkB8 & 0x80))
+                bGround = TFALSE;
+            if (bGround) {
+                TVector4 vGround = a_rcFrom + TVector4::VEC_POSY * fDistance;
+                a_rOut = vGround;
+                a_rOut.y += -0.02f;
+                return;
+            }
         }
     }
-
-    TFLOAT fDistance2 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
-    new (&oHits) TUnk7F063540Hits;
-    if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance2, &oHits, TNULL, TNULL, 1,
-                                                 -0xB1, 0x27)) {
-        TUnk7F063540Hits &rHits = oHits;
-        if (rHits.Begin() != rHits.End()) {
-            TVector4 vGround = a_rcFrom + TVector4::VEC_POSY * fDistance2;
-            a_rOut = vGround;
-            a_rOut.y += -0.02f;
-            return;
+    {
+        TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
+        TUnk7F063540Hits oHits;
+        if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL,
+                                                     1, -0xB1, 0x27)) {
+            TUnk7F063540Hits &rHits = oHits;
+            if (rHits.Begin() != rHits.End()) {
+                TVector4 vGround = a_rcFrom + TVector4::VEC_POSY * fDistance;
+                a_rOut = vGround;
+                a_rOut.y += -0.02f;
+                return;
+            }
         }
     }
     a_rOut = a_rcFrom;

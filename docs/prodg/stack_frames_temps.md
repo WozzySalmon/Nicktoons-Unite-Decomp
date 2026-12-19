@@ -78,6 +78,15 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   block the second TRef gets a new slot (0x50) and the block's later locals
   move 8 bytes up (frame 0xA0), as in the original. (Exact reason in
   `function.c`'s temp-slot levels not traced.)
+- **Two calls that each fill a stack object: give each its own `{ }`
+  block, not one object rebuilt with placement `new`.**
+  AWeaponCleftBoyWonder `fn_7F18E808` runs two ground probes, each with a
+  hits buffer and a distance float. One function-level buffer rebuilt with
+  `new (&oHits) T` for the second probe gave a frame 0x10 smaller, with
+  the second block's temporaries shifted down. With each probe's locals
+  (`fDistance`, `oHits`) declared in its own block it matched: the second
+  buffer reuses the first one's slot, and the original's empty slot
+  before the reference temporary appears.
 
 ## Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)
 
