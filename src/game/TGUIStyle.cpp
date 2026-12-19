@@ -521,6 +521,22 @@ TINT TGUIStyle::FindParameter(const TPString8 &a_rstrName) const
     return -1;
 }
 
+// OpenBarnyard's TMath::Min ((b < a) ? b : a, by reference): it gives the
+// original's registers in the copy loop. This build's TMath::Min has the
+// !(a <= b) form its float callers need.
+static inline const TINT &MinParameterCount(const TINT &a, const TINT &b)
+{
+    return (b < a) ? b : a;
+}
+
+// The count read whole and narrowed inside an inline taking TINT: the
+// original reads the byte straight off the stack (lbz 0xb(r1)); narrowing
+// the address-taken parameter in place keeps its address in a register.
+static inline TUINT8 ToParameterCount(TINT a_iCount)
+{
+    return (TUINT8)a_iCount;
+}
+
 TBOOL TGUIStyle::SetParameterCount(TINT a_iCount)
 {
     if (a_iCount == m_uiNumParameters)
@@ -536,7 +552,7 @@ TBOOL TGUIStyle::SetParameterCount(TINT a_iCount)
     else {
         m_pParameters = new TGUIStyleParameterInfo[a_iCount];
         TINT i;
-        for (i = 0; i < TMath::Min(a_iCount, iOldCount); i++) {
+        for (i = 0; i < MinParameterCount(a_iCount, iOldCount); i++) {
             m_pParameters[i] = pOldParameters[i];
             m_pParameters[i].m_iIndex = i;
         }
@@ -545,7 +561,7 @@ TBOOL TGUIStyle::SetParameterCount(TINT a_iCount)
     }
     if (pOldParameters)
         delete[] pOldParameters;
-    m_uiNumParameters = a_iCount;
+    m_uiNumParameters = ToParameterCount(a_iCount);
     return TTRUE;
 }
 
