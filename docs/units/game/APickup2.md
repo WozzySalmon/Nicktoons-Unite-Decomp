@@ -56,18 +56,15 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - `Unk7F142384` (slot 77, the reset) verifies. Its eight constant stores come out of the scheduler as [last, first, seventh, second to sixth] of the source order. The source therefore lists 0x16C, 0x130, 0x134, 0x150, 0x158, 0x164, 0x170, 0x168.
 
 <!-- archive: L16375-L16376 -->
-- `Unk7F082B5C`: state 4 ends with slot 77 (the reset), not slot 75. The homing step builds the direction straight from the target's slot 29 result. It uses the velocity `dir * m_fUnk168` both for the step and for the collision query. The query's seventh argument is an `int` out-value (`fn_7F068608`'s parameter is now `TINT *`, as `Unk7F062D44` already passed). The move calls `APickup2::Unk7F084118` directly (the original's `bl`, not slot 14). Still 193 vs 194: the original's frame is 16 bytes larger (a separate slot for the new position).
+- `Unk7F082B5C`: state 4 ends with slot 77 (the reset), not slot 75. The homing step builds the direction straight from the target's slot 29 result. It uses the velocity `dir * m_fUnk168` both for the step and for the collision query. The query's seventh argument is an `int` out-value (`fn_7F068608`'s parameter is now `TINT *`, as `Unk7F062D44` already passed). The move calls `APickup2::Unk7F084118` directly (the original's `bl`, not slot 14).
 
 ## Mid-size pass (one or two functions 20-100 instructions off)
 
 <!-- archive: L20627-L20633 -->
-- `game/APickup2.cpp` `Unk7F082B5C` (51 -> 37 off): the move after the
-  floor test is the `else` of `if (Unk7F068608(...))`, not code after an
-  early `return`, which gives the original's frame size. Left: `vVelocity`
-  gets the stack slot at 0x20 (the original 0x30) and the first
-  `Multiply` temporary a new slot 0x40. Tried `=` initialisation, a named
-  target vector, declare-then-assign, `m_vTranslation` vs
-  `GetTranslation()`.
+- `Unk7F082B5C` verifies. The move belongs in the `else` of the collision
+  test. Declaring `vMove` before `vVelocity` puts them at 0x20 and 0x30.
+  Both calls to `ScaleVector` use 0x40 for the product before copying it
+  to the destination.
 
 <!-- archive: L20634-L20639 -->
 - `game/APickup2.cpp` `Unk7F142A1C` (57 -> 8 off): the start vector is a

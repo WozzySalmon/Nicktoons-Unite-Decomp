@@ -99,6 +99,15 @@ void APickup2::Unk7F082B04(const TVector4 &a_rcColour)
     ANTWorldEntity::Unk7F082B04(a_rcColour);
 }
 
+// Compute the product before overwriting the destination. Both homing
+// calculations reuse the same stack slot for the product.
+static inline void ScaleVector(TVector4 &a_rResult, const TVector4 &a_rcVector, TFLOAT a_fScale)
+{
+    TVector4 vProduct;
+    vProduct.Multiply(a_rcVector, a_fScale);
+    a_rResult = vProduct;
+}
+
 void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk158 != 0)
@@ -131,8 +140,10 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
         {
             TVector4 vDir = m_pUnk164->Unk7F0847A8() - GetTranslation();
             vDir.Normalise();
-            TVector4 vVelocity(vDir * m_fUnk168);
-            TVector4 vMove(vVelocity * a_fDeltaTime);
+            TVector4 vMove;
+            TVector4 vVelocity;
+            ScaleVector(vVelocity, vDir, m_fUnk168);
+            ScaleVector(vMove, vVelocity, a_fDeltaTime);
             TFLOAT fDistance = vMove.Magnitude();
             TINT iHit;
             TUnk7F068444 *pCollision = m_pUnk164->m_pUnk20;
