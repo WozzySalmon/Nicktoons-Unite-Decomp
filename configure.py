@@ -928,7 +928,7 @@ config.libs = [
             Object(Matching, "game/APropLift.cpp"),
             Object(Matching, "game/Unk7F1522BC.cpp"),
             Object(Matching, "game/AMiniFleabotBehaviour.cpp"),
-            Object(NonMatching, "game/APropCurvePlatform.cpp"),
+            Object(Matching, "game/APropCurvePlatform.cpp"),
             Object(Matching, "game/AWalkerBehaviour.cpp"),
             Object(Matching, "game/Unk7F238680.cpp"),
             Object(Matching, "game/ASSeq.cpp"),

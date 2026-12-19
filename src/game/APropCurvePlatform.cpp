@@ -97,7 +97,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         if (!(fT < 1.0f))
             fT = 1.0f;
 
-        TBOOL bMoved = !vPos.IsEqual(a_vPos1);
+        TBOOL bMoved = !(vPos == a_vPos1);
         TVector4 vStart;
         if (bMoved) {
             vStart = vPos;
