@@ -390,10 +390,12 @@ public:
 
     TGUIStateVarSpec(const TPString8 &a_rName, const TClass *a_pType, const TPString8 &a_rcCategory,
                      TBOOL a_bAutoInstall, const TClass *a_pSourceClass, TINT a_iSortHint, t_Setter a_fnSet,
-                     t_Getter a_fnGet, TUINT a_uiMask)
+                     t_Getter a_fnGet)
         : TGUIPropertySpec(a_rName, a_pType, a_rcCategory, a_bAutoInstall, a_pSourceClass, a_iSortHint),
-          m_fnSet(a_fnSet), m_fnGet(a_fnGet), m_uiMask(a_uiMask)
+          m_fnSet(a_fnSet), m_fnGet(a_fnGet)
     {
+        // DeclareStateVar sets the mask after the new-expression; the
+        // validator is left unset.
     }
     TGUIStateVarSpec(const TGUIStateVarSpec &a_rcOther)
         : TGUIPropertySpec(a_rcOther), m_fnSet(a_rcOther.m_fnSet), m_fnGet(a_rcOther.m_fnGet),

@@ -1641,13 +1641,20 @@ void TGUIWidget::DeclareStateVar(const TClass *a_pClass, const TCHAR *a_szName, 
 {
     // The info is a named object made from the created name, so the
     // created string is released before the insert and the info at the end.
+    // It is inserted without AddStateVar (its Push sets the flag twice):
+    // the original stores bNotUnique once, in FindInsertionPoint.
     TGUIStateVarInfo oInfo(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName), a_uiMask);
-    a_pWidgetInfo->AddStateVar(oInfo);
+    TBOOL bNotUnique;
+    TSortedArray<TGUIStateVarInfo, TGUIStateVarInfo::Comparator> &rStateVars = a_pWidgetInfo->m_aStateVars;
+    rStateVars.Insert(rStateVars.FindInsertionPoint(oInfo, bNotUnique), oInfo);
 
+    // The mask is set after the new-expression: the original stores it
+    // after the created name is released.
     TGUIStateVarSpec *pSpec = new TGUIStateVarSpec(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName), PPropertyValue::TYPE_BOOL, a_rcCategory, TTRUE, a_pClass, a_rSortHint++,
         (TGUIStateVarSpec::t_Setter)&TGUIWidget::Set_state_property,
-        (TGUIStateVarSpec::t_Getter)&TGUIWidget::Get_state_property, a_uiMask);
+        (TGUIStateVarSpec::t_Getter)&TGUIWidget::Get_state_property);
+    pSpec->m_uiMask = a_uiMask;
 
     a_pPropertySet->Push(pSpec);
     static_cast<OrderedPropertySet *>(a_pOrderedSet)->Push(pSpec);
