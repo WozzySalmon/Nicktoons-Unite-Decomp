@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Find where a function's untouched stack slot (FRAMEGAP) is busy.
 
-Usage: tools/condtemp.py SRC "FUNC_DEF_START(" MANGLED_NAME [TARGET]
+Usage: tools/condtemp.py [--size N] SRC "FUNC_DEF_START(" MANGLED_NAME [TARGET]
 
 For each `if (` in the function, writes a copy of SRC whose condition gets
-`&& CondTempW(TVector4())`: a 16-byte temporary made with the empty
+`&& CondTempW(CondTempT())`: a 16-byte temporary made with an empty
 constructor, which no instruction writes and which stays busy until the end
 of that `if` statement (docs/prodg/stack_frames_temps.md). All copies are
 compiled with fncmp's --sweep, and each `if` is printed with its result.
+--size N (a multiple of 16, default 16) uses an N-byte temporary instead
+(N/4 floats in a struct with an empty constructor).
 
 This is a diagnosis only: the helper is a padding trick and must not be
 committed. A copy that VERIFIES shows where the original had 16 untouched
@@ -21,7 +23,12 @@ import subprocess
 import sys
 import tempfile
 
-HELPER = "static inline TBOOL CondTempW(const TVector4 &) { return TTRUE; }\n"
+# An N-byte struct with an empty constructor and a user copy constructor,
+# like TVector4 (an array of TVector4 adds construction code; a struct with
+# the implicit copy constructor gets no lasting slot). At 16 bytes it gives
+# the same results as TVector4() itself.
+HELPER = ("struct CondTempT { TFLOAT f[%d]; CondTempT() {} CondTempT(const CondTempT &o) { *this = o; } };\n"
+          "static inline TBOOL CondTempW(const CondTempT &) { return TTRUE; }\n")
 
 
 def function_body(text, start_sub):
@@ -51,26 +58,37 @@ def close_paren(text, open_pos):
 
 
 def main():
-    if len(sys.argv) < 4:
+    args = sys.argv[1:]
+    size = 16
+    if len(args) >= 2 and args[0] == "--size":
+        size = int(args[1])
+        args = args[2:]
+    if len(args) < 3 or size % 16:
         print(__doc__)
         return 2
-    src, start_sub, mangled = sys.argv[1], sys.argv[2], sys.argv[3]
-    target = sys.argv[4] if len(sys.argv) > 4 else mangled
+    src, start_sub, mangled = args[0], args[1], args[2]
+    target = args[3] if len(args) > 3 else mangled
+    helper = HELPER % (size // 4)
     text = open(src).read()
     start, body, end = function_body(text, start_sub)
     line_start = text.rfind("\n", 0, start) + 1
     outdir = tempfile.mkdtemp(prefix="condtemp_", dir="/dev/shm")
     labels = {}
-    for n, m in enumerate(re.finditer(r"\bif \(", text[body:end])):
+    n = 0
+    for m in re.finditer(r"\bif \(", text[body:end]):
         p = body + m.end() - 1
+        line_text = text[text.rfind("\n", 0, p) + 1:p]
+        if "//" in line_text or "/*" in line_text or line_text.lstrip().startswith("*"):
+            continue  # inside a comment
         q = close_paren(text, p)
         cond = text[p + 1:q]
-        new = text[:p + 1] + "(" + cond + ") && CondTempW(TVector4())" + text[q:]
-        new = new[:line_start] + HELPER + new[line_start:]
+        new = text[:p + 1] + "(" + cond + ") && CondTempW(CondTempT())" + text[q:]
+        new = new[:line_start] + helper + new[line_start:]
         name = "v%02d.cpp" % n
         open(os.path.join(outdir, name), "w").write(new)
         line = text.count("\n", 0, p) + 1
         labels[name] = "%s:%d  if (%s)" % (os.path.basename(src), line, " ".join(cond.split())[:70])
+        n += 1
     if not labels:
         print("no if statements in the function")
         return 1
