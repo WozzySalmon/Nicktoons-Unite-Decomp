@@ -222,7 +222,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:407` (L1745-L1758) — Where a constant array lands in `.rodata`
 - `rodata_linker.md:425` (L1808-L1811) — **`TSTRIPPED inline` functions in a header put their strings in every
 - `rodata_linker.md:431` (L1812-L1814) — Constants of stripped functions
-- `rodata_linker.md:436` (L1841-L1841) — Start a unit's `.rodata` range at its `"bad_alloc"`, not at the padding before it
+- `rodata_linker.md:436` — A zero word before a unit whose compiled `.rodata` is only 4-aligned: shrink the previous unit's range, `align:4` on the unit's line (dtk keeps a gap object)
+- `rodata_linker.md:437` (L1841-L1841) — Start a unit's `.rodata` range at its `"bad_alloc"`, not at the padding before it
 - `rodata_linker.md:441` (L2082-L2082) — Small object in `.sdata2` reached with `lis`/`addi`
 - `rodata_linker.md:446` (L2431-L2434) — `static const` vs `extern const` arrays in `.rodata`
 - `rodata_linker.md:454` (L2481-L2484) — Tables declared before their definition

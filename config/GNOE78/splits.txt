@@ -3530,12 +3530,12 @@ game/AGoddardSlotSelect.cpp:
 
 game/Unk7F1D8960.cpp:
 	.vmtext     start:0x7F1D8960 end:0x7F1D8D04
-	.rodata     start:0x8009AA40 end:0x8009AA50
+	.rodata     start:0x8009AA40 end:0x8009AA4C
 
 game/Unk7F1D8D04.cpp:
 	.vmtext     start:0x7F1D8D04 end:0x7F1D9410
 	.ctors      start:0x7F314F74 end:0x7F314F78
-	.rodata     start:0x8009AA50 end:0x8009AAF0
+	.rodata     start:0x8009AA50 end:0x8009AAF0 align:4
 	.sbss       start:0x801974CC end:0x801974D0
 
 game/Unk7F1D9410.cpp:
@@ -3594,6 +3594,7 @@ game/Unk7F1DF694.cpp:
 	.vmtext     start:0x7F1DF694 end:0x7F1DFF10
 	.ctors      start:0x7F314F78 end:0x7F314F7C
 	.rodata     start:0x8009B3E0 end:0x8009B4A8
+	.sbss       start:0x801974D8 end:0x801974DC
 
 game/Unk7F1DFF10.cpp:
 	.vmtext     start:0x7F1DFF10 end:0x7F1E0AA8

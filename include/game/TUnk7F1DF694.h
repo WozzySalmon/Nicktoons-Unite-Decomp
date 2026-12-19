@@ -1,18 +1,17 @@
 #ifndef GAME_TUNK7F1DF694_H
 #define GAME_TUNK7F1DF694_H
 
+// The class has no out-of-line virtual function: game/Unk7F1DF694.cpp writes
+// its vtable and destructor (#pragma implementation), as globals that
+// TUnk80195D14 uses.
+#pragma interface
+
 #include "toshi/Defines.h"
+#include "game/TUnk7F1DF694Slot.h"
 
 class AParticle;
 class AParticleEmitter;
 class ANTWorldEntity;
-
-struct TUnk7F1DF694Slot {
-    ANTWorldEntity *m_pEntity; // 0x0: the entity the particle follows (TNULL when free)
-    AParticle *m_pParticle;    // 0x4
-
-    TUnk7F1DF694Slot() {}
-};
 
 // Four coloured particles that follow entities and can be switched on and
 // off (code in src/game/Unk7F1DF694.cpp; the players' copy is at 0x2B0 of

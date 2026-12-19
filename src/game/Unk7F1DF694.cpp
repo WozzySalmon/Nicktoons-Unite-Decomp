@@ -1,6 +1,7 @@
 // Unit 0x7F1DF694-0x7F1DFF10: TUnk7F1DF694, the four-slot particle holder (include/game/TUnk7F1D9410.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
+#pragma implementation "TUnk7F1DF694.h"
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -122,39 +123,33 @@ void TUnk7F1DF694::Unk7F1DF8B0()
 
         TVector4 vPosition = pEntity->m_vTranslation;
         TBOOL bPlaced = TFALSE;
-        TFLOAT fDistance = 10.0f;
-        TUnk7F063540Hits oHits;
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-            vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 2, -0xB1, 0x27);
-        if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {
-            if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
-                TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
-                vGround.y += -0.02f;
-                pParticle->SetUnk10(vGround);
-                pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
-                bPlaced = TTRUE;
+        // Two ground probes, each with its own hits buffer in its own block
+        // (the second buffer reuses the first one's frame slot).
+        {
+            TFLOAT fDistance = 10.0f;
+            TUnk7F063540Hits oHits;
+            TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+                vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 2, -0xB1, 0x27);
+            if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {
+                if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
+                    TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
+                    vGround.y += -0.02f;
+                    pParticle->SetUnk10(vGround);
+                    pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
+                    bPlaced = TTRUE;
+                }
             }
         }
         if (!bPlaced) {
-            TFLOAT fDistance2 = 10.0f;
-            // The records are cleared by running the constructor again in
-            // place: the original's loop starts from the address the first
-            // construction left in a register.
-            new (&oHits) TUnk7F063540Hits;
-            TUnk7F068444 *pHit2 = TUnk801958E8::ms_pSingleton->Unk7F063540(
-                vPosition, TVector4::VEC_POSY, fDistance2, &oHits, pEntity->m_pUnk20, TNULL, 1, -0xB1, 0x27);
+            TFLOAT fDistance = 10.0f;
+            TUnk7F063540Hits oHits;
+            TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+                vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 1, -0xB1, 0x27);
             TUnk7F063540HitsIterator oCur = oHits.Begin();
-            if (pHit2 != TNULL) {
+            if (pHit != TNULL) {
                 TUnk7F063540HitsIterator oEnd = oHits.End();
                 if (oCur != oEnd) {
-                    // FRAMEGAP: the original's frame has 16 more bytes here: one
-                    // slot (0x1448, where vNormal goes next) is busy while this
-                    // statement's temporaries are placed (0x1458, 0x1468), yet no
-                    // instruction touches it, so the slots of everything after it
-                    // are 16 bytes lower here. An unused local doesn't reproduce
-                    // it (it stays busy); a temporary the original's expression
-                    // had and then dropped would.
-                    TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance2;
+                    TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                     vGround.y += -0.02f;
                     pParticle->SetUnk10(vGround);
                     TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];

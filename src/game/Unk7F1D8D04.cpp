@@ -71,34 +71,38 @@ void TUnk7F1D8D04::Unk7F1D8D90()
         } else {
             m_vUnk20 = vPosition;
             TBOOL bPlaced = TFALSE;
-            TFLOAT fDistance = 3.0f;
-            TUnk7F063540Hits oHits;
-            TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-                vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 10, -0xB1, 0x27);
-            if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {
-                if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
-                    bClear = TFALSE;
-                    if (m_pParticle == TNULL) {
-                        m_pParticle = lbl_80195D38->Unk7F233D80();
-                        if (m_pParticle != TNULL)
-                            m_pParticle->m_fUnk5C = m_fUnk14;
-                    }
-                    if (m_pParticle != TNULL) {
-                        TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
-                        vGround.y += -0.02f;
-                        m_pParticle->SetUnk10(vGround);
-                        m_pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
-                        m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, GetGroundAlpha(fDistance));
-                        bPlaced = TTRUE;
+            // Two ground probes, each with its own hits buffer in its own block
+            // (the second buffer reuses the first one's frame slot).
+            {
+                TFLOAT fDistance = 3.0f;
+                TUnk7F063540Hits oHits;
+                TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+                    vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 10, -0xB1, 0x27);
+                if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {
+                    if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
+                        bClear = TFALSE;
+                        if (m_pParticle == TNULL) {
+                            m_pParticle = lbl_80195D38->Unk7F233D80();
+                            if (m_pParticle != TNULL)
+                                m_pParticle->m_fUnk5C = m_fUnk14;
+                        }
+                        if (m_pParticle != TNULL) {
+                            TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
+                            vGround.y += -0.02f;
+                            m_pParticle->SetUnk10(vGround);
+                            m_pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
+                            m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, GetGroundAlpha(fDistance));
+                            bPlaced = TTRUE;
+                        }
                     }
                 }
             }
             if (bClear == TTRUE) {
-                TFLOAT fDistance2 = 3.0f;
-                new (&oHits) TUnk7F063540Hits;
-                TUnk7F068444 *pHit2 = TUnk801958E8::ms_pSingleton->Unk7F063540(
-                    vPosition, TVector4::VEC_POSY, fDistance2, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 1, -0xB1, 0x27);
-                if (pHit2 != TNULL) {
+                TFLOAT fDistance = 3.0f;
+                TUnk7F063540Hits oHits;
+                TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+                    vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 1, -0xB1, 0x27);
+                if (pHit != TNULL) {
                     TUnk7F063540HitsIterator oCur = oHits.Begin();
                     TUnk7F063540HitsIterator oEnd = oHits.End();
                     if (oCur != oEnd) {
@@ -109,11 +113,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                                 m_pParticle->m_fUnk5C = m_fUnk14;
                         }
                         if (m_pParticle != TNULL) {
-                            // FRAMEGAP: as in TUnk7F1DF694::Unk7F1DF8B0, the original's
-                            // frame has 16 more bytes here: a slot (where vNormal goes
-                            // next) busy while this statement's temporaries are placed,
-                            // untouched by any instruction.
-                            TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance2;
+                            TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                             vGround.y += -0.02f;
                             m_pParticle->SetUnk10(vGround);
                             TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
@@ -123,7 +123,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                             TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
                             TMath::Clip(fAngleZ, -s_fMaxTilt, s_fMaxTilt);
                             m_pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
-                            m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, GetGroundAlpha(fDistance2));
+                            m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, GetGroundAlpha(fDistance));
                         }
                     }
                 }

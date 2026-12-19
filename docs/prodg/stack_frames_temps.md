@@ -86,7 +86,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the second block's temporaries shifted down. With each probe's locals
   (`fDistance`, `oHits`) declared in its own block it matched: the second
   buffer reuses the first one's slot, and the original's empty slot
-  before the reference temporary appears.
+  before the reference temporary appears. The same fix matched
+  TUnk7F1DF694 `fn_7F1DF8B0` and TUnk7F1D8D04 `fn_7F1D8D90` (the second
+  probe in an `if (!bPlaced)` block), whose frames were also 0x10 short.
 
 ## Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)
 

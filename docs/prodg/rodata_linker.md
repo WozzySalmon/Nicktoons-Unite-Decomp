@@ -433,6 +433,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   Constants are pooled per function in order of first use.
 
 <!-- archive: L1841-L1841 -->
+- **A zero word before a unit whose compiled `.rodata` is only 4-aligned:** the original put game/Unk7F1D8D04's `"bad_alloc"` at 0x8009AA50 after 4 zero bytes, but its object (no doubles, no vtable) compiles 4-aligned, so linked it moved to 0x8009AA4C and every later address shifted. Shrink the previous unit's range to its compiled size (game/Unk7F1D8960: end 0x8009AA4C) and put `align:4` on the unit's `.rodata` line: dtk keeps the 4 bytes as a gap object.
 - **Start a unit's `.rodata` range at its `"bad_alloc"`, not at the padding before it:** the string is 8-aligned, so when the unit before ends on a 4-byte boundary there are 4 bytes of padding first. A range that includes them still links byte for byte (the linker aligns the object to 8), but dtk's split of the original then starts 4 bytes earlier than the compiled `.rodata`, and objdiff's strict report pairs every constant 4 bytes off (`toshi/TScheduler.cpp`: the constructor and `Update` at 98-99% until the range moved from 0x800AE264 to 0x800AE268; split the label that crosses the new start with `link_unit.py`'s `split_labels`).
 
 ## Findings from the platform units (APropPlatform)
