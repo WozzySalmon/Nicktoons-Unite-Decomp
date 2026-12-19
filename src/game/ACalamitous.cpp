@@ -1418,12 +1418,13 @@ void ACalamitous::Unk7F119A98()
         TVector4 vRandom(Unk7F312390(fAngle), -1.0f, Unk7F312518(fAngle), 1.0f);
         vRandom.Normalise();
     } else {
-        vDirection = pTarget->m_vTranslation - m_vTranslation;
+        vDirection = pTarget->m_vTranslation - GetTranslation();
         vDirection.y = -1.0f;
         vDirection.Normalise();
     }
     vDirection.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(6.0f, 7.0f));
-    TVector4 vPosition = m_vecUnk880;
+    TVector4 vPosition;
+    vPosition = m_vecUnk880;
     vPosition.y -= 3.0f;
     AProjectileAirBlastGrenade *pGrenade =
         (AProjectileAirBlastGrenade *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vPosition, vDirection);

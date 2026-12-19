@@ -455,7 +455,8 @@ void AMiniFleabot::Unk7F0FC574()
                   g_pUnk80195B58->m_pUnk0->m_fUnk4 * 1.5f))
                 continue;
 
-            TVector4 vNode = pNode->m_vPosition;
+            TVector4 vNode;
+            vNode = pNode->m_vPosition;
             m_iUnk40C = 1;
             TVector4 vGravity(0.0f, g_pUnk80195B58->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
             TFLOAT fHeight =
@@ -634,7 +635,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
             if ((void *)pShield->Unk7F1ED4D4() == m_pUnk224) {
                 TVector4 vDirection = pShield->m_vTranslation;
                 vDirection.x -= m_vTranslation.x;
-                vDirection.y -= m_vTranslation.y;
+                vDirection.y -= GetTranslation().y;
                 vDirection.z -= GetTranslation().z;
                 vDirection.w = 0.0f;
                 vDirection.Normalise();

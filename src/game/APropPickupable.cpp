@@ -296,14 +296,14 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
         ANTWorldEntity *pEntity = Unk7F169D44();
         if (pEntity != TNULL) {
             TBOOL bFound = TFALSE;
-            oDir = pEntity->m_vTranslation - m_vTranslation;
+            oDir = pEntity->m_vTranslation - GetTranslation();
             oDir.NormaliseXZ();
             TVector4 oFacing = m_pUnk194->Unk7F084050();
             if (DotProductXZ(oDir, oFacing) > 0.0f ||
                 !(TVector4::DistanceXZ(pEntity->m_vTranslation, m_vTranslation) >= 0.25f))
                 bFound = TTRUE;
             if (bFound) {
-                TFLOAT fTime = Unk7F312088(2.0f * TMath::Abs(m_vTranslation.y - pEntity->m_vTranslation.y) / m_fUnk184);
+                TFLOAT fTime = Unk7F312088(2.0f * TMath::Abs(GetTranslation().y - pEntity->m_vTranslation.y) / m_fUnk184);
                 m_vUnk170 = pEntity->m_vTranslation - m_vTranslation;
                 m_vUnk170.y = 0.0f;
                 m_vUnk170.Divide(fTime);
@@ -312,7 +312,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
                     TMath::Clip(fSpeed, 0.5f, 5.0f);
                     fTime = TVector4::DistanceXZ(m_vTranslation, pEntity->m_vTranslation) / fSpeed;
                     m_vUnk170 = (pEntity->m_vTranslation - m_vTranslation) / fTime;
-                    m_vUnk170.y = TMath::Abs(m_vTranslation.y - pEntity->m_vTranslation.y) / fTime - fTime * 9.0f;
+                    m_vUnk170.y = TMath::Abs(GetTranslation().y - pEntity->m_vTranslation.y) / fTime - fTime * 9.0f;
                 }
                 m_iUnk20C = 1;
                 m_pUnk210 = pEntity;

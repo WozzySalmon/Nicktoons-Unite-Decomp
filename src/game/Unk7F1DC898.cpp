@@ -152,7 +152,8 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
         a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
         TVector4 vHit = vDirection * fLength + a_rStart;
-        TVector4 vHitPosition = vHit;
+        TVector4 vHitPosition;
+        vHitPosition = vHit;
         ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pUnk34 - 0x18);
         void *pSource = TNULL;
         if (m_pOwner != TNULL)

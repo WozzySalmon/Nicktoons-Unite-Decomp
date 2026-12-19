@@ -336,7 +336,8 @@ ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity
     TFLOAT fBestAngle = 3.402823466e38f;
     ANTWorldEntity *pBest = TNULL;
     TVector4 vTo = TVector4::VEC_ZERO;
-    TVector4 vDirection = m_vUnk20;
+    TVector4 vDirection;
+    vDirection = m_vUnk20;
     vDirection.NormaliseXZ();
     for (T2DynamicVector<ANTWorldEntity *>::Iterator it = a_pVector->Begin(); it != a_pVector->End(); ++it) {
         const TVector4 &rcPos = m_vUnk10;

@@ -1033,7 +1033,8 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
     lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
     TUnk80195910AABB oBox;
-    TVector4 vMiddle = vDirection;
+    TVector4 vMiddle;
+    vMiddle = vDirection;
     vMiddle.Multiply(*a_pfTime * 0.5f);
     TVector4 vSize = vMiddle;
     vSize.Abs4();
