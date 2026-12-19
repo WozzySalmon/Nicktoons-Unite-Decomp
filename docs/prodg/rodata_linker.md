@@ -620,6 +620,14 @@ look at what is missing, extra, or in another order:
 <!-- archive: L2722-L2723 -->
 - **Deferred inline order** is definition order: the original's search
   callbacks' `Unk1` before a class defined later (APlayerEntity).
+- **An implicit constructor counts from its first use.** GCC synthesizes a
+  compiler-generated member where it is first needed, so one too big to
+  inline (TUnk7F215A70's 0x478-byte frame constructor, first used by the
+  class's own constructor) is written before an inline defined later in the
+  file (the background's copy constructor). The original has them the other
+  way round: the constructor was declared and defined `inline` after the
+  copy constructor (`TUnk7F215A70Frame::TUnk7F215A70Frame() {}` at the end
+  of game/TUnk7F215A70.cpp); its code is the same.
 
 <!-- archive: L2724-L2726 -->
 - **Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables** is the

@@ -43,6 +43,11 @@ TClass ASSeqController::ms_oClass(s_strASSeqControllerName, &TObject::ms_oClass,
                                   ASSeqController::DeinitialiseClass, 0x10000,
                                   sizeof(ASSeqController), 16);
 
+// The singleton pointer comes first in .sdata, then the next slot id the
+// sequences' actor slots take.
+template <> ASSeqController *TSingleton<ASSeqController>::ms_pSingleton = TNULL;
+TUINT8 ASSeqController::ms_iNextSlotId = 0;
+
 TPString8Static s_strASSeqControllerActorList = s_strASSeqControllerActorListText;
 TPString8Static s_strASSeqControllerMesh = s_strASSeqControllerMeshText;
 TPString8Static s_strASSeqControllerId = s_strASSeqControllerIdText;
@@ -355,9 +360,11 @@ void ASSeqController::Unk7F23B224(const TCHAR *a_szFileName)
     Unk7F23AE38(m_oTree.Size());
 }
 
-// Near miss: the copies and the branches are the original's, but GCC here
-// hoists more stack addresses out of the inner loop and merges the turret
-// tails, so the registers and the frame size differ.
+static inline TINT CompareActorId(const TUnk7F23B224Value &a_rActor, const TCHAR *a_szId)
+{
+    return TStringManager::String8CompareNoCase(a_rActor.m_strId.m_pBuffer, a_szId, -1);
+}
+
 void ASSeqController::Unk7F23B5A0()
 {
     if (m_vecUnk20.Size() != 0)
@@ -390,13 +397,13 @@ void ASSeqController::Unk7F23B5A0()
                 Unk7F23AF1C(iActor, pEntity, 0);
                 continue;
             }
-            if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "dutchmanShip_rig", -1) == 0) {
+            if (CompareActorId(itActor->GetSecond(), "dutchmanShip_rig") == 0) {
                 ANTWorldEntity *pShip = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorFlyingDutchmanShip::ms_oClass);
                 pShip->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pShip, 0);
                 continue;
             }
-            if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "CalamitousB1", -1) == 0) {
+            if (CompareActorId(itActor->GetSecond(), "CalamitousB1") == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -404,7 +411,7 @@ void ASSeqController::Unk7F23B5A0()
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
-            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "CalamitousB2", -1) == 0) {
+            } else if (CompareActorId(itActor->GetSecond(), "CalamitousB2") == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -412,7 +419,7 @@ void ASSeqController::Unk7F23B5A0()
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
-            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "CalamitousB3", -1) == 0) {
+            } else if (CompareActorId(itActor->GetSecond(), "CalamitousB3") == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -420,7 +427,7 @@ void ASSeqController::Unk7F23B5A0()
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
-            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "CalamitousB4", -1) == 0) {
+            } else if (CompareActorId(itActor->GetSecond(), "CalamitousB4") == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -429,7 +436,7 @@ void ASSeqController::Unk7F23B5A0()
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
             }
-            if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "portal", -1) == 0) {
+            if (CompareActorId(itActor->GetSecond(), "portal") == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&APropPortal::ms_oClass);
                 pEntity->Unk7F084654();
                 pEntity->Unk7F08461C(0);
@@ -449,9 +456,9 @@ void ASSeqController::Unk7F23B5A0()
                 Unk7F23AF1C(iActor, pEntity, 0);
             } else {
                 itActor->GetSecond();
-                if (itActor->GetSecond().GetMesh().m_iStrLen > 0) {
+                if (itActor->GetSecond().m_strMesh.m_iStrLen > 0) {
                     AActor *pActor = static_cast<AActor *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&AActor::ms_oClass));
-                    if (pActor->Unk7F19D670(itActor->GetSecond().GetMesh(), iActor) == TTRUE) {
+                    if (pActor->Unk7F19D670(itActor->GetSecond().m_strMesh, iActor) == TTRUE) {
                         Unk7F23AF1C(iActor, pActor, 0);
                         pActor->Unk7F23A134(itActor->GetSecond().m_strId.m_pBuffer);
                     } else {

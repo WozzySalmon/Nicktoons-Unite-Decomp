@@ -49,6 +49,8 @@ public:
     // shot markers in Unk7F1D8D04, Unk7F1DF694, Unk7F1DFF10 and the shadow
     // in Unk7F1E16F0). Stripped and defined after the class, like SetPosition.
     void SetAngles(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) TSTRIPPED;
+    // The same for the angular speed (the sprite emitter's Unk7).
+    void SetAngularSpeed(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) TSTRIPPED;
     // Copies the four floats at 0x6C out through TVector4's out-of-line copy
     // (fn_7F298D20). An inline: the sprite emitter's Unk10 forms the local's
     // address again at each later call, which a direct call doesn't give.
@@ -102,6 +104,16 @@ inline void AParticle::SetAngles(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
         m_vUnk40.x = a_fX;
         m_vUnk40.y = a_fY;
         m_vUnk40.z = a_fZ;
+    }
+}
+inline void AParticle::SetAngularSpeed(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    if (m_uiUnk68 & 1) {
+        m_vUnk30.z = a_fZ;
+    } else if (!(m_uiUnk68 & 4)) {
+        m_vUnk30.x = a_fX;
+        m_vUnk30.y = a_fY;
+        m_vUnk30.z = a_fZ;
     }
 }
 inline void AParticle::SetMatrix(TMatrix44 &a_rMatrix) { m_pUnk6C = &a_rMatrix; }

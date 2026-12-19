@@ -122,6 +122,11 @@ struct TUnk7F215A70Back {
 // The background and the frame of the message box (0x294 bytes): four
 // "metalbar" pieces and four "metalcorner" pieces.
 struct TUnk7F215A70Frame {
+    // Defined at the end of game/TUnk7F215A70.cpp, after the background's
+    // copy constructor: the message box's constructor calls it, and it is
+    // written out of line after that copy constructor (0x7F218198).
+    TUnk7F215A70Frame();
+
     TUnk7F215A70Back m_oBack;      // 0x000
     TUnk7F215A70Piece m_oBar0;     // 0x054
     TUnk7F215A70Piece m_oBar1;     // 0x09C

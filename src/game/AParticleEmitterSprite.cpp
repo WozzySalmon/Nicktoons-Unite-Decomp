@@ -60,7 +60,7 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
         fMin = m_pUnkC->m_pUnk4->m_afInitSpeed[0];
         fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
     }
-    if (fMax == fMin)
+    if (fMin == fMax)
         vDirection *= fMin;
     else
         vDirection *= fMin + (fMax - fMin) * pRandom->GetFloat();
@@ -85,11 +85,11 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMinSize, fMaxSize);
 
     TFLOAT fMinLife = m_pUnkC->m_pUnk4->m_afLifeTime[0];
-    TFLOAT fMaxLife = m_pUnkC->m_pUnk4->m_afLifeTime[1];
-    if (fMinLife == -1.0f && fMaxLife == -1.0f)
-        pParticle->m_fLifeTime = fMaxLife;
+    fMax = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+    if (fMinLife == -1.0f && fMax == -1.0f)
+        pParticle->m_fLifeTime = fMax;
     else
-        pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMaxLife);
+        pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMax);
 
     TINT iIndex;
     if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == TTRUE)
@@ -102,26 +102,12 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     TFLOAT fMaxAngle = m_pUnkC->m_pUnk4->m_afInitAngle[5];
     TFLOAT fScale = fMinAngle + (fMaxAngle - fMinAngle) * pRandom->GetFloat();
     // A sprite turns only about z: x and y stay 0.
-    TFLOAT fAngleXY = 0.0f;
-    if (pParticle->m_uiUnk68 & 1) {
-        pParticle->m_vUnk40.z = fScale;
-    } else if (!(pParticle->m_uiUnk68 & 4)) {
-        pParticle->m_vUnk40.y = fAngleXY;
-        pParticle->m_vUnk40.z = fScale;
-        pParticle->m_vUnk40.x = fAngleXY;
-    }
+    pParticle->SetAngles(0.0f, 0.0f, fScale);
 
     TFLOAT fMinSpeed = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[4];
     TFLOAT fMaxSpeed = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[5];
     TFLOAT fRotation = fMinSpeed + (fMaxSpeed - fMinSpeed) * pRandom->GetFloat();
-    TFLOAT fSpeedXY = 0.0f;
-    if (pParticle->m_uiUnk68 & 1) {
-        pParticle->m_vUnk30.z = fRotation;
-    } else if (!(pParticle->m_uiUnk68 & 4)) {
-        pParticle->m_vUnk30.y = fSpeedXY;
-        pParticle->m_vUnk30.z = fRotation;
-        pParticle->m_vUnk30.x = fSpeedXY;
-    }
+    pParticle->SetAngularSpeed(0.0f, 0.0f, fRotation);
 
     TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiUnk74;
     TUINT32 uiTo = m_pUnkC->m_pUnk4->m_uiUnk78;

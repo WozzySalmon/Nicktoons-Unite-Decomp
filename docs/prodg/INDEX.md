@@ -12,7 +12,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 |---|---:|---:|---:|---|
 | [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 357 | 22.9 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 751 | 45.2 KB | Constructors, destructors, and by-value ABI |
-| [`rodata_linker.md`](rodata_linker.md) | 90 | 739 | 45.3 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
+| [`rodata_linker.md`](rodata_linker.md) | 90 | 747 | 45.9 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 533 | 36.1 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1578 | 98.5 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 402 | 25.7 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
@@ -253,21 +253,22 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:605` (L2714-L2717) — **`{0, 0, 0, &_._t15T2DynamicVector1Z..., 0, 0}` before a unit's own
 - `rodata_linker.md:611` (L2718-L2721) — Functions after the static initialiser
 - `rodata_linker.md:621` (L2722-L2723) — Deferred inline order
-- `rodata_linker.md:625` (L2724-L2726) — Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables
-- `rodata_linker.md:630` (L2727-L2730) — A `static const` table
-- `rodata_linker.md:636` (L2731-L2735) — An inline getter that converts an int to a float
+- `rodata_linker.md:623` — An implicit constructor counts from its first use (write order)
+- `rodata_linker.md:633` (L2724-L2726) — Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables
+- `rodata_linker.md:638` (L2727-L2730) — A `static const` table
+- `rodata_linker.md:644` (L2731-L2735) — An inline getter that converts an int to a float
 - `rodata_linker.md:644` — A dropped function's strings stay where it was defined: TGUIWindow's pool opens with its stripped copy constructor's strings
-- `rodata_linker.md:654` — A literal a dropped function shared with a later one sits at the dropped function's place (strings go out once per unit, at first use)
+- `rodata_linker.md:662` — A literal a dropped function shared with a later one sits at the dropped function's place (strings go out once per unit, at first use)
 - `rodata_linker.md:527` — Function-local `static const` float: its word comes before later literals, its `lis` is held early
-- `rodata_linker.md:674` — array of string pointers in `.data` (exit 99): file-static array plus the unit's `.data` split
-- `rodata_linker.md:683` — `.bss`/`.sbss` order: constructed objects first, then PODs, each in definition order
-- `rodata_linker.md:690` — bare `li r0,N; mtctr; bdnz` in the static initialiser: an N-entry array of a class with an empty constructor
-- `rodata_linker.md:693` — a `stw`/`stwu` chain of constant addresses into a `.bss` array in the static initialiser: an initializer list with function calls (inline accessors) or of a class with a constructor
-- `rodata_linker.md:690` — a 12-byte `.sdata` label is several objects (`.sdata` takes 8 bytes or less)
-- `rodata_linker.md:708` — `ms_pSingleton` first in `.sdata`: explicit specialisation, defined after `GetClass`
-- `rodata_linker.md:714` — template copies in the original order: template members in the header, not explicit specialisations in the unit
-- `rodata_linker.md:724` — an empty inline constructor standing in for the real out-of-line one is emitted as a 4-byte `blr`: declare the real constructor and destructor
-- `rodata_linker.md:731` — a `.sdata` pointer to a unit string is a global defined in the unit (check_link `needs lbl_8009...` from the auto `.sdata` split)
+- `rodata_linker.md:682` — array of string pointers in `.data` (exit 99): file-static array plus the unit's `.data` split
+- `rodata_linker.md:691` — `.bss`/`.sbss` order: constructed objects first, then PODs, each in definition order
+- `rodata_linker.md:698` — bare `li r0,N; mtctr; bdnz` in the static initialiser: an N-entry array of a class with an empty constructor
+- `rodata_linker.md:701` — a `stw`/`stwu` chain of constant addresses into a `.bss` array in the static initialiser: an initializer list with function calls (inline accessors) or of a class with a constructor
+- `rodata_linker.md:698` — a 12-byte `.sdata` label is several objects (`.sdata` takes 8 bytes or less)
+- `rodata_linker.md:716` — `ms_pSingleton` first in `.sdata`: explicit specialisation, defined after `GetClass`
+- `rodata_linker.md:722` — template copies in the original order: template members in the header, not explicit specialisations in the unit
+- `rodata_linker.md:732` — an empty inline constructor standing in for the real out-of-line one is emitted as a 4-byte `blr`: declare the real constructor and destructor
+- `rodata_linker.md:739` — a `.sdata` pointer to a unit string is a global defined in the unit (check_link `needs lbl_8009...` from the auto `.sdata` split)
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 

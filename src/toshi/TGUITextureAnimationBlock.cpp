@@ -84,10 +84,14 @@ TBOOL TGUITextureAnimationBlock::Load(PPropertyReader *a_pReader)
             }
 
             TGUITextureAnimation::Frame &rFrame = pAnimation->m_aFrames[i];
-            rFrame.uiX = TUINT16(pFrame->GetValue(0)->GetInteger());
-            rFrame.uiY = TUINT16(pFrame->GetValue(1)->GetInteger());
-            rFrame.uiWidth = TUINT16(pFrame->GetValue(2)->GetInteger());
-            rFrame.uiHeight = TUINT16(pFrame->GetValue(3)->GetInteger());
+            TUINT16 uiX = TUINT16(pFrame->GetValue(0)->GetInteger());
+            TUINT16 uiY = TUINT16(pFrame->GetValue(1)->GetInteger());
+            TUINT16 uiWidth = TUINT16(pFrame->GetValue(2)->GetInteger());
+            TUINT16 uiHeight = TUINT16(pFrame->GetValue(3)->GetInteger());
+            rFrame.uiX = uiX;
+            rFrame.uiY = uiY;
+            rFrame.uiWidth = uiWidth;
+            rFrame.uiHeight = uiHeight;
         }
 
         pManager->AddTextureSection(pAnimation);

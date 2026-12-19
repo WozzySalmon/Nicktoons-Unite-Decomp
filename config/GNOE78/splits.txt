@@ -4186,6 +4186,7 @@ game/TUnk7F215A70.cpp:
 	.vmtext     start:0x7F215A70 end:0x7F21863C
 	.ctors      start:0x7F31501C end:0x7F315020
 	.rodata     start:0x800A4B00 end:0x800A4C40
+	.sbss       start:0x80197508 end:0x80197510
 
 game/Unk7F21863C.cpp:
 	.vmtext     start:0x7F21863C end:0x7F218C84
@@ -4820,6 +4821,7 @@ toshi/TGUITextureAnimationBlock.cpp:
 	.ctors      start:0x7F315128 end:0x7F31512C
 	.dtors      start:0x7F3159D4 end:0x7F3159D8
 	.rodata     start:0x800ACEA8 end:0x800ACFC0
+	.bss        start:0x8012E980 end:0x8012E9B0
 
 toshi/TGUITextureBlock.cpp:
 	.vmtext     start:0x7F283730 end:0x7F2839A4

@@ -29,6 +29,13 @@ public:
         a_rOut.x = m_aVectors[2].x;
         a_rOut.y = m_aVectors[2].y;
     }
+    // The same into two floats (TUnk7F215A70's frame layout reads the
+    // title's position through this: one load each, straight into place).
+    void GetTranslation(TFLOAT &a_rfX, TFLOAT &a_rfY) const
+    {
+        a_rfX = m_aVectors[2].x;
+        a_rfY = m_aVectors[2].y;
+    }
 
     void PreMultiply(const T2GUITransform &a_rTransform);
     // Scales by a_fX and a_fY (the HUD icons; a local transform each time).

@@ -89,3 +89,19 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   ANamedAnimationSet, AEnemyTrigger's `TPString8`, AGoddardISD's `Unk24()`
   result, AAINetworkCreationState's `PickGround` out-parameter.
 
+
+## Link blocker (all 59 functions verify)
+
+- Every function verifies and `.rodata`, `.bss` and `.sdata` match (the
+  singleton is defined first, then `ms_iNextSlotId`, as in the original's
+  8 bytes at 0x80195F00). `tools/trylink.py` still fails on function order:
+  the original interleaves `TUnk7F23C050`'s methods (ctor, dtor, Begin, End,
+  Clear, Insert, Size) with the `-frepo` template instances
+  (`T2DynamicVector<ASSeq *>`, `T2DynamicVector<TUnk7F23A0D8 *>`,
+  `T2RedBlackTree<TUnk7F23B224, ...>`) in first-use order, while this build
+  writes `TUnk7F23C050`'s methods first (`tools/fnorder.py game/ASSeqController`).
+  So `TUnk7F23C050` is probably a class template instance too (a `T2Map` of
+  the actor id and `TUnk7F23B224Value`, whose pair is `TUnk7F23B224`).
+  `include/toshi/T2Map.h`'s `T2Pair` assigns `m_Second` in its body, but
+  `TUnk7F23B224` copy-constructs its value; check that before moving the
+  class to `T2Map` (the symbols' mangled names change with it).

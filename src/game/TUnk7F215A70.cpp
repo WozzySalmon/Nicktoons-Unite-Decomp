@@ -222,13 +222,15 @@ extern const TFLOAT lbl_801984C8;
 
 extern const TFLOAT lbl_801984CC;
 
+static inline TVector3 BarDirection(const TVector2 &v)
+{
+    return TVector3(v.x, v.y, 0.0f);
+}
+
 // Lays out the frame around the title: the background's four corners, the
 // four corner pieces (turned by -pi/2, 0, pi and pi/2), and each bar at the
 // middle of its two ends, turned to their direction and stretched to their
-// distance. NonMatching (register-blind, 70 lines off): the original writes
-// the four corners' zero start values with plain stack offsets (this build
-// goes through their address registers), saves one register fewer, and
-// orders a few stores differently.
+// distance.
 void TUnk7F215A70::Unk7F2168E8()
 {
     if (!m_pTitle)
@@ -239,34 +241,35 @@ void TUnk7F215A70::Unk7F2168E8()
     TVector2 vTopRight = TVector2::VEC_ZERO;
     TVector2 vBottomLeft = TVector2::VEC_ZERO;
     TVector2 vBottomRight = TVector2::VEC_ZERO;
-    m_pTitle->m_oTransform.GetTranslation(vPos);
+    m_pTitle->GetTransform().GetTranslation(vPos.x, vPos.y);
 
     TFLOAT fWidth, fHeight;
     m_pTitle->GetText()->GetDimensions(fWidth, fHeight);
 
-    vTopLeft = vPos - TVector2(fWidth * 0.5f + TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk20,
-                               TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk18);
-    vTopRight = vPos + TVector2(fWidth * 0.5f + TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk24,
-                                -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk18);
-    vBottomLeft = vPos + TVector2((-fWidth * 0.5f - TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk20) *
-                                      TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk2C,
-                                  fHeight + TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk1C);
-    vBottomRight = vPos + TVector2((fWidth * 0.5f + TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk24) *
-                                       TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk2C,
-                                   fHeight + TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk1C);
+    TUnk8019565C *pData = TUnk8019565C::ms_pSingleton;
+    vTopLeft = vPos - TVector2(fWidth * 0.5f + pData->m_pUnk30->m_fUnk20,
+                               pData->m_pUnk30->m_fUnk18);
+    vTopRight = vPos + TVector2(fWidth * 0.5f + pData->m_pUnk30->m_fUnk24,
+                                -pData->m_pUnk30->m_fUnk18);
+    vBottomLeft = vPos + TVector2((-fWidth * 0.5f - pData->m_pUnk30->m_fUnk20) *
+                                      pData->m_pUnk30->m_fUnk2C,
+                                  fHeight + pData->m_pUnk30->m_fUnk1C);
+    vBottomRight = vPos + TVector2((fWidth * 0.5f + pData->m_pUnk30->m_fUnk24) *
+                                       pData->m_pUnk30->m_fUnk2C,
+                                   fHeight + pData->m_pUnk30->m_fUnk1C);
 
     m_oFrame.m_oBack.m_vUnk0C.x = 0.0f;
     m_oFrame.m_oBack.m_vUnk0C.y = 0.0f;
 
     TVector2 *pPositions = (TVector2 *)m_oFrame.m_oBack.m_pElement->m_pFloats54;
-    TVector2 v0 = vTopLeft + TVector2(-TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk08,
-                                      -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk0C);
-    TVector2 v1 = vTopRight + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk08,
-                                       -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk0C);
-    TVector2 v2 = vBottomLeft + TVector2(-TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk10,
-                                         TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk14);
-    TVector2 v3 = vBottomRight + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk10,
-                                          TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk14);
+    TVector2 v0 = vTopLeft + TVector2(-pData->m_pUnk30->m_fUnk08,
+                                      -pData->m_pUnk30->m_fUnk0C);
+    TVector2 v1 = vTopRight + TVector2(pData->m_pUnk30->m_fUnk08,
+                                       -pData->m_pUnk30->m_fUnk0C);
+    TVector2 v2 = vBottomLeft + TVector2(-pData->m_pUnk30->m_fUnk10,
+                                         pData->m_pUnk30->m_fUnk14);
+    TVector2 v3 = vBottomRight + TVector2(pData->m_pUnk30->m_fUnk10,
+                                          pData->m_pUnk30->m_fUnk14);
     pPositions[0] = v0;
     pPositions[1] = v1;
     pPositions[2] = v2;
@@ -294,13 +297,13 @@ void TUnk7F215A70::Unk7F2168E8()
     m_oFrame.m_oCorner3.m_fUnk08 = lbl_801984CC;
 
     // The left bar.
-    v0 = vBottomLeft + TVector2(-TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
-                                -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
-    v2 = vTopLeft + TVector2(-TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
-                             TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    v0 = vBottomLeft + TVector2(-pData->m_pUnk30->m_fUnk00,
+                                -pData->m_pUnk30->m_fUnk04);
+    v2 = vTopLeft + TVector2(-pData->m_pUnk30->m_fUnk00,
+                             pData->m_pUnk30->m_fUnk04);
     m_oFrame.m_oBar1.m_vUnk0C = (v0 + v2) * 0.5f;
     TVector2 vLeft = v2 - v0;
-    m_oFrame.m_oBar1.m_fUnk08 = TVector3(vLeft.x, vLeft.y, 0.0f).GetAngleBetweenVector(TVector3::VEC_NEGX);
+    m_oFrame.m_oBar1.m_fUnk08 = BarDirection(vLeft).GetAngleBetweenVector(TVector3::VEC_NEGX);
     TFLOAT fBar1Scale = TMath::Abs((v0 - v2).Magnitude()) / m_oFrame.m_oBar1.m_fUnk44;
     Unk7F21712C(&m_oFrame.m_oBar1, fBar1Scale);
 
@@ -321,7 +324,7 @@ void TUnk7F215A70::Unk7F2168E8()
                                  -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
     m_oFrame.m_oBar3.m_vUnk0C = (v3 + v1) * 0.5f;
     TVector2 vRight = v3 - v1;
-    m_oFrame.m_oBar3.m_fUnk08 = TVector3(vRight.x, vRight.y, 0.0f).GetAngleBetweenVector(TVector3::VEC_NEGX);
+    m_oFrame.m_oBar3.m_fUnk08 = BarDirection(vRight).GetAngleBetweenVector(TVector3::VEC_NEGX);
     TFLOAT fBar3Scale = TMath::Abs((v3 - v1).Magnitude()) / m_oFrame.m_oBar3.m_fUnk44;
     Unk7F21712C(&m_oFrame.m_oBar3, fBar3Scale);
 
@@ -534,3 +537,5 @@ inline TUnk7F215A70Back::TUnk7F215A70Back(const TUnk7F215A70Back &a_rOther)
 {
     *this = a_rOther;
 }
+
+inline TUnk7F215A70Frame::TUnk7F215A70Frame() {}

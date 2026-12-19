@@ -66,7 +66,7 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
         fMin = m_pUnkC->m_pUnk4->m_afInitSpeed[0];
         fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
     }
-    if (fMax == fMin)
+    if (fMin == fMax)
         vDirection *= fMin;
     else
         vDirection *= fMin + (fMax - fMin) * pRandom->GetFloat();
@@ -91,11 +91,11 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
     pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMinSize, fMaxSize);
 
     TFLOAT fMinLife = m_pUnkC->m_pUnk4->m_afLifeTime[0];
-    TFLOAT fMaxLife = m_pUnkC->m_pUnk4->m_afLifeTime[1];
-    if (fMinLife == -1.0f && fMaxLife == -1.0f)
-        pParticle->m_fLifeTime = fMaxLife;
+    fMax = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+    if (fMinLife == -1.0f && fMax == -1.0f)
+        pParticle->m_fLifeTime = fMax;
     else
-        pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMaxLife);
+        pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMax);
 
     TFLOAT fMinScale = m_pUnkC->m_pUnk4->m_afInitAngle[4];
     TFLOAT fMaxScale = m_pUnkC->m_pUnk4->m_afInitAngle[5];
