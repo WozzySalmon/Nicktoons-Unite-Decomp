@@ -64,18 +64,18 @@ void TUnk7F2247B0::Unk15()
             iDone = 1;
             continue;
         }
-        TINT iQuads = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
-        if (iQuads == 0)
+        iSize = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
+        if (iSize == 0)
             return;
-        if (iQuads + (TINT)i >= (TINT)m_uiUnk2) {
-            iQuads = m_uiUnk2 - i;
+        if (iSize + (TINT)i >= (TINT)m_uiUnk2) {
+            iSize = m_uiUnk2 - i;
             iDone = 1;
         }
-        TINT iBytes = iQuads * 4;
+        TINT iBytes = iSize * 4;
         uiBytesLeft = (TUINT16)(uiBytesLeft - (TUINT16)iBytes);
-        if (iQuads > 0) {
+        if (iSize > 0) {
             TINT iVertex = 0;
-            TINT iRemaining = iQuads;
+            TINT iRemaining = iSize;
             do {
                 TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
                 TINT iVertex1 = iVertex + 1;
@@ -104,7 +104,7 @@ void TUnk7F2247B0::Unk15()
                 iVertex += 4;
             } while (--iRemaining != 0);
         }
-        pBatch->Unk7F21BF6C(iBytes & 0xFFFC, pBatch->Unk7F21C12C(iQuads));
+        pBatch->Unk7F21BF6C(iBytes & 0xFFFC, pBatch->Unk7F21C12C(iSize));
     } while (!iDone);
 }
 

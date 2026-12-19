@@ -157,14 +157,14 @@ void TUnk7F229F98::Unk15()
             uiVerts = uiVertsLeft;
             iDone = 1;
         }
-        TINT iPairs = uiVerts >> 1;
-        if (iPairs <= 1)
+        iSize = uiVerts >> 1;
+        if (iSize <= 1)
             return;
         TUINT8 uiR = m_uiColour >> 24;
         TUINT8 uiG = m_uiColour >> 16;
         TUINT8 uiB = m_uiColour >> 8;
         uiVertsLeft -= uiVerts;
-        for (TUINT16 j = 0; j < iPairs; j++) {
+        for (TUINT16 j = 0; j < iSize; j++) {
             TINT iVertex = j << 1;
             TINT iVertex1 = iVertex + 1;
             if (iFlip == 0) {
@@ -240,7 +240,7 @@ void TUnk7F229F98::Unk15()
         }
         pBatch->SetIndex(0, 0);
         TUINT16 uiVertex = 0;
-        for (TUINT16 k = 0; k < iPairs; k++) {
+        for (TUINT16 k = 0; k < iSize; k++) {
             TUINT16 uiFirst = k * 2;
             pBatch->SetIndex(uiFirst + 1, uiFirst);
             uiVertex = uiFirst + 1;
