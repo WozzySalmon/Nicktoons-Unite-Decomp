@@ -43,7 +43,10 @@ public:
     // Called with a controller when a device changes (game/AControllerRemovedState.cpp).
     void Unk7F1C5E64(TInputDeviceController *a_pController);
     void Unk7F1C60F4(TINT a_iValue);
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
+    // This and the four inlines below are TSTRIPPED and defined after the
+    // class: the unit emits the vtable, so GCC would write out copies the
+    // original doesn't have.
+    TSTRIPPED static TBOOL IsSingletonCreated();
     // Walks m_apPlayers and returns the first one whose slot 81 succeeds.
     APlayerEntity *Unk7F1C73CC();
     // Gives player a_iPlayer the device and slot a_iSlot (TUnk801956B4's
@@ -95,43 +98,19 @@ public:
 
     // The player in slot a_iIndex, or TNULL past the last one (inline: its
     // index test is in AFlyThroughState::OnInsertion).
-    APlayerEntity *GetPlayer(TINT a_iIndex) const { return (a_iIndex <= 3) ? m_apPlayers[a_iIndex] : TNULL; }
+    TSTRIPPED APlayerEntity *GetPlayer(TINT a_iIndex) const;
 
     // The index of the m_aUnk2DC entry holding a_iPlayer, or 4 (inline: the
     // destructor truncates the result once, after the loop).
     // Stores a_uiPlayer in the first free (4) m_aUnk2DC entry and returns
     // its index, or 4 when there is none.
-    TUINT8 ClaimUnk2DC(TUINT8 a_uiPlayer)
-    {
-        for (TUINT8 i = 0; i <= 3; i++) {
-            if (m_aUnk2DC[i] == 4) {
-                m_aUnk2DC[i] = a_uiPlayer;
-                return i;
-            }
-        }
-        return 4;
-    }
+    TSTRIPPED TUINT8 ClaimUnk2DC(TUINT8 a_uiPlayer);
 
     // Puts a_uiNew in the m_aUnk2DC entry holding a_iPlayer (inline: a
     // `break` in Unk7F1C5EB0 itself makes GCC peel the loop's first test).
-    void ReplaceUnk2DC(TINT a_iPlayer, TUINT8 a_uiNew)
-    {
-        for (TUINT8 i = 0; i <= 3; i++) {
-            if (m_aUnk2DC[i] == a_iPlayer) {
-                m_aUnk2DC[i] = a_uiNew;
-                return;
-            }
-        }
-    }
+    TSTRIPPED void ReplaceUnk2DC(TINT a_iPlayer, TUINT8 a_uiNew);
 
-    TUINT8 FindUnk2DC(TINT a_iPlayer) const
-    {
-        for (TUINT8 i = 0; i <= 3; i++) {
-            if (m_aUnk2DC[i] == a_iPlayer)
-                return i;
-        }
-        return 4;
-    }
+    TSTRIPPED TUINT8 FindUnk2DC(TINT a_iPlayer) const;
 
     // A T2Array: indexing it with a variable computes the array's address
     // before the index (lwzx base, index), unlike a plain array.
@@ -156,5 +135,42 @@ public:
 
     static TUnk80195D14 *ms_pSingleton __asm__("lbl_80195D14");
 };
+
+inline TBOOL TUnk80195D14::IsSingletonCreated() { return ms_pSingleton != TNULL; }
+
+inline APlayerEntity *TUnk80195D14::GetPlayer(TINT a_iIndex) const
+{
+    return (a_iIndex <= 3) ? m_apPlayers[a_iIndex] : TNULL;
+}
+
+inline TUINT8 TUnk80195D14::ClaimUnk2DC(TUINT8 a_uiPlayer)
+{
+    for (TUINT8 i = 0; i <= 3; i++) {
+        if (m_aUnk2DC[i] == 4) {
+            m_aUnk2DC[i] = a_uiPlayer;
+            return i;
+        }
+    }
+    return 4;
+}
+
+inline void TUnk80195D14::ReplaceUnk2DC(TINT a_iPlayer, TUINT8 a_uiNew)
+{
+    for (TUINT8 i = 0; i <= 3; i++) {
+        if (m_aUnk2DC[i] == a_iPlayer) {
+            m_aUnk2DC[i] = a_uiNew;
+            return;
+        }
+    }
+}
+
+inline TUINT8 TUnk80195D14::FindUnk2DC(TINT a_iPlayer) const
+{
+    for (TUINT8 i = 0; i <= 3; i++) {
+        if (m_aUnk2DC[i] == a_iPlayer)
+            return i;
+    }
+    return 4;
+}
 
 #endif

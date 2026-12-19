@@ -52,9 +52,7 @@ void TUnk7F1FD720::Unk7F1FD9D0(ANTWorldEntity *a_pTarget, TINT a_iType)
             break;
     }
 
-    const TVector4 &rTranslation = a_pTarget->m_vTranslation;
-    TVector4 vOffset = TVector4::VEC_NEGY * 0.1f;
-    TVector4 vPos = rTranslation + vOffset;
+    TVector4 vPos = a_pTarget->GetTranslation() + TVector4::VEC_NEGY * 0.1f;
     for (TINT i = 0; i < iEffects; i++)
         m_apEffects[i] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F58, vPos, TVector4::VEC_NEGY, TTRUE);
 
@@ -70,17 +68,17 @@ void TUnk7F1FD720::Unk7F1FD9D0(ANTWorldEntity *a_pTarget, TINT a_iType)
     m_aModels[7]->Unk7F05C808();
     m_aModels[7]->Unk7F05BEC0(vPos);
 
-    m_afLife[5] = 1.5f;
     m_afScale[0] = 1.0f;
+    m_afLife[5] = 1.5f;
     m_aModels[5]->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
-    m_afLife[6] = 1.5f;
     m_afScale[1] = 1.0f;
+    m_afLife[6] = 1.5f;
     m_aModels[6]->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
 
     m_iUnk10 = 1;
     m_fTime = 0.0f;
     Unk7F1FDC24(0.0f);
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0x73, *(const TVector3 *)&rTranslation, -1.0f);
+    ASoundManager::ms_pSingleton->Unk7F03CE84(0x73, a_pTarget->GetTranslation().AsVector3(), -1.0f);
 }
 
 void TUnk7F1FD720::Unk7F1FDC24(TFLOAT a_fDeltaTime)

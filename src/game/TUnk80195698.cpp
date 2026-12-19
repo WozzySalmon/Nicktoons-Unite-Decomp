@@ -55,7 +55,7 @@ static const TUnk80195698Sequence s_aTUnk80195698Sequence = {
     {2, 2, 2, 16, 16, 16, 0, 0, 0, 0}, 6, Unk7F0274B8
 };
 
-TUnk80195698 *TUnk80195698::ms_pSingleton;
+TUnk80195698 *TUnk80195698::ms_pSingleton = TNULL;
 
 TUnk80195698::TUnk80195698()
 {
@@ -119,16 +119,14 @@ void TUnk80195698::Unk7F027054()
         iNumSequences = 1;
     }
 
-    for (TINT i = 0; i < iNumSequences; i++, pSequences++) {
-        const TUnk80195698Sequence &rSequence = *pSequences;
-        TINT iLength = m_iSequenceLength;
-        TINT iHistory = iLength - 1;
-        TINT iButton = rSequence.m_iCount - 1;
+    for (TINT i = 0; i < iNumSequences; i++) {
+        TINT iHistory = m_iSequenceLength - 1;
+        TINT iButton = pSequences[i].m_iCount - 1;
         TINT iMatches = 1;
-        while (iHistory != iLength && iButton >= 0) {
+        while (iHistory != m_iSequenceLength && iButton >= 0) {
             if (iHistory < 0)
                 iHistory = 9;
-            if (m_aSequence[iHistory] != rSequence.m_aDoodads[iButton]) {
+            if (m_aSequence[iHistory] != pSequences[i].m_aDoodads[iButton]) {
                 iMatches = 0;
                 break;
             } else {
@@ -137,7 +135,7 @@ void TUnk80195698::Unk7F027054()
             }
         }
         if (iMatches) {
-            rSequence.m_pCallback();
+            pSequences[i].m_pCallback();
             Unk7F027148();
             return;
         }

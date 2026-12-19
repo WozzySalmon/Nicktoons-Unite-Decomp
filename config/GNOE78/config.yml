@@ -30,6 +30,9 @@ block_relocations:
 # A pair of 16-bit values in a data table that equals 0x80128018, inside
 # ASyndicateGrunt's pooled-string statics.
 - source: .data:0x800DFAC4
+# The pair before it (0x8004, 0x800B) equals 0x8004800B, inside
+# TUnk80195698's sequence table.
+- source: .data:0x800DFAC0
 
 # The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
 # through a symbol; dtk only finds relocations into sections.

@@ -302,6 +302,7 @@ const TCHAR *Unk7F03795C(const TCHAR *a_szString, TINT *a_pOut)
 
 static TINT Unk7F0379D8(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, TINT a_iSize, TINT &a_rWidth, TINT &a_rHeight)
 {
+    const TCHAR *pStart = (const TCHAR *)a_pData;
     if (a_iSize <= 1 || a_pData[0] != 0x50)
         return 0;
 
@@ -320,7 +321,8 @@ static TINT Unk7F0379D8(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, T
         return 0;
     }
 
-    const TCHAR *p = (const TCHAR *)a_pData + 2;
+    a_pData += 2;
+    const TCHAR *p = (const TCHAR *)a_pData;
     do {
         while (*p++ != 0x0A) {}
     } while (*p == 0x23);
@@ -333,21 +335,19 @@ static TINT Unk7F0379D8(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, T
     if (width <= 0 || height <= 0)
         return 0;
 
-    TINT w = GetPowerOfTwo(width);
-    if (w != width)
+    if (GetPowerOfTwo(width) != width)
         return 0;
-    TINT h = GetPowerOfTwo(height);
-    if (h != height)
+    if (GetPowerOfTwo(height) != height)
         return 0;
-    if (w > 20000 || h > 20000)
+    if (width > 20000 || height > 20000)
         return 0;
 
-    TINT iPitch = w * nComponents;
-    if (w * h * nComponents > a_iSize - (p - (const TCHAR *)a_pData))
+    TINT iPitch = width * nComponents;
+    if (width * height * nComponents > a_iSize - (p - pStart))
         return 0;
 
     if (bCheck == TTRUE)
-        a_pFactory->Unk7F037C1C((const TUINT8 *)p, w, h, iPitch, nComponents);
+        a_pFactory->Unk7F037C1C((const TUINT8 *)p, width, height, iPitch, nComponents);
 
     a_rWidth = GetPowerOfTwo(width);
     a_rHeight = GetPowerOfTwo(height);

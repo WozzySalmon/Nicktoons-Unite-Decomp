@@ -61,6 +61,13 @@
 
 // ---- TUnk7F20E668: the constructor ----
 
+static inline void InitCounter(TUnk7F20E668 &hud, TINT a_iTarget)
+{
+    hud.m_fUnkCC = (TFLOAT)a_iTarget;
+    hud.m_iUnk118 = -1;
+    hud.m_iUnk11C = 1;
+}
+
 TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_pUnkB4 = TNULL;
@@ -69,9 +76,7 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pUnkC0 = TNULL;
     m_pUnkC4 = TNULL;
     m_pUnkC8 = TNULL;
-    m_iUnk11C = 1;
-    m_iUnk118 = -1;
-    m_fUnkCC = (TFLOAT)a_iUnk;
+    InitCounter(*this, a_iUnk);
     m_fUnkD0 = 0.0f;
     m_iUnk114 = 0;
     TUnk8019565C2C *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk2C;

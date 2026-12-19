@@ -471,11 +471,12 @@ game/AAnimationBreakpointSound.cpp:
 game/TUnk80195698.cpp:
 	.vmtext     start:0x7F026E40 end:0x7F0274D8
 	.rodata     start:0x80047FF8 end:0x80048278
+	.sdata      start:0x80195698 end:0x8019569C
 
 game/TUnk801956A0.cpp:
 	.vmtext     start:0x7F0274D8 end:0x7F028164
 	.rodata     start:0x80048278 end:0x800482B8
-	.sdata      start:0x801956A0 end:0x801956AC
+	.sdata      start:0x801956A0 end:0x801956AC align:4
 
 game/TUnk7F028174.cpp:
 	.vmtext     start:0x7F028164 end:0x7F0281A8
@@ -4010,11 +4011,12 @@ game/Unk7F1FD720.cpp:
 	.vmtext     start:0x7F1FD720 end:0x7F1FE320
 	.ctors      start:0x7F315004 end:0x7F315008
 	.dtors      start:0x7F3158B4 end:0x7F3158B8
-	.rodata     start:0x800A22A0 end:0x800A23B8
+	.rodata     start:0x800A22A0 end:0x800A23B4
+	.bss        start:0x8012D46C end:0x8012D478
 
 game/TUnk7F1FE320.cpp:
 	.vmtext     start:0x7F1FE320 end:0x7F1FE5D0
-	.rodata     start:0x800A23B8 end:0x800A23E8
+	.rodata     start:0x800A23B8 end:0x800A23E8 align:4
 
 game/TUnk7F1FE5D0.cpp:
 	.vmtext     start:0x7F1FE5D0 end:0x7F1FF8A8
