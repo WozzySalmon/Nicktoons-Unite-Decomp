@@ -121,6 +121,10 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
     TINT iStep = 0;
     while (m_fUnkA0 < m_fUnkE0 && m_fUnkA0 < fEnd) {
         for (TINT i = 0; i < 6; ++i) {
+            // FRAMEGAP: the original's frame has oRot at 0x18, vAxis 0x28,
+            // oQuat 0x48 and oOut 0x68: the 16 bytes at 0x38 and at 0x58 are
+            // never touched (here the frame is 16 bytes smaller). Unused
+            // locals are not written (no padding locals).
             TVector4 oRot;
             TVector4 vAxis;
             m_mtx60.GetBasisVector4(BASISVECTOR_UP, vAxis);
