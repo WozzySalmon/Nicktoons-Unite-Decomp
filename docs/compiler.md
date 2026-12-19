@@ -209,6 +209,11 @@ two `T2DList::Iterator` destructors of about 20 notes among them; dropping
 that empty destructor changes the code, so the original's loop must have
 had fewer destructor calls or other inlines. Test with
 `tools/fncmp.py ... -- -g` and `tools/scheddump.sh SRC FUNC -g`.
+A sweep of all 258 functions the objdiff report still lists as unmatched
+(fncmp with and without `-g`) found only one other change: AAINetwork
+`fn_7F1B0C34` (159 to 21 differing instructions). So `-g` decides a few
+long loops near the region limit and nothing else; it is not behind the
+other near misses.
 
 ## Useful references
 
