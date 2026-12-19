@@ -120,6 +120,13 @@ void TUnk7F1FFB9C::Unk7F1FFDC8()
     }
 }
 
+// A camera axis with w = 1 (copied whole, then w set through the reference).
+static inline void CopyAxis(TVector4 &a_rDst, const TVector4 &a_rAxis)
+{
+    a_rDst = a_rAxis;
+    a_rDst.w = 1.0f;
+}
+
 // Up to three tries at a random spot 3 to 15 units ahead of the camera
 // and up to 5 to either side: casts a ray up from it and, on a hit, calls
 // Unk7F2002F0 at the end of the ray.
@@ -134,19 +141,15 @@ void TUnk7F1FFB9C::Unk7F1FFE94()
     for (TINT i = 0; i < 3; i++) {
         TFLOAT fSide = pRandom->GetFloatMinMax(-5.0f, 5.0f);
         TFLOAT fAhead = pRandom->GetFloatMinMax(3.0f, 15.0f);
-        // DUMMYLOCAL: declaring `TVector4 vForward; TVector4 &rForward =
-        // vForward;` before rMatrix and using rForward for the row copy and
-        // the w store VERIFIES (the w store goes through the hoisted
-        // &vForward, computed before rMatrix). Not kept: the alias does
-        // nothing in the source.
+        // The axes are copied through CopyAxis (copy, then w = 1 through the
+        // reference): 14 -> 3. Left: the loop pass hoists &vForward after
+        // the matrix rows here, before them in the original.
         TMatrix44 &rMatrix = pCamera->GetMatrix();
         TVector4 vForward;
-        rMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vForward);
-        vForward.w = 1.0f;
+        CopyAxis(vForward, rMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
         TVector4 vRight;
-        rMatrix.GetBasisVector4(BASISVECTOR_RIGHT, vRight);
+        CopyAxis(vRight, rMatrix.AsBasisVector4(BASISVECTOR_RIGHT));
         vForward.y = 0.0f;
-        vRight.w = 1.0f;
         vRight.Multiply(fSide);
         vForward.Multiply(fAhead);
         TVector4 vPosition = vRight + vForward + rMatrix.GetTranslation();
