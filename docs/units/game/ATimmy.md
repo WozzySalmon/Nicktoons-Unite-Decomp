@@ -4,20 +4,17 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L11101-L11144 -->
 - `game/ATimmy.cpp` (was `game/Unk7F0A9A08.cpp`) has its real source but stays
-  NonMatching: every function is written and 49 of 50 verify, with the class
-  registration and the static initialiser (43 pooled animation names). Timmy
+  NonMatching: all 53 functions have zero instruction differences. The
+  two global constructor and destructor wrappers still need verification. Timmy
   is an `APlayerEntity` with four weapons (star flinger, chin trail
   `TUnk7F18D708`, freeze ray, remedy box `AWeaponRemedy`), a shield, two
   counted effect models (`TRef<AModelInstance>` at 0x598) and an animation
   state machine. Its main vtable is `lbl_80059B18`, its TObject vtable
   `lbl_8005A158`.
-  - Near miss: `Unk7F0A76E4`. The original shares one `PlayAnimation` call
-    and one `m_iUnk56C = 3; m_pWeapon558->Unk7F18B524(0, 1)` tail between the
-    four combo animations: writing those three statements out in each of the
-    four paths lets GCC cross-jump them the same way (183 instructions, 7
-    differ). Left: the original loads `m_pWeapon558` into r3 after the store
-    of 3; ours loads it into r11 before the store (casts and `TFALSE/TTRUE`
-    arguments change nothing).
+  - `Unk7F0A76E4` verifies when each animation branch sets `m_iUnk56C = 3`
+    and each combo case calls `m_pWeapon558->Unk7F18B524(0, 1)` after the
+    branches rejoin. Duplicating the weapon call in all four branches lets
+    ProDG load the weapon before the state store, changing seven instructions.
   - Constructor: the Timmy weapons are given their owner through
     `ATimmyWeapon` slot 14 (`Unk64(this)`, vtable offset 0x70); the remedy box
     through `AWeapon::Unk7F18BA14` (offset 0x38). `new TUnk7F18D708` needs the
