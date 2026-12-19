@@ -465,13 +465,13 @@ def prepare_fast_workspace(
         cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout
     hdr_text, cpp_text = split_headers_and_cpp(pre_m, Path(src).name)
-    found = permute.find_definition(cpp_text, qname)
+    found = permute.find_symbol_definition(cpp_text, qname, symbol)
     if isinstance(found, str):
         pre_p = subprocess.run(
             [*prodg_cc.preprocess_command(info), "-P", str(Path(src).resolve())],
             cwd=ROOT, capture_output=True, text=True, check=True,
         ).stdout
-        s, b, e = permute.find_definition(pre_p, qname)
+        s, b, e = permute.find_symbol_definition(pre_p, qname, symbol)
         preamble_candidates = [(pre_p[:s], False)]
         real_body = pre_p[b:e]
     else:

@@ -155,7 +155,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      with each ProDG version). Diagnosis only: the flags break matched units.
    - For register or order differences that resist that, run decomp-permuter:
      `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
-     `nice 19` using `permute_fast`'s COW fork-server; handles `new`/`delete`,
+     `nice 19` using `permute_fast`'s COW fork-server; handles operators, `new`/`delete`,
      templates, local references, and constructor decls/temporaries; only
      fncmp's `VERIFIED` on its tries counts). To sweep multiple Group C
      near-misses automatically, use

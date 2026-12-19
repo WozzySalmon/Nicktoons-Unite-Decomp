@@ -32,6 +32,11 @@ cast (same code). Functions the C parser
 still can't read (templates, `new`, references, other C++ casts, a qualified type
 in a declaration) are refused at `setup`.
 
+Operators are found by their source name (`__aml__11TQuaternion...` and an
+`__asm__`-labelled `operator*=` are `TQuaternion::operator*=`). When a name has
+overloads, the `__asm__` declaration's parameter types, or the const in the
+mangled name (`__vc__C8TString8i`), pick the definition.
+
 Usage:
   tools/permute.py setup SRC SYMBOL TARGET        make build/permuter/TARGET/
   tools/permute.py run SRC SYMBOL TARGET [-s SECONDS] [--patience SECONDS] [-j THREADS] [--legacy] [--no-cache]
@@ -46,6 +51,7 @@ restarts that timer, up to the -s limit (600 seconds by default). Set
 SRC, SYMBOL and TARGET are fncmp's (src/game/X.cpp, the mangled name, the
 original's name in symbols.txt).
 """
+import json
 import os
 import re
 import shlex
@@ -87,8 +93,27 @@ C_KEYWORDS = {
 # --- finding the function --------------------------------------------------------
 
 
+# GCC 2.95's operator codes (`__aml__11TQuaternion...` is `TQuaternion::operator*=`).
+OPERATOR_CODES = {
+    "aml": "*=", "apl": "+=", "ami": "-=", "adv": "/=", "amd": "%=", "aer": "^=",
+    "aad": "&=", "aor": "|=", "als": "<<=", "ars": ">>=", "as": "=", "eq": "==",
+    "ne": "!=", "lt": "<", "gt": ">", "le": "<=", "ge": ">=", "pl": "+", "mi": "-",
+    "ml": "*", "dv": "/", "md": "%", "er": "^", "ad": "&", "or": "|", "co": "~",
+    "nt": "!", "aa": "&&", "oo": "||", "pp": "++", "mm": "--", "ls": "<<", "rs": ">>",
+    "vc": "[]", "rf": "->", "cm": ",",
+}
+OPERATOR_RE = r"operator\s*(?:\[\]|->|[-+*/%^&|~!=<>,]+)"
+
+
 def qualified_name(symbol):
     """`Class::Name` (or a free function's name) for a GCC 2.95 mangled name, or None."""
+    m = re.fullmatch(r"__([a-z]{2,3})__(C?)(\d+)(\w+)", symbol)
+    if m and m.group(1) in OPERATOR_CODES:
+        n = int(m.group(3))
+        return f"{m.group(4)[:n]}::operator{OPERATOR_CODES[m.group(1)]}"
+    m = re.fullmatch(r"__([a-z]{2,3})__F\w*", symbol)
+    if m and m.group(1) in OPERATOR_CODES:
+        return f"operator{OPERATOR_CODES[m.group(1)]}"
     m = re.fullmatch(r"_\._(\d+)(\w+)", symbol)
     if m and len(m.group(2)) == int(m.group(1)):
         return f"{m.group(2)}::~{m.group(2)}"
@@ -109,10 +134,33 @@ def qualified_name(symbol):
     return None
 
 
+def param_types(params):
+    """The parameter types of a parameter list's text, without names, defaults or
+    spaces (`const TQuaternion &a_rcQuat` -> `constTQuaternion&`), to tell overloads apart."""
+    out, depth, cur = [], 0, ""
+    for c in params + ",":
+        if c == "," and depth == 0:
+            p = cur.split("=")[0].strip()
+            p = re.sub(r"(?<=[\w&*\s])\b[a-zA-Z_]\w*$", "", p) if re.search(r"[\s&*]\w+$", p) else p
+            out.append(re.sub(r"\s+", "", p))
+            cur = ""
+            continue
+        depth += c in "(<"
+        depth -= c in ")>"
+        cur += c
+    return tuple(p for p in out if p and p != "void")
+
+
+def labelled_params(text, symbol):
+    """param_types of the declaration `Name(...) __asm__("SYMBOL")` in TEXT, or None."""
+    m = re.search(rf"(?:{OPERATOR_RE}|~?\w+)\s*\(([^;{{}}]*)\)\s*(?:const\s*)?__asm__\s*\(\s*\"{re.escape(symbol)}\"\s*\)", text)
+    return param_types(m.group(1)) if m else None
+
+
 def labelled_name(text, symbol):
     """`Class::Name` of a function declared `Name(...) __asm__("SYMBOL")` in TEXT (the
     class or namespace is the nearest one opened before the declaration), or None."""
-    m = re.search(rf"(~?\w+)\s*\([^;{{}}]*\)\s*(?:const\s*)?__asm__\s*\(\s*\"{re.escape(symbol)}\"\s*\)", text)
+    m = re.search(rf"({OPERATOR_RE}|~?\w+)\s*\([^;{{}}]*\)\s*(?:const\s*)?__asm__\s*\(\s*\"{re.escape(symbol)}\"\s*\)", text)
     if not m:
         return None
     cls = None
@@ -164,10 +212,15 @@ def matching(text, i, open_c, close_c):
     raise ValueError("unbalanced brackets")
 
 
-def find_definition(text, qname):
+def find_definition(text, qname, const=None, params=None):
     """(start of the header's line, start of the body's `{`, end of the body) of the
-    one definition of QNAME in TEXT, or a reason it can't be used."""
-    pat = re.compile(rf"(?m)^[^;{{}}#\n]*?(?<![\w:~]){re.escape(qname)}\s*\(")
+    one definition of QNAME in TEXT, or a reason it can't be used. CONST (True or
+    False) picks between a const and a non-const overload."""
+    name = re.escape(qname)
+    op = re.search(r"operator\s*(.+)$", qname)
+    if op:  # `operator *=` and `operator*=` are both the same name
+        name = re.escape(qname[: op.start()]) + r"operator\s*" + re.escape(op.group(1))
+    pat = re.compile(rf"(?m)^[^;{{}}#\n]*?(?<![\w:~]){name}\s*\(")
     hits = []
     for m in pat.finditer(text):
         try:
@@ -182,11 +235,31 @@ def find_definition(text, qname):
                 continue
             j += 1
         if j < len(text) and text[j] == "{":
-            hits.append((m.start(), j))
+            is_const = re.match(r"\s*const\b", text[after_params:j]) is not None
+            if (const is None or is_const == const) and (
+                    params is None or param_types(text[m.end():after_params - 1]) == params):
+                hits.append((m.start(), j))
     if len(hits) != 1:
         return f"{len(hits)} definitions of {qname}"
     start, brace = hits[0]
     return start, brace, matching(text, brace, "{", "}")
+
+
+def find_symbol_definition(text, qname, symbol):
+    """find_definition, picking the const or non-const overload the mangled SYMBOL names
+    (`__vc__C8TString8i` is the const `TString8::operator[]`)."""
+    found = find_definition(text, qname)
+    if isinstance(found, str) and not found.startswith("0 "):
+        params = labelled_params(text, symbol)
+        if params is not None:
+            # Overloads: the __asm__ declaration's parameter types say which.
+            found = find_definition(text, qname, params=params)
+        elif found.startswith("2 "):
+            # A const and a non-const overload: the mangled name says which (`__C8Class`).
+            m = re.search(r"__(C?)\d", symbol)
+            if m:
+                found = find_definition(text, qname, const=bool(m.group(1)))
+    return found
 
 
 # --- turning it into the permuter's base.c -----------------------------------------
@@ -517,7 +590,7 @@ def setup(src, symbol, target):
         sys.exit(f"permute.py: {src} doesn't preprocess:\n{pre.stderr[-500:]}")
     text = pre.stdout
     qname = labelled_name(text, symbol) or qname
-    found = find_definition(text, qname)
+    found = find_symbol_definition(text, qname, symbol)
     if isinstance(found, str):
         sys.exit(f"permute.py: {found}")
     start, brace, end = found
@@ -539,6 +612,13 @@ def setup(src, symbol, target):
     (d / "base.c").write_text(base)
     (d / "symbol.txt").write_text(symbol + "\n")
     (d / "qname.txt").write_text(qname + "\n")
+    # The overload's parameter types, so that judge() finds the same definition in
+    # the unpreprocessed source (where the __asm__ declaration isn't).
+    last = qname.split("::")[-1]
+    op = re.match(r"operator\s*(.+)$", last)
+    name = r"operator\s*" + re.escape(op.group(1)) if op else re.escape(last)
+    p0 = re.search(rf"{name}\s*\(", header).end() - 1
+    (d / "params.json").write_text(json.dumps(param_types(header[p0 + 1 : matching(header, p0, "(", ")") - 1])) + "\n")
     (d / "flags.txt").write_text(shlex.join([str(info["cc_dir"]), *info["cc1_flags"], "--", *info["as_flags"]]) + "\n")
     theirs = fncmp.target_words(target, hint_unit=fncmp.source_unit(src))
     target_masked = [masked(w, k) for w, k, _, _ in theirs]
@@ -677,7 +757,10 @@ def judge(src, symbol, target, quiet=False):
         print(f"{target}: the permuter kept no try")
         return 1
     original = Path(src).read_text()
-    found = find_definition(original, (d / "qname.txt").read_text().strip())
+    qname = (d / "qname.txt").read_text().strip()
+    found = find_symbol_definition(original, qname, symbol)
+    if isinstance(found, str) and (d / "params.json").exists():
+        found = find_definition(original, qname, params=tuple(json.loads((d / "params.json").read_text())))
     if isinstance(found, str):
         sys.exit(f"permute.py: in {src}: {found}")
     start, brace, end = found
