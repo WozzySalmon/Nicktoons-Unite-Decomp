@@ -3501,3 +3501,4 @@ _._14TGUIWidgetInfo	game/TGUIWidget	7F26E01C	claude	2026-12-19	matched	TPString8
 Unk7F01AB70__12TUnk801959B8f	game/TUnk801959B8		claude	2026-12-19	matched	review: iChannel reuse replaced by Neon's TINT iMax = 0xFF and four channel ints (verifies)
 fn_7F2AD4A8	game/T2GUIFont	7F2AD4A8	claude	2026-12-19	nochange	review: pDef re-read in the glyph loop rejected; m_pFontDef used directly (59 differ, same)
 _GLOBAL_.I.GetClass__C10TGUIWidget	game/TGUIWidget	7F2765F8	claude	2026-12-19	parked	link: direction-name array must be in this unit's .bss and filled at runtime with no .sbss object; struct-with-ctor form 39 differ, aggregate initializer is constant data (see docs/units/game/TGUIWidget.md)
+__12TUnk801959B8	game/TUnk801959B8	7F01A1A0	claude	2026-12-19	nochange	all 720 orders of TextStyle's six stores and stmtswap on the body: best 9 differ (m_iUnk00 store and m_iX/m_iY scheduled differently)
