@@ -841,7 +841,6 @@ void AAINetwork::Unk7F1B002C()
 
     // The first node starts segment 0.
     pEntry = oOpen.PopBack();
-    TUINT8 uiNextSegment = 1;
     pEntry->m_pNode->SetSegmentID(0);
     oClosed.PushBack(pEntry);
 
@@ -849,8 +848,9 @@ void AAINetwork::Unk7F1B002C()
     T2DList<SegmentEntry>::Iterator itClosedEnd;
     T2DynamicVector<AAINode *> oUnused(&lbl_80197624, 0x40, 0x40);
     TINT iNumNodes = m_pNodes->Size();
-    ClosestNodes oNearNodes;
     TINT iCount = 0;
+    TUINT8 uiNextSegment = 1;
+    ClosestNodes oNearNodes;
 
     while (!oOpen.IsEmpty()) {
         pEntry = oOpen.PopBack();
