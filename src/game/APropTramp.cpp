@@ -103,6 +103,8 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
         // local, probably a TVector4 with no remaining uses), so its
         // FindComponent iterator and vector temporaries sit at 0x28 where
         // ours sit at 0x18. Frame size and every instruction otherwise match.
+        // AGiantClam::Unk7F082B5C has the same gap right after its Unk17
+        // vector, before the same bounce calls: one source form for both.
         TVector4 vPos;
         pMotor->Unk17(vPos);
         TFLOAT fUp = -13.0f - vPos.y;

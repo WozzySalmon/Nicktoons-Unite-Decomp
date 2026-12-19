@@ -119,7 +119,8 @@ void AGiantClam::Unk7F082B5C(TFLOAT a_fDeltaTime)
         // FRAMEGAP: the original's frame has a 16-byte slot here (0x20)
         // that no instruction touches. An unused local here matches but is
         // not written (no padding locals); see docs/prodg_notes.md "Frame
-        // gaps".
+        // gaps". APropTramp::Unk7F082B5C has the same gap after its Unk17
+        // vector, before the same bounce calls.
         pMotor->Unk17(vPosition);
         TFLOAT fHeight = s_fNeg11_5 - vPosition.y;
         if (pPlayer->Unk7F080388() && pPlayer->Unk7F0846AC()) {
