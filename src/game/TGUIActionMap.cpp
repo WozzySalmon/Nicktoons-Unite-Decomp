@@ -20,28 +20,11 @@ TGUIActionMap::~TGUIActionMap()
 // The search and insert are TSortedArray's (OpenBarnyard writes them out).
 // The insert is in the else branch: the condition's End() temporaries are
 // still live there, so the insertion's iterators get new stack slots.
-typedef TGUIActionMap::Mapping Mapping;
-typedef TSortedArray<Mapping, TGUIActionMap::MappingSortResults> MappingArray;
-
-// As in TSortedArray::Find, compare through the address of the key.
-static inline TArray<Mapping>::Iterator FindMappingPosition(MappingArray &a_rMappings, const Mapping &a_rMapping)
-{
-    TBOOL bNotUnique = TFALSE;
-    const Mapping *pKey = &a_rMapping;
-    return a_rMappings.FindInsertionPoint(*pKey, bNotUnique);
-}
-
-static inline void InsertMapping(MappingArray &a_rMappings, const Mapping &a_rMapping, TArray<Mapping>::Iterator a_it)
-{
-    const Mapping *pItem = &a_rMapping;
-    a_rMappings.Insert(a_it, *pItem);
-}
-
-static inline void PushMapping(MappingArray &a_rMappings, const Mapping &a_rMapping)
-{
-    InsertMapping(a_rMappings, a_rMapping, FindMappingPosition(a_rMappings, a_rMapping));
-}
-
+// NonMatching: the original reads the key in FindInsertionPoint and the item
+// in Insert through a register (addi r5,r1,0x20; mr r27,r5); here both are
+// read with r1 offsets. DUMMYLOCAL: it verified with file-local helpers that
+// take `const Mapping *pKey = &a_rMapping;` and pass `*pKey` (and the same for
+// the item); rejected in review as dummy pointer locals.
 void TGUIActionMap::AddActionMapping(TINT a_iDoodad, TUINT a_uiActions)
 {
     TArray<Mapping>::Iterator it = FindDoodad(a_iDoodad);
@@ -51,7 +34,7 @@ void TGUIActionMap::AddActionMapping(TINT a_iDoodad, TUINT a_uiActions)
         Mapping oMapping;
         oMapping.m_iDoodad = a_iDoodad;
         oMapping.m_uiActions = a_uiActions;
-        PushMapping(m_aMappings, oMapping);
+        m_aMappings.Push(oMapping);
     }
 }
 

@@ -65,23 +65,17 @@ TBOOL TUnk7F018898::OnAttach()
     return TTRUE;
 }
 
-template <class T>
-static inline void ResetArray(TArray<T> &a_rArray, TINT a_iCapacity)
-{
-    a_rArray.FreeData();
-    if (a_iCapacity > 0) {
-        a_rArray.m_pData = new T[a_iCapacity];
-        a_rArray.m_iNumAllocElements = a_iCapacity;
-    }
-}
-
 void TUnk7F018898::OnDetach()
 {
     for (TArray<TUnk7F20E260 *>::Iterator it = m_oVector24.Begin(); it != m_oVector24.End(); ++it) {
         (*it)->RemoveFromParent();
         delete *it;
     }
-    ResetArray(m_oVector24, 0);
+    // DUMMYLOCAL: verified with a file-local ResetArray(array, 0) helper
+    // (FreeData, then a dead `if (capacity > 0)` allocation) for both arrays:
+    // its 0 stays in a saved register across TFree (li r28,0 before the
+    // call; here li r9,0 after it). Rejected in review as a disguised dummy.
+    m_oVector24.FreeData();
     m_pUnk20 = TNULL;
 
     for (TArray<TextPair>::Iterator it = m_oVector38.Begin(); it != m_oVector38.End(); ++it) {
@@ -96,7 +90,7 @@ void TUnk7F018898::OnDetach()
             it->m_pShadow = TNULL;
         }
     }
-    ResetArray(m_oVector38, 0);
+    m_oVector38.FreeData();
     m_pPair34 = TNULL;
 }
 
