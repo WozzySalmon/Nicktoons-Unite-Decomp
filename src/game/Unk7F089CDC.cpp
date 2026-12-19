@@ -143,7 +143,7 @@ void TUnk7F089CDC::Unk8()
         TFLOAT fDistance = TVector3::Distance(vOrigin, m_vPos.AsVector3());
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_iUnk1C;
         TVector4 vHitInfo;
-        TFLOAT fRadius = m_pUnk30->m_pUnk04->m_pModelRef->GetModel()->GetLOD(0).m_BoundingSphere.m_fRadius;
+        TFLOAT fRadius = m_pUnk30->m_pUnk04->m_pModelRef->GetModel()->m_LODs[0].m_BoundingSphere.m_fRadius;
         TFLOAT fHit = fDistance + pEntity->m_fUnk80;
         TFLOAT fUnk;
         if (Unk7F069444(pEntity->m_pUnk20, vRayStart, fRadius, &vRayDirection, &fHit, &vHitInfo, 0.0f, &fUnk, TNULL, 0x27) == 1) {

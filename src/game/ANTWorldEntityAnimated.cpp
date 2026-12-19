@@ -212,7 +212,7 @@ void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
     TUnk7F2A7624 *pTransform = pModel->m_pUnk04;
     // The model's bounding sphere, turned from the file's z-up axes.
     TSphere oSphere;
-    oSphere = pTransform->m_pModelInstance->m_pModel->GetLOD(0).m_BoundingSphere;
+    oSphere = pTransform->m_pModelInstance->m_pModel->m_LODs[0].m_BoundingSphere;
     TFLOAT fZ = oSphere.m_Origin.z;
     oSphere.m_Origin.z = oSphere.m_Origin.y;
     oSphere.m_Origin.y = -fZ;

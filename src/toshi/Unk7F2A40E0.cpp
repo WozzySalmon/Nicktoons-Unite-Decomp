@@ -91,7 +91,7 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     // offset at 0x8 has its own slot below the sphere at 0x58.
     TTransformObject *pTransform = &m_TransformObject;
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
-    const TSphere &rcBounding = m_pModelInstance->GetModel()->GetLOD(0).m_BoundingSphere;
+    const TSphere &rcBounding = m_pModelInstance->GetModel()->m_LODs[0].m_BoundingSphere;
     TUINT32 uiOldClipFlags = pContext->m_uiClipFlags;
     TINT iClipFlags = uiOldClipFlags;
 

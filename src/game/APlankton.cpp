@@ -166,7 +166,8 @@ APlankton::APlankton()
         pModel = oRef->m_pUnk04->m_pModelInstance->m_pModel;
     }
     // Doubles the radius the model is culled with.
-    pModel->GetLOD(0).m_BoundingSphere.m_fRadius *= 2.0f;
+    TModelLOD &rLOD = pModel->m_LODs[0];
+    rLOD.m_BoundingSphere.m_fRadius *= 2.0f;
     pModel->m_fUnk0C *= 2.0f;
 }
 

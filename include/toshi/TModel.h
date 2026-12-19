@@ -167,9 +167,9 @@ public:
     TBOOL LoadTRB();
     TModelInstance *CreateInstance();
 
-    TModelLOD &GetLOD(TINT a_iLOD) { return m_LODs[a_iLOD]; }
-    const TModelLOD &GetLOD(TINT a_iLOD) const { return m_LODs[a_iLOD]; }
-
+    // No inline member functions: ~TModel is the class's first non-inline
+    // virtual, so TModel.cpp would emit every inline member out of line,
+    // and the original's TModel.cpp has none (callers read m_LODs).
     static t_ModelLoaderTRBCallback ms_cbModelLoaderTRB __asm__("lbl_801960D8");
 
     TUINT32 m_eFlags;                          // 0x0

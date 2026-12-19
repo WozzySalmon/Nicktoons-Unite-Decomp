@@ -1473,3 +1473,20 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   if (c > 0) {...} }`. Jump threading doesn't remove the repeated `a > 0`
   test after the first block (AGUIDisplayContext::Unk7F0330B4's four
   corners: 1300 -> 1303 instructions, 330 -> 35 differing).
+- **An index multiply kept inside a loop for one statement and taken
+  from before the loop for another** (`mulli r8,rK,0x24` in the loop
+  body for the second store, the first store using the copy made
+  before the loop): the element address was a built-in subscript
+  (`v.Data()[k].m.F()`, `&p[k]` passed on), not an inline
+  `operator[]`. Taking such an address into a register (an inlined
+  member's `this`, a reference) makes `force_operand` build it in that
+  one register (`X = k * 36; X = X + base; X = X + off`), and an
+  inline `operator[]`'s return value is built in fresh pseudos instead.
+  With one register, CSE can't reuse the first `k * 36` for the second
+  (X was overwritten), GCSE replaces only the block's first occurrence
+  with the value from before the loop, and the loop pass can't move
+  the second (X is set more than once in the loop). With `operator[]`
+  both statements share one hoisted copy (`mr r28,r30` before the
+  loop, one instruction more). TModel::LoadTRB(): `Data()[k]` for every
+  group access matched it, including the `lwzux` of the name and the
+  base-first `add` of SetSize's `this`.

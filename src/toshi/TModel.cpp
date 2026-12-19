@@ -188,16 +188,20 @@ TBOOL TModel::LoadTRB()
         m_pCollisionMeshes[i].m_uiNumIndices = rHeader.m_uiNumIndices;
         m_pCollisionMeshes[i].m_vecCollGroups.SetSize(rHeader.m_uiNumCollTypes);
 
+        // The groups are indexed through the element pointer (Data()[k]),
+        // not the vector's inline operator[]: the address is then built in
+        // one register, so the inner loop keeps its own k * 36 for the
+        // second store as the original does.
         for (TINT k = 0; k < rHeader.m_uiNumCollTypes; k++) {
-            TModelCollisionData::CollGroup &rGroup = m_pCollisionMeshes[i].m_vecCollGroups[k];
             TTMDCollisionGroup &rGroupHeader = rHeader.m_pCollGroups[k];
-            rGroup.strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), rGroupHeader.pszName);
-            m_pCollisionMeshes[i].m_vecCollGroups[k].uiUnk1 = rGroupHeader.iUnk3;
-            m_pCollisionMeshes[i].m_vecCollGroups[k].uiNumFaces = rGroupHeader.uiNumFaces;
-            m_pCollisionMeshes[i].m_vecCollGroups[k].vecS1.SetSize(rGroupHeader.iSomeCount);
+            m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].strName =
+                TPString8::Create(TUnk80196050::GetTPString8Pool(), rGroupHeader.pszName);
+            m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].uiUnk1 = rGroupHeader.iUnk3;
+            m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].uiNumFaces = rGroupHeader.uiNumFaces;
+            m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].vecS1.SetSize(rGroupHeader.iSomeCount);
             for (TINT j = 0; j < rGroupHeader.iSomeCount; j++) {
-                m_pCollisionMeshes[i].m_vecCollGroups[k].vecS1[j].uiUnk1 = rGroupHeader.pS1[j].uiUnk1;
-                m_pCollisionMeshes[i].m_vecCollGroups[k].vecS1[j].uiUnk2 = rGroupHeader.pS1[j].uiUnk2;
+                m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].vecS1[j].uiUnk1 = rGroupHeader.pS1[j].uiUnk1;
+                m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].vecS1[j].uiUnk2 = rGroupHeader.pS1[j].uiUnk2;
             }
         }
     }

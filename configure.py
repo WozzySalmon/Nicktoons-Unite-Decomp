@@ -1234,7 +1234,7 @@ config.libs = [
             Object(Matching, "toshi/TKernelInterface.cpp"),
             Object(Matching, "toshi/TLogFile.cpp"),
             Object(Matching, "toshi/TManagedModel.cpp"),
-            Object(NonMatching, "toshi/TModel.cpp"),
+            Object(Matching, "toshi/TModel.cpp"),
             Object(Matching, "toshi/TManagedPtr.cpp"),
             Object(NonMatching, "toshi/TMath.cpp"),
             Object(Matching, "toshi/TMemory.cpp"),
