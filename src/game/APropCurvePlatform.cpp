@@ -81,7 +81,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
             TBOOL bDone = Unk7F15000C(vClosest, vStart, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
             Unk7F084118(vPos);
             if (bDone) {
-                m_iUnk1F0 = m_iUnk270;
+                m_iUnk1F0 = 0;
                 m_iUnk270 = 1;
             }
         } else {
