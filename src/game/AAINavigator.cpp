@@ -242,11 +242,13 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
         }
 
         if (bFromFlags) {
-            // TTRUE compared, not tested: see docs/unit_notes.md.
-            if (AAIWaypointIsFlagSet(m_pCurrentWaypoint->m_auiFlags, 1) == TTRUE)
+            TUINT8 bJump = AAIWaypointIsFlagSet(m_pCurrentWaypoint->m_auiFlags, 1);
+            if (bJump == TTRUE)
                 m_CurrentGoal.m_eMoveType = 1;
+            else if (AAIWaypointIsFlagSet(m_pCurrentWaypoint->m_auiFlags, 2))
+                m_CurrentGoal.m_eMoveType = 2;
             else
-                m_CurrentGoal.m_eMoveType = AAIWaypointIsFlagSet(m_pCurrentWaypoint->m_auiFlags, 2) ? 2 : 0;
+                m_CurrentGoal.m_eMoveType = 0;
         }
 
         if (m_CurrentGoal.m_eMoveType == 0 &&

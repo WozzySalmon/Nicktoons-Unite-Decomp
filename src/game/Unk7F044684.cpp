@@ -17,7 +17,9 @@ void fn_7F2D6398(TINT);
 TINT fn_7F2D6850(TINT);
 TINT fn_7F2D68BC(TINT, TINT);
 const TCHAR *fn_7F2DC66C(TINT);
-void fn_7F2DC640(TINT, TINT *, TINT *, TINT *, TINT *);
+// Reads a sample's defaults through four int pointers and returns FMOD 3's
+// signed char result (FSOUND_Sample_GetDefaults has this signature).
+signed char fn_7F2DC640(TINT, TINT *, TINT *, TINT *, TINT *);
 void fn_7F2DC528(TINT, TINT, TINT, TINT, TINT);
 TINT fn_7F2DF59C(const TCHAR *, TUINT, TUINT, TUINT);
 TINT fn_7F2E0AE0(TINT);
