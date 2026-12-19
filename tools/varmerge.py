@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Try one shared variable where a function declares the same one in several blocks.
 
-Usage: tools/varmerge.py [--apply] [--rename | --reuse | --split | --dead | --together] FILE...
+Usage: tools/varmerge.py [--apply] [--rename | --reuse | --split | --dead | --together | --hoist] FILE...
 
 ProDG gives every declaration its own pseudo register, so two sibling
 blocks that each declare `TINT i` (or `TUnk *pProperty`) get two variables
@@ -48,6 +48,13 @@ style, each one variable for all its blocks. Merging one name at a time
 can be worse when the registers only come out right with all of them
 (TSkeletonInstance::UpdateState: two loops' sequence, bone, key and
 key-library pointers, 124 -> 0 differing only all together).
+
+With --hoist it moves every scalar or pointer local declared inside a
+nested block of a function to the top of the function (C style, in source
+order; the initialiser stays where it was as an assignment), one compile
+per function. That creates the pseudos earlier, which can decide
+allocation ties. Names declared twice and `const` declarations are left
+alone.
 
 Read each kept change: write the declaration where the first use is
 before committing (the top of the body is only where the script puts it).
@@ -361,6 +368,69 @@ def split_candidates(text):
             yield (start, name + " " + op + "=", m.group(1).strip(), text[:start] + new + text[end:])
 
 
+def hoist_candidate(body):
+    """The body with nested scalar/pointer declarations moved to the top."""
+    seen = {}
+    for m in DECL_RE.finditer(body):
+        pre = body[max(0, m.start() - 5):m.start()]
+        if pre.endswith("for (") or pre.endswith("("):
+            continue
+        line_start = body.rfind("\n", 0, m.start()) + 1
+        if body[line_start:m.start()].strip():
+            continue
+        seen.setdefault(m.group(2), []).append(m)
+    moves = []
+    for name, ms in seen.items():
+        if len(ms) != 1:
+            continue
+        m = ms[0]
+        typ = m.group(1).strip()
+        if typ.startswith("const ") and not typ.endswith("*"):
+            continue
+        # Nested: the block depth at the declaration is more than 1.
+        depth = body[:m.start()].count("{") - body[:m.start()].count("}")
+        if depth <= 1:
+            continue
+        moves.append(m)
+    if not moves:
+        return None, []
+    new = body
+    for m in sorted(moves, key=lambda m: m.start(), reverse=True):
+        if m.group(3) == " = ":
+            new = new[:m.start(1)] + m.group(2) + " = " + new[m.end():]
+        else:
+            ls = new.rfind("\n", 0, m.start(1))
+            le = new.index("\n", m.end(2))
+            new = new[:ls] + new[le:]
+    decls = "".join("    " + m.group(1).strip() + (" " if not m.group(1).strip().endswith("*") else "") + m.group(2) + ";\n"
+                    for m in sorted(moves, key=lambda m: m.start()))
+    new = "{\n" + decls + new[2:]
+    return new, [m.group(2) for m in sorted(moves, key=lambda m: m.start())]
+
+
+def hoist_all(path, apply):
+    original = open(path).read()
+    base = scores(path)
+    kept = original
+    for fi in range(len(functions(kept))):
+        start, end = functions(kept)[fi]
+        new_body, names = hoist_candidate(kept[start:end])
+        if not names:
+            continue
+        new = kept[:start] + new_body + kept[end:]
+        open(path, "w").write(new)
+        sc = scores(path)
+        better = [(f, base.get(f), sc[f]) for f in sc if f in base and sc[f] < base[f]]
+        worse = [f for f in base if sc.get(f, (999999, 999999)) > base[f]]
+        if better and not worse:
+            print(path, "hoist:", " ".join(names), "BETTER", better, flush=True)
+            kept = new
+            base = sc
+        else:
+            print(path, "hoist:", " ".join(names), "no", flush=True)
+    open(path, "w").write(kept if apply else original)
+
+
 def merge_together(path, apply):
     """Every mergeable name of each function merged at once."""
     original = open(path).read()
@@ -401,7 +471,8 @@ def main():
     split = "--split" in args
     dead = "--dead" in args
     together = "--together" in args
-    files = [a for a in args if a not in ("--apply", "--rename", "--reuse", "--split", "--dead", "--together")]
+    hoist = "--hoist" in args
+    files = [a for a in args if a not in ("--apply", "--rename", "--reuse", "--split", "--dead", "--together", "--hoist")]
     if not files:
         sys.exit(__doc__)
     global candidates
@@ -416,6 +487,10 @@ def main():
     if together:
         for path in files:
             merge_together(path, apply)
+        return
+    if hoist:
+        for path in files:
+            hoist_all(path, apply)
         return
     for path in files:
         original = open(path).read()
