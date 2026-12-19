@@ -129,6 +129,7 @@ void TUnk7F226548::SetCapacity(TINT a_iCount)
 // Slot 13: the per-frame update. Returns TFALSE once every particle is gone.
 TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
 {
+    TUINT i;
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
     TRandom *pRandom = &rRandom;
     TBOOL bFinished = TTRUE;
@@ -186,7 +187,7 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
     if (m_usUnkCE < m_usCount) {
         TBOOL bFlat = IsFlagSet(4);
         TBOOL bNormalise = IsFlagSet(0x80);
-        for (TUINT i = m_usUnkCE; i < m_usCount; i++) {
+        for (i = m_usUnkCE; i < m_usCount; i++) {
             TVector4 &rPosition = m_oPositions.At(i);
             TVector4 &rVelocity = m_oVelocities.At(i);
             rPosition = m_vPosition;
@@ -219,7 +220,7 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
     TINT iEnd1 = (TINT)(m_vColourEnd.y * 255.0f);
     TINT iEnd2 = (TINT)(m_vColourEnd.z * 255.0f);
     TINT iEnd3 = (TINT)(m_vColourEnd.w * (fFade * 255.0f));
-    for (TUINT i = 0; i < m_usCount; i++) {
+    for (i = 0; i < m_usCount; i++) {
         TVector4 &rPosition = m_oPositions[i];
         TVector4 &rVelocity = m_oVelocities[i];
         TFLOAT *pAge = &m_oAges[i];
@@ -268,7 +269,7 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
         if (IsFlagSet(0x10) == TTRUE && !IsFlagSet(0x20)) {
             if (!(m_fUnkE8 <= m_fUnkC0)) {
                 m_fUnkE8 = 0.0f;
-                for (TUINT i = 0; i < m_usCount; i++) {
+                for (i = 0; i < m_usCount; i++) {
                     TVector4 &rPosition = m_oPositions[i];
                     TVector4 &rVelocity = m_oVelocities[i];
                     rPosition = m_vPosition;

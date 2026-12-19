@@ -3246,3 +3246,4 @@ Unk15__12TUnk7F2247B0	game/Unk7F2247B0	7F22585C	claude	2026-12-18	closer	one siz
 Unk15__12TUnk7F229F98	game/TUnk7F229F98	7F22B7A0	claude	2026-12-18	closer	one size variable for the quad/pair count (varmerge --dead): count gap one smaller; the same reuse helps all three particle batch writers
 fn_7F2A428C	toshi/Unk7F2A40E0	7F2A428C	claude	2026-12-18	closer	the saved shade coefficient reuses fFOV (varmerge --dead): 8 -> 5 insns short, 270 -> 258 differ; FRAMEGAP (64 untouched bytes) still open
 Unk7F01AB70__12TUnk801959B8f	game/TUnk801959B8	7F01AB70	claude	2026-12-18	closer	31 -> 29: the new back colour goes through uiBackColour (permuter hint, 600 s); reusing all three colour words is 63
+fn_7F228200	game/Unk7F226548	7F228200	claude	2026-12-18	closer	one TUINT i for the three particle loops (varmerge): 215 -> 191; FRAMEGAP still open
