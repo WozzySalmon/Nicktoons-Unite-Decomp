@@ -1015,6 +1015,7 @@ game/ANTCharEntity.cpp:
 	.dtors      start:0x7F31534C end:0x7F315350
 	.rodata     start:0x80054428 end:0x80054AE8
 	.bss        start:0x80126B44 end:0x80126BBC
+	.sbss       start:0x80197388 end:0x80197394
 
 game/ANTEntityManager.cpp:
 	.vmtext     start:0x7F0805A8 end:0x7F081F8C
@@ -4475,6 +4476,7 @@ game/ASSeqState.cpp:
 	.dtors      start:0x7F315950 end:0x7F315954
 	.rodata     start:0x800A7D38 end:0x800A83F0
 	.bss        start:0x8012DB38 end:0x8012DB68
+	.sdata      start:0x80195F08 end:0x80195F0C
 
 game/TUnk80195F10.cpp:
 	.vmtext     start:0x7F23EF68 end:0x7F23FA40
