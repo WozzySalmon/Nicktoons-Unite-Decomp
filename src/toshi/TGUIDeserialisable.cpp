@@ -8,16 +8,27 @@
 #include "toshi/TGUIStyle.h"
 #include "toshi/TStringManager.h"
 
-TDEFINE_CLASS_NORUNTIME(TGUIDeserialisable, TObject, 0x10000, 1);
+// TDEFINE_CLASS_NORUNTIME written out: the original has the constructor and
+// destructor between the create functions and InitialiseClass.
+TClass *TGUIDeserialisable::GetClass() const { return &ms_oClass; }
+TObject *TGUIDeserialisable::CreateTObject() { return TNULL; }
+TObject *TGUIDeserialisable::CreateTObjectInPlace(void *a_pPtr) { return TNULL; }
+
+TGUIDeserialisable::TGUIDeserialisable() {}
+
+TGUIDeserialisable::~TGUIDeserialisable() {}
+
+void TGUIDeserialisable::InitialiseClass() {}
+void TGUIDeserialisable::DeinitialiseClass() {}
+
+TClass TGUIDeserialisable::ms_oClass("TGUIDeserialisable", &TObject::ms_oClass, TGUIDeserialisable::CreateTObject,
+                                     TGUIDeserialisable::CreateTObjectInPlace, TGUIDeserialisable::InitialiseClass,
+                                     TGUIDeserialisable::DeinitialiseClass, 0x10000, sizeof(TGUIDeserialisable), 1);
 
 TPString8Static TGUIDeserialisable::ms_strType("type");
 
 static const TClass *s_pDeserialisableClass;
 static TBOOL s_bDeserialisableClassInitialised;
-
-TGUIDeserialisable::TGUIDeserialisable() {}
-
-TGUIDeserialisable::~TGUIDeserialisable() {}
 
 TBOOL TGUIDeserialisable::SetProperty(const TPString8 &a_rName, const PPropertyValue &a_rcValue)
 {
@@ -70,6 +81,11 @@ TBOOL TGUIDeserialisable::Deserialise(const PProperties *a_pProperties)
         const PPropertyValue *pValue = a_pProperties->GetProperty(pSpec->GetName());
         if (!pValue)
             continue;
+
+        // Compiled out, but TASSERT still evaluates its expression: IsEmpty's
+        // test ends GCC's CSE path here, as in the original (the enum path's
+        // SetProperty takes a copy of the name's address).
+        TASSERT(!pSpec->GetName().IsEmpty());
 
         if (pSpec->GetEnumCount() > 0) {
             if (!pValue->IsType(PPropertyValue::TYPE_TPSTRING8)) {

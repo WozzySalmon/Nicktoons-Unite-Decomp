@@ -57,7 +57,7 @@ public:
     // OpenBarnyard's names (the game calls them from class static initialisers).
     static void CreatePropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet, const PropertySet &a_rcSpecs);
     static void AddPropertySpec(PropertySet *&a_pSet, PropertySet *&a_pOrderedSet, TGUIPropertySpec *a_pSpec) TSTRIPPED;
-    static void DestroyPropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet);
+    static void DestroyPropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet) TSTRIPPED;
 
     // The class's own "type" string (a TPString8Static, created in the static
     // initialiser as OpenBarnyard notes for the PS2 game).
@@ -66,7 +66,9 @@ public:
 
 // Unused: TGUIWidget and TGUIScreen write it out in DeinitialiseClass. Through
 // this inline the loop doesn't keep the iterator's address in a register, as
-// the original does.
+// the original does. TSTRIPPED drops the copy GCC writes in
+// toshi/TGUIDeserialisable.cpp (the class's vtable unit), which the original
+// doesn't have.
 inline void TGUIDeserialisable::DestroyPropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet)
 {
     PropertySet::Iterator it = a_rpSet->Begin();

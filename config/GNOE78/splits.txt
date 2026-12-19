@@ -4601,6 +4601,7 @@ game/Unk7F2465C0.cpp:
 	.vmtext     start:0x7F2465C0 end:0x7F25E5D8
 	.ctors      start:0x7F3150B8 end:0x7F3150BC
 	.dtors      start:0x7F315964 end:0x7F315968
+	.sbss       start:0x8019751C end:0x80197520
 
 game/Unk7F25E5D8.cpp:
 	.vmtext     start:0x7F25E5D8 end:0x7F25F2D8
@@ -4625,7 +4626,7 @@ toshi/TGUIDeserialisable.cpp:
 	.dtors      start:0x7F315970 end:0x7F315974
 	.rodata     start:0x800AA870 end:0x800AAAB0
 	.bss        start:0x8012DD7C end:0x8012DDB8
-	.sbss       start:0x8019751C end:0x80197528
+	.sbss       start:0x80197520 end:0x80197528
 
 toshi/TGUIDisplayContext.cpp:
 	.vmtext     start:0x7F261408 end:0x7F261908
