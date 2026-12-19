@@ -140,10 +140,10 @@ TBOOL AFloatHudElement::Unk7F01BC98(void *a_pOwner, void *a_pData)
 void AFloatHudElement::Unk7F01BE10()
 {
     TFLOAT fDeltaTime;
-    if (g_oTheApp.m_unk78 == 1)
-        fDeltaTime = 0.0f;
-    else
+    if (g_oTheApp.m_unk78 != 1)
         fDeltaTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_DeltaTime;
+    else
+        fDeltaTime = 0.0f;
 
     TUnk7F055728 *pViewport = TUnk7F055728::ms_pSingleton;
     TFLOAT fMaxDistanceSq = pViewport->m_fUnk14 * pViewport->m_fUnk14;
