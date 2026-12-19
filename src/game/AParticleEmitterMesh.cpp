@@ -66,7 +66,7 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
         fMin = m_pUnkC->m_pUnk4->m_afInitSpeed[0];
         fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
     }
-    if (fMin == fMax)
+    if (fMax == fMin)
         vDirection *= fMin;
     else
         vDirection *= fMin + (fMax - fMin) * pRandom->GetFloat();

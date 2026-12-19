@@ -3376,3 +3376,5 @@ Unk7F0F0EF8__5AVlad	game/AVlad	7F0F0EF8	claude	2026-12-19	nochange	cause found: 
 fn_7F290F14	toshi/TMath	7F290F14	claude	2026-12-19	nochange	the left copy is the hoisted operator[] this-copy of &vecSegment (reg/v 319, insn 709, set before the iAxis*4 shifts 721/743; the original copies it after them). fDist with the products' operands swapped (17), the denominator first (18), a const reference to vecSegment (5), swapped direction products (7)
 Unk7F01BE10__16AFloatHudElement	game/AFloatHudElement	7F01BE10	claude	2026-12-19	closer	sweep --noreg (if/else inverted): if (g_oTheApp.m_unk78 != 1) delta time from the scheduler, else 0.0f: objdiff 92.74 -> 93.40%
 fn_7F22403C	game/Unk7F2220F8	7F22403C	claude	2026-12-19	nochange	sweep --noreg: case 3's if/else inverted gave noreg 137 -> 103 but objdiff 81.64 -> 81.09%, not kept
+fn_7F234604	game/AParticleEmitterMesh	7F234604	claude	2026-12-19	closer	sweep --noreg --objdiff: if (fMax == fMin): 358 -> 357 differ, objdiff 99.778 -> 99.792%
+Unk7__22AParticleEmitterSpritef	game/AParticleEmitterSprite	7F236C1C	claude	2026-12-19	closer	sweep --noreg --objdiff: if (fMax == fMin): 290 -> 289 differ, objdiff 99.711 -> 99.727%

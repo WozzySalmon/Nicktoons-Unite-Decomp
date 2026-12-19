@@ -83,7 +83,7 @@ NOREG = False
 def score(path):
     cmd = [sys.executable, "tools/fncmp.py", path, "--all", "-q"] + (["--noreg"] if NOREG else [])
     out = subprocess.run(cmd, capture_output=True, text=True).stdout
-    verified = gap = differ = 0
+    verified = gap = differ = raw = 0
     for line in out.splitlines():
         if " VERIFIED " in line:
             verified += 1
@@ -92,7 +92,10 @@ def score(path):
             gap += abs(int(m.group(1)) - int(m.group(2)))
             nm = re.search(r"\(noreg (\d+)\)", line)
             differ += int(nm.group(1)) if NOREG and nm else int(m.group(3))
-    return verified, gap, differ
+            raw += int(m.group(3))
+    # With --noreg the raw count breaks ties (same gap and register-blind
+    # count, fewer differing instructions).
+    return (verified, gap, differ, raw) if NOREG else (verified, gap, differ)
 
 
 def judge(path, before):
@@ -105,6 +108,8 @@ def judge(path, before):
         keep = False
     else:
         keep = new[0] > old[0] or (new[2] <= old[2] and (new[1] < old[1] or new[2] < old[2]))
+        if NOREG and not keep:
+            keep = new[0] == old[0] and new[1] == old[1] and new[2] == old[2] and new[3] < old[3]
     open(path, "w").write(cur if keep else head)
     return path, keep, old, new
 
@@ -185,7 +190,7 @@ def main():
     kept = []
     with ThreadPoolExecutor(args.jobs) as ex:
         for path, keep, old, new in ex.map(lambda path: judge(path, before[path]), changed):
-            print(f"{path} {'KEEP' if keep else 'REVERT'} (verified, gap, {'noreg' if args.noreg else 'differ'}) {old} -> {new}", flush=True)
+            print(f"{path} {'KEEP' if keep else 'REVERT'} (verified, gap, {'noreg, differ' if args.noreg else 'differ'}) {old} -> {new}", flush=True)
             if keep:
                 kept.append(path)
     if args.objdiff and kept:
