@@ -277,6 +277,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:52` (L1460-L1466) — A TRef returned by value and used as a call temporary
 - `stack_frames_temps.md:61` (L1467-L1469) — Call temporaries vs a block
 - `stack_frames_temps.md:68` (L1556-L1560) — Stack slots of block-scoped aggregates are shared.
+- `stack_frames_temps.md:73` — A block-scoped aggregate takes the freed temporary next to it: a matrix declared in each loop's block (not once at the top) moves the next TRef temporary to a new slot (frame +8)
 - `stack_frames_temps.md:77` (L1771-L1778) — **A 1-byte stack temporary passed as `this` (`stb r27,0x20(r1)` with
 - `stack_frames_temps.md:89` (L1840-L1840) — A dtk gap before a unit's small-data range can vanish as padding
 - `stack_frames_temps.md:92` (L1849-L1849) — A pointer argument to a temporary, `f(g(), &(a - b))`

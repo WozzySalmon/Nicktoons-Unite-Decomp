@@ -78,7 +78,7 @@ public:
     // Stops the particle effects called a_szName.
     virtual void Unk7F0867E8(const TCHAR *a_szName); // slot 79
     // Moves the attached entities and particle effects to their bones.
-    virtual void Unk7F086264() __asm__("fn_7F086264"); // slot 80: doesn't match yet
+    virtual void Unk7F086264() __asm__("fn_7F086264"); // slot 80
 
     // "entity_show_anims" and "entity_render_skel"; no code reads them.
     static AConsoleVar cvShowAnims;
@@ -86,8 +86,10 @@ public:
 
     // Inline: called on a derived object it adjusts `this` to this base on
     // its own, which AGoddardISD's constructor needs (GCSE copies the
-    // adjusted pointer between the calls).
-    AAnimatableObject *GetAnimatable() const { return m_pAnimD0; }
+    // adjusted pointer between the calls). TSTRIPPED and defined after the
+    // class: this unit emits the vtable, so an in-class inline member gets
+    // an out-of-line copy here that the original doesn't have.
+    AAnimatableObject *GetAnimatable() const TSTRIPPED;
 
     // Split out of the 0xD0 pad for AActorPatrick: its slot 86 calls
     // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
@@ -109,5 +111,7 @@ public:
 inline void ANTWorldEntityAnimated::Unk7F086BE0(AAnimatableObject *a_pAnim) { m_pAnimD0 = a_pAnim; }
 
 inline void ANTWorldEntityAnimated::Unk7F086BE8(TVector4 &a_rOut) { a_rOut.Set(0.0f, 0.0f, 0.0f, 1.0f); }
+
+inline AAnimatableObject *ANTWorldEntityAnimated::GetAnimatable() const { return m_pAnimD0; }
 
 #endif

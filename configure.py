@@ -806,7 +806,7 @@ config.libs = [
             Object(Matching, "game/AShield.cpp"),
             Object(Matching, "game/APropTrigger.cpp"),
             Object(Matching, "game/ANTWorldEntity.cpp"),
-            Object(NonMatching, "game/ANTWorldEntityAnimated.cpp"),
+            Object(Matching, "game/ANTWorldEntityAnimated.cpp"),
             Object(NonMatching, "game/ANTWorldEntityStaticMesh.cpp"),
             Object(Matching, "game/APickupDamageBoost.cpp"),
             Object(Matching, "game/TUnk7F1FBFBC.cpp"),

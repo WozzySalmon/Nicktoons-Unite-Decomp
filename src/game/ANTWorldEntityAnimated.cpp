@@ -407,10 +407,10 @@ void ANTWorldEntityAnimated::Unk7F23A160(ANTWorldEntity *a_pEntity)
 
 void ANTWorldEntityAnimated::Unk7F086264()
 {
-    TMatrix44 mBone;
     if (m_iNumAttachments > 0) {
         for (TINT i = 0; i < 2; i++) {
             if (m_aAttachments[i].m_pEntity) {
+                TMatrix44 mBone;
                 m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aAttachments[i].m_iBone, mBone);
                 mBone.Unk7F293218(-g_fHalfPi);
                 mBone.Unk7F2932B8(g_fPi);
@@ -421,11 +421,12 @@ void ANTWorldEntityAnimated::Unk7F086264()
     if (m_iNumParticles > 0) {
         for (TINT j = 0; j < 5; j++) {
             if (m_aParticles[j].m_pSystem) {
+                TMatrix44 mBone;
                 m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aParticles[j].m_iBone, mBone);
                 TVector4 vPosition = mBone.GetTranslation();
                 TVector4 vDirection = mBone.AsBasisVector4(BASISVECTOR_UP);
                 m_aParticles[j].m_pSystem->SetPosition(vPosition);
-                m_aParticles[j].m_pSystem->m_vDirection = vDirection;
+                m_aParticles[j].m_pSystem->SetDirection(vDirection);
             }
         }
     }

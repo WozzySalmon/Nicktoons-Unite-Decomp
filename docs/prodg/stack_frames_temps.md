@@ -70,6 +70,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `0x8(r1)` in Unk7F219740's constructor: each transform is in its own
   `{ }` block. A float whose address is taken (`GetDimensions(fW, fH)`) gets
   its slot after the aggregates, in declaration order.
+- **A block-scoped aggregate takes the freed temporary next to it.** When
+  a block ends, its locals' slots and the temporaries after them are freed
+  and merged; the next block's aggregate of the same kind takes the merged
+  slot whole, so that block's first call temporary gets a new slot after it
+  (frame 8 bytes bigger). ANTWorldEntityAnimated `fn_7F086264`: one
+  `TMatrix44 mBone` at the top of the function lets the second loop's
+  `GetModelRef()` TRef reuse the first loop's slot (0x48, frame 0x98); a
+  `TMatrix44 mBone` declared in each loop's `if` block gives the
+  original's 0x50 for the second TRef and its locals 8 bytes later (frame
+  0xA0).
 
 ## Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)
 
