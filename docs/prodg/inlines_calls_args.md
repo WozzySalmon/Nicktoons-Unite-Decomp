@@ -1158,3 +1158,19 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   gives the original's separate `clrlwi` (hoisted by the loop pass) and a
   late `ori` (TSkeletonInstance::AddAnimationFull, as de Blob's
   `TUINT32 a_uiFlags`).
+
+## Two null-checked iterator accesses before either load
+
+- **Both element pointers computed (two `index < 0 ? 0 : &elem` branches)
+  before the first field is loaded:** the source took references to both
+  members first (`T *&rpA = it->m_pA; T *&rpB = it->m_pB;`) and read them
+  after (`pA = rpA; pB = rpB;`). `pA = it->m_pA; pB = it->m_pB;` loads the
+  first field right after its own branch join, and GCC 2.95 never moves a
+  load down past the second test's blocks (TGUIWindow::
+  NotifyDescendantRemoval, 71 differing to 0).
+- **The pushed item's address in a register (`addi r30,r1,0x20` used by
+  the inlined search, `mr r17,r30` for the final copy) where yours reads
+  the item at frame offsets:** the argument came from a reference variable
+  (`const T &rcItem = T(...); v.Push(rcItem);`). A named local or a
+  temporary passed directly is a constant frame address to the inliner,
+  which substitutes it into every use (TGUIWindow::DeserialiseFocusMap).

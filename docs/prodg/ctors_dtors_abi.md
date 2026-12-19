@@ -674,3 +674,28 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`stw r9,12(r1)`); a constructed temporary stores its constructor's
   arguments through its address register (Nicktoons Unite! HUD icon tables,
   70% and 76% to 99.7%).
+
+## Findings from TGUIWindow's focus map
+
+- **Several error blocks in a loop, each with its own copy of the scope's
+  destructors before a branch to the next one (`lwz r11,0x18(r1); ...;
+  bl Delete; stw rZ,0x18(r1); b NEXT`):** each block ends with `continue`.
+  Like a `goto`, a `continue` runs the cleanups of the scopes it leaves at
+  the jump; a block that falls off the end of an `if`/`else` shares the one
+  cleanup at the end of the loop body instead. Cross-jumping then merges
+  identical tails into one block's copy. With `continue` after every error
+  (OpenBarnyard's form) TGUIWindow::DeserialiseFocusMap went from 551 to
+  564 instructions (the original's count), 545 to 324 differing.
+- **Copying a derived struct as two words, then the third (`lwz r11,0;
+  lwz r12,4; stw; stw; lwz r0,8; stw`), where yours loads all three
+  first:** the struct has a user-written `operator=` that assigns the base
+  (`Base::operator=(o)`, one 8-byte block move) and then the member. The
+  implicit `operator=` copies the whole object as one block (all loads,
+  then all stores). Same unit: the focus map's copies in
+  `TSortedArray::InsertGap` and in `NotifyDescendantRemoval`'s erase loop.
+- **An entry built from a key without the key's default stores:** a
+  constructor that assigns the base in its body (`N(const K &k) {
+  K::operator=(k); }`) first runs `K()`'s member initialisers (`li r0,6;
+  stw` here); `N(const K &k, W *n) : K(k), m_n(n) {}` copies the key
+  straight in. The original used both: the first for a search key
+  (`GetFocusNeighbour`), the second for the entry it inserts.

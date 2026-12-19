@@ -28,6 +28,18 @@ public:
     struct FocusNeighbour : public FocusKey {
         FocusNeighbour() {}
         FocusNeighbour(const FocusKey &a_rcKey) { FocusKey::operator=(a_rcKey); }
+        // DeserialiseFocusMap's entry: the key is copied in, not assigned
+        // over the defaults.
+        FocusNeighbour(const FocusKey &a_rcKey, TGUIWidget *a_pNeighbour) : FocusKey(a_rcKey), m_pNeighbour(a_pNeighbour) {}
+        // The key as one 8-byte block, then the neighbour (the original's
+        // copies in TSortedArray::InsertGap and NotifyDescendantRemoval
+        // load and store the first two words together).
+        FocusNeighbour &operator=(const FocusNeighbour &a_rcOther)
+        {
+            FocusKey::operator=(a_rcOther);
+            m_pNeighbour = a_rcOther.m_pNeighbour;
+            return *this;
+        }
         TGUIWidget *m_pNeighbour;       // 0x8
         ~FocusNeighbour() {}
     };

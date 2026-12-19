@@ -148,23 +148,24 @@ TBOOL TGUIWindow::DeserialiseFocusMap(const PProperties *a_pProperties)
         NeighbourDirection eDirection = GetDirectionEnum(strDirection);
         if (eDirection == NeighbourDirection_NUMOF) {
             TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget + "' has illegal neighbour direction '" + strDirection + "' in focusmap!");
+            continue;
         }
-        else {
-            if (!rcValue.IsType(PPropertyValue::TYPE_TPSTRING8)) {
-                TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget + "' has illegal neighbour type in focusmap!");
-            }
-            else {
-                TGUIWidget *pNeighbour = FindNamedChild(rcValue.GetTPString8());
-                if (!pNeighbour) {
-                    TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget + "' has unkown neighbour '" + rcValue.GetTPString8() + "' in direction '" + strDirection + "' in focusmap!");
-                }
-                else {
-                    FocusNeighbour oEntry(FocusKey(pWidget, eDirection));
-                    oEntry.m_pNeighbour = pNeighbour;
-                    m_aFocusMap.Push(oEntry);
-                }
-            }
+
+        if (!rcValue.IsType(PPropertyValue::TYPE_TPSTRING8)) {
+            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget + "' has illegal neighbour type in focusmap!");
+            continue;
         }
+
+        TGUIWidget *pNeighbour = FindNamedChild(rcValue.GetTPString8());
+        if (!pNeighbour) {
+            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget + "' has unkown neighbour '" + rcValue.GetTPString8() + "' in direction '" + strDirection + "' in focusmap!");
+            continue;
+        }
+
+        // Pushed through a reference: the original keeps the entry's
+        // address in a register for the search and the copy.
+        const FocusNeighbour &rcEntry = FocusNeighbour(FocusKey(pWidget, eDirection), pNeighbour);
+        m_aFocusMap.Push(rcEntry);
     }
 
     return TTRUE;
@@ -351,9 +352,13 @@ void TGUIWindow::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
     FocusMap::Iterator it = m_aFocusMap.Begin();
     FocusMap::Iterator itEnd = m_aFocusMap.End();
     for (; it.Index() != itEnd.Index(); ++it) {
-        // Both pointers are read before either test.
-        TGUIWidget *pWidget = it->m_pWidget;
-        TGUIWidget *pNeighbour = it->m_pNeighbour;
+        // Both members' addresses are taken (each it-> has its own end
+        // test) before either pointer is read, then both are read before
+        // either test.
+        TGUIWidget *&rpWidget = it->m_pWidget;
+        TGUIWidget *&rpNeighbour = it->m_pNeighbour;
+        TGUIWidget *pWidget = rpWidget;
+        TGUIWidget *pNeighbour = rpNeighbour;
         if (pWidget == a_pWidget || pNeighbour == a_pWidget) {
             FocusMap::Iterator itPrev = it;
             --itPrev;

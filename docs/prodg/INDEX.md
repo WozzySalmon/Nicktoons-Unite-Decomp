@@ -156,6 +156,9 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:621` — A local's destructor right after an error call, then a jump to shared cleanup: a `goto` out of the local's scope
 - `ctors_dtors_abi.md:630` — an inline virtual destructor after the static initialiser: a stripped function used the class's constructor (`TSTRIPPED`); an element type's empty constructor leaves loop notes that end a scheduling region
 - `ctors_dtors_abi.md:662` — A sorted-array push that copies the item word by word and reuses one item slot: the item has a copy constructor and a member-wise `operator=`; an index read back from `0x10(r1)` means the insert position is passed by value
+- `ctors_dtors_abi.md:680` — error blocks in a loop each running their own copy of the scope's destructors, then a branch: each ends with `continue` (cleanups run at the jump)
+- `ctors_dtors_abi.md:689` — a derived struct copied two words then the third: a user `operator=` assigning the base (8-byte block), then the member; the implicit one is one 12-byte block
+- `ctors_dtors_abi.md:696` — an entry built from a key without the key's default stores: `N(const K &k, W *n) : K(k), m_n(n) {}`, not `{ K::operator=(k); }`
 
 ### [`rodata_linker.md`](rodata_linker.md) — Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
 
@@ -677,6 +680,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1115` — `mr r4,rTemp` after a call where rTemp is the address passed in r3 (not `mr r4,r3`): the callee returns the class by value (static `TVector4 F(const TVector4 &)`), not `*this` by reference
 - `inlines_calls_args.md:1127` — y and z of a local read through an address register, x as `off(r1)`: the inline's argument came from another inline (`vExtents.AsVector3()`); `&local` passed directly becomes frame offsets. Also `Substract(a, b)` in place of `a - b` plus a word copy
 - `inlines_calls_args.md:1150` — a parameter's `clrlwi` apart from its one use (then `ori`): a 32-bit parameter cut into a 16-bit local (16-bit parameters are trusted extended; casts fold)
+- `inlines_calls_args.md:1164` — both null-checked `it->` pointers computed before either field load: references to both members first, then read them
+- `inlines_calls_args.md:1171` — a pushed item's address kept in a register (and copied) for the inlined search and copy: the argument was a reference variable, not a local or temporary
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 
