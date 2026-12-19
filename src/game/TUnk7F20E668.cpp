@@ -61,13 +61,6 @@
 
 // ---- TUnk7F20E668: the constructor ----
 
-static inline void InitCounter(TUnk7F20E668 &hud, TINT a_iTarget)
-{
-    hud.m_fUnkCC = (TFLOAT)a_iTarget;
-    hud.m_iUnk118 = -1;
-    hud.m_iUnk11C = 1;
-}
-
 TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_pUnkB4 = TNULL;
@@ -76,7 +69,13 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pUnkC0 = TNULL;
     m_pUnkC4 = TNULL;
     m_pUnkC8 = TNULL;
-    InitCounter(*this, a_iUnk);
+    // The original converts a_iUnk before these stores, as when it is
+    // passed to an inline taking a TFLOAT; written directly the conversion
+    // comes after them (39 differ). A file-local helper matched, but the
+    // review rejected it as a workaround.
+    m_iUnk11C = 1;
+    m_iUnk118 = -1;
+    m_fUnkCC = (TFLOAT)a_iUnk;
     m_fUnkD0 = 0.0f;
     m_iUnk114 = 0;
     TUnk8019565C2C *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk2C;

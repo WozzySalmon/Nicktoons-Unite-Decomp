@@ -43,7 +43,7 @@ public:
     void Unk7F19144C(TINT a_iIndex);
     void Unk7F1914BC(TFLOAT a_fDeltaTime);
     void Unk7F191768();
-    void Unk7F191A30(const TVector4 *a_pVec, TMatrix44 &a_rMatrix);
+    void Unk7F191A30(const TMatrix44 &a_rcIn, TMatrix44 &a_rMatrix);
 
     // Strings left in this unit's .rodata by inline functions whose code
     // the original linker removed. No function here calls them.

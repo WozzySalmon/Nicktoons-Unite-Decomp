@@ -47,11 +47,6 @@ extern const TINT lbl_80197CFC;
 
 TDEFINE_CLASS(AGhostPirate, AGhost, 0x10000, 16);
 
-static inline TFLOAT GetMotorSpeed(const ANTCharEntity &a_rChar)
-{
-    return a_rChar.m_fUnk15C * a_rChar.m_fUnk160 + a_rChar.m_fUnk15C;
-}
-
 AGhostPirate::AGhostPirate()
     : AGhost(s_strGhostPirateName.m_oString), m_iUnk470(0), m_fUnk474(0.0f),
       m_pUnk47C(TNULL)
@@ -85,7 +80,7 @@ AGhostPirate::AGhostPirate()
 
     pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostPirate::Unk7F0DD9AC, this);
 
-    m_oComponents.m_pMotor->Unk13(GetMotorSpeed(*this));
+    m_oComponents.m_pMotor->Unk13(GetMotorSpeed());
 }
 
 AGhostPirate::~AGhostPirate()

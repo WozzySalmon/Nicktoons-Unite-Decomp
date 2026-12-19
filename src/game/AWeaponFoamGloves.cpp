@@ -294,8 +294,7 @@ void AWeaponFoamGloves::Unk7F1914BC(TFLOAT a_fDeltaTime)
                 if (m_iUnk68 == 1 && m_apUnk58[i]) {
                     if (i == 1) {
                         TMatrix44 oMatrix = TMatrix44::IDENTITY;
-                        // Unk7F191A30 reads the bone matrix as an array of four rows.
-                        Unk7F191A30((const TVector4 *)&oBone, oMatrix);
+                        Unk7F191A30(oBone, oMatrix);
                         m_apUnk58[i]->Unk7F05BBDC(oMatrix);
                     } else {
                         m_apUnk58[i]->Unk7F05BBDC(oBone);
@@ -361,7 +360,7 @@ void AWeaponFoamGloves::Unk7F191768()
     Unk7F18B8E0(1, 2, 4);
 }
 
-void AWeaponFoamGloves::Unk7F191A30(const TVector4 *a_pVec, TMatrix44 &a_rMatrix)
+void AWeaponFoamGloves::Unk7F191A30(const TMatrix44 &a_rcIn, TMatrix44 &a_rMatrix)
 {
     a_rMatrix.Identity();
     TVector4 vScaled;
@@ -371,11 +370,10 @@ void AWeaponFoamGloves::Unk7F191A30(const TVector4 *a_pVec, TMatrix44 &a_rMatrix
     // its normal: v - 2 * (v . n) * n.
     for (TINT i = 0; i < 3; i++) {
         vScaled = oEntity.AsBasisVector4(BASISVECTOR_RIGHT);
-        vScaled.Multiply(vScaled.Unk7F299154(a_pVec[i]) * -2.0f);
-        a_rMatrix.SetBasisVector4((BASISVECTOR)i, vScaled + a_pVec[i]);
+        vScaled.Multiply(vScaled.Unk7F299154(a_rcIn.AsBasisVector4((BASISVECTOR)i)) * -2.0f);
+        a_rMatrix.SetBasisVector4((BASISVECTOR)i, vScaled + a_rcIn.AsBasisVector4((BASISVECTOR)i));
     }
-    const TVector4 &rcPosition = a_pVec[3];
-    TVector4 vDelta = rcPosition - oEntity.GetTranslation();
+    TVector4 vDelta = a_rcIn.GetTranslation() - oEntity.GetTranslation();
     vScaled = oEntity.AsBasisVector4(BASISVECTOR_RIGHT);
     vScaled.Multiply(TVector4::DotProduct3(vScaled, vDelta) * -2.0f);
     vDelta.Add(vScaled);

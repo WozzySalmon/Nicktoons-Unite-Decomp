@@ -24,9 +24,6 @@ TINT TUnk7F28DF4C::ClassifyPlane(const TPlane &a_rcPlane) const
     return fDistance - fRadius > 0.0f;
 }
 
-static inline const TFLOAT &Component(const TVector3 &v, TINT i) { return (&v.x)[i]; }
-static inline TFLOAT &Component(TVector3 &v, TINT i) { return (&v.x)[i]; }
-
 TBOOL TUnk7F28DF4C::IntersectsSphere(const TSphere &a_rcSphere) const
 {
     TVector3 vMin = m_oCentre - m_oHalfExtents;
@@ -34,11 +31,11 @@ TBOOL TUnk7F28DF4C::IntersectsSphere(const TSphere &a_rcSphere) const
     TVector3 vOffset = TVector3::VEC_ZERO;
 
     for (TINT i = 0; i < 3; i++) {
-        TFLOAT fValue = Component(a_rcSphere.m_Origin, i);
-        if (fValue <= Component(vMin, i))
-            Component(vOffset, i) = fValue - Component(vMin, i);
-        else if (!(fValue < Component(vMax, i)))
-            Component(vOffset, i) = fValue - Component(vMax, i);
+        TFLOAT fValue = a_rcSphere.m_Origin[i];
+        if (fValue <= vMin[i])
+            vOffset[i] = fValue - vMin[i];
+        else if (!(fValue < vMax[i]))
+            vOffset[i] = fValue - vMax[i];
     }
 
     return vOffset.MagnitudeSq() <= a_rcSphere.m_fRadius * a_rcSphere.m_fRadius;

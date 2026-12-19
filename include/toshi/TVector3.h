@@ -23,6 +23,9 @@ public:
     // saved register (TLightingNode::Render matches only with it).
     TVector3(const TVector3 &a_rcOther) { *this = a_rcOther; }
     TVector3(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) { Set(a_fX, a_fY, a_fZ); }
+    // A component by index, as in TVector4 (TUnk7F28DF4C::IntersectsSphere).
+    TFLOAT &operator[](TINT a_iIndex) { return (&x)[a_iIndex]; }
+    const TFLOAT &operator[](TINT a_iIndex) const { return (&x)[a_iIndex]; }
 
     TFLOAT MagnitudeSq() const { return x * x + y * y + z * z; }
     // OpenBarnyard's.

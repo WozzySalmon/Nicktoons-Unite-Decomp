@@ -32,6 +32,7 @@ public:
     void Clear();
     TINT Size() const;
     void Push(TUnk7F1ACA78 *const &a_rpArea);
+    TUnk7F1ACA78 *&operator[](TINT a_iIndex) { return m_apItems[a_iIndex]; }
 
     TINT m_iCount;                  // 0x0
     TUnk7F1ACA78 *m_apItems[5];     // 0x4

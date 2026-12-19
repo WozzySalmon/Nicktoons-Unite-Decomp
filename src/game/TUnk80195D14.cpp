@@ -25,31 +25,11 @@
 #include "toshi/TUtil.h"
 #include "game/TUnk801956A0.h"
 #include "toshi/TMath.h"
+#include "toshi/TColor.h"
 
 static inline TBOOL HasUnk4E0(APlayerEntity *a_pPlayer)
 {
     return a_pPlayer->m_pUnk4E0 != TNULL;
-}
-
-static inline TINT MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
-{
-    return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
-}
-
-static inline void SetPlayerColours(TArray<TINT> &colours, const TUnk8019565C00 *pHud)
-{
-    colours[0] = MakeColour((TINT)(pHud->m_aafPlayerColours[0][0] * 255.0f),
-                            (TINT)(pHud->m_aafPlayerColours[0][1] * 255.0f),
-                            (TINT)(pHud->m_aafPlayerColours[0][2] * 255.0f), 0xFF);
-    colours[1] = MakeColour((TINT)(pHud->m_aafPlayerColours[1][0] * 255.0f),
-                            (TINT)(pHud->m_aafPlayerColours[1][1] * 255.0f),
-                            (TINT)(pHud->m_aafPlayerColours[1][2] * 255.0f), 0xFF);
-    colours[2] = MakeColour((TINT)(pHud->m_aafPlayerColours[2][0] * 255.0f),
-                            (TINT)(pHud->m_aafPlayerColours[2][1] * 255.0f),
-                            (TINT)(pHud->m_aafPlayerColours[2][2] * 255.0f), 0xFF);
-    colours[3] = MakeColour((TINT)(pHud->m_aafPlayerColours[3][0] * 255.0f),
-                            (TINT)(pHud->m_aafPlayerColours[3][1] * 255.0f),
-                            (TINT)(pHud->m_aafPlayerColours[3][2] * 255.0f), 0xFF);
 }
 
 TUnk80195D14::TUnk80195D14()
@@ -60,7 +40,14 @@ TUnk80195D14::TUnk80195D14()
 {
     TUnk8019565C00 *pHud = TUnk8019565C::ms_pSingleton->m_pUnk00;
     m_aColours.SetNumElements(4);
-    SetPlayerColours(m_aColours, pHud);
+    m_aColours[0] = Unk7F211480Colour(pHud->m_aafPlayerColours[0][0], pHud->m_aafPlayerColours[0][1],
+                                      pHud->m_aafPlayerColours[0][2], 1.0f);
+    m_aColours[1] = Unk7F211480Colour(pHud->m_aafPlayerColours[1][0], pHud->m_aafPlayerColours[1][1],
+                                      pHud->m_aafPlayerColours[1][2], 1.0f);
+    m_aColours[2] = Unk7F211480Colour(pHud->m_aafPlayerColours[2][0], pHud->m_aafPlayerColours[2][1],
+                                      pHud->m_aafPlayerColours[2][2], 1.0f);
+    m_aColours[3] = Unk7F211480Colour(pHud->m_aafPlayerColours[3][0], pHud->m_aafPlayerColours[3][1],
+                                      pHud->m_aafPlayerColours[3][2], 1.0f);
     TUtil::MemSet(&m_apPlayers[0], 0, sizeof(m_apPlayers));
     TUtil::MemSet(&m_aiControllers[0], 0, sizeof(m_aiControllers));
     TUtil::MemSet(&m_aDevices[0], 0, sizeof(m_aDevices));

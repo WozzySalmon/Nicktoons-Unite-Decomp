@@ -3493,3 +3493,7 @@ fn_7F07C2F0	game/ANTCharEntity	7F07C2F0	claude	2026-12-19	matched	TPString8 dest
 OnRemoval__10ASSeqState	game/ASSeqState	7F23DA14	claude	2026-12-19	matched	TPString8 destructor as TRef's assignment of null
 OnRemoval__23AControllerRemovedState	game/AControllerRemovedState	7F013C48	claude	2026-12-19	matched	re-matched under the TRef-form TPString8 destructor with plain delete (no if test)
 Unk7F1A4A48__11AZombieBaseP12TUnk7F069E78	game/AZombieBase	7F1A4A48	claude	2026-12-19	matched	re-matched under the TRef-form TPString8 destructor: unused TPString8 strUnused(TNULL)
+fn_7F20E668	game/TUnk7F20E668	7F20E668	claude	2026-12-19	rejected	review: file-local InitCounter(*this, a_iUnk) helper rejected as a workaround; back to direct stores (39 differ), unit unlinked
+Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	2026-12-19	rejected	review: const TObject &rObject alias before Unk7F0803B8 rejected; back to pChar->IsA (9 differ: addi r30,r29,0x18 after the branch). Loop-top TObject & for all tests: 381+ differ
+Unk7F083414__24ANTWorldEntityStaticMeshPvi	game/ANTWorldEntityStaticMesh	7F086F9C	claude	2026-12-19	rejected	review: file-local TransformCentre/SetVisible helpers rejected; back to inline code (6 differ: centre scheduling, threaded bVisible test), unit unlinked
+fn_7F1C55BC	game/TUnk80195D14	7F1C55BC	claude	2026-12-19	matched	review: SetPlayerColours/MakeColour helpers replaced by Unk7F211480Colour from toshi/TColor.h (verifies)

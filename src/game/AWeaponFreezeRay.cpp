@@ -23,11 +23,6 @@ TPString8Static g_oAWeaponFreezeRayName = "timmyfreeze";
 
 extern TPString8 lbl_80197068 __asm__("lbl_80197068");
 
-static inline void SetSnowColour(AModelInstance *pModel, TFLOAT a_fValue)
-{
-    pModel->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
-}
-
 AWeaponFreezeRay::AWeaponFreezeRay()
     : m_pEffect20(TNULL), m_iUnk24(0)
 {
@@ -39,7 +34,7 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     m_oUnk10->Unk7F05C010(0);
     m_oUnk10->Unk7F05C808();
     m_oUnk10->m_uiUnk14 = (TUINT8)(m_oUnk10->m_uiUnk14 | 0x10);
-    SetSnowColour(m_oUnk10, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk88);
+    SetModelUnk20(m_oUnk10, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk88);
     m_oUnk14 = lbl_801958A0->Unk7F05F25C(TString8("fx_glowwhite", 0));
     m_oUnk14->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_oUnk14->Unk7F05C010(0);

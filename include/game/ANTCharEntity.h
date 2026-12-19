@@ -187,6 +187,9 @@ public:
     // ANTCharEntity has no constants for them.
     TFLOAT GetUnk17C() const TSTRIPPED;
     TFLOAT GetUnk180() const TSTRIPPED;
+    // The movement speed with its boost (m_fUnk15C * m_fUnk160 + m_fUnk15C):
+    // AGhostPirate's constructor reads both through `this + 0x10`.
+    TFLOAT GetMotorSpeed() const TSTRIPPED;
 
     TFLOAT m_fUnk150;        // 0x150
     TFLOAT m_fUnk154;        // 0x154
@@ -270,5 +273,6 @@ inline void ANTCharEntity::SetUnk2D0(TVector4 a_vPosition)
 inline TINT ANTCharEntity::GetUnk2B4() const { return m_iUnk2B4; }
 inline TObject *ANTCharEntity::GetUnk2B8() const { return m_pUnk2B8; }
 inline TINT ANTCharEntity::GetUnk174() const { return m_iUnk174; }
+inline TFLOAT ANTCharEntity::GetMotorSpeed() const { return m_fUnk15C * m_fUnk160 + m_fUnk15C; }
 
 #endif

@@ -70,25 +70,6 @@ void ANTWorldEntityStaticMesh::Unk7F084118(const TVector4 &a_rcPosition)
     ANTWorldEntity::Unk7F084118(a_rcPosition);
 }
 
-static inline void TransformCentre(TVector4 &a_rCentre, TVector3 &a_rOrigin)
-{
-    TFLOAT fZ = a_rOrigin.z;
-    a_rOrigin.z = a_rOrigin.y;
-    a_rOrigin.y = -fZ;
-    a_rCentre.x = a_rOrigin.x + a_rCentre.x;
-    a_rCentre.y = a_rOrigin.y + a_rCentre.y;
-    a_rCentre.z = a_rOrigin.z + a_rCentre.z;
-    a_rCentre.w = 1.0f;
-}
-
-static inline void SetVisible(TINT8 &a_rFlags, TBOOL a_bVisible)
-{
-    if (a_bVisible)
-        a_rFlags |= 0x10;
-    else
-        a_rFlags &= ~0x10;
-}
-
 void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pPlanes, TINT a_iCount)
 {
     if (!m_oUnkD0.Unk2C()) {
@@ -102,7 +83,13 @@ void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pPlanes, TINT a_iCount)
     // The model's bounding sphere, turned from the file's z-up axes.
     TSphere oSphere;
     oSphere = m_oUnkD0.GetModel()->m_pUnk04->m_pModelInstance->m_pModel->m_LODs[0].m_BoundingSphere;
-    TransformCentre(rCentre, oSphere.m_Origin);
+    TFLOAT fZ = oSphere.m_Origin.z;
+    oSphere.m_Origin.z = oSphere.m_Origin.y;
+    oSphere.m_Origin.y = -fZ;
+    rCentre.x = oSphere.m_Origin.x + rCentre.x;
+    rCentre.y = oSphere.m_Origin.y + rCentre.y;
+    rCentre.z = oSphere.m_Origin.z + rCentre.z;
+    rCentre.w = 1.0f;
 
     const TVector4 *pPlanes = (const TVector4 *)a_pPlanes;
     for (TINT i = 0; i < a_iCount; i++) {
@@ -127,7 +114,15 @@ void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pPlanes, TINT a_iCount)
         Unk7F082814(1);
     }
 
-    SetVisible(m_ucUnkB8, bVisible);
+    // The original tests bVisible again here and again after the store
+    // below; GCC threads the second test into these branches (and the
+    // centre's stores are scheduled differently): 6 differ. File-local
+    // helpers taking the flags and the centre by reference matched, but the
+    // review rejected them as workarounds.
+    if (bVisible)
+        m_ucUnkB8 |= 0x10;
+    else
+        m_ucUnkB8 &= ~0x10;
     m_oUnkD0.m_iUnk24 = bVisible;
 
     if (Unk7F084614()) {
