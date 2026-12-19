@@ -147,12 +147,12 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
     void *pFilter = TNULL;
     if (m_pOwner != TNULL)
         pFilter = ((ANTWorldEntity *)m_pOwner)->m_pUnk20;
+    TVector4 vHitPosition;
     TUnk7F063540Hits oHits;
     TUnk7F063540WaterBombResult *pHit = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
         a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
-        TVector4 vHit = vDirection * fLength + a_rStart;
-        TVector4 vHitPosition;
+        TVector4 vHit = a_rStart + vDirection * fLength;
         vHitPosition = vHit;
         ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pUnk34 - 0x18);
         void *pSource = TNULL;
