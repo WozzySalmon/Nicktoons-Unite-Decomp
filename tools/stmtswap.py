@@ -11,7 +11,10 @@ tools/fncmp.py (TARGET defaults to SYMBOL).
 Each round writes one candidate file per move of a single statement: a
 one-line statement that ends with ';' (no braces, no return/break/continue,
 no preprocessor line) is moved to every other position in its run of such
-statements at the same indentation. All candidates are compiled in parallel
+statements at the same indentation (with --loose, blank lines and comment
+lines don't end a run, so a declaration can move past a paragraph break:
+AAINetwork fn_7F1B002C matched when its two counters' constant
+initialisations swapped order). All candidates are compiled in parallel
 with `fncmp.py --sweep`; the best one that lowers the score (instruction-count
 difference first, then differing instructions) becomes the new base. Rounds
 stop when nothing improves. The source file is only changed with --apply.
@@ -64,11 +67,13 @@ def is_stmt(l):
     return True
 
 
-def runs(lines, a, b):
+def runs(lines, a, b, loose=False):
     out = []
     cur = []
     for i in range(a + 1, b):
         l = lines[i]
+        if loose and (not l.strip() or l.strip().startswith("//")):
+            continue
         ind = len(l) - len(l.lstrip())
         if is_stmt(l) and (not cur or ind == cur[0][1]):
             cur.append((i, ind))
@@ -125,6 +130,8 @@ def main():
     ap.add_argument("target", nargs="?")
     ap.add_argument("--rounds", type=int, default=6)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--loose", action="store_true",
+                    help="blank lines and // comment lines don't end a run")
     a = ap.parse_args()
     target = a.target or a.symbol
     text = Path(a.src).read_text()
@@ -138,7 +145,7 @@ def main():
             lines = text.split("\n")
             s, e = find_body(lines, a.func)
             cands = {}
-            for run in runs(lines, s, e):
+            for run in runs(lines, s, e, a.loose):
                 for i in run:
                     for j in run:
                         if i == j:
