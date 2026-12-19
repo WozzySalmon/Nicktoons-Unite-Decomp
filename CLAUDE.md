@@ -288,7 +288,9 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
 - **No padding locals:** don't declare an unused local (one no instruction
   touches) only to recreate a gap in the original's stack frame. Leave the
   function `NonMatching` with a `// FRAMEGAP:` comment at the spot, log it
-  `parked`, and come back to it with `rg FRAMEGAP src/`. The same goes for
+  `parked`, and come back to it with `rg FRAMEGAP src/`.
+  `tools/condtemp.py SRC "DEF(" NAME` shows at which `if` the original's
+  untouched slot was busy (a diagnosis; its helper must not be committed). The same goes for
   a function that matches only with a dummy local (one that is never used,
   or only holds a constant passed instead of the literal): `// DUMMYLOCAL:`
   at the spot, saying what matched (`rg DUMMYLOCAL src/`).

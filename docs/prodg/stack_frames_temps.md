@@ -133,6 +133,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   buffer at 0x1438, the subtraction's slot 0x20 skipped, then reused by
   the next local). The wrapper form itself changes those functions'
   register allocation (152 differ), so their real source is still open.
+- **Locating a FRAMEGAP's busy slot: `tools/condtemp.py SRC "DEF(" NAME`.**
+  It adds such an unwritten temporary to each `if` condition of the
+  function in turn (busy until that `if` statement ends) and sweeps them.
+  Many parked FRAMEGAP functions match or nearly match with it at one
+  `if`, which shows where the original's 16 untouched bytes were busy:
+  APropTramp `Unk7F082B5C`, AAIPathFinder `GetClosestReachableNode` and
+  APlayerBehaviour `Unk7F0B1CB0` (0 differ), AAISteer
+  `AddMoveConstraints` (0, either loop `if`), AFleabotBoss `Unk7F0FF8CC`
+  and Unk7F064A8C `fn_7F065F5C` (1), TUnk7F057970 `fn_7F0587AC` (4: the
+  slot keeps `Multiply`'s freed inline frame from being reused),
+  AGndMotorComponent `Unk7F0B6918` (5). It is a padding trick: never
+  commit it; use it to know where to look for the real source.
 
 ## Findings from AAISteer::AttemptSteer (stack slots of vector temporaries)
 
