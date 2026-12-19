@@ -821,6 +821,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1046` — First byte at the full offset, the rest through `addi` of the array: a pointer local to the member array
 - `regs_loads_stores.md:1035` — `mr.` (copy + null test) after a load: CSE swaps `p = q` into the load unless an insn sits between (a dead `pNext = TNULL` init does)
 - `regs_loads_stores.md:1067` — A four-word struct copy before a call in rotated registers (`r11, r10, r0, r9`): the call's object read into a local before the copied vector
+- `regs_loads_stores.md:1278` — an address-taken `TINT` read off the stack (`lhz 0xc2(r1)`, `addi r5,r1,0xc0` before each call) is read whole through an inline taking `TINT` (`GetKey(TINT)`); a narrowing read in place shares the hoisted address pseudo
+- `regs_loads_stores.md:1291` — an iterator kept in one register across calls is a pointer local (`T *p = it;`); `it->` after a call reloads the iterator's stack slot
 - `regs_loads_stores.md:1084` — A loop constant's `lis` in an early block (PRE copies it from the first block that computes it): a dead `TFLOAT x = K;` initialiser there
 - `regs_loads_stores.md:1095` — A member vector copy with x in the fourth register and loads in x, y, z, w order: copy through a const reference local
 - `regs_loads_stores.md:1101` (new) — `fneg f10; fmr f28,f10`: GCSE copy of a `-x` the source writes again later (no variable)

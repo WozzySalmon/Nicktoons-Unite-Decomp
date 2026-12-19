@@ -1272,3 +1272,25 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   original doesn't have:** the source left the loop with `continue` in
   the branch that set the flag (`if (!bRespawn) { ...; continue; }`), not
   `bMove = TFALSE` and `if (bMove)` (same function).
+
+## Index locals passed by reference and read back narrowed (TSkeletonInstance::UpdateState)
+
+- **The original reads an address-taken `TINT` straight off the stack
+  (`lhz r9, 0xc2(r1)`) and recomputes its address before each call
+  (`addi r5, r1, 0xc0`), where ours keeps `&x` in a saved register and
+  reads `lhz r9, 2(r17)`:** the source read the whole value and narrowed
+  it afterwards, through an inline taking `TINT`
+  (`Key *GetKey(TINT a_iIndex) { return &m_aKeys[(TUINT16)a_iIndex]; }`,
+  called as `pSeqBone->GetKey(iLerpFromIndex)`). A narrowing read in place
+  (`m_aKeys[(TUINT16)iLerpFromIndex]`) is expanded from the variable's
+  `(mem (addressof))`, so it shares the address pseudo with the call
+  argument; that pseudo then lives long enough for loop.c to hoist it.
+  A whole read becomes a plain stack load after `purge_addressof`, and
+  combine narrows it to `lhz` at +2. (A `TINT[2]` array also keeps the
+  values in memory, but reads through the array's base register.)
+- **An iterator object (a class with a destructor, so in memory) read
+  through `it->` after a call is reloaded from its stack slot; the
+  original keeping the node in one saved register across the calls
+  (`lwz r30, 0x78(r1)` once, `lfs f13, 0x1c(r30)` after the call) read it
+  into a pointer first:** `TAnimation *pAnim = it;` at the top of the
+  loop body, `it` still used for `it == itBaseBegin` and `++it`.
