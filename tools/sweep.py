@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Try one source rewrite in every unit that still has differing functions.
 
-Usage: tools/sweep.py PATTERN REPLACEMENT [-j JOBS] [--files FILE...] [--noreg]
+Usage: tools/sweep.py PATTERN REPLACEMENT [-j JOBS] [--files FILE...] [--noreg] [--objdiff]
 
 PATTERN and REPLACEMENT are as in tools/trysub.py (a Python regular
 expression over the whole file, and its replacement). The script:
@@ -20,6 +20,12 @@ expression over the whole file, and its replacement). The script:
    up while the total instruction-count gap or the differing total went down.
    trysub ranks the count gap first, so a change can pass it while making
    many more instructions differ; this step drops those.
+
+With --objdiff (after an up-to-date `ninja`), the kept files are then built
+with ninja and checked against objdiff's report (build/GNOE78/report.json):
+a file is put back when one of its unit's functions scores lower than
+before (register-blind scores can rise while objdiff's falls), and the
+build is run again.
 
 With --noreg, trysub and this step score with the register-blind diff
 (fncmp --noreg) in place of differing instructions, so a rewrite that
@@ -50,6 +56,7 @@ garbage, and the compiler then drops code, which also looks "better").
 """
 import argparse
 import glob
+import json
 import os
 import re
 import subprocess
@@ -102,6 +109,40 @@ def judge(path, before):
     return path, keep, old, new
 
 
+def fuzzy_scores():
+    """objdiff's fuzzy match per (unit, function) from the last build."""
+    try:
+        report = json.load(open("build/GNOE78/report.json"))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for unit in report.get("units", []):
+        name = unit["name"].split("/", 1)[-1]
+        for fn in unit.get("functions", []):
+            out[(name, fn["name"])] = fn.get("fuzzy_match_percent", 0.0)
+    return out
+
+
+def objdiff_check(kept, before):
+    """Build, then put back each kept file whose unit lost objdiff score."""
+    base = fuzzy_scores()
+    subprocess.run(["ninja"], capture_output=True, text=True)
+    after = fuzzy_scores()
+    reverted = []
+    for path in kept:
+        unit = path[len("src/"):-len(".cpp")]
+        worse = [(fn, base[(u, fn)], sc) for (u, fn), sc in after.items()
+                 if u == unit and (u, fn) in base and sc < base[(u, fn)] - 1e-6]
+        better = [(fn, base[(u, fn)], sc) for (u, fn), sc in after.items()
+                  if u == unit and (u, fn) in base and sc > base[(u, fn)] + 1e-6]
+        if worse:
+            open(path, "w").write(before[path])
+            reverted.append(path)
+        print(f"{path} objdiff {'REVERT' if worse else 'KEEP'} better={better} worse={worse}", flush=True)
+    if reverted:
+        subprocess.run(["ninja"], capture_output=True, text=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pattern")
@@ -112,6 +153,8 @@ def main():
                     help="replace every match in a file at once (no trysub), then judge the file")
     ap.add_argument("--noreg", action="store_true",
                     help="score with the register-blind diff instead of differing instructions")
+    ap.add_argument("--objdiff", action="store_true",
+                    help="build the kept files and put back those whose objdiff score fell")
     args = ap.parse_args()
     global NOREG
     NOREG = args.noreg
@@ -139,9 +182,14 @@ def main():
         list(ex.map(run, files))
 
     changed = [path for path in files if open(path).read() != before[path]]
+    kept = []
     with ThreadPoolExecutor(args.jobs) as ex:
         for path, keep, old, new in ex.map(lambda path: judge(path, before[path]), changed):
             print(f"{path} {'KEEP' if keep else 'REVERT'} (verified, gap, {'noreg' if args.noreg else 'differ'}) {old} -> {new}", flush=True)
+            if keep:
+                kept.append(path)
+    if args.objdiff and kept:
+        objdiff_check(kept, before)
 
 
 if __name__ == "__main__":

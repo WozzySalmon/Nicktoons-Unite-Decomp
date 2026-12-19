@@ -135,7 +135,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      forms such as `DotProduct3`, `*=` and `a * b` matched several
      functions this way). Add `--noreg` to both to score with the
      register-blind diff, so a rewrite that fixes the shape but renumbers
-     registers is kept (`fncmp --all --noreg` prints those counts).
+     registers is kept (`fncmp --all --noreg` prints those counts), and
+     `--objdiff` to sweep.py to build the kept files and put back any whose
+     objdiff score fell.
    - When the original keeps two values in one register that this source
      gives two (two blocks' `pProperty`, two loops' `i`, a counter and a
      later loop's index), the source reused one variable:
