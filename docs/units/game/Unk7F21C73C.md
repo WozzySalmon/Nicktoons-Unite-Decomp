@@ -23,7 +23,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   signatures (slot 2 is not the destructor: it is called with no flag).
 
 <!-- archive: L16796-L16808 -->
-- `fn_7F21EAB0` (start-up, 109 differ) and `fn_7F21F254` (Shutdown, 30
+- `fn_7F21EAB0` (start-up, 102 differ) and `fn_7F21F254` (Shutdown, 30
   differ) are written. Start-up shapes: each kind is `count = N;
   pool.SetNumElements(N); TINT iPage = 32; blocks = new
   TUnkParticleBlock<T>[count]; fill; shift from (TFLOAT)iPage`. The

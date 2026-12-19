@@ -51,6 +51,11 @@ void TUnk7F1D8D04::Unk7F1D8D84()
     lbl_80195D38 = TNULL;
 }
 
+static inline TINT GetGroundAlpha(TFLOAT a_fDistance)
+{
+    return (TINT)((1.0f - a_fDistance * 0.33333334f) * 255.0f);
+}
+
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
@@ -83,7 +88,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                         vGround.y += -0.02f;
                         m_pParticle->SetUnk10(vGround);
                         m_pParticle->SetAngles(-lbl_801984CC, 0.0f, 0.0f);
-                        m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)((1.0f - fDistance * 0.33333334f) * 255.0f));
+                        m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, GetGroundAlpha(fDistance));
                         bPlaced = TTRUE;
                     }
                 }
@@ -107,9 +112,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                             // FRAMEGAP: as in TUnk7F1DF694::Unk7F1DF8B0, the original's
                             // frame has 16 more bytes here: a slot (where vNormal goes
                             // next) busy while this statement's temporaries are placed,
-                            // untouched by any instruction. The colour below also loads
-                            // 255.0f before the multiply here (a scheduler tie decided
-                            // by the order before the pass).
+                            // untouched by any instruction.
                             TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance2;
                             vGround.y += -0.02f;
                             m_pParticle->SetUnk10(vGround);
@@ -120,7 +123,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                             TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
                             TMath::Clip(fAngleZ, -s_fMaxTilt, s_fMaxTilt);
                             m_pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
-                            m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)((1.0f - fDistance2 * 0.33333334f) * 255.0f));
+                            m_pParticle->m_uiColour = MakeColour(0xFF, 0xFF, 0xFF, GetGroundAlpha(fDistance2));
                         }
                     }
                 }
