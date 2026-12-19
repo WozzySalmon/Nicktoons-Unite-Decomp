@@ -290,6 +290,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   static initialiser, in the order they are defined. Define them `inline`
   at the end of the `.cpp` (out-of-class definitions work) instead of as
   ordinary member functions (APropWater: five getters at the end).
+- **A non-virtual function after the static initialiser that one earlier
+  function calls with `bl`:** it is an `inline` defined in the `.cpp`
+  after its caller. An inline whose body is not yet compiled when a call to
+  it is expanded stays a call (GCC 2.95 integrates only functions whose RTL
+  already exists), and the out-of-line copy is then emitted at the end. A
+  body seen earlier (in-class, out of class in the header, or the implicit
+  destructor) is integrated into the caller instead. The inlines after the
+  static initialiser come out in the order their bodies were compiled
+  (`saved_inlines` in `cp/decl2.c`), so the vtable functions that follow it
+  must be defined after it too (TGUIStyle: `inline
+  TGUIStyleState::~TGUIStyleState()` called from `~TGUIStyle`, then
+  `TGUIStyleParameterSpec`'s five virtuals, all at the end of the `.cpp`).
 
 ## A base class that is not at offset 0 (AEnemy's ANTCharEntity at 0x10)
 

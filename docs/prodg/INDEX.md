@@ -55,6 +55,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:242` (L2081-L2081) — Base call in the `else`
 - `class_vtables_templates.md:247` — A chosen template instance after the class's inline virtual functions (define the inline body that first uses it after the class)
 - `class_vtables_templates.md:284` — small virtuals after the static initialiser: define them `inline` at the end of the `.cpp`
+- `class_vtables_templates.md:293` — a non-virtual after the static initialiser called with `bl`: an `inline` defined after its caller; the post-initialiser inlines follow definition order
 - `class_vtables_templates.md:293` — `addi rX,this,0x10` kept for a base not at offset 0 (AEnemy's ANTCharEntity): a local base pointer; `mr` copy = declared after an implicit use; a branch-only copy = a branch-local pointer
 - `class_vtables_templates.md:309` — Hand-written per-type vector classes whose functions fnorder shows among a template's instances: make them `T2DynamicVector<T>` instances (first-use order across all instances, vtable order too)
 

@@ -32,10 +32,10 @@ public:
     TGUIStyleParameterInfo();
     TGUIStyleParameterInfo &operator=(const TGUIStyleParameterInfo &a_rOther);
 
-TSTRIPPED     const TPString8 &GetName() const { return m_strName; }
-TSTRIPPED     const TClass *GetType() const { return m_pType; }
-TSTRIPPED     TINT GetIndex() const { return m_iIndex; }
-TSTRIPPED     class TGUIStyleParameterSpec *GetSpec() const { return m_pSpec; }
+    const TPString8 &GetName() const TSTRIPPED;
+    const TClass *GetType() const TSTRIPPED;
+    TINT GetIndex() const TSTRIPPED;
+    class TGUIStyleParameterSpec *GetSpec() const TSTRIPPED;
     // Set the parameter's name or type and its spec's (made-up names).
     TSTRIPPED void SetName(const TPString8 &a_rcName);
     TSTRIPPED void SetType(const TClass *a_pType);
@@ -53,10 +53,33 @@ TSTRIPPED     class TGUIStyleParameterSpec *GetSpec() const { return m_pSpec; }
     virtual ~TGUIStyleParameterInfo();
 };
 
+// Inline accessors, declared TSTRIPPED: callers inline them and the
+// out-of-line copies (emitted with the vtable) go to the stripped section.
+inline const TPString8 &TGUIStyleParameterInfo::GetName() const
+{
+    return m_strName;
+}
+
+inline const TClass *TGUIStyleParameterInfo::GetType() const
+{
+    return m_pType;
+}
+
+inline TINT TGUIStyleParameterInfo::GetIndex() const
+{
+    return m_iIndex;
+}
+
+inline class TGUIStyleParameterSpec *TGUIStyleParameterInfo::GetSpec() const
+{
+    return m_pSpec;
+}
+
 // OpenBarnyard's TGUIStyleParameterSpec (its name is noted as unknown there,
-// but the class and its functions are the same in this game). Its virtual
-// functions are inline in the header here: the linker stripped them from
-// every unit except this one, leaving this unit's vtable.
+// but the class and its functions are the same in this game). Only
+// TGUIStyle.cpp uses it: its virtual functions are inline definitions at the
+// end of that file, where the original emits them after the static
+// initialiser.
 class TGUIStyleParameterSpec : public TGUIPropertySpec
 {
 public:
@@ -89,11 +112,6 @@ inline TGUIStyleParameterSpec::TGUIStyleParameterSpec(
 {
 }
 
-inline TGUIStyleParameterSpec::~TGUIStyleParameterSpec()
-{
-}
-
-
 inline TGUIStyleParameterSpec &TGUIStyleParameterSpec::operator=(const TGUIStyleParameterSpec &a_rcOther)
 {
     TGUIPropertySpec::operator=(a_rcOther);
@@ -101,11 +119,6 @@ inline TGUIStyleParameterSpec &TGUIStyleParameterSpec::operator=(const TGUIStyle
     m_fnGet = a_rcOther.m_fnGet;
     m_fnValidate = a_rcOther.m_fnValidate;
     return *this;
-}
-
-inline TGUIPropertySpec *TGUIStyleParameterSpec::Clone() const
-{
-    return new TGUIStyleParameterSpec(*this);
 }
 
 inline void TGUIStyleParameterInfo::SetName(const TPString8 &a_rcName)
@@ -118,21 +131,6 @@ inline void TGUIStyleParameterInfo::SetType(const TClass *a_pType)
 {
     m_pType = a_pType;
     m_pSpec->SetType(a_pType);
-}
-
-inline void TGUIStyleParameterSpec::set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
-{
-    (a_pObject->*m_fnSet)(a_rcValue, m_pParameter);
-}
-
-inline PPropertyValue TGUIStyleParameterSpec::get(const TGUIDeserialisable *a_pObject) const
-{
-    return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnGet)(m_pParameter);
-}
-
-inline TBOOL TGUIStyleParameterSpec::validate(const TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
-{
-    return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnValidate)(a_rcValue, m_pParameter);
 }
 
 // The rule of a state block: the bits of the widget's state the block needs,
@@ -154,8 +152,9 @@ struct TGUIStateRule {
 };
 
 // OpenBarnyard's TGUIStyleState: the components painted when the widget is in
-// a state matching m_oRule. Its destructor is inline in the header in this
-// game (it is emitted in the units that delete states).
+// a state matching m_oRule. Its destructor is an inline defined at the end of
+// TGUIStyle.cpp: ~TGUIStyle calls it out of line, and its copy comes after
+// the static initialiser.
 class TGUIStyleState : public TNodeList<TGUIStyleState>::TNode
 {
 public:
@@ -296,16 +295,16 @@ public:
     PPropertyValue GetFixedWidgetProperty(const TPString8 &a_rstrName) const;
     void ReleaseFixedWidgetProperty(const TPString8 &a_rstrName);
     TBOOL IsWidgetPropertyFixed(const TPString8 &a_rstrName) const;
-    TSTRIPPED TGUIStyleRootComponent &GetRootComponent(TINT a_iIndex) { return m_pRootComponents[a_iIndex]; }
+    TGUIStyleRootComponent &GetRootComponent(TINT a_iIndex) TSTRIPPED;
     TGUIComponentCache *GetComponentCache(TGUIComponent *a_pComponent) const;
-    TSTRIPPED TINT GetParameterCount() const { return m_uiNumParameters; }
+    TINT GetParameterCount() const TSTRIPPED;
     void Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget *a_pWidget, TUINT a_uiState, PPropertyValue *a_pParameters, TGUIComponentCache *a_pCaches);
     TBOOL HitTest(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TUINT a_uiState, PPropertyValue *a_pParameters, TGUIComponentCache *a_pCaches);
 
     TINT DeclareParameter(const TPString8 &a_rstrName, const TClass *a_pType);
     // The component units still use these names for the same functions.
-    TSTRIPPED TINT DeclareParameter(const TPString8 &a_rstrName, const PPropertyValue &a_rValue, TUINT a_uiFlags) { (void)a_uiFlags; return DeclareParameter(a_rstrName, a_rValue.m_pType); }
-    TSTRIPPED const TPString8 *GetParameterName(TINT a_iIndex) const { return &GetParameterInfo(a_iIndex)->m_strName; }
+    TINT DeclareParameter(const TPString8 &a_rstrName, const PPropertyValue &a_rValue, TUINT a_uiFlags) TSTRIPPED;
+    const TPString8 *GetParameterName(TINT a_iIndex) const TSTRIPPED;
     TINT FindParameter(const TPString8 &a_rstrName) const;
     TBOOL SetParameterCount(TINT a_iCount);
     const TGUIStyleParameterInfo *GetParameterInfo(TINT a_iIndex) const;
@@ -316,18 +315,18 @@ public:
     void ApplyFixedWidgetProperties(TGUIDeserialisable *a_pWidget);
 
     TGUIStyleState *GetState(TINT a_iRootComponent, TUINT a_uiState) const;
-    TSTRIPPED const TGUIWidgetInfo *GetWidgetInfo() const { return m_pWidgetInfo; }
-TSTRIPPED     const TPString8 &GetName() const { return m_strName; }
-    TSTRIPPED void SetName(const TPString8 &a_rcName) { m_strName = a_rcName; }
-    TSTRIPPED void GetMargins(TINT &a_rLeft, TINT &a_rRight, TINT &a_rTop, TINT &a_rBottom) const { a_rLeft = m_iMarginLeft; a_rRight = m_iMarginRight; a_rTop = m_iMarginTop; a_rBottom = m_iMarginBottom; }
-TSTRIPPED     TINT GetMarginLeft() const { return m_iMarginLeft; }
-    TSTRIPPED TINT GetMarginRight() const { return m_iMarginRight; }
-    TSTRIPPED TINT GetMarginTop() const { return m_iMarginTop; }
-    TSTRIPPED TINT GetMarginBottom() const { return m_iMarginBottom; }
-    TSTRIPPED void SetMarginLeft(TINT a_iMargin) { m_iMarginLeft = TINT16(a_iMargin); }
-    TSTRIPPED void SetMarginRight(TINT a_iMargin) { m_iMarginRight = TINT16(a_iMargin); }
-    TSTRIPPED void SetMarginTop(TINT a_iMargin) { m_iMarginTop = TINT16(a_iMargin); }
-    TSTRIPPED void SetMarginBottom(TINT a_iMargin) { m_iMarginBottom = TINT16(a_iMargin); }
+    const TGUIWidgetInfo *GetWidgetInfo() const TSTRIPPED;
+    const TPString8 &GetName() const TSTRIPPED;
+    void SetName(const TPString8 &a_rcName) TSTRIPPED;
+    void GetMargins(TINT &a_rLeft, TINT &a_rRight, TINT &a_rTop, TINT &a_rBottom) const TSTRIPPED;
+    TINT GetMarginLeft() const TSTRIPPED;
+    TINT GetMarginRight() const TSTRIPPED;
+    TINT GetMarginTop() const TSTRIPPED;
+    TINT GetMarginBottom() const TSTRIPPED;
+    void SetMarginLeft(TINT a_iMargin) TSTRIPPED;
+    void SetMarginRight(TINT a_iMargin) TSTRIPPED;
+    void SetMarginTop(TINT a_iMargin) TSTRIPPED;
+    void SetMarginBottom(TINT a_iMargin) TSTRIPPED;
 
     // Functions stripped by the original linker, restored as declarations only.
     void Set_style_parameter(const PPropertyValue &a_rcValue, TGUIStyleParameterInfo *a_pParameter) TSTRIPPED;
@@ -375,6 +374,92 @@ TSTRIPPED     TINT GetMarginLeft() const { return m_iMarginLeft; }
     TINT16 m_iMarginLeft;                      // 0x3C
     TINT16 m_iMarginRight;                     // 0x3E
 };
+
+// Inline accessors, declared TSTRIPPED: callers inline them and the
+// out-of-line copies (emitted with the vtable) go to the stripped section.
+inline TGUIStyleRootComponent &TGUIStyle::GetRootComponent(TINT a_iIndex)
+{
+    return m_pRootComponents[a_iIndex];
+}
+
+inline TINT TGUIStyle::GetParameterCount() const
+{
+    return m_uiNumParameters;
+}
+
+inline TINT TGUIStyle::DeclareParameter(const TPString8 &a_rstrName, const PPropertyValue &a_rValue, TUINT a_uiFlags)
+{
+    (void)a_uiFlags;
+    return DeclareParameter(a_rstrName, a_rValue.m_pType);
+}
+
+inline const TPString8 *TGUIStyle::GetParameterName(TINT a_iIndex) const
+{
+    return &GetParameterInfo(a_iIndex)->m_strName;
+}
+
+inline const TGUIWidgetInfo *TGUIStyle::GetWidgetInfo() const
+{
+    return m_pWidgetInfo;
+}
+
+inline const TPString8 &TGUIStyle::GetName() const
+{
+    return m_strName;
+}
+
+inline void TGUIStyle::SetName(const TPString8 &a_rcName)
+{
+    m_strName = a_rcName;
+}
+
+inline void TGUIStyle::GetMargins(TINT &a_rLeft, TINT &a_rRight, TINT &a_rTop, TINT &a_rBottom) const
+{
+    a_rLeft = m_iMarginLeft;
+    a_rRight = m_iMarginRight;
+    a_rTop = m_iMarginTop;
+    a_rBottom = m_iMarginBottom;
+}
+
+inline TINT TGUIStyle::GetMarginLeft() const
+{
+    return m_iMarginLeft;
+}
+
+inline TINT TGUIStyle::GetMarginRight() const
+{
+    return m_iMarginRight;
+}
+
+inline TINT TGUIStyle::GetMarginTop() const
+{
+    return m_iMarginTop;
+}
+
+inline TINT TGUIStyle::GetMarginBottom() const
+{
+    return m_iMarginBottom;
+}
+
+inline void TGUIStyle::SetMarginLeft(TINT a_iMargin)
+{
+    m_iMarginLeft = TINT16(a_iMargin);
+}
+
+inline void TGUIStyle::SetMarginRight(TINT a_iMargin)
+{
+    m_iMarginRight = TINT16(a_iMargin);
+}
+
+inline void TGUIStyle::SetMarginTop(TINT a_iMargin)
+{
+    m_iMarginTop = TINT16(a_iMargin);
+}
+
+inline void TGUIStyle::SetMarginBottom(TINT a_iMargin)
+{
+    m_iMarginBottom = TINT16(a_iMargin);
+}
 
 // The out-of-line copies GCC emits with the vtable were left out by the
 // original linker; the calls are inlined.

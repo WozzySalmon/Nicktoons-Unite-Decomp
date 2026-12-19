@@ -521,6 +521,19 @@ TINT TGUIStyle::FindParameter(const TPString8 &a_rstrName) const
     return -1;
 }
 
+const TGUIStyleParameterInfo *TGUIStyle::GetParameterInfo(TINT a_iIndex) const
+{
+    return &m_pParameters[a_iIndex];
+}
+
+const TGUIStyleParameterInfo *TGUIStyle::GetParameterInfo(const TPString8 &a_rstrName) const
+{
+    TINT iIndex = FindParameter(a_rstrName);
+    if (iIndex == -1)
+        return TNULL;
+    return &m_pParameters[iIndex];
+}
+
 // OpenBarnyard's TMath::Min ((b < a) ? b : a, by reference): it gives the
 // original's registers in the copy loop. This build's TMath::Min has the
 // !(a <= b) form its float callers need.
@@ -565,19 +578,6 @@ TBOOL TGUIStyle::SetParameterCount(TINT a_iCount)
     return TTRUE;
 }
 
-const TGUIStyleParameterInfo *TGUIStyle::GetParameterInfo(TINT a_iIndex) const
-{
-    return &m_pParameters[a_iIndex];
-}
-
-const TGUIStyleParameterInfo *TGUIStyle::GetParameterInfo(const TPString8 &a_rstrName) const
-{
-    TINT iIndex = FindParameter(a_rstrName);
-    if (iIndex == -1)
-        return TNULL;
-    return &m_pParameters[iIndex];
-}
-
 void TGUIStyle::SetFixedWidgetProperty(const TPString8 &a_rstrName, const PPropertyValue &a_rcValue)
 {
     FixedWidgetProperty *pProperty = FindFixedWidgetPropertyPair(a_rstrName);
@@ -586,6 +586,16 @@ void TGUIStyle::SetFixedWidgetProperty(const TPString8 &a_rstrName, const PPrope
     else
         m_oFixedWidgetProperties.InsertTail(new FixedWidgetProperty(a_rstrName, a_rcValue));
     UpdateDependentWidgets();
+}
+
+void TGUIStyle::ApplyFixedWidgetProperties(TGUIDeserialisable *a_pWidget)
+{
+    TNodeList<FixedWidgetProperty>::Iterator it = m_oFixedWidgetProperties.Begin();
+    TNodeList<FixedWidgetProperty>::Iterator end = m_oFixedWidgetProperties.End();
+    while (it != end) {
+        a_pWidget->SetProperty(it->m_oKey, it->m_oValue);
+        it++;
+    }
 }
 
 TGUIStyle::FixedWidgetProperty *TGUIStyle::FindFixedWidgetPropertyPair(const TPString8 &a_rstrName) const
@@ -600,14 +610,21 @@ TGUIStyle::FixedWidgetProperty *TGUIStyle::FindFixedWidgetPropertyPair(const TPS
     return TNULL;
 }
 
-void TGUIStyle::ApplyFixedWidgetProperties(TGUIDeserialisable *a_pWidget)
+TBOOL TGUIStyle::HitTest(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TUINT a_uiState,
+                         PPropertyValue *a_pParameters, TGUIComponentCache *a_pCaches)
 {
-    TNodeList<FixedWidgetProperty>::Iterator it = m_oFixedWidgetProperties.Begin();
-    TNodeList<FixedWidgetProperty>::Iterator end = m_oFixedWidgetProperties.End();
-    while (it != end) {
-        a_pWidget->SetProperty(it->m_oKey, it->m_oValue);
-        it++;
+    for (TINT i = 0; i < m_pWidgetInfo->GetComponentCount(); i++) {
+        if (GetState(i, a_uiState)) {
+            TGUIRectangle oRect = a_pCaches[i].GetBBox();
+            oRect.m_iX += m_pRootComponents[i].GetMarginLeft();
+            oRect.m_iY += m_pRootComponents[i].GetMarginTop();
+            oRect.m_iWidth -= m_pRootComponents[i].GetMarginLeft() + m_pRootComponents[i].GetMarginRight();
+            oRect.m_iHeight -= m_pRootComponents[i].GetMarginTop() + m_pRootComponents[i].GetMarginBottom();
+            if (oRect.Contains(a_iX, a_iY))
+                return TTRUE;
+        }
     }
+    return TFALSE;
 }
 
 void TGUIStyle::Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget *a_pWidget, TUINT a_uiState,
@@ -628,23 +645,6 @@ void TGUIStyle::Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget *a_pWidg
                 it->Paint(a_pDisplayContext, a_pParameters, oRect, &a_pCaches[i]);
         }
     }
-}
-
-TBOOL TGUIStyle::HitTest(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TUINT a_uiState,
-                         PPropertyValue *a_pParameters, TGUIComponentCache *a_pCaches)
-{
-    for (TINT i = 0; i < m_pWidgetInfo->GetComponentCount(); i++) {
-        if (GetState(i, a_uiState)) {
-            TGUIRectangle oRect = a_pCaches[i].GetBBox();
-            oRect.m_iX += m_pRootComponents[i].GetMarginLeft();
-            oRect.m_iY += m_pRootComponents[i].GetMarginTop();
-            oRect.m_iWidth -= m_pRootComponents[i].GetMarginLeft() + m_pRootComponents[i].GetMarginRight();
-            oRect.m_iHeight -= m_pRootComponents[i].GetMarginTop() + m_pRootComponents[i].GetMarginBottom();
-            if (oRect.Contains(a_iX, a_iY))
-                return TTRUE;
-        }
-    }
-    return TFALSE;
 }
 
 void TGUIStyle::UpdateDependentWidgets()
@@ -696,8 +696,33 @@ TPString8Static TGUIStyle::str_marginright("marginright");
 TPString8Static TGUIStyle::str_margintop("margintop");
 TPString8Static TGUIStyle::str_marginbottom("marginbottom");
 
-
-TGUIStyleState::~TGUIStyleState()
+// Inline definitions written after every caller: ~TGUIStyle calls the state
+// destructor with bl (its body was not compiled yet), and the original
+// emits these after the static initialiser, in this order.
+inline TGUIStyleState::~TGUIStyleState()
 {
 }
 
+inline TGUIStyleParameterSpec::~TGUIStyleParameterSpec()
+{
+}
+
+inline TGUIPropertySpec *TGUIStyleParameterSpec::Clone() const
+{
+    return new TGUIStyleParameterSpec(*this);
+}
+
+inline void TGUIStyleParameterSpec::set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
+{
+    (a_pObject->*m_fnSet)(a_rcValue, m_pParameter);
+}
+
+inline PPropertyValue TGUIStyleParameterSpec::get(const TGUIDeserialisable *a_pObject) const
+{
+    return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnGet)(m_pParameter);
+}
+
+inline TBOOL TGUIStyleParameterSpec::validate(const TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
+{
+    return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnValidate)(a_rcValue, m_pParameter);
+}
