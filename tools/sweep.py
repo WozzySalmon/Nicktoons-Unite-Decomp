@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Try one source rewrite in every unit that still has differing functions.
 
-Usage: tools/sweep.py PATTERN REPLACEMENT [-j JOBS] [--files FILE...]
+Usage: tools/sweep.py PATTERN REPLACEMENT [-j JOBS] [--files FILE...] [--noreg]
 
 PATTERN and REPLACEMENT are as in tools/trysub.py (a Python regular
 expression over the whole file, and its replacement). The script:
@@ -20,6 +20,12 @@ expression over the whole file, and its replacement). The script:
    up while the total instruction-count gap or the differing total went down.
    trysub ranks the count gap first, so a change can pass it while making
    many more instructions differ; this step drops those.
+
+With --noreg, trysub and this step score with the register-blind diff
+(fncmp --noreg) in place of differing instructions, so a rewrite that
+fixes the code's shape but renumbers registers is kept (TVector4::
+DotProduct3 in Unk7F0A8010 fn_7F0A81DC: 93 -> 171 differing, but
+register-blind 16 -> 1 and objdiff 98.6% -> 99.4%).
 
 Don't build or edit the files while it runs.
 Read the kept changes before committing: a rewrite can compile to the
@@ -64,9 +70,12 @@ def candidate_files(pattern):
     return files
 
 
+NOREG = False
+
+
 def score(path):
-    out = subprocess.run([sys.executable, "tools/fncmp.py", path, "--all", "-q"],
-                         capture_output=True, text=True).stdout
+    cmd = [sys.executable, "tools/fncmp.py", path, "--all", "-q"] + (["--noreg"] if NOREG else [])
+    out = subprocess.run(cmd, capture_output=True, text=True).stdout
     verified = gap = differ = 0
     for line in out.splitlines():
         if " VERIFIED " in line:
@@ -74,7 +83,8 @@ def score(path):
         m = re.search(r"(\d+) vs (\d+) insns, (\d+) differ", line)
         if m and " differs " in line:
             gap += abs(int(m.group(1)) - int(m.group(2)))
-            differ += int(m.group(3))
+            nm = re.search(r"\(noreg (\d+)\)", line)
+            differ += int(nm.group(1)) if NOREG and nm else int(m.group(3))
     return verified, gap, differ
 
 
@@ -100,7 +110,11 @@ def main():
     ap.add_argument("--files", nargs="*")
     ap.add_argument("--all", action="store_true",
                     help="replace every match in a file at once (no trysub), then judge the file")
+    ap.add_argument("--noreg", action="store_true",
+                    help="score with the register-blind diff instead of differing instructions")
     args = ap.parse_args()
+    global NOREG
+    NOREG = args.noreg
 
     files = args.files or candidate_files(args.pattern)
     print(f"sweep: {len(files)} files", flush=True)
@@ -115,7 +129,8 @@ def main():
     def run(path):
         if args.all:
             return run_all(path)
-        out = subprocess.run(["nice", sys.executable, "tools/trysub.py", args.pattern, args.replacement, path],
+        cmd = ["nice", sys.executable, "tools/trysub.py"] + (["--noreg"] if args.noreg else [])
+        out = subprocess.run(cmd + [args.pattern, args.replacement, path],
                              capture_output=True, text=True).stdout
         if out:
             print(out, end="", flush=True)
@@ -126,7 +141,7 @@ def main():
     changed = [path for path in files if open(path).read() != before[path]]
     with ThreadPoolExecutor(args.jobs) as ex:
         for path, keep, old, new in ex.map(lambda path: judge(path, before[path]), changed):
-            print(f"{path} {'KEEP' if keep else 'REVERT'} (verified, gap, differ) {old} -> {new}", flush=True)
+            print(f"{path} {'KEEP' if keep else 'REVERT'} (verified, gap, {'noreg' if args.noreg else 'differ'}) {old} -> {new}", flush=True)
 
 
 if __name__ == "__main__":

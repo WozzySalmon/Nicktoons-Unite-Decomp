@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Try a source rewrite at every place it applies, one place at a time.
 
-Usage: tools/trysub.py PATTERN REPLACEMENT FILE...
+Usage: tools/trysub.py [--noreg] PATTERN REPLACEMENT FILE...
 
 PATTERN is a Python regular expression and REPLACEMENT its replacement
 (with \\1-style groups). For each match in each FILE, the script writes the
 file with only that match replaced, runs `tools/fncmp.py FILE --all -q`,
 and keeps the change when at least one function's score got better and none
 got worse (score: instruction-count difference, then differing
-instructions). Otherwise the match is put back. Kept changes are printed as
+instructions). Otherwise the match is put back. With --noreg the score is
+the instruction-count difference, then the register-blind diff (fncmp
+--noreg), then differing instructions: a change that fixes the code's
+shape but renumbers registers (more raw differences) is kept. Kept changes are printed as
 "FILE BETTER [(function, old, new)]".
 
 Example (field writes as an existing inline setter, which reads its
@@ -25,30 +28,43 @@ import subprocess
 import sys
 
 
+NOREG = False
+
+
 def scores(path):
-    out = subprocess.run([sys.executable, "tools/fncmp.py", path, "--all", "-q"],
-                         capture_output=True, text=True).stdout
+    cmd = [sys.executable, "tools/fncmp.py", path, "--all", "-q"] + (["--noreg"] if NOREG else [])
+    out = subprocess.run(cmd, capture_output=True, text=True).stdout
     result = {}
     for line in out.splitlines():
         parts = line.split()
         if not line.startswith("  ") or len(parts) < 2:
             continue
         m = re.search(r"(\d+) vs (\d+) insns, (\d+) differ", line)
+        nm = re.search(r"\(noreg (\d+)\)", line)
         if parts[1] in ("VERIFIED", "UNVERIFIED"):
-            result[parts[0]] = (0, 0)
+            result[parts[0]] = (0, 0, 0) if NOREG else (0, 0)
         elif m:
-            result[parts[0]] = (abs(int(m.group(1)) - int(m.group(2))), int(m.group(3)))
+            gap = abs(int(m.group(1)) - int(m.group(2)))
+            if NOREG:
+                result[parts[0]] = (gap, int(nm.group(1)) if nm else 999999, int(m.group(3)))
+            else:
+                result[parts[0]] = (gap, int(m.group(3)))
         else:
-            result[parts[0]] = (999999, 999999)
+            result[parts[0]] = (999999, 999999, 999999) if NOREG else (999999, 999999)
     return result
 
 
 def main():
-    if len(sys.argv) < 4:
+    global NOREG
+    argv = sys.argv[1:]
+    if "--noreg" in argv:
+        NOREG = True
+        argv.remove("--noreg")
+    if len(argv) < 3:
         sys.exit(__doc__)
-    pattern = re.compile(sys.argv[1])
-    replacement = sys.argv[2]
-    for path in sys.argv[3:]:
+    pattern = re.compile(argv[0])
+    replacement = argv[1]
+    for path in argv[2:]:
         text = open(path).read()
         matches = list(pattern.finditer(text))
         if not matches:

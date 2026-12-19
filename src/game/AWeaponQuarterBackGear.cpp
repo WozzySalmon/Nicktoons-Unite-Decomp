@@ -86,7 +86,7 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                     TVector4 vNormal = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>()->m_vUnk170;
                     TFLOAT fDot = TVector4::DotProduct3(vDirection, vNormal);
                     TVector4 vReflected = vNormal;
-                    vReflected.Multiply(fDot + fDot);
+                    vReflected *= fDot + fDot;
                     vDirection -= vReflected;
                     vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20 * 0.6f);
                     vDirection.y = -4.0f;

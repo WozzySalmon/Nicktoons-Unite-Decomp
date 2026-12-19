@@ -6,7 +6,7 @@ Usage:
                  [--noreg | --shape | --calls | --seg [K|K..K2]] [-- extra ngccc flags]
   tools/fncmp.py SRC SYMBOL TARGET --variants SPEC [-j N] [-v VERSION|all] [-q] [-- extra flags]
   tools/fncmp.py SRC SYMBOL TARGET --sweep FILE1 [FILE2 ...] [-j N] [-v VERSION|all] [-q] [-- extra flags]
-  tools/fncmp.py SRC --all [-v VERSION] [-q] [--pairs] [-- extra ngccc flags]
+  tools/fncmp.py SRC --all [-v VERSION] [-q] [--pairs] [--noreg|--shape] [-- extra ngccc flags]
   tools/fncmp.py SRC SYM1=TGT1 [SYM2=TGT2 ...] [-v VERSION] [-q] [--pairs] [-- extra ngccc flags]
 
   SRC     C or C++ file
@@ -24,7 +24,8 @@ Usage:
   -q      print only the summary line(s)
   --pairs print each compiled name that was only checked for consistency, with
           the original name it pairs with
-  --noreg print a register-blind diff (ignores r3-r31/f0-f31/cr/branch labels/reloc addrs)
+  --noreg print a register-blind diff (ignores r3-r31/f0-f31/cr/branch labels/reloc addrs);
+          with --all, add each differing function's count as "(noreg N)"
   --shape print a structure-only diff (also ignores immediates, offsets, and shift aliases)
   --seg [K|K..K2]
           split at bl/blrl/bctrl calls; with no range (or 'list') print a per-segment
@@ -934,8 +935,12 @@ def find_unit_asm(src):
     sys.exit(f"Could not find build/GNOE78/asm/.s for {src}")
 
 
-def run_batch_all(src, version, flags, quiet, show_pairs, deps_path=None):
-    """Compile `src` once and compare every function in its unit's .s file."""
+def run_batch_all(src, version, flags, quiet, show_pairs, deps_path=None, view_mode=None):
+    """Compile `src` once and compare every function in its unit's .s file.
+
+    With view_mode "noreg" or "shape", each differing function's line also
+    gets that diff's count, as "(noreg N)" or "(shape N)".
+    """
     global _symbol_reads
     _symbol_reads = set() if deps_path else None
     asm_unit, asm_path = find_unit_asm(src)
@@ -1043,7 +1048,17 @@ def run_batch_all(src, version, flags, quiet, show_pairs, deps_path=None):
                 diff_items.append((orig_name, sym))
             as_note = f" [as {sym}]" if sym != orig_name else ""
             unv_note = f", {unv} unverified" if unv else ""
-            print(f"  {orig_name:<55} {labels[res]:<10} {olen} vs {tlen} insns, {diffs} differ{unv_note}{as_note}")
+            norm_note = ""
+            if res == DIFFERS and view_mode in ("noreg", "shape"):
+                cn = [_norm_insn(x, view_mode) for x in object_words(elf, obj, sym, need_text=True)]
+                tn = [_norm_insn(x, view_mode) for x in theirs_map[orig_name]]
+                nd = sum(
+                    max(i2 - i1, j2 - j1)
+                    for t, i1, i2, j1, j2 in difflib.SequenceMatcher(None, tn, cn, autojunk=False).get_opcodes()
+                    if t != "equal"
+                )
+                norm_note = f" ({view_mode} {nd})"
+            print(f"  {orig_name:<55} {labels[res]:<10} {olen} vs {tlen} insns, {diffs} differ{norm_note}{unv_note}{as_note}")
             if show_pairs and pairing:
                 for o_n, t_n in sorted(pairing.items()):
                     print(f"    pair {o_n} {t_n}")
@@ -1304,7 +1319,7 @@ def main():
             del args[i:i + 2]
         if len(args) != 1:
             sys.exit("Usage: tools/fncmp.py SRC --all [-v VERSION] [-q] [--pairs] [--symbol-deps FILE] [-- extra flags]")
-        run_batch_all(args[0], version, flags, quiet, show_pairs, deps_path)
+        run_batch_all(args[0], version, flags, quiet, show_pairs, deps_path, view_mode=view_mode)
         return
     if len(args) >= 2 and all("=" in a for a in args[1:]):
         run_batch_pairs(args[0], args[1:], version, flags, quiet, show_pairs)
