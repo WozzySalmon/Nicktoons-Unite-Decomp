@@ -10,10 +10,14 @@ that slice" reads the wrong rule. This tool finds each entry's rule again:
 
 1. An entry with an archive range `(Lxxx-Lyyy)` is re-anchored to the line
    after the topic file's `<!-- archive: Lxxx-Lyyy -->` marker (exact).
-2. Otherwise the entry's text is compared with every rule start in the file
+2. Otherwise, when the line the entry names has changed since the last
+   commit, the line it named in the committed file (`git show HEAD:...`) is
+   looked up in the current file (exact text, nearest to the old number):
+   this follows rules that moved because lines were added above them.
+3. Otherwise the entry's text is compared with every rule start in the file
    (a line starting with "- " or "#"), and the best match wins if it is
-   clearly similar (difflib ratio >= 0.5 on the first ~200 characters of
-   the rule).
+   clearly similar (difflib score >= 0.45, mostly on the first 80
+   characters of the rule).
 
 It also refreshes the Lines and Size columns of the topic-file table.
 
@@ -24,6 +28,7 @@ Usage:
 import difflib
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -55,10 +60,21 @@ def norm(s):
     return s.lower()
 
 
+def committed_lines(fname):
+    """The topic file as of the last commit (empty if it isn't committed)."""
+    try:
+        out = subprocess.run(["git", "show", f"HEAD:docs/prodg/{fname}"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout
+    except (subprocess.CalledProcessError, OSError):
+        return []
+    return out.split("\n")
+
+
 def main():
     fix = "--fix" in sys.argv[1:]
     idx = open(INDEX).read().split("\n")
     cache = {}
+    old_cache = {}
     stale = fixed = unresolved = 0
     for k, line in enumerate(idx):
         m = ENTRY.match(line)
@@ -81,6 +97,15 @@ def main():
                 if l.strip() == marker:
                     target = i + 2  # the line after the marker, 1-based
                     break
+        if target is None:
+            if fname not in old_cache:
+                old_cache[fname] = committed_lines(fname)
+            old = old_cache[fname]
+            was = old[n - 1] if 0 < n <= len(old) else ""
+            if was != cur and is_rule_start(was):
+                hits = [i for i, l in enumerate(lines) if l == was]
+                if hits:
+                    target = min(hits, key=lambda i: abs(i + 1 - n)) + 1
         if target is None:
             # The summary usually starts with the rule's own first words, so
             # the first 80 characters weigh most; among equal scores the

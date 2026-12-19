@@ -658,6 +658,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (APropPlatform `Unk7F15000C`, 6 to 0). A result pseudo that is not
   local cannot be tied, so the loaded value gets the next free register.
 
+- **A value's float register follows the variable it dies into:** global
+  allocation merges the register preferences of a value that dies in the
+  insn setting another global variable (`fTime = m_fUnk258 - fStart`), so
+  every tied result that `fTime` feeds (`fTime / -fStart` in `f0`) pulls
+  the load of `m_fUnk258` toward that register (`lfs f0` here, `lfs f1`
+  in the original, and a constant swapped with it). The original held
+  both blocks' ratios in one variable (`fRatio = fTime / -fStart; ...
+  fRatio = fTime / (fStart2 - fStart);`): assigned twice, it is global, so
+  it gives `fTime` no preference (APropBomb's update, 14 to 0).
+
 - **An int-to-float conversion whose `frsp` writes a register other than
   the `fsub` before it** (`lfd f0,16(r1)`; `fsub f0,f0,f13`;
   `frsp f11,f0`; `fmuls f11,f11,f10`, where this build gives `frsp f13,f13`)

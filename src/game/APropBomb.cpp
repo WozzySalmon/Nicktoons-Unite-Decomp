@@ -339,7 +339,8 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_aRefs268[0]->Unk7F05C5A0(fTime / (fEnd - fStart) * m_fUnk274);
             else
                 m_aRefs268[0]->Unk7F05C5A0(1.0f);
-            TFLOAT fScale = (1.0f - fTime / -fStart) * 2.9f + 0.1f;
+            TFLOAT fRatio = fTime / -fStart;
+            TFLOAT fScale = (1.0f - fRatio) * 2.9f + 0.1f;
             if (m_iUnk278 == 1)
                 fScale *= 1.8f;
             m_aRefs268[0]->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
@@ -348,7 +349,8 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     m_aRefs268[1]->Unk7F05C5A0(fTime / (fEnd2 - fStart) * m_fUnk274);
                 else
                     m_aRefs268[1]->Unk7F05C5A0(1.0f);
-                TFLOAT fScale2 = (1.0f - fTime / (fStart2 - fStart)) * 2.9f + 0.1f;
+                fRatio = fTime / (fStart2 - fStart);
+                TFLOAT fScale2 = (1.0f - fRatio) * 2.9f + 0.1f;
                 if (m_iUnk278 == 1)
                     fScale2 *= 1.8f;
                 m_aRefs268[1]->m_vUnk20 = TVector4(fScale2, fScale2, fScale2, 1.0f);
