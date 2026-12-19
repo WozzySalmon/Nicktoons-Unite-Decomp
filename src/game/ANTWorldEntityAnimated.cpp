@@ -199,6 +199,17 @@ void ANTWorldEntityAnimated::Unk7F084654()
         TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
 }
 
+// The sphere's centre moved by the model's translation (w 1.0f). Through
+// the reference, &vCentre is computed where the original has it.
+static inline TVector4 &TranslateCentre(TVector4 &rCentre, const TVector3 &rcOrigin, const TVector3 &rcTranslation)
+{
+    rCentre.x = rcOrigin.x + rcTranslation.x;
+    rCentre.y = rcOrigin.y + rcTranslation.y;
+    rCentre.z = rcOrigin.z + rcTranslation.z;
+    rCentre.w = 1.0f;
+    return rCentre;
+}
+
 void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
 {
     if (m_pAnimD0 == TNULL) {
@@ -216,12 +227,7 @@ void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
     TFLOAT fZ = oSphere.m_Origin.z;
     oSphere.m_Origin.z = oSphere.m_Origin.y;
     oSphere.m_Origin.y = -fZ;
-    const TVector3 &rcTranslation = pTransform->GetTranslation();
-    TVector4 &rCentre = vCentre;
-    rCentre.x = oSphere.m_Origin.x + rcTranslation.x;
-    rCentre.y = oSphere.m_Origin.y + rcTranslation.y;
-    rCentre.z = oSphere.m_Origin.z + rcTranslation.z;
-    rCentre.w = 1.0f;
+    const TVector4 &rCentre = TranslateCentre(vCentre, oSphere.m_Origin, pTransform->GetTranslation());
 
     const TVector4 *pPlanes = (const TVector4 *)a_pPlanes;
     for (TINT i = 0; i < a_iCount; i++) {

@@ -227,8 +227,12 @@ public:
         FLAGS_UPDATE_STATE = 1,
     };
 
+    // The original zeroes the overlay count (0xE) before the base count
+    // (0xC), and both before the lists are built: one chained assignment
+    // in the initialiser list (in the body, the stores come after the
+    // lists' constructors).
     TSkeletonInstance(TSkeleton *a_pSkeleton, TUINT32 a_iSize)
-        : m_eFlags(0), m_iSize(a_iSize), m_pSkeleton(a_pSkeleton), m_iBaseAnimationCount(0), m_iOverlayAnimationCount(0)
+        : m_eFlags(0), m_iSize(a_iSize), m_pSkeleton(a_pSkeleton), m_iBaseAnimationCount(m_iOverlayAnimationCount = 0)
     {
     }
 
