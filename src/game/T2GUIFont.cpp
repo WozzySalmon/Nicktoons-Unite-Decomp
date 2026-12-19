@@ -153,9 +153,9 @@ void T2GUIFont::DrawTextWrapped(const TWCHAR *a_wszText, TFLOAT a_fX, TFLOAT a_f
             TFLOAT fWidth = 0.0f;
             TFLOAT fBreakWidth = fWidth;
             const TWCHAR *pBreak = TNULL;
-            pDef = m_pFontDef;
             for (;;) {
                 TUINT uiChar = *pText;
+                pDef = m_pFontDef;
                 if (uiChar >= pDef->m_uiMinCharacter && uiChar <= pDef->m_uiMaxCharacter) {
                     T2GUIFontDefCharacterData *pData =
                         &pDef->m_pCharactersData[pDef->m_pCharactersMap[uiChar - pDef->m_uiMinCharacter]];

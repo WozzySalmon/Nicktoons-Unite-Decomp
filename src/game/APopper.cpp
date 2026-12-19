@@ -276,11 +276,11 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
     if (pFrame->GetClass() != pClass)
         return;
 
+    ANTCharEntity *pChar = this;
     if (Unk7F084624() == 0x67) {
-        ANTCharEntity *pChar = this;
         TMatrix44 mGun;
         {
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_aUnk408[0], mGun);
         }
         TVector4 vStart;
@@ -308,13 +308,12 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             pMine->m_iUnk58 = 1;
         }
     } else if (Unk7F084624() == 0x68) {
-        ANTCharEntity *pChar = this;
         for (TINT i = 0; i < 4; i++) {
             TMatrix44 mGun;
             TVector4 vVelocity;
             TVector4 vTarget;
-            pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aUnk408[i], mGun);
             TVector4 vStart;
+            m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aUnk408[i], mGun);
             vStart = mGun.GetTranslation();
             vVelocity = vStart - GetTranslation();
             vVelocity.NormaliseXZ();
