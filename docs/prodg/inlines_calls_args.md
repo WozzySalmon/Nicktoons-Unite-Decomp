@@ -1233,3 +1233,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   arguments need no code and `&vForward` is copied before the row math
   (3 -> 0). A helper whose arguments need code puts its parameter copies
   after that code.
+  The same order shows when a subexpression moves into a local: TMath
+  `fn_7F290F14` copies `&vecSegment` for `vecSegment[iAxis1]`
+  (`TVector4::operator[]`; the vector sits at frame offset 0, so its
+  address is a bare register and the `this` copy stays) after both
+  `iAxis*4` shifts. `fDelta1 = vecPoint[iAxis1] - a_rcStart[iAxis1]` and
+  `fDelta2` as locals before `fDist` compute both shifts first (5 -> 0;
+  with the copy first it gave its source register to the shift, a
+  register swap plus a misplaced `mr`).
