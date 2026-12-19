@@ -200,7 +200,14 @@ synthesized. ASSeqController's `DeleteNodes` keeps its region when
 `TUnk7F23C050::Insert` (which makes a TUnk7F23B224 temporary) is left out
 of the file, wherever Insert sits. Moving statements onto one line did not
 change a region's size (TUnk7F05ABDC `fn_7F05B5C0`: 69 without `-g`, 84
-with it, still short of the 100 it needs). Test with
+with it, still short of the 100 it needs). Under `-g` every inlined destructor,
+even an empty one, costs about ten notes: g++ 2.95's destructor has the
+deleting branch (`if (in_chrg & 1) delete this`), and the dead branch leaves
+the inline `operator delete`'s block and line notes (TMemory.h) behind.
+`ASoundManager::Unk7F0401BC`'s loop counts 112 under `-g` (84 without),
+two `T2DList::Iterator` destructors of about 20 notes among them; dropping
+that empty destructor changes the code, so the original's loop must have
+had fewer destructor calls or other inlines. Test with
 `tools/fncmp.py ... -- -g` and `tools/scheddump.sh SRC FUNC -g`.
 
 ## Useful references
