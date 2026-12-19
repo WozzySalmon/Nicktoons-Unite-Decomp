@@ -82,11 +82,6 @@ TBOOL TGUIDeserialisable::Deserialise(const PProperties *a_pProperties)
         if (!pValue)
             continue;
 
-        // Compiled out, but TASSERT still evaluates its expression: IsEmpty's
-        // test ends GCC's CSE path here, as in the original (the enum path's
-        // SetProperty takes a copy of the name's address).
-        TASSERT(!pSpec->GetName().IsEmpty());
-
         if (pSpec->GetEnumCount() > 0) {
             if (!pValue->IsType(PPropertyValue::TYPE_TPSTRING8)) {
                 TGUIManager::Error(TString8("InstallProperties: Property '") + pSpec->GetName().GetString8() +

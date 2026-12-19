@@ -93,7 +93,10 @@ void TPString8Pool::Unk7F29E6BC(TPString8 *a_pString)
 void TPString8Pool::Remove(TPooledString8 *a_pString)
 {
     Map::Iterator it = m_oMap.FindLast(a_pString->m_oString.m_pBuffer);
-    TASSERT(it != m_oMap.End());
+    // An assert in OpenJPOG/OpenBarnyard: compiled out, but the End() call
+    // stays (as in TRenderInterface::CreateResource).
+    if (it == m_oMap.End()) {
+    }
     m_oMap.Remove(it);
 }
 

@@ -84,9 +84,12 @@ public:
     TPString8 *m_pEnumNames;     // 0x20
 };
 
+// Written as an if (a ?: gives Deserialise different code).
 inline TINT TGUIPropertySpec::GetEnumCount() const
 {
-    return (m_eKind == KIND_ENUMERATED) ? m_iEnumCount : 0;
+    if (m_eKind == KIND_ENUMERATED)
+        return m_iEnumCount;
+    return 0;
 }
 
 inline const TPString8 &TGUIPropertySpec::GetEnumName(TINT a_iIndex) const { return m_pEnumNames[a_iIndex]; }

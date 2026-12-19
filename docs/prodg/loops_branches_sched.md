@@ -1550,12 +1550,18 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   NAME` repeats this for one function).
 - **Why it is not used:** OpenBarnyard's release macros
   (`do {} while( TFALSE )`) are the fan project's own, in an `#else` that is
-  never compiled. This build's release `TASSERT` evaluates its argument and
-  drops it: `TPString8Pool::Remove` keeps the `m_oMap.End()` call
-  (`#define TASSERT(X) ((void)(X))` in src/toshi/TPString8.cpp), and
-  `TRenderInterface::EndScene` keeps `IsEmpty()`. An empty loop at real
-  Toshi assert sites breaks matched code: in `T2Array::operator[]` 17 of
-  133 callers, `TSingleton::GetSingleton` 2, `TBitField::Set` 1,
+  never compiled. This build's release `TASSERT` is compiled out completely,
+  calls included: `TTask::Create`/`CreateFailed` call `IsCreated` once,
+  `TRenderInterface::CreateResource` drops `TClass::IsA`, `EndScene` drops
+  `IsCreated`/`IsDisplayCreated`, `T2ObjectPool::DeleteObject` drops the
+  virtual `IsAddressInPool`, `TString8::CompareNoCase` drops
+  `IsIndexValid` (Neon's review 6). A call that stays where a reference
+  source asserts (`TPString8Pool::Remove`'s `m_oMap.End()`, `EndScene`'s
+  `IsEmpty()`) is the test of an `if` whose body was the assert
+  (`if (it == m_oMap.End()) {}`, OpenJPOG's pattern, as in
+  `CreateResource` below). An empty loop at real Toshi assert sites breaks
+  matched code: in `T2Array::operator[]` 17 of 133 callers,
+  `TSingleton::GetSingleton` 2, `TBitField::Set` 1,
   `TRenderInterface::CreateResource`/`DestroyResource`, `TFreeList`'s
   constructor, `TString8`/`TString16::Format`, `TArray::SetNumElements` 5
   callers. So an empty loop that makes a function match is a hint about
@@ -1563,3 +1569,10 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   not source to commit; look for the natural form. APropDoorHold's match
   was a plain `for (i = 0; i < n && arr.GetArray()[i]; i++)` loop instead
   of a hand-written do-while pointer walk (Neon's review).
+- **The same goes for a dead test:** a test whose result nothing uses
+  (`TASSERT(!s.IsEmpty())` with an evaluating macro, `if (!s.IsEmpty()) {}`,
+  `s.GetString8();`) also ends CSE's path, and many such statements give the
+  same match, so one of them is no evidence (APropWaterCrater
+  `Unk7F0828CC`: nine different ones verify). TGUIDeserialisable::Deserialise
+  matched instead with `TGUIPropertySpec::GetEnumCount` written as an `if`
+  with two returns rather than `?:` (Neon's review 6).
