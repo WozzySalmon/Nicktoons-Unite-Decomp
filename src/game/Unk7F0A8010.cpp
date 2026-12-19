@@ -107,7 +107,7 @@ void TUnk7F0A8010::Unk7F0A81DC()
                 continue;
             vDirection = pTarget->m_vTranslation - m_pPlayer->m_vTranslation;
             vDirection.Normalise();
-            TFLOAT fDot = vDirection.Unk7F299154(vWanted);
+            TFLOAT fDot = TVector4::DotProduct3(vDirection, vWanted);
             if (fDot < fBest)
                 continue;
             fBest = fDot;
