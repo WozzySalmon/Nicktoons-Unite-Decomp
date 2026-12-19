@@ -181,7 +181,7 @@ void AAISteer::AdjustSuggestions()
                     TFLOAT fBlockerSpeed = pMotor->Unk11();
 
                     if (!(fBlockerSpeed <= 0.0f)) {
-                        TFLOAT fDot = pMotor->Unk23().Unk7F299154(vDirection);
+                        TFLOAT fDot = TVector4::DotProduct3(pMotor->Unk23(), vDirection);
 
                         if (!(fDot <= 0.85f)) {
                             if (!(TMath::Abs(fBlockerSpeed - fSpeed) >= 0.2f))
