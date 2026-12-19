@@ -158,7 +158,7 @@ void ANickToonsWorldState::OnInsertion()
     g_oTheApp.SetUnk74(1);
     m_pUnk64 = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pUnk58);
     TUnk80195F00::ms_pSingleton->Unk7F23B15C();
-    Unk7F0710C4(m_pUnk64, TUnk80195D14::ms_pSingleton->m_apPlayers[0]);
+    Unk7F0710C4(m_pUnk64, TUnk80195D14::ms_pSingleton->GetPlayer(0));
     Unk7F070F60(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
     Unk7F06EFF8();
     Unk7F06EA30();

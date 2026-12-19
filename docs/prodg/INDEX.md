@@ -751,6 +751,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:371` (L1133-L1133) — A global's full address in a saved register (`lis r9; addi r30, r9, X@l`, then `mr r5, r30` and later `mr r4, r30`)
 - `regs_loads_stores.md:374` (L1134-L1134) — Global first in `==` gives `cmpw r0, r11`
 - `regs_loads_stores.md:377` (L1135-L1135) — A known zero reused for a store
+- `regs_loads_stores.md:378` — A saved register zeroed at the top for a late `= 0` store: an inline's integer parameter given 0 earlier (`GetPlayer(0)` not `m_apPlayers[0]`)
 - `regs_loads_stores.md:358` — a flag test whose `andi.` result is not reused as a later zero: the inline compares with the mask (`(s & f) == f`)
 - `regs_loads_stores.md:381` (L1136-L1137) — `new T` with the wrong `li r3, N`
 - `regs_loads_stores.md:386` (L1176-L1180) — A file-local inline that takes the entity pointer

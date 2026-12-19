@@ -940,6 +940,7 @@ game/ANickToonsWorldState.cpp:
 	.dtors      start:0x7F315330 end:0x7F315334
 	.rodata     start:0x80052740 end:0x80052980
 	.bss        start:0x80126978 end:0x801269A8
+	.sdata      start:0x80195958 end:0x8019595C
 
 game/ANTWorldGameState.cpp:
 	.vmtext     start:0x7F06F144 end:0x7F06F61C

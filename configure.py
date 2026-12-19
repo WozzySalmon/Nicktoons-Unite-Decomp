@@ -1026,7 +1026,7 @@ config.libs = [
             Object(Matching, "game/Unk7F0699C0.cpp"),
             Object(NonMatching, "game/Unk7F06A114.cpp"),
             Object(Matching, "game/Unk7F06D3C0.cpp"),
-            Object(NonMatching, "game/ANickToonsWorldState.cpp"),
+            Object(Matching, "game/ANickToonsWorldState.cpp"),
             Object(NonMatching, "game/Unk7F11C6BC.cpp"),
             Object(Matching, "game/APropPlatform.cpp"),
             Object(Matching, "game/AModelLoader.cpp"),

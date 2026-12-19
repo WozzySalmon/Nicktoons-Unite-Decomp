@@ -375,6 +375,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L1135-L1135 -->
 - **A known zero reused for a store:** after `cmpwi r28, 0; bne` the compiler stores `r28` for a later `= 0` on that path (`stw r28, 0x524(r31)`); the source has a plain `= 0`.
+- **A zero in a saved register from the top of a function for a late
+  `= 0` store** (`li r26,0` early, `stw r26,0xec(r9)` many calls later) is
+  an inline's integer parameter given 0 earlier: its copy (`reg/v = 0`)
+  is the first register CSE knows to hold 0, and in one long block CSE
+  writes every later 0 as that register. ANickToonsWorldState
+  `OnInsertion`: `GetPlayer(0)` (inline, `TINT` index) instead of
+  `m_apPlayers[0]` (71 -> 0).
 - **The reverse: a zero of its own after a flag test:** the original tests `andi. r9, r0, 0x20; bne` (r9 dead) and builds a later zero on that path with `li r0, 0`, where ours reuses the `andi.` result as the zero (`stw r3, ...`). CSE records "tested value == 0" on a branch's fall-through only when the compare is with 0. `(x & 0x20) == 0x20` written out is folded to `!= 0` at tree level, but inside an inline function with the mask as a parameter (`TBOOL HasFlags(TUINT32 f) const { return (m_uiUnkDC & f) == f; }`) the compare with 32 reaches CSE, and combine turns it into the `andi.` later (AParticleEmitter fn_7F232300; a `switch` with `case 0x20: return;` gives the same code). A plain `(x & 0x20) != 0`, an inline `return s & f;` or a `TBOOL` local all reuse it.
 
 <!-- archive: L1136-L1137 -->
