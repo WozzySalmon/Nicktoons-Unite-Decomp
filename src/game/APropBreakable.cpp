@@ -29,13 +29,9 @@ TINT Unk7F16C368(const TCHAR *a_szName) __asm__("fn_7F16C368");
 TINT Unk7F16C3D8(const TCHAR *a_szName) __asm__("fn_7F16C3D8");
 TINT Unk7F16C440(TINT a_iUnk) __asm__("fn_7F16C440");
 TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
-// The random-vector helper is declared void here, as this TU's callers saw
-// it in the original (the definition returns the vector): only the void
-// declaration sets up the arguments in the original's order (see
-// docs/prodg_notes.md, "An unused return value changes the order of
-// constant arguments"). The mangled name is unchanged, as the return type
-// is not mangled.
-void Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
+// The random-vector helper (game/Unk7F1AA84C.cpp) returns the vector by
+// value: the caller passes the result's address as a hidden first argument.
+TVector4 Unk7F1AAA8C(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 TDEFINE_CLASS(APropBreakable, APropPickupable, 0x10000, 16);
 
 APropBreakable::APropBreakable()
@@ -166,11 +162,7 @@ void APropBreakable::Unk96()
     if (m_iUnk25C != 0xC) {
         AProjectileDebris *aDebris[10];
         for (TINT i = 0; i < 10; i++) {
-            {
-                TVector4 vRandom;
-                Unk7F1AAA8C(vRandom, 2, m_fUnk250, m_fUnk254, 4);
-                vDir = vRandom;
-            }
+            vDir = Unk7F1AAA8C(2, m_fUnk250, m_fUnk254, 4);
             aDebris[i] = (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, vPos, vDir);
             if (aDebris[i]) {
                 aDebris[i]->Unk7F17B148(m_iUnk25C, TVector4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -199,8 +191,7 @@ void APropBreakable::Unk7F160F98(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 
 void APropBreakable::Unk7F161004()
 {
-    TVector4 vUnk;
-    Unk7F1AAA8C(vUnk, 2, 3.0f, 6.0f, 4);
+    TVector4 vUnk = Unk7F1AAA8C(2, 3.0f, 6.0f, 4);
     ANTWorldEntity *pPickup = TUnk7F14A874::ms_pSingleton->Unk7F14AA28(m_iUnk260);
     if (pPickup) {
         // Slot 74 is the pickup's: it is passed this and the offset.

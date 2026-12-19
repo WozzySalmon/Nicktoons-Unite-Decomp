@@ -22,6 +22,15 @@ public:
     // Breaks the chains now.
     void Unk7F1EAA00();
     void Unk7F1EAA50(TFLOAT a_fDeltaTime);
+
+    // Starts the chains spinning for a_fTime seconds at the given speeds.
+    void StartChains(TFLOAT a_fTime, const TFLOAT *a_pSpeeds)
+    {
+        m_iUnkF4 = 2;
+        m_fTimer = a_fTime;
+        for (TINT i = 0; i < 3; i++)
+            m_afSpeed[i] = a_pSpeeds[i];
+    }
     // Moves the particles around the player.
     void Unk7F1EAD74(TFLOAT a_fDeltaTime);
     // Shortens the time left while breaking.

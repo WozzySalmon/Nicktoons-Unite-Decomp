@@ -317,9 +317,16 @@ void TUnk7F1FE5D0::Unk7F1FF628(TFLOAT a_fDeltaTime)
     m_oUnk30.Unk7F1E9388( f);
 }
 
-// NonMatching: the original keeps the 0 for m_pUnk40 in a saved register
-// (one more saved register, 8 more bytes of frame) and loads m_vec00's z
-// and w in the other order.
+// The debris's thrower set through an inline (its parameter keeps the 0 in
+// a register across the loop). Not an AProjectileDebris member: that class
+// has a vtable, so its unit would get an out-of-line copy the original
+// doesn't have.
+static inline void SetDebrisThrower(AProjectileDebris *a_pDebris, ANTWorldEntity *a_pThrower)
+{
+    a_pDebris->m_pUnk40 = a_pThrower;
+}
+
+// Throws ten pieces of debris of the prop's type from its position.
 void TUnk7F1FE5D0::Unk7F1FF6C8()
 {
     TINT iType = m_iUnk24;
@@ -330,19 +337,16 @@ void TUnk7F1FE5D0::Unk7F1FF6C8()
         const TCHAR **ppNames = lbl_800B82B4[iType].m_apNames;
         TINT iName = 0;
         for (TINT i = 0; i < 10; i++) {
-            // The original reuses this vector's stack slot for oScale, so
-            // its scope ends here.
-            {
-                TVector4 vRandom;
-                Unk7F1AAA8C(vRandom, 2, 3.0f, 6.0f, 4);
-                vVelocity = vRandom;
-            }
+            // The returned vector's temporary is freed after this
+            // statement, so oScale gets its stack slot.
+            vVelocity = Unk7F1AAA8C(2, 3.0f, 6.0f, 4);
             TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, vPosition, vVelocity);
             if (pProjectile) {
                 TVector4 oScale = vScale;
                 TVector4 oZero = TVector4::VEC_ZERO;
-                ((AProjectileDebris *)pProjectile)->Unk7F17AFBC(ppNames[iName], oScale, oZero);
-                pProjectile->m_pUnk40 = TNULL;
+                AProjectileDebris *pDebris = (AProjectileDebris *)pProjectile;
+                pDebris->Unk7F17AFBC(ppNames[iName], oScale, oZero);
+                SetDebrisThrower(pDebris, TNULL);
                 do {
                     iName++;
                     if (iName > 3)

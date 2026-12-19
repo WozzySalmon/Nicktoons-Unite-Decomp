@@ -301,11 +301,7 @@ void AIceCube::Unk7F1FD130()
     TVector4 oScale = oBaseScale;
 
     for (TINT i = 0; i < 10; i++) {
-        {
-            TVector4 oRandom;
-            Unk7F1AAA8C(oRandom, 2, Unk7F084640()->x + 7.0f, Unk7F084640()->y + 10.0f, 4);
-            oVelocity = oRandom;
-        }
+        oVelocity = Unk7F1AAA8C(2, Unk7F084640()->x + 7.0f, Unk7F084640()->y + 10.0f, 4);
         TFLOAT fScale = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.01f, 1.0f);
         oScale.Multiply(fScale);
 

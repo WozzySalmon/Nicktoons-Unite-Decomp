@@ -541,6 +541,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:8` (L390-L395) — `p[n + 1]` directly vs through an inline accessor
 - `inlines_calls_args.md:16` (L405-L409) — Component stores through a pointer
 - `inlines_calls_args.md:23` (L410-L417) — An unused return value changes the order of constant arguments
+- `inlines_calls_args.md:31` — callers wrapping an out-reference helper in `{ TVector4 v; f(v, ...); x = v; }` and needing a `void` declaration: the helper returned the vector by value (`x = f(...)`)
 - `inlines_calls_args.md:33` (L474-L481) — Loads before every store: an inline setter.
 - `inlines_calls_args.md:43` (L482-L483) — `mr r9, r3` at the start
 - `inlines_calls_args.md:47` (L501-L505) — A constant 0 passed to an inline function

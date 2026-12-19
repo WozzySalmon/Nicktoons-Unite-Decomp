@@ -11,14 +11,12 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   TUnk7F1FE5D0.cpp defines the debris model name table `lbl_800B82B4`
   (`.data` 0x800B82B4, not yet in its `splits.txt` range).
 
-## Mid-size pass (one or two functions 20-100 instructions off)
+## Unk7F1FF6C8
 
-<!-- archive: L20664-L20670 -->
-- `game/TUnk7F1FE5D0.cpp` `Unk7F1FF6C8` (66 off, same count): register
-  allocation; the original keeps the 0 for `m_pUnk40 = TNULL` in a saved
-  register outside the loop (one more saved register). `tools/loopdump.sh`
-  shows why: the outer loop is 72 real insns in the second loop pass and
-  the zero (one use, life 1) is "not desirable" to move, so the
-  original's loop must have been 70 or fewer. `for (;;)`/`break`,
-  `++iName > 3`, `>= 4` and a `do`/`while` outer loop leave it unchanged.
-
+The inline debris owner setter lets ProDG hoist the null owner out of the
+loop. The remaining three differences are the order of r3, r4 and r5 setup
+for Unk7F1AAA8C. A scratch build verified both the caller (120 instructions)
+and callee (225) with `TVector4 Unk7F1AAA8C(TINT, TFLOAT, TFLOAT, TINT)`,
+`return oVec;` in the callee and `vVelocity = Unk7F1AAA8C(2, 3.0f, 6.0f, 4);`
+here. Changing the shared declaration requires updating its other callers
+and the symbol name together.

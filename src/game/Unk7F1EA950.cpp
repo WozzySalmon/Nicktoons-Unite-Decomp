@@ -87,9 +87,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnkF4) {
         case 1: {
-            m_iUnkF4 = 2;
-            m_fTimer = 0.5f;
-            for (TINT i = 0; i < 3; i++) m_afSpeed[i] = ms_afSpeeds[i];
+            StartChains(0.5f, ms_afSpeeds);
             lbl_80195D84++;
             if (lbl_80195D80 == TNULL) {
                 AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(

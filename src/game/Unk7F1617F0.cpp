@@ -77,11 +77,11 @@ TINT Unk7F16C240(TINT a_iType) __asm__("fn_7F16C240");
 // caller saw it in the original (the definition returns the vector): only
 // the void declaration sets up the arguments in the original's order (see
 // docs/prodg_notes.md, "An unused return value changes the order of constant
-// arguments"; APropBreakable declares Unk7F1AAA8C the same way). The
-// mangled name is unchanged, as the return type is not mangled.
+// arguments"). The mangled name is unchanged, as the return type is not
+// mangled. Unk7F1AAA8C returns its vector by value.
 void Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
-TVector4 &Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
+TVector4 Unk7F1AAA8C(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 
 TINT Unk7F1AAE10(TINT a_iMin, TINT a_iMax);
 
@@ -1333,11 +1333,7 @@ void APropInteractable::Unk7F1670AC()
         TINT iPerPosition = iCount / iPositions;
         TINT iDone = 0;
         for (TINT j = 0; j < s_aaiAPropInteractableDebrisCounts[m_iUnk348][iKind]; j++) {
-            {
-                TVector4 vRandom;
-                Unk7F1AAA8C(vRandom, 2, 4.0f, 7.0f, 4);
-                vDir = vRandom;
-            }
+            vDir = Unk7F1AAA8C(2, 4.0f, 7.0f, 4);
             AProjectileDebris *pDebris =
                 (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, pPositions[iPosition], vDir);
             if (pDebris) {

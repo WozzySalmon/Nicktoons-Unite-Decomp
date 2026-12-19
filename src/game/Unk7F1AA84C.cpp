@@ -27,7 +27,7 @@ TVector4 &Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, T
     return a_rOut;
 }
 
-TVector4 &Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
+TVector4 Unk7F1AAA8C(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 {
     TVector4 oVec = TVector4::VEC_ZERO;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
@@ -55,8 +55,7 @@ TVector4 &Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_f
     }
     oVec.z = (fMax - fMin) * pRandom->GetFloat() + fMin;
 
-    a_rOut = oVec;
-    return a_rOut;
+    return oVec;
 }
 
 // Stand-in, not code: the 0.0f follows the two helpers' int-to-float

@@ -2774,10 +2774,8 @@ void APlayerEntity::Unk7F0A2940(ANTWorldEntity *a_pSender)
     for (TINT i = 0; i < iLost; i++) {
         ANTWorldEntity *pToken = ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickToken::ms_oClass);
         pToken->Unk7F083FF4(Unk7F083F24());
-        TVector4 vPosition = GetTranslation() + TVector4::VEC_NEGY;
-        pToken->Unk7F084118(vPosition);
-        Unk7F1AAA8C(vPosition, 2, 7.0f, 7.0f, 4);
-        vOffset = vPosition;
+        pToken->Unk7F084118(GetTranslation() + TVector4::VEC_NEGY);
+        vOffset = Unk7F1AAA8C(2, 7.0f, 7.0f, 4);
         static_cast<APickupSolid *>(pToken)->Unk7F1429D8((TUnk801958E8 *)static_cast<ANTWorldEntity *>(this), vOffset);
         static_cast<APickupSolid *>(pToken)->Unk7F147E90();
     }

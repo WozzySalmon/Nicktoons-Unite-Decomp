@@ -28,6 +28,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   Toshi's `TUtil::MemClear` returns `void *` here (memset's result, unlike
   OpenBarnyard's `void`): declared `void`, every `MemClear(&m_a, size)` call
   set up the address before the size, which kept seven constructors off.
+- **A helper with an out-reference whose callers each wrap it in a block
+  (`{ TVector4 v; f(v, 2, 3.0f); x = v; }`) and need it declared `void`
+  for the argument order:** it returned the vector by value
+  (`x = f(2, 3.0f);`, `TVector4 v = f(...)` for a new variable). The
+  caller passes the temporary's address as a hidden first argument, which
+  gives the original's argument order and frees the temporary's slot after
+  the statement. Unk7F1AA84C's `Unk7F1AAA8C`: TUnk7F1FE5D0's debris loop
+  went from 3 differing instructions to a match, APlayerEntity's
+  fn_7F0A2940 from 36 to 8 and Unk7F1617F0's fn_7F1670AC from 12 to 9;
+  the definition matches with `return oVec;`.
 
 <!-- archive: L474-L481 -->
 - **Loads before every store: an inline setter.** When the original loads
