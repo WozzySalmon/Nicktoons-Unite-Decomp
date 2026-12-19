@@ -699,3 +699,25 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   stw` here); `N(const K &k, W *n) : K(k), m_n(n) {}` copies the key
   straight in. The original used both: the first for a search key
   (`GetFocusNeighbour`), the second for the entry it inserts.
+
+## Findings from AGUISoundFactory's lookups
+
+- **A key's destructor reading the key's address from a register copy
+  (`addi r28,r1,0x10; mr r18,r28` before a loop, then `mr r3,r18; li r4,2;
+  bl _._X`) while its constructor calls use `addi r3,r1,0x10` directly:**
+  the key is a named local of an inline function that builds it and
+  returns the search result (`static inline Iterator FindSound(Array &a,
+  const PPropertyName &n) { Key oKey(n); return a.Find(oKey); }`). A
+  destructor inlined inside another inline function keeps `this` in a
+  pseudo, so the destructor's address is set into a register at the end;
+  GCSE's partial redundancy pass finds the same frame address already in
+  the search's key pointer and copies it into a new register right after
+  that computation. A temporary or local in the function itself gives
+  `addi r3,r1,N` at the destructor. A temporary built inside the helper
+  (`return a.Find(Key(n));`) also gives the copy, but routes the
+  constructor calls through the register too (the inlined constructor
+  returns `this`, the temporary's value). `Find` taking the key by value
+  changes nothing: g++ 2.95 destroys a by-value parameter in the callee,
+  but inlining maps the parameter's address back to the caller's constant
+  frame address. AGUISoundFactory's two lookups went from 143 differing
+  to matching.

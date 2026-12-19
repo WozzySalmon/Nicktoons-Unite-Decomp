@@ -15,13 +15,21 @@ AGUISoundFactory::~AGUISoundFactory()
 {
 }
 
-// NonMatching (1 word): the original keeps the key's address in a second
-// register (`mr r18, r28`) for the key's destructor after the search; here
-// the destructor forms it again (tried an inline key destructor, Find taking
-// the key by value or without its pointer copy).
+// Both lookups search through this. The key is a local of an inline
+// function, so the key's destructor (run when this returns, before the
+// caller tests the result) takes its address from a register: the original
+// copies the address (`mr r18, r28`) where a temporary key in the caller
+// would form it again.
+static inline AGUISoundFactory::SoundArray::Iterator FindSound(AGUISoundFactory::SoundArray &a_rSounds,
+                                                               const PPropertyName &a_rcName)
+{
+    AGUISoundFactory::TUnk7F035610 oKey(a_rcName);
+    return a_rSounds.Find(oKey);
+}
+
 TINT16 AGUISoundFactory::GetSoundID(const PPropertyName &a_rcName)
 {
-    SoundArray::Iterator it = m_oUnk4.Find(TUnk7F035610(a_rcName));
+    SoundArray::Iterator it = FindSound(m_oUnk4, a_rcName);
     if (!(it == m_oUnk4.End()))
         return it->m_iUnkA;
     return -1;
@@ -29,7 +37,7 @@ TINT16 AGUISoundFactory::GetSoundID(const PPropertyName &a_rcName)
 
 TINT16 AGUISoundFactory::Unknown_0x18(const PPropertyName &a_rcName)
 {
-    SoundArray::Iterator it = m_oUnk4.Find(TUnk7F035610(a_rcName));
+    SoundArray::Iterator it = FindSound(m_oUnk4, a_rcName);
     if (!(it == m_oUnk4.End()))
         return it->m_iUnkA;
     return -1;

@@ -159,6 +159,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:680` — error blocks in a loop each running their own copy of the scope's destructors, then a branch: each ends with `continue` (cleanups run at the jump)
 - `ctors_dtors_abi.md:689` — a derived struct copied two words then the third: a user `operator=` assigning the base (8-byte block), then the member; the implicit one is one 12-byte block
 - `ctors_dtors_abi.md:696` — an entry built from a key without the key's default stores: `N(const K &k, W *n) : K(k), m_n(n) {}`, not `{ K::operator=(k); }`
+- `ctors_dtors_abi.md:705` — a key's destructor taking its address from a register copy (`mr r18,r28`) while its constructor uses `addi r3,r1,N`: the key is a named local of an inline helper that returns the search result
 
 ### [`rodata_linker.md`](rodata_linker.md) — Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
 

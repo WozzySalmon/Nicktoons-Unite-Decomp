@@ -20,7 +20,7 @@ public:
     virtual PPropertyName Unknown_0x1C();
 
     // A sound: its name and ID. The lookups search with a key built from
-    // the name (a temporary, destroyed before the result is read).
+    // the name (a local of FindSound in AGUISoundFactory.cpp).
     struct TUnk7F035610 {
         TUnk7F035610() {}
         TUnk7F035610(const PPropertyName &a_rcName) { m_oName0 = a_rcName; }

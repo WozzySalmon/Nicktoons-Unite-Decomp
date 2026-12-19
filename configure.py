@@ -533,7 +533,7 @@ config.libs = [
             Object(Matching, "game/ASBL1SandyEscortState.cpp"),
             Object(Matching, "game/TUnk7F1D7108.cpp"),
             Object(Matching, "game/AGoddardSaveState.cpp"),
-            Object(NonMatching, "game/AGUISoundFactory.cpp"),
+            Object(Matching, "game/AGUISoundFactory.cpp"),
             Object(Matching, "game/AGUISystem.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/AActorComponent.cpp"),
             Object(Matching, "game/AWeapon.cpp"),

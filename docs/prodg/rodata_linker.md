@@ -461,7 +461,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   objects align `.bss` to 4, but dtk treats a 4-byte gap before an 8-aligned
   split as padding and links nothing there. End the first unit's range before
   the gap and add `align:4` to the next unit's `.bss` split line; dtk then
-  links the gap as padding.
+  links the gap as padding. The same worked for a 0xC gap before a
+  16-aligned `TMatrix44` (AGUISoundFactory's `ms_oClass`, then AGUISystem's
+  `.bss`): `align:16` on the next split did not keep the gap, `align:4` did.
 
 ## Findings from AEnemySchedule (schedule slots 16 and 17)
 
