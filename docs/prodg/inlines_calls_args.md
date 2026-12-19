@@ -146,7 +146,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   *first* call taking `&local` was made through an inline (AParticleEmitterSprite
   `Unk10`: `vAxis.Unk7F298D20(...)` direct kept `&vAxis` in `r31` for two
   later calls; an inline getter `p->GetUnk6C(vAxis)` wrapping the same call
-  matched).
+  matched). The same goes for a test: APropCurvePlatform `Unk90`'s
+  `!vPos.IsEqual(a_vPos1)` passed the saved `&vPos` register (`mr r3,r24`)
+  where the original forms `addi r3,r1,0x18`; `!(vPos == a_vPos1)` through
+  the inline `TVector4::operator==` matched and linked the unit.
 - **The same holds for a class returned by value.** `TString8 s =
   str.Mid(0, n);` passes the hidden return pointer (`r3`) and `this` (`r4`)
   from the saved registers that hold `&s` and `&str`; through an inline
