@@ -261,6 +261,13 @@ TBOOL ASoundManager::Unk7F03B770(void *a_pCaller, void *a_pOwner, void *a_pData)
     return TTRUE;
 }
 
+// A camera axis with w = 1 (copied whole, then w set through the reference).
+static inline void CopyAxis(TVector4 &a_rDst, const TVector4 &a_rAxis)
+{
+    a_rDst = a_rAxis;
+    a_rDst.w = 1.0f;
+}
+
 // Runs the commands that are due, drops the streams that are done with,
 // frees the voices that stopped, and moves FMOD's listener to the camera
 // (OpenBarnyard's OnUpdate).
@@ -310,13 +317,10 @@ TBOOL ASoundManager::OnUpdate(TFLOAT a_fDeltaTime)
     }
     if (TUnk7F01FCE8::IsSingletonCreated() == TTRUE && TUnk7F01FCE8::GetSingleton()->GetUnk4() != TNULL) {
         AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
-        TVector4 &rForward = m_oCameraData.m_vForward;
         TVector4 &rUp = m_oCameraData.m_vUp;
         m_oCameraData.m_vPosition = pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
-        rForward = pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
-        rForward.w = 1.0f;
-        rUp = pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
-        rUp.w = 1.0f;
+        CopyAxis(m_oCameraData.m_vForward, pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD));
+        CopyAxis(rUp, pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_UP));
         rUp.x = -rUp.x;
         rUp.y = -rUp.y;
         rUp.z = -rUp.z;
