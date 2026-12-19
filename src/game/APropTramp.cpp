@@ -99,10 +99,14 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (m_aUnk174.At(i)->IsA(&APlayerEntity::ms_oClass))
             ((APlayerEntity *)(ANTCharEntity *)m_aUnk174.At(i))->Unk7F0A3240();
 
-        // FRAMEGAP: the original leaves 0x18..0x27 unused here (a 16-byte
-        // local, probably a TVector4 with no remaining uses), so its
+        // FRAMEGAP: the original leaves 0x18..0x27 unused here, so its
         // FindComponent iterator and vector temporaries sit at 0x28 where
         // ours sit at 0x18. Frame size and every instruction otherwise match.
+        // Diagnosis (tested): a 16-byte temporary that nothing writes (a
+        // TVector4() from the empty constructor) made in the condition of
+        // `if (...->Unk7F080388())` below gives the original exactly; an
+        // unused local at the start of that block leaves 4 differences.
+        // The natural source of that temporary is not found yet.
         // AGiantClam::Unk7F082B5C has the same gap right after its Unk17
         // vector, before the same bounce calls: one source form for both.
         TVector4 vPos;
