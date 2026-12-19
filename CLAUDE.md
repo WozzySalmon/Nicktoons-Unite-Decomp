@@ -296,7 +296,8 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
   at the spot, saying what matched (`rg DUMMYLOCAL src/`).
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in the matching topic file
-  under `docs/prodg/` (and add a 1-line pointer in `docs/prodg/INDEX.md`),
+  under `docs/prodg/` (and add a 1-line pointer in `docs/prodg/INDEX.md`,
+  then run `tools/prodg_index.py --fix` so the line numbers stay right),
   engine-wide Toshi conventions in `docs/toshi_engine.md`, and active
   `NonMatching` per-unit blockers/layout notes in `docs/units/<UNIT>.md` (skip
   prose-log churn when `config/GNOE78/attempts.tsv`, inline code comments, and
