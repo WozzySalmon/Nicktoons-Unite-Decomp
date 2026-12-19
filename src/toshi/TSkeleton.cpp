@@ -535,11 +535,14 @@ void TSkeletonInstance::UpdateState()
     TVector4 transTo;
     TINT iLerpFromIndex;
     TINT iLerpToIndex;
-    lbl_801960B4 = lbl_801960B8 == this || lbl_801960BC;
+    if (lbl_801960B8 == this || lbl_801960BC)
+        lbl_801960B4 = TTRUE;
 
-    TFLOAT fOneOverTotalWeight = 1.0f;
+    TFLOAT fOneOverTotalWeight;
     if (m_fTotalWeight > 1.0f)
         fOneOverTotalWeight = 1.0f / m_fTotalWeight;
+    else
+        fOneOverTotalWeight = 1.0f;
 
     TKeyframeLibraryInstance &rKeyLibrary = m_pSkeleton->m_KeyLibraryInstance;
     const TVector3 &rScale = rKeyLibrary.m_pLibrary->m_SomeVector;
@@ -552,13 +555,14 @@ void TSkeletonInstance::UpdateState()
         TSkeletonBone *pBone = m_pSkeleton->GetBone(i);
 
         for (it = itBaseBegin; it != itBaseEnd; ++it) {
-            TSkeletonSequenceBone *pSeqBone = m_pSkeleton->m_ppSequences[it->m_iSeqID]->m_apBones[i];
-            TFLOAT fLerpProgress = pSeqBone->GetKeyPair(it->m_fSeqTime, it->GetBones()[i], iLerpFromIndex, iLerpToIndex);
-            TFLOAT fWeightRatio = it->m_fWeight * fOneOverTotalWeight;
+            TAnimation *pAnim = it;
+            TSkeletonSequenceBone *pSeqBone = m_pSkeleton->m_ppSequences[pAnim->m_iSeqID]->m_apBones[i];
+            TFLOAT fLerpProgress = pSeqBone->GetKeyPair(pAnim->m_fSeqTime, *pAnim->GetBone(i), iLerpFromIndex, iLerpToIndex);
+            TFLOAT fWeightRatio = pAnim->m_fWeight * fOneOverTotalWeight;
 
             if (fWeightRatio > 0.0f && pSeqBone->m_iNumKeys != 0) {
-                TSkeletonSequenceBone::Key *pFromKey = &pSeqBone->m_aKeys[(TUINT16)iLerpFromIndex];
-                TSkeletonSequenceBone::Key *pToKey = &pSeqBone->m_aKeys[(TUINT16)iLerpToIndex];
+                TSkeletonSequenceBone::Key *pFromKey = pSeqBone->GetKey(iLerpFromIndex);
+                TSkeletonSequenceBone::Key *pToKey = pSeqBone->GetKey(iLerpToIndex);
                 const TAnimQuaternionKey *pFromQuat = &rKeyLibrary.m_pQuaternions[pFromKey->m_uiQuaternion];
                 const TAnimQuaternionKey *pToQuat = &rKeyLibrary.m_pQuaternions[pToKey->m_uiQuaternion];
 
@@ -590,11 +594,12 @@ void TSkeletonInstance::UpdateState()
                         position.Lerp3(transFrom, transTo, fLerpProgress);
                     }
 
+                    TFLOAT fRatio = fWeightRatio / (fWeightRatio + fWeightTotalRatio);
                     fWeightTotalRatio += fWeightRatio;
-                    TQuaternion::Slerp(rBoneState.m_Rotation, rBoneState.m_Rotation, rotation, fWeightRatio / fWeightTotalRatio);
+                    TQuaternion::Slerp(rBoneState.m_Rotation, rBoneState.m_Rotation, rotation, fRatio);
 
                     if (pSeqBone->m_eFlags & 1)
-                        rBoneState.m_Position.Lerp(position.AsVector3(), fWeightRatio / fWeightTotalRatio);
+                        rBoneState.m_Position.Lerp(position.AsVector3(), fRatio);
                     else
                         rBoneState.m_Position = pBone->m_Position;
                 }
@@ -602,20 +607,21 @@ void TSkeletonInstance::UpdateState()
         }
 
         for (it = itOverlayBegin; it != itOverlayEnd; ++it) {
-            if (it->m_fWeight != 0.0f) {
-                TSkeletonSequenceBone *pSeqBone = m_pSkeleton->m_ppSequences[it->m_iSeqID]->m_apBones[i];
+            TAnimation *pAnim = it;
+            if (pAnim->m_fWeight != 0.0f) {
+                TSkeletonSequenceBone *pSeqBone = m_pSkeleton->m_ppSequences[pAnim->m_iSeqID]->m_apBones[i];
 
                 if (!(pSeqBone->m_eFlags & 2) && pSeqBone->m_iNumKeys != 0) {
-                    TFLOAT fLerpProgress = pSeqBone->GetKeyPair(it->m_fSeqTime, it->GetBones()[i], iLerpFromIndex, iLerpToIndex);
-                    TSkeletonSequenceBone::Key *pFromKey = &pSeqBone->m_aKeys[(TUINT16)iLerpFromIndex];
-                    TSkeletonSequenceBone::Key *pToKey = &pSeqBone->m_aKeys[(TUINT16)iLerpToIndex];
+                    TFLOAT fLerpProgress = pSeqBone->GetKeyPair(pAnim->m_fSeqTime, *pAnim->GetBone(i), iLerpFromIndex, iLerpToIndex);
+                    TSkeletonSequenceBone::Key *pFromKey = pSeqBone->GetKey(iLerpFromIndex);
+                    TSkeletonSequenceBone::Key *pToKey = pSeqBone->GetKey(iLerpToIndex);
                     const TAnimQuaternionKey *pFromQuat = &rKeyLibrary.m_pQuaternions[pFromKey->m_uiQuaternion];
                     const TAnimQuaternionKey *pToQuat = &rKeyLibrary.m_pQuaternions[pToKey->m_uiQuaternion];
 
                     fn_7F2A1A50(pFromQuat, &quatFrom);
                     fn_7F2A1A50(pToQuat, &quatTo);
                     TQuaternion::Slerp(rotation, quatFrom, quatTo, fLerpProgress);
-                    TQuaternion::Slerp(rBoneState.m_Rotation, rBoneState.m_Rotation, rotation, it->m_fWeight);
+                    TQuaternion::Slerp(rBoneState.m_Rotation, rBoneState.m_Rotation, rotation, pAnim->m_fWeight);
 
                     if (pSeqBone->m_eFlags & 1) {
                         const TAnimTranslationKey *pFromTrans = &rKeyLibrary.m_pTranslations[pFromKey->m_uiTranslation];
@@ -623,7 +629,7 @@ void TSkeletonInstance::UpdateState()
                         fn_7F2A1B0C(pFromTrans, &transFrom);
                         fn_7F2A1B0C(pToTrans, &transTo);
                         position.Lerp3(transFrom, transTo, fLerpProgress);
-                        rBoneState.m_Position.Lerp(position.AsVector3(), it->m_fWeight);
+                        rBoneState.m_Position.Lerp(position.AsVector3(), pAnim->m_fWeight);
                     } else {
                         rBoneState.m_Position = pBone->m_Position;
                     }

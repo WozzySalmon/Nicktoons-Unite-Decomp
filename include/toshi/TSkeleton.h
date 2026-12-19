@@ -104,6 +104,7 @@ public:
     // Finds the two keys around a_fTime, starting at a_rCurrentKey, and
     // returns how far a_fTime is between them.
     TFLOAT GetKeyPair(TFLOAT a_fTime, TUINT16 &a_rCurrentKey, TINT &a_rLerpFromIndex, TINT &a_rLerpToIndex) __asm__("fn_7F2A35A4");
+    Key *GetKey(TINT a_iIndex) { return &m_aKeys[(TUINT16)a_iIndex]; }
 
     TUINT16 m_eFlags;  // 0x0: 1 = translate animated
     TUINT16 m_iNumKeys; // 0x2
@@ -204,6 +205,7 @@ public:
     TFLOAT SetTime(TFLOAT a_fTime);
 
     TUINT16 *GetBones() { return (TUINT16 *)(this + 1); }
+    TUINT16 *GetBone(TINT a_iIndex) { return &((TUINT16 *)(this + 1))[a_iIndex]; }
 
     TSkeletonInstance *m_pSkeletonInstance; // 0x8
     TINT16 m_iSeqID;                         // 0xC
