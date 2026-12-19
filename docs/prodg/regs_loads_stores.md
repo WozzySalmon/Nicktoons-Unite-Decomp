@@ -328,6 +328,8 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1093-L1093 -->
 - A virtual call through `((T *)((TUINT8 *)base + 0xB8))->F()` folds the offset into the vtable load (`lwz r9,0x100(r3)`); the original's `addi r3,r3,0xB8; lwz r9,0x48(r3)` needs a named local pointer first.
 
+- **A base-class address (`addi r30,r29,0x18`) computed before a call in the original but after it here:** the source took the base view before the call. `p->Base::IsA()` converts at each use, so the `addi` lands after the call's branch; a `const TObject &rObject = *pChar;` before the call computes it there and keeps it in a saved register. Use a reference: a pointer conversion (`TObject *pObject = pChar;`) adds a null check. AJellyFishHarvester's update (`!pChar->Unk7F0803B8() && (rObject.IsA(...) ...)`).
+
 ## Switch on an unsigned value, struct copy forms, and statement-order hill climbs (particle units)
 
 <!-- archive: L1102-L1102 -->
