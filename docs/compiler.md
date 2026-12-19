@@ -69,6 +69,13 @@ to 636 instructions long, and 38 of `TString8`) matched with all five versions.
 Since then, the per-unit notes in `unit_notes.md` that tried every version on a
 function that still differs found the same difference in all five, so the
 version is still open. Run new matches with `tools/fncmp.py ... -v all`.
+A sweep of all 258 functions the objdiff report still lists as unmatched
+(fncmp `-v` with each version) gave exactly 3.7's result with 3.5, 3.5b140
+and 3.8.1 for every one of them; 3.9.3 compiled about half (its assembler
+rejects the `__asm__("fn_...")` labels of the other units' functions) and
+differed only on AGUITextureFactory `Unk7F0379D8`
+(87 to 69 differing instructions, still far off). The compiler version is
+not behind the remaining near misses.
 
 Still to test as functions get matched, based on the other ProDG GameCube decomps:
 
