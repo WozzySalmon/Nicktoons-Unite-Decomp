@@ -225,7 +225,8 @@ void TUnk801959B8::Unk7F01AB70(TFLOAT a_fDeltaTime)
     iMax = (TINT)(fAlpha * fMax);
     TINT iShadowRed = (TINT)(fShadowRed * fMax);
     TINT iBackRed = (TINT)(fBackRed * fMax);
-    m_pUnk20->m_iUnk3C = (iBackRed << 24) | (iBackRed << 16) | (iBackRed << 8) | iMax;
+    uiBackColour = (iBackRed << 24) | (iBackRed << 16) | (iBackRed << 8) | iMax;
+    m_pUnk20->m_iUnk3C = uiBackColour;
     m_pUnk28->m_iUnk3C = (iCountRed << 24) | (iCountRed << 16) | (iCountRed << 8) | iMax;
     m_pUnk2C->m_iUnk3C = (iShadowRed << 24) | (iShadowRed << 16) | (iShadowRed << 8) | iMax;
 }
