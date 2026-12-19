@@ -4,6 +4,7 @@
 |---|---|---|
 | [`../CLAUDE.md`](../CLAUDE.md) | Durable repo facts, commands, workflow, binary layout, scope, hard rules, local tool paths | Read at session start; keep slim and durable |
 | [`../README.md`](../README.md) | Human overview, build/run setup, current progress summary | Update status occasionally |
+| [`../CREDITS.md`](../CREDITS.md) | Full list of tools, reference decomps, docs, people, and thanks | Add new resources or people as we use them |
 | [`compiler.md`](compiler.md) | ProDG toolchain, compiler version investigation, confirmed/open flags, external ProDG references | Update when flags or exact ProDG version are confirmed |
 | [`prodg_notes.md`](prodg_notes.md) / [`prodg/`](prodg/INDEX.md) | Durable ProDG (GCC 2.95) C++ codegen, ABI, `-frepo`, `TSTRIPPED`, `ngcld`, and `newlib` rules, split into 9 topic files + [`prodg/INDEX.md`](prodg/INDEX.md) | Search `docs/prodg/INDEX.md` first, then read only the matching slice in `docs/prodg/<topic>.md`; add new *general* compiler/linker rules to the matching topic file |
 | [`toshi_engine.md`](toshi_engine.md) | Durable Toshi engine & Nicktoons Unite! conventions (`TClass`, stubs, `TSingleton`, `TRef`, `.rodata`, core types) | Read when working on Toshi/game classes; add new *engine-wide* patterns here |

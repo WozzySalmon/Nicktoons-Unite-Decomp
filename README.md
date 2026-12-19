@@ -154,6 +154,12 @@ ownership and the symbol lookups used by each comparison. Run
 `tools/fncmp_snapshot.py` to force a full one. Run the workflow tests with
 `python3 -m unittest discover -s tools/tests`.
 
+## Credits & Thanks
+
+This project relies on many open-source tools, reference decompilations (Toshi
+engine and ProDG GameCube projects), and community resources. See
+[`CREDITS.md`](CREDITS.md) for the full list and acknowledgments.
+
 ## License
 
 The project's own work is dedicated to the public domain under CC0 1.0 (see
