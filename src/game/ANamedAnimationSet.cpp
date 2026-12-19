@@ -130,7 +130,7 @@ TUnk7F022F6C *ANamedAnimationSet::Unk7F023F90(const TCHAR *a_szName)
         if (!bValid)
             break;
         TUnk7F022F6C *pAnimation = it->m_Second;
-        const TString8 *pString = pAnimation->m_oExportedName.m_pPtr ? &pAnimation->m_oExportedName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
+        const TString8 *pString = pAnimation->m_oExportedName.GetPtr() ? &pAnimation->m_oExportedName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
         if (pString->CompareNoCase(a_szName, -1) == 0)
             return pAnimation;
         ++it;

@@ -11,7 +11,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | File | Rules | Lines | Size | Covers |
 |---|---:|---:|---:|---|
 | [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 347 | 22.2 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
-| [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 737 | 44.4 KB | Constructors, destructors, and by-value ABI |
+| [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 751 | 45.2 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 90 | 728 | 44.6 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 533 | 36.1 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1565 | 97.6 KB | Loops, branches, switches, and instruction scheduling |
@@ -126,44 +126,45 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:385` (L1428-L1429) — Arrays of empty-constructor types
 - `ctors_dtors_abi.md:389` (L1454-L1459) — TRef copy vs TRef from a pointer
 - `ctors_dtors_abi.md:397` (L1473-L1475) — Members a TPString8 member's constructor sets
-- `ctors_dtors_abi.md:401` — A counted pointer's destructor is an assignment of null (TPString8, TRef); side effects when changing it
-- `ctors_dtors_abi.md:418` (L1712-L1714) — Returning a named local
-- `ctors_dtors_abi.md:425` (L1735-L1739) — Splitting a range moves `.ctors`/`.dtors`, `.bss` (`ms_oClass`) and the
-- `ctors_dtors_abi.md:432` (L1759-L1764) — Inline virtuals and template destructors
-- `ctors_dtors_abi.md:442` (L1815-L1819) — **Inline destructors defined in the class are emitted after everything
-- `ctors_dtors_abi.md:449` (L1826-L1831) — A member array destroyed in a singleton destructor
-- `ctors_dtors_abi.md:456` (L1834-L1834) — Order of inline functions that only a vtable needs (end of a unit)
-- `ctors_dtors_abi.md:459` (L1835-L1835) — A base class's vtable and destructor too late at the end of a unit
-- `ctors_dtors_abi.md:462` (L1836-L1836) — `__asm__` labels on class template members are ignored
-- `ctors_dtors_abi.md:465` (L1843-L1843) — How many times a vector result is copied tells the form
-- `ctors_dtors_abi.md:468` (L1856-L1856) — Small structs passed by value
-- `ctors_dtors_abi.md:471` (L1903-L1906) — **A zeroing loop before a constructor's body can be the array's element
-- `ctors_dtors_abi.md:479` (L2072-L2072) — Constructor member order
-- `ctors_dtors_abi.md:482` (L2078-L2078) — A local holding a call result whose argument is a temporary
-- `ctors_dtors_abi.md:487` (L2145-L2147) — `new Block[n]` where `Block` is a struct of 32 elements with a
-- `ctors_dtors_abi.md:494` (L2223-L2226) — An inline constructor whose fields are themselves class objects (here
-- `ctors_dtors_abi.md:500` (L2227-L2231) — With plain `TUINT32` fields in the mem-initialiser list, the same stores
-- `ctors_dtors_abi.md:507` (L2232-L2237) — A struct used both ways may be two types in the original: the slider's
-- `ctors_dtors_abi.md:516` (L2266-L2271) — `delete[] p` of items with a destructor, even an empty inline one, reads
-- `ctors_dtors_abi.md:522` — `delete p` of a class with an empty inline destructor tests `p` first; without one it calls `TFree` directly
-- `ctors_dtors_abi.md:528` (L2272-L2281) — An empty inline constructor on the items matters even when the `new T[n]`
-- `ctors_dtors_abi.md:541` (L2346-L2354) — Pointer-out stand-ins for by-value returns.
-- `ctors_dtors_abi.md:552` (L2355-L2362) — **A discarded by-value class result: a destructor puts its slot address in
-- `ctors_dtors_abi.md:562` (L2363-L2369) — **An inline iterator's copy constructor decides whether a by-value
-- `ctors_dtors_abi.md:571` (L2380-L2393) — A user-declared copy constructor moves small structs into memory.
-- `ctors_dtors_abi.md:587` (L2417-L2423) — An empty counted loop right after a store is a constructor
-- `ctors_dtors_abi.md:598` (L2461-L2463) — By-value struct return
-- `ctors_dtors_abi.md:605` (L2490-L2491) — `!(x > y)` with an XZ distance
-- `ctors_dtors_abi.md:609` (L2492-L2496) — Returning a vector by value
-- `ctors_dtors_abi.md:616` (L2525-L2529) — Function order
-- `ctors_dtors_abi.md:625` (L2592-L2597) — **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
-- `ctors_dtors_abi.md:635` — A local's destructor right after an error call, then a jump to shared cleanup: a `goto` out of the local's scope
-- `ctors_dtors_abi.md:648` — an inline virtual destructor after the static initialiser: a stripped function used the class's constructor (`TSTRIPPED`); an element type's empty constructor leaves loop notes that end a scheduling region
+- `ctors_dtors_abi.md:401` — A counted pointer's destructor is an assignment of null (TRef, so TPString8); side effects when changing it
+- `ctors_dtors_abi.md:416` — An implicit destructor is called out of line when what it destroys holds a member of a class template (TRef inside TPString8)
+- `ctors_dtors_abi.md:432` (L1712-L1714) — Returning a named local
+- `ctors_dtors_abi.md:439` (L1735-L1739) — Splitting a range moves `.ctors`/`.dtors`, `.bss` (`ms_oClass`) and the
+- `ctors_dtors_abi.md:446` (L1759-L1764) — Inline virtuals and template destructors
+- `ctors_dtors_abi.md:456` (L1815-L1819) — **Inline destructors defined in the class are emitted after everything
+- `ctors_dtors_abi.md:463` (L1826-L1831) — A member array destroyed in a singleton destructor
+- `ctors_dtors_abi.md:470` (L1834-L1834) — Order of inline functions that only a vtable needs (end of a unit)
+- `ctors_dtors_abi.md:473` (L1835-L1835) — A base class's vtable and destructor too late at the end of a unit
+- `ctors_dtors_abi.md:476` (L1836-L1836) — `__asm__` labels on class template members are ignored
+- `ctors_dtors_abi.md:479` (L1843-L1843) — How many times a vector result is copied tells the form
+- `ctors_dtors_abi.md:482` (L1856-L1856) — Small structs passed by value
+- `ctors_dtors_abi.md:485` (L1903-L1906) — **A zeroing loop before a constructor's body can be the array's element
+- `ctors_dtors_abi.md:493` (L2072-L2072) — Constructor member order
+- `ctors_dtors_abi.md:496` (L2078-L2078) — A local holding a call result whose argument is a temporary
+- `ctors_dtors_abi.md:501` (L2145-L2147) — `new Block[n]` where `Block` is a struct of 32 elements with a
+- `ctors_dtors_abi.md:508` (L2223-L2226) — An inline constructor whose fields are themselves class objects (here
+- `ctors_dtors_abi.md:514` (L2227-L2231) — With plain `TUINT32` fields in the mem-initialiser list, the same stores
+- `ctors_dtors_abi.md:521` (L2232-L2237) — A struct used both ways may be two types in the original: the slider's
+- `ctors_dtors_abi.md:530` (L2266-L2271) — `delete[] p` of items with a destructor, even an empty inline one, reads
+- `ctors_dtors_abi.md:536` — `delete p` of a class with an empty inline destructor tests `p` first; without one it calls `TFree` directly
+- `ctors_dtors_abi.md:542` (L2272-L2281) — An empty inline constructor on the items matters even when the `new T[n]`
+- `ctors_dtors_abi.md:555` (L2346-L2354) — Pointer-out stand-ins for by-value returns.
+- `ctors_dtors_abi.md:566` (L2355-L2362) — **A discarded by-value class result: a destructor puts its slot address in
+- `ctors_dtors_abi.md:576` (L2363-L2369) — **An inline iterator's copy constructor decides whether a by-value
+- `ctors_dtors_abi.md:585` (L2380-L2393) — A user-declared copy constructor moves small structs into memory.
+- `ctors_dtors_abi.md:601` (L2417-L2423) — An empty counted loop right after a store is a constructor
+- `ctors_dtors_abi.md:612` (L2461-L2463) — By-value struct return
+- `ctors_dtors_abi.md:619` (L2490-L2491) — `!(x > y)` with an XZ distance
+- `ctors_dtors_abi.md:623` (L2492-L2496) — Returning a vector by value
+- `ctors_dtors_abi.md:630` (L2525-L2529) — Function order
+- `ctors_dtors_abi.md:639` (L2592-L2597) — **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
+- `ctors_dtors_abi.md:649` — A local's destructor right after an error call, then a jump to shared cleanup: a `goto` out of the local's scope
+- `ctors_dtors_abi.md:662` — an inline virtual destructor after the static initialiser: a stripped function used the class's constructor (`TSTRIPPED`); an element type's empty constructor leaves loop notes that end a scheduling region
 - `ctors_dtors_abi.md:662` — A sorted-array push that copies the item word by word and reuses one item slot: the item has a copy constructor and a member-wise `operator=`; an index read back from `0x10(r1)` means the insert position is passed by value
-- `ctors_dtors_abi.md:694` — error blocks in a loop each running their own copy of the scope's destructors, then a branch: each ends with `continue` (cleanups run at the jump)
-- `ctors_dtors_abi.md:703` — a derived struct copied two words then the third: a user `operator=` assigning the base (8-byte block), then the member; the implicit one is one 12-byte block
-- `ctors_dtors_abi.md:710` — an entry built from a key without the key's default stores: `N(const K &k, W *n) : K(k), m_n(n) {}`, not `{ K::operator=(k); }`
-- `ctors_dtors_abi.md:719` — a key's destructor taking its address from a register copy (`mr r18,r28`) while its constructor uses `addi r3,r1,N`: the key is a named local of an inline helper that returns the search result
+- `ctors_dtors_abi.md:708` — error blocks in a loop each running their own copy of the scope's destructors, then a branch: each ends with `continue` (cleanups run at the jump)
+- `ctors_dtors_abi.md:717` — a derived struct copied two words then the third: a user `operator=` assigning the base (8-byte block), then the member; the implicit one is one 12-byte block
+- `ctors_dtors_abi.md:724` — an entry built from a key without the key's default stores: `N(const K &k, W *n) : K(k), m_n(n) {}`, not `{ K::operator=(k); }`
+- `ctors_dtors_abi.md:733` — a key's destructor taking its address from a register copy (`mr r18,r28`) while its constructor uses `addi r3,r1,N`: the key is a named local of an inline helper that returns the search result
 
 ### [`rodata_linker.md`](rodata_linker.md) — Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
 

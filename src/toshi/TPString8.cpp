@@ -38,9 +38,9 @@ void TPooledString8::Delete()
 
 TINT TPString8::Compare(const TPString8 &a_rOther) const
 {
-    if (m_pPtr > a_rOther.m_pPtr)
+    if (m_oRef.m_pPtr > a_rOther.m_oRef.m_pPtr)
         return 1;
-    if (m_pPtr < a_rOther.m_pPtr)
+    if (m_oRef.m_pPtr < a_rOther.m_oRef.m_pPtr)
         return -1;
     return 0;
 }
@@ -86,11 +86,8 @@ void TPString8Pool::Unk7F29E624(TINT a_iCount)
 {
 }
 
-TPString8::TPString8(TPString8Pool *a_pPool, const TCHAR *a_szString)
+TPString8::TPString8(TPString8Pool *a_pPool, const TCHAR *a_szString) : m_oRef(Create(a_pPool, a_szString).m_oRef)
 {
-    TPString8 oString = Create(a_pPool, a_szString);
-    m_pPtr = TNULL;
-    *this = oString;
 }
 
 void TPString8Pool::Unk7F29E6BC(TPString8 *a_pString)
@@ -165,7 +162,7 @@ void TPString8Initialiser::Initialise(TPString8Pool *a_pPool)
     if (m_bCanReinitialise) {
         for (i = 0; i < m_iCount; i++) {
             if (m_pStrings[i].m_pString8)
-                m_pStrings[i].m_pString8->m_pPtr = TNULL;
+                m_pStrings[i].m_pString8->m_oRef.m_pPtr = TNULL;
         }
     }
 

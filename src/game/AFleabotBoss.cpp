@@ -550,9 +550,9 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
     if (pFrame->GetClass() != pClass)
         return;
 
-    if (pFrame->m_strName.m_pPtr == lbl_80197264.m_pPtr) {
+    if (pFrame->m_strName.GetPtr() == lbl_80197264.GetPtr()) {
         Unk7F0BFDC4();
-    } else if (pFrame->m_strName.m_pPtr == lbl_80197260.m_pPtr) {
+    } else if (pFrame->m_strName.GetPtr() == lbl_80197260.GetPtr()) {
         // Grab: the held model follows the claw bone.
         ANTCharEntity *pChar = this;
         TMatrix44 oTransform;
@@ -567,11 +567,11 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
         m_oUnk5A0->Unk7F05C010(1);
         m_oUnk5A4->Unk7F05C010(1);
         m_iUnk41C = 1;
-    } else if (pFrame->m_strName.m_pPtr == lbl_80197268.m_pPtr) {
+    } else if (pFrame->m_strName.GetPtr() == lbl_80197268.GetPtr()) {
         m_oUnk5A0->Unk7F05C010(0);
         m_oUnk5A4->Unk7F05C010(0);
         m_iUnk41C = 0;
-    } else if (pFrame->m_strName.m_pPtr == lbl_80197220.m_pPtr) {
+    } else if (pFrame->m_strName.GetPtr() == lbl_80197220.GetPtr()) {
         // Fire: a bomb at the target (the held one, or a new one) and two
         // more turned left and right of it.
         ANTCharEntity *pChar = this;
@@ -624,7 +624,7 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
                 pBomb->Unk7F17247C(vSide);
             }
         }
-    } else if (pFrame->m_strName.m_pPtr == lbl_80196BE0.m_pPtr) {
+    } else if (pFrame->m_strName.GetPtr() == lbl_80196BE0.GetPtr()) {
         Unk7F100E68();
     }
 }

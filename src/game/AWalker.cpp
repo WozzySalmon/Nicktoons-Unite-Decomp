@@ -452,21 +452,21 @@ void AWalker::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     if (m_oComponents.m_pUnk14->m_iUnk10 == 1)
         return;
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    const void *iId = pFrame->m_strName.m_pPtr;
-    if (iId == lbl_801972D4.m_pPtr) {
+    const void *iId = pFrame->m_strName.GetPtr();
+    if (iId == lbl_801972D4.GetPtr()) {
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         pChar->m_iUnk24 = lbl_80197CFC | 2;
         m_aFlagsAB8[m_iUnkA74] = 1;
         Unk7F0F4DA8();
-    } else if (iId == lbl_801972E4.m_pPtr) {
+    } else if (iId == lbl_801972E4.GetPtr()) {
         m_iUnkA54 = 0;
-    } else if (iId == lbl_801972E8.m_pPtr) {
+    } else if (iId == lbl_801972E8.GetPtr()) {
         m_iUnkA6C = 0;
         m_iUnkA54 = 0;
         if (m_iStateAC8 == 5 && m_aFlagsAB8[0] != 0 && m_aFlagsAB8[1] != 0 &&
             m_aFlagsAB8[2] != 0 && m_aFlagsAB8[3] != 0)
             Unk7F0F370C(6);
-    } else if (iId == lbl_80197160.m_pPtr) {
+    } else if (iId == lbl_80197160.GetPtr()) {
         pChar->m_pUnk20->m_iUnk38 = 0;
         pChar->m_iUnk24 = 0x40;
         Unk7F07F678(0);

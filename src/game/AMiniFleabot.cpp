@@ -260,7 +260,7 @@ void AMiniFleabot::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    if (pFrame->GetClass() == pClass && pFrame->m_strName.m_pPtr == lbl_80197220 && m_pUnk478 != TNULL) {
+    if (pFrame->GetClass() == pClass && pFrame->m_strName.GetPtr() == lbl_80197220 && m_pUnk478 != TNULL) {
         TVector4 vVelocity;
         ANTCharEntity *pChar = this;
         ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338();
@@ -295,7 +295,7 @@ void AMiniFleabot::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
 void AMiniFleabot::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName.m_pPtr == lbl_80197244)
+    if (pFrame->m_strName.GetPtr() == lbl_80197244)
         static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->Unk7F084810(2, -1.0f);
     AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
 }

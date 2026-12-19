@@ -103,8 +103,8 @@ void AVladSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
         pEnemy->Unk7F0C07D8();
         TUnk7F0115C4 *pSingleton = TUnk7F0115C4::ms_pSingleton;
         pSingleton->Unk7F011918(new ASSeqState(
-            *(s_strL4CS2.m_oString.m_pPtr
-                  ? &s_strL4CS2.m_oString.m_pPtr->m_oString : &TPString8::ms_sEmpty),
+            *(s_strL4CS2.m_oString.GetPtr()
+                  ? &s_strL4CS2.m_oString.GetPtr()->m_oString : &TPString8::ms_sEmpty),
             1));
     } else {
         AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);

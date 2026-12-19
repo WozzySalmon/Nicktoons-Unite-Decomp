@@ -254,7 +254,7 @@ void AParticleEmitterType::Unk7F231638(const PProperties *a_pProperties)
 
     TQList<PProperty> &rList = const_cast<TQList<PProperty> &>(a_pProperties->m_llProperties);
     for (TQList<PProperty>::Iterator it = rList.Begin(); it != rList.End(); ++it) {
-        if (it->m_oName.m_strName.m_pPtr == g_strAffector.m_pPtr) {
+        if (it->m_oName.m_strName.GetPtr() == g_strAffector.GetPtr()) {
             PProperties *pAffectorProperties = it->m_oValue.GetProperties();
             TPString8 strAffectorClass;
             pAffectorProperties->GetRequiredPropertyValue(strAffectorClass, g_strClassName);
@@ -262,7 +262,7 @@ void AParticleEmitterType::Unk7F231638(const PProperties *a_pProperties)
                 TClass::Find(strAffectorClass.GetString(), &AParticleAffector::ms_oClass)->CreateObject());
             pAffector->Create(pAffectorProperties, this);
             m_oAffectors.PushBack(pAffector);
-        } else if (it->m_oName.m_strName.m_pPtr == g_strUV.m_pPtr) {
+        } else if (it->m_oName.m_strName.GetPtr() == g_strUV.GetPtr()) {
             PPropertyValueArray *pUV = it->m_oValue.GetArray();
             TUnk7F234350 *pEntry = new (g_pUnk800E86D0[0]) TUnk7F234350;
             pEntry->m_vUV.x = pUV->GetValue(0)->GetFloat();

@@ -318,9 +318,9 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             vVelocity = vStart - GetTranslation();
             vVelocity.NormaliseXZ();
             m_oComponents.m_pBehaviour->Unk7F1B7F84(&vTarget);
-            if (pFrame->m_strName.m_pPtr == lbl_80197228)
+            if (pFrame->m_strName.GetPtr() == lbl_80197228)
                 vVelocity.Multiply(TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14);
-            else if (pFrame->m_strName.m_pPtr == lbl_80197224)
+            else if (pFrame->m_strName.GetPtr() == lbl_80197224)
                 vVelocity.Multiply(TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14 + TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14);
             AProjectilePopperMine *pMine =
                 (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);

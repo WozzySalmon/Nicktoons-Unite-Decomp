@@ -218,7 +218,7 @@ const PProperty *PProperties::FindProperty(const TPString8 &a_rcName,
     TQList<PProperty>::Iterator end = rList.End();
     while (a_rIt != end) {
         PProperty *pProperty = a_rIt.m_pPtr;
-        if (pProperty->m_oName.m_strName.m_pPtr == a_rcName.m_pPtr) {
+        if (pProperty->m_oName.m_strName.GetPtr() == a_rcName.GetPtr()) {
             if (pProperty)
                 ++a_rIt;
             return pProperty;

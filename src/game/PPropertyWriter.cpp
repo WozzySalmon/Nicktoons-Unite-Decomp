@@ -229,7 +229,7 @@ TBOOL PPropertyWriter::Put(const PPropertyName &a_rcName)
 
 TBOOL PPropertyWriter::Put(const TPString8 &a_rcString)
 {
-    const TString8 &rString = a_rcString.m_pPtr == TNULL ? TPString8::ms_sEmpty : a_rcString.m_pPtr->m_oString;
+    const TString8 &rString = a_rcString.GetPtr() == TNULL ? TPString8::ms_sEmpty : a_rcString.GetPtr()->m_oString;
     return Put(rString);
 }
 

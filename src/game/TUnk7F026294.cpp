@@ -10,7 +10,7 @@ extern TPString8 g_strThis __asm__("lbl_80196DC8");
 
 TUnk7F026294::TUnk7F026294()
 {
-    m_strUnk04.m_pPtr = TNULL;
+    m_strUnk04.m_oRef.m_pPtr = TNULL;
 }
 
 TBOOL TUnk7F026294::Unk7F0262A0(const PProperties *a_pProperties)

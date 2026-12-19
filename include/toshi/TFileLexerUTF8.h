@@ -132,6 +132,9 @@ public:
         typedef TArray<TPString8>::Iterator Iterator;
 
         DefineArray(TINT a_iGrowSize, TINT a_iSize) : m_oArray(a_iGrowSize, a_iSize) {}
+        // Declared: with the one GCC writes (its strings hold TRefs), it
+        // would be called out of line from ~TFileLexerUTF8, not inlined.
+        ~DefineArray() {}
 
         // Through an inline taking the entry by reference: the entry's
         // address is then the offset plus the base (`add rD, rIndex, rBase`).

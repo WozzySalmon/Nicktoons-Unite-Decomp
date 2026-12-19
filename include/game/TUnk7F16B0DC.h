@@ -44,7 +44,7 @@ public:
         m_ucUnk30 = a_rOther.m_ucUnk30;
         m_ucUnk31 = a_rOther.m_ucUnk31;
         m_ucUnk32 = a_rOther.m_ucUnk32;
-        m_strUnk34.m_pPtr = TNULL;
+        m_strUnk34.m_oRef.m_pPtr = TNULL;
         m_strUnk34 = a_rOther.m_strUnk34;
         m_pUnk38 = a_rOther.m_pUnk38;
     }

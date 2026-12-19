@@ -751,13 +751,13 @@ void AJellyFishHarvester::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void 
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     AAnimationBreakpoint *pBreakpoint = (AAnimationBreakpoint *)a_pUnk;
     if (pBreakpoint->GetClass() == pClass
-        && ((AAnimationBreakpointFrame *)pBreakpoint)->m_strName.m_pPtr == s_strSoundImpact.m_oString.m_pPtr)
+        && ((AAnimationBreakpointFrame *)pBreakpoint)->m_strName.GetPtr() == s_strSoundImpact.m_oString.GetPtr())
         Unk7F0BDF20(0x103);
 }
 
 void AJellyFishHarvester::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    if (((AAnimationBreakpointFrame *)a_pUnk)->m_strName.m_pPtr == lbl_801970B8.m_pPtr)
+    if (((AAnimationBreakpointFrame *)a_pUnk)->m_strName.GetPtr() == lbl_801970B8.GetPtr())
         Unk7F0E5554(0);
     AEnemyBoss::Unk7F07BB8C(a_pBreakpoint, a_pUnk);
 }

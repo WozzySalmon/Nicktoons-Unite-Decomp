@@ -78,7 +78,7 @@ ASandy::ASandy(const TCHAR *a_szName)
 {
     m_pUnk2F0 = TNULL;
     m_iUnk2F4 = 0;
-    m_strUnk2F8.m_pPtr = TNULL;
+    m_strUnk2F8.m_oRef.m_pPtr = TNULL;
     m_pUnk2FC = TNULL;
     m_iUnk308 = 0;
 
@@ -203,11 +203,11 @@ void ASandy::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     TPString8 *pAnim = &pFrame->m_strName;
-    if (pAnim->m_pPtr == g_strAnimFollowCheck.m_pPtr) {
+    if (pAnim->GetPtr() == g_strAnimFollowCheck.GetPtr()) {
         m_pAnimD0->PlayAnimation(g_strAnimFollow);
         return;
     }
-    if (pAnim->m_pPtr == s_strFollowMe.m_oString.m_pPtr) {
+    if (pAnim->GetPtr() == s_strFollowMe.m_oString.GetPtr()) {
         if (!(m_fUnk304 >= 0.0f))
             m_fUnk304 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
         return;

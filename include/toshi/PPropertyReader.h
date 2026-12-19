@@ -472,9 +472,9 @@ public:
     // and a counted block handler.
     struct DefinitionBlock {
         DefinitionBlock() {}
-        // User-declared: with the synthesized one, ~PPropertyReader gets
-        // its TSortedArray<DefinitionBlock> destructor inline instead of
-        // the original's call.
+        // Declared: with the one GCC writes, ~PPropertyReader gets its
+        // TSortedArray<DefinitionBlock> destructor inline instead of the
+        // original's call.
         ~DefinitionBlock() {}
         DefinitionBlock(const TPString8 &a_rName, const TRef<PPropertyBlock> &a_rBlock)
             : strName(a_rName), pBlock(a_rBlock)

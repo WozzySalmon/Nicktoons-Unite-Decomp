@@ -398,19 +398,33 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   constructor body's stores; put the plain members in the initialiser list
   to get the original's store order (APropTrampPlatform).
 
-- **A counted pointer's destructor is an assignment of null** (TPString8,
-  TRef): `~T() { *this = (P *)TNULL; }`, with an `operator=` that releases
+- **A counted pointer's destructor is an assignment of null** (TRef):
+  `~TRef() { *this = (T *)TNULL; }`, with an `operator=` that releases
   without emptying the pointer, then stores and tests it for the increment.
   The original compares the pointer with 0 first and keeps the folded
-  increment test, which ends a CSE block. The release-and-empty form
-  (`if (p) { release; p = 0; }`) left ANTCharEntity's fn_7F07C2F0 and
-  ASSeqState::OnRemoval short and AFrontEndMovieState's fn_7F00793C 217
-  instructions off. Changing it also changed: a struct of such members
-  needs a user-declared `~S() {}` to keep its container's destructor out
-  of line (PPropertyReader::DefinitionBlock); `if (p) delete p;` became
-  `delete p;` (AControllerRemovedState::OnRemoval); an unused empty string
-  is `TPString8 s(TNULL);` (AZombieBase); and the numbers in local static
-  names (`s_oFilter.2070`) moved, so rename them in `symbols.txt`.
+  increment test, which ends a CSE block. TPString8 has the same shapes
+  because it holds a `TRef<TPooledString8>` (next note). The
+  release-and-empty form (`if (p) { release; p = 0; }`) left
+  ANTCharEntity's fn_7F07C2F0 and ASSeqState::OnRemoval short and
+  AFrontEndMovieState's fn_7F00793C 217 instructions off. Changing it also
+  changed: `if (p) delete p;` became `delete p;`
+  (AControllerRemovedState::OnRemoval); an unused empty string is
+  `TPString8 s(TNULL);` (AZombieBase); and the numbers in local static
+  names (`s_oFilter.2070`) moved, so rename them in `symbols.txt` (any
+  header change that adds declarations moves them).
+
+- **An implicit destructor is called out of line when what it destroys
+  holds a member of a class template.** GCC 2.95 inlines an implicit
+  (compiler-written) destructor, except when destroying its members or
+  bases destroys an array whose elements contain a member of a
+  class-template type with a destructor (a `TRef<T>`, directly or inside a
+  TPString8): then it emits the destructor out of line and calls it
+  (`TSortedArray<TGUIStateVarInfo>`'s from ~TGUIWidgetInfo). A template
+  base class or a non-template member doesn't do it, and the compile
+  flags don't matter. Where the original inlines such a destructor, the
+  class declares one (`~S() {}`): PPropertyReader::DefinitionBlock,
+  TFileLexerUTF8::DefineArray. A call to `_._t12TSortedArray...` or another
+  implicit destructor in the original is the sign.
 
 ## Findings from the projectile, pickup and weapon units (second round)
 

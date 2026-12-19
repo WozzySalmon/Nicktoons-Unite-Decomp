@@ -74,7 +74,7 @@ APropShakable::APropShakable()
       m_iUnk1AC(0),
       m_iUnk1B0(0)
 {
-    m_strUnk1B4.m_pPtr = TNULL;
+    m_strUnk1B4.m_oRef.m_pPtr = TNULL;
     m_iUnk1B8 = 0;
     m_iUnk1BC = 0;
     m_iUnk1C0 = 10;
@@ -106,10 +106,10 @@ void APropShakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     TPString8 strPickup;
     a_pProperties->Unk7F069F8C(strPickup, "PickupType");
     const TString8 *pString;
-    if (!strPickup.m_pPtr)
+    if (!strPickup.GetPtr())
         pString = &TPString8::ms_sEmpty;
     else
-        pString = &strPickup.m_pPtr->m_oString;
+        pString = &strPickup.GetPtr()->m_oString;
     m_iUnk1C0 = Unk7F16C240(Unk7F16C368(pString->m_pBuffer));
     Unk7F16A690(a_pProperties);
 }

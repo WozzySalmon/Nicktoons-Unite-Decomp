@@ -31,7 +31,7 @@ ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh(const TPString8 &a_rName)
     : m_oUnkD0(&m_qRotation, &m_vTranslation)
 {
     TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
-    const TString8 *pName = a_rName.m_pPtr ? &a_rName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
+    const TString8 *pName = a_rName.GetPtr() ? &a_rName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
     pManager->Unk7F059F60(pName, &m_oUnkD0);
     ANTWorldEntityStaticMesh::Unk7F08461C(1);
 }
@@ -42,9 +42,9 @@ void ANTWorldEntityStaticMesh::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TPString8 oModel;
     if (a_pProperties->Unk7F069F8C(oModel, "Model")) {
-        const TString8 *pName = oModel.m_pPtr ? &oModel.m_pPtr->m_oString : &TPString8::ms_sEmpty;
+        const TString8 *pName = oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty;
         if (pName->Length() > 0) {
-            TUnk80195870::ms_pSingleton->Unk7F059F60(oModel.m_pPtr ? &oModel.m_pPtr->m_oString : &TPString8::ms_sEmpty, &m_oUnkD0);
+            TUnk80195870::ms_pSingleton->Unk7F059F60(oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty, &m_oUnkD0);
             Unk7F08461C(1);
         }
     }

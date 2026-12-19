@@ -447,13 +447,13 @@ void AGoddardISD::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         ANTCharEntity *pEntity = this;
         switch (Unk7F084624()) {
         case 0x49:
-            if (pFrame->m_strName.m_pPtr == s_strShootLeft.m_oString.m_pPtr)
+            if (pFrame->m_strName.GetPtr() == s_strShootLeft.m_oString.GetPtr())
                 Unk7F0E9C18(0);
-            else if (pFrame->m_strName.m_pPtr == s_strShootRight.m_oString.m_pPtr)
+            else if (pFrame->m_strName.GetPtr() == s_strShootRight.m_oString.GetPtr())
                 Unk7F0E9C18(1);
             break;
         case 0x4B:
-            if (pFrame->m_strName.m_pPtr == s_strImpactStart.m_oString.m_pPtr) {
+            if (pFrame->m_strName.GetPtr() == s_strImpactStart.m_oString.GetPtr()) {
                 m_iUnk400 = 1;
                 TINT iBone = 0x46;
                 if (pEntity->m_iUnk2B4 != 0)
@@ -463,12 +463,12 @@ void AGoddardISD::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             }
             break;
         case 0x4A:
-            if (pFrame->m_strName.m_pPtr == s_strShootBeam.m_oString.m_pPtr) {
+            if (pFrame->m_strName.GetPtr() == s_strShootBeam.m_oString.GetPtr()) {
                 Unk7F0E966C();
                 m_iUnk418 = 1;
-            } else if (pFrame->m_strName.m_pPtr == s_strShootMove.m_oString.m_pPtr) {
+            } else if (pFrame->m_strName.GetPtr() == s_strShootMove.m_oString.GetPtr()) {
                 m_iUnk418 = 2;
-            } else if (pFrame->m_strName.m_pPtr == s_strShootEnd.m_oString.m_pPtr) {
+            } else if (pFrame->m_strName.GetPtr() == s_strShootEnd.m_oString.GetPtr()) {
                 m_iUnk400 = 0;
                 m_iUnk418 = 3;
                 // The original copies the motor's vector and never uses it.
@@ -476,7 +476,7 @@ void AGoddardISD::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             }
             break;
         }
-        if (pFrame->m_strName.m_pPtr == s_strSoundImpactGISD.m_oString.m_pPtr)
+        if (pFrame->m_strName.GetPtr() == s_strSoundImpactGISD.m_oString.GetPtr())
             Unk7F0BDF20(0xF9);
     }
 }
@@ -498,12 +498,12 @@ void AGoddardISD::Unk7F07C86C(TFLOAT a_fDeltaTime)
 void AGoddardISD::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName.m_pPtr == s_strGoddardClaw.m_oString.m_pPtr) {
+    if (pFrame->m_strName.GetPtr() == s_strGoddardClaw.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
         if (pEntity->m_iUnk2B4 != 0)
             Unk7F084810(2, -1.0f);
         m_iUnk400 = 0;
-    } else if (pFrame->m_strName.m_pPtr == s_strGoddardPulse.m_oString.m_pPtr) {
+    } else if (pFrame->m_strName.GetPtr() == s_strGoddardPulse.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
         if (pEntity->m_iUnk2B4 != 0 && pEntity->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0)
             Unk7F084810(2, -1.0f);

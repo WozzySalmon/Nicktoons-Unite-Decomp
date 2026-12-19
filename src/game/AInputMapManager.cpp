@@ -113,7 +113,7 @@ AInputMap *AInputMapManager::FindMap(const TPString8 &a_rName)
 {
     InputMapVector::Iterator it;
     for (it = m_InputMaps.Begin(); it != m_InputMaps.End(); ++it) {
-        if (it.Value()->m_Name.m_pPtr == a_rName.m_pPtr)
+        if (it.Value()->m_Name.GetPtr() == a_rName.GetPtr())
             return it.Value();
     }
     return TNULL;

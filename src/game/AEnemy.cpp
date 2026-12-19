@@ -806,7 +806,7 @@ void AEnemy::Unk7F07C2F0(TINT a_iUnk)
 void AEnemy::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName.m_pPtr == s_strEnemyRecoil.m_oString.m_pPtr) {
+    if (pFrame->m_strName.GetPtr() == s_strEnemyRecoil.m_oString.GetPtr()) {
         m_iUnk3BC = -1;
         m_oComponents.m_pMotor->Unk7F0BB174(1);
         if (GetUnk2B4() != 0 && !Unk7F084688())

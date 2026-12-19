@@ -247,7 +247,7 @@ TUnk80195960::TUnk80195960(TUnk7F06BDA4World *a_pWorld)
 
     pFound = pTable->Unk7F021938(&s_strUnk80126A80.m_oString);
     if (pFound == TNULL) {
-        const TString8 *pString = s_strUnk80126A80.m_oString.m_pPtr ? &s_strUnk80126A80.m_oString.m_pPtr->m_oString : &TPString8::ms_sEmpty;
+        const TString8 *pString = s_strUnk80126A80.m_oString.GetPtr() ? &s_strUnk80126A80.m_oString.GetPtr()->m_oString : &TPString8::ms_sEmpty;
         m_pUnk51C = pTable->Unk7F021524((const TCHAR *)*pString, (TINT)this, 0);
     } else {
         m_pUnk51C = pTable->Unk7F02149C(pFound, (TINT)this, 0);
@@ -972,7 +972,7 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
     TBOOL bHasAnimation = 0;
     TINT iCount = pSet->Unk7F024040();
     for (TINT i = 0; i < iCount; i++) {
-        if (pSet->Unk7F0240C8(i)->m_oName.m_pPtr == a_rName.m_pPtr)
+        if (pSet->Unk7F0240C8(i)->m_oName.GetPtr() == a_rName.GetPtr())
             bHasAnimation = 1;
     }
     if (bHasAnimation == 0) {
@@ -989,7 +989,7 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
                 TRef<AModelInstance> oModel;
                 oModel = m_pUnk51C->GetModelInstance();
                 const TUINT8 *pEntry = ((TUnk7F05BBACNames *)oModel->Unk7F05BBAC())->m_ppNames[i];
-                const TString8 *pString = a_rName.m_pPtr ? &a_rName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
+                const TString8 *pString = a_rName.GetPtr() ? &a_rName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
                 const TCHAR *szName = pString->m_pBuffer;
                 if (pEntry[0] == (TUINT8)TStringManager::String8Length(szName))
                     bMatch = TStringManager::String8CompareNoCase((const TCHAR *)pEntry + 1, szName, pEntry[0]) == 0;

@@ -29,7 +29,7 @@ AGUITextureFactory::Texture::~Texture()
 
 void AGUITextureFactory::Texture::Validate()
 {
-    TBOOL bEmpty = m_sName.m_pPtr ? (m_sName.GetString8().Length() == 0) : TTRUE;
+    TBOOL bEmpty = m_sName.GetPtr() ? (m_sName.GetString8().Length() == 0) : TTRUE;
     if (bEmpty)
         return;
 
@@ -61,7 +61,7 @@ void AGUITextureFactory::Texture::Validate()
 void AGUITextureFactory::Texture::Invalidate(TBOOL a_bMode)
 {
     if (a_bMode == TTRUE) {
-        TBOOL bEmpty = m_sName.m_pPtr ? (m_sName.GetString8().Length() == 0) : TTRUE;
+        TBOOL bEmpty = m_sName.GetPtr() ? (m_sName.GetString8().Length() == 0) : TTRUE;
         if (bEmpty == TTRUE)
             return;
     }
@@ -73,7 +73,7 @@ void AGUITextureFactory::Texture::Invalidate(TBOOL a_bMode)
         m_pMaterial = TNULL;
     }
 
-    TBOOL bEmpty = m_sName.m_pPtr ? (m_sName.GetString8().Length() == 0) : TTRUE;
+    TBOOL bEmpty = m_sName.GetPtr() ? (m_sName.GetString8().Length() == 0) : TTRUE;
     if (bEmpty == TTRUE && m_pTextureResource != TNULL)
         m_pTextureResource = TNULL;
 }
@@ -181,7 +181,7 @@ TINT16 AGUITextureFactory::FindTextureID(const TPString8 &a_rcName)
     TArray<Texture *>::Iterator end = m_oTextures.End();
     for (; it.Index() != end.Index(); ++it) {
         Texture *pTexture = *it;
-        if (pTexture && pTexture->GetName().m_pPtr == a_rcName.m_pPtr)
+        if (pTexture && pTexture->GetName().GetPtr() == a_rcName.GetPtr())
             return it.m_iIndex;
     }
     return -1;

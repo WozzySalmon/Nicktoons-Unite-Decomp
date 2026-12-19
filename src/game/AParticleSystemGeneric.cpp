@@ -59,7 +59,7 @@ void AParticleSystemType::Create(const PProperties *a_pProperties)
     // The end goes through the property pointer each time (rList.End() is
     // 6 instructions off).
     while (it != const_cast<PProperties *>(a_pProperties)->m_llProperties.End()) {
-        if (it->m_oName.m_strName.m_pPtr == lbl_80196C44.m_pPtr) {
+        if (it->m_oName.m_strName.GetPtr() == lbl_80196C44.GetPtr()) {
             CreateEmitterType(it->m_oValue.GetProperties());
             break;
         }

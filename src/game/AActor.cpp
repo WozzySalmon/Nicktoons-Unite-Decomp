@@ -88,7 +88,7 @@ void AActor::Unk7F19D9CC(AAnimatableObject *a_pObject, AAnimationBreakpointFrame
     // written (no padding locals); see docs/prodg_notes.md "Frame gaps".
     TMatrix44 oMatrix;
     if (!a_pBreakpoint->IsExactly(&AAnimationBreakpointFrame::ms_oClass) ||
-        a_pBreakpoint->m_strName.m_pPtr != g_strUnk80197220.m_pPtr)
+        a_pBreakpoint->m_strName.GetPtr() != g_strUnk80197220.GetPtr())
         return;
 
     TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_r_hand"));

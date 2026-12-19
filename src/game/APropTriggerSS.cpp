@@ -31,8 +31,8 @@ void APropTriggerSS::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void APropTriggerSS::Unk7F154D98()
 {
-    TBOOL bNoName = m_strSequence.m_pPtr
-                    ? !m_strSequence.m_pPtr->m_oString.Length() : 1;
+    TBOOL bNoName = m_strSequence.GetPtr()
+                    ? !m_strSequence.GetPtr()->m_oString.Length() : 1;
     if (!bNoName && m_iUnk104 == 0
         && !ASSeqController::ms_pSingleton->Unk7F23AC40()) {
         m_iUnk104 = 1;

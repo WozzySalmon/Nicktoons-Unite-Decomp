@@ -209,9 +209,9 @@ PPropertyValue PPropertyReader::Token2Value(const TFileLexerUTF8::Token &a_rcTok
             return PPropertyValue(a_rcToken.GetString());
         case TFileLexer::TOKEN_IDENT: {
             const TPString8 &strValue = a_rcToken.GetString();
-            if (strValue.m_pPtr == ms_strTrue.m_oString.m_pPtr)
+            if (strValue.GetPtr() == ms_strTrue.m_oString.GetPtr())
                 return PPropertyValue((unsigned char)1);
-            if (strValue.m_pPtr == ms_strFalse.m_oString.m_pPtr)
+            if (strValue.GetPtr() == ms_strFalse.m_oString.GetPtr())
                 return PPropertyValue((unsigned char)0);
             return PPropertyValue(a_rcToken.GetString());
         }

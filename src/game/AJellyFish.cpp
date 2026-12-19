@@ -199,7 +199,7 @@ void AJellyFish::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
         break;
     }
     case 2:
-        if (s_strAJellyFishMat.m_oString.m_pPtr != ((TPString8 *)a_pUnk3)->m_pPtr)
+        if (s_strAJellyFishMat.m_oString.GetPtr() != ((TPString8 *)a_pUnk3)->GetPtr())
             break;
         m_pTramp->Unk7F084118(m_vTranslation);
         m_pTramp->Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);

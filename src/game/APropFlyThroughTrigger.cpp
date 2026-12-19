@@ -33,7 +33,7 @@ void APropFlyThroughTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, v
 
 void APropFlyThroughTrigger::Unk7F151A98()
 {
-    TPooledString8 *pString = m_strCameraAnim.m_pPtr;
+    TPooledString8 *pString = m_strCameraAnim.GetPtr();
     TBOOL bEmpty = (pString != TNULL) ? pString->m_oString.Length() == 0 : 1;
     if (!bEmpty) {
         TUnk7F0115C4 *pManager = TUnk7F0115C4::ms_pSingleton;
@@ -53,7 +53,7 @@ void APropFlyThroughTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void APropFlyThroughTrigger::Unk7F151B80()
 {
-    TPooledString8 *pString = m_strOnEndTarget.m_pPtr;
+    TPooledString8 *pString = m_strOnEndTarget.GetPtr();
     TBOOL bEmpty = (pString != TNULL) ? pString->m_oString.Length() == 0 : 1;
     if (!bEmpty) {
         ANTWorldEntity *pEntity = ANTWorldEntity::Unk7F0835F0(m_strOnEndTarget);
