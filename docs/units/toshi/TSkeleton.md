@@ -7,7 +7,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `game/Unk7F2A178C.cpp` after `toshi/Unk7F2A178C.cpp`, the 16-bit
   case-insensitive compares and `_itoa`, and `toshi/Unk7F2A1950.cpp`, the
   OS heap setup and GCInit) is OpenBarnyard's TKeyframeLibrary, TSkeleton
-  and TAnimation code. 38 of 41 functions match; the file's own fncmp list
+  and TAnimation code. 39 of 41 functions match; the file's own fncmp list
   shows which don't. Found there:
   - `UpdateState` (`fn_7F2A2D4C`) matches: OpenBarnyard's, without the
     force flag and the duration division (the sequence time goes to
@@ -51,18 +51,18 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   - A name test that keeps its 0/1 value (then `== TTRUE`) is an inline
     member `len == n ? Compare(...) == 0 : TFALSE` (`&&` gives other code),
     and the length comes from `String8Length` before the stored length is read.
-  - `GetKeyPair` (`fn_7F2A35A4`, 95%, 92 vs 91): OpenBarnyard's search
-    with the compares written time first (`a_fTime > key`), the forward and
-    backward searches each ending in its own `return (t - from) / (to -
-    from)` (cross-jumped like the original), the backward one before the
-    "right on the key" case. The keys are `m_aKeys[i].m_fTime` with
+  - `GetKeyPair` (`fn_7F2A35A4`) matches: OpenBarnyard's search with the
+    compares written time first (`a_fTime > key`), C-style locals at the
+    top (one `iIndex` for both searches, so it isn't given the current
+    key's register), and one `fProgress` result: each search assigns the
+    division to it and the function returns it once (the original
+    cross-jumps the backward search into the forward one's division, and
+    the time stays in f1). The early cases set `fProgress = 0.0f` before
+    their stores (that puts the return-value load before the last store,
+    as in the original). The keys are `m_aKeys[i].m_fTime` with
     `TSkeletonSequenceBone::Key` byte-aligned (`packed`): that gives the
     original's `add r9, r3, r9; lfs f0, 0x4(r9)` and the two separate
-    `subi rX, r11, 1` for the last key. Left: the time is copied to f13
-    (`fmr f13, f1`) because local-alloc gives the "from" time f1 (it is
-    tied to the division's output); the original keeps the time in f1 and
-    the from time in f0. The permuter found nothing but a zero variable
-    (no change to the `fmr`).
+    `subi rX, r11, 1` for the last key.
 
 ## Named animation units (swarm nw)
 

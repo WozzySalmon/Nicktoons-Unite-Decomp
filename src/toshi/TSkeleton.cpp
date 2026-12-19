@@ -696,55 +696,62 @@ TINT TSkeletonInstance::GetBoneID(const TCHAR *a_szBoneName)
 
 TFLOAT TSkeletonSequenceBone::GetKeyPair(TFLOAT a_fTime, TUINT16 &a_rCurrentKey, TINT &a_rLerpFromIndex, TINT &a_rLerpToIndex)
 {
+    TINT iCurrentKey;
+    TFLOAT fCurrentKeyTime;
+    TINT iIndex;
+    TFLOAT fProgress;
+
     if (a_fTime <= m_aKeys[0].m_fTime) {
         // Before the first key.
+        fProgress = 0.0f;
         a_rCurrentKey = 0;
         a_rLerpFromIndex = 0;
         a_rLerpToIndex = 0;
-        return 0.0f;
+        return fProgress;
     }
 
     if (a_fTime >= m_aKeys[m_iNumKeys - 1].m_fTime) {
         // Past the last key.
+        fProgress = 0.0f;
         a_rCurrentKey = m_iNumKeys - 1;
         a_rLerpFromIndex = a_rCurrentKey;
         a_rLerpToIndex = a_rCurrentKey;
-        return 0.0f;
+        return fProgress;
     }
 
-    TINT iCurrentKey = a_rCurrentKey;
-    TFLOAT fCurrentKeyTime = m_aKeys[iCurrentKey].m_fTime;
+    iCurrentKey = a_rCurrentKey;
+    fCurrentKeyTime = m_aKeys[iCurrentKey].m_fTime;
 
     if (a_fTime > fCurrentKeyTime) {
         // Forwards: skip the keys already passed.
-        TINT iNextIndex = iCurrentKey + 1;
+        iIndex = iCurrentKey + 1;
 
-        while (a_fTime >= m_aKeys[iNextIndex].m_fTime)
-            a_rCurrentKey = iNextIndex++;
+        while (a_fTime >= m_aKeys[iIndex].m_fTime)
+            a_rCurrentKey = iIndex++;
 
         a_rLerpFromIndex = a_rCurrentKey;
-        a_rLerpToIndex = iNextIndex;
-        return (a_fTime - m_aKeys[a_rLerpFromIndex].m_fTime) /
-               (m_aKeys[a_rLerpToIndex].m_fTime - m_aKeys[a_rLerpFromIndex].m_fTime);
-    }
-
-    if (a_fTime < fCurrentKeyTime) {
+        a_rLerpToIndex = iIndex;
+        fProgress = (a_fTime - m_aKeys[a_rLerpFromIndex].m_fTime) /
+                    (m_aKeys[a_rLerpToIndex].m_fTime - m_aKeys[a_rLerpFromIndex].m_fTime);
+    } else if (a_fTime < fCurrentKeyTime) {
         // Backwards (the animation plays in reverse).
-        TINT iPrevIndex = iCurrentKey - 1;
+        iIndex = iCurrentKey - 1;
 
-        while (a_fTime <= m_aKeys[iPrevIndex].m_fTime)
-            a_rCurrentKey = iPrevIndex--;
+        while (a_fTime <= m_aKeys[iIndex].m_fTime)
+            a_rCurrentKey = iIndex--;
 
-        a_rLerpFromIndex = iPrevIndex;
+        a_rLerpFromIndex = iIndex;
         a_rLerpToIndex = a_rCurrentKey;
-        return (a_fTime - m_aKeys[a_rLerpFromIndex].m_fTime) /
-               (m_aKeys[a_rLerpToIndex].m_fTime - m_aKeys[a_rLerpFromIndex].m_fTime);
+        fProgress = (a_fTime - m_aKeys[a_rLerpFromIndex].m_fTime) /
+                    (m_aKeys[a_rLerpToIndex].m_fTime - m_aKeys[a_rLerpFromIndex].m_fTime);
+    } else {
+        // Right on the current key.
+        fProgress = 0.0f;
+        a_rLerpFromIndex = iCurrentKey;
+        a_rLerpToIndex = a_rCurrentKey;
     }
 
-    // Right on the current key.
-    a_rLerpFromIndex = iCurrentKey;
-    a_rLerpToIndex = a_rCurrentKey;
-    return 0.0f;
+    return fProgress;
 }
 
 // Left out by the linker; its 0.0f is in .rodata.
