@@ -42,12 +42,6 @@ extern void Unk7F273F5C(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("fn_7F273F5C
 
 extern void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
-void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget);
-
-TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack);
-
-TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack);
-
 TClass TGUIScreen::ms_oClass("TGUIScreen", &TGUIWidget::ms_oClass, TGUIScreen::CreateTObject,
                              TGUIScreen::CreateTObjectInPlace, TGUIScreen::InitialiseClass,
                              TGUIScreen::DeinitialiseClass, 0x10000, sizeof(TGUIScreen), 1);
@@ -231,7 +225,7 @@ void TGUIScreen::ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact)
     if (pWidget == pOldFocus)
         return;
 
-    static TUnk8012DFF4 s_oFocusPath;
+    static TUnk8012DFF4<TGUIWidget *, 32> s_oFocusPath;
     TGUIWidget *pCommonAncestor;
     TGUIWidget *pLoop;
     if (m_pFocusedWidget) {
@@ -247,14 +241,14 @@ void TGUIScreen::ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact)
     m_pFocusedWidget = pWidget;
     m_pFocusedWindow = pWidget->GetWindow();
     if (pWidget == pCommonAncestor) {
-        Unk7F268580(&s_oFocusPath, &pWidget);
+        s_oFocusPath.Push(pWidget);
     }
     else {
         for (pLoop = pWidget; pLoop != pCommonAncestor; pLoop = pLoop->m_pParent)
-            Unk7F268580(&s_oFocusPath, &pLoop);
+            s_oFocusPath.Push(pLoop);
     }
-    while (!Unk7F2685A4(&s_oFocusPath)) {
-        pLoop = *Unk7F2685B4(&s_oFocusPath);
+    while (!s_oFocusPath.IsEmpty()) {
+        pLoop = s_oFocusPath.Pop();
         Unk7F273F5C(pLoop, TGUIWidget::State_Focused, TGUIWidget::State_Focused);
         pLoop->NotifyFocusGained(pWidget, pOldFocus);
     }
@@ -601,28 +595,6 @@ TBOOL TGUIScreen::OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a
 TGUIDeserialisable::PropertySet *TGUIScreen::GetPropertyInfoSet() const { return ms_oPropertySet; }
 
 TGUIDeserialisable::PropertySet *TGUIScreen::GetPropertyInfoOrderedSet() const { return ms_oPropertySetOrdered; }
-
-// ---------------------------------------------------------------------------
-// Small functions of this unit, some of them inline in the original and
-// therefore emitted after the static initialiser.
-// ---------------------------------------------------------------------------
-
-void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget)
-{
-    a_pStack->m_apWidgets[a_pStack->m_iSize] = *a_ppWidget;
-    ++a_pStack->m_iSize;
-}
-
-TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack) { return a_pStack->m_iSize == 0; }
-
-TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack)
-{
-    TINT iSize = a_pStack->m_iSize - 1;
-    a_pStack->m_iSize = iSize;
-    if (iSize < 0)
-        a_pStack->m_iSize = 0;
-    return &a_pStack->m_apWidgets[a_pStack->m_iSize];
-}
 
 // Inline in the original: the virtual functions defined in the class are
 // emitted after the static initialiser.

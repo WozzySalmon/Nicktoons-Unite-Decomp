@@ -57,6 +57,10 @@ const TCHAR *TGUIWidget::ms_csaOrientationNameStr[2] = {"horizontal", "vertical"
 const TCHAR *TGUIWidget::ms_csaPlacementNameStr[2] = {"before", "after"};
 TINT TGUIWidget::ms_iNumInstances = 0;
 
+TGUIDeserialisable::PropertySet *TGUIWidget::GetPropertyInfoSet() const { return ms_oPropertySet; }
+
+TGUIDeserialisable::PropertySet *TGUIWidget::GetPropertyInfoOrderedSet() const { return ms_oPropertySetOrdered; }
+
 //-----------------------------------------------------------------------------
 // TGUIWidgetInfo
 //-----------------------------------------------------------------------------
@@ -66,24 +70,6 @@ TGUIWidgetInfo::TGUIWidgetInfo()
       m_uiActions(0), m_bConcrete(TFALSE)
 {
 }
-
-TGUIWidgetInfo::~TGUIWidgetInfo() {}
-
-void TGUIWidgetInfo::SetWidgetName(const TPString8 &a_rName)
-{
-    m_strWidgetName = a_rName;
-    m_pClass = TClass::Find(m_strWidgetName.GetString(), TNULL);
-}
-
-void TGUIWidgetInfo::SetWidgetLabel(const TPString8 &a_rLabel) { m_strWidgetLabel = a_rLabel; }
-
-void TGUIWidgetInfo::SetProperties(PropertySet *a_pSet, PropertySet *a_pOrderedSet)
-{
-    m_pProperties = a_pSet;
-    m_pOrderedProperties = a_pOrderedSet;
-}
-
-void TGUIWidgetInfo::SetConcrete(TBOOL a_bConcrete) { m_bConcrete = a_bConcrete; }
 
 inline void TGUIWidgetInfo::AddStateVar(const TGUIStateVarInfo &a_rVar) { m_aStateVars.Push(a_rVar); }
 
@@ -98,18 +84,23 @@ void TGUIWidgetInfo::AddStateVars(const TArray<TGUIStateVarInfo> &a_rStateVars)
         AddStateVar(*it);
 }
 
-const TGUIPropertySpec *TGUIWidgetInfo::GetPropertyInfo(const TPString8 &a_rName) const
+void TGUIWidgetInfo::SetProperties(PropertySet *a_pSet, PropertySet *a_pOrderedSet)
 {
-    TGUIPropertySpecSimple oKey(a_rName);
-    PropertySet *pOrderedSet = m_pOrderedProperties;
-
-    PropertySet::Iterator it = ((TGUIDeserialisable::OrderedPropertySet *)pOrderedSet)->Find(&oKey);
-    PropertySet::Iterator end = m_pOrderedProperties->End();
-    if (!(it == end))
-        return *it;
-
-    return TNULL;
+    m_pProperties = a_pSet;
+    m_pOrderedProperties = a_pOrderedSet;
 }
+
+void TGUIWidgetInfo::SetWidgetName(const TPString8 &a_rName)
+{
+    m_strWidgetName = a_rName;
+    m_pClass = TClass::Find(m_strWidgetName.GetString(), TNULL);
+}
+
+void TGUIWidgetInfo::SetWidgetLabel(const TPString8 &a_rLabel) { m_strWidgetLabel = a_rLabel; }
+
+void TGUIWidgetInfo::SetConcrete(TBOOL a_bConcrete) { m_bConcrete = a_bConcrete; }
+
+TGUIWidgetInfo::~TGUIWidgetInfo() {}
 
 void TGUIWidgetInfo::Clear()
 {
@@ -125,15 +116,6 @@ void TGUIWidgetInfo::Clear()
 
     m_pProperties = TNULL;
     m_pOrderedProperties = TNULL;
-}
-
-const TGUIStateVarInfo *TGUIWidgetInfo::GetStateVarInfo(const TPString8 &a_rName) const
-{
-    for (TINT i = 0; i < m_aStateVars.Size(); i++) {
-        if (a_rName == m_aStateVars[i].m_strName)
-            return &m_aStateVars[i];
-    }
-    return TNULL;
 }
 
 // The state rule as text ("default", or the state variables joined with
@@ -165,45 +147,35 @@ TPString8 TGUIWidgetInfo::GetStateExpression(TUINT a_uiMask, TUINT a_uiValue) co
 
 TGUIWidgetInfo TGUIWidget::ms_oWidgetInfo;
 
-// The two stacks of ancestors (lbl_8012E2D8 and lbl_8012E35C): the same
-// stack as the screen's focus path, with the three accessors this unit
-// emitted.
-extern void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget);
-extern TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack);
-extern TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack);
+// The two stacks of ancestors of FindCommonAncestor (lbl_8012E2D8 and
+// lbl_8012E35C), of the same type as the screen's focus path.
+static TUnk8012DFF4<TGUIWidget *, 32> s_oAncestors1 __asm__("lbl_8012E2D8");
+static TUnk8012DFF4<TGUIWidget *, 32> s_oAncestors2 __asm__("lbl_8012E35C");
 
-struct TAncestorStack : public TUnk8012DFF4 {
-    TAncestorStack() { m_iSize = 0; }
-
-    TINT GetSize() const __asm__("fn_7F276134");
-    TGUIWidget **At(TINT a_iIndex) __asm__("fn_7F27613C");
-    TGUIWidget **Top() __asm__("fn_7F276164");
+TGUIWidget::DirectionName TGUIWidget::ms_aDirectionNames[NeighbourDirection_NUMOF] = {
+    &s_strNorth, &s_strEast, &s_strSouth, &s_strWest, &s_strPrevious, &s_strNext,
 };
 
-static TAncestorStack s_oAncestors1 __asm__("lbl_8012E2D8");
-static TAncestorStack s_oAncestors2 __asm__("lbl_8012E35C");
-
-TPString8 *TGUIWidget::ms_apDirectionNames[NeighbourDirection_NUMOF];
-
-// The direction names are set when the program starts.
-struct TDirectionNamesInit {
-    TDirectionNamesInit()
-    {
-        TPString8 **ppName = TGUIWidget::ms_apDirectionNames;
-        *ppName++ = &s_strNorth;
-        *ppName++ = &s_strEast;
-        *ppName++ = &s_strSouth;
-        *ppName++ = &s_strWest;
-        *ppName++ = &s_strPrevious;
-        *ppName++ = &s_strNext;
+const TGUIStateVarInfo *TGUIWidgetInfo::GetStateVarInfo(const TPString8 &a_rName) const
+{
+    for (TINT i = 0; i < m_aStateVars.Size(); i++) {
+        if (a_rName == m_aStateVars[i].m_strName)
+            return &m_aStateVars[i];
     }
-};
-static TDirectionNamesInit s_oDirectionNamesInit;
+    return TNULL;
+}
+const TGUIPropertySpec *TGUIWidgetInfo::GetPropertyInfo(const TPString8 &a_rName) const
+{
+    TGUIPropertySpecSimple oKey(a_rName);
+    PropertySet *pOrderedSet = m_pOrderedProperties;
 
-void *TGUIWidget::GetWidgetInfo() { return &ms_oWidgetInfo; }
+    PropertySet::Iterator it = ((TGUIDeserialisable::OrderedPropertySet *)pOrderedSet)->Find(&oKey);
+    PropertySet::Iterator end = m_pOrderedProperties->End();
+    if (!(it == end))
+        return *it;
 
-TGUIDeserialisable::PropertySet *TGUIWidget::GetPropertyInfoSet() const { return ms_oPropertySet; }
-TGUIDeserialisable::PropertySet *TGUIWidget::GetPropertyInfoOrderedSet() const { return ms_oPropertySetOrdered; }
+    return TNULL;
+}
 
 //-----------------------------------------------------------------------------
 // Arrays of parameters and component caches: from the GUI's pile while it is
@@ -484,597 +456,6 @@ void TGUIWidget::Unknown_0x40()
     Unknown_0x40Children();
 }
 
-TBOOL TGUIWidget::ManagesChildren() const { return TFALSE; }
-TBOOL TGUIWidget::AllowsChildren() const { return TFALSE; }
-TBOOL TGUIWidget::AcceptsFocus() const { return TFALSE; }
-void TGUIWidget::Pack() {}
-
-void TGUIWidget::NotifyDescendantAddition(TGUIWidget *a_pWidget)
-{
-    if (m_pParent)
-        m_pParent->NotifyDescendantAddition(a_pWidget);
-}
-
-void TGUIWidget::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
-{
-    if (m_pParent)
-        m_pParent->NotifyDescendantRemoval(a_pWidget);
-}
-
-void TGUIWidget::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pOldParent)
-{
-    if (m_pParent)
-        m_pParent->NotifyDescendantRemoved(a_pWidget, a_pOldParent);
-}
-
-void TGUIWidget::NotifyFocusLost(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) { GetScreen()->Unk7F26734C(this); }
-void TGUIWidget::NotifyFocusGained(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) {}
-void TGUIWidget::NotifySlaveStateChanged(TGUIWidget *a_pMaster, TUINT a_uiChangedMask) {}
-TBOOL TGUIWidget::OnPointerMove(TINT a_iX, TINT a_iY) { return TFALSE; }
-
-TBOOL TGUIWidget::OnPointerEnter()
-{
-    SetState(State_Rollover, State_Rollover);
-    return TFALSE;
-}
-
-TBOOL TGUIWidget::OnPointerExit()
-{
-    SetState(State_Rollover, 0);
-    return TFALSE;
-}
-
-//-----------------------------------------------------------------------------
-// Children
-//-----------------------------------------------------------------------------
-
-void TGUIWidget::AddWidget(TGUIWidget *a_pWidget, TBOOL a_bAtHead)
-{
-    if (a_bAtHead == TTRUE)
-        m_oChildren.InsertHead(a_pWidget);
-    else
-        m_oChildren.InsertTail(a_pWidget);
-
-    a_pWidget->m_pParent = this;
-    a_pWidget->NotifyParentChange(this);
-    a_pWidget->RemoveFocus();
-}
-
-void TGUIWidget::AddWidgetPrivate(TGUIWidget *a_pWidget)
-{
-    m_oChildren.InsertTail(a_pWidget);
-
-    a_pWidget->m_pParent = this;
-    a_pWidget->NotifyParentChange(this);
-}
-
-void TGUIWidget::NotifyParentChange(TGUIWidget *a_pParent)
-{
-    TGenericDList::TNode *pNode = m_oStateSlaves.Begin();
-    while (pNode != m_oStateSlaves.End()) {
-        StateSlaveInfo *pSlave = static_cast<StateSlaveInfo *>(pNode);
-        pSlave->Remove();
-        delete pSlave;
-        pNode = m_oStateSlaves.Begin();
-    }
-
-    if (a_pParent)
-        a_pParent->NotifyDescendantAddition(this);
-}
-
-void TGUIWidget::RemoveWidget(TGUIWidget *a_pWidget)
-{
-    NotifyDescendantRemoval(a_pWidget);
-
-    TGUIWidget *pOldParent = a_pWidget->m_pParent;
-    m_oChildren.Remove(a_pWidget);
-
-    a_pWidget->m_pParent = TNULL;
-    a_pWidget->NotifyParentChange(TNULL);
-
-    NotifyDescendantRemoved(a_pWidget, pOldParent);
-}
-
-void TGUIWidget::RemoveAllWidgets()
-{
-    while (!m_oChildren.IsEmpty())
-        RemoveWidget(m_oChildren.Head());
-}
-
-void TGUIWidget::DeleteAllWidgets()
-{
-    while (!m_oChildren.IsEmpty()) {
-        TGUIWidget *pChild = m_oChildren.Head();
-        RemoveWidget(pChild);
-
-        if (pChild)
-            delete pChild;
-    }
-}
-
-TGUIWidget *TGUIWidget::FindNamedChild(const TPString8 &a_rName) const
-{
-    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
-    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
-    for (; it != itEnd; it++) {
-        if (it->m_strName == a_rName)
-            return it;
-
-        TGUIWidget *pChild = it->FindNamedChild(a_rName);
-        if (pChild)
-            return pChild;
-    }
-    return TNULL;
-}
-
-TBOOL TGUIWidget::IsDescendantOf(const TGUIWidget *a_pWidget) const
-{
-    for (TGUIWidget *pParent = m_pParent; pParent; pParent = pParent->m_pParent) {
-        if (pParent == a_pWidget)
-            return TTRUE;
-    }
-    return TFALSE;
-}
-
-TBOOL TGUIWidget::IsAncestorOf(const TGUIWidget *a_pWidget) const
-{
-    TBOOL bResult = TFALSE;
-    if (a_pWidget && a_pWidget->IsDescendantOf(this))
-        bResult = TTRUE;
-    return bResult;
-}
-
-TGUIWindow *TGUIWidget::GetWindow()
-{
-    for (TGUIWidget *pWidget = this; pWidget; pWidget = pWidget->m_pParent) {
-        if (pWidget->GetClass()->IsA(&TGUIWindow::ms_oClass))
-            return static_cast<TGUIWindow *>(pWidget);
-    }
-    return TNULL;
-}
-
-TGUIScreen *TGUIWidget::GetScreen()
-{
-    for (TGUIWidget *pWidget = this; pWidget; pWidget = pWidget->m_pParent) {
-        if (pWidget->GetClass()->IsA(&TGUIScreen::ms_oClass))
-            return static_cast<TGUIScreen *>(pWidget);
-    }
-    return TNULL;
-}
-
-void TGUIWidget::SetLayoutManager(TGUILayoutManager *a_pLayoutManager)
-{
-    if (m_pLayoutManager)
-        delete m_pLayoutManager;
-
-    m_pLayoutManager = a_pLayoutManager;
-}
-
-void TGUIWidget::SetPosition(TINT a_iX, TINT a_iY)
-{
-    if (m_iXPos != a_iX || m_iYPos != a_iY) {
-        m_iXPos = a_iX;
-        m_iYPos = a_iY;
-    }
-}
-
-void TGUIWidget::SetSize(TINT a_iWidth, TINT a_iHeight)
-{
-    if (m_eSizeModeHoriz != SizeMode_Fixed && m_eSizeModeVert != SizeMode_Fixed) {
-        if (m_iWidth != a_iWidth || m_iHeight != a_iHeight)
-            m_bValidated = TFALSE;
-
-        m_iWidth = a_iWidth;
-        m_iHeight = a_iHeight;
-    }
-}
-
-void TGUIWidget::TransformDeviceToWidget(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY) const
-{
-    if (m_pParent) {
-        m_pParent->TransformDeviceToWidget(a_iX - m_iXPos, a_iY - m_iYPos, a_rX, a_rY);
-        return;
-    }
-
-    a_rX = a_iX - m_iXPos;
-    a_rY = a_iY - m_iYPos;
-}
-
-void TGUIWidget::RequestFocus() { GetScreen()->ChangeWidgetFocus(this, TFALSE); }
-TBOOL TGUIWidget::HitTest(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY)
-{
-    TINT iX = a_iX - m_iXPos;
-    TINT iY = a_iY - m_iYPos;
-
-    if (iX >= 0 && iX < m_iWidth && iY >= 0 && iY < m_iHeight) {
-        a_rX = iX;
-        a_rY = iY;
-        return TTRUE;
-    }
-    return TFALSE;
-}
-
-TGUIWidget *TGUIWidget::AllowsFocus(TGUIWidget *a_pWidget)
-{
-    if (!m_pParent)
-        return TNULL;
-
-    if (!a_pWidget->IsEnabled() || !a_pWidget->IsVisible())
-        return m_pParent->AllowsFocus(this);
-
-    return m_pParent->AllowsFocus(a_pWidget);
-}
-
-TBOOL TGUIWidget::CanFocus()
-{
-    for (TGUIWidget *pWidget = this; pWidget; pWidget = pWidget->m_pParent) {
-        if (!pWidget->IsEnabled() || !pWidget->IsVisible())
-            return TFALSE;
-    }
-    return TTRUE;
-}
-
-void TGUIWidget::AddStateSlave(TGUIWidget *a_pSlave, TUINT a_uiMask)
-{
-    for (TGenericDList::TNode *pNode = m_oStateSlaves.Begin(); pNode != m_oStateSlaves.End(); pNode = pNode->Next()) {
-        StateSlaveInfo *pInfo = static_cast<StateSlaveInfo *>(pNode);
-        if (pInfo->m_pSlave == a_pSlave) {
-            pInfo->m_uiMask |= a_uiMask;
-            return;
-        }
-    }
-
-    StateSlaveInfo *pSlave = new StateSlaveInfo();
-    pSlave->m_pSlave = a_pSlave;
-    pSlave->m_uiMask = a_uiMask;
-    m_oStateSlaves.InsertTail(pSlave);
-}
-
-void TGUIWidget::SetStyle(TGUIStyle *a_pStyle)
-{
-    InvalidateComponentCache(TFALSE);
-
-    if (!a_pStyle) {
-        m_pStyle = TNULL;
-
-        if (m_pParameters) {
-            DeleteGUIArray(m_pParameters);
-            m_pParameters = TNULL;
-        }
-
-        if (m_pComponentCaches) {
-            DeleteGUIArray(m_pComponentCaches);
-            m_pComponentCaches = TNULL;
-        }
-    } else {
-        if (m_pStyle) {
-            InvalidateComponentCache(TFALSE);
-            m_pStyle = a_pStyle;
-            a_pStyle->ApplyFixedWidgetProperties(this);
-            return;
-        }
-
-        m_pStyle = a_pStyle;
-
-        if (m_pParameters)
-            DeleteGUIArray(m_pParameters);
-
-        m_uiNumParameters = m_pStyle->GetParameterCount();
-
-        if (m_pStyle->GetParameterCount() == 0) {
-            m_pParameters = TNULL;
-        } else {
-            m_pParameters = NewGUIArray<PPropertyValue>(m_pStyle->GetParameterCount());
-            InitParameters(0, m_pStyle->GetParameterCount());
-        }
-
-        if (m_pComponentCaches)
-            DeleteGUIArray(m_pComponentCaches);
-
-        m_pComponentCaches = NewGUIArray<TGUIComponentCache>(a_pStyle->GetWidgetInfo()->GetComponentCount());
-        m_pStyle->ApplyFixedWidgetProperties(this);
-    }
-}
-
-void TGUIWidget::InitParameters(TINT a_iFirst, TINT a_iLast)
-{
-    for (TINT i = a_iFirst; i < a_iLast; i++) {
-        const TClass *pType = m_pStyle->GetParameterInfo(i)->GetType();
-
-        if (pType == &TGUITextureSection::ms_oClass)
-            m_pParameters[i].SetTObject(TNULL);
-        else if (pType == PPropertyValue::TYPE_STRING16)
-            m_pParameters[i].SetString16(TNULL);
-    }
-}
-
-void TGUIWidget::SetParameter(TINT a_iIndex, const TWCHAR *a_wszString)
-{
-    m_pStyle->GetParameterInfo(a_iIndex);
-    m_pParameters[a_iIndex].SetString16(const_cast<TWCHAR *>(a_wszString));
-    InvalidateComponentCache(TFALSE);
-}
-
-void TGUIWidget::SetParameter(TINT a_iIndex, TGUITextureSection *a_pTextureSection)
-{
-    m_pStyle->GetParameterInfo(a_iIndex);
-    m_pParameters[a_iIndex].SetTObject(a_pTextureSection);
-    InvalidateComponentCache(TFALSE);
-}
-
-void TGUIWidget::SetParameter(TINT a_iIndex, const PPropertyValue &a_rcValue)
-{
-    if (m_pStyle->GetParameterInfo(a_iIndex)->GetType() == PPropertyValue::TYPE_UNDEF) {
-        m_pParameters[a_iIndex] = a_rcValue;
-    } else {
-        m_pParameters[a_iIndex] = a_rcValue;
-        InvalidateComponentCache(TFALSE);
-    }
-}
-
-PPropertyValue TGUIWidget::GetParameter(TINT a_iIndex) const
-{
-    m_pStyle->GetParameterInfo(a_iIndex);
-    return m_pParameters[a_iIndex];
-}
-
-void TGUIWidget::InvalidateComponentCache(TBOOL a_bRecurse)
-{
-    if (m_pStyle) {
-        for (TINT i = 0; i < ((TGUIWidgetInfo *)GetWidgetInfo())->GetComponentCount(); i++)
-            m_pComponentCaches[i].Invalidate();
-    }
-
-    if (a_bRecurse == TTRUE) {
-        TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
-        TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
-        for (; it != itEnd; it++)
-            it->InvalidateComponentCache(a_bRecurse);
-    }
-}
-
-void TGUIWidget::Unknown_0x40Children()
-{
-    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
-    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
-    for (; it != itEnd; it++)
-        it->Unknown_0x40();
-}
-
-static inline const TUINT8 &Min8(const TUINT8 &a_rA, const TUINT8 &a_rB) { return (a_rA <= a_rB) ? a_rA : a_rB; }
-
-void TGUIWidget::NotifyStyleChanged()
-{
-    TUINT8 uiNumParameters = m_pStyle->GetParameterCount();
-
-    if (uiNumParameters == 0) {
-        if (m_pParameters)
-            DeleteGUIArray(m_pParameters);
-    } else if (m_uiNumParameters != uiNumParameters) {
-        PPropertyValue *pParameters = NewGUIArray<PPropertyValue>(uiNumParameters);
-        TINT i = 0;
-
-        for (; i < Min8(m_uiNumParameters, uiNumParameters); i++) {
-            if (m_pParameters[i].CanBeType(m_pStyle->GetParameterInfo(i)->GetType()))
-                pParameters[i] = m_pParameters[i];
-            else
-                InitParameters(i, 1);
-        }
-
-        DeleteGUIArray(m_pParameters);
-        m_pParameters = pParameters;
-        m_uiNumParameters = uiNumParameters;
-
-        if (i < uiNumParameters)
-            InitParameters(i, uiNumParameters);
-    }
-
-    InvalidateComponentCache(TFALSE);
-}
-
-//-----------------------------------------------------------------------------
-// State, focus, input
-//-----------------------------------------------------------------------------
-
-void TGUIWidget::SetState(TUINT a_uiMask, TUINT a_uiValue)
-{
-    TUINT uiOldState = m_uiState;
-    TUINT uiNewState = (uiOldState & ~a_uiMask) | (a_uiValue & a_uiMask);
-    TUINT uiChanged = uiOldState ^ uiNewState;
-    m_uiState = uiNewState;
-
-    const TUINT uiCanFocus = State_Enabled | State_Visible;
-
-    if ((uiOldState & uiCanFocus) == uiCanFocus) {
-        if ((uiNewState & uiCanFocus) != uiCanFocus) {
-            TGUIScreen *pScreen = GetScreen();
-            if (pScreen)
-                pScreen->NotifyDescendantCantFocus(this);
-        }
-    } else if ((uiNewState & uiCanFocus) == uiCanFocus && CanFocus()) {
-        TGUIScreen *pScreen = GetScreen();
-        if (pScreen)
-            pScreen->NotifyDescendantCanFocus(this);
-    }
-
-    if (uiChanged == 0)
-        return;
-
-    InvalidateComponentCache(TFALSE);
-
-    for (TGenericDList::TNode *pNode = m_oStateSlaves.Begin(); pNode != m_oStateSlaves.End(); pNode = pNode->Next()) {
-        StateSlaveInfo *pInfo = static_cast<StateSlaveInfo *>(pNode);
-        TUINT uiSlaveChanged = pInfo->m_uiMask & uiChanged;
-        uiSlaveChanged &= m_uiState ^ pInfo->m_pSlave->m_uiState;
-
-        if (uiSlaveChanged != 0) {
-            pInfo->m_pSlave->SetState(uiSlaveChanged, m_uiState & uiSlaveChanged);
-            pInfo->m_pSlave->NotifySlaveStateChanged(this, uiSlaveChanged);
-        }
-    }
-}
-
-void TGUIWidget::RemoveFocus()
-{
-    SetState(State_Focused, 0);
-
-    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
-    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
-    for (; it != itEnd; it++)
-        it->RemoveFocus();
-}
-
-TBOOL TGUIWidget::OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-{
-    TGUIWidgetInputEvent oEvent;
-    oEvent.m_pEvent = a_pEvent;
-    oEvent.m_bHandled = TFALSE;
-    m_oInputEmitter.Throw(oEvent);
-
-    if (oEvent.m_bHandled)
-        return TTRUE;
-
-    TINT iDoodad = a_pEvent->m_iDoodad;
-    for (TGenericDList::TNode *pNode = m_oActions.Begin(); pNode != m_oActions.End(); pNode = pNode->Next()) {
-        TGUIWidgetAction *pAction = static_cast<TGUIWidgetAction *>(pNode);
-        if (pAction->GetDoodadID() != iDoodad)
-            continue;
-
-        if (pAction->IsEnabled() && pAction->GetLabel()) {
-            GetScreen()->m_pInputContext->FireWidgetAction(this, pAction);
-            pAction->Throw(this);
-        }
-
-        return TTRUE;
-    }
-
-    return TFALSE;
-}
-
-TBOOL TGUIWidget::OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-{
-    TGUIWidgetInputEvent oEvent;
-    oEvent.m_pEvent = a_pEvent;
-    oEvent.m_bHandled = TFALSE;
-    m_oInputEmitter.Throw(oEvent);
-
-    return oEvent.m_bHandled != 0;
-}
-
-TBOOL TGUIWidget::OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-{
-    TGUIWidgetInputEvent oEvent;
-    oEvent.m_pEvent = a_pEvent;
-    oEvent.m_bHandled = TFALSE;
-    m_oInputEmitter.Throw(oEvent);
-
-    return oEvent.m_bHandled != 0;
-}
-
-TBOOL TGUIWidget::OnButtonHit(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-{
-    TGUIWidgetInputEvent oEvent;
-    oEvent.m_pEvent = a_pEvent;
-    oEvent.m_bHandled = TFALSE;
-    m_oInputEmitter.Throw(oEvent);
-
-    return oEvent.m_bHandled != 0;
-}
-
-TBOOL TGUIWidget::OnAxisMove(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-{
-    TGUIWidgetInputEvent oEvent;
-    oEvent.m_pEvent = a_pEvent;
-    oEvent.m_bHandled = TFALSE;
-    m_oInputEmitter.Throw(oEvent);
-
-    return oEvent.m_bHandled != 0;
-}
-
-TBOOL TGUIWidget::OnPaint(TGUIDisplayContext *a_pDisplayContext)
-{
-    if (m_pStyle)
-        m_pStyle->Paint(a_pDisplayContext, this, m_uiState, m_pParameters, m_pComponentCaches);
-
-    TGUIWidgetPaintEvent oEvent;
-    oEvent.m_pDisplayContext = a_pDisplayContext;
-    m_oPaintEmitter.Throw(oEvent);
-
-    return TFALSE;
-}
-
-//-----------------------------------------------------------------------------
-// Properties
-//-----------------------------------------------------------------------------
-
-void TGUIWidget::Set_name_property(const PPropertyValue &a_rcValue) { m_strName = a_rcValue.GetTPString8(); }
-PPropertyValue TGUIWidget::Get_name_property() const { return PPropertyValue(m_strName); }
-void TGUIWidget::Set_xpos_property(const PPropertyValue &a_rcValue) { m_iXPos = a_rcValue.GetInteger(); }
-PPropertyValue TGUIWidget::Get_xpos_property() const { return PPropertyValue((TINT)m_iXPos); }
-void TGUIWidget::Set_ypos_property(const PPropertyValue &a_rcValue) { m_iYPos = a_rcValue.GetInteger(); }
-PPropertyValue TGUIWidget::Get_ypos_property() const { return PPropertyValue((TINT)m_iYPos); }
-
-void TGUIWidget::Set_width_property(const PPropertyValue &a_rcValue)
-{
-    if (m_iWidth != a_rcValue.GetInteger())
-        m_bValidated = TFALSE;
-
-    m_iWidth = a_rcValue.GetInteger();
-}
-
-PPropertyValue TGUIWidget::Get_width_property() const { return PPropertyValue((TINT)m_iWidth); }
-
-void TGUIWidget::Set_height_property(const PPropertyValue &a_rcValue)
-{
-    if (m_iHeight != a_rcValue.GetInteger())
-        m_bValidated = TFALSE;
-
-    m_iHeight = a_rcValue.GetInteger();
-}
-
-PPropertyValue TGUIWidget::Get_height_property() const { return PPropertyValue((TINT)m_iHeight); }
-
-void TGUIWidget::Set_sizemode_horiz_property(const PPropertyValue &a_rcValue) { m_eSizeModeHoriz = (SizeMode)a_rcValue.GetInteger(); }
-PPropertyValue TGUIWidget::Get_sizemode_horiz_property() const { return PPropertyValue((TINT)m_eSizeModeHoriz); }
-void TGUIWidget::Set_sizemode_vert_property(const PPropertyValue &a_rcValue) { m_eSizeModeVert = (SizeMode)a_rcValue.GetInteger(); }
-PPropertyValue TGUIWidget::Get_sizemode_vert_property() const { return PPropertyValue((TINT)m_eSizeModeVert); }
-void TGUIWidget::Set_placemode_property(const PPropertyValue &a_rcValue) { m_ePlaceMode = (PlaceMode)a_rcValue.GetInteger(); }
-PPropertyValue TGUIWidget::Get_placemode_property() const { return PPropertyValue((TINT)m_ePlaceMode); }
-void TGUIWidget::Set_animsync_property(const PPropertyValue &a_rcValue) { m_fAnimSync = a_rcValue.GetFloat(); }
-PPropertyValue TGUIWidget::Get_animsync_property() const { return PPropertyValue(m_fAnimSync); }
-void TGUIWidget::Set_alpha_property(const PPropertyValue &a_rcValue) { m_fAlpha = a_rcValue.GetFloat(); }
-PPropertyValue TGUIWidget::Get_alpha_property() const { return PPropertyValue(m_fAlpha); }
-
-void TGUIWidget::Set_state_property(const PPropertyValue &a_rcValue, TUINT a_uiMask)
-{
-    if (a_rcValue.GetBoolean() == TTRUE)
-        m_uiState |= a_uiMask;
-    else
-        m_uiState &= ~a_uiMask;
-}
-
-PPropertyValue TGUIWidget::Get_state_property(TUINT a_uiMask) const { return PPropertyValue((unsigned char)((m_uiState & a_uiMask) != 0)); }
-
-void TGUIWidget::Set_style_parameter(const PPropertyValue &a_rcValue, TGUIStyleParameterInfo *a_pParameter)
-{
-    if (a_rcValue.GetType() == PPropertyValue::TYPE_STRING16)
-        SetParameter(a_pParameter->GetIndex(), a_rcValue.GetString16());
-    else if (a_rcValue.GetType() == &TGUITextureSection::ms_oClass)
-        SetParameter(a_pParameter->GetIndex(), static_cast<TGUITextureSection *>(a_rcValue.GetTObject()));
-    else if (a_rcValue.GetType() == PPropertyValue::TYPE_UNDEF)
-        SetParameter(a_pParameter->GetIndex(), a_rcValue);
-}
-
-PPropertyValue TGUIWidget::Get_style_parameter(TGUIStyleParameterInfo *a_pParameter) const
-{
-    return GetParameter(a_pParameter->GetIndex());
-}
-
-
-//-----------------------------------------------------------------------------
-// TGUIDeserialisable
-//-----------------------------------------------------------------------------
-
 TBOOL TGUIWidget::Deserialise(const PProperties *a_pProperties)
 {
     TGUIStyle *pStyle = TNULL;
@@ -1272,7 +653,6 @@ TBOOL TGUIWidget::DeserialiseChildren(const PProperties *a_pProperties)
 
     return TTRUE;
 }
-
 TBOOL TGUIWidget::Serialise(PProperties *a_pProperties)
 {
     TGUIDeserialisable::Serialise(a_pProperties);
@@ -1312,7 +692,6 @@ TBOOL TGUIWidget::Serialise(PProperties *a_pProperties)
     else
         return TTRUE;
 }
-
 TBOOL TGUIWidget::SerialiseState(PProperties *a_pProperties)
 {
     for (TINT i = 0; i < ((TGUIWidgetInfo *)GetWidgetInfo())->GetStateVarCount(); i++) {
@@ -1322,7 +701,6 @@ TBOOL TGUIWidget::SerialiseState(PProperties *a_pProperties)
 
     return TTRUE;
 }
-
 TBOOL TGUIWidget::SerialiseParameters(PProperties *a_pProperties)
 {
     if (m_pStyle) {
@@ -1355,15 +733,130 @@ TBOOL TGUIWidget::SerialiseChildren(PProperties *a_pProperties)
     return TTRUE;
 }
 
+void TGUIWidget::AddWidget(TGUIWidget *a_pWidget, TBOOL a_bAtHead)
+{
+    if (a_bAtHead == TTRUE)
+        m_oChildren.InsertHead(a_pWidget);
+    else
+        m_oChildren.InsertTail(a_pWidget);
+
+    a_pWidget->m_pParent = this;
+    a_pWidget->NotifyParentChange(this);
+    a_pWidget->RemoveFocus();
+}
+
 //-----------------------------------------------------------------------------
-// Properties of the class and of the style's parameters
+// Children
 //-----------------------------------------------------------------------------
 
-TINT TGUIWidget::GetPropertyCount() const
+void TGUIWidget::AddWidgetPrivate(TGUIWidget *a_pWidget)
 {
-    if (!m_pStyle)
-        return ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties->Size();
-    return ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties->Size() + m_pStyle->GetParameterCount();
+    m_oChildren.InsertTail(a_pWidget);
+
+    a_pWidget->m_pParent = this;
+    a_pWidget->NotifyParentChange(this);
+}
+
+void TGUIWidget::NotifyParentChange(TGUIWidget *a_pParent)
+{
+    TGenericDList::TNode *pNode = m_oStateSlaves.Begin();
+    while (pNode != m_oStateSlaves.End()) {
+        StateSlaveInfo *pSlave = static_cast<StateSlaveInfo *>(pNode);
+        pSlave->Remove();
+        delete pSlave;
+        pNode = m_oStateSlaves.Begin();
+    }
+
+    if (a_pParent)
+        a_pParent->NotifyDescendantAddition(this);
+}
+
+void TGUIWidget::RemoveWidget(TGUIWidget *a_pWidget)
+{
+    NotifyDescendantRemoval(a_pWidget);
+
+    TGUIWidget *pOldParent = a_pWidget->m_pParent;
+    m_oChildren.Remove(a_pWidget);
+
+    a_pWidget->m_pParent = TNULL;
+    a_pWidget->NotifyParentChange(TNULL);
+
+    NotifyDescendantRemoved(a_pWidget, pOldParent);
+}
+
+void TGUIWidget::RemoveAllWidgets()
+{
+    while (!m_oChildren.IsEmpty())
+        RemoveWidget(m_oChildren.Head());
+}
+
+void TGUIWidget::DeleteAllWidgets()
+{
+    while (!m_oChildren.IsEmpty()) {
+        TGUIWidget *pChild = m_oChildren.Head();
+        RemoveWidget(pChild);
+
+        if (pChild)
+            delete pChild;
+    }
+}
+
+void TGUIWidget::SetStyle(TGUIStyle *a_pStyle)
+{
+    InvalidateComponentCache(TFALSE);
+
+    if (!a_pStyle) {
+        m_pStyle = TNULL;
+
+        if (m_pParameters) {
+            DeleteGUIArray(m_pParameters);
+            m_pParameters = TNULL;
+        }
+
+        if (m_pComponentCaches) {
+            DeleteGUIArray(m_pComponentCaches);
+            m_pComponentCaches = TNULL;
+        }
+    } else {
+        if (m_pStyle) {
+            InvalidateComponentCache(TFALSE);
+            m_pStyle = a_pStyle;
+            a_pStyle->ApplyFixedWidgetProperties(this);
+            return;
+        }
+
+        m_pStyle = a_pStyle;
+
+        if (m_pParameters)
+            DeleteGUIArray(m_pParameters);
+
+        m_uiNumParameters = m_pStyle->GetParameterCount();
+
+        if (m_pStyle->GetParameterCount() == 0) {
+            m_pParameters = TNULL;
+        } else {
+            m_pParameters = NewGUIArray<PPropertyValue>(m_pStyle->GetParameterCount());
+            InitParameters(0, m_pStyle->GetParameterCount());
+        }
+
+        if (m_pComponentCaches)
+            DeleteGUIArray(m_pComponentCaches);
+
+        m_pComponentCaches = NewGUIArray<TGUIComponentCache>(a_pStyle->GetWidgetInfo()->GetComponentCount());
+        m_pStyle->ApplyFixedWidgetProperties(this);
+    }
+}
+
+void TGUIWidget::InitParameters(TINT a_iFirst, TINT a_iLast)
+{
+    for (TINT i = a_iFirst; i < a_iLast; i++) {
+        const TClass *pType = m_pStyle->GetParameterInfo(i)->GetType();
+
+        if (pType == &TGUITextureSection::ms_oClass)
+            m_pParameters[i].SetTObject(TNULL);
+        else if (pType == PPropertyValue::TYPE_STRING16)
+            m_pParameters[i].SetString16(TNULL);
+    }
 }
 
 const TGUIPropertySpec *TGUIWidget::FindPropertyInfo(const TPString8 &a_rName) const
@@ -1383,19 +876,6 @@ const TGUIPropertySpec *TGUIWidget::FindPropertyInfo(const TPString8 &a_rName) c
     return TNULL;
 }
 
-const TGUIPropertySpec *TGUIWidget::GetPropertyInfo(TINT a_iIndex) const
-{
-    PropertySet *pProperties = ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties;
-    const TGUIPropertySpec *pSpec;
-
-    if (a_iIndex >= pProperties->Size())
-        pSpec = m_pStyle->GetParameterInfo(a_iIndex - ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties->Size())->m_pSpec;
-    else
-        pSpec = (*((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties)[a_iIndex];
-
-    return pSpec;
-}
-
 TBOOL TGUIWidget::ValidatePropertyInfo(const TGUIPropertySpec *a_pSpec) const
 {
     TBOOL bValid = TFALSE;
@@ -1408,170 +888,352 @@ TBOOL TGUIWidget::ValidatePropertyInfo(const TGUIPropertySpec *a_pSpec) const
     return bValid;
 }
 
-//-----------------------------------------------------------------------------
-// Tree walks
-//-----------------------------------------------------------------------------
-
-TINT TAncestorStack::GetSize() const { return m_iSize; }
-
-TGUIWidget **TAncestorStack::At(TINT a_iIndex)
+void TGUIWidget::SetParameter(TINT a_iIndex, const TWCHAR *a_wszString)
 {
-    TINT iIndex = m_iSize - a_iIndex;
-    if (iIndex < 0)
-        return &m_apWidgets[0];
-    return &m_apWidgets[iIndex];
+    m_pStyle->GetParameterInfo(a_iIndex);
+    m_pParameters[a_iIndex].SetString16(const_cast<TWCHAR *>(a_wszString));
+    InvalidateComponentCache(TFALSE);
 }
 
-TGUIWidget **TAncestorStack::Top()
+void TGUIWidget::SetParameter(TINT a_iIndex, TGUITextureSection *a_pTextureSection)
 {
-    if (Unk7F2685A4(this) == 1)
-        return &m_apWidgets[0];
-    return &m_apWidgets[m_iSize - 1];
+    m_pStyle->GetParameterInfo(a_iIndex);
+    m_pParameters[a_iIndex].SetTObject(a_pTextureSection);
+    InvalidateComponentCache(TFALSE);
 }
 
-TGUIWidget *TGUIWidget::FindCommonAncestor(TGUIWidget *a_pWidget1, TGUIWidget *a_pWidget2)
+void TGUIWidget::SetParameter(TINT a_iIndex, const PPropertyValue &a_rcValue)
 {
-    while (!Unk7F2685A4(&s_oAncestors1))
-        Unk7F2685B4(&s_oAncestors1);
-
-    while (!Unk7F2685A4(&s_oAncestors2))
-        Unk7F2685B4(&s_oAncestors2);
-
-    if (a_pWidget1 == a_pWidget2)
-        return a_pWidget2;
-
-    TGUIWidget *pWidget = a_pWidget1;
-    while (pWidget) {
-        Unk7F268580(&s_oAncestors1, &pWidget);
-        pWidget = pWidget->m_pParent;
-    }
-
-    pWidget = a_pWidget2;
-    while (pWidget) {
-        Unk7F268580(&s_oAncestors2, &pWidget);
-        pWidget = pWidget->m_pParent;
-    }
-
-    TGUIWidget *pCommonAncestor = TNULL;
-    while (!Unk7F2685A4(&s_oAncestors1) && !Unk7F2685A4(&s_oAncestors2)) {
-        TGUIWidget *pAncestor = *s_oAncestors1.Top();
-        if (pAncestor != *s_oAncestors2.Top())
-            return pCommonAncestor;
-
-        pCommonAncestor = pAncestor;
-        Unk7F2685B4(&s_oAncestors1);
-        Unk7F2685B4(&s_oAncestors2);
-    }
-
-    return pCommonAncestor;
-}
-
-void TGUIWidget::WalkUpDownTree(TGUIWidget *a_pFrom, TGUIWidget *a_pTo, t_WalkCallback a_fnUp, t_WalkCallback a_fnDown)
-{
-    if (a_pFrom == a_pTo)
-        return;
-
-    FindCommonAncestor(a_pFrom, a_pTo);
-
-    for (TINT i = s_oAncestors1.GetSize(); i > 0; i--)
-        a_fnUp(*s_oAncestors1.At(i));
-
-    while (!Unk7F2685A4(&s_oAncestors2))
-        a_fnDown(*Unk7F2685B4(&s_oAncestors2));
-
-    while (!Unk7F2685A4(&s_oAncestors1))
-        Unk7F2685B4(&s_oAncestors1);
-}
-
-void TGUIWidget::PackChildren()
-{
-    if (m_pLayoutManager) {
-        m_pLayoutManager->DoPack(this);
-        return;
-    }
-
-    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
-    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
-    for (; it != itEnd; it++)
-        it->Pack();
-}
-
-void TGUIWidget::RecurseTree(t_RecurseCallback a_fnPre, t_RecurseCallback a_fnPost, t_RecurseCallback a_fnFilter,
-                             void *a_pUserData)
-{
-    if (!a_fnFilter || a_fnFilter(this, a_pUserData) == TTRUE) {
-        if (a_fnPre)
-            a_fnPre(this, a_pUserData);
-
-        RecurseTree2(a_fnPre, a_fnPost, a_fnFilter, a_pUserData);
-
-        if (a_fnPost)
-            a_fnPost(this, a_pUserData);
+    if (m_pStyle->GetParameterInfo(a_iIndex)->GetType() == PPropertyValue::TYPE_UNDEF) {
+        m_pParameters[a_iIndex] = a_rcValue;
+    } else {
+        m_pParameters[a_iIndex] = a_rcValue;
+        InvalidateComponentCache(TFALSE);
     }
 }
 
-void TGUIWidget::RecurseTree2(t_RecurseCallback a_fnPre, t_RecurseCallback a_fnPost, t_RecurseCallback a_fnFilter,
-                              void *a_pUserData)
+PPropertyValue TGUIWidget::GetParameter(TINT a_iIndex) const
 {
-    if (a_fnFilter && !a_fnFilter(this, a_pUserData))
-        return;
+    m_pStyle->GetParameterInfo(a_iIndex);
+    return m_pParameters[a_iIndex];
+}
 
-    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
-    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
-    while (it != itEnd) {
-        TGUIWidget *pChild = it;
-        it++;
+void TGUIWidget::SetLayoutManager(TGUILayoutManager *a_pLayoutManager)
+{
+    if (m_pLayoutManager)
+        delete m_pLayoutManager;
 
-        if (a_fnPre)
-            a_fnPre(pChild, a_pUserData);
+    m_pLayoutManager = a_pLayoutManager;
+}
 
-        pChild->RecurseTree2(a_fnPre, a_fnPost, a_fnFilter, a_pUserData);
+TINT TGUIWidget::GetPropertyCount() const
+{
+    if (!m_pStyle)
+        return ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties->Size();
+    return ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties->Size() + m_pStyle->GetParameterCount();
+}
 
-        if (a_fnPost)
-            a_fnPost(pChild, a_pUserData);
+const TGUIPropertySpec *TGUIWidget::GetPropertyInfo(TINT a_iIndex) const
+{
+    PropertySet *pProperties = ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties;
+    const TGUIPropertySpec *pSpec;
+
+    if (a_iIndex >= pProperties->Size())
+        pSpec = m_pStyle->GetParameterInfo(a_iIndex - ((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties->Size())->m_pSpec;
+    else
+        pSpec = (*((TGUIWidgetInfo *)const_cast<TGUIWidget *>(this)->GetWidgetInfo())->m_pProperties)[a_iIndex];
+
+    return pSpec;
+}
+void TGUIWidget::Set_state_property(const PPropertyValue &a_rcValue, TUINT a_uiMask)
+{
+    if (a_rcValue.GetBoolean() == TTRUE)
+        m_uiState |= a_uiMask;
+    else
+        m_uiState &= ~a_uiMask;
+}
+
+PPropertyValue TGUIWidget::Get_state_property(TUINT a_uiMask) const { return PPropertyValue((unsigned char)((m_uiState & a_uiMask) != 0)); }
+
+void TGUIWidget::Set_style_parameter(const PPropertyValue &a_rcValue, TGUIStyleParameterInfo *a_pParameter)
+{
+    if (a_rcValue.GetType() == PPropertyValue::TYPE_STRING16)
+        SetParameter(a_pParameter->GetIndex(), a_rcValue.GetString16());
+    else if (a_rcValue.GetType() == &TGUITextureSection::ms_oClass)
+        SetParameter(a_pParameter->GetIndex(), static_cast<TGUITextureSection *>(a_rcValue.GetTObject()));
+    else if (a_rcValue.GetType() == PPropertyValue::TYPE_UNDEF)
+        SetParameter(a_pParameter->GetIndex(), a_rcValue);
+}
+
+PPropertyValue TGUIWidget::Get_style_parameter(TGUIStyleParameterInfo *a_pParameter) const
+{
+    return GetParameter(a_pParameter->GetIndex());
+}
+
+void TGUIWidget::SetPosition(TINT a_iX, TINT a_iY)
+{
+    if (m_iXPos != a_iX || m_iYPos != a_iY) {
+        m_iXPos = a_iX;
+        m_iYPos = a_iY;
     }
 }
 
-TGUIWidgetAction *TGUIWidget::AddAction(TINT a_iDoodad, const TWCHAR *a_wszLabel, TINT a_iCommand)
+void TGUIWidget::SetSize(TINT a_iWidth, TINT a_iHeight)
 {
-    TGUIWidgetAction *pAction = static_cast<TGUIWidgetAction *>(m_oActions.Begin());
-    while (static_cast<TGenericDList::TNode *>(pAction) != m_oActions.End()) {
-        if (pAction->GetDoodadID() == a_iDoodad) {
-            pAction->SetLabel(a_wszLabel);
-            return pAction;
-        }
-        pAction = static_cast<TGUIWidgetAction *>(pAction->Next());
+    if (m_eSizeModeHoriz != SizeMode_Fixed && m_eSizeModeVert != SizeMode_Fixed) {
+        if (m_iWidth != a_iWidth || m_iHeight != a_iHeight)
+            m_bValidated = TFALSE;
+
+        m_iWidth = a_iWidth;
+        m_iHeight = a_iHeight;
     }
-
-    pAction = new TGUIWidgetAction(a_iDoodad, a_wszLabel, a_iCommand, TTRUE);
-    m_oActions.InsertTail(pAction);
-
-    return pAction;
 }
 
-TGUIWidget *TGUIWidget::HitTestDeepest(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY, TUINT a_uiStateMask,
-                                       TUINT a_uiStateValue)
+TGUIWindow *TGUIWidget::GetWindow()
 {
-    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Tail();
-    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
-    for (; it != itEnd; it--) {
-        TGUIWidget *pChild = it;
-        if ((pChild->m_uiState & a_uiStateMask) == a_uiStateValue && pChild->HitTest(a_iX, a_iY, a_rX, a_rY)) {
-            TGUIWidget *pWidget = pChild->HitTestDeepest(a_rX, a_rY, a_rX, a_rY, a_uiStateMask, a_uiStateValue);
-
-            if (pWidget)
-                return pWidget;
-        }
+    for (TGUIWidget *pWidget = this; pWidget; pWidget = pWidget->m_pParent) {
+        if (pWidget->GetClass()->IsA(&TGUIWindow::ms_oClass))
+            return static_cast<TGUIWindow *>(pWidget);
     }
-
-    if (((TGUIWidgetInfo *)GetWidgetInfo())->GetComponentCount() == 0 ||
-        (m_pStyle && m_pStyle->HitTest(this, a_iX, a_iY, m_uiState, m_pParameters, m_pComponentCaches))) {
-        a_rX = a_iX;
-        a_rY = a_iY;
-        return this;
-    }
-
     return TNULL;
+}
+
+TGUIScreen *TGUIWidget::GetScreen()
+{
+    for (TGUIWidget *pWidget = this; pWidget; pWidget = pWidget->m_pParent) {
+        if (pWidget->GetClass()->IsA(&TGUIScreen::ms_oClass))
+            return static_cast<TGUIScreen *>(pWidget);
+    }
+    return TNULL;
+}
+
+TGUIWidget *TGUIWidget::FindNamedChild(const TPString8 &a_rName) const
+{
+    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
+    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
+    for (; it != itEnd; it++) {
+        if (it->m_strName == a_rName)
+            return it;
+
+        TGUIWidget *pChild = it->FindNamedChild(a_rName);
+        if (pChild)
+            return pChild;
+    }
+    return TNULL;
+}
+
+TBOOL TGUIWidget::IsAncestorOf(const TGUIWidget *a_pWidget) const
+{
+    TBOOL bResult = TFALSE;
+    if (a_pWidget && a_pWidget->IsDescendantOf(this))
+        bResult = TTRUE;
+    return bResult;
+}
+
+TBOOL TGUIWidget::IsDescendantOf(const TGUIWidget *a_pWidget) const
+{
+    for (TGUIWidget *pParent = m_pParent; pParent; pParent = pParent->m_pParent) {
+        if (pParent == a_pWidget)
+            return TTRUE;
+    }
+    return TFALSE;
+}
+
+void TGUIWidget::TransformDeviceToWidget(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY) const
+{
+    if (m_pParent) {
+        m_pParent->TransformDeviceToWidget(a_iX - m_iXPos, a_iY - m_iYPos, a_rX, a_rY);
+        return;
+    }
+
+    a_rX = a_iX - m_iXPos;
+    a_rY = a_iY - m_iYPos;
+}
+
+static inline const TUINT8 &Min8(const TUINT8 &a_rA, const TUINT8 &a_rB) { return (a_rA <= a_rB) ? a_rA : a_rB; }
+
+TGUIWidget *TGUIWidget::AllowsFocus(TGUIWidget *a_pWidget)
+{
+    if (!m_pParent)
+        return TNULL;
+
+    if (!a_pWidget->IsEnabled() || !a_pWidget->IsVisible())
+        return m_pParent->AllowsFocus(this);
+
+    return m_pParent->AllowsFocus(a_pWidget);
+}
+
+//-----------------------------------------------------------------------------
+// State, focus, input
+//-----------------------------------------------------------------------------
+
+void TGUIWidget::RequestFocus() { GetScreen()->ChangeWidgetFocus(this, TFALSE); }
+
+TBOOL TGUIWidget::CanFocus()
+{
+    for (TGUIWidget *pWidget = this; pWidget; pWidget = pWidget->m_pParent) {
+        if (!pWidget->IsEnabled() || !pWidget->IsVisible())
+            return TFALSE;
+    }
+    return TTRUE;
+}
+
+void TGUIWidget::NotifyDescendantAddition(TGUIWidget *a_pWidget)
+{
+    if (m_pParent)
+        m_pParent->NotifyDescendantAddition(a_pWidget);
+}
+
+void TGUIWidget::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
+{
+    if (m_pParent)
+        m_pParent->NotifyDescendantRemoval(a_pWidget);
+}
+
+void TGUIWidget::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pOldParent)
+{
+    if (m_pParent)
+        m_pParent->NotifyDescendantRemoved(a_pWidget, a_pOldParent);
+}
+
+void TGUIWidget::NotifyFocusLost(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) { GetScreen()->Unk7F26734C(this); }
+
+void TGUIWidget::NotifyFocusGained(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) {}
+
+void TGUIWidget::SetState(TUINT a_uiMask, TUINT a_uiValue)
+{
+    TUINT uiOldState = m_uiState;
+    TUINT uiNewState = (uiOldState & ~a_uiMask) | (a_uiValue & a_uiMask);
+    TUINT uiChanged = uiOldState ^ uiNewState;
+    m_uiState = uiNewState;
+
+    const TUINT uiCanFocus = State_Enabled | State_Visible;
+
+    if ((uiOldState & uiCanFocus) == uiCanFocus) {
+        if ((uiNewState & uiCanFocus) != uiCanFocus) {
+            TGUIScreen *pScreen = GetScreen();
+            if (pScreen)
+                pScreen->NotifyDescendantCantFocus(this);
+        }
+    } else if ((uiNewState & uiCanFocus) == uiCanFocus && CanFocus()) {
+        TGUIScreen *pScreen = GetScreen();
+        if (pScreen)
+            pScreen->NotifyDescendantCanFocus(this);
+    }
+
+    if (uiChanged == 0)
+        return;
+
+    InvalidateComponentCache(TFALSE);
+
+    for (TGenericDList::TNode *pNode = m_oStateSlaves.Begin(); pNode != m_oStateSlaves.End(); pNode = pNode->Next()) {
+        StateSlaveInfo *pInfo = static_cast<StateSlaveInfo *>(pNode);
+        TUINT uiSlaveChanged = pInfo->m_uiMask & uiChanged;
+        uiSlaveChanged &= m_uiState ^ pInfo->m_pSlave->m_uiState;
+
+        if (uiSlaveChanged != 0) {
+            pInfo->m_pSlave->SetState(uiSlaveChanged, m_uiState & uiSlaveChanged);
+            pInfo->m_pSlave->NotifySlaveStateChanged(this, uiSlaveChanged);
+        }
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Properties
+//-----------------------------------------------------------------------------
+
+void TGUIWidget::AddStateSlave(TGUIWidget *a_pSlave, TUINT a_uiMask)
+{
+    for (TGenericDList::TNode *pNode = m_oStateSlaves.Begin(); pNode != m_oStateSlaves.End(); pNode = pNode->Next()) {
+        StateSlaveInfo *pInfo = static_cast<StateSlaveInfo *>(pNode);
+        if (pInfo->m_pSlave == a_pSlave) {
+            pInfo->m_uiMask |= a_uiMask;
+            return;
+        }
+    }
+
+    StateSlaveInfo *pSlave = new StateSlaveInfo();
+    pSlave->m_pSlave = a_pSlave;
+    pSlave->m_uiMask = a_uiMask;
+    m_oStateSlaves.InsertTail(pSlave);
+}
+void TGUIWidget::NotifySlaveStateChanged(TGUIWidget *a_pMaster, TUINT a_uiChangedMask) {}
+TBOOL TGUIWidget::OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+{
+    TGUIWidgetInputEvent oEvent;
+    oEvent.m_pEvent = a_pEvent;
+    oEvent.m_bHandled = TFALSE;
+    m_oInputEmitter.Throw(oEvent);
+
+    if (oEvent.m_bHandled)
+        return TTRUE;
+
+    TINT iDoodad = a_pEvent->m_iDoodad;
+    for (TGenericDList::TNode *pNode = m_oActions.Begin(); pNode != m_oActions.End(); pNode = pNode->Next()) {
+        TGUIWidgetAction *pAction = static_cast<TGUIWidgetAction *>(pNode);
+        if (pAction->GetDoodadID() != iDoodad)
+            continue;
+
+        if (pAction->IsEnabled() && pAction->GetLabel()) {
+            GetScreen()->m_pInputContext->FireWidgetAction(this, pAction);
+            pAction->Throw(this);
+        }
+
+        return TTRUE;
+    }
+
+    return TFALSE;
+}
+TBOOL TGUIWidget::OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+{
+    TGUIWidgetInputEvent oEvent;
+    oEvent.m_pEvent = a_pEvent;
+    oEvent.m_bHandled = TFALSE;
+    m_oInputEmitter.Throw(oEvent);
+
+    return oEvent.m_bHandled != 0;
+}
+TBOOL TGUIWidget::OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+{
+    TGUIWidgetInputEvent oEvent;
+    oEvent.m_pEvent = a_pEvent;
+    oEvent.m_bHandled = TFALSE;
+    m_oInputEmitter.Throw(oEvent);
+
+    return oEvent.m_bHandled != 0;
+}
+TBOOL TGUIWidget::OnButtonHit(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+{
+    TGUIWidgetInputEvent oEvent;
+    oEvent.m_pEvent = a_pEvent;
+    oEvent.m_bHandled = TFALSE;
+    m_oInputEmitter.Throw(oEvent);
+
+    return oEvent.m_bHandled != 0;
+}
+
+TBOOL TGUIWidget::OnAxisMove(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+{
+    TGUIWidgetInputEvent oEvent;
+    oEvent.m_pEvent = a_pEvent;
+    oEvent.m_bHandled = TFALSE;
+    m_oInputEmitter.Throw(oEvent);
+
+    return oEvent.m_bHandled != 0;
+}
+
+TBOOL TGUIWidget::OnPointerMove(TINT a_iX, TINT a_iY) { return TFALSE; }
+
+TBOOL TGUIWidget::OnPointerEnter()
+{
+    SetState(State_Rollover, State_Rollover);
+    return TFALSE;
+}
+
+TBOOL TGUIWidget::OnPointerExit()
+{
+    SetState(State_Rollover, 0);
+    return TFALSE;
 }
 
 TGUIWidget *TGUIWidget::Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget *a_pFrom)
@@ -1628,6 +1290,293 @@ TGUIWidget *TGUIWidget::Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget 
             return pWidget;
     }
 }
+TBOOL TGUIWidget::OnPaint(TGUIDisplayContext *a_pDisplayContext)
+{
+    if (m_pStyle)
+        m_pStyle->Paint(a_pDisplayContext, this, m_uiState, m_pParameters, m_pComponentCaches);
+
+    TGUIWidgetPaintEvent oEvent;
+    oEvent.m_pDisplayContext = a_pDisplayContext;
+    m_oPaintEmitter.Throw(oEvent);
+
+    return TFALSE;
+}
+TBOOL TGUIWidget::HitTest(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY)
+{
+    TINT iX = a_iX - m_iXPos;
+    TINT iY = a_iY - m_iYPos;
+
+    if (iX >= 0 && iX < m_iWidth && iY >= 0 && iY < m_iHeight) {
+        a_rX = iX;
+        a_rY = iY;
+        return TTRUE;
+    }
+    return TFALSE;
+}
+TGUIWidget *TGUIWidget::HitTestDeepest(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY, TUINT a_uiStateMask,
+                                       TUINT a_uiStateValue)
+{
+    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Tail();
+    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
+    for (; it != itEnd; it--) {
+        TGUIWidget *pChild = it;
+        if ((pChild->m_uiState & a_uiStateMask) == a_uiStateValue && pChild->HitTest(a_iX, a_iY, a_rX, a_rY)) {
+            TGUIWidget *pWidget = pChild->HitTestDeepest(a_rX, a_rY, a_rX, a_rY, a_uiStateMask, a_uiStateValue);
+
+            if (pWidget)
+                return pWidget;
+        }
+    }
+
+    if (((TGUIWidgetInfo *)GetWidgetInfo())->GetComponentCount() == 0 ||
+        (m_pStyle && m_pStyle->HitTest(this, a_iX, a_iY, m_uiState, m_pParameters, m_pComponentCaches))) {
+        a_rX = a_iX;
+        a_rY = a_iY;
+        return this;
+    }
+
+    return TNULL;
+}
+TGUIWidgetAction *TGUIWidget::AddAction(TINT a_iDoodad, const TWCHAR *a_wszLabel, TINT a_iCommand)
+{
+    TGUIWidgetAction *pAction = static_cast<TGUIWidgetAction *>(m_oActions.Begin());
+    while (static_cast<TGenericDList::TNode *>(pAction) != m_oActions.End()) {
+        if (pAction->GetDoodadID() == a_iDoodad) {
+            pAction->SetLabel(a_wszLabel);
+            return pAction;
+        }
+        pAction = static_cast<TGUIWidgetAction *>(pAction->Next());
+    }
+
+    pAction = new TGUIWidgetAction(a_iDoodad, a_wszLabel, a_iCommand, TTRUE);
+    m_oActions.InsertTail(pAction);
+
+    return pAction;
+}
+void TGUIWidget::WalkUpDownTree(TGUIWidget *a_pFrom, TGUIWidget *a_pTo, t_WalkCallback a_fnUp, t_WalkCallback a_fnDown)
+{
+    if (a_pFrom == a_pTo)
+        return;
+
+    FindCommonAncestor(a_pFrom, a_pTo);
+
+    for (TINT i = s_oAncestors1.Count(); i > 0; i--)
+        a_fnUp(s_oAncestors1.At(i));
+
+    while (!s_oAncestors2.IsEmpty())
+        a_fnDown(s_oAncestors2.Pop());
+
+    while (!s_oAncestors1.IsEmpty())
+        s_oAncestors1.Pop();
+}
+TGUIWidget *TGUIWidget::FindCommonAncestor(TGUIWidget *a_pWidget1, TGUIWidget *a_pWidget2)
+{
+    while (!s_oAncestors1.IsEmpty())
+        s_oAncestors1.Pop();
+
+    while (!s_oAncestors2.IsEmpty())
+        s_oAncestors2.Pop();
+
+    if (a_pWidget1 == a_pWidget2)
+        return a_pWidget2;
+
+    TGUIWidget *pWidget = a_pWidget1;
+    while (pWidget) {
+        s_oAncestors1.Push(pWidget);
+        pWidget = pWidget->m_pParent;
+    }
+
+    pWidget = a_pWidget2;
+    while (pWidget) {
+        s_oAncestors2.Push(pWidget);
+        pWidget = pWidget->m_pParent;
+    }
+
+    TGUIWidget *pCommonAncestor = TNULL;
+    while (!s_oAncestors1.IsEmpty() && !s_oAncestors2.IsEmpty()) {
+        TGUIWidget *pAncestor = s_oAncestors1.Top();
+        if (pAncestor != s_oAncestors2.Top())
+            return pCommonAncestor;
+
+        pCommonAncestor = pAncestor;
+        s_oAncestors1.Pop();
+        s_oAncestors2.Pop();
+    }
+
+    return pCommonAncestor;
+}
+void TGUIWidget::InvalidateComponentCache(TBOOL a_bRecurse)
+{
+    if (m_pStyle) {
+        for (TINT i = 0; i < ((TGUIWidgetInfo *)GetWidgetInfo())->GetComponentCount(); i++)
+            m_pComponentCaches[i].Invalidate();
+    }
+
+    if (a_bRecurse == TTRUE) {
+        TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
+        TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
+        for (; it != itEnd; it++)
+            it->InvalidateComponentCache(a_bRecurse);
+    }
+}
+void TGUIWidget::Unknown_0x40Children()
+{
+    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
+    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
+    for (; it != itEnd; it++)
+        it->Unknown_0x40();
+}
+void TGUIWidget::PackChildren()
+{
+    if (m_pLayoutManager) {
+        m_pLayoutManager->DoPack(this);
+        return;
+    }
+
+    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
+    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
+    for (; it != itEnd; it++)
+        it->Pack();
+}
+
+void TGUIWidget::RecurseTree(t_RecurseCallback a_fnPre, t_RecurseCallback a_fnPost, t_RecurseCallback a_fnFilter,
+                             void *a_pUserData)
+{
+    if (!a_fnFilter || a_fnFilter(this, a_pUserData) == TTRUE) {
+        if (a_fnPre)
+            a_fnPre(this, a_pUserData);
+
+        RecurseTree2(a_fnPre, a_fnPost, a_fnFilter, a_pUserData);
+
+        if (a_fnPost)
+            a_fnPost(this, a_pUserData);
+    }
+}
+
+void TGUIWidget::RecurseTree2(t_RecurseCallback a_fnPre, t_RecurseCallback a_fnPost, t_RecurseCallback a_fnFilter,
+                              void *a_pUserData)
+{
+    if (a_fnFilter && !a_fnFilter(this, a_pUserData))
+        return;
+
+    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
+    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
+    while (it != itEnd) {
+        TGUIWidget *pChild = it;
+        it++;
+
+        if (a_fnPre)
+            a_fnPre(pChild, a_pUserData);
+
+        pChild->RecurseTree2(a_fnPre, a_fnPost, a_fnFilter, a_pUserData);
+
+        if (a_fnPost)
+            a_fnPost(pChild, a_pUserData);
+    }
+}
+
+void TGUIWidget::RemoveFocus()
+{
+    SetState(State_Focused, 0);
+
+    TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
+    TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
+    for (; it != itEnd; it++)
+        it->RemoveFocus();
+}
+
+void TGUIWidget::NotifyStyleChanged()
+{
+    TUINT8 uiNumParameters = m_pStyle->GetParameterCount();
+
+    if (uiNumParameters == 0) {
+        if (m_pParameters)
+            DeleteGUIArray(m_pParameters);
+    } else if (m_uiNumParameters != uiNumParameters) {
+        PPropertyValue *pParameters = NewGUIArray<PPropertyValue>(uiNumParameters);
+        TINT i = 0;
+
+        for (; i < Min8(m_uiNumParameters, uiNumParameters); i++) {
+            if (m_pParameters[i].CanBeType(m_pStyle->GetParameterInfo(i)->GetType()))
+                pParameters[i] = m_pParameters[i];
+            else
+                InitParameters(i, 1);
+        }
+
+        DeleteGUIArray(m_pParameters);
+        m_pParameters = pParameters;
+        m_uiNumParameters = uiNumParameters;
+
+        if (i < uiNumParameters)
+            InitParameters(i, uiNumParameters);
+    }
+
+    InvalidateComponentCache(TFALSE);
+}
+
+//-----------------------------------------------------------------------------
+// TGUIDeserialisable
+//-----------------------------------------------------------------------------
+
+void TGUIWidget::Set_name_property(const PPropertyValue &a_rcValue) { m_strName = a_rcValue.GetTPString8(); }
+
+PPropertyValue TGUIWidget::Get_name_property() const { return PPropertyValue(m_strName); }
+
+void TGUIWidget::Set_xpos_property(const PPropertyValue &a_rcValue) { m_iXPos = a_rcValue.GetInteger(); }
+
+PPropertyValue TGUIWidget::Get_xpos_property() const { return PPropertyValue((TINT)m_iXPos); }
+
+void TGUIWidget::Set_ypos_property(const PPropertyValue &a_rcValue) { m_iYPos = a_rcValue.GetInteger(); }
+
+PPropertyValue TGUIWidget::Get_ypos_property() const { return PPropertyValue((TINT)m_iYPos); }
+
+void TGUIWidget::Set_width_property(const PPropertyValue &a_rcValue)
+{
+    if (m_iWidth != a_rcValue.GetInteger())
+        m_bValidated = TFALSE;
+
+    m_iWidth = a_rcValue.GetInteger();
+}
+
+PPropertyValue TGUIWidget::Get_width_property() const { return PPropertyValue((TINT)m_iWidth); }
+
+//-----------------------------------------------------------------------------
+// Properties of the class and of the style's parameters
+//-----------------------------------------------------------------------------
+
+void TGUIWidget::Set_height_property(const PPropertyValue &a_rcValue)
+{
+    if (m_iHeight != a_rcValue.GetInteger())
+        m_bValidated = TFALSE;
+
+    m_iHeight = a_rcValue.GetInteger();
+}
+
+PPropertyValue TGUIWidget::Get_height_property() const { return PPropertyValue((TINT)m_iHeight); }
+
+void TGUIWidget::Set_sizemode_horiz_property(const PPropertyValue &a_rcValue) { m_eSizeModeHoriz = (SizeMode)a_rcValue.GetInteger(); }
+
+PPropertyValue TGUIWidget::Get_sizemode_horiz_property() const { return PPropertyValue((TINT)m_eSizeModeHoriz); }
+
+//-----------------------------------------------------------------------------
+// Tree walks
+//-----------------------------------------------------------------------------
+
+void TGUIWidget::Set_sizemode_vert_property(const PPropertyValue &a_rcValue) { m_eSizeModeVert = (SizeMode)a_rcValue.GetInteger(); }
+
+PPropertyValue TGUIWidget::Get_sizemode_vert_property() const { return PPropertyValue((TINT)m_eSizeModeVert); }
+
+void TGUIWidget::Set_placemode_property(const PPropertyValue &a_rcValue) { m_ePlaceMode = (PlaceMode)a_rcValue.GetInteger(); }
+
+PPropertyValue TGUIWidget::Get_placemode_property() const { return PPropertyValue((TINT)m_ePlaceMode); }
+
+void TGUIWidget::Set_alpha_property(const PPropertyValue &a_rcValue) { m_fAlpha = a_rcValue.GetFloat(); }
+
+PPropertyValue TGUIWidget::Get_alpha_property() const { return PPropertyValue(m_fAlpha); }
+
+void TGUIWidget::Set_animsync_property(const PPropertyValue &a_rcValue) { m_fAnimSync = a_rcValue.GetFloat(); }
+
+PPropertyValue TGUIWidget::Get_animsync_property() const { return PPropertyValue(m_fAnimSync); }
 
 // A function the original linker dropped left 0.0f and 1.0f here.
 static TSTRIPPED TFLOAT TGUIWidget_StrippedConstants(TBOOL a_bUnk)
@@ -1640,6 +1589,17 @@ static inline void InsertStateVar(TGUIWidgetInfo *a_pWidgetInfo, const TGUIState
     TBOOL bNotUnique;
     TSortedArray<TGUIStateVarInfo, TGUIStateVarInfo::Comparator> &rStateVars = a_pWidgetInfo->m_aStateVars;
     rStateVars.Insert(rStateVars.FindInsertionPoint(a_rcInfo, bNotUnique), a_rcInfo);
+}
+
+TPString8 *TGUIWidget::GetDirectionName(NeighbourDirection a_eDirection) { return ms_aDirectionNames[a_eDirection].m_pName; }
+
+TGUIWidget::NeighbourDirection TGUIWidget::GetDirectionEnum(const TPString8 &a_rName)
+{
+    for (TINT i = 0; i < NeighbourDirection_NUMOF; i++) {
+        if (*ms_aDirectionNames[i].m_pName == a_rName)
+            return (NeighbourDirection)i;
+    }
+    return NeighbourDirection_NUMOF;
 }
 
 void TGUIWidget::DeclareStateVar(const TClass *a_pClass, const TCHAR *a_szName, TUINT a_uiMask,
@@ -1665,18 +1625,33 @@ void TGUIWidget::DeclareStateVar(const TClass *a_pClass, const TCHAR *a_szName, 
     static_cast<OrderedPropertySet *>(a_pOrderedSet)->Push(pSpec);
 }
 
-TPString8 *TGUIWidget::GetDirectionName(NeighbourDirection a_eDirection) { return ms_apDirectionNames[a_eDirection]; }
-
-TGUIWidget::NeighbourDirection TGUIWidget::GetDirectionEnum(const TPString8 &a_rName)
-{
-    for (TINT i = 0; i < NeighbourDirection_NUMOF; i++) {
-        if (*ms_apDirectionNames[i] == a_rName)
-            return (NeighbourDirection)i;
-    }
-    return NeighbourDirection_NUMOF;
-}
-
 //-----------------------------------------------------------------------------
 // The class
 //-----------------------------------------------------------------------------
 
+// Inline in the original: the virtual functions defined in the class are
+// emitted after the static initialiser.
+inline void *TGUIWidget::GetWidgetInfo() { return &ms_oWidgetInfo; }
+inline TBOOL TGUIWidget::ManagesChildren() const { return TFALSE; }
+inline TBOOL TGUIWidget::AllowsChildren() const { return TFALSE; }
+inline TBOOL TGUIWidget::AcceptsFocus() const { return TFALSE; }
+inline void TGUIWidget::Pack() {}
+
+inline TGUIStateVarSpec::~TGUIStateVarSpec() {}
+
+inline TGUIPropertySpec *TGUIStateVarSpec::Clone() const { return new TGUIStateVarSpec(*this); }
+
+inline void TGUIStateVarSpec::set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
+{
+    (a_pObject->*m_fnSet)(a_rcValue, m_uiMask);
+}
+
+inline PPropertyValue TGUIStateVarSpec::get(const TGUIDeserialisable *a_pObject) const
+{
+    return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnGet)(m_uiMask);
+}
+
+inline TBOOL TGUIStateVarSpec::validate(const TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
+{
+    return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnValidate)(a_rcValue, m_uiMask);
+}

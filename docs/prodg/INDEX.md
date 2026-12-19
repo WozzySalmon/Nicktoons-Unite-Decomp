@@ -10,9 +10,9 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 
 | File | Rules | Lines | Size | Covers |
 |---|---:|---:|---:|---|
-| [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 347 | 22.2 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
+| [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 357 | 22.9 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 751 | 45.2 KB | Constructors, destructors, and by-value ABI |
-| [`rodata_linker.md`](rodata_linker.md) | 90 | 728 | 44.6 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
+| [`rodata_linker.md`](rodata_linker.md) | 90 | 737 | 45.2 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 533 | 36.1 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1565 | 97.6 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 402 | 25.7 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
@@ -60,6 +60,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:298` — a non-virtual after the static initialiser called with `bl`: an `inline` defined after its caller; the post-initialiser inlines follow definition order
 - `class_vtables_templates.md:313` — `addi rX,this,0x10` kept for a base not at offset 0 (AEnemy's ANTCharEntity): a local base pointer; `mr` copy = declared after an implicit use; a branch-only copy = a branch-local pointer
 - `class_vtables_templates.md:329` — Hand-written per-type vector classes whose functions fnorder shows among a template's instances: make them `T2DynamicVector<T>` instances (first-use order across all instances, vtable order too)
+- `class_vtables_templates.md:348` — a small function before a unit's static initialiser that another unit calls: a `-frepo` template instance (TGUIScreen/TGUIWidget widget stack)
 
 ### [`ctors_dtors_abi.md`](ctors_dtors_abi.md) — Constructors, destructors, and by-value ABI
 
@@ -261,11 +262,12 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:674` — array of string pointers in `.data` (exit 99): file-static array plus the unit's `.data` split
 - `rodata_linker.md:683` — `.bss`/`.sbss` order: constructed objects first, then PODs, each in definition order
 - `rodata_linker.md:690` — bare `li r0,N; mtctr; bdnz` in the static initialiser: an N-entry array of a class with an empty constructor
+- `rodata_linker.md:693` — a `stw`/`stwu` chain of constant addresses into a `.bss` array in the static initialiser: an array of a class with a constructor and an initializer list
 - `rodata_linker.md:690` — a 12-byte `.sdata` label is several objects (`.sdata` takes 8 bytes or less)
-- `rodata_linker.md:697` — `ms_pSingleton` first in `.sdata`: explicit specialisation, defined after `GetClass`
-- `rodata_linker.md:703` — template copies in the original order: template members in the header, not explicit specialisations in the unit
-- `rodata_linker.md:713` — an empty inline constructor standing in for the real out-of-line one is emitted as a 4-byte `blr`: declare the real constructor and destructor
-- `rodata_linker.md:720` — a `.sdata` pointer to a unit string is a global defined in the unit (check_link `needs lbl_8009...` from the auto `.sdata` split)
+- `rodata_linker.md:706` — `ms_pSingleton` first in `.sdata`: explicit specialisation, defined after `GetClass`
+- `rodata_linker.md:712` — template copies in the original order: template members in the header, not explicit specialisations in the unit
+- `rodata_linker.md:722` — an empty inline constructor standing in for the real out-of-line one is emitted as a 4-byte `blr`: declare the real constructor and destructor
+- `rodata_linker.md:729` — a `.sdata` pointer to a unit string is a global defined in the unit (check_link `needs lbl_8009...` from the auto `.sdata` split)
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 

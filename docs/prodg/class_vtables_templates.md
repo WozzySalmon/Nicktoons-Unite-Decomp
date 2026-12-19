@@ -345,3 +345,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   vtable order at once, and the unit linked. When `tools/fnorder.py` shows
   template instances interleaved with hand-written members, try the
   template.
+- **A small function just before a unit's static initialiser that another
+  unit calls** is a template instance too: `-frepo` gave it to the first
+  unit and the others call that copy. TGUIScreen's focus path and
+  TGUIWidget's two ancestor stacks are one class template
+  (`TUnk8012DFF4<TGUIWidget *, 32>`, members defined outside the class):
+  `Push`, `IsEmpty` and `Pop` sit before TGUIScreen's initialiser,
+  `Count`, `At` and `Top` before TGUIWidget's, and TGUIWidget's `Top`
+  calls TGUIScreen's `IsEmpty`. Written as free functions and a struct
+  with members, they came out in source order and TGUIWidget could not
+  link.

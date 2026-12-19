@@ -933,7 +933,7 @@ config.libs = [
             Object(Matching, "game/Unk7F238680.cpp"),
             Object(Matching, "game/ASSeq.cpp"),
             Object(Matching, "game/AGhostPirate.cpp"),
-            Object(NonMatching, "game/TGUIWidget.cpp"),
+            Object(Matching, "game/TGUIWidget.cpp"),
             Object(NonMatching, "game/TGUIWindow.cpp"),
             Object(Matching, "game/APropSprinkler.cpp"),
             Object(NonMatching, "game/AWeaponGhostWail.cpp"),

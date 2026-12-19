@@ -690,6 +690,15 @@ look at what is missing, extra, or in another order:
 - **A bare `li r0,N; mtctr; bdnz` loop in the static initialiser** is the
   construction of an N-entry array whose class has an empty inline
   constructor (AModelLoader's 100-entry material table), not a delay loop.
+- **A `stw`/`stwu` chain of constant addresses into a `.bss` array in the
+  static initialiser** (`addi rX,r13,lbl` or `lis/addi` values, then
+  `stwu rX,4(rP)`) is an array whose initializer list GCC 2.95 could not
+  emit as data: an array of a class with a constructor
+  (`T a[6] = { &x, &y, ... }`, the constructor taking the pointer), or an
+  element that is a function call. A pointer array whose elements are all
+  addresses (`&x`, casts, static members, aggregates holding references)
+  is constant and goes to `.data` instead. TGUIWidget's direction names
+  (`lbl_8012E3E0`): an array of a one-pointer class with a constructor.
 - **A 12-byte `.sdata` label:** `.sdata` only takes objects of 8 bytes or
   less, so a 12-byte dtk label there is more than one object. AModelLoader's
   `lbl_80195894` holds two string pointers (its loop reads `i <= 1`) and then

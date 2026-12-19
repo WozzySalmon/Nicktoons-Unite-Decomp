@@ -4723,6 +4723,9 @@ game/TGUIWidget.cpp:
 	.ctors      start:0x7F3150F4 end:0x7F3150F8
 	.dtors      start:0x7F3159A0 end:0x7F3159A4
 	.rodata     start:0x800AB7D8 end:0x800ABD40
+	.data       start:0x800B8544 end:0x800B8550
+	.bss        start:0x8012E244 end:0x8012E3F8
+	.sdata      start:0x80195F8C end:0x80195FB0
 
 game/TGUIWindow.cpp:
 	.vmtext     start:0x7F276650 end:0x7F279570
