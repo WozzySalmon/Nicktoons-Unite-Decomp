@@ -52,17 +52,16 @@ void AModelLoader::Unk7F060754(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
     for (TINT iMesh = 0; iMesh < iNumMeshes; iMesh++) {
         TCHAR szName[0x80];
         TMaterial *apVariants[2];
+        // The null start is a dead store until flow deletes it, but
+        // the loop pass counts it: the loop is then big enough (72 RTL
+        // insns) that the format string's lis stays inside it, as in
+        // the original. See docs/prodg/loops_branches_sched.md.
+        TMaterial *pMaterial = TNULL;
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
         TUnkFXMeshData *pData = static_cast<TUnkFXMeshData *>(a_pTRB->GetSymbolAddress(szName));
         AFXMesh *pMesh = pShader->CreateMesh(0);
         static_cast<AFXMeshHAL *>(pMesh)->Unk7F050EBC(pData);
-        TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
-        // DUMMYLOCAL: the original's loop is one RTL insn bigger when the loop
-        // pass runs (72 insns in pass 2, here 71), so it leaves the format
-        // string's lis in the loop. TINT iStage = 0; TINT iNumTextures = 1;
-        // before the if, passed to the setters, matches (the dead set of
-        // iStage is the extra insn), but locals that only hold a constant
-        // count as dummy temporaries. See docs/prodg/loops_branches_sched.md.
+        pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
         if (pMaterial == TNULL) {
             pMaterial = pShader->CreateMaterial(0);
             static_cast<AFXMaterial *>(pMaterial)->Create(0);

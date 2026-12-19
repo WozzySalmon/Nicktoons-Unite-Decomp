@@ -197,7 +197,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   That form is not kept: locals that only hold a constant are dummy
   temporaries (`// DUMMYLOCAL:` marks the spot). Use it to measure how many
   insns the original's loop had, then look for the natural code that
-  gives them. A literal `1` passed to an inline setter
+  gives them. Here it was a null initializer on a real variable:
+  `TMaterial *pMaterial = TNULL;` at the top of the loop body, assigned
+  from the lookup later, is the same kind of dead set (the variable has
+  other uses, so `delete_trivially_dead_insns` after CSE keeps it, and only
+  flow's life analysis deletes it), and both functions verify with it
+  (`TNULL` starts on `pData` or `pMesh` work too). So when a loop is one or
+  two insns short, try `= TNULL` / `= 0` on a pointer or counter that the
+  body assigns later. A literal `1` passed to an inline setter
   (`SetTextureNum(1)`) already lives 3 insns (the inline parameter's
   copy), enough to be moved where a plain store's `1` (lifetime 1) is not.
   The same goes for call arguments: AVlad's summon loop (`Unk7F0F0EF8`,
