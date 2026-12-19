@@ -213,8 +213,9 @@ void TUnk7F1E5D34::Unk7F1E621C(TFLOAT a_fDeltaTime)
             m_afTwist[i] -= g_fTwoPi;
         oSpin.Unk7F2932B8(m_afTwist[i]);
 
+        TMatrix44 &rRing = m_aRings[i];
         TMatrix44 oRing = Multiply(oHead, oSpin);
-        m_aRings[i] = oRing;
+        rRing = oRing;
         m_aRings[i].Unk7F293218(g_fHalfPi);
         if (m_apOrbits[i])
             m_apOrbits[i]->m_vUnk10 = m_aRings[i].GetTranslation();

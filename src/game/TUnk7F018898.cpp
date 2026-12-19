@@ -65,13 +65,23 @@ TBOOL TUnk7F018898::OnAttach()
     return TTRUE;
 }
 
+template <class T>
+static inline void ResetArray(TArray<T> &a_rArray, TINT a_iCapacity)
+{
+    a_rArray.FreeData();
+    if (a_iCapacity > 0) {
+        a_rArray.m_pData = new T[a_iCapacity];
+        a_rArray.m_iNumAllocElements = a_iCapacity;
+    }
+}
+
 void TUnk7F018898::OnDetach()
 {
     for (TArray<TUnk7F20E260 *>::Iterator it = m_oVector24.Begin(); it != m_oVector24.End(); ++it) {
         (*it)->RemoveFromParent();
         delete *it;
     }
-    m_oVector24.FreeData();
+    ResetArray(m_oVector24, 0);
     m_pUnk20 = TNULL;
 
     for (TArray<TextPair>::Iterator it = m_oVector38.Begin(); it != m_oVector38.End(); ++it) {
@@ -86,7 +96,7 @@ void TUnk7F018898::OnDetach()
             it->m_pShadow = TNULL;
         }
     }
-    m_oVector38.FreeData();
+    ResetArray(m_oVector38, 0);
     m_pPair34 = TNULL;
 }
 

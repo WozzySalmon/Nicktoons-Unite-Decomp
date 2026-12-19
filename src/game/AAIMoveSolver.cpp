@@ -90,7 +90,7 @@ TBOOL AAIMoveSolver::Solve(ConstraintList &a_rSuggestions, TFLOAT &a_rfSolution)
 
         for (TINT j = 0; j <= iNumSteps; j++) {
             TINT iDist = iOffset - j;
-            TFLOAT fWeight;
+            TFLOAT fWeight = 0.0f;
 
             if (!(pCur->m_fWeight <= 0.0f)) {
                 TFLOAT fFalloff = TFLOAT(iDist < 0 ? -iDist : iDist) * 0.0016666668f;
