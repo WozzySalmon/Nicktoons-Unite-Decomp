@@ -67,15 +67,8 @@ public:
     NameMap m_oNames;           // 0x18
 };
 
-// Loads each sound from its own file in a directory (0x34 bytes; the code is
-// in game/Unk7F044684.cpp).
-class ASoundBankDir : public ASoundBank {
-public:
-    virtual ~ASoundBankDir();
-    ASoundBankDir(const TPString8 &a_rName, const TPString8 &a_rPath);
-    virtual TINT LoadSounds();
-    virtual TINT UnloadSounds();
-};
+// Defined in this order so that game/Unk7F044684.cpp writes the vtables in
+// the original's order (ProDG writes them in reverse definition order).
 
 // Opens a bank's sounds from a stream file.
 class ASoundBankFile : public ASoundBank {
@@ -104,6 +97,16 @@ public:
     virtual TINT UnloadSounds();
     virtual TINT GetHandle(TINT a_iIndex, TINT a_iUnk);
     virtual void Release(TINT a_iIndex);
+};
+
+// Loads each sound from its own file in a directory (0x34 bytes; the code is
+// in game/Unk7F044684.cpp).
+class ASoundBankDir : public ASoundBank {
+public:
+    virtual ~ASoundBankDir();
+    ASoundBankDir(const TPString8 &a_rName, const TPString8 &a_rPath);
+    virtual TINT LoadSounds();
+    virtual TINT UnloadSounds();
 };
 
 #endif
