@@ -116,15 +116,13 @@ TBOOL PPropertyWriter::PutNewLine()
     return BufferCPrintf("\n") >= 0;
 }
 
+// OpenBarnyard's checks, each group of returns written as one condition: the
+// original's jumps go straight to one shared "return TTRUE" (the first
+// a_iLength == -1 compare is then kept in cr3 for the later test). The loops
+// index the character table as character + table.
 TBOOL PPropertyWriter::string_needs_quotes(const TCHAR *a_szString, TINT a_iLength) const
 {
-    if (a_iLength == -1 && *a_szString == '\0')
-        return TTRUE;
-
-    if (a_iLength == 0)
-        return TTRUE;
-
-    if (!(lbl_800B6591[(TINT8)*a_szString] & 3))
+    if ((a_iLength == -1 && *a_szString == '\0') || a_iLength == 0 || !(lbl_800B6591[(TINT8)*a_szString] & 3))
         return TTRUE;
 
     if (TStringManager::String8Compare(a_szString, "true", -1) == 0)
@@ -133,25 +131,19 @@ TBOOL PPropertyWriter::string_needs_quotes(const TCHAR *a_szString, TINT a_iLeng
     if (TStringManager::String8Compare(a_szString, "false", -1) == 0)
         return TTRUE;
 
-    const TCHAR *pcChar = a_szString;
-
     if (a_iLength == -1) {
+        const TCHAR *pcChar = a_szString;
         for (; *pcChar != '\0'; pcChar++) {
-            if (TINT8(*pcChar) < 0)
-                return TTRUE;
-
-            if (!(lbl_800B6591[(TINT8)*pcChar] & 7) && *pcChar != '_')
+            if (TINT8(*pcChar) < 0 || (!(*((TINT8)*pcChar + lbl_800B6591) & 7) && *pcChar != '_'))
                 return TTRUE;
         }
 
         return TFALSE;
     }
 
+    const TCHAR *pcChar = a_szString;
     while (a_iLength > 0) {
-        if (TINT8(*pcChar) < 0)
-            return TTRUE;
-
-        if (!(lbl_800B6591[(TINT8)*pcChar] & 7) && *pcChar != '_')
+        if (TINT8(*pcChar) < 0 || (!(*((TINT8)*pcChar + lbl_800B6591) & 7) && *pcChar != '_'))
             return TTRUE;
 
         pcChar++;

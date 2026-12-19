@@ -1497,3 +1497,19 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   loop, one instruction more). TModel::LoadTRB(): `Data()[k]` for every
   group access matched it, including the `lwzux` of the name and the
   base-first `add` of SetSize's `this`.
+
+## Several early `return TTRUE` checks written as one condition
+
+- **A compare reused from a callee-saved CR field (`cmpwi cr3,rX,-1`
+  early, a bare `bne cr3` after calls) where ours compares again, and
+  early returns that jump straight to one shared `li r3,1; b exit`:** the
+  source had the checks in one `||` condition (`if ((n == -1 && *s == 0)
+  || n == 0 || !(table[c] & 3)) return TTRUE;`). Separate `if`s jump to
+  the next check's label from two places, so that label has two uses and
+  CSE's jump following stops there; with `||` the `&&` part falls into
+  the next test, CSE follows the jump, and the later `n == -1` test reuses
+  the first compare (its CC pseudo lives across the calls in cr3). In a
+  loop, `if (c < 0 || (!(t[c] & 7) && c != '_')) return TTRUE;` keeps the
+  return block as the fall-through the other copies cross-jump to.
+  PPropertyWriter::string_needs_quotes: 57 to 0, with the table indexed as
+  `*(c + table)` for `lbzx rD,rC,rT` (index register first).
