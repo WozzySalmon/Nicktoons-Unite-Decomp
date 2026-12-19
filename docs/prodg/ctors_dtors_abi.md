@@ -398,6 +398,20 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   constructor body's stores; put the plain members in the initialiser list
   to get the original's store order (APropTrampPlatform).
 
+- **A counted pointer's destructor is an assignment of null** (TPString8,
+  TRef): `~T() { *this = (P *)TNULL; }`, with an `operator=` that releases
+  without emptying the pointer, then stores and tests it for the increment.
+  The original compares the pointer with 0 first and keeps the folded
+  increment test, which ends a CSE block. The release-and-empty form
+  (`if (p) { release; p = 0; }`) left ANTCharEntity's fn_7F07C2F0 and
+  ASSeqState::OnRemoval short and AFrontEndMovieState's fn_7F00793C 217
+  instructions off. Changing it also changed: a struct of such members
+  needs a user-declared `~S() {}` to keep its container's destructor out
+  of line (PPropertyReader::DefinitionBlock); `if (p) delete p;` became
+  `delete p;` (AControllerRemovedState::OnRemoval); an unused empty string
+  is `TPString8 s(TNULL);` (AZombieBase); and the numbers in local static
+  names (`s_oFilter.2070`) moved, so rename them in `symbols.txt`.
+
 ## Findings from the projectile, pickup and weapon units (second round)
 
 <!-- archive: L1712-L1714 -->

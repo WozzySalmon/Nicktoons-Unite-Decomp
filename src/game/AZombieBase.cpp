@@ -133,11 +133,11 @@ void AZombieBase::Unk7F1A4A48(TUnk7F069E78 *a_pProperties)
 
     TUnk7F069E78 *pDesc = pList->m_pEntries;
     {
-        // The original builds a pooled string here and clears it: the clear
-        // ends a CSE block, so the pickup pointer below is set up with its
-        // own `li r0,0` rather than reusing an earlier zero.
-        TPString8 strUnused;
-        strUnused = TNULL;
+        // The original builds an empty pooled string here and never uses
+        // it: the constructor's folded increment test ends a CSE block, so
+        // the pickup pointer below is set up with its own `li r0,0` rather
+        // than reusing an earlier zero.
+        TPString8 strUnused(TNULL);
         m_oSpawn.m_iType = Unk7F0C877C(TClass::Find(pDesc->m_szClassName, &ANTWorldEntity::ms_oClass));
         pDesc->Unk7F069AA8(m_oSpawn.m_iMinPickups, "MinPickups");
         pDesc->Unk7F069AA8(m_oSpawn.m_iMaxPickups, "MaxPickups");

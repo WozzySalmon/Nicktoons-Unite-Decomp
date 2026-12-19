@@ -74,19 +74,34 @@ public:
     static TPString8 Create(TPString8Pool *a_pPool, const TCHAR *a_szString, TBOOL *a_pWasInPool = TNULL);
     static TPString8 Create(TPString8Pool *a_pPool, TINT a_iNumber);
     static TPString8 Create(TPString8Pool *a_pPool, const TString8 &a_rString, TBOOL *a_pWasInPool = TNULL);
-    // The destructor passes TNULL through an inline argument: GCC then sets
-    // up the zero at the start of the inlined body, and the loop optimiser
-    // keeps it inside loops (TPString8Initialiser::Initialise). The name
-    // Release is a guess.
-    void Release(TPooledString8 *a_pNull)
+    // Drops the reference and leaves the pointer alone (TRef's Destroy).
+    void Destroy()
     {
-        if (m_pPtr) {
-            if (--m_pPtr->m_iRefCount == 0)
-                m_pPtr->Delete();
-            m_pPtr = a_pNull;
-        }
+        if (m_pPtr && --m_pPtr->m_iRefCount == 0)
+            m_pPtr->Delete();
     }
-    ~TPString8() { Release(TNULL); }
+    // OpenBarnyard's overload, in TRef's form: the release doesn't empty
+    // the pointer, the assignment stores it. AHardDeathZone's name
+    // comparison assigns a pooled-string pointer through it.
+    TPString8 &operator=(TPooledString8 *a_pString)
+    {
+        if (m_pPtr != a_pString) {
+            Destroy();
+            m_pPtr = a_pString;
+            Increment();
+        }
+        return *this;
+    }
+    // Releasing is an assignment of null, as in TRef: the original compares
+    // the pointer with 0 first, stores the 0 after the release and keeps the
+    // (folded) increment test, which ends a block for GCC's CSE. Defined
+    // before it, operator= doesn't get an unused local copy. With
+    // OpenBarnyard's Decrement (test, release, store) ANTCharEntity's
+    // fn_7F07C2F0, ASSeqState::OnRemoval and AFrontEndMovieState's
+    // fn_7F00793C come out several instructions short; with it
+    // PPropertyReader::DefinitionBlock needs its user-declared destructor
+    // and AControllerRemovedState::OnRemoval its plain deletes.
+    ~TPString8() { *this = (TPooledString8 *)TNULL; }
 
     // Pooled strings are equal when they are the same pooled string
     // (AAnimationBreakpointAnimation::Create). They return C++ bool, as
@@ -120,17 +135,6 @@ public:
     // empty string's address in the fall-through (APropIgnitableBreakable).
     operator const TString8 *() const { return m_pPtr ? &m_pPtr->m_oString : &ms_sEmpty; }
 
-    // OpenBarnyard's overload. AHardDeathZone's name comparison assigns a
-    // pooled-string pointer through it.
-    TPString8 &operator=(TPooledString8 *a_pString)
-    {
-        if (m_pPtr != a_pString) {
-            Decrement();
-            m_pPtr = a_pString;
-            Increment();
-        }
-        return *this;
-    }
 
     // The other pointer is read first (TPString8Static::DeinitialiseStatic)
     // and again for the store; the new reference is added through that

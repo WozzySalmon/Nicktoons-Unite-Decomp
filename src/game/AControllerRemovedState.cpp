@@ -125,14 +125,10 @@ void AControllerRemovedState::OnInsertion()
 void AControllerRemovedState::OnRemoval()
 {
     m_pUnk58->RemoveFromParent();
-    if (m_pUnk58 != TNULL) {
-        delete m_pUnk58;
-    }
+    delete m_pUnk58;
     m_pUnk58 = TNULL;
     m_pUnk5C->RemoveFromParent();
-    if (m_pUnk5C != TNULL) {
-        delete m_pUnk5C;
-    }
+    delete m_pUnk5C;
     m_pUnk5C = TNULL;
     AGameState::OnRemoval();
     g_oTheApp.SetUnk74(m_iUnk64);
