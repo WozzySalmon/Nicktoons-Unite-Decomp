@@ -57,6 +57,14 @@ void AProjectileCrockerSpawnGrunt::Unk05(const TVector4 &a_rUnk10, const TVector
     m_pUnk94->m_uiUnk14 |= 0x10;
 }
 
+static inline void SpawnGrunt(TUnk7F170758 *a_pOwner, const TVector4 &a_rPos)
+{
+    TINT iMode = 1;
+    if (a_pOwner && a_pOwner->m_iUnk410 == 0)
+        iMode = 2;
+    TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, a_rPos, lbl_8012EEC0, 1, 1, 0, 1, 0, 1);
+}
+
 void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
 {
     TUnk7F1ACC00 *pPlanner = &m_oUnk50;
@@ -65,10 +73,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
     pPlanner->Unk7F1ACF3C(vPredict, 0.0f);
 
     if (!(pPlanner->m_fUnk30 <= pPlanner->m_fUnk34)) {
-        TINT iMode = 1;
-        if (m_pUnk40 && m_pUnk40->m_iUnk410 == 0)
-            iMode = 2;
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, vPredict, lbl_8012EEC0, 1, 1, 0, 1, 0, 1);
+        SpawnGrunt(m_pUnk40, vPredict);
     } else {
         TVector4 vDirection = vPredict - m_vUnk10;
         vDirection.Normalise();

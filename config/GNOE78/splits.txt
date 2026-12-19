@@ -1529,6 +1529,7 @@ game/AGhostPirate.cpp:
 	.dtors      start:0x7F315450 end:0x7F315454
 	.rodata     start:0x80065430 end:0x80065BB8
 	.bss        start:0x801289BC end:0x80128A78
+	.sbss       start:0x801973C4 end:0x801973C8
 
 game/AGhostPirateBehaviour.cpp:
 	.vmtext     start:0x7F0DE2B8 end:0x7F0DEA30

@@ -30,20 +30,15 @@ void AWaypointEntity::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069ED8(m_szUnkDC, "TriggerTarget");
 }
 
+static inline TPString8 GetWaypointName(const ANTWorldEntity &a_rEntity)
+{
+    return a_rEntity.m_strUnkB4;
+}
+
 void AWaypointEntity::Unk7F084654()
 {
-    TINT i;
-    const TCHAR *szName;
-    {
-        TPString8 oName;
-        oName = m_strUnkB4;
-        i = oName.GetString8().Length();
-    }
-    {
-        TPString8 oName;
-        oName = m_strUnkB4;
-        szName = oName.GetString8().m_pBuffer;
-    }
+    TINT i = GetWaypointName(*this).GetString8().Length();
+    const TCHAR *szName = GetWaypointName(*this).GetString();
 
     TCHAR acName[0x100];
 

@@ -47,6 +47,11 @@ extern const TINT lbl_80197CFC;
 
 TDEFINE_CLASS(AGhostPirate, AGhost, 0x10000, 16);
 
+static inline TFLOAT GetMotorSpeed(const ANTCharEntity &a_rChar)
+{
+    return a_rChar.m_fUnk15C * a_rChar.m_fUnk160 + a_rChar.m_fUnk15C;
+}
+
 AGhostPirate::AGhostPirate()
     : AGhost(s_strGhostPirateName.m_oString), m_iUnk470(0), m_fUnk474(0.0f),
       m_pUnk47C(TNULL)
@@ -70,8 +75,8 @@ AGhostPirate::AGhostPirate()
     }
 
     m_iUnk410 = 0;
-    m_iUnk414 = 1;
     m_uiUnk420 = 0xBED5E4FF;
+    m_iUnk414 = 1;
     m_fUnk424 = 0.4f;
 
     TINT iTuning = TUnk80195B34::ms_pSingleton->m_iUnk00;
@@ -80,7 +85,7 @@ AGhostPirate::AGhostPirate()
 
     pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostPirate::Unk7F0DD9AC, this);
 
-    m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
+    m_oComponents.m_pMotor->Unk13(GetMotorSpeed(*this));
 }
 
 AGhostPirate::~AGhostPirate()
