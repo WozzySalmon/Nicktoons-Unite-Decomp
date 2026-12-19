@@ -23,7 +23,14 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
     other `strupr` prototypes, an in-class or `inline` conversion operator,
     inline helpers (one or two levels), `GetStringUnsafe`-style `p + i`.
     `-v all` can't be used here (other ProDG versions fail to assemble this
-    unit's `.l_f*` labels). FindThread matches: a `TThread *` loop pointer
+    unit's `.l_f*` labels); a three-function test file gives our code with
+    every version. Global alloc gives a pseudo r0 (first in the
+    allocation order) only when it has no r3 preference or conflicts with
+    r3: the permuter matches MakeLower only with `m_pBuffer++;
+    m_pBuffer--;` (a store of the loaded value after the argument copy
+    keeps it live past `mr r3`, and reload deletes the store); `-fvolatile`
+    gives 1 differ (two loads). Also no change: void/int `strlwr`,
+    wrappers with the null test inside, `(p = m_pBuffer) != 0`. FindThread matches: a `TThread *` loop pointer
     from the typed `TDList<TThread>::Begin()`, compared with `End()` (a
     base-class `TNode *`) and stepped with `(TThread *)pThread->Next()`;
     that gives the original's copied first test.
