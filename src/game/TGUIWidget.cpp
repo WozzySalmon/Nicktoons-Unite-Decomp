@@ -152,8 +152,19 @@ TGUIWidgetInfo TGUIWidget::ms_oWidgetInfo;
 static TUnk8012DFF4<TGUIWidget *, 32> s_oAncestors1 __asm__("lbl_8012E2D8");
 static TUnk8012DFF4<TGUIWidget *, 32> s_oAncestors2 __asm__("lbl_8012E35C");
 
-TGUIWidget::DirectionName TGUIWidget::ms_aDirectionNames[NeighbourDirection_NUMOF] = {
-    &s_strNorth, &s_strEast, &s_strSouth, &s_strWest, &s_strPrevious, &s_strNext,
+// The direction names' pooled strings are plain data in the string table's
+// unit (game/Unk7F2847A4.cpp has no destructors), reached through inline
+// accessors. The table of their addresses is therefore filled at start-up
+// by the static initialiser and kept in .bss, as in the original.
+static inline TPString8 &GetStrNorth() { return s_strNorth; }
+static inline TPString8 &GetStrEast() { return s_strEast; }
+static inline TPString8 &GetStrSouth() { return s_strSouth; }
+static inline TPString8 &GetStrWest() { return s_strWest; }
+static inline TPString8 &GetStrPrevious() { return s_strPrevious; }
+static inline TPString8 &GetStrNext() { return s_strNext; }
+
+TPString8 *TGUIWidget::ms_apDirectionNames[NeighbourDirection_NUMOF] = {
+    &GetStrNorth(), &GetStrEast(), &GetStrSouth(), &GetStrWest(), &GetStrPrevious(), &GetStrNext(),
 };
 
 const TGUIStateVarInfo *TGUIWidgetInfo::GetStateVarInfo(const TPString8 &a_rName) const
@@ -1591,12 +1602,12 @@ static inline void InsertStateVar(TGUIWidgetInfo *a_pWidgetInfo, const TGUIState
     rStateVars.Insert(rStateVars.FindInsertionPoint(a_rcInfo, bNotUnique), a_rcInfo);
 }
 
-TPString8 *TGUIWidget::GetDirectionName(NeighbourDirection a_eDirection) { return ms_aDirectionNames[a_eDirection].m_pName; }
+TPString8 *TGUIWidget::GetDirectionName(NeighbourDirection a_eDirection) { return ms_apDirectionNames[a_eDirection]; }
 
 TGUIWidget::NeighbourDirection TGUIWidget::GetDirectionEnum(const TPString8 &a_rName)
 {
     for (TINT i = 0; i < NeighbourDirection_NUMOF; i++) {
-        if (*ms_aDirectionNames[i].m_pName == a_rName)
+        if (*ms_apDirectionNames[i] == a_rName)
             return (NeighbourDirection)i;
     }
     return NeighbourDirection_NUMOF;
@@ -1623,35 +1634,4 @@ void TGUIWidget::DeclareStateVar(const TClass *a_pClass, const TCHAR *a_szName, 
 
     a_pPropertySet->Push(pSpec);
     static_cast<OrderedPropertySet *>(a_pOrderedSet)->Push(pSpec);
-}
-
-//-----------------------------------------------------------------------------
-// The class
-//-----------------------------------------------------------------------------
-
-// Inline in the original: the virtual functions defined in the class are
-// emitted after the static initialiser.
-inline void *TGUIWidget::GetWidgetInfo() { return &ms_oWidgetInfo; }
-inline TBOOL TGUIWidget::ManagesChildren() const { return TFALSE; }
-inline TBOOL TGUIWidget::AllowsChildren() const { return TFALSE; }
-inline TBOOL TGUIWidget::AcceptsFocus() const { return TFALSE; }
-inline void TGUIWidget::Pack() {}
-
-inline TGUIStateVarSpec::~TGUIStateVarSpec() {}
-
-inline TGUIPropertySpec *TGUIStateVarSpec::Clone() const { return new TGUIStateVarSpec(*this); }
-
-inline void TGUIStateVarSpec::set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
-{
-    (a_pObject->*m_fnSet)(a_rcValue, m_uiMask);
-}
-
-inline PPropertyValue TGUIStateVarSpec::get(const TGUIDeserialisable *a_pObject) const
-{
-    return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnGet)(m_uiMask);
-}
-
-inline TBOOL TGUIStateVarSpec::validate(const TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
-{
-    return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnValidate)(a_rcValue, m_uiMask);
 }

@@ -286,13 +286,7 @@ public:
     static const TCHAR *ms_csaPlacementNameStr[];
     static TGUIWidgetInfo ms_oWidgetInfo __asm__("lbl_8012E28C");
     static TINT ms_iNumInstances __asm__("lbl_80195FAC");
-    // A direction's name. Its constructor makes the table below be filled
-    // when the program starts, as in the original (the table is in .bss).
-    struct DirectionName {
-        DirectionName(TPString8 *a_pName) : m_pName(a_pName) {}
-        TPString8 *m_pName;
-    };
-    static DirectionName ms_aDirectionNames[NeighbourDirection_NUMOF] __asm__("lbl_8012E3E0");
+    static TPString8 *ms_apDirectionNames[NeighbourDirection_NUMOF] __asm__("lbl_8012E3E0");
 
     TEmitter<TGUIWidget, TGUIWidgetInputEvent> m_oInputEmitter; // 0x10
     TEmitter<TGUIWidget, TGUIWidgetPaintEvent> m_oPaintEmitter; // 0x1C
@@ -383,10 +377,19 @@ inline TBOOL TGUIWidget::IsVisible() const { return IsState(State_Visible); }
 inline TDList<TGUIWidget::StateSlaveInfo> &TGUIWidget::GetStateSlaveList() { return m_oStateSlaves; }
 inline const TDList<TGUIWidget::StateSlaveInfo> &TGUIWidget::GetStateSlaveList() const { return m_oStateSlaves; }
 
+// Virtual functions inline in the original: TGUIWidget's unit emits them
+// after its static initialiser.
+inline void *TGUIWidget::GetWidgetInfo() { return &ms_oWidgetInfo; }
+inline TBOOL TGUIWidget::ManagesChildren() const { return TFALSE; }
+inline TBOOL TGUIWidget::AllowsChildren() const { return TFALSE; }
+inline TBOOL TGUIWidget::AcceptsFocus() const { return TFALSE; }
+inline void TGUIWidget::Pack() {}
+
 // The property spec of a state variable of a widget class (OpenBarnyard's
 // TGUIStateVarSpec): the widget reads and writes the variable's bit with
-// member functions that take its mask. Its virtual functions are inline,
-// defined at the end of game/TGUIWidget.cpp (the vtable is at lbl_800ABB88).
+// member functions that take its mask. Its virtual functions are inline in
+// the header; the linker kept the ones of this unit (the vtable is at
+// lbl_800ABB88).
 class TGUIStateVarSpec : public TGUIPropertySpec {
 public:
     typedef void (TGUIDeserialisable::*t_Setter)(const PPropertyValue &a_rcValue, TUINT a_uiMask);
@@ -407,11 +410,20 @@ public:
           m_fnValidate(a_rcOther.m_fnValidate), m_uiMask(a_rcOther.m_uiMask)
     {
     }
-    virtual ~TGUIStateVarSpec();
-    virtual TGUIPropertySpec *Clone() const;
-    virtual void set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const;
-    virtual PPropertyValue get(const TGUIDeserialisable *a_pObject) const;
-    virtual TBOOL validate(const TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const;
+    virtual ~TGUIStateVarSpec() {}
+    virtual TGUIPropertySpec *Clone() const { return new TGUIStateVarSpec(*this); }
+    virtual void set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
+    {
+        (a_pObject->*m_fnSet)(a_rcValue, m_uiMask);
+    }
+    virtual PPropertyValue get(const TGUIDeserialisable *a_pObject) const
+    {
+        return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnGet)(m_uiMask);
+    }
+    virtual TBOOL validate(const TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
+    {
+        return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnValidate)(a_rcValue, m_uiMask);
+    }
 
     t_Setter m_fnSet;       // 0x28
     t_Getter m_fnGet;       // 0x30

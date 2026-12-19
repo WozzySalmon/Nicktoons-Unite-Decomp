@@ -698,7 +698,9 @@ look at what is missing, extra, or in another order:
   element that is a function call. A pointer array whose elements are all
   addresses (`&x`, casts, static members, aggregates holding references)
   is constant and goes to `.data` instead. TGUIWidget's direction names
-  (`lbl_8012E3E0`): an array of a one-pointer class with a constructor.
+  (`lbl_8012E3E0`): `&GetStrNorth()`, ... through inline accessors of the
+  pooled strings (their table unit has no destructors, so they are plain
+  data, not `TPString8` objects).
 - **A 12-byte `.sdata` label:** `.sdata` only takes objects of 8 bytes or
   less, so a 12-byte dtk label there is more than one object. AModelLoader's
   `lbl_80195894` holds two string pointers (its loop reads `i <= 1`) and then
