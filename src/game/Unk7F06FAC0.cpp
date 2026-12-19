@@ -483,30 +483,31 @@ void TUnk80195960::Unk7F0710C4(TINT a_iUnk)
         Unk7F070FF4(2);
 }
 
+static inline void CopyCameraAxis(TVector4 &a_rDirection, const TVector4 &a_rAxis)
+{
+    a_rDirection = a_rAxis;
+    a_rDirection.w = 1.0f;
+}
+
 void TUnk80195960::Unk7F0710F4(TFLOAT a_fValue)
 {
     ACamera *pCamera = (ACamera *)m_pUnk164;
     if (pCamera != TNULL) {
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-        TVector4 vDirection = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-        vDirection.AsArray()[3] = 1.0f;
+        TVector4 vDirection;
+        CopyCameraAxis(vDirection, pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
         TVector4 vNew = rPosition - (vDirection * lbl_8019596C) * a_fValue;
         ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.SetTranslation(vNew);
     }
 }
 
-// The four camera pans: move the camera along its direction (0x30 or 0x10) by a_fValue.
-// The w store goes through the vector's address (AsArray), as the copy
-// constructor's stores do: a plain `.w = 1.0f` is addressed from r1 and the
-// scheduler moves the copied w away from it (11 differ). Still 2 off with
-// it (each pan's own 1.0f loads after the copied x is stored here).
 void TUnk80195960::Unk7F07123C(TFLOAT a_fValue)
 {
     ACamera *pCamera = (ACamera *)m_pUnk164;
     if (pCamera != TNULL) {
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-        TVector4 vDirection = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-        vDirection.AsArray()[3] = 1.0f;
+        TVector4 vDirection;
+        CopyCameraAxis(vDirection, pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
         TVector4 vNew = rPosition + (vDirection * lbl_8019596C) * a_fValue;
         ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.SetTranslation(vNew);
     }
@@ -517,8 +518,8 @@ void TUnk80195960::Unk7F071384(TFLOAT a_fValue)
     ACamera *pCamera = (ACamera *)m_pUnk164;
     if (pCamera != TNULL) {
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-        TVector4 vDirection = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-        vDirection.AsArray()[3] = 1.0f;
+        TVector4 vDirection;
+        CopyCameraAxis(vDirection, pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT));
         TVector4 vNew = rPosition - (vDirection * lbl_8019596C) * a_fValue;
         ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.SetTranslation(vNew);
     }
@@ -529,8 +530,8 @@ void TUnk80195960::Unk7F0714CC(TFLOAT a_fValue)
     ACamera *pCamera = (ACamera *)m_pUnk164;
     if (pCamera != TNULL) {
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-        TVector4 vDirection = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-        vDirection.AsArray()[3] = 1.0f;
+        TVector4 vDirection;
+        CopyCameraAxis(vDirection, pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT));
         TVector4 vNew = rPosition + (vDirection * lbl_8019596C) * a_fValue;
         ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.SetTranslation(vNew);
     }
@@ -882,9 +883,8 @@ TBOOL TUnk80195960::Unk5(TINT a_iType, void *a_pCommand)
 
 TVector4 TUnk80195960::Unk7F072AA4()
 {
-    TVector4 vPosition = ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
-    TVector4 *pPosition = &vPosition;
-    pPosition->w = 1.0f;
+    TVector4 vPosition;
+    CopyCameraAxis(vPosition, ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
     return vPosition;
 }
 

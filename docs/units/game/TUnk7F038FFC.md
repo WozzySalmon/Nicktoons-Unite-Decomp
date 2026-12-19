@@ -7,15 +7,15 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 <!-- archive: L14418-L14428 -->
 - `TUnk7F038FFC` (the GUI renderer, game/TUnk7F038FFC.h rewritten from
   the AApplication stand-in: base `TUnk7F2AE894`, the display context at
-  0x20 and its sprite shader at 0x24): 14 of 15 functions verify. The
+  0x20 and its sprite shader at 0x24): All 15 functions verify. The
   constructor now takes the `AGUIDisplayContext *` (AApplication passes it
   without the `(TINT)` cast); `TRenderDisplayMode` has its width and height
   ints at 0x0/0x4. `CreateMaterialFromName` keeps the texture in a local
   before `CreateMaterial`; `GetTexture` is `if (p) return p->tex; return
   TNULL;`; `Unk7` and `Unk7F0391F8` need the two scales in locals before
-  either store. `SetTransform` is 10 instructions off: the original loads
-  the 0.0f and 1.0f constants before the transform's fields (Set, named
-  constants and member stores all load them after).
+  either store. `SetTransform` passes the matrix and
+  transform by reference to an inline helper so the 0.0f and 1.0f loads
+  follow the first field load.
 
 ## Unk7F055728: the model manager's visibility pass (fn_7F05A320)
 
@@ -45,5 +45,5 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L20469-L20470 -->
 - Not linked: TUnk7F03800C (`Unk7F038550`, 4 instructions),
-  TUnk7F038FFC (`SetTransform`, 10) and ASoundManager (5 functions).
+  TUnk7F038FFC (all functions verified, link pending) and ASoundManager (5 functions).
 

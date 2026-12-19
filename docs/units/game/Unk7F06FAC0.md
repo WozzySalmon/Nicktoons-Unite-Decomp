@@ -45,10 +45,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 <!-- archive: L18016-L18021 -->
 - `TUnk80195960::Unk7F0710F4/7F07123C/7F071384/7F0714CC` (game/Unk7F06FAC0.cpp,
   the free camera's move steps) build the new position in a local and
-  store it with `SetTranslation(vNew)` through a reloaded `m_pUnk164` (the
-  original reloads the camera after the two `Multiply` calls): 82 vs 82,
-  11 differ each (was 83 vs 82). Left: the original copies the basis
-  vector's words in the order 0, C, 8, 4 (ours 0, 4, C, 8).
+  store it with `SetTranslation(vNew)` through a reloaded `m_pUnk164`. The
+  four pans and `Unk7F072AA4` verify with an inline `CopyCameraAxis` that
+  copies the basis vector by reference and sets w to 1.0f. This schedules
+  the constant load earlier than setting w directly in the caller.
 
 ## game/Unk7F06FAC0 (camera controller) `.rodata`
 

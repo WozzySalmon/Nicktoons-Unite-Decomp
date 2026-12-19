@@ -127,14 +127,19 @@ void TUnk7F038FFC::SetMaterial(void *a_pMaterial)
     m_pShader->SetMaterial((ASpriteMaterial *)a_pMaterial);
 }
 
+static inline void MakeGUITransformMatrix(TMatrix44 &mTransform, const T2GUITransform &a_rTransform)
+{
+    mTransform.Set(a_rTransform.m_aVectors[0].x, a_rTransform.m_aVectors[0].y, 0.0f, 0.0f,
+                   a_rTransform.m_aVectors[1].x, a_rTransform.m_aVectors[1].y, 0.0f, 0.0f,
+                   0.0f, 0.0f, 1.0f, 0.0f,
+                   a_rTransform.m_aVectors[2].x, a_rTransform.m_aVectors[2].y, 0.0f, 1.0f);
+}
+
 void TUnk7F038FFC::SetTransform(const T2GUITransform &a_rTransform)
 {
     TUnk7F2AE894::SetTransform(a_rTransform);
     TMatrix44 mTransform;
-    mTransform.Set(m_oTransform.m_aVectors[0].x, m_oTransform.m_aVectors[0].y, 0.0f, 0.0f,
-                   m_oTransform.m_aVectors[1].x, m_oTransform.m_aVectors[1].y, 0.0f, 0.0f,
-                   0.0f, 0.0f, 1.0f, 0.0f,
-                   m_oTransform.m_aVectors[2].x, m_oTransform.m_aVectors[2].y, 0.0f, 1.0f);
+    MakeGUITransformMatrix(mTransform, m_oTransform);
     m_pShader->SetTransform(mTransform);
 }
 
