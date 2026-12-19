@@ -43,7 +43,6 @@ public:
     void Unk7F12D944(TINT a_iUnk);
     void Unk7F12D9A8(TINT a_iUnk);
     void Unk7F12DA24();
-    void Unk7F12DA50();
     void Unk7F12DC20();
     void Unk7F12E540();
     TString8 Unk7F12E568(TINT a_iIndex) const;

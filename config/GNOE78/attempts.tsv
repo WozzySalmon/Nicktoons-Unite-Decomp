@@ -3236,3 +3236,4 @@ fn_7F05B5C0	game/TUnk7F05ABDC	7F05B5C0	claude	2026-12-18	nochange	interblock reg
 _._11PProperties	toshi/PProperties	7F285738	claude	2026-12-18	matched	list as TQList<PProperty> whose destructor calls Clear(): the inline clear loop and the root's unlink
 Sort__11PProperties	toshi/PProperties	7F285CF4	claude	2026-12-18	matched	TQList::Push for the tail link (InsertBefore order) and RemoveHead: 2 -> 0; unit linked
 Unk01__12TUnk7F1CBB30	game/TUnk7F1CBB30	7F1CBC00	claude	2026-12-18	nochange	second slider block through a static inline AddSlider helper (record as the inline's local): 517 insns, the colour fields stay frame-relative (noreg 40, was 15)
+Unk7F084654__18APropGeneratorMain	game/APropGeneratorMain	7F12DA50	claude	2026-12-18	matched	was Unk7F12DA50 (non-virtual); vtable slot 35 points at it and it calls the base's slot 35 first: it is the slot-35 override

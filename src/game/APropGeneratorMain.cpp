@@ -347,7 +347,7 @@ void APropGeneratorMain::Unk7F083C50()
         m_pModel1B8->Unk7F05D8B4();
 }
 
-void APropGeneratorMain::Unk7F12DA50()
+void APropGeneratorMain::Unk7F084654()
 {
     ANTWorldEntityAnimated::Unk7F084654();
     TString8 strTarget;
