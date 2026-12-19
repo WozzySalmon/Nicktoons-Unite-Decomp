@@ -330,6 +330,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   or the later local is itself a local of the same inline. An ignored
   by-value return of an inline is not a gap either: its slot is freed at
   the end of the statement and the copy into it stays.
+  A block under a constant-false test (`if (0) { V v; ... }`, or a
+  `static const` flag) leaves its locals' slots the same way. Its string
+  literals are still emitted to `.rodata`, so a compiled-out debug print
+  leaves an unreferenced string: the whole binary has about 20 (one
+  `"[ERROR] %s is to long..."` from a header inline, a run of TPString8
+  names at 0x800645A0), none in a unit with a FRAMEGAP, so the gaps are
+  not dead debug prints.
 
 <!-- archive: L2203-L2207 -->
 - **Locals in `{ }` blocks share stack slots; locals declared one after
