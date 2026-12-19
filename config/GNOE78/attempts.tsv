@@ -3369,3 +3369,4 @@ fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-19	closer	sweep --noreg (TV
 Unk7F1DD090__16TUnk7F1DC898BeamRC8TVector4f	game/Unk7F1DC898	7F1DD090	claude	2026-12-19	closer	sweep --noreg (TVector4 v = x; as TVector4 v; v = x; and/or m_vTranslation reads as GetTranslation()): objdiff 92.46 -> 94.70%
 Unk7F0FD650__12AMiniFleabotf	game/AMiniFleabot	7F0FD650	claude	2026-12-19	closer	sweep --noreg: TVector4 vSphere = m_vTranslation; as one declaration: objdiff 90.14 -> 91.61%
 fn_7F1F8D28	game/Unk7F1F8870	7F1F8D28	claude	2026-12-19	closer	sweep --noreg: TVector4 vDrop = VEC_NEGY * fDrop; as one declaration: objdiff 87.46 -> 89.75%
+Unk7F084650__15APropPickupablePviP8TVector4	game/APropPickupable	7F1692E8	claude	2026-12-19	closer	sweep --noreg: pEntity->GetTranslation().y in the two height terms: objdiff 95.57 -> 95.90%
