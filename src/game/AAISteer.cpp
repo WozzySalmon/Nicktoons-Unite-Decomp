@@ -153,6 +153,15 @@ TBOOL AAISteer::IsSolveable(ANTWorldEntity *a_pBlocker, const AIMoveGoal_t &a_rc
 // NonMatching (about 90 words off, mostly register numbers): the original
 // keeps &vDirection in r24 across the blocker loop and leaves `j++` at the
 // end of that loop, where this build moves it up after the [] call.
+// An entity's motor component, through a helper as de Blob's AAISteer.cpp
+// reaches its components (a static GetPathfinding()). Inlined, it also makes
+// the blockers loop big enough (over 100 insns and notes) that the first
+// scheduling pass moves nothing between its blocks, as in the original.
+static inline TUnk7F074AB4 *GetMotor(ANTWorldEntity *a_pEntity)
+{
+    return a_pEntity->m_oComponents.GetMotor();
+}
+
 void AAISteer::AdjustSuggestions()
 {
     TBOOL bSameBlocker = TFALSE;
@@ -175,7 +184,7 @@ void AAISteer::AdjustSuggestions()
 
             // Don't follow what moves the same way.
             for (TINT j = 0; j < m_lMovingBlockers.Size(); j++) {
-                TUnk7F074AB4 *pMotor = m_lMovingBlockers[j]->m_oComponents.m_pMotor;
+                TUnk7F074AB4 *pMotor = GetMotor(m_lMovingBlockers[j]);
 
                 if (pMotor != TNULL) {
                     TFLOAT fBlockerSpeed = pMotor->Unk11();

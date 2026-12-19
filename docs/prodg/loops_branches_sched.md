@@ -311,7 +311,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   work, while its smaller loops kept their interblock motion. Likewise
   `TTextureFactory::Dump` (75 to over 100 with OpenBarnyard's
   `NameEntry::GetName()`/`GetTexture()`, an inline wrapper for the trace
-  call, and `TNodeList::Iterator::Get()`/`IsNull()` behind its operators).
+  call, and `TNodeList::Iterator::Get()`/`IsNull()` behind its operators),
+  and `AAISteer::AdjustSuggestions` (93 to over 100 with the dot product
+  through `TVector4::DotProduct3` and the blocker's motor through a
+  file-local `static inline GetMotor(entity)`, the way de Blob's
+  AAISteer.cpp reaches components through a static `GetPathfinding()`).
   `tools/scheddump.sh SRC FUNC` prints
   each region's blocks and estimated size, the block probabilities
   (speculative motion needs 40 or more) and the motion count. The whole
