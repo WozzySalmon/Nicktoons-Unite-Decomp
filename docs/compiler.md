@@ -175,6 +175,34 @@ with the plain flags once OpenBarnyard's inline accessors add the missing
 notes (`include/toshi/TNodeList.h`). So give a unit a flag only for a code shape
 that no source can produce without it, as `-ffast-math` has above.
 
+### `-g` (debug info): an open lead, not adopted
+
+With `-g`, GCC 2.95's first scheduling pass counts line-number notes toward
+haifa-sched's region limit (100 instructions and notes; later GCC versions
+stopped counting notes so that `-g` could not change code). A test build
+of every game unit with `-g` (and `--strip-debug` before
+`--remove-section .stripped` in `tools/project.py`, because the debug info
+refers to TSTRIPPED functions) stayed byte-identical: both `OK`s, all 749
+linked units unchanged. The objdiff report changed in six functions:
+
+- better: the three `T2RedBlackTree<...>::DeleteNodes` instances of
+  AInputMapManager (two) and ASoundManager (88% to 100%, parked until now as
+  interblock-only), and AAINetwork `fn_7F1B0C34` (94.2% to 99.8%, only its
+  frame offsets left);
+- worse: ASSeqController's `DeleteNodes` (TUnk7F23B224 tree) and
+  `ASoundManager::Unk7F0401BC` (100% to 95.5% and 92.7%): their loops grow
+  past the limit and lose the interblock motion the original has.
+
+So the original may have been built with `-g` (and stripped), but the two
+losses would need other source for those loops first. A side effect to know:
+under `-g` an implicit destructor's line notes depend on where it is first
+synthesized. ASSeqController's `DeleteNodes` keeps its region when
+`TUnk7F23C050::Insert` (which makes a TUnk7F23B224 temporary) is left out
+of the file, wherever Insert sits. Moving statements onto one line did not
+change a region's size (TUnk7F05ABDC `fn_7F05B5C0`: 69 without `-g`, 84
+with it, still short of the 100 it needs). Test with
+`tools/fncmp.py ... -- -g` and `tools/scheddump.sh SRC FUNC -g`.
+
 ## Useful references
 
 - The Sims: Bustin' Out decomp (ProDG, C++):

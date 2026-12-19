@@ -316,6 +316,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   through `TVector4::DotProduct3` and the blocker's motor through a
   file-local `static inline GetMotor(entity)`, the way de Blob's
   AAISteer.cpp reaches components through a static `GetPathfinding()`).
+  With `-g` the line-number notes count too, which makes three
+  `DeleteNodes` match and two other loops stop matching (docs/compiler.md,
+  "`-g` (debug info): an open lead").
   `tools/scheddump.sh SRC FUNC` prints
   each region's blocks and estimated size, the block probabilities
   (speculative motion needs 40 or more) and the motion count. The whole
