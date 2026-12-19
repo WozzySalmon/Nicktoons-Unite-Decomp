@@ -429,6 +429,8 @@ game/Unk7F024610.cpp:
 	.ctors      start:0x7F314998 end:0x7F31499C
 	.dtors      start:0x7F31528C end:0x7F315290
 	.rodata     start:0x80047B48 end:0x80047C40
+	.sdata      start:0x80195690 end:0x80195694
+	.sbss       start:0x80196B68 end:0x80196B70
 
 game/AAnimationBreakpointAnimation.cpp:
 	.vmtext     start:0x7F025A88 end:0x7F025DE4
@@ -471,7 +473,7 @@ game/AAnimationBreakpointSound.cpp:
 game/TUnk80195698.cpp:
 	.vmtext     start:0x7F026E40 end:0x7F0274D8
 	.rodata     start:0x80047FF8 end:0x80048278
-	.sdata      start:0x80195698 end:0x8019569C
+	.sdata      start:0x80195698 end:0x8019569C align:4
 
 game/TUnk801956A0.cpp:
 	.vmtext     start:0x7F0274D8 end:0x7F028164

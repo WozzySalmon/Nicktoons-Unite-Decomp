@@ -453,9 +453,13 @@ TUnk7F02496C *TUnk7F0247A4::Unk7F0256D4(const TPString8 &a_rName)
     RefList *apLists[2] = { &m_llAnimRefs, &m_llOverlayAnimRefs };
     for (TINT i = 0; i <= 1; i++) {
         for (RefList::Iterator it = apLists[i]->Begin(), itEnd = apLists[i]->End(); it != itEnd; ++it) {
-            if (it->HasNamedAnimation()) {
-                if (TPString8() == a_rName)
-                    return it;
+            TUnk7F02496C *pRef = it;
+            if (pRef->HasNamedAnimation()) {
+                // The original compares a pooled string built from a null
+                // pointer (its release is still there, not folded): the
+                // animation's name accessor returns nothing in this build.
+                if (TPString8(TNULL) == a_rName)
+                    return pRef;
             }
         }
     }
