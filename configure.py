@@ -716,7 +716,7 @@ config.libs = [
             Object(Matching, "game/ASpriteShaderHAL.cpp"),
             Object(Matching, "game/AShieldCalamitousVlad.cpp"),
             Object(Matching, "game/APropPlayerTeleport.cpp"),
-            Object(NonMatching, "game/APropDoorHold.cpp"),
+            Object(Matching, "game/APropDoorHold.cpp"),
             Object(Matching, "game/ACalamitousTurret.cpp"),
             Object(Matching, "game/APropTransporter.cpp"),
             Object(NonMatching, "game/AZombieSchedule.cpp"),

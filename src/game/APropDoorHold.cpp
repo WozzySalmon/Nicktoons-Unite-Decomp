@@ -98,18 +98,11 @@ void APropDoorHold::Unk7F082B5C(TFLOAT a_fDeltaTime)
     APropDoor::Unk7F082B5C(a_fDeltaTime);
 
     TBOOL bHeld = TFALSE;
-    TINT i = 0;
-    if (i < m_iUnk1B0 && m_apUnk1A8[0]) {
-        TINT iCount = m_iUnk1B0;
-        ANTWorldEntity **ppEntities = m_apUnk1A8.GetArray();
-        do {
-            if ((*ppEntities)->m_ucUnkB8 & 0x10) {
-                bHeld = TTRUE;
-                break;
-            }
-            i++;
-            ppEntities++;
-        } while (i < iCount && *ppEntities);
+    for (TINT i = 0; i < m_iUnk1B0 && m_apUnk1A8.GetArray()[i]; i++) {
+        if (m_apUnk1A8.GetArray()[i]->m_ucUnkB8 & 0x10) {
+            bHeld = TTRUE;
+            break;
+        }
     }
 
     if (!bHeld || m_iUnk170 != 1)

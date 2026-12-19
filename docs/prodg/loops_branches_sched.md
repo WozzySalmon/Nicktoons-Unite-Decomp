@@ -1520,3 +1520,33 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   block has labels, so a value known before an `if (n > 0) { loop; ... }`
   is recomputed after it (AAnimatableObject::Update's destructor `this`:
   `addi r3,r1,8` here, the earlier `&oEvents` register in the original).
+
+## An empty `do {} while (0)` matches some near misses, but it is not this build's TASSERT
+
+- **What it does:** an empty `do {} while (0)` emits no instructions but
+  leaves loop notes. Before loop.c, CSE ends its path at a
+  `NOTE_INSN_LOOP_END` (`cse_end_of_basic_block`) and won't follow a jump
+  whose target label has one just before it; the first scheduler treats
+  the notes as a barrier; live ranges and so register choices shift. A
+  sweep that put one at every statement boundary of every differing
+  function (2026-12-19, about 180 functions) matched six exactly
+  (ANTCharEntity `fn_7F07C2F0`, TGUIDeserialisable::Deserialise,
+  APropDoorHold `Unk7F082B5C`, APropWaterCrater `Unk7F0828CC`, ACalamitous
+  `Unk7F118A78`, TUnk7F05ABDC `fn_7F05B290`) and improved 77, several of
+  them from dead code after a `return` (`tools/emptyloop.py SRC "DEF("
+  NAME` repeats this for one function).
+- **Why it is not used:** OpenBarnyard's release macros
+  (`do {} while( TFALSE )`) are the fan project's own, in an `#else` that is
+  never compiled. This build's release `TASSERT` evaluates its argument and
+  drops it: `TPString8Pool::Remove` keeps the `m_oMap.End()` call
+  (`#define TASSERT(X) ((void)(X))` in src/toshi/TPString8.cpp), and
+  `TRenderInterface::EndScene` keeps `IsEmpty()`. An empty loop at real
+  Toshi assert sites breaks matched code: in `T2Array::operator[]` 17 of
+  133 callers, `TSingleton::GetSingleton` 2, `TBitField::Set` 1,
+  `TRenderInterface::CreateResource`/`DestroyResource`, `TFreeList`'s
+  constructor, `TString8`/`TString16::Format`, `TArray::SetNumElements` 5
+  callers. So an empty loop that makes a function match is a hint about
+  which pass is off (a CSE path or a scheduling region ending there),
+  not source to commit; look for the natural form. APropDoorHold's match
+  was a plain `for (i = 0; i < n && arr.GetArray()[i]; i++)` loop instead
+  of a hand-written do-while pointer walk (Neon's review).

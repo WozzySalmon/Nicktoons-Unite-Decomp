@@ -478,6 +478,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1469` — a condition re-tested from its saved CR between sibling blocks: flat `if (a && b)` / `if (a && c)` tests, not nested ifs
 - `loops_branches_sched.md:1476` — an index multiply recomputed in the loop for one statement, taken from before the loop for another: a built-in subscript (`v.Data()[k]`), not an inline `operator[]` (one register set twice blocks CSE and loop motion)
 - `loops_branches_sched.md:1501` — a compare kept in cr3 across calls and early returns jumping to one shared `li r3,1`: several `return TTRUE` checks written as one `||` condition (CSE follows into the next test)
+- `loops_branches_sched.md:1524` — an empty `do {} while (0)` (loop notes end CSE's path and a scheduling region) matches some near misses, but this build's release TASSERT is `((void)(X))`: a hint about the pass, not source
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 
