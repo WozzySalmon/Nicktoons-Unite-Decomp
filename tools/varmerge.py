@@ -56,6 +56,10 @@ per function. That creates the pseudos earlier, which can decide
 allocation ties. Names declared twice and `const` declarations are left
 alone.
 
+A change counts as better when neither a function's instruction-count gap
+nor its register-blind diff (fncmp --noreg) got worse and one of them (or,
+with both equal, the plain diff) went down: a plain diff can drop only
+because the listings line up differently once the count changes.
 Read each kept change: write the declaration where the first use is
 before committing (the top of the body is only where the script puts it).
 """
@@ -71,7 +75,8 @@ FOR_RE = re.compile(r"for \((" + TYPE + r")(\w+) = ")
 
 
 def scores(path):
-    out = subprocess.run([sys.executable, "tools/fncmp.py", path, "--all", "-q"],
+    """{function: (instruction count gap, register-blind differ, differ)}."""
+    out = subprocess.run([sys.executable, "tools/fncmp.py", path, "--all", "-q", "--noreg"],
                          capture_output=True, text=True).stdout
     result = {}
     for line in out.splitlines():
@@ -79,13 +84,33 @@ def scores(path):
         if not line.startswith("  ") or len(parts) < 2:
             continue
         m = re.search(r"(\d+) vs (\d+) insns, (\d+) differ", line)
+        n = re.search(r"\(noreg (\d+)\)", line)
         if parts[1] in ("VERIFIED", "UNVERIFIED"):
-            result[parts[0]] = (0, 0)
+            result[parts[0]] = (0, 0, 0)
         elif m:
-            result[parts[0]] = (abs(int(m.group(1)) - int(m.group(2))), int(m.group(3)))
+            noreg = int(n.group(1)) if n else int(m.group(3))
+            result[parts[0]] = (abs(int(m.group(1)) - int(m.group(2))), noreg, int(m.group(3)))
         else:
-            result[parts[0]] = (999999, 999999)
+            result[parts[0]] = (999999, 999999, 999999)
     return result
+
+
+MISSING = (999999, 999999, 999999)
+
+
+def better_than(new, old):
+    """Neither the count gap nor the register-blind diff got worse, and one
+    of them (or, when both are equal, the plain diff) got better. A lower
+    plain diff alone can come from the listing lining up differently once
+    the instruction count changes, so it doesn't count when either of the
+    first two got worse."""
+    if new[0] > old[0] or new[1] > old[1]:
+        return False
+    return new < old
+
+
+def worse_than(new, old):
+    return new[0] > old[0] or new[1] > old[1] or (new[:2] == old[:2] and new[2] > old[2])
 
 
 def functions(text):
@@ -420,8 +445,8 @@ def hoist_all(path, apply):
         new = kept[:start] + new_body + kept[end:]
         open(path, "w").write(new)
         sc = scores(path)
-        better = [(f, base.get(f), sc[f]) for f in sc if f in base and sc[f] < base[f]]
-        worse = [f for f in base if sc.get(f, (999999, 999999)) > base[f]]
+        better = [(f, base.get(f), sc[f]) for f in sc if f in base and better_than(sc[f], base[f])]
+        worse = [f for f in base if worse_than(sc.get(f, MISSING), base[f])]
         if better and not worse:
             print(path, "hoist:", " ".join(names), "BETTER", better, flush=True)
             kept = new
@@ -452,8 +477,8 @@ def merge_together(path, apply):
             continue  # one name: the default mode tries it
         open(path, "w").write(new)
         sc = scores(path)
-        better = [(f, base.get(f), sc[f]) for f in sc if f in base and sc[f] < base[f]]
-        worse = [f for f in base if sc.get(f, (999999, 999999)) > base[f]]
+        better = [(f, base.get(f), sc[f]) for f in sc if f in base and better_than(sc[f], base[f])]
+        worse = [f for f in base if worse_than(sc.get(f, MISSING), base[f])]
         if better and not worse:
             print(path, "together:", " ".join(names), "BETTER", better, flush=True)
             kept = new
@@ -507,8 +532,8 @@ def main():
             done.add((start, name, typ))
             open(path, "w").write(new)
             sc = scores(path)
-            better = [(f, base.get(f), sc[f]) for f in sc if f in base and sc[f] < base[f]]
-            worse = [f for f in base if sc.get(f, (999999, 999999)) > base[f]]
+            better = [(f, base.get(f), sc[f]) for f in sc if f in base and better_than(sc[f], base[f])]
+            worse = [f for f in base if worse_than(sc.get(f, MISSING), base[f])]
             if better and not worse:
                 print(path, typ, name, "BETTER", better, flush=True)
                 kept = new
