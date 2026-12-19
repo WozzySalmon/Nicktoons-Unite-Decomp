@@ -783,7 +783,7 @@ config.libs = [
             Object(Matching, "game/Unk7F16C7F8.cpp"),
             Object(Matching, "game/Unk7F16D8D4.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/AProjectileCrockerPowerDrain.cpp"),
-            Object(NonMatching, "game/AZombieBase.cpp"),
+            Object(Matching, "game/AZombieBase.cpp"),
             Object(NonMatching, "game/AProjectileCrockerSeekerMissile.cpp"),
             Object(Matching, "game/ASysShaderHAL.cpp"),
             Object(Matching, "game/APropPortal.cpp"),
