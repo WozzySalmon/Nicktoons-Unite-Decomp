@@ -1635,6 +1635,13 @@ static TSTRIPPED TFLOAT TGUIWidget_StrippedConstants(TBOOL a_bUnk)
     return a_bUnk ? 0.0f : 1.0f;
 }
 
+static inline void InsertStateVar(TGUIWidgetInfo *a_pWidgetInfo, const TGUIStateVarInfo &a_rcInfo)
+{
+    TBOOL bNotUnique;
+    TSortedArray<TGUIStateVarInfo, TGUIStateVarInfo::Comparator> &rStateVars = a_pWidgetInfo->m_aStateVars;
+    rStateVars.Insert(rStateVars.FindInsertionPoint(a_rcInfo, bNotUnique), a_rcInfo);
+}
+
 void TGUIWidget::DeclareStateVar(const TClass *a_pClass, const TCHAR *a_szName, TUINT a_uiMask,
                                  const TPString8 &a_rcCategory, TINT &a_rSortHint, TGUIWidgetInfo *a_pWidgetInfo,
                                  PropertySet *a_pPropertySet, PropertySet *a_pOrderedSet)
@@ -1644,9 +1651,7 @@ void TGUIWidget::DeclareStateVar(const TClass *a_pClass, const TCHAR *a_szName, 
     // It is inserted without AddStateVar (its Push sets the flag twice):
     // the original stores bNotUnique once, in FindInsertionPoint.
     TGUIStateVarInfo oInfo(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName), a_uiMask);
-    TBOOL bNotUnique;
-    TSortedArray<TGUIStateVarInfo, TGUIStateVarInfo::Comparator> &rStateVars = a_pWidgetInfo->m_aStateVars;
-    rStateVars.Insert(rStateVars.FindInsertionPoint(oInfo, bNotUnique), oInfo);
+    InsertStateVar(a_pWidgetInfo, oInfo);
 
     // The mask is set after the new-expression: the original stores it
     // after the created name is released.
