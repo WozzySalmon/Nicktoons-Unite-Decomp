@@ -241,17 +241,6 @@ AModelInstance *AAbilityPod::Unk7F11FCE4(TPString8 *a_pName)
     return pManager->Unk7F05F25C(*pString);
 }
 
-// Moves a_rMatrix by (a_fX, a_fY, a_fZ) along its own axes. The original
-// sets the offset's w (1.0f) inside an inline function like this one: when
-// a TVector4's constant w is written where the vector is built, its store
-// goes through the vector's address register, not the stack pointer (a
-// 3-argument TVector4 constructor that sets w itself also matches here, but
-// breaks 8 matched functions elsewhere that build (x, y, z, 1)).
-static inline void TranslateLocal(TMatrix44 &a_rMatrix, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
-{
-    TMatrix44::TransformVector(a_rMatrix.GetTranslation(), a_rMatrix, TVector4(a_fX, a_fY, a_fZ, 1.0f));
-}
-
 void AAbilityPod::Unk7F11FD24(TINT a_iState)
 {
     TINT iOld = m_iUnk170;
@@ -277,7 +266,7 @@ void AAbilityPod::Unk7F11FD24(TINT a_iState)
             m_pPlayer194->m_oComponents.m_pMotor->Unk41(true);
             {
                 TMatrix44 oMatrix = Unk7F083F24();
-                TranslateLocal(oMatrix, 0.0f, -2.0f, 0.0f);
+                oMatrix.Translate(0.0f, -2.0f, 0.0f);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     m_pStr264, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
@@ -403,7 +392,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
         vDiff -= m_vUnk1A0;
 
         if (m_pModel1C8->m_uiUnk14 & 1) {
-            TranslateLocal(mBone, 0.0f, -((sinf(m_fUnk198) + 1.0f) * 0.1875f + -0.1f), 0.0f);
+            mBone.Translate(0.0f, -((sinf(m_fUnk198) + 1.0f) * 0.1875f + -0.1f), 0.0f);
             m_pModel1C8->Unk7F05BBDC(mBone);
             m_pModel1C8->Unk7F05C5A0((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f + 0.5f);
         }
@@ -423,7 +412,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
             if (!(m_fUnk18C <= 0.15f) && m_iUnk1B0 == 0) {
                 TMatrix44 oMatrix = Unk7F083F24();
-                TranslateLocal(oMatrix, 0.0f, -0.35f, 0.0f);
+                oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_pStr260, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
                 m_iUnk1B0 = 1;
@@ -472,7 +461,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
             if (!(m_fUnk18C <= 0.85f) && m_iUnk1B4 == 0) {
                 TMatrix44 oMatrix = Unk7F083F24();
-                TranslateLocal(oMatrix, 0.0f, -0.35f, 0.0f);
+                oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 m_oUnk200.Unk7F1E6E70(oMatrix);
                 m_iUnk1B4 = 1;

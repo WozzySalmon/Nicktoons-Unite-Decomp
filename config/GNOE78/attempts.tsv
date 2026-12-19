@@ -3344,3 +3344,4 @@ fn_7F2103A4	game/TUnk7F20EFA4	7F2103A4	claude	2026-12-19	rejected	Astra's 4 -> 0
 fn_7F2A247C	toshi/TSkeleton	7F2A247C	gpt-6.3-astra	2026-12-19	nochange	16 -> 16: DecodedKey struct, reference/pointer locals for rotation and translation, decode helper (batch cut off by the usage limit)
 fn_7F20F5DC	game/TUnk7F20EFA4	7F20F5DC	gpt-6.3-astra	2026-12-19	nochange	2 -> 2: variants not kept (batch cut off by the usage limit)
 Unk7F07C86C__7AWalkerf	game/AWalker	7F0F4E30	gpt-6.3-astra	2026-12-19	nochange	3 -> 3: variants not kept (batch cut off by the usage limit)
+Unk7F190DB8__17AWeaponFoamGloves	game/AWeaponFoamGloves	7F190DB8	claude	2026-12-19	matched	19 -> 0: the offset goes through a TMatrix44::Translate(x, y, z) inline (named TVector4 local inside, then TransformVector into the translation row; OpenBarnyard notes TranslateMatrix is the original Toshi's TMatrix44::Translate). AGUIDisplayContext and Unk7F11C6BC's file helpers replaced by it (unchanged)

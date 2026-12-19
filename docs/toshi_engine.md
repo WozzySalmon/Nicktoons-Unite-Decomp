@@ -180,6 +180,14 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
   slot where `v = m.AsBasisVector4(...)` goes through an address register
   (ANTWorldEntityAnimated 115 -> 9 differing, AWalker 296 -> 51, a sweep
   with `tools/sweep.py` found four more).
+- Moving a matrix along its own axes by constants is
+  `TMatrix44::Translate(x, y, z)` (OpenBarnyard keeps it as a static
+  `TranslateMatrix` and notes it was the original's `TMatrix44::Translate`):
+  a named `TVector4 vPos(x, y, z, 1.0f)` inside, then
+  `TransformVector(GetTranslation(), *this, vPos)`. Through it, x and w
+  are stored straight to the vector's stack slot and y and z through its
+  address register; written out in the caller, w also goes through the
+  register (AWeaponFoamGloves 19 differing -> 0).
 - A model's bounding sphere is `TModel::GetLOD(0).m_BoundingSphere`, reached
   from an `AModelInstance` as `m_pUnk04->m_pModelInstance->m_pModel` (the
   scene object's Toshi model instance). Read through the wrong type (a

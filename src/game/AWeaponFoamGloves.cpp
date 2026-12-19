@@ -228,8 +228,7 @@ void AWeaponFoamGloves::Unk7F190DB8()
         oRef.Get()->Unk7F05C214(m_iUnk18, oBone);
     }
     {
-        TVector4 vTranslate(0.026f, 0.048f, 0.002f, 1.0f);
-        TMatrix44::TransformVector(oBase.GetTranslation(), oBase, vTranslate);
+        oBase.Translate(0.026f, 0.048f, 0.002f);
     }
     oBase.Rotate(-0.0069f, -0.0151f, -3.1378f);
     {

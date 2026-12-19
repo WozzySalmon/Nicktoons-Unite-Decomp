@@ -169,6 +169,15 @@ public:
     // the vector's stack slot comes before a model reference taken in a
     // block between the declaration and the copy (AVlad).
     void GetTranslation(TVector4 &a_rOut) const { a_rOut = AsBasisVector4(BASISVECTOR_TRANSLATION); }
+    // Moves the origin by (a_fX, a_fY, a_fZ) along the matrix's own axes
+    // (the original Toshi's Translate; OpenBarnyard has it as a static
+    // TranslateMatrix in PGUITRDisplayContext). The offset is a named local:
+    // AWeaponFoamGloves::Unk7F190DB8 matches only with it.
+    void Translate(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+    {
+        TVector4 vPos(a_fX, a_fY, a_fZ, 1.0f);
+        TMatrix44::TransformVector(GetTranslation(), *this, vPos);
+    }
     // Sets a row, its w 1 for the translation and 0 for the axes
     // (OpenToshi's SetBasisVector; the game's LookAtDirection sets the three
     // axes with it).

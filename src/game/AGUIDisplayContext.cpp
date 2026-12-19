@@ -20,14 +20,6 @@
 
 TDEFINE_CLASS(AGUIDisplayContext, TGUIDisplayContext, 0x10000, 16);
 
-// Moves the origin of a_rMatrix to (a_fX, a_fY, a_fZ) in its own space
-// (OpenBarnyard's helper of the same name).
-static inline void TranslateMatrix(TMatrix44 &a_rMatrix, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
-{
-    TVector4 vPos(a_fX, a_fY, a_fZ, 1.0f);
-    TMatrix44::TransformVector(a_rMatrix.GetTranslation(), a_rMatrix, vPos);
-}
-
 // TMath::PI, read from memory (not folded into the constants).
 extern const TFLOAT lbl_801984C8;
 
@@ -196,9 +188,9 @@ void AGUIDisplayContext::PushRotation(TFLOAT a_fAngle, TINT a_iCentreX, TINT a_i
     TMatrix44 oTransform = *m_oTransformStack.Unk7F034510();
     a_iCentreX += m_oClipStack.Top().m_iX;
     a_iCentreY += m_oClipStack.Top().m_iY;
-    TranslateMatrix(oTransform, (TFLOAT)a_iCentreX, (TFLOAT)a_iCentreY, 0.0f);
+    oTransform.Translate((TFLOAT)a_iCentreX, (TFLOAT)a_iCentreY, 0.0f);
     oTransform.RotateZ(a_fAngle);
-    TranslateMatrix(oTransform, (TFLOAT)-a_iCentreX, (TFLOAT)-a_iCentreY, 0.0f);
+    oTransform.Translate((TFLOAT)-a_iCentreX, (TFLOAT)-a_iCentreY, 0.0f);
     m_oTransformStack.Unk7F03454C(oTransform);
     m_pShader->SetTransform(*m_oTransformStack.Unk7F034510());
 }
