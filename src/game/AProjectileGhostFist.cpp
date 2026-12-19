@@ -146,7 +146,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
                     iStep = iMax;
                 TINT iHit = m_pUnkD0->Unk7F22B5E0(oPos, oRot);
                 if (iHit > 0)
-                    m_pUnkD0->Unk7F22BF20(iHit, fMin + (1.0f - fMin) * ((TFLOAT)iStep / (TFLOAT)iMax));
+                    m_pUnkD0->Unk7F22BF20(iHit, fMin + (1.0f - fMin) * (TFLOAT)iStep / (TFLOAT)iMax);
             }
             m_fUnkA0 += fStep;
         }
