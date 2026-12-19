@@ -35,4 +35,8 @@ typedef unsigned short TWCHAR; // 16-bit character (TString16)
 // that gives the same data is as good.
 #define TSTRIPPED __attribute__((section(".stripped")))
 
+// The game's asserts are compiled out but still evaluate their expression
+// (TPString8Pool::Remove calls End() and drops the result).
+#define TASSERT(X) ((void)(X))
+
 #endif

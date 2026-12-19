@@ -8,10 +8,6 @@
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
-// The game's asserts are compiled out but still evaluate their expression
-// (TPString8Pool::Remove calls End() and drops the result).
-#define TASSERT(X) ((void)(X))
-
 TFreeList TPooledString8::ms_oFreeList(sizeof(TPooledString8), 0, 64, "TPooledString8");
 const TString8 TPString8::ms_sEmpty;
 TPString8Initialiser *TPString8Initialiser::ms_pHeadInitialiser = TNULL;
