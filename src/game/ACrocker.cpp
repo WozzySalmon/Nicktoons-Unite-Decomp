@@ -1184,21 +1184,19 @@ void ACrocker::Unk7F10ED68(TVector4 &a_rOut1, TVector4 &a_rOut2)
     TVector4 avPlayers[4];
     for (TINT j = 0; j < 4; j++)
         avPlayers[j] = TUnk80195D14::ms_pSingleton->GetPlayer(j)->m_vTranslation;
+    TFLOAT fBest = 0.0f;
     TVector4 vUp;
     vUp.Set(0.0f, 1.0f, 0.0f, 1.0f);
-    TFLOAT fBest = 0.0f;
     TINT iBest = -1;
     for (TINT k = 0; k < 3; k++) {
         TVector4 vNormal;
         vNormal.CrossProduct(s_aStrafeLines[k].m_vDirection, vUp);
         vNormal.Normalise();
-        const TVector4 &rcPoint = avPoints[k];
-        TFLOAT fPlane = vNormal.Unk7F299154(rcPoint);
+        TFLOAT fPlane = TVector4::DotProduct3(vNormal, avPoints[k]);
         TFLOAT fScore = 0.0f;
-        TVector4 *pPlayer = avPlayers;
-        for (TINT l = 0; l < 4; l++, pPlayer++) {
-            fScore += TMath::Abs(TVector4::DotProduct3(vNormal, *pPlayer) - fPlane);
-            TVector4 vOffset = *pPlayer - rcPoint;
+        for (TINT l = 0; l < 4; l++) {
+            fScore += TMath::Abs(TVector4::DotProduct3(vNormal, avPlayers[l]) - fPlane);
+            TVector4 vOffset = avPlayers[l] - avPoints[k];
             fScore += vOffset.Magnitude() * 0.05f;
         }
         if (fScore < fBest || iBest == -1) {
