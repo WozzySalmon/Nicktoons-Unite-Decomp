@@ -1234,7 +1234,7 @@ TBOOL TGUIWidget::DeserialiseParameters(const PProperties *a_pProperties)
 TBOOL TGUIWidget::DeserialiseChildren(const PProperties *a_pProperties)
 {
     TGUIManager *pManager = TGUIManager::GetSingleton();
-    TDList<PProperty>::Iterator it = const_cast<PProperties *>(a_pProperties)->GetProperties().Begin();
+    TQList<PProperty>::Iterator it = const_cast<PProperties *>(a_pProperties)->GetProperties().Begin();
 
     while (const PProperty *pProperty = a_pProperties->FindProperty(s_strWidget, it)) {
         const PPropertyValue *pValue = &pProperty->m_oValue;

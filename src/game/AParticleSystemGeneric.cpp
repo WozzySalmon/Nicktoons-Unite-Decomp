@@ -54,10 +54,11 @@ void AParticleSystemType::Create(const PProperties *a_pProperties)
     strClass = lbl_80196B90;
     a_pProperties->GetOptionalPropertyValue(m_iNumToPool, lbl_80196D08);
     m_pSystemClass = TClass::Find(strClass.GetString(), &AParticleSystemGeneric::ms_oClass);
-    TDList<PProperty> &rList = const_cast<TDList<PProperty> &>(a_pProperties->m_llProperties);
-    TDList<PProperty>::Iterator it = rList.IteratorBegin();
-    // IteratorEnd isn't const, so the list goes through the property pointer.
-    while (it != const_cast<PProperties *>(a_pProperties)->m_llProperties.IteratorEnd()) {
+    TQList<PProperty> &rList = const_cast<TQList<PProperty> &>(a_pProperties->m_llProperties);
+    TQList<PProperty>::Iterator it = rList.Begin();
+    // The end goes through the property pointer each time (rList.End() is
+    // 6 instructions off).
+    while (it != const_cast<PProperties *>(a_pProperties)->m_llProperties.End()) {
         if (it->m_oName.m_strName.m_pPtr == lbl_80196C44.m_pPtr) {
             CreateEmitterType(it->m_oValue.GetProperties());
             break;

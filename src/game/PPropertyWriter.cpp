@@ -68,10 +68,10 @@ TBOOL PPropertyWriter::PutPropertyBlock(const PProperties *a_pProperties)
 
 TBOOL PPropertyWriter::PutPropertyBlock(TINT a_iIndent, const PProperties *a_pProperties)
 {
-    TDList<PProperty> &rProperties = const_cast<PProperties *>(a_pProperties)->GetProperties();
+    TQList<PProperty> &rProperties = const_cast<PProperties *>(a_pProperties)->GetProperties();
 
-    TDList<PProperty>::Iterator it = rProperties.IteratorBegin();
-    TDList<PProperty>::Iterator end = rProperties.IteratorEnd();
+    TQList<PProperty>::Iterator it = rProperties.Begin();
+    TQList<PProperty>::Iterator end = rProperties.End();
 
     if (it != end) {
         do {

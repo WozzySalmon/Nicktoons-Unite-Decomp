@@ -322,8 +322,8 @@ void ASSeqController::Unk7F23B224(const TCHAR *a_szFileName)
     TString8 strUnused2("");
     TUnk7F23B224Value oValue;
     m_oTree.Clear();
-    TDList<PProperty>::Iterator it;
-    TDList<PProperty>::Iterator itEnd;
+    TQList<PProperty>::Iterator it;
+    TQList<PProperty>::Iterator itEnd;
     PPropertyReader *pReader = new PPropertyReader;
     PProperties oProperties;
     if (!pReader->Load(TString8(a_szFileName), oProperties, TFALSE))
@@ -331,7 +331,7 @@ void ASSeqController::Unk7F23B224(const TCHAR *a_szFileName)
 
     PProperties *pActors = oProperties.Unk7F2862CC(s_strASSeqControllerActorList.m_oString);
     TINT iIndex = 0;
-    for (TDList<PProperty>::Iterator it = pActors->m_llProperties.Begin(),
+    for (TQList<PProperty>::Iterator it = pActors->m_llProperties.Begin(),
                                      itEnd = (PProperty *)pActors->m_llProperties.End();
          it != itEnd; ++it, iIndex++) {
         TPString8 oId;

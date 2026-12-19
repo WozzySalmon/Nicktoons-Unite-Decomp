@@ -186,7 +186,7 @@ void ASoundBank::ReadEntries(PProperties *a_pProperties, TINT a_iUnk)
     TPString8 strFlags = TPString8::Create(pPool, "flags");
     TPString8 strFrequency = TPString8::Create(pPool, "frequency");
     TPString8 strLength = TPString8::Create(pPool, "length");
-    TDList<PProperty>::Iterator itProperty = a_pProperties->m_llProperties.Begin();
+    TQList<PProperty>::Iterator itProperty = a_pProperties->m_llProperties.Begin();
     EntryVector aEntries(&lbl_80197624, 0x80, 0x80);
 
     const PProperty *pProperty;

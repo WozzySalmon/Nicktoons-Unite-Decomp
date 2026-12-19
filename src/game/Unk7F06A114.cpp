@@ -329,8 +329,8 @@ TBOOL TUnk7F06A114::Unk7F06AF1C(const TString8 &a_rcFileName)
 {
     // Unused, as in ASSeqController's loader: their constructors zero two
     // stack words.
-    TDList<PProperty>::Iterator it;
-    TDList<PProperty>::Iterator itEnd;
+    TQList<PProperty>::Iterator it;
+    TQList<PProperty>::Iterator itEnd;
     PPropertyReader *pReader = new PPropertyReader();
     PProperties oProperties;
     if (!pReader->Load(a_rcFileName, oProperties, TFALSE)) {
@@ -353,8 +353,8 @@ TBOOL TUnk7F06A114::Unk7F06AF1C(const TString8 &a_rcFileName)
 
 void TUnk7F06A114::Unk7F06B158(const PProperties *a_pCameras)
 {
-    TDList<PProperty>::Iterator it = a_pCameras->m_llProperties.IteratorBegin();
-    TDList<PProperty>::Iterator itEnd = (PProperty *)a_pCameras->m_llProperties.End();
+    TQList<PProperty>::Iterator it = a_pCameras->m_llProperties.Begin();
+    TQList<PProperty>::Iterator itEnd = (PProperty *)a_pCameras->m_llProperties.End();
     for (TINT i = 0; it != itEnd; ++it, i++) {
         const PProperties *pProperties = it->GetValue().GetProperties();
         TVector4 vTarget;
@@ -402,8 +402,8 @@ void TUnk7F06A114::Unk7F06B158(const PProperties *a_pCameras)
 
 void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
 {
-    TDList<PProperty>::Iterator it = a_pRegions->m_llProperties.IteratorBegin();
-    TDList<PProperty>::Iterator itEnd = (PProperty *)a_pRegions->m_llProperties.End();
+    TQList<PProperty>::Iterator it = a_pRegions->m_llProperties.Begin();
+    TQList<PProperty>::Iterator itEnd = (PProperty *)a_pRegions->m_llProperties.End();
     for (TINT i = 0; it != itEnd; ++it, i++) {
         const PProperties *pProperties = it->GetValue().GetProperties();
         // FRAMEGAP: the original's frame has 32 bytes here that no

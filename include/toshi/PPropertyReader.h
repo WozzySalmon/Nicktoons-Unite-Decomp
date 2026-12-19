@@ -8,6 +8,7 @@
 #include "toshi/TArray.h"
 #include "toshi/TSortedArray.h"
 #include "toshi/TDList.h"
+#include "toshi/TQList.h"
 #include "toshi/TFile.h"
 #include "toshi/TFileLexerUTF8.h"
 #include "toshi/TEvent.h"
@@ -235,8 +236,12 @@ public:
 };
 
 // A named value in a PProperties list (OpenBarnyard's PProperty): the list
-// node, then the name and the value.
-class PProperty : public TDList<PProperty>::TNode {
+// node, then the name and the value. The list is a TQList here, not
+// OpenBarnyard's TDList: PProperties' destructor inlines the list's clearing
+// loop and the root's unlink (TDList destructors call RemoveAll out of
+// line), and AddProperty and Sort link at the tail in TQList's
+// InsertBefore order.
+class PProperty : public TQList<PProperty>::TNode {
 public:
     PProperty(const PPropertyName &a_rcName, const PPropertyValue &a_rcValue);
     ~PProperty() {}
@@ -270,7 +275,7 @@ public:
                               const TPString8 &a_rcComment, TINT a_iLine);
 
     const PProperty *FindProperty(const TPString8 &a_rcName,
-                                  TDList<PProperty>::Iterator &a_rIt) const;
+                                  TQList<PProperty>::Iterator &a_rIt) const;
     PProperties *Unk7F285CBC(const TPString8 &a_rcName, void **a_ppState) const;
 
     const PPropertyValue *GetOptionalProperty(const TPString8 &a_rcName,
@@ -308,26 +313,14 @@ public:
     // Reads a property block out of a TTRB symbol.
     static TBOOL Unk7F2854F0(void *a_pSymbol, PProperties &a_rOut);
 
-    TDList<PProperty> &GetProperties() TSTRIPPED;
-
-    // Links a property at the end of the list. The original sets the old
-    // tail's next pointer before the root's previous pointer, the other way
-    // round from TNode::InsertBefore.
-    void LinkTail(PProperty *a_pProperty)
-    {
-        TGenericDList::TNode *pRoot = &m_llProperties.m_oRoot;
-        a_pProperty->m_pNext = pRoot;
-        a_pProperty->m_pPrev = pRoot->m_pPrev;
-        a_pProperty->m_pPrev->m_pNext = a_pProperty;
-        pRoot->m_pPrev = a_pProperty;
-    }
+    TQList<PProperty> &GetProperties() TSTRIPPED;
 
     PProperties *m_pParent;           // 0x8
-    TDList<PProperty> m_llProperties; // 0xC
+    TQList<PProperty> m_llProperties; // 0xC
     TINT m_iNumProperties;            // 0x14
 };
 
-inline TDList<PProperty> &PProperties::GetProperties() { return m_llProperties; }
+inline TQList<PProperty> &PProperties::GetProperties() { return m_llProperties; }
 
 // The temporary sorted array used only by Sort (OpenBarnyard's
 // PPropertySortedArray). Its TArray base has the original's four-word layout.

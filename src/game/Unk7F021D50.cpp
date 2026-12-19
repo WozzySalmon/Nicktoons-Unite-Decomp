@@ -71,7 +71,7 @@ TBOOL TUnk7F021D50::Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName)
         }
         TBOOL bFound = TFALSE;
         PProperties *pSet;
-        TDList<PProperty>::Iterator it(pType->m_llProperties.Begin());
+        TQList<PProperty>::Iterator it(pType->m_llProperties.Begin());
         TPString8 strInclude;
         if (pType->GetOptionalPropertyValue(strInclude, g_strInclude)) {
             TString8 strPath;

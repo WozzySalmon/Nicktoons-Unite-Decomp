@@ -252,8 +252,8 @@ void AParticleEmitterType::Unk7F231638(const PProperties *a_pProperties)
     for (TINT i = 0; i < pSize->Size(); i++)
         m_afSize[i] = pSize->GetValue(i)->GetFloat();
 
-    TDList<PProperty> &rList = const_cast<TDList<PProperty> &>(a_pProperties->m_llProperties);
-    for (TDList<PProperty>::Iterator it = rList.IteratorBegin(); it != rList.IteratorEnd(); ++it) {
+    TQList<PProperty> &rList = const_cast<TQList<PProperty> &>(a_pProperties->m_llProperties);
+    for (TQList<PProperty>::Iterator it = rList.Begin(); it != rList.End(); ++it) {
         if (it->m_oName.m_strName.m_pPtr == g_strAffector.m_pPtr) {
             PProperties *pAffectorProperties = it->m_oValue.GetProperties();
             TPString8 strAffectorClass;

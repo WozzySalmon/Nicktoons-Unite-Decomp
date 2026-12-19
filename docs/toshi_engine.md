@@ -226,6 +226,15 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
   `operator!=` (a TBOOL) leaves a materialised 0/1 in the loop test, which
   stops GCC copying the test above the loop, and `operator->` adds the `-1`
   check.
+- **`PProperties`' list is a `TQList<PProperty>`, not OpenBarnyard's
+  `TDList`.** Its destructor inlines the list's clearing loop (`while
+  (root.next != &root) root.next->Remove();`) and then the root node's
+  unlinking destructor, so `TQList`'s destructor calls `Clear()`; `TDList`
+  destructors call the out-of-line `TGenericDList::RemoveAll`. `AddProperty`
+  and `Sort` link at the tail with `TQList::Push` (`InsertBefore`: the old
+  tail's next pointer before the root's previous pointer), and `Sort` takes
+  nodes off with `RemoveHead()` (TNULL when empty). With the list as a
+  `TDList` the destructor and `Sort` were the unit's last two misses.
 - **`T2RedBlackTree::Clear` / `T2Map::Clear`** take `Begin()` and `End()`
   into locals and call the out-of-line `DeleteNodes(&it, &end)`, which walks
   with `it != *a_pEnd`, `++it` and `Delete(node)` (AInputMap's,

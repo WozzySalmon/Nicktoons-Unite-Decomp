@@ -291,7 +291,7 @@ TBOOL TGUIStyle::DeserialiseRootComponents(const PProperties *a_pProperties)
 TBOOL TGUIStyle::DeserialiseStates(const PProperties *a_pProperties, TGUIStyleRootComponent *a_pRootComponent)
 {
     TINT iNumStateVars = m_pWidgetInfo->GetStateVarCount();
-    TDList<PProperty>::Iterator itProperty = const_cast<PProperties *>(a_pProperties)->GetProperties().Begin();
+    TQList<PProperty>::Iterator itProperty = const_cast<PProperties *>(a_pProperties)->GetProperties().Begin();
     const PProperty *pProperty;
 
     while ((pProperty = a_pProperties->FindProperty(str_state.m_oString, itProperty)) != TNULL) {
@@ -324,7 +324,7 @@ TBOOL TGUIStyle::DeserialiseStates(const PProperties *a_pProperties, TGUIStyleRo
 
 TBOOL TGUIStyle::DeserialiseComponents(const PProperties *a_pProperties, TNodeList<TGUIComponent> &a_rComponents)
 {
-    TDList<PProperty>::Iterator itProperty = const_cast<PProperties *>(a_pProperties)->GetProperties().Begin();
+    TQList<PProperty>::Iterator itProperty = const_cast<PProperties *>(a_pProperties)->GetProperties().Begin();
     const PProperty *pProperty;
 
     while ((pProperty = a_pProperties->FindProperty(str_component.m_oString, itProperty)) != TNULL) {

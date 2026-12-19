@@ -133,8 +133,8 @@ TBOOL TGUIWindow::DeserialiseFocusMap(const PProperties *a_pProperties)
         return TTRUE;
 
     PProperties *pProperties = pFocusMap->GetProperties();
-    TDList<PProperty>::Iterator it = pProperties->GetProperties().IteratorBegin();
-    TDList<PProperty>::Iterator itEnd = pProperties->GetProperties().IteratorEnd();
+    TQList<PProperty>::Iterator it = pProperties->GetProperties().Begin();
+    TQList<PProperty>::Iterator itEnd = pProperties->GetProperties().End();
     for (; it != itEnd; ++it) {
         TPString8 strWidget = it->GetName().GetName();
         TPString8 strDirection = it->GetName().GetSubName();
@@ -178,8 +178,8 @@ TBOOL TGUIWindow::DeserialiseStateSlaves(const PProperties *a_pProperties)
         return TTRUE;
 
     PProperties *pProperties = pValue->GetProperties();
-    TDList<PProperty>::Iterator it;
-    for (it = pProperties->GetProperties().IteratorBegin(); it != pProperties->GetProperties().IteratorEnd(); ++it) {
+    TQList<PProperty>::Iterator it;
+    for (it = pProperties->GetProperties().Begin(); it != pProperties->GetProperties().End(); ++it) {
         PProperty *pProperty = it;
         const TPString8 &rcMasterName = pProperty->GetName().GetName();
         TGUIWidget *pMaster = (m_strName == rcMasterName) ? this : FindNamedChild(rcMasterName);

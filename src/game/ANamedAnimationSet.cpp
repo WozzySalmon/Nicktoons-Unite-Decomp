@@ -82,7 +82,7 @@ TBOOL ANamedAnimationSet::Unk7F023C48(const PProperties *a_pProperties, TSkeleto
         m_oMap.Insert(lbl_80197140, pNull);
     }
 
-    TDList<PProperty>::Iterator it(a_pProperties->m_llProperties.Begin());
+    TQList<PProperty>::Iterator it(a_pProperties->m_llProperties.Begin());
     PProperties *pValue;
     while ((pValue = a_pProperties->Unk7F285CBC(lbl_80196D00, (void **)&it)) != TNULL)
         Unk7F023DB4(pValue, a_pSkeleton);

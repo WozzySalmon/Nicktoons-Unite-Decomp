@@ -523,9 +523,9 @@ TINT TUnk7F21D4E8::Unk7F21DF2C(const TCHAR *a_szFile)
 // effect.
 TINT TUnk7F21D4E8::Unk7F21E01C(PProperties &a_rProperties, TINT a_iUnk)
 {
-    TDList<PProperty>::Iterator it = a_rProperties.m_llProperties.IteratorBegin();
+    TQList<PProperty>::Iterator it = a_rProperties.m_llProperties.Begin();
     PProperty *pProperty;
-    for (; it != a_rProperties.m_llProperties.IteratorEnd(); ++it) {
+    for (; it != a_rProperties.m_llProperties.End(); ++it) {
         pProperty = it;
         TPString8 strType = pProperty->GetName().GetName();
         if (strType != lbl_80196D30)
@@ -559,7 +559,7 @@ TINT TUnk7F21D4E8::Unk7F21E01C(PProperties &a_rProperties, TINT a_iUnk)
     }
 
     TUnk7F21C30C oTypes;
-    for (; it != a_rProperties.m_llProperties.IteratorEnd(); ++it) {
+    for (; it != a_rProperties.m_llProperties.End(); ++it) {
         pProperty = it;
         TPString8 strType = pProperty->GetName().GetName();
         TUnk7F221854 *pType = oTypes.Find(strType.GetString8());

@@ -33,8 +33,8 @@ AInputMap::~AInputMap()
 TBOOL AInputMap::LoadFromProperties(PProperties &a_rProperties)
 {
     m_DoodadToCommandMap.Clear();
-    TDList<PProperty> &rProperties = a_rProperties.GetProperties();
-    for (TDList<PProperty>::Iterator it = rProperties.IteratorBegin(); it != rProperties.IteratorEnd(); ++it) {
+    TQList<PProperty> &rProperties = a_rProperties.GetProperties();
+    for (TQList<PProperty>::Iterator it = rProperties.Begin(); it != rProperties.End(); ++it) {
         PProperty &rProperty = *it;
         PPropertyValueArray *pArray = rProperty.GetValue().GetArray();
         TPString8 name = rProperty.GetName().GetName();

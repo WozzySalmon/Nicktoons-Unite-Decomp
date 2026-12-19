@@ -103,11 +103,26 @@ public:
         return m_oRoot.m_pNext;
     }
 
+    // Unlinks the first node and returns it, or TNULL when the list is
+    // empty (PProperties::Sort).
+    T *RemoveHead()
+    {
+        if (!IsEmpty()) {
+            T *pNode = m_oRoot.m_pNext;
+            pNode->Remove();
+            return pNode;
+        }
+        return TNULL;
+    }
+
     void Push(T *a_pNode) { a_pNode->InsertBefore(&m_oRoot); }
     void PushFront(T *a_pNode) { a_pNode->InsertAfter(&m_oRoot); }
     void Remove(T *a_pNode) { a_pNode->Remove(); }
 
-    ~TQList() {}
+    // Empties the list (OpenJPOG's only asserts that it is empty):
+    // PProperties' destructor inlines this loop, then the root's unlinking
+    // TNode destructor.
+    ~TQList() { Clear(); }
 
     // Not !IsEmpty(): that keeps IsLinked's 0/1 value.
     void Clear()

@@ -138,8 +138,8 @@ TBOOL PPropertyReader::Load(const TString8 &a_rcFileName, PProperties &a_rProper
                 if (oNextToken.m_eType != TFileLexer::TOKEN_EOF) {
                     // A walk over the loaded properties whose body is compiled
                     // out (the original keeps both iterators on the stack).
-                    TDList<PProperty>::Iterator it = a_rProperties.m_llProperties.IteratorBegin();
-                    TDList<PProperty>::Iterator end = a_rProperties.m_llProperties.IteratorEnd();
+                    TQList<PProperty>::Iterator it = a_rProperties.m_llProperties.Begin();
+                    TQList<PProperty>::Iterator end = a_rProperties.m_llProperties.End();
                     while (it != end)
                         ++it;
 
