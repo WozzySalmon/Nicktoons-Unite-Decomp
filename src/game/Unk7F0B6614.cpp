@@ -408,12 +408,13 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
                 TVector4 vSlide = vPush;
                 vSlide.Normalise();
                 vPush.Add(vSlide + vOld);
+                vPush.y += vMove.y;
             }
             ANTCharEntity *pOwner = GetOwner();
             pOwner->Unk7F0777E4(vPush * a_fDeltaTime, vPosition, TNULL);
             Unk7F0B717C(vPosition);
-            m_vVelocity.x = 0.0f;
             m_vVelocity.z = 0.0f;
+            m_vVelocity.x = 0.0f;
             return;
         }
     }
@@ -421,11 +422,15 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
     TVector4 vDone = pOwner->Unk7F0777E4(vMove * a_fDeltaTime, vPosition, &oHits);
     m_iUnk16C = 0;
     if (!(vDone.MagnitudeSq() <= 0.0f)) {
+        // The hits are read through a pointer to the first one: the
+        // original adds the index offset to it (offset first), where
+        // oHits[i] adds it to a copy of the array's address.
+        TUnkRecord *pHits = &oHits[0];
         for (TINT i = 0; i < oHits.GetCount(); i++) {
-            if ((TUINT)(oHits[i].m_pHit->m_iUnk3C - 1) <= 1) {
-                TObject &rObject = *oHits[i].m_pHit->m_pUnk34;
+            if ((TUINT)(pHits[i].m_pHit->m_iUnk3C - 1) <= 1) {
+                TObject &rObject = *pHits[i].m_pHit->m_pUnk34;
                 ANTWorldEntity *pEntity = &static_cast<ANTWorldEntity &>(rObject);
-                pEntity->Unk7F0836B8(*(TObject *)GetOwner(), &vPosition, &oHits[i].m_vNormal, &oHits[i].m_strGroup);
+                pEntity->Unk7F0836B8(*(TObject *)GetOwner(), &vPosition, &pHits[i].m_vNormal, &pHits[i].m_strGroup);
                 TINT iUnk = GetOwner()->Unk7F07EB70(GetOwner()->Unk7F084624());
                 if (iUnk != -1 &&
                     (!pEntity->Unk7F0846BC() ||
@@ -433,16 +438,16 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
                       static_cast<ANTCharEntity *>(pEntity)->Unk7F0803B8() == GetOwner()->Unk7F0803B8())))
                     pEntity->Unk7F084650((TObject *)GetOwner(), iUnk, &vPosition);
             }
-            TFLOAT fUp = -oHits[i].m_vNormal.y;
+            TFLOAT fUp = -pHits[i].m_vNormal.y;
             if (!(m_vVelocity.y >= 0.0f) && !(fUp >= 0.0f))
                 m_vVelocity.y = 0.0f;
-            TUnk7F068444 *pRecordHit = oHits[i].m_pHit;
+            TUnk7F068444 *pRecordHit = pHits[i].m_pHit;
             if ((pRecordHit->m_iUnk3C == 0 ||
                  ((TUINT)(pRecordHit->m_iUnk3C - 1) <= 1 && pRecordHit->TestUnk38(-1) &&
                   !Unk7F069704(pRecordHit)->IsA(&ANTCharEntity::ms_oClass))) &&
                 !(fUp >= g_fUnk801981D0)) {
                 m_iUnk16C = 1;
-                m_vUnk170 = oHits[i].m_vNormal;
+                m_vUnk170 = pHits[i].m_vNormal;
             }
         }
         Unk7F0B717C(vPosition);

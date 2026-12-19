@@ -424,7 +424,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   also gives `add rD,rOff,rBase`; the field read directly, a pointer local
   or a reference local give base first. Index again at every use instead of
   caching the element (TGUIStyle `Serialise`, `HitTest`, `Paint`,
-  `DeclareParameter`).
+  `DeclareParameter`). The same holds for a stack array of records read
+  through an inline `operator[]`: AGndMotorComponent's 4.8 KB
+  fn_7F0B7290 had every `add`/`lwzx` of its hit loop base first until the
+  loop read `pHits[i]` through `TUnkRecord *pHits = &oHits[0];` (4 -> 0;
+  its sibling Unk7F0B8BC0, strength-reduced, matches with `oHits[i]`).
 
 <!-- archive: L1288-L1290 -->
 - **`bool b = expr;`** gives `li 1; test; bne; li 0`, and `!b` for a `bool`
