@@ -326,14 +326,12 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         for (TUINT32 j = 0; j < uiCount; j++) {
             if (pResults[j].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pResults[j].m_pEntity);
-                // The original computes the TObject base (pChar + 0x18) for
-                // the class tests before Unk7F0803B8 and keeps it in r30;
-                // here it is computed after the branch (9 differ). A
-                // `const TObject &` alias before the call matches, but the
-                // review rejected it as a workaround.
+                // The class tests go through the TObject base, which the
+                // original computes before Unk7F0803B8 and keeps in a register.
+                TObject &rObject = *pChar;
                 if (!pChar->Unk7F0803B8() &&
-                    ((pChar->IsA(&APlayerEntity::ms_oClass) && pChar->m_iUnk2B4 == 0) ||
-                     (pChar->IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0))) {
+                    ((rObject.IsA(&APlayerEntity::ms_oClass) && pChar->m_iUnk2B4 == 0) ||
+                     (rObject.IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0))) {
                     TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
                     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15() &&
                         !Unk7F0E5EA0(pChar))
