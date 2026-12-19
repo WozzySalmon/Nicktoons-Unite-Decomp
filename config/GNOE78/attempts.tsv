@@ -3527,3 +3527,13 @@ Unk90__18APropCurvePlatformG8TVector4N21f	game/APropCurvePlatform	7F14CC9C	claud
 fn_7F21E01C	game/Unk7F21C73C	7F21E01C	claude	2026-12-19	rejected	stmtswap --loose result (-> 43) uses pMaterial before CreateMaterial sets it
 fn_7F2121AC	game/TUnk7F211DF8	7F2121AC	claude	2026-12-19	rejected	stmtswap --loose result (-> 59) moves oBar.m_uiColour after the Unk7F211560(&oBar) call that reads it
 fn_7F2168E8	game/TUnk7F215A70	7F2168E8	claude	2026-12-19	rejected	stmtswap --loose result (-> 95) puts pUVs[0] after the corner stores, pUVs[1..7] before: unnatural
+Unk7F23B5A0__15ASSeqController	game/ASSeqController	7F23B5A0	claude	2026-12-19	rejected	stmtswap --loose result (582 -> 417) swaps the Unk7F084654/Unk7F08461C call order
+fn_7F065644	game/Unk7F064A8C	7F065644	claude	2026-12-19	rejected	stmtswap --loose result (414 -> 329) moves TransformVector after vCentre's use
+fn_7F0A81DC	game/Unk7F0A8010	7F0A81DC	claude	2026-12-19	rejected	stmtswap --loose result (171 -> 104) moves RotateY/Normalise across their uses
+FindPath__10AAINetworkP7AAINodeT1Pt15T2DynamicVector1ZP7AAINodeP14ANTWorldEntityiiPf	game/AAINetwork	7F1AEEC0	claude	2026-12-19	rejected	stmtswap --loose result (406 -> 318) pushes the start node before its fGuess is set
+Unk7F16A690__13APropShakableP12TUnk7F069E78	game/APropShakable	7F16A690	claude	2026-12-19	rejected	stmtswap --loose result (114 -> 59) swaps the Unk7F0C877C/Unk7F293890 call order
+Unk7F18BA0C__13AWeaponRemedyf	game/AWeaponRemedy	7F1995B8	claude	2026-12-19	rejected	stmtswap --loose result (144 -> 96) negates vDir after it is stored
+fn_7F0613D4	game/Unk7F06139C	7F0613D4	claude	2026-12-19	rejected	stmtswap --loose result (192 -> 164) reads m_aiWidth[1] before it is set
+Unk7F046124__17ATerrainInterfaceP12TUnk7F04616C	game/ATerrainInterface	7F046124	claude	2026-12-19	rejected	stmtswap --loose result (95 -> 72) uses m_pCollisionSet28E0 before the new
+Unk7F0F3AF4__7AWalker	game/AWalker	7F0F3AF4	claude	2026-12-19	rejected	stmtswap --loose result (213 -> 193) normalises vFace before it is assigned
+PathFindLocal_Imp__13AAIPathFinderRC8TVector4T1P7AAIPathfi	game/AAIPathFinder	7F1BE9C8	claude	2026-12-19	rejected	stmtswap --loose result (65 -> 46): ClearPath between the two vector copies only renumbers registers (shape already matches); unnatural
