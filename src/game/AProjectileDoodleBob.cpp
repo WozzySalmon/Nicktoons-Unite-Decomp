@@ -331,6 +331,12 @@ TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
     return TFALSE;
 }
 
+static inline const TVector4 &NormaliseDirectionXZ(TVector4 &a_rDirection)
+{
+    a_rDirection.NormaliseXZ();
+    return a_rDirection;
+}
+
 ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity *> *a_pVector)
 {
     TFLOAT fBestAngle = 3.402823466e38f;
@@ -338,13 +344,12 @@ ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity
     TVector4 vTo = TVector4::VEC_ZERO;
     TVector4 vDirection;
     vDirection = m_vUnk20;
-    vDirection.NormaliseXZ();
+    const TVector4 &rcDirection = NormaliseDirectionXZ(vDirection);
     for (T2DynamicVector<ANTWorldEntity *>::Iterator it = a_pVector->Begin(); it != a_pVector->End(); ++it) {
         const TVector4 &rcPos = m_vUnk10;
         TVector4 vDiff = it.Value()->m_vTranslation - rcPos;
         vTo = vDiff;
-        vTo.NormaliseXZ();
-        TFLOAT fAngle = vDirection.GetAngleBetweenVector(vTo);
+        TFLOAT fAngle = rcDirection.GetAngleBetweenVector(NormaliseDirectionXZ(vTo));
         if (!(fAngle >= fBestAngle))
             pBest = it.Value();
         fBestAngle = fAngle;
