@@ -459,6 +459,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   row's address from another (`addi r9,r11,32`); `((TVector4 *)&m)[r].Set(...)`
   gives every row its own `addi rN,r30,off` and folds element 0 into
   `stfs f0,off(r30)` (TUnk7F057970's constructor).
+- **A local struct's elements set through saved registers, element 0's first
+  field through the frame** (`sth r9,0xc(r1)` but `stw r11,4(r25)`, with
+  `addi r25..r28,r1,N` for each element and `&local` hoisted to the top, one
+  of them copied from the constructor loop's base, `mr r25,r9`): the source
+  went through an inline accessor that returns the element's address
+  (`oFormat.GetStreamFormat(i)->m_Unk = 0`, de Blob's `TVertexFactoryFormat`).
+  CSE folds `0(reg)` back to the frame offset but keeps `4(reg)`, and GCSE
+  shares the addresses across the calls. Plain `oFormat.m_aStreamFormats[i]`
+  folds every store into the frame; references per element get the frame
+  size but not `&oFormat` (Unk7F062310, 184 differing instructions to 0
+  together with one reused `pResource` local for three `CreateResource`
+  results).
 
 <!-- archive: L1447-L1450 -->
 - **Calling a method and then storing a field on one array element in a

@@ -18,6 +18,10 @@ struct TVertexStreamFormat {
 struct TVertexFactoryFormat {
     TVertexFactoryFormat() : m_uiNumStreams(0) {}
 
+    // de Blob's (OpenToshi), without its asserts.
+    void SetNumStreams(TUINT a_uiNumStreams) { m_uiNumStreams = a_uiNumStreams; }
+    TVertexStreamFormat *GetStreamFormat(TUINT a_uiStream) { return &m_aStreamFormats[a_uiStream]; }
+
     TUINT m_uiNumStreams;                      // 0x0
     TVertexStreamFormat m_aStreamFormats[8];   // 0x4
 };
