@@ -187,7 +187,7 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     pTransform->Push();
     pContext->m_uiClipFlags = iClipFlags;
 
-    TFLOAT fOldShadeCoeff = pContext->m_fUnk3B8;
+    fFOV = pContext->m_fUnk3B8;
     TFLOAT fOldAlphaBlend = pContext->m_fUnk3B0;
     pContext->m_fUnk3B8 = m_fShadeCoeff;
 
@@ -202,7 +202,7 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     if (bAlphaBlend)
         pContext->m_fUnk3B0 = fOldAlphaBlend;
 
-    pContext->m_fUnk3B8 = fOldShadeCoeff;
+    pContext->m_fUnk3B8 = fFOV;
     pContext->m_uiClipFlags = uiOldClipFlags;
     pTransform->Pop();
     return TTRUE;
