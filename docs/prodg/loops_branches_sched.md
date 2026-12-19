@@ -1513,3 +1513,10 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   return block as the fall-through the other copies cross-jump to.
   PPropertyWriter::string_needs_quotes: 57 to 0, with the table indexed as
   `*(c + table)` for `lbzx rD,rC,rT` (index register first).
+- **When CSE follows a conditional jump (cse.c `cse_end_of_basic_block`):**
+  only when the target label has that one use and either the code before
+  the label ends in a barrier (`-fcse-follow-jumps`) or the jump skips a
+  block with no labels in it (`-fcse-skip-blocks`). A loop in the skipped
+  block has labels, so a value known before an `if (n > 0) { loop; ... }`
+  is recomputed after it (AAnimatableObject::Update's destructor `this`:
+  `addi r3,r1,8` here, the earlier `&oEvents` register in the original).
