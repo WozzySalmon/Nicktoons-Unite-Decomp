@@ -25,6 +25,9 @@ public:
     // OpenToshi's AAIJumpTrajectory::GetTime and GetTotalTime.
     TFLOAT GetTime() const { return m_fUnk30; }
     TFLOAT GetTotalTime() const { return m_fUnk34; }
+    // 0x38 scales the time step (Unk7F1ACF14: time += step * 0x38), as
+    // OpenToshi's m_fTimeScale. AMiniFleabot sets it through the planner.
+    void SetTimeScale(TFLOAT a_fTimeScale) { m_fUnk38 = a_fTimeScale; }
 
     // Ends the flight (AGndMotorComponent's walk).
     void Stop()

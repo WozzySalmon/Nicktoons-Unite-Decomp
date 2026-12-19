@@ -155,6 +155,10 @@ To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
   `bgt`, bottom `cror` + `bso`). Has the flag; no matching function changed.
 - `AFleabotBoss`: `Unk7F07C2F0` matches only with the flag (the threaded
   `if`/`else if` on `vCross.y`). Has the flag; no matching function changed.
+- `AMiniFleabot`: `Unk7F0FC574`'s trajectory test loop `for (fTime = 0.1f;
+  fTime <= total - 0.1f; ...)` has the shape (top `bgt`, bottom `cror
+  un,eq,lt` + `bso`); with the flag it went from 78.7% to 88.3% in objdiff
+  (it can't match: a `FRAMEGAP`). Has the flag; no other function changed.
 - A later scan (every `NonMatching` unit, with and without the flag) also
   found functions that get much closer with it but don't match yet, so their
   units keep the plain flags until one does: `AWeaponFoamGloves`
