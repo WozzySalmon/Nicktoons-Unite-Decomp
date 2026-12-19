@@ -164,7 +164,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the function matches, but per-file flags are not allowed). So the
   original's loop is a few RTL insns bigger at that point; the
   OpenBarnyard/OpenJPOG body, repeated `Length()` calls and separate loop
-  variables all still give 70.
+  variables all still give 70. The fix was a duplicated call: the
+  truncation written as nested `if`s, with `strResult.Truncate(iResultLength)`
+  in both `else` branches instead of one `if (a && (x = f()) >= b) ... else`,
+  counts 74 at pass 2 (the `"./"` stays in the loop), and the final jump
+  pass cross-jumps the two identical calls into one, so the code is the
+  original's. Two identical calls in sibling branches are invisible in
+  the output but not to the loop pass.
 - **A loop `loopdump.sh` calls "phony" gets no invariant motion and no
   strength reduction at all.** GCSE's PRE moves a partially redundant
   address (here `&pNode->m_oLinks`, computed in the `Size()` test and in the

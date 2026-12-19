@@ -1,8 +1,6 @@
 // Unit 0x7F29AEA0-0x7F29BE50 (split from game/Unk7F29ACF0.cpp): Toshi's
 // TFileManager, TFileSystem and TFile (include/toshi/TFile.h), as in
-// OpenBarnyard's TFileManager.cpp, TFileSystem.cpp and TFile.cpp. All
-// functions but SimplifyPath match (its "./" address is moved out of the
-// loop here, not in the original), so the unit isn't linked.
+// OpenBarnyard's TFileManager.cpp, TFileSystem.cpp and TFile.cpp.
 
 #include <new>
 #include "toshi/TFile.h"
@@ -304,10 +302,16 @@ TString8 TFile::SimplifyPath(const TString8 &a_rcPath)
                 strResult += "../";
                 iResultLength = iLength + 3;
             } else {
-                TINT iTruncateTo;
-                if (iLength > 1 &&
-                    (iTruncateTo = strResult.FindReverse('/', iLength - 2)) >= iResultLength) {
-                    strResult.Truncate(iTruncateTo + 1);
+                // Nested ifs with the Truncate(iResultLength) call in both
+                // else branches (cross-jumped into one at the end): the loop
+                // is then big enough when the loop pass runs that the "./"
+                // address stays in it, as in the original.
+                if (iLength > 1) {
+                    TINT iTruncateTo = strResult.FindReverse('/', iLength - 2);
+                    if (iTruncateTo >= iResultLength)
+                        strResult.Truncate(iTruncateTo + 1);
+                    else
+                        strResult.Truncate(iResultLength);
                 } else {
                     strResult.Truncate(iResultLength);
                 }

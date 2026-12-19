@@ -1218,7 +1218,7 @@ config.libs = [
             Object(Matching, "toshi/TDebug.cpp"),
             Object(Matching, "toshi/TDList.cpp"),
             Object(Matching, "toshi/TEvent.cpp"),
-            Object(NonMatching, "toshi/TFile.cpp"),
+            Object(Matching, "toshi/TFile.cpp"),
             Object(Matching, "toshi/TFileManager_GC.cpp"),
             Object(Matching, "toshi/TNativeFile_GC.cpp"),
             Object(Matching, "toshi/TFileStream.cpp"),
