@@ -1218,3 +1218,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `static inline void SetNormal(TVector4 &out, const TVector4 &n)
   { out.Set(n.x, n.y, n.z, 1.0f); }` it matches. A helper taking a pointer,
   the plane, or a `TVector3` (`d = n`, `d.Set(n)`) stays at 244 or worse.
+- **An inline's parameters are set after all its arguments are expanded:**
+  `integrate.c` expands every argument first (address math, inner inline
+  calls), then sets the inline's parameter registers (`process_reg_param`)
+  in parameter order (seen with reference and pointer parameters the inline
+  never assigns; `integrate.c` copies an assigned one at once). So in
+  `CopyAxis(v, rMatrix.AsBasisVector4(2))` the copy of `&v` comes after the
+  row's address, whatever the parameter order or type. This decides the
+  order of the values the loop pass hoists (it moves them in insn order).
+  TUnk7F1FFB9C `Unk7F1FFE94` hoists `&vForward` before the camera matrix's
+  row addresses: the helper took the camera, not the row
+  (`GetCameraAxis(pCamera, vForward, FORWARD)` reads
+  `pCamera->GetMatrix().AsBasisVector4(axis)` in its body), so the
+  arguments need no code and `&vForward` is copied before the row math
+  (3 -> 0). A helper whose arguments need code puts its parameter copies
+  after that code.

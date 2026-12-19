@@ -120,11 +120,15 @@ void TUnk7F1FFB9C::Unk7F1FFDC8()
     }
 }
 
-// A camera axis with w = 1 (copied whole, then w set through the reference).
-static inline void CopyAxis(TVector4 &a_rDst, const TVector4 &a_rAxis)
+// A row of the camera's matrix with w = 1. The helper takes the camera, not
+// the row: inlining copies &a_rOut into a register before the helper's own
+// matrix address code, so the loop below hoists &vForward before the matrix
+// rows, as the original does (a CopyAxis(v, row) helper computes the row
+// first: 3 instructions off).
+static inline void GetCameraAxis(ACamera *a_pCamera, TVector4 &a_rOut, BASISVECTOR a_eAxis)
 {
-    a_rDst = a_rAxis;
-    a_rDst.w = 1.0f;
+    a_rOut = a_pCamera->GetMatrix().AsBasisVector4(a_eAxis);
+    a_rOut.w = 1.0f;
 }
 
 // Up to three tries at a random spot 3 to 15 units ahead of the camera
@@ -141,18 +145,14 @@ void TUnk7F1FFB9C::Unk7F1FFE94()
     for (TINT i = 0; i < 3; i++) {
         TFLOAT fSide = pRandom->GetFloatMinMax(-5.0f, 5.0f);
         TFLOAT fAhead = pRandom->GetFloatMinMax(3.0f, 15.0f);
-        // The axes are copied through CopyAxis (copy, then w = 1 through the
-        // reference): 14 -> 3. Left: the loop pass hoists &vForward after
-        // the matrix rows here, before them in the original.
-        TMatrix44 &rMatrix = pCamera->GetMatrix();
         TVector4 vForward;
-        CopyAxis(vForward, rMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
+        GetCameraAxis(pCamera, vForward, BASISVECTOR_FORWARD);
         TVector4 vRight;
-        CopyAxis(vRight, rMatrix.AsBasisVector4(BASISVECTOR_RIGHT));
+        GetCameraAxis(pCamera, vRight, BASISVECTOR_RIGHT);
         vForward.y = 0.0f;
         vRight.Multiply(fSide);
         vForward.Multiply(fAhead);
-        TVector4 vPosition = vRight + vForward + rMatrix.GetTranslation();
+        TVector4 vPosition = vRight + vForward + pCamera->GetMatrix().GetTranslation();
 
         TFLOAT fDistance = 50.0f;
         TUnk7F063540Hits oHits;
