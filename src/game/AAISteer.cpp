@@ -250,8 +250,8 @@ void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
 
         // The original sets this up at run time (a guard and an int-to-float
         // conversion of 30), so its initialiser is not a constant.
-        TINT iObstructionArc = 30;
-        static TFLOAT cfObstructionArc = iObstructionArc;
+        TINT iProbesPerSide = 6;
+        static TFLOAT cfObstructionArc = 180 / iProbesPerSide;
 
         TINT iYaw = AAIMoveSolver::DirectionToYaw(vFacing);
         TFLOAT fYaw = iYaw;

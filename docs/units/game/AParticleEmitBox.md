@@ -4,7 +4,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L1690-L1715 -->
 - `game/AParticleEmitBox.cpp` (was `game/Unk7F22EFC8.cpp`) has its real source
-  but stays NonMatching: only `Unk5` (fn_7F22F164, 479 vs 478 instructions,
+  but stays NonMatching: only `Unk5` (fn_7F22F164, 478 vs 478 instructions,
   98.9%) differs. FRAMEGAP: the original leaves a 16-byte slot unused
   between the two quaternions (qTurn at 0xB8, ours 0xA8), as in
   AParticleEmitCone; everything before the quaternions matches. The other

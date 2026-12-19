@@ -111,7 +111,8 @@ void AParticleEmitBox::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection
             // (0xA8, between the quaternions), as in AParticleEmitCone.
             const TFLOAT fTwoPi = lbl_801984D0;
             TQuaternion qTurn = lbl_8012EEC0;
-            qTurn.RotateAroundAxis(vVelocity.AsVector3(), fTwoPi * pRandom->GetFloat());
+            TFLOAT fTurnAngle = fTwoPi * pRandom->GetFloat();
+            qTurn.RotateAroundAxis(vVelocity.AsVector3(), fTurnAngle);
             qTurn *= qTilt;
 
             TQuaternion::RotateVector(vResult, qTurn, vVelocity);
