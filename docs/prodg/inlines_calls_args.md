@@ -1211,3 +1211,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   TUnk7F038FFC::SetTransform's matrix (`MakeGUITransformMatrix(TMatrix44 &,
   const T2GUITransform &)`). It is not general: at other `v = a; v.w = 1`
   sites it changed nothing or made them worse.
+- **The same with four floats and no copy:** Unk7F06878C stores a plane's
+  normal with w 1.0f twelve times. Written as
+  `a_pOut->Set(n.x, n.y, n.z, 1.0f)` the `1.0f` loads after z; the
+  original loads it after x, before y and z (38 instructions off). Through
+  `static inline void SetNormal(TVector4 &out, const TVector4 &n)
+  { out.Set(n.x, n.y, n.z, 1.0f); }` it matches. A helper taking a pointer,
+  the plane, or a `TVector3` (`d = n`, `d.Set(n)`) stays at 244 or worse.

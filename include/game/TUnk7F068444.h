@@ -12,10 +12,11 @@ class TUnk7F067DE0;
 // its 0x20 (ANTWorldEntity::m_pUnk20), and the ray casts in TUnk801958E8
 // return the one they hit. 0x40 bytes of data, then its vtable pointer at 0x40 (lbl_8004FE78, one slot: the destructor fn_7F0685D4).
 // The original allocates 0x50 bytes for it, more than the 0x44 this
-// layout gives, hence the class's own operator new.
+// layout gives, hence the class's own operator new (defined after the
+// class, as TestUnk38 is: the original has no copy of it).
 class TUnk7F068444 {
 public:
-    static void *operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }
+    static void *operator new(unsigned int) TSTRIPPED;
     TUnk7F068444(TObject *a_pOwner, TINT a_iUnk) __asm__("fn_7F068444");
     virtual ~TUnk7F068444();
 
@@ -71,6 +72,7 @@ public:
 TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
                   TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf) __asm__("fn_7F06878C");
 
+inline void *TUnk7F068444::operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }
 inline void TUnk7F068444::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }
 inline void TUnk7F068444::SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
 inline TBOOL TUnk7F068444::TestUnk38(TINT a_iMask) const { return (m_iUnk38 & a_iMask) ? TTRUE : TFALSE; }

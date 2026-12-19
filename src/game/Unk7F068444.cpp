@@ -113,6 +113,14 @@ TBOOL TUnk7F068444::Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a_rDi
     return bResult;
 }
 
+// Copies a plane's normal into a_rOut with w 1.0f. Through the reference,
+// the 1.0f loads after x and before y and z, as in the original (a direct
+// a_pOut->Set(...) loads it last).
+static inline void SetNormal(TVector4 &a_rOut, const TVector4 &a_rPlane)
+{
+    a_rOut.Set(a_rPlane.x, a_rPlane.y, a_rPlane.z, 1.0f);
+}
+
 // The sphere at a_rCenter (radius a_fRadius) moving along a_rDirection
 // against the box a_rBoxCenter +- a_rBoxHalf: each face is two triangles.
 // The nearest hit before *a_pDistance is kept: its distance goes back to
@@ -138,7 +146,7 @@ TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a
         !(fDistance > *a_pDistance)) {                                                                \
         fNearest = fDistance;                                                                          \
         bHit = TTRUE;                                                                                  \
-        a_pOut->Set(oPlane.AsVector4().x, oPlane.AsVector4().y, oPlane.AsVector4().z, 1.0f);           \
+        SetNormal(*a_pOut, oPlane.AsVector4());                                                        \
     }
 
     // +z

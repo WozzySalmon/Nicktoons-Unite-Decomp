@@ -84,7 +84,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   non-virtual member added to a header class whose vtable another unit
   emits (an `IsSceneObject()` in `TResource.h`) got an out-of-line copy in
   every unit with a `TResource`-derived vtable and shifted all `.vmtext`
-  code.
+  code. Static members count too: the unit that emits TUnk7F068444's
+  vtable got a 0x30-byte copy of its in-class `operator new` at its end,
+  which the original doesn't have. Declaring it `TSTRIPPED` in the class
+  and defining it `inline` after the class drops the copy and still
+  inlines it at each `new` (Unk7F068444 then linked). Without
+  `TSTRIPPED`, the definition after the class is still emitted.
 
 <!-- archive: L319-L322 -->
 - `tools/prodg_cc.py` replays the link step by emitting exactly the offered
