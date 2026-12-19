@@ -60,10 +60,9 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
                                TFLOAT a_fDeltaTime)
 {
     m_iUnk198 = 1;
-    TVector4 vPos = m_vTranslation;
-    TVector4 vDiff;
-    vDiff = vPos - a_vPos1;
     TVector4 vClosest;
+    TVector4 vPos = m_vTranslation;
+    TVector4 vDiff = vPos - a_vPos1;
     if (!(vDiff.Magnitude() > 1e-5f))
         vClosest = vPos;
     else
@@ -122,8 +121,8 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         TBOOL bDone = Unk91(vStart, m_vUnk260, vEnd, vPos, fT);
         Unk7F084118(vPos);
         if (bDone) {
-            m_iUnk270 = 0;
             m_iUnk198 = 0;
+            m_iUnk270 = 0;
             g_iUnk80195BE0 = 1;
         }
     }
