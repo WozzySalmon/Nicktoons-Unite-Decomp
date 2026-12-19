@@ -1294,3 +1294,17 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   (`lwz r30, 0x78(r1)` once, `lfs f13, 0x1c(r30)` after the call) read it
   into a pointer first:** `TAnimation *pAnim = it;` at the top of the
   loop body, `it` still used for `it == itBaseBegin` and `++it`.
+- **A pointer computed from a base that dies there gets the base's
+  saved register here (`lwz r30, 28(r15)`, `add r30, r30, r0`), but the
+  original loads the base into `r0` and puts the result in another saved
+  register (`lwz r0, 0x1c(r15)`, `add r31, r0, r9`):** local-alloc ties
+  a dying source with the register an insn sets only when both are local
+  to one basic block (`combine_regs` refuses a set register whose
+  `reg_qty` isn't -2). The original's variable was declared once at the
+  top of the function, C style, and assigned in both of the function's
+  loops, so it spans blocks and global-alloc places it. In UpdateState,
+  declaring every per-loop local that way (sequence, sequence bone, key
+  pointers, the animation pointer, the lerp progress, the four
+  key-library pointers) took the function from 124 differing
+  instructions to a match. `tools/varmerge.py` tries the same for names
+  sibling blocks declare.
