@@ -143,11 +143,14 @@ TBOOL TUnk7F1C8B04::Unk07(void *a_pUnk)
         bClose = TTRUE;
     if (pDevice->IsA(&TInputGCDeviceController::ms_oClass) == TTRUE && bClose == TTRUE) {
         Unk7F1C90E4(&m_pSelf);
-    } else if (oCommand.m_pUnk0C == TNULL && oCommand.m_iCommand == 6) {
-        TUnk7F1C9628 *pScreen = new TUnk7F1C9628(m_pState, oCommand);
-        pScreen->SetDevice(m_pDevice);
-        SwitchTo(pScreen);
+        return TTRUE;
     }
+    if (oCommand.m_pUnk0C != TNULL || oCommand.m_iCommand != 6) {
+        return TTRUE;
+    }
+    TUnk7F1C9628 *pScreen = new TUnk7F1C9628(m_pState, oCommand);
+    pScreen->SetDevice(m_pDevice);
+    SwitchTo(pScreen);
     return TTRUE;
 }
 

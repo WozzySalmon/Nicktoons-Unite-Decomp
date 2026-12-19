@@ -140,6 +140,13 @@ void TUnk7F20DA24::Unk7F20DC74(TINT a_iActive, TUINT32 a_uiColour, TINT a_iLoop)
     }
 }
 
+static inline void StartColourDelay(TUnk7F20DA24 *pThis, TINT iSame)
+{
+    pThis->m_iUnk6C = iSame;
+    pThis->m_uiUnk58 = pThis->m_uiUnk60;
+    pThis->m_fUnk64 = 0.0f;
+}
+
 void TUnk7F20DA24::Unk7F20DCDC(TFLOAT a_fDeltaTime)
 {
     TUINT32 uiColour;
@@ -149,9 +156,7 @@ void TUnk7F20DA24::Unk7F20DCDC(TFLOAT a_fDeltaTime)
         if (Unk7F20A424(m_uiUnk60, m_uiUnk58, m_iUnk70) != 1) {
             TINT iSame = Unk7F20A424(uiColour, m_uiUnk58, m_iUnk70);
             if (iSame == 1) {
-                m_iUnk6C = iSame;
-                m_fUnk64 = 0.0f;
-                m_uiUnk58 = m_uiUnk60;
+                StartColourDelay(this, iSame);
                 return;
             }
         }
