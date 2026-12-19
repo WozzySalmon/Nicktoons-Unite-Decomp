@@ -66,3 +66,25 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
     stays in a register for us), `AddAction` and the static initialiser differ in
     register choices and store order only.
 
+
+## Linking blocker (all functions verify)
+
+Every function verifies since TPString8 holds a TRef. The unit doesn't link
+because of the direction-name array (`lbl_8012E3E0`, 6 pointers):
+
+- In the original it sits in this unit's `.bss` after the two ancestor
+  stacks, and the static initialiser fills it with `stw`/`stwu` stores of the
+  six pooled-string addresses (`li rX, lbl@sda21`). The unit has no `.sbss`.
+- Here it is a class static defined without an initialiser, so a common
+  symbol the linker places elsewhere, and the filling is the constructor of
+  an empty `s_oDirectionNamesInit` object, which takes 4 bytes of `.sbss`.
+- A file-scope struct holding the array, filled by its own constructor,
+  gets the layout right but the stores differ (39 instructions: GCC adds
+  `this`). Writing through the object's name in the constructor matches,
+  but no one would write that.
+- A plain aggregate initializer (`= { &s_strNorth, ... }`) is constant
+  data in `.data`. GCC 2.95 makes it runtime code (with this exact
+  `stw`/`stwu` shape, into `.bss`) only when an element isn't a constant,
+  for example a reference: `static TPString8 &r = lbl;` then loads `r`
+  with `lwz`, not the original's `li`. The original's non-constant
+  element, with a constant address, is still unknown.

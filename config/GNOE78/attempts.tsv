@@ -3498,5 +3498,6 @@ Unk7F082B5C__19AJellyFishHarvesterf	game/AJellyFishHarvester	7F0E3438	claude	202
 Unk7F083414__24ANTWorldEntityStaticMeshPvi	game/ANTWorldEntityStaticMesh	7F086F9C	claude	2026-12-19	rejected	review: file-local TransformCentre/SetVisible helpers rejected; back to inline code (6 differ: centre scheduling, threaded bVisible test), unit unlinked
 fn_7F1C55BC	game/TUnk80195D14	7F1C55BC	claude	2026-12-19	matched	review: SetPlayerColours/MakeColour helpers replaced by Unk7F211480Colour from toshi/TColor.h (verifies)
 _._14TGUIWidgetInfo	game/TGUIWidget	7F26E01C	claude	2026-12-19	matched	TPString8 holds a TRef<TPooledString8> member: the implicit TSortedArray<TGUIStateVarInfo> destructor is then called out of line, as in the original
-Unk7F01AB70__12TUnk801959B8	game/TUnk801959B8		claude	2026-12-19	matched	review: iChannel reuse replaced by Neon's TINT iMax = 0xFF and four channel ints (verifies)
+Unk7F01AB70__12TUnk801959B8f	game/TUnk801959B8		claude	2026-12-19	matched	review: iChannel reuse replaced by Neon's TINT iMax = 0xFF and four channel ints (verifies)
 fn_7F2AD4A8	game/T2GUIFont	7F2AD4A8	claude	2026-12-19	nochange	review: pDef re-read in the glyph loop rejected; m_pFontDef used directly (59 differ, same)
+_GLOBAL_.I.GetClass__C10TGUIWidget	game/TGUIWidget	7F2765F8	claude	2026-12-19	parked	link: direction-name array must be in this unit's .bss and filled at runtime with no .sbss object; struct-with-ctor form 39 differ, aggregate initializer is constant data (see docs/units/game/TGUIWidget.md)
