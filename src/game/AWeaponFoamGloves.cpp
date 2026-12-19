@@ -377,7 +377,7 @@ void AWeaponFoamGloves::Unk7F191A30(const TVector4 *a_pVec, TMatrix44 &a_rMatrix
     }
     TVector4 vDelta = a_pVec[3] - oEntity.GetTranslation();
     vScaled = oEntity.AsBasisVector4(BASISVECTOR_RIGHT);
-    vScaled.Multiply(vScaled.Unk7F299154(vDelta) * -2.0f);
+    vScaled.Multiply(TVector4::DotProduct3(vScaled, vDelta) * -2.0f);
     vDelta.Add(vScaled);
     vDelta.Add(oEntity.GetTranslation());
     vDelta.w = 1.0f;
