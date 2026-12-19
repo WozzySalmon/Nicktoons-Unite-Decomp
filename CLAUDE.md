@@ -146,7 +146,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      declaring another (`x = x * k`, one `iSize` for two sizes);
      `--split` tries `TYPE x = a OP b;` as `TYPE x = a; x OP= b;`;
      `--dead` tries assigning to an earlier variable of the same type
-     that is no longer used instead of declaring a new one.
+     that is no longer used instead of declaring a new one;
+     `--together` merges all of a function's repeated names at once
+     (C-style declarations at the top, when one at a time is worse).
    - To see which compiler pass is behind a near miss, run
      `tools/flagdiag.py [--unit UNIT] [--flags=F1,F2]` (after `ninja`): it
      compiles every unmatched function with each diagnostic flag

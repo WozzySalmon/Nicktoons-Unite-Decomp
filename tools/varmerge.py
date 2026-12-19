@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Try one shared variable where a function declares the same one in several blocks.
 
-Usage: tools/varmerge.py [--apply] [--rename | --reuse | --split | --dead] FILE...
+Usage: tools/varmerge.py [--apply] [--rename | --reuse | --split | --dead | --together] FILE...
 
 ProDG gives every declaration its own pseudo register, so two sibling
 blocks that each declare `TINT i` (or `TUnk *pProperty`) get two variables
@@ -42,6 +42,13 @@ and the rest of `b`'s block uses `a` (TUnk7F21A4EC::Render: one
 `TFLOAT *pFloats` for two objects' arrays, `pFloats = m_pUnk94->...` after
 the first one's stores, 6 -> 0 differing).
 
+With --together it merges every such name of a function at once (one
+compile per function): the declarations at the top of the function, C
+style, each one variable for all its blocks. Merging one name at a time
+can be worse when the registers only come out right with all of them
+(TSkeletonInstance::UpdateState: two loops' sequence, bone, key and
+key-library pointers, 124 -> 0 differing only all together).
+
 Read each kept change: write the declaration where the first use is
 before committing (the top of the body is only where the script puts it).
 """
@@ -51,8 +58,8 @@ import sys
 
 SCALARS = r"(?:TINT|TUINT|TUINT32|TINT32|TUINT16|TINT16|TUINT8|TINT8|TBOOL|TFLOAT|int|unsigned int|float|bool)"
 # A scalar, or a (const) pointer to any type name.
-TYPE = r"(?:const )?(?:" + SCALARS + r"|\w+(?:<[^<>;()]*>)?) ?\*+ ?|" + SCALARS + r" "
-DECL_RE = re.compile(r"(?<![\w.>])(" + TYPE + r")(\w+)( = |;)")
+TYPE = r"(?:const )?(?:" + SCALARS + r"|\w+(?:::\w+)*(?:<[^<>;()]*>)?) ?\*+ ?|" + SCALARS + r" "
+DECL_RE = re.compile(r"(?<![\w.>:])(" + TYPE + r")(\w+)( = |;)")
 FOR_RE = re.compile(r"for \((" + TYPE + r")(\w+) = ")
 
 
@@ -354,6 +361,38 @@ def split_candidates(text):
             yield (start, name + " " + op + "=", m.group(1).strip(), text[:start] + new + text[end:])
 
 
+def merge_together(path, apply):
+    """Every mergeable name of each function merged at once."""
+    original = open(path).read()
+    if not list(candidates(original)):
+        return
+    base = scores(path)
+    kept = original
+    for fi in range(len(functions(kept))):
+        fstart = functions(kept)[fi][0]
+        new = kept
+        names = []
+        while True:
+            cs = [c for c in candidates(new) if c[0] == fstart]
+            if not cs:
+                break
+            names.append(cs[0][1])
+            new = cs[0][3]
+        if len(names) < 2:
+            continue  # one name: the default mode tries it
+        open(path, "w").write(new)
+        sc = scores(path)
+        better = [(f, base.get(f), sc[f]) for f in sc if f in base and sc[f] < base[f]]
+        worse = [f for f in base if sc.get(f, (999999, 999999)) > base[f]]
+        if better and not worse:
+            print(path, "together:", " ".join(names), "BETTER", better, flush=True)
+            kept = new
+            base = sc
+        else:
+            print(path, "together:", " ".join(names), "no", flush=True)
+    open(path, "w").write(kept if apply else original)
+
+
 def main():
     args = sys.argv[1:]
     apply = "--apply" in args
@@ -361,7 +400,8 @@ def main():
     reuse = "--reuse" in args
     split = "--split" in args
     dead = "--dead" in args
-    files = [a for a in args if a not in ("--apply", "--rename", "--reuse", "--split", "--dead")]
+    together = "--together" in args
+    files = [a for a in args if a not in ("--apply", "--rename", "--reuse", "--split", "--dead", "--together")]
     if not files:
         sys.exit(__doc__)
     global candidates
@@ -373,6 +413,10 @@ def main():
         candidates = split_candidates
     if dead:
         candidates = dead_candidates
+    if together:
+        for path in files:
+            merge_together(path, apply)
+        return
     for path in files:
         original = open(path).read()
         if not list(candidates(original)):
