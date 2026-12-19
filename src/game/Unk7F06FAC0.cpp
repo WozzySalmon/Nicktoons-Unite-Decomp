@@ -963,7 +963,7 @@ void TUnk80195960::Unk7F0730D4(const TVector4 &a_rcVec)
 
 TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
 {
-    ANamedAnimationSet *pSet;
+    ANamedAnimationSet *pSet = TNULL;
     {
         TRef<ANamedAnimationSet> oSet;
         oSet = m_pUnk51C->m_oUnk18.m_pNamedAnimationSet;

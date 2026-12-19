@@ -434,7 +434,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
         // original also indexes the string (lhzx) where this steps a pointer.
         while (iLength > i) {
             TUINT16 wcChar = a_wszLabel[i];
-            TGUIFontGlyph *pGlyph;
+            TGUIFontGlyph *pGlyph = TNULL;
             if (!a_pFont->IsCharacterDefined(wcChar)) {
                 if (!pMissingGlyph || wcChar == '\r' || wcChar == '\n') {
                     i++;
