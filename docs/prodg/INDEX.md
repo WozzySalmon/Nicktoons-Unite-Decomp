@@ -687,6 +687,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1162` — a parameter's `clrlwi` apart from its one use (then `ori`): a 32-bit parameter cut into a 16-bit local (16-bit parameters are trusted extended; casts fold)
 - `inlines_calls_args.md:1176` — both null-checked `it->` pointers computed before either field load: references to both members first, then read them
 - `inlines_calls_args.md:1183` — a pushed item's address kept in a register (and copied) for the inlined search and copy: the argument was a reference variable, not a local or temporary
+- `inlines_calls_args.md:1202` — a struct copy then one `stfs`, constant loaded before the copy's stores in the original: copy and store inside an inline taking the destination by reference (`CopyAxis`)
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

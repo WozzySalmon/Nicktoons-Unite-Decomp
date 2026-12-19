@@ -1196,3 +1196,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`const T &rcItem = T(...); v.Push(rcItem);`). A named local or a
   temporary passed directly is a constant frame address to the inliner,
   which substitutes it into every use (TGUIWindow::DeserialiseFocusMap).
+
+## A copy and a field store done through a reference parameter
+
+- **A 4-word struct copy followed by `stfs` of one word, where the
+  original loads the float constant before the copy's first store (and
+  keeps the copied word's slot as the store's base register):** the copy
+  and the store were done inside an inline taking the destination by
+  reference (`static inline void CopyAxis(TVector4 &d, const TVector4 &a)
+  { d = a; d.w = 1.0f; }`). Written in the caller (`v = a; v.w = 1.0f;`,
+  or through `AsArray()[3]`) the constant loads after the first store.
+  Matched TUnk80195960's four camera pans and Unk7F072AA4 (Astra) and
+  ASoundManager::OnUpdate's listener axes (17 -> 0); the same idea built
+  TUnk7F038FFC::SetTransform's matrix (`MakeGUITransformMatrix(TMatrix44 &,
+  const T2GUITransform &)`). It is not general: at other `v = a; v.w = 1`
+  sites it changed nothing or made them worse.
