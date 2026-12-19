@@ -213,13 +213,12 @@ void TUnk7F1E5D34::Unk7F1E621C(TFLOAT a_fDeltaTime)
             m_afTwist[i] -= g_fTwoPi;
         oSpin.Unk7F2932B8(m_afTwist[i]);
 
-        TMatrix44 &rRing = m_aRings[i];
-        TMatrix44 oRing = Multiply(oHead, oSpin);
-        rRing = oRing;
+        m_aRings[i] = Multiply(oHead, oSpin);
         m_aRings[i].Unk7F293218(g_fHalfPi);
         if (m_apOrbits[i])
             m_apOrbits[i]->m_vUnk10 = m_aRings[i].GetTranslation();
 
+        TMatrix44 oRing;
         oRing = Multiply(oHead, oTilt);
         for (TINT j = 0; j < 3; j++) {
             TINT iStar = i * 3 + j;
@@ -230,10 +229,11 @@ void TUnk7F1E5D34::Unk7F1E621C(TFLOAT a_fDeltaTime)
             vPosition.Multiply(0.4f);
             if (m_iLocatorBone == -1)
                 vPosition.y = m_fHeight;
-            TMatrix44::TransformVector(vPosition, oRing, vPosition);
+            oRing.TransformVector(vPosition);
+            AParticle *pStar = m_apStars[iStar];
             vPosition.w = 1.0f;
-            if (m_apStars[iStar])
-                m_apStars[iStar]->SetUnk10(vPosition);
+            if (pStar)
+                pStar->SetUnk10(vPosition);
         }
     }
 }

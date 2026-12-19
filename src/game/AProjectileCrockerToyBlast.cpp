@@ -118,16 +118,10 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
                 m_vUnk10, TVector4::VEC_POSY, fGroundDistance, &oHits.m_iCount,
                 (void *)m_pUnk44->m_iUnk30, TNULL, 1, -0xB1, 0x27);
             TVector4 oPosition = TVector4::VEC_ZERO;
-            const TVector4 *pDirection;
-            TFLOAT fScale;
-            if (pGroundHit != TNULL) {
-                pDirection = &TVector4::VEC_POSY;
-                fScale = fGroundDistance;
-            } else {
-                pDirection = &oDirection;
-                fScale = fDistance;
-            }
-            oPosition = m_vUnk10 + *pDirection * fScale;
+            if (pGroundHit != TNULL)
+                oPosition = m_vUnk10 + TVector4::VEC_POSY * fGroundDistance;
+            else
+                oPosition = m_vUnk10 + oDirection * fDistance;
             oPosition.y += -0.02f;
 
             m_pUnk98->Unk7F05BEC0(oPosition);

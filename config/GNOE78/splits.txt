@@ -3251,6 +3251,7 @@ game/Unk7F1ABBCC.cpp:
 	.ctors      start:0x7F314F1C end:0x7F314F20
 	.dtors      start:0x7F3157FC end:0x7F315800
 	.rodata     start:0x800962A0 end:0x8009632C
+	.sbss       start:0x80197468 end:0x80197470
 
 game/Unk7F1ACA78.cpp:
 	.vmtext     start:0x7F1ACA78 end:0x7F1AD0C0
@@ -3682,12 +3683,14 @@ game/Unk7F1E5474.cpp:
 game/Unk7F1E5D34.cpp:
 	.vmtext     start:0x7F1E5D34 end:0x7F1E69A4
 	.ctors      start:0x7F314F8C end:0x7F314F90
-	.rodata     start:0x8009BE30 end:0x8009BF48
+	.rodata     start:0x8009BE30 end:0x8009BF44
+	.sdata      start:0x80195D70 end:0x80195D7C
 	.sbss       start:0x801974EC end:0x801974F0
+	.sdata2     start:0x8019830C end:0x8019831C
 
 game/Unk7F1E69A4.cpp:
 	.vmtext     start:0x7F1E69A4 end:0x7F1E6C70
-	.rodata     start:0x8009BF48 end:0x8009BFF0
+	.rodata     start:0x8009BF48 end:0x8009BFF0 align:4
 
 game/Unk7F1E6C70.cpp:
 	.vmtext     start:0x7F1E6C70 end:0x7F1E6E18
@@ -4601,6 +4604,7 @@ game/TGUIActionMap.cpp:
 	.ctors      start:0x7F3150BC end:0x7F3150C0
 	.dtors      start:0x7F315968 end:0x7F31596C
 	.rodata     start:0x800AA7C0 end:0x800AA818
+	.bss        start:0x8012DD1C end:0x8012DD4C
 
 toshi/TGUIAudioContext.cpp:
 	.vmtext     start:0x7F25FB18 end:0x7F25FC98

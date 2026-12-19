@@ -135,6 +135,11 @@ TBOOL TUnk80195C50::Unk7F1ABFCC()
     return !m_oLoading.IsEmpty();
 }
 
+static inline TUnk7F1ABBCCVisible *GetVisible(TUnk80195C50 *a_pOwner)
+{
+    return &a_pOwner->m_oVisible;
+}
+
 void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
 {
     TINT i;
@@ -154,40 +159,43 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
     Unk7F1AC4F8(&m_oVisible, a_pUnk);
     if (m_oVisible.Size() == 0)
         return;
-    TUnk7F1ACA78 **ppArea = m_oVisible.m_apItems;
-    for (i = 0; i < m_oVisible.Size(); i++) {
+    i = 0;
+    TUnk7F1ACA78 **ppArea = GetVisible(this)->m_apItems;
+    for (; i < m_oVisible.Size(); i++) {
         if (*ppArea++ == m_pCurrent)
             return;
     }
     if (m_oVisible.Size() != 1)
         return;
-    TUnk7F1ACA78 *pNew = m_oVisible.m_apItems[0];
+    TUnk7F1ACA78 *pNew = GetVisible(this)->m_apItems[0];
     TUnk7F1ACBStack *pOldNames = pNew->GetNames();
 
     // Lets go of the pieces the new area doesn't list.
-    T2SList<TUnk7F1ABBCCLoaded>::Iterator oNext(m_oLoaded.Begin());
-    T2SList<TUnk7F1ABBCCLoaded>::Iterator oCur(TNULL);
-    while (oNext != m_oLoaded.End()) {
-        oCur = oNext;
-        oNext++;
-        TBOOL bFound = TFALSE;
-        for (i = 0; i < pOldNames->Size(); i++) {
-            if (oCur->m_oName.CompareNoCase(*pOldNames->At(i), -1) == 0) {
-                bFound = TTRUE;
-                break;
+    {
+        T2SList<TUnk7F1ABBCCLoaded>::Iterator oNext;
+        T2SList<TUnk7F1ABBCCLoaded>::Iterator oCur;
+        oNext = m_oLoaded.Begin();
+        while (oNext != m_oLoaded.End()) {
+            oCur = oNext;
+            oNext++;
+            TBOOL bFound = TFALSE;
+            for (i = 0; i < pOldNames->Size(); i++) {
+                if (oCur->m_oName.CompareNoCase(*pOldNames->At(i), -1) == 0) {
+                    bFound = TTRUE;
+                    break;
+                }
+            }
+            if (!bFound) {
+                TUnk7F1ABBCCLoaded *pLoaded = oCur;
+                Unk7F2BA138(TRenderInterface::ms_pSingleton);
+                ATerrainInterface::ms_pSingleton->Unk7F046080(pLoaded->m_pSection);
+                TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(pLoaded->m_oName);
+                TUnk7F05A498::ms_pSingleton->Unk7F05A778(pLoaded->m_iMatLib);
+                m_oLoaded.Erase(oCur);
+                s_oFreeLoaded.PushBack(oCur);
             }
         }
-        if (!bFound) {
-            TUnk7F1ABBCCLoaded *pLoaded = oCur;
-            Unk7F2BA138(TRenderInterface::ms_pSingleton);
-            ATerrainInterface::ms_pSingleton->Unk7F046080(pLoaded->m_pSection);
-            TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(pLoaded->m_oName);
-            TUnk7F05A498::ms_pSingleton->Unk7F05A778(pLoaded->m_iMatLib);
-            m_oLoaded.Erase(oCur);
-            s_oFreeLoaded.PushBack(oCur);
-        }
     }
-
     m_pCurrent = pNew;
     m_iUnk48 = 2;
     TUnk7F1ACBStack *pNames = pNew->GetNames();
