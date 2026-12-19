@@ -206,13 +206,11 @@ void TUnk801959B8::Unk7F01AB70(TFLOAT a_fDeltaTime)
     TUINT32 uiCountColour = m_pUnk28->m_iUnk3C;
     TUINT32 uiShadowColour = m_pUnk2C->m_iUnk3C;
     TUINT32 uiBackColour = m_pUnk20->m_iUnk3C;
-    TINT iChannel = 0xFF;
-    TFLOAT fAlpha = (TFLOAT)(TINT)(uiCountColour & 0xFF);
-    TFLOAT fMax = (TFLOAT)iChannel;
-    fAlpha /= fMax;
-    TFLOAT fCountRed = (TFLOAT)(TINT)(uiCountColour >> 24) / fMax;
-    TFLOAT fShadowRed = (TFLOAT)(TINT)(uiShadowColour >> 24) / fMax;
-    TFLOAT fBackRed = (TFLOAT)(TINT)(uiBackColour >> 24) / fMax;
+    TINT iMax = 0xFF;
+    TFLOAT fAlpha = (TFLOAT)(TINT)(uiCountColour & 0xFF) / (TFLOAT)iMax;
+    TFLOAT fCountRed = (TFLOAT)(TINT)(uiCountColour >> 24) / (TFLOAT)iMax;
+    TFLOAT fShadowRed = (TFLOAT)(TINT)(uiShadowColour >> 24) / (TFLOAT)iMax;
+    TFLOAT fBackRed = (TFLOAT)(TINT)(uiBackColour >> 24) / (TFLOAT)iMax;
     fAlpha -= a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk24->m_fUnk04;
     TMath::Clip(fAlpha, 0.0f, 1.0f);
     if (!(fAlpha > 0.0f)) {
@@ -221,14 +219,16 @@ void TUnk801959B8::Unk7F01AB70(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TINT iCountRed = (TINT)(fCountRed * fMax);
-    TINT iAlpha = (TINT)(fAlpha * fMax);
-    TINT iShadowRed = (TINT)(fShadowRed * fMax);
-    iChannel = (TINT)(fBackRed * fMax);
-    uiBackColour = (iChannel << 24) | (iChannel << 16) | (iChannel << 8) | iAlpha;
+    TINT iCountRed = (TINT)(fCountRed * (TFLOAT)iMax);
+    TINT iAlpha = (TINT)(fAlpha * (TFLOAT)iMax);
+    TINT iShadowRed = (TINT)(fShadowRed * (TFLOAT)iMax);
+    TINT iBackRed = (TINT)(fBackRed * (TFLOAT)iMax);
+    uiCountColour = (iCountRed << 24) | (iCountRed << 16) | (iCountRed << 8) | iAlpha;
+    uiShadowColour = (iShadowRed << 24) | (iShadowRed << 16) | (iShadowRed << 8) | iAlpha;
+    uiBackColour = (iBackRed << 24) | (iBackRed << 16) | (iBackRed << 8) | iAlpha;
     m_pUnk20->m_iUnk3C = uiBackColour;
-    m_pUnk28->m_iUnk3C = (iCountRed << 24) | (iCountRed << 16) | (iCountRed << 8) | iAlpha;
-    m_pUnk2C->m_iUnk3C = (iShadowRed << 24) | (iShadowRed << 16) | (iShadowRed << 8) | iAlpha;
+    m_pUnk28->m_iUnk3C = uiCountColour;
+    m_pUnk2C->m_iUnk3C = uiShadowColour;
 }
 
 void TUnk801959B8::Unk7F01AD98(const TWCHAR *a_wszText)

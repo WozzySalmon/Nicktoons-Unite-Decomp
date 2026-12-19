@@ -135,11 +135,10 @@ void T2GUIFont::DrawTextWrapped(const TWCHAR *a_wszText, TFLOAT a_fX, TFLOAT a_f
 {
     if (a_wszText == TNULL || *a_wszText == 0)
         return;
-    T2GUIFontDef *pDef = m_pFontDef;
-    if (pDef == TNULL)
+    if (m_pFontDef == TNULL)
         return;
     const TWCHAR *pText = a_wszText;
-    TFLOAT fLineStep = (pDef->m_uiLineHeight + pDef->m_iLinesMargin) * a_fScale;
+    TFLOAT fLineStep = (m_pFontDef->m_uiLineHeight + m_pFontDef->m_iLinesMargin) * a_fScale;
     while (*pText != 0) {
         TWCHAR wc;
         while ((wc = *pText) != 0 && IS_SPACE(wc) && wc != '\n')
@@ -155,13 +154,12 @@ void T2GUIFont::DrawTextWrapped(const TWCHAR *a_wszText, TFLOAT a_fX, TFLOAT a_f
             const TWCHAR *pBreak = TNULL;
             for (;;) {
                 TUINT uiChar = *pText;
-                pDef = m_pFontDef;
-                if (uiChar >= pDef->m_uiMinCharacter && uiChar <= pDef->m_uiMaxCharacter) {
+                if (uiChar >= m_pFontDef->m_uiMinCharacter && uiChar <= m_pFontDef->m_uiMaxCharacter) {
                     T2GUIFontDefCharacterData *pData =
-                        &pDef->m_pCharactersData[pDef->m_pCharactersMap[uiChar - pDef->m_uiMinCharacter]];
+                        &m_pFontDef->m_pCharactersData[m_pFontDef->m_pCharactersMap[uiChar - m_pFontDef->m_uiMinCharacter]];
                     if (pData)
                         fWidth += (pData->m_iLeftPadding + pData->m_uiCharWidth + pData->m_iRightPadding +
-                                   pDef->m_iLetterSpacing) *
+                                   m_pFontDef->m_iLetterSpacing) *
                                   a_fScale;
                 }
                 wc = *pText;
