@@ -110,10 +110,10 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
     if (m_pUnkD0->m_uUnk00)
         fMin = m_pUnkD0->Unk7F22BEF8(m_pUnkD0->Unk7F22BF48(m_pUnkD0->m_uUnk00 - 1));
 
-    TVector4 oPosB0 = oPos + m_vUnkB0;
-    m_pUnkD0->m_vUnk10 = oPosB0;
+    oPos.Add(m_vUnkB0);
+    m_pUnkD0->m_vUnk10 = oPos;
     TUnk7F2346A0 *pHolder = m_pUnkD4->m_pUnkC;
-    ((AParticle *)pHolder->m_pUnk0)->m_vUnk20 = oPosB0;
+    ((AParticle *)pHolder->m_pUnk0)->m_vUnk20 = oPos;
 
     TFLOAT fStep = lbl_801984C8 * (1.0f / 60.0f);
     TFLOAT fEnd = m_fUnkE4 * m_fUnk40 * 2.5f + m_fUnkDC;
@@ -121,19 +121,22 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
     TINT iStep = 0;
     while (m_fUnkA0 < m_fUnkE0 && m_fUnkA0 < fEnd) {
         for (TINT i = 0; i < 6; ++i) {
+            TVector4 oRot;
+            TVector4 vAxis;
+            m_mtx60.GetBasisVector4(BASISVECTOR_UP, vAxis);
             TQuaternion oQuat = lbl_8012EEC0;
             TFLOAT fAngle = m_fUnkA0;
             if (m_iUnkD8 == 1)
-                oQuat.Unk7F294BB0(m_mtx60.AsBasisVector4(BASISVECTOR_UP), -fAngle);
+                oQuat.Unk7F294BB0(vAxis, -fAngle);
             else
-                oQuat.Unk7F294BB0(m_mtx60.AsBasisVector4(BASISVECTOR_UP), fAngle);
+                oQuat.Unk7F294BB0(vAxis, fAngle);
 
-            TVector4 oRot;
-            TQuaternion::RotateVector(oRot, oQuat, m_mtx60.AsBasisVector4(BASISVECTOR_FORWARD));
+            m_mtx60.GetBasisVector4(BASISVECTOR_FORWARD, oRot);
+            TQuaternion::RotateVector(oRot, oQuat, oRot);
             oRot *= 1.0f;
             TVector4 oOut = oRot;
             if (!(pHolder->m_pUnk4->m_uiUnkDC & 0x10))
-                oOut.Add(oPosB0);
+                oOut.Add(oPos);
             AParticle *pParticle = m_pUnkD4->Unk7F233D80();
             if (pParticle)
                 pParticle->m_vUnk10 = oOut;
@@ -141,7 +144,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
             if (i == 5) {
                 if (++iStep > iMax)
                     iStep = iMax;
-                TINT iHit = m_pUnkD0->Unk7F22B5E0(oPosB0, oRot);
+                TINT iHit = m_pUnkD0->Unk7F22B5E0(oPos, oRot);
                 if (iHit > 0)
                     m_pUnkD0->Unk7F22BF20(iHit, fMin + (1.0f - fMin) * ((TFLOAT)iStep / (TFLOAT)iMax));
             }
@@ -149,7 +152,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
         }
     }
     for (TINT i = m_pUnkD0->m_uUnk00 - 1; i >= 0; --i)
-        m_pUnkD0->Unk7F22BEB0(m_pUnkD0->Unk7F22BF48(i), oPosB0);
+        m_pUnkD0->Unk7F22BEB0(m_pUnkD0->Unk7F22BF48(i), oPos);
 }
 
 void AProjectileGhostFist::Unk06()
