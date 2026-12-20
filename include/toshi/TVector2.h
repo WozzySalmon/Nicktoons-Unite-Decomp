@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TVector3;
+
 // Toshi's 2D vector (as in OpenBarnyard). The code is in
 // src/toshi/TVector2.cpp.
 class TVector2 {
@@ -79,6 +81,10 @@ public:
     void Rotate(TFLOAT a_fAngle);
     // Scales the vector down to a_fMaxMagnitude if it is longer.
     void ClampMagnitude(TFLOAT a_fMaxMagnitude);
+
+    // Toshi 1.0's (OpenJPOG's TKernelInterface exports it): the vector as
+    // (x, y, 0), by value. Defined inline in toshi/TVector3.h.
+    TVector3 GetVector3XY() const;
 
     static const TVector2 VEC_ZERO;
     static const TVector2 VEC_POSX;

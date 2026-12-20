@@ -360,11 +360,11 @@ void ASSeqController::Unk7F23B224(const TCHAR *a_szFileName)
     Unk7F23AE38(m_oTree.Size());
 }
 
-static inline TINT CompareActorId(const TUnk7F23B224Value &a_rActor, const TCHAR *a_szId)
-{
-    return TStringManager::String8CompareNoCase(a_rActor.m_strId.m_pBuffer, a_szId, -1);
-}
-
+// NonMatching (32 of 610 instructions: stack offsets only). The original keeps
+// the value copies of the dutchmanShip_rig, CalamitousB1-B4 and portal checks
+// busy to the end of the loop body (an inline call there), but the suck and
+// suck02 checks reuse the first copy's slot (0x20, no inline call). One form
+// for all eight checks gives one of the two; see docs/units/game/ASSeqController.md.
 void ASSeqController::Unk7F23B5A0()
 {
     if (m_vecUnk20.Size() != 0)
@@ -397,13 +397,13 @@ void ASSeqController::Unk7F23B5A0()
                 Unk7F23AF1C(iActor, pEntity, 0);
                 continue;
             }
-            if (CompareActorId(itActor->GetSecond(), "dutchmanShip_rig") == 0) {
+            if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "dutchmanShip_rig", -1) == 0) {
                 ANTWorldEntity *pShip = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorFlyingDutchmanShip::ms_oClass);
                 pShip->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pShip, 0);
                 continue;
             }
-            if (CompareActorId(itActor->GetSecond(), "CalamitousB1") == 0) {
+            if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB1", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -411,7 +411,7 @@ void ASSeqController::Unk7F23B5A0()
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
-            } else if (CompareActorId(itActor->GetSecond(), "CalamitousB2") == 0) {
+            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB2", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -419,7 +419,7 @@ void ASSeqController::Unk7F23B5A0()
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
-            } else if (CompareActorId(itActor->GetSecond(), "CalamitousB3") == 0) {
+            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB3", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -427,7 +427,7 @@ void ASSeqController::Unk7F23B5A0()
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
-            } else if (CompareActorId(itActor->GetSecond(), "CalamitousB4") == 0) {
+            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB4", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
@@ -436,7 +436,7 @@ void ASSeqController::Unk7F23B5A0()
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
             }
-            if (CompareActorId(itActor->GetSecond(), "portal") == 0) {
+            if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "portal", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&APropPortal::ms_oClass);
                 pEntity->Unk7F084654();
                 pEntity->Unk7F08461C(0);
@@ -444,12 +444,12 @@ void ASSeqController::Unk7F23B5A0()
                 Unk7F23AF1C(iActor, pEntity, 0);
                 continue;
             }
-            if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "suck", -1) == 0) {
+            if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorHarvesterSuck::ms_oClass);
                 pEntity->Unk7F08461C(0);
                 pEntity->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pEntity, 0);
-            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().m_strId.m_pBuffer, "suck02", -1) == 0) {
+            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck02", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorHarvesterSuck::ms_oClass);
                 pEntity->Unk7F08461C(0);
                 pEntity->m_iUnk04 = iActor;
@@ -498,29 +498,4 @@ void ASSeqController::Unk7F23BFB0(ASSeq *a_pScript)
         m_strUnk64 = "L1_CS_TXT1";
     }
 }
-
-TUnk7F23C050::TUnk7F23C050(T2Allocator *a_pAllocator)
-    : T2RedBlackTree<TUnk7F23B224, TUnk7F23B224>(a_pAllocator)
-{
-}
-
-TUnk7F23C050::~TUnk7F23C050() {}
-
-TUnk7F23C050::Iterator TUnk7F23C050::Begin() { return Tree::Begin(); }
-
-TUnk7F23C050::Iterator TUnk7F23C050::End() { return Tree::End(); }
-
-void TUnk7F23C050::Clear()
-{
-    Iterator it = Begin();
-    Iterator itEnd = End();
-    DeleteNodes(&it, &itEnd);
-}
-
-TUnk7F23C050::Iterator TUnk7F23C050::Insert(const TINT &a_rIndex, const TUnk7F23B224Value &a_rValue)
-{
-    return Tree::Insert(TUnk7F23B224(a_rIndex, a_rValue));
-}
-
-TINT TUnk7F23C050::Size() const { return m_iNumElements; }
 

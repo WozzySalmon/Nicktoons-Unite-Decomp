@@ -222,11 +222,6 @@ extern const TFLOAT lbl_801984C8;
 
 extern const TFLOAT lbl_801984CC;
 
-static inline TVector3 BarDirection(const TVector2 &v)
-{
-    return TVector3(v.x, v.y, 0.0f);
-}
-
 // Lays out the frame around the title: the background's four corners, the
 // four corner pieces (turned by -pi/2, 0, pi and pi/2), and each bar at the
 // middle of its two ends, turned to their direction and stretched to their
@@ -303,7 +298,7 @@ void TUnk7F215A70::Unk7F2168E8()
                              pData->m_pUnk30->m_fUnk04);
     m_oFrame.m_oBar1.m_vUnk0C = (v0 + v2) * 0.5f;
     TVector2 vLeft = v2 - v0;
-    m_oFrame.m_oBar1.m_fUnk08 = BarDirection(vLeft).GetAngleBetweenVector(TVector3::VEC_NEGX);
+    m_oFrame.m_oBar1.m_fUnk08 = vLeft.GetVector3XY().GetAngleBetweenVector(TVector3::VEC_NEGX);
     TFLOAT fBar1Scale = TMath::Abs((v0 - v2).Magnitude()) / m_oFrame.m_oBar1.m_fUnk44;
     Unk7F21712C(&m_oFrame.m_oBar1, fBar1Scale);
 
@@ -324,7 +319,7 @@ void TUnk7F215A70::Unk7F2168E8()
                                  -TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk04);
     m_oFrame.m_oBar3.m_vUnk0C = (v3 + v1) * 0.5f;
     TVector2 vRight = v3 - v1;
-    m_oFrame.m_oBar3.m_fUnk08 = BarDirection(vRight).GetAngleBetweenVector(TVector3::VEC_NEGX);
+    m_oFrame.m_oBar3.m_fUnk08 = vRight.GetVector3XY().GetAngleBetweenVector(TVector3::VEC_NEGX);
     TFLOAT fBar3Scale = TMath::Abs((v3 - v1).Magnitude()) / m_oFrame.m_oBar3.m_fUnk44;
     Unk7F21712C(&m_oFrame.m_oBar3, fBar3Scale);
 

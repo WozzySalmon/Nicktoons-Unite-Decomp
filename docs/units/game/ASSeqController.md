@@ -90,18 +90,26 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   result, AAINetworkCreationState's `PickGround` out-parameter.
 
 
-## Link blocker (all 59 functions verify)
+## Link blocker: Unk7F23B5A0's stack slots
 
-- Every function verifies and `.rodata`, `.bss` and `.sdata` match (the
-  singleton is defined first, then `ms_iNextSlotId`, as in the original's
-  8 bytes at 0x80195F00). `tools/trylink.py` still fails on function order:
-  the original interleaves `TUnk7F23C050`'s methods (ctor, dtor, Begin, End,
-  Clear, Insert, Size) with the `-frepo` template instances
-  (`T2DynamicVector<ASSeq *>`, `T2DynamicVector<TUnk7F23A0D8 *>`,
-  `T2RedBlackTree<TUnk7F23B224, ...>`) in first-use order, while this build
-  writes `TUnk7F23C050`'s methods first (`tools/fnorder.py game/ASSeqController`).
-  So `TUnk7F23C050` is probably a class template instance too (a `T2Map` of
-  the actor id and `TUnk7F23B224Value`, whose pair is `TUnk7F23B224`).
-  `include/toshi/T2Map.h`'s `T2Pair` assigns `m_Second` in its body, but
-  `TUnk7F23B224` copy-constructs its value; check that before moving the
-  class to `T2Map` (the symbols' mangled names change with it).
+- The actor map is `T2Map<TINT, TUnk7F23B224Value, ASSeqControllerComparator>`
+  (`TUnk7F23C050` and `TUnk7F23B224` are typedefs of the map and its pair):
+  as a template instance its methods are written among the other `-frepo`
+  instances in first-use order, and `tools/fnorder.py` now shows no
+  difference. `T2Pair` copy-constructs both members in its init list, as the
+  original's pair copy does. `.rodata`, `.bss` and `.sdata` match (the
+  singleton is defined first, then `ms_iNextSlotId`).
+- `Unk7F23B5A0` is the one function left (32 of 610 instructions, stack
+  offsets only). Each id check copies the actor's value (`GetSecond()`
+  returns it by value). In the original, the copies of the
+  `dutchmanShip_rig`, `CalamitousB1`-`B4` and `portal` checks stay busy to
+  the end of the loop body, which is what an inline call in the check does
+  (GCC 2.95 keeps a temporary whose address was taken when an inline call's
+  result comes from the statement). The `suck` and `suck02` checks reuse the
+  first copy's slot at 0x20, which is what a plain `m_strId.m_pBuffer` read
+  does. An inline accessor used in the six checks only (Astra's
+  `CompareActorId` helper, or `GetIdString()` in six of the eight) verifies,
+  but Neon rejected a form that differs between the checks. The source uses
+  `GetIdString()` in all eight (the suck copies get new slots); reading
+  `m_strId.m_pBuffer` in all eight shrinks the frame (465 differ);
+  `GetId().m_pBuffer` in all eight gives 574 differ.

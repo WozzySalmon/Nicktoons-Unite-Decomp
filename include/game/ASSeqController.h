@@ -9,6 +9,7 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2RedBlackTree.h"
+#include "toshi/T2Map.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/TFile.h"
 #include "toshi/TBitField.h"
@@ -27,31 +28,24 @@ struct TUnk7F23B224Value {
     // stack slots until the end of the statement.
     const TString8 &GetId() const { return m_strId; }
     const TString8 &GetMesh() const { return m_strMesh; }
+    // The id's characters. Unk7F23B5A0 compares the ids through it: an inline
+    // call's result keeps the copy's stack slot busy to the end of the block.
+    const TCHAR *GetIdString() const { return m_strId.m_pBuffer; }
 
     TString8 m_strId;   // 0x0
     TString8 m_strMesh; // 0xC
 };
 
-// The controller's tree element: the actor's index in the list and its
-// value. Insert and the tree's Insert copy-construct both strings.
-struct TUnk7F23B224 {
-    TINT m_iIndex;                // 0x0
-    TUnk7F23B224Value m_oValue;   // 0x4
-
-    TUnk7F23B224(const TINT &a_rIndex, const TUnk7F23B224Value &a_rValue)
-        : m_iIndex(a_rIndex), m_oValue(a_rValue)
-    {
-    }
-
-    // By value, like T2Pair's GetSecond (ASSeqController::Unk7F23B5A0
-    // copies both strings each time it reads one).
-    TUnk7F23B224Value GetSecond() const { return m_oValue; }
-
-    static TINT Compare(const TUnk7F23B224 &a_rFirst, const TUnk7F23B224 &a_rSecond)
-    {
-        return a_rFirst.m_iIndex == a_rSecond.m_iIndex ? 0 : (a_rFirst.m_iIndex < a_rSecond.m_iIndex ? -1 : 1);
-    }
+// The actor map's key order: equal, lower or higher index.
+struct ASSeqControllerComparator {
+    static TINT Compare(TINT a_iA, TINT a_iB) { return a_iA == a_iB ? 0 : (a_iA < a_iB ? -1 : 1); }
 };
+
+// The actor map: the actor's index in the list and its value. A template
+// instance: its members are written among the unit's other template
+// instances, in the order of first use.
+typedef T2Map<TINT, TUnk7F23B224Value, ASSeqControllerComparator> TUnk7F23C050;
+typedef TUnk7F23C050::Pair TUnk7F23B224;
 
 // One of the controller's 16 slots (0x60 bytes). Each takes the next id.
 // An entity's slot 6 saves its transform (0x10) and a bit per component
@@ -71,21 +65,6 @@ struct TUnk7F23B5A0 {
     TUINT8 m_aUnk00[0xC];
     TINT m_aiUnk0C[2];
     TINT m_iUnk14;
-};
-
-class TUnk7F23C050 : public T2RedBlackTree<TUnk7F23B224, TUnk7F23B224> {
-public:
-    typedef T2RedBlackTree<TUnk7F23B224, TUnk7F23B224> Tree;
-
-    TUnk7F23C050(T2Allocator *a_pAllocator);
-    ~TUnk7F23C050();
-
-    // Out of line in the original (Clear calls Begin and End).
-    Iterator Begin();
-    Iterator End();
-    void Clear();
-    Iterator Insert(const TINT &a_rIndex, const TUnk7F23B224Value &a_rValue);
-    TINT Size() const;
 };
 
 // The scripted-sequence controller (0x6A0 bytes). The class and the names

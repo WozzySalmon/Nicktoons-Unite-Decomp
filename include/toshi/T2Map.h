@@ -9,17 +9,12 @@ class T2Pair {
 public:
     // One constructor with a default value: a separate key-only constructor
     // (m_Second(V())) builds the pair through a pointer register in
-    // TPString8Pool::Remove and TPString8::Create. m_First is copy-constructed:
-    // the tree's Insert (fn_7F0534E4) calls TString8's copy constructor, not
-    // its assignment operator. m_Second is assigned in the body.
-    T2Pair(const K &a_rFirst, const V &a_rSecond = V()) : m_First(a_rFirst)
-    {
-        m_Second = a_rSecond;
-    }
-    T2Pair(const T2Pair &a_rOther) : m_First(a_rOther.m_First)
-    {
-        m_Second = a_rOther.m_Second;
-    }
+    // TPString8Pool::Remove and TPString8::Create. Both members are
+    // copy-constructed: the tree's Insert (fn_7F0534E4) calls TString8's copy
+    // constructor for the key, and ASSeqController's map copy-constructs its
+    // value's two strings (assigning them would default-construct them first).
+    T2Pair(const K &a_rFirst, const V &a_rSecond = V()) : m_First(a_rFirst), m_Second(a_rSecond) {}
+    T2Pair(const T2Pair &a_rOther) : m_First(a_rOther.m_First), m_Second(a_rOther.m_Second) {}
 
     // By value, as in OpenBarnyard (AInputMapManager::GetCommandCode copies
     // the value before comparing its name).
@@ -44,6 +39,7 @@ public:
     ~T2Map();
 
     TBOOL IsEmpty() const;
+    TINT Size() const;
     // Through the map's own (out-of-line) Begin and End.
     void Clear();
     Iterator Begin();
@@ -82,6 +78,12 @@ template <class K, class V, class C>
 TBOOL T2Map<K, V, C>::IsEmpty() const
 {
     return m_iNumElements == 0;
+}
+
+template <class K, class V, class C>
+TINT T2Map<K, V, C>::Size() const
+{
+    return this->m_iNumElements;
 }
 
 template <class K, class V, class C>

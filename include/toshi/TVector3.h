@@ -2,6 +2,7 @@
 #define TOSHI_TVECTOR3_H
 
 #include "toshi/Defines.h"
+#include "toshi/TVector2.h"
 
 // Toshi's 3D vector (as in OpenBarnyard). The code is in
 // src/toshi/TVector3.cpp.
@@ -139,5 +140,7 @@ public:
     TFLOAT y; // 0x4
     TFLOAT z; // 0x8
 };
+
+inline TVector3 TVector2::GetVector3XY() const { return TVector3(x, y, 0.0f); }
 
 #endif
