@@ -495,7 +495,7 @@ config.libs = [
             Object(Matching, "game/Unk7F29A52C.cpp"),
             Object(Matching, "game/TUnk7F2ABEBCEntry.cpp"),
             Object(Matching, "game/TUnkGUIElement.cpp"),
-            Object(NonMatching, "game/T2GUIFont.cpp"),
+            Object(Matching, "game/T2GUIFont.cpp"),
             Object(Matching, "game/T2GUIFontManager.cpp"),
             Object(Matching, "game/Unk7F2AE338.cpp"),
             Object(Matching, "game/Unk7F2AE5C0.cpp"),

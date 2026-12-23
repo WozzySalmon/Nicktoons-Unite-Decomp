@@ -18,7 +18,7 @@
 // The game's own iswspace for 16-bit characters (only the first 256 count).
 // A macro: as an inline function the && chains it is used in would make a
 // 0 or 1 first.
-#define IS_SPACE(C) ((((C)&0xFF) - 9 <= 4u || ((C)&0xFF) == 0x20) && ((C)&0xFF00) == 0)
+#define IS_SPACE(C) ((((C)&0xFF) - 9 <= 4u || ((C)&0xFF) == 0x20) && ((C)&~0xFF) == 0)
 
 static inline TUnk7F2AE894 *GetRenderer()
 {
@@ -82,13 +82,11 @@ TFLOAT T2GUIFont::GetTextHeightWrapped(const TWCHAR *a_wszText, TFLOAT a_fMaxWid
     TFLOAT fHeight = 0.0f;
     if (a_wszText == TNULL)
         return fHeight;
-    T2GUIFontDef *pDef = m_pFontDef;
-    if (pDef == TNULL)
+    if (m_pFontDef == TNULL)
         return fHeight;
-    TFLOAT fLineStep = (pDef->m_uiLineHeight + pDef->m_iLinesMargin) * a_fScale;
+    TFLOAT fLineStep = (m_pFontDef->m_uiLineHeight + m_pFontDef->m_iLinesMargin) * a_fScale;
     do {
-        TWCHAR wc;
-        while ((wc = *a_wszText) != 0 && IS_SPACE(wc) && wc != '\n')
+        while (*a_wszText != 0 && IS_SPACE(*a_wszText) && *a_wszText != '\n')
             a_wszText++;
         if (*a_wszText == '\n') {
             a_wszText++;
@@ -96,26 +94,24 @@ TFLOAT T2GUIFont::GetTextHeightWrapped(const TWCHAR *a_wszText, TFLOAT a_fMaxWid
         } else {
             if (*a_wszText == 0)
                 return fHeight;
-            fHeight += fLineStep;
             TFLOAT fWidth = 0.0f;
             const TWCHAR *pBreak = TNULL;
             for (;;) {
                 TUINT uiChar = *a_wszText;
-                if (uiChar >= pDef->m_uiMinCharacter && uiChar <= pDef->m_uiMaxCharacter) {
+                if (uiChar >= m_pFontDef->m_uiMinCharacter && uiChar <= m_pFontDef->m_uiMaxCharacter) {
                     T2GUIFontDefCharacterData *pData =
-                        &pDef->m_pCharactersData[pDef->m_pCharactersMap[uiChar - pDef->m_uiMinCharacter]];
+                        &m_pFontDef->m_pCharactersData[m_pFontDef->m_pCharactersMap[uiChar - m_pFontDef->m_uiMinCharacter]];
                     if (pData)
                         fWidth += (pData->m_iLeftPadding + pData->m_uiCharWidth + pData->m_iRightPadding +
-                                   pDef->m_iLetterSpacing) *
+                                   m_pFontDef->m_iLetterSpacing) *
                                   a_fScale;
                 }
-                wc = *a_wszText;
-                if (wc == '\n') {
+                if (*a_wszText == '\n') {
                     pBreak = a_wszText;
                     a_wszText++;
                     break;
                 }
-                if (IS_SPACE(wc))
+                if (IS_SPACE(*a_wszText))
                     pBreak = a_wszText;
                 a_wszText++;
                 if (*a_wszText == 0)
@@ -125,6 +121,7 @@ TFLOAT T2GUIFont::GetTextHeightWrapped(const TWCHAR *a_wszText, TFLOAT a_fMaxWid
             }
             if (*a_wszText != 0 && pBreak)
                 a_wszText = pBreak;
+            fHeight += fLineStep;
         }
     } while (*a_wszText != 0);
     return fHeight;
@@ -140,8 +137,7 @@ void T2GUIFont::DrawTextWrapped(const TWCHAR *a_wszText, TFLOAT a_fX, TFLOAT a_f
     const TWCHAR *pText = a_wszText;
     TFLOAT fLineStep = (m_pFontDef->m_uiLineHeight + m_pFontDef->m_iLinesMargin) * a_fScale;
     while (*pText != 0) {
-        TWCHAR wc;
-        while ((wc = *pText) != 0 && IS_SPACE(wc) && wc != '\n')
+        while (*pText != 0 && IS_SPACE(*pText) && *pText != '\n')
             pText++;
         if (*pText == '\n') {
             pText++;
@@ -162,14 +158,13 @@ void T2GUIFont::DrawTextWrapped(const TWCHAR *a_wszText, TFLOAT a_fX, TFLOAT a_f
                                    m_pFontDef->m_iLetterSpacing) *
                                   a_fScale;
                 }
-                wc = *pText;
-                if (wc == '\n') {
+                if (*pText == '\n') {
                     pBreak = pText;
                     fBreakWidth = fWidth;
                     pText++;
                     break;
                 }
-                if (IS_SPACE(wc)) {
+                if (IS_SPACE(*pText)) {
                     pBreak = pText;
                     fBreakWidth = fWidth;
                 }
