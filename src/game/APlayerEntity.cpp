@@ -256,20 +256,12 @@ extern TFLOAT lbl_80195A2C __asm__("lbl_80195A2C");
 
 extern TFLOAT lbl_80195A30 __asm__("lbl_80195A30");
 
-// The player's animation a_rcName if it is playing, else starts it.
-static inline void FindOrPlayAnimation(APlayerEntity *a_pPlayer, const TPString8 &a_rcName, TUnk7F02496C *&a_rpAnim)
+// The player's animation a_rcName if it is playing, else TNULL.
+static inline TUnk7F02496C *FindPlayingAnimation(APlayerEntity *a_pPlayer, const TPString8 &a_rcName)
 {
-    a_rpAnim = a_pPlayer->m_pAnimD0->m_oUnk18.Unk7F024B3C(a_pPlayer->m_pAnimD0->m_oUnk18.m_llAnimRefs, a_rcName);
-    if (a_rpAnim == TNULL) {
-        a_rpAnim = a_pPlayer->m_pAnimD0->PlayAnimation(a_rcName);
-    }
+    return a_pPlayer->m_pAnimD0->m_oUnk18.Unk7F024B3C(a_pPlayer->m_pAnimD0->m_oUnk18.m_llAnimRefs, a_rcName);
 }
 
-// NonMatching (6 words): when the animation is already playing, the
-// original's branch goes straight to the speed code; here it goes to the
-// null test of the shared tail first (tried: the helper as a return value,
-// a ternary, an early return, the lookups written out, the outer test as
-// an early break).
 // The animation's ref in either of the player's animation lists.
 static inline TUnk7F02496C *FindAnimation(AAnimatableObject *a_pAnim, const TPString8 &a_rcName)
 {
@@ -2567,11 +2559,17 @@ void APlayerEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
     case 1: {
         TUnk7F02496C *pAnim;
         if (m_pUnk4E0 != TNULL) {
-            FindOrPlayAnimation(this, lbl_80196EC0, pAnim);
+            pAnim = FindPlayingAnimation(this, lbl_80196EC0);
+            if (pAnim == TNULL)
+                pAnim = m_pAnimD0->PlayAnimation(lbl_80196EC0);
         } else if (m_iUnk340 == 1) {
-            FindOrPlayAnimation(this, s_strAPlayerEntityPickupRun.m_oString, pAnim);
+            pAnim = FindPlayingAnimation(this, s_strAPlayerEntityPickupRun.m_oString);
+            if (pAnim == TNULL)
+                pAnim = m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
         } else {
-            FindOrPlayAnimation(this, lbl_801971EC, pAnim);
+            pAnim = FindPlayingAnimation(this, lbl_801971EC);
+            if (pAnim == TNULL)
+                pAnim = m_pAnimD0->PlayAnimation(lbl_801971EC);
         }
         if (pAnim != TNULL) {
             TFLOAT fRatio = pMotor->Unk11() / pMotor->Unk12();
@@ -2582,11 +2580,17 @@ void APlayerEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
     case 0: {
         TUnk7F02496C *pAnim;
         if (m_pUnk4E0 != TNULL) {
-            FindOrPlayAnimation(this, lbl_80196EC0, pAnim);
+            pAnim = FindPlayingAnimation(this, lbl_80196EC0);
+            if (pAnim == TNULL)
+                pAnim = m_pAnimD0->PlayAnimation(lbl_80196EC0);
         } else if (m_iUnk340 == 1) {
-            FindOrPlayAnimation(this, s_strAPlayerEntityPickupRun.m_oString, pAnim);
+            pAnim = FindPlayingAnimation(this, s_strAPlayerEntityPickupRun.m_oString);
+            if (pAnim == TNULL)
+                pAnim = m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
         } else {
-            FindOrPlayAnimation(this, lbl_801972C4, pAnim);
+            pAnim = FindPlayingAnimation(this, lbl_801972C4);
+            if (pAnim == TNULL)
+                pAnim = m_pAnimD0->PlayAnimation(lbl_801972C4);
         }
         if (pAnim != TNULL) {
             TFLOAT fRatio = pMotor->Unk11() / pMotor->Unk12();
