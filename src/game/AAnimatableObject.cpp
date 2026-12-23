@@ -32,13 +32,20 @@ AAnimatableObject::~AAnimatableObject()
     }
 }
 
+// The event list is a member of something: its destructor gets `this` through
+// a register, not as r1 + 8 (docs/prodg/regs_loads_stores.md). What else the
+// type is isn't known.
+struct TUnk7F0206E8Events {
+    TUnk7F022DFCList m_oList;
+};
+
 TBOOL AAnimatableObject::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bCreated == TTRUE) {
-        TUnk7F022DFCList oEvents;
-        m_oUnk18.Update(a_fDeltaTime, oEvents);
+        TUnk7F0206E8Events oEvents;
+        m_oUnk18.Update(a_fDeltaTime, oEvents.m_oList);
         UpdateAnimControllers(a_fDeltaTime);
-        TUnk7F022DFCList *pEvents = &oEvents;
+        TUnk7F022DFCList *pEvents = &oEvents.m_oList;
         TUnk7F022DFC *pEvent = pEvents->m_aEvents;
         TINT iNumEvents = pEvents->Size();
         if (iNumEvents > 0) {
@@ -159,9 +166,9 @@ TBOOL AAnimatableObject::Unk7F021050(const TPString8 &a_rcName, TFLOAT a_fSpeed)
 
 void AAnimatableObject::KillAllAnimations()
 {
-    TUnk7F022DFCList oEvents;
-    m_oUnk18.KillAllAnimations(oEvents);
-    TUnk7F022DFCList *pEvents = &oEvents;
+    TUnk7F0206E8Events oEvents;
+    m_oUnk18.KillAllAnimations(oEvents.m_oList);
+    TUnk7F022DFCList *pEvents = &oEvents.m_oList;
     TUnk7F022DFC *pEvent = pEvents->m_aEvents;
     TINT iNumEvents = pEvents->Size();
     if (iNumEvents > 0) {

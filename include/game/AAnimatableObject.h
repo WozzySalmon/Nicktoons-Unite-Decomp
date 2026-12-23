@@ -34,8 +34,7 @@ public:
     virtual ~AAnimatableObject();
 
     // Updates the animations and sends their events (breakpoints, then the
-    // emitter). Returns TTRUE. (Not matched yet: the original keeps the
-    // event list's address in a register.)
+    // emitter). Returns TTRUE.
     TBOOL Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0206E8");
     void UpdateAnimControllers(TFLOAT a_fDeltaTime);
     // Creates the object from a model name (its animation set is a new,
@@ -62,7 +61,6 @@ public:
     // Sets the speed of a named main animation; TFALSE if it doesn't play.
     TBOOL Unk7F021050(const TPString8 &a_rcName, TFLOAT a_fSpeed);
     // Stops every animation, sending their events.
-    // (Not matched yet, as Update.)
     void KillAllAnimations() __asm__("fn_7F0210AC");
     // Passes a_iUnk on to the model's Unk7F05C010.
     void Unk7F021188(TINT a_iUnk);

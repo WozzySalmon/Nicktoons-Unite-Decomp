@@ -17,7 +17,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1578 | 98.5 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 415 | 26.4 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1246 | 78.1 KB | Inline helpers/getters/setters, call arguments, references, and return values |
-| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1343 | 85.8 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
+| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1356 | 86.5 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
 ## All rules (1 line per entry)
@@ -864,6 +864,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1250` — which register a later `= 0` store uses (CSE zero class: first set and longest-lived wins; a TNULL result local gives `li r31,0` before a call; declaration order of TNULL locals); a list node pointer taken from the iterator; one pointer variable reused for two values puts the first in a saved register
 - `regs_loads_stores.md:1284` — `lhz; clrlwi; cmpwi 0` with the raw register stored elsewhere: read the `TUINT16` member each time, no local; a flag test after an if/else is a `continue`
 - `regs_loads_stores.md:1335` — `(this + index) + offset` for a float stored in a member array
+- `regs_loads_stores.md:1345` — A constructor's or destructor's `this` in a saved register: a wrapped object
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

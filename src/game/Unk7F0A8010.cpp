@@ -128,6 +128,11 @@ TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8634(TINT a_iIndex)
     return TUnk7F0A8010Iterator(this, a_iIndex);
 }
 
+// The empty entry is of a type made from TUnk7F0A8010Entry: that class's
+// constructor gets `this` through a register, not as r1 + 8
+// (docs/prodg/regs_loads_stores.md). The type isn't known.
+struct TUnk7F0A8644Entry : public TUnk7F0A8010Entry {};
+
 TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8644(const TUnk7F0A8010Iterator &a_rcIterator)
 {
     TINT i = a_rcIterator.m_iIndex;
@@ -135,7 +140,7 @@ TUnk7F0A8010Iterator TUnk7F0A8010::Unk7F0A8644(const TUnk7F0A8010Iterator &a_rcI
         m_aEntries[i] = m_aEntries[i + 1];
         i++;
     }
-    m_aEntries[m_iUnk00 - 1] = TUnk7F0A8010Entry();
+    m_aEntries[m_iUnk00 - 1] = TUnk7F0A8644Entry();
     m_iUnk00--;
     return TUnk7F0A8010Iterator(this, a_rcIterator.m_iIndex);
 }

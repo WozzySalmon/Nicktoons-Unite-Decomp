@@ -1341,3 +1341,16 @@ forms `(this + i * size) + offset` and folds the offset into the store. A
 plain `aligned(16)` `TVector4` array isn't enough (the vector copy before it
 still goes through `this + offset`): the element has to be a struct that
 holds the vector (APlankton::Unk7F084654, `Floorway`).
+
+## A constructor's or destructor's `this` in a saved register: a wrapped object
+
+A local at the bottom of the frame normally gets its out-of-line constructor
+or destructor called with `addi r3, r1, 8`: its address is the bare frame
+register, which GCC never copies. When the original has `mr r3, rN` there (rN
+set early to `r1 + 8` and used for other calls too), the call comes from an
+inlined constructor or destructor of a type that holds or derives from the
+class: the inline's `this` is a pseudo. `struct Events { List m_oList; };`
+with the implicit destructor gives it (AAnimatableObject fn_7F0206E8,
+fn_7F0210AC), and so does `struct D : public Entry {}` for a temporary
+`D()` (Unk7F0A8010 fn_7F0A8644). The destructor call's r4 tells which: 2 for
+a member, 0 for a base.
