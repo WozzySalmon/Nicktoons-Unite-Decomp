@@ -95,9 +95,8 @@ struct ASoundDef {
     {
         m_oUnk308.Create(12, 0);
     }
-    // Out of line (fn_7F0422EC), so the array's destructor loop is inline
-    // in the manager's.
-    ~ASoundDef();
+    // The destructor is the implicit one: GCC calls it (0x7F0422EC) where
+    // the manager's destructor loops over the array, instead of inlining it.
 
     T2GenericDList::Node m_oNode;   // 0x0
     TUINT32 m_uiFlags;              // 0x8 (4: positional, 8: has a length, 0x10: ...)
@@ -120,14 +119,16 @@ struct ASoundDefArray {
     ASoundDef m_aSounds[0x2B3];
 };
 
-// A list of sound indices (a node holds an int: 0xC bytes), whose nodes come
-// from the pool behind it. Its functions are template copies in this unit.
-struct TSoundIndexList {
-    TSoundIndexList(T2Allocator *a_pAllocator) : m_pAllocator(a_pAllocator) {}
+// A list of values, whose nodes come from an allocator (a template: its
+// functions are among the unit's template copies). The name is ours; the
+// sound manager's list of sound indices (0xC-byte nodes) is the only one.
+template <class T>
+struct T2ValueDList {
+    T2ValueDList(T2Allocator *a_pAllocator) : m_pAllocator(a_pAllocator) {}
 
-    void Push(const TINT &a_riIndex) __asm__("fn_7F0417F4");
-    // Gives every node back to a_pPool.
-    void Clear() __asm__("fn_7F041524");
+    void Push(const T &a_rValue);
+    // Gives every node back to the allocator.
+    void Clear();
 
     T2GenericDList::Node m_oRoot; // 0x0
     T2Allocator *m_pAllocator;    // 0x8
@@ -135,10 +136,29 @@ struct TSoundIndexList {
     // A node: 0xC bytes.
     struct Node : public T2GenericDList::Node {
         Node() {}
-        Node(TINT a_iIndex) : m_iIndex(a_iIndex) {}
-        TINT m_iIndex; // 0x8
+        Node(T a_Value) : m_Value(a_Value) {}
+        T m_Value; // 0x8
     };
 };
+
+template <class T>
+void T2ValueDList<T>::Clear()
+{
+    T2GenericDList::Node *pNode;
+    while ((pNode = m_oRoot.m_pNext) != &m_oRoot) {
+        pNode->Remove();
+        m_pAllocator->Free(pNode);
+    }
+}
+
+template <class T>
+void T2ValueDList<T>::Push(const T &a_rValue)
+{
+    Node *pNode = m_pAllocator->template New<Node, T>(a_rValue);
+    pNode->InsertBefore(&m_oRoot);
+}
+
+typedef T2ValueDList<TINT> TSoundIndexList;
 
 struct ASoundVoice;
 
@@ -376,7 +396,8 @@ public:
     void Unk7F03E1AC(TINT a_bPause);
 
     // The update, as the pause screens call it.
-    void Update(TFLOAT a_fDeltaTime) { OnUpdate(a_fDeltaTime); }
+    // TSTRIPPED: inlined everywhere; the original has no copy of its own.
+    void Update(TFLOAT a_fDeltaTime) TSTRIPPED;
 
     TINT Unk7F03CA00(const TPString8 &a_rName);
     // Returns the sound handle, or -1 (AFxTorch stores the result).
@@ -409,11 +430,7 @@ public:
     // its channels plays (a stream's channel counts until it has started).
     // OpenBarnyard's IsCuePlaying.
     TBOOL Unk7F03E4C8(TINT a_iVoice);
-    ASoundVoice *GetVoice(TINT a_iVoice)
-    {
-        ASoundVoice *pVoices = m_oVoices.m_aVoices;
-        return &pVoices[a_iVoice];
-    }
+    ASoundVoice *GetVoice(TINT a_iVoice) TSTRIPPED;
     // Pauses (1) or unpauses voice a_iVoice; unpausing moves its start time
     // on by the time it was paused and puts it back in the command list.
     void Unk7F03DD14(TINT a_iVoice, TINT a_bPause);
@@ -482,7 +499,7 @@ public:
     TBOOL Unk7F03FC54();
 
     // The music mode (4: menu music?, 2: ...), 0xAAF24 into the manager.
-    TINT GetMusicMode() { return m_iMusicMode; }
+    TINT GetMusicMode() TSTRIPPED;
 
     TINT Unk7F03CC28(TINT a_iSound, TSoundExtra a_oExtra);
     TINT Unk7F03CC8C(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fPitch);
@@ -541,8 +558,6 @@ public:
     // TUnk80195718::ms_pSingleton.
     void Unk7F04125C();
     void Unk7F041288();
-    // Empties a group's voice list (a template copy, T2DList<ASoundVoice>'s).
-    static void Unk7F041504(T2DList<ASoundVoice> *a_pList) __asm__("fn_7F041504");
 
     T2DynamicObjectPool<ASoundCommand> m_oCommandPool; // 0x24
     T2DynamicObjectPool<ASoundStream> m_oStreamPool; // 0x3C
@@ -576,5 +591,13 @@ public:
     TINT m_iUnkAAF54;
     void *m_pUnkAAF58;                  // 0xAAF58, the sound buffer
 };
+
+inline void ASoundManager::Update(TFLOAT a_fDeltaTime) { OnUpdate(a_fDeltaTime); }
+inline TINT ASoundManager::GetMusicMode() { return m_iMusicMode; }
+inline ASoundVoice *ASoundManager::GetVoice(TINT a_iVoice)
+{
+    ASoundVoice *pVoices = m_oVoices.m_aVoices;
+    return &pVoices[a_iVoice];
+}
 
 #endif

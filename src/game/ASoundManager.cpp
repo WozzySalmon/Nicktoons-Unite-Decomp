@@ -198,7 +198,7 @@ ASoundManager::~ASoundManager()
     m_oNameMap.Clear();
     m_oGroupMap.Clear();
     for (TINT i = 0; i < 16; i++) {
-        Unk7F041504(&m_aGroups[i].m_oVoices);
+        m_aGroups[i].m_oVoices.Unk7F05EC1C();
     }
     m_oUnkA8E18.Clear();
     ASoundBank::DestroyAll();
@@ -348,6 +348,15 @@ TBOOL ASoundManager::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ASoundManager::OnChildDied(TClass *a_pClass, TTask *a_pDeletedTask)
 {
+}
+
+// The used size of the pools: the original has the three pools' GetUsedSize
+// before their other virtual functions, so a function of this file called
+// them directly, in this order.
+static TSTRIPPED TUINT ASoundManager_StrippedPoolUsage(ASoundManager *a_pManager)
+{
+    return a_pManager->m_oCommandPool.GetUsedSize() + a_pManager->m_oStreamPool.GetUsedSize() +
+           a_pManager->m_oPartPool.GetUsedSize();
 }
 
 // A 1.0f follows OnUpdate's constants in the original's .rodata, read by no
@@ -722,7 +731,7 @@ void ASoundManager::Unk7F03CFA8(TINT a_iSound, TINT a_iFlag, void (*a_pCallback)
     ASoundVoice *pVoice = &pVoices[a_iSound];
     if (pVoice->m_fUnk14 <= 0.0f)
         return;
-    if (!m_oCallbackPool.CanAllocate(sizeof(ASoundCallback)))
+    if (!m_oCallbackPool.HasFreeObjects())
         return;
     ASoundCallback *pCallback = m_oCallbackPool.New<ASoundCallback>();
     pCallback->m_pfnCallback = a_pCallback;
@@ -1151,7 +1160,7 @@ ASoundCommand *ASoundManager::Unk7F03E650(TINT a_iType, TFLOAT a_fTime, ASoundVo
                                           ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2)
 {
     ASoundCommand *pCommand = TNULL;
-    if (m_oCommandPool.CanAllocate(sizeof(ASoundCommand))) {
+    if (m_oCommandPool.HasFreeObjects()) {
         pCommand = m_oCommandPool.New<ASoundCommand>();
         pCommand->m_iType = a_iType;
         pCommand->m_pSample = a_pSample;
@@ -1169,7 +1178,7 @@ ASoundCommand *ASoundManager::Unk7F03E728(TINT a_iType, TFLOAT a_fTime, ASoundVo
                                           TFLOAT a_fValue, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2)
 {
     ASoundCommand *pCommand = TNULL;
-    if (m_oCommandPool.CanAllocate(sizeof(ASoundCommand))) {
+    if (m_oCommandPool.HasFreeObjects()) {
         pCommand = m_oCommandPool.New<ASoundCommand>();
         pCommand->m_iType = a_iType;
         pCommand->m_pSample = a_pSample;
@@ -1188,7 +1197,7 @@ ASoundCommand *ASoundManager::Unk7F03E810(TINT a_iType, TFLOAT a_fTime, ASoundVo
                                           const TVector3 &a_rcPosition, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2)
 {
     ASoundCommand *pCommand = TNULL;
-    if (m_oCommandPool.CanAllocate(sizeof(ASoundCommand))) {
+    if (m_oCommandPool.HasFreeObjects()) {
         pCommand = m_oCommandPool.New<ASoundCommand>();
         pCommand->m_iType = a_iType;
         pCommand->m_pSample = a_pSample;
@@ -1460,7 +1469,7 @@ void ASoundManager::Unk7F03F370(ASoundCommand *a_pCommand)
 {
     ASoundVoice *pVoice = a_pCommand->m_pVoice;
     ASoundDef *pSound = pVoice->m_pSound;
-    if (pSound && m_oPartPool.CanAllocate(sizeof(ASoundVoicePart))) {
+    if (pSound && m_oPartPool.HasFreeObjects()) {
         ASoundVoicePart *pPart = m_oPartPool.New<ASoundVoicePart>();
         pVoice->m_iUnk48++;
         pVoice->m_oParts.PushBack(pPart);
@@ -1534,7 +1543,7 @@ void ASoundManager::Unk7F03F370(ASoundCommand *a_pCommand)
 void ASoundManager::Unk7F03F830(ASoundCommand *a_pCommand)
 {
     ASoundVoice *pVoice = a_pCommand->m_pVoice;
-    if (pVoice->m_pSound && m_oPartPool.CanAllocate(sizeof(ASoundVoicePart))) {
+    if (pVoice->m_pSound && m_oPartPool.HasFreeObjects()) {
         ASoundVoicePart *pPart = m_oPartPool.New<ASoundVoicePart>();
         pVoice->m_iUnk48++;
         pVoice->m_oParts.PushBack(pPart);
@@ -1543,7 +1552,7 @@ void ASoundManager::Unk7F03F830(ASoundCommand *a_pCommand)
         TMath::Clip(pPart->m_fVolume, 0.0f, 1.0f);
         pPart->m_iFrequency = pPart->m_pSample->m_iFrequency;
         pPart->m_iUnk10 = a_pCommand->m_iUnk10 & ~0x20;
-        if (m_oStreamPool.CanAllocate(sizeof(ASoundStream))) {
+        if (m_oStreamPool.HasFreeObjects()) {
             ASoundStream *pStream = m_oStreamPool.New<ASoundStream>();
             pPart->m_iChannel = -1;
             pStream->m_pPart = pPart;
@@ -1986,28 +1995,3 @@ TFLOAT ASoundManager::Unk7F0412B0()
     return m_fTime;
 }
 
-void ASoundManager::Unk7F041504(T2DList<ASoundVoice> *a_pList)
-{
-    a_pList->Clear();
-}
-
-void TSoundIndexList::Clear()
-{
-    T2GenericDList::Node *pNode;
-    while ((pNode = m_oRoot.m_pNext) != &m_oRoot) {
-        pNode->Remove();
-        m_pAllocator->Free(pNode);
-    }
-}
-
-// Template copies in the original (a list of ints with a pool behind it).
-void TSoundIndexList::Push(const TINT &a_riIndex)
-{
-    Node *pNode = m_pAllocator->New<Node, TINT>(a_riIndex);
-    pNode->InsertBefore(&m_oRoot);
-}
-
-ASoundDef::~ASoundDef()
-{
-    m_oUnk308.Destroy();
-}

@@ -1154,7 +1154,7 @@ config.libs = [
             Object(Matching, "game/TUnk7F038FFC.cpp"),
             Object(Matching, "game/TUnk8019570C.cpp"),
             Object(Matching, "game/TUnk80195710.cpp"),
-            Object(NonMatching, "game/ASoundManager.cpp"),
+            Object(Matching, "game/ASoundManager.cpp"),
             Object(Matching, "game/Unk7F042AD0.cpp"),
             Object(Matching, "game/Unk7F044684.cpp"),
             Object(Matching, "game/Unk7F045B60.cpp"),

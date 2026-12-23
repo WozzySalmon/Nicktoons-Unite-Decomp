@@ -626,6 +626,8 @@ game/ASoundManager.cpp:
 	.ctors      start:0x7F3149DC end:0x7F3149E0
 	.dtors      start:0x7F3152D0 end:0x7F3152D4
 	.rodata     start:0x80049AE8 end:0x8004A230
+	.bss        start:0x800E8EE0 end:0x800E8F10
+	.sdata      start:0x80195730 end:0x80195798
 
 game/Unk7F042AD0.cpp:
 	.vmtext     start:0x7F042AD0 end:0x7F044684

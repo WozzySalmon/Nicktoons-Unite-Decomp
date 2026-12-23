@@ -17,11 +17,12 @@ public:
 
     virtual TBOOL IsAddressInPool(const void *a_pAddress) const = 0;
 
-
+    // Users test this, not the virtual CanAllocate (the sound manager's unit
+    // has its CanAllocate copies among the unused virtuals').
+    TBOOL HasFreeObjects() const { return m_pHead != TNULL; }
     TUINT GetNumFreeObjects() const __asm__("Count__C12TUnk7F29A52C");
 
 protected:
-    TBOOL HasFreeObjects() const { return m_pHead != TNULL; }
     void Initialise(UnusedObject *a_pObjects, TUINT a_uiMaxNumber, TUINT a_uiObjectSize) __asm__("Init__12TUnk7F29A52CPvii");
     UnusedObject *GetObject() __asm__("Pop__12TUnk7F29A52C");
     void ReturnObject(UnusedObject *a_pObject) __asm__("Push__12TUnk7F29A52CPv");
