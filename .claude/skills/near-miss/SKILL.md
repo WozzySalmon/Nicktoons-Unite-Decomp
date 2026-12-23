@@ -74,6 +74,9 @@ Moved from `CLAUDE.md`, "Decompiling a function", step 4 (Verify). The rules in
   (`-fno-cse-follow-jumps`, `-fno-sched-interblock`, `-g`, ...) and lists
   the ones a flag matches or brings closer (`--versions` does the same
   with each ProDG version). Diagnosis only: the flags break matched units.
+- When a constant is loaded earlier than here, or into another register, run
+  `tools/constlocals.py UNIT FUNC "DEF("`: it puts each constant in a local
+  at each place before its use (kept only as a marked `CONSTLOCAL`).
 - When the original skips a float register or keeps a value out of its usual
   one with nothing to show for it, run `tools/ghosts.py UNIT FUNC "DEF("`:
   it tries a cancelling pair (`x = -x; x = -x;`) after each statement and

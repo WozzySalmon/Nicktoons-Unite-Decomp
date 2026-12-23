@@ -1083,6 +1083,7 @@ game/Unk7F0895D8.cpp:
 	.ctors      start:0x7F314A80 end:0x7F314A84
 	.dtors      start:0x7F315368 end:0x7F31536C
 	.rodata     start:0x80055B28 end:0x80055BF0
+	.bss        start:0x80126D34 end:0x80126D40
 
 game/Unk7F0899C0.cpp:
 	.vmtext     start:0x7F0899C0 end:0x7F089CDC

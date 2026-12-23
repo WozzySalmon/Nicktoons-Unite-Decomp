@@ -279,9 +279,9 @@ TINT AEnemy::Unk7F0BD6E0()
 
 void AEnemy::Unk7F083414(void *a_pUnk, TINT a_iCount)
 {
-    // DUMMYLOCAL: the original loads the 0 for SetUnkCC into r29 before
-    // the base call (li r29,0 at the top); only this zero local reproduces
-    // it (SetUnkCC(0) loads it after the call: 21 differ).
+    // CONSTLOCAL: the original loads the 0 for SetUnkCC into r29 before the
+    // base call; the function matches only with it in a local. The name is a
+    // guess.
     TINT iZero = 0;
     ANTWorldEntityAnimated::Unk7F083414(a_pUnk, a_iCount);
     TBOOL bUnk = TTRUE;

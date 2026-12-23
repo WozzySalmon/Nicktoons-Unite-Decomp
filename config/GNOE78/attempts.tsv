@@ -3608,3 +3608,6 @@ fn_7F0206E8	game/AAnimatableObject	7F0206E8	claude	2026-12-22	matched	the event 
 fn_7F0210AC	game/AAnimatableObject	7F0210AC	claude	2026-12-22	matched	the event list is a member of a wrapper type (its destructor's this is a pseudo then)
 fn_7F0A8644	game/Unk7F0A8010	7F0A8644	claude	2026-12-22	matched	the empty entry is of a type derived from the entry (its constructor's this is a pseudo then)
 Unk03__31AProjectileCrockerSeekerMissilef	game/AProjectileCrockerSeekerMissile	7F16FBB8	claude	2026-12-22	nochange	VERIFIED with TINT iMask = ~0x293; declared after fDistance and passed as the mask: a local that only holds a constant (DUMMYLOCAL rule); waiting for the owner's decision
+Unk10__12TUnk7F0895D8R14ANTWorldEntity	game/Unk7F0895D8	7F0896B8	claude	2026-12-22	matched	CONSTLOCAL (owner allowed them, marked, 2026-12-22): const TFLOAT fRadiusSq = 0.75f * 0.75f
+fn_7F1631EC	game/Unk7F1617F0	7F1631EC	claude	2026-12-22	matched	CONSTLOCAL (owner allowed them, marked, 2026-12-22): TINT iStateGrowBack = 4 before the Unk7F16770C test; a setter or the other store order: 4-5
+Unk03__31AProjectileCrockerSeekerMissilef	game/AProjectileCrockerSeekerMissile	7F16FBB8	claude	2026-12-22	matched	CONSTLOCAL (owner allowed them, marked, 2026-12-22): TINT iMask = ~0x293

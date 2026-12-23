@@ -53,9 +53,12 @@ TINT TUnk7F0895D8::Unk10(ANTWorldEntity &a_rTarget)
         }
         TClass *pFairy = &AFairy::ms_oClass;
         if (a_rTarget.GetClass()->IsA(pFairy)) {
+            // CONSTLOCAL: the function matches only with this constant in a local; the
+            // name is a guess.
+            const TFLOAT fRadiusSq = 0.75f * 0.75f;
             if (a_rTarget.Unk7F08469C()) {
                 TVector4 *pPosition = &a_rTarget.m_vTranslation;
-                if (TVector4::DistanceSqXZ(GetOwner()->m_vTranslation, *pPosition) < 0.5625f)
+                if (TVector4::DistanceSqXZ(GetOwner()->m_vTranslation, *pPosition) < fRadiusSq)
                     return 2;
             }
             return 0;

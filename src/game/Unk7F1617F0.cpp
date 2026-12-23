@@ -434,9 +434,7 @@ void APropInteractable::Unk7F163144()
 }
 
 // Slot 11, the update: the glow when a player is near, the state timers,
-// the shrink/grow animation, then the random animations. Not matched (4
-// differ): in the grow-back branch the original stores m_iUnk200 before it
-// loads m_pFilter1F4 (with the stores the other way round, r0/r9 swap).
+// the shrink/grow animation, then the random animations.
 void APropInteractable::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
@@ -550,9 +548,12 @@ void APropInteractable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (!m_oFlags1D0.IsSet(0x10)) {
             m_fUnk220 -= a_fDeltaTime;
             if (!(m_fUnk220 > 0.0f)) {
+                // CONSTLOCAL: the function matches only with this constant in a local; the
+                // name is a guess.
+                TINT iStateGrowBack = 4;
                 if (Unk7F16770C()) {
                     m_pUnk20 = m_pUnk1FC;
-                    m_iUnk200 = 4;
+                    m_iUnk200 = iStateGrowBack;
                     m_pFilter1F4->Unk7F05C010(0);
                     m_pAnimD0->GetModelRef()->Unk7F05C010(1);
                     ANTWorldEntity::Unk7F082B04(m_vUnk210);

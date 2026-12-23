@@ -89,12 +89,15 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     TVector4 oDirection = m_vUnk10 - oPrevious;
     oDirection.Normalise();
     TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
+    // CONSTLOCAL: the function matches only with this constant in a local; the
+    // name is a guess.
+    TINT iMask = ~0x293;
     if (!(lbl_801984F0 >= fDistance)) {
         TUnk7F063540Hits oHits;
 
         TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             oPrevious, oDirection, fDistance, &oHits, m_pUnk50->m_pUnk20,
-            TNULL, 0, -0x294, lbl_80198068);
+            TNULL, 0, iMask, lbl_80198068);
         if (pRayHit) {
             if (!pRayHit->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
                 if (pRayHit->m_pUnk34->IsA(&APlayerEntity::ms_oClass)) {

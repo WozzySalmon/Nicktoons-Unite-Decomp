@@ -227,10 +227,15 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
   differs with it, don't add it: leave a `// FRAMEGAP:` comment at the spot
   and log it `parked`. Lists: `rg DEADLOCAL src/`, `rg FRAMEGAP src/`.
   `tools/condtemp.py SRC "DEF(" NAME` shows at which `if` the original's
-  untouched slot was busy (a diagnosis; its helper must not be committed). The same goes for
-  a function that matches only with a dummy local (one that is never used,
-  or only holds a constant passed instead of the literal): `// DUMMYLOCAL:`
-  at the spot, saying what matched (`rg DUMMYLOCAL src/`).
+  untouched slot was busy (a diagnosis; its helper must not be committed).
+- **Constants in locals only as marked `CONSTLOCAL`s:** a local that only
+  holds a constant used instead of the literal is allowed (owner's decision,
+  2026-12-22) only when the whole function is `VERIFIED` with it, the name
+  says what the value is, and a `// CONSTLOCAL:` comment above it says the
+  name is a guess. Try real code first (a setter, the statement order).
+  `tools/constlocals.py` searches for them. Anything else that matches only
+  with a dummy (an unused computation, a dead read, a pointer to a local) is
+  not written: `// DUMMYLOCAL:` at the spot, saying what matched.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in the matching topic file
   under `docs/prodg/` (and add a 1-line pointer in `docs/prodg/INDEX.md`,
