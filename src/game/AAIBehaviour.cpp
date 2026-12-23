@@ -224,6 +224,13 @@ TBOOL AAIBehaviour::Unk7F1B7F84(TVector4 *a_pOut)
     return TFALSE;
 }
 
+// Gives the search callback its owner (the original passes the callback's
+// address around: a constructor or a setter; the name is a guess).
+static inline void SetOwner(TUnk7F1B8028Callback &a_rCallback, void *a_pOwner)
+{
+    a_rCallback.m_pUnk04 = a_pOwner;
+}
+
 void AAIBehaviour::Unk7F1B8028()
 {
     ANTWorldEntity *pNear = Unk7F1C6644(TUnk80195D14::ms_pSingleton, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1);
@@ -242,7 +249,7 @@ void AAIBehaviour::Unk7F1B8028()
         m_oFlags1C.SetBit(1, TFALSE);
     }
     TUnk7F1B8028Callback oCallback;
-    oCallback.m_pUnk04 = m_pUnk0C;
+    SetOwner(oCallback, m_pUnk0C);
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
             &uiCount, Unk7F1B9C14(), &oCallback, 0, 0x1F4, 0);
@@ -253,7 +260,7 @@ void AAIBehaviour::Unk7F1B8028()
         TFLOAT fDz = pResults[i].m_pEntity->m_vTranslation.z - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.z;
         if (fDz * fDz + fDx * fDx > fRangeSq)
             continue;
-        if (pResults[i].m_pEntity->GetClass()->IsA(&AEnemyBoss::ms_oClass) &&
+        if (pResults[i].m_pEntity->IsA(&AEnemyBoss::ms_oClass) &&
             pResults[i].m_pEntity->Unk7F084688() == 0) {
             m_oFlags1C.Set(4, TTRUE);
             m_fUnkDC = 5.0f;

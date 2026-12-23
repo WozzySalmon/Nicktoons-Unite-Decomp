@@ -21,6 +21,7 @@ Each rewrite is one that has been the real answer for some function:
           (ASSeqController)
   alias   a local used through a reference: an inline helper's parameter
           (AAIBehaviour's ClaimSlot)
+  this    a `T *p = this;` local dropped (AWalker's and APopper's functions)
   value   `T x = a; if (c) x = b; F(x);` worked out in F's argument: an
           inline helper that returns it (GetGruntType; `({ ... })` stands
           for it)
@@ -207,7 +208,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -544,6 +545,31 @@ class Mutator:
             z = self.p.close(m.end() - 1)
             self.add(f"index {self.t[m.end():z][:20]}", (m.start(), m.end(), "["), (z, z + 1, "]"))
 
+
+    def do_this(self):
+        # `T *p = this;` dropped (AWalker 0x7F0F3AF4), or made in each block
+        for block in self.lists():
+            for i, s in enumerate(block):
+                d = self.decl(s)
+                if not d or not d[2] or not re.fullmatch(r"(?:static_cast<[^<>]*>\()?this\)?", self.t[d[2][0]:d[2][1]].strip()):
+                    continue
+                u = self.uses(d[1], s.end, block[-1].end)
+                e = [(s.start, s.end, "")]
+                for x in u:
+                    y = x + len(d[1])
+                    e.append((x, y + 2, "") if self.t[y:y + 2] == "->" else (x, y, "this"))
+                self.add(f"this {d[1]}", *e)
+                self.add(f"this-> {d[1]}", (s.start, s.end, ""), *[(x, x + len(d[1]), "this") for x in u])
+                first = {}
+                for k in range(i + 1, len(block)):
+                    for b, sp in zip(block[k].blocks, block[k].spans):
+                        if self.t[sp[0]] == "{" and self.uses(d[1], *sp):
+                            first[sp[0]] = self.text(s)
+                    if block[k].head and self.uses(d[1], *block[k].head) or not block[k].blocks and self.uses(d[1], block[k].start, block[k].end):
+                        first = {}
+                        break
+                if first:
+                    self.add(f"this in blocks {d[1]}", (s.start, s.end, ""), *[(a + 1, a + 1, " " + t) for a, t in first.items()])
 
     def do_value(self):
         # `T x = a; if (c) x = b; F(x);` as F(({ ...; x; })): an inline helper

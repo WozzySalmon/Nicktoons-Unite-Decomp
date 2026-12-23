@@ -303,27 +303,29 @@ void AWalker::Unk7F0F3AF4()
     TVector4 vFace;
     TMatrix44 mHand;
     GetModel(this)->Unk7F05C25C(m_iBoneA60, mHand);
-    ANTCharEntity *pChar = this;
-    TUnk7F076068 oCallback(pChar);
+    TUnk7F076068 oCallback(this);
     TUINT32 uiCount;
     AEntityHashResult *pResults;
     {
         AEntityHash *pHash = AEntityHash::ms_pSingleton;
-        TVector4 vSearch = GetTranslation() + pChar->Unk7F084050() * 0.5f;
+        TVector4 vSearch = GetTranslation() + Unk7F084050() * 0.5f;
         pResults = pHash->Unk7F075B94(&vSearch, &uiCount, 0.95f, &oCallback, 0, 0x1F4, 0);
     }
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (pResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTWorldEntity *pFound = pResults[i].m_pEntity;
+            // The type test below goes through the entity as a TObject, taken
+            // here (the name is a guess).
+            const TObject &rObject = *pFound;
             vTo = pFound->m_vTranslation;
             vDir = vTo - GetTranslation();
             TFLOAT fHeight = vDir.y;
             vDir.NormaliseXZ();
-            vFace = pChar->Unk7F084050();
+            vFace = Unk7F084050();
             vFace.NormaliseXZ();
             if (!(vFace.GetAngleBetweenVector(vDir) >= 0.87266469f) && !(fHeight >= 0.2f)) {
                 TVector4 vPush = mHand.GetTranslation();
-                if (pFound->IsA(&APlayerEntity::ms_oClass)) {
+                if (rObject.IsA(&APlayerEntity::ms_oClass)) {
                     if (static_cast<APlayerEntity *>(pFound)->Unk7F0A5660()->Unk7F1ED4DC())
                         static_cast<APlayerEntity *>(pFound)->Unk7F0A5660()->Unk7F084650(static_cast<TObject *>(this), 0x4A, &vPush);
                     pFound->Unk7F084650(static_cast<TObject *>(this), 0x4A, &vPush);
