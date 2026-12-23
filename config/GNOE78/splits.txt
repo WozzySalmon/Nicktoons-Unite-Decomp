@@ -798,7 +798,7 @@ game/AKeyFrameLibraryManager.cpp:
 game/TUnk7F053798.cpp:
 	.vmtext     start:0x7F053798 end:0x7F054400
 	.rodata     start:0x8004EA78 end:0x8004EB18
-	.sdata      start:0x80195844 end:0x80195850
+	.sdata      start:0x80195844 end:0x8019584C
 
 game/Unk7F054400.cpp:
 	.vmtext     start:0x7F054400 end:0x7F0550E4
@@ -810,7 +810,7 @@ game/AMultiViewportManager.cpp:
 	.dtors      start:0x7F315320 end:0x7F315324
 	.rodata     start:0x8004EBA8 end:0x8004ECA8
 	.bss        start:0x8010DA10 end:0x8010DA40
-	.sdata      start:0x80195850 end:0x80195854
+	.sdata      start:0x80195850 end:0x80195854 align:4
 
 game/TUnk7F055728.cpp:
 	.vmtext     start:0x7F055728 end:0x7F0574E4
@@ -3740,6 +3740,8 @@ game/Unk7F1EA950.cpp:
 	.vmtext     start:0x7F1EA950 end:0x7F1EB0BC
 	.ctors      start:0x7F314F98 end:0x7F314F9C
 	.rodata     start:0x8009C780 end:0x8009C840
+	.bss        start:0x8012D028 end:0x8012D034
+	.sdata      start:0x80195D80 end:0x80195D88 align:4
 
 game/AWalkerShockwave.cpp:
 	.vmtext     start:0x7F1EB0BC end:0x7F1EC14C

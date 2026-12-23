@@ -87,6 +87,10 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnkF4) {
         case 1: {
+            // DEADCODE: StartChains overwrites the timer, so this leaves no
+            // instruction, but the function matches only with it. States 2 and
+            // 3 start with the same line.
+            m_fTimer -= a_fDeltaTime;
             StartChains(0.5f, ms_afSpeeds);
             lbl_80195D84++;
             if (lbl_80195D80 == TNULL) {

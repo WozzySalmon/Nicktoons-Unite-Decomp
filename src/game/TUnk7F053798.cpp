@@ -54,8 +54,6 @@ void Unk7F05FF4C(void *, void (*)(TUnk7F05ABDC *)) __asm__("Unk7F05FF4C__12TUnk7
 
 template <> TUnk7F053798 *TSingleton<TUnk7F053798>::ms_pSingleton = TNULL;
 TFLOAT lbl_80195848 = 1.0f;
-// The word after it is 0 and nothing reads it: its type is a guess.
-TFLOAT lbl_8019584C = 0.0f;
 
 // The viewfinder.
 TUnk7F053798::TUnk7F053798(TINT a_iUnk04, TINT a_iUnk08)

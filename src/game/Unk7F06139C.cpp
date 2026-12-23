@@ -101,13 +101,10 @@ TUnk7F0613D4::TUnk7F0613D4()
         GXInitTexCacheRegion(lbl_80125780 + i * 0x10, 0, i * 0x8000, 0, 0x80000 + i * 0x8000, 0);
     m_iWidth = 0x280;
     m_iHeight = 0x1C0;
-    // DUMMYLOCAL: the original loads the int-to-float constants (the
-    // 0x4330000080000000 double into f31, 0x43300000 into r30) here, before
-    // the calls: a conversion whose result nothing uses was here, and CSE
-    // gave its constants to the conversions below. An unused
-    // TFLOAT fAspect = (TFLOAT)m_iWidth / (TFLOAT)m_iHeight; here verifies
-    // (any unused int-to-float conversion does), but unused locals are not
-    // written. See docs/prodg/floats_math.md.
+    // DEADCODE: nothing uses the ratio. The original loads the int-to-float
+    // constants here, before the calls, so an unused conversion was here; what
+    // it computed and its name are guesses (docs/prodg/floats_math.md).
+    TFLOAT fAspect = (TFLOAT)m_iWidth / (TFLOAT)m_iHeight;
     Unk8003C9A0(lbl_801257E0, 0x4B800, 0x1A400, 0xCB800, 0x1A400);
     Unk8003C9A0(lbl_801257F0, 0x65C00, 0x1A400, 0xE5C00, 0x1A400);
     m_aiX[0] = 0;

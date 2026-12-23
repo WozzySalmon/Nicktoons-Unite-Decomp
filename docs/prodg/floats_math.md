@@ -324,8 +324,8 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `TFLOAT fAspect = (TFLOAT)m_iWidth / (TFLOAT)m_iHeight;` after the size
   stores verifies; `m_iHeight = m_iWidth * 0.7f` (folds to 448) gets it to
   2 differing. A folded `x * 0.5f` doesn't fit: its `0.5f` would be shared
-  too and kept in another saved FPR. Not kept (an unused local);
-  `// DUMMYLOCAL:` marks it.
+  too and kept in another saved FPR. It is kept, marked
+  `// DEADCODE:`.
 
 ## Struct copies into locals, and loop counters
 
