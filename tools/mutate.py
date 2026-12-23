@@ -31,6 +31,11 @@ Each rewrite is one that has been the real answer for some function:
   count   a `for` counter TUINT instead of TINT and the reverse
           (TVertexPoolResourceInterface::LockBuffer)
   guard   an `if` around nothing but a loop dropped (TUnk7F2220F8)
+  member  a member object used more than once through a reference taken
+          before its first use, or a base-class pointer's declaration moved
+          behind that use (AWalker 0x7F0F4E30, AJellyFishHarvester
+          0x7F0E6BAC: the reference is known to be a pointer, which frees
+          later loads from earlier stack stores)
   early   `if (!c) { body } return x;` as `if (c) return x; body return x;`
           (or `continue` in a loop) and the reverse, `wrap` (Unk7F0B6614
           0x7F0BA764: the label it leaves keeps a register copy alive)
@@ -225,7 +230,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -682,6 +687,33 @@ class Mutator:
                 st = o[0][o[1]]
                 k = max(self.t.rfind("(", 0, m.start()), self.t.rfind(",", 0, m.start())) + 1
                 self.add(f"negate {q[1]}", (st.start, st.start, f"if ({self.src[k:m.start()].strip()}) {q[1]} = -{q[1]}; "), (k, m.start() + q.end() - 1, q[1]))
+
+    def do_member(self):
+        # `m_x.F() ... m_x.G()` as `T &r = m_x; r.F() ... r.G()`, the reference
+        # standing before the first use or up to three statements earlier
+        names = {}
+        for m in re.finditer(r"(?<![\w.>:])((?:\w+->)?m_\w+)(?=\.\w)", self.t):
+            names.setdefault(m[1], []).append(m)
+        for n, (name, hits) in enumerate(names.items()):
+            if len(hits) < 2:
+                continue
+            base = name.split("->")[0] if "->" in name else None
+            for first in range(min(len(hits) - 1, 4)):
+                use = hits[first:]
+                chain = self.owner(use[0].start())
+                for block, i in chain:
+                    st = block[i]
+                    inside = [m for m in use if m.start() < block[-1].end]
+                    if len(inside) < 2 or st.kind == "label":
+                        continue
+                    for back in range(0, 4):
+                        if i - back < 0 or any(x.kind == "label" for x in block[i - back:i]):
+                            break
+                        if base and any(self.decl(x) and self.decl(x)[1] == base for x in block[i - back:i]):
+                            break
+                        at = block[i - back].start
+                        self.add(f"member {name} {first}-{back}", (at, at, f"__typeof__({name}) &rMember{n} = {name}; "),
+                                 *[(m.start(1), m.end(1), f"rMember{n}") for m in inside])
 
     def do_early(self):
         def neg(c):

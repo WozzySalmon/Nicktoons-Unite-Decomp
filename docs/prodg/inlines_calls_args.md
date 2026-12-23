@@ -1415,5 +1415,16 @@ Check them before treating a swap as an allocation tie.
   above the test, so a tested pointer that is then the call's argument gets
   `r0` and a `mr r3,r0` (TString8::MakeLower: 11 to 1 off; the branch target
   is still wrong).
-- `tools/mutate.py` tries the last three as `early`/`wrap` and
+- **The first expression that takes a member's address** decides whether the
+  register holding it is known to be a pointer (the `pointer` flag in
+  `rtlinspect.py --pass lreg --regs`); without it, later loads wait for
+  every earlier stack store. A reference before the first use
+  (`TUnk7F074AC0 &rComponents = m_oComponents;`, then both `GetBehaviour()`
+  calls through it: AWalker 0x7F0F4E30, AJellyFishHarvester 0x7F0E6BAC), or
+  the reverse, an inline taking `this` before `ANTCharEntity *pChar = this;`
+  (APopper's constructor). `mutate.py`'s `member` tries the first.
+- **A dead `mr r9,r11` beside an int to float conversion** is the
+  `floatsidf2_loadaddr` pattern's scratch register (rs6000.md), not source
+  (ABINKMoviePlayer::SetVolume).
+- `tools/mutate.py` tries the three before those as `early`/`wrap` and
   `spread`/`gather`.

@@ -3714,3 +3714,4 @@ fn_7F1B4F58	game/AAINodeHash	7F1B4F58	gpt-6.3-astra	2026-12-23	nochange	6 -> 6: 
 fn_7F055CD0	game/TUnk7F055728	7F055CD0	gpt-6.3-astra	2026-12-23	nochange	2 -> 2: mixed member writes, per-channel inline conversion, alpha setter by reference
 fn_7F0BE2BC	game/AEnemy	7F0BE2BC	gpt-6.3-astra	2026-12-23	nochange	13 -> 13: flag setter, motor/health getters, final call in both paths; CSE1 shares the zero
 MakeLower__8TString8	toshi/TString	7F2A0BF4	gpt-6.3-astra	2026-12-23	nochange	1/16 form confirmed, target label still after the last copy; result variable and inline forms lose the r3 conflict
+skipWhiteSpace__14TFileLexerUTF8Pi	game/LexerT	7F2B8F04	claude	2026-12-23	nochange	64 combinations of Set/SetBit and IsSet/IsBitSet, flags by reference or member: noreg 9 at best. A PreprocessorStack reference before the loop gives 731 insns and 121 differ, but by hoisting the stack's address instead of the zero (false lead)
