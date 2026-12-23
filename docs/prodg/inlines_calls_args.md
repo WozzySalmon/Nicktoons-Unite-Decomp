@@ -627,6 +627,16 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A branch that skips a shared null test:** `p = Find(x); if (p == TNULL) p =
   Play(x);` with `Find` an inline that returns the value; one inline that does
   both and sets a reference parameter keeps the test (fn_7F0A1DC0).
+- **A plain array member may be a `T2Array`.** With `x.m_a[i]` an array
+  reference, the base and index registers of a pointer walk and an indexed
+  access come out swapped; all of them through `T2Array::operator[]` (no
+  pointer local) match (AEnemyTrigger's `m_aPairs`). Any body of the operator
+  gives the same code. A local array cleared through a saved copy of its own
+  address (`addi r30,r1,8; mr r3,r30; bl MemClear`) is a small class whose
+  constructor clears it.
+- **A member loaded into one register for a loop's test and again for its
+  body, where only an empty loop helped:** the test is an inline function
+  (`while (HasSpawnsLeft(this))`, ACalamitous 0x7F118A78).
 - **A stray copy of a saved address before a loop (`mr r26,r30`), with the
   loop counter taking the freed register,** was one `TINT i` shared by the
   function's two loops (fn_7F0A81DC: 171 differ -> 0). The counter's register

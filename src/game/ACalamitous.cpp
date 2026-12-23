@@ -1225,6 +1225,12 @@ TINT Unk7F118A38(TINT a_iUnk)
     return iValue - TUnk80195AE0::ms_pSingleton->Unk7F0C4794(a_iUnk);
 }
 
+// Whether the current spawn row has entries left (the name is a guess).
+static inline TBOOL HasSpawnsLeft(ACalamitous *a_pBoss)
+{
+    return a_pBoss->m_iUnk4AC < 8;
+}
+
 // The move states: 0xA6 moves the boss from m_vecUnk4B0 to m_vecUnk4C0 over
 // three seconds; 0xA7 waits there and brings in enemies from the spawn
 // table while fewer than eight are around; 0xA8 and 0xA9 move it back.
@@ -1247,7 +1253,7 @@ void ACalamitous::Unk7F118A78(TFLOAT a_fDeltaTime)
         iCount += Unk7F118A0C(0x17) * Unk7F118A38(0x17);
         m_fUnk49C += a_fDeltaTime;
         if (!(m_fUnk49C < 0.5f)) {
-            while (m_iUnk4AC <= 7) {
+            while (HasSpawnsLeft(this)) {
                 TINT iType = s_aiCalamitousSpawns[m_iUnk4A8][m_iUnk4AC++];
                 if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(iType) > 0 && iCount + Unk7F118A0C(iType) <= 7) {
                     iCount += Unk7F118A0C(iType);

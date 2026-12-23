@@ -32,8 +32,6 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
       touches it.
     - `Unk7F082B5C` and `Unk7F07BB8C`: register choices only (`this` and
       the ANTCharEntity copy; a 0 the original keeps in r29 across a call).
-    - `Unk7F118A78` (two instructions): the original loads `m_iUnk4AC` into
-      r0 and copies it before the `addi`.
     - `Unk7F084810` (5 instructions) and `Unk7F1176B0`: the inlined
       `TRandom::RandRaw` keeps the decremented count in r9 in the original
       and in r0 here.

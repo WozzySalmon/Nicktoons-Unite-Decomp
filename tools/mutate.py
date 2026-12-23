@@ -17,6 +17,13 @@ Each rewrite is one that has been the real answer for some function:
   swap    `if (c) A else B` the other way round, `nest` for `a && b`
   comm    operands of + and * exchanged, comparisons turned round
   tail    the statement after an if/else written at the end of both branches
+  chain   `else if` at the end of a loop as separate ifs with `continue`
+          (ASSeqController)
+  alias   a local used through a reference: an inline helper's parameter
+          (AAIBehaviour's ClaimSlot)
+  getter  a member read or an array's address through an inline accessor
+          (MutGet and MutItems stand for them; fn_7F078188's GetVectors), or
+          all of an array's uses: the array is a T2Array (AEnemyTrigger)
 All are compiled with fncmp's --sweep. The singles that changed the code
 without making it much worse are then tried in pairs, and while the best
 result is better than the start, the search goes on from there (--rounds).
@@ -194,7 +201,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -447,6 +454,89 @@ class Mutator:
                 self.add(f"tail {x[:24]}", *e)
 
 
+    def do_chain(self):
+        # in a loop's or function's last statement: `else if` as separate ifs
+        def last(block, word):
+            for s in block[-1:]:
+                if s.kind == "if" and len(s.blocks) == 2:
+                    blk = lambda k: self.src[s.spans[k][0]:s.spans[k][1]].strip()
+                    c = self.src[s.head[0]:s.head[1]]
+                    inner = lambda b: b[1:-1] if b.startswith("{") else b
+                    one = f"if ({c}) {{ {inner(blk(0))} {word} }} "
+                    self.add(f"apart {c[:24]}", (s.start, s.end, one + inner(blk(1))))
+                    rest, parts, t = s, [], ""
+                    while rest.kind == "if" and len(rest.blocks) == 2:
+                        a, b = rest.spans[0]
+                        t += f"if ({self.src[rest.head[0]:rest.head[1]]}) {{ {inner(self.src[a:b].strip())} {word} }} "
+                        nxt = rest.blocks[1]
+                        if len(nxt) != 1 or self.t[rest.spans[1][0]] == "{":
+                            a, b = rest.spans[1]
+                            t += inner(self.src[a:b].strip())
+                            rest = None
+                            break
+                        rest = nxt[0]
+                    if rest is not None:
+                        t += self.src[rest.start:rest.end]
+                    self.add(f"apart all {c[:20]}", (s.start, s.end, t))
+                if s.kind == "if":
+                    for b in s.blocks:
+                        last(b, word)
+        for block in self.lists():
+            for s in block:
+                if s.kind in ("for", "while", "do"):
+                    last(s.blocks[0], "continue;")
+        last(self.top, "return;")
+
+    def do_alias(self):
+        # a local class object used through a reference (an inline's parameter)
+        n = 0
+        for block in self.lists():
+            for i, s in enumerate(block):
+                d = self.decl(s)
+                if not d or "*" in d[0] or "&" in d[0] or not re.match(r"(?:const )?T(?:Vector|Matrix|Quat|Ref|PString|String|Unk)", d[0]):
+                    continue
+                for k in range(i + 1, len(block)):
+                    u = self.uses(d[1], block[k].start, block[k].end)
+                    if not u or self.decl(block[k]):
+                        continue
+                    n += 1
+                    e = (block[k].start, block[k].start, f"__typeof__({d[1]}) &rTmp{900 + n} = {d[1]}; ")
+                    self.add(f"alias {d[1]} once", e, *[(x, x + len(d[1]), f"rTmp{900 + n}") for x in u])
+                    v = [x for x in self.uses(d[1], block[k].start, block[-1].end)]
+                    if len(v) > len(u):
+                        self.add(f"alias {d[1]} on", e, *[(x, x + len(d[1]), f"rTmp{900 + n}") for x in v])
+
+    def do_getter(self):
+        # a member read, or an array's address, through an inline accessor
+        for m in re.finditer(r"(?<![\w.&>])(?:(?:\w+(?:->|\.))*m_\w+)(?!\w)(?!\s*(?:[-+*/|&^]|<<|>>)?=(?!=))(?!\s*(?:\+\+|--|\())", self.t):
+            nxt = self.t[m.end():m.end() + 2]
+            if nxt[:1] == "[" and nxt != "[]":
+                z = self.p.close(m.end())
+                self.add(f"At {m[0]}", (m.end(), m.end() + 1, ".At("), (z, z + 1, ")"))
+            if nxt[:1] == ".":
+                continue
+            f = "MutItems" if nxt[:1] == "[" else "MutGet"
+            if self.t[:m.start()].rstrip()[-2:] in ("++", "--"):
+                continue
+            self.add(f"{f} {m[0]}", (m.start(), m.end(), f"{f}({m[0]})"))
+        arrays = {}
+        for m in re.finditer(r"(?<![\w.&>])((?:\w+(?:->|\.))*\w+)\[", self.t):
+            if m[1] not in ("delete", "new"):
+                arrays.setdefault(m[1], []).append((m.start(1), m.end(1)))
+        for x, at in arrays.items():  # a plain array that is a T2Array in the original
+            self.add(f"T2Array {x}", *[(a, b, f"MutItems({x})") for a, b in at])
+        if len(arrays) > 1:
+            self.add("T2Array all", *[(a, b, f"MutItems({x})") for x, at in arrays.items() for a, b in at])
+        for m in re.finditer(r"\.At\(", self.t):
+            z = self.p.close(m.end() - 1)
+            self.add(f"index {self.t[m.end():z][:20]}", (m.start(), m.end(), "["), (z, z + 1, "]"))
+
+
+HELPERS = """template <class T> static inline T *MutItems(T *a_p) { return a_p; }
+template <class T> static inline T MutGet(const T &a_r) { return a_r; }
+"""
+
+
 def apply(body, edits):
     out, at = [], 0
     for a, b, x in sorted(edits, key=lambda e: (e[0], e[1])):
@@ -455,6 +545,12 @@ def apply(body, edits):
         out += [body[at:a], x]
         at = b
     return "".join(out) + body[at:]
+
+
+def with_helpers(text, begin):
+    """Puts HELPERS in front of the definition whose body starts at begin."""
+    at = text.rfind("\n\n", 0, begin) + 2
+    return text[:at] + HELPERS + text[at:]
 
 
 def find_start(unit, func):
@@ -559,7 +655,8 @@ def main():
 def search(a, text, begin, end, body, past):
     """One round: prints it; returns (label, body) of a strictly better, unfinished result."""
     muts = Mutator(body).run()
-    make = lambda b: text[:begin] + b + text[end:]
+    helped = lambda src, at, b: with_helpers(src, at) if "MutItems(" in b or "MutGet(" in b else src
+    make = lambda b: helped(text[:begin] + b + text[end:], begin, b)
     seen, todo = {body}, []
     for label, edits in muts:
         b = apply(body, edits)
@@ -570,7 +667,7 @@ def search(a, text, begin, end, body, past):
     k = small.find(text[begin - 1:end])
     full, base = sweep(a.unit, a.func, [text, small if k >= 0 else text], a.j)
     if k >= 0 and full and base == full:
-        make_try = lambda b: small[:k + 1] + b + small[k + 1 + end - begin:]
+        make_try = lambda b: helped(small[:k + 1] + b + small[k + 1 + end - begin:], k + 1, b)
     else:
         make_try, base = make, full
     res = sweep(a.unit, a.func, [make_try(b) for _, _, b in todo], a.j)

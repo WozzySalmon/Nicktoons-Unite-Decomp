@@ -1,6 +1,7 @@
 #ifndef GAME_AENEMYTRIGGER_H
 #define GAME_AENEMYTRIGGER_H
 
+#include "toshi/T2Array.h"
 #include "game/AEnemy.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F069A64.h"
@@ -88,7 +89,7 @@ public:
     TFLOAT m_fUnk114; // 0x114
     TINT m_iUnk118; // 0x118
     TINT m_iUnk11C; // 0x11C
-    TUnk7F0C7D64Pair m_aPairs[20]; // 0x120
+    T2Array<TUnk7F0C7D64Pair, 20> m_aPairs; // 0x120
     const char *m_szUnk1C0; // 0x1C0
     TUINT8 m_aUnk1C4[0xC]; // 0x1C4
 };

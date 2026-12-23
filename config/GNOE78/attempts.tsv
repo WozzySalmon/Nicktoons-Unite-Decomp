@@ -3641,3 +3641,7 @@ fn_7F0A1DC0	game/APlayerEntity	7F0A1DC0	claude	2026-12-22	matched	lookup as an i
 Unk7F23B5A0__15ASSeqController	game/ASSeqController	7F23B5A0	claude	2026-12-22	matched	all eight name checks alike: suck and suck02 are separate ifs ending in continue (frees the condition temporaries); found by tools/mutate.py; unit linked
 Unk7F1B79E8__12AAIBehaviourPP13APlayerEntityPf	game/AAIBehaviour	7F1B79E8	claude	2026-12-22	matched	inline ClaimSlot(players, player, direction&, ...) around Unk7F095A74, and vDir *= ; found by tools/mutate.py
 fn_7F205A24	game/TUnk80195DE0	7F205A24	claude	2026-12-22	matched	members cleared last, [3] before [2]; found by tools/mutate.py
+Unk7F0C8380__13AEnemyTrigger	game/AEnemyTrigger	7F0C8380	claude	2026-12-22	matched	local counts class whose constructor clears it, m_oWaves.At(i)
+Unk7F082B5C__13AEnemyTriggerf	game/AEnemyTrigger	7F0C79AC	claude	2026-12-22	matched	m_aPairs is a T2Array, indexed everywhere (no pPair walk)
+Unk7F0828CC__13AEnemyTriggerP12TUnk7F069E78	game/AEnemyTrigger	7F0C7E90	claude	2026-12-22	closer	guessed pointer locals removed, unused string after pDesc: noreg 16 -> 9. Left: own li r29,0 for the entry string's release, spill slots 0x64/0x68 swapped
+Unk7F118A78__11ACalamitousf	game/ACalamitous	7F118A78	claude	2026-12-22	matched	the while test through an inline (HasSpawnsLeft); found by tools/mutate.py

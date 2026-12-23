@@ -43,7 +43,7 @@ AEnemyTrigger::AEnemyTrigger()
     , m_iUnk118(1)
     , m_iUnk11C(0)
 {
-    TUnk7F0C7D64Pair *pPair = m_aPairs;
+    TUnk7F0C7D64Pair *pPair = m_aPairs.GetArray();
     for (TINT i = 0; i < 20; i++) {
         pPair->m_pEnemy = TNULL;
         pPair->m_pWave = TNULL;
@@ -69,26 +69,24 @@ void AEnemyTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
             Unk7F0C7B2C(a_fDeltaTime);
     } else if (iState == 2) {
         TBOOL bAllDead = 1;
-        TUnk7F0C7D64Pair *pPair = m_aPairs;
         for (TINT i = 0; i < 20; i++) {
-            if (pPair->m_pEnemy != TNULL) {
-                if (pPair->m_pEnemy->Unk7F0C0800() != 1) {
-                    pPair->m_pWave->m_iUnk3C = 2;
+            if (m_aPairs[i].m_pEnemy != TNULL) {
+                if (m_aPairs[i].m_pEnemy->Unk7F0C0800() != 1) {
+                    m_aPairs[i].m_pWave->m_iUnk3C = 2;
                     TUnk80195AE0::ms_pSingleton->Unk7F0C4630(m_aPairs[i].m_pEnemy);
                     m_aPairs[i].m_pEnemy->m_pUnk3F0 = TNULL;
                     m_aPairs[i].m_pEnemy = TNULL;
                 } else {
                     bAllDead = 0;
                 }
-            } else if (pPair->m_pWave != TNULL) {
-                if (pPair->m_pWave->m_iUnk3C == 3) {
+            } else if (m_aPairs[i].m_pWave != TNULL) {
+                if (m_aPairs[i].m_pWave->m_iUnk3C == 3) {
                     bAllDead = 0;
-                } else if (pPair->m_pWave->m_iUnk3C == 4) {
-                    Unk7F0C7D64(pPair, pPair->m_pWave);
+                } else if (m_aPairs[i].m_pWave->m_iUnk3C == 4) {
+                    Unk7F0C7D64(&m_aPairs[i], m_aPairs[i].m_pWave);
                     bAllDead = 0;
                 }
             }
-            pPair++;
         }
         if (bAllDead == 1) {
             m_iUnk100 = 0;
@@ -117,8 +115,7 @@ void AEnemyTrigger::Unk7F0C7B2C(TFLOAT a_fDeltaTime)
         TINT iState = pWave->m_iUnk3C;
         if (iState == 0 || iState == 4 || iState == 3 ||
             (iState == 2 && (m_bUnkF8 == 0 || m_iUnk108 < m_iUnk104))) {
-            TUnk7F0C7D64Pair *pPairs = m_aPairs;
-            Unk7F0C7D64(&pPairs[m_iUnk11C], pWave);
+            Unk7F0C7D64(&m_aPairs[m_iUnk11C], pWave);
         }
         m_iUnk11C++;
         if (m_iUnk11C >= m_iUnk110) {
@@ -202,11 +199,9 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069ED8(szPickupType, "PickupType");
 
     TINT iIndex;
-    const char **pszNextWaypoint = &m_szUnk1C0;
-    TBOOL *pBTriggerOnce = &m_bUnkF8;
     for (iIndex = 0; iIndex < pList->m_iCount && iIndex <= 0x13; iIndex++) {
-        TPString8 strUnused;
         TUnk7F069E78 *pDesc = &pList->m_pEntries[iIndex];
+        TPString8 strUnused;
         const TClass *pClass = TClass::Find(pDesc->m_szClassName, &ANTWorldEntity::ms_oClass);
         if (pClass == TNULL)
             continue;
@@ -231,9 +226,9 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
     Unk7F0C8380();
-    a_pProperties->Unk7F069CC4(*pBTriggerOnce, "TriggerOnce");
+    a_pProperties->Unk7F069CC4(m_bUnkF8, "TriggerOnce");
     a_pProperties->Unk7F069F8C(m_strUnkFC, "Stopper");
-    a_pProperties->Unk7F069ED8(*pszNextWaypoint, "NextWaypoint");
+    a_pProperties->Unk7F069ED8(m_szUnk1C0, "NextWaypoint");
     a_pProperties->Unk7F069AA8(m_iUnk104, "EnemyWavesCount");
 }
 
@@ -263,18 +258,24 @@ void AEnemyTrigger::Unk7F084654()
     m_szUnk1C0 = 0;
 }
 
+// How many enemies of each type the waves hold: cleared when it is made (the
+// original clears it through its own pointer). The name is a guess.
+struct AEnemyTypeCounts {
+    AEnemyTypeCounts() { TUtil::MemClear(m_aCounts, sizeof(m_aCounts)); }
+    TINT &operator[](TINT a_iType) { return m_aCounts[a_iType]; }
+
+    TINT m_aCounts[27];
+};
+
 void AEnemyTrigger::Unk7F0C8380()
 {
-    TINT aCounts[27];
-    TUtil::MemClear(aCounts, 0x6C);
-    TINT *pCounts = aCounts;
-    for (TINT i = 0; i < m_oWaves.Size(); i++) {
-        TUnk7F0C84BC *pWave = &m_oWaves[i];
-        pCounts[pWave->m_iUnk00]++;
-    }
+    AEnemyTypeCounts oCounts;
+    for (TINT i = 0; i < m_oWaves.Size(); i++)
+        oCounts[m_oWaves.At(i).m_iUnk00]++;
+
     ANTEntityManager *pManager = ANTEntityManager::ms_pSingleton;
     for (TINT i = 0; i < 27; i++) {
-        TINT iCount = *pCounts++;
+        TINT iCount = oCounts[i];
         if (iCount > 0)
             pManager->Unk7F08186C(i, iCount + 4, 0);
     }
