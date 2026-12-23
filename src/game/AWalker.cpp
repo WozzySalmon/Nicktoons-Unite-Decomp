@@ -296,6 +296,8 @@ void AWalker::Unk7F0F370C(TINT a_iState)
     }
 }
 
+static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
+
 void AWalker::Unk7F0F3AF4()
 {
     TVector4 vDir;
@@ -323,7 +325,7 @@ void AWalker::Unk7F0F3AF4()
             vDir.NormaliseXZ();
             vFace = Unk7F084050();
             vFace.NormaliseXZ();
-            if (!(vFace.GetAngleBetweenVector(vDir) >= 0.87266469f) && !(fHeight >= 0.2f)) {
+            if (!(vFace.GetAngleBetweenVector(vDir) >= DegreesToRadians(50.0f)) && !(fHeight >= 0.2f)) {
                 TVector4 vPush = mHand.GetTranslation();
                 if (rObject.IsA(&APlayerEntity::ms_oClass)) {
                     if (static_cast<APlayerEntity *>(pFound)->Unk7F0A5660()->Unk7F1ED4DC())
@@ -395,7 +397,6 @@ void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         Unk7F0F53E4();
     } else if (pFrame->m_strName == lbl_80196C78 && Unk7F084624() == 0x58) {
         // The beam starts between the two fingers, half a unit up.
-        ANTCharEntity *pChar = this;
         TVector4 vFirst;
         TVector4 vSecond;
         // FRAMEGAP: the original's frame has a 16-byte slot here (0x28)
@@ -404,30 +405,23 @@ void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         // gaps".
         TMatrix44 mFirst;
         TMatrix44 mSecond;
-        {
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iBoneA5C, mFirst);
-        }
-        {
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iBoneA60, mSecond);
-        }
+        GetModel(this)->Unk7F05C25C(m_iBoneA5C, mFirst);
+        GetModel(this)->Unk7F05C25C(m_iBoneA60, mSecond);
         mFirst.GetTranslation(vFirst);
-        vSecond = mSecond.GetTranslation();
+        mSecond.GetTranslation(vSecond);
         vFirst.y += 0.5f;
         vSecond.y += 0.5f;
-        m_oUnk6F0.Unk7F1DBA54((vFirst + vSecond) * 0.5f, pChar);
+        m_oUnk6F0.Unk7F1DBA54((vFirst + vSecond) * 0.5f, this);
     } else if (pFrame->m_strName == lbl_80196D60) {
         // A shockwave from the foot, in the first free one.
         TVector4 vFoot;
         TMatrix44 mFoot;
         GetModel(this)->Unk7F05C25C(m_iBoneA58, mFoot);
-        ANTCharEntity *pChar = this;
         vFoot = mFoot.GetTranslation();
         for (TINT i = 0; i < 2; i++) {
             AWalkerShockwave &rWave = m_aShockwaves[i];
             if (rWave.m_fUnk158 == -1.0f) {
-                rWave.Unk7F1EB610(pChar, vFoot, (TINT)Unk7F0803B8());
+                rWave.Unk7F1EB610(this, vFoot, (TINT)Unk7F0803B8());
                 return;
             }
         }
@@ -437,9 +431,8 @@ void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         m_oShield890.Unk7F1F7BE0();
         m_oUnkAD0.Unk7F1E3988();
     } else if (pFrame->m_strName == lbl_80196BE0) {
-        ANTCharEntity *pChar = this;
         if (Unk7F084624() == 0x5A) {
-            TUnk80195D48::ms_pSingleton->Unk7F1D9818(pChar);
+            TUnk80195D48::ms_pSingleton->Unk7F1D9818(this);
         } else if (Unk7F084624() == 0x55) {
             m_iUnkA54 = 1;
             m_iUnkA6C = 0;
@@ -583,7 +576,6 @@ void AWalker::Unk7F0F4DA8()
     }
 }
 
-static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
 void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {

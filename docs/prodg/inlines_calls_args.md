@@ -637,6 +637,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A member loaded into one register for a loop's test and again for its
   body, where only an empty loop helped:** the test is an inline function
   (`while (HasSpawnsLeft(this))`, ACalamitous 0x7F118A78).
+- **`VERIFIED` in fncmp but 99.9% in objdiff, two float constants swapped in
+  `.rodata`:** one of them is computed, e.g. `DegreesToRadians(50.0f)`: GCC
+  folds the product later and writes its constant after the plain literals of
+  the same condition (AWalker 0x7F0F3AF4). `tools/poolmap.py UNIT` shows the
+  swap; count a function as matched only from `report.json`.
+- **`T *pChar = this;` locals are often ours, not the original's.** Dropping
+  them (calls and members through `this`) took AWalker 0x7F0F3AF4 from 213 to
+  62 differ and 0x7F080534 from 200 to 95. Where the second base's address
+  (`this + 0x10`) is kept in a register from one point on, the local is real.
+- **A null-checked `+ 0x18` before a call** (`p = TNULL; if (x) p = x + 0x18;`)
+  is the implicit conversion of an entity pointer to `TObject *`, made in the
+  call's argument (Unk7F1DC898 0x7F1DD090).
 - **A stray copy of a saved address before a loop (`mr r26,r30`), with the
   loop counter taking the freed register,** was one `TINT i` shared by the
   function's two loops (fn_7F0A81DC: 171 differ -> 0). The counter's register
