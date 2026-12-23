@@ -902,7 +902,7 @@ TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLO
         Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
     }
     TVector4 vCentre = m_vUnk00;
-    TMatrix44::TransformVector(vCentre, oMatrix, vCentre);
+    oMatrix.TransformVector(vCentre);
     if (TVector4::DistanceSq(vCentre, *a_pSphere) > (m_fUnk10 + a_pSphere->w) * (m_fUnk10 + a_pSphere->w))
         return TFALSE;
 
@@ -940,12 +940,13 @@ TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLO
         TINT iFace = pFaces[i];
         pCollision->Unk7F2A4F5C(iFace, oHit.m_apVertices);
         oHit.m_iGroup = pCollision->Unk7F2A4EE0(iFace);
-        if (pCollision->m_vecCollGroups[oHit.m_iGroup].uiUnk3 & a_iMask) {
+        TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
+        if (rGroup.uiUnk3 & a_iMask) {
             oPlane.Unk7F2948EC(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
                                *(TVector3 *)oHit.m_apVertices[2]);
             if (TVector3::DotProduct(vCentre.AsVector3(), oPlane.m_Normal) - oPlane.m_fDistance < -oSphere.m_fRadius)
                 continue;
-            oHit.m_vNormal.Set(oPlane.m_Normal);
+            oHit.m_vNormal.Set(oPlane.GetNormal());
             if (a_pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, oHit.m_vNormal);
                 if (a_pFilter->Unk2(&vWorld))
@@ -968,7 +969,7 @@ TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLO
         if (fDistance >= oSphere.m_fRadius)
             continue;
         TVector4 vNormal;
-        vNormal.Set(oPlane2.m_Normal);
+        vNormal.Set(oPlane2.GetNormal());
         fDepth += fDistance;
         iHits++;
         vSum.Add(vNormal);
@@ -981,9 +982,9 @@ TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLO
         *a_pNormal = vAverage;
         *a_pfDepth = fDepth * fScale;
         a_pNormal->Normalise();
-        TMatrix44::RotateVector(*a_pNormal, oMatrix, *a_pNormal);
+        oMatrix.RotateVector(*a_pNormal);
         if (a_pFilter)
-            a_pFilter->Unk5(&pCollision->m_vecCollGroups[iGroup]);
+            a_pFilter->Unk5(&pCollision->m_vecCollGroups.Data()[iGroup]);
     }
     return iHits > 0;
 }

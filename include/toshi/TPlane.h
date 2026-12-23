@@ -33,6 +33,11 @@ public:
         return TVector3::DotProduct(a_rcPoint.AsVector3(), m_Normal) - m_fDistance;
     }
 
+    // OpenToshi's. The collision queries copy a plane's normal through it
+    // (the plane's address stays in a register).
+    const TVector3 &GetNormal() const { return m_Normal; }
+    TFLOAT GetD() const { return m_fDistance; }
+
     // The plane as a vector: the normal, then the distance (OpenToshi's).
     TVector4 &AsVector4() { return *(TVector4 *)this; }
     const TVector4 &AsVector4() const { return *(const TVector4 *)this; }

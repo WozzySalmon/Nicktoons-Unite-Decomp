@@ -25,7 +25,8 @@ Each rewrite is one that has been the real answer for some function:
           inline helper that returns it (GetGruntType; `({ ... })` stands
           for it)
   getter  a member read or an array's address through an inline accessor
-          (MutGet and MutItems stand for them; fn_7F078188's GetVectors), or
+          (MutGet, MutRef and MutItems stand for them; fn_7F078188's
+          GetVectors, TPlane's GetNormal), or
           all of an array's uses: the array is a T2Array (AEnemyTrigger)
 All are compiled with fncmp's --sweep. The singles that changed the code
 without making it much worse are then tried in pairs, and while the best
@@ -38,6 +39,7 @@ stands for a type to write out, and vTmp/rTmp need real names. A local that
 holds only a constant or that nothing reads falls under CLAUDE.md's rules.
 """
 import argparse
+import functools
 import glob
 import itertools
 import re
@@ -47,6 +49,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+print = functools.partial(print, flush=True)
 IDENT = r"[A-Za-z_]\w*"
 TYPE = r"(?:const )?(?:unsigned )?" + IDENT + r"(?:::" + IDENT + r")*(?:<[^;=(){}]*>)?(?: const)?(?: ?[*&]+ ?| )"
 DECL = re.compile(r"(" + TYPE + r")(" + IDENT + r")\s*(=\s*(.*)|\((.*)\)|(?:\[[^\]]*\])*)\s*;\s*\Z", re.S)
@@ -522,6 +525,13 @@ class Mutator:
             if self.t[:m.start()].rstrip()[-2:] in ("++", "--"):
                 continue
             self.add(f"{f} {m[0]}", (m.start(), m.end(), f"{f}({m[0]})"))
+        refs = {}
+        for m in re.finditer(r"(?<![\w.&>])(?:(?:\w+(?:->|\.))*m_[A-Za-z]\w*)(?=\s*[,.)])(?!\s*\.\w+\()", self.t):
+            refs.setdefault(m[0], []).append((m.start(), m.end()))
+        for x, at in refs.items():  # an accessor that returns a reference (TPlane::GetNormal)
+            for a, b in at if len(at) > 1 else []:
+                self.add(f"MutRef {x}", (a, b, f"MutRef({x})"))
+            self.add(f"MutRef all {x}", *[(a, b, f"MutRef({x})") for a, b in at])
         arrays = {}
         for m in re.finditer(r"(?<![\w.&>])((?:\w+(?:->|\.))*\w+)\[", self.t):
             if m[1] not in ("delete", "new"):
@@ -559,6 +569,8 @@ class Mutator:
 
 
 HELPERS = """template <class T> static inline T *MutItems(T *a_p) { return a_p; }
+template <class T> static inline const T &MutRef(const T &a_r) { return a_r; }
+template <class T> static inline T &MutRef(T &a_r) { return a_r; }
 template <class T> static inline T MutGet(const T &a_r) { return a_r; }
 """
 
@@ -681,7 +693,7 @@ def main():
 def search(a, text, begin, end, body, past):
     """One round: prints it; returns (label, body) of a strictly better, unfinished result."""
     muts = Mutator(body).run()
-    helped = lambda src, at, b: with_helpers(src, at) if "MutItems(" in b or "MutGet(" in b else src
+    helped = lambda src, at, b: with_helpers(src, at) if re.search(r"\bMut(?:Items|Get|Ref)\(", b) else src
     make = lambda b: helped(text[:begin] + b + text[end:], begin, b)
     seen, todo = {body}, []
     for label, edits in muts:
