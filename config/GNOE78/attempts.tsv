@@ -3660,3 +3660,4 @@ Unk7F080534__7AWalkerP20AAnimationBreakpointPv	game/AWalker	7F0F4150	claude	2026
 Unk7F119A98__11ACalamitous	game/ACalamitous	7F119A98	claude	2026-12-22	matched	no TRandom pointer locals, vDirection *= (the operator's inline call keeps &vDirection in a register); found by tools/mutate.py
 Unk7F080534__12AFleabotBossP20AAnimationBreakpointPv	game/AFleabotBoss	7F100FA0	claude	2026-12-22	matched	fSpeed set by an if/else, fAngle negated in an if, no pChar in the grab block, DEADLOCAL for the 16-byte gap; unit linked
 Unk7F0FD650__12AMiniFleabotf	game/AMiniFleabot	7F0FD650	claude	2026-12-22	matched	TFLOAT fAlpha = 0.0f, fRadius after vSphere, vDirection -= GetTranslation(), entity->IsA
+Unk7F082B5C__12AMiniFleabotf	game/AMiniFleabot	7F0FB2DC	claude	2026-12-22	matched	m_oUnk3D4.IsSet(3) and the planner cleared through an inline method (TUnk7F1ACC00::Cancel)

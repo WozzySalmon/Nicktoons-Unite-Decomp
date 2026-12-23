@@ -118,8 +118,6 @@ static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity
     return a_pEntity->m_pAnimD0->GetModelRef();
 }
 
-static inline TBOOL IsFlagSet(TUINT a_uiFlags, TUINT a_uiFlag) { return (a_uiFlags & a_uiFlag) != 0; }
-
 // Makes the bomb follow one of its owner's bones. Not an inline member of
 // AProjectileFleabotBomb: that unit would then emit a copy of it.
 static inline void FollowBone(AProjectileFleabotBomb *a_pBomb, TINT a_iBone)
@@ -133,9 +131,9 @@ void AMiniFleabot::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk400 != 0 && m_oUnk420.m_iUnk3C != 0)
         Unk7F0FB6CC(a_fDeltaTime);
 
-    if (IsFlagSet(m_oUnk3D4.m_Values[0], 8) && m_iUnk400 != 0) {
+    if (m_oUnk3D4.IsSet(3) && m_iUnk400 != 0) {
         Unk7F084810(0x63, -1.0f);
-        m_oUnk420.m_iUnk3C = 0;
+        m_oUnk420.Cancel();
     }
 
     TVector4 vTarget;

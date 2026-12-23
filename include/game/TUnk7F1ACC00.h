@@ -29,6 +29,9 @@ public:
     // OpenToshi's m_fTimeScale. AMiniFleabot sets it through the planner.
     void SetTimeScale(TFLOAT a_fTimeScale) { m_fUnk38 = a_fTimeScale; }
 
+    // Ends the flight without the test below (AMiniFleabot's landing; the
+    // name is a guess).
+    void Cancel() { m_iUnk3C = 0; }
     // Ends the flight (AGndMotorComponent's walk).
     void Stop()
     {
