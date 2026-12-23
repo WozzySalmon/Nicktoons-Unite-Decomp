@@ -71,18 +71,17 @@ void AParticleEmitCone::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
         if (fMinAngle == fMaxAngle)
             fAngle = fMinAngle;
         else
-            fAngle = fMinAngle + (fMaxAngle - fMinAngle) * oRandom.GetFloat();
+            fAngle = oRandom.GetFloatBetween(fMinAngle, fMaxAngle);
 
-        TQuaternion qTilt;
-        qTilt = g_oIdentityQuat;
-        qTilt.RotateAroundAxis((const TVector3 &)vAxis, fAngle);
+        TQuaternion qTilt = g_oIdentityQuat;
+        qTilt.RotateAroundAxis(vAxis.AsVector3(), fAngle);
 
-        // FRAMEGAP: the original's frame has an unused 16-byte slot here (0xE0, between the quaternions) that no
-        // instruction touches. An unused local here matches, but it is not
-        // written (no padding locals); see docs/prodg_notes.md "Frame gaps".
-        TQuaternion qTurn;
-        qTurn = g_oIdentityQuat;
-        qTurn.RotateAroundAxis((const TVector3 &)vEmitterDirection, g_fTwoPi * oRandom.GetFloat());
+        // DEADLOCAL: the original's frame has 16 unused bytes between the two
+        // quaternions; a third one is a guess.
+        TQuaternion qUnused;
+        TQuaternion qTurn = g_oIdentityQuat;
+        TFLOAT fTurn = oRandom.GetFloatMax(g_fTwoPi);
+        qTurn.RotateAroundAxis(vEmitterDirection.AsVector3(), fTurn);
         qTurn *= qTilt;
 
         TQuaternion::RotateVector(vDirection, qTurn, vEmitterDirection);
