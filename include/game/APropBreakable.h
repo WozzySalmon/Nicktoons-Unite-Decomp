@@ -88,5 +88,9 @@ public:
 };
 
 inline const TCHAR *APropBreakable::UnkStrippedString() { return ""; }
+inline TINT APropBreakable::Unk7F084694() { return 1; }
+inline TUnk7F1610D0 *APropBreakable::Unk93() { return m_pUnk26C; }
+inline void APropBreakable::Unk95() { m_iUnk268 = m_iUnk264; }
+inline TINT APropBreakable::Unk7F084688() { return m_iUnk268 <= 0 ? 1 : 0; }
 
 #endif
