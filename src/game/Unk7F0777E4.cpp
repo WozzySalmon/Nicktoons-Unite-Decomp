@@ -135,10 +135,18 @@ public:
 // down less than lbl_801981D0, slot 6 keeps the group hit.
 class TUnk800543D8 : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
-    virtual void Unk6(const TPString8 &a_rName);
     virtual ~TUnk800543D8() {}
+    virtual void Unk6(const TPString8 &a_rName) { m_strGroup = a_rName; }
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit)
+    {
+        if (m_pHits)
+            m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
+        return TFALSE;
+    }
+    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+    {
+        return -a_rcNormal.y < g_fUnk801981D0;
+    }
 
     TPString8 m_strGroup;     // 0x4
     TUnkRecordArray *m_pHits; // 0x8
@@ -147,24 +155,15 @@ public:
 // Vtable lbl_80054388: only collects the hits.
 class TUnk80054388 : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
     virtual ~TUnk80054388() {}
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit)
+    {
+        if (m_pHits)
+            m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
+        return TFALSE;
+    }
 
     TUnkRecordArray *m_pHits; // 0x4
-};
-
-// Vtable lbl_80054338: slot 1 keeps the normal of every polygon hit (up to
-// 10), slot 6 the group.
-class TUnk80054338 : public TUnk7F1808E0Base {
-public:
-    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
-    virtual void Unk6(const TPString8 &a_rName);
-    virtual ~TUnk80054338() {}
-
-    TUnkVectorArray m_oNormals; // 0x10
-    TPString8 m_strGroup;       // 0xC0
-    TUnkRecordArray *m_pHits;   // 0xC4
 };
 
 // The collision's skin and step constants.
@@ -173,6 +172,8 @@ extern const TFLOAT g_fUnk801981D4 __asm__("lbl_801981D4");
 extern const TFLOAT g_fUnk801984E0 __asm__("lbl_801984E0");
 
 extern TFLOAT g_fUnk801959A8 __asm__("lbl_801959A8");
+
+void Unk7F078B88(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut);
 
 TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits)
 {
@@ -184,9 +185,8 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
     vEnd = vStart + a_vMove;
     vDir = vEnd - vStart;
     TFLOAT fLength = vDir.Magnitude();
-    TFLOAT fSlope = 0.0f;
-    if (!(fLength > fSlope)) {
-        Unk7F078B88(vStart, a_rvPosition);
+    if (!(fLength > 0.0f)) {
+        Unk7F078B88(this, vStart, a_rvPosition);
         return a_vMove;
     }
     TFLOAT fDist = fLength;
@@ -198,52 +198,90 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
     TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
         vStart, *Unk7F084640(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pUnk20, &oHitFilter, 0, m_iUnk24, 4);
     if (pHit == TNULL) {
-        Unk7F078B88(vEnd, a_rvPosition);
+        Unk7F078B88(this, vEnd, a_rvPosition);
         return a_vMove;
-    }
-    TVector4 vSavedStart = vStart;
-    TVector4 vSavedEnd = vEnd;
-    if (!(vNormal.y > -g_fUnk801981D0)) {
-        TFLOAT fUp = -vNormal.y;
-        if (!(fUp >= 1.0f))
-            fSlope = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
-        fRadius = Unk7F084634() + fSlope * g_fUnk801984E0;
     } else {
-        fRadius = Unk7F084634();
-    }
-    fRadius += g_fUnk801981D4;
-    vStart.y -= fRadius;
-    vEnd.y -= fRadius;
-    fDist = fLength;
-    pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
-        vStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, TNULL, 0, m_iUnk24, 4);
-    if (pHit == TNULL) {
-        TUnk800543D8 oGroundFilter;
-        oGroundFilter.m_pHits = a_pHits;
-        fRadius += g_fUnk801959A8;
+        TVector4 vSavedStart = vStart;
+        TVector4 vSavedEnd = vEnd;
+        if (!(vNormal.y > -g_fUnk801981D0)) {
+            TFLOAT fUp = -vNormal.y;
+            TFLOAT fSlope = 0.0f;
+            if (!(fUp >= 1.0f))
+                fSlope = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
+            fRadius = Unk7F084634() + fSlope * g_fUnk801984E0;
+        } else {
+            fRadius = Unk7F084634();
+        }
+        fRadius += g_fUnk801981D4;
+        vStart.y -= fRadius;
+        vEnd.y -= fRadius;
+        fDist = fLength;
         pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
-            vEnd, *Unk7F084640(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pUnk20, &oGroundFilter, 0,
-            m_iUnk24, 4);
-        if (pHit != TNULL) {
-            vEnd.y += fRadius - g_cvCollisionVerticalPushback.m_fValue;
-            Unk7F07802C(vMove, vNormal, g_cvCollisionVerticalPushback.m_fValue);
-            Unk7F078B88(vEnd, a_rvPosition);
-            if (a_pHits)
-                a_pHits->Unk7F077F10(pHit, vNormal, oGroundFilter.m_strGroup);
+            vStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, TNULL, 0, m_iUnk24, 4);
+        if (pHit == TNULL) {
+            TUnk800543D8 oGroundFilter;
+            oGroundFilter.m_pHits = a_pHits;
+            fRadius += g_fUnk801959A8;
+            pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
+                vEnd, *Unk7F084640(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pUnk20, &oGroundFilter, 0,
+                m_iUnk24, 4);
+            if (pHit != TNULL) {
+                vEnd.y += fRadius - g_cvCollisionVerticalPushback.m_fValue;
+                Unk7F07802C(vMove, vNormal, g_cvCollisionVerticalPushback.m_fValue);
+                Unk7F078B88(this, vEnd, a_rvPosition);
+                if (a_pHits)
+                    a_pHits->Unk7F077F10(pHit, vNormal, oGroundFilter.m_strGroup);
+                return vMove;
+            }
+        }
+        vStart = vSavedStart;
+        vEnd = vSavedEnd;
+        if (Unk7F078188(vStart, vMove, a_pHits)) {
+            Unk7F078B88(this, vStart + vMove, a_rvPosition);
             return vMove;
         }
     }
-    vStart = vSavedStart;
-    vEnd = vSavedEnd;
-    if (Unk7F078188(vStart, vMove, a_pHits)) {
-        Unk7F078B88(vStart + vMove, a_rvPosition);
-        return vMove;
-    }
-    Unk7F078B88(Unk7F0847A8(), a_rvPosition);
+    Unk7F078B88(this, Unk7F0847A8(), a_rvPosition);
     if (a_pHits)
         a_pHits->Clear();
     return TVector4::VEC_ZERO;
 }
+
+// The position for a centre: a_rcCentre raised by the box's half height.
+// An inline function defined after its caller, so fn_7F0777E4 calls it. The
+// compiler writes inline functions last, in the order it read them: this one
+// comes between the callbacks above and the one below, as in the original. It
+// can't be a member: ANTCharEntity's inline members are only written in the
+// unit with its vtable (game/ANTCharEntity.cpp).
+inline void Unk7F078B88(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut)
+{
+    a_rOut = a_rcCentre;
+    a_rOut.y += a_pEntity->Unk7F084640()->y;
+}
+
+// Vtable lbl_80054338: slot 1 keeps the normal of every polygon hit (up to
+// 10), slot 6 the group.
+class TUnk80054338 : public TUnk7F1808E0Base {
+public:
+    virtual ~TUnk80054338() {}
+    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+    {
+        if (m_oNormals.GetCount() < m_oNormals.GetCapacity())
+            m_oNormals.Add(a_rcNormal);
+        return TFALSE;
+    }
+    virtual void Unk6(const TPString8 &a_rName) { m_strGroup = a_rName; }
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit)
+    {
+        if (m_pHits)
+            m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
+        return TFALSE;
+    }
+
+    TUnkVectorArray m_oNormals; // 0x10
+    TPString8 m_strGroup;       // 0xC0
+    TUnkRecordArray *m_pHits;   // 0xC4
+};
 
 void TUnkRecordArray::Unk7F077F10(TUnk7F068444 *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup)
 {
@@ -372,49 +410,6 @@ void TUnkVectorArray::Clear()
     for (TINT i = 0; i < m_iCount; i++)
         m_aVectors[i] = TVector4();
     m_iCount = 0;
-}
-
-void TUnk800543D8::Unk6(const TPString8 &a_rName) { m_strGroup = a_rName; }
-
-TBOOL TUnk800543D8::Unk5(TUnk7F068444 *a_pHit)
-{
-    if (m_pHits)
-        m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
-    return TFALSE;
-}
-
-TBOOL TUnk800543D8::Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
-{
-    return -a_rcNormal.y < g_fUnk801981D0;
-}
-
-TBOOL TUnk80054388::Unk5(TUnk7F068444 *a_pHit)
-{
-    if (m_pHits)
-        m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
-    return TFALSE;
-}
-
-void ANTCharEntity::Unk7F078B88(const TVector4 &a_rcCentre, TVector4 &a_rOut)
-{
-    a_rOut = a_rcCentre;
-    a_rOut.y += Unk7F084640()->y;
-}
-
-TBOOL TUnk80054338::Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
-{
-    if (m_oNormals.GetCount() < m_oNormals.GetCapacity())
-        m_oNormals.Add(a_rcNormal);
-    return TFALSE;
-}
-
-void TUnk80054338::Unk6(const TPString8 &a_rName) { m_strGroup = a_rName; }
-
-TBOOL TUnk80054338::Unk5(TUnk7F068444 *a_pHit)
-{
-    if (m_pHits)
-        m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
-    return TFALSE;
 }
 
 // The original's last constant before the vtables, -1.0f, is read by no

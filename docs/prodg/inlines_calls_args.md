@@ -602,6 +602,28 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   members (as in OpenBarnyard), not members of each component, or each
   unit gets a stray `255.0f` after its vtable.
 
+- **A helper that must be emitted in a unit without the class's vtable is a
+  free inline function, not a member.** `inline void C::F()` defined there
+  after its caller leaves an undefined symbol; `inline void F(C *a_p, ...)`
+  defined after its caller is called with `bl` and written with the saved
+  inlines (game/Unk7F0777E4.cpp, 0x7F078B88).
+- **Saved inlines out of place show where the source put the classes.** They
+  are written last, in the order the bodies were read. The original of
+  game/Unk7F0777E4.cpp ends with callback class 1 (destructor, slots 6, 5,
+  1), class 2, a free inline, class 3: so all their virtuals were defined in
+  the class bodies, in that order, and class 3 stood after the free inline.
+  Tell-tale in `tools/fnorder.py`: destructors in the middle of the order.
+- **`add r3,rIndex,rBase` with a hoisted array address, where `add
+  r3,rBase,rIndex` comes out:** the array pointer comes from an inline
+  accessor (`T *GetItems() { return m_aItems; }`) indexed outside it,
+  `x.GetItems()[i]`, and written out at each use instead of through one
+  reference (fn_7F078188). An `operator[]` or a named pointer gives the other
+  order. A shared constant that `tools/constlocals.py` "fixes" can be only a
+  symptom of this: it changes the loop pass's budget.
+- **The slot a late temporary takes shows which locals' block has ended.** In
+  fn_7F0777E4 the last call's return value reuses the slot of a saved vector:
+  the saved vectors were in the `else` of the early-return test above.
+
 ## Findings from the projectile, pickup and weapon units (second round)
 
 <!-- archive: L1715-L1718 -->

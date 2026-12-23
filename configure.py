@@ -1142,7 +1142,7 @@ config.libs = [
             Object(Matching, "game/Unk7F00FBB4.cpp"),
             Object(Matching, "game/AGameLoader.cpp"),
             Object(Matching, "game/Unk7F0768D4.cpp"),
-            Object(NonMatching, "game/Unk7F0777E4.cpp"),
+            Object(Matching, "game/Unk7F0777E4.cpp"),
             Object(Matching, "game/ANTCharEntity.cpp"),
             Object(Matching, "game/TUnk7F037D6C.cpp"),
             Object(Matching, "game/TUnk7F03800C.cpp"),
