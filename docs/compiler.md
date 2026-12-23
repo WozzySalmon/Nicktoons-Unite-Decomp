@@ -150,6 +150,11 @@ To check a unit, compare `tools/fncmp.py SRC --all -q` with and without
   m_fUnkA0 < fEnd)` has the shape (top two `cror un,eq,gt` + `bso`, bottom
   `bso` then `blt`), which the plain build can't give from any form of the
   compare. Has the flag; no matching function changed.
+- `Unk7F2220F8` and `Unk7F2204E4` (the particle batch writers): a
+  `(TUINT)fValue` conversion makes the compiler write its own `>= 2^31`
+  test. The original has one of them reversed outright (`fcmpu`, `blt`, `b`),
+  which no source can change and only the flag gives. Both files link with it
+  (`cflags_game_norepo_fastmath`) and no other function in them changed.
 - `TSkeleton` (Toshi): `TAnimation::UpdateTime` matches only with the flag,
   and `GetKeyPair`'s two `while` loops have the flag's shape (top `blt` /
   `bgt`, bottom `cror` + `bso`). Has the flag; no matching function changed.

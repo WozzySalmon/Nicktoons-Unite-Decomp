@@ -73,7 +73,8 @@ What is compared, and the mark on a line that fails:
 Default flags are the game's (configure.py cflags_game): -O2 -g -fno-weak -frepo
 (an extra flag -fno-repo removes -frepo, as configure.py's cflags_game_norepo;
 units configure.py builds with cflags_game_norepo get it automatically, and
-units built with cflags_game_fastmath get -ffast-math)
+units built with cflags_game_fastmath or cflags_game_norepo_fastmath get
+-ffast-math)
 and the include paths. The compile goes through tools/prodg_cc.py like the
 build's, and SYMBOL is always emitted if the file offers it as a template
 instance, so a template function can be compared before it is renamed.
@@ -532,7 +533,7 @@ def fastmath_units():
     global _FASTMATH_UNITS
     if _FASTMATH_UNITS is None:
         text = (ROOT / "configure.py").read_text()
-        _FASTMATH_UNITS = set(re.findall(r'Object\(\w+,\s*"([^"]+)",\s*cflags=cflags_game_fastmath', text))
+        _FASTMATH_UNITS = set(re.findall(r'Object\(\w+,\s*"([^"]+)",\s*cflags=cflags_game_(?:norepo_)?fastmath', text))
     return _FASTMATH_UNITS
 
 

@@ -16,7 +16,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1578 | 98.5 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 426 | 27.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
-| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1321 | 83.2 KB | Inline helpers/getters/setters, call arguments, references, and return values |
+| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1349 | 84.8 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1356 | 86.5 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
@@ -722,6 +722,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1280` — a struct copy then one `stfs`, constant loaded before the copy's stores in the original: copy and store inside an inline taking the destination by reference (`CopyAxis`)
 - `inlines_calls_args.md:1280` — a four-float `Set(x, y, z, 1.0f)` whose constant the original loads after x: the same `Set` inside an inline taking the destination by reference (`SetNormal`)
 - `inlines_calls_args.md:1280` — a value the loop pass hoists later than the original: an inline's parameter copies come after all its arguments' code (`process_reg_param`); pass the object (camera), not the computed row, so the copy comes first
+- `inlines_calls_args.md:1323` — a loop writing vertices: unreduced `slwi` index (inline setter), doubled `ble` (extra `if` around a `for`), `slwi` + `clrlwi 16` + `rlwinm 16,29` (TUINT16 count helper), stack slot order of hoisted addresses, `fmr f1` first (float parameter first)
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

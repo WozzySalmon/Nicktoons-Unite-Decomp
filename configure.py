@@ -266,6 +266,7 @@ cflags_game_norepo = [flag for flag in cflags_game if flag != "-frepo"]
 # other files don't use it: it breaks matching functions there (it also
 # reorders float arithmetic).
 cflags_game_fastmath = [*cflags_game, "-ffast-math"]
+cflags_game_norepo_fastmath = [*cflags_game_norepo, "-ffast-math"]
 
 # Metrowerks flags, for Nintendo's SDK (built by Nintendo with CodeWarrior).
 cflags_base = [
@@ -445,9 +446,9 @@ config.libs = [
             Object(Matching, "game/Unk7F21C30C.cpp"),
             Object(NonMatching, "game/Unk7F21C73C.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/Unk7F21FFD0.cpp"),
-            Object(NonMatching, "game/Unk7F2204E4.cpp", cflags=cflags_game_norepo),
+            Object(Matching, "game/Unk7F2204E4.cpp", cflags=cflags_game_norepo_fastmath),
             Object(Matching, "game/Unk7F221854.cpp"),
-            Object(NonMatching, "game/Unk7F2220F8.cpp", cflags=cflags_game_norepo),
+            Object(Matching, "game/Unk7F2220F8.cpp", cflags=cflags_game_norepo_fastmath),
             Object(NonMatching, "game/Unk7F2247B0.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/Unk7F226548.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/TUnk7F229810.cpp", cflags=cflags_game_norepo),

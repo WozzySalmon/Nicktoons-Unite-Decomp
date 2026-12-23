@@ -17,9 +17,8 @@ public:
         {
             uiNumStreams = 0;
             uiOffset = 0;
-            TUINT8 **pStream = apStreams;
-            for (TINT i = 0; i < 8; i++)
-                *pStream++ = TNULL;
+            for (TUINT i = 0; i < 8; i++)
+                apStreams[i] = TNULL;
         }
 
         TUINT uiNumStreams;   // 0x0

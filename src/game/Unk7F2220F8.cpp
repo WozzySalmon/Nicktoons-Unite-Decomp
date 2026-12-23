@@ -3,6 +3,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/ARandom.h"
 #include "game/TUnk7F2220F8.h"
+#include "toshi/TMath.h"
 
 
 extern "C" TFLOAT fn_7F312518(TFLOAT a_fValue);
@@ -84,92 +85,80 @@ void TUnk7F2220F8::Unk15()
 {
     if (m_uiUnk2 == 0)
         return;
-    TUINT uiBytesLeft = (m_uiUnk2 & 0x3FFF) << 2;
+    TINT iDone = 0;
+    TUINT16 uiVerticesLeft = TUnk7F221854Batch::GetQuadVertices(m_uiUnk2);
     TUINT i = 0;
     TINT iFrame = 0;
-    TINT iDone = 0;
     do {
-        TINT iSize = Unk7F2220B4(1);
-        TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiBytesLeft, iSize, m_iUnk24);
+        TINT iMin = Unk7F2220B4(1);
+        TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
         if (!pBatch) {
             iDone = 1;
             continue;
         }
-        iSize = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
+        TINT iSize = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
         if (iSize == 0)
             return;
         if (iSize + (TINT)i >= (TINT)m_uiUnk2) {
             iSize = m_uiUnk2 - i;
             iDone = 1;
         }
-        TINT iBytes = iSize * 4;
-        uiBytesLeft = (TUINT16)(uiBytesLeft - (TUINT16)iBytes);
-        if (iSize > 0) {
-            TINT iVertex = 0;
-            TINT iRemaining = iSize;
-            do {
-                TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
-                TINT iVertex1 = iVertex + 1;
-                TINT iVertex2 = iVertex + 2;
-                TINT iVertex3 = iVertex + 3;
-                switch (m_iUnk20) {
-                case 0:
-                    break;
-                case 1:
-                    if (!(m_oAges[i] <= 0.0f))
-                        iFrame = (TUINT)(m_oAges[i] * 2.9f);
-                    else
-                        iFrame = 0;
-                    break;
-                case 2:
-                    iFrame = i & 3;
-                    break;
-                case 3:
-                    if (!(m_oAges[i] <= 0.0f))
-                        iFrame = (TUINT)(m_oAges[i] * 15.9f);
-                    else
-                        iFrame = 0;
-                    break;
-                case 4: {
-                    TFLOAT fOne = 1.0f;
-                    TFLOAT fStep = (1.0f - m_oAges[i]) * 4.0f;
-                    const TFLOAT *pMin = &fOne;
-                    if (!(fOne <= fStep))
-                        pMin = &fStep;
-                    fStep = *pMin;
-                    if (m_oAges[i] > 0.0f)
-                        iFrame = (TUINT)(fStep * 10.0f);
-                    else
-                        iFrame = 10;
-                    break;
-                }
-                }
-                GetFrameUVs(&pBatch->m_pUVs[iVertex1], &pBatch->m_pUVs[iVertex3], &pBatch->m_pUVs[iVertex], &pBatch->m_pUVs[iVertex2], iFrame, m_iUnk20);
-                TUINT32 &rColour = m_oColours[i];
-                pBatch->m_pColours[iVertex] = rColour;
-                pBatch->m_pColours[iVertex1] = rColour;
-                pBatch->m_pColours[iVertex2] = rColour;
-                pBatch->m_pColours[iVertex3] = rColour;
-                TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
-                vCorner0.Multiply(g_pUnk7F221854View->m_aCorners[0], fSize);
-                vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
-                vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
-                vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
-                TVector4 &rPos = m_oPositions[i];
-                i++;
-                pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), rPos.AsVector3());
-                pBatch->m_pPositions[iVertex1].Add(vCorner1.AsVector3(), rPos.AsVector3());
-                pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), rPos.AsVector3());
-                pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), rPos.AsVector3());
-                iVertex += 4;
-            } while (--iRemaining != 0);
+        uiVerticesLeft -= TUnk7F221854Batch::GetQuadVertices(iSize);
+        for (TINT j = 0; j < iSize; j++) {
+            TINT iVertex = j * 4;
+            TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
+            TINT iVertex1 = iVertex + 1;
+            TINT iVertex2 = iVertex + 2;
+            TINT iVertex3 = iVertex + 3;
+            switch (m_iUnk20) {
+            case 0:
+                break;
+            case 1:
+                if (m_oAges[i] > 0.0f)
+                    iFrame = (TUINT)(m_oAges[i] * 2.9f);
+                else
+                    iFrame = 0;
+                break;
+            case 2:
+                iFrame = i & 3;
+                break;
+            case 3:
+                if (m_oAges[i] > 0.0f)
+                    iFrame = (TUINT)(m_oAges[i] * 15.9f);
+                else
+                    iFrame = 0;
+                break;
+            case 4: {
+                // CONSTLOCAL: the constant pool has 10.0f before the step's 1.0f and
+                // 4.0f, and the code loads it before the clamp; the name is a guess.
+                TFLOAT fFrames = 10.0f;
+                TFLOAT fStep = (1.0f - m_oAges[i]) * 4.0f;
+                fStep = TMath::Min(1.0f, fStep);
+                if (m_oAges[i] > 0.0f)
+                    iFrame = (TUINT)(fStep * fFrames);
+                else
+                    iFrame = 10;
+                break;
+            }
+            }
+            GetFrameUVs(&pBatch->m_pUVs[iVertex1], &pBatch->m_pUVs[iVertex3], &pBatch->m_pUVs[iVertex], &pBatch->m_pUVs[iVertex2], iFrame, m_iUnk20);
+            TUINT32 &rColour = m_oColours[i];
+            pBatch->SetColour(iVertex, rColour);
+            pBatch->SetColour(iVertex1, rColour);
+            pBatch->SetColour(iVertex2, rColour);
+            pBatch->SetColour(iVertex3, rColour);
+            TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
+            vCorner0.Multiply(g_pUnk7F221854View->m_aCorners[0], fSize);
+            vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
+            vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
+            vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
+            TVector4 &rPos = m_oPositions[i];
+            i++;
+            pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), rPos.AsVector3());
+            pBatch->m_pPositions[iVertex1].Add(vCorner1.AsVector3(), rPos.AsVector3());
+            pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), rPos.AsVector3());
+            pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), rPos.AsVector3());
         }
-        pBatch->Unk7F21BF6C(iBytes & 0xFFFC, pBatch->Unk7F21C12C(iSize));
+        pBatch->Unk7F21BF6C(TUnk7F221854Batch::GetQuadVertices(iSize), pBatch->Unk7F21C12C(iSize));
     } while (!iDone);
-}
-
-void TUnk7F2220F8::Unk7F2220E0(TFLOAT a_fA, TFLOAT a_fB)
-{
-    m_fUnk68 = a_fA;
-    m_fUnk64 = a_fB;
 }

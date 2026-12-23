@@ -1319,3 +1319,31 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `fDelta2` as locals before `fDist` compute both shifts first (5 -> 0;
   with the copy first it gave its source register to the shift, a
   register swap plus a misplaced `mr`).
+
+## A loop writing vertices: `for`, a colour setter, one count helper
+
+What finally matched the particle batch writers (TUnk7F2220F8::Unk15,
+369 instructions; TUnk7F2204E4::Unk14, 478), each found from one clue:
+
+- **One element's address isn't strength-reduced (`slwi r8,counter,2` in
+  the loop) while its +1/+2/+3 neighbours are:** the stores go through an
+  inline setter (`pBatch->SetColour(iVertex, rColour)`). As
+  `m_pColours[iVertex] = rColour` all four are reduced (314 -> 4 differing).
+- **A `ble` or `beq` twice in a row where the original has one:** an outer
+  `if (iSize > 0)` around `for (j = 0; j < iSize; j++)`, whose own first
+  test is the same.
+- **`slwi` kept in a stack slot, then `clrlwi 16` before the subtraction
+  and `rlwinm ...,16,29` at the later use:** the product is computed twice
+  by a helper returning `TUINT16` (`GetQuadVertices(TINT n) { return n * 4;
+  }`), not once into a local.
+- **A cleared array's address in an earlier stack slot than the other
+  hoisted addresses:** the constructor's loop is `for (TUINT i = 0; i < 8;
+  i++) apStreams[i] = TNULL;`. A walking pointer, or a signed counter,
+  gives the address a later slot.
+- **Two hoisted values with swapped stack slots:** GCSE numbers its new
+  registers in hash order, and the hash uses the register numbers in the
+  expression, so moving one declaration (here `TINT iSize;` to the top of
+  the function) decides it.
+- **`fmr f1` before the address arguments of a call:** the float is an
+  earlier parameter than the pointers. The label in `symbols.txt` proves
+  nothing about parameter order when we named it.
