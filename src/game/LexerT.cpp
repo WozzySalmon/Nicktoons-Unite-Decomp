@@ -220,8 +220,8 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
             }
 
             if (peek(1) == '*') {
-                TINT iDepth = 1;
                 advance(2);
+                TINT iDepth = 1;
                 do {
                     if (iChar == -1) {
                         ThrowError("Unterminated block comment /* ... */");
@@ -229,8 +229,8 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
                     }
                     iChar = peek(0);
                     if (iChar == '*' && peek(1) == '/') {
-                        iDepth--;
                         advance(2);
+                        iDepth--;
                     } else if (iChar == '/' && peek(1) == '*') {
                         iDepth++;
                         s_acTFileLexerUTF8WordBuffer[iLength++] = '/';
@@ -251,12 +251,9 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
 
     if (LEXER_ISALPHA(iChar) || iChar == '_') {
         TBOOL bLowerCase = m_oFlags.IsSet(FLAG_LOWERCASE);
-        TINT iLength = 1;
+        TINT iLength = 0;
 
-        if (bLowerCase)
-            s_acTFileLexerUTF8WordBuffer[0] = CharToLower((TCHAR)iChar);
-        else
-            s_acTFileLexerUTF8WordBuffer[0] = TCHAR(iChar);
+        s_acTFileLexerUTF8WordBuffer[iLength++] = bLowerCase ? CharToLower((TCHAR)iChar) : TCHAR(iChar);
         advance();
 
         while (LEXER_ISALPHA(iChar = peek()) || LEXER_ISDIGIT(iChar = peek()) || iChar == '_' ||
@@ -415,14 +412,15 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
                 s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
                 advance();
                 iPrevChar = 0;
+                iChar = peek();
             } else {
                 if (iChar == '\n')
                     m_iLine++;
                 s_acTFileLexerUTF8WordBuffer[iLength++] = TCHAR(iChar);
                 advance();
                 iPrevChar = TCHAR(iChar);
+                iChar = peek();
             }
-            iChar = peek();
         }
 
         advance();
