@@ -1331,3 +1331,13 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   key-library pointers) took the function from 124 differing
   instructions to a match. `tools/varmerge.py` tries the same for names
   sibling blocks declare.
+
+## `(this + index) + offset` for a float stored in a member array
+
+Storing a float of `this->m_a[i]` normally hoists `this + offset` and adds
+the index (`stfsx`). GCC's `expand_assignment` does that only when the
+element's alignment equals the float's (32 bits). With 16-aligned elements it
+forms `(this + i * size) + offset` and folds the offset into the store. A
+plain `aligned(16)` `TVector4` array isn't enough (the vector copy before it
+still goes through `this + offset`): the element has to be a struct that
+holds the vector (APlankton::Unk7F084654, `Floorway`).

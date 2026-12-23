@@ -24,7 +24,7 @@ public:
 
     // A "floorway" point by value (APlanktonBehaviour copies each one before
     // subtracting).
-    TVector4 GetFloorway(TINT a_iIndex) const { return m_avUnk470[a_iIndex]; }
+    TVector4 GetFloorway(TINT a_iIndex) const TSTRIPPED;
     virtual ~APlankton(); // slot 1: inline
 
     // In this class's unit; ignores its receiver and reads a float from
@@ -90,7 +90,13 @@ public:
     TINT m_iUnk450;                 // 0x450: state timer
     TUINT8 m_aUnk454[0xC];          // 0x454..0x45F
     TVector4 m_vUnk460;             // 0x460: the current destination
-    TVector4 m_avUnk470[6];         // 0x470..0x4CF: the "floorway01".."floorway06" points
+    // 16-aligned (so are the game's static matrices): GCC then forms the
+    // address of an element's float as (this + index) + offset, as the
+    // original's Unk7F084654 does. A plain aligned TVector4 array doesn't.
+    struct Floorway {
+        TVector4 m_vPosition;
+    } __attribute__((aligned(16)));
+    Floorway m_avUnk470[6];         // 0x470..0x4CF: the "floorway01".."floorway06" points
     TVector4 m_v4D0;             // 0x4D0: "centreway"
     ANTWorldEntity *m_pUnk4E0;      // 0x4E0: "alarmlight01"
     TINT m_iUnk4E4;                 // 0x4E4
@@ -112,9 +118,8 @@ public:
     TUINT8 m_aUnk768[0x8];          // 0x768..0x76F
 };
 
-inline void APlankton::Unk7F07E24C() { AEnemy::Unk7F07E24C(); }
-inline TINT APlankton::Unk7F0804B8() { return 0; }
 inline TINT APlankton::Unk145() { return 0x19; }
+inline TINT APlankton::Unk7F0804B8() { return 0; }
 // TTRUE in states 0x1F and 0x1E.
 inline TINT APlankton::Unk7F0C0840()
 {
@@ -123,5 +128,9 @@ inline TINT APlankton::Unk7F0C0840()
         iResult = 1;
     return iResult;
 }
+
+inline void APlankton::Unk7F07E24C() { AEnemy::Unk7F07E24C(); }
+
+inline TVector4 APlankton::GetFloorway(TINT a_iIndex) const { return m_avUnk470[a_iIndex].m_vPosition; }
 
 #endif

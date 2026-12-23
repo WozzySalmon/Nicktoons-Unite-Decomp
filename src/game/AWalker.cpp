@@ -154,23 +154,22 @@ void AWalker::Unk7F082B5C(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < 2; i++)
         m_aShockwaves[i].Unk7F082B5C(a_fDeltaTime);
 
-    ANTCharEntity *pChar = this;
     if (m_oUnk6F0.IsActive()) {
         // The beam follows the point between the two fingers.
         TVector4 vFirst;
         TVector4 vSecond;
-        // FRAMEGAP: the original's frame has a 16-byte slot here (0x28)
-        // that no instruction touches. An unused local here matches but is
-        // not written (no padding locals); see docs/prodg_notes.md "Frame
-        // gaps".
+        // DEADLOCAL: 16 bytes of the original's frame that no instruction
+        // touches; the function matches only with an unused local here. Its
+        // type and name are guesses.
+        TVector4 vUnused;
         TMatrix44 mFirst;
         TMatrix44 mSecond;
         {
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
             oModel->Unk7F05C25C(m_iBoneA5C, mFirst);
         }
         {
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
             oModel->Unk7F05C25C(m_iBoneA60, mSecond);
         }
         mFirst.GetTranslation(vFirst);

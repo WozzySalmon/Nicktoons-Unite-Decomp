@@ -74,6 +74,10 @@ Moved from `CLAUDE.md`, "Decompiling a function", step 4 (Verify). The rules in
   (`-fno-cse-follow-jumps`, `-fno-sched-interblock`, `-g`, ...) and lists
   the ones a flag matches or brings closer (`--versions` does the same
   with each ProDG version). Diagnosis only: the flags break matched units.
+- When the original skips a float register or keeps a value out of its usual
+  one with nothing to show for it, run `tools/ghosts.py UNIT FUNC "DEF("`:
+  it tries a cancelling pair (`x = -x; x = -x;`) after each statement and
+  shows where an operation vanished late (docs/prodg/floats_math.md).
 - For register or order differences that resist that, run decomp-permuter:
   `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
   `nice 19` using `permute_fast`'s COW fork-server; handles operators, `new`/`delete`,

@@ -161,12 +161,20 @@ public:
     void operator/=(TFLOAT a_fScalar) { Divide(a_fScalar); }
     // OpenBarnyard's Negate3: the vector with x, y and z negated.
     void Negate3(const TVector4 &a_rcVec) { Set(-a_rcVec.x, -a_rcVec.y, -a_rcVec.z, a_rcVec.w); }
-    // OpenToshi's Negate3: x, y and z only.
-    void Negate3()
+    void Negate()
     {
         x = -x;
         y = -y;
         z = -z;
+        w = -w;
+    }
+    // OpenToshi's Negate3: x, y and z only. w is negated twice, as in
+    // TQuaternion::SetConjugate: both stores go late, after w has taken a
+    // float register (ACrocker::Unk7F10FFF0 skips f12).
+    void Negate3()
+    {
+        Negate();
+        w = -w;
     }
     // OpenBarnyard's Add: x, y and z only.
     void Add(const TVector4 &a_rcVec)

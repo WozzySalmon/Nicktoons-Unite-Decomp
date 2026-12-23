@@ -400,3 +400,16 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   product's register, which leaves the `fmr`. A case with its own
   block-local variable (or no variable) gets no `fmr` (TUnk7F226548
   `Unk13`'s easing switch: 1162 -> 71 differing with the rest).
+
+## A skipped float register: a value negated twice
+
+When the original's floats sit one register lower than ours (f11 where ours
+has f12) and nothing holds the skipped one, something took it and left no
+instruction. `w = -w; w = -w;` does that: flow deletes the first store as
+dead, and the second, which stores what memory already holds, only goes in
+reload's CSE, after registers are given out. The engine's
+`TVector4::Negate3()` and `TQuaternion::SetConjugate()` are written so:
+`Negate(); w = -w;` (ACrocker, AParticleEmitLine, both
+`TQuaternion::RotateVector`s). A `Set(-x, -y, -z, w)` or leaving `w` alone
+does not give it. `tools/ghosts.py` finds such spots by trying a cancelling
+pair after each statement.

@@ -28,11 +28,21 @@ public:
     TQuaternion(const TQuaternion &a_rcOther) { *this = a_rcOther; }
     TQuaternion(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW) { Set(a_fX, a_fY, a_fZ, a_fW); }
 
-    void SetConjugate()
+    // As in OpenBarnyard.
+    void Negate()
     {
         x = -x;
         y = -y;
         z = -z;
+        w = -w;
+    }
+
+    // w is negated twice: the compiler drops both stores late, after w has
+    // taken a float register (the two RotateVectors skip f12).
+    void SetConjugate()
+    {
+        Negate();
+        w = -w;
     }
 
     TVector4 &AsVector4() { return *(TVector4 *)this; }
@@ -55,8 +65,7 @@ public:
     // Reads a matrix and writes a quaternion (TMatrix44::Unk7F293890 in
     // src/toshi/TMatrix44.cpp, OpenToshi's MatToQuat).
     void Unk7F293890(const TMatrix44 &a_rMatrix) __asm__("fn_7F293890");
-    // q * v * conjugate(q). Neither matches yet: four registers of the
-    // vector's loads differ.
+    // q * v * conjugate(q).
     static void RotateVector(TVector3 &a_rOut, const TQuaternion &a_rcQuat, const TVector3 &a_rcVec) __asm__("fn_7F294E88");
     static void RotateVector(TVector4 &a_rOut, const TQuaternion &a_rcQuat, const TVector4 &a_rcVec) __asm__("fn_7F294F84");
 

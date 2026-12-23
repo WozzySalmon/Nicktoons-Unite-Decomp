@@ -3595,3 +3595,12 @@ Unk7F06B528__12TUnk7F06A114PC11PProperties	game/Unk7F06A114	7F06B528	claude	2026
 Unk7F0B6918__18AGndMotorComponent	game/Unk7F0B6614	7F0B6918	claude	2026-12-22	matched	DEADLOCAL: verifies with an unused local (owner allowed them, marked, 2026-12-22); its type and name are guesses
 fn_7F21ACAC	game/Unk7F21A4EC	7F21ACAC	claude	2026-12-22	matched	DEADLOCAL: verifies with an unused local (owner allowed them, marked, 2026-12-22); its type and name are guesses
 fn_7F226A8C	game/Unk7F226548	7F226A8C	claude	2026-12-22	matched	DEADLOCAL: verifies with an unused local (owner allowed them, marked, 2026-12-22); its type and name are guesses
+fn_7F294F84	toshi/TQuaternion	7F294F84	claude	2026-12-22	matched	Negate3/SetConjugate negate all four components, then w again: w takes a float register (f12) and its stores go late (tools/ghosts.py)
+fn_7F294E88	toshi/TQuaternion	7F294E88	claude	2026-12-22	matched	Negate3/SetConjugate negate all four components, then w again: w takes a float register (f12) and its stores go late (tools/ghosts.py)
+Unk7F10FFF0__8ACrocker	game/ACrocker	7F10FFF0	claude	2026-12-22	matched	Negate3/SetConjugate negate all four components, then w again: w takes a float register (f12) and its stores go late (tools/ghosts.py)
+fn_7F23015C	game/AParticleEmitLine	7F23015C	claude	2026-12-22	matched	Negate3/SetConjugate negate all four components, then w again: w takes a float register (f12) and its stores go late (tools/ghosts.py)
+Unk7F082B5C__7AWalkerf	game/AWalker	7F0F3018	claude	2026-12-22	matched	DEADLOCAL, and GetAnimatable()->GetModelRef() with no pChar local
+Unk7F084654__9APlankton	game/APlankton	7F106B38	claude	2026-12-22	matched	the floorway points are an array of 16-aligned structs holding a TVector4: expand_assignment then forms (this + i*16) + offset for the float store
+Unk7F080534__12AMiniFleabotP20AAnimationBreakpointPv	game/AMiniFleabot	7F0FBC48	claude	2026-12-22	closer	with an unused 16-byte local at the FRAMEGAP: 2 differ (li r0,0 of the TRef before the m_pAnimD0 load); 15 forms of the TRef's source and pChar: no better
+Unk03__31AProjectileCrockerSeekerMissilef	game/AProjectileCrockerSeekerMissile	7F16FBB8	claude	2026-12-22	nochange	permuter VERIFIED with a local holding 0x294, passed as -x: a constant-only local (DUMMYLOCAL rule), not kept
+fn_7F1B562C	game/ANetworkEditState	7F1B562C	claude	2026-12-22	nochange	permuter VERIFIED with a copy of a_fDeltaTime made before the ray call; ~0xB0, a result local, vHit forms: 4

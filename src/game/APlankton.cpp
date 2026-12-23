@@ -183,11 +183,8 @@ void APlankton::Unk7F084654()
         oName.Format("floorway0%d", i + 1);
         pPoint = ANTWorldEntity::Unk7F0835F0(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-        // Near miss (8 of 141 differ): the original adds this before the
-        // array offset when it forms the element address.
-        TVector4 &rPoint = m_avUnk470[i];
-        rPoint = pPoint->m_vTranslation;
-        rPoint.w = 1.0f;
+        m_avUnk470[i].m_vPosition = pPoint->m_vTranslation;
+        m_avUnk470[i].m_vPosition.w = 1.0f;
     }
     pPoint = ANTWorldEntity::Unk7F0835F0(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), "centreway", (TBOOL *)TNULL));
@@ -206,7 +203,7 @@ void APlankton::Unk7F083C50()
     }
 }
 
-inline APlankton::~APlankton()
+APlankton::~APlankton()
 {
     delete m_pUnk3B4;
     for (TINT i = 0; i < 2; i++) {
@@ -259,7 +256,7 @@ void APlankton::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         break;
     }
     case 0x79:
-        m_vUnk460 = m_avUnk470[0];
+        m_vUnk460 = m_avUnk470[0].m_vPosition;
         break;
     case 0x16:
         Unk7F084118(m_vUnk460);
@@ -285,7 +282,7 @@ void APlankton::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     case 0x75:
         Unk7F106ED4();
         if (m_iUnk428 == 1 && m_iUnk450 > 0)
-            m_vUnk460 = m_avUnk470[ARandom::GetSingleton()->m_oRandom.GetInt(6)];
+            m_vUnk460 = m_avUnk470[ARandom::GetSingleton()->m_oRandom.GetInt(6)].m_vPosition;
         break;
     case 0x67:
         m_iUnk440 = 1;
@@ -309,14 +306,14 @@ TINT APlankton::Unk7F1072A0()
         break;
     case 1:
         if (m_iUnk440) {
-            m_vUnk460 = m_avUnk470[ARandom::GetSingleton()->m_oRandom.GetInt(6)];
+            m_vUnk460 = m_avUnk470[ARandom::GetSingleton()->m_oRandom.GetInt(6)].m_vPosition;
             m_iUnk440 = 0;
             return 1;
         }
         break;
     case 2:
         if (m_iUnk444) {
-            m_vUnk460 = m_avUnk470[0];
+            m_vUnk460 = m_avUnk470[0].m_vPosition;
             if (!(TVector4::DistanceSq(m_vTranslation, m_vUnk460) <= 0.25f)) {
                 m_iUnk444 = 0;
                 return 1;
@@ -334,11 +331,6 @@ TFLOAT APlankton::Unk7F080494()
     if (fA >= fB)
         return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkEC;
     return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF0;
-}
-
-TFLOAT APlankton::Unk7F0C3D00()
-{
-    return m_fUnk75C;
 }
 
 TFLOAT APlankton::Unk7F1074C4() const
@@ -505,7 +497,7 @@ void APlankton::Unk7F082B5C(TFLOAT a_fDeltaTime)
             vDirection = pTarget->m_vTranslation - rcPosition;
         } else {
             const TVector4 &rcPosition = m_vTranslation;
-            vDirection = m_avUnk470[0] - rcPosition;
+            vDirection = m_avUnk470[0].m_vPosition - rcPosition;
         }
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->Unk25(vDirection);
@@ -559,6 +551,35 @@ void APlankton::Unk7F082B5C(TFLOAT a_fDeltaTime)
 }
 
 void APlankton::Unk7F1080C8() {}
+
+// Per-frame effects by state: bubbles from both mouth corners (0x77), the
+// stuck bomb (0x1D) and the beam (0x78).
+// Near miss (99 vs 101 instructions): the original copies the entity
+// pointer into a second register in every case and indexes both arrays
+// with one offset register.
+void APlankton::Unk7F07C86C(TFLOAT a_fDeltaTime)
+{
+    switch (Unk7F084624()) {
+    case 0x78:
+        Unk7F109378();
+        break;
+    case 0x1D:
+        if (m_pUnk750)
+            m_pUnk750->Unk7F127444();
+        break;
+    case 0x77:
+        for (TINT i = 0; i < 2; i++) {
+            if (!m_apUnk754[i]) {
+                TMatrix44 oMatrix;
+                GetAnimatable()->GetModelRef()->Unk7F05C25C(m_aiUnk420[i], oMatrix);
+                m_apUnk754[i] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019707C, oMatrix.GetTranslation(),
+                                                                         TVector4::VEC_NEGY, TTRUE);
+            }
+        }
+        break;
+    }
+    ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+}
 
 // Moves towards the destination; on arrival snaps onto it. Returns whether
 // the boss has arrived.
@@ -761,10 +782,10 @@ void APlankton::Unk7F109158(TFLOAT a_fDeltaTime)
         m_fUnk760 = 1.5f / (TFLOAT)m_iUnk764++;
         TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(2);
         if ((m_iUnk43C & 1) == 0)
-            TUnk80195AE0::ms_pSingleton->Unk7F0C4380(4, m_avUnk470[m_iUnk43C], lbl_8012EEC0, 1, 1, TNULL, iRandom,
+            TUnk80195AE0::ms_pSingleton->Unk7F0C4380(4, m_avUnk470[m_iUnk43C].m_vPosition, lbl_8012EEC0, 1, 1, TNULL, iRandom,
                                                      TNULL, 1);
         else
-            TUnk80195AE0::ms_pSingleton->Unk7F0C4380(5, m_avUnk470[m_iUnk43C], lbl_8012EEC0, 1, 1, TNULL, iRandom,
+            TUnk80195AE0::ms_pSingleton->Unk7F0C4380(5, m_avUnk470[m_iUnk43C].m_vPosition, lbl_8012EEC0, 1, 1, TNULL, iRandom,
                                                      TNULL, 1);
         m_iUnk43C++;
         if (--m_iUnk430 <= 0) {
@@ -801,67 +822,6 @@ void APlankton::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
 }
 
-void *APlankton::Unk7F079730()
-{
-    APlanktonBehaviour *pBehaviour = (APlanktonBehaviour *)APlanktonBehaviour::ms_oClass.CreateObject();
-    pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
-    pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
-    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pBehaviour);
-    return pBehaviour;
-}
-
-void APlankton::Unk7F0797A4()
-{
-    APlanktonSchedule *pSchedule = (APlanktonSchedule *)APlanktonSchedule::ms_oClass.CreateObject();
-    pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
-    pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
-    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.Unk7F074AB4(pSchedule);
-}
-
-TINT APlankton::Unk7F109538()
-{
-    return TUnk80195AE0::ms_pSingleton->Unk7F0C4768(5) + TUnk80195AE0::ms_pSingleton->Unk7F0C4768(4);
-}
-
-TBOOL APlankton::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
-{
-    TBOOL bResult = ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
-    if (a_iUnk1 == 0)
-        Unk7F08461C(1);
-    return bResult;
-}
-
-// Per-frame effects by state: bubbles from both mouth corners (0x77), the
-// stuck bomb (0x1D) and the beam (0x78).
-// Near miss (99 vs 101 instructions): the original copies the entity
-// pointer into a second register in every case and indexes both arrays
-// with one offset register.
-void APlankton::Unk7F07C86C(TFLOAT a_fDeltaTime)
-{
-    switch (Unk7F084624()) {
-    case 0x78:
-        Unk7F109378();
-        break;
-    case 0x1D:
-        if (m_pUnk750)
-            m_pUnk750->Unk7F127444();
-        break;
-    case 0x77:
-        for (TINT i = 0; i < 2; i++) {
-            if (!m_apUnk754[i]) {
-                TMatrix44 oMatrix;
-                GetAnimatable()->GetModelRef()->Unk7F05C25C(m_aiUnk420[i], oMatrix);
-                m_apUnk754[i] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019707C, oMatrix.GetTranslation(),
-                                                                         TVector4::VEC_NEGY, TTRUE);
-            }
-        }
-        break;
-    }
-    ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
-}
-
 // Fires the beam: aimed ahead, off to one side (up or down at random)
 // and dipped, with a 50-degree spread.
 void APlankton::Unk7F109378()
@@ -882,6 +842,43 @@ void APlankton::Unk7F109378()
     vSide.Add(vForward);
     vSide.y -= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4;
     Unk7F0C00D4(pChar->Unk7F084050(), 5.0f, lbl_801973EC, 0x62, 0, vSide);
+}
+
+TINT APlankton::Unk7F109538()
+{
+    return TUnk80195AE0::ms_pSingleton->Unk7F0C4768(5) + TUnk80195AE0::ms_pSingleton->Unk7F0C4768(4);
+}
+
+TFLOAT APlankton::Unk7F0C3D00()
+{
+    return m_fUnk75C;
+}
+
+void *APlankton::Unk7F079730()
+{
+    APlanktonBehaviour *pBehaviour = (APlanktonBehaviour *)APlanktonBehaviour::ms_oClass.CreateObject();
+    pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
+    pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
+    m_oComponents.Unk7F074AB4(pBehaviour);
+    return pBehaviour;
+}
+
+void APlankton::Unk7F0797A4()
+{
+    APlanktonSchedule *pSchedule = (APlanktonSchedule *)APlanktonSchedule::ms_oClass.CreateObject();
+    pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
+    pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
+    m_oComponents.Unk7F074AB4(pSchedule);
+}
+
+TBOOL APlankton::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+{
+    TBOOL bResult = ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
+    if (a_iUnk1 == 0)
+        Unk7F08461C(1);
+    return bResult;
 }
 
 // A -1.0f follows Unk7F109378's constants, read by no code (TSTRIPPED
