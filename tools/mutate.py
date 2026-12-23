@@ -31,6 +31,12 @@ Each rewrite is one that has been the real answer for some function:
   count   a `for` counter TUINT instead of TINT and the reverse
           (TVertexPoolResourceInterface::LockBuffer)
   guard   an `if` around nothing but a loop dropped (TUnk7F2220F8)
+  early   `if (!c) { body } return x;` as `if (c) return x; body return x;`
+          (or `continue` in a loop) and the reverse, `wrap` (Unk7F0B6614
+          0x7F0BA764: the label it leaves keeps a register copy alive)
+  spread  what follows an `if` written at the end of both its paths, also
+          when it has no else (AEnemy 0x7F0C00D4: the compiler merges the
+          copies late, after registers are chosen); `gather` the reverse
   oper    `v.Multiply(f)` as `v *= f` and the reverse, also Divide, Add
           and Substract (ACalamitous 0x7F119A98; Unk7F1DC898 the reverse)
   value   `T x = a; if (c) x = b; F(x);` worked out in F's argument: an
@@ -219,7 +225,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -676,6 +682,82 @@ class Mutator:
                 st = o[0][o[1]]
                 k = max(self.t.rfind("(", 0, m.start()), self.t.rfind(",", 0, m.start())) + 1
                 self.add(f"negate {q[1]}", (st.start, st.start, f"if ({self.src[k:m.start()].strip()}) {q[1]} = -{q[1]}; "), (k, m.start() + q.end() - 1, q[1]))
+
+    def do_early(self):
+        def neg(c):
+            c = c.strip()
+            if c.startswith("!(") and self_close(c, 1) == len(c) - 1:
+                return c[2:-1]
+            return f"!({c})"
+
+        def self_close(c, i):
+            depth = 0
+            for k in range(i, len(c)):
+                depth += (c[k] == "(") - (c[k] == ")")
+                if depth == 0:
+                    return k
+            return -1
+
+        def inner(span):
+            x = self.src[span[0]:span[1]].strip()
+            return x[1:-1] if x.startswith("{") else x
+
+        def visit(block, end, word):
+            # end: control reaches the function's or loop body's end after it
+            for i, s in enumerate(block):
+                if s.kind != "if" or len(s.blocks) != 1:
+                    continue
+                c, rest = self.src[s.head[0]:s.head[1]], block[i + 1:]
+                x = self.text(rest[0]) if rest else word if end else ""
+                if len(rest) <= 1 and re.match(r"(return|continue|break)\b", x) and len(s.blocks[0]) > 0 \
+                        and not re.match(r"(return|continue|break)\b", self.text(s.blocks[0][0])):
+                    self.add(f"early {c[:24]}", (s.start, s.end, f"if ({neg(c)}) {x} {inner(s.spans[0])}"))
+                b = s.blocks[0]
+                if len(b) == 1 and rest and re.match(r"(return|continue)\b", self.text(b[0])):
+                    x = self.text(b[0])
+                    last = self.text(rest[-1])
+                    if last == x and len(rest) > 1:
+                        self.add(f"wrap {c[:24]}", (s.start, rest[0].start, f"if ({neg(c)}) {{ "), (rest[-1].start, rest[-1].start, "} "))
+                    elif end and x == word and not re.match(r"(return|continue)\b", last):
+                        self.add(f"wrap {c[:24]}", (s.start, rest[0].start, f"if ({neg(c)}) {{ "), (rest[-1].end, rest[-1].end, " }"))
+            for i, s in enumerate(block):
+                for b in s.blocks:
+                    if s.kind in ("for", "while", "do"):
+                        visit(b, True, "continue;")
+                    else:
+                        visit(b, end and i == len(block) - 1 and s.kind == "if", word)
+
+        visit(self.top, True, "return;")
+
+    def do_spread(self):
+        for block in self.lists():
+            for i, s in enumerate(block):
+                if s.kind != "if":
+                    continue
+                for n in range(1, 5):
+                    rest = block[i + 1:i + 1 + n]
+                    if len(rest) < n:
+                        break
+                    if n < 4 and i + 1 + n != len(block) and (n > 1 or any(self.decl(x) for x in rest)):
+                        continue
+                    if len(s.blocks) == 2 and n == 1 and rest[0].kind == "simple":
+                        continue  # do_tail's
+                    if any(x.kind in ("for", "while", "do", "switch") for x in rest):
+                        break
+                    x = self.src[rest[0].start:rest[-1].end]
+                    e = [(rest[0].start, rest[-1].end, "")]
+                    for a, b in s.spans:
+                        e += [(b - 1, b - 1, f" {x} ")] if self.t[a] == "{" else [(a, a, "{ "), (b, b, f" {x} }}")]
+                    if len(s.blocks) == 1:
+                        a, b = s.spans[0]
+                        e = e[:1] + [(s.end - 1, s.end, f" {x} }} else {{ {x} }}") if self.t[a] == "{" else (b, b, f" {x} }} else {{ {x} }}")]
+                        if self.t[a] != "{":
+                            e.append((a, a, "{ "))
+                    self.add(f"spread{n} {self.src[s.head[0]:s.head[1]][:20]}", *e)
+                if len(s.blocks) == 2 and all(s.blocks) and all(b[-1].kind == "simple" for b in s.blocks):
+                    x, y = (b[-1] for b in s.blocks)
+                    if self.text(x) == self.text(y) and all(len(b) > 1 for b in s.blocks):
+                        self.add(f"gather {self.text(x)[:24]}", (x.start, x.end, ""), (y.start, y.end, ""), (s.end, s.end, " " + self.text(x)))
 
     def do_oper(self):
         # an engine vector's named function against its operator, both ways

@@ -51,6 +51,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   function (shared loop counters, block scope, a value in its own local,
   moved declarations, `if`/`else` forms), then pairs of the best, in seconds.
   Run it early; read a match before using it.
+- `tools/argflow.py [FUNC...]` lists calls that take the previous call's result
+  as an argument (a missing parameter in our declaration looks like a register
+  swap).
 - Log every real try at a function in the attempts log, including failures:
   `tools/attempts.py add FUNCTION claude matched|closer|nochange|rejected|parked "NOTE" [--unit UNIT]`
   (`parked` = given up for now; the note says why and what was tried).

@@ -1380,3 +1380,40 @@ What finally matched the particle batch writers (TUnk7F2220F8::Unk15,
      function reuses the variable for later ranges (the sprite and mesh
      emitters' `fMin`/`fMax`, one pair for speed, size, life time, angle
      and spin). With a variable of its own there is no copy.
+
+## Interface mistakes that only move registers (Astra, 2026-12-22)
+
+Each of these compiles to the same calls and nearly the same code, so the
+only symptom is a register swap or two instructions in the other order.
+Check them before treating a swap as an allocation tie.
+
+- **A result passed straight on:** `Unk7F16C368(s); x = Unk7F16C240();` where
+  the second function takes the first one's result: the value is already in
+  `r3`. Written nested, sched1 has one more insn (an `r3` to `r3` copy,
+  deleted later), which lengthens every lifetime across it (APropBreakable
+  Unk92: r26/r27). `tools/argflow.py` lists every call in the unfinished
+  functions that takes the previous call's result.
+- **A "constructor" that is a function returning a small object by value:**
+  both get a result address in `r3`. The constructor call also sets `r3` on
+  return, which changes sched1's order of the argument moves (`r4, r5, r3`
+  against `r3` first). `a_pHits->GetIterator(j)`, not `Iterator(a_pHits, j)`
+  (Unk7F064A8C 0x7F0650D0).
+- **A float among the integer parameters:** its place doesn't change any
+  register, only the order the argument moves are issued in.
+  `SetText(font, width, text, margin, ...)` (TUnk7F20EFA4 0x7F20F5DC). Every
+  other order of every such callee of the unfinished functions was tried on
+  2026-12-22 (about 700 variants compiled): no further match.
+- **Calls repeated in the branches instead of a `goto` or shared tail:** jump2
+  merges them after allocation, but the copies count as references before it
+  (`refs * log2(refs) / live length`, truncated, decides global.c's order):
+  AEnemy 0x7F0C00D4 lost its `goto hit` and both register swaps.
+- **An early `return x;` instead of `if (!c) { body } return x;`:** the label
+  it leaves stops jump2's backward search for an equal register
+  (`find_equiv_reg`), so a register copy after it survives (Unk7F0B6614
+  0x7F0BA764's `fmr f1,f30`).
+- **Two `return *this;` paths:** jump1 hoists the null path's `r3 = this`
+  above the test, so a tested pointer that is then the call's argument gets
+  `r0` and a `mr r3,r0` (TString8::MakeLower: 11 to 1 off; the branch target
+  is still wrong).
+- `tools/mutate.py` tries the last three as `early`/`wrap` and
+  `spread`/`gather`.
