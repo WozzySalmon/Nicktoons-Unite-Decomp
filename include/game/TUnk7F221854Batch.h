@@ -65,6 +65,15 @@ struct TUnk7F221854Batch : public TNodeList<TUnk7F221854Batch>::TNode {
         m_pIndices[a_iIndex].SetPosition(GetMeshVertex(a_uiVertex));
         m_pIndices[a_iIndex].SetUV(GetMeshVertex(a_uiVertex));
     }
+    // The same with a 16-bit vertex number (TUnk7F229F98's strip): with
+    // SetIndex's TUINT the number is cut to 16 bits again at every use, and
+    // Unk7F21C12C needs that one. The name is a guess.
+    void SetStripIndex(TINT a_iIndex, TUINT16 a_uiVertex)
+    {
+        m_pIndices[a_iIndex].SetColour(GetMeshVertex(a_uiVertex));
+        m_pIndices[a_iIndex].SetPosition(GetMeshVertex(a_uiVertex));
+        m_pIndices[a_iIndex].SetUV(GetMeshVertex(a_uiVertex));
+    }
 
     ASysMesh *m_pMesh;                 // 0xC
     TUINT m_uiNumVertices;             // 0x10

@@ -148,8 +148,8 @@ void TUnk7F229F98::Unk15()
     TUINT uiVertsLeft = Unk7F2220B4(m_uiUnk2);
     TUnk7F221854Batch *pBatch;
     while (!iDone) {
-        TINT iSize = Unk7F2220B4(2);
-        pBatch = Unk7F21E884(g_pUnk7F221854View, uiVertsLeft, iSize, m_iUnk24);
+        TINT iMin = Unk7F2220B4(2);
+        pBatch = Unk7F21E884(g_pUnk7F221854View, uiVertsLeft, iMin, m_iUnk24);
         if (!pBatch)
             break;
         TUINT uiVerts = pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices;
@@ -157,22 +157,31 @@ void TUnk7F229F98::Unk15()
             uiVerts = uiVertsLeft;
             iDone = 1;
         }
-        iSize = uiVerts >> 1;
+        TINT iSize = uiVerts >> 1;
         if (iSize <= 1)
             return;
         TUINT8 uiR = m_uiColour >> 24;
         TUINT8 uiG = m_uiColour >> 16;
         TUINT8 uiB = m_uiColour >> 8;
         uiVertsLeft -= uiVerts;
-        for (TUINT16 j = 0; j < iSize; j++) {
+        TUINT16 j;
+        for (j = 0; j < iSize; j++) {
             TINT iVertex = j << 1;
             TINT iVertex1 = iVertex + 1;
             if (iFlip == 0) {
-                pBatch->m_pUVs[iVertex].Set(0.0f, 1.0f);
-                pBatch->m_pUVs[iVertex1].Set(0.0f, 0.0f);
+                TVector2 &rUV0 = pBatch->m_pUVs[iVertex];
+                rUV0.x = 0.0f;
+                rUV0.y = 1.0f;
+                TVector2 &rUV1 = pBatch->m_pUVs[iVertex1];
+                rUV1.x = 0.0f;
+                rUV1.y = 0.0f;
             } else {
-                pBatch->m_pUVs[iVertex].Set(1.0f, 1.0f);
-                pBatch->m_pUVs[iVertex1].Set(1.0f, 0.0f);
+                TVector2 &rUV0 = pBatch->m_pUVs[iVertex];
+                rUV0.x = 1.0f;
+                rUV0.y = 1.0f;
+                TVector2 &rUV1 = pBatch->m_pUVs[iVertex1];
+                rUV1.x = 1.0f;
+                rUV1.y = 0.0f;
             }
             iFlip ^= 1;
             TUINT uiIndex = iPoint + m_uiTail;
@@ -211,45 +220,30 @@ void TUnk7F229F98::Unk15()
             if (m_usFlags & 4) {
                 pBatch->m_pPositions[iVertex] = *(TVector3 *)&rPos;
                 if (m_usFlags & 2) {
-                    TVector3 &rOut = pBatch->m_pPositions[iVertex1];
-                    rOut.x = pDir->x + rPos.x;
-                    rOut.y = pDir->y + rPos.y;
-                    rOut.z = pDir->z + rPos.z;
+                    pBatch->m_pPositions[iVertex1].Add(pDir->AsVector3(), rPos.AsVector3());
                 } else {
                     vSide.Multiply(*pDir, 2.0f);
-                    TVector3 &rOut = pBatch->m_pPositions[iVertex1];
-                    rOut.x = vSide.x + rPos.x;
-                    rOut.y = vSide.y + rPos.y;
-                    rOut.z = vSide.z + rPos.z;
+                    pBatch->m_pPositions[iVertex1].Add(vSide.AsVector3(), rPos.AsVector3());
                 }
             } else {
-                vSide.x = -pDir->x;
-                vSide.y = -pDir->y;
-                vSide.z = -pDir->z;
-                vSide.w = pDir->w;
-                TVector3 &rOut0 = pBatch->m_pPositions[iVertex];
-                rOut0.x = vSide.x + rPos.x;
-                rOut0.y = vSide.y + rPos.y;
-                rOut0.z = vSide.z + rPos.z;
-                TVector3 &rOut1 = pBatch->m_pPositions[iVertex1];
-                rOut1.x = pDir->x + rPos.x;
-                rOut1.y = pDir->y + rPos.y;
-                rOut1.z = rPos.z + pDir->z;
+                vSide.Negate3(*pDir);
+                pBatch->m_pPositions[iVertex].Add(vSide.AsVector3(), rPos.AsVector3());
+                pBatch->m_pPositions[iVertex1].Add(pDir->AsVector3(), rPos.AsVector3());
             }
             iPoint++;
         }
-        pBatch->SetIndex(0, 0);
+        pBatch->SetStripIndex(0, 0);
         TUINT16 uiVertex = 0;
-        for (TUINT16 k = 0; k < iSize; k++) {
-            TUINT16 uiFirst = k * 2;
-            pBatch->SetIndex(uiFirst + 1, uiFirst);
-            uiVertex = uiFirst + 1;
-            pBatch->SetIndex(uiVertex + 1, uiVertex);
+        for (j = 0; j < iSize; j++) {
+            uiVertex = j * 2;
+            pBatch->SetStripIndex(uiVertex + 1, uiVertex);
+            uiVertex++;
+            pBatch->SetStripIndex(uiVertex + 1, uiVertex);
         }
-        pBatch->SetIndex(uiVertex + 2, uiVertex);
+        pBatch->SetStripIndex(uiVertex + 2, uiVertex);
+        pBatch->Unk7F21BF6C(uiVerts, uiVerts + 2);
         iPoint--;
         uiVertsLeft += 2;
-        pBatch->Unk7F21BF6C(uiVerts, uiVerts + 2);
     }
 }
 

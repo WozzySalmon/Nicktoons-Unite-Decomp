@@ -657,6 +657,17 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   0x7F119A98), the direct call forms it afresh (Unk7F1DC898 0x7F1DD090).
 - **One instruction left, same opcode, another offset:** compare the field.
   AProjectileGhostFist read `.w` for `.y`; no register work can fix that.
+- **A vector's components stored through a saved copy of its own address**
+  (`addi r22,r1,8; stfs f0,4(r22)`) where `Set(-v.x, ...)` stores straight to
+  the stack: the engine function assigns `x`, `y`, `z`, `w` one by one
+  (`TVector4::Negate3(const TVector4 &)`; the header fix also matched
+  APropGeneratorMain).
+- **`clrlwi rN,rN,16` repeated at each use of an index:** an inline's
+  parameter is 32-bit and is cut again inside; the original's took `TUINT16`
+  (TUnk7F229F98's strip indices).
+- **A colour or sum built in one expression whose products come out in another
+  order:** each channel has its own local (`TINT iRed = end + (((start - end) *
+  t) >> 8);`), packed afterwards (Unk7F226548 0x7F228200).
 - **A stray copy of a saved address before a loop (`mr r26,r30`), with the
   loop counter taking the freed register,** was one `TINT i` shared by the
   function's two loops (fn_7F0A81DC: 171 differ -> 0). The counter's register
