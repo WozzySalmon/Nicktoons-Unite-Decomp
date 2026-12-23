@@ -321,6 +321,9 @@ public:
     // TTRUE if a bit of m_ucUnkB8 is set (an inline call: the original
     // builds the TBOOL with a branch).
     TBOOL TestUnkB8(TINT a_iMask) const TSTRIPPED;
+    // Sets or clears a bit of m_ucUnkB8 (the same if/else is written for five
+    // of its bits; ANTWorldEntityStaticMesh's callback needs the call).
+    void SetUnkB8(TINT a_iMask, TBOOL a_bSet) TSTRIPPED;
     // Sets the level of detail at 0xCC, calling slot 65 when it changes.
     void SetUnkCC(TINT a_iDetail) TSTRIPPED;
     TUINT8 m_aUnkB9[0x3];           // 0xB9..0xBB
@@ -347,6 +350,14 @@ inline void ANTWorldEntity::ClearUnkB8Bit6()
 inline void ANTWorldEntity::SetUnkB8Bit6()
 {
     m_ucUnkB8 |= 0x40;
+}
+
+inline void ANTWorldEntity::SetUnkB8(TINT a_iMask, TBOOL a_bSet)
+{
+    if (a_bSet)
+        m_ucUnkB8 |= a_iMask;
+    else
+        m_ucUnkB8 &= ~a_iMask;
 }
 
 inline TBOOL ANTWorldEntity::TestUnkB8(TINT a_iMask) const { return (m_ucUnkB8 & a_iMask) ? TTRUE : TFALSE; }
@@ -379,6 +390,19 @@ inline void ANTWorldEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 inline TVector4 ANTWorldEntity::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
+}
+
+// Used by the visibility callbacks of ANTWorldEntityAnimated and
+// ANTWorldEntityStaticMesh.
+// The sphere's centre moved by the model's translation (w 1.0f). Through
+// the reference, &vCentre is computed where the original has it.
+static inline TVector4 &TranslateCentre(TVector4 &rCentre, const TVector3 &rcOrigin, const TVector3 &rcTranslation)
+{
+    rCentre.x = rcOrigin.x + rcTranslation.x;
+    rCentre.y = rcOrigin.y + rcTranslation.y;
+    rCentre.z = rcOrigin.z + rcTranslation.z;
+    rCentre.w = 1.0f;
+    return rCentre;
 }
 
 #endif

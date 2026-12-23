@@ -20,9 +20,9 @@ No game files are included. You need your own copy of the game.
   linker, and both `main.dol` and `vmtext.bin` come out byte-identical.
 - At the last count (the end of a `ninja` build), the Toshi engine
   (`src/toshi/`) had 96.0% of its code matching and 100 of its 107 files linked
-  from source; the game code (`src/game/`) had 92.2%, with 709 of 800 files
-  linked. In all, 15,490 of 17,953 functions match (72.9% of all code, 78.8%
-  fuzzy; 809 of 1,086 files linked).
+  from source; the game code (`src/game/`) had 92.2%, with 710 of 800 files
+  linked. In all, 15,491 of 17,953 functions match (72.9% of all code, 78.8%
+  fuzzy; 810 of 1,086 files linked).
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is still linked from the original bytes. Functions
   count as matching only in objdiff's strict mode (every call and data target

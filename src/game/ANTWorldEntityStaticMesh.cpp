@@ -86,10 +86,7 @@ void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pPlanes, TINT a_iCount)
     TFLOAT fZ = oSphere.m_Origin.z;
     oSphere.m_Origin.z = oSphere.m_Origin.y;
     oSphere.m_Origin.y = -fZ;
-    rCentre.x = oSphere.m_Origin.x + rCentre.x;
-    rCentre.y = oSphere.m_Origin.y + rCentre.y;
-    rCentre.z = oSphere.m_Origin.z + rCentre.z;
-    rCentre.w = 1.0f;
+    TranslateCentre(rCentre, oSphere.m_Origin, rCentre.AsVector3());
 
     const TVector4 *pPlanes = (const TVector4 *)a_pPlanes;
     for (TINT i = 0; i < a_iCount; i++) {
@@ -114,15 +111,7 @@ void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pPlanes, TINT a_iCount)
         Unk7F082814(1);
     }
 
-    // The original tests bVisible again here and again after the store
-    // below; GCC threads the second test into these branches (and the
-    // centre's stores are scheduled differently): 6 differ. File-local
-    // helpers taking the flags and the centre by reference matched, but the
-    // review rejected them as workarounds.
-    if (bVisible)
-        m_ucUnkB8 |= 0x10;
-    else
-        m_ucUnkB8 &= ~0x10;
+    SetUnkB8(0x10, bVisible);
     m_oUnkD0.m_iUnk24 = bVisible;
 
     if (Unk7F084614()) {

@@ -199,17 +199,6 @@ void ANTWorldEntityAnimated::Unk7F084654()
         TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
 }
 
-// The sphere's centre moved by the model's translation (w 1.0f). Through
-// the reference, &vCentre is computed where the original has it.
-static inline TVector4 &TranslateCentre(TVector4 &rCentre, const TVector3 &rcOrigin, const TVector3 &rcTranslation)
-{
-    rCentre.x = rcOrigin.x + rcTranslation.x;
-    rCentre.y = rcOrigin.y + rcTranslation.y;
-    rCentre.z = rcOrigin.z + rcTranslation.z;
-    rCentre.w = 1.0f;
-    return rCentre;
-}
-
 void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
 {
     if (m_pAnimD0 == TNULL) {
@@ -251,10 +240,7 @@ void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
         uiShown = (pModel->m_uiUnk14 >> 1) & 1;
     pModel->m_pUnk04->m_uiFlags70 = (pModel->m_pUnk04->m_uiFlags70 & ~1) | uiShown;
 
-    if (bVisible)
-        m_ucUnkB8 |= 0x10;
-    else
-        m_ucUnkB8 &= ~0x10;
+    SetUnkB8(0x10, bVisible);
 
     if (Unk7F084614()) {
         if (m_ucUnkB8 & 0x10)
