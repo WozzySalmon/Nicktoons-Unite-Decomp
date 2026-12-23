@@ -921,7 +921,7 @@ config.libs = [
             Object(Matching, "game/Unk7F1DB0E0.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/Unk7F1DB2C4.cpp"),
             Object(NonMatching, "game/Unk7F1DB3D8.cpp"),
-            Object(NonMatching, "game/Unk7F1DC898.cpp"),
+            Object(Matching, "game/Unk7F1DC898.cpp"),
             Object(Matching, "game/Unk7F1DDAA8.cpp"),
             Object(Matching, "game/Unk7F1DE9D0.cpp"),
             Object(Matching, "game/Unk7F1DF694.cpp"),

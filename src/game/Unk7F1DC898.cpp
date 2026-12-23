@@ -142,7 +142,7 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
     TFLOAT fLength = vDirection.Magnitude();
     if (fLength == 0.0f)
         return;
-    vDirection *= 1.0f / fLength;
+    vDirection.Multiply(1.0f / fLength);
 
     void *pFilter = TNULL;
     if (m_pOwner != TNULL)
@@ -152,13 +152,9 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
     TUnk7F063540WaterBombResult *pHit = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
         a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
-        TVector4 vHit = a_rStart + vDirection * fLength;
-        vHitPosition = vHit;
+        vHitPosition = a_rStart + vDirection * fLength;
         ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pUnk34 - 0x18);
-        void *pSource = TNULL;
-        if (m_pOwner != TNULL)
-            pSource = (TUINT8 *)m_pOwner + 0x18;
-        pEntity->Unk7F084650(pSource, 0x60, &vHitPosition);
+        pEntity->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), 0x60, &vHitPosition);
     }
 
     m_fUnk70 -= a_fDeltaTime;

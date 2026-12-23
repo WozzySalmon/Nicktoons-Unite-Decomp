@@ -21,6 +21,9 @@ Each rewrite is one that has been the real answer for some function:
           (ASSeqController)
   alias   a local used through a reference: an inline helper's parameter
           (AAIBehaviour's ClaimSlot)
+  value   `T x = a; if (c) x = b; F(x);` worked out in F's argument: an
+          inline helper that returns it (GetGruntType; `({ ... })` stands
+          for it)
   getter  a member read or an array's address through an inline accessor
           (MutGet and MutItems stand for them; fn_7F078188's GetVectors), or
           all of an array's uses: the array is a T2Array (AEnemyTrigger)
@@ -201,7 +204,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -530,6 +533,29 @@ class Mutator:
         for m in re.finditer(r"\.At\(", self.t):
             z = self.p.close(m.end() - 1)
             self.add(f"index {self.t[m.end():z][:20]}", (m.start(), m.end(), "["), (z, z + 1, "]"))
+
+
+    def do_value(self):
+        # `T x = a; if (c) x = b; F(x);` as F(({ ...; x; })): an inline helper
+        # that works the value out
+        for block in self.lists():
+            for i, s in enumerate(block):
+                d = self.decl(s)
+                if not d or "&" in d[0] or d[3]:
+                    continue
+                for k in range(i + 1, min(i + 5, len(block))):
+                    o = block[k]
+                    mid = block[i + 1:k]
+                    if any(x.kind not in ("simple", "if") or not self.uses(d[1], x.start, x.end) for x in mid):
+                        break
+                    lo, hi = s.start, o.start
+                    zone = (o.start, o.end) if o.kind == "simple" else o.head if o.head and o.kind in ("if", "switch") else None
+                    u = self.uses(d[1], o.start, o.end)
+                    if not zone or len(u) != 1 or self.uses(d[1], o.end, block[-1].end) or not zone[0] <= u[0] < zone[1]:
+                        continue
+                    if re.match(r"\s*(?:[-+*/|&]?=(?!=)|\+\+|--)", self.t[u[0] + len(d[1]):]):
+                        continue
+                    self.add(f"value {d[1]}", (lo, hi, ""), (u[0], u[0] + len(d[1]), "({ " + self.src[lo:hi].strip() + f" {d[1]}; }})"))
 
 
 HELPERS = """template <class T> static inline T *MutItems(T *a_p) { return a_p; }
