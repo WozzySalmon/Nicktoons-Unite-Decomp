@@ -15,7 +15,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`rodata_linker.md`](rodata_linker.md) | 90 | 747 | 45.9 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1578 | 98.5 KB | Loops, branches, switches, and instruction scheduling |
-| [`floats_math.md`](floats_math.md) | 50 | 415 | 26.4 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
+| [`floats_math.md`](floats_math.md) | 50 | 426 | 27.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1246 | 78.1 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1356 | 86.5 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
@@ -549,6 +549,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `floats_math.md:379` — min/max of three with the third value compared in both arms and a shared tail: `!(a >= b) ? Min(a, c) : Min(b, c)`, not `Min(Min(a, b), c)` or a macro
 - `floats_math.md:391` — `fmr` before `fctiwz` in some switch cases only: those cases share one float variable declared before the switch
 - `floats_math.md:404` — A skipped float register: a value negated twice
+- `floats_math.md:417` — An int-to-float conversion scheduled before stores that come before it
 
 ### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
 

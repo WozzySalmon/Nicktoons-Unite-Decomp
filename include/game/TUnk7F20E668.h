@@ -23,12 +23,7 @@ public:
     TUnk7F2AE5C0 *m_pUnkC0;    // 0xC0
     TUnk7F20E260 *m_pUnkC4;    // 0xC4
     TUnk7F2AE5C0 *m_pUnkC8;    // 0xC8
-    TFLOAT m_fUnkCC;           // 0xCC
-    TFLOAT m_fUnkD0;           // 0xD0
-    TWCHAR m_awszUnkD4[0x40 / sizeof(TWCHAR)]; // 0xD4: the number
-    TINT m_iUnk114;            // 0x114: the font
-    TINT m_iUnk118;            // 0x118: the sound's handle, -1 when none
-    TINT m_iUnk11C;            // 0x11C
+    TUnk7F20E668Counter m_oCounter; // 0xCC
 };
 
 #endif

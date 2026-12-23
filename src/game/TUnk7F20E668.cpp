@@ -69,15 +69,11 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pUnkC0 = TNULL;
     m_pUnkC4 = TNULL;
     m_pUnkC8 = TNULL;
-    // The original converts a_iUnk before these stores, as when it is
-    // passed to an inline taking a TFLOAT; written directly the conversion
-    // comes after them (39 differ). A file-local helper matched, but the
-    // review rejected it as a workaround.
-    m_iUnk11C = 1;
-    m_iUnk118 = -1;
-    m_fUnkCC = (TFLOAT)a_iUnk;
-    m_fUnkD0 = 0.0f;
-    m_iUnk114 = 0;
+    m_oCounter.SetTarget(a_iUnk);
+    m_oCounter.m_iSound = -1;
+    m_oCounter.m_iUnk50 = 1;
+    m_oCounter.m_fShown = 0.0f;
+    m_oCounter.m_pFont = TNULL;
     TUnk8019565C2C *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk174, pBlock->m_fUnk178, pBlock->m_fUnk17C, 1.0f);
 
@@ -99,10 +95,10 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pUnkB8->SetFlag(1, TTRUE);
     m_pUnkB8->m_iUnk3C = 0;
 
-    Unk7F0124B0(m_awszUnkD4, 0x20, 0x171, PPropertyValue(0));
-    m_iUnk114 = (TINT)TUnk801956C0::ms_pUnk801956C4;
+    Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
+    m_oCounter.m_pFont = (T2GUIFont *)TUnk801956C0::ms_pUnk801956C4;
     m_pUnkBC = new TUnk7F20E4B0();
-    m_pUnkBC->Unk7F20E544(m_iUnk114, m_awszUnkD4, ((TUnk801956C0 *)m_iUnk114)->GetWidth(m_awszUnkD4, 1.0f));
+    m_pUnkBC->Unk7F20E544((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, ((TUnk801956C0 *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
     m_pUnkBC->SetAttachment(5, 5);
     m_pUnkBC->SetFlag(1, TTRUE);
     m_pUnkBC->m_oText.m_iUnk3C = uiColour;
@@ -182,27 +178,27 @@ TUnk7F20E668::~TUnk7F20E668()
     }
 }
 
-// Rolls the number up towards m_fUnkCC (the huddata 0x2C block's 0x190 is
+// Rolls the number up towards m_oCounter.m_fTarget (the huddata 0x2C block's 0x190 is
 // the time it takes), with the counting sound while it moves.
 void TUnk7F20E668::Tick(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnkCC <= m_fUnkD0)) {
-        m_fUnkD0 += m_fUnkCC * a_fDeltaTime / TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk190;
-        TMath::Clip(m_fUnkD0, 0.0f, m_fUnkCC);
+    if (!(m_oCounter.m_fTarget <= m_oCounter.m_fShown)) {
+        m_oCounter.m_fShown += m_oCounter.m_fTarget * a_fDeltaTime / TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk190;
+        TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         Unk7F20EF38(1);
-        Unk7F0124B0(m_awszUnkD4, 0x20, 0x171, PPropertyValue(TMath::Round(m_fUnkD0)));
-        m_pUnkBC->GetText()->SetText(m_awszUnkD4);
-        if (m_iUnk114) {
+        Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
+        m_pUnkBC->GetText()->SetText(m_oCounter.m_awszText);
+        if (m_oCounter.m_pFont) {
             TFLOAT fWidth, fHeight;
             m_pUnkBC->GetText()->GetDimensions(fWidth, fHeight);
-            m_pUnkBC->SetDimensions(((TUnk801956C0 *)m_iUnk114)->GetWidth(m_awszUnkD4, 1.0f), fHeight);
-            m_pUnkBC->GetText()->SetLayoutWidth(((TUnk801956C0 *)m_iUnk114)->GetWidth(m_awszUnkD4, 1.0f));
+            m_pUnkBC->SetDimensions(((TUnk801956C0 *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f), fHeight);
+            m_pUnkBC->GetText()->SetLayoutWidth(((TUnk801956C0 *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
         }
     } else {
         Unk7F20EF38(0);
-        if (m_iUnk11C == 1) {
+        if (m_oCounter.m_iUnk50 == 1) {
             ASoundManager::ms_pSingleton->Unk7F03CBE8(3);
-            m_iUnk11C = 0;
+            m_oCounter.m_iUnk50 = 0;
         }
     }
     TUnk7F20DA24::Tick(a_fDeltaTime);
@@ -216,10 +212,10 @@ void TUnk7F20E668::Render()
 void TUnk7F20E668::Unk7F20EF38(TINT a_iOn)
 {
     if (a_iOn == 1) {
-        if (m_iUnk118 == -1)
-            m_iUnk118 = ASoundManager::ms_pSingleton->Unk7F03CBE8(0xC);
-    } else if (m_iUnk118 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk118);
-        m_iUnk118 = -1;
+        if (m_oCounter.m_iSound == -1)
+            m_oCounter.m_iSound = ASoundManager::ms_pSingleton->Unk7F03CBE8(0xC);
+    } else if (m_oCounter.m_iSound != -1) {
+        ASoundManager::ms_pSingleton->Unk7F03D078(m_oCounter.m_iSound);
+        m_oCounter.m_iSound = -1;
     }
 }

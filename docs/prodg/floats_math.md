@@ -413,3 +413,14 @@ reload's CSE, after registers are given out. The engine's
 `TQuaternion::RotateVector`s). A `Set(-x, -y, -z, w)` or leaving `w` alone
 does not give it. `tools/ghosts.py` finds such spots by trying a cancelling
 pair after each statement.
+
+## An int-to-float conversion scheduled before stores that come before it
+
+When a constructor converts an integer argument (`xoris`, `stw`, `lfd`,
+`fsub`, `frsp`) ahead of a row of zero stores and `li rN, 0` comes before the
+base constructor's call, the value goes through an inline that takes the
+integer: `void SetTarget(TINT i) { m_fTarget = (TFLOAT)i; }`. Written directly
+the conversion is scheduled after the stores (TUnk7F20E668 39 off,
+TUnk7F219740 533 off; both match with the setter). Put such a setter in a
+class without a vtable: a class's own unit writes a `TSTRIPPED` copy whose
+conversion constant stays in `.rodata` (8 bytes too many).

@@ -72,6 +72,23 @@ public:
     TUnk7F20DA24 *m_pUnkB0;    // 0xB0: the owner
 };
 
+// The counter at the end of two HUD elements (TUnk7F20E668 at 0xCC,
+// TUnk7F219740 at 0xDC; 0x54 bytes): a number that runs up to its target with
+// a sound. The class and its names are ours: both elements have the same six
+// fields, and both constructors match only with the target set through a call
+// that takes a TINT. It isn't a member of the elements, which would write out
+// a copy of it with its constants.
+struct TUnk7F20E668Counter {
+    void SetTarget(TINT a_iTarget) { m_fTarget = (TFLOAT)a_iTarget; }
+
+    TFLOAT m_fTarget;         // 0x0
+    TFLOAT m_fShown;          // 0x4
+    TWCHAR m_awszText[0x20];  // 0x8
+    class T2GUIFont *m_pFont; // 0x48
+    TINT m_iSound;            // 0x4C: the sound's handle, -1 when none
+    TINT m_iUnk50;            // 0x50
+};
+
 // A player's row in the end-of-level column (0x130 bytes, vtable
 // lbl_800A4F00): the player's name and character picture, and a counter
 // with token and star pictures. The code is in game/Unk7F219740.cpp.
@@ -97,12 +114,7 @@ public:
     TUnk7F20E260 *m_pUnkD0; // 0xD0: the star picture
     TUnk7F2AE5C0 *m_pUnkD4; // 0xD4: a frame after the star
     APlayerEntity *m_pPlayer;  // 0xD8
-    TFLOAT m_fUnkDC;           // 0xDC
-    TFLOAT m_fUnkE0;           // 0xE0
-    TWCHAR m_awszUnkE4[0x20];  // 0xE4..0x123: the counter text
-    class T2GUIFont *m_pUnk124; // 0x124: the font
-    TINT m_iSound;             // 0x128: the sound's handle, -1 when none
-    TINT m_iUnk12C;            // 0x12C
+    TUnk7F20E668Counter m_oCounter; // 0xDC
 };
 
 #endif
