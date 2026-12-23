@@ -1347,3 +1347,17 @@ What finally matched the particle batch writers (TUnk7F2220F8::Unk15,
 - **`fmr f1` before the address arguments of a call:** the float is an
   earlier parameter than the pointers. The label in `symbols.txt` proves
   nothing about parameter order when we named it.
+
+## A compare nothing uses (`cmpwi rX,1` and no branch after it)
+
+- **The branches were emptied after flow analysis:** jump2 deletes a jump to
+  the next instruction but never its compare. Two sources give it. (1) Both
+  sides only set a variable that is dead there but read somewhere, such as
+  the compared variable itself (`n = a[i]; if (n == 1) n = 0; else n++;` and
+  `n` never used again); a variable with no reads at all is deleted earlier,
+  with the compare. (2) Both sides end in the same instructions and jump2
+  merges them completely.
+- **Two identical calls on both sides merge only when something follows the
+  call in each side** (a stored result, an assignment, a `return` with
+  shared code). A block that ends in a call gets a `(use (const_int 0))`
+  from flow, which the other side (ending in a jump) lacks.
