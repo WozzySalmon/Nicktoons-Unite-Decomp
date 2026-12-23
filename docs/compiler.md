@@ -41,7 +41,7 @@ differs between versions would. `configure.py` uses 3.7 (`PRODG_VERSION`) until 
 
 ## Flags
 
-`configure.py` passes `-O2 -fno-weak -frepo -fno-implicit-inline-templates` for game code. What the matches so far show:
+`configure.py` passes `-O2 -g -fno-weak -frepo -fno-implicit-inline-templates` for game code. What the matches so far show:
 
 - **Optimization:** `-O2`. `-O1` and `-O3` give different code, and `-Os` breaks
   `InitApp`, `OnUpdate` and `ParseCommandLine`.
@@ -186,45 +186,42 @@ with the plain flags once OpenBarnyard's inline accessors add the missing
 notes (`include/toshi/TNodeList.h`). So give a unit a flag only for a code shape
 that no source can produce without it, as `-ffast-math` has above.
 
-### `-g` (debug info): an open lead, not adopted
+### `-g` (debug info): used for every game file
 
-With `-g`, GCC 2.95's first scheduling pass counts line-number notes toward
-haifa-sched's region limit (100 instructions and notes; later GCC versions
-stopped counting notes so that `-g` could not change code). A test build
-of every game unit with `-g` (and `--strip-debug` before
-`--remove-section .stripped` in `tools/project.py`, because the debug info
-refers to TSTRIPPED functions) stayed byte-identical: both `OK`s, all 749
-linked units unchanged. The objdiff report changed in six functions:
+GCC 2.95's first scheduling pass (`haifa-sched.c`) moves instructions between
+the blocks of an inner loop only when the loop has at most 100 instructions
+and notes, and with `-g` the line-number notes count too (later GCC versions
+stopped counting notes so that `-g` could not change code). So `-g` changes
+the code of loops near that limit and nothing else.
 
-- better: the three `T2RedBlackTree<...>::DeleteNodes` instances of
-  AInputMapManager (two) and ASoundManager (88% to 100%, parked until now as
-  interblock-only), and AAINetwork `fn_7F1B0C34` (94.2% to 99.8%, only its
-  frame offsets left);
-- worse: ASSeqController's `DeleteNodes` (TUnk7F23B224 tree) and
-  `ASoundManager::Unk7F0401BC` (100% to 95.5% and 92.7%): their loops grow
-  past the limit and lose the interblock motion the original has.
+Evidence that the original was built with it: compiling all 907 source files
+with `-g` (15,646 function comparisons) made four functions match that had
+resisted every other try, and brought one close, while none got worse:
 
-So the original may have been built with `-g` (and stripped), but the two
-losses would need other source for those loops first. A side effect to know:
-under `-g` an implicit destructor's line notes depend on where it is first
-synthesized. ASSeqController's `DeleteNodes` keeps its region when
-`TUnk7F23C050::Insert` (which makes a TUnk7F23B224 temporary) is left out
-of the file, wherever Insert sits. Moving statements onto one line did not
-change a region's size (TUnk7F05ABDC `fn_7F05B5C0`: 69 without `-g`, 84
-with it, still short of the 100 it needs). Under `-g` every inlined destructor,
-even an empty one, costs about ten notes: g++ 2.95's destructor has the
-deleting branch (`if (in_chrg & 1) delete this`), and the dead branch leaves
-the inline `operator delete`'s block and line notes (TMemory.h) behind.
-`ASoundManager::Unk7F0401BC`'s loop counts 112 under `-g` (84 without),
-two `T2DList::Iterator` destructors of about 20 notes among them; dropping
-that empty destructor changes the code, so the original's loop must have
-had fewer destructor calls or other inlines. Test with
-`tools/fncmp.py ... -- -g` and `tools/scheddump.sh SRC FUNC -g`.
-A sweep of all 258 functions the objdiff report still lists as unmatched
-(fncmp with and without `-g`) found only one other change: AAINetwork
-`fn_7F1B0C34` (159 to 21 differing instructions). So `-g` decides a few
-long loops near the region limit and nothing else; it is not behind the
-other near misses.
+- the three `T2RedBlackTree<...>::DeleteNodes` instances of AInputMapManager
+  (two) and ASoundManager, and `ANTEntityManager::Unk7F0811DC`: matched;
+- AAINetwork `fn_7F1B0C34`: 159 to 21 differing instructions.
+
+It is a flag for the whole game, not for single files. The debug data itself
+is removed after compiling (`--strip-debug` in `tools/project.py`, before
+`--remove-section .stripped`, because it refers to TSTRIPPED functions).
+Names only the debug data mentioned stay in the objects' symbol tables;
+`tools/check_link.py` counts only names a relocation uses.
+
+What to know when a loop is near the limit:
+
+- **How the source is laid out matters.** Every new source line in the loop,
+  and in each inline function used there, is a note. `operator delete`
+  (TMemory.h) and `T2Allocator::Delete` are written on one line for this:
+  over several lines, `ASoundManager::Unk7F0401BC`'s loop is 112 instead of
+  96 and stops matching. That the original had them on one line is a guess
+  that fits every function so far.
+- Every inlined destructor costs notes, even an empty one: g++ 2.95's
+  destructor has a deleting branch (`if (in_chrg & 1) delete this`), and the
+  dead branch leaves the inline `operator delete`'s notes behind.
+- An implicit destructor's line notes depend on where it is first used.
+- `tools/scheddump.sh SRC FUNC` prints a loop's size (all the RTL tools
+  compile with `-g`). Notes from before 2026-12-22 give sizes without it.
 
 ## Useful references
 

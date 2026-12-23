@@ -39,7 +39,7 @@ def gcse_dump(src, func):
         f.unlink()
     env = dict(os.environ, SN_NGC_PATH=str(ROOT / "build/compilers/ProDG/3.7"))
     cmd = [str(ROOT / "build/tools/wibo"), str(ROOT / "build/compilers/ProDG/3.7/ngccc.exe"),
-           "-O2", "-fno-weak", f"-I{ROOT}/include", f"-I{ROOT}/build/GNOE78/include",
+           "-O2", "-g", "-fno-weak", f"-I{ROOT}/include", f"-I{ROOT}/build/GNOE78/include",
            "-dG", "-c", "sd.cpp", "-o", "sd.o"]
     subprocess.run(cmd, cwd=d, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600)
     subprocess.run(["rm", "-rf", d])

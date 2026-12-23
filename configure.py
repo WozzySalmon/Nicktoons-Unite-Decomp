@@ -231,9 +231,13 @@ config.reconfig_deps = [Path("config/GNOE78/class_stubs.txt")]
 config.scratch_preset_id = None
 
 # Flags for the game code, compiled with SN Systems ProDG (ngccc, GCC 2.95).
-# Only -O2 is confirmed so far; see docs/compiler.md.
 cflags_game = [
     "-O2",
+    # Debug info, stripped again after compiling (tools/project.py). Its line
+    # notes count toward the first scheduling pass's loop size limit, so it
+    # changes code: loops near the limit only match with it (docs/compiler.md,
+    # "`-g` (debug info)").
+    "-g",
     # Without this, vtables go to .gnu.linkonce.d.* (writable data) and inline
     # functions to .gnu.linkonce.t.*; the game has its vtables in .rodata.
     "-fno-weak",

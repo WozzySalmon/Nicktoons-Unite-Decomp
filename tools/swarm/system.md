@@ -6,7 +6,7 @@ Matching decomp: C++ compiled by SN Systems ProDG (GCC 2.95) must match retail `
 
 - `docs/prodg/INDEX.md` — 1-line index of ProDG (GCC 2.95) codegen/ABI/inlining/loop/scheduler rules; read only the matching `docs/prodg/<topic>.md` section.
 - `docs/toshi_engine.md` — Toshi engine conventions (`TClass` macros, `TSingleton`, `TRef`, `.rodata` `"bad_alloc"`, core types).
-- `docs/compiler.md` — ProDG versions and flags (`-O2 -fno-weak -frepo`; some files use `-fno-repo` or `-ffast-math`, handled automatically by `tools/fncmp.py`).
+- `docs/compiler.md` — ProDG versions and flags (`-O2 -g -fno-weak -frepo`; some files use `-fno-repo` or `-ffast-math`, handled automatically by `tools/fncmp.py`).
 - `docs/units/<UNIT>.md` — active notes for your unit. Never read `docs/archive/` files whole.
 - Shared decomp vault: `/root/projects/decomp-vault` (search with `grep` on demand).
 - Reference Toshi decomps (PC/MSVC — good for class/member/method names and logic, not PPC codegen):

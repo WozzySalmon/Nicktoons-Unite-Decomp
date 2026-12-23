@@ -70,7 +70,7 @@ What is compared, and the mark on a line that fails:
 - Data in .bss (no bytes) or data whose original address is unknown is also
   UNVERIFIED. Such lines are marked "??" in the listing.
 
-Default flags are the game's (configure.py cflags_game): -O2 -fno-weak -frepo
+Default flags are the game's (configure.py cflags_game): -O2 -g -fno-weak -frepo
 (an extra flag -fno-repo removes -frepo, as configure.py's cflags_game_norepo;
 units configure.py builds with cflags_game_norepo get it automatically, and
 units built with cflags_game_fastmath get -ffast-math)
@@ -102,7 +102,7 @@ SYMBOLS = ROOT / "config/GNOE78/symbols.txt"
 ORIG_DOL = ROOT / "orig/GNOE78/main_vm.dol"
 SHM_DIR = str(prodg_cc.SHM_ROOT)
 
-DEFAULT_FLAGS = ["-O2", "-fno-weak", "-frepo", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
+DEFAULT_FLAGS = ["-O2", "-g", "-fno-weak", "-frepo", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
 
 # Relocation kinds and the instruction field each one fills in.
 KIND_MASKS = {"addr16_ha": 0xFFFF, "addr16_h": 0xFFFF, "addr16_l": 0xFFFF,

@@ -26,11 +26,7 @@ public:
     template <class T, class A1, class A2, class A3>
     T *New(A1 a_Arg1, A2 a_Arg2, A3 a_Arg3) { return new (Malloc(sizeof(T))) T(a_Arg1, a_Arg2, a_Arg3); }
     template <class T>
-    void Delete(T *a_pObject)
-    {
-        a_pObject->~T();
-        Free(a_pObject);
-    }
+    void Delete(T *a_pObject) { a_pObject->~T(); Free(a_pObject); } // one line: see operator delete in TMemory.h
 };
 
 #endif

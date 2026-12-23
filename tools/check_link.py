@@ -29,7 +29,11 @@ import prodg_cc
 
 
 def read_elf_syms(path):
-    """Return (undef_names, defined_global_names) from a big-endian ELF32 object."""
+    """Return (undef_names, defined_global_names) from a big-endian ELF32 object.
+
+    An undefined name counts only when a relocation uses it: `objcopy
+    --strip-debug` leaves names behind that only the debug info mentioned.
+    """
     data = path.read_bytes()
     if data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 2:
         return set(), set()
@@ -37,17 +41,22 @@ def read_elf_syms(path):
     shentsize, shnum = struct.unpack_from(">HH", data, 0x2E)
     sections = [struct.unpack_from(">10I", data, shoff + i * shentsize) for i in range(shnum)]
     undefs, defs = set(), set()
+    used = set()
+    for sh in sections:
+        if sh[1] in (4, 9):  # SHT_RELA, SHT_REL
+            for off in range(sh[4], sh[4] + sh[5], 12 if sh[1] == 4 else 8):
+                used.add(struct.unpack_from(">I", data, off + 4)[0] >> 8)
     for sh in sections:
         if sh[1] != 2:  # SHT_SYMTAB
             continue
         str_off = sections[sh[6]][4]
-        for off in range(sh[4], sh[4] + sh[5], 16):
+        for index, off in enumerate(range(sh[4], sh[4] + sh[5], 16)):
             st_name, _, _, st_info, _, shndx = struct.unpack_from(">IIIBBH", data, off)
             if st_name == 0:
                 continue
             bind = st_info >> 4
             if shndx == 0:
-                if bind != 2:  # not STB_WEAK
+                if bind != 2 and index in used:  # not STB_WEAK
                     end = data.index(b"\0", str_off + st_name)
                     undefs.add(data[str_off + st_name : end].decode("ascii", "replace"))
             elif bind in (1, 2):  # STB_GLOBAL or STB_WEAK

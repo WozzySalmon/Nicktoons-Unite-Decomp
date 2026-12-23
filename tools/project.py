@@ -1135,10 +1135,11 @@ def generate_build_ninja(
                     # Functions marked TSTRIPPED (include/toshi/Defines.h) are
                     # compiled into .stripped, which is removed here: the
                     # original linker left out functions nothing calls, but
-                    # their constants and strings stayed in .rodata.
+                    # their constants and strings stayed in .rodata. The debug
+                    # info (-g) goes first: it refers to those functions.
                     variables["objcopy_flags"] = " ".join(
                         [f"--rename-section {old}={new}" for old, new in renames.items()]
-                        + ["--remove-section .stripped"]
+                        + ["--strip-debug", "--remove-section .stripped"]
                     )
             elif obj.options["shift_jis"] and obj.options["extab_padding"] is not None:
                 build_rule = "mwcc_sjis_extab"

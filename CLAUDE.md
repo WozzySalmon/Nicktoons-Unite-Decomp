@@ -28,7 +28,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   Hand-written milestones: `docs/milestones.md`.
 - **First C draft of a function:** `tools/m2c.sh FUNC` (m2c in `.venv`, GCC C++ mode).
 - **Manual ProDG compile:**
-  `SN_NGC_PATH=build/compilers/ProDG/3.7 build/tools/wibo build/compilers/ProDG/3.7/ngccc.exe -O2 -c x.cpp -o x.o`,
+  `SN_NGC_PATH=build/compilers/ProDG/3.7 build/tools/wibo build/compilers/ProDG/3.7/ngccc.exe -O2 -g -c x.cpp -o x.o`,
   then `build/binutils/powerpc-eabi-objdump -d x.o`.
 
 ## Choosing what to work on
@@ -41,6 +41,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   it finds address labels (`lbl_...`) that matching functions use where the
   compiled object has a vtable or static name, and renames the one-to-one,
   same-size ones.
+- `tools/twins.py [FUNC...] [--diff]` finds the same function in Volcano
+  Island's build (same engine and compiler): source to copy if it matches
+  there, else a second compilation of nearly the same source.
 - Log every real try at a function in the attempts log, including failures:
   `tools/attempts.py add FUNCTION claude matched|closer|nochange|rejected|parked "NOTE" [--unit UNIT]`
   (`parked` = given up for now; the note says why and what was tried).

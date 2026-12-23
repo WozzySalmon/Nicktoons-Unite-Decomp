@@ -24,7 +24,7 @@ trap 'rm -rf "$d"' EXIT
 cp "$src" "$d/ld.cpp"
 (cd "$d" && SN_NGC_PATH="$R/build/compilers/ProDG/3.7" timeout 300 \
     "$R/build/tools/wibo" "$R/build/compilers/ProDG/3.7/ngccc.exe" \
-    -O2 -fno-weak -I"$R/include" -I"$R/build/GNOE78/include" "$@" -dL \
+    -O2 -g -fno-weak -I"$R/include" -I"$R/build/GNOE78/include" "$@" -dL \
     -c ld.cpp -o ld.o >/dev/null 2>&1) || true
 f=$(ls -t /tmp/ld*.i.loop 2>/dev/null | head -1)
 if [ -z "$f" ]; then
