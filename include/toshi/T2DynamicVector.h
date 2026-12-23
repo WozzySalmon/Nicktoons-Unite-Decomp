@@ -80,6 +80,8 @@ public:
 
         T &Value() { return (*m_pVector)[m_iIndex]; }
         T *Get() { return &(*m_pVector)[m_iIndex]; }
+        T &operator*() { return Value(); }
+        T *operator->() { return Get(); }
         TINT Index() const { return m_iIndex; }
         TBOOL operator==(const Iterator &a_rOther) const
         {

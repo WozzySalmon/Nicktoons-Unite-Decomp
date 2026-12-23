@@ -21,7 +21,7 @@ No game files are included. You need your own copy of the game.
 - At the last count (the end of a `ninja` build), the Toshi engine
   (`src/toshi/`) had 96.0% of its code matching and 100 of its 107 files linked
   from source; the game code (`src/game/`) had 90.9%, with 692 of 800 files
-  linked. In all, 15,452 of 17,953 functions match (72.2% of all code, 78.8%
+  linked. In all, 15,453 of 17,953 functions match (72.2% of all code, 78.8%
   fuzzy; 792 of 1,090 files linked).
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is still linked from the original bytes. Functions

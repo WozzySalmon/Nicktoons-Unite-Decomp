@@ -1022,6 +1022,9 @@ void AAINetwork::Unk7F1B0C34()
             continue;
 
         TINT iNumMeshes = pList->m_pSet->m_iNumMeshes88;
+        // FRAMEGAP: every instruction matches; the original's frame has 56 more
+        // bytes nothing touches: 0x24-0x4F after apVertices (0x18, first there)
+        // and 0x80-0x8F after avUnused (0x50), before mTransform (0x90).
         TVector4 avUnused[3];
         avUnused[0].Set(0.0f, 0.0f, 0.0f, 1.0f);
         avUnused[1].Set(0.0f, 0.0f, 0.0f, 1.0f);

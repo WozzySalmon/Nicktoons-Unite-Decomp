@@ -265,8 +265,8 @@ void TUnk7F05ABDC::Unk7F05B5C0(TFLOAT a_fDeltaTime)
 {
     RefVector::Iterator itEnd = m_oRefs.End();
     for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it) {
-        ((TUnk7F2A40E0 *)it.Value()->m_pUnk04)->Update(a_fDeltaTime);
-        it.Value()->Unk7F05D900(a_fDeltaTime);
+        (*it)->GetSceneObject()->Update(a_fDeltaTime);
+        (*it)->Unk7F05D900(a_fDeltaTime);
     }
 }
 
