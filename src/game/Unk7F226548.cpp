@@ -136,9 +136,10 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
     TRandom *pRandom = &rRandom;
     TBOOL bFinished = TTRUE;
-    // FRAMEGAP: the original's frame has 16 untouched bytes here (0x08-0x17,
-    // below vStep at 0x18); with an unused TVector4 before vStep the frame
-    // and stack offsets match.
+    // DEADLOCAL: 16 bytes of the original's frame (0x08) that no instruction
+    // touches; the function matches only with an unused local here. Its type
+    // and name are guesses.
+    TVector4 vUnused;
     TVector4 vStep;
 
     m_fUnkE8 = m_fUnkE8 + a_fDelta;
@@ -191,8 +192,8 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
         TBOOL bFlat = IsFlagSet(4);
         TBOOL bNormalise = IsFlagSet(0x80);
         for (i = m_usUnkCE; i < m_usCount; i++) {
-            TVector4 &rPosition = m_oPositions.At(i);
-            TVector4 &rVelocity = m_oVelocities.At(i);
+            TVector4 &rPosition = m_oPositions[i];
+            TVector4 &rVelocity = m_oVelocities[i];
             rPosition = m_vPosition;
             rPosition.x = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.x;
             if (!bFlat)
@@ -254,10 +255,11 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
         rPosition.z = rPosition.z + vStep.z;
         if (bFadeColour == TTRUE) {
             TINT iAge = (TINT)(*pAge * 255.0f);
-            m_oColours[i] = ((iEnd0 + ((iAge * (iStart0 - iEnd0)) >> 8)) << 24)
-                              | ((iEnd1 + ((iAge * (iStart1 - iEnd1)) >> 8)) << 16)
-                              | ((iEnd2 + ((iAge * (iStart2 - iEnd2)) >> 8)) << 8)
-                              | (iEnd3 + ((iAge * (iStart3 - iEnd3)) >> 8));
+            TINT iRed = iEnd0 + (((iStart0 - iEnd0) * iAge) >> 8);
+            TINT iGreen = iEnd1 + (((iStart1 - iEnd1) * iAge) >> 8);
+            TINT iBlue = iEnd2 + (((iStart2 - iEnd2) * iAge) >> 8);
+            TINT iAlpha = iEnd3 + (((iStart3 - iEnd3) * iAge) >> 8);
+            m_oColours[i] = (iRed << 24) | (iGreen << 16) | (iBlue << 8) | iAlpha;
         } else {
             m_oColours[i] = ((TINT)(m_vColourStart.x * 255.0f) << 24) | ((TINT)(m_vColourStart.y * 255.0f) << 16)
                               | ((TINT)(m_vColourStart.z * 255.0f) << 8)
@@ -280,8 +282,7 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
                     rPosition.y = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.y;
                     rPosition.z = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.z;
                     m_oAges[i] = 1.0f - pRandom->GetFloat() * m_fUnkD8;
-                    TVector4 vVelocity = m_vDirection * (m_fUnkE0 * pRandom->GetFloatSigned() + m_fUnk94);
-                    rVelocity = vVelocity;
+                    rVelocity = m_vDirection * (m_fUnkE0 * pRandom->GetFloatSigned() + m_fUnk94);
                     if (IsFlagSet(0x80) == TTRUE)
                         rVelocity.Normalise();
                     rVelocity.x = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.x;
@@ -292,9 +293,11 @@ TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
             bFinished = TFALSE;
         }
     }
-    TBOOL bResult = TTRUE;
+    TBOOL bResult;
     if (m_usCount == m_usUnkCC)
         bResult = !bFinished;
+    else
+        bResult = TTRUE;
     return bResult;
 }
 
