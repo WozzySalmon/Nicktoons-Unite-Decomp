@@ -467,20 +467,14 @@ void TUnk7F20EFA4::Unk7F2103A4(const TUnk7F2103A4 *a_pData)
 {
     TUnk7F2034D0 *pText = new TUnk7F2034D0(*a_pData, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk1C);
     m_pUnk68 = pText;
-    pText->m_iUnk2C = 4;
-    pText->m_iUnk30 = 1;
+    pText->SetAttachment(4, 1);
     m_pUnkC->AddChildTail(m_pUnk68);
-    TFLOAT fHeight, fWidth;
+    TFLOAT fWidth, fHeight;
     m_pUnkC->GetDimensions(fWidth, fHeight);
-    TFLOAT *pfPos = &m_pUnkC->m_oTransform.m_aVectors[0].x;
-    TFLOAT fY = fHeight * 0.5f + pfPos[5] + TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk14 +
-                TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk18;
-    TFLOAT fX = pfPos[4];
-    // Left (4 differ): GCSE gives &fHeight the lower pseudo (r30) in the
-    // original, so its hash table (insns / 2 | 1 buckets) had 45 or more
-    // buckets; this source makes 43 (tools/gcseorder.py). Taking &pText
-    // adds enough insns; no natural form found does.
-    m_pUnk68->m_oTransform.SetTranslation(fX, fY);
+    TFLOAT fX, fY;
+    m_pUnkC->m_oTransform.GetTranslation(fX, fY);
+    m_pUnk68->m_oTransform.SetTranslation(fX, fHeight * 0.5f + fY + TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk14 +
+                                                  TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk18);
 }
 
 void TUnk7F20EFA4::Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour)
