@@ -399,10 +399,10 @@ void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         // The beam starts between the two fingers, half a unit up.
         TVector4 vFirst;
         TVector4 vSecond;
-        // FRAMEGAP: the original's frame has a 16-byte slot here (0x28)
-        // that no instruction touches. An unused local here matches but is
-        // not written (no padding locals); see docs/prodg_notes.md "Frame
-        // gaps".
+        // DEADLOCAL: 16 bytes of the original's frame (0x28) that no
+        // instruction touches; the function matches only with an unused
+        // local here. Its type and name are guesses.
+        TVector4 vUnused;
         TMatrix44 mFirst;
         TMatrix44 mSecond;
         GetModel(this)->Unk7F05C25C(m_iBoneA5C, mFirst);
@@ -419,9 +419,8 @@ void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         GetModel(this)->Unk7F05C25C(m_iBoneA58, mFoot);
         vFoot = mFoot.GetTranslation();
         for (TINT i = 0; i < 2; i++) {
-            AWalkerShockwave &rWave = m_aShockwaves[i];
-            if (rWave.m_fUnk158 == -1.0f) {
-                rWave.Unk7F1EB610(this, vFoot, (TINT)Unk7F0803B8());
+            if (!m_aShockwaves[i].IsActive()) {
+                m_aShockwaves[i].Unk7F1EB610(this, vFoot, (TINT)Unk7F0803B8());
                 return;
             }
         }
@@ -432,10 +431,10 @@ void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         m_oUnkAD0.Unk7F1E3988();
     } else if (pFrame->m_strName == lbl_80196BE0) {
         if (Unk7F084624() == 0x5A) {
-            TUnk80195D48::ms_pSingleton->Unk7F1D9818(this);
+            TUnk80195D48::ms_pSingleton->Unk7F1D9818(static_cast<ANTCharEntity *>(this));
         } else if (Unk7F084624() == 0x55) {
-            m_iUnkA54 = 1;
             m_iUnkA6C = 0;
+            m_iUnkA54 = 1;
         }
     }
 }

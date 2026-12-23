@@ -3663,3 +3663,4 @@ Unk7F0FD650__12AMiniFleabotf	game/AMiniFleabot	7F0FD650	claude	2026-12-22	matche
 Unk7F082B5C__12AMiniFleabotf	game/AMiniFleabot	7F0FB2DC	claude	2026-12-22	matched	m_oUnk3D4.IsSet(3) and the planner cleared through an inline method (TUnk7F1ACC00::Cancel)
 fn_7F1DBA54	game/Unk7F1DB3D8	7F1DBA54	claude	2026-12-22	matched	DEADLOCAL vHitPosition before oHits (the sibling 0x7F1DD090 declares and uses it there); unit linked
 Unk7F1842F0__20AProjectileGhostFistPvii	game/AProjectileGhostFist	7F1842F0	claude	2026-12-22	matched	wrong component fixed (m_vUnkC0.y, not .w); inline CreateEffect(name) and SetDuration(effect, t); Negate3 after the y store; fUnkDC and fUnkA0 chained
+Unk7F080534__7AWalkerP20AAnimationBreakpointPv	game/AWalker	7F0F4150	claude	2026-12-22	matched	AWalkerShockwave::IsActive() (TSTRIPPED inline, as AWalkerShield's), Unk7F1D9818 gets the ANTCharEntity base, m_iUnkA6C before m_iUnkA54, DEADLOCAL for the 16-byte gap

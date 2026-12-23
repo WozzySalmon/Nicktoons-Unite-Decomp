@@ -26,6 +26,8 @@ public:
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14: fn_7F1EC020
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18: fn_7F1EBFA8
 
+    TBOOL IsActive() const TSTRIPPED; // inline below; no copy in the original
+
     // Makes the wave's named animation (fn_7F1EB470).
     void Unk7F1EB470();
     // Called while the wave is being placed: its owner, position and shield type.
@@ -42,6 +44,7 @@ public:
     const TCHAR *UnkStripped() TSTRIPPED;
 };
 
+inline TBOOL AWalkerShockwave::IsActive() const { return m_fUnk158 != -1.0f; }
 inline const TCHAR *AWalkerShockwave::UnkStripped() { return ""; }
 
 #endif
