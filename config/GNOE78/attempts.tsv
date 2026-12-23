@@ -3607,3 +3607,4 @@ fn_7F1B562C	game/ANetworkEditState	7F1B562C	claude	2026-12-22	nochange	permuter 
 fn_7F0206E8	game/AAnimatableObject	7F0206E8	claude	2026-12-22	matched	the event list is a member of a wrapper type (its destructor's this is a pseudo then)
 fn_7F0210AC	game/AAnimatableObject	7F0210AC	claude	2026-12-22	matched	the event list is a member of a wrapper type (its destructor's this is a pseudo then)
 fn_7F0A8644	game/Unk7F0A8010	7F0A8644	claude	2026-12-22	matched	the empty entry is of a type derived from the entry (its constructor's this is a pseudo then)
+Unk03__31AProjectileCrockerSeekerMissilef	game/AProjectileCrockerSeekerMissile	7F16FBB8	claude	2026-12-22	nochange	VERIFIED with TINT iMask = ~0x293; declared after fDistance and passed as the mask: a local that only holds a constant (DUMMYLOCAL rule); waiting for the owner's decision
