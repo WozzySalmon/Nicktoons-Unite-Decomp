@@ -376,17 +376,19 @@ void ABINKMoviePlayer::Mute(TBOOL a_bMute)
     m_bIsMuted = a_bMute;
 }
 
+// The name is a guess. The conversion of the volume to an integer stays in the
+// loop call below, so loop.c moves it behind the first loop test.
+static inline TFLOAT GetTrackVolume(TFLOAT a_fVolume, TINT a_iMaxVolume)
+{
+    return a_fVolume * a_iMaxVolume;
+}
+
 void ABINKMoviePlayer::SetVolume(TFLOAT a_fVolume)
 {
-    // Near miss (9 of 42): the original converts the volume after the
-    // loop's first test (loop.c hoists the conversion out of the loop) and
-    // has a dead `mr r9,r11` there instead of this `fmr f0,f1`; a float
-    // local for the product gives the placement without either (41 insns).
-    TINT iMaxVolume = 0x10000;
     m_fVolume = a_fVolume;
-    a_fVolume *= iMaxVolume;
+    TFLOAT fVolume = GetTrackVolume(a_fVolume, 0x10000);
     for (TINT i = 0; i < m_hBink->NumTracks; i++)
-        BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], (TINT)a_fVolume);
+        BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], (TINT)fVolume);
 }
 
 void *BinkAlloc(TUINT a_uiSize)

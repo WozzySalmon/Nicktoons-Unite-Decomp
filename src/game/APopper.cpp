@@ -80,6 +80,14 @@ static inline void PlayAnimationOnce(ANTWorldEntityAnimated *a_pEntity, const TP
         a_pEntity->m_pAnimD0->PlayAnimation(a_rName);
 }
 
+// The name is a guess. The constructor calls it before its first ANTCharEntity
+// pointer (this decides which stores its loads are scheduled across).
+static inline void SetMotorSpeeds(ANTCharEntity *a_pChar, TFLOAT a_fSpeed158, TFLOAT a_fSpeed15C)
+{
+    a_pChar->m_fUnk158 = a_fSpeed158;
+    a_pChar->m_fUnk15C = a_fSpeed15C;
+}
+
 APopper::APopper()
     : AEnemy(lbl_801971B8)
 {
@@ -92,9 +100,8 @@ APopper::APopper()
     Unk7F07A5C4(0);
     Unk7F082B04(TVector4(0.65f, 1.2f, 0.65f, 1.0f));
     FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    SetMotorSpeeds(this, 1.0f, 1.0f);
     ANTCharEntity *pChar = this;
-    pChar->m_fUnk158 = 1.0f;
-    pChar->m_fUnk15C = 1.0f;
     pChar->m_iUnk17C = TUnk80195B70::ms_pSingleton->m_pUnk0->m_iUnk0;
     m_iUnk180 = pChar->m_iUnk17C;
     FindComponent<AMotorComponent>()->Unk13(0.6f);

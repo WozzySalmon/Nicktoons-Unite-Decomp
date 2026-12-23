@@ -605,15 +605,16 @@ void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
     }
 
     // The walk speed follows the turn towards the behaviour's target.
+    TUnk7F074AC0 &rComponents = m_oComponents;
     TFLOAT fSpeed;
-    if (m_oComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
+    if (rComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
         TVector4 vTarget;
         TVector4 vDir;
         TVector4 vFace;
         TVector4 vCross;
         ANTCharEntity *pChar = this;
         vFace = pChar->Unk7F084050();
-        m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+        rComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
         vDir = vTarget - GetTranslation();
         vDir.NormaliseXZ();
         TFLOAT fAngle = vFace.GetAngleBetweenVector(vDir);
@@ -697,7 +698,9 @@ void AWalker::Unk7F0F53E4()
                 TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s05")));
         else
             pGhost = TNULL;
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4380Default(0xF, vTarget, lbl_8012EEC0, pGhost)
+        // CONSTLOCAL: The name is a guess.
+        TINT iOne = 1;
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, TNULL, iOne)
             ->m_oComponents.m_pUnk14->Unk7F1B8318();
     }
 }

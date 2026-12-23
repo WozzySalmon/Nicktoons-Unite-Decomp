@@ -2768,14 +2768,18 @@ void APlayerEntity::Unk7F0A2940(ANTWorldEntity *a_pSender)
         return;
     TINT iTokens = TUnk80195D1C::ms_pSingleton->Unk7F1C77F8(static_cast<APlayerEntity *>(a_pSender)->m_iUnk314);
     TUnk8019599CEntry *pTokens = TUnk8019599C::ms_pSingleton->m_pUnk2C;
-    if (iTokens < (TINT)pTokens->m_pUnk14)
-        iTokens = Unk7F1AAE10(iTokens / 2, iTokens);
-    else
-        iTokens = Unk7F1AAE10(pTokens->m_iUnk10, (TINT)pTokens->m_pUnk14);
-    TINT iLost = iTokens;
-    TUnk80195D1C::ms_pSingleton->Unk7F1C779C(static_cast<APlayerEntity *>(a_pSender)->m_iUnk314, iLost);
+    TINT iMin;
+    TINT iMax = (TINT)pTokens->m_pUnk14;
+    if (iTokens < iMax) {
+        iMin = iTokens / 2;
+        iMax = iTokens;
+    } else {
+        iMin = pTokens->m_iUnk10;
+    }
+    iTokens = Unk7F1AAE10(iMin, iMax);
+    TUnk80195D1C::ms_pSingleton->Unk7F1C779C(static_cast<APlayerEntity *>(a_pSender)->m_iUnk314, iTokens);
     TVector4 vOffset;
-    for (TINT i = 0; i < iLost; i++) {
+    for (TINT i = 0; i < iTokens; i++) {
         ANTWorldEntity *pToken = ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickToken::ms_oClass);
         pToken->Unk7F083FF4(Unk7F083F24());
         pToken->Unk7F084118(GetTranslation() + TVector4::VEC_NEGY);

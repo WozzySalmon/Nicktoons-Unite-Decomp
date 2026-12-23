@@ -768,9 +768,10 @@ void AJellyFishHarvester::Unk7F07C2F0(TINT a_iUnk)
         TVector4 vTarget;
         TVector4 vFacing;
         TVector4 vSide;
-        m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+        TUnk7F074AC0 &rComponents = m_oComponents;
+        rComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
         v = vTarget - GetTranslation();
-        v = ((AJellyFishHarvesterBehaviour *)m_oComponents.GetBehaviour())->Unk7F0E7C08();
+        v = ((AJellyFishHarvesterBehaviour *)rComponents.GetBehaviour())->Unk7F0E7C08();
         v -= GetTranslation();
         v.NormaliseXZ();
         vFacing = Unk7F084050();

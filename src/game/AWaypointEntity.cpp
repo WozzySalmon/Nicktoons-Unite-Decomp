@@ -37,13 +37,14 @@ static inline TPString8 GetWaypointName(const ANTWorldEntity &a_rEntity)
 
 void AWaypointEntity::Unk7F084654()
 {
-    TINT i = GetWaypointName(*this).GetString8().Length();
+    TINT iLength = GetWaypointName(*this).GetString8().Length();
     const TCHAR *szName = GetWaypointName(*this).GetString();
 
     TCHAR acName[0x100];
 
     TINT iLast = -1;
 
+    TINT i = iLength;
     for (; i > 1; i--) {
         TUINT8 c = szName[i];
         if ((TUINT)(c - '1') <= 8)

@@ -113,17 +113,6 @@ void AFrontEndMovieState::Unk26()
 {
 }
 
-// NonMatching (one instruction short): in case 0 the original sets up a new
-// zero (li r10) for the m_bSkip and m_bUnk50 stores; here GCC reuses the
-// switch value, known to be 0 there (CSE follows the jump into the case).
-// The original does reuse it for the string release in the shared tail,
-// so it's not a compiler difference: 3.5 to 3.9.3 all give this code, and
-// only -fno-cse-follow-jumps gives a fresh zero (but then the switch value
-// isn't kept in r31). AWaterMesh::Create (src/game/AWaterShader.cpp) has
-// the same problem. Tried: the stores in every order, m_iStep++, the switch
-// on a local, `return TTRUE` instead of `break`, an if/else, inline setters
-// (SetFlag, SetVisible, a setter for m_bUnk50), bool members and
-// true/false.
 TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     AFrontEndState::OnUpdate(a_fDeltaTime);
@@ -196,7 +185,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
         m_bSkip = TFALSE;
         TUnk7F0115C4::ms_pSingleton->Shutdown();
         TUnk7F0115C4::ms_pSingleton->PushState(new AFrontEndSplashState());
-        break;
+        return TTRUE;
     }
 
     return TTRUE;

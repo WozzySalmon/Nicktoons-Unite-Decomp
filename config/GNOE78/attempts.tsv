@@ -3699,3 +3699,18 @@ get_next_token__14TFileLexerUTF8	game/LexerT	7F2B71F8	gpt-6.3-astra	2026-12-22	n
 skipWhiteSpace__14TFileLexerUTF8Pi	game/LexerT	7F2B8F04	gpt-6.3-astra	2026-12-22	nochange	noreg 9 -> 9: false local for Push, SetBit/Set on EOF: worse
 MakeLower__8TString8	toshi/TString	7F2A0BF4	claude	2026-12-22	nochange	two returns (if (m_pBuffer) { call; return *this; } return *this;) give 11 -> 1, right length and lwz r0 + mr r3,r0: jump1 hoists the null path's r3 = this above the test, so r3 conflicts with the buffer pseudo; left: the beq lands after the last mr r3,r31 (the hoisted copy is removed by reload_cse), the original's before it. Early return forms: 11
 MakeUpper__8TString8	toshi/TString	7F2A0BB4	claude	2026-12-22	nochange	two returns (if (m_pBuffer) { call; return *this; } return *this;) give 11 -> 1, right length and lwz r0 + mr r3,r0: jump1 hoists the null path's r3 = this above the test, so r3 conflicts with the buffer pseudo; left: the beq lands after the last mr r3,r31 (the hoisted copy is removed by reload_cse), the original's before it. Early return forms: 11
+Unk7F084654__15AWaypointEntity	game/AWaypointEntity	7F1AB764	gpt-6.3-astra	2026-12-23	matched	4 -> 0: length saved in iLength, loop counter i declared right before the loop
+fn_7F0A2940	game/APlayerEntity	7F0A2940	gpt-6.3-astra	2026-12-23	matched	8 -> 0: bounds chosen first (iMin/iMax), one random call, iTokens reused for result, deduction and loop
+Unk7F07C2F0__19AJellyFishHarvesteri	game/AJellyFishHarvester	7F0E6958	gpt-6.3-astra	2026-12-23	matched	8 -> 0: TUnk7F074AC0 &rComponents = m_oComponents before both GetBehaviour() calls (pointer flag, alias dependencies)
+Unk7F07C86C__7AWalkerf	game/AWalker	7F0F4E30	gpt-6.3-astra	2026-12-23	matched	3 -> 0: rComponents reference declared before the target check
+Unk7F0F53E4__7AWalker	game/AWalker	7F0F53E4	gpt-6.3-astra	2026-12-23	matched	9 -> 0: direct Unk7F0C4380 call with a marked CONSTLOCAL iOne; 12 shared wrapper forms (for AVlad, AFleabotBoss and this) don't replace it
+fn_7F00793C	game/AFrontEndMovieState	7F00793C	gpt-6.3-astra	2026-12-23	matched	3 -> 0: return TTRUE at the end of case 5
+SetVolume__16ABINKMoviePlayerf	game/ABINKMoviePlayer	7F052524	gpt-6.3-astra	2026-12-23	matched	9 -> 0: inline GetTrackVolume(volume, 0x10000), product in its own float; the dead mr r9,r11 is rs6000's floatsidf2_loadaddr scratch, not source
+__7APopper	game/APopper	7F103290	gpt-6.3-astra	2026-12-23	matched	11 -> 0: SetMotorSpeeds(this, ..) inline before pChar is declared
+Unk7F11FFF4__11AAbilityPod	game/Unk7F11C6BC	7F11FFF4	gpt-6.3-astra	2026-12-23	nochange	13 -> 13: iterator construction, key conversion, defaulted start, named comparator
+Unk7F1C0EC0__15AZombieSchedulei	game/AZombieSchedule	7F1A78C4	gpt-6.3-astra	2026-12-23	nochange	9 -> 9: named goal 100, outer offset vector 196
+SetGoalWaypoint__12AAINavigatorP11AAIWaypointPC8TVector4	game/AAINavigator	7F1BCD08	gpt-6.3-astra	2026-12-23	nochange	5 -> 4 only by storing the flag as the move type (not kept); TBOOL tests, helpers and setters: no
+fn_7F1B4F58	game/AAINodeHash	7F1B4F58	gpt-6.3-astra	2026-12-23	nochange	6 -> 6: row reference, array pointer, dereferenced row; the +8 grouping is there in the first RTL
+fn_7F055CD0	game/TUnk7F055728	7F055CD0	gpt-6.3-astra	2026-12-23	nochange	2 -> 2: mixed member writes, per-channel inline conversion, alpha setter by reference
+fn_7F0BE2BC	game/AEnemy	7F0BE2BC	gpt-6.3-astra	2026-12-23	nochange	13 -> 13: flag setter, motor/health getters, final call in both paths; CSE1 shares the zero
+MakeLower__8TString8	toshi/TString	7F2A0BF4	gpt-6.3-astra	2026-12-23	nochange	1/16 form confirmed, target label still after the last copy; result variable and inline forms lose the r3 conflict
