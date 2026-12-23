@@ -620,6 +620,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   reference (fn_7F078188). An `operator[]` or a named pointer gives the other
   order. A shared constant that `tools/constlocals.py` "fixes" can be only a
   symptom of this: it changes the loop pass's budget.
+- **A stray copy of a saved address before a loop (`mr r26,r30`), with the
+  loop counter taking the freed register,** was one `TINT i` shared by the
+  function's two loops (fn_7F0A81DC: 171 differ -> 0). The counter's register
+  is the same in both loops of the original. Try `tools/varmerge.py` first;
+  here it missed it until the last line used the items accessor too.
 - **The slot a late temporary takes shows which locals' block has ended.** In
   fn_7F0777E4 the last call's return value reuses the slot of a saved vector:
   the saved vectors were in the `else` of the early-return test above.

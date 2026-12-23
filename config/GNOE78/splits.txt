@@ -1162,6 +1162,7 @@ game/Unk7F0A8010.cpp:
 	.vmtext     start:0x7F0A8010 end:0x7F0A87F4
 	.ctors      start:0x7F314AA4 end:0x7F314AA8
 	.rodata     start:0x800592E0 end:0x80059370
+	.sbss       start:0x8019739C end:0x801973A0
 
 game/ASandy.cpp:
 	.vmtext     start:0x7F0A87F4 end:0x7F0A9A08

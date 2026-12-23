@@ -87,14 +87,15 @@ void TUnk7F0A8010::Unk7F0A81DC()
 
     ANTCharEntity *apTargets[4];
     TINT iCount = 0;
-    for (TINT i = 0; i < Unk7F0A7104(); i++) {
+    TINT i;
+    for (i = 0; i < Unk7F0A7104(); i++) {
         apTargets[iCount] = m_aEntries[i].m_pTarget;
         iCount++;
         m_aEntries[i].m_vPosition = m_pPlayer->m_vTranslation + vForward;
         vForward.RotateY(fStep);
     }
 
-    for (TINT i = 0; i < Unk7F0A7104(); i++) {
+    for (i = 0; i < Unk7F0A7104(); i++) {
         TVector4 vWanted;
         TVector4 vDirection;
         vWanted = GetEntries()[i].m_vPosition - m_pPlayer->m_vTranslation;
@@ -113,7 +114,7 @@ void TUnk7F0A8010::Unk7F0A81DC()
             fBest = fDot;
             iBest = j;
         }
-        m_aEntries[i].m_pTarget = apTargets[iBest];
+        GetEntries()[i].m_pTarget = apTargets[iBest];
         apTargets[iBest] = TNULL;
     }
 }

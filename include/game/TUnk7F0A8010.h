@@ -10,9 +10,9 @@ class APlayerEntity;
 
 // The 0xA0-byte object a player allocates (APlayerEntity's 0x51C): a count at
 // 0x0 and 0x20-byte entries from 0x10, one per character it has been asked
-// to look at. Its constructor and functions are in game/Unk7F0A8010.cpp,
-// which is still the original's code; only Unk7F0A7104 is in the player's
-// unit (an inline function that GCC wrote there).
+// to look at. Its constructor and functions are in game/Unk7F0A8010.cpp;
+// only Unk7F0A7104 is in the player's unit (an inline function that GCC
+// wrote there).
 // One of the four slots at 0x10: the target at 0x0 and the position it was
 // given at 0x10 (0x20 bytes; the constructor, fn_7F0A87BC, clears the target).
 struct TUnk7F0A8010Entry {
