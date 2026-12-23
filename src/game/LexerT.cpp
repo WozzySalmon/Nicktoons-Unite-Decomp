@@ -629,11 +629,11 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                 return;
             }
             if (peek(0) == '*' && peek(1) == '/') {
+                advance(2);
                 iDepth--;
-                advance(2);
             } else if (peek(0) == '/' && peek(1) == '*') {
-                iDepth++;
                 advance(2);
+                iDepth++;
             } else {
                 if (peek(0) == '\n')
                     m_iLine++;
