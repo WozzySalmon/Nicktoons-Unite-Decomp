@@ -703,7 +703,8 @@ def search(a, text, begin, end, body, past):
             todo.append((label, edits, b))
     small = trim(text, begin, end)
     k = small.find(text[begin - 1:end])
-    full, base = sweep(a.unit, a.func, [text, small if k >= 0 else text], a.j)
+    helped = lambda src, at, b: with_helpers(src, at) if re.search(r"\bMut(?:Items|Get|Ref)\(", b) else src
+    full, base = sweep(a.unit, a.func, [helped(text, begin, body), helped(small, k + 1, body) if k >= 0 else text], a.j)
     if k >= 0 and full and base == full:
         make_try = lambda b: helped(small[:k + 1] + b + small[k + 1 + end - begin:], k + 1, b)
     else:

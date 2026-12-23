@@ -763,11 +763,12 @@ TINT AGndMotorComponent::Unk7F0B957C(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
 TINT AGndMotorComponent::Unk7F0B9AEC(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime)
 {
     TUnk7F1ACC00 *pJump = &m_oJump;
-    if (m_oJump.m_iUnk3C == 0) {
+    if (pJump->m_iUnk3C == 0) {
         TVector4 vUnk(0.0f, m_fUnk70 * m_fUnk104, 0.0f, 1.0f);
         const TVector4 &rcPos = GetOwner()->m_vTranslation;
         TVector4 vGoal = a_rcGoal.GetGoal();
-        pJump->Unk7F1ACD90(vUnk, rcPos, vGoal, TMath::Min(rcPos.y, vGoal.y) - 1.6f);
+        TFLOAT fMinY = TMath::Min(rcPos.y, vGoal.y) - 1.6f;
+        pJump->Unk7F1ACD90(vUnk, rcPos, vGoal, fMinY);
         pJump->m_fUnk38 = 0.8f;
         m_vUnk20 = vGoal - GetOwner()->m_vTranslation;
         m_vUnk20.NormaliseXZ();

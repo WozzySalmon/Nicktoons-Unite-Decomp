@@ -963,12 +963,7 @@ void TUnk80195960::Unk7F0730D4(const TVector4 &a_rcVec)
 
 TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
 {
-    ANamedAnimationSet *pSet = TNULL;
-    {
-        TRef<ANamedAnimationSet> oSet;
-        oSet = m_pUnk51C->m_oUnk18.m_pNamedAnimationSet;
-        pSet = oSet.Get();
-    }
+    ANamedAnimationSet *pSet = m_pUnk51C->m_oUnk18.GetNamedAnimationSet();
     TBOOL bHasAnimation = 0;
     TINT iCount = pSet->Unk7F024040();
     for (TINT i = 0; i < iCount; i++) {
@@ -979,15 +974,13 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
         TBOOL bFoundName = 0;
         TINT16 iNames;
         {
-            TRef<AModelInstance> oModel;
-            oModel = m_pUnk51C->GetModelInstance();
+            TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
             iNames = ((TUnk7F05BBACNames *)oModel->Unk7F05BBAC())->m_iCount;
         }
         for (TINT i = 0; i < iNames; i++) {
             TBOOL bMatch;
             {
-                TRef<AModelInstance> oModel;
-                oModel = m_pUnk51C->GetModelInstance();
+                TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
                 const TUINT8 *pEntry = ((TUnk7F05BBACNames *)oModel->Unk7F05BBAC())->m_ppNames[i];
                 const TString8 *pString = a_rName.GetPtr() ? &a_rName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
                 const TCHAR *szName = pString->m_pBuffer;
@@ -1004,8 +997,7 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
         pSet->Unk7F023B6C(m_pUnk520);
         TUnk7F022F6C *pAnimation = m_pUnk520;
         {
-            TRef<AModelInstance> oModel;
-            oModel = m_pUnk51C->GetModelInstance();
+            TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
             pAnimation->Unk7F02322C((TPString8 *)&a_rName, oModel->Unk7F05BBAC(), *(const TUnk7F023748 *)&lbl_800E8B40);
         }
         pSet->Unk7F023B34(m_pUnk520);
