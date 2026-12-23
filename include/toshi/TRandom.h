@@ -54,6 +54,16 @@ public:
         return (a_fUpper - a_fLower) * GetFloat() + a_fLower;
     }
 
+    // GetFloatMinMax with the bounds by reference (the name is a guess): the
+    // particle emitters' code only matches with this one, and most other
+    // code only with the one above.
+    TFLOAT GetFloatBetween(const TFLOAT &a_rfLower, const TFLOAT &a_rfUpper)
+    {
+        TFLOAT fLower = a_rfLower;
+        TFLOAT fUpper = a_rfUpper;
+        return fLower + (fUpper - fLower) * GetFloat();
+    }
+
     // (a_fUpper - a_fLower) times a random float in [0, 1): GetFloatMinMax
     // without adding a_fLower (AEnemy's pickup-drop roll, fn_7F0BE5E0).
     TFLOAT GetFloatRange(TFLOAT a_fLower, TFLOAT a_fUpper)

@@ -63,7 +63,7 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     if (fMin == fMax)
         vDirection *= fMin;
     else
-        vDirection *= fMin + (fMax - fMin) * pRandom->GetFloat();
+        vDirection *= pRandom->GetFloatBetween(fMin, fMax);
     pParticle->m_vUnk20 = vDirection;
 
     vPosition += vDirection * a_fUnused;
@@ -80,16 +80,16 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
         pParticle->SetUnk10(vRandom);
     }
 
-    TFLOAT fMinSize = m_pUnkC->m_pUnk4->m_afSize[0];
-    TFLOAT fMaxSize = m_pUnkC->m_pUnk4->m_afSize[1];
-    pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMinSize, fMaxSize);
+    fMin = m_pUnkC->m_pUnk4->m_afSize[0];
+    fMax = m_pUnkC->m_pUnk4->m_afSize[1];
+    pParticle->m_fUnk5C = pRandom->GetFloatBetween(fMin, fMax);
 
-    TFLOAT fMinLife = m_pUnkC->m_pUnk4->m_afLifeTime[0];
-    TFLOAT fMaxLife = m_pUnkC->m_pUnk4->m_afLifeTime[1];
-    if (fMinLife == -1.0f && fMaxLife == -1.0f)
-        pParticle->m_fLifeTime = fMaxLife;
+    fMin = m_pUnkC->m_pUnk4->m_afLifeTime[0];
+    fMax = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+    if (fMin == -1.0f && fMax == -1.0f)
+        pParticle->m_fLifeTime = fMax;
     else
-        pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMaxLife);
+        pParticle->m_fLifeTime = pRandom->GetFloatBetween(fMin, fMax);
 
     TINT iIndex;
     if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == TTRUE)
@@ -98,15 +98,15 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
         iIndex = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
     pParticle->m_iUnk60 = iIndex;
 
-    TFLOAT fMinAngle = m_pUnkC->m_pUnk4->m_afInitAngle[4];
-    TFLOAT fMaxAngle = m_pUnkC->m_pUnk4->m_afInitAngle[5];
-    TFLOAT fScale = fMinAngle + (fMaxAngle - fMinAngle) * pRandom->GetFloat();
+    fMin = m_pUnkC->m_pUnk4->m_afInitAngle[4];
+    fMax = m_pUnkC->m_pUnk4->m_afInitAngle[5];
+    TFLOAT fScale = pRandom->GetFloatBetween(fMin, fMax);
     // A sprite turns only about z: x and y stay 0.
     pParticle->SetAngles(0.0f, 0.0f, fScale);
 
-    TFLOAT fMinSpeed = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[4];
-    TFLOAT fMaxSpeed = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[5];
-    TFLOAT fRotation = fMinSpeed + (fMaxSpeed - fMinSpeed) * pRandom->GetFloat();
+    fMin = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[4];
+    fMax = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[5];
+    TFLOAT fRotation = pRandom->GetFloatBetween(fMin, fMax);
     pParticle->SetAngularSpeed(0.0f, 0.0f, fRotation);
 
     TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiUnk74;

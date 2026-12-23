@@ -1361,3 +1361,22 @@ What finally matched the particle batch writers (TUnk7F2220F8::Unk15,
   call in each side** (a stored result, an assignment, a `return` with
   shared code). A block that ends in a call gets a `(use (const_int 0))`
   from flow, which the other side (ending in a jump) lacks.
+
+## A float copied before a branch and used only on one side (`fmr f29,f31`)
+
+- **`fmr fY,fX` next to the load, the test and one side using `fX`, the
+  other side (often past a call) using `fY`:** the value is a local passed
+  by reference to an inline that copies it (`GetFloatBetween(const TFLOAT
+  &lo, const TFLOAT &hi) { TFLOAT fLower = lo; ... }`). Three things are
+  needed, and a written copy (`fY = fX;`) always folds:
+  1. by reference: the local is memory for the first cse pass, so its load
+     and its uses stay separate registers;
+  2. gcse's copy propagation runs twice and goes one step back each time;
+     the inline's own copy uses up one step, so the other side stops at the
+     local instead of the loaded register;
+  3. the register the test uses must be used later than the local (cse.c
+     swaps the load and the copy otherwise): on the other side of the
+     branch (AParticleEmitter::Unk3's `1.0f / fMin`), or because the
+     function reuses the variable for later ranges (the sprite and mesh
+     emitters' `fMin`/`fMax`, one pair for speed, size, life time, angle
+     and spin). With a variable of its own there is no copy.

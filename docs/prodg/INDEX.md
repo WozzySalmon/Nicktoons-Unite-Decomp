@@ -16,7 +16,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1578 | 98.5 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 426 | 27.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
-| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1363 | 85.6 KB | Inline helpers/getters/setters, call arguments, references, and return values |
+| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1382 | 86.7 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1356 | 86.5 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
@@ -724,6 +724,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1280` — a value the loop pass hoists later than the original: an inline's parameter copies come after all its arguments' code (`process_reg_param`); pass the object (camera), not the computed row, so the copy comes first
 - `inlines_calls_args.md:1323` — a loop writing vertices: unreduced `slwi` index (inline setter), doubled `ble` (extra `if` around a `for`), `slwi` + `clrlwi 16` + `rlwinm 16,29` (TUINT16 count helper), stack slot order of hoisted addresses, `fmr f1` first (float parameter first)
 - `inlines_calls_args.md:1351` — a `cmpwi`/`fcmpu` with no branch after it: branches emptied after flow (an unused next value), or merged; identical calls merge only when something follows them
+- `inlines_calls_args.md:1365` — `fmr fY,fX` (or `mr`) before a branch, one side using each: a local passed by const reference to an inline that copies it, and the variable reused later (GetFloatBetween, the emitters' fMin/fMax)
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 

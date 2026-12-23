@@ -69,7 +69,7 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
     if (fMin == fMax)
         vDirection *= fMin;
     else
-        vDirection *= fMin + (fMax - fMin) * pRandom->GetFloat();
+        vDirection *= pRandom->GetFloatBetween(fMin, fMax);
     pParticle->m_vUnk20 = vDirection;
 
     vPosition += vDirection * a_fUnused;
@@ -86,22 +86,22 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
         pParticle->SetUnk10(vRandom);
     }
 
-    TFLOAT fMinSize = m_pUnkC->m_pUnk4->m_afSize[0];
-    TFLOAT fMaxSize = m_pUnkC->m_pUnk4->m_afSize[1];
-    pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMinSize, fMaxSize);
+    fMin = m_pUnkC->m_pUnk4->m_afSize[0];
+    fMax = m_pUnkC->m_pUnk4->m_afSize[1];
+    pParticle->m_fUnk5C = pRandom->GetFloatBetween(fMin, fMax);
 
-    TFLOAT fMinLife = m_pUnkC->m_pUnk4->m_afLifeTime[0];
-    TFLOAT fMaxLife = m_pUnkC->m_pUnk4->m_afLifeTime[1];
-    if (fMinLife == -1.0f && fMaxLife == -1.0f)
-        pParticle->m_fLifeTime = fMaxLife;
+    fMin = m_pUnkC->m_pUnk4->m_afLifeTime[0];
+    fMax = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+    if (fMin == -1.0f && fMax == -1.0f)
+        pParticle->m_fLifeTime = fMax;
     else
-        pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMaxLife);
+        pParticle->m_fLifeTime = pRandom->GetFloatBetween(fMin, fMax);
 
     TFLOAT fMinScale = m_pUnkC->m_pUnk4->m_afInitAngle[4];
     TFLOAT fMaxScale = m_pUnkC->m_pUnk4->m_afInitAngle[5];
-    TFLOAT fScale1 = fMinScale + (fMaxScale - fMinScale) * pRandom->GetFloat();
-    TFLOAT fScale2 = fMinScale + (fMaxScale - fMinScale) * pRandom->GetFloat();
-    TFLOAT fScale3 = fMinScale + (fMaxScale - fMinScale) * pRandom->GetFloat();
+    TFLOAT fScale1 = pRandom->GetFloatBetween(fMinScale, fMaxScale);
+    TFLOAT fScale2 = pRandom->GetFloatBetween(fMinScale, fMaxScale);
+    TFLOAT fScale3 = pRandom->GetFloatBetween(fMinScale, fMaxScale);
     if (pParticle->m_uiUnk68 & 1) {
         pParticle->m_vUnk40.z = fScale3;
     } else if (!(pParticle->m_uiUnk68 & 4)) {
@@ -110,15 +110,15 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
         pParticle->m_vUnk40.z = fScale3;
     }
 
-    TFLOAT fRotMin1 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[0];
-    TFLOAT fRotMax1 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[1];
+    fMin = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[0];
+    fMax = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[1];
     TFLOAT fRotMin2 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[2];
     TFLOAT fRotMax2 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[3];
     TFLOAT fRotMin3 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[4];
     TFLOAT fRotMax3 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[5];
-    TFLOAT fRot1 = fRotMin1 + (fRotMax1 - fRotMin1) * pRandom->GetFloat();
-    TFLOAT fRot2 = fRotMin2 + (fRotMax2 - fRotMin2) * pRandom->GetFloat();
-    TFLOAT fRot3 = fRotMin3 + (fRotMax3 - fRotMin3) * pRandom->GetFloat();
+    TFLOAT fRot1 = pRandom->GetFloatBetween(fMin, fMax);
+    TFLOAT fRot2 = pRandom->GetFloatBetween(fRotMin2, fRotMax2);
+    TFLOAT fRot3 = pRandom->GetFloatBetween(fRotMin3, fRotMax3);
     if (pParticle->m_uiUnk68 & 1) {
         pParticle->m_vUnk30.z = fRot3;
     } else if (!(pParticle->m_uiUnk68 & 4)) {

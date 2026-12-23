@@ -380,10 +380,12 @@ void AParticleEmitter::Unk3()
 {
     TFLOAT fMin = m_pUnkC->m_pUnk4->m_afEmitRate[0];
     TFLOAT fMax = m_pUnkC->m_pUnk4->m_afEmitRate[1];
-    if (fMin != fMax)
-        m_pUnkC->m_fUnk80 = 1.0f / ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
-    else
+    if (fMin != fMax) {
+        TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
+        m_pUnkC->m_fUnk80 = 1.0f / rRandom.GetFloatBetween(fMin, fMax);
+    } else {
         m_pUnkC->m_fUnk80 = 1.0f / fMin;
+    }
     m_pUnkC->m_vUnk90 = m_pUnkC->m_pUnk0->m_vDirection;
 }
 
