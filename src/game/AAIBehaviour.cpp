@@ -130,6 +130,16 @@ TVector4 AAIBehaviour::Unk7F1B7858(TFLOAT a_fDeltaTime)
     return vOut;
 }
 
+// Claims the slot a_iIndex around player a_iPlayer for a_pOwner, or a free
+// one; a_rDirection gets its direction. Returns the slot, -1 when all are
+// taken. (The name is a guess; written out, the call doesn't keep the
+// direction's address in a register as the original does.)
+static inline TINT ClaimSlot(TUnk80195D14 *a_pPlayers, TINT a_iPlayer, TVector4 &a_rDirection, TINT a_iIndex,
+                             void *a_pOwner, TFLOAT a_fTime)
+{
+    return a_pPlayers->m_aUnk60[a_iPlayer].Unk7F095A74(&a_rDirection, a_iIndex, a_pOwner, a_fTime);
+}
+
 TVector4 AAIBehaviour::Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance)
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
@@ -156,7 +166,7 @@ TVector4 AAIBehaviour::Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDista
         TINT iRange = Unk7F1C7450(pPlayers, iFound, &((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x);
         TFLOAT fRadius = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(lbl_80195CC8, lbl_80195CCC);
         TVector4 vDir;
-        if (pPlayers->m_aUnk60[iFound].Unk7F095A74(&vDir, iRange, m_pUnk0C, fRadius) != -1) {
+        if (ClaimSlot(pPlayers, iFound, vDir, iRange, m_pUnk0C, fRadius) != -1) {
             m_iUnkD4 = iFound;
             if (a_ppPlayer != TNULL)
                 *a_ppPlayer = pPlayers->GetPlayer(iFound);
@@ -164,7 +174,7 @@ TVector4 AAIBehaviour::Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDista
             TMatrix44::RotateVector(vDir, oMatrix, vDir);
             if (a_pfDistance != TNULL) {
                 vDir.Normalise();
-                vDir.Multiply(*a_pfDistance);
+                vDir *= *a_pfDistance;
                 return ((ANTWorldEntity *)pPlayer)->m_vTranslation + vDir;
             }
             if (m_pUnk24.IsEmpty() == 0)

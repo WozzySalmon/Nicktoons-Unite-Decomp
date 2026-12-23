@@ -620,6 +620,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   reference (fn_7F078188). An `operator[]` or a named pointer gives the other
   order. A shared constant that `tools/constlocals.py` "fixes" can be only a
   symptom of this: it changes the loop pass's budget.
+- **Some conditions' temporaries keep their stack slots busy and later ones
+  don't:** an `else if` chain holds every earlier condition's temporaries, a
+  separate `if (...) { ...; continue; }` frees them (ASSeqController's eight
+  name checks: identical in form, the last two are separate `if`s).
+- **A branch that skips a shared null test:** `p = Find(x); if (p == TNULL) p =
+  Play(x);` with `Find` an inline that returns the value; one inline that does
+  both and sets a reference parameter keeps the test (fn_7F0A1DC0).
 - **A stray copy of a saved address before a loop (`mr r26,r30`), with the
   loop counter taking the freed register,** was one `TINT i` shared by the
   function's two loops (fn_7F0A81DC: 171 differ -> 0). The counter's register

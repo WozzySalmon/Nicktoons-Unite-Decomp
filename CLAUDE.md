@@ -44,6 +44,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 - `tools/twins.py [FUNC...] [--diff]` finds the same function in Volcano
   Island's build (same engine and compiler): source to copy if it matches
   there, else a second compilation of nearly the same source.
+- `tools/mutate.py UNIT FUNC` tries hundreds of small real rewrites of one
+  function (shared loop counters, block scope, a value in its own local,
+  moved declarations, `if`/`else` forms), then pairs of the best, in seconds.
+  Run it early; read a match before using it.
 - Log every real try at a function in the attempts log, including failures:
   `tools/attempts.py add FUNCTION claude matched|closer|nochange|rejected|parked "NOTE" [--unit UNIT]`
   (`parked` = given up for now; the note says why and what was tried).

@@ -360,11 +360,6 @@ void ASSeqController::Unk7F23B224(const TCHAR *a_szFileName)
     Unk7F23AE38(m_oTree.Size());
 }
 
-// NonMatching (32 of 610 instructions: stack offsets only). The original keeps
-// the value copies of the dutchmanShip_rig, CalamitousB1-B4 and portal checks
-// busy to the end of the loop body (an inline call there), but the suck and
-// suck02 checks reuse the first copy's slot (0x20, no inline call). One form
-// for all eight checks gives one of the two; see docs/units/game/ASSeqController.md.
 void ASSeqController::Unk7F23B5A0()
 {
     if (m_vecUnk20.Size() != 0)
@@ -449,21 +444,23 @@ void ASSeqController::Unk7F23B5A0()
                 pEntity->Unk7F08461C(0);
                 pEntity->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pEntity, 0);
-            } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck02", -1) == 0) {
+                continue;
+            }
+            if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck02", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorHarvesterSuck::ms_oClass);
                 pEntity->Unk7F08461C(0);
                 pEntity->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pEntity, 0);
-            } else {
-                itActor->GetSecond();
-                if (itActor->GetSecond().m_strMesh.m_iStrLen > 0) {
-                    AActor *pActor = static_cast<AActor *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&AActor::ms_oClass));
-                    if (pActor->Unk7F19D670(itActor->GetSecond().m_strMesh, iActor) == TTRUE) {
-                        Unk7F23AF1C(iActor, pActor, 0);
-                        pActor->Unk7F23A134(itActor->GetSecond().m_strId.m_pBuffer);
-                    } else {
-                        ANTEntityManager::ms_pSingleton->Unk7F0807D8(pActor);
-                    }
+                continue;
+            }
+            itActor->GetSecond();
+            if (itActor->GetSecond().m_strMesh.m_iStrLen > 0) {
+                AActor *pActor = static_cast<AActor *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&AActor::ms_oClass));
+                if (pActor->Unk7F19D670(itActor->GetSecond().m_strMesh, iActor) == TTRUE) {
+                    Unk7F23AF1C(iActor, pActor, 0);
+                    pActor->Unk7F23A134(itActor->GetSecond().m_strId.m_pBuffer);
+                } else {
+                    ANTEntityManager::ms_pSingleton->Unk7F0807D8(pActor);
                 }
             }
         }

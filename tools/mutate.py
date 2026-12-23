@@ -1,0 +1,619 @@
+#!/usr/bin/env python3
+"""Try many small rewrites of one function, then pairs of the best ones.
+
+Usage: tools/mutate.py UNIT FUNC ["FUNC_DEF_START("] [--top N] [-j JOBS]
+                       [--pairs N] [--save DIR] [--list]
+       (UNIT like game/ACrocker, FUNC the name in symbols.txt)
+
+Each rewrite is one that has been the real answer for some function:
+  share   sibling loops use one counter variable (fn_7F0A81DC)
+  scope   a local's block ends right after its last use (fn_7F0777E4)
+  move    a declaration or plain assignment stands earlier or later, or in
+          the nested block that uses it (fn_7F0777E4's fSlope)
+  split   `T x = e;` as `T x; x = e;`, and `join` the reverse (fn_7F078188)
+  local   an argument, operand or returned value gets its own local
+          (fn_7F078188's fPush), `inline` the reverse
+  ref     a repeated `x[i]` through a reference, `unref` the reverse
+  swap    `if (c) A else B` the other way round, `nest` for `a && b`
+  comm    operands of + and * exchanged, comparisons turned round
+  tail    the statement after an if/else written at the end of both branches
+All are compiled with fncmp's --sweep. The singles that changed the code
+without making it much worse are then tried in pairs, and while the best
+result is better than the start, the search goes on from there (--rounds).
+
+It writes nothing in the repo: --save keeps the best candidates' sources.
+READ a match before using it: the rewrites are textual, so one can change
+what the function does (a declaration moved across a store), `__typeof__`
+stands for a type to write out, and vTmp/rTmp need real names. A local that
+holds only a constant or that nothing reads falls under CLAUDE.md's rules.
+"""
+import argparse
+import glob
+import itertools
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+IDENT = r"[A-Za-z_]\w*"
+TYPE = r"(?:const )?(?:unsigned )?" + IDENT + r"(?:::" + IDENT + r")*(?:<[^;=(){}]*>)?(?: const)?(?: ?[*&]+ ?| )"
+DECL = re.compile(r"(" + TYPE + r")(" + IDENT + r")\s*(=\s*(.*)|\((.*)\)|(?:\[[^\]]*\])*)\s*;\s*\Z", re.S)
+FOR = re.compile(r"for \((" + TYPE + r")(" + IDENT + r") = ")
+KEYWORDS = {"return", "delete", "goto", "case", "else", "break", "continue", "throw", "new"}
+
+
+def blank(text):
+    """The text with comments and strings blanked, same length."""
+    return re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'',
+                  lambda m: re.sub(r"[^\n]", " ", m[0]) if m[0][0] == "/" else "\"" + "_" * (len(m[0]) - 2) + "\"",
+                  text, flags=re.S)
+
+
+class Stmt:
+    def __init__(self, kind, start, end):
+        self.kind, self.start, self.end = kind, start, end
+        self.blocks = []  # lists of statements (the braces' inside)
+        self.spans = []  # each block's (start, end) including its braces
+        self.head = None  # (start, end) of the condition
+
+
+class Parser:
+    def __init__(self, text):
+        self.t = text
+        self.bare = []  # bodies without braces
+
+    def skip(self, i):
+        while i < len(self.t) and self.t[i].isspace():
+            i += 1
+        return i
+
+    def close(self, i):
+        pair = {"(": ")", "{": "}", "[": "]"}
+        want = [pair[self.t[i]]]
+        while want:
+            i += 1
+            c = self.t[i]
+            if c in pair:
+                want.append(pair[c])
+            elif c == want[-1]:
+                want.pop()
+        return i
+
+    def block(self, i, end):
+        out = []
+        while (i := self.skip(i)) < end:
+            s = self.stmt(i)
+            out.append(s)
+            i = s.end
+        return out
+
+    def body(self, s, i):
+        i = self.skip(i)
+        if self.t[i] == "{":
+            e = self.close(i)
+            s.blocks.append(self.block(i + 1, e))
+            s.spans.append((i, e + 1))
+            return e + 1
+        inner = self.stmt(i)
+        s.blocks.append([inner])
+        self.bare.append(s.blocks[-1])
+        s.spans.append((i, inner.end))
+        return inner.end
+
+    def stmt(self, i):
+        t = self.t
+        w = re.match(r"\w+", t[i:])
+        w = w[0] if w else ""
+        if t[i] == "{":
+            s = Stmt("block", i, 0)
+            s.end = self.body(s, i)
+            return s
+        if w in ("if", "for", "while", "switch"):
+            s = Stmt(w, i, 0)
+            p = t.index("(", i)
+            e = self.close(p)
+            s.head = (p + 1, e)
+            s.end = self.body(s, e + 1)
+            j = self.skip(s.end)
+            if w == "if" and re.match(r"else\b", t[j:]):
+                s.end = self.body(s, j + 4)
+            return s
+        if w == "do":
+            s = Stmt("do", i, 0)
+            e = self.body(s, i + 2)
+            s.end = t.index(";", e) + 1
+            return s
+        m = re.match(r"(?:case\b[^:;]*(?:::[^:;]*)*|default|" + IDENT + r")\s*:(?!:)", t[i:])
+        if m:
+            return Stmt("label", i, i + m.end())
+        j = i
+        while t[j] != ";":
+            j = self.close(j) + 1 if t[j] in "({[" else j + 1
+        return Stmt("simple", i, j + 1)
+
+
+def split_args(t, a, b):
+    out, d, s = [], 0, a
+    for i in range(a, b):
+        if t[i] in "([{":
+            d += 1
+        elif t[i] in ")]}":
+            d -= 1
+        elif t[i] == "," and d == 0:
+            out.append((s, i))
+            s = i + 1
+    out.append((s, b))
+    return [(x + len(t[x:y]) - len(t[x:y].lstrip()), y - len(t[x:y]) + len(t[x:y].rstrip())) for x, y in out if t[x:y].strip()]
+
+
+class Mutator:
+    def __init__(self, body):
+        self.src = body
+        self.t = blank(body)
+        self.p = Parser(self.t)
+        self.top = self.p.block(0, len(self.t))
+        self.out = []  # (label, [(start, end, text)])
+
+    def add(self, label, *edits):
+        self.out.append((label, sorted(edits)))
+
+    def text(self, s):
+        return self.src[s.start:s.end]
+
+    def uses(self, name, a, b):
+        return [a + m.start() for m in re.finditer(r"(?<![\w.])(?<!->)(?<!::)" + name + r"\b", self.t[a:b])]
+
+    def decl(self, s):
+        if s.kind != "simple":
+            return None
+        m = DECL.match(self.t[s.start:s.end])
+        if not m or m[1].split()[0] in KEYWORDS:
+            return None
+        init = (s.start + m.start(4), s.start + m.end(4)) if m[4] is not None else None
+        return m[1], m[2], init, m[5] is not None
+
+    def lists(self, block=None):
+        block = self.top if block is None else block
+        yield block
+        for s in block:
+            for b in s.blocks:
+                yield from self.lists(b)
+
+    def owner(self, pos, block=None):
+        """The chain of (list, index) from the top down to the statement at pos."""
+        block = self.top if block is None else block
+        for i, s in enumerate(block):
+            if s.start <= pos < s.end:
+                for b in s.blocks:
+                    r = self.owner(pos, b)
+                    if r:
+                        return [(block, i)] + r
+                return [(block, i)]
+        return []
+
+    def run(self):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail"):
+            getattr(self, "do_" + f)()
+        return self.out
+
+    def do_share(self):
+        loops = []
+        for block in self.lists():
+            for s in block:
+                m = FOR.match(self.t[s.start:s.end]) if s.kind == "for" else None
+                if m:
+                    loops.append((s, m))
+        groups = {}
+        for s, m in loops:
+            groups.setdefault((m[1].strip(), m[2]), []).append((s, m))
+        sets = [g for g in groups.values() if len(g) > 2]
+        sets += [[a, b] for a, b in itertools.combinations(loops, 2) if a[1][1].strip() == b[1][1].strip()]
+        sets += [[a] for a in loops]
+        for g in sets:
+            if any(x is not y and x.start < y.end and y.start < x.end for x, _ in g for y, _ in g):
+                continue
+            chains = [self.owner(s.start) for s, _ in g]
+            depth = 0
+            while all(len(c) > depth + 1 for c in chains) and len({(id(c[depth][0]), c[depth][1]) for c in chains}) == 1:
+                depth += 1
+            at = chains[0][depth][0][chains[0][depth][1]].start
+            name = g[0][1][2]
+            edits = [(at, at, f"{g[0][1][1].rstrip()} {name}; ")]
+            for s, m in g:
+                a = s.start + m.start(1)
+                edits.append((a, s.start + m.end(2), name))
+                if m[2] != name:
+                    edits += [(u, u + len(m[2]), name) for u in self.uses(m[2], s.start + m.end(2), s.end)]
+            self.add(f"share {name} ({'+'.join(m[2] for _, m in g)})", *edits)
+
+    def do_scope(self):
+        for block in self.lists():
+            for a, s in enumerate(block):
+                d = self.decl(s)
+                if not d:
+                    continue
+                for b in range(a, len(block) - 1):
+                    names = [self.decl(x)[1] for x in block[a:b + 1] if self.decl(x)]
+                    if any(x.kind == "label" for x in block[a:b + 1]):
+                        break
+                    if any(self.uses(n, block[b].end, block[-1].end) for n in names):
+                        continue
+                    self.add(f"scope {d[1]}..{b - a}", (s.start, s.start, "{ "), (block[b].end, block[b].end, " }"))
+
+    def writes(self, s):
+        x = self.t[s.start:s.end]
+        w = set(re.findall(r"(" + IDENT + r")(?:\.\w+|\[[^\]]*\])*\s*(?:[-+*/|&^]|<<|>>)?=(?!=)", x))
+        w |= set(re.findall(r"(?:\+\+|--)\s*(" + IDENT + r")", x)) | set(re.findall(r"(" + IDENT + r")\s*(?:\+\+|--)", x))
+        w |= set(re.findall(r"&\s*(" + IDENT + r")", x)) | set(re.findall(r"\b(" + IDENT + r")\.\w+\(", x))
+        d = self.decl(s)
+        return w | ({d[1]} if d else set())
+
+    def do_move(self):
+        for block in self.lists():
+            for a, s in enumerate(block):
+                if s.kind != "simple" or re.match(r"(?:return|break|continue|goto)\b", self.t[s.start:]):
+                    continue
+                txt = self.t[s.start:s.end]
+                call = bool(re.search(r"\w\s*\((?!\s*T\w+\s*\))", txt))
+                mem = "->" in txt or "m_" in txt or "[" in txt or "*" in txt
+                names, mine = set(re.findall(IDENT, txt)), self.writes(s)
+                d = self.decl(s)
+                for step in (-1, 1):
+                    b = a + step
+                    while 0 <= b < len(block) and abs(b - a) < 12:
+                        o = block[b]
+                        ot = self.t[o.start:o.end]
+                        if o.kind == "label" or mine & set(re.findall(IDENT, ot)) or names & self.writes(o):
+                            break
+                        ocall = bool(re.search(r"\w\s*\(", ot)) and not re.match(r"(?:if|for|while|switch)\s*\([^()]*\)\s*\w+ = \w+;$", ot)
+                        if (call and ocall) or (mem and ocall) or (call and re.search(r"->|m_", ot)):
+                            break
+                        at = o.start if step < 0 else o.end
+                        self.add(f"move {txt[:24]!r} {b - a:+d}", (s.start, s.end, ""), (at, at, " " + self.text(s) + " "))
+                        b += step
+                if d and (d[2] or not d[3]):
+                    # into the one nested block that has all the uses
+                    u = self.uses(d[1], s.end, block[-1].end)
+                    chains = [self.owner(x) for x in u]
+                    if not chains:
+                        continue
+                    depth = 0
+                    while all(len(c) > depth + 1 for c in chains) and len({id(c[depth + 1][0]) for c in chains}) == 1:
+                        depth += 1
+                        inner, k = chains[0][depth]
+                        if inner is not block and not any(z.kind == "label" for z in inner) and not any(x.kind in ("for", "while", "do") for c in chains[:1] for l, i in c[:depth] for x in [l[i]]):
+                            for q in range(min(c[depth][1] for c in chains), -1, -1):
+                                self.add(f"into {d[1]}", (s.start, s.end, ""), (inner[q].start, inner[q].start, self.text(s) + " "))
+
+    def do_split(self):
+        for block in self.lists():
+            for a, s in enumerate(block):
+                d = self.decl(s)
+                if not d or "&" in d[0]:
+                    continue
+                ty, name, init, ctor = d
+                if init and self.t[init[0]] != "{":
+                    ty2 = ty.replace("const ", "") if "*" not in ty else ty
+                    e = self.src[init[0]:init[1]]
+                    self.add(f"split {name}", (s.start, s.end, f"{ty2}{name}; {name} = {e};"))
+                    self.add(f"ctor {name}", (s.start, s.end, f"{ty}{name}({e});"))
+                elif not init and not ctor:
+                    for b in range(a + 1, len(block)):
+                        o = block[b]
+                        if self.uses(name, o.start, o.end):
+                            m = re.match(name + r"\s*=(?!=)", self.t[o.start:o.end])
+                            if o.kind == "simple" and m:
+                                self.add(f"join {name}", (s.start, s.end, ""), (o.start, o.start, ty))
+                            break
+
+    def do_local(self):
+        n = 0
+        for block in self.lists():
+            for s in block:
+                if s.kind not in ("simple", "if", "switch"):
+                    continue
+                lo, hi = (s.start, s.end) if s.kind == "simple" else s.head
+                spans = set()
+                d = self.decl(s)
+                for m in re.finditer(r"\(", self.t[lo:hi]):
+                    p = lo + m.start()
+                    before = self.t[max(lo, p - 1):p]
+                    if not re.match(r"\w|>", before):
+                        continue
+                    spans |= set(split_args(self.t, p + 1, self.p.close(p)))
+                x = self.t[lo:hi]
+                for m in re.finditer(r"(?<![-<>=!])(==|!=|<=|>=| < | > )(?!=)", x):
+                    for q, step in ((lo + m.start() - 1, -1), (lo + m.end(), 1)):
+                        z, deep = q, 0
+                        while lo <= z < hi:
+                            c = self.t[z]
+                            deep += step if c in "([" else -step if c in ")]" else 0
+                            if deep < 0 or deep == 0 and (c in ",;?:=!" and self.t[z - 1:z + 1] != "::" and self.t[z:z + 2] != "::" or c in "&|" and self.t[z + step] == c):
+                                break
+                            z += step
+                        u, v = (z + 1, q + 1) if step < 0 else (q, z)
+                        if u < v and self.t[u:v].strip():
+                            y = self.t[u:v]
+                            spans.add((u + len(y) - len(y.lstrip()), v - len(y) + len(y.rstrip())))
+                m = re.match(r"return\s+(.*);", x, re.S)
+                if m:
+                    spans.add((lo + m.start(1), lo + m.end(1)))
+                m = re.match(r"[^=(]*[^=!<>+*/|&-]=\s*(.*);", x, re.S)
+                if m and not d:
+                    spans.add((lo + m.start(1), lo + m.end(1)))
+                for a, b in sorted(spans):
+                    e = self.src[a:b]
+                    if not re.search(r"[A-Za-z]", e) or e.count("(") != e.count(")") or re.fullmatch(r"T(?:NULL|RUE|FALSE)|TTRUE|\"[^\"]*\"|T\w+ ?\*?", e):
+                        continue
+                    if re.fullmatch(r"&?\w+", e) and not e.startswith("m_") and not e.startswith("&"):
+                        continue
+                    n += 1
+                    if d and any(z.kind == "label" for z in block):
+                        continue
+                    wrap = ("{ ", " }") if any(z.kind == "label" for z in block) or any(z is block for z in self.p.bare) else ("", "")
+                    self.add(f"local {e[:30]}", (s.start, s.start, f"{wrap[0]}__typeof__({e}) vTmp{n} = {e}; "), (a, b, f"vTmp{n}"),
+                             *([(s.end, s.end, wrap[1])] if wrap[1] else []))
+
+    def do_inline(self):
+        for block in self.lists():
+            for s in block:
+                d = self.decl(s)
+                if not d or not d[2]:
+                    continue
+                u = self.uses(d[1], s.end, block[-1].end)
+                e = self.src[d[2][0]:d[2][1]]
+                if u and (len(u) == 1 or "&" in d[0]) and self.t[d[2][0]] != "{":
+                    self.add(f"inline {d[1]}", (s.start, s.end, ""), *[(x, x + len(d[1]), f"({e})" if re.search(r"\W", e) else e) for x in u])
+
+    def do_ref(self):
+        n = 0
+        for block in self.lists():
+            found = {}
+            for i, s in enumerate(block):
+                for m in re.finditer(r"(?<![\w.>])(?:\w+(?:\.|->))*\w+\[\w+\](?:\.m_\w+)*|(?<![\w.>])(?:\w+(?:\.|->))+m_\w+(?=\.|->|\[)", self.t[s.start:s.end]):
+                    found.setdefault(m[0], []).append((i, s.start + m.start(), s.start + m.end()))
+            for e, at in found.items():
+                if len(at) < 2 or self.decl(block[at[0][0]]) or any(z.kind == "label" for z in block):
+                    continue
+                n += 1
+                first = block[at[0][0]].start
+                self.add(f"ref {e}", (first, first, f"__typeof__({e}) &rTmp{n} = {e}; "), *[(a, b, f"rTmp{n}") for _, a, b in at])
+
+    def do_swap(self):
+        flip = {"==": "!=", "!=": "=="}
+        for block in self.lists():
+            for i, s in enumerate(block):
+                if s.kind != "if":
+                    continue
+                c = self.src[s.head[0]:s.head[1]]
+                m = re.fullmatch(r"([^&|=!<>]+)(==|!=)([^&|=!<>]+)", c)
+                neg = m[1] + flip[m[2]] + m[3] if m else c[1:] if re.fullmatch(r"!\(.*\)", c) and self.p.close(s.head[0] + 1) == s.head[1] - 1 else f"!({c})"
+                blk = lambda k: self.src[s.spans[k][0]:s.spans[k][1]]
+                if len(s.blocks) == 2:
+                    self.add(f"swap {c[:24]}", (s.start, s.end, f"if ({neg}) {blk(1)} else {blk(0)}"))
+                    j = s.spans[0]
+                elif i + 1 < len(block) and re.search(r"\b(?:return|continue|break)\b[^;{}]*;\s*\}?\s*\Z", blk(0)):
+                    rest = self.src[block[i + 1].start:block[-1].end]
+                    last = blk(0).strip().strip("{}").strip()
+                    self.add(f"else {c[:24]}", (s.end, s.end, " else {"), (block[-1].end, block[-1].end, "}"))
+                    if re.search(r"\breturn\b[^;]*;\s*\Z", rest):
+                        self.add(f"flip {c[:24]}", (s.start, block[-1].end, f"if ({neg}) {{ {rest} }} {last}"))
+                    if re.fullmatch(r"continue;", last):
+                        self.add(f"wrap {c[:24]}", (s.start, block[-1].end, f"if ({neg}) {{ {rest} }}"))
+                parts, d, k = [], 0, s.head[0]
+                for q in range(*s.head):
+                    d += self.t[q] in "([" 
+                    d -= self.t[q] in ")]"
+                    if d == 0 and self.t[q:q + 2] in ("&&", "||"):
+                        parts.append((k, q, self.t[q:q + 2]))
+                        k = q + 2
+                parts.append((k, s.head[1], ""))
+                ops = {x[2] for x in parts[:-1]}
+                tx = [self.src[a:b].strip() for a, b, _ in parts]
+                if ops == {"&&"} and len(s.blocks) == 1:
+                    for z in range(1, len(tx)):
+                        self.add(f"nest {c[:24]}", (s.start, s.end, f"if ({' && '.join(tx[:z])}) {{ if ({' && '.join(tx[z:])}) {blk(0)} }}"))
+                if len(ops) == 1:
+                    op = ops.pop()
+                    for z in range(len(tx) - 1):
+                        y = tx[:z] + [tx[z + 1], tx[z]] + tx[z + 2:]
+                        self.add(f"order {c[:24]}", (*s.head, f" {op} ".join(y)))
+
+    def do_comm(self):
+        atom = r"(?:(?:\w+(?:\.|->|::))*\w+(?:\([^()]*\)|\[[^\[\]]*\])*|\d+\.\d*f)"
+        turn = {"<": ">", ">": "<", "<=": ">=", ">=": "<=", "==": "==", "!=": "!="}
+        for m in re.finditer(r"(?<![\w.>)\]])(" + atom + r") ([+*]) (" + atom + r")(?![\w(\[.])", self.t):
+            a, b = self.src[m.start(1):m.end(1)], self.src[m.start(3):m.end(3)]
+            self.add(f"comm {m[0][:28]}", (m.start(), m.end(), f"{b} {m[2]} {a}"))
+        for m in re.finditer(r"(?<![\w.>)\]])(" + atom + r") (<=|>=|==|!=|<|>) (" + atom + r")(?![\w(\[.])", self.t):
+            a, b = self.src[m.start(1):m.end(1)], self.src[m.start(3):m.end(3)]
+            self.add(f"turn {m[0][:28]}", (m.start(), m.end(), f"{b} {turn[m[2]]} {a}"))
+        for m in re.finditer(r"(?<![\w.>)\]])(" + atom + r") ([-+*/|&])= ([^;=]+);", self.t):
+            a = self.src[m.start(1):m.end(1)]
+            self.add(f"long {m[0][:28]}", (m.start(), m.end(), f"{a} = {a} {m[2]} ({self.src[m.start(3):m.end(3)]});"))
+
+    def do_tail(self):
+        for block in self.lists():
+            for i, s in enumerate(block[:-1]):
+                n = block[i + 1]
+                if s.kind != "if" or len(s.blocks) != 2 or n.kind != "simple" or self.decl(n):
+                    continue
+                x = self.text(n)
+                e = [(n.start, n.end, "")]
+                for a, b in s.spans:
+                    e += [(b - 1, b - 1, f" {x} ")] if self.t[a] == "{" else [(a, a, "{ "), (b, b, f" {x} }}")]
+                self.add(f"tail {x[:24]}", *e)
+
+
+def apply(body, edits):
+    out, at = [], 0
+    for a, b, x in sorted(edits, key=lambda e: (e[0], e[1])):
+        if a < at:
+            return None
+        out += [body[at:a], x]
+        at = b
+    return "".join(out) + body[at:]
+
+
+def find_start(unit, func):
+    text = (ROOT / f"src/{unit}.cpp").read_text()
+    name = None
+    for f in glob.glob(str(ROOT / "include/*/*.h")) + [str(ROOT / f"src/{unit}.cpp")]:
+        m = re.search(r"([~\w]+)\([^;{]*?\)[\w\s]*__asm__\(\"" + re.escape(func) + r"\"\)", re.sub(r"//[^\n]*", "", open(f).read()))
+        if m:
+            name = m[1]
+    if name is None:
+        if m := re.match(r"_(_|\._)(\d+)(\w+)", func):
+            c = m[3][: int(m[2])]
+            name = ("~" if m[1] == "._" else "") + c
+        else:
+            name = func.split("__")[0]
+    hits = [m for m in re.finditer(r"^(?![\s/#}])[^\n;]*?(?:::|\b)" + re.escape(name) + r"\(", text, re.M)
+            if 0 <= text.find("{", m.end()) and not 0 <= text.find(";", m.end()) < text.find("{", m.end())]
+    if m := re.search(r"__(?:C)?(\d+)(\w+)", func):  # the class, when the name says it
+        c = m[2][: int(m[1])]
+        hits = [h for h in hits if c + "::" in h[0]] or hits
+    if len(hits) > 1:  # overloads: the one whose body the symbol's code comes from
+        code = blank(text)
+        cut = []
+        for h in hits:
+            i = code.index("{", h.start())
+            cut.append(text[:i] + "{ ((void (*)())0)(); " + text[i + 1:])
+        res = sweep(unit, func, [text, *cut], 8)
+        hits = [h for h, r in zip(hits, res[1:]) if r != res[0]]
+    return hits[0].start() if len(hits) == 1 else None
+
+
+def trim(text, start, stop):
+    """The source without the other functions' bodies, to compile faster.
+
+    Definitions at the start of a line that aren't inline or templates go
+    (static ones become declarations); what comes after the function too."""
+    t = blank(text)
+    out, at = [], 0
+    for m in re.finditer(r"^(?!inline|template|static inline|extern|class|struct|enum|union|typedef|namespace|#|\s|[{}])[^\n;{}=]*\([^;{}]*\)[^;{}()]*\{", t, re.M):
+        if m.start() < at or m.start() <= start < m.end() + 1:
+            continue
+        e = Parser(t).close(m.end() - 1) + 1
+        if m.start() < start < e or re.search(r"template\s*<[^\n]*>\s*\Z", t[:m.start()][-200:]):
+            continue
+        head = text[m.start():m.end() - 1]
+        plain = "::" not in head.split("(")[0] and "\n:" not in head
+        out += [text[at:m.start()], head.rstrip() + ";\n" if plain and "__asm__" not in head else ""]
+        at = e
+    return "".join(out) + text[at:]
+
+
+def sweep(unit, func, sources, jobs):
+    """[(gap, noreg, differ, verified)] or None for each source."""
+    res = [None] * len(sources)
+    with tempfile.TemporaryDirectory(dir="/dev/shm") as d:
+        files = []
+        for i, s in enumerate(sources):
+            f = Path(d) / f"m{i:05d}.cpp"
+            f.write_text(s)
+            files.append(str(f))
+        for k in range(0, len(files), 400):
+            o = subprocess.run(["python3", "tools/fncmp.py", f"src/{unit}.cpp", func, func, "--sweep", *files[k:k + 400],
+                                "-j", str(jobs), "-q", "--noreg"], cwd=ROOT, capture_output=True, text=True).stdout
+            for m in re.finditer(r"m(\d{5})\.cpp\s+(VERIFIED|UNVERIFIED|differs)\s+(\d+) vs (\d+) insns, (\d+) differ \(noreg (\d+)\)", o):
+                res[int(m[1])] = (abs(int(m[3]) - int(m[4])), int(m[6]), int(m[5]), m[2] == "VERIFIED")
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("unit")
+    ap.add_argument("func")
+    ap.add_argument("start", nargs="?")
+    ap.add_argument("--top", type=int, default=6)
+    ap.add_argument("--pairs", type=int, default=600, help="most pairs to try (0: none)")
+    ap.add_argument("--rounds", type=int, default=4, help="start again from the best result this often")
+    ap.add_argument("--save")
+    ap.add_argument("--list", action="store_true", help="print the rewrites and stop")
+    ap.add_argument("-j", type=int, default=20)
+    a = ap.parse_args()
+    text = (ROOT / f"src/{a.unit}.cpp").read_text()
+    start = text.find(a.start) if a.start else find_start(a.unit, a.func)
+    if start is None or start < 0:
+        sys.exit(f"{a.func}: give the start of its definition")
+    begin = blank(text).index("{", start) + 1
+    end = text.index("\n}\n", begin)
+    body = text[begin:end]
+    if a.list:
+        for label, edits in Mutator(body).run():
+            print(label, edits)
+        return
+    past = []
+    for turn in range(a.rounds):
+        best = search(a, text, begin, end, body, past)
+        if not best:
+            break
+        text, end = text[:begin] + best[1] + text[end:], begin + len(best[1])
+        body = best[1]
+        past.append(best[0])
+
+
+def search(a, text, begin, end, body, past):
+    """One round: prints it; returns (label, body) of a strictly better, unfinished result."""
+    muts = Mutator(body).run()
+    make = lambda b: text[:begin] + b + text[end:]
+    seen, todo = {body}, []
+    for label, edits in muts:
+        b = apply(body, edits)
+        if b and b not in seen:
+            seen.add(b)
+            todo.append((label, edits, b))
+    small = trim(text, begin, end)
+    k = small.find(text[begin - 1:end])
+    full, base = sweep(a.unit, a.func, [text, small if k >= 0 else text], a.j)
+    if k >= 0 and full and base == full:
+        make_try = lambda b: small[:k + 1] + b + small[k + 1 + end - begin:]
+    else:
+        make_try, base = make, full
+    res = sweep(a.unit, a.func, [make_try(b) for _, _, b in todo], a.j)
+    if base is None:
+        sys.exit(f"{a.func}: the unit doesn't compile")
+    done = [(r, l, e, b) for r, (l, e, b) in zip(res, todo) if r]
+    bad = sum(r is None for r in res)
+    live = sorted((x for x in done if x[0] != base and x[0][0] <= base[0] + 2), key=lambda x: (x[0][0] + x[0][1], x[0][2]))
+    n = len(done)
+    if not any(x[0][3] for x in done) and a.pairs:
+        pairs = []
+        for (i, x), (j, y) in itertools.combinations(enumerate(live), 2):
+            pairs.append((i + j, i, x, y))
+        pairs.sort(key=lambda p: p[:2])
+        two = []
+        for _, _, x, y in pairs:
+            b = apply(body, x[2] + y[2])
+            if b and b not in seen:
+                seen.add(b)
+                two.append((f"{x[1]} + {y[1]}", x[2] + y[2], b))
+                if len(two) >= a.pairs:
+                    break
+        for r, (l, e, b) in zip(sweep(a.unit, a.func, [make_try(b) for _, _, b in two], a.j), two):
+            if r:
+                done.append((r, l, e, b))
+    done.sort(key=lambda x: (not x[0][3], x[0][0] + x[0][1], x[0][2]))
+    if make_try is not make and done:  # the whole file decides
+        head = done[: a.top]
+        done[: a.top] = [(r or x[0], *x[1:]) for r, x in zip(sweep(a.unit, a.func, [make(x[3]) for x in head], a.j), head)]
+    win = "MATCH " if done and done[0][0][3] else "better" if done and (sum(done[0][0][:2]), done[0][0][2]) < (sum(base[:2]), base[2]) else "same  "
+    if past and win == "same  ":
+        return None
+    if past:
+        print("  after: " + " + ".join(past))
+    print(f"{win} {a.unit} {a.func}: gap {base[0]} noreg {base[1]} differ {base[2]}; {n} rewrites, {bad} don't compile, {len(done) - n} pairs{'' if make_try is not make else ' (whole file)'}")
+    for k, (r, l, _, b) in enumerate(done[: a.top]):
+        print(f"    {'VERIFIED' if r[3] else 'gap %d noreg %d differ %d' % r[:3]}: {l}")
+        if a.save:
+            Path(a.save).mkdir(parents=True, exist_ok=True)
+            (Path(a.save) / f"{re.sub(r'[^A-Za-z0-9_]', '_', a.func)[:40]}_{k}.cpp").write_text(make(b))
+    r, l, _, b = done[0] if done else (base, "", None, body)
+    return (l, b) if win == "better" else None
+
+
+if __name__ == "__main__":
+    main()

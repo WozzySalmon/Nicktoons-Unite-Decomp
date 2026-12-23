@@ -3638,3 +3638,6 @@ fn_7F078188	game/Unk7F0777E4	7F078188	claude	2026-12-22	matched	constant lead wa
 fn_7F0777E4	game/Unk7F0777E4	7F0777E4	claude	2026-12-22	matched	saved start/end live in the else of the 'nothing hit' test (slot reuse), fSlope declared where used; unit linked: virtuals in-class, 0x7F078B88 a free inline
 fn_7F0A81DC	game/Unk7F0A8010	7F0A81DC	claude	2026-12-22	matched	one TINT i shared by both loops + GetEntries()[i] in the last store; unit linked with s_fFanAngle's .sbss range
 fn_7F0A1DC0	game/APlayerEntity	7F0A1DC0	claude	2026-12-22	matched	lookup as an inline that returns the ref (ATimmy's FindAnim), play call written out in the function: the found branch skips the shared null test
+Unk7F23B5A0__15ASSeqController	game/ASSeqController	7F23B5A0	claude	2026-12-22	matched	all eight name checks alike: suck and suck02 are separate ifs ending in continue (frees the condition temporaries); found by tools/mutate.py; unit linked
+Unk7F1B79E8__12AAIBehaviourPP13APlayerEntityPf	game/AAIBehaviour	7F1B79E8	claude	2026-12-22	matched	inline ClaimSlot(players, player, direction&, ...) around Unk7F095A74, and vDir *= ; found by tools/mutate.py
+fn_7F205A24	game/TUnk80195DE0	7F205A24	claude	2026-12-22	matched	members cleared last, [3] before [2]; found by tools/mutate.py

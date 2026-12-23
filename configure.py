@@ -1106,7 +1106,7 @@ config.libs = [
             Object(Matching, "game/AModelInstance.cpp"),
             Object(Matching, "game/APlankton.cpp"),
             Object(Matching, "game/TUnk7F23A0D8.cpp"),
-            Object(NonMatching, "game/ASSeqController.cpp"),
+            Object(Matching, "game/ASSeqController.cpp"),
             Object(Matching, "game/TUnk7F0958F0.cpp"),
             Object(Matching, "game/AJimmy.cpp"),
             Object(NonMatching, "game/AVlad.cpp"),

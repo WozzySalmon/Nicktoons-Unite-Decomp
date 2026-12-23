@@ -83,13 +83,13 @@ extern TClass g_oFlyThroughStateClass __asm__("_16AFlyThroughState.ms_oClass");
 TUnk80195DE0::TUnk80195DE0()
     : m_oUnk04(10, 0), m_oUnk14(10, 0)
 {
-    m_aiUnk30[0] = 0;
-    m_aiUnk30[1] = 0;
-    m_aiUnk30[2] = 0;
-    m_aiUnk30[3] = 0;
     m_fUnk2C = 0.0f;
     m_pUnk24 = TNULL;
     m_pUnk28 = TNULL;
+    m_aiUnk30[0] = 0;
+    m_aiUnk30[1] = 0;
+    m_aiUnk30[3] = 0;
+    m_aiUnk30[2] = 0;
 
     TUnkGUIElement *pRoot = AGUISystem::GetSingleton()->m_pRootElement;
     TFLOAT fWidth, fHeight;

@@ -53,6 +53,12 @@ Moved from `CLAUDE.md`, "Decompiling a function", step 4 (Verify). The rules in
   registers is kept (`fncmp --all --noreg` prints those counts), and
   `--objdiff` to sweep.py to build the kept files and put back any whose
   objdiff score fell.
+- **Any near miss, first:** `tools/mutate.py UNIT FUNC [--save DIR]` (about 2 to
+  60 seconds) tries real rewrites and pairs of them, and goes on from the best
+  result. A big drop names the cause even without a match: `local X` often
+  means an inline helper's parameter (AAIBehaviour's ClaimSlot), `scope X` an
+  `else` or a separate `if ...; continue;` (ASSeqController), `share i` one
+  counter for two loops. Write that real form; don't keep `vTmp` names.
 - When the original keeps two values in one register that this source
   gives two (two blocks' `pProperty`, two loops' `i`, a counter and a
   later loop's index), the source reused one variable:
