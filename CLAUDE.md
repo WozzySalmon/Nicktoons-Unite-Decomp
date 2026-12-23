@@ -51,6 +51,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   function (shared loop counters, block scope, a value in its own local,
   moved declarations, `if`/`else` forms), then pairs of the best, in seconds.
   Run it early; read a match before using it.
+- `tools/evolve.py UNIT FUNC [SECONDS] [SEED]` goes further: it keeps a pool
+  of versions and combines those rewrites over many rounds.
+- `tools/regprio.py SRC FUNC` shows why values got the saved registers they
+  have (priority, references, live length), for functions where only those differ.
 - `tools/argflow.py [FUNC...]` lists calls that take the previous call's result
   as an argument (a missing parameter in our declaration looks like a register
   swap).

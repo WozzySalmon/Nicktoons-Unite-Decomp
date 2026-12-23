@@ -17,7 +17,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1578 | 98.5 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 426 | 27.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1430 | 89.7 KB | Inline helpers/getters/setters, call arguments, references, and return values |
-| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1356 | 86.5 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
+| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1388 | 88.2 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
 ## All rules (1 line per entry)
@@ -887,6 +887,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1284` — `lhz; clrlwi; cmpwi 0` with the raw register stored elsewhere: read the `TUINT16` member each time, no local; a flag test after an if/else is a `continue`
 - `regs_loads_stores.md:1335` — `(this + index) + offset` for a float stored in a member array
 - `regs_loads_stores.md:1345` — A constructor's or destructor's `this` in a saved register: a wrapped object
+- `regs_loads_stores.md:1358` — A local that starts at 0 and is set again before anything reads it (`mr` from a known zero, an address not moved out of a loop, an 8-byte frame gap)
+- `regs_loads_stores.md:1380` — `if (A || B) X` or two `if`s with the same X (saved registers' order, `tools/regprio.py`)
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

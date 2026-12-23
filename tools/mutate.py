@@ -42,6 +42,15 @@ Each rewrite is one that has been the real answer for some function:
   spread  what follows an `if` written at the end of both its paths, also
           when it has no else (AEnemy 0x7F0C00D4: the compiler merges the
           copies late, after registers are chosen); `gather` the reverse
+  twice   `TINT i = 0; for (i = 0; ...)`: the second zero becomes a copy of a
+          register known to be 0 (AAINetwork 0x7F1AE040, AAIPathFinder's
+          PathFindLocal_Imp); a DEADCODE, so it needs evidence
+  orsplit `if (A || B) X` as `if (A) X else if (B) X`: the copies are merged
+          after registers are chosen, which changes the saved registers'
+          order (PathFindLocal_Imp)
+  accum   `x = a + b - c;` as `x = a + b; x -= c;`
+  zero    a local set to 0 or TNULL before its real value or at the end
+          (TSkeleton 0x7F2A247C, Unk7F2247B0's Unk14); needs evidence too
   oper    `v.Multiply(f)` as `v *= f` and the reverse, also Divide, Add
           and Substract (ACalamitous 0x7F119A98; Unk7F1DC898 the reverse)
   value   `T x = a; if (c) x = b; F(x);` worked out in F's argument: an
@@ -230,9 +239,78 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero"):
             getattr(self, "do_" + f)()
         return self.out
+
+    def do_twice(self):
+        for block in self.lists():
+            for s in block:
+                m = re.match(r"for \((" + TYPE + r")(" + IDENT + r") = 0;", self.t[s.start:s.end]) if s.kind == "for" else None
+                if m:
+                    self.add(f"twice {m[2]}", (s.start, s.start + m.end(1), f"{m[1].rstrip()} {m[2]} = 0; for ("))
+
+    def do_orsplit(self):
+        for block in self.lists():
+            for s in block:
+                x = self.t[s.start:s.end]
+                for m in re.finditer(r"\bif \(", x):
+                    a = s.start + m.end()
+                    d, i, ors = 1, a, []
+                    while d and i < s.end:
+                        c = self.t[i]
+                        d += (c in "([{") - (c in ")]}")
+                        if d == 1 and self.t.startswith("||", i):
+                            ors.append(i)
+                        i += 1
+                    if not ors or self.t[i:i + 2] != " {":
+                        continue
+                    e = self.p.close(i + 1) + 1
+                    body = self.src[i:e]
+                    for o in ors:
+                        left, right = self.src[a:o].strip(), self.src[o + 2:i - 1].strip()
+                        for y in (0, 1):  # with and without the brackets each side had
+                            if y and not (left.startswith("(") and left.endswith(")")):
+                                continue
+                            self.add(f"orsplit{y} {left[:24]}", (a, e, f"{left[1:-1] if y else left}){body} else if ({right}){body}"))
+
+    def do_zero(self):
+        zeros = {"TFLOAT": "0.0f", "float": "0.0f"} | {t: "0" for t in ("TINT", "TUINT", "TUINT32", "TUINT8", "TUINT16", "TINT16", "TBOOL")}
+        for block in self.lists():
+            for s in block:
+                d = self.decl(s)
+                if not d or not d[2] or d[3]:
+                    continue
+                kind, name, (a, b) = d[0].strip(), d[1], d[2]
+                z = "TNULL" if kind.endswith("*") else zeros.get(kind)
+                if not z:
+                    continue
+                first, last, e = block[0].start, block[-1].end, self.src[a:b]
+                self.add(f"zero {name}", (s.start, s.end, f"{d[0]}{name} = {z}; {name} = {e};"))
+                if first < s.start:
+                    self.add(f"zerotop {name}", (first, first, f"{d[0]}{name} = {z}; "), (s.start, s.end, f"{name} = {e};"))
+                if last > s.end:
+                    self.add(f"zeroend {name}", (last, last, f" {name} = {z};"))
+
+    def do_accum(self):
+        name = r"[A-Za-z_][\w.\->\[\]]*"
+        for block in self.lists():
+            for s in block:
+                if s.kind != "simple":
+                    continue
+                m = re.match(r"((?:TFLOAT |TINT |TUINT |float )?)(" + name + r") = ([^;=?<>&|]+);\s*\Z", self.t[s.start:s.end])
+                if not m or re.search(r"(?<![\w.>])" + re.escape(m[2]) + r"\b", m[3]):
+                    continue
+                e, d, ops = m[3], 0, []
+                for i, c in enumerate(e):
+                    d += (c in "([{") - (c in ")]}")
+                    if d == 0 and 0 < i < len(e) - 1 and c in "+-" and e[i - 1] == e[i + 1] == " ":
+                        ops.append(i)
+                src = self.src[s.start + m.start(3):s.start + m.end(3)]
+                for i in ops[-2:]:
+                    if [o for o in ops if o > i]:
+                        continue
+                    self.add(f"accum {m[2]}", (s.start, s.end, f"{m[1]}{m[2]} = {src[:i].strip()}; {m[2]} {src[i]}= {src[i + 1:].strip()};"))
 
     def do_share(self):
         loops = []
@@ -893,13 +971,13 @@ def trim(text, start, stop):
     t = blank(text)
     out, at = [], 0
     for m in re.finditer(r"^(?!inline|template|static inline|extern|class|struct|enum|union|typedef|namespace|#|\s|[{}])[^\n;{}=]*\([^;{}]*\)[^;{}()]*\{", t, re.M):
-        if m.start() < at or m.start() <= start < m.end() + 1:
+        if m.start() < at or m.start() <= start < m.end() + 1 or "=" in m[0].rsplit(")", 1)[1]:
             continue
         e = Parser(t).close(m.end() - 1) + 1
         if m.start() < start < e or re.search(r"template\s*<[^\n]*>\s*\Z", t[:m.start()][-200:]):
             continue
         head = text[m.start():m.end() - 1]
-        plain = "::" not in head.split("(")[0] and "\n:" not in head
+        plain = "::" not in re.sub(r"\([^()]*\)", "", head) and "\n:" not in head
         out += [text[at:m.start()], head.rstrip() + ";\n" if plain and "__asm__" not in head else ""]
         at = e
     return "".join(out) + text[at:]

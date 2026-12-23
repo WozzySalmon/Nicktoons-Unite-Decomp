@@ -1354,3 +1354,35 @@ with the implicit destructor gives it (AAnimatableObject fn_7F0206E8,
 fn_7F0210AC), and so does `struct D : public Entry {}` for a temporary
 `D()` (Unk7F0A8010 fn_7F0A8644). The destructor call's r4 tells which: 2 for
 a member, 0 for a base.
+
+## A local that starts at 0 and is set again before anything reads it
+
+The first zero leaves no instruction, but it changes what the compiler does
+later. Three signs that the original had one:
+
+- **A counter starts as a copy of a register known to be 0** (`mr r6, r24`
+  where this build has `li r6, 0`): `TINT i = 0; for (i = 0; ...)`. CSE turns
+  the second set into `i = i`, sees that `i` isn't the head of its class and
+  uses the head instead (cse.c, "In general, it is good to have a SET with
+  SET_SRC == SET_DEST"). AAINetwork fn_7F1AE040, AAIPathFinder's
+  PathFindLocal_Imp (`AAIWaypointFillFlags`).
+- **An address is formed inside a loop on every pass** (`addi r30, r1, 24`)
+  where this build moves it out: loop.c only moves a register that is set
+  once. TSkeleton fn_7F2A247C.
+- **An unused 8-byte gap in the frame and 0.0f's `lis` hoisted into a saved
+  register**, in a function with a float set to 0.0f before its loop:
+  Unk7F2247B0's Unk14 (any of five floats).
+
+It is a value nothing uses, so CLAUDE.md's `DEADCODE` rule applies: often
+several variables give the same match, and then none may be picked.
+`tools/mutate.py` (`twice`, `zero`) tries it.
+
+## `if (A || B) X` or two `if`s with the same X
+
+`if (A) X else if (B) X` compiles to the same instructions as `if (A || B) X`
+when jump2 merges the copies, but that happens after registers are chosen:
+the values X uses have more references, so they rank higher for the saved
+registers. In AAIPathFinder's PathFindLocal_Imp this alone put the last 50
+registers right. `tools/regprio.py SRC FUNC` shows the ranking (two rows
+within a few percent of each other are the ones to look at);
+`tools/mutate.py`'s `orsplit` tries the split.

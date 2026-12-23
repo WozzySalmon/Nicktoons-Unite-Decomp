@@ -59,6 +59,13 @@ Moved from `CLAUDE.md`, "Decompiling a function", step 4 (Verify). The rules in
   means an inline helper's parameter (AAIBehaviour's ClaimSlot), `scope X` an
   `else` or a separate `if ...; continue;` (ASSeqController), `share i` one
   counter for two loops. Write that real form; don't keep `vTmp` names.
+- When mutate.py stops, `tools/evolve.py UNIT FUNC [SECONDS] [SEED] [--from
+  FILE]` keeps a pool of versions and combines rewrites over many rounds
+  (377 differing instructions to 5 in one minute, Unk7F21C73C 0x7F21E01C).
+- When only saved registers (r14-r31) are swapped, `tools/regprio.py SRC
+  FUNC` prints the allocator's ranking. Two rows close together that the
+  original has the other way round mean one or two references more or fewer:
+  look for code the compiler merges later (one body in two branches).
 - When the original keeps two values in one register that this source
   gives two (two blocks' `pProperty`, two loops' `i`, a counter and a
   later loop's index), the source reused one variable:
