@@ -940,35 +940,35 @@ TINT AGndMotorComponent::Unk7F0BA764(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
     TVector4 vToGoal = a_rcGoal.GetGoal() - GetOwner()->m_vTranslation;
     vToGoal.w = 1.0f;
     TFLOAT fDistance = vToGoal.Magnitude();
-    if (!(fDistance <= g_fEpsilon)) {
-        TVector4 *pDir = &vToGoal;
-        pDir->Divide(fDistance);
-        m_vVelocity = *pDir;
-        const TVector4 &rcFacing = a_rcGoal.m_vFacing;
-        if (!(rcFacing.MagnitudeSqXZ() <= g_fEpsilon)) {
-            m_vUnk20 = rcFacing;
-            m_vUnk20.NormaliseXZ();
-        } else {
-            m_vUnk20 = m_vVelocity;
-            m_vUnk20.NormaliseXZ();
-        }
-        TBOOL bSpeedUp = TTRUE;
-        if (GetOwner()->Unk7F07FABC() && !(GetOwner()->Unk7F07FAB0() <= 0.0f) && !(m_fUnk64 <= 0.0f)) {
-            if (!(m_fUnk64 / GetOwner()->Unk7F07FAB0() < fDistance / m_fUnk64)) {
-                bSpeedUp = TFALSE;
-                m_fUnk64 -= GetOwner()->Unk7F07FAB0() * a_fDeltaTime;
-            }
-        }
-        if (bSpeedUp && !(m_fUnk64 >= m_fUnk60)) {
-            TFLOAT fStep = GetOwner()->Unk7F07FAA4() * a_fDeltaTime;
-            TFLOAT fRoom = m_fUnk60 - m_fUnk64;
-            m_fUnk64 += TMath::Min(fStep, fRoom);
-        }
-        m_vUnk50 = m_vVelocity;
-        m_vVelocity *= m_fUnk64;
-        if (!(m_fUnk64 * a_fDeltaTime <= fDistance))
-            m_vVelocity.Multiply(fDistance / (m_fUnk64 * a_fDeltaTime));
+    if (fDistance <= g_fEpsilon)
+        return 3;
+    TVector4 *pDir = &vToGoal;
+    pDir->Divide(fDistance);
+    m_vVelocity = *pDir;
+    const TVector4 &rcFacing = a_rcGoal.m_vFacing;
+    if (!(rcFacing.MagnitudeSqXZ() <= g_fEpsilon)) {
+        m_vUnk20 = rcFacing;
+        m_vUnk20.NormaliseXZ();
+    } else {
+        m_vUnk20 = m_vVelocity;
+        m_vUnk20.NormaliseXZ();
     }
+    TBOOL bSpeedUp = TTRUE;
+    if (GetOwner()->Unk7F07FABC() && !(GetOwner()->Unk7F07FAB0() <= 0.0f) && !(m_fUnk64 <= 0.0f)) {
+        if (!(m_fUnk64 / GetOwner()->Unk7F07FAB0() < fDistance / m_fUnk64)) {
+            bSpeedUp = TFALSE;
+            m_fUnk64 -= GetOwner()->Unk7F07FAB0() * a_fDeltaTime;
+        }
+    }
+    if (bSpeedUp && !(m_fUnk64 >= m_fUnk60)) {
+        TFLOAT fStep = GetOwner()->Unk7F07FAA4() * a_fDeltaTime;
+        TFLOAT fRoom = m_fUnk60 - m_fUnk64;
+        m_fUnk64 += TMath::Min(fStep, fRoom);
+    }
+    m_vUnk50 = m_vVelocity;
+    m_vVelocity *= m_fUnk64;
+    if (!(m_fUnk64 * a_fDeltaTime <= fDistance))
+        m_vVelocity.Multiply(fDistance / (m_fUnk64 * a_fDeltaTime));
     return 3;
 }
 

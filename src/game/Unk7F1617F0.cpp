@@ -70,7 +70,6 @@ extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
 extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
 
 // Helpers in other units (names from their addresses).
-TINT Unk7F16C240(TINT a_iType) __asm__("fn_7F16C240");
 
 // The random-position helpers (defined in game/Unk7F1AA84C.cpp, whose header
 // declares their results). Unk7F1AA84C is declared void here, as this TU's

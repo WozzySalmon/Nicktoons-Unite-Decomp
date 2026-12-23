@@ -249,17 +249,17 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         } else {
             bFound = TTRUE;
         }
-        if (!bFound)
-            return bFound;
-        TVector4 vEnd;
-        if (!m_pUnk24->GetEndGoal(vEnd))
-            return TFALSE;
-        if (!(TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vEnd) > 0.0225f)) {
-            Unk7F1C0C58(a_iUnk, 1);
-            return TTRUE;
+        if (bFound) {
+            TVector4 vEnd;
+            if (!m_pUnk24->GetEndGoal(vEnd))
+                return TFALSE;
+            if (!(TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vEnd) > 0.0225f)) {
+                Unk7F1C0C58(a_iUnk, 1);
+                return TTRUE;
+            }
+            if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk))
+                static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(Unk7F1C1D20(), -1.0f);
         }
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk))
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(Unk7F1C1D20(), -1.0f);
         return bFound;
     }
     case 0xBC: {
@@ -296,10 +296,9 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
             vDirection.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-lbl_801984C8, lbl_801984C8));
             TFLOAT fRadius = fStartRadius;
             if (Unk7F0B3E24(vDirection, &fRadius, 0.5f)) {
-                // NonMatching: the copy of the scaled direction comes out
-                // with r9/r10/r8 where the original has r10/r8/r9.
+                AAINavigator *pNav = m_pUnk24;
                 ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
-                return !m_pUnk24->Unk7F1BD1FC(pOwner->m_vTranslation + vDirection * fRadius, TNULL, 0.01f, TNULL);
+                return !pNav->Unk7F1BD1FC(pOwner->GetTranslation() + vDirection * fRadius, TNULL, 0.01f, TNULL);
             }
         }
         break;

@@ -88,7 +88,7 @@ TUnk7F214FF0::~TUnk7F214FF0()
     TFree(m_pwszCopy);
 }
 
-void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fMargin,
+void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
                            TFLOAT a_fScale, TFLOAT a_fScaleSelected)
 {
     m_fUnkE0 = a_fScale;

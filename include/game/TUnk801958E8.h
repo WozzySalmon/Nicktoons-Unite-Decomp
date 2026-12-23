@@ -178,7 +178,6 @@ struct TUnk7F0649List {
 struct TUnk7F063540Hits;
 struct TUnk7F063540HitsIterator {
     TUnk7F063540HitsIterator(TINT a_iIndex, TUnk7F063540Hits *a_pHits) : m_iIndex(a_iIndex), m_pHits(a_pHits) {}
-    TUnk7F063540HitsIterator(TUnk7F063540Hits *a_pHits, TINT a_iIndex);
     TUnk7F063540HitsIterator(const TUnk7F063540HitsIterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pHits(a_rOther.m_pHits) {}
     TUnk7F063540HitsIterator &operator=(const TUnk7F063540HitsIterator &a_rOther)
     {
@@ -211,6 +210,7 @@ struct TUnk7F063540Hits {
     TUnk7F063540Hits() : m_iCount(0) {}
     TUnk7F063540HitsIterator Begin() __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
     TUnk7F063540HitsIterator End() __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
+    TUnk7F063540HitsIterator GetIterator(TINT i);
     // Removes the record at the iterator and returns an iterator at the
     // record that followed it.
     TINT Unk7F00FCA4() __asm__("fn_7F00FCA4");

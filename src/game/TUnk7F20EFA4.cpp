@@ -185,7 +185,7 @@ TUnk7F038B90 *TUnk7F20EFA4::Unk7F20F5DC(const TWCHAR *a_wszText, void (*a_pCallb
     } else {
         fUnk2 = a_fUnk2;
     }
-    pEntry->SetText(pFont, a_wszText, fUnk2, fUnk1, m_fUnk24, m_fUnk28);
+    pEntry->SetText(pFont, fUnk2, a_wszText, fUnk1, m_fUnk24, m_fUnk28);
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;
     m_pSlots[m_iCount].m_pEntry = pEntry;

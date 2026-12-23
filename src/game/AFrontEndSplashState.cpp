@@ -19,7 +19,7 @@
 class TUnk7F214FF0 : public TUnk7F038B90 {
 public:
     TUnk7F214FF0() __asm__("__12TUnk7F214FF0");
-    void SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("fn_7F21515C");
+    void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("fn_7F21515C");
 
     TUINT8 m_aUnk58[0xEC - 0x58];
 };
@@ -135,7 +135,7 @@ void AFrontEndSplashState::OnInsertion()
     T2Locale::ms_pSingleton->GetString(m_wszText, 0x40, 0x40B);
 
     m_pText = new TUnk7F214FF0();
-    m_pText->SetText(pFont, m_wszText, pFont->GetWidth(m_wszText, 1.0f), 0.0f, 1.0f, 1.25f);
+    m_pText->SetText(pFont, pFont->GetWidth(m_wszText, 1.0f), m_wszText, 0.0f, 1.0f, 1.25f);
     m_pText->SetEnabled(TTRUE);
     m_pText->Unk11();
     m_pText->m_uiFlags &= ~1;

@@ -777,7 +777,7 @@ TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVect
             if (a_pHits) {
                 for (TINT j = 0; j < a_pHits->Unk7F00FCA4(); j++) {
                     if (!(a_pHits->m_aHits[j].m_fUnkC <= fBest)) {
-                        a_pHits->Unk7F0675DC(TUnk7F063540HitsIterator(a_pHits, j));
+                        a_pHits->Unk7F0675DC(a_pHits->GetIterator(j));
                     }
                 }
             }
@@ -1337,9 +1337,9 @@ static TSTRIPPED TFLOAT Unk7F064A8C_StrippedMinusOne()
     return -1.0f;
 }
 
-TUnk7F063540HitsIterator::TUnk7F063540HitsIterator(TUnk7F063540Hits *a_pHits, TINT a_iIndex)
-    : m_iIndex(a_iIndex), m_pHits(a_pHits)
+TUnk7F063540HitsIterator TUnk7F063540Hits::GetIterator(TINT i)
 {
+    return TUnk7F063540HitsIterator(i, this);
 }
 
 TUnk7F063540HitsIterator TUnk7F063540Hits::Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator)

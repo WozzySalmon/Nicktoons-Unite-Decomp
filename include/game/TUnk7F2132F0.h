@@ -205,7 +205,7 @@ public:
     virtual void Unk19(TFLOAT a_fWidth);
 
     // Sets the font and the text, and builds the frame and knobs.
-    void SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fMargin,
+    void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
                  TFLOAT a_fScale, TFLOAT a_fScaleSelected) __asm__("fn_7F21515C");
     // Sets the colour and whether it is fixed (then it is not dimmed).
     void Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed);

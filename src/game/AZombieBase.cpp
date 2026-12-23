@@ -145,8 +145,7 @@ void AZombieBase::Unk7F1A4A48(TUnk7F069E78 *a_pProperties)
         const TCHAR *szPickupType = 0;
         pDesc->Unk7F069ED8(szPickupType, "PickupType");
         if (szPickupType != TNULL) {
-            Unk7F16C368(szPickupType);
-            m_oSpawn.m_cPickupType = Unk7F16C240();
+            m_oSpawn.m_cPickupType = Unk7F16C240(Unk7F16C368(szPickupType));
         }
     }
     if (IsPossessed() == TTRUE)

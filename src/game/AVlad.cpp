@@ -636,10 +636,12 @@ void AVlad::Unk7F0F0EF8()
                 iBest = j;
             }
         }
+        // CONSTLOCAL: The name is a guess.
+        TINT iOne = 1;
         ANTWorldEntity *pJack = ANTWorldEntity::Unk7F0835F0(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Jack04")));
         TUnk7F0C4380 *pSummoned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380Default(
-            0xF, m_apSummonPoints[iBest]->m_vTranslation, g_oIdentityQuat, pJack);
+            0xF, m_apSummonPoints[iBest]->m_vTranslation, g_oIdentityQuat, pJack, iOne);
         pSummoned->m_oComponents.m_pUnk14->Unk7F1B8318();
     }
     Unk7F0C3BC8(0x266, TUnk80195718::ms_pSingleton->m_pUnk14->m_iUnk0C);

@@ -217,8 +217,7 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         pDesc->Unk7F069ED8((const char *&)oEntry.m_pUnk40, "NextWaypoint");
 
         if (szPickupType != TNULL) {
-            Unk7F16C368(szPickupType);
-            oEntry.m_ucUnk32 = (TINT8)Unk7F16C240();
+            oEntry.m_ucUnk32 = (TINT8)Unk7F16C240(Unk7F16C368(szPickupType));
         }
         m_iUnk110++;
         m_oWaves.PushBack(oEntry);

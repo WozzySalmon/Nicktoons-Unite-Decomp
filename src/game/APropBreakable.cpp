@@ -24,7 +24,7 @@ extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TPString8 lbl_80196E78 __asm__("lbl_80196E78");
 extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
 
-TINT Unk7F16C240() __asm__("fn_7F16C240");
+TINT Unk7F16C240(TINT iType) __asm__("fn_7F16C240");
 TINT Unk7F16C368(const TCHAR *a_szName) __asm__("fn_7F16C368");
 TINT Unk7F16C3D8(const TCHAR *a_szName) __asm__("fn_7F16C3D8");
 TINT Unk7F16C440(TINT a_iUnk) __asm__("fn_7F16C440");
@@ -68,8 +68,7 @@ void APropBreakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TPString8 oString;
     a_pProperties->Unk7F069F8C(oString, "Type");
-    Unk7F16C368(oString.GetString8().m_pBuffer);
-    m_iUnk260 = Unk7F16C240();
+    m_iUnk260 = Unk7F16C240(Unk7F16C368(oString.GetString8().m_pBuffer));
     a_pProperties->Unk7F069F8C(oString, "DebrisType");
     m_iUnk25C = Unk7F16C3D8(oString.GetString8().m_pBuffer);
 
@@ -84,8 +83,7 @@ void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec,
     TVector4 oVec = a_rcVec;
     APropPickupable::Unk88((TVector4 *)&oMatrix, &oVec, a_szModel, 1, 1);
 
-    Unk7F16C368("empty");
-    Unk7F16C240();
+    Unk7F16C240(Unk7F16C368("empty"));
     m_iUnk260 = 2;
     m_iUnk298 = 0x11C;
     m_iUnk264 = a_iUnk;

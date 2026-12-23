@@ -47,7 +47,7 @@ void TUnk7F1CE4A4::Unk7F1CE6C4(const TWCHAR *a_wszText, const TWCHAR *a_wszHint)
 {
     if (m_pUnk138 && m_pUnk13C && m_pUnk140 && a_wszHint) {
         TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956CC;
-        m_pUnk138->SetText(pFont, a_wszHint, pFont->GetWidth(a_wszHint, 1.0f), 0.0f, 1.0f, 1.25f);
+        m_pUnk138->SetText(pFont, pFont->GetWidth(a_wszHint, 1.0f), a_wszHint, 0.0f, 1.0f, 1.25f);
         TFLOAT fWidth, fHeight;
         m_pUnk138->GetDimensions(fWidth, fHeight);
         m_pUnk138->AddChildTail(m_pUnk13C);
