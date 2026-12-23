@@ -24,6 +24,8 @@ Each rewrite is one that has been the real answer for some function:
   this    a `T *p = this;` local dropped (AWalker's and APopper's functions)
   init    `T x;` starting at zero, `T x = a; if (c) x = b;` as if/else
           (AMiniFleabot 0x7F0FD650, AFleabotBoss 0x7F080534)
+  loop    a hand-made countdown (`do ... while (--n)`) as a plain `for`
+          (Unk7F1F8870 0x7F1F8D28)
   oper    `v.Multiply(f)` as `v *= f` and the reverse, also Divide, Add
           and Substract (ACalamitous 0x7F119A98; Unk7F1DC898 the reverse)
   value   `T x = a; if (c) x = b; F(x);` worked out in F's argument: an
@@ -212,7 +214,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -574,6 +576,32 @@ class Mutator:
                         break
                 if first:
                     self.add(f"this in blocks {d[1]}", (s.start, s.end, ""), *[(a + 1, a + 1, " " + t) for a, t in first.items()])
+
+    def do_loop(self):
+        # `n = c; do { ... } while (--n);`, with or without `if (c > 0)` round
+        # it, as `for (TINT j = 0; j < c; j++) { ... }` (Unk7F1F8870)
+        for block in self.lists():
+            for i, s in enumerate(block):
+                if s.kind != "do" or not i:
+                    continue
+                w = re.search(r"while \((?:--(\w+)(?: != 0| > 0)?|(\w+) != 0)\);\Z", self.t[s.start:s.end])
+                if not w:
+                    continue
+                n = w[1] or w[2]
+                k = next((q for q in range(i - 1, -1, -1) if re.match(r"(?:\w+ )?" + n + r" = ", self.t[block[q].start:block[q].end])), None)
+                if k is None:
+                    continue
+                c = re.search(r"= (.*);\Z", self.src[block[k].start:block[k].end], re.S)
+                body = s.blocks[0]
+                e = [(block[k].start, block[k].end, "")]
+                if w[2]:  # `n--;` as the last statement of the body
+                    if not body or not re.match(r"(?:" + n + r"--|--" + n + r");", self.t[body[-1].start:body[-1].end]):
+                        continue
+                    e.append((body[-1].start, body[-1].end, ""))
+                a, b = s.spans[0]
+                if any(a < u < b for u in self.uses(n, a, body[-1].start if w[2] else b)):
+                    continue
+                self.add(f"loop {n}", *e, (s.start, a, f"for (TINT jTmp = 0; jTmp < {c[1]}; jTmp++) "), (b, s.end, ""))
 
     def do_init(self):
         # `T x;` starting at zero (AMiniFleabot's fAlpha), and
