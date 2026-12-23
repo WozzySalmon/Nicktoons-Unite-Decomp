@@ -63,7 +63,9 @@ public:
     // As in OpenBarnyard. TPString8Initialiser::Deinitialise assigns
     // TPString8(TNULL): the increment's test of the null pointer is folded
     // away, but it still ends a block for GCC's CSE, which then doesn't
-    // see that the assigned pointer is null.
+    // see that the assigned pointer is null. A local built this way
+    // (`TPString8 strName(TNULL);`) does the same: a zero stored after it is
+    // a new `li rN,0` (APropWaterCrater, AEnemyTrigger, APropShakable's record).
     explicit TPString8(TPooledString8 *a_pPooled) : m_oRef(a_pPooled) {}
     TPString8(TPString8Pool *a_pPool, const TCHAR *a_szString);
     // Creates a string from a pool (the one in the game's string manager,

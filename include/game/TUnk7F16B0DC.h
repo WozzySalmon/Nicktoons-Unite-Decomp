@@ -14,17 +14,13 @@ extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 
 class TUnk7F16B0DC {
 public:
-    // A new record: the original sets every field through the record's
-    // address (an inline constructor), the pooled name last but one.
+    // A new record. The string is built from a null pointer: that test of the
+    // pointer, folded away, keeps the destructor's null apart from this one
+    // (see TPString8(TPooledString8 *)).
     TUnk7F16B0DC()
+        : m_iUnk0(-1), m_vUnk10(TVector4::VEC_ZERO), m_qUnk20(lbl_8012EEC0), m_ucUnk30(1), m_ucUnk31(1), m_ucUnk32(2),
+          m_strUnk34(TNULL), m_pUnk38(TNULL)
     {
-        m_iUnk0 = -1;
-        m_vUnk10 = TVector4::VEC_ZERO;
-        m_qUnk20 = lbl_8012EEC0;
-        m_ucUnk30 = 1;
-        m_ucUnk31 = 1;
-        m_ucUnk32 = 2;
-        m_pUnk38 = TNULL;
     }
     TUnk7F16B0DC(const TUnk7F16B0DC &a_rOther)
         : m_iUnk0(a_rOther.m_iUnk0), m_vUnk10(a_rOther.m_vUnk10), m_qUnk20(a_rOther.m_qUnk20),

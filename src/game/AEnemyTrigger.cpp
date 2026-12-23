@@ -201,7 +201,7 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     TINT iIndex;
     for (iIndex = 0; iIndex < pList->m_iCount && iIndex <= 0x13; iIndex++) {
         TUnk7F069E78 *pDesc = &pList->m_pEntries[iIndex];
-        TPString8 strUnused;
+        TPString8 strUnused(TNULL);
         const TClass *pClass = TClass::Find(pDesc->m_szClassName, &ANTWorldEntity::ms_oClass);
         if (pClass == TNULL)
             continue;
@@ -231,9 +231,6 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069AA8(m_iUnk104, "EnemyWavesCount");
 }
 
-// NonMatching: 38 differ. The original keeps the vector's data pointer
-// (not the wave's address) across the last block's calls and adds the
-// index again for each store; here CSE keeps the wave's address.
 void AEnemyTrigger::Unk7F084654()
 {
     for (TINT i = 0; i < m_oWaves.Size(); i++) {
@@ -280,6 +277,11 @@ void AEnemyTrigger::Unk7F0C8380()
     }
 }
 
+// Not linked: the original has this between the vector's Clear and PushBack,
+// so it is the compiler's own copy constructor and PushBack the header's. That
+// gives the original's code and order here only with the string copied through
+// its TRef (`m_oRef(a_rOther.m_oRef)` in TPString8's copy constructor), which
+// seven matched functions elsewhere don't have.
 TUnk7F0C84BC::TUnk7F0C84BC(const TUnk7F0C84BC &a_rOther)
     : m_iUnk00(a_rOther.m_iUnk00)
     , m_vUnk10(a_rOther.m_vUnk10)

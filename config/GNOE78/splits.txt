@@ -1374,7 +1374,7 @@ game/AEnemyTrigger.cpp:
 	.ctors      start:0x7F314B14 end:0x7F314B18
 	.dtors      start:0x7F3153F8 end:0x7F3153FC
 	.rodata     start:0x8005DF88 end:0x8005E2F0
-	.bss        start:0x80127EDC end:0x80127F20
+	.bss        start:0x80127EDC end:0x80127F18
 
 game/Unk8005E2F0.cpp:
 	.rodata     start:0x8005E2F0 end:0x8005E348

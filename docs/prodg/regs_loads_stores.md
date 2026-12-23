@@ -1386,3 +1386,17 @@ registers. In AAIPathFinder's PathFindLocal_Imp this alone put the last 50
 registers right. `tools/regprio.py SRC FUNC` shows the ranking (two rows
 within a few percent of each other are the ones to look at);
 `tools/mutate.py`'s `orsplit` tries the split.
+
+## A fresh `li rN, 0` right after a pooled string: `TPString8 strName(TNULL);`
+
+When the original loads a new 0 for a store (or for a destructor) where this
+build reuses the zero of an earlier `TPString8 strName;`, the string was
+built from an explicit null: `TPString8 strName(TNULL);`. That constructor
+goes through TRef's pointer constructor, whose test of the pointer is folded
+away but still ends CSE's path, so nothing after it shares the old zero. In a
+class, it is `m_strName(TNULL)` in the constructor's initialiser list. Four
+functions matched with it at once, one from 377 differing instructions
+(Unk7F21C73C fn_7F21E01C, APropWaterCrater, AEnemyTrigger, APropShakable). An
+empty loop or a test that does nothing at the same place gives the same code:
+when `tools/emptyloop.py` points at such a place, look for an inline
+constructor or setter that takes a null first.
