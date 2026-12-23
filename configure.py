@@ -729,7 +729,7 @@ config.libs = [
             Object(Matching, "game/ASBL1RebelFindingState.cpp"),
             Object(Matching, "game/AFxTorch.cpp"),
             Object(NonMatching, "game/AProjectileGhostFist.cpp", cflags=cflags_game_fastmath),
-            Object(NonMatching, "game/AProjectileCrockerSpawnGrunt.cpp"),
+            Object(Matching, "game/AProjectileCrockerSpawnGrunt.cpp"),
             Object(Matching, "game/AProjectileFlareFalling.cpp"),
             Object(Matching, "game/AProjectileGhostRageVortex.cpp"),
             Object(Matching, "game/APropBall.cpp"),

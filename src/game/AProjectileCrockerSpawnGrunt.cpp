@@ -57,12 +57,12 @@ void AProjectileCrockerSpawnGrunt::Unk05(const TVector4 &a_rUnk10, const TVector
     m_pUnk94->m_uiUnk14 |= 0x10;
 }
 
-static inline void SpawnGrunt(TUnk7F170758 *a_pOwner, const TVector4 &a_rPos)
+// The enemy type the owner spawns: 2 while its m_iUnk410 is 0, else 1.
+static inline TINT GetGruntType(TUnk7F170758 *a_pOwner)
 {
-    TINT iMode = 1;
     if (a_pOwner && a_pOwner->m_iUnk410 == 0)
-        iMode = 2;
-    TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, a_rPos, lbl_8012EEC0, 1, 1, 0, 1, 0, 1);
+        return 2;
+    return 1;
 }
 
 void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
@@ -73,7 +73,9 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
     pPlanner->Unk7F1ACF3C(vPredict, 0.0f);
 
     if (!(pPlanner->m_fUnk30 <= pPlanner->m_fUnk34)) {
-        SpawnGrunt(m_pUnk40, vPredict);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(GetGruntType(m_pUnk40), vPredict, lbl_8012EEC0, 1, 1, TNULL, 1,
+                                                 TNULL, 1);
+        Unk06();
     } else {
         TVector4 vDirection = vPredict - m_vUnk10;
         vDirection.Normalise();
@@ -82,30 +84,23 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
         TUnk7F063540Hits oHits;
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             m_vUnk10, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
-        // No hit: the shared Unk06() call follows the hit case, and the
-        // no-hit case is placed after it.
-        if (!pHit)
-            goto noHit;
-        {
-            TINT iMode = 1;
-            if (m_pUnk40 && m_pUnk40->m_iUnk410 == 0)
-                iMode = 2;
+        if (pHit) {
+            TINT iType = GetGruntType(m_pUnk40);
             if (!pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass))
-                TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, vPredict, lbl_8012EEC0, 1, 1, 0, 1, 0, 1);
+                TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iType, vPredict, lbl_8012EEC0, 1, 1, TNULL,
+                                                         1, TNULL, 1);
             // The hit point and the surface normal: the original computes
             // both and uses neither.
             TVector4 vHitPoint = m_vUnk10 + vDirection * fDistance;
             TVector4 vNormal = vDirection;
             vNormal.Negate3();
+            Unk06();
+        } else {
+            m_pUnk90->Unk7F05BEC0(m_vUnk10);
+            m_pUnk94->Unk7F05BEC0(m_vUnk10);
+            m_vUnk10 = vPredict;
         }
     }
-    Unk06();
-    return;
-
-noHit:
-    m_pUnk90->Unk7F05BEC0(m_vUnk10);
-    m_pUnk94->Unk7F05BEC0(m_vUnk10);
-    m_vUnk10 = vPredict;
 }
 
 void AProjectileCrockerSpawnGrunt::Unk04()
