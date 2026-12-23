@@ -116,7 +116,9 @@ public:
     TINT GetCount();
     TINT GetCapacity();
     void Add(const TVector4 &a_rcVector);
-    TVector4 &operator[](TINT a_iIndex) { TVector4 *pVectors = m_aVectors; return pVectors[a_iIndex]; }
+    // The slide reads the vectors through this pointer (fn_7F078188 matches
+    // only that way); the name is a guess.
+    TVector4 *GetVectors() { return m_aVectors; }
 
     TINT m_iCount;                                       // 0x0
     TVector4 m_aVectors[10] __attribute__((aligned(16))); // 0x10
@@ -288,8 +290,8 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
         TFLOAT fLength = a_rvMove.Magnitude();
         if (fLength <= 0.0f)
             return TFALSE;
-        vDir = a_rvMove;
         fDist = fLength;
+        vDir = a_rvMove;
         vDir /= fLength;
         oFilter.m_oNormals.Clear();
         TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
@@ -297,28 +299,29 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
         if (pHit == TNULL)
             return TTRUE;
         if (oFilter.m_oNormals.GetCount() > 0) {
-            TVector4 vMoveDir;
-            vMoveDir = a_rvMove;
+            TVector4 vMoveDir = a_rvMove;
             TBOOL bAllUp = TTRUE;
             vMoveDir.Normalise();
             for (TINT j = 0; j < oFilter.m_oNormals.GetCount(); j++) {
-                TVector4 &rNormal = oFilter.m_oNormals[j];
-                if (!(-rNormal.y >= g_fUnk801981D0) && TVector4::DotProduct3(rNormal, vMoveDir) < 0.0f) {
+                if (!(-oFilter.m_oNormals.GetVectors()[j].y >= g_fUnk801981D0)
+                    && TVector4::DotProduct3(oFilter.m_oNormals.GetVectors()[j], vMoveDir) < 0.0f) {
                     bAllUp = TFALSE;
                     break;
                 }
             }
             if (bAllUp == TTRUE) {
-                Unk7F07802C(a_rvMove, TVector4::VEC_NEGY, fLength - fDist);
+                TFLOAT fPush = fLength - fDist;
+                Unk7F07802C(a_rvMove, TVector4::VEC_NEGY, fPush);
             } else {
                 for (TINT k = 0; k < oFilter.m_oNormals.GetCount(); k++) {
-                    TVector4 &rNormal = oFilter.m_oNormals[k];
+                    TVector4 &rNormal = oFilter.m_oNormals.GetVectors()[k];
                     if (!(-rNormal.y > g_fUnk801981D0) && !(TVector4::DotProduct3(rNormal, vMoveDir) >= 0.0f))
                         Unk7F07802C(a_rvMove, rNormal, fLength - fDist);
                 }
             }
         } else {
-            Unk7F07802C(a_rvMove, vNormal, fLength - fDist);
+            TFLOAT fPush = fLength - fDist;
+            Unk7F07802C(a_rvMove, vNormal, fPush);
         }
         if (!(TVector4::DotProduct3(a_rvMove, vOriginal) > g_cvCollisionOscillateDot.m_fValue))
             return TFALSE;
