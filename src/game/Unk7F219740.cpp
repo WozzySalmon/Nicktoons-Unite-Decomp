@@ -54,8 +54,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     const TFLOAT fTextScale = 1.0f;
     TUnk8019565C2C *pData = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     T2GUIFont *pFont = lbl_801956C8;
-    TUINT32 uiColour = ((TINT)(pData->m_afUnkE8[0] * 255.0f) << 24) | ((TINT)(pData->m_afUnkE8[1] * 255.0f) << 16) |
-                       ((TINT)(pData->m_afUnkE8[2] * 255.0f) << 8) | 0xFF;
+    TUINT32 uiColour = Unk7F211480Colour(pData->m_afUnkE8[0], pData->m_afUnkE8[1], pData->m_afUnkE8[2], 1.0f);
 
     // The name.
     m_pUnkB4 = new TUnk7F20E4B0();
@@ -83,17 +82,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     m_pUnkBC->SetAttachment(4, 4);
     m_pUnkBC->Unk7F20E35C(pSection);
     m_pUnkBC->Show();
-    {
-        T2GUITransform &rTransform = m_pUnkBC->m_oTransform;
-        T2GUITransform oScale;
-        oScale.m_aVectors[0].x = a_fScale;
-        oScale.m_aVectors[0].y = 0.0f;
-        oScale.m_aVectors[1].x = 0.0f;
-        oScale.m_aVectors[1].y = a_fScale;
-        oScale.m_aVectors[2].x = 0.0f;
-        oScale.m_aVectors[2].y = 0.0f;
-        rTransform.PreMultiply(oScale);
-    }
+    m_pUnkBC->m_oTransform.Scale(a_fScale, a_fScale);
     TFLOAT fPictureWidth, fPictureHeight;
     m_pUnkBC->GetDimensions(fPictureWidth, fPictureHeight);
 
@@ -106,9 +95,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     // The counter.
     Unk7F0124B0(m_awszUnkE4, 0x20, 0x171, PPropertyValue(0));
     m_pUnk124 = lbl_801956C4;
-    TUINT32 uiCounterColour = ((TINT)(pData->m_afUnkF4[0] * 255.0f) << 24) |
-                              ((TINT)(pData->m_afUnkF4[1] * 255.0f) << 16) |
-                              ((TINT)(pData->m_afUnkF4[2] * 255.0f) << 8) | 0xFF;
+    TUINT32 uiCounterColour = Unk7F211480Colour(pData->m_afUnkF4[0], pData->m_afUnkF4[1], pData->m_afUnkF4[2], 1.0f);
     m_pUnkC8 = new TUnk7F20E4B0();
     m_pUnkC8->Unk7F20E544((TINT)m_pUnk124, m_awszUnkE4, m_pUnk124->GetTextWidth(m_awszUnkE4, fTextScale));
     m_pUnkC8->SetAttachment(3, 5);
@@ -123,18 +110,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     m_pUnkCC->SetAttachment(5, 5);
     m_pUnkCC->Unk7F20E35C(pSection);
     m_pUnkCC->Show();
-    {
-        T2GUITransform &rTokenTransform = m_pUnkCC->m_oTransform;
-        TFLOAT fTokenScale = pData->m_fUnk118;
-        T2GUITransform oTokenScale;
-        oTokenScale.m_aVectors[0].x = fTokenScale;
-        oTokenScale.m_aVectors[0].y = 0.0f;
-        oTokenScale.m_aVectors[1].x = 0.0f;
-        oTokenScale.m_aVectors[1].y = fTokenScale;
-        oTokenScale.m_aVectors[2].x = 0.0f;
-        oTokenScale.m_aVectors[2].y = 0.0f;
-        rTokenTransform.PreMultiply(oTokenScale);
-    }
+    m_pUnkCC->m_oTransform.Scale(pData->m_fUnk118, pData->m_fUnk118);
     TFLOAT fCounterWidth, fCounterHeight;
     m_pUnkC8->GetDimensions(fCounterWidth, fCounterHeight);
     TFLOAT fTokenWidth, fTokenHeight;
@@ -153,18 +129,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     m_pUnkD0->SetAttachment(4, 4);
     m_pUnkD0->Unk7F20E35C(pSection);
     m_pUnkD0->Show();
-    {
-        T2GUITransform &rStarTransform = m_pUnkD0->m_oTransform;
-        TFLOAT fStarScale = pData->m_fUnk11C;
-        T2GUITransform oStarScale;
-        oStarScale.m_aVectors[0].x = fStarScale;
-        oStarScale.m_aVectors[0].y = 0.0f;
-        oStarScale.m_aVectors[1].x = 0.0f;
-        oStarScale.m_aVectors[1].y = fStarScale;
-        oStarScale.m_aVectors[2].x = 0.0f;
-        oStarScale.m_aVectors[2].y = 0.0f;
-        rStarTransform.PreMultiply(oStarScale);
-    }
+    m_pUnkD0->m_oTransform.Scale(pData->m_fUnk11C, pData->m_fUnk11C);
     TFLOAT fStarWidth, fStarHeight;
     m_pUnkD0->GetDimensions(fStarWidth, fStarHeight);
 

@@ -1,5 +1,8 @@
 // Unit 0x7F1B55FC-0x7F1B5CA8: ANetworkEditState.
 #include <new>
+// This unit has the second copy of the probe entity's vtables.
+#pragma implementation "AAINetworkProbeEntity.h"
+#define AAINETWORKPROBEENTITY_SECOND_COPY
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/AAISteer.h"
@@ -41,8 +44,6 @@ public:
     virtual ~ANetworkEditState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
-    // Near miss: the original swaps the saved registers holding &fDistance
-    // and &oHits (r23/r24).
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F1B562C");
     virtual void OnInsertion();
     virtual void OnRemoval();
@@ -54,6 +55,9 @@ public:
     TUnk7F067434 *m_pSet;        // 0x60
     TUnk7F067DE0 *m_pList;       // 0x64
 };
+
+// After the class: its vtables come before ANetworkEditState's.
+#include "game/AAINetworkProbeEntity.h"
 
 ANetworkEditState::~ANetworkEditState()
 {
@@ -72,10 +76,13 @@ TBOOL ANetworkEditState::OnUpdate(TFLOAT a_fDeltaTime)
     TGUIScreen *pScreen = AGUISystem::GetSingleton()->m_pScreen;
     TVector2 vPointer((TFLOAT)pScreen->m_iPointerX, (TFLOAT)pScreen->m_iPointerY);
     TFLOAT fDistance = 100.0f;
+    // CONSTLOCAL: the function matches only with this constant in a local; the
+    // name is a guess (the search's flags, as Unk7F063110's in TUnk801958E8.h).
+    TINT iFlags = 1;
     TUnk7F063540Hits oHits;
 
     TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL,
-                                                                       TNULL, 1, -0xB1, 0x27);
+                                                                       TNULL, iFlags, -0xB1, 0x27);
     if (pResult && pResult->m_iUnk3C == 0) {
         TVector4 vHit = vStart + vDirection * fDistance;
     }
@@ -149,4 +156,39 @@ void ANetworkEditState::OnDeactivate()
 TBOOL ANetworkEditState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
     return TFALSE;
+}
+
+// Stand-ins for stripped functions of the network editor. They made a probe
+// entity (its vtables and its colour's constants are here), read a table of
+// 16 points (eight pairs) and used -1.0f and 0.0f.
+static TSTRIPPED ANTWorldEntity *ANetworkEditState_StrippedProbe()
+{
+    AAINetworkProbeEntity *pEntity = new AAINetworkProbeEntity;
+    pEntity->Unk7F082B04(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
+    return pEntity;
+}
+
+static TSTRIPPED TFLOAT ANetworkEditState_StrippedPoints(TINT a_iPoint)
+{
+    static const TFLOAT s_aafPoints[16][4] __attribute__((aligned(16))) = {
+        { 0.0f, 0.0f, 0.0f, 1.0f },
+        { 0.0f, 0.0f, -1.8f, 1.0f },
+        { -2.9f, 0.0f, 1.0f, 1.0f },
+        { -4.5f, -1.3f, 1.0f, 1.0f },
+        { -2.9f, 0.0f, 1.0f, 1.0f },
+        { -4.5f, -1.3f, 1.0f, 1.0f },
+        { 0.0f, 0.0f, 0.0f, 1.0f },
+        { 0.0f, 0.0f, -1.9f, 1.0f },
+        { -1.0f, 0.0f, 2.5f, 1.0f },
+        { -1.0f, -1.0f, 4.5f, 1.0f },
+        { 1.3f, 0.0f, 1.0f, 1.0f },
+        { 3.82f, 0.0f, 1.0f, 1.0f },
+        { -1.0f, -1.0f, 4.5f, 1.0f },
+        { -1.0f, -1.6f, 5.85f, 1.0f },
+        { -5.48f, -1.3f, 1.0f, 1.0f },
+        { -7.45f, -2.2f, 1.0f, 1.0f }
+    };
+    if (s_aafPoints[a_iPoint][0] < -1.0f)
+        return 0.0f;
+    return s_aafPoints[a_iPoint][1];
 }

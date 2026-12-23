@@ -734,13 +734,7 @@ TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 // code reads only these three arguments (TMatrix44.h declares it with the
 // skin shader's longer list).
 
-// The entity the link builder probes the world with: a plain world entity
-// with a green colour (its constructor and destructor are inline).
-class AAINetworkProbeEntity : public ANTWorldEntity {
-public:
-    AAINetworkProbeEntity() { Unk7F082B04(TVector4(0.15f, 0.6f, 0.15f, 1.0f)); }
-    virtual ~AAINetworkProbeEntity() {}
-};
+#include "game/AAINetworkProbeEntity.h"
 
 // cos(50 degrees), read from .sdata2 and negated at run time.
 extern const TFLOAT g_fProbeGroundCos __asm__("lbl_801981D0");

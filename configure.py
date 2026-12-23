@@ -1113,7 +1113,7 @@ config.libs = [
             Object(NonMatching, "game/AInputMapManager.cpp"),
             Object(Matching, "game/AAINode.cpp"),
             Object(NonMatching, "game/AAINodeHash.cpp"),
-            Object(NonMatching, "game/ANetworkEditState.cpp"),
+            Object(Matching, "game/ANetworkEditState.cpp"),
             Object(Matching, "game/AAISteer.cpp"),
             Object(NonMatching, "game/AParticleEmitter.cpp"),
             Object(Matching, "game/AAIMoveSolver.cpp"),
