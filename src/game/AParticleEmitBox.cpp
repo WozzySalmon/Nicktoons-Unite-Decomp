@@ -107,8 +107,10 @@ void AParticleEmitBox::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection
             TQuaternion qTilt = lbl_8012EEC0;
             qTilt.RotateAroundAxis(vAxis.AsVector3(), fAngle);
 
-            // FRAMEGAP: the original's frame has an unused 16-byte slot here
-            // (0xA8, between the quaternions), as in AParticleEmitCone.
+            // DEADLOCAL: 16 bytes of the original's frame that no instruction
+            // touches; the function matches only with an unused local here.
+            // Its type and name are guesses.
+            TVector4 vUnused;
             const TFLOAT fTwoPi = lbl_801984D0;
             TQuaternion qTurn = lbl_8012EEC0;
             TFLOAT fTurnAngle = fTwoPi * pRandom->GetFloat();

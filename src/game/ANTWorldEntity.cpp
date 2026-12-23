@@ -535,6 +535,8 @@ TClass ANTWorldEntity::ms_oClass("ANTWorldEntity", &TObject::ms_oClass, ANTWorld
                                  ANTWorldEntity::CreateTObjectInPlace, ANTWorldEntity::InitialiseClass,
                                  ANTWorldEntity::DeinitialiseClass, 0x10000, sizeof(ANTWorldEntity), 16);
 // An unused matrix of the original (a flip of y and z).
-static TMatrix44 s_mUnk80126C20(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+// 16-aligned, as every static matrix of the game is (the 4 bytes before this
+// file's .bss are the padding).
+static __attribute__((aligned(16))) TMatrix44 s_mUnk80126C20(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
 ANTWorldEntity::NameMap ANTWorldEntity::ms_oNameMap(&lbl_80197624);

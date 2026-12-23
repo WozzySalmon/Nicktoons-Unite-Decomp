@@ -2,6 +2,7 @@
 #define GAME_TUNK7F06A114_H
 
 #include "toshi/T2DynamicVector.h"
+#include "toshi/T2Vector.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "game/ASkinMaterialHAL.h"
@@ -20,15 +21,20 @@ extern T2GlobalAllocator lbl_80197624;
 // reads it. The objects of this unit have no names in the Toshi decomps, so
 // they are named after the functions that build or use them.
 
-// The regions a region touches: a count, then the region numbers.
-class TUnk7F06A114Neighbours {
+// The four lists the world keeps while it loads (0x60 bytes). Its implicit
+// destructor is out of line (0x7F06D118).
+class TUnk7F06A114Lists {
 public:
-    TUnk7F06A114Neighbours() { m_iCount = 0; }
+    TUnk7F06A114Lists()
+        : m_oUnk00(&lbl_80197624, 0x40, 0x40), m_oUnk18(&lbl_80197624, 0x20, 0x20),
+          m_oUnk30(&lbl_80197624, 4, 4), m_oUnk48(&lbl_80197624, 4, 4)
+    {
+    }
 
-    void Add(const TINT &a_rIndex);
-
-    TINT m_iCount;       // 0x0
-    TINT m_aIndices[0x41]; // 0x4
+    T2DynamicVector<TString8> m_oUnk00;     // 0x00
+    T2DynamicVector<TString8> m_oUnk18;     // 0x18
+    T2DynamicVector<TUnk7F05A510 *> m_oUnk30; // 0x30
+    T2DynamicVector<TString8> m_oUnk48;     // 0x48
 };
 
 // A camera of the level (0x30 bytes: the vtable pointer is at 0x2C). The
@@ -68,28 +74,11 @@ public:
 
     TINT m_iId;                           // 0x0
     TINT m_iCamera;                       // 0x4
-    TUnk7F06A114Neighbours m_oNeighbours; // 0x8
+    T2Vector<TINT, 0x41> m_oNeighbours;   // 0x8: the regions it touches
     TVector4 m_vCenter;                   // 0x110
     TVector4 m_avAxes[3];                 // 0x120
     TFLOAT m_afExtents[3];                // 0x150
     TUINT8 m_aUnk15C[4];                  // 0x15C
-};
-
-// The four lists the world keeps while it loads (0x60 bytes). Its destructor
-// is out of line (`_._17TUnk7F06A114Lists`, 0x7F06D118).
-class TUnk7F06A114Lists {
-public:
-    TUnk7F06A114Lists()
-        : m_oUnk00(&lbl_80197624, 0x40, 0x40), m_oUnk18(&lbl_80197624, 0x20, 0x20),
-          m_oUnk30(&lbl_80197624, 4, 4), m_oUnk48(&lbl_80197624, 4, 4)
-    {
-    }
-    ~TUnk7F06A114Lists();
-
-    T2DynamicVector<TString8> m_oUnk00;     // 0x00
-    T2DynamicVector<TString8> m_oUnk18;     // 0x18
-    T2DynamicVector<TUnk7F05A510 *> m_oUnk30; // 0x30
-    T2DynamicVector<TString8> m_oUnk48;     // 0x48
 };
 
 // The 0x50 bytes the loading screen hands to the world (its copy of the

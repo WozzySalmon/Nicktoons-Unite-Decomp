@@ -182,11 +182,11 @@ TBOOL ABINKMoviePlayer::DrawMovie(TViewport *a_pViewport)
 
 TBOOL ABINKMoviePlayer::CreateSurfaces()
 {
-    // FRAMEGAP: the original's frame has 32 bytes at 0x10-0x2F, below the
-    // int-to-float slot, that no instruction touches. A guess at the real
-    // source: four TVector2 temporaries or locals for m_oRect. An unused
-    // local here matches but is not written (no padding locals); see
-    // docs/prodg_notes.md "Frame gaps".
+    // DEADLOCAL: 32 bytes of the original's frame that no instruction
+    // touches; the function matches only with an unused local here. Its type
+    // and name are guesses.
+    TVector4 vUnused1;
+    TVector4 vUnused2;
     ASpriteShader *pShader = ASpriteShader::ms_pSingleton;
     m_pTexture = ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->m_p6B4->Unk7F2B57C0(6, 1, 1024, 512, 8, 0, TNULL, TNULL, TNULL);
     m_pMaterial = (ASpriteMaterial *)pShader->CreateMaterial(TNULL);

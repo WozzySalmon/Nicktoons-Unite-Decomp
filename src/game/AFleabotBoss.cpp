@@ -211,10 +211,10 @@ TVector4 AFleabotBoss::Unk7F0FF8CC()
     }
     if (GetUnk410() == 3 || GetUnk410() == 4) {
         TString8 oName((T2Allocator *)TNULL);
-        // FRAMEGAP: the original's frame has a 16-byte slot here (0x28)
-        // that no instruction touches. An unused local here matches but is
-        // not written (no padding locals); see docs/prodg_notes.md "Frame
-        // gaps".
+        // DEADLOCAL: 16 bytes of the original's frame that no instruction
+        // touches; the function matches only with an unused local here. Its
+        // type and name are guesses.
+        TVector4 vUnused;
         oName.Format("FleabBossPropTrigger");
         ANTWorldEntity *pTrigger = ANTWorldEntity::Unk7F0835F0(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));

@@ -627,10 +627,10 @@ TINT APlayerBehaviour::Unk7F0B1CB0()
         ANTWorldEntity *pTarget = (ANTWorldEntity *)m_pUnk128;
         if (pTarget == TNULL)
             return 0;
-        // FRAMEGAP: the original's frame has a 16-byte slot here (0x8) that
-        // no instruction touches. An unused local here matches but is not
-        // written (no padding locals); see docs/prodg_notes.md "Frame
-        // gaps".
+        // DEADLOCAL: 16 bytes of the original's frame that no instruction
+        // touches; the function matches only with an unused local here. Its
+        // type and name are guesses.
+        TVector4 vUnused;
         TUnk7F0B2034 *pSearch = &m_oUnk130;
         const TVector4 *pPosition = TUnk80195960::ms_pSingleton->Unk7F0729A4();
         TFLOAT fRange = TUnk80195960::ms_pSingleton->Unk7F07293C();

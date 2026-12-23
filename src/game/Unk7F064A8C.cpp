@@ -1397,11 +1397,10 @@ TBOOL TUnk7F064C68::Unk7F065F5C(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
         TINT iCount = pBox->GetNbTouchedPrimitives();
         const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
         TVector4 vWorld;
-        // FRAMEGAP: the original's frame has a 16-byte slot here, between
-        // vWorld and vNormal, that no instruction touches. It is the only
-        // difference left: an unused TVector3 here matches the whole
-        // function, but is not written (no padding locals); see
-        // docs/prodg_notes.md "Frame gaps".
+        // DEADLOCAL: 16 bytes of the original's frame that no instruction
+        // touches; the function matches only with an unused local here. Its
+        // type and name are guesses.
+        TVector4 vUnused;
         TVector4 vNormal;
         // pFaces[i], not *pFaces++: the loop pass then makes the pointer
         // after the loop's entry test, as the original does.
@@ -1456,11 +1455,11 @@ void TUnk7F064C68::Unk7F065CCC(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVect
         return;
     TINT iCount = pBox->GetNbTouchedPrimitives();
     const TINT *pFaces = lbl_80195910->m_oUnk110.GetTouchedPrimitives();
-    // FRAMEGAP: the original's frame has 32 bytes here, before vNormal,
-    // that no instruction touches (Unk7F065F5C's vWorld and the slot after
-    // it; this function never uses a vWorld). It is the only difference
-    // left: unused locals here match the whole function, but are not
-    // written (no padding locals); see docs/prodg_notes.md "Frame gaps".
+    // DEADLOCAL: 32 bytes of the original's frame that no instruction
+    // touches; the function matches only with an unused local here. Its type
+    // and name are guesses.
+    TVector4 vUnused1;
+    TVector4 vUnused2;
     TVector4 vNormal;
     for (TINT i = 0; i < iCount; i++) {
         TINT iFace = pFaces[i];

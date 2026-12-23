@@ -32,14 +32,12 @@ extern void Unk7F05D294(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("fn_7F0
 extern void Unk7F0C8A98(TINT a_iKey);
 
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
-extern const TCHAR *lbl_801959D8[2] __asm__("lbl_801959D8");
-extern TINT lbl_801959E0 __asm__("lbl_801959E0");
 extern const TFLOAT lbl_80197CF0[2] __asm__("lbl_80197CF0");
 
 TDEFINE_CLASS(ANTEntityManager, TObject, 0x10000, 4);
 
 template <> ANTEntityManager *TSingleton<ANTEntityManager>::ms_pSingleton = TNULL;
-TINT ANTEntityManager::ms_iUnk04;
+TINT ANTEntityManager::ms_iUnk04 = 0;
 
 ANTEntityManager::ANTEntityManager() : m_oTree(&lbl_80197624)
 {
@@ -50,7 +48,7 @@ ANTEntityManager::ANTEntityManager() : m_oTree(&lbl_80197624)
 
 ANTEntityManager::~ANTEntityManager()
 {
-    m_oTree.Unk7F081CE0();
+    m_oTree.Clear();
     while (m_oEntities.Begin() != m_oEntities.End()) {
         ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_oEntities.T2GenericSList::PopBack());
         pEntity->m_ucUnkB8 &= ~0x20;
@@ -141,7 +139,7 @@ void ANTEntityManager::Unk7F080B2C(TUINT a_uiUnk)
 // NonMatching: only the stack offsets differ (see FRAMEGAP below).
 void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
 {
-    m_oTree.Unk7F081CE0();
+    m_oTree.Clear();
     TTRB trb;
     trb.SetMemoryFunctions(Unk7F0067F4, Unk7F006820, TNULL);
     trb.Load(a_rName, 0);
@@ -152,10 +150,11 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
         TPString8 strUnk;
         for (TINT i = 0; i < pTable->m_iCount;) {
             TUnk7F069E78 &rEntry = pTable->m_pEntries[i];
-            // FRAMEGAP: the original's frame has 32 more bytes here, after
-            // strUnk and before the branches' locals (they start at 0x1F0,
-            // not 0x1D0); an unused loop-level aggregate that size gives
-            // every other instruction.
+            // DEADLOCAL: 32 bytes of the original's frame that no instruction
+            // touches; the function matches only with an unused local here.
+            // Its type and name are guesses.
+            TVector4 vUnused1;
+            TVector4 vUnused2;
             if (TStringManager::String8CompareNoCase("ADetailInstanceMesh", rEntry.m_szClassName, -1) == 0) {
                 const TCHAR *szModel;
                 rEntry.Unk7F06A0F4(szModel, "Model");
@@ -227,10 +226,13 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
     trb.Close();
     Unk7F081990();
 
+    // The models that get a value of their own.
+    static const TCHAR *s_aszModels[2] = { "PowerupMega", "healthmega" };
+    static TINT s_iNumModels = 2;
     TUnk7F05EF50 *pModels = lbl_801958A0;
-    for (TINT i = 0; i < lbl_801959E0; i++) {
-        if (pModels->Unk7F05F15C(TString8(lbl_801959D8[i]))) {
-            AModelInstance *pInstance = lbl_801958A0->Unk7F05F25C(TString8(lbl_801959D8[i]));
+    for (TINT i = 0; i < s_iNumModels; i++) {
+        if (pModels->Unk7F05F15C(TString8(s_aszModels[i]))) {
+            AModelInstance *pInstance = lbl_801958A0->Unk7F05F25C(TString8(s_aszModels[i]));
             Unk7F05D294(pInstance, lbl_80197CF0[i]);
             lbl_801958A0->Unk7F05F410(pInstance);
         }
@@ -239,9 +241,6 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
 
 // Links each prop and trigger to the entities named in its target list
 // (up to 33 names; an empty first name is skipped, a later one ends it).
-// NonMatching: the inner loop is a 9-block, ~80-insn scheduling region here,
-// so the TPString8's zero and the `i > 0` test move up a block; the
-// original's loop was over 100 insns and notes at that point.
 void ANTEntityManager::Unk7F0811DC()
 {
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
@@ -322,32 +321,37 @@ void ANTEntityManager::Unk7F08186C(TINT a_iKey, TINT a_iCount, TBOOL a_bAdd)
 {
     TUnk7F0805A8Tree::Iterator it;
     it = m_oTree.Find(a_iKey);
-    if (it != m_oTree.Unk7F081C38()) {
-        if (a_bAdd)
-            it->GetSecond().m_iCount += a_iCount;
-        else if (it->GetSecond().m_iCount < a_iCount)
-            it->GetSecond().m_iCount = a_iCount;
-        it->GetSecond().m_iTotal += a_iCount;
+    if (it != m_oTree.End()) {
+        if (a_bAdd) {
+            TUnk7F0805A8Data &rData = it->m_Second;
+            rData.m_iCount += a_iCount;
+        } else {
+            TUnk7F0805A8Data &rData = it->m_Second;
+            if (rData.m_iCount < a_iCount)
+                rData.m_iCount = a_iCount;
+        }
+        TUnk7F0805A8Data &rData = it->m_Second;
+        rData.m_iTotal += a_iCount;
     } else {
         TUnk7F0805A8Data data;
         data.m_iCount = a_iCount;
         data.m_iTotal = a_iCount;
-        m_oTree.Unk7F081E4C(a_iKey, data);
+        m_oTree.Insert(a_iKey, data);
     }
 }
 
 void ANTEntityManager::Unk7F081990()
 {
     TUnk7F0805A8Tree::Iterator it;
-    TUnk7F0805A8Tree::Iterator end = m_oTree.Unk7F081C38();
+    TUnk7F0805A8Tree::Iterator end = m_oTree.End();
     TUnk80195AE0 *pUnk = TUnk80195AE0::ms_pSingleton;
-    it = m_oTree.Unk7F081C00();
+    it = m_oTree.Begin();
     while (it != end) {
-        Unk7F0C8A98(it->m_iKey);
-        pUnk->Unk7F0C404C(it->m_iKey, it->m_oData.m_iCount);
+        Unk7F0C8A98(it->m_First);
+        pUnk->Unk7F0C404C(it->m_First, it->m_Second.m_iCount);
         ++it;
     }
-    m_oTree.Unk7F081CE0();
+    m_oTree.Clear();
 }
 
 ANTWorldEntity *ANTEntityManager::Unk7F081A3C(const TPString8 &a_rName)
@@ -357,8 +361,6 @@ ANTWorldEntity *ANTEntityManager::Unk7F081A3C(const TPString8 &a_rName)
 
 void ANTEntityManager::Unk7F081A60(TMatrix44 &a_rMatrix) {}
 
-const TCHAR *ANTEntityManager::UnkStripped02() { return "PowerupMega"; }
-const TCHAR *ANTEntityManager::UnkStripped03() { return "healthmega"; }
 TFLOAT ANTEntityManager::UnkStripped04() { return 6.0f; }
 TFLOAT ANTEntityManager::UnkStripped05() { return 6.0f; }
 
@@ -371,66 +373,3 @@ void ANTEntityManager::Unk7F081A64(TINT a_iUnk)
             ((APickup2 *)(ANTWorldEntity *)it)->Unk7F142E48(a_iUnk);
     }
 }
-
-TUnk7F0805A8Tree::TUnk7F0805A8Tree(T2Allocator *a_pAllocator)
-    : T2RedBlackTree<TUnk7F0805A8Value, TUnk7F0805A8Comparator>(a_pAllocator) {}
-TUnk7F0805A8Tree::~TUnk7F0805A8Tree() {}
-
-TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081C00()
-{
-    return Iterator(static_cast<Node *>(GetFirstNode()));
-}
-
-TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081C38()
-{
-    return Iterator(static_cast<Node *>(&m_oRoot));
-}
-
-void TUnk7F0805A8Tree::Unk7F081C44(Iterator *a_pFrom, Iterator *a_pTo)
-{
-    Iterator it = *a_pFrom;
-    while (it != *a_pTo) {
-        Node *pNode = it.GetNode();
-        ++it;
-        Delete(pNode);
-    }
-}
-
-void TUnk7F0805A8Tree::Unk7F081CE0()
-{
-    Iterator itBegin = Unk7F081C00();
-    Iterator itEnd = Unk7F081C38();
-    Unk7F081C44(&itBegin, &itEnd);
-}
-
-TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081D34(const TUnk7F0805A8Value &a_rValue)
-{
-    Node *pNode = m_pAllocator->New<Node>(a_rValue);
-    pNode->m_pRight = &ms_oNil;
-    pNode->m_pLeft = &ms_oNil;
-
-    Node *pCurrent = static_cast<Node *>(m_oRoot.m_pLeft);
-    Node *pInsertTo = static_cast<Node *>(&m_oRoot);
-    while (pCurrent != &ms_oNil) {
-        pInsertTo = pCurrent;
-        if (TUnk7F0805A8Comparator::Compare(pCurrent->m_Value, a_rValue) > 0)
-            pCurrent = static_cast<Node *>(pCurrent->m_pLeft);
-        else
-            pCurrent = static_cast<Node *>(pCurrent->m_pRight);
-    }
-    pNode->m_pParent = pInsertTo;
-    if (pInsertTo == &m_oRoot || TUnk7F0805A8Comparator::Compare(pInsertTo->m_Value, a_rValue) > 0)
-        pInsertTo->m_pLeft = pNode;
-    else
-        pInsertTo->m_pRight = pNode;
-    T2GenericRedBlackTree::Insert(pNode);
-    return pNode;
-}
-
-TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081E4C(const TINT &a_rKey, const TUnk7F0805A8Data &a_rData)
-{
-    TUnk7F0805A8Value value(a_rKey, a_rData);
-    return Unk7F081D34(value);
-}
-
-// end of unit

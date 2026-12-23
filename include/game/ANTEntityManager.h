@@ -5,7 +5,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TSingleton.h"
 #include "toshi/T2SList.h"
-#include "toshi/T2RedBlackTree.h"
+#include "toshi/T2Map.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"
 #include "toshi/TMatrix44.h"
@@ -28,60 +28,12 @@ struct TUnk7F0805A8Data {
     TINT m_iTotal;
 };
 
-// The manager's red-black-tree value: a key/value pair (entity id, data),
-// as in Toshi's T2Map. Unk7F081E4C builds one from the key and the data.
-struct TUnk7F0805A8Value {
-    TUnk7F0805A8Value() {}
-    TUnk7F0805A8Value(const TINT &a_rKey, const TUnk7F0805A8Data &a_rData) : m_iKey(a_rKey), m_oData(a_rData) {}
-    TUnk7F0805A8Value(const TUnk7F0805A8Value &a_rOther) : m_iKey(a_rOther.m_iKey) { m_oData = a_rOther.m_oData; }
-
-    TUnk7F0805A8Data &GetSecond() { return m_oData; }
-
-    TINT m_iKey;
-    TUnk7F0805A8Data m_oData;
-};
-
 struct TUnk7F0805A8Comparator {
-    static TINT Compare(const TUnk7F0805A8Value &a_rFirst, const TUnk7F0805A8Value &a_rSecond)
-    {
-        return a_rFirst.m_iKey - a_rSecond.m_iKey;
-    }
+    static TINT Compare(const TINT &a_rFirst, const TINT &a_rSecond) { return a_rFirst - a_rSecond; }
 };
 
-class TUnk7F0805A8Tree : public T2RedBlackTree<TUnk7F0805A8Value, TUnk7F0805A8Comparator> {
-public:
-    typedef T2RedBlackTree<TUnk7F0805A8Value, TUnk7F0805A8Comparator>::Node Node;
-
-    TUnk7F0805A8Tree(T2Allocator *a_pAllocator);
-    ~TUnk7F0805A8Tree();
-
-    void Unk7F081CE0();
-    // Begin() and End() out of line: the Iterator comes back through the
-    // hidden return pointer (r3), with the tree in r4.
-    Iterator Unk7F081C00();
-    Iterator Unk7F081C38();
-    // Deletes the nodes in [*a_pFrom, *a_pTo).
-    void Unk7F081C44(Iterator *a_pFrom, Iterator *a_pTo);
-    // Insert(value) and the map-style Insert(key, data): the new node's
-    // Iterator comes back through the hidden return pointer.
-    Iterator Unk7F081D34(const TUnk7F0805A8Value &a_rValue);
-    Iterator Unk7F081E4C(const TINT &a_rKey, const TUnk7F0805A8Data &a_rData);
-
-    // Inline: End() if no node has the key.
-    Iterator Find(const TINT &a_rKey)
-    {
-        Node *pNode = static_cast<Node *>(m_oRoot.m_pLeft);
-        while (pNode != &ms_oNil) {
-            TINT iCmp = pNode->m_Value.m_iKey - a_rKey;
-            if (iCmp == 0) {
-                Iterator it(pNode);
-                return it;
-            }
-            pNode = static_cast<Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
-        }
-        return End();
-    }
-};
+// Entity id to its data.
+typedef T2Map<TINT, TUnk7F0805A8Data, TUnk7F0805A8Comparator> TUnk7F0805A8Tree;
 
 // Owns the world entities loaded from a level's TRB and indexes their ids.
 // 0x24 bytes: vtable, the empty TSingleton base (4 bytes), entity list,
@@ -120,8 +72,6 @@ public:
     // TRenderName.h include, so units that include this header get none).
     const TCHAR *UnkStripped00() TSTRIPPED;
     const TCHAR *UnkStripped01() TSTRIPPED;
-    const TCHAR *UnkStripped02() TSTRIPPED;
-    const TCHAR *UnkStripped03() TSTRIPPED;
     TFLOAT UnkStripped04() TSTRIPPED;
     TFLOAT UnkStripped05() TSTRIPPED;
 

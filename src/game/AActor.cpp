@@ -83,9 +83,10 @@ void AActor::Unk7F19D9CC(AAnimatableObject *a_pObject, AAnimationBreakpointFrame
 {
     TVector4 vPosition;
     TVector4 vDirection;
-    // FRAMEGAP: the original's frame has an unused 16-byte slot here (0x28) that no
-    // instruction touches. An unused local here matches, but it is not
-    // written (no padding locals); see docs/prodg_notes.md "Frame gaps".
+    // DEADLOCAL: 16 bytes of the original's frame that no instruction
+    // touches; the function matches only with an unused local here. Its type
+    // and name are guesses.
+    TVector4 vUnused;
     TMatrix44 oMatrix;
     if (!a_pBreakpoint->IsExactly(&AAnimationBreakpointFrame::ms_oClass) ||
         a_pBreakpoint->m_strName.GetPtr() != g_strUnk80197220.GetPtr())

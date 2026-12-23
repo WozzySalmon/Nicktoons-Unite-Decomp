@@ -8,30 +8,13 @@
 
 void Unk7F209E5C(TUnkGUIElement *a_pElement, TFLOAT a_fAlpha) __asm__("SetAlpha__14TUnkGUIElementf");
 
-// Functions the original linker dropped left these here: a frame of
-// "metalbar" and "metalcorner" pieces, the edge and corner cells of a 3x3
-// grid, and their constants.
-static TSTRIPPED void TUnk7F21A4EC_StrippedNames(const TCHAR **a_ppName)
-{
-    a_ppName[0] = "metalbar";
-    a_ppName[1] = "metalcorner";
-}
-
-static TSTRIPPED TFLOAT TUnk7F21A4EC_StrippedCells(TINT a_iCell, TINT *a_pCells, TFLOAT a_fValue)
-{
-    static const TINT s_aUnk[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
-    static const TINT s_aEdges[4] = { 1, 7, 3, 5 };
-    static const TINT s_aCorners[4] = { 0, 2, 6, 8 };
-    a_pCells[0] = s_aUnk[a_iCell];
-    a_pCells[1] = s_aEdges[a_iCell];
-    a_pCells[2] = s_aCorners[a_iCell];
-    return a_fValue - 2.0f;
-}
-
-static TSTRIPPED TFLOAT TUnk7F21A4EC_StrippedConstants(TFLOAT a_fValue)
-{
-    return (a_fValue - 2.0f) * 5.0f;
-}
+// The metal frame, the style most pictures use (the other users declare it as
+// its name table).
+extern const TUnk7F21A4ECStyle lbl_800A5004 = {
+    { "metalbar", "metalbar", "metalbar", "metalbar", "metalcorner", "metalcorner", "metalcorner", "metalcorner" },
+    { 1, 7, 3, 5, 0, 2, 6, 8 },
+    2.0f, 2.0f, 5.0f
+};
 
 TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
                            const TCHAR **a_ppNames)
@@ -226,11 +209,11 @@ void TUnk7F21A4EC::Unk7F21ACAC(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT 
     pXY[3] = fY0;
     pXY[6] = fX1 + fShift;
     pXY[7] = fY1;
-    // FRAMEGAP: the original's locals are 8 bytes bigger: aUV at 0x8, an
-    // 8-byte slot at 0x28 that no instruction touches, then TSwapValues'
-    // temporary at 0x30 (here at 0x28). Everything else matches (22 differ,
-    // all frame offsets).
     TVector2 aUV[4];
+    // DEADLOCAL: 8 bytes of the original's frame that no instruction touches;
+    // the function matches only with an unused local here. Its type and name
+    // are guesses.
+    TVector2 vUnused;
     aUV[0].Set(m_apEntry[a_iIcon]->m_fUnk1C, m_apEntry[a_iIcon]->m_fUnk20);
     aUV[1].Set(m_apEntry[a_iIcon]->m_fUnk24, m_apEntry[a_iIcon]->m_fUnk28);
     aUV[2].Set(m_apEntry[a_iIcon]->m_fUnk34, m_apEntry[a_iIcon]->m_fUnk38);

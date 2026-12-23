@@ -1000,9 +1000,10 @@ void ACalamitous::Unk7F1173C8()
 void ACalamitous::Unk7F11757C(TFLOAT a_fDeltaTime)
 {
     TVector4 vPosition;
-    // FRAMEGAP: the original's frame has a 16-byte slot here (0x18) that no
-    // instruction touches. An unused local here matches but is not written
-    // (no padding locals); see docs/prodg_notes.md "Frame gaps".
+    // DEADLOCAL: 16 bytes of the original's frame that no instruction
+    // touches; the function matches only with an unused local here. Its type
+    // and name are guesses.
+    TVector4 vUnused;
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());

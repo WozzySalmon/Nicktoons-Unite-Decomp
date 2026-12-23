@@ -241,9 +241,11 @@ TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosi
 // slot at 0x18 (a TVector4 declared but never used gives it).
 void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
 {
-    // FRAMEGAP: the original's frame is 16 bytes larger (0x88): 16 untouched
-    // bytes after vFacing, so its int-to-float temporary sits at 0x30.
     TVector4 vFacing = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk23();
+    // DEADLOCAL: 16 bytes of the original's frame that no instruction
+    // touches; the function matches only with an unused local here. Its type
+    // and name are guesses.
+    TVector3 vUnused;
 
     if (!(vFacing.MagnitudeSqXZ() <= 0.0f)) {
         const TVector4 &rcPosition = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;

@@ -218,10 +218,14 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
   evidence in docs/compiler.md (`cflags_game_fastmath`, "-ffast-math in some
   files"). Write clean, natural C++; if a function is still off by a few instructions,
   leave it `NonMatching` with a note instead of faking a match.
-- **No padding locals:** don't declare an unused local (one no instruction
-  touches) only to recreate a gap in the original's stack frame. Leave the
-  function `NonMatching` with a `// FRAMEGAP:` comment at the spot, log it
-  `parked`, and come back to it with `rg FRAMEGAP src/`.
+- **Unused locals only as marked `DEADLOCAL`s:** an unused local (one no
+  instruction touches) that recreates a gap in the original's stack frame is
+  allowed (owner's decision, 2026-12-22) only when the whole function is
+  `VERIFIED` with it, with a plain engine type and a `// DEADLOCAL:` comment
+  above it: the gap's size, and that type and name are guesses. Look for a
+  real source first (a temporary, an inline's local). If the function still
+  differs with it, don't add it: leave a `// FRAMEGAP:` comment at the spot
+  and log it `parked`. Lists: `rg DEADLOCAL src/`, `rg FRAMEGAP src/`.
   `tools/condtemp.py SRC "DEF(" NAME` shows at which `if` the original's
   untouched slot was busy (a diagnosis; its helper must not be committed). The same goes for
   a function that matches only with a dummy local (one that is never used,

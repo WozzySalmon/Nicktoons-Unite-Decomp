@@ -13,7 +13,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 357 | 22.9 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 751 | 45.2 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 90 | 747 | 45.9 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
-| [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 533 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
+| [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1578 | 98.5 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 402 | 25.7 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1246 | 78.1 KB | Inline helpers/getters/setters, call arguments, references, and return values |
@@ -320,20 +320,20 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:327` (L2099-L2100) — Nicktoons Unite `ADeathZone::Unk7F15EFE4` (the death-zone list iterator).
 - `stack_frames_temps.md:332` (L2166-L2174) — Unexplained zeroed stack words or a gap in the frame can be unused locals.
 - `stack_frames_temps.md:343` (L2175-L2186) — Frame gaps (`FRAMEGAP`)
-- `stack_frames_temps.md:384` (L2203-L2207) — **Locals in `{ }` blocks share stack slots; locals declared one after
-- `stack_frames_temps.md:393` (L2464-L2466) — Locals and freed temporary slots
-- `stack_frames_temps.md:400` (L2574-L2575) — Two identical "else" paths keep the condition's compare
-- `stack_frames_temps.md:404` (L2576-L2580) — Temporaries versus address-taken locals in the frame
-- `stack_frames_temps.md:413` — Struct copies: a dead stack copy after each assignment is a setter returning by value; fixed-offset vs pointer-addressed copies (return value vs by-value argument)
-- `stack_frames_temps.md:419` — our frame bigger than the original: a repeated named temp (`TString8`) in sibling `if` blocks keeps its slot (use an inline helper); a block around a test's locals lets later temporaries reuse them
-- `stack_frames_temps.md:431` — ten inlined sorted inserts: an inline AddEntry helper (named entry + flag) gives the original's frame; a member-wise user `operator=` gives the nested-struct copy order (load after the first store)
-- `stack_frames_temps.md:444` — a float read as an int shares one secondary-memory slot per function (ADDRESSOF → subreg); the original sometimes has one slot per cast (not reproduced yet)
-- `stack_frames_temps.md:417` — spill slots of GCSE-hoisted addresses in another order: the insn count at GCSE sets the hash table size and so the pseudo order (`tools/gcseorder.py`)
-- `stack_frames_temps.md:512` — two saved registers of hoisted addresses swapped: the same PRE order; the hash wraps, so try sizes (and entry counts) with gcseorder; a split statement changes the count
-- `stack_frames_temps.md:413` — A loop end spilled after the temporaries: call the getter in the loop test (hoisted pseudo) instead of a local end iterator (slot at its declaration)
-- `stack_frames_temps.md:492` — An 8-byte struct copy with a float field written: a register pair while the struct is used after the calls, an 8-byte slot when later uses go through a pointer copied out of it
-- `stack_frames_temps.md:523` — An object whose slot comes after variables declared later is a local of an inline (build a key item inside a `FindKey` helper)
-- `stack_frames_temps.md:501` — A stack address used once after a loop hoisted to the entry by GCSE PRE (no `REG_EQUAL` on the inserted copy, so never rematerialized at the call); unsolved
+- `stack_frames_temps.md:385` (L2203-L2207) — **Locals in `{ }` blocks share stack slots; locals declared one after
+- `stack_frames_temps.md:394` (L2464-L2466) — Locals and freed temporary slots
+- `stack_frames_temps.md:401` (L2574-L2575) — Two identical "else" paths keep the condition's compare
+- `stack_frames_temps.md:405` (L2576-L2580) — Temporaries versus address-taken locals in the frame
+- `stack_frames_temps.md:414` — Struct copies: a dead stack copy after each assignment is a setter returning by value; fixed-offset vs pointer-addressed copies (return value vs by-value argument)
+- `stack_frames_temps.md:420` — our frame bigger than the original: a repeated named temp (`TString8`) in sibling `if` blocks keeps its slot (use an inline helper); a block around a test's locals lets later temporaries reuse them
+- `stack_frames_temps.md:432` — ten inlined sorted inserts: an inline AddEntry helper (named entry + flag) gives the original's frame; a member-wise user `operator=` gives the nested-struct copy order (load after the first store)
+- `stack_frames_temps.md:445` — a float read as an int shares one secondary-memory slot per function (ADDRESSOF → subreg); the original sometimes has one slot per cast (not reproduced yet)
+- `stack_frames_temps.md:418` — spill slots of GCSE-hoisted addresses in another order: the insn count at GCSE sets the hash table size and so the pseudo order (`tools/gcseorder.py`)
+- `stack_frames_temps.md:513` — two saved registers of hoisted addresses swapped: the same PRE order; the hash wraps, so try sizes (and entry counts) with gcseorder; a split statement changes the count
+- `stack_frames_temps.md:414` — A loop end spilled after the temporaries: call the getter in the loop test (hoisted pseudo) instead of a local end iterator (slot at its declaration)
+- `stack_frames_temps.md:493` — An 8-byte struct copy with a float field written: a register pair while the struct is used after the calls, an 8-byte slot when later uses go through a pointer copied out of it
+- `stack_frames_temps.md:524` — An object whose slot comes after variables declared later is a local of an inline (build a key item inside a `FindKey` helper)
+- `stack_frames_temps.md:502` — A stack address used once after a loop hoisted to the entry by GCSE PRE (no `REG_EQUAL` on the inserted copy, so never rematerialized at the call); unsolved
 
 ### [`loops_branches_sched.md`](loops_branches_sched.md) — Loops, branches, switches, and instruction scheduling
 

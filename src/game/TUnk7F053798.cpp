@@ -52,7 +52,10 @@ TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
 void Unk7F05FF4C(void *, void (*)(TUnk7F05ABDC *)) __asm__("Unk7F05FF4C__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
 
-extern TFLOAT lbl_80195848 __asm__("lbl_80195848");
+template <> TUnk7F053798 *TSingleton<TUnk7F053798>::ms_pSingleton = TNULL;
+TFLOAT lbl_80195848 = 1.0f;
+// The word after it is 0 and nothing reads it: its type is a guess.
+TFLOAT lbl_8019584C = 0.0f;
 
 // The viewfinder.
 TUnk7F053798::TUnk7F053798(TINT a_iUnk04, TINT a_iUnk08)
@@ -175,9 +178,10 @@ void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
 void TUnk7F053798::Unk7F053CF8(TUnk7F05ABDC *a_pModel)
 {
     TUnk7F05ABDC::RefVector::Iterator itEnd = a_pModel->m_oRefs.End();
-    // FRAMEGAP: the original's frame has an unused 16-byte slot here (0x10) that no
-    // instruction touches. An unused local here matches, but it is not
-    // written (no padding locals); see docs/prodg_notes.md "Frame gaps".
+    // DEADLOCAL: 16 bytes of the original's frame that no instruction
+    // touches; the function matches only with an unused local here. Its type
+    // and name are guesses.
+    TVector4 vUnused;
     for (TUnk7F05ABDC::RefVector::Iterator it = a_pModel->m_oRefs.Begin(); it != itEnd; ++it) {
         AModelInstance *pInstance = it.Value();
         if (pInstance->m_uiUnk14 & 1) {

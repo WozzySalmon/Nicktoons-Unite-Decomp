@@ -802,10 +802,10 @@ void AParticleEmitter::Unk7F233FCC()
         if (pMatrix == TNULL)
             continue;
 
-        // FRAMEGAP: the original has 16 bytes at 0x20, after vDown and before
-        // vDirection, that no instruction touches (so vDirection is at 0x30,
-        // vToCamera at 0x40 and the temporaries at 0x50 and 0x60, 16 bytes
-        // above ours).
+        // DEADLOCAL: 16 bytes of the original's frame that no instruction
+        // touches; the function matches only with an unused local here. Its
+        // type and name are guesses.
+        TVector4 vUnused;
         TVector4 vDirection;
         vDirection = it->m_vUnk20;
         vDirection.Normalise();

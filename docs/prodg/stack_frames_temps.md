@@ -342,17 +342,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L2175-L2186 -->
 - **Frame gaps (`FRAMEGAP`):** when the original's frame has a slot no
   instruction touches and only an unused local reproduces it, the project
-  does not write that local (CLAUDE.md, "No padding locals"). The spot gets a
+  writes that local with a `// DEADLOCAL:` comment, but only when the whole
+  function verifies with it (CLAUDE.md, "Unused locals only as marked
+  `DEADLOCAL`s"; since 2026-12-22, 23 functions). Otherwise the spot gets a
   `// FRAMEGAP:` comment saying the slot's size and offset, and the function
   is logged `parked`. Find them with `rg FRAMEGAP src/`; the aim is to find
   what real code left the slot (a temporary, an inline's local, a block
   scope, a local reference: `TString8 &rString = oString;` read once left
   an 8-byte slot and one more saved register in ALoadingScreenState).
   The older padding locals were removed the same way (12 files; APlayerBehaviour
-  and AGiantClam stopped linking). A second opinion (the Neon review) judged
-  most of them likely dead locals in the original source, so the gaps may
-  come back later as an owner-approved exception with their own tag; until
-  then they stay parked.
+  and AGiantClam stopped linking) and came back as DEADLOCALs: a second
+  opinion (the Neon review) judged most of them likely dead locals in the
+  original source.
   One real source that leaves such a slot (tested, ProDG 3.7): a local of
   an inline function in a branch that a constant argument makes dead.
   `inline const V *Get(int a) { if (a) { V v; v = g; use(&v); } return &g; }`

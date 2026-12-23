@@ -406,12 +406,12 @@ void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
     TQList<PProperty>::Iterator itEnd = (PProperty *)a_pRegions->m_llProperties.End();
     for (TINT i = 0; it != itEnd; ++it, i++) {
         const PProperties *pProperties = it->GetValue().GetProperties();
-        // FRAMEGAP: the original's frame has 32 bytes here that no
-        // instruction touches. The camera reader (fn_7F06B158) keeps its
-        // target and eye at the same offsets, so they may be leftover
-        // vTarget/vEye locals. An unused local here matches but is not
-        // written (no padding locals); see docs/prodg_notes.md "Frame
-        // gaps".
+        // DEADLOCAL: 32 bytes of the original's frame that no instruction
+        // touches; the function matches only with an unused local here. Its
+        // type and name are guesses (the camera reader (fn_7F06B158) has its
+        // target and eye at these offsets).
+        TVector4 vTarget;
+        TVector4 vEye;
         TVector4 vCenter;
         TVector4 vAxis0;
         TVector4 vAxis1;
@@ -628,7 +628,7 @@ void TUnk7F06A114::Unk7F06BEF8()
         for (TUINT j = 0; j < m_uiNumRegions; j++) {
             if (i != j && m_pRegions[i].Unk7F06B7FC(m_pRegions[j])) {
                 TINT iIndex = j;
-                m_pRegions[i].m_oNeighbours.Add(iIndex);
+                m_pRegions[i].m_oNeighbours.PushBack(iIndex);
             }
         }
     }
@@ -894,14 +894,6 @@ TUnk7F06A114CameraBase *TUnk7F06A114::Unk7F06CDB0(TINT a_iIndex, TINT a_iMode)
 
 // The ptr list's size, which the world's destructor loops over (fn_7F06CDE4).
 template TINT T2DynamicVector<TUnk7F05A510 *>::Size() const;
-
-void TUnk7F06A114Neighbours::Add(const TINT &a_rIndex)
-{
-    m_aIndices[m_iCount] = a_rIndex;
-    m_iCount++;
-}
-
-inline TUnk7F06A114Lists::~TUnk7F06A114Lists() {}
 
 inline TUnk7F06A114Camera::~TUnk7F06A114Camera()
 {

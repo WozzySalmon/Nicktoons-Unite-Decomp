@@ -932,6 +932,7 @@ game/Unk7F06A114.cpp:
 	.ctors      start:0x7F314A44 end:0x7F314A48
 	.dtors      start:0x7F31532C end:0x7F315330
 	.rodata     start:0x8004FFB8 end:0x800505F0
+	.bss        start:0x80126888 end:0x80126978
 
 game/Unk7F06D3C0.cpp:
 	.vmtext     start:0x7F06D3C0 end:0x7F06D6E0
@@ -1026,8 +1027,8 @@ game/ANTEntityManager.cpp:
 	.ctors      start:0x7F314A68 end:0x7F314A6C
 	.dtors      start:0x7F315350 end:0x7F315354
 	.rodata     start:0x80054AE8 end:0x80054C38
-	.bss        start:0x80126BBC end:0x80126BF0
-	.sdata      start:0x801959D0 end:0x801959D8
+	.bss        start:0x80126BBC end:0x80126BEC
+	.sdata      start:0x801959D0 end:0x801959E4
 
 game/ANTWorldEntity.cpp:
 	.vmtext     start:0x7F081F8C end:0x7F0848B4
@@ -1035,7 +1036,7 @@ game/ANTWorldEntity.cpp:
 	.dtors      start:0x7F315354 end:0x7F315358
 	.rodata     start:0x80054C38 end:0x80055078
 	.data       start:0x800B80D0 end:0x800B80F8
-	.bss        start:0x80126BF0 end:0x80126C78
+	.bss        start:0x80126BF0 end:0x80126C80
 
 game/ANTWorldEntityAnimated.cpp:
 	.vmtext     start:0x7F0848B4 end:0x7F086C64
@@ -1442,7 +1443,7 @@ game/ADoomsdayTrooper.cpp:
 	.ctors      start:0x7F314B38 end:0x7F314B3C
 	.dtors      start:0x7F31541C end:0x7F315420
 	.rodata     start:0x80061138 end:0x80061B60
-	.bss        start:0x801283C8 end:0x801283F8
+	.bss        start:0x8012823C end:0x801283F8
 
 game/ADoomsdayTrooperBehaviour.cpp:
 	.vmtext     start:0x7F0D1874 end:0x7F0D2468
@@ -3304,6 +3305,8 @@ game/AAISteer.cpp:
 	.ctors      start:0x7F314F28 end:0x7F314F2C
 	.dtors      start:0x7F315804 end:0x7F315808
 	.rodata     start:0x80097450 end:0x800975B0
+	.bss        start:0x8012CB40 end:0x8012CB70
+	.sbss       start:0x8019747C end:0x80197484
 
 game/Unk7F1B6EEC.cpp:
 	.vmtext     start:0x7F1B6EEC end:0x7F1B721C

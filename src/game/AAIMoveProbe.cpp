@@ -526,10 +526,10 @@ TINT AAIMoveProbe::ProbeResult(TUnk7F068444 *a_pObject)
 TBOOL AAIMoveProbe::ProbeGround(TFLOAT &a_rfProbeDst, const TVector4 &a_rvPosition, const TVector4 &a_rvHalfExtents,
                                 TUnk7F0628F4 *a_pCache, TBOOL a_bUnk)
 {
-    // FRAMEGAP: the original's frame has a 16-byte slot here that no
-    // instruction touches. OpenToshi's ProbeGround declares a vNormal here.
-    // An unused local here matches but is not written (no padding locals);
-    // see docs/prodg_notes.md "Frame gaps".
+    // DEADLOCAL: 16 bytes of the original's frame that no instruction
+    // touches; the function matches only with an unused local here. Its type
+    // and name are guesses (OpenToshi's ProbeGround declares a vNormal here).
+    TVector4 vNormal;
     AAIGroundProbeFilter oFilter;
     if (a_pCache == TNULL) {
         TVector4 vStart = a_rvPosition;

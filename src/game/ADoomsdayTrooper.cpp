@@ -840,9 +840,10 @@ TINT ADoomsdayTrooper::Unk7F0D0C68()
 void ADoomsdayTrooper::Unk7F086BE8(TVector4 &a_rOut)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    // FRAMEGAP: the original's frame has an unused 16-byte slot below the matrix that no
-    // instruction touches. An unused local here matches, but it is not
-    // written (no padding locals); see docs/prodg_notes.md "Frame gaps".
+    // DEADLOCAL: 16 bytes of the original's frame that no instruction
+    // touches; the function matches only with an unused local here. Its type
+    // and name are guesses.
+    TVector4 vUnused;
     TMatrix44 mBone;
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());

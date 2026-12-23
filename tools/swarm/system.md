@@ -32,7 +32,7 @@ Matching decomp: C++ compiled by SN Systems ProDG (GCC 2.95) must match retail `
   `static TUnkX *ms_pSingleton __asm__("lbl_80195874");`
   **Never** put `__asm__` on a destructor (ProDG silently drops non-virtual destructor calls and breaks virtual destructors).
 - No codegen hacks: no `volatile` (non-MMIO), `register ... asm("rN")`, `noinline`, `__attribute__`, `#pragma`, inline asm, `goto`, `do { } while (0)`, compiler flag overrides, dummy temporaries, or padding locals.
-- Leave stack-frame gaps unhacked with a `// FRAMEGAP:` comment instead of adding unused locals.
+- Leave stack-frame gaps unhacked with a `// FRAMEGAP:` comment instead of adding unused locals (Claude adds the marked `DEADLOCAL` exceptions in review).
 
 ## Verification markers (`tools/fncmp.py`)
 

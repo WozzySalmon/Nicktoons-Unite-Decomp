@@ -39,9 +39,12 @@ void TUnk7F226548::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
         TVector4 &rPosition = m_oPositions[i];
         TVector4 &rVelocity = m_oVelocities[i];
         TFLOAT *pAge = &m_oAges[i];
-        // FRAMEGAP: the original's frame has 48 untouched bytes here (three
-        // 16-byte slots at 0x08-0x37, below vColour at 0x38 and vStep at
-        // 0x48); with three unused TVector4 locals here this verifies.
+        // DEADLOCAL: 48 bytes of the original's frame that no instruction
+        // touches; the function matches only with an unused local here. Its
+        // type and name are guesses.
+        TVector4 vUnused1;
+        TVector4 vUnused2;
+        TVector4 vUnused3;
         TVector4 vColour;
 
         rPosition = m_vPosition;
