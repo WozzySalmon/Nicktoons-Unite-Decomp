@@ -18,6 +18,15 @@ class PProperties;
 // with TMalloc and freed with TFree): the list node, then four floats read
 // from a four-value property array (AParticleEmitterType::Unk7F231638).
 struct TUnk7F234350 : public T2DList<TUnk7F234350>::Node {
+    // Copies the rectangle, not the list links.
+    TUnk7F234350 &operator=(const TUnk7F234350 &a_rOther)
+    {
+        m_vUV = a_rOther.m_vUV;
+        m_fWidth = a_rOther.m_fWidth;
+        m_fHeight = a_rOther.m_fHeight;
+        return *this;
+    }
+
     TVector2 m_vUV;    // 0x8: the rectangle's corner
     TFLOAT m_fWidth;   // 0x10
     TFLOAT m_fHeight;  // 0x14

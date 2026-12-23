@@ -57,6 +57,8 @@ struct TUnk7F221854Batch : public TNodeList<TUnk7F221854Batch>::TNode {
     // Sets vertex a_iVertex's colour (the particle writers only match with
     // the writes in an inline; the name is a guess).
     void SetColour(TINT a_iVertex, TUINT32 a_uiColour) { m_pColours[a_iVertex] = a_uiColour; }
+    // Vertex a_iVertex's texture coordinates (the name is a guess).
+    TVector2 &GetUV(TINT a_iVertex) { return m_pUVs[a_iVertex]; }
     // How many vertices a_iQuads quads take (the name is a guess).
     static TUINT16 GetQuadVertices(TINT a_iQuads) { return a_iQuads * 4; }
     // TTRUE while a mesh is locked.

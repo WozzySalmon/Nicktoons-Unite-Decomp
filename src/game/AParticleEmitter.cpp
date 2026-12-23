@@ -531,7 +531,19 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 void Unk7F221C08(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle);
-void Unk7F221E00(TFLOAT a_fT, TUINT a_iMode, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
+void Unk7F221E00(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
+
+// Whether the particle has outlived its life time (-1.0f: it never does).
+// Not a member of AParticle: its constant would be added to AParticle's unit.
+static inline TBOOL IsDead(const AParticle *a_pParticle)
+{
+    TBOOL bDead;
+    if (a_pParticle->m_fLifeTime != -1.0f)
+        bDead = a_pParticle->m_fAge >= a_pParticle->m_fLifeTime;
+    else
+        bDead = TFALSE;
+    return bDead;
+}
 
 // Slot 9: culls the emitter by the sphere around its particles, then writes
 // the live particles into quad batches: colour, the UV rectangle (the type's
@@ -540,6 +552,7 @@ void Unk7F221E00(TFLOAT a_fT, TUINT a_iMode, TVector2 *a_pA, TVector2 *a_pB, TVe
 void AParticleEmitter::Unk9()
 {
     TNodeList<AParticle>::Iterator it = TNULL;
+    TFLOAT fRadius = 0.0f;
     TFLOAT fMaxSize = 0.0f;
 
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 1) {
@@ -566,7 +579,7 @@ void AParticleEmitter::Unk9()
         if (fMaxDistSq == 0.0f) {
             m_pUnkC->m_iUnk10 = 0;
         } else {
-            TFLOAT fRadius = Unk7F312088(fMaxDistSq);
+            fRadius = Unk7F312088(fMaxDistSq);
             if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
                 TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
                 m_pUnkC->m_vUnkB0.Add(vOrigin);
@@ -579,16 +592,14 @@ void AParticleEmitter::Unk9()
         m_pUnkC->m_iUnk10 = 1;
     }
 
-    // FRAMEGAP: the original's frame is 64 bytes larger: 0x30..0x4F is never
-    // touched and the corners start at 0x50, so the first part's slots
-    // (0x10 and 0x20, used by the sphere code) were still taken here. Here
-    // the corners reuse them. The UV copy below also differs: the original
-    // stores both words of m_vUV through r1, this build stores the second one
-    // through the hoisted &oUV.m_vUV (TVector2's copy is a block move).
+    // DEADLOCAL: the original's frame has 64 unused bytes here, before the
+    // corners; four vectors (another set of corners?) are a guess.
+    TVector4 vUnused0, vUnused1, vUnused2, vUnused3;
     TVector4 vCorner1, vCorner3, vCorner0, vCorner2;
     TUINT uiQuarter;
     TFLOAT fFraction;
     TINT iCount = m_pUnkC->m_iUnkC4;
+    TINT iQuads;
     if (iCount > m_pUnkC->m_iUnkC8)
         iCount = m_pUnkC->m_iUnkC8;
 
@@ -597,16 +608,16 @@ void AParticleEmitter::Unk9()
 
     TINT iDone = 0;
     TINT iDrawn = 0;
-    TUINT uiBytesLeft = (iCount & 0x3FFF) << 2;
+    TUINT16 uiVerticesLeft = TUnk7F221854Batch::GetQuadVertices(iCount);
     it = m_oParticleList.Begin();
     do {
         TINT iVertices = ((TUnk7F221854 *)m_pUnkC->m_pUnk0->m_pOwner)->Unk7F2220B4(1);
-        TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiBytesLeft, iVertices, m_pUnkC->m_pUnk4->m_iUnk10);
+        TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiVerticesLeft, iVertices, m_pUnkC->m_pUnk4->m_iUnk10);
         if (!pBatch) {
             iDone = 1;
             continue;
         }
-        TINT iQuads = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
+        iQuads = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
         if (iQuads == 0)
             return;
         if (iQuads + iDrawn >= iCount) {
@@ -614,63 +625,57 @@ void AParticleEmitter::Unk9()
             iDone = 1;
         }
         TINT i = 0;
-        uiBytesLeft = (TUINT16)(uiBytesLeft - ((iQuads & 0x3FFF) << 2));
+        uiVerticesLeft -= TUnk7F221854Batch::GetQuadVertices(iQuads);
         while (i < iQuads && it != m_oParticleList.End()) {
             AParticle *pParticle = it;
-            if (pParticle->m_fUnk5C != 0.0f) {
-                TBOOL bDead;
-                if (pParticle->m_fLifeTime != -1.0f)
-                    bDead = pParticle->m_fAge >= pParticle->m_fLifeTime;
-                else
-                    bDead = TFALSE;
-                if (bDead != TTRUE && !(pParticle->m_uiUnk68 & 2)) {
-                    TINT iVertex = i * 4;
-                    TINT iVertex1 = iVertex + 1;
-                    TINT iVertex2 = iVertex1 + 1;
-                    TINT iVertex3 = iVertex2 + 1;
-                    TUINT32 uiColour = pParticle->m_uiColour;
-                    pBatch->m_pColours[i * 4] = uiColour;
-                    pBatch->m_pColours[iVertex1] = uiColour;
-                    pBatch->m_pColours[iVertex2] = uiColour;
-                    pBatch->m_pColours[iVertex3] = uiColour;
-
-                    TUnk7F234350 oUV;
-                    if (!m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty()) {
-                        TINT n = pParticle->m_iUnk60;
-                        T2DList<TUnk7F234350>::Iterator itUV = m_pUnkC->m_pUnk4->m_oUnkD0.Begin();
-                        for (TINT j = 0; j < n; j++)
-                            ++itUV;
-                        TUnk7F234350 *pUV = itUV;
-                        oUV.m_vUV = pUV->m_vUV;
-                        oUV.m_fWidth = pUV->m_fWidth;
-                        oUV.m_fHeight = pUV->m_fHeight;
-                    } else {
-                        oUV.m_vUV.Set(0.0f, 0.0f);
-                        oUV.m_fHeight = 1.0f;
-                        oUV.m_fWidth = 1.0f;
-                    }
-                    pBatch->m_pUVs[iVertex1].Set(oUV.m_vUV.x, oUV.m_vUV.y);
-                    pBatch->m_pUVs[iVertex3].Set(oUV.m_vUV.x + oUV.m_fWidth, oUV.m_vUV.y);
-                    pBatch->m_pUVs[iVertex].Set(oUV.m_vUV.x, oUV.m_vUV.y + oUV.m_fHeight);
-                    pBatch->m_pUVs[iVertex2].Set(oUV.m_vUV.x + oUV.m_fWidth, oUV.m_vUV.y + oUV.m_fHeight);
-
-                    Unk7F221C08(&uiQuarter, &fFraction, pParticle->GetUnk40().z);
-                    if (Unk10(pParticle, (void *)uiQuarter, vCorner0, vCorner1, vCorner2, vCorner3, fFraction) == 1)
-                        Unk7F221E00(fFraction, uiQuarter, &pBatch->m_pUVs[iVertex], &pBatch->m_pUVs[iVertex1],
-                                    &pBatch->m_pUVs[iVertex2], &pBatch->m_pUVs[iVertex3]);
-                    i++;
-                    iDrawn++;
-                    pBatch->m_pPositions[iVertex].Set(vCorner1.x, vCorner1.y, vCorner1.z);
-                    pBatch->m_pPositions[iVertex1].Set(vCorner0.x, vCorner0.y, vCorner0.z);
-                    pBatch->m_pPositions[iVertex2].Set(vCorner3.x, vCorner3.y, vCorner3.z);
-                    pBatch->m_pPositions[iVertex3].Set(vCorner2.x, vCorner2.y, vCorner2.z);
-                }
+            if (pParticle->m_fUnk5C == 0.0f || IsDead(pParticle) == TTRUE || (pParticle->m_uiUnk68 & 2)) {
+                it++;
+                continue;
             }
+            TINT iVertex = i * 4;
+            TINT iVertex1 = iVertex + 1;
+            TINT iVertex2 = iVertex1 + 1;
+            TINT iVertex3 = iVertex2 + 1;
+            TUINT32 uiColour = pParticle->m_uiColour;
+            pBatch->m_pColours[iVertex] = uiColour;
+            pBatch->m_pColours[iVertex1] = uiColour;
+            pBatch->m_pColours[iVertex2] = uiColour;
+            pBatch->m_pColours[iVertex3] = uiColour;
+
+            TUnk7F234350 oUV;
+            if (!m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty()) {
+                TINT n = pParticle->m_iUnk60;
+                T2DList<TUnk7F234350>::Iterator itUV = m_pUnkC->m_pUnk4->m_oUnkD0.Begin();
+                for (TINT j = 0; j < n; j++)
+                    ++itUV;
+                TUnk7F234350 *pUV = itUV;
+                oUV = *pUV;
+            } else {
+                oUV.m_vUV.Set(0.0f, 0.0f);
+                oUV.m_fHeight = 1.0f;
+                oUV.m_fWidth = 1.0f;
+            }
+            pBatch->GetUV(iVertex1).Set(oUV.m_vUV.x, oUV.m_vUV.y);
+            pBatch->GetUV(iVertex3).Set(oUV.m_vUV.x + oUV.m_fWidth, oUV.m_vUV.y);
+            pBatch->GetUV(iVertex).Set(oUV.m_vUV.x, oUV.m_vUV.y + oUV.m_fHeight);
+            pBatch->GetUV(iVertex2).Set(oUV.m_vUV.x + oUV.m_fWidth, oUV.m_vUV.y + oUV.m_fHeight);
+
+            TFLOAT fAngle = pParticle->GetUnk40().z;
+            Unk7F221C08(&uiQuarter, &fFraction, fAngle);
+            if (Unk10(pParticle, (void *)uiQuarter, vCorner0, vCorner1, vCorner2, vCorner3, fFraction) == 1)
+                Unk7F221E00(uiQuarter, fFraction, &pBatch->GetUV(iVertex), &pBatch->GetUV(iVertex1),
+                            &pBatch->GetUV(iVertex2), &pBatch->GetUV(iVertex3));
+            pBatch->m_pPositions[iVertex].Set(vCorner1.x, vCorner1.y, vCorner1.z);
+            pBatch->m_pPositions[iVertex1].Set(vCorner0.x, vCorner0.y, vCorner0.z);
+            pBatch->m_pPositions[iVertex2].Set(vCorner3.x, vCorner3.y, vCorner3.z);
+            pBatch->m_pPositions[iVertex3].Set(vCorner2.x, vCorner2.y, vCorner2.z);
+            i++;
+            iDrawn++;
             it++;
         }
         if (it == m_oParticleList.End())
             iDone = 1;
-        pBatch->Unk7F21BF6C((i & 0x3FFF) << 2, pBatch->Unk7F21C12C(i));
+        pBatch->Unk7F21BF6C(TUnk7F221854Batch::GetQuadVertices(i), pBatch->Unk7F21C12C(i));
     } while (!iDone);
 }
 

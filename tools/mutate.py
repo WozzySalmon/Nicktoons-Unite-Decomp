@@ -26,6 +26,11 @@ Each rewrite is one that has been the real answer for some function:
           (AMiniFleabot 0x7F0FD650, AFleabotBoss 0x7F080534)
   loop    a hand-made countdown (`do ... while (--n)`) as a plain `for`
           (Unk7F1F8870 0x7F1F8D28)
+  setter  `x->m_p[i] = v;` through an inline setter, `x->m_p[i]` through an
+          inline accessor (MutSetAt, MutAt: TUnk7F2220F8's SetColour)
+  count   a `for` counter TUINT instead of TINT and the reverse
+          (TVertexPoolResourceInterface::LockBuffer)
+  guard   an `if` around nothing but a loop dropped (TUnk7F2220F8)
   oper    `v.Multiply(f)` as `v *= f` and the reverse, also Divide, Add
           and Substract (ACalamitous 0x7F119A98; Unk7F1DC898 the reverse)
   value   `T x = a; if (c) x = b; F(x);` worked out in F's argument: an
@@ -214,7 +219,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -603,6 +608,48 @@ class Mutator:
                     continue
                 self.add(f"loop {n}", *e, (s.start, a, f"for (TINT jTmp = 0; jTmp < {c[1]}; jTmp++) "), (b, s.end, ""))
 
+    def do_setter(self):
+        # an element stored or read through an inline of its owner
+        sets, gets = {}, {}
+        for block in self.lists():
+            for s in block:
+                m = s.kind == "simple" and re.match(r"((?:\w+(?:->|\.))*\w+)\[", self.t[s.start:s.end])
+                if not m or m[1] in ("delete", "new"):
+                    continue
+                z = self.p.close(s.start + m.end() - 1)
+                r = re.match(r"\s*=\s*(?!=)", self.t[z + 1:s.end])
+                if r:
+                    sets.setdefault(m[1], []).append((s.start, s.end, f"MutSetAt({m[1]}, {self.src[s.start + m.end():z]}, {self.src[z + 1 + r.end():s.end - 1]});"))
+        for x, e in sets.items():
+            self.add(f"setter {x}", *e)
+            for one in e if len(e) > 1 else []:
+                self.add(f"setter one {x}", one)
+        for m in re.finditer(r"(?<![\w.&>])((?:\w+(?:->|\.))+\w+)\[", self.t):
+            z = self.p.close(m.end() - 1)
+            gets.setdefault(m[1], []).append((m.start(), z + 1, f"MutAt({m[1]}, {self.src[m.end():z]})"))
+        for x, e in gets.items():
+            self.add(f"setter get {x}", *e)
+            for one in e if 1 < len(e) < 12 else []:
+                self.add(f"setter get one {x}", one)
+
+    def do_count(self):
+        found = []
+        for m in re.finditer(r"\bfor \((TINT|TUINT|int|TINT32|TUINT32) ", self.t):
+            new = {"TINT": "TUINT", "int": "TUINT", "TINT32": "TUINT", "TUINT": "TINT", "TUINT32": "TINT"}[m[1]]
+            found.append((m.start(1), m.end(1), new))
+            self.add(f"count {self.src[m.end():m.end() + 12]}", found[-1])
+        if len(found) > 1:
+            self.add("count all", *found)
+
+    def do_guard(self):
+        for block in self.lists():
+            for s in block:
+                m = re.match(r"if \(", self.t[s.start:s.end])
+                if not m or len(s.blocks) != 1 or len(s.blocks[0]) != 1 or s.blocks[0][0].kind not in ("for", "while"):
+                    continue
+                b = s.blocks[0][0]
+                self.add(f"guard {self.src[s.start:s.start + 24]}", (s.start, b.start, ""), (b.end, s.end, ""))
+
     def do_init(self):
         # `T x;` starting at zero (AMiniFleabot's fAlpha), and
         # `T x = a; if (c) x = b;` as an if/else (AFleabotBoss's fSpeed)
@@ -673,6 +720,9 @@ HELPERS = """template <class T> static inline T *MutItems(T *a_p) { return a_p; 
 template <class T> static inline const T &MutRef(const T &a_r) { return a_r; }
 template <class T> static inline T &MutRef(T &a_r) { return a_r; }
 template <class T> static inline T MutGet(const T &a_r) { return a_r; }
+template <class T, class U> static inline void MutSetAt(T *const &a_r, int a_i, U a_v) { a_r[a_i] = a_v; }
+template <class T> static inline T &MutAt(T *const &a_r, int a_i) { return a_r[a_i]; }
+template <class T, class U> static inline void MutSetAt(T &a_r, int a_i, U a_v) { a_r[a_i] = a_v; }
 """
 
 
