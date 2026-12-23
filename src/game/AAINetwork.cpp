@@ -130,7 +130,12 @@ AAINode *AAINetwork::GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRang
     TUINT uiNumNodes = 0;
     SortedNodeRef *pRefs = m_pNodeHash->VicinityHashCompare(a_rvPosition, a_fRange, uiNumNodes, MAX_NODES, 0xFF);
 
-    for (TUINT i = 0; i < uiNumNodes; i++) {
+    // DEADCODE: nothing uses this zero, the loop sets the counter again. The
+    // original starts it as a copy of pClosest's zero (`mr r6,r29`), which
+    // needs the counter set twice, as in AAIPathFinder::PathFindLocal_Imp
+    // (AAIWaypointFillFlags).
+    TUINT i = 0;
+    for (i = 0; i < uiNumNodes; i++) {
         TBOOL bIgnored = TFALSE;
 
         if (a_iNumIgnore > 0) {

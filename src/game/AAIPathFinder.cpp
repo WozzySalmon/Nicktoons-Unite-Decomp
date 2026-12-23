@@ -104,8 +104,7 @@ static inline void InitWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 &a_rvPo
     a_pWaypoint->m_vPosition = a_rvPosition;
     a_pWaypoint->m_fRadius = a_fRadius;
     a_pWaypoint->m_pNode = TNULL;
-    for (TINT i = 0; i >= 0; i--)
-        (&a_pWaypoint->m_uiFlags)[i] = 0;
+    AAIWaypointFillFlags(a_pWaypoint, 0);
 }
 
 TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
@@ -160,11 +159,13 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             AMotorComponent *pOurMotor = ((ANTCharEntity *)m_pUnk0C)->FindComponent<AMotorComponent>();
             if (!(fDistSq <= 4.0f)) {
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
-            } else if ((!(pTheirMotor->Unk23().Unk7F299154(pOurMotor->Unk23()) <= 0.0f) &&
-                        !(pOurMotor->Unk11() <= 0.1f) &&
-                        (TMath::Abs(pOurMotor->Unk11() - pTheirMotor->Unk11()) < 0.2f ||
-                         pTheirMotor->Unk11() > pOurMotor->Unk11())) ||
-                       Unk7F1BE650(a_rvStart, a_rvGoal, m_pProbe->m_oObstruction.m_pObject->m_pUnk34)) {
+            } else if (!(pTheirMotor->Unk23().Unk7F299154(pOurMotor->Unk23()) <= 0.0f) &&
+                       !(pOurMotor->Unk11() <= 0.1f) &&
+                       (TMath::Abs(pOurMotor->Unk11() - pTheirMotor->Unk11()) < 0.2f ||
+                        pTheirMotor->Unk11() > pOurMotor->Unk11())) {
+                vGoal = a_rvGoal;
+                iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
+            } else if (Unk7F1BE650(a_rvStart, a_rvGoal, m_pProbe->m_oObstruction.m_pObject->m_pUnk34)) {
                 vGoal = a_rvGoal;
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
             }
@@ -245,8 +246,7 @@ TINT AAIPathFinder::PathFindNetwork(AAINode *a_pStartNode, AAINode *a_pEndNode, 
             pWaypoint->m_vPosition = pNode->m_vPosition;
             pWaypoint->m_fRadius = 0.01f;
             pWaypoint->m_pNode = pNode;
-            for (TINT i = 0; i >= 0; i--)
-                (&pWaypoint->m_uiFlags)[i] = 0;
+            AAIWaypointFillFlags(pWaypoint, 0);
             static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
             // Network links always exist between consecutive path nodes.
             if (pPrevious != TNULL && pPrevious->m_pNode->GetLinkTo(pNode)->m_iMoveType == 1) {
@@ -274,8 +274,7 @@ TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a
             pWaypoint->m_vPosition = a_rvGoal;
             pWaypoint->m_fRadius = 0.01f;
             pWaypoint->m_pNode = TNULL;
-            for (TINT i = 0; i >= 0; i--)
-                (&pWaypoint->m_uiFlags)[i] = 0;
+            AAIWaypointFillFlags(pWaypoint, 0);
             static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
             // The start node's move kind marks the last waypoint and the end node's
             // the first (the other way round from what the names suggest).

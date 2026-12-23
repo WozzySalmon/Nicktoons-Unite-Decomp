@@ -975,7 +975,7 @@ config.libs = [
             Object(Matching, "game/APhaseSoldier.cpp"),
             Object(Matching, "game/ASyndicateGruntBehaviour.cpp"),
             Object(Matching, "game/AProjectileDoomsdayLaser.cpp"),
-            Object(NonMatching, "game/AAIPathFinder.cpp"),
+            Object(Matching, "game/AAIPathFinder.cpp"),
             Object(Matching, "game/AShieldJimmy.cpp"),
             Object(Matching, "game/ASkinShaderHAL.cpp"),
             Object(Matching, "game/AJackFenton.cpp"),
