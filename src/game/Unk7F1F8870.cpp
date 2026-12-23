@@ -112,6 +112,12 @@ void TUnk7F1F8870::Unk7F1F8A7C(TINT a_iType, void *a_pUnk)
     Unk7F1F8D28(0.0f);
 }
 
+// Whether an effect has its particle (the name is a guess).
+static inline TBOOL IsRunning(const TUnk7F1E8F14 &a_rcEffect)
+{
+    return a_rcEffect.m_pParticle != TNULL;
+}
+
 void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
 {
     TINT i;
@@ -161,25 +167,18 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
         TFLOAT fAlpha = 0.0f;
         TFLOAT fSize = 0.0f;
         m_fTime += a_fDeltaTime;
-        TUnk7F1E8F14 *pEffect0;
-        TUnk7F1E8F14 *pEffect1;
         if (!(m_fTime <= 1.33f)) {
             if (m_aoModels[0])
                 m_aoModels[0]->Unk7F05C5A0(fAlpha);
-            pEffect0 = &m_aoEffects[0];
-            pEffect1 = &m_aoEffects[1];
             if (!m_pEmitter->Unk7F233E20())
                 Unk7F1F9684();
         } else {
-            pEffect0 = &m_aoEffects[0];
-            pEffect1 = &m_aoEffects[1];
             if (!(m_fTime >= 1.0f)) {
+                TFLOAT fTarget = lbl_801984D0 * (m_fTime * 3.0f);
                 TFLOAT fStep = lbl_801984D0 * 0.05f;
-                TINT iCount = (TINT)((lbl_801984D0 * (m_fTime * 3.0f) - m_fUnk110) / fStep);
+                TINT iCount = (TINT)((fTarget - m_fUnk110) / fStep);
                 TFLOAT fScale = 1.0f / (lbl_801984C8 * (lbl_801984C8 * 18.0f));
-                if (iCount > 0) {
-                  i = iCount;
-                  do {
+                for (TINT j = 0; j < iCount; j++) {
                     AParticle *pParticle1 = m_pEmitter->Unk7F233D80();
                     AParticle *pParticle2 = m_pEmitter->Unk7F233D80();
                     TFLOAT fAngle = m_fUnk110;
@@ -188,23 +187,14 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                     TFLOAT fCos;
                     TMath::SinCos(fAngle, fSin, fCos);
                     if (pParticle1) {
-                        TVector4 vSide = TVector4::VEC_POSX * (fCos * 0.4f);
-                        TVector4 vAround = vSide + TVector4::VEC_POSZ * (fSin * 0.4f);
-                        TVector4 vDrop = TVector4::VEC_NEGY * fDrop;
-                        TVector4 vPosition = vAround + vDrop;
-                        pParticle1->SetUnk10(vPosition);
+                        pParticle1->SetUnk10(TVector4::VEC_POSX * (fCos * 0.4f) + TVector4::VEC_POSZ * (fSin * 0.4f)
+                                             + TVector4::VEC_NEGY * fDrop);
                     }
                     if (pParticle2) {
-                        TVector4 vSide = TVector4::VEC_POSX * (-fCos * 0.3f);
-                        TVector4 vFront = TVector4::VEC_POSZ * (-fSin * 0.3f);
-                        TVector4 vAround = vSide + vFront;
-                        TVector4 vDrop = TVector4::VEC_NEGY * fDrop;
-                        TVector4 vPosition = vAround + vDrop;
-                        pParticle2->SetUnk10(vPosition);
+                        pParticle2->SetUnk10(TVector4::VEC_POSX * (-fCos * 0.3f) + TVector4::VEC_POSZ * (-fSin * 0.3f)
+                                             + TVector4::VEC_NEGY * fDrop);
                     }
                     m_fUnk110 += fStep;
-                    i--;
-                  } while (i != 0);
                 }
             }
             if (!(m_fTime > 0.25f)) {
@@ -218,15 +208,13 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                 fSize = 2.5f - (m_fTime - 0.33f);
             }
         }
-        TBOOL bEffect0 = (pEffect0->m_pParticle != 0) ? TTRUE : TFALSE;
-        if (bEffect0) {
-            pEffect0->Unk7F1E907C(m_pOwner->m_vTranslation, a_fDeltaTime);
-            pEffect0->Unk7F1E9388(fAlpha);
+        if (IsRunning(m_aoEffects[0])) {
+            m_aoEffects[0].Unk7F1E907C(m_pOwner->m_vTranslation, a_fDeltaTime);
+            m_aoEffects[0].Unk7F1E9388(fAlpha);
         }
-        TBOOL bEffect1 = (pEffect1->m_pParticle != 0) ? TTRUE : TFALSE;
-        if (bEffect1) {
-            pEffect1->Unk7F1E907C(m_pOwner->m_vTranslation, a_fDeltaTime);
-            pEffect1->Unk7F1E9388(fAlpha);
+        if (IsRunning(m_aoEffects[1])) {
+            m_aoEffects[1].Unk7F1E907C(m_pOwner->m_vTranslation, a_fDeltaTime);
+            m_aoEffects[1].Unk7F1E9388(fAlpha);
         }
         if (m_aoModels[0]) {
             if (!(fSize <= 0.0f))
