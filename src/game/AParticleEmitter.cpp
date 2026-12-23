@@ -398,6 +398,41 @@ void AParticleEmitter::Unk5()
     }
 }
 
+// Whether the particle has outlived its life time (-1.0f: it never does).
+// Not a member of AParticle: its constant would be added to AParticle's unit.
+static inline TBOOL IsDead(const AParticle *a_pParticle)
+{
+    TBOOL bDead;
+    if (a_pParticle->m_fLifeTime != -1.0f)
+        bDead = a_pParticle->m_fAge >= a_pParticle->m_fLifeTime;
+    else
+        bDead = TFALSE;
+    return bDead;
+}
+
+// Ages the particle and tells it when its life time is up; returns whether it
+// is dead. Without a life time (-1.0f) it neither ages nor dies.
+static inline TBOOL AgeParticle(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
+{
+    if (a_pParticle->m_fLifeTime == -1.0f)
+        return TFALSE;
+    if (!(a_pParticle->m_fAge >= a_pParticle->m_fLifeTime)) {
+        a_pParticle->m_fAge += a_fDeltaTime;
+        if (!(a_pParticle->m_fAge < a_pParticle->m_fLifeTime))
+            a_pParticle->Unk7F22C33C();
+    }
+    return IsDead(a_pParticle);
+}
+
+// Stores the particle's new angles, as its flags allow (1: only z, 4: none).
+static inline void SetParticleAngles(AParticle *a_pParticle, const TVector4 &a_rAngles)
+{
+    if (a_pParticle->m_uiUnk68 & 1)
+        a_pParticle->m_vUnk40.z = a_rAngles.z;
+    else if (!(a_pParticle->m_uiUnk68 & 4))
+        a_pParticle->m_vUnk40 = a_rAngles;
+}
+
 void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
 {
     TFLOAT fOldAge = m_pUnkC->m_fUnk78;
@@ -429,8 +464,10 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
 
             TFLOAT fMin = m_pUnkC->m_pUnk4->m_afEmitRate[0];
             TFLOAT fMax = m_pUnkC->m_pUnk4->m_afEmitRate[1];
-            if (fMin != fMax)
-                m_pUnkC->m_fUnk80 = 1.0f / ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
+            if (fMin != fMax) {
+                TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
+                m_pUnkC->m_fUnk80 = 1.0f / rRandom.GetFloatBetween(fMin, fMax);
+            }
         }
     }
 
@@ -447,18 +484,7 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
         itNext++;
         AParticle *pParticle = it;
 
-        if (pParticle->m_fLifeTime != -1.0f && !(pParticle->m_fAge >= pParticle->m_fLifeTime)) {
-            pParticle->m_fAge += a_fDeltaTime;
-            if (!(pParticle->m_fAge < pParticle->m_fLifeTime))
-                pParticle->Unk7F22C33C();
-        }
-
-        TBOOL bDead;
-        if (pParticle->m_fLifeTime != -1.0f)
-            bDead = pParticle->m_fAge >= pParticle->m_fLifeTime;
-        else
-            bDead = TFALSE;
-        if (bDead == TTRUE) {
+        if (AgeParticle(pParticle, a_fDeltaTime) == TTRUE) {
             m_oParticleList.Remove(pParticle);
             TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
             continue;
@@ -483,7 +509,8 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
         m_pUnkC->m_vUnkB0.Add(vPosition);
 
         vAngle = pParticle->m_vUnk40;
-        vSpin = pParticle->m_vUnk30;
+        const TVector4 &rSpin = pParticle->m_vUnk30;
+        vSpin = rSpin;
         if (pParticle->m_uiUnk68 & 1) {
             vSpin.z *= a_fDeltaTime;
             vAngle.z += vSpin.z;
@@ -493,7 +520,7 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
             vSpin.x *= a_fDeltaTime;
             vSpin.y *= a_fDeltaTime;
             vSpin.z *= a_fDeltaTime;
-            vAngle.Add(vAngle, vSpin);
+            vAngle += vSpin;
             if (!(TMath::Abs(vAngle.x) < lbl_801984D0))
                 vAngle.x = 0.0f;
             if (!(TMath::Abs(vAngle.y) < lbl_801984D0))
@@ -502,10 +529,7 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
                 vAngle.z = 0.0f;
         }
 
-        if (pParticle->m_uiUnk68 & 1)
-            pParticle->m_vUnk40.z = vAngle.z;
-        else if (!(pParticle->m_uiUnk68 & 4))
-            pParticle->m_vUnk40 = vAngle;
+        SetParticleAngles(pParticle, vAngle);
 
         AParticleEmitterType *pType = m_pUnkC->m_pUnk4;
         if ((pType->m_uiUnkDC & 2) && !pType->m_oUnkD0.IsEmpty()) {
@@ -534,18 +558,6 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 void Unk7F221C08(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle);
 void Unk7F221E00(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
-
-// Whether the particle has outlived its life time (-1.0f: it never does).
-// Not a member of AParticle: its constant would be added to AParticle's unit.
-static inline TBOOL IsDead(const AParticle *a_pParticle)
-{
-    TBOOL bDead;
-    if (a_pParticle->m_fLifeTime != -1.0f)
-        bDead = a_pParticle->m_fAge >= a_pParticle->m_fLifeTime;
-    else
-        bDead = TFALSE;
-    return bDead;
-}
 
 // Slot 9: culls the emitter by the sphere around its particles, then writes
 // the live particles into quad batches: colour, the UV rectangle (the type's

@@ -1116,7 +1116,7 @@ config.libs = [
             Object(NonMatching, "game/AAINodeHash.cpp"),
             Object(Matching, "game/ANetworkEditState.cpp"),
             Object(Matching, "game/AAISteer.cpp"),
-            Object(NonMatching, "game/AParticleEmitter.cpp"),
+            Object(Matching, "game/AParticleEmitter.cpp"),
             Object(Matching, "game/AAIMoveSolver.cpp"),
             Object(NonMatching, "game/AAINetwork.cpp"),
             Object(Matching, "game/AAINetworkCreationState.cpp"),

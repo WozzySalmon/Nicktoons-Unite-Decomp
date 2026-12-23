@@ -56,7 +56,9 @@ public:
     // Whether all of a_uiFlags are set in m_uiUnkDC. Unk7F232300 tests
     // "DisableAmbientEffect" this way: the inlined compare is with the mask,
     // not with 0, so the compiler does not reuse the masked value as a zero.
-    TBOOL HasFlags(TUINT32 a_uiFlags) const { return (m_uiUnkDC & a_uiFlags) == a_uiFlags; }
+    // Stripped and defined after the class: the original's emitter file has
+    // no copy of it.
+    TBOOL HasFlags(TUINT32 a_uiFlags) const TSTRIPPED;
 
     // The emitter's class ("ClassName", from AParticleEmitter's subclasses).
     const TClass *m_pUnkC; // 0x0C
@@ -93,5 +95,7 @@ public:
     TSkeletonInstance *m_pUnkE4; // 0xE4: an instance of the model's skeleton
     TUINT8 m_aUnkE8[0xF0 - 0xE8];
 };
+
+inline TBOOL AParticleEmitterType::HasFlags(TUINT32 a_uiFlags) const { return (m_uiUnkDC & a_uiFlags) == a_uiFlags; }
 
 #endif
