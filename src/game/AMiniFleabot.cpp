@@ -610,7 +610,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TFLOAT fAlpha;
+    TFLOAT fAlpha = 0.0f;
     if (!(m_fUnk484 >= 0.05f))
         fAlpha = m_fUnk484 * 20.0f;
     else
@@ -626,8 +626,8 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
     m_oModelRefs[0]->m_vUnk20.Set(m_fUnk48C, m_fUnk48C, m_fUnk48C, 1.0f);
     m_oModelRefs[1]->m_vUnk20 = vScale;
 
-    TFLOAT fRadius = m_fUnk48C * 0.44f;
     TVector4 vSphere = m_vTranslation;
+    TFLOAT fRadius = m_fUnk48C * 0.44f;
     vSphere.w = fRadius;
     TUINT32 uiCount;
     AEntityHashResult *apFound =
@@ -644,9 +644,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
             AShield *pShield = static_cast<AShield *>(apFound[i].m_pEntity);
             if ((void *)pShield->Unk7F1ED4D4() == m_pUnk224) {
                 TVector4 vDirection = pShield->m_vTranslation;
-                vDirection.x -= m_vTranslation.x;
-                vDirection.y -= GetTranslation().y;
-                vDirection.z -= GetTranslation().z;
+                vDirection -= GetTranslation();
                 vDirection.w = 0.0f;
                 vDirection.Normalise();
                 TVector4 vHit = m_vTranslation + vDirection * fRadius;
@@ -654,7 +652,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
             }
         } else if (apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
             apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x55, &m_vTranslation);
-        } else if (apFound[i].m_pEntity->GetClass()->IsA(&AIceCube::ms_oClass)) {
+        } else if (apFound[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
             apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x55, &m_vTranslation);
         }
     }

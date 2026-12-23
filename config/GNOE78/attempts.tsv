@@ -3658,3 +3658,5 @@ Unk7F080534__7APopperP20AAnimationBreakpointPv	game/APopper	7F10419C	claude	2026
 Unk7F0F3AF4__7AWalker	game/AWalker	7F0F3AF4	claude	2026-12-22	matched	strict score too: the angle is DegreesToRadians(50.0f), which puts its constant after 0.2f in the pool
 Unk7F080534__7AWalkerP20AAnimationBreakpointPv	game/AWalker	7F0F4150	claude	2026-12-22	closer	GetModel(this) twice, GetTranslation(vSecond), no pChar locals: 200 -> 95 (50 with the 16-byte gap filled), 93.5 -> 97.7%
 Unk7F119A98__11ACalamitous	game/ACalamitous	7F119A98	claude	2026-12-22	matched	no TRandom pointer locals, vDirection *= (the operator's inline call keeps &vDirection in a register); found by tools/mutate.py
+Unk7F080534__12AFleabotBossP20AAnimationBreakpointPv	game/AFleabotBoss	7F100FA0	claude	2026-12-22	matched	fSpeed set by an if/else, fAngle negated in an if, no pChar in the grab block, DEADLOCAL for the 16-byte gap; unit linked
+Unk7F0FD650__12AMiniFleabotf	game/AMiniFleabot	7F0FD650	claude	2026-12-22	matched	TFLOAT fAlpha = 0.0f, fRadius after vSphere, vDirection -= GetTranslation(), entity->IsA

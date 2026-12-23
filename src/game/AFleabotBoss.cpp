@@ -554,13 +554,9 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
         Unk7F0BFDC4();
     } else if (pFrame->m_strName.GetPtr() == lbl_80197260.GetPtr()) {
         // Grab: the held model follows the claw bone.
-        ANTCharEntity *pChar = this;
         TMatrix44 oTransform;
-        m_oUnk5A0->Unk7F05BBDC(pChar->Unk7F083F24());
-        {
-            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iUnk5AC, oTransform);
-        }
+        m_oUnk5A0->Unk7F05BBDC(Unk7F083F24());
+        GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iUnk5AC, oTransform);
         m_oUnk5A0->Unk7F05BEC0(oTransform.GetTranslation());
         m_oUnk5A0->Unk7F05C25C(m_iUnk5A8, oTransform);
         m_oUnk5A4->Unk7F05BBDC(oTransform);
@@ -581,10 +577,10 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
             return;
         }
         TVector4 vVelocity;
-        // FRAMEGAP: the original's frame has a 16-byte slot here (0x18), as
-        // AMiniFleabot's, that no instruction touches. An unused local here
-        // matches but is not written (no padding locals); see
-        // docs/prodg_notes.md "Frame gaps".
+        // DEADLOCAL: the original's frame has a 16-byte slot here (0x18), as
+        // AMiniFleabot's, that no instruction touches. The size is known; the
+        // type and the name are guesses.
+        TVector4 vUnused;
         TVector4 vGun;
         TMatrix44 oTransform;
         {
@@ -593,9 +589,11 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
         }
         oTransform.GetTranslation(vGun);
         vVelocity = (pTarget->GetTranslation() + pTarget->Unk7F082C48()) / 2.0f - vGun;
-        TFLOAT fSpeed = g_pUnk80195B1C->m_pUnk8->m_afUnk10[0];
+        TFLOAT fSpeed;
         if (!(vVelocity.Magnitude() <= g_pUnk80195B1C->m_pUnk8->m_afUnk10[0]))
             fSpeed = vVelocity.Magnitude();
+        else
+            fSpeed = g_pUnk80195B1C->m_pUnk8->m_afUnk10[0];
         vVelocity.Normalise();
         vVelocity *= fSpeed * 1.2f;
         vVelocity.y = -5.0f;
@@ -615,7 +613,9 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
         for (TINT i = 0; i <= 1; i++) {
             TVector4 vSide = vVelocity;
             TFLOAT fAngle = g_pUnk80195B1C->m_pUnkC->m_fUnk80 * 0.017453294f;
-            vSide.RotateY(i == 1 ? -fAngle : fAngle);
+            if (i == 1)
+                fAngle = -fAngle;
+            vSide.RotateY(fAngle);
             AProjectileFleabotBossBomb *pBomb =
                 (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, vGun, vSide);
             if (pBomb != TNULL) {
