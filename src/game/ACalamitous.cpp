@@ -1419,9 +1419,8 @@ void ACalamitous::Unk7F119A98()
     TVector4 vDirection;
     APlayerEntity *pTarget = Unk7F116F24(g_fPi, 0.0f, 100.0f);
     if (pTarget == TNULL) {
-        TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
         TFLOAT fTwoPi = g_fTwoPi;
-        TFLOAT fAngle = fTwoPi * pRandom->GetFloat();
+        TFLOAT fAngle = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
         TVector4 vRandom(Unk7F312390(fAngle), -1.0f, Unk7F312518(fAngle), 1.0f);
         vRandom.Normalise();
     } else {
@@ -1429,16 +1428,15 @@ void ACalamitous::Unk7F119A98()
         vDirection.y = -1.0f;
         vDirection.Normalise();
     }
-    vDirection.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(6.0f, 7.0f));
+    vDirection *= ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(6.0f, 7.0f);
     TVector4 vPosition;
     vPosition = m_vecUnk880;
     vPosition.y -= 3.0f;
     AProjectileAirBlastGrenade *pGrenade =
         (AProjectileAirBlastGrenade *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vPosition, vDirection);
     if (pGrenade) {
-        TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
         TFLOAT fTwoPi = g_fTwoPi;
-        pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, fTwoPi * pRandom->GetFloat());
+        pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
         ASoundManager::ms_pSingleton->Unk7F03CE84(0x9C, vPosition.AsVector3(), -1.0f);
     }
 }

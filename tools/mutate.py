@@ -22,6 +22,8 @@ Each rewrite is one that has been the real answer for some function:
   alias   a local used through a reference: an inline helper's parameter
           (AAIBehaviour's ClaimSlot)
   this    a `T *p = this;` local dropped (AWalker's and APopper's functions)
+  oper    `v.Multiply(f)` as `v *= f` and the reverse, also Divide, Add
+          and Substract (ACalamitous 0x7F119A98; Unk7F1DC898 the reverse)
   value   `T x = a; if (c) x = b; F(x);` worked out in F's argument: an
           inline helper that returns it (GetGruntType; `({ ... })` stands
           for it)
@@ -208,7 +210,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -570,6 +572,22 @@ class Mutator:
                         break
                 if first:
                     self.add(f"this in blocks {d[1]}", (s.start, s.end, ""), *[(a + 1, a + 1, " " + t) for a, t in first.items()])
+
+    def do_oper(self):
+        # an engine vector's named function against its operator, both ways
+        ops = {"Multiply": "*=", "Divide": "/=", "Add": "+=", "Substract": "-="}
+        found = []
+        for m in re.finditer(r"(?<![\w.>])((?:\w+(?:->|\.))*\w+)\.(Multiply|Divide|Add|Substract)\(", self.t):
+            z = self.p.close(m.end() - 1)
+            if len(split_args(self.t, m.end(), z)) == 1 and self.t[z + 1:z + 2] == ";":
+                found.append([(m.end(1), m.end(), f" {ops[m[2]]} "), (z, z + 1, "")])
+        for m in re.finditer(r"(?<![\w.>)\]])((?:\w+(?:->|\.))*v[A-Z]\w*) ([-+*/])= ([^;=]+);", self.t):
+            name = {b[0]: a for a, b in ops.items()}[m[2]]
+            found.append([(m.end(1), m.start(3), f".{name}("), (m.end(3), m.end(3), ")")])
+        for e in found:
+            self.add(f"oper {self.t[e[0][0]:e[0][1]].strip()}", *e)
+        if len(found) > 1:
+            self.add("oper all", *[x for e in found for x in e])
 
     def do_value(self):
         # `T x = a; if (c) x = b; F(x);` as F(({ ...; x; })): an inline helper
