@@ -5,9 +5,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 **Why it doesn't link yet:** every function matches; only the order of
 RenderIfVisible's constants differs. The original has 1.0f before 0.0f, 0.2f,
 0.25f and 16.0f, so something before the `m_fRadius <= 0.0f` test used 1.0f and
-left no instruction: a float local that starts at 1.0f at the top and is set
-again before it is read (`fOldShadeCoeff`, `fOldAlphaBlend`, `fLODDistance`,
-`fFOV` and `fDistance` all keep the function VERIFIED). Which one isn't known.
+left no instruction. A float local that starts at 1.0f at the top and is set
+again before it is read (five locals tried, eight places) gives that order but
+swaps f0 and f13 in the seven instructions that work out `m_fFadeStart` and
+`m_fFadeRangeInv`, so it isn't the whole answer.
 
 <!-- archive: L290-L318 -->
 - The old `game/Unk7F2A3C18.cpp` and `game/Unk7F2A4BBC.cpp` (class
