@@ -2,6 +2,13 @@
 
 Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.md) (active `NonMatching` unit; remove this file once `Matching`).
 
+**Why it doesn't link yet:** every function matches; only the order of
+RenderIfVisible's constants differs. The original has 1.0f before 0.0f, 0.2f,
+0.25f and 16.0f, so something before the `m_fRadius <= 0.0f` test used 1.0f and
+left no instruction: a float local that starts at 1.0f at the top and is set
+again before it is read (`fOldShadeCoeff`, `fOldAlphaBlend`, `fLODDistance`,
+`fFOV` and `fDistance` all keep the function VERIFIED). Which one isn't known.
+
 <!-- archive: L290-L318 -->
 - The old `game/Unk7F2A3C18.cpp` and `game/Unk7F2A4BBC.cpp` (class
   stubs) held five render files, one `"bad_alloc"` each:
@@ -9,8 +16,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   out-of-line setters and getters; 13 of 15 match, the centre setters
   differ in one register), `toshi/Unk7F2A40E0.cpp` (OpenBarnyard's
   TSceneObject; here `TSceneObject` is another class, a TResource plus a
-  flag in `toshi/TSceneObject.cpp`, so it keeps an address name; 8 of 9 match,
-  RenderIfVisible doesn't), `toshi/TManagedModel.cpp`,
+  flag in `toshi/TSceneObject.cpp`, so it keeps an address name; all 9 match), `toshi/TManagedModel.cpp`,
   `toshi/TIndexFactoryResourceInterface.cpp` and
   `toshi/TIndexPoolResourceInterface.cpp` (the last three linked; TResource,
   `include/toshi/TResource.h`, has five virtual functions after the
