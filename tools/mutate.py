@@ -49,6 +49,8 @@ Each rewrite is one that has been the real answer for some function:
           after registers are chosen, which changes the saved registers'
           order (PathFindLocal_Imp)
   accum   `x = a + b - c;` as `x = a + b; x -= c;`
+  null    `TPString8 strName;` built from an explicit null, `(TNULL)`: a zero
+          stored after it is loaded again (Unk7F21C73C 0x7F21E01C)
   zero    a local set to 0 or TNULL before its real value or at the end
           (TSkeleton 0x7F2A247C, Unk7F2247B0's Unk14); needs evidence too
   oper    `v.Multiply(f)` as `v *= f` and the reverse, also Divide, Add
@@ -239,7 +241,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init", "loop", "setter", "count", "guard", "early", "spread", "member", "twice", "orsplit", "accum", "zero", "null"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -273,6 +275,14 @@ class Mutator:
                             if y and not (left.startswith("(") and left.endswith(")")):
                                 continue
                             self.add(f"orsplit{y} {left[:24]}", (a, e, f"{left[1:-1] if y else left}){body} else if ({right}){body}"))
+
+    def do_null(self):
+        found = list(re.finditer(r"\b((?:TPString8|TPString16|TRef<\w+>) )(\w+);", self.t))
+        edits = [(m.start(), m.end(), f"{m[1]}{m[2]}(TNULL);") for m in found]
+        for m, e in zip(found, edits):
+            self.add(f"null {m[2]}", e)
+        if len(edits) > 1:
+            self.add("null all", *edits)
 
     def do_zero(self):
         zeros = {"TFLOAT": "0.0f", "float": "0.0f"} | {t: "0" for t in ("TINT", "TUINT", "TUINT32", "TUINT8", "TUINT16", "TINT16", "TBOOL")}
