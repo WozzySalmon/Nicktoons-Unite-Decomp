@@ -22,6 +22,8 @@ Each rewrite is one that has been the real answer for some function:
   alias   a local used through a reference: an inline helper's parameter
           (AAIBehaviour's ClaimSlot)
   this    a `T *p = this;` local dropped (AWalker's and APopper's functions)
+  init    `T x;` starting at zero, `T x = a; if (c) x = b;` as if/else
+          (AMiniFleabot 0x7F0FD650, AFleabotBoss 0x7F080534)
   oper    `v.Multiply(f)` as `v *= f` and the reverse, also Divide, Add
           and Substract (ACalamitous 0x7F119A98; Unk7F1DC898 the reverse)
   value   `T x = a; if (c) x = b; F(x);` worked out in F's argument: an
@@ -210,7 +212,7 @@ class Mutator:
         return []
 
     def run(self):
-        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper"):
+        for f in ("share", "scope", "move", "split", "local", "inline", "ref", "swap", "comm", "tail", "chain", "alias", "getter", "value", "this", "oper", "init"):
             getattr(self, "do_" + f)()
         return self.out
 
@@ -572,6 +574,33 @@ class Mutator:
                         break
                 if first:
                     self.add(f"this in blocks {d[1]}", (s.start, s.end, ""), *[(a + 1, a + 1, " " + t) for a, t in first.items()])
+
+    def do_init(self):
+        # `T x;` starting at zero (AMiniFleabot's fAlpha), and
+        # `T x = a; if (c) x = b;` as an if/else (AFleabotBoss's fSpeed)
+        zero = {"TFLOAT": "0.0f", "TINT": "0", "TUINT": "0", "TBOOL": "TFALSE"}
+        for block in self.lists():
+            for i, s in enumerate(block):
+                d = self.decl(s)
+                if not d or d[3]:
+                    continue
+                ty = d[0].strip()
+                if not d[2] and "[" not in self.t[s.start:s.end] and (ty in zero or ty.endswith("*")):
+                    self.add(f"init {d[1]}", (s.end - 1, s.end, f" = {zero.get(ty, 'TNULL')};"))
+                n = block[i + 1] if i + 1 < len(block) else None
+                if not d[2] or not n or n.kind != "if" or len(n.blocks) != 1 or len(n.blocks[0]) != 1 or self.uses(d[1], *n.head):
+                    continue
+                x = n.blocks[0][0]
+                if x.kind == "simple" and re.match(d[1] + r"\s*=(?!=)", self.t[x.start:x.end]):
+                    e = self.src[d[2][0]:d[2][1]]
+                    self.add(f"ifelse {d[1]}", (s.start, s.end, f"{d[0].replace('const ', '')}{d[1]};"), (n.end, n.end, f" else {d[1]} = {e};"))
+        for m in re.finditer(r"\?", self.t):  # f(c ? -x : x) with x changed in an if
+            q = re.match(r"\? -(\w+) : (\w+)\)", self.t[m.start():])
+            if q and q[1] == q[2]:
+                o = self.owner(m.start())[-1]
+                st = o[0][o[1]]
+                k = max(self.t.rfind("(", 0, m.start()), self.t.rfind(",", 0, m.start())) + 1
+                self.add(f"negate {q[1]}", (st.start, st.start, f"if ({self.src[k:m.start()].strip()}) {q[1]} = -{q[1]}; "), (k, m.start() + q.end() - 1, q[1]))
 
     def do_oper(self):
         # an engine vector's named function against its operator, both ways

@@ -649,6 +649,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A null-checked `+ 0x18` before a call** (`p = TNULL; if (x) p = x + 0x18;`)
   is the implicit conversion of an entity pointer to `TObject *`, made in the
   call's argument (Unk7F1DC898 0x7F1DD090).
+- **`lis` of a constant in an early block that never loads it there:** a
+  variable starts at that constant (`TFLOAT fAlpha = 0.0f;` before an
+  `if`/`else` that sets it; AMiniFleabot 0x7F0FD650).
+- **`vDirection *= f` against `vDirection.Multiply(f)`:** the operator's inline
+  call keeps `&vDirection` in a register for later uses (ACalamitous
+  0x7F119A98), the direct call forms it afresh (Unk7F1DC898 0x7F1DD090).
+- **One instruction left, same opcode, another offset:** compare the field.
+  AProjectileGhostFist read `.w` for `.y`; no register work can fix that.
 - **A stray copy of a saved address before a loop (`mr r26,r30`), with the
   loop counter taking the freed register,** was one `TINT i` shared by the
   function's two loops (fn_7F0A81DC: 171 differ -> 0). The counter's register
