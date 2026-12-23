@@ -33,6 +33,18 @@ AProjectileGhostFist::AProjectileGhostFist()
 
 AProjectileGhostFist::~AProjectileGhostFist() {}
 
+// Creates the particle effect named a_szName (the name is a guess).
+static inline TUnk800A6170Effect *CreateEffect(const TCHAR *a_szName)
+{
+    return (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D3C0(a_szName, TFALSE);
+}
+
+// Sets an effect's rate from its duration (the name is a guess).
+static inline void SetDuration(TUnk800A6170Effect *a_pEffect, TFLOAT a_fDuration)
+{
+    a_pEffect->m_fUnk60 = 1.0f / a_fDuration;
+}
+
 void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
 {
     m_pUnk44 = a_pEntity;
@@ -44,7 +56,7 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
     m_vUnk20.Multiply(m_fUnk50 * 0.2f);
     ((ANTWorldEntity *)m_pUnk44)->Unk7F0840F0(m_vUnkC0);
 
-    m_pUnkD0 = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D3C0("ribbon_particles", TFALSE);
+    m_pUnkD0 = CreateEffect("ribbon_particles");
     if (m_pUnkD0) {
         m_pUnkD0->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->Unk7F21D230("ghostfist_projectile"));
         m_pUnkD0->Unk7F22A928(0x3C);
@@ -53,7 +65,7 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
         m_pUnkD0->Unk7F22B778(2, TTRUE);
 
         TFLOAT fHalf = 0.5f;
-        m_pUnkD0->m_fUnk60 = 1.0f / fHalf;
+        SetDuration(m_pUnkD0, fHalf);
         m_pUnkD0->m_fUnk64 = 1.0f;
         m_pUnkD0->m_uUnk74 = 5;
         m_pUnkD0->m_uUnk76 = 5;
@@ -66,15 +78,14 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
         oDir.y = 0.0f;
         oDir.Normalise();
         m_vUnkB0 = oDir * fHalf;
+        m_vUnkB0.y = m_vUnk10.y + 0.1f - m_vUnkC0.y;
         oDir.Negate3();
-        m_vUnkB0.y = m_vUnk10.y + 0.1f - m_vUnkC0.w;
 
         m_mtx60 = TMatrix44::IDENTITY;
         m_mtx60.Unk7F2933F8(oDir, TVector4::VEC_POSY);
 
-        m_fUnkA0 = lbl_801984C8 * 0.25f;
+        m_fUnkA0 = m_fUnkDC = lbl_801984C8 * 0.25f;
         m_fUnkE0 = lbl_801984C8 * 1.75f;
-        m_fUnkDC = m_fUnkA0;
         m_fUnkE4 = lbl_801984D0;
     }
     AParticleSystemGeneric *pSystem;

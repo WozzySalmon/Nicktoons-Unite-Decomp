@@ -122,11 +122,15 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
     void *pFilter = TNULL;
     if (m_pOwner != TNULL)
         pFilter = m_pOwner->m_pUnk20;
+    // DEADLOCAL: 16 bytes of the original's frame that no instruction touches;
+    // the function matches only with an unused local here. The type and name
+    // are guesses, from TUnk7F1DC898Beam::Unk7F1DD090, which declares and
+    // uses this vector in the same place.
+    TVector4 vHitPosition;
     TUnk7F063540Hits oHits;
     if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rStart, vDirection, fLength, &oHits, pFilter,
                                                  TNULL, 0, -0x93, 0x27) != TNULL) {
-        TVector4 vHit = a_rStart + vDirection * fLength;
-        m_vUnk40 = vHit;
+        m_vUnk40 = a_rStart + vDirection * fLength;
     }
 
     TMatrix44 mTransform = TMatrix44::IDENTITY;
