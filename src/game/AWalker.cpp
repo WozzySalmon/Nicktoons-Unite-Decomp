@@ -387,6 +387,13 @@ void AWalker::Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4
     AEnemy::Unk7F0BE1E4(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
 }
 
+// Whether a shockwave is unused. Not a member: its -1.0f would then also be
+// written into AWalkerShockwave's unit, after the class's vtable.
+static inline TBOOL IsFree(const AWalkerShockwave &a_rcWave)
+{
+    return a_rcWave.m_fUnk158 == -1.0f;
+}
+
 void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
@@ -419,7 +426,7 @@ void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         GetModel(this)->Unk7F05C25C(m_iBoneA58, mFoot);
         vFoot = mFoot.GetTranslation();
         for (TINT i = 0; i < 2; i++) {
-            if (!m_aShockwaves[i].IsActive()) {
+            if (IsFree(m_aShockwaves[i])) {
                 m_aShockwaves[i].Unk7F1EB610(this, vFoot, (TINT)Unk7F0803B8());
                 return;
             }

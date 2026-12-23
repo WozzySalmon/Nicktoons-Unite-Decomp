@@ -18,6 +18,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 
 - **Build and verify:** `python3 configure.py && ninja` — must end with
   `build/GNOE78/main.dol: OK` and `build/GNOE78/vmtext.bin: OK`.
+- **Commit verified work:** `tools/land.sh "MESSAGE" PATH...` builds, checks
+  the hashes, the link and the report, and commits and pushes only when all
+  pass. Use it instead of a bare `git commit` for source or config changes.
 - **Rebuild patched dtk** (after changing `tools/dtk-prodg.patch`): `tools/build_dtk.sh`.
 - **Boot rebuilt game:** `tools/run_dolphin.sh [SECONDS]` (headless Dolphin; dumps
   frames to `~/.local/share/dolphin-emu/Dump/Frames`).
