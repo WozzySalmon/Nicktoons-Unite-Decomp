@@ -39,23 +39,26 @@ static inline TINT GetPieSide(TFLOAT a_fAngle)
 // Draws the triangle (a_fX0, a_fY0), (a_fX1, a_fY1), (a_fX2, a_fY2) of the
 // square -1..1 scaled to the section around its centre (OpenBarnyard's
 // RenderPieTriangle): the texture coordinates are divided by the texture's
-// size.
+// size. They go through the caller's variables: the original keeps them in
+// the same registers for all five triangles.
 static inline void RenderPieTriangle(ASpriteShader *a_pShader, TFLOAT a_fCentreX, TFLOAT a_fCentreY, TFLOAT a_fWidth,
                                      TFLOAT a_fHeight, TFLOAT a_fCentreU, TFLOAT a_fCentreV, TFLOAT a_fTexWidth,
                                      TFLOAT a_fTexHeight, TFLOAT a_fDepth, TFLOAT a_fX0, TFLOAT a_fY0, TFLOAT a_fX1,
-                                     TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2)
+                                     TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT &a_rU0, TFLOAT &a_rV0,
+                                     TFLOAT &a_rU1, TFLOAT &a_rV1, TFLOAT &a_rU2, TFLOAT &a_rV2)
 {
     TFLOAT fHalfWidth = a_fWidth * 0.5f;
     TFLOAT fHalfHeight = a_fHeight * 0.5f;
+    a_rU0 = (a_fCentreU + a_fX0 * fHalfWidth) / a_fTexWidth;
+    a_rV0 = (a_fCentreV + a_fY0 * fHalfHeight) / a_fTexHeight;
+    a_rU1 = (a_fCentreU + a_fX1 * fHalfWidth) / a_fTexWidth;
+    a_rV1 = (a_fCentreV + a_fY1 * fHalfHeight) / a_fTexHeight;
+    a_rU2 = (a_fCentreU + a_fX2 * fHalfWidth) / a_fTexWidth;
+    a_rV2 = (a_fCentreV + a_fY2 * fHalfHeight) / a_fTexHeight;
     a_pShader->Unk7F04AAFC(a_fCentreX + a_fX0 * fHalfWidth, a_fCentreY + a_fY0 * fHalfHeight,
                            a_fCentreX + a_fX1 * fHalfWidth, a_fCentreY + a_fY1 * fHalfHeight,
-                           a_fCentreX + a_fX2 * fHalfWidth, a_fCentreY + a_fY2 * fHalfHeight, a_fDepth,
-                           (a_fCentreU + a_fX0 * fHalfWidth) / a_fTexWidth,
-                           (a_fCentreV + a_fY0 * fHalfHeight) / a_fTexHeight,
-                           (a_fCentreU + a_fX1 * fHalfWidth) / a_fTexWidth,
-                           (a_fCentreV + a_fY1 * fHalfHeight) / a_fTexHeight,
-                           (a_fCentreU + a_fX2 * fHalfWidth) / a_fTexWidth,
-                           (a_fCentreV + a_fY2 * fHalfHeight) / a_fTexHeight);
+                           a_fCentreX + a_fX2 * fHalfWidth, a_fCentreY + a_fY2 * fHalfHeight, a_fDepth, a_rU0, a_rV0,
+                           a_rU1, a_rV1, a_rU2, a_rV2);
 }
 
 // The triangle of a pie on the square -1..1 between the directions a_fFrom
@@ -293,6 +296,14 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
     TUINT16 uiX, uiY, uiWidth, uiHeight;
     a_pTextureSection->GetBBox(uiX, uiY, uiWidth, uiHeight, m_fTime);
 
+    // DUMMYLOCAL: the whole function matches (944 instructions) when fU2 starts
+    // at 0.0f and fV2 at 1.0f here, values no line reads. The original does
+    // load both constants just before SetColour, into the registers that hold
+    // fU2 and fV2 in every triangle below (f28 and f26), and the first
+    // triangle's 0.0f and 1.0f come from there. The other way round (1.0f and
+    // 0.0f) doesn't match.
+    TFLOAT fU0, fV0, fU1, fV1, fU2, fV2;
+
     // The original converts the size as unsigned 32-bit values (and the
     // position as signed ones).
     TFLOAT fWidth = (TFLOAT)(TUINT32)uiWidth;
@@ -300,8 +311,8 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
     TFLOAT fTexWidth = (TFLOAT)pTexture->m_iWidth;
     TFLOAT fTexHeight = (TFLOAT)pTexture->m_iHeight;
     TFLOAT fDepth = (TFLOAT)m_iDepth;
-    TFLOAT fCentreU = (TFLOAT)uiX + fWidth * 0.5f;
-    TFLOAT fCentreV = (TFLOAT)uiY + fHeight * 0.5f;
+    TFLOAT fCentreU = (TFLOAT)(TINT)uiX + fWidth * 0.5f;
+    TFLOAT fCentreV = (TFLOAT)(TINT)uiY + fHeight * 0.5f;
 
     m_pShader->SetColour(&a_rcColour);
     m_pShader->SetMaterial(pTexture->m_pMaterial);
@@ -316,14 +327,14 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
         GetPieTriangle(iStartSide, a_fStartAngle, lbl_801984C8 * (fStartSide + fStartSide + 1.0f) * 0.25f,
                        fX0, fY0, fX1, fY1, fX2, fY2);
         RenderPieTriangle(m_pShader, fCentreX, fCentreY, fWidth, fHeight, fCentreU, fCentreV, fTexWidth, fTexHeight,
-                          fDepth, fX0, fY0, fX1, fY1, fX2, fY2);
+                          fDepth, fX0, fY0, fX1, fY1, fX2, fY2, fU0, fV0, fU1, fV1, fU2, fV2);
 
         // From the corner that starts the side of the end to the end
         GetPieTriangle(iEndSide & 3,
                        lbl_801984C8 * (fEndSideFirstTurn + fEndSideFirstTurn + -1.0f) * 0.25f,
                        a_fEndAngle, fX0, fY0, fX1, fY1, fX2, fY2);
         RenderPieTriangle(m_pShader, fCentreX, fCentreY, fWidth, fHeight, fCentreU, fCentreV, fTexWidth, fTexHeight,
-                          fDepth, fX0, fY0, fX1, fY1, fX2, fY2);
+                          fDepth, fX0, fY0, fX1, fY1, fX2, fY2, fU0, fV0, fU1, fV1, fU2, fV2);
 
         // The whole sides between them
         for (TINT i = iStartSide + 1; i < iEndSide; i++) {
@@ -332,19 +343,19 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
                            lbl_801984C8 * ((TFLOAT)iSide + (TFLOAT)iSide + 3.0f) * 0.25f, fX0, fY0, fX1, fY1, fX2,
                            fY2);
             RenderPieTriangle(m_pShader, fCentreX, fCentreY, fWidth, fHeight, fCentreU, fCentreV, fTexWidth,
-                              fTexHeight, fDepth, fX0, fY0, fX1, fY1, fX2, fY2);
+                              fTexHeight, fDepth, fX0, fY0, fX1, fY1, fX2, fY2, fU0, fV0, fU1, fV1, fU2, fV2);
         }
     } else if (iStartSide == 0) {
         // Both on the right side, which the angle 0 crosses: one triangle
         // to the end a turn later
         GetPieTriangle(0, a_fStartAngle, a_fEndAngle + 2.0f * lbl_801984C8, fX0, fY0, fX1, fY1, fX2, fY2);
         RenderPieTriangle(m_pShader, fCentreX, fCentreY, fWidth, fHeight, fCentreU, fCentreV, fTexWidth, fTexHeight,
-                          fDepth, fX0, fY0, fX1, fY1, fX2, fY2);
+                          fDepth, fX0, fY0, fX1, fY1, fX2, fY2, fU0, fV0, fU1, fV1, fU2, fV2);
     } else {
         // Both on the same side: one triangle
         GetPieTriangle(iStartSide, a_fStartAngle, a_fEndAngle, fX0, fY0, fX1, fY1, fX2, fY2);
         RenderPieTriangle(m_pShader, fCentreX, fCentreY, fWidth, fHeight, fCentreU, fCentreV, fTexWidth, fTexHeight,
-                          fDepth, fX0, fY0, fX1, fY1, fX2, fY2);
+                          fDepth, fX0, fY0, fX1, fY1, fX2, fY2, fU0, fV0, fU1, fV1, fU2, fV2);
     }
 
     m_iDepth--;
