@@ -745,3 +745,12 @@ look at what is missing, extra, or in another order:
   defines (game/Unk7F1D08E0's weapon-name width text and `"???"`, which a
   `TSTRIPPED` stand-in held until then). Give the unit the pointers'
   `.sdata` range.
+
+## Findings of 2026-12-24 (the last near misses)
+
+- When the original's constants have a small positive value before its negative
+  one, the source had a named epsilon (`static const TFLOAT fEps = ...;` used as
+  `fEps` and `-fEps`): the name writes the positive value first (TMath).
+- `memset` followed by field stores in a unit's static initialiser is a
+  brace-initialised table of a plain struct with some fields left out
+  (ACrocker's `s_aStrafeLines`).

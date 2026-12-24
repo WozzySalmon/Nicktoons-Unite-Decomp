@@ -355,3 +355,18 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   calls TGUIScreen's `IsEmpty`. Written as free functions and a struct
   with members, they came out in source order and TGUIWidget could not
   link.
+
+## Findings of 2026-12-24 (the last near misses)
+
+- **Use the engine's own template, not a stand-in with the same fields.**
+  AEntityHash's cells were a hand-written class with `TNodeList`'s layout and its
+  ref pool a copy of `T2ObjectPool`. With `TNodeList<AEntityHashRef>` and
+  `T2ObjectPool<AEntityHashRef, 1024>` the constructor matched at once and the two
+  queries went from 72 and 128 differing to 19 and 0; before that they seemed to
+  need a compiled-out call. The template's nested inlines change instruction
+  counts, stack slots and GCSE's numbering. Before parking a function, check that
+  every list, pool, map and array it touches is the real class.
+- **To move a class's inline members before another class's destructor at the end
+  of a unit,** define them (`inline T C::F() {...}` in the .cpp) before the
+  `#include` of the other class's header: saved inlines are written in the order
+  they are read (APropInteractable's before TUnk7F168320's).

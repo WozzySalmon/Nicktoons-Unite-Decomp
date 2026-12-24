@@ -749,3 +749,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   but inlining maps the parameter's address back to the caller's constant
   frame address. AGUISoundFactory's two lookups went from 143 differing
   to matching.
+
+## Findings of 2026-12-24 (the last near misses)
+
+- **The compiler's own copy constructor is a call only when it has more than about
+  80 instructions before optimisation;** a smaller one is inlined. Padding
+  written as an array adds a copy loop: use `__attribute__((aligned(16)))` on
+  the next member instead (AEnemyTrigger).

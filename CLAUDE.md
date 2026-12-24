@@ -53,6 +53,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   Run it early; read a match before using it.
 - `tools/evolve.py UNIT FUNC [SECONDS] [SEED]` goes further: it keeps a pool
   of versions and combines those rewrites over many rounds.
+- `tools/branchscan.py [UNIT [FUNC]]` finds branches that land on another
+  instruction than the original's (different logic: a missing `else`).
+- `tools/inlinemut.py UNIT FUNC` rewrites the inline functions a function calls;
+  `tools/headermut.py` makes one change at a time to the shared headers.
 - `tools/regprio.py SRC FUNC` shows why values got the saved registers they
   have (priority, references, live length), for functions where only those differ.
 - `tools/argflow.py [FUNC...]` lists calls that take the previous call's result

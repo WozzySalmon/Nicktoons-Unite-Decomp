@@ -10,14 +10,14 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 
 | File | Rules | Lines | Size | Covers |
 |---|---:|---:|---:|---|
-| [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 357 | 22.9 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
-| [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 751 | 45.2 KB | Constructors, destructors, and by-value ABI |
-| [`rodata_linker.md`](rodata_linker.md) | 90 | 747 | 45.9 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
-| [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 522 | 35.7 KB | Stack frames, frame gaps, temporaries, and struct copies |
-| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1596 | 99.6 KB | Loops, branches, switches, and instruction scheduling |
-| [`floats_math.md`](floats_math.md) | 50 | 426 | 27.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
-| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1445 | 90.6 KB | Inline helpers/getters/setters, call arguments, references, and return values |
-| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1402 | 89.0 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
+| [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 372 | 23.8 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
+| [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 758 | 45.5 KB | Constructors, destructors, and by-value ABI |
+| [`rodata_linker.md`](rodata_linker.md) | 90 | 756 | 46.3 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
+| [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.3 KB | Stack frames, frame gaps, temporaries, and struct copies |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1620 | 101.2 KB | Loops, branches, switches, and instruction scheduling |
+| [`floats_math.md`](floats_math.md) | 50 | 430 | 27.3 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
+| [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1475 | 92.5 KB | Inline helpers/getters/setters, call arguments, references, and return values |
+| [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1436 | 91.3 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
 | [`newlib_gui_misc.md`](newlib_gui_misc.md) | 14 | 70 | 6.8 KB | Naming discipline, C library (`newlib`), GUI classes, and toolchain misc |
 
 ## All rules (1 line per entry)
@@ -61,6 +61,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:313` — `addi rX,this,0x10` kept for a base not at offset 0 (AEnemy's ANTCharEntity): a local base pointer; `mr` copy = declared after an implicit use; a branch-only copy = a branch-local pointer
 - `class_vtables_templates.md:329` — Hand-written per-type vector classes whose functions fnorder shows among a template's instances: make them `T2DynamicVector<T>` instances (first-use order across all instances, vtable order too)
 - `class_vtables_templates.md:348` — a small function before a unit's static initialiser that another unit calls: a `-frepo` template instance (TGUIScreen/TGUIWidget widget stack)
+- `class_vtables_templates.md:361` — use the engine's own template, not a stand-in with the same fields: AEntityHash's constructor and queries
+- `class_vtables_templates.md:369` — saved inlines come out in the order they are read: define them before the next class's header
 
 ### [`ctors_dtors_abi.md`](ctors_dtors_abi.md) — Constructors, destructors, and by-value ABI
 
@@ -166,6 +168,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `ctors_dtors_abi.md:717` — a derived struct copied two words then the third: a user `operator=` assigning the base (8-byte block), then the member; the implicit one is one 12-byte block
 - `ctors_dtors_abi.md:724` — an entry built from a key without the key's default stores: `N(const K &k, W *n) : K(k), m_n(n) {}`, not `{ K::operator=(k); }`
 - `ctors_dtors_abi.md:733` — a key's destructor taking its address from a register copy (`mr r18,r28`) while its constructor uses `addi r3,r1,N`: the key is a named local of an inline helper that returns the search result
+- `ctors_dtors_abi.md:755` — the compiler's own copy constructor is called out of line only above 80 RTL instructions
 
 ### [`rodata_linker.md`](rodata_linker.md) — Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker
 
@@ -269,6 +272,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:722` — template copies in the original order: template members in the header, not explicit specialisations in the unit
 - `rodata_linker.md:732` — an empty inline constructor standing in for the real out-of-line one is emitted as a 4-byte `blr`: declare the real constructor and destructor
 - `rodata_linker.md:739` — a `.sdata` pointer to a unit string is a global defined in the unit (check_link `needs lbl_8009...` from the auto `.sdata` split)
+- `rodata_linker.md:751` — a named constant (`static const TFLOAT`) puts the positive value first where `-1e-5f` literals come later
+- `rodata_linker.md:754` — `memset` plus stores in a static initialiser: a brace-initialised table of a plain struct
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 
@@ -334,6 +339,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:481` — An 8-byte struct copy with a float field written: a register pair while the struct is used after the calls, an 8-byte slot when later uses go through a pointer copied out of it
 - `stack_frames_temps.md:512` — An object whose slot comes after variables declared later is a local of an inline (build a key item inside a `FindKey` helper)
 - `stack_frames_temps.md:490` — A stack address used once after a loop hoisted to the entry by GCSE PRE (no `REG_EQUAL` on the inserted copy, so never rematerialized at the call); unsolved
+- `stack_frames_temps.md:526` — unused space at the bottom of the frame can be argument space: then the first variable's address isn't folded away
+- `stack_frames_temps.md:533` — a `this`-adjusted pointer spilled after later variables is a GCSE temporary
 
 ### [`loops_branches_sched.md`](loops_branches_sched.md) — Loops, branches, switches, and instruction scheduling
 
@@ -486,70 +493,74 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1490` — an index multiply recomputed in the loop for one statement, taken from before the loop for another: a built-in subscript (`v.Data()[k]`), not an inline `operator[]` (one register set twice blocks CSE and loop motion)
 - `loops_branches_sched.md:1515` — a compare kept in cr3 across calls and early returns jumping to one shared `li r3,1`: several `return TTRUE` checks written as one `||` condition (CSE follows into the next test)
 - `loops_branches_sched.md:1538` — an empty `do {} while (0)` or a dead test (`if (!s.IsEmpty()) {}`) ends CSE's path and matches some near misses, but this build's release TASSERT is compiled out completely (calls too): a hint about the pass, not source
+- `loops_branches_sched.md:1600` — `break` near the start of a loop turns the loop round; a `do`/`while` or one more inline keeps the test at the bottom
+- `loops_branches_sched.md:1605` — a first test outside the loop, then a loop with its own `next` pointer: load in r0 at the entry, straight into r9 in the loop
+- `loops_branches_sched.md:1610` — which constants leave a loop: `threshold * savings * lifetime >= insns`, 3 less for each one moved
+- `loops_branches_sched.md:1617` — a stepped pointer or an index: benefit times threshold against the loop's size
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 
 - `floats_math.md:8` (L455-L457) — Booleans and bit tests
 - `floats_math.md:13` (L458-L460) — Unordered-aware float comparisons; `tools/fpbranches.py` finds compiled `bge`/`ble`/`bns` after `fcmpu` (never in the original)
-- `floats_math.md:22` (L461-L464) — Sums of products
+- `floats_math.md:26` (L461-L464) — Sums of products
 - `floats_math.md:26` — Operand order of `*` and `+` shows in the code (sweep the swapped forms)
-- `floats_math.md:37` (L534-L536) — Float constants across calls
-- `floats_math.md:42` (L644-L646) — A float or `TBOOL` result with a constant in a `||` chain
-- `floats_math.md:47` (L647-L650) — Parameter order with floats
-- `floats_math.md:52` (L666-L670) — Clearing a bit in a byte (`lbz; rlwinm rD,rS,0,29,27; stb`)
-- `floats_math.md:59` — a tested bit stored as a constant (`extrwi.; beq; stw r0`): keep the bit in a local and compare it `== TTRUE` (CSE stores the register)
-- `floats_math.md:69` (L695-L703) — Int-to-float conversions through a getter
-- `floats_math.md:79` (L810-L816) — A compare whose result nothing reads (`fcmpu cr0,f1,f0` then `b`)
-- `floats_math.md:90` (L944-L946) — Float `> 0` with the zero case out of line
-- `floats_math.md:94` (L998-L998) — `!(x > 0.0f)` is the skip form that compiles to a lone `bgt`
-- `floats_math.md:97` (L1001-L1001) — `(n - 1) * 2` inside a larger expression is folded
-- `floats_math.md:100` (L1014-L1014) — A negated vector with `w` copied through
-- `floats_math.md:103` (L1015-L1015) — Float static initialisers that must stay run-time
-- `floats_math.md:108` (L1019-L1021) — A float constant used several times in a constructor
-- `floats_math.md:111` (L1036-L1036) — `v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`)
-- `floats_math.md:114` (L1040-L1040) — Two consecutive stores of one kind come out in reverse source order
-- `floats_math.md:117` (L1044-L1044) — `!(a < b)` in an early return gives the `blt`-to-the-next-test form
-- `floats_math.md:122` (L1092-L1092) — `if (!(a <= b))` is what gives `fcmpu; cror un,eq,lt; bso` (skip when the compare is not strictly gr
-- `floats_math.md:127` (L1145-L1145) — `!(a >= b) ? a : b` in a `TFLOAT` local
-- `floats_math.md:132` (L1200-L1202) — Two `TBitField::Set(n, TFALSE)` calls in a row compile to one
-- `floats_math.md:137` (L1214-L1217) — A comparison result used by a later call (`Start(i, fSide >= 0.0f)`)
-- `floats_math.md:145` (L1285-L1287) — `TBitField::IsSet(n)` with a constant bit
-- `floats_math.md:150` (L1325-L1328) — `if (!(f >= c))`
-- `floats_math.md:158` (L1387-L1388) — `memset` declared `extern "C" void *memset(void *, int, unsigned, ...)`
-- `floats_math.md:164` (L1435-L1436) — `!(x <= K)`
-- `floats_math.md:168` (L1437-L1437) — `x *= 2.0f`
-- `floats_math.md:171` (L1476-L1479) — Unused float constants between two functions' pools
-- `floats_math.md:178` (L1604-L1609) — Lerps with constant ends were written so `(b - a)` folds.
-- `floats_math.md:186` (L1618-L1626) — Function-local statics with a non-constant initialiser (a hand-written flag puts both in `.sdata` and stores it first)
-- `floats_math.md:204` (L1669-L1670) — `v.Set(-v.x, -v.y, -v.z, v.w)`
+- `floats_math.md:41` (L534-L536) — Float constants across calls
+- `floats_math.md:46` (L644-L646) — A float or `TBOOL` result with a constant in a `||` chain
+- `floats_math.md:51` (L647-L650) — Parameter order with floats
+- `floats_math.md:56` (L666-L670) — Clearing a bit in a byte (`lbz; rlwinm rD,rS,0,29,27; stb`)
+- `floats_math.md:63` — a tested bit stored as a constant (`extrwi.; beq; stw r0`): keep the bit in a local and compare it `== TTRUE` (CSE stores the register)
+- `floats_math.md:73` (L695-L703) — Int-to-float conversions through a getter
+- `floats_math.md:83` (L810-L816) — A compare whose result nothing reads (`fcmpu cr0,f1,f0` then `b`)
+- `floats_math.md:94` (L944-L946) — Float `> 0` with the zero case out of line
+- `floats_math.md:98` (L998-L998) — `!(x > 0.0f)` is the skip form that compiles to a lone `bgt`
+- `floats_math.md:101` (L1001-L1001) — `(n - 1) * 2` inside a larger expression is folded
+- `floats_math.md:104` (L1014-L1014) — A negated vector with `w` copied through
+- `floats_math.md:107` (L1015-L1015) — Float static initialisers that must stay run-time
+- `floats_math.md:112` (L1019-L1021) — A float constant used several times in a constructor
+- `floats_math.md:115` (L1036-L1036) — `v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`)
+- `floats_math.md:118` (L1040-L1040) — Two consecutive stores of one kind come out in reverse source order
+- `floats_math.md:121` (L1044-L1044) — `!(a < b)` in an early return gives the `blt`-to-the-next-test form
+- `floats_math.md:126` (L1092-L1092) — `if (!(a <= b))` is what gives `fcmpu; cror un,eq,lt; bso` (skip when the compare is not strictly gr
+- `floats_math.md:131` (L1145-L1145) — `!(a >= b) ? a : b` in a `TFLOAT` local
+- `floats_math.md:136` (L1200-L1202) — Two `TBitField::Set(n, TFALSE)` calls in a row compile to one
+- `floats_math.md:141` (L1214-L1217) — A comparison result used by a later call (`Start(i, fSide >= 0.0f)`)
+- `floats_math.md:149` (L1285-L1287) — `TBitField::IsSet(n)` with a constant bit
+- `floats_math.md:154` (L1325-L1328) — `if (!(f >= c))`
+- `floats_math.md:162` (L1387-L1388) — `memset` declared `extern "C" void *memset(void *, int, unsigned, ...)`
+- `floats_math.md:168` (L1435-L1436) — `!(x <= K)`
+- `floats_math.md:172` (L1437-L1437) — `x *= 2.0f`
+- `floats_math.md:175` (L1476-L1479) — Unused float constants between two functions' pools
+- `floats_math.md:182` (L1604-L1609) — Lerps with constant ends were written so `(b - a)` folds.
+- `floats_math.md:190` (L1618-L1626) — Function-local statics with a non-constant initialiser (a hand-written flag puts both in `.sdata` and stores it first)
+- `floats_math.md:208` (L1669-L1670) — `v.Set(-v.x, -v.y, -v.z, v.w)`
 - `floats_math.md:207` — `Negate3(v)` on a frame vector: its `w` copy is deleted after allocation but its register stays taken, moving nearby floats down one register
-- `floats_math.md:218` (L1681-L1686) — A stripped function's float constant can sit before the vtable.
-- `floats_math.md:227` (L1779-L1780) — **A float constant one bit above the expected value (0x3F23D70B, not
-- `floats_math.md:235` (L1781-L1784) — A `TBOOL` set to `TFALSE` and then, under `if (call())`, to a float
-- `floats_math.md:243` (L1793-L1796) — **A constant read through a named array (`extern const TFLOAT lbl[]`,
-- `floats_math.md:249` (L1845-L1845) — A vector built from another's x, y and z then negated
-- `floats_math.md:251` — A sum made a point with w stored through the vector's pointer between y and z: `v.Add(a, v); v.Set(v.AsVector3());`
+- `floats_math.md:222` (L1681-L1686) — A stripped function's float constant can sit before the vtable.
+- `floats_math.md:231` (L1779-L1780) — **A float constant one bit above the expected value (0x3F23D70B, not
+- `floats_math.md:239` (L1781-L1784) — A `TBOOL` set to `TFALSE` and then, under `if (call())`, to a float
+- `floats_math.md:247` (L1793-L1796) — **A constant read through a named array (`extern const TFLOAT lbl[]`,
+- `floats_math.md:253` (L1845-L1845) — A vector built from another's x, y and z then negated
+- `floats_math.md:255` — A sum made a point with w stored through the vector's pointer between y and z: `v.Add(a, v); v.Set(v.AsVector3());`
 - `floats_math.md:253` — A literal w stored through the stack pointer (`0x6c(r1)`) while y and z go through the vector's address register: the 1.0f is set inside an inline helper taking x, y, z (`TranslateLocal`)
-- `floats_math.md:256` (L1857-L1857) — Int and float parameter order
-- `floats_math.md:259` (L1858-L1858) — A float `while` loop whose first test is the exact reverse of its last
+- `floats_math.md:260` (L1857-L1857) — Int and float parameter order
+- `floats_math.md:263` (L1858-L1858) — A float `while` loop whose first test is the exact reverse of its last
 - `floats_math.md:261` (new) — A float `if`/`else if` pair whose first `blt` jumps into the second body past its compare: jump threading, only with `-ffast-math`
 - `floats_math.md:263` (new) — One float compare kept in `cr7` and branched on twice: `(x >= 0 && m >= 0) || (x <= 0 && m <= 0)` under `-ffast-math`
-- `floats_math.md:268` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
-- `floats_math.md:274` (L2111-L2114) — A float wrap loop that stores once
-- `floats_math.md:282` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
-- `floats_math.md:290` (L2213-L2220) — A value picked in an if/else and passed on once
-- `floats_math.md:301` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
-- `floats_math.md:311` (L2258-L2263) — Written without that earlier use, the load sits right before its first
-- `floats_math.md:317` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
-- `floats_math.md:333` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
-- `floats_math.md:343` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
-- `floats_math.md:352` (L2560-L2563) — A float constant one unit off in the last place
-- `floats_math.md:358` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
-- `floats_math.md:370` — guarded static float with run-time int conversion: initialised from a non-const int local
-- `floats_math.md:379` — min/max of three with the third value compared in both arms and a shared tail: `!(a >= b) ? Min(a, c) : Min(b, c)`, not `Min(Min(a, b), c)` or a macro
-- `floats_math.md:391` — `fmr` before `fctiwz` in some switch cases only: those cases share one float variable declared before the switch
-- `floats_math.md:404` — A skipped float register: a value negated twice
-- `floats_math.md:417` — An int-to-float conversion scheduled before stores that come before it
+- `floats_math.md:272` (L2107-L2110) — Dividing by a literal 0.5 becomes `x + x`.
+- `floats_math.md:278` (L2111-L2114) — A float wrap loop that stores once
+- `floats_math.md:286` (L2139-L2144) — An int local converted in the same block can stay a run-time conversion
+- `floats_math.md:294` (L2213-L2220) — A value picked in an if/else and passed on once
+- `floats_math.md:305` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
+- `floats_math.md:315` (L2258-L2263) — Written without that earlier use, the load sits right before its first
+- `floats_math.md:321` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
+- `floats_math.md:337` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
+- `floats_math.md:347` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
+- `floats_math.md:356` (L2560-L2563) — A float constant one unit off in the last place
+- `floats_math.md:362` — `(TUINT32)f` loads a 2^31 double (`0x41E00000`) and branches; `(TUINT32)(TINT)f` is a plain `fctiwz`
+- `floats_math.md:374` — guarded static float with run-time int conversion: initialised from a non-const int local
+- `floats_math.md:383` — min/max of three with the third value compared in both arms and a shared tail: `!(a >= b) ? Min(a, c) : Min(b, c)`, not `Min(Min(a, b), c)` or a macro
+- `floats_math.md:395` — `fmr` before `fctiwz` in some switch cases only: those cases share one float variable declared before the switch
+- `floats_math.md:408` — A skipped float register: a value negated twice
+- `floats_math.md:421` — An int-to-float conversion scheduled before stores that come before it
 
 ### [`inlines_calls_args.md`](inlines_calls_args.md) — Inline helpers/getters/setters, call arguments, references, and return values
 
@@ -727,6 +738,12 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `inlines_calls_args.md:1365` — `fmr fY,fX` (or `mr`) before a branch, one side using each: a local passed by const reference to an inline that copies it, and the variable reused later (GetFloatBetween, the emitters' fMin/fMax)
 - `inlines_calls_args.md:1384` — **Register swaps from a wrong interface:** a result passed straight on (`g(f(x))`), an aggregate-returning function taken for a constructor, a float's place among the parameters; also repeated calls in branches, early return against a wrapping `if`, two `return *this`
 - `inlines_calls_args.md:1432` — `lwzx` with a zero index, or a zero kept in a saved register across a call: TBitField's word index comes from an inline (`WordIndex`/`BitMask`)
+- `inlines_calls_args.md:1449` — a variable that something takes by reference, or an index held in an object, isn't a plain variable to the loop pass (`TLoopIndex`)
+- `inlines_calls_args.md:1460` — don't hide an unread starting value in a class: a constructor that empties a holder is the same thing
+- `inlines_calls_args.md:1464` — ray vectors straight as arguments of `X::GetSingleton()->Call(...)`
+- `inlines_calls_args.md:1467` — a declared return value nobody uses lowers the priority of the call's r3 argument
+- `inlines_calls_args.md:1471` — by-value `TINT` to `TUINT16` through an inline getter: `mr`, not `clrlwi`
+- `inlines_calls_args.md:1473` — a const reference to a member before use tells alias analysis where the pointer comes from
 
 ### [`regs_loads_stores.md`](regs_loads_stores.md) — Register allocation, CSE barriers, load/store order, indexing, and aliasing
 
@@ -891,6 +908,11 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:1358` — A local that starts at 0 and is set again before anything reads it (`mr` from a known zero, an address not moved out of a loop, an 8-byte frame gap)
 - `regs_loads_stores.md:1380` — `if (A || B) X` or two `if`s with the same X (saved registers' order, `tools/regprio.py`)
 - `regs_loads_stores.md:1390` — A fresh `li rN, 0` right after a pooled string: `TPString8 strName(TNULL);` (CSE path ended by a folded null test)
+- `regs_loads_stores.md:1406` — CSE reads through whichever copy of a pointer is used last (its canonical register)
+- `regs_loads_stores.md:1415` — a base-class pointer used only in the branches, the calls on `this`: scope it, or an extra `mr` stays
+- `regs_loads_stores.md:1421` — both branches store the same field, then a fresh `li r0,0` and `r9` again: write the stores in both branches
+- `regs_loads_stores.md:1427` — the same registers for a value in every copy of an inlined block: a variable of the whole function
+- `regs_loads_stores.md:1434` — `x = f(); x += y;` adds an instruction that renumbers GCSE's temporaries
 
 ### [`newlib_gui_misc.md`](newlib_gui_misc.md) — Naming discipline, C library (`newlib`), GUI classes, and toolchain misc
 

@@ -36,10 +36,11 @@ Moved from `CLAUDE.md`, "Decompiling a function", step 4 (Verify). The rules in
   block here but not in the original (or the reverse), check
   `fncmp ... -- -fno-sched-interblock` and run `tools/scheddump.sh SRC
   FUNC_REGEX` to see the scheduler's regions (see `docs/prodg_notes.md`).
-- When float branches differ: the original never has `bge`/`ble`/`bns`
-  after `fcmpu`; `tools/fpbranches.py` lists near misses that do (rewrite
-  the compare as `!(a < b)`, `!(a <= b)` or `!(a >= b)`, see
-  `docs/prodg/floats_math.md`).
+- When float branches differ: write the compare the natural way (`a < b`,
+  `a > b`): the whole game was built with `-ffast-math`, which gives the
+  original's `cror`/`bso` branches. `!(a >= b)` forms are left over from before
+  that was known. `tools/fpbranches.py` lists near misses with a `bge`, `ble` or
+  `bns` after `fcmpu`, which the original never has.
 - When the original loads every value before a group of stores, try an
   existing inline setter instead of the field writes:
   `tools/trysub.py PATTERN REPLACEMENT FILES...` tries a regex rewrite at
@@ -53,6 +54,24 @@ Moved from `CLAUDE.md`, "Decompiling a function", step 4 (Verify). The rules in
   registers is kept (`fncmp --all --noreg` prints those counts), and
   `--objdiff` to sweep.py to build the kept files and put back any whose
   objdiff score fell.
+- **Check the classes before the code:** every list, pool, array, map and
+  string the function touches should be the engine's real template (`TNodeList`,
+  `T2ObjectPool`, `TKeyedArray`, ...), not a class of ours with the same fields.
+  AEntityHash's constructor and queries looked impossible until then.
+- **Which copy of a pointer the original reads through** says which variable is
+  used last (docs/prodg/regs_loads_stores.md, "CSE reads through whichever copy
+  of a pointer is used last"). A few swapped registers at the top of a function
+  are often this.
+- **A fresh zero or vtable load after a small `if`/`else`:** both branches end
+  with the same stores. Write them in both.
+- **`mulli` in a loop, or constants moved out of the wrong loop:** the counter
+  isn't a plain variable (docs/prodg/inlines_calls_args.md, `TLoopIndex`). Test
+  by reading one variable through `template <class T> inline T Val(const T &)`.
+- A branch that lands on another instruction than the original's means different
+  logic, not registers: `tools/branchscan.py UNIT FUNC` lists them.
+- When the function itself resists, `tools/inlinemut.py UNIT FUNC` rewrites the
+  inline functions it calls, and `tools/headermut.py` makes one change at a time
+  to the shared headers.
 - **Any near miss, first:** `tools/mutate.py UNIT FUNC [--save DIR]` (about 2 to
   60 seconds) tries real rewrites and pairs of them, and goes on from the best
   result. A big drop names the cause even without a match: `local X` often

@@ -1594,3 +1594,27 @@ match in about 250,000 such spellings. What found it (2026-12-23):
    Here: all products before the sums, those of x, y and z before those of w.
 4. Write the plain source with that shape. The answer was all sixteen products
    in locals in order (`fXX = x * q.x; fXY = x * q.y; ...`), then the four sums.
+
+## Findings of 2026-12-24 (the last near misses)
+
+- **A `break` near the start of a loop turns the loop round.** `expand_end_loop`
+  looks for the last jump to the loop's end among the first 30 instructions and
+  moves everything before it to the bottom. So `while (a) { step; if (b) break;
+  }` ends with test `b`. To keep both tests at the bottom write `while (b && a)`
+  (AInputMap's `FindLast`), or leave with `goto` to test the idea.
+- **A pointer loaded into r0 and copied at a loop's entry, but loaded straight
+  into its register inside:** the first test is a separate `if` on the member,
+  the loop has its own variable: `if (p->m_pLeft != nil) { q = p->m_pLeft; while
+  (q != nil && Same(q)) { p = q; q = p->m_pLeft; } }` (AInputMap's `FindLast`,
+  13 differing to 2).
+- **Which constants the loop pass moves out** follows `threshold * savings *
+  lifetime >= instructions in the loop`; the threshold starts near 73 in a loop
+  with calls and drops by 3 for each value moved. Inner loops go first, then the
+  outer, then both again. A constant's address has lifetime 2 and savings 2
+  (4 * threshold): about 8 more instructions in the loop decide which of two
+  constants moves. `f27`/`f28` swapped in a loop is often this, not a register
+  tie (APropInteractable's debris loop).
+- **A stepped pointer or `base + index` in a loop** is decided by the same test
+  (benefit * lifetime * threshold against the loop's instructions): a small
+  loop gets the pointer, a bigger one keeps the index. AGUIDisplayContext's
+  DrawLabel keeps it at 146 against 145.

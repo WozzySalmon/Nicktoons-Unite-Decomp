@@ -336,3 +336,21 @@ The sets are passed by reference (`PropertySet *&`).
 `if`/`return` (not `?:`; the branch layout differs), and the GUI focus map
 (`TGUIWindow`) is a `TSortedArray` too. Toshi 1's `TArray` has an inline
 `Erase(const Iterator &)` that shifts the later elements down.
+
+## Containers the game code uses directly
+
+- **`TNodeList<T>`** (`include/toshi/TNodeList.h`): the node is `{list, next,
+  prev}`, the list a node and a count. A game struct with those four words is
+  this list, and its elements derive from `TNodeList<T>::TNode` (AEntityHash's
+  cells and refs).
+- **`T2ObjectPool<T, N>`** (`include/toshi/T2ObjectPool.h`): a ten-slot vtable
+  (`Malloc` ... `IsAddressInPool`, destructor), the free-list head at 0x4 and the
+  objects from 0x10. Every `T` and `N` has its own copies of the ten functions.
+- **`TKeyedArray<K, V, Sort>`** (`include/toshi/TSortedArray.h`): a sorted
+  `TArray` of key and value pairs: the HUD's icon tables, the GUI's action map
+  and the focus map.
+- **`TNodeTree<T>::Remove`** has a pointer and a reference form. They differ in
+  where the node's base address is worked out: `Tree()->Remove(this)` does it
+  after the count.
+- **`TPString8(TNULL)`** isn't the same as `TPString8()`: it goes through `TRef`'s
+  pointer constructor, whose null test ends CSE's path (LexerT's tokens).

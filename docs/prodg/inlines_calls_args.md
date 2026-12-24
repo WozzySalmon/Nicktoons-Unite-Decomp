@@ -1443,3 +1443,33 @@ Check them before treating a swap as an allocation tie.
   another inline member defined before it is used (`IsAttackUsed() { return
   m_oBits.IsBitSet(i); }`) changed a matching function of the same file. Call
   the field's accessor directly.
+
+## Findings of 2026-12-24 (the last near misses)
+
+- **A variable whose address is taken (a `const T &` parameter of an inline, or a
+  member of a small object) isn't a plain variable until late.** It still ends up
+  in a register, but each use first copies it, and the copies stay until the
+  second CSE pass. What that changes: the loop pass doesn't see a counter
+  (`mulli rN,i,12` on every pass instead of a stepped offset), the loop has more
+  instructions when constants are moved out of it, and shared registers are
+  numbered differently. ATerrainInterface's name loop and APropInteractable's
+  debris loop both match only with the counter in an object
+  (`include/toshi/TLoopIndex.h`, a guess). To test for it, read a variable
+  through `template <class T> inline T Val(const T &a) { return a; }` at one
+  use: if that alone matches, look for the real by-reference call.
+- **A holder class whose constructor stores 0 or TNULL, then set at once, is an
+  unread starting value in disguise.** It matches the functions a plain
+  `T x = 0;` matches (AAnimatableObject's destructor, TUnk7F2247B0 slot 14) and
+  falls under the same rule: not written without the owner's decision.
+- Vectors built only for one call are often its arguments directly
+  (`GetSingleton()->Cast(vFrom, vFrom + vDir * f, ...)`): named locals take
+  their stack slots in another order.
+- **A callee declared with a return value nobody uses** makes its result copy a
+  user of r3, which changes the order of the argument moves before the call.
+  If a caller's `mr r3` is in the wrong place, check whether the callee is
+  really `void` (Unk7F1ACD90).
+- A `TINT` passed through an inline that returns `TUINT16` and used as an `int`
+  gives `mr` where a cast gives `clrlwi` (`MeshSize`, `SegmentSize`).
+- A `const TVector4 &rcPos = m_vPos;` before the reads tells alias analysis
+  where the pointer comes from, so stores to locals no longer force the member
+  to be read again.

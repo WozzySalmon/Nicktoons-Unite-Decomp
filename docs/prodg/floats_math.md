@@ -10,6 +10,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`& 1`, e.g. `bool b = true; b &= f(); b &= g();`).
 
 <!-- archive: L458-L460 -->
+- **Write float compares the natural way.** The whole game was built with
+  `-ffast-math` (docs/compiler.md): `if (a > b)` and `if (a < b)` give the
+  original's `cror`/`bso` branches. The `!(a <= b)` forms in this file date from
+  before that was known; don't write new ones.
 - **Unordered-aware float comparisons:** `cror un, eq, lt` (`so` in objdump)
   before a branch comes from `<=` (`if (!(a <= b))`), and `cror un, eq, gt`
   comes from `>=` (`if (!(a >= b))`). `a > b` / `a < b` compile differently.

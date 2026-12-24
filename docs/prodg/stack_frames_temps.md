@@ -520,3 +520,15 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   calls `Find` (`it = m_oTable.FindKey(a_iKey)`) gives the original's
   slots and register (all three matched; the table's own copy of `Find`
   was no longer needed).
+
+## Findings of 2026-12-24 (the last near misses)
+
+- **Unused bytes at 0x8 can be argument space, not a local.** The first variable
+  of the frame has offset 0 inside GCC and its address goes through a register
+  (`addi r11,r1,0x18; mr r22,r11`); later ones are used straight from the
+  stack. If the original treats the variable above the gap as the first one,
+  the gap is argument space of a call with more than 8 argument words that was
+  compiled out, and an unused local before it breaks the match
+  (AEntityHash::Unk7F07596C).
+- A pointer `this + N` spilled in a slot above variables declared after it is
+  GCSE's temporary, not a variable of the source.

@@ -1400,3 +1400,37 @@ functions matched with it at once, one from 377 differing instructions
 empty loop or a test that does nothing at the same place gives the same code:
 when `tools/emptyloop.py` points at such a place, look for an inline
 constructor or setter that takes a null first.
+
+## Findings of 2026-12-24 (the last near misses)
+
+- **CSE reads through whichever copy of a pointer is used last.** After
+  `q = p`, GCC keeps one of the two as the register it uses for both: `q` when
+  it lives past the block and its last use in the text comes after `p`'s last
+  use, else `p`. So the register a load goes through tells which variable is
+  used later. AGUITextureFactory's `Unk7F0379D8` reads `0(r4)` and `1(r4)` and
+  keeps the start in r29: `const TUINT8 *p = a_pData;`, reads through `p`,
+  `p += 2`, and `p` is used after the last `p - a_pData`. With a separate start
+  pointer and `a_pData` moved along, 120 forms stayed 5 off. The same rule
+  leaves a tested pointer and its copy apart (AInputMap's `FindLast`).
+- **A base-class pointer (`ANTCharEntity *pChar = this;`) with calls on `this`
+  after it.** `this + 0x10` is worked out again for each call, and GCSE keeps it
+  in a temporary. If `pChar` is used after the calls, the temporary and `pChar`
+  need two registers (one `mr` more). Declared in a block that ends before the
+  calls, with a second `pChar` for a later use, they share one
+  (AEnemy::Unk7F084690: 13 differing to 0, with the next rule).
+- **A fresh `li rN,0` and a vtable pointer in r9 again right after a small
+  `if`/`else`:** both branches held the same trailing stores. GCC merges them
+  after register allocation, and the label that is left ends CSE's path, so
+  nothing after it shares the earlier zero. Writing the common store once after
+  the `if` keeps the path going. `if (state == 2) { a = -0xB1; b->c = 0; } else {
+  a = 0x40; b->c = 0; }` (AEnemy::Unk7F084690).
+- **The same registers for a value in every copy of an inlined block** (f8, f0,
+  f11, f28, f26 for the texture coordinates of all five triangles in
+  AGUIDisplayContext::DrawTexturePie): the value is a variable of the whole
+  function, set through reference parameters or in a macro. An inline's own
+  locals get new registers in each copy. Constants loaded into two of those
+  registers far above the first use are their starting values: a starting value
+  shows in the code when the constant is used again before the variable is set.
+- `x = f(); x += y;` has one more instruction than `x = f() + y;` until
+  combine, which renumbers GCSE's temporaries: worth a try when only
+  registers of shared addresses differ.

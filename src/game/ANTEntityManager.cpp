@@ -136,7 +136,6 @@ void ANTEntityManager::Unk7F080B2C(TUINT a_uiUnk)
 
 // Loads a level's entity file: the detail meshes, section volumes and lights
 // are handled here, every other entry makes the entity of its class.
-// NonMatching: only the stack offsets differ (see FRAMEGAP below).
 void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
 {
     m_oTree.Clear();
