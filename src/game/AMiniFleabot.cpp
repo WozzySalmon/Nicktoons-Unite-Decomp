@@ -383,21 +383,28 @@ void AMiniFleabot::Unk7F07C86C(TFLOAT a_fDeltaTime)
     AEnemy::Unk7F07C86C(a_fDeltaTime);
 }
 
+// A search result that is a character. The name is a guess: the loop below
+// has the original's shape only when its test is a small inline function.
+static inline TBOOL IsCharacter(ANTWorldEntity *a_pEntity) { return a_pEntity->IsA(&ANTCharEntity::ms_oClass); }
+
+// Picks where to jump next: a free path node around the target (nearer or
+// further, on one side or the other) that the bot can reach without hitting
+// anything, then plans the jump there.
 void AMiniFleabot::Unk7F0FC574()
 {
     TVector4 vTarget;
+    TVector4 vDirection;
+    TVector4 vSearch;
     if (m_iUnk404 == 1) {
         Unk7F0BFD58(&vTarget);
         m_iUnk404 = 0;
     } else {
         TFLOAT fDistance = 1.0f;
-        ANTCharEntity *pChar = this;
-        TVector4 vDirection;
-        TVector4 vSearch;
-        vDirection = pChar->Unk7F084050();
+        vDirection = Unk7F084050();
+        TUnk7F074AC0 &rComponents = m_oComponents;
         AAINode *pBest = TNULL;
-        if (m_oComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
-            m_oComponents.GetBehaviour()->Unk7F1B7F84(&vDirection);
+        if (rComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
+            rComponents.GetBehaviour()->Unk7F1B7F84(&vDirection);
             vDirection.Substract(m_vTranslation);
             fDistance = vDirection.MagnitudeXZ();
             vDirection.NormaliseXZ();
@@ -425,17 +432,10 @@ void AMiniFleabot::Unk7F0FC574()
         itEnd = rNodes.End();
         it = rNodes.Begin();
         for (; it != itEnd; ++it) {
-            // FRAMEGAP: the original keeps 0x50 and 0x60 busy through this
-            // body without touching them (two 16-byte locals no instruction
-            // uses), so its vStart reuses 0x70 and the vStart sum's
-            // temporaries get new slots after oHits (0x1488, 0x1498); here
-            // vStart takes 0x50 and every later slot is 0x20 lower.
-            // The hash search loop below is also rotated differently: here
-            // GCC's loop-end rotation (stmt.c, 30 insns) takes the break
-            // with the test, so the loop is not strength-reduced; the
-            // original's body is at least two RTL insns longer before the
-            // break (an inline accessor for the result's entity plus
-            // TObject::IsA gives the original's loop).
+            // DEADLOCAL: nothing touches the 32 bytes at 0x50 of the original's
+            // frame during this loop; the types and names are guesses.
+            TVector4 vUnused1;
+            TVector4 vUnused2;
             AAINode *pNode = it.Value().pNode;
             TUINT32 uiCount;
             AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&pNode->m_vPosition, 0.5f, &uiCount,
@@ -443,7 +443,7 @@ void AMiniFleabot::Unk7F0FC574()
             TBOOL bOccupied = TFALSE;
             TBOOL bGround = TFALSE;
             for (TUINT32 i = 0; i < uiCount; i++) {
-                if (apFound[i].m_pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
+                if (IsCharacter(apFound[i].m_pEntity)) {
                     bOccupied = TTRUE;
                     break;
                 }
@@ -451,9 +451,9 @@ void AMiniFleabot::Unk7F0FC574()
 
             TFLOAT fLength = 0.1f;
             TUnk7F063540Hits oHits;
-            TVector4 vStart = pNode->m_vPosition + TVector4::VEC_NEGY * 0.05f;
-            if (TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, TVector4::VEC_POSY, fLength, &oHits, TNULL, TNULL,
-                                                         1, 0x40, 0x27) != TNULL)
+            if (TUnk801958E8::GetSingleton()->Unk7F063540(pNode->m_vPosition + TVector4::VEC_NEGY * 0.05f,
+                                                          TVector4::VEC_POSY, fLength, &oHits, TNULL, TNULL, 1, 0x40,
+                                                          0x27) != TNULL)
                 bGround = TTRUE;
 
             if (bOccupied || !bGround)
@@ -462,7 +462,10 @@ void AMiniFleabot::Unk7F0FC574()
                 g_pUnk80195B58->m_pUnk0->m_fUnk4 * 1.5f)
                 continue;
 
-            TVector4 vNode = pNode->m_vPosition;
+            TVector4 vStart;
+            TVector4 vNext;
+            TVector4 vNode;
+            vNode = pNode->m_vPosition;
             m_iUnk40C = 1;
             TVector4 vGravity(0.0f, g_pUnk80195B58->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
             TFLOAT fHeight =
@@ -472,16 +475,18 @@ void AMiniFleabot::Unk7F0FC574()
                                   TMath::Min(m_vTranslation.y, vNode.y) - fHeight);
             m_oUnk420.Unk7F1ACF3C(vStart, 0.0f);
             for (TFLOAT fTime = 0.1f; fTime <= m_oUnk420.GetTotalTime() - 0.1f; fTime += 0.1f) {
-                TVector4 vNext;
                 m_oUnk420.Unk7F1ACF3C(vNext, fTime);
-                fLength = TVector4::Distance(vStart, vNext) + pChar->m_fUnk80;
+                fLength = TVector4::Distance(vStart, vNext);
+                fLength += GetUnk80();
                 TUnk7F063540Hits oPathHits;
-                TVector4 vStep = vNext - vStart;
-                TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-                    vStart, vStep, fLength, &oPathHits, TNULL, TNULL, 0x28, -0x93, 0x27);
-                if (pHit != TNULL && pHit->m_pUnk34 != static_cast<TObject *>(this)) {
-                    m_iUnk40C = 0;
-                    break;
+                TUnk7F068444 *pHit = TUnk801958E8::GetSingleton()->Unk7F063540(
+                    vStart, vNext - vStart, fLength, &oPathHits, TNULL, TNULL, 0x28, -0x93, 0x27);
+                if (pHit != TNULL) {
+                    TObject *pObject = pHit->m_pUnk34;
+                    if (pObject != static_cast<TObject *>(this)) {
+                        m_iUnk40C = 0;
+                        break;
+                    }
                 }
                 vStart = vNext;
             }
@@ -504,8 +509,8 @@ void AMiniFleabot::Unk7F0FC574()
     TVector4 vGravity(0.0f, g_pUnk80195B58->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
     TFLOAT fHeight = TVector4::DistanceXZ(vTarget, m_vTranslation) / g_pUnk80195B58->m_pUnk0->m_fUnk4 + 2.0f;
     m_oUnk420.SetTimeScale(0.7f);
-    const TFLOAT &rLowest = TMath::Min(m_vTranslation.y, vTarget.y);
     TFLOAT fApex = (GetTranslation().y + vTarget.y) * 0.5f - fHeight;
+    const TFLOAT &rLowest = TMath::Min(m_vTranslation.y, vTarget.y);
     if (fApex >= rLowest)
         fApex = rLowest - 0.1f;
     m_oUnk420.Unk7F1ACD90(vGravity, m_vTranslation, vTarget, fApex);
@@ -666,6 +671,9 @@ void AMiniFleabot::Unk7F0FDB98()
         lbl_801958A0->Unk7F05F410(pLight);
     }
 }
+
+// Stripped from the original; its constant follows Unk7F0FD650's.
+TFLOAT AMiniFleabot::UnkStrippedMinusOne() { return -1.0f; }
 
 // The original's remaining inline virtuals follow the static initialiser.
 inline TINT AMiniFleabot::Unk7F08470C()

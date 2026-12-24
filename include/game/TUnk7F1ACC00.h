@@ -17,11 +17,8 @@ public:
     // Advances the time and tells whether the flight is still going.
     TBOOL Unk7F1ACF14(TFLOAT a_fDeltaTime);
     void Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue);
-    // Plans the flight (OpenToshi's AAIJumpTrajectory::Create, which is void).
-    // Declared with a return value, though the function sets none: after the
-    // call the scheduler treats r3 as written (AGndMotorComponent's
-    // fn_7F0B9AEC matches only with it).
-    TBOOL Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue);
+    // Plans the flight (OpenToshi's AAIJumpTrajectory::Create).
+    void Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue);
 
     // Whether the time is past the end (Unk7F1ACF14's result negated, as
     // AProjectileCrockerToyBlast tests it after its ray cast).

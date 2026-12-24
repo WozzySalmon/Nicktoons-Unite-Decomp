@@ -3828,3 +3828,5 @@ fn_7F164BF8	game/Unk7F1617F0	7F164BF8	gpt-6.3-astra	2026-12-24	matched	vDir at t
 fn_7F291528	toshi/TMath	7F291528	gpt-6.3-astra	2026-12-24	matched	the axis copied before fEnter reads it, the copy used for the two subscripts through TVector3::operator[]
 Unk14__12TUnk7F2247B0f	game/Unk7F2247B0	7F225DB4	gpt-6.3-astra	2026-12-24	closer	natural part of the earlier find: fRise after fFrame, fAlpha in two steps (86 -> 75)
 DeserialiseFocusMap	game/TGUIWindow		gpt-6.3-astra	2026-12-24	nochange	0 off with TSortedArray::Push's own unread first bNotUnique value; not allowed, kept 25 off
+Unk7F0FC574__12AMiniFleabot	game/AMiniFleabot	7F0FC574	claude	2026-12-24	matched	no pChar (GetUnk80 inline), the search's test in an inline so its break leaves a plain loop, ray vectors as arguments of GetSingleton()->, vNext outside the loop, m_oComponents through a reference, fLength += radius, the hit's object in a local, two DEADLOCAL vectors, and Unk7F1ACD90 returns void
+fn_7F0B9AEC	game/Unk7F0B6614	7F0B9AEC	claude	2026-12-24	matched	still matches with Unk7F1ACD90 void: return 3 written in the first branch

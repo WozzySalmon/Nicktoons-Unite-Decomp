@@ -1082,7 +1082,7 @@ config.libs = [
             Object(NonMatching, "game/AGUIDisplayContext.cpp"),
             Object(NonMatching, "game/Unk7F1617F0.cpp"),
             Object(Matching, "game/AGhost.cpp"),
-            Object(NonMatching, "game/AMiniFleabot.cpp"),
+            Object(Matching, "game/AMiniFleabot.cpp"),
             Object(Matching, "game/AWeaponBubbleWand.cpp"),
             Object(Matching, "game/TUnk7F018898.cpp"),
             Object(Matching, "game/TUnk7F019BD4.cpp"),

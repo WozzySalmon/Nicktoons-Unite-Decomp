@@ -1741,7 +1741,8 @@ game/AMiniFleabot.cpp:
 	.ctors      start:0x7F314BDC end:0x7F314BE0
 	.dtors      start:0x7F3154C0 end:0x7F3154C4
 	.rodata     start:0x8006CCC0 end:0x8006D4B8
-	.bss        start:0x80129480 end:0x801294B0
+	.bss        start:0x80129470 end:0x801294B0
+	.sbss       start:0x801973E0 end:0x801973E4
 
 game/AMiniFleabotBehaviour.cpp:
 	.vmtext     start:0x7F0FDE58 end:0x7F0FE490

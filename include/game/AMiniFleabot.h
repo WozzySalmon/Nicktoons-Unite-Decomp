@@ -53,6 +53,9 @@ public:
     void Unk7F0FD15C();
     void Unk7F0FD650(TFLOAT a_fDeltaTime);
     void Unk7F0FDB98();
+    // Not in the original's code, only its -1.0f is in the .rodata (as in
+    // ADoomsdayTrooper).
+    TFLOAT UnkStrippedMinusOne() TSTRIPPED;
 
     TINT m_iUnk400; // 0x400
     TINT m_iUnk404; // 0x404: set to 1 by AMiniFleabotBehaviour's slot 57

@@ -783,21 +783,23 @@ TINT AGndMotorComponent::Unk7F0B9AEC(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
         m_oJump.SetTimeScale(0.8f);
         m_vUnk20 = vGoal - GetOwner()->m_vTranslation;
         m_vUnk20.NormaliseXZ();
-    } else if (m_oJump.IsFinished()) {
+        return 3;
+    }
+    if (m_oJump.IsFinished()) {
         m_oJump.Cancel();
         m_iUnk80 = 0;
         return 3;
-    } else {
-        TVector4 vPos;
-        m_oJump.Unk7F1ACF3C(vPos, a_fDeltaTime);
-        m_iUnk80 = 0;
-        vPos.y -= GetOwner()->Unk7F084640()->y;
-        if (TUnk801958E8::ms_pSingleton->Unk7F062DA0(vPos, (void *)GetOwner()->Unk7F084640(), GetOwner()->m_pUnk20,
-                                                      TNULL, 2, GetOwner()->m_iUnk24, 0x27) != TNULL) {
-            m_oJump.Cancel();
-            if (m_oJump.GetTime() <= m_oJump.GetTotalTime() * g_fUnk80195ABC)
-                return 2;
-        }
+    }
+
+    TVector4 vPos;
+    m_oJump.Unk7F1ACF3C(vPos, a_fDeltaTime);
+    m_iUnk80 = 0;
+    vPos.y -= GetOwner()->Unk7F084640()->y;
+    if (TUnk801958E8::ms_pSingleton->Unk7F062DA0(vPos, (void *)GetOwner()->Unk7F084640(), GetOwner()->m_pUnk20,
+                                                  TNULL, 2, GetOwner()->m_iUnk24, 0x27) != TNULL) {
+        m_oJump.Cancel();
+        if (m_oJump.GetTime() <= m_oJump.GetTotalTime() * g_fUnk80195ABC)
+            return 2;
     }
     return 3;
 }
