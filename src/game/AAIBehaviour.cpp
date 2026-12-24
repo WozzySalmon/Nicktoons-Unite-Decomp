@@ -245,14 +245,14 @@ void AAIBehaviour::Unk7F1B8028()
     TUnk7F1B8028Callback oCallback;
     SetOwner(oCallback, m_pUnk0C);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
-            &uiCount, Unk7F1B9C14(), &oCallback, 0, 0x1F4, 0);
+    const TVector4 &rPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+    AEntityHash *pHash = AEntityHash::ms_pSingleton;
+    TFLOAT fRange = Unk7F1B9C14();
+    AEntityHashResult *pResults = pHash->Unk7F075B94(&rPosition, &uiCount, fRange, &oCallback, 0, 0x1F4, 0);
     TFLOAT fRangeSq = Unk7F1B9C14();
     fRangeSq *= fRangeSq;
     for (TUINT32 i = 0; i < uiCount; i++) {
-        TFLOAT fDx = pResults[i].m_pEntity->m_vTranslation.x - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x;
-        TFLOAT fDz = pResults[i].m_pEntity->m_vTranslation.z - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.z;
-        if (fDx * fDx + fDz * fDz > fRangeSq)
+        if (TVector4::DistanceSqXZ(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, pResults[i].m_pEntity->m_vTranslation) > fRangeSq)
             continue;
         if (pResults[i].m_pEntity->IsA(&AEnemyBoss::ms_oClass) &&
             pResults[i].m_pEntity->Unk7F084688() == 0) {
