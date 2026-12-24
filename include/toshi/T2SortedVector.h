@@ -31,7 +31,7 @@ public:
 
         while (iSearchStart <= iSearchEnd) {
             TINT iMiddle = (iSearchStart + iSearchEnd) / 2;
-            TINT iSortResult = SortResults()(a_rcValue, Container::At(iMiddle));
+            TINT iSortResult = SortResults()(a_rcValue, Container::Data()[iMiddle]);
 
             if (iSortResult < 0) {
                 iSearchEnd = iMiddle - 1;
@@ -39,7 +39,7 @@ public:
                 iSearchStart = iMiddle + 1;
             } else {
                 // Skips the equal items, so the new one goes after them.
-                for (iMiddle++; iMiddle <= iSearchEnd && SortResults()(a_rcValue, Container::At(iMiddle)) == 0; iMiddle++)
+                for (iMiddle++; iMiddle <= iSearchEnd && SortResults()(a_rcValue, Container::Data()[iMiddle]) == 0; iMiddle++)
                     ;
 
                 a_rbNotUnique = TTRUE;

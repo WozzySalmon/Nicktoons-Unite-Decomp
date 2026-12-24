@@ -29,6 +29,10 @@ public:
             }
             return *this;
         }
+        // Empty, but declared: a destroyed iterator leaves a zero in a register
+        // behind it (AAINetwork::GetClosestNodes).
+        ~Iterator() {}
+
         TBOOL operator!=(const Iterator &a_rOther) const
         {
             return m_iIndex != a_rOther.m_iIndex || m_pVector != a_rOther.m_pVector;

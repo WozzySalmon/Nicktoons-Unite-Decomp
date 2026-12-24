@@ -161,9 +161,10 @@ void AAINetwork::GetClosestNodes(const TVector4 &a_rvPosition, ClosestNodes &a_r
 {
     TUINT uiNumNodes = 0;
     TFLOAT fRangeSq = a_fRange * a_fRange;
+    TUINT i = 0;
     SortedNodeRef *pNodes = m_pNodeHash->VicinityHashCompare(a_rvPosition, a_fRange, uiNumNodes, MAX_NODES, a_uiNodeMaskFlags);
 
-    for (TUINT i = 0; i < uiNumNodes; i++) {
+    for (; i < uiNumNodes; i++) {
         SortedNodeRef oRef;
         oRef.pNode = pNodes[i].pNode;
         oRef.fDistSq = pNodes[i].fDistSq;

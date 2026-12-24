@@ -76,6 +76,7 @@ public:
 
     T &operator[](TINT a_iIndex) { return ((T *)m_poElements)[a_iIndex]; }
 
+    T *Data() { return (T *)m_poElements; }
     T &At(TINT a_iIndex) { return *(T *)(a_iIndex * sizeof(T) + (TUINT)m_poElements); }
 };
 
