@@ -59,7 +59,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     // The name.
     m_pUnkB4 = new TUnk7F20E4B0();
     const TWCHAR *wszName = Unk7F20A47C(a_pPlayer->m_iUnk314);
-    m_pUnkB4->Unk7F20E544((TINT)pFont, wszName, pData->m_fUnk110);
+    m_pUnkB4->SetUpText((TINT)pFont, wszName, pData->m_fUnk110);
     m_pUnkB4->SetAttachment(3, 3);
     m_pUnkB4->m_oText.SetAttachment(3, 3);
     m_pUnkB4->m_oText.m_iUnk3C = uiColour;
@@ -77,10 +77,10 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     // The character's picture.
     T2GUITextureSection *pSection = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(m_pPlayer->m_pUnk318);
     m_pUnkBC = new TUnk7F20E260();
-    m_pUnkBC->Unk7F20E338((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
+    m_pUnkBC->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
     m_pUnkBC->SetAttachment(4, 4);
-    m_pUnkBC->Unk7F20E35C(pSection);
+    m_pUnkBC->SetPicture(pSection);
     m_pUnkBC->Show();
     m_pUnkBC->m_oTransform.Scale(a_fScale, a_fScale);
     TFLOAT fPictureWidth, fPictureHeight;
@@ -97,7 +97,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     m_oCounter.m_pFont = lbl_801956C4;
     TUINT32 uiCounterColour = Unk7F211480Colour(pData->m_afUnkF4[0], pData->m_afUnkF4[1], pData->m_afUnkF4[2], 1.0f);
     m_pUnkC8 = new TUnk7F20E4B0();
-    m_pUnkC8->Unk7F20E544((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, fTextScale));
+    m_pUnkC8->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, fTextScale));
     m_pUnkC8->SetAttachment(3, 5);
     m_pUnkC8->Show();
     m_pUnkC8->m_oText.m_iUnk3C = uiCounterColour;
@@ -105,10 +105,10 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
 
     pSection = T2GUITextureSectionManager::GetTextureSection("NickTokenBit");
     m_pUnkCC = new TUnk7F20E260();
-    m_pUnkCC->Unk7F20E338((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
+    m_pUnkCC->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
     m_pUnkCC->SetAttachment(5, 5);
-    m_pUnkCC->Unk7F20E35C(pSection);
+    m_pUnkCC->SetPicture(pSection);
     m_pUnkCC->Show();
     m_pUnkCC->m_oTransform.Scale(pData->m_fUnk118, pData->m_fUnk118);
     TFLOAT fCounterWidth, fCounterHeight;
@@ -124,10 +124,10 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
 
     pSection = T2GUITextureSectionManager::GetTextureSection("StarBit");
     m_pUnkD0 = new TUnk7F20E260();
-    m_pUnkD0->Unk7F20E338((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
+    m_pUnkD0->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
     m_pUnkD0->SetAttachment(4, 4);
-    m_pUnkD0->Unk7F20E35C(pSection);
+    m_pUnkD0->SetPicture(pSection);
     m_pUnkD0->Show();
     m_pUnkD0->m_oTransform.Scale(pData->m_fUnk11C, pData->m_fUnk11C);
     TFLOAT fStarWidth, fStarHeight;

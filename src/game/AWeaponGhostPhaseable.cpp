@@ -44,11 +44,11 @@ AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
         delete (TUnk7F069724 *)m_pUnk18;
 }
 
-void AWeaponGhostPhaseable::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponGhostPhaseable::Update(TFLOAT a_fDeltaTime)
 {
 }
 
-void AWeaponGhostPhaseable::Unk7F1940D4(TBOOL a_bUnk)
+void AWeaponGhostPhaseable::SetGhostly(TBOOL a_bUnk)
 {
     m_bUnk10 = a_bUnk;
     if (m_bUnk10 == TFALSE) {

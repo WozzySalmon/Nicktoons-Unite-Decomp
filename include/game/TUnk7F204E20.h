@@ -23,18 +23,18 @@ public:
     virtual ~TUnk7F204E20();
     virtual void Tick(TFLOAT a_fDeltaTime);
 
-    void Unk7F2056E4();
-    void Unk7F205708();
-    void Unk7F20572C();
-    void Unk7F205750();
-    void Unk7F205774();
-    void Unk7F2057BC(TINT a_iRunning);
-    void Unk7F205814(TFLOAT a_fUnk);
-    void Unk7F2058F4(TINT a_iAnchor, TINT a_iPivot);
-    void Unk7F205918(TFLOAT a_fScale);
+    void ShowWeapon();
+    void ShowWeaponHeld();
+    void ReleaseWeapon();
+    void ShowCharacter();
+    void StartFades();
+    void SetFadesRunning(TINT a_iRunning);
+    void SetFadeSpeeds(TFLOAT a_fUnk);
+    void SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot);
+    void SetWeaponScale(TFLOAT a_fScale);
     // Shows the player's name (from its id at 0x314) in the player's
     // colour.
-    void Unk7F20593C();
+    void UpdateName();
 
     APlayerEntity *m_pOwner;   // 0x4C
     T2GUIRectangle *m_pUnk50;    // 0x50: the holder of the others

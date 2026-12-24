@@ -20,13 +20,13 @@ public:
     virtual ~AWeaponAirBlaster();
 
     // Slot 4: inline, emitted after the static initialiser in the original.
-    virtual TINT Unk7F18BA04() { return 8; }
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime); // slot 5, fn_7F18CA1C
-    virtual void Unk7F18BA1C();                    // slot 10, fn_7F18C360
-    virtual void Unk7F18C500(const TVector4 *a_pVec); // slot 13, fn_7F18C500
+    virtual TINT GetWeaponType() { return 8; }
+    virtual void Update(TFLOAT a_fDeltaTime); // slot 5, fn_7F18CA1C
+    virtual void StopCharge();                    // slot 10, fn_7F18C360
+    virtual void FireCharged(const TVector4 *a_pVec); // slot 13, fn_7F18C500
 
-    void Unk7F18C154();  // fn_7F18C154, called directly by the player
-    void Unk7F18CCB4();  // fn_7F18CCB4, called directly by the player
+    void StartCharge();  // fn_7F18C154, called directly by the player
+    void UpdateGlowBillboard();  // fn_7F18CCB4, called directly by the player
 
     // The four zero bytes just after "bad_alloc" in this unit are the empty
     // string of an inline member the linker removed.

@@ -58,7 +58,7 @@ TINT PickRandomPickup(TINT a_iType) __asm__("fn_7F16C240");
 TINT GetPickupKind(const TCHAR *a_szName) __asm__("fn_7F16C368");
 TINT Unk7F076FD0(TINT a_iValue) __asm__("fn_7F076FD0");
 TBOOL Unk7F0776EC(TINT a_iValue) __asm__("fn_7F0776EC");
-TINT Unk7F0C877C(const TClass *a_pClass);
+TINT GetEnemyType(const TClass *a_pClass);
 
 TDEFINE_CLASS(APropShakable, AWorldPropAnimated, 0x10000, 16);
 
@@ -125,7 +125,7 @@ void APropShakable::LoadTargets(AEntityParams *a_pProperties)
         if (!pClass)
             continue;
         TUnk7F16B0DC record;
-        record.m_iUnk0 = Unk7F0C877C(pClass);
+        record.m_iUnk0 = GetEnemyType(pClass);
         record.m_qUnk20.MatToQuat(*pTarget->m_pMatrix);
         record.m_vUnk10 = *pTarget->m_pVector;
         pTarget->Unk7F069B5C((TBOOL &)record.m_ucUnk30, "MinPickups");

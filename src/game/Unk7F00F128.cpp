@@ -41,11 +41,11 @@ void TUnk7F00F128::Unk01()
     for (TINT i = 1; i <= 4; i++) {
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x110 + i), Unk7F00F57C, &m_aEntries[i], 0, -1.0f, -1.0f)
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x110 + i), Unk7F00F57C, &m_aEntries[i], 0, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
     }
 
-    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+    m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     TFLOAT fScale = 0.82f;
     TFLOAT *pTransform = (TFLOAT *)&m_pMenu->m_pUnkC->m_oTransform;
@@ -72,7 +72,7 @@ void TUnk7F00F128::Unk02()
 
 void TUnk7F00F128::Unk06(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
 
     switch (m_iUnk08) {

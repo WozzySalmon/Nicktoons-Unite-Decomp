@@ -34,7 +34,7 @@ TUnk7F00B270::TUnk7F00B270(AFrontEndMainMenuState *a_pState, TINT a_iNumItems)
         pRoot->AddChildHead(m_pElement);
 
         m_pMenu = new TUnk7F20EFA4(a_iNumItems, m_pElement, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
-        m_pMenu->Unk7F20F5D0(0.9f, fScale);
+        m_pMenu->SetMargins(0.9f, fScale);
     }
 }
 
@@ -59,7 +59,7 @@ void TUnk7F00B270::Unk7F00B460(TINT a_iNumItems)
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
 
     m_pMenu = new TUnk7F20EFA4(a_iNumItems, m_pElement, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
-    m_pMenu->Unk7F20F5D0(0.9f, fScale);
+    m_pMenu->SetMargins(0.9f, fScale);
     m_pMenu->m_iUnk6C = 0;
 }
 
@@ -96,9 +96,9 @@ void TUnk7F00B270::Unk01()
         TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
         TUnk7F2103A4 oData;
         TUnk7F2103A4 *pData = &oData;
-        Unk7F2039CC(m_iUnk10, pData);
+        GetMenuText(m_iUnk10, pData);
         TUnk7F2103A4 oCopy = *pData;
-        m_pMenu->Unk7F2103A4(&oCopy);
+        m_pMenu->SetScrollText(&oCopy);
         TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
     }
 }

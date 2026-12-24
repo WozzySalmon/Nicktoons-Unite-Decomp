@@ -73,7 +73,7 @@ GCSaveLoadState *TUnk7F243160::Unk27(TFLOAT a_fDeltaTime)
         m_pSKU->m_iUnmountResult = fn_80031DF8(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
-        if (Unk7F24521C()) {
+        if (IsResetPressed()) {
             fn_80034D6C(&m_oFile);
             m_iStep = 3;
             break;

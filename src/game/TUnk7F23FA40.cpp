@@ -155,7 +155,7 @@ void Unk7F23FEC0(void *a_pThis)
         i++;
         TTRB *pTrb = new TTRB;
         pTrb->Load(pCtx->m_pFile, 0);
-        TModel *pModel = (TModel *)TUnk7F05A498::ms_pSingleton->Unk7F05A644(pTrb);
+        TModel *pModel = (TModel *)TUnk7F05A498::ms_pSingleton->RegisterLibrary(pTrb);
         pCtx->m_pUnk4->m_oUnk30.Unk7F240244(&pModel);
     }
 }

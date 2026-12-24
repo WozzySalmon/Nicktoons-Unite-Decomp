@@ -10,13 +10,13 @@ class TUnk7F035CA8;
 class TGUIWidget;
 
 // The object at AGUIRenderObject+0x38, most likely a TGUIScreen (its 0x144,
-// TGUIScreen::m_pPaintContinuation, is passed to TGUIScreen::Unk7F266CE8):
+// TGUIScreen::m_pPaintContinuation, is passed to TGUIScreen::Paint):
 // its shorts at 0x6c/0x6e divide the two floats written at 0x21c/0x220 of
 // the object at its 0xcc.
 class TUnk7F035288 {
 public:
-    void Unk7F266CE8(TGUIWidget *a_pWidget)
-        __asm__("Unk7F266CE8__10TGUIScreenP10TGUIWidget");
+    void Paint(TGUIWidget *a_pWidget)
+        __asm__("Paint__10TGUIScreenP10TGUIWidget");
 
     TUINT8 m_aUnk00[4];          // 0x0
     TUINT8 m_aUnk04[0x68];       // 0x4

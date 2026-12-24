@@ -76,7 +76,7 @@ void AShieldCalamitousPlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector
         return;
     TVector4 v = m_vTranslation;
     v.y = m_fUnk174 * lbl_80198384 + v.y;
-    p->Unk7F1ED9E0(v, a_pOut, a_pUnk);
+    p->Start(v, a_pOut, a_pUnk);
 }
 
 TFLOAT AShieldCalamitousPlankton::UnkStrippedNegOne() { return -1.0f; }

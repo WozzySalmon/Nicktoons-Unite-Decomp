@@ -29,7 +29,7 @@ extern TPString8 lbl_80196E44;
 // The name of the rats' shadow emitter.
 extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
 
-// The debris model names of each rat type (Unk7F1FF6C8 picks a row); the
+// The debris model names of each rat type (ThrowDebris picks a row); the
 // strings are in this file's .rodata.
 TUnk800B82B4 lbl_800B82B4[2] = {
     { { "mechdebris_01", "mechdebris_02", "mechdebris_03", "mechdebris_04" } },
@@ -54,10 +54,10 @@ TUnk7F1FE5D0::~TUnk7F1FE5D0()
 {
     lbl_80195DB0 = TNULL;
     lbl_80195DB4 = 0;
-    Unk7F1FEFFC();
+    Stop();
 }
 
-void TUnk7F1FE5D0::Unk7F1FE8A4(const TVector4 &a_rPosition, const TPString8 &a_rName1, const TPString8 &a_rName2,
+void TUnk7F1FE5D0::Start(const TVector4 &a_rPosition, const TPString8 &a_rName1, const TPString8 &a_rName2,
                                 const TString8 &a_rModel1, const TString8 &a_rModel2, TINT a_iUnk,
                                 const TVector4 &a_rColour, TFLOAT a_fUnk)
 {
@@ -121,12 +121,12 @@ void TUnk7F1FE5D0::Unk7F1FE8A4(const TVector4 &a_rPosition, const TPString8 &a_r
     m_fUnkA8 = a_fUnk * 10.0f;
     m_oUnk30.Unk7F1E9388(1.0f);
     m_pUnkB0 = TNULL;
-    Unk7F1FF6C8();
+    ThrowDebris();
 }
 
-void TUnk7F1FE5D0::Unk7F1FEDB0(TFLOAT a_fDeltaTime)
+void TUnk7F1FE5D0::Update(TFLOAT a_fDeltaTime)
 {
-    if (Unk7F1FEFCC() == TTRUE)
+    if (IsDone() == TTRUE)
         return;
 
     if (m_pUnkB0) {
@@ -154,15 +154,15 @@ void TUnk7F1FE5D0::Unk7F1FEDB0(TFLOAT a_fDeltaTime)
         pShadow->Unk7F1E907C(m_vec00, a_fDeltaTime);
 
     if (m_aModels[0])
-        Unk7F1FF118();
+        UpdateFlash();
     if (m_aModels[1])
-        Unk7F1FF2BC();
+        UpdateFireball();
     if (m_aModels[2])
-        Unk7F1FF488();
-    Unk7F1FF628(a_fDeltaTime);
+        UpdateRing();
+    UpdateShadow(a_fDeltaTime);
 }
 
-void TUnk7F1FE5D0::Unk7F1FEF84()
+void TUnk7F1FE5D0::UpdateBillboards()
 {
     for (TINT i = 0; i < 3; i++) {
         if (m_aModels[i])
@@ -170,12 +170,12 @@ void TUnk7F1FE5D0::Unk7F1FEF84()
     }
 }
 
-TBOOL TUnk7F1FE5D0::Unk7F1FEFCC() const
+TBOOL TUnk7F1FE5D0::IsDone() const
 {
     return m_aModels[0] == TNULL && m_aModels[1] == TNULL && m_aModels[2] == TNULL;
 }
 
-void TUnk7F1FE5D0::Unk7F1FEFFC()
+void TUnk7F1FE5D0::Stop()
 {
     for (TINT i = 0; i < 3; i++) {
         if (m_aModels[i]) {
@@ -198,14 +198,14 @@ void TUnk7F1FE5D0::Unk7F1FEFFC()
     m_pUnkB0 = TNULL;
 }
 
-void TUnk7F1FE5D0::Unk7F1FF110(void *a_pUnk)
+void TUnk7F1FE5D0::SetFollowed(void *a_pUnk)
 {
     m_pUnkB0 = static_cast<ANTWorldEntity *>(a_pUnk);
 }
 
 // The first model's squash and stretch: it widens over 0.132 seconds, then
 // over the next 0.33 seconds stretches and fades out.
-void TUnk7F1FE5D0::Unk7F1FF118()
+void TUnk7F1FE5D0::UpdateFlash()
 {
     TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
     TFLOAT fAlpha = 0.0f;
@@ -239,7 +239,7 @@ void TUnk7F1FE5D0::Unk7F1FF118()
 
 // The second model: it appears at 0.165 seconds, grows until 0.33, then
 // stretches and fades out until 0.825.
-void TUnk7F1FE5D0::Unk7F1FF2BC()
+void TUnk7F1FE5D0::UpdateFireball()
 {
     TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
     TFLOAT fAlpha = 0.0f;
@@ -272,7 +272,7 @@ void TUnk7F1FE5D0::Unk7F1FF2BC()
 
 // The third model: it appears at 0.33 seconds, grows until 0.495, keeps
 // growing for a second while it fades out, then the rat is done.
-void TUnk7F1FE5D0::Unk7F1FF488()
+void TUnk7F1FE5D0::UpdateRing()
 {
     TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
     TFLOAT fAlpha = 0.0f;
@@ -290,7 +290,7 @@ void TUnk7F1FE5D0::Unk7F1FF488()
             fAlpha = fT * 0.8f;
         } else if (m_fUnkA0 > 1.495f) {
             m_aModels[2]->SetVisible(0);
-            Unk7F1FEFFC();
+            Stop();
             return;
         } else {
             fAlpha = (m_fUnkA0 - 0.495f) * (0.0f - 0.8f) + 0.8f;
@@ -301,7 +301,7 @@ void TUnk7F1FE5D0::Unk7F1FF488()
     m_aModels[2]->m_vUnk20 = vScale;
 }
 
-void TUnk7F1FE5D0::Unk7F1FF628(TFLOAT a_fDeltaTime)
+void TUnk7F1FE5D0::UpdateShadow(TFLOAT a_fDeltaTime)
 {
     TFLOAT f = m_oUnk30.m_vColour.w;
     if (f == 0.0f)
@@ -331,7 +331,7 @@ static inline void SetDebrisThrower(AProjectileDebris *a_pDebris, ANTWorldEntity
 }
 
 // Throws ten pieces of debris of the prop's type from its position.
-void TUnk7F1FE5D0::Unk7F1FF6C8()
+void TUnk7F1FE5D0::ThrowDebris()
 {
     TINT iType = m_iUnk24;
     if (iType != -1) {

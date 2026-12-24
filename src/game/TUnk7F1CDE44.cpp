@@ -60,19 +60,19 @@ TUnk7F1CDE44::~TUnk7F1CDE44()
 
 void TUnk7F1CDE44::Unk01()
 {
-    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x168));
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x169), (void (*)(void *))Unk7F1CE474, &m_pSelf, TNULL,
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x168));
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x169), (void (*)(void *))Unk7F1CE474, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x163), (void (*)(void *))Unk7F1CE484, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x163), (void (*)(void *))Unk7F1CE484, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x16A), (void (*)(void *))Unk7F1CE494, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x16A), (void (*)(void *))Unk7F1CE494, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->Unk7F20F5DC(m_wszName, TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, 0.0f, -1.0f);
-    m_pMenu->Unk7F20F5DC(m_wszUnk98, TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, 0.0f, -1.0f);
-    m_pMenu->Unk7F210164(3, -1, 1);
-    m_pMenu->Unk7F210164(4, -1, 1);
+    m_pMenu->AddTextEntry(m_wszName, TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, 0.0f, -1.0f);
+    m_pMenu->AddTextEntry(m_wszUnk98, TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, 0.0f, -1.0f);
+    m_pMenu->SetEntryColour(3, -1, 1);
+    m_pMenu->SetEntryColour(4, -1, 1);
     TUnk8019565C38 *pLayout = TUnk8019565C::ms_pSingleton->m_pUnk38;
-    m_pMenu->Unk7F20F970(-1, pLayout->m_fUnk2C, pLayout->m_fUnk30, pLayout->m_fUnk34, 50.0f);
+    m_pMenu->LayOut(-1, pLayout->m_fUnk2C, pLayout->m_fUnk30, pLayout->m_fUnk34, 50.0f);
 
     m_pUnk124 = new TUnk7F20BF94(TUnk8019565C::ms_pSingleton->m_pUnk38->m_fSpacing);
     m_pUnk124->m_iUnk30 = m_pUnk124->m_iUnk2C = 4;
@@ -81,8 +81,8 @@ void TUnk7F1CDE44::Unk01()
     m_pMenu->m_pUnkC->GetDimensions(fWidth, fHeight);
     m_pUnk124->SetTransform(0.0f, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk38->m_fUnk28, 0.0f);
 
-    Unk7F1CB490(1);
-    Unk7F1CB594(1);
+    SetMenuMusic(1);
+    SetMenuPaused(1);
     TUnk80195698::ms_pSingleton->Unk7F026EB8(1, 1);
     TUnk7F1CAEC0::Unk01();
 }
@@ -115,13 +115,13 @@ TBOOL TUnk7F1CDE44::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 
 void TUnk7F1CDE44::Unk08(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
 
     switch (m_iUnk08) {
     case 0:
-        Unk7F1CB490(0);
-        Unk7F1CB594(0);
+        SetMenuMusic(0);
+        SetMenuPaused(0);
         TUnk80195710::ms_pSingleton->Unk7F03A5C8();
         m_pState->Unk7F1CAAAC();
         SwitchTo(TNULL);

@@ -20,8 +20,8 @@ public:
     virtual void Unk15(TFLOAT a_fAlpha);
     virtual TFLOAT Unk16();
 
-    void Unk7F20E338(TFLOAT a_fWidth, TFLOAT a_fHeight);
-    void Unk7F20E35C(T2GUITextureSection *a_pMaterial);
+    void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight);
+    void SetPicture(T2GUITextureSection *a_pMaterial);
 
     T2GUIRectangle m_oPicture; // 0xB4
 };

@@ -48,11 +48,11 @@ class TUnk80195870 : public TUnk80195870Singleton {
 public:
     TUnk80195870();
     ~TUnk80195870();
-    void Unk7F05A07C() __asm__("fn_7F05A07C");
-    void Unk7F059E74() __asm__("fn_7F059E74");
+    void UpdateMeshes() __asm__("fn_7F05A07C");
+    void ClearItems() __asm__("fn_7F059E74");
     void Unk7F05A22C();
-    TUnk80195870Entry *Unk7F05A23C(const TString8 &a_rName) __asm__("fn_7F05A23C");
-    TUnk80195870Entry *Unk7F05A2F0(TINT a_iKey);
+    TUnk80195870Entry *FindOrLoadModel(const TString8 &a_rName) __asm__("fn_7F05A23C");
+    TUnk80195870Entry *FindEntry(TINT a_iKey);
 
     T2SList<T2GenericSList::Node> m_oList4; // 0x4
     T2Array<TUnk80195870Entry, 100> m_aEntries; // 0x8
@@ -62,9 +62,9 @@ public:
 
 
     // fn_7F059F60 takes the model's name (r4) and the mesh to set up (r5).
-    TBOOL Unk7F059F60(const TString8 *a_pName, TUnk7F059C10 *a_pNode);
-    void Unk7F05A320(const TPlane *a_pPlanes, TINT a_iNumPlanes) __asm__("fn_7F05A320");
-    void Unk7F059FB8(TUnk7F059C10 *a_pNode) __asm__("fn_7F059FB8");
+    TBOOL RegisterMesh(const TString8 *a_pName, TUnk7F059C10 *a_pNode);
+    void CullItems(const TPlane *a_pPlanes, TINT a_iNumPlanes) __asm__("fn_7F05A320");
+    void RemoveMesh(TUnk7F059C10 *a_pNode) __asm__("fn_7F059FB8");
 };
 
 inline TUnk80195870Singleton::TUnk80195870Singleton() { TUnk80195870::ms_pSingleton = static_cast<TUnk80195870 *>(this); }

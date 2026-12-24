@@ -42,7 +42,7 @@ void APropGlowStatic::ProcessParams(AEntityParams *a_pProperties)
 
     TFLOAT fGlow = m_fUnk128 + pGlow->m_fUnk8;
     TMath::Clip(fGlow, 0.05f, 1.0f);
-    m_oUnkD0.Unk7F059D54(fGlow);
+    m_oUnkD0.SetUpMeshOpacity(fGlow);
 }
 
 void APropGlowStatic::Tick(TFLOAT a_fDelta)
@@ -52,7 +52,7 @@ void APropGlowStatic::Tick(TFLOAT a_fDelta)
 
     TFLOAT fGlow = m_fUnk128 + pGlow->m_fUnk8;
     TMath::Clip(fGlow, 0.05f, 1.0f);
-    m_oUnkD0.Unk7F059D94(fGlow);
+    m_oUnkD0.SetMeshOpacity(fGlow);
     AWorldPropStatic::Tick(a_fDelta);
 }
 

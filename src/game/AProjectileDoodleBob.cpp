@@ -67,7 +67,7 @@ AProjectileDoodleBob::~AProjectileDoodleBob()
         m_pAnim40 = TNULL;
     }
     if (m_pUnk88) {
-        TUnk7F12AB84::ms_pSingleton->Unk7F12AD24(m_pUnk88);
+        TUnk7F12AB84::ms_pSingleton->ReturnDoodle(m_pUnk88);
         m_pUnk88 = TNULL;
     }
 }
@@ -246,7 +246,7 @@ void AProjectileDoodleBob::Unk06()
         oModel->SetVisible(0);
     }
     if (m_pUnk88)
-        TUnk7F12AB84::ms_pSingleton->Unk7F12AD24(m_pUnk88);
+        TUnk7F12AB84::ms_pSingleton->ReturnDoodle(m_pUnk88);
     m_pUnk88 = TNULL;
     AProjectile::Unk06();
 }
@@ -278,7 +278,7 @@ void AProjectileDoodleBob::AddGravity(TVector4 &a_rVelocity, TFLOAT a_fAccelerat
 
 void AProjectileDoodleBob::SpawnDoodle()
 {
-    m_pUnk88 = TUnk7F12AB84::ms_pSingleton->Unk7F12ACFC();
+    m_pUnk88 = TUnk7F12AB84::ms_pSingleton->TakeDoodle();
     m_pUnk88->m_pOwner = this;
     m_pUnk88->Unk7F12A244(m_vUnk90);
     m_pUnk88->Unk7F129C84();

@@ -36,7 +36,7 @@ TUnk7F21863C::TUnk7F21863C()
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScale = fWidth * TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk28;
     m_pUnkB8 = new TUnk7F038DD8();
-    m_pUnkB8->Unk7F038E74(m_pFont, (const TWCHAR *)L"", fScale);
+    m_pUnkB8->SetUpText(m_pFont, (const TWCHAR *)L"", fScale);
     m_pUnkB8->SetEnabled(1);
     m_pUnkB8->SetAttachment(4, 4);
     m_pUnk9C->AddChildTail(m_pUnkB8);

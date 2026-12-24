@@ -158,7 +158,7 @@ TBOOL PPropertyWriter::Put(const PPropertyValue &a_rcValue, TINT a_iIndent)
     const TClass *pType = a_rcValue.GetType();
 
     if (pType == PPropertyValue::TYPE_INT)
-        return Unk7F28D9CC(a_rcValue.GetInteger());
+        return PutInt(a_rcValue.GetInteger());
 
     if (pType == PPropertyValue::TYPE_UINT32)
         return Put(a_rcValue.GetUINT32());
@@ -285,7 +285,7 @@ TBOOL PPropertyWriter::Put(const TString8 &a_rcString)
     return TTRUE;
 }
 
-TBOOL PPropertyWriter::Unk7F28D9CC(TINT a_iValue)
+TBOOL PPropertyWriter::PutInt(TINT a_iValue)
 {
     return BufferCPrintf("%d", a_iValue) >= 0;
 }

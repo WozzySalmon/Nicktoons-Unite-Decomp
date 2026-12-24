@@ -1107,7 +1107,7 @@ void TGUIWidget::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pO
         m_pParent->NotifyDescendantRemoved(a_pWidget, a_pOldParent);
 }
 
-void TGUIWidget::NotifyFocusLost(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) { GetScreen()->Unk7F26734C(this); }
+void TGUIWidget::NotifyFocusLost(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) { GetScreen()->ReleaseFocus(this); }
 
 void TGUIWidget::NotifyFocusGained(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) {}
 

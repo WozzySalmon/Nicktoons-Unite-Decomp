@@ -25,11 +25,11 @@ public:
     virtual void Unk09();
     virtual void Unk10();
 
-    void Unk7F1CEB78();
-    void Unk7F1CEC30();
+    void CreateBackground();
+    void CreateTextBox();
     // Shows a message (with the front end's input map pushed).
-    void Unk7F1CEDF4(const TWCHAR *a_wszText);
-    void Unk7F1CEF7C(TINT a_bShow);
+    void ShowMessage(const TWCHAR *a_wszText);
+    void ShowBox(TINT a_bShow);
 
     TINT m_iUnk120;                // 0x120
     T2GUIRectangle *m_pUnk124;       // 0x124: the backdrop picture
@@ -46,7 +46,7 @@ public:
     virtual ~TUnk7F1CE4A4();
 
     // Shows a message and a hint in the text box.
-    void Unk7F1CE6C4(const TWCHAR *a_wszText, const TWCHAR *a_wszHint);
+    void ShowMessageWithHint(const TWCHAR *a_wszText, const TWCHAR *a_wszHint);
 
     TUnk7F214FF0 *m_pUnk138;       // 0x138
     TUnk7F21A4EC *m_pUnk13C;       // 0x13C
@@ -61,7 +61,7 @@ public:
     virtual ~TUnk7F1CE810();
 
     // Shows a message and a character's picture (none for 0).
-    void Unk7F1CE928(const TWCHAR *a_wszText, TINT a_iCharacter) __asm__("fn_7F1CE928");
+    void ShowCharacterMessage(const TWCHAR *a_wszText, TINT a_iCharacter) __asm__("fn_7F1CE928");
 
     T2GUIRectangle *m_pUnk138; // 0x138
 };

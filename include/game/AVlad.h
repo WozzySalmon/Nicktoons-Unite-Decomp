@@ -40,18 +40,18 @@ public:
     virtual void SetFrozen(TINT a_iUnk); // slot 156
     virtual TINT IsKnockedDown(); // slot 158
     virtual TFLOAT Unk7F0C3D00(); // slot 179
-    virtual void Unk7F0EEAF0(); // slot 180
+    virtual void FindPoints(); // slot 180
 
-    void Unk7F0EF1FC();
-    void Unk7F0EF4A4(TINT a_iState);
-    void Unk7F0EF8E8(TFLOAT a_fDeltaTime);
-    void Unk7F0EFA14();
+    void UpdatePhase();
+    void SetPhase(TINT a_iState);
+    void UpdateHandEffect(TFLOAT a_fDeltaTime);
+    void FireAtTarget();
     // The current target (from the list at 0x480 or the behaviour's slot 21).
-    ANTCharEntity *Unk7F0F04B0();
-    void Unk7F0F0EF8();
-    void Unk7F0F10B4();
-    void Unk7F0F12C0();
-    TFLOAT Unk7F0F12F0();
+    ANTCharEntity *GetCurrentTarget();
+    void SummonMinions();
+    void ChoosePosition();
+    void StopHelperEffect();
+    TFLOAT GetAttackDelay();
 
 
     AShieldVlad *m_pShield410;          // 0x410

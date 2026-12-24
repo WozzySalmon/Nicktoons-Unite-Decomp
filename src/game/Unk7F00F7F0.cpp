@@ -96,7 +96,7 @@ void TUnk7F00F7F0::Unk06(TFLOAT a_fDeltaTime)
 
 void TUnk7F00F7F0::Unk01()
 {
-    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0xF6));
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0xF6));
     TUnk7F00E674::Unk01();
 }
 

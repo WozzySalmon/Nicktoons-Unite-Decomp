@@ -104,7 +104,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
     oBar.m_uiColour = a_pRecord->m_uiUnk28;
     oBar.m_fWidth = a_pRecord->m_fUnk30;
     oBar.m_fHeight = fHeight;
-    Unk7F211560(&oBar);
+    CreatePicture(&oBar);
     m_pUnkB4 = TStringManager::String16Duplicate(a_pRecord->m_wszLabel, -1);
     m_fUnk8C = a_pRecord->m_fUnk14;
 
@@ -187,7 +187,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
         oText.m_uiUnk1C = a_pRecord->m_uiUnk20;
         oText.m_fUnk0C = a_pRecord->m_fUnk44;
         oText.m_fUnk10 = a_pRecord->m_fScale;
-        m_pUnk70->Unk7F211828(&oText);
+        m_pUnk70->Create(&oText);
         m_pUnk70->SetAttachment(3, 3);
         m_pUnk70->SetDimensions(oText.m_fUnk24 * a_pRecord->m_fScale, a_pRecord->m_pFont->GetLineHeight());
     }
@@ -213,7 +213,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
         oText.m_uiUnk1C = a_pRecord->m_uiUnk20;
         oText.m_fUnk0C = a_pRecord->m_fUnk44;
         oText.m_fUnk10 = a_pRecord->m_fScale;
-        m_pUnk74->Unk7F211828(&oText);
+        m_pUnk74->Create(&oText);
         m_pUnk74->SetAttachment(5, 5);
         m_pUnk74->SetDimensions(oText.m_fUnk24 * a_pRecord->m_fScale, a_pRecord->m_pFont->GetLineHeight());
     }
@@ -242,7 +242,7 @@ void TUnk7F213EE8::Unk11()
     m_pUnk70->Unk11();
     m_pUnk74->Unk11();
     m_pUnk7C->m_oPicture.m_iUnk3C = m_iUnkAC;
-    m_pUnk74->Unk7F211A80(1);
+    m_pUnk74->SetChosen(1);
 }
 
 
@@ -250,7 +250,7 @@ void TUnk7F213EE8::Unk12()
 {
     m_iUnk90 = 0;
     m_pUnk7C->m_oPicture.m_iUnk3C = m_iUnkB0;
-    m_pUnk74->Unk7F211A80(0);
+    m_pUnk74->SetChosen(0);
     m_pUnk70->Unk12();
     m_pUnk74->Unk12();
     TUnk7F211480::Unk12();
@@ -282,17 +282,17 @@ TINT TUnk7F213EE8::Unk14(const TUINT32 *a_puiFlags)
 {
     switch (*a_puiFlags) {
     case 4:
-        Unk7F214DA4(0);
+        Step(0);
         break;
     case 8:
-        Unk7F214DA4(1);
+        Step(1);
         break;
     }
     return TUnk7F038B90::Unk14(a_puiFlags);
 }
 
 
-void TUnk7F213EE8::Unk7F214DA4(TINT a_iDirection)
+void TUnk7F213EE8::Step(TINT a_iDirection)
 {
     if (m_pUnk7C) {
         TFLOAT *pfPos = &m_pUnk7C->m_oTransform.m_aVectors[0].x;
@@ -313,28 +313,28 @@ void TUnk7F213EE8::Unk7F214DA4(TINT a_iDirection)
         TMath::Clip(fNewX, m_fUnk9C, m_fUnkA0);
         TMath::Clip(m_fValue, 0.0f, 1.0f);
         m_pUnk7C->SetTransform(fNewX, fY, 0.0f);
-        Unk7F214F24();
+        UpdateValueText();
     }
 }
 
 
-void TUnk7F213EE8::Unk7F214E84(TFLOAT a_fValue)
+void TUnk7F213EE8::PlaceKnob(TFLOAT a_fValue)
 {
     m_pUnk7C->SetTransform(a_fValue * m_fUnk94 + m_fUnk9C, m_pUnk7C->m_oTransform.m_aVectors[2].y, 0.0f);
 }
 
 
-void TUnk7F213EE8::Unk7F214EC4(TFLOAT a_fValue)
+void TUnk7F213EE8::SetValue(TFLOAT a_fValue)
 {
     TFLOAT fValue = a_fValue;
     TMath::Clip(fValue, 0.0f, 1.0f);
     m_fValue = fValue;
-    Unk7F214E84(fValue);
-    Unk7F214F24();
+    PlaceKnob(fValue);
+    UpdateValueText();
 }
 
 
-void TUnk7F213EE8::Unk7F214F24()
+void TUnk7F213EE8::UpdateValueText()
 {
     Unk7F0124B0(m_wszValue, 0x40, 0x117, PPropertyValue(TMath::Round(m_fValue * 100.0f)));
     m_pUnk74->SetText(m_wszValue);

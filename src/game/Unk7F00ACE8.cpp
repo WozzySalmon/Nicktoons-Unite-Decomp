@@ -23,11 +23,11 @@ void TUnk7F00ACE8::Unk01()
     }
 
     TUnk7F038B90 *pEntry;
-    pEntry = m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x103), Unk7F00AFA4, &m_aEntries[1], 0, -1.0f, -1.0f);
+    pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x103), Unk7F00AFA4, &m_aEntries[1], 0, -1.0f, -1.0f);
     pEntry->SetEnabled(TTRUE);
-    pEntry = m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x101), Unk7F00AFA4, &m_aEntries[2], 0, -1.0f, -1.0f);
+    pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x101), Unk7F00AFA4, &m_aEntries[2], 0, -1.0f, -1.0f);
     pEntry->SetEnabled(TTRUE);
-    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+    m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     TUnk7F00B270::Unk01();
 }
@@ -42,7 +42,7 @@ void TUnk7F00ACE8::Unk02()
 
 void TUnk7F00ACE8::Unk06(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
 
     switch (m_iUnk08) {

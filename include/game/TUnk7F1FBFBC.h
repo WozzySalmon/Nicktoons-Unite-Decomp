@@ -19,13 +19,13 @@ public:
     TUnk7F1FBFBC();
     virtual ~TUnk7F1FBFBC();
 
-    void Unk7F1FBC1C(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2);
-    void Unk7F1FBC74(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3);
-    void Unk7F1FBD28(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3);
-    void Unk7F1FBD74(TFLOAT a_fDeltaTime);
-    ACrystalIce *Unk7F1FBEB4();
-    ACrystalFire *Unk7F1FBF64();
-    ACrystalFireCrack *Unk7F1FBF90();
+    void SpawnIce(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2);
+    void SpawnFire(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3);
+    void SpawnFireCrack(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3);
+    void Update(TFLOAT a_fDeltaTime);
+    ACrystalIce *FindFreeIce();
+    ACrystalFire *FindFreeFire();
+    ACrystalFireCrack *FindFreeFireCrack();
 
     ACrystalIce *m_apUnk04[0x60];        // 0x04
     ACrystalFire *m_apUnk184[0x20];      // 0x184

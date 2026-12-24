@@ -276,7 +276,7 @@ ACalamitous::ACalamitous()
     m_oUnk560.m_pUnk2E0 = (TUINT8 *)pChar;
 
     AEnemyBoss::Reset(1);
-    m_pUnk404->Unk7F0181B0(0);
+    m_pUnk404->ShowElement(0);
     m_strUnk8 = "CalamitousBoss";
     m_apTurret[0]->Unk7F23A134("CalamitousB1");
     m_apTurret[1]->Unk7F23A134("CalamitousB2");
@@ -400,7 +400,7 @@ void ACalamitous::Tick(TFLOAT a_fDeltaTime)
         return;
 
     m_fUnk418 -= a_fDeltaTime;
-    ((TUnk7F0958F0 *)&m_aUnk304[0xC])->Unk7F095B2C(a_fDeltaTime);
+    ((TUnk7F0958F0 *)&m_aUnk304[0xC])->UpdateSlots(a_fDeltaTime);
     if (GetState() == 0xA1 || GetState() == 0xA9 || GetState() == 0xA2)
         UpdateFacing(a_fDeltaTime);
     if (GetState() == 0xA6 || GetState() == 0xA7 || GetState() == 0xA8 ||

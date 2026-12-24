@@ -17,9 +17,9 @@ public:
     virtual ~TUnk7F0C8CD0();
 
     // Hands out the next toy in turn if it is free (TNULL if not).
-    APropBreakable *Unk7F0C8F38();
+    APropBreakable *TakeToy();
     // Takes a toy back.
-    void Unk7F0C8F8C(APropBreakable *a_pProp);
+    void ReturnToy(APropBreakable *a_pProp);
 
     // 0x0: the empty TSingleton base still takes 4 bytes
     TUINT32 m_iUnk04;                // 0x04

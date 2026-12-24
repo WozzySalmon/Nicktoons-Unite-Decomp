@@ -73,7 +73,7 @@ AModelInstance *TUnk7F05EF50::Unk7F05F25C(const TString8 &a_rName)
 
 AModelInstance *TUnk7F05EF50::Unk7F05F37C(TUnk7F05ABDC *a_pEntry)
 {
-    TRef<AModelInstance> oModel = a_pEntry->Unk7F05B10C();
+    TRef<AModelInstance> oModel = a_pEntry->CreateInstance();
     return oModel;
 }
 
@@ -170,7 +170,7 @@ TBOOL TUnk7F05EF50::Unk7F05F9DC()
         pNode = it;
         it++;
         if (pNode->m_oJob.m_bIsFinished != 0) {
-            pNode->m_pEntry->Unk7F05AF0C();
+            pNode->m_pEntry->UpdateCollision();
             pNode->m_pEntry = TNULL;
             m_oActive.Erase(pNode);
             m_oFree.PushBack(pNode);
@@ -227,10 +227,10 @@ void TUnk7F05EF50::Unk7F05FD70(TFLOAT a_fUnk)
     oEnd = m_oModels.End();
     while (it != oEnd) {
         if (it->m_Second->m_iUnk4C == 0)
-            it->m_Second->Unk7F05B5C0(a_fUnk);
+            it->m_Second->UpdateInstances(a_fUnk);
         ++it;
     }
-    lbl_80195844->Unk7F05393C();
+    lbl_80195844->UpdateModels();
 }
 
 void TUnk7F05EF50::Unk7F05FE2C()
@@ -242,14 +242,14 @@ void TUnk7F05EF50::Unk7F05FE2C()
     while (it != oEnd) {
         TUnk7F05ABDC *pEntry = it->m_Second;
         if (pEntry->m_iUnk4C == 0 && pEntry->m_iUnk48 == 1)
-            pEntry->Unk7F05B68C();
+            pEntry->RenderInstances();
         ++it;
     }
     it = m_oModels.Begin();
     while (it != oEnd) {
         TUnk7F05ABDC *pEntry = it->m_Second;
         if (pEntry->m_iUnk4C == 0 && pEntry->m_iUnk48 == 0)
-            pEntry->Unk7F05B68C();
+            pEntry->RenderInstances();
         ++it;
     }
 }

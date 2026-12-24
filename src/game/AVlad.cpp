@@ -107,7 +107,7 @@ AVlad::AVlad()
     m_iUnk424 = GetModel(this)->GetBone(TString8("c_l_hand"));
     m_pUnk4AC = new TUnk7F1E5D34(this, -1.2f);
     SetHudElement((TUnk7F01C4FC *)new TUnk7F01F00C(static_cast<ANTCharEntity *>(this)));
-    Unk7F0EEAF0();
+    FindPoints();
     if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(0xF) <= 3)
         TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0xF, 4);
     Unk7F0C37D0();
@@ -126,7 +126,7 @@ AVlad::~AVlad()
         delete m_pUnk4AC;
 }
 
-void AVlad::Unk7F0EEAF0()
+void AVlad::FindPoints()
 {
     TString8 oName;
     for (TINT i = 0; i < 4; i++) {
@@ -173,8 +173,8 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
 
     m_pUnk4AC->Unk7F1E621C(a_fDeltaTime);
     m_pShield410->Tick(a_fDeltaTime);
-    Unk7F0EF8E8(a_fDeltaTime);
-    Unk7F0EF1FC();
+    UpdateHandEffect(a_fDeltaTime);
+    UpdatePhase();
     AEnemyBoss::Tick(a_fDeltaTime);
 
     if (m_iUnk498 == 6) {
@@ -221,36 +221,36 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
     pFists->Unk7F1E9F34(a_fDeltaTime);
 }
 
-void AVlad::Unk7F0EF1FC()
+void AVlad::UpdatePhase()
 {
     if (GetState() == 0x83 && m_pShield410->IsUp() != 0) {
         m_pShield410->Lower();
     } else if (m_iUnk498 == 0) {
         m_vUnk450 = m_vTranslation;
-        Unk7F0EF4A4(2);
+        SetPhase(2);
         if (m_pShield410->IsUp() == 0)
             m_pShield410->Raise();
     } else if (m_iUnk414 != 1 && m_fUnk434 < 0.0f) {
         switch (m_iUnk498) {
         case 2:
         case 8:
-            Unk7F0EF4A4(3);
+            SetPhase(3);
             break;
         case 4:
             if ((TFLOAT)m_iUnk180 > (TFLOAT)m_iUnk17C * 0.5f)
-                Unk7F0EF4A4(1);
+                SetPhase(1);
             else
-                Unk7F0EF4A4(5);
+                SetPhase(5);
             break;
         case 6:
-            Unk7F0EF4A4(7);
+            SetPhase(7);
             FindComponent<AVladSchedule>()->StartSchedule(0x50);
             break;
         }
     }
 }
 
-void AVlad::Unk7F0EF4A4(TINT a_iState)
+void AVlad::SetPhase(TINT a_iState)
 {
     if (a_iState == 2)
         SetHalfSize(TVector4(1.2f, 1.2f, 1.2f, 1.0f));
@@ -305,7 +305,7 @@ TFLOAT AVlad::Unk7F0C3D00()
     return 0.0f;
 }
 
-void AVlad::Unk7F0EF8E8(TFLOAT a_fDeltaTime)
+void AVlad::UpdateHandEffect(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (GetState() == 0x4F) {
@@ -322,7 +322,7 @@ void AVlad::Unk7F0EF8E8(TFLOAT a_fDeltaTime)
     }
 }
 
-void AVlad::Unk7F0EFA14()
+void AVlad::FireAtTarget()
 {
     if (GetState() != 0x4F && m_oComponents.m_pUnk14->m_iUnk10 == 0)
         return;
@@ -411,7 +411,7 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         if (a_iUnk >= 0x1D && a_iUnk <= 0x1F && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iUnkCC) {
             m_iUnk42C += Unk7F0768D4(a_iUnk);
             if (m_iUnk42C >= g_pUnk80195B1C->m_pUnkC->m_iUnkCC) {
-                Unk7F0EF4A4(8);
+                SetPhase(8);
                 return;
             }
         }
@@ -423,7 +423,7 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         if (Unk7F0803B8()) {
             m_iUnk414 = 1;
             if (m_iUnk498 != 1)
-                Unk7F0EF4A4(1);
+                SetPhase(1);
         }
         if (m_iUnk498 == 4) {
             m_iUnk414 = 1;
@@ -439,7 +439,7 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-ANTCharEntity *AVlad::Unk7F0F04B0()
+ANTCharEntity *AVlad::GetCurrentTarget()
 {
     if (m_iUnk430 >= m_oVec480.Size())
         m_iUnk430 = 0;
@@ -476,7 +476,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         if (GetState() == 0x52) {
             m_iUnk414 = 0;
             if (m_iUnk498 == 5) {
-                Unk7F0EF4A4(6);
+                SetPhase(6);
                 return;
             }
             Unk7F07F678(0);
@@ -484,14 +484,14 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
             pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
             if (m_iUnk498 == 1)
-                Unk7F0EF4A4(2);
+                SetPhase(2);
             else if (m_iUnk498 == 3)
-                Unk7F0EF4A4(4);
+                SetPhase(4);
         } else if (GetState() == 0x51) {
             if (m_pShield410->IsUp() != 0)
                 m_pShield410->Lower();
         } else if (GetState() == 0x4E) {
-            Unk7F0F0EF8();
+            SummonMinions();
         } else if (GetState() == 0x53) {
             Unk7F07F678(0);
             Unk7F07F5BC(0);
@@ -499,9 +499,9 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
             TVector4 vDestination = m_vUnk450;
             if (Unk7F0C3818(vDestination, 8.0f) > 0.2f)
-                Unk7F0EF4A4(2);
+                SetPhase(2);
             else
-                Unk7F0EF4A4(3);
+                SetPhase(3);
         }
     } else if (pFrame->m_strName == TUnk7F0EE51CStrings::ms_strMode) {
         if (GetState() == 0x52) {
@@ -512,7 +512,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             Unk7F07F678(0);
         }
     } else if (pFrame->m_strName == TUnk7F0EE51CStrings::ms_strShoot) {
-        Unk7F0EFA14();
+        FireAtTarget();
     } else if (pFrame->m_strName == s_strVladFastMissileFire.m_oString) {
         m_oUnk4B0.Unk7F1E9C44();
     } else if (pFrame->m_strName == s_strVladFastMissileStopFiring.m_oString) {
@@ -523,7 +523,7 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
 void AVlad::PlayStateAnimation(TINT a_iState)
 {
     if (a_iState != 0x50)
-        Unk7F0F12C0();
+        StopHelperEffect();
 
     switch (a_iState) {
     case 0x53:
@@ -552,11 +552,11 @@ void AVlad::PlayStateAnimation(TINT a_iState)
             m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strVladCluster);
         m_iUnk418 = 0;
         AAnimatableObject *pAnim = m_pAnimD0;
-        pAnim->SetAnimationSpeed(TUnk7F0EE51CStrings::ms_strVladCluster, Unk7F0F12F0());
+        pAnim->SetAnimationSpeed(TUnk7F0EE51CStrings::ms_strVladCluster, GetAttackDelay());
         break;
     }
     case 0x52:
-        Unk7F0F10B4();
+        ChoosePosition();
         if (m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strPhaseIn) == 0)
             m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strPhaseIn);
         break;
@@ -621,10 +621,10 @@ void AVlad::Reset(TINT a_iUnk)
     pSchedule->StartSchedule(1);
 }
 
-void AVlad::Unk7F0F0EF8()
+void AVlad::SummonMinions()
 {
     TINT iBest = 0;
-    for (TINT i = ((AVladBehaviour *)m_oComponents.m_pBehaviour)->Unk7F0F1A54();
+    for (TINT i = ((AVladBehaviour *)m_oComponents.m_pBehaviour)->CountEnemiesNear();
          i < 4; i++) {
         // The summon point farthest from the players.
         TFLOAT fMax = 0.0f;
@@ -647,7 +647,7 @@ void AVlad::Unk7F0F0EF8()
     Unk7F0C3BC8(0x266, TUnk80195718::ms_pSingleton->m_pUnk14->m_iUnk0C);
 }
 
-void AVlad::Unk7F0F10B4()
+void AVlad::ChoosePosition()
 {
     switch (m_iUnk498) {
     case 1: {
@@ -690,14 +690,14 @@ void AVlad::UpdateVisibility(void *a_pUnk, TINT a_iCount)
     m_oUnk4B0.Unk7F1EA844();
 }
 
-void AVlad::Unk7F0F12C0()
+void AVlad::StopHelperEffect()
 {
     TUnk7F1E939C *pHelper = &m_oUnk4B0;
     if (pHelper->m_iUnk3C != 0)
         pHelper->Unk7F1E9EB0();
 }
 
-TFLOAT AVlad::Unk7F0F12F0()
+TFLOAT AVlad::GetAttackDelay()
 {
     if (m_iUnk180 >= m_iUnk17C)
         return g_pUnk80195B1C->m_pUnkC->m_fUnkA8;

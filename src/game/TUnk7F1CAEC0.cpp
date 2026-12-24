@@ -99,7 +99,7 @@ void TUnk7F1CAEC0::Unk01()
     }
 
     if (Unk12())
-        Unk7F1CB7D0();
+        UpdateScrollText();
 }
 
 void TUnk7F1CAEC0::SwitchTo(TUnk7F1CAEC0 *a_pNext)
@@ -152,7 +152,7 @@ TBOOL TUnk7F1CAEC0::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
     return m_pMenu == TNULL ? TFALSE : m_pMenu->ProcessInput(a_pEvent);
 }
 
-void TUnk7F1CAEC0::Unk7F1CB490(TINT a_iOn)
+void TUnk7F1CAEC0::SetMenuMusic(TINT a_iOn)
 {
     if (a_iOn == 1) {
         TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
@@ -166,7 +166,7 @@ void TUnk7F1CAEC0::Unk7F1CB490(TINT a_iOn)
     }
 }
 
-void TUnk7F1CAEC0::Unk7F1CB594(TINT a_iOn)
+void TUnk7F1CAEC0::SetMenuPaused(TINT a_iOn)
 {
     if (a_iOn == 1) {
         ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 1);
@@ -179,20 +179,20 @@ void TUnk7F1CAEC0::Unk7F1CB594(TINT a_iOn)
     }
 }
 
-void TUnk7F1CAEC0::Unk7F1CB7D0()
+void TUnk7F1CAEC0::UpdateScrollText()
 {
     if (m_pMenu != TNULL) {
         TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
         TUnk7F2103A4 oData;
         TUnk7F2103A4 *pData = &oData;
-        Unk7F2039CC(m_iUnk118, pData);
+        GetMenuText(m_iUnk118, pData);
         TUnk7F2103A4 oCopy = *pData;
-        m_pMenu->Unk7F2103A4(&oCopy);
+        m_pMenu->SetScrollText(&oCopy);
         TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
     }
 }
 
-void TUnk7F1CAEC0::Unk7F1CB8A8(TINT a_iNumItems)
+void TUnk7F1CAEC0::RebuildMenu(TINT a_iNumItems)
 {
     if (m_pMenu)
         delete m_pMenu;
@@ -209,7 +209,7 @@ void TUnk7F1CAEC0::Unk7F1CB8A8(TINT a_iNumItems)
     pRoot->AddChildTail(m_pElement);
     const TFLOAT fScale = 1.0f;
     m_pMenu = new TUnk7F20EFA4(a_iNumItems, m_pElement, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
-    m_pMenu->Unk7F20F5D0(0.9f, fScale);
+    m_pMenu->SetMargins(0.9f, fScale);
 }
 
 void TUnk7F1CAEC0::Unk05(const TInputInterface::InputEvent *a_pEvent)

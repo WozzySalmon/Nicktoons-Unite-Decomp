@@ -17,12 +17,12 @@ public:
     AWeaponDoodleBob();
     virtual ~AWeaponDoodleBob();
 
-    virtual TINT Unk7F18BA04();
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F18BA10(const TVector4 &a_rDirection, TBOOL a_bUnk);
-    virtual void Unk7F18BA14(void *a_pEntity);
-    virtual void Unk7F18BA1C();
-    virtual void Unk7F18F3D0();
+    virtual TINT GetWeaponType();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Fire(const TVector4 &a_rDirection, TBOOL a_bUnk);
+    virtual void SetOwner(void *a_pEntity);
+    virtual void StopCharge();
+    virtual void StartCharge();
 
     TFLOAT m_fUnk10; // 0x10
     TINT m_iUnk14;   // 0x14: 0 before a throw, 1 while it flies, 2 when spent
@@ -32,6 +32,6 @@ public:
 
 // GCC (with -fno-weak) emits a copy of this inline virtual function in the
 // unit that writes the class's vtable, after the static initialiser.
-inline TINT AWeaponDoodleBob::Unk7F18BA04() { return 6; }
+inline TINT AWeaponDoodleBob::GetWeaponType() { return 6; }
 
 #endif

@@ -53,7 +53,7 @@ void TUnk7F00AFB8::Unk06(TFLOAT a_fDeltaTime)
 
 void TUnk7F00AFB8::Unk01()
 {
-    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x11C));
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x11C));
     TUnk7F00E674::Unk01();
 }
 

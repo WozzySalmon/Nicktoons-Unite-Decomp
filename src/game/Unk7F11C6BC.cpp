@@ -35,7 +35,7 @@
 #include "toshi/TVector4.h"
 
 extern T2GlobalAllocator lbl_80197624;
-extern TINT Unk7F19C85C(const char *a_szName) __asm__("fn_7F19C85C");
+extern TINT GetSprayType(const char *a_szName) __asm__("fn_7F19C85C");
 extern void Unk7F1CAAEC(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 extern TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
 
@@ -317,14 +317,14 @@ void AAbilityPod::Unk7F11FFF4()
     const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iUnk1B8);
 
     AAbilityPodHints::Iterator it = m_oHints.FindKey(m_iUnk174);
-    pUnk5C->Unk7F1CE6C4(pText, it->m_Value);
+    pUnk5C->ShowMessageWithHint(pText, it->m_Value);
 }
 
 void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
 {
     const char *pAbility;
     a_pProperties->Unk7F06A0F4(pAbility, "Ability");
-    m_iUnk174 = Unk7F19C85C(pAbility);
+    m_iUnk174 = GetSprayType(pAbility);
     m_iUnk190 = TUnk80195C40::Unk7F196500(m_iUnk174);
 
     const char *pHint;
@@ -377,8 +377,8 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
     if ((m_ucUnkB8 & 0x10) || m_iUnk170 == 0) {
-        m_oUnk268.Unk7F1F6ED4(a_fDeltaTime);
-        m_oUnk27C.Unk7F1F6ED4(a_fDeltaTime);
+        m_oUnk268.Update(a_fDeltaTime);
+        m_oUnk27C.Update(a_fDeltaTime);
         m_fUnk18C += a_fDeltaTime;
         m_fUnk198 += a_fDeltaTime;
 

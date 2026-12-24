@@ -14,16 +14,16 @@ TUnk7F038698::~TUnk7F038698()
 {
 }
 
-void TUnk7F038698::Unk7F038730(TUnk7F038B90 *a_pEntry)
+void TUnk7F038698::AddEntry(TUnk7F038B90 *a_pEntry)
 {
     if (m_pUnkB4 != TNULL)
-        a_pEntry->Unk7F038C40(m_pUnkB4);
+        a_pEntry->LinkAfter(m_pUnkB4);
     else
         m_pUnkB4 = a_pEntry;
     AddChildTail(a_pEntry);
 }
 
-void TUnk7F038698::Unk7F038784(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
+void TUnk7F038698::LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
 {
     TFLOAT fY = a_fTop;
     m_fUnk34 = 0.0f;
@@ -44,14 +44,14 @@ void TUnk7F038698::Unk7F038784(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
             fY += fHeight * 0.5f + pEntry->Unk18();
             pEntry = pEntry->m_pUnk50;
         } while (pEntry != m_pUnkB4);
-        Unk7F038AAC(pEntry);
+        SelectEntry(pEntry);
     }
     if (a_fWidth != -1.0f)
         m_fUnk34 = a_fWidth;
     m_fUnk38 = fY + a_fUnk + a_fTop;
 }
 
-TINT TUnk7F038698::Unk7F0388EC(TFLOAT a_fDeltaTime, TINT *a_piButtons)
+TINT TUnk7F038698::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
 {
     TUnk7F038B90 *pEntry = m_pUnkB4;
     if (pEntry != TNULL) {
@@ -66,10 +66,10 @@ TINT TUnk7F038698::Unk7F0388EC(TFLOAT a_fDeltaTime, TINT *a_piButtons)
                 TVector2 vPoint;
                 pEntry = m_pUnkB4;
                 do {
-                    pEntry->Unk7F2ACF88(oTransform);
+                    pEntry->GetInvScreenTransform(oTransform);
                     oTransform.Transform(vPoint, *(const TVector2 *)(a_piButtons + 1));
                     if (pEntry->Unk10(&vPoint.x)) {
-                        Unk7F038AAC(pEntry);
+                        SelectEntry(pEntry);
                         break;
                     }
                     pEntry = pEntry->m_pUnk50;
@@ -86,7 +86,7 @@ TINT TUnk7F038698::Unk7F0388EC(TFLOAT a_fDeltaTime, TINT *a_piButtons)
                             break;
                     }
                     if (pSelected != pNext)
-                        Unk7F038AAC(pNext);
+                        SelectEntry(pNext);
                 } else if (*a_piButtons & 2) {
                     TUnk7F038B90 *pSelected = m_pUnkB8;
                     TUnk7F038B90 *pNext = pSelected->m_pUnk50;
@@ -96,7 +96,7 @@ TINT TUnk7F038698::Unk7F0388EC(TFLOAT a_fDeltaTime, TINT *a_piButtons)
                             break;
                     }
                     if (pSelected != pNext)
-                        Unk7F038AAC(pNext);
+                        SelectEntry(pNext);
                 }
             }
         } else {
@@ -107,7 +107,7 @@ TINT TUnk7F038698::Unk7F0388EC(TFLOAT a_fDeltaTime, TINT *a_piButtons)
     return 0;
 }
 
-void TUnk7F038698::Unk7F038AAC(TUnk7F038B90 *a_pEntry)
+void TUnk7F038698::SelectEntry(TUnk7F038B90 *a_pEntry)
 {
     if (m_pUnkB8 != TNULL)
         m_pUnkB8->Unk12();
@@ -121,7 +121,7 @@ void TUnk7F038698::Unk7F038AAC(TUnk7F038B90 *a_pEntry)
     }
 }
 
-TINT TUnk7F038698::Unk7F038B4C()
+TINT TUnk7F038698::GetSelectedIndex()
 {
     if (m_pUnkB8 == TNULL)
         return -1;

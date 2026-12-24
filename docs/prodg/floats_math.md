@@ -112,7 +112,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 When the original keeps 255.0f (or 0.0f) in a float register for a whole constructor (`lfs f30, lbl_...` before the first call), writing the constant as a literal in each expression makes GCC load it just before its first use and changes the whole register allocation. Declaring `TFLOAT fScale = 255.0f;` at the top of the function and using `fScale` everywhere reproduces the hoisted load (`TUnk7F203F38`'s constructor went from 83 to 11 differing instructions). The same holds for `0.0f`. A local `1.0f` does the opposite: it hoists the `lfs` as well, while the original only hoists the `lis`.
 
 <!-- archive: L1036-L1036 -->
-- **`v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`):** the operators are inlines over the same out-of-line call, but the extra inline level changes which registers and stack-slot addresses GCC keeps around the call. A tree-wide `tools/trysub.py` run (OpenBarnyard's `operator*=` / `operator/=`) matched Unk7F0B6614 fn_7F0B856C and TUnk7F053E80::Unk7F054054 outright and brought TMath fn_7F290F14 from 267 to 19 differing instructions. When a near miss calls `Multiply(f)`, `Divide(f)` or `DotProduct3(v)` directly, try the operator or `DotProduct3` form.
+- **`v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`):** the operators are inlines over the same out-of-line call, but the extra inline level changes which registers and stack-slot addresses GCC keeps around the call. A tree-wide `tools/trysub.py` run (OpenBarnyard's `operator*=` / `operator/=`) matched Unk7F0B6614 fn_7F0B856C and TUnk7F053E80::BlendWithGlobal outright and brought TMath fn_7F290F14 from 267 to 19 differing instructions. When a near miss calls `Multiply(f)`, `Divide(f)` or `DotProduct3(v)` directly, try the operator or `DotProduct3` form.
 
 <!-- archive: L1040-L1040 -->
 - **Two consecutive stores of one kind come out in reverse source order:** `a = TNULL; b = TNULL;` emits `b` first when both are plain members (TUnk7F1E1E94's stop, TUnk7F1F8380's constructor); `Set(index, value)` needs the float assigned first to get the `stw` before the `stfs`. A chain `a = b = c = 0.0f` doesn't give a different order than three statements.
@@ -252,7 +252,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 <!-- archive: L1845-L1845 -->
 - **A vector built from another's x, y and z then negated:** `v.Set(o.AsVector3()); v.Negate3(); v.w = 1.0f;` gives `stfs x; fneg; stfs y; fneg; ...` with the w store last; without the `w` assignment after `Negate3()` (Set's own `w = 1.0f`) the w store is scheduled first.
 
-- **A sum made a point, w stored through the same pointer as y and z:** when the original stores `w = 1.0f` between the y and z results of a vector add, through the register that holds the vector's address (`stfs f6,0xc(r7)`, not `0x14(r1)`), and adds `sphere + centre` in that operand order, write `vCentre.Add(vSphere, vCentre); vCentre.Set(vCentre.AsVector3());` (OpenBarnyard's `Set(const TVector3 &)` writes `w = 1.0f`). A plain `vCentre.w = 1.0f;` after the add stores w through the stack pointer, and `Set` with four floats or a sum temporary is further off (TUnk80195870 `Unk7F05A320`).
+- **A sum made a point, w stored through the same pointer as y and z:** when the original stores `w = 1.0f` between the y and z results of a vector add, through the register that holds the vector's address (`stfs f6,0xc(r7)`, not `0x14(r1)`), and adds `sphere + centre` in that operand order, write `vCentre.Add(vSphere, vCentre); vCentre.Set(vCentre.AsVector3());` (OpenBarnyard's `Set(const TVector3 &)` writes `w = 1.0f`). A plain `vCentre.w = 1.0f;` after the add stores w through the stack pointer, and `Set` with four floats or a sum temporary is further off (TUnk80195870 `CullItems`).
 
 - **A constant w stored through the stack pointer, x/y/z through the vector's address register:** in a `TVector4(x, y, z, 1.0f)` built where it is used, each component goes through the vector's address register except x (offset 0) and any value computed outside (`stfs f12,0xc(r9)` for a literal w). When the original stores the literal w as `0x6c(r1)` (and the arguments still through `r9`), the 1.0f was set inside an inline function whose parameters were x, y and z: `static inline void TranslateLocal(TMatrix44 &m, TFLOAT x, TFLOAT y, TFLOAT z) { TMatrix44::TransformVector(m.GetTranslation(), m, TVector4(x, y, z, 1.0f)); }` (AAbilityPod `Tick`, `Unk7F11FD24`). A 3-argument `TVector4` constructor that sets w itself gives the same code, but 8 matched functions elsewhere need the default-argument form, so it can't go in `TVector4.h`. A helper with only y as a parameter (x and z constants inside) is far off.
 
@@ -297,7 +297,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `fctiwz`... sequence), assign the whole expression to one local in each arm
   (`if (c) uiColour = PACK(a); else uiColour = PACK(b); f(uiColour);`).
   Picking the inputs first gives one sequence after the join; calling `f` in
-  both arms isn't merged (`TUnk7F1CEA3C::Unk7F1CEDF4`).
+  both arms isn't merged (`TUnk7F1CEA3C::ShowMessage`).
 
 ## A float constant kept in a saved register from the top of a function
 

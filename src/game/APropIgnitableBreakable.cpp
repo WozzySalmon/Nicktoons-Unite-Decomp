@@ -349,7 +349,7 @@ void APropIgnitableBreakable::PlayStateAnimationNamed(TPString8 *a_pName)
     if (pName->m_iStrLen > 0) {
         m_bUnk2D8 = 1;
         ((AAnimatableObject *)m_pAnimD0)->KillAllAnimations();
-        Unk7F13DC64(*a_pName, 1.0f, 0);
+        PlayNamedAnimation(*a_pName, 1.0f, 0);
     }
 }
 

@@ -84,7 +84,7 @@ public:
 // The 0x50 bytes the loading screen hands to the world (its copy of the
 // state's request).
 struct TUnk7F06A114Params {
-    TINT m_iUnk00;              // 0x00: passed to TUnk7F1FFB9C::Unk7F1FFC58
+    TINT m_iUnk00;              // 0x00: passed to TUnk7F1FFB9C::SetWeather
     const TCHAR *m_szUnk04;     // 0x04: the level's directory ("%slevelnfo.trb")
     const TCHAR *m_szUnk08;     // 0x08: a texture file
     const TCHAR **m_apszUnk0C;  // 0x0C: the four files of the NTA steps

@@ -12,9 +12,9 @@ class TUnk7F1FE320 : public TSingleton<TUnk7F1FE320> {
 public:
     TUnk7F1FE320();
     virtual ~TUnk7F1FE320();
-    TUnk7F1FD720 *Unk7F1FE384(void *a_pPlayer);
-    void Unk7F1FE4A4(TFLOAT a_fUnk);
-    void Unk7F1FE500();
+    TUnk7F1FD720 *Spawn(void *a_pPlayer);
+    void Update(TFLOAT a_fUnk);
+    void ReleaseAll();
 
     // 0x0: the empty TSingleton base still takes 4 bytes
     TUnk7F1FD720 m_aRat[10]; // 0x4..0x5F3

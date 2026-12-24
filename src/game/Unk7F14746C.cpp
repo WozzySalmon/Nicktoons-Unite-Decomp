@@ -33,7 +33,7 @@ void TUnk7F14746C::Unk7F1475A4(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TI
 void TUnk7F14746C::Unk7F147674()
 {
     TMatrix44 oMatrix;
-    m_pUnk04->Unk7F059C54(m_iUnk08, oMatrix);
+    m_pUnk04->GetBoneMatrix(m_iUnk08, oMatrix);
     m_refModel->SetMatrix(oMatrix);
 }
 

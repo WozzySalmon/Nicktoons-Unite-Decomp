@@ -6,11 +6,11 @@
 
 TUnk7F015E8C::~TUnk7F015E8C()
 {
-    Unk7F015F14();
+    DeleteNodes();
     delete[] m_pItems;
 }
 
-void TUnk7F015E8C::Unk7F015F14()
+void TUnk7F015E8C::DeleteNodes()
 {
     for (TINT i = 0; i < 16; i++) {
         m_apNodes[i]->Unk7F015C28();

@@ -93,7 +93,7 @@ AWeaponFoamGloves::~AWeaponFoamGloves()
         }
     }
 }
-void AWeaponFoamGloves::Unk7F18BA14(void *a_pEntity)
+void AWeaponFoamGloves::SetOwner(void *a_pEntity)
 {
     ANTWorldEntityAnimated *pEntity = static_cast<ANTWorldEntityAnimated *>(a_pEntity);
     {
@@ -115,7 +115,7 @@ void AWeaponFoamGloves::Unk7F18BA14(void *a_pEntity)
     m_pEntity = a_pEntity;
 }
 
-void AWeaponFoamGloves::Unk7F18B490(TBOOL a_bUnk)
+void AWeaponFoamGloves::SetVisible(TBOOL a_bUnk)
 {
     if (m_pUnk28)
         m_pUnk28->SetVisible(a_bUnk);
@@ -123,7 +123,7 @@ void AWeaponFoamGloves::Unk7F18B490(TBOOL a_bUnk)
         m_pUnk2C->SetVisible(a_bUnk);
 }
 
-void AWeaponFoamGloves::Unk7F190778(TFLOAT a_fScale)
+void AWeaponFoamGloves::SetGloveScale(TFLOAT a_fScale)
 {
     AModelInstance *pModel = m_pUnk28;
     if (pModel) {
@@ -145,7 +145,7 @@ void AWeaponFoamGloves::Unk7F190778(TFLOAT a_fScale)
     }
 }
 
-void AWeaponFoamGloves::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
+void AWeaponFoamGloves::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
     // The aim limit: fn_7F312390 of the tuning angle (degrees to radians), worked out once.
     if (s_iFoamGlovesAimInitialised == 0) {
@@ -154,12 +154,12 @@ void AWeaponFoamGloves::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     }
     TINT iEquipped = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(7), 7);
     TINT iKind = iEquipped == 2 ? 0x25 : 0x24;
-    Unk7F18B644(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk38, iKind, s_fFoamGlovesAimCache);
-    Unk7F191768();
+    HitEntitiesInFront(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk38, iKind, s_fFoamGlovesAimCache);
+    ReleaseGloves();
     m_iUnk24 = 0;
 }
 
-void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponFoamGloves::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk3C == 1) {
         if (m_afUnk60[0] > 0.0f) {
@@ -198,7 +198,7 @@ void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
     m_pUnk40->Unk7F1E6BA4(a_fDeltaTime);
     m_pUnk44->Unk7F1E6BA4(a_fDeltaTime);
-    Unk7F1914BC(a_fDeltaTime);
+    UpdateInflateEffects(a_fDeltaTime);
     if (m_pUnk48) {
         AParticleSystemGeneric *pObj = m_pUnk48->m_pUnkC->m_pUnk0;
         if (pObj->m_pEmitter->GetNumParticles() == 0) {
@@ -219,7 +219,7 @@ void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponFoamGloves::Unk7F190DB8()
+void AWeaponFoamGloves::UpdateGloves()
 {
     TMatrix44 oBone, oLocal, oOut;
     TMatrix44 oBase = TMatrix44::IDENTITY;
@@ -249,18 +249,18 @@ void AWeaponFoamGloves::Unk7F190DB8()
     m_pUnk28->SetMatrix(oOut);
 }
 
-void AWeaponFoamGloves::Unk7F1913E0(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fUnk)
+void AWeaponFoamGloves::StartInflating(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fUnk)
 {
     m_iUnk3C = 1;
     if (a_bUnk2)
-        Unk7F19144C(0);
+        InflateGlove(0);
     if (a_bUnk1)
-        Unk7F19144C(1);
+        InflateGlove(1);
     m_fUnk6C = a_fUnk;
     m_iUnk68 = 1;
 }
 
-void AWeaponFoamGloves::Unk7F19144C(TINT a_iIndex)
+void AWeaponFoamGloves::InflateGlove(TINT a_iIndex)
 {
     m_afUnk60[a_iIndex] = 0.33f;
     if (m_apUnk58[a_iIndex]) {
@@ -269,7 +269,7 @@ void AWeaponFoamGloves::Unk7F19144C(TINT a_iIndex)
     }
 }
 
-void AWeaponFoamGloves::Unk7F1914BC(TFLOAT a_fDeltaTime)
+void AWeaponFoamGloves::UpdateInflateEffects(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntityAnimated *pEntity = (ANTWorldEntityAnimated *)m_pEntity;
     TMatrix44 oBone;
@@ -294,7 +294,7 @@ void AWeaponFoamGloves::Unk7F1914BC(TFLOAT a_fDeltaTime)
                 if (m_iUnk68 == 1 && m_apUnk58[i]) {
                     if (i == 1) {
                         TMatrix44 oMatrix = TMatrix44::IDENTITY;
-                        Unk7F191A30(oBone, oMatrix);
+                        MirrorMatrix(oBone, oMatrix);
                         m_apUnk58[i]->SetMatrix(oMatrix);
                     } else {
                         m_apUnk58[i]->SetMatrix(oBone);
@@ -305,7 +305,7 @@ void AWeaponFoamGloves::Unk7F1914BC(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponFoamGloves::Unk7F191768()
+void AWeaponFoamGloves::ReleaseGloves()
 {
     m_iUnk68 = 0;
     if (m_iUnk3C == 0)
@@ -315,7 +315,7 @@ void AWeaponFoamGloves::Unk7F191768()
         return;
 
     TUnk80195C40 *pWeapons = TUnk80195C40::ms_pSingleton;
-    TINT iWeapon = Unk7F18BA04();
+    TINT iWeapon = GetWeaponType();
     TINT iType;
     TFLOAT fSpeed;
     if (pWeapons->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) == 2) {
@@ -356,11 +356,11 @@ void AWeaponFoamGloves::Unk7F191768()
             m_pUnk48->FaceCamera();
         }
     }
-    Unk7F18B524(1, 1);
-    Unk7F18B8E0(1, 2, 4);
+    GetShotCost(1, 1);
+    Rumble(1, 2, 4);
 }
 
-void AWeaponFoamGloves::Unk7F191A30(const TMatrix44 &a_rcIn, TMatrix44 &a_rMatrix)
+void AWeaponFoamGloves::MirrorMatrix(const TMatrix44 &a_rcIn, TMatrix44 &a_rMatrix)
 {
     a_rMatrix.Identity();
     TVector4 vScaled;

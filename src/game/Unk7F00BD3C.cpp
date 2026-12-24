@@ -38,7 +38,7 @@ TUnk7F00BD3C::TUnk7F00BD3C(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TB
         pRoot->AddChildHead(m_pElement);
 
         m_pMenu = new TUnk7F20EFA4(iNumItems, m_pElement, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
-        m_pMenu->Unk7F20F5D0(0.9f, fScale);
+        m_pMenu->SetMargins(0.9f, fScale);
     }
 }
 
@@ -86,35 +86,35 @@ void TUnk7F00BD3C::OnInsertion()
     TFLOAT fMenuWidth, fMenuHeight;
     m_pMenu->m_pUnkC->GetDimensions(fMenuWidth, fMenuHeight);
     m_strText.Copy(T2Locale::ms_pSingleton->GetString(m_iText));
-    m_pMenu->Unk7F20F5DC(m_strText.GetString(), TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, -1.0f,
+    m_pMenu->AddTextEntry(m_strText.GetString(), TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, -1.0f,
                          fMenuWidth * 0.6f);
-    m_pMenu->Unk7F210164(0, -1, 1);
+    m_pMenu->SetEntryColour(0, -1, 1);
 
     if (m_iNumAnswers == 2) {
         if (m_bNoFirst) {
-            m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x157), Unk7F00C604, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), Unk7F00C604, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
-            m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x156), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
         } else {
-            m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x156), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
-            m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x157), Unk7F00C604, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), Unk7F00C604, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
         }
     } else {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
     }
 
-    m_pMenu->Unk7F20F970(-1, fOffset, fOffset, -1.0f, 50.0f);
+    m_pMenu->LayOut(-1, fOffset, fOffset, -1.0f, 50.0f);
 
     TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pInputMap);
     TUnk7F2103A4 oStyle;
     TUnk7F2103A4 *pStyle = &oStyle;
-    Unk7F2039CC(m_iStyle, pStyle);
+    GetMenuText(m_iStyle, pStyle);
     TUnk7F2103A4 oCopy = *pStyle;
-    m_pMenu->Unk7F2103A4(&oCopy);
+    m_pMenu->SetScrollText(&oCopy);
     TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
 }
 
@@ -125,7 +125,7 @@ void TUnk7F00BD3C::OnRemoval()
 
 TBOOL TUnk7F00BD3C::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_pMenu->Unk7F20FE48(a_fDeltaTime);
+    m_pMenu->Update(a_fDeltaTime);
 
     // An answer was chosen: pass it on and remove the dialog.
     TINT iAnswer = m_iAnswer;

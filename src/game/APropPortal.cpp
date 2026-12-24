@@ -121,7 +121,7 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
 
     m_fUnk170 += a_fDeltaTime;
     if (m_ucUnkB8 & 0x10) {
-        m_oUnk178.Unk7F1F6ED4(a_fDeltaTime);
+        m_oUnk178.Update(a_fDeltaTime);
         if (m_iUnk174 == 1) {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
             ref->SetFXMeshValues(m_oUnk178.GetUnk0(), 0, m_oUnk178.GetUnk4(), 1);

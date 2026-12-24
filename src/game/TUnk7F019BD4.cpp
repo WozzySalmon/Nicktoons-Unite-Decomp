@@ -47,7 +47,7 @@ TUnk7F019BD4::TUnk7F019BD4(void *a_pUnk)
     oRecord.m_p00 = TNULL;
     m_p8C = pBlock->m_pUnk00;
     m_p90 = pBlock->m_pUnk04;
-    Unk7F018998(oRecord);
+    SetHudRecord(oRecord);
     oRecord.m_p0C = pBlock->m_pUnk08;
     oRecord.m_p10 = pBlock->m_pUnk0C;
     oRecord.m_p14 = oRecord.m_p18 = pBlock->m_pUnk14;
@@ -84,7 +84,7 @@ TUnk7F019BD4::TUnk7F019BD4(void *a_pUnk)
             break;
         }
         if (szName)
-            Unk7F0192B0(szName, iX, iY);
+            AddPicture(szName, iX, iY);
     }
 
     T2GUIFont *pFont = (T2GUIFont *)TUnk801956C4::ms_pValue;
@@ -131,7 +131,7 @@ TUnk7F019BD4::TUnk7F019BD4(void *a_pUnk)
             break;
         }
         if (wszText)
-            Unk7F019610(wszText, pTextFont, iX, iY, iShadowX, iShadowY);
+            AddText(wszText, pTextFont, iX, iY, iShadowX, iShadowY);
     }
 }
 
@@ -139,14 +139,14 @@ TUnk7F019BD4::~TUnk7F019BD4()
 {
 }
 
-void TUnk7F019BD4::Unk7F019ED0(TINT a_iIndex)
+void TUnk7F019BD4::SetFrame(TINT a_iIndex)
 {
     if (a_iIndex == -1)
         return;
     if (a_iIndex >= -1) {
         if (a_iIndex < 4) {
-            Unk7F019540(a_iIndex);
-            Unk7F0199BC(a_iIndex);
+            SetPicture(a_iIndex);
+            SetText(a_iIndex);
         }
     }
 }
@@ -203,18 +203,18 @@ void TUnk7F019BD4::Update(TFLOAT a_fDeltaTime)
         m_fUnkC8 += a_fDeltaTime * fSpeed / fSpeedUpTime;
         if (m_fUnkC8 > fSpeed)
             m_fUnkC8 = fSpeed;
-        Unk7F01A148(a_fDeltaTime);
+        UpdateFrame(a_fDeltaTime);
         break;
     case 3:
         m_fUnkC8 -= a_fDeltaTime * fSpeed / fSlowDownTime;
         if (m_fUnkC8 < fMinSpeed)
             m_fUnkC8 = fMinSpeed;
-        Unk7F01A148(a_fDeltaTime);
+        UpdateFrame(a_fDeltaTime);
         if (m_fUnkC8 == fMinSpeed && m_iUnkD8 == iCharacter)
             m_iUnkD0 = 1;
         break;
     }
-    Unk7F019ED0(m_iUnkD8);
+    SetFrame(m_iUnkD8);
     TUnk7F017890::Update(a_fDeltaTime);
 }
 
@@ -230,7 +230,7 @@ void TUnk7F019BD4::Unk7F01A130()
         m_iUnkD0 = 3;
 }
 
-void TUnk7F019BD4::Unk7F01A148(TFLOAT a_fDeltaTime)
+void TUnk7F019BD4::UpdateFrame(TFLOAT a_fDeltaTime)
 {
     m_fUnkC4 += m_fUnkC8 * a_fDeltaTime;
     if (m_fUnkC4 >= 4.0f) {

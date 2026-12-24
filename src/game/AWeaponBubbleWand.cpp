@@ -45,7 +45,7 @@ AWeaponBubbleWand::~AWeaponBubbleWand()
         delete pUnk;
 }
 
-void AWeaponBubbleWand::Unk7F18D078(TINT a_iUnk)
+void AWeaponBubbleWand::StartBubble(TINT a_iUnk)
 {
     // Blows a bubble bomb in front of the wand, unless the ground is too
     // close below it.
@@ -58,8 +58,8 @@ void AWeaponBubbleWand::Unk7F18D078(TINT a_iUnk)
     TVector4 vPosition = oMatrix.GetTranslation() + vForward;
     vPosition.w = 1.0f;
     TVector4 vGround = vPosition;
-    if (Unk7F18D4F8(vGround) == TFALSE) {
-        APropBomb *pBomb = TUnk7F1277E8::ms_pSingleton->Unk7F12792C();
+    if (IsBlocked(vGround) == TFALSE) {
+        APropBomb *pBomb = TUnk7F1277E8::ms_pSingleton->TakeBomb();
         if (pBomb) {
             pBomb->m_iUnk25C = (TINT)m_pEntity;
             pBomb->SetCollisionEnabled(0);
@@ -68,7 +68,7 @@ void AWeaponBubbleWand::Unk7F18D078(TINT a_iUnk)
             if (m_iUnk14 == 1)
                 m_pUnk1C = pBomb;
             else
-                Unk7F18B524(0, 1);
+                GetShotCost(0, 1);
         }
     }
     m_iUnk14 = 0;
@@ -82,7 +82,7 @@ static inline void TransformInPlace(TVector4 &a_rVector, const TMatrix44 &a_rcMa
     TMatrix44::TransformVector(a_rVector, a_rcMatrix, a_rVector);
 }
 
-void AWeaponBubbleWand::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponBubbleWand::Update(TFLOAT a_fDeltaTime)
 {
     if (!m_pUnk1C)
         return;
@@ -103,16 +103,16 @@ void AWeaponBubbleWand::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 // follows the update's 0.0f in this unit's .rodata.
 TSTRIPPED TFLOAT AWeaponBubbleWand::UnkStripped1() { return -1.0f; }
 
-void AWeaponBubbleWand::Unk7F18D39C()
+void AWeaponBubbleWand::ReleaseBubble()
 {
     m_pUnk1C->PickUp();
     m_pUnk1C = TNULL;
-    Unk7F18B524(1, 1);
+    GetShotCost(1, 1);
 }
 
-void AWeaponBubbleWand::Unk7F18B490(TBOOL a_bUnk)
+void AWeaponBubbleWand::SetVisible(TBOOL a_bUnk)
 {
-    AWeapon::Unk7F18B490(a_bUnk);
+    AWeapon::SetVisible(a_bUnk);
     if (a_bUnk) {
         if (!m_pUnk18)
             m_pUnk18 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
@@ -124,7 +124,7 @@ void AWeaponBubbleWand::Unk7F18B490(TBOOL a_bUnk)
     }
 }
 
-void AWeaponBubbleWand::Unk7F18D47C(const TMatrix44 &a_rcTransform)
+void AWeaponBubbleWand::SetWandMatrix(const TMatrix44 &a_rcTransform)
 {
     m_pUnk04->SetMatrix(a_rcTransform);
     if (m_pUnk18) {
@@ -135,7 +135,7 @@ void AWeaponBubbleWand::Unk7F18D47C(const TMatrix44 &a_rcTransform)
     }
 }
 
-TBOOL AWeaponBubbleWand::Unk7F18D4F8(TVector4 &a_rOut)
+TBOOL AWeaponBubbleWand::IsBlocked(TVector4 &a_rOut)
 {
     a_rOut.w = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk54;
     TVector4 oNegY = TVector4::VEC_NEGY;

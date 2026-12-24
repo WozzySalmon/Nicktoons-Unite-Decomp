@@ -16,14 +16,14 @@ TUnk7F1D0750::TUnk7F1D0750(AWeaponUpgradeState *a_pState, TINT a_iUnk)
     : TUnk7F1CEFE4(a_pState), m_iUnk50(13), m_iUnk90(g_oTheApp.m_unk70), m_iUnk94(0), m_iUnk98(a_iUnk),
       m_pUnk9C(TNULL), m_iUnkA0(0)
 {
-    Unk7F1D0874();
+    OpenSaveState();
 }
 
 TUnk7F1D0750::~TUnk7F1D0750()
 {
 }
 
-void TUnk7F1D0750::Unk7F1D07F8(TINT a_iUnk)
+void TUnk7F1D0750::SetAnswer(TINT a_iUnk)
 {
     if (a_iUnk != 0)
         m_iUnkA0 = 1;
@@ -35,14 +35,14 @@ void TUnk7F1D0750::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnkA0 != 0) {
         if (m_iUnkA0 == 1) {
-            m_pUnk4C->Unk7F1D6B78(7);
+            m_pUnk4C->OnAnswer(7);
         } else {
-            m_pUnk4C->Unk7F1D6B78(m_iUnk98 != 0 ? 6 : 7);
+            m_pUnk4C->OnAnswer(m_iUnk98 != 0 ? 6 : 7);
         }
     }
 }
 
-void TUnk7F1D0750::Unk7F1D0874()
+void TUnk7F1D0750::OpenSaveState()
 {
     AGoddardSaveState *pState = new AGoddardSaveState();
     m_pUnk9C = pState;

@@ -96,7 +96,7 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
     TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
     {
         TString8 strWaterProp(strCreator.m_pBuffer);
-        pManager->Unk7F059F60(&strWaterProp, &m_oUnkD0);
+        pManager->RegisterMesh(&strWaterProp, &m_oUnkD0);
     }
 
     SetVisible(1);

@@ -68,12 +68,12 @@ void TUnk7F00B874::Unk01()
 {
     ASoundManager::ms_pSingleton->SetMuted(TFALSE);
 
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x119), Unk7F00BC14, &m_pSelf, 0, -1.0f, -1.0f)
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x119), Unk7F00BC14, &m_pSelf, 0, -1.0f, -1.0f)
         ->SetEnabled(TTRUE);
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0xFA), Unk7F00BC24, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x10F), Unk7F00BC34, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0xF4));
-    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0xFA), Unk7F00BC24, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x10F), Unk7F00BC34, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0xF4));
+    m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     m_iUnk10 = 3;
     TUnk7F00B270::Unk01();
@@ -95,7 +95,7 @@ TBOOL TUnk7F00B874::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 
 void TUnk7F00B874::Unk06(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
 
     switch (m_iUnk08) {
@@ -121,13 +121,13 @@ void TUnk7F00B874::Unk06(TFLOAT a_fDeltaTime)
 void TUnk7F00B874::Unk07()
 {
     if (m_pMenu)
-        m_pMenu->Unk7F210220(TTRUE);
+        m_pMenu->Show(TTRUE);
 }
 
 void TUnk7F00B874::Unk08()
 {
     if (m_pMenu)
-        m_pMenu->Unk7F210220(TFALSE);
+        m_pMenu->Show(TFALSE);
 }
 
 // The three entries' callbacks: a_pData is the screen's m_pSelf.

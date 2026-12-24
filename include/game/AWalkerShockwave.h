@@ -27,9 +27,9 @@ public:
     virtual void SetVisible(TINT a_iUnk); // slot 18: fn_7F1EBFA8
 
     // Makes the wave's named animation (fn_7F1EB470).
-    void Unk7F1EB470();
+    void CreateAnimations();
     // Called while the wave is being placed: its owner, position and shield type.
-    void Unk7F1EB610(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iUnk);
+    void StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iUnk);
 
     TUnk7F022F6C *m_pAnim;       // 0x150: the named animation
     ANTWorldEntity *m_pOwner154; // 0x154: the entity the wave is aimed at

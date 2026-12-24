@@ -90,7 +90,7 @@ void TUnk80195C50::Unk7F1ABDD8()
     T2SList<TUnk7F1ABBCCLoaded>::Iterator it(m_oLoaded.Begin());
     T2SList<TUnk7F1ABBCCLoaded>::Iterator end(m_oLoaded.End());
     for (; it != end; it++)
-        TUnk7F05A498::ms_pSingleton->Unk7F05A778(it->m_iMatLib);
+        TUnk7F05A498::ms_pSingleton->UnloadLibrary(it->m_iMatLib);
 }
 
 // Fills the two pools.
@@ -182,7 +182,7 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
                 Unk7F2BA138(TRenderInterface::ms_pSingleton);
                 ATerrainInterface::ms_pSingleton->RemoveSection(pLoaded->m_pSection);
                 TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(pLoaded->m_oName);
-                TUnk7F05A498::ms_pSingleton->Unk7F05A778(pLoaded->m_iMatLib);
+                TUnk7F05A498::ms_pSingleton->UnloadLibrary(pLoaded->m_iMatLib);
                 m_oLoaded.Erase(oCur);
                 s_oFreeLoaded.PushBack(oCur);
             }
@@ -254,7 +254,7 @@ void TUnk80195C50::Unk7F1AC5BC(const TCHAR *a_szName)
     TString8 oTtl(lbl_80195918->m_oParams.m_szUnk04, TNULL);
     oTtl += a_szName;
     oTtl += ".ttl";
-    pNode->m_iMatLib = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(oTtl);
+    pNode->m_iMatLib = TUnk7F05A498::ms_pSingleton->LoadLibrary(oTtl);
     TUnk7F05EF50::ms_pSingleton->Unk7F05F858(oTrb, TString8(a_szName, TNULL));
     pNode->m_pSection = ATerrainInterface::ms_pSingleton->AddModel(a_szName);
     pNode->m_oName = a_szName;

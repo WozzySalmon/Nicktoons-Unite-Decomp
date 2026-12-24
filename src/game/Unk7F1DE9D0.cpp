@@ -196,7 +196,7 @@ void TUnk7F1DE9D0::Unk7F1DF410(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     TFLOAT fStretch = fLength / (TFLOAT)m_iCount * 0.33333334f;
     for (TINT i = 0; i < 2; i++) {
         m_aoValues[i].Set(s_afUnk7F1DE9D0Weights[i] / fStretch, 0.0f);
-        m_aoValues[i].Unk7F1F6ED4(a_fDeltaTime);
+        m_aoValues[i].Update(a_fDeltaTime);
     }
     for (TINT i = 0; i < m_iCount; i++) {
         TFLOAT fMin = 0.0001f;

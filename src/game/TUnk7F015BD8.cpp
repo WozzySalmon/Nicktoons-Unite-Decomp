@@ -5,7 +5,7 @@
 
 TUnk7F015BD8::~TUnk7F015BD8()
 {
-    m_oRecords.Unk7F015D04();
+    m_oRecords.ClearRecords();
 }
 
 void TUnk7F015C24::Unk7F015C28()
@@ -13,15 +13,15 @@ void TUnk7F015C24::Unk7F015C28()
     Iterator it;
     for (it = Begin(); it != End(); ++it)
         it->Unk04();
-    Unk7F015CE4();
+    Clear();
 }
 
-void TUnk7F015C24::Unk7F015CE4()
+void TUnk7F015C24::Clear()
 {
     DeleteAll();
 }
 
-void TUnk7F015BD850::Unk7F015D04()
+void TUnk7F015BD850::ClearRecords()
 {
     TUnk7F015BD860 oRecord;
     for (TINT i = 0; i < m_iCount; i++) {

@@ -150,7 +150,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iStep = 3;
         m_bSkip = TFALSE;
         m_fTimer = 5.0f;
-        m_pPicture->Unk7F038488();
+        m_pPicture->DestroyPictures();
         m_pPicture->SetTexture(s_apszNames[3]);
         m_pPicture->m_uiFlags |= 1;
         ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
@@ -162,7 +162,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
 
         m_bSkip = TFALSE;
         m_fTimer = 5.0f;
-        m_pPicture->Unk7F038488();
+        m_pPicture->DestroyPictures();
         m_iStep = 4;
         m_pPicture->SetTexture(s_apszNames[4]);
         break;
@@ -173,7 +173,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
 
         m_bSkip = TFALSE;
         m_fTimer = 5.0f;
-        m_pPicture->Unk7F038488();
+        m_pPicture->DestroyPictures();
         m_iStep = 5;
         m_pPicture->SetTexture(s_apszNames[5]);
         break;

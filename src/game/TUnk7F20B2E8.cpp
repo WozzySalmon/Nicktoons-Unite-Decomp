@@ -77,9 +77,9 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     TFLOAT fH = pSection->GetHeight();
 
     m_pUnkBC = new TUnk7F20E260();
-    m_pUnkBC->Unk7F20E338(fW, fH);
+    m_pUnkBC->SetSize(fW, fH);
     m_pUnkBC->SetAttachment(4, 4);
-    m_pUnkBC->Unk7F20E35C(pSection);
+    m_pUnkBC->SetPicture(pSection);
     m_pUnkBC->Show();
     m_pUnkBC->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkBC->m_fUnk80 = pBlock->m_fUnkD8;
@@ -94,9 +94,9 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     TFLOAT fBackW = pBack->GetWidth();
     TFLOAT fBackH = pBack->GetHeight();
     m_pUnkC4 = new TUnk7F20E260();
-    m_pUnkC4->Unk7F20E338(fBackW, fBackH);
+    m_pUnkC4->SetSize(fBackW, fBackH);
     m_pUnkC4->SetAttachment(4, 4);
-    m_pUnkC4->Unk7F20E35C(pBack);
+    m_pUnkC4->SetPicture(pBack);
     m_pUnkC4->Show();
     m_uiUnkD4 = Unk7F211480Colour(pBlock->m_fUnk124, pBlock->m_fUnk128, pBlock->m_fUnk12C, 1.0f);
     m_pUnkC4->m_oPicture.m_iUnk3C = m_uiUnkD4;
@@ -111,9 +111,9 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     fW = pBar->GetWidth();
     fH = pBar->GetHeight();
     m_pUnkC8 = new TUnk7F20E260();
-    m_pUnkC8->Unk7F20E338(fW, fH);
+    m_pUnkC8->SetSize(fW, fH);
     m_pUnkC8->SetAttachment(4, 4);
-    m_pUnkC8->Unk7F20E35C(pBar);
+    m_pUnkC8->SetPicture(pBar);
     m_pUnkC8->Show();
     m_pUnkC8->Unk11(Unk7F211480Colour(pBlock->m_fUnk64, pBlock->m_fUnk68, pBlock->m_fUnk6C, 1.0f));
     m_pUnkC8->m_fUnk84 = pBlock->m_fUnkD4;
@@ -130,9 +130,9 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     fW = pCircle->GetWidth();
     fH = pCircle->GetHeight();
     m_pUnkD0 = new TUnk7F20E260();
-    m_pUnkD0->Unk7F20E338(fW, fH);
+    m_pUnkD0->SetSize(fW, fH);
     m_pUnkD0->SetAttachment(3, 3);
-    m_pUnkD0->Unk7F20E35C(pCircle);
+    m_pUnkD0->SetPicture(pCircle);
     m_pUnkD0->Show();
     m_pUnkD0->SetDimensions(fW * pBlock->m_fUnk14C, fH * pBlock->m_fUnk14C);
     m_pUnkD0->Unk11(Unk7F211480Colour(pBlock->m_fUnk158, pBlock->m_fUnk15C, pBlock->m_fUnk160, 1.0f));
@@ -187,7 +187,7 @@ TUnk7F20B2E8::~TUnk7F20B2E8()
     }
 }
 
-void TUnk7F20B2E8::Unk7F20BBA8(TUINT32 a_uiColour)
+void TUnk7F20B2E8::SetPictureColour(TUINT32 a_uiColour)
 {
     if (m_pUnkBC)
         m_pUnkBC->m_oPicture.m_iUnk3C = a_uiColour;
@@ -200,9 +200,9 @@ void TUnk7F20B2E8::Tick(TFLOAT a_fDeltaTime)
         if (iCharacter != 4) {
             if (m_iUnkB8 != iCharacter) {
                 TUINT32 uiColour = TUnk80195D14::ms_pSingleton->Unk7F1C7440(iCharacter);
-                Unk7F20BBA8(uiColour);
+                SetPictureColour(uiColour);
                 if (m_pUnkC4->m_iUnk4C == 0)
-                    m_pUnkC4->Unk7F20DC74(1, uiColour, 0);
+                    m_pUnkC4->StartColourAnimationFrom(1, uiColour, 0);
             }
             if (!m_pUnkD0->IsVisible())
                 m_pUnkD0->Show();
@@ -221,18 +221,18 @@ void TUnk7F20B2E8::Tick(TFLOAT a_fDeltaTime)
     TUnk7F20DA24::Tick(a_fDeltaTime);
 }
 
-void TUnk7F20B2E8::Unk7F20BDA0()
+void TUnk7F20B2E8::StartFades()
 {
     if (m_pUnkB4->m_iUnk314 != 4)
-        m_pUnkBC->Unk7F20DE58();
+        m_pUnkBC->StartFade();
     else
         m_pUnkBC->Unk15(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk114);
-    m_pUnkD0->Unk7F20DE58();
-    m_pUnkC4->Unk7F20DE58();
-    m_pUnkC8->Unk7F20DE58();
+    m_pUnkD0->StartFade();
+    m_pUnkC4->StartFade();
+    m_pUnkC8->StartFade();
 }
 
-void TUnk7F20B2E8::Unk7F20BE24(TINT a_iRunning)
+void TUnk7F20B2E8::SetFadesRunning(TINT a_iRunning)
 {
     m_pUnkBC->Unk14(a_iRunning, 0, 1);
     m_pUnkD0->Unk14(a_iRunning, 0, 1);
@@ -240,22 +240,22 @@ void TUnk7F20B2E8::Unk7F20BE24(TINT a_iRunning)
     m_pUnkC8->Unk14(a_iRunning, 0, 1);
 }
 
-void TUnk7F20B2E8::Unk7F20BEEC(TFLOAT a_fUnk)
+void TUnk7F20B2E8::SetFaceFadeSpeed(TFLOAT a_fUnk)
 {
     m_pUnkBC->m_fUnk74 = a_fUnk;
 }
 
-void TUnk7F20B2E8::Unk7F20BEF8(TFLOAT a_fUnk)
+void TUnk7F20B2E8::SetTokenFadeSpeed(TFLOAT a_fUnk)
 {
     m_pUnkC4->m_fUnk74 = a_fUnk;
 }
 
-void TUnk7F20B2E8::Unk7F20BF04(TFLOAT a_fUnk)
+void TUnk7F20B2E8::SetCountFadeSpeed(TFLOAT a_fUnk)
 {
     m_pUnkC8->m_fUnk74 = a_fUnk;
 }
 
-void TUnk7F20B2E8::Unk7F20BF10(TFLOAT a_fUnk)
+void TUnk7F20B2E8::SetBackFadeSpeed(TFLOAT a_fUnk)
 {
     m_pUnkD0->m_fUnk74 = a_fUnk;
 }

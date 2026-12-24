@@ -24,9 +24,9 @@ public:
     virtual void Unk13(TFLOAT a_fDeltaTime);
 
     // Sets the picture's size.
-    void Unk7F037E50(TFLOAT a_fWidth, TFLOAT a_fHeight);
+    void SetPictureSize(TFLOAT a_fWidth, TFLOAT a_fHeight);
     // Sets frame a_iIndex (frame 0 is shown at once).
-    void Unk7F037E74(TINT a_iIndex, T2GUITextureSection *a_pEntry);
+    void SetFramePicture(TINT a_iIndex, T2GUITextureSection *a_pEntry);
 
     T2GUIRectangle m_oPicture;     // 0x58
     T2GUITextureSection **m_ppFrames;   // 0xC8

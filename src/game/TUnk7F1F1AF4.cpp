@@ -37,9 +37,9 @@ TUnk7F1F1AF4::~TUnk7F1F1AF4()
     }
 }
 
-void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_pUnk2)
+void TUnk7F1F1AF4::Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
-    TUnk7F1ED53C::Unk7F1ED9E0(a_rPosition, a_pUnk, a_pUnk2);
+    TUnk7F1ED53C::Start(a_rPosition, a_pUnk, a_pUnk2);
     m_iUnk48 = 1;
     TVector4 vDir = *a_pUnk;
     vDir.Substract(a_rPosition);
@@ -59,9 +59,9 @@ void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, vo
     }
 }
 
-void TUnk7F1F1AF4::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
+void TUnk7F1F1AF4::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1ED53C::Unk7F1EDCD8(a_fDeltaTime);
+    TUnk7F1ED53C::Update(a_fDeltaTime);
     if (m_pUnk40 != TNULL) {
         AParticleSystemGeneric *pEffect = m_pUnk40->m_pUnkC->m_pUnk0;
         if (m_iUnk48 == 0 && pEffect->m_pEmitter->GetNumParticles() == 0) {

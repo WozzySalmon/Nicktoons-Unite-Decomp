@@ -25,9 +25,9 @@ public:
     // Builds the named animation and returns it (AActorBoxGhost keeps it at
     // 0x178). The name is passed by value: the caller adds the reference and
     // the callee releases it.
-    TUnk7F022F6C *Unk7F13E2C0(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop);
-    // Removes an animation Unk7F13E2C0 built from the set and deletes it.
-    TBOOL Unk7F13E4D0(TUnk7F022F6C *a_pAnimation);
+    TUnk7F022F6C *CreateNamedAnimation(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop);
+    // Removes an animation CreateNamedAnimation built from the set and deletes it.
+    TBOOL DeleteNamedAnimation(TUnk7F022F6C *a_pAnimation);
 
     // Glows (the model's colour at 0x50) while it is phaseable and a player
     // that is phasing is near.
@@ -46,11 +46,11 @@ public:
     // and their callers (APropTramp, APropPickupable::Unk88) leave it unset.
     virtual void Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB, const TCHAR *a_szName); // slot 81
     // Returns m_bPhaseable.
-    virtual TINT Unk7F13E2B8(); // slot 82
+    virtual TINT IsPhaseable(); // slot 82
     // Plays an animation: APropTriggerAnimation's slot 11 passes its
     // "AnimationName", "Speed" and "Loop" properties and stores the duration
     // this returns (-1 when it doesn't play).
-    virtual TFLOAT Unk7F13DC64(const class TPString8 &a_rName, TFLOAT a_fSpeed, TBOOL a_bLoop); // slot 83
+    virtual TFLOAT PlayNamedAnimation(const class TPString8 &a_rName, TFLOAT a_fSpeed, TBOOL a_bLoop); // slot 83
 
     TUINT8 m_aUnk158[0x8]; // 0x158
     TFLOAT m_fGlowTime;    // 0x160

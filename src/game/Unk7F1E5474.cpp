@@ -121,8 +121,8 @@ void TUnk7F1E5474::Unk7F1E5BF8(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVect
     if (m_iUnk00 == 1) {
         TUnk7F1F6E64 *pScale1 = &m_aScales[0];
         TUnk7F1F6E64 *pScale2 = &m_aScales[1];
-        m_aScales[0].Unk7F1F6ED4(a_fDeltaTime);
-        m_aScales[1].Unk7F1F6ED4(a_fDeltaTime);
+        m_aScales[0].Update(a_fDeltaTime);
+        m_aScales[1].Update(a_fDeltaTime);
         m_pModel1->SetFXMeshValues(0.0f, 0, pScale1->m_fUnk4, 0);
         m_pModel1->SetPosition(*a_pPosition);
         m_pModel1->SetDirection(*a_pDirection);

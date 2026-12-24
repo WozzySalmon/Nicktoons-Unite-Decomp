@@ -37,7 +37,7 @@
 #include "game/ACrocker.h"
 #include "game/ACalamitous.h"
 
-TINT Unk7F0C877C(const TClass *a_pClass)
+TINT GetEnemyType(const TClass *a_pClass)
 {
     if (a_pClass->operator==(ASyndicateGrunt::ms_oClass)) return 0;
     if (a_pClass->operator==(ASyndicateGruntMelee::ms_oClass)) return 1;
@@ -69,7 +69,7 @@ TINT Unk7F0C877C(const TClass *a_pClass)
     return -1;
 }
 
-TClass *Unk7F0C8A98(TINT a_iUnk)
+TClass *GetEnemyClass(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0: return &ASyndicateGrunt::ms_oClass;
@@ -143,7 +143,7 @@ TUnk7F0C8CD0::~TUnk7F0C8CD0()
 {
 }
 
-APropBreakable *TUnk7F0C8CD0::Unk7F0C8F38()
+APropBreakable *TUnk7F0C8CD0::TakeToy()
 {
     if (m_iUnk58 > 8)
         m_iUnk58 = 0;
@@ -157,7 +157,7 @@ APropBreakable *TUnk7F0C8CD0::Unk7F0C8F38()
     return TNULL;
 }
 
-void TUnk7F0C8CD0::Unk7F0C8F8C(APropBreakable *a_pProp)
+void TUnk7F0C8CD0::ReturnToy(APropBreakable *a_pProp)
 {
     a_pProp->Unk91();
     for (TINT i = 0; i < 10; ++i) {

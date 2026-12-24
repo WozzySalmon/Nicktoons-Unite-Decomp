@@ -33,7 +33,7 @@ void TUnk7F1F6A24::SetIndex(TINT a_iIndex)
     m_iIndex = a_iIndex;
 }
 
-void TUnk7F1F6A24::Unk7F1F6ED4(TFLOAT a_fDelta)
+void TUnk7F1F6A24::Update(TFLOAT a_fDelta)
 {
     m_fElapsed += a_fDelta;
     while (m_fDuration <= m_fElapsed) {

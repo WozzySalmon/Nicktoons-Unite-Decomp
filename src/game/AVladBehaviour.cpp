@@ -53,7 +53,7 @@ void AVladBehaviour::SelectSchedule()
                 iSchedule = 0x51;
             else if (pVlad->m_iUnk498 == 4)
                 iSchedule = 0x52;
-            else if (Unk7F0F1A54() <= 3)
+            else if (CountEnemiesNear() <= 3)
                 iSchedule = 0x4F;
             else
                 iSchedule = 1;
@@ -64,7 +64,7 @@ void AVladBehaviour::SelectSchedule()
     }
 }
 
-TINT AVladBehaviour::Unk7F0F1A54()
+TINT AVladBehaviour::CountEnemiesNear()
 {
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
     TUnk7F076068 oCallback(pOwner);

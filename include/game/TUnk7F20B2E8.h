@@ -16,13 +16,13 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Unk13();
 
-    void Unk7F20BBA8(TUINT32 a_uiColour);
-    void Unk7F20BDA0();
-    void Unk7F20BE24(TINT a_iRunning);
-    void Unk7F20BEEC(TFLOAT a_fUnk);
-    void Unk7F20BEF8(TFLOAT a_fUnk);
-    void Unk7F20BF04(TFLOAT a_fUnk);
-    void Unk7F20BF10(TFLOAT a_fUnk);
+    void SetPictureColour(TUINT32 a_uiColour);
+    void StartFades();
+    void SetFadesRunning(TINT a_iRunning);
+    void SetFaceFadeSpeed(TFLOAT a_fUnk);
+    void SetTokenFadeSpeed(TFLOAT a_fUnk);
+    void SetCountFadeSpeed(TFLOAT a_fUnk);
+    void SetBackFadeSpeed(TFLOAT a_fUnk);
 
     APlayerEntity *m_pUnkB4;     // 0xB4
     TINT m_iUnkB8;               // 0xB8

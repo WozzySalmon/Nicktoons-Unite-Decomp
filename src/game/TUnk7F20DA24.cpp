@@ -101,7 +101,7 @@ void TUnk7F20DA24::Tick(TFLOAT a_fDeltaTime)
             else
                 m_iUnk6C = 0;
         } else {
-            Unk7F20DCDC(a_fDeltaTime);
+            UpdateColourAnimation(a_fDeltaTime);
         }
     }
     if (m_fUnk7C < 0.0f || (m_fUnk7C -= a_fDeltaTime, (m_fUnk7C < 0.0f))) {
@@ -109,10 +109,10 @@ void TUnk7F20DA24::Tick(TFLOAT a_fDeltaTime)
             Unk17(a_fDeltaTime);
     }
     if (m_iUnk94 == 1)
-        Unk7F20E028(a_fDeltaTime);
+        UpdatePulse(a_fDeltaTime);
 }
 
-void TUnk7F20DA24::Unk7F20DC08(TINT a_iActive, TINT a_iLoop)
+void TUnk7F20DA24::StartColourAnimation(TINT a_iActive, TINT a_iLoop)
 {
     TINT iLoop = 0;
     m_iUnk4C = a_iActive;
@@ -126,7 +126,7 @@ void TUnk7F20DA24::Unk7F20DC08(TINT a_iActive, TINT a_iLoop)
     }
 }
 
-void TUnk7F20DA24::Unk7F20DC74(TINT a_iActive, TUINT32 a_uiColour, TINT a_iLoop)
+void TUnk7F20DA24::StartColourAnimationFrom(TINT a_iActive, TUINT32 a_uiColour, TINT a_iLoop)
 {
     m_uiUnk58 = a_uiColour;
     TINT iLoop = 0;
@@ -147,7 +147,7 @@ static inline void StartColourDelay(TUnk7F20DA24 *pThis, TINT iSame)
     pThis->m_fUnk64 = 0.0f;
 }
 
-void TUnk7F20DA24::Unk7F20DCDC(TFLOAT a_fDeltaTime)
+void TUnk7F20DA24::UpdateColourAnimation(TFLOAT a_fDeltaTime)
 {
     TUINT32 uiColour;
     TINT iDone = Unk7F20A09C(Unk12(), m_uiUnk58, &uiColour, m_iUnk70, a_fDeltaTime * m_fUnk54);
@@ -190,7 +190,7 @@ void TUnk7F20DA24::Unk14(TINT a_iRunning, TINT a_iInstant, TINT a_iDown)
     m_fUnk7C = 0.0f;
 }
 
-void TUnk7F20DA24::Unk7F20DE58()
+void TUnk7F20DA24::StartFade()
 {
     Unk15(1.0f);
 }
@@ -228,14 +228,14 @@ TFLOAT TUnk7F20DA24::Unk16()
     return GetAlpha();
 }
 
-void TUnk7F20DA24::Unk7F20E028(TFLOAT a_fDeltaTime)
+void TUnk7F20DA24::UpdatePulse(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk90 == 1)
         m_fUnk8C = a_fDeltaTime * m_fUnkA0 + m_fUnk8C;
     else
         m_fUnk8C = m_fUnk8C - a_fDeltaTime * m_fUnkA0;
     if (m_iUnk98 == 1 && m_iUnk90 == 0 && m_fUnk8C <= m_fUnk9C) {
-        Unk7F20E10C();
+        StopPulse();
         return;
     }
     if (m_fUnk8C > m_fUnkA4)
@@ -243,18 +243,18 @@ void TUnk7F20DA24::Unk7F20E028(TFLOAT a_fDeltaTime)
     if (m_fUnk8C < m_fUnkA8)
         m_iUnk90 = 1;
     TMath::Clip(m_fUnk8C, m_fUnkA8, m_fUnkA4);
-    Unk7F20E14C(m_fUnk8C);
+    SetPulseScale(m_fUnk8C);
 }
 
-void TUnk7F20DA24::Unk7F20E10C()
+void TUnk7F20DA24::StopPulse()
 {
     m_iUnk94 = 0;
     m_iUnk90 = 1;
     m_fUnk8C = m_fUnkAC;
-    Unk7F20E14C(m_fUnkAC);
+    SetPulseScale(m_fUnkAC);
 }
 
-void TUnk7F20DA24::Unk7F20E14C(TFLOAT a_fScale)
+void TUnk7F20DA24::SetPulseScale(TFLOAT a_fScale)
 {
     TFLOAT *pfTransform = &m_oTransform.m_aVectors[0].x;
     TFLOAT fX = pfTransform[4];
@@ -277,18 +277,18 @@ void TUnk7F20DA24::Unk7F20E14C(TFLOAT a_fScale)
     ((T2GUITransform *)pfTransform)->PreMultiply(oScale);
 }
 
-void TUnk7F20DA24::Unk7F20E1F0(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC)
+void TUnk7F20DA24::SetPulseLimits(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC)
 {
     m_fUnk9C = a_fA;
     m_fUnkA8 = a_fB;
     m_fUnkA4 = a_fC;
 }
 
-void TUnk7F20DA24::Unk7F20E200(TINT a_iUnk)
+void TUnk7F20DA24::SetPulsing(TINT a_iUnk)
 {
     m_iUnk94 = a_iUnk;
     if (a_iUnk == 0)
-        Unk7F20E10C();
+        StopPulse();
 }
 
 TUINT32 TUnk7F20DA24::Unk12()

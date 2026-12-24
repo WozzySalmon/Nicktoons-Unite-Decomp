@@ -19,5 +19,5 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 ## game/TUnk7F05ABDC (.rodata matches)
 
 <!-- archive: L21569-L21570 -->
-- No `game/TUnk7F20EFA4.h` (its `L""` isn't in the original); a `TSTRIPPED` stand-in gives the unreferenced 1.0f before Unk7F05B034's `".trb"` (+200 data).
+- No `game/TUnk7F20EFA4.h` (its `L""` isn't in the original); a `TSTRIPPED` stand-in gives the unreferenced 1.0f before LoadModel's `".trb"` (+200 data).
 

@@ -253,8 +253,8 @@ void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
                     SetModelUnk20(pPart, fGlow);
             }
 
-            m_oUnk190.Unk7F1F6ED4(a_fDeltaTime);
-            m_oUnk1A4.Unk7F1F6ED4(a_fDeltaTime);
+            m_oUnk190.Update(a_fDeltaTime);
+            m_oUnk1A4.Update(a_fDeltaTime);
             if (m_pUnk178)
                 m_pUnk178->SetFXMeshValues(m_oUnk190.GetUnk0(), 0, m_oUnk190.GetUnk4(), 0);
             if (m_pUnk17C)

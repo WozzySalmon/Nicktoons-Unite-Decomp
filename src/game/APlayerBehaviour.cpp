@@ -156,12 +156,12 @@ TFLOAT APlayerBehaviour::GetThreatWeight(ANTWorldEntity *a_pEnemy)
 
 void APlayerBehaviour::InitialiseClass()
 {
-    s_aAPlayerBehaviourList.Unk7F1C296C();
+    s_aAPlayerBehaviourList.CreatePool();
 }
 
 void APlayerBehaviour::DeinitialiseClass()
 {
-    s_aAPlayerBehaviourList.Unk7F1C29DC();
+    s_aAPlayerBehaviourList.DestroyPool();
 }
 
 APlayerBehaviour::APlayerBehaviour()
@@ -400,9 +400,9 @@ void APlayerBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
     TUnk7F0AEBDCNode *pOld = m_pUnkC4;
     if (pOld != a_pTarget) {
         if (pOld != TNULL)
-            s_aAPlayerBehaviourList.Unk7F1C2D34(pOld->m_pUnk08);
+            s_aAPlayerBehaviourList.RemoveRef(pOld->m_pUnk08);
         if (a_pTarget != TNULL)
-            s_aAPlayerBehaviourList.Unk7F1C2C54(a_pTarget->m_pUnk08);
+            s_aAPlayerBehaviourList.AddRef(a_pTarget->m_pUnk08);
     }
     m_pUnkC4 = a_pTarget;
 }
@@ -416,7 +416,7 @@ TUnk7F0AEBDCNode *APlayerBehaviour::ChooseEnemy()
             ++it;
             if (pItem == TNULL)
                 break;
-            if (s_aAPlayerBehaviourList.Unk7F1C2A14(pItem->m_pUnk08) == 0 ||
+            if (s_aAPlayerBehaviourList.IsTaken(pItem->m_pUnk08) == 0 ||
                 pItem->m_pUnk08 == (ANTCharEntity *)m_pUnk12C)
                 return pItem;
         }

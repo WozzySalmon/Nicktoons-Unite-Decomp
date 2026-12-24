@@ -288,8 +288,8 @@ APropInteractable::~APropInteractable()
             }
         }
     }
-    Unk7F13E4D0(m_pAnimation304);
-    Unk7F13E4D0(m_pAnimation33C);
+    DeleteNamedAnimation(m_pAnimation304);
+    DeleteNamedAnimation(m_pAnimation33C);
 }
 
 // Reads the prop's properties. Not matched (155 differ, same 983
@@ -499,7 +499,7 @@ void APropInteractable::Unk7F163144()
 {
     SetVisible(1);
     SetPosition(m_vUnk190);
-    TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(this);
+    TUnk7F1FE320::ms_pSingleton->Spawn(this);
     m_iUnk1A0 = 0;
     m_oFlags1D0.Set(29, TFALSE);
     Unk84(0);
@@ -541,7 +541,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
         } else {
             m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
         }
-    } else if (Unk7F13E2B8() == 0) {
+    } else if (IsPhaseable() == 0) {
         m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
         m_fUnk308 = 0.0f;
     }
@@ -1027,7 +1027,7 @@ void APropInteractable::Unk7F165A68(TPString8 a_strName)
 {
     if (a_strName.GetString8().Length() > 0) {
         m_pAnimD0->KillAllAnimations();
-        m_fUnk1CC = Unk7F13DC64(a_strName, 1.0f, TFALSE);
+        m_fUnk1CC = PlayNamedAnimation(a_strName, 1.0f, TFALSE);
         if (m_iUnk1A0 == 0)
             m_iUnk1A0 = 8;
     }
@@ -1148,9 +1148,9 @@ void APropInteractable::PostCreate()
             m_apAnimations2F0[i] = TNULL;
         }
     }
-    m_pAnimation304 = Unk7F13E2C0(lbl_80196E78, 1.0f, 0);
+    m_pAnimation304 = CreateNamedAnimation(lbl_80196E78, 1.0f, 0);
     if (m_strUnk338.GetString8().Length() > 0)
-        m_pAnimation33C = Unk7F13E2C0(m_strUnk338, 1.0f, 0);
+        m_pAnimation33C = CreateNamedAnimation(m_strUnk338, 1.0f, 0);
     TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
     m_qUnk320.MatToQuat(GetTransform());
     m_qUnk310.MatToQuat(GetTransform());
@@ -1439,7 +1439,7 @@ void APropInteractable::Unk7F1670AC()
 TFLOAT APropInteractable::Unk7F167690()
 {
     if (m_strUnk1D8.GetString8().Length() > 0)
-        return Unk7F13DC64(m_strUnk1D8, 1.0f, TFALSE);
+        return PlayNamedAnimation(m_strUnk1D8, 1.0f, TFALSE);
     return 0.0f;
 }
 

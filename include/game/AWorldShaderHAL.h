@@ -34,7 +34,7 @@ public:
     virtual void Unk23() {}
     virtual void Unk24() {}
 
-    void Unk7F04E5AC();
+    void ApplyLight();
 
     TUINT32 m_uiUnk1C;    // 0x1C
     TOrderTable m_oUnk20; // 0x20
@@ -71,7 +71,7 @@ public:
     virtual TBOOL Render();
     virtual void OnDestroy();
 
-    TBOOL Unk7F04E78C(TUnk7F04E78C *a_pUnk);
+    TBOOL Create(TUnk7F04E78C *a_pUnk);
 
     TUnk7F04E78C *m_pUnk14; // 0x14
     TUINT8 m_bUnk18; // 0x18

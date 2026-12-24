@@ -19,7 +19,7 @@ public:
     virtual TFLOAT Unk16();
 
     // Sets the font, the text and the scale.
-    void Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
+    void SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
 
     T2GUITextBox *GetText() TSTRIPPED;
 

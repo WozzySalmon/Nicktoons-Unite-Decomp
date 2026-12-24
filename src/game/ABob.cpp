@@ -203,14 +203,14 @@ ABob::ABob()
         m_iUnk540 = oModel->GetBone("ch_r_locator");
     }
     m_pUnk548 = new AWeaponBubbleWand;
-    ((AWeapon *)m_pUnk548)->Unk7F18BA14(this);
+    ((AWeapon *)m_pUnk548)->SetOwner(this);
     m_pUnk54C = new AWeaponWaterSpray;
-    ((AWeapon *)m_pUnk54C)->Unk7F18BA14(this);
-    ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19C988(m_pUnk560->GetModelRef(), -1);
+    ((AWeapon *)m_pUnk54C)->SetOwner(this);
+    ((AWeaponWaterSpray *)m_pUnk54C)->SetModel(m_pUnk560->GetModelRef(), -1);
     m_pUnk554 = new AWeaponDoodleBob;
-    ((AWeapon *)m_pUnk554)->Unk7F18BA14(this);
+    ((AWeapon *)m_pUnk554)->SetOwner(this);
     m_pUnk550 = new AWeaponFoamGloves;
-    ((AWeapon *)m_pUnk550)->Unk7F18BA14(this);
+    ((AWeapon *)m_pUnk550)->SetOwner(this);
     m_pUnk558 = new TUnk7F1F53C4(this);
     m_pUnk3B0 = new TUnk7F1E6BEC(this, 0x2B, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
     m_pUnk3B4 = new TUnk7F1E5D34(this, -0.3f);
@@ -288,11 +288,11 @@ void ABob::Tick(TFLOAT a_fDeltaTime)
     if (GetState() == 0x90 && m_oComponents.m_pMotor->Unk15() == 1)
         SetState(0x91, -1.0f);
 
-    ((AWeapon *)m_pUnk548)->Unk7F18BA0C(a_fDeltaTime);
-    ((AWeapon *)m_pUnk54C)->Unk7F18BA0C(a_fDeltaTime);
-    ((AWeapon *)m_pUnk550)->Unk7F18BA0C(a_fDeltaTime);
+    ((AWeapon *)m_pUnk548)->Update(a_fDeltaTime);
+    ((AWeapon *)m_pUnk54C)->Update(a_fDeltaTime);
+    ((AWeapon *)m_pUnk550)->Update(a_fDeltaTime);
     m_pUnk558->Update(a_fDeltaTime);
-    ((AWeapon *)m_pUnk554)->Unk7F18BA0C(a_fDeltaTime);
+    ((AWeapon *)m_pUnk554)->Update(a_fDeltaTime);
 
     TMatrix44 oTransform;
     {
@@ -321,7 +321,7 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
         if (pFrame->m_strName == lbl_80196C58) {
             if (IsEmpty() == TTRUE)
                 return;
-            ((AWeaponBubbleWand *)m_pUnk548)->Unk7F18D078(0);
+            ((AWeaponBubbleWand *)m_pUnk548)->StartBubble(0);
             bHandled = TTRUE;
         } else if (pFrame->m_strName == s_strBombstop.m_oString) {
             m_oComponents.m_pMotor->Unk37(1);
@@ -340,15 +340,15 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
                 fScale = 5.0f;
             bHandled = TTRUE;
             m_pUnk558->Start(vPosition, fScale);
-            ((AWeapon *)m_pUnk54C)->Unk7F18B524(TTRUE, TTRUE);
+            ((AWeapon *)m_pUnk54C)->GetShotCost(TTRUE, TTRUE);
         } else if (pFrame->m_strName == s_strKaratebothtrailstart.m_oString) {
             if (m_iUnk5A8 != 0)
-                ((AWeaponFoamGloves *)m_pUnk550)->Unk7F1913E0(TTRUE, TTRUE, 20.0f);
+                ((AWeaponFoamGloves *)m_pUnk550)->StartInflating(TTRUE, TTRUE, 20.0f);
             else
-                ((AWeaponFoamGloves *)m_pUnk550)->Unk7F1913E0(TTRUE, TTRUE, 40.0f);
+                ((AWeaponFoamGloves *)m_pUnk550)->StartInflating(TTRUE, TTRUE, 40.0f);
             bHandled = TTRUE;
         } else if (pFrame->m_strName == s_strKaraterighttrailstart.m_oString) {
-            ((AWeaponFoamGloves *)m_pUnk550)->Unk7F1913E0(TFALSE, TTRUE, 20.0f);
+            ((AWeaponFoamGloves *)m_pUnk550)->StartInflating(TFALSE, TTRUE, 20.0f);
             bHandled = TTRUE;
         } else if (pFrame->m_strName == s_strKarateend.m_oString) {
             m_fUnk15C = 3.0f;
@@ -356,11 +356,11 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
             TVector4 vDirection = GetFacing();
             vDirection.w = 1.0f;
             vDirection.NormaliseXZ();
-            ((AWeapon *)m_pUnk550)->Unk7F18BA10(vDirection, TFALSE);
+            ((AWeapon *)m_pUnk550)->Fire(vDirection, TFALSE);
             m_iUnk5A4 = bHandled;
         } else if (pFrame->m_strName == s_strDoodlebobfire.m_oString) {
             TVector4 vDirection = GetFacing();
-            ((AWeapon *)m_pUnk554)->Unk7F18BA10(vDirection, m_iUnk5A8);
+            ((AWeapon *)m_pUnk554)->Fire(vDirection, m_iUnk5A8);
             m_iUnk5A8 = bHandled;
             bHandled = TTRUE;
         } else if (pFrame->m_strName == s_strAllowbomb.m_oString) {
@@ -434,7 +434,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 TVector4 vDirection = GetFacing();
                 vDirection.w = 1.0f;
                 vDirection.NormaliseXZ();
-                ((AWeapon *)m_pUnk550)->Unk7F18BA10(vDirection, TFALSE);
+                ((AWeapon *)m_pUnk550)->Fire(vDirection, TFALSE);
             }
             m_iUnk31C = 0;
             SetState(2, -1.0f);
@@ -483,7 +483,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_pUnk560->PlayAnimation(s_strSwappose.m_oString);
             m_iUnk568 = 0;
             bHandled = TTRUE;
-            ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19CB40();
+            ((AWeaponWaterSpray *)m_pUnk54C)->StopFiring();
             SetState(2, -1.0f);
             if (FindComponent<APlayerInputComponent>()->m_iUnk50 == 0)
                 m_oComponents.m_pMotor->Unk37(0);
@@ -535,7 +535,7 @@ void ABob::FireWeapon()
     TINT iWeapon = m_iUnk174;
     if (iWeapon == 1) {
         ((AWeaponBubbleWand *)m_pUnk548)->m_iUnk14 = iWeapon;
-        ((AWeaponBubbleWand *)m_pUnk548)->Unk7F18D078(0);
+        ((AWeaponBubbleWand *)m_pUnk548)->StartBubble(0);
         TBOOL bCharged = ((AWeaponBubbleWand *)m_pUnk548)->m_pUnk1C != TNULL;
         if (bCharged == TTRUE) {
             m_pAnimD0->PlayAnimation(s_strWandCharged.m_oString);
@@ -609,7 +609,7 @@ void ABob::Attack(TINT a_iUnk)
             if (a_iUnk == 1) {
                 TBOOL bCharged = ((AWeaponBubbleWand *)m_pUnk548)->m_pUnk1C != TNULL;
                 if (bCharged) {
-                    ((AWeaponBubbleWand *)m_pUnk548)->Unk7F18D39C();
+                    ((AWeaponBubbleWand *)m_pUnk548)->ReleaseBubble();
                     m_pUnk320 = TNULL;
                     m_iUnk344 = 0;
                     SetHalfSize(m_vUnk330);
@@ -679,7 +679,7 @@ void ABob::Attack(TINT a_iUnk)
         if (m_iUnk568 != 0)
             return;
         m_pUnk560->PlayAnimation(s_strSquirt.m_oString);
-        ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19CAD4(TFALSE);
+        ((AWeaponWaterSpray *)m_pUnk54C)->StartFiring(TFALSE);
         m_oComponents.m_pMotor->Unk26();
         m_oComponents.m_pMotor->Unk37(1);
         m_iUnk568 = 1;
@@ -695,30 +695,30 @@ TBOOL ABob::SetWeapon(TINT a_iUnk)
 
     switch (a_iUnk) {
     case 1:
-        ((AWeapon *)m_pUnk550)->Unk7F18B490(TFALSE);
-        ((AWeapon *)m_pUnk548)->Unk7F18B490(TTRUE);
-        ((AWeapon *)m_pUnk554)->Unk7F18B490(TFALSE);
+        ((AWeapon *)m_pUnk550)->SetVisible(TFALSE);
+        ((AWeapon *)m_pUnk548)->SetVisible(TTRUE);
+        ((AWeapon *)m_pUnk554)->SetVisible(TFALSE);
         m_pUnk444 = (AWeapon *)m_pUnk548;
         QueueVoice(0x88, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk1C);
         break;
     case 3:
-        ((AWeapon *)m_pUnk550)->Unk7F18B490(TFALSE);
-        ((AWeapon *)m_pUnk548)->Unk7F18B490(TFALSE);
-        ((AWeapon *)m_pUnk554)->Unk7F18B490(TTRUE);
+        ((AWeapon *)m_pUnk550)->SetVisible(TFALSE);
+        ((AWeapon *)m_pUnk548)->SetVisible(TFALSE);
+        ((AWeapon *)m_pUnk554)->SetVisible(TTRUE);
         m_pUnk444 = (AWeapon *)m_pUnk554;
         break;
     case 2:
-        ((AWeapon *)m_pUnk550)->Unk7F18B490(TFALSE);
-        ((AWeapon *)m_pUnk548)->Unk7F18B490(TFALSE);
-        ((AWeapon *)m_pUnk554)->Unk7F18B490(TFALSE);
+        ((AWeapon *)m_pUnk550)->SetVisible(TFALSE);
+        ((AWeapon *)m_pUnk548)->SetVisible(TFALSE);
+        ((AWeapon *)m_pUnk554)->SetVisible(TFALSE);
         m_pUnk444 = (AWeapon *)m_pUnk54C;
         break;
     case 0:
         if (m_iUnk55C == 1)
             SetSoaked(0);
-        ((AWeapon *)m_pUnk550)->Unk7F18B490(TTRUE);
-        ((AWeapon *)m_pUnk548)->Unk7F18B490(TFALSE);
-        ((AWeapon *)m_pUnk554)->Unk7F18B490(TFALSE);
+        ((AWeapon *)m_pUnk550)->SetVisible(TTRUE);
+        ((AWeapon *)m_pUnk548)->SetVisible(TFALSE);
+        ((AWeapon *)m_pUnk554)->SetVisible(TFALSE);
         m_pUnk444 = (AWeapon *)m_pUnk550;
         break;
     }
@@ -740,7 +740,7 @@ void ABob::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
         m_iUnk568 = 0;
         m_iUnk564 = 0;
         m_iUnk56C = 0;
-        ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19CB40();
+        ((AWeaponWaterSpray *)m_pUnk54C)->StopFiring();
         SetSoaked(0);
         m_fUnk15C = 3.0f;
         if (m_iUnk5B0 != -1) {
@@ -1028,13 +1028,13 @@ void ABob::SetWeaponVisible(TINT a_iUnk)
 {
     switch (m_iUnk174) {
     case 1:
-        ((AWeapon *)m_pUnk548)->Unk7F18B490(a_iUnk);
+        ((AWeapon *)m_pUnk548)->SetVisible(a_iUnk);
         break;
     case 3:
-        ((AWeapon *)m_pUnk554)->Unk7F18B490(a_iUnk);
+        ((AWeapon *)m_pUnk554)->SetVisible(a_iUnk);
         break;
     case 0:
-        ((AWeapon *)m_pUnk550)->Unk7F18B490(IsVisible());
+        ((AWeapon *)m_pUnk550)->SetVisible(IsVisible());
         break;
     }
 }
@@ -1072,7 +1072,7 @@ void ABob::StopAttack()
         m_pAnimD0->StopAnimation(s_strWandCharged.m_oString);
         TBOOL bCharged = ((AWeaponBubbleWand *)m_pUnk548)->m_pUnk1C != TNULL;
         if (bCharged) {
-            ((AWeaponBubbleWand *)m_pUnk548)->Unk7F18D39C();
+            ((AWeaponBubbleWand *)m_pUnk548)->ReleaseBubble();
             m_pUnk320 = TNULL;
             m_iUnk344 = 0;
             SetHalfSize(m_vUnk330);
@@ -1182,9 +1182,9 @@ TFLOAT ABob::Unk158()
 void ABob::UpdateScale(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity::UpdateScale(a_fDeltaTime);
-    ((AWeapon *)m_pUnk548)->Unk7F18B468()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
-    TFLOAT fScale = m_fUnk240; ((AWeaponFoamGloves *)m_pUnk550)->Unk7F190778(fScale);
-    ((AWeapon *)m_pUnk554)->Unk7F18B468()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    ((AWeapon *)m_pUnk548)->GetModel()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    TFLOAT fScale = m_fUnk240; ((AWeaponFoamGloves *)m_pUnk550)->SetGloveScale(fScale);
+    ((AWeapon *)m_pUnk554)->GetModel()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
 }
 
 void ABob::Unk7F0A7654()
@@ -1208,23 +1208,23 @@ void ABob::UpdateAttachments()
             oModel->m_pUnk04->GetLocalMatrixImp(oMatrix1);
         }
         oMatrix2 = Multiply(oMatrix1, oHead);
-        ((AWeaponBubbleWand *)m_pUnk548)->Unk7F18D47C(oMatrix2);
+        ((AWeaponBubbleWand *)m_pUnk548)->SetWandMatrix(oMatrix2);
         break;
     case 3: {
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->GetBoneMatrix(m_iUnk540, oHead);
         }
-        TINT iLocator = ((AWeapon *)m_pUnk554)->Unk7F18B468()->GetBone(TString8("c_locator01"));
-        ((AWeapon *)m_pUnk554)->Unk7F18B468()->GetBoneLocalMatrix(iLocator, oMatrix2);
+        TINT iLocator = ((AWeapon *)m_pUnk554)->GetModel()->GetBone(TString8("c_locator01"));
+        ((AWeapon *)m_pUnk554)->GetModel()->GetBoneLocalMatrix(iLocator, oMatrix2);
         oHead.Unk7F293218(g_fHalfPi);
         oHead.Unk7F293358(g_fPi);
         oMatrix1 = Multiply(oHead, oMatrix2);
-        ((AWeapon *)m_pUnk554)->Unk7F18B468()->SetMatrix(oMatrix1);
+        ((AWeapon *)m_pUnk554)->GetModel()->SetMatrix(oMatrix1);
         break;
     }
     case 0:
-        ((AWeaponFoamGloves *)m_pUnk550)->Unk7F190DB8();
+        ((AWeaponFoamGloves *)m_pUnk550)->UpdateGloves();
         break;
     }
     APlayerEntity::UpdateAttachments();
@@ -1238,7 +1238,7 @@ TBOOL ABob::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
                 m_iUnk568 = 0;
                 m_iUnk564 = 0;
                 m_iUnk56C = 0;
-                ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19CB40();
+                ((AWeaponWaterSpray *)m_pUnk54C)->StopFiring();
                 SetSoaked(0);
                 m_fUnk15C = 3.0f;
                 if (m_iUnk5B0 != -1) {
@@ -1248,25 +1248,25 @@ TBOOL ABob::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             }
             switch (m_iUnk174) {
             case 0:
-                ((AWeapon *)m_pUnk550)->Unk7F18B490(TFALSE);
+                ((AWeapon *)m_pUnk550)->SetVisible(TFALSE);
                 break;
             case 1:
-                ((AWeapon *)m_pUnk548)->Unk7F18B490(TFALSE);
+                ((AWeapon *)m_pUnk548)->SetVisible(TFALSE);
                 break;
             case 3:
-                ((AWeapon *)m_pUnk554)->Unk7F18B490(TFALSE);
+                ((AWeapon *)m_pUnk554)->SetVisible(TFALSE);
                 break;
             }
         } else {
             switch (m_iUnk174) {
             case 0:
-                ((AWeapon *)m_pUnk550)->Unk7F18B490(TTRUE);
+                ((AWeapon *)m_pUnk550)->SetVisible(TTRUE);
                 break;
             case 1:
-                ((AWeapon *)m_pUnk548)->Unk7F18B490(TTRUE);
+                ((AWeapon *)m_pUnk548)->SetVisible(TTRUE);
                 break;
             case 3:
-                ((AWeapon *)m_pUnk554)->Unk7F18B490(TTRUE);
+                ((AWeapon *)m_pUnk554)->SetVisible(TTRUE);
                 break;
             }
         }

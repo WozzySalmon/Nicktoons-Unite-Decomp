@@ -160,9 +160,9 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             else
                 UpdateBackgroundFade(a_fDeltaTime);
         } else if (m_iUnk90 == 0) {
-            m_pUnk58->Unk7F202FE0(1.0f);
+            m_pUnk58->SetAlpha(1.0f);
         } else {
-            m_pUnk58->Unk7F202FE0(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk80);
+            m_pUnk58->SetAlpha(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk80);
         }
     }
     if (m_pUnk9C) {
@@ -292,16 +292,16 @@ void AInGameMainMenuState::CreateBackground()
     m_pUnk58->SetDimensions(fWidth, fHeight);
     pRoot->AddChildHead(m_pUnk58);
     m_pUnk58->Tick(0.0f);
-    m_pUnk58->Unk7F202FE0(0.0f);
+    m_pUnk58->SetAlpha(0.0f);
 }
 
 void AInGameMainMenuState::CreateQuitPictures()
 {
     m_pUnk98 = new T2GUIPolygon();
-    m_pUnk98->Unk7F1D6DC8();
+    m_pUnk98->CreateMetalBackground();
     lbl_80196140->m_pRootElement->AddChildHead(m_pUnk98);
     m_pUnk9C = new T2GUIPolygon();
-    m_pUnk9C->Unk7F1D6ED8(&m_fUnkA0);
+    m_pUnk9C->CreateMetalOverlay(&m_fUnkA0);
     lbl_80196140->m_pRootElement->InsertChildAfter(m_pUnk9C, m_pUnk98);
     m_pUnk98->m_uiFlags |= 1;
     m_pUnk9C->m_uiFlags |= 1;
@@ -316,10 +316,10 @@ void AInGameMainMenuState::HideQuitPictures()
 void AInGameMainMenuState::UpdateBackgroundFade(TFLOAT a_fDeltaTime)
 {
     TBOOL bFading = TFALSE;
-    TFLOAT fAlpha = a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk78 + m_pUnk58->Unk7F20303C(2);
+    TFLOAT fAlpha = a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk78 + m_pUnk58->GetPictureAlpha(2);
     TMath::Clip(fAlpha, 0.0f, 1.0f);
     if (fAlpha < TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk80) {
-        m_pUnk58->Unk7F202FE0(fAlpha);
+        m_pUnk58->SetAlpha(fAlpha);
         bFading = fAlpha < TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk80;
     }
     m_iUnk8C = bFading;

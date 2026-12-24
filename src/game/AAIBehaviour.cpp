@@ -167,7 +167,7 @@ TVector4 AAIBehaviour::GetWanderPosition(TFLOAT a_fDeltaTime)
 static inline TINT ClaimSlot(TUnk80195D14 *a_pPlayers, TINT a_iPlayer, TVector4 &a_rDirection, TINT a_iIndex,
                              void *a_pOwner, TFLOAT a_fTime)
 {
-    return a_pPlayers->m_aUnk60[a_iPlayer].Unk7F095A74(&a_rDirection, a_iIndex, a_pOwner, a_fTime);
+    return a_pPlayers->m_aUnk60[a_iPlayer].TakeSlot(&a_rDirection, a_iIndex, a_pOwner, a_fTime);
 }
 
 TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance)
@@ -175,7 +175,7 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     TINT iCandidate = lbl_801984F8;
     if (m_iUnkD4 != -1) {
-        iCandidate = pPlayers->m_aUnk60[m_iUnkD4].Unk7F095B70();
+        iCandidate = pPlayers->m_aUnk60[m_iUnkD4].GetNumTaken();
         if (iCandidate <= 1)
             iCandidate = 0;
     }
@@ -190,7 +190,7 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
             pPlayer = Unk7F1C68D4(pPlayers, 1, &iFound, lbl_801984F8);
     }
     if (m_iUnkD4 != -1)
-        pPlayers->m_aUnk60[m_iUnkD4].Unk7F095BAC(m_pUnk0C);
+        pPlayers->m_aUnk60[m_iUnkD4].ReleaseOwner(m_pUnk0C);
 
     if (pPlayer != TNULL) {
         TINT iRange = Unk7F1C7450(pPlayers, iFound, &((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x);

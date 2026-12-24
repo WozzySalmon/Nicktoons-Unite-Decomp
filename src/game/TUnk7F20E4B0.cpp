@@ -66,7 +66,7 @@ TUnk7F20E4B0::~TUnk7F20E4B0()
 {
 }
 
-void TUnk7F20E4B0::Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale)
+void TUnk7F20E4B0::SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale)
 {
     m_iFont = a_iFont;
     T2GUITextBox *pText = &m_oText;

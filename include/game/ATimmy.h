@@ -71,11 +71,11 @@ public:
     virtual TINT PlayIdleAnimation(TINT a_iUnk); // slot 197
 
     // Non-virtual functions of this unit.
-    void Unk7F0AB20C();
-    TINT Unk7F0ACE90();
-    void Unk7F0AD010();
-    void Unk7F0AD1FC();
-    TBOOL Unk7F0AD334();
+    void OnWeaponCharged();
+    TINT IsAtFullSpeed();
+    void StartRemedy();
+    void EndRemedy();
+    TBOOL CanUseRemedy();
 
     TINT m_iUnk540;                 // 0x540
     TINT m_iUnk544;                 // 0x544: bone "c_r_locator"

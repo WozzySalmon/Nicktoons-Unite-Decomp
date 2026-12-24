@@ -45,7 +45,7 @@ void TUnk7F202744::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL TUnk7F202744::Unk7F2029B8()
+TBOOL TUnk7F202744::IsNextLineDue()
 {
     return m_fUnk68 <= 0.0f;
 }

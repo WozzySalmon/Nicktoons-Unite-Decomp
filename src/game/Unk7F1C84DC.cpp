@@ -14,13 +14,13 @@ TUnk7F1C84DC::~TUnk7F1C84DC() {}
 void TUnk7F1C84DC::Unk01()
 {
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956CC;
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x15C), TNULL, &m_pSelf, pFont, -1.0f, -1.0f);
-    m_pMenu->Unk7F210164(0, -1, 1);
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x162), (void (*)(void *))Unk7F1C86E0, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15C), TNULL, &m_pSelf, pFont, -1.0f, -1.0f);
+    m_pMenu->SetEntryColour(0, -1, 1);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162), (void (*)(void *))Unk7F1C86E0, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
-    Unk7F1CB490(1);
-    Unk7F1CB594(1);
+    m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+    SetMenuMusic(1);
+    SetMenuPaused(1);
     m_iUnk118 = 3;
     TUnk7F1CAEC0::Unk01();
 }
@@ -36,7 +36,7 @@ TBOOL TUnk7F1C84DC::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 
 void TUnk7F1C84DC::Unk08(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
     if (m_iUnk08 == 0) {
         m_pState->Unk7F1CAAB8();

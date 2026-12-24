@@ -44,7 +44,7 @@ public:
     // Shows a message for a_fTime seconds (TNULL hides it).
     void ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime);
     // Fills the save file's comment and its icon and banner pictures.
-    void Unk7F241544();
+    void FillSaveComment();
     // Unmounts the card if the callbacks said so.
     void UnmountIfNeeded();
     void SetTextVisible(TBOOL a_bVisible);

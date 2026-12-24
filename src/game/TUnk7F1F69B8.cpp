@@ -12,7 +12,7 @@ TUnk7F1F69B8::TUnk7F1F69B8()
 {
 }
 
-void TUnk7F1F69B8::Unk7F1F69DC()
+void TUnk7F1F69B8::Reset()
 {
     m_fUnk0 = 0.0f;
     m_fUnk4 = 0.0f;

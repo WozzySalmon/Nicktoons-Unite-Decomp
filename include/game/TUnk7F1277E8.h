@@ -18,7 +18,7 @@ public:
         Iterator() {}
         Iterator(TINT a_iIndex, TUnk7F1277E8Array *a_pArray) : m_iIndex(a_iIndex), m_pArray(a_pArray) {}
         // User-declared: Remove's by-value argument is then copied to the
-        // stack member by member (TUnk7F1277E8::Unk7F127998).
+        // stack member by member (TUnk7F1277E8::ReturnBomb).
         Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pArray(a_rOther.m_pArray) {}
         TBOOL operator==(const Iterator &a_rOther) const
         {
@@ -71,16 +71,16 @@ public:
     TUnk7F1277E8();
     virtual ~TUnk7F1277E8(); // slot 1
 
-    void Unk7F127888();
-    void Unk7F1278F4();
-    APropBomb *Unk7F12792C();
-    void Unk7F127998(APropBomb *a_pEntity);
+    void CreateBombs();
+    void ClearBombs();
+    APropBomb *TakeBomb();
+    void ReturnBomb(APropBomb *a_pEntity);
 
-    static void Unk7F127A94(TUnk7F1277E8Array *a_pArray, APropBomb **a_ppEntity);
-    static void Unk7F127AB8(TUnk7F1277E8Array *a_pArray);
-    static TBOOL Unk7F127AF4(TUnk7F1277E8Array *a_pArray);
-    static TINT *Unk7F127B04(TUnk7F1277E8Array *a_pArray);
-    static void Unk7F127B14(TUnk7F1277E8Array *a_pArray);
+    static void PushEntity(TUnk7F1277E8Array *a_pArray, APropBomb **a_ppEntity);
+    static void ClearEntities(TUnk7F1277E8Array *a_pArray);
+    static TBOOL IsArrayEmpty(TUnk7F1277E8Array *a_pArray);
+    static TINT *GetLastEntity(TUnk7F1277E8Array *a_pArray);
+    static void PopEntity(TUnk7F1277E8Array *a_pArray);
 
 };
 

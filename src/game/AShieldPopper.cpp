@@ -75,7 +75,7 @@ void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (pEffect) {
         TVector4 oVec = m_vTranslation;
         oVec.y += lbl_80198384 * 1.4f;
-        pEffect->Unk7F1ED9E0(oVec, a_pOut, a_pUnk);
+        pEffect->Start(oVec, a_pOut, a_pUnk);
     }
 }
 

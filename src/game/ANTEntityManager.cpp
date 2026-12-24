@@ -29,7 +29,7 @@ extern void *Unk7F0067F4(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __as
 extern void Unk7F006820(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("fn_7F006820");
 extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("fn_7F059AFC");
 extern void ScaleBoundingRadius(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("fn_7F05D294");
-extern void Unk7F0C8A98(TINT a_iKey);
+extern void GetEnemyClass(TINT a_iKey);
 
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_80197CF0[2] __asm__("lbl_80197CF0");
@@ -142,7 +142,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
     TTRB trb;
     trb.SetMemoryFunctions(Unk7F0067F4, Unk7F006820, TNULL);
     trb.Load(a_rName, 0);
-    TUnk7F053798::ms_pSingleton->Unk7F05392C();
+    TUnk7F053798::ms_pSingleton->ClearLights();
     TUnk7F069A64List *pTable = (TUnk7F069A64List *)trb.GetSymbolAddress("Main");
 
     {
@@ -187,7 +187,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
                 rEntry.Unk7F069E58(iGreen, "Green");
                 rEntry.Unk7F069E58(iBlue, "Blue");
                 vRadius.Abs4();
-                TUnk7F053798::ms_pSingleton->Unk7F0538E4(0, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
+                TUnk7F053798::ms_pSingleton->AddLight(0, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
             } else if (TStringManager::String8CompareNoCase("ALightPointSource", rEntry.m_szClassName, -1) == 0) {
                 TVector4 vRadius;
                 rEntry.Unk7F069EB8(vRadius, "Radius");
@@ -197,7 +197,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
                 rEntry.Unk7F069E58(iGreen, "Green");
                 rEntry.Unk7F069E58(iBlue, "Blue");
                 vRadius.Abs4();
-                TUnk7F053798::ms_pSingleton->Unk7F0538E4(1, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
+                TUnk7F053798::ms_pSingleton->AddLight(1, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
             } else {
                 i++;
                 const TClass *pClass = TClass::Find(rEntry.m_szClassName, &ANTWorldEntity::ms_oClass);
@@ -346,7 +346,7 @@ void ANTEntityManager::CreateReservedEnemies()
     TUnk80195AE0 *pUnk = TUnk80195AE0::ms_pSingleton;
     it = m_oTree.Begin();
     while (it != end) {
-        Unk7F0C8A98(it->m_First);
+        GetEnemyClass(it->m_First);
         pUnk->Unk7F0C404C(it->m_First, it->m_Second.m_iCount);
         ++it;
     }

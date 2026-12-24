@@ -16,18 +16,18 @@ public:
     AWeaponGhostWail();
     virtual ~AWeaponGhostWail();
 
-    virtual TINT Unk7F18BA04() { return 3; }
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F18BA14(void *a_pEntity);
-    virtual TBOOL Unk7F18B4BC() { return TFALSE; }
+    virtual TINT GetWeaponType() { return 3; }
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void SetOwner(void *a_pEntity);
+    virtual TBOOL IsUnlocked() { return TFALSE; }
 
     // Starts the wail (if it isn't active): the timers start at minus the
     // starting values.
-    void Unk7F19431C();
-    void Unk7F194364();
+    void StartWail();
+    void EndWail();
     // Stops the wail if it is active, and clears the state and m_fUnk24.
-    void Unk7F194370();
-    void Unk7F1947B4(TINT a_iUnk);
+    void CancelWail();
+    void SetWailState(TINT a_iUnk);
 
     TBOOL m_bActive;      // 0x10
     TINT m_iHeadBone;     // 0x14: the holder's "c_head" bone

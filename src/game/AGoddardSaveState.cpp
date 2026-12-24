@@ -60,13 +60,13 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_iStep == 5) {
         if (m_iUnk64)
-            ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(1);
+            ((TUnk7F1D0750 *)m_iUnk64)->SetAnswer(1);
         RemoveSelf();
         return TTRUE;
     }
     if (m_iStep == 4) {
         if (m_iUnk64)
-            ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
+            ((TUnk7F1D0750 *)m_iUnk64)->SetAnswer(0);
         RemoveSelf();
         return TTRUE;
     }
@@ -95,7 +95,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
             delete m_pUnk5C;
             m_pUnk5C = TNULL;
             if (m_iUnk64)
-                ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
+                ((TUnk7F1D0750 *)m_iUnk64)->SetAnswer(0);
             RemoveSelf();
             return TTRUE;
         }
@@ -117,7 +117,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iStep = 0;
         } else {
             if (m_iUnk64)
-                ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
+                ((TUnk7F1D0750 *)m_iUnk64)->SetAnswer(0);
             RemoveSelf();
             return TTRUE;
         }

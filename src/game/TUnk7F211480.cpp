@@ -23,7 +23,7 @@ TUnk7F211480::~TUnk7F211480()
     }
 }
 
-void TUnk7F211480::Unk7F211560(const TUnk7F211560Record *a_pRecord)
+void TUnk7F211480::CreatePicture(const TUnk7F211560Record *a_pRecord)
 {
     m_fUnk60 = a_pRecord->m_fUnkC;
     m_pPicture = new T2GUIRectangle();

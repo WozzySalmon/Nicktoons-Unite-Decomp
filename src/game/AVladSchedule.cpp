@@ -90,7 +90,7 @@ void AVladSchedule::OnTaskFailed(TINT a_iUnk)
     case 0x79:
         break;
     case 0x7A:
-        ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0F12C0();
+        ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->StopHelperEffect();
         break;
     }
     AEnemySchedule::OnTaskFailed(a_iUnk);
@@ -148,7 +148,7 @@ void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fTime = pManager->m_fUnkC;
         TFLOAT fDelta = pManager->m_pUnk4 != TNULL
             ? (*pManager->m_pUnk4)[pManager->m_iUnk0].m_fUnk4 : 0.0f;
-        if (fTime > fDelta * ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0F12F0())
+        if (fTime > fDelta * ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->GetAttackDelay())
             OnTaskFinished(a_iUnk, 0);
     }
     // fall through

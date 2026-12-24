@@ -14,8 +14,8 @@ TClass *ADoomsdayTrooperBehaviour::GetClass() const { return &ms_oClass; }
 TObject *ADoomsdayTrooperBehaviour::CreateTObject() { return new ADoomsdayTrooperBehaviour(); }
 TObject *ADoomsdayTrooperBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ADoomsdayTrooperBehaviour(); }
 
-void ADoomsdayTrooperBehaviour::InitialiseClass() { g_oUnk801283F8.Unk7F1C296C(); }
-void ADoomsdayTrooperBehaviour::DeinitialiseClass() { g_oUnk801283F8.Unk7F1C29DC(); }
+void ADoomsdayTrooperBehaviour::InitialiseClass() { g_oUnk801283F8.CreatePool(); }
+void ADoomsdayTrooperBehaviour::DeinitialiseClass() { g_oUnk801283F8.DestroyPool(); }
 
 ADoomsdayTrooperBehaviour::ADoomsdayTrooperBehaviour() : m_iUnk120(0) {}
 ADoomsdayTrooperBehaviour::~ADoomsdayTrooperBehaviour() {}
@@ -77,9 +77,9 @@ void ADoomsdayTrooperBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
     if (a_pTarget == TNULL || IsTargetValid(a_pTarget->m_pUnk08) != 0) {
         if (m_pUnkC4 != a_pTarget) {
             if (m_pUnkC4 != TNULL)
-                g_oUnk801283F8.Unk7F1C2D34(m_pUnkC4->m_pUnk08);
+                g_oUnk801283F8.RemoveRef(m_pUnkC4->m_pUnk08);
             if (a_pTarget != TNULL)
-                g_oUnk801283F8.Unk7F1C2C54(a_pTarget->m_pUnk08);
+                g_oUnk801283F8.AddRef(a_pTarget->m_pUnk08);
         }
         m_pUnkC4 = a_pTarget;
     }
@@ -91,7 +91,7 @@ TUnk7F0AEBDCNode *ADoomsdayTrooperBehaviour::ChooseEnemy()
     TUnk7F0AEBDCNode *pBest = TNULL;
     for (TUnk7F0AEBDCNodeList::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
         TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
-        if (fDist < fBest && !g_oUnk801283F8.Unk7F1C2A14(it->m_pUnk08)) {
+        if (fDist < fBest && !g_oUnk801283F8.IsTaken(it->m_pUnk08)) {
             pBest = it;
             fBest = fDist;
         }

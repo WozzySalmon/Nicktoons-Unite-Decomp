@@ -46,12 +46,12 @@ public:
 
     // Helpers, all before the unit's static initialiser.
     void Unk7F0F363C(TINT a_iUnk1, TINT a_iUnk2);
-    void Unk7F0F3648(TFLOAT a_fDeltaTime);
-    void Unk7F0F370C(TINT a_iState);
-    void Unk7F0F3AF4();
-    void Unk7F0F4DA8();
-    void Unk7F0F53E4();
-    void Unk7F0F5684();
+    void UpdatePhase(TFLOAT a_fDeltaTime);
+    void SetPhase(TINT a_iState);
+    void GrabPlayerInHand();
+    void PickFarthestPoint();
+    void SummonMinions();
+    void FindPoints();
 
     AWalkerShockwave m_aShockwaves[2];       // 0x410
     TUnk7F1DB3D8 m_oUnk6F0;                  // 0x6F0

@@ -16,24 +16,24 @@ public:
 
     // Colours the first picture: the huddata weapon colour with the second
     // picture's alpha (a_iMode 1) or white with its own alpha.
-    void Unk7F20D260(TINT a_iMode);
-    void Unk7F20D374();
-    void Unk7F20D3C8();
-    void Unk7F20D40C();
-    void Unk7F20D49C();
-    void Unk7F20D4D0();
+    void SetWarningColour(TINT a_iMode);
+    void CheckWeaponTimeOut();
+    void ShowCharacter();
+    void ShowWeapon();
+    void ShowWeaponHeld();
+    void ReleaseWeapon();
     // Show (1) or hide the first picture / the second.
-    void Unk7F20D4DC(TINT a_iShown);
-    void Unk7F20D508(TINT a_iShown);
-    void Unk7F20D534();
-    void Unk7F20D56C(TINT a_iRunning);
+    void ShowCharacterPicture(TINT a_iShown);
+    void ShowWeaponPicture(TINT a_iShown);
+    void StartFades();
+    void SetFadesRunning(TINT a_iRunning);
     // Scale the first picture / the second.
-    void Unk7F20D5E4(TFLOAT a_fScale);
-    void Unk7F20D658(TFLOAT a_fScale);
-    void Unk7F20D6CC(TINT a_iAnchor, TINT a_iPivot);
+    void ScaleCharacterPicture(TFLOAT a_fScale);
+    void ScaleWeaponPicture(TFLOAT a_fScale);
+    void SetCharacterAttachment(TINT a_iAnchor, TINT a_iPivot);
     // Switches the first picture between the character's two pictures.
-    void Unk7F20D6DC(TINT a_iMode);
-    void Unk7F20D758(TFLOAT a_fUnk);
+    void SetCharacterMode(TINT a_iMode);
+    void SetFadeSpeed(TFLOAT a_fUnk);
 
     TUnk7F20E260 *m_pUnkB4; // 0xB4
     TUnk7F20E260 *m_pUnkB8; // 0xB8

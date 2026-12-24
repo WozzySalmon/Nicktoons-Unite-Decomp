@@ -478,8 +478,8 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     EnableTrail(0, 1);
     TBOOL bTuning = TUnk7F14BA28::ms_pSingleton != TNULL;
     if (bTuning == 1) {
-        m_fUnk2FC = TUnk7F14BA28::ms_pSingleton->Unk7F14BEE8(7);
-        m_fUnk308 = TUnk7F14BA28::ms_pSingleton->Unk7F14BEE8(8);
+        m_fUnk2FC = TUnk7F14BA28::ms_pSingleton->GetValue(7);
+        m_fUnk308 = TUnk7F14BA28::ms_pSingleton->GetValue(8);
     }
     m_fUnk3C4 = GetIdleDelay();
     m_iUnk164 = 1;
@@ -823,8 +823,8 @@ TBOOL APlayerEntity::CanAttack(TINT)
 TBOOL APlayerEntity::CanCharge()
 {
     if (GetCurrentWeapon() != TNULL) {
-        if (HasEnergy(GetCurrentWeapon()->Unk7F18B524(1, 0)) == 1) {
-            return GetCurrentWeapon()->Unk7F18B4BC();
+        if (HasEnergy(GetCurrentWeapon()->GetShotCost(1, 0)) == 1) {
+            return GetCurrentWeapon()->IsUnlocked();
         }
     }
     return 0;
@@ -1040,7 +1040,7 @@ TINT OnShieldButtonImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
 // then slot 153 with it.
 void APlayerEntity::PickTarget(TINT a_iUnk)
 {
-    if (GetCurrentWeapon() != TNULL && !HasEnergy(GetCurrentWeapon()->Unk7F18B524(a_iUnk, 0))) {
+    if (GetCurrentWeapon() != TNULL && !HasEnergy(GetCurrentWeapon()->GetShotCost(a_iUnk, 0))) {
         SayOutOfEnergy();
         return;
     }
@@ -1163,7 +1163,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
 
     if (IsDead() && GetState() != 0x83) {
         if (m_iUnk310 != 0)
-            ((TUnk7F01D234 *)m_iUnk310)->Unk7F01D4C0();
+            ((TUnk7F01D234 *)m_iUnk310)->ShowCharacterPicture();
         TUnk80195958::ms_pSingleton->Unk7F06E690(5);
         TUnk80195958::ms_pSingleton->ShowHUD();
         FindComponent<AAISchedule>()->SetUnk10(1);
@@ -1180,7 +1180,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         } else if (m_fUnk504 > 0.0f) {
             m_fUnk504 -= a_fDeltaTime;
         } else {
-            m_pUnk458->Unk7F01DFF4(0);
+            m_pUnk458->ShowMarker(0);
             Respawn(TNULL);
         }
     }
@@ -1431,7 +1431,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     if (TUnk80195C40::ms_pSingleton->Unk7F194FCC(m_pUnk318) != m_iUnk174 && Unk7F0A3BDC() == TTRUE)
         SetWeapon(TUnk80195C40::ms_pSingleton->Unk7F194FCC(m_pUnk318));
     if (ASSeqController::ms_pSingleton->IsPlaying() == TTRUE)
-        m_pUnk458->Unk7F01DFF4(0);
+        m_pUnk458->ShowMarker(0);
 }
 
 // Slot 141: the movement animation for the motor state (1 run, 0 walk,
@@ -1549,7 +1549,7 @@ void APlayerEntity::Unk7F09F8C8()
 {
     m_pUnk458 = new TUnk7F01DBCC((TINT)this);
     TUnk7F0154C0::ms_pSingleton->AddMessageBox(m_pUnk458);
-    m_pUnk458->Unk7F01DFF4(0);
+    m_pUnk458->ShowMarker(0);
 }
 
 // Slot 6: the player's reset (a_iUnk1 1: a restart). A held prop is put
@@ -1568,7 +1568,7 @@ TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             m_pUnk20->m_vUnk10 = m_vTranslation;
             TClass *pBomb = &APropBomb::ms_oClass;
             if (m_pUnk320->GetClass()->IsA(pBomb)) {
-                TUnk7F1277E8::ms_pSingleton->Unk7F127998(m_pUnk320);
+                TUnk7F1277E8::ms_pSingleton->ReturnBomb(m_pUnk320);
                 m_pUnk320 = TNULL;
             } else {
                 m_pUnk320->SetVisible(0);
@@ -1588,7 +1588,7 @@ TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     ResetPlayerState();
     m_iUnk380 = 0;
     if (m_pUnk458 != TNULL) {
-        m_pUnk458->Unk7F01DFF4(a_iUnk1 ^ 1);
+        m_pUnk458->ShowMarker(a_iUnk1 ^ 1);
     }
     if (m_pUnk3A8->IsUp()) {
         m_pUnk3A8->Lower();
@@ -1632,7 +1632,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
             m_pUnk4FC->Unk7F21BED8(s_iIconColour);
         }
         if (TUnk80195958::IsSingletonCreated() == TTRUE && m_iUnk310 != 0) {
-            ((TUnk7F01D234 *)m_iUnk310)->Unk7F01D4C0();
+            ((TUnk7F01D234 *)m_iUnk310)->ShowCharacterPicture();
         }
         m_iUnk24 = lbl_80197CFC | 0x88;
         if ((TINT)Unk7F0803B8() == 1) {
@@ -2367,8 +2367,8 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             PPropertyValue oValue(TUnk80195D1C::ms_pSingleton->Unk7F1C77F8(m_iUnk314));
             pText->Unk7F0124B0(0x40, 0x5D, oValue);
         }
-        m_pUnk458->Unk7F01E2D4(pText->m_wszText);
-        m_pUnk458->Unk7F01E788();
+        m_pUnk458->SetMarkerText(pText->m_wszText);
+        m_pUnk458->FlashText();
         break;
     }
     case 0x82: {
@@ -2386,7 +2386,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                                             strEmpty, strEffect, -1, vColour, 0, 0.6f);
         }
         if (pEffect != TNULL) {
-            pEffect->Unk7F1FF110(this);
+            pEffect->SetFollowed(this);
         }
         break;
     }
@@ -2683,7 +2683,7 @@ void APlayerEntity::Respawn(ANTWorldEntity *a_pSender)
     }
     ASoundManager::ms_pSingleton->PlayCue(0xD);
     if (pEffect != TNULL) {
-        pEffect->Unk7F1FF110(this);
+        pEffect->SetFollowed(this);
     }
     DropTokens(a_pSender);
     m_iUnk508 = 0;
@@ -3720,7 +3720,7 @@ TINT APlayerEntity::FindRegroupPosition(TVector4 &a_rPosition)
 TBOOL APlayerEntity::SetWeapon(TINT a_iState)
 {
     if (m_iUnk310 != 0) {
-        ((TUnk7F01D234 *)m_iUnk310)->Unk7F01D43C();
+        ((TUnk7F01D234 *)m_iUnk310)->ShowWeaponPicture();
     }
     m_iUnk174 = a_iState;
     return 1;
@@ -3754,7 +3754,7 @@ void APlayerEntity::Shrink(TINT a_iUnk)
 void APlayerEntity::SetCharacterId(TINT a_iId)
 {
     m_iUnk314 = a_iId;
-    reinterpret_cast<TUnk7F01D234 *>(m_iUnk310)->m_pElement->Unk7F20593C();
+    reinterpret_cast<TUnk7F01D234 *>(m_iUnk310)->m_pElement->UpdateName();
 }
 
 // Slot 161.

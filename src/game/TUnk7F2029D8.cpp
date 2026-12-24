@@ -65,7 +65,7 @@ extern TFLOAT lbl_80195DDC;
 TUnk7F2029D8::TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive)
 {
     m_fUnk5C = m_fUnk58 = 0.0f;
-    m_iUnk60 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(a_szMatLib);
+    m_iUnk60 = TUnk7F05A498::ms_pSingleton->LoadLibrary(a_szMatLib);
     Unk7F2AEFB4();
     TUtil::MemClear(m_apPicture, 0xC);
     Init(a_szGradient, a_szCloud, a_szCloudAdditive);
@@ -74,7 +74,7 @@ TUnk7F2029D8::TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, c
 TUnk7F2029D8::~TUnk7F2029D8()
 {
     Clear();
-    TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iUnk60);
+    TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk60);
     Unk7F2AEFB4();
 }
 
@@ -190,7 +190,7 @@ void TUnk7F2029D8::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F2029D8::Unk7F202FE0(TFLOAT a_fAlpha)
+void TUnk7F2029D8::SetAlpha(TFLOAT a_fAlpha)
 {
     T2GUIPolygon **ppPicture = m_apPicture;
     for (TINT i = 3; i != 0; i--) {
@@ -200,7 +200,7 @@ void TUnk7F2029D8::Unk7F202FE0(TFLOAT a_fAlpha)
     }
 }
 
-TFLOAT TUnk7F2029D8::Unk7F20303C(TINT a_iIndex)
+TFLOAT TUnk7F2029D8::GetPictureAlpha(TINT a_iIndex)
 {
     return m_apPicture[a_iIndex]->GetAlpha();
 }

@@ -48,7 +48,7 @@ GCSaveLoadState *TUnk7F24187C::Unk27(TFLOAT a_fDeltaTime)
         m_pSKU->m_iUnmountResult = fn_80033654(0, &m_pSKU->m_iUnk90, &m_pSKU->m_iUnk94);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
-        if (Unk7F24521C()) {
+        if (IsResetPressed()) {
             m_iStep = 4;
         } else if (m_pSKU->m_iUnmountResult != 0) {
             m_iStep = 3;
@@ -68,7 +68,7 @@ GCSaveLoadState *TUnk7F24187C::Unk27(TFLOAT a_fDeltaTime)
         m_pSKU->m_iUnmountResult = fn_80031DF8(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
-        if (Unk7F24521C()) {
+        if (IsResetPressed()) {
             m_iStep = 4;
             break;
         }
@@ -88,7 +88,7 @@ GCSaveLoadState *TUnk7F24187C::Unk27(TFLOAT a_fDeltaTime)
         m_pSKU->m_iUnmountResult = fn_80031DF8(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
-        if (Unk7F24521C())
+        if (IsResetPressed())
             m_iStep = 4;
         else
             m_iStep = 3;

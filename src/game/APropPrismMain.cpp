@@ -106,7 +106,7 @@ void APropPrismMain::Tick(TFLOAT a_fDelta)
 
     AWorldPropStatic::Tick(a_fDelta);
     TUnk7F1F6E64 *pUnk130 = &m_oUnk130;
-    pUnk130->TUnk7F1F6E64::Unk7F1F6ED4(a_fDelta);
+    pUnk130->TUnk7F1F6E64::Update(a_fDelta);
 
     TUnk7F059C10 *pUnk = &m_oUnkD0;
     pUnk->m_pUnk2C->SetFXMeshValues(pUnk130->m_fUnk0, 0, pUnk130->m_fUnk4, 0);
@@ -118,7 +118,7 @@ void APropPrismMain::Tick(TFLOAT a_fDelta)
     TVector4 *pTranslation = &m_vTranslation;
     mTransform.GetTranslation() = *pTranslation;
     TUnk7F1F6E64 *pUnk11C = &m_oUnk11C;
-    pUnk11C->TUnk7F1F6E64::Unk7F1F6ED4(a_fDelta);
+    pUnk11C->TUnk7F1F6E64::Update(a_fDelta);
 
     if (m_pModel110) {
         m_pModel110->SetMatrix(mTransform);

@@ -111,7 +111,7 @@ extern TVector4 s_afCameraTuning;
 class TUnk7F204B5C : public TUnk7F204B5CData {
 public:
     TUnk7F204B5C(const TCHAR *a_szName) __asm__("__12TUnk7F204B5CPCc");
-    void Unk7F20DE58() __asm__("Unk7F20DE58__12TUnk7F20DA24");
+    void StartFade() __asm__("StartFade__12TUnk7F20DA24");
     TUINT8 m_aUnk98[0x124 - 0x98];
 };
 // Two floats passed by value to the HUD element constructors below (a
@@ -129,17 +129,17 @@ class TUnk7F204E20 : public T2GUIElement {
 public:
     TUnk7F204E20(TINT a_i0, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2,
                  TINT a_i4, TINT a_i5, TINT a_i6) __asm__("fn_7F204E20");
-    void Unk7F2056E4() __asm__("Unk7F2056E4__12TUnk7F204E20");
-    void Unk7F205708() __asm__("Unk7F205708__12TUnk7F204E20");
-    void Unk7F20572C() __asm__("Unk7F20572C__12TUnk7F204E20");
-    void Unk7F205750() __asm__("Unk7F205750__12TUnk7F204E20");
-    void Unk7F205774() __asm__("Unk7F205774__12TUnk7F204E20");
-    void Unk7F2057BC(TINT a_iFlag) __asm__("Unk7F2057BC__12TUnk7F204E20i");
-    void Unk7F205814(TFLOAT a_fValue) __asm__("Unk7F205814__12TUnk7F204E20f");
-    void Unk7F2058F4(TINT a_iAnchor, TINT a_iPivot) __asm__("Unk7F2058F4__12TUnk7F204E20ii");
-    void Unk7F205918(TFLOAT a_fScale) __asm__("Unk7F205918__12TUnk7F204E20f");
+    void ShowWeapon() __asm__("ShowWeapon__12TUnk7F204E20");
+    void ShowWeaponHeld() __asm__("ShowWeaponHeld__12TUnk7F204E20");
+    void ReleaseWeapon() __asm__("ReleaseWeapon__12TUnk7F204E20");
+    void ShowCharacter() __asm__("ShowCharacter__12TUnk7F204E20");
+    void StartFades() __asm__("StartFades__12TUnk7F204E20");
+    void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__12TUnk7F204E20i");
+    void SetFadeSpeeds(TFLOAT a_fValue) __asm__("SetFadeSpeeds__12TUnk7F204E20f");
+    void SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot) __asm__("SetWeaponAttachment__12TUnk7F204E20ii");
+    void SetWeaponScale(TFLOAT a_fScale) __asm__("SetWeaponScale__12TUnk7F204E20f");
     // Refreshes the element from its player's id (0x4C->0x314).
-    void Unk7F20593C() __asm__("Unk7F20593C__12TUnk7F204E20");
+    void UpdateName() __asm__("UpdateName__12TUnk7F204E20");
     TUINT8 m_aUnk4C[0xC];  // 0x4C..0x57
     TINT m_iUnk58;         // 0x58
     TUINT8 m_aUnk5C[0x8];  // 0x5C..0x63
@@ -149,10 +149,10 @@ public:
 class TUnk7F20A894 : public TUnk7F204B5CData {
 public:
     TUnk7F20A894() __asm__("fn_7F20A894");
-    void Unk7F20AEEC() __asm__("Unk7F20AEEC__12TUnk7F20A894");
-    void Unk7F20AF38(TUINT32 a_uiColour) __asm__("Unk7F20AF38__12TUnk7F20A894Ul");
-    void Unk7F20AE74(TINT a_iFlag) __asm__("Unk7F20AE74__12TUnk7F20A894i");
-    void Unk7F20AF24(TFLOAT a_fValue) __asm__("Unk7F20AF24__12TUnk7F20A894f");
+    void StartFades() __asm__("StartFades__12TUnk7F20A894");
+    void SetTextColour(TUINT32 a_uiColour) __asm__("SetTextColour__12TUnk7F20A894Ul");
+    void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__12TUnk7F20A894i");
+    void SetFadeSpeed(TFLOAT a_fValue) __asm__("SetFadeSpeed__12TUnk7F20A894f");
     TUINT8 m_aUnk98[0x118 - 0x98];
 };
 // The text object embedded at the overlay-shadow element's 0xB8 (0x64
@@ -174,7 +174,7 @@ public:
     TUnk7F20E4B0() __asm__("__12TUnk7F20E4B0");
     virtual void GetDimensions(TFLOAT &a_rX, TFLOAT &a_rY) __asm__("GetDimensions__12TUnk7F20E4B0RfT1");
     // Sets the font, the text and the scale.
-    void Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
+    void SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
 
     TUINT8 m_aUnk4C[0x14];      // 0x4C..0x5F
     T2GUIElement *m_pUnk60;   // 0x60
@@ -232,11 +232,11 @@ public:
 
     static TBOOL Unk7F01D084();
     static void Unk7F01D064();
-    void Unk7F01CF48();
-    void Unk7F01CFA8();
-    void Unk7F01D090();
-    void Unk7F01D0EC(TINT a_iUnk);
-    void Unk7F01D18C(TFLOAT a_fUnk);
+    void AttachElements();
+    void AttachText();
+    void StartFades();
+    void SetFadesRunning(TINT a_iUnk);
+    void SetFadeSpeeds(TFLOAT a_fUnk);
     void Unk7F01D1C4(TFLOAT a_fUnk);
     void Unk7F01D1FC(TFLOAT a_fUnk);
 
@@ -258,17 +258,17 @@ public:
     virtual void Hide();
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    void Unk7F01D43C();
-    void Unk7F01D468();
-    void Unk7F01D494();
-    void Unk7F01D4C0();
-    void Unk7F01D4EC();
+    void ShowWeaponPicture();
+    void ShowWeaponPictureHeld();
+    void ReleaseWeaponPicture();
+    void ShowCharacterPicture();
+    void StartFades();
     // These wrappers leave r4/f1 for the GUI call (ANickToonsWorldState
     // passes a flag or a float).
-    void Unk7F01D518(TINT a_iFlag);
-    void Unk7F01D544(TFLOAT a_fValue);
-    void Unk7F01D570(TINT a_iAnchor, TINT a_iPivot);
-    void Unk7F01D59C(TFLOAT a_fScale);
+    void SetFadesRunning(TINT a_iFlag);
+    void SetFadeSpeeds(TFLOAT a_fValue);
+    void SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot);
+    void SetWeaponScale(TFLOAT a_fScale);
     TINT Unk7F01D5C8();
     TINT Unk7F01D5D4();
 
@@ -289,16 +289,16 @@ public:
 
     static TBOOL Unk7F01D928();
     static void Unk7F01D908();
-    void Unk7F01D934();
-    void Unk7F01D960(TINT a_iFlag);
-    void Unk7F01D98C(TFLOAT a_fValue);
+    void StartFades();
+    void SetFadesRunning(TINT a_iFlag);
+    void SetFadeSpeeds(TFLOAT a_fValue);
 
     TGenericListener m_oListener;   // 0x18
     TUnk7F20A894 *m_pElement;       // 0x2C
 };
 
 // The rectangles the overlay-shadow element keeps its two parts inside
-// (ints at 0x8..0x14; Unk7F01E8F4 passes their widths and heights).
+// (ints at 0x8..0x14; PlaceArrow passes their widths and heights).
 class TUnk7F01DBCCRect {
 public:
     TFLOAT GetWidth() const { return m_iUnk10 - m_iUnk08; }
@@ -323,28 +323,28 @@ public:
     virtual void Hide();
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    void Unk7F01DFF4(TINT a_iUnk);
-    void Unk7F01E048(TINT a_iUnk, TFLOAT a_fUnk);
-    void Unk7F01E054(TFLOAT a_fDeltaTime);
-    void Unk7F01E18C(TINT a_iUnk);
-    void Unk7F01E22C(TINT a_iUnk);
-    TINT Unk7F01E2CC();
+    void ShowMarker(TINT a_iUnk);
+    void StartFadeOut(TINT a_iUnk, TFLOAT a_fUnk);
+    void UpdateFadeOut(TFLOAT a_fDeltaTime);
+    void SetTextX(TINT a_iUnk);
+    void SetTextY(TINT a_iUnk);
+    TINT IsMarkerShown();
     // Shows a_wszText, sized to the font at 0x58.
-    void Unk7F01E2D4(const TWCHAR *a_wszText);
+    void SetMarkerText(const TWCHAR *a_wszText);
     // The character's head position on screen, scaled to the GUI's size
     // (returned by value: r3 is the result, r4 this).
-    TUnkHudPair Unk7F01E560();
-    void Unk7F01E788();
+    TUnkHudPair GetHeadScreenPosition();
+    void FlashText();
     // Stand-in for a stripped member whose two element names and int-to-float
-    // conversion constant stay in .rodata after Unk7F01E788's constants.
+    // conversion constant stay in .rodata after FlashText's constants.
     static TFLOAT UnkStripped(const TCHAR **a_ppTop, const TCHAR **a_ppBottom, TINT a_iValue) TSTRIPPED;
-    void Unk7F01E7E4(TINT a_iUnk);
-    void Unk7F01E840(TINT a_iUnk);
-    void Unk7F01E8F4(TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2);
-    void Unk7F01EC5C(TFLOAT a_fUnk);
-    void Unk7F01ECC8(TINT &a_rValue, TFLOAT a_fUnk);
-    TBOOL Unk7F01EE08(TINT *a_pValue, TINT a_iUnk);
-    TBOOL Unk7F01EF0C(TINT *a_pValue, TINT a_iUnk);
+    void ShowText(TINT a_iUnk);
+    void ShowArrow(TINT a_iUnk);
+    void PlaceArrow(TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2);
+    void SetArrowOpacity(TFLOAT a_fUnk);
+    void UpdateBob(TINT &a_rValue, TFLOAT a_fUnk);
+    TBOOL ClampToScreenX(TINT *a_pValue, TINT a_iUnk);
+    TBOOL ClampToScreenY(TINT *a_pValue, TINT a_iUnk);
 
     TINT m_iUnk18;                // 0x18
     TFLOAT m_fUnk1C;              // 0x1C

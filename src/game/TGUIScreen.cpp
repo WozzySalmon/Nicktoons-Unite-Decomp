@@ -32,9 +32,9 @@ extern void Unk7F273CD0(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TINT *a_pX,
 
 extern void Unk7F274C44(void) __asm__("PackChildren__10TGUIWidget");
 
-void Unk7F267EB4(TGUIWidget *a_pWidget);
+void PointerExitCallback(TGUIWidget *a_pWidget);
 
-void Unk7F267EE8(TGUIWidget *a_pWidget);
+void PointerEnterCallback(TGUIWidget *a_pWidget);
 
 extern void Unk7F273F5C(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("SetState__10TGUIWidgetUiUi");
 
@@ -157,7 +157,7 @@ void TGUIScreen::SetInputContext(TGUIInputContext *a_pInputContext)
         a_pInputContext->SetScreen(this);
 }
 
-void TGUIScreen::Unk7F266CE8(TGUIWidget *a_pFrom)
+void TGUIScreen::Paint(TGUIWidget *a_pFrom)
 {
     if (!IsVisible())
         return;
@@ -269,7 +269,7 @@ TBOOL TGUIScreen::MoveFocus(TGUIWidget::NeighbourDirection a_eDirection)
     return TFALSE;
 }
 
-void TGUIScreen::Unk7F2672C0(TGUIWidget *a_pWidget)
+void TGUIScreen::ReleasePointer(TGUIWidget *a_pWidget)
 {
     if (a_pWidget != m_pPointerGrabWidget)
         return;
@@ -279,11 +279,11 @@ void TGUIScreen::Unk7F2672C0(TGUIWidget *a_pWidget)
         pManager->DoRolloverUpdate();
     }
     Unk7F274908(pParent, m_pWidgetUnderPointer,
-                (void *)&Unk7F267EB4, (void *)&Unk7F267EE8);
+                (void *)&PointerExitCallback, (void *)&PointerEnterCallback);
     m_pPointerGrabWidget = TNULL;
 }
 
-void TGUIScreen::Unk7F26734C(TGUIWidget *a_pWidget)
+void TGUIScreen::ReleaseFocus(TGUIWidget *a_pWidget)
 {
     for (TINT i = m_aFocusGrabs.Size() - 1; i >= 0; i--) {
         if (m_aFocusGrabs[i] == a_pWidget) {
@@ -371,7 +371,7 @@ void TGUIScreen::DoRolloverUpdate()
 {
     TINT iX = 0, iY = 0;
     TGUIWidget *pWidget = Unk7F2746FC(m_iPointerX, m_iPointerY, &iX, &iY, 4, 4);
-    Unk7F267C1C(pWidget, iX, iY);
+    UpdateRollover(pWidget, iX, iY);
 }
 
 // Moves the pointer by a relative move (accelerated) or to an absolute
@@ -426,7 +426,7 @@ void TGUIScreen::SetPointerVisible(TBOOL a_bVisible)
     }
 }
 
-TBOOL TGUIScreen::Unk7F267C1C(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
+TBOOL TGUIScreen::UpdateRollover(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
 {
     TGUIWidget *aEvent[2];
     if (m_pPointerGrabWidget) {
@@ -448,7 +448,7 @@ TBOOL TGUIScreen::Unk7F267C1C(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
     if (pGrab && !pGrab->IsAncestorOf(pWidget))
         pWidget = this;
     if (pWidget != m_pWidgetUnderPointer) {
-        Unk7F274908(m_pWidgetUnderPointer, pWidget, (void *)&Unk7F267EB4, (void *)&Unk7F267EE8);
+        Unk7F274908(m_pWidgetUnderPointer, pWidget, (void *)&PointerExitCallback, (void *)&PointerEnterCallback);
         aEvent[0] = m_pWidgetUnderPointer;
         aEvent[1] = pWidget;
         m_pWidgetUnderPointer = pWidget;
@@ -477,9 +477,9 @@ void TGUIScreen::ApplyPointerAccel(TINT &a_rX, TINT &a_rY)
         a_rY *= 2;
 }
 
-void Unk7F267EB4(TGUIWidget *a_pWidget) { a_pWidget->OnPointerExit(); }
+void PointerExitCallback(TGUIWidget *a_pWidget) { a_pWidget->OnPointerExit(); }
 
-void Unk7F267EE8(TGUIWidget *a_pWidget) { a_pWidget->OnPointerEnter(); }
+void PointerEnterCallback(TGUIWidget *a_pWidget) { a_pWidget->OnPointerEnter(); }
 
 // As in OpenBarnyard (its RemoveFocusGrabs inlined): the widget and its descendants
 // lose their focus grabs and the focus, and the pointer leaves them (the
@@ -496,8 +496,8 @@ void TGUIScreen::NotifyDescendantCantFocus(TGUIWidget *a_pWidget)
         ChangeWidgetFocus(a_pWidget->m_pParent, TFALSE);
     if (m_pWidgetUnderPointer &&
         (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
-        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&Unk7F267EB4,
-                    (void *)&Unk7F267EE8);
+        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&PointerExitCallback,
+                    (void *)&PointerEnterCallback);
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, a_pWidget);
         m_pWidgetUnderPointer = a_pWidget->m_pParent;
         m_oRolloverEmitter.Throw((void *)&oEvent);
@@ -526,11 +526,11 @@ void TGUIScreen::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
         ChangeWidgetFocus(a_pWidget->m_pParent, TFALSE);
     if (m_pPointerGrabWidget &&
         (m_pPointerGrabWidget == a_pWidget || m_pPointerGrabWidget->IsDescendantOf(a_pWidget)))
-        Unk7F2672C0(m_pPointerGrabWidget);
+        ReleasePointer(m_pPointerGrabWidget);
     if (m_pWidgetUnderPointer &&
         (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
-        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&Unk7F267EB4,
-                    (void *)&Unk7F267EE8);
+        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&PointerExitCallback,
+                    (void *)&PointerEnterCallback);
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, a_pWidget);
         m_pWidgetUnderPointer = a_pWidget->m_pParent;
         m_oRolloverEmitter.Throw((void *)&oEvent);
@@ -549,8 +549,8 @@ void TGUIScreen::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pO
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, pWidget);
         m_pWidgetUnderPointer = pWidget;
         m_oRolloverEmitter.Throw((void *)&oEvent);
-        Unk7F274908(a_pOldParent, m_pWidgetUnderPointer, (void *)&Unk7F267EB4,
-                    (void *)&Unk7F267EE8);
+        Unk7F274908(a_pOldParent, m_pWidgetUnderPointer, (void *)&PointerExitCallback,
+                    (void *)&PointerEnterCallback);
     }
     TGUIWidget::NotifyDescendantRemoved(a_pWidget, a_pOldParent);
 }

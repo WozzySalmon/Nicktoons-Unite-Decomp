@@ -32,18 +32,18 @@ void TUnk7F1C86F0::Unk01()
         iPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6990((TINT)m_pDevice);
     TINT iColour = -1;
     if (iPlayer == 4) {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x154), TNULL, &m_pSelf, TNULL, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x154), TNULL, &m_pSelf, TNULL, -1.0f, -1.0f);
     } else {
         Unk7F0124B0(m_wszUnk124, 0x40, 0x155, PPropertyValue((TWCHAR *)Unk7F20A47C(iPlayer), TFALSE));
         iColour = TUnk80195D14::ms_pSingleton->Unk7F1C7440(iPlayer);
-        m_pMenu->Unk7F20F5DC(m_wszUnk124, TNULL, TNULL, TNULL, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(m_wszUnk124, TNULL, TNULL, TNULL, -1.0f, -1.0f);
     }
-    m_pMenu->Unk7F210164(0, iColour, 1);
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x156), (void (*)(void *))Unk7F1C8AE4, &m_pSelf, TNULL,
+    m_pMenu->SetEntryColour(0, iColour, 1);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), (void (*)(void *))Unk7F1C8AE4, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x157), (void (*)(void *))Unk7F1C8AF4, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), (void (*)(void *))Unk7F1C8AF4, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->Unk7F20F970(2, 0.0f, 0.0f, -1.0f, 50.0f);
+    m_pMenu->LayOut(2, 0.0f, 0.0f, -1.0f, 50.0f);
     TUnk7F1CAEC0::Unk01();
 }
 
@@ -61,14 +61,14 @@ TBOOL TUnk7F1C86F0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 
 void TUnk7F1C86F0::Unk08(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 1;
     switch (m_iUnk08) {
     case 0:
         if (TUnk80195D14::ms_pSingleton->Unk7F1C6A0C() > 1) {
             TUnk80195D14::ms_pSingleton->Unk7F1C5E64((TInputDeviceController *)m_pDevice);
-            Unk7F1CB490(0);
-            Unk7F1CB594(0);
+            SetMenuMusic(0);
+            SetMenuPaused(0);
             TUnk80195710::ms_pSingleton->Unk7F03A5C8();
             m_pState->Unk7F1CAAAC();
             SwitchTo(TNULL);

@@ -61,29 +61,29 @@ public:
 
     // Reads the first entry of the property list: the enemy to spawn and its
     // pickups ("MinPickups", "MaxPickups", "Target", "PickupType").
-    void Unk7F1A4A48(class AEntityParams *a_pProperties);
+    void LoadSpawnParams(class AEntityParams *a_pProperties);
     // Sets the possessing ghost (TNULL when it leaves).
-    void Unk7F1A54C0(ANTCharEntity *a_pGhost);
+    void SetGhost(ANTCharEntity *a_pGhost);
     // Starts a stun for the given hit type; TTRUE if it is stunned.
-    TBOOL Unk7F1A5760(TINT a_iType);
+    TBOOL StartStun(TINT a_iType);
     // TTRUE when it may summon its ghosts now.
-    TBOOL Unk7F1A5858();
+    TBOOL CanSummonNow();
     // TTRUE if one more ghost (two with an enemy to spawn) fits.
-    TBOOL Unk7F1A58D0();
+    TBOOL HasRoomForGhosts();
     // Summons one or two ghosts beside it.
-    void Unk7F1A5914() __asm__("fn_7F1A5914");
+    void SummonGhosts() __asm__("fn_7F1A5914");
     // TTRUE if nothing blocks the two points beside it.
-    TBOOL Unk7F1A5BB0() __asm__("fn_7F1A5BB0");
+    TBOOL IsSummonSpaceFree() __asm__("fn_7F1A5BB0");
     // Adds a summoned ghost to the first free place.
-    void Unk7F1A5F18(AGhost *a_pGhost);
+    void AddGhost(AGhost *a_pGhost);
     // Starts or ends the stun.
-    void Unk7F1A5FAC(TBOOL a_bStunned);
+    void SetStunned(TBOOL a_bStunned);
     // Plays an animation unless it is playing (or restarts it).
-    TBOOL Unk7F1A62EC(const TPString8 &a_rName, TBOOL a_bRestart);
+    TBOOL PlayZombieAnimation(const TPString8 &a_rName, TBOOL a_bRestart);
     // Reserves the zombie for one of its ghosts; TTRUE if a_pGhost has it.
-    TBOOL Unk7F1A6350(ANTCharEntity *a_pGhost);
+    TBOOL Reserve(ANTCharEntity *a_pGhost);
     // Frees the reservation of a_pGhost.
-    void Unk7F1A63CC(ANTCharEntity *a_pGhost);
+    void Unreserve(ANTCharEntity *a_pGhost);
 
     // Stand-in for a member removed by the linker: its -1.0f is in this
     // unit's .rodata (0x80092F50) but no retained code uses it.

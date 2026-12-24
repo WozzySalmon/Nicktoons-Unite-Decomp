@@ -104,8 +104,8 @@ public:
     TINT Unk7F0A34A8() __asm__("fn_7F0A34A8");
     void Unk7F0A55FC();
     // TUnk7F01D234's functions (game/ACamera.cpp), called on this object.
-    void Unk7F01D468() __asm__("Unk7F01D468__12TUnk7F01D234");
-    void Unk7F01D494() __asm__("Unk7F01D494__12TUnk7F01D234");
+    void ShowWeaponPictureHeld() __asm__("ShowWeaponPictureHeld__12TUnk7F01D234");
+    void ReleaseWeaponPicture() __asm__("ReleaseWeaponPicture__12TUnk7F01D234");
     // Called by APlayerInputComponent when a controller event stops its repeats.
     void StruggleAgainstChains();
     void SetShielding(TINT a_iUnk);

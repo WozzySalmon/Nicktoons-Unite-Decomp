@@ -166,12 +166,12 @@ void APropPrism::Tick(TFLOAT a_fDeltaTime)
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.Unk7F2932B8(-fAngle);
         oMatrix.SetTranslation(m_vTranslation);
-        m_oUnk15C.Unk7F1F6ED4(a_fDeltaTime);
+        m_oUnk15C.Update(a_fDeltaTime);
         if (m_refUnk13C) {
             m_refUnk13C->SetMatrix(oMatrix);
             m_refUnk13C->SetFXMeshValues(m_oUnk15C.m_fUnk0, 0, m_oUnk15C.GetUnk4(), 0);
         }
-        m_oUnk148.Unk7F1F6ED4(a_fDeltaTime);
+        m_oUnk148.Update(a_fDeltaTime);
         for (TINT i = 0; i < 11; i++) {
             if (m_arefUnk110[i])
                 m_arefUnk110[i]->SetFXMeshValues(m_oUnk148.m_fUnk0, 0, m_oUnk148.GetUnk4(), 0);

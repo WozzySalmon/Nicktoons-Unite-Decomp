@@ -31,19 +31,19 @@ public:
     AWeaponFoamGloves();
     virtual ~AWeaponFoamGloves();
 
-    virtual TINT Unk7F18BA04();
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk);
-    virtual void Unk7F18BA14(void *a_pEntity);
-    virtual void Unk7F18B490(TBOOL a_bUnk);
+    virtual TINT GetWeaponType();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk);
+    virtual void SetOwner(void *a_pEntity);
+    virtual void SetVisible(TBOOL a_bUnk);
 
-    void Unk7F190778(TFLOAT a_fScale);
-    void Unk7F190DB8();
-    void Unk7F1913E0(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fUnk);
-    void Unk7F19144C(TINT a_iIndex);
-    void Unk7F1914BC(TFLOAT a_fDeltaTime);
-    void Unk7F191768();
-    void Unk7F191A30(const TMatrix44 &a_rcIn, TMatrix44 &a_rMatrix);
+    void SetGloveScale(TFLOAT a_fScale);
+    void UpdateGloves();
+    void StartInflating(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fUnk);
+    void InflateGlove(TINT a_iIndex);
+    void UpdateInflateEffects(TFLOAT a_fDeltaTime);
+    void ReleaseGloves();
+    void MirrorMatrix(const TMatrix44 &a_rcIn, TMatrix44 &a_rMatrix);
 
     // Strings left in this unit's .rodata by inline functions whose code
     // the original linker removed. No function here calls them.
@@ -73,7 +73,7 @@ public:
     void *m_pUnk70;             // 0x70
 };
 
-inline TINT AWeaponFoamGloves::Unk7F18BA04() { return 7; }
+inline TINT AWeaponFoamGloves::GetWeaponType() { return 7; }
 
 extern TVector4 s_oFoamGloveScale;
 extern TFLOAT s_fFoamGlovesAimCache;

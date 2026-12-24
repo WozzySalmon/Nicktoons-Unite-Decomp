@@ -23,21 +23,21 @@ public:
     AWeaponRemedy(TPString8 *a_pString);
     virtual ~AWeaponRemedy();
 
-    virtual TINT Unk7F18BA04() { return 0xD; }
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F18BA14(void *a_pEntity);
-    virtual TBOOL Unk7F18B4BC() { return TFALSE; }
+    virtual TINT GetWeaponType() { return 0xD; }
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void SetOwner(void *a_pEntity);
+    virtual TBOOL IsUnlocked() { return TFALSE; }
 
     void Unk7F1992F4();
-    void Unk7F199328();
-    void Unk7F199354();
-    void Unk7F199490(TINT a_iUnk);
-    void Unk7F199498();
-    void Unk7F199594();
-    void Unk7F19A038(TINT a_iUnk);
-    void Unk7F19A128();
-    void Unk7F19A1C8(TINT a_iUnk);
-    void Unk7F19A214();
+    void EndRemedy();
+    void CancelRemedy();
+    void SetLocatorBone(TINT a_iUnk);
+    void ResetLocatorBone();
+    void UpdateGlowBillboard();
+    void SetRemedyActive(TINT a_iUnk);
+    void StartHealBeam();
+    void SetRemedyVisible(TINT a_iUnk);
+    void CreateAnimations();
 
     TUnk7F1E8F14 m_oUnk10;           // 0x10
     AParticleSystemGeneric *m_pUnk80;       // 0x80

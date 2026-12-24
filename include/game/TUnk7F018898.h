@@ -27,31 +27,31 @@ public:
     virtual void Hide();
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    virtual void Unk7F0181B0(TINT a_iUnk);
+    virtual void ShowElement(TINT a_iUnk);
     // Shared with TUnk7F017890 and TUnk7F016E88, which call it by label.
-    virtual void *Unk7F019BCC();
+    virtual void *IsElementShown();
 
-    void Unk7F018998(TUnk24 a_oRecord);
-    void Unk7F019540(TINT a_iIndex);
-    void Unk7F019610(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TINT a_iX, TINT a_iY,
+    void SetHudRecord(TUnk24 a_oRecord);
+    void SetPicture(TINT a_iIndex);
+    void AddText(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TINT a_iX, TINT a_iY,
                      TINT a_iShadowX, TINT a_iShadowY);
-    void Unk7F0199BC(TINT a_iIndex);
-    void Unk7F0192B0(const TCHAR *a_szName, TINT a_iX, TINT a_iY);
+    void SetText(TINT a_iIndex);
+    void AddPicture(const TCHAR *a_szName, TINT a_iX, TINT a_iY);
 
     TINT m_iUnk18;                    // 0x18
     ANTCharEntity *m_pUnk1C;          // 0x1C
     TUnk7F20E260 *m_pUnk20;           // 0x20: the picture shown (m_oVector24[m_iUnk74])
-    TArray<TUnk7F20E260 *> m_oVector24; // 0x24: the pictures (Unk7F0192B0), grows by 10
-    // A text and its shadow (Unk7F019610), both hidden until shown.
+    TArray<TUnk7F20E260 *> m_oVector24; // 0x24: the pictures (AddPicture), grows by 10
+    // A text and its shadow (AddText), both hidden until shown.
     struct TextPair {
         TUnk7F038DD8 *m_pText;   // 0x0
         TUnk7F038DD8 *m_pShadow; // 0x4: colour 0xFF, offset by the record's m_iUnk14/m_iUnk18
     };
 
     TextPair *m_pPair34;              // 0x34: the text shown (&m_oVector38[m_iUnk78])
-    TArray<TextPair> m_oVector38;     // 0x38: the texts (Unk7F019610), grows by 10
+    TArray<TextPair> m_oVector38;     // 0x38: the texts (AddText), grows by 10
     TINT m_iUnk48;                    // 0x48
-    // 0x4C: what Unk7F018998 copies in (a TUnk24 record).
+    // 0x4C: what SetHudRecord copies in (a TUnk24 record).
     struct Record {
         const TWCHAR *m_wszText;  // 0x0 (0x4C)
         const TCHAR *m_szPicture; // 0x4 (0x50): a texture section name

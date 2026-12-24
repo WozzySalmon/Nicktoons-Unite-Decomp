@@ -98,7 +98,7 @@ ASandy::ASandy(const TCHAR *a_szName)
     m_iUnk17C = m_iUnk180 = TUnk8019599C::ms_pSingleton->m_pUnk00->m_iUnk18;
 
     SetHudElement(new TUnk7F01D9B8(this));
-    m_pHudElement->Unk7F0181B0(0);
+    m_pHudElement->ShowElement(0);
 
     TUnk7F01D9B8 *pHud = m_pHudElement;
     TUINT32 uiColour = ((TUINT32)(TINT)(TUnk8019565C::ms_pSingleton->m_pUnk20->m_fUnk2C * 255.0f) << 24) |
@@ -181,7 +181,7 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
 
     if (m_iUnk294 != 0) {
         if (m_pHudElement != TNULL)
-            m_pHudElement->m_pUnk20->Unk7F20DC08(1, 0);
+            m_pHudElement->m_pUnk20->StartColourAnimation(1, 0);
         UpdatePendingLife(a_fDeltaTime);
     }
     m_pUnk300->Unk7F1E621C(a_fDeltaTime);

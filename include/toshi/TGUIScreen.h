@@ -109,17 +109,17 @@ public:
     virtual void Layout(TINT16 a_iMaxWidth, TINT16 a_iMaxHeight);
 
     // TGUIScreen's own functions (OpenBarnyard's names).
-    void Unk7F266CE8(TGUIWidget *a_pWidget);
+    void Paint(TGUIWidget *a_pWidget);
     void ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact);
     TBOOL MoveFocus(TGUIWidget::NeighbourDirection a_eDirection);
-    void Unk7F2672C0(TGUIWidget *a_pWidget);
-    void Unk7F26734C(TGUIWidget *a_pWidget);
+    void ReleasePointer(TGUIWidget *a_pWidget);
+    void ReleaseFocus(TGUIWidget *a_pWidget);
     TBOOL NotifyInputEvent(TInputInterface::InputEvent *a_pEvent);
     TBOOL UpdatePointerPosition(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
     void SetInputContext(TGUIInputContext *a_pInputContext);
     TBOOL SetPointerPosition(TINT a_iX, TINT a_iY);
     void SetPointerVisible(TBOOL a_bVisible);
-    TBOOL Unk7F267C1C(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY);
+    TBOOL UpdateRollover(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY);
     void ApplyPointerAccel(TINT &a_rX, TINT &a_rY);
     void NotifyDescendantCantFocus(TGUIWidget *a_pWidget);
     TGUIWidget *Unk7F2746FC(TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY,

@@ -80,7 +80,7 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
     m_pUnkB4 = new TUnk7F20E4B0();
     const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x161);
-    m_pUnkB4->Unk7F20E544((TINT)pFont, wszTitle, pBlock->m_fUnk180);
+    m_pUnkB4->SetUpText((TINT)pFont, wszTitle, pBlock->m_fUnk180);
     m_pUnkB4->SetAttachment(3, 3);
     m_pUnkB4->m_oText.SetAttachment(3, 3);
     m_pUnkB4->m_oText.m_iUnk3C = uiColour;
@@ -98,7 +98,7 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
     m_oCounter.m_pFont = (T2GUIFont *)TUnk801956C0::ms_pUnk801956C4;
     m_pUnkBC = new TUnk7F20E4B0();
-    m_pUnkBC->Unk7F20E544((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, ((TUnk801956C0 *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
+    m_pUnkBC->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, ((TUnk801956C0 *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
     m_pUnkBC->SetAttachment(5, 5);
     m_pUnkBC->SetFlag(1, TTRUE);
     m_pUnkBC->m_oText.m_iUnk3C = uiColour;
@@ -114,9 +114,9 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
 
     T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBg");
     m_pUnkC4 = new TUnk7F20E260();
-    m_pUnkC4->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pUnkC4->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkC4->SetAttachment(4, 4);
-    m_pUnkC4->Unk7F20E35C(pEntry);
+    m_pUnkC4->SetPicture(pEntry);
     m_pUnkC4->SetFlag(1, TTRUE);
     m_pUnkC4->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
     TFLOAT fW2, fH2;
@@ -185,7 +185,7 @@ void TUnk7F20E668::Tick(TFLOAT a_fDeltaTime)
     if (m_oCounter.m_fTarget > m_oCounter.m_fShown) {
         m_oCounter.m_fShown += m_oCounter.m_fTarget * a_fDeltaTime / TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk190;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
-        Unk7F20EF38(1);
+        SetCountSound(1);
         Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
         m_pUnkBC->GetText()->SetText(m_oCounter.m_awszText);
         if (m_oCounter.m_pFont) {
@@ -195,7 +195,7 @@ void TUnk7F20E668::Tick(TFLOAT a_fDeltaTime)
             m_pUnkBC->GetText()->SetLayoutWidth(((TUnk801956C0 *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
         }
     } else {
-        Unk7F20EF38(0);
+        SetCountSound(0);
         if (m_oCounter.m_iUnk50 == 1) {
             ASoundManager::ms_pSingleton->PlayCue(3);
             m_oCounter.m_iUnk50 = 0;
@@ -209,7 +209,7 @@ void TUnk7F20E668::Render()
     T2GUIElement::Render();
 }
 
-void TUnk7F20E668::Unk7F20EF38(TINT a_iOn)
+void TUnk7F20E668::SetCountSound(TINT a_iOn)
 {
     if (a_iOn == 1) {
         if (m_oCounter.m_iSound == -1)

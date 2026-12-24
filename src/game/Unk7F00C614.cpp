@@ -48,18 +48,18 @@ void TUnk7F00C614::Unk02()
 void TUnk7F00C614::Unk08()
 {
     if (m_pMenu)
-        m_pMenu->Unk7F210220(TFALSE);
+        m_pMenu->Show(TFALSE);
 }
 
 void TUnk7F00C614::Unk07()
 {
     if (m_pMenu)
-        m_pMenu->Unk7F210220(TTRUE);
+        m_pMenu->Show(TTRUE);
 }
 
 void TUnk7F00C614::Unk06(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 1;
 
     switch (m_iUnk08) {
@@ -109,7 +109,7 @@ TBOOL TUnk7F00C614::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
         a_pEvent->m_pSource->IsDown(TInputDeviceKeyboard::KEY_GRAVE))
         return TTRUE;
 
-    TINT iCommand = TUnk7F20EFA4::Unk7F2100B8(a_pEvent);
+    TINT iCommand = TUnk7F20EFA4::GetCommand(a_pEvent);
     TBOOL bPass = TFALSE;
     if (a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_REPEAT)
         bPass = Unk7F00CAAC(iCommand, a_pEvent);
@@ -124,7 +124,7 @@ TBOOL TUnk7F00C614::Unk7F00CAAC(TINT a_iCommand, const TInputInterface::InputEve
 
     if (a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_GONE_DOWN ||
         a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_REPEAT) {
-        m_iSelected = m_pMenu->m_pUnkC->Unk7F038B4C();
+        m_iSelected = m_pMenu->m_pUnkC->GetSelectedIndex();
         switch (a_iCommand) {
         case 0x10:
             bResult = Unk7F00CE64();
@@ -142,7 +142,7 @@ void Unk7F00CCD4(void *a_pData);
 
 void TUnk7F00C614::Unk7F00CB30()
 {
-    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x11A));
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x11A));
 
     TUnk7F2402AC *pSave = g_oTheApp.m_pUnk6C;
     for (TINT i = 0; i <= 3; i++) {
@@ -155,7 +155,7 @@ void TUnk7F00C614::Unk7F00CB30()
 
         pEntry->m_iIndex = iLevel;
         pEntry->m_pScreen = this;
-        TUnk7F038B90 *pItem = m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(Unk7F00F0B8(iLevel)),
+        TUnk7F038B90 *pItem = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(Unk7F00F0B8(iLevel)),
                                                    Unk7F00CCD4, pEntry, TUnk801956C0::ms_pUnk801956C4,
                                                    TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk68, -1.0f);
         if (pSave->GetLevel() >= pEntry->m_iIndex) {
@@ -167,7 +167,7 @@ void TUnk7F00C614::Unk7F00CB30()
     }
 
     TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
-    m_pMenu->Unk7F20F970(m_iSelected, pColours->m_fUnk60, pColours->m_fUnk64, pColours->m_fUnk70, 50.0f);
+    m_pMenu->LayOut(m_iSelected, pColours->m_fUnk60, pColours->m_fUnk64, pColours->m_fUnk70, 50.0f);
     m_pMenu->m_pUnkC->Unk7F21B3A4(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
     m_pMenu->m_pUnkC->Unk7F21B3D0(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
     m_pMenu->m_pUnkC->m_iUnkB0 = 1;
@@ -251,9 +251,9 @@ void TUnk7F00C614::Unk7F00CF20()
 
     // The up arrow: the picture upside down.
     m_apArrows[0] = new TUnk7F20E260();
-    m_apArrows[0]->Unk7F20E338((TFLOAT)(pMaterial->m_iUnk10 - pMaterial->m_iUnk08),
+    m_apArrows[0]->SetSize((TFLOAT)(pMaterial->m_iUnk10 - pMaterial->m_iUnk08),
                                (TFLOAT)(pMaterial->m_iUnk14 - pMaterial->m_iUnk0C));
-    m_apArrows[0]->Unk7F20E35C(pMaterial);
+    m_apArrows[0]->SetPicture(pMaterial);
     m_apArrows[0]->SetAttachment(4, 4);
     m_apArrows[0]->m_oPicture.m_iUnk3C = uiColour;
     m_pMenu->m_pUnkC->AddChildTail(m_apArrows[0]);
@@ -263,9 +263,9 @@ void TUnk7F00C614::Unk7F00CF20()
 
     // The down arrow.
     m_apArrows[1] = new TUnk7F20E260();
-    m_apArrows[1]->Unk7F20E338((TFLOAT)(pMaterial->m_iUnk10 - pMaterial->m_iUnk08),
+    m_apArrows[1]->SetSize((TFLOAT)(pMaterial->m_iUnk10 - pMaterial->m_iUnk08),
                                (TFLOAT)(pMaterial->m_iUnk14 - pMaterial->m_iUnk0C));
-    m_apArrows[1]->Unk7F20E35C(pMaterial);
+    m_apArrows[1]->SetPicture(pMaterial);
     m_apArrows[1]->SetAttachment(4, 4);
     m_apArrows[1]->m_oPicture.m_iUnk3C = uiColour;
     m_pMenu->m_pUnkC->AddChildTail(m_apArrows[1]);

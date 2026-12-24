@@ -43,7 +43,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L432-L434 -->
 - **`switch` over `if`/`else if` on small constants:** `cmpwi; beq; cmpwi; beq;
   b` is a `switch` (also when the cases leave a variable unassigned); `if`
-  chains lay the blocks out differently (`TUnk7F213EE8::Unk7F214DA4`).
+  chains lay the blocks out differently (`TUnk7F213EE8::Step`).
 
 <!-- archive: L442-L447 -->
 - **Cross-jumping (tail merging):** Identical exits are merged *after*
@@ -213,7 +213,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   body assigns later. A literal `1` passed to an inline setter
   (`SetTextureNum(1)`) already lives 3 insns (the inline parameter's
   copy), enough to be moved where a plain store's `1` (lifetime 1) is not.
-  The same goes for call arguments: AVlad's summon loop (`Unk7F0F0EF8`,
+  The same goes for call arguments: AVlad's summon loop (`SummonMinions`,
   79 to 4 differing) hoists its stack argument 1 only when the flags reach
   `fn_7F0C4380` as parameters of an inline wrapper (default arguments
   work too); a wrapper with the literals inside it does not. The order in
@@ -631,7 +631,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   pointer and `i * sizeof(Entry)` as two registers, each stepped by `addi`.
   Writing `pEntry = &m_aEntries[i];` (or using `m_aEntries[i]` directly)
   instead computes the pointer with `add rP, rThis, rOffset` in each pass.
-  (`TUnk7F0958F0::Unk7F095A74` in game/AJimmy.cpp.)
+  (`TUnk7F0958F0::TakeSlot` in game/AJimmy.cpp.)
 
 - **`addi rS, rThis, 0x10` in a loop's preheader and `lfs f, 4(rS)` in the body (one field of a member vector):** a reference local declared inside the loop (`const TVector4 &rcPos = m_vUnk10;`); loop.c hoists its init. Where it is declared moves the `addi` within the preheader: in AProjectileDoodleBob::FindSwitchBelow it had to sit in a nested `if` after the other tests (declared at the top of the body, the `addi` came before the class address `lis`).
 - **A loop's test load that keeps the field offset (`lfs f0,0x14(r4)`
@@ -729,7 +729,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   loop after a flag set to 0 (`lwzx r9,rBase,rFlag` here, `lwz r9,0x184(r29)`
   in the original): reading the array through a local pointer
   (`ACrystalFire **ppFires = m_apUnk184; ... ppFires[i]`) folds it
-  (TUnk7F1FBFBC::Unk7F1FBD74).
+  (TUnk7F1FBFBC::Update).
 
 <!-- archive: L2410-L2416 -->
 - **A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`:**
@@ -941,7 +941,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   counter GCC's loop pass replaced by one of its derived pointers
   (`&table[i * 2]`). A source loop over the pointer itself
   (`for (p = table; p <= end; p += 2)`) keeps an entry test and compares
-  unsigned (`cmplw`) (AWeaponAirBlaster::Unk7F18BA0C).
+  unsigned (`cmplw`) (AWeaponAirBlaster::Update).
 - **The order of the increments at the bottom of a loop** follows the
   source: an explicit pointer written in the `for` increment comes out
   where it is written (`ppFunction++, i++` gives the pointer's `addi`
@@ -965,7 +965,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   accessor (`if (m_aEffects[i].HasParticle())`,
   `m_aEffects[i].Unk7F1E9388(...)`) gave the original's order (the field
   read as `m_aEffects[i].m_pParticle` instead gave a different loop)
-  (AWeaponAirBlaster::Unk7F18BA0C).
+  (AWeaponAirBlaster::Update).
 - **Hoisted float constants whose `lis` registers alternate r11, r9, r11
   where this build gives r9, r11, r9**: local-alloc takes each `lis`
   pseudo in order of priority (uses per insn of life after sched1, then
@@ -978,7 +978,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   them: taking the table pointer (`&s_aAirBlasterSphereDirections[i * 2]`)
   just before its use, after the call that uses the first constant,
   instead of at the top of the body put its `lis` there
-  (AWeaponAirBlaster::Unk7F18BA0C; `-dl` prints "Register N in R").
+  (AWeaponAirBlaster::Update; `-dl` prints "Register N in R").
 - **Sums stored through two reference parameters:** `a_rWidth = ...;
   a_rHeight = ...;` reloads every array value the second sum reads after
   the first store (the reference may point into the array). When the
@@ -1284,7 +1284,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   saved register; a reference (`TVector4 &r = a[i]; r.w = x;`) folds the
   store into `12(rPoint)`. Only the pointer-arithmetic form gives the
   original's separate pointer that starts at the field's address
-  (AZombieBase::Unk7F1A5BB0).
+  (AZombieBase::IsSummonSpaceFree).
 - **The next vertex of a triangle (`i == 2 ? 0 : i + 1`) as an index
   select:** the original's `addi r7,ri,1; cmpwi ri,2; bne; li r7,0;
   slwi r0,r7,2; lwzx r9,rBase,r0` comes from `TINT iNext = i + 1; if (i ==

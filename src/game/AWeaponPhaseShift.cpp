@@ -34,7 +34,7 @@ AWeaponPhaseShift::~AWeaponPhaseShift()
 {
 }
 
-void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk14 > 0.0f) {
         m_fUnk14 -= a_fDeltaTime;
@@ -50,7 +50,7 @@ void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     } else {
         TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
         m_fUnk18 += a_fDeltaTime;
-        TFLOAT fAmount = m_fUnk18 * (TFLOAT)pManager->Unk7F1965B0(Unk7F18BA04(), 1);
+        TFLOAT fAmount = m_fUnk18 * (TFLOAT)pManager->Unk7F1965B0(GetWeaponType(), 1);
         if (fAmount >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)fAmount);
             m_fUnk18 = 0.0f;
@@ -67,7 +67,7 @@ void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     if (m_iUnk1C == 1) {
         m_fUnk24 += a_fDeltaTime;
         if (m_fUnk24 > TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk04)
-            Unk7F197320(0);
+            SetHovering(0);
         m_fUnk20 += a_fDeltaTime;
         TFLOAT fAmount = m_fUnk20 * -(TFLOAT)TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk0C;
         if (fAmount < -1.0f) {
@@ -77,7 +77,7 @@ void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
 }
 
-TINT AWeaponPhaseShift::Unk7F197134(TINT a_iMode)
+TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
 {
     if (a_iMode == 0 && ((APlayerEntity *)m_pEntity)->Unk7F0A34A8() == 1)
         return 0;
@@ -85,15 +85,15 @@ TINT AWeaponPhaseShift::Unk7F197134(TINT a_iMode)
     m_iUnk10 = a_iMode;
     m_fUnk14 = 0.25f;
     if (a_iMode == 1) {
-        Unk7F19725C(1);
-        Unk7F1972AC(1);
+        SetPhasedCollision(1);
+        SetPhasedFist(1);
         m_fUnk18 = 0.0f;
         m_fUnk28 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk08;
         ASoundManager::ms_pSingleton->PlayCue3D(0x74, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
     } else {
-        Unk7F19725C(0);
-        Unk7F1972AC(0);
-        Unk7F197320(0);
+        SetPhasedCollision(0);
+        SetPhasedFist(0);
+        SetHovering(0);
         m_fUnk18 = 0.0f;
         if (((APlayerEntity *)m_pEntity)->Unk7F0A772C() == 1)
             ASoundManager::ms_pSingleton->PlayCue3D(0x7B, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
@@ -101,7 +101,7 @@ TINT AWeaponPhaseShift::Unk7F197134(TINT a_iMode)
     return 1;
 }
 
-void AWeaponPhaseShift::Unk7F19725C(TINT a_iMode)
+void AWeaponPhaseShift::SetPhasedCollision(TINT a_iMode)
 {
     if (a_iMode == 1) {
         ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iUnk38 = 0x10;
@@ -112,13 +112,13 @@ void AWeaponPhaseShift::Unk7F19725C(TINT a_iMode)
     ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x188;
 }
 
-void AWeaponPhaseShift::Unk7F1972AC(TINT a_iMode)
+void AWeaponPhaseShift::SetPhasedFist(TINT a_iMode)
 {
     if (((ANTWorldEntity *)m_pEntity)->IsA(&ADanny::ms_oClass) == 1)
-        ((ADanny *)m_pEntity)->m_pUnk554->Unk7F193B7C(a_iMode);
+        ((ADanny *)m_pEntity)->m_pUnk554->SetCollisionMask(a_iMode);
 }
 
-void AWeaponPhaseShift::Unk7F197320(TINT a_iMode)
+void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 {
     m_iUnk1C = a_iMode;
     if (a_iMode == 1) {
@@ -129,12 +129,12 @@ void AWeaponPhaseShift::Unk7F197320(TINT a_iMode)
     }
 }
 
-TBOOL AWeaponPhaseShift::Unk7F1973B8()
+TBOOL AWeaponPhaseShift::HasHoveredLongEnough()
 {
     return m_fUnk24 > TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk04;
 }
 
-void AWeaponPhaseShift::Unk7F1973D8()
+void AWeaponPhaseShift::ResetHoverTime()
 {
     m_fUnk24 = 0.0f;
 }

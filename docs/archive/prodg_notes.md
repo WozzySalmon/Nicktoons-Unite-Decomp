@@ -425,20 +425,20 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   original shares one `lwz` for the stores, write `T *p = m_pText; p->a = x;
   p->b = y;`. A later group after a call uses a *new* local (`pText2`): reusing
   the first one changes the register numbers, because the original reloads
-  after the call. Menu code: `TUnk7F20EFA4::Unk7F2102EC`.
+  after the call. Menu code: `TUnk7F20EFA4::SetHint`.
 - **A loop index in its own variable:** `for (TINT i = 0; ...)` per loop, not
   one `TINT i` shared by all loops, gives the original's register numbers for
   the index and the byte-offset induction variable (`r28`/`r29`).
 - **`switch` over `if`/`else if` on small constants:** `cmpwi; beq; cmpwi; beq;
   b` is a `switch` (also when the cases leave a variable unassigned); `if`
-  chains lay the blocks out differently (`TUnk7F213EE8::Unk7F214DA4`).
+  chains lay the blocks out differently (`TUnk7F213EE8::Step`).
 - **Inline base-class constructor for member init order:** a non-polymorphic
   base with an inline constructor that has an init list makes its field stores
   come before the `TString16` members' constructors (`TUnk7F210220`).
 - **Brute-force store order:** when a block of 4 to 6 independent stores differs
   only in order, try every permutation with `tools/fncmp.py -q` (24 to 720
-  compiles). The match is often the natural order (`TUnk7F20EFA4::Unk7F210674`
-  and `TUnk7F20DA24::Unk7F20E14C`: matrix stores in index order).
+  compiles). The match is often the natural order (`TUnk7F20EFA4::SetSubtitle`
+  and `TUnk7F20DA24::SetPulseScale`: matrix stores in index order).
 - **Cross-jumping (tail merging):** Identical exits are merged *after*
   scheduling, which schedules differently from a single shared exit. If the
   original jumps into the middle of a `delete p; return 0;` tail with odd
@@ -803,7 +803,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   else wrong:** a test of a parameter written through an inline function
   (`static inline TBOOL IsSecondIndex(TINT i) { return i == 1; }`, used in
   both `if`s) gives the inline's argument its own pseudo-register, which
-  changes the allocation priorities: TUnk7F203F38::Unk7F204564 went from 9
+  changes the allocation priorities: TUnk7F203F38::SetFraction went from 9
   differing instructions (three swapped `addi rN,r1,X` registers) to a
   match. A local copy (`TINT iMode = a_iUnk;`) or a `TBOOL` local does not
   do it. The permuter found this one (`inline_fn`).
@@ -947,7 +947,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Store order of a constructor follows the members' offsets:** the original
   source assigns members in declaration order (offset order). Writing the
   stores in any other order makes GCC's scheduler emit a different, hard to
-  predict order (`TUnk7F20DA24`'s 26 stores, `Unk7F20E1F0`'s three: only the
+  predict order (`TUnk7F20DA24`'s 26 stores, `SetPulseLimits`'s three: only the
   offset order matched; try it first before permuting). It is not a rule:
   `ASpriteShader`'s constructor only matched with OpenToshi-like grouping
   (counts, materials, limits, flags, render state...), found with a
@@ -1033,7 +1033,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **An inline getter on a local keeps `&local` for a later call:** `oToken.GetType()` (inline, returns `m_eType`) instead of reading `oToken.m_eType` gives the inline call a `this`, so `&oToken` stays in a pseudo (`mr r19, r30` after the copy) and a later `Error(oToken, ...)` passes `mr r4, r19`; with the field reads that call recomputes `addi r4, r1, 8`, scheduled before `mr r3, r22` (PPropertyReader::GetValue, 2 off until every type test used `GetType()`, as OpenBarnyard writes it).
 - **`v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`:** an inline accessor that returns the element pointer (`T *Data()`) puts the base in a pseudo before the call, and the index add (`add r9, r28, r29`) comes after the call at the store; with `At(i)` (or pointer arithmetic written out) the whole element address is computed before the call. If the original loads the base before a call and adds the index after it, use `Data()[i]` (APropShakable::PostCreate).
 - **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.DotProduct3(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::Unk7F164210, 16 off until both dot products used `DotProduct3`).
-- **`v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`):** the operators are inlines over the same out-of-line call, but the extra inline level changes which registers and stack-slot addresses GCC keeps around the call. A tree-wide `tools/trysub.py` run (OpenBarnyard's `operator*=` / `operator/=`) matched Unk7F0B6614 fn_7F0B856C and TUnk7F053E80::Unk7F054054 outright and brought TMath fn_7F290F14 from 267 to 19 differing instructions. When a near miss calls `Multiply(f)`, `Divide(f)` or `DotProduct3(v)` directly, try the operator or `DotProduct3` form.
+- **`v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`):** the operators are inlines over the same out-of-line call, but the extra inline level changes which registers and stack-slot addresses GCC keeps around the call. A tree-wide `tools/trysub.py` run (OpenBarnyard's `operator*=` / `operator/=`) matched Unk7F0B6614 fn_7F0B856C and TUnk7F053E80::BlendWithGlobal outright and brought TMath fn_7F290F14 from 267 to 19 differing instructions. When a near miss calls `Multiply(f)`, `Divide(f)` or `DotProduct3(v)` directly, try the operator or `DotProduct3` form.
 - **An explicit empty virtual destructor stores the vtable:** a derived class without a written destructor gets an implicit one that doesn't set the vtable pointer before calling the base destructor; `virtual ~X() {}` does (the original's `fn_7F0446C4` and its siblings).
 - **`#include <new>` in a unit that only has data:** without it the object has no "bad_alloc" at the start of `.rodata`, and the linked rodata is 8 bytes short (the unit's `.rodata` range starts at the string).
 - **Several "bad_alloc" strings in one unit's `.rodata` mean several source files; none before the first function means the first file has no `<new>`.** A unit whose floats come before "bad_alloc" (0x7F1E37D8's first five functions) is a file without `<new>` followed by one with it: split `splits.txt` at the first function of the second file and move `.ctors`/`.dtors` with it.
@@ -1235,7 +1235,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   declared first. The registers stay the same, so callers keep working;
   only the mangled name and the source order of arguments change.
   (TUnk7F1E5474 `Unk7F1E5BF8(TFLOAT, TVector4 *, TVector4 *, const
-  TVector4 &)`; AWeapon `Unk7F18B644(const TVector4 &, TFLOAT, TINT,
+  TVector4 &)`; AWeapon `HitEntitiesInFront(const TVector4 &, TFLOAT, TINT,
   TFLOAT)`, which also fixed the call in AWeaponCleftBoyWonder.)
 - **Indexed-access operand order:** `p[i]` through a pointer local gives
   `lwzx rD,rIdx,rBase`; a member array indexed directly, an inline
@@ -1899,7 +1899,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   pointer and `i * sizeof(Entry)` as two registers, each stepped by `addi`.
   Writing `pEntry = &m_aEntries[i];` (or using `m_aEntries[i]` directly)
   instead computes the pointer with `add rP, rThis, rOffset` in each pass.
-  (`TUnk7F0958F0::Unk7F095A74` in game/AJimmy.cpp.)
+  (`TUnk7F0958F0::TakeSlot` in game/AJimmy.cpp.)
 - **A zeroing loop before a constructor's body can be the array's element
   constructor:** a loop over a member array that runs before the body
   (interleaved with the vtable store) comes from the element type's own
@@ -2216,7 +2216,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `fctiwz`... sequence), assign the whole expression to one local in each arm
   (`if (c) uiColour = PACK(a); else uiColour = PACK(b); f(uiColour);`).
   Picking the inputs first gives one sequence after the join; calling `f` in
-  both arms isn't merged (`TUnk7F1CEA3C::Unk7F1CEDF4`).
+  both arms isn't merged (`TUnk7F1CEA3C::ShowMessage`).
 
 ## Default stores a struct's constructor leaves behind
 

@@ -88,7 +88,7 @@ SaveLoadSKU::SaveLoadSKU(TUnk7F240314 *a_pSaveData, TBOOL a_bBackground) : SaveL
     g_pInputMapManager->PushInputMap(pMap);
     m_pUnkA8 = new TUnk7F203B2C(1, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
     m_pUnkA8->m_iUnk30 = m_pUnkA8->m_iUnk2C = 7;
-    m_pUnkA8->Unk7F203D2C();
+    m_pUnkA8->UpdateIcon();
     m_pUnkA8->m_uiFlags &= ~1;
     AGUISystem::GetSingleton()->m_pRootElement->AddChildTail(m_pUnkA8);
     g_pInputMapManager->PopInputMap();
@@ -165,7 +165,7 @@ void SaveLoadSKU::Unk28()
 
 void SaveLoadSKU::Unk29()
 {
-    Unk7F241544();
+    FillSaveComment();
     m_pSaveData->Unk7F240448();
     m_pSaveData->Unk7F2404AC();
     m_iMode = 6;
@@ -174,7 +174,7 @@ void SaveLoadSKU::Unk29()
 
 void SaveLoadSKU::Unk33()
 {
-    Unk7F241544();
+    FillSaveComment();
     m_pSaveData->Unk7F240448();
     m_pSaveData->Unk7F2404AC();
     m_iMode = 6;
@@ -239,7 +239,7 @@ void SaveLoadSKU::ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime)
     m_fTextTime = a_fTime;
 }
 
-void SaveLoadSKU::Unk7F241544()
+void SaveLoadSKU::FillSaveComment()
 {
     TCHAR *pComment = (TCHAR *)m_pSaveData->m_pData;
     TCHAR *pComment2 = pComment + 0x20;

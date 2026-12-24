@@ -44,13 +44,13 @@ void TUnk7F009F24::Unk01()
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(aiTexts[i]);
-        m_apToggles[i] = m_pMenu->Unk7F20F818(oEntry, TNULL, &m_aEntries[i]);
+        m_apToggles[i] = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_aEntries[i]);
     }
     Unk7F00A1EC();
 
     m_pSelf = this;
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x167), Unk7F00A4D0, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), Unk7F00A4D0, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     TUnk7F00B270::Unk01();
 }
@@ -62,31 +62,31 @@ TUnk7F009F24::~TUnk7F009F24()
 void TUnk7F009F24::Unk7F00A1EC()
 {
     if (TUnk80195D0C::ms_bUnk80195D10) {
-        m_apToggles[0]->Unk7F21130C(0, 0);
+        m_apToggles[0]->SetValue(0, 0);
         m_aiOldValues[0] = 0;
     } else {
-        m_apToggles[0]->Unk7F21130C(1, 0);
+        m_apToggles[0]->SetValue(1, 0);
         m_aiOldValues[0] = 1;
     }
     if (lbl_80195A0C) {
-        m_apToggles[1]->Unk7F21130C(0, 0);
+        m_apToggles[1]->SetValue(0, 0);
         m_aiOldValues[1] = 0;
     } else {
-        m_apToggles[1]->Unk7F21130C(1, 0);
+        m_apToggles[1]->SetValue(1, 0);
         m_aiOldValues[1] = 1;
     }
     if (TUnk80195C40::ms_pSingleton->m_iUnk518) {
-        m_apToggles[2]->Unk7F21130C(0, 0);
+        m_apToggles[2]->SetValue(0, 0);
         m_aiOldValues[2] = 0;
     } else {
-        m_apToggles[2]->Unk7F21130C(1, 0);
+        m_apToggles[2]->SetValue(1, 0);
         m_aiOldValues[2] = 1;
     }
     if (lbl_80195A14) {
-        m_apToggles[3]->Unk7F21130C(0, 0);
+        m_apToggles[3]->SetValue(0, 0);
         m_aiOldValues[3] = 0;
     } else {
-        m_apToggles[3]->Unk7F21130C(1, 0);
+        m_apToggles[3]->SetValue(1, 0);
         m_aiOldValues[3] = 1;
     }
 }
@@ -107,15 +107,15 @@ void TUnk7F009F24::Unk06(TFLOAT a_fDeltaTime)
 {
     Unk7F00A308();
 
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
 
     switch (m_iUnk08) {
     case 0:
-        m_apToggles[0]->Unk7F21130C(m_aiOldValues[0], 0);
-        m_apToggles[1]->Unk7F21130C(m_aiOldValues[1], 0);
-        m_apToggles[2]->Unk7F21130C(m_aiOldValues[2], 0);
-        m_apToggles[3]->Unk7F21130C(m_aiOldValues[3], 0);
+        m_apToggles[0]->SetValue(m_aiOldValues[0], 0);
+        m_apToggles[1]->SetValue(m_aiOldValues[1], 0);
+        m_apToggles[2]->SetValue(m_aiOldValues[2], 0);
+        m_apToggles[3]->SetValue(m_aiOldValues[3], 0);
         Unk7F00A308();
         SwitchTo(new TUnk7F00A9AC(m_pState));
         break;

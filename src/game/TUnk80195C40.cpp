@@ -119,7 +119,7 @@ void TUnk80195C40::Unk7F194F3C()
 void TUnk80195C40::Unk7F194F78(TINT a_iWeapon, TINT a_iGroup, TINT a_iValue)
 {
     TUnk7F1948BC *p = Unk7F19501C(a_iGroup);
-    p[Unk7F19C7C0(a_iWeapon)].m_iUnk0 = a_iValue;
+    p[GetSprayColour(a_iWeapon)].m_iUnk0 = a_iValue;
     Unk7F1966F4();
 }
 
@@ -128,7 +128,7 @@ TINT TUnk80195C40::Unk7F194FCC(TINT a_iPlayer)
     TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
     TINT *pWeapons = m_oUnk4.m_aiUnk278;
     TINT *pWeapon = &pWeapons[a_iPlayer];
-    return p[Unk7F19C7C0(*pWeapon)].m_iUnk14;
+    return p[GetSprayColour(*pWeapon)].m_iUnk14;
 }
 
 TUnk7F1948BC *TUnk80195C40::Unk7F19501C(TINT a_iPlayer)
@@ -184,7 +184,7 @@ void TUnk80195C40::Unk7F19519C(TINT a_iPlayer)
 {
     TINT *pWeapons = m_oUnk4.m_aiUnk278;
     TINT *p = &pWeapons[a_iPlayer];
-    *p = Unk7F1962EC(a_iPlayer, Unk7F195064(a_iPlayer, Unk7F19C7C0(*p)));
+    *p = Unk7F1962EC(a_iPlayer, Unk7F195064(a_iPlayer, GetSprayColour(*p)));
     Unk7F1966F4();
 }
 
@@ -192,7 +192,7 @@ void TUnk80195C40::Unk7F195204(TINT a_iPlayer)
 {
     TINT *pWeapons = m_oUnk4.m_aiUnk278;
     TINT *p = &pWeapons[a_iPlayer];
-    *p = Unk7F1962EC(a_iPlayer, Unk7F195104(a_iPlayer, Unk7F19C7C0(*p)));
+    *p = Unk7F1962EC(a_iPlayer, Unk7F195104(a_iPlayer, GetSprayColour(*p)));
     Unk7F1966F4();
 }
 
@@ -260,19 +260,19 @@ TINT TUnk80195C40::Unk7F196180(TINT a_iValue)
 TINT TUnk80195C40::Unk7F1961C8(TINT a_iPlayer, TINT a_iWeapon)
 {
     TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
-    return p[Unk7F19C7C0(a_iWeapon)].m_iUnk14;
+    return p[GetSprayColour(a_iWeapon)].m_iUnk14;
 }
 
 TINT TUnk80195C40::Unk7F19620C(TINT a_iPlayer, TINT a_iWeapon)
 {
     TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
-    return p[Unk7F19C7C0(a_iWeapon)].m_iUnk0;
+    return p[GetSprayColour(a_iWeapon)].m_iUnk0;
 }
 
 TINT TUnk80195C40::Unk7F19624C(TINT a_iPlayer, TINT a_iWeapon)
 {
     TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
-    return p[Unk7F19C7C0(a_iWeapon)].m_iUnk18;
+    return p[GetSprayColour(a_iWeapon)].m_iUnk18;
 }
 
 TINT TUnk80195C40::Unk7F196290(TINT a_iPlayer, TINT a_iWeapon)
@@ -280,7 +280,7 @@ TINT TUnk80195C40::Unk7F196290(TINT a_iPlayer, TINT a_iWeapon)
     if (a_iPlayer == 5 || a_iWeapon == 0x11)
         return 0;
     TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
-    return p[Unk7F19C7C0(a_iWeapon)].m_iUnk1C;
+    return p[GetSprayColour(a_iWeapon)].m_iUnk1C;
 }
 
 TINT TUnk80195C40::Unk7F1962EC(TINT a_iPlayer, TINT a_iGroup)
@@ -314,22 +314,22 @@ TINT TUnk80195C40::Unk7F196394(TINT a_iPlayer, TINT a_iWeapon)
 void TUnk80195C40::Unk7F1963E8(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
     TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
-    p[Unk7F19C7C0(a_iWeapon)].m_iUnk18 = a_iValue;
+    p[GetSprayColour(a_iWeapon)].m_iUnk18 = a_iValue;
     Unk7F1966F4();
 }
 
 TINT TUnk80195C40::Unk7F19643C(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
     TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
-    p[Unk7F19C7C0(a_iWeapon)].m_iUnk18 += a_iValue;
+    p[GetSprayColour(a_iWeapon)].m_iUnk18 += a_iValue;
     Unk7F1966F4();
-    return p[Unk7F19C7C0(a_iWeapon)].m_iUnk18;
+    return p[GetSprayColour(a_iWeapon)].m_iUnk18;
 }
 
 void TUnk80195C40::Unk7F1964AC(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
     TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
-    p[Unk7F19C7C0(a_iWeapon)].m_iUnk1C = a_iValue;
+    p[GetSprayColour(a_iWeapon)].m_iUnk1C = a_iValue;
     Unk7F1966F4();
 }
 
@@ -414,10 +414,10 @@ void TUnk80195C40::Unk7F1967B8(const TUnk7F2402AC *a_pSave)
         TUnk7F1948BC *p = Unk7F19501C(Unk7F196500(i));
         TUINT8 value;
         if (a_pSave->m_aUnk8[i] == 3) {
-            p[Unk7F19C7C0(i)].m_iUnk0 = 0;
+            p[GetSprayColour(i)].m_iUnk0 = 0;
             value = 0;
         } else {
-            p[Unk7F19C7C0(i)].m_iUnk0 = 1;
+            p[GetSprayColour(i)].m_iUnk0 = 1;
             value = a_pSave->m_aUnk8[i];
         }
         Unk7F19688C(i, value);
@@ -429,7 +429,7 @@ void TUnk80195C40::Unk7F1967B8(const TUnk7F2402AC *a_pSave)
 void TUnk80195C40::Unk7F19688C(TINT a_iWeapon, TINT a_iValue)
 {
     TUnk7F1948BC *p = Unk7F19501C(Unk7F196500(a_iWeapon));
-    p[Unk7F19C7C0(a_iWeapon)].m_iUnk1C = a_iValue;
+    p[GetSprayColour(a_iWeapon)].m_iUnk1C = a_iValue;
     Unk7F1966F4();
 }
 

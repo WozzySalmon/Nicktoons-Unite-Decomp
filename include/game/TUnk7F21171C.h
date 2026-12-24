@@ -80,10 +80,10 @@ public:
     virtual TFLOAT Unk18();
 
     // Sets the entry up from a style.
-    void Unk7F211828(const TUnk7F21171CRecord *a_pRecord);
+    void Create(const TUnk7F21171CRecord *a_pRecord);
     // Sets the text and keeps a copy of it.
     void SetText(const TWCHAR *a_wszText);
-    void Unk7F211A80(TINT a_iUnk);
+    void SetChosen(TINT a_iUnk);
 
     T2GUITextBox m_oText;    // 0x58
     TINT m_iUnkBC;           // 0xBC

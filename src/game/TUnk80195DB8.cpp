@@ -42,7 +42,7 @@ TUnk7F1FE5D0 *TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8
 
     TUnk7F1FE5D0 *pFree = TNULL;
     for (TINT i = 0; i < 8; i++) {
-        if (m_aRat[i].Unk7F1FEFCC() && pFree == TNULL) {
+        if (m_aRat[i].IsDone() && pFree == TNULL) {
             pFree = &m_aRat[i];
             break;
         }
@@ -50,7 +50,7 @@ TUnk7F1FE5D0 *TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8
     if (pFree == TNULL)
         return TNULL;
 
-    pFree->Unk7F1FE8A4(a_rUnk1, a_rUnk2, a_rUnk3, a_rUnk4, a_rUnk5, a_iUnk6, a_rUnk7, a_fUnk9);
+    pFree->Start(a_rUnk1, a_rUnk2, a_rUnk3, a_rUnk4, a_rUnk5, a_iUnk6, a_rUnk7, a_fUnk9);
     if (a_iUnk8 == 1)
         ASoundManager::ms_pSingleton->PlayCue3D(0x11D, a_rUnk1.AsVector3(), -1.0f);
     return pFree;
@@ -59,24 +59,24 @@ TUnk7F1FE5D0 *TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8
 void TUnk80195DB8::Unk7F1FFA1C(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 8; i++) {
-        if (m_aRat[i].Unk7F1FEFCC() == 0)
-            m_aRat[i].Unk7F1FEDB0(a_fDeltaTime);
+        if (m_aRat[i].IsDone() == 0)
+            m_aRat[i].Update(a_fDeltaTime);
     }
 }
 
 void TUnk80195DB8::Unk7F1FFA7C()
 {
     for (TINT i = 0; i < 8; i++) {
-        if (m_aRat[i].Unk7F1FEFCC() == 0)
-            m_aRat[i].Unk7F1FEF84();
+        if (m_aRat[i].IsDone() == 0)
+            m_aRat[i].UpdateBillboards();
     }
 }
 
 void TUnk80195DB8::Unk7F1FFACC()
 {
     for (TINT i = 0; i < 8; i++) {
-        if (m_aRat[i].Unk7F1FEFCC() == 0)
-            m_aRat[i].Unk7F1FEFFC();
+        if (m_aRat[i].IsDone() == 0)
+            m_aRat[i].Stop();
     }
 }
 

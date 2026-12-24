@@ -53,7 +53,7 @@ AWeaponQuarterBackGear::~AWeaponQuarterBackGear()
     lbl_801958A0->Unk7F05F410(pModel);
 }
 
-void AWeaponQuarterBackGear::Unk7F18BA14(void *a_pEntity)
+void AWeaponQuarterBackGear::SetOwner(void *a_pEntity)
 {
     APlayerEntity *pEntity = (APlayerEntity *)a_pEntity;
     m_iUnk38 = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine1", 0));
@@ -62,7 +62,7 @@ void AWeaponQuarterBackGear::Unk7F18BA14(void *a_pEntity)
     m_pEntity = a_pEntity;
 }
 
-void AWeaponQuarterBackGear::Unk7F18B490(TBOOL a_bUnk)
+void AWeaponQuarterBackGear::SetVisible(TBOOL a_bUnk)
 {
     if (Unk7F0D11F4(0, &m_pUnk04))
         m_pUnk04->SetVisible(a_bUnk);
@@ -70,7 +70,7 @@ void AWeaponQuarterBackGear::Unk7F18B490(TBOOL a_bUnk)
         m_pUnk30->SetVisible(a_bUnk);
 }
 
-void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk24 == 1) {
         if (m_bUnk14 == 1) {
@@ -92,12 +92,12 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                     vDirection.y = -4.0f;
                     ((AJimmy *)m_pEntity)->m_oComponents.m_pMotor->Unk7F0BB154(vDirection,
                         TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48 * 0.5f, -15.0f);
-                    Unk7F18B8E0(1, 2, 2);
+                    Rumble(1, 2, 2);
                 }
                 else if (m_fUnk18 <= 0.0f) {
                     ((ANTWorldEntity *)m_pEntity)->SetState(0x88, -1.0f);
                     TVector4 vDirection = ((ANTWorldEntity *)m_pEntity)->GetFacing();
-                    Unk7F198024(vDirection, TTRUE);
+                    StartDash(vDirection, TTRUE);
                     m_fUnk18 = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48;
                 }
             }
@@ -124,20 +124,20 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             m_fUnk28 = 0.0f;
         }
         else {
-            Unk7F19839C();
+            TryDashAtTarget();
             m_fUnk28 = 1.0f / TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20;
         }
-        Unk7F198BD0(a_fDeltaTime);
+        UpdateDashDust(a_fDeltaTime);
     }
 }
 
-void AWeaponQuarterBackGear::Unk7F198024(const TVector4 &a_rDirection, TBOOL a_bUnk)
+void AWeaponQuarterBackGear::StartDash(const TVector4 &a_rDirection, TBOOL a_bUnk)
 {
     m_bUnk1C = TTRUE;
     m_fUnk20 = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48;
     TVector4 vDirection = a_rDirection;
     vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20);
-    Unk7F18BA1C();
+    StopCharge();
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk7F0BB154(vDirection,
         TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48, -15.0f);
     ((APlayerEntity *)m_pEntity)->m_fUnk15C = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20;
@@ -146,36 +146,36 @@ void AWeaponQuarterBackGear::Unk7F198024(const TVector4 &a_rDirection, TBOOL a_b
 
     if (a_bUnk == 1) {
         TUnk8019599CInner *pData = TUnk8019599C::ms_pSingleton->m_pUnk20;
-        m_fUnk48 += pData->m_fUnk48 * (TFLOAT)TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 1);
+        m_fUnk48 += pData->m_fUnk48 * (TFLOAT)TUnk80195C40::ms_pSingleton->Unk7F1965B0(GetWeaponType(), 1);
         if (m_fUnk48 >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)m_fUnk48);
             m_fUnk48 = 0.0f;
         }
     }
     else {
-        ((APlayerEntity *)m_pEntity)->AddEnergy(-TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 0));
+        ((APlayerEntity *)m_pEntity)->AddEnergy(-TUnk80195C40::ms_pSingleton->Unk7F1965B0(GetWeaponType(), 0));
     }
-    Unk7F19839C();
+    TryDashAtTarget();
 }
 
-void AWeaponQuarterBackGear::Unk7F198244()
+void AWeaponQuarterBackGear::StartRun()
 {
     m_bUnk14 = TTRUE;
     if (m_fUnk18 == 0.0f)
         m_fUnk18 = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48;
 }
 
-void AWeaponQuarterBackGear::Unk7F198274()
+void AWeaponQuarterBackGear::ResetGear()
 {
     m_fUnk10 = 0.0f;
     m_fUnk18 = 0.0f;
     m_fUnk48 = 0.0f;
-    Unk7F1982EC();
-    Unk7F18BA1C();
+    StopRun();
+    StopCharge();
     ((AGndMotorComponent *)((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor)->Unk7F0BABB4();
 }
 
-void AWeaponQuarterBackGear::Unk7F1982EC()
+void AWeaponQuarterBackGear::StopRun()
 {
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk26();
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk20(TUnk8019599C::ms_pSingleton->m_pUnk30->m_fUnk04);
@@ -185,7 +185,7 @@ void AWeaponQuarterBackGear::Unk7F1982EC()
     m_bUnk1C = TFALSE;
 }
 
-void AWeaponQuarterBackGear::Unk7F19839C()
+void AWeaponQuarterBackGear::TryDashAtTarget()
 {
     ANTWorldEntity *pTarget = ((APlayerEntity *)m_pEntity)->FindTarget(1, 0);
     if (pTarget != TNULL) {
@@ -227,21 +227,21 @@ void AWeaponQuarterBackGear::Unk7F19839C()
                     break;
                 }
             }
-            Unk7F18B8E0(1, 2, 2);
+            Rumble(1, 2, 2);
         }
     }
 }
 
-void AWeaponQuarterBackGear::Unk7F198640(TINT a_iUnk)
+void AWeaponQuarterBackGear::SetEquipped(TINT a_iUnk)
 {
     m_iUnk24 = a_iUnk;
-    Unk7F18B490(a_iUnk);
-    Unk7F1986A4(a_iUnk);
+    SetVisible(a_iUnk);
+    PlayWearAnimation(a_iUnk);
     if (a_iUnk == 0)
-        Unk7F198274();
+        ResetGear();
 }
 
-void AWeaponQuarterBackGear::Unk7F1986A4(TINT a_iUnk)
+void AWeaponQuarterBackGear::PlayWearAnimation(TINT a_iUnk)
 {
     AAnimatableObject *pAnim = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0;
     if (a_iUnk == 1) {
@@ -252,7 +252,7 @@ void AWeaponQuarterBackGear::Unk7F1986A4(TINT a_iUnk)
         pAnim->StopAnimation(lbl_801971D4);
 }
 
-void AWeaponQuarterBackGear::Unk7F198708()
+void AWeaponQuarterBackGear::UpdateHelmet()
 {
     TMatrix44 mBone, mLocal, mOut;
 
@@ -279,7 +279,7 @@ void AWeaponQuarterBackGear::Unk7F198708()
     m_pUnk04->SetMatrix(mOut);
 }
 
-void AWeaponQuarterBackGear::Unk7F198BD0(TFLOAT a_fDeltaTime)
+void AWeaponQuarterBackGear::UpdateDashDust(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk44 >= 0.0f) {
         m_fUnk44 -= a_fDeltaTime;
@@ -290,7 +290,7 @@ void AWeaponQuarterBackGear::Unk7F198BD0(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL AWeaponQuarterBackGear::Unk7F198C40()
+TBOOL AWeaponQuarterBackGear::HasEnergyLeft()
 {
     if (m_pEntity != TNULL && ((APlayerEntity *)m_pEntity)->m_iUnk174 == 2) {
         TBOOL bUnk = TFALSE;
@@ -305,12 +305,12 @@ TBOOL AWeaponQuarterBackGear::Unk7F198C40()
     return TTRUE;
 }
 
-void AWeaponQuarterBackGear::Unk7F198CB8()
+void AWeaponQuarterBackGear::LockMotor()
 {
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk37(1);
 }
 
-void AWeaponQuarterBackGear::Unk7F18BA1C()
+void AWeaponQuarterBackGear::StopCharge()
 {
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk37(0);
 }

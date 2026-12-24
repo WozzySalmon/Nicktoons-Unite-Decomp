@@ -232,7 +232,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     m_iUnk24 = TUnk80197CFC::ms_iFlags | 8;
     TBOOL bTuning = TUnk7F14BA28::ms_pSingleton != TNULL;
     if (bTuning == 1)
-        m_fUnk2A8 = TUnk7F14BA28::ms_pSingleton->Unk7F14BEE8(6);
+        m_fUnk2A8 = TUnk7F14BA28::ms_pSingleton->GetValue(6);
     {
         TRef<AModelInstance> oModel3(m_pAnimD0->GetModelRef());
         m_iUnk2C0 = oModel3->FindBone(TString8("c_spine"));

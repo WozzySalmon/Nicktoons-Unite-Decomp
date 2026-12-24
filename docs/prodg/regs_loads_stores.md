@@ -31,13 +31,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   original shares one `lwz` for the stores, write `T *p = m_pText; p->a = x;
   p->b = y;`. A later group after a call uses a *new* local (`pText2`): reusing
   the first one changes the register numbers, because the original reloads
-  after the call. Menu code: `TUnk7F20EFA4::Unk7F2102EC`.
+  after the call. Menu code: `TUnk7F20EFA4::SetHint`.
 
 <!-- archive: L438-L441 -->
 - **Brute-force store order:** when a block of 4 to 6 independent stores differs
   only in order, try every permutation with `tools/fncmp.py -q` (24 to 720
-  compiles). The match is often the natural order (`TUnk7F20EFA4::Unk7F210674`
-  and `TUnk7F20DA24::Unk7F20E14C`: matrix stores in index order).
+  compiles). The match is often the natural order (`TUnk7F20EFA4::SetSubtitle`
+  and `TUnk7F20DA24::SetPulseScale`: matrix stores in index order).
 
 <!-- archive: L470-L473 -->
 - **Results stored last:** When the original computes all of a vector
@@ -204,7 +204,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   else wrong:** a test of a parameter written through an inline function
   (`static inline TBOOL IsSecondIndex(TINT i) { return i == 1; }`, used in
   both `if`s) gives the inline's argument its own pseudo-register, which
-  changes the allocation priorities: TUnk7F203F38::Unk7F204564 went from 9
+  changes the allocation priorities: TUnk7F203F38::SetFraction went from 9
   differing instructions (three swapped `addi rN,r1,X` registers) to a
   match. A local copy (`TINT iMode = a_iUnk;`) or a `TBOOL` local does not
   do it. The permuter found this one (`inline_fn`).
@@ -237,7 +237,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Store order of a constructor follows the members' offsets:** the original
   source assigns members in declaration order (offset order). Writing the
   stores in any other order makes GCC's scheduler emit a different, hard to
-  predict order (`TUnk7F20DA24`'s 26 stores, `Unk7F20E1F0`'s three: only the
+  predict order (`TUnk7F20DA24`'s 26 stores, `SetPulseLimits`'s three: only the
   offset order matched; try it first before permuting). It is not a rule:
   `ASpriteShader`'s constructor only matched with OpenToshi-like grouping
   (counts, materials, limits, flags, render state...), found with a

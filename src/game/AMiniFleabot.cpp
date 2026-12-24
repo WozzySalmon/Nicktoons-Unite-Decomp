@@ -603,7 +603,7 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
     m_oUnk4B0.Unk7F1E7084(a_fDeltaTime);
     m_fUnk488 += a_fDeltaTime * -2.5f;
     m_fUnk484 += a_fDeltaTime;
-    m_oUnk490.Unk7F1F6ED4(a_fDeltaTime);
+    m_oUnk490.Update(a_fDeltaTime);
     m_oModelRefs[1]->SetFXMeshValues(m_oUnk490.m_fUnk0, 0, m_oUnk490.GetUnk4(), 0);
     if (m_fUnk484 > 0.6f) {
         StopShockwave();

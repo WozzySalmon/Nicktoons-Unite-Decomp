@@ -23,7 +23,7 @@ public:
     virtual TINT Unk67(); // slot 67: number of ghost guards nearby
     virtual void Unk68(TFLOAT a_fMin, TFLOAT a_fMax); // slot 68: move away
 
-    TBOOL Unk7F0F6200(); // true when the target is within the facing angle
+    TBOOL IsFacingEnemy(); // true when the target is within the facing angle
 
     // An inline member the original linker removed: its "" is the four
     // zero bytes after "bad_alloc" in this unit's .rodata.

@@ -32,7 +32,7 @@ APropSprinkler::APropSprinkler()
     ResetComponents();
     m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
     m_pWeapon = new AWeaponWaterSpray();
-    m_pWeapon->Unk7F19C988(m_pAnimD0->GetModelRef(), -1);
+    m_pWeapon->SetModel(m_pAnimD0->GetModelRef(), -1);
 }
 
 APropSprinkler::~APropSprinkler()
@@ -62,7 +62,7 @@ void APropSprinkler::SetPosition(const TVector4 &a_rcPosition)
 void APropSprinkler::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
-    m_pWeapon->Unk7F18BA0C(a_fDeltaTime);
+    m_pWeapon->Update(a_fDeltaTime);
 }
 
 void APropSprinkler::SetHalfSize(const TVector4 &a_rcColour)
@@ -105,9 +105,9 @@ void APropSprinkler::OnFireBreakpoint(void *a_pUnk, AAnimationBreakpointFrame *a
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (a_pFrame->GetClass() == pClass) {
         if (a_pFrame->m_strName == g_strStartFiring)
-            m_pWeapon->Unk7F19CAD4(0);
+            m_pWeapon->StartFiring(0);
         else if (a_pFrame->m_strName == g_strStopFiring)
-            m_pWeapon->Unk7F19CB40();
+            m_pWeapon->StopFiring();
     }
 }
 
@@ -163,6 +163,6 @@ void APropSprinkler::Start()
 
 void APropSprinkler::Stop()
 {
-    m_pWeapon->Unk7F19CB40();
+    m_pWeapon->StopFiring();
     m_pAnimD0->KillAllAnimations();
 }

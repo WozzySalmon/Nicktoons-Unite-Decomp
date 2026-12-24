@@ -59,58 +59,58 @@ void TUnk7F01D234::Update(TFLOAT)
 {
 }
 
-void TUnk7F01D234::Unk7F01D43C()
+void TUnk7F01D234::ShowWeaponPicture()
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F2056E4();
+        m_pElement->ShowWeapon();
 }
 
-void TUnk7F01D234::Unk7F01D468()
+void TUnk7F01D234::ShowWeaponPictureHeld()
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F205708();
+        m_pElement->ShowWeaponHeld();
 }
 
-void TUnk7F01D234::Unk7F01D494()
+void TUnk7F01D234::ReleaseWeaponPicture()
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F20572C();
+        m_pElement->ReleaseWeapon();
 }
 
-void TUnk7F01D234::Unk7F01D4C0()
+void TUnk7F01D234::ShowCharacterPicture()
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F205750();
+        m_pElement->ShowCharacter();
 }
 
-void TUnk7F01D234::Unk7F01D4EC()
+void TUnk7F01D234::StartFades()
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F205774();
+        m_pElement->StartFades();
 }
 
-void TUnk7F01D234::Unk7F01D518(TINT a_iFlag)
+void TUnk7F01D234::SetFadesRunning(TINT a_iFlag)
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F2057BC(a_iFlag);
+        m_pElement->SetFadesRunning(a_iFlag);
 }
 
-void TUnk7F01D234::Unk7F01D544(TFLOAT a_fValue)
+void TUnk7F01D234::SetFadeSpeeds(TFLOAT a_fValue)
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F205814(a_fValue);
+        m_pElement->SetFadeSpeeds(a_fValue);
 }
 
-void TUnk7F01D234::Unk7F01D570(TINT a_iAnchor, TINT a_iPivot)
+void TUnk7F01D234::SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot)
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F2058F4(a_iAnchor, a_iPivot);
+        m_pElement->SetWeaponAttachment(a_iAnchor, a_iPivot);
 }
 
-void TUnk7F01D234::Unk7F01D59C(TFLOAT a_fScale)
+void TUnk7F01D234::SetWeaponScale(TFLOAT a_fScale)
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F205918(a_fScale);
+        m_pElement->SetWeaponScale(a_fScale);
 }
 
 TINT TUnk7F01D234::Unk7F01D5C8()

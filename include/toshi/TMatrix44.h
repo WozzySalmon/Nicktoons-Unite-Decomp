@@ -172,7 +172,7 @@ public:
     // Moves the origin by (a_fX, a_fY, a_fZ) along the matrix's own axes
     // (the original Toshi's Translate; OpenBarnyard has it as a static
     // TranslateMatrix in PGUITRDisplayContext). The offset is a named local:
-    // AWeaponFoamGloves::Unk7F190DB8 matches only with it.
+    // AWeaponFoamGloves::UpdateGloves matches only with it.
     void Translate(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
     {
         TVector4 vPos(a_fX, a_fY, a_fZ, 1.0f);

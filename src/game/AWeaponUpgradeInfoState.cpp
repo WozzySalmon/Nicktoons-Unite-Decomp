@@ -52,7 +52,7 @@ TBOOL AWeaponUpgradeInfoState::OnUpdate(TFLOAT a_fDeltaTime)
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
-void AWeaponUpgradeInfoState::Unk7F1D5854(TINT a_iIndex, const TCHAR *a_szName)
+void AWeaponUpgradeInfoState::SetWeapon(TINT a_iIndex, const TCHAR *a_szName)
 {
     m_iUnk2C4 = a_iIndex;
     m_strUnk2C8 = a_szName;

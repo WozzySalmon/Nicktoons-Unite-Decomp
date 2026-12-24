@@ -97,8 +97,8 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
                                   TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk11C,
                                   TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118, 1.0f));
 
-    Unk7F19A1C8(0);
-    Unk7F19A214();
+    SetRemedyVisible(0);
+    CreateAnimations();
     m_pUnkA8->PlayAnimation(lbl_80196E58);
 }
 
@@ -125,42 +125,42 @@ void AWeaponRemedy::Unk7F1992F4()
     }
 }
 
-void AWeaponRemedy::Unk7F199328()
+void AWeaponRemedy::EndRemedy()
 {
     m_iUnkB8 = 0;
-    Unk7F19A1C8(0);
+    SetRemedyVisible(0);
 }
 
-void AWeaponRemedy::Unk7F199354()
+void AWeaponRemedy::CancelRemedy()
 {
     if (m_iUnkB8 != 0) {
         m_iUnkB8 = 0;
-        Unk7F19A038(0);
+        SetRemedyActive(0);
     }
 }
 
-void AWeaponRemedy::Unk7F18BA14(void *a_pEntity)
+void AWeaponRemedy::SetOwner(void *a_pEntity)
 {
     m_iUnkBC = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
     m_pEntity = a_pEntity;
 }
 
-void AWeaponRemedy::Unk7F199490(TINT a_iUnk)
+void AWeaponRemedy::SetLocatorBone(TINT a_iUnk)
 {
     m_iUnkBC = a_iUnk;
 }
 
-void AWeaponRemedy::Unk7F199498()
+void AWeaponRemedy::ResetLocatorBone()
 {
     m_iUnkBC = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
 }
 
-void AWeaponRemedy::Unk7F199594()
+void AWeaponRemedy::UpdateGlowBillboard()
 {
     m_pUnk8C->UpdateBillboard();
 }
 
-void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnkC0 != 0) {
         TMatrix44 oMat;
@@ -232,7 +232,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                     }
                 }
                 ((APlayerEntity *)m_pEntity)
-                    ->AddEnergy(-(TINT)(TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 1) * m_fUnkC4));
+                    ->AddEnergy(-(TINT)(TUnk80195C40::ms_pSingleton->Unk7F1965B0(GetWeaponType(), 1) * m_fUnkC4));
                 m_fUnkC4 = 0.0f;
             }
 
@@ -296,7 +296,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponRemedy::Unk7F19A038(TINT a_iUnk)
+void AWeaponRemedy::SetRemedyActive(TINT a_iUnk)
 {
     m_iUnkC0 = a_iUnk;
     if (a_iUnk == 1) {
@@ -304,7 +304,7 @@ void AWeaponRemedy::Unk7F19A038(TINT a_iUnk)
         m_fUnkC4 = -TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk124;
         return;
     }
-    Unk7F19A1C8(0);
+    SetRemedyVisible(0);
     if (m_pUnk80 != TNULL) {
         TUnk7F1E8F14 *pUnk10 = &m_oUnk10;
         TBOOL bUnk = (pUnk10->m_pParticle != 0) ? TTRUE : TFALSE;
@@ -325,7 +325,7 @@ void AWeaponRemedy::Unk7F19A038(TINT a_iUnk)
     }
 }
 
-void AWeaponRemedy::Unk7F19A128()
+void AWeaponRemedy::StartHealBeam()
 {
     m_pUnkA8->StopAnimation(lbl_80196E58);
     m_pUnkA8->PlayAnimation(lbl_80196E74);
@@ -340,7 +340,7 @@ void AWeaponRemedy::Unk7F19A128()
     m_pUnk8C->SetVisible(1);
 }
 
-void AWeaponRemedy::Unk7F19A1C8(TINT a_iUnk)
+void AWeaponRemedy::SetRemedyVisible(TINT a_iUnk)
 {
     if (a_iUnk == 1 && m_iUnkC0 == 1) {
         m_pUnkA8->SetVisible(1);
@@ -349,7 +349,7 @@ void AWeaponRemedy::Unk7F19A1C8(TINT a_iUnk)
     m_pUnkA8->SetVisible(0);
 }
 
-void AWeaponRemedy::Unk7F19A214()
+void AWeaponRemedy::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pUnkA8->m_oUnk18.GetNamedAnimationSet();
 

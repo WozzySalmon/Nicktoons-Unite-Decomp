@@ -61,10 +61,10 @@
 TUnk7F204B5C::TUnk7F204B5C(const TCHAR *a_szName)
 {
     T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
-    Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_iUnk2C = 0;
     m_iUnk30 = 4;
-    Unk7F20E35C(pEntry);
+    SetPicture(pEntry);
     m_uiFlags &= ~1;
 }
 

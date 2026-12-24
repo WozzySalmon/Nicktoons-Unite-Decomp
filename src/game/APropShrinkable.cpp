@@ -42,7 +42,7 @@ APropShrinkable::~APropShrinkable()
     m_pUnk20 = m_pUnk144;
 
     if (m_oUnk110.Unk2C())
-        TUnk80195870::ms_pSingleton->Unk7F059FB8(&m_oUnk110);
+        TUnk80195870::ms_pSingleton->RemoveMesh(&m_oUnk110);
 
     if (m_pFilter->m_pList != TNULL)
         m_pFilter->m_pList->Unk7F067DFC(3);
@@ -59,7 +59,7 @@ void APropShrinkable::ProcessParams(AEntityParams *a_pProperties)
     TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
     {
         TString8 strName(strModel.GetString8().m_pBuffer);
-        pManager->Unk7F059F60(&strName, &m_oUnk110);
+        pManager->RegisterMesh(&strName, &m_oUnk110);
     }
 
     m_oUnk110.m_iUnk20 = 0;

@@ -45,14 +45,14 @@ TBOOL TUnk7F01DBCC::OnAttach()
 {
     m_pUnk58 = TUnk801956CC::ms_pSingleton;
     m_pElement28 = new TUnk7F20E4B0();
-    m_pElement28->Unk7F20E544((TINT)m_pUnk58, (const TWCHAR *)L"", 0.0f);
+    m_pElement28->SetUpText((TINT)m_pUnk58, (const TWCHAR *)L"", 0.0f);
     m_pElement28->SetAttachment(0, 4);
     m_pElement28->m_uiUnk44 = 1;
     m_pElement28->SetFlag(1, TFALSE);
     m_pElement28->m_oText.m_uiColour = Unk7F211480Colour(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk30,
                                                          TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk34,
                                                          TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk38, 1.0f);
-    Unk7F01E2D4((const TWCHAR *)L"");
+    SetMarkerText((const TWCHAR *)L"");
     m_pElement44 = new TUnk7F038C88();
     m_pElement48 = new TUnk7F038C88();
     m_pElement44->SetEnabled(TTRUE);
@@ -89,31 +89,31 @@ void TUnk7F01DBCC::OnDetach()
 
 TBOOL TUnk7F01DBCC::Show()
 {
-    Unk7F01DFF4(1);
+    ShowMarker(1);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }
 
 void TUnk7F01DBCC::Hide()
 {
-    Unk7F01DFF4(0);
+    ShowMarker(0);
     m_bCurrentlyVisible = TFALSE;
 }
 
-void TUnk7F01DBCC::Unk7F01DFF4(TINT a_iUnk)
+void TUnk7F01DBCC::ShowMarker(TINT a_iUnk)
 {
     m_iUnk2C = a_iUnk;
     if (a_iUnk != 1 || TUnk80195DE0::ms_pSingleton->Unk7F20A7EC() != 1)
-        Unk7F01E7E4(a_iUnk);
+        ShowText(a_iUnk);
 }
 
-void TUnk7F01DBCC::Unk7F01E048(TINT a_iUnk, TFLOAT a_fUnk)
+void TUnk7F01DBCC::StartFadeOut(TINT a_iUnk, TFLOAT a_fUnk)
 {
     m_iUnk18 = a_iUnk;
     m_fUnk1C = a_fUnk;
 }
 
-void TUnk7F01DBCC::Unk7F01E054(TFLOAT a_fDeltaTime)
+void TUnk7F01DBCC::UpdateFadeOut(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = 0.0f;
     if (m_iUnk30 == 1)
@@ -127,38 +127,38 @@ void TUnk7F01DBCC::Unk7F01E054(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 1)
         Unk7F209E5C(&m_pElement28->m_oText, fValue);
     if (m_iUnk34 == 1)
-        Unk7F01EC5C(fValue);
+        SetArrowOpacity(fValue);
     if (fValue <= 0.0f) {
         m_iUnk18 = 0;
-        Unk7F01E7E4(0);
-        Unk7F01E840(0);
+        ShowText(0);
+        ShowArrow(0);
     }
 }
 
-void TUnk7F01DBCC::Unk7F01E18C(TINT a_iUnk)
+void TUnk7F01DBCC::SetTextX(TINT a_iUnk)
 {
     TFLOAT fX, fY;
     m_pElement28->GetDimensions(fX, fY);
-    Unk7F01EE08(&a_iUnk, (TINT)fX);
+    ClampToScreenX(&a_iUnk, (TINT)fX);
     T2GUITransform &rTransform = m_pElement28->GetTransform();
     rTransform.SetTranslation((TFLOAT)a_iUnk, rTransform.m_aVectors[2].y);
 }
 
-void TUnk7F01DBCC::Unk7F01E22C(TINT a_iUnk)
+void TUnk7F01DBCC::SetTextY(TINT a_iUnk)
 {
     TFLOAT fX, fY;
     m_pElement28->GetDimensions(fX, fY);
-    Unk7F01EF0C(&a_iUnk, (TINT)fY);
+    ClampToScreenY(&a_iUnk, (TINT)fY);
     T2GUITransform &rTransform = m_pElement28->GetTransform();
     rTransform.SetTranslation(rTransform.m_aVectors[2].x, (TFLOAT)a_iUnk);
 }
 
-TINT TUnk7F01DBCC::Unk7F01E2CC()
+TINT TUnk7F01DBCC::IsMarkerShown()
 {
     return m_iUnk2C;
 }
 
-void TUnk7F01DBCC::Unk7F01E2D4(const TWCHAR *a_wszText)
+void TUnk7F01DBCC::SetMarkerText(const TWCHAR *a_wszText)
 {
     if (m_pElement28 != TNULL) {
         TUnk7F20E4B0Text *pText = &m_pElement28->m_oText;
@@ -172,9 +172,9 @@ void TUnk7F01DBCC::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk1C < 0.0f || (m_fUnk1C -= a_fDeltaTime) < 0.0f) {
         if (m_iUnk18 == 1)
-            Unk7F01E054(a_fDeltaTime);
+            UpdateFadeOut(a_fDeltaTime);
     }
-    if (Unk7F01E2CC() == 1) {
+    if (IsMarkerShown() == 1) {
         TVector4 vDir = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->GetCameraOffset();
         TVector4 vFlat(vDir.x, 0.0f, vDir.z, 1.0f);
         TFLOAT fAngle = vDir.GetAngleBetweenVector(vFlat);
@@ -188,15 +188,15 @@ void TUnk7F01DBCC::Update(TFLOAT a_fDeltaTime)
         TUnk8019599CInner *pInner = (TUnk8019599CInner *)TUnk8019599C::ms_pSingleton->GetUnk0C();
         m_fUnk20 = ((pInner->m_fUnk1C - pInner->m_fUnk18) * (fPlayer / pInner->m_fUnk0C) + pInner->m_fUnk18 + fX) * 0.5f;
         if (m_iUnk30 == 1) {
-            Unk7F01E18C((TINT)Unk7F01E560().x);
-            Unk7F01E22C((TINT)Unk7F01E560().y);
+            SetTextX((TINT)GetHeadScreenPosition().x);
+            SetTextY((TINT)GetHeadScreenPosition().y);
         }
         if (m_iUnk34 == 1)
-            Unk7F01E8F4(Unk7F01E560().x, Unk7F01E560().y, a_fDeltaTime);
+            PlaceArrow(GetHeadScreenPosition().x, GetHeadScreenPosition().y, a_fDeltaTime);
     }
 }
 
-TUnkHudPair TUnk7F01DBCC::Unk7F01E560()
+TUnkHudPair TUnk7F01DBCC::GetHeadScreenPosition()
 {
     ANTCharEntity *pChar = reinterpret_cast<ANTCharEntity *>(m_iUnk24);
     TVector4 vPos = pChar->m_vTranslation;
@@ -204,9 +204,9 @@ TUnkHudPair TUnk7F01DBCC::Unk7F01E560()
     TUnkHudPair vScreen(0.0f, 0.0f);
     TVector4 vTop = vPos + vOffset;
     if (ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(&vTop, (TVector4 *)&vScreen, 0.0f, 0.0f, 0.0f, 0.0f) == 0)
-        Unk7F01E7E4(1);
+        ShowText(1);
     else
-        Unk7F01E7E4(0);
+        ShowText(0);
     TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
@@ -217,11 +217,11 @@ TUnkHudPair TUnk7F01DBCC::Unk7F01E560()
     return vScreen;
 }
 
-void TUnk7F01DBCC::Unk7F01E788()
+void TUnk7F01DBCC::FlashText()
 {
-    Unk7F01E7E4(1);
+    ShowText(1);
     Unk7F209E5C(&m_pElement28->m_oText, 1.0f);
-    Unk7F01E048(1, TUnk8019599C::ms_pSingleton->m_pUnk0C->m_fUnk00);
+    StartFadeOut(1, TUnk8019599C::ms_pSingleton->m_pUnk0C->m_fUnk00);
 }
 
 TFLOAT TUnk7F01DBCC::UnkStripped(const TCHAR **a_ppTop, const TCHAR **a_ppBottom, TINT a_iValue)
@@ -231,18 +231,18 @@ TFLOAT TUnk7F01DBCC::UnkStripped(const TCHAR **a_ppTop, const TCHAR **a_ppBottom
     return (TFLOAT)a_iValue;
 }
 
-void TUnk7F01DBCC::Unk7F01E7E4(TINT a_iUnk)
+void TUnk7F01DBCC::ShowText(TINT a_iUnk)
 {
     m_iUnk30 = a_iUnk;
     if (a_iUnk == 1) {
-        Unk7F01E840(0);
+        ShowArrow(0);
         m_pElement28->m_uiFlags |= 1;
     } else {
         m_pElement28->m_uiFlags &= ~1;
     }
 }
 
-void TUnk7F01DBCC::Unk7F01E840(TINT a_iUnk)
+void TUnk7F01DBCC::ShowArrow(TINT a_iUnk)
 {
     m_iUnk34 = a_iUnk;
     if (m_pElement44 != TNULL) {
@@ -251,7 +251,7 @@ void TUnk7F01DBCC::Unk7F01E840(TINT a_iUnk)
         else
             m_pElement44->m_uiFlags &= ~1;
         if (a_iUnk == 1) {
-            Unk7F01E7E4(0);
+            ShowText(0);
             m_pElement44->m_iUnk94 = -1;
         }
     }
@@ -265,29 +265,29 @@ void TUnk7F01DBCC::Unk7F01E840(TINT a_iUnk)
     }
 }
 
-void TUnk7F01DBCC::Unk7F01E8F4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fDeltaTime)
+void TUnk7F01DBCC::PlaceArrow(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fDeltaTime)
 {
     TINT iX = (TINT)a_fX;
     TINT iY = (TINT)a_fY;
     if (m_pElement44 != TNULL && m_pUnk3C != TNULL) {
         iY -= m_piUnk4C[0];
-        if (Unk7F01EE08(&iX, m_pUnk3C->GetWidth()) == TTRUE)
+        if (ClampToScreenX(&iX, m_pUnk3C->GetWidth()) == TTRUE)
             m_pElement44->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
-        if (Unk7F01EF0C(&iY, m_pUnk3C->GetHeight()) == TTRUE)
+        if (ClampToScreenY(&iY, m_pUnk3C->GetHeight()) == TTRUE)
             m_pElement44->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
     if (m_pElement48 != TNULL && m_pUnk40 != TNULL) {
         iX = (TINT)a_fX;
-        if (Unk7F01EE08(&iX, m_pUnk40->GetWidth()) == TTRUE)
+        if (ClampToScreenX(&iX, m_pUnk40->GetWidth()) == TTRUE)
             m_pElement48->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
         iY += m_piUnk4C[1];
-        Unk7F01ECC8(iY, a_fDeltaTime);
-        if (Unk7F01EF0C(&iY, m_pUnk40->GetHeight()) == TTRUE)
+        UpdateBob(iY, a_fDeltaTime);
+        if (ClampToScreenY(&iY, m_pUnk40->GetHeight()) == TTRUE)
             m_pElement48->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
 }
 
-void TUnk7F01DBCC::Unk7F01EC5C(TFLOAT a_fUnk)
+void TUnk7F01DBCC::SetArrowOpacity(TFLOAT a_fUnk)
 {
     if (m_pElement44 != TNULL)
         m_pElement44->m_iUnk94 = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
@@ -295,7 +295,7 @@ void TUnk7F01DBCC::Unk7F01EC5C(TFLOAT a_fUnk)
         m_pElement48->m_iUnk94 = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
 }
 
-void TUnk7F01DBCC::Unk7F01ECC8(TINT &a_rValue, TFLOAT a_fUnk)
+void TUnk7F01DBCC::UpdateBob(TINT &a_rValue, TFLOAT a_fUnk)
 {
     switch (m_iUnk50) {
     case 0:
@@ -313,7 +313,7 @@ void TUnk7F01DBCC::Unk7F01ECC8(TINT &a_rValue, TFLOAT a_fUnk)
         m_iUnk50 = 0;
 }
 
-TBOOL TUnk7F01DBCC::Unk7F01EE08(TINT *a_pValue, TINT a_iUnk)
+TBOOL TUnk7F01DBCC::ClampToScreenX(TINT *a_pValue, TINT a_iUnk)
 {
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT f0, f1;
@@ -334,7 +334,7 @@ TBOOL TUnk7F01DBCC::Unk7F01EE08(TINT *a_pValue, TINT a_iUnk)
     return TTRUE;
 }
 
-TBOOL TUnk7F01DBCC::Unk7F01EF0C(TINT *a_pValue, TINT a_iUnk)
+TBOOL TUnk7F01DBCC::ClampToScreenY(TINT *a_pValue, TINT a_iUnk)
 {
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT f0, f1;

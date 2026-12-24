@@ -19,7 +19,7 @@ extern TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleto
 
 TDEFINE_CLASS(ATimmyWeapon, AWeapon, 0x10000, 4);
 
-AAnimatableObject *ATimmyWeapon::Unk7F18AF44(TPString8 *a_pString)
+AAnimatableObject *ATimmyWeapon::CreateModel(TPString8 *a_pString)
 {
     TUnk80195678 *pUnk = s_pUnk;
     void *pFound = pUnk->Unk7F021938(a_pString);
@@ -30,13 +30,13 @@ AAnimatableObject *ATimmyWeapon::Unk7F18AF44(TPString8 *a_pString)
     return pUnk->Unk7F02149C(pFound, 0, 0);
 }
 
-void ATimmyWeapon::Unk7F18AFC4(void *a_pObj)
+void ATimmyWeapon::DestroyModel(void *a_pObj)
 {
     if (a_pObj)
         s_pUnk->Unk7F0218E8(a_pObj);
 }
 
-void ATimmyWeapon::Unk7F18AFF0(AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag)
+void ATimmyWeapon::AddNamedAnimation(AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag)
 {
     ANamedAnimationSet *pSet = a_pData->m_oUnk18.GetNamedAnimationSet();
 
@@ -53,7 +53,7 @@ void ATimmyWeapon::Unk7F18AFF0(AAnimatableObject *a_pData, TPString8 *a_pName, T
 // Inline: the original emits these after the static initialiser.
 inline void *ATimmyWeapon::Unk60() { return m_pEntity; }
 inline void ATimmyWeapon::Unk64(void *a_pUnk) { m_pEntity = a_pUnk; }
-inline void ATimmyWeapon::Unk7F18B490(TBOOL a_bUnk) {}
+inline void ATimmyWeapon::SetVisible(TBOOL a_bUnk) {}
 inline void ATimmyWeapon::Unk68(TINT a_iUnk) {}
 inline void *ATimmyWeapon::Unk6C() { return TNULL; }
 inline void ATimmyWeapon::Unk70() {}

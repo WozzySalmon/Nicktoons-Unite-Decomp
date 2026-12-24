@@ -22,10 +22,10 @@ public:
     TUnk7F12AB84();
     virtual ~TUnk7F12AB84(); // the deleting destructor (fn_7F12ABCC)
 
-    void Unk7F12AC20();
-    void Unk7F12AC94();
-    TUnk7F129738 *Unk7F12ACFC();
-    void Unk7F12AD24(TUnk7F129738 *a_pObj);
+    void CreateDoodles();
+    void DestroyDoodles();
+    TUnk7F129738 *TakeDoodle();
+    void ReturnDoodle(TUnk7F129738 *a_pObj);
 
 };
 

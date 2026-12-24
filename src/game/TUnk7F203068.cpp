@@ -70,7 +70,7 @@ void TUnk7F203068::Tick(TFLOAT a_fDeltaTime)
     TFLOAT fY = (TFLOAT)pScreen->m_iPointerY;
     lbl_80196140->GetUnk00()->ScaleCoords(&fX, &fY);
     T2GUITransform oTransform;
-    Unk7F2ACABC(oTransform);
+    GetScreenTransform(oTransform);
     TVector2 vPoint;
     oTransform.GetTranslation(vPoint);
     fX -= vPoint.x;

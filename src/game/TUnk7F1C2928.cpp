@@ -33,7 +33,7 @@ TUnk7F1C2928::~TUnk7F1C2928()
 {
 }
 
-void TUnk7F1C2928::Unk7F1C296C()
+void TUnk7F1C2928::CreatePool()
 {
     for (TINT i = 0; i < 8; i++) {
         TUnk7F1C2928Node *pNode = new TUnk7F1C2928Node;
@@ -44,13 +44,13 @@ void TUnk7F1C2928::Unk7F1C296C()
     }
 }
 
-void TUnk7F1C2928::Unk7F1C29DC()
+void TUnk7F1C2928::DestroyPool()
 {
     m_oSpare.DeleteAll();
     m_oUsed.DeleteAll();
 }
 
-TBOOL TUnk7F1C2928::Unk7F1C2A14(ANTCharEntity *a_pEntity)
+TBOOL TUnk7F1C2928::IsTaken(ANTCharEntity *a_pEntity)
 {
     T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
     T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();
@@ -61,7 +61,7 @@ TBOOL TUnk7F1C2928::Unk7F1C2A14(ANTCharEntity *a_pEntity)
     return TFALSE;
 }
 
-TINT TUnk7F1C2928::Unk7F1C2AA4(ANTCharEntity *a_pEntity)
+TINT TUnk7F1C2928::GetCount(ANTCharEntity *a_pEntity)
 {
     T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
     T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();
@@ -72,7 +72,7 @@ TINT TUnk7F1C2928::Unk7F1C2AA4(ANTCharEntity *a_pEntity)
     return 0;
 }
 
-TINT TUnk7F1C2928::Unk7F1C2B34(ANTCharEntity *a_pEntity)
+TINT TUnk7F1C2928::GetAttackState(ANTCharEntity *a_pEntity)
 {
     T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
     T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();
@@ -83,7 +83,7 @@ TINT TUnk7F1C2928::Unk7F1C2B34(ANTCharEntity *a_pEntity)
     return 0;
 }
 
-void TUnk7F1C2928::Unk7F1C2BC4(ANTCharEntity *a_pEntity, TINT a_iState)
+void TUnk7F1C2928::SetAttackState(ANTCharEntity *a_pEntity, TINT a_iState)
 {
     T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
     T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();
@@ -95,11 +95,11 @@ void TUnk7F1C2928::Unk7F1C2BC4(ANTCharEntity *a_pEntity, TINT a_iState)
     }
 }
 
-void TUnk7F1C2928::Unk7F1C2C54(ANTCharEntity *a_pEntity)
+void TUnk7F1C2928::AddRef(ANTCharEntity *a_pEntity)
 {
     if (m_oSpare.IsEmpty())
         return;
-    if (!Unk7F1C2A14(a_pEntity)) {
+    if (!IsTaken(a_pEntity)) {
         TUnk7F1C2928Node *pNode = m_oSpare.PopBack();
         pNode->m_pUnk8 = a_pEntity;
         pNode->m_iUnkC = 1;
@@ -114,7 +114,7 @@ void TUnk7F1C2928::Unk7F1C2C54(ANTCharEntity *a_pEntity)
     }
 }
 
-void TUnk7F1C2928::Unk7F1C2D34(ANTCharEntity *a_pEntity)
+void TUnk7F1C2928::RemoveRef(ANTCharEntity *a_pEntity)
 {
     T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
     T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();

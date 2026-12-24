@@ -22,9 +22,9 @@ class TUnk7F059C10 {
 public:
     TUnk7F059C10(void *a_pUnk4, void *a_pUnk8);
     // The two setters APropGlowStatic calls on the object at 0xD0.
-    void Unk7F059D54(TFLOAT a_fValue);
-    void Unk7F059D94(TFLOAT a_fValue);
-    void Unk7F059C54(TINT a_iBone, TMatrix44 &a_rOut) __asm__("fn_7F059C54");
+    void SetUpMeshOpacity(TFLOAT a_fValue);
+    void SetMeshOpacity(TFLOAT a_fValue);
+    void GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut) __asm__("fn_7F059C54");
 
     // APickupSolid checks the pointer at 0x2C three times before writing
     // m_fUnk28; the original calls this inline helper on each occasion.

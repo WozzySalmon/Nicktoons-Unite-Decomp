@@ -126,7 +126,7 @@ void TUnk7F016E88::Hide()
     TUnk7F018898::Hide();
 }
 
-void TUnk7F016E88::Unk7F0181B0(TINT a_iUnk)
+void TUnk7F016E88::ShowElement(TINT a_iUnk)
 {
     if (m_pUnk80 != TNULL && m_pUnk84 != TNULL) {
         if (a_iUnk == 1) {
@@ -140,18 +140,18 @@ void TUnk7F016E88::Unk7F0181B0(TINT a_iUnk)
             if (m_pUnk84->IsVisible() == TTRUE)
                 m_pUnk84->SetFlag(1, TFALSE);
         }
-        TUnk7F018898::Unk7F0181B0(a_iUnk);
+        TUnk7F018898::ShowElement(a_iUnk);
     }
 }
 
 void TUnk7F016E88::Update(TFLOAT a_fDeltaTime)
 {
-    if (Unk7F019BCC() == (void *)1 && m_pUnk7C != TNULL && m_pUnk80 != TNULL)
-        Unk7F017674((TFLOAT)m_pUnk7C->m_iUnk180 / (TFLOAT)m_pUnk7C->m_iUnk17C);
+    if (IsElementShown() == (void *)1 && m_pUnk7C != TNULL && m_pUnk80 != TNULL)
+        SetBarFraction((TFLOAT)m_pUnk7C->m_iUnk180 / (TFLOAT)m_pUnk7C->m_iUnk17C);
     TUnk7F018898::Update(a_fDeltaTime);
 }
 
-void TUnk7F016E88::Unk7F017674(TFLOAT a_fFraction)
+void TUnk7F016E88::SetBarFraction(TFLOAT a_fFraction)
 {
     T2GUIRectangle *pPicture = m_pUnk80->GetPicture();
     TVector2 vUV0, vUV1, vUV2, vUV3;
@@ -172,7 +172,7 @@ void TUnk7F016E88::Unk7F017674(TFLOAT a_fFraction)
 
 void TUnk7F016E88::Unk14(TUnk24 a_oRecord)
 {
-    Unk7F018998(a_oRecord);
+    SetHudRecord(a_oRecord);
 }
 
 void TUnk7F016E88::Unk17(const TUnk7F016E88Rect &a_rRect)

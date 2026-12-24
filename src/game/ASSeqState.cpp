@@ -59,7 +59,7 @@ ASSeqState::~ASSeqState()
     TBOOL bChanged = TFALSE;
     for (TINT i = 0; i < 4; i++) {
         if (m_aiUnk138[i]) {
-            TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_aiUnk138[i]);
+            TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
             m_aiUnk138[i] = 0;
             bChanged = TTRUE;
         }
@@ -86,7 +86,7 @@ void ASSeqState::ClearTextSlots()
             m_aUnk158[i].SetFlag(1, TFALSE);
             m_aUnk158[i].m_oTransform.SetIdentity();
             if (m_aiUnk138[i]) {
-                TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_aiUnk138[i]);
+                TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
                 m_aiUnk138[i] = 0;
             }
         }
@@ -318,7 +318,7 @@ void ASSeqState::HideMessage()
                 m_aUnk158[i].SetFlag(1, TFALSE);
                 m_aUnk158[i].GetTransform().SetIdentity();
                 if (m_aiUnk138[i]) {
-                    TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_aiUnk138[i]);
+                    TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
                     m_aiUnk138[i] = 0;
                 }
             }
@@ -359,13 +359,13 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         }
     }
     if (GetPortraitFile(a_iCharacter)) {
-        m_aiUnk138[iSlot] = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(GetPortraitFile(a_iCharacter));
+        m_aiUnk138[iSlot] = TUnk7F05A498::ms_pSingleton->LoadLibrary(GetPortraitFile(a_iCharacter));
         Unk7F2AEFB4();
     }
     T2GUITextureSection *pEntry = GetPortrait(a_iCharacter);
     pIcon->Create((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                 (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    // As in TUnk7F1CE810::Unk7F1CE928: the material is read first and each
+    // As in TUnk7F1CE810::ShowCharacterMessage: the material is read first and each
     // UV pair is copied with TVector2's array constructor (a load and a
     // store per float).
     if (a_iUnk == 0) {

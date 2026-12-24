@@ -20,8 +20,8 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
 
     // Reads the number shown from TUnk80195D1C (0 with no controller).
-    void Unk7F20CD20(APlayerEntity *a_pPlayer);
-    void Unk7F20CD88(TUINT32 a_uiColour);
+    void UpdateCount(APlayerEntity *a_pPlayer);
+    void SetPictureColour(TUINT32 a_uiColour);
 
     TUnk801956C0 *m_pFont;       // 0xB4
     TUnk7F20E4B0 *m_pUnkB8;      // 0xB8: the number

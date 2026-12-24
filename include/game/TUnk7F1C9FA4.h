@@ -21,9 +21,9 @@ public:
 
 class TUnk7F1CE928 {
 public:
-    void Unk7F1CE6C4(const TWCHAR *a_pText, const TWCHAR *a_pHint) __asm__("Unk7F1CE6C4__12TUnk7F1CE4A4PCUsT1");
-    // TUnk7F1CE810::Unk7F1CE928 (a member function, not a constructor)
-    void Unk7F1CE928(const TWCHAR *a_pText, TINT a_iUnk) __asm__("fn_7F1CE928");
+    void ShowMessageWithHint(const TWCHAR *a_pText, const TWCHAR *a_pHint) __asm__("ShowMessageWithHint__12TUnk7F1CE4A4PCUsT1");
+    // TUnk7F1CE810::ShowCharacterMessage (a member function, not a constructor)
+    void ShowCharacterMessage(const TWCHAR *a_pText, TINT a_iUnk) __asm__("fn_7F1CE928");
 };
 
 #endif

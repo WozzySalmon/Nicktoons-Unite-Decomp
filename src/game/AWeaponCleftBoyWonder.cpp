@@ -54,7 +54,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     : m_bOut(0), m_pChin(TNULL), m_pShot(TNULL)
 {
     m_pUnk18 = TUnk8019599C::ms_pSingleton->m_pUnk20;
-    m_pChin = Unk7F18AF44(&lbl_80197284);
+    m_pChin = CreateModel(&lbl_80197284);
     m_pChin->GetModelRef()->Unk7F05D0AC();
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
     m_iFingerBone = oChin->GetBone(TString8("c_chin_finger02", 0));
@@ -85,7 +85,7 @@ AWeaponCleftBoyWonder::~AWeaponCleftBoyWonder()
         delete m_pShot;
     if (m_pUnk44)
         delete m_pUnk44;
-    Unk7F18AFC4(m_pChin);
+    DestroyModel(m_pChin);
     for (TINT i = 0; i < 4; i++) {
         if (m_aTrails[i]) {
             AModelInstance *pTrail = m_aTrails[i];
@@ -95,15 +95,15 @@ AWeaponCleftBoyWonder::~AWeaponCleftBoyWonder()
     }
 }
 
-void AWeaponCleftBoyWonder::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponCleftBoyWonder::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bOut) {
         m_pShot->Unk7F1E6BA4(a_fDeltaTime);
-        Unk7F18E0E4(a_fDeltaTime);
+        UpdateTrails(a_fDeltaTime);
     }
 }
 
-void AWeaponCleftBoyWonder::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
+void AWeaponCleftBoyWonder::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
     TINT iMode;
     TFLOAT fDist;
@@ -119,18 +119,18 @@ void AWeaponCleftBoyWonder::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         static TFLOAT s_fCombo1Dot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk24 * 0.017453294f);
         fDot = s_fCombo1Dot;
         fDist = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk20;
-        Unk7F18E018(0);
+        ShowTrail(0);
     } else if (static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strCombo2.m_oString) == 1 ||
                static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strCombo2O.m_oString) == 1) {
         iMode = 0x13;
         static TFLOAT s_fCombo2Dot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk2C * 0.017453294f);
         fDot = s_fCombo2Dot;
         fDist = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk28;
-        Unk7F18E018(1);
+        ShowTrail(1);
     } else {
         return;
     }
-    Unk7F18B644(a_rVec, fDist, iMode, fDot);
+    HitEntitiesInFront(a_rVec, fDist, iMode, fDot);
 }
 
 void AWeaponCleftBoyWonder::Unk68(TINT a_iUnk)
@@ -145,7 +145,7 @@ void AWeaponCleftBoyWonder::Unk68(TINT a_iUnk)
     }
 }
 
-void AWeaponCleftBoyWonder::Unk7F18E018(TINT a_iIndex)
+void AWeaponCleftBoyWonder::ShowTrail(TINT a_iIndex)
 {
     TFLOAT fTime;
     switch (a_iIndex) {
@@ -169,11 +169,11 @@ void AWeaponCleftBoyWonder::Unk7F18E018(TINT a_iIndex)
     if (m_aTrails[a_iIndex]) {
         m_aTrails[a_iIndex]->SetVisible(0);
         m_aTrails[a_iIndex]->SetOpacity(1.0f);
-        Unk7F18E2FC(a_iIndex);
+        PlaceTrail(a_iIndex);
     }
 }
 
-void AWeaponCleftBoyWonder::Unk7F18E0E4(TFLOAT a_fDeltaTime)
+void AWeaponCleftBoyWonder::UpdateTrails(TFLOAT a_fDeltaTime)
 {
     TVector4 vCentre = static_cast<ANTWorldEntity *>(Unk60())->GetCentre();
     for (TINT i = 0; i <= 3; i++) {
@@ -214,7 +214,7 @@ void AWeaponCleftBoyWonder::Unk7F18E0E4(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponCleftBoyWonder::Unk7F18E2FC(TINT a_iIndex)
+void AWeaponCleftBoyWonder::PlaceTrail(TINT a_iIndex)
 {
     TVector4 vPos = static_cast<ANTWorldEntity *>(Unk60())->GetCentre();
     TMatrix44 oMatrix = static_cast<ANTWorldEntity *>(Unk60())->GetTransform();
@@ -249,7 +249,7 @@ void AWeaponCleftBoyWonder::Unk7F18E2FC(TINT a_iIndex)
     }
 }
 
-void AWeaponCleftBoyWonder::Unk7F18E538()
+void AWeaponCleftBoyWonder::FireChinShot()
 {
     TMatrix44 oBone;
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
@@ -265,26 +265,26 @@ void AWeaponCleftBoyWonder::Unk7F18E538()
     vDirection.w = 1.0f;
     vStart.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF4;
     TVector4 vPos;
-    Unk7F18E808(vStart, vPos);
+    FindGround(vStart, vPos);
     m_pShot->Unk7F1E6A38(vPos, 0, 1.0f);
     vPos.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkFC;
     vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE8);
     TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x16, vPos, vDirection);
     if (pShot) {
         TUnk80195C40 *pUpgrades = TUnk80195C40::ms_pSingleton;
-        TINT iWeapon = Unk7F18BA04();
+        TINT iWeapon = GetWeaponType();
         TFLOAT fRange;
         if (pUpgrades->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) == 1)
             fRange = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk14;
         else
             fRange = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk18;
         ((AProjectileCleft *)pShot)->SetUp(fRange / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE8, m_pEntity);
-        Unk7F18E018(3);
-        Unk7F18B8E0(1, 2, 4);
+        ShowTrail(3);
+        Rumble(1, 2, 4);
     }
 }
 
-void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rOut)
+void AWeaponCleftBoyWonder::FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOut)
 {
     // Two ground probes, each in its own block: the second probe's hits
     // buffer reuses the first one's frame slot once that block ends.
@@ -324,7 +324,7 @@ void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rO
 }
 
 // Copies emitted after the static initialiser.
-inline TINT AWeaponCleftBoyWonder::Unk7F18BA04() { return 0xE; }
+inline TINT AWeaponCleftBoyWonder::GetWeaponType() { return 0xE; }
 inline void *AWeaponCleftBoyWonder::Unk6C() { return m_pChin; }
 
 // The original's last function constant, -1.0f, is read by no code: a

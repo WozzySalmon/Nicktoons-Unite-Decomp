@@ -118,7 +118,7 @@ void ALoadingScreenState::OnInsertion()
     const TCHAR *const *pGroup = s_apszLoadingScreens[iGroup];
     pRoot->GetDimensions(fWidth, fHeight);
     m_pPictureB4->SetDimensions(fWidth, fHeight);
-    m_iUnkC4 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(pGroup[3]);
+    m_iUnkC4 = TUnk7F05A498::ms_pSingleton->LoadLibrary(pGroup[3]);
     Unk7F2AEFB4();
 
     // The icons and texts go under the GUI system's root element.
@@ -211,7 +211,7 @@ void ALoadingScreenState::OnRemoval()
         m_pIconBC = TNULL;
     }
 
-    TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iUnkC4);
+    TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnkC4);
     m_iUnkC4 = 0;
     Unk7F2AEFB4();
     TUnk801956B4::ms_pSingleton->m_iUnkEC = m_iUnkDC;

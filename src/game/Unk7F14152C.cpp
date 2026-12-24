@@ -80,7 +80,7 @@ void TUnk7F1415D0::Unk7F14193C(TFLOAT a_fUnk)
     if (m_oModel->m_uiUnk14 & 1) {
         TUnk7F1F6C94 *pState = &m_oState;
         TINT iOldIndex = pState->m_iIndex;
-        pState->TUnk7F1F6C94::Unk7F1F6ED4(a_fUnk);
+        pState->TUnk7F1F6C94::Update(a_fUnk);
         m_oModel->SetFXMeshValues(pState->m_fUnk0, 0, pState->m_fUnk4, 0);
 
         if (iOldIndex != pState->m_iIndex && ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0) {

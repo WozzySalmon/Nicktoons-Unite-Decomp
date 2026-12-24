@@ -20,8 +20,8 @@ public:
     void Clear();
     // Moves picture a_iIndex (0 gradient, 1 turning cloud, 2 scrolling cloud).
     void UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime);
-    void Unk7F202FE0(TFLOAT a_fAlpha);
-    TFLOAT Unk7F20303C(TINT a_iIndex);
+    void SetAlpha(TFLOAT a_fAlpha);
+    TFLOAT GetPictureAlpha(TINT a_iIndex);
 
     T2GUIPolygon *m_apPicture[3]; // 0x4C
     TFLOAT m_fUnk58;              // 0x58: the turning cloud's angle

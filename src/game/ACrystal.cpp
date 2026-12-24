@@ -39,7 +39,7 @@ ACrystal::ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 void ACrystal::LoadModel(const TString8 &a_rModelName)
 {
     TUnk7F059C10 *pMesh = &m_oUnkD0;
-    TUnk80195870::ms_pSingleton->Unk7F059F60(&a_rModelName, pMesh);
+    TUnk80195870::ms_pSingleton->RegisterMesh(&a_rModelName, pMesh);
     pMesh->m_pUnk2C->SetBlendModeAlpha();
     pMesh->m_pUnk2C->Unk7F05CD80(1);
     SetMatrix(TMatrix44::IDENTITY);

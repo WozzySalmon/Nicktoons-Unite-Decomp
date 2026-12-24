@@ -76,7 +76,7 @@ void AShieldCalamitousCrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4
             if (p) {
                 TVector4 v = m_vTranslation;
                 v.y += m_fUnk174 * lbl_80198384;
-                p->Unk7F1ED9E0(v, a_pOut, a_pUnk);
+                p->Start(v, a_pOut, a_pUnk);
             }
         }
     }

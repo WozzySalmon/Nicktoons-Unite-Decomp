@@ -48,7 +48,7 @@ public:
     TBOOL Put(const TString8 &a_rcString);
     // OpenBarnyard's Put(TINT): TBOOL is an int here, so it can't overload
     // Put(TBOOL).
-    TBOOL Unk7F28D9CC(TINT a_iValue);
+    TBOOL PutInt(TINT a_iValue);
     TBOOL Put(TUINT a_uiValue);
     TBOOL Put(TFLOAT a_fValue);
     TBOOL Put(TBOOL a_bValue);

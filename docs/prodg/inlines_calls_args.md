@@ -204,7 +204,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   The throwaway must be a member-style inline: a free
   `Copy(T &dst, const T &src)` takes the destination's address in the
   caller and can stay a few dozen instructions off where the member setter
-  matches (TUnk7F053798::Unk7F053968: 39 against 0). To sweep without
+  matches (TUnk7F053798::LightInstance: 39 against 0). To sweep without
   writing setters, `typedef __typeof__(*p) TP; TSetMem(p, &TP::m_vX, v);`
   with `template <class P, class C, class T> inline void TSetMem(P *p,
   T C::*m, const T &v) { p->*m = v; }` compiles like the member setter
@@ -374,7 +374,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   declared first. The registers stay the same, so callers keep working;
   only the mangled name and the source order of arguments change.
   (TUnk7F1E5474 `Unk7F1E5BF8(TFLOAT, TVector4 *, TVector4 *, const
-  TVector4 &)`; AWeapon `Unk7F18B644(const TVector4 &, TFLOAT, TINT,
+  TVector4 &)`; AWeapon `HitEntitiesInFront(const TVector4 &, TFLOAT, TINT,
   TFLOAT)`, which also fixed the call in AWeaponCleftBoyWonder.)
 
 <!-- archive: L1263-L1269 -->
@@ -1031,7 +1031,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   reloads the object pointer after it** (`bl GetTextureSection; mr r5,r3;
   lwz r3,0xc8(r28)`): the argument was a named local set in its own
   statement (`T2GUITextureSection *pZap2 = Unk7F2AECAC("zap2");
-  m_pFrame->Unk7F037E74(1, pZap2);`). With the call inside the argument
+  m_pFrame->SetFramePicture(1, pZap2);`). With the call inside the argument
   list GCC loads `m_pFrame` first and keeps it in a saved register across
   the call (TUnk7F214FF0 `SetText`, TUnk7F20E668's title string).
 - **The original reloads a model pointer before each call:** call the
@@ -1173,7 +1173,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   and later `mr r5,r27`, is the address passed through an inline's
   reference parameter (`TVector4::DotProduct3(v, TVector4::VEC_NEGY)`);
   passed straight to calls, only the `lis` is shared and each call gets
-  its own `addi` (Unk7F1ED53C `Unk7F1ED9E0`). A stack local's address
+  its own `addi` (Unk7F1ED53C `Start`). A stack local's address
   works the same way: `addi r21,r1,0x8` once in the prologue and
   `mr r4,r21` at each of six calls is the local passed through
   `DotProduct3`; passed straight to the member call, each call gets
@@ -1223,7 +1223,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the result with `return TVector4(x, y, z, w);`), and GCC 2.95 mangles a
   static member like a non-const member, so the name gives nothing away.
   Callers written `v.F(x);` become `TVector4 v = TVector4::F(x);` with the
-  same code (TVector4::Unk7F2995A8, AZombieBase::Unk7F1A5BB0).
+  same code (TVector4::Unk7F2995A8, AZombieBase::IsSummonSpaceFree).
 - **An inline's reference argument from another inline (`v.AsVector3()`)
   stays an address register; `&local` passed directly becomes frame
   offsets.** When the original adds or copies a local vector with y and z
@@ -1304,7 +1304,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `CopyAxis(v, rMatrix.AsBasisVector4(2))` the copy of `&v` comes after the
   row's address, whatever the parameter order or type. This decides the
   order of the values the loop pass hoists (it moves them in insn order).
-  TUnk7F1FFB9C `Unk7F1FFE94` hoists `&vForward` before the camera matrix's
+  TUnk7F1FFB9C `SpawnNearCamera` hoists `&vForward` before the camera matrix's
   row addresses: the helper took the camera, not the row
   (`GetCameraAxis(pCamera, vForward, FORWARD)` reads
   `pCamera->GetMatrix().AsBasisVector4(axis)` in its body), so the

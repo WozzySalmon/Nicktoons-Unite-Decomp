@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TRenderContext.h"
 
-// The model data a world mesh gets in AWorldMeshHAL::Unk7F04E78C, with only
+// The model data a world mesh gets in AWorldMeshHAL::Create, with only
 // the fields the mesh and the shader read. Its implementation is in another
 // unit, which is still the original's code.
 class TUnk7F04E78C {

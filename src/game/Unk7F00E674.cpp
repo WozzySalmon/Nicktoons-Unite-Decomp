@@ -122,14 +122,14 @@ void TUnk7F00E674::Unk01()
         oRecord.m_f5C = pColours->m_fUnk44;
         oRecord.m_f60 = pColours->m_fUnk48;
         oRecord.m_f64 = pColours->m_fUnk80;
-        m_pMenu->Unk7F20F8C4(&oRecord, Unk7F00F06C, &m_aEntries[i]);
+        m_pMenu->AddSaveSlotEntry(&oRecord, Unk7F00F06C, &m_aEntries[i]);
     }
 
     m_pMenu->m_pUnkC->m_iUnkBC = 1;
     Unk7F00EF78();
     m_pMenu->m_pUnkC->Unk7F21A84C(0);
 
-    m_pMenu->Unk7F2104F4(T2Locale::ms_pSingleton->GetString(0x118),
+    m_pMenu->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
                          (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |
                          (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[1] * 255.0f) << 16 |
                          (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
@@ -148,7 +148,7 @@ void TUnk7F00E674::Unk02()
 
 void TUnk7F00E674::Unk06(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2) {
+    if (m_pMenu->Update(a_fDeltaTime) == 2) {
         if (m_pMemory)
             delete m_pMemory;
         m_pMemory = TNULL;
@@ -159,13 +159,13 @@ void TUnk7F00E674::Unk06(TFLOAT a_fDeltaTime)
 void TUnk7F00E674::Unk08()
 {
     if (m_pMenu)
-        m_pMenu->Unk7F210220(TFALSE);
+        m_pMenu->Show(TFALSE);
 }
 
 void TUnk7F00E674::Unk07()
 {
     if (m_pMenu)
-        m_pMenu->Unk7F210220(TTRUE);
+        m_pMenu->Show(TTRUE);
 }
 
 TBOOL TUnk7F00E674::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
@@ -177,13 +177,13 @@ void TUnk7F00E674::Unk7F00EF78()
 {
     for (TINT i = 0; i <= 2; i++) {
         if (m_pMemory->m_pUnkC->GetSlot(i)->m_iState == 0) {
-            ((TUnk7F211DF8 *)m_pMenu->Unk7F2101F0(i))->Unk7F212F4C(T2Locale::ms_pSingleton->GetString(0x95));
-            ((TUnk7F211DF8 *)m_pMenu->Unk7F2101F0(i))->Unk7F212FF4(0);
+            ((TUnk7F211DF8 *)m_pMenu->GetEntry(i))->SetSecondText(T2Locale::ms_pSingleton->GetString(0x95));
+            ((TUnk7F211DF8 *)m_pMenu->GetEntry(i))->SetUsed(0);
             if (m_bDisableEmpty)
-                m_pMenu->Unk7F2101F0(i)->SetEnabled(TFALSE);
+                m_pMenu->GetEntry(i)->SetEnabled(TFALSE);
         }
     }
-    m_pMenu->Unk7F20F970(0, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
+    m_pMenu->LayOut(0, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
 }
 
 // The entries' callback: a_pData is the entry's TUnk7F00B270::Entry.

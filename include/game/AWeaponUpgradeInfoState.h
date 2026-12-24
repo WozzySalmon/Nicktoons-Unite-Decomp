@@ -27,8 +27,8 @@ public:
     virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual TINT Unk13();
 
-    void Unk7F1D07F8(TINT a_iUnk);
-    void Unk7F1D0874() __asm__("fn_7F1D0874");
+    void SetAnswer(TINT a_iUnk);
+    void OpenSaveState() __asm__("fn_7F1D0874");
 
     TINT m_iUnk50;           // 0x50: 13
     TINT m_iUnk54;           // 0x54
@@ -37,7 +37,7 @@ public:
     TINT m_iUnk94;           // 0x94
     TINT m_iUnk98;           // 0x98: the constructor's second argument
     AGoddardSaveState *m_pUnk9C; // 0x9C
-    TINT m_iUnkA0;           // 0xA0: 1 or 2, set by Unk7F1D07F8
+    TINT m_iUnkA0;           // 0xA0: 1 or 2, set by SetAnswer
     TINT m_iUnkA4;           // 0xA4: unknown (AWeaponUpgradeState allocates 0xA8)
 };
 
@@ -73,7 +73,7 @@ public:
 
     virtual ~AWeaponUpgradeInfoState();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    void Unk7F1D5854(TINT a_iIndex, const TCHAR *a_szName);
+    void SetWeapon(TINT a_iIndex, const TCHAR *a_szName);
     virtual void OnInsertion();
     virtual void OnRemoval();
     virtual void OnActivate();

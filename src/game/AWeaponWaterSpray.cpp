@@ -26,7 +26,7 @@ extern TPString8 lbl_8019713C __asm__("lbl_8019713C");
 extern TPString8 lbl_801972EC __asm__("lbl_801972EC");
 extern const TFLOAT lbl_80198124 __asm__("lbl_80198124");
 
-TINT Unk7F19C7C0(TINT a_iValue)
+TINT GetSprayColour(TINT a_iValue)
 {
     switch (a_iValue) {
     case 0: return 0;
@@ -50,7 +50,7 @@ TINT Unk7F19C7C0(TINT a_iValue)
     }
 }
 
-TINT Unk7F19C85C(const TCHAR *a_szName)
+TINT GetSprayType(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 0x10; i++) {
         if (TStringManager::String8CompareNoCase(lbl_800B8230[i], a_szName, -1) == 0)
@@ -67,7 +67,7 @@ AWeaponWaterSpray::AWeaponWaterSpray() : m_pUnk10(TNULL)
     m_iNozzle = -1;
 }
 
-void AWeaponWaterSpray::Unk7F19C988(TRef<AModelInstance> a_refModel, TINT a_iJoint)
+void AWeaponWaterSpray::SetModel(TRef<AModelInstance> a_refModel, TINT a_iJoint)
 {
     m_pModel = a_refModel;
     if (a_iJoint > -1)
@@ -76,7 +76,7 @@ void AWeaponWaterSpray::Unk7F19C988(TRef<AModelInstance> a_refModel, TINT a_iJoi
         m_iNozzle = a_refModel->GetBone(TString8("nozzle"));
 }
 
-void AWeaponWaterSpray::Unk7F19CAD4(TBOOL a_bUnk)
+void AWeaponWaterSpray::StartFiring(TBOOL a_bUnk)
 {
     m_iState = 1;
     m_iUnk50 = -1;
@@ -88,7 +88,7 @@ void AWeaponWaterSpray::Unk7F19CAD4(TBOOL a_bUnk)
     }
 }
 
-void AWeaponWaterSpray::Unk7F19CB40()
+void AWeaponWaterSpray::StopFiring()
 {
     if (m_iState) {
         AParticleEmitter *pEffect = m_pUnk10;
@@ -100,7 +100,7 @@ void AWeaponWaterSpray::Unk7F19CB40()
     }
 }
 
-void AWeaponWaterSpray::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iState == 0)
         return;
@@ -111,7 +111,7 @@ void AWeaponWaterSpray::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         m_fTime = 0.0f;
         m_pModel->GetBoneMatrix(m_iNozzle, oMatrix);
         TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f;
-        Unk7F19D1F0(oMatrix, vDirection, 1, TVector4::VEC_ZERO);
+        FireDrop(oMatrix, vDirection, 1, TVector4::VEC_ZERO);
         if (m_iUnk50 == 0) {
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019713C, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
@@ -156,7 +156,7 @@ void AWeaponWaterSpray::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         TVector4 vJitter;
         vJitter.Set(fX, fY, fZ, 0.0f);
         oRotation.GetTranslation() += vJitter;
-        Unk7F19D1F0(oRotation, vVelocity, i, vJitter * -6.67f);
+        FireDrop(oRotation, vVelocity, i, vJitter * -6.67f);
         if (m_iUnk50 == 0) {
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019713C, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
@@ -165,7 +165,7 @@ void AWeaponWaterSpray::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     m_fTime -= (TFLOAT)iCount * 0.016666668f;
 }
 
-void AWeaponWaterSpray::Unk7F19D1F0(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT a_iValue,
+void AWeaponWaterSpray::FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT a_iValue,
                                     const TVector4 &a_rDirection)
 {
     if (m_pUnk10 == TNULL)
@@ -193,12 +193,12 @@ inline AWeaponWaterSpray::~AWeaponWaterSpray()
 {
 }
 
-inline TINT AWeaponWaterSpray::Unk7F18BA04()
+inline TINT AWeaponWaterSpray::GetWeaponType()
 {
     return 5;
 }
 
-inline TBOOL AWeaponWaterSpray::Unk7F18B4BC()
+inline TBOOL AWeaponWaterSpray::IsUnlocked()
 {
     return 0;
 }

@@ -19,23 +19,23 @@ public:
     AWeaponQuarterBackGear();
     virtual ~AWeaponQuarterBackGear();
 
-    TINT Unk7F18BA04() { return 0xB; }
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F18BA14(void *a_pEntity);
-    virtual void Unk7F18BA1C();
-    virtual void Unk7F18B490(TBOOL a_bUnk);
+    TINT GetWeaponType() { return 0xB; }
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void SetOwner(void *a_pEntity);
+    virtual void StopCharge();
+    virtual void SetVisible(TBOOL a_bUnk);
 
-    void Unk7F198024(const TVector4 &a_rDirection, TBOOL a_bUnk);
-    void Unk7F198244();
-    void Unk7F198274();
-    void Unk7F1982EC();
-    void Unk7F19839C();
-    void Unk7F198640(TINT a_iUnk);
-    void Unk7F1986A4(TINT a_iUnk);
-    void Unk7F198708();
-    void Unk7F198BD0(TFLOAT a_fDeltaTime);
-    TBOOL Unk7F198C40();
-    void Unk7F198CB8();
+    void StartDash(const TVector4 &a_rDirection, TBOOL a_bUnk);
+    void StartRun();
+    void ResetGear();
+    void StopRun();
+    void TryDashAtTarget();
+    void SetEquipped(TINT a_iUnk);
+    void PlayWearAnimation(TINT a_iUnk);
+    void UpdateHelmet();
+    void UpdateDashDust(TFLOAT a_fDeltaTime);
+    TBOOL HasEnergyLeft();
+    void LockMotor();
 
     TFLOAT m_fUnk10;             // 0x10
     TBOOL m_bUnk14;              // 0x14

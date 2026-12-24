@@ -20,19 +20,19 @@ public:
     // Starts the rat (TUnk80195DB8::Unk7F1FF90C passes its arguments on):
     // the two names are kept at 0x1C and 0x20, the model is loaded by
     // a_rModel1's name.
-    void Unk7F1FE8A4(const TVector4 &a_rPosition, const TPString8 &a_rName1, const TPString8 &a_rName2,
+    void Start(const TVector4 &a_rPosition, const TPString8 &a_rName1, const TPString8 &a_rName2,
                      const TString8 &a_rModel1, const TString8 &a_rModel2, TINT a_iUnk,
                      const TVector4 &a_rColour, TFLOAT a_fUnk);
-    void Unk7F1FEDB0(TFLOAT a_fDeltaTime);
-    void Unk7F1FEF84();
-    TBOOL Unk7F1FEFCC() const;
-    void Unk7F1FEFFC();
-    void Unk7F1FF110(void *a_pUnk);
-    void Unk7F1FF118();
-    void Unk7F1FF2BC();
-    void Unk7F1FF488();
-    void Unk7F1FF628(TFLOAT a_fDeltaTime);
-    void Unk7F1FF6C8();
+    void Update(TFLOAT a_fDeltaTime);
+    void UpdateBillboards();
+    TBOOL IsDone() const;
+    void Stop();
+    void SetFollowed(void *a_pUnk);
+    void UpdateFlash();
+    void UpdateFireball();
+    void UpdateRing();
+    void UpdateShadow(TFLOAT a_fDeltaTime);
+    void ThrowDebris();
 
     TVector4 m_vec00;                  // 0x0
     TRef<AModelInstance> m_aModels[3]; // 0x10..0x1B: the destructor releases them

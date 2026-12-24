@@ -112,11 +112,11 @@ public:
     virtual TBOOL Show();                      // slot 8
     virtual void Hide();                       // slot 9
     virtual void Update(TFLOAT a_fDeltaTime);  // slot 10
-    virtual void Unk7F0181B0(TINT a_iUnk);     // slot 12
+    virtual void ShowElement(TINT a_iUnk);     // slot 12
 
     // Scale the background's and the bar's pictures to a_fFraction.
-    void Unk7F018558(TFLOAT a_fFraction);
-    void Unk7F0186C4(TFLOAT a_fFraction);
+    void SetBackgroundFraction(TFLOAT a_fFraction);
+    void SetBarFraction(TFLOAT a_fFraction);
 
     TINT m_iUnk7C;                // 0x7C
     TFLOAT m_fUnk80;              // 0x80
@@ -147,7 +147,7 @@ public:
 
     // Ignores its object: tests whether the current sequence state is an
     // ASSeqState (the object pointer is in r3 at the call).
-    TBOOL Unk7F019B70() __asm__("fn_7F019B70");
+    TBOOL IsNotInSequence() __asm__("fn_7F019B70");
 };
 
 #endif

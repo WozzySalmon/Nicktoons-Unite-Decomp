@@ -27,7 +27,7 @@ AWeaponGhostFist::~AWeaponGhostFist()
 {
 }
 
-void AWeaponGhostFist::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponGhostFist::Update(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = m_fUnk30;
     if (fValue >= 0.0f) {
@@ -40,28 +40,28 @@ void AWeaponGhostFist::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponGhostFist::Unk7F1934CC(const TVector4 &a_rVec, const TVector4 &a_rVec1)
+void AWeaponGhostFist::StartFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1)
 {
     m_unk10.Unk7F1E5320(a_rVec);
     if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) == 2)
         m_unk20.Unk7F1E5320(a_rVec1);
 }
 
-void AWeaponGhostFist::Unk7F18BA1C()
+void AWeaponGhostFist::StopCharge()
 {
     m_unk10.Unk7F1E53A8();
     if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) == 2)
         m_unk20.Unk7F1E53A8();
 }
 
-void AWeaponGhostFist::Unk7F19358C(const TVector4 &a_rVec, const TVector4 &a_rVec1)
+void AWeaponGhostFist::MoveFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1)
 {
     m_unk10.Unk7F1E5410(a_rVec);
     if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) == 2)
         m_unk20.Unk7F1E5410(a_rVec1);
 }
 
-void AWeaponGhostFist::Unk7F1935F0(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2)
+void AWeaponGhostFist::MoveFistEffectsFrom(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2)
 {
     m_vec40 = a_rVec;
     m_unk10.Unk7F1E5410(a_rVec1);
@@ -69,7 +69,7 @@ void AWeaponGhostFist::Unk7F1935F0(const TVector4 &a_rVec, const TVector4 &a_rVe
         m_unk20.Unk7F1E5410(a_rVec2);
 }
 
-void AWeaponGhostFist::Unk7F193680(const TVector4 &a_rVec)
+void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
 {
     m_fUnk30 = 0.0f;
     m_unk10.Unk7F1E53A8();
@@ -115,14 +115,14 @@ void AWeaponGhostFist::Unk7F193680(const TVector4 &a_rVec)
     else {
         iAnim = m_iUnk34 ? 0x17 : 0x16;
     }
-    Unk7F18B644(a_rVec, fVec, iAnim, fAngle);
+    HitEntitiesInFront(a_rVec, fVec, iAnim, fAngle);
 
     m_pHit = (AProjectileGhostFist *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(
         0xD, m_vec40, a_rVec * (fDamage + TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk13C));
     if (m_pHit != 0) {
         m_pHit->SetUp(m_pEntity, m_iUnk50, m_iUnk34);
         if (m_iUnk34 == 1)
-            Unk7F18B8E0(1, 2, 4);
+            Rumble(1, 2, 4);
     }
 
     TVector4 oColour;
@@ -160,10 +160,10 @@ void AWeaponGhostFist::Unk7F193680(const TVector4 &a_rVec)
         break;
     }
     }
-    Unk7F18B524(m_iUnk34, 1);
+    GetShotCost(m_iUnk34, 1);
 }
 
-void AWeaponGhostFist::Unk7F193B7C(TINT a_iUnk)
+void AWeaponGhostFist::SetCollisionMask(TINT a_iUnk)
 {
     m_iUnk50 = a_iUnk == 1 ? 0x10 : 0xC1;
 }
@@ -173,7 +173,7 @@ void AWeaponGhostFist::Unk7F193B9C(TINT a_iUnk)
     m_iUnk58 = a_iUnk;
 }
 
-inline TINT AWeaponGhostFist::Unk7F18BA04()
+inline TINT AWeaponGhostFist::GetWeaponType()
 {
     return 0;
 }

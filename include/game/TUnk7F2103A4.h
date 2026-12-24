@@ -11,13 +11,13 @@ struct TUnk7F2103A4Line {
     TFLOAT m_fScale;  // 0x8
 };
 
-// The 0x40-byte text record (up to five lines) that Unk7F2039CC fills for
+// The 0x40-byte text record (up to five lines) that GetMenuText fills for
 // fn_7F2103A4 and TUnk7F2034D0 (callers copy it whole).
 struct TUnk7F2103A4 : public T2Vector<TUnk7F2103A4Line, 5> {
 };
 
 // Adds the lines of text record a_uiIndex (0 to 5, from the table
 // g_aMenuTexts in game/TUnk7F2034D0.cpp) to a_pText; TFALSE for another index.
-TBOOL Unk7F2039CC(TUINT a_uiIndex, TUnk7F2103A4 *a_pText);
+TBOOL GetMenuText(TUINT a_uiIndex, TUnk7F2103A4 *a_pText);
 
 #endif

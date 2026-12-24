@@ -20,7 +20,7 @@ public:
     TINT m_iCount;                    // 0x0
     TUINT8 m_aUnk04[0xC];             // 0x4
     TUnk7F015BD860 m_aRecords[16];    // 0x10
-    void Unk7F015D04();
+    void ClearRecords();
 };
 
 // The nodes of the lists the first file clears: a TObject vptr at 0 and an
@@ -41,7 +41,7 @@ class TUnk7F015C24 : public T2DList<TUnk7F015C28Node> {
 public:
     // Calls every node's Unk04, then deletes them all.
     void Unk7F015C28();
-    void Unk7F015CE4();
+    void Clear();
 };
 
 class TStubBase5A4 : public TUnk7F015C24 {
@@ -76,7 +76,7 @@ public:
 class TUnk7F015E8C : public TStubBase50 {
 public:
     virtual ~TUnk7F015E8C(); // vptr at 0x50
-    void Unk7F015F14();
+    void DeleteNodes();
     // Stand-ins for functions the original linker removed; their strings
     // and constants remain in TUnk7F015E8C.cpp's .rodata.
     static const TCHAR *UnkStripped0(TINT a_iIndex) TSTRIPPED;

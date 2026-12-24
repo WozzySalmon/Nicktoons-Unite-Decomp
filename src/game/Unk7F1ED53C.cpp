@@ -48,7 +48,7 @@ void TUnk7F1ED53C::Unk7F1ED944(const TVector4 &a_rcPosition)
     m_refModel10->SetPosition(a_rcPosition + m_vec20);
 }
 
-void TUnk7F1ED53C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
+void TUnk7F1ED53C::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
     TVector4 vDir = *a_pUnk;
     vDir.Substract(a_rcPosition);
@@ -84,7 +84,7 @@ void TUnk7F1ED53C::Unk7F1EDC80()
     m_fUnk4 = 0.0f;
 }
 
-void TUnk7F1ED53C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
+void TUnk7F1ED53C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk4 > 0.0f) {
         m_fUnk4 -= a_fDeltaTime;

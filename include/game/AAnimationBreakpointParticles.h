@@ -144,7 +144,7 @@ inline TUnk7F21D4E8Singleton::~TUnk7F21D4E8Singleton()
 class TUnk7F026294 {
 public:
     TUnk7F026294();
-    TBOOL Unk7F0262A0(const PProperties *a_pProperties);
+    TBOOL Create(const PProperties *a_pProperties);
     AAnimatableObject *Unk7F026334(AAnimatableObject *a_pObject);
 
     TPooledString8 *m_pUnk00;

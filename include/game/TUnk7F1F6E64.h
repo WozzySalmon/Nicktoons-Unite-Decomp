@@ -22,8 +22,8 @@ public:
     TFLOAT m_fUnk4; // 0x4
 
     virtual ~TUnk7F1F69B8() {} // slot 1, vtable pointer at 0x8
-    virtual void Unk7F1F6ED4(TFLOAT a_fDelta) = 0; // slot 2: __pure_virtual in the base vtable
-    virtual void Unk7F1F69DC(); // slot 3
+    virtual void Update(TFLOAT a_fDelta) = 0; // slot 2: __pure_virtual in the base vtable
+    virtual void Reset(); // slot 3
 };
 
 inline TFLOAT TUnk7F1F69B8::GetUnk0() const { return m_fUnk0; }
@@ -33,7 +33,7 @@ class TUnk7F1F6E64 : public TUnk7F1F69B8 {
 public:
     TUnk7F1F6E64();
     TUnk7F1F6E64(TFLOAT a_fUnk0, TFLOAT a_fUnk4);
-    void Unk7F1F6ED4(TFLOAT a_fDelta); // slot 2 override
+    void Update(TFLOAT a_fDelta); // slot 2 override
     void Set(TFLOAT a_fFirst, TFLOAT a_fSecond);
     TFLOAT GetUnkC() const;
 

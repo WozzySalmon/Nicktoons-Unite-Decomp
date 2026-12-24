@@ -153,9 +153,9 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
 
     // Gets the frame's texture sections.
-    void Unk7F215B94();
+    void FindSections();
     // Builds the box: the title, the text, the background and the frame.
-    void Unk7F215C34(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TINT a_iUnk);
+    void Create(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TINT a_iUnk);
     // The text's and the background's colours (inline; the unit that has
     // the vtable would otherwise write a copy of it).
     void SetColours(TColor a_oText, TColor a_oBack) TSTRIPPED;

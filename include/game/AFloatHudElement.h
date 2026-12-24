@@ -67,10 +67,10 @@ public:
 
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    void Unk7F019ED0(TINT a_iIndex);
+    void SetFrame(TINT a_iIndex);
     void Unk7F01A118();
     void Unk7F01A130();
-    void Unk7F01A148(TFLOAT a_fDeltaTime);
+    void UpdateFrame(TFLOAT a_fDeltaTime);
 
     TFLOAT m_fUnkC4;                  // 0xC4
     TFLOAT m_fUnkC8;                  // 0xC8

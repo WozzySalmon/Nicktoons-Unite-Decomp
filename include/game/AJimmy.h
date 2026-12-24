@@ -82,7 +82,7 @@ public:
     void PlayFlareGunAnimation(TINT a_iState, TFLOAT a_fTime);
     // Stops the flare gun's moves.
     void StopFlareGunAnimations();
-    void StartGear(); // the gear's Unk7F1986A4(1)
+    void StartGear(); // the gear's PlayWearAnimation(1)
     // The weapon in hand's animation for the state a_iState.
     void PlayWeaponAnimation(TINT a_iState, TFLOAT a_fTime);
     void StopWeaponAnimations();

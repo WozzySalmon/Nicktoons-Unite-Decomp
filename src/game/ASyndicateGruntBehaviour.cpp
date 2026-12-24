@@ -39,12 +39,12 @@ ASyndicateGruntBehaviour::~ASyndicateGruntBehaviour() {}
 
 void ASyndicateGruntBehaviour::InitialiseClass()
 {
-    g_oUnk80128060.Unk7F1C296C();
+    g_oUnk80128060.CreatePool();
 }
 
 void ASyndicateGruntBehaviour::DeinitialiseClass()
 {
-    g_oUnk80128060.Unk7F1C29DC();
+    g_oUnk80128060.DestroyPool();
 }
 
 void ASyndicateGruntBehaviour::SelectSchedule()
@@ -193,9 +193,9 @@ void ASyndicateGruntBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pNode)
     if (a_pNode == TNULL || IsTargetValid(a_pNode->m_pUnk08) != 0) {
         if (m_pUnkC4 != a_pNode) {
             if (m_pUnkC4 != TNULL)
-                g_oUnk80128060.Unk7F1C2D34(m_pUnkC4->m_pUnk08);
+                g_oUnk80128060.RemoveRef(m_pUnkC4->m_pUnk08);
             if (a_pNode != TNULL)
-                g_oUnk80128060.Unk7F1C2C54(a_pNode->m_pUnk08);
+                g_oUnk80128060.AddRef(a_pNode->m_pUnk08);
         }
         m_pUnkC4 = a_pNode;
     }
@@ -204,10 +204,10 @@ void ASyndicateGruntBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pNode)
 TUnk7F0AEBDCNode *ASyndicateGruntBehaviour::ChooseEnemy()
 {
     for (T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
-        if (g_oUnk80128060.Unk7F1C2A14(it->m_pUnk08) == 1) {
+        if (g_oUnk80128060.IsTaken(it->m_pUnk08) == 1) {
             TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
                                                     it->m_pUnk08->m_vTranslation);
-            if (g_oUnk80128060.Unk7F1C2AA4(it->m_pUnk08) <= 3) {
+            if (g_oUnk80128060.GetCount(it->m_pUnk08) <= 3) {
                 TFLOAT fRadius = g_pUnk80195B7C->m_pUnk4->m_fUnk0;
                 if (fDistance < fRadius * fRadius)
                     return it;
@@ -219,12 +219,12 @@ TUnk7F0AEBDCNode *ASyndicateGruntBehaviour::ChooseEnemy()
 
 TINT ASyndicateGruntBehaviour::CountAttackers(ANTCharEntity *a_pTarget)
 {
-    return g_oUnk80128060.Unk7F1C2AA4(a_pTarget);
+    return g_oUnk80128060.GetCount(a_pTarget);
 }
 
 TINT ASyndicateGruntBehaviour::RegisterAttacker(ANTCharEntity *a_pTarget)
 {
-    return g_oUnk80128060.Unk7F1C2B34(a_pTarget);
+    return g_oUnk80128060.GetAttackState(a_pTarget);
 }
 
 void ASyndicateGruntBehaviour::SetAttackState(ANTCharEntity *a_pTarget, TINT a_iState)
@@ -235,7 +235,7 @@ void ASyndicateGruntBehaviour::SetAttackState(ANTCharEntity *a_pTarget, TINT a_i
         RegisterAttacker(a_pTarget);
     if (a_iState != 0 || m_iUnk120 != 0) {
         m_iUnk120 = a_iState;
-        g_oUnk80128060.Unk7F1C2BC4(a_pTarget, a_iState);
+        g_oUnk80128060.SetAttackState(a_pTarget, a_iState);
     }
 }
 

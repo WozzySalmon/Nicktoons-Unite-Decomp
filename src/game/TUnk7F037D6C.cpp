@@ -18,12 +18,12 @@ TUnk7F037D6C::~TUnk7F037D6C()
         delete[] m_ppFrames;
 }
 
-void TUnk7F037D6C::Unk7F037E50(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void TUnk7F037D6C::SetPictureSize(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_oPicture.Create(a_fWidth, a_fHeight);
 }
 
-void TUnk7F037D6C::Unk7F037E74(TINT a_iIndex, T2GUITextureSection *a_pEntry)
+void TUnk7F037D6C::SetFramePicture(TINT a_iIndex, T2GUITextureSection *a_pEntry)
 {
     if (a_iIndex == 0)
         m_oPicture.Unk7F2AE710(a_pEntry);

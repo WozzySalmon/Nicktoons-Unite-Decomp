@@ -247,7 +247,7 @@ void AGameState::OnInsertion()
         TUnk7F0154C0::ms_pSingleton->AddMessageBox((AHudElement *)m_pMessageBox);
         // An empty 16-bit string, written as in TS16_LITERAL
         // (include/toshi/TPString16.h).
-        m_pMessageBox->Unk7F215C34((const TWCHAR *)"\0", (const TWCHAR *)"\0", 5);
+        m_pMessageBox->Create((const TWCHAR *)"\0", (const TWCHAR *)"\0", 5);
     }
 }
 

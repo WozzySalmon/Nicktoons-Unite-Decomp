@@ -279,7 +279,7 @@ ACrocker::ACrocker()
     SetHudElement((TUnk7F01C4FC *)new TUnk7F01B184(static_cast<ANTCharEntity *>(this)));
     AEnemyBoss::Reset(1);
     GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
-    m_pUnk404->Unk7F0181B0(0);
+    m_pUnk404->ShowElement(0);
     m_iUnk584 = GetModelRef(this)->GetBone(TString8("ch_locatorrfoot"));
     m_iUnk588 = GetModelRef(this)->GetBone(TString8("ch_locatorlfoot"));
     m_pUnk58C = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
@@ -530,7 +530,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     ANTCharEntity *pChar = this;
     if (pChar->m_iUnk294 != 0)
         pChar->UpdatePendingLife(a_fDeltaTime);
-    ((TUnk7F0958F0 *)&m_aUnk304[0xC])->Unk7F095B2C(a_fDeltaTime);
+    ((TUnk7F0958F0 *)&m_aUnk304[0xC])->UpdateSlots(a_fDeltaTime);
     m_pUnk404->Update(a_fDeltaTime);
     TVector4 vPosition = GetCentre();
     m_pUnk20->m_vUnk10 = vPosition;
@@ -1373,7 +1373,7 @@ void ACrocker::UpdateRechargeEffect(TFLOAT a_fDeltaTime)
         // A direct (not virtual) call through a reference keeps the
         // member's address in a register, as the original does.
         TUnk7F1F6E64 &rFade = m_oUnk570;
-        rFade.TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
+        rFade.TUnk7F1F6E64::Update(a_fDeltaTime);
         m_oRecharge564->SetFXMeshValues(rFade.m_fUnk0, 0, rFade.m_fUnk4, 0);
         m_fUnk568 += a_fDeltaTime;
         TFLOAT fAlpha = 0.0f;
@@ -1656,7 +1656,7 @@ void TUnk7F110EBC::Unk28()
 void TUnk7F110EBC::Unk29()
 {
     for (TINT i = 0; i < 4; ++i)
-        TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(TUnk80195D14::ms_pSingleton->GetPlayer(i));
+        TUnk7F1FE320::ms_pSingleton->Spawn(TUnk80195D14::ms_pSingleton->GetPlayer(i));
 }
 
 void TUnk7F110EBC::OnInsertion()
@@ -1664,14 +1664,14 @@ void TUnk7F110EBC::OnInsertion()
     TINT i = 0;
     AFadeTransitionState::OnInsertion();
     for (; i < 4; ++i)
-        TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(TUnk80195D14::ms_pSingleton->GetPlayer(i));
+        TUnk7F1FE320::ms_pSingleton->Spawn(TUnk80195D14::ms_pSingleton->GetPlayer(i));
 }
 
 TBOOL TUnk7F110EBC::OnUpdate(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = AFadeTransitionState::OnUpdate(a_fDeltaTime);
     g_oTheApp.m_pUnk30->Unk7F21F4C8(a_fDeltaTime);
-    TUnk7F1FE320::ms_pSingleton->Unk7F1FE4A4(a_fDeltaTime);
+    TUnk7F1FE320::ms_pSingleton->Update(a_fDeltaTime);
     return bResult;
 }
 

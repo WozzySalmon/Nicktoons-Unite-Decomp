@@ -213,7 +213,7 @@ void AFrontEndMainMenuState::SetPicture(const TCHAR *a_szName)
         pRoot->GetDimensions(fWidth, fHeight);
         m_pPicture->SetDimensions(fWidth, fHeight);
     } else {
-        m_pPicture->Unk7F038488();
+        m_pPicture->DestroyPictures();
     }
     m_pPicture->SetTexture(a_szName);
     m_pUnk6C->m_uiFlags &= ~1;

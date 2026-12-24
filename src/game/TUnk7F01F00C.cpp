@@ -27,7 +27,7 @@ TUnk7F01F00C::TUnk7F01F00C(void *a_pUnk)
     oRecord.m_p04 = "Vlad";
     m_p8C = pUnk->m_pUnk00;
     m_p90 = pUnk->m_pUnk04;
-    Unk7F018998(oRecord);
+    SetHudRecord(oRecord);
 }
 
 TUnk7F01F00C::~TUnk7F01F00C()

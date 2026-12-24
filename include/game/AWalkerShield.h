@@ -25,8 +25,8 @@ public:
     virtual void SetVisible(TINT a_iUnk); // slot 18
 
     void BuildAnimation(); // fn_7F1F7738
-    void Unk7F1F7B64();
-    void Unk7F1F7BE0();
+    void RaiseShield();
+    void LowerShield();
     // True while the shield is up (AWalker's death drops it).
     TBOOL IsActive() const TSTRIPPED; // inline below; no copy in the original
 

@@ -253,7 +253,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
             m_pUnk38->Explode();
         return;
     }
-    m_oValue224.Unk7F1F6ED4(a_fDeltaTime);
+    m_oValue224.Update(a_fDeltaTime);
     if (m_pModel1C4)
         m_pModel1C4->SetFXMeshValues(m_oValue224.m_fUnk0, 0, m_oValue224.GetUnk4(), 0);
     if (m_fTimer1F4 > 0.0f) {
@@ -638,8 +638,8 @@ void APropGeneratorMain::AimBeam()
 
 void APropGeneratorMain::UpdateBeam(TFLOAT a_fDeltaTime)
 {
-    m_oValue1FC.Unk7F1F6ED4(a_fDeltaTime);
-    m_oValue210.Unk7F1F6ED4(a_fDeltaTime);
+    m_oValue1FC.Update(a_fDeltaTime);
+    m_oValue210.Update(a_fDeltaTime);
     if (m_pModel1B0)
         m_pModel1B0->SetFXMeshValues(m_oValue1FC.GetUnk0(), 0, m_oValue1FC.GetUnk4(), 0);
     if (m_pModel1B4)

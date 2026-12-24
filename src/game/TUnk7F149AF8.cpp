@@ -49,7 +49,7 @@ TUnk7F149AF8::~TUnk7F149AF8()
     }
 }
 
-void TUnk7F149AF8::Unk7F149F30(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
+void TUnk7F149AF8::Create(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
 {
     m_fUnk68 = a_fUnk1;
     m_fUnk6C = a_fUnk2;
@@ -82,7 +82,7 @@ void TUnk7F149AF8::Unk7F149F30(const TString8 &a_rName1, const TString8 &a_rName
     }
 }
 
-void TUnk7F149AF8::Unk7F14A1F0(TINT a_iUnk)
+void TUnk7F149AF8::SetVisible(TINT a_iUnk)
 {
     m_oUnk8->SetVisible(a_iUnk);
     m_aUnk0[0]->SetVisible(a_iUnk);
@@ -90,7 +90,7 @@ void TUnk7F149AF8::Unk7F14A1F0(TINT a_iUnk)
         m_aUnk0[1]->SetVisible(a_iUnk);
 }
 
-void TUnk7F149AF8::Unk7F14A250(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
+void TUnk7F149AF8::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 {
     TFLOAT fOld = m_oUnk50.GetValue();
     m_oUnk50.Unk7F1E6DA4(a_fScale);
@@ -101,10 +101,10 @@ void TUnk7F149AF8::Unk7F14A250(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
         m_aUnk0[1]->AddTurn(m_fUnk6C * a_fScale);
 
     TMatrix44 oMatrix = a_rMatrix;
-    Unk7F14A35C(oMatrix);
+    PlaceModels(oMatrix);
 }
 
-void TUnk7F149AF8::Unk7F14A35C(const TMatrix44 &a_rMatrix)
+void TUnk7F149AF8::PlaceModels(const TMatrix44 &a_rMatrix)
 {
     TMatrix44 oCopy = a_rMatrix * m_oMatrix;
 
@@ -120,7 +120,7 @@ void TUnk7F149AF8::Unk7F14A35C(const TMatrix44 &a_rMatrix)
         m_aUnk0[1]->SetPosition(vPosition);
 }
 
-void TUnk7F149AF8::Unk7F14A4E4()
+void TUnk7F149AF8::UpdateBillboards()
 {
     for (TINT i = 0; i < 2; i++) {
         if (Unk7F0D11F4(0, &m_aUnk0[i]))

@@ -69,9 +69,9 @@ TINT Unk7F01D5C8(TINT a_pHud) __asm__("Unk7F01D5C8__12TUnk7F01D234");
 
 // The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): flashes it.
-void Unk7F01D4EC(TINT a_pHud) __asm__("Unk7F01D4EC__12TUnk7F01D234");
+void StartFades(TINT a_pHud) __asm__("StartFades__12TUnk7F01D234");
 
-void Unk7F01D518(TINT a_pHud, TINT a_iFlag) __asm__("Unk7F01D518__12TUnk7F01D234i");
+void SetFadesRunning(TINT a_pHud, TINT a_iFlag) __asm__("SetFadesRunning__12TUnk7F01D234i");
 
 TINT Unk7F01D5D4(TINT a_pHud) __asm__("Unk7F01D5D4__12TUnk7F01D234");
 
@@ -369,15 +369,15 @@ void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
                 if ((TFLOAT)pPlayer->m_iUnk180 < (TFLOAT)pPlayer->m_iUnk17C * TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk218) {
                     if (pPicture->m_iUnk4C == 0) {
                         m_aiUnk30[i] = 1;
-                        pBar->Unk7F20D6DC(1);
+                        pBar->SetCharacterMode(1);
                     }
                 } else {
                     m_aiUnk30[i] = 0;
-                    pBar->Unk7F20D6DC(0);
-                    pBar->Unk7F20D260(0);
+                    pBar->SetCharacterMode(0);
+                    pBar->SetWarningColour(0);
                 }
                 if (pPlayer->IsDead() == 1) {
-                    pBar->Unk7F20D260(1);
+                    pBar->SetWarningColour(1);
                     m_aiUnk30[i] = 0;
                 }
             }
@@ -392,11 +392,11 @@ void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
                     pPicture = ((TUnk7F20CD9C *)Unk7F01D5C8(pPlayer->m_iUnk310))->m_pUnkB4;
                     TUnk7F20E260 *pPicture2 = ((TUnk7F20CD9C *)Unk7F01D5D4(pPlayer->m_iUnk310))->m_pUnkB8;
                     if (m_aiUnk30[i] == 1) {
-                        pPicture->Unk7F20DC08(1, iLoop);
-                        pPicture2->Unk7F20DC08(1, iLoop);
+                        pPicture->StartColourAnimation(1, iLoop);
+                        pPicture2->StartColourAnimation(1, iLoop);
                     } else {
-                        pPicture->Unk7F20DC08(0, iLoop);
-                        pPicture2->Unk7F20DC08(0, iLoop);
+                        pPicture->StartColourAnimation(0, iLoop);
+                        pPicture2->StartColourAnimation(0, iLoop);
                     }
                 }
             }

@@ -197,7 +197,7 @@ void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
             continue;
 
         TUnk7F0C84BC oEntry;
-        oEntry.m_iUnk00 = Unk7F0C877C(pClass);
+        oEntry.m_iUnk00 = GetEnemyType(pClass);
         oEntry.m_qUnk20.MatToQuat(*pDesc->m_pMatrix);
         oEntry.m_vUnk10 = *pDesc->m_pVector;
         oEntry.m_ucUnk30 = 1;

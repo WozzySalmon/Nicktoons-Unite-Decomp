@@ -29,21 +29,21 @@ public:
     virtual void Unk10();
 
     // Callbacks of the entries (r3 is the screen, as the entry's data).
-    static void Unk7F1CCFDC(TUnk7F1CBB30Entry *a_pEntry);
-    TFLOAT Unk7F1CCFEC();
-    TFLOAT Unk7F1CCFF8();
-    void Unk7F1CD004();
-    void Unk7F1CD124(TINT a_bShow);
-    void Unk7F1CBAC8(TINT a_iFlag);
-    void Unk7F1CD060(TINT a_iMode);
-    void Unk7F1CD0C8();
+    static void BackCallback(TUnk7F1CBB30Entry *a_pEntry);
+    TFLOAT GetSoundVolume();
+    TFLOAT GetMusicVolume();
+    void PlayVolumeSound();
+    void ShowEntries(TINT a_bShow);
+    void OnQuestionDone(TINT a_iFlag);
+    void SetSpeakerOption(TINT a_iMode);
+    void UpdateSpeakerOption();
     // The vibration option: a_iValue 0 switches it on, 1 off (for this
     // screen's controller when 0x144 is set, else for all of them).
-    void Unk7F1CD1EC(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest);
+    void SetVibrationOption(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest);
     // Sets the vibration of this screen's controller.
-    void Unk7F1CD294(TINT a_bOff);
+    void SetControllerVibration(TINT a_bOff);
     // Shows the vibration option's state.
-    void Unk7F1CD3A8();
+    void UpdateVibrationOption();
 
     TUnk7F1CBB30 *m_pSelf;    // 0x120
     TUnk7F213EE8 *m_pUnk124;  // 0x124: the "InGame" sounds' volume

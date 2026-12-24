@@ -26,8 +26,8 @@ TUnk7F01CC28::TUnk7F01CC28()
     m_apElements[4]->m_oTransform.SetTranslation(pUnk->m_fUnk200, pUnk->m_fUnk204);
     m_apElements[5]->m_oTransform.SetTranslation(pUnk->m_fUnk208, pUnk->m_fUnk20C);
     m_pElement->m_oTransform.SetTranslation(pUnk->m_fUnk210, pUnk->m_fUnk214);
-    Unk7F01CF48();
-    Unk7F01CFA8();
+    AttachElements();
+    AttachText();
 }
 
 TUnk7F01CC28::~TUnk7F01CC28()
@@ -65,7 +65,7 @@ TBOOL TUnk7F01CC28::Show()
     return TTRUE;
 }
 
-void TUnk7F01CC28::Unk7F01CF48()
+void TUnk7F01CC28::AttachElements()
 {
     T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
     for (TINT i = 0; i < 6; i++) {
@@ -74,7 +74,7 @@ void TUnk7F01CC28::Unk7F01CF48()
     }
 }
 
-void TUnk7F01CC28::Unk7F01CFA8()
+void TUnk7F01CC28::AttachText()
 {
     T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
     m_pElement->RemoveFromParent();
@@ -104,17 +104,17 @@ void TUnk7F01CC28::Update(TFLOAT)
 {
 }
 
-void TUnk7F01CC28::Unk7F01D090()
+void TUnk7F01CC28::StartFades()
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apElements[i] != TNULL)
-            m_apElements[i]->Unk7F20DE58();
+            m_apElements[i]->StartFade();
     }
     if (m_pElement != TNULL)
-        m_pElement->Unk7F20DE58();
+        m_pElement->StartFade();
 }
 
-void TUnk7F01CC28::Unk7F01D0EC(TINT a_iUnk)
+void TUnk7F01CC28::SetFadesRunning(TINT a_iUnk)
 {
     // The elements are TUnk7F20DA24s (slot 14: the alpha animation).
     for (TINT i = 0; i < 6; i++) {
@@ -125,7 +125,7 @@ void TUnk7F01CC28::Unk7F01D0EC(TINT a_iUnk)
         ((TUnk7F20DA24 *)m_pElement)->Unk14(a_iUnk, 0, 1);
 }
 
-void TUnk7F01CC28::Unk7F01D18C(TFLOAT a_fUnk)
+void TUnk7F01CC28::SetFadeSpeeds(TFLOAT a_fUnk)
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apElements[i] != TNULL)

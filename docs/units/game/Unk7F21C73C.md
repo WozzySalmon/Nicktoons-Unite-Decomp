@@ -167,7 +167,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   stores in the input component's 0x64 in a saved register (`li r20,0`
   before the loop); decomp-permuter can't read it (`FindComponent<T>`).
 
-## AWalker `Unk7F0F370C` (state change) verified
+## AWalker `SetPhase` (state change) verified
 
 <!-- archive: L19848-L19854 -->
 - AApplication.h's stand-in `TUnk7F21C7A0` (the object at AApplication+0x30)

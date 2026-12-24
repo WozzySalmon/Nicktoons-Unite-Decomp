@@ -13,7 +13,7 @@ TUnk7F026294::TUnk7F026294()
     m_strUnk04.m_oRef.m_pPtr = TNULL;
 }
 
-TBOOL TUnk7F026294::Unk7F0262A0(const PProperties *a_pProperties)
+TBOOL TUnk7F026294::Create(const PProperties *a_pProperties)
 {
     m_pUnk00 = TNULL;
     TPString8 strValue;

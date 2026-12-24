@@ -49,14 +49,14 @@ public:
     TUnk7F05A498() __asm__("fn_7F05A498");
     ~TUnk7F05A498();
     void Init();
-    void Unk7F05A8E0() __asm__("fn_7F05A8E0");
-    TINT Unk7F05A5E4(const TCHAR *a_szName);
-    // Unloads a library loaded by Unk7F05A5E4 (the handle is its record).
-    void Unk7F05A778(TINT a_iLibrary);
+    void DeleteFreeRecords() __asm__("fn_7F05A8E0");
+    TINT LoadLibrary(const TCHAR *a_szName);
+    // Unloads a library loaded by LoadLibrary (the handle is its record).
+    void UnloadLibrary(TINT a_iLibrary);
     // Looks a name up in its tables (fn_7F05A510), used by AGUITextureFactory.
-    TUnk7F05A510 *Unk7F05A510(const TCHAR *a_szName) __asm__("fn_7F05A510");
-    TUnk7F05A510 *Unk7F05A510(const TString8 &a_rName) { return Unk7F05A510(a_rName.m_pBuffer); }
-    void *Unk7F05A644(TTRB *a_pTRB) __asm__("fn_7F05A644");
+    TUnk7F05A510 *FindTexture(const TCHAR *a_szName) __asm__("fn_7F05A510");
+    TUnk7F05A510 *FindTexture(const TString8 &a_rName) { return FindTexture(a_rName.m_pBuffer); }
+    void *RegisterLibrary(TTRB *a_pTRB) __asm__("fn_7F05A644");
 
     T2DList<TUnk7F05A510Node> m_oActive;  // 0x4: the texture records in use
     T2DList<TUnk7F05A510Node> m_oFree;    // 0xC: unused records (0x400 are made by Init)
@@ -67,7 +67,7 @@ public:
 class TUnk801956CC {
 public:
     TFLOAT GetWidth(const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
-    void Unk7F20E544(const void *a_pUnk, TFLOAT a_fUnk) __asm__("Unk7F20E544__12TUnk7F20E4B0iPCUsf");
+    void SetUpText(const void *a_pUnk, TFLOAT a_fUnk) __asm__("SetUpText__12TUnk7F20E4B0iPCUsf");
 
     static TUnk801956CC *ms_pSingleton __asm__("lbl_801956CC");
 };

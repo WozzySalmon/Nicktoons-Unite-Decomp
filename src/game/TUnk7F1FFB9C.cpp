@@ -50,7 +50,7 @@ TUnk7F1FFB9C::~TUnk7F1FFB9C()
     }
 }
 
-void TUnk7F1FFB9C::Unk7F1FFC58(TINT a_iType)
+void TUnk7F1FFB9C::SetWeather(TINT a_iType)
 {
     TINT iFirst = 4;
     m_iUnk88 = a_iType;
@@ -64,7 +64,7 @@ void TUnk7F1FFB9C::Unk7F1FFC58(TINT a_iType)
     m_iUnk84 = 0;
 }
 
-void TUnk7F1FFB9C::Unk7F1FFC94(TFLOAT a_fDeltaTime)
+void TUnk7F1FFB9C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk84) {
         for (TINT i = 0; i < 15; i++) {
@@ -84,18 +84,18 @@ void TUnk7F1FFB9C::Unk7F1FFC94(TFLOAT a_fDeltaTime)
         }
         m_fUnk04 += a_fDeltaTime;
         if (m_fUnk04 >= 1.0f) {
-            Unk7F1FFE94();
+            SpawnNearCamera();
             m_fUnk04 -= 1.0f;
         }
         m_fUnk08 += a_fDeltaTime;
         if (m_fUnk08 >= 0.066f) {
-            Unk7F1FFDC8();
+            UpdateFrames();
             m_fUnk08 -= 0.066f;
         }
     }
 }
 
-void TUnk7F1FFB9C::Unk7F1FFDC8()
+void TUnk7F1FFB9C::UpdateFrames()
 {
     for (TINT i = 0; i < 15; i++) {
         AParticleEmitter *pEmitter = m_aPair0C[i].m_pTarget;
@@ -133,8 +133,8 @@ static inline void GetCameraAxis(ACamera *a_pCamera, TVector4 &a_rOut, BASISVECT
 
 // Up to three tries at a random spot 3 to 15 units ahead of the camera
 // and up to 5 to either side: casts a ray up from it and, on a hit, calls
-// Unk7F2002F0 at the end of the ray.
-void TUnk7F1FFB9C::Unk7F1FFE94()
+// SpawnAt at the end of the ray.
+void TUnk7F1FFB9C::SpawnNearCamera()
 {
     AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
     if (!pCamera)
@@ -159,13 +159,13 @@ void TUnk7F1FFB9C::Unk7F1FFE94()
         if (ACollisionManager2::ms_pSingleton->CollideRay(vPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27) &&
             oHits.Begin() != oHits.End()) {
             vPosition = vPosition + TVector4::VEC_POSY * fDistance;
-            Unk7F2002F0(vPosition);
+            SpawnAt(vPosition);
             return;
         }
     }
 }
 
-void TUnk7F1FFB9C::Unk7F2002F0(const TVector4 &a_rPosition)
+void TUnk7F1FFB9C::SpawnAt(const TVector4 &a_rPosition)
 {
     TUnk7F1FFB9CPair *pPair = TNULL;
     for (TINT i = 0; i < 15; i++) {

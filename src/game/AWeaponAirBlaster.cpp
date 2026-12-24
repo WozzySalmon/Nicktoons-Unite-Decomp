@@ -95,7 +95,7 @@ AWeaponAirBlaster::~AWeaponAirBlaster()
     }
 }
 
-void AWeaponAirBlaster::Unk7F18C154()
+void AWeaponAirBlaster::StartCharge()
 {
     if (m_iState != 0)
         return;
@@ -133,7 +133,7 @@ void AWeaponAirBlaster::Unk7F18C154()
     }
 }
 
-void AWeaponAirBlaster::Unk7F18BA1C()
+void AWeaponAirBlaster::StopCharge()
 {
     if (m_iSound != -1) {
         ASoundManager::ms_pSingleton->StopCue(m_iSound);
@@ -169,7 +169,7 @@ void AWeaponAirBlaster::Unk7F18BA1C()
     }
 }
 
-void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
+void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
 {
     if (m_iSound != -1) {
         ASoundManager::ms_pSingleton->StopCue(m_iSound);
@@ -204,7 +204,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
     oMatrix.Unk7F293358(pRandom->GetFloatMax(lbl_801984D0));
     if (m_iState == 2)
-        Unk7F18B8E0(1, 2, 4);
+        Rumble(1, 2, 4);
     TBOOL bGrenade = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(8), 8) == 2;
     if (m_iState == 2 && bGrenade == TTRUE) {
         TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -242,16 +242,16 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         TINT iMode = 1;
         if (m_iState == 2)
             iMode = 2;
-        Unk7F18B644(*a_pVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk4C, iMode, s_fUnk);
+        HitEntitiesInFront(*a_pVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk4C, iMode, s_fUnk);
     }
     if (m_iState == 2)
-        Unk7F18B524(1, 1);
+        GetShotCost(1, 1);
     else
-        Unk7F18B524(0, 1);
+        GetShotCost(0, 1);
     m_iState = 0;
 }
 
-void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iState == 0)
         return;
@@ -309,7 +309,7 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     m_pUnk14->SetPosition(oMatrix.GetTranslation());
 }
 
-void AWeaponAirBlaster::Unk7F18CCB4()
+void AWeaponAirBlaster::UpdateGlowBillboard()
 {
     if ((m_pUnk14->m_uiUnk14 & 1) != 0)
         m_pUnk14->UpdateBillboard();

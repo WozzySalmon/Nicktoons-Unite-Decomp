@@ -62,7 +62,7 @@ public:
     TUINT8 m_aUnk42C[4];     // 0x42C..0x42F
 };
 
-TINT Unk7F0C877C(const TClass *a_pClass);
-TClass *Unk7F0C8A98(TINT a_iUnk);
+TINT GetEnemyType(const TClass *a_pClass);
+TClass *GetEnemyClass(TINT a_iUnk);
 
 #endif

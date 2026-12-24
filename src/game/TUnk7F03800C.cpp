@@ -11,7 +11,7 @@ extern TFLOAT lbl_80195700;
 
 extern TFLOAT lbl_80195704;
 
-// Never set (0): with 1, Unk7F038550 loads the "16" libraries.
+// Never set (0): with 1, LoadLibrary loads the "16" libraries.
 extern TINT lbl_80195708 __asm__("lbl_80195708");
 
 // ---- TUnk7F03800C: a picture ----
@@ -23,7 +23,7 @@ TUnk7F03800C::TUnk7F03800C() : m_uiUnk4C(0)
 
 TUnk7F03800C::~TUnk7F03800C()
 {
-    Unk7F038488();
+    DestroyPictures();
 }
 
 // External, so it is written here (a static one waits for the end of the unit).
@@ -35,8 +35,8 @@ static const TINT s_aiTUnk7F03800CRowHeights[2] = { 256, 192 };
 // last row 192 high) and scaled to the root element's size.
 void TUnk7F03800C::SetTexture(const TCHAR *a_szName)
 {
-    Unk7F038488();
-    Unk7F038550(a_szName);
+    DestroyPictures();
+    LoadLibrary(a_szName);
     SetAttachment(0, 0);
     TINT iY = 0;
     TINT iTile = 0;
@@ -90,7 +90,7 @@ void TUnk7F03800C::SetTexture(const TCHAR *a_szName)
     }
 }
 
-void TUnk7F03800C::Unk7F038488()
+void TUnk7F03800C::DestroyPictures()
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apUnk50[i] != TNULL) {
@@ -101,12 +101,12 @@ void TUnk7F03800C::Unk7F038488()
         }
     }
     if (m_uiUnk4C != 0) {
-        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_uiUnk4C);
+        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_uiUnk4C);
         m_uiUnk4C = 0;
     }
 }
 
-void TUnk7F03800C::Unk7F038550(const TCHAR *a_szName)
+void TUnk7F03800C::LoadLibrary(const TCHAR *a_szName)
 {
     TString8 strSuffix("16");
     TString8 strName(a_szName);
@@ -116,9 +116,9 @@ void TUnk7F03800C::Unk7F038550(const TCHAR *a_szName)
         TINT iDot = strName.FindReverse('.', -1);
         TStringManager::String8Format(szPath, sizeof(szPath), "data/matlibs/%s%s%s.ttl", strName.Mid(0, iDot).m_pBuffer,
                                       strSuffix.m_pBuffer, strName.Mid(iDot, strName.Length()).m_pBuffer);
-        m_uiUnk4C = pLibs->Unk7F05A5E4(szPath);
+        m_uiUnk4C = pLibs->LoadLibrary(szPath);
     } else {
         TStringManager::String8Format(szPath, sizeof(szPath), "data/matlibs/%s.ttl", strName.m_pBuffer);
-        m_uiUnk4C = pLibs->Unk7F05A5E4(szPath);
+        m_uiUnk4C = pLibs->LoadLibrary(szPath);
     }
 }

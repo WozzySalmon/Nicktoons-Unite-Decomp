@@ -222,7 +222,7 @@ void TUnk80195D14::Unk7F1C63F8(TFLOAT a_fDeltaTime)
     if (TUnk801956B4::IsSingletonCreated() != TTRUE || TUnk801956B4::GetSingleton()->m_iUnkEC != 0)
         return;
     for (TINT i = 0; i <= 3; i++)
-        m_aUnk60[i].Unk7F095B2C(a_fDeltaTime);
+        m_aUnk60[i].UpdateSlots(a_fDeltaTime);
     m_Unk2B0.Unk7F1DF8B0();
     m_fUnk2E4 -= a_fDeltaTime;
     if (m_fUnk2E4 > 0.2f)
@@ -327,7 +327,7 @@ APlayerEntity *TUnk80195D14::Unk7F1C68D4(TBOOL a_bActive, TINT *a_piIndex, TINT 
             continue;
         if (a_bActive && !m_apPlayers[i]->IsPlayerControlled())
             continue;
-        TINT iClaimed = m_aUnk60[i].Unk7F095B70();
+        TINT iClaimed = m_aUnk60[i].GetNumTaken();
         if (iClaimed >= a_iFewest)
             continue;
         a_iFewest = iClaimed;
@@ -579,7 +579,7 @@ TINT TUnk80195D14::Unk7F1C7450(TINT a_iPlayer, const TVector4 &a_rcPos)
     TINT iClosest = -1;
     TVector4 vSlot;
     for (TINT i = 0; i <= 3; i++) {
-        vSlot = m_aUnk60[a_iPlayer].Unk7F095B20(i)->m_vUnk00;
+        vSlot = m_aUnk60[a_iPlayer].GetSlot(i)->m_vUnk00;
         TMatrix44::RotateVector(vSlot, mWorld, vSlot);
         vSlot.Add(mWorld.GetTranslation());
         TFLOAT fDistance = TVector4::DistanceSq(a_rcPos, vSlot);

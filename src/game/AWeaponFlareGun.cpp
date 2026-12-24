@@ -48,11 +48,11 @@ AWeaponFlareGun::~AWeaponFlareGun()
     lbl_801958A0->Unk7F05F410(pModel);
 }
 
-void AWeaponFlareGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponFlareGun::Update(TFLOAT a_fDeltaTime)
 {
 }
 
-void AWeaponFlareGun::Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *a_pOffset)
+void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_pOffset)
 {
     TVector4 vPosition;
     TMatrix44 oMatrix;
@@ -76,12 +76,12 @@ void AWeaponFlareGun::Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *
             pProjectile->m_bUnkB4 = TTRUE;
         }
     }
-    Unk7F18B524(m_iUnk10, 1);
-    Unk7F18B8E0(1, 2, 4);
+    GetShotCost(m_iUnk10, 1);
+    Rumble(1, 2, 4);
 }
 
-void AWeaponFlareGun::Unk7F18B490(TBOOL a_bUnk)
+void AWeaponFlareGun::SetVisible(TBOOL a_bUnk)
 {
     m_pUnk18->SetVisible(a_bUnk);
-    AWeapon::Unk7F18B490(a_bUnk);
+    AWeapon::SetVisible(a_bUnk);
 }

@@ -20,42 +20,42 @@ TUnk7F1277E8::TUnk7F1277E8()
 {
     m_oArray8.m_iCount = 0;
     m_oArray18.m_iCount = 0;
-    Unk7F127888();
+    CreateBombs();
 }
 
 TUnk7F1277E8::~TUnk7F1277E8()
 {
-    Unk7F1278F4();
+    ClearBombs();
 }
 
-void TUnk7F1277E8::Unk7F127888()
+void TUnk7F1277E8::CreateBombs()
 {
     APropBomb *pBomb = TNULL;
     for (TUINT i = 0; i <= 2; i++) {
         pBomb = static_cast<APropBomb *>(ANTEntityManager::ms_pSingleton->CreateEntity(&APropBomb::ms_oClass));
         pBomb->m_iUnk250 = i;
-        Unk7F127A94(&m_oArray8, &pBomb);
+        PushEntity(&m_oArray8, &pBomb);
     }
 }
 
-void TUnk7F1277E8::Unk7F1278F4()
+void TUnk7F1277E8::ClearBombs()
 {
-    Unk7F127AB8(&m_oArray8);
-    Unk7F127AB8(&m_oArray18);
+    ClearEntities(&m_oArray8);
+    ClearEntities(&m_oArray18);
 }
 
-APropBomb *TUnk7F1277E8::Unk7F12792C()
+APropBomb *TUnk7F1277E8::TakeBomb()
 {
-    if (Unk7F127AF4(&m_oArray8) == TTRUE)
+    if (IsArrayEmpty(&m_oArray8) == TTRUE)
         return TNULL;
 
-    APropBomb *pBomb = (APropBomb *)*Unk7F127B04(&m_oArray8);
-    Unk7F127B14(&m_oArray8);
-    Unk7F127A94(&m_oArray18, &pBomb);
+    APropBomb *pBomb = (APropBomb *)*GetLastEntity(&m_oArray8);
+    PopEntity(&m_oArray8);
+    PushEntity(&m_oArray18, &pBomb);
     return pBomb;
 }
 
-void TUnk7F1277E8::Unk7F127998(APropBomb *a_pBomb)
+void TUnk7F1277E8::ReturnBomb(APropBomb *a_pBomb)
 {
     a_pBomb->Unk93();
 
@@ -67,33 +67,33 @@ void TUnk7F1277E8::Unk7F127998(APropBomb *a_pBomb)
             break;
         }
     }
-    Unk7F127A94(&m_oArray8, &a_pBomb);
+    PushEntity(&m_oArray8, &a_pBomb);
 }
 
-void TUnk7F1277E8::Unk7F127A94(TUnk7F1277E8Array *a_pArray, APropBomb **a_ppEntity)
+void TUnk7F1277E8::PushEntity(TUnk7F1277E8Array *a_pArray, APropBomb **a_ppEntity)
 {
     a_pArray->m_apEntities[a_pArray->m_iCount] = *a_ppEntity;
     a_pArray->m_iCount = a_pArray->m_iCount + 1;
 }
 
-void TUnk7F1277E8::Unk7F127AB8(TUnk7F1277E8Array *a_pArray)
+void TUnk7F1277E8::ClearEntities(TUnk7F1277E8Array *a_pArray)
 {
     for (TINT i = 0; i < a_pArray->m_iCount; i++)
         a_pArray->m_apEntities[i] = TNULL;
     a_pArray->m_iCount = 0;
 }
 
-TBOOL TUnk7F1277E8::Unk7F127AF4(TUnk7F1277E8Array *a_pArray)
+TBOOL TUnk7F1277E8::IsArrayEmpty(TUnk7F1277E8Array *a_pArray)
 {
     return a_pArray->m_iCount == 0;
 }
 
-TINT *TUnk7F1277E8::Unk7F127B04(TUnk7F1277E8Array *a_pArray)
+TINT *TUnk7F1277E8::GetLastEntity(TUnk7F1277E8Array *a_pArray)
 {
     return &a_pArray->m_iCount + a_pArray->m_iCount;
 }
 
-void TUnk7F1277E8::Unk7F127B14(TUnk7F1277E8Array *a_pArray)
+void TUnk7F1277E8::PopEntity(TUnk7F1277E8Array *a_pArray)
 {
     TINT i = a_pArray->m_iCount - 1;
     a_pArray->m_iCount = i;

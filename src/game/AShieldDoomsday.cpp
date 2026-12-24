@@ -83,7 +83,7 @@ void AShieldDoomsday::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2
         return;
     TVector4 vec = m_vTranslation;
     vec.y += lbl_80198384 * 1.25f;
-    pEffect->Unk7F1ED9E0(vec, a_pUnk2, a_pUnk);
+    pEffect->Start(vec, a_pUnk2, a_pUnk);
 }
 
 TFLOAT AShieldDoomsday::UnkStrippedMinusOne()

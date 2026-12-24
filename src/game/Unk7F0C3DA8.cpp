@@ -292,7 +292,7 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
         pEnemy->SetFrozen(m_iUnk1B4);
         pEnemy->SetUnkB8Bit6();
         if (a_iUnk == 1)
-            TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(static_cast<ANTWorldEntity *>(pEnemy));
+            TUnk7F1FE320::ms_pSingleton->Spawn(static_cast<ANTWorldEntity *>(pEnemy));
     }
     return reinterpret_cast<TUnk7F0C4380 *>(pEnemy);
 }

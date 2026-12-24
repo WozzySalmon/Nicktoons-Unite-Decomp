@@ -30,7 +30,7 @@ TINT TUnk7F038B90::Unk14(const TUINT32 *a_puiFlags)
     return 0;
 }
 
-void TUnk7F038B90::Unk7F038C40(TUnk7F038B90 *a_pOther)
+void TUnk7F038B90::LinkAfter(TUnk7F038B90 *a_pOther)
 {
     m_pUnk50 = a_pOther;
     m_pUnk4C = a_pOther->m_pUnk4C;

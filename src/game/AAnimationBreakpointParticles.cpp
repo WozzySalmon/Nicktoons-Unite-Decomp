@@ -22,7 +22,7 @@ AAnimationBreakpointParticles::AAnimationBreakpointParticles()
 TBOOL AAnimationBreakpointParticles::Create(const PProperties *a_pProperties)
 {
     TBOOL bResult = AAnimationBreakpoint::Create(a_pProperties);
-    TBOOL bResult2 = m_oUnk08.Unk7F0262A0(a_pProperties);
+    TBOOL bResult2 = m_oUnk08.Create(a_pProperties);
     bResult = (bResult != TFALSE) & (bResult2 != TFALSE);
 
     TPString8 strMode;

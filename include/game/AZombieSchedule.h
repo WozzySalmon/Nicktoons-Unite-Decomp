@@ -25,7 +25,7 @@ public:
 
     // The two one-instruction helpers in this unit.
     void *Unk7F1A76E4();
-    AAIBehaviour *Unk7F1A76EC();
+    AAIBehaviour *GetBehaviour();
 
     TFLOAT m_fUnk40; // 0x40: delay set by slot 16, tested by slot 17
 

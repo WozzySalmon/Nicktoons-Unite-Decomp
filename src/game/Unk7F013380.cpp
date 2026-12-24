@@ -21,7 +21,7 @@ TUnk7F013380::TUnk7F013380()
 {
     m_iFrame = 0;
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
-    m_iUnk0C = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/common/LoadIcon.ttl");
+    m_iUnk0C = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/common/LoadIcon.ttl");
     m_pMaterial = ((T2GUIRenderer *)lbl_80196140->GetUnk00())->CreateMaterialFromName("LoadIcon.tga");
 
     m_pBackground = new T2GUIRectangle();
@@ -51,7 +51,7 @@ TUnk7F013380::~TUnk7F013380()
     if (m_pBackground)
         delete m_pBackground;
     ((T2GUIRenderer *)lbl_80196140->GetUnk00())->DestroyMaterial(m_pMaterial);
-    TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iUnk0C);
+    TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk0C);
 }
 
 TBOOL TUnk7F013380::Update(TFLOAT a_fDeltaTime)

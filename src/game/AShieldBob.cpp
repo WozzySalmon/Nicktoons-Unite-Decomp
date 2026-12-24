@@ -114,7 +114,7 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
         refModel->SetOpacity(fMax);
     }
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i]->Unk7F1EDCD8(a_fDeltaTime);
+        m_apUnk150[i]->Update(a_fDeltaTime);
     m_fUnk190 -= a_fDeltaTime;
     if (m_fUnk190 <= 0.0f) {
         TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;

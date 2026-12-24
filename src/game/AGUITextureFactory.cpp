@@ -44,7 +44,7 @@ void AGUITextureFactory::Texture::Validate()
     m_pMaterial->Create();
     m_pMaterial->SetBlendMode(1);
 
-    TUnk7F05A510 *pFound = TUnk7F05A498::ms_pSingleton->Unk7F05A510(m_sName.GetString8().m_pBuffer);
+    TUnk7F05A510 *pFound = TUnk7F05A498::ms_pSingleton->FindTexture(m_sName.GetString8().m_pBuffer);
     if (!pFound)
         return;
     ASpriteTexture *pTex = pFound->m_pTexture;

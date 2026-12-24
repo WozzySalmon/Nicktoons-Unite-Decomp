@@ -83,9 +83,9 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
 
     m_pUnkB4 = new TUnk7F20E260();
     T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
-    m_pUnkB4->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pUnkB4->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkB4->SetAttachment(4, 4);
-    m_pUnkB4->Unk7F20E35C(pEntry);
+    m_pUnkB4->SetPicture(pEntry);
     m_pUnkB4->Show();
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk1C4, pBlock->m_fUnk1C8, pBlock->m_fUnk1CC, 1.0f);
     m_uiUnkD0 = uiColour;
@@ -99,9 +99,9 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
     m_pUnkB8 = new TUnk7F20E260();
     TINT iKey = TUnk80195C40::ms_pSingleton->Unk7F196324(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174);
     T2GUITextureSection *pKeyEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(iKey);
-    m_pUnkB8->Unk7F20E338((TFLOAT)(pKeyEntry->m_iUnk10 - pKeyEntry->m_iUnk08), (TFLOAT)(pKeyEntry->m_iUnk14 - pKeyEntry->m_iUnk0C));
+    m_pUnkB8->SetSize((TFLOAT)(pKeyEntry->m_iUnk10 - pKeyEntry->m_iUnk08), (TFLOAT)(pKeyEntry->m_iUnk14 - pKeyEntry->m_iUnk0C));
     m_pUnkB8->SetAttachment(4, 4);
-    m_pUnkB8->Unk7F20E35C(pKeyEntry);
+    m_pUnkB8->SetPicture(pKeyEntry);
     m_pUnkB8->m_uiFlags &= ~1;
     m_pUnkB8->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD8;
     m_pUnkB8->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD4;
@@ -141,14 +141,14 @@ void TUnk7F20CD9C::Tick(TFLOAT a_fDeltaTime)
         if (m_iUnkC8 == 0)
             m_fUnkC4 += a_fDeltaTime;
     } else {
-        Unk7F20D40C();
+        ShowWeapon();
     }
     if (m_iUnkC8 == 0)
-        Unk7F20D374();
+        CheckWeaponTimeOut();
     TUnk7F20DA24::Tick(a_fDeltaTime);
 }
 
-void TUnk7F20CD9C::Unk7F20D260(TINT a_iMode)
+void TUnk7F20CD9C::SetWarningColour(TINT a_iMode)
 {
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
     if (a_iMode == 1)
@@ -160,44 +160,44 @@ void TUnk7F20CD9C::Unk7F20D260(TINT a_iMode)
     }
 }
 
-void TUnk7F20CD9C::Unk7F20D374()
+void TUnk7F20CD9C::CheckWeaponTimeOut()
 {
     if (m_fUnkC4 >= TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkAC) {
-        Unk7F20D4DC(1);
-        Unk7F20D508(0);
+        ShowCharacterPicture(1);
+        ShowWeaponPicture(0);
     }
 }
 
-void TUnk7F20CD9C::Unk7F20D3C8()
+void TUnk7F20CD9C::ShowCharacter()
 {
-    Unk7F20D4DC(1);
-    Unk7F20D508(0);
+    ShowCharacterPicture(1);
+    ShowWeaponPicture(0);
     m_iUnkC8 = 0;
 }
 
-void TUnk7F20CD9C::Unk7F20D40C()
+void TUnk7F20CD9C::ShowWeapon()
 {
     m_iUnkC0 = TUnk80195C40::ms_pSingleton->Unk7F194FCC(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
     T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(
         TUnk80195C40::ms_pSingleton->Unk7F196394(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318, m_iUnkC0));
-    m_pUnkB8->Unk7F20E35C(pEntry);
-    Unk7F20D4DC(0);
-    Unk7F20D508(1);
+    m_pUnkB8->SetPicture(pEntry);
+    ShowCharacterPicture(0);
+    ShowWeaponPicture(1);
     m_fUnkC4 = 0.0f;
 }
 
-void TUnk7F20CD9C::Unk7F20D49C()
+void TUnk7F20CD9C::ShowWeaponHeld()
 {
-    Unk7F20D40C();
+    ShowWeapon();
     m_iUnkC8 = 1;
 }
 
-void TUnk7F20CD9C::Unk7F20D4D0()
+void TUnk7F20CD9C::ReleaseWeapon()
 {
     m_iUnkC8 = 0;
 }
 
-void TUnk7F20CD9C::Unk7F20D4DC(TINT a_iShown)
+void TUnk7F20CD9C::ShowCharacterPicture(TINT a_iShown)
 {
     TUnk7F20E260 *pPicture = m_pUnkB4;
     if (a_iShown == 1) {
@@ -207,7 +207,7 @@ void TUnk7F20CD9C::Unk7F20D4DC(TINT a_iShown)
     pPicture->m_uiFlags &= ~1;
 }
 
-void TUnk7F20CD9C::Unk7F20D508(TINT a_iShown)
+void TUnk7F20CD9C::ShowWeaponPicture(TINT a_iShown)
 {
     TUnk7F20E260 *pPicture = m_pUnkB8;
     if (a_iShown == 1) {
@@ -217,38 +217,38 @@ void TUnk7F20CD9C::Unk7F20D508(TINT a_iShown)
     pPicture->m_uiFlags &= ~1;
 }
 
-void TUnk7F20CD9C::Unk7F20D534()
+void TUnk7F20CD9C::StartFades()
 {
-    m_pUnkB4->Unk7F20DE58();
-    m_pUnkB8->Unk7F20DE58();
+    m_pUnkB4->StartFade();
+    m_pUnkB8->StartFade();
 }
 
-void TUnk7F20CD9C::Unk7F20D56C(TINT a_iRunning)
+void TUnk7F20CD9C::SetFadesRunning(TINT a_iRunning)
 {
     m_pUnkB4->Unk14(a_iRunning, 0, 1);
     m_pUnkB8->Unk14(a_iRunning, 0, 1);
 }
 
-void TUnk7F20CD9C::Unk7F20D5E4(TFLOAT a_fScale)
+void TUnk7F20CD9C::ScaleCharacterPicture(TFLOAT a_fScale)
 {
     if (m_pUnkB4)
         m_pUnkB4->m_oTransform.Scale(a_fScale, a_fScale);
 }
 
-void TUnk7F20CD9C::Unk7F20D658(TFLOAT a_fScale)
+void TUnk7F20CD9C::ScaleWeaponPicture(TFLOAT a_fScale)
 {
     if (m_pUnkB8)
         m_pUnkB8->m_oTransform.Scale(a_fScale, a_fScale);
 }
 
-void TUnk7F20CD9C::Unk7F20D6CC(TINT a_iAnchor, TINT a_iPivot)
+void TUnk7F20CD9C::SetCharacterAttachment(TINT a_iAnchor, TINT a_iPivot)
 {
     TUnk7F20E260 *pPicture = m_pUnkB4;
     pPicture->m_iUnk2C = a_iAnchor;
     pPicture->m_iUnk30 = a_iPivot;
 }
 
-void TUnk7F20CD9C::Unk7F20D6DC(TINT a_iMode)
+void TUnk7F20CD9C::SetCharacterMode(TINT a_iMode)
 {
     if (m_iUnkCC != a_iMode) {
         T2GUITextureSection *pEntry;
@@ -257,13 +257,13 @@ void TUnk7F20CD9C::Unk7F20D6DC(TINT a_iMode)
         else
             pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209C0C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
         if (pEntry) {
-            m_pUnkB4->Unk7F20E35C(pEntry);
+            m_pUnkB4->SetPicture(pEntry);
             m_iUnkCC = a_iMode;
         }
     }
 }
 
-void TUnk7F20CD9C::Unk7F20D758(TFLOAT a_fUnk)
+void TUnk7F20CD9C::SetFadeSpeed(TFLOAT a_fUnk)
 {
     m_pUnkB4->m_fUnk74 = a_fUnk;
     m_pUnkB8->m_fUnk74 = a_fUnk;

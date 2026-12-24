@@ -27,12 +27,12 @@ AGhostGuard::AGhostGuard()
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     m_pUnk400 = new AWeaponGhostBaton();
-    m_pUnk400->Unk7F18BA14(pChar);
+    m_pUnk400->SetOwner(pChar);
 
-    m_pUnk400->Unk7F1940D4(m_iUnk430 != 3);
+    m_pUnk400->SetGhostly(m_iUnk430 != 3);
     this->AGhostGuard::UpdateAttachments();
 
-    AModelInstance *pModel = m_pUnk400->Unk7F18B468();
+    AModelInstance *pModel = m_pUnk400->GetModel();
     {
         TString8 sSecondLocator("locator_01");
         m_iUnk41C = pModel->GetBone(sSecondLocator);
@@ -69,7 +69,7 @@ void AGhostGuard::UpdateAttachments()
 
     mOut = Multiply(mLocal, mBone);
 
-    m_pUnk400->Unk7F18B468()->SetMatrix(mOut);
+    m_pUnk400->GetModel()->SetMatrix(mOut);
 }
 
 void AGhostGuard::UpdateAttachmentsCallback(void *a_pArg)

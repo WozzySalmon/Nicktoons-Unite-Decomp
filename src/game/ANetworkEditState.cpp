@@ -93,7 +93,7 @@ void ANetworkEditState::OnInsertion()
 {
     new ACollisionManager2;
     new ANTEntityManager;
-    TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/testpatch.ttl");
+    TUnk7F05A498::ms_pSingleton->LoadLibrary("data/testpatch.ttl");
     AKeyFrameLibraryManager::GetSingleton()->LoadLibrary("data/testpatch");
 
     TFile *pFile = TFile::Create(TString8("data/testpatch.trb"), 1);

@@ -108,7 +108,7 @@ void ANickToonsWorldState::OnDeactivate()
     for (TINT i = 0; i <= 3; i++) {
         TUnk7F01D234 *pUnk = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_iUnk310;
         if (pUnk != TNULL)
-            pUnk->Unk7F01D4C0();
+            pUnk->ShowCharacterPicture();
     }
 
     TUnk801956D8::ms_pSingleton->m_iUnkD0 = 2;
@@ -407,8 +407,8 @@ void TUnk80195958::Unk7F06E690(TINT a_iPlayer)
             if (pPlayer != TNULL) {
                 TUnk7F01D234 *pUnk = (TUnk7F01D234 *)pPlayer->m_iUnk310;
                 if (pUnk != TNULL) {
-                    pUnk->Unk7F01D4EC();
-                    pUnk->Unk7F01D4EC();
+                    pUnk->StartFades();
+                    pUnk->StartFades();
                 }
             }
         }
@@ -417,15 +417,15 @@ void TUnk80195958::Unk7F06E690(TINT a_iPlayer)
         if (pPlayer != TNULL) {
             TUnk7F01D234 *pUnk = (TUnk7F01D234 *)pPlayer->m_iUnk310;
             if (pUnk != TNULL) {
-                pUnk->Unk7F01D4EC();
-                pUnk->Unk7F01D4EC();
+                pUnk->StartFades();
+                pUnk->StartFades();
             }
         }
     }
     if (m_pUnkAC != TNULL)
-        ((TUnk7F01D5E0 *)m_pUnkAC)->Unk7F01D934();
+        ((TUnk7F01D5E0 *)m_pUnkAC)->StartFades();
     if (m_pUnkB0 != TNULL)
-        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D090();
+        ((TUnk7F01CC28 *)m_pUnkB0)->StartFades();
 }
 
 void TUnk80195958::ShowHUD()
@@ -435,12 +435,12 @@ void TUnk80195958::ShowHUD()
     for (; i <= 3; ++i) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
         if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL)
-            ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D518(1);
+            ((TUnk7F01D234 *)pPlayer->m_iUnk310)->SetFadesRunning(1);
     }
     if (m_pUnkAC != TNULL)
-        ((TUnk7F01D5E0 *)m_pUnkAC)->Unk7F01D960(1);
+        ((TUnk7F01D5E0 *)m_pUnkAC)->SetFadesRunning(1);
     if (m_pUnkB0 != TNULL)
-        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D0EC(1);
+        ((TUnk7F01CC28 *)m_pUnkB0)->SetFadesRunning(1);
 }
 
 void ANickToonsWorldState::FadeOutHUD()
@@ -448,12 +448,12 @@ void ANickToonsWorldState::FadeOutHUD()
     for (TUINT i = 0; i <= 3; ++i) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
         if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL)
-            ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D544(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkDC);
+            ((TUnk7F01D234 *)pPlayer->m_iUnk310)->SetFadeSpeeds(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkDC);
     }
     if (m_pUnkAC != TNULL)
-        ((TUnk7F01D5E0 *)m_pUnkAC)->Unk7F01D98C(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk170);
+        ((TUnk7F01D5E0 *)m_pUnkAC)->SetFadeSpeeds(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk170);
     if (m_pUnkB0 != TNULL) {
-        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D18C(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk1D4);
+        ((TUnk7F01CC28 *)m_pUnkB0)->SetFadeSpeeds(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk1D4);
         ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D1C4(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk1D8);
         ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D1FC(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk1DC);
     }

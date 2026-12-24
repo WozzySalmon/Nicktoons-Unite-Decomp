@@ -84,6 +84,6 @@ inline TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380Default(TINT a_iType, const TVecto
 }
 
 // The enemy type number of a class (defined in game/ASyndicateGrunt.cpp).
-TINT Unk7F0C877C(const TClass *a_pClass);
+TINT GetEnemyType(const TClass *a_pClass);
 
 #endif

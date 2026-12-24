@@ -17,20 +17,20 @@ public:
     AWeapon();
     virtual ~AWeapon();
 
-    virtual TINT Unk7F18BA04(); // returns 0x11
+    virtual TINT GetWeaponType(); // returns 0x11
     // Does nothing; the overrides add the time step to a timer.
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk); // does nothing
-    virtual void Unk7F18BA14(void *a_pEntity); // sets m_pEntity
-    virtual TBOOL Unk7F18B470();
-    virtual TBOOL Unk7F18B4BC();
-    virtual void Unk7F18BA1C(); // does nothing
-    virtual void Unk7F18B490(TBOOL a_bUnk);
-    virtual TINT Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F18B524");
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk); // does nothing
+    virtual void SetOwner(void *a_pEntity); // sets m_pEntity
+    virtual TBOOL IsVisible();
+    virtual TBOOL IsUnlocked();
+    virtual void StopCharge(); // does nothing
+    virtual void SetVisible(TBOOL a_bUnk);
+    virtual TINT GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F18B524");
 
-    AModelInstance *Unk7F18B468();
-    TINT Unk7F18B644(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit) __asm__("fn_7F18B644");
-    void Unk7F18B8E0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
+    AModelInstance *GetModel();
+    TINT HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit) __asm__("fn_7F18B644");
+    void Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
 
     TRef<AModelInstance> m_pUnk04; // 0x4: a counted model
     void *m_pEntity; // 0x8: the entity holding the weapon (fn_7F18B524 checks for an APlayerEntity)
@@ -39,10 +39,10 @@ public:
 
 // The functions in the vtable slots after the destructor are inline in the
 // original: GCC writes their copies after the static initialiser.
-inline TINT AWeapon::Unk7F18BA04() { return 0x11; }
-inline void AWeapon::Unk7F18BA0C(TFLOAT a_fDeltaTime) {}
-inline void AWeapon::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk) {}
-inline void AWeapon::Unk7F18BA14(void *a_pEntity) { m_pEntity = a_pEntity; }
-inline void AWeapon::Unk7F18BA1C() {}
+inline TINT AWeapon::GetWeaponType() { return 0x11; }
+inline void AWeapon::Update(TFLOAT a_fDeltaTime) {}
+inline void AWeapon::Fire(const TVector4 &a_rVec, TBOOL a_bUnk) {}
+inline void AWeapon::SetOwner(void *a_pEntity) { m_pEntity = a_pEntity; }
+inline void AWeapon::StopCharge() {}
 
 #endif

@@ -42,29 +42,29 @@ AWeaponStarFlinger::AWeaponStarFlinger()
 
 AWeaponStarFlinger::~AWeaponStarFlinger()
 {
-    Unk7F19B98C();
+    DestroyModels();
 }
 
 void AWeaponStarFlinger::Unk64(void *a_pUnk)
 {
     m_pUnk14 = static_cast<ANTWorldEntityAnimated *>(a_pUnk)->m_pAnimD0;
-    Unk7F19B424();
+    CreateModels();
     m_pEntity = a_pUnk;
 }
 
-void AWeaponStarFlinger::Unk7F19B424()
+void AWeaponStarFlinger::CreateModels()
 {
-    m_pUnk18 = Unk7F18AF44(&s_strTimmySFW.m_oString);
-    Unk7F18AFF0(m_pUnk18, &s_strWandaIdle.m_oString, 1);
-    Unk7F18AFF0(m_pUnk18, &s_strWandaCharging.m_oString, 0);
-    Unk7F18AFF0(m_pUnk18, &s_strWandaCharged.m_oString, 1);
+    m_pUnk18 = CreateModel(&s_strTimmySFW.m_oString);
+    AddNamedAnimation(m_pUnk18, &s_strWandaIdle.m_oString, 1);
+    AddNamedAnimation(m_pUnk18, &s_strWandaCharging.m_oString, 0);
+    AddNamedAnimation(m_pUnk18, &s_strWandaCharged.m_oString, 1);
     m_pUnk18->GetModelRef()->Unk7F05D0AC();
 
-    m_pUnk1C = Unk7F18AF44(&s_strTimmySFC.m_oString);
-    Unk7F18AFF0(m_pUnk1C, &s_strCosmoIdle.m_oString, 1);
-    Unk7F18AFF0(m_pUnk1C, &s_strCosmoFire.m_oString, 0);
-    Unk7F18AFF0(m_pUnk1C, &s_strCosmoCharging.m_oString, 0);
-    Unk7F18AFF0(m_pUnk1C, &s_strCosmoCharged.m_oString, 1);
+    m_pUnk1C = CreateModel(&s_strTimmySFC.m_oString);
+    AddNamedAnimation(m_pUnk1C, &s_strCosmoIdle.m_oString, 1);
+    AddNamedAnimation(m_pUnk1C, &s_strCosmoFire.m_oString, 0);
+    AddNamedAnimation(m_pUnk1C, &s_strCosmoCharging.m_oString, 0);
+    AddNamedAnimation(m_pUnk1C, &s_strCosmoCharged.m_oString, 1);
     m_pUnk1C->GetModelRef()->Unk7F05D0AC();
 
     m_iUnk24 = m_pUnk14->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
@@ -73,19 +73,19 @@ void AWeaponStarFlinger::Unk7F19B424()
     m_iUnk30 = m_pUnk1C->GetModelRef()->GetBone(TString8("nozzle", 0));
 }
 
-void AWeaponStarFlinger::Unk7F19B98C()
+void AWeaponStarFlinger::DestroyModels()
 {
-    Unk7F18AFC4(m_pUnk1C);
+    DestroyModel(m_pUnk1C);
     m_pUnk1C = TNULL;
-    Unk7F18AFC4(m_pUnk18);
+    DestroyModel(m_pUnk18);
     m_pUnk18 = TNULL;
 }
 
-void AWeaponStarFlinger::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponStarFlinger::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iState == 3) {
         if (m_pUnk18->IsAnimationDone(s_strWandaCharging.m_oString) != 0)
-            Unk7F19C320(4);
+            SetFlingerState(4);
     }
     else if (m_iState == 2) {
         if (m_pUnk1C->IsAnimationDone(s_strCosmoFire.m_oString) != 0)
@@ -96,18 +96,18 @@ void AWeaponStarFlinger::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 void AWeaponStarFlinger::Unk70()
 {
     if (m_iState != 0) {
-        Unk7F19C074(m_pUnk1C, m_iUnk20);
-        Unk7F19C074(m_pUnk18, m_iUnk2C);
+        AttachToBone(m_pUnk1C, m_iUnk20);
+        AttachToBone(m_pUnk18, m_iUnk2C);
     }
 }
 
-void AWeaponStarFlinger::Unk7F19BAB0(TFLOAT a_fValue)
+void AWeaponStarFlinger::SetFairyScale(TFLOAT a_fValue)
 {
     m_pUnk18->GetModelRef()->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
     m_pUnk1C->GetModelRef()->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
 
-void AWeaponStarFlinger::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
+void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
     m_pUnk1C->PlayAnimation(s_strCosmoFire.m_oString);
 
@@ -123,7 +123,7 @@ void AWeaponStarFlinger::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     if (pOwner != TNULL) {
         ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
         if (a_bUnk == 1)
-            Unk7F18B8E0(1, 2, 4);
+            Rumble(1, 2, 4);
     }
 
     // The guard and the value are the unit's two words at 0x80197458.
@@ -139,10 +139,10 @@ void AWeaponStarFlinger::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     else
         iMode = 0xE;
 
-    if (Unk7F18B644(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk44, iMode, s_fSin) != 0) {
+    if (HitEntitiesInFront(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk44, iMode, s_fSin) != 0) {
         ((AProjectilePocketPoofer *)pOwner)->Unk06();
-        Unk7F19C320(2);
-        Unk7F18B524(a_bUnk, 1);
+        SetFlingerState(2);
+        GetShotCost(a_bUnk, 1);
         return;
     }
 
@@ -168,11 +168,11 @@ void AWeaponStarFlinger::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         if (pOwner != TNULL)
             ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
     }
-    Unk7F18B524(a_bUnk, 1);
-    Unk7F19C320(2);
+    GetShotCost(a_bUnk, 1);
+    SetFlingerState(2);
 }
 
-void AWeaponStarFlinger::Unk7F19C074(AAnimatableObject *a_pData, TINT a_iIndex)
+void AWeaponStarFlinger::AttachToBone(AAnimatableObject *a_pData, TINT a_iIndex)
 {
     TMatrix44 oMatrix;
     static_cast<ANTWorldEntityAnimated *>(Unk60())->m_pAnimD0->GetModelRef()->GetBoneMatrix(a_iIndex, oMatrix);
@@ -189,7 +189,7 @@ TVector4 AWeaponStarFlinger::Unk74()
     return vResult;
 }
 
-void AWeaponStarFlinger::Unk7F19C320(TINT a_iState)
+void AWeaponStarFlinger::SetFlingerState(TINT a_iState)
 {
     if (m_iState != a_iState) {
         switch (a_iState) {
@@ -222,38 +222,38 @@ void AWeaponStarFlinger::Unk7F19C320(TINT a_iState)
     }
 }
 
-void AWeaponStarFlinger::Unk7F18B490(TBOOL a_bUnk)
+void AWeaponStarFlinger::SetVisible(TBOOL a_bUnk)
 {
     if (a_bUnk == 1) {
-        Unk7F19C320(2);
+        SetFlingerState(2);
         return;
     }
     m_pUnk1C->SetVisible(
         m_pUnk14->GetModelInstance()->m_uiUnk14 & 1);
     m_pUnk18->SetVisible(
         m_pUnk14->GetModelInstance()->m_uiUnk14 & 1);
-    Unk7F19C320(1);
+    SetFlingerState(1);
 }
 
 void AWeaponStarFlinger::Unk68(TINT a_iUnk)
 {
     if (a_iUnk == 1)
-        Unk7F19C320(2);
+        SetFlingerState(2);
     else
-        Unk7F19C320(0);
+        SetFlingerState(0);
 }
 
-void AWeaponStarFlinger::Unk7F19C510()
+void AWeaponStarFlinger::StartCharge()
 {
-    Unk7F19C320(3);
+    SetFlingerState(3);
 }
 
-void AWeaponStarFlinger::Unk7F18BA1C()
+void AWeaponStarFlinger::StopCharge()
 {
-    Unk7F19C320(2);
+    SetFlingerState(2);
 }
 
 // Copies emitted after the static initialiser: their functions use the class
 // vtable, so GCC writes them out of line here.
-inline TINT AWeaponStarFlinger::Unk7F18BA04() { return 0xC; }
+inline TINT AWeaponStarFlinger::GetWeaponType() { return 0xC; }
 inline void *AWeaponStarFlinger::Unk6C() { return m_pUnk14; }

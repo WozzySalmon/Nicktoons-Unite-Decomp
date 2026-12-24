@@ -24,8 +24,8 @@ public:
     virtual void PostCreate(); // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    TBOOL Unk7F156304();
-    void Unk7F156338(TBOOL a_bShow);
+    TBOOL HasHud();
+    void ShowCounterHud(TBOOL a_bShow);
 
     TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
     TINT m_iCounter; // 0xE0, "Counter"

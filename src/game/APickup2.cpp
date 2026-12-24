@@ -44,7 +44,7 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     lbl_80195BC0 = fRadius * fRadius;
 
     m_pUnk20->m_iUnk38 = 0;
-    TUnk80195870::ms_pSingleton->Unk7F059F60(&a_rName, pUnk);
+    TUnk80195870::ms_pSingleton->RegisterMesh(&a_rName, pUnk);
 
     if (a_iUnk != 0)
         pUnk->m_pUnk2C->SetBlendModeAlpha();

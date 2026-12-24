@@ -260,7 +260,7 @@ void AEnemy::Tick(TFLOAT a_fDeltaTime)
                     m_iUnk3FC = 0;
             }
         }
-        m_oUnk310.Unk7F095B2C(a_fDeltaTime);
+        m_oUnk310.UpdateSlots(a_fDeltaTime);
         ANTCharEntity::Tick(a_fDeltaTime);
     }
     if (m_pUnk3B4 != TNULL)
@@ -701,7 +701,7 @@ void AEnemy::Unk7F07E5C4(TINT a_iState, const TVector4 &a_rcTarget)
 
 void AEnemy::PutInPoofer()
 {
-    m_pUnk3B8 = TUnk7F0C8CD0::ms_pSingleton->Unk7F0C8F38();
+    m_pUnk3B8 = TUnk7F0C8CD0::ms_pSingleton->TakeToy();
     if (m_pUnk3B8 != TNULL) {
         SetVisible(0);
         m_fUnk3AC = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkAC;
@@ -735,7 +735,7 @@ void AEnemy::ReleaseFromPoofer()
         ANTCharEntity *pChar = this;
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
-        TUnk7F0C8CD0::ms_pSingleton->Unk7F0C8F8C(m_pUnk3B8);
+        TUnk7F0C8CD0::ms_pSingleton->ReturnToy(m_pUnk3B8);
         m_pUnk3B8 = TNULL;
     }
 }

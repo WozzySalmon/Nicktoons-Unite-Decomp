@@ -153,7 +153,7 @@ void AFrontEndSplashState::OnRemoval()
         m_pText = TNULL;
     }
 
-    m_oPicture.Unk7F038488();
+    m_oPicture.DestroyPictures();
     m_oPicture.RemoveFromParent();
     AMoviePlayer::ms_pSingleton->StopMovie();
 }
@@ -183,7 +183,7 @@ TBOOL AFrontEndSplashState::OnUpdate(TFLOAT a_fDeltaTime)
 
         m_iStep = 0;
         m_pText->m_uiFlags &= ~1;
-        m_oPicture.Unk7F038488();
+        m_oPicture.DestroyPictures();
         m_oPicture.RemoveFromParent();
         break;
     }

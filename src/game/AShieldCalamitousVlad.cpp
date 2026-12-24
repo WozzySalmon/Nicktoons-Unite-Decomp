@@ -44,7 +44,7 @@ void AShieldCalamitousVlad::Raise()
     TVector4 v = m_vTranslation;
     v.Add(m_vecUnk1A0);
     for (TINT i = 0; i < 3; i++)
-        m_aUnk180[i].Unk7F1F0B4C(v);
+        m_aUnk180[i].Start(v);
 }
 
 void AShieldCalamitousVlad::Lower()
@@ -64,7 +64,7 @@ void AShieldCalamitousVlad::SetPosition(const TVector4 &a_rcVec)
     AShield::SetPosition(v);
     v.y += m_fUnk174 * lbl_80198384;
     for (TINT i = 0; i < 3; i++)
-        m_aUnk180[i].Unk7F1F0C98(v);
+        m_aUnk180[i].SetPosition(v);
 }
 
 void AShieldCalamitousVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -77,7 +77,7 @@ void AShieldCalamitousVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a
             if (pEffect) {
                 TVector4 v = m_vTranslation;
                 v.Add(m_vecUnk1A0);
-                pEffect->Unk7F1ED9E0(v, a_pOut, a_pUnk);
+                pEffect->Start(v, a_pOut, a_pUnk);
             }
         }
     }

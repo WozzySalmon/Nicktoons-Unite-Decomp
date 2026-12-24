@@ -73,9 +73,9 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
     T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
 
     m_pUnkB8 = new TUnk7F20E260();
-    m_pUnkB8->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pUnkB8->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkB8->SetAttachment(0, 0);
-    m_pUnkB8->Unk7F20E35C(pEntry);
+    m_pUnkB8->SetPicture(pEntry);
     m_pUnkB8->Show();
     m_pUnkB8->m_fUnk84 = pBlock->m_fUnkB0;
     m_pUnkB8->m_fUnk80 = pBlock->m_fUnkB4;
@@ -88,9 +88,9 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
     m_pUnkB8->m_pUnkB0 = this;
 
     m_pUnkBC = new TUnk7F20E260();
-    m_pUnkBC->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pUnkBC->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkBC->SetAttachment(0, 0);
-    m_pUnkBC->Unk7F20E35C(pEntry);
+    m_pUnkBC->SetPicture(pEntry);
     m_pUnkBC->Show();
     m_pUnkBC->m_fUnk84 = pBlock->m_fUnkB0;
     m_pUnkBC->m_fUnk80 = pBlock->m_fUnkB4;
@@ -149,7 +149,7 @@ TUnk7F203F38::~TUnk7F203F38()
     }
 }
 
-void TUnk7F203F38::Unk7F204528(TUINT32 a_uiColour)
+void TUnk7F203F38::SetFrontColour(TUINT32 a_uiColour)
 {
     if (m_pUnkB8) {
         m_uiUnkC0 = a_uiColour;
@@ -158,7 +158,7 @@ void TUnk7F203F38::Unk7F204528(TUINT32 a_uiColour)
     }
 }
 
-void TUnk7F203F38::Unk7F204548(TUINT32 a_uiColour)
+void TUnk7F203F38::SetBackColour(TUINT32 a_uiColour)
 {
     if (m_pUnkBC) {
         m_pUnkBC->m_oPicture.m_iUnk3C = a_uiColour;
@@ -166,12 +166,12 @@ void TUnk7F203F38::Unk7F204548(TUINT32 a_uiColour)
     }
 }
 
-// The index test of Unk7F204564 is an inline call: the argument's copy gives
+// The index test of SetFraction is an inline call: the argument's copy gives
 // the original's saved-register assignment (a plain `a_iUnk == 1` swaps
 // three of them).
 static inline TBOOL IsSecondIndex(TINT a_iIndex) { return a_iIndex == 1; }
 
-void TUnk7F203F38::Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk)
+void TUnk7F203F38::SetFraction(TINT a_iUnk, TFLOAT a_fUnk)
 {
     TVector2 vA0, vA1, vA2, vA3;
     TVector2 vB0, vB1, vB2, vB3;
@@ -219,38 +219,38 @@ void TUnk7F203F38::Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk)
 void TUnk7F203F38::Unk18(TINT a_iActive)
 {
     if (m_pUnkB8->m_iUnk4C == 0)
-        m_pUnkB8->Unk7F20DC08(a_iActive, 1);
+        m_pUnkB8->StartColourAnimation(a_iActive, 1);
     if (m_pUnkBC->m_iUnk4C == 0)
-        m_pUnkBC->Unk7F20DC08(a_iActive, 1);
+        m_pUnkBC->StartColourAnimation(a_iActive, 1);
     if (a_iActive == 0) {
-        m_pUnkB8->Unk7F20DC08(0, 0);
-        m_pUnkBC->Unk7F20DC08(0, 0);
+        m_pUnkB8->StartColourAnimation(0, 0);
+        m_pUnkBC->StartColourAnimation(0, 0);
     }
 }
 
-void TUnk7F203F38::Unk7F2049D8(TINT a_iRunning)
+void TUnk7F203F38::SetIconFadesRunning(TINT a_iRunning)
 {
     m_pUnkB8->Unk14(a_iRunning, 0, 1);
     m_pUnkBC->Unk14(a_iRunning, 0, 1);
 }
 
-void TUnk7F203F38::Unk7F204A50(TFLOAT a_fUnk)
+void TUnk7F203F38::SetFrontFadeSpeed(TFLOAT a_fUnk)
 {
     if (m_pUnkB8)
         m_pUnkB8->m_fUnk74 = a_fUnk;
 }
 
-void TUnk7F203F38::Unk7F204A64(TFLOAT a_fUnk)
+void TUnk7F203F38::SetBackFadeSpeed(TFLOAT a_fUnk)
 {
     if (m_pUnkBC)
         m_pUnkBC->m_fUnk74 = a_fUnk;
 }
 
-void TUnk7F203F38::Unk7F204A78()
+void TUnk7F203F38::StartIconFades()
 {
     if (m_pUnkB8 && m_pUnkBC) {
-        m_pUnkB8->Unk7F20DE58();
-        m_pUnkBC->Unk7F20DE58();
+        m_pUnkB8->StartFade();
+        m_pUnkBC->StartFade();
     }
 }
 

@@ -13,7 +13,7 @@ TUnk7F038DD8::~TUnk7F038DD8()
 {
 }
 
-void TUnk7F038DD8::Unk7F038E74(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth)
+void TUnk7F038DD8::SetUpText(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth)
 {
     m_pFont = a_pFont;
     T2GUITextBox *pText = &m_oText;

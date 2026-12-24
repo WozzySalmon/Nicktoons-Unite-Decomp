@@ -26,7 +26,7 @@ extern TPString8 lbl_80197068 __asm__("lbl_80197068");
 AWeaponFreezeRay::AWeaponFreezeRay()
     : m_pEffect20(TNULL), m_iUnk24(0)
 {
-    m_pUnk18 = Unk7F18AF44(&g_oAWeaponFreezeRayName.m_oString);
+    m_pUnk18 = CreateModel(&g_oAWeaponFreezeRayName.m_oString);
     m_pUnk18->GetModelRef()->Unk7F05D0AC();
     m_iUnk1C = m_pUnk18->GetModelRef()->GetBone(TString8("nozzle", 0));
     m_oUnk10 = lbl_801958A0->Unk7F05F25C(TString8("fx_snowflake", 0));
@@ -59,7 +59,7 @@ AWeaponFreezeRay::~AWeaponFreezeRay()
         m_oUnk10 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel10);
     }
-    Unk7F18AFC4(m_pUnk18);
+    DestroyModel(m_pUnk18);
     m_pUnk18 = TNULL;
 }
 
@@ -72,7 +72,7 @@ void AWeaponFreezeRay::Unk64(void *a_pUnk)
     m_pEntity = a_pUnk;
 }
 
-void AWeaponFreezeRay::Unk7F18B490(TBOOL a_bUnk)
+void AWeaponFreezeRay::SetVisible(TBOOL a_bUnk)
 {
     if (m_iUnk24 == a_bUnk)
         return;
@@ -105,12 +105,12 @@ void AWeaponFreezeRay::Unk70()
     m_oUnk10->UpdateBillboard();
 }
 
-void AWeaponFreezeRay::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponFreezeRay::Update(TFLOAT a_fDeltaTime)
 {
     m_oUnk10->AddTurn(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk84 * a_fDeltaTime);
 }
 
-void AWeaponFreezeRay::Unk7F19285C(TFLOAT a_fValue)
+void AWeaponFreezeRay::SetChargeScale(TFLOAT a_fValue)
 {
     TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
     m_oUnk14->m_vUnk20 = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f) * a_fValue;
@@ -119,7 +119,7 @@ void AWeaponFreezeRay::Unk7F19285C(TFLOAT a_fValue)
     m_pUnk18->GetModelRef()->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
 
-void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
+void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
     TVector4 vPosition;
     TMatrix44 oMatrix;
@@ -145,7 +145,7 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         if (pProjectile) {
             // Type 0x11 is the charged freeze-ray projectile.
             ((AProjectileFreezeRayCharged *)pProjectile)->StartCharging(static_cast<TUnk7F183518 *>(m_pEntity));
-            Unk7F18B8E0(1, 2, 4);
+            Rumble(1, 2, 4);
         }
     }
     else {
@@ -156,7 +156,7 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
             // Type 0x10 is the freeze-ray projectile.
             ((AProjectileFreezeRay *)pProjectile)->SetUp(static_cast<TUnk7F1820F8Obj *>(m_pEntity), 0);
     }
-    Unk7F18B524(a_bUnk, 1);
+    GetShotCost(a_bUnk, 1);
 }
 
 TVector4 AWeaponFreezeRay::Unk74()
@@ -167,6 +167,6 @@ TVector4 AWeaponFreezeRay::Unk74()
     return vPosition;
 }
 
-inline TINT AWeaponFreezeRay::Unk7F18BA04() { return 0xF; }
+inline TINT AWeaponFreezeRay::GetWeaponType() { return 0xF; }
 inline void *AWeaponFreezeRay::Unk6C() { return m_pUnk18; }
-inline TBOOL AWeaponFreezeRay::Unk7F18B470() { return (TBOOL)m_iUnk24; }
+inline TBOOL AWeaponFreezeRay::IsVisible() { return (TBOOL)m_iUnk24; }

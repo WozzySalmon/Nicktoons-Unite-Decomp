@@ -188,7 +188,7 @@ void TUnk7F017890::Hide()
     TUnk7F018898::Hide();
 }
 
-void TUnk7F017890::Unk7F0181B0(TINT a_iUnk)
+void TUnk7F017890::ShowElement(TINT a_iUnk)
 {
     if (m_pUnkA0 != TNULL && m_pUnkA4 != TNULL && m_pUnk94 != TNULL && m_pUnk98 != TNULL) {
         if (a_iUnk == 1) {
@@ -210,21 +210,21 @@ void TUnk7F017890::Unk7F0181B0(TINT a_iUnk)
             if (m_pUnk98->IsVisible() == TTRUE)
                 m_pUnk98->SetFlag(1, TFALSE);
         }
-        TUnk7F018898::Unk7F0181B0(a_iUnk);
+        TUnk7F018898::ShowElement(a_iUnk);
     }
 }
 
 void TUnk7F017890::Update(TFLOAT a_fDeltaTime)
 {
-    if (Unk7F019BCC() == (void *)1 && m_pUnk88 != TNULL && m_pUnkA4 != TNULL && m_pUnkA0 != TNULL) {
-        Unk7F018558((TFLOAT)m_pUnk88->m_iUnk180 / (TFLOAT)m_pUnk88->m_iUnk17C);
+    if (IsElementShown() == (void *)1 && m_pUnk88 != TNULL && m_pUnkA4 != TNULL && m_pUnkA0 != TNULL) {
+        SetBackgroundFraction((TFLOAT)m_pUnk88->m_iUnk180 / (TFLOAT)m_pUnk88->m_iUnk17C);
         AEnemyBoss *pBoss = (AEnemyBoss *)((TUINT8 *)m_pUnk88 - 0x10);
-        Unk7F0186C4(pBoss->Unk7F0C3D00());
+        SetBarFraction(pBoss->Unk7F0C3D00());
     }
     TUnk7F018898::Update(a_fDeltaTime);
 }
 
-void TUnk7F017890::Unk7F018558(TFLOAT a_fFraction)
+void TUnk7F017890::SetBackgroundFraction(TFLOAT a_fFraction)
 {
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pUnkA0->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
@@ -242,7 +242,7 @@ void TUnk7F017890::Unk7F018558(TFLOAT a_fFraction)
     m_pUnkA0->GetPicture()->SetDimensions(fWidth, fPictureH);
 }
 
-void TUnk7F017890::Unk7F0186C4(TFLOAT a_fFraction)
+void TUnk7F017890::SetBarFraction(TFLOAT a_fFraction)
 {
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pUnkA4->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);

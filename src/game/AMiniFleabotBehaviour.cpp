@@ -22,16 +22,16 @@ AMiniFleabotBehaviour::AMiniFleabotBehaviour() : m_iUnk120(0) {}
 
 AMiniFleabotBehaviour::~AMiniFleabotBehaviour() {}
 
-void AMiniFleabotBehaviour::InitialiseClass() { g_oUnk801294E0.Unk7F1C296C(); }
+void AMiniFleabotBehaviour::InitialiseClass() { g_oUnk801294E0.CreatePool(); }
 
-void AMiniFleabotBehaviour::DeinitialiseClass() { g_oUnk801294E0.Unk7F1C29DC(); }
+void AMiniFleabotBehaviour::DeinitialiseClass() { g_oUnk801294E0.DestroyPool(); }
 
 void AMiniFleabotBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
 {
     if (m_pUnkC4 != TNULL)
-        g_oUnk801294E0.Unk7F1C2D34(m_pUnkC4->m_pUnk08);
+        g_oUnk801294E0.RemoveRef(m_pUnkC4->m_pUnk08);
     if (a_pTarget != TNULL)
-        g_oUnk801294E0.Unk7F1C2C54(a_pTarget->m_pUnk08);
+        g_oUnk801294E0.AddRef(a_pTarget->m_pUnk08);
     m_pUnkC4 = a_pTarget;
 }
 

@@ -41,8 +41,8 @@ AGhostBehaviour::AGhostBehaviour()
 
 extern TUnk7F1C2928 g_oAGhostBehaviourTasks;
 
-void AGhostBehaviour::InitialiseClass() { g_oAGhostBehaviourTasks.Unk7F1C296C(); }
-void AGhostBehaviour::DeinitialiseClass() { g_oAGhostBehaviourTasks.Unk7F1C29DC(); }
+void AGhostBehaviour::InitialiseClass() { g_oAGhostBehaviourTasks.CreatePool(); }
+void AGhostBehaviour::DeinitialiseClass() { g_oAGhostBehaviourTasks.DestroyPool(); }
 
 TClass AGhostBehaviour::ms_oClass("AGhostBehaviour", &AEnemyBehaviour::ms_oClass, AGhostBehaviour::CreateTObject,
                                   AGhostBehaviour::CreateTObjectInPlace, AGhostBehaviour::InitialiseClass,
@@ -76,7 +76,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     if (a_iUnk == 0x33 && a_pUnk != TNULL) {
         if (m_pUnk124 != TNULL) {
             if (static_cast<TObject *>((ANTWorldEntity *)m_pUnk124)->IsA(&AZombieBase::ms_oClass))
-                ((AZombieBase *)m_pUnk124)->Unk7F1A63CC((ANTCharEntity *)m_pUnk0C);
+                ((AZombieBase *)m_pUnk124)->Unreserve((ANTCharEntity *)m_pUnk0C);
         }
         {
             TRef<AModelInstance> oModel = Unk7F0D9640()->m_pAnimD0->GetModelRef();
@@ -213,7 +213,7 @@ TINT AGhostBehaviour::OnHitByAttack(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
 TINT AGhostBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TUnk7F0AEBDCNode *p = FindPlayerNode(a_iUnk2);
-    if (p != TNULL && !g_oAGhostBehaviourTasks.Unk7F1C2A14(p->m_pUnk08)) {
+    if (p != TNULL && !g_oAGhostBehaviourTasks.IsTaken(p->m_pUnk08)) {
         SetSelectedEnemy(p);
         return TTRUE;
     }
@@ -233,17 +233,17 @@ void AGhostBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
 {
     TUnk7F0AEBDCNode *pOld = m_pUnkC4;
     if (pOld != TNULL)
-        g_oAGhostBehaviourTasks.Unk7F1C2D34(pOld->m_pUnk08);
+        g_oAGhostBehaviourTasks.RemoveRef(pOld->m_pUnk08);
     if (a_pTarget != TNULL)
-        g_oAGhostBehaviourTasks.Unk7F1C2C54(a_pTarget->m_pUnk08);
+        g_oAGhostBehaviourTasks.AddRef(a_pTarget->m_pUnk08);
     m_pUnkC4 = a_pTarget;
 }
 
 void AGhostBehaviour::ReleaseTarget()
 {
     if (GetSelectedEnemy() != TNULL) {
-        if (g_oAGhostBehaviourTasks.Unk7F1C2A14((ANTCharEntity *)GetSelectedEnemy()))
-            g_oAGhostBehaviourTasks.Unk7F1C2D34((ANTCharEntity *)GetSelectedEnemy());
+        if (g_oAGhostBehaviourTasks.IsTaken((ANTCharEntity *)GetSelectedEnemy()))
+            g_oAGhostBehaviourTasks.RemoveRef((ANTCharEntity *)GetSelectedEnemy());
     }
 }
 
@@ -402,7 +402,7 @@ TINT AGhostBehaviour::Unk7F0DA7B8()
 void AGhostBehaviour::Unk7F0DAAB0()
 {
     if (m_iUnk120 == 0) {
-        ((AZombieBase *)m_pUnk124)->Unk7F1A63CC((ANTCharEntity *)m_pUnk0C);
+        ((AZombieBase *)m_pUnk124)->Unreserve((ANTCharEntity *)m_pUnk0C);
         static_cast<AGhost *>(Unk7F0D9640())->m_pUnk42C = m_pUnk124;
         ((ANTWorldEntity *)m_pUnk124)->m_oComponents.m_pMotor->Unk37(0);
     }
@@ -416,7 +416,7 @@ TBOOL AGhostBehaviour::Unk7F0DAB34(void *a_pEntity)
     ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pEntity;
     if (pEntity->IsA(&AZombieBase::ms_oClass)) {
         m_iUnk120 = 0;
-        ((AZombieBase *)pEntity)->Unk7F1A54C0((ANTCharEntity *)m_pUnk0C);
+        ((AZombieBase *)pEntity)->SetGhost((ANTCharEntity *)m_pUnk0C);
         return TTRUE;
     }
     return TFALSE;
@@ -424,7 +424,7 @@ TBOOL AGhostBehaviour::Unk7F0DAB34(void *a_pEntity)
 
 // Whether the zombie is free for this ghost: not while its 0x2EC timer is
 // positive, its spawn type is set (not -1) or it has a ghost, and only if
-// Unk7F1A6350 accepts this owner.
+// Reserve accepts this owner.
 TFLOAT AGhostBehaviour::StrippedZero() { return 0.0f; }
 
 TFLOAT AGhostBehaviour::StrippedThreeAndAHalf() { return 3.5f; }
@@ -438,7 +438,7 @@ TBOOL AGhostBehaviour::Unk7F0DABB8(void *a_pEntity)
             TBOOL bBusy = TFALSE;
             if (pZombie->m_oSpawn.m_iType != -1 || pZombie->m_pGhost != TNULL)
                 bBusy = TTRUE;
-            if (!bBusy && pZombie->Unk7F1A6350((ANTCharEntity *)m_pUnk0C))
+            if (!bBusy && pZombie->Reserve((ANTCharEntity *)m_pUnk0C))
                 bResult = TTRUE;
         }
         return bResult;

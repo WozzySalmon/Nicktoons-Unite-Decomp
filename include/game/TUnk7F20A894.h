@@ -16,12 +16,12 @@ public:
     virtual void Render();
     virtual void Unk13();
 
-    void Unk7F20AE74(TINT a_iRunning);
-    void Unk7F20AEEC();
-    void Unk7F20AF24(TFLOAT a_fUnk);
-    void Unk7F20AF38(TUINT32 a_uiColour);
+    void SetFadesRunning(TINT a_iRunning);
+    void StartFades();
+    void SetFadeSpeed(TFLOAT a_fUnk);
+    void SetTextColour(TUINT32 a_uiColour);
     // Shows the lives count; it flashes when the count changed.
-    void Unk7F20AF50();
+    void UpdateLives();
 
     TINT m_iUnkB4;               // 0xB4: the font
     TUnk7F20E4B0 *m_pUnkB8;      // 0xB8

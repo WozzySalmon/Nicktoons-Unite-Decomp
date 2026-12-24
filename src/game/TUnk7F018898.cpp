@@ -41,7 +41,7 @@ TUnk7F018898::~TUnk7F018898()
 {
 }
 
-void TUnk7F018898::Unk7F018998(TUnk24 a_oRecord)
+void TUnk7F018898::SetHudRecord(TUnk24 a_oRecord)
 {
     *(TUnk24 *)&m_oRecord = a_oRecord;
 }
@@ -50,13 +50,13 @@ TBOOL TUnk7F018898::OnAttach()
 {
     if (m_oRecord.m_wszText) {
         TINT iWidth = (TINT)m_oRecord.m_pFont->GetTextWidth(m_oRecord.m_wszText, s_f_800466DC);
-        Unk7F019610(m_oRecord.m_wszText, m_oRecord.m_pFont, m_oRecord.m_iTextX - iWidth,
+        AddText(m_oRecord.m_wszText, m_oRecord.m_pFont, m_oRecord.m_iTextX - iWidth,
                     m_oRecord.m_iTextY, m_oRecord.m_iShadowX, m_oRecord.m_iShadowY);
         m_iUnk78 = 0;
         m_pPair34 = &m_oVector38[0];
     }
     if (m_oRecord.m_szPicture) {
-        Unk7F0192B0(m_oRecord.m_szPicture, m_oRecord.m_iPictureX, m_oRecord.m_iPictureY);
+        AddPicture(m_oRecord.m_szPicture, m_oRecord.m_iPictureX, m_oRecord.m_iPictureY);
         m_pUnk20 = m_oVector24[0];
         m_iUnk74 = 0;
     }
@@ -97,23 +97,23 @@ TBOOL TUnk7F018898::Show()
     if (m_pUnk1C->Unk7F0846BC()) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk1C - 0x10);
         if (pEnemy->Unk7F0C0800() == TTRUE)
-            Unk7F0181B0(1);
+            ShowElement(1);
     }
     const TClass *pClass = &AFriendEntity::ms_oClass;
     if (m_pUnk1C->GetClass()->IsA(pClass) == TTRUE &&
         m_pUnk1C->IsVisible() == 1 && m_pUnk1C->IsDead() == 0)
-        Unk7F0181B0(1);
+        ShowElement(1);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }
 
 void TUnk7F018898::Hide()
 {
-    Unk7F0181B0(0);
+    ShowElement(0);
     m_bCurrentlyVisible = TFALSE;
 }
 
-void TUnk7F018898::Unk7F0181B0(TINT a_iUnk)
+void TUnk7F018898::ShowElement(TINT a_iUnk)
 {
     m_iUnk18 = a_iUnk;
     if (a_iUnk == 1) {
@@ -145,13 +145,13 @@ void TUnk7F018898::Update(TFLOAT a_fDeltaTime)
 {
 }
 
-void TUnk7F018898::Unk7F0192B0(const TCHAR *a_szName, TINT a_iX, TINT a_iY)
+void TUnk7F018898::AddPicture(const TCHAR *a_szName, TINT a_iX, TINT a_iY)
 {
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
     TUnk7F20E260 *pPicture = new TUnk7F20E260();
-    pPicture->Unk7F20E338((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
+    pPicture->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
-    pPicture->Unk7F20E35C(pSection);
+    pPicture->SetPicture(pSection);
     pPicture->m_uiUnk44 = 1;
     pPicture->SetFlag(1, TFALSE);
     pPicture->RemoveFromParent();
@@ -164,7 +164,7 @@ void TUnk7F018898::Unk7F0192B0(const TCHAR *a_szName, TINT a_iX, TINT a_iY)
     m_oVector24.Push(pPicture);
 }
 
-void TUnk7F018898::Unk7F019540(TINT a_iIndex)
+void TUnk7F018898::SetPicture(TINT a_iIndex)
 {
     if (a_iIndex == m_iUnk74)
         return;
@@ -179,19 +179,19 @@ void TUnk7F018898::Unk7F019540(TINT a_iIndex)
         m_pUnk20->Show();
 }
 
-void TUnk7F018898::Unk7F019610(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TINT a_iX, TINT a_iY,
+void TUnk7F018898::AddText(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TINT a_iX, TINT a_iY,
                                 TINT a_iShadowX, TINT a_iShadowY)
 {
     TextPair oPair;
     oPair.m_pText = new TUnk7F038DD8();
     TFLOAT fWidth = a_pFont->GetTextWidth(a_wszText, 1.0f);
-    oPair.m_pText->Unk7F038E74(a_pFont, a_wszText, fWidth);
+    oPair.m_pText->SetUpText(a_pFont, a_wszText, fWidth);
     oPair.m_pText->SetEnabled(TTRUE);
     oPair.m_pText->m_uiUnk44 = 1;
     oPair.m_pText->SetFlag(1, TFALSE);
 
     oPair.m_pShadow = new TUnk7F038DD8();
-    oPair.m_pShadow->Unk7F038E74(a_pFont, a_wszText, fWidth);
+    oPair.m_pShadow->SetUpText(a_pFont, a_wszText, fWidth);
     oPair.m_pShadow->m_oText.m_iUnk3C = 0xFF;
     TFLOAT fZ = 0.0f;
     oPair.m_pShadow->SetEnabled(TTRUE);
@@ -215,7 +215,7 @@ void TUnk7F018898::Unk7F019610(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TINT
     m_oVector38.Push(oPair);
 }
 
-void TUnk7F018898::Unk7F0199BC(TINT a_iIndex)
+void TUnk7F018898::SetText(TINT a_iIndex)
 {
     if (a_iIndex == m_iUnk78)
         return;
@@ -240,12 +240,12 @@ void TUnk7F018898::Unk7F0199BC(TINT a_iIndex)
 
 // TUnk7F01C4FC's function at 0x7F019B70 (its class is declared in
 // game/ALetterBoxHudElement.h, with the label).
-TBOOL TUnk7F01C4FC::Unk7F019B70()
+TBOOL TUnk7F01C4FC::IsNotInSequence()
 {
     return AGameStateController::ms_pSingleton->GetUnk()->IsA(&ASSeqState::ms_oClass) == TFALSE;
 }
 
-void *TUnk7F018898::Unk7F019BCC()
+void *TUnk7F018898::IsElementShown()
 {
     return (void *)(TUINT)m_iUnk18;
 }

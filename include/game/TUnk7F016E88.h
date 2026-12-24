@@ -46,9 +46,9 @@ public:
     virtual TBOOL Show();                       // slot 8
     virtual void Hide();                        // slot 9
     virtual void Update(TFLOAT a_fDeltaTime);   // slot 10
-    // Slot 12 (the parent's Unk7F0181B0): shows or hides both pictures.
-    virtual void Unk7F0181B0(TINT a_iUnk);
-    // Slot 13 is the parent's Unk7F019BCC.
+    // Slot 12 (the parent's ShowElement): shows or hides both pictures.
+    virtual void ShowElement(TINT a_iUnk);
+    // Slot 13 is the parent's IsElementShown.
     // Slot 14: the parent's record setter, by value.
     virtual void Unk14(TUnk24 a_oRecord);
     // Slots 15 and 16 set the colour index of the bar and the background.
@@ -61,7 +61,7 @@ public:
     void Unk7F017438(TINT a_iUnk) TSTRIPPED;
 
     // Scales the bar to a_fFraction of its length (fn_7F017674).
-    void Unk7F017674(TFLOAT a_fFraction);
+    void SetBarFraction(TFLOAT a_fFraction);
 
     ANTCharEntity *m_pUnk7C;     // 0x7C
     TUnk7F038C88 *m_pUnk80;      // 0x80: the bar
@@ -76,14 +76,14 @@ public:
     TUnk7F016E88Rect m_oRectA8;     // 0xA8
 };
 
-inline void TUnk7F016E88::Unk7F017438(TINT a_iUnk) { Unk7F0181B0(a_iUnk); }
+inline void TUnk7F016E88::Unk7F017438(TINT a_iUnk) { ShowElement(a_iUnk); }
 
 // The child walk-bars' constructors pass the record and the rectangle through
 // by-value copies, as if through inline setters (game/AFloatHudElement.cpp,
 // game/ACamera.cpp).
 inline void SetRecord(TUnk7F016E88 *a_pBar, TUnk24 a_oRecord)
 {
-    a_pBar->Unk7F018998(a_oRecord);
+    a_pBar->SetHudRecord(a_oRecord);
 }
 
 inline void SetRect(TUnk7F016E88 *a_pBar, TUnk7F016E88Rect a_oRect)

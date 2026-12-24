@@ -98,7 +98,7 @@ TUnk7F059C10::TUnk7F059C10(void *a_pUnk4, void *a_pUnk8)
 // The world matrix of bone a_iBone: the bone's current transform with its
 // position scaled by 0x10, then turned and moved by the owner's rotation and
 // translation.
-void TUnk7F059C10::Unk7F059C54(TINT a_iBone, TMatrix44 &a_rOut)
+void TUnk7F059C10::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut)
 {
     TMatrix44 mBone;
     ((TUnk7F2A40E0 *)m_pUnk2C->m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
@@ -108,13 +108,13 @@ void TUnk7F059C10::Unk7F059C54(TINT a_iBone, TMatrix44 &a_rOut)
     a_rOut.Multiply(mBone);
 }
 
-void TUnk7F059C10::Unk7F059D54(TFLOAT a_fValue)
+void TUnk7F059C10::SetUpMeshOpacity(TFLOAT a_fValue)
 {
     m_pUnk2C->SetUpOpacity();
     m_fUnk28 = a_fValue;
 }
 
-void TUnk7F059C10::Unk7F059D94(TFLOAT a_fValue)
+void TUnk7F059C10::SetMeshOpacity(TFLOAT a_fValue)
 {
     m_pUnk2C->Unk7F05D508(a_fValue);
     m_fUnk28 = a_fValue;
@@ -124,18 +124,18 @@ TUnk80195870::TUnk80195870() {}
 
 TUnk80195870::~TUnk80195870()
 {
-    Unk7F059E74();
+    ClearItems();
     Unk7F05A22C();
 }
 
 // Lets go of every item's slot, then deletes the items.
-void TUnk80195870::Unk7F059E74()
+void TUnk80195870::ClearItems()
 {
     TUnk80195870 *pSingleton = ms_pSingleton;
     T2SList<TUnk80195870Item>::Iterator it;
     T2SList<TUnk80195870Item>::Iterator itEnd;
     for (it = pSingleton->m_oList328.Begin(), itEnd = pSingleton->m_oList328.End(); it != itEnd; it++) {
-        TUnk80195870Entry *pEntry = pSingleton->Unk7F05A2F0(it->m_iKey);
+        TUnk80195870Entry *pEntry = pSingleton->FindEntry(it->m_iKey);
         if (--pEntry->m_sUsers == 0) {
             Unk7F05F410(lbl_801958A0, pEntry->m_iKey);
             pEntry->m_iKey = 0;
@@ -146,9 +146,9 @@ void TUnk80195870::Unk7F059E74()
 }
 
 // Registers a mesh under the model of the given name.
-TBOOL TUnk80195870::Unk7F059F60(const TString8 *a_pName, TUnk7F059C10 *a_pNode)
+TBOOL TUnk80195870::RegisterMesh(const TString8 *a_pName, TUnk7F059C10 *a_pNode)
 {
-    TUnk80195870Entry *pEntry = Unk7F05A23C(*a_pName);
+    TUnk80195870Entry *pEntry = FindOrLoadModel(*a_pName);
     pEntry->m_sUsers++;
     m_oList4.PushBack((T2GenericSList::Node *)a_pNode);
     a_pNode->m_pUnk2C = (AModelInstance *)pEntry->m_iKey;
@@ -156,13 +156,13 @@ TBOOL TUnk80195870::Unk7F059F60(const TString8 *a_pName, TUnk7F059C10 *a_pNode)
 }
 
 // Takes a mesh out of the list and lets go of its model.
-void TUnk80195870::Unk7F059FB8(TUnk7F059C10 *a_pNode)
+void TUnk80195870::RemoveMesh(TUnk7F059C10 *a_pNode)
 {
     T2SList<T2GenericSList::Node>::Iterator it = m_oList4.Begin();
     T2SList<T2GenericSList::Node>::Iterator itEnd = m_oList4.End();
     while (it != itEnd) {
         if ((T2GenericSList::Node *)it == (T2GenericSList::Node *)a_pNode) {
-            TUnk80195870Entry *pEntry = Unk7F05A2F0((TINT)a_pNode->m_pUnk2C);
+            TUnk80195870Entry *pEntry = FindEntry((TINT)a_pNode->m_pUnk2C);
             if (--pEntry->m_sUsers == 0) {
                 TUnk801958A0::ms_pSingleton->Unk7F05F410((TUnk7F05F25C *)pEntry->m_iKey);
                 pEntry->m_iKey = 0;
@@ -176,7 +176,7 @@ void TUnk80195870::Unk7F059FB8(TUnk7F059C10 *a_pNode)
 }
 
 // Updates the models of the listed meshes (and draws the loose ones).
-void TUnk80195870::Unk7F05A07C()
+void TUnk80195870::UpdateMeshes()
 {
     {
         T2SList<T2GenericSList::Node>::Iterator it = m_oList4.Begin();
@@ -221,7 +221,7 @@ void TUnk80195870::Unk7F05A22C()
 
 // Finds the slot of the model with the given name, or takes a free slot and
 // loads the model into it.
-TUnk80195870Entry *TUnk80195870::Unk7F05A23C(const TString8 &a_rName)
+TUnk80195870Entry *TUnk80195870::FindOrLoadModel(const TString8 &a_rName)
 {
     TINT iFree = -1;
     for (TINT i = 0; i < 100; i++) {
@@ -237,7 +237,7 @@ TUnk80195870Entry *TUnk80195870::Unk7F05A23C(const TString8 &a_rName)
     return pEntry;
 }
 
-TUnk80195870Entry *TUnk80195870::Unk7F05A2F0(TINT a_iKey)
+TUnk80195870Entry *TUnk80195870::FindEntry(TINT a_iKey)
 {
     for (TINT i = 0; i < 100; i++) {
         if (m_aEntries[i].m_iKey == a_iKey)
@@ -249,7 +249,7 @@ TUnk80195870Entry *TUnk80195870::Unk7F05A2F0(TINT a_iKey)
 // Marks each placed model visible (0x54) when its first LOD's bounding
 // sphere (turned from the model's z-up frame), placed at the item's
 // position, is inside every plane.
-void TUnk80195870::Unk7F05A320(const TPlane *a_pPlanes, TINT a_iNumPlanes)
+void TUnk80195870::CullItems(const TPlane *a_pPlanes, TINT a_iNumPlanes)
 {
     TVector4 vCentre;
     T2SList<TUnk80195870Item>::Iterator it = m_oList328.Begin();

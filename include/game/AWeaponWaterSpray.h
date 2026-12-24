@@ -19,16 +19,16 @@ public:
     virtual ~AWeaponWaterSpray();
 
     // Inline: emitted after the static initialiser in the original.
-    virtual TINT Unk7F18BA04();
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime) __asm__("fn_7F19CBA0");
-    virtual TBOOL Unk7F18B4BC();
+    virtual TINT GetWeaponType();
+    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F19CBA0");
+    virtual TBOOL IsUnlocked();
     // Starts firing. Its argument is unused, but the sprinkler passes 0.
-    virtual void Unk7F19CAD4(TBOOL a_bUnk);
+    virtual void StartFiring(TBOOL a_bUnk);
 
     // Takes the model by reference: the original moves it into m_oModel.
-    void Unk7F19C988(TRef<AModelInstance> a_refModel, TINT a_iJoint) __asm__("fn_7F19C988");
-    void Unk7F19CB40();
-    void Unk7F19D1F0(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT a_iValue,
+    void SetModel(TRef<AModelInstance> a_refModel, TINT a_iJoint) __asm__("fn_7F19C988");
+    void StopFiring();
+    void FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT a_iValue,
                      const TVector4 &a_rDirection);
 
     AParticleEmitter *m_pUnk10;          // 0x10
@@ -44,7 +44,7 @@ public:
 };
 
 // Free helpers in this unit.
-TINT Unk7F19C7C0(TINT a_iValue) __asm__("fn_7F19C7C0");
-TINT Unk7F19C85C(const TCHAR *a_szName) __asm__("fn_7F19C85C");
+TINT GetSprayColour(TINT a_iValue) __asm__("fn_7F19C7C0");
+TINT GetSprayType(const TCHAR *a_szName) __asm__("fn_7F19C85C");
 
 #endif

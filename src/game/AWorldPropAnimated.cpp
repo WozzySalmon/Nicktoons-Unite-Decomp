@@ -162,7 +162,7 @@ void AWorldPropAnimated::SetPosition(const TVector4 &a_rcPosition)
     AWorldPropAnimated_HashCheck(this, oOld);
 }
 
-TFLOAT AWorldPropAnimated::Unk7F13DC64(const TPString8 &a_rName, TFLOAT a_fSpeed, TBOOL a_bLoop)
+TFLOAT AWorldPropAnimated::PlayNamedAnimation(const TPString8 &a_rName, TFLOAT a_fSpeed, TBOOL a_bLoop)
 {
     if (((const TString8 *)a_rName)->Length() != 0) {
         ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
@@ -193,7 +193,7 @@ static inline TFLOAT AWorldPropAnimated_DistanceSqXZ(const TVector4 &a_rA, const
 void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
-    if (Unk7F13E2B8() == TTRUE) {
+    if (IsPhaseable() == TTRUE) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i <= 3; i++) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
@@ -228,12 +228,12 @@ void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-TINT AWorldPropAnimated::Unk7F13E2B8()
+TINT AWorldPropAnimated::IsPhaseable()
 {
     return m_bPhaseable;
 }
 
-TUnk7F022F6C *AWorldPropAnimated::Unk7F13E2C0(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop)
+TUnk7F022F6C *AWorldPropAnimated::CreateNamedAnimation(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop)
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     TUnk7F022F6C *pAnimation = new TUnk7F022F6C(&lbl_80197624);
@@ -251,7 +251,7 @@ TUnk7F022F6C *AWorldPropAnimated::Unk7F13E2C0(TPString8 a_strName, TFLOAT a_fSpe
     return pAnimation;
 }
 
-TBOOL AWorldPropAnimated::Unk7F13E4D0(TUnk7F022F6C *a_pAnimation)
+TBOOL AWorldPropAnimated::DeleteNamedAnimation(TUnk7F022F6C *a_pAnimation)
 {
     if (m_pAnimD0 && a_pAnimation) {
         m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(a_pAnimation);

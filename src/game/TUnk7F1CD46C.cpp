@@ -64,41 +64,41 @@ void TUnk7F1CD46C::Unk01()
     TUINT32 uiColour = Unk7F211480Colour(pColours->m_afUnkCC[0], pColours->m_afUnkCC[1], pColours->m_afUnkCC[2], 1.0f);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     if (m_iUnk130 == 0) {
-        Unk7F1CB8A8(4);
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x15D), TNULL, &m_pSelf, pFont, 5.0f,
+        RebuildMenu(4);
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15D), TNULL, &m_pSelf, pFont, 5.0f,
                              pColours->m_fUnkB4);
-        m_pMenu->Unk7F210164(0, uiColour, 1);
-        m_pMenu->Unk7F20F5DC(m_wszUnk134, TNULL, &m_pSelf, pFont, pColours->m_fUnkC8, pColours->m_fUnkB4);
-        m_pMenu->Unk7F210164(1, uiColour, 1);
+        m_pMenu->SetEntryColour(0, uiColour, 1);
+        m_pMenu->AddTextEntry(m_wszUnk134, TNULL, &m_pSelf, pFont, pColours->m_fUnkC8, pColours->m_fUnkB4);
+        m_pMenu->SetEntryColour(1, uiColour, 1);
         if (iSound != -1)
             TUnk80195710::ms_pSingleton->Unk7F03A21C(iSound, 1.0f, -1.0f);
     } else if (m_iUnk130 == 2) {
-        Unk7F1CB8A8(3);
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x160), TNULL, &m_pSelf, pFont, -1.0f,
+        RebuildMenu(3);
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x160), TNULL, &m_pSelf, pFont, -1.0f,
                              pColours->m_fUnkB8);
-        m_pMenu->Unk7F210164(0, uiColour, 1);
+        m_pMenu->SetEntryColour(0, uiColour, 1);
         TUnk80195710::ms_pSingleton->Unk7F03A21C(0x25, 1.0f, -1.0f);
     } else {
-        Unk7F1CB8A8(3);
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x15F), TNULL, &m_pSelf, pFont, -1.0f,
+        RebuildMenu(3);
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15F), TNULL, &m_pSelf, pFont, -1.0f,
                              pColours->m_fUnkBC);
-        m_pMenu->Unk7F210164(0, uiColour, 1);
+        m_pMenu->SetEntryColour(0, uiColour, 1);
         if (iSound != -1)
             TUnk80195710::ms_pSingleton->Unk7F03A21C(iSound, 1.0f, -1.0f);
     }
 
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x15A), (void (*)(void *))Unk7F1CDE2C, &m_pSelf,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15A), (void (*)(void *))Unk7F1CDE2C, &m_pSelf,
                          TUnk801956C0::ms_pUnk801956C4, 10.0f, -1.0f)
         ->SetEnabled(TTRUE);
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x11F), (void (*)(void *))Unk7F1CDE1C, &m_pSelf,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x11F), (void (*)(void *))Unk7F1CDE1C, &m_pSelf,
                          TUnk801956C0::ms_pUnk801956C4, -1.0f, -1.0f);
     if (m_iUnk130 == 0)
-        m_pMenu->Unk7F20F970(2, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB4, 50.0f);
+        m_pMenu->LayOut(2, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB4, 50.0f);
     else if (m_iUnk130 == 2)
-        m_pMenu->Unk7F20F970(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB8, 50.0f);
+        m_pMenu->LayOut(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB8, 50.0f);
     else
-        m_pMenu->Unk7F20F970(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkBC, 50.0f);
-    m_pMenu->Unk7F210220(0);
+        m_pMenu->LayOut(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkBC, 50.0f);
+    m_pMenu->Show(0);
     {
         T2GUITransform &rTransform = m_pMenu->m_pUnkC->m_oTransform;
         rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y + pColours->m_fUnkA4);
@@ -109,7 +109,7 @@ void TUnk7F1CD46C::Unk01()
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TUnk801956C0 *pTextFont = TUnk801956C0::ms_pUnk801956CC;
     m_pUnk128 = new TUnk7F20E4B0();
-    m_pUnk128->Unk7F20E544((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));
+    m_pUnk128->SetUpText((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));
     m_pUnk128->Unk11(Unk7F211480Colour(pColours->m_afUnk84[0], pColours->m_afUnk84[1], pColours->m_afUnk84[2], 1.0f));
     m_pUnk128->m_fUnk80 = pColours->m_fUnkAC;
     m_pUnk128->m_fUnk84 = pColours->m_fUnkB0;
@@ -121,7 +121,7 @@ void TUnk7F1CD46C::Unk01()
         rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y - pColours->m_fUnkA8);
     }
     pRoot->AddChildTail(m_pUnk128);
-    Unk7F1CB594(1);
+    SetMenuPaused(1);
     TUnk7F1CAEC0::Unk01();
 }
 
@@ -138,7 +138,7 @@ TBOOL TUnk7F1CD46C::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 
 void TUnk7F1CD46C::Unk08(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
 
     switch (m_iUnk08) {
@@ -167,7 +167,7 @@ void TUnk7F1CD46C::Unk08(TFLOAT a_fDeltaTime)
                 m_pUnk128->m_uiFlags |= 1;
                 m_pUnk128->m_oText.SetAlpha(0.0f);
                 m_pUnk128->Unk14(1, 0, 0);
-                m_pUnk128->Unk7F20E14C(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkA0);
+                m_pUnk128->SetPulseScale(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkA0);
             }
             break;
         case 1:
@@ -175,8 +175,8 @@ void TUnk7F1CD46C::Unk08(TFLOAT a_fDeltaTime)
                 m_iUnk124 = 3;
             break;
         case 3:
-            m_pMenu->Unk7F2102B8(1);
-            Unk7F1CB7D0();
+            m_pMenu->ShowEntries(1);
+            UpdateScrollText();
             {
                 T2GUITransform &rTransform = m_pMenu->m_pUnk68->m_oTransform;
                 rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y - TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkA4);

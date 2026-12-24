@@ -81,7 +81,7 @@ void AShieldCalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
         return;
     TVector4 v = m_vTranslation;
     v.y += m_fUnk174 * lbl_80198384;
-    pEffect->Unk7F1ED9E0(v, a_pOut, a_pUnk);
+    pEffect->Start(v, a_pOut, a_pUnk);
 }
 
 TFLOAT AShieldCalamitous::UnkStrippedNegOne() { return -1.0f; }

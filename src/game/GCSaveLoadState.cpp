@@ -39,7 +39,7 @@ static inline TFLOAT MenuWidth(TFLOAT a_fSpace, TFLOAT a_fFixed)
     return a_fFixed > 0.0f ? a_fFixed : a_fSpace;
 }
 
-void GCSaveLoadState::Unk7F244548(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iSelected,
+void GCSaveLoadState::AskTwo(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iSelected,
                                   TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2)
 {
     const TWCHAR *wszTitle = TNULL;
@@ -58,42 +58,42 @@ void GCSaveLoadState::Unk7F244548(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {
-        m_pMenu->Unk7F20F5DC(wszTitle, TNULL, TNULL, pFont, -1.0f, -1.0f);
-        m_pMenu->Unk7F210164(0, -1, 1);
+        m_pMenu->AddTextEntry(wszTitle, TNULL, TNULL, pFont, -1.0f, -1.0f);
+        m_pMenu->SetEntryColour(0, -1, 1);
         iRow = 1;
     }
-    m_pMenu->Unk7F20F5DC(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
-    m_pMenu->Unk7F210164(iRow, -1, 1);
+    m_pMenu->AddTextEntry(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
+    m_pMenu->SetEntryColour(iRow, -1, 1);
     TUnk801956C0 *pAnswerFont = TUnk801956C0::ms_pUnk801956C4;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);
-        m_pMenu->Unk7F20F5DC(wszName, (void (*)(void *))Unk7F245104, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice1Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(a_iLabel1), (void (*)(void *))Unk7F245104,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel1), (void (*)(void *))Choice1Callback,
                              &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     }
     if (a_iLabel2 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand2, wszName);
-        m_pMenu->Unk7F20F5DC(wszName, (void (*)(void *))Unk7F24512C, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice2Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(a_iLabel2), (void (*)(void *))Unk7F24512C,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel2), (void (*)(void *))Choice2Callback,
                              &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     }
-    m_pMenu->Unk7F20F970(a_iSelected == m_iCommand1 ? 1 : 2, 0.0f, 0.0f, -1.0f, 50.0f);
-    Unk7F2452BC();
+    m_pMenu->LayOut(a_iSelected == m_iCommand1 ? 1 : 2, 0.0f, 0.0f, -1.0f, 50.0f);
+    PlaceMessageBox();
     m_pSKU->m_pUnkA8->m_uiFlags |= 1;
 }
 
 void GCSaveLoadState::Ask2(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iSelected, TINT a_iTitle,
                                   TINT a_iLabel1, TINT a_iLabel2)
 {
-    Unk7F244548(T2Locale::ms_pSingleton->GetString(a_iText), a_iCommand1, a_iCommand2, a_iSelected, a_iTitle,
+    AskTwo(T2Locale::ms_pSingleton->GetString(a_iText), a_iCommand1, a_iCommand2, a_iSelected, a_iTitle,
                 a_iLabel1, a_iLabel2);
 }
 
-void GCSaveLoadState::Unk7F244880(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
+void GCSaveLoadState::AskThree(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
                                   TINT a_iSelected, TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2, TINT a_iLabel3)
 {
     const TWCHAR *wszTitle = TNULL;
@@ -112,51 +112,51 @@ void GCSaveLoadState::Unk7F244880(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {
-        m_pMenu->Unk7F20F5DC(wszTitle, TNULL, TNULL, pFont, -1.0f, -1.0f);
-        m_pMenu->Unk7F210164(0, -1, 1);
+        m_pMenu->AddTextEntry(wszTitle, TNULL, TNULL, pFont, -1.0f, -1.0f);
+        m_pMenu->SetEntryColour(0, -1, 1);
         iRow = 1;
     }
-    m_pMenu->Unk7F20F5DC(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
-    m_pMenu->Unk7F210164(iRow, -1, 1);
+    m_pMenu->AddTextEntry(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
+    m_pMenu->SetEntryColour(iRow, -1, 1);
     TUnk801956C0 *pAnswerFont = TUnk801956C0::ms_pUnk801956C4;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);
-        m_pMenu->Unk7F20F5DC(wszName, (void (*)(void *))Unk7F245104, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice1Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(a_iLabel1), (void (*)(void *))Unk7F245104,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel1), (void (*)(void *))Choice1Callback,
                              &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     }
     if (a_iLabel2 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand2, wszName);
-        m_pMenu->Unk7F20F5DC(wszName, (void (*)(void *))Unk7F24512C, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice2Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(a_iLabel2), (void (*)(void *))Unk7F24512C,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel2), (void (*)(void *))Choice2Callback,
                              &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     }
     if (a_iLabel3 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand3, wszName);
-        m_pMenu->Unk7F20F5DC(wszName, (void (*)(void *))Unk7F245154, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice3Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(a_iLabel3), (void (*)(void *))Unk7F245154,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel3), (void (*)(void *))Choice3Callback,
                              &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     }
-    m_pMenu->Unk7F20F970(a_iSelected == m_iCommand1 ? 1 : (a_iSelected == m_iCommand2 ? 2 : 3), 0.0f, 0.0f,
+    m_pMenu->LayOut(a_iSelected == m_iCommand1 ? 1 : (a_iSelected == m_iCommand2 ? 2 : 3), 0.0f, 0.0f,
                          -1.0f, 50.0f);
-    Unk7F2452BC();
+    PlaceMessageBox();
     m_pSKU->m_pUnkA8->m_uiFlags |= 1;
 }
 
 void GCSaveLoadState::Ask3(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
                                   TINT a_iSelected, TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2, TINT a_iLabel3)
 {
-    Unk7F244880(T2Locale::ms_pSingleton->GetString(a_iText), a_iCommand1, a_iCommand2, a_iCommand3, a_iSelected,
+    AskThree(T2Locale::ms_pSingleton->GetString(a_iText), a_iCommand1, a_iCommand2, a_iCommand3, a_iSelected,
                 a_iTitle, a_iLabel1, a_iLabel2, a_iLabel3);
 }
 
-void GCSaveLoadState::Unk7F244C64(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
+void GCSaveLoadState::AskFour(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
                                   TINT a_iCommand4, TINT a_iSelected, TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2,
                                   TINT a_iLabel3, TINT a_iLabel4)
 {
@@ -178,50 +178,50 @@ void GCSaveLoadState::Unk7F244C64(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {
-        m_pMenu->Unk7F20F5DC(wszTitle, TNULL, TNULL, pFont, -1.0f, -1.0f);
-        m_pMenu->Unk7F210164(0, -1, 1);
+        m_pMenu->AddTextEntry(wszTitle, TNULL, TNULL, pFont, -1.0f, -1.0f);
+        m_pMenu->SetEntryColour(0, -1, 1);
         iRow = 1;
     }
-    m_pMenu->Unk7F20F5DC(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
-    m_pMenu->Unk7F210164(iRow, -1, 1);
+    m_pMenu->AddTextEntry(a_wszText, TNULL, TNULL, pFont, -1.0f, -1.0f);
+    m_pMenu->SetEntryColour(iRow, -1, 1);
     TUnk801956C0 *pAnswerFont = TUnk801956C0::ms_pUnk801956C4;
     if (a_iLabel1 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand1, wszName);
-        m_pMenu->Unk7F20F5DC(wszName, (void (*)(void *))Unk7F245104, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice1Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(a_iLabel1), (void (*)(void *))Unk7F245104,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel1), (void (*)(void *))Choice1Callback,
                              &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     }
     if (a_iLabel2 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand2, wszName);
-        m_pMenu->Unk7F20F5DC(wszName, (void (*)(void *))Unk7F24512C, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice2Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(a_iLabel2), (void (*)(void *))Unk7F24512C,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel2), (void (*)(void *))Choice2Callback,
                              &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     }
     if (a_iLabel3 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand3, wszName);
-        m_pMenu->Unk7F20F5DC(wszName, (void (*)(void *))Unk7F245154, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice3Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(a_iLabel3), (void (*)(void *))Unk7F245154,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel3), (void (*)(void *))Choice3Callback,
                              &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     }
     if (a_iLabel4 == -1) {
         const TWCHAR *wszName = TNULL;
         g_pInputMapManager->GetCommandLocalisedName(m_iCommand4, wszName);
-        m_pMenu->Unk7F20F5DC(wszName, (void (*)(void *))Unk7F24517C, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(wszName, (void (*)(void *))Choice4Callback, &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     } else {
-        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(a_iLabel4), (void (*)(void *))Unk7F24517C,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(a_iLabel4), (void (*)(void *))Choice4Callback,
                              &m_pSelf, pAnswerFont, -1.0f, -1.0f);
     }
-    m_pMenu->Unk7F20F970(a_iSelected == m_iCommand1
+    m_pMenu->LayOut(a_iSelected == m_iCommand1
                              ? 1
                              : (a_iSelected == m_iCommand2 ? 2 : (a_iSelected == m_iCommand3 ? 3 : 4)),
                          0.0f, 0.0f, -1.0f, 50.0f);
-    Unk7F2452BC();
+    PlaceMessageBox();
     m_pSKU->m_pUnkA8->m_uiFlags |= 1;
 }
 
@@ -229,29 +229,29 @@ void GCSaveLoadState::Ask4(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TIN
                                   TINT a_iCommand4, TINT a_iSelected, TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2,
                                   TINT a_iLabel3, TINT a_iLabel4)
 {
-    Unk7F244C64(T2Locale::ms_pSingleton->GetString(a_iText), a_iCommand1, a_iCommand2, a_iCommand3, a_iCommand4,
+    AskFour(T2Locale::ms_pSingleton->GetString(a_iText), a_iCommand1, a_iCommand2, a_iCommand3, a_iCommand4,
                 a_iSelected, a_iTitle, a_iLabel1, a_iLabel2, a_iLabel3, a_iLabel4);
 }
 
-void GCSaveLoadState::Unk7F245104(GCSaveLoadState **a_ppState)
+void GCSaveLoadState::Choice1Callback(GCSaveLoadState **a_ppState)
 {
     (*a_ppState)->m_iChoice = 1;
     (*a_ppState)->m_pSKU->m_pUnkA8->m_uiFlags &= ~1;
 }
 
-void GCSaveLoadState::Unk7F24512C(GCSaveLoadState **a_ppState)
+void GCSaveLoadState::Choice2Callback(GCSaveLoadState **a_ppState)
 {
     (*a_ppState)->m_iChoice = 2;
     (*a_ppState)->m_pSKU->m_pUnkA8->m_uiFlags &= ~1;
 }
 
-void GCSaveLoadState::Unk7F245154(GCSaveLoadState **a_ppState)
+void GCSaveLoadState::Choice3Callback(GCSaveLoadState **a_ppState)
 {
     (*a_ppState)->m_iChoice = 3;
     (*a_ppState)->m_pSKU->m_pUnkA8->m_uiFlags &= ~1;
 }
 
-void GCSaveLoadState::Unk7F24517C(GCSaveLoadState **a_ppState)
+void GCSaveLoadState::Choice4Callback(GCSaveLoadState **a_ppState)
 {
     (*a_ppState)->m_iChoice = 4;
     (*a_ppState)->m_pSKU->m_pUnkA8->m_uiFlags &= ~1;
@@ -260,7 +260,7 @@ void GCSaveLoadState::Unk7F24517C(GCSaveLoadState **a_ppState)
 GCSaveLoadState *GCSaveLoadState::Unk27(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu)
-        m_pMenu->Unk7F20FE48(a_fDeltaTime);
+        m_pMenu->Update(a_fDeltaTime);
     return TNULL;
 }
 
@@ -271,12 +271,12 @@ TBOOL GCSaveLoadState::ProcessCommand(TINT a_iCommand, const TInputInterface::In
     return TFALSE;
 }
 
-TBOOL GCSaveLoadState::Unk7F24521C()
+TBOOL GCSaveLoadState::IsResetPressed()
 {
     return TUnk80196104::ms_pSingleton->Unk7F2AF814(1);
 }
 
-void GCSaveLoadState::Unk7F245244()
+void GCSaveLoadState::DeleteMenu()
 {
     if (m_pSKU->m_pUnkA8)
         m_pSKU->m_pUnkA8->RemoveFromParent();
@@ -286,7 +286,7 @@ void GCSaveLoadState::Unk7F245244()
     }
 }
 
-void GCSaveLoadState::Unk7F2452BC()
+void GCSaveLoadState::PlaceMessageBox()
 {
     if (m_pSKU && m_pSKU->m_pUnkA8) {
         m_pSKU->m_pUnkA8->m_oTransform.SetIdentity();

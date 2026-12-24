@@ -71,9 +71,9 @@ public:
     TUnk7F05A510Node() : m_pUnk08(TNULL), m_iUnk18(0), m_iUnk1C(0) {}
 
     // Sets the record up from a library entry (fn_7F05AB00).
-    void Unk7F05AB00(const void *a_pEntry);
+    void SetUp(const void *a_pEntry);
     // Lets the texture go and clears the name (fn_7F05AB6C).
-    void Unk7F05AB6C();
+    void Release();
 
     void *m_pUnk08;      // 0x8: the texture library's entry
     TString8 m_oName;    // 0xC
@@ -127,11 +127,11 @@ TUnk7F05A498::TUnk7F05A498()
 
 TUnk7F05A498::~TUnk7F05A498()
 {
-    Unk7F05A8E0();
+    DeleteFreeRecords();
 }
 
 // Finds the record of the texture with a name (TNULL if there is none).
-TUnk7F05A510 *TUnk7F05A498::Unk7F05A510(const TCHAR *a_szName)
+TUnk7F05A510 *TUnk7F05A498::FindTexture(const TCHAR *a_szName)
 {
     if (TStringManager::String8Length(a_szName) <= 0)
         return TNULL;
@@ -145,26 +145,26 @@ TUnk7F05A510 *TUnk7F05A498::Unk7F05A510(const TCHAR *a_szName)
 }
 
 // Loads a texture library file and registers its textures.
-TINT TUnk7F05A498::Unk7F05A5E4(const TCHAR *a_szName)
+TINT TUnk7F05A498::LoadLibrary(const TCHAR *a_szName)
 {
     TTRB *pTRB = new TTRB;
     pTRB->Load(a_szName, 0);
-    return (TINT)Unk7F05A644(pTRB);
+    return (TINT)RegisterLibrary(pTRB);
 }
 
 // Registers every texture of a loaded library as a record.
-void *TUnk7F05A498::Unk7F05A644(TTRB *a_pTRB)
+void *TUnk7F05A498::RegisterLibrary(TTRB *a_pTRB)
 {
     TTextureTable *pTable = (TTextureTable *)a_pTRB->GetSymbolAddress("TTL");
     TTextureLibrary *pLibrary = new TTextureLibrary(a_pTRB);
     m_oLibraries.PushBack(pLibrary);
     for (TINT i = 0; i < pTable->m_iCount; i++) {
         TTextureEntry *pEntry = &pTable->m_pEntries[i];
-        if (Unk7F05A510(pEntry->GetName()) == TNULL) {
+        if (FindTexture(pEntry->GetName()) == TNULL) {
             if (m_oFree.IsEmpty())
                 TDebug_FinalPrintf("out of ATextureLibraryManager::AT2TextureNodes\n");
             TUnk7F05A510Node *pNode = m_oFree.PopBack();
-            pNode->Unk7F05AB00(pEntry);
+            pNode->SetUp(pEntry);
             m_oActive.PushBack(pNode);
             pLibrary->m_oRecords.Unk7F05A9F0(&pNode);
             pNode->m_iUnk18++;
@@ -174,14 +174,14 @@ void *TUnk7F05A498::Unk7F05A644(TTRB *a_pTRB)
 }
 
 // Unloads a library: its records go back to the free list.
-void TUnk7F05A498::Unk7F05A778(TINT a_iLibrary)
+void TUnk7F05A498::UnloadLibrary(TINT a_iLibrary)
 {
     TTextureLibrary *pLibrary = (TTextureLibrary *)a_iLibrary;
     for (TINT i = 0; i < pLibrary->m_oRecords.Unk7F05AA38(); i++) {
         TUnk7F05A510Node *pNode = *(TUnk7F05A510Node **)pLibrary->m_oRecords.Unk7F05AA40(i);
         pNode->m_iUnk18--;
         pNode->Remove();
-        pNode->Unk7F05AB6C();
+        pNode->Release();
         m_oFree.PushBack(pNode);
     }
     if (pLibrary->m_pTRB)
@@ -198,12 +198,12 @@ void TUnk7F05A498::Init()
         m_oFree.PushBack(new TUnk7F05A510Node);
 }
 
-void TUnk7F05A498::Unk7F05A8E0()
+void TUnk7F05A498::DeleteFreeRecords()
 {
     m_oFree.DeleteAll();
 }
 
-inline void TUnk7F05A510Node::Unk7F05AB00(const void *a_pEntry)
+inline void TUnk7F05A510Node::SetUp(const void *a_pEntry)
 {
     TUnk7F060D94 *pWrapper = new TUnk7F060D94;
     m_pUnk08 = pWrapper;
@@ -212,7 +212,7 @@ inline void TUnk7F05A510Node::Unk7F05AB00(const void *a_pEntry)
     m_iUnk1C = ((TUnk7F060D94 *)m_pUnk08)->m_iUnk4;
 }
 
-inline void TUnk7F05A510Node::Unk7F05AB6C()
+inline void TUnk7F05A510Node::Release()
 {
     m_iUnk1C = 0;
     ((TUnk7F060D94 *)m_pUnk08)->Destroy();

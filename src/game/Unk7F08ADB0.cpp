@@ -53,7 +53,7 @@ void TUnk7F08ADB0::Unk8()
 
 void TUnk7F08ADB0::Unk7(TFLOAT a_fDeltaTime)
 {
-    m_oCurve.Unk7F1F6ED4(a_fDeltaTime);
+    m_oCurve.Update(a_fDeltaTime);
 }
 
 void TUnk7F08ADB0::SetUnk18(TINT a_iUnk)

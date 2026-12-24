@@ -65,7 +65,7 @@ void APropWater::Create(const TVector4 &a_rcPosition, const TVector4 &a_rcColour
     UpdateRadius();
     TString8 sName((T2Allocator *)TNULL);
     sName = a_szName;
-    TUnk80195870::ms_pSingleton->Unk7F059F60(&sName, pModel);
+    TUnk80195870::ms_pSingleton->RegisterMesh(&sName, pModel);
     if (pModel->m_pUnk2C->HasFXMaterial() == 1)
         pModel->m_pUnk2C->Unk7F05CEC8(0, 0);
     SetLevel(a_iLevel);
@@ -119,13 +119,13 @@ void APropWater::Tick(TFLOAT a_fDelta)
     if (m_iUnk160 == 0) {
         if (m_ucUnkB8 & 0x10) {
             if (m_oUnkD0.GetModel()->HasFXMaterial() == 1) {
-                m_oUnk164.Unk7F1F6ED4(a_fDelta);
+                m_oUnk164.Update(a_fDelta);
                 m_oUnkD0.GetModel()->SetFXMeshValues(m_oUnk164.m_fUnk0, 0, m_oUnk164.GetUnk4(), 0);
             }
             for (TINT i = 0; i < 3; i++) {
                 if (m_aRef178[i]) {
                     if (m_aRef178[i]->HasFXMaterial() == 1) {
-                        m_aUnk184[i].Unk7F1F6ED4(a_fDelta);
+                        m_aUnk184[i].Update(a_fDelta);
                         m_aRef178[i]->SetFXMeshValues(m_aUnk184[i].m_fUnk0, 0, m_aUnk184[i].GetUnk4(), 0);
                     }
                 }

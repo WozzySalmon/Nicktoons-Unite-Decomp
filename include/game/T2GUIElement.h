@@ -60,8 +60,8 @@ public:
     void SetTransform(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
     // The transform from the element's own coordinates to the screen's
     // (OpenBarnyard's GetScreenTransform and GetInvScreenTransform).
-    void Unk7F2ACABC(T2GUITransform &a_rOutTransform);
-    void Unk7F2ACF88(T2GUITransform &a_rOutTransform);
+    void GetScreenTransform(T2GUITransform &a_rOutTransform);
+    void GetInvScreenTransform(T2GUITransform &a_rOutTransform);
     // Inline: AGameState::SetColourIndex loads the element once and shares
     // the store.
     void SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet) TSTRIPPED;
@@ -215,7 +215,7 @@ public:
     virtual void Unk19(TFLOAT a_fWidth) {}
 
     // Links the element into a_pOther's ring, after it.
-    void Unk7F038C40(TUnk7F038B90 *a_pOther);
+    void LinkAfter(TUnk7F038B90 *a_pOther);
 
     TUnk7F038B90 *m_pUnk4C;  // 0x4C: the next in the ring (the element itself at first)
     TUnk7F038B90 *m_pUnk50;  // 0x50: the previous one
@@ -232,10 +232,10 @@ public:
     TUnk7F03800C();
     virtual ~TUnk7F03800C();
 
-    void Unk7F038488();
+    void DestroyPictures();
     // Loads the texture library "data/matlibs/<a_szName>.ttl" into 0x4C
     // (with lbl_80195708 set, which nothing does, "<name>16<ext>.ttl").
-    void Unk7F038550(const TCHAR *a_szName);
+    void LoadLibrary(const TCHAR *a_szName);
     // a_szName is a texture name ("bkg_...").
     void SetTexture(const TCHAR *a_szName);
 

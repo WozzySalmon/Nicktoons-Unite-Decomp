@@ -24,7 +24,7 @@ ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh()
 ANTWorldEntityStaticMesh::~ANTWorldEntityStaticMesh()
 {
     if (m_oUnkD0.Unk2C())
-        TUnk80195870::ms_pSingleton->Unk7F059FB8(&m_oUnkD0);
+        TUnk80195870::ms_pSingleton->RemoveMesh(&m_oUnkD0);
 }
 
 ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh(const TPString8 &a_rName)
@@ -32,7 +32,7 @@ ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh(const TPString8 &a_rName)
 {
     TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
     const TString8 *pName = a_rName.GetPtr() ? &a_rName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
-    pManager->Unk7F059F60(pName, &m_oUnkD0);
+    pManager->RegisterMesh(pName, &m_oUnkD0);
     ANTWorldEntityStaticMesh::SetVisible(1);
 }
 
@@ -44,7 +44,7 @@ void ANTWorldEntityStaticMesh::ProcessParams(AEntityParams *a_pProperties)
     if (a_pProperties->Unk7F069F8C(oModel, "Model")) {
         const TString8 *pName = oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty;
         if (pName->Length() > 0) {
-            TUnk80195870::ms_pSingleton->Unk7F059F60(oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty, &m_oUnkD0);
+            TUnk80195870::ms_pSingleton->RegisterMesh(oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty, &m_oUnkD0);
             SetVisible(1);
         }
     }

@@ -174,8 +174,8 @@ void AGhost::Reset(TINT a_iUnk)
     }
 
     if (m_pUnk400 != TNULL) {
-        m_pUnk400->Unk7F18B490(a_iUnk);
-        m_pUnk400->Unk7F18B468()->SetOpacity(1.0f);
+        m_pUnk400->SetVisible(a_iUnk);
+        m_pUnk400->GetModel()->SetOpacity(1.0f);
         if (a_iUnk != 0)
             UpdateAttachments();
     }
@@ -304,7 +304,7 @@ void AGhost::UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     AEnemy::UpdateDeathFade(a_fUnk1, a_fUnk2);
     if (m_pUnk400 != TNULL) {
-        AModelInstance *pModel = m_pUnk400->Unk7F18B468();
+        AModelInstance *pModel = m_pUnk400->GetModel();
         pModel->SetOpacity(1.0f - a_fUnk1 / a_fUnk2);
     }
 }
@@ -319,8 +319,8 @@ void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
         }
         ANTCharEntity *pChar = GHOST_CHAR;
         if (m_pUnk400 != TNULL) {
-            m_pUnk400->Unk7F18B490(1);
-            m_pUnk400->Unk7F18B468()->SetOpacity(1.0f);
+            m_pUnk400->SetVisible(1);
+            m_pUnk400->GetModel()->SetOpacity(1.0f);
         }
         SetGhostState(3);
         GHOST_CHAR->SetVisible(1);
@@ -431,16 +431,16 @@ void AGhost::SetPhased(TINT a_iUnk)
     ANTCharEntity *pChar = GHOST_CHAR;
     if (a_iUnk) {
         if (m_pUnk400) {
-            m_pUnk400->Unk7F18B490(TTRUE);
-            m_pUnk400->Unk7F1940D4(TTRUE);
+            m_pUnk400->SetVisible(TTRUE);
+            m_pUnk400->SetGhostly(TTRUE);
         }
         GHOST_CHAR->Unk7F07F5BC(1);
         pChar->m_pUnk20->m_iUnk38 = 0x10;
         pChar->m_iUnk24 = 0x50;
     } else {
         if (m_pUnk400) {
-            m_pUnk400->Unk7F18B490(TTRUE);
-            m_pUnk400->Unk7F1940D4(TFALSE);
+            m_pUnk400->SetVisible(TTRUE);
+            m_pUnk400->SetGhostly(TFALSE);
         }
         GHOST_CHAR->Unk7F07F5BC(0);
         GHOST_CHAR->Unk7F07F678(0);
@@ -506,7 +506,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
         rComponents.m_pMotor->Unk37(0);
         TClass *pClass = &AZombieBase::ms_oClass;
         if (pTarget->GetClass()->IsA(pClass)) {
-            static_cast<AZombieBase *>(pTarget)->Unk7F1A54C0(pChar);
+            static_cast<AZombieBase *>(pTarget)->SetGhost(pChar);
             pTarget->SetState(2, -1.0f);
             rComponents.m_pBehaviour->SelectSchedule();
         }
@@ -528,7 +528,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
         pChar->m_pAnimD0->KillAllAnimations();
         GHOST_CHAR->SetVisible(0);
         if (m_pUnk400 != TNULL)
-            m_pUnk400->Unk7F18B490(0);
+            m_pUnk400->SetVisible(0);
         for (TUINT i = 0; i <= 3; i++)
             TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->Unk8();
         break;
@@ -538,8 +538,8 @@ void AGhost::SetGhostState(TINT a_iUnk)
         GHOST_CHAR->Unk7F07F5BC(0);
         GHOST_CHAR->Unk7F07F678(0);
         if (m_pUnk400 != TNULL) {
-            m_pUnk400->Unk7F18B490(1);
-            m_pUnk400->Unk7F1940D4(0);
+            m_pUnk400->SetVisible(1);
+            m_pUnk400->SetGhostly(0);
         }
         break;
     }
@@ -564,7 +564,7 @@ TBOOL AGhost::MatchTargetPhase()
 void AGhost::UpdateScale(TFLOAT a_fDeltaTime)
 {
     GHOST_CHAR->ANTCharEntity::UpdateScale(a_fDeltaTime);
-    AModelInstance *pModel = m_pUnk400->Unk7F18B468();
+    AModelInstance *pModel = m_pUnk400->GetModel();
     TFLOAT fScale = GHOST_CHAR->m_fUnk240;
     pModel->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
 }
@@ -573,13 +573,13 @@ void AGhost::PutInPoofer()
 {
     AEnemy::PutInPoofer();
     if (m_pUnk3B8 != TNULL)
-        m_pUnk400->Unk7F18B490(0);
+        m_pUnk400->SetVisible(0);
 }
 
 void AGhost::ReleaseFromPoofer()
 {
     if (m_pUnk3B8 != TNULL)
-        m_pUnk400->Unk7F18B490(1);
+        m_pUnk400->SetVisible(1);
     AEnemy::ReleaseFromPoofer();
 }
 
@@ -834,7 +834,7 @@ void AGhost::StartRibbon()
         m_pUnk460->Unk7F22B778(4, TTRUE);
         TFLOAT fHalf = 0.5f;
         m_pUnk460->SetLifetime(fHalf);
-        m_pUnk460->Unk7F2298EC(m_pUnk400->Unk7F18B468(), m_iUnk41C);
+        m_pUnk460->Unk7F2298EC(m_pUnk400->GetModel(), m_iUnk41C);
         m_pUnk460->m_fUnk64 = m_fUnk424 * fHalf;
         m_pUnk460->Unk7F229B7C(1.0f / 60.0f);
         m_pUnk460->Unk7F229B84(TTRUE, TTRUE);

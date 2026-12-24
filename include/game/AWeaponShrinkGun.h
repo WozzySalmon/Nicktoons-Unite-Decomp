@@ -15,12 +15,12 @@ public:
     AWeaponShrinkGun();
     virtual ~AWeaponShrinkGun(); // fn_7F19A8D4
 
-    virtual TINT Unk7F18BA04();
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk);
-    void Unk7F19AF24();
-    void Unk7F19AFD8(TVector4 &a_rVec);
-    void Unk7F19B168();
+    virtual TINT GetWeaponType();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk);
+    void GetMaxTargets();
+    void GetAimDirection(TVector4 &a_rVec);
+    void StopRays();
     // TTRUE while the first aiming effect is active (AJimmy's slot 25).
     // TSTRIPPED: this unit writes every inline member; the original has no
     // copy of this one.
@@ -36,7 +36,7 @@ public:
 inline TBOOL AWeaponShrinkGun::IsAiming() const { return m_aUnk10[0].IsAiming(); }
 
 // Defined inline: the original emits this copy after the static initialiser.
-inline TINT AWeaponShrinkGun::Unk7F18BA04() { return 9; }
+inline TINT AWeaponShrinkGun::GetWeaponType() { return 9; }
 
 // lbl_801958A0 is a pointer to the model manager at AApplication+0x40.
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");

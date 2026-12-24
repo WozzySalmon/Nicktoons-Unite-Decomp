@@ -24,7 +24,7 @@ TFLOAT TUnk7F1F6E64::GetUnkC() const
     return m_fUnkC;
 }
 
-void TUnk7F1F6E64::Unk7F1F6ED4(TFLOAT a_fDelta)
+void TUnk7F1F6E64::Update(TFLOAT a_fDelta)
 {
     if (m_fUnkC != 0.0f) {
         m_fUnk0 = m_fUnkC * a_fDelta + m_fUnk0;

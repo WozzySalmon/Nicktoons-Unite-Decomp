@@ -51,11 +51,11 @@ TUnk7F1C976C::~TUnk7F1C976C()
 void TUnk7F1C976C::Unk01()
 {
     TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
-    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x173));
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x173));
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
-    TUnk7F038B90 *pEntry = m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x162),
+    TUnk7F038B90 *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162),
                                                 (void (*)(void *))Unk7F1C9F70, &m_pSelf, pFont, -1.0f, -1.0f);
-    m_pMenu->Unk7F210164(0,
+    m_pMenu->SetEntryColour(0,
                          (TINT)(pColours->m_afUnk128[0] * 255.0f) << 24 | (TINT)(pColours->m_afUnk128[1] * 255.0f) << 16 |
                              (TINT)(pColours->m_afUnk128[2] * 255.0f) << 8 | 0xFF,
                          1);
@@ -87,7 +87,7 @@ void TUnk7F1C976C::Unk01()
     TFLOAT fMin = 0.0f;
     TFLOAT fY = fRowH + TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkE0 - fEntryH + fPicH;
     fY = TMath::Max(fMin, fY);
-    m_pMenu->Unk7F20F970(0, fMin, fY, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkE4, pColours->m_fUnk164);
+    m_pMenu->LayOut(0, fMin, fY, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkE4, pColours->m_fUnk164);
     TFLOAT fMenuW, fMenuH;
     m_pMenu->m_pUnkC->GetDimensions(fMenuW, fMenuH);
     m_pUnk128->SetDimensions(fMenuW * pColours->m_fUnk144, fEntryH);
@@ -95,15 +95,15 @@ void TUnk7F1C976C::Unk01()
     m_pMenu->m_pUnkC->AddChildTail(m_pUnk124);
     T2GUITransform &rRow = m_pUnk124->m_oTransform;
     rRow.SetTranslation(rRow.m_aVectors[2].x, rRow.m_aVectors[2].y + pColours->m_fUnk16C);
-    Unk7F1CB490(1);
-    Unk7F1CB594(1);
+    SetMenuMusic(1);
+    SetMenuPaused(1);
     m_iUnk118 = 3;
     T2GUITransform &rMenu = m_pMenu->m_pUnkC->m_oTransform;
     rMenu.SetTranslation(rMenu.m_aVectors[2].x, rMenu.m_aVectors[2].y + pColours->m_fUnk148);
-    m_pMenu->Unk7F21038C(-pColours->m_fUnk15C);
+    m_pMenu->MoveHint(-pColours->m_fUnk15C);
     TUINT32 uiTitle = (TINT)(pColours->m_afUnk150[0] * 255.0f) << 24 | (TINT)(pColours->m_afUnk150[1] * 255.0f) << 16 |
                       (TINT)(pColours->m_afUnk150[2] * 255.0f) << 8 | 0xFF;
-    m_pMenu->Unk7F210674(T2Locale::ms_pSingleton->GetString(0x172), uiTitle, pColours->m_fUnk160);
+    m_pMenu->SetSubtitle(T2Locale::ms_pSingleton->GetString(0x172), uiTitle, pColours->m_fUnk160);
     m_pMenu->m_pUnkC->m_iUnkB0 = 1;
     TUnk7F1CAEC0::Unk01();
     if (m_pMenu->m_pUnk68)
@@ -125,7 +125,7 @@ TBOOL TUnk7F1C976C::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 
 void TUnk7F1C976C::Unk08(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
     if (m_iUnk08 == 0) {
         ASoundManager::ms_pSingleton->Reset();

@@ -23,7 +23,7 @@ APickupDamageBoost::APickupDamageBoost()
     for (TINT i = 0; i <= 2; i++) {
         TString8 oName("damageboostrays");
         TString8 oName2("damageboostrays");
-        m_aUnk250[i].Unk7F149F30(
+        m_aUnk250[i].Create(
             oName, oName2, lbl_801984D0 * 0.1f, lbl_801984D0 * -0.12f,
             (TFLOAT)i * (1.0f / 3.0f));
     }
@@ -43,7 +43,7 @@ void APickupDamageBoost::Tick(TFLOAT a_fDeltaTime)
     m_mUnk3D0.GetTranslation() = m_vTranslation;
     for (TINT i = 0; i <= 2; i++) {
         TMatrix44 oMatrix = m_mUnk3D0;
-        m_aUnk250[i].Unk7F14A250(oMatrix, a_fDeltaTime);
+        m_aUnk250[i].Update(oMatrix, a_fDeltaTime);
     }
     if (m_pUnk410)
         m_pUnk410->m_vPosition = m_vTranslation;
@@ -58,7 +58,7 @@ void APickupDamageBoost::Activate()
 {
     APickupSphere::Activate();
     for (TINT i = 0; i < 3; i++)
-        m_aUnk250[i].Unk7F14A1F0(1);
+        m_aUnk250[i].SetVisible(1);
     if (m_ucUnkB8 & 0x10) {
         m_pUnk410 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
@@ -70,7 +70,7 @@ void APickupDamageBoost::Deactivate()
     APickupSphere::Deactivate();
     TINT i;
     for (i = 0; i < 3; i++)
-        m_aUnk250[i].Unk7F14A1F0(0);
+        m_aUnk250[i].SetVisible(0);
     if (m_pUnk410) {
         m_pUnk410->StopEmitting(0, 1);
         m_pUnk410 = TNULL;
@@ -83,7 +83,7 @@ void APickupDamageBoost::SetPosition(const TVector4 &a_rcPosition)
     m_mUnk3D0.GetTranslation() = m_vTranslation;
     for (TINT i = 0; i <= 2; i++) {
         TMatrix44 oMatrix = m_mUnk3D0;
-        m_aUnk250[i].Unk7F14A35C(oMatrix);
+        m_aUnk250[i].PlaceModels(oMatrix);
     }
     if (m_pUnk410)
         m_pUnk410->m_vPosition = m_vTranslation;
@@ -94,7 +94,7 @@ void APickupDamageBoost::PreRenderUpdate()
     APickupSphere::PreRenderUpdate();
     if (m_ucUnkB8 & 0x10) {
         for (TINT i = 0; i < 3; i++)
-            m_aUnk250[i].Unk7F14A4E4();
+            m_aUnk250[i].UpdateBillboards();
     }
 }
 
@@ -118,11 +118,11 @@ void APickupDamageBoost::SetPickupFrozen(TINT a_iUnk)
     TBOOL bUnk = (m_iUnk130 != 4 && m_iUnk130 != 1);
     if (bUnk) {
         for (TINT i = 0; i < 3; i++)
-            m_aUnk250[i].Unk7F14A1F0(a_iUnk ^ 1);
+            m_aUnk250[i].SetVisible(a_iUnk ^ 1);
         if (a_iUnk != 0) {
             if (m_ucUnkB8 & 0x10) {
                 for (TINT i = 0; i < 3; i++)
-                    m_aUnk250[i].Unk7F14A1F0(0);
+                    m_aUnk250[i].SetVisible(0);
                 if (m_pUnk410) {
                     m_pUnk410->StopEmitting(0, 1);
                     m_pUnk410 = TNULL;
@@ -130,7 +130,7 @@ void APickupDamageBoost::SetPickupFrozen(TINT a_iUnk)
             }
         } else if (m_ucUnkB8 & 0x10) {
             for (TINT i = 0; i < 3; i++)
-                m_aUnk250[i].Unk7F14A1F0(1);
+                m_aUnk250[i].SetVisible(1);
             if (!m_pUnk410) {
                 m_pUnk410 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);

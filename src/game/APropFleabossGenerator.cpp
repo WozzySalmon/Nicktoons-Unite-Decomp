@@ -171,19 +171,19 @@ void APropFleabossGenerator::Tick(TFLOAT a_fDeltaTime)
 
     if (m_oUnk110) {
         TUnk7F1F6E64 *pUnk = &m_oUnk13C;
-        pUnk->TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
+        pUnk->TUnk7F1F6E64::Update(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk110;
         pModel->SetFXMeshValues(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
     }
     if (m_oUnk114) {
         TUnk7F1F6E64 *pUnk = &m_oUnk150;
-        pUnk->TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
+        pUnk->TUnk7F1F6E64::Update(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk114;
         pModel->SetFXMeshValues(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
     }
     if (m_oUnk128) {
         TUnk7F1F6E64 *pUnk = &m_oUnk164;
-        pUnk->TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
+        pUnk->TUnk7F1F6E64::Update(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk128;
         pModel->SetFXMeshValues(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
     }

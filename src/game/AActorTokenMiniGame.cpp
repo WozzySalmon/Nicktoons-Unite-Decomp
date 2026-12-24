@@ -204,7 +204,7 @@ void AActorTokenMiniGame::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_
     ShowDialog(m_iUnk27C, 1);
     m_fUnk288 = m_fUnk290;
     if (m_pUnk4A4)
-        m_pUnk4A4->Unk7F156338(0);
+        m_pUnk4A4->ShowCounterHud(0);
 }
 
 void AActorTokenMiniGame::OnTalkAfterwards(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -272,7 +272,7 @@ void AActorTokenMiniGame::ShowDialog(TINT a_iString, TINT a_iUnk)
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
     TWCHAR *pText = T2Locale::ms_pSingleton->GetString(a_iString);
     TINT iUnk = a_iUnk == 1 ? Unk7F1A228C() : 0;
-    pUnk5C->Unk7F1CE928(pText, iUnk);
+    pUnk5C->ShowCharacterMessage(pText, iUnk);
 }
 
 void AActorTokenMiniGame::SetTalkingPlayer(TObject *a_pObject)

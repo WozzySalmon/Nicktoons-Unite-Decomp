@@ -29,7 +29,7 @@ void APropTriggerAnimation::Tick(TFLOAT a_fDeltaTime)
         else {
             ANTWorldEntity *pEntity = GetFirstTarget();
             TFLOAT fSpeed = m_fSpeed;
-            m_fUnk114 = ((AWorldPropAnimated *)pEntity)->Unk7F13DC64(m_strAnimationName, fSpeed, m_iUnk108);
+            m_fUnk114 = ((AWorldPropAnimated *)pEntity)->PlayNamedAnimation(m_strAnimationName, fSpeed, m_iUnk108);
             m_iUnk110 = iState;
             m_iState120 = 0;
         }

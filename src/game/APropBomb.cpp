@@ -363,7 +363,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     case 8:
-        TUnk7F1277E8Base::ms_pSingleton->Unk7F127998(this);
+        TUnk7F1277E8Base::ms_pSingleton->ReturnBomb(this);
         break;
     }
     UpdateFuseSpark();

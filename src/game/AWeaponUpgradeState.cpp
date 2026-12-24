@@ -71,11 +71,11 @@ void AWeaponUpgradeState::OnInsertion()
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
 
     m_pUnk58 = new T2GUIPolygon();
-    m_pUnk58->Unk7F1D6DC8();
+    m_pUnk58->CreateMetalBackground();
     lbl_80196140->m_pRootElement->AddChildHead(m_pUnk58);
 
     m_pUnk5C = new T2GUIPolygon();
-    m_pUnk5C->Unk7F1D6ED8(&m_fUnk6C);
+    m_pUnk5C->CreateMetalOverlay(&m_fUnk6C);
     lbl_80196140->m_pRootElement->InsertChildAfter(m_pUnk5C, m_pUnk58);
 
     m_pUnk60 = new TUnk7F1D06E4(this);
@@ -145,7 +145,7 @@ void AWeaponUpgradeState::OnDeactivate()
     AGameState::OnDeactivate();
 }
 
-void AWeaponUpgradeState::Unk7F1D65A8()
+void AWeaponUpgradeState::ShowUpgradePage()
 {
     if (m_pUnk60 != TNULL) {
         m_pUnk60->RemoveFromParent();
@@ -163,7 +163,7 @@ void AWeaponUpgradeState::Unk7F1D65A8()
     m_iUnk70 = 2;
 }
 
-void AWeaponUpgradeState::Unk7F1D66C0()
+void AWeaponUpgradeState::ShowUndoQuestion()
 {
     if (m_pUnk60 != TNULL) {
         m_pUnk60->RemoveFromParent();
@@ -180,7 +180,7 @@ void AWeaponUpgradeState::Unk7F1D66C0()
     m_iUnk70 = 0;
 }
 
-void AWeaponUpgradeState::Unk7F1D67F8()
+void AWeaponUpgradeState::ShowKeepQuestion()
 {
     if (m_pUnk60 != TNULL) {
         m_pUnk60->RemoveFromParent();
@@ -197,7 +197,7 @@ void AWeaponUpgradeState::Unk7F1D67F8()
     m_iUnk70 = 1;
 }
 
-void AWeaponUpgradeState::Unk7F1D6930()
+void AWeaponUpgradeState::ShowSavingPage()
 {
     if (m_pUnk60 != TNULL) {
         m_pUnk60->RemoveFromParent();
@@ -215,7 +215,7 @@ void AWeaponUpgradeState::Unk7F1D6930()
     m_iUnk70 = 2;
 }
 
-void AWeaponUpgradeState::Unk7F1D6A58(TINT a_iUnk)
+void AWeaponUpgradeState::ShowGoddardPage(TINT a_iUnk)
 {
     if (m_pUnk60 != TNULL) {
         m_pUnk60->RemoveFromParent();
@@ -232,7 +232,7 @@ void AWeaponUpgradeState::Unk7F1D6A58(TINT a_iUnk)
     m_iUnk70 = 2;
 }
 
-void AWeaponUpgradeState::Unk7F1D6B78(TINT a_iUnk)
+void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
 {
     TINT iPage = m_iUnk68;
     if (iPage != 2)
@@ -240,10 +240,10 @@ void AWeaponUpgradeState::Unk7F1D6B78(TINT a_iUnk)
 
     switch (a_iUnk) {
     case 0:
-        Unk7F1D66C0();
+        ShowUndoQuestion();
         break;
     case 1:
-        Unk7F1D67F8();
+        ShowKeepQuestion();
         break;
     case 10:
         if (m_iUnk70 == 1) {
@@ -257,15 +257,15 @@ void AWeaponUpgradeState::Unk7F1D6B78(TINT a_iUnk)
     case 7:
     case 8:
     case 9:
-        Unk7F1D6930();
+        ShowSavingPage();
         break;
     case 2:
     case 11:
-        Unk7F1D65A8();
+        ShowUpgradePage();
         break;
     case 3:
     case 4:
-        Unk7F1D6A58(a_iUnk == 4);
+        ShowGoddardPage(a_iUnk == 4);
         break;
     case 5:
         m_pUnk58->m_iUnk3C = -1;
@@ -287,13 +287,13 @@ void AWeaponUpgradeState::Unk7F1D6B78(TINT a_iUnk)
 TBOOL AWeaponUpgradeState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if (m_pUnk60 != TNULL && m_pUnk60->Unk11(a_iCommand, a_pEvent) != 0) {
-        Unk7F1D6B78(m_pUnk60->Unk13());
+        OnAnswer(m_pUnk60->Unk13());
         return TTRUE;
     }
     return TFALSE;
 }
 
-void T2GUIPolygon::Unk7F1D6DC8()
+void T2GUIPolygon::CreateMetalBackground()
 {
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
@@ -319,7 +319,7 @@ void T2GUIPolygon::Unk7F1D6DC8()
     this->m_iUnk30 = 0;
 }
 
-void T2GUIPolygon::Unk7F1D6ED8(TFLOAT *a_pfValue)
+void T2GUIPolygon::CreateMetalOverlay(TFLOAT *a_pfValue)
 {
     T2GUITextureSection *pEntry;
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;

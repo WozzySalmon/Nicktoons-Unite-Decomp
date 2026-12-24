@@ -153,7 +153,7 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
     m_fUnk48 = (m_fUnk48 > 0.0f) ? m_fUnk48 - a_fDeltaTime : -1.0f;
 
     for (TINT i = 0; i < 2; i++) {
-        m_aScales[i].Unk7F1F6ED4(a_fDeltaTime);
+        m_aScales[i].Update(a_fDeltaTime);
         m_aFists[i]->SetFXMeshValues((m_aScales + i)->m_fUnk0, 0, 0.0f, 0);
     }
     // The glow grows and shrinks once per period.
@@ -186,7 +186,7 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
     ANTCharEntity *pTarget = TNULL;
     if (m_pOwner->IsA(&AVlad::ms_oClass)) {
         ANTCharEntity &rOwner = *m_pOwner;
-        pTarget = static_cast<AVlad &>(rOwner).Unk7F0F04B0();
+        pTarget = static_cast<AVlad &>(rOwner).GetCurrentTarget();
     } else if (m_pOwner->m_oComponents.m_pBehaviour->GetSelectedEnemy() &&
                static_cast<ANTWorldEntity *>(m_pOwner->m_oComponents.m_pBehaviour->GetSelectedEnemy())
                    ->IsA(&ANTCharEntity::ms_oClass)) {

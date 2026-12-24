@@ -46,7 +46,7 @@ public:
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();
 
-    void Unk7F211560(const TUnk7F211560Record *a_pRecord);
+    void CreatePicture(const TUnk7F211560Record *a_pRecord);
 
     T2GUIRectangle *m_pPicture; // 0x58
     TINT m_iUnk5C;            // 0x5C

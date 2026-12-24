@@ -90,9 +90,9 @@ TINT TUnk7F03534C::Unk7F0353A8()
     TUnk7F035288 *pUnk38 = pUnk4->GetGUISystem();
     if (pUnk38 != TNULL) {
         if (pUnk4->m_uiUnk3C == 0)
-            pUnk38->Unk7F266CE8(TNULL);
+            pUnk38->Paint(TNULL);
         else if (pUnk38->m_pUnk144 != TNULL)
-            pUnk38->Unk7F266CE8(pUnk38->m_pUnk144);
+            pUnk38->Paint(pUnk38->m_pUnk144);
     }
     return 1;
 }

@@ -62,9 +62,9 @@ TINT Unk7F01D5C8(TINT a_pHud) __asm__("Unk7F01D5C8__12TUnk7F01D234");
 
 // The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): flashes it.
-void Unk7F01D4EC(TINT a_pHud) __asm__("Unk7F01D4EC__12TUnk7F01D234");
+void StartFades(TINT a_pHud) __asm__("StartFades__12TUnk7F01D234");
 
-void Unk7F01D518(TINT a_pHud, TINT a_iFlag) __asm__("Unk7F01D518__12TUnk7F01D234i");
+void SetFadesRunning(TINT a_pHud, TINT a_iFlag) __asm__("SetFadesRunning__12TUnk7F01D234i");
 
 TINT Unk7F01D5D4(TINT a_pHud) __asm__("Unk7F01D5D4__12TUnk7F01D234");
 
@@ -84,15 +84,15 @@ TUnk7F20B0CC::~TUnk7F20B0CC()
 void TUnk7F20B0CC::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pOwner) {
-        Unk7F204564(m_iIndex, (TFLOAT)m_pOwner->m_iUnk2E4 / (TFLOAT)m_pOwner->m_iUnk2E0);
+        SetFraction(m_iIndex, (TFLOAT)m_pOwner->m_iUnk2E4 / (TFLOAT)m_pOwner->m_iUnk2E0);
         TFLOAT fEnergy = (TFLOAT)m_pOwner->m_iUnk2E4;
         TFLOAT fMax = (TFLOAT)m_pOwner->m_iUnk2E0;
         TBOOL bBelowHalf = fEnergy < fMax * 0.5f;
         TBOOL bBelowQuarter = fEnergy < fMax * 0.25f;
         if (m_iUnkD8 == 1) {
             if (bBelowHalf == TTRUE) {
-                Unk7F01D4EC(m_pOwner->m_iUnk310);
-                Unk7F01D518(m_pOwner->m_iUnk310, 1);
+                StartFades(m_pOwner->m_iUnk310);
+                SetFadesRunning(m_pOwner->m_iUnk310, 1);
                 m_iUnkD8 = 0;
             }
         } else if (bBelowHalf == TFALSE) {
@@ -100,8 +100,8 @@ void TUnk7F20B0CC::Tick(TFLOAT a_fDeltaTime)
         }
         if (m_iUnkD4 == 1) {
             if (bBelowQuarter == TTRUE) {
-                Unk7F01D4EC(m_pOwner->m_iUnk310);
-                Unk7F01D518(m_pOwner->m_iUnk310, 1);
+                StartFades(m_pOwner->m_iUnk310);
+                SetFadesRunning(m_pOwner->m_iUnk310, 1);
                 m_iUnkD4 = 0;
             }
         } else if (bBelowQuarter == TFALSE) {

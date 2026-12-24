@@ -196,7 +196,7 @@ public:
     T &Pop() { return m_pData[--m_iNumElements]; }
 
     // The element is stored through operator[] after the count has grown
-    // (TUnk7F018898::Unk7F0192B0).
+    // (TUnk7F018898::AddPicture).
     void Push(const T &a_rElement)
     {
         GrowBy(1);

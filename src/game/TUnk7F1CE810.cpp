@@ -58,9 +58,9 @@ TUnk7F1CE810::~TUnk7F1CE810()
     }
 }
 
-void TUnk7F1CE810::Unk7F1CE928(const TWCHAR *a_wszText, TINT a_iCharacter)
+void TUnk7F1CE810::ShowCharacterMessage(const TWCHAR *a_wszText, TINT a_iCharacter)
 {
-    Unk7F1CEDF4(a_wszText);
+    ShowMessage(a_wszText);
     if (a_iCharacter) {
         T2GUITextureSection *pSection = ASSeqState::GetPortrait(a_iCharacter);
         m_pUnk138->Create(pSection->GetWidth(), pSection->GetHeight());

@@ -158,13 +158,13 @@ TUnk7F20EFA4::~TUnk7F20EFA4()
         delete m_pUnkC;
 }
 
-void TUnk7F20EFA4::Unk7F20F5D0(TFLOAT a_f0, TFLOAT a_f1)
+void TUnk7F20EFA4::SetMargins(TFLOAT a_f0, TFLOAT a_f1)
 {
     m_fUnk24 = a_f0;
     m_fUnk28 = a_f1;
 }
 
-TUnk7F038B90 *TUnk7F20EFA4::Unk7F20F5DC(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
+TUnk7F038B90 *TUnk7F20EFA4::AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
                                         TUnk801956C0 *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     TUnk7F214FF0 *pEntry = new TUnk7F214FF0();
@@ -189,54 +189,54 @@ TUnk7F038B90 *TUnk7F20EFA4::Unk7F20F5DC(const TWCHAR *a_wszText, void (*a_pCallb
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;
     m_pSlots[m_iCount].m_pEntry = pEntry;
-    m_pUnkC->Unk7F038730(pEntry);
+    m_pUnkC->AddEntry(pEntry);
     m_iCount++;
     if (a_fUnk1 != -1.0f)
         pEntry->m_iUnkE8 = 1;
     return pEntry;
 }
 
-TUnk7F213EE8 *TUnk7F20EFA4::Unk7F20F76C(const TUnk7F213EE8Record *a_pRecord, void (*a_pCallback)(void *), void *a_pData)
+TUnk7F213EE8 *TUnk7F20EFA4::AddSliderEntry(const TUnk7F213EE8Record *a_pRecord, void (*a_pCallback)(void *), void *a_pData)
 {
     TUnk7F213EE8 *pEntry = new TUnk7F213EE8();
     pEntry->Init(a_pRecord);
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;
     m_pSlots[m_iCount].m_pEntry = pEntry;
-    m_pUnkC->Unk7F038730(pEntry);
+    m_pUnkC->AddEntry(pEntry);
     m_iCount++;
     return pEntry;
 }
 
-TUnk7F2107E0 *TUnk7F20EFA4::Unk7F20F818(const TUnk7F20F818 &a_rEntry, void (*a_pCallback)(void *), void *a_pData)
+TUnk7F2107E0 *TUnk7F20EFA4::AddToggleEntry(const TUnk7F20F818 &a_rEntry, void (*a_pCallback)(void *), void *a_pData)
 {
     TUnk7F2107E0 *pEntry = new TUnk7F2107E0();
-    pEntry->Unk7F2109F4(a_rEntry);
+    pEntry->Create(a_rEntry);
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;
     m_pSlots[m_iCount].m_pEntry = pEntry;
-    m_pUnkC->Unk7F038730(pEntry);
+    m_pUnkC->AddEntry(pEntry);
     m_iCount++;
     return pEntry;
 }
 
-class TUnk7F211DF8 *TUnk7F20EFA4::Unk7F20F8C4(const TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData)
+class TUnk7F211DF8 *TUnk7F20EFA4::AddSaveSlotEntry(const TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData)
 {
     TUnk7F211DF8 *pEntry = new TUnk7F211DF8();
-    pEntry->Unk7F2121AC(a_pRecord);
+    pEntry->Create(a_pRecord);
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;
     m_pSlots[m_iCount].m_pEntry = pEntry;
-    m_pUnkC->Unk7F038730(pEntry);
+    m_pUnkC->AddEntry(pEntry);
     m_iCount++;
     return pEntry;
 }
 
-void TUnk7F20EFA4::Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
+void TUnk7F20EFA4::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
     if (m_iUnk6C == 1)
         ASoundManager::ms_pSingleton->PlayCue(0);
-    m_pUnkC->Unk7F038784(a_f1, a_f2, a_f3);
+    m_pUnkC->LayOut(a_f1, a_f2, a_f3);
     TFLOAT fTotal = a_f2;
     TFLOAT fWidthA = 0.0f;
     TFLOAT fWidthB = 0.0f;
@@ -283,7 +283,7 @@ void TUnk7F20EFA4::Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f
     if (!m_oUnk3C.Length())
         m_pUnk38->m_uiFlags &= ~1;
     if (a_iUnk != -1 && m_pSlots[a_iUnk].m_pEntry->m_bEnabled != 0) {
-        m_pUnkC->Unk7F038AAC(m_pSlots[a_iUnk].m_pEntry);
+        m_pUnkC->SelectEntry(m_pSlots[a_iUnk].m_pEntry);
         for (TINT i = 0; i < m_iCapacity; i++) {
             if (i != a_iUnk)
                 m_pSlots[i].m_pEntry->Unk12();
@@ -292,7 +292,7 @@ void TUnk7F20EFA4::Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f
         TBOOL bFound = TFALSE;
         for (TINT i = 0; i < m_iCapacity; i++) {
             if (m_pSlots[i].m_pEntry->m_bEnabled != 0) {
-                m_pUnkC->Unk7F038AAC(m_pSlots[i].m_pEntry);
+                m_pUnkC->SelectEntry(m_pSlots[i].m_pEntry);
                 bFound = TTRUE;
                 break;
             }
@@ -304,9 +304,9 @@ void TUnk7F20EFA4::Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f
     }
 }
 
-TINT TUnk7F20EFA4::Unk7F20FE48(TFLOAT a_fDeltaTime)
+TINT TUnk7F20EFA4::Update(TFLOAT a_fDeltaTime)
 {
-    TINT iResult = m_pUnkC->Unk7F0388EC(a_fDeltaTime, &m_iUnk14);
+    TINT iResult = m_pUnkC->Update(a_fDeltaTime, &m_iUnk14);
     m_iUnk14 = 0;
     TUnk7F20EFA4Slot *pFound = TNULL;
     void *pSelected = m_pUnkC->m_pUnkB8;
@@ -361,14 +361,14 @@ TBOOL TUnk7F20EFA4::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 TBOOL TUnk7F20EFA4::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 {
     if (a_pEvent->m_eEventType == 2) {
-        TINT iCommand = Unk7F2100B8(a_pEvent);
+        TINT iCommand = GetCommand(a_pEvent);
         if (iCommand)
             return ProcessCommand(iCommand, a_pEvent);
     }
     return TFALSE;
 }
 
-TINT TUnk7F20EFA4::Unk7F2100B8(const TInputInterface::InputEvent *a_pEvent)
+TINT TUnk7F20EFA4::GetCommand(const TInputInterface::InputEvent *a_pEvent)
 {
     TINT iResult = 0;
     switch (a_pEvent->m_iDoodad) {
@@ -392,23 +392,23 @@ TINT TUnk7F20EFA4::Unk7F2100B8(const TInputInterface::InputEvent *a_pEvent)
     return iResult;
 }
 
-void TUnk7F20EFA4::Unk7F210164(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2)
+void TUnk7F20EFA4::SetEntryColour(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2)
 {
     if (a_iUnk0 >= 0 && a_iUnk0 < m_iCapacity) {
         TUnk7F038B90 *pEntry = m_pSlots[a_iUnk0].m_pEntry;
         if (pEntry->Unk16())
-            ((TUnk7F214FF0 *)m_pSlots[a_iUnk0].m_pEntry)->Unk7F215634(a_iUnk1, a_iUnk2);
+            ((TUnk7F214FF0 *)m_pSlots[a_iUnk0].m_pEntry)->SetTextColour(a_iUnk1, a_iUnk2);
     }
 }
 
-TUnk7F038B90 *TUnk7F20EFA4::Unk7F2101F0(TINT a_iIndex)
+TUnk7F038B90 *TUnk7F20EFA4::GetEntry(TINT a_iIndex)
 {
     if (a_iIndex >= 0 && a_iIndex < m_iCapacity)
         return m_pSlots[a_iIndex].m_pEntry;
     return TNULL;
 }
 
-void TUnk7F20EFA4::Unk7F210220(TINT a_bOn)
+void TUnk7F20EFA4::Show(TINT a_bOn)
 {
     if (m_pUnkC) {
         if (a_bOn == 1)
@@ -432,7 +432,7 @@ void TUnk7F20EFA4::Unk7F210220(TINT a_bOn)
     }
 }
 
-void TUnk7F20EFA4::Unk7F2102B8(TINT a_bOn)
+void TUnk7F20EFA4::ShowEntries(TINT a_bOn)
 {
     if (m_pUnkC) {
         if (a_bOn == 1)
@@ -442,7 +442,7 @@ void TUnk7F20EFA4::Unk7F2102B8(TINT a_bOn)
     }
 }
 
-void TUnk7F20EFA4::Unk7F2102EC(const TWCHAR *a_wszText)
+void TUnk7F20EFA4::SetHint(const TWCHAR *a_wszText)
 {
     m_oUnk3C = a_wszText;
     const TWCHAR *wszString = m_oUnk3C.GetString(0);
@@ -457,13 +457,13 @@ void TUnk7F20EFA4::Unk7F2102EC(const TWCHAR *a_wszText)
     m_pUnk38->m_pUnk9C->AddChildTail(m_pUnk2C);
 }
 
-void TUnk7F20EFA4::Unk7F21038C(TFLOAT a_fUnk)
+void TUnk7F20EFA4::MoveHint(TFLOAT a_fUnk)
 {
     TFLOAT *pfUnk = &m_pUnk2C->m_oTransform.m_aVectors[0].x;
     pfUnk[5] += a_fUnk;
 }
 
-void TUnk7F20EFA4::Unk7F2103A4(const TUnk7F2103A4 *a_pData)
+void TUnk7F20EFA4::SetScrollText(const TUnk7F2103A4 *a_pData)
 {
     TUnk7F2034D0 *pText = new TUnk7F2034D0(*a_pData, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk1C);
     m_pUnk68 = pText;
@@ -477,7 +477,7 @@ void TUnk7F20EFA4::Unk7F2103A4(const TUnk7F2103A4 *a_pData)
                                                   TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk18);
 }
 
-void TUnk7F20EFA4::Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour)
+void TUnk7F20EFA4::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
 {
     m_oUnk5C = a_wszText;
     const TWCHAR *wszString = m_oUnk5C.GetString(0);
@@ -511,7 +511,7 @@ void TUnk7F20EFA4::Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     pfPos2[5] = fY;
 }
 
-void TUnk7F20EFA4::Unk7F210674(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a_fScale)
+void TUnk7F20EFA4::SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a_fScale)
 {
     m_oUnk48 = a_wszText;
     const TWCHAR *wszString = m_oUnk48.GetString(0);

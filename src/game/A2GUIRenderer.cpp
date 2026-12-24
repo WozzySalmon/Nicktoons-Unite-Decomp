@@ -72,7 +72,7 @@ void A2GUIRenderer::DestroyMaterial(void *a_pMaterial)
 
 void *A2GUIRenderer::GetTexture(const TCHAR *a_szName)
 {
-    TUnk7F05A510 *pRecord = TUnk7F05A498::ms_pSingleton->Unk7F05A510(a_szName);
+    TUnk7F05A510 *pRecord = TUnk7F05A498::ms_pSingleton->FindTexture(a_szName);
     if (pRecord)
         return pRecord->m_pTexture;
     return TNULL;

@@ -16,14 +16,14 @@ public:
     virtual void Unk18(TINT a_iActive);
 
     // Sets the pictures' colour.
-    void Unk7F204528(TUINT32 a_uiColour);
+    void SetFrontColour(TUINT32 a_uiColour);
     // Sets the second picture's colour.
-    void Unk7F204548(TUINT32 a_uiColour);
-    void Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk);
-    void Unk7F2049D8(TINT a_iRunning);
-    void Unk7F204A50(TFLOAT a_fUnk);
-    void Unk7F204A64(TFLOAT a_fUnk);
-    void Unk7F204A78();
+    void SetBackColour(TUINT32 a_uiColour);
+    void SetFraction(TINT a_iUnk, TFLOAT a_fUnk);
+    void SetIconFadesRunning(TINT a_iRunning);
+    void SetFrontFadeSpeed(TFLOAT a_fUnk);
+    void SetBackFadeSpeed(TFLOAT a_fUnk);
+    void StartIconFades();
 
     TINT m_iUnkB4;               // 0xB4
     TUnk7F20E260 *m_pUnkB8;      // 0xB8

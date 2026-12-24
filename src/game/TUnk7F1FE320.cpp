@@ -7,10 +7,10 @@
 
 TUnk7F1FE320::TUnk7F1FE320()
 {
-    Unk7F1FE500();
+    ReleaseAll();
 }
 
-TUnk7F1FD720 *TUnk7F1FE320::Unk7F1FE384(void *a_pPlayer)
+TUnk7F1FD720 *TUnk7F1FE320::Spawn(void *a_pPlayer)
 {
     ANTWorldEntity *pPlayer = static_cast<ANTWorldEntity *>(a_pPlayer);
     AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
@@ -52,7 +52,7 @@ TUnk7F1FD720 *TUnk7F1FE320::Unk7F1FE384(void *a_pPlayer)
     return pFree;
 }
 
-void TUnk7F1FE320::Unk7F1FE4A4(TFLOAT a_fUnk)
+void TUnk7F1FE320::Update(TFLOAT a_fUnk)
 {
     for (TINT i = 0; i < 10; i++) {
         TUnk7F1FD720 *pRat = &m_aRat[i];
@@ -61,7 +61,7 @@ void TUnk7F1FE320::Unk7F1FE4A4(TFLOAT a_fUnk)
     }
 }
 
-void TUnk7F1FE320::Unk7F1FE500()
+void TUnk7F1FE320::ReleaseAll()
 {
     for (TINT i = 0; i < 10; i++) {
         TUnk7F1FD720 *pRat = &m_aRat[i];

@@ -20,27 +20,27 @@ public:
     AWeaponCleftBoyWonder();
     virtual ~AWeaponCleftBoyWonder();
 
-    virtual TINT Unk7F18BA04();                                     // slot 4: 0xE
+    virtual TINT GetWeaponType();                                     // slot 4: 0xE
     // Advances the shot and the trails while the weapon is out.
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);                  // slot 5
+    virtual void Update(TFLOAT a_fDeltaTime);                  // slot 5
     // Hits what is in front during the slam or the first two combo hits.
     // (Not matched yet: the last call's f1 and r5 moves are swapped.)
-    virtual void Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk) __asm__("fn_7F18DD4C"); // slot 6
+    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk) __asm__("fn_7F18DD4C"); // slot 6
     virtual void Unk64(void *a_pUnk);                               // slot 14
     // Takes the weapon out (1) or puts it away (0, hides the trails).
     virtual void Unk68(TINT a_iUnk);                                // slot 15
     virtual void *Unk6C();                                          // slot 16
 
     // Shows trail a_iIndex (0-3) for a moment.
-    void Unk7F18E018(TINT a_iIndex);
-    void Unk7F18E0E4(TFLOAT a_fDeltaTime);
-    void Unk7F18E2FC(TINT a_iIndex);
+    void ShowTrail(TINT a_iIndex);
+    void UpdateTrails(TFLOAT a_fDeltaTime);
+    void PlaceTrail(TINT a_iIndex);
     // Fires the chin shot (AProjectileCleft) from the chin's finger bone.
-    void Unk7F18E538();
+    void FireChinShot();
     // Moves a_rcFrom onto the ground below or above it (two collision
     // searches straight up), into a_rOut.
     // (Not matched yet: the original's frame has one more vector slot.)
-    void Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rOut) __asm__("fn_7F18E808");
+    void FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOut) __asm__("fn_7F18E808");
 
     TINT m_bOut;                         // 0x10: Unk68's argument
     AAnimatableObject *m_pChin;          // 0x14: "timmychin"

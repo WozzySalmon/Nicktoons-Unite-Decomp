@@ -68,8 +68,8 @@ TUnk7F1CF054::TUnk7F1CF054(AWeaponUpgradeState *a_pState)
       m_ppUnk54(TNULL), m_iUnk5C(0), m_iUnk60(0), m_pUnk68(TNULL), m_pUnk6C(TNULL), m_pUnk70(TNULL),
       m_iUnk88(0), m_fUnkE4(0.0f)
 {
-    Unk7F1CF844();
-    Unk7F1CFB28();
+    CreateNameBar();
+    CreateFrames();
 }
 
 TUnk7F1CF054::~TUnk7F1CF054()
@@ -98,7 +98,7 @@ TUnk7F1CF054::~TUnk7F1CF054()
 
 void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
 {
-    Unk7F1CFEBC();
+    PlaceSelection();
     switch (m_iUnk88) {
     case 0:
         m_fUnkE4 += a_fDeltaTime * 8.0f;
@@ -121,7 +121,7 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
             m_iUnk88 = 2;
             m_fUnkE4 = 0.0f;
         }
-        Unk7F1CFF98(m_fUnkE8);
+        SetStackAlpha(m_fUnkE8);
         break;
     case 2:
         break;
@@ -132,7 +132,7 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
             m_iUnk88 = 4;
             m_fUnkE4 = g_fUnk80197494;
         }
-        Unk7F1CFF98(m_fUnkE8);
+        SetStackAlpha(m_fUnkE8);
         break;
     case 4:
         m_fUnkE4 -= a_fDeltaTime * 8.0f;
@@ -188,7 +188,7 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
     return TFALSE;
 }
 
-void TUnk7F1CF054::Unk7F1CF844()
+void TUnk7F1CF054::CreateNameBar()
 {
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     m_pUnk68 = new TUnk7F21A4EC(0x646464FF, 0x053C41FF, 1, 0, (const TCHAR **)lbl_800A5004);
@@ -228,7 +228,7 @@ void TUnk7F1CF054::Unk7F1CF844()
     m_pUnk68->SetDimensions(fMaxWidth * 1.25f, fHeight * 2.3f);
 }
 
-void TUnk7F1CF054::Unk7F1CFB28()
+void TUnk7F1CF054::CreateFrames()
 {
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT fX = 0.0f;
@@ -251,7 +251,7 @@ void TUnk7F1CF054::Unk7F1CFB28()
 
 void TUnk7F1CF054::Unk12()
 {
-    Unk7F1CFEBC();
+    PlaceSelection();
     m_pUnk50->GetDimensions(m_fUnk78, m_fUnk7C);
     m_pUnk68->GetDimensions(m_fUnk80, m_fUnk84);
     TFLOAT fTotal = m_fUnk84 + m_fUnk7C;
@@ -264,15 +264,15 @@ void TUnk7F1CF054::Unk12()
     m_pUnk50->m_uiFlags &= ~1;
     TUnk7F203B2C *pPrompt = new TUnk7F203B2C(10, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
     m_pUnk8C = pPrompt;
-    pPrompt->Unk7F203D2C();
+    pPrompt->UpdateIcon();
     m_pUnk8C->m_iUnk30 = m_pUnk8C->m_iUnk2C = 7;
     m_pUnk8C->SetTransform(0.0f, 25.0f, 0.0f);
     m_pUnk50->AddChildTail(m_pUnk8C);
     m_oStack.Push(&m_pUnk8C);
-    Unk7F1CFF98(0.0f);
+    SetStackAlpha(0.0f);
 }
 
-void TUnk7F1CF054::Unk7F1CFEBC()
+void TUnk7F1CF054::PlaceSelection()
 {
     if (m_iUnk88 == 2) {
         m_pUnk74->m_uiFlags |= 1;
@@ -286,7 +286,7 @@ void TUnk7F1CF054::Unk7F1CFEBC()
     }
 }
 
-void TUnk7F1CF054::Unk7F1CFF98(TFLOAT a_fAlpha)
+void TUnk7F1CF054::SetStackAlpha(TFLOAT a_fAlpha)
 {
     for (TINT i = 0; i < m_oStack.GetCount(); i++) {
         TUINT32 uiColour = (*m_oStack.At(i))->m_iUnk3C;

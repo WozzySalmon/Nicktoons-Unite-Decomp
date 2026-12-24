@@ -244,7 +244,7 @@ void T2GUIElement::GetMaxs(TFLOAT &a_rfX, TFLOAT &a_rfY)
     a_rfY = fHeight * 0.5f;
 }
 
-void T2GUIElement::Unk7F2ACABC(T2GUITransform &a_rOutTransform)
+void T2GUIElement::GetScreenTransform(T2GUITransform &a_rOutTransform)
 {
     TVector2 vecAnchorPos(0.0f, 0.0f);
     TVector2 vecPivotPos(0.0f, 0.0f);
@@ -320,7 +320,7 @@ void T2GUIElement::Unk7F2ACABC(T2GUITransform &a_rOutTransform)
         break;
     }
     if (m_pParent) {
-        m_pParent->Unk7F2ACABC(transform1);
+        m_pParent->GetScreenTransform(transform1);
         transform2 = m_oTransform;
     } else {
         transform1.SetIdentity();
@@ -336,10 +336,10 @@ void T2GUIElement::Unk7F2ACABC(T2GUITransform &a_rOutTransform)
     T2GUITransform::Multiply(a_rOutTransform, transform1, transform2);
 }
 
-void T2GUIElement::Unk7F2ACF88(T2GUITransform &a_rOutTransform)
+void T2GUIElement::GetInvScreenTransform(T2GUITransform &a_rOutTransform)
 {
     T2GUITransform transform;
-    Unk7F2ACABC(transform);
+    GetScreenTransform(transform);
     transform.GetInverse(a_rOutTransform);
 }
 

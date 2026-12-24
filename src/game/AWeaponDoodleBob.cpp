@@ -45,13 +45,13 @@ AWeaponDoodleBob::~AWeaponDoodleBob()
         delete TUnk7F12AB84::ms_pSingleton;
 }
 
-void AWeaponDoodleBob::Unk7F18BA14(void *a_pEntity)
+void AWeaponDoodleBob::SetOwner(void *a_pEntity)
 {
     m_pEntity = a_pEntity;
     m_iUnk18 = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", TNULL));
 }
 
-void AWeaponDoodleBob::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponDoodleBob::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk14 == 1) {
         m_fUnk10 += a_fDeltaTime;
@@ -61,7 +61,7 @@ void AWeaponDoodleBob::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponDoodleBob::Unk7F18BA10(const TVector4 &a_rDirection, TBOOL a_bUnk)
+void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
 {
     if (m_pEntity) {
         TMatrix44 vPosition;
@@ -83,17 +83,17 @@ void AWeaponDoodleBob::Unk7F18BA10(const TVector4 &a_rDirection, TBOOL a_bUnk)
                 m_pUnk1C->m_oFlagsB4.Set(5, TTRUE);
             m_pUnk1C->Unk11(m_pEntity);
         }
-        Unk7F18B524(a_bUnk, 1);
+        GetShotCost(a_bUnk, 1);
     }
 }
 
-void AWeaponDoodleBob::Unk7F18F3D0()
+void AWeaponDoodleBob::StartCharge()
 {
     m_iUnk14 = 1;
     m_fUnk10 = 0.0f;
 }
 
-void AWeaponDoodleBob::Unk7F18BA1C()
+void AWeaponDoodleBob::StopCharge()
 {
     m_iUnk14 = 0;
 }

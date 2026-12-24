@@ -33,20 +33,20 @@ AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
 
     TMatrix44 m;
     m = TMatrix44::IDENTITY;
-    pGhost0->Unk7F1F0978(TString8("fx_vladshieldghost", TNULL));
-    pGhost0->Unk7F1F0AB0(m, 0.0f, a_fUnk);
+    pGhost0->SetModel(TString8("fx_vladshieldghost", TNULL));
+    pGhost0->SetUp(m, 0.0f, a_fUnk);
 
     m = TMatrix44::IDENTITY;
     m.Unk7F293358(lbl_801984C8 * 0.33333334f);
     m.Unk7F293218(2.0f * lbl_801984C8 * 0.33333334f);
-    pGhost1->Unk7F1F0978(TString8("fx_vladshieldghost", TNULL));
-    pGhost1->Unk7F1F0AB0(m, 0.33333334f, a_fUnk);
+    pGhost1->SetModel(TString8("fx_vladshieldghost", TNULL));
+    pGhost1->SetUp(m, 0.33333334f, a_fUnk);
 
     m = TMatrix44::IDENTITY;
     m.Unk7F293358(2.0f * lbl_801984C8 * 0.33333334f);
     m.Unk7F293218(lbl_801984C8 * -0.66666669f);
-    pGhost2->Unk7F1F0978(TString8("fx_vladshieldghost", TNULL));
-    pGhost2->Unk7F1F0AB0(m, 0.66666669f, a_fUnk);
+    pGhost2->SetModel(TString8("fx_vladshieldghost", TNULL));
+    pGhost2->SetUp(m, 0.66666669f, a_fUnk);
     m_iUnk170 = 0x43;
 }
 
@@ -68,7 +68,7 @@ void AShieldVlad::Raise()
     TVector4 v = m_vTranslation;
     v.y += m_fUnk174 * lbl_80198384;
     for (TINT i = 3; i; i--)
-        m_aUnk180[3 - i].Unk7F1F0B4C(v);
+        m_aUnk180[3 - i].Start(v);
 }
 
 void AShieldVlad::Lower()
@@ -76,7 +76,7 @@ void AShieldVlad::Lower()
     if (m_iUnk15C != 0) {
         AShield::Lower();
         for (TINT i = 3; i; i--)
-            m_aUnk180[3 - i].Unk7F1F0B9C();
+            m_aUnk180[3 - i].Stop();
     }
 }
 
@@ -88,7 +88,7 @@ void AShieldVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             TVector4 v = m_vTranslation;
             v.y += m_fUnk174 * lbl_80198384;
             pEffect->m_iUnkC = ((TUINT32)(a_iUnk - 0x1D) <= 2) ? 0xAB : 0x44;
-            pEffect->Unk7F1ED9E0(v, a_pOut, a_pUnk);
+            pEffect->Start(v, a_pOut, a_pUnk);
         }
     }
 }
@@ -98,7 +98,7 @@ void AShieldVlad::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk15C != 0) {
         AShield::Tick(a_fDeltaTime);
         for (TINT i = 3; i; i--)
-            m_aUnk180[3 - i].Unk7F1F0BC4(a_fDeltaTime);
+            m_aUnk180[3 - i].Update(a_fDeltaTime);
     }
 }
 
@@ -108,7 +108,7 @@ void AShieldVlad::SetPosition(const TVector4 &a_rcPosition)
     TVector4 v = a_rcPosition;
     v.y += m_fUnk174 * lbl_80198384;
     for (TINT i = 3; i; i--)
-        m_aUnk180[3 - i].Unk7F1F0C98(v);
+        m_aUnk180[3 - i].SetPosition(v);
 }
 
 void AShieldVlad::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)

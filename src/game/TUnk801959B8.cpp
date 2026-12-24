@@ -65,10 +65,10 @@ TBOOL TUnk801959B8::OnAttach()
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("TickBit");
     m_pUnk24 = new TUnk7F20E260();
-    m_pUnk24->Unk7F20E338((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
+    m_pUnk24->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
     m_pUnk24->SetAttachment(3, 5);
-    m_pUnk24->Unk7F20E35C(pSection);
+    m_pUnk24->SetPicture(pSection);
     TFLOAT fScale = 1.75f;
     m_pUnk24->SetFlag(1, TFALSE);
     m_pUnk24->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk24->m_fUnk00;

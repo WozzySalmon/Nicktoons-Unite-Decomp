@@ -56,7 +56,7 @@
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
 
-// Two colours the message box's set-up (Unk7F215C34) copies: the text's
+// Two colours the message box's set-up (Create) copies: the text's
 // and the background's. TColor has a constructor, so the unit's static
 // initialiser sets them.
 TColor lbl_80197508 __asm__("lbl_80197508") = 0x00FF00FF;
@@ -67,7 +67,7 @@ TColor lbl_8019750C __asm__("lbl_8019750C") = 0x7F;
 TUnk7F215A70::TUnk7F215A70()
     : AHudElement(0x40), m_iUnk2C(0), m_fWidth(0.0f), m_fUnk2F4(50.0f)
 {
-    Unk7F215B94();
+    FindSections();
     m_pTitle = TNULL;
     m_pText = TNULL;
     m_pFont2C4 = TUnk801956C0::ms_pSingleton;
@@ -79,7 +79,7 @@ TUnk7F215A70::~TUnk7F215A70()
 {
 }
 
-void TUnk7F215A70::Unk7F215B94()
+void TUnk7F215A70::FindSections()
 {
     m_oFrame.m_oBack.m_pSection = T2GUITextureSectionManager::GetTextureSection("textboxback");
     m_oFrame.m_oBar0.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalbar");
@@ -92,7 +92,7 @@ void TUnk7F215A70::Unk7F215B94()
     m_oFrame.m_oCorner3.m_pSection = T2GUITextureSectionManager::GetTextureSection("metalcorner");
 }
 
-void TUnk7F215A70::Unk7F215C34(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TINT a_iUnk)
+void TUnk7F215A70::Create(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TINT a_iUnk)
 {
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
@@ -100,10 +100,10 @@ void TUnk7F215A70::Unk7F215C34(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText
     m_fWidth = fWidth * TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk28;
 
     m_pTitle = new TUnk7F038DD8();
-    m_pTitle->Unk7F038E74(m_pFont2C4, a_wszTitle, m_fWidth);
+    m_pTitle->SetUpText(m_pFont2C4, a_wszTitle, m_fWidth);
     m_pTitle->SetEnabled(TTRUE);
     m_pText = new TUnk7F038DD8();
-    m_pText->Unk7F038E74(m_pFont2C8, a_wszText, m_fWidth);
+    m_pText->SetUpText(m_pFont2C8, a_wszText, m_fWidth);
     m_pText->SetEnabled(TTRUE);
 
     SetColours(lbl_80197508, lbl_8019750C);

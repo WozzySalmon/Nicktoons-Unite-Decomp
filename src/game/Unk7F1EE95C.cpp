@@ -26,9 +26,9 @@ TUnk7F1EE95C::~TUnk7F1EE95C()
     Unk7F1EEB88();
 }
 
-void TUnk7F1EE95C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
+void TUnk7F1EE95C::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
-    TUnk7F1ED53C::Unk7F1ED9E0(a_rcPosition, a_pUnk, a_pUnk2);
+    TUnk7F1ED53C::Start(a_rcPosition, a_pUnk, a_pUnk2);
     m_fUnk40 = 3.0f;
     m_vUnk50 = *a_pUnk - a_rcPosition;
     m_vUnk50.Normalise();
@@ -61,11 +61,11 @@ void TUnk7F1EE95C::Unk7F1EEB88()
     }
 }
 
-void TUnk7F1EE95C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
+void TUnk7F1EE95C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk8 == 0)
         return;
-    TUnk7F1ED53C::Unk7F1EDCD8(a_fDeltaTime);
+    TUnk7F1ED53C::Update(a_fDeltaTime);
     m_fUnk40 -= a_fDeltaTime;
     m_iUnk8 = m_fUnk40 > 0.0f;
     if (m_iUnk8 == 0) {

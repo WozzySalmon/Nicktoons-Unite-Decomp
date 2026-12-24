@@ -30,12 +30,12 @@ class ATimmyWeapon : public AWeapon {
 public:
     virtual ~ATimmyWeapon() {}
 
-    class AAnimatableObject *Unk7F18AF44(TPString8 *a_pString);
-    void Unk7F18AFC4(void *a_pObj);
-    void Unk7F18AFF0(class AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag) __asm__("fn_7F18AFF0");
+    class AAnimatableObject *CreateModel(TPString8 *a_pString);
+    void DestroyModel(void *a_pObj);
+    void AddNamedAnimation(class AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag) __asm__("fn_7F18AFF0");
 
-    // AWeapon::Unk7F18B490 overridden with an empty body.
-    virtual void Unk7F18B490(TBOOL a_bUnk);
+    // AWeapon::SetVisible overridden with an empty body.
+    virtual void SetVisible(TBOOL a_bUnk);
 
     virtual void *Unk60();
     virtual void Unk64(void *a_pUnk);

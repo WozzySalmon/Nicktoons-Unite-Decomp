@@ -40,12 +40,12 @@ void TUnk7F1D517C::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TI
     if (m_iUnk50 == 1) {
         const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(0x156);
         m_pUnk60 = new TUnk7F203B2C(a_iUnk2, pName, 1.0f);
-        m_pUnk60->Unk7F203D2C();
+        m_pUnk60->UpdateIcon();
         m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk60);
 
         pName = T2Locale::ms_pSingleton->GetString(0x157);
         m_pUnk64 = new TUnk7F203B2C(a_iUnk1, pName, 1.0f);
-        m_pUnk64->Unk7F203D2C();
+        m_pUnk64->UpdateIcon();
         m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk64);
     }
 
@@ -106,11 +106,11 @@ TBOOL TUnk7F1D517C::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
 {
     if (m_iUnk50 == 1) {
         if (m_iUnk68 == a_iCommand) {
-            m_pUnk4C->Unk7F1D6B78(0xB);
+            m_pUnk4C->OnAnswer(0xB);
             return TTRUE;
         }
         if (m_iUnk6C == a_iCommand) {
-            m_pUnk4C->Unk7F1D6B78(0xA);
+            m_pUnk4C->OnAnswer(0xA);
             return TTRUE;
         }
     }

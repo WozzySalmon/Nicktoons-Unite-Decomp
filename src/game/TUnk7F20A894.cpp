@@ -79,7 +79,7 @@ TUnk7F20A894::TUnk7F20A894()
     m_pUnkB8 = new TUnk7F20E4B0();
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
     m_iUnkB4 = (TINT)pFont;
-    m_pUnkB8->Unk7F20E544((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszUnkC4, 1.0f));
+    m_pUnkB8->SetUpText((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszUnkC4, 1.0f));
     m_pUnkB8->SetAttachment(4, 4);
     m_pUnkB8->SetFlag(1, TTRUE);
     m_pUnkB8->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
@@ -91,16 +91,16 @@ TUnk7F20A894::TUnk7F20A894()
     m_pUnkB8->m_fUnk54 = pBlock->m_fUnk1B0;
     TFLOAT fUnusedW, fUnusedH;
     m_pUnkB8->GetDimensions(fUnusedW, fUnusedH);
-    m_pUnkB8->Unk7F20E1F0(pBlock->m_fUnk1C0, pBlock->m_fUnk1BC, pBlock->m_fUnk1B8);
+    m_pUnkB8->SetPulseLimits(pBlock->m_fUnk1C0, pBlock->m_fUnk1BC, pBlock->m_fUnk1B8);
     m_pUnkB8->m_fUnkA0 = pBlock->m_fUnk1B4;
     m_pUnkB8->m_fUnkAC = pBlock->m_fUnk18C;
     m_pUnkB8->m_iUnk98 = 1;
 
     T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBit");
     m_pUnkBC = new TUnk7F20E260();
-    m_pUnkBC->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pUnkBC->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkBC->SetAttachment(4, 4);
-    m_pUnkBC->Unk7F20E35C(pEntry);
+    m_pUnkBC->SetPicture(pEntry);
     m_pUnkBC->SetFlag(1, TTRUE);
     m_pUnkBC->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk174;
     m_pUnkBC->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk16C;
@@ -154,30 +154,30 @@ void TUnk7F20A894::Tick(TFLOAT a_fDeltaTime)
             m_fUnk104 += a_fDeltaTime;
         } else {
             m_fUnk104 = 0.0f;
-            Unk7F20AF50();
+            UpdateLives();
         }
     }
 }
 
-void TUnk7F20A894::Unk7F20AE74(TINT a_iRunning)
+void TUnk7F20A894::SetFadesRunning(TINT a_iRunning)
 {
     m_pUnkBC->Unk14(a_iRunning, 0, 1);
     m_pUnkB8->Unk14(a_iRunning, 0, 1);
 }
 
-void TUnk7F20A894::Unk7F20AEEC()
+void TUnk7F20A894::StartFades()
 {
-    m_pUnkBC->Unk7F20DE58();
-    m_pUnkB8->Unk7F20DE58();
+    m_pUnkBC->StartFade();
+    m_pUnkB8->StartFade();
 }
 
-void TUnk7F20A894::Unk7F20AF24(TFLOAT a_fUnk)
+void TUnk7F20A894::SetFadeSpeed(TFLOAT a_fUnk)
 {
     m_pUnkBC->m_fUnk74 = a_fUnk;
     m_pUnkB8->m_fUnk74 = a_fUnk;
 }
 
-void TUnk7F20A894::Unk7F20AF38(TUINT32 a_uiColour)
+void TUnk7F20A894::SetTextColour(TUINT32 a_uiColour)
 {
     m_uiUnk10C = a_uiColour;
     m_pUnkB8->m_oText.m_iUnk3C = a_uiColour;
@@ -185,13 +185,13 @@ void TUnk7F20A894::Unk7F20AF38(TUINT32 a_uiColour)
 }
 
 // Shows the lives count; it flashes when the count changed.
-void TUnk7F20A894::Unk7F20AF50()
+void TUnk7F20A894::UpdateLives()
 {
     TINT iLives = TUnk80195D0C::ms_pSingleton->Unk7F1C555C();
     if (m_iUnk108 != iLives) {
         m_iUnk110 = 1;
-        m_pUnkB8->Unk7F20E200(1);
-        m_pUnkB8->Unk7F20DC08(1, 0);
+        m_pUnkB8->SetPulsing(1);
+        m_pUnkB8->StartColourAnimation(1, 0);
     }
     m_iUnk108 = iLives;
     if (iLives < 0)
@@ -215,7 +215,7 @@ void TUnk7F20A894::Unk13()
 }
 
 // Stand-ins for stripped functions: -1.0f and a signed int-to-float
-// conversion, then "0", sit after Unk7F20AF50's constants, before the vtable.
+// conversion, then "0", sit after UpdateLives's constants, before the vtable.
 static TSTRIPPED void TUnk7F20A894_Stripped01(TFLOAT *a_pOut, TINT a_iValue)
 {
     a_pOut[0] = -1.0f;

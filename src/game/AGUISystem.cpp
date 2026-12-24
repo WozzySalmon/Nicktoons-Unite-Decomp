@@ -246,7 +246,7 @@ void AGUISystem::ShowDialog(TGUIWidget *a_pDialog, TBOOL a_bFocus)
 
 void AGUISystem::HideDialog(TGUIWidget *a_pDialog)
 {
-    m_pScreen->Unk7F26734C(a_pDialog);
+    m_pScreen->ReleaseFocus(a_pDialog);
     m_pScreen->RemoveWidget(a_pDialog);
 }
 

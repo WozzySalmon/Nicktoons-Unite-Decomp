@@ -16,8 +16,8 @@ public:
     virtual TBOOL Unk10(const TFLOAT *a_pfPoint);
     // Allocates a_iCount positions and a_iCount texture coordinates.
     void CreateBuffers(TINT a_iCount);
-    void Unk7F1D6DC8();
-    void Unk7F1D6ED8(TFLOAT *a_pfValue);
+    void CreateMetalBackground();
+    void CreateMetalOverlay(TFLOAT *a_pfValue);
 
     void *m_pUnk4C;      // 0x4C: the picture's material
     TINT m_iUnk50;       // 0x50: how many points the arrays hold

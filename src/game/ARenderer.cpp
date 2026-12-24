@@ -158,9 +158,9 @@ void Unk7F05FE2C(TUnk7F05EF50 *a_pThis) __asm__("Unk7F05FE2C__12TUnk7F05EF50");
 
 void Unk7F21F6E0(void *a_pThis) __asm__("Unk7F21F6E0__12TUnk7F21D4E8");
 
-void Unk7F05A07C(TUnk80195870 *a_pThis) __asm__("fn_7F05A07C");
+void UpdateMeshes(TUnk80195870 *a_pThis) __asm__("fn_7F05A07C");
 
-void Unk7F0587AC(TUnk7F057970 *a_pThis) __asm__("fn_7F0587AC");
+void Render(TUnk7F057970 *a_pThis) __asm__("fn_7F0587AC");
 
 extern void *lbl_80195D30 __asm__("lbl_80195D30");
 
@@ -219,7 +219,7 @@ void ARenderer::UpdateFrustumPlanes()
     if (TUnk80195870::ms_pSingleton == TNULL)
         bModels = TFALSE;
     if (bModels)
-        TUnk80195870::ms_pSingleton->Unk7F05A320(aPlanes, 6);
+        TUnk80195870::ms_pSingleton->CullItems(aPlanes, 6);
 }
 
 // The per-frame update: renders the world through the camera (or the
@@ -463,11 +463,11 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (TUnk80195870::ms_pSingleton == TNULL)
             bModels = TFALSE;
         if (bModels)
-            Unk7F05A07C(TUnk80195870::ms_pSingleton);
+            UpdateMeshes(TUnk80195870::ms_pSingleton);
         ATerrainInterface::ms_pSingleton->UpdateSections();
         if (m_pUnk4C != TNULL && lbl_80195864->m_ucUnk31 != 0) {
-            m_pUnk4C->Unk7F0592D4(a_fDeltaTime);
-            Unk7F0587AC(m_pUnk4C);
+            m_pUnk4C->Update(a_fDeltaTime);
+            Render(m_pUnk4C);
         }
     }
     if (lbl_8019585C == 0) {

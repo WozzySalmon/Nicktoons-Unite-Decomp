@@ -112,7 +112,7 @@ TUnk7F057970::TUnk7F057970() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
 // Frees the sky's resources.
 TUnk7F057970::~TUnk7F057970()
 {
-    Unk7F0593E4();
+    FreeResources();
     TResource *pResource = m_pUnk124;
     pResource->Validate();
     pResource->OnDestroy();
@@ -198,22 +198,22 @@ void TUnk7F057970::Init(const TCHAR *a_szPath)
     }
     for (i = 0; i < m_iUnk00; i++)
         m_ppUnk120[i] = TNULL;
-    Unk7F059A40();
-    Unk7F05949C();
+    CreateSecondMesh();
+    CreateDomeMesh();
     m_iUnk18 = 2;
     m_iUnk1C = 0;
     TUnk7F05A498 *pTextures = TUnk7F05A498::ms_pSingleton;
     {
         TString8 oName(m_pUnk1A4->m_szName0, TNULL);
         oName.Concat(".tga", -1);
-        m_apUnk13C[2] = pTextures->Unk7F05A510(oName);
+        m_apUnk13C[2] = pTextures->FindTexture(oName);
         m_apUnk13C[2]->m_iUnk18++;
         m_aiUnk14C[2] = (TINT)m_apUnk13C[2]->m_pTexture;
     }
     {
         TString8 oName(m_pUnk1A4->m_szName1, TNULL);
         oName.Concat(".tga", -1);
-        m_apUnk13C[0] = pTextures->Unk7F05A510(oName);
+        m_apUnk13C[0] = pTextures->FindTexture(oName);
         m_apUnk13C[0]->m_iUnk18++;
         m_aiUnk14C[0] = (TINT)m_apUnk13C[2]->m_pTexture;
     }
@@ -245,12 +245,12 @@ void TUnk7F057970::Init(const TCHAR *a_szPath)
     vColour6.Divide(255.0f);
     vColour7.Set((TFLOAT)m_pUnk1A4->m_aucColours[7][0], (TFLOAT)m_pUnk1A4->m_aucColours[7][1], (TFLOAT)m_pUnk1A4->m_aucColours[7][2], (TFLOAT)m_pUnk1A4->m_aucColours[7][3]);
     vColour7.Divide(255.0f);
-    Unk7F059058(0.0f, (const TMatrix44 *)&vColour0, (const TMatrix44 *)&vColour4, 0);
+    StartBlend(0.0f, (const TMatrix44 *)&vColour0, (const TMatrix44 *)&vColour4, 0);
 }
 
 // Draws the sky around the camera: the model-view matrix without its
 // translation, turned to the sky's axes.
-void TUnk7F057970::Unk7F0587AC()
+void TUnk7F057970::Render()
 {
     TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
     TMatrix44 mSaved = pContext->m_oModelViewMatrix;
@@ -276,12 +276,12 @@ void TUnk7F057970::Unk7F0587AC()
         // CONSTLOCAL: the function matches only with this constant in a local; the
         // name is a guess (the parameter is never read).
         TFLOAT fUnk = 1.0f;
-        Unk7F058B70(&mA.AsBasisVector4(BASISVECTOR_RIGHT), &mA.AsBasisVector4(BASISVECTOR_UP),
+        FillDome(&mA.AsBasisVector4(BASISVECTOR_RIGHT), &mA.AsBasisVector4(BASISVECTOR_UP),
                     &mA.AsBasisVector4(BASISVECTOR_FORWARD), &mA.AsBasisVector4(BASISVECTOR_TRANSLATION), fUnk,
                     m_iUnk18);
     } else {
         if (m_iUnk19C != 0) {
-            Unk7F05954C(m_iUnk1C);
+            SetSkyMaterial(m_iUnk1C);
             m_iUnk19C = 0;
         }
         for (TUINT i = 0; i < (TUINT)m_iUnk04; i++) {
@@ -290,7 +290,7 @@ void TUnk7F057970::Unk7F0587AC()
                 ((ASysMesh *)m_ppUnk120[i])->Render();
             }
         }
-        Unk7F058B70(&m_oUnk60.AsBasisVector4(BASISVECTOR_RIGHT), &m_oUnk60.AsBasisVector4(BASISVECTOR_UP),
+        FillDome(&m_oUnk60.AsBasisVector4(BASISVECTOR_RIGHT), &m_oUnk60.AsBasisVector4(BASISVECTOR_UP),
                     &m_oUnk60.AsBasisVector4(BASISVECTOR_FORWARD), &m_oUnk60.AsBasisVector4(BASISVECTOR_TRANSLATION),
                     1.0f, m_iUnk1C);
     }
@@ -306,7 +306,7 @@ void TUnk7F057970::Unk7F0587AC()
 // column), texture coordinates and the triangle strip's indices. Every index
 // record holds the same vertex number three times.
 // Rebuilds the dome with colours from the given rows and a material.
-void TUnk7F057970::Unk7F058B70(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2,
+void TUnk7F057970::FillDome(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2,
                                const TVector4 *a_pRow3, TFLOAT a_fUnk, TINT a_iMaterial)
 {
     TUINT uiColumns = m_iUnk0C;
@@ -393,7 +393,7 @@ void TUnk7F057970::Unk7F058B70(const TVector4 *a_pRow0, const TVector4 *a_pRow1,
 }
 
 // Starts a blend to two new colour matrices over a_fTime seconds.
-void TUnk7F057970::Unk7F059058(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState)
+void TUnk7F057970::StartBlend(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState)
 {
     if (m_iUnk198 != 0) {
         TFLOAT fT = m_fUnk194 / m_fUnk190;
@@ -417,7 +417,7 @@ void TUnk7F057970::Unk7F059058(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, cons
 
 // Advances the sky's blend between two states; when it is done the
 // current state becomes the target.
-TBOOL TUnk7F057970::Unk7F0592D4(TFLOAT a_fDeltaTime)
+TBOOL TUnk7F057970::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk198 != 0) {
         m_fUnk194 = m_fUnk194 + a_fDeltaTime;
@@ -431,7 +431,7 @@ TBOOL TUnk7F057970::Unk7F0592D4(TFLOAT a_fDeltaTime)
 }
 
 // Frees the resources listed at 0x120.
-void TUnk7F057970::Unk7F0593E4()
+void TUnk7F057970::FreeResources()
 {
     for (TUINT i = 0; i < (TUINT)m_iUnk00; i++) {
         TResource *pResource = m_ppUnk120[i];
@@ -445,7 +445,7 @@ void TUnk7F057970::Unk7F0593E4()
 }
 
 // Makes the dome's mesh (the first resource).
-void TUnk7F057970::Unk7F05949C()
+void TUnk7F057970::CreateDomeMesh()
 {
     TUINT16 uiVertices = m_iUnk08 * m_iUnk0C;
     // Each row but the last adds two indices per column.
@@ -460,7 +460,7 @@ void TUnk7F057970::Unk7F05949C()
 
 // Sets one of the sky's materials up and rebuilds the dome with the
 // current colours (0xA0).
-void TUnk7F057970::Unk7F05954C(TINT a_iMaterial)
+void TUnk7F057970::SetSkyMaterial(TINT a_iMaterial)
 {
     TUINT uiColumns = m_iUnk0C;
     TINT iRows = m_iUnk08;
@@ -546,7 +546,7 @@ void TUnk7F057970::Unk7F05954C(TINT a_iMaterial)
 }
 
 // Makes the second mesh, which uses the first material.
-void TUnk7F057970::Unk7F059A40()
+void TUnk7F057970::CreateSecondMesh()
 {
     TUINT16 uiVertices = m_iUnk08 * m_iUnk0C;
     TINT iPerRow = (m_iUnk08 - 1) * 2;
@@ -565,7 +565,7 @@ TUnk80195870Item::TUnk80195870Item(const TCHAR *a_szName, const TMatrix44 &a_rMa
     m_oMatrix = a_rMatrix;
     TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
     m_iUnk54 = 0;
-    TUnk80195870Entry *pEntry = pManager->Unk7F05A23C(TString8(a_szName, TNULL));
+    TUnk80195870Entry *pEntry = pManager->FindOrLoadModel(TString8(a_szName, TNULL));
     pEntry->m_sUsers++;
     pManager->m_oList328.PushBack(this);
     m_iKey = pEntry->m_iKey;

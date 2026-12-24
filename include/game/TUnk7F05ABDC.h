@@ -26,20 +26,20 @@ public:
     virtual ~TUnk7F05ABDC();
 
     // Makes the short (at most 8 characters) model name out of a path.
-    void Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut) __asm__("fn_7F05B3CC");
+    void GetShortName(const TString8 &a_rPath, TString8 &a_rOut) __asm__("fn_7F05B3CC");
     TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath) __asm__("fn_7F05AD30");
     // Makes a new model instance of the model and keeps a reference.
-    TRef<AModelInstance> Unk7F05B10C() __asm__("fn_7F05B10C");
+    TRef<AModelInstance> CreateInstance() __asm__("fn_7F05B10C");
     void Unk7F05B290(AModelInstance *a_pInstance) __asm__("fn_7F05B290");
-    void Unk7F05B5C0(TFLOAT a_fDeltaTime) __asm__("fn_7F05B5C0");
-    void Unk7F05B68C() __asm__("fn_7F05B68C");
+    void UpdateInstances(TFLOAT a_fDeltaTime) __asm__("fn_7F05B5C0");
+    void RenderInstances() __asm__("fn_7F05B68C");
     // A unique instance name: the short name and a running number below 1000.
-    TString8 Unk7F05B4E8(const TString8 &a_rPath) __asm__("fn_7F05B4E8");
-    TManagedModel *Unk7F05AFAC(TFile *a_pFile, const TString8 &a_rPath) __asm__("fn_7F05AFAC");
-    TManagedModel *Unk7F05B034(const TString8 &a_rPath) __asm__("fn_7F05B034");
-    void Unk7F05AF0C();
+    TString8 MakeInstanceName(const TString8 &a_rPath) __asm__("fn_7F05B4E8");
+    TManagedModel *LoadModel(TFile *a_pFile, const TString8 &a_rPath) __asm__("fn_7F05AFAC");
+    TManagedModel *LoadModel(const TString8 &a_rPath) __asm__("fn_7F05B034");
+    void UpdateCollision();
     // Always returns TFALSE.
-    TBOOL Unk7F05AF44() __asm__("fn_7F05AF44");
+    TBOOL CreateCollision() __asm__("fn_7F05AF44");
 
     TINT m_iUnk00;                     // 0x0: a running number
     TManagedModel *m_pModel;           // 0x4

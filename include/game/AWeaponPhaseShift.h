@@ -20,16 +20,16 @@ public:
 
     // Both are inline in the original: GCC writes them after the static
     // initialiser (fn_7F197480 and fn_7F197488).
-    TINT Unk7F18BA04() { return 2; }
-    TBOOL Unk7F18B4BC() { return TFALSE; }
+    TINT GetWeaponType() { return 2; }
+    TBOOL IsUnlocked() { return TFALSE; }
 
-    void Unk7F18BA0C(TFLOAT a_fDeltaTime); // fn_7F196EB4
-    TINT Unk7F197134(TINT a_iMode); // fn_7F197134
-    void Unk7F19725C(TINT a_iMode); // fn_7F19725C
-    void Unk7F1972AC(TINT a_iMode); // fn_7F1972AC
-    void Unk7F197320(TINT a_iMode); // fn_7F197320
-    TBOOL Unk7F1973B8(); // fn_7F1973B8
-    void Unk7F1973D8(); // fn_7F1973D8
+    void Update(TFLOAT a_fDeltaTime); // fn_7F196EB4
+    TINT SetPhased(TINT a_iMode); // fn_7F197134
+    void SetPhasedCollision(TINT a_iMode); // fn_7F19725C
+    void SetPhasedFist(TINT a_iMode); // fn_7F1972AC
+    void SetHovering(TINT a_iMode); // fn_7F197320
+    TBOOL HasHoveredLongEnough(); // fn_7F1973B8
+    void ResetHoverTime(); // fn_7F1973D8
     // A stand-in for a function the original linker removed: its -1.0f is
     // the last constant in AWeaponPhaseShift.cpp's .rodata.
     static TFLOAT UnkStripped2() TSTRIPPED;

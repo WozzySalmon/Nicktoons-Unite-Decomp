@@ -116,7 +116,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     TFLOAT fPromptWidth, fPromptHeight;
 
     m_apUnk60[0] = new TUnk7F203B2C(10, T2Locale::ms_pSingleton->GetString(0x5F), fScale);
-    m_apUnk60[0]->Unk7F203D2C();
+    m_apUnk60[0]->UpdateIcon();
     m_apUnk60[0]->SetAttachment(3, 0);
     m_apUnk60[0]->SetTransform(0.0f, 0.0f, 0.0f);
     m_apUnk60[0]->GetDimensions(fPromptWidth, fPromptHeight);
@@ -124,7 +124,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_pUnk74->AddChildTail(m_apUnk60[0]);
 
     m_apUnk60[1] = new TUnk7F203B2C(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), fScale);
-    m_apUnk60[1]->Unk7F203D2C();
+    m_apUnk60[1]->UpdateIcon();
     m_apUnk60[1]->SetAttachment(3, 0);
     m_apUnk60[1]->SetTransform(fPromptX, 0.0f, 0.0f);
     m_apUnk60[1]->GetDimensions(fPromptWidth, fPromptHeight);
@@ -132,7 +132,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_pUnk74->AddChildTail(m_apUnk60[1]);
 
     m_apUnk60[2] = new TUnk7F203B2C(2, T2Locale::ms_pSingleton->GetString(0x61), fScale);
-    m_apUnk60[2]->Unk7F203D2C();
+    m_apUnk60[2]->UpdateIcon();
     m_apUnk60[2]->SetAttachment(3, 0);
     m_apUnk60[2]->SetTransform(fPromptX, 0.0f, 0.0f);
     m_apUnk60[2]->GetDimensions(fPromptWidth, fPromptHeight);
@@ -141,7 +141,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
 
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x3B8);
     m_apUnk60[3] = new TUnk7F203B2C(wszText, T2Locale::ms_pSingleton->GetString(0x7A), fScale);
-    m_apUnk60[3]->Unk7F203D2C();
+    m_apUnk60[3]->UpdateIcon();
     m_apUnk60[3]->SetAttachment(3, 0);
     m_apUnk60[3]->SetTransform(fPromptX, 0.0f, 0.0f);
     m_apUnk60[3]->GetDimensions(fPromptWidth, fPromptHeight);
@@ -190,7 +190,7 @@ void TUnk7F1D41B4::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk7C != 0) {
         m_iUnk78 = 1;
-        m_pUnk4C->Unk7F1D6B78(1);
+        m_pUnk4C->OnAnswer(1);
         return;
     }
 
@@ -206,7 +206,7 @@ void TUnk7F1D41B4::Tick(TFLOAT a_fDeltaTime)
 
     if (bAllDone) {
         m_iUnk78 = 0;
-        m_pUnk4C->Unk7F1D6B78(0);
+        m_pUnk4C->OnAnswer(0);
     } else {
         m_apUnk60[1]->SetFlag(1, bAnySelected);
         T2GUIElement::Tick(a_fDeltaTime);

@@ -49,7 +49,7 @@ void AModelLoader::Unk7F060AB4(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
         TStringManager::String8Format(szName, 0x80, "W%dC%dM%d", 0, 0, iMesh);
         TUnkWorldMeshData *pData = static_cast<TUnkWorldMeshData *>(a_pTRB->GetSymbolAddress(szName));
         AWorldMesh *pMesh = pShader->CreateMesh(0);
-        static_cast<AWorldMeshHAL *>(pMesh)->Unk7F04E78C(reinterpret_cast<TUnk7F04E78C *>(pData));
+        static_cast<AWorldMeshHAL *>(pMesh)->Create(reinterpret_cast<TUnk7F04E78C *>(pData));
         TMaterial *pMaterial = GetMaterialWithVariants(pShader, pData->m_szMaterial, TNULL);
         if (pMaterial == TNULL) {
             pMaterial = pShader->CreateMaterial(0);

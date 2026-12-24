@@ -33,32 +33,32 @@ AWeapon::~AWeapon()
 {
 }
 
-AModelInstance *AWeapon::Unk7F18B468() { return m_pUnk04; }
+AModelInstance *AWeapon::GetModel() { return m_pUnk04; }
 
-TBOOL AWeapon::Unk7F18B470()
+TBOOL AWeapon::IsVisible()
 {
     if (m_pUnk04)
         return m_pUnk04->m_uiUnk14 & 1;
     return TFALSE;
 }
 
-void AWeapon::Unk7F18B490(TBOOL a_bUnk)
+void AWeapon::SetVisible(TBOOL a_bUnk)
 {
     if (m_pUnk04)
         m_pUnk04->SetVisible(a_bUnk);
 }
 
-TBOOL AWeapon::Unk7F18B4BC()
+TBOOL AWeapon::IsUnlocked()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    TINT iParam = Unk7F18BA04();
+    TINT iParam = GetWeaponType();
     void *pEntity = (void *)TUnk80195C40::Unk7F196500(iParam);
     if (pManager->Unk7F196290((TINT)pEntity, iParam) == 0)
         return TFALSE;
     return TTRUE;
 }
 
-TINT AWeapon::Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2)
+TINT AWeapon::GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
     if (((ANTWorldEntity *)m_pEntity)->GetClass()->IsA(pClass)) {
@@ -72,12 +72,12 @@ TINT AWeapon::Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2)
             TUnk80195C40 *pManager;
             if (a_bUnk1 == 1) {
                 pManager = TUnk80195C40::ms_pSingleton;
-                pModel = (void *)Unk7F18BA04();
+                pModel = (void *)GetWeaponType();
                 iFlags = 2;
             }
             else {
                 pManager = TUnk80195C40::ms_pSingleton;
-                pModel = (void *)Unk7F18BA04();
+                pModel = (void *)GetWeaponType();
                 iFlags = 0;
             }
             TINT iValue = pManager->Unk7F1965B0((TINT)pModel, iFlags);
@@ -89,7 +89,7 @@ TINT AWeapon::Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2)
     return 0;
 }
 
-TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit)
+TINT AWeapon::HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit)
 {
     TUnk8008C9E8 oSearch((ANTWorldEntity *)m_pEntity);
 
@@ -128,7 +128,7 @@ TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk
     return iHandled;
 }
 
-void AWeapon::Unk7F18B8E0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+void AWeapon::Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
     if (((ANTWorldEntity *)m_pEntity)->GetClass()->IsA(pClass)) {

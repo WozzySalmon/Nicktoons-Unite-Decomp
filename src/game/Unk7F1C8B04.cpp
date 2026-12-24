@@ -38,7 +38,7 @@ void TUnk7F1C8B04::Unk01()
     lbl_80196140->m_pRootElement->GetDimensions(fScreenWidth, fScreenHeight);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     m_pText = new TUnk7F038DD8();
-    m_pText->Unk7F038E74(pFont, m_wszText, pFont->GetWidth(m_wszText, 1.0f));
+    m_pText->SetUpText(pFont, m_wszText, pFont->GetWidth(m_wszText, 1.0f));
     m_pText->GetText()->SetLayoutWidth(fWidth * 0.7f);
     m_pText->m_iUnk30 = m_pText->m_iUnk2C = 4;
     m_pText->GetText()->m_iUnk3C = -1;
@@ -59,8 +59,8 @@ void TUnk7F1C8B04::Unk01()
     m_pBackground->m_iUnk94 = uiBackgroundColour;
     m_pBackground->SetEnabled(1);
     m_pBackground->m_uiFlags |= 1;
-    Unk7F1CB490(1);
-    Unk7F1CB594(1);
+    SetMenuMusic(1);
+    SetMenuPaused(1);
     Unk09();
 }
 
@@ -122,8 +122,8 @@ void TUnk7F1C8B04::Unk10()
 void TUnk7F1C8B04::Unk7F1C90E4(TUnk7F1C8B04 **a_ppScreen)
 {
     TUnk7F1C8B04 *pScreen = *a_ppScreen;
-    pScreen->Unk7F1CB490(0);
-    pScreen->Unk7F1CB594(0);
+    pScreen->SetMenuMusic(0);
+    pScreen->SetMenuPaused(0);
     TUnk80195710::ms_pSingleton->Unk7F03A5C8();
     TUnk801956B4::ms_pSingleton->Unk7F02F074();
     TUnk801956B4::ms_pSingleton->Unk7F02EB94(0);

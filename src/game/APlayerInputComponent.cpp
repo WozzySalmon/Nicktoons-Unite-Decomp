@@ -274,13 +274,13 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
             m_fUnk90 = 0.3f;
             TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
-                pHud->Unk7F01D468();
+                pHud->ShowWeaponPictureHeld();
             TUnk80195958::ms_pSingleton->Unk7F06E690(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk40 = 0;
             TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
-                pHud->Unk7F01D494();
+                pHud->ReleaseWeaponPicture();
             TUnk80195958::ms_pSingleton->ShowHUD();
         }
         break;
@@ -291,13 +291,13 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
             m_fUnk94 = 0.3f;
             TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
-                pHud->Unk7F01D468();
+                pHud->ShowWeaponPictureHeld();
             TUnk80195958::ms_pSingleton->Unk7F06E690(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk44 = 0;
             TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
-                pHud->Unk7F01D494();
+                pHud->ReleaseWeaponPicture();
             TUnk80195958::ms_pSingleton->ShowHUD();
         }
         break;

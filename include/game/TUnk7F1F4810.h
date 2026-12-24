@@ -12,9 +12,9 @@ class TUnk7F1F4810 : public TUnk7F1ED53C {
 public:
     TUnk7F1F4810();
     virtual ~TUnk7F1F4810();
-    virtual void Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2);
+    virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2);
     virtual void Unk7F1EDC80();
-    virtual void Unk7F1EDCD8(TFLOAT a_fDeltaTime);
+    virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Unk7F1ED944(const TVector4 &a_rcPosition);
 
     // Stops the star emitter and forgets it.

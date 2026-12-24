@@ -38,7 +38,7 @@ AWeaponShrinkGun::~AWeaponShrinkGun()
     lbl_801958A0->Unk7F05F410(pModel);
 }
 
-void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
 {
     TMatrix44 oMatrix;
     m_pUnk04->GetBoneMatrix(m_iUnk2E0, oMatrix);
@@ -109,7 +109,7 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponShrinkGun::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
+void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
     TUnk7F1DDAA8 *pEffect = m_aUnk10;
     TINT iActive = pEffect->m_iUnk6C != 0;
@@ -127,12 +127,12 @@ void AWeaponShrinkGun::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
             m_iUnk2E4 = iActive;
             m_aUnk2E8[0] = pTarget;
             pTarget->HandleMessage(pEntity ? &rObject : TNULL, 5, pPos);
-            Unk7F18B524(a_bUnk, TTRUE);
+            GetShotCost(a_bUnk, TTRUE);
         }
     }
 }
 
-void AWeaponShrinkGun::Unk7F19AF24()
+void AWeaponShrinkGun::GetMaxTargets()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
@@ -144,10 +144,10 @@ void AWeaponShrinkGun::Unk7F19AF24()
     TUnk8019599CEntry *pArg08 = (TUnk8019599CEntry *)TUnk8019599C::ms_pSingleton->m_pUnk08;
     TUnk80195D50::ms_pSingleton->Unk7F1E0B30(pEntity, iValue, &(static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation,
                 0, pArg08->m_fUnk90, 16.0f, -90.0f, 0.35f);
-    Unk7F18B524(TTRUE, TTRUE);
+    GetShotCost(TTRUE, TTRUE);
 }
 
-void AWeaponShrinkGun::Unk7F19AFD8(TVector4 &a_rVec)
+void AWeaponShrinkGun::GetAimDirection(TVector4 &a_rVec)
 {
     TVector4 oAverage = m_aUnk10[0].m_pTarget->m_vTranslation;
     TINT iCount = 1;
@@ -164,7 +164,7 @@ void AWeaponShrinkGun::Unk7F19AFD8(TVector4 &a_rVec)
     a_rVec.Normalise();
 }
 
-void AWeaponShrinkGun::Unk7F19B168()
+void AWeaponShrinkGun::StopRays()
 {
     for (TINT i = 0; i < 5; i++) {
         if (m_aUnk10[i].IsAiming())

@@ -18,7 +18,7 @@ public:
     virtual void SelectSchedule(); // slot 14
     virtual TFLOAT Unk7F1B9C14(); // slot 29
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
-    virtual TINT Unk7F0F1A54(); // slot 67
+    virtual TINT CountEnemiesNear(); // slot 67
 };
 
 // The inline override is emitted after this unit's static initialiser.

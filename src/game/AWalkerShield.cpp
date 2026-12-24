@@ -109,19 +109,19 @@ void AWalkerShield::SetPosition(const TVector4 &a_rcPosition)
     }
 }
 
-void AWalkerShield::Unk7F1F7B64()
+void AWalkerShield::RaiseShield()
 {
     if (m_iUnk150 == 0) {
         m_iUnk150 = 1;
         m_fUnk158 = 1.0f;
         m_fUnk174 = 0.0f;
         m_fUnk1AC = 0.0f;
-        m_oValue160.Unk7F1F69DC();
+        m_oValue160.Reset();
         m_iSound1B0 = ASoundManager::ms_pSingleton->PlayCue3D(0x33, m_vTranslation.AsVector3(), -1.0f);
     }
 }
 
-void AWalkerShield::Unk7F1F7BE0()
+void AWalkerShield::LowerShield()
 {
     if (((TUINT)(m_iUnk150 - 1) <= 1U) && m_iSound1B0 != -1) {
         ASoundManager::ms_pSingleton->StopCue(m_iSound1B0);
@@ -195,6 +195,6 @@ void AWalkerShield::Tick(TFLOAT a_fDelta)
         fScale = (1.0f - (m_fUnk174 / fHalf - 1.0f)) * fHalf + fHalf;
 
     m_oModel15C->SetOpacity(fStrength * fScale);
-    m_oValue160.Unk7F1F6ED4(a_fDelta);
+    m_oValue160.Update(a_fDelta);
     m_oModel15C->SetFXMeshValues(m_oValue160.m_fUnk0, 0, m_oValue160.GetUnk4(), 0);
 }

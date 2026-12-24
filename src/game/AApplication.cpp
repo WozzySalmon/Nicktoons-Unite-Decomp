@@ -89,8 +89,8 @@ class TUnk7F05A498 { // 0x1C bytes
 public:
     TUnk7F05A498() __asm__("fn_7F05A498");
     ~TUnk7F05A498();                                 // fn_7F05A4C8
-    TINT Unk7F05A5E4(const TCHAR *a_szName) __asm__("Unk7F05A5E4__12TUnk7F05A498PCc");         // fn_7F05A5E4
-    void Unk7F05A778(TINT a_iUnk);                                          // fn_7F05A778
+    TINT LoadLibrary(const TCHAR *a_szName) __asm__("LoadLibrary__12TUnk7F05A498PCc");         // fn_7F05A5E4
+    void UnloadLibrary(TINT a_iUnk);                                          // fn_7F05A778
     void Init() __asm__("Init__12TUnk7F05A498");                                     // fn_7F05A864
     static TUnk7F05A498 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F05A498.ms_pSingleton");
     TINT m_unk00[0x1C / 4];
@@ -384,9 +384,9 @@ void AApplication::InitApp()
     new TUnk801956B4;
     new TUnk80195698;
     PrintMemInfo("14", TNULL);
-    m_unkC4 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/matlibs/gui_fonts.ttl");
-    m_unkC8 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/matlibs/gui_dialogs.ttl");
-    m_unkCC = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/matlibs/gui_hud.ttl");
+    m_unkC4 = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/matlibs/gui_fonts.ttl");
+    m_unkC8 = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/matlibs/gui_dialogs.ttl");
+    m_unkCC = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/matlibs/gui_hud.ttl");
     PrintMemInfo("15", TNULL);
     m_pUnk20->Update(0.0f);
     T2GUIFontManager::Open("data/gui/fonts.trb");
@@ -594,9 +594,9 @@ TBOOL AApplication::OnDestroy()
         Unk7F02FEF4();
         T2GUIFontManager::Close("data/gui/fonts.trb");
         fn_7F2ADC38();
-        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_unkC4);
-        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_unkC8);
-        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_unkCC);
+        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_unkC4);
+        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_unkC8);
+        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_unkCC);
         if (m_pUnk58) {
             m_pUnk58->Shutdown();
             m_pUnk58->Unk7F0117E8();

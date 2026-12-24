@@ -95,15 +95,15 @@ TUnk7F05ABDC::TUnk7F05ABDC(TINT a_iFromFile, const TString8 &a_rPath, const TStr
     m_iUnk4C = a_iFromFile;
     m_iUnk50 = a_iFromFile;
     if (a_iFromFile == 0) {
-        m_pModel = Unk7F05B034(a_rPath);
+        m_pModel = LoadModel(a_rPath);
     } else {
         TString8 oShort((T2Allocator *)TNULL);
-        Unk7F05B3CC(a_rPath, oShort);
+        GetShortName(a_rPath, oShort);
         m_pModel = new TManagedModel;
     }
     lbl_80195878++;
     if (a_iFromFile == 0)
-        Unk7F05AF44();
+        CreateCollision();
 }
 
 // Another constructor: the name is the path and the model comes from
@@ -117,9 +117,9 @@ TUnk7F05ABDC::TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath)
     m_iUnk48 = 0;
     m_iUnk4C = 0;
     m_iUnk50 = 0;
-    m_pModel = Unk7F05AFAC(a_pFile, a_rPath);
+    m_pModel = LoadModel(a_pFile, a_rPath);
     lbl_80195878++;
-    Unk7F05AF44();
+    CreateCollision();
 }
 
 // The destructor: deletes the collision entity, frees the instances and
@@ -135,16 +135,16 @@ TUnk7F05ABDC::~TUnk7F05ABDC()
 }
 
 // Lets go of the collision entity (and makes it again if it was asked for).
-void TUnk7F05ABDC::Unk7F05AF0C()
+void TUnk7F05ABDC::UpdateCollision()
 {
     if (m_iUnk4C != 0) {
         m_iUnk4C = 0;
-        Unk7F05AF44();
+        CreateCollision();
     }
 }
 
 // Makes the 0x94-byte collision set if the model has any collision data.
-TBOOL TUnk7F05ABDC::Unk7F05AF44()
+TBOOL TUnk7F05ABDC::CreateCollision()
 {
     if (*(TINT *)((TUINT8 *)*(TINT **)m_pModel + 0xD0) > 0) {
         m_pCollision = new ACollisionModelSet;
@@ -154,10 +154,10 @@ TBOOL TUnk7F05ABDC::Unk7F05AF44()
 }
 
 // Loads the model for a path (the one with a number).
-TManagedModel *TUnk7F05ABDC::Unk7F05AFAC(TFile *a_pFile, const TString8 &a_rPath)
+TManagedModel *TUnk7F05ABDC::LoadModel(TFile *a_pFile, const TString8 &a_rPath)
 {
     TString8 oShort((T2Allocator *)TNULL);
-    Unk7F05B3CC(a_rPath, oShort);
+    GetShortName(a_rPath, oShort);
     TManagedModel *pModel = new TManagedModel;
     if (pModel != TNULL)
         pModel->Create2(a_pFile);
@@ -166,13 +166,13 @@ TManagedModel *TUnk7F05ABDC::Unk7F05AFAC(TFile *a_pFile, const TString8 &a_rPath
 
 // Loads the model for a path (a lower-case name ending in ".trb").
 // Stand-in for a stripped function: the original has an unreferenced 1.0f
-// before Unk7F05B034's ".trb".
+// before LoadModel's ".trb".
 static TSTRIPPED void TUnk7F05ABDC_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; }
 
-TManagedModel *TUnk7F05ABDC::Unk7F05B034(const TString8 &a_rPath)
+TManagedModel *TUnk7F05ABDC::LoadModel(const TString8 &a_rPath)
 {
     TString8 oShort((T2Allocator *)TNULL);
-    Unk7F05B3CC(a_rPath, oShort);
+    GetShortName(a_rPath, oShort);
     TManagedModel *pModel = new TManagedModel;
     if (pModel != TNULL) {
         TString8 oFile(a_rPath, TNULL);
@@ -185,10 +185,10 @@ TManagedModel *TUnk7F05ABDC::Unk7F05B034(const TString8 &a_rPath)
 }
 
 // Makes a model instance of the model and keeps a reference to it.
-TRef<AModelInstance> TUnk7F05ABDC::Unk7F05B10C()
+TRef<AModelInstance> TUnk7F05ABDC::CreateInstance()
 {
     TManagedModel *pModel = m_pModel;
-    TUnk7F2A40E0 *pScene = Unk7F2A498C(pModel, Unk7F05B4E8(m_oName));
+    TUnk7F2A40E0 *pScene = Unk7F2A498C(pModel, MakeInstanceName(m_oName));
     TRef<AModelInstance> oRef(new AModelInstance(this, (TUnk7F2A7624 *)pScene, 0));
     m_oRefs.PushBack(oRef);
     TFLOAT fFar = ARenderer::ms_pSingleton->m_fUnk14;
@@ -212,7 +212,7 @@ void TUnk7F05ABDC::Unk7F05B290(AModelInstance *a_pInstance)
 
 // Makes the model's short name from a path: the part after the last slash,
 // up to the first underscore, at most 8 characters.
-void TUnk7F05ABDC::Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut)
+void TUnk7F05ABDC::GetShortName(const TString8 &a_rPath, TString8 &a_rOut)
 {
     TINT iFound = 0;
     TString8 oPath(a_rPath, TNULL);
@@ -247,11 +247,11 @@ void TUnk7F05ABDC::Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut)
 }
 
 // A unique instance name: the short model name and a running number.
-TString8 TUnk7F05ABDC::Unk7F05B4E8(const TString8 &a_rPath)
+TString8 TUnk7F05ABDC::MakeInstanceName(const TString8 &a_rPath)
 {
     TString8 oShort((T2Allocator *)TNULL);
     TString8 oName((T2Allocator *)TNULL);
-    Unk7F05B3CC(a_rPath, oShort);
+    GetShortName(a_rPath, oShort);
     TINT iNumber = lbl_8019587C++;
     TString8 &rShort = oShort;
     oName.Format("%s%i", rShort.m_pBuffer, iNumber % 1000);
@@ -259,7 +259,7 @@ TString8 TUnk7F05ABDC::Unk7F05B4E8(const TString8 &a_rPath)
 }
 
 // Updates and draws every instance of the model.
-void TUnk7F05ABDC::Unk7F05B5C0(TFLOAT a_fDeltaTime)
+void TUnk7F05ABDC::UpdateInstances(TFLOAT a_fDeltaTime)
 {
     RefVector::Iterator itEnd = m_oRefs.End();
     for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it) {
@@ -268,7 +268,7 @@ void TUnk7F05ABDC::Unk7F05B5C0(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F05ABDC::Unk7F05B68C()
+void TUnk7F05ABDC::RenderInstances()
 {
     RefVector::Iterator itEnd = m_oRefs.End();
     for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it)

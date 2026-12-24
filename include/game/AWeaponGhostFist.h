@@ -47,17 +47,17 @@ public:
     AWeaponGhostFist(); // fn_7F1933B4
     virtual ~AWeaponGhostFist();
 
-    virtual TINT Unk7F18BA04(); // returns 0
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F18BA1C();
+    virtual TINT GetWeaponType(); // returns 0
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void StopCharge();
 
     // The extra vtable slot; creates the hit and updates the weapon.
-    virtual void Unk7F193680(const TVector4 &a_rVec) __asm__("fn_7F193680");
+    virtual void FireFist(const TVector4 &a_rVec) __asm__("fn_7F193680");
 
-    void Unk7F1934CC(const TVector4 &a_rVec, const TVector4 &a_rVec1);
-    void Unk7F19358C(const TVector4 &a_rVec, const TVector4 &a_rVec1);
-    void Unk7F1935F0(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2);
-    void Unk7F193B7C(TINT a_iUnk);
+    void StartFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1);
+    void MoveFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1);
+    void MoveFistEffectsFrom(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2);
+    void SetCollisionMask(TINT a_iUnk);
     void Unk7F193B9C(TINT a_iUnk);
 
     TUnk7F1E52B8 m_unk10;

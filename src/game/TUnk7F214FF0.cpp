@@ -59,7 +59,7 @@
 
 TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
-void Unk7F2156A0(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
+void ShakeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
 
 // ---- TUnk7F214FF0: the menu's text box ----
 
@@ -103,13 +103,13 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR 
     pText->SetScale(m_fUnkE0);
     m_pFrame = new TUnk7F037D6C(3, 0.05f);
     T2GUITextureSection *pEntry = Unk7F2AECAC("zap1");
-    m_pFrame->Unk7F037E50((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pFrame->SetPictureSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pFrame->m_oTransform.Scale(1.0f, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk194);
-    m_pFrame->Unk7F037E74(0, pEntry);
+    m_pFrame->SetFramePicture(0, pEntry);
     T2GUITextureSection *pZap2 = Unk7F2AECAC("zap2");
-    m_pFrame->Unk7F037E74(1, pZap2);
+    m_pFrame->SetFramePicture(1, pZap2);
     T2GUITextureSection *pZap3 = Unk7F2AECAC("zap3");
-    m_pFrame->Unk7F037E74(2, pZap3);
+    m_pFrame->SetFramePicture(2, pZap3);
     for (TINT i = 0; i < 2; i++) {
         pEntry = Unk7F2AECAC("MenuKnob");
         m_apKnob[i] = new T2GUIRectangle();
@@ -177,7 +177,7 @@ void TUnk7F214FF0::SetEnabled(TBOOL a_bEnabled)
         m_oText.m_iUnk3C = (a_bEnabled != 0 ? 0xFF0000 : 0x7F0000) | 0xFF;
 }
 
-void TUnk7F214FF0::Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed)
+void TUnk7F214FF0::SetTextColour(TUINT32 a_uiColour, TINT a_iFixed)
 {
     m_oText.m_iUnk3C = a_uiColour;
     m_iUnkD8 = a_iFixed;
@@ -188,12 +188,12 @@ void TUnk7F214FF0::Render()
 {
     T2GUIElement::Render();
     if (m_iUnkCC != 0)
-        m_oText.Unk7F2AEAB8((void *)Unk7F2156A0);
+        m_oText.Unk7F2AEAB8((void *)ShakeTextCallback);
     else
         m_oText.Unk7F2AEAB8(TNULL);
 }
 
-void Unk7F2156A0(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
+void ShakeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
 {
     *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
     *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);

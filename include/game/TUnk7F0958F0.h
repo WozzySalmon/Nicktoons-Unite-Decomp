@@ -22,12 +22,12 @@ public:
 
     TUnk7F0958F0();
     virtual ~TUnk7F0958F0();
-    TINT Unk7F095A74(TVector4 *a_pOut, TINT a_iIndex, void *a_pOwner, TFLOAT a_fValue);
-    Entry *Unk7F095B20(TINT a_iIndex);
-    void Unk7F095B2C(TFLOAT a_fValue);
-    TINT Unk7F095B70();
+    TINT TakeSlot(TVector4 *a_pOut, TINT a_iIndex, void *a_pOwner, TFLOAT a_fValue);
+    Entry *GetSlot(TINT a_iIndex);
+    void UpdateSlots(TFLOAT a_fValue);
+    TINT GetNumTaken();
     // Frees every slot a_pOwner holds.
-    void Unk7F095BAC(void *a_pOwner);
+    void ReleaseOwner(void *a_pOwner);
 
     Entry m_aEntries[4]; // 0x00..0x7F
 };

@@ -81,25 +81,25 @@ void TUnk7F053798::Unk7F053870(TINT a_iUnk)
         TFree(this);
 }
 
-void TUnk7F053798::Unk7F0538E4(TINT a_iUnk, TFLOAT a_fUnk, const TVector4 &a_rVec,
+void TUnk7F053798::AddLight(TINT a_iUnk, TFLOAT a_fUnk, const TVector4 &a_rVec,
                                TUINT8 a_ucUnk1, TUINT8 a_ucUnk2, TUINT8 a_ucUnk3)
 {
     if (m_iUnk20 < m_iUnk08) {
         TUnk7F053E80 *p = &m_pUnk1C[m_iUnk20];
         m_iUnk20++;
-        p->Unk7F053E48(a_iUnk, a_fUnk, a_rVec, a_ucUnk1, a_ucUnk2, a_ucUnk3);
+        p->SetUp(a_iUnk, a_fUnk, a_rVec, a_ucUnk1, a_ucUnk2, a_ucUnk3);
     }
 }
 
-void TUnk7F053798::Unk7F05392C()
+void TUnk7F053798::ClearLights()
 {
     m_iUnk0C = 0;
     m_iUnk20 = 0;
 }
 
-void TUnk7F053798::Unk7F05393C()
+void TUnk7F053798::UpdateModels()
 {
-    Unk7F05FF4C(lbl_801958A0, Unk7F053CF8);
+    Unk7F05FF4C(lbl_801958A0, LightModelCallback);
 }
 
 // Stand-ins for the constants of two functions stripped from the retail build.
@@ -117,7 +117,7 @@ static TSTRIPPED void TUnk7F053798_StrippedHalf(TFLOAT *a_pValues)
     a_pValues[1] = 0.0f;
 }
 
-void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
+void TUnk7F053798::LightInstance(AModelInstance *a_pObject)
 {
     TFLOAT fBestSun = lbl_801984EC;
     TVector4 vPos;
@@ -152,7 +152,7 @@ void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
 
     if (iAmbient >= 0) {
         TUINT8 uiRed, uiGreen, uiBlue;
-        m_pUnk1C[iAmbient].Unk7F053E80(vPos, Unk7F312088(fBestAmbient), uiRed, uiGreen, uiBlue);
+        m_pUnk1C[iAmbient].GetColourAt(vPos, Unk7F312088(fBestAmbient), uiRed, uiGreen, uiBlue);
         a_pObject->SetUnk60(TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f));
     } else {
         a_pObject->m_vUnk60 = TVector4::VEC_ZERO;
@@ -160,7 +160,7 @@ void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
     if (iSun >= 0) {
         TVector4 vDir;
         TUINT8 uiRed, uiGreen, uiBlue;
-        m_pUnk1C[iSun].Unk7F054054(vPos, Unk7F312088(fBestSun), uiRed, uiGreen, uiBlue, vDir);
+        m_pUnk1C[iSun].BlendWithGlobal(vPos, Unk7F312088(fBestSun), uiRed, uiGreen, uiBlue, vDir);
         TVector4 vColour(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f);
         a_pObject->SetUnk70(vDir);
         a_pObject->SetUnk80(vColour);
@@ -173,7 +173,7 @@ void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
 // The model manager calls this for every model: each shown instance gets
 // the float at 0x8C of its transform object, then goes to the viewfinder
 // (flag 0x40) or has its three vectors cleared.
-void TUnk7F053798::Unk7F053CF8(TUnk7F05ABDC *a_pModel)
+void TUnk7F053798::LightModelCallback(TUnk7F05ABDC *a_pModel)
 {
     TUnk7F05ABDC::RefVector::Iterator itEnd = a_pModel->m_oRefs.End();
     // DEADLOCAL: 16 bytes of the original's frame that no instruction
@@ -188,7 +188,7 @@ void TUnk7F053798::Unk7F053CF8(TUnk7F05ABDC *a_pModel)
             if (!(pInstance->m_uiUnk14 & 0x40))
                 bFlag = TFALSE;
             if (bFlag) {
-                ms_pSingleton->Unk7F053968(pInstance);
+                ms_pSingleton->LightInstance(pInstance);
             } else {
                 pInstance->m_vUnk70 = TVector4::VEC_ZERO;
                 pInstance->m_vUnk80 = TVector4::VEC_ZERO;
@@ -199,7 +199,7 @@ void TUnk7F053798::Unk7F053CF8(TUnk7F05ABDC *a_pModel)
 }
 
 // The 0x20-byte camera descriptions.
-void TUnk7F053E80::Unk7F053E48(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
+void TUnk7F053E80::SetUp(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
                                 TUINT8 a_ucUnk14, TUINT8 a_ucUnk15, TUINT8 a_ucUnk16)
 {
     m_vec00 = a_rVec;
@@ -210,7 +210,7 @@ void TUnk7F053E80::Unk7F053E48(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a
     m_iUnk18 = a_iUnk18;
 }
 
-void TUnk7F053E80::Unk7F053E80(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT8 &a_ruRed, TUINT8 &a_ruGreen,
+void TUnk7F053E80::GetColourAt(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT8 &a_ruRed, TUINT8 &a_ruGreen,
                                TUINT8 &a_ruBlue)
 {
     TFLOAT fNear = m_fUnk10 * 0.5f;
@@ -225,7 +225,7 @@ void TUnk7F053E80::Unk7F053E80(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT
     a_ruBlue = (TINT)(m_aUnk14[2] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucSource0[2]);
 }
 
-void TUnk7F053E80::Unk7F054054(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,
+void TUnk7F053E80::BlendWithGlobal(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,
                                 TUINT8 &a_ruc1, TUINT8 &a_ruc2, TVector4 &a_rOut)
 {
     TFLOAT fBlend = 1.0f - (a_fUnk / m_fUnk10 - 0.5f) * 2.0f;

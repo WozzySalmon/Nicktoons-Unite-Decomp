@@ -70,7 +70,7 @@ void AWalkerBehaviour::SelectSchedule()
                 iTask = 0xD;
             } else {
                 TFLOAT fFar = g_pUnk80195B1C->m_pUnk8->m_fUnk8;
-                if (fDistSq < fFar * fFar || ((TUnk7F0F5E48 *)m_pUnk0C)->IsUnk864() || !Unk7F0F6200()) {
+                if (fDistSq < fFar * fFar || ((TUnk7F0F5E48 *)m_pUnk0C)->IsUnk864() || !IsFacingEnemy()) {
                     iTask = 0x56;
                 } else {
                     iTask = 0x58;
@@ -120,7 +120,7 @@ void AWalkerBehaviour::Unk9(TFLOAT a_fDeltaTime)
     AEnemyBehaviour::Unk9(a_fDeltaTime);
 }
 
-TBOOL AWalkerBehaviour::Unk7F0F6200()
+TBOOL AWalkerBehaviour::IsFacingEnemy()
 {
     if (m_fUnk124 > 0.0f)
         return TFALSE;

@@ -103,13 +103,13 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
                 do {
                     m_vUnk50.Add(vOffset * 0.8f * 0.8f);
                     fDistance -= 0.8f * 0.8f;
-                    TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBD28(m_vUnk50, vNormal, vDelta);
+                    TUnk7F1FBFBC::ms_pSingleton->SpawnFireCrack(m_vUnk50, vNormal, vDelta);
                 } while (fDistance > 0.8f * 0.8f);
             }
         } else {
             TVector4 vTarget = vHit + vDirection;
             m_vUnk50 = vTarget;
-            TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBD28(m_vUnk50, vNormal, vDelta);
+            TUnk7F1FBFBC::ms_pSingleton->SpawnFireCrack(m_vUnk50, vNormal, vDelta);
             m_iUnk60 = 1;
         }
     }
@@ -122,7 +122,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
 
     if (bHit == TTRUE) {
         vDelta.Negate3(vDelta);
-        TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBC74(vHit, vNormal, vDelta);
+        TUnk7F1FBFBC::ms_pSingleton->SpawnFire(vHit, vNormal, vDelta);
     } else {
         Unk06();
     }

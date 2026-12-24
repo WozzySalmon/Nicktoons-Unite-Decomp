@@ -62,10 +62,10 @@ public:
     TFLOAT m_fUnkE4;            // 0xE4
     TFLOAT m_fUnkE8;            // 0xE8
 
-    void Unk7F1CF844();
-    void Unk7F1CFB28();
-    void Unk7F1CFEBC();
-    void Unk7F1CFF98(TFLOAT a_fAlpha);
+    void CreateNameBar();
+    void CreateFrames();
+    void PlaceSelection();
+    void SetStackAlpha(TFLOAT a_fAlpha);
 };
 
 // The two variants (vtables at 0x80099850 and 0x800997C8; code in
@@ -146,12 +146,12 @@ public:
     virtual void OnDeactivate();
     virtual TINT Unk23();
 
-    void Unk7F1D65A8();
-    void Unk7F1D66C0();
-    void Unk7F1D67F8();
-    void Unk7F1D6930();
-    void Unk7F1D6A58(TINT a_iUnk);
-    void Unk7F1D6B78(TINT a_iUnk);
+    void ShowUpgradePage();
+    void ShowUndoQuestion();
+    void ShowKeepQuestion();
+    void ShowSavingPage();
+    void ShowGoddardPage(TINT a_iUnk);
+    void OnAnswer(TINT a_iUnk);
 
     // Stripped inline functions of this class left their strings in this
     // unit's .rodata (the four character names before TTextureFactoryHAL).

@@ -111,7 +111,7 @@ public:
     // Returns a unit vector perpendicular to a_rcVec, with x or y 0 (the
     // larger of |x| and |y| stays). Static and by value: callers pass the
     // result's address in r3 and use that object, not the returned pointer
-    // (AZombieBase::Unk7F1A5BB0).
+    // (AZombieBase::IsSummonSpaceFree).
     static TVector4 Unk7F2995A8(const TVector4 &a_rcVec);
     // Returns a_rcVec rotated by a_fAngle around a_rcAxis (Rodrigues).
     static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle);

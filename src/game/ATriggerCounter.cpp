@@ -85,7 +85,7 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             TUnk80195D08::ms_pSingleton->Unk7F1C50C4();
             if (m_bShowCounterHud) {
                 TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AA38(0);
-                Unk7F156338(1);
+                ShowCounterHud(1);
             }
             TINT i = 0;
             if (m_apTargets[0]) {
@@ -114,15 +114,15 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AEE8();
         if (m_iCounter == 0) {
             ATriggerUtil::TriggerAllTargets(this);
-            if (!Unk7F156304())
-                Unk7F156338(0);
+            if (!HasHud())
+                ShowCounterHud(0);
             else if (m_bShowCounterHud)
                 TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AA38(1);
         }
     }
 }
 
-TBOOL ATriggerCounter::Unk7F156304()
+TBOOL ATriggerCounter::HasHud()
 {
     switch (m_iCounterType) {
     case 1:
@@ -139,7 +139,7 @@ TBOOL ATriggerCounter::Unk7F156304()
     }
 }
 
-void ATriggerCounter::Unk7F156338(TBOOL a_bShow)
+void ATriggerCounter::ShowCounterHud(TBOOL a_bShow)
 {
     m_bShowCounterHud = a_bShow;
     TUnk801959B8 *pHud = TUnk80195958::ms_pSingleton->m_pUnk60;

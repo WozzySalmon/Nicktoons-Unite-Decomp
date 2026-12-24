@@ -15,15 +15,15 @@ template<> TUnk7F129738 *&TUnk7F12AD64List::Pop();
 TUnk7F12AB84::TUnk7F12AB84()
     : m_oList(-1)
 {
-    Unk7F12AC20();
+    CreateDoodles();
 }
 
 TUnk7F12AB84::~TUnk7F12AB84()
 {
-    Unk7F12AC94();
+    DestroyDoodles();
 }
 
-void TUnk7F12AB84::Unk7F12AC20()
+void TUnk7F12AB84::CreateDoodles()
 {
     TUINT32 i = 0;
     do {
@@ -33,7 +33,7 @@ void TUnk7F12AB84::Unk7F12AC20()
     } while (i <= 0x17);
 }
 
-void TUnk7F12AB84::Unk7F12AC94()
+void TUnk7F12AB84::DestroyDoodles()
 {
     TUINT32 i = 0;
     do {
@@ -44,12 +44,12 @@ void TUnk7F12AB84::Unk7F12AC94()
     } while (i <= 0x17);
 }
 
-TUnk7F129738 *TUnk7F12AB84::Unk7F12ACFC()
+TUnk7F129738 *TUnk7F12AB84::TakeDoodle()
 {
     return m_oList.Pop();
 }
 
-void TUnk7F12AB84::Unk7F12AD24(TUnk7F129738 *a_pObj)
+void TUnk7F12AB84::ReturnDoodle(TUnk7F129738 *a_pObj)
 {
     a_pObj->Unk7F129E50();
     m_oList.Push(a_pObj);

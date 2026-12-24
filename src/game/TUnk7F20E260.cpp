@@ -72,12 +72,12 @@ void TUnk7F20E260::Tick(TFLOAT a_fDeltaTime)
     m_oPicture.T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void TUnk7F20E260::Unk7F20E338(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void TUnk7F20E260::SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_oPicture.Create(a_fWidth, a_fHeight);
 }
 
-void TUnk7F20E260::Unk7F20E35C(T2GUITextureSection *a_pMaterial)
+void TUnk7F20E260::SetPicture(T2GUITextureSection *a_pMaterial)
 {
     m_oPicture.Unk7F2AE710(a_pMaterial);
 }

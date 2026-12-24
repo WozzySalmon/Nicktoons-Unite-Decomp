@@ -56,7 +56,7 @@
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
 
-void Unk7F211C00(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
+void ShakeCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
 TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
 TUnk7F21171C::TUnk7F21171C()
@@ -87,7 +87,7 @@ TUnk7F21171CStyle TUnk7F21171CStyle::operator=(const TUnk7F21171CRecord &a_rReco
     return *this;
 }
 
-void TUnk7F21171C::Unk7F211828(const TUnk7F21171CRecord *a_pRecord)
+void TUnk7F21171C::Create(const TUnk7F21171CRecord *a_pRecord)
 {
     m_oStyle = *a_pRecord;
     T2GUITextBox *pText = &m_oText;
@@ -142,7 +142,7 @@ void TUnk7F21171C::SetEnabled(TBOOL a_bEnabled)
     m_oText.m_iUnk3C = m_oStyle.m_uiUnk1C;
 }
 
-void TUnk7F21171C::Unk7F211A80(TINT a_iUnk)
+void TUnk7F21171C::SetChosen(TINT a_iUnk)
 {
     m_iUnkC0 = a_iUnk;
     m_oText.m_iUnk3C = m_oStyle.m_uiUnk20;
@@ -152,7 +152,7 @@ void TUnk7F21171C::Render()
 {
     T2GUIElement::Render();
     if (m_iUnkBC != 0 && m_iUnkEC == 0) {
-        m_oText.Unk7F2AEAB8((void *)Unk7F211C00);
+        m_oText.Unk7F2AEAB8((void *)ShakeCallback);
         return;
     }
     m_oText.Unk7F2AEAB8(TNULL);
@@ -187,7 +187,7 @@ void TUnk7F21171C::Unk13(TFLOAT a_fUnk)
 
 // The selected text's shake: a random offset from -1 to 1 on each axis (the
 // text's per-character callback).
-void Unk7F211C00(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
+void ShakeCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
 {
     *a_pfX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
     *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);

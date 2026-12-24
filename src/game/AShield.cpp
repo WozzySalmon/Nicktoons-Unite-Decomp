@@ -166,7 +166,7 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             if (pEffect) {
                 TVector4 v(m_vTranslation);
                 v.y += m_fUnk174 * -0.65f;
-                pEffect->Unk7F1ED9E0(v, a_pOut, a_pUnk);
+                pEffect->Start(v, a_pOut, a_pUnk);
                 if (m_pUnk160->IsA(&APlayerEntity::ms_oClass)) {
                     if (Unk7F077700(a_iUnk) == 1) {
                         TINT iDamage = -(TINT)((TFLOAT)Unk7F0768D4(a_iUnk) * TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk88);
@@ -209,7 +209,7 @@ void AShield::Tick(TFLOAT a_fDeltaTime)
         oModel->SetOpacity(fLargest);
     }
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i]->Unk7F1EDCD8(a_fDeltaTime);
+        m_apUnk150[i]->Update(a_fDeltaTime);
 }
 
 TUnk7F1ED53C *AShield::FindFreeEffect()

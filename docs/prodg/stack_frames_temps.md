@@ -156,7 +156,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   tell the two apart. In the assigned form the return temporary takes its
   slot before the operator's local, so both sit above every named local and
   above a block-scoped TRef declared earlier (`mOut = mLocal * mBone;` in
-  AWeaponQuarterBackGear::Unk7F198708: named matrices at 0x8-0x88, TRef at
+  AWeaponQuarterBackGear::UpdateHelmet: named matrices at 0x8-0x88, TRef at
   0xC8, temporary 0xD0, the operator's local 0x110).
 
 <!-- archive: L1963-L1969 -->
@@ -368,7 +368,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   ends, so a local declared after the call takes the start of it
   (`V a; F(a, 0); V b;` with a 64-byte dead local in `F`: `b` right after
   `a`, 48 untouched bytes after `b`). A gap that sits *before* a later
-  local (AWeaponRemedy::Unk7F18BA0C: 64 bytes, then `vVelocity`) was still
+  local (AWeaponRemedy::Update: 64 bytes, then `vVelocity`) was still
   in use when that local was declared: an object of an enclosing block,
   or the later local is itself a local of the same inline. An ignored
   by-value return of an inline is not a gap either: its slot is freed at
@@ -496,7 +496,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   used-once rule (`REG_EQUIV`, then the use takes `r31+N` again) never
   applies and global alloc keeps it in a register. Not solved yet: the
   original hoists some of these addresses but not others in the same
-  function (AWeaponFoamGloves `Unk7F191A30`, `Unk7F190DB8`; see
+  function (AWeaponFoamGloves `MirrorMatrix`, `UpdateGloves`; see
   `docs/units/game/AWeaponFoamGloves.md`).
 - **Two saved registers of GCSE-hoisted addresses swapped (same code
   otherwise): the same bucket order decides it.** Equal-priority pseudos

@@ -181,9 +181,9 @@ void AJackFenton::Tick(TFLOAT a_fDeltaTime)
         }
         m_aGloves[i]->SetOpacity(fScale);
     }
-    m_oUnk41C.Unk7F1F6ED4(a_fDeltaTime);
+    m_oUnk41C.Update(a_fDeltaTime);
     m_aGloves[0]->SetFXMeshValues(m_oUnk41C.GetUnk0(), 0, m_oUnk41C.GetUnk4(), 0);
-    m_oUnk430.Unk7F1F6ED4(a_fDeltaTime);
+    m_oUnk430.Update(a_fDeltaTime);
     m_aGloves[1]->SetFXMeshValues(m_oUnk430.GetUnk0(), 0, m_oUnk430.GetUnk4(), 0);
 
     if (IsAttacking() != 0) {

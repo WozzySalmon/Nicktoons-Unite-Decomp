@@ -42,7 +42,7 @@ void TUnk7F203B2C::Tick(TFLOAT a_fDeltaTime)
     m_pText->m_iUnk3C = iValue;
 }
 
-void TUnk7F203B2C::Unk7F203D2C()
+void TUnk7F203B2C::UpdateIcon()
 {
     AInputMapManager *pManager = AInputMapManager::ms_pSingleton;
     TINT iPushed = 0;

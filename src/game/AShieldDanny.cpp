@@ -35,15 +35,15 @@ AShieldDanny::AShieldDanny(void *a_pUnk)
 
 
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
-    p0->Unk7F1F0AB0(oMatrix, 0.0f, 1.0f);
+    p0->SetUp(oMatrix, 0.0f, 1.0f);
     oMatrix = TMatrix44::IDENTITY;
     oMatrix.Unk7F293358(lbl_801984C8 * (1.0f / 3.0f));
     oMatrix.Unk7F293218(2.0f * lbl_801984C8 * (1.0f / 3.0f));
-    p1->Unk7F1F0AB0(oMatrix, 1.0f / 3.0f, 1.0f);
+    p1->SetUp(oMatrix, 1.0f / 3.0f, 1.0f);
     oMatrix = TMatrix44::IDENTITY;
     oMatrix.Unk7F293358(2.0f * lbl_801984C8 * (1.0f / 3.0f));
     oMatrix.Unk7F293218(lbl_801984C8 * (-2.0f / 3.0f));
-    p2->Unk7F1F0AB0(oMatrix, 2.0f / 3.0f, 1.0f);
+    p2->SetUp(oMatrix, 2.0f / 3.0f, 1.0f);
     m_iUnk170 = 0x43;
 }
 
@@ -64,7 +64,7 @@ void AShieldDanny::Raise()
     TVector4 oVec = m_vTranslation;
     oVec.y += lbl_80198384;
     for (TINT i = 0; i < 3; i++)
-        m_aGhost[i].Unk7F1F0B4C(oVec);
+        m_aGhost[i].Start(oVec);
 }
 
 void AShieldDanny::Lower()
@@ -72,7 +72,7 @@ void AShieldDanny::Lower()
     if (m_iUnk15C != 0) {
         AShield::Lower();
         for (TINT i = 0; i < 3; i++)
-            m_aGhost[i].Unk7F1F0B9C();
+            m_aGhost[i].Stop();
     }
 }
 
@@ -81,7 +81,7 @@ void AShieldDanny::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk15C != 0) {
         AShield::Tick(a_fDeltaTime);
         for (TINT i = 0; i < 3; i++)
-            m_aGhost[i].Unk7F1F0BC4(a_fDeltaTime);
+            m_aGhost[i].Update(a_fDeltaTime);
     }
 }
 
@@ -91,7 +91,7 @@ void AShieldDanny::SetPosition(const TVector4 &a_rcPosition)
     TVector4 oVec = a_rcPosition;
     oVec.y += lbl_80198384;
     for (TINT i = 0; i < 3; i++)
-        m_aGhost[i].Unk7F1F0C98(oVec);
+        m_aGhost[i].SetPosition(oVec);
 }
 
 void AShieldDanny::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)

@@ -21,7 +21,7 @@ public:
     virtual TFLOAT Unk18();
 
     // Sets the font, the text and the width the text is laid out in.
-    void Unk7F038E74(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth);
+    void SetUpText(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth);
 
     // Calls through it are virtual (the screens of game/Unk7F1C8B04.cpp).
     T2GUITextBox *GetText() TSTRIPPED;

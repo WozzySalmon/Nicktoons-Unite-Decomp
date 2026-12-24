@@ -8,7 +8,7 @@
 // its address's name.
 class TUnk7F1972ACObject {
 public:
-    void Unk7F193B7C(TINT a_iUnk) __asm__("Unk7F193B7C__16AWeaponGhostFisti");
+    void SetCollisionMask(TINT a_iUnk) __asm__("SetCollisionMask__16AWeaponGhostFisti");
 };
 
 #endif

@@ -20,12 +20,12 @@ TUnk7F1F4734::~TUnk7F1F4734()
 {
 }
 
-void TUnk7F1F4734::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
+void TUnk7F1F4734::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
-    TUnk7F1ED53C::Unk7F1ED9E0(a_rcPosition, a_pUnk, a_pUnk2);
+    TUnk7F1ED53C::Start(a_rcPosition, a_pUnk, a_pUnk2);
 }
 
-void TUnk7F1F4734::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
+void TUnk7F1F4734::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1ED53C::Unk7F1EDCD8(a_fDeltaTime);
+    TUnk7F1ED53C::Update(a_fDeltaTime);
 }

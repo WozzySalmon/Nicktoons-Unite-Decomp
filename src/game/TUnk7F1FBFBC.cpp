@@ -52,16 +52,16 @@ TUnk7F1FBFBC::TUnk7F1FBFBC()
     }
 }
 
-void TUnk7F1FBFBC::Unk7F1FBC1C(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
+void TUnk7F1FBFBC::SpawnIce(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
 {
-    ACrystalIce *pIce = Unk7F1FBEB4();
+    ACrystalIce *pIce = FindFreeIce();
     if (pIce)
         pIce->Spawn(a_rUnk1, a_rUnk2);
 }
 
-void TUnk7F1FBFBC::Unk7F1FBC74(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3)
+void TUnk7F1FBFBC::SpawnFire(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3)
 {
-    ACrystalFire *pFire = Unk7F1FBF64();
+    ACrystalFire *pFire = FindFreeFire();
     if (!pFire)
         return;
 
@@ -79,14 +79,14 @@ void TUnk7F1FBFBC::Unk7F1FBC74(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2,
     }
 }
 
-void TUnk7F1FBFBC::Unk7F1FBD28(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3)
+void TUnk7F1FBFBC::SpawnFireCrack(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3)
 {
-    ACrystalFireCrack *pCrack = Unk7F1FBF90();
+    ACrystalFireCrack *pCrack = FindFreeFireCrack();
     if (pCrack)
         pCrack->Spawn(a_rUnk1, a_rUnk2, a_rUnk3);
 }
 
-void TUnk7F1FBFBC::Unk7F1FBD74(TFLOAT a_fDeltaTime)
+void TUnk7F1FBFBC::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 0x60; i++)
         m_apUnk04[i]->Tick(a_fDeltaTime);
@@ -113,7 +113,7 @@ void TUnk7F1FBFBC::Unk7F1FBD74(TFLOAT a_fDeltaTime)
     }
 }
 
-ACrystalIce *TUnk7F1FBFBC::Unk7F1FBEB4()
+ACrystalIce *TUnk7F1FBFBC::FindFreeIce()
 {
     TINT iFree = 0;
     for (TINT i = 0; i < 0x60; i++) {
@@ -135,7 +135,7 @@ ACrystalIce *TUnk7F1FBFBC::Unk7F1FBEB4()
     return TNULL;
 }
 
-ACrystalFire *TUnk7F1FBFBC::Unk7F1FBF64()
+ACrystalFire *TUnk7F1FBFBC::FindFreeFire()
 {
     for (TINT i = 0; i < 0x20; i++) {
         if (!m_apUnk184[i]->m_iUnk188)
@@ -144,7 +144,7 @@ ACrystalFire *TUnk7F1FBFBC::Unk7F1FBF64()
     return TNULL;
 }
 
-ACrystalFireCrack *TUnk7F1FBFBC::Unk7F1FBF90()
+ACrystalFireCrack *TUnk7F1FBFBC::FindFreeFireCrack()
 {
     for (TINT i = 0; i < 0x20; i++) {
         if (!m_apUnk204[i]->m_iUnk188)

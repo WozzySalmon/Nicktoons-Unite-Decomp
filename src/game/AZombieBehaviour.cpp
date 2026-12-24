@@ -20,7 +20,7 @@ TDEFINE_CLASS(AZombieBehaviour, AAIBehaviour, 0x10000, 16);
 
 AZombieBehaviour::AZombieBehaviour() {}
 
-AZombieBase *AZombieBehaviour::Unk7F1A67DC()
+AZombieBase *AZombieBehaviour::GetZombie()
 {
     return (AZombieBase *)m_pUnk0C;
 }
@@ -37,30 +37,30 @@ void AZombieBehaviour::SelectSchedule()
                       ((AZombieBase *)m_pUnk0C)->m_pGhost != TNULL;
         TINT iUnk;
         if (bBusy)
-            iUnk = Unk7F1A696C();
+            iUnk = ChoosePossessedSchedule();
         else
-            iUnk = Unk7F1A69F4();
+            iUnk = ChooseFreeSchedule();
 
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(iUnk);
     }
 }
 
-TINT AZombieBehaviour::Unk7F1A696C()
+TINT AZombieBehaviour::ChoosePossessedSchedule()
 {
     if ((ANTWorldEntity *)GetSelectedEnemy() == TNULL) {
         TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(10);
         return iRoll <= 3;
     }
-    AZombieBase *pOwner = Unk7F1A67DC();
-    if (pOwner->Unk7F1A5858() == 0)
+    AZombieBase *pOwner = GetZombie();
+    if (pOwner->CanSummonNow() == 0)
         return 1;
     return 0x85;
 }
 
-TINT AZombieBehaviour::Unk7F1A69F4()
+TINT AZombieBehaviour::ChooseFreeSchedule()
 {
     if ((ANTWorldEntity *)GetSelectedEnemy() != TNULL) {
-        TFLOAT fDistance = Unk7F1A6C54();
+        TFLOAT fDistance = GetSelectedEnemyDistanceSq();
         TFLOAT fRange = TUnk80195B88::ms_pSingleton->m_fUnk14;
         if (fDistance <= fRange * fRange)
             return 0x84;
@@ -101,13 +101,13 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
         ((ANTWorldEntity *)m_pUnk0C)->SetState(0x73, -1.0f);
         break;
     case 0x4: {
-        AZombieBase *pZombie = Unk7F1A67DC();
+        AZombieBase *pZombie = GetZombie();
         TBOOL bBusy = pZombie->m_oSpawn.m_iType != -1 || pZombie->m_pGhost != TNULL;
         TINT iState;
         if (bBusy) {
             iState = 0;
         } else {
-            TFLOAT fDistance = Unk7F1A6C54();
+            TFLOAT fDistance = GetSelectedEnemyDistanceSq();
             iState = 0;
             if (fDistance != -1.0f) {
                 TFLOAT fRange = TUnk80195B88::ms_pSingleton->m_fUnk14;
@@ -121,7 +121,7 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     return 1;
 }
 
-TFLOAT AZombieBehaviour::Unk7F1A6C54()
+TFLOAT AZombieBehaviour::GetSelectedEnemyDistanceSq()
 {
     if ((ANTWorldEntity *)GetSelectedEnemy() != TNULL)
         return TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
@@ -143,7 +143,7 @@ TUnk7F0AEBDCNode *AZombieBehaviour::ChooseEnemy()
 
 TINT AZombieBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
 {
-    AZombieBase *pOwner = Unk7F1A67DC();
+    AZombieBase *pOwner = GetZombie();
     TBOOL bBusy = pOwner->m_oSpawn.m_iType != -1 || pOwner->m_pGhost != TNULL;
     if (bBusy) {
         if (a_pEntity->IsA(&APlayerEntity::ms_oClass))

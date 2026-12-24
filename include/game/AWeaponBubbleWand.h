@@ -27,15 +27,15 @@ public:
 
     // AWeapon's slots 3, 4 and 10; slot 3 is written inline, after the
     // static initialiser, as in the original.
-    virtual TINT Unk7F18BA04() { return 4; }
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F18B490(TBOOL a_bUnk);
-    virtual void Unk7F18D078(TINT a_iUnk); // slot 13: ABob passes 0
+    virtual TINT GetWeaponType() { return 4; }
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void SetVisible(TBOOL a_bUnk);
+    virtual void StartBubble(TINT a_iUnk); // slot 13: ABob passes 0
 
-    void Unk7F18D39C();
+    void ReleaseBubble();
     // Places the wand (ABob passes a matrix) and its effect at the nozzle.
-    void Unk7F18D47C(const TMatrix44 &a_rcTransform);
-    TBOOL Unk7F18D4F8(TVector4 &a_rVec);
+    void SetWandMatrix(const TMatrix44 &a_rcTransform);
+    TBOOL IsBlocked(TVector4 &a_rVec);
     // A member the original linker stripped (see the .cpp).
     TFLOAT UnkStripped1() TSTRIPPED;
 

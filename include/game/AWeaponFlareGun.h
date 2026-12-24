@@ -17,10 +17,10 @@ public:
     virtual ~AWeaponFlareGun();
 
     // Inline: emitted after the static initialiser (fn_7F18FB78).
-    TINT Unk7F18BA04() { return 0xA; }
-    void Unk7F18BA0C(TFLOAT a_fDeltaTime);
-    void Unk7F18B490(TBOOL a_bUnk) __asm__("fn_7F18FAA0");
-    virtual void Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *a_pOffset) __asm__("fn_7F18F8D0");
+    TINT GetWeaponType() { return 0xA; }
+    void Update(TFLOAT a_fDeltaTime);
+    void SetVisible(TBOOL a_bUnk) __asm__("fn_7F18FAA0");
+    virtual void FireFlare(const TVector4 &a_rDirection, const TVector4 *a_pOffset) __asm__("fn_7F18F8D0");
 
     TINT m_iUnk10;              // 0x10
     TINT m_iUnk14;              // 0x14: the joint found by the "nozzle" name

@@ -72,7 +72,7 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
             -TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkA8, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkA8);
         TVector4 vTarget = vOldPosition + vSpread;
         if (FindGround(vTarget, vHitPosition, vNormal) == 1) {
-            TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBC1C(vHitPosition, vNormal);
+            TUnk7F1FBFBC::ms_pSingleton->SpawnIce(vHitPosition, vNormal);
             if (m_iUnk6C && m_pUnk68) {
                 AParticle *pParticle = m_pUnk68->EmitOne();
                 if (pParticle != TNULL) {

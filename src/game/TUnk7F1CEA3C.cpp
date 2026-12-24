@@ -13,8 +13,8 @@ TUnk7F1CEA3C::TUnk7F1CEA3C(AInGameMainMenuState *a_pState)
     m_iUnk128 = 0;
     m_pUnk12C = TNULL;
     m_iUnk134 = 0;
-    Unk7F1CEB78();
-    Unk7F1CEC30();
+    CreateBackground();
+    CreateTextBox();
 }
 
 TUnk7F1CEA3C::~TUnk7F1CEA3C()
@@ -28,7 +28,7 @@ TUnk7F1CEA3C::~TUnk7F1CEA3C()
     m_pUnk124 = TNULL;
 }
 
-void TUnk7F1CEA3C::Unk7F1CEB78()
+void TUnk7F1CEA3C::CreateBackground()
 {
     TFLOAT fWidth, fHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
@@ -40,7 +40,7 @@ void TUnk7F1CEA3C::Unk7F1CEB78()
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk124);
 }
 
-void TUnk7F1CEA3C::Unk7F1CEC30()
+void TUnk7F1CEA3C::CreateTextBox()
 {
     m_pUnk12C = new TUnk7F21863C();
     m_pUnk12C->m_iUnk30 = m_pUnk12C->m_iUnk2C = 4;
@@ -51,7 +51,7 @@ void TUnk7F1CEA3C::Unk7F1CEC30()
 void TUnk7F1CEA3C::Unk09()
 {
     if (m_iUnk128 != 0) {
-        Unk7F1CEF7C(1);
+        ShowBox(1);
         m_pUnk124->m_uiFlags |= 1;
     }
     if (g_oTheApp.m_unk78 == 0)
@@ -60,7 +60,7 @@ void TUnk7F1CEA3C::Unk09()
 
 void TUnk7F1CEA3C::Unk10()
 {
-    Unk7F1CEF7C(0);
+    ShowBox(0);
     g_oTheApp.SetUnk78(0);
 }
 
@@ -85,7 +85,7 @@ void TUnk7F1CEA3C::Unk08(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1CEA3C::Unk7F1CEDF4(const TWCHAR *a_wszText)
+void TUnk7F1CEA3C::ShowMessage(const TWCHAR *a_wszText)
 {
     AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
@@ -110,7 +110,7 @@ void TUnk7F1CEA3C::Unk7F1CEDF4(const TWCHAR *a_wszText)
     AInputMapManager::ms_pSingleton->PopInputMap();
 }
 
-void TUnk7F1CEA3C::Unk7F1CEF7C(TINT a_bShow)
+void TUnk7F1CEA3C::ShowBox(TINT a_bShow)
 {
     if (m_pUnk12C)
         m_pUnk12C->SetFlag(1, a_bShow == 1);

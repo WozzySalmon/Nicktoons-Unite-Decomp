@@ -37,7 +37,7 @@ AWalkerShockwave::AWalkerShockwave()
         oModel->SetBlendModeByClass();
     }
 
-    Unk7F1EB470();
+    CreateAnimations();
 
     m_pModel = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershockwaveadd", TNULL));
 
@@ -62,7 +62,7 @@ AWalkerShockwave::~AWalkerShockwave()
     delete m_pAnim;
 }
 
-void AWalkerShockwave::Unk7F1EB470()
+void AWalkerShockwave::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
@@ -76,7 +76,7 @@ void AWalkerShockwave::Unk7F1EB470()
     pSet->AddAnimation(m_pAnim);
 }
 
-void AWalkerShockwave::Unk7F1EB610(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iUnk)
+void AWalkerShockwave::StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iUnk)
 {
     m_pOwner154 = a_pOwner;
     m_fUnk158 = 0.0f;

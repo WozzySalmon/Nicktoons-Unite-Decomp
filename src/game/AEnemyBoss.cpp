@@ -62,9 +62,9 @@ TFLOAT AEnemyBoss::Unk7F0C3818(const TVector4 &a_rPosition, TFLOAT a_fRadius)
 
 void AEnemyBoss::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk40C == 0 && m_pUnk404->Unk7F019B70() == 1) {
+    if (m_iUnk40C == 0 && m_pUnk404->IsNotInSequence() == 1) {
         m_iUnk40C = 1;
-        m_pUnk404->Unk7F0181B0(1);
+        m_pUnk404->ShowElement(1);
     }
 
     AEnemy::Tick(a_fDeltaTime);
@@ -109,7 +109,7 @@ void AEnemyBoss::SetHudElement(TUnk7F01C4FC *a_pElement)
 {
     m_pUnk404 = a_pElement;
     TUnk7F0154C0::ms_pSingleton->AddMessageBox(a_pElement);
-    m_pUnk404->Unk7F0181B0(0);
+    m_pUnk404->ShowElement(0);
 }
 
 // The shape of an inlined setter (`if (m_pUnkCC != a_pNew) release the old

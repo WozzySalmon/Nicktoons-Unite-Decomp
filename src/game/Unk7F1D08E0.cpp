@@ -582,7 +582,7 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
                     if (pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) != 2) {
                         AWeaponUpgradeInfoState *pInfo = new AWeaponUpgradeInfoState();
-                        pInfo->Unk7F1D5854(iWeapon, m_ppItems[m_iUnkC4]->m_strUnkA8.m_pBuffer);
+                        pInfo->SetWeapon(iWeapon, m_ppItems[m_iUnkC4]->m_strUnkA8.m_pBuffer);
                         AGameStateController::ms_pSingleton->Unk7F011918(pInfo);
                         return TTRUE;
                     }

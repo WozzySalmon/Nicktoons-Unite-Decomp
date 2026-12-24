@@ -853,7 +853,7 @@ void AJellyFishHarvester::OnDeath()
     vPosition.y -= 1.2f;
     m_pCrater->SetPosition(vPosition);
     m_pCrater->SetVisible(1);
-    m_pUnk404->Unk7F0181B0(0);
+    m_pUnk404->ShowElement(0);
     ReleaseAll();
     SetSuckSound(0);
 }

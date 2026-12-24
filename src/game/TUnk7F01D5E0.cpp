@@ -30,7 +30,7 @@ TUnk7F01D5E0::TUnk7F01D5E0(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeig
     m_pElement->m_uiFlags &= ~1;
     m_pElement->SetDimensions(a_fWidth, a_fHeight);
     m_pElement->m_oTransform.Scale(pUnk->m_fUnk188, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk188);
-    m_pElement->Unk7F20AF38(MakeColour((TINT)(pUnk->m_fUnk198 * 255.0f), (TINT)(pUnk->m_fUnk19C * 255.0f),
+    m_pElement->SetTextColour(MakeColour((TINT)(pUnk->m_fUnk198 * 255.0f), (TINT)(pUnk->m_fUnk19C * 255.0f),
                                        (TINT)(pUnk->m_fUnk1A0 * 255.0f), 0xFF));
     m_pElement->m_oTransform.SetTranslation(a_vPosition.x, a_vPosition.y);
 }
@@ -82,20 +82,20 @@ void TUnk7F01D5E0::Update(TFLOAT)
 {
 }
 
-void TUnk7F01D5E0::Unk7F01D934()
+void TUnk7F01D5E0::StartFades()
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F20AEEC();
+        m_pElement->StartFades();
 }
 
-void TUnk7F01D5E0::Unk7F01D960(TINT a_iFlag)
+void TUnk7F01D5E0::SetFadesRunning(TINT a_iFlag)
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F20AE74(a_iFlag);
+        m_pElement->SetFadesRunning(a_iFlag);
 }
 
-void TUnk7F01D5E0::Unk7F01D98C(TFLOAT a_fValue)
+void TUnk7F01D5E0::SetFadeSpeeds(TFLOAT a_fValue)
 {
     if (m_pElement != TNULL)
-        m_pElement->Unk7F20AF24(a_fValue);
+        m_pElement->SetFadeSpeed(a_fValue);
 }

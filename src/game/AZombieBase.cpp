@@ -122,10 +122,10 @@ void AZombieBase::CreateSchedule()
 void AZombieBase::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntityAnimated::ProcessParams(a_pProperties);
-    Unk7F1A4A48(a_pProperties);
+    LoadSpawnParams(a_pProperties);
 }
 
-void AZombieBase::Unk7F1A4A48(AEntityParams *a_pProperties)
+void AZombieBase::LoadSpawnParams(AEntityParams *a_pProperties)
 {
     TUnk7F069A64List *pList = a_pProperties->Unk7F069A64();
     if (pList == TNULL)
@@ -138,7 +138,7 @@ void AZombieBase::Unk7F1A4A48(AEntityParams *a_pProperties)
         // the pickup pointer below is set up with its own `li r0,0` rather
         // than reusing an earlier zero.
         TPString8 strUnused(TNULL);
-        m_oSpawn.m_iType = Unk7F0C877C(TClass::Find(pDesc->m_szClassName, &ANTWorldEntity::ms_oClass));
+        m_oSpawn.m_iType = GetEnemyType(TClass::Find(pDesc->m_szClassName, &ANTWorldEntity::ms_oClass));
         pDesc->Unk7F069AA8(m_oSpawn.m_iMinPickups, "MinPickups");
         pDesc->Unk7F069AA8(m_oSpawn.m_iMaxPickups, "MaxPickups");
         pDesc->Unk7F069F8C(m_strTarget, "Target");
@@ -181,7 +181,7 @@ void AZombieBase::Tick(TFLOAT a_fDeltaTime)
         if (m_fUnk32C == 0.0f) {
             m_fUnk330 -= a_fDeltaTime;
             if (m_fUnk330 <= 0.0f)
-                Unk7F1A5FAC(TFALSE);
+                SetStunned(TFALSE);
         }
     }
     if (m_pGhost != TNULL)
@@ -208,7 +208,7 @@ void AZombieBase::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         return;
     }
     if (!m_pAnimD0->IsPlayingAnimation(s_strUnk8012C54C.m_oString) && !m_pAnimD0->IsPlayingAnimation(s_strUnk8012C558.m_oString))
-        Unk7F1A62EC(s_strUnk8012C51C.m_oString, TFALSE);
+        PlayZombieAnimation(s_strUnk8012C51C.m_oString, TFALSE);
 }
 
 void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -222,7 +222,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 ANTCharEntity &rGhost = *m_pGhost;
                 AGhost &rG = static_cast<AGhost &>(rGhost);
                 rG.OnShieldHit((TINT)a_pUnk, 0x8B, a_pOut);
-                Unk7F1A54C0(TNULL);
+                SetGhost(TNULL);
             }
         } else {
             TQuaternion qRotation;
@@ -231,7 +231,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 m_oSpawn.m_iType, m_vTranslation, qRotation, m_oSpawn.m_iMinPickups, m_oSpawn.m_iMinPickups,
                 TNULL, m_oSpawn.m_cPickupType, (void *)m_iUnk308, (TINT)pGhost);
             if (pSpawned != TNULL) {
-                Unk7F1A5F18(pSpawned);
+                AddGhost(pSpawned);
                 pSpawned->AcceptsTarget(this);
                 pSpawned->SetGhostState(4);
                 pSpawned->OnShieldHit((TINT)a_pUnk, 0x8B, a_pOut);
@@ -240,20 +240,20 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 pSpawned->FindComponent<AGhostSchedule>()->StartSchedule(0x35);
             }
             m_oSpawn.m_iType = -1;
-            Unk7F1A54C0(TNULL);
+            SetGhost(TNULL);
         }
         ResetComponents();
         m_fUnk2EC = TUnk80195B88::ms_pSingleton->m_fUnk10;
-        Unk7F1A5FAC(TFALSE);
+        SetStunned(TFALSE);
         FindComponent<AZombieSchedule>()->StartSchedule(0x80);
-    } else if (Unk7F1A5760(a_iUnk)) {
+    } else if (StartStun(a_iUnk)) {
         FindComponent<AZombieSchedule>()->StartSchedule(0x86);
     } else {
         FindComponent<AZombieSchedule>()->StartSchedule(0x7F);
     }
 }
 
-void AZombieBase::Unk7F1A54C0(ANTCharEntity *a_pGhost)
+void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
 {
     m_pGhost = a_pGhost;
     if (a_pGhost != TNULL) {
@@ -275,7 +275,7 @@ void AZombieBase::Unk7F1A54C0(ANTCharEntity *a_pGhost)
     TUnk80195D88::ms_pSingleton->Unk7F1F8718(this);
 }
 
-TBOOL AZombieBase::Unk7F1A5760(TINT a_iType)
+TBOOL AZombieBase::StartStun(TINT a_iType)
 {
     TUnk8019599CInner *pTimes = TUnk8019599C::ms_pSingleton->m_pUnk3C;
     switch (a_iType) {
@@ -319,24 +319,24 @@ TBOOL AZombieBase::Unk7F1A5760(TINT a_iType)
     return TTRUE;
 }
 
-TBOOL AZombieBase::Unk7F1A5858()
+TBOOL AZombieBase::CanSummonNow()
 {
     TBOOL bResult = TFALSE;
     if (m_fUnk2E8 <= 0.0f) {
-        if (IsPossessed() && Unk7F1A58D0())
+        if (IsPossessed() && HasRoomForGhosts())
             bResult = TTRUE;
     }
     return bResult;
 }
 
-TBOOL AZombieBase::Unk7F1A58D0()
+TBOOL AZombieBase::HasRoomForGhosts()
 {
     if (m_oSpawn.m_iType != -1)
         return m_iNumGhosts + 2 <= 4;
     return m_iNumGhosts + 1 <= 4;
 }
 
-void AZombieBase::Unk7F1A5914()
+void AZombieBase::SummonGhosts()
 {
     m_fUnk2E8 = TUnk80195B88::ms_pSingleton->m_fUnk0C;
     TVector4 vForward = GetFacing();
@@ -351,19 +351,19 @@ void AZombieBase::Unk7F1A5914()
         0x10, GetTranslation() + vForward + vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
     if (pGhost != TNULL) {
         pGhost->m_pUnk42C = this;
-        Unk7F1A5F18(pGhost);
+        AddGhost(pGhost);
     }
-    if (Unk7F1A58D0()) {
+    if (HasRoomForGhosts()) {
         pGhost = (AGhost *)TUnk80195AE0::GetSingleton()->Unk7F0C4380(
             0x10, GetTranslation() + vForward - vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
         if (pGhost != TNULL) {
             pGhost->m_pUnk42C = this;
-            Unk7F1A5F18(pGhost);
+            AddGhost(pGhost);
         }
     }
 }
 
-TBOOL AZombieBase::Unk7F1A5BB0()
+TBOOL AZombieBase::IsSummonSpaceFree()
 {
     TVector4 vForward = m_oComponents.m_pMotor->Unk24();
     vForward.NormaliseXZ();
@@ -382,7 +382,7 @@ TBOOL AZombieBase::Unk7F1A5BB0()
     return TTRUE;
 }
 
-void AZombieBase::Unk7F1A5F18(AGhost *a_pGhost)
+void AZombieBase::AddGhost(AGhost *a_pGhost)
 {
     if (a_pGhost == TNULL)
         return;
@@ -402,7 +402,7 @@ void AZombieBase::Unk7F1A5F18(AGhost *a_pGhost)
     }
 }
 
-void AZombieBase::Unk7F1A5FAC(TBOOL a_bStunned)
+void AZombieBase::SetStunned(TBOOL a_bStunned)
 {
     m_iUnk328 = a_bStunned;
     if (a_bStunned) {
@@ -437,17 +437,17 @@ void AZombieBase::PlayStateAnimation(TINT a_iUnk)
     if (IsPossessed()) {
         switch (a_iUnk) {
         case 2:
-            Unk7F1A62EC(s_strUnk8012C4F8.m_oString, TFALSE);
+            PlayZombieAnimation(s_strUnk8012C4F8.m_oString, TFALSE);
             break;
         case 0:
         case 1:
-            Unk7F1A62EC(s_strUnk8012C504.m_oString, TFALSE);
+            PlayZombieAnimation(s_strUnk8012C504.m_oString, TFALSE);
             break;
         case 3:
-            Unk7F1A62EC(s_strUnk8012C510.m_oString, TTRUE);
+            PlayZombieAnimation(s_strUnk8012C510.m_oString, TTRUE);
             break;
         case 0x4E:
-            Unk7F1A62EC(s_strUnk8012C570.m_oString, TFALSE);
+            PlayZombieAnimation(s_strUnk8012C570.m_oString, TFALSE);
             break;
         default:
             PlayStateAnimation(a_iUnk);
@@ -456,27 +456,27 @@ void AZombieBase::PlayStateAnimation(TINT a_iUnk)
     } else {
         switch (a_iUnk) {
         case 0:
-            Unk7F1A62EC(s_strUnk8012C528.m_oString, TFALSE);
+            PlayZombieAnimation(s_strUnk8012C528.m_oString, TFALSE);
             break;
         case 1:
-            Unk7F1A62EC(s_strUnk8012C534.m_oString, TFALSE);
+            PlayZombieAnimation(s_strUnk8012C534.m_oString, TFALSE);
             break;
         case 3:
-            Unk7F1A62EC(s_strUnk8012C540.m_oString, TFALSE);
+            PlayZombieAnimation(s_strUnk8012C540.m_oString, TFALSE);
             break;
         case 0x71:
-            Unk7F1A62EC(s_strUnk8012C54C.m_oString, TFALSE);
+            PlayZombieAnimation(s_strUnk8012C54C.m_oString, TFALSE);
             break;
         case 0x72:
-            Unk7F1A62EC(s_strUnk8012C558.m_oString, TFALSE);
+            PlayZombieAnimation(s_strUnk8012C558.m_oString, TFALSE);
             break;
         case 0x73:
-            Unk7F1A62EC(s_strUnk8012C564.m_oString, TFALSE);
+            PlayZombieAnimation(s_strUnk8012C564.m_oString, TFALSE);
             break;
         case 2:
             m_pAnimD0->StopAnimation(s_strUnk8012C534.m_oString);
             m_pAnimD0->StopAnimation(s_strUnk8012C528.m_oString);
-            Unk7F1A62EC(s_strUnk8012C51C.m_oString, TFALSE);
+            PlayZombieAnimation(s_strUnk8012C51C.m_oString, TFALSE);
             break;
         default:
             PlayStateAnimation(a_iUnk);
@@ -491,10 +491,10 @@ void AZombieBase::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() == pClass &&
         pFrame->m_strName == s_strUnk8012C57C.m_oString)
-        Unk7F1A5914();
+        SummonGhosts();
 }
 
-TBOOL AZombieBase::Unk7F1A62EC(const TPString8 &a_rName, TBOOL a_bRestart)
+TBOOL AZombieBase::PlayZombieAnimation(const TPString8 &a_rName, TBOOL a_bRestart)
 {
     if (m_pAnimD0->IsPlayingAnimation(a_rName)) {
         if (a_bRestart == TTRUE) {
@@ -508,7 +508,7 @@ TBOOL AZombieBase::Unk7F1A62EC(const TPString8 &a_rName, TBOOL a_bRestart)
     return TFALSE;
 }
 
-TBOOL AZombieBase::Unk7F1A6350(ANTCharEntity *a_pGhost)
+TBOOL AZombieBase::Reserve(ANTCharEntity *a_pGhost)
 {
     TBOOL bFound = TFALSE;
     if (a_pGhost != TNULL) {
@@ -524,7 +524,7 @@ TBOOL AZombieBase::Unk7F1A6350(ANTCharEntity *a_pGhost)
     return a_pGhost == m_pUnk2E0;
 }
 
-void AZombieBase::Unk7F1A63CC(ANTCharEntity *a_pGhost)
+void AZombieBase::Unreserve(ANTCharEntity *a_pGhost)
 {
     if (a_pGhost == m_pUnk2E0)
         m_pUnk2E0 = TNULL;

@@ -369,7 +369,7 @@ TBOOL AWorldMeshHAL::Render()
     return TTRUE;
 }
 
-void AWorldShaderHAL::Unk7F04E5AC()
+void AWorldShaderHAL::ApplyLight()
 {
     Unk8003E2D0((TINT)m_oUnk20.m_pNext, (TINT)m_oUnk20.m_pPrev);
 }
@@ -413,10 +413,10 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     TUnk30 oModelView;
     Unk7F2BA4B0(&oModelView, pMatrix);
     Unk8003E4B8(&oModelView, 0);
-    ((AWorldShaderHAL *)pUnk)->Unk7F04E5AC();
+    ((AWorldShaderHAL *)pUnk)->ApplyLight();
 }
 
-TBOOL AWorldMeshHAL::Unk7F04E78C(TUnk7F04E78C *a_pUnk)
+TBOOL AWorldMeshHAL::Create(TUnk7F04E78C *a_pUnk)
 {
     m_bUnk18 = 0;
     Validate();

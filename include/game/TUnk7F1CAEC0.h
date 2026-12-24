@@ -17,11 +17,11 @@ public:
     // Gives the state to a_pNext and deletes this screen.
     void SwitchTo(TUnk7F1CAEC0 *a_pNext);
     // Starts (1) or stops the front end's music (fn_7F1CB490).
-    void Unk7F1CB490(TINT a_iOn);
-    void Unk7F1CB594(TINT a_iOn);
-    void Unk7F1CB7D0();
+    void SetMenuMusic(TINT a_iOn);
+    void SetMenuPaused(TINT a_iOn);
+    void UpdateScrollText();
     // Builds the menu again with a_iNumItems entries.
-    void Unk7F1CB8A8(TINT a_iNumItems);
+    void RebuildMenu(TINT a_iNumItems);
 
     AInGameMainMenuState *m_pState; // 0x0
     TUnk7F20EFA4 *m_pMenu;          // 0x4

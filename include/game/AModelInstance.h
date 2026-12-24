@@ -39,12 +39,12 @@ public:
     // original's `rlwinm` (an unsigned byte gives `andi.`).
     TINT8 m_uiUnk14;
     TUINT8 m_aUnk15[0x3];  // 0x15..0x17
-    // 0x18: the model cache that made it (TUnk7F05ABDC::Unk7F05B10C passes
+    // 0x18: the model cache that made it (TUnk7F05ABDC::CreateInstance passes
     // itself; its name at 0x8 and collision set at 0x44 are read through it).
     TUnk7F05ABDC *m_pUnk18;
     TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F
     // The original's TVector4 members are 16-aligned: the class is 0xC0
-    // bytes (TUnk7F05ABDC::Unk7F05B10C allocates 0xC0), not 0xBC.
+    // bytes (TUnk7F05ABDC::CreateInstance allocates 0xC0), not 0xBC.
     TVector4 m_vUnk20 __attribute__((aligned(16))); // 0x20..0x2F: the four floats fn_7F1EDF00 writes
     TFLOAT m_fUnk30;       // 0x30: AProjectileVlad's charge spread
     TUINT8 m_aUnk34[0xC];  // 0x34..0x3F
@@ -105,7 +105,7 @@ public:
     // inline like this: the copy reads the source from the frame).
     void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk50(const TVector4 &a_rVec) TSTRIPPED;
-    // The three lighting vectors (TUnk7F053798::Unk7F053968).
+    // The three lighting vectors (TUnk7F053798::LightInstance).
     void SetUnk60(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk70(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk80(const TVector4 &a_rVec) TSTRIPPED;

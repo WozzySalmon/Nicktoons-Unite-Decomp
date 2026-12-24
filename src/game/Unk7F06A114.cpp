@@ -207,20 +207,20 @@ void TUnk7F06A114::Unk7F06A2F8()
     TUnkHudPair oPosJimmy(pHud->m_fUnk00, pHud->m_fUnk04);
     TUnkHudPair oSizeJimmy(pHud->m_fUnk230, pHud->m_fUnk234);
     pJimmy->CreateHUD(oPosJimmy, oSizeJimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk08, 8, 8, 1);
-    ((TUnk7F01D234 *)pJimmy->m_iUnk310)->Unk7F01D570(7, 7);
-    ((TUnk7F01D234 *)pJimmy->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkE4);
+    ((TUnk7F01D234 *)pJimmy->m_iUnk310)->SetWeaponAttachment(7, 7);
+    ((TUnk7F01D234 *)pJimmy->m_iUnk310)->SetWeaponScale(pHud->m_fUnkE4);
     TUnkHudPair oPosTimmy(pHud->m_fUnk0C, pHud->m_fUnk10);
     TUnkHudPair oSizeTimmy(pHud->m_fUnk238, pHud->m_fUnk23C);
     pTimmy->CreateHUD(oPosTimmy, oSizeTimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk14, 2, 2, 0);
-    ((TUnk7F01D234 *)pTimmy->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkE8);
+    ((TUnk7F01D234 *)pTimmy->m_iUnk310)->SetWeaponScale(pHud->m_fUnkE8);
     TUnkHudPair oPosDanny(pHud->m_fUnk18, pHud->m_fUnk1C);
     TUnkHudPair oSizeDanny(pHud->m_fUnk240, pHud->m_fUnk244);
     pDanny->CreateHUD(oPosDanny, oSizeDanny, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk20, 7, 7, 0);
-    ((TUnk7F01D234 *)pDanny->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkF0);
+    ((TUnk7F01D234 *)pDanny->m_iUnk310)->SetWeaponScale(pHud->m_fUnkF0);
     TUnkHudPair oPosBob(pHud->m_fUnk24, pHud->m_fUnk28);
     TUnkHudPair oSizeBob(pHud->m_fUnk248, pHud->m_fUnk24C);
     pBob->CreateHUD(oPosBob, oSizeBob, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk2C, 5, 5, 1);
-    ((TUnk7F01D234 *)pBob->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkEC);
+    ((TUnk7F01D234 *)pBob->m_iUnk310)->SetWeaponScale(pHud->m_fUnkEC);
     pJimmy->SetHumanControlled(0);
     pBob->SetHumanControlled(0);
     pDanny->SetHumanControlled(0);
@@ -256,10 +256,10 @@ TUnk7F06A114::~TUnk7F06A114()
     delete TUnk7F015928::ms_pSingleton;
     delete TUnk80195D30::ms_pSingleton;
     ARenderer::Unk7F0578B0();
-    TUnk80195870::ms_pSingleton->Unk7F059E74();
+    TUnk80195870::ms_pSingleton->ClearItems();
     Unk7F06CC6C();
     if (m_iUnk20C != 0) {
-        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iUnk20C);
+        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk20C);
         m_iUnk20C = 0;
     }
     TUnk7F21D4E8::ms_pSingleton->Unk7F21E78C();
@@ -278,13 +278,13 @@ TUnk7F06A114::~TUnk7F06A114()
         AKeyFrameLibraryManager::ms_pSingleton->UnrefLibrary(m_oLists.m_oUnk18[i]);
     m_oLists.m_oUnk18.Clear();
     if (m_iUnk210 != 0) {
-        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iUnk210);
+        TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk210);
         m_iUnk210 = 0;
     }
     TUnk80195C50::ms_pSingleton->Unk7F1ABDD8();
     delete TUnk80195C50::ms_pSingleton;
     for (TINT i = 0; i < m_oLists.m_oUnk30.Size(); i++)
-        TUnk7F05A498::ms_pSingleton->Unk7F05A778((TINT)m_oLists.m_oUnk30.At(i));
+        TUnk7F05A498::ms_pSingleton->UnloadLibrary((TINT)m_oLists.m_oUnk30.At(i));
     m_oLists.m_oUnk30.Clear();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     delete ACollisionManager2::ms_pSingleton;
@@ -688,7 +688,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
         m_pLoader = TNULL;
         break;
     case LOADINGSTATE_LoadPhaseMats:
-        m_iUnk20C = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/common/phasettl.ttl");
+        m_iUnk20C = TUnk7F05A498::ms_pSingleton->LoadLibrary("data/common/phasettl.ttl");
         Unk7F06CAD4();
         PrintMemInfo("LOADINGSTATE_LoadPhaseMats", TNULL);
         break;
@@ -697,7 +697,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
         if (m_oParams.m_szUnk44 != TNULL)
             ARenderer::Unk7F0574E4(m_oParams.m_szUnk44);
         if (m_oParams.m_szUnk08 != TNULL)
-            m_iUnk210 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(m_oParams.m_szUnk08);
+            m_iUnk210 = TUnk7F05A498::ms_pSingleton->LoadLibrary(m_oParams.m_szUnk08);
         if (m_pUnk58 != TNULL)
             TUnk80195C50::ms_pSingleton->Unk7F1AC5BC(((const TCHAR **)m_pUnk58)[4]);
         PrintMemInfo("LOADINGSTATE_LoadWorld", TNULL);
@@ -725,7 +725,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
         m_oUnk218.Unk7F028164();
         new ANTEntityManager();
         new TUnk80195D30();
-        TUnk7F1FFB9C::ms_pSingleton->Unk7F1FFC58(m_oParams.m_iUnk00);
+        TUnk7F1FFB9C::ms_pSingleton->SetWeather(m_oParams.m_iUnk00);
         PrintMemInfo("LOADINGSTATE_EntityManager", TNULL);
         break;
     case LOADINGSTATE_SS:
@@ -825,9 +825,9 @@ void TUnk7F06A114::Unk7F06C644()
 void TUnk7F06A114::Unk7F06CAD4()
 {
     for (TINT i = 0; i < 2; i++) {
-        m_aPhases[i].m_pTexture08 = TUnk7F05A498::ms_pSingleton->Unk7F05A510(lbl_800504A0[i].m_szSkin);
-        m_aPhases[i].m_pTexture0C = TUnk7F05A498::ms_pSingleton->Unk7F05A510(lbl_800504A0[i].m_szTable);
-        m_aPhases[i].m_pTexture10 = TUnk7F05A498::ms_pSingleton->Unk7F05A510(lbl_800504A0[i].m_szMask);
+        m_aPhases[i].m_pTexture08 = TUnk7F05A498::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szSkin);
+        m_aPhases[i].m_pTexture0C = TUnk7F05A498::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szTable);
+        m_aPhases[i].m_pTexture10 = TUnk7F05A498::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szMask);
         ASpriteTexture *pSkinTexture = m_aPhases[i].m_pTexture08->m_pTexture;
         ASpriteTexture *pTableTexture = m_aPhases[i].m_pTexture0C->m_pTexture;
         ASpriteTexture *pMaskTexture = m_aPhases[i].m_pTexture10->m_pTexture;

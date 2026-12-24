@@ -190,7 +190,7 @@ TBOOL AMatLibLoaderJob::RunJob()
 {
     TTRBStreamJob *pJob = &m_oStreamJob;
     if (pJob->m_bIsProcessed) {
-        m_pMatLib = TUnk7F05A498::ms_pSingleton->Unk7F05A644(pJob->m_pTRB);
+        m_pMatLib = TUnk7F05A498::ms_pSingleton->RegisterLibrary(pJob->m_pTRB);
         return TTRUE;
     }
     return TFALSE;

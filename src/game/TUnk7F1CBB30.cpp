@@ -50,13 +50,13 @@ TUnk7F1CBA30::TUnk7F1CBA30(TUnk7F1CBB30 *a_pScreen)
 
 void TUnk7F1CBA30::OnRemoval()
 {
-    m_pScreen->Unk7F1CBAC8(m_iResult == 1);
+    m_pScreen->OnQuestionDone(m_iResult == 1);
     SaveLoadSKU::OnRemoval();
 }
 
-void TUnk7F1CBB30::Unk7F1CBAC8(TINT a_iFlag)
+void TUnk7F1CBB30::OnQuestionDone(TINT a_iFlag)
 {
-    Unk7F1CD124(1);
+    ShowEntries(1);
     if (a_iFlag == 1) {
         m_iUnk08 = 3;
     } else {
@@ -74,7 +74,7 @@ TUnk7F1CBB30::TUnk7F1CBB30(AInGameMainMenuState *a_pState, TINT a_iFlag)
     m_iUnk08 = 5;
     m_pSelf = this;
     if (a_iFlag == 0)
-        Unk7F1CB8A8(4);
+        RebuildMenu(4);
 }
 
 TUnk7F1CBB30::~TUnk7F1CBB30()
@@ -90,7 +90,7 @@ void TUnk7F1CBB30::Unk01()
     TUINT32 uiColour24 = Unk7F211480Colour(pLook->m_afUnk24[0], pLook->m_afUnk24[1], pLook->m_afUnk24[2], 1.0f);
     TUINT32 uiColour = Unk7F211480Colour(pLook->m_afColour[0], pLook->m_afColour[1], pLook->m_afColour[2], 1.0f);
 
-    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x163));
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x163));
 
     if (m_iUnk144 == 1) {
         TUnk7F20F818 oEntry;
@@ -105,7 +105,7 @@ void TUnk7F1CBB30::Unk01()
         oEntry.m_fUnk28 = pLook->m_fUnk4C;
         oEntry.m_fUnk18 = pLook->m_fUnk44;
         oEntry.m_fUnk1C = pLook->m_fUnk48;
-        m_pUnk130 = m_pMenu->Unk7F20F818(oEntry, TNULL, &m_pSelf);
+        m_pUnk130 = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
     }
 
     {
@@ -121,7 +121,7 @@ void TUnk7F1CBB30::Unk01()
         oEntry.m_fUnk28 = pLook->m_fUnk4C;
         oEntry.m_fUnk18 = pLook->m_fUnk44;
         oEntry.m_fUnk1C = pLook->m_fUnk48;
-        m_pUnk12C = m_pMenu->Unk7F20F818(oEntry, TNULL, &m_pSelf);
+        m_pUnk12C = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
 
         TUnk7F213EE8Record oRecord;
         oRecord.m_pSection00 = Unk7F2AECAC("HighlightBarMenu");
@@ -143,7 +143,7 @@ void TUnk7F1CBB30::Unk01()
         oRecord.m_pFont = TUnk801956C0::ms_pUnk801956C4;
         oRecord.m_fUnk44 = pLook->m_fUnk44;
         oRecord.m_fScale = pLook->m_fUnk48;
-        m_pUnk124 = m_pMenu->Unk7F20F76C(&oRecord, TNULL, &m_pSelf);
+        m_pUnk124 = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
     }
 
     {
@@ -167,24 +167,24 @@ void TUnk7F1CBB30::Unk01()
         oRecord.m_pFont = TUnk801956C0::ms_pUnk801956C4;
         oRecord.m_fUnk44 = pLook->m_fUnk44;
         oRecord.m_fScale = pLook->m_fUnk48;
-        m_pUnk128 = m_pMenu->Unk7F20F76C(&oRecord, TNULL, &m_pSelf);
+        m_pUnk128 = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
     }
 
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x167), (void (*)(void *))Unk7F1CCFDC, &m_pSelf,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), (void (*)(void *))BackCallback, &m_pSelf,
                          TNULL, -1.0f, -1.0f)
         ->SetAttachment(3, 3);
 
-    m_pUnk124->Unk7F214EC4(
+    m_pUnk124->SetValue(
         ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
-    m_pUnk128->Unk7F214EC4(
+    m_pUnk128->SetValue(
         ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music")));
     m_fUnk13C = m_pUnk124->m_fValue;
     m_fUnk138 = m_pUnk128->m_fValue;
 
-    Unk7F1CD0C8();
+    UpdateSpeakerOption();
     if (m_iUnk144 == 1)
-        Unk7F1CD3A8();
-    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+        UpdateVibrationOption();
+    m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
     m_iUnk148 = m_pUnk12C->m_iValue;
     if (m_iUnk144 == 1)
         m_iUnk14C = m_pUnk130->m_iValue;
@@ -205,7 +205,7 @@ TBOOL TUnk7F1CBB30::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
             switch (a_iCommand) {
             case 0x12:
             case 0x13:
-                Unk7F1CD004();
+                PlayVolumeSound();
                 break;
             }
         }
@@ -223,7 +223,7 @@ TBOOL TUnk7F1CBB30::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
             case 0x10004:
             case 0x10012:
             case 0x10014:
-                Unk7F1CD004();
+                PlayVolumeSound();
                 break;
             }
         }
@@ -234,7 +234,7 @@ TBOOL TUnk7F1CBB30::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 
 void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
 {
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 4;
 
     // The music plays only while its slider is not selected.
@@ -256,15 +256,15 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
     switch (m_iUnk08) {
     case 2:
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
-                                                  Unk7F1CCFEC(), 0.0f);
+                                                  GetSoundVolume(), 0.0f);
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
-                                                  Unk7F1CCFEC(), 0.0f);
+                                                  GetSoundVolume(), 0.0f);
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
-                                                  Unk7F1CCFEC(), 0.0f);
+                                                  GetSoundVolume(), 0.0f);
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
-                                                  Unk7F1CCFF8(), 0.0f);
-        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408E0(Unk7F1CCFEC());
-        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408E8(Unk7F1CCFF8());
+                                                  GetMusicVolume(), 0.0f);
+        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408E0(GetSoundVolume());
+        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408E8(GetMusicVolume());
         if (m_iUnk144 == 1) {
             TUnk7F1CDE44 *pScreen = new TUnk7F1CDE44(m_pState);
             pScreen->SetDevice(m_pDevice);
@@ -272,7 +272,7 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
             return;
         }
         if (m_iUnk144 == 0) {
-            Unk7F1CD124(0);
+            ShowEntries(0);
             TUnk7F1CBA30 *pSave = new TUnk7F1CBA30(this);
             pSave->Unk29();
             AGameStateController::ms_pSingleton->Unk7F011918(pSave);
@@ -280,22 +280,22 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
         }
         break;
     case 4:
-        m_pUnk124->Unk7F214EC4(m_fUnk13C);
-        m_pUnk128->Unk7F214EC4(m_fUnk138);
-        Unk7F1CD060(m_iUnk148);
-        Unk7F1CD0C8();
+        m_pUnk124->SetValue(m_fUnk13C);
+        m_pUnk128->SetValue(m_fUnk138);
+        SetSpeakerOption(m_iUnk148);
+        UpdateSpeakerOption();
         if (m_iUnk144 == 1) {
-            Unk7F1CD1EC(m_iUnk14C, 0, 1);
-            Unk7F1CD3A8();
+            SetVibrationOption(m_iUnk14C, 0, 1);
+            UpdateVibrationOption();
         }
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
-                                                  Unk7F1CCFEC(), 0.0f);
+                                                  GetSoundVolume(), 0.0f);
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
-                                                  Unk7F1CCFEC(), 0.0f);
+                                                  GetSoundVolume(), 0.0f);
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
-                                                  Unk7F1CCFEC(), 0.0f);
+                                                  GetSoundVolume(), 0.0f);
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
-                                                  Unk7F1CCFF8(), 0.0f);
+                                                  GetMusicVolume(), 0.0f);
         if (m_iUnk144 == 1) {
             TUnk7F1CDE44 *pScreen = new TUnk7F1CDE44(m_pState);
             pScreen->SetDevice(m_pDevice);
@@ -314,17 +314,17 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
         return;
     }
 
-    Unk7F1CD060(m_pUnk12C->m_iValue);
+    SetSpeakerOption(m_pUnk12C->m_iValue);
     if (m_iUnk144 == 1)
-        Unk7F1CD1EC(m_pUnk130->m_iValue, 0, 0);
+        SetVibrationOption(m_pUnk130->m_iValue, 0, 0);
 
     // Every 0.1 seconds, the volumes follow the sliders.
     if (m_fUnk134 < 0.1f) {
         m_fUnk134 += a_fDeltaTime;
     } else {
         m_fUnk134 = 0.0f;
-        TFLOAT fSound = Unk7F1CCFEC();
-        TFLOAT fMusic = Unk7F1CCFF8();
+        TFLOAT fSound = GetSoundVolume();
+        TFLOAT fMusic = GetMusicVolume();
         if (fSound != ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")))
             ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
                                                       fSound, 0.0f);
@@ -348,22 +348,22 @@ void TUnk7F1CBB30::Unk10()
 {
 }
 
-void TUnk7F1CBB30::Unk7F1CCFDC(TUnk7F1CBB30Entry *a_pEntry)
+void TUnk7F1CBB30::BackCallback(TUnk7F1CBB30Entry *a_pEntry)
 {
     a_pEntry->m_pScreen->m_iUnk08 = 2;
 }
 
-TFLOAT TUnk7F1CBB30::Unk7F1CCFEC()
+TFLOAT TUnk7F1CBB30::GetSoundVolume()
 {
     return m_pUnk124->m_fValue;
 }
 
-TFLOAT TUnk7F1CBB30::Unk7F1CCFF8()
+TFLOAT TUnk7F1CBB30::GetMusicVolume()
 {
     return m_pUnk128->m_fValue;
 }
 
-void TUnk7F1CBB30::Unk7F1CD004()
+void TUnk7F1CBB30::PlayVolumeSound()
 {
     TUnk7F213EE8 *pSelected = (TUnk7F213EE8 *)m_pMenu->m_pUnkC->m_pUnkB8;
     if (pSelected == m_pUnk124) {
@@ -371,7 +371,7 @@ void TUnk7F1CBB30::Unk7F1CD004()
     }
 }
 
-void TUnk7F1CBB30::Unk7F1CD060(TINT a_iMode)
+void TUnk7F1CBB30::SetSpeakerOption(TINT a_iMode)
 {
     if (a_iMode == 0) {
         if (ASoundManager::ms_pSingleton->GetMusicMode() != 4)
@@ -382,18 +382,18 @@ void TUnk7F1CBB30::Unk7F1CD060(TINT a_iMode)
     }
 }
 
-void TUnk7F1CBB30::Unk7F1CD0C8()
+void TUnk7F1CBB30::UpdateSpeakerOption()
 {
     TINT iMode = ASoundManager::ms_pSingleton->GetMusicMode();
     if (iMode == 4)
-        m_pUnk12C->Unk7F21130C(0, 0);
+        m_pUnk12C->SetValue(0, 0);
     else if (iMode == 2)
-        m_pUnk12C->Unk7F21130C(1, 0);
+        m_pUnk12C->SetValue(1, 0);
 }
 
-void TUnk7F1CBB30::Unk7F1CD124(TINT a_bShow)
+void TUnk7F1CBB30::ShowEntries(TINT a_bShow)
 {
-    m_pMenu->Unk7F210220(a_bShow);
+    m_pMenu->Show(a_bShow);
     m_pUnk124->SetFlag(1, a_bShow);
     m_pUnk128->SetFlag(1, a_bShow);
     m_pUnk12C->SetFlag(1, a_bShow);
@@ -401,7 +401,7 @@ void TUnk7F1CBB30::Unk7F1CD124(TINT a_bShow)
         m_pUnk130->SetFlag(1, a_bShow);
 }
 
-void TUnk7F1CBB30::Unk7F1CD1EC(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest)
+void TUnk7F1CBB30::SetVibrationOption(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest)
 {
     if (a_iValue == 0) {
         if (m_iUnk144 == 0) {
@@ -410,19 +410,19 @@ void TUnk7F1CBB30::Unk7F1CD1EC(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest)
                 TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(1);
             }
         } else {
-            Unk7F1CD294(1);
+            SetControllerVibration(1);
         }
     } else if (a_iValue == 1) {
         if (m_iUnk144 == 0) {
             if (TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1)
                 TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(0);
         } else {
-            Unk7F1CD294(0);
+            SetControllerVibration(0);
         }
     }
 }
 
-void TUnk7F1CBB30::Unk7F1CD294(TINT a_bOff)
+void TUnk7F1CBB30::SetControllerVibration(TINT a_bOff)
 {
     if (m_pDevice && TUnk801956A0::IsSingletonCreated() == TTRUE) {
         TClass *pClass = &TInputDeviceController::ms_oClass;
@@ -442,20 +442,20 @@ void TUnk7F1CBB30::Unk7F1CD294(TINT a_bOff)
     }
 }
 
-void TUnk7F1CBB30::Unk7F1CD3A8()
+void TUnk7F1CBB30::UpdateVibrationOption()
 {
     if (m_iUnk144 == 0) {
         if (TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1)
-            m_pUnk130->Unk7F21130C(0, 0);
+            m_pUnk130->SetValue(0, 0);
         else
-            m_pUnk130->Unk7F21130C(1, 0);
+            m_pUnk130->SetValue(1, 0);
     } else {
         TVibrator *pCommand = TUnk801956A0::ms_pSingleton->Unk7F027D18(m_pDevice);
         if (pCommand) {
             if (pCommand->m_uiFlags & 1)
-                m_pUnk130->Unk7F21130C(0, 0);
+                m_pUnk130->SetValue(0, 0);
             else
-                m_pUnk130->Unk7F21130C(1, 0);
+                m_pUnk130->SetValue(1, 0);
         }
     }
 }

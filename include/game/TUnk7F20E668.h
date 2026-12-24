@@ -15,7 +15,7 @@ public:
     virtual void Render();
 
     // Starts (1) or stops the sound that goes with it.
-    void Unk7F20EF38(TINT a_iOn);
+    void SetCountSound(TINT a_iOn);
 
     TUnk7F20E4B0 *m_pUnkB4;    // 0xB4
     T2GUIRectangle *m_pUnkB8;    // 0xB8

@@ -45,7 +45,7 @@ extern const TUnk7F2103A4Line g_aMenuText5[];
 extern const TUnk7F2103A4Line g_aMenuText4[];
 extern const TUnk7F2103A4Source g_aMenuTexts[6];
 
-// The text records Unk7F2039CC copies: the button and text of each line
+// The text records GetMenuText copies: the button and text of each line
 // (global: the original has them before the functions' constants).
 const TUnk7F2103A4Line g_aMenuText0[] = { { 1, 0x60, 1.0f }, { 2, 0x61, 1.0f } };
 const TUnk7F2103A4Line g_aMenuText1[] = { { 1, 0x60, 1.0f }, { 2, 0x61, 1.0f } };
@@ -82,7 +82,7 @@ void TUnk7F2034D0::Init(TUnk7F2103A4 a_oText)
     for (; it != itEnd; ++it) {
         TUnk7F203B2C *pLine = new TUnk7F203B2C(it.Value().m_iCommand,
             T2Locale::ms_pSingleton->GetString(it.Value().m_iStringId), it.Value().m_fScale);
-        pLine->Unk7F203D2C();
+        pLine->UpdateIcon();
         pLine->SetAttachment(5, 3);
         m_oLines.PushBack(pLine);
     }
@@ -113,7 +113,7 @@ void TUnk7F2034D0::Init(TUnk7F2103A4 a_oText)
     Show();
 }
 
-TBOOL Unk7F2039CC(TUINT a_uiIndex, TUnk7F2103A4 *a_pText)
+TBOOL GetMenuText(TUINT a_uiIndex, TUnk7F2103A4 *a_pText)
 {
     if (a_uiIndex <= 5) {
         TUnk7F2103A4Source oSource = g_aMenuTexts[a_uiIndex];

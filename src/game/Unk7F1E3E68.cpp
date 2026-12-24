@@ -196,7 +196,7 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
         if (fValue < 0.0f)
             fValue = 0.0f;
         m_oUnk1C.Set(fValue, 0.0f);
-        m_oUnk1C.Unk7F1F6ED4(a_fDeltaTime);
+        m_oUnk1C.Update(a_fDeltaTime);
         m_aModels[1]->SetFXMeshValues(m_oUnk1C.GetUnk0(), 0, m_oUnk1C.GetUnk4(), 0);
     }
     m_aModels[2]->SetFXMeshValues(s_oUnk7F1E3E68.m_fUnk0, 0, s_oUnk7F1E3E68.m_fUnk4, 0);
@@ -253,7 +253,7 @@ TBOOL TUnk7F1E3E68::Unk7F1E4E2C()
 
 void TUnk7F1E3E68::Unk7F1E4E6C(TFLOAT a_fDeltaTime)
 {
-    s_oUnk7F1E3E68.Unk7F1F6ED4(a_fDeltaTime);
+    s_oUnk7F1E3E68.Update(a_fDeltaTime);
 }
 
 // Stand-in for the constant of a function stripped from the retail build.

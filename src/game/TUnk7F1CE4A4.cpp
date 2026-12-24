@@ -43,7 +43,7 @@ TUnk7F1CE4A4::~TUnk7F1CE4A4()
     m_pUnk13C = TNULL;
 }
 
-void TUnk7F1CE4A4::Unk7F1CE6C4(const TWCHAR *a_wszText, const TWCHAR *a_wszHint)
+void TUnk7F1CE4A4::ShowMessageWithHint(const TWCHAR *a_wszText, const TWCHAR *a_wszHint)
 {
     if (m_pUnk138 && m_pUnk13C && m_pUnk140 && a_wszHint) {
         TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956CC;
@@ -56,5 +56,5 @@ void TUnk7F1CE4A4::Unk7F1CE6C4(const TWCHAR *a_wszText, const TWCHAR *a_wszHint)
         m_pUnk13C->GetDimensions(fWidth, fHeight);
         m_pUnk140->Create(fWidth, fHeight);
     }
-    Unk7F1CEDF4(a_wszText);
+    ShowMessage(a_wszText);
 }

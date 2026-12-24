@@ -44,7 +44,7 @@ AGoddardSlotSelect::AGoddardSlotSelect()
     pRoot->AddChildHead(m_pElement14C);
 
     m_pMenu148 = new TUnk7F20EFA4(3, m_pElement14C, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
-    m_pMenu148->Unk7F20F5D0(0.9f, fScale);
+    m_pMenu148->SetMargins(0.9f, fScale);
 }
 
 AGoddardSlotSelect::~AGoddardSlotSelect()
@@ -71,7 +71,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
 {
     AGameState::OnUpdate(a_fDeltaTime);
 
-    if (m_pMenu148->Unk7F20FE48(a_fDeltaTime) == 2) {
+    if (m_pMenu148->Update(a_fDeltaTime) == 2) {
         if (m_pUnk60)
             delete m_pUnk60;
         m_pUnk60 = TNULL;
@@ -82,23 +82,23 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
 
     switch (m_iStep144) {
     case 5:
-        m_pMenu148->Unk7F210220(0);
+        m_pMenu148->Show(0);
         if (m_iUnk58 != 2)
             m_iStep144 = 3;
         break;
     case 1:
-        m_pMenu148->Unk7F210220(0);
+        m_pMenu148->Show(0);
         AddChildState(new TUnk7F0147DC(0x3D8, &m_iUnk58, 2, 1));
         m_iStep144 = 5;
         break;
     case 2:
-        m_pMenu148->Unk7F210220(0);
+        m_pMenu148->Show(0);
         AddChildState(new TUnk7F0147DC(0x3D9, &m_iUnk58, 2, 1));
         m_iStep144 = 5;
         break;
     case 3:
         if (m_iUnk58 == 1) {
-            m_pMenu148->Unk7F210220(1);
+            m_pMenu148->Show(1);
             m_iStep144 = 0;
             m_iUnk58 = 2;
         } else {
@@ -120,7 +120,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
     case 4:
         switch (m_iAnswer5C) {
         case 0:
-            m_pMenu148->Unk7F210220(1);
+            m_pMenu148->Show(1);
             m_iStep144 = 0;
             m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState = m_iUnk350;
             break;
@@ -142,7 +142,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AGoddardSlotSelect::OnInsertion()
 {
-    m_pMenu148->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x151));
+    m_pMenu148->SetHint(T2Locale::ms_pSingleton->GetString(0x151));
 
     TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
     TUnk7F1D7E78 oRecord;
@@ -214,23 +214,23 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_f5C = pColours->m_fUnk44;
         oRecord.m_f60 = pColours->m_fUnk48;
         oRecord.m_f64 = pColours->m_fUnk80;
-        Unk7F20F8C4(m_pMenu148, &oRecord, &SlotChosenCallback, &m_aCallback[i]);
+        AddSaveSlotEntry(m_pMenu148, &oRecord, &SlotChosenCallback, &m_aCallback[i]);
     }
 
     m_pMenu148->m_pUnkC->m_iUnkBC = 1;
     UpdateEmptySlots();
     m_pMenu148->m_pUnkC->Unk7F21A84C(0);
 
-    m_pMenu148->Unk7F2104F4(T2Locale::ms_pSingleton->GetString(0x118),
+    m_pMenu148->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
                             (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |
                             (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[1] * 255.0f) << 16 |
                             (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
 
     TUnk7F2103A4 oData;
-    Unk7F2039CC(4, &oData);
+    GetMenuText(4, &oData);
 
     TUnk7F2103A4 oCopy = oData;
-    m_pMenu148->Unk7F2103A4(&oCopy);
+    m_pMenu148->SetScrollText(&oCopy);
 
     AGameState::OnInsertion();
 }
@@ -238,13 +238,13 @@ void AGoddardSlotSelect::OnInsertion()
 void AGoddardSlotSelect::OnDeactivate()
 {
     if (m_pMenu148)
-        m_pMenu148->Unk7F210220(0);
+        m_pMenu148->Show(0);
 }
 
 void AGoddardSlotSelect::OnActivate()
 {
     if (m_pMenu148)
-        m_pMenu148->Unk7F210220(1);
+        m_pMenu148->Show(1);
 }
 
 TBOOL AGoddardSlotSelect::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
@@ -266,12 +266,12 @@ void AGoddardSlotSelect::UpdateEmptySlots()
 {
     for (TINT i = 0; i <= 2; i++) {
         if (m_pUnk60->m_pUnkC->GetSlot(i)->m_iState == 0) {
-            TUnk7F211DF8 *pEntry = (TUnk7F211DF8 *)m_pMenu148->Unk7F2101F0(i);
-            pEntry->Unk7F212F4C(T2Locale::ms_pSingleton->GetString(0x95));
-            ((TUnk7F211DF8 *)m_pMenu148->Unk7F2101F0(i))->Unk7F212FF4(0);
+            TUnk7F211DF8 *pEntry = (TUnk7F211DF8 *)m_pMenu148->GetEntry(i);
+            pEntry->SetSecondText(T2Locale::ms_pSingleton->GetString(0x95));
+            ((TUnk7F211DF8 *)m_pMenu148->GetEntry(i))->SetUsed(0);
         }
     }
-    m_pMenu148->Unk7F20F970(0, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
+    m_pMenu148->LayOut(0, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
 }
 
 void SlotChosenCallback(TUnk7F1D8838Data *a_pData)

@@ -43,12 +43,12 @@ void TUnk7F00DD40::Unk01()
     oEntry.m_fUnk28 = pLook->m_fUnk4C;
     oEntry.m_fUnk18 = pLook->m_fUnk44;
     oEntry.m_fUnk1C = pLook->m_fUnk48;
-    m_pToggle = m_pMenu->Unk7F20F818(oEntry, TNULL, &m_aEntries[0]);
+    m_pToggle = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_aEntries[0]);
     Unk7F00DFCC();
 
     m_pSelf = this;
-    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x167), Unk7F00E164, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), Unk7F00E164, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     TUnk7F00B270::Unk01();
 }
@@ -60,10 +60,10 @@ TUnk7F00DD40::~TUnk7F00DD40()
 void TUnk7F00DD40::Unk7F00DFCC()
 {
     if (lbl_80195920) {
-        m_pToggle->Unk7F21130C(0, 1);
+        m_pToggle->SetValue(0, 1);
         m_iOldValue = 0;
     } else {
-        m_pToggle->Unk7F21130C(1, 1);
+        m_pToggle->SetValue(1, 1);
         m_iOldValue = 1;
     }
 }
@@ -76,12 +76,12 @@ void TUnk7F00DD40::Unk06(TFLOAT a_fDeltaTime)
 {
     Unk7F00E10C();
 
-    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+    if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
 
     switch (m_iUnk08) {
     case 0:
-        m_pToggle->Unk7F21130C(m_iOldValue, 1);
+        m_pToggle->SetValue(m_iOldValue, 1);
         Unk7F00E10C();
         SwitchTo(new TUnk7F00A9AC(m_pState));
         break;

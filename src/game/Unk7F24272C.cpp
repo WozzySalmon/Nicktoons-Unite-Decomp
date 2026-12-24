@@ -69,7 +69,7 @@ GCSaveLoadState *TUnk7F24272C::Unk27(TFLOAT a_fDeltaTime)
         m_pSKU->m_iUnmountResult = fn_80031DF8(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
-        if (Unk7F24521C()) {
+        if (IsResetPressed()) {
             m_iStep = 4;
             break;
         }
@@ -113,7 +113,7 @@ void TUnk7F24272C::SetStep(TINT a_iStep)
         break;
     case 2:
         m_pSKU->m_iUnmountResult = fn_8003591C(0, m_pSKU->m_iUnk98, TNULL);
-        Unk7F245244();
+        DeleteMenu();
         m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3E2), 5.0f);
         break;
     case 3:

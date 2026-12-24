@@ -105,9 +105,9 @@ public:
     virtual TFLOAT Unk18();
 
     // Sets the entry up from a record.
-    void Unk7F2109F4(const struct TUnk7F20F818 &a_rEntry);
+    void Create(const struct TUnk7F20F818 &a_rEntry);
     // Sets the value (0 or 1).
-    void Unk7F21130C(TINT a_iValue, TINT a_iUnk);
+    void SetValue(TINT a_iValue, TINT a_iUnk);
 
     T2GUIRectangle *m_pUnk64;    // 0x64: the frame of the title and values
     T2GUIRectangle *m_pUnk68;    // 0x68: the frame of the two values
@@ -191,32 +191,32 @@ public:
     // Turns a button event into a command for ProcessCommand (slot 2).
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
 
-    void Unk7F20F5D0(TFLOAT a_f0, TFLOAT a_f1);
+    void SetMargins(TFLOAT a_f0, TFLOAT a_f1);
     // Adds a slider entry; choosing it calls a_pCallback(a_pData).
-    TUnk7F213EE8 *Unk7F20F76C(const TUnk7F213EE8Record *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
-    void Unk7F2102B8(TINT a_bOn);
-    void Unk7F21038C(TFLOAT a_fUnk);
+    TUnk7F213EE8 *AddSliderEntry(const TUnk7F213EE8Record *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
+    void ShowEntries(TINT a_bOn);
+    void MoveHint(TFLOAT a_fUnk);
     // The command a button event stands for.
-    static TINT Unk7F2100B8(const TInputInterface::InputEvent *a_pEvent);
+    static TINT GetCommand(const TInputInterface::InputEvent *a_pEvent);
     // Adds an on/off entry; choosing it calls a_pCallback(a_pData).
-    TUnk7F2107E0 *Unk7F20F818(const TUnk7F20F818 &a_rEntry, void (*a_pCallback)(void *), void *a_pData);
+    TUnk7F2107E0 *AddToggleEntry(const TUnk7F20F818 &a_rEntry, void (*a_pCallback)(void *), void *a_pData);
     // Adds an entry (a text box, TUnk7F214FF0) showing a_wszText; choosing
     // it calls a_pCallback(a_pData). a_pFont TNULL: the menu's own.
-    TUnk7F038B90 *Unk7F20F5DC(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
+    TUnk7F038B90 *AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
                               TUnk801956C0 *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F20F5DC");
     // The question dialog calls it (0, -1, 1) after adding its text.
-    void Unk7F210164(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2);
-    TINT Unk7F20FE48(TFLOAT a_fDeltaTime);
-    void Unk7F210220(TINT a_bOn);
-    TUnk7F038B90 *Unk7F2101F0(TINT a_iIndex);
-    void Unk7F2102EC(const TWCHAR *a_wszText);
-    void Unk7F2103A4(const TUnk7F2103A4 *a_pData) __asm__("fn_7F2103A4");
+    void SetEntryColour(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2);
+    TINT Update(TFLOAT a_fDeltaTime);
+    void Show(TINT a_bOn);
+    TUnk7F038B90 *GetEntry(TINT a_iIndex);
+    void SetHint(const TWCHAR *a_wszText);
+    void SetScrollText(const TUnk7F2103A4 *a_pData) __asm__("fn_7F2103A4");
     // Shows a subtitle (a text on a picture) below the title.
-    void Unk7F210674(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a_fScale);
-    void Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour);
-    void Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
+    void SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a_fScale);
+    void SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour);
+    void LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
     // Adds a save slot's entry; choosing it calls a_pCallback(a_pData).
-    class TUnk7F211DF8 *Unk7F20F8C4(const struct TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
+    class TUnk7F211DF8 *AddSaveSlotEntry(const struct TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
 
     TUnk7F20EFA4Slot *m_pSlots; // 0x0
     TINT m_iCount;              // 0x4: the entries added

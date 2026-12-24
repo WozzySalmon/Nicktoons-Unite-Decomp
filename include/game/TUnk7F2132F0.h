@@ -25,7 +25,7 @@ public:
     TUnk7F211DF8();
     virtual ~TUnk7F211DF8();
     // Sets the entry up from a save slot's record.
-    void Unk7F2121AC(const struct TUnk7F1D7E78 *a_pRecord) __asm__("fn_7F2121AC");
+    void Create(const struct TUnk7F1D7E78 *a_pRecord) __asm__("fn_7F2121AC");
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void Unk11();
@@ -37,16 +37,16 @@ public:
     virtual TFLOAT Unk18();
 
     // Sets the second text and sizes it.
-    void Unk7F212F4C(const TWCHAR *a_wszText);
+    void SetSecondText(const TWCHAR *a_wszText);
     // Unless a_iUnk is 1, takes two pictures out and disables the two
     // TUnk7F2132F0 entries.
-    void Unk7F212FF4(TINT a_iUnk);
+    void SetUsed(TINT a_iUnk);
     // Grows and shrinks the entry between the huddata's limits.
-    void Unk7F213088(TFLOAT a_fDeltaTime);
+    void UpdatePulse(TFLOAT a_fDeltaTime);
     // Stops the pulse at the normal size.
-    void Unk7F213190();
+    void StopPulse();
     // Scales the entry by a_fScale about its position.
-    void Unk7F2131D8(TFLOAT a_fScale);
+    void SetEntryScale(TFLOAT a_fScale);
 
     T2GUIRectangle *m_pUnk64;    // 0x64
     T2GUIRectangle *m_pUnk68;    // 0x68
@@ -118,9 +118,9 @@ public:
 
     void Init(const TUnk7F2132F0Record *a_pRecord);
     // Turns the picture by its speed (huddata) times a_fDeltaTime.
-    void Unk7F213D78(TFLOAT a_fDeltaTime);
+    void UpdateSpin(TFLOAT a_fDeltaTime);
     // Stops the picture turning and puts it back upright.
-    void Unk7F213DBC();
+    void StopSpin();
 
     T2GUIRectangle *m_pUnk58;   // 0x58: holds the rest
     T2GUIRectangle *m_pUnk5C;   // 0x5C: the picture
@@ -137,7 +137,7 @@ public:
 };
 
 // The slider entry (0x138 bytes, vtable lbl_800A48F8, destructor
-// fn_7F213EE8, constructor fn_7F213E64; TUnk7F20EFA4::Unk7F20F76C makes one):
+// fn_7F213EE8, constructor fn_7F213E64; TUnk7F20EFA4::AddSliderEntry makes one):
 // a label, a knob on a track, and the value as a percentage.
 struct TUnk7F213EE8Record;
 class TUnk7F213EE8 : public TUnk7F211480 {
@@ -157,13 +157,13 @@ public:
     // Sets the entry up from a record.
     void Init(const TUnk7F213EE8Record *a_pRecord);
     // Moves the value one step down (0) or up (1).
-    void Unk7F214DA4(TINT a_iDirection);
+    void Step(TINT a_iDirection);
     // Puts the knob where a_fValue (0 to 1) is.
-    void Unk7F214E84(TFLOAT a_fValue);
+    void PlaceKnob(TFLOAT a_fValue);
     // Sets the value (0 to 1).
-    void Unk7F214EC4(TFLOAT a_fValue);
+    void SetValue(TFLOAT a_fValue);
     // Writes the value as a percentage into the value text.
-    void Unk7F214F24();
+    void UpdateValueText();
 
     T2GUIRectangle *m_pUnk64;    // 0x64: holds 0x68 and 0x6C
     T2GUIRectangle *m_pUnk68;    // 0x68: holds the label
@@ -211,7 +211,7 @@ public:
     void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
                  TFLOAT a_fScale, TFLOAT a_fScaleSelected);
     // Sets the colour and whether it is fixed (then it is not dimmed).
-    void Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed);
+    void SetTextColour(TUINT32 a_uiColour, TINT a_iFixed);
 
     TUnk801956C0 *m_pFont;            // 0x58
     T2GUIRectangle *m_apKnob[2];        // 0x5C

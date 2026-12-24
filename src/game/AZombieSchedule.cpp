@@ -56,7 +56,7 @@ AZombieSchedule::AZombieSchedule()
 
 void *AZombieSchedule::Unk7F1A76E4() { return m_pUnk0C; }
 
-AAIBehaviour *AZombieSchedule::Unk7F1A76EC() { return m_pUnk20; }
+AAIBehaviour *AZombieSchedule::GetBehaviour() { return m_pUnk20; }
 
 void AZombieSchedule::InitialiseClass()
 {
@@ -83,12 +83,12 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
         return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
     }
     case 0x26: {
-        ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(1);
+        ((AZombieBase *)Unk7F1A76E4())->SetStunned(1);
         return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x26);
     }
     case 0x21: {
-        if (Unk7F1A76EC()->GetSelectedEnemy() != TNULL) {
-            ANTWorldEntity *pTarget = (ANTWorldEntity *)Unk7F1A76EC()->GetSelectedEnemy();
+        if (GetBehaviour()->GetSelectedEnemy() != TNULL) {
+            ANTWorldEntity *pTarget = (ANTWorldEntity *)GetBehaviour()->GetSelectedEnemy();
             TVector4 v = pTarget->m_vTranslation - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
             v.NormaliseXZ();
             ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk25(v);
@@ -96,7 +96,7 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
         return TTRUE;
     }
     case 0x98: {
-        if (((AZombieBase *)Unk7F1A76E4())->Unk7F1A5BB0())
+        if (((AZombieBase *)Unk7F1A76E4())->IsSummonSpaceFree())
             return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x98);
         return 0;
     }
@@ -162,14 +162,14 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void AZombieSchedule::OnTaskFailed(TINT a_iUnk)
 {
     if (a_iUnk == 0x26)
-        ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(0);
+        ((AZombieBase *)Unk7F1A76E4())->SetStunned(0);
     AAISchedule::OnTaskFailed(a_iUnk);
 }
 
 void AZombieSchedule::Unk7F1A7EB0(TINT a_iUnk)
 {
     if (a_iUnk == 0x26)
-        ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(0);
+        ((AZombieBase *)Unk7F1A76E4())->SetStunned(0);
     AAISchedule::OnTaskFinished(a_iUnk, 0);
 }
 

@@ -55,7 +55,7 @@ AWeaponGhostWail::~AWeaponGhostWail()
 {
 }
 
-void AWeaponGhostWail::Unk7F19431C()
+void AWeaponGhostWail::StartWail()
 {
     if (!m_bActive) {
         m_bActive = TTRUE;
@@ -64,27 +64,27 @@ void AWeaponGhostWail::Unk7F19431C()
     }
 }
 
-void AWeaponGhostWail::Unk7F194364()
+void AWeaponGhostWail::EndWail()
 {
     m_bActive = TFALSE;
 }
 
-void AWeaponGhostWail::Unk7F194370()
+void AWeaponGhostWail::CancelWail()
 {
     if (m_bActive) {
         m_bActive = TFALSE;
-        Unk7F1947B4(0);
+        SetWailState(0);
         m_fUnk24 = 0.0f;
     }
 }
 
-void AWeaponGhostWail::Unk7F18BA14(void *a_pEntity)
+void AWeaponGhostWail::SetOwner(void *a_pEntity)
 {
     m_iHeadBone = ((APlayerEntity *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("c_head", TNULL));
     m_pEntity = a_pEntity;
 }
 
-void AWeaponGhostWail::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bActive == TTRUE) {
         const AWeaponGhostWailKeys *pKeys = s_aAWeaponGhostWailKeys;
@@ -114,14 +114,14 @@ void AWeaponGhostWail::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                     pWail->SetUp(s_afUnk168[i], (ANTWorldEntity *)m_pEntity, s_afUnk170[i], oMatrix,
                                        s_afUnk178[i], pKeys->fUnk1, pKeys->fTime1, pKeys->fUnk2,
                                        pKeys->fTime2, s_afUnk180[i], iUpgraded);
-                    Unk7F18B8E0(1, 2, 2);
+                    Rumble(1, 2, 2);
                 }
                 TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.06f, fInterval * 0.5f);
             }
         }
 
         m_fUnk24 += a_fDeltaTime;
-        TFLOAT fDrain = m_fUnk24 * TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 1);
+        TFLOAT fDrain = m_fUnk24 * TUnk80195C40::ms_pSingleton->Unk7F1965B0(GetWeaponType(), 1);
         if (fDrain >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)fDrain);
             m_fUnk24 = 0.0f;
@@ -129,7 +129,7 @@ void AWeaponGhostWail::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
 }
 
-void AWeaponGhostWail::Unk7F1947B4(TINT a_iUnk)
+void AWeaponGhostWail::SetWailState(TINT a_iUnk)
 {
     m_iUnk20 = a_iUnk;
 }
