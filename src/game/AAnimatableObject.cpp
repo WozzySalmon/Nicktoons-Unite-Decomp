@@ -23,13 +23,24 @@ AAnimatableObject::AAnimatableObject()
 {
 }
 
+// Holds the model instance while it is given back to its manager. The class is
+// a guess: the destructor matches when the pointer starts out empty in an object
+// and is then set, and a plain pointer variable gives one instruction less.
+class AModelInstancePtr {
+public:
+    AModelInstancePtr() : m_pInstance(TNULL) {}
+
+    void operator=(AModelInstance *a_pInstance) { m_pInstance = a_pInstance; }
+    operator AModelInstance *() const { return m_pInstance; }
+
+    AModelInstance *m_pInstance; // 0x0
+};
+
 AAnimatableObject::~AAnimatableObject()
 {
     if (m_refModelInstance) {
-        // DUMMYLOCAL: matches with a test of a pointer known to be TNULL here
-        // (`T *pNull = TNULL; if (pNull) pNull->IncRefCount();`), as an inline
-        // called with TNULL would leave; what it was isn't known.
-        AModelInstance *pInstance = m_refModelInstance;
+        AModelInstancePtr pInstance;
+        pInstance = m_refModelInstance;
         m_refModelInstance = TNULL;
         lbl_801958A0->Unk7F05F410(pInstance);
     }

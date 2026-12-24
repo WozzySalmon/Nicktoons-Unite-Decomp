@@ -390,6 +390,7 @@ game/AAnimatableObject.cpp:
 	.ctors      start:0x7F314988 end:0x7F31498C
 	.dtors      start:0x7F315280 end:0x7F315284
 	.rodata     start:0x800477A8 end:0x80047858
+	.bss        start:0x800E8AE0 end:0x800E8B10
 
 game/Unk7F02132C.cpp:
 	.vmtext     start:0x7F02132C end:0x7F021D50
