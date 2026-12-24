@@ -47,18 +47,19 @@ static TFLOAT UnkStrippedAngle(TFLOAT a_fAngle)
 TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWorldEntity *a_pTarget,
                   TFLOAT a_fRadius)
 {
-    TVector4 vDir;
-    TVector4 vTarget = a_pTarget->Unk7F082C48();
-    vDir = TVector4(vTarget.x - a_rvPosition.x, vTarget.y - a_rvPosition.y, vTarget.z - a_rvPosition.z, vTarget.w);
-    TFLOAT fDistance = vDir.Magnitude();
-    vDir.Divide(fDistance);
+    TVector4 vDir = a_pTarget->Unk7F082C48() - a_rvPosition;
+    TFLOAT fLength = vDir.Magnitude();
+    // In and out: the traces write the hit's distance back.
+    TFLOAT fDistance = fLength;
+    vDir /= fLength;
     TUnk7F068444 *pHit = TNULL;
     if (a_fRadius <= 0.0f) {
         pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(a_rvPosition, vDir, fDistance, a_pOwner->m_pUnk20, TNULL, 0,
                                                         -0xB1, 0x27);
     } else {
+        TVector4 vHit;
         TFLOAT fUnused;
-        pHit = TUnk801958E8::ms_pSingleton->Unk7F0640D8(a_rvPosition, a_fRadius, 0.0f, &vDir, &fDistance, &vTarget,
+        pHit = TUnk801958E8::ms_pSingleton->Unk7F0640D8(a_rvPosition, a_fRadius, 0.0f, &vDir, &fDistance, &vHit,
                                                         &fUnused, TNULL, a_pOwner->m_pUnk20, -0xB1, 0, 0x27);
     }
     if (pHit == TNULL || pHit == a_pTarget->m_pUnk20)
@@ -66,17 +67,13 @@ TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWor
     return TFALSE;
 }
 
-// The hit distance is a copy of the length (the original's fmr before the
-// store), and the reference taken after it puts the vector's address in the
-// original's saved register.
 TBOOL ANTWorldEntity::Unk7F1B713C(const TVector4 *a_pPosition)
 {
     TVector4 vDir = Unk7F082C48() - *a_pPosition;
-    TFLOAT fDistance = vDir.Magnitude();
-    TFLOAT fHit = fDistance;
-    TVector4 &rDir = vDir;
-    rDir.Divide(fDistance);
-    return TUnk801958E8::ms_pSingleton->Unk7F063D0C(*a_pPosition, rDir, fHit, m_pUnk20, TNULL, 0, -0xB1, 0x27) ==
+    TFLOAT fLength = vDir.Magnitude();
+    TFLOAT fDistance = fLength;
+    vDir /= fLength;
+    return TUnk801958E8::ms_pSingleton->Unk7F063D0C(*a_pPosition, vDir, fDistance, m_pUnk20, TNULL, 0, -0xB1, 0x27) ==
            TNULL;
 }
 

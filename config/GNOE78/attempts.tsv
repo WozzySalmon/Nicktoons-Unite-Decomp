@@ -3778,3 +3778,5 @@ fn_7F055CD0	game/TUnk7F055728	7F055CD0	claude	2026-12-24	matched	2 -> 0: an inli
 fn_7F05F9DC	game/Unk7F05EF50	7F05F9DC	claude	2026-12-24	matched	T2SList::End() returns an Iterator by value: its empty destructor leaves the zero in the loop's test
 GetCommandCode__16AInputMapManagerRC9TPString8	game/AInputMapManager	7F02CF58	claude	2026-12-24	matched	T2RedBlackTree::Iterator has an empty destructor: End()'s temporary is destroyed in the loop's test, which sets the zero the copied string then uses
 GetDoodadFromKey__16AInputMapManagerRC9TPString8	game/AInputMapManager	7F02D07C	claude	2026-12-24	matched	T2RedBlackTree::Iterator has an empty destructor: End()'s temporary is destroyed in the loop's test, which sets the zero the copied string then uses
+fn_7F1B6FD8	game/Unk7F1B6EEC	7F1B6FD8	claude	2026-12-24	matched	One-line difference (vDir = GetPos() - pos), vDir /= fLength, and a separate in/out distance the trace writes back
+Unk7F1B713C__14ANTWorldEntityPC8TVector4	game/Unk7F1B6EEC	7F1B713C	claude	2026-12-24	matched	same code as fn_7F1B6FD8; the reference trick is gone
