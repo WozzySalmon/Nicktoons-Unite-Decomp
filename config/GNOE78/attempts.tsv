@@ -3769,3 +3769,5 @@ fn_7F066200	game/Unk7F064A8C	7F066200	claude	2026-12-23	matched	8 -> 0: the seco
 fn_7F29499C	toshi/TQuaternion	7F29499C	claude	2026-12-23	matched	Volcano Island's answer: all sixteen products in locals first, then the four sums
 fn_7F21EAB0	game/Unk7F21C73C	7F21EAB0	claude	2026-12-23	matched	102 -> 20 with ProDG 3.9.3 (a slot for each float read as an int), -> 0 with an inline SetPageSize<PageSize>(32) after each loop
 Unk7F0379D8__FP18AGUITextureFactoryPCUciRiT3	game/AGUITextureFactory	7F0379D8	claude	2026-12-23	closer	58 -> 5 with ProDG 3.9.3; left: a_pData read from r4 while the start pointer is in r29; 120 pointer forms tried
+Unk7F1B83D4__12AAIBehaviourP14ANTWorldEntity	game/AAIBehaviour	7F1B83D4	claude	2026-12-23	matched	11 -> 0: the engine's own T2SortedList<..>::Push instead of a loop written out in a helper (Volcano Island's AddToEnemyList)
+Unk7F1B8A80__12AAIBehaviourf	game/AAIBehaviour	7F1B8A80	claude	2026-12-23	matched	22 -> 0: same

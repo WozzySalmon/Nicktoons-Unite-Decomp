@@ -5,6 +5,7 @@
 #include "toshi/T2ObjectPool.h"
 #include "toshi/T2DList.h"
 #include "game/TUnk7F0AEBDCNode.h"
+#include "toshi/T2SortedList.h"
 #include "toshi/TVector4.h"
 #include "toshi/TBitField.h"
 
@@ -18,16 +19,19 @@ class AAIBehaviourEnemy : public T2DList<AAIBehaviourEnemy>::Node {
 public:
     AAIBehaviourEnemy() : m_pEnemy(TNULL), m_fLostTime(0.0f), m_fThreatRating(0.0f) {}
 
-    // The enemy list is sorted by threat, the highest first: -1 when a_rcEnemy1
-    // is the bigger threat, 1 when it is the smaller one, 0 when they are equal.
-    static TINT CompareThreat(const AAIBehaviourEnemy &a_rcEnemy1, const AAIBehaviourEnemy &a_rcEnemy2)
-    {
-        if (a_rcEnemy1.m_fThreatRating > a_rcEnemy2.m_fThreatRating)
-            return -1;
-        if (a_rcEnemy1.m_fThreatRating < a_rcEnemy2.m_fThreatRating)
-            return 1;
-        return 0;
-    }
+    // The enemy list is sorted by threat, the highest first.
+    struct SortResults {
+        TINT operator()(const TUnk7F0AEBDCNode &a_rcVal1, const TUnk7F0AEBDCNode &a_rcVal2) const
+        {
+            const AAIBehaviourEnemy &rcEnemy1 = (const AAIBehaviourEnemy &)a_rcVal1;
+            const AAIBehaviourEnemy &rcEnemy2 = (const AAIBehaviourEnemy &)a_rcVal2;
+            if (rcEnemy1.m_fThreatRating > rcEnemy2.m_fThreatRating)
+                return -1;
+            if (rcEnemy1.m_fThreatRating < rcEnemy2.m_fThreatRating)
+                return 1;
+            return 0;
+        }
+    };
 
     ANTWorldEntity *m_pEnemy; // 0x8
     TFLOAT m_fLostTime;       // 0xC

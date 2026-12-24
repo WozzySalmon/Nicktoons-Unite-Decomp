@@ -53,16 +53,46 @@ TUnk7F063540Result *Unk7F063D0C(void *a_pWorld, TVector4 *a_pOld, TVector4 *a_pD
 
 TDEFINE_CLASS(AAIBehaviour, ANTEntityComponent, 0x10000, 16);
 
-// The enemy list is kept sorted by threat (OpenToshi's m_Enemies.Push).
-static inline T2DList<TUnk7F0AEBDCNode>::Iterator PushEnemy(TUnk7F0AEBDCNodeList &a_rList, AAIBehaviourEnemy *a_pEnemy)
+// The class's inline functions. They are here, before the functions that use the
+// enemy pool, because their copies come out ahead of the pool's (in the order
+// the bodies are first compiled).
+inline void AAIBehaviour::Unk7F1B9C00(TINT a_iUnk) {}
+
+inline void AAIBehaviour::Unk7F1B9C04(ANTWorldEntity *a_pEntity) { m_pUnkC8 = a_pEntity; }
+
+inline ANTWorldEntity *AAIBehaviour::Unk7F1B9C0C() { return m_pUnkC8; }
+
+inline TFLOAT AAIBehaviour::Unk7F1B9C14() { return 5.0f; }
+
+inline TBOOL AAIBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) { return TFALSE; }
+
+inline TBOOL AAIBehaviour::Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed) { return TFALSE; }
+
+inline TINT AAIBehaviour::Unk7F1B9C30(ANTWorldEntity *a_pEntity) { return 0; }
+
+inline TFLOAT AAIBehaviour::Unk7F1B9C38(ANTWorldEntity *a_pEnemy) { return 1.0f; }
+
+inline TFLOAT AAIBehaviour::Unk7F1B9C44() { return 2.5f; }
+
+inline TFLOAT AAIBehaviour::Unk7F1B9C50() { return 1.3f; }
+
+inline void *AAIBehaviour::Unk7F1B9C5C() { return TNULL; }
+
+inline void AAIBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget) { m_pUnkC4 = a_pTarget; }
+
+inline TUnk7F0AEBDCNode *AAIBehaviour::Unk7F1B9C6C() { return (TUnk7F0AEBDCNode *)Unk7F1B9280(); }
+
+inline TBOOL AAIBehaviour::Unk7F1B9CA0()
 {
-    T2DList<TUnk7F0AEBDCNode>::Iterator it;
-    for (it = a_rList.Begin(); it != a_rList.End(); ++it) {
-        if (AAIBehaviourEnemy::CompareThreat(*a_pEnemy, *(AAIBehaviourEnemy *)it.m_pNode) < 0)
-            break;
-    }
-    return a_rList.InsertBefore(it, (TUnk7F0AEBDCNode *)a_pEnemy);
+    TBOOL bResult = TFALSE;
+    if ((m_pUnkC4 == TNULL || Unk7F1B833C(m_pUnkC4->m_pUnk08) == 0) && !m_pUnk24.IsEmpty())
+        bResult = TTRUE;
+    return bResult;
 }
+
+// How the enemy list is really declared: its Push is T2SortedList's (a loop
+// written out here doesn't match).
+typedef T2SortedList<TUnk7F0AEBDCNode, T2DList<TUnk7F0AEBDCNode>, AAIBehaviourEnemy::SortResults> AAIBehaviourEnemyList;
 
 AAIBehaviour::AAIBehaviour()
     : m_fUnk18(0.0f), m_fUnkC0(0.0f), m_pUnkC4(TNULL), m_pUnkC8(TNULL), m_fUnkCC(2.0f), m_fUnkD0(6.0f),
@@ -75,7 +105,7 @@ AAIBehaviour::~AAIBehaviour()
     while (m_pUnk24.IsEmpty() == 0) {
         AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)m_pUnk24.Back();
         pEnemy->Remove();
-        m_oEnemyPool.DeleteObject(pEnemy);
+        m_oEnemyPool.Delete(pEnemy);
     }
 }
 
@@ -226,6 +256,13 @@ TBOOL AAIBehaviour::Unk7F1B7F84(TVector4 *a_pOut)
 
 // Gives the search callback its owner (the original passes the callback's
 // address around: a constructor or a setter; the name is a guess).
+inline TBOOL TUnk7F1B8028Callback::Unk1(ANTWorldEntity *a_pEntity)
+{
+    if (m_pUnk04 == (void *)a_pEntity || !a_pEntity->Unk7F084680())
+        return TFALSE;
+    return TTRUE;
+}
+
 static inline void SetOwner(TUnk7F1B8028Callback &a_rCallback, void *a_pOwner)
 {
     a_rCallback.m_pUnk04 = a_pOwner;
@@ -299,14 +336,14 @@ void AAIBehaviour::Unk7F1B83D4(ANTWorldEntity *a_pEntity)
         pEnemy = (AAIBehaviourEnemy *)m_pUnk24.Back();
         pEnemy->Remove();
     } else {
-        pEnemy = m_oEnemyPool.NewObject();
+        pEnemy = m_oEnemyPool.New<AAIBehaviourEnemy>();
     }
     pEnemy->m_pEnemy = a_pEntity;
     pEnemy->m_fLostTime = 0.0f;
     pEnemy->m_fDistanceSq = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, a_pEntity->m_vTranslation);
     pEnemy->m_fThreatRating = 0.0f;
 
-    PushEnemy(m_pUnk24, pEnemy);
+    ((AAIBehaviourEnemyList &)m_pUnk24).Push((TUnk7F0AEBDCNode *)pEnemy);
 }
 
 TBOOL AAIBehaviour::Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius)
@@ -375,7 +412,7 @@ void AAIBehaviour::Unk7F1B8A80(TFLOAT a_fDeltaTime)
         if (pEnemy->m_pEnemy->Unk7F084688() != 0 || pEnemy->m_pEnemy->Unk7F084614() == 0 ||
             Unk7F1B91EC((ANTCharEntity *)pEnemy->m_pEnemy) != 0) {
             pEnemy->Remove();
-            m_oEnemyPool.DeleteObject(pEnemy);
+            m_oEnemyPool.Delete(pEnemy);
             if (m_pUnkC4 == (TUnk7F0AEBDCNode *)pEnemy)
                 Unk7F1B9C64(TNULL);
             continue;
@@ -390,7 +427,7 @@ void AAIBehaviour::Unk7F1B8A80(TFLOAT a_fDeltaTime)
             pEnemy->m_fLostTime += a_fDeltaTime;
             if (!(pEnemy->m_fLostTime <= 10.0f)) {
                 pEnemy->Remove();
-                m_oEnemyPool.DeleteObject(pEnemy);
+                m_oEnemyPool.Delete(pEnemy);
                 if (m_pUnkC4 == (TUnk7F0AEBDCNode *)pEnemy)
                     Unk7F1B9C64(TNULL);
                 continue;
@@ -399,7 +436,7 @@ void AAIBehaviour::Unk7F1B8A80(TFLOAT a_fDeltaTime)
             pEnemy->m_fLostTime = 0.0f;
         }
         pEnemy->Remove();
-        PushEnemy(oSorted, pEnemy);
+        ((AAIBehaviourEnemyList &)oSorted).Push((TUnk7F0AEBDCNode *)pEnemy);
     }
 
     T2DList<TUnk7F0AEBDCNode>::Iterator itEnemy = oSorted.Begin();
@@ -423,7 +460,7 @@ void AAIBehaviour::Unk7F1B8A80(TFLOAT a_fDeltaTime)
     }
 
     while (!oSorted.IsEmpty())
-        PushEnemy(m_pUnk24, (AAIBehaviourEnemy *)oSorted.PopBack());
+        ((AAIBehaviourEnemyList &)m_pUnk24).Push(oSorted.PopBack());
 
     m_oFlags20.SetBit(0, TFALSE);
     for (it = m_pUnk24.Begin(); it != m_pUnk24.End(); ++it) {
@@ -499,7 +536,7 @@ void AAIBehaviour::Unk8()
     while (m_pUnk24.IsEmpty() == 0) {
         AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)m_pUnk24.Back();
         pEnemy->Remove();
-        m_oEnemyPool.DeleteObject(pEnemy);
+        m_oEnemyPool.Delete(pEnemy);
     }
     m_oFlags20.Clear();
     m_oFlags1C.Clear();
@@ -553,48 +590,6 @@ TBOOL AAIBehaviour::Unk7F1B97F0(TVector4 *a_pOut)
         }
     }
     return TFALSE;
-}
-
-// Inline functions (after the static initialiser in the original).
-inline void AAIBehaviour::Unk7F1B9C00(TINT a_iUnk) {}
-
-inline void AAIBehaviour::Unk7F1B9C04(ANTWorldEntity *a_pEntity) { m_pUnkC8 = a_pEntity; }
-
-inline ANTWorldEntity *AAIBehaviour::Unk7F1B9C0C() { return m_pUnkC8; }
-
-inline TFLOAT AAIBehaviour::Unk7F1B9C14() { return 5.0f; }
-
-inline TBOOL AAIBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) { return TFALSE; }
-
-inline TBOOL AAIBehaviour::Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed) { return TFALSE; }
-
-inline TINT AAIBehaviour::Unk7F1B9C30(ANTWorldEntity *a_pEntity) { return 0; }
-
-inline TFLOAT AAIBehaviour::Unk7F1B9C38(ANTWorldEntity *a_pEnemy) { return 1.0f; }
-
-inline TFLOAT AAIBehaviour::Unk7F1B9C44() { return 2.5f; }
-
-inline TFLOAT AAIBehaviour::Unk7F1B9C50() { return 1.3f; }
-
-inline void *AAIBehaviour::Unk7F1B9C5C() { return TNULL; }
-
-inline void AAIBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget) { m_pUnkC4 = a_pTarget; }
-
-inline TUnk7F0AEBDCNode *AAIBehaviour::Unk7F1B9C6C() { return (TUnk7F0AEBDCNode *)Unk7F1B9280(); }
-
-inline TBOOL AAIBehaviour::Unk7F1B9CA0()
-{
-    TBOOL bResult = TFALSE;
-    if ((m_pUnkC4 == TNULL || Unk7F1B833C(m_pUnkC4->m_pUnk08) == 0) && !m_pUnk24.IsEmpty())
-        bResult = TTRUE;
-    return bResult;
-}
-
-inline TBOOL TUnk7F1B8028Callback::Unk1(ANTWorldEntity *a_pEntity)
-{
-    if (m_pUnk04 == (void *)a_pEntity || !a_pEntity->Unk7F084680())
-        return TFALSE;
-    return TTRUE;
 }
 
 // The original's last function constant, -1.0f, is read by no code: a
