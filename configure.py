@@ -958,7 +958,7 @@ config.libs = [
             Object(Matching, "game/Unk7F076214.cpp"),
             Object(Matching, "game/AFriendEntity.cpp"),
             Object(Matching, "game/AWeaponFoamGloves.cpp"),
-            Object(NonMatching, "game/ATerrainInterface.cpp"),
+            Object(Matching, "game/ATerrainInterface.cpp"),
             Object(Matching, "game/TGUIIconComponent.cpp"),
             Object(Matching, "game/TGUIVerticalTripletComponent.cpp"),
             Object(Matching, "game/APlanktonBehaviour.cpp"),

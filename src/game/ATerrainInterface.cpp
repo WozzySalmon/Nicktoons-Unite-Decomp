@@ -41,9 +41,6 @@ TDEFINE_CLASS(ATerrainSection, TObject, 0x10000, 16);
 // The pre-render callback of the terrain models: it updates the skeleton,
 // makes it the current render context's skeleton and destroys the meshes of
 // the instance's current LOD.
-static TINT s_iInitialised __asm__("lbl_801972F4");
-static TVector4 s_oDefaultSkinColour __asm__("lbl_800E8F70");
-
 void Unk7F045D98(TModelInstance *a_pInstance)
 {
     TModel *pModel = a_pInstance->m_pModel;
@@ -51,10 +48,7 @@ void Unk7F045D98(TModelInstance *a_pInstance)
     pSkeleton->UpdateState();
     TRenderInterface::GetSingleton()->GetCurrentContext()->m_pCurrentSkeletonInstance = pSkeleton;
     TModelLOD *pLOD = &pModel->m_LODs[a_pInstance->m_iCurrentLOD];
-    if (s_iInitialised == 0) {
-        s_iInitialised = 1;
-        s_oDefaultSkinColour.Set(1.0f, 1.0f, 1.0f, 1.0f);
-    }
+    static TVector4 s_oDefaultSkinColour(1.0f, 1.0f, 1.0f, 1.0f);
     ASkinShader::GetSingleton()->m_vUnk20 = s_oDefaultSkinColour;
     for (TINT i = 0; i < pLOD->iNumMeshes; i++)
         pLOD->GetMeshResource(i)->DestroyResource();
@@ -138,13 +132,13 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
         iCount = a_pArg->m_iNumNames04;
         bFromArray = TTRUE;
     }
-    for (TINT i = 0; i < iCount; i++) {
+    for (TUnk7F04616C::Iterator it(0); it.Index() < iCount; it++) {
         const TCHAR *szName;
         if (bFromArray)
-            szName = a_pArg->m_apszNames00[i];
+            szName = a_pArg->m_apszNames00[it.Index()];
         else
-            szName = (*a_pArg->m_pNameVector08)[i].m_pBuffer;
-        sName.Format("Terrain_%d", i);
+            szName = a_pArg->m_pNameVector08->At(it.Index()).m_pBuffer;
+        sName.Format("Terrain_%d", it.Index());
         TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_pUnk800E86D0[0], 0, -1);
         pNode->m_pNext = pNode;
         pNode->InsertAfter(&m_llModels50.m_oRoot);
@@ -180,11 +174,10 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
     }
 
     // Moves the interface to the end of the renderer's top-level resources.
-    TResource *pResource = this;
     if (Tree() != TNULL)
-        Tree()->Remove(*pResource);
+        Tree()->Remove(this);
     TUnk7F046A64 *pTree = pRenderer->GetResources();
-    pTree->Insert(pTree->GetRoot(), pResource);
+    pTree->Insert(pTree->GetRoot(), this);
 }
 
 void ATerrainInterface::DestroyResource()
