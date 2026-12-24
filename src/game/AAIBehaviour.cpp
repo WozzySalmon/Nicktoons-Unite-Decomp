@@ -236,14 +236,8 @@ void AAIBehaviour::Unk7F1B8028()
     ANTWorldEntity *pNear = Unk7F1C6644(TUnk80195D14::ms_pSingleton, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1);
     if (pNear != TNULL) {
         TFLOAT fDistSq = TVector4::DistanceSq(pNear->m_vTranslation, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation);
-        if (!(fDistSq > m_fUnkCC * m_fUnkCC))
-            m_oFlags1C.m_Values[0] |= 1;
-        else
-            m_oFlags1C.m_Values[0] &= ~1;
-        if (!(fDistSq <= m_fUnkD0 * m_fUnkD0))
-            m_oFlags1C.SetBit(1, TTRUE);
-        else
-            m_oFlags1C.SetBit(1, TFALSE);
+        m_oFlags1C.SetBit(0, fDistSq <= m_fUnkCC * m_fUnkCC);
+        m_oFlags1C.SetBit(1, fDistSq > m_fUnkD0 * m_fUnkD0);
     } else {
         m_oFlags1C.SetBit(0, TFALSE);
         m_oFlags1C.SetBit(1, TFALSE);
@@ -258,7 +252,7 @@ void AAIBehaviour::Unk7F1B8028()
     for (TUINT32 i = 0; i < uiCount; i++) {
         TFLOAT fDx = pResults[i].m_pEntity->m_vTranslation.x - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x;
         TFLOAT fDz = pResults[i].m_pEntity->m_vTranslation.z - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.z;
-        if (fDz * fDz + fDx * fDx > fRangeSq)
+        if (fDx * fDx + fDz * fDz > fRangeSq)
             continue;
         if (pResults[i].m_pEntity->IsA(&AEnemyBoss::ms_oClass) &&
             pResults[i].m_pEntity->Unk7F084688() == 0) {

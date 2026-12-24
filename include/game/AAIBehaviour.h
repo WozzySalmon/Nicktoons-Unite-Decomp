@@ -22,10 +22,11 @@ public:
     // is the bigger threat, 1 when it is the smaller one, 0 when they are equal.
     static TINT CompareThreat(const AAIBehaviourEnemy &a_rcEnemy1, const AAIBehaviourEnemy &a_rcEnemy2)
     {
-        TINT iResult = -1;
-        if (!(a_rcEnemy1.m_fThreatRating > a_rcEnemy2.m_fThreatRating))
-            iResult = a_rcEnemy1.m_fThreatRating < a_rcEnemy2.m_fThreatRating;
-        return iResult;
+        if (a_rcEnemy1.m_fThreatRating > a_rcEnemy2.m_fThreatRating)
+            return -1;
+        if (a_rcEnemy1.m_fThreatRating < a_rcEnemy2.m_fThreatRating)
+            return 1;
+        return 0;
     }
 
     ANTWorldEntity *m_pEnemy; // 0x8

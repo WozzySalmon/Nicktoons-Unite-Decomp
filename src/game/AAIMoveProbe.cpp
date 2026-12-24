@@ -399,7 +399,6 @@ TINT AAIMoveProbe::TestGroundStep(const TVector4 &a_rvStart, const TVector4 &a_r
 TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TFLOAT a_fUnk, TFLOAT a_fStepHeight,
                                      TFLOAT a_fUnk2, TUINT a_uiFlags)
 {
-    TUINT uiNoGround = a_uiFlags & 2;
     TBOOL bFlag4 = (a_uiFlags >> 2) & 1;
     TBOOL bFlag8 = (a_uiFlags >> 3) & 1;
     ResetObstruction();
@@ -410,28 +409,32 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
     vPosition.y -= static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->y + g_fProbeSkin;
     vGoal.y -= static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->y + g_fProbeSkin;
 
+    TVector4 vDirection;
+    // DEADLOCAL: 16 untouched bytes at 0x38. Type and name are guesses.
+    TVector4 vNormal;
+    TVector4 vNext;
     TUINT uiStepFlags = 0x10;
-    if (uiNoGround)
+    if (a_uiFlags & 2)
         uiStepFlags = 0x11;
 
     // Gather the collision objects around the whole walk.
     s_pCollisionCache->Unk7F062AB0();
     {
+        TVector4 vCentre;
         TVector4 vExtents;
         vExtents = vGoal - vPosition;
-        TVector4 vCentre;
         vCentre = vPosition + vExtents * 0.5f;
         vExtents.Abs4();
         vExtents.Multiply(0.5f);
         const TVector4 *pBBox = static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640();
         vExtents.x += pBBox->x;
         vExtents.y += pBBox->y;
-        vExtents.y *= 2.0f;
         vExtents.z += pBBox->z;
+        vExtents.y *= 2.0f;
 
         TUnk801958E8BoxQuery oQuery;
         TINT iQueryFlags = 0;
-        if (uiNoGround)
+        if (a_uiFlags & 2)
             iQueryFlags = 8;
         if (bFlag4)
             iQueryFlags |= 1;
@@ -441,10 +444,10 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         oQuery.m_iUnk00 = 2;
         oQuery.m_vCentre = vCentre;
         oQuery.m_vExtents = vExtents;
-        oQuery.m_iFlags = iQueryFlags;
         oQuery.m_iMask = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnk24;
-        oQuery.m_iMask |= 4;
+        oQuery.m_iFlags = iQueryFlags;
         oQuery.m_pIgnored = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20;
+        oQuery.m_iMask |= 4;
         TUnk801958E8::ms_pSingleton->Unk7F064734(s_pCollisionCache, &oQuery, 1);
     }
 
@@ -457,12 +460,10 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
     vGoal.y = vPosition.y;
 
     for (TINT i = 0; i < iSteps; i++) {
-        TVector4 vDirection;
         vDirection = vGoal - vPosition;
         TFLOAT fLength = vDirection.Magnitude();
         TFLOAT fStep = TMath::Min(a_fUnk, fLength);
         vDirection.NormaliseXZ();
-        TVector4 vNext;
         vNext = vPosition + vDirection * fStep;
         if (TestGroundStep(vPosition, vDirection, vNext, fStep, a_fStepHeight, uiStepFlags, s_pCollisionCache) != 1) {
             a_rvGoal = vPosition;

@@ -1,7 +1,5 @@
 // Unit 0x7F2A40E0-0x7F2A4778 (was part of game/Unk7F2A3C18.cpp):
 // TUnk7F2A40E0 (include/toshi/Unk7F2A40E0.h), OpenBarnyard's TSceneObject.
-// All but RenderIfVisible (fn_7F2A428C) match: the original's stack frame
-// is 0x40 bytes bigger and the order of its loads differs.
 
 #include <new>
 #include "toshi/Unk7F2A40E0.h"
@@ -109,6 +107,9 @@ static inline void TransformSphere(TSphere &a_rSphere, const TMatrix44 &a_rcMatr
 
 TBOOL TUnk7F2A40E0::RenderIfVisible()
 {
+    // CONSTLOCAL: reference FOV for the LOD distance adjustment. The name is a guess.
+    const TFLOAT fReferenceFOV = 1.0f;
+
     if (!IsSkeletonUpdateEnabled())
         return TFALSE;
 
@@ -170,8 +171,8 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     TINT iLOD = 0;
     TFLOAT fLODDistance = fDistance;
     TFLOAT fFOV = pContext->m_pCamera->GetFOV();
-    if (!(fFOV >= 1.0f))
-        fLODDistance = fDistance - (1.0f - fFOV) * 16.0f;
+    if (!(fFOV >= fReferenceFOV))
+        fLODDistance = fDistance - (fReferenceFOV - fFOV) * 16.0f;
 
     for (TINT i = pModel->m_iNumLODs - 1; i > 0; i--) {
         if (!(fLODDistance <= pModel->m_aLODDistances[i - 1])) {

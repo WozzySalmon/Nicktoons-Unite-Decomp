@@ -1100,19 +1100,23 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
             if (oHit.m_vNormal.Unk7F299154(vDirection) >= 0.0f)
                 continue;
             oHit.m_iGroup = pCollision->Unk7F2A4EE0(iFace);
-            if (!(pCollision->m_vecCollGroups[oHit.m_iGroup].uiUnk3 & a_iMask))
+            TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
+            if (!(rGroup.uiUnk3 & a_iMask))
                 continue;
             oHit.m_vNormal.Normalise();
             oHits.Push(oHit);
         }
 
+        const TVector4 &rcCentre = vCentre;
+        const TVector4 &rcExtents = vExtents;
         iCount = oHits.Size();
+        TFLOAT afAxis[3];
         TVector4 vPoint;
         for (TINT j = 0; j < iCount; j++) {
             TUnk7F065644Hit &rHit = oHits.m_aItems[j];
-            vPoint = vCentre;
+            vPoint = rcCentre;
             TFLOAT fOldTime = *a_pfTime;
-            if (!TMath::SweptAABBVsTriangle(vCentre, vExtents, vDirection, (const TVector3 *const *)rHit.m_apVertices,
+            if (!TMath::SweptAABBVsTriangle(rcCentre, rcExtents, vDirection, (const TVector3 *const *)rHit.m_apVertices,
                                             *a_pfTime, &vPoint))
                 continue;
             if (!(*a_pfTime >= 0.0f))
@@ -1122,12 +1126,11 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
 
             bHit = TTRUE;
             TVector4 vDelta;
-            vDelta.Substract(vPoint, vCentre);
+            vDelta.Substract(vPoint, rcCentre);
             if (!(vDelta.MagnitudeSq() <= g_fEpsilon)) {
-                TFLOAT afAxis[3];
-                afAxis[0] = TVector4::DotProduct3(vDelta, *s_apUnk800B7FEC[0]) / vExtents.x;
-                afAxis[1] = vDelta.Unk7F299154(*s_apUnk800B7FEC[1]) / vExtents.y;
-                afAxis[2] = vDelta.Unk7F299154(*s_apUnk800B7FEC[2]) / vExtents.z;
+                afAxis[0] = TVector4::DotProduct3(vDelta, *s_apUnk800B7FEC[0]) / rcExtents.x;
+                afAxis[1] = vDelta.Unk7F299154(*s_apUnk800B7FEC[1]) / rcExtents.y;
+                afAxis[2] = vDelta.Unk7F299154(*s_apUnk800B7FEC[2]) / rcExtents.z;
                 TINT iAxis;
                 TFLOAT fX = TMath::Abs(afAxis[0]);
                 TFLOAT fY = TMath::Abs(afAxis[1]);
@@ -1142,12 +1145,11 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
             } else {
                 vNormal = rHit.m_vNormal;
             }
-            fStep = TMath::Max(TMath::Max(((TVector3 *)rHit.m_apVertices[1])->z,
-                                          ((TVector3 *)rHit.m_apVertices[0])->z),
-                               ((TVector3 *)rHit.m_apVertices[2])->z) -
-                    (vCentre.z - vExtents.z);
-            if (!(fStep <= a_fMaxStep))
-                fStep = -1.0f;
+            TFLOAT fHeight = TMath::Max(((TVector3 *)rHit.m_apVertices[0])->z,
+                                        ((TVector3 *)rHit.m_apVertices[1])->z,
+                                        ((TVector3 *)rHit.m_apVertices[2])->z) -
+                    (rcCentre.z - rcExtents.z);
+            fStep = !(fHeight <= a_fMaxStep) ? -1.0f : fHeight;
             iGroup = rHit.m_iGroup;
             if (*a_pfTime < 0.0f) {
                 *a_pfTime = 0.0f;
@@ -1160,7 +1162,7 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
             TMatrix44::RotateVector(*a_pNormal, oMatrix, *a_pNormal);
             *a_pfStep = fStep;
             if (a_pFilter)
-                a_pFilter->Unk5(&pCollision->m_vecCollGroups[iGroup]);
+                a_pFilter->Unk5(&pCollision->m_vecCollGroups.Data()[iGroup]);
         }
     }
     return bHit;
@@ -1277,7 +1279,8 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
             fNearest = *a_pfTime;
             bHit = TTRUE;
             iGroup = rHit.m_iGroup;
-            fStep = TMath::Max(TMath::Max(((TVector3 *)rHit.m_apVertices[1])->z, ((TVector3 *)rHit.m_apVertices[0])->z),
+            fStep = TMath::Max(TMath::Max(((TVector3 *)rHit.m_apVertices[1])->z,
+                                        ((TVector3 *)rHit.m_apVertices[0])->z),
                                ((TVector3 *)rHit.m_apVertices[2])->z) -
                     (vStart.z - a_fRadius);
             if (!(fStep <= a_fMaxStep))
