@@ -82,7 +82,7 @@ static TPString8Static s_strLogoJN = "AbilityPickUpLogoJN";
 
 // The four character colours, indexed by the ability group. The first entry
 // is the last one in memory, as in the original.
-TVector4 s_avAbilityPodColours[4];
+TVector4 s_avAbilityPodColours[4] __attribute__((aligned(16)));
 
 AAbilityPod::AAbilityPod()
     : m_iUnk170(0), m_oHints(10, 0), m_iUnk188(0), m_fUnk18C(0.0f), m_fUnk198(0.0f), m_iUnk1B0(0), m_iUnk1B4(1),

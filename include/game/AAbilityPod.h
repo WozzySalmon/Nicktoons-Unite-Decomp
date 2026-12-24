@@ -48,14 +48,10 @@ public:
 
     void Unk7F11ED24();
 
-    // Adds the hint text a_iString for ability a_iAbility. The constructor
-    // calls it twelve times: each id is loaded before the GetString call and
-    // kept in a saved register, which an inline call's argument gives (a
-    // constant written straight into the hint is loaded after the call).
-    void AddHint(TINT a_iAbility, TINT a_iString)
-    {
-        m_oHints.Add(a_iAbility, T2Locale::ms_pSingleton->GetString(a_iString));
-    }
+    // Adds the hint text a_iString for ability a_iAbility (the constructor's
+    // twelve calls; written straight into the constructor it doesn't match).
+    // TSTRIPPED: the original has no copy of it.
+    void AddHint(TINT a_iAbility, TINT a_iString) TSTRIPPED;
 
     void Unk7F11EE58();
     void Unk7F11FAC4(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk);
@@ -99,5 +95,10 @@ public:
 
 inline TINT AAbilityPod::Unk7F0846CC() { return 1; }
 inline TFLOAT AAbilityPod::Unk7F08479C() { return (m_iUnk188 != 0) ? -1.4f : -0.4f; }
+
+inline void AAbilityPod::AddHint(TINT a_iAbility, TINT a_iString)
+{
+    m_oHints.Add(a_iAbility, T2Locale::ms_pSingleton->GetString(a_iString));
+}
 
 #endif
