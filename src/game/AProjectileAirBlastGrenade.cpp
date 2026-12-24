@@ -19,9 +19,9 @@
 #include "game/AProjectileManager.h"
 
 // Pooled names and the debug globals the collision query takes.
-extern TPString8 lbl_80196E38;
+extern TPString8 g_strAirRing;
 
-extern TPString8 lbl_80196E3C;
+extern TPString8 g_strAirTrail;
 
 extern TINT lbl_80198068;
 
@@ -43,7 +43,7 @@ TDEFINE_CLASS(AProjectileAirBlastGrenade, AProjectile, 0x10000, 16);
 
 AProjectileAirBlastGrenade::AProjectileAirBlastGrenade()
     : AProjectile(9), m_fCountdown(-1.0f), m_pThrower(TNULL), m_iStage(0),
-      m_oEffect(lbl_80196E38, *(TINT *)&lbl_8019599C->m_pEffects->m_iDustRingCount, 0.0f)
+      m_oEffect(g_strAirRing, *(TINT *)&lbl_8019599C->m_pEffects->m_iDustRingCount, 0.0f)
 {
     m_pVortex = TNULL;
     m_pEffect = TNULL;
@@ -82,7 +82,7 @@ void AProjectileAirBlastGrenade::FireFrom(const TVector4 &a_rUnk10, const TVecto
     ResetLifeTime();
 
     m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196E3C, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+        g_strAirTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50)

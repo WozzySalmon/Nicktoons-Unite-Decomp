@@ -9,7 +9,7 @@
 
 TDEFINE_CLASS(APickupDamageBoost, APickupSmall, 0x10000, 16);
 
-extern TPString8 lbl_80197164 __asm__("lbl_80197164");
+extern TPString8 g_strPickupDamage __asm__("g_strPickupDamage");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 APickupDamageBoost::APickupDamageBoost()
@@ -61,7 +61,7 @@ void APickupDamageBoost::Activate()
         m_aEffects[i].SetVisible(1);
     if (m_ucEntityBits & 0x10) {
         m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-            lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
+            g_strPickupDamage, m_vTranslation, TVector4::VEC_NEGY, 1);
     }
 }
 
@@ -104,7 +104,7 @@ void APickupDamageBoost::OnVisibilityChanged(TBOOL a_bOn)
         APickupSphere::OnVisibilityChanged(a_bOn);
         if (a_bOn) {
             m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-                lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
+                g_strPickupDamage, m_vTranslation, TVector4::VEC_NEGY, 1);
         } else if (m_pEffect) {
             m_pEffect->StopEmitting(0, 1);
             m_pEffect = TNULL;
@@ -133,7 +133,7 @@ void APickupDamageBoost::SetPickupFrozen(TINT a_iUnk)
                 m_aEffects[i].SetVisible(1);
             if (!m_pEffect) {
                 m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-                    lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
+                    g_strPickupDamage, m_vTranslation, TVector4::VEC_NEGY, 1);
             }
         }
     }

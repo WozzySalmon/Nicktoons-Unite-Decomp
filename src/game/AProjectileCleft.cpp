@@ -15,7 +15,7 @@
 #include "game/ACrystalPool.h"
 #include "toshi/TRandom.h"
 
-extern TPString8 lbl_80196ED4;
+extern TPString8 g_strCleftguyFragments;
 extern TINT lbl_80198068;
 
 TDEFINE_CLASS(AProjectileCleft, AProjectile, 0x10000, 16);
@@ -139,9 +139,9 @@ void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     m_fUnk48 = 0.0f;
 
     AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196ED4, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
+        g_strCleftguyFragments, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
-        m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196ED4);
+        m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strCleftguyFragments);
         m_fUnk68 = 0.0f;
         m_iNextMatrix = 0;
         for (TINT i = 0; i <= 0x13; i++)

@@ -45,29 +45,29 @@
 // Pooled strings held in other units.
 
 
-extern TPString8 lbl_80196BE0 __asm__("lbl_80196BE0");
+extern TPString8 g_strBreakpoint __asm__("g_strBreakpoint");
 extern const TFLOAT g_fPi __asm__("lbl_801984C8");
-extern TPString8 lbl_80196FD0 __asm__("lbl_80196FD0");
+extern TPString8 g_strFleabotboss __asm__("g_strFleabotboss");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
-extern TPString8 lbl_80196FE0 __asm__("lbl_80196FE0");
-extern TPString8 lbl_80196FE4 __asm__("lbl_80196FE4");
-extern TPString8 lbl_80196FEC __asm__("lbl_80196FEC");
-extern const TPString8 lbl_801970A0 __asm__("lbl_801970A0");
-extern const TPString8 lbl_801970A8 __asm__("lbl_801970A8");
-extern TPString8 lbl_801970CC __asm__("lbl_801970CC");
-extern TPString8 lbl_801970D8 __asm__("lbl_801970D8");
-extern TPString8 lbl_801970E4 __asm__("lbl_801970E4");
-extern TPString8 lbl_801970EC __asm__("lbl_801970EC");
-extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
-extern TPString8 lbl_801971F8 __asm__("lbl_801971F8");
-extern TPString8 lbl_80197220 __asm__("lbl_80197220");
-extern TPString8 lbl_80197260 __asm__("lbl_80197260");
-extern TPString8 lbl_80197264 __asm__("lbl_80197264");
-extern TPString8 lbl_80197268 __asm__("lbl_80197268");
-extern TPString8 lbl_80197278 __asm__("lbl_80197278");
-extern TPString8 lbl_8019728C __asm__("lbl_8019728C");
-extern TPString8 lbl_80197290 __asm__("lbl_80197290");
-extern TPString8 lbl_80196FCC __asm__("lbl_80196FCC");
+extern TPString8 g_strFleabotbossDustJumpdown __asm__("g_strFleabotbossDustJumpdown");
+extern TPString8 g_strFleabotbossDustJumpup __asm__("g_strFleabotbossDustJumpup");
+extern TPString8 g_strFleabotbossRecharge __asm__("g_strFleabotbossRecharge");
+extern const TPString8 g_strIdle1 __asm__("g_strIdle1");
+extern const TPString8 g_strIdleLp __asm__("g_strIdleLp");
+extern TPString8 g_strJumpDown __asm__("g_strJumpDown");
+extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd");
+extern TPString8 g_strJumpStart __asm__("g_strJumpStart");
+extern TPString8 g_strJumpUp __asm__("g_strJumpUp");
+extern TPString8 g_strRecoil __asm__("g_strRecoil");
+extern TPString8 g_strPooledShadow __asm__("g_strPooledShadow");
+extern TPString8 g_strShoot __asm__("g_strShoot");
+extern TPString8 g_strStartRecharge __asm__("g_strStartRecharge");
+extern TPString8 g_strStartTurn __asm__("g_strStartTurn");
+extern TPString8 g_strStopRecharge __asm__("g_strStopRecharge");
+extern TPString8 g_strPooledSummon __asm__("g_strPooledSummon");
+extern TPString8 g_strTurnLeft __asm__("g_strTurnLeft");
+extern TPString8 g_strTurnRight __asm__("g_strTurnRight");
+extern TPString8 g_strFleabotMissile __asm__("g_strFleabotMissile");
 
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 
@@ -86,7 +86,7 @@ void AFleabotBoss::InitialiseClass() {}
 void AFleabotBoss::DeinitialiseClass() {}
 
 AFleabotBoss::AFleabotBoss()
-    : AEnemyBoss(lbl_80196FD0), m_iUnk418(0), m_iUnk41C(0), m_iUnk428(0), m_iDamageLeft(0),
+    : AEnemyBoss(g_strFleabotboss), m_iUnk418(0), m_iUnk41C(0), m_iUnk428(0), m_iDamageLeft(0),
       m_iWaypoint(0), m_fUnk434(0.0f), m_fUnk438(0.0f), m_fUnk43C(0.0f), m_fUnk440(-1.0f),
       m_fUnk444(-1.0f), m_fUnk448(-1.0f), m_fUnk44C(-1.0f)
 {
@@ -301,7 +301,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
                         break;
                     }
                 }
-                AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, 1);
+                AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossDustJumpdown, m_vTranslation, TVector4::VEC_NEGY, 1);
                 ACameraController::ms_pSingleton->AddShake(2, 0.08f, 0.5f);
             }
         }
@@ -550,9 +550,9 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
     if (pFrame->GetClass() != pClass)
         return;
 
-    if (pFrame->m_strName.GetPtr() == lbl_80197264.GetPtr()) {
+    if (pFrame->m_strName.GetPtr() == g_strStartTurn.GetPtr()) {
         TurnTowardsSelectedEnemy();
-    } else if (pFrame->m_strName.GetPtr() == lbl_80197260.GetPtr()) {
+    } else if (pFrame->m_strName.GetPtr() == g_strStartRecharge.GetPtr()) {
         // Grab: the held model follows the claw bone.
         TMatrix44 oTransform;
         m_oUnk5A0->SetMatrix(GetTransform());
@@ -563,11 +563,11 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         m_oUnk5A0->SetVisible(1);
         m_pImpactModel->SetVisible(1);
         m_iUnk41C = 1;
-    } else if (pFrame->m_strName.GetPtr() == lbl_80197268.GetPtr()) {
+    } else if (pFrame->m_strName.GetPtr() == g_strStopRecharge.GetPtr()) {
         m_oUnk5A0->SetVisible(0);
         m_pImpactModel->SetVisible(0);
         m_iUnk41C = 0;
-    } else if (pFrame->m_strName.GetPtr() == lbl_80197220.GetPtr()) {
+    } else if (pFrame->m_strName.GetPtr() == g_strShoot.GetPtr()) {
         // Fire: a bomb at the target (the held one, or a new one) and two
         // more turned left and right of it.
         ANTCharEntity *pChar = this;
@@ -624,7 +624,7 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
                 pBomb->Launch(vSide);
             }
         }
-    } else if (pFrame->m_strName.GetPtr() == lbl_80196BE0.GetPtr()) {
+    } else if (pFrame->m_strName.GetPtr() == g_strBreakpoint.GetPtr()) {
         SpawnMinions();
     }
 }
@@ -653,16 +653,16 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         TFLOAT fAngle = vForward.GetAngleBetweenVector(vToTarget);
         vToTarget.NormaliseXZ();
         vCross.CrossProduct(vToTarget, vForward);
-        if (vCross.y >= 0.0f && !m_pAnimD0->IsPlayingAnimation(lbl_80197290))
-            m_pAnimD0->PlayAnimation(lbl_80197290);
-        else if (vCross.y < 0.0f && !m_pAnimD0->IsPlayingAnimation(lbl_8019728C))
-            m_pAnimD0->PlayAnimation(lbl_8019728C);
+        if (vCross.y >= 0.0f && !m_pAnimD0->IsPlayingAnimation(g_strTurnRight))
+            m_pAnimD0->PlayAnimation(g_strTurnRight);
+        else if (vCross.y < 0.0f && !m_pAnimD0->IsPlayingAnimation(g_strTurnLeft))
+            m_pAnimD0->PlayAnimation(g_strTurnLeft);
         break;
     }
     case 0x65: {
         // Throw a bomb from the gun bone at the behaviour's target.
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_80196FCC))
-            m_pAnimD0->PlayAnimation(lbl_80196FCC);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strFleabotMissile))
+            m_pAnimD0->PlayAnimation(g_strFleabotMissile);
         TVector4 vGun;
         TVector4 vVelocity;
         TMatrix44 oMatrix;
@@ -685,15 +685,15 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         break;
     }
     case 0x60:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_801970E4))
-            m_pAnimD0->PlayAnimation(lbl_801970E4);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strJumpStart))
+            m_pAnimD0->PlayAnimation(g_strJumpStart);
         m_iUnk418 = 1;
         break;
     case 0x61: {
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_801970EC))
-            m_pAnimD0->PlayAnimation(lbl_801970EC);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strJumpUp))
+            m_pAnimD0->PlayAnimation(g_strJumpUp);
         if (m_iUnk410 != 5)
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossDustJumpup, m_vTranslation, TVector4::VEC_NEGY, 1);
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.w = 1.0f;
         vVelocity.y = -50.0f;
@@ -722,13 +722,13 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         SetPosition(vPosition);
         rComponents.GetMotor()->Push(vVelocity, 0.0f, vVelocity.y);
         rComponents.GetMotor()->SetFacing(GetWantedFacing());
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_801970CC))
-            m_pAnimD0->PlayAnimation(lbl_801970CC);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strJumpDown))
+            m_pAnimD0->PlayAnimation(g_strJumpDown);
         break;
     }
     case 0x63: {
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_801970D8))
-            m_pAnimD0->PlayAnimation(lbl_801970D8);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strJumpEnd))
+            m_pAnimD0->PlayAnimation(g_strJumpEnd);
         ANTCharEntity *pChar = this;
         m_oComponents.GetMotor()->SetVelocity(TVector4::VEC_ZERO);
         m_iLastAttack = -1;
@@ -736,20 +736,20 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         break;
     }
     case 0x66:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_80196FEC))
-            m_pAnimD0->PlayAnimation(lbl_80196FEC);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strFleabotbossRecharge))
+            m_pAnimD0->PlayAnimation(g_strFleabotbossRecharge);
         break;
     case 0x4E:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_80197278))
-            m_pAnimD0->PlayAnimation(lbl_80197278);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strPooledSummon))
+            m_pAnimD0->PlayAnimation(g_strPooledSummon);
         break;
     case 0x81:
     case 0x03:
     case 0x0B: {
         ANTCharEntity *pChar = this;
-        if (!pChar->m_pAnimD0->IsPlayingAnimation(lbl_801971D8)) {
-            pChar->m_pAnimD0->PlayAnimation(lbl_801971D8);
-            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(lbl_801971D8));
+        if (!pChar->m_pAnimD0->IsPlayingAnimation(g_strRecoil)) {
+            pChar->m_pAnimD0->PlayAnimation(g_strRecoil);
+            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(g_strRecoil));
         }
         break;
     }
@@ -762,11 +762,11 @@ void AFleabotBoss::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 2) {
         m_fUnk43C -= a_fDeltaTime;
-        if (m_fUnk43C <= 0.0f && m_pAnimD0->IsPlayingAnimation(lbl_801970A0) == 0) {
-            m_pAnimD0->PlayAnimation(lbl_801970A0);
+        if (m_fUnk43C <= 0.0f && m_pAnimD0->IsPlayingAnimation(g_strIdle1) == 0) {
+            m_pAnimD0->PlayAnimation(g_strIdle1);
             m_fUnk43C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(2.0f, 6.0f);
-        } else if (m_pAnimD0->IsPlayingAnimation(lbl_801970A0) == 0 && m_pAnimD0->IsPlayingAnimation(lbl_801970A8) == 0) {
-            m_pAnimD0->PlayAnimation(lbl_801970A8);
+        } else if (m_pAnimD0->IsPlayingAnimation(g_strIdle1) == 0 && m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0) {
+            m_pAnimD0->PlayAnimation(g_strIdleLp);
         }
     }
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
@@ -774,13 +774,13 @@ void AFleabotBoss::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 void AFleabotBoss::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName == lbl_801970D8) {
+    if (pFrame->m_strName == g_strJumpEnd) {
         m_iUnk418 = 0;
         if (m_iUnk410 == 6)
             m_iWaypoint++;
         return;
     }
-    if (pFrame->m_strName == lbl_801970E4) {
+    if (pFrame->m_strName == g_strJumpStart) {
         SetState(0x61, -1.0f);
         return;
     }
@@ -832,8 +832,8 @@ void AFleabotBoss::Reset(TINT a_iUnk)
         pSchedule->StartSchedule(0x13);
         if (!m_oGroundParticle.HasParticle()) {
             AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
-                lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
-            AParticle *pParticle = pSystem->GetEmitter(lbl_801971F8)->EmitOne();
+                g_strPooledShadow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+            AParticle *pParticle = pSystem->GetEmitter(g_strPooledShadow)->EmitOne();
             if (pParticle != TNULL) {
                 pParticle->m_fSize = 5.0f;
                 m_oGroundParticle.SetParticle(pParticle);

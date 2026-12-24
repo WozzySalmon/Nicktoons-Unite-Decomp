@@ -128,7 +128,7 @@ void ASSeqState::OnInsertion()
         m_pSequence->m_bUnk48 = m_iUnk388;
 
     m_fUnkC8 = ACameraController::ms_pSingleton->m_pCamera->m_fUnk98;
-    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(lbl_80196C1C);
+    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(g_strDialogInputMap);
     m_fUnkCC = 0.0f;
     AEnemyManager::ms_pSingleton->SetAllFrozen(1);
     m_iUnkC0 = 1;

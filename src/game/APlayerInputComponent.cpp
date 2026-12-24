@@ -22,7 +22,7 @@
 #include "game/ACamera.h"
 
 // A pooled name used by the player's state check, and the input dead zone.
-extern TPString8 lbl_801970D8 __asm__("lbl_801970D8");
+extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd");
 extern const TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
 
 TDEFINE_CLASS(APlayerInputComponent, ANTEntityComponent, 0x10000, 16);
@@ -99,7 +99,7 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
         }
 
         if (iState == 2 || iState == 0 || iState == 1 || iState == 0xF ||
-            (iState == 0x17 && ((APlayerEntity *)m_pOwner)->m_pAnimD0->IsPlayingAnimation(lbl_801970D8) == 0)) {
+            (iState == 0x17 && ((APlayerEntity *)m_pOwner)->m_pAnimD0->IsPlayingAnimation(g_strJumpEnd) == 0)) {
             TFLOAT fLimit = (pPlayer->m_fSpeed * pPlayer->m_fSpeedBoost + pPlayer->m_fSpeed) /
                             (pPlayer->m_fMoveSpeed * pPlayer->m_fSpeedBoost + pPlayer->m_fMoveSpeed);
             if (((AMotorComponent *)m_pUnk18)->IsMovementLocked() == 0) {

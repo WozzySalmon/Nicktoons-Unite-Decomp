@@ -18,14 +18,14 @@
 #include "toshi/T2DList.h"
 
 // The pooled property names, filled in by TPString8Initialiser tables.
-extern TPString8 g_strInclude __asm__("lbl_80196C94");
-extern TPString8 g_strName __asm__("lbl_80196CFC");
-extern TPString8 g_strNamedAnimation __asm__("lbl_80196CF4");
-extern TPString8 g_strNamedAnimationSet __asm__("lbl_80196D04");
-extern TPString8 g_strSound __asm__("lbl_80196D6C");
-extern TPString8 g_strType __asm__("lbl_80196DD8");
-extern TPString8 g_strTime __asm__("lbl_80196DCC");
-extern TPString8 g_strAnimatableObjectType __asm__("lbl_80196BB0");
+extern TPString8 g_strInclude __asm__("g_strInclude");
+extern TPString8 g_strName __asm__("g_strName");
+extern TPString8 g_strNamedAnimation __asm__("g_strModel");
+extern TPString8 g_strNamedAnimationSet __asm__("g_strNamedAnimationSet");
+extern TPString8 g_strSound __asm__("g_strSound");
+extern TPString8 g_strType __asm__("g_strType");
+extern TPString8 g_strTime __asm__("g_strTime");
+extern TPString8 g_strAnimatableObjectType __asm__("g_strAnimatableObjectType");
 
 template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::PushBack(const TRef<ANamedAnimationSet> &a_rItem);
 template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::Clear();

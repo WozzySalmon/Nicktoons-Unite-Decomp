@@ -41,27 +41,27 @@
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 
-extern TPString8 lbl_801970B4 __asm__("lbl_801970B4");
+extern TPString8 g_strJellyfishharvester __asm__("g_strJellyfishharvester");
 
-extern TPString8 lbl_801970B8 __asm__("lbl_801970B8");
+extern TPString8 g_strJfharvestAttack __asm__("g_strJfharvestAttack");
 
-extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
 
-extern TPString8 lbl_801970BC __asm__("lbl_801970BC");
+extern TPString8 g_strJfharvestChase __asm__("g_strJfharvestChase");
 
-extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+extern TPString8 g_strRecoil __asm__("g_strRecoil");
 
-extern TPString8 lbl_8019728C __asm__("lbl_8019728C");
+extern TPString8 g_strTurnLeft __asm__("g_strTurnLeft");
 
-extern TPString8 lbl_80197290 __asm__("lbl_80197290");
+extern TPString8 g_strTurnRight __asm__("g_strTurnRight");
 
-extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
 
-extern TPString8 lbl_80196F7C __asm__("lbl_80196F7C");
+extern TPString8 g_strFacing __asm__("g_strFacing");
 
-extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
 
-extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
 
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
@@ -103,7 +103,7 @@ void AJellyFishHarvester::InitialiseClass() {}
 void AJellyFishHarvester::DeinitialiseClass() {}
 
 AJellyFishHarvester::AJellyFishHarvester()
-    : AEnemyBoss(lbl_801970B4)
+    : AEnemyBoss(g_strJellyfishharvester)
     , m_fHealthFraction(1.0f)
     , m_fUnk434(0.0f)
     , m_fUnk438(0.0f)
@@ -438,9 +438,9 @@ void AJellyFishHarvester::AimCannon()
         vDelta.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDelta);
         vCross.CrossProduct(vDelta, vFacing);
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80196F7C);
-        AToshiAnimationRef *pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(lbl_80196F7C);
+        if (m_pAnimD0->IsPlayingAnimation(g_strFacing) == 0)
+            m_pAnimD0->PlayAnimation(g_strFacing);
+        AToshiAnimationRef *pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFacing);
         TFLOAT fBlend;
         if (vCross.y <= 0.0f) {
             if (fAngle < lbl_801984CC)
@@ -455,8 +455,8 @@ void AJellyFishHarvester::AimCannon()
         }
         pRef->SetWeight(fBlend);
     } else {
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 1)
-            m_pAnimD0->m_oAnimations.FindAnimationRef(lbl_80196F7C)->SetWeight(0.5f);
+        if (m_pAnimD0->IsPlayingAnimation(g_strFacing) == 1)
+            m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFacing)->SetWeight(0.5f);
         vTarget = TVector4::VEC_POSX;
         vDelta = TVector4::VEC_POSX;
     }
@@ -755,7 +755,7 @@ void AJellyFishHarvester::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpo
 
 void AJellyFishHarvester::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    if (((AAnimationBreakpointFrame *)a_pUnk)->m_strName.GetPtr() == lbl_801970B8.GetPtr())
+    if (((AAnimationBreakpointFrame *)a_pUnk)->m_strName.GetPtr() == g_strJfharvestAttack.GetPtr())
         SetSuckEffect(0);
     AEnemyBoss::OnAnimationEnd(a_pBreakpoint, a_pUnk);
 }
@@ -780,32 +780,32 @@ void AJellyFishHarvester::PlayStateAnimation(TINT a_iUnk)
         v.NormaliseXZ();
         vSide.CrossProduct(v, vFacing);
         if (vSide.y >= 0.0f) {
-            if (m_pAnimD0->IsPlayingAnimation(lbl_80197290) == 0)
-                m_pAnimD0->PlayAnimation(lbl_80197290);
-            if (m_pBottom->m_pAnimD0->IsPlayingAnimation(lbl_80197290) == 0)
-                m_pBottom->m_pAnimD0->PlayAnimation(lbl_80197290);
+            if (m_pAnimD0->IsPlayingAnimation(g_strTurnRight) == 0)
+                m_pAnimD0->PlayAnimation(g_strTurnRight);
+            if (m_pBottom->m_pAnimD0->IsPlayingAnimation(g_strTurnRight) == 0)
+                m_pBottom->m_pAnimD0->PlayAnimation(g_strTurnRight);
         } else {
-            if (m_pAnimD0->IsPlayingAnimation(lbl_8019728C) == 0)
-                m_pAnimD0->PlayAnimation(lbl_8019728C);
-            if (m_pBottom->m_pAnimD0->IsPlayingAnimation(lbl_8019728C) == 0)
-                m_pBottom->m_pAnimD0->PlayAnimation(lbl_8019728C);
+            if (m_pAnimD0->IsPlayingAnimation(g_strTurnLeft) == 0)
+                m_pAnimD0->PlayAnimation(g_strTurnLeft);
+            if (m_pBottom->m_pAnimD0->IsPlayingAnimation(g_strTurnLeft) == 0)
+                m_pBottom->m_pAnimD0->PlayAnimation(g_strTurnLeft);
         }
         m_oComponents.m_pMotor->SetFacing(v);
         return;
     }
     case 0x48:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801970B8) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801970B8);
+        if (m_pAnimD0->IsPlayingAnimation(g_strJfharvestAttack) == 0)
+            m_pAnimD0->PlayAnimation(g_strJfharvestAttack);
         m_oComponents.m_pNavigator->Stop(1);
         m_oVacuum.Shrink();
         return;
     case 0x81:
     case 0x3:
     case 0xB:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801971D8) == 0) {
-            m_pAnimD0->PlayAnimation(lbl_801971D8);
+        if (m_pAnimD0->IsPlayingAnimation(g_strRecoil) == 0) {
+            m_pAnimD0->PlayAnimation(g_strRecoil);
             ANTCharEntity *pChar = this;
-            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(lbl_801971D8));
+            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(g_strRecoil));
         }
         return;
     default:
@@ -817,25 +817,25 @@ void AJellyFishHarvester::PlayStateAnimation(TINT a_iUnk)
 void AJellyFishHarvester::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 0x46) {
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801970BC) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801970BC);
-        if (m_pBottom->m_pAnimD0->IsPlayingAnimation(lbl_801972C4) == 0)
-            m_pBottom->m_pAnimD0->PlayAnimation(lbl_801972C4);
+        if (m_pAnimD0->IsPlayingAnimation(g_strJfharvestChase) == 0)
+            m_pAnimD0->PlayAnimation(g_strJfharvestChase);
+        if (m_pBottom->m_pAnimD0->IsPlayingAnimation(g_strWalkLp) == 0)
+            m_pBottom->m_pAnimD0->PlayAnimation(g_strWalkLp);
         SetSuckEffect(1);
         AJellyFishHarvesterBehaviour *pBehaviour = (AJellyFishHarvesterBehaviour *)m_oComponents.GetBehaviour();
         if (TVector4::DistanceXZ(m_vTranslation, pBehaviour->GetGoal()) > 1.5f) {
             TFLOAT fStep = 1.3f;
             m_oComponents.GetNavigator()->BuildPath(m_vTranslation + GetFacing() * fStep, 0, 0.01f, 0);
         }
-    } else if (m_pBottom->m_pAnimD0->IsPlayingAnimation(lbl_801970A8) == 0) {
-        m_pBottom->m_pAnimD0->PlayAnimation(lbl_801970A8);
+    } else if (m_pBottom->m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0) {
+        m_pBottom->m_pAnimD0->PlayAnimation(g_strIdleLp);
     }
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 
 void AJellyFishHarvester::OnDeath()
 {
-    AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
+    AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), g_strDdtrooperExplodeLight, g_strDdtrooperExplodeDark,
                                                TString8("fx_ddaytrooperexplosion"),
                                                TString8("fx_ddaytrooperexplosionadd"), 0,
                                                TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);

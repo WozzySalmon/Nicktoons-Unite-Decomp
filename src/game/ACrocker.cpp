@@ -142,9 +142,9 @@ const TFLOAT lbl_801973FC = lbl_801984C8 * 0.5f;
 
 extern TPString8 lbl_800E86DC __asm__("lbl_800E86DC");
 
-extern TPString8 lbl_80196EFC __asm__("lbl_80196EFC");
+extern TPString8 g_strCrockerstarseekerFiringglow __asm__("g_strCrockerstarseekerFiringglow");
 
-extern TPString8 lbl_80196F08 __asm__("lbl_80196F08");
+extern TPString8 g_strCrockertoyzapFiringglow __asm__("g_strCrockertoyzapFiringglow");
 
 // The boss's behaviour, through the entity (an inline the original
 // expands with its own copy of the base pointer).
@@ -174,9 +174,9 @@ static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
         a_pEntity->m_ucEntityBits &= ~8;
 }
 
-extern TPString8 lbl_80196EF0 __asm__("lbl_80196EF0");
+extern TPString8 g_strCrockerspawnFiringglow __asm__("g_strCrockerspawnFiringglow");
 
-extern TPString8 lbl_80196EE4 __asm__("lbl_80196EE4");
+extern TPString8 g_strCrockerfootFire __asm__("g_strCrockerfootFire");
 
 extern ACameraController *lbl_80195960 __asm__("lbl_80195960");
 
@@ -282,8 +282,8 @@ ACrocker::ACrocker()
     m_pBossBar->ShowElement(0);
     m_iRightFootBone = GetModelRef(this)->GetBone(TString8("ch_locatorrfoot"));
     m_iLeftFootBone = GetModelRef(this)->GetBone(TString8("ch_locatorlfoot"));
-    m_pShieldEffectA = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
-    m_pShieldEffectB = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+    m_pShieldEffectA = AParticleManager::ms_pSingleton->StartEffect(g_strCrockerfootFire, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+    m_pShieldEffectB = AParticleManager::ms_pSingleton->StartEffect(g_strCrockerfootFire, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     UpdateShieldEffects();
     m_oComponents.m_pMotor->SetEnabled(0);
     GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
@@ -587,9 +587,9 @@ void ACrocker::OnVisibilityChanged(TBOOL a_bOn)
     ANTCharEntity::OnVisibilityChanged(a_bOn);
     if (a_bOn) {
         if (!m_pShieldEffectA)
-            m_pShieldEffectA = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+            m_pShieldEffectA = AParticleManager::ms_pSingleton->StartEffect(g_strCrockerfootFire, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
         if (!m_pShieldEffectB)
-            m_pShieldEffectB = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+            m_pShieldEffectB = AParticleManager::ms_pSingleton->StartEffect(g_strCrockerfootFire, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     } else {
         if (m_pShieldEffectA) {
             m_pShieldEffectA->Kill();
@@ -1058,13 +1058,13 @@ void ACrocker::StartWandEffect(TINT a_iEffect)
         m_iEffectKind = a_iEffect;
         switch (a_iEffect) {
         case 1:
-            m_pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            m_pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strCrockerstarseekerFiringglow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             break;
         case 2:
-            m_pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F08, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            m_pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strCrockertoyzapFiringglow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             break;
         case 3:
-            m_pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EF0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            m_pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strCrockerspawnFiringglow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             break;
         default:
             return;
@@ -1073,7 +1073,7 @@ void ACrocker::StartWandEffect(TINT a_iEffect)
         if (!m_pEffect)
             return;
     }
-    m_pEffect->GetEmitter(lbl_80196EFC)->EmitOne();
+    m_pEffect->GetEmitter(g_strCrockerstarseekerFiringglow)->EmitOne();
 }
 
 void ACrocker::UpdateWandEffect()
@@ -1404,7 +1404,7 @@ void ACrocker::UpdateShieldEffects()
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
         vDown.w = 1.0f;
-        m_pShieldEffectA->GetEmitter(lbl_80196EE4)->m_pData->m_vVelocity = vDown;
+        m_pShieldEffectA->GetEmitter(g_strCrockerfootFire)->m_pData->m_vVelocity = vDown;
     }
     if (m_pShieldEffectB) {
         TVector4 vDown;
@@ -1414,7 +1414,7 @@ void ACrocker::UpdateShieldEffects()
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
         vDown.w = 1.0f;
-        m_pShieldEffectB->GetEmitter(lbl_80196EE4)->m_pData->m_vVelocity = vDown;
+        m_pShieldEffectB->GetEmitter(g_strCrockerfootFire)->m_pData->m_vVelocity = vDown;
     }
 }
 

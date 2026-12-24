@@ -33,7 +33,7 @@ public:
 };
 
 // The shield's pooled name and the height offset used by its slots.
-extern TPString8 lbl_80197030 __asm__("lbl_80197030");
+extern TPString8 g_strFxVladshield __asm__("g_strFxVladshield");
 extern const TFLOAT lbl_80198384;
 
 inline const TCHAR *AShieldVlad::UnkStripped() { return ""; }

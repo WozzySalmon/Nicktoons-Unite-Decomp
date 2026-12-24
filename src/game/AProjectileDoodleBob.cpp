@@ -24,13 +24,13 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 
-extern TPString8 lbl_80196CC0 __asm__("lbl_80196CC0");
+extern TPString8 g_strLoop __asm__("g_strLoop");
 
-extern TPString8 lbl_80196E88 __asm__("lbl_80196E88");
+extern TPString8 g_strBobPaperplane __asm__("g_strBobPaperplane");
 
-extern TPString8 lbl_8019709C __asm__("lbl_8019709C");
+extern TPString8 g_strPooledIdle __asm__("g_strPooledIdle");
 
-extern TPString8 lbl_80197144 __asm__("lbl_80197144");
+extern TPString8 g_strOpen __asm__("g_strOpen");
 
 extern T2GlobalAllocator lbl_80197624;
 
@@ -50,15 +50,15 @@ AProjectileDoodleBob::AProjectileDoodleBob()
     m_oFlagsB4.Clear();
 
     AAnimatableObjectManagerView *pTable = AAnimatableObjectManagerView::ms_pSingleton;
-    void *pFound = pTable->FindType(&lbl_80196E88);
+    void *pFound = pTable->FindType(&g_strBobPaperplane);
     if (!pFound) {
-        m_pAnim40 = (AAnimatableObject *)pTable->CreateObjectFromModel(lbl_80196E88.GetString(), 0, 0);
+        m_pAnim40 = (AAnimatableObject *)pTable->CreateObjectFromModel(g_strBobPaperplane.GetString(), 0, 0);
     } else {
         m_pAnim40 = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, 0, 0);
     }
     m_pAnim40->SetVisible(0);
     CreateAnimations();
-    m_pAnim40->PlayAnimation(lbl_8019709C);
+    m_pAnim40->PlayAnimation(g_strPooledIdle);
 }
 
 AProjectileDoodleBob::~AProjectileDoodleBob()
@@ -83,18 +83,18 @@ void AProjectileDoodleBob::CreateAnimations()
     m_pAnim44 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnim44->Create(&lbl_8019709C, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnim44->Create(&g_strPooledIdle, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim44);
 
     m_pAnim48 = new ANamedAnimation(&lbl_80197624);
     oVec.m_iUnk10 = 0;
-    m_pAnim48->Create(&lbl_80196CC0, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnim48->Create(&g_strLoop, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim48);
 
     m_pAnim4C = new ANamedAnimation(&lbl_80197624);
     oVec.m_oVec.y = 0.13f;
     oVec.m_iUnk10 = 0;
-    m_pAnim4C->Create(&lbl_80197144, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnim4C->Create(&g_strOpen, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim4C);
 }
 
@@ -120,8 +120,8 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
                 }
             }
         }
-        if (m_pAnim40->IsPlayingAnimation(lbl_80197144) == 0 &&
-            m_pAnim40->IsAnimationDone(lbl_80197144) == 1) {
+        if (m_pAnim40->IsPlayingAnimation(g_strOpen) == 0 &&
+            m_pAnim40->IsAnimationDone(g_strOpen) == 1) {
             HideModel();
         }
         if (m_pLure) {
@@ -226,7 +226,7 @@ void AProjectileDoodleBob::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
         oModel->SetVisible(1);
     }
-    m_pAnim40->PlayAnimation(lbl_8019709C);
+    m_pAnim40->PlayAnimation(g_strPooledIdle);
     m_iUnk84 = 1;
     m_vPosition = a_rUnk10;
     m_vVelocity = a_rUnk20;
@@ -367,7 +367,7 @@ void AProjectileDoodleBob::StartUnfold()
     m_oFlagsB4.Set(0, TTRUE);
     AWeaponTuning *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
     m_fUnk54 = pInner->m_fDoodleBounceTime;
-    m_pAnim40->PlayAnimation(lbl_80197144);
+    m_pAnim40->PlayAnimation(g_strOpen);
 
     TMatrix44 oMatrix;
     {

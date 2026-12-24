@@ -6,7 +6,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TPString8.h"
 
-extern TPString8 lbl_80196C24 __asm__("lbl_80196C24");
+extern TPString8 g_strDoodleBob __asm__("g_strDoodleBob");
 
 // The stack's Push and Pop are written out after the manager's functions.
 template<> void TUnk7F12AD64List::Push(ADoodleLure *const &a_rItem);
@@ -27,7 +27,7 @@ void ADoodleBobPool::CreateDoodles()
 {
     TUINT32 i = 0;
     do {
-        ADoodleLure *pObj = new ADoodleLure(&lbl_80196C24, TNULL, TVector4::VEC_ZERO);
+        ADoodleLure *pObj = new ADoodleLure(&g_strDoodleBob, TNULL, TVector4::VEC_ZERO);
         m_oList.Push(pObj);
         i++;
     } while (i <= 0x17);

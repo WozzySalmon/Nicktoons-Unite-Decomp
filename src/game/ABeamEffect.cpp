@@ -27,19 +27,19 @@
 #include "game/ACollisionHitView.h"
 
 extern T2GlobalAllocator lbl_80197624;
-extern TPString8 lbl_80196FAC __asm__("lbl_80196FAC");
-extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
-extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
-extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
-extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
+extern TPString8 g_strFlashPickupCommon __asm__("g_strFlashPickupCommon");
+extern TPString8 g_strFlashPickupHealth __asm__("g_strFlashPickupHealth");
+extern TPString8 g_strFlashPickupMisc __asm__("g_strFlashPickupMisc");
+extern TPString8 g_strFlashPickupPower __asm__("g_strFlashPickupPower");
+extern TPString8 g_strFlashPickupToken __asm__("g_strFlashPickupToken");
 extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 extern const TFLOAT lbl_8009AC5C;
-extern TPString8 lbl_80197118 __asm__("lbl_80197118");
-extern TPString8 lbl_80197184 __asm__("lbl_80197184");
-extern TPString8 lbl_80197188 __asm__("lbl_80197188");
-extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
-extern TPString8 lbl_80197190 __asm__("lbl_80197190");
-extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
+extern TPString8 g_strLaserExplosion __asm__("g_strLaserExplosion");
+extern TPString8 g_strPlanktonLaserBubbles __asm__("g_strPlanktonLaserBubbles");
+extern TPString8 g_strPlanktonLaserExplosion __asm__("g_strPlanktonLaserExplosion");
+extern TPString8 g_strPlanktonLaserFlash __asm__("g_strPlanktonLaserFlash");
+extern TPString8 g_strPlanktonLaserGround __asm__("g_strPlanktonLaserGround");
+extern TPString8 g_strSelection __asm__("g_strSelection");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
@@ -64,7 +64,7 @@ ABeamEffect::ABeamEffect()
 
 void ABeamEffect::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
-    m_oEffect.Set(lbl_8019718C, lbl_80197188, 1.0f, 2.0f);
+    m_oEffect.Set(g_strPlanktonLaserFlash, g_strPlanktonLaserExplosion, 1.0f, 2.0f);
     m_fUnk7C = a_f1;
     m_fUnk80 = a_f2;
     m_fUnk84 = a_f3;
@@ -166,9 +166,9 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
             m_oEffect.Init(m_vEnd, TVector4::VEC_NEGY, 1);
             TVector4 vPosition = m_vEnd;
             vPosition.y += -0.02f;
-            m_pSystem74 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197190, vPosition, TVector4::VEC_NEGY, TTRUE);
+            m_pSystem74 = AParticleManager::ms_pSingleton->StartEffect(g_strPlanktonLaserGround, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (m_iUnkB0 == 1)
-                m_pSystem78 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197184, vPosition, TVector4::VEC_NEGY, TTRUE);
+                m_pSystem78 = AParticleManager::ms_pSingleton->StartEffect(g_strPlanktonLaserBubbles, vPosition, TVector4::VEC_NEGY, TTRUE);
             else
                 m_pSystem78 = TNULL;
         }

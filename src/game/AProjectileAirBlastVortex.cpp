@@ -12,7 +12,7 @@
 #include "toshi/TString8.h"
 
 // Pooled names, filled in by another unit's TPString8Initialiser table.
-extern TPString8 lbl_80196E40 __asm__("lbl_80196E40");
+extern TPString8 g_strAirVortex __asm__("g_strAirVortex");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(AProjectileAirBlastVortex, AProjectile, 0x10000, 16);
@@ -77,8 +77,8 @@ void AProjectileAirBlastVortex::StartAt(const TMatrix44 &a_rcTransform)
     m_oUnkD0.Reset();
 
     AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196E40, m_vPosition, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
-    m_pEffect = pEffect ? pEffect->GetEmitter(lbl_80196E40) : TNULL;
+        g_strAirVortex, m_vPosition, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
+    m_pEffect = pEffect ? pEffect->GetEmitter(g_strAirVortex) : TNULL;
 
     if (m_iSound == -1)
         m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(

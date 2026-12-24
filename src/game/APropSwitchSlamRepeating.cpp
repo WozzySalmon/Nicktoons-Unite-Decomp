@@ -17,7 +17,7 @@
 #include "game/APlayerEntity.h"
 #include "game/APropSwitchSlamRepeating.h"
 
-extern TPString8 lbl_80196C88;
+extern TPString8 g_strHit;
 extern T2GlobalAllocator lbl_80197624;
 
 TDEFINE_CLASS(APropSwitchSlamRepeating, APropSwitch, 0x10000, 16);
@@ -52,7 +52,7 @@ void APropSwitchSlamRepeating::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4
     case 0x2B:
         if (m_pSlamAnimation) {
             m_pAnimD0->KillAllAnimations();
-            m_pAnimD0->PlayAnimation(lbl_80196C88);
+            m_pAnimD0->PlayAnimation(g_strHit);
         }
         APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
         m_iSwitched = 1;
@@ -72,7 +72,7 @@ void APropSwitchSlamRepeating::PostCreate()
     m_pSlamAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pSlamAnimation->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pSlamAnimation->Create(&g_strHit, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pSlamAnimation);
     } else {
         if (m_pSlamAnimation)
@@ -85,8 +85,8 @@ void APropSwitchSlamRepeating::PostCreate()
 void APropSwitchSlamRepeating::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iRepeatState == 1 && !IsPlayerInRange()) {
-        m_pAnimD0->PlayAnimation(lbl_80196C88);
-        m_pAnimD0->SetAnimationSpeed(lbl_80196C88, 0.0f);
+        m_pAnimD0->PlayAnimation(g_strHit);
+        m_pAnimD0->SetAnimationSpeed(g_strHit, 0.0f);
         m_iRepeatState = 0;
     }
 }

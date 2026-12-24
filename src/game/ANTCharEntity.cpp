@@ -76,31 +76,31 @@ extern const TFLOAT lbl_801984C8;
 
 extern const TFLOAT lbl_801984D0;
 
-extern TPString8 lbl_80196FC0 __asm__("lbl_80196FC0");
+extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
 
-extern TPString8 lbl_80196FF0 __asm__("lbl_80196FF0");
+extern TPString8 g_strFleeLp __asm__("g_strFleeLp");
 
-extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
 
-extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
+extern TPString8 g_strRunLp __asm__("g_strRunLp");
 
-extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
 
-extern TPString8 lbl_801970D8 __asm__("lbl_801970D8");
+extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd");
 
-extern TPString8 lbl_801970DC __asm__("lbl_801970DC");
+extern TPString8 g_strJumpEndKarateSTATIC __asm__("g_strJumpEndKarateSTATIC");
 
-extern TPString8 lbl_801970E0 __asm__("lbl_801970E0");
+extern TPString8 g_strJumpEndSTATIC __asm__("g_strJumpEndSTATIC");
 
-extern TPString8 lbl_801970EC __asm__("lbl_801970EC");
+extern TPString8 g_strJumpUp __asm__("g_strJumpUp");
 
-extern TPString8 lbl_801970F0 __asm__("lbl_801970F0");
+extern TPString8 g_strJumpUpKarateSTATIC __asm__("g_strJumpUpKarateSTATIC");
 
-extern TPString8 lbl_801970F4 __asm__("lbl_801970F4");
+extern TPString8 g_strJumpUpSTATIC __asm__("g_strJumpUpSTATIC");
 
-extern TPString8 lbl_80197104 __asm__("lbl_80197104");
+extern TPString8 g_strPooledKnockBack __asm__("g_strPooledKnockBack");
 
-extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+extern TPString8 g_strRecoil __asm__("g_strRecoil");
 
 // Two global pooled strings with their text (another unit builds them).
 // The animation names the knock-down handling plays (slot 140, ANTCharEntity::PlayStateAnimation).
@@ -108,11 +108,11 @@ TPString8Static s_strANTCharEntityRestart("restart");
 
 TPString8Static s_strANTCharEntityKnockDown("knockDown");
 
-extern TPString8 lbl_801970CC __asm__("lbl_801970CC");
+extern TPString8 g_strJumpDown __asm__("g_strJumpDown");
 
-extern TPString8 lbl_80197108 __asm__("lbl_80197108");
+extern TPString8 g_strKnockDown __asm__("g_strKnockDown");
 
-extern TPString8 lbl_801970D4 __asm__("lbl_801970D4");
+extern TPString8 g_strJumpDownSTATIC __asm__("g_strJumpDownSTATIC");
 
 extern TFLOAT lbl_801959C0 __asm__("lbl_801959C0");
 
@@ -120,7 +120,7 @@ extern TFLOAT lbl_801959C4 __asm__("lbl_801959C4");
 
 extern TFLOAT lbl_801959C8 __asm__("lbl_801959C8");
 
-extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
+extern TPString8 g_strDustPuff __asm__("g_strDustPuff");
 
 // A trail kept per weapon swing: two lists of position nodes (0x2A0) and two
 // state blocks (0x298), all freed by the destructor.
@@ -598,7 +598,7 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
             LaunchKnockback(0);
             break;
         case 0x17:
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strDustPuff, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
             break;
         case 5:
         case 6:
@@ -706,7 +706,7 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
         StartHitFlash();
         TVector4 vDir = *a_pOut - GetTranslation();
         vDir.NormaliseXZ();
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80196FC0, GetCentre(), vDir, TTRUE);
+        AParticleManager::ms_pSingleton->StartEffect(g_strFlashSparks, GetCentre(), vDir, TTRUE);
         AGlowManagerView::ms_pSingleton->StartStunRing(this);
         if (a_pOut != TNULL) {
             if (a_iId == 0x69) {
@@ -765,14 +765,14 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
     if (iState != 0x14) {
         if (iState == 0x17) {
             const TPString8 &rName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName;
-            if (rName == lbl_801970E0 || rName == lbl_801970DC) {
+            if (rName == g_strJumpEndSTATIC || rName == g_strJumpEndKarateSTATIC) {
                 ReturnToIdle(1);
                 AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
                 if (pAnim != TNULL) {
                     pAnim->SetWeight(1.0f);
                     pAnim->m_pSkeleton->UpdateState();
                 }
-            } else if (rName == lbl_801970D8) {
+            } else if (rName == g_strJumpEnd) {
                 SetState(1, -1.0f);
                 AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
                 if (pAnim != TNULL) {
@@ -784,9 +784,9 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
             }
         }
     } else {
-        if (lbl_801970EC == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName ||
-            lbl_801970F4 == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName ||
-            lbl_801970F0 == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName)
+        if (g_strJumpUp == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName ||
+            g_strJumpUpSTATIC == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName ||
+            g_strJumpUpKarateSTATIC == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName)
             SetState(0x16, -1.0f);
     }
     TPooledString8 *pName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName.GetPtr();
@@ -803,13 +803,13 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
             SetPlayerControlled(IsPlayerControlled());
         }
     } else {
-        if (pName == lbl_80197104.GetPtr()) {
+        if (pName == g_strPooledKnockBack.GetPtr()) {
             m_oComponents.m_pMotor->SetFaceVelocity(1);
             m_oComponents.m_pMotor->SetSteeringEnabled(1);
             ReturnToIdle(1);
             return;
         }
-        if (pName == lbl_801971D8.GetPtr()) {
+        if (pName == g_strRecoil.GetPtr()) {
             m_oComponents.m_pMotor->SetSteeringEnabled(1);
             m_oComponents.m_pMotor->SetFaceVelocity(1);
             ReturnToIdle(1);
@@ -859,20 +859,20 @@ TPString8 ANTCharEntity::GetJumpAnimation(TINT a_iMove)
     if (m_oComponents.m_pMotor->GetCurrentSpeed() >= lbl_801959C0) {
         switch (a_iMove) {
         case 20:
-            return lbl_801970EC;
+            return g_strJumpUp;
         case 22:
-            return lbl_801970CC;
+            return g_strJumpDown;
         case 23:
-            return lbl_801970D8;
+            return g_strJumpEnd;
         }
     } else {
         switch (a_iMove) {
         case 20:
-            return lbl_801970F4;
+            return g_strJumpUpSTATIC;
         case 22:
-            return lbl_801970D4;
+            return g_strJumpDownSTATIC;
         case 23:
-            return lbl_801970E0;
+            return g_strJumpEndSTATIC;
         }
     }
     return TPString8();
@@ -906,22 +906,22 @@ void ANTCharEntity::PlayStateAnimation(TINT a_iState)
         }
         break;
     case 3:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_801971D8)) {
-            m_pAnimD0->PlayAnimation(lbl_801971D8);
-            SetStateTimeOut(m_pAnimD0->GetAnimationDuration(lbl_801971D8));
+        if (!m_pAnimD0->IsPlayingAnimation(g_strRecoil)) {
+            m_pAnimD0->PlayAnimation(g_strRecoil);
+            SetStateTimeOut(m_pAnimD0->GetAnimationDuration(g_strRecoil));
         }
         break;
     case 1:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_801971EC))
-            m_pAnimD0->PlayAnimation(lbl_801971EC);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strRunLp))
+            m_pAnimD0->PlayAnimation(g_strRunLp);
         break;
     case 14:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_80196FF0))
-            m_pAnimD0->PlayAnimation(lbl_80196FF0);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strFleeLp))
+            m_pAnimD0->PlayAnimation(g_strFleeLp);
         break;
     case 0:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_801972C4))
-            m_pAnimD0->PlayAnimation(lbl_801972C4);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strWalkLp))
+            m_pAnimD0->PlayAnimation(g_strWalkLp);
         break;
     case 11:
         if (!m_pAnimD0->IsPlayingAnimation(s_strANTCharEntityKnockDown.m_oString) && m_pAnimD0->HasAnimation(s_strANTCharEntityKnockDown.m_oString) == TTRUE)
@@ -929,29 +929,29 @@ void ANTCharEntity::PlayStateAnimation(TINT a_iState)
         break;
     case 12:
     case 0x81:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_80197104))
-            m_pAnimD0->PlayAnimation(lbl_80197104);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strPooledKnockBack))
+            m_pAnimD0->PlayAnimation(g_strPooledKnockBack);
         break;
     case 13:
         switch (m_iKnockbackKind) {
         case 5:
         case 6:
-            if (!m_pAnimD0->IsPlayingAnimation(lbl_80197104))
-                m_pAnimD0->PlayAnimation(lbl_80197104);
+            if (!m_pAnimD0->IsPlayingAnimation(g_strPooledKnockBack))
+                m_pAnimD0->PlayAnimation(g_strPooledKnockBack);
             break;
         case 8:
         case 9:
-            if (!m_pAnimD0->IsPlayingAnimation(lbl_80197108))
-                m_pAnimD0->PlayAnimation(lbl_80197108);
+            if (!m_pAnimD0->IsPlayingAnimation(g_strKnockDown))
+                m_pAnimD0->PlayAnimation(g_strKnockDown);
             break;
         }
         break;
     case 2:
     case 5:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_801970A8)) {
-            m_pAnimD0->PlayAnimation(lbl_801970A8);
-            m_pAnimD0->StopAnimation(lbl_801972C4);
-            m_pAnimD0->StopAnimation(lbl_801971EC);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strIdleLp)) {
+            m_pAnimD0->PlayAnimation(g_strIdleLp);
+            m_pAnimD0->StopAnimation(g_strWalkLp);
+            m_pAnimD0->StopAnimation(g_strRunLp);
         }
         break;
     }
@@ -971,9 +971,9 @@ void ANTCharEntity::UpdateStateAnimation(TFLOAT)
     case 14: {
         TPString8 strAnim;
         if (GetState() == 1)
-            strAnim = lbl_801971EC;
+            strAnim = g_strRunLp;
         else
-            strAnim = lbl_80196FF0;
+            strAnim = g_strFleeLp;
         if (m_pAnimD0->IsPlayingAnimation(strAnim) != 0) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
             TFLOAT fSpeed = TMath::Max(fRatio, lbl_801959C4);
@@ -984,18 +984,18 @@ void ANTCharEntity::UpdateStateAnimation(TFLOAT)
         return;
     }
     case 0:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801972C4) != 0) {
+        if (m_pAnimD0->IsPlayingAnimation(g_strWalkLp) != 0) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
             TFLOAT fSpeed = TMath::Max(fRatio, lbl_801959C8);
-            m_pAnimD0->SetAnimationSpeed(lbl_801972C4, fSpeed);
+            m_pAnimD0->SetAnimationSpeed(g_strWalkLp, fSpeed);
             return;
         }
-        m_pAnimD0->PlayAnimation(lbl_801972C4);
+        m_pAnimD0->PlayAnimation(g_strWalkLp);
         return;
     case 2:
         TBOOL bPlaying = m_pAnimD0->m_oAnimations.GetMainAnimation() != TNULL;
         if (bPlaying == 0)
-            m_pAnimD0->PlayAnimation(lbl_801970A8);
+            m_pAnimD0->PlayAnimation(g_strIdleLp);
         break;
     }
 }

@@ -23,9 +23,9 @@
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 
-extern TPString8 lbl_80196ED0 __asm__("lbl_80196ED0");
-extern TPString8 lbl_8019700C __asm__("lbl_8019700C");
-extern TPString8 lbl_80197094 __asm__("lbl_80197094");
+extern TPString8 g_strCleftDecal __asm__("g_strCleftDecal");
+extern TPString8 g_strFxIcecube __asm__("g_strFxIcecube");
+extern TPString8 g_strIceShredsFreeze __asm__("g_strIceShredsFreeze");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TINT IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
@@ -37,7 +37,7 @@ template <> ACrystalPool *TSingleton<ACrystalPool>::ms_pSingleton = TNULL;
 TDEFINE_CLASS(AIceCube, ANTWorldEntityStaticMesh, 0x10000, 16);
 
 AIceCube::AIceCube()
-    : ANTWorldEntityStaticMesh(lbl_8019700C), m_oCubeGrow(0.0f), m_oCubeFade(1.0f), m_oPoolGrow(0.0f), m_oPoolFade(1.0f),
+    : ANTWorldEntityStaticMesh(g_strFxIcecube), m_oCubeGrow(0.0f), m_oCubeFade(1.0f), m_oPoolGrow(0.0f), m_oPoolFade(1.0f),
       m_pFrozen(TNULL), m_vCubeSize(1.0f, 1.0f, 1.0f, 1.0f), m_iPhase(-1), m_fUnk234(0.0f)
 {
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
@@ -127,7 +127,7 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     else
         m_pWaterPool->SetVisible(0);
 
-    AParticleManager::ms_pSingleton->StartEffect(lbl_80197094, a_pEntity->GetCentre(), TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(g_strIceShredsFreeze, a_pEntity->GetCentre(), TVector4::VEC_NEGY, TTRUE);
 }
 
 void AIceCube::Shatter()
@@ -139,7 +139,7 @@ void AIceCube::Shatter()
     m_oPoolFade.Reset();
     AParticleManager *pParticles = AParticleManager::ms_pSingleton;
     TVector4 oPosition = m_pFrozen->GetCentre();
-    pParticles->StartEffect(lbl_80197094, oPosition, TVector4::VEC_NEGY, TTRUE);
+    pParticles->StartEffect(g_strIceShredsFreeze, oPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AIceCube::HitNearbyEntities()

@@ -27,7 +27,7 @@
 #include "toshi/TVector4.h"
 
 // The pooled name of the effect and of the text used for the question mark.
-extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
+extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 
 TDEFINE_CLASS(APropTutorial, AWorldPropAnimated, 0x10000, 16);
 
@@ -65,9 +65,9 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
 
             if (!ms_pUnk80195BB8) {
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-                    lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                    g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect)
-                    ms_pUnk80195BB8 = pEffect->GetEmitter(lbl_80196F40);
+                    ms_pUnk80195BB8 = pEffect->GetEmitter(g_strDropglowMegahealth);
             }
             if (ms_pUnk80195BB8) {
                 ms_iUnkBBC++;

@@ -24,13 +24,13 @@
 #include "game/APlayerBehaviour.h"
 
 // Pooled strings built by another unit.
-extern TPString8 lbl_80197058 __asm__("lbl_80197058");
-extern TPString8 lbl_8019705C __asm__("lbl_8019705C");
-extern TPString8 lbl_80197060 __asm__("lbl_80197060");
-extern TPString8 lbl_80197064 __asm__("lbl_80197064");
-extern TPString8 lbl_80196E4C __asm__("lbl_80196E4C");
-extern TPString8 lbl_80196BE0 __asm__("lbl_80196BE0");
-extern TPString8 lbl_80197128 __asm__("lbl_80197128");
+extern TPString8 g_strGiantclam __asm__("g_strGiantclam");
+extern TPString8 g_strGiantclamRumble __asm__("g_strGiantclamRumble");
+extern TPString8 g_strGiantclamSnap __asm__("g_strGiantclamSnap");
+extern TPString8 g_strGiantclamSpit __asm__("g_strGiantclamSpit");
+extern TPString8 g_strAnimBounce __asm__("g_strAnimBounce");
+extern TPString8 g_strBreakpoint __asm__("g_strBreakpoint");
+extern TPString8 g_strMat __asm__("g_strMat");
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 
 // Other units' functions.
@@ -53,7 +53,7 @@ inline TINT AGiantClam::GetEnemyType() { return 0xB; }
 inline TINT AGiantClam::CanBeFrozen() { return 0; }
 
 AGiantClam::AGiantClam()
-    : AEnemy(lbl_80197058), m_vecPlayers(&lbl_80197624, 4, 4),
+    : AEnemy(g_strGiantclam), m_vecPlayers(&lbl_80197624, 4, 4),
       m_aUnk418(), m_vVictimPosition(TVector4::VEC_ZERO), m_pVictim(TNULL), m_aUnk434()
 {
     ANTCharEntity *pChar = &static_cast<ANTCharEntity &>(*this);
@@ -171,7 +171,7 @@ void AGiantClam::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 
 void AGiantClam::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (lbl_80197128 == *static_cast<TPString8 *>(a_pUnk3) && a_rObject.IsA(&ANTCharEntity::ms_oClass)) {
+    if (g_strMat == *static_cast<TPString8 *>(a_pUnk3) && a_rObject.IsA(&ANTCharEntity::ms_oClass)) {
         static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->StartSchedule(0x3E);
         ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(&a_rObject);
         const TVector4 &rPosition = m_vTranslation;
@@ -188,7 +188,7 @@ void AGiantClam::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     AAnimationBreakpoint *pBreakpoint = static_cast<AAnimationBreakpoint *>(a_pUnk);
     if (pBreakpoint->GetClass() != pClass
-        || !(static_cast<AAnimationBreakpointFrame *>(pBreakpoint)->m_strName == lbl_80196BE0))
+        || !(static_cast<AAnimationBreakpointFrame *>(pBreakpoint)->m_strName == g_strBreakpoint))
         return;
 
     if (GetState() == 0x3D) {
@@ -280,16 +280,16 @@ void AGiantClam::PlayStateAnimation(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x3D:
         TurnTowardsSelectedEnemy();
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80197060) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80197060);
+        if (m_pAnimD0->IsPlayingAnimation(g_strGiantclamSnap) == 0)
+            m_pAnimD0->PlayAnimation(g_strGiantclamSnap);
         break;
     case 0x3E:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80197064) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80197064);
+        if (m_pAnimD0->IsPlayingAnimation(g_strGiantclamSpit) == 0)
+            m_pAnimD0->PlayAnimation(g_strGiantclamSpit);
         break;
     case 0x3F:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80196E4C) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80196E4C);
+        if (m_pAnimD0->IsPlayingAnimation(g_strAnimBounce) == 0)
+            m_pAnimD0->PlayAnimation(g_strAnimBounce);
         break;
     default:
         ANTCharEntity::PlayStateAnimation(a_iUnk);
@@ -301,8 +301,8 @@ void AGiantClam::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 0x3C) {
         TurnTowardsSelectedEnemy();
-        if (m_pAnimD0->IsPlayingAnimation(lbl_8019705C) == 0)
-            m_pAnimD0->PlayAnimation(lbl_8019705C);
+        if (m_pAnimD0->IsPlayingAnimation(g_strGiantclamRumble) == 0)
+            m_pAnimD0->PlayAnimation(g_strGiantclamRumble);
     } else {
         ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
     }

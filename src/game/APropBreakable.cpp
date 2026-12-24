@@ -21,8 +21,8 @@
 #include "game/APickup2.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
-extern TPString8 lbl_80196E78 __asm__("lbl_80196E78");
-extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
+extern TPString8 g_strAnimShake __asm__("g_strAnimShake");
+extern TPString8 g_strExplosionBarrel __asm__("g_strExplosionBarrel");
 
 TINT PickRandomPickup(TINT iType) __asm__("PickRandomPickup__Fi");
 TINT GetPickupKind(const TCHAR *a_szName) __asm__("GetPickupKind__FPCc");
@@ -88,7 +88,7 @@ void APropBreakable::CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector
     m_iUnk298 = 0x11C;
     m_iHitPoints = a_iUnk;
     m_iHitPointsLeft = a_iUnk;
-    m_str258 = lbl_80196F5C;
+    m_str258 = g_strExplosionBarrel;
     m_bPickupable = TTRUE;
 }
 
@@ -215,7 +215,7 @@ void APropBreakable::Tick(TFLOAT a_fDeltaTime)
     if (iState == 1) {
         if (m_pBreakAnimation != 0) {
             if (m_iUnk290 == 0) {
-                m_pAnimD0->PlayAnimation(lbl_80196E78);
+                m_pAnimD0->PlayAnimation(g_strAnimShake);
                 m_iUnk290 = iState;
             }
             TBOOL bReady = m_pAnimD0->m_oAnimations.GetMainAnimation() != TNULL;
@@ -251,7 +251,7 @@ void APropBreakable::PostCreate()
     ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
     m_pBreakAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
-    if (m_pBreakAnimation->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pBreakAnimation->Create(&g_strAnimShake, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pBreakAnimation);
     } else {
         delete m_pBreakAnimation;

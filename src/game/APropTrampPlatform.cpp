@@ -15,8 +15,8 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TRef.h"
 
-extern TPString8 lbl_80196E4C;
-extern TPString8 lbl_80197128;
+extern TPString8 g_strAnimBounce;
+extern TPString8 g_strMat;
 extern T2GlobalAllocator lbl_80197624;
 
 TDEFINE_CLASS(APropTrampPlatform, APropLift, 0x10000, 16);
@@ -53,7 +53,7 @@ void APropTrampPlatform::Tick(TFLOAT a_fDeltaTime)
 void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
-    if (lbl_80197128 == *pName) {
+    if (g_strMat == *pName) {
         m_pTramp->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
         Bounce();
     }
@@ -61,7 +61,7 @@ void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a
 
 void APropTrampPlatform::Bounce()
 {
-    m_pAnimD0->PlayAnimation(lbl_80196E4C);
+    m_pAnimD0->PlayAnimation(g_strAnimBounce);
     AToshiAnimationRef *pAnimation = m_pAnimD0->m_oAnimations.GetMainAnimation();
     if (pAnimation != TNULL)
         pAnimation->SetSpeed(m_fUnk278);
@@ -119,6 +119,6 @@ void APropTrampPlatform::CreateAnimations()
     m_pTrampAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pTrampAnimation->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+    if (m_pTrampAnimation->Create(&g_strAnimBounce, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pTrampAnimation);
 }

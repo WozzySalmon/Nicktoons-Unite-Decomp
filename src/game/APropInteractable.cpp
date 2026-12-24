@@ -60,15 +60,15 @@ extern const TVector4 lbl_8012A6D0 __asm__("lbl_8012A6D0"); // the glow colour
 
 TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390"); // cos
 
-extern TPString8 lbl_80196E78 __asm__("lbl_80196E78");
+extern TPString8 g_strAnimShake __asm__("g_strAnimShake");
 
-extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
+extern TPString8 g_strExplosionBarrel __asm__("g_strExplosionBarrel");
 
-extern TPString8 lbl_80196F64 __asm__("lbl_80196F64");
+extern TPString8 g_strExplosionGlass __asm__("g_strExplosionGlass");
 
-extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
 
-extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
 
 // Helpers in other units (names from their addresses).
 
@@ -917,8 +917,8 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
                 m_oFlags1D0.Set(12, TTRUE);
             }
         } else if (!(m_oFlags1D0.IsBitSet(10) && m_oFlags1D0.IsBitSet(14))) {
-            if (m_pAnimation304 && !m_pAnimD0->IsPlayingAnimation(lbl_80196E78))
-                m_pAnimD0->PlayAnimation(lbl_80196E78);
+            if (m_pAnimation304 && !m_pAnimD0->IsPlayingAnimation(g_strAnimShake))
+                m_pAnimD0->PlayAnimation(g_strAnimShake);
             m_oFlags1D0.Set(10, TTRUE);
         }
         if (m_oFlags1D0.IsBitSet(20) &&
@@ -1148,7 +1148,7 @@ void APropInteractable::PostCreate()
             m_apAnimations2F0[i] = TNULL;
         }
     }
-    m_pAnimation304 = CreateNamedAnimation(lbl_80196E78, 1.0f, 0);
+    m_pAnimation304 = CreateNamedAnimation(g_strAnimShake, 1.0f, 0);
     if (m_strAnimationOnFrozen.GetString8().Length() > 0)
         m_pAnimation33C = CreateNamedAnimation(m_strAnimationOnFrozen, 1.0f, 0);
     AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
@@ -1349,21 +1349,21 @@ void APropInteractable::StartBreakEffects()
     for (TINT i = 0; i < m_iNumExplosions; i++) {
         switch (m_iPropMaterial) {
         case 1:
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(g_strExplosionBarrel, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
         case 5:
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F64, avPositions[i], TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(g_strExplosionGlass, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
         case 8:
             {
                 AExplosionManager *pEffects = AExplosionManager::ms_pSingleton;
-                pEffects->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
+                pEffects->StartExplosion(GetCentre(), g_strDdtrooperExplodeLight, g_strDdtrooperExplodeDark,
                     TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
                     TVector4(0.992157f, 0.55686f, 0.298039f, 1.0f), 1, 0.75f);
             }
             break;
         default:
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(g_strExplosionBarrel, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
         }
     }

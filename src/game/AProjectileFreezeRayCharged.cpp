@@ -26,9 +26,9 @@
 
 // Pooled names filled in by TPString8Initialiser tables, and the debug
 // globals the collision query takes.
-extern TPString8 lbl_80197068 __asm__("lbl_80197068");
-extern TPString8 lbl_80197090 __asm__("lbl_80197090");
-extern TPString8 lbl_80196E2C __asm__("lbl_80196E2C");
+extern TPString8 g_strGloveSnowflake __asm__("g_strGloveSnowflake");
+extern TPString8 g_strIceRing __asm__("g_strIceRing");
+extern TPString8 g_strAirPuffFreezeHit __asm__("g_strAirPuffFreezeHit");
 extern const TFLOAT lbl_8019806C __asm__("lbl_8019806C");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
@@ -41,7 +41,7 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
       m_pCharger(TNULL),
       m_oPulse(1.0f, 0.1f, 30.0f),
       m_iChargeState(0),
-      m_oChargeBurst(lbl_80197090, *(const TINT *)&AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.0f),
+      m_oChargeBurst(g_strIceRing, *(const TINT *)&AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.0f),
       m_pChargeEffect(TNULL)
 {
     for (TINT i = 0; i < 2; i++) {
@@ -130,7 +130,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
         m_aSnowflakes[0]->SetVisible(1);
         m_aSnowflakes[1]->SetVisible(1);
         m_pChargeEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-            lbl_80197068, m_vPosition, TVector4::VEC_POSY, TTRUE);
+            g_strGloveSnowflake, m_vPosition, TVector4::VEC_POSY, TTRUE);
     }
 
     m_vVelocity.y += AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeChargedAcceleration * a_fDeltaTime;
@@ -231,7 +231,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                 m_oChargeBurst.StartDelayed(oMatrix);
                 ASoundManager::ms_pSingleton->PlayCue3D(0x53, vHit.AsVector3(), -1.0f);
             } else {
-                AParticleManager::ms_pSingleton->StartEffect(lbl_80196E2C, vHit, vNormal, TTRUE);
+                AParticleManager::ms_pSingleton->StartEffect(g_strAirPuffFreezeHit, vHit, vNormal, TTRUE);
             }
 
             m_aSnowflakes[0]->SetVisible(0);

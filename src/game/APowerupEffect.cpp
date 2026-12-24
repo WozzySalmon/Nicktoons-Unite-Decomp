@@ -19,15 +19,15 @@
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
-extern TPString8 lbl_80196F40;
-extern TPString8 lbl_80197130;
-extern TPString8 lbl_80197134;
-extern TPString8 lbl_80197194;
-extern TPString8 lbl_80197198;
-extern TPString8 lbl_8019719C;
-extern TPString8 lbl_801971A0;
-extern TPString8 lbl_801971A4;
-extern TPString8 lbl_801971A8;
+extern TPString8 g_strDropglowMegahealth;
+extern TPString8 g_strMegahealthPickupGround;
+extern TPString8 g_strMegapowerPickupGround;
+extern TPString8 g_strPlayerDoubleDamage;
+extern TPString8 g_strPlayerPickupDamageboost;
+extern TPString8 g_strPlayerPickupInvulnerability;
+extern TPString8 g_strPlayerPickupMegahealth;
+extern TPString8 g_strPlayerPickupMegapower;
+extern TPString8 g_strPlayerUnlimitedPower;
 
 // The string at the end of the unit is built when the game starts and nothing
 // in the unit reads it.
@@ -58,12 +58,12 @@ void APowerupEffect::Start(TINT a_iType, void *a_pUnk)
         break;
     case 1: {
         TString8 oName("fx_damageboostorbits", 0);
-        CreateOrbitModels(&lbl_80197194, oName);
+        CreateOrbitModels(&g_strPlayerDoubleDamage, oName);
         break;
     }
     case 2: {
         TString8 oName("fx_unlimitedpowerorbits", 0);
-        CreateOrbitModels(&lbl_801971A8, oName);
+        CreateOrbitModels(&g_strPlayerUnlimitedPower, oName);
         break;
     }
     case 3: {
@@ -73,38 +73,38 @@ void APowerupEffect::Start(TINT a_iType, void *a_pUnk)
     }
     case 10: {
         TVector4 oColour(0.87059f, 0.97647f, 0.1490196f, 0.0f);
-        CreateEffects(&lbl_801971A0, &lbl_80196F40, &oColour, &lbl_80197130, "fx_pickupvolumelighthealth");
+        CreateEffects(&g_strPlayerPickupMegahealth, &g_strDropglowMegahealth, &oColour, &g_strMegahealthPickupGround, "fx_pickupvolumelighthealth");
         break;
     }
     case 9:
     case 11: {
         TVector4 oColour(0.965f, 0.369f, 1.0f, 0.0f);
-        CreateEffects(&lbl_801971A4, &lbl_80196F40, &oColour, &lbl_80197134, "fx_pickupvolumelightpower");
+        CreateEffects(&g_strPlayerPickupMegapower, &g_strDropglowMegahealth, &oColour, &g_strMegapowerPickupGround, "fx_pickupvolumelightpower");
         break;
     }
     case 4: {
         TVector4 oColour(0.0f, 0.0f, 0.0f, 0.0f);
-        CreateEffects(&lbl_801971A0, TNULL, &oColour, TNULL, TNULL);
+        CreateEffects(&g_strPlayerPickupMegahealth, TNULL, &oColour, TNULL, TNULL);
         break;
     }
     case 5: {
         TVector4 oColour(0.0f, 0.0f, 0.0f, 0.0f);
-        CreateEffects(&lbl_801971A0, TNULL, &oColour, TNULL, TNULL);
+        CreateEffects(&g_strPlayerPickupMegahealth, TNULL, &oColour, TNULL, TNULL);
         break;
     }
     case 6: {
         TVector4 oColour(0.0f, 0.0f, 0.0f, 0.0f);
-        CreateEffects(&lbl_801971A4, TNULL, &oColour, TNULL, TNULL);
+        CreateEffects(&g_strPlayerPickupMegapower, TNULL, &oColour, TNULL, TNULL);
         break;
     }
     case 7: {
         TVector4 oColour(0.0f, 0.0f, 0.0f, 0.0f);
-        CreateEffects(&lbl_80197198, TNULL, &oColour, TNULL, TNULL);
+        CreateEffects(&g_strPlayerPickupDamageboost, TNULL, &oColour, TNULL, TNULL);
         break;
     }
     case 8: {
         TVector4 oColour(0.0f, 0.0f, 0.0f, 0.0f);
-        CreateEffects(&lbl_8019719C, TNULL, &oColour, TNULL, TNULL);
+        CreateEffects(&g_strPlayerPickupInvulnerability, TNULL, &oColour, TNULL, TNULL);
         break;
     }
     }

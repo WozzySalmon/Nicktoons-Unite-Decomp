@@ -17,7 +17,7 @@
 #include "toshi/TRef.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
-extern TPString8 lbl_80196E54 __asm__("lbl_80196E54");
+extern TPString8 g_strAnimDefault __asm__("g_strAnimDefault");
 
 AModelMarker::AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
     : ATargetMarker(a_iKind)
@@ -57,7 +57,7 @@ void AModelMarker::CreateAnimation()
     m_pUnk38 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk38->Create(&lbl_80196E54, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
+    m_pUnk38->Create(&g_strAnimDefault, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk38);
 }
 
@@ -84,7 +84,7 @@ void AModelMarker::SetUnk18(TINT a_iUnk)
 {
     m_pAnimatable->SetVisible(a_iUnk);
     if (a_iUnk == 1)
-        m_pAnimatable->PlayAnimation(lbl_80196E54);
+        m_pAnimatable->PlayAnimation(g_strAnimDefault);
     else
         m_pAnimatable->KillAllAnimations();
     m_iUnk18 = a_iUnk;

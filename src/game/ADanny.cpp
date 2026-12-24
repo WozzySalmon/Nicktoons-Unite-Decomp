@@ -37,14 +37,14 @@ extern TBOOL IsMoveState(TINT);
 
 
 extern TINT lbl_80195920 __asm__("lbl_80195920");
-extern TPString8 lbl_80196F0C __asm__("lbl_80196F0C");
-extern TPString8 lbl_80196F10 __asm__("lbl_80196F10");
-extern TPString8 lbl_80196C90 __asm__("lbl_80196C90");
-extern TPString8 lbl_80196D54 __asm__("lbl_80196D54");
-extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
-extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
-extern TPString8 lbl_80196F48 __asm__("lbl_80196F48");
-extern TPString8 lbl_801970F8 __asm__("lbl_801970F8");
+extern TPString8 g_strDanny __asm__("g_strDanny");
+extern TPString8 g_strDannycs __asm__("g_strDannycs");
+extern TPString8 g_strImpactStart __asm__("g_strImpactStart");
+extern TPString8 g_strReleaseGhostFist __asm__("g_strReleaseGhostFist");
+extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
+extern TPString8 g_strRunLp __asm__("g_strRunLp");
+extern TPString8 g_strDustRing __asm__("g_strDustRing");
+extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
 
 extern TFLOAT lbl_801959F8 __asm__("lbl_801959F8");
 extern TFLOAT lbl_801959F0 __asm__("lbl_801959F0");
@@ -130,7 +130,7 @@ TSTRIPPED void Unk80056B5CStripped(TFLOAT *a_pfOut)
 }
 
 ADanny::ADanny()
-    : APlayerEntity(3, lbl_80195920 != 0 ? lbl_80196F10 : lbl_80196F0C)
+    : APlayerEntity(3, lbl_80195920 != 0 ? g_strDannycs : g_strDanny)
     , m_iUnk540(0)
     , m_iRightHandBone(-1)
     , m_iLeftHandBone(-1)
@@ -167,8 +167,8 @@ ADanny::ADanny()
     m_pPhaseShift->SetOwner(this);
     m_pGhostWail = new AWeaponGhostWail;
     m_pGhostWail->SetOwner(this);
-    m_pRibbonEffect = new AMissileEffect(this, 0x2A, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
-    m_pMissileEffect = new AMissileEffect(this, 0x18, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
+    m_pRibbonEffect = new AMissileEffect(this, 0x2A, &g_strJumpSlam, &g_strDustRing, -0xB1, 1.0f);
+    m_pMissileEffect = new AMissileEffect(this, 0x18, &g_strJumpSlam, &g_strDustRing, -0xB1, 1.0f);
     m_pPlayerDizzyStars = new ADizzyStars(this, -0.4f);
     m_pShield = new AShieldDanny(this);
     m_iRightHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
@@ -320,8 +320,8 @@ void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
 
     if (pFrame->GetClass() == pClass) {
         if (!GetPhasedOut())
-            bHandled = pFrame->m_strName == lbl_80196D54;
-        if (pFrame->m_strName == lbl_80196C90) {
+            bHandled = pFrame->m_strName == g_strReleaseGhostFist;
+        if (pFrame->m_strName == g_strImpactStart) {
             m_pMissileEffect->StartShot(m_vTranslation, 0, 1.0f);
         } else if (pFrame->m_strName == s_strReleaseGhostRight.m_oString ||
                    pFrame->m_strName == s_strReleaseGhostLeft.m_oString ||
@@ -733,11 +733,11 @@ void ADanny::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     if (m_pAnimD0->IsPlayingAnimation(s_strComboRight2O.m_oString)) {
         const TFLOAT fMinSpeed = 0.0f;
         if (m_oComponents.m_pMotor->GetCurrentSpeed() > fMinSpeed) {
-            if (!m_pAnimD0->IsPlayingAnimation(lbl_801971EC))
-                m_pAnimD0->PlayAnimation(lbl_801971EC);
+            if (!m_pAnimD0->IsPlayingAnimation(g_strRunLp))
+                m_pAnimD0->PlayAnimation(g_strRunLp);
         } else {
-            if (!m_pAnimD0->IsPlayingAnimation(lbl_801970A8))
-                m_pAnimD0->PlayAnimation(lbl_801970A8);
+            if (!m_pAnimD0->IsPlayingAnimation(g_strIdleLp))
+                m_pAnimD0->PlayAnimation(g_strIdleLp);
         }
         bHandled = TTRUE;
     }

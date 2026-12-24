@@ -8,7 +8,7 @@
 #include "game/AProjectileRemedy.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
-extern TPString8 lbl_801971DC;
+extern TPString8 g_strRemedyProjectile;
 
 TDEFINE_CLASS(AProjectileRemedy, AProjectile, 0x10000, 16);
 
@@ -33,9 +33,9 @@ void AProjectileRemedy::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     TVector4 oDirection(a_rUnk20);
     oDirection.Normalise();
     m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_801971DC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        g_strRemedyProjectile, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(lbl_801971DC);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strRemedyProjectile);
         m_pParticle = pObj->EmitOne();
         if (m_pParticle) {
             m_pParticle->m_vPosition = a_rUnk10;

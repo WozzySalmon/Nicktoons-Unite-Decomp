@@ -22,7 +22,7 @@ TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 
 // The pooled name of the shadows' particle system and emitter
 // (game/APooledStrings.cpp).
-extern TPString8 lbl_8019706C;
+extern TPString8 g_strGlow;
 
 // The emitter all shadows share and the number of shadows using it.
 AParticleEmitter *lbl_80195D68 = TNULL;
@@ -51,9 +51,9 @@ void AProjectileShadow::Start()
     lbl_80195D6C++;
     if (lbl_80195D68 == TNULL) {
         AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
-            lbl_8019706C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            g_strGlow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
-            lbl_80195D68 = pSystem->GetEmitter(lbl_8019706C);
+            lbl_80195D68 = pSystem->GetEmitter(g_strGlow);
     }
 
     if (lbl_80195D68) {

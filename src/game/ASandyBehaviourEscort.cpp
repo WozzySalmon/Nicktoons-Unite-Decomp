@@ -28,7 +28,7 @@ TINT GetAttackDamage(TINT a_iType) __asm__("GetAttackDamage__Fi");
 void Unk7F28F824(const TVector4 &a_rcA, const TVector4 &a_rcB, const TVector4 &a_rcC, TFLOAT *a_pfOut) __asm__("DistancePointToLineSq__5TMathRC8TVector3N21Rf");
 extern const TFLOAT lbl_801984C8;
 extern TFLOAT lbl_80195A90 __asm__("lbl_80195A90");
-extern TPString8 lbl_80196FC0 __asm__("lbl_80196FC0");
+extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
 
 TDEFINE_CLASS(ASandyBehaviourEscort, AAIBehaviour, 0x10000, 16);
 
@@ -123,7 +123,7 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const 
         if (pOwner->m_fHitCooldown <= 0.0f) {
             TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
             vec.NormaliseXZ();
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196FC0, pOwner->GetCentre(), vec, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strFlashSparks, pOwner->GetCentre(), vec, TTRUE);
             AGlowManagerView::ms_pSingleton->StartStunRing(pOwner);
             pOwner->AddLife(-GetAttackDamage(a_iId));
         }

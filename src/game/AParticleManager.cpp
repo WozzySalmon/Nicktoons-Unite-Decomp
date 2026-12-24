@@ -31,25 +31,25 @@
 
 // ---- The particle effect manager (AParticleManager) ----
 
-extern TPString8 lbl_80196D10 __asm__("lbl_80196D10");
+extern TPString8 g_strOpaque __asm__("g_strOpaque");
 
-extern TPString8 lbl_80196DD4 __asm__("lbl_80196DD4");
+extern TPString8 g_strTranslucent __asm__("g_strTranslucent");
 
-extern TPString8 lbl_80196CF8 __asm__("lbl_80196CF8");
+extern TPString8 g_strModulate __asm__("g_strModulate");
 
-extern TPString8 lbl_80196B94 __asm__("lbl_80196B94");
+extern TPString8 g_strAdditive __asm__("g_strAdditive");
 
-extern TPString8 lbl_80196D98 __asm__("lbl_80196D98");
+extern TPString8 g_strSubtractive __asm__("g_strSubtractive");
 
-extern TPString8 lbl_80196D30 __asm__("lbl_80196D30"); // "ParticleMaterial"
+extern TPString8 g_strParticleMaterial __asm__("g_strParticleMaterial"); // "ParticleMaterial"
 
-extern TPString8 lbl_80196CFC __asm__("lbl_80196CFC"); // "Name"
+extern TPString8 g_strName __asm__("g_strName"); // "Name"
 
-extern TPString8 lbl_80196DC4 __asm__("lbl_80196DC4"); // "TextureFileName"
+extern TPString8 g_strTextureFileName __asm__("g_strTextureFileName"); // "TextureFileName"
 
-extern TPString8 lbl_80196BD0 __asm__("lbl_80196BD0"); // "BlendMode"
+extern TPString8 g_strBlendMode __asm__("g_strBlendMode"); // "BlendMode"
 
-extern TPString8 lbl_80196C28 __asm__("lbl_80196C28"); // "DoubleSided"
+extern TPString8 g_strPooledDoubleSided __asm__("g_strPooledDoubleSided"); // "DoubleSided"
 
 // Node types of the manager's lists. The payloads' classes are not known;
 // only what their destructors call is.
@@ -221,15 +221,15 @@ static inline void SetPageSize(TINT a_iSize)
 
 TINT AParticleManager::GetEffectKind(const TPString8 &a_rName)
 {
-    if (a_rName == lbl_80196D10)
+    if (a_rName == g_strOpaque)
         return 0;
-    if (a_rName == lbl_80196DD4)
+    if (a_rName == g_strTranslucent)
         return 1;
-    if (a_rName == lbl_80196CF8)
+    if (a_rName == g_strModulate)
         return 2;
-    if (a_rName == lbl_80196B94)
+    if (a_rName == g_strAdditive)
         return 3;
-    if (a_rName == lbl_80196D98)
+    if (a_rName == g_strSubtractive)
         return 4;
     return 1;
 }
@@ -538,23 +538,23 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
     for (; it != a_rProperties.m_llProperties.End(); ++it) {
         pProperty = it;
         TPString8 strType = pProperty->GetName().GetName();
-        if (strType != lbl_80196D30)
+        if (strType != g_strParticleMaterial)
             break;
         if (!a_iUnk)
             continue;
         PProperties *pMaterialProperties = pProperty->GetValue().GetProperties();
         TPString8 strName(TNULL);
         TPString8 strTexture(TNULL);
-        pMaterialProperties->GetRequiredPropertyValue(strName, lbl_80196CFC);
+        pMaterialProperties->GetRequiredPropertyValue(strName, g_strName);
         ASysMaterial *pMaterial = TNULL;
         ATextureLibrary *pTexture = TNULL;
-        if (pMaterialProperties->GetOptionalPropertyValue(strTexture, lbl_80196DC4)) {
+        if (pMaterialProperties->GetOptionalPropertyValue(strTexture, g_strTextureFileName)) {
             pTexture = CreateTextureMaterial(&pMaterial, *(const TString8 *)strTexture);
             TPString8 strBlendMode(TNULL);
-            pMaterialProperties->GetRequiredPropertyValue(strBlendMode, lbl_80196BD0);
+            pMaterialProperties->GetRequiredPropertyValue(strBlendMode, g_strBlendMode);
             pMaterial->SetBlendMode(GetEffectKind(strBlendMode));
             TBOOL bDoubleSided = TFALSE;
-            pMaterialProperties->GetRequiredPropertyBool(bDoubleSided, lbl_80196C28);
+            pMaterialProperties->GetRequiredPropertyBool(bDoubleSided, g_strPooledDoubleSided);
             pMaterial->SetFlags(1, bDoubleSided);
             pMaterial->SetFlags(2, 1);
         } else {
@@ -589,7 +589,7 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
         if (pSettings) {
             PProperties *pEffectProperties = pProperty->GetValue().GetProperties();
             TPString8 strName;
-            pEffectProperties->GetRequiredPropertyValue(strName, lbl_80196CFC);
+            pEffectProperties->GetRequiredPropertyValue(strName, g_strName);
             pSettings->m_strName.Copy(strName.GetString8());
             pSettings->V1(pEffectProperties);
             pEntry->m_oListE.InsertTail(pSettings);

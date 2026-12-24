@@ -9,22 +9,22 @@
 // them here keeps the unit's source free of address-named externs.
 class AVladStrings {
 public:
-    static TPString8 ms_strVlad __asm__("lbl_8019729C");             // "vlad"
-    static TPString8 ms_strVladFistFire __asm__("lbl_801972AC");     // "vlad_fist_fire"
-    static TPString8 ms_strVladFistChargeup __asm__("lbl_801972A8"); // "vlad_fist_chargeup"
-    static TPString8 ms_strVladCluster __asm__("lbl_801972A0");      // "vlad_cluster"
-    static TPString8 ms_strSummon __asm__("lbl_80197278");           // "summon"
-    static TPString8 ms_strVladMissile __asm__("lbl_801972B0");      // "vlad_missile"
-    static TPString8 ms_strVladShield __asm__("lbl_801972C0");       // "vlad_shield"
-    static TPString8 ms_strStunnedFlinch __asm__("lbl_8019726C");    // "stunned_flinch"
-    static TPString8 ms_strRecoil __asm__("lbl_801971D8");           // "recoil"
-    static TPString8 ms_strPhaseIn __asm__("lbl_8019715C");          // "phasein"
-    static TPString8 ms_strPhaseOut __asm__("lbl_80197160");         // "phaseout"
-    static TPString8 ms_strStunnedLp __asm__("lbl_80197270");        // "stunned_lp"
+    static TPString8 ms_strVlad __asm__("g_strVlad");             // "vlad"
+    static TPString8 ms_strVladFistFire __asm__("g_strVladFistFire");     // "vlad_fist_fire"
+    static TPString8 ms_strVladFistChargeup __asm__("g_strVladFistChargeup"); // "vlad_fist_chargeup"
+    static TPString8 ms_strVladCluster __asm__("g_strVladCluster");      // "vlad_cluster"
+    static TPString8 ms_strSummon __asm__("g_strPooledSummon");           // "summon"
+    static TPString8 ms_strVladMissile __asm__("g_strVladMissile");      // "vlad_missile"
+    static TPString8 ms_strVladShield __asm__("g_strVladShield");       // "vlad_shield"
+    static TPString8 ms_strStunnedFlinch __asm__("g_strStunnedFlinch");    // "stunned_flinch"
+    static TPString8 ms_strRecoil __asm__("g_strRecoil");           // "recoil"
+    static TPString8 ms_strPhaseIn __asm__("g_strPhasein");          // "phasein"
+    static TPString8 ms_strPhaseOut __asm__("g_strPhaseout");         // "phaseout"
+    static TPString8 ms_strStunnedLp __asm__("g_strStunnedLp");        // "stunned_lp"
     // Breakpoint frame names.
-    static TPString8 ms_strBreakpoint __asm__("lbl_80196BE0");       // "Breakpoint"
-    static TPString8 ms_strMode __asm__("lbl_80196CF0");             // "Mode"
-    static TPString8 ms_strShoot __asm__("lbl_80197220");            // "shoot"
+    static TPString8 ms_strBreakpoint __asm__("g_strBreakpoint");       // "Breakpoint"
+    static TPString8 ms_strMode __asm__("g_strMode");             // "Mode"
+    static TPString8 ms_strShoot __asm__("g_strShoot");            // "shoot"
 };
 
 #endif

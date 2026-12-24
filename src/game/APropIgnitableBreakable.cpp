@@ -20,15 +20,15 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMatrix44.h"
 
-extern TPString8 lbl_80196F90 __asm__("lbl_80196F90");
-extern TPString8 lbl_80197230 __asm__("lbl_80197230");
+extern TPString8 g_strFireTorch __asm__("g_strFireTorch");
+extern TPString8 g_strSmokeTorch __asm__("g_strSmokeTorch");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(APropIgnitableBreakable, APropBreakable, 0x10000, 16);
 
 APropIgnitableBreakable::APropIgnitableBreakable()
     : m_fFireTime(0.0f), m_fIgniteTime(5.0f), m_iIgnited(0), m_iIgniteType(0),
-      m_strFireType(lbl_80196F90), m_strSmokeType(lbl_80197230), m_fSmokeOffset(0.3f), m_pFireEffect(TNULL),
+      m_strFireType(g_strFireTorch), m_strSmokeType(g_strSmokeTorch), m_fSmokeOffset(0.3f), m_pFireEffect(TNULL),
       m_pSmokeEffect(TNULL), m_iFlameBone(-1), m_bAnimationPlayed(0), m_iSoundHandle(-1), m_iTriggerOnce(1), m_iHasTriggered(0)
 {
     m_fUnk254 = m_vEntityHalfSize.y;
@@ -112,9 +112,9 @@ void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
     // The fire type's default goes to the smoke type (0x2B4) in the
     // original too; the smoke type then overwrites it.
     if (a_pProperties->GetString(m_strFireType, "FireType") == 0)
-        m_strSmokeType = lbl_80196F90;
+        m_strSmokeType = g_strFireTorch;
     if (a_pProperties->GetString(m_strSmokeType, "SmokeType") == 0)
-        m_strSmokeType = lbl_80197230;
+        m_strSmokeType = g_strSmokeTorch;
     if (a_pProperties->GetString(m_strSmokeOffType, "SmokeOffType") == 0)
         m_strSmokeOffType = m_strSmokeType;
     if (a_pProperties->GetFloat(m_fSmokeOffset, "SmokeOffset") == 0)

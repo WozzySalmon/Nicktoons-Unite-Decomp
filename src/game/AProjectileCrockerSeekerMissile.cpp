@@ -12,13 +12,13 @@
 #include "game/AAxisFrame.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
-extern TPString8 lbl_80196EF4;
+extern TPString8 g_strCrockerstarseeker;
 
-extern TPString8 lbl_80196EF8;
+extern TPString8 g_strCrockerstarseekerExplosion;
 
-extern TPString8 lbl_80196F00;
+extern TPString8 g_strCrockerstarseekerPuff;
 
-extern TPString8 lbl_80196F04;
+extern TPString8 g_strCrockerstarseekerTrail;
 
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 
@@ -45,11 +45,11 @@ void AProjectileCrockerSeekerMissile::FireFrom(const TVector4 &a_rUnk10, const T
     TVector4 oDirection(m_vVelocity);
     oDirection.Normalise();
     m_pEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196F04, m_vPosition, oDirection, TTRUE);
+        g_strCrockerstarseekerTrail, m_vPosition, oDirection, TTRUE);
     m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196EF4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        g_strCrockerstarseeker, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect1) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect1)->GetEmitter(lbl_80196EF4);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect1)->GetEmitter(g_strCrockerstarseeker);
         m_pParticle = pObj->EmitOne();
         if (m_pParticle) {
             m_pParticle->m_fSize = 1.0f;
@@ -116,8 +116,8 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileCrockerSeekerMissile::Finish()
 {
-    AParticleManager::ms_pSingleton->StartEffect(lbl_80196EF8, m_vPosition, TVector4::VEC_NEGY, TTRUE);
-    AParticleManager::ms_pSingleton->StartEffect(lbl_80196F00, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(g_strCrockerstarseekerExplosion, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(g_strCrockerstarseekerPuff, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 
     if (m_pEffect2) {
         ((AParticleSystemGeneric *)m_pEffect2)->StopEmitting(0, 1);

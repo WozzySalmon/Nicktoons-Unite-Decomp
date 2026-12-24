@@ -110,8 +110,8 @@ void AWeaponFoamGloves::SetOwner(void *a_pEntity)
     }
     m_iUnk10 = m_pRightGlove->GetBone(TString8("karateglove_r_locator", 0));
     m_iUnk14 = m_pLeftGlove->GetBone(TString8("karateglove_l_locator", 0));
-    m_pRightRibbon = new AMissileEffect(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
-    m_pLeftRibbon = new AMissileEffect(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
+    m_pRightRibbon = new AMissileEffect(a_pEntity, 0x26, &g_strJumpSlamBob, &g_strDustRing, -0xB1, 1.0f);
+    m_pLeftRibbon = new AMissileEffect(a_pEntity, 0x26, &g_strJumpSlamBob, &g_strDustRing, -0xB1, 1.0f);
     m_pEntity = a_pEntity;
 }
 
@@ -325,9 +325,9 @@ void AWeaponFoamGloves::ReleaseGloves()
         iType = 0x26;
         fSpeed = AGameplayData::ms_pSingleton->m_pWeapons->m_fGloveEffectSpeed;
     }
-    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strSoakSlamImpact, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect)
-        m_pEmitter = (static_cast<AParticleSystemGeneric *>(pEffect))->GetEmitter(lbl_80197234);
+        m_pEmitter = (static_cast<AParticleSystemGeneric *>(pEffect))->GetEmitter(g_strSoakSlamImpact);
 
     TVector4 vLeft;
     TVector4 vRight;

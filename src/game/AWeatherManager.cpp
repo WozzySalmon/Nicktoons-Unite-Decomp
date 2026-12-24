@@ -23,10 +23,10 @@ extern TINT lbl_80195DB4 __asm__("lbl_80195DB4");
 extern const TFLOAT lbl_801984D0;
 
 // The name of the bubbles effect.
-extern TPString8 lbl_80196E44;
+extern TPString8 g_strAmbientBubbles;
 
 // The name of the rats' shadow emitter.
-extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
+extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 
 AWeatherManager::AWeatherManager()
 {
@@ -182,14 +182,14 @@ void AWeatherManager::SpawnAt(const TVector4 &a_rPosition)
         case 5:
         case 6:
         case 7:
-            pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196E44, a_rPosition, TVector4::VEC_NEGY, TTRUE);
+            pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strAmbientBubbles, a_rPosition, TVector4::VEC_NEGY, TTRUE);
             break;
         default:
             pEffect = TNULL;
             break;
         }
         if (pEffect) {
-            pPair->m_pTarget = pEffect->GetEmitter(lbl_80196E44);
+            pPair->m_pTarget = pEffect->GetEmitter(g_strAmbientBubbles);
             TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
             pPair->m_fTimer = pRandom->GetFloatMinMax(0.5f, 1.25f);
             ASoundManager::ms_pSingleton->PlayCue3D(0x8F, a_rPosition.AsVector3(), -1.0f);

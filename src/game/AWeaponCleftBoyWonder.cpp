@@ -34,9 +34,9 @@ TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 extern const TFLOAT lbl_801984C8;
 
 // Pooled names (AApplication's table in game/APooledStrings.cpp).
-extern TPString8 lbl_80197284 __asm__("lbl_80197284"); // "timmychin"
-extern TPString8 lbl_80197100 __asm__("lbl_80197100"); // "jump_slam_cleft"
-extern TPString8 lbl_80196F48 __asm__("lbl_80196F48");
+extern TPString8 g_strTimmychin __asm__("g_strTimmychin"); // "timmychin"
+extern TPString8 g_strJumpSlamCleft __asm__("g_strJumpSlamCleft"); // "jump_slam_cleft"
+extern TPString8 g_strDustRing __asm__("g_strDustRing");
 
 TDEFINE_CLASS(AWeaponCleftBoyWonder, AWeapon, 0x10000, 4);
 
@@ -54,12 +54,12 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     : m_bOut(0), m_pChin(TNULL), m_pShot(TNULL)
 {
     m_pPlayerData = AGameplayData::ms_pSingleton->m_pGeneral;
-    m_pChin = CreateModel(&lbl_80197284);
+    m_pChin = CreateModel(&g_strTimmychin);
     m_pChin->GetModelRef()->Unk7F05D0AC();
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
     m_iFingerBone = oChin->GetBone(TString8("c_chin_finger02", 0));
     m_pUnk44 = new TUnk7F069724();
-    m_pShot = new AMissileEffect(TNULL, 0x15, &lbl_80197100, &lbl_80196F48, -0xB1, 1.0f);
+    m_pShot = new AMissileEffect(TNULL, 0x15, &g_strJumpSlamCleft, &g_strDustRing, -0xB1, 1.0f);
     for (TINT i = 0; i < 4; i++) {
         m_aTrails[i] = lbl_801958A0->CreateInstance(TString8("fx_ttchintrail", 0));
         if (m_aTrails[i]) {

@@ -132,11 +132,11 @@ ANTWorldEntity *FindPlayerEntity(void *a_pUnk, TINT a_iUnk) __asm__("FindPlayerE
 
 extern void *lbl_801958A0 __asm__("lbl_801958A0");
 
-extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
 
-extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
 
-extern TPString8 lbl_80196F1C __asm__("lbl_80196F1C");
+extern TPString8 g_strDdtrooperFiringglow __asm__("g_strDdtrooperFiringglow");
 
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
 
@@ -465,7 +465,7 @@ void ADoomsdayTrooper::OnDeath()
     pChar->m_iPendingLife = 0;
     m_iHealth = 0;
     SetStunEffect(0);
-    AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
+    AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), g_strDdtrooperExplodeLight, g_strDdtrooperExplodeDark,
                                              TString8("fx_ddaytrooperexplosion"),
                                              TString8("fx_ddaytrooperexplosionadd"), 0,
                                              TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
@@ -721,12 +721,12 @@ void ADoomsdayTrooper::StartMissileEffect()
     // Starts the missile effect (once) and its first particle, loads the
     // missile glow model the first time, and picks the next flicker time.
     if (m_pMissileEffect == 0) {
-        m_pMissileEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F1C,
+        m_pMissileEffect = AParticleManager::ms_pSingleton->StartEffect(g_strDdtrooperFiringglow,
             TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         UpdateMissileEffect(0.0f);
     }
     if (m_pMissileEffect != 0)
-        static_cast<AParticleSystemGeneric *>(m_pMissileEffect)->GetEmitter(lbl_80196F1C)->EmitOne();
+        static_cast<AParticleSystemGeneric *>(m_pMissileEffect)->GetEmitter(g_strDdtrooperFiringglow)->EmitOne();
     if (m_pModel428 == TNULL) {
         m_pModel428 = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_ddaytroopermissileadd"));
         m_pModel428->SetVisible(1);

@@ -48,33 +48,33 @@
 #include "game/AAINode.h"
 #include "game/AAnimationBreakpointParticles.h"
 
-extern TPString8 lbl_80197138;
-extern TPString8 lbl_801970CC __asm__("lbl_801970CC");
-extern TPString8 lbl_801970D8 __asm__("lbl_801970D8");
-extern TPString8 lbl_801970EC __asm__("lbl_801970EC");
-extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
-extern TPString8 lbl_801970A0 __asm__("lbl_801970A0");
-extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
-extern TPString8 lbl_80196FCC __asm__("lbl_80196FCC");
-extern TPString8 lbl_80196F48;
-extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
-extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+extern TPString8 g_strMinifleabot;
+extern TPString8 g_strJumpDown __asm__("g_strJumpDown");
+extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd");
+extern TPString8 g_strJumpUp __asm__("g_strJumpUp");
+extern TPString8 g_strDustPuff __asm__("g_strDustPuff");
+extern TPString8 g_strIdle1 __asm__("g_strIdle1");
+extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
+extern TPString8 g_strFleabotMissile __asm__("g_strFleabotMissile");
+extern TPString8 g_strDustRing;
+extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
+extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
-extern TPooledString8 *lbl_80197220 __asm__("lbl_80197220");
-extern TPooledString8 *lbl_80197244 __asm__("lbl_80197244");
+extern TPooledString8 *g_strShoot __asm__("g_strShoot");
+extern TPooledString8 *g_strSpawn __asm__("g_strSpawn");
 extern const TFLOAT lbl_801984C8;
 extern TINT lbl_80195B08 __asm__("lbl_80195B08");
 
 TDEFINE_CLASS(AMiniFleabot, AEnemy, 0x10000, 16);
 
 AMiniFleabot::AMiniFleabot()
-    : AEnemy(lbl_80197138), m_iUnk400(0), m_iUnk404(0), m_iUnk408(0),
+    : AEnemy(g_strMinifleabot), m_iUnk400(0), m_iUnk404(0), m_iUnk408(0),
       m_iLineOfSight(1), m_iFootBone(-1), m_iGunBone(-1), m_pBomb(TNULL),
       m_fAttackTime(0.0f), m_fAttackRunning(0.0f), m_fPulseTime(0.0f), m_fPulseGrowth(0.0f),
       m_fPulseScale(0.0f),
       // The effect's second argument is loaded as an integer, as in
       // AProjectileAirBlastGrenade and AProjectileFreezeRayCharged.
-      m_oPulse(0.5f, 0.0f), m_oShockwave(lbl_80196F48, AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.25f)
+      m_oPulse(0.5f, 0.0f), m_oShockwave(g_strDustRing, AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.25f)
 {
     m_oModelRefs[0] = TNULL;
     m_oModelRefs[1] = TNULL;
@@ -258,7 +258,7 @@ void AMiniFleabot::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    if (pFrame->GetClass() == pClass && pFrame->m_strName.GetPtr() == lbl_80197220 && m_pBomb != TNULL) {
+    if (pFrame->GetClass() == pClass && pFrame->m_strName.GetPtr() == g_strShoot && m_pBomb != TNULL) {
         TVector4 vVelocity;
         ANTCharEntity &rChar = GetChar();
         ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->GetSelectedEnemy();
@@ -290,7 +290,7 @@ void AMiniFleabot::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
 void AMiniFleabot::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName.GetPtr() == lbl_80197244)
+    if (pFrame->m_strName.GetPtr() == g_strSpawn)
         static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->SetState(2, -1.0f);
     AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
 }
@@ -302,8 +302,8 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
 
     switch (a_iUnk) {
     case 0x65: {
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80196FCC) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80196FCC);
+        if (m_pAnimD0->IsPlayingAnimation(g_strFleabotMissile) == 0)
+            m_pAnimD0->PlayAnimation(g_strFleabotMissile);
         TVector4 vGun;
         TVector4 vDirection;
         TMatrix44 oMatrix;
@@ -323,21 +323,21 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         return;
     }
     case 0x60:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801970EC) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801970EC);
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+        if (m_pAnimD0->IsPlayingAnimation(g_strJumpUp) == 0)
+            m_pAnimD0->PlayAnimation(g_strJumpUp);
+        AParticleManager::ms_pSingleton->StartEffect(g_strDustPuff, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         m_vJumpStart = m_vTranslation;
         m_iUnk408 = 0;
         PlanJump();
         m_iUnk400 = 1;
         return;
     case 0x62:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801970CC) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801970CC);
+        if (m_pAnimD0->IsPlayingAnimation(g_strJumpDown) == 0)
+            m_pAnimD0->PlayAnimation(g_strJumpDown);
         return;
     case 0x63: {
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801970D8) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801970D8);
+        if (m_pAnimD0->IsPlayingAnimation(g_strJumpEnd) == 0)
+            m_pAnimD0->PlayAnimation(g_strJumpEnd);
         m_iUnk400 = 0;
         TVector4 vFoot;
         TMatrix44 oMatrix;
@@ -348,7 +348,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         oMatrix.GetTranslation(vFoot);
         StartShockwave();
         m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+        AParticleManager::ms_pSingleton->StartEffect(g_strDustPuff, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         return;
     }
     case 0x61:
@@ -363,20 +363,20 @@ void AMiniFleabot::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     case 2:
         m_fAttackRunning -= a_fDeltaTime;
         if (m_fAttackRunning <= 0.0f) {
-            if (m_pAnimD0->IsPlayingAnimation(lbl_801970A0) == 0) {
-                m_pAnimD0->PlayAnimation(lbl_801970A0);
+            if (m_pAnimD0->IsPlayingAnimation(g_strIdle1) == 0) {
+                m_pAnimD0->PlayAnimation(g_strIdle1);
                 TFLOAT fMin = 2.0f;
                 TFLOAT fMax = 6.0f;
                 m_fAttackRunning = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
             }
-        } else if (m_pAnimD0->IsPlayingAnimation(lbl_801970A8) == 0) {
-            m_pAnimD0->PlayAnimation(lbl_801970A8);
+        } else if (m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0) {
+            m_pAnimD0->PlayAnimation(g_strIdleLp);
         }
         return;
     case 0x65:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80196FCC) == 1) {
+        if (m_pAnimD0->IsPlayingAnimation(g_strFleabotMissile) == 1) {
             AAnimatableObject *pAnim = m_pAnimD0;
-            pAnim->SetAnimationSpeed(lbl_80196FCC, pAnim->GetAnimationDuration(lbl_80196FCC) / g_pUnk80195B58->m_pUnk0->m_fUnk20);
+            pAnim->SetAnimationSpeed(g_strFleabotMissile, pAnim->GetAnimationDuration(g_strFleabotMissile) / g_pUnk80195B58->m_pUnk0->m_fUnk20);
         }
         break;
     }
@@ -520,7 +520,7 @@ void AMiniFleabot::PlanJump()
 
 void AMiniFleabot::OnDeath()
 {
-    AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
+    AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), g_strDdtrooperExplodeLight, g_strDdtrooperExplodeDark,
                                                TString8("fx_ddaytrooperexplosion"),
                                                TString8("fx_ddaytrooperexplosionadd"), 0,
                                                TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);

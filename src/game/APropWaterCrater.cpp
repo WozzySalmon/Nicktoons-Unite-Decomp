@@ -16,7 +16,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern TPString8 lbl_8019707C __asm__("lbl_8019707C");
+extern TPString8 g_strHarvesterCraterBubbles __asm__("g_strHarvesterCraterBubbles");
 extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
 
 TDEFINE_CLASS(APropWaterCrater, AWorldPropStatic, 0x10000, 16);
@@ -46,7 +46,7 @@ void APropWaterCrater::Tick(TFLOAT a_fDeltaTime)
             TMatrix44 oMatrix;
             m_oStaticMesh.m_pModelInstance->GetBoneMatrix(m_iNozzleBone, oMatrix);
             m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-                lbl_8019707C, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
+                g_strHarvesterCraterBubbles, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         }
     } else if (m_pEffect != TNULL) {
         m_pEffect->StopEmitting(0, 1);

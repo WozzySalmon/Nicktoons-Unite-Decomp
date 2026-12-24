@@ -8,7 +8,7 @@ inline const TCHAR *AScreenRingEffect::UnkStrippedHAL2() { return "TTextureResou
 #include "toshi/TVector4.h"
 
 // The start effect's name (a pooled string set elsewhere).
-extern TPString8 lbl_80196F98 __asm__("lbl_80196F98");
+extern TPString8 g_strFlareExplosion __asm__("g_strFlareExplosion");
 
 ADoubleRingEffect::ADoubleRingEffect() {}
 
@@ -17,7 +17,7 @@ ADoubleRingEffect::~ADoubleRingEffect() {}
 void ADoubleRingEffect::Start(const TVector4 &a_rPosition)
 {
     m_oRing.Start(a_rPosition);
-    AParticleManager::ms_pSingleton->StartEffect(lbl_80196F98, a_rPosition, TVector4::VEC_NEGY, 1);
+    AParticleManager::ms_pSingleton->StartEffect(g_strFlareExplosion, a_rPosition, TVector4::VEC_NEGY, 1);
 }
 
 void ADoubleRingEffect::Stop()

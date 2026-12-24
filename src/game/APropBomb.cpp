@@ -34,7 +34,7 @@
 #include "game/AIceCube.h"
 #include "game/APropInteractable.h"
 
-extern TPString8 g_strUnk80196BE4 __asm__("lbl_80196BE4");
+extern TPString8 g_strUnk80196BE4 __asm__("g_strBubbleBomb");
 
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
@@ -42,9 +42,9 @@ extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
 
-extern TPString8 g_strUnk80196E94 __asm__("lbl_80196E94");
+extern TPString8 g_strUnk80196E94 __asm__("g_strBubbleBombCharged");
 
-extern TPString8 g_strUnk80196E98 __asm__("lbl_80196E98");
+extern TPString8 g_strUnk80196E98 __asm__("g_strBubbleBombExplosion");
 
 static const TFLOAT s_fPickupScale0 = 0.9f;
 

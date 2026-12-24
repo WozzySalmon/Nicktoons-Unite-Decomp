@@ -12,9 +12,9 @@
 #include "toshi/PPropertyReader.h"
 
 // Pooled strings (TPString8Initialiser tables fill them in).
-extern TPString8 g_strInterpolateMode __asm__("lbl_80196CB0");
-extern TPString8 g_strRate __asm__("lbl_80196D50");
-extern TPString8 g_strTargetSize __asm__("lbl_80196DB8");
+extern TPString8 g_strInterpolateMode __asm__("g_strInterpolateMode");
+extern TPString8 g_strRate __asm__("g_strRate");
+extern TPString8 g_strTargetSize __asm__("g_strTargetSize");
 
 TDEFINE_CLASS(AParticleScale, AParticleAffector, 0x10000, 4);
 

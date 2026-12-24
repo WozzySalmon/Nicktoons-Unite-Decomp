@@ -28,17 +28,17 @@
 #include "game/ACamera.h"
 
 extern TINT lbl_80195920 __asm__("lbl_80195920");
-extern TPString8 lbl_80197280 __asm__("lbl_80197280");
-extern TPString8 lbl_80197288 __asm__("lbl_80197288");
+extern TPString8 g_strTimmy __asm__("g_strTimmy");
+extern TPString8 g_strTimmycs __asm__("g_strTimmycs");
 extern const TFLOAT lbl_801984C8; // pi
 extern const TFLOAT lbl_801984CC; // pi / 2
-extern TPString8 lbl_80196DD0 __asm__("lbl_80196DD0");
-extern TPString8 lbl_80196F48 __asm__("lbl_80196F48");
-extern TPString8 lbl_801970F8 __asm__("lbl_801970F8");
-extern TPString8 lbl_80196C90 __asm__("lbl_80196C90");
-extern TPString8 lbl_80196C60 __asm__("lbl_80196C60");
-extern TPString8 lbl_80196C5C __asm__("lbl_80196C5C");
-extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
+extern TPString8 g_strTimmyHealBox __asm__("g_strTimmyHealBox");
+extern TPString8 g_strDustRing __asm__("g_strDustRing");
+extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
+extern TPString8 g_strImpactStart __asm__("g_strImpactStart");
+extern TPString8 g_strFirePoofer __asm__("g_strFirePoofer");
+extern TPString8 g_strFireFreezeRay __asm__("g_strFireFreezeRay");
+extern TPString8 g_strRunLp __asm__("g_strRunLp");
 
 void Unk7F09BD5C() __asm__("SetVisible__13APlayerEntityi");
 TBOOL IsJumpState(TINT a_iIndex);
@@ -95,7 +95,7 @@ extern TPString8Static g_strRunSS;
 TDEFINE_CLASS(ATimmy, APlayerEntity, 0x10000, 16);
 
 ATimmy::ATimmy()
-    : APlayerEntity(1, lbl_80195920 ? lbl_80197288 : lbl_80197280)
+    : APlayerEntity(1, lbl_80195920 ? g_strTimmycs : g_strTimmy)
     , m_iUnk540(0)
     , m_iHandBone(-1)
     , m_iForearmBone(-1)
@@ -128,9 +128,9 @@ ATimmy::ATimmy()
     m_pWeapon558->AttachTo(this);
     m_pWeapon55C = new AWeaponFreezeRay;
     m_pWeapon55C->AttachTo(this);
-    m_pRemedy560 = new AWeaponRemedy(&lbl_80196DD0);
+    m_pRemedy560 = new AWeaponRemedy(&g_strTimmyHealBox);
     m_pRemedy560->SetOwner(this);
-    m_pRibbonEffect = new AMissileEffect(this, 0x29, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
+    m_pRibbonEffect = new AMissileEffect(this, 0x29, &g_strJumpSlam, &g_strDustRing, -0xB1, 1.0f);
     m_pPlayerDizzyStars = new ADizzyStars(this, -0.6f);
     m_pShield = new AShieldTimmy(this);
     ATimmy::SetWeapon(0);
@@ -260,13 +260,13 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
     TBOOL bHandled = TFALSE;
 
     if (pFrame->GetClass() == pClass) {
-        if (pFrame->m_strName == lbl_80196C90) {
+        if (pFrame->m_strName == g_strImpactStart) {
             TVector4 vDirection = GetFacing();
             bHandled = TTRUE;
             vDirection.w = 1.0f;
             vDirection.NormaliseXZ();
             m_pActiveWeapon->Fire(vDirection, TFALSE);
-        } else if (pFrame->m_strName == lbl_80196C60 || pFrame->m_strName == lbl_80196C5C) {
+        } else if (pFrame->m_strName == g_strFirePoofer || pFrame->m_strName == g_strFireFreezeRay) {
             TVector4 vDirection = GetAimDirection(this, m_pActiveWeapon->GetMuzzlePosition());
             m_pActiveWeapon->Fire(vDirection, m_iUnk550);
             m_iUnk550 = bHandled;
@@ -673,8 +673,8 @@ void ATimmy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         if (!m_pAnimD0->IsPlayingAnimation(g_strAttackCombo1O.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(g_strAttackCombo2O.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(g_strAttackCombo3O.m_oString) &&
-            m_pAnimD0->IsPlayingAnimation(lbl_801971EC))
-            m_pAnimD0->StopAnimation(lbl_801971EC);
+            m_pAnimD0->IsPlayingAnimation(g_strRunLp))
+            m_pAnimD0->StopAnimation(g_strRunLp);
         if (m_oComponents.GetUnk14()->m_iEnabled == 1 && !m_pAnimD0->IsPlayingAnimation(g_strIdleSS.m_oString)) {
             bHandled = TTRUE;
             m_pAnimD0->KillAllAnimations();

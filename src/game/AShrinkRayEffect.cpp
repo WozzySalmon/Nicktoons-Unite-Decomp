@@ -11,7 +11,7 @@
 #include "game/ABossData.h"
 #include "game/APlayerManager.h"
 
-extern TPString8 lbl_8019711C __asm__("lbl_8019711C");
+extern TPString8 g_strLaserFlash __asm__("g_strLaserFlash");
 
 AShrinkRayEffect::AShrinkRayEffect()
 {
@@ -172,7 +172,7 @@ AShrinkRayBeam::AShrinkRayBeam()
 {
     TString8 oName1("fx_shrinkray", 0);
     TString8 oName2("fx_shrinkrayadd", 0);
-    m_oBeam.Create(oName1, oName2, lbl_8019711C, 1.0f, 2.5f, 0.5f);
+    m_oBeam.Create(oName1, oName2, g_strLaserFlash, 1.0f, 2.5f, 0.5f);
 }
 
 // Stand-in for the constant of a function stripped from the retail build

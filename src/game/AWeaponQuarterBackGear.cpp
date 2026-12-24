@@ -17,8 +17,8 @@
 #include "game/ACameraController.h"
 #include "game/AWeaponManager.h"
 
-extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
-extern TPString8 lbl_801971D4 __asm__("lbl_801971D4");
+extern TPString8 g_strDustPuff __asm__("g_strDustPuff");
+extern TPString8 g_strQBackHair __asm__("g_strQBackHair");
 
 TDEFINE_CLASS(AWeaponQuarterBackGear, AWeapon, 0x10000, 4);
 
@@ -245,11 +245,11 @@ void AWeaponQuarterBackGear::PlayWearAnimation(TINT a_iUnk)
 {
     AAnimatableObject *pAnim = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0;
     if (a_iUnk == 1) {
-        pAnim->PlayAnimation(lbl_801971D4);
+        pAnim->PlayAnimation(g_strQBackHair);
         return;
     }
-    if (pAnim->IsPlayingAnimation(lbl_801971D4))
-        pAnim->StopAnimation(lbl_801971D4);
+    if (pAnim->IsPlayingAnimation(g_strQBackHair))
+        pAnim->StopAnimation(g_strQBackHair);
 }
 
 void AWeaponQuarterBackGear::UpdateHelmet()
@@ -284,7 +284,7 @@ void AWeaponQuarterBackGear::UpdateDashDust(TFLOAT a_fDeltaTime)
     if (m_fUnk44 >= 0.0f) {
         m_fUnk44 -= a_fDeltaTime;
     } else {
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80196F44,
+        AParticleManager::ms_pSingleton->StartEffect(g_strDustPuff,
             ((ANTWorldEntity *)m_pEntity)->m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         m_fUnk44 = 0.1f;
     }

@@ -30,12 +30,12 @@ extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
-extern TPString8 lbl_80196E58 __asm__("lbl_80196E58");
-extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
-extern TPString8 lbl_80196E74 __asm__("lbl_80196E74");
-extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
-extern TPString8 lbl_801971E0 __asm__("lbl_801971E0");
-extern TPString8 lbl_801971E4 __asm__("lbl_801971E4");
+extern TPString8 g_strAnimIdle __asm__("g_strAnimIdle");
+extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
+extern TPString8 g_strAnimOpen __asm__("g_strAnimOpen");
+extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
+extern TPString8 g_strRemedyRain __asm__("g_strRemedyRain");
+extern TPString8 g_strRemedySparks __asm__("g_strRemedySparks");
 
 extern T2GlobalAllocator lbl_80197624;
 
@@ -99,7 +99,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
 
     SetRemedyVisible(0);
     CreateAnimations();
-    m_pAnimatable->PlayAnimation(lbl_80196E58);
+    m_pAnimatable->PlayAnimation(g_strAnimIdle);
 }
 
 AWeaponRemedy::~AWeaponRemedy()
@@ -201,10 +201,10 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
         case 0:
             break;
         case 2:
-            if (m_pAnimatable->IsAnimationDone(lbl_80196E74) == 1 || m_pAnimatable->IsPlayingAnimation(lbl_80196E74) == TNULL) {
+            if (m_pAnimatable->IsAnimationDone(g_strAnimOpen) == 1 || m_pAnimatable->IsPlayingAnimation(g_strAnimOpen) == TNULL) {
                 OnOpened();
-                m_pAnimatable->StopAnimation(lbl_80196E74);
-                m_pAnimatable->PlayAnimation(lbl_80196E60);
+                m_pAnimatable->StopAnimation(g_strAnimOpen);
+                m_pAnimatable->PlayAnimation(g_strAnimLoop);
             }
             break;
         case 1: {
@@ -264,9 +264,9 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
 
             if (m_pEmitter == TNULL) {
                 AParticleSystemGeneric *pEff = static_cast<AParticleSystemGeneric *>(
-                    AParticleManager::ms_pSingleton->StartEffect(lbl_801971E4, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
+                    AParticleManager::ms_pSingleton->StartEffect(g_strRemedySparks, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (pEff != TNULL)
-                    m_pEmitter = pEff->GetEmitter(lbl_801971E4);
+                    m_pEmitter = pEff->GetEmitter(g_strRemedySparks);
             }
             if (m_pEmitter != TNULL) {
                 m_pEmitter->m_pData->m_pSystem->m_vPosition = oMat.GetTranslation();
@@ -279,7 +279,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                 m_fUnkCC -= a_fDeltaTime;
                 if (m_fUnkCC <= 0.0f)
                     m_pEffect2 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(
-                        lbl_801971E0, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
+                        g_strRemedyRain, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (m_fUnkCC > 0.0f)
                     break;
             }
@@ -300,7 +300,7 @@ void AWeaponRemedy::SetRemedyActive(TINT a_iUnk)
 {
     m_iUnkC0 = a_iUnk;
     if (a_iUnk == 1) {
-        m_pAnimatable->PlayAnimation(lbl_80196E58);
+        m_pAnimatable->PlayAnimation(g_strAnimIdle);
         m_fUnkC4 = -AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyStartTime;
         return;
     }
@@ -327,12 +327,12 @@ void AWeaponRemedy::SetRemedyActive(TINT a_iUnk)
 
 void AWeaponRemedy::StartHealBeam()
 {
-    m_pAnimatable->StopAnimation(lbl_80196E58);
-    m_pAnimatable->PlayAnimation(lbl_80196E74);
+    m_pAnimatable->StopAnimation(g_strAnimIdle);
+    m_pAnimatable->PlayAnimation(g_strAnimOpen);
     m_iRemedyState = 2;
-    m_pEffect1 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
+    m_pEffect1 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
     if (m_pEffect1 != TNULL) {
-        AParticle *pParticle = m_pEffect1->GetEmitter(lbl_80196F40)->EmitOne();
+        AParticle *pParticle = m_pEffect1->GetEmitter(g_strDropglowMegahealth)->EmitOne();
         if (pParticle != TNULL) {
             m_oGroundParticle.SetParticle(pParticle);
         }
@@ -356,17 +356,17 @@ void AWeaponRemedy::CreateAnimations()
     m_pUnkB4 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oUnk;
     oUnk.m_iUnk10 = 0;
-    m_pUnkB4->Create(&lbl_80196E58, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
+    m_pUnkB4->Create(&g_strAnimIdle, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pUnkB4);
 
     m_pUnkB0 = new ANamedAnimation(&lbl_80197624);
     oUnk.m_iUnk10 = 0;
-    m_pUnkB0->Create(&lbl_80196E60, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
+    m_pUnkB0->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pUnkB0);
 
     m_pAnimation = new ANamedAnimation(&lbl_80197624);
     oUnk.m_iUnk10 = 0;
-    m_pAnimation->Create(&lbl_80196E74, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
+    m_pAnimation->Create(&g_strAnimOpen, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pAnimation);
 }
 

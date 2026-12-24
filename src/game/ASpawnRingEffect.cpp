@@ -14,7 +14,7 @@
 #include "game/ASoundManager.h"
 
 // The particle effect's name ("enemy_spawn", in game/APooledStrings.cpp).
-extern TPString8 lbl_80196F58;
+extern TPString8 g_strEnemySpawn;
 
 // AModelInstance's translation getter (it writes the translation row into r4).
 void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
@@ -54,7 +54,7 @@ void ASpawnRingEffect::Start(ANTWorldEntity *a_pTarget, TINT a_iType)
 
     TVector4 vPos = a_pTarget->GetTranslation() + TVector4::VEC_NEGY * 0.1f;
     for (TINT i = 0; i < iEffects; i++)
-        m_apEffects[i] = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F58, vPos, TVector4::VEC_NEGY, TTRUE);
+        m_apEffects[i] = AParticleManager::ms_pSingleton->StartEffect(g_strEnemySpawn, vPos, TVector4::VEC_NEGY, TTRUE);
 
     for (TINT j = 0; j < 7; j++) {
         m_aModels[j]->SetVisible(1);

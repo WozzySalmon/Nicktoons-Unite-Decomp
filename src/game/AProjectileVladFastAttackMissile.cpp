@@ -10,11 +10,11 @@
 #include "game/AShockwave.h"
 
 
-extern TPString8 lbl_80196F4C;
-extern TPString8 lbl_80196F74;
-extern TPString8 lbl_80196F94;
-extern TPString8 lbl_8019721C;
-extern TPString8 lbl_801972A4;
+extern TPString8 g_strDustRingVlad;
+extern TPString8 g_strExplosionVlad;
+extern TPString8 g_strFlare;
+extern TPString8 g_strShockwaveVlad;
+extern TPString8 g_strVladFastMissileTrail;
 
 TDEFINE_CLASS(AProjectileVladFastAttackMissile, AProjectile, 0x10000, 16);
 
@@ -23,7 +23,7 @@ AProjectileVladFastAttackMissile::AProjectileVladFastAttackMissile()
       m_oUnk50(this, 0xFFD3FCFF, 5.0f),
       m_oPulse(g_pBossData->m_pEffects->m_fFistMissilePulse, g_pBossData->m_pEffects->m_fFistMissilePulsePull, 30.0f),
       m_pTrail(TNULL),
-      m_oHelper80(0, 0x51, &lbl_8019721C, &lbl_80196F4C, -0x93,
+      m_oHelper80(0, 0x51, &g_strShockwaveVlad, &g_strDustRingVlad, -0x93,
                   g_pBossData->m_pEffects->m_fUnk50),
       m_iUnk144(-1)
 {
@@ -41,11 +41,11 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
     m_fUnk140 = 1.6f;
 
     m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        g_strFlare, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (!m_pEffect)
         return;
 
-    m_pParticle = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(lbl_80196F94)->EmitOne();
+    m_pParticle = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strFlare)->EmitOne();
     if (!m_pParticle) {
         m_pEffect->Kill();
         m_pEffect = TNULL;
@@ -63,7 +63,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
     m_oUnk50.Start();
 
     m_pTrail = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_801972A4, m_vPosition, TVector4::VEC_POSY, TTRUE);
+        g_strVladFastMissileTrail, m_vPosition, TVector4::VEC_POSY, TTRUE);
 }
 
 void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
@@ -147,7 +147,7 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
 
     if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOld, vDelta, fLength, TNULL, TNULL, 0, -0xB1, 0x27)) {
         TVector4 vHit = vOld + vDelta * fLength;
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80196F74, vHit, TVector4::VEC_NEGY, TTRUE);
+        AParticleManager::ms_pSingleton->StartEffect(g_strExplosionVlad, vHit, TVector4::VEC_NEGY, TTRUE);
         m_oHelper80.StartShot(vHit, 0, 1.0f);
         if (m_iUnk144 != -1)
             ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk144, vHit.AsVector3(), -1.0f);

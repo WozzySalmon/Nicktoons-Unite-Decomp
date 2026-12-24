@@ -14,8 +14,8 @@
 #include "game/AWaterSplashManager.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
-extern TPString8 lbl_80197070;
-extern TPString8 lbl_80197074;
+extern TPString8 g_strGruntBall;
+extern TPString8 g_strGruntBallTrail;
 extern const TUINT32 lbl_80198068;
 extern const TFLOAT lbl_801984C8;
 
@@ -67,9 +67,9 @@ void AProjectileWaterBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     m_iActive = 1;
     ResetLifeTime();
 
-    m_pSplashEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    m_pSplashEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(g_strGruntBall, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pSplashEffect1) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pSplashEffect1)->GetEmitter(lbl_80197070);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pSplashEffect1)->GetEmitter(g_strGruntBall);
         for (TINT i = 0; i <= 1; i++) {
             m_apSprayParticles[i] = pObj->EmitOne();
             if (m_apSprayParticles[i] == TNULL)
@@ -86,7 +86,7 @@ void AProjectileWaterBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
         SetUnk30(m_apSprayParticles[1], 0.0f, 0.0f, -lbl_801984C8);
 
     m_oShadow.Start();
-    m_pSplashEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197074, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+    m_pSplashEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(g_strGruntBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileWaterBomb::Finish()

@@ -18,10 +18,10 @@
 #include "game/ACollisionHitView.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
-extern TPString8 lbl_80196FD4;
-extern TPString8 lbl_80196FD8;
-extern TPString8 lbl_80196FDC;
-extern TPString8 lbl_80196FE8;
+extern TPString8 g_strFleabotbossBall;
+extern TPString8 g_strFleabotbossBallImpact;
+extern TPString8 g_strFleabotbossBallTrail;
+extern TPString8 g_strFleabotbossExplosionSparks;
 extern const TUINT32 lbl_80198068;
 extern const TFLOAT lbl_801984C8;
 
@@ -76,9 +76,9 @@ void AProjectileFleabotBossBomb::FireFrom(const TVector4 &a_rUnk10, const TVecto
 
     m_fSize = 0.0f;
     m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196FD4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        g_strFleabotbossBall, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(lbl_80196FD4);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strFleabotbossBall);
         for (TINT i = 0; i <= 1; i++) {
             m_apParticles[i] = pObj->EmitOne();
             if (m_apParticles[i] == TNULL)
@@ -103,10 +103,10 @@ void AProjectileFleabotBossBomb::Launch(const TVector4 &a_rUnk20)
     m_vVelocity = a_rUnk20;
     m_iUnk50 = 0;
     m_pImpactEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196FDC, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+        g_strFleabotbossBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
     m_fSize = 1.0f;
     if (m_pEffect)
-        m_fSize = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(lbl_80196FD4)->m_pData->m_pType->m_afSize[1];
+        m_fSize = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strFleabotbossBall)->m_pData->m_pType->m_afSize[1];
 
     for (TINT i = 0; i <= 1; i++) {
         if (m_apParticles[i])
@@ -160,7 +160,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
         TFLOAT fMax = 1.0f;
         m_fSize += a_fDeltaTime;
         if (m_pEffect)
-            fMax = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(lbl_80196FD4)->m_pData->m_pType->m_afSize[1];
+            fMax = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strFleabotbossBall)->m_pData->m_pType->m_afSize[1];
         if (fMax < m_fSize)
             m_fSize = fMax;
 
@@ -211,7 +211,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
                 rEntity.HandleMessage(m_pHolder ? static_cast<TObject *>(m_pHolder) : TNULL, 0x56, &vSound);
             }
 
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE8, vSound, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossExplosionSparks, vSound, TVector4::VEC_NEGY, TTRUE);
 
             ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
             oIt = oHits.Begin();
@@ -223,7 +223,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
                                               g_pBossData->m_pEffects->m_fGrenadeShockwave1,
                                               g_pBossData->m_pEffects->m_fGrenadeShockwave2,
                                               g_pBossData->m_pEffects->m_fGrenadeShockwave3);
-                    AParticleManager::ms_pSingleton->StartEffect(lbl_80196FD8, vSound, TVector4::VEC_NEGY, TTRUE);
+                    AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossBallImpact, vSound, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }
                 ++oIt;

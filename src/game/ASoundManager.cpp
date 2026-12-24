@@ -58,7 +58,7 @@ TDEFINE_CLASS(ASoundManager, TTask, 0x10000, 16);
 extern "C" void fn_7F2D4DA8(TUINT *a_pCurrent, TUINT *a_pMax);
 
 // The "Voice" group's name (set in game/APooledStrings.cpp).
-extern TPString8 lbl_80196DE4;
+extern TPString8 g_strVoice;
 
 extern "C" TBOOL fn_7F2D8F24(TINT);
 
@@ -549,7 +549,7 @@ TBOOL ASoundManager::Load(const TCHAR *a_szFile)
         return TFALSE;
     LoadSoundBank(&oTRB);
     oTRB.Close();
-    m_oGroupMap.Insert(lbl_80196DE4, m_oGroupMap.GetNumElements());
+    m_oGroupMap.Insert(g_strVoice, m_oGroupMap.GetNumElements());
     TUINT uiCurrent, uiMax;
     fn_7F2D4DA8(&uiCurrent, &uiMax);
     return TTRUE;

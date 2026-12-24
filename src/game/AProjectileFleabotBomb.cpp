@@ -17,9 +17,9 @@
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/AProjectileFleabotBomb.h"
 
-extern TPString8 lbl_80196FC4;
-extern TPString8 lbl_80196FC8;
-extern TPString8 lbl_80196F70;
+extern TPString8 g_strFleabotBall;
+extern TPString8 g_strFleabotBallTrail;
+extern TPString8 g_strExplosionSparksRed;
 extern const TUINT32 lbl_80198068;
 
 TDEFINE_CLASS(AProjectileFleabotBomb, AProjectile, 0x10000, 16);
@@ -77,9 +77,9 @@ void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
 
     m_fSize = 0.0f;
     m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196FC4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        g_strFleabotBall, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(lbl_80196FC4);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strFleabotBall);
         for (TINT i = 0; i <= 1; i++) {
             m_apParticles[i] = pObj->EmitOne();
             if (m_apParticles[i] == TNULL)
@@ -104,7 +104,7 @@ void AProjectileFleabotBomb::Launch(const TVector4 &a_rUnk20)
     m_vVelocity = a_rUnk20;
     m_iHeld = 0;
     m_pImpactEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196FC8, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+        g_strFleabotBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileFleabotBomb::Finish()
@@ -203,7 +203,7 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
 
             TVector4 vBack = vDirection;
             vBack.Set(-vBack.x, -vBack.y, -vBack.z, vBack.w);
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F70, vSound, vBack, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strExplosionSparksRed, vSound, vBack, TTRUE);
 
             ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
             oIt = oHits.Begin();

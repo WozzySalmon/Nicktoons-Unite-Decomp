@@ -6,9 +6,9 @@
 #include "game/AAnimationBreakpointAnimation.h"
 
 // Pooled strings (TPString8Initialiser tables fill them in).
-extern TPString8 g_strMode __asm__("lbl_80196CF0");
-extern TPString8 g_strPlayAnimation __asm__("lbl_80196D3C");
-extern TPString8 g_strAnimation __asm__("lbl_80196BB8");
+extern TPString8 g_strMode __asm__("g_strMode");
+extern TPString8 g_strPlayAnimation __asm__("g_strPlayAnimation");
+extern TPString8 g_strAnimation __asm__("g_strAnimation");
 
 TDEFINE_CLASS(AAnimationBreakpointAnimation, AAnimationBreakpoint, 0x10000, 4);
 

@@ -16,7 +16,7 @@ inline const TCHAR *AScreenRingEffect::UnkStrippedHAL2() { return "TTextureResou
 #include "toshi/TVector2.h"
 
 // The ring's effect name (a pooled string set elsewhere).
-extern TPString8 lbl_80196F9C __asm__("lbl_80196F9C");
+extern TPString8 g_strFlareFlash __asm__("g_strFlareFlash");
 
 // Two colour words set by this unit's static initialiser; nothing reads them.
 class TUnk80197500 {
@@ -38,9 +38,9 @@ AScreenRingEffect::~AScreenRingEffect() {}
 
 void AScreenRingEffect::Start(const TVector4 &a_rPosition)
 {
-    m_pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    m_pSystem = AParticleManager::ms_pSingleton->StartEffect(g_strFlareFlash, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pSystem) {
-        m_pParticle = m_pSystem->GetEmitter(lbl_80196F9C)->EmitOne();
+        m_pParticle = m_pSystem->GetEmitter(g_strFlareFlash)->EmitOne();
         if (m_pParticle) {
             m_pParticle->m_vPosition = a_rPosition;
             m_pParticle->m_uiColour = 0xFFFFFFFF;

@@ -22,9 +22,9 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TString8.h"
 
-extern TPString8 lbl_80196F60 __asm__("lbl_80196F60");
-extern TPString8 lbl_801971B4 __asm__("lbl_801971B4");
-extern TPString8 lbl_80197258 __asm__("lbl_80197258");
+extern TPString8 g_strExplosionFairy __asm__("g_strExplosionFairy");
+extern TPString8 g_strPooferStarExplosion __asm__("g_strPooferStarExplosion");
+extern TPString8 g_strStarsShield __asm__("g_strStarsShield");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
@@ -112,8 +112,8 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
         ATriggerUtil::TriggerAllTargets(this);
         SetInHash(TFALSE);
 
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80196F60, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
-        AParticleManager::ms_pSingleton->StartEffect(lbl_801971B4, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
+        AParticleManager::ms_pSingleton->StartEffect(g_strExplosionFairy, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
+        AParticleManager::ms_pSingleton->StartEffect(g_strPooferStarExplosion, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         ASoundManager::ms_pSingleton->PlayCue3D(0xA8, oMatrix.GetTranslation().AsVector3(), -1.0f);
 
         if (m_pGlowEffect) {
@@ -169,9 +169,9 @@ void AFairy::OnVisibilityChanged(TBOOL a_bOn)
     if (a_bOn == 1) {
         if (!m_pGlowEffect) {
             void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-                lbl_80197258, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+                g_strStarsShield, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             if (pEffect) {
-                m_pGlowEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197258);
+                m_pGlowEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strStarsShield);
             }
         }
     } else {

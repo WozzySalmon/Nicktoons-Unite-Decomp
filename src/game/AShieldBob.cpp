@@ -18,17 +18,17 @@
 #include "game/AShieldDoomsday.h"
 
 extern TFLOAT GetOpacity(AShieldEffect *a_pUnk) __asm__("GetOpacity__13AShieldEffect");
-extern TPString8 lbl_80196EA4 __asm__("lbl_80196EA4");
+extern TPString8 g_strBubblesShield __asm__("g_strBubblesShield");
 extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 extern const TFLOAT lbl_80198398 __asm__("lbl_80198398");
-extern TPString8 lbl_801971FC __asm__("lbl_801971FC");
-extern TPString8 lbl_80197024 __asm__("lbl_80197024");
+extern TPString8 g_strShieldBreakBob __asm__("g_strShieldBreakBob");
+extern TPString8 g_strFxSbshield __asm__("g_strFxSbshield");
 
 TDEFINE_CLASS_NORUNTIME(AShieldBob, AShield, 0x10000, 1);
 
 AShieldBob::AShieldBob(void *a_pUnk)
-    : AShield(lbl_80197024, TString8("fx_sbshieldglow"), a_pUnk, 1.0f)
+    : AShield(g_strFxSbshield, TString8("fx_sbshieldglow"), a_pUnk, 1.0f)
 {
     m_pParticleEmitter = TNULL;
     for (TINT i = 0; i < 3; i++)
@@ -73,9 +73,9 @@ void AShieldBob::Raise()
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     m_fParticleTime = pRandom->GetFloatMinMax(0.45f, 0.65f);
     m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
-    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strBubblesShield, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
-        m_pParticleEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196EA4);
+        m_pParticleEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strBubblesShield);
 }
 
 
@@ -157,9 +157,9 @@ void AShieldBob::SetPosition(const TVector4 &a_rcPosition)
 void AShieldBob::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)
 {
     AShield::OnShieldBroken(a_rcPosition, a_rcDirection);
-    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strShieldBreakBob, a_rcPosition, a_rcDirection, 1);
     if (pEffect != TNULL) {
-        AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_801971FC);
+        AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strShieldBreakBob);
         pEmitter->EmitCount(pEmitter->m_pData->m_pType->m_iNumToPreEmit);
     }
 }

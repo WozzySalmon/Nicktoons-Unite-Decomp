@@ -15,8 +15,8 @@
 #include "game/AWeaponWaterSprayImpl.h"
 
 // The effect base's vtable also doubles as its empty model name.
-extern TPString8 lbl_80197014 __asm__("lbl_80197014");
-extern TPString8 lbl_80197204 __asm__("lbl_80197204");
+extern TPString8 g_strFxJnshield __asm__("g_strFxJnshield");
+extern TPString8 g_strShieldBreakJimmy __asm__("g_strShieldBreakJimmy");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
@@ -25,7 +25,7 @@ extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 TDEFINE_CLASS_NORUNTIME(AShieldJimmy, AShield, 0x10000, 1);
 
 AShieldJimmy::AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk)
-    : AShield(lbl_80197014, TString8("fx_jnshieldglow", TNULL), a_pUnk, a_fUnk)
+    : AShield(g_strFxJnshield, TString8("fx_jnshieldglow", TNULL), a_pUnk, a_fUnk)
 {
     for (TINT i = 0; i < 3; i++)
         m_apEffects[i] = new AJimmyShieldImpact();
@@ -86,10 +86,10 @@ void AShieldJimmy::SetPosition(const TVector4 &a_rcPosition)
 void AShieldJimmy::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)
 {
     AShield::OnShieldBroken(a_rcPosition, a_rcDirection);
-    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80197204, a_rcPosition,
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strShieldBreakJimmy, a_rcPosition,
                                                               a_rcDirection, TTRUE);
     if (pEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197204);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strShieldBreakJimmy);
         pObj->EmitCount(pObj->m_pData->m_pType->m_iNumToPreEmit);
     }
 }

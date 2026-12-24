@@ -25,7 +25,7 @@
 
 // Static data of the aiming code.
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
-extern TPString8 lbl_8019711C __asm__("lbl_8019711C");
+extern TPString8 g_strLaserFlash __asm__("g_strLaserFlash");
 
 class AJellyFishHarvesterBehaviour;
 class AJellyFishHarvesterSchedule;

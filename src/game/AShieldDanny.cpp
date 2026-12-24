@@ -14,14 +14,14 @@
 extern const TFLOAT lbl_80198384;
 extern const TFLOAT lbl_801984C8;
 // The shield's pooled name, passed to AShield's constructor.
-extern TPString8 lbl_80197008 __asm__("lbl_80197008");
+extern TPString8 g_strFxDpshield __asm__("g_strFxDpshield");
 // The pooled name of the effect OnShieldBroken starts.
-extern TPString8 lbl_80197200 __asm__("lbl_80197200");
+extern TPString8 g_strShieldBreakDanny __asm__("g_strShieldBreakDanny");
 
 TDEFINE_CLASS_NORUNTIME(AShieldDanny, AShield, 0x10000, 1);
 
 AShieldDanny::AShieldDanny(void *a_pUnk)
-    : AShield(lbl_80197008, TString8("fx_dpshieldglow", TNULL), a_pUnk, 1.0f)
+    : AShield(g_strFxDpshield, TString8("fx_dpshieldglow", TNULL), a_pUnk, 1.0f)
 {
     AShieldGhostEffect *p0 = &m_aGhost[0];
     AShieldGhostEffect *p1 = &m_aGhost[1];
@@ -97,10 +97,10 @@ void AShieldDanny::SetPosition(const TVector4 &a_rcPosition)
 void AShieldDanny::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
     AShield::OnShieldBroken(a_rPosition, a_rDirection);
-    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80197200, a_rPosition,
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strShieldBreakDanny, a_rPosition,
                                                               a_rDirection, TTRUE);
     if (pEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197200);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strShieldBreakDanny);
         pObj->EmitCount(pObj->m_pData->m_pType->m_iNumToPreEmit);
     }
 }

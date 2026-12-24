@@ -21,11 +21,11 @@
 #include "game/ACollisionHitView.h"
 #include "game/AProjectilePlanktonPulseGrenade.h"
 
-extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
-extern TPString8 lbl_80197018 __asm__("lbl_80197018");
-extern TPString8 lbl_80197178 __asm__("lbl_80197178");
-extern TPString8 lbl_8019717C __asm__("lbl_8019717C");
-extern TPString8 lbl_80197180 __asm__("lbl_80197180");
+extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
+extern TPString8 g_strFxLaserpulseeye __asm__("g_strFxLaserpulseeye");
+extern TPString8 g_strPlanktonBallImpact __asm__("g_strPlanktonBallImpact");
+extern TPString8 g_strPlanktonBallTrail __asm__("g_strPlanktonBallTrail");
+extern TPString8 g_strPlanktonExplosionSparks __asm__("g_strPlanktonExplosionSparks");
 extern AAnimatableObjectManagerView *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
@@ -58,7 +58,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
     m_iActive = 1;
     ResetLifeTime();
     AAnimatableObjectManagerView *pTable = lbl_80195678;
-    void *pFound = pTable->FindType(&lbl_80197018);
+    void *pFound = pTable->FindType(&g_strFxLaserpulseeye);
     if (pFound == TNULL)
         m_pPulse = (TUnk7F021524 *)pTable->CreateObjectFromModel("fx_laserpulseeye", 0, 0);
     else
@@ -66,7 +66,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
 
     if (m_pPulse) {
         CreateAnimations();
-        ((AAnimatableObject *)m_pPulse)->PlayAnimation(lbl_80196E60);
+        ((AAnimatableObject *)m_pPulse)->PlayAnimation(g_strAnimLoop);
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pPulse)->GetModelRef());
             oRef->SetFXBlendMode2();
@@ -114,7 +114,7 @@ void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
         pVec->w = 1.0f;
     }
     m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_8019717C, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+        g_strPlanktonBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectilePlanktonPulseGrenade::Finish()
@@ -214,7 +214,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
                 rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x56, &vSound);
             }
 
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80197180, vSound, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strPlanktonExplosionSparks, vSound, TVector4::VEC_NEGY, TTRUE);
 
             ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
             oIt = oHits.Begin();
@@ -226,7 +226,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
                                               g_pBossData->m_pEffects->m_fGrenadeShockwave1,
                                               g_pBossData->m_pEffects->m_fGrenadeShockwave2,
                                               g_pBossData->m_pEffects->m_fGrenadeShockwave3);
-                    AParticleManager::ms_pSingleton->StartEffect(lbl_80197178, vSound, TVector4::VEC_NEGY, TTRUE);
+                    AParticleManager::ms_pSingleton->StartEffect(g_strPlanktonBallImpact, vSound, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }
                 ++oIt;
@@ -256,7 +256,7 @@ void AProjectilePlanktonPulseGrenade::CreateAnimations()
     m_pPulseAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pPulseAnimation->Create(&lbl_80196E60, ((AAnimatableObject *)m_pPulse)->GetModelRef()->GetSkeleton(), oVec);
+    m_pPulseAnimation->Create(&g_strAnimLoop, ((AAnimatableObject *)m_pPulse)->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pPulseAnimation);
 }
 

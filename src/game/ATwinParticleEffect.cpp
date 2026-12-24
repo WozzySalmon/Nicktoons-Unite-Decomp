@@ -11,14 +11,14 @@
 #include "game/AParticleSystemGeneric.h"
 
 // The ghost fist's pooled effect names (game/APooledStrings.cpp).
-extern TPString8 lbl_80197048;
-extern TPString8 lbl_8019704C;
+extern TPString8 g_strGhostFistChargeup;
+extern TPString8 g_strGhostFistFire;
 
 ATwinParticleEffect::ATwinParticleEffect()
     : m_pEffect1(TNULL)
     , m_pEffect2(TNULL)
-    , m_pName1(&lbl_8019704C)
-    , m_pName2(&lbl_80197048)
+    , m_pName1(&g_strGhostFistFire)
+    , m_pName2(&g_strGhostFistChargeup)
 {
 }
 

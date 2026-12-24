@@ -181,18 +181,18 @@ extern const TFLOAT lbl_801984D0;
 
 // The pooled animation names "run", "walk" and "idle" (game/APooledStrings.cpp's
 // table), and the slowest a walk or run animation plays.
-extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
+extern TPString8 g_strRunLp __asm__("g_strRunLp");
 
-extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
 
-extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
 
-extern TPString8 lbl_80196EC0 __asm__("lbl_80196EC0");
+extern TPString8 g_strChained __asm__("g_strChained");
 
 // "chained_struggle" and the particle effect "dust_skid".
-extern TPString8 lbl_80196EC4 __asm__("lbl_80196EC4");
+extern TPString8 g_strChainedStruggle __asm__("g_strChainedStruggle");
 
-extern TPString8 lbl_80196F50 __asm__("lbl_80196F50");
+extern TPString8 g_strDustSkid __asm__("g_strDustSkid");
 
 // The player's animation a_rcName if it is playing, else TNULL.
 static inline AToshiAnimationRef *FindPlayingAnimation(APlayerEntity *a_pPlayer, const TPString8 &a_rcName)
@@ -1805,8 +1805,8 @@ void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
     }
     switch (a_iUnk) {
     case 0x84:
-        m_pAnimD0->StopAnimation(lbl_801972C4);
-        m_pAnimD0->StopAnimation(lbl_801971EC);
+        m_pAnimD0->StopAnimation(g_strWalkLp);
+        m_pAnimD0->StopAnimation(g_strRunLp);
         break;
     case 0x83:
         if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDeathIdle.m_oString) &&
@@ -1814,8 +1814,8 @@ void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
             m_pAnimD0->PlayAnimation(s_strAPlayerEntityDeathStart.m_oString);
         break;
     case 8:
-        m_pAnimD0->StopAnimation(lbl_801972C4);
-        m_pAnimD0->StopAnimation(lbl_801971EC);
+        m_pAnimD0->StopAnimation(g_strWalkLp);
+        m_pAnimD0->StopAnimation(g_strRunLp);
         m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupStart.m_oString);
         break;
     case 0x92:
@@ -1835,14 +1835,14 @@ void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
     case 0xF:
         if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntitySkid.m_oString)) {
             m_pAnimD0->PlayAnimation(s_strAPlayerEntitySkid.m_oString);
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F50, m_vTranslation, GetFacing(), TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strDustSkid, m_vTranslation, GetFacing(), TTRUE);
         }
         break;
     case 0x10:
         if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntitySkidTurn.m_oString)) {
             m_oComponents.m_pMotor->SetFaceVelocity(0);
             m_pAnimD0->PlayAnimation(s_strAPlayerEntitySkidTurn.m_oString);
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F50, m_vTranslation, GetFacing(), TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strDustSkid, m_vTranslation, GetFacing(), TTRUE);
         }
         break;
     case 6:
@@ -1853,12 +1853,12 @@ void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
         }
         break;
     case 0x11:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_80196EC4))
-            m_pAnimD0->PlayAnimation(lbl_80196EC4);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strChainedStruggle))
+            m_pAnimD0->PlayAnimation(g_strChainedStruggle);
         break;
     case 0x12:
-        if (!m_pAnimD0->IsPlayingAnimation(lbl_801970A8))
-            m_pAnimD0->PlayAnimation(lbl_801970A8);
+        if (!m_pAnimD0->IsPlayingAnimation(g_strIdleLp))
+            m_pAnimD0->PlayAnimation(g_strIdleLp);
         break;
     default:
         ANTCharEntity::PlayStateAnimation(a_iUnk);
@@ -2489,17 +2489,17 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     case 1: {
         AToshiAnimationRef *pAnim;
         if (m_pChains != TNULL) {
-            pAnim = FindPlayingAnimation(this, lbl_80196EC0);
+            pAnim = FindPlayingAnimation(this, g_strChained);
             if (pAnim == TNULL)
-                pAnim = m_pAnimD0->PlayAnimation(lbl_80196EC0);
+                pAnim = m_pAnimD0->PlayAnimation(g_strChained);
         } else if (m_iHoldingProp == 1) {
             pAnim = FindPlayingAnimation(this, s_strAPlayerEntityPickupRun.m_oString);
             if (pAnim == TNULL)
                 pAnim = m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
         } else {
-            pAnim = FindPlayingAnimation(this, lbl_801971EC);
+            pAnim = FindPlayingAnimation(this, g_strRunLp);
             if (pAnim == TNULL)
-                pAnim = m_pAnimD0->PlayAnimation(lbl_801971EC);
+                pAnim = m_pAnimD0->PlayAnimation(g_strRunLp);
         }
         if (pAnim != TNULL) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
@@ -2510,17 +2510,17 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     case 0: {
         AToshiAnimationRef *pAnim;
         if (m_pChains != TNULL) {
-            pAnim = FindPlayingAnimation(this, lbl_80196EC0);
+            pAnim = FindPlayingAnimation(this, g_strChained);
             if (pAnim == TNULL)
-                pAnim = m_pAnimD0->PlayAnimation(lbl_80196EC0);
+                pAnim = m_pAnimD0->PlayAnimation(g_strChained);
         } else if (m_iHoldingProp == 1) {
             pAnim = FindPlayingAnimation(this, s_strAPlayerEntityPickupRun.m_oString);
             if (pAnim == TNULL)
                 pAnim = m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
         } else {
-            pAnim = FindPlayingAnimation(this, lbl_801972C4);
+            pAnim = FindPlayingAnimation(this, g_strWalkLp);
             if (pAnim == TNULL)
-                pAnim = m_pAnimD0->PlayAnimation(lbl_801972C4);
+                pAnim = m_pAnimD0->PlayAnimation(g_strWalkLp);
         }
         if (pAnim != TNULL) {
             TFLOAT fRatio = pMotor->GetCurrentSpeed() / pMotor->GetMaxSpeed();
@@ -2530,15 +2530,15 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
     case 2:
         if (m_pChains != TNULL) {
-            if (!m_pAnimD0->IsPlayingAnimation(lbl_80196EC0)) {
-                m_pAnimD0->PlayAnimation(lbl_80196EC0);
+            if (!m_pAnimD0->IsPlayingAnimation(g_strChained)) {
+                m_pAnimD0->PlayAnimation(g_strChained);
             }
         } else if (m_iHoldingProp == 1) {
             if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupIdle.m_oString)) {
                 m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
             }
         } else if (m_pAnimD0->m_oAnimations.GetMainAnimation() == TNULL) {
-            m_pAnimD0->PlayAnimation(lbl_801970A8);
+            m_pAnimD0->PlayAnimation(g_strIdleLp);
         }
         break;
     }
@@ -2618,7 +2618,7 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
         SetWeaponVisible(1);
         m_pLever = TNULL;
         bHandled = TTRUE;
-    } else if (pEntry->m_strName == lbl_80196EC4) {
+    } else if (pEntry->m_strName == g_strChainedStruggle) {
         SetState(2, -1.0f);
     }
 
@@ -2654,8 +2654,8 @@ void APlayerEntity::SetChains(AWalkerChains *a_pChains)
     StopAttack();
     m_pChains = a_pChains;
     if (a_pChains == TNULL) {
-        m_pAnimD0->StopAnimation(lbl_80196EC0);
-        m_pAnimD0->StopAnimation(lbl_80196EC4);
+        m_pAnimD0->StopAnimation(g_strChained);
+        m_pAnimD0->StopAnimation(g_strChainedStruggle);
         m_oComponents.GetMotor()->SetMovementLocked(0);
     }
 }

@@ -100,7 +100,7 @@ void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
         m_pEffect = TNULL;
     }
 
-    AParticleManager::ms_pSingleton->StartEffect(lbl_80197078, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(g_strHarvesterCannonExplosion, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 
     TVector4 vHit;
     TVector4 vNormal;
@@ -140,7 +140,7 @@ void AProjectileWaterCannon::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
     m_pEffect = static_cast<AParticleSystemGeneric *>(
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80197080, m_vPosition, vDirection, TTRUE));
+        AParticleManager::ms_pSingleton->StartEffect(g_strHarvesterWaterCannon, m_vPosition, vDirection, TTRUE));
 
     AModelInstance *pModel;
     AModelManager *pManager = lbl_801958A0;

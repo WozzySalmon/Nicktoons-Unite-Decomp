@@ -16,7 +16,7 @@
 #include "game/AEntityHash.h"
 
 // A pooled name (a TPString8Initialiser table fills it in).
-extern TPString8 lbl_80196F94;
+extern TPString8 g_strFlare;
 
 
 TDEFINE_CLASS(AProjectileFlareFalling, AProjectile, 0x10000, 16);
@@ -38,9 +38,9 @@ void AProjectileFlareFalling::FireFrom(const TVector4 &a_rUnk10, const TVector4 
 
     m_fTimeLeft = 4.0f;
     m_pFlameEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        g_strFlare, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pFlameEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(lbl_80196F94);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(g_strFlare);
         m_pFlame = (AParticle *)pObj->EmitOne();
         if (m_pFlame) {
             m_pFlame->m_vPosition = a_rUnk10;

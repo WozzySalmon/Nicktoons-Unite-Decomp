@@ -9,7 +9,7 @@
 #include "toshi/TString8.h"
 
 // The pooled-name global whose address AParticleManager::StartEffect receives.
-extern TPString8 lbl_80196E9C __asm__("lbl_80196E9C");
+extern TPString8 g_strBubbleTrail __asm__("g_strBubbleTrail");
 
 TDEFINE_CLASS(AWeaponBubbleWand, TObject, 0x10000, 4);
 
@@ -116,7 +116,7 @@ void AWeaponBubbleWand::SetVisible(TBOOL a_bUnk)
     if (a_bUnk) {
         if (!m_pEffect)
             m_pEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(
-                lbl_80196E9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 0));
+                g_strBubbleTrail, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 0));
     }
     else if (m_pEffect) {
         m_pEffect->StopEmitting(0, 1);

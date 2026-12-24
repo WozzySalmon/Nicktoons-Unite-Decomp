@@ -6,11 +6,11 @@
 // TRenderName.h (which AAnimatableObject.h includes), before the vtable.
 #include "toshi/TTextureFactory.h"
 
-extern TPString8 g_strMode __asm__("lbl_80196CF0");
-extern TPString8 g_strSprite __asm__("lbl_80196D80");
-extern TPString8 g_strStatic __asm__("lbl_80196D8C");
-extern TPString8 g_strBone __asm__("lbl_80196BD8");
-extern TPString8 g_strDoubleSided __asm__("lbl_80196C2C");
+extern TPString8 g_strMode __asm__("g_strMode");
+extern TPString8 g_strSprite __asm__("g_strStart");
+extern TPString8 g_strStatic __asm__("g_strStop");
+extern TPString8 g_strBone __asm__("g_strBoneName");
+extern TPString8 g_strDoubleSided __asm__("g_strEffect");
 
 TDEFINE_CLASS(AAnimationBreakpointParticles, AAnimationBreakpoint, 0x10000, 4);
 

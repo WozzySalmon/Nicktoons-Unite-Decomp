@@ -38,21 +38,21 @@
 #include "game/TModelSceneObjectView.h"
 
 extern TINT lbl_80195920 __asm__("lbl_80195920");
-extern TPString8 lbl_80196BC8 __asm__("lbl_80196BC8"); // "BlasterAttach"
-extern TPString8 lbl_80196BCC __asm__("lbl_80196BCC"); // "BlasterDetach"
-extern TPString8 lbl_80196C54 __asm__("lbl_80196C54"); // "FireBlaster"
-extern TPString8 lbl_801970C0 __asm__("lbl_801970C0");
-extern TPString8 lbl_801970C8 __asm__("lbl_801970C8");
-extern TPString8 lbl_801970F8 __asm__("lbl_801970F8");
-extern TPString8 lbl_80196F48 __asm__("lbl_80196F48");
-extern TPString8 lbl_801970CC __asm__("lbl_801970CC"); // "jumpDown"
-extern TPString8 lbl_801970D4 __asm__("lbl_801970D4"); // "jumpDown_STATIC"
-extern TPString8 lbl_801970D8 __asm__("lbl_801970D8"); // "jumpEnd"
-extern TPString8 lbl_801970E0 __asm__("lbl_801970E0"); // "jumpEnd_STATIC"
-extern TPString8 lbl_801970E4 __asm__("lbl_801970E4"); // "jumpStart"
-extern TPString8 lbl_801970E8 __asm__("lbl_801970E8"); // "jumpStart_STATIC"
-extern TPString8 lbl_801970EC __asm__("lbl_801970EC"); // "jumpUp"
-extern TPString8 lbl_801970F4 __asm__("lbl_801970F4"); // "jumpUp_STATIC"
+extern TPString8 g_strBlasterAttach __asm__("g_strBlasterAttach"); // "BlasterAttach"
+extern TPString8 g_strBlasterDetach __asm__("g_strBlasterDetach"); // "BlasterDetach"
+extern TPString8 g_strFireBlaster __asm__("g_strFireBlaster"); // "FireBlaster"
+extern TPString8 g_strJimmy __asm__("g_strJimmy");
+extern TPString8 g_strJimmycs __asm__("g_strJimmycs");
+extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
+extern TPString8 g_strDustRing __asm__("g_strDustRing");
+extern TPString8 g_strJumpDown __asm__("g_strJumpDown"); // "jumpDown"
+extern TPString8 g_strJumpDownSTATIC __asm__("g_strJumpDownSTATIC"); // "jumpDown_STATIC"
+extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd"); // "jumpEnd"
+extern TPString8 g_strJumpEndSTATIC __asm__("g_strJumpEndSTATIC"); // "jumpEnd_STATIC"
+extern TPString8 g_strJumpStart __asm__("g_strJumpStart"); // "jumpStart"
+extern TPString8 g_strJumpStartSTATIC __asm__("g_strJumpStartSTATIC"); // "jumpStart_STATIC"
+extern TPString8 g_strJumpUp __asm__("g_strJumpUp"); // "jumpUp"
+extern TPString8 g_strJumpUpSTATIC __asm__("g_strJumpUpSTATIC"); // "jumpUp_STATIC"
 TBOOL IsMoveState(TINT a_iIndex);
 
 TDEFINE_CLASS(AJimmy, APlayerEntity, 0x10000, 16);
@@ -124,7 +124,7 @@ struct TJimmyColour {
 };
 
 AJimmy::AJimmy()
-    : APlayerEntity(0, lbl_80195920 ? lbl_801970C8 : lbl_801970C0)
+    : APlayerEntity(0, lbl_80195920 ? g_strJimmycs : g_strJimmy)
     , m_iHandBone(-1)
     , m_iHeadBone(-1)
     , m_pShrinkGun(TNULL)
@@ -154,7 +154,7 @@ AJimmy::AJimmy()
     m_pQuarterBackGear->SetOwner(this);
     m_iHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
     m_iHeadBone = m_pAnimD0->GetModelRef()->GetBone(TString8("c_head"));
-    m_pRibbonEffect = new AMissileEffect(this, 0x28, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
+    m_pRibbonEffect = new AMissileEffect(this, 0x28, &g_strJumpSlam, &g_strDustRing, -0xB1, 1.0f);
     m_pPlayerDizzyStars = new ADizzyStars(this, -0.6f);
     m_pShield = new AShieldJimmy(this, 1.0f);
     AJimmy::SetWeapon(0);
@@ -214,14 +214,14 @@ void AJimmy::CheckLanding()
         m_oComponents.m_pMotor->GetVelocity(vVelocity);
         if (m_oComponents.m_pMotor->FindGroundContact(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->IsOnGround() != 0) {
             if (vVelocity.y >= 0.0f) {
-                m_pAnimD0->StopAnimation(lbl_801970E4);
-                m_pAnimD0->StopAnimation(lbl_801970EC);
-                m_pAnimD0->StopAnimation(lbl_801970CC);
-                m_pAnimD0->StopAnimation(lbl_801970D8);
-                m_pAnimD0->StopAnimation(lbl_801970E8);
-                m_pAnimD0->StopAnimation(lbl_801970F4);
-                m_pAnimD0->StopAnimation(lbl_801970D4);
-                m_pAnimD0->StopAnimation(lbl_801970E0);
+                m_pAnimD0->StopAnimation(g_strJumpStart);
+                m_pAnimD0->StopAnimation(g_strJumpUp);
+                m_pAnimD0->StopAnimation(g_strJumpDown);
+                m_pAnimD0->StopAnimation(g_strJumpEnd);
+                m_pAnimD0->StopAnimation(g_strJumpStartSTATIC);
+                m_pAnimD0->StopAnimation(g_strJumpUpSTATIC);
+                m_pAnimD0->StopAnimation(g_strJumpDownSTATIC);
+                m_pAnimD0->StopAnimation(g_strJumpEndSTATIC);
                 SetState(0x17, -1.0f);
             }
         }
@@ -373,13 +373,13 @@ void AJimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
     TBOOL bHandled = TFALSE;
 
     if (pFrame->GetClass() == pClass) {
-        if (pFrame->m_strName == lbl_80196BC8) {
+        if (pFrame->m_strName == g_strBlasterAttach) {
             UpdateWeaponAttachments();
             bHandled = TTRUE;
-        } else if (pFrame->m_strName == lbl_80196BCC) {
+        } else if (pFrame->m_strName == g_strBlasterDetach) {
             bHandled = TTRUE;
             SetWeapon(-1);
-        } else if (pFrame->m_strName == lbl_80196C54) {
+        } else if (pFrame->m_strName == g_strFireBlaster) {
             if (m_pAirBlaster == m_pWeaponInUse) {
                 TMatrix44 oMatrix;
                 TVector4 vPos;
@@ -429,7 +429,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     TBOOL bHandled = TTRUE;
 
     if (GetState() == 0x17) {
-        if (pFrame->m_strName == lbl_801970E0) {
+        if (pFrame->m_strName == g_strJumpEndSTATIC) {
             ReturnToIdle(1);
             AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
             if (pAnim != TNULL) {
@@ -437,7 +437,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 PlayWeaponAnimation(2, 1.0f);
                 pAnim->m_pSkeleton->UpdateState();
             }
-        } else if (pFrame->m_strName == lbl_801970D8) {
+        } else if (pFrame->m_strName == g_strJumpEnd) {
             SetState(1, -1.0f);
             AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
             if (pAnim != TNULL) {

@@ -8,7 +8,7 @@
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TMemory.h"
 
-extern TPString8 lbl_80197148 __asm__("lbl_80197148");
+extern TPString8 g_strPhaseGlow __asm__("g_strPhaseGlow");
 
 AFollowerEffectManager::AFollowerEffectManager()
     : AFollowerEffectManagerSingleton(this)
@@ -23,9 +23,9 @@ AEntityFollowParticle *AFollowerEffectManager::AddFollower(ANTWorldEntity *a_pEn
         pFollower = FindFreeFollower();
         if (pFollower != TNULL) {
             if (m_pEmitter == TNULL) {
-                AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80197148, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(g_strPhaseGlow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem)
-                    m_pEmitter = pSystem->GetEmitter(lbl_80197148);
+                    m_pEmitter = pSystem->GetEmitter(g_strPhaseGlow);
             }
             if (m_pEmitter != TNULL) {
                 AParticle *pParticle = m_pEmitter->EmitOne();

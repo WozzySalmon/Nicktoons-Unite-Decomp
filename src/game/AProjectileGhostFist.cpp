@@ -8,8 +8,8 @@
 #include "game/AProjectileGhostFist.h"
 
 // The two 4-byte objects the effect creators take as TPString8 names.
-extern TPString8 lbl_80197050 __asm__("lbl_80197050");
-extern TPString8 lbl_80197054 __asm__("lbl_80197054");
+extern TPString8 g_strGhostfistStartrail __asm__("g_strGhostfistStartrail");
+extern TPString8 g_strGhostfistStartrailcharged __asm__("g_strGhostfistStartrailcharged");
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
@@ -90,11 +90,11 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
     }
     AParticleSystemGeneric *pSystem;
     if (a_iUnk2 == 0)
-        pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80197050, m_vVictimPosition, TVector4::VEC_NEGY, TTRUE);
+        pSystem = AParticleManager::ms_pSingleton->StartEffect(g_strGhostfistStartrail, m_vVictimPosition, TVector4::VEC_NEGY, TTRUE);
     else
-        pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80197054, m_vVictimPosition, TVector4::VEC_NEGY, TTRUE);
+        pSystem = AParticleManager::ms_pSingleton->StartEffect(g_strGhostfistStartrailcharged, m_vVictimPosition, TVector4::VEC_NEGY, TTRUE);
     if (pSystem)
-        m_pEffect = pSystem->GetEmitter(lbl_80197050);
+        m_pEffect = pSystem->GetEmitter(g_strGhostfistStartrail);
 }
 
 // A particle's position through a setter (the name is a guess).

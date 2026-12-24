@@ -10,9 +10,9 @@
 #include "game/ANamedAnimationSet.h"
 
 // The pooled strings this unit reads (filled in by TPString8Initialiser).
-extern TPString8 g_strName __asm__("lbl_80196CFC");
-extern TPString8 lbl_80196D00;
-extern TPString8 lbl_80197140;
+extern TPString8 g_strName __asm__("g_strName");
+extern TPString8 g_strPooledNamedAnimation;
+extern TPString8 g_strNull;
 extern T2GlobalAllocator lbl_80197624;
 
 static inline T2Allocator *DefaultAllocator()
@@ -79,12 +79,12 @@ TBOOL ANamedAnimationSet::Create(const PProperties *a_pProperties, TSkeleton *a_
         ANamedAnimation oUnused(m_pAllocator);
         pNull = new ANamedAnimation(m_pAllocator);
         pNull->CreateNull();
-        m_oMap.Insert(lbl_80197140, pNull);
+        m_oMap.Insert(g_strNull, pNull);
     }
 
     TQList<PProperty>::Iterator it(a_pProperties->m_llProperties.Begin());
     PProperties *pValue;
-    while ((pValue = a_pProperties->GetNextProperties(lbl_80196D00, (void **)&it)) != TNULL)
+    while ((pValue = a_pProperties->GetNextProperties(g_strPooledNamedAnimation, (void **)&it)) != TNULL)
         CreateAnimation(pValue, a_pSkeleton);
 
     return TTRUE;
@@ -108,7 +108,7 @@ TBOOL ANamedAnimationSet::CreateAnimation(const PProperties *a_pProperties, TSke
 
 ANamedAnimation *ANamedAnimationSet::GetNullAnimation()
 {
-    return GetAnimation(lbl_80197140);
+    return GetAnimation(g_strNull);
 }
 
 ANamedAnimation *ANamedAnimationSet::GetAnimation(const TPString8 &a_rName)

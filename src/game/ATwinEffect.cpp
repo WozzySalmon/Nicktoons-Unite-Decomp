@@ -26,19 +26,19 @@
 #include "game/ACollisionHitView.h"
 
 extern T2GlobalAllocator lbl_80197624;
-extern TPString8 lbl_80196FAC __asm__("lbl_80196FAC");
-extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
-extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
-extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
-extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
+extern TPString8 g_strFlashPickupCommon __asm__("g_strFlashPickupCommon");
+extern TPString8 g_strFlashPickupHealth __asm__("g_strFlashPickupHealth");
+extern TPString8 g_strFlashPickupMisc __asm__("g_strFlashPickupMisc");
+extern TPString8 g_strFlashPickupPower __asm__("g_strFlashPickupPower");
+extern TPString8 g_strFlashPickupToken __asm__("g_strFlashPickupToken");
 extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 extern const TFLOAT lbl_8009AC5C;
-extern TPString8 lbl_80197118 __asm__("lbl_80197118");
-extern TPString8 lbl_80197184 __asm__("lbl_80197184");
-extern TPString8 lbl_80197188 __asm__("lbl_80197188");
-extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
-extern TPString8 lbl_80197190 __asm__("lbl_80197190");
-extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
+extern TPString8 g_strLaserExplosion __asm__("g_strLaserExplosion");
+extern TPString8 g_strPlanktonLaserBubbles __asm__("g_strPlanktonLaserBubbles");
+extern TPString8 g_strPlanktonLaserExplosion __asm__("g_strPlanktonLaserExplosion");
+extern TPString8 g_strPlanktonLaserFlash __asm__("g_strPlanktonLaserFlash");
+extern TPString8 g_strPlanktonLaserGround __asm__("g_strPlanktonLaserGround");
+extern TPString8 g_strSelection __asm__("g_strSelection");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
@@ -58,7 +58,7 @@ ATwinEffect::ATwinEffect(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName)
     , m_pSystem(TNULL)
     , m_pSystem2(TNULL)
     , m_oName1(a_rName)
-    , m_oName2(lbl_80197118)
+    , m_oName2(g_strLaserExplosion)
 {
 }
 
@@ -71,7 +71,7 @@ ATwinEffect::ATwinEffect()
 
 void ATwinEffect::Set(const TPString8 &a_rName1, TFLOAT a_fMin, TFLOAT a_fMax)
 {
-    Set(a_rName1, lbl_80197118, a_fMin, a_fMax);
+    Set(a_rName1, g_strLaserExplosion, a_fMin, a_fMax);
 }
 
 void ATwinEffect::Set(const TPString8 &a_rName1, const TPString8 &a_rName2, TFLOAT a_fMin, TFLOAT a_fMax)

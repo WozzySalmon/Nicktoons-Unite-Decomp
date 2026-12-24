@@ -12,8 +12,8 @@
 #include "toshi/PPropertyReader.h"
 
 // Pooled strings (TPString8Initialiser tables fill them in).
-extern TPString8 g_strMaxSpeed __asm__("lbl_80196CE0");
-extern TPString8 g_strRate __asm__("lbl_80196D50");
+extern TPString8 g_strMaxSpeed __asm__("g_strMaxSpeed");
+extern TPString8 g_strRate __asm__("g_strRate");
 
 TDEFINE_CLASS(AParticleDrag, AParticleAffector, 0x10000, 4);
 

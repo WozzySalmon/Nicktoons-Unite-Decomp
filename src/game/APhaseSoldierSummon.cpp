@@ -20,17 +20,17 @@
 #include "toshi/TString8.h"
 #include "toshi/TTextureFactory.h"
 
-extern TPString8 lbl_8019701C __asm__("lbl_8019701C");
-extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
-extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
-extern TPString8 lbl_80197154 __asm__("lbl_80197154");
-extern TPString8 lbl_80197158 __asm__("lbl_80197158");
+extern TPString8 g_strFxPhasesoldiercharge __asm__("g_strFxPhasesoldiercharge");
+extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
+extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
+extern TPString8 g_strPhaseSoldierSummon __asm__("g_strPhaseSoldierSummon");
+extern TPString8 g_strPhaseSoldierSummonChargeup __asm__("g_strPhaseSoldierSummonChargeup");
 extern T2GlobalAllocator lbl_80197624;
 
 TDEFINE_CLASS_NORUNTIME(APhaseSoldierSummon, ANTWorldEntityAnimated, 0x10000, 1);
 
 APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
-    : ANTWorldEntityAnimated(lbl_8019701C), m_iPhase(0), m_fTime(0.0f), m_pSoldier(a_pOwner),
+    : ANTWorldEntityAnimated(g_strFxPhasesoldiercharge), m_iPhase(0), m_fTime(0.0f), m_pSoldier(a_pOwner),
       m_oGroundParticle(AGameplayData::ms_pSingleton->m_pEffects->m_fPhaseRingSize, TVector4(1.0f, 0.0f, 0.804f, 1.0f), 0.0f),
       m_pEffect1(TNULL), m_pEffect2(TNULL), m_pEffect3(TNULL)
 {
@@ -69,27 +69,27 @@ void APhaseSoldierSummon::CreateAnimations()
     m_pSummonAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pSummonAnimation->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    m_pSummonAnimation->Create(&g_strAnimLoop, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pSummonAnimation);
 }
 
 void APhaseSoldierSummon::StartSummon()
 {
-    m_pAnimD0->PlayAnimation(lbl_80196E60);
+    m_pAnimD0->PlayAnimation(g_strAnimLoop);
     if (m_iPhase == 0) {
         m_iPhase = 1;
         m_fTime = AGameplayData::ms_pSingleton->m_pEffects->m_fPhaseStartTime;
         SetEffectOpacity(0.0f);
         SetVisible(1);
-        m_pEffect2 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197154, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
-        m_pEffect1 = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        m_pEffect2 = AParticleManager::ms_pSingleton->StartEffect(g_strPhaseSoldierSummon, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        m_pEffect1 = AParticleManager::ms_pSingleton->StartEffect(g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (m_pEffect1) {
-            AParticle *pParticle = ((AParticleSystemGeneric *)m_pEffect1)->GetEmitter(lbl_80196F40)->EmitOne();
+            AParticle *pParticle = ((AParticleSystemGeneric *)m_pEffect1)->GetEmitter(g_strDropglowMegahealth)->EmitOne();
             m_oGroundParticle.SetParticle(pParticle);
         }
         SetPosition(m_pSoldier->m_vTranslation);
     }
-    m_pEffect3 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197158, m_vTranslation,
+    m_pEffect3 = AParticleManager::ms_pSingleton->StartEffect(g_strPhaseSoldierSummonChargeup, m_vTranslation,
                                                           TVector4::VEC_NEGY, 1);
 }
 

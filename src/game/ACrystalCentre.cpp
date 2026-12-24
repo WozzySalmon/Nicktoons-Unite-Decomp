@@ -13,7 +13,7 @@
 #include "toshi/TMath.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
-extern TPString8 lbl_80196FFC __asm__("lbl_80196FFC");
+extern TPString8 g_strFreezeDecalCentre __asm__("g_strFreezeDecalCentre");
 extern const TFLOAT lbl_80198460 __asm__("lbl_80198460");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
@@ -43,9 +43,9 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
     ACrystalIce::Spawn(a_rUnk1, a_rUnk2);
 
     AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196FFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        g_strFreezeDecalCentre, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != 0) {
-        m_pEmitter = pEffect->GetEmitter(lbl_80196FFC);
+        m_pEmitter = pEffect->GetEmitter(g_strFreezeDecalCentre);
         AParticle *pObj = m_pEmitter->EmitOne();
         if (pObj != 0) {
             TVector4 v = a_rUnk1;

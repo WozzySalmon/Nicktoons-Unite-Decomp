@@ -10,9 +10,9 @@
 #include "game/AToshiAnimationRef.h"
 #include "toshi/TStringManager.h"
 
-extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
+extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
 
-extern TPString8 lbl_80197034 __asm__("lbl_80197034");
+extern TPString8 g_strFxWalkershield __asm__("g_strFxWalkershield");
 
 // .sdata2 float 0.5 (followed by 1.0, 1.65 and 0.33 that no code reads).
 extern const TFLOAT lbl_80198450 __asm__("lbl_80198450");
@@ -23,12 +23,12 @@ TDEFINE_CLASS_NORUNTIME(AWalkerShield, ANTWorldEntityAnimated, 0x10000, 1);
 // AWalkerShield.
 
 AWalkerShield::AWalkerShield()
-    : ANTWorldEntityAnimated(lbl_80197034), m_iShieldState(0), m_oModel15C(TNULL),
+    : ANTWorldEntityAnimated(g_strFxWalkershield), m_iShieldState(0), m_oModel15C(TNULL),
       m_oValue160(0.33f, 0.0f), m_oModel178(TNULL), m_iSound1B0(-1)
 {
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
     BuildAnimation();
-    m_pAnimD0->PlayAnimation(lbl_80196E60)->SetSpeed(2.0f);
+    m_pAnimD0->PlayAnimation(g_strAnimLoop)->SetSpeed(2.0f);
 
     m_oModel15C = lbl_801958A0->CreateInstance(TString8("fx_walkershieldadd", TNULL));
     m_oModel15C->SetBlendModeByClass();
@@ -72,7 +72,7 @@ void AWalkerShield::BuildAnimation()
     m_pAnimation154 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnimation154->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnimation154->Create(&g_strAnimLoop, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation154);
 }
 

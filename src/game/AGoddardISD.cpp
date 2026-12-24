@@ -29,8 +29,8 @@
 // Functions of units that are still the original's code.
 TINT IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
 
-extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
-extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
+extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
 
 // The pooled names built by the static initialiser, in the original's order.
 static TPString8Static s_strGoddardisd("goddardisd");
@@ -152,7 +152,7 @@ void AGoddardISD::OnDeath()
     SetHoverSound(0);
     SetStunEffect(0);
     AExplosionManager::GetSingleton()->StartExplosion(GetCentre(),
-        lbl_80196F18, lbl_80196F14,
+        g_strDdtrooperExplodeLight, g_strDdtrooperExplodeDark,
         TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
         TVector4(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f), 1, 0.75f);
     AEnemy::OnDeath();

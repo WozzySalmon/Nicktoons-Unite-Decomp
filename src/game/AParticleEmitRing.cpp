@@ -14,7 +14,7 @@
 #include "game/ARandom.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
-extern TPString8 g_strRadius __asm__("lbl_80196D4C");
+extern TPString8 g_strRadius __asm__("g_strRadius");
 
 // 2 * PI, in .sdata2.
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");

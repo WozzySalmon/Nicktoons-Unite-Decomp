@@ -46,7 +46,7 @@
 
 
 // Other units' functions, with their addresses as names.
-extern TPString8 s_strUnk80196B8C __asm__("lbl_80196B8C");
+extern TPString8 s_strUnk80196B8C __asm__("g_strANickToonsIngameState");
 extern TINT lbl_80195F34;
 extern TINT lbl_80195DE4;
 

@@ -14,7 +14,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/APropSwitchSlam.h"
 
-extern TPString8 lbl_80196C88;
+extern TPString8 g_strHit;
 extern T2GlobalAllocator lbl_80197624;
 
 TDEFINE_CLASS(APropSwitchSlam, APropSwitch, 0x10000, 16);
@@ -48,7 +48,7 @@ void APropSwitchSlam::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
     case 0x2A:
     case 0x2B:
         if (m_pSlamAnimation)
-            m_pAnimD0->PlayAnimation(lbl_80196C88);
+            m_pAnimD0->PlayAnimation(g_strHit);
         APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
         m_iSwitched = 1;
         break;
@@ -62,7 +62,7 @@ void APropSwitchSlam::PostCreate()
     m_pSlamAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pSlamAnimation->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pSlamAnimation->Create(&g_strHit, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pSlamAnimation);
     } else {
         if (m_pSlamAnimation)

@@ -23,7 +23,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 
-extern const TPString8 lbl_80197044 __asm__("lbl_80197044");
+extern const TPString8 g_strGhostDeath __asm__("g_strGhostDeath");
 
 // The schedules' task tables have external linkage and are first declared
 // without a size: InitialiseClass reaches the 8-byte one (in .sdata2) with
@@ -358,7 +358,7 @@ void AGhostSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
             TINT iBone = refModel->GetBone(TString8("c_tail6"));
             TMatrix44 mBone;
             refModel->GetBoneMatrix(iBone, mBone);
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80197044, mBone.GetTranslation(), TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strGhostDeath, mBone.GetTranslation(), TVector4::VEC_NEGY, TTRUE);
         }
         break;
     }

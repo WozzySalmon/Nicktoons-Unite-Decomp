@@ -14,7 +14,7 @@
 #include "toshi/TRandom.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
-extern TPString8 g_strConeHalfAngle __asm__("lbl_80196BFC");
+extern TPString8 g_strConeHalfAngle __asm__("g_strConeHalfAngle");
 
 // Globals built by other units.
 extern const TVector4 g_vUnk800E8A70 __asm__("s_oCameraDirection");

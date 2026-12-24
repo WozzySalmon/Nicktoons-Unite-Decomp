@@ -12,9 +12,9 @@
 #include "game/ARandom.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strRadius __asm__("lbl_80196D4C");
-extern TPString8 g_strInwardVelocity __asm__("lbl_80196CB4");
-extern TPString8 g_strInheritDir __asm__("lbl_80196C9C");
+extern TPString8 g_strRadius __asm__("g_strRadius");
+extern TPString8 g_strInwardVelocity __asm__("g_strInwardVelocity");
+extern TPString8 g_strInheritDir __asm__("g_strInheritDir");
 
 TDEFINE_CLASS(AParticleEmitSphere, AParticleEmitStrategy, 0x10000, 4);
 

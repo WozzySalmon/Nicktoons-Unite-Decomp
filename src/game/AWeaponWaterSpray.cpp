@@ -22,8 +22,8 @@ static TSTRIPPED const TCHAR *AWeaponWaterSpray_StrippedString()
     return "ParticleSystemType";
 }
 
-extern TPString8 lbl_8019713C __asm__("lbl_8019713C");
-extern TPString8 lbl_801972EC __asm__("lbl_801972EC");
+extern TPString8 g_strMouthSpray __asm__("g_strMouthSpray");
+extern TPString8 g_strWaterSpray __asm__("g_strWaterSpray");
 extern const TFLOAT lbl_80198124 __asm__("lbl_80198124");
 
 TINT GetWeaponSlotOf(TINT a_iValue)
@@ -80,11 +80,11 @@ void AWeaponWaterSpray::StartFiring(TBOOL a_bUnk)
 {
     m_iState = 1;
     m_iCycle = -1;
-    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_801972EC, TVector4::VEC_ZERO,
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strWaterSpray, TVector4::VEC_ZERO,
                                                          TVector4::VEC_NEGY, 1);
     if (pEffect) {
         AParticleSystemGeneric *pObject = (AParticleSystemGeneric *)pEffect;
-        m_pEmitter = pObject->GetEmitter(lbl_801972EC);
+        m_pEmitter = pObject->GetEmitter(g_strWaterSpray);
     }
 }
 
@@ -113,7 +113,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
         TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f;
         FireDrop(oMatrix, vDirection, 1, TVector4::VEC_ZERO);
         if (m_iCycle == 0) {
-            AParticleManager::ms_pSingleton->StartEffect(lbl_8019713C, oMatrix.GetTranslation(),
+            AParticleManager::ms_pSingleton->StartEffect(g_strMouthSpray, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
         m_qRotation.MatToQuat(oMatrix);
@@ -158,7 +158,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
         oRotation.GetTranslation() += vJitter;
         FireDrop(oRotation, vVelocity, i, vJitter * -6.67f);
         if (m_iCycle == 0) {
-            AParticleManager::ms_pSingleton->StartEffect(lbl_8019713C, oMatrix.GetTranslation(),
+            AParticleManager::ms_pSingleton->StartEffect(g_strMouthSpray, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
     }

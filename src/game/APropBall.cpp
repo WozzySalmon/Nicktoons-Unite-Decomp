@@ -13,7 +13,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/AModelManager.h"
 
-extern TPString8 g_strUnk80196BE4 __asm__("lbl_80196BE4");
+extern TPString8 g_strUnk80196BE4 __asm__("g_strBubbleBomb");
 extern AAnimatableObjectManagerView *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern TINT lbl_80197CFC __asm__("lbl_80197CFC");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");

@@ -11,7 +11,7 @@
 TDEFINE_CLASS_NORUNTIME(AShieldDoomsday, AShield, 0x10000, 1);
 
 AShieldDoomsday::AShieldDoomsday(void *a_pUnk)
-    : AShield(lbl_80197030, TString8("fx_vladshieldglow", TNULL), a_pUnk, 1.25f)
+    : AShield(g_strFxVladshield, TString8("fx_vladshieldglow", TNULL), a_pUnk, 1.25f)
 {
     AShieldEffect **pp = m_apEffects;
     for (TINT i = 3; i != 0; i--) {

@@ -7,10 +7,10 @@
 #include "toshi/TEvent.h"
 #include "game/AAnimationEventsView.h"
 
-extern TPString8 g_strSplashShieldImpact __asm__("lbl_80197250");
-extern TPString8 g_strAnimMove __asm__("lbl_80196E68");
-extern TPString8 g_strStartFiring __asm__("lbl_80196D84");
-extern TPString8 g_strStopFiring __asm__("lbl_80196D90");
+extern TPString8 g_strSplashShieldImpact __asm__("g_strSprinkler");
+extern TPString8 g_strAnimMove __asm__("g_strAnimMove");
+extern TPString8 g_strStartFiring __asm__("g_strStartFiring");
+extern TPString8 g_strStopFiring __asm__("g_strStopFiring");
 
 // A sprinkler prop (0x190 bytes, alignment 16): a world prop with a water
 // spray weapon. It plays "anim_move" while spraying and listens to animation

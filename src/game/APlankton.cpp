@@ -76,9 +76,9 @@ TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 
 extern AGameStateController *lbl_80195650 __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
-extern TPString8 lbl_80196FE0 __asm__("lbl_80196FE0");
-extern TPString8 lbl_80196FE4 __asm__("lbl_80196FE4");
-extern TPString8 lbl_8019707C __asm__("lbl_8019707C");
+extern TPString8 g_strFleabotbossDustJumpdown __asm__("g_strFleabotbossDustJumpdown");
+extern TPString8 g_strFleabotbossDustJumpup __asm__("g_strFleabotbossDustJumpup");
+extern TPString8 g_strHarvesterCraterBubbles __asm__("g_strHarvesterCraterBubbles");
 extern TFLOAT lbl_801973EC __asm__("lbl_801973EC");
 extern TINT lbl_801973F0 __asm__("lbl_801973F0");
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
@@ -277,7 +277,7 @@ void APlankton::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     case 0x14:
     case 0x74:
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE4, rcPosition, TVector4::VEC_NEGY, TTRUE);
+        AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossDustJumpup, rcPosition, TVector4::VEC_NEGY, TTRUE);
         break;
     case 0x75:
         StopBeams();
@@ -505,7 +505,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
     }
     case 0x78:
         if (MoveToDestination(a_fDeltaTime))
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossDustJumpdown, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         break;
     case 0x68:
         m_fUnk4F8 -= a_fDeltaTime;
@@ -572,7 +572,7 @@ void APlankton::UpdateStateAnimation(TFLOAT a_fDeltaTime)
             if (!m_apBubbles[i]) {
                 TMatrix44 oMatrix;
                 GetAnimatable()->GetModelRef()->GetBoneMatrix(m_aiMouthBones[i], oMatrix);
-                m_apBubbles[i] = AParticleManager::ms_pSingleton->StartEffect(lbl_8019707C, oMatrix.GetTranslation(),
+                m_apBubbles[i] = AParticleManager::ms_pSingleton->StartEffect(g_strHarvesterCraterBubbles, oMatrix.GetTranslation(),
                                                                          TVector4::VEC_NEGY, TTRUE);
             }
         }
@@ -648,7 +648,7 @@ void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void 
             SayMaybe(0x261, AVoiceData::ms_pSingleton->m_pPlankton->m_iUnk10);
     } else if (pFrame->m_strName == s_strPlanktonFleeLand.m_oString) {
         ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+        AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossDustJumpup, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         if (m_iMoveState == 2)
             OnSlamLanded();
     } else if (pFrame->m_strName == s_strPlanktonBubbleBlow.m_oString) {
@@ -664,7 +664,7 @@ void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void 
 void APlankton::OnSlamLanded()
 {
     ANTCharEntity *pChar = this;
-    AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossDustJumpdown, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
     for (TINT i = 0; i < 2; i++) {
         if (!m_aShockwaves[i].IsActive()) {
             m_aShockwaves[i].Start(m_vTranslation, pChar->m_pCollision, pChar);

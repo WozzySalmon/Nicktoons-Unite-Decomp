@@ -19,7 +19,7 @@
 TDEFINE_CLASS_NORUNTIME(AShieldVlad, AShield, 0x10000, 1);
 
 AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
-    : AShield(lbl_80197030, TString8("fx_vladshieldglow", TNULL), (void *)a_iUnk, a_fUnk)
+    : AShield(g_strFxVladshield, TString8("fx_vladshieldglow", TNULL), (void *)a_iUnk, a_fUnk)
 {
     AShieldGhostEffect *pGhost0 = m_aGhostEffects;
     AShieldGhostEffect *pGhost1 = m_aGhostEffects + 1;

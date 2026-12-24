@@ -30,7 +30,7 @@ public:
     TBOOL Update(TFLOAT a_fDeltaTime);
 
     // The pooled "dust_ring" (game/APooledStrings.cpp).
-    static TPString8 ms_strDustRing __asm__("lbl_80196F48");
+    static TPString8 ms_strDustRing __asm__("g_strDustRing");
 
     void *m_pOwner;          // 0x00: the owner
     TINT m_iAttackType;           // 0x04

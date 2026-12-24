@@ -23,7 +23,7 @@
 TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
 TBOOL IsEnemyAttack(TINT a_iUnk) __asm__("IsEnemyAttack__Fi");
 
-extern TPString8 lbl_80196E60;
+extern TPString8 g_strAnimLoop;
 extern T2GlobalAllocator lbl_80197624;
 extern const TFLOAT lbl_80198388;
 extern const TFLOAT lbl_80198398;
@@ -95,7 +95,7 @@ void AShield::CreateAnimations()
     m_pAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnimation->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnimation->Create(&g_strAnimLoop, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation);
 }
 
@@ -107,7 +107,7 @@ void AShield::SetHalfSize(const TVector4 &a_rcColour)
 
 void AShield::Raise()
 {
-    m_pAnimD0->PlayAnimation(lbl_80196E60);
+    m_pAnimD0->PlayAnimation(g_strAnimLoop);
     m_iShieldUp = 1;
     SetVisible(1);
     m_pCollision->m_iFlags = 0x20;

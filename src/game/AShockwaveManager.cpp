@@ -13,9 +13,9 @@
 #include "game/AAnimationBreakpointParticles.h"
 
 // The pooled names of the three kinds of shockwave (game/APooledStrings.cpp).
-extern TPString8 lbl_80197210; // "shockwave"
-extern TPString8 lbl_80197214; // "shockwave_fleabot"
-extern TPString8 lbl_80197218; // "shockwave_phase_sholdier"
+extern TPString8 g_strShockwave; // "shockwave"
+extern TPString8 g_strShockwaveFleabot; // "shockwave_fleabot"
+extern TPString8 g_strShockwavePhaseSholdier; // "shockwave_phase_sholdier"
 
 template <> AShockwaveManager *TSingleton<AShockwaveManager>::ms_pSingleton = TNULL;
 
@@ -29,7 +29,7 @@ void AShockwaveManager::StartShockwave(ANTCharEntity *a_pEntity, TINT a_iUnk, TV
                                TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
     if (m_apEmitters[a_iKind] == TNULL) {
-        TPString8 aNames[NUM_KINDS] = { lbl_80197210, lbl_80197218, lbl_80197214 };
+        TPString8 aNames[NUM_KINDS] = { g_strShockwave, g_strShockwavePhaseSholdier, g_strShockwaveFleabot };
         AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
             aNames[a_iKind], TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)

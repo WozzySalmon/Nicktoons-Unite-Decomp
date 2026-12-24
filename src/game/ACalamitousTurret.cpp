@@ -12,8 +12,8 @@
 #include "toshi/TPString8.h"
 
 extern T2GlobalAllocator lbl_80197624;
-extern TPString8 lbl_80196C68;
-extern TPString8 lbl_80196D78;
+extern TPString8 g_strFlinch;
+extern TPString8 g_strSpin;
 
 TDEFINE_CLASS(ACalamitousTurret, ANTWorldEntityAnimated, 0x10000, 16);
 
@@ -53,7 +53,7 @@ static inline void CopyVector(TVector4 &a_rOut, TVector4 a_vValue)
 void ACalamitousTurret::PlayHitAnimation()
 {
     if (m_iUnk15C == 0) {
-        m_pAnimD0->PlayAnimation(lbl_80196C68);
+        m_pAnimD0->PlayAnimation(g_strFlinch);
         CopyVector(m_pAnimD0->GetModelRef()->m_vUnk50, TVector4(1.0f, -1.0f, -1.0f, 1.0f));
         m_fHitTime = 0.2f;
     }
@@ -62,7 +62,7 @@ void ACalamitousTurret::PlayHitAnimation()
 void ACalamitousTurret::PlayDestroyedAnimation()
 {
     if (m_iUnk15C == 0) {
-        m_pAnimD0->PlayAnimation(lbl_80196D78);
+        m_pAnimD0->PlayAnimation(g_strSpin);
         m_iUnk15C = 1;
     }
 }
@@ -74,13 +74,13 @@ void ACalamitousTurret::CreateAnimations()
     m_pUnk150 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 0;
-    m_pUnk150->Create(&lbl_80196C68, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    m_pUnk150->Create(&g_strFlinch, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk150);
 
     ANamedAnimation *pSecond = new ANamedAnimation(&lbl_80197624);
     oVec.m_iUnk10 = 1;
     m_pUnk154 = pSecond;
-    pSecond->Create(&lbl_80196D78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    pSecond->Create(&g_strSpin, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk154);
 }
 

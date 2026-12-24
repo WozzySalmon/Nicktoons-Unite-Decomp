@@ -13,9 +13,9 @@
 #include "game/ATimmyWeapon.h"
 #include "game/APropSwitchPressure.h"
 
-extern TPString8 lbl_80196E6C;
-extern TPString8 lbl_80196E70;
-extern TINT lbl_8019727C;
+extern TPString8 g_strAnimOff;
+extern TPString8 g_strAnimOn;
+extern TINT g_strSwitch;
 extern T2GlobalAllocator lbl_80197624;
 
 TDEFINE_CLASS(APropSwitchPressure, APropSwitch, 0x10000, 16);
@@ -56,18 +56,18 @@ APropSwitchPressure::~APropSwitchPressure()
 void APropSwitchPressure::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TBOOL bUnk = TTRUE;
-    if (lbl_8019727C == *(TINT *)a_pUnk3)
+    if (g_strSwitch == *(TINT *)a_pUnk3)
         bUnk = TFALSE;
     if (bUnk != TFALSE)
         return;
     m_fPressTime = 0.2f;
     switch (m_iPressState) {
     case 3:
-        m_pAnimD0->PlayAnimation(lbl_80196E70);
+        m_pAnimD0->PlayAnimation(g_strAnimOn);
         m_iPressState = 1;
         break;
     case 2:
-        PlayAnimationFromSamePoint(lbl_80196E70);
+        PlayAnimationFromSamePoint(g_strAnimOn);
         m_iPressState = 1;
         break;
     case 0:
@@ -85,19 +85,19 @@ void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
     m_fPressTime -= a_fDeltaTime;
     if (m_fPressTime <= 0.0f) {
         if (m_iPressState == 1) {
-            PlayAnimationFromSamePoint(lbl_80196E6C);
+            PlayAnimationFromSamePoint(g_strAnimOff);
             m_iPressState = 2;
         } else if (m_iPressState == 0) {
-            m_pAnimD0->PlayAnimation(lbl_80196E6C);
+            m_pAnimD0->PlayAnimation(g_strAnimOff);
             m_iPressState = 2;
         }
     }
-    if (m_iPressState == 1 && m_pAnimD0->IsAnimationDone(lbl_80196E70) == 1) {
+    if (m_iPressState == 1 && m_pAnimD0->IsAnimationDone(g_strAnimOn) == 1) {
         APropSwitch::HandleMessage((TObject *)this, 0x71, TNULL);
         m_iSwitched = 1;
         m_iPressState = 0;
     }
-    if (m_iPressState == 2 && m_pAnimD0->IsAnimationDone(lbl_80196E6C) == 1)
+    if (m_iPressState == 2 && m_pAnimD0->IsAnimationDone(g_strAnimOff) == 1)
         m_iPressState = 3;
 }
 
@@ -119,9 +119,9 @@ void APropSwitchPressure::PostCreate()
     m_pPressAnimation2 = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pPressAnimation1->Create(&lbl_80196E70, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+    if (m_pPressAnimation1->Create(&g_strAnimOn, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pPressAnimation1);
-    if (m_pPressAnimation2->Create(&lbl_80196E6C, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+    if (m_pPressAnimation2->Create(&g_strAnimOff, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pPressAnimation2);
 
     ANTWorldEntityAnimated::PostCreate();

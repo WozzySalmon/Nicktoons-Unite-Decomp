@@ -12,8 +12,8 @@
 // Untouched units' functions and globals used by the projectile and by its
 // collision-query callback; all of them keep their addresses' names.
 extern TINT lbl_80198068;
-extern TPString8 lbl_80196E2C;
-extern TPString8 lbl_80196FF8;
+extern TPString8 g_strAirPuffFreezeHit;
+extern TPString8 g_strFreezeDecal;
 extern const TFLOAT lbl_8019847C;
 
 TDEFINE_CLASS(AProjectileFreezeRay, AProjectile, 0x10000, 16);
@@ -54,7 +54,7 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
                 if (rEntity.CanBeFrozen())
                     AIceCubeManager::ms_pSingleton->FreezeEntity(GetHitEntity(pHit));
             }
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196E2C, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strAirPuffFreezeHit, m_vPosition, TVector4::VEC_NEGY, TTRUE);
             Finish();
             m_iHitFreezable = 0;
             return;
@@ -108,9 +108,9 @@ void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     vDirection.Normalise();
     m_vUnk50.CrossProduct(vDirection, TVector4::VEC_NEGY);
 
-    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196FF8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strFreezeDecal, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
-        m_pTrail = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196FF8);
+        m_pTrail = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strFreezeDecal);
     }
     m_iTrailToggle = 0;
     m_iNextMatrix = 0;

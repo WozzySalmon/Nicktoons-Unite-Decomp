@@ -9,7 +9,7 @@
 #include "game/AModelManager.h"
 #include "game/ASoundManager.h"
 
-extern TPString8 lbl_80196E40 __asm__("lbl_80196E40");
+extern TPString8 g_strAirVortex __asm__("g_strAirVortex");
 
 TDEFINE_CLASS(AProjectileGhostRageVortex, AProjectile, 0x10000, 16);
 
@@ -60,9 +60,9 @@ void AProjectileGhostRageVortex::StartRage(ANTWorldEntity *a_pEntity, TFLOAT a_f
     }
 
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196E40, m_vPosition, TVector4::VEC_POSX, 1);
+        g_strAirVortex, m_vPosition, TVector4::VEC_POSX, 1);
     if (pEffect)
-        m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196E40);
+        m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strAirVortex);
 }
 void AProjectileGhostRageVortex::Finish()
 {

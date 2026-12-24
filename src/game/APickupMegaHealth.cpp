@@ -8,7 +8,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TPString8.h"
 
-extern TPString8 g_str8019708C __asm__("lbl_8019708C");
+extern TPString8 g_str8019708C __asm__("g_strHealthmegaorbits");
 
 TDEFINE_CLASS(APickupMegaHealth, APickupMega, 0x10000, 16);
 

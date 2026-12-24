@@ -7,7 +7,7 @@
 #include "game/AAnimationBreakpointFrame.h"
 
 // The pooled string "Name" (a TPString8Initialiser table fills it in).
-extern TPString8 g_strName __asm__("lbl_80196CFC");
+extern TPString8 g_strName __asm__("g_strName");
 
 TDEFINE_CLASS(AAnimationBreakpointFrame, AAnimationBreakpoint, 0x10000, 4);
 

@@ -20,7 +20,7 @@ AWeaponShrinkGun::AWeaponShrinkGun()
     for (TINT i = 0; i < 5; i++) {
         TString8 oRay("fx_shrinkray", 0);
         TString8 oAdd("fx_shrinkrayadd", 0);
-        m_aRays[i].Create(oRay, oAdd, lbl_8019711C, 1.0f, 2.5f, 0.5f);
+        m_aRays[i].Create(oRay, oAdd, g_strLaserFlash, 1.0f, 2.5f, 0.5f);
     }
 
     m_pWeaponModel = lbl_801958A0->CreateInstance(TString8("jimmy_shrinker", 0));

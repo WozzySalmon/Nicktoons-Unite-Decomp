@@ -11,8 +11,8 @@
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TPString8.h"
 
-extern TPString8 lbl_80196EC8;
-extern TPString8 lbl_80196ECC;
+extern TPString8 g_strCharge1;
+extern TPString8 g_strCharge2;
 
 // A colour from its channels, as 0xRRGGBBAA.
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
@@ -46,7 +46,7 @@ void ADashEffect::Start()
     m_iState = 1;
     m_fSize = 0.0f;
     for (TINT i = 0; i < 2; i++) {
-        TPString8 oName = (i == 0) ? lbl_80196EC8 : lbl_80196ECC;
+        TPString8 oName = (i == 0) ? g_strCharge1 : g_strCharge2;
         m_apSystems[i] = AParticleManager::ms_pSingleton->StartEffect(oName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (m_apSystems[i]) {
             m_apParticles[i] = m_apSystems[i]->GetEmitter(oName)->EmitOne();

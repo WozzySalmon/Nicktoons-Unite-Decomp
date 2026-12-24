@@ -23,8 +23,8 @@ extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 
 // The pooled "head_stars" and "head_stars_orbit" (game/APooledStrings.cpp).
-extern TPString8 lbl_80197084;
-extern TPString8 lbl_80197088;
+extern TPString8 g_strHeadStars;
+extern TPString8 g_strHeadStarsOrbit;
 
 // The stars' positions in their rings (three, then two), before scaling:
 // four floats each. A class member: the original has it before the
@@ -105,13 +105,13 @@ void ADizzyStars::Start()
     lbl_80195D78++;
     if (lbl_80195D70 == TNULL) {
         AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
-            lbl_80197084, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            g_strHeadStars, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem) {
-            lbl_80195D70 = pSystem->GetEmitter(lbl_80197084);
+            lbl_80195D70 = pSystem->GetEmitter(g_strHeadStars);
             pSystem = AParticleManager::ms_pSingleton->StartEffect(
-                lbl_80197088, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                g_strHeadStarsOrbit, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             if (pSystem) {
-                lbl_80195D74 = pSystem->GetEmitter(lbl_80197088);
+                lbl_80195D74 = pSystem->GetEmitter(g_strHeadStarsOrbit);
             } else {
                 if (lbl_80195D70) {
                     lbl_80195D70->m_pData->m_pSystem->Kill();

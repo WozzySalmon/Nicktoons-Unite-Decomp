@@ -11,7 +11,7 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AModelManager.h"
 
-extern TPString8 lbl_8019703C __asm__("lbl_8019703C");
+extern TPString8 g_strGeneratorSparks __asm__("g_strGeneratorSparks");
 
 TDEFINE_CLASS(APropFleabossGenerator, AWorldPropStatic, 0x10000, 16);
 
@@ -208,7 +208,7 @@ void APropFleabossGenerator::OnVisibilityChanged(TBOOL a_bOn)
                 TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_UP);
                 vDir.Negate3();
                 vDir.w = 1.0f;
-                m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_8019703C, vUnk, vDir, 1);
+                m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(g_strGeneratorSparks, vUnk, vDir, 1);
             }
         }
         return;

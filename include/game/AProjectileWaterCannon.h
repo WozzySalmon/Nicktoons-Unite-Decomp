@@ -39,7 +39,7 @@ public:
 };
 
 // Pooled names (a TPString8Initialiser table fills them in).
-extern TPString8 lbl_80197078 __asm__("lbl_80197078");
-extern TPString8 lbl_80197080 __asm__("lbl_80197080");
+extern TPString8 g_strHarvesterCannonExplosion __asm__("g_strHarvesterCannonExplosion");
+extern TPString8 g_strHarvesterWaterCannon __asm__("g_strHarvesterWaterCannon");
 
 #endif

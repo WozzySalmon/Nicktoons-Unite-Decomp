@@ -26,7 +26,7 @@ public:
 };
 
 // The shield's pooled name, passed to AShield's constructor.
-extern TPString8 lbl_80197030 __asm__("lbl_80197030");
+extern TPString8 g_strFxVladshield __asm__("g_strFxVladshield");
 // The float (0.8f * -1.25f) added to an effect's height by slot 33.
 extern const TFLOAT lbl_80198384;
 extern const TFLOAT lbl_80198398;

@@ -21,8 +21,8 @@ extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 
 // The pooled "walker_chains_explosion" and "walker_chains_orbit"
 // (game/APooledStrings.cpp).
-extern TPString8 lbl_801972CC;
-extern TPString8 lbl_801972D0;
+extern TPString8 g_strWalkerChainsExplosion;
+extern TPString8 g_strWalkerChainsOrbit;
 
 // The rings' spin directions and heights below the player's top. Class
 // members: the original has them before the functions' constants, where
@@ -95,9 +95,9 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
             lbl_80195D84++;
             if (lbl_80195D80 == TNULL) {
                 AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
-                    lbl_801972D0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                    g_strWalkerChainsOrbit, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem)
-                    lbl_80195D80 = pSystem->GetEmitter(lbl_801972D0);
+                    lbl_80195D80 = pSystem->GetEmitter(g_strWalkerChainsOrbit);
             }
             if (lbl_80195D80 != TNULL) {
                 for (TINT j = 0; j < 3; j++) {
@@ -135,7 +135,7 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
                 m_pOwner->SetChains(TNULL);
                 m_pOwner = TNULL;
                 m_iChainState = 0;
-                AParticleManager::ms_pSingleton->StartEffect(lbl_801972CC, m_aRings[0].GetTranslation(), TVector4::VEC_NEGY, TTRUE);
+                AParticleManager::ms_pSingleton->StartEffect(g_strWalkerChainsExplosion, m_aRings[0].GetTranslation(), TVector4::VEC_NEGY, TTRUE);
                 for (TINT i = 0; i < 3; i++) {
                     if (m_apChains[i]) {
                         m_apChains[i]->m_iUnk6C = 0;

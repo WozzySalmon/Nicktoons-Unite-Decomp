@@ -20,9 +20,9 @@
 #include "toshi/TRef.h"
 #include "toshi/TMath.h"
 
-extern TPString8 lbl_80197038 __asm__("lbl_80197038");
+extern TPString8 g_strFxWalkershockwave __asm__("g_strFxWalkershockwave");
 
-extern TPString8 lbl_80196E64 __asm__("lbl_80196E64");
+extern TPString8 g_strAnimMain __asm__("g_strAnimMain");
 
 extern const TFLOAT lbl_80198388;
 
@@ -30,7 +30,7 @@ TDEFINE_CLASS_NORUNTIME(AWalkerShockwave, ANTWorldEntityAnimated, 0x10000, 1);
 
 // The effect's model and the named animation it plays.
 AWalkerShockwave::AWalkerShockwave()
-    : ANTWorldEntityAnimated(lbl_80197038), m_fTime(-1.0f)
+    : ANTWorldEntityAnimated(g_strFxWalkershockwave), m_fTime(-1.0f)
 {
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -72,7 +72,7 @@ void AWalkerShockwave::CreateAnimations()
     oVec.m_oVec.x = 0.0f;
     oVec.m_oVec.y = 0.0f;
 
-    m_pAnim->Create(&lbl_80196E64, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnim->Create(&g_strAnimMain, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim);
 }
 
@@ -96,7 +96,7 @@ void AWalkerShockwave::StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVe
     m_pModel->SetOpacity(0.0f);
 
     SetVisible(1);
-    m_pAnimD0->PlayAnimation(lbl_80196E64)->SetSpeed(1.5f);
+    m_pAnimD0->PlayAnimation(g_strAnimMain)->SetSpeed(1.5f);
 }
 
 void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)

@@ -35,7 +35,7 @@ public:
 }; // 0x50 (AShieldBob's constructor allocates that much)
 
 // The name passed to the particle effect and the impact-effect constant.
-extern TPString8 lbl_8019724C __asm__("lbl_8019724C");
+extern TPString8 g_strPooledSplashShieldImpact __asm__("g_strPooledSplashShieldImpact");
 extern const TFLOAT lbl_80198388;
 
 #endif

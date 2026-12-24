@@ -23,9 +23,9 @@
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 
-extern TPString8 lbl_80196ED0 __asm__("lbl_80196ED0");
-extern TPString8 lbl_8019700C __asm__("lbl_8019700C");
-extern TPString8 lbl_80197094 __asm__("lbl_80197094");
+extern TPString8 g_strCleftDecal __asm__("g_strCleftDecal");
+extern TPString8 g_strFxIcecube __asm__("g_strFxIcecube");
+extern TPString8 g_strIceShredsFreeze __asm__("g_strIceShredsFreeze");
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TINT IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
@@ -67,9 +67,9 @@ void ACrystalPool::SpawnFire(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, c
 
     if (!m_pEmitter) {
         void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-            lbl_80196ED0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            g_strCleftDecal, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pEffect)
-            m_pEmitter = static_cast<AParticleSystemGeneric *>(pEffect)->GetEmitter(lbl_80196ED0);
+            m_pEmitter = static_cast<AParticleSystemGeneric *>(pEffect)->GetEmitter(g_strCleftDecal);
     }
 
     if (m_pEmitter) {

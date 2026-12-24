@@ -13,7 +13,7 @@
 #include "game/AModelInstance.h"
 #include "game/AWeaponGhostFist.h"
 
-extern TPString8 g_strIdle __asm__("lbl_80196E60");
+extern TPString8 g_strIdle __asm__("g_strAnimLoop");
 
 TDEFINE_CLASS_NORUNTIME(APickupMega, APickupSphere, 0x10000, 1);
 

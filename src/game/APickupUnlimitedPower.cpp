@@ -18,9 +18,9 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
-extern TPString8 g_str801971D0 __asm__("lbl_801971D0");
-extern TPString8 g_str8019716C __asm__("lbl_8019716C");
-extern TPString8 g_str80197170 __asm__("lbl_80197170");
+extern TPString8 g_str801971D0 __asm__("g_strPowerupunlimitedorbits");
+extern TPString8 g_str8019716C __asm__("g_strPickupUnlimitedPower");
+extern TPString8 g_str80197170 __asm__("g_strPickupUnlimitedPowerDown");
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 
 void ClearTargets(T2GenericSList *a_pList) __asm__("ClearTargets__12ATriggerUtil");

@@ -17,7 +17,7 @@ TDEFINE_CLASS_NORUNTIME(APickupSphere, APickup2, 0x10000, 1);
 // The effect and its users are shared by all the spheres in the game.
 extern AParticleEmitter *lbl_80195BC8 __asm__("lbl_80195BC8");
 extern TINT lbl_80195BCC __asm__("lbl_80195BCC");
-extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
+extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 
 // A free helper in game/Unk7F0CDF68.cpp: the word at a_pUnk differs from
 // a_iUnk. The pickup passes the address of each model pointer.
@@ -85,12 +85,12 @@ void APickupSphere::Activate()
         if (bUnk == 0) {
             if (lbl_80195BC8 == TNULL) {
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-                    lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                    g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL) {
                     m_iEffectRunning = 0;
                     return;
                 }
-                lbl_80195BC8 = pEffect->GetEmitter(lbl_80196F40);
+                lbl_80195BC8 = pEffect->GetEmitter(g_strDropglowMegahealth);
             }
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->EmitOne();
@@ -207,10 +207,10 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
         if (bUnk == 0) {
             if (lbl_80195BC8 == TNULL) {
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-                    lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                    g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL)
                     return;
-                lbl_80195BC8 = pEffect->GetEmitter(lbl_80196F40);
+                lbl_80195BC8 = pEffect->GetEmitter(g_strDropglowMegahealth);
             }
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->EmitOne();
@@ -270,10 +270,10 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
         if (bUnk2 == 0) {
             if (lbl_80195BC8 == TNULL) {
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-                    lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                    g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL)
                     return;
-                lbl_80195BC8 = pEffect->GetEmitter(lbl_80196F40);
+                lbl_80195BC8 = pEffect->GetEmitter(g_strDropglowMegahealth);
             }
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->EmitOne();

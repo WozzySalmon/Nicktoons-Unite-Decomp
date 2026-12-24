@@ -24,10 +24,10 @@ extern TINT lbl_80195DB4 __asm__("lbl_80195DB4");
 extern const TFLOAT lbl_801984D0;
 
 // The name of the bubbles effect.
-extern TPString8 lbl_80196E44;
+extern TPString8 g_strAmbientBubbles;
 
 // The name of the rats' shadow emitter.
-extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
+extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 
 TDEFINE_CLASS(ADPL1RatCatchingState, AMiniGameState, 0, 4);
 

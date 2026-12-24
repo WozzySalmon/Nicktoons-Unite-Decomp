@@ -31,9 +31,9 @@
 
 extern TINT lbl_80195DB8 __asm__("_t10TSingleton1Z17AExplosionManager.ms_pSingleton");
 
-extern TPString8 lbl_8019714C __asm__("lbl_8019714C");
+extern TPString8 g_strPhaseSoldierExplodeDark __asm__("g_strPhaseSoldierExplodeDark");
 
-extern TPString8 lbl_80197150 __asm__("lbl_80197150");
+extern TPString8 g_strPhaseSoldierExplodeLight __asm__("g_strPhaseSoldierExplodeLight");
 
 TFLOAT Unk7F311134(TFLOAT a_fAngle) __asm__("fn_7F311134");
 
@@ -199,7 +199,7 @@ void APhaseSoldier::OnDeath()
         TString8 sEffect1("fx_phasesoldierexplosion");
         TString8 sEffect2("fx_phasesoldierexplosionadd");
         TVector4 oColour(0.607843f, 0.607843f, 1.0f, 1.0f);
-        pEffects->StartExplosion(vTransform, lbl_80197150, lbl_8019714C, sEffect1, sEffect2, 0, oColour, 1, 0.6f);
+        pEffects->StartExplosion(vTransform, g_strPhaseSoldierExplodeLight, g_strPhaseSoldierExplodeDark, sEffect1, sEffect2, 0, oColour, 1, 0.6f);
     }
     AEnemy::OnDeath();
 }

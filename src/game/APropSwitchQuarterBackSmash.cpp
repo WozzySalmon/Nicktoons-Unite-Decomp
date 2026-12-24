@@ -15,9 +15,9 @@
 #include "game/AEnemy.h"
 #include "game/APropSwitchQuarterBackSmash.h"
 
-extern TPString8 lbl_80196C88;
+extern TPString8 g_strHit;
 extern T2GlobalAllocator lbl_80197624;
-extern TINT lbl_8019727C;
+extern TINT g_strSwitch;
 
 TDEFINE_CLASS(APropSwitchQuarterBackSmash, APropSwitch, 0x10000, 16);
 
@@ -44,12 +44,12 @@ APropSwitchQuarterBackSmash::~APropSwitchQuarterBackSmash()
 void APropSwitchQuarterBackSmash::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TBOOL bSkip = 1;
-    if (lbl_8019727C == *(TINT *)a_pUnk3)
+    if (g_strSwitch == *(TINT *)a_pUnk3)
         bSkip = 0;
     if (bSkip == 0 && (IsEnemyLaunched(a_rObject) == 1 || IsJimmySmashing(a_rObject) == 1) && m_iFired == 0) {
         m_iFired = 1;
         if (m_pSmashAnimation)
-            m_pAnimD0->PlayAnimation(lbl_80196C88);
+            m_pAnimD0->PlayAnimation(g_strHit);
         APropSwitch::HandleMessage(&a_rObject, 0x71, TNULL);
     }
 }
@@ -61,7 +61,7 @@ void APropSwitchQuarterBackSmash::PostCreate()
     m_pSmashAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pSmashAnimation->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pSmashAnimation->Create(&g_strHit, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pSmashAnimation);
     } else {
         if (m_pSmashAnimation)

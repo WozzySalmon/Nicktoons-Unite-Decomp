@@ -16,11 +16,11 @@
 #include "game/AModelManager.h"
 #include "game/ACollisionManager2.h"
 
-extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
+extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
 
-extern TPString8 lbl_80196F20 __asm__("lbl_80196F20");
+extern TPString8 g_strDdtrooperTrail __asm__("g_strDdtrooperTrail");
 
-extern TPString8 lbl_80197004 __asm__("lbl_80197004");
+extern TPString8 g_strFxDdaytroopermissile __asm__("g_strFxDdaytroopermissile");
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
@@ -74,7 +74,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
 
     {
         AAnimatableObjectManagerView *pUnk = AAnimatableObjectManagerView::ms_pSingleton;
-        void *pFound = pUnk->FindType(&lbl_80197004);
+        void *pFound = pUnk->FindType(&g_strFxDdaytroopermissile);
         if (pFound == TNULL) {
             m_pMissile = pUnk->CreateObjectFromModel("fx_ddaytroopermissile", 0, 0);
         }
@@ -88,13 +88,13 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
     m_pMissile->GetModelRef()->SetBlendModeByClass();
     m_pMissile->GetModelRef()->m_iFlags |= 0x10;
 
-    m_pMissile->PlayAnimation(lbl_80196E60);
+    m_pMissile->PlayAnimation(g_strAnimLoop);
     m_pMissile->SetVisible(1);
 
     {
-        AParticleSystemGeneric *pEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(lbl_80196F20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE));
+        AParticleSystemGeneric *pEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(g_strDdtrooperTrail, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE));
         if (pEffect) {
-            m_pTrail = pEffect->GetEmitter(lbl_80196F20);
+            m_pTrail = pEffect->GetEmitter(g_strDdtrooperTrail);
         }
     }
 
@@ -311,7 +311,7 @@ void AProjectileDoomsdayLaser::CreateAnimations()
     m_pMissileAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pMissileAnimation->Create(&lbl_80196E60, m_pMissile->GetModelRef()->GetSkeleton(), oVec);
+    m_pMissileAnimation->Create(&g_strAnimLoop, m_pMissile->GetModelRef()->GetSkeleton(), oVec);
     m_pMissile->m_oAnimations.GetNamedAnimationSet()->AddAnimation(m_pMissileAnimation);
 }
 

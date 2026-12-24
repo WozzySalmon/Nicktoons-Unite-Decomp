@@ -44,12 +44,12 @@
 #include "game/APlayerInputComponent.h"
 
 // The pooled names of the two Bob models (normal and costume).
-extern TPString8 lbl_80196E84 __asm__("lbl_80196E84");
+extern TPString8 g_strBob __asm__("g_strBob");
 
-extern TPString8 lbl_80196E8C __asm__("lbl_80196E8C");
+extern TPString8 g_strBobcs __asm__("g_strBobcs");
 
 // The two ribbon-effect names the karate trail is built with.
-extern TPString8 lbl_801970F8 __asm__("lbl_801970F8");
+extern TPString8 g_strJumpSlam __asm__("g_strJumpSlam");
 
 extern TINT lbl_80195920;
 
@@ -60,24 +60,24 @@ extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 extern const TFLOAT g_fPi __asm__("lbl_801984C8");
 
 // The pooled "drip_water" (game/APooledStrings.cpp).
-extern TPString8 lbl_80196F3C;
+extern TPString8 g_strDripWater;
 
 // The pooled "FireBubbles" (game/APooledStrings.cpp).
-extern TPString8 lbl_80196C58;
+extern TPString8 g_strFireBubbles;
 
 // The motor speed below which Bob's karate idles and turns play.
 extern TFLOAT lbl_801959EC;
 
 // The pooled names of the shared turn and step animations.
-extern TPString8 lbl_801970D0 __asm__("lbl_801970D0");
+extern TPString8 g_strJumpDownKarateSTATIC __asm__("g_strJumpDownKarateSTATIC");
 
-extern TPString8 lbl_801970DC __asm__("lbl_801970DC");
+extern TPString8 g_strJumpEndKarateSTATIC __asm__("g_strJumpEndKarateSTATIC");
 
-extern TPString8 lbl_801970F0 __asm__("lbl_801970F0");
+extern TPString8 g_strJumpUpKarateSTATIC __asm__("g_strJumpUpKarateSTATIC");
 
-extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
+extern TPString8 g_strRunLp __asm__("g_strRunLp");
 
-extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
 
 TDEFINE_CLASS(ABob, APlayerEntity, 0x10000, 16);
 
@@ -163,7 +163,7 @@ static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_r
 }
 
 ABob::ABob()
-    : APlayerEntity(2, lbl_80195920 != 0 ? lbl_80196E8C : lbl_80196E84)
+    : APlayerEntity(2, lbl_80195920 != 0 ? g_strBobcs : g_strBob)
     , m_iHandBone(-1)
     , m_iEmitterBone(-1)
     , m_iSoaked(0)
@@ -212,7 +212,7 @@ ABob::ABob()
     m_pFoamGloves = new AWeaponFoamGloves;
     ((AWeapon *)m_pFoamGloves)->SetOwner(this);
     m_pSlamShockwave = new ASoakSlamShockwave(this);
-    m_pRibbonEffect = new AMissileEffect(this, 0x2B, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
+    m_pRibbonEffect = new AMissileEffect(this, 0x2B, &g_strJumpSlam, &g_strDustRing, -0xB1, 1.0f);
     m_pPlayerDizzyStars = new ADizzyStars(this, -0.3f);
     m_pShield = new AShieldBob(this);
     ABob::SetWeapon(0);
@@ -318,7 +318,7 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
     TBOOL bHandled = TFALSE;
 
     if (pFrame->GetClass() == pClass) {
-        if (pFrame->m_strName == lbl_80196C58) {
+        if (pFrame->m_strName == g_strFireBubbles) {
             if (IsEmpty() == TTRUE)
                 return;
             ((AWeaponBubbleWand *)m_pBubbleWand)->StartBubble(0);
@@ -804,10 +804,10 @@ void ABob::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
     if (m_iUnk31C == 1) {
         if (m_iWeapon != 1) {
-            if (m_pAnimD0->IsPlayingAnimation(lbl_801971EC) != 0)
-                m_pAnimD0->StopAnimation(lbl_801971EC);
-            else if (m_pAnimD0->IsPlayingAnimation(lbl_801972C4) != 0)
-                m_pAnimD0->StopAnimation(lbl_801972C4);
+            if (m_pAnimD0->IsPlayingAnimation(g_strRunLp) != 0)
+                m_pAnimD0->StopAnimation(g_strRunLp);
+            else if (m_pAnimD0->IsPlayingAnimation(g_strWalkLp) != 0)
+                m_pAnimD0->StopAnimation(g_strWalkLp);
         }
         bHandled = TTRUE;
     }
@@ -912,14 +912,14 @@ void ABob::PlayStateAnimation(TINT a_iUnk)
             if (!m_pAnimD0->IsPlayingAnimation(s_strIdleKarate.m_oString))
                 m_pAnimD0->PlayAnimation(s_strIdleKarate.m_oString);
         } else if (a_iUnk == 0x14 && !bMoving) {
-            if (!m_pAnimD0->IsPlayingAnimation(lbl_801970F0))
-                m_pAnimD0->PlayAnimation(lbl_801970F0);
+            if (!m_pAnimD0->IsPlayingAnimation(g_strJumpUpKarateSTATIC))
+                m_pAnimD0->PlayAnimation(g_strJumpUpKarateSTATIC);
         } else if (a_iUnk == 0x16 && !bMoving) {
-            if (!m_pAnimD0->IsPlayingAnimation(lbl_801970D0))
-                m_pAnimD0->PlayAnimation(lbl_801970D0);
+            if (!m_pAnimD0->IsPlayingAnimation(g_strJumpDownKarateSTATIC))
+                m_pAnimD0->PlayAnimation(g_strJumpDownKarateSTATIC);
         } else if (a_iUnk == 0x17 && !bMoving) {
-            if (!m_pAnimD0->IsPlayingAnimation(lbl_801970DC))
-                m_pAnimD0->PlayAnimation(lbl_801970DC);
+            if (!m_pAnimD0->IsPlayingAnimation(g_strJumpEndKarateSTATIC))
+                m_pAnimD0->PlayAnimation(g_strJumpEndKarateSTATIC);
         } else {
             APlayerEntity::PlayStateAnimation(a_iUnk);
         }
@@ -963,8 +963,8 @@ void ABob::SetSoaked(TINT a_iSoaked)
         m_iUnk5AC = m_iWeapon;
         SetWeapon(2);
         AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
-            lbl_80196F3C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-        m_pDripEmitter = pSystem ? pSystem->GetEmitter(lbl_80196F3C) : TNULL;
+            g_strDripWater, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        m_pDripEmitter = pSystem ? pSystem->GetEmitter(g_strDripWater) : TNULL;
         DripWater();
     }
     SetState(2, -1.0f);

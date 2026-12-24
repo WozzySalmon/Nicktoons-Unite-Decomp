@@ -39,18 +39,18 @@ extern TINT GetWeaponByName(const char *a_szName) __asm__("GetWeaponByName__FPCc
 extern void Unk7F1CAAEC(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 extern TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
 
-extern TPString8 s_strWidth __asm__("lbl_80196DEC");
-extern TPString8 s_strAbilityPodChargeDP __asm__("lbl_80196DF0");
-extern TPString8 s_strAbilityPodChargeJN __asm__("lbl_80196DF4");
-extern TPString8 s_strAbilityPodChargeSB __asm__("lbl_80196DF8");
-extern TPString8 s_strAbilityPodChargeTT __asm__("lbl_80196DFC");
-extern TPString8 s_strAbilityPodGasCloseDP __asm__("lbl_80196E00");
-extern TPString8 s_strAbilityPodGasCloseJN __asm__("lbl_80196E04");
-extern TPString8 s_strAbilityPodGasCloseSB __asm__("lbl_80196E08");
-extern TPString8 s_strAbilityPodGasCloseTT __asm__("lbl_80196E0C");
-extern TPString8 s_strAbilityPodGasCloudDP __asm__("lbl_80196E10");
-extern TPString8 s_strAbilityPodGasCloudJN __asm__("lbl_80196E14");
-extern TPString8 s_strAbilityPodGasCloudSB __asm__("lbl_80196E18");
+extern TPString8 s_strWidth __asm__("g_strAbilityPodChargeDp");
+extern TPString8 s_strAbilityPodChargeDP __asm__("g_strAbilityPodChargeJn");
+extern TPString8 s_strAbilityPodChargeJN __asm__("g_strAbilityPodChargeSb");
+extern TPString8 s_strAbilityPodChargeSB __asm__("g_strAbilityPodChargeTt");
+extern TPString8 s_strAbilityPodChargeTT __asm__("g_strAbilityPodGasCloseDp");
+extern TPString8 s_strAbilityPodGasCloseDP __asm__("g_strAbilityPodGasCloseJn");
+extern TPString8 s_strAbilityPodGasCloseJN __asm__("g_strAbilityPodGasCloseSb");
+extern TPString8 s_strAbilityPodGasCloseSB __asm__("g_strAbilityPodGasCloseTt");
+extern TPString8 s_strAbilityPodGasCloseTT __asm__("g_strAbilityPodGasCloudDp");
+extern TPString8 s_strAbilityPodGasCloudDP __asm__("g_strAbilityPodGasCloudJn");
+extern TPString8 s_strAbilityPodGasCloudJN __asm__("g_strAbilityPodGasCloudSb");
+extern TPString8 s_strAbilityPodGasCloudSB __asm__("g_strAbilityPodGasCloudTt");
 
 TDEFINE_CLASS(AAbilityPod, AWorldPropAnimated, 0x10000, 16);
 

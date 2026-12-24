@@ -14,11 +14,11 @@
 #include "toshi/TQuaternion.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strWidth __asm__("lbl_80196DE8");
-extern TPString8 g_strLength __asm__("lbl_80196CB8");
-extern TPString8 g_strHeight __asm__("lbl_80196C84");
-extern TPString8 g_strEmitFromCenter __asm__("lbl_80196C34");
-extern TPString8 g_strHalfAngle __asm__("lbl_80196C80");
+extern TPString8 g_strWidth __asm__("g_strWidth");
+extern TPString8 g_strLength __asm__("g_strLength");
+extern TPString8 g_strHeight __asm__("g_strHeight");
+extern TPString8 g_strEmitFromCenter __asm__("g_strEmitFromCenter");
+extern TPString8 g_strHalfAngle __asm__("g_strHalfAngle");
 
 extern TVector4 s_oCameraDirection;
 extern const TFLOAT lbl_801984D0;

@@ -11,7 +11,7 @@
 
 
 // The input map's name: a pooled string in another unit's .sbss.
-extern TPString8 s_strUnk80196B8C __asm__("lbl_80196B8C");
+extern TPString8 s_strUnk80196B8C __asm__("g_strANickToonsIngameState");
 
 TDEFINE_CLASS_NORUNTIME(AFlyThroughState, ANTGameState, 0x10000, 1);
 

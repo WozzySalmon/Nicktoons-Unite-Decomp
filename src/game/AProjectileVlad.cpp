@@ -30,12 +30,12 @@
 #include "toshi/TVector4.h"
 
 // Pooled names, filled in by a TPString8Initialiser table.
-extern TPString8 lbl_80196E60;
+extern TPString8 g_strAnimLoop;
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
-extern TPString8 lbl_8019702C;
-extern TPString8 lbl_801972B4;
-extern TPString8 lbl_801972B8;
-extern TPString8 lbl_801972BC;
+extern TPString8 g_strFxVladchargemissile;
+extern TPString8 g_strVladMissileExplosionSparks;
+extern TPString8 g_strVladMissileImpact;
+extern TPString8 g_strVladMissileTrail;
 
 // The model manager.
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
@@ -169,8 +169,8 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
 void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
 {
     TVector4 vPosition(a_rPosition);
-    AParticleManager::ms_pSingleton->StartEffect(lbl_801972B4, vPosition, TVector4::VEC_NEGY, TTRUE);
-    AParticleManager::ms_pSingleton->StartEffect(lbl_801972B8, vPosition, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(g_strVladMissileExplosionSparks, vPosition, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(g_strVladMissileImpact, vPosition, TVector4::VEC_NEGY, TTRUE);
 
     vPosition += TVector4::VEC_NEGY * 0.02f;
     m_aModel5C[0]->SetPosition(vPosition);
@@ -273,10 +273,10 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
     m_vPosition = a_rUnk10;
 
     m_pSpawnEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_801972BC, m_vPosition, vDirection, TTRUE);
+        g_strVladMissileTrail, m_vPosition, vDirection, TTRUE);
 
     AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
-    void *pFound = pManager->FindType(&lbl_8019702C);
+    void *pFound = pManager->FindType(&g_strFxVladchargemissile);
     if (pFound == TNULL)
         m_pChargeAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel("fx_vladchargemissile", 0, 0);
     else
@@ -284,7 +284,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
 
     if (m_pChargeAnimatable) {
         CreateAnimations();
-        m_pChargeAnimatable->PlayAnimation(lbl_80196E60);
+        m_pChargeAnimatable->PlayAnimation(g_strAnimLoop);
         {
             TRef<AModelInstance> oModel(m_pChargeAnimatable->GetModelRef());
             oModel->SetFXBlendMode2();
@@ -357,7 +357,7 @@ void AProjectileVlad::CreateAnimations()
 
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pChargeAnimation->Create(&lbl_80196E60, m_pChargeAnimatable->GetModelRef()->GetSkeleton(), oVec);
+    m_pChargeAnimation->Create(&g_strAnimLoop, m_pChargeAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pChargeAnimation);
 }
 

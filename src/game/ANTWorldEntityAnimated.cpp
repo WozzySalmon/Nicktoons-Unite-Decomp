@@ -31,7 +31,7 @@ extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__
 // The default parameters of a named animation (game/ANamedAnimation.h).
 extern ANamedAnimationSettings lbl_800E8B40;
 // The animation played when a sequence animation ends ("idle", pooled).
-extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
 extern const TFLOAT g_fPi __asm__("lbl_801984C8");
 extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 
@@ -342,14 +342,14 @@ TBOOL ANTWorldEntityAnimated::UpdateSequenceAnimation(void *a_pEvent)
                 if (--m_iSequenceLoops > 0) {
                     pRef->SetTime(0.0f);
                 } else {
-                    if (!m_pAnimD0->PlayAnimation(lbl_801970A8))
+                    if (!m_pAnimD0->PlayAnimation(g_strIdleLp))
                         m_pAnimD0->PlayAnimation(TPString8::Create(TStringPools::GetTPString8Pool(), "idle"));
                     bDone = TTRUE;
                 }
             } else {
                 if (m_iSequenceEndless == 0) {
                     m_pAnimD0->StopAnimation(pRef->m_pNamedAnimation->m_oName);
-                    if (!m_pAnimD0->PlayAnimation(lbl_801970A8))
+                    if (!m_pAnimD0->PlayAnimation(g_strIdleLp))
                         m_pAnimD0->PlayAnimation(TPString8::Create(TStringPools::GetTPString8Pool(), "idle"));
                 }
                 bDone = TTRUE;

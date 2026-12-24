@@ -27,37 +27,37 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-extern TPString8 lbl_801971B8 __asm__("lbl_801971B8");
+extern TPString8 g_strPopper __asm__("g_strPopper");
 
-extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
 
-extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
 
-extern TPString8 lbl_80196F7C __asm__("lbl_80196F7C");
+extern TPString8 g_strFacing __asm__("g_strFacing");
 
-extern TPString8 lbl_80196F80 __asm__("lbl_80196F80");
+extern TPString8 g_strFastMissile __asm__("g_strFastMissile");
 
-extern TPString8 lbl_801970A0 __asm__("lbl_801970A0");
+extern TPString8 g_strIdle1 __asm__("g_strIdle1");
 
-extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
 
-extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+extern TPString8 g_strRecoil __asm__("g_strRecoil");
 
-extern TPString8 lbl_8019722C __asm__("lbl_8019722C");
+extern TPString8 g_strSlowMissile __asm__("g_strSlowMissile");
 
-extern TPString8 lbl_8019726C __asm__("lbl_8019726C");
+extern TPString8 g_strStunnedFlinch __asm__("g_strStunnedFlinch");
 
-extern TPString8 lbl_80197270 __asm__("lbl_80197270");
+extern TPString8 g_strStunnedLp __asm__("g_strStunnedLp");
 
-extern TPString8 lbl_8019728C __asm__("lbl_8019728C");
+extern TPString8 g_strTurnLeft __asm__("g_strTurnLeft");
 
-extern TPString8 lbl_80197290 __asm__("lbl_80197290");
+extern TPString8 g_strTurnRight __asm__("g_strTurnRight");
 
-extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
 
-extern TPooledString8 *lbl_80197224 __asm__("lbl_80197224");
+extern TPooledString8 *g_strShootLeft __asm__("g_strShootLeft");
 
-extern TPooledString8 *lbl_80197228 __asm__("lbl_80197228");
+extern TPooledString8 *g_strShootRight __asm__("g_strShootRight");
 
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
 
@@ -89,7 +89,7 @@ static inline void SetMotorSpeeds(ANTCharEntity *a_pChar, TFLOAT a_fSpeed158, TF
 }
 
 APopper::APopper()
-    : AEnemy(lbl_801971B8)
+    : AEnemy(g_strPopper)
 {
     m_pPopperShield = TNULL;
     m_fShotTime = -1.0f;
@@ -210,12 +210,12 @@ void APopper::UpdateTurnAnimation()
     vFacing.NormaliseXZ();
     m_fFacingAngle = vFacing.GetAngleBetweenVector(vDelta);
     vCross.CrossProduct(vDelta, vFacing);
-    if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 0)
-        m_pAnimD0->PlayAnimation(lbl_80196F7C);
+    if (m_pAnimD0->IsPlayingAnimation(g_strFacing) == 0)
+        m_pAnimD0->PlayAnimation(g_strFacing);
     AAnimatableObject *pAnim = m_pAnimD0;
-    AToshiAnimationRef *pNode = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llAnimRefs, lbl_80196F7C);
+    AToshiAnimationRef *pNode = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llAnimRefs, g_strFacing);
     if (pNode == TNULL)
-        pNode = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llOverlayAnimRefs, lbl_80196F7C);
+        pNode = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llOverlayAnimRefs, g_strFacing);
     if (vCross.y <= 0.0f) {
         if (m_fFacingAngle < lbl_801984CC * 0.5f) {
             if (pNode != TNULL)
@@ -326,9 +326,9 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             vVelocity = vStart - GetTranslation();
             vVelocity.NormaliseXZ();
             m_oComponents.GetBehaviour()->GetEnemyPosition(&vTarget);
-            if (pFrame->m_strName.GetPtr() == lbl_80197228)
+            if (pFrame->m_strName.GetPtr() == g_strShootRight)
                 vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14;
-            else if (pFrame->m_strName.GetPtr() == lbl_80197224)
+            else if (pFrame->m_strName.GetPtr() == g_strShootLeft)
                 vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14 + TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14;
             AProjectilePopperMine *pMine =
                 (AProjectilePopperMine *)AProjectileManager::ms_pSingleton->Fire(0xF, vStart, vVelocity);
@@ -346,18 +346,18 @@ void APopper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     (void)a_pBreakpoint;
-    if (pFrame->m_strName == lbl_801971D8 || pFrame->m_strName == lbl_8019726C) {
+    if (pFrame->m_strName == g_strRecoil || pFrame->m_strName == g_strStunnedFlinch) {
         if (GetPossessed() == 1)
             SetState(2, -1.0f);
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         return;
     }
-    if (pFrame->m_strName == lbl_80197270) {
+    if (pFrame->m_strName == g_strStunnedLp) {
         if (GetPossessed() == 1) {
             SetState(2, -1.0f);
             m_oComponents.m_pMotor->SetSteeringEnabled(1);
         }
-    } else if (pFrame->m_strName == lbl_80196F80 || pFrame->m_strName == lbl_8019722C) {
+    } else if (pFrame->m_strName == g_strFastMissile || pFrame->m_strName == g_strSlowMissile) {
         if (GetPossessed() == 1) {
             SetState(2, -1.0f);
             SetWeapon(-1);
@@ -389,59 +389,59 @@ void APopper::PlayStateAnimation(TINT a_iUnk)
             vFacing.GetAngleBetweenVector(vDelta);
             vDelta.NormaliseXZ();
             vCross.CrossProduct(vDelta, vFacing);
-            if (vCross.y >= 0.0f && m_pAnimD0->IsPlayingAnimation(lbl_80197290) == 0)
-                m_pAnimD0->PlayAnimation(lbl_80197290);
-            else if (m_pAnimD0->IsPlayingAnimation(lbl_8019728C) == 0)
-                m_pAnimD0->PlayAnimation(lbl_8019728C);
+            if (vCross.y >= 0.0f && m_pAnimD0->IsPlayingAnimation(g_strTurnRight) == 0)
+                m_pAnimD0->PlayAnimation(g_strTurnRight);
+            else if (m_pAnimD0->IsPlayingAnimation(g_strTurnLeft) == 0)
+                m_pAnimD0->PlayAnimation(g_strTurnLeft);
             TurnTowardsSelectedEnemy();
         }
         break;
     }
     case 0x67:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80196F80) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80196F80);
+        if (m_pAnimD0->IsPlayingAnimation(g_strFastMissile) == 0)
+            m_pAnimD0->PlayAnimation(g_strFastMissile);
         break;
     case 0x68:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_8019722C) == 0)
-            m_pAnimD0->PlayAnimation(lbl_8019722C);
+        if (m_pAnimD0->IsPlayingAnimation(g_strSlowMissile) == 0)
+            m_pAnimD0->PlayAnimation(g_strSlowMissile);
         break;
     case 0:
     case 1:
-        PlayAnimationOnce(this, lbl_801972C4);
+        PlayAnimationOnce(this, g_strWalkLp);
         break;
     case 0x6B:
-        PlayAnimationOnce(this, lbl_80197290);
+        PlayAnimationOnce(this, g_strTurnRight);
         break;
     case 0x6A:
-        PlayAnimationOnce(this, lbl_8019728C);
+        PlayAnimationOnce(this, g_strTurnLeft);
         break;
     case 0x1E:
-        PlayAnimationOnce(this, lbl_8019726C);
+        PlayAnimationOnce(this, g_strStunnedFlinch);
         break;
     case 0x1F:
-        PlayAnimationOnce(this, lbl_80197270);
+        PlayAnimationOnce(this, g_strStunnedLp);
         break;
     case 2:
-        PlayAnimationOnce(this, lbl_801970A0);
+        PlayAnimationOnce(this, g_strIdle1);
         break;
     case 3:
     case 0xB:
     case 0xC:
     case 0xD:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801971D8) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801971D8);
+        if (m_pAnimD0->IsPlayingAnimation(g_strRecoil) == 0)
+            m_pAnimD0->PlayAnimation(g_strRecoil);
         break;
     case 0x83:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801970A8) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801970A8);
+        if (m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0)
+            m_pAnimD0->PlayAnimation(g_strIdleLp);
         break;
     default:
         AEnemy::PlayStateAnimation(a_iUnk);
         break;
     }
     // The gun animation stops in state 0x68 and runs otherwise.
-    if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 1) {
-        AToshiAnimationRef *pNode = m_pAnimD0->m_oAnimations.FindAnimationRef(lbl_80196F7C);
+    if (m_pAnimD0->IsPlayingAnimation(g_strFacing) == 1) {
+        AToshiAnimationRef *pNode = m_pAnimD0->m_oAnimations.FindAnimationRef(g_strFacing);
         if (a_iUnk == 0x68) {
             if (pNode != TNULL)
                 pNode->SetWeight(0.0f);
@@ -464,7 +464,7 @@ void APopper::OnDeath()
     SetVisible(0);
     AExplosionManager *pEffects = AExplosionManager::ms_pSingleton;
     pEffects->StartExplosion(
-        GetCentre(), lbl_80196F18, lbl_80196F14, TString8("fx_ddaytrooperexplosion", TNULL),
+        GetCentre(), g_strDdtrooperExplodeLight, g_strDdtrooperExplodeDark, TString8("fx_ddaytrooperexplosion", TNULL),
         TString8("fx_ddaytrooperexplosionadd", TNULL), 0,
         TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
     m_pCollision->m_iFlags = 0;

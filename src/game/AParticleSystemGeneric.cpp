@@ -15,10 +15,10 @@
 extern TINT lbl_80195DFC __asm__("lbl_80195DFC");
 
 // Property names (game/APooledStrings.cpp).
-extern TPString8 lbl_80196CFC; // "Name"
-extern TPString8 lbl_80196B90; // "AParticleSystemGeneric"
-extern TPString8 lbl_80196D08; // "NumToPool"
-extern TPString8 lbl_80196C44; // "EmitterType"
+extern TPString8 g_strName; // "Name"
+extern TPString8 g_strAParticleSystemGeneric; // "AParticleSystemGeneric"
+extern TPString8 g_strNumToPool; // "NumToPool"
+extern TPString8 g_strEmitterType; // "EmitterType"
 
 TDEFINE_CLASS_NORUNTIME(AParticleSystemCreateData, TObject, 0x10000, 1);
 TDEFINE_CLASS(AParticleSystemType, TObject, 0x10000, 16);
@@ -47,19 +47,19 @@ AParticleSystemType::~AParticleSystemType()
 
 void AParticleSystemType::Create(const PProperties *a_pProperties)
 {
-    a_pProperties->GetRequiredPropertyValue(m_strName, lbl_80196CFC);
+    a_pProperties->GetRequiredPropertyValue(m_strName, g_strName);
     // An empty string first, then the assignment (TPString8(TNULL) ends a
     // CSE block, so the copy keeps its pointer in a register).
     TPString8 strClass(TNULL);
-    strClass = lbl_80196B90;
-    a_pProperties->GetOptionalPropertyValue(m_iNumToPool, lbl_80196D08);
+    strClass = g_strAParticleSystemGeneric;
+    a_pProperties->GetOptionalPropertyValue(m_iNumToPool, g_strNumToPool);
     m_pSystemClass = TClass::Find(strClass.GetString(), &AParticleSystemGeneric::ms_oClass);
     TQList<PProperty> &rList = const_cast<TQList<PProperty> &>(a_pProperties->m_llProperties);
     TQList<PProperty>::Iterator it = rList.Begin();
     // The end goes through the property pointer each time (rList.End() is
     // 6 instructions off).
     while (it != const_cast<PProperties *>(a_pProperties)->m_llProperties.End()) {
-        if (it->m_oName.m_strName.GetPtr() == lbl_80196C44.GetPtr()) {
+        if (it->m_oName.m_strName.GetPtr() == g_strEmitterType.GetPtr()) {
             CreateEmitterType(it->m_oValue.GetProperties());
             break;
         }

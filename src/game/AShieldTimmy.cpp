@@ -13,7 +13,7 @@ TDEFINE_CLASS_NORUNTIME(AShieldTimmy, AShield, 0x10000, 1);
 ATimmySparkList g_oShieldTimmyFreeList;
 
 AShieldTimmy::AShieldTimmy(void *a_pOwner)
-    : AShield(lbl_80197028, TString8("fx_ttshieldglow"), a_pOwner, 1.0f),
+    : AShield(g_strFxTtshield, TString8("fx_ttshieldglow"), a_pOwner, 1.0f),
       m_pGlowEmitter(TNULL)
 {
     AShieldEffect **pp = m_apEffects;
@@ -45,9 +45,9 @@ void AShieldTimmy::Raise()
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     m_fImpactTime = fMin + (fMax - fMin) * pRandom->GetFloat();
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80197258, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        g_strStarsShield, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
-        m_pGlowEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197258);
+        m_pGlowEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strStarsShield);
 }
 
 void AShieldTimmy::ClearBolts()
@@ -137,8 +137,8 @@ void AShieldTimmy::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a
 {
     AShield::OnShieldBroken(a_rPosition, a_rDirection);
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80197208, a_rPosition, a_rDirection, 1);
-    AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197208);
+        g_strShieldBreakTimmy, a_rPosition, a_rDirection, 1);
+    AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strShieldBreakTimmy);
     pObj->EmitCount(pObj->m_pData->m_pType->m_iNumToPreEmit);
 }
 

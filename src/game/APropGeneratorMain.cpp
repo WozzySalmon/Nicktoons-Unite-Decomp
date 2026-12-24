@@ -34,13 +34,13 @@ TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
-extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+extern TPString8 g_strDdtrooperExplodeDark __asm__("g_strDdtrooperExplodeDark");
 
-extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+extern TPString8 g_strDdtrooperExplodeLight __asm__("g_strDdtrooperExplodeLight");
 
 extern const TVector4 lbl_8012A6D0 __asm__("lbl_8012A6D0");
 
-extern TPString8 lbl_8019703C __asm__("lbl_8019703C");
+extern TPString8 g_strGeneratorSparks __asm__("g_strGeneratorSparks");
 
 TDEFINE_CLASS(APropGeneratorMain, AWorldPropAnimated, 0x10000, 16);
 
@@ -202,7 +202,7 @@ void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         TString8 str1("fx_ddaytrooperexplosion");
         TString8 str2("fx_ddaytrooperexplosionadd");
         TVector4 oVec(0.992157f, 0.55686f, 0.298039f, 1.0f);
-        pMgr->StartExplosion(oPos, lbl_80196F18, lbl_80196F14, str1, str2, 0, oVec, 1, 1.0f);
+        pMgr->StartExplosion(oPos, g_strDdtrooperExplodeLight, g_strDdtrooperExplodeDark, str1, str2, 0, oVec, 1, 1.0f);
     }
     ACameraController::ms_pSingleton->AddShake(2, 0.05f, 2.0f);
 }
@@ -599,7 +599,7 @@ void APropGeneratorMain::AimBeam()
         vPos.w = 1.0f;
         TVector4 vForward = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
-        m_pEffect1D8 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_8019703C, vPos, vForward, 1);
+        m_pEffect1D8 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(g_strGeneratorSparks, vPos, vForward, 1);
     }
 
     mFrame.GetBasisVector4(BASISVECTOR_RIGHT, vRow);
@@ -630,7 +630,7 @@ void APropGeneratorMain::AimBeam()
         vPos.w = 1.0f;
         TVector4 vForward = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
-        m_pEffect1DC = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_8019703C, vPos, vForward, 1);
+        m_pEffect1DC = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(g_strGeneratorSparks, vPos, vForward, 1);
     }
     m_fTimer1EC = 0.0f;
     m_fTimer1F0 = 0.0f;

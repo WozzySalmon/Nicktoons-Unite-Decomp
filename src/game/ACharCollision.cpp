@@ -64,37 +64,37 @@ extern const TFLOAT lbl_801984C8;
 
 extern const TFLOAT lbl_801984D0;
 
-extern TPString8 lbl_80196FC0 __asm__("lbl_80196FC0");
+extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
 
-extern TPString8 lbl_80196FF0 __asm__("lbl_80196FF0");
+extern TPString8 g_strFleeLp __asm__("g_strFleeLp");
 
-extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
 
-extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
+extern TPString8 g_strRunLp __asm__("g_strRunLp");
 
-extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+extern TPString8 g_strWalkLp __asm__("g_strWalkLp");
 
-extern TPString8 lbl_801970D8 __asm__("lbl_801970D8");
+extern TPString8 g_strJumpEnd __asm__("g_strJumpEnd");
 
-extern TPString8 lbl_801970DC __asm__("lbl_801970DC");
+extern TPString8 g_strJumpEndKarateSTATIC __asm__("g_strJumpEndKarateSTATIC");
 
-extern TPString8 lbl_801970E0 __asm__("lbl_801970E0");
+extern TPString8 g_strJumpEndSTATIC __asm__("g_strJumpEndSTATIC");
 
-extern TPString8 lbl_801970EC __asm__("lbl_801970EC");
+extern TPString8 g_strJumpUp __asm__("g_strJumpUp");
 
-extern TPString8 lbl_801970F0 __asm__("lbl_801970F0");
+extern TPString8 g_strJumpUpKarateSTATIC __asm__("g_strJumpUpKarateSTATIC");
 
-extern TPString8 lbl_801970F4 __asm__("lbl_801970F4");
+extern TPString8 g_strJumpUpSTATIC __asm__("g_strJumpUpSTATIC");
 
-extern TPString8 lbl_80197104 __asm__("lbl_80197104");
+extern TPString8 g_strPooledKnockBack __asm__("g_strPooledKnockBack");
 
-extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+extern TPString8 g_strRecoil __asm__("g_strRecoil");
 
-extern TPString8 lbl_801970CC __asm__("lbl_801970CC");
+extern TPString8 g_strJumpDown __asm__("g_strJumpDown");
 
-extern TPString8 lbl_80197108 __asm__("lbl_80197108");
+extern TPString8 g_strKnockDown __asm__("g_strKnockDown");
 
-extern TPString8 lbl_801970D4 __asm__("lbl_801970D4");
+extern TPString8 g_strJumpDownSTATIC __asm__("g_strJumpDownSTATIC");
 
 extern TFLOAT lbl_801959C0 __asm__("lbl_801959C0");
 
@@ -102,7 +102,7 @@ extern TFLOAT lbl_801959C4 __asm__("lbl_801959C4");
 
 extern TFLOAT lbl_801959C8 __asm__("lbl_801959C8");
 
-extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
+extern TPString8 g_strDustPuff __asm__("g_strDustPuff");
 
 // The array of plain vectors (up to 10) the ground search callback below
 // keeps (the vectors start at 0x10); the array of hit records is in

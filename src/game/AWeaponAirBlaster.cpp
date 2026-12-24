@@ -24,9 +24,9 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
-extern TPString8 lbl_80196E20 __asm__("lbl_80196E20");
+extern TPString8 g_strAirBlastGround __asm__("g_strAirBlastGround");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
-extern TPString8 lbl_80196E24 __asm__("lbl_80196E24");
+extern TPString8 g_strAirPuff __asm__("g_strAirPuff");
 
 TDEFINE_CLASS(AWeaponAirBlaster, TObject, 0x10000, 16);
 
@@ -109,9 +109,9 @@ void AWeaponAirBlaster::StartCharge()
     m_pSphereModel->SetVisible(1);
     m_pGlowModel->SetVisible(1);
     m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196E20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        g_strAirBlastGround, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pEffect) {
-        AParticleEmitter *pObjects = m_pEffect->GetEmitter(lbl_80196E20);
+        AParticleEmitter *pObjects = m_pEffect->GetEmitter(g_strAirBlastGround);
         for (TINT i = 0; i < 3; i++) {
             AParticle *pParticle = pObjects->EmitOne();
             if (pParticle) {
@@ -148,7 +148,7 @@ void AWeaponAirBlaster::StopCharge()
         TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         TVector4 vPos = oMatrix.GetTranslation();
         vPos.Add(vForward * 0.2f);
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80196E24, vPos, vForward, 1);
+        AParticleManager::ms_pSingleton->StartEffect(g_strAirPuff, vPos, vForward, 1);
     }
     m_iState = 0;
     m_pSphereModel->SetVisible(0);

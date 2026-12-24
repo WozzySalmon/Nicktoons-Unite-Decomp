@@ -14,7 +14,7 @@
 #include "toshi/TStringManager.h"
 
 // The string table and the singleton objects are owned by other units.
-extern TPString8 g_strUnk80197220 __asm__("lbl_80197220");
+extern TPString8 g_strUnk80197220 __asm__("g_strShoot");
 
 TDEFINE_CLASS(AActor, ANTWorldEntityAnimated, 0x10000, 16);
 

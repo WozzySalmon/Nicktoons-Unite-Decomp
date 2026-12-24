@@ -6,7 +6,7 @@
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TMemory.h"
 
-extern TPString8 lbl_80196E1C __asm__("lbl_80196E1C");
+extern TPString8 g_strAbilityPodGlowShadow __asm__("g_strAbilityPodGlowShadow");
 
 APlacedParticle::APlacedParticle()
     : m_pParticle(TNULL)
@@ -42,9 +42,9 @@ void APlacedParticle::SetPosition(TVector4 &a_rVec)
 
 void APlacedParticle::Start()
 {
-    AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80196E1C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(g_strAbilityPodGlowShadow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pSystem)
-        m_pEmitter = pSystem->GetEmitter(lbl_80196E1C);
+        m_pEmitter = pSystem->GetEmitter(g_strAbilityPodGlowShadow);
     UpdateParticle();
 }
 

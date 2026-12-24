@@ -21,7 +21,7 @@ TDEFINE_CLASS(AWeaponFreezeRay, ATimmyWeapon, 0x10000, 4);
 
 TPString8Static g_oAWeaponFreezeRayName = "timmyfreeze";
 
-extern TPString8 lbl_80197068 __asm__("lbl_80197068");
+extern TPString8 g_strGloveSnowflake __asm__("g_strGloveSnowflake");
 
 AWeaponFreezeRay::AWeaponFreezeRay()
     : m_pEffect20(TNULL), m_iUnk24(0)
@@ -83,7 +83,7 @@ void AWeaponFreezeRay::SetVisible(TBOOL a_bUnk)
         TMatrix44 oMatrix;
         m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
         m_pEffect20 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-            lbl_80197068, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
+            g_strGloveSnowflake, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
     } else if (m_pEffect20) {
         m_pEffect20->StopEmitting(0, 1);
         m_pEffect20 = TNULL;

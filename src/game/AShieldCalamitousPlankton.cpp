@@ -13,11 +13,11 @@
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitousPlankton, AShield, 0x10000, 1);
 
-extern TPString8 lbl_80197020 __asm__("lbl_80197020");
+extern TPString8 g_strFxPlanktonshield __asm__("g_strFxPlanktonshield");
 extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
 
 AShieldCalamitousPlankton::AShieldCalamitousPlankton(void *a_pUnk, const TVector4 &a_rcUnk)
-    : AShield(lbl_80197020, TString8("fx_planktonshieldglow", TNULL), a_pUnk, 1.0f)
+    : AShield(g_strFxPlanktonshield, TString8("fx_planktonshieldglow", TNULL), a_pUnk, 1.0f)
 {
     UpdateRadius();
     for (TINT i = 0; i < 3; i++)

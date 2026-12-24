@@ -43,8 +43,8 @@ template <>
 TINT T2Vector<AAINodeHash::NodeRef, AAINetwork::MAX_NODES>::Size() const;
 
 
-extern TPString8 g_strAnimFollow __asm__("lbl_80196F28");
-extern TPString8 g_strAnimFollowCheck __asm__("lbl_80196F2C");
+extern TPString8 g_strAnimFollow __asm__("g_strDeathIdle");
+extern TPString8 g_strAnimFollowCheck __asm__("g_strDeathStart");
 
 TClass *ASandy::GetClass() const { return &ms_oClass; }
 

@@ -68,12 +68,12 @@ void ASoakSlamShockwave::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
     for (TINT i = 0; i < 4; i++)
         m_aModels[i].Start(a_rPosition, a_fScale);
 
-    AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80197238, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(g_strSoakSlamRipples, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pSystem)
-        m_pSplashEmitter = pSystem->GetEmitter(lbl_80197238);
-    pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        m_pSplashEmitter = pSystem->GetEmitter(g_strSoakSlamRipples);
+    pSystem = AParticleManager::ms_pSingleton->StartEffect(g_strSoakSlamImpact, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pSystem) {
-        m_pRingEmitter = pSystem->GetEmitter(lbl_80197234);
+        m_pRingEmitter = pSystem->GetEmitter(g_strSoakSlamImpact);
         m_pRingEmitter->m_pData->m_pSystem->m_vPosition = a_rPosition;
     }
 

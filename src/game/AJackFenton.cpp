@@ -26,25 +26,25 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMatrix44.h"
 
-extern TPString8 lbl_801970AC __asm__("lbl_801970AC");
+extern TPString8 g_strJackfenton __asm__("g_strJackfenton");
 
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
-extern TPString8 lbl_80196F84 __asm__("lbl_80196F84");
+extern TPString8 g_strFentonpunch1 __asm__("g_strFentonpunch1");
 
-extern TPString8 lbl_80196F88 __asm__("lbl_80196F88");
+extern TPString8 g_strFentonpunch2 __asm__("g_strFentonpunch2");
 
-extern TPString8 lbl_80196F8C __asm__("lbl_80196F8C");
+extern TPString8 g_strFentonpunch3 __asm__("g_strFentonpunch3");
 
-extern TPString8 lbl_80196C8C __asm__("lbl_80196C8C");
+extern TPString8 g_strImpactEnd __asm__("g_strImpactEnd");
 
-extern TPString8 lbl_80196C90 __asm__("lbl_80196C90");
+extern TPString8 g_strImpactStart __asm__("g_strImpactStart");
 
-extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+extern TPString8 g_strRecoil __asm__("g_strRecoil");
 
-extern TPString8 lbl_80197270 __asm__("lbl_80197270");
+extern TPString8 g_strStunnedLp __asm__("g_strStunnedLp");
 
-extern TPString8 lbl_80197274 __asm__("lbl_80197274");
+extern TPString8 g_strStunnedWalk __asm__("g_strStunnedWalk");
 
 extern TFLOAT lbl_801973D8 __asm__("lbl_801973D8");
 
@@ -57,7 +57,7 @@ TDEFINE_CLASS(AJackFenton, AEnemy, 0x10000, 16);
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
 AJackFenton::AJackFenton()
-    : AEnemy(lbl_801970AC), m_iGloveState(0),
+    : AEnemy(g_strJackfenton), m_iGloveState(0),
       m_oUnk41C(0.0f, 1.5f), m_oUnk430(0.0f, 1.5f)
 {
     static_cast<ANTCharEntity *>(this)->CreateBaseComponents();
@@ -222,7 +222,7 @@ void AJackFenton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
     AAnimationBreakpointFrame *pEvent = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
     if (pEvent->GetClass() != pClass)
         return;
-    if (pEvent->m_strName == lbl_80196C90) {
+    if (pEvent->m_strName == g_strImpactStart) {
         m_oComponents.m_pMotor->SetSlidingDisabled(0);
         TINT iType = 0x1D;
         TVector4 vUp = GetFacing();
@@ -237,7 +237,7 @@ void AJackFenton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
             lbl_801973DC = 1;
         }
         MeleeAttack(GetFacing(), 2.0f, lbl_801973D8, iType, 1, TVector4::VEC_ZERO);
-    } else if (pEvent->m_strName == lbl_80196C8C) {
+    } else if (pEvent->m_strName == g_strImpactEnd) {
         m_oComponents.m_pMotor->SetSlidingDisabled(1);
     }
 }
@@ -274,27 +274,27 @@ void AJackFenton::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x5B:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80196F84) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80196F84);
+        if (m_pAnimD0->IsPlayingAnimation(g_strFentonpunch1) == 0)
+            m_pAnimD0->PlayAnimation(g_strFentonpunch1);
         m_iGloveState = 0;
         break;
     case 0x5C:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80196F88) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80196F88);
+        if (m_pAnimD0->IsPlayingAnimation(g_strFentonpunch2) == 0)
+            m_pAnimD0->PlayAnimation(g_strFentonpunch2);
         m_iGloveState = 0;
         break;
     case 0x5D:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80196F8C) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80196F8C);
+        if (m_pAnimD0->IsPlayingAnimation(g_strFentonpunch3) == 0)
+            m_pAnimD0->PlayAnimation(g_strFentonpunch3);
         m_iGloveState = 0;
         break;
     case 3:
     case 0xB:
     case 0x81: {
         ANTCharEntity *pChar = this;
-        if (pChar->m_pAnimD0->IsPlayingAnimation(lbl_801971D8) == 0) {
-            pChar->m_pAnimD0->PlayAnimation(lbl_801971D8);
-            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(lbl_801971D8));
+        if (pChar->m_pAnimD0->IsPlayingAnimation(g_strRecoil) == 0) {
+            pChar->m_pAnimD0->PlayAnimation(g_strRecoil);
+            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(g_strRecoil));
         }
         break;
     }
@@ -311,11 +311,11 @@ void AJackFenton::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     AEnemy *pEnemy = this;
     if (pChar->GetPossessed() == 0) {
         if (pEnemy->GetState() == 1) {
-            if (pEnemy->m_pAnimD0->IsPlayingAnimation(lbl_80197274) == 0)
-                pEnemy->m_pAnimD0->PlayAnimation(lbl_80197274);
+            if (pEnemy->m_pAnimD0->IsPlayingAnimation(g_strStunnedWalk) == 0)
+                pEnemy->m_pAnimD0->PlayAnimation(g_strStunnedWalk);
         } else if (pEnemy->GetState() == 2) {
-            if (pEnemy->m_pAnimD0->IsPlayingAnimation(lbl_80197270) == 0)
-                pEnemy->m_pAnimD0->PlayAnimation(lbl_80197270);
+            if (pEnemy->m_pAnimD0->IsPlayingAnimation(g_strStunnedLp) == 0)
+                pEnemy->m_pAnimD0->PlayAnimation(g_strStunnedLp);
         }
     } else {
         AEnemy::UpdateStateAnimation(a_fDeltaTime);
@@ -360,19 +360,19 @@ void AJackFenton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
     // The last two names are joined with `|`, not `||`: the original
     // computes both bool results (one by xor/subfic/adde, one by
     // li 1/beq/li 0) and tests them with or.
-    if (m_iPossessed == 1 && (pEvent->m_strName == lbl_80196F84 ||
-                           (pEvent->m_strName == lbl_80196F88) | (pEvent->m_strName == lbl_80196F8C))) {
+    if (m_iPossessed == 1 && (pEvent->m_strName == g_strFentonpunch1 ||
+                           (pEvent->m_strName == g_strFentonpunch2) | (pEvent->m_strName == g_strFentonpunch3))) {
         ANTCharEntity *pChar = this;
         if (m_iGloveState != 0) {
-            if (pEvent->m_strName == lbl_80196F84) {
+            if (pEvent->m_strName == g_strFentonpunch1) {
                 SetState(0x5C, -1.0f);
                 return;
             }
-            if (pEvent->m_strName == lbl_80196F88) {
+            if (pEvent->m_strName == g_strFentonpunch2) {
                 SetState(0x5D, -1.0f);
                 return;
             }
-            if (pEvent->m_strName == lbl_801971D8) {
+            if (pEvent->m_strName == g_strRecoil) {
                 if (pChar->m_iPossessed != 0)
                     m_oComponents.m_pMotor->ResetComponent();
                 m_iLastAttack = -1;

@@ -19,9 +19,9 @@
 #include "game/AProjectileFlare.h"
 #include "game/TUnk7F1808E0.h"
 
-extern TPString8 lbl_80196F94;
-extern TPString8 lbl_80196FA0;
-extern TPString8 lbl_80196FA4;
+extern TPString8 g_strFlare;
+extern TPString8 g_strFlareSmoke;
+extern TPString8 g_strFlareTrail;
 extern TINT lbl_80198068;
 extern const TFLOAT lbl_801984CC;
 extern const TFLOAT lbl_801984D0;
@@ -52,9 +52,9 @@ void AProjectileFlare::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     m_fUnk80 = 0.5f;
 
     m_pFlameEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        g_strFlare, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pFlameEffect) {
-        m_pFlame = (AParticle *)((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(lbl_80196F94)->EmitOne();
+        m_pFlame = (AParticle *)((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(g_strFlare)->EmitOne();
         if (m_pFlame) {
             m_pFlame->m_vPosition = a_rUnk10;
             m_pFlame->m_fSize = 1.5625f;
@@ -64,9 +64,9 @@ void AProjectileFlare::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
     m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196FA4, m_vPosition, vDirection, TTRUE);
+        g_strFlareTrail, m_vPosition, vDirection, TTRUE);
     m_pEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196FA0, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+        g_strFlareSmoke, m_vPosition, TVector4::VEC_NEGY, TTRUE);
     m_oShadow.Start();
 }
 

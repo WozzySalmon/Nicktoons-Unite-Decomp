@@ -98,7 +98,7 @@ extern TINT lbl_80195CC0 __asm__("lbl_80195CC0");
 
 
 
-extern TPString8 lbl_80196FC0 __asm__("lbl_80196FC0");
+extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
 
 // The 0x10-byte root of the player-target list, in this unit's .bss after
 // ms_oClass (defined there, so it is constructed after the class).
@@ -369,7 +369,7 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVect
     pChar->StartHitFlash();
     TVector4 vDir = a_rcUnk - pChar->m_vTranslation;
     vDir.NormaliseXZ();
-    AParticleManager::ms_pSingleton->StartEffect(lbl_80196FC0, pChar->GetCentre(), vDir, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(g_strFlashSparks, pChar->GetCentre(), vDir, TTRUE);
     AGlowManagerView::ms_pSingleton->StartStunRing(pChar);
     if (!((ANTCharEntity *)m_pOwner)->IsInvulnerable()) {
         switch (GetHitEffectKind(a_iId)) {

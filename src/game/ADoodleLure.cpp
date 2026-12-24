@@ -24,8 +24,8 @@
 #include "toshi/TVector4.h"
 #include "toshi/TArray.h"
 
-extern TPString8 lbl_80197124 __asm__("lbl_80197124");
-extern TPString8 lbl_80197298 __asm__("lbl_80197298");
+extern TPString8 g_strLure __asm__("g_strLure");
+extern TPString8 g_strUnfold __asm__("g_strUnfold");
 extern T2GlobalAllocator lbl_80197624;
 
 // Stand-in for an inline member the original linker removed.
@@ -90,7 +90,7 @@ void ADoodleLure::CreateAnimations()
 
     {
         TRef<AModelInstance> oRef = m_pModel->GetModelRef();
-        pFirst->Create(&lbl_80197298, oRef.Get()->GetSkeleton(), oVec);
+        pFirst->Create(&g_strUnfold, oRef.Get()->GetSkeleton(), oVec);
     }
     pNamedSet->AddAnimation(m_pAnimations);
 
@@ -99,7 +99,7 @@ void ADoodleLure::CreateAnimations()
     oVec.m_iUnk10 = 1;
     {
         TRef<AModelInstance> oRef = m_pModel->GetModelRef();
-        pAnim->Create(&lbl_80197124, oRef.Get()->GetSkeleton(), oVec);
+        pAnim->Create(&g_strLure, oRef.Get()->GetSkeleton(), oVec);
     }
     pNamedSet->AddAnimation(m_pUnk10);
 }
@@ -134,7 +134,7 @@ void ADoodleLure::Stop()
         m_iActive = 0;
         m_pOwner = TNULL;
         m_iHasLured = 0;
-        m_pModel->StopAnimation(lbl_80197124);
+        m_pModel->StopAnimation(g_strLure);
         ShowModel(0);
         m_fScale = 1.0f;
     }
@@ -157,12 +157,12 @@ void ADoodleLure::Update(TFLOAT a_fDelta)
 
     switch (m_iState) {
     case 2:
-        m_pModel->PlayAnimation(lbl_80197298);
+        m_pModel->PlayAnimation(g_strUnfold);
         m_iState = 3;
         return;
     case 3:
-        if (!m_pModel->IsPlayingAnimation(lbl_80197298) || m_pModel->IsAnimationDone(lbl_80197298)) {
-            m_pModel->PlayAnimation(lbl_80197124);
+        if (!m_pModel->IsPlayingAnimation(g_strUnfold) || m_pModel->IsAnimationDone(g_strUnfold)) {
+            m_pModel->PlayAnimation(g_strLure);
             m_iState = 4;
             return;
         }

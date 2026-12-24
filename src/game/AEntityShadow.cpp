@@ -22,7 +22,7 @@
 
 // The marker's shared particle emitter (kept by the first marker made).
 extern AParticleEmitter *lbl_80195D38 __asm__("lbl_80195D38");
-extern TPString8 lbl_801971F8 __asm__("lbl_801971F8");
+extern TPString8 g_strPooledShadow __asm__("g_strPooledShadow");
 extern const TFLOAT lbl_801984CC;
 extern const TFLOAT lbl_801984C8;
 TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
@@ -41,8 +41,8 @@ AEntityShadow::AEntityShadow(void *a_pOwner, TFLOAT a_fUnk)
     m_fSize = a_fUnk;
     if (lbl_80195D38 == TNULL) {
         AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-            lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-        lbl_80195D38 = pSystem->GetEmitter(lbl_801971F8);
+            g_strPooledShadow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        lbl_80195D38 = pSystem->GetEmitter(g_strPooledShadow);
     }
 }
 

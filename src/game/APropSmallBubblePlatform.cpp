@@ -12,9 +12,9 @@
 #include "toshi/TRef.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strBubble __asm__("lbl_80196E90");
-extern TPString8 g_strAnimIdle __asm__("lbl_80196E58");
-extern TPString8 g_strAnimMove __asm__("lbl_80196E68");
+extern TPString8 g_strBubble __asm__("g_strBubble");
+extern TPString8 g_strAnimIdle __asm__("g_strAnimIdle");
+extern TPString8 g_strAnimMove __asm__("g_strAnimMove");
 
 TDEFINE_CLASS(APropSmallBubblePlatform, APropPlatform, 0x10000, 16);
 

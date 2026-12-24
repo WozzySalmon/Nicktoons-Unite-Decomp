@@ -38,27 +38,27 @@
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
 
-extern TPString8 lbl_801972C8 __asm__("lbl_801972C8");
-extern TPString8 lbl_801972DC __asm__("lbl_801972DC");
-extern TPString8 lbl_801972D4 __asm__("lbl_801972D4");
-extern TPString8 lbl_801972D8 __asm__("lbl_801972D8");
-extern TPString8 lbl_801972E0 __asm__("lbl_801972E0");
-extern TPString8 lbl_801972E4 __asm__("lbl_801972E4");
-extern TPString8 lbl_801972E8 __asm__("lbl_801972E8");
-extern TPString8 lbl_80197160 __asm__("lbl_80197160");
-extern TPString8 lbl_8019715C __asm__("lbl_8019715C");
-extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
-extern TPString8 lbl_80197278 __asm__("lbl_80197278");
-extern TPString8 lbl_80196F7C __asm__("lbl_80196F7C");
-extern TPString8 lbl_801970A0 __asm__("lbl_801970A0");
-extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
-extern TPString8 lbl_80196BE0 __asm__("lbl_80196BE0");
-extern TPString8 lbl_80196BEC __asm__("lbl_80196BEC");
-extern TPString8 lbl_80196C04 __asm__("lbl_80196C04");
-extern TPString8 lbl_80196C78 __asm__("lbl_80196C78");
-extern TPString8 lbl_80196D60 __asm__("lbl_80196D60");
-extern TPString8 lbl_80196D9C __asm__("lbl_80196D9C");
-extern TPString8 lbl_80197040 __asm__("lbl_80197040");
+extern TPString8 g_strWalker __asm__("g_strWalker");
+extern TPString8 g_strWalkerDustTrail __asm__("g_strWalkerDustTrail");
+extern TPString8 g_strWalkerDash __asm__("g_strWalkerDash");
+extern TPString8 g_strWalkerDashcharge __asm__("g_strWalkerDashcharge");
+extern TPString8 g_strWalkerGhostblast __asm__("g_strWalkerGhostblast");
+extern TPString8 g_strWalkerJumpslam __asm__("g_strWalkerJumpslam");
+extern TPString8 g_strWalkerSlam __asm__("g_strWalkerSlam");
+extern TPString8 g_strPhaseout __asm__("g_strPhaseout");
+extern TPString8 g_strPhasein __asm__("g_strPhasein");
+extern TPString8 g_strRecoil __asm__("g_strRecoil");
+extern TPString8 g_strPooledSummon __asm__("g_strPooledSummon");
+extern TPString8 g_strFacing __asm__("g_strFacing");
+extern TPString8 g_strIdle1 __asm__("g_strIdle1");
+extern TPString8 g_strIdleLp __asm__("g_strIdleLp");
+extern TPString8 g_strBreakpoint __asm__("g_strBreakpoint");
+extern TPString8 g_strChargeShield __asm__("g_strChargeShield");
+extern TPString8 g_strDeactivateShield __asm__("g_strDeactivateShield");
+extern TPString8 g_strGhostBlast __asm__("g_strGhostBlast");
+extern TPString8 g_strSlam __asm__("g_strSlam");
+extern TPString8 g_strSummon __asm__("g_strSummon");
+extern TPString8 g_strGhostBlastFlash __asm__("g_strGhostBlastFlash");
 extern TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
 extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
@@ -83,10 +83,10 @@ static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 }
 
 AWalker::AWalker()
-    : AEnemyBoss(lbl_801972C8)
-    , m_oGrabBeam(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), lbl_80197040, 1.5f, 2.5f, 0.57f)
+    : AEnemyBoss(g_strWalker)
+    , m_oGrabBeam(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), g_strGhostBlastFlash, 1.5f, 2.5f, 0.57f)
     , m_iUnkA50(0), m_iUnkA54(0), m_iUnkA6C(0), m_iUnkA70(0), m_iCurrentPoint(0), m_fUnkA78(-1.0f), m_fUnkA7C(-1.0f)
-    , m_oTrail(lbl_801972DC, g_pBossData->m_pEffects->m_fWalkerTrailStep)
+    , m_oTrail(g_strWalkerDustTrail, g_pBossData->m_pEffects->m_fWalkerTrailStep)
 {
     ANTWorldEntityAnimated::SetVisible(1);
     CreateBaseComponents();
@@ -400,9 +400,9 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
     if (pFrame->GetClass() != pClass)
         return;
-    if (pFrame->m_strName == lbl_80196D9C && GetState() == 0x4E) {
+    if (pFrame->m_strName == g_strSummon && GetState() == 0x4E) {
         SummonMinions();
-    } else if (pFrame->m_strName == lbl_80196C78 && GetState() == 0x58) {
+    } else if (pFrame->m_strName == g_strGhostBlast && GetState() == 0x58) {
         // The beam starts between the two fingers, half a unit up.
         TVector4 vFirst;
         TVector4 vSecond;
@@ -419,7 +419,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         vFirst.y += 0.5f;
         vSecond.y += 0.5f;
         m_oGrabBeam.Fire((vFirst + vSecond) * 0.5f, this);
-    } else if (pFrame->m_strName == lbl_80196D60) {
+    } else if (pFrame->m_strName == g_strSlam) {
         // A shockwave from the foot, in the first free one.
         TVector4 vFoot;
         TMatrix44 mFoot;
@@ -431,12 +431,12 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
                 return;
             }
         }
-    } else if (pFrame->m_strName == lbl_80196BEC) {
+    } else if (pFrame->m_strName == g_strChargeShield) {
         m_oShield890.RaiseShield();
-    } else if (pFrame->m_strName == lbl_80196C04) {
+    } else if (pFrame->m_strName == g_strDeactivateShield) {
         m_oShield890.LowerShield();
         m_oTrail.Stop();
-    } else if (pFrame->m_strName == lbl_80196BE0) {
+    } else if (pFrame->m_strName == g_strBreakpoint) {
         if (GetState() == 0x5A) {
             AGlowManagerView::ms_pSingleton->StartGlow(static_cast<ANTCharEntity *>(this));
         } else if (GetState() == 0x55) {
@@ -453,20 +453,20 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
         return;
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     const void *iId = pFrame->m_strName.GetPtr();
-    if (iId == lbl_801972D4.GetPtr()) {
+    if (iId == g_strWalkerDash.GetPtr()) {
         pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
         pChar->m_iCollisionFlags = lbl_80197CFC | 2;
         m_aFlagsAB8[m_iCurrentPoint] = 1;
         PickFarthestPoint();
-    } else if (iId == lbl_801972E4.GetPtr()) {
+    } else if (iId == g_strWalkerJumpslam.GetPtr()) {
         m_iUnkA54 = 0;
-    } else if (iId == lbl_801972E8.GetPtr()) {
+    } else if (iId == g_strWalkerSlam.GetPtr()) {
         m_iUnkA6C = 0;
         m_iUnkA54 = 0;
         if (m_iStateAC8 == 5 && m_aFlagsAB8[0] != 0 && m_aFlagsAB8[1] != 0 &&
             m_aFlagsAB8[2] != 0 && m_aFlagsAB8[3] != 0)
             SetPhase(6);
-    } else if (iId == lbl_80197160.GetPtr()) {
+    } else if (iId == g_strPhaseout.GetPtr()) {
         pChar->m_pCollision->m_iFlags = 0;
         pChar->m_iCollisionFlags = 0x40;
         ShowPhased(0);
@@ -483,12 +483,12 @@ void AWalker::PlayStateAnimation(TINT a_iState)
 
     switch (a_iState) {
     case 0x4E:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80197278) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80197278);
+        if (m_pAnimD0->IsPlayingAnimation(g_strPooledSummon) == 0)
+            m_pAnimD0->PlayAnimation(g_strPooledSummon);
         break;
     case 0x59:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_8019715C) == 0)
-            m_pAnimD0->PlayAnimation(lbl_8019715C);
+        if (m_pAnimD0->IsPlayingAnimation(g_strPhasein) == 0)
+            m_pAnimD0->PlayAnimation(g_strPhasein);
         SetVisible(1);
         if (m_iStateAC8 == 2) {
             SetPosition(m_pTargetA94->m_vTranslation);
@@ -501,12 +501,12 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         }
         break;
     case 0x5A:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_80197160) == 0)
-            m_pAnimD0->PlayAnimation(lbl_80197160);
+        if (m_pAnimD0->IsPlayingAnimation(g_strPhaseout) == 0)
+            m_pAnimD0->PlayAnimation(g_strPhaseout);
         break;
     case 0x57: {
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801972D8) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801972D8);
+        if (m_pAnimD0->IsPlayingAnimation(g_strWalkerDashcharge) == 0)
+            m_pAnimD0->PlayAnimation(g_strWalkerDashcharge);
         TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vDirection);
@@ -514,8 +514,8 @@ void AWalker::PlayStateAnimation(TINT a_iState)
     }
     case 0x56: {
         // The jump to the current point.
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801972D4) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801972D4);
+        if (m_pAnimD0->IsPlayingAnimation(g_strWalkerDash) == 0)
+            m_pAnimD0->PlayAnimation(g_strWalkerDash);
         TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
         m_vUnkA80 = vDirection;
         m_vUnkA80.NormaliseXZ();
@@ -532,31 +532,31 @@ void AWalker::PlayStateAnimation(TINT a_iState)
     }
     case 0x55:
         if (m_iUnkA6C < g_pBossData->m_pTuning->m_iUnk00) {
-            if (m_pAnimD0->IsPlayingAnimation(lbl_801972E4) == 0)
-                m_pAnimD0->PlayAnimation(lbl_801972E4);
+            if (m_pAnimD0->IsPlayingAnimation(g_strWalkerJumpslam) == 0)
+                m_pAnimD0->PlayAnimation(g_strWalkerJumpslam);
         } else {
-            if (m_pAnimD0->IsPlayingAnimation(lbl_801972E8) == 0)
-                m_pAnimD0->PlayAnimation(lbl_801972E8);
+            if (m_pAnimD0->IsPlayingAnimation(g_strWalkerSlam) == 0)
+                m_pAnimD0->PlayAnimation(g_strWalkerSlam);
             m_iUnkA54 = 1;
         }
         TurnTowardsSelectedEnemy();
         break;
     case 0x54:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801972E8) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801972E8);
+        if (m_pAnimD0->IsPlayingAnimation(g_strWalkerSlam) == 0)
+            m_pAnimD0->PlayAnimation(g_strWalkerSlam);
         break;
     case 0x58:
-        if (m_pAnimD0->IsPlayingAnimation(lbl_801972E0) == 0)
-            m_pAnimD0->PlayAnimation(lbl_801972E0);
+        if (m_pAnimD0->IsPlayingAnimation(g_strWalkerGhostblast) == 0)
+            m_pAnimD0->PlayAnimation(g_strWalkerGhostblast);
         m_pAttackTarget = static_cast<ANTWorldEntity *>(m_oComponents.m_pBehaviour->GetSelectedEnemy());
         break;
     case 0x81:
     case 3:
     case 0xB: {
         ANTCharEntity *pChar = this;
-        if (pChar->m_pAnimD0->IsPlayingAnimation(lbl_801971D8) == 0) {
-            pChar->m_pAnimD0->PlayAnimation(lbl_801971D8);
-            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(lbl_801971D8));
+        if (pChar->m_pAnimD0->IsPlayingAnimation(g_strRecoil) == 0) {
+            pChar->m_pAnimD0->PlayAnimation(g_strRecoil);
+            SetStateTimeOut(pChar->m_pAnimD0->GetAnimationDuration(g_strRecoil));
         }
         break;
     }
@@ -588,19 +588,19 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     if (ASSeqController::ms_pSingleton->IsPlaying() == TTRUE)
         return;
 
-    if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 0)
-        m_pAnimD0->PlayAnimation(lbl_80196F7C);
+    if (m_pAnimD0->IsPlayingAnimation(g_strFacing) == 0)
+        m_pAnimD0->PlayAnimation(g_strFacing);
     if (GetState() == 2) {
         if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
             if (m_fUnkA7C < 0.0f) {
-                if (m_pAnimD0->IsPlayingAnimation(lbl_801970A0) == 0)
-                    m_pAnimD0->PlayAnimation(lbl_801970A0);
+                if (m_pAnimD0->IsPlayingAnimation(g_strIdle1) == 0)
+                    m_pAnimD0->PlayAnimation(g_strIdle1);
                 m_fUnkA7C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(2.5f, 4.0f);
-            } else if (m_pAnimD0->IsPlayingAnimation(lbl_801970A0) == 0 && m_pAnimD0->IsPlayingAnimation(lbl_801970A8) == 0) {
-                m_pAnimD0->PlayAnimation(lbl_801970A8);
+            } else if (m_pAnimD0->IsPlayingAnimation(g_strIdle1) == 0 && m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0) {
+                m_pAnimD0->PlayAnimation(g_strIdleLp);
             }
-        } else if (m_pAnimD0->IsPlayingAnimation(lbl_801970A8) == 0) {
-            m_pAnimD0->PlayAnimation(lbl_801970A8);
+        } else if (m_pAnimD0->IsPlayingAnimation(g_strIdleLp) == 0) {
+            m_pAnimD0->PlayAnimation(g_strIdleLp);
         }
     }
 
@@ -643,12 +643,12 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         fSpeed = 1.0f;
     }
     AAnimatableObject *pAnim = m_pAnimD0;
-    AToshiAnimationRef *pRef = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llAnimRefs, lbl_80196F7C);
+    AToshiAnimationRef *pRef = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llAnimRefs, g_strFacing);
     if (pRef == TNULL)
-        pRef = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llOverlayAnimRefs, lbl_80196F7C);
+        pRef = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llOverlayAnimRefs, g_strFacing);
     pRef->SetWeight(fSpeed);
-    if (GetState() == 0x57 && m_pAnimD0->IsPlayingAnimation(lbl_801972D8) != 0)
-        m_pAnimD0->SetAnimationSpeed(lbl_801972D8, 2.0f);
+    if (GetState() == 0x57 && m_pAnimD0->IsPlayingAnimation(g_strWalkerDashcharge) != 0)
+        m_pAnimD0->SetAnimationSpeed(g_strWalkerDashcharge, 2.0f);
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 

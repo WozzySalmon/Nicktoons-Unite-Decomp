@@ -8,7 +8,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TPString8.h"
 
-extern TPString8 g_str801971CC __asm__("lbl_801971CC");
+extern TPString8 g_str801971CC __asm__("g_strPowerupmegaorbits");
 
 TDEFINE_CLASS(APickupMegaPower, APickupMega, 0x10000, 16);
 

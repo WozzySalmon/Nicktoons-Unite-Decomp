@@ -23,10 +23,10 @@
 #include "game/AExplosionManager.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
-extern TPString8 lbl_80196F44;
-extern TPString8 lbl_801971BC;
-extern TPString8 lbl_801971C0;
-extern TPString8 lbl_801971C4;
+extern TPString8 g_strDustPuff;
+extern TPString8 g_strPopperMineExplodeDark;
+extern TPString8 g_strPopperMineExplodeLight;
+extern TPString8 g_strPopperMineShockwave;
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
@@ -274,11 +274,11 @@ void AProjectilePopperMine::Finish()
     if (bUnk)
         pEmitter->Stop();
 
-    AParticleManager::ms_pSingleton->StartEffect(lbl_801971C4, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(g_strPopperMineShockwave, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 
     AExplosionManager *pExplosions = AExplosionManager::ms_pSingleton;
     pExplosions->StartExplosion(
-        m_vPosition, lbl_801971C0, lbl_801971BC, TString8("fx_ddaytrooperexplosion"),
+        m_vPosition, g_strPopperMineExplodeLight, g_strPopperMineExplodeDark, TString8("fx_ddaytrooperexplosion"),
         TString8("fx_ddaytrooperexplosionadd"), -1,
         TVector4(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f), 1, 0.35f);
 
@@ -376,7 +376,7 @@ void AProjectilePopperMine::StartFalling()
     TVector4 vVelocity = TVector4::VEC_NEGY * 8.0f;
     m_vVelocity = vVelocity;
     AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196F44, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+        g_strDustPuff, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)

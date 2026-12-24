@@ -14,7 +14,7 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "toshi/TMath.h"
 
-extern TPString8 lbl_80196F78;
+extern TPString8 g_strExplosionWater;
 extern TINT lbl_80198068;
 
 TDEFINE_CLASS(AProjectileWaterSpray, AProjectile, 0x10000, 16);
@@ -79,7 +79,7 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
             if (!bFound) {
                 TVector4 vBack = vDir;
                 vBack.Set(-vBack.x, -vBack.y, -vBack.z, vBack.w);
-                AParticleManager::ms_pSingleton->StartEffect(lbl_80196F78, vHit, vBack, TTRUE);
+                AParticleManager::ms_pSingleton->StartEffect(g_strExplosionWater, vHit, vBack, TTRUE);
             }
         }
 

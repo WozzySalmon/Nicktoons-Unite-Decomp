@@ -49,8 +49,8 @@ public:
 
 // Data in other units: the animation name, the identity quaternion used for
 // the spawn records and the global allocator.
-extern TPString8 lbl_80196E78;
-extern TPString8 lbl_80196F54;
+extern TPString8 g_strAnimShake;
+extern TPString8 g_strEmpty;
 extern T2GlobalAllocator lbl_80197624;
 
 // Helpers in other units (names from their addresses).
@@ -65,7 +65,7 @@ TDEFINE_CLASS(APropShakable, AWorldPropAnimated, 0x10000, 16);
 APropShakable::APropShakable()
     : AWorldPropAnimated(),
       m_pShakeAnimation(TNULL),
-      m_strType(lbl_80196F54),
+      m_strType(g_strEmpty),
       m_iNoOfPickups(0),
       m_iUnk17C(0),
       m_pListener(TNULL),
@@ -168,7 +168,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (m_iTriggerOnce != 0 && !(m_iTriggerOnce == 1 && m_iUnk1B8 == 0))
         return;
     if (m_pShakeAnimation)
-        m_pAnimD0->PlayAnimation(lbl_80196E78);
+        m_pAnimD0->PlayAnimation(g_strAnimShake);
     if (m_iUnk17C == 0 && IsPlayerAttack(a_iUnk)) {
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iUnk));
@@ -234,7 +234,7 @@ void APropShakable::CreateAnimations()
     m_pShakeAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
-    if (m_pShakeAnimation->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+    if (m_pShakeAnimation->Create(&g_strAnimShake, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pShakeAnimation);
     } else {
         delete m_pShakeAnimation;

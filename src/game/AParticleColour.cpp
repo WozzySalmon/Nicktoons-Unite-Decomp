@@ -12,7 +12,7 @@
 #include "game/AParticleEmitterType.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
-extern TPString8 g_strC0 __asm__("lbl_80196BF8");
+extern TPString8 g_strC0 __asm__("g_strColour");
 
 TDEFINE_CLASS(AParticleColour, AParticleAffector, 0x10000, 4);
 

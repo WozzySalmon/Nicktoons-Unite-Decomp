@@ -11,13 +11,13 @@
 #include "game/ACameraCollisionEdge.h"
 
 // The shield's pooled name.
-extern TPString8 lbl_80197000 __asm__("lbl_80197000");
+extern TPString8 g_strFxCrockershield __asm__("g_strFxCrockershield");
 extern const TFLOAT lbl_80198384;
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitousCrocker, AShield, 0x10000, 1);
 
 AShieldCalamitousCrocker::AShieldCalamitousCrocker(void *a_pUnk, const TVector4 &a_rUnk)
-    : AShield(lbl_80197000, TString8("fx_crockershieldglow"), a_pUnk, 1.0f)
+    : AShield(g_strFxCrockershield, TString8("fx_crockershieldglow"), a_pUnk, 1.0f)
 {
     UpdateRadius();
     AShieldEffect **pp = m_apEffects;

@@ -13,9 +13,9 @@
 #include "game/AParticleEmitterType.h"
 
 // Pooled strings (TPString8Initialiser tables fill them in).
-extern TPString8 g_strMagnitude __asm__("lbl_80196CC8");
-extern TPString8 g_strPosition __asm__("lbl_80196D40");
-extern TPString8 g_strRadius __asm__("lbl_80196D4C");
+extern TPString8 g_strMagnitude __asm__("g_strMagnitude");
+extern TPString8 g_strPosition __asm__("g_strPosition");
+extern TPString8 g_strRadius __asm__("g_strRadius");
 
 
 // The object the particle keeps at 0x50, with the emitter it points to at

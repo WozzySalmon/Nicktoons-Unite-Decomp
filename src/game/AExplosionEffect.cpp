@@ -25,10 +25,10 @@ extern TINT lbl_80195DB4 __asm__("lbl_80195DB4");
 extern const TFLOAT lbl_801984D0;
 
 // The name of the bubbles effect.
-extern TPString8 lbl_80196E44;
+extern TPString8 g_strAmbientBubbles;
 
 // The name of the rats' shadow emitter.
-extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
+extern TPString8 g_strDropglowMegahealth __asm__("g_strDropglowMegahealth");
 
 // The debris model names of each rat type (ThrowDebris picks a row); the
 // strings are in this file's .rodata.
@@ -103,9 +103,9 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
     // The rats share one emitter for their shadows.
     if (!lbl_80195DB0) {
         AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-            lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pEffect)
-            lbl_80195DB0 = pEffect->GetEmitter(lbl_80196F40);
+            lbl_80195DB0 = pEffect->GetEmitter(g_strDropglowMegahealth);
     }
     if (lbl_80195DB0) {
         lbl_80195DB4++;

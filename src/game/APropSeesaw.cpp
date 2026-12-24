@@ -44,9 +44,9 @@ extern const TFLOAT g_fUnk80195C14 __asm__("lbl_80195C14");
 
 extern const TFLOAT g_fUnk801984F0 __asm__("lbl_801984F0");
 
-extern TPString8 lbl_80197174;
+extern TPString8 g_strPlank;
 
-extern TPString8 lbl_80196E68 __asm__("lbl_80196E68");
+extern TPString8 g_strAnimMove __asm__("g_strAnimMove");
 
 APropSeesaw::APropSeesaw()
     : AWorldPropAnimated()
@@ -206,7 +206,7 @@ void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2,
     if (!a_rObject.IsA(&APlayerEntity::ms_oClass))
         return;
     TPString8 *pMaterial = (TPString8 *)a_pUnk3;
-    if (lbl_80197174 != *pMaterial)
+    if (g_strPlank != *pMaterial)
         return;
     TFLOAT fDot = ((TVector4 *)a_pUnk2)->DotProduct3(TVector4::VEC_NEGY);
     if (TMath::Abs(fDot) < 0.1f)
@@ -265,7 +265,7 @@ void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
     CreateAnimations();
 
-    AToshiAnimationRef *pAnim = m_pAnimD0->PlayAnimation(lbl_80196E68);
+    AToshiAnimationRef *pAnim = m_pAnimD0->PlayAnimation(g_strAnimMove);
     m_fUnk178 = pAnim->GetDuration();
     pAnim->SetSpeed(0.0f);
     pAnim->SetTime(0.0f);
@@ -336,7 +336,7 @@ void APropSeesaw::CreateAnimations()
     m_pSeesawAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oParams;
 
-    if (m_pSeesawAnimation->Create(&lbl_80196E68, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams) == TTRUE)
+    if (m_pSeesawAnimation->Create(&g_strAnimMove, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams) == TTRUE)
         pSet->AddAnimation(m_pSeesawAnimation);
 }
 

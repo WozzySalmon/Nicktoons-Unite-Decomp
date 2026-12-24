@@ -24,12 +24,12 @@
 #include "toshi/TString8.h"
 
 // Pooled effect names (a TPString8Initialiser table fills them in).
-extern TPString8 lbl_80196ED8;
-extern TPString8 lbl_80196EDC;
-extern TPString8 lbl_80196EE0;
-extern TPString8 lbl_80196EE8;
-extern TPString8 lbl_80196EEC;
-extern TPString8 lbl_80196F94;
+extern TPString8 g_strCrockerbazookatrail;
+extern TPString8 g_strCrockerexplodeDustring;
+extern TPString8 g_strCrockerexplodeGround;
+extern TPString8 g_strCrockerimplodeRing;
+extern TPString8 g_strCrockerimplodeSphere;
+extern TPString8 g_strFlare;
 
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 extern const TFLOAT lbl_801984C8;
@@ -45,7 +45,7 @@ TDEFINE_CLASS(AProjectileCrockerPowerDrain, AProjectile, 0x10000, 16);
 AProjectileCrockerPowerDrain::AProjectileCrockerPowerDrain()
     : AProjectile(0x1D), m_iState(0), m_pOwner(TNULL), m_pHitPlayer(TNULL), m_pHitEffect(TNULL), m_pTrail(TNULL),
       m_pGlow(TNULL), m_iStarBone(-1), m_fTime(0.0f),
-      m_oBurst(lbl_80196EDC, AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount,
+      m_oBurst(g_strCrockerexplodeDustring, AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount,
                AGameplayData::ms_pSingleton->m_pEffects->m_fDustRingDelay)
 {
     for (TINT i = 0; i < 2; i++) {
@@ -67,10 +67,10 @@ void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rUnk10, const TVec
 
     TVector4 oDirection(a_rUnk20);
     oDirection.Normalise();
-    m_pTrail = AParticleManager::ms_pSingleton->StartEffect(lbl_80196ED8, m_vPosition, oDirection, TFALSE);
-    m_pHitEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    m_pTrail = AParticleManager::ms_pSingleton->StartEffect(g_strCrockerbazookatrail, m_vPosition, oDirection, TFALSE);
+    m_pHitEffect = AParticleManager::ms_pSingleton->StartEffect(g_strFlare, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pHitEffect) {
-        m_pGlow = m_pHitEffect->GetEmitter(lbl_80196F94)->EmitOne();
+        m_pGlow = m_pHitEffect->GetEmitter(g_strFlare)->EmitOne();
         if (m_pGlow) {
             m_pGlow->m_fSize = 0.0f;
             m_pGlow->m_vPosition = m_vPosition;
@@ -161,9 +161,9 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
                 m_aRings[i]->SetVisible(1);
             }
 
-            m_pHitEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE0, oPosition, TVector4::VEC_NEGY, TTRUE);
+            m_pHitEffect = AParticleManager::ms_pSingleton->StartEffect(g_strCrockerexplodeGround, oPosition, TVector4::VEC_NEGY, TTRUE);
             if (m_pHitEffect) {
-                AParticleEmitter *pEmitter = m_pHitEffect->GetEmitter(lbl_80196EE0);
+                AParticleEmitter *pEmitter = m_pHitEffect->GetEmitter(g_strCrockerexplodeGround);
                 m_oHitMatrix = TMatrix44::IDENTITY;
                 m_oHitMatrix.RotateX(lbl_801984C8 * 0.5f);
                 m_oHitMatrix.SetTranslation(oPosition);
@@ -175,8 +175,8 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             }
 
             oPosition.y += -0.25f;
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196EEC, oPosition, TVector4::VEC_NEGY, TTRUE);
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strCrockerimplodeSphere, oPosition, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strCrockerimplodeRing, oPosition, TVector4::VEC_NEGY, TTRUE);
 
             TMatrix44 oBurst = TMatrix44::IDENTITY;
             oBurst.RotateX(lbl_801984C8 * 0.5f);
@@ -196,7 +196,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             TVector4 oPosition;
             GetModelPosition(m_aRings[0], oPosition);
             oPosition.y += -0.25f;
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strCrockerimplodeRing, oPosition, TVector4::VEC_NEGY, TTRUE);
             UpdateRing(a_fDeltaTime, 1);
         }
         m_oBurst.Update(a_fDeltaTime);

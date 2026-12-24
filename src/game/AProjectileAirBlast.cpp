@@ -15,13 +15,13 @@
 #include "game/AProjectileAirBlast.h"
 
 // Pooled names filled in by a TPString8Initialiser table.
-extern TPString8 lbl_801970C4;
+extern TPString8 g_strJimmyWpncone;
 
-extern TPString8 lbl_80196E60;
+extern TPString8 g_strAnimLoop;
 
-extern TPString8 lbl_80196E30;
+extern TPString8 g_strAirPuffMoving;
 
-extern TPString8 lbl_80196E34;
+extern TPString8 g_strAirPuffMovingBig;
 
 extern T2GlobalAllocator lbl_80197624;
 
@@ -37,7 +37,7 @@ AProjectileAirBlast::AProjectileAirBlast()
     AAnimatableObjectManagerView *pUnk = s_pUnk;
     m_iFollowsTarget = 0;
     m_fTimeLeft = -1.0f;
-    void *pFound = pUnk->FindType(&lbl_801970C4);
+    void *pFound = pUnk->FindType(&g_strJimmyWpncone);
     if (pFound == TNULL) {
         m_pAnimatable = (AAnimatableObject *)pUnk->CreateObjectFromModel("jimmy_wpncone", 0, 0);
     } else {
@@ -90,7 +90,7 @@ void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const T
     m_pAnimatable->GetModelRef()->SetOpacity(1.0f);
     m_pAnimatable->SetVisible(1);
 
-    TFLOAT fTime = m_pAnimatable->PlayAnimation(lbl_80196E60)->GetDuration();
+    TFLOAT fTime = m_pAnimatable->PlayAnimation(g_strAnimLoop)->GetDuration();
     m_fTimeLeft = m_fDuration = fTime;
     if (m_iFollowsTarget != 0) {
         m_fConeScale = AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastConeScale;
@@ -142,9 +142,9 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
         vDirection.Negate3(vDirection);
         TVector4 vStart = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         if (m_iFollowsTarget != 0)
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196E34, vStart, vDirection, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strAirPuffMovingBig, vStart, vDirection, TTRUE);
         else
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196E30, vStart, vDirection, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(g_strAirPuffMoving, vStart, vDirection, TTRUE);
     }
 
     TFLOAT fDuration = m_fDuration - AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastTime1;
@@ -202,7 +202,7 @@ void AProjectileAirBlast::CreateAnimations()
 
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 0;
-    m_pAnimation->Create(&lbl_80196E60, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnimation->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation);
 }
 

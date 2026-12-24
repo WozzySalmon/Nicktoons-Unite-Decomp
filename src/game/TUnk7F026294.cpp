@@ -5,8 +5,8 @@
 #include "game/AAnimationBreakpointParticles.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strSyncToEmitterPos __asm__("lbl_80196DA4");
-extern TPString8 g_strThis __asm__("lbl_80196DC8");
+extern TPString8 g_strSyncToEmitterPos __asm__("g_strTarget");
+extern TPString8 g_strThis __asm__("g_strThis");
 
 TUnk7F026294::TUnk7F026294()
 {

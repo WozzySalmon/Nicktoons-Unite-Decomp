@@ -7,7 +7,7 @@
 #include "game/ARandom.h"
 #include "game/AShieldTimmy.h"
 
-extern TPString8 lbl_8019725C __asm__("lbl_8019725C");
+extern TPString8 g_strStarsShieldImpact __asm__("g_strStarsShieldImpact");
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
@@ -34,9 +34,9 @@ void ATimmyShieldGlow::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, voi
     m_vSparkDirection.Normalise();
     m_vSparkDirection.w = 1.0f;
     m_fSparkTime = 0.0f;
-    void *pEffect = lbl_80195DF0->StartEffect(lbl_8019725C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    void *pEffect = lbl_80195DF0->StartEffect(g_strStarsShieldImpact, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect)
-        m_pSparkEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_8019725C);
+        m_pSparkEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strStarsShieldImpact);
 }
 
 void ATimmyShieldGlow::Stop()

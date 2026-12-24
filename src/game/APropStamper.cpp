@@ -27,8 +27,8 @@
 TDEFINE_CLASS(APropStamper, AWorldPropAnimated, 0x10000, 16);
 
 extern T2GlobalAllocator lbl_80197624;
-extern TPString8 lbl_80196E58;
-extern TPString8 lbl_80196E7C;
+extern TPString8 g_strAnimIdle;
+extern TPString8 g_strAnimStamp;
 
 
 APropStamper::APropStamper()
@@ -149,12 +149,12 @@ void APropStamper::CreateAnimations()
 
     ANamedAnimationSettings oUnk;
 
-    TBOOL bUnk = m_pStampAnimation1->Create(&lbl_80196E58, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
+    TBOOL bUnk = m_pStampAnimation1->Create(&g_strAnimIdle, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
     if (bUnk == 1) {
         pSet->AddAnimation(m_pStampAnimation1);
     }
 
-    TBOOL bUnk2 = m_pStampAnimation2->Create(&lbl_80196E7C, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
+    TBOOL bUnk2 = m_pStampAnimation2->Create(&g_strAnimStamp, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
     if (bUnk2 == 1) {
         pSet->AddAnimation(m_pStampAnimation2);
     }
@@ -199,7 +199,7 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
         return;
     }
 
-    m_pAnimD0->PlayAnimation(lbl_80196E7C);
+    m_pAnimD0->PlayAnimation(g_strAnimStamp);
     ANamedAnimation *pAnim2 = (ANamedAnimation *)m_pAnimD0->m_oAnimations.GetMainAnimation();
     if (pAnim2 != TNULL) {
         pAnim2->SetSpeed(m_fStampAnimSpeed);

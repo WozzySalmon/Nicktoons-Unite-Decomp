@@ -65,8 +65,8 @@ public:
 void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
 // The pooled strings "ParkManager" and "Start" (game/APooledStrings.cpp).
-extern TPString8 lbl_80196D18;
-extern TPString8 lbl_80196D80;
+extern TPString8 g_strParkManager;
+extern TPString8 g_strStart;
 
 template <> AGUISystem *TSingleton<AGUISystem>::ms_pSingleton = TNULL;
 
@@ -90,8 +90,8 @@ AGUISystem::AGUISystem()
     m_aUnkB0[4] = 0;
     m_pRootElement = TNULL;
     m_pUnkD4 = TNULL;
-    m_aStrings[0] = lbl_80196D18;
-    m_aStrings[1] = lbl_80196D80;
+    m_aStrings[0] = g_strParkManager;
+    m_aStrings[1] = g_strStart;
     m_pTextureFactory = new AGUITextureFactory;
     TGUIManager *pManager = TGUIManager::ms_pSingleton;
     pManager->SetTextureFactory(m_pTextureFactory);

@@ -14,9 +14,9 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-extern TPString8 lbl_80196E80;
-extern TPString8 lbl_80196E4C;
-extern TPString8 lbl_8019709C;
+extern TPString8 g_strAwaken;
+extern TPString8 g_strAnimBounce;
+extern TPString8 g_strPooledIdle;
 extern T2GlobalAllocator lbl_80197624;
 TDEFINE_CLASS(APropAnemone, APropTramp, 0x10000, 16);
 
@@ -54,15 +54,15 @@ void APropAnemone::Tick(TFLOAT a_fDeltaTime)
 
     if (m_iAlive != 1)
         return;
-    if (!m_pAnimD0->IsAnimationDone(lbl_80196E80))
+    if (!m_pAnimD0->IsAnimationDone(g_strAwaken))
         return;
-    if (!m_pAnimD0->IsAnimationDone(lbl_80196E4C))
+    if (!m_pAnimD0->IsAnimationDone(g_strAnimBounce))
         return;
     if (m_iBouncing != 0)
         return;
-    if (!m_pAnimD0->HasAnimation(lbl_8019709C))
+    if (!m_pAnimD0->HasAnimation(g_strPooledIdle))
         return;
-    m_pAnimD0->PlayAnimation(lbl_8019709C);
+    m_pAnimD0->PlayAnimation(g_strPooledIdle);
 }
 
 void APropAnemone::RemoveNetworkNodes()
@@ -95,11 +95,11 @@ void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             SetLinksOpen(1);
             m_iAlive = 1;
 
-            AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
+            AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(g_strAwaken);
             if (pAnimation)
                 pAnimation->SetSpeed(0.5f);
 
-            TFLOAT fLength = m_pAnimD0->GetAnimationDuration(lbl_80196E80);
+            TFLOAT fLength = m_pAnimD0->GetAnimationDuration(g_strAwaken);
             m_pAnimD0->GetModelRef()->BlendToState(0, fLength);
         }
     }
@@ -163,14 +163,14 @@ void APropAnemone::CreateAnimations()
     m_pAnimation2 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
 
-    if (m_pAnimation1->Create(&lbl_80196E80, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec)) {
+    if (m_pAnimation1->Create(&g_strAwaken, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec)) {
         pSet->AddAnimation(m_pAnimation1);
     } else {
         delete m_pAnimation1;
         m_pAnimation1 = TNULL;
     }
 
-    if (m_pAnimation2->Create(&lbl_8019709C, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec)) {
+    if (m_pAnimation2->Create(&g_strPooledIdle, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec)) {
         pSet->AddAnimation(m_pAnimation2);
     } else {
         delete m_pAnimation2;
@@ -178,11 +178,11 @@ void APropAnemone::CreateAnimations()
     }
 
     if (m_iAlive == 0) {
-        AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
+        AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(g_strAwaken);
         if (pAnimation)
             pAnimation->SetSpeed(0.0f);
     } else {
-        AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E4C);
+        AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(g_strAnimBounce);
         if (pAnimation)
             pAnimation->SetSpeed(0.0f);
     }

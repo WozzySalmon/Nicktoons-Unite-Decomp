@@ -14,10 +14,10 @@
 #include "game/ACollisionManager2.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
-extern TPString8 lbl_801971AC;
-extern TPString8 lbl_801971B0;
-extern TPString8 lbl_801971B4;
-extern TPString8 lbl_80197254;
+extern TPString8 g_strPooferPuff;
+extern TPString8 g_strPooferStar;
+extern TPString8 g_strPooferStarExplosion;
+extern TPString8 g_strStarTrail;
 
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 
@@ -56,11 +56,11 @@ void AProjectilePocketPoofer::SetUp(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
     TVector4 oDirection(m_vVelocity);
     oDirection.Normalise();
     m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80197254, m_vPosition, oDirection, TTRUE);
+        g_strStarTrail, m_vPosition, oDirection, TTRUE);
     m_pEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_801971B0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        g_strPooferStar, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect2) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect2)->GetEmitter(lbl_801971B0);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect2)->GetEmitter(g_strPooferStar);
         TINT iType = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xC), 0xC);
         AParticle *pParticle = (AParticle *)pObj->EmitOne();
         if ((m_pParticle = pParticle) != TNULL) {
@@ -85,9 +85,9 @@ void AProjectilePocketPoofer::Finish()
         return;
 
     AParticleManager::ms_pSingleton->StartEffect(
-        lbl_801971B4, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+        g_strPooferStarExplosion, m_vPosition, TVector4::VEC_NEGY, TTRUE);
     AParticleManager::ms_pSingleton->StartEffect(
-        lbl_801971AC, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+        g_strPooferPuff, m_vPosition, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect1) {
         m_pEffect1->StopEmitting(0, 1);
         m_pEffect1 = TNULL;

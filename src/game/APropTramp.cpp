@@ -19,9 +19,9 @@
 
 extern T2GlobalAllocator lbl_80197624;
 
-extern TPString8 lbl_80196E4C __asm__("lbl_80196E4C");
+extern TPString8 g_strAnimBounce __asm__("g_strAnimBounce");
 
-extern TPString8 lbl_80197128 __asm__("lbl_80197128");
+extern TPString8 g_strMat __asm__("g_strMat");
 
 // A helper in the named-animation unit; the matrix is built from the prop's
 // transform and the model is taken from its animatable object.
@@ -123,7 +123,7 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
         m_aCharacters.At(i)->SetState(0x14, -1.0f);
     }
     m_aCharacters.Clear();
-    if (m_pAnimD0->IsAnimationDone(lbl_80196E4C) != TFALSE && m_iBouncing != 0)
+    if (m_pAnimD0->IsAnimationDone(g_strAnimBounce) != TFALSE && m_iBouncing != 0)
         m_iBouncing = 0;
 }
 
@@ -131,7 +131,7 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
                              void *a_pUnk2, void *a_pUnk3)
 {
     TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
-    TBOOL bMaterial = lbl_80197128 != *pName;
+    TBOOL bMaterial = g_strMat != *pName;
     if (bMaterial)
         return;
     if (a_rObject.IsA(&ANTCharEntity::ms_oClass) == TFALSE)
@@ -153,7 +153,7 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
             ASoundManager::ms_pSingleton->PlayCue3D(m_iBounceSound, rPosition.AsVector3(), -1.0f);
         }
         if (m_pBounceAnimation != TNULL) {
-            m_pAnimD0->PlayAnimation(lbl_80196E4C);
+            m_pAnimD0->PlayAnimation(g_strAnimBounce);
             AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
             if (pAnim != TNULL)
                 pAnim->SetSpeed(m_fUnk190);
@@ -197,7 +197,7 @@ void APropTramp::CreateAnimations()
 
     m_pBounceAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings vec;
-    if (m_pBounceAnimation->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->GetSkeleton(), vec) == 1) {
+    if (m_pBounceAnimation->Create(&g_strAnimBounce, m_pAnimD0->GetModelRef()->GetSkeleton(), vec) == 1) {
         pSet->AddAnimation(m_pBounceAnimation);
     } else {
         delete m_pBounceAnimation;

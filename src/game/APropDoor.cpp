@@ -18,8 +18,8 @@
 #include "toshi/TRef.h"
 
 // The pooled animation names, filled in by TPString8Initialiser.
-extern TPString8 lbl_80196E50;
-extern TPString8 lbl_80196E74;
+extern TPString8 g_strAnimClose;
+extern TPString8 g_strAnimOpen;
 extern T2GlobalAllocator lbl_80197624;
 
 
@@ -87,12 +87,12 @@ void APropDoor::Tick(TFLOAT a_fDeltaTime)
     }
 
     if (m_iDoorState == 0) {
-        if (m_pAnimD0->IsAnimationDone(lbl_80196E74) == 1) {
+        if (m_pAnimD0->IsAnimationDone(g_strAnimOpen) == 1) {
             m_iDoorState = 1;
             m_pPlaying = TNULL;
         }
     }
-    if (m_iDoorState == 2 && m_pAnimD0->IsAnimationDone(lbl_80196E50) == 1) {
+    if (m_iDoorState == 2 && m_pAnimD0->IsAnimationDone(g_strAnimClose) == 1) {
         m_iDoorState = 3;
         m_pPlaying = TNULL;
     }
@@ -114,10 +114,10 @@ void APropDoor::Open()
     if (m_bStayOpen == 0) {
         if (m_iDoorState == 1) {
             m_iDoorState = 2;
-            m_pPlaying = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(lbl_80196E50);
+            m_pPlaying = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(g_strAnimClose);
         } else if (m_iDoorState == 0) {
             m_iDoorState = 2;
-            PlayDoorAnimation(lbl_80196E50);
+            PlayDoorAnimation(g_strAnimClose);
         }
     }
 }
@@ -126,10 +126,10 @@ void APropDoor::Close()
 {
     if (m_iDoorState == 3) {
         m_iDoorState = 0;
-        m_pPlaying = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(lbl_80196E74);
+        m_pPlaying = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(g_strAnimOpen);
     } else if (m_iDoorState == 2) {
         m_iDoorState = 0;
-        PlayDoorAnimation(lbl_80196E74);
+        PlayDoorAnimation(g_strAnimOpen);
     }
 }
 
@@ -225,8 +225,8 @@ void APropDoor::CreateAnimations()
 
     ANamedAnimationSettings oVec;
 
-    if (m_pOpenAnimation->Create(&lbl_80196E74, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+    if (m_pOpenAnimation->Create(&g_strAnimOpen, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pOpenAnimation);
-    if (m_pCloseAnimation->Create(&lbl_80196E50, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
+    if (m_pCloseAnimation->Create(&g_strAnimClose, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pCloseAnimation);
 }
