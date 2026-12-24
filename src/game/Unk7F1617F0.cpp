@@ -728,9 +728,9 @@ void APropInteractable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         break;
     case 0x89:
     case 0x8A: {
+        TVector4 vDir;
         ANTWorldEntity *pTarget = Unk7F167B6C();
         if (pTarget) {
-            TVector4 vDir;
             vDir = pTarget->GetTranslation() - GetTranslation();
             vDir.NormaliseXZ();
             TBOOL bReach = TFALSE;
@@ -765,21 +765,27 @@ void APropInteractable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 goto thrown;
             }
         }
-        m_oFlags1D0.Set(31, TFALSE);
-        m_pUnk30C = TNULL;
-        m_vUnk170 = m_pUnk184->Unk7F084050();
-        m_vUnk170.w = 1.0f;
-        m_vUnk170.NormaliseXZ();
-        if (a_iUnk == 0x89) {
-            m_vUnk170.x *= 1.5f;
-            m_vUnk170.z *= 1.5f;
-            m_vUnk170.y = -1.5f;
-        } else {
-            TFLOAT fX = lbl_8012B330.x / m_fUnk180;
-            TFLOAT fZ = lbl_8012B330.z / m_fUnk180;
-            m_vUnk170.y = lbl_8012B330.y / m_fUnk180;
-            m_vUnk170.x *= fX;
-            m_vUnk170.z *= fZ;
+        {
+            // DEADLOCAL: the facing is at 0x30 in the original's frame and nothing
+            // touches the 16 bytes before it here (as in APropPickupable); the type
+            // and name are guesses.
+            TVector4 vUnused;
+            m_oFlags1D0.Set(31, TFALSE);
+            m_pUnk30C = TNULL;
+            m_vUnk170 = m_pUnk184->Unk7F084050();
+            m_vUnk170.w = 1.0f;
+            m_vUnk170.NormaliseXZ();
+            if (a_iUnk == 0x89) {
+                m_vUnk170.x *= 1.5f;
+                m_vUnk170.z *= 1.5f;
+                m_vUnk170.y = -1.5f;
+            } else {
+                TFLOAT fX = lbl_8012B330.x / m_fUnk180;
+                TFLOAT fZ = lbl_8012B330.z / m_fUnk180;
+                m_vUnk170.y = lbl_8012B330.y / m_fUnk180;
+                m_vUnk170.x *= fX;
+                m_vUnk170.z *= fZ;
+            }
         }
     thrown:
         m_oFlags1D0.Set(27, TTRUE);

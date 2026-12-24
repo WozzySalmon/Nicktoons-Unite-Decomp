@@ -705,20 +705,20 @@ TBOOL TMath::SweptAABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHa
     }
 
     TINT iAxis;
-    if (afEnter[0] > afEnter[1]) {
-        TBOOL bGreater = afEnter[2] > afEnter[0];
-        iAxis = bGreater * 2;
-    } else
+    if (afEnter[0] > afEnter[1])
+        iAxis = (afEnter[2] > afEnter[0]) ? 2 : 0;
+    else
         iAxis = (afEnter[2] > afEnter[1]) ? 2 : 1;
 
+    TINT iNormalAxis = iAxis;
     TFLOAT fEnter = afEnter[iAxis];
 
-    TFLOAT fExit = (afExit[0] < afExit[1]) ? Min(afExit[0], afExit[2]) : Min(afExit[1], afExit[2]);
+    TFLOAT fExit = Min(afExit[0], afExit[1], afExit[2]);
 
     if (fEnter <= fExit && fExit >= a_fMinExit && fEnter <= a_rfDistance) {
         if (a_pOutNormal) {
             *a_pOutNormal = TVector4::VEC_ZERO;
-            (&a_pOutNormal->x)[iAxis] = -Sign((&a_rcDirection.x)[iAxis]);
+            a_pOutNormal->AsVector3()[iNormalAxis] = -Sign(a_rcDirection.AsVector3()[iNormalAxis]);
         }
 
         a_rfDistance = Max(0.0f, fEnter);

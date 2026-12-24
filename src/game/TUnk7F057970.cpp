@@ -75,15 +75,6 @@ extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("fn_7F0578F4");
 
-// Fills the dome's mesh: positions from the vertex table, a colour per
-// vertex blended from the four colour rows (by the vertex's height and its
-// column), texture coordinates and the triangle strip's indices.
-// Every index record of the dome holds the same vertex number three times.
-static inline void SetDomeIndex(TUnk7F221854Index &a_rIndex, TUINT16 a_uiVertex)
-{
-    a_rIndex.m_uiPosition = a_rIndex.m_uiColour = a_rIndex.m_uiUV = a_uiVertex;
-}
-
 // The sky's constructor: the four sky texture names and its default state.
 TUnk7F057970::TUnk7F057970() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
 {
@@ -310,6 +301,10 @@ void TUnk7F057970::Unk7F0587AC()
         pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
 }
 
+// Fills the dome's mesh: positions from the vertex table, a colour per
+// vertex blended from the four colour rows (by the vertex's height and its
+// column), texture coordinates and the triangle strip's indices. Every index
+// record holds the same vertex number three times.
 // Rebuilds the dome with colours from the given rows and a material.
 void TUnk7F057970::Unk7F058B70(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2,
                                const TVector4 *a_pRow3, TFLOAT a_fUnk, TINT a_iMaterial)
@@ -317,7 +312,8 @@ void TUnk7F057970::Unk7F058B70(const TVector4 *a_pRow0, const TVector4 *a_pRow1,
     TUINT uiColumns = m_iUnk0C;
     TINT iRows = m_iUnk08;
     TUINT16 uiVertices = iRows * uiColumns;
-    TUINT16 uiIndices = iRows * 4 + uiColumns * ((iRows - 1) * 2) - 4;
+    TINT iPerRow = (iRows - 1) * 2;
+    TUINT16 uiIndices = iRows * 4 + uiColumns * iPerRow - 4;
     TFLOAT fColumnScale = 1.0f / (TFLOAT)uiColumns;
     TFLOAT fHeightScale = 1.0f / m_fUnk10;
     if (a_iMaterial < 0)
@@ -326,49 +322,69 @@ void TUnk7F057970::Unk7F058B70(const TVector4 *a_pRow0, const TVector4 *a_pRow1,
         ((ASysMesh *)m_pUnk124)->m_pMaterial = m_apUnk12C[a_iMaterial];
     ASysMesh::LockBuffer oLock;
     ((ASysMesh *)m_pUnk124)->Lock(oLock);
-    TVector3 *pPositions = (TVector3 *)oLock.VertexLock.apStreams[0];
-    TUINT32 *pColours = (TUINT32 *)oLock.VertexLock.apStreams[1];
-    TVector2 *pUVs = (TVector2 *)oLock.VertexLock.apStreams[2];
-    TUnk7F221854Index *pIndices = (TUnk7F221854Index *)oLock.IndexLock.pBuffer;
+    TVertexPoolResourceInterface::LockBuffer &rVertex = oLock.VertexLock;
+    TIndexPoolResourceInterface::LockBuffer &rIndex = oLock.IndexLock;
+    TUINT8 **apStreams = rVertex.apStreams;
+    TUnk7F221854Index *pIndices = (TUnk7F221854Index *)rIndex.pBuffer;
+    TVector3 *pPositions = (TVector3 *)apStreams[0];
+    TUINT32 *pColours = (TUINT32 *)apStreams[1];
+    TVector2 *pUVs = (TVector2 *)apStreams[2];
     TVector4 vColour, vLow, vHigh;
-    for (TINT iVertex = 0; iVertex < uiVertices; iVertex++) {
-        pPositions[iVertex] = m_pUnk18C[iVertex];
-        TFLOAT fBlend = TMath::Max(0.0f, m_pUnk18C[iVertex].z) / m_fUnk10;
+    TINT i;
+    for (i = 0; i < uiVertices; i++) {
+        pPositions[i] = m_pUnk18C[i];
+        TFLOAT fBlend = TMath::Max(0.0f, m_pUnk18C[i].z) / m_fUnk10;
         TUINT uiColumnCount = m_iUnk0C;
         TUINT uiHalf = uiColumnCount >> 1;
-        TUINT uiColumn = iVertex % uiColumnCount;
+        TUINT uiColumn = i % uiColumnCount;
         if (uiColumn > uiHalf)
-            uiColumn = uiHalf - (iVertex % uiHalf);
+            uiColumn = uiHalf - (i % uiHalf);
         TFLOAT fColumnBlend = (TFLOAT)uiColumn / (TFLOAT)uiHalf;
         vLow.Lerp4(*a_pRow0, *a_pRow2, fColumnBlend);
         vHigh.Lerp4(*a_pRow1, *a_pRow3, fColumnBlend);
         vColour.Lerp4(vLow, vHigh, fBlend);
-        pColours[iVertex] = ((TINT)(vColour.x * 255.0f) << 24) | ((TINT)(vColour.y * 255.0f) << 16) |
-                            ((TINT)(vColour.z * 255.0f) << 8) | 0xFF;
-        TFLOAT fV = 1.0f - m_pUnk18C[iVertex].z * fHeightScale;
+        pColours[i] = ((TINT)(vColour.x * 255.0f) << 24) | ((TINT)(vColour.y * 255.0f) << 16) |
+                      ((TINT)(vColour.z * 255.0f) << 8) | 0xFF;
+        TFLOAT fV = 1.0f - m_pUnk18C[i].z * fHeightScale;
         TFLOAT fU = (TFLOAT)(uiColumn % (m_iUnk0C + 1)) * fColumnScale - 0.00390625f;
         TMath::Clip(fV, 0.005859375f, 0.994140625f);
-        pUVs[iVertex].x = fU;
-        pUVs[iVertex].y = fV;
+        pUVs[i].Set(fU, fV);
     }
+    TUINT16 uiVertex;
     TINT iIndex = 0;
     TINT iLastRow = m_iUnk08 - 1;
-    for (TINT iRow = 0; iRow < iLastRow; iRow++) {
-        SetDomeIndex(pIndices[iIndex], m_iUnk0C * iRow);
+    for (i = 0; i < iLastRow; i++) {
+        uiVertex = m_iUnk0C * i;
+        pIndices[iIndex].SetPosition(uiVertex);
+        pIndices[iIndex].SetColour(uiVertex);
+        pIndices[iIndex].SetUV(uiVertex);
         iIndex++;
         TINT iColumns = m_iUnk0C;
         for (TINT iColumn = 0; iColumn < iColumns; iColumn++) {
-            SetDomeIndex(pIndices[iIndex], iColumn + m_iUnk0C * iRow);
+            uiVertex = iColumn + m_iUnk0C * i;
+            pIndices[iIndex].SetPosition(uiVertex);
+            pIndices[iIndex].SetColour(uiVertex);
+            pIndices[iIndex].SetUV(uiVertex);
             iIndex++;
-            SetDomeIndex(pIndices[iIndex], iColumn + m_iUnk0C * (iRow + 1));
+            uiVertex = iColumn + m_iUnk0C * (i + 1);
+            pIndices[iIndex].SetPosition(uiVertex);
+            pIndices[iIndex].SetColour(uiVertex);
+            pIndices[iIndex].SetUV(uiVertex);
             iIndex++;
         }
-        SetDomeIndex(pIndices[iIndex], m_iUnk0C * iRow);
+        uiVertex = m_iUnk0C * i;
+        pIndices[iIndex].SetPosition(uiVertex);
+        pIndices[iIndex].SetColour(uiVertex);
+        pIndices[iIndex].SetUV(uiVertex);
         iIndex++;
-        TUINT16 uiNextRow = m_iUnk0C * (iRow + 1);
-        SetDomeIndex(pIndices[iIndex], uiNextRow);
+        uiVertex = m_iUnk0C * (i + 1);
+        pIndices[iIndex].SetPosition(uiVertex);
+        pIndices[iIndex].SetColour(uiVertex);
+        pIndices[iIndex].SetUV(uiVertex);
         iIndex++;
-        SetDomeIndex(pIndices[iIndex], uiNextRow);
+        pIndices[iIndex].SetPosition(uiVertex);
+        pIndices[iIndex].SetColour(uiVertex);
+        pIndices[iIndex].SetUV(uiVertex);
         iIndex++;
     }
     ((ASysMesh *)m_pUnk124)->Unlock(uiVertices, uiIndices);
@@ -451,57 +467,78 @@ void TUnk7F057970::Unk7F05954C(TINT a_iMaterial)
     TFLOAT fColumnScale = 1.0f / (TFLOAT)uiColumns;
     TFLOAT fHeightScale = 1.0f / m_fUnk10;
     TUINT16 uiVertices = iRows * uiColumns;
-    TUINT16 uiIndices = iRows * 4 + uiColumns * ((iRows - 1) * 2) - 4;
+    TINT iPerRow = (iRows - 1) * 2;
+    TUINT16 uiIndices = iRows * 4 + uiColumns * iPerRow - 4;
     ASysMaterial *pMaterial = m_apUnk12C[a_iMaterial];
     pMaterial->SetBlendMode(5);
-    pMaterial->m_iNumTex = 1;
     pMaterial->m_pTextures[0] = (TTexture *)m_aiUnk14C[a_iMaterial];
+    pMaterial->m_iNumTex = 1;
     ((ASysMesh *)m_ppUnk120[0])->m_pMaterial = pMaterial;
     ASysMesh::LockBuffer oLock;
     ((ASysMesh *)m_ppUnk120[0])->Lock(oLock);
-    TVector3 *pPositions = (TVector3 *)oLock.VertexLock.apStreams[0];
-    TUINT32 *pColours = (TUINT32 *)oLock.VertexLock.apStreams[1];
-    TVector2 *pUVs = (TVector2 *)oLock.VertexLock.apStreams[2];
-    TUnk7F221854Index *pIndices = (TUnk7F221854Index *)oLock.IndexLock.pBuffer;
+    TVertexPoolResourceInterface::LockBuffer &rVertex = oLock.VertexLock;
+    TIndexPoolResourceInterface::LockBuffer &rIndex = oLock.IndexLock;
+    TUINT8 **apStreams = rVertex.apStreams;
+    TUnk7F221854Index *pIndices = (TUnk7F221854Index *)rIndex.pBuffer;
+    TVector3 *pPositions = (TVector3 *)apStreams[0];
+    TUINT32 *pColours = (TUINT32 *)apStreams[1];
+    TVector2 *pUVs = (TVector2 *)apStreams[2];
     TVector4 vColour, vLow, vHigh;
-    for (TINT iVertex = 0; iVertex < uiVertices; iVertex++) {
-        pPositions[iVertex] = m_pUnk18C[iVertex];
-        TFLOAT fBlend = TMath::Max(0.0f, m_pUnk18C[iVertex].z) / m_fUnk10;
+    TINT i;
+    for (i = 0; i < uiVertices; i++) {
+        pPositions[i] = m_pUnk18C[i];
+        TFLOAT fBlend = TMath::Max(0.0f, m_pUnk18C[i].z) / m_fUnk10;
         TUINT uiColumnCount = m_iUnk0C;
         TUINT uiHalf = uiColumnCount >> 1;
-        TUINT uiColumn = iVertex % uiColumnCount;
+        TUINT uiColumn = i % uiColumnCount;
         if (uiColumn > uiHalf)
-            uiColumn = uiHalf - (iVertex % uiHalf);
+            uiColumn = uiHalf - (i % uiHalf);
         TFLOAT fColumnBlend = (TFLOAT)uiColumn / (TFLOAT)uiHalf;
-        vLow.Lerp4(*&m_oUnkA0.AsBasisVector4(BASISVECTOR_RIGHT), *&m_oUnkA0.AsBasisVector4(BASISVECTOR_FORWARD), fColumnBlend);
-        vHigh.Lerp4(*&m_oUnkA0.AsBasisVector4(BASISVECTOR_UP), *&m_oUnkA0.AsBasisVector4(BASISVECTOR_TRANSLATION), fColumnBlend);
+        vLow.Lerp4(m_oUnkA0.AsBasisVector4(BASISVECTOR_RIGHT), m_oUnkA0.AsBasisVector4(BASISVECTOR_FORWARD), fColumnBlend);
+        vHigh.Lerp4(m_oUnkA0.AsBasisVector4(BASISVECTOR_UP), m_oUnkA0.AsBasisVector4(BASISVECTOR_TRANSLATION), fColumnBlend);
         vColour.Lerp4(vLow, vHigh, fBlend);
-        pColours[iVertex] = ((TINT)(vColour.x * 255.0f) << 24) | ((TINT)(vColour.y * 255.0f) << 16) |
-                            ((TINT)(vColour.z * 255.0f) << 8) | 0xFF;
-        TFLOAT fV = 1.0f - m_pUnk18C[iVertex].z * fHeightScale;
-        TFLOAT fU = (TFLOAT)((TUINT)iVertex % m_iUnk0C % (m_iUnk0C + 1)) * fColumnScale - 0.00390625f;
+        pColours[i] = ((TINT)(vColour.x * 255.0f) << 24) | ((TINT)(vColour.y * 255.0f) << 16) |
+                      ((TINT)(vColour.z * 255.0f) << 8) | 0xFF;
+        TFLOAT fV = 1.0f - m_pUnk18C[i].z * fHeightScale;
+        TFLOAT fU = (TFLOAT)((TUINT)i % m_iUnk0C % (m_iUnk0C + 1)) * fColumnScale - 0.00390625f;
         TMath::Clip(fV, 0.005859375f, 0.994140625f);
-        pUVs[iVertex].x = fU;
-        pUVs[iVertex].y = fV;
+        pUVs[i].Set(fU, fV);
     }
+    TUINT16 uiVertex;
     TINT iIndex = 0;
     TINT iLastRow = m_iUnk08 - 1;
-    for (TINT iRow = 0; iRow < iLastRow; iRow++) {
-        SetDomeIndex(pIndices[iIndex], m_iUnk0C * iRow);
+    for (i = 0; i < iLastRow; i++) {
+        uiVertex = m_iUnk0C * i;
+        pIndices[iIndex].SetPosition(uiVertex);
+        pIndices[iIndex].SetColour(uiVertex);
+        pIndices[iIndex].SetUV(uiVertex);
         iIndex++;
         TINT iColumns = m_iUnk0C;
         for (TINT iColumn = 0; iColumn < iColumns; iColumn++) {
-            SetDomeIndex(pIndices[iIndex], iColumn + m_iUnk0C * iRow);
+            uiVertex = iColumn + m_iUnk0C * i;
+            pIndices[iIndex].SetPosition(uiVertex);
+            pIndices[iIndex].SetColour(uiVertex);
+            pIndices[iIndex].SetUV(uiVertex);
             iIndex++;
-            SetDomeIndex(pIndices[iIndex], iColumn + m_iUnk0C * (iRow + 1));
+            uiVertex = iColumn + m_iUnk0C * (i + 1);
+            pIndices[iIndex].SetPosition(uiVertex);
+            pIndices[iIndex].SetColour(uiVertex);
+            pIndices[iIndex].SetUV(uiVertex);
             iIndex++;
         }
-        SetDomeIndex(pIndices[iIndex], m_iUnk0C * iRow);
+        uiVertex = m_iUnk0C * i;
+        pIndices[iIndex].SetPosition(uiVertex);
+        pIndices[iIndex].SetColour(uiVertex);
+        pIndices[iIndex].SetUV(uiVertex);
         iIndex++;
-        TUINT16 uiNextRow = m_iUnk0C * (iRow + 1);
-        SetDomeIndex(pIndices[iIndex], uiNextRow);
+        uiVertex = m_iUnk0C * (i + 1);
+        pIndices[iIndex].SetPosition(uiVertex);
+        pIndices[iIndex].SetColour(uiVertex);
+        pIndices[iIndex].SetUV(uiVertex);
         iIndex++;
-        SetDomeIndex(pIndices[iIndex], uiNextRow);
+        pIndices[iIndex].SetPosition(uiVertex);
+        pIndices[iIndex].SetColour(uiVertex);
+        pIndices[iIndex].SetUV(uiVertex);
         iIndex++;
     }
     ((ASysMesh *)m_ppUnk120[0])->Unlock(uiVertices, uiIndices);

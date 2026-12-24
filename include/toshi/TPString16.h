@@ -47,8 +47,19 @@ public:
     // Inline in TPString16.cpp (the 8-bit one is out of line).
     static TPString16 Create(TPString16Pool *a_pPool, TINT a_iNumber);
 
+    TPString16 &operator=(TPooledString16 *a_pPooled)
+    {
+        if (m_pPtr != a_pPooled) {
+            if (m_pPtr && --m_pPtr->m_iRefCount == 0)
+                m_pPtr->Delete();
+            m_pPtr = a_pPooled;
+            Increment();
+        }
+        return *this;
+    }
+
     // PPropertyValue's local static empty strings are destroyed at exit.
-    ~TPString16() { Decrement(); }
+    ~TPString16() { *this = (TPooledString16 *)TNULL; }
 
     // As TPString8's (PPropertyValue::Assign).
     TPString16 &operator=(const TPString16 &a_rOther)

@@ -117,9 +117,9 @@ TBOOL TUnk7F2247B0::Unk14(TFLOAT a_fDeltaTime)
     // conversions use 0x10) that no instruction touches; an unused 8-byte
     // local gives that (102 -> 88 off) but is not written. See
     // docs/prodg_notes.md "Frame gaps".
-    TFLOAT fRise = a_fDeltaTime * 6.0f;
     TFLOAT fAge = a_fDeltaTime * m_fUnk60;
     TFLOAT fFrame = a_fDeltaTime * m_fFrameRate;
+    TFLOAT fRise = a_fDeltaTime * 6.0f;
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
     TRandom *pRandom = &rRandom;
     for (TUINT i = 0; i < m_uiCount; i++) {
@@ -138,9 +138,10 @@ TBOOL TUnk7F2247B0::Unk14(TFLOAT a_fDeltaTime)
         TFLOAT fGrey = fAgeNow * 0.25f;
         TFLOAT fLevel = fGrey + 0.15f;
         TFLOAT fAlpha;
-        if (fAgeNow > 0.7f)
-            fAlpha = (0.3f - (1.0f - fAgeNow)) * 0.9166667f;
-        else
+        if (fAgeNow > 0.7f) {
+            fAlpha = 0.3f - (1.0f - fAgeNow);
+            fAlpha *= 0.9166667f;
+        } else
             fAlpha = fGrey + 0.1f;
         TINT iGrey = fLevel * 255.0f;
         m_oColours[i] = (iGrey << 24) | (iGrey << 16) | (iGrey << 8) | (TINT)(fAlpha * 255.0f);

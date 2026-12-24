@@ -127,6 +127,8 @@ void TGUIFont::BreakString(const TString16 &a_rString, TGUIFormattedText *a_pTex
     BreakStringEuropean(a_rString, a_pText, a_eAlignment, a_rcColour, a_rWidth, a_rHeight, a_iMaxWidth, a_iMaxHeight);
 }
 
+static inline TUINT16 SegmentSize(TINT a_iSize) { return (TUINT16)a_iSize; }
+
 void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText *a_pText, TGUIAlignment a_eAlignment,
                                    const TGUIColour &a_rcColour, TINT &a_rWidth, TINT &a_rHeight, TINT a_iMaxWidth,
                                    TINT a_iMaxHeight) const
@@ -182,7 +184,7 @@ void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText
             // The word starts a new line.
             if (a_pText)
                 a_pText->InsertTail(*new TGUIFormattedText::Segment(
-                    (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
+                    SegmentSize(iLineWidth), SegmentSize(iLineHeight), a_rcColour, this,
                     TPString16::Create(pPool, a_rString.Mid(iLineStart, iWordStart - iLineStart - iNumSpaces)),
                     a_eAlignment));
             iTotalHeight += iLineHeight + m_poData->m_iLineSpacing;
@@ -198,10 +200,10 @@ void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText
             TINT iEnd = iWordStart + iWordChars;
             if (a_pText)
                 a_pText->InsertTail(*new TGUIFormattedText::Segment(
-                    (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
+                    SegmentSize(iLineWidth), SegmentSize(iLineHeight), a_rcColour, this,
                     TPString16::Create(pPool, a_rString.Mid(iLineStart, iEnd - iLineStart)), a_eAlignment));
             iTotalHeight += iLineHeight + m_poData->m_iLineSpacing;
-            iMaxWidth = TMath::Max(iLineWidth, iMaxWidth);
+            iMaxWidth = TMath::Max(iMaxWidth, iLineWidth);
             iLineStart = iEnd;
             iPos++;
             iLineHeight = GetFontHeight();
@@ -215,10 +217,10 @@ void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText
     if (iLineStart < iPos) {
         if (a_pText)
             a_pText->InsertTail(*new TGUIFormattedText::Segment(
-                (TUINT16)iLineWidth, (TUINT16)iLineHeight, a_rcColour, this,
+                SegmentSize(iLineWidth), SegmentSize(iLineHeight), a_rcColour, this,
                 TPString16::Create(pPool, a_rString.Mid(iLineStart, iPos - iLineStart)), a_eAlignment));
         iTotalHeight += iLineHeight;
-        iMaxWidth = TMath::Max(iLineWidth, iMaxWidth);
+        iMaxWidth = TMath::Max(iMaxWidth, iLineWidth);
     }
 
     a_rWidth = iMaxWidth;
