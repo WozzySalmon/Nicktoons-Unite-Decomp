@@ -97,11 +97,11 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
 {
     TFLOAT fHeight = a_pRecord->m_pFont->GetLineHeight() * a_pRecord->m_fScale;
     m_pFont = a_pRecord->m_pFont;
-    m_iUnkAC = a_pRecord->m_oUnk24.m_uiValue;
-    m_iUnkB0 = a_pRecord->m_oUnk1C.m_uiValue;
+    m_iUnkAC = a_pRecord->m_uiUnk24;
+    m_iUnkB0 = a_pRecord->m_uiUnk1C;
     TUnk7F211560Record oBar;
     oBar.m_pMaterial = a_pRecord->m_pSection00;
-    oBar.m_uiColour = a_pRecord->m_oUnk28.m_uiValue;
+    oBar.m_uiColour = a_pRecord->m_uiUnk28;
     oBar.m_fWidth = a_pRecord->m_fUnk30;
     oBar.m_fHeight = fHeight;
     Unk7F211560(&oBar);
@@ -181,10 +181,10 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
         oText.m_pFont = a_pRecord->m_pFont;
         oText.m_wszText = m_pUnkB4;
         oText.m_fUnk24 = a_pRecord->m_pFont->GetWidth(m_pUnkB4, 1.0f);
-        oText.m_uiUnk20 = a_pRecord->m_oUnk24.m_uiValue;
-        oText.m_uiUnk14 = a_pRecord->m_oUnk18.m_uiValue;
-        oText.m_uiUnk18 = a_pRecord->m_oUnk1C.m_uiValue;
-        oText.m_uiUnk1C = a_pRecord->m_oUnk20.m_uiValue;
+        oText.m_uiUnk20 = a_pRecord->m_uiUnk24;
+        oText.m_uiUnk14 = a_pRecord->m_uiUnk18;
+        oText.m_uiUnk18 = a_pRecord->m_uiUnk1C;
+        oText.m_uiUnk1C = a_pRecord->m_uiUnk20;
         oText.m_fUnk0C = a_pRecord->m_fUnk44;
         oText.m_fUnk10 = a_pRecord->m_fScale;
         m_pUnk70->Unk7F211828(&oText);
@@ -207,10 +207,10 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
         oText.m_pFont = a_pRecord->m_pFont;
         oText.m_wszText = m_wszValue;
         oText.m_fUnk24 = a_pRecord->m_fUnk34;
-        oText.m_uiUnk20 = a_pRecord->m_oUnk24.m_uiValue;
-        oText.m_uiUnk14 = a_pRecord->m_oUnk18.m_uiValue;
-        oText.m_uiUnk18 = a_pRecord->m_oUnk1C.m_uiValue;
-        oText.m_uiUnk1C = a_pRecord->m_oUnk20.m_uiValue;
+        oText.m_uiUnk20 = a_pRecord->m_uiUnk24;
+        oText.m_uiUnk14 = a_pRecord->m_uiUnk18;
+        oText.m_uiUnk18 = a_pRecord->m_uiUnk1C;
+        oText.m_uiUnk1C = a_pRecord->m_uiUnk20;
         oText.m_fUnk0C = a_pRecord->m_fUnk44;
         oText.m_fUnk10 = a_pRecord->m_fScale;
         m_pUnk74->Unk7F211828(&oText);

@@ -896,7 +896,7 @@ config.libs = [
             Object(Matching, "game/TGUIComponent.cpp"),
             Object(Matching, "game/AGoddardISDBehaviour.cpp"),
             Object(Matching, "game/TUnk7F1CAEC0.cpp"),
-            Object(NonMatching, "game/TUnk7F1CBB30.cpp"),
+            Object(Matching, "game/TUnk7F1CBB30.cpp"),
             Object(Matching, "game/TUnk7F1CD46C.cpp"),
             Object(Matching, "game/TUnk7F1CDE44.cpp"),
             Object(Matching, "game/TUnk7F1CE4A4.cpp"),

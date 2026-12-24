@@ -122,17 +122,29 @@ public:
 class TUnk7F213EE8;
 
 // What fn_7F20F76C builds a slider entry (TUnk7F213EE8, in
-// game/TUnk7F2132F0.h) from (0x4C bytes; read by its Init). The
-// colours are TColors: their constructors' stores go through the members'
-// own addresses (TUnk7F1CBB30::Unk01 stores them relative to the stack
-// pointer, not to the record).
+// game/TUnk7F2132F0.h) from (0x4C bytes; read by its Init).
 struct TUnk7F213EE8Record {
     TUnk7F213EE8Record()
-        : m_pSection00(TNULL), m_pSection04(TNULL), m_pSection08(TNULL), m_pSection0C(TNULL), m_pSection10(TNULL),
-          m_fUnk14(0.0f), m_oUnk18(0xFF00FF), m_oUnk1C(0xFFFF00FF), m_oUnk20(0xFFFFFF), m_oUnk24(0xFFFFFFFF),
-          m_oUnk28(0x7F00FF), m_fUnk2C(0.0f), m_fUnk30(0.0f), m_fUnk34(0.0f), m_fUnk38(0.0f),
-          m_wszLabel((const TWCHAR *)L""), m_pFont(TUnk801956C0::ms_pUnk801956C4), m_fUnk44(1.0f), m_fScale(1.2f)
     {
+        m_pSection00 = TNULL;
+        m_pSection04 = TNULL;
+        m_pSection08 = TNULL;
+        m_pSection0C = TNULL;
+        m_pSection10 = TNULL;
+        m_fUnk14 = 0.0f;
+        m_uiUnk18 = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
+        m_uiUnk1C = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
+        m_uiUnk20 = Unk7F211480Colour(0.0f, 1.0f, 1.0f, 1.0f);
+        m_uiUnk24 = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
+        m_uiUnk28 = Unk7F211480Colour(0.0f, 0.5f, 0.0f, 1.0f);
+        m_fUnk2C = 0.0f;
+        m_fUnk30 = 0.0f;
+        m_fUnk34 = 0.0f;
+        m_fUnk38 = 0.0f;
+        m_wszLabel = (const TWCHAR *)L"";
+        m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        m_fUnk44 = 1.0f;
+        m_fScale = 1.2f;
     }
 
     TUnk7F2AECAC *m_pSection00; // 0x00: the bar
@@ -141,11 +153,11 @@ struct TUnk7F213EE8Record {
     TUnk7F2AECAC *m_pSection0C; // 0x0C
     TUnk7F2AECAC *m_pSection10; // 0x10
     TFLOAT m_fUnk14;            // 0x14: the slider's 0x8C
-    TColor m_oUnk18;            // 0x18
-    TColor m_oUnk1C;            // 0x1C: the knob's when not selected
-    TColor m_oUnk20;            // 0x20
-    TColor m_oUnk24;            // 0x24: the knob's when selected
-    TColor m_oUnk28;            // 0x28: the bar's
+    TUINT32 m_uiUnk18;          // 0x18
+    TUINT32 m_uiUnk1C;          // 0x1C: the knob's when not selected
+    TUINT32 m_uiUnk20;          // 0x20
+    TUINT32 m_uiUnk24;          // 0x24: the knob's when selected
+    TUINT32 m_uiUnk28;          // 0x28: the bar's
     TFLOAT m_fUnk2C;            // 0x2C
     TFLOAT m_fUnk30;            // 0x30
     TFLOAT m_fUnk34;            // 0x34
