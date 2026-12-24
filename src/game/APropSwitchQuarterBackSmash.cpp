@@ -46,7 +46,7 @@ void APropSwitchQuarterBackSmash::OnTouched(TObject &a_rObject, TVector4 *a_pUnk
     TBOOL bSkip = 1;
     if (lbl_8019727C == *(TINT *)a_pUnk3)
         bSkip = 0;
-    if (bSkip == 0 && (Unk7F15814C(a_rObject) == 1 || Unk7F1580A4(a_rObject) == 1) && m_iUnk194 == 0) {
+    if (bSkip == 0 && (IsEnemyLaunched(a_rObject) == 1 || IsJimmySmashing(a_rObject) == 1) && m_iUnk194 == 0) {
         m_iUnk194 = 1;
         if (m_pUnk190)
             m_pAnimD0->PlayAnimation(lbl_80196C88);
@@ -61,7 +61,7 @@ void APropSwitchQuarterBackSmash::PostCreate()
     m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    if (m_pUnk190->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
+    if (m_pUnk190->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk190);
     } else {
         if (m_pUnk190)
@@ -71,7 +71,7 @@ void APropSwitchQuarterBackSmash::PostCreate()
     ANTWorldEntityAnimated::PostCreate();
 }
 
-TBOOL APropSwitchQuarterBackSmash::Unk7F1580A4(TObject &a_rObject)
+TBOOL APropSwitchQuarterBackSmash::IsJimmySmashing(TObject &a_rObject)
 {
     TClass *pClass = &AJimmy::ms_oClass;
     if (a_rObject.GetClass()->IsA(pClass) == 1) {
@@ -82,7 +82,7 @@ TBOOL APropSwitchQuarterBackSmash::Unk7F1580A4(TObject &a_rObject)
     return 0;
 }
 
-TBOOL APropSwitchQuarterBackSmash::Unk7F15814C(TObject &a_rObject)
+TBOOL APropSwitchQuarterBackSmash::IsEnemyLaunched(TObject &a_rObject)
 {
     TClass *pClass = &AEnemy::ms_oClass;
     if (a_rObject.GetClass()->IsA(pClass) == 1) {

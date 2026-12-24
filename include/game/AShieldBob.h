@@ -18,12 +18,12 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F1ECAC4(); // slot 81
-    virtual void Unk7F1ECBF8(); // slot 82
-    virtual void Unk7F1ECD24(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection); // slot 83
+    virtual void Raise(); // slot 81
+    virtual void Lower(); // slot 82
+    virtual void OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection); // slot 83
 
     // Piecewise function of the glow's phase, used by slot 11 only.
-    TFLOAT Unk7F1F18F4();
+    TFLOAT GetGlowOpacity();
 
 
 

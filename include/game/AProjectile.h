@@ -24,14 +24,14 @@ public:
     virtual TFLOAT Unk08();
     virtual TFLOAT Unk09();
 
-    void Unk7F16C5DC(TFLOAT a_fDeltaTime);
-    void Unk7F16C540();
+    void UpdateLifeTime(TFLOAT a_fDeltaTime);
+    void ResetLifeTime();
 
     TUINT8 m_aUnk0C[4]; // 0x0C
     TVector4 m_vUnk10;  // 0x10
     TVector4 m_vUnk20;  // 0x20
     TINT m_iUnk30;      // 0x30
-    TFLOAT m_fUnk34;    // 0x34: 6.0f from Unk7F16C540
+    TFLOAT m_fUnk34;    // 0x34: 6.0f from ResetLifeTime
     TINT m_iUnk38;      // 0x38: set by the constructor (AProjectileRemedy passes 1, AProjectileDrip 3)
     TUINT8 m_aUnk3C[4]; // 0x3C
 };
@@ -46,7 +46,7 @@ inline void AProjectile::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 }
 
 #endif

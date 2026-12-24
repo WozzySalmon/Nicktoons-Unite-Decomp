@@ -24,8 +24,8 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
-    void Unk7F1776BC(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const TMatrix44 &a_rcTransform);
-    void Unk7F1781D8();
+    void Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const TMatrix44 &a_rcTransform);
+    void CreateAnimations();
 
     AAnimatableObject *m_pUnk40;       // 0x40: the animated model
     TUnk7F022F6C *m_pUnk44;            // 0x44: the named animation

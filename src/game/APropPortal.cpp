@@ -33,9 +33,9 @@ APropPortal::APropPortal()
         TString8 strModel("fx_portal_02");
         m_refUnk18C = pManager->Unk7F05F25C(strModel);
     }
-    m_refUnk18C->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_refUnk18C->Unk7F05C808();
-    m_refUnk18C->Unk7F05C010(1);
+    m_refUnk18C->SetMatrix(TMatrix44::IDENTITY);
+    m_refUnk18C->SetBlendModeAlpha();
+    m_refUnk18C->SetVisible(1);
     m_refUnk18C->Unk7F05CD80(1);
 
     m_strUnk8 = "portal";
@@ -75,10 +75,10 @@ void APropPortal::ProcessParams(AEntityParams *a_pProperties)
             m_iUnk174 = 1;
             {
                 TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-                ref->Unk7F05D9BC(1, 0.0f);
+                ref->BlendToState(1, 0.0f);
             }
             if (m_refUnk18C.Get())
-                m_refUnk18C->Unk7F05C010(0);
+                m_refUnk18C->SetVisible(0);
         } else if (TStringManager::String8CompareNoCase("reality", *(const TString8 *)strType) == 0) {
             m_iUnk174 = 0;
         }
@@ -93,7 +93,7 @@ void APropPortal::PostCreate()
 
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05BBDC(GetTransform());
+        ref->SetMatrix(GetTransform());
     }
     if (m_iUnk174 == 1) {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
@@ -104,14 +104,14 @@ void APropPortal::PostCreate()
     }
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05C808();
+        ref->SetBlendModeAlpha();
     }
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->Unk7F05CD80(1);
     }
     if (m_refUnk18C.Get())
-        m_refUnk18C->Unk7F05BBDC(GetTransform());
+        m_refUnk18C->SetMatrix(GetTransform());
     SetVisible(1);
 }
 
@@ -124,15 +124,15 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
         m_oUnk178.Unk7F1F6ED4(a_fDeltaTime);
         if (m_iUnk174 == 1) {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-            ref->Unk7F05CFAC(m_oUnk178.GetUnk0(), 0, m_oUnk178.GetUnk4(), 1);
+            ref->SetFXMeshValues(m_oUnk178.GetUnk0(), 0, m_oUnk178.GetUnk4(), 1);
         } else {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-            ref->Unk7F05CFAC(m_oUnk178.GetUnk0(), 0, m_oUnk178.GetUnk4(), 0);
+            ref->SetFXMeshValues(m_oUnk178.GetUnk0(), 0, m_oUnk178.GetUnk4(), 0);
         }
         if (m_refUnk18C.Get()) {
             TMatrix44 m = GetTransform();
             m.Unk7F293358(-m_fUnk170 * lbl_801984D0 * 0.25f);
-            m_refUnk18C->Unk7F05BBDC(m);
+            m_refUnk18C->SetMatrix(m);
         }
     }
 
@@ -144,13 +144,13 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
             m_fUnk190 = 0.0f;
             return;
         }
-        Unk7F1336C4(m_fUnk190 * 5.2f);
+        SetPortalScale(m_fUnk190 * 5.2f);
         return;
     case 4:
         m_fUnk190 += a_fDeltaTime;
         if (m_fUnk190 >= 0.1f)
             m_iUnk194 = 2;
-        Unk7F1336C4(1.3f - m_fUnk190 * 2.9999995f);
+        SetPortalScale(1.3f - m_fUnk190 * 2.9999995f);
         return;
     case 1:
         m_fUnk190 += a_fDeltaTime;
@@ -159,7 +159,7 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
             SetVisible(0);
             return;
         }
-        Unk7F1336C4(1.3f - m_fUnk190 * 5.2f);
+        SetPortalScale(1.3f - m_fUnk190 * 5.2f);
         return;
     case 5:
         m_fUnk190 += a_fDeltaTime;
@@ -168,10 +168,10 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
             m_fUnk190 = 0.0f;
             return;
         }
-        Unk7F1336C4(m_fUnk190 * 2.9999995f + 1.0f);
+        SetPortalScale(m_fUnk190 * 2.9999995f + 1.0f);
         return;
     default:
-        Unk7F1336C4(1.0f);
+        SetPortalScale(1.0f);
         return;
     }
 }
@@ -180,10 +180,10 @@ void APropPortal::SetVisible(TINT a_iUnk)
 {
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
     if (m_iUnk174 != 1 && m_refUnk18C.Get())
-        m_refUnk18C->Unk7F05C010(a_iUnk);
+        m_refUnk18C->SetVisible(a_iUnk);
 }
 
-void APropPortal::Unk7F1336C4(TFLOAT a_fScale)
+void APropPortal::SetPortalScale(TFLOAT a_fScale)
 {
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
@@ -198,25 +198,25 @@ TBOOL APropPortal::Unk5(TINT a_iUnk, void *a_pUnk)
     TUnk7F1337D8 *pMessage = (TUnk7F1337D8 *)a_pUnk;
     if (a_iUnk == 10) {
         if (TStringManager::String8CompareNoCase(pMessage->m_pUnk0C, "open") == 0) {
-            Unk7F133878();
+            Open();
             return TTRUE;
         }
         if (TStringManager::String8CompareNoCase(pMessage->m_pUnk0C, "close") == 0) {
-            Unk7F1338C4();
+            Close();
             return TTRUE;
         }
     }
     return ANTWorldEntityAnimated::Unk5(a_iUnk, a_pUnk);
 }
 
-void APropPortal::Unk7F133878()
+void APropPortal::Open()
 {
     m_iUnk194 = 0;
     m_fUnk190 = 0.0f;
     SetVisible(1);
 }
 
-void APropPortal::Unk7F1338C4()
+void APropPortal::Close()
 {
     m_iUnk194 = 5;
     m_fUnk190 = 0.0f;

@@ -184,7 +184,7 @@ void AGhostRat::Unk7F07F5BC(TINT a_iUnk)
 
     TBOOL bHasSoundManager = ASoundManager::ms_pSingleton != TNULL ? TTRUE : TFALSE;
     if (bHasSoundManager == 1)
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x3B, m_vTranslation.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x3B, m_vTranslation.AsVector3(), -1.0f);
 
     pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
     pChar->m_iUnk24 = lbl_80197CFC | 8;

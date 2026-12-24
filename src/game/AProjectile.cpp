@@ -12,12 +12,12 @@
 extern const TCHAR *lbl_800B81FC[10];
 extern const TCHAR *lbl_800B8224[3];
 
-TINT Unk7F16C240(TINT a_iUnk) __asm__("fn_7F16C240");
-TINT Unk7F16C368(const TCHAR *a_szName) __asm__("fn_7F16C368");
-TINT Unk7F16C3D8(const TCHAR *a_szName) __asm__("fn_7F16C3D8");
-TINT Unk7F16C440(TINT a_iUnk) __asm__("fn_7F16C440");
+TINT PickRandomPickup(TINT a_iUnk) __asm__("fn_7F16C240");
+TINT GetPickupKind(const TCHAR *a_szName) __asm__("fn_7F16C368");
+TINT GetMaterialKind(const TCHAR *a_szName) __asm__("fn_7F16C3D8");
+TINT GetPieceCount(TINT a_iUnk) __asm__("fn_7F16C440");
 
-TINT Unk7F16C240(TINT a_iUnk)
+TINT PickRandomPickup(TINT a_iUnk)
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
 
@@ -67,7 +67,7 @@ TINT Unk7F16C240(TINT a_iUnk)
     }
 }
 
-TINT Unk7F16C368(const TCHAR *a_szName)
+TINT GetPickupKind(const TCHAR *a_szName)
 {
     if (a_szName == TNULL)
         return 0;
@@ -79,7 +79,7 @@ TINT Unk7F16C368(const TCHAR *a_szName)
     return 0;
 }
 
-TINT Unk7F16C3D8(const TCHAR *a_szName)
+TINT GetMaterialKind(const TCHAR *a_szName)
 {
     for (TINT i = 0; i <= 2; i++) {
         if (TStringManager::String8CompareNoCase(lbl_800B8224[i], a_szName) == 0)
@@ -88,7 +88,7 @@ TINT Unk7F16C3D8(const TCHAR *a_szName)
     return 0xC;
 }
 
-TINT Unk7F16C440(TINT a_iUnk)
+TINT GetPieceCount(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 1:
@@ -112,7 +112,7 @@ AProjectile::AProjectile(TINT a_iUnk38)
 
 AProjectile::~AProjectile() {}
 
-void AProjectile::Unk7F16C540()
+void AProjectile::ResetLifeTime()
 {
     m_fUnk34 = 6.0f;
 }
@@ -123,7 +123,7 @@ void AProjectile::Unk03(TFLOAT a_fDeltaTime)
     m_vUnk10.Add(vOffset);
 }
 
-void AProjectile::Unk7F16C5DC(TFLOAT a_fDeltaTime)
+void AProjectile::UpdateLifeTime(TFLOAT a_fDeltaTime)
 {
     m_fUnk34 -= a_fDeltaTime;
     if (m_fUnk34 > 0.0f)

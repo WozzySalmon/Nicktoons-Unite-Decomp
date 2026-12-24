@@ -361,7 +361,7 @@ void ASkinMaterialHAL::PostRender()
     Unk8003E024(1);
 }
 
-void TUnk7F049A14Entry::Unk7F049A14()
+void TUnk7F049A14Entry::LoadMatrices()
 {
     for (TINT i = 0; i <= 9 && m_aUnk0C[i] != 0xFF; i++) {
         TUINT8 idx = m_aUnk0C[i];
@@ -519,10 +519,10 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
     Unk80015744(s_aSkinMatrices, iNum * 0x30);
     Unk80015744(s_aSkinEndMatrices, iNum * 0x30);
     for (TINT i = 0; i < pData->m_iUnk10; i++)
-        pData->m_pUnk0C[i].Unk7F049A14();
+        pData->m_pUnk0C[i].LoadMatrices();
 }
 
-TBOOL ASkinMeshHAL::Unk7F04A264(TUnk7F049C5CTex *a_pData)
+TBOOL ASkinMeshHAL::Create(TUnk7F049C5CTex *a_pData)
 {
     Validate();
     m_pUnk20 = a_pData;

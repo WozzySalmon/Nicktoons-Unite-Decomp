@@ -65,7 +65,7 @@ void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
@@ -155,7 +155,7 @@ void AProjectileWaterBomb::Unk03(TFLOAT a_fDeltaTime)
         vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, -0x93, lbl_80198068);
     if (pResult != TNULL && !pResult->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
         TVector4 vSound = vStart + vDirection * fDistance;
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, *(const TVector3 *)&vSound, -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
         if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
             TObject &rObject = *pResult->m_pUnk34;

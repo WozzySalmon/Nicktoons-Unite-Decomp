@@ -24,9 +24,9 @@ AProjectileGhostRageVortex::AProjectileGhostRageVortex()
     m_aRefUnk40[1] = ((TUnk7F05EF50 *)TUnk801958A0::ms_pSingleton)->Unk7F05F25C(TString8("fx_vortexblowerpart02", 0));
 
     for (TINT i = 0; i < 2; i++) {
-        m_aRefUnk40[i]->Unk7F05C010(0);
-        m_aRefUnk40[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
-        m_aRefUnk40[i]->Unk7F05C808();
+        m_aRefUnk40[i]->SetVisible(0);
+        m_aRefUnk40[i]->SetMatrix(TMatrix44::IDENTITY);
+        m_aRefUnk40[i]->SetBlendModeAlpha();
     }
 
     TFLOAT *pf = m_afUnk50;
@@ -54,9 +54,9 @@ void AProjectileGhostRageVortex::Unk10(ANTWorldEntity *a_pEntity, TFLOAT a_f1, T
     Unk11(0);
 
     for (TINT i = 0; i < 2; i++) {
-        m_aRefUnk40[i]->Unk7F05C5A0(0.0f);
-        m_aRefUnk40[i]->Unk7F05C010(1);
-        m_aRefUnk40[i]->Unk7F05BEC0(m_pUnk4C->m_vTranslation);
+        m_aRefUnk40[i]->SetOpacity(0.0f);
+        m_aRefUnk40[i]->SetVisible(1);
+        m_aRefUnk40[i]->SetPosition(m_pUnk4C->m_vTranslation);
     }
 
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
@@ -68,8 +68,8 @@ void AProjectileGhostRageVortex::Unk06()
 {
     AProjectile::Unk06();
     m_pUnk4C = TNULL;
-    m_aRefUnk40[0]->Unk7F05C010(0);
-    m_aRefUnk40[1]->Unk7F05C010(0);
+    m_aRefUnk40[0]->SetVisible(0);
+    m_aRefUnk40[1]->SetVisible(0);
     if (m_pUnk48) {
         m_pUnk48->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
         m_pUnk48 = TNULL;
@@ -87,7 +87,7 @@ void AProjectileGhostRageVortex::Unk11(TINT a_iState)
     switch (a_iState) {
     case 0:
     if (m_iUnk64 == -1)
-        m_iUnk64 = ASoundManager::ms_pSingleton->Unk7F03CE84(0x7A, *(const TVector3 *)&m_vUnk10, -1.0f);
+        m_iUnk64 = ASoundManager::ms_pSingleton->PlayCue3D(0x7A, *(const TVector3 *)&m_vUnk10, -1.0f);
     m_fUnk60 = m_afUnk50[m_iUnk5C];
         return;
     case 1:
@@ -96,7 +96,7 @@ void AProjectileGhostRageVortex::Unk11(TINT a_iState)
         return;
     default:
     if (m_iUnk64 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk64);
+        ASoundManager::ms_pSingleton->StopCue(m_iUnk64);
         m_iUnk64 = -1;
     }
     m_iUnk5C = -1;
@@ -127,13 +127,13 @@ void AProjectileGhostRageVortex::Unk03(TFLOAT a_fDeltaTime)
     TMatrix44 oMatrix;
     TVector4 oPosition = m_pUnk4C->m_vTranslation;
     for (TINT i = 0; i < 2; i++) {
-        m_aRefUnk40[i]->Unk7F05C5A0(fScale * 0.7f);
+        m_aRefUnk40[i]->SetOpacity(fScale * 0.7f);
         m_aRefUnk40[i]->m_vUnk20.Set(fScale * 1.7f, fScale * 1.7f, fScale * 1.7f, 1.0f);
-        m_aRefUnk40[i]->Unk7F05BDBC(oMatrix);
+        m_aRefUnk40[i]->GetMatrix(oMatrix);
         TFLOAT fTurn = a_fDeltaTime * 20.0f;
             oMatrix.Unk7F2932B8(fScale * fTurn);
-        m_aRefUnk40[i]->Unk7F05BBDC(oMatrix);
-        m_aRefUnk40[i]->Unk7F05BEC0(oPosition);
+        m_aRefUnk40[i]->SetMatrix(oMatrix);
+        m_aRefUnk40[i]->SetPosition(oPosition);
     }
     if (m_pUnk48) {
         m_pUnk48->m_pUnkC->m_vUnk90 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);

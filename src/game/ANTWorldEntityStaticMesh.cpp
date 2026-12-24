@@ -133,5 +133,5 @@ void ANTWorldEntityStaticMesh::PreRenderUpdate()
     ANTWorldEntity::PreRenderUpdate();
     TUnk7F059C10 *pMesh = &m_oUnkD0;
     if (pMesh->Unk2C())
-        pMesh->m_pUnk2C->Unk7F05D8B4();
+        pMesh->m_pUnk2C->UpdateBillboard();
 }

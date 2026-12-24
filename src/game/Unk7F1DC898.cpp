@@ -80,11 +80,11 @@ void TUnk7F1DC898Beam::Unk7F1DC960(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT
             m_aoModels[i][1] = pManager->Unk7F05F25C(oName);
         }
         for (TINT j = 0; j < 2; j++) {
-            m_aoModels[i][j]->Unk7F05C010(0);
+            m_aoModels[i][j]->SetVisible(0);
             m_aoModels[i][j]->m_uiUnk14 |= 0x10;
-            m_aoModels[i][j]->Unk7F05C808();
+            m_aoModels[i][j]->SetBlendModeAlpha();
             m_aoModels[i][j]->Unk7F05CEC8(0, 0);
-            m_aoModels[i][j]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98));
+            m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98));
         }
     }
     m_pOwner = TNULL;
@@ -126,10 +126,10 @@ void TUnk7F1DC898Beam::Unk7F1DCDE4(const TVector4 &a_rStart, const TVector4 &a_r
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetUnk20(vScale);
-            m_aoModels[i][j]->Unk7F05D584(vDirection);
-            m_aoModels[i][j]->Unk7F05BBDC(mTransform);
-            m_aoModels[i][j]->Unk7F05C010(1);
-            m_aoModels[i][j]->Unk7F05C5A0(0.0f);
+            m_aoModels[i][j]->SetBillboardUp(vDirection);
+            m_aoModels[i][j]->SetMatrix(mTransform);
+            m_aoModels[i][j]->SetVisible(1);
+            m_aoModels[i][j]->SetOpacity(0.0f);
         }
     }
 }
@@ -184,8 +184,8 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
         if (m_fUnk70 <= 0.0f) {
             m_iUnk6C = 0;
             for (TINT i = 0; i < 3; i++) {
-                m_aoModels[i][0]->Unk7F05C010(0);
-                m_aoModels[i][1]->Unk7F05C010(0);
+                m_aoModels[i][0]->SetVisible(0);
+                m_aoModels[i][1]->SetVisible(0);
             }
             Unk7F1DD8F0();
             return;
@@ -199,8 +199,8 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
     case 1: {
         TFLOAT fFade = 1.0f - m_fUnk70 / m_fUnk7C;
         for (TINT i = 0; i < m_iCount; i++) {
-            m_aoModels[i][0]->Unk7F05C5A0(fFade);
-            m_aoModels[i][1]->Unk7F05C5A0(fFade);
+            m_aoModels[i][0]->SetOpacity(fFade);
+            m_aoModels[i][1]->SetOpacity(fFade);
         }
         break;
     }
@@ -210,8 +210,8 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
     default: {
         TFLOAT fFade = m_fUnk70 / m_fUnk84;
         for (TINT i = 0; i < m_iCount; i++) {
-            m_aoModels[i][0]->Unk7F05C5A0(fFade);
-            m_aoModels[i][1]->Unk7F05C5A0(fFade);
+            m_aoModels[i][0]->SetOpacity(fFade);
+            m_aoModels[i][1]->SetOpacity(fFade);
         }
         m_oEffect.Update(a_fDeltaTime);
         break;
@@ -249,9 +249,9 @@ void TUnk7F1DC898Beam::Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
         TUnk7F1F6E64 *pValue = m_aoValues;
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetUnk20(vScale);
-            m_aoModels[i][j]->Unk7F05D584(vDirection);
-            m_aoModels[i][j]->Unk7F05BEC0(vPosition);
-            m_aoModels[i][j]->Unk7F05CFAC(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
+            m_aoModels[i][j]->SetBillboardUp(vDirection);
+            m_aoModels[i][j]->SetPosition(vPosition);
+            m_aoModels[i][j]->SetFXMeshValues(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
             pValue++;
         }
     }
@@ -261,7 +261,7 @@ void TUnk7F1DC898Beam::Unk7F1DD880()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         for (TINT j = 0; j < 2; j++)
-            m_aoModels[i][j]->Unk7F05D8B4();
+            m_aoModels[i][j]->UpdateBillboard();
     }
 }
 
@@ -295,8 +295,8 @@ void TUnk7F1DC898Beam::Unk7F1DDA30()
     m_iUnk6C = 0;
     m_fUnk70 = 0.0f;
     for (TINT i = 0; i < 3; i++) {
-        m_aoModels[i][0]->Unk7F05C010(0);
-        m_aoModels[i][1]->Unk7F05C010(0);
+        m_aoModels[i][0]->SetVisible(0);
+        m_aoModels[i][1]->SetVisible(0);
     }
     m_oEffect.Stop();
     Unk7F1DD8F0();

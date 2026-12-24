@@ -133,8 +133,8 @@ void AControllerRemovedState::OnRemoval()
     AGameState::OnRemoval();
     g_oTheApp.SetUnk74(m_iUnk64);
 
-    ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame", 0), 0);
-    ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", 0), 0);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame", 0), 0);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", 0), 0);
     ASoundManager::ms_pSingleton->PauseAllCues(m_iUnk2C4);
 }
 

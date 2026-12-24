@@ -10,6 +10,6 @@ TDEFINE_CLASS(APropDoorManual, APropDoorToggle, 0x10000, 16);
 
 APropDoorManual::APropDoorManual() : APropDoorToggle() {}
 
-void APropDoorManual::Unk7F1409F0() { Unk7F13F9B4(); }
-void APropDoorManual::Unk7F140A10() { Unk7F13F93C(); }
-void APropDoorManual::Unk7F140A30() { Unk7F13FA20(); }
+void APropDoorManual::CloseManually() { Close(); }
+void APropDoorManual::OpenManually() { Open(); }
+void APropDoorManual::CloseManuallyAtOnce() { CloseAtOnce(); }

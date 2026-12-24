@@ -34,27 +34,27 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
-    virtual void Unk7F1ECAC4(); // slot 81
-    virtual void Unk7F1ECBF8(); // slot 82
+    virtual void Raise(); // slot 81
+    virtual void Lower(); // slot 82
     // Slot 83: AShieldDanny's override spawns an effect at the position,
     // facing the direction (r4, r5); the base ignores both.
-    virtual void Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83
+    virtual void OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83
     virtual void Unk7F1ED4CC(TINT a_iUnk); // slot 84
     // AProjectileAirBlastGrenade tests the result of this slot.
     virtual TBOOL Unk7F1ED4D4(); // slot 85
     // Returns m_iUnk15C (fn_7F1ED4DC).
-    virtual TBOOL Unk7F1ED4DC(); // slot 86
+    virtual TBOOL IsUp(); // slot 86
 
     // Looks for one of the three effects at 0x150, by a word at its 0x14 or
     // by its byte at 0x8 (fn_7F1ED224 and fn_7F1ED1F8).
-    TBOOL Unk7F1ED224(void *a_pUnk);
-    TUnk7F1ED53C *Unk7F1ED1F8();
+    TBOOL HasEffectFor(void *a_pUnk);
+    TUnk7F1ED53C *FindFreeEffect();
 
     // The other functions defined in the unit, named after their addresses.
-    void Unk7F1EC8E0();
-    void Unk7F1ECCA4(TBOOL a_bSet);
-    void Unk7F1ED048();
-    void Unk7F1ED36C();
+    void CreateAnimations();
+    void SetHumSound(TBOOL a_bSet);
+    void UpdateHumSound();
+    void FollowOwner();
 
     TUnk7F1ED53C *m_apUnk150[3]; // 0x150, 0x154, 0x158
     TINT m_iUnk15C;              // 0x15C: 1 while a shield is up
@@ -73,6 +73,6 @@ public:
 // come last in AShield's unit.
 inline void AShield::Unk7F1ED4CC(TINT a_iUnk) { m_iUnk164 = a_iUnk; }
 inline TINT AShield::Unk7F1ED4D4() { return m_iUnk164; }
-inline TBOOL AShield::Unk7F1ED4DC() { return m_iUnk15C; }
+inline TBOOL AShield::IsUp() { return m_iUnk15C; }
 
 #endif

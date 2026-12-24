@@ -27,7 +27,7 @@ public:
     virtual TFLOAT Unk08() { return m_fUnk58; }
 
     // Sets the second vector and the second effect (fn_7F17247C).
-    void Unk7F17247C(const TVector4 &a_rUnk20);
+    void Launch(const TVector4 &a_rUnk20);
     // Inline; the linker dropped the unit's out-of-line copy.
     void SetBone(TINT a_iBone) TSTRIPPED;
 

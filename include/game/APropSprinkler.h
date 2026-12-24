@@ -33,10 +33,10 @@ public:
     virtual void Unk7F084714(TINT a_iUnk);                         // slot 58
     virtual void SetHalfSize(const TVector4 &a_rcColour);          // slot 66
 
-    TINT Unk7F1383BC(void *a_pUnk, TUnk7F19D954Data *a_pData);
-    void Unk7F138434(void *a_pUnk, AAnimationBreakpointFrame *a_pFrame);
-    void Unk7F138628();
-    void Unk7F138650();
+    TINT HandleAnimationEvents(void *a_pUnk, TUnk7F19D954Data *a_pData);
+    void OnFireBreakpoint(void *a_pUnk, AAnimationBreakpointFrame *a_pFrame);
+    void Start();
+    void Stop();
     // Stripped; only its -1.0f survives in the original's .rodata.
     TFLOAT UnkStripped() TSTRIPPED;
 
@@ -46,6 +46,6 @@ public:
     TUINT8 m_aUnk18C[4];           // 0x18C..0x18F
 };
 
-TBOOL Unk7F13839C(void *a_pCaller, void *a_pOwner, void *a_pData);
+TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
 
 #endif

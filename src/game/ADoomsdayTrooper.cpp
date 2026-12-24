@@ -181,15 +181,15 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     FindComponent<AMotorComponent>()->Unk13(0.6f);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iUnk430 = oModel->Unk7F05C1C0(TString8("ch_weapon_tip_locator"));
+        m_iUnk430 = oModel->GetBone(TString8("ch_weapon_tip_locator"));
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iUnk434 = oModel->Unk7F05C1C0(TString8("ch_weapon_butt_locator"));
+        m_iUnk434 = oModel->GetBone(TString8("ch_weapon_butt_locator"));
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iUnk438 = oModel->Unk7F05C1C0(TString8("c_r_forearm"));
+        m_iUnk438 = oModel->GetBone(TString8("c_r_forearm"));
     }
     m_oUnk84.Set(2, TFALSE);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 1.0f);
@@ -237,7 +237,7 @@ void ADoomsdayTrooper::Reset(TINT a_iUnk)
     m_fUnk444 = 0.0f;
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iUnk5FC = oModel->Unk7F05C1C0(TString8("c_spine"));
+        m_iUnk5FC = oModel->GetBone(TString8("c_spine"));
     }
     AEnemy::Reset(a_iUnk);
     m_oUnk43C.Reset();
@@ -289,11 +289,11 @@ void ADoomsdayTrooper::Tick(TFLOAT a_fDeltaTime)
     TMatrix44 mBone;
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iUnk430, mBone);
+        oModel->GetBoneMatrix(m_iUnk430, mBone);
     }
     m_oUnk400.Unk7F1E36CC(&mBone.GetTranslation(), a_fDeltaTime);
     UpdateMissileEffect(a_fDeltaTime);
-    if (m_oShield.Unk7F1ED4DC())
+    if (m_oShield.IsUp())
         m_oShield.Tick(a_fDeltaTime);
 }
 
@@ -308,7 +308,7 @@ void ADoomsdayTrooper::PreRenderUpdate()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     pChar->ANTCharEntity::PreRenderUpdate();
     if (Unk7F0D11F4(0, &m_pModel428) != 0)
-        m_pModel428->Unk7F05D8B4();
+        m_pModel428->UpdateBillboard();
 }
 
 void ADoomsdayTrooper::SetState(TINT a_iState, TFLOAT a_fTime)
@@ -343,7 +343,7 @@ void ADoomsdayTrooper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut
     // vector, the behaviour finds the attacker, and the angle between the
     // facing and the direction to the attacker passes both tests against
     // lbl_801984CC.
-    if (m_oShield.Unk7F1ED4DC()) {
+    if (m_oShield.IsUp()) {
         m_oShield.HandleMessage(a_pUnk, a_iUnk, a_pOut);
         return;
     }
@@ -534,7 +534,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
             TMatrix44 mBone;
             {
                 TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
-                oModel->Unk7F05C25C(m_iUnk430, mBone);
+                oModel->GetBoneMatrix(m_iUnk430, mBone);
             }
             ANTCharEntity *pChar = this;
             vStart = mBone.GetTranslation();
@@ -729,8 +729,8 @@ void ADoomsdayTrooper::StartMissileEffect()
         static_cast<AParticleSystemGeneric *>(m_pUnk424)->GetEmitter(lbl_80196F1C)->EmitOne();
     if (m_pModel428 == TNULL) {
         m_pModel428 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_ddaytroopermissileadd"));
-        m_pModel428->Unk7F05C010(1);
-        m_pModel428->Unk7F05C808();
+        m_pModel428->SetVisible(1);
+        m_pModel428->SetBlendModeAlpha();
         m_pModel428->m_uiUnk14 |= 0x10;
     }
     m_fUnk42C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
@@ -744,7 +744,7 @@ void ADoomsdayTrooper::UpdateMissileEffect(TFLOAT a_fDeltaTime)
     TMatrix44 mBone;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iUnk430, mBone);
+        oModel->GetBoneMatrix(m_iUnk430, mBone);
     }
     vTip = mBone.GetTranslation();
     if (Unk7F0D11F4(0, &m_pModel428) != 0) {
@@ -756,7 +756,7 @@ void ADoomsdayTrooper::UpdateMissileEffect(TFLOAT a_fDeltaTime)
                 m_pModel428->m_fUnk30 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
             }
         }
-        m_pModel428->Unk7F05BEC0(vTip);
+        m_pModel428->SetPosition(vTip);
     }
     if (m_pUnk424 != 0)
         static_cast<AParticleSystemGeneric *>(m_pUnk424)->m_vPosition = vTip;
@@ -793,7 +793,7 @@ void ADoomsdayTrooper::StopMissileEffect()
 void ADoomsdayTrooper::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
     AEnemy::UpdateVisibility(a_pUnk, a_iCount);
-    if (m_oShield.Unk7F1ED4DC())
+    if (m_oShield.IsUp())
         m_oShield.PreRenderUpdate();
 }
 
@@ -847,7 +847,7 @@ void ADoomsdayTrooper::Unk7F086BE8(TVector4 &a_rOut)
     TMatrix44 mBone;
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iUnk5FC, mBone);
+        oModel->GetBoneMatrix(m_iUnk5FC, mBone);
     }
     a_rOut = mBone.GetTranslation();
     a_rOut.Substract(m_vTranslation);
@@ -916,15 +916,15 @@ TINT ADoomsdayTrooper::Unk7F08470C()
 void ADoomsdayTrooper::SetShieldUp(TINT a_iUnk)
 {
     if (a_iUnk != 0) {
-        if (!m_oShield.Unk7F1ED4DC())
-            m_oShield.Unk7F1ECAC4();
+        if (!m_oShield.IsUp())
+            m_oShield.Raise();
         if (m_iUnk600 != 0 && static_cast<ANTCharEntity *>(this)->m_pUnk38 != TNULL) {
             TBOOL bValid = static_cast<ANTCharEntity *>(this)->m_pUnk38->m_iUnk230 != -1;
             if (bValid)
                 static_cast<ANTCharEntity *>(this)->m_pUnk38->Explode();
         }
-    } else if (m_oShield.Unk7F1ED4DC()) {
-        m_oShield.Unk7F1ECBF8();
+    } else if (m_oShield.IsUp()) {
+        m_oShield.Lower();
     }
 }
 

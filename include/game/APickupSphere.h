@@ -34,10 +34,10 @@ public:
     virtual void Deactivate(); // slot 78
     virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
     virtual void SetFade(TFLOAT a_fUnk); // slot 80
-    virtual void Unk7F149230(TFLOAT a_fUnk); // slot 81
-    virtual void Unk7F149254(TFLOAT a_fUnk); // slot 82
+    virtual void SetRippleFade(TFLOAT a_fUnk); // slot 81
+    virtual void SetMeshFade(TFLOAT a_fUnk); // slot 82
 
-    void Unk7F148C64(TFLOAT a_fUnk);
+    void UpdateSpherePosition(TFLOAT a_fUnk);
 
     TRef<AModelInstance> m_aUnk180[2]; // 0x180..0x187: the models by name
     TUnk7F1E6C70 m_oUnk188;            // 0x188..0x19F: the glow controller

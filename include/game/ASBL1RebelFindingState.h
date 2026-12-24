@@ -23,13 +23,13 @@ public:
 
     void Unk7F201B60();
     // TTRUE once every rebel's m_iUnk2F0 is set.
-    TBOOL Unk7F201B6C();
-    void Unk7F201BD8();
-    void Unk7F201C00();
-    void Unk7F201C7C(TFLOAT a_fDeltaTime);
+    TBOOL AreAllRebelsFound();
+    void StartGame();
+    void OnAllFound();
+    void UpdateEndTimer(TFLOAT a_fDeltaTime);
     // Stops every other mini-game state of the owner (as
     // ASBL1SandyEscortState does in its update).
-    void Unk7F201CE0();
+    void StopOtherMiniGames();
 
     TINT m_iState;                                       // 0x5C: 0 to 3
     T2DynamicVector<ABikiniBottomRebelEntity *> m_vecRebels; // 0x60

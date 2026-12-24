@@ -26,7 +26,7 @@ void AProjectileRemedy::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     m_fUnk40 = 1.0f;
 

@@ -94,7 +94,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
         AProjectile::Unk03(a_fDeltaTime);
 
         if (m_pUnk48) {
-            m_pUnk48->GetModelRef()->Unk7F05BEC0(m_vUnk10);
+            m_pUnk48->GetModelRef()->SetPosition(m_vUnk10);
             SetModelUnk20(m_pUnk48->GetModelRef(), fScale);
         }
 
@@ -103,14 +103,14 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
         TMath::SinCos(m_fUnk88 * fTwoPi * 0.333f, fSin, fCos);
         TFLOAT fSpread = m_fUnk88 * 0.2f * fTwoPi;
         if (m_aModel50[0]) {
-            m_aModel50[0]->Unk7F05BEC0(m_vUnk10);
-            m_aModel50[0]->Unk7F05C5A0(fSin * 0.5f + 0.5f);
+            m_aModel50[0]->SetPosition(m_vUnk10);
+            m_aModel50[0]->SetOpacity(fSin * 0.5f + 0.5f);
             m_aModel50[0]->m_fUnk30 = fSpread;
             SetModelUnk20(m_aModel50[0], fScale);
         }
         if (m_aModel50[1]) {
-            m_aModel50[1]->Unk7F05BEC0(m_vUnk10);
-            m_aModel50[1]->Unk7F05C5A0(fCos * 0.5f + 0.5f);
+            m_aModel50[1]->SetPosition(m_vUnk10);
+            m_aModel50[1]->SetOpacity(fCos * 0.5f + 0.5f);
             m_aModel50[1]->m_fUnk30 = -fSpread;
             SetModelUnk20(m_aModel50[1], fScale);
         }
@@ -129,7 +129,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
                  (pHit->m_pUnk34->IsA(&AEnemy::ms_oClass) &&
                   AsCharEntity(*pHit->m_pUnk34).m_iUnk2B4 != 0)) &&
                 !pHit->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
-                Unk7F1739E0(vStart + vDirection * fDistance);
+                StartImpactEffects(vStart + vDirection * fDistance);
                 m_iUnk44 = 2;
                 return;
             }
@@ -148,7 +148,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
                 (pEntity->IsA(&AEnemy::ms_oClass) &&
                  static_cast<ANTCharEntity *>(pEntity)->m_iUnk2B4 != 0 &&
                  !pEntity->IsA(&ACalamitous::ms_oClass))) {
-                Unk7F1739E0(vStart + vDirection * fDistance);
+                StartImpactEffects(vStart + vDirection * fDistance);
                 m_iUnk44 = 2;
             }
         }
@@ -159,31 +159,31 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
             Unk06();
             return;
         }
-        Unk7F174750(a_fDeltaTime, 0);
+        UpdateImpactRing(a_fDeltaTime, 0);
         if (m_fUnk88 >= 0.25f)
-            Unk7F174750(a_fDeltaTime, 1);
+            UpdateImpactRing(a_fDeltaTime, 1);
         break;
     }
 }
 
-void AProjectileVlad::Unk7F1739E0(const TVector4 &a_rPosition)
+void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
 {
     TVector4 vPosition(a_rPosition);
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801972B4, vPosition, TVector4::VEC_NEGY, TTRUE);
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801972B8, vPosition, TVector4::VEC_NEGY, TTRUE);
 
     vPosition += TVector4::VEC_NEGY * 0.02f;
-    m_aModel5C[0]->Unk7F05BEC0(vPosition);
-    m_aModel5C[1]->Unk7F05BEC0(vPosition);
-    m_aModel5C[0]->Unk7F05C010(1);
-    m_aModel5C[1]->Unk7F05C010(1);
+    m_aModel5C[0]->SetPosition(vPosition);
+    m_aModel5C[1]->SetPosition(vPosition);
+    m_aModel5C[0]->SetVisible(1);
+    m_aModel5C[1]->SetVisible(1);
     m_fUnk88 = 0.0f;
     if (m_pUnk48)
         m_pUnk48->SetVisible(0);
 
     for (TINT i = 0; i < 2; ++i) {
         if (m_aModel50[i])
-            m_aModel50[i]->Unk7F05C010(0);
+            m_aModel50[i]->SetVisible(0);
     }
 
     if (m_pUnk74) {
@@ -211,12 +211,12 @@ void AProjectileVlad::Unk04()
 {
     if (m_pUnk48) {
         TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
-        oModel->Unk7F05D8B4();
+        oModel->UpdateBillboard();
     }
     for (TINT i = 0; i < 2; ++i) {
         AModelInstance *pModel = m_aModel50[i];
         if (pModel)
-            pModel->Unk7F05D8B4();
+            pModel->UpdateBillboard();
     }
 }
 
@@ -266,7 +266,7 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
@@ -283,11 +283,11 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
         m_pUnk48 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, 0, 0);
 
     if (m_pUnk48) {
-        Unk7F174824();
+        CreateAnimations();
         m_pUnk48->PlayAnimation(lbl_80196E60);
         {
             TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
-            oModel->Unk7F05C990();
+            oModel->SetFXBlendMode2();
         }
         {
             TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
@@ -299,7 +299,7 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
         }
         {
             TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
-            oModel->Unk7F05BEC0(a_rUnk10);
+            oModel->SetPosition(a_rUnk10);
         }
         {
             TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
@@ -311,20 +311,20 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     for (TINT i = 0; i < 2; ++i) {
         if (!m_aModel50[i]) {
             m_aModel50[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_vladchargemissileadd"));
-            m_aModel50[i]->Unk7F05CBEC();
+            m_aModel50[i]->SetBlendModeByClass();
             m_aModel50[i]->m_uiUnk14 |= 0x10;
-            m_aModel50[i]->Unk7F05C010(1);
-            m_aModel50[i]->Unk7F05BEC0(a_rUnk10);
+            m_aModel50[i]->SetVisible(1);
+            m_aModel50[i]->SetPosition(a_rUnk10);
             m_aModel50[i]->m_vUnk20.Set(0.5f, 0.5f, 0.5f, 1.0f);
         }
     }
     for (TINT i = 0; i < 2; ++i) {
         if (!m_aModel5C[i]) {
             m_aModel5C[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_spawnring"));
-            m_aModel5C[i]->Unk7F05C010(0);
-            m_aModel5C[i]->Unk7F05C808();
-            m_aModel5C[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
-            m_aModel5C[i]->Unk7F05C5A0(0.0f);
+            m_aModel5C[i]->SetVisible(0);
+            m_aModel5C[i]->SetBlendModeAlpha();
+            m_aModel5C[i]->SetMatrix(TMatrix44::IDENTITY);
+            m_aModel5C[i]->SetOpacity(0.0f);
             m_afUnk64[i] = 1.5f;
             m_afUnk6C[i] = 0.0f;
         }
@@ -334,7 +334,7 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_iUnk44 = 1;
 }
 
-void AProjectileVlad::Unk7F174750(TFLOAT a_fDeltaTime, TINT a_iIndex)
+void AProjectileVlad::UpdateImpactRing(TFLOAT a_fDeltaTime, TINT a_iIndex)
 {
     m_afUnk6C[a_iIndex] = a_fDeltaTime * 1.5f + m_afUnk6C[a_iIndex];
     TFLOAT fValue = m_afUnk6C[a_iIndex];
@@ -344,12 +344,12 @@ void AProjectileVlad::Unk7F174750(TFLOAT a_fDeltaTime, TINT a_iIndex)
         m_afUnk64[a_iIndex] = 0.0f;
     TFLOAT fScaled = m_afUnk64[a_iIndex] * 0.6666667f;
     if (fScaled > 0.66f)
-        m_aModel5C[a_iIndex]->Unk7F05C5A0(1.0f);
+        m_aModel5C[a_iIndex]->SetOpacity(1.0f);
     else
-        m_aModel5C[a_iIndex]->Unk7F05C5A0(fScaled * 1.5151515f);
+        m_aModel5C[a_iIndex]->SetOpacity(fScaled * 1.5151515f);
 }
 
-void AProjectileVlad::Unk7F174824()
+void AProjectileVlad::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pUnk48->m_oUnk18.GetNamedAnimationSet();
 
@@ -357,7 +357,7 @@ void AProjectileVlad::Unk7F174824()
 
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk4C->Create(&lbl_80196E60, m_pUnk48->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pUnk4C->Create(&lbl_80196E60, m_pUnk48->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk4C);
 }
 

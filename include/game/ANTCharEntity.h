@@ -261,7 +261,7 @@ public:
     TVector4 m_vUnk2D0;      // 0x2D0: APropPlayerTeleport's new position
 
     // A by-value parameter: the caller copies the position to the stack
-    // first (APropPlayerTeleport::Unk7F1324C8).
+    // first (APropPlayerTeleport::UpdateTeleports).
     TSTRIPPED void SetUnk2D0(TVector4 a_vPosition);
 };
 

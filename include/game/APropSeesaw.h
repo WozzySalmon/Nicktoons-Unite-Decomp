@@ -50,8 +50,8 @@ public:
         TFLOAT m_fUnkC;            // 0xC
     };
 
-    void Unk7F15BD04();
-    void Unk7F15BEA0(AAINode **a_ppA, AAINode **a_ppB);
+    void CreateAnimations();
+    void GetEndNodes(AAINode **a_ppA, AAINode **a_ppB);
 
     TFLOAT m_fUnk170;             // 0x170
     TFLOAT m_fUnk174;             // 0x174

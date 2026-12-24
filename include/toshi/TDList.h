@@ -76,7 +76,7 @@ public:
     // Iterator). The null check on ++ comes from the game's code. As in
     // OpenJPOG, it has an empty destructor and compares through its
     // conversion to T*: the destructor keeps iterators in memory, and the
-    // loops test the two pointers directly (ASSeqController::Unk7F23B224,
+    // loops test the two pointers directly (ASSeqController::LoadList,
     // TUnk7F06A114::Unk7F06B158).
     class Iterator {
     public:

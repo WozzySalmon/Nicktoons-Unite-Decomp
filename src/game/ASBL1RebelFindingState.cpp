@@ -66,16 +66,16 @@ TBOOL ASBL1RebelFindingState::Unk27(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
     case 0:
-        Unk7F201BD8();
+        StartGame();
         break;
     case 1:
-        if (Unk7F201B6C() == TTRUE)
-            Unk7F201C00();
+        if (AreAllRebelsFound() == TTRUE)
+            OnAllFound();
         break;
     case 2:
         break;
     case 3:
-        Unk7F201C7C(a_fDeltaTime);
+        UpdateEndTimer(a_fDeltaTime);
         return TFALSE;
     case 4:
         // The state the constructor sets before resetting it to 0.
@@ -89,7 +89,7 @@ void ASBL1RebelFindingState::Unk7F201B60()
     m_iState = 0;
 }
 
-TBOOL ASBL1RebelFindingState::Unk7F201B6C()
+TBOOL ASBL1RebelFindingState::AreAllRebelsFound()
 {
     for (TINT i = 0; i < m_vecRebels.Size(); i++) {
         if (m_vecRebels.At(i)->m_iUnk2F0 == 0)
@@ -98,20 +98,20 @@ TBOOL ASBL1RebelFindingState::Unk7F201B6C()
     return TTRUE;
 }
 
-void ASBL1RebelFindingState::Unk7F201BD8()
+void ASBL1RebelFindingState::StartGame()
 {
     m_iState = 1;
-    Unk7F201CE0();
+    StopOtherMiniGames();
 }
 
-void ASBL1RebelFindingState::Unk7F201C00()
+void ASBL1RebelFindingState::OnAllFound()
 {
     ShowMessage(T2Locale::ms_pSingleton->GetString(0xC2), TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
     m_iState = 3;
     m_fTimer = 4.0f;
 }
 
-void ASBL1RebelFindingState::Unk7F201C7C(TFLOAT a_fDeltaTime)
+void ASBL1RebelFindingState::UpdateEndTimer(TFLOAT a_fDeltaTime)
 {
     m_fTimer -= a_fDeltaTime;
     if (m_fTimer <= 0.0f) {
@@ -121,7 +121,7 @@ void ASBL1RebelFindingState::Unk7F201C7C(TFLOAT a_fDeltaTime)
     }
 }
 
-void ASBL1RebelFindingState::Unk7F201CE0()
+void ASBL1RebelFindingState::StopOtherMiniGames()
 {
     T2DList<AGameState> &rStates = m_pOwnerState->m_ChildStates;
     T2DList<AGameState>::Iterator it, itEnd;

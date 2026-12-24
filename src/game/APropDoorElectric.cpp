@@ -31,10 +31,10 @@ APropDoorElectric::~APropDoorElectric()
 void APropDoorElectric::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk1AC == 0)
-        Unk7F141C54();
+        SwitchOff();
 }
 
-void APropDoorElectric::Unk7F141C54()
+void APropDoorElectric::SwitchOff()
 {
     m_iUnk1AC = 1;
 
@@ -46,7 +46,7 @@ void APropDoorElectric::Unk7F141C54()
         m_aUnk110[i].Unk7F141A3C();
         TVector4 v = TVector4::VEC_ZERO;
         m_aUnk110[i].Unk7F141918(v);
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0xA9, v.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0xA9, v.AsVector3(), -1.0f);
     }
 }
 

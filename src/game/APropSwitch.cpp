@@ -74,21 +74,21 @@ void APropSwitch::Tick(TFLOAT a_fDeltaTime)
     if (m_fUnk180 > 0.0f)
         m_fUnk180 -= a_fDeltaTime;
     if (m_ucUnkB8 & 0x10)
-        Unk7F156F48(a_fDeltaTime);
+        UpdateGlow(a_fDeltaTime);
 }
 
-void APropSwitch::Unk7F156F48(TFLOAT a_fDeltaTime)
+void APropSwitch::UpdateGlow(TFLOAT a_fDeltaTime)
 {
     if (!Unk7F1572C4())
         return;
 
     if (m_iUnk170 == 1) {
-        m_pAnimD0->GetModelRef()->Unk7F05D9BC(0, 0.0f);
+        m_pAnimD0->GetModelRef()->BlendToState(0, 0.0f);
     } else if ((m_fUnk184 += a_fDeltaTime) > 1.2f) {
         if (m_iUnk188)
-            m_pAnimD0->GetModelRef()->Unk7F05D9BC(0, 0.7f);
+            m_pAnimD0->GetModelRef()->BlendToState(0, 0.7f);
         else
-            m_pAnimD0->GetModelRef()->Unk7F05D9BC(1, 0.7f);
+            m_pAnimD0->GetModelRef()->BlendToState(1, 0.7f);
         m_iUnk188 ^= 1;
         m_fUnk184 = 0.0f;
     }
@@ -102,10 +102,10 @@ void APropSwitch::PreRenderUpdate()
 void APropSwitch::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 0x71)
-        Unk7F1571D0();
+        Press();
 }
 
-void APropSwitch::Unk7F1571D0()
+void APropSwitch::Press()
 {
     if (m_fUnk178 > 0.0f) {
         m_fUnk17C = m_fUnk178;

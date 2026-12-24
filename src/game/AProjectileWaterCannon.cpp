@@ -39,8 +39,8 @@ AProjectileWaterCannon::~AProjectileWaterCannon()
 
 void AProjectileWaterCannon::Unk07()
 {
-    Unk7F189BE0(m_vUnk10);
-    m_pUnk48->Unk7F05C010(0);
+    HitPlayersNearby(m_vUnk10);
+    m_pUnk48->SetVisible(0);
     Unk06();
 }
 
@@ -69,19 +69,19 @@ void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
                 if (!pResult->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
                     TVector4 vHit = vStart + vDirection * fDistance;
                     m_vUnk20.Set(0.0f, 0.0f, 0.0f, 1.0f);
-                    Unk7F189BE0(vHit);
+                    HitPlayersNearby(vHit);
                 }
             }
         }
         break;
     }
     case 2:
-        Unk7F18A24C(a_fDeltaTime);
+        UpdateSplash(a_fDeltaTime);
         break;
     }
 }
 
-void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
+void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
 {
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, g_pUnk80195B1C->m_pUnkC->m_fUnk30,
@@ -119,17 +119,17 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
             vHit.y += -0.02f;
             mtx.SetTranslation(vHit);
 
-            m_pUnk48->Unk7F05BBDC(mtx);
-            m_pUnk48->Unk7F05C5A0(0.0f);
-            m_pUnk48->Unk7F05C010(1);
+            m_pUnk48->SetMatrix(mtx);
+            m_pUnk48->SetOpacity(0.0f);
+            m_pUnk48->SetVisible(1);
             m_fUnk4C = 1.0f - fDistance * 0.33333334f;
         }
         else {
-            m_pUnk48->Unk7F05C010(0);
+            m_pUnk48->SetVisible(0);
         }
     }
     else {
-        m_pUnk48->Unk7F05C010(0);
+        m_pUnk48->SetVisible(0);
     }
     m_iUnk54 = 2;
     m_fUnk50 = 0.0f;
@@ -149,14 +149,14 @@ void AProjectileWaterCannon::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_r
         pModel = pManager->Unk7F05F25C(oName);
         m_pUnk48 = pModel;
     }
-    m_pUnk48->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_pUnk48->Unk7F05C010(0);
-    m_pUnk48->Unk7F05C808();
+    m_pUnk48->SetMatrix(TMatrix44::IDENTITY);
+    m_pUnk48->SetVisible(0);
+    m_pUnk48->SetBlendModeAlpha();
     m_iUnk54 = 1;
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 }
 
 void AProjectileWaterCannon::Unk06()
@@ -178,7 +178,7 @@ void AProjectileWaterCannon::Unk06()
     m_iUnk40 = 0;
 }
 
-void AProjectileWaterCannon::Unk7F18A24C(TFLOAT a_fDeltaTime)
+void AProjectileWaterCannon::UpdateSplash(TFLOAT a_fDeltaTime)
 {
     TFLOAT fMin = -0.5f;
     TFLOAT fMid = -0.15f;
@@ -187,9 +187,9 @@ void AProjectileWaterCannon::Unk7F18A24C(TFLOAT a_fDeltaTime)
     if (fTimeLeft > fMin) {
         TFLOAT fValue = fTimeLeft - fMin;
         if (fTimeLeft < fMid)
-            m_pUnk48->Unk7F05C5A0((fValue / (fMid - fMin)) * m_fUnk4C);
+            m_pUnk48->SetOpacity((fValue / (fMid - fMin)) * m_fUnk4C);
         else
-            m_pUnk48->Unk7F05C5A0(1.0f);
+            m_pUnk48->SetOpacity(1.0f);
 
         TFLOAT fScale = (1.0f - fValue / -fMin) * 2.9f + 0.1f;
         TVector4 vScale;
@@ -197,11 +197,11 @@ void AProjectileWaterCannon::Unk7F18A24C(TFLOAT a_fDeltaTime)
         m_pUnk48->m_vUnk20 = vScale;
     }
     else {
-        m_pUnk48->Unk7F05C010(0);
+        m_pUnk48->SetVisible(0);
         Unk06();
     }
 }
 
-// Stand-in for a stripped function: its -1.0f sits after Unk7F18A24C's
+// Stand-in for a stripped function: its -1.0f sits after UpdateSplash's
 // constants, before the vtable.
 static TSTRIPPED void AProjectileWaterCannon_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }

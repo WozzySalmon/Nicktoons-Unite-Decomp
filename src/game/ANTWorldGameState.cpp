@@ -29,7 +29,7 @@ TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterfac
                 ShowHUD();
                 goto end;
             }
-            lbl_80195730->Unk7F03CBE8(1);
+            lbl_80195730->PlayCue(1);
         }
     }
 

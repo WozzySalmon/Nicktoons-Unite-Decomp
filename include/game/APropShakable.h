@@ -29,13 +29,13 @@ public:
     virtual TBOOL Unk7F084694(); // slot 47: fn_7F16B2A0
     virtual TINT Unk7F16B2D0(); // slot 84
     virtual ANTWorldEntity *Unk7F16B2D8(); // slot 85
-    virtual TBOOL Unk7F16B02C(ANTWorldEntity *a_pTarget); // slot 86
+    virtual TBOOL ClaimBy(ANTWorldEntity *a_pTarget); // slot 86
 
-    void Unk7F16AE70(); // fn_7F16AE70
+    void CreateAnimations(); // fn_7F16AE70
     // Stand-in for the empty string the original keeps just after
     // "bad_alloc" (an inline member whose caller was linked away).
     const TCHAR *UnkStripped() TSTRIPPED;
-    void Unk7F16A690(AEntityParams *a_pProperties); // fn_7F16A690
+    void LoadTargets(AEntityParams *a_pProperties); // fn_7F16A690
 
     TUnk7F022F6C *m_pUnk170;            // 0x170: the named animation
     TPString8 m_strUnk174;              // 0x174: "Type"

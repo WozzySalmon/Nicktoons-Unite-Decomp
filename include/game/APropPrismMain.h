@@ -26,7 +26,7 @@ public:
 
     // Starts or stops the sound at 0x144 (an address name: the function at
     // fn_7F1351BC has no name in the game or in the Toshi decomps).
-    void Unk7F1351BC(TBOOL a_bEnable);
+    void SetHumSound(TBOOL a_bEnable);
 
     TRef<AModelInstance> m_pModel110; // 0x110: "tt_clprisin"
     TRef<AModelInstance> m_pModel114; // 0x114: "tt_clprisfl"

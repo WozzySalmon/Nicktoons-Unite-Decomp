@@ -21,9 +21,9 @@ TUnk7F1F5F20::~TUnk7F1F5F20()
 void TUnk7F1F5F20::SetModel(const TString8 &a_rName)
 {
     m_oModel = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rName);
-    m_oModel->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_oModel->Unk7F05C010(0);
-    m_oModel->Unk7F05C808();
+    m_oModel->SetMatrix(TMatrix44::IDENTITY);
+    m_oModel->SetVisible(0);
+    m_oModel->SetBlendModeAlpha();
 }
 
 void TUnk7F1F5F20::SetTimes(TFLOAT a_fStart, TFLOAT a_fFadeInEnd, TFLOAT a_fFadeOutStart, TFLOAT a_fEnd)
@@ -48,13 +48,13 @@ void TUnk7F1F5F20::SetAlpha(TFLOAT a_fAlpha)
 
 void TUnk7F1F5F20::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
 {
-    m_oModel->Unk7F05BEC0(a_rPosition);
+    m_oModel->SetPosition(a_rPosition);
     m_fScale = a_fScale;
 }
 
 void TUnk7F1F5F20::Hide()
 {
-    m_oModel->Unk7F05C010(0);
+    m_oModel->SetVisible(0);
 }
 
 void TUnk7F1F5F20::Update(TFLOAT a_fTime)
@@ -62,10 +62,10 @@ void TUnk7F1F5F20::Update(TFLOAT a_fTime)
     if (m_fStart >= a_fTime)
         return;
     if (m_fEnd <= a_fTime) {
-        m_oModel->Unk7F05C010(0);
+        m_oModel->SetVisible(0);
         return;
     }
-    m_oModel->Unk7F05C010(1);
+    m_oModel->SetVisible(1);
 
     TFLOAT fAlpha;
     if (m_fFadeInEnd > a_fTime)
@@ -74,7 +74,7 @@ void TUnk7F1F5F20::Update(TFLOAT a_fTime)
         fAlpha = 1.0f;
     else
         fAlpha = 1.0f - (a_fTime - m_fFadeOutStart) / (m_fEnd - m_fFadeOutStart);
-    m_oModel->Unk7F05C5A0(m_fAlpha * fAlpha);
+    m_oModel->SetOpacity(m_fAlpha * fAlpha);
 
     TFLOAT fScale;
     if (m_fFadeOutStart > a_fTime)

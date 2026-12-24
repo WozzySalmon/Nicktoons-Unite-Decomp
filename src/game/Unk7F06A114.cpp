@@ -242,9 +242,9 @@ TUnk7F06A114::~TUnk7F06A114()
     }
     Unk7F006BC0(&lbl_80195A50, &lbl_80195A54);
     delete TUnk80195D14::ms_pSingleton;
-    TUnk7F14A874::ms_pSingleton->Unk7F14A9E8();
+    TUnk7F14A874::ms_pSingleton->DestroyPickups();
     delete TUnk7F14A874::ms_pSingleton;
-    ARenderer::ms_pSingleton->Unk7F055F70();
+    ARenderer::ms_pSingleton->DestroyLoadingScreen();
     delete TUnk80195D08::ms_pSingleton;
     delete TUnk7F14BA28::ms_pSingleton;
     delete AMultiViewportManager::ms_pSingleton;
@@ -306,7 +306,7 @@ void TUnk7F06A114::Unk7F06ADE0(TFLOAT a_fDeltaTime)
     TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
     TUnk80195AE0::ms_pSingleton->Unk7F0C4028(a_fDeltaTime);
     TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
-    ASSeqController::ms_pSingleton->Unk7F23A4AC(a_fDeltaTime);
+    ASSeqController::ms_pSingleton->Update(a_fDeltaTime);
 }
 
 void TUnk7F06A114::Unk7F06AE7C(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames)
@@ -322,7 +322,7 @@ void TUnk7F06A114::Unk7F06AE7C(const TUnk7F06A114Params *a_pParams, T2DynamicVec
     oNames.m_pNameVector08 = a_pNames;
     TResource &rResource = *TRenderInterface::GetSingleton()->CreateResource(&ATerrainInterface::ms_oClass, TNULL, TNULL);
     m_pTerrain = &static_cast<ATerrainInterface &>(rResource);
-    m_pTerrain->Unk7F046124(&oNames);
+    m_pTerrain->LoadSections(&oNames);
 }
 
 TBOOL TUnk7F06A114::Unk7F06AF1C(const TString8 &a_rcFileName)
@@ -730,7 +730,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
         break;
     case LOADINGSTATE_SS:
         new ASSeqController();
-        ASSeqController::ms_pSingleton->Unk7F23A89C(m_oParams.m_szUnk40);
+        ASSeqController::ms_pSingleton->LoadScript(m_oParams.m_szUnk40);
         PrintMemInfo("LOADINGSTATE_SS", TNULL);
         break;
     case LOADINGSTATE_PathFinding:
@@ -757,9 +757,9 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
             Unk7F06A2F8();
         new AMultiViewportManager();
         new TUnk80195D08();
-        ARenderer::ms_pSingleton->Unk7F055F20(m_oParams.m_szUnk2C);
+        ARenderer::ms_pSingleton->CreateLoadingScreen(m_oParams.m_szUnk2C);
         Unk7F006B28(&lbl_80195A50, &lbl_80195A54, lbl_80195A58);
-        (new TUnk7F14A874())->Unk7F14A8BC();
+        (new TUnk7F14A874())->CreatePickups();
         m_oUnk218.Unk7F02816C();
         PrintMemInfo("LOADINGSTATE_Misc", TNULL);
         break;

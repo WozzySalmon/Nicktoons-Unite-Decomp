@@ -28,7 +28,7 @@ public:
 
     // ADripEmitter passes 0, the particle, its gravity, friction and type
     // (the type is evaluated first, so it is the last argument).
-    void Unk7F17F828(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
+    void SetUp(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 
     TINT m_iUnk40;         // 0x40
     AParticle *m_pUnk44;   // 0x44

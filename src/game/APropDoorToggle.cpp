@@ -29,7 +29,7 @@ void APropDoorToggle::Tick(TFLOAT a_fDeltaTime)
 void APropDoorToggle::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 == 1)
-        APropDoor::Unk7F13F93C();
+        APropDoor::Open();
     else if (m_iUnk170 == 3)
-        APropDoor::Unk7F13F9B4();
+        APropDoor::Close();
 }

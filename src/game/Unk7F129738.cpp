@@ -58,7 +58,7 @@ TUnk7F129738::TUnk7F129738(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, c
 
     {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-        oRef.Get()->Unk7F05C808();
+        oRef.Get()->SetBlendModeAlpha();
     }
     {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
@@ -90,7 +90,7 @@ void TUnk7F129738::Unk7F129A04()
 
     {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-        pFirst->Create(&lbl_80197298, oRef.Get()->Unk7F05BBAC(), oVec);
+        pFirst->Create(&lbl_80197298, oRef.Get()->GetSkeleton(), oVec);
     }
     pNamedSet->AddAnimation(m_pUnk0C);
 
@@ -99,7 +99,7 @@ void TUnk7F129738::Unk7F129A04()
     oVec.m_iUnk10 = 1;
     {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-        pAnim->Create(&lbl_80197124, oRef.Get()->Unk7F05BBAC(), oVec);
+        pAnim->Create(&lbl_80197124, oRef.Get()->GetSkeleton(), oVec);
     }
     pNamedSet->AddAnimation(m_pUnk10);
 }
@@ -111,7 +111,7 @@ void TUnk7F129738::Unk7F129C84()
         Unk7F12A244(Unk7F12A1E4());
         {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-            oRef.Get()->Unk7F05D8B4();
+            oRef.Get()->UpdateBillboard();
         }
         Unk7F12A440(1);
         m_fUnk64 = m_pUnk60->m_fUnk90;
@@ -122,7 +122,7 @@ void TUnk7F129738::Unk7F129C84()
         m_iUnk78 = 0;
         {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-            oRef.Get()->Unk7F05C5A0(m_fUnk7C);
+            oRef.Get()->SetOpacity(m_fUnk7C);
         }
     }
 }
@@ -149,7 +149,7 @@ void TUnk7F129738::Unk7F129EBC(TFLOAT a_fDelta)
         m_fUnk7C -= a_fDelta / TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk40;
         if (m_fUnk7C >= 0.0f) {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-            oRef.Get()->Unk7F05C5A0(m_fUnk7C);
+            oRef.Get()->SetOpacity(m_fUnk7C);
         } else {
             m_iUnk6C = m_iUnk78;
         }
@@ -187,7 +187,7 @@ void TUnk7F129738::Unk7F12A0D4()
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
         TVector4 v(m_fUnk80, m_fUnk80, m_fUnk80, 1.0f);
         oRef.Get()->SetUnk20(v);
-        oRef.Get()->Unk7F05D8B4();
+        oRef.Get()->UpdateBillboard();
     }
 }
 
@@ -205,11 +205,11 @@ void TUnk7F129738::Unk7F12A244(const TVector4 &a_rVec)
     if (m_pUnk04 != TNULL) {
         {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-            oRef.Get()->Unk7F05BD54(v, TVector4::VEC_POSX);
+            oRef.Get()->SetPositionAndDirection(v, TVector4::VEC_POSX);
         }
         {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-            oRef.Get()->Unk7F05BDBC(m_oMatrix20);
+            oRef.Get()->GetMatrix(m_oMatrix20);
         }
     }
 }

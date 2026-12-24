@@ -235,7 +235,7 @@ class TUnk7F211DF8 *TUnk7F20EFA4::Unk7F20F8C4(const TUnk7F1D7E78 *a_pRecord, voi
 void TUnk7F20EFA4::Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
     if (m_iUnk6C == 1)
-        ASoundManager::ms_pSingleton->Unk7F03CBE8(0);
+        ASoundManager::ms_pSingleton->PlayCue(0);
     m_pUnkC->Unk7F038784(a_f1, a_f2, a_f3);
     TFLOAT fTotal = a_f2;
     TFLOAT fWidthA = 0.0f;
@@ -329,12 +329,12 @@ TBOOL TUnk7F20EFA4::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
         case 0x10:
             m_iUnk14 |= 1;
             a_pEvent->StartRepeat(fDelay, 0.1f);
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+            ASoundManager::ms_pSingleton->PlayCue(7);
             return TTRUE;
         case 0x11:
             m_iUnk14 |= 2;
             a_pEvent->StartRepeat(fDelay, 0.1f);
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+            ASoundManager::ms_pSingleton->PlayCue(7);
             return TTRUE;
         case 0x12:
             m_iUnk14 |= 4;
@@ -347,11 +347,11 @@ TBOOL TUnk7F20EFA4::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
         case 1:
             m_iUnk14 |= 0x10;
             lbl_80195DE4 = a_pEvent->m_pSource;
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
+            ASoundManager::ms_pSingleton->PlayCue(5);
             return TTRUE;
         case 2:
             m_iUnk14 |= 0x20;
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(6);
+            ASoundManager::ms_pSingleton->PlayCue(6);
             return TTRUE;
         }
     }

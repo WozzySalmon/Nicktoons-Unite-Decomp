@@ -229,7 +229,7 @@ void ADeathZone::RemoveAllVictims()
 void ADeathZone::Tick(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntity::Tick(a_fDeltaTime);
-    TINT iUnk = TUnk80195F00::ms_pSingleton->Unk7F23AC40();
+    TINT iUnk = TUnk80195F00::ms_pSingleton->IsPlaying();
     if (iUnk != 0) {
         if (lbl_80195C18 == 0)
             RemoveAllVictims();

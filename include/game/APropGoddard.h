@@ -23,7 +23,7 @@ public:
     virtual TBOOL Unk7F08469C();                                         // slot 48
     virtual TFLOAT GetMarkerHeight();                                        // slot 69
 
-    void Unk7F130000(TINT a_iState);
+    void SetGoddardState(TINT a_iState);
 
     TUnk7F022F6C *m_apAnimation170[6]; // 0x170
     TINT m_iState188;                  // 0x188

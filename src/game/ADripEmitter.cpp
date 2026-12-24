@@ -118,7 +118,7 @@ void ADripEmitter::EmitDrip()
         TFLOAT fMaxSize = m_fMaxSize;
         fRandom = ARandom::GetSingleton()->m_oRandom.GetFloat();
         pObject->m_fUnk5C = fMinSize + (fMaxSize - fMinSize) * fRandom;
-        ((AProjectileDrip *)pProjectile)->Unk7F17F828(0, (AParticle *)pObject, m_fGravity, m_fFriction, m_iType);
+        ((AProjectileDrip *)pProjectile)->SetUp(0, (AParticle *)pObject, m_fGravity, m_fFriction, m_iType);
     } else {
         TUnk80195C20::ms_pSingleton->Unk7F16D650((AProjectile *)pProjectile);
     }

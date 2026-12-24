@@ -41,8 +41,8 @@ void ACrystalFireCrack::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirec
     oTransform.Unk7F293218(-g_fHalfPi);
 
     SetMatrix(oTransform);
-    pMesh->m_pUnk2C->Unk7F05CFAC(0.0f, 0, 0.0f, 0);
-    pMesh->m_pUnk2C->Unk7F05CFAC(0.5f, 0, 0.0f, 0);
+    pMesh->m_pUnk2C->SetFXMeshValues(0.0f, 0, 0.0f, 0);
+    pMesh->m_pUnk2C->SetFXMeshValues(0.5f, 0, 0.0f, 0);
     StartGrowing();
 }
 

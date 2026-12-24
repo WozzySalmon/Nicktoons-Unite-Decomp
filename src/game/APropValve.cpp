@@ -70,17 +70,17 @@ void APropValve::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 void APropValve::ProcessParams(AEntityParams *a_pProperties)
 {
     APropSwitch::ProcessParams(a_pProperties);
-    Unk7F159944();
+    CreateAnimations();
 }
 
-void APropValve::Unk7F159944()
+void APropValve::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    if (m_pUnk190->Create(&s_strAPropValveValveOpen.m_oString, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
+    if (m_pUnk190->Create(&s_strAPropValveValveOpen.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk190);
     } else {
         if (m_pUnk190)

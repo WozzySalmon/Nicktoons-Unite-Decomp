@@ -531,9 +531,9 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                         Unk7F1D1D40(m_iUnkC4);
                     }
                     if (bMoved)
-                        ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+                        ASoundManager::ms_pSingleton->PlayCue(7);
                     else
-                        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+                        ASoundManager::ms_pSingleton->PlayCue(1);
                     return TTRUE;
                 }
                 case 0x10: {
@@ -554,27 +554,27 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                         Unk7F1D1D40(m_iUnkC4);
                     }
                     if (bMoved)
-                        ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+                        ASoundManager::ms_pSingleton->PlayCue(7);
                     else
-                        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+                        ASoundManager::ms_pSingleton->PlayCue(1);
                     return TTRUE;
                 }
                 case 0xA: {
                     const TFLOAT fDelay = 0.5f;
                     if (!m_ppItems[m_iUnkC4]->Unk7F1D3094(0xA)) {
-                        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+                        ASoundManager::ms_pSingleton->PlayCue(1);
                         return TTRUE;
                     }
                     TFLOAT fRepeat = 0.1f;
                     a_pEvent->StartRepeat(fDelay, fRepeat);
-                    ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
+                    ASoundManager::ms_pSingleton->PlayCue(5);
                     for (TINT i = 0; i < m_iCount; i++)
                         m_ppItems[i]->Unk7F1D3274();
                     return TTRUE;
                 }
                 case 7:
                     Unk7F1D243C();
-                    ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
+                    ASoundManager::ms_pSingleton->PlayCue(5);
                     return TTRUE;
                 case 0x3F: {
                     TUnk7F1D2778 *pItem = m_ppItems[m_iUnkC4];
@@ -850,7 +850,7 @@ TBOOL TUnk7F1D2778::Unk7F1D3094(TINT a_iAmount)
                 TUnk80195C40 *pManager5 = TUnk80195C40::ms_pSingleton;
                 pManager5->Unk7F1964AC(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, m_iUnkB8);
                 m_iUnkB8 = m_iUnkB8 + 1;
-                ASoundManager::ms_pSingleton->Unk7F03CBE8(0xAA);
+                ASoundManager::ms_pSingleton->PlayCue(0xAA);
                 TInputDevice *pDevice = (TInputDevice *)m_pUnkA4->m_iUnkB0;
                 if (pDevice)
                     pDevice->StopAllRepeats();

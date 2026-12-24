@@ -119,8 +119,8 @@ ATimmy::ATimmy()
         TVector4 vColour(0.15f, 0.6f, 0.15f, 1.0f);
         ANTCharEntity::SetHalfSize(vColour);
     }
-    m_iUnk544 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
-    m_iUnk548 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_r_forearm"));
+    m_iUnk544 = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iUnk548 = m_pAnimD0->GetModelRef()->GetBone(TString8("c_r_forearm"));
     m_pWeapon554 = new AWeaponStarFlinger;
     m_pWeapon554->Unk64(this);
     m_pActiveWeapon = m_pWeapon554;
@@ -136,14 +136,14 @@ ATimmy::ATimmy()
     ATimmy::SetWeapon(0);
     TUnk80195C40::ms_pSingleton->Unk7F19526C(1);
     ATimmy::SetVisible(1);
-    m_pAnimD0->GetModelRef()->Unk7F05D948(ANTWorldEntity::UpdateAttachmentsCallback, this);
+    m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "timmy";
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
     m_aModel598[0] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("Timmy_Balloon"));
-    m_aModel598[0]->Unk7F05C010(0);
+    m_aModel598[0]->SetVisible(0);
     m_aModel598[1] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("Timmy_Comic"));
-    m_aModel598[1]->Unk7F05C010(0);
-    m_iBone590 = ((AAnimatableObject *)m_pWeapon558->Unk6C())->GetModelRef()->Unk7F05BBC0()->GetBoneID("ch_r_locator");
+    m_aModel598[1]->SetVisible(0);
+    m_iBone590 = ((AAnimatableObject *)m_pWeapon558->Unk6C())->GetModelRef()->GetSkeletonInstance()->GetBoneID("ch_r_locator");
     m_iUnk3CC = 0x84;
     m_iUnk3D0 = 0x8D;
 }
@@ -309,9 +309,9 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             ((ANTWorldEntity *)m_pUnk57C)->HandleMessage(static_cast<TObject *>(this), 0x71, TNULL);
             m_pUnk57C = TNULL;
         } else if (g_strShowProp.m_oString == pFrame->m_strName) {
-            m_aModel598[m_iUnk594]->Unk7F05C010(1);
+            m_aModel598[m_iUnk594]->SetVisible(1);
         } else if (g_strHideProp.m_oString == pFrame->m_strName) {
-            m_aModel598[m_iUnk594]->Unk7F05C010(0);
+            m_aModel598[m_iUnk594]->SetVisible(0);
         }
     }
 
@@ -402,7 +402,7 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         SetState(2, -1.0f);
     } else if (g_strAmusing01.m_oString == pFrame->m_strName || g_strAmusing02.m_oString == pFrame->m_strName) {
         if (m_aModel598[m_iUnk594]->m_uiUnk14 & 1)
-            m_aModel598[m_iUnk594]->Unk7F05C010(0);
+            m_aModel598[m_iUnk594]->SetVisible(0);
         m_iUnk524 = 0;
     } else {
         APlayerEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
@@ -581,7 +581,7 @@ TBOOL ATimmy::SetWeapon(TINT a_iState)
         m_oComponents.m_pMotor->Unk37(0);
         m_iUnk524 = 0;
         m_pAnimD0->SetVisible(1);
-        m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
+        m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
         m_pActiveWeapon->Unk68(1);
         m_pActiveWeapon->Unk7F18B490(TTRUE);
         SetState(2, -1.0f);
@@ -857,11 +857,11 @@ void ATimmy::UpdateAttachments()
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iBone590, oMatrix);
+            oModel->GetBoneMatrix(m_iBone590, oMatrix);
         }
         oMatrix.Unk7F293218(-lbl_801984CC);
         oMatrix.Unk7F2932B8(lbl_801984C8);
-        m_aModel598[m_iUnk594]->Unk7F05BBDC(oMatrix);
+        m_aModel598[m_iUnk594]->SetMatrix(oMatrix);
     }
     APlayerEntity::UpdateAttachments();
 }
@@ -988,7 +988,7 @@ void ATimmy::Unk7F0AD010()
         TINT iBone;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            iBone = oModel->Unk7F05C1C0("ch_main_locator");
+            iBone = oModel->GetBone("ch_main_locator");
         }
         m_pRemedy560->Unk7F199490(iBone);
     } else {
@@ -1117,7 +1117,7 @@ TINT ATimmy::PlayIdleAnimation(TINT a_iUnk)
 
 void ATimmy::PlaySpecialSound()
 {
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0xAC, m_vTranslation.AsVector3(), -1.0f);
+    ASoundManager::ms_pSingleton->PlayCue3D(0xAC, m_vTranslation.AsVector3(), -1.0f);
 }
 
 // Pooled strings, in the original's order.

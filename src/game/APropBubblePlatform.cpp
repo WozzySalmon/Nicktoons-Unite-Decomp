@@ -61,10 +61,10 @@ void APropBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
     if (m_iUnk170 != 1)
         return;
     m_pUnk260->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
-    Unk7F150928();
+    Bounce();
 }
 
-void APropBubblePlatform::Unk7F150928()
+void APropBubblePlatform::Bounce()
 {
     if (m_pAnimD0->IsPlayingAnimation(g_strAnimIdle) || m_pAnimD0->IsAnimationDone(g_strAnimMove)) {
         m_pAnimD0->KillAllAnimations();
@@ -76,7 +76,7 @@ void APropBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
 {
     APropPlatform::ProcessParams(a_pProperties);
 
-    m_pUnk260 = new APropTramp(TPString8::Create(TUnk80196050::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->Unk7F05BBD0(), TNULL), this);
+    m_pUnk260 = new APropTramp(TPString8::Create(TUnk80196050::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
     m_pUnk260->m_fUnk190 = 1.0f;
     m_pUnk260->SetVisible(0);
     SetHalfSize(s_vAPropBubblePlatformUnk);

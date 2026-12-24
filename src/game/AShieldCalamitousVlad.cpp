@@ -37,9 +37,9 @@ AShieldCalamitousVlad::~AShieldCalamitousVlad()
 {
 }
 
-void AShieldCalamitousVlad::Unk7F1ECAC4()
+void AShieldCalamitousVlad::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     m_pUnk20->m_iUnk38 = 0x80;
     TVector4 v = m_vTranslation;
     v.Add(m_vecUnk1A0);
@@ -47,9 +47,9 @@ void AShieldCalamitousVlad::Unk7F1ECAC4()
         m_aUnk180[i].Unk7F1F0B4C(v);
 }
 
-void AShieldCalamitousVlad::Unk7F1ECBF8()
+void AShieldCalamitousVlad::Lower()
 {
-    AShieldVlad::Unk7F1ECBF8();
+    AShieldVlad::Lower();
 }
 
 void AShieldCalamitousVlad::Tick(TFLOAT a_fDeltaTime)
@@ -72,8 +72,8 @@ void AShieldCalamitousVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a
     if (m_iUnk15C != 0) {
         TObject *pObject = (TObject *)a_pUnk;
         const TClass *pClass = &ACalamitous::ms_oClass;
-        if (!pObject->GetClass()->IsA(pClass) && !Unk7F1ED224(pObject)) {
-            TUnk7F1ED53C *pEffect = Unk7F1ED1F8();
+        if (!pObject->GetClass()->IsA(pClass) && !HasEffectFor(pObject)) {
+            TUnk7F1ED53C *pEffect = FindFreeEffect();
             if (pEffect) {
                 TVector4 v = m_vTranslation;
                 v.Add(m_vecUnk1A0);

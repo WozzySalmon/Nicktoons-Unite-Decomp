@@ -45,7 +45,7 @@ void ATimmyWeapon::Unk7F18AFF0(AAnimatableObject *a_pData, TPString8 *a_pName, T
     TUnk7F023748 oVec;
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = a_bFlag;
-    pObj->Create(a_pName, a_pData->GetModelRef()->Unk7F05BBAC(), oVec);
+    pObj->Create(a_pName, a_pData->GetModelRef()->GetSkeleton(), oVec);
 
     pSet->AddAnimation(pObj);
 }

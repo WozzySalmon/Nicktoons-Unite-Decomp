@@ -158,7 +158,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_pUnk70->SetTransform(0.0f, 15.0f, 0.0f);
     m_pUnk74->AddChildTail(m_pUnk70);
 
-    TUnk80195730::ms_pSingleton->Unk7F03CBE8(0);
+    TUnk80195730::ms_pSingleton->PlayCue(0);
 }
 
 TUnk7F1D41B4::~TUnk7F1D41B4()

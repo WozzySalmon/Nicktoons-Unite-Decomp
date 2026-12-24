@@ -20,9 +20,9 @@ public:
 
     // Starts a search: the network nodes near a_pPosition (at most
     // a_iMaxNodes within a_fRange) are the candidates.
-    void Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour);
-    void Unk7F0B2194();
-    TBOOL Unk7F0B21B0();
+    void StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour);
+    void EndSearch();
+    TBOOL UpdateSearch();
 
     AAINetwork::ClosestNodes m_oNodes; // 0x0: the candidates
     AAINetwork::ClosestNodes::Iterator m_itCandidate; // 0xFA4: the next candidate

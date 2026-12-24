@@ -44,7 +44,7 @@ APropPlayerTeleport::~APropPlayerTeleport()
 
 void APropPlayerTeleport::Tick(TFLOAT a_fDeltaTime)
 {
-    Unk7F1324C8(a_fDeltaTime, 0);
+    UpdateTeleports(a_fDeltaTime, 0);
     ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
@@ -66,7 +66,7 @@ void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
 
     TVector4 vNormal = GetCentre();
     if (Unk7F2913C4(&vNormal, GetHalfSize(), &vPoint, rChar.GetHalfSize(), 0) != 0) {
-        Unk7F132398();
+        AddPlayers();
         if (m_iUnk128 == 1)
             m_iUnk124 = 0;
     }
@@ -89,7 +89,7 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
         m_iUnk12C = 1;
 }
 
-TVector4 APropPlayerTeleport::Unk7F13226C(TINT a_iIndex) const
+TVector4 APropPlayerTeleport::GetPlayerSpot(TINT a_iIndex) const
 {
     // The four respawn offsets, one for each player, read as TVector4s (the
     // original's TVector4 is 16-aligned).
@@ -110,7 +110,7 @@ void APropPlayerTeleport::PostCreate()
     m_pUnk20->m_vUnk20 = *GetHalfSize();
 }
 
-void APropPlayerTeleport::Unk7F132398()
+void APropPlayerTeleport::AddPlayers()
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     TUnk7F132398Entry *pEntries = m_oPlayers.m_aItems;
@@ -145,7 +145,7 @@ void APropPlayerTeleport::Unk7F132398()
         pPlayer->m_oComponents.m_pMotor->Unk37(1);
     }
 }
-void APropPlayerTeleport::Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg)
+void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
 {
     TINT i = 0;
 
@@ -157,7 +157,7 @@ void APropPlayerTeleport::Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg)
             APlayerEntity *pPlayer = pEntry->m_pPlayer;
             pPlayer->ResetPlayerState();
 
-            TVector4 vDestination = Unk7F13226C(pPlayer->m_pUnk318);
+            TVector4 vDestination = GetPlayerSpot(pPlayer->m_pUnk318);
 
             TUnk7F074AB4 *pMotor;
             if (pPlayer->m_pUnk44C != TNULL) {
@@ -182,16 +182,16 @@ void APropPlayerTeleport::Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg)
     }
 }
 
-void APropPlayerTeleport::Unk7F1326CC()
+void APropPlayerTeleport::TeleportAll()
 {
-    Unk7F132398();
-    Unk7F1324C8(0.0f, 1);
+    AddPlayers();
+    UpdateTeleports(0.0f, 1);
 }
 
 void APropPlayerTeleport::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk124 != 0) {
-        Unk7F132398();
+        AddPlayers();
         if (m_iUnk128 != 0)
             m_iUnk124 = 0;
     }

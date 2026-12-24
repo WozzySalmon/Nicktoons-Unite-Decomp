@@ -9,7 +9,7 @@
 #include "game/ARandom.h"
 #include "game/TUnk7F1F4810.h"
 
-extern void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
 
 extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
 
@@ -79,7 +79,7 @@ void TUnk7F1F4810::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
             AParticle *pParticle = m_pUnk44->EmitOne();
             if (pParticle) {
                 TVector4 vBase;
-                Unk7F05BF24(m_refModel0, vBase);
+                GetModelPosition(m_refModel0, vBase);
                 TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
                 TFLOAT fX = rRandom.GetFloatMinMax(-0.5f, 0.5f);
                 TFLOAT fY = rRandom.GetFloatMinMax(-0.5f, 0.5f);
@@ -98,5 +98,5 @@ void TUnk7F1F4810::Unk7F1ED944(const TVector4 &a_rcPosition)
 {
     TUnk7F1ED53C::Unk7F1ED944(a_rcPosition);
     TVector4 vBase;
-    Unk7F05BF24(m_refModel0, vBase);
+    GetModelPosition(m_refModel0, vBase);
 }

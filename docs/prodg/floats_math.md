@@ -213,7 +213,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   it back unchanged. Reload deletes that store, then the load, so the final
   code is the same three `fneg`s as `Negate3()`; but the register `w` got
   during allocation stayed taken, so floats alive at the same time sit one
-  register further down (`AProjectileWaterCannon::Unk7F189BE0`: the
+  register further down (`AProjectileWaterCannon::HitPlayersNearby`: the
   `-0.02f` in `f10`, not `f11`, and the normal's x, y, z in `f12`, `f0`,
   `f13`). When an in-place negation matches but nearby floats are one
   register off, try `Negate3(v)`.
@@ -231,7 +231,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A float constant one bit above the expected value (0x3F23D70B, not
   0.64f = 0x3F23D70A) is a folded product:** `0.8f * 0.8f`. A literal
   itself rounds correctly (`0.225f` is 0x3E666666); the original's
-  0x3E666667 in APlankton `Unk7F108DEC` comes from many pairs
+  0x3E666667 in APlankton `UpdateGrenadeThrow` comes from many pairs
   (`0.15f * 1.5f`, `0.075f * 3.0f`, `0.3f * 0.75f`; not `0.45f * 0.5f`
   or `0.9f / 4.0f`), so the factors there are a guess.
 

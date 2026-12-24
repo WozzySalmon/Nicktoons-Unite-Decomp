@@ -8,7 +8,7 @@
 #include "game/AShieldTimmy.h"
 
 extern TPString8 lbl_8019725C __asm__("lbl_8019725C");
-extern void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
 extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 
@@ -83,7 +83,7 @@ void TUnk7F1EE95C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
             AParticle *pParticle = m_pUnk44->EmitOne();
             if (pParticle) {
                 TVector4 vBase;
-                Unk7F05BF24(m_refModel0, vBase);
+                GetModelPosition(m_refModel0, vBase);
                 TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
                 TFLOAT fMinusX = -0.5f;
                 TFLOAT fX = fMinusX + pRandom->GetFloat();
@@ -109,7 +109,7 @@ void TUnk7F1EE95C::Unk7F1ED944(const TVector4 &a_rcPosition)
 {
     TUnk7F1ED53C::Unk7F1ED944(a_rcPosition);
     TVector4 vBase;
-    Unk7F05BF24(m_refModel0, vBase);
+    GetModelPosition(m_refModel0, vBase);
     T2DList<TUnk7F1EF36C>::Iterator it = m_oSparks.Begin();
     while (it != m_oSparks.End()) {
         AParticle *pParticle = it->m_pUnk8;

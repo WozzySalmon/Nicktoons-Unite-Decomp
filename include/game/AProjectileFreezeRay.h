@@ -45,8 +45,8 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
-    void Unk7F182934(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474);
-    TBOOL Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal);
+    void SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474);
+    TBOOL FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal);
 
     TUnk7F1820F8Obj *m_pUnk40;     // 0x40
     TUINT8 m_aUnk44[0xC];          // 0x44..0x4F

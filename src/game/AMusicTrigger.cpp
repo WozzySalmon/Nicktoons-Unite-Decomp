@@ -34,7 +34,7 @@ void AMusicTrigger::ProcessParams(AEntityParams *a_pProperties)
 
 void AMusicTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnk104 == 0) {
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 1 && m_iUnk104 == 0) {
         if (m_iUnk100 == -2)
             TUnk80195710::ms_pSingleton->Unk7F03A2AC(3.0f);
         else if (m_iUnk100 != -1) {
@@ -47,7 +47,7 @@ void AMusicTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
 
 void AMusicTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnk104 == 0) {
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 1 && m_iUnk104 == 0) {
         if (m_iUnk100 == -2)
             TUnk80195710::ms_pSingleton->Unk7F03A2AC(3.0f);
         else if (m_iUnk100 != -1) {

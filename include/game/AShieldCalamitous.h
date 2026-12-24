@@ -19,8 +19,8 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F1F36DC
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14: fn_7F1F36FC
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F1F37BC
-    virtual void Unk7F1ECAC4(); // slot 81: fn_7F1F3608
-    virtual void Unk7F1ECBF8(); // slot 82: fn_7F1F36BC
+    virtual void Raise(); // slot 81: fn_7F1F3608
+    virtual void Lower(); // slot 82: fn_7F1F36BC
 
     // Stand-ins for removed inline functions: their -1.0f and 0.0f are in
     // this unit's .rodata, after the constructor's 1.0f (as in

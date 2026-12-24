@@ -73,7 +73,7 @@ void AWeaponWaterSpray::Unk7F19C988(TRef<AModelInstance> a_refModel, TINT a_iJoi
     if (a_iJoint > -1)
         m_iNozzle = a_iJoint;
     else
-        m_iNozzle = a_refModel->Unk7F05C1C0(TString8("nozzle"));
+        m_iNozzle = a_refModel->GetBone(TString8("nozzle"));
 }
 
 void AWeaponWaterSpray::Unk7F19CAD4(TBOOL a_bUnk)
@@ -109,7 +109,7 @@ void AWeaponWaterSpray::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     if (m_iState == 1) {
         m_iState = 2;
         m_fTime = 0.0f;
-        m_pModel->Unk7F05C25C(m_iNozzle, oMatrix);
+        m_pModel->GetBoneMatrix(m_iNozzle, oMatrix);
         TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f;
         Unk7F19D1F0(oMatrix, vDirection, 1, TVector4::VEC_ZERO);
         if (m_iUnk50 == 0) {
@@ -122,7 +122,7 @@ void AWeaponWaterSpray::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
 
     m_fTime += a_fDeltaTime;
-    m_pModel->Unk7F05C25C(m_iNozzle, oMatrix);
+    m_pModel->GetBoneMatrix(m_iNozzle, oMatrix);
     TQuaternion qEnd;
     qEnd.MatToQuat(oMatrix);
     TINT iCount = Unk7F28FD88(m_fTime * 59.999996f);
@@ -181,7 +181,7 @@ void AWeaponWaterSpray::Unk7F19D1F0(TMatrix44 &a_rMatrix, TVector4 &a_rVector, T
         void *pEntity = TNULL;
         if (m_pEntity)
             pEntity = m_pEntity;
-        ((AProjectileWaterSpray *)pProjectile)->Unk7F18AB18(
+        ((AProjectileWaterSpray *)pProjectile)->SetUp(
             pParticle, pEntity, a_iValue, m_iUnk50 == 0, a_rDirection, 0.2f);
     }
     else {

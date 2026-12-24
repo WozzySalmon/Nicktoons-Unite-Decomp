@@ -35,7 +35,7 @@ public:
     virtual TBOOL Unk7F084694(); // slot 47
     virtual TINT Unk85(); // slot 85
 
-    void Unk7F15A3D4(TINT a_iState);
+    void SetLinksOpen(TINT a_iState);
 
     // (0, -1, 0, 1), added to the position to find the node below (Unk03).
     static const TFLOAT ms_afDown[4];

@@ -62,7 +62,7 @@ public:
     TBOOL SetAnimationSpeed(const TPString8 &a_rcName, TFLOAT a_fSpeed);
     // Stops every animation, sending their events.
     void KillAllAnimations();
-    // Passes a_iUnk on to the model's Unk7F05C010.
+    // Passes a_iUnk on to the model's SetVisible.
     void SetVisible(TINT a_iUnk);
     // GCC 2.95 would write these out of line in AAnimatableObject.cpp (it
     // emits every inline member of a class whose vtable it writes); the

@@ -48,7 +48,7 @@ class ASoundManager {
 public:
     // Looks a_rName up in a tree and returns a float of that entry (the
     // volume of a group of sounds?).
-    TFLOAT Unk7F03D688(const TPString8 &a_rName) __asm__("Unk7F03D688__13ASoundManagerRC9TPString8");
+    TFLOAT GetCategoryVolume(const TPString8 &a_rName) __asm__("GetCategoryVolume__13ASoundManagerRC9TPString8");
 
     static ASoundManager *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 };
@@ -221,7 +221,7 @@ void AFrontEndPreLevelMovieState::PlayMovie(TINT a_iIndex)
     const TCHAR *szRegion = "_NTSC";
     TString8 strName;
     strName.Format("%s%s", ms_aLevelMovies[m_iLevel].m_apszMovies[a_iIndex], szRegion);
-    AMoviePlayer::ms_pSingleton->PlayMovie(strName.m_pBuffer, 0, ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+    AMoviePlayer::ms_pSingleton->PlayMovie(strName.m_pBuffer, 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
 }
 
 void AFrontEndPreLevelMovieState::OnActivate()

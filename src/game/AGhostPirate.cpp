@@ -54,7 +54,7 @@ AGhostPirate::AGhostPirate()
     CreateComponents();
     ResetGhost();
 
-    m_iUnk404 = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
+    m_iUnk404 = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     m_pUnk400 = new AWeaponGhostCutlass();
@@ -66,7 +66,7 @@ AGhostPirate::AGhostPirate()
     AModelInstance *pModel = m_pUnk400->Unk7F18B468();
     {
         TString8 sSecondLocator("locator_01");
-        m_iUnk41C = pModel->Unk7F05C1C0(sSecondLocator);
+        m_iUnk41C = pModel->GetBone(sSecondLocator);
     }
 
     m_iUnk410 = 0;
@@ -78,7 +78,7 @@ AGhostPirate::AGhostPirate()
     pChar->m_iUnk180 = iTuning;
     m_iUnk17C = iTuning;
 
-    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostPirate::UpdateAttachmentsCallback, this);
+    pChar->m_pAnimD0->GetModelRef()->SetCallback(&AGhostPirate::UpdateAttachmentsCallback, this);
 
     m_oComponents.m_pMotor->Unk13(GetMotorSpeed());
 }
@@ -255,12 +255,12 @@ void AGhostPirate::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->Unk7F05C214(m_iUnk404, mBone);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iUnk404, mBone);
     static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->m_pUnk04->GetLocalMatrixImp(mLocal);
 
     mOut = Multiply(mLocal, mBone);
 
-    m_pUnk400->Unk7F18B468()->Unk7F05BBDC(mOut);
+    m_pUnk400->Unk7F18B468()->SetMatrix(mOut);
 }
 
 void AGhostPirate::UpdateAttachmentsCallback(void *a_pArg)

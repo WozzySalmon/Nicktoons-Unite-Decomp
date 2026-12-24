@@ -200,7 +200,7 @@ ABob::ABob()
     }
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_iUnk540 = oModel->Unk7F05C1C0("ch_r_locator");
+        m_iUnk540 = oModel->GetBone("ch_r_locator");
     }
     m_pUnk548 = new AWeaponBubbleWand;
     ((AWeapon *)m_pUnk548)->Unk7F18BA14(this);
@@ -220,7 +220,7 @@ ABob::ABob()
     ABob::SetVisible(1);
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05D948(ANTWorldEntity::UpdateAttachmentsCallback, this);
+        oModel->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     }
     m_strUnk8 = "bob";
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
@@ -297,11 +297,11 @@ void ABob::Tick(TFLOAT a_fDeltaTime)
     TMatrix44 oTransform;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05BDBC(oTransform);
+        oModel->GetMatrix(oTransform);
     }
     {
         TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
-        oModel->Unk7F05BBDC(oTransform);
+        oModel->SetMatrix(oTransform);
     }
     m_pUnk560->Update(a_fDeltaTime);
 }
@@ -331,7 +331,7 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
             TMatrix44 oEmitter;
             {
                 TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
-                oModel->Unk7F05C25C(m_iUnk544, oEmitter);
+                oModel->GetBoneMatrix(m_iUnk544, oEmitter);
             }
             TVector4 vPosition = oEmitter.GetTranslation();
             vPosition.y = m_vTranslation.y;
@@ -777,7 +777,7 @@ void ABob::DripWater()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
-        oModel->Unk7F05C25C(m_iUnk570[rRandom.GetInt(8)], oMatrix);
+        oModel->GetBoneMatrix(m_iUnk570[rRandom.GetInt(8)], oMatrix);
     }
     TVector4 vVelocity;
     m_oComponents.m_pMotor->Unk17(vVelocity);
@@ -786,7 +786,7 @@ void ABob::DripWater()
         return;
     AParticle *pParticle = m_pUnk594->EmitOne();
     if (pParticle != TNULL)
-        ((AProjectileDrip *)pProjectile)->Unk7F17F828((TINT)m_pUnk20, pParticle, 9.8f, 1.0f, 0);
+        ((AProjectileDrip *)pProjectile)->SetUp((TINT)m_pUnk20, pParticle, 9.8f, 1.0f, 0);
     else
         TUnk80195C20::ms_pSingleton->Unk7F16D650((AProjectile *)pProjectile);
 }
@@ -869,11 +869,11 @@ void ABob::CreateSoakedModel()
         m_pUnk560 = pMgr->Unk7F02149C(pFound, (TINT)this, 0);
     }
     TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
-    m_iUnk544 = oModel->Unk7F05C1C0("emitter_splash");
+    m_iUnk544 = oModel->GetBone("emitter_splash");
     for (TINT i = 0; i < 8; i++) {
         TString8 strJoint;
         strJoint.Format("emitter_drip_0%d", i + 1);
-        m_iUnk570[i] = oModel->Unk7F05C1C0(strJoint.m_pBuffer);
+        m_iUnk570[i] = oModel->GetBone(strJoint.m_pBuffer);
     }
     oModel->Unk7F05D0AC();
 }
@@ -908,7 +908,7 @@ void ABob::PlayStateAnimation(TINT a_iUnk)
     } else if (m_iUnk174 == 0) {
         TBOOL bMoving = m_oComponents.m_pMotor->Unk11() >= lbl_801959EC;
         if (a_iUnk == 2 && ASSeqController::IsSingletonCreated() == TTRUE &&
-            !ASSeqController::ms_pSingleton->Unk7F23AC40() && m_pUnk320 == TNULL) {
+            !ASSeqController::ms_pSingleton->IsPlaying() && m_pUnk320 == TNULL) {
             if (!m_pAnimD0->IsPlayingAnimation(s_strIdleKarate.m_oString))
                 m_pAnimD0->PlayAnimation(s_strIdleKarate.m_oString);
         } else if (a_iUnk == 0x14 && !bMoving) {
@@ -1189,7 +1189,7 @@ void ABob::UpdateScale(TFLOAT a_fDeltaTime)
 
 void ABob::Unk7F0A7654()
 {
-    ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iUnk3C8);
+    ASoundManager::ms_pSingleton->IsCueActive(m_iUnk3C8);
 }
 
 void ABob::UpdateAttachments()
@@ -1201,7 +1201,7 @@ void ABob::UpdateAttachments()
     case 1:
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C214(m_iUnk540, oHead);
+            oModel->GetBoneLocalMatrix(m_iUnk540, oHead);
         }
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -1213,14 +1213,14 @@ void ABob::UpdateAttachments()
     case 3: {
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iUnk540, oHead);
+            oModel->GetBoneMatrix(m_iUnk540, oHead);
         }
-        TINT iLocator = ((AWeapon *)m_pUnk554)->Unk7F18B468()->Unk7F05C1C0(TString8("c_locator01"));
-        ((AWeapon *)m_pUnk554)->Unk7F18B468()->Unk7F05C214(iLocator, oMatrix2);
+        TINT iLocator = ((AWeapon *)m_pUnk554)->Unk7F18B468()->GetBone(TString8("c_locator01"));
+        ((AWeapon *)m_pUnk554)->Unk7F18B468()->GetBoneLocalMatrix(iLocator, oMatrix2);
         oHead.Unk7F293218(g_fHalfPi);
         oHead.Unk7F293358(g_fPi);
         oMatrix1 = Multiply(oHead, oMatrix2);
-        ((AWeapon *)m_pUnk554)->Unk7F18B468()->Unk7F05BBDC(oMatrix1);
+        ((AWeapon *)m_pUnk554)->Unk7F18B468()->SetMatrix(oMatrix1);
         break;
     }
     case 0:
@@ -1363,7 +1363,7 @@ TBOOL ABob::CanUseWeapon()
 
 void ABob::PlaySpecialSound()
 {
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0xAD, *(const TVector3 *)((TUINT8 *)this + 0x60), -1.0f);
+    ASoundManager::ms_pSingleton->PlayCue3D(0xAD, *(const TVector3 *)((TUINT8 *)this + 0x60), -1.0f);
 }
 
 // The repository chose this unit for the projectile list's Clear

@@ -80,7 +80,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         }
         {
             TRef<AModelInstance> oModel = Unk7F0D9640()->m_pAnimD0->GetModelRef();
-            oModel->Unk7F05C5A0(1.0f);
+            oModel->SetOpacity(1.0f);
         }
         static_cast<AGhost *>(Unk7F0D9640())->SetGhostState(3);
     }

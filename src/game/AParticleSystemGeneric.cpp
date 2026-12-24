@@ -157,7 +157,7 @@ void AParticleSystemGeneric::Update(TFLOAT a_fDeltaTime)
     if (m_bRunning) {
         if (m_pModel) {
             TMatrix44 oMatrix;
-            m_pModel->Unk7F05C25C(m_iBone, oMatrix);
+            m_pModel->GetBoneMatrix(m_iBone, oMatrix);
             if (m_bFollowPosition == TTRUE)
                 oMatrix.GetTranslation(m_vPosition);
             if (m_bFollowDirection == TTRUE)
@@ -210,7 +210,7 @@ TBOOL AParticleSystemGeneric::AttachToBone(AModelInstance *a_pModel, TINT a_iBon
     m_bFollowPosition = a_bPosition;
     m_bFollowDirection = a_bDirection;
     TMatrix44 oMatrix;
-    a_pModel->Unk7F05C25C(a_iBone, oMatrix);
+    a_pModel->GetBoneMatrix(a_iBone, oMatrix);
     if (m_bFollowPosition == TTRUE)
         oMatrix.GetTranslation(m_vPosition);
     if (m_bFollowDirection == TTRUE)

@@ -23,7 +23,7 @@ APropMiniGameTrigger::~APropMiniGameTrigger() {}
 
 void APropMiniGameTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (!m_iUnk104 && Unk7F153FCC(a_rObject) && m_iUnk100 != 4) {
+    if (!m_iUnk104 && AcceptsObject(a_rObject) && m_iUnk100 != 4) {
         OnTriggered(TNULL, TNULL);
         m_iUnk104 = 1;
     }
@@ -52,10 +52,10 @@ void APropMiniGameTrigger::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 strName;
     a_pProperties->Unk7F06A0D4(strName, "MiniGame");
-    m_iUnk100 = Unk7F152164(strName.GetString8().m_pBuffer);
+    m_iUnk100 = GetMiniGameType(strName.GetString8().m_pBuffer);
 }
 
-TINT APropMiniGameTrigger::Unk7F152164(const TCHAR *a_szName)
+TINT APropMiniGameTrigger::GetMiniGameType(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 3; i++) {
         if (TStringManager::String8CompareNoCase(lbl_800B81B4[i], a_szName, -1) == 0)

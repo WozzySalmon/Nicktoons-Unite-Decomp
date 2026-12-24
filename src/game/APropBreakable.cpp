@@ -24,10 +24,10 @@ extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TPString8 lbl_80196E78 __asm__("lbl_80196E78");
 extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
 
-TINT Unk7F16C240(TINT iType) __asm__("fn_7F16C240");
-TINT Unk7F16C368(const TCHAR *a_szName) __asm__("fn_7F16C368");
-TINT Unk7F16C3D8(const TCHAR *a_szName) __asm__("fn_7F16C3D8");
-TINT Unk7F16C440(TINT a_iUnk) __asm__("fn_7F16C440");
+TINT PickRandomPickup(TINT iType) __asm__("fn_7F16C240");
+TINT GetPickupKind(const TCHAR *a_szName) __asm__("fn_7F16C368");
+TINT GetMaterialKind(const TCHAR *a_szName) __asm__("fn_7F16C3D8");
+TINT GetPieceCount(TINT a_iUnk) __asm__("fn_7F16C440");
 TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
 // The random-vector helper (game/Unk7F1AA84C.cpp) returns the vector by
 // value: the caller passes the result's address as a hidden first argument.
@@ -68,9 +68,9 @@ void APropBreakable::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 oString;
     a_pProperties->Unk7F069F8C(oString, "Type");
-    m_iUnk260 = Unk7F16C240(Unk7F16C368(oString.GetString8().m_pBuffer));
+    m_iUnk260 = PickRandomPickup(GetPickupKind(oString.GetString8().m_pBuffer));
     a_pProperties->Unk7F069F8C(oString, "DebrisType");
-    m_iUnk25C = Unk7F16C3D8(oString.GetString8().m_pBuffer);
+    m_iUnk25C = GetMaterialKind(oString.GetString8().m_pBuffer);
 
     a_pProperties->Unk7F069AA8(m_iUnk264, "HitPoints");
     m_iUnk268 = m_iUnk264;
@@ -83,7 +83,7 @@ void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec,
     TVector4 oVec = a_rcVec;
     APropPickupable::Unk88((TVector4 *)&oMatrix, &oVec, a_szModel, 1, 1);
 
-    Unk7F16C240(Unk7F16C368("empty"));
+    PickRandomPickup(GetPickupKind("empty"));
     m_iUnk260 = 2;
     m_iUnk298 = 0x11C;
     m_iUnk264 = a_iUnk;
@@ -142,14 +142,14 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
     if (m_iUnk268 <= 0 && m_iUnk264 > 0 && Unk7F0846C4() == 0) {
         m_iUnk28C = 1;
-        Unk7F160F98((ANTWorldEntity *)a_pUnk, a_iUnk);
+        HitOwner((ANTWorldEntity *)a_pUnk, a_iUnk);
     }
 }
 
 void APropBreakable::Unk96()
 {
     if (m_iUnk298 != -1)
-        ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk298, m_vTranslation.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk298, m_vTranslation.AsVector3(), -1.0f);
 
     SetVisible(0);
     TVector4 vDir = TVector4::VEC_ZERO;
@@ -163,10 +163,10 @@ void APropBreakable::Unk96()
             vDir = Unk7F1AAA8C(2, m_fUnk250, m_fUnk254, 4);
             aDebris[i] = (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, vPos, vDir);
             if (aDebris[i]) {
-                aDebris[i]->Unk7F17B148(m_iUnk25C, TVector4(1.0f, 1.0f, 1.0f, 1.0f));
+                aDebris[i]->SetMaterial(m_iUnk25C, TVector4(1.0f, 1.0f, 1.0f, 1.0f));
                 aDebris[i]->m_pUnk40 = this;
             }
-            if (Unk7F16C440(m_iUnk25C) - 1 <= i)
+            if (GetPieceCount(m_iUnk25C) - 1 <= i)
                 break;
         }
     }
@@ -179,7 +179,7 @@ void APropBreakable::Unk96()
     ANTEntityManager::ms_pSingleton->HideEntity(this);
 }
 
-void APropBreakable::Unk7F160F98(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+void APropBreakable::HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
     if (m_pUnk26C) {
         m_pUnk26C->Unk179(a_pEntity, a_iUnk, 0);
@@ -187,10 +187,10 @@ void APropBreakable::Unk7F160F98(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     }
 }
 
-void APropBreakable::Unk7F161004()
+void APropBreakable::DropPickup()
 {
     TVector4 vUnk = Unk7F1AAA8C(2, 3.0f, 6.0f, 4);
-    ANTWorldEntity *pPickup = TUnk7F14A874::ms_pSingleton->Unk7F14AA28(m_iUnk260);
+    ANTWorldEntity *pPickup = TUnk7F14A874::ms_pSingleton->TakePickup(m_iUnk260);
     if (pPickup) {
         // Slot 74 is the pickup's: it is passed this and the offset.
         APickup2 *pAnimated = static_cast<APickup2 *>(pPickup);
@@ -221,11 +221,11 @@ void APropBreakable::Tick(TFLOAT a_fDeltaTime)
             TBOOL bReady = m_pAnimD0->m_oUnk18.Unk7F024BC8() != TNULL;
             if (!bReady) {
                 Unk96();
-                Unk7F161004();
+                DropPickup();
             }
         } else {
             Unk96();
-            Unk7F161004();
+            DropPickup();
         }
     }
     for (TINT i = 0; i < m_oVec270.Size(); i++) {
@@ -251,7 +251,7 @@ void APropBreakable::PostCreate()
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     m_pUnk288 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    if (m_pUnk288->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
+    if (m_pUnk288->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk288);
     } else {
         delete m_pUnk288;

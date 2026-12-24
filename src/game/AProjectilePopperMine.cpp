@@ -69,7 +69,7 @@ AProjectilePopperMine::~AProjectilePopperMine()
 void AProjectilePopperMine::Unk07()
 {
     if (m_iUnk5C == 3) {
-        Unk7F1888E0();
+        HitCharactersNearby();
         return;
     }
     Unk06();
@@ -86,7 +86,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         return;
 
     if (m_iUnk5C != 4)
-        Unk7F18870C();
+        CheckTargetsNear();
     if (m_iUnk30 == 0)
         return;
 
@@ -106,14 +106,14 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
 
         if (m_pUnk4C) {
             TMatrix44 oMatrix;
-            m_pUnk4C->Unk7F05BDBC(oMatrix);
+            m_pUnk4C->GetMatrix(oMatrix);
             oMatrix.SetTranslation(m_vUnk10);
             oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
             oMatrix.Unk7F293218(DegToRad(-90.0f));
-            m_pUnk4C->Unk7F05BBDC(oMatrix);
+            m_pUnk4C->SetMatrix(oMatrix);
         }
         if (m_pUnk54)
-            m_pUnk54->Unk7F05BEC0(m_vUnk10);
+            m_pUnk54->SetPosition(m_vUnk10);
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10) + 0.1f;
         TINT iMask = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0xC1 : -0x93;
@@ -130,7 +130,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
             TFLOAT fHeight = m_vUnk20.y + 0.25f;
             if (pHit->m_pUnk34->IsA(&AShield::ms_oClass) &&
                 !pHit->m_pUnk34->IsA(&AShieldPopper::ms_oClass)) {
-                Unk7F1888E0();
+                HitCharactersNearby();
             } else {
                 TVector4 vHit;
                 TVector4 vHitNormal;
@@ -148,13 +148,13 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
                     vHit.y += -0.09f;
                     oMatrix.SetTranslation(vHit);
                     if (m_pUnk4C)
-                        m_pUnk4C->Unk7F05BBDC(oMatrix);
+                        m_pUnk4C->SetMatrix(oMatrix);
                     if (m_pUnk54)
-                        m_pUnk54->Unk7F05BEC0(vHit);
+                        m_pUnk54->SetPosition(vHit);
                     if (m_pUnk50)
-                        m_pUnk50->Unk7F05BBDC(oMatrix);
+                        m_pUnk50->SetMatrix(oMatrix);
                     m_vUnk20.Set(0.0f, 0.0f, 0.0f, 1.0f);
-                    Unk7F16C540();
+                    ResetLifeTime();
                     m_fUnk60 = 0.0f;
                     m_iUnk5C = 2;
                 } else {
@@ -171,7 +171,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         break;
     }
     case 2: {
-        Unk7F16C540();
+        ResetLifeTime();
         m_fUnk60 += a_fDeltaTime;
         TFLOAT fScale = 1.0f;
         if (m_fUnk60 <= 0.1f) {
@@ -183,13 +183,13 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
             SetModelUnk20(m_pUnk4C, fScale);
         } else {
             if (m_pUnk54) {
-                m_pUnk54->Unk7F05C5A0(0.0f);
-                m_pUnk54->Unk7F05C010(1);
+                m_pUnk54->SetOpacity(0.0f);
+                m_pUnk54->SetVisible(1);
             }
             if (m_pUnk50) {
                 SetModelUnk20(m_pUnk50, 0.01f);
-                m_pUnk50->Unk7F05C5A0(1.0f);
-                m_pUnk50->Unk7F05C010(1);
+                m_pUnk50->SetOpacity(1.0f);
+                m_pUnk50->SetVisible(1);
             }
             m_iUnk5C = 3;
             m_fUnk60 = 0.0f;
@@ -200,28 +200,28 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         break;
     }
     case 3: {
-        Unk7F16C540();
+        ResetLifeTime();
         m_fUnk60 += a_fDeltaTime;
         m_fUnk64 += a_fDeltaTime;
         if (m_pUnk50) {
             if (m_fUnk64 > 1.0f) {
                 m_fUnk64 = 0.0f;
                 SetModelUnk20(m_pUnk50, 0.01f);
-                m_pUnk50->Unk7F05C5A0(1.0f);
-                m_pUnk50->Unk7F05C010(1);
+                m_pUnk50->SetOpacity(1.0f);
+                m_pUnk50->SetVisible(1);
             } else {
                 TFLOAT fSize = m_fUnk64 * 3.0f;
                 SetModelUnk20(m_pUnk50, fSize);
                 TFLOAT fAlpha = 1.0f - m_fUnk64;
                 if (fAlpha <= 0.0f)
-                    m_pUnk50->Unk7F05C010(0);
+                    m_pUnk50->SetVisible(0);
                 else
-                    m_pUnk50->Unk7F05C5A0(fAlpha);
+                    m_pUnk50->SetOpacity(fAlpha);
             }
         }
         TFLOAT fLimit = TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk4;
         if (m_fUnk60 >= fLimit) {
-            Unk7F188B00();
+            StartFalling();
         } else {
             TFLOAT fLeft = fLimit - m_fUnk60;
             if (fLeft <= 3.0f) {
@@ -233,7 +233,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
                 TFLOAT fMin = fRatio * 0.3f + 0.2f;
                 TFLOAT fMax = fRatio * 0.39999998f + 0.6f;
                 if (m_pUnk54) {
-                    m_pUnk54->Unk7F05C5A0(fSin * (fMax - fMin) + fMin);
+                    m_pUnk54->SetOpacity(fSin * (fMax - fMin) + fMin);
                     TFLOAT fGlow = fSin * 0.5f + 1.0f;
                     SetModelUnk20(m_pUnk54, fGlow);
                 }
@@ -245,14 +245,14 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
     case 4:
         m_fUnk60 += a_fDeltaTime;
         if (m_fUnk60 >= 0.3f) {
-            Unk7F1888E0();
+            HitCharactersNearby();
         } else {
             AProjectile::Unk03(a_fDeltaTime);
             m_vUnk20.y -= a_fDeltaTime * -30.0f;
             if (m_pUnk54)
-                m_pUnk54->Unk7F05BEC0(m_vUnk10);
+                m_pUnk54->SetPosition(m_vUnk10);
             if (m_pUnk4C)
-                m_pUnk4C->Unk7F05BEC0(m_vUnk10);
+                m_pUnk4C->SetPosition(m_vUnk10);
         }
         break;
     }
@@ -262,7 +262,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
 void AProjectilePopperMine::Unk04()
 {
     if (m_iUnk5C == 3 && m_pUnk54)
-        m_pUnk54->Unk7F05D8B4();
+        m_pUnk54->UpdateBillboard();
 }
 
 void AProjectilePopperMine::Unk06()
@@ -302,7 +302,7 @@ void AProjectilePopperMine::Unk06()
     AProjectile::Unk06();
 }
 
-void AProjectilePopperMine::Unk7F18870C()
+void AProjectilePopperMine::CheckTargetsNear()
 {
     TFLOAT fRange = m_iUnk58 == 0 ? TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk8
                                   : TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnkC;
@@ -321,20 +321,20 @@ void AProjectilePopperMine::Unk7F18870C()
                  rObject.IsA(&APlayerEntity::ms_oClass))) {
                 if (!apFound[i].m_pEntity->IsDead()) {
                     if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
-                        Unk7F188B00();
+                        StartFalling();
                         return;
                     }
-                    Unk7F1888E0();
+                    HitCharactersNearby();
                     return;
                 }
             } else if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 != 0 && pChar->Unk7F0846BC() &&
                        pChar->m_iUnk2B4 == 0) {
                 if (!apFound[i].m_pEntity->IsDead()) {
                     if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
-                        Unk7F188B00();
+                        StartFalling();
                         return;
                     }
-                    Unk7F1888E0();
+                    HitCharactersNearby();
                     return;
                 }
             }
@@ -342,7 +342,7 @@ void AProjectilePopperMine::Unk7F18870C()
     }
 }
 
-void AProjectilePopperMine::Unk7F1888E0()
+void AProjectilePopperMine::HitCharactersNearby()
 {
     TINT iType = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0x33 : 0x4F;
     TVector4 v(m_vUnk10);
@@ -365,10 +365,10 @@ void AProjectilePopperMine::Unk7F1888E0()
     Unk06();
 }
 
-void AProjectilePopperMine::Unk7F188B00()
+void AProjectilePopperMine::StartFalling()
 {
     if (m_pUnk50)
-        m_pUnk50->Unk7F05C010(0);
+        m_pUnk50->SetVisible(0);
     m_fUnk60 = 0.0f;
     m_oUnk6C.Unk7F1E187C();
     m_iUnk5C = 4;
@@ -384,18 +384,18 @@ void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rU
     if (!m_pUnk4C) {
         m_pUnk4C = lbl_801958A0->Unk7F05F25C(TString8("planktonpoppermine"));
         SetModelUnk20(m_pUnk4C, 0.5f);
-        m_pUnk4C->Unk7F05C010(1);
+        m_pUnk4C->SetVisible(1);
     }
     if (!m_pUnk50) {
         m_pUnk50 = lbl_801958A0->Unk7F05F25C(TString8("planktonpopperminepulse"));
-        m_pUnk50->Unk7F05C808();
-        m_pUnk50->Unk7F05C010(0);
+        m_pUnk50->SetBlendModeAlpha();
+        m_pUnk50->SetVisible(0);
     }
     if (!m_pUnk54) {
         m_pUnk54 = lbl_801958A0->Unk7F05F25C(TString8("planktonpoppermineglow"));
-        m_pUnk54->Unk7F05C808();
+        m_pUnk54->SetBlendModeAlpha();
         m_pUnk54->m_uiUnk14 |= 0x10;
-        m_pUnk54->Unk7F05C010(0);
+        m_pUnk54->SetVisible(0);
     }
 
     m_fUnk40 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
@@ -405,7 +405,7 @@ void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rU
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
     m_iUnk5C = 1;
     m_fUnk68 = 1.0f;
     m_oUnk6C.Unk7F1E1740();
@@ -417,7 +417,7 @@ void AProjectilePopperMine::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rU
 TFLOAT AProjectilePopperMine::UnkStripped1() { return -1.0f; }
 
 // Inline: written out after the static initialisation, as in the original.
-inline void AProjectilePopperMine::Unk7F189168(ANTWorldEntity *a_pOwner)
+inline void AProjectilePopperMine::SetMineOwner(ANTWorldEntity *a_pOwner)
 {
     m_pUnk7C = a_pOwner;
 }

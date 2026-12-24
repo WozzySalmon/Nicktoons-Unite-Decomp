@@ -42,8 +42,8 @@ public:
 class TUnk7F03AE80 : public TUnk7F03AE80Base { // 0xAAF60 bytes, at AApplication+0x48
 public:
     TUnk7F03AE80() __asm__("__13ASoundManager");
-    void Unk7F03D4A4(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2) __asm__("Unk7F03D4A4__13ASoundManagerRC9TPString8ff"); // fn_7F03D4A4
-    void Unk7F03FD24(TINT a_iUnk) __asm__("Unk7F03FD24__13ASoundManageri"); // fn_7F03FD24
+    void SetCategoryVolume(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2) __asm__("SetCategoryVolume__13ASoundManagerRC9TPString8ff"); // fn_7F03D4A4
+    void SetSpeakerMode(TINT a_iUnk) __asm__("SetSpeakerMode__13ASoundManageri"); // fn_7F03FD24
     void Unk7F040F0C(TINT a_iUnk) __asm__("Unk7F040F0C__13ASoundManageri"); // fn_7F040F0C
     TINT m_unk04[(0xAAF60 - 4) / 4];
 };
@@ -289,32 +289,32 @@ public:
     void Shutdown();                  // fn_7F055FC8
     void Unk7F057484();
     // Projects a world point from the given camera object to a screen point.
-    TBOOL Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");
+    TBOOL ProjectToScreen(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");
     static void Unk7F057580();
     static void Unk7F057650() __asm__("fn_7F057650");
-    void Unk7F05724C();
-    void Unk7F05633C(TFLOAT a_fDeltaTime);
-    void Unk7F0566D0(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F0566D0");
+    void CreateMainViewport();
+    void RenderMainScene(TFLOAT a_fDeltaTime);
+    void RenderGUIObject(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F0566D0");
     static void Unk7F0574E4(const TCHAR *a_szPath);
     static void Unk7F0578B0();
-    void Unk7F055888();
-    void Unk7F055F20(const TCHAR *a_szUnk);
-    void Unk7F055F70();
-    void Unk7F056314();
-    void Unk7F0567A8(TFLOAT a_fDeltaTime) __asm__("fn_7F0567A8");
-    void Unk7F05680C(const TMatrix44 *a_pMatrix, ACamera *a_pCamera);
-    void Unk7F0568A8(TVector3 *a_pPoint);
-    void Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
+    void UpdateFrustumPlanes();
+    void CreateLoadingScreen(const TCHAR *a_szUnk);
+    void DestroyLoadingScreen();
+    void ThrowFrameEvent();
+    void RenderMovie(TFLOAT a_fDeltaTime) __asm__("fn_7F0567A8");
+    void SetCameraObject(const TMatrix44 *a_pMatrix, ACamera *a_pCamera);
+    void ProjectToScreen(TVector3 *a_pPoint);
+    void GetScreenRay(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
         __asm__("fn_7F05708C");
-    void Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
+    void GetScreenRay(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
                      TVector3 *a_pOrigin, TVector3 *a_pDir) __asm__("fn_7F0570F4");
     void Unk7F056808(TFLOAT a_fDeltaTime);
     void Unk7F056888(TFLOAT *a_pOut);
-    TBOOL Unk7F056AE4(TVector4 *a_pUnk1, TVector4 *a_pUnk2);
+    TBOOL IsOnScreen(TVector4 *a_pUnk1, TVector4 *a_pUnk2);
     // Where a world point is on the screen (0 on it, 1-8 the side it is
     // off, 9 at the camera); a_pScreen gets the position, kept inside the
     // margins when it is off screen.
-    TINT Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fTop,
+    TINT ConvertWorldToScreenClipped(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fTop,
                      TFLOAT a_fBottom) __asm__("fn_7F056B20");
     static ARenderer *ms_pSingleton __asm__("lbl_80195858");
     TINT m_iUnk04;

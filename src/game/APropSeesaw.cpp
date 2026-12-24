@@ -124,19 +124,19 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
 
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05BBDC(GetTransform());
+        oModel->SetMatrix(GetTransform());
     }
 
     if (m_iUnk194 >= 0) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk194, oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk194, oMatrix);
         m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
     } else {
         m_pUnk18C->m_vPosition = m_vTranslation;
     }
     if (m_iUnk198 >= 0) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk198, oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk198, oMatrix);
         m_pUnk190->m_vPosition = oMatrix.GetTranslation();
     } else {
         m_pUnk190->m_vPosition = m_vTranslation;
@@ -263,7 +263,7 @@ void APropSeesaw::SetHalfSize(const TVector4 &a_rcColour)
 void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
-    Unk7F15BD04();
+    CreateAnimations();
 
     TUnk7F02496C *pAnim = m_pAnimD0->PlayAnimation(lbl_80196E68);
     m_fUnk178 = pAnim->Unk7F024674();
@@ -289,18 +289,18 @@ void APropSeesaw::PostCreate()
 
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        m_iUnk194 = oModel->Unk7F05C16C(TString8("nodea", TNULL));
+        m_iUnk194 = oModel->FindBone(TString8("nodea", TNULL));
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        m_iUnk198 = oModel->Unk7F05C16C(TString8("nodeb", TNULL));
+        m_iUnk198 = oModel->FindBone(TString8("nodeb", TNULL));
     }
 
     if (m_iUnk194 >= 0 && m_iUnk198 >= 0) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk194, oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk194, oMatrix);
         m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk198, oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk198, oMatrix);
         m_pUnk190->m_vPosition = oMatrix.GetTranslation();
         AAINodeHash::GetSingleton()->Hash(m_pUnk18C);
         AAINodeHash::GetSingleton()->Hash(m_pUnk190);
@@ -330,17 +330,17 @@ void APropSeesaw::PostCreate()
     AWorldPropAnimated::PostCreate();
 }
 
-void APropSeesaw::Unk7F15BD04()
+void APropSeesaw::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     m_pUnk184 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oParams;
 
-    if (m_pUnk184->Create(&lbl_80196E68, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oParams) == TTRUE)
+    if (m_pUnk184->Create(&lbl_80196E68, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams) == TTRUE)
         pSet->AddAnimation(m_pUnk184);
 }
 
-void APropSeesaw::Unk7F15BEA0(AAINode **a_ppA, AAINode **a_ppB)
+void APropSeesaw::GetEndNodes(AAINode **a_ppA, AAINode **a_ppB)
 {
     *a_ppA = m_pUnk18C;
     *a_ppB = m_pUnk190;

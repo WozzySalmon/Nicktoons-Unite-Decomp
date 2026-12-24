@@ -45,7 +45,7 @@ TBOOL AWeapon::Unk7F18B470()
 void AWeapon::Unk7F18B490(TBOOL a_bUnk)
 {
     if (m_pUnk04)
-        m_pUnk04->Unk7F05C010(a_bUnk);
+        m_pUnk04->SetVisible(a_bUnk);
 }
 
 TBOOL AWeapon::Unk7F18B4BC()

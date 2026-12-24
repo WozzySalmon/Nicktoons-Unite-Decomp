@@ -18,9 +18,9 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcVec); // slot 14
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F1ECAC4(); // slot 81
-    virtual void Unk7F1ECBF8(); // slot 82
-    virtual void Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83
+    virtual void Raise(); // slot 81
+    virtual void Lower(); // slot 82
+    virtual void OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83
 
     TUnk7F1F0768 m_aUnk180[3]; // 0x180, 0x188, 0x190 (8 bytes each)
     TUINT8 m_aUnk198[8];         // 0x198..0x19F
@@ -28,7 +28,7 @@ public:
     // Stand-in for the empty string the original's .rodata keeps just after
     // "bad_alloc": the function that used it was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
-    // Stand-in for the unreferenced -1.0f after Unk7F1ECD24's constants.
+    // Stand-in for the unreferenced -1.0f after OnShieldBroken's constants.
     static TFLOAT UnkStripped2() TSTRIPPED;
 };
 

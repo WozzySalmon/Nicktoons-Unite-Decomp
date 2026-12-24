@@ -203,7 +203,7 @@ TUnkHudPair TUnk7F01DBCC::Unk7F01E560()
     TVector4 vOffset = TVector4::VEC_NEGY * (pChar->GetHalfSize()->y * m_fUnk20);
     TUnkHudPair vScreen(0.0f, 0.0f);
     TVector4 vTop = vPos + vOffset;
-    if (ARenderer::ms_pSingleton->Unk7F056B20(&vTop, (TVector4 *)&vScreen, 0.0f, 0.0f, 0.0f, 0.0f) == 0)
+    if (ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(&vTop, (TVector4 *)&vScreen, 0.0f, 0.0f, 0.0f, 0.0f) == 0)
         Unk7F01E7E4(1);
     else
         Unk7F01E7E4(0);

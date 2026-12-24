@@ -34,7 +34,7 @@ TBOOL AAnimationBreakpointSound::SetSound(const TPString8 &a_rName)
     TString8 strUpper(*pString);
     strUpper.MakeUpper();
     TPString8 strSound = TPString8::Create(TUnk80196050::GetTPString8Pool(), strUpper);
-    m_iSoundId = ASoundManager::ms_pSingleton->Unk7F03CA00(strSound);
+    m_iSoundId = ASoundManager::ms_pSingleton->FindSound(strSound);
     if (m_iSoundId == -1)
         return TFALSE;
     return TTRUE;
@@ -56,7 +56,7 @@ void AAnimationBreakpointSound::Execute(AAnimatableObject *a_pObject, TFLOAT a_f
     }
     if (pModel) {
         TMatrix44 oMatrix;
-        pModel->Unk7F05BDBC(oMatrix);
-        ASoundManager::ms_pSingleton->Unk7F03CE84(m_iSoundId, *(const TVector3 *)&oMatrix.m_f41, 2500.0f);
+        pModel->GetMatrix(oMatrix);
+        ASoundManager::ms_pSingleton->PlayCue3D(m_iSoundId, *(const TVector3 *)&oMatrix.m_f41, 2500.0f);
     }
 }

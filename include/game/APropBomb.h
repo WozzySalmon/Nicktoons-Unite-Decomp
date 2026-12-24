@@ -38,17 +38,17 @@ public:
     virtual void Unk92(TINT a_iUnk); // slot 92
     virtual void Unk93(); // slot 93: called by the bomb manager
 
-    void Unk7F1253F8();
-    void Unk7F126804();
-    void Unk7F126998();
-    void Unk7F126BB4(TPString8 &a_rName);
-    void Unk7F126DE0();
-    void Unk7F126EE8();
-    void Unk7F127234(TINT a_iUnk);
-    TBOOL Unk7F127260(ANTWorldEntity *a_pEntity) const;
-    TBOOL Unk7F127424() const;
-    void Unk7F127444();
-    void Unk7F1274CC();
+    void PickUp();
+    void HitEntitiesInFlight();
+    void CreateCollision();
+    void CreateModel(TPString8 &a_rName);
+    void UpdateFuseSpark();
+    void HitEntitiesInBlast();
+    void SetCollisionEnabled(TINT a_iUnk);
+    TBOOL IsExplodedBy(ANTWorldEntity *a_pEntity) const;
+    TBOOL IsExploding() const;
+    void Hide();
+    void StartExplosion();
 
 
     TINT m_iUnk250;      // 0x250: the bomb's index, read by the manager

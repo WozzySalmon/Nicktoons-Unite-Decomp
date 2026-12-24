@@ -45,8 +45,8 @@ public:
     AShieldPopper *m_pUnk41C; // 0x41C
 
 private:
-    void Unk7F103634();
-    void Unk7F103D30();
+    void FindGunBones();
+    void UpdateTurnAnimation();
 };
 
 #endif

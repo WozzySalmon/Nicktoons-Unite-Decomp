@@ -105,13 +105,13 @@ TFLOAT TUnk7F1F6434::GetScreenWidth()
     pRender->Unk7F056888((TFLOAT *)&vScreenSize);
     AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
     TVector2 vScreen;
-    pRender->Unk7F056AE4(&m_pParticle->m_vUnk10, (TVector4 *)&vScreen);
+    pRender->IsOnScreen(&m_pParticle->m_vUnk10, (TVector4 *)&vScreen);
     TFLOAT fHalf = vScreenSize.x * 0.25f;
     TVector2 vLeft(vScreen.x - fHalf, vScreen.y);
     TVector2 vRight(vScreen.x + fHalf, vScreen.y);
     TVector3 vOrigin1, vOrigin2, vDir1, vDir2;
-    pRender->Unk7F05708C((ACamera *)pCamera, &vLeft, &vOrigin1, &vDir1);
-    pRender->Unk7F05708C((ACamera *)pCamera, &vRight, &vOrigin2, &vDir2);
+    pRender->GetScreenRay((ACamera *)pCamera, &vLeft, &vOrigin1, &vDir1);
+    pRender->GetScreenRay((ACamera *)pCamera, &vRight, &vOrigin2, &vDir2);
     TVector4 vNormal = ((ACamera *)pCamera)->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
     vNormal.Negate3();
     vNormal.w = 1.0f;

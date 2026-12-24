@@ -95,11 +95,11 @@ AMiniFleabot::AMiniFleabot()
     m_oUnk84.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iUnk414 = oModel->Unk7F05C1C0(TString8("ch_locator_gun"));
+        m_iUnk414 = oModel->GetBone(TString8("ch_locator_gun"));
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iUnk410 = oModel->Unk7F05C1C0(TString8("c_r_foot"));
+        m_iUnk410 = oModel->GetBone(TString8("c_r_foot"));
     }
     m_oUnk300.Set(1, TFALSE);
     m_oUnk300.Set(2, TFALSE);
@@ -269,7 +269,7 @@ void AMiniFleabot::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
             // local here. Its type and name are guesses.
             TVector4 vUnused;
             TVector4 vGun;
-            rChar.GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iUnk414, oMatrix);
+            rChar.GetAnimatable()->GetModelRef()->GetBoneMatrix(m_iUnk414, oMatrix);
             oMatrix.GetTranslation(vGun);
             vVelocity = (pTarget->GetTranslation() + pTarget->GetEyePosition()) / 2.0f - vGun;
             TFLOAT fMagnitude = vVelocity.Magnitude();
@@ -282,7 +282,7 @@ void AMiniFleabot::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
             vVelocity.y = -5.0f;
         }
         m_fUnk470 = 0.0f;
-        m_pUnk478->Unk7F181800(vVelocity);
+        m_pUnk478->Launch(vVelocity);
         m_pUnk478 = TNULL;
     }
 }
@@ -309,7 +309,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(GetModelRef(this));
-            oModel->Unk7F05C25C(m_iUnk414, oMatrix);
+            oModel->GetBoneMatrix(m_iUnk414, oMatrix);
         }
         ANTCharEntity *pChar = this;
         oMatrix.GetTranslation(vGun);
@@ -343,7 +343,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(GetModelRef(this));
-            oModel->Unk7F05C25C(m_iUnk410, oMatrix);
+            oModel->GetBoneMatrix(m_iUnk410, oMatrix);
         }
         oMatrix.GetTranslation(vFoot);
         StartShockwave();
@@ -543,12 +543,12 @@ void AMiniFleabot::StartShockwave()
         m_oModelRefs[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_flearobotvolumelight"));
 
     if (m_oModelRefs[0].Get() != TNULL && m_oModelRefs[1].Get() != TNULL) {
-        m_oModelRefs[0]->Unk7F05C010(1);
-        m_oModelRefs[0]->Unk7F05CBEC();
-        m_oModelRefs[0]->Unk7F05C5A0(0.0f);
-        m_oModelRefs[1]->Unk7F05C010(1);
-        m_oModelRefs[1]->Unk7F05C808();
-        m_oModelRefs[1]->Unk7F05C5A0(0.0f);
+        m_oModelRefs[0]->SetVisible(1);
+        m_oModelRefs[0]->SetBlendModeByClass();
+        m_oModelRefs[0]->SetOpacity(0.0f);
+        m_oModelRefs[1]->SetVisible(1);
+        m_oModelRefs[1]->SetBlendModeAlpha();
+        m_oModelRefs[1]->SetOpacity(0.0f);
         m_oModelRefs[1]->Unk7F05CD80(0);
         m_oModelRefs[1]->Unk7F05CEC8(0, 0);
 
@@ -570,7 +570,7 @@ void AMiniFleabot::StartShockwave()
 
                 vHit.y += -0.02f;
                 oMatrix.SetTranslation(vHit);
-                m_oModelRefs[1]->Unk7F05BBDC(oMatrix);
+                m_oModelRefs[1]->SetMatrix(oMatrix);
 
                 TVector4 vUp;
                 TVector4 vForward;
@@ -579,14 +579,14 @@ void AMiniFleabot::StartShockwave()
                 oMatrix.GetBasisVector4(BASISVECTOR_UP, vUp);
                 oMatrix.SetBasisVector4(BASISVECTOR_UP, vForward);
                 oMatrix.SetBasisVector4(BASISVECTOR_FORWARD, vUp);
-                m_oModelRefs[0]->Unk7F05BBDC(oMatrix);
+                m_oModelRefs[0]->SetMatrix(oMatrix);
             } else {
-                m_oModelRefs[0]->Unk7F05C010(0);
-                m_oModelRefs[1]->Unk7F05C010(0);
+                m_oModelRefs[0]->SetVisible(0);
+                m_oModelRefs[1]->SetVisible(0);
             }
         } else {
-            m_oModelRefs[0]->Unk7F05C010(0);
-            m_oModelRefs[1]->Unk7F05C010(0);
+            m_oModelRefs[0]->SetVisible(0);
+            m_oModelRefs[1]->SetVisible(0);
         }
     }
 
@@ -604,7 +604,7 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
     m_fUnk488 += a_fDeltaTime * -2.5f;
     m_fUnk484 += a_fDeltaTime;
     m_oUnk490.Unk7F1F6ED4(a_fDeltaTime);
-    m_oModelRefs[1]->Unk7F05CFAC(m_oUnk490.m_fUnk0, 0, m_oUnk490.GetUnk4(), 0);
+    m_oModelRefs[1]->SetFXMeshValues(m_oUnk490.m_fUnk0, 0, m_oUnk490.GetUnk4(), 0);
     if (m_fUnk484 > 0.6f) {
         StopShockwave();
         return;
@@ -615,8 +615,8 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
         fAlpha = m_fUnk484 * 20.0f;
     else
         fAlpha = 1.0f - (m_fUnk484 - 0.05f) * 1.8181818f;
-    m_oModelRefs[0]->Unk7F05C5A0(fAlpha);
-    m_oModelRefs[1]->Unk7F05C5A0(fAlpha);
+    m_oModelRefs[0]->SetOpacity(fAlpha);
+    m_oModelRefs[1]->SetOpacity(fAlpha);
 
     m_fUnk48C += m_fUnk488 * a_fDeltaTime;
     TVector4 vScale = TVector4::VEC_ZERO;

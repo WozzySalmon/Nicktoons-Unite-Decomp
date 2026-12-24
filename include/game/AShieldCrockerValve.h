@@ -14,8 +14,8 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F1ECAC4(); // slot 81
-    virtual void Unk7F1ECBF8(); // slot 82
+    virtual void Raise(); // slot 81
+    virtual void Lower(); // slot 82
 
     // Three members the original's linker removed (bodies unknown); their
     // constant, string and constant stayed in .rodata, in that order, after

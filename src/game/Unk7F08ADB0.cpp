@@ -43,12 +43,12 @@ void TUnk7F08ADB0::Reset()
 
 void TUnk7F08ADB0::Unk8()
 {
-    m_pUnk64->Unk7F05BEC0(m_vPos);
+    m_pUnk64->SetPosition(m_vPos);
     TFLOAT fScale = Unk7F0883A8() * m_fUnk60;
     m_pUnk64->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
-    m_pUnk64->Unk7F05C5A0(m_fUnk10);
-    m_pUnk64->Unk7F05CFAC(m_oCurve.m_fUnk0, 0, m_oCurve.m_fUnk4, 0);
-    m_pUnk64->Unk7F05D8B4();
+    m_pUnk64->SetOpacity(m_fUnk10);
+    m_pUnk64->SetFXMeshValues(m_oCurve.m_fUnk0, 0, m_oCurve.m_fUnk4, 0);
+    m_pUnk64->UpdateBillboard();
 }
 
 void TUnk7F08ADB0::Unk7(TFLOAT a_fDeltaTime)
@@ -58,6 +58,6 @@ void TUnk7F08ADB0::Unk7(TFLOAT a_fDeltaTime)
 
 void TUnk7F08ADB0::SetUnk18(TINT a_iUnk)
 {
-    m_pUnk64->Unk7F05C010(a_iUnk);
+    m_pUnk64->SetVisible(a_iUnk);
     m_iUnk18 = a_iUnk;
 }

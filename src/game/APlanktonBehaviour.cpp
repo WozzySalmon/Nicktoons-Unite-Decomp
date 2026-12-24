@@ -45,18 +45,18 @@ void APlanktonBehaviour::SelectSchedule()
     APlankton *pPlankton = (APlankton *)((TUINT8 *)m_pUnk0C - 0x10);
     if (m_fUnk18 > 0.0f)
         return;
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 0)
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 0)
         return;
 
     UpdateEnvironment();
-    pPlankton->Unk7F107A98();
+    pPlankton->UpdateMoveState();
     TINT iSchedule = 0x8A;
     switch (pPlankton->m_iUnk428) {
     case 0: break;
     case 1: iSchedule = 0x8B; break;
     case 2: iSchedule = 0x8C; break;
     }
-    if (pPlankton->Unk7F1072A0() == 1)
+    if (pPlankton->ChooseDestination() == 1)
         iSchedule = 0x8D;
 
     APlanktonSchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APlanktonSchedule>();

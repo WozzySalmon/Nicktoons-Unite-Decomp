@@ -23,7 +23,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
-    void Unk7F17AD10(TFLOAT a_fUnk44, void *a_pUnk40);
+    void SetUp(TFLOAT a_fUnk44, void *a_pUnk40);
 
     ANTWorldEntity *m_pUnk40;          // 0x40
     TFLOAT m_fUnk44;                   // 0x44

@@ -120,7 +120,7 @@ void AWeaponGhostFist::Unk7F193680(const TVector4 &a_rVec)
     m_pHit = (AProjectileGhostFist *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(
         0xD, m_vec40, a_rVec * (fDamage + TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk13C));
     if (m_pHit != 0) {
-        m_pHit->Unk7F1842F0(m_pEntity, m_iUnk50, m_iUnk34);
+        m_pHit->SetUp(m_pEntity, m_iUnk50, m_iUnk34);
         if (m_iUnk34 == 1)
             Unk7F18B8E0(1, 2, 4);
     }
@@ -130,33 +130,33 @@ void AWeaponGhostFist::Unk7F193680(const TVector4 &a_rVec)
     case 0: {
         oColour.Set(0.0f, 0.75f, 0.5f, 1.0f);
         m_pHit->Unk7F184C44(0);
-        m_pHit->Unk7F184C70(oColour);
-        m_pHit->Unk7F184C4C(lbl_801984C8 * 0.125f);
-        m_pHit->Unk7F184CD4(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
+        m_pHit->SetOffset(oColour);
+        m_pHit->RollMatrix(lbl_801984C8 * 0.125f);
+        m_pHit->SetSpiral(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
         break;
     }
     case 1: {
         oColour.Set(0.0f, 0.74f, 0.5f, 1.0f);
         m_pHit->Unk7F184C44(1);
-        m_pHit->Unk7F184C70(oColour);
-        m_pHit->Unk7F184C4C(-lbl_801984C8 * 0.125f);
-        m_pHit->Unk7F184CD4(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
+        m_pHit->SetOffset(oColour);
+        m_pHit->RollMatrix(-lbl_801984C8 * 0.125f);
+        m_pHit->SetSpiral(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
         break;
     }
     case 2: {
         oColour.Set(0.0f, 0.7f, 0.5f, 1.0f);
         m_pHit->Unk7F184C44(1);
-        m_pHit->Unk7F184C70(oColour);
-        m_pHit->Unk7F184CD4(lbl_801984C8 * 1.75f, lbl_801984C8 * 4.0f);
+        m_pHit->SetOffset(oColour);
+        m_pHit->SetSpiral(lbl_801984C8 * 1.75f, lbl_801984C8 * 4.0f);
         m_pHit->Unk7F184CE4(lbl_801984D0 + lbl_801984D0);
         break;
     }
     case 3: {
         oColour.Set(0.0f, 0.7f, 0.5f, 1.0f);
         m_pHit->Unk7F184C44(1);
-        m_pHit->Unk7F184C70(oColour);
-        m_pHit->Unk7F184C4C(-lbl_801984CC);
-        m_pHit->Unk7F184CD4(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
+        m_pHit->SetOffset(oColour);
+        m_pHit->RollMatrix(-lbl_801984CC);
+        m_pHit->SetSpiral(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
         break;
     }
     }

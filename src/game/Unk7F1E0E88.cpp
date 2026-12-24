@@ -50,8 +50,8 @@ void TUnk7F1E0E88::Init(TINT a_iKind)
         m_oModel = lbl_801958A0->Unk7F05F25C(TString8("fx_watersplash"));
         break;
     }
-    m_oModel->Unk7F05C010(0);
-    m_oModel->Unk7F05C808();
+    m_oModel->SetVisible(0);
+    m_oModel->SetBlendModeAlpha();
 }
 
 void TUnk7F1E0E88::Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TFLOAT a_fScale)
@@ -65,7 +65,7 @@ void TUnk7F1E0E88::Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal,
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     TFLOAT fTwoPi = lbl_801984D0;
     oMatrix.Unk7F2932B8(fTwoPi * pRandom->GetFloat());
-    m_oModel->Unk7F05BBDC(oMatrix);
+    m_oModel->SetMatrix(oMatrix);
 }
 
 void TUnk7F1E0E88::Update(TFLOAT a_fDeltaTime)
@@ -73,14 +73,14 @@ void TUnk7F1E0E88::Update(TFLOAT a_fDeltaTime)
     if (m_fTimer <= 0.0f)
         return;
     if (m_fTimer == 0.6f)
-        m_oModel->Unk7F05C010(1);
+        m_oModel->SetVisible(1);
     m_fTimer -= a_fDeltaTime;
     if (m_fTimer <= 0.0f) {
-        m_oModel->Unk7F05C010(0);
+        m_oModel->SetVisible(0);
         return;
     }
     TFLOAT fTime = m_fTimer * 1.6666666f;
-    m_oModel->Unk7F05C5A0(fTime);
+    m_oModel->SetOpacity(fTime);
     TFLOAT fGrow = 1.0f - fTime;
     TVector4 vScale;
     vScale.x = vScale.y = fGrow;

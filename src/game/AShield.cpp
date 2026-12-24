@@ -53,18 +53,18 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
 
     SetHalfSize(TVector4(lbl_80198388, lbl_80198388, lbl_80198388, 1.0f));
     ANTWorldEntityAnimated::SetVisible(0);
-    m_pAnimD0->GetModelRef()->Unk7F05C808();
+    m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
     m_pAnimD0->GetModelRef()->Unk7F05CD80(1);
     TVector4 vUnk(a_fUnk, a_fUnk, a_fUnk, 1.0f);
     m_pAnimD0->GetModelRef()->SetUnk20(vUnk);
 
-    Unk7F1EC8E0();
+    CreateAnimations();
 
     m_pModel168 = (AModelInstance *)TUnk801958A0::ms_pSingleton->Unk7F05F25C(a_rGlowName);
-    m_pModel168->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pModel168->SetMatrix(TMatrix44::IDENTITY);
     m_pModel168->m_uiUnk14 |= 0x10;
-    m_pModel168->Unk7F05C010(0);
-    m_pModel168->Unk7F05C808();
+    m_pModel168->SetVisible(0);
+    m_pModel168->SetBlendModeAlpha();
     m_pModel168->Unk7F05CD80(1);
     m_pModel168->SetUnk20(vUnk);
     SetInHash(0);
@@ -72,7 +72,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
 
 AShield::~AShield()
 {
-    Unk7F1ECCA4(0);
+    SetHumSound(0);
     if (m_pModel168) {
         AModelInstance *pModel = m_pModel168.Get();
         m_pModel168 = TNULL;
@@ -89,13 +89,13 @@ AShield::~AShield()
     delete m_pUnk20;
 }
 
-void AShield::Unk7F1EC8E0()
+void AShield::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet().Get();
     m_pAnimation = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnimation->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pAnimation->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation);
 }
 
@@ -105,7 +105,7 @@ void AShield::SetHalfSize(const TVector4 &a_rcColour)
     ANTWorldEntity::SetHalfSize(a_rcColour);
 }
 
-void AShield::Unk7F1ECAC4()
+void AShield::Raise()
 {
     m_pAnimD0->PlayAnimation(lbl_80196E60);
     m_iUnk15C = 1;
@@ -113,22 +113,22 @@ void AShield::Unk7F1ECAC4()
     m_pUnk20->m_iUnk38 = 0x20;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C5A0(lbl_80198398);
+        oModel->SetOpacity(lbl_80198398);
     }
-    Unk7F1ED36C();
-    m_pModel168->Unk7F05C010(1);
+    FollowOwner();
+    m_pModel168->SetVisible(1);
     SetInHash(1);
-    Unk7F1ECCA4(1);
+    SetHumSound(1);
 }
 
-void AShield::Unk7F1ECBF8()
+void AShield::Lower()
 {
-    Unk7F1ECCA4(0);
+    SetHumSound(0);
     SetInHash(0);
     m_iUnk15C = 0;
     SetVisible(0);
     m_pUnk20->m_iUnk38 = 0;
-    m_pModel168->Unk7F05C010(0);
+    m_pModel168->SetVisible(0);
     TUnk7F1ED53C **pp = m_apUnk150;
     TINT i = 3;
     do {
@@ -137,21 +137,21 @@ void AShield::Unk7F1ECBF8()
     m_pAnimD0->KillAllAnimations();
 }
 
-void AShield::Unk7F1ECCA4(TBOOL a_bSet)
+void AShield::SetHumSound(TBOOL a_bSet)
 {
     if (a_bSet == 1) {
         if (m_iUnk170 != -1 && m_iUnk16C == -1)
-            m_iUnk16C = ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk170, *(TVector3 *)&m_vTranslation, -1.0f);
+            m_iUnk16C = ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk170, *(TVector3 *)&m_vTranslation, -1.0f);
     } else if (m_iUnk16C != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk16C);
+        ASoundManager::ms_pSingleton->StopCue(m_iUnk16C);
         m_iUnk16C = -1;
     }
 }
 
-void AShield::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
+void AShield::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
     ANTWorldEntity *pOwner = m_pUnk160;
-    Unk7F1ECBF8();
+    Lower();
     static_cast<APlayerEntity *>(pOwner)->AddEnergy(-5);
     static_cast<APlayerEntity *>(pOwner)->SetShielding(0);
     pOwner->SetState(2, -1.0f);
@@ -161,8 +161,8 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk15C != 0) {
         TObject *pObject = static_cast<TObject *>(a_pUnk);
-        if (!pObject->IsA(&APlayerEntity::ms_oClass) && !Unk7F1ED224(a_pUnk)) {
-            TUnk7F1ED53C *pEffect = Unk7F1ED1F8();
+        if (!pObject->IsA(&APlayerEntity::ms_oClass) && !HasEffectFor(a_pUnk)) {
+            TUnk7F1ED53C *pEffect = FindFreeEffect();
             if (pEffect) {
                 TVector4 v(m_vTranslation);
                 v.y += m_fUnk174 * -0.65f;
@@ -176,7 +176,7 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                         TVector4 vDirection = *a_pOut - v;
                         vDirection.Normalise();
                         TVector4 vHit = v + vDirection * lbl_80198388;
-                        Unk7F1ECD24(vHit, vDirection);
+                        OnShieldBroken(vHit, vDirection);
                     }
                 }
             }
@@ -184,19 +184,19 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-void AShield::Unk7F1ED048()
+void AShield::UpdateHumSound()
 {
     if (m_pUnk160->m_iUnkCC == 2) {
-        Unk7F1ECCA4(0);
+        SetHumSound(0);
     } else if (m_iUnk15C == 1) {
-        Unk7F1ECCA4(1);
+        SetHumSound(1);
     }
 }
 
 void AShield::Tick(TFLOAT a_fDeltaTime)
 {
-    Unk7F1ED048();
-    Unk7F1ED36C();
+    UpdateHumSound();
+    FollowOwner();
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     TFLOAT fLargest = m_apUnk150[0]->Unk7F1EDE8C();
     for (TINT i = 1; i < 3; i++) {
@@ -206,13 +206,13 @@ void AShield::Tick(TFLOAT a_fDeltaTime)
     }
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C5A0(fLargest);
+        oModel->SetOpacity(fLargest);
     }
     for (TINT i = 0; i < 3; i++)
         m_apUnk150[i]->Unk7F1EDCD8(a_fDeltaTime);
 }
 
-TUnk7F1ED53C *AShield::Unk7F1ED1F8()
+TUnk7F1ED53C *AShield::FindFreeEffect()
 {
     for (TINT i = 0; i < 3; i++) {
         TUnk7F1ED53C *pEffect = m_apUnk150[i];
@@ -222,7 +222,7 @@ TUnk7F1ED53C *AShield::Unk7F1ED1F8()
     return TNULL;
 }
 
-TBOOL AShield::Unk7F1ED224(void *a_pUnk)
+TBOOL AShield::HasEffectFor(void *a_pUnk)
 {
     for (TINT i = 0; i < 3; i++) {
         if (m_apUnk150[i]->m_iUnk14 == (TINT)a_pUnk)
@@ -237,7 +237,7 @@ void AShield::SetPosition(const TVector4 &a_rcPosition)
     TVector4 v(a_rcPosition);
     v.y += m_fUnk174 * -0.65f;
     m_pUnk20->m_vUnk10 = v;
-    m_pModel168->Unk7F05BEC0(v);
+    m_pModel168->SetPosition(v);
     TUnk7F1ED53C **pp = m_apUnk150;
     TINT i = 3;
     do {
@@ -250,10 +250,10 @@ void AShield::SetPosition(const TVector4 &a_rcPosition)
 void AShield::PreRenderUpdate()
 {
     ANTWorldEntityAnimated::PreRenderUpdate();
-    m_pModel168->Unk7F05D8B4();
+    m_pModel168->UpdateBillboard();
 }
 
-void AShield::Unk7F1ED36C()
+void AShield::FollowOwner()
 {
     TVector4 vOffset;
     static_cast<ANTWorldEntityAnimated *>(m_pUnk160)->Unk7F086BE8(vOffset);

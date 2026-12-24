@@ -69,8 +69,8 @@ static TSTRIPPED const TCHAR *ANetworkEditState_StrippedName() { return "ANetwor
 
 TBOOL ANetworkEditState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_pModel->Unk7F05C010(1);
-    m_pModel->Unk7F05C0D0(1);
+    m_pModel->SetVisible(1);
+    m_pModel->SetCulled(1);
     TVector4 vStart = TVector4::VEC_ZERO;
     TVector4 vDirection = TVector4::VEC_ZERO;
     TGUIScreen *pScreen = AGUISystem::GetSingleton()->m_pScreen;
@@ -100,8 +100,8 @@ void ANetworkEditState::OnInsertion()
     if (pFile) {
         TUnk7F05EF50::ms_pSingleton->Unk7F05F710(pFile, TString8("testpatch"));
         m_pModel = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("testpatch"));
-        m_pModel->Unk7F05C010(1);
-        m_pModel->Unk7F05BD54(TVector4::VEC_ZERO, TVector4::VEC_POSX);
+        m_pModel->SetVisible(1);
+        m_pModel->SetPositionAndDirection(TVector4::VEC_ZERO, TVector4::VEC_POSX);
         m_pSet = new ACollisionModelSet();
         m_pList = new ACollisionModelInstance();
         m_pCollision = new ACollisionObject(this, -1);

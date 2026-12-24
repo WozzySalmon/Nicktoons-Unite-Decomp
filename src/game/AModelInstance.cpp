@@ -85,11 +85,11 @@ TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
-void Unk7F05B9B0(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject) __asm__("fn_7F05B9B0");
+void RenderModelCallback(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject) __asm__("fn_7F05B9B0");
 
 // The custom render callback the model instance sets on its TModelInstance:
 // which of the two render functions takes it depends on a flag of the model.
-void Unk7F05B9B0(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject)
+void RenderModelCallback(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject)
 {
     TBOOL bFlag = TTRUE;
     if (!(a_pObject->m_pModel->m_uiUnk14 & 8))
@@ -109,11 +109,11 @@ extern TMatrix44 lbl_8010DAF0 __asm__("lbl_8010DAF0");
 extern TMatrix44 lbl_8010DB30 __asm__("lbl_8010DB30");
 
 // Builds a matrix that looks along a direction (fn_7F05C334).
-void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir) __asm__("fn_7F05C334");
+void LookAlong(TMatrix44 *a_pOut, const TVector4 *a_pDir) __asm__("fn_7F05C334");
 
 // The model's translation (the member in the header has no argument: three
 // callers leave r4 alone, so this is the same function with its argument).
-void Unk7F05BF24(AModelInstance *a_pThis, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+void GetModelPosition(AModelInstance *a_pThis, TVector4 &a_rOut) __asm__("fn_7F05BF24");
 
 // The unit's static vectors and matrices: their constructors are the
 // unit's static initialiser (fn_7F05DA2C, called by fn_7F05DB90).
@@ -138,17 +138,17 @@ public:
 
 // The same plus the texture stages and alphas, and an opacity (the header's
 // member has no argument: its callers leave f1 alone).
-void Unk7F05D414(AModelInstance *a_pThis, TFLOAT a_fOpacity) __asm__("fn_7F05D414");
+void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity) __asm__("fn_7F05D414");
 
 // Hands the model's transform to the next function (fn_7F05D254 is empty).
 void Unk7F05D254(AModelInstance *a_pThis, TMatrix44 &a_rMatrix) __asm__("fn_7F05D254");
 
-void Unk7F05D258(AModelInstance *a_pThis) __asm__("fn_7F05D258");
+void UpdateBillboardMatrix(AModelInstance *a_pThis) __asm__("fn_7F05D258");
 
 // Builds the matrix with the given up vector that looks along a direction
 // (the direction is made square to the up vector first). OpenToshi's
 // LookAtDirection does the same (TMatrix44::LookAtDirection).
-void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("fn_7F05C418");
+void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("fn_7F05C418");
 
 // Stand-in for the constants of a function stripped from the retail build
 // (the original has them just before the constructor's).
@@ -175,11 +175,11 @@ AModelInstance::AModelInstance(TUnk7F05ABDC *a_pModel, TUnk7F2A7624 *a_pTransfor
     m_fUnkB0 = 1.0f;
     m_uiUnk14 |= 1;
     m_fUnkB4 = 0.0f;
-    Unk7F05C010(a_iUnk);
+    SetVisible(a_iUnk);
     m_pUnk90 = &m_vUnk20;
     m_pUnk94 = this;
     TModelInstance *pInstance = m_pUnk04->m_pModelInstance;
-    pInstance->m_fnCustomRenderCb = (TModelInstance::t_CustomRenderCB)Unk7F05B9B0;
+    pInstance->m_fnCustomRenderCb = (TModelInstance::t_CustomRenderCB)RenderModelCallback;
     pInstance->m_pCustomRenderCbUserData = &m_pUnk90;
 }
 
@@ -192,24 +192,24 @@ AModelInstance::~AModelInstance()
 }
 
 // The transform object's skeleton data, two and three pointers deep.
-TUnk7F05BBAC *AModelInstance::Unk7F05BBAC()
+TUnk7F05BBAC *AModelInstance::GetSkeleton()
 {
     return *(TUnk7F05BBAC **)(*(TINT *)(*(TINT *)((TUINT8 *)m_pUnk04 + 4) + 4) + 8);
 }
 
-TSkeletonInstance *AModelInstance::Unk7F05BBC0()
+TSkeletonInstance *AModelInstance::GetSkeletonInstance()
 {
     return (TSkeletonInstance *)*(TINT *)(*(TINT *)((TUINT8 *)m_pUnk04 + 4) + 4);
 }
 
-TString8 *AModelInstance::Unk7F05BBD0()
+TString8 *AModelInstance::GetModelName()
 {
     return &m_pUnk18->m_oName;
 }
 
 // Sets the model's transform from a matrix: the matrix turned by a
 // constant one, with the translation kept.
-void AModelInstance::Unk7F05BBDC(const TMatrix44 &a_rcTransform)
+void AModelInstance::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     if (lbl_80197338 == 0)
         lbl_80197338 = 1;
@@ -219,17 +219,17 @@ void AModelInstance::Unk7F05BBDC(const TMatrix44 &a_rcTransform)
 }
 
 // Places the model at a position looking along a direction.
-void AModelInstance::Unk7F05BD54(const TVector4 &a_rVec, const TVector4 &a_rDir)
+void AModelInstance::SetPositionAndDirection(const TVector4 &a_rVec, const TVector4 &a_rDir)
 {
     TMatrix44 mTransform;
-    Unk7F05C334(&mTransform, &a_rDir);
+    LookAlong(&mTransform, &a_rDir);
     mTransform.GetTranslation() = a_rVec;
-    Unk7F05BBDC(mTransform);
+    SetMatrix(mTransform);
 }
 
 // Writes the model's world matrix (the transform turned by a constant
 // matrix, translation kept).
-void AModelInstance::Unk7F05BDBC(TMatrix44 &a_rMatrix)
+void AModelInstance::GetMatrix(TMatrix44 &a_rMatrix)
 {
     ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
     TVector4 vTranslation = a_rMatrix.GetTranslation();
@@ -238,39 +238,39 @@ void AModelInstance::Unk7F05BDBC(TMatrix44 &a_rMatrix)
 }
 
 // Moves the model, keeping its direction.
-void AModelInstance::Unk7F05BEC0(const TVector4 &a_rVec)
+void AModelInstance::SetPosition(const TVector4 &a_rVec)
 {
     TMatrix44 mTransform;
-    Unk7F05BDBC(mTransform);
+    GetMatrix(mTransform);
     mTransform.GetTranslation() = a_rVec;
-    Unk7F05BBDC(mTransform);
+    SetMatrix(mTransform);
 }
 
-void Unk7F05BF24(AModelInstance *a_pThis, TVector4 &a_rOut)
+void GetModelPosition(AModelInstance *a_pThis, TVector4 &a_rOut)
 {
     TMatrix44 mTransform;
-    a_pThis->Unk7F05BDBC(mTransform);
+    a_pThis->GetMatrix(mTransform);
     a_rOut = mTransform.GetTranslation();
 }
 
 // Looks the model along a direction from where it is.
-void AModelInstance::Unk7F05BF78(const TVector4 &a_rVec)
+void AModelInstance::SetDirection(const TVector4 &a_rVec)
 {
     TVector4 vPosition;
-    ::Unk7F05BF24(this, vPosition);
-    Unk7F05BD54(vPosition, a_rVec);
+    ::GetModelPosition(this, vPosition);
+    SetPositionAndDirection(vPosition, a_rVec);
 }
 
 // The model's second matrix row (its direction).
-void AModelInstance::Unk7F05BFBC(TVector4 &a_rOut)
+void AModelInstance::GetUpAxis(TVector4 &a_rOut)
 {
     TMatrix44 mTransform;
-    Unk7F05BDBC(mTransform);
+    GetMatrix(mTransform);
     a_rOut = mTransform.AsBasisVector4(BASISVECTOR_UP);
 }
 
 // Shows or hides the model and tells the listeners (events 2 and 3).
-void AModelInstance::Unk7F05C010(TINT a_iUnk)
+void AModelInstance::SetVisible(TINT a_iUnk)
 {
     if (a_iUnk == 1 && (m_uiUnk14 & 1) == 0) {
         TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)m_pUnk04;
@@ -290,7 +290,7 @@ void AModelInstance::Unk7F05C010(TINT a_iUnk)
 }
 
 // Sets bit 1 of the flags and tells the listeners (event 1 or 0).
-void AModelInstance::Unk7F05C0D0(TINT a_iUnk)
+void AModelInstance::SetCulled(TINT a_iUnk)
 {
     if (a_iUnk == 1 && ((m_uiUnk14 >> 1) & 1) == 0) {
         TINT iEvent = 0;
@@ -313,7 +313,7 @@ void AModelInstance::Unk7F05C0D0(TINT a_iUnk)
 }
 
 // Looks a bone up by name in the skeleton.
-TINT AModelInstance::Unk7F05C16C(const TString8 &a_rName)
+TINT AModelInstance::FindBone(const TString8 &a_rName)
 {
     TUINT8 *pTransform = (TUINT8 *)m_pUnk04;
     TUINT8 *pSecond = *(TUINT8 **)(pTransform + 4);
@@ -321,16 +321,16 @@ TINT AModelInstance::Unk7F05C16C(const TString8 &a_rName)
     return pSkeleton->GetBoneID(a_rName, a_rName.Length());
 }
 
-TINT AModelInstance::Unk7F05C1C0(const TString8 &a_rName)
+TINT AModelInstance::GetBone(const TString8 &a_rName)
 {
-    TINT iBone = Unk7F05C16C(a_rName);
+    TINT iBone = FindBone(a_rName);
     if (iBone == -1)
         (*(TSkeleton **)(*(TUINT8 **)(*(TUINT8 **)((TUINT8 *)m_pUnk04 + 4) + 4) + 8))->Unk7F2A247C(0);
     return iBone;
 }
 
 // A bone's transform with the model's scale applied to its translation.
-void AModelInstance::Unk7F05C214(TINT a_iBone, TMatrix44 &a_rMatrix)
+void AModelInstance::GetBoneLocalMatrix(TINT a_iBone, TMatrix44 &a_rMatrix)
 {
     ((TUnk7F2A40E0 *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, a_rMatrix);
     a_rMatrix.GetTranslation().Multiply(m_vUnk20);
@@ -338,7 +338,7 @@ void AModelInstance::Unk7F05C214(TINT a_iBone, TMatrix44 &a_rMatrix)
 
 // The bone's transform in the world: the model's own matrix times the
 // bone's.
-void AModelInstance::Unk7F05C25C(TINT a_iBone, TMatrix44 &a_rMatrix)
+void AModelInstance::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rMatrix)
 {
     TMatrix44 mBone;
     ((TUnk7F2A40E0 *)m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
@@ -352,7 +352,7 @@ static TSTRIPPED TFLOAT AModelInstance_StrippedOne() { return 1.0f; }
 
 // Builds a matrix that looks along a direction, with the up axis +Y (the
 // first row is up x direction).
-void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir)
+void LookAlong(TMatrix44 *a_pOut, const TVector4 *a_pDir)
 {
     TVector3 vDir = *(const TVector3 *)a_pDir;
     TVector4 &rRight = a_pOut->AsBasisVector4(BASISVECTOR_RIGHT);
@@ -367,7 +367,7 @@ void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir)
     rForward.w = 0.0f;
 }
 
-void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir)
+void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir)
 {
     TFLOAT fDot = a_pUp->DotProduct3(*a_pDir);
     // One expression: the original keeps the product's temporary at 0x18,
@@ -385,19 +385,19 @@ void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDi
     a_pOut->AsBasisVector3(BASISVECTOR_FORWARD) = (const TVector3 &)vForward;
 }
 
-void AModelInstance::Unk7F05C5A0(TFLOAT a_fUnk)
+void AModelInstance::SetOpacity(TFLOAT a_fUnk)
 {
     TUINT8 *pObject = (TUINT8 *)m_pUnk04;
     *(TFLOAT *)(pObject + 0x88) = a_fUnk;
     *(TUINT32 *)(pObject + 0x70) |= 4;
 }
 
-TFLOAT AModelInstance::Unk7F05C5B8()
+TFLOAT AModelInstance::GetOpacity()
 {
     return *(TFLOAT *)((TUINT8 *)m_pUnk04 + 0x88);
 }
 
-TINT AModelInstance::Unk7F05C5C4()
+TINT AModelInstance::HasFXMaterial()
 {
     TMaterial *pMaterial = ModelOf(this)->m_LODs[0].ppMeshes[0]->m_pMaterial;
     return pMaterial->IsA(&AFXMaterial::ms_oClass);
@@ -405,7 +405,7 @@ TINT AModelInstance::Unk7F05C5C4()
 
 // The model behind an instance (instance -> scene object -> model instance
 // -> model).
-TBOOL AModelInstance::Unk7F05C628()
+TBOOL AModelInstance::HasSkinMaterial()
 {
     TMaterial *pMaterial = ModelOf(this)->m_LODs[0].ppMeshes[0]->m_pMaterial;
     return pMaterial->IsA(&ASkinMaterial::ms_oClass);
@@ -413,7 +413,7 @@ TBOOL AModelInstance::Unk7F05C628()
 
 // Sets the blend mode of every material of the model (0 for the lit ones
 // and the FX ones).
-void AModelInstance::Unk7F05C68C()
+void AModelInstance::SetBlendModeOpaque()
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
@@ -431,7 +431,7 @@ void AModelInstance::Unk7F05C68C()
     }
 }
 
-void AModelInstance::Unk7F05C808()
+void AModelInstance::SetBlendModeAlpha()
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
@@ -451,9 +451,9 @@ void AModelInstance::Unk7F05C808()
 }
 
 // Sets every material to blend mode 2 if the model's are FX ones.
-void AModelInstance::Unk7F05C990()
+void AModelInstance::SetFXBlendMode2()
 {
-    if (Unk7F05C5C4() == 1) {
+    if (HasFXMaterial() == 1) {
         TModel *pModel = ModelOf(this);
         for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
             TModelLOD *pLOD = &pModel->m_LODs[iLOD];
@@ -461,14 +461,14 @@ void AModelInstance::Unk7F05C990()
                 ((AFXMaterial *)pLOD->ppMeshes[iMesh]->m_pMaterial)->SetBlendMode(2);
         }
     } else {
-        Unk7F05C808();
+        SetBlendModeAlpha();
     }
 }
 
 // Calls Unk7F050240(1) on every FX mesh's materials (CA5C) or (0) (CB24).
 void AModelInstance::Unk7F05CA5C()
 {
-    if (Unk7F05C5C4() == 1) {
+    if (HasFXMaterial() == 1) {
         TModel *pModel = ModelOf(this);
         for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
             TModelLOD *pLOD = &pModel->m_LODs[iLOD];
@@ -486,7 +486,7 @@ void AModelInstance::Unk7F05CA5C()
 
 void AModelInstance::Unk7F05CB24()
 {
-    if (Unk7F05C5C4() == 1) {
+    if (HasFXMaterial() == 1) {
         TModel *pModel = ModelOf(this);
         for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
             TModelLOD *pLOD = &pModel->m_LODs[iLOD];
@@ -503,7 +503,7 @@ void AModelInstance::Unk7F05CB24()
 }
 
 // Blend modes by class: skin 5, world 4, NT world 3, FX 4.
-void AModelInstance::Unk7F05CBEC()
+void AModelInstance::SetBlendModeByClass()
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
@@ -557,7 +557,7 @@ void AModelInstance::Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2)
     }
 }
 
-void AModelInstance::Unk7F05CFAC(TFLOAT a_fUnk1, TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
+void AModelInstance::SetFXMeshValues(TFLOAT a_fUnk1, TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
@@ -605,15 +605,15 @@ void AModelInstance::Unk7F05D180()
 
 void Unk7F05D254(AModelInstance *, TMatrix44 &) {}
 
-void Unk7F05D258(AModelInstance *a_pThis)
+void UpdateBillboardMatrix(AModelInstance *a_pThis)
 {
     TMatrix44 mTransform;
-    a_pThis->Unk7F05BDBC(mTransform);
+    a_pThis->GetMatrix(mTransform);
     Unk7F05D254(a_pThis, mTransform);
 }
 
 // Scales every LOD's bounding radius (once per mesh, as the original does).
-void AModelInstance::Unk7F05D294(TFLOAT a_fScale)
+void AModelInstance::ScaleBoundingRadius(TFLOAT a_fScale)
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
@@ -624,7 +624,7 @@ void AModelInstance::Unk7F05D294(TFLOAT a_fScale)
 }
 
 // Sets every LOD's bounding sphere centre and, if it is larger, its radius.
-void AModelInstance::Unk7F05D2F0(const TVector4 &a_rVec)
+void AModelInstance::SetBoundingSphere(const TVector4 &a_rVec)
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
@@ -654,7 +654,7 @@ void AModelInstance::Unk7F05D374()
     SetMeshMaterialFlag8(ModelOf(this));
 }
 
-void Unk7F05D414(AModelInstance *a_pThis, TFLOAT a_fOpacity)
+void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity)
 {
     SetMeshMaterialFlag8(ModelOf(a_pThis));
     ((TUnk7F2A40E0 *)a_pThis->m_pUnk04)->SetTextureStages(0, -1, -1, -1);
@@ -674,7 +674,7 @@ void AModelInstance::Unk7F05D508(TFLOAT a_fUnk)
 }
 
 // Keeps the angle at 0x30 in [0, 2 pi] after adding a turn.
-void AModelInstance::Unk7F05D520(TFLOAT a_fUnk)
+void AModelInstance::AddTurn(TFLOAT a_fUnk)
 {
     m_fUnk30 += a_fUnk;
     if (lbl_801984D0 < m_fUnk30) {
@@ -691,20 +691,20 @@ void AModelInstance::Unk7F05D520(TFLOAT a_fUnk)
     }
 }
 
-void AModelInstance::Unk7F05D584(const TVector4 &a_rVec)
+void AModelInstance::SetBillboardUp(const TVector4 &a_rVec)
 {
     m_vUnk40 = a_rVec;
 }
 
 // Turns the model to face the camera: its up vector at 0x40 is kept unless
 // it is (nearly) along the view direction.
-void AModelInstance::Unk7F05D5AC()
+void AModelInstance::FaceCamera()
 {
     ACamera *pCamera = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
     TVector4 vCamera = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vDirection = vCamera;
     TVector4 vPosition;
-    ::Unk7F05BF24(this, vPosition);
+    ::GetModelPosition(this, vPosition);
     vDirection.x -= vPosition.x;
     vDirection.y -= vPosition.y;
     vDirection.z -= vPosition.z;
@@ -739,8 +739,8 @@ void AModelInstance::Unk7F05D5AC()
     }
     if (m_fUnk30 != 0.0f)
         mTurn.Unk7F293358(m_fUnk30);
-    ::Unk7F05BF24(this, mTurn.GetTranslation());
-    Unk7F05BBDC(mTurn);
+    ::GetModelPosition(this, mTurn.GetTranslation());
+    SetMatrix(mTurn);
 }
 
 void AModelInstance::Unk7F05D82C()
@@ -758,16 +758,16 @@ void AModelInstance::Unk7F05D870()
 }
 
 // Turns the model to face the camera.
-void AModelInstance::Unk7F05D8B4()
+void AModelInstance::UpdateBillboard()
 {
     if (m_uiUnk14 & 0x10)
-        Unk7F05D5AC();
+        FaceCamera();
     if (m_uiUnk14 & 0x20)
-        ::Unk7F05D258(this);
+        ::UpdateBillboardMatrix(this);
 }
 
 // Moves the blend of the state at 0xA8 towards the one at 0xAC.
-void AModelInstance::Unk7F05D900(TFLOAT a_fDeltaTime)
+void AModelInstance::UpdateStateBlend(TFLOAT a_fDeltaTime)
 {
     TINT iTarget = m_aiUnk98[5];
     if (m_aiUnk98[4] != iTarget) {
@@ -782,15 +782,15 @@ void AModelInstance::Unk7F05D900(TFLOAT a_fDeltaTime)
 }
 
 // Registers a callback and its argument.
-void AModelInstance::Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg)
+void AModelInstance::SetCallback(void (*a_pCallback)(void *), void *a_pArg)
 {
     if (a_pCallback != TNULL)
-        Unk7F05DA1C();
+        MarkModelUsed();
     m_aiUnk98[2] = (TINT)a_pCallback;
     m_aiUnk98[3] = (TINT)a_pArg;
 }
 
-void AModelInstance::Unk7F05D988()
+void AModelInstance::RunCallback()
 {
     void (*pCallback)(void *) = (void (*)(void *))m_aiUnk98[2];
     if (pCallback != TNULL)
@@ -798,7 +798,7 @@ void AModelInstance::Unk7F05D988()
 }
 
 // Starts a blend to a state over a time (m_aiUnk98[4] is the current state).
-void AModelInstance::Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime)
+void AModelInstance::BlendToState(TINT a_iState, TFLOAT a_fTime)
 {
     if (a_fTime > 0.0f && a_iState != m_aiUnk98[4]) {
         m_fUnkB0 = 0.0f;
@@ -813,7 +813,7 @@ void AModelInstance::Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime)
 }
 
 // Sets the model cache's 0x48 flag.
-void AModelInstance::Unk7F05DA1C()
+void AModelInstance::MarkModelUsed()
 {
     m_pUnk18->m_iUnk48 = 1;
 }

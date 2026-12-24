@@ -67,10 +67,10 @@ void AWeaponStarFlinger::Unk7F19B424()
     Unk7F18AFF0(m_pUnk1C, &s_strCosmoCharged.m_oString, 1);
     m_pUnk1C->GetModelRef()->Unk7F05D0AC();
 
-    m_iUnk24 = m_pUnk14->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator", 0));
-    m_iUnk28 = m_pUnk14->GetModelRef()->Unk7F05C1C0(TString8("ch_flinger", 0));
-    m_iUnk2C = m_pUnk14->GetModelRef()->Unk7F05C1C0(TString8("c_spine", 0));
-    m_iUnk30 = m_pUnk1C->GetModelRef()->Unk7F05C1C0(TString8("nozzle", 0));
+    m_iUnk24 = m_pUnk14->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
+    m_iUnk28 = m_pUnk14->GetModelRef()->GetBone(TString8("ch_flinger", 0));
+    m_iUnk2C = m_pUnk14->GetModelRef()->GetBone(TString8("c_spine", 0));
+    m_iUnk30 = m_pUnk1C->GetModelRef()->GetBone(TString8("nozzle", 0));
 }
 
 void AWeaponStarFlinger::Unk7F19B98C()
@@ -113,7 +113,7 @@ void AWeaponStarFlinger::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 
     TVector4 oPos;
     TMatrix44 oMatrix;
-    m_pUnk1C->GetModelRef()->Unk7F05C25C(m_iUnk30, oMatrix);
+    m_pUnk1C->GetModelRef()->GetBoneMatrix(m_iUnk30, oMatrix);
     oPos = oMatrix.GetTranslation();
     TFLOAT fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk6C;
     TVector4 oDirection = a_rVec * fSpeed;
@@ -121,7 +121,7 @@ void AWeaponStarFlinger::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 
     TUnk7F16D7CC *pOwner = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(6, oPos, oDirection);
     if (pOwner != TNULL) {
-        ((AProjectilePocketPoofer *)pOwner)->Unk7F186EC4(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
+        ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
         if (a_bUnk == 1)
             Unk7F18B8E0(1, 2, 4);
     }
@@ -159,14 +159,14 @@ void AWeaponStarFlinger::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 
         pOwner = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(6, oPos, oDirection);
         if (pOwner != TNULL)
-            ((AProjectilePocketPoofer *)pOwner)->Unk7F186EC4(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
+            ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
 
         oQuat.Unk7F294BB0(TVector4::VEC_POSY, -fAngle);
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
         pOwner = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(6, oPos, oDirection);
         if (pOwner != TNULL)
-            ((AProjectilePocketPoofer *)pOwner)->Unk7F186EC4(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
+            ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
     }
     Unk7F18B524(a_bUnk, 1);
     Unk7F19C320(2);
@@ -175,16 +175,16 @@ void AWeaponStarFlinger::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 void AWeaponStarFlinger::Unk7F19C074(AAnimatableObject *a_pData, TINT a_iIndex)
 {
     TMatrix44 oMatrix;
-    static_cast<ANTWorldEntityAnimated *>(Unk60())->m_pAnimD0->GetModelRef()->Unk7F05C25C(a_iIndex, oMatrix);
+    static_cast<ANTWorldEntityAnimated *>(Unk60())->m_pAnimD0->GetModelRef()->GetBoneMatrix(a_iIndex, oMatrix);
     oMatrix.Unk7F293218(lbl_801984C8);
     oMatrix.Unk7F293358(lbl_801984C8);
-    a_pData->GetModelRef()->Unk7F05BBDC(oMatrix);
+    a_pData->GetModelRef()->SetMatrix(oMatrix);
 }
 
 TVector4 AWeaponStarFlinger::Unk74()
 {
     TMatrix44 oMatrix;
-    m_pUnk1C->GetModelRef()->Unk7F05C25C(m_iUnk30, oMatrix);
+    m_pUnk1C->GetModelRef()->GetBoneMatrix(m_iUnk30, oMatrix);
     TVector4 vResult = oMatrix.GetTranslation();
     return vResult;
 }

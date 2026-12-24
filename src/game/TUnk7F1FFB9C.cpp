@@ -191,7 +191,7 @@ void TUnk7F1FFB9C::Unk7F2002F0(const TVector4 &a_rPosition)
             pPair->m_pTarget = pEffect->GetEmitter(lbl_80196E44);
             TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
             pPair->m_fTimer = pRandom->GetFloatMinMax(0.5f, 1.25f);
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x8F, a_rPosition.AsVector3(), -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(0x8F, a_rPosition.AsVector3(), -1.0f);
         }
     }
 }

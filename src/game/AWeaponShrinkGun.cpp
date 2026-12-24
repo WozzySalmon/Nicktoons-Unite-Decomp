@@ -24,9 +24,9 @@ AWeaponShrinkGun::AWeaponShrinkGun()
     }
 
     m_pUnk04 = lbl_801958A0->Unk7F05F25C(TString8("jimmy_shrinker", 0));
-    m_pUnk04->Unk7F05C010(0);
+    m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
-    m_iUnk2E0 = m_pUnk04->Unk7F05C1C0(TString8("nozzle", 0));
+    m_iUnk2E0 = m_pUnk04->GetBone(TString8("nozzle", 0));
     for (TINT k = 0; k < 5; k++)
         m_aUnk2E8[k] = TNULL;
 }
@@ -41,7 +41,7 @@ AWeaponShrinkGun::~AWeaponShrinkGun()
 void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     TMatrix44 oMatrix;
-    m_pUnk04->Unk7F05C25C(m_iUnk2E0, oMatrix);
+    m_pUnk04->GetBoneMatrix(m_iUnk2E0, oMatrix);
     TVector4 oPos(oMatrix.GetTranslation());
     TBOOL bWasAiming = m_aUnk10[0].IsAiming();
     m_aUnk10[0].Unk7F1DE254(oPos, a_fDeltaTime);
@@ -115,7 +115,7 @@ void AWeaponShrinkGun::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     TINT iActive = pEffect->m_iUnk6C != 0;
     if (iActive == 0) {
         TMatrix44 oMatrix;
-        m_pUnk04->Unk7F05C25C(m_iUnk2E0, oMatrix);
+        m_pUnk04->GetBoneMatrix(m_iUnk2E0, oMatrix);
         TClass *pTargetClass = &AJellyFishHarvester::ms_oClass;
         TVector4 oPos = oMatrix.GetTranslation();
         ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);

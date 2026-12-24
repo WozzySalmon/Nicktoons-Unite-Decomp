@@ -60,7 +60,7 @@ void APropTriggerAnimation::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void
         return;
     if (m_fUnk114 > 0.0f)
         return;
-    if (Unk7F153FCC(a_rObject) == false)
+    if (AcceptsObject(a_rObject) == false)
         return;
     if (pList->GetFirstTarget() == TNULL)
         return;

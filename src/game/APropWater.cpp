@@ -58,7 +58,7 @@ APropWater::~APropWater()
     }
 }
 
-void APropWater::Unk7F13B418(const TVector4 &a_rcPosition, const TVector4 &a_rcColour, const TCHAR *a_szName, TINT a_iLevel, TFLOAT a_f1, TINT a_iInfinite, TFLOAT a_f2, TFLOAT a_f3)
+void APropWater::Create(const TVector4 &a_rcPosition, const TVector4 &a_rcColour, const TCHAR *a_szName, TINT a_iLevel, TFLOAT a_f1, TINT a_iInfinite, TFLOAT a_f2, TFLOAT a_f3)
 {
     SetHalfSize(a_rcColour);
     TUnk7F059C10 *pModel = &m_oUnkD0;
@@ -66,9 +66,9 @@ void APropWater::Unk7F13B418(const TVector4 &a_rcPosition, const TVector4 &a_rcC
     TString8 sName((T2Allocator *)TNULL);
     sName = a_szName;
     TUnk80195870::ms_pSingleton->Unk7F059F60(&sName, pModel);
-    if (pModel->m_pUnk2C->Unk7F05C5C4() == 1)
+    if (pModel->m_pUnk2C->HasFXMaterial() == 1)
         pModel->m_pUnk2C->Unk7F05CEC8(0, 0);
-    Unk7F13BE88(a_iLevel);
+    SetLevel(a_iLevel);
     m_fUnk128 = a_f1;
     m_fUnk114 = m_fUnk118;
     m_iUnk148 = a_iInfinite;
@@ -78,7 +78,7 @@ void APropWater::Unk7F13B418(const TVector4 &a_rcPosition, const TVector4 &a_rcC
     SetPosition(a_rcPosition);
     SetVisible(0);
     TVector4 v(0.0f, 0.0f, 0.0f, m_fUnk80);
-    pModel->m_pUnk2C->Unk7F05D2F0(v);
+    pModel->m_pUnk2C->SetBoundingSphere(v);
 }
 
 void APropWater::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -102,14 +102,14 @@ void APropWater::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pUnk2)
     case 0x85:
         if (m_iUnk11C == 1 && m_iUnk148 == 0) {
             m_fUnk110 = m_fUnk14C;
-            Unk7F13BECC();
+            LowerLevel();
         }
         break;
     case 0x86:
     case 0x22:
         SetVisible(1);
         if (m_iUnk120 != 3)
-            Unk7F13BF70();
+            RaiseLevel();
         break;
     }
 }
@@ -118,15 +118,15 @@ void APropWater::Tick(TFLOAT a_fDelta)
 {
     if (m_iUnk160 == 0) {
         if (m_ucUnkB8 & 0x10) {
-            if (m_oUnkD0.GetModel()->Unk7F05C5C4() == 1) {
+            if (m_oUnkD0.GetModel()->HasFXMaterial() == 1) {
                 m_oUnk164.Unk7F1F6ED4(a_fDelta);
-                m_oUnkD0.GetModel()->Unk7F05CFAC(m_oUnk164.m_fUnk0, 0, m_oUnk164.GetUnk4(), 0);
+                m_oUnkD0.GetModel()->SetFXMeshValues(m_oUnk164.m_fUnk0, 0, m_oUnk164.GetUnk4(), 0);
             }
             for (TINT i = 0; i < 3; i++) {
                 if (m_aRef178[i]) {
-                    if (m_aRef178[i]->Unk7F05C5C4() == 1) {
+                    if (m_aRef178[i]->HasFXMaterial() == 1) {
                         m_aUnk184[i].Unk7F1F6ED4(a_fDelta);
-                        m_aRef178[i]->Unk7F05CFAC(m_aUnk184[i].m_fUnk0, 0, m_aUnk184[i].GetUnk4(), 0);
+                        m_aRef178[i]->SetFXMeshValues(m_aUnk184[i].m_fUnk0, 0, m_aUnk184[i].GetUnk4(), 0);
                     }
                 }
             }
@@ -158,7 +158,7 @@ void APropWater::Tick(TFLOAT a_fDelta)
             break;
         }
         case 2:
-            Unk7F13BE50();
+            IsDrying();
             break;
         }
     }
@@ -172,10 +172,10 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropStatic::ProcessParams(a_pProperties);
     TUnk7F059C10 *pModel = &m_oUnkD0;
-    pModel->m_pUnk2C->Unk7F05C808();
+    pModel->m_pUnk2C->SetBlendModeAlpha();
     pModel->m_pUnk2C->Unk7F05CD80(1);
-    pModel->m_pUnk2C->Unk7F05C010(1);
-    if (pModel->m_pUnk2C->Unk7F05C5C4() == 1)
+    pModel->m_pUnk2C->SetVisible(1);
+    if (pModel->m_pUnk2C->HasFXMaterial() == 1)
         pModel->m_pUnk2C->Unk7F05CEC8(0, 0);
 
     TFLOAT fDefault = 0.0f;
@@ -190,13 +190,13 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
         sName.Format("Model%d", i + 2);
         if (a_pProperties->Unk7F069F8C(sModel, sName) && sModel.GetString8().Length() > 0 && !m_aRef178[i]) {
             m_aRef178[i] = lbl_801958A0->Unk7F05F25C(sModel.GetString8());
-            m_aRef178[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
-            m_aRef178[i]->Unk7F05C808();
+            m_aRef178[i]->SetMatrix(TMatrix44::IDENTITY);
+            m_aRef178[i]->SetBlendModeAlpha();
             m_aRef178[i]->Unk7F05CD80(1);
-            m_aRef178[i]->Unk7F05C010(1);
-            if (m_aRef178[i]->Unk7F05C5C4() == 1)
+            m_aRef178[i]->SetVisible(1);
+            if (m_aRef178[i]->HasFXMaterial() == 1)
                 m_aRef178[i]->Unk7F05CEC8(0, 0);
-            m_aRef178[i]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
+            m_aRef178[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
         }
         fDefault = 0.0f;
         fV = 0.0f;
@@ -208,27 +208,27 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
     }
     const TCHAR *szLevel;
     a_pProperties->Unk7F06A0F4(szLevel, "WaterLevel");
-    TINT iLevel = Unk7F13C00C(szLevel);
+    TINT iLevel = GetLevelByName(szLevel);
     m_iUnk120 = iLevel;
-    Unk7F13BE88(iLevel);
+    SetLevel(iLevel);
     m_fUnk114 = m_fUnk118;
     a_pProperties->Unk7F069E78(m_fUnk128, "WaterDepth");
     a_pProperties->Unk7F069E98(m_iUnk148, "InfiniteWater");
     m_pUnk20->m_iUnk38 = 0;
-    m_oUnkD0.GetModel()->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
+    m_oUnkD0.GetModel()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
 }
 
 void APropWater::PostCreate()
 {
-    m_oUnkD0.m_pUnk2C->Unk7F05BBDC(GetTransform());
+    m_oUnkD0.m_pUnk2C->SetMatrix(GetTransform());
     for (TINT i = 0; i < 3; i++) {
         AModelInstance *pModel = m_aRef178[i].Get();
         if (pModel)
-            pModel->Unk7F05BBDC(GetTransform());
+            pModel->SetMatrix(GetTransform());
     }
 }
 
-TBOOL APropWater::Unk7F13BE50()
+TBOOL APropWater::IsDrying()
 {
     if (m_fUnk114 > 0.0f) {
         m_iUnk11C = 1;
@@ -238,37 +238,37 @@ TBOOL APropWater::Unk7F13BE50()
     return 0;
 }
 
-void APropWater::Unk7F13BE88(TINT a_iLevel)
+void APropWater::SetLevel(TINT a_iLevel)
 {
     m_iUnk120 = a_iLevel;
     m_fUnk118 = (TFLOAT)a_iLevel * 0.33333334f;
 }
 
-void APropWater::Unk7F13BECC()
+void APropWater::LowerLevel()
 {
     switch (m_iUnk120) {
-    case 3: Unk7F13BE88(2); m_iUnk124 = 0; break;
-    case 2: Unk7F13BE88(1); m_iUnk124 = 0; break;
-    case 1: Unk7F13BE88(0); m_iUnk124 = 0; break;
-    case 0: Unk7F13BE88(0); m_iUnk124 = 2; break;
+    case 3: SetLevel(2); m_iUnk124 = 0; break;
+    case 2: SetLevel(1); m_iUnk124 = 0; break;
+    case 1: SetLevel(0); m_iUnk124 = 0; break;
+    case 0: SetLevel(0); m_iUnk124 = 2; break;
     }
 }
 
-void APropWater::Unk7F13BF70()
+void APropWater::RaiseLevel()
 {
     TINT iLevel = m_iUnk120;
     switch (iLevel) {
-    case 3: Unk7F13BE88(3); m_iUnk124 = 2; break;
-    case 2: Unk7F13BE88(3); m_iUnk124 = 1; break;
-    case 1: Unk7F13BE88(2); m_iUnk124 = iLevel; break;
-    case 0: Unk7F13BE88(1); m_iUnk124 = 1; break;
+    case 3: SetLevel(3); m_iUnk124 = 2; break;
+    case 2: SetLevel(3); m_iUnk124 = 1; break;
+    case 1: SetLevel(2); m_iUnk124 = iLevel; break;
+    case 0: SetLevel(1); m_iUnk124 = 1; break;
     }
 }
 
 // The level names WaterLevel takes, by level number.
 static const TCHAR *s_aszWaterLevels[] = { "WATER_LEVEL_EMPTY", "WATER_LEVEL_ONE", "WATER_LEVEL_TWO", "WATER_LEVEL_FULL" };
 
-TINT APropWater::Unk7F13C00C(const TCHAR *a_szName)
+TINT APropWater::GetLevelByName(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 4; i++) {
         if (TStringManager::String8CompareNoCase(s_aszWaterLevels[i], a_szName, -1) == 0)
@@ -301,11 +301,11 @@ void APropWater::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     TINT iLevel = m_iUnk15C;
     if (iLevel == 1) {
         if (m_iUnk120 != 3) {
-            Unk7F13BE88(3);
+            SetLevel(3);
             m_iUnk124 = iLevel;
         }
     } else if (m_iUnk120 != 0) {
-        Unk7F13BE88(0);
+        SetLevel(0);
         m_iUnk124 = 0;
     }
     m_iUnk15C ^= 1;

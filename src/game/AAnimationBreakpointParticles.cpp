@@ -44,10 +44,10 @@ void AAnimationBreakpointParticles::Execute(AAnimatableObject *a_pObject, TFLOAT
     if (m_iMode == 0) {
         AAnimatableObject *pTarget = m_oUnk08.Unk7F026334(a_pObject);
         if (pTarget) {
-            TINT iBone = pTarget->GetModelRef()->Unk7F05C16C(TString8(m_strUnk14.GetString8().m_pBuffer));
+            TINT iBone = pTarget->GetModelRef()->FindBone(TString8(m_strUnk14.GetString8().m_pBuffer));
             if (iBone != -1) {
                 TMatrix44 oMatrix;
-                pTarget->GetModelRef()->Unk7F05C25C(iBone, oMatrix);
+                pTarget->GetModelRef()->GetBoneMatrix(iBone, oMatrix);
                 TVector4 vecPosition;
                 vecPosition = *(const TVector4 *)&oMatrix.m_f41;
                 AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(

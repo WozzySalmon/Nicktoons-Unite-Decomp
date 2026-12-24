@@ -72,7 +72,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
     if (!((TInputDevice *)TUnk80195D14::ms_pSingleton
               ->m_aiControllers[(TINT)((APlayerEntity *)m_pUnk0C)->m_pUnk318])
              ->IsEnabled())
-        Unk7F0BC4B0();
+        ReleaseAllButtons();
 
     if (m_fUnk98 > 0.0f)
         m_fUnk98 -= a_fDeltaTime;
@@ -82,7 +82,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
 
     APlayerEntity *pPlayer = (APlayerEntity *)m_pUnk0C;
     if (pPlayer->IsDead() != 0 || pPlayer->IsKnockedBack()) {
-        Unk7F0BBC78();
+        ResetAxes();
         return;
     }
 
@@ -174,10 +174,10 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
             }
         }
     }
-    Unk7F0BBC78();
+    ResetAxes();
 }
 
-void APlayerInputComponent::Unk7F0BBC78()
+void APlayerInputComponent::ResetAxes()
 {
     m_vUnk1C = TVector2::VEC_ZERO;
     m_iUnk30 = 0;
@@ -188,7 +188,7 @@ void APlayerInputComponent::Unk7F0BBC9C()
     m_iUnk4C = 0;
 }
 
-TVector2 Unk7F0BBCA8(TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad)
+TVector2 GetStickAxes(TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad)
 {
     TVector2 oAxes;
     oAxes.x = a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 0);
@@ -197,7 +197,7 @@ TVector2 Unk7F0BBCA8(TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad)
 }
 
 
-TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent)
+TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent)
 {
     if (m_iUnk10 == 0 || m_fUnk98 > 0.0f)
         return 0;
@@ -211,7 +211,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
     if (((APlayerEntity *)m_pUnk0C)->HasUnk4E0() && a_iDoodad != 0xF && a_iDoodad != 0x19 &&
         a_iDoodad != 0x39 && a_iDoodad != 0x29 && a_iDoodad != 0x28) {
         ((APlayerEntity *)m_pUnk0C)->StruggleAgainstChains();
-        Unk7F0BBC78();
+        ResetAxes();
         return 0;
     }
 
@@ -230,7 +230,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
             m_vUnk70.Normalize();
             m_vUnk80.Normalize();
         }
-        TVector2 oStick = Unk7F0BBCA8(a_pEvent, TInputDeviceController::STICK_LEFT);
+        TVector2 oStick = GetStickAxes(a_pEvent, TInputDeviceController::STICK_LEFT);
         if (((APlayerEntity *)m_pUnk0C)->HasUnk4E0() && oStick.MagnitudeSq() > 0.0f) {
             m_iUnk68 = 1;
             ((APlayerEntity *)m_pUnk0C)->StruggleAgainstChains();
@@ -249,14 +249,14 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
 
     case 0x19: {
         TUnk80195960 *pCamera = TUnk80195960::ms_pSingleton;
-        TVector2 oStick = Unk7F0BBCA8(a_pEvent, TInputDeviceController::STICK_RIGHT);
+        TVector2 oStick = GetStickAxes(a_pEvent, TInputDeviceController::STICK_RIGHT);
         pCamera->Unk7F071614(oStick);
         break;
     }
 
     case 0x39:
         TUnk80195958::ms_pSingleton->OpenPauseMenu(a_pEvent->m_pSource);
-        Unk7F0BC4B0();
+        ReleaseAllButtons();
         break;
 
     case 0x30:
@@ -399,7 +399,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
     return iResult;
 }
 
-// The original's .rodata has one more -1.0f after Unk7F0BBD40's constants:
+// The original's .rodata has one more -1.0f after HandleDoodad's constants:
 // the constant of a function the linker removed.
 static TSTRIPPED TFLOAT APlayerInputComponent_StrippedNegOne() { return -1.0f; }
 
@@ -407,7 +407,7 @@ void APlayerInputComponent::Unk10(void *a_pUnk)
 {
 }
 
-void APlayerInputComponent::Unk7F0BC4B0()
+void APlayerInputComponent::ReleaseAllButtons()
 {
     if (m_iUnk4C == 1) {
         m_iUnk60 = 1;

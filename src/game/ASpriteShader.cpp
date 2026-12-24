@@ -412,7 +412,7 @@ void ASpriteShader::BeginMeshGeneration()
 void ASpriteShader::EndMeshGeneration()
 {
     if (m_itCurrentMesh != m_lMeshes.End()) {
-        ASpriteMesh *pMesh = Unk7F04BBB0();
+        ASpriteMesh *pMesh = GetCurrentMesh();
         pMesh->Unlock((TUINT16)m_iNumVertices, (TUINT16)m_iNumIndices);
         if (pMesh->m_uiNumIndices != 0) {
             pMesh->Validate();
@@ -421,7 +421,7 @@ void ASpriteShader::EndMeshGeneration()
     }
 }
 
-ASpriteMesh *ASpriteShader::Unk7F04BBB0()
+ASpriteMesh *ASpriteShader::GetCurrentMesh()
 {
     return m_itCurrentMesh->m_pMesh;
 }

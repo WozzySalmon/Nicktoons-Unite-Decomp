@@ -23,11 +23,11 @@ public:
     virtual TBOOL StartTask(TINT a_iUnk); // slot 16
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
 
-    TBOOL Unk7F0B2C40();
-    TBOOL Unk7F0B3E24(const TVector4 &a_rDirection, TFLOAT *a_pfRadius, TFLOAT a_fLimit);
-    TBOOL Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pTarget, TVector4 *a_pOut);
-    TBOOL Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget);
-    TBOOL Unk7F0B4634(AAINode *a_pUnk);
+    TBOOL IsEnemyInRange();
+    TBOOL FindFreeDistance(const TVector4 &a_rDirection, TFLOAT *a_pfRadius, TFLOAT a_fLimit);
+    TBOOL GetSideStep(const TVector4 &a_rFrom, ANTWorldEntity *a_pTarget, TVector4 *a_pOut);
+    TBOOL FindBlockingPlayer(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget);
+    TBOOL StartMoveToNode(AAINode *a_pUnk);
 
     AAINode *m_pUnk40; // 0x40: steering node used by the see-saw task
     TUINT8 m_aUnk44[0xC];  // 0x44..0x4F

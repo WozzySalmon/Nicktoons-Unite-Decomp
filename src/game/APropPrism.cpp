@@ -30,7 +30,7 @@ APropPrism::APropPrism()
 
 APropPrism::~APropPrism()
 {
-    Unk7F1347CC(0);
+    SetHumSound(0);
     for (TINT i = 0; i < 11; i++) {
         if (m_arefUnk110[i]) {
             AModelInstance *pModel = m_arefUnk110[i];
@@ -67,9 +67,9 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
     for (i = 0; i < 11; i++) {
         if (m_arefUnk110[i] == TNULL) {
             m_arefUnk110[i] = lbl_801958A0->Unk7F05F25C(strBeamName);
-            m_arefUnk110[i]->Unk7F05C010(0);
-            m_arefUnk110[i]->Unk7F05C808();
-            m_arefUnk110[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+            m_arefUnk110[i]->SetVisible(0);
+            m_arefUnk110[i]->SetBlendModeAlpha();
+            m_arefUnk110[i]->SetMatrix(TMatrix44::IDENTITY);
             m_arefUnk110[i]->Unk7F05CEC8(0, 0);
             m_arefUnk110[i]->m_uiUnk14 |= 0x10;
             TVector4 oGlow(1.0f, 0.938719213f, 1.0f, 1.0f);
@@ -78,19 +78,19 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
     }
     for (i = 0; i < 5; i++) {
         if (m_arefUnk110[i])
-            m_arefUnk110[i]->Unk7F05D584(TVector4::VEC_NEGY);
+            m_arefUnk110[i]->SetBillboardUp(TVector4::VEC_NEGY);
     }
     for (i = 5; i < 11; i++) {
         if (m_arefUnk110[i]) {
             TVector4 oBeam(0.0f, 0.0f, 0.0f, 9.65566635f);
-            m_arefUnk110[i]->Unk7F05D2F0(oBeam);
-            m_arefUnk110[i]->Unk7F05D584(TVector4::VEC_POSZ);
+            m_arefUnk110[i]->SetBoundingSphere(oBeam);
+            m_arefUnk110[i]->SetBillboardUp(TVector4::VEC_POSZ);
         }
     }
     if (m_refUnk13C == TNULL) {
         m_refUnk13C = lbl_801958A0->Unk7F05F25C(strOnName);
-        m_refUnk13C->Unk7F05C010(1);
-        m_refUnk13C->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_refUnk13C->SetVisible(1);
+        m_refUnk13C->SetMatrix(TMatrix44::IDENTITY);
         m_refUnk13C->Unk7F05CEC8(0, 0);
     }
 }
@@ -98,7 +98,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
 void APropPrism::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 != 1) {
-        Unk7F134740();
+        Activate();
         this->ATriggerUtil::TriggerAllTargets(this);
     }
 }
@@ -111,8 +111,8 @@ void APropPrism::PostCreate()
         oPos.y -= 1.0f;
         for (i = 0; i < 5; i++) {
             if (m_arefUnk110[i]) {
-                m_arefUnk110[i]->Unk7F05BBDC(GetTransform());
-                m_arefUnk110[i]->Unk7F05BEC0(oPos);
+                m_arefUnk110[i]->SetMatrix(GetTransform());
+                m_arefUnk110[i]->SetPosition(oPos);
                 oPos.y -= 4.827833176f;
             }
         }
@@ -128,23 +128,23 @@ void APropPrism::PostCreate()
         oPos.y -= 0.75f;
         for (i = 0; i < 6; i++) {
             if (m_arefUnk110[i + 5]) {
-                m_arefUnk110[i + 5]->Unk7F05BEC0(oPos);
-                m_arefUnk110[i + 5]->Unk7F05D584(oDir);
+                m_arefUnk110[i + 5]->SetPosition(oPos);
+                m_arefUnk110[i + 5]->SetBillboardUp(oDir);
                 TVector4 oScaled = oDir * 4.827833176f;
                 oPos.Add(oScaled);
             }
         }
         if (m_refUnk13C)
-            m_refUnk13C->Unk7F05BBDC(GetTransform());
+            m_refUnk13C->SetMatrix(GetTransform());
     }
 }
 
 void APropPrism::Tick(TFLOAT a_fDeltaTime)
 {
     if (TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
-        Unk7F1347CC(0);
+        SetHumSound(0);
     else if (m_iUnk170 == 1)
-        Unk7F1347CC(1);
+        SetHumSound(1);
 
     AWorldPropStatic::Tick(a_fDeltaTime);
 
@@ -154,7 +154,7 @@ void APropPrism::Tick(TFLOAT a_fDeltaTime)
         } else {
             for (TINT i = 0; i < 6; i++) {
                 if (m_arefUnk110[i + 5])
-                    m_arefUnk110[i + 5]->Unk7F05C010(1);
+                    m_arefUnk110[i + 5]->SetVisible(1);
             }
         }
     }
@@ -168,13 +168,13 @@ void APropPrism::Tick(TFLOAT a_fDeltaTime)
         oMatrix.SetTranslation(m_vTranslation);
         m_oUnk15C.Unk7F1F6ED4(a_fDeltaTime);
         if (m_refUnk13C) {
-            m_refUnk13C->Unk7F05BBDC(oMatrix);
-            m_refUnk13C->Unk7F05CFAC(m_oUnk15C.m_fUnk0, 0, m_oUnk15C.GetUnk4(), 0);
+            m_refUnk13C->SetMatrix(oMatrix);
+            m_refUnk13C->SetFXMeshValues(m_oUnk15C.m_fUnk0, 0, m_oUnk15C.GetUnk4(), 0);
         }
         m_oUnk148.Unk7F1F6ED4(a_fDeltaTime);
         for (TINT i = 0; i < 11; i++) {
             if (m_arefUnk110[i])
-                m_arefUnk110[i]->Unk7F05CFAC(m_oUnk148.m_fUnk0, 0, m_oUnk148.GetUnk4(), 0);
+                m_arefUnk110[i]->SetFXMeshValues(m_oUnk148.m_fUnk0, 0, m_oUnk148.GetUnk4(), 0);
         }
     }
 }
@@ -184,19 +184,19 @@ void APropPrism::PreRenderUpdate()
     AWorldPropStatic::PreRenderUpdate();
     for (TINT i = 0; i < 11; i++) {
         if (m_arefUnk110[i])
-            m_arefUnk110[i]->Unk7F05D8B4();
+            m_arefUnk110[i]->UpdateBillboard();
     }
 }
 
-void APropPrism::Unk7F134740()
+void APropPrism::Activate()
 {
     m_iUnk170 = 1;
     for (TINT i = 0; i < 5; i++) {
         if (m_arefUnk110[i])
-            m_arefUnk110[i]->Unk7F05C010(1);
+            m_arefUnk110[i]->SetVisible(1);
     }
     if (m_refUnk13C)
-        m_refUnk13C->Unk7F05C010(1);
+        m_refUnk13C->SetVisible(1);
     m_fUnk80 = 54.1061630f;
     m_fUnk144 = 0.0f;
 }
@@ -206,13 +206,13 @@ TINT APropPrism::IsVisible()
     return 1;
 }
 
-void APropPrism::Unk7F1347CC(TINT a_iUnk)
+void APropPrism::SetHumSound(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         if (m_iUnk174 == -1)
-            m_iUnk174 = ASoundManager::ms_pSingleton->Unk7F03CE84(0x273, m_vTranslation.AsVector3(), -1.0f);
+            m_iUnk174 = ASoundManager::ms_pSingleton->PlayCue3D(0x273, m_vTranslation.AsVector3(), -1.0f);
     } else if (m_iUnk174 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk174);
+        ASoundManager::ms_pSingleton->StopCue(m_iUnk174);
         m_iUnk174 = -1;
     }
 }

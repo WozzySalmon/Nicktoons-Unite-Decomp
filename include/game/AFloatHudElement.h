@@ -56,7 +56,7 @@ public:
 
 // The display context is TGUIDisplayContext (toshi/TGUIDisplayContext.h).
 
-void Unk7F0568A8(void *a_pUnk, TFLOAT *a_pfValue) __asm__("Unk7F0568A8__9ARendererP8TVector3");
+void ProjectToScreen(void *a_pUnk, TFLOAT *a_pfValue) __asm__("ProjectToScreen__9ARendererP8TVector3");
 
 // The Vlad/Calamitous/Crocker/Plankton score popup element
 // (fn_7F019BD4, vtable lbl_80046810).

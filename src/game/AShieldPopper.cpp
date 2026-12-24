@@ -34,29 +34,29 @@ AShieldPopper::~AShieldPopper()
     } while (--i);
 }
 
-void AShieldPopper::Unk7F1ECAC4()
+void AShieldPopper::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     m_iUnk15C = 1;
     SetVisible(1);
     m_pUnk20->m_iUnk38 = 0x80;
 
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        oRef->Unk7F05C5A0(lbl_80198398);
+        oRef->SetOpacity(lbl_80198398);
     }
 
     TVector4 oVec;
     ((APlayerEntity *)m_pUnk160)->GetPosition(oVec);
     SetPosition(oVec);
-    m_pModel168->Unk7F05C010(1);
+    m_pModel168->SetVisible(1);
     SetInHash(1);
 }
 
-void AShieldPopper::Unk7F1ECBF8()
+void AShieldPopper::Lower()
 {
     if (m_iUnk15C != 0)
-        AShield::Unk7F1ECBF8();
+        AShield::Lower();
 }
 
 void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -66,12 +66,12 @@ void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
     AEnemy *pOwner = (AEnemy *)((char *)m_pUnk160 - 0x10);
     if (pOwner->Stun((TINT)a_pUnk, a_iUnk, (TINT)a_pOut, 0) != 0) {
-        Unk7F1ECBF8();
+        Lower();
         return;
     }
-    if (Unk7F1ED224(a_pUnk) != 0)
+    if (HasEffectFor(a_pUnk) != 0)
         return;
-    TUnk7F1ED53C *pEffect = Unk7F1ED1F8();
+    TUnk7F1ED53C *pEffect = FindFreeEffect();
     if (pEffect) {
         TVector4 oVec = m_vTranslation;
         oVec.y += lbl_80198384 * 1.4f;

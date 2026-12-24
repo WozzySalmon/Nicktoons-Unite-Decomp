@@ -103,15 +103,15 @@ APhaseSoldier::APhaseSoldier()
     pChar->m_fUnk15C = g_pUnk80195B64->m_pUnk0->m_fUnkC;
 
     TRef<AModelInstance> oModelRef = pChar->m_pAnimD0->GetModelRef();
-    m_iUnk404 = oModelRef->Unk7F05C1C0(TString8("ch_l_locator"));
-    m_iUnk400 = oModelRef->Unk7F05C1C0(TString8("ch_r_locator"));
+    m_iUnk404 = oModelRef->GetBone(TString8("ch_l_locator"));
+    m_iUnk400 = oModelRef->GetBone(TString8("ch_r_locator"));
     oModelRef->Unk7F05D870();
     m_oUnk300.Set(1, TFALSE);
     m_oUnk300.Set(2, TFALSE);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
     m_iUnk180 = pChar->m_iUnk17C = g_pUnk80195B64->m_pUnk0->m_iUnk0;
     SetIdleMode(0);
-    oModelRef->Unk7F05D948(UpdateAttachmentsCallback, this);
+    oModelRef->SetCallback(UpdateAttachmentsCallback, this);
 }
 
 APhaseSoldier::~APhaseSoldier()
@@ -286,7 +286,7 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
         if (pFrame->m_strName == s_strPunchImpact.m_oString) {
             TMatrix44 oMatrix;
             TVector4 oDir;
-            GetModelRef(this)->Unk7F05C25C(m_iUnk400, oMatrix);
+            GetModelRef(this)->GetBoneMatrix(m_iUnk400, oMatrix);
             ANTCharEntity *pChar = this;
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
@@ -294,7 +294,7 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
             TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
                 pProjectile->m_pUnkA4 = pChar;
-            pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk404, oMatrix);
+            pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk404, oMatrix);
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(5.0f);
@@ -318,7 +318,7 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
 {
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        oRef->Unk7F05C5A0(1.0f);
+        oRef->SetOpacity(1.0f);
     }
     m_iUnk408 = a_iState;
     switch (a_iState) {
@@ -385,9 +385,9 @@ void APhaseSoldier::UpdateAttachments()
                 TRef<AModelInstance> oRef = pChar->m_pAnimD0->GetModelRef();
                 TVector4 vPos = TVector4::VEC_ZERO;
                 TMatrix44 oMatrix;
-                oRef->Unk7F05C25C(m_iUnk404, oMatrix);
+                oRef->GetBoneMatrix(m_iUnk404, oMatrix);
                 vPos.Add(oMatrix.GetTranslation());
-                oRef->Unk7F05C25C(m_iUnk400, oMatrix);
+                oRef->GetBoneMatrix(m_iUnk400, oMatrix);
                 vPos.Add(oMatrix.GetTranslation());
                 vPos /= 2.0f;
                 m_oSummon.SetPosition(vPos);

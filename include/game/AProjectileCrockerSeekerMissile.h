@@ -18,13 +18,13 @@ class AProjectileCrockerSeekerMissile;
 class TUnk7F1700B4 {
 public:
     TUnk7F1700B4();
-    AProjectileCrockerSeekerMissile *Unk7F1700C0();
-    void Unk7F1700C8(const TVector4 &a_rVector);
-    void Unk7F170134(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVector4 &a_rVector, TFLOAT a_f4);
+    AProjectileCrockerSeekerMissile *GetMissile();
+    void StartHoming(const TVector4 &a_rVector);
+    void UpdateHoming(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVector4 &a_rVector, TFLOAT a_f4);
 
     TFLOAT m_fUnk00; // 0x00
     TFLOAT m_fUnk04; // 0x04
-    TINT m_iUnk08;   // 0x08: set to 1 by Unk7F1700C8
+    TINT m_iUnk08;   // 0x08: set to 1 by StartHoming
     TUINT8 m_aUnk0C[0x4]; // 0x0C..0x0F
 };
 

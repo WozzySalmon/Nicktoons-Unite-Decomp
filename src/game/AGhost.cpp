@@ -175,7 +175,7 @@ void AGhost::Reset(TINT a_iUnk)
 
     if (m_pUnk400 != TNULL) {
         m_pUnk400->Unk7F18B490(a_iUnk);
-        m_pUnk400->Unk7F18B468()->Unk7F05C5A0(1.0f);
+        m_pUnk400->Unk7F18B468()->SetOpacity(1.0f);
         if (a_iUnk != 0)
             UpdateAttachments();
     }
@@ -305,7 +305,7 @@ void AGhost::UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
     AEnemy::UpdateDeathFade(a_fUnk1, a_fUnk2);
     if (m_pUnk400 != TNULL) {
         AModelInstance *pModel = m_pUnk400->Unk7F18B468();
-        pModel->Unk7F05C5A0(1.0f - a_fUnk1 / a_fUnk2);
+        pModel->SetOpacity(1.0f - a_fUnk1 / a_fUnk2);
     }
 }
 
@@ -315,12 +315,12 @@ void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
         {
             ANTCharEntity *pChar = GHOST_CHAR;
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C5A0(1.0f);
+            oModel->SetOpacity(1.0f);
         }
         ANTCharEntity *pChar = GHOST_CHAR;
         if (m_pUnk400 != TNULL) {
             m_pUnk400->Unk7F18B490(1);
-            m_pUnk400->Unk7F18B468()->Unk7F05C5A0(1.0f);
+            m_pUnk400->Unk7F18B468()->SetOpacity(1.0f);
         }
         SetGhostState(3);
         GHOST_CHAR->SetVisible(1);
@@ -517,7 +517,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
         {
             ANTCharEntity *pChar = GHOST_CHAR;
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C5A0(1.0f);
+            oModel->SetOpacity(1.0f);
         }
         ANTCharEntity *pChar = GHOST_CHAR;
         GHOST_CHAR->Unk7F07F678(0);

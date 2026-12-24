@@ -188,7 +188,7 @@ void TUnk80195D14::Unk7F1C6110(TINT a_iFrom, TINT a_iTo)
     if (a_iFrom == a_iTo)
         return;
     if (m_apPlayers[a_iTo]->FindComponent<AAISchedule>()->m_iUnk10 == 0) {
-        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+        ASoundManager::ms_pSingleton->PlayCue(1);
         return;
     }
     if (m_apPlayers[a_iTo]->IsDead() == 1 || m_apPlayers[a_iTo] == TNULL ||
@@ -196,7 +196,7 @@ void TUnk80195D14::Unk7F1C6110(TINT a_iFrom, TINT a_iTo)
         return;
     TVector4 vPosition;
     if (m_apPlayers[a_iTo]->FindRegroupPosition(vPosition) == 2) {
-        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+        ASoundManager::ms_pSingleton->PlayCue(1);
         return;
     }
     m_apPlayers[a_iTo]->SetPosition(vPosition);
@@ -250,7 +250,7 @@ TBOOL TUnk80195D14::Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEve
     TInputDevice *pSource = a_pEvent->m_pSource;
     for (TINT i = 0; i <= 3; i++) {
         if (pSource == (TInputDevice *)m_aiControllers[i])
-            return m_apPlayers[i]->FindComponent<APlayerInputComponent>()->Unk7F0BBD40(
+            return m_apPlayers[i]->FindComponent<APlayerInputComponent>()->HandleDoodad(
                 a_iCommand, const_cast<TInputInterface::InputEvent *>(a_pEvent));
     }
     return TFALSE;
@@ -595,7 +595,7 @@ void TUnk80195D14::Unk7F1C7568()
 {
     for (TINT i = 0; i <= 3; i++) {
         if (m_apPlayers[i] != TNULL)
-            m_apPlayers[i]->FindComponent<APlayerInputComponent>()->Unk7F0BC4B0();
+            m_apPlayers[i]->FindComponent<APlayerInputComponent>()->ReleaseAllButtons();
     }
 }
 

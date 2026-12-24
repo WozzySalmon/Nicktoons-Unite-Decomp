@@ -133,7 +133,7 @@ void AProjectileCleft::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
     m_iUnk60 = 0;
     m_vUnk50 = a_rUnk10;
     m_fUnk48 = 0.0f;
@@ -149,7 +149,7 @@ void AProjectileCleft::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     }
 }
 
-void AProjectileCleft::Unk7F17AD10(TFLOAT a_fUnk44, void *a_pUnk40)
+void AProjectileCleft::SetUp(TFLOAT a_fUnk44, void *a_pUnk40)
 {
     m_pUnk40 = (ANTWorldEntity *)a_pUnk40;
     m_fUnk44 = a_fUnk44;

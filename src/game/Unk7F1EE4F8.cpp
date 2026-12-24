@@ -28,9 +28,9 @@ TUnk7F1EE708::TUnk7F1EE708() : m_iUnk8(0)
     TUnk7F05EF50 *pModels = TUnk7F05EF50::ms_pSingleton;
     m_refModel = TNULL;
     m_refModel = pModels->Unk7F05F25C(TString8("fx_jnshieldhexagon", TNULL));
-    m_refModel->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_refModel->Unk7F05C010(0);
-    m_refModel->Unk7F05C808();
+    m_refModel->SetMatrix(TMatrix44::IDENTITY);
+    m_refModel->SetVisible(0);
+    m_refModel->SetBlendModeAlpha();
 }
 
 TUnk7F1EE708::~TUnk7F1EE708()
@@ -50,15 +50,15 @@ void TUnk7F1EE708::Unk7F1EE700(TINT a_iUnk)
 void TUnk7F1EE708::Unk7F1EE708(const TVector4 &a_rcVec)
 {
     m_fUnkC = (TFLOAT)m_uiUnk4 * -0.53333336f;
-    m_refModel->Unk7F05BEC0(a_rcVec);
+    m_refModel->SetPosition(a_rcVec);
     Unk7F1EE820();
-    m_refModel->Unk7F05C5A0(Unk7F1EE8F8());
-    m_refModel->Unk7F05C010(1);
+    m_refModel->SetOpacity(Unk7F1EE8F8());
+    m_refModel->SetVisible(1);
 }
 
 void TUnk7F1EE708::Unk7F1EE794()
 {
-    m_refModel->Unk7F05C010(0);
+    m_refModel->SetVisible(0);
 }
 
 void TUnk7F1EE708::Unk7F1EE7BC(TFLOAT a_fUnk)
@@ -68,7 +68,7 @@ void TUnk7F1EE708::Unk7F1EE7BC(TFLOAT a_fUnk)
         m_fUnkC -= 1.6f;
         Unk7F1EE820();
     }
-    m_refModel->Unk7F05C5A0(Unk7F1EE8F8());
+    m_refModel->SetOpacity(Unk7F1EE8F8());
 }
 
 void TUnk7F1EE708::Unk7F1EE820()
@@ -80,13 +80,13 @@ void TUnk7F1EE708::Unk7F1EE820()
     pDirection->Unk7F298D20(*(const TVector4 *)((const TUINT8 *)ms_aafDirections + (m_uiUnk4 * 32 + m_iUnk8 * 16)));
     m_iUnk8 = (m_iUnk8 + 1) & 1;
     TMatrix44 oMatrix;
-    m_refModel->Unk7F05BDBC(oMatrix);
+    m_refModel->GetMatrix(oMatrix);
     const TVector4 &rNegY = TVector4::VEC_NEGY;
     if (TMath::Abs(pDirection->DotProduct3(rNegY)) > 0.9f)
         oMatrix.LookAtDirection(*pDirection, TVector4::VEC_POSZ);
     else
         oMatrix.LookAtDirection(*pDirection, rNegY);
-    m_refModel->Unk7F05BBDC(oMatrix);
+    m_refModel->SetMatrix(oMatrix);
 }
 
 TFLOAT TUnk7F1EE708::Unk7F1EE8F8()
@@ -101,5 +101,5 @@ TFLOAT TUnk7F1EE708::Unk7F1EE8F8()
 
 void TUnk7F1EE708::Unk7F1EE938(const TVector4 &a_rcVec)
 {
-    m_refModel->Unk7F05BEC0(a_rcVec);
+    m_refModel->SetPosition(a_rcVec);
 }

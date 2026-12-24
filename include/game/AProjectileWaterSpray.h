@@ -20,7 +20,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
-    void Unk7F18AB18(AParticle *a_pParticle, void *a_pEntity, TINT a_iType,
+    void SetUp(AParticle *a_pParticle, void *a_pEntity, TINT a_iType,
                      TINT a_iUnk64, const TVector4 &a_rVec, TFLOAT a_fUnk44);
 
     TUnk7F063540Source *m_pUnk40; // 0x40: the ignored entity is at +0x20

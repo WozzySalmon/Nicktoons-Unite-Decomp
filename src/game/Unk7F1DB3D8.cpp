@@ -72,21 +72,21 @@ TUnk7F1DB3D8::TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, c
     m_aoModels[0] = lbl_801958A0->Unk7F05F25C(a_rName1);
     m_aoModels[1] = lbl_801958A0->Unk7F05F25C(a_rName2);
     for (TINT i = 0; i < 2; i++) {
-        m_aoModels[i]->Unk7F05C010(0);
+        m_aoModels[i]->SetVisible(0);
         m_aoModels[i]->m_uiUnk14 |= 0x10;
-        m_aoModels[i]->Unk7F05C808();
+        m_aoModels[i]->SetBlendModeAlpha();
         m_aoModels[i]->Unk7F05CEC8(0, 0);
-        m_aoModels[i]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk00));
+        m_aoModels[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk00));
     }
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_glowgreen", 0);
         m_oEnd = pManager->Unk7F05F25C(oName);
     }
-    m_oEnd->Unk7F05C010(0);
+    m_oEnd->SetVisible(0);
     m_oEnd->m_uiUnk14 |= 0x10;
-    m_oEnd->Unk7F05C808();
-    m_oEnd->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+    m_oEnd->SetBlendModeAlpha();
+    m_oEnd->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     m_oEnd->m_vUnk20 = TVector4(1.0f, 0.4f, 1.0f, 1.0f);
 }
 
@@ -139,14 +139,14 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
     TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
     for (TINT i = 0; i < 2; i++) {
         m_aoModels[i]->SetUnk20(vScale);
-        m_aoModels[i]->Unk7F05D584(vDirection);
-        m_aoModels[i]->Unk7F05BBDC(mTransform);
-        m_aoModels[i]->Unk7F05C010(1);
-        m_aoModels[i]->Unk7F05C5A0(0.0f);
+        m_aoModels[i]->SetBillboardUp(vDirection);
+        m_aoModels[i]->SetMatrix(mTransform);
+        m_aoModels[i]->SetVisible(1);
+        m_aoModels[i]->SetOpacity(0.0f);
     }
-    m_oEnd->Unk7F05BEC0(a_rStart);
-    m_oEnd->Unk7F05C5A0(0.0f);
-    m_oEnd->Unk7F05C010(1);
+    m_oEnd->SetPosition(a_rStart);
+    m_oEnd->SetOpacity(0.0f);
+    m_oEnd->SetVisible(1);
     m_iUnk84 = 0;
 }
 
@@ -183,9 +183,9 @@ void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
     default:
         if (m_fUnk80 <= 0.0f) {
             m_iUnk7C = 0;
-            m_aoModels[0]->Unk7F05C010(0);
-            m_aoModels[1]->Unk7F05C010(0);
-            m_oEnd->Unk7F05C010(0);
+            m_aoModels[0]->SetVisible(0);
+            m_aoModels[1]->SetVisible(0);
+            m_oEnd->SetVisible(0);
             return;
         }
         break;
@@ -195,9 +195,9 @@ void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
     switch (m_iUnk7C) {
     case 1: {
         TFLOAT fFade = 1.0f - m_fUnk80 * 4.0f;
-        m_aoModels[0]->Unk7F05C5A0(fFade);
-        m_aoModels[1]->Unk7F05C5A0(fFade);
-        m_oEnd->Unk7F05C5A0(fFade);
+        m_aoModels[0]->SetOpacity(fFade);
+        m_aoModels[1]->SetOpacity(fFade);
+        m_oEnd->SetOpacity(fFade);
         break;
     }
     case 2: {
@@ -210,9 +210,9 @@ void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
     }
     default: {
         TFLOAT fFade = m_fUnk80 * 4.0f;
-        m_aoModels[0]->Unk7F05C5A0(fFade);
-        m_aoModels[1]->Unk7F05C5A0(fFade);
-        m_oEnd->Unk7F05C5A0(fFade);
+        m_aoModels[0]->SetOpacity(fFade);
+        m_aoModels[1]->SetOpacity(fFade);
+        m_oEnd->SetOpacity(fFade);
         break;
     }
     }
@@ -273,7 +273,7 @@ found:
         TClass *pPlayerClass = &APlayerEntity::ms_oClass;
         if (pEntity->GetClass()->IsA(pPlayerClass)) {
             APlayerEntity *pPlayer = (APlayerEntity *)pEntity;
-            if (pPlayer->GetShield()->Unk7F1ED4DC() == 0) {
+            if (pPlayer->GetShield()->IsUp() == 0) {
                 ((AWalker *)((TUINT8 *)m_pOwner - 0x10))->Unk7F0F363C(1, (TINT)pEntity);
                 m_iUnk84 = 1;
                 return;
@@ -306,19 +306,19 @@ void TUnk7F1DB3D8::Unk7F1DC66C(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime)
     TUnk7F1F6E64 *pValue = m_aoValues;
     for (TINT i = 0; i < 2; i++) {
         m_aoModels[i]->SetUnk20(vScale);
-        m_aoModels[i]->Unk7F05D584(vDirection);
-        m_aoModels[i]->Unk7F05BEC0(a_rTarget);
-        m_aoModels[i]->Unk7F05CFAC(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
+        m_aoModels[i]->SetBillboardUp(vDirection);
+        m_aoModels[i]->SetPosition(a_rTarget);
+        m_aoModels[i]->SetFXMeshValues(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
         pValue++;
     }
-    m_oEnd->Unk7F05BEC0(a_rTarget);
+    m_oEnd->SetPosition(a_rTarget);
 }
 
 void TUnk7F1DB3D8::Unk7F1DC84C()
 {
     for (TINT i = 0; i < 2; i++)
-        m_aoModels[i]->Unk7F05D8B4();
-    m_oEnd->Unk7F05D8B4();
+        m_aoModels[i]->UpdateBillboard();
+    m_oEnd->UpdateBillboard();
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

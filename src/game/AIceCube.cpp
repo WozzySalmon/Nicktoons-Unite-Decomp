@@ -54,10 +54,10 @@ AIceCube::AIceCube()
     // The block ends the vector before the name temporary below, which
     // takes the same stack slot in the original.
     {
-        m_oUnkD0.GetModel()->Unk7F05C808();
+        m_oUnkD0.GetModel()->SetBlendModeAlpha();
         m_oUnkD0.GetModel()->Unk7F05CD80(1);
         TVector4 oVec(0.0f, 0.0f, 0.5f, 1.0f);
-        m_oUnkD0.GetModel()->Unk7F05D2F0(oVec);
+        m_oUnkD0.GetModel()->SetBoundingSphere(oVec);
         oVec.Set(1.0f, 1.0f, 1.0f, 1.0f);
         SetHalfSize(oVec);
     }
@@ -65,9 +65,9 @@ AIceCube::AIceCube()
     SetVisible(0);
 
     m_pUnk238 = lbl_801958A0->Unk7F05F25C(TString8("fx_waterpool"));
-    m_pUnk238->Unk7F05C010(0);
+    m_pUnk238->SetVisible(0);
     m_pUnk238->m_vUnk20.Set(0.1f, 0.1f, 0.1f, 1.0f);
-    m_pUnk238->Unk7F05C808();
+    m_pUnk238->SetBlendModeAlpha();
 }
 
 AIceCube::~AIceCube()
@@ -119,13 +119,13 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     m_oUnk188.Unk7F1E5038();
     m_oUnk1CC.Unk7F1E5038();
 
-    m_pUnk238->Unk7F05BBDC(m_pUnk210->GetTransform());
+    m_pUnk238->SetMatrix(m_pUnk210->GetTransform());
     m_pUnk238->m_vUnk20.Set(0.1f, 0.1f, 0.1f, 1.0f);
-    m_pUnk238->Unk7F05C5A0(1.0f);
+    m_pUnk238->SetOpacity(1.0f);
     if (m_pUnk210->Unk7F08471C())
-        m_pUnk238->Unk7F05C010(1);
+        m_pUnk238->SetVisible(1);
     else
-        m_pUnk238->Unk7F05C010(0);
+        m_pUnk238->SetVisible(0);
 
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197094, a_pEntity->GetCentre(), TVector4::VEC_NEGY, TTRUE);
 }
@@ -228,7 +228,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
             TUnk7F1E4F50 *pUnk1CC = &m_oUnk1CC;
             pUnk1CC->Unk7F1E504C(a_fDeltaTime);
             TFLOAT fAlpha = pUnk1CC->m_fUnk38;
-            m_pUnk238->Unk7F05C5A0(fAlpha);
+            m_pUnk238->SetOpacity(fAlpha);
             if (m_pUnk210)
                 ReleaseEntity();
             if (fAlpha <= 0.0f) {
@@ -264,14 +264,14 @@ void AIceCube::Reset()
     pUnk->Unk7F1E4F90(4.0f, 1.0f);
     pUnk->Unk7F1E4F90(-2.5f, 0.8f);
     pUnk->Unk7F1E4F90(2.5f, 1.0f);
-    m_pUnk238->Unk7F05C010(0);
+    m_pUnk238->SetVisible(0);
 }
 
 void AIceCube::Explode()
 {
     SpawnShards();
     m_pUnk210->Unk7F084718();
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0x54, m_vTranslation.AsVector3(), -1.0f);
+    ASoundManager::ms_pSingleton->PlayCue3D(0x54, m_vTranslation.AsVector3(), -1.0f);
     Reset();
 }
 
@@ -310,7 +310,7 @@ void AIceCube::SpawnShards()
             TVector4 oProjectileScale = oScale;
             TVector4 oZero = TVector4::VEC_ZERO;
             // fn_7F16D5C4 made an AProjectileDebris (type 7).
-            ((AProjectileDebris *)pProjectile)->Unk7F17AFBC(TString8("fx_iceshred"), oProjectileScale, oZero);
+            ((AProjectileDebris *)pProjectile)->SetModel(TString8("fx_iceshred"), oProjectileScale, oZero);
             pProjectile->m_pUnk40 = this;
         }
         oScale = oBaseScale;

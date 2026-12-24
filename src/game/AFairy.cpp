@@ -64,13 +64,13 @@ void AFairy::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
-    m_iUnk17C = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_spine"));
+    m_iUnk17C = m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine"));
 
     if (!m_pUnk178) {
         m_pUnk178 = lbl_801958A0->Unk7F05F25C(TString8("fx_fairyglow"));
-        m_pUnk178->Unk7F05C010(0);
-        m_pUnk178->Unk7F05BBDC(TMatrix44::IDENTITY);
-        m_pUnk178->Unk7F05CBEC();
+        m_pUnk178->SetVisible(0);
+        m_pUnk178->SetMatrix(TMatrix44::IDENTITY);
+        m_pUnk178->SetBlendModeByClass();
         m_pUnk178->m_uiUnk14 |= 0x10;
     }
 
@@ -97,24 +97,24 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
     if (m_pUnk178) {
         TFLOAT fAngle = lbl_801984D0 * 0.5f;
         TFLOAT fValue = (Unk7F312518(m_fUnk180 * fAngle) + 1.0f) * 0.5f;
-        m_pUnk178->Unk7F05C5A0(LERP(0.8f, 1.0f, 1.0f - fValue));
+        m_pUnk178->SetOpacity(LERP(0.8f, 1.0f, 1.0f - fValue));
         TFLOAT fScale = LERP(1.0f, 1.2f, fValue);
         m_pUnk178->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
     }
 
     TMatrix44 oMatrix;
-    m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk17C, oMatrix);
+    m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk17C, oMatrix);
 
     if (m_iUnk170 == 0 && HasArrived(a_fDeltaTime)) {
         if (m_pUnk178)
-            m_pUnk178->Unk7F05C010(0);
+            m_pUnk178->SetVisible(0);
         SetVisible(0);
         ATriggerUtil::TriggerAllTargets(this);
         SetInHash(TFALSE);
 
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F60, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971B4, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0xA8, oMatrix.GetTranslation().AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0xA8, oMatrix.GetTranslation().AsVector3(), -1.0f);
 
         if (m_pUnk188) {
             m_pUnk188->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
@@ -146,10 +146,10 @@ void AFairy::PreRenderUpdate()
 
     if (m_pUnk178) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk17C, oMatrix);
-        m_pUnk178->Unk7F05BEC0(oMatrix.GetTranslation());
-        m_pUnk178->Unk7F05C010(1);
-        m_pUnk178->Unk7F05D8B4();
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk17C, oMatrix);
+        m_pUnk178->SetPosition(oMatrix.GetTranslation());
+        m_pUnk178->SetVisible(1);
+        m_pUnk178->UpdateBillboard();
     }
 }
 

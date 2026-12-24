@@ -24,11 +24,11 @@ class ASSeqFade;
 
 // An actor of the actor list (Actors.ini): its id and its mesh.
 struct TUnk7F23B224Value {
-    // Inline accessors: the copies Unk7F23B5A0 reads through them keep their
+    // Inline accessors: the copies RemoveUnusedActors reads through them keep their
     // stack slots until the end of the statement.
     const TString8 &GetId() const { return m_strId; }
     const TString8 &GetMesh() const { return m_strMesh; }
-    // The id's characters. Unk7F23B5A0 compares the ids through it: an inline
+    // The id's characters. RemoveUnusedActors compares the ids through it: an inline
     // call's result keeps the copy's stack slot busy to the end of the block.
     const TCHAR *GetIdString() const { return m_strId.m_pBuffer; }
 
@@ -78,28 +78,28 @@ public:
 
     // Main's declarations (no address labels: this unit defines them).
     ANTWorldEntity *GetActor(TINT a_iActor);
-    void Unk7F23B018();
-    void Unk7F23B078(TINT a_iActor, TINT a_iFlag);
-    TBOOL Unk7F23B050(TINT a_iActor, TINT a_iFlag) const;
-    void Unk7F23B098(TINT a_iActor, TINT a_iUnk);
-    void Unk7F23BFB0(ASSeq *a_pSeq);
-    TBOOL Unk7F23AC40();
-    ASSeq *Unk7F23AC6C(const TCHAR *a_szName);
-    ASSeq *Unk7F23AB94(const TCHAR *a_szName);
+    void ClearActorFlags();
+    void SetActorFlag(TINT a_iActor, TINT a_iFlag);
+    TBOOL IsActorFlagSet(TINT a_iActor, TINT a_iFlag) const;
+    void TakeActor(TINT a_iActor, TINT a_iUnk);
+    void OnScriptEnded(ASSeq *a_pSeq);
+    TBOOL IsPlaying();
+    ASSeq *FindScript(const TCHAR *a_szName);
+    ASSeq *StartScript(const TCHAR *a_szName);
 
-    void Unk7F23A4AC(TFLOAT a_fDeltaTime);
-    void Unk7F23A678();
-    TBOOL Unk7F23A89C(const TCHAR *a_szFileName);
-    ASSeq *Unk7F23ACBC(T2DynamicVector<ASSeq *> &a_rScripts, const TCHAR *a_szName);
-    ASSeq *Unk7F23AD7C(T2DynamicVector<ASSeq *> &a_rScripts, const TCHAR *a_szFileName);
-    void Unk7F23AE38(TINT a_iCount);
-    void Unk7F23AECC();
-    void Unk7F23AF1C(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL a_bUpdate);
-    void Unk7F23B15C();
-    void Unk7F23B224(const TCHAR *a_szFileName);
-    void Unk7F23B5A0();
-    TUnk7F23BF28 *Unk7F23BF28();
-    void Unk7F23BF64(TUnk7F23BF28 *a_pSlot);
+    void Update(TFLOAT a_fDeltaTime);
+    void DeleteScripts();
+    TBOOL LoadScript(const TCHAR *a_szFileName);
+    ASSeq *FindScriptByName(T2DynamicVector<ASSeq *> &a_rScripts, const TCHAR *a_szName);
+    ASSeq *FindScriptByFile(T2DynamicVector<ASSeq *> &a_rScripts, const TCHAR *a_szFileName);
+    void CreateActors(TINT a_iCount);
+    void DestroyActors();
+    void SetActor(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL a_bUpdate);
+    void FindActors();
+    void LoadList(const TCHAR *a_szFileName);
+    void RemoveUnusedActors();
+    TUnk7F23BF28 *TakeSlot();
+    void FreeSlot(TUnk7F23BF28 *a_pSlot);
 
     static TUINT8 ms_iNextSlotId __asm__("lbl_80195F04");
 

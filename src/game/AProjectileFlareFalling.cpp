@@ -34,7 +34,7 @@ void AProjectileFlareFalling::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     m_fUnk58 = 4.0f;
     m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
@@ -92,10 +92,10 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
         m_pUnk44->m_vUnk10 = m_vUnk10;
     }
     m_oUnk5C.Unk7F1E18F0();
-    Unk7F18105C(5.0f);
+    IgniteNearby(5.0f);
 }
 
-void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
+void AProjectileFlareFalling::IgniteNearby(TFLOAT a_fUnk)
 {
     TVector4 oBox(m_vUnk10);
     TUINT32 uiCount;

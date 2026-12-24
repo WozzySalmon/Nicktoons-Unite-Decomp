@@ -32,8 +32,8 @@ APickupLife::APickupLife()
     m_pUnk240 = TNULL;
     m_pUnk244 = TNULL;
     m_oUnkD0.m_pUnk2C->m_uiUnk14 = (TUINT8)(m_oUnkD0.m_pUnk2C->m_uiUnk14 | 0x10);
-    Unk7F149230(0.78f);
-    Unk7F149254(0.0f);
+    SetRippleFade(0.78f);
+    SetMeshFade(0.0f);
     {
         TString8 strName("LifePickUp");
         CreateModel(strName);
@@ -55,7 +55,7 @@ void APickupLife::Activate()
     m_fUnk248 = 1.0f;
     m_pUnk240->SetVisible(1);
     m_pUnk240->PlayAnimation(g_strUnk80196E60);
-    m_pUnk240->GetModelRef()->Unk7F05C808();
+    m_pUnk240->GetModelRef()->SetBlendModeAlpha();
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
 }
 
@@ -87,7 +87,7 @@ void APickupLife::CreateModel(const TString8 &a_rName)
     else
         m_pUnk240 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, 0, 0);
 
-    m_pUnk240->GetModelRef()->Unk7F05C808();
+    m_pUnk240->GetModelRef()->SetBlendModeAlpha();
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
     CreateAnimations();
     m_pUnk240->SetVisible(0);
@@ -101,7 +101,7 @@ void APickupLife::CreateAnimations()
     m_pUnk244 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk244->Create(&g_strUnk80196E60, m_pUnk240->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pUnk244->Create(&g_strUnk80196E60, m_pUnk240->GetModelRef()->GetSkeleton(), oVec);
     pAnim->AddAnimation(m_pUnk244);
 }
 
@@ -110,7 +110,7 @@ void APickupLife::SetPosition(const TVector4 &a_rcPosition)
     APickupSphere::SetPosition(a_rcPosition);
     TVector4 vPos = m_vTranslation;
     m_pUnk240->SetVisible(1);
-    m_pUnk240->GetModelRef()->Unk7F05BD54(vPos, TVector4::VEC_POSX);
+    m_pUnk240->GetModelRef()->SetPositionAndDirection(vPos, TVector4::VEC_POSX);
 }
 
 void APickupLife::Tick(TFLOAT a_fDeltaTime)
@@ -141,7 +141,7 @@ void APickupLife::OnCollected()
 void APickupLife::PreRenderUpdate()
 {
     if (m_pUnk240 != TNULL)
-        m_pUnk240->GetModelRef()->Unk7F05D8B4();
+        m_pUnk240->GetModelRef()->UpdateBillboard();
     APickupSphere::PreRenderUpdate();
 }
 

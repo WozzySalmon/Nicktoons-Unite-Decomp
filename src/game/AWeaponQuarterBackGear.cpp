@@ -31,7 +31,7 @@ AWeaponQuarterBackGear::AWeaponQuarterBackGear()
         TString8 oName("Jimmy_Helm", 0);
         m_pUnk30 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk30->Unk7F05C010(0);
+    m_pUnk30->SetVisible(0);
     m_pUnk30->Unk7F05D0AC();
 
     pManager = lbl_801958A0;
@@ -39,7 +39,7 @@ AWeaponQuarterBackGear::AWeaponQuarterBackGear()
         TString8 oName("Jimmy_Pads", 0);
         m_pUnk04 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk04->Unk7F05C010(0);
+    m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
 }
 
@@ -56,8 +56,8 @@ AWeaponQuarterBackGear::~AWeaponQuarterBackGear()
 void AWeaponQuarterBackGear::Unk7F18BA14(void *a_pEntity)
 {
     APlayerEntity *pEntity = (APlayerEntity *)a_pEntity;
-    m_iUnk38 = pEntity->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_spine1", 0));
-    m_iUnk34 = pEntity->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_head", 0));
+    m_iUnk38 = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine1", 0));
+    m_iUnk34 = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_head", 0));
     m_fUnk2C = pEntity->m_fUnk15C;
     m_pEntity = a_pEntity;
 }
@@ -65,9 +65,9 @@ void AWeaponQuarterBackGear::Unk7F18BA14(void *a_pEntity)
 void AWeaponQuarterBackGear::Unk7F18B490(TBOOL a_bUnk)
 {
     if (Unk7F0D11F4(0, &m_pUnk04))
-        m_pUnk04->Unk7F05C010(a_bUnk);
+        m_pUnk04->SetVisible(a_bUnk);
     if (Unk7F0D11F4(0, &m_pUnk30))
-        m_pUnk30->Unk7F05C010(a_bUnk);
+        m_pUnk30->SetVisible(a_bUnk);
 }
 
 void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
@@ -258,25 +258,25 @@ void AWeaponQuarterBackGear::Unk7F198708()
 
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
-        ref->Unk7F05C214(m_iUnk34, mBone);
+        ref->GetBoneLocalMatrix(m_iUnk34, mBone);
     }
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
         ref->m_pUnk04->GetLocalMatrixImp(mLocal);
     }
     mOut = mLocal * mBone;
-    m_pUnk30->Unk7F05BBDC(mOut);
+    m_pUnk30->SetMatrix(mOut);
 
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
-        ref->Unk7F05C214(m_iUnk38, mBone);
+        ref->GetBoneLocalMatrix(m_iUnk38, mBone);
     }
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
         ref->m_pUnk04->GetLocalMatrixImp(mLocal);
     }
     mOut = mLocal * mBone;
-    m_pUnk04->Unk7F05BBDC(mOut);
+    m_pUnk04->SetMatrix(mOut);
 }
 
 void AWeaponQuarterBackGear::Unk7F198BD0(TFLOAT a_fDeltaTime)

@@ -79,7 +79,7 @@ public:
     TINT16 m_iUnk6C;
     TINT16 m_iUnk6E;
     TUINT8 m_aUnk70[0x54];
-    // 0xC4: two render objects (ARenderer::Unk7F0566D0 draws one).
+    // 0xC4: two render objects (ARenderer::RenderGUIObject draws one).
     AGUIRenderObject *m_apUnkC4[2];
     TGUIDisplayContext *m_pUnkCC; // 0xCC
     // Other units (AFrontEndSplashState, AGameState) use the same pointer as

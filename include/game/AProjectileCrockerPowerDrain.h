@@ -37,15 +37,15 @@ public:
     static TFLOAT UnkStripped() TSTRIPPED;
 
     // Stops the trail and glow effects.
-    void Unk7F16F2D0();
+    void StopEffects();
     // Grows ring a_iIndex and fades it out.
-    void Unk7F16F350(TFLOAT a_fDeltaTime, TINT a_iIndex);
+    void UpdateRing(TFLOAT a_fDeltaTime, TINT a_iIndex);
     // Hits the players standing on the ground near the projectile.
-    void Unk7F16F424();
+    void HitPlayersNearby();
     // Steers the velocity towards m_vUnk130 in the model's own axes.
-    void Unk7F16F560(TFLOAT a_fDeltaTime);
+    void SteerVelocity(TFLOAT a_fDeltaTime);
     // Sets the velocity and the direction it steers towards.
-    void Unk7F16F818(const TVector4 &a_rVelocity);
+    void SetVelocity(const TVector4 &a_rVelocity);
 
     TINT m_iState;                   // 0x40: 1 flying, 2 and 3 after the hit
     ANTWorldEntity *m_pOwner;        // 0x44: the entity that fired it

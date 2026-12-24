@@ -68,11 +68,11 @@ void TUnk7F1DDAA8Aim::Unk7F1DDB58(const TString8 &a_rName1, const TString8 &a_rN
         m_aoModels[i][0] = lbl_801958A0->Unk7F05F25C(a_rName1);
         m_aoModels[i][1] = lbl_801958A0->Unk7F05F25C(a_rName2);
         for (TINT j = 0; j < 2; j++) {
-            m_aoModels[i][j]->Unk7F05C010(0);
+            m_aoModels[i][j]->SetVisible(0);
             m_aoModels[i][j]->m_uiUnk14 |= 0x10;
-            m_aoModels[i][j]->Unk7F05C808();
+            m_aoModels[i][j]->SetBlendModeAlpha();
             m_aoModels[i][j]->Unk7F05CEC8(0, 0);
-            m_aoModels[i][j]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98));
+            m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98));
         }
     }
 }
@@ -115,10 +115,10 @@ void TUnk7F1DDAA8Aim::Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTar
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetUnk20(vScale);
-            m_aoModels[i][j]->Unk7F05D584(vDirection);
-            m_aoModels[i][j]->Unk7F05BBDC(mTransform);
-            m_aoModels[i][j]->Unk7F05C010(1);
-            m_aoModels[i][j]->Unk7F05C5A0(0.0f);
+            m_aoModels[i][j]->SetBillboardUp(vDirection);
+            m_aoModels[i][j]->SetMatrix(mTransform);
+            m_aoModels[i][j]->SetVisible(1);
+            m_aoModels[i][j]->SetOpacity(0.0f);
         }
     }
 }
@@ -161,8 +161,8 @@ void TUnk7F1DDAA8Aim::Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
         if (m_fUnk70 <= 0.0f) {
             m_iUnk6C = 0;
             for (TINT i = 0; i < 3; i++) {
-                m_aoModels[i][0]->Unk7F05C010(0);
-                m_aoModels[i][1]->Unk7F05C010(0);
+                m_aoModels[i][0]->SetVisible(0);
+                m_aoModels[i][1]->SetVisible(0);
             }
             return;
         }
@@ -174,8 +174,8 @@ void TUnk7F1DDAA8Aim::Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
     case 1: {
         TFLOAT fFade = 1.0f - m_fUnk70 * 4.0f;
         for (TINT i = 0; i < m_iCount; i++) {
-            m_aoModels[i][0]->Unk7F05C5A0(fFade);
-            m_aoModels[i][1]->Unk7F05C5A0(fFade);
+            m_aoModels[i][0]->SetOpacity(fFade);
+            m_aoModels[i][1]->SetOpacity(fFade);
         }
         break;
     }
@@ -185,8 +185,8 @@ void TUnk7F1DDAA8Aim::Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
     default: {
         TFLOAT fFade = m_fUnk70 * 4.0f;
         for (TINT i = 0; i < m_iCount; i++) {
-            m_aoModels[i][0]->Unk7F05C5A0(fFade);
-            m_aoModels[i][1]->Unk7F05C5A0(fFade);
+            m_aoModels[i][0]->SetOpacity(fFade);
+            m_aoModels[i][1]->SetOpacity(fFade);
         }
         break;
     }
@@ -219,9 +219,9 @@ void TUnk7F1DDAA8Aim::Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
         TUnk7F1F6E64 *pValue = m_aoValues;
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetUnk20(vScale);
-            m_aoModels[i][j]->Unk7F05D584(vDirection);
-            m_aoModels[i][j]->Unk7F05BEC0(vPosition);
-            m_aoModels[i][j]->Unk7F05CFAC(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
+            m_aoModels[i][j]->SetBillboardUp(vDirection);
+            m_aoModels[i][j]->SetPosition(vPosition);
+            m_aoModels[i][j]->SetFXMeshValues(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
             pValue++;
         }
     }
@@ -231,7 +231,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DE964()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         for (TINT j = 0; j < 2; j++)
-            m_aoModels[i][j]->Unk7F05D8B4();
+            m_aoModels[i][j]->UpdateBillboard();
     }
 }
 

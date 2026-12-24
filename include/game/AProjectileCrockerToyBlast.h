@@ -26,9 +26,9 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
-    void Unk7F171D3C(const TVector4 &a_rTarget);
-    void Unk7F171DA8(TFLOAT a_fDeltaTime);
-    void Unk7F171E5C();
+    void LaunchAt(const TVector4 &a_rTarget);
+    void UpdateBlast(TFLOAT a_fDeltaTime);
+    void HitCharactersInBlast();
 
     TINT m_iUnk40;           // 0x40: 0 before launch, 1 in flight, 2 on impact
     ANTWorldEntity *m_pUnk44; // 0x44: the owner, set by ACrocker

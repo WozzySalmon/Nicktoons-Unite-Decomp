@@ -69,7 +69,7 @@ void AHardDeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUn
 void AHardDeathZone::Tick(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntity::Tick(a_fDeltaTime);
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 0) {
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 0) {
         if (lbl_80195C18 == 0)
             RemovePlayers();
         return;

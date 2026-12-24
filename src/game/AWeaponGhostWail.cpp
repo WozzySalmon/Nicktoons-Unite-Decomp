@@ -80,7 +80,7 @@ void AWeaponGhostWail::Unk7F194370()
 
 void AWeaponGhostWail::Unk7F18BA14(void *a_pEntity)
 {
-    m_iHeadBone = ((APlayerEntity *)a_pEntity)->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_head", TNULL));
+    m_iHeadBone = ((APlayerEntity *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("c_head", TNULL));
     m_pEntity = a_pEntity;
 }
 
@@ -97,7 +97,7 @@ void AWeaponGhostWail::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 TMatrix44 oMatrix;
                 {
                     TRef<AModelInstance> ref = ((APlayerEntity *)m_pEntity)->m_pAnimD0->GetModelRef();
-                    ref->Unk7F05C25C(m_iHeadBone, oMatrix);
+                    ref->GetBoneMatrix(m_iHeadBone, oMatrix);
                 }
                 oMatrix.Unk7F293218(-lbl_801984CC);
                 const TVector4 &rPosition = oMatrix.GetTranslation();
@@ -111,7 +111,7 @@ void AWeaponGhostWail::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                     0xE, rPosition,
                     oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * (iUpgraded == 0 ? s_afSpeed[i] : s_afSpeedUpgraded[i]));
                 if (pWail) {
-                    pWail->Unk7F185CA8(s_afUnk168[i], (ANTWorldEntity *)m_pEntity, s_afUnk170[i], oMatrix,
+                    pWail->SetUp(s_afUnk168[i], (ANTWorldEntity *)m_pEntity, s_afUnk170[i], oMatrix,
                                        s_afUnk178[i], pKeys->fUnk1, pKeys->fTime1, pKeys->fUnk2,
                                        pKeys->fTime2, s_afUnk180[i], iUpgraded);
                     Unk7F18B8E0(1, 2, 2);

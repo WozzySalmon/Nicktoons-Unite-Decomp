@@ -235,7 +235,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
         m_fUnk2A8 = TUnk7F14BA28::ms_pSingleton->Unk7F14BEE8(6);
     {
         TRef<AModelInstance> oModel3(m_pAnimD0->GetModelRef());
-        m_iUnk2C0 = oModel3->Unk7F05C16C(TString8("c_spine"));
+        m_iUnk2C0 = oModel3->FindBone(TString8("c_spine"));
     }
     {
         TRef<AModelInstance> oModel4(m_pAnimD0->GetModelRef());
@@ -849,7 +849,7 @@ void ANTCharEntity::UpdateFacing(TFLOAT a_fDeltaTime)
             m_fUnk234 = 0.0f;
     }
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-    oModel->Unk7F05BD54(m_vTranslation, GetFacing());
+    oModel->SetPositionAndDirection(m_vTranslation, GetFacing());
 }
 
 // The animation of a move (a_iMove 20, 22 or 23): one set unless the motor's
@@ -1094,7 +1094,7 @@ TBOOL ANTCharEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     m_iNumParticles = 0;
     if (a_iUnk1 != 0) {
         if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
-            m_pUnk2C = ASSeqController::ms_pSingleton->Unk7F23BF28();
+            m_pUnk2C = ASSeqController::ms_pSingleton->TakeSlot();
             if (IsVisible())
                 m_ucUnkB8 |= 8;
             else
@@ -1124,14 +1124,14 @@ TBOOL ANTCharEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
             i++;
         }
-        if (!ASSeqController::ms_pSingleton->Unk7F23B050(a_iUnk3, 0)) {
+        if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
             SetMatrix(m_pUnk2C->m_oUnk10);
             TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->Unk25(vDirection);
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05BD54(m_vTranslation, GetFacing());
+            oModel->SetPositionAndDirection(m_vTranslation, GetFacing());
         }
         m_pAnimD0->KillAllAnimations();
         SetState(2, -1.0f);
@@ -1139,7 +1139,7 @@ TBOOL ANTCharEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         m_oComponents.GetNavigator()->Stop(1);
         SetVisible(TestUnkB8(8));
         m_iUnk24 = m_pUnk2C->m_iUnk54;
-        ASSeqController::ms_pSingleton->Unk7F23BF64(m_pUnk2C);
+        ASSeqController::ms_pSingleton->FreeSlot(m_pUnk2C);
         return TTRUE;
     }
     return TFALSE;
@@ -1629,7 +1629,7 @@ void ANTCharEntity::Unk7F07F95C(TVector4 &a_rOut)
     }
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iUnk2C0, oMatrix);
+        oModel->GetBoneMatrix(m_iUnk2C0, oMatrix);
     }
     a_rOut = oMatrix.GetTranslation();
 }

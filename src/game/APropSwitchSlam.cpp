@@ -62,7 +62,7 @@ void APropSwitchSlam::PostCreate()
     m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    if (m_pUnk190->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
+    if (m_pUnk190->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk190);
     } else {
         if (m_pUnk190)

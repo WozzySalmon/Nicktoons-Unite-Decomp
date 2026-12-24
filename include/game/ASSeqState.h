@@ -42,13 +42,13 @@ public:
     virtual void OnDeactivate();
 
     // Resets the four letterbox text slots (called when the sequence skips).
-    void Unk7F23D43C();
+    void ClearTextSlots();
     void Unk7F23E46C(TINT a_iMode);
     // Adds a character's portrait and the chapter title to the letterbox.
-    void Unk7F23E474(TINT a_iCharacter, TINT a_iUnk);
-    static T2GUITextureSection *Unk7F23E918(TINT a_iCharacter);
-    const TCHAR *Unk7F23EC34(TINT a_iCharacter);
-    void Unk7F23EE44(TINT a_iValue);
+    void AddCharacter(TINT a_iCharacter, TINT a_iUnk);
+    static T2GUITextureSection *GetPortrait(TINT a_iCharacter);
+    const TCHAR *GetPortraitFile(TINT a_iCharacter);
+    void SetVibrationDisabled(TINT a_iValue);
 
     virtual TINT Unk23();
 

@@ -23,12 +23,12 @@ public:
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2) = 0; // slot 43: pure in APropDoor
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
-    void Unk7F13F93C();
-    void Unk7F13F9B4();
-    void Unk7F13FA20();
-    void Unk7F13FA54(const TPString8 &a_rName); // fn_7F1404B4 passes a pooled string
-    void Unk7F13FB1C();
-    void Unk7F13FE44();
+    void Open();
+    void Close();
+    void CloseAtOnce();
+    void PlayDoorAnimation(const TPString8 &a_rName); // fn_7F1404B4 passes a pooled string
+    void FinishDoorAnimation();
+    void CreateAnimations();
     TFLOAT UnkStripped1() TSTRIPPED;
     TFLOAT UnkStripped2() TSTRIPPED;
 

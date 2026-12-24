@@ -106,7 +106,7 @@ join:
     SetOverlayAlpha(m_fAlpha);
 }
 
-TBOOL ASSeqFade::Unk7F23CDAC() const
+TBOOL ASSeqFade::IsFadedOut() const
 {
     if (m_fTime == m_fDuration && m_fAlpha == 1.0f) return TTRUE;
     return TFALSE;

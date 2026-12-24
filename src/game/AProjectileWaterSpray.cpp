@@ -100,7 +100,7 @@ void AProjectileWaterSpray::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rU
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 }
 
 void AProjectileWaterSpray::Unk06()
@@ -119,7 +119,7 @@ void AProjectileWaterSpray::Unk07()
     Unk06();
 }
 
-void AProjectileWaterSpray::Unk7F18AB18(AParticle *a_pParticle, void *a_pEntity,
+void AProjectileWaterSpray::SetUp(AParticle *a_pParticle, void *a_pEntity,
                                        TINT a_iType, TINT a_iUnk64, const TVector4 &a_rVec, TFLOAT a_fUnk44)
 {
     m_pUnk40 = (TUnk7F063540Source *)a_pEntity;

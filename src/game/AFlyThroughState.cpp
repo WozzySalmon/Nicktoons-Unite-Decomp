@@ -62,7 +62,7 @@ void AFlyThroughState::OnRemoval()
     TUnk80195AE0::ms_pSingleton->Unk7F0C47C0(0);
     TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(&m_Hud);
     AGameState::OnRemoval();
-    m_pTrigger->Unk7F151B80();
+    m_pTrigger->TriggerEndTarget();
     m_HUDParams.SetFlags(m_iUnkC4);
     Unk7F1C83C0(0);
 }

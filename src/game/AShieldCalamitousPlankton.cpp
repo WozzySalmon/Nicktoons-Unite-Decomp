@@ -37,15 +37,15 @@ AShieldCalamitousPlankton::~AShieldCalamitousPlankton()
     } while (--i);
 }
 
-void AShieldCalamitousPlankton::Unk7F1ECAC4()
+void AShieldCalamitousPlankton::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     m_pUnk20->m_iUnk38 = 0x80;
 }
 
-void AShieldCalamitousPlankton::Unk7F1ECBF8()
+void AShieldCalamitousPlankton::Lower()
 {
-    AShield::Unk7F1ECBF8();
+    AShield::Lower();
 }
 
 void AShieldCalamitousPlankton::Tick(TFLOAT a_fDeltaTime)
@@ -69,9 +69,9 @@ void AShieldCalamitousPlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector
     const TClass *pClass = &ACalamitous::ms_oClass;
     if (((TObject *)a_pUnk)->GetClass()->IsA(pClass))
         return;
-    if (Unk7F1ED224(a_pUnk))
+    if (HasEffectFor(a_pUnk))
         return;
-    TUnk7F1ED53C *p = Unk7F1ED1F8();
+    TUnk7F1ED53C *p = FindFreeEffect();
     if (!p)
         return;
     TVector4 v = m_vTranslation;

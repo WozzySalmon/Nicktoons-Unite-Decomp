@@ -158,10 +158,10 @@ void TUnk7F1CAEC0::Unk7F1CB490(TINT a_iOn)
         TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
         pMusic->m_iUnk44 = 0;
-        pSound->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 1);
+        pSound->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 1);
     } else {
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
-        pSound->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);
+        pSound->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);
         TUnk80195710::ms_pSingleton->m_iUnk44 = 1;
     }
 }
@@ -169,13 +169,13 @@ void TUnk7F1CAEC0::Unk7F1CB490(TINT a_iOn)
 void TUnk7F1CAEC0::Unk7F1CB594(TINT a_iOn)
 {
     if (a_iOn == 1) {
-        ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 1);
-        ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"), 1);
-        ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"), 1);
+        ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 1);
+        ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"), 1);
+        ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"), 1);
     } else {
-        ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 0);
-        ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"), 0);
-        ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"), 0);
+        ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 0);
+        ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"), 0);
+        ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"), 0);
     }
 }
 

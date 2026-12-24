@@ -50,7 +50,7 @@ AEnemyTrigger::~AEnemyTrigger()
 
 void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 0)
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 0)
         return;
 
     TINT iState = m_iUnk100;
@@ -207,7 +207,7 @@ void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
         pDesc->Unk7F069ED8((const char *&)oEntry.m_pUnk40, "NextWaypoint");
 
         if (szPickupType != TNULL) {
-            oEntry.m_ucUnk32 = (TINT8)Unk7F16C240(Unk7F16C368(szPickupType));
+            oEntry.m_ucUnk32 = (TINT8)PickRandomPickup(GetPickupKind(szPickupType));
         }
         m_iUnk110++;
         m_oWaves.PushBack(oEntry);

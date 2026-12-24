@@ -125,13 +125,13 @@ void APropShrinkable::Tick(TFLOAT a_fDeltaTime)
         if (m_iUnk180 == 0) {
             m_fUnk164 -= a_fDeltaTime;
             if (m_fUnk164 <= 0.0f) {
-                if (Unk7F16BDA4() != 0) {
+                if (HasRoomToGrow() != 0) {
                     m_iUnk160 = 2;
                     m_pUnk20 = m_pUnk144;
                     m_oUnk110.m_iUnk20 = 0;
                     m_oUnkD0.m_iUnk20 = 1;
                     AWorldPropStatic::SetHalfSize(m_vUnk150);
-                    ASoundManager::ms_pSingleton->Unk7F03CE84(0x49, m_vTranslation.AsVector3(), -1.0f);
+                    ASoundManager::ms_pSingleton->PlayCue3D(0x49, m_vTranslation.AsVector3(), -1.0f);
                 } else {
                     m_fUnk164 = 0.5f;
                 }
@@ -152,7 +152,7 @@ void APropShrinkable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_fUnk164 = m_fUnk168;
             m_iUnk160 = 1;
             m_pUnk20 = pFilter;
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x48, m_vTranslation.AsVector3(), -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(0x48, m_vTranslation.AsVector3(), -1.0f);
             m_fUnk184 = 0.0f;
         }
         break;
@@ -171,7 +171,7 @@ void APropShrinkable::SetPosition(const TVector4 &a_rcPosition)
     m_pFilter->m_vUnk10 = m_vTranslation;
 }
 
-TBOOL APropShrinkable::Unk7F16BDA4()
+TBOOL APropShrinkable::HasRoomToGrow()
 {
     TVector4 vStart = m_vTranslation;
     vStart.y -= m_vUnk150.y;

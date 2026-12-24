@@ -23,7 +23,7 @@ TUnk7F1F8024::TUnk7F1F8024()
         TString8 oName("fx_walkershieldflame", 0);
         m_pModel = pManager->Unk7F05F25C(oName);
     }
-    m_pModel->Unk7F05C808();
+    m_pModel->SetBlendModeAlpha();
     lbl_800B82A8[0] = 0xFF0000FF;
     lbl_800B82A8[1] = 0x00FF00FF;
     lbl_800B82A8[2] = 0x0000FFFF;
@@ -46,17 +46,17 @@ void TUnk7F1F8024::Set(TINT a_iIndex, TFLOAT a_fValue)
 
 void TUnk7F1F8024::Unk7F1F8244(TINT a_iUnk)
 {
-    m_pModel->Unk7F05C010(a_iUnk);
+    m_pModel->SetVisible(a_iUnk);
 }
 
 void TUnk7F1F8024::Unk7F1F8268(const TMatrix44 &a_rMatrix)
 {
-    m_pModel->Unk7F05BBDC(a_rMatrix);
+    m_pModel->SetMatrix(a_rMatrix);
 }
 
 void TUnk7F1F8024::Unk7F1F828C(const TVector4 &a_rPosition)
 {
-    m_pModel->Unk7F05BEC0(a_rPosition);
+    m_pModel->SetPosition(a_rPosition);
 }
 
 void TUnk7F1F8024::Unk7F1F82B0(TFLOAT a_fFirst, TFLOAT a_fSecond)
@@ -72,5 +72,5 @@ void TUnk7F1F8024::Unk7F1F82B0(TFLOAT a_fFirst, TFLOAT a_fSecond)
         fAlpha = fTime * 3.0303030014f;
     else
         fAlpha = 1.0f - (fTime - 0.33f) * 5.8823533058f;
-    m_pModel->Unk7F05C5A0(a_fSecond * fAlpha);
+    m_pModel->SetOpacity(a_fSecond * fAlpha);
 }

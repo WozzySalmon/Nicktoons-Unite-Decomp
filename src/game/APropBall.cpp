@@ -25,8 +25,8 @@ APropBall::APropBall()
 {
     TVector4 v(0.2f, 0.2f, 0.2f, 1.0f);
     SetHalfSize(v);
-    Unk7F1246DC(g_strUnk80196BE4);
-    Unk7F1244CC();
+    CreateModel(g_strUnk80196BE4);
+    CreateCollision();
 }
 
 APropBall::~APropBall()
@@ -48,7 +48,7 @@ void APropBall::Tick(TFLOAT a_fDeltaTime)
     APropPickupable::Tick(a_fDeltaTime);
 }
 
-void APropBall::Unk7F1244CC()
+void APropBall::CreateCollision()
 {
     if (!m_pUnk20) {
         m_pUnk20 = new ACollisionObject((ACameraCollisionEdge *)(TObject *)this, lbl_80197CFC);
@@ -63,7 +63,7 @@ void APropBall::Unk7F1244CC()
     }
 }
 
-void APropBall::Unk7F1246DC(TPString8 &a_rName)
+void APropBall::CreateModel(TPString8 &a_rName)
 {
     TUnk80195678 *pTable = lbl_80195678;
     void *pFound = pTable->Unk7F021938(&a_rName);
@@ -72,7 +72,7 @@ void APropBall::Unk7F1246DC(TPString8 &a_rName)
     else
         m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F02149C(pFound, m_iUnk254, 0);
     Unk7F086BE0(m_pAnimD0);
-    m_pAnimD0->GetModelRef()->Unk7F05C808();
+    m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
 }
 
 void APropBall::SetVisible(TINT a_iUnk)

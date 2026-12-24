@@ -160,13 +160,13 @@ void ASandy::PostCreate()
 
 void ASandy::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk2E4 == 0 && ASSeqController::ms_pSingleton->Unk7F23AC40() == 0) {
+    if (m_iUnk2E4 == 0 && ASSeqController::ms_pSingleton->IsPlaying() == 0) {
         m_iUnk2E4 = 1;
         Unk7F0A9800();
     }
     if (m_pUnk2F0 != TNULL) {
         TBOOL bFlag = 0;
-        if (ASSeqController::ms_pSingleton->Unk7F23AC40() == 0) {
+        if (ASSeqController::ms_pSingleton->IsPlaying() == 0) {
             if (IsVisible() != 0 && m_iUnk2F4 != 0)
                 bFlag = 1;
         }
@@ -187,7 +187,7 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
     m_pUnk300->Unk7F1E621C(a_fDeltaTime);
 
     if (GetState() == 0x6C ||
-        (GetState() == 2 && ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)) {
+        (GetState() == 2 && ASSeqController::ms_pSingleton->IsPlaying() == 0)) {
         TVector4 vDiff = TUnk80195D14::ms_pSingleton->Unk7F1C7134() - GetTranslation();
         vDiff.NormaliseXZ();
         m_oComponents.m_pMotor->Unk25(vDiff);
@@ -234,7 +234,7 @@ void ASandy::PlayStateAnimation(TINT a_iUnk)
 void ASandy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 0x6C ||
-        (GetState() == 2 && ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)) {
+        (GetState() == 2 && ASSeqController::ms_pSingleton->IsPlaying() == 0)) {
         if (m_fUnk304 < 0.0f && Unk7F0A946C() != 0 &&
             static_cast<ASandyBehaviourEscort *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->Unk7F0B5594() == 0 &&
             m_iUnk308 == 0) {
@@ -285,7 +285,7 @@ void ASandy::OnDeath()
     ((ANickToonsWorldState *)TUnk80195958::ms_pSingleton)->Unk7F06E538(TUnk801956A0::ms_pSingleton->Unk7F0279E0());
 }
 
-TBOOL ASandy::Unk7F0A95A0()
+TBOOL ASandy::IsPlayingFollowMe()
 {
     return m_pAnimD0->IsPlayingAnimation(s_strFollowMe.m_oString);
 }

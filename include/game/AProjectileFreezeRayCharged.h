@@ -31,9 +31,9 @@ public:
     virtual void Unk07();
 
     // Sets the entity the charge belongs to and starts charging (fn_7F183518).
-    void Unk7F183518(TUnk7F183518 *a_pUnk);
-    void Unk7F18355C(TFLOAT a_fDeltaTime);
-    void Unk7F1836C0(TFLOAT a_fDeltaTime);
+    void StartCharging(TUnk7F183518 *a_pUnk);
+    void UpdateCrystal(TFLOAT a_fDeltaTime);
+    void UpdateFlight(TFLOAT a_fDeltaTime);
 
     // 0x40: the two "fx_snowflake" models (an array: the constructor builds
     // and sets them up in loops).

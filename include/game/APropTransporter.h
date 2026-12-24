@@ -8,7 +8,7 @@
 // A world entity (0x100 bytes, alignment 16) that moves the first entity in
 // its ATriggerUtil list to a destination point: slot 34 reads the property
 // "DestinationPoint", slot 43 resolves its pooled name into that entity and
-// calls the local helper Unk7F13A280. vtdiff.py lbl_80079240 against
+// calls the local helper MoveEntityTo. vtdiff.py lbl_80079240 against
 // lbl_80054DD8 gives the three overrides of slots 1, 34 and 43; the shared
 // ATriggerUtil base is at 0xD0 (its vtable pointer at 0xD4).
 class APropTransporter : public ANTWorldEntity, public ATriggerUtil {
@@ -21,7 +21,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    static TBOOL Unk7F13A280(ANTWorldEntity *a_pEntity, TVector4 *a_pUnk);
+    static TBOOL MoveEntityTo(ANTWorldEntity *a_pEntity, TVector4 *a_pUnk);
 
     // Stand-in for a function the original linker removed: its only
     // constant, -1.0f, stayed in .rodata before the vtables.

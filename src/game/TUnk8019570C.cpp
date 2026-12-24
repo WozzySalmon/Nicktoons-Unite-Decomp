@@ -30,7 +30,7 @@ void TUnk8019570C::Unk7F0397A4(const TCHAR **a_ppNames, TINT a_iCount)
         ASoundBank *pBank = ASoundBank::Find(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_ppNames[i]));
         if (pBank) {
             if (pBank->LoadSounds() == 0)
-                ASoundManager::ms_pSingleton->Unk7F03E3F4(pBank);
+                ASoundManager::ms_pSingleton->UpdateSampleFrequencies(pBank);
             Unk7F039960(pBank, 1);
         }
     }
@@ -42,7 +42,7 @@ void TUnk8019570C::Unk7F039884(const TCHAR **a_ppNames, TINT a_iCount)
         ASoundBank *pBank = ASoundBank::Find(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_ppNames[i]));
         if (pBank) {
             if (pBank->LoadSounds() == 0)
-                ASoundManager::ms_pSingleton->Unk7F03E3F4(pBank);
+                ASoundManager::ms_pSingleton->UpdateSampleFrequencies(pBank);
             Unk7F0399F0(pBank);
         }
     }

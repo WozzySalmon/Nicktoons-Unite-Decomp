@@ -57,8 +57,8 @@ void AModelLoader::Unk7F06095C(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
         TUnkSkinMeshData *pData = static_cast<TUnkSkinMeshData *>(a_pTRB->GetSymbolAddress(szName));
         ASkinMesh *pMesh = pShader->CreateMesh(0);
-        static_cast<ASkinMeshHAL *>(pMesh)->Unk7F04A264(reinterpret_cast<TUnk7F049C5CTex *>(pData));
-        pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
+        static_cast<ASkinMeshHAL *>(pMesh)->Create(reinterpret_cast<TUnk7F049C5CTex *>(pData));
+        pMaterial = GetMaterialWithVariants(pShader, pData->m_szMaterial, apVariants);
         if (pMaterial == TNULL) {
             pMaterial = pShader->CreateMaterial(0);
             static_cast<ASkinMaterial *>(pMaterial)->Create(0);

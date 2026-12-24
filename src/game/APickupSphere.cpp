@@ -44,10 +44,10 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
 
     for (TINT i = 0; i < 2; i++) {
         if (Unk7F0D11F4(0, &m_aUnk180[i])) {
-            m_aUnk180[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+            m_aUnk180[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aUnk180[i]->m_uiUnk14 |= 0x10;
-            m_aUnk180[i]->Unk7F05C010(1);
-            m_aUnk180[i]->Unk7F05C808();
+            m_aUnk180[i]->SetVisible(1);
+            m_aUnk180[i]->SetBlendModeAlpha();
             m_aUnk180[i]->Unk7F05CD80(1);
         }
     }
@@ -75,9 +75,9 @@ void APickupSphere::Activate()
 
     m_iUnk234 = 1;
     APickup2::Activate();
-    m_aUnk180[0]->Unk7F05C010(1);
+    m_aUnk180[0]->SetVisible(1);
     if (Unk7F0D11F4(0, &m_aUnk180[1]))
-        m_aUnk180[1]->Unk7F05C010(1);
+        m_aUnk180[1]->SetVisible(1);
     m_oUnk188.Unk7F1E6CE4();
 
     if ((m_ucUnkB8 & 0x10) != 0) {
@@ -99,7 +99,7 @@ void APickupSphere::Activate()
                 m_oUnk1A0.Unk7F1E8F50(pParticle);
             }
         }
-        Unk7F148C64(0.0f);
+        UpdateSpherePosition(0.0f);
     }
 }
 
@@ -110,11 +110,11 @@ void APickupSphere::Deactivate()
 
     m_iUnk234 = 0;
     APickup2::Deactivate();
-    m_aUnk180[0]->Unk7F05C010(0);
-    m_aUnk180[0]->Unk7F05BEC0(m_vUnk140);
+    m_aUnk180[0]->SetVisible(0);
+    m_aUnk180[0]->SetPosition(m_vUnk140);
     if (Unk7F0D11F4(0, &m_aUnk180[1])) {
-        m_aUnk180[1]->Unk7F05C010(0);
-        m_aUnk180[1]->Unk7F05BEC0(m_vUnk140);
+        m_aUnk180[1]->SetVisible(0);
+        m_aUnk180[1]->SetPosition(m_vUnk140);
     }
     TUnk7F1E8F14 *pObj = &m_oUnk1A0;
     TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
@@ -150,28 +150,28 @@ void APickupSphere::Tick(TFLOAT a_fDeltaTime)
     TVector4 vPos = m_vUnk210;
     vPos.y += m_oUnk188.GetValue();
     APickup2::SetPosition(vPos);
-    Unk7F148C64(a_fDeltaTime);
+    UpdateSpherePosition(a_fDeltaTime);
 
     TMatrix44 mTransform = GetTransform();
     TMatrix44 *pTransform = &mTransform;
     pTransform->Unk7F293218(m_fUnk224 * a_fDeltaTime);
     pTransform->Unk7F2932B8(m_fUnk228 * a_fDeltaTime);
     SetMatrix(*pTransform);
-    m_aUnk180[0]->Unk7F05D520(m_fUnk22C * a_fDeltaTime);
+    m_aUnk180[0]->AddTurn(m_fUnk22C * a_fDeltaTime);
     if (Unk7F0D11F4(0, &m_aUnk180[1]))
-        m_aUnk180[1]->Unk7F05D520(m_fUnk230 * a_fDeltaTime);
+        m_aUnk180[1]->AddTurn(m_fUnk230 * a_fDeltaTime);
 }
 
-void APickupSphere::Unk7F148C64(TFLOAT a_fUnk)
+void APickupSphere::UpdateSpherePosition(TFLOAT a_fUnk)
 {
     TVector4 vPos = m_vTranslation;
     TUnk7F1E8F14 *pObj = &m_oUnk1A0;
     TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
     if (bUnk)
         pObj->Unk7F1E907C(vPos, a_fUnk);
-    m_aUnk180[0]->Unk7F05BEC0(vPos);
+    m_aUnk180[0]->SetPosition(vPos);
     if (Unk7F0D11F4(0, &m_aUnk180[1]))
-        m_aUnk180[1]->Unk7F05BEC0(vPos);
+        m_aUnk180[1]->SetPosition(vPos);
 }
 
 void APickupSphere::SetPosition(const TVector4 &a_rcPosition)
@@ -181,7 +181,7 @@ void APickupSphere::SetPosition(const TVector4 &a_rcPosition)
     TVector4 vPos = m_vUnk210;
     vPos.y += m_oUnk188.m_fUnk8;
     APickup2::SetPosition(vPos);
-    Unk7F148C64(0.0f);
+    UpdateSpherePosition(0.0f);
 }
 
 void APickupSphere::PostCreate()
@@ -219,7 +219,7 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
                 pObj->Unk7F1E8F50(pParticle);
             }
         }
-        Unk7F148C64(0.0f);
+        UpdateSpherePosition(0.0f);
         return;
     }
 
@@ -259,7 +259,7 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
         }
         for (TINT i = 0; i < 2; i++) {
             if (Unk7F0D11F4(0, &m_aUnk180[i]))
-                m_aUnk180[i]->Unk7F05C010(0);
+                m_aUnk180[i]->SetVisible(0);
         }
         return;
     }
@@ -282,11 +282,11 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
                 pObj->Unk7F1E8F50(pParticle);
             }
         }
-        Unk7F148C64(0.0f);
+        UpdateSpherePosition(0.0f);
     }
     for (TINT i = 0; i < 2; i++) {
         if (Unk7F0D11F4(0, &m_aUnk180[i]))
-            m_aUnk180[i]->Unk7F05C010(1);
+            m_aUnk180[i]->SetVisible(1);
     }
 }
 
@@ -296,7 +296,7 @@ void APickupSphere::PreRenderUpdate()
     if ((m_ucUnkB8 & 0x10) != 0) {
         for (TINT i = 0; i < 2; i++) {
             if (Unk7F0D11F4(0, &m_aUnk180[i]))
-                m_aUnk180[i]->Unk7F05D8B4();
+                m_aUnk180[i]->UpdateBillboard();
         }
     }
 }
@@ -306,17 +306,17 @@ void APickupSphere::SetFade(TFLOAT a_fUnk)
     m_oUnkD0.m_fUnk28 = a_fUnk;
     for (TINT i = 0; i < 2; i++) {
         if (Unk7F0D11F4(0, &m_aUnk180[i]))
-            m_aUnk180[i]->Unk7F05C5A0(a_fUnk);
+            m_aUnk180[i]->SetOpacity(a_fUnk);
     }
     m_oUnk1A0.Unk7F1E9388(a_fUnk);
 }
 
-void APickupSphere::Unk7F149230(TFLOAT a_fUnk)
+void APickupSphere::SetRippleFade(TFLOAT a_fUnk)
 {
     m_oUnk1A0.Unk7F1E9388(a_fUnk);
 }
 
-void APickupSphere::Unk7F149254(TFLOAT a_fUnk)
+void APickupSphere::SetMeshFade(TFLOAT a_fUnk)
 {
     m_oUnkD0.m_fUnk28 = a_fUnk;
 }

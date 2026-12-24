@@ -293,7 +293,7 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     ~ASoundVoice();
     // Stops the voice: calls its end callbacks, releases its samples and
     // gives its commands, callbacks and parts back to the manager's pools.
-    void Unk7F03FFC8();
+    void Reset();
 
     // 0x0: the node in its group's list of voices
     TINT m_iUnk8;                 // 0x8, 1 while the voice is in use
@@ -399,33 +399,33 @@ public:
     // TSTRIPPED: inlined everywhere; the original has no copy of its own.
     void Update(TFLOAT a_fDeltaTime) TSTRIPPED;
 
-    TINT Unk7F03CA00(const TPString8 &a_rName);
+    TINT FindSound(const TPString8 &a_rName);
     // Returns the sound handle, or -1 (AFxTorch stores the result).
-    TINT Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume);
+    TINT PlayCue3D(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume);
     // Plays sound a_iSound at a_rcPosition, unless the camera is further away
     // than a_fDistanceSq (squared; -1: always). Returns the voice, or -1.
-    TINT Unk7F03CEBC(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fUnk1, TINT a_iUnk, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq);
-    void Unk7F03D078(TINT a_iSound);
+    TINT PlayCue3DEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fUnk1, TINT a_iUnk, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq);
+    void StopCue(TINT a_iSound);
     // The air blaster changes a playing sound's pitch and reads its step.
     // Plays a sound at a position with an explicit volume (AActor's slot 11).
-    void Unk7F03D92C(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fTime);
+    void SetCuePosition(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fTime);
     ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
                                const TVector3 &a_rcPosition, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
-    void Unk7F03D768(TINT a_iSound, TFLOAT a_fVolume);
-    void Unk7F03D2F4(TINT a_iSound, TFLOAT a_fVolume);
-    TFLOAT Unk7F03D8EC(TINT a_iId);
+    void SetCuePitch(TINT a_iSound, TFLOAT a_fVolume);
+    void SetCueVolume(TINT a_iSound, TFLOAT a_fVolume);
+    TFLOAT GetCuePitch(TINT a_iId);
     // Fades voice a_iVoice out over a_fDuration seconds with volume commands
     // (a_fRate of them a second), then stops it when a_bStop is TTRUE.
     // OpenBarnyard's FadeOutCue does it with a fade object instead.
-    void Unk7F03DA64(TINT a_iVoice, TFLOAT a_fDuration, TBOOL a_bStop, TFLOAT a_fRate);
-    TINT Unk7F040FB4(TINT a_iSound);
+    void FadeOutCue(TINT a_iVoice, TFLOAT a_fDuration, TBOOL a_bStop, TFLOAT a_fRate);
+    TINT PlayMusicLooped(TINT a_iSound);
     // Play music (the three differ in the extra words they pass to fn_7F03CC28).
-    TINT Unk7F040F30(TINT a_iSound);
+    TINT PlayMusic(TINT a_iSound);
     TINT Unk7F041038(TINT a_iSound, TINT a_i1, TINT a_i2);
     void Unk7F040F0C(TINT a_iUnk);
     // Stores a_bOn; when it is 0, sets every one of the 128 sounds' volume
     // (the main menu's first screen calls it with 0).
-    void Unk7F03DCB8(TBOOL a_bOn);
+    void SetMuted(TBOOL a_bOn);
     // TTRUE while voice a_iVoice is paused, has commands waiting or one of
     // its channels plays (a stream's channel counts until it has started).
     // OpenBarnyard's IsCuePlaying.
@@ -433,90 +433,90 @@ public:
     ASoundVoice *GetVoice(TINT a_iVoice) TSTRIPPED;
     // Pauses (1) or unpauses voice a_iVoice; unpausing moves its start time
     // on by the time it was paused and puts it back in the command list.
-    void Unk7F03DD14(TINT a_iVoice, TINT a_bPause);
+    void PauseCue(TINT a_iVoice, TINT a_bPause);
     // Plays front-end sound a_iSound (1: can't, 7: page turn in the level picker).
-    TINT Unk7F03CBE8(TINT a_iSound);
+    TINT PlayCue(TINT a_iSound);
     // The volume of a group of sounds ("InGame": what the movies play at).
-    TFLOAT Unk7F03D688(const TPString8 &a_rName);
+    TFLOAT GetCategoryVolume(const TPString8 &a_rName);
     // Sets a group's volume (by name, adding the group if it is new; or by
     // index) over a_fTime seconds, and reapplies it to the group's voices.
-    void Unk7F03D4A4(const TPString8 &a_rName, TFLOAT a_fVolume, TFLOAT a_fTime);
-    void Unk7F03D5A8(TINT a_iGroup, TFLOAT a_fVolume, TFLOAT a_fTime);
+    void SetCategoryVolume(const TPString8 &a_rName, TFLOAT a_fVolume, TFLOAT a_fTime);
+    void SetCategoryVolume(TINT a_iGroup, TFLOAT a_fVolume, TFLOAT a_fTime);
     // The sound's length in seconds: its first sample's with flag 8, else
     // the sum of its samples' (0 for -1).
-    TFLOAT Unk7F03CAC4(TINT a_iSound);
+    TFLOAT GetSoundLength(TINT a_iSound);
     // Frees one of the 32 sounds made at run time (0x293 to 0x2B2): stops
     // its voice (a_iVoice, -1: none), gives its index back and clears its
     // samples.
-    void Unk7F03CB70(TINT a_iSound, TINT a_iVoice);
+    void FreeRuntimeSound(TINT a_iSound, TINT a_iVoice);
     // Stops every voice that is playing, releasing its samples.
-    void Unk7F03D1EC();
-    TINT Unk7F03E3D0(TINT a_iSound);
+    void StopAllCues();
+    TINT IsCueActive(TINT a_iSound);
     // Called by the sound loader for a bank whose sounds did not load.
     // Reads the sound definitions from the TRB file a_szFile, then adds the
     // "Voice" group; TFALSE when the file does not load.
     TBOOL Load(const TCHAR *a_szFile);
-    void Unk7F03BD28(class TTRB *a_pTRB) __asm__("fn_7F03BD28");
+    void LoadSoundBank(class TTRB *a_pTRB) __asm__("fn_7F03BD28");
     // Sets the frequency of every sample from a_pBank: the bank's frequency
     // times the sample's scale at 0x14.
-    void Unk7F03E3F4(class ASoundBank *a_pBank);
+    void UpdateSampleFrequencies(class ASoundBank *a_pBank);
     // Sets the function that is called with a playing sound's handle and a_pData
     // when the sound ends.
-    void Unk7F03CFA8(TINT a_iSound, TINT a_iFlag, void (*a_pCallback)(void *, TINT, void *), void *a_pData);
-    TINT Unk7F03E370(TINT a_iSound);
+    void SetCueCallback(TINT a_iSound, TINT a_iFlag, void (*a_pCallback)(void *, TINT, void *), void *a_pData);
+    TINT IsCuePaused(TINT a_iSound);
     // Adds/removes a named sound category (called with "InGame" and
     // "Music" by the weapon-upgrade state).
     // Pauses (1) or unpauses (0) the voices of the group named a_rName.
-    void Unk7F03E060(const TPString8 &a_rName, TINT a_bPause);
+    void PauseCategory(const TPString8 &a_rName, TINT a_bPause);
 
     // Plays front-end sound a_iSound with a volume and a pitch (fn_7F03CCBC).
     // Starts sound a_iSound on a free voice (a_i0 1: also notes the time at
     // 0x1C); returns the voice, or -1.
-    TINT Unk7F03CCBC(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fPitch, TINT a_i1, TINT a_i2, TINT a_i3);
+    TINT PlayCueEx(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fPitch, TINT a_i1, TINT a_i2, TINT a_i3);
     // A free voice after the last one handed out, or -1.
-    TINT Unk7F03F2BC();
+    TINT GetFreeCue();
     // Updates the timer and returns the seconds since the last Reset.
-    TFLOAT Unk7F0412B0();
+    TFLOAT GetDelta();
     // Queues the samples a_iStart..a_iEnd - 1 of track a_iTrack on a_pVoice
     // (OpenBarnyard's CreatePlaySoundEvent): flag 8 picks one of them, else
     // each plays (flag 0x10: streamed, 0x80: picked by weight). a_fDelay
     // (-1: none) delays them.
-    void Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags, TFLOAT a_fDelay,
+    void CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags, TFLOAT a_fDelay,
                      TINT a_iUnk) __asm__("fn_7F0404D4");
     // The next sample of a track that plays its samples in turn (modes 1-3)
     // or at random (4-6), remembered in the track's history.
-    TINT Unk7F040A14(ASoundDef *a_pSound, TINT a_iTrack, TUINT32 a_uiFlags, ASoundTrack *a_pTrack,
+    TINT PickNextSample(ASoundDef *a_pSound, TINT a_iTrack, TUINT32 a_uiFlags, ASoundTrack *a_pTrack,
                      TINT a_iStart, TINT a_iEnd) __asm__("fn_7F040A14");
     // Queues sample a_iSample of a_pVoice's sound.
-    void Unk7F040BB8(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,
+    void QueueSample(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,
                      TFLOAT a_fDelay, TINT a_iUnk) __asm__("fn_7F040BB8");
     // The index of a_pSound's sample with the same name as sample a_iIndex
     // of its first sample's bank, or -1.
-    TINT Unk7F0410BC(ASoundDef *a_pSound, TINT a_iIndex) __asm__("fn_7F0410BC");
+    TINT FindSample(ASoundDef *a_pSound, TINT a_iIndex) __asm__("fn_7F0410BC");
     // Sets the music mode (fn_7F03FD24).
-    void Unk7F03FD24(TINT a_iMode);
-    void Unk7F03FD90();
-    TBOOL Unk7F03FC54();
+    void SetSpeakerMode(TINT a_iMode);
+    void ShutdownFMOD();
+    TBOOL InitialiseFMOD();
 
     // The music mode (4: menu music?, 2: ...), 0xAAF24 into the manager.
     TINT GetMusicMode() TSTRIPPED;
 
-    TINT Unk7F03CC28(TINT a_iSound, TSoundExtra a_oExtra);
-    TINT Unk7F03CC8C(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fPitch);
+    TINT PlayCueEx(TINT a_iSound, TSoundExtra a_oExtra);
+    TINT PlayCueEx(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fPitch);
     TBOOL Unk7F03E3B8();
     // Sets sound a_iSound's volume (0 to 1) over a_fTime seconds.
-    void Unk7F03D31C(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime);
+    void SetCueVolume(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime);
     ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample, TFLOAT a_fValue,
                                ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
     // Sets the value of each of a_pVoice's commands of type a_iType.
-    void Unk7F0402B8(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fValue);
+    void SetCommandValues(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fValue);
     // Sets sound a_iSound's pitch over a_fTime seconds.
-    void Unk7F03D790(TINT a_iSound, TFLOAT a_fPitch, TFLOAT a_fTime);
+    void SetCuePitch(TINT a_iSound, TFLOAT a_fPitch, TFLOAT a_fTime);
     // Stops sound a_iSound, fading it out over a_fTime seconds.
-    void Unk7F03D0A0(TINT a_iSound, TFLOAT a_fTime);
+    void StopCue(TINT a_iSound, TFLOAT a_fTime);
     // Picks one of a_pSound's samples a_iStart..a_iEnd - 1 (track a_iTrack)
     // at random, each as likely as its weight.
-    TINT Unk7F040374(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStart, TINT a_iEnd);
+    TINT PickSampleByWeight(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStart, TINT a_iEnd);
     // Removes a_pVoice's commands of type a_iType.
     void CancelCueEvents(ASoundVoice *a_pVoice, TINT a_iType);
     // Make a command for a voice (fn_7F03E650 without a value, fn_7F03E728
@@ -532,21 +532,21 @@ public:
     // Frees a channel: stops every part of the voice whose channel has the
     // lowest FMOD priority (the whole voice when it has no parts) and
     // returns that channel.
-    TINT Unk7F03F0AC();
+    TINT FreeChannel();
     // Command type 0: play a sample on a new part (OpenBarnyard's
     // EventHandler_PlaySound); a track's last sample queues the track's
     // next one.
-    void Unk7F03F370(ASoundCommand *a_pCommand);
+    void EventHandler_PlayAudio(ASoundCommand *a_pCommand);
     // Starts a stream once FMOD has opened it; 1 when it is done with
     // (started or failed), 0 while it is still opening.
     TINT UpdateStreamCue(ASoundStream *a_pStream, TINT a_iChannel);
     // Command type 1: start a streamed part.
-    void Unk7F03F830(ASoundCommand *a_pCommand);
+    void EventHandler_PlayStream(ASoundCommand *a_pCommand);
     void EventHandler_StopAudio(ASoundCommand *a_pCommand);
-    void Unk7F03F9EC(ASoundVoice *a_pVoice, ASoundVoicePart *a_pPart);
-    void Unk7F03FA88(ASoundCommand *a_pCommand);
-    void Unk7F03FB84(ASoundCommand *a_pCommand);
-    void Unk7F03FC14(ASoundCommand *a_pCommand);
+    void StopPart(ASoundVoice *a_pVoice, ASoundVoicePart *a_pPart);
+    void EventHandler_Volume(ASoundCommand *a_pCommand);
+    void EventHandler_Frequency(ASoundCommand *a_pCommand);
+    void EventHandler_Position(ASoundCommand *a_pCommand);
 
     // sdata2 constant used by the sequence sound restart; another unit owns it.
     static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
@@ -556,8 +556,8 @@ public:
 
     // Load and free the TRB file whose "Main" symbol is
     // TUnk80195718::ms_pSingleton.
-    void Unk7F04125C();
-    void Unk7F041288();
+    void LoadSoundData();
+    void UnloadSoundData();
 
     T2DynamicObjectPool<ASoundCommand> m_oCommandPool; // 0x24
     T2DynamicObjectPool<ASoundStream> m_oStreamPool; // 0x3C
@@ -578,7 +578,7 @@ public:
     THPTimer m_oTimer;                  // 0xAAEBC
     TFLOAT m_fTime;                     // 0xAAECC, seconds since the last Reset
     CommandHandlers m_oHandlers;        // 0xAAED0
-    TINT m_iUnkAAF10;                   // 0xAAF10, what Unk7F03DCB8 stores; 1 plays new channels silent
+    TINT m_iUnkAAF10;                   // 0xAAF10, what SetMuted stores; 1 plays new channels silent
     TINT m_iUnkAAF14;                   // 0xAAF14 (1; OpenBarnyard's m_bUseMinHardwareChannels)
     TINT m_iUnkAAF18;                   // 0xAAF18 (32; m_iMinHWChannels)
     TINT m_iUnkAAF1C;                   // 0xAAF1C (32; m_iNumChannels)

@@ -32,14 +32,14 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnCollected(); // slot 72
     virtual void Throw(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74
-    virtual void Unk7F142F50(); // slot 75
+    virtual void EndTrail(); // slot 75
     virtual void Activate(); // slot 77
 
-    void Unk7F147E90();
-    void Unk7F147EC4(TFLOAT a_fDeltaTime);
-    void Unk7F148004();
-    void Unk7F148100();
-    void Unk7F148220();
+    void StartBlink();
+    void UpdateBlink(TFLOAT a_fDeltaTime);
+    void UpdateTrail();
+    void CreateTrail();
+    void DestroyTrail();
 
     TUnk800A6170Effect *m_pUnk180;  // 0x180
     TINT m_iUnk184;           // 0x184

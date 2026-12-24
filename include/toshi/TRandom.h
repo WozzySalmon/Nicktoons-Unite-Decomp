@@ -72,7 +72,7 @@ public:
     }
 
     // a_fMax times a random float in [0, 1): the argument is read before the
-    // random number (AProjectileDoodleBob's Unk7F17CCCC).
+    // random number (AProjectileDoodleBob's AddRandomVelocity).
     TFLOAT GetFloatMax(TFLOAT a_fMax)
     {
         return a_fMax * GetFloat();

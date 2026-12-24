@@ -56,7 +56,7 @@ AProjectileDoodleBob::AProjectileDoodleBob()
         m_pAnim40 = (AAnimatableObject *)pTable->Unk7F02149C(pFound, 0, 0);
     }
     m_pAnim40->SetVisible(0);
-    Unk7F17BCF0();
+    CreateAnimations();
     m_pAnim40->PlayAnimation(lbl_8019709C);
 }
 
@@ -72,7 +72,7 @@ AProjectileDoodleBob::~AProjectileDoodleBob()
     }
 }
 
-void AProjectileDoodleBob::Unk7F17BCF0()
+void AProjectileDoodleBob::CreateAnimations()
 {
     ANamedAnimationSet *pSet;
     {
@@ -82,18 +82,18 @@ void AProjectileDoodleBob::Unk7F17BCF0()
     m_pAnim44 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnim44->Create(&lbl_8019709C, m_pAnim40->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pAnim44->Create(&lbl_8019709C, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim44);
 
     m_pAnim48 = new TUnk7F022F6C(&lbl_80197624);
     oVec.m_iUnk10 = 0;
-    m_pAnim48->Create(&lbl_80196CC0, m_pAnim40->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pAnim48->Create(&lbl_80196CC0, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim48);
 
     m_pAnim4C = new TUnk7F022F6C(&lbl_80197624);
     oVec.m_oVec.y = 0.13f;
     oVec.m_iUnk10 = 0;
-    m_pAnim4C->Create(&lbl_80197144, m_pAnim40->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pAnim4C->Create(&lbl_80197144, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim4C);
 }
 
@@ -109,19 +109,19 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
 
     TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
     if (m_oFlagsB4.IsSet(0) == TTRUE) {
-        Unk7F16C540();
+        ResetLifeTime();
         if (m_pUnk88 == TNULL) {
             m_fUnk54 -= a_fDeltaTime;
             if (m_fUnk54 <= 0.0f) {
                 if (!m_oFlagsB4.IsSet(2)) {
-                    Unk7F17CFA4();
+                    SpawnDoodle();
                     m_oFlagsB4.Set(2, TTRUE);
                 }
             }
         }
         if (m_pAnim40->IsPlayingAnimation(lbl_80197144) == 0 &&
             m_pAnim40->IsAnimationDone(lbl_80197144) == 1) {
-            Unk7F17C86C();
+            HideModel();
         }
         if (m_pUnk88) {
             if (m_oFlagsB4.IsSet(4) == TTRUE) {
@@ -137,23 +137,23 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         }
     } else {
         if (m_oFlagsB4.IsSet(6) == TTRUE) {
-            Unk7F17DA14(a_fDeltaTime);
+            ApplyGravity(a_fDeltaTime);
         } else {
-            Unk7F17CF94(m_vUnk20, pInner->m_fUnk2C, a_fDeltaTime);
+            AddGravity(m_vUnk20, pInner->m_fUnk2C, a_fDeltaTime);
             TVector4 vDirection = m_vUnk60;
             vDirection.RotateY(m_fUnk80);
-            Unk7F17CC1C(m_vUnk20, vDirection, pInner->m_fUnk30, a_fDeltaTime);
-            Unk7F17CCCC(m_vUnk20, pInner->m_fUnk34, a_fDeltaTime);
+            AddForwardVelocity(m_vUnk20, vDirection, pInner->m_fUnk30, a_fDeltaTime);
+            AddRandomVelocity(m_vUnk20, pInner->m_fUnk34, a_fDeltaTime);
             m_fUnkB0 += a_fDeltaTime;
             if (m_fUnkB0 > 0.2f) {
                 m_fUnkB0 = 0.0f;
-                if (Unk7F17D104(m_vUnkA0, pInner->m_fUnk3C))
+                if (FindSwitchBelow(m_vUnkA0, pInner->m_fUnk3C))
                     m_oFlagsB4.Set(3, TTRUE);
                 else
                     m_oFlagsB4.Set(3, TFALSE);
             }
             if (m_oFlagsB4.IsSet(3) == TTRUE && m_vUnk20.y > -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk98)
-                Unk7F17D00C(m_vUnk20, m_vUnkA0);
+                AimVelocityAt(m_vUnk20, m_vUnkA0);
         }
 
         TVector4 vPrev = m_vUnk10;
@@ -164,7 +164,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-            oModel->Unk7F05BDBC(oMatrix);
+            oModel->GetMatrix(oMatrix);
         }
         oMatrix.SetTranslation(m_vUnk10);
         if (vDirection.y > 0.0f) {
@@ -176,7 +176,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         }
         {
             TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-            oModel->Unk7F05BBDC(oMatrix);
+            oModel->SetMatrix(oMatrix);
         }
 
         TFLOAT fDistance = TVector4::Distance(vPrev, m_vUnk10);
@@ -189,7 +189,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
             if (pHit->m_iUnk3C == 0 || pHit->m_pUnk34->IsA(&APropSwitchPressure::ms_oClass)) {
                 if (m_oFlagsB4.IsSet(6) == TTRUE) {
                     m_oFlagsB4.Set(6, TFALSE);
-                    Unk7F17D768();
+                    StartUnfold();
                 }
                 m_vUnk20.Negate3();
                 AProjectile::Unk03(a_fDeltaTime);
@@ -200,7 +200,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
                 vRotated.y = 0.0f;
                 m_vUnk20.x = 0.0f;
                 m_vUnk20.z = 0.0f;
-                Unk7F17CC1C(m_vUnk20, vRotated, pInner->m_fUnk40, a_fDeltaTime);
+                AddForwardVelocity(m_vUnk20, vRotated, pInner->m_fUnk40, a_fDeltaTime);
                 m_oFlagsB4.Set(6, TTRUE);
                 return;
             }
@@ -210,10 +210,10 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileDoodleBob::Unk7F17C86C()
+void AProjectileDoodleBob::HideModel()
 {
     TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-    oModel->Unk7F05C010(0);
+    oModel->SetVisible(0);
 }
 
 void AProjectileDoodleBob::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
@@ -223,15 +223,15 @@ void AProjectileDoodleBob::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_oFlagsB4.Set(1, TFALSE);
     {
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-        oModel->Unk7F05C010(1);
+        oModel->SetVisible(1);
     }
     m_pAnim40->PlayAnimation(lbl_8019709C);
     m_iUnk84 = 1;
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
-    m_oFlagsB4.Set(3, Unk7F17D104(m_vUnkA0, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C));
+    ResetLifeTime();
+    m_oFlagsB4.Set(3, FindSwitchBelow(m_vUnkA0, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C));
     m_oFlagsB4.Set(4, TFALSE);
     m_oFlagsB4.Set(5, TFALSE);
     m_oFlagsB4.Set(6, TFALSE);
@@ -243,7 +243,7 @@ void AProjectileDoodleBob::Unk06()
     m_oFlagsB4.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-        oModel->Unk7F05C010(0);
+        oModel->SetVisible(0);
     }
     if (m_pUnk88)
         TUnk7F12AB84::ms_pSingleton->Unk7F12AD24(m_pUnk88);
@@ -251,7 +251,7 @@ void AProjectileDoodleBob::Unk06()
     AProjectile::Unk06();
 }
 
-void AProjectileDoodleBob::Unk7F17CC1C(TVector4 &a_rVelocity, const TVector4 &a_rcDirection, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime)
+void AProjectileDoodleBob::AddForwardVelocity(TVector4 &a_rVelocity, const TVector4 &a_rcDirection, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime)
 {
     TVector4 v(a_rcDirection.x, 0.0f, a_rcDirection.z, 1.0f);
     v.Normalise();
@@ -259,7 +259,7 @@ void AProjectileDoodleBob::Unk7F17CC1C(TVector4 &a_rVelocity, const TVector4 &a_
     a_rVelocity.Add(v);
 }
 
-void AProjectileDoodleBob::Unk7F17CCCC(TVector4 &a_rVelocity, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime)
+void AProjectileDoodleBob::AddRandomVelocity(TVector4 &a_rVelocity, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime)
 {
     TFLOAT fAngle = a_fUnk1;
     fAngle += ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-0.1f, 0.1f);
@@ -271,12 +271,12 @@ void AProjectileDoodleBob::Unk7F17CCCC(TVector4 &a_rVelocity, TFLOAT a_fUnk1, TF
     a_rVelocity += v;
 }
 
-void AProjectileDoodleBob::Unk7F17CF94(TVector4 &a_rVelocity, TFLOAT a_fAcceleration, TFLOAT a_fDeltaTime)
+void AProjectileDoodleBob::AddGravity(TVector4 &a_rVelocity, TFLOAT a_fAcceleration, TFLOAT a_fDeltaTime)
 {
     a_rVelocity.y += a_fAcceleration * a_fDeltaTime;
 }
 
-void AProjectileDoodleBob::Unk7F17CFA4()
+void AProjectileDoodleBob::SpawnDoodle()
 {
     m_pUnk88 = TUnk7F12AB84::ms_pSingleton->Unk7F12ACFC();
     m_pUnk88->m_pOwner = this;
@@ -285,7 +285,7 @@ void AProjectileDoodleBob::Unk7F17CFA4()
     m_pUnk88->Unk7F12AA50(m_oFlagsB4.IsSet(5));
 }
 
-void AProjectileDoodleBob::Unk7F17D00C(TVector4 &a_rVelocity, const TVector4 &a_rcTarget)
+void AProjectileDoodleBob::AimVelocityAt(TVector4 &a_rVelocity, const TVector4 &a_rcTarget)
 {
     TFLOAT fMagnitude = a_rVelocity.Magnitude();
     const TVector4 &rcPos = m_vUnk10;
@@ -298,7 +298,7 @@ void AProjectileDoodleBob::Unk7F17D00C(TVector4 &a_rVelocity, const TVector4 &a_
 // the projectile are copied into an array, the switches among them below
 // it go into a list, and the one most in line with the flight wins.
 // a_fUnk is not read (the radius is read from the tuning again).
-TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
+TBOOL AProjectileDoodleBob::FindSwitchBelow(TVector4 &a_rOut, TFLOAT a_fUnk)
 {
     TUINT32 iCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C,
@@ -321,7 +321,7 @@ TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
         }
     }
 
-    ANTWorldEntity *pBest = Unk7F17D584(&oVector);
+    ANTWorldEntity *pBest = PickMostInLine(&oVector);
     oVector.Clear();
     if (pBest && pBest->IsA(&APropSwitchPressure::ms_oClass) == TTRUE) {
         a_rOut = pBest->GetTranslation() + TVector4(0.0f, -pBest->GetHalfSize()->y, 0.0f, 1.0f);
@@ -338,7 +338,7 @@ static inline void GetProjectileDirection(const AProjectile &a_rcProjectile, TVe
     a_rOut = a_rcProjectile.m_vUnk20;
 }
 
-ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity *> *a_pVector)
+ANTWorldEntity *AProjectileDoodleBob::PickMostInLine(T2DynamicVector<ANTWorldEntity *> *a_pVector)
 {
     TFLOAT fBestAngle = 3.402823466e38f;
     ANTWorldEntity *pBest = TNULL;
@@ -361,7 +361,7 @@ ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity
     return TNULL;
 }
 
-void AProjectileDoodleBob::Unk7F17D768()
+void AProjectileDoodleBob::StartUnfold()
 {
     m_oFlagsB4.Set(0, TTRUE);
     TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
@@ -371,7 +371,7 @@ void AProjectileDoodleBob::Unk7F17D768()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-        oModel->Unk7F05BDBC(oMatrix);
+        oModel->GetMatrix(oMatrix);
     }
     oMatrix.Identity();
     oMatrix.SetTranslation(m_vUnk90);
@@ -384,10 +384,10 @@ void AProjectileDoodleBob::Unk7F17D768()
     oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     {
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
-        oModel->Unk7F05BBDC(oMatrix);
+        oModel->SetMatrix(oMatrix);
     }
     m_vUnk20 = TVector4::VEC_ZERO;
-    Unk7F16C540();
+    ResetLifeTime();
 }
 
 void AProjectileDoodleBob::Unk7F17D9FC()
@@ -395,10 +395,10 @@ void AProjectileDoodleBob::Unk7F17D9FC()
     m_oFlagsB4.Set(4, TTRUE);
 }
 
-void AProjectileDoodleBob::Unk7F17DA14(TFLOAT a_fDeltaTime)
+void AProjectileDoodleBob::ApplyGravity(TFLOAT a_fDeltaTime)
 {
     TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
-    Unk7F17CF94(m_vUnk20, pInner->m_fUnk2C, a_fDeltaTime);
+    AddGravity(m_vUnk20, pInner->m_fUnk2C, a_fDeltaTime);
 }
 
 // An unread -1.0f at the end of the original constants.

@@ -36,17 +36,17 @@ public:
     // Inline: the original emits it after the static initialiser.
     virtual TBOOL Unk7F084694(); // slot 47
 
-    void Unk7F13116C();
-    void Unk7F131274();
-    TINT Unk7F1312BC(const char *a_pName);
-    TINT Unk7F131324(const char *a_pName);
-    void Unk7F131388();
-    void Unk7F13159C();
-    void Unk7F1317B4();
-    void Unk7F131810(TBOOL a_bUnk);
-    void Unk7F131AFC();
-    void Unk7F131B44(TPString8 *a_pName);
-    void Unk7F131BDC(TBOOL a_bOn);
+    void Extinguish();
+    void TriggerIfTarget();
+    TINT GetIgniteType(const char *a_pName);
+    TINT GetIgniteState(const char *a_pName);
+    void StartFire();
+    void UpdateFirePosition();
+    void StopFire();
+    void StartFlameEffect(TBOOL a_bUnk);
+    void StopFlameEffect();
+    void PlayStateAnimationNamed(TPString8 *a_pName);
+    void SetFireSound(TBOOL a_bOn);
 
     TFLOAT m_fUnk2A0;          // 0x2A0: time left before the fire goes out
     TFLOAT m_fUnk2A4;          // 0x2A4: "IgniteTime", default 5.0

@@ -30,7 +30,7 @@ public:
     virtual void Unk7F16BF0C(TINT a_iUnk) { m_iUnk180 = a_iUnk; } // slot 72: stores at +0x180
 
     // Called by slot 11 to test whether there is room to shrink.
-    TBOOL Unk7F16BDA4();
+    TBOOL HasRoomToGrow();
 
     // The four words of the vector the shrinking scales towards, written by
     // this unit's static initialiser from lbl_80089AE8.

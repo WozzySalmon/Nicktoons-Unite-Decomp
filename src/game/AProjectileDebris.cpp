@@ -34,7 +34,7 @@ AProjectileDebris::AProjectileDebris()
     m_fUnk6C = 1.0f;
 }
 
-void AProjectileDebris::Unk7F17AFBC(const TString8 &a_rName, const TVector4 &a_rVec, const TVector4 &a_rDir)
+void AProjectileDebris::SetModel(const TString8 &a_rName, const TVector4 &a_rVec, const TVector4 &a_rDir)
 {
     if (m_pUnk44 != TNULL) {
         m_pUnk44->m_vUnk20 = a_rVec;
@@ -46,14 +46,14 @@ void AProjectileDebris::Unk7F17AFBC(const TString8 &a_rName, const TVector4 &a_r
     m_pUnk44 = pModel;
     m_pUnk44->m_vUnk20 = a_rVec;
     m_vUnk50 = a_rVec;
-    m_pUnk44->Unk7F05C010(1);
-    m_pUnk44->Unk7F05C808();
+    m_pUnk44->SetVisible(1);
+    m_pUnk44->SetBlendModeAlpha();
     m_iUnk48 = 1;
     if (a_rDir.IsEqual(TVector4::VEC_ZERO) == TFALSE)
-        m_pUnk44->Unk7F05BF78(a_rDir);
+        m_pUnk44->SetDirection(a_rDir);
 }
 
-void AProjectileDebris::Unk7F17B148(TINT a_iMaterial, TVector4 a_vScale)
+void AProjectileDebris::SetMaterial(TINT a_iMaterial, TVector4 a_vScale)
 {
     if (m_pUnk44 != TNULL)
         return;
@@ -87,8 +87,8 @@ void AProjectileDebris::Unk7F17B148(TINT a_iMaterial, TVector4 a_vScale)
     m_pUnk44 = pModel;
     m_pUnk44->m_vUnk20 = a_vScale;
     m_vUnk50 = a_vScale;
-    m_pUnk44->Unk7F05C010(1);
-    m_pUnk44->Unk7F05C808();
+    m_pUnk44->SetVisible(1);
+    m_pUnk44->SetBlendModeAlpha();
     m_iUnk48 = 1;
 }
 
@@ -106,7 +106,7 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
     if (m_iUnk48 != 1)
         return;
 
-    m_pUnk44->Unk7F05C010(1);
+    m_pUnk44->SetVisible(1);
     m_vUnk20.y += lbl_80195C28 * a_fDeltaTime;
     TVector4 oDirection = m_vUnk20;
     TFLOAT fDistance = m_vUnk20.Magnitude() * a_fDeltaTime;
@@ -141,7 +141,7 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
     oNormal.Normalise();
 
     TMatrix44 oMatrix;
-    m_pUnk44->Unk7F05BDBC(oMatrix);
+    m_pUnk44->GetMatrix(oMatrix);
     oMatrix.SetTranslation(m_vUnk10);
 
     TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(3);
@@ -155,11 +155,11 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
     oMatrix.Unk7F293218(m_fUnk60);
     oMatrix.Unk7F2932B8(m_fUnk64);
     oMatrix.Unk7F293358(m_fUnk68);
-    m_pUnk44->Unk7F05BBDC(oMatrix);
+    m_pUnk44->SetMatrix(oMatrix);
 
     m_fUnk6C -= a_fDeltaTime * 0.5f;
     TMath::Clip(m_fUnk6C, 0.0f, 1.0f);
-    m_pUnk44->Unk7F05C5A0(m_fUnk6C);
+    m_pUnk44->SetOpacity(m_fUnk6C);
 
 }
 
@@ -168,7 +168,7 @@ void AProjectileDebris::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
     m_fUnk60 = 0.0f;
     m_fUnk64 = 0.0f;
     m_fUnk6C = 1.0f;

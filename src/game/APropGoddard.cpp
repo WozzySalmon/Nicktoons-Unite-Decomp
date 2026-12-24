@@ -54,7 +54,7 @@ APropGoddard::~APropGoddard()
 
 void APropGoddard::Tick(TFLOAT a_fDeltaTime)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == TTRUE) {
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() == TTRUE) {
         ANTWorldEntityAnimated::Tick(a_fDeltaTime);
         return;
     }
@@ -67,7 +67,7 @@ void APropGoddard::Tick(TFLOAT a_fDeltaTime)
         if (m_fTimer18C > 0.0f)
             break;
         if (TUnk80195D14::ms_pSingleton->Unk7F1C67D4(m_vTranslation, 1, 0, 25.0f) != TNULL)
-            Unk7F130000(1);
+            SetGoddardState(1);
         else
             m_fTimer18C = 0.2f;
         break;
@@ -75,7 +75,7 @@ void APropGoddard::Tick(TFLOAT a_fDeltaTime)
         if (m_fTimer18C > 0.0f)
             break;
         if (TUnk80195D14::ms_pSingleton->Unk7F1C67D4(m_vTranslation, 1, 0, 25.0f) == TNULL) {
-            Unk7F130000(6);
+            SetGoddardState(6);
             break;
         }
         m_fTimer18C = 0.2f;
@@ -83,35 +83,35 @@ void APropGoddard::Tick(TFLOAT a_fDeltaTime)
     case 3:
         if (m_fTimer18C > 0.0f)
             break;
-        Unk7F130000(4);
+        SetGoddardState(4);
         break;
     case 4:
         if (m_fTimer18C > 0.0f)
             break;
         TUnk80195958::ms_pSingleton->m_iUnk98--;
-        Unk7F130000(5);
+        SetGoddardState(5);
         break;
     case 1:
         if (m_fTimer18C > 0.0f)
             break;
-        Unk7F130000(2);
+        SetGoddardState(2);
         break;
     case 5:
         if (m_fTimer18C > 0.0f)
             break;
-        Unk7F130000(2);
+        SetGoddardState(2);
         break;
     case 6:
         if (m_fTimer18C > 0.0f)
             break;
-        Unk7F130000(0);
+        SetGoddardState(0);
         break;
     }
 
     AWorldPropAnimated::Tick(a_fDeltaTime);
 }
 
-void APropGoddard::Unk7F130000(TINT a_iState)
+void APropGoddard::SetGoddardState(TINT a_iState)
 {
     switch (a_iState) {
     case 0:
@@ -151,7 +151,7 @@ void APropGoddard::Unk7F130000(TINT a_iState)
 void APropGoddard::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 0x72 && m_iState188 == 2)
-        Unk7F130000(3);
+        SetGoddardState(3);
 }
 
 void APropGoddard::PostCreate()
@@ -167,7 +167,7 @@ void APropGoddard::PostCreate()
         TBOOL bResult;
         {
             TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), s_aAPropGoddardAnimations[i]);
-            bResult = pAnimation->Create(&strName, pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+            bResult = pAnimation->Create(&strName, pAnimD0->GetModelRef()->GetSkeleton(), oVec);
         }
         if (bResult)
             pAnimD0->m_oUnk18.GetNamedAnimationSet()->AddAnimation(m_apAnimation170[i]);

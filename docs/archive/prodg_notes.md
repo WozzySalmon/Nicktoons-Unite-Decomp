@@ -376,7 +376,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 - **`const` on an extern float moves its load:** the scheduler places a load
   of an `extern const TFLOAT` differently from the same load of a non-const
-  `extern TFLOAT`. In AShieldVlad::Unk7F1ECAC4 the non-const declaration
+  `extern TFLOAT`. In AShieldVlad::Raise the non-const declaration
   hoisted the `lfs` above an unrelated store; `const` put it after the store,
   as in the original. When an sdata2 float load is one slot off, try the
   other qualifier.
@@ -1419,7 +1419,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - **A reference to a member vector** (`const TVector4 &rcPosition =
   m_vTranslation;`) lets the scheduler hoist the member's y/z loads above
-  stores to stack locals (APlankton Unk180, Unk7F108260, ACrocker
+  stores to stack locals (APlankton Unk180, MoveToDestination, ACrocker
   Tick). It also fixed APropSwitchSlamRepeating's distance test.
 - **Assignment vs initialisation:** `TVector4 v; v = c ? A : B;` goes
   through an address register; `TVector4 v = ...` does not.
@@ -1880,7 +1880,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `if (...) break;` and everything before it ends up in TEST. A block such
   as `{ i = -1; break; }` is not a conditional jump to the end, so the
   rotation runs on to a later `break` and the layout changes. The voice
-  search `Unk7F03F2BC` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
+  search `GetFreeCue` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
   break;` with the found case as `goto found;` past the `i = -1`.
 - **An inline helper that returns a value costs a register copy:** a
   helper such as `p = Find(name); if (!p) p = Play(name); return p;` called
@@ -2327,7 +2327,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   (`addi r29,r1,8` once, then `mr r3,r29` at each call). With a declared
   destructor (even empty `~T() {}`) the object is an ordinary stack slot and
   every call forms `addi r3,r1,8` again (Nicktoons Unite!'s
-  ARenderer::Unk7F0566D0 and its 8-byte GUI walker).
+  ARenderer::RenderGUIObject and its 8-byte GUI walker).
 - **A local saved and restored around a call: plain assignments keep its
   address in a saved register.** `vOld = p->m_v; ... p->m_v = vOld;` with
   struct assignments (block moves) puts `r1+off` in a pseudo at the save,
@@ -2602,7 +2602,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   register holding 0, `i < n` compares that register with `n` (`cmpw
   rSum,rN`); `n > i` folds the 0 and compares `n` with an immediate
   (`cmpwi rN,0; ble`). Use the form whose compare matches (APickupUnlimitedPower
-  `TUnk7F14A874::Unk7F14AA28`).
+  `TUnk7F14A874::TakePickup`).
 - **Base-pointer local read early, virtual calls on `this`:** in a class
   whose base sits at `this + 0x10`, the original sometimes computes
   `addi rB,this,16` in the first block, then calls virtuals by loading the
@@ -2637,7 +2637,7 @@ const` array is likewise written among that function's constants, while a
 file-level one is written at the end. This holds for a `static inline`
 helper in the `.cpp` that nothing calls: its strings still land where it
 is defined (an unused `GetCalamitousBoss()` put `"CalamitousBoss"` ahead
-of `Unk7F23B5A0`'s other strings in ASSeqController).
+of `RemoveUnusedActors`'s other strings in ASSeqController).
 
 ## Fixing `.rodata` when a fully matched unit won't link
 

@@ -160,7 +160,7 @@ void APlayerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
     AAISchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
-TBOOL APlayerSchedule::Unk7F0B2C40()
+TBOOL APlayerSchedule::IsEnemyInRange()
 {
     if ((static_cast<AAIBehaviour *>(m_pUnk20))->GetSelectedEnemy() == TNULL)
         return 0;
@@ -216,7 +216,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
         return TTRUE;
     case 0x13: {
         static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(2, -1.0f);
-        if (!Unk7F0B2C40())
+        if (!IsEnemyInRange())
             break;
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pUnk0C);
         if (pPlayer->m_iUnk174 != 0) {
@@ -295,7 +295,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
             vDirection = TVector4::VEC_POSZ;
             vDirection.RotateY(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-lbl_801984C8, lbl_801984C8));
             TFLOAT fRadius = fStartRadius;
-            if (Unk7F0B3E24(vDirection, &fRadius, 0.5f)) {
+            if (FindFreeDistance(vDirection, &fRadius, 0.5f)) {
                 AAINavigator *pNav = m_pUnk24;
                 ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
                 return !pNav->BuildPath(pOwner->GetTranslation() + vDirection * fRadius, TNULL, 0.01f, TNULL);
@@ -340,7 +340,7 @@ void APlayerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             bTimeUp = TTRUE;
         TBOOL bNear = m_pUnk24->IsNearEndGoal(0.5f);
         APlayerBehaviour *pBehaviour = static_cast<APlayerBehaviour *>(m_pUnk20);
-        TBOOL bCanAct = pBehaviour->Unk7F0B10E8(1);
+        TBOOL bCanAct = pBehaviour->ShouldFollow(1);
         if (pBehaviour->Unk7F0AFDF0() == 2) {
             OnTaskFailed(m_pUnk18->GetCurrentTask());
             return;
@@ -386,10 +386,10 @@ void APlayerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (m_pUnk18->GetSchedule() == 1) {
             ANTWorldEntity *pTarget = TNULL;
             TVector4 vTarget;
-            if (Unk7F0B4350(&vTarget, &pTarget)) {
+            if (FindBlockingPlayer(&vTarget, &pTarget)) {
                 OnTaskFinished(0xF, 1);
                 TVector4 vGoal;
-                if (!Unk7F0B4024(vTarget, pTarget, &vGoal))
+                if (!GetSideStep(vTarget, pTarget, &vGoal))
                     return;
                 TVector4 vFacing = pTarget->m_vTranslation - vGoal;
                 vFacing.NormaliseXZ();
@@ -412,7 +412,7 @@ void APlayerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL APlayerSchedule::Unk7F0B3E24(const TVector4 &a_rDirection, TFLOAT *a_pfRadius,
+TBOOL APlayerSchedule::FindFreeDistance(const TVector4 &a_rDirection, TFLOAT *a_pfRadius,
                                    TFLOAT a_fLimit)
 {
     ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
@@ -436,7 +436,7 @@ TBOOL APlayerSchedule::Unk7F0B3E24(const TVector4 &a_rDirection, TFLOAT *a_pfRad
     return pProbe->CheckJumpMove(rPosition, vGoal, 1) == 5;
 }
 
-TBOOL APlayerSchedule::Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pTarget,
+TBOOL APlayerSchedule::GetSideStep(const TVector4 &a_rFrom, ANTWorldEntity *a_pTarget,
                                    TVector4 *a_pOut)
 {
     TVector4 vSide;
@@ -484,7 +484,7 @@ TBOOL APlayerSchedule::Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pT
     return TFALSE;
 }
 
-TBOOL APlayerSchedule::Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget)
+TBOOL APlayerSchedule::FindBlockingPlayer(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget)
 {
     const TFLOAT fMaxDistance = 1.0f;
     const TFLOAT fStep = 0.1f;
@@ -530,7 +530,7 @@ TBOOL APlayerSchedule::Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget
     return bFound;
 }
 
-TBOOL APlayerSchedule::Unk7F0B4634(AAINode *a_pUnk)
+TBOOL APlayerSchedule::StartMoveToNode(AAINode *a_pUnk)
 {
     if (CanScheduleInterrupt(0x71)) {
         TBOOL bResult = 0;

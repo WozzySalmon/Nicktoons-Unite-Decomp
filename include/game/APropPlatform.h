@@ -28,10 +28,10 @@ public:
     APropPlatform(const TPString8 &a_rName, TINT a_iUnk);
     virtual ~APropPlatform(); // slot 1
 
-    void Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime);
-    void Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime);
-    void Unk7F14FE8C();
-    void Unk7F150388();
+    void UpdateDelay(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime);
+    void UpdateRotation(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime);
+    void ReverseRotations();
+    void ResetArrival();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
@@ -44,24 +44,24 @@ public:
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     virtual void Unk7F1505B0(); // slot 84
-    virtual void Unk7F150928() {} // slot 85
+    virtual void Bounce() {} // slot 85
     // The from/to positions are passed by value (the callers copy them).
-    virtual void Unk7F14F90C(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDeltaTime); // slot 86
+    virtual void MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDeltaTime); // slot 86
     // Moves a_rPos and a_rOffset by a_vStep towards a_vTo, one axis at a
     // time; returns TTRUE once every axis has arrived.
-    virtual TBOOL Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vStep,
+    virtual TBOOL StepTowards(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vStep,
                               TVector4 &a_rPos, TVector4 &a_rOffset); // slot 87
     // Both positions are passed by value (the callers copy them).
-    virtual void Unk7F14FEEC(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
-                             TVector4 *a_pOut, TFLOAT a_fStep) __asm__("Unk7F14FEEC__13APropPlatform"); // slot 88
+    virtual void GetStep(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
+                             TVector4 *a_pOut, TFLOAT a_fStep) __asm__("GetStep__13APropPlatform"); // slot 88
     // fn_7F0D43AC reads the other entity in r4.
     virtual void OnSteppedOn(ANTWorldEntity *a_pEntity) {} // slot 89
 
-    TINT Unk7F14F178(const char *a_pName);
-    void Unk7F1505C4();
-    void Unk7F150608();
-    TBOOL Unk7F150660();
-    void Unk7F150758(TFLOAT a_fDistance);
+    TINT GetMoveType(const char *a_pName);
+    void StopMoveSound();
+    void StartMoveSound();
+    TBOOL IsCameraClose();
+    void UpdateSoundVolume(TFLOAT a_fDistance);
 
     // The position the platform moves to (returned by value: AJellyFishSchedule
     // copies it onto the stack before comparing it). Not in the original's

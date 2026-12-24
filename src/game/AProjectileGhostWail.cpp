@@ -24,9 +24,9 @@ AProjectileGhostWail::AProjectileGhostWail()
         TString8 oName("fx_ghostwail", 0);
         m_pUnk40 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk40->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_pUnk40->Unk7F05C010(0);
-    m_pUnk40->Unk7F05CBEC();
+    m_pUnk40->SetMatrix(TMatrix44::IDENTITY);
+    m_pUnk40->SetVisible(0);
+    m_pUnk40->SetBlendModeByClass();
     m_pUnk40->Unk7F05CD80(0);
 }
 
@@ -50,9 +50,9 @@ void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
         return;
     }
 
-    m_pUnk40->Unk7F05C5A0(fValue);
+    m_pUnk40->SetOpacity(fValue);
     AProjectile::Unk03(a_fDeltaTime);
-    m_pUnk40->Unk7F05BEC0(m_vUnk10);
+    m_pUnk40->SetPosition(m_vUnk10);
 
     m_fUnk8C += m_fUnk90 * a_fDeltaTime;
     TMath::Clip(m_fUnk8C, 0.15f, 2.0f);
@@ -87,21 +87,21 @@ void AProjectileGhostWail::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
-    m_pUnk40->Unk7F05C5A0(0.0f);
-    m_pUnk40->Unk7F05C010(1);
+    m_pUnk40->SetOpacity(0.0f);
+    m_pUnk40->SetVisible(1);
     m_oUnk48.Unk7F1E5038();
     m_fUnk8C = 0.15f;
 }
 
-void AProjectileGhostWail::Unk7F185CA8(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFLOAT a_f94,
+void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFLOAT a_f94,
                                        TMatrix44 &a_rMatrix, TFLOAT a_f90, TFLOAT a_fUnk1,
                                        TFLOAT a_fTime1, TFLOAT a_fUnk2, TFLOAT a_fTime2,
                                        TFLOAT a_f98, TINT a_iUnk9C)
 {
     m_pUnk44 = a_pUnk44;
-    m_pUnk40->Unk7F05BBDC(a_rMatrix);
+    m_pUnk40->SetMatrix(a_rMatrix);
     m_fUnk94 = a_f94;
     m_fUnk90 = a_f90;
     m_oUnk48.Unk7F1E5010();
@@ -115,7 +115,7 @@ void AProjectileGhostWail::Unk06()
 {
     if (m_iUnk30 != 0) {
         AProjectile::Unk06();
-        m_pUnk40->Unk7F05C010(0);
+        m_pUnk40->SetVisible(0);
         m_pUnk44 = TNULL;
     }
 }

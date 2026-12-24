@@ -34,14 +34,14 @@ AWalkerShockwave::AWalkerShockwave()
 {
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05CBEC();
+        oModel->SetBlendModeByClass();
     }
 
     Unk7F1EB470();
 
     m_pModel = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershockwaveadd", TNULL));
 
-    m_pModel->Unk7F05CBEC();
+    m_pModel->SetBlendModeByClass();
     SetMatrix(TMatrix44::IDENTITY);
     SetVisible(0);
 }
@@ -72,7 +72,7 @@ void AWalkerShockwave::Unk7F1EB470()
     oVec.m_oVec.x = 0.0f;
     oVec.m_oVec.y = 0.0f;
 
-    m_pAnim->Create(&lbl_80196E64, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pAnim->Create(&lbl_80196E64, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim);
 }
 
@@ -90,10 +90,10 @@ void AWalkerShockwave::Unk7F1EB610(ANTWorldEntity *a_pOwner, const TVector4 &a_r
 
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05C5A0(1.0f);
+        oModel->SetOpacity(1.0f);
     }
 
-    m_pModel->Unk7F05C5A0(0.0f);
+    m_pModel->SetOpacity(0.0f);
 
     SetVisible(1);
     m_pAnimD0->PlayAnimation(lbl_80196E64)->Unk7F0246C8(1.5f);
@@ -120,7 +120,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
     if (fTime >= 1.3300000429153442f) {
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-            oModel->Unk7F05C5A0(0.0f);
+            oModel->SetOpacity(0.0f);
         }
     } else {
         if (fTime < 1.0f)
@@ -141,7 +141,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
 
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-            oModel->Unk7F05C5A0(fAlpha);
+            oModel->SetOpacity(fAlpha);
         }
     }
 
@@ -162,7 +162,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
         else
             fAlpha2 = (1.0f - (m_fUnk158 - 1.0f)) * 0.8500000238418579f;
 
-        m_pModel->Unk7F05C5A0(fAlpha2);
+        m_pModel->SetOpacity(fAlpha2);
     }
 
     if (fScale <= 0.0f)
@@ -192,7 +192,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
         // A raised shield of the right type turns the wave back at the point
         // in front of it; otherwise the wave hits the player.
         AShield *pShield = pPlayer->GetShield();
-        if (pShield->Unk7F1ED4DC()) {
+        if (pShield->IsUp()) {
             if (pShield->Unk7F1ED4D4() == m_iUnk160) {
                 TVector4 vShield = pShield->m_vTranslation;
                 TVector4 vDir = vOwner;
@@ -211,17 +211,17 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
 void AWalkerShockwave::SetVisible(TINT a_iUnk)
 {
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
-    m_pModel->Unk7F05C010(a_iUnk);
+    m_pModel->SetVisible(a_iUnk);
 }
 
 void AWalkerShockwave::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     ANTWorldEntityAnimated::SetMatrix(a_rcTransform);
-    m_pModel->Unk7F05BBDC(a_rcTransform);
+    m_pModel->SetMatrix(a_rcTransform);
 }
 
 void AWalkerShockwave::SetPosition(const TVector4 &a_rcPosition)
 {
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
-    m_pModel->Unk7F05BEC0(a_rcPosition);
+    m_pModel->SetPosition(a_rcPosition);
 }

@@ -33,8 +33,8 @@ public:
     virtual TINT Unk11();
     virtual void Unk12(TINT a_iUnk);
 
-    ACollisionObject *Unk7F17ECD4(TINT a_iUnk);
-    void Unk7F17EFEC();
+    ACollisionObject *CheckHit(TINT a_iUnk);
+    void CreateAnimations();
 
     TRef<AModelInstance> m_pUnk40; // 0x40
     AAnimatableObject *m_pUnk44;   // 0x44

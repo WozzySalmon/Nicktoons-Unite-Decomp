@@ -67,7 +67,7 @@ void APropSwitchPressure::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
         m_iUnk198 = 1;
         break;
     case 2:
-        Unk7F1577D8(lbl_80196E70);
+        PlayAnimationFromSamePoint(lbl_80196E70);
         m_iUnk198 = 1;
         break;
     case 0:
@@ -85,7 +85,7 @@ void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
     m_fUnk1A0 -= a_fDeltaTime;
     if (m_fUnk1A0 <= 0.0f) {
         if (m_iUnk198 == 1) {
-            Unk7F1577D8(lbl_80196E6C);
+            PlayAnimationFromSamePoint(lbl_80196E6C);
             m_iUnk198 = 2;
         } else if (m_iUnk198 == 0) {
             m_pAnimD0->PlayAnimation(lbl_80196E6C);
@@ -101,7 +101,7 @@ void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
         m_iUnk198 = 3;
 }
 
-void APropSwitchPressure::Unk7F1577D8(const TPString8 &a_rName)
+void APropSwitchPressure::PlayAnimationFromSamePoint(const TPString8 &a_rName)
 {
     TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.Unk7F024BC8();
     if (pAnimation) {
@@ -119,9 +119,9 @@ void APropSwitchPressure::PostCreate()
     m_pUnk194 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    if (m_pUnk190->Create(&lbl_80196E70, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
+    if (m_pUnk190->Create(&lbl_80196E70, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pUnk190);
-    if (m_pUnk194->Create(&lbl_80196E6C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
+    if (m_pUnk194->Create(&lbl_80196E6C, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pUnk194);
 
     ANTWorldEntityAnimated::PostCreate();

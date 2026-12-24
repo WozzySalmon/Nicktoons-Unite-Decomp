@@ -25,7 +25,7 @@ AFlyingDutchman::AFlyingDutchman()
     : AActorTokenMiniGame(s_strActorDutchman.m_oString)
 {
     m_iUnk4C0 = 0;
-    m_iUnk4C4 = m_pAnimD0->GetModelRef()->Unk7F05C16C(TString8("c_spine"));
+    m_iUnk4C4 = m_pAnimD0->GetModelRef()->FindBone(TString8("c_spine"));
     m_pAnimD0->GetModelRef()->Unk7F05D180();
 }
 
@@ -68,7 +68,7 @@ void AFlyingDutchman::Unk7F084724(TVector4 &a_rOut)
         CopyVector(a_rOut, GetCentre());
     } else {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk4C4, oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk4C4, oMatrix);
         a_rOut = oMatrix.GetTranslation();
     }
 }

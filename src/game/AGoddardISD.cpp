@@ -97,10 +97,10 @@ AGoddardISD::AGoddardISD()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     m_iUnk180 = pChar->m_iUnk17C = g_pUnk80195B4C->m_pUnk0->m_iUnk00;
 
-    m_iBone408 = GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("ch_slow_missile"));
-    m_iBone40C = GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("cb_l_finger02"));
-    m_iBone410 = GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("cb_r_finger02"));
-    m_iBone414 = GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("cb_body"));
+    m_iBone408 = GetAnimatable()->GetModelRef()->GetBone(TString8("ch_slow_missile"));
+    m_iBone40C = GetAnimatable()->GetModelRef()->GetBone(TString8("cb_l_finger02"));
+    m_iBone410 = GetAnimatable()->GetModelRef()->GetBone(TString8("cb_r_finger02"));
+    m_iBone414 = GetAnimatable()->GetModelRef()->GetBone(TString8("cb_body"));
     m_iUnk2C0 = m_iBone414;
 
     m_pModel4F0 = new ANTWorldEntityAnimated(s_strGoddardImmShield.m_oString);
@@ -166,7 +166,7 @@ void AGoddardISD::Tick(TFLOAT a_fDeltaTime)
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iBone414, oMatrix);
+            oModel->GetBoneMatrix(m_iBone414, oMatrix);
         }
         m_pModel4F0->SetPosition(oMatrix.GetTranslation());
     }
@@ -187,16 +187,16 @@ void AGoddardISD::Tick(TFLOAT a_fDeltaTime)
     else if (bPulse == TTRUE)
         SetHoverSound(TTRUE);
     if (m_iSound4F4 != -1)
-        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iSound4F4, m_vTranslation, 0.0f);
+        ASoundManager::ms_pSingleton->SetCuePosition(m_iSound4F4, m_vTranslation, 0.0f);
 }
 
 void AGoddardISD::SetHoverSound(TBOOL a_bOn)
 {
     if (a_bOn == 1) {
         if (m_iSound4F4 == -1)
-            m_iSound4F4 = ASoundManager::ms_pSingleton->Unk7F03CE84(0x123, m_vTranslation.AsVector3(), -1.0f);
+            m_iSound4F4 = ASoundManager::ms_pSingleton->PlayCue3D(0x123, m_vTranslation.AsVector3(), -1.0f);
     } else if (m_iSound4F4 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iSound4F4);
+        ASoundManager::ms_pSingleton->StopCue(m_iSound4F4);
         m_iSound4F4 = -1;
     }
 }
@@ -218,7 +218,7 @@ void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
     TVector4 vDirection;
     {
         TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
-        oModel->Unk7F05C25C(m_iBone408, oBoneMatrix);
+        oModel->GetBoneMatrix(m_iBone408, oBoneMatrix);
     }
     TVector4 vStart = oBoneMatrix.GetTranslation();
     switch (m_iUnk418) {
@@ -261,7 +261,7 @@ void AGoddardISD::FireAtTarget()
     ANTCharEntity &rChar = GetChar();
     ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pBehaviour->GetSelectedEnemy();
     TMatrix44 oBoneMatrix;
-    rChar.GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iBone408, oBoneMatrix);
+    rChar.GetAnimatable()->GetModelRef()->GetBoneMatrix(m_iBone408, oBoneMatrix);
     TVector4 vStart = oBoneMatrix.GetTranslation();
     ANTCharEntity &rSelf = GetChar();
     TVector4 vTarget;
@@ -319,7 +319,7 @@ void AGoddardISD::FireMissile(TINT a_iUnk)
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(a_iUnk == 0 ? m_iBone40C : m_iBone410, oMatrix);
+        oModel->GetBoneMatrix(a_iUnk == 0 ? m_iBone40C : m_iBone410, oMatrix);
     }
     vDirection = oMatrix.AsBasisVector4(BASISVECTOR_UP);
     vDirection.NormaliseXZ();

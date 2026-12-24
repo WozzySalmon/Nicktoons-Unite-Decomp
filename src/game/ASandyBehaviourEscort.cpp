@@ -60,7 +60,7 @@ void ASandyBehaviourEscort::SelectSchedule()
         return;
     TClass *pSandyClass = &ASandy::ms_oClass;
     if (((ANTCharEntity *)m_pUnk0C)->GetClass()->IsA(pSandyClass) != TFALSE &&
-        ((ASandy *)m_pUnk0C)->Unk7F0A95A0() != 0)
+        ((ASandy *)m_pUnk0C)->IsPlayingFollowMe() != 0)
         return;
     if (m_pUnkC8 == TNULL)
         return;
@@ -136,7 +136,7 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const 
 
 void ASandyBehaviourEscort::OnScheduleFinished(TINT a_iUnk, void *a_pUnk) {}
 
-TBOOL ASandyBehaviourEscort::Unk7F0B5194(TVector4 &a_rOut)
+TBOOL ASandyBehaviourEscort::GetEscortGoal(TVector4 &a_rOut)
 {
     if (m_pUnkC8 == TNULL)
         return TFALSE;
@@ -153,7 +153,7 @@ TBOOL ASandyBehaviourEscort::Unk7F0B5194(TVector4 &a_rOut)
     }
 
     TVector4 vec;
-    Unk7F0B53A8(vec);
+    GetPointOnPath(vec);
     TFLOAT fMax = lbl_801984C8;
     TFLOAT fMin = -fMax;
     TVector4 dir = TVector4::VEC_POSX;
@@ -163,7 +163,7 @@ TBOOL ASandyBehaviourEscort::Unk7F0B5194(TVector4 &a_rOut)
     return TTRUE;
 }
 
-TBOOL ASandyBehaviourEscort::Unk7F0B53A8(TVector4 &a_rOut)
+TBOOL ASandyBehaviourEscort::GetPointOnPath(TVector4 &a_rOut)
 {
     if (m_pUnkC8 == TNULL)
         return TFALSE;
@@ -178,12 +178,12 @@ TBOOL ASandyBehaviourEscort::Unk7F0B53A8(TVector4 &a_rOut)
     return TTRUE;
 }
 
-void ASandyBehaviourEscort::Unk7F0B5524()
+void ASandyBehaviourEscort::ResetPathProgress()
 {
     m_fUnkE4 = -1.0f;
 }
 
-TBOOL ASandyBehaviourEscort::Unk7F0B5534()
+TBOOL ASandyBehaviourEscort::IsPlayerTooFar()
 {
     TFLOAT f = TUnk80195D14::ms_pSingleton->Unk7F1C6710(
         ((ANTCharEntity *)m_pUnk0C)->m_vTranslation, 1);

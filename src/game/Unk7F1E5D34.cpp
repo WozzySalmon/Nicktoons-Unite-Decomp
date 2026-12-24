@@ -80,13 +80,13 @@ TUnk7F1E5D34::TUnk7F1E5D34(ANTWorldEntity *a_pOwner, TFLOAT a_fHeight)
         TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
         AModelInstance *pModel = oModel.Get();
         TString8 strName("ch_main_locator", TNULL);
-        m_iLocatorBone = pModel->Unk7F05C16C(strName);
+        m_iLocatorBone = pModel->FindBone(strName);
     }
     if (m_iLocatorBone == -1) {
         TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
         AModelInstance *pModel = oModel.Get();
         TString8 strName("c_head", TNULL);
-        m_iHeadBone = pModel->Unk7F05C1C0(strName);
+        m_iHeadBone = pModel->GetBone(strName);
     } else {
         m_iHeadBone = -1;
     }
@@ -176,12 +176,12 @@ void TUnk7F1E5D34::Unk7F1E621C(TFLOAT a_fDeltaTime)
     if (m_iLocatorBone == -1) {
         {
             TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iHeadBone, oHead);
+            oModel->GetBoneMatrix(m_iHeadBone, oHead);
         }
         oHead.Unk7F293358(g_fHalfPi);
     } else {
         TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iLocatorBone, oHead);
+        oModel->GetBoneMatrix(m_iLocatorBone, oHead);
     }
 
     for (TINT i = 0; i < 2; i++) {

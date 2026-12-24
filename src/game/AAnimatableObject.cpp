@@ -198,7 +198,7 @@ void AAnimatableObject::KillAllAnimations()
 
 void AAnimatableObject::SetVisible(TINT a_iUnk)
 {
-    m_refModelInstance->Unk7F05C010(a_iUnk);
+    m_refModelInstance->SetVisible(a_iUnk);
 }
 
 inline TUnk7F022DFCList::~TUnk7F022DFCList()

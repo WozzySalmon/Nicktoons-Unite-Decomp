@@ -21,7 +21,7 @@ public:
     virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
 
     // Whether a player entity is inside the search radius.
-    TBOOL Unk7F158D78();
+    TBOOL IsPlayerInRange();
 
     TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
     TINT m_iUnk194;          // 0x194: the repeating state

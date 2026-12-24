@@ -21,8 +21,8 @@ public:
 
     // The helpers in this unit: the first recognises Jimmy (slot 24 is 0x87
     // or 0x88), the second an enemy whose slot 24 is 0xC.
-    TBOOL Unk7F1580A4(TObject &a_rObject);
-    TBOOL Unk7F15814C(TObject &a_rObject);
+    TBOOL IsJimmySmashing(TObject &a_rObject);
+    TBOOL IsEnemyLaunched(TObject &a_rObject);
 
     TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
     TINT m_iUnk194;          // 0x194: already fired

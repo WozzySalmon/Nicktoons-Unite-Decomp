@@ -713,7 +713,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L1842-L1842 -->
 - **Subtracting the translation through `GetTranslation()`:** `a - GetTranslation()` (the inline accessor returning `const TVector4 &`) loads the entity's y and z before the other operand and keeps `this + 0x60` in its own register; `a - m_vTranslation` interleaves the loads. ANTCharEntity's fn_7F07B1D0 and fn_7F07DBD4 only match with the accessor, on both sides when both are entities.
-- **`addi rS, rE, 0x60` before a virtual call whose result feeds a vector temporary, then `4(rS)`, `8(rS)` after it:** `e->GetTranslation() + TVector4(0, -e->F()->y, 0, 1)`. The accessor's result (the inline operator's `this`) is computed before the temporary is built, so it waits in a saved register across the call; `e->m_vTranslation + TVector4(...)` or a named offset vector computes the address after (AProjectileDoodleBob::Unk7F17D104).
+- **`addi rS, rE, 0x60` before a virtual call whose result feeds a vector temporary, then `4(rS)`, `8(rS)` after it:** `e->GetTranslation() + TVector4(0, -e->F()->y, 0, 1)`. The accessor's result (the inline operator's `this`) is computed before the temporary is built, so it waits in a saved register across the call; `e->m_vTranslation + TVector4(...)` or a named offset vector computes the address after (AProjectileDoodleBob::FindSwitchBelow).
 
 <!-- archive: L1848-L1848 -->
 - **A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call:** a by-value parameter of an inline setter (`static inline void SetCentre(ACollisionObject *p, TVector4 v) { p->m_vUnk10 = v; }`). `p->m = f();` loads `p` before the call; a named local copies through a register.
@@ -915,7 +915,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **An inline getter keeps a load after earlier stores:** when the original
   stores a local vector and only then loads the object for the call
   (`stfs` x4, then `lwz r3,0x2c(r24)`), but your build loads `m_pUnk2C` first,
-  call through the getter (`m_oUnkD0.GetModel()->Unk7F05D2F0(oVec)`). The
+  call through the getter (`m_oUnkD0.GetModel()->SetBoundingSphere(oVec)`). The
   direct member read is moved above the stores; the getter's read is not.
 - **Initialiser list vs body for plain members:** the original's stores follow
   declaration order when the members are in the initialiser list, ahead of a
@@ -1017,7 +1017,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   move has one dependant fewer than the r4 move, and the scheduler's
   tie-break (`rank_for_schedule`: more dependants first) puts r4 first.
   `TVector2 oStick = F(pEvent, i);` gave the original's order
-  (APlayerInputComponent `Unk7F0BBCA8`, now `__FPQ215...InputEventi`).
+  (APlayerInputComponent `GetStickAxes`, now `__FPQ215...InputEventi`).
 
 ## Temporaries and getters in call expressions
 
@@ -1387,7 +1387,7 @@ Each of these compiles to the same calls and nearly the same code, so the
 only symptom is a register swap or two instructions in the other order.
 Check them before treating a swap as an allocation tie.
 
-- **A result passed straight on:** `Unk7F16C368(s); x = Unk7F16C240();` where
+- **A result passed straight on:** `GetPickupKind(s); x = PickRandomPickup();` where
   the second function takes the first one's result: the value is already in
   `r3`. Written nested, sched1 has one more insn (an `r3` to `r3` copy,
   deleted later), which lengthens every lifetime across it (APropBreakable

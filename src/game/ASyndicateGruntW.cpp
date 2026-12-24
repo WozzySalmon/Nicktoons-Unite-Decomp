@@ -24,11 +24,11 @@ ASyndicateGruntW::ASyndicateGruntW(TINT a_iUnk)
         TString8 oName("gruntwhlmt", TNULL);
         m_pModel430 = pManager->Unk7F05F25C(oName);
     }
-    m_pModel430->Unk7F05C010(0);
-    m_pModel430->Unk7F05C808();
+    m_pModel430->SetVisible(0);
+    m_pModel430->SetBlendModeAlpha();
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        m_iBone434 = oModel->Unk7F05C1C0(TString8("c_spine1", TNULL));
+        m_iBone434 = oModel->GetBone(TString8("c_spine1", TNULL));
     }
 }
 
@@ -47,9 +47,9 @@ void ASyndicateGruntW::Tick(TFLOAT a_fDeltaTime)
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05C25C(m_iBone434, oMatrix);
+        oModel->GetBoneMatrix(m_iBone434, oMatrix);
     }
-    m_pModel430->Unk7F05BBDC(oMatrix);
+    m_pModel430->SetMatrix(oMatrix);
 }
 
 void ASyndicateGruntW::PreRenderUpdate()
@@ -58,14 +58,14 @@ void ASyndicateGruntW::PreRenderUpdate()
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05C25C(m_iBone434, oMatrix);
+        oModel->GetBoneMatrix(m_iBone434, oMatrix);
     }
-    m_pModel430->Unk7F05BBDC(oMatrix);
+    m_pModel430->SetMatrix(oMatrix);
 }
 
 void ASyndicateGruntW::SetVisible(TINT a_iUnk)
 {
-    m_pModel430->Unk7F05C010(a_iUnk);
+    m_pModel430->SetVisible(a_iUnk);
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
 }
 
@@ -73,9 +73,9 @@ void ASyndicateGruntW::SetEnemyOpacity(TFLOAT a_fUnk)
 {
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05C5A0(a_fUnk);
+        ref->SetOpacity(a_fUnk);
     }
-    m_pModel430->Unk7F05C5A0(a_fUnk);
+    m_pModel430->SetOpacity(a_fUnk);
 }
 
 void ASyndicateGruntW::Reset(TINT a_iUnk)

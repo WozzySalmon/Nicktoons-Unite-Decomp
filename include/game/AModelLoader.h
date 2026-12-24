@@ -96,7 +96,7 @@ public:
 
     // GetMaterial is OpenToshi's name; the outer function also asks for the
     // two named texture variants, so it keeps its address name.
-    static TMaterial *Unk7F05DEEC(TShader *a_pShader, const TCHAR *a_szName, TMaterial **a_ppOut);
+    static TMaterial *GetMaterialWithVariants(TShader *a_pShader, const TCHAR *a_szName, TMaterial **a_ppOut);
     static TMaterial *GetMaterial(TShader *a_pShader, const TCHAR *a_szName, const TCHAR *a_szSuffix, TINT a_iType);
 
     // OpenToshi's name: called by the meshes' OnDestroy.

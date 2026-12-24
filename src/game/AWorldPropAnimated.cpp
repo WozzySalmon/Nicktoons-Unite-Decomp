@@ -92,7 +92,7 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
         m_pUnk20->m_iUnk38 = bSolid;
 }
 
-void AWorldPropAnimated::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB, const TCHAR *a_szName)
+void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB, const TCHAR *a_szName)
 {
     TPString8 strName;
     strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName, TNULL);
@@ -148,7 +148,7 @@ void AWorldPropAnimated::SetMatrix(const TMatrix44 &a_rcTransform)
     ANTWorldEntityAnimated::SetMatrix(a_rcTransform);
     if (m_pUnk20)
         m_pUnk20->SetUnk10(GetCentre());
-    m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
+    m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
     AWorldPropAnimated_HashCheck(this, oOld);
 }
 
@@ -158,7 +158,7 @@ void AWorldPropAnimated::SetPosition(const TVector4 &a_rcPosition)
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     if (m_pUnk20)
         m_pUnk20->SetUnk10(GetCentre());
-    m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
+    m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
     AWorldPropAnimated_HashCheck(this, oOld);
 }
 
@@ -171,7 +171,7 @@ TFLOAT AWorldPropAnimated::Unk7F13DC64(const TPString8 &a_rName, TFLOAT a_fSpeed
         TUnk7F022F6C *pAnimation = m_pUnkE8;
         oVec.m_iUnk10 = a_bLoop;
         oVec.m_oVec.w = a_fSpeed;
-        TBOOL bResult = pAnimation->Create((TPString8 *)&a_rName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+        TBOOL bResult = pAnimation->Create((TPString8 *)&a_rName, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
         if (bResult) {
             pSet->AddAnimation(m_pUnkE8);
             TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
@@ -240,7 +240,7 @@ TUnk7F022F6C *AWorldPropAnimated::Unk7F13E2C0(TPString8 a_strName, TFLOAT a_fSpe
     TUnk7F023748 oVec;
     oVec.m_oVec.w = a_fSpeed;
     oVec.m_iUnk10 = a_bLoop;
-    TBOOL bResult = pAnimation->Create(&a_strName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    TBOOL bResult = pAnimation->Create(&a_strName, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     if (bResult == 1) {
         pSet->AddAnimation(pAnimation);
         TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);

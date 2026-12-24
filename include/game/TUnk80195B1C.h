@@ -131,7 +131,7 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnkF0;       // 0xF0
     TFLOAT m_fUnkF4;       // 0xF4
     TFLOAT m_fUnkF8;      // 0xF8
-    TFLOAT m_fUnkFC;       // 0xFC: read by APlankton::Unk7F1074C4
+    TFLOAT m_fUnkFC;       // 0xFC: read by APlankton::GetMinionTime
     TFLOAT m_fUnk100;      // 0x100: ACalamitous's Crocker gun: the spread of a burst, in degrees
     TINT m_iUnk104;        // 0x104: ... and its number of shots
     TFLOAT m_fUnk108;      // 0x108: ACalamitous's Vlad gun: the spread of a burst, in degrees

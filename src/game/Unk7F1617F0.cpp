@@ -375,7 +375,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
     if (rFlags.IsBitSet(5)) {
         TPString8 strPickupType;
         a_pProperties->Unk7F069F8C(strPickupType, "PickupType");
-        m_iUnk246 = Unk7F16C368(strPickupType.GetString());
+        m_iUnk246 = GetPickupKind(strPickupType.GetString());
         TINT iCount;
         a_pProperties->Unk7F069AA8(iCount, "NoOfPickups");
         m_iUnk244 = iCount;
@@ -450,7 +450,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
         TPString8 strModel;
         a_pProperties->Unk7F06A0D4(strModel, "ShrukenModel");
         m_pFilter1F4 = lbl_801958A0->Unk7F05F25C(TString8(strModel.GetString()));
-        m_pFilter1F4->Unk7F05C010(0);
+        m_pFilter1F4->SetVisible(0);
         ACollisionModelSet *pSet = m_pFilter1F4->m_pUnk18->m_pCollision;
         ACollisionModelInstance *pList = new ACollisionModelInstance();
         pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
@@ -589,7 +589,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fT = TMath::Min(fProgress, 1.0f);
             TVector4 vScale = lbl_8012B340 - (lbl_8012B340 - m_vUnk230) * fT;
             m_pAnimD0->GetModelRef()->m_vUnk20 = vScale;
-            if (*m_pAnimD0->GetModelRef()->Unk7F05BBD0() == *(const TString8 *)s_strCarShrink.m_oString) {
+            if (*m_pAnimD0->GetModelRef()->GetModelName() == *(const TString8 *)s_strCarShrink.m_oString) {
                 if (TPString8(m_strUnkB4) == s_strEntityInstance15.m_oString)
                     ANTWorldEntity::SetHalfSize(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
                 else if (TPString8(m_strUnkB4) == s_strEntityInstance111.m_oString)
@@ -601,8 +601,8 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             }
         } else {
             m_iUnk200 = 3;
-            m_pFilter1F4->Unk7F05C010(1);
-            m_pAnimD0->GetModelRef()->Unk7F05C010(0);
+            m_pFilter1F4->SetVisible(1);
+            m_pAnimD0->GetModelRef()->SetVisible(0);
             m_fUnk240 = 0.0f;
         }
         break;
@@ -627,10 +627,10 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                 if (Unk7F16770C()) {
                     m_pUnk20 = m_pUnk1FC;
                     m_iUnk200 = iStateGrowBack;
-                    m_pFilter1F4->Unk7F05C010(0);
-                    m_pAnimD0->GetModelRef()->Unk7F05C010(1);
+                    m_pFilter1F4->SetVisible(0);
+                    m_pAnimD0->GetModelRef()->SetVisible(1);
                     ANTWorldEntity::SetHalfSize(m_vUnk210);
-                    ASoundManager::ms_pSingleton->Unk7F03CE84(0x49, m_vTranslation.AsVector3(), -1.0f);
+                    ASoundManager::ms_pSingleton->PlayCue3D(0x49, m_vTranslation.AsVector3(), -1.0f);
                 } else {
                     m_fUnk220 = 0.5f;
                 }
@@ -876,7 +876,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
             m_pUnk20 = m_pFilter1F8;
             m_fUnk220 = m_fUnk224;
             m_fUnk240 = 0.0f;
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x48, m_vTranslation.AsVector3(), -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(0x48, m_vTranslation.AsVector3(), -1.0f);
             if (m_iType1D4 == 2)
                 m_iType1D4 = 1;
             else if (m_iType1D4 == 1)
@@ -1004,11 +1004,11 @@ void APropInteractable::Unk7F165860(TINT a_iUnk)
             TVector4 vDir = pPlayer->m_vTranslation - GetTranslation();
             vDir.Normalise();
             for (TINT i = 0; i < m_iUnk244; i++) {
-                TINT iType = Unk7F16C240(m_iUnk246);
+                TINT iType = PickRandomPickup(m_iUnk246);
                 TVector4 vTo;
                 TVector4 vFrom = vDir;
                 Unk7F1AA84C(vTo, &vFrom, 2, 4, 4.0f, 10.0f);
-                APickup2 *pPickup = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->Unk7F14AA28(iType));
+                APickup2 *pPickup = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->TakePickup(iType));
                 if (pPickup) {
                     if (((const TString8 *)m_strPickupTarget24C)->Length() > 0) {
                         m_pUnk250 = ANTWorldEntity::FindEntity(m_strPickupTarget24C);
@@ -1087,7 +1087,7 @@ void APropInteractable::Unk84(TINT a_iUnk)
         TBOOL bPlain;
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-            bPlain = oModel->Unk7F05C628() ^ 1;
+            bPlain = oModel->HasSkinMaterial() ^ 1;
         }
         if (bPlain)
             iShow = 0;
@@ -1116,7 +1116,7 @@ void APropInteractable::PostCreate()
     TString8 strName;
     for (TINT i = 0; i < 4; i++) {
         strName.Format("explosion0%d", i + 1);
-        m_aiBones34C[i] = m_pAnimD0->GetModelRef()->Unk7F05C16C(strName);
+        m_aiBones34C[i] = m_pAnimD0->GetModelRef()->FindBone(strName);
         if (m_aiBones34C[i] != -1)
             m_iUnk35C++;
     }
@@ -1128,9 +1128,9 @@ void APropInteractable::PostCreate()
         m_oFlags1D0.Set(0, TFALSE);
     if (m_oFlags1D0.IsBitSet(1)) {
         if (m_iType1D4 == 0)
-            m_pAnimD0->GetModelRef()->Unk7F05C628();
+            m_pAnimD0->GetModelRef()->HasSkinMaterial();
         if (m_iType1D4 == 1 && m_oFlags1D0.IsBitSet(0))
-            m_pFilter1F4->Unk7F05C628();
+            m_pFilter1F4->HasSkinMaterial();
     }
     m_pAnimD0->GetModelRef()->Unk7F05D870();
     m_pAnimD0->GetModelRef()->m_uiUnk14 &= ~8;
@@ -1140,7 +1140,7 @@ void APropInteractable::PostCreate()
         m_apAnimations2F0[i] = new TUnk7F022F6C(&lbl_80197624);
         TUnk7F023748 oVec;
         TBOOL bResult = m_apAnimations2F0[i]->Create(&m_aAnimations2DC[i],
-                                                         m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+                                                         m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
         if (bResult) {
             pSet->AddAnimation(m_apAnimations2F0[i]);
         } else {
@@ -1274,17 +1274,17 @@ void APropInteractable::Unk7F166B04()
     Unk7F166D54();
     TBOOL bSound = TFALSE;
     if (m_iType1D4 == 1) {
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0xBA, m_vTranslation.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0xBA, m_vTranslation.AsVector3(), -1.0f);
         bSound = TTRUE;
     }
     for (TINT i = 0; i < m_oClasses284.Size(); i++) {
         if (m_oClasses284.At(i)->IsA(&AProjectileGhostWail::ms_oClass)) {
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x81, m_vTranslation.AsVector3(), -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(0x81, m_vTranslation.AsVector3(), -1.0f);
             bSound = TTRUE;
         }
     }
     if (!bSound)
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x11D, m_vTranslation.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x11D, m_vTranslation.AsVector3(), -1.0f);
     Unk7F165B70();
     TFLOAT f = Unk7F167690();
     m_fUnk1CC = f;
@@ -1306,7 +1306,7 @@ void APropInteractable::Unk7F166C10()
     m_pAnimD0->KillAllAnimations();
     SetVisible(0);
     if (m_pFilter1F4)
-        m_pFilter1F4->Unk7F05C010(0);
+        m_pFilter1F4->SetVisible(0);
     m_pUnk20->m_iUnk38 = 0;
     if (m_oFlags1D0.IsBitSet(3)) {
         m_iUnk1A0 = 1;
@@ -1340,7 +1340,7 @@ void APropInteractable::Unk7F166D54()
     TMatrix44 oBone;
     for (TINT i = 0; i < m_iUnk35C; i++) {
         if (m_aiBones34C[i] != -1) {
-            m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aiBones34C[i], oBone);
+            m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiBones34C[i], oBone);
             avPositions[i] = oBone.GetTranslation();
         } else {
             avPositions[i] = m_vTranslation;
@@ -1396,7 +1396,7 @@ void APropInteractable::Unk7F1670AC()
     TINT iPositions = m_iUnk35C;
     for (TINT i = 0; i < m_iUnk35C; i++) {
         if (m_aiBones34C[i] != -1) {
-            m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aiBones34C[i], oBone);
+            m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiBones34C[i], oBone);
             avPositions[i] = oBone.GetTranslation();
         } else {
             avPositions[i] = m_vTranslation;
@@ -1421,7 +1421,7 @@ void APropInteractable::Unk7F1670AC()
                 TMath::Clip(fScaleY, 1.0f, 3.0f);
                 TMath::Clip(fScaleZ, 1.0f, 3.0f);
                 vDebrisScale = TVector4(fScaleX, fScaleY, fScaleZ, 1.0f);
-                pDebris->Unk7F17B148(iKind, vDebrisScale);
+                pDebris->SetMaterial(iKind, vDebrisScale);
                 pDebris->m_pUnk40 = this;
             }
             iDone++;
@@ -1469,7 +1469,7 @@ void APropInteractable::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     AWorldPropAnimated::SetMatrix(a_rcTransform);
     if (m_pFilter1F4)
-        m_pFilter1F4->Unk7F05BBDC(a_rcTransform);
+        m_pFilter1F4->SetMatrix(a_rcTransform);
     m_pFilter1F8->m_vUnk10 = m_vTranslation;
 }
 
@@ -1477,7 +1477,7 @@ void APropInteractable::SetPosition(const TVector4 &a_rcPosition)
 {
     AWorldPropAnimated::SetPosition(a_rcPosition);
     if (m_pFilter1F4)
-        m_pFilter1F4->Unk7F05BEC0(m_vTranslation);
+        m_pFilter1F4->SetPosition(m_vTranslation);
     m_pFilter1F8->m_vUnk10 = m_vTranslation;
 }
 
@@ -1588,7 +1588,7 @@ void APropInteractable::SetVisible(TINT a_iUnk)
 {
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
     if (m_oFlags1D0.IsSet(1) && m_pFilter1F4 && m_iUnk200 == 3)
-        m_pFilter1F4->Unk7F05C010(a_iUnk);
+        m_pFilter1F4->SetVisible(a_iUnk);
 }
 
 void APropInteractable::Unk87()

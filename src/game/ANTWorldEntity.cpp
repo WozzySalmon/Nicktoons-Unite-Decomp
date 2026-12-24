@@ -274,7 +274,7 @@ TBOOL ANTWorldEntity::Unk5(TINT a_iType, void *a_pInstruction)
 TBOOL ANTWorldEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1) {
-        m_pUnk2C = ASSeqController::ms_pSingleton->Unk7F23BF28();
+        m_pUnk2C = ASSeqController::ms_pSingleton->TakeSlot();
         if (IsVisible())
             m_ucUnkB8 |= 8;
         else
@@ -288,7 +288,7 @@ TBOOL ANTWorldEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         return TTRUE;
     }
     m_iUnk30 = a_iUnk1;
-    if (!ASSeqController::ms_pSingleton->Unk7F23B050(a_iUnk3, 0)) {
+    if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
         SetMatrix(m_pUnk2C->m_oUnk10);
         TVector4 vForward = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
@@ -297,7 +297,7 @@ TBOOL ANTWorldEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     SetVisible(TestUnkB8(8));
     SetState(2, -1.0f);
     m_iUnk24 = m_pUnk2C->m_iUnk54;
-    ASSeqController::ms_pSingleton->Unk7F23BF64(m_pUnk2C);
+    ASSeqController::ms_pSingleton->FreeSlot(m_pUnk2C);
     return TTRUE;
 }
 

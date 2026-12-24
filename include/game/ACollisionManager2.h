@@ -105,7 +105,7 @@ public:
     // from a list entry's word at 0x20 or a found record).
     ACollisionObject *CollideRay(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
                                         void *a_pHits, void *a_pFilter, void *a_pCallback, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5);
-    // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
+    // The search APropTransporter::MoveEntityTo uses before its slot-14 call.
     // AJellyFish reads the hit object's fields, so the result is a pointer.
     ACollisionObject *CollideAABB(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                      void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");

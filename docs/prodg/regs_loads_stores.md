@@ -357,7 +357,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   sum: `add r10,r3,r0; lbz r9,0xA0(r10); ...; stw r0,0xA4(r10)`. An element
   with unused bytes before a matrix or vector at 0x10 is a hint: write the
   member `__attribute__((aligned(16)))` instead of a padding array
-  (ASSeqController `Unk7F23BF64`, 20 -> 0; reference, pointer and `a + i`
+  (ASSeqController `FreeSlot`, 20 -> 0; reference, pointer and `a + i`
   spellings of the store don't help).
 - **`TVector4` itself is not 16-aligned.** Every `TVector4` member in the
   headers sits at a 16-aligned offset, but `} __attribute__((aligned(16)));`
@@ -655,7 +655,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `fsubs f0,f11,f13` where this build gives `lfs f0`; `fsubs f0,f0,f13`):
   the result went into a variable that is assigned more than once, such
   as one `fDelta = a_vTo.x - a_vFrom.x` reused for the y and z blocks
-  (APropPlatform `Unk7F15000C`, 6 to 0). A result pseudo that is not
+  (APropPlatform `StepTowards`, 6 to 0). A result pseudo that is not
   local cannot be tied, so the loaded value gets the next free register.
 
 - **A value's float register follows the variable it dies into:** global
@@ -790,7 +790,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   one register with no copy. The copy comes from an inline member of the
   base called on `this` in each statement (its own `this` is the adjusted
   pointer), with GCSE reusing the first computation. AGoddardISD's
-  constructor: `GetAnimatable()->GetModelRef()->Unk7F05C1C0(TString8("..."))`
+  constructor: `GetAnimatable()->GetModelRef()->GetBone(TString8("..."))`
   four times, and a fresh `static_cast<ANTCharEntity *>(this)` for the last
   call's argument (reusing the earlier `pChar` there kept it alive and
   dropped the copy). A local used once also starts it: in AFleabotBoss
@@ -828,7 +828,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`addi r29,r1,8` once, then `mr r3,r29` at each call). With a declared
   destructor (even empty `~T() {}`) the object is an ordinary stack slot and
   every call forms `addi r3,r1,8` again (Nicktoons Unite!'s
-  ARenderer::Unk7F0566D0 and its 8-byte GUI walker).
+  ARenderer::RenderGUIObject and its 8-byte GUI walker).
 
 <!-- archive: L2394-L2400 -->
 - **A constant held in a saved register across a call means an extra
@@ -923,7 +923,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   register holding 0, `i < n` compares that register with `n` (`cmpw
   rSum,rN`); `n > i` folds the 0 and compares `n` with an immediate
   (`cmpwi rN,0; ble`). Use the form whose compare matches (APickupUnlimitedPower
-  `TUnk7F14A874::Unk7F14AA28`).
+  `TUnk7F14A874::TakePickup`).
 
 <!-- archive: L2606-L2616 -->
 - **Base-pointer local read early, virtual calls on `this`:** in a class
@@ -1098,7 +1098,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   shorter and are allocated first. The move itself is deleted later
   (`pCollision` gets `r3`), and the load goes straight into `r3` as with
   `ms_pSingleton->Call(...)`, so nothing in the final code shows the local
-  (`AProjectileWaterCannon::Unk7F189BE0`). With `r10, r11, r0, r9` (words
+  (`AProjectileWaterCannon::HitPlayersNearby`). With `r10, r11, r0, r9` (words
   0 and 1 swapped as well), a second argument read into a local before it
   (`void *pFilter = m_pUnk20;`) adds another deleted move between the loads
   of words 0 and 1 (`AMiniFleabot::StartShockwave`; `APropBomb` needed only
@@ -1120,7 +1120,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   copy it through a const reference.** `const TVector4 &rPos = m_vPos;
   TVector4 v(rPos);` instead of `TVector4 v(m_vPos);` (copy-init,
   assignment and `Set` give `r0, r9, r11, r10` with the stores scheduled
-  w, y, x, z). `AProjectilePopperMine::Unk7F1888E0`'s shield branch.
+  w, y, x, z). `AProjectilePopperMine::HitCharactersNearby`'s shield branch.
 - **`fneg f10,f30; ...; fmr f28,f10` where we get one `fneg f28,f30`:**
   the original negates the same value again later (here inside a loop)
   instead of keeping a variable: GCSE finds the later `-x` redundant and

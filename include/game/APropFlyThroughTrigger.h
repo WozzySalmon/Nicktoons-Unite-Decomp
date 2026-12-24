@@ -26,10 +26,10 @@ public:
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual TBOOL Unk7F153FCC(TObject &a_rObject); // slot 72
+    virtual TBOOL AcceptsObject(TObject &a_rObject); // slot 72
 
-    void Unk7F151A98();
-    void Unk7F151B80();
+    void StartFlyThrough();
+    void TriggerEndTarget();
 
     TUnk100 m_oUnk100;              // 0x100
     TPString8 m_strCameraAnim;      // 0x108: property "CameraAnim"

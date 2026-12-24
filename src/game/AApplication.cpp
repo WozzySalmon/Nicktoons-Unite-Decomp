@@ -338,28 +338,28 @@ void AApplication::InitApp()
     Unk7F07496C();
     m_pUnk6C = new TUnk7F2402AC;
     m_pUnk68 = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
-    m_pUnk48->Unk7F03FD24(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F240914());
+    m_pUnk48->SetSpeakerMode(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F240914());
     m_pUnk48->Unk7F040F0C(0xFF);
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music");
-        pUnk->Unk7F03D4A4(oName, m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk4, 0.0f);
+        pUnk->SetCategoryVolume(oName, m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk4, 0.0f);
     }
     TFLOAT fUnk = m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk0;
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI");
-        pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
+        pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO");
-        pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
+        pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame");
-        pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
+        pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     new TUnk80195C40;
     PrintMemInfo("10", TNULL);
@@ -452,7 +452,7 @@ void AApplication::InitApp()
     }
     bool bMusic = !pMusic->Unk1();
     if (bGui == TTRUE && bMusic == TTRUE)
-        TUnk80195730::GetSingleton()->Unk7F03E3F4(pGui);
+        TUnk80195730::GetSingleton()->UpdateSampleFrequencies(pGui);
 
     lbl_8019606C->m_pUnk10->Unk7F295DE0();
     new TUnk80195710;

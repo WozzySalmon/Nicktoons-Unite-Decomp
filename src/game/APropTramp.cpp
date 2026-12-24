@@ -80,7 +80,7 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
+    m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
 
     // Bounces every character that landed on the trampoline this frame.
     for (TINT i = 0; i < m_aUnk174.Size(); i++) {
@@ -149,8 +149,8 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
         m_aUnk174.PushBack(pEntity);
         if (m_pUnk198 != TNULL) {
             if (m_pUnk198->IsA(&APropPlatform::ms_oClass))
-                m_pUnk198->Unk7F150928();
-            ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk19C, rPosition.AsVector3(), -1.0f);
+                m_pUnk198->Bounce();
+            ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk19C, rPosition.AsVector3(), -1.0f);
         }
         if (m_pUnk194 != TNULL) {
             m_pAnimD0->PlayAnimation(lbl_80196E4C);
@@ -180,12 +180,12 @@ void APropTramp::ProcessParams(AEntityParams *a_pProperties)
     m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
 }
 
-void APropTramp::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
+void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
                              const TCHAR *a_szName)
 {
     TMatrix44 oMatrix = *a_pTransform;
     TVector4 oVec = *a_pAABB;
-    AWorldPropAnimated::Unk7F13D4A4(&oMatrix, &oVec, a_szName);
+    AWorldPropAnimated::Create(&oMatrix, &oVec, a_szName);
     m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
     m_iUnk19C = 0x46;
     Unk7F07DB8C();
@@ -197,7 +197,7 @@ void APropTramp::Unk7F07DB8C()
 
     m_pUnk194 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 vec;
-    if (m_pUnk194->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), vec) == 1) {
+    if (m_pUnk194->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->GetSkeleton(), vec) == 1) {
         pSet->AddAnimation(m_pUnk194);
     } else {
         delete m_pUnk194;

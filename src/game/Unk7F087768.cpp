@@ -45,7 +45,7 @@ void TUnk7F087768::Unk7F087884(TPString8 a_oName)
         m_pUnk34 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, 0, 0);
     }
     m_pUnk34->SetVisible(0);
-    m_pUnk34->GetModelRef()->Unk7F05C990();
+    m_pUnk34->GetModelRef()->SetFXBlendMode2();
     m_pUnk34->GetModelRef()->m_uiUnk14 |= 0x10;
     m_pUnk34->GetModelRef()->SetUnk50(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     Unk7F087B70();
@@ -57,7 +57,7 @@ void TUnk7F087768::Unk7F087B70()
     m_pUnk38 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk38->Create(&lbl_80196E54, m_pUnk34->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pUnk38->Create(&lbl_80196E54, m_pUnk34->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk38);
 }
 
@@ -70,14 +70,14 @@ void TUnk7F087768::Reset()
 void TUnk7F087768::Unk8()
 {
     TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
-    oModel->Unk7F05BEC0(m_vPos);
+    oModel->SetPosition(m_vPos);
     TFLOAT fScale = Unk7F0883A8() * m_fUnk30;
     oModel->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
     {
         TRef<AModelInstance> oModel2(m_pUnk34->GetModelRef());
-        oModel2->Unk7F05C5A0(m_fUnk10);
+        oModel2->SetOpacity(m_fUnk10);
     }
-    oModel->Unk7F05D8B4();
+    oModel->UpdateBillboard();
 }
 
 void TUnk7F087768::SetUnk18(TINT a_iUnk)

@@ -18,7 +18,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32: fn_7F155588
 
-    void Unk7F15573C();
+    void ClearEntities();
 
     ANTWorldEntity *m_aEntities[4]; // 0x100..0x10F
 };

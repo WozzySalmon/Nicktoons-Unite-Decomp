@@ -22,7 +22,7 @@ public:
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43, fn_7F152004
 
     // Compares the property with the three mini-game names in lbl_800B81B4.
-    TINT Unk7F152164(const TCHAR *a_szName); // fn_7F152164
+    TINT GetMiniGameType(const TCHAR *a_szName); // fn_7F152164
 
     TINT m_iUnk100; // 0x100: 0..2 (or 4 when the name is unknown)
     TINT m_iUnk104; // 0x104: set after the state has been created

@@ -18,7 +18,7 @@ public:
     virtual ~ASyndicateGruntMelee() {}
 
     virtual TINT Unk145();
-    virtual TFLOAT Unk7F0CB044();
+    virtual TFLOAT GetAttackMemoryTime();
 };
 
 #endif

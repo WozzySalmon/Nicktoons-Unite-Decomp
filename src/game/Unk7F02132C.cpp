@@ -132,7 +132,7 @@ void TUnk7F02132C::Unk7F0215AC(AAnimatableObject *a_pObject)
 {
     if (m_pMain1C == TNULL)
         return;
-    TString8 *pName = a_pObject->GetModelRef()->Unk7F05BBD0();
+    TString8 *pName = a_pObject->GetModelRef()->GetModelName();
     for (TINT i = 0; i < m_pMain1C->m_iCount; i++) {
         if (pName->CompareNoCase(m_pMain1C->m_pEntries[i].m_szModel, -1) != 0)
             continue;
@@ -152,7 +152,7 @@ void TUnk7F02132C::Unk7F0215AC(AAnimatableObject *a_pObject)
         if (bFound == TFALSE) {
             AAnimationBreakpoint *pBreakpoint = AAnimationBreakpoint::CreateBreakpoint(g_strSound, TTRUE);
             static_cast<AAnimationBreakpointSound *>(pBreakpoint)->SetSound(m_pMain1C->m_pEntries[i].m_iSound, m_pMain1C->m_pEntries[i].m_fTime);
-            pAnimation->AddBreakpoint(pBreakpoint, a_pObject->GetModelRef()->Unk7F05BBAC());
+            pAnimation->AddBreakpoint(pBreakpoint, a_pObject->GetModelRef()->GetSkeleton());
         }
     }
 }

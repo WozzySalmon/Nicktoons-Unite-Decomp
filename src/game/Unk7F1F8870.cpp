@@ -131,26 +131,26 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                 oMatrix.RotateY(m_fTime);
                 oMatrix.RotateZ(lbl_801984C8 * 0.16666667f);
                 oMatrix.RotateY(m_fTime * 5.0f);
-                m_aoModels[0]->Unk7F05BBDC(oMatrix);
+                m_aoModels[0]->SetMatrix(oMatrix);
             }
             if (m_aoModels[1]) {
                 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.RotateY(-m_fTime);
                 oMatrix.RotateZ(-lbl_801984C8 * 0.16666667f);
                 oMatrix.RotateY(m_fTime * 5.0f);
-                m_aoModels[1]->Unk7F05BBDC(oMatrix);
+                m_aoModels[1]->SetMatrix(oMatrix);
             }
             if (m_aoModels[2]) {
                 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.RotateY(m_fTime * 5.0f);
-                m_aoModels[2]->Unk7F05BBDC(oMatrix);
+                m_aoModels[2]->SetMatrix(oMatrix);
             }
             TVector4 vPosition;
             m_pOwner->Unk7F07F95C(vPosition);
             vPosition.y -= 0.1f;
             for (i = 0; i < 3; i++) {
                 if (m_aoModels[i])
-                    m_aoModels[i]->Unk7F05BEC0(vPosition);
+                    m_aoModels[i]->SetPosition(vPosition);
             }
             if (m_apSystems[0])
                 m_apSystems[0]->SetPosition(vPosition);
@@ -169,7 +169,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
         m_fTime += a_fDeltaTime;
         if (m_fTime > 1.33f) {
             if (m_aoModels[0])
-                m_aoModels[0]->Unk7F05C5A0(fAlpha);
+                m_aoModels[0]->SetOpacity(fAlpha);
             if (!m_pEmitter->GetNumParticles())
                 Unk7F1F9684();
         } else {
@@ -221,11 +221,11 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                 m_aoModels[0]->m_vUnk20 = TVector4(1.0f, fSize, 1.0f, 1.0f);
             else
                 fAlpha = 0.0f;
-            m_aoModels[0]->Unk7F05C5A0(fAlpha);
+            m_aoModels[0]->SetOpacity(fAlpha);
             if (m_pParticle)
-                m_aoModels[0]->Unk7F05BEC0(m_pParticle->m_vUnk10);
+                m_aoModels[0]->SetPosition(m_pParticle->m_vUnk10);
             else
-                m_aoModels[0]->Unk7F05BEC0(m_pOwner->m_vTranslation);
+                m_aoModels[0]->SetPosition(m_pOwner->m_vTranslation);
         }
         break;
     }
@@ -274,8 +274,8 @@ void TUnk7F1F8870::Unk7F1F97E4(const TPString8 *a_pName, const TString8 &a_rMode
     if (!a_rModel.IsEmpty()) {
         for (TINT i = 0; i < 3; i++) {
             m_aoModels[i] = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(a_rModel);
-            m_aoModels[i]->Unk7F05C010(1);
-            m_aoModels[i]->Unk7F05C808();
+            m_aoModels[i]->SetVisible(1);
+            m_aoModels[i]->SetBlendModeAlpha();
         }
     } else {
         for (TINT i = 0; i < 3; i++)
@@ -325,8 +325,8 @@ void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pNa
     }
     if (a_szModel != TNULL) {
         m_aoModels[0] = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(TString8(a_szModel, 0));
-        m_aoModels[0]->Unk7F05C010(1);
-        m_aoModels[0]->Unk7F05C808();
+        m_aoModels[0]->SetVisible(1);
+        m_aoModels[0]->SetBlendModeAlpha();
     }
     m_fUnk110 = 0.0f;
 }

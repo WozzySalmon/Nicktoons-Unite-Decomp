@@ -29,11 +29,11 @@ public:
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
-    void Unk7F138FF8();
-    TINT Unk7F139284(const char *a_pName);
-    void Unk7F1392E8(TFLOAT a_fDeltaTime);
-    void Unk7F139414();
-    void Unk7F139444();
+    void CreateAnimations();
+    TINT GetStamperType(const char *a_pName);
+    void UpdateCycle(TFLOAT a_fDeltaTime);
+    void ToggleState();
+    void UpdateStampBox();
 
     TINT m_iUnk170;                                        // 0x170
     TINT m_iUnk174;                                        // 0x174

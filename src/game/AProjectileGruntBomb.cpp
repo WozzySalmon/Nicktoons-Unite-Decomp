@@ -75,7 +75,7 @@ void AProjectileGruntBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     m_fUnk58 = 0.0f;
     m_pUnk44 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197070, TVector4::VEC_ZERO,
@@ -99,16 +99,16 @@ void AProjectileGruntBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
         SetUnk30(m_apUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
 
     m_oUnk60.Unk7F1E1740();
-    Unk7F186ADC(TTRUE);
+    SetFuseSound(TTRUE);
 }
 
-void AProjectileGruntBomb::Unk7F186298(const TVector4 &a_rUnk20)
+void AProjectileGruntBomb::Launch(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
     m_iUnk50 = 0;
     m_pUnk5C = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197074, m_vUnk10,
                                                         TVector4::VEC_NEGY, TTRUE));
-    Unk7F186ADC(TFALSE);
+    SetFuseSound(TFALSE);
 }
 
 void AProjectileGruntBomb::Unk07()
@@ -118,7 +118,7 @@ void AProjectileGruntBomb::Unk07()
 
 void AProjectileGruntBomb::Unk06()
 {
-    Unk7F186ADC(TFALSE);
+    SetFuseSound(TFALSE);
     if (m_iUnk30 == 0)
         return;
 
@@ -160,7 +160,7 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
             m_fUnk58 = 1.0f;
 
         TMatrix44 oMatrix;
-        m_pUnk40->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk54, oMatrix);
+        m_pUnk40->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk54, oMatrix);
         m_vUnk10 = oMatrix.GetTranslation();
         for (TINT i = 0; i <= 1; i++) {
             if (m_apUnk48[i]) {
@@ -168,8 +168,8 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
                 m_apUnk48[i]->m_fUnk5C = m_fUnk58;
             }
         }
-        Unk7F186B90(a_fDeltaTime);
-        Unk7F16C540();
+        UpdateFusePitch(a_fDeltaTime);
+        ResetLifeTime();
     } else {
         m_vUnk20.y += a_fDeltaTime * 13.0f;
         TVector4 vStart = m_vUnk10;
@@ -201,7 +201,7 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, *(const TVector3 *)&vSound, -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
             if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
                 TObject &rObject = *pResult->m_pUnk34;
@@ -239,32 +239,32 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
         m_oUnk60.Unk7F1E18F0();
 }
 
-void AProjectileGruntBomb::Unk7F186ADC(TBOOL a_bStart)
+void AProjectileGruntBomb::SetFuseSound(TBOOL a_bStart)
 {
     if (a_bStart == 1) {
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
         if (m_iUnk70 == -1) {
-            TINT iSound = pSound->Unk7F03CE84(0x10B, m_vUnk10.AsVector3(), -1.0f);
+            TINT iSound = pSound->PlayCue3D(0x10B, m_vUnk10.AsVector3(), -1.0f);
             m_iUnk74 = a_bStart;
             m_iUnk70 = iSound;
-            pSound->Unk7F03D768(iSound, 1.0f);
-            m_fUnk78 = pSound->Unk7F03D8EC(m_iUnk70);
+            pSound->SetCuePitch(iSound, 1.0f);
+            m_fUnk78 = pSound->GetCuePitch(m_iUnk70);
         }
     } else if (m_iUnk70 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk70);
+        ASoundManager::ms_pSingleton->StopCue(m_iUnk70);
         m_iUnk70 = -1;
         m_iUnk74 = 0;
     }
 }
 
-void AProjectileGruntBomb::Unk7F186B90(TFLOAT a_fDeltaTime)
+void AProjectileGruntBomb::UpdateFusePitch(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk74 == 1) {
         if (m_fUnk78 < 3.0f) {
             TFLOAT fRemaining = 3.0f - m_fUnk78;
             TFLOAT fVolume = (1.0f / fRemaining) * a_fDeltaTime * 2.5f + m_fUnk78;
             m_fUnk78 = fVolume;
-            ASoundManager::ms_pSingleton->Unk7F03D768(m_iUnk70, fVolume);
+            ASoundManager::ms_pSingleton->SetCuePitch(m_iUnk70, fVolume);
             return;
         }
         m_iUnk74 = 0;

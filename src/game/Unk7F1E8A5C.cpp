@@ -29,10 +29,10 @@ TUnk7F1E8A5C::TUnk7F1E8A5C()
         TString8 oName("invulnerabilityripples", 0);
         m_oModel = pManager->Unk7F05F25C(oName);
     }
-    m_oModel->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_oModel->Unk7F05C808();
+    m_oModel->SetMatrix(TMatrix44::IDENTITY);
+    m_oModel->SetBlendModeAlpha();
     m_oModel->Unk7F05CD80(1);
-    m_oModel->Unk7F05C010(0);
+    m_oModel->SetVisible(0);
     m_oAlpha.Unk7F1E5128(0.0f, 1.0f);
     m_oAlpha.Unk7F1E5128(-4.0f, 0.0f);
     m_oScale.Unk7F1E5128(-6.48f, 2.34f);
@@ -50,10 +50,10 @@ TUnk7F1E8A5C::~TUnk7F1E8A5C()
 void TUnk7F1E8A5C::Unk7F1E8D10(const TVector4 &a_rPosition)
 {
     m_iUnk6C = 1;
-    m_oModel->Unk7F05BEC0(a_rPosition);
-    m_oModel->Unk7F05C5A0(0.0f);
+    m_oModel->SetPosition(a_rPosition);
+    m_oModel->SetOpacity(0.0f);
     m_oModel->m_vUnk20 = TVector4(0.6f, 0.6f, 0.6f, 1.0f);
-    m_oModel->Unk7F05C010(1);
+    m_oModel->SetVisible(1);
     m_oAlpha.Unk7F1E51A8();
     m_oScale.Unk7F1E51A8();
 }
@@ -68,7 +68,7 @@ void TUnk7F1E8A5C::Unk7F1E8DC0(TFLOAT a_fDeltaTime)
             Unk7F1E8EA8();
         } else {
             TMath::Clip(fAlpha, 0.0f, 1.0f);
-            m_oModel->Unk7F05C5A0(fAlpha);
+            m_oModel->SetOpacity(fAlpha);
             TUnk7F1E50DC *pScale = &m_oScale;
             pScale->Unk7F1E51C4(a_fDeltaTime);
             TFLOAT fScale = pScale->m_fUnk24;
@@ -82,5 +82,5 @@ void TUnk7F1E8A5C::Unk7F1E8DC0(TFLOAT a_fDeltaTime)
 void TUnk7F1E8A5C::Unk7F1E8EA8()
 {
     m_iUnk6C = 0;
-    m_oModel->Unk7F05C010(0);
+    m_oModel->SetVisible(0);
 }

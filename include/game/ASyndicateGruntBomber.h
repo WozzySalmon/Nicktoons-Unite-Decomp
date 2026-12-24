@@ -16,7 +16,7 @@ public:
     virtual ~ASyndicateGruntBomber() {}
 
     virtual TINT Unk145(); // returns 2
-    virtual TFLOAT Unk7F0CB044();
+    virtual TFLOAT GetAttackMemoryTime();
 };
 
 #endif

@@ -36,9 +36,9 @@ AShieldBob::AShieldBob(void *a_pUnk)
     m_aModel[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_sbshieldadd"));
     m_aModel[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_sbshieldadd2"));
     for (TINT i = 0; i < 2; i++) {
-        m_aModel[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
-        m_aModel[i]->Unk7F05C010(0);
-        m_aModel[i]->Unk7F05C808();
+        m_aModel[i]->SetMatrix(TMatrix44::IDENTITY);
+        m_aModel[i]->SetVisible(0);
+        m_aModel[i]->SetBlendModeAlpha();
         m_aModel[i]->Unk7F05CD80(1);
     }
     m_iUnk170 = 0x4A;
@@ -62,29 +62,29 @@ AShieldBob::~AShieldBob()
     }
 }
 
-void AShieldBob::Unk7F1ECAC4()
+void AShieldBob::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     for (TINT i = 0; i < 2; i++) {
-        m_aModel[i]->Unk7F05BEC0(m_vTranslation);
-        m_aModel[i]->Unk7F05C010(1);
+        m_aModel[i]->SetPosition(m_vTranslation);
+        m_aModel[i]->SetVisible(1);
     }
     m_fUnk188 = 0.0f;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     m_fUnk190 = pRandom->GetFloatMinMax(0.45f, 0.65f);
-    m_pAnimD0->GetModelRef()->Unk7F05C5A0(0.2f);
+    m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
         m_pUnk18C = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196EA4);
 }
 
 
-void AShieldBob::Unk7F1ECBF8()
+void AShieldBob::Lower()
 {
     if (m_iUnk15C != 0) {
-        AShield::Unk7F1ECBF8();
+        AShield::Lower();
         for (TINT i = 0; i < 2; i++)
-            m_aModel[i]->Unk7F05C010(0);
+            m_aModel[i]->SetVisible(0);
         if (m_pUnk18C != TNULL) {
             m_pUnk18C->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
             m_pUnk18C = TNULL;
@@ -108,10 +108,10 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
             fMax = f;
     }
     if (lbl_80198398 == fMax)
-        fMax = Unk7F1F18F4();
+        fMax = GetGlowOpacity();
     {
         TRef<AModelInstance> refModel = m_pAnimD0->GetModelRef();
-        refModel->Unk7F05C5A0(fMax);
+        refModel->SetOpacity(fMax);
     }
     for (TINT i = 0; i < 3; i++)
         m_apUnk150[i]->Unk7F1EDCD8(a_fDeltaTime);
@@ -133,11 +133,11 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
             }
         }
     }
-    Unk7F1ED048();
+    UpdateHumSound();
 }
 
 
-TFLOAT AShieldBob::Unk7F1F18F4()
+TFLOAT AShieldBob::GetGlowOpacity()
 {
     TFLOAT fResult;
     if (m_fUnk188 <= 3.0f)
@@ -150,13 +150,13 @@ TFLOAT AShieldBob::Unk7F1F18F4()
 void AShieldBob::SetPosition(const TVector4 &a_rcPosition)
 {
     AShield::SetPosition(a_rcPosition);
-    m_aModel[0]->Unk7F05BEC0(a_rcPosition);
-    m_aModel[1]->Unk7F05BEC0(a_rcPosition);
+    m_aModel[0]->SetPosition(a_rcPosition);
+    m_aModel[1]->SetPosition(a_rcPosition);
 }
 
-void AShieldBob::Unk7F1ECD24(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)
+void AShieldBob::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)
 {
-    AShield::Unk7F1ECD24(a_rcPosition, a_rcDirection);
+    AShield::OnShieldBroken(a_rcPosition, a_rcDirection);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
     if (pEffect != TNULL) {
         AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_801971FC);

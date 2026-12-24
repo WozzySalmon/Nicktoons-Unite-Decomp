@@ -64,27 +64,27 @@ APropBomb::APropBomb()
     m_fUnk274 = 1.0f;
     m_vUnk280.Set(0.2f, 0.2f, 0.2f, 1.0f);
     SetHalfSize(m_vUnk280);
-    Unk7F126BB4(g_strUnk80196BE4);
-    Unk7F126998();
+    CreateModel(g_strUnk80196BE4);
+    CreateCollision();
 
     m_oRef260 = lbl_801958A0->Unk7F05F25C(TString8("bubblebombglow", 0));
-    m_oRef260->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_oRef260->Unk7F05C010(0);
-    m_oRef260->Unk7F05C808();
+    m_oRef260->SetMatrix(TMatrix44::IDENTITY);
+    m_oRef260->SetVisible(0);
+    m_oRef260->SetBlendModeAlpha();
     m_oRef260->m_uiUnk14 |= 0x10;
     m_oRef264 = lbl_801958A0->Unk7F05F25C(TString8("bubblebomboff", 0));
-    m_oRef264->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_oRef264->Unk7F05C010(0);
-    m_oRef264->Unk7F05C808();
+    m_oRef264->SetMatrix(TMatrix44::IDENTITY);
+    m_oRef264->SetVisible(0);
+    m_oRef264->SetBlendModeAlpha();
     m_oRef264->m_uiUnk14 |= 0x10;
     m_aRefs268[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_bubblebombwave", 0));
-    m_aRefs268[0]->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_aRefs268[0]->Unk7F05C010(0);
-    m_aRefs268[0]->Unk7F05C808();
+    m_aRefs268[0]->SetMatrix(TMatrix44::IDENTITY);
+    m_aRefs268[0]->SetVisible(0);
+    m_aRefs268[0]->SetBlendModeAlpha();
     m_aRefs268[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_bubblebombwave", 0));
-    m_aRefs268[1]->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_aRefs268[1]->Unk7F05C010(0);
-    m_aRefs268[1]->Unk7F05C808();
+    m_aRefs268[1]->SetMatrix(TMatrix44::IDENTITY);
+    m_aRefs268[1]->SetVisible(0);
+    m_aRefs268[1]->SetBlendModeAlpha();
     SetInHash(TFALSE);
 }
 
@@ -139,12 +139,12 @@ void APropBomb::Unk93()
     m_iUnk254 = 0;
     SetVisible(0);
     m_pUnk20->m_iUnk38 = 0;
-    m_oRef260->Unk7F05C010(0);
-    m_oRef264->Unk7F05C010(0);
+    m_oRef260->SetVisible(0);
+    m_oRef264->SetVisible(0);
     SetInHash(TFALSE);
 }
 
-void APropBomb::Unk7F1253F8()
+void APropBomb::PickUp()
 {
     if (m_iUnk254 == 2)
         m_iUnk278 = 0;
@@ -177,9 +177,9 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             m_fUnk270 = fScale * 0.75f + 0.25f;
             if (m_fUnk270 > 0.0f) {
                 SetVisible(1);
-                m_oRef260->Unk7F05C010(1);
+                m_oRef260->SetVisible(1);
                 m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f));
-                m_pAnimD0->GetModelRef()->Unk7F05C5A0(fAnim);
+                m_pAnimD0->GetModelRef()->SetOpacity(fAnim);
                 m_oRef260->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
                 SetHalfSize(m_vUnk280 * m_fUnk270);
                 m_pUnk20->m_vUnk20 = m_vUnk280 * m_fUnk270;
@@ -189,7 +189,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         } else {
             SetVisible(1);
             m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
-            m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
+            m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
             m_oRef260->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
             m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
             m_iUnk254 = 4;
@@ -210,9 +210,9 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             m_fUnk270 = (fScale * 0.75f + 0.25f) * 1.8f;
             if (m_fUnk270 > 0.0f) {
                 SetVisible(1);
-                m_oRef260->Unk7F05C010(1);
+                m_oRef260->SetVisible(1);
                 m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f));
-                m_pAnimD0->GetModelRef()->Unk7F05C5A0(fAnim);
+                m_pAnimD0->GetModelRef()->SetOpacity(fAnim);
                 m_oRef260->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
                 SetHalfSize(m_vUnk280 * m_fUnk270);
                 m_pUnk20->m_vUnk20 = m_vUnk280 * m_fUnk270;
@@ -222,7 +222,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         } else {
             SetVisible(1);
             m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.8f, 1.8f, 1.8f, 1.0f));
-            m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
+            m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
             m_oRef260->m_vUnk20 = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
             SetHalfSize(m_vUnk280 * 1.8f);
             m_pUnk20->m_vUnk20 = m_vUnk280 * 1.8f;
@@ -232,12 +232,12 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     case 4:
-        Unk7F126804();
+        HitEntitiesInFlight();
         if (m_fUnk258 < 2.0f)
             m_iUnk254 = 5;
         break;
     case 5:
-        Unk7F126804();
+        HitEntitiesInFlight();
         if (m_fUnk258 > 0.0f) {
             TFLOAT fAnim = 1.0f;
             TFLOAT fScale;
@@ -251,11 +251,11 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             if (m_iUnk278 == 1)
                 fScale *= 1.8f;
             if (fScale > 0.0f) {
-                m_oRef264->Unk7F05C010(1);
+                m_oRef264->SetVisible(1);
                 m_oRef264->m_vUnk20 = TVector4(fScale, 0.13f, fScale, 1.0f);
-                m_oRef264->Unk7F05C5A0(fAnim);
+                m_oRef264->SetOpacity(fAnim);
             } else {
-                m_oRef264->Unk7F05C010(0);
+                m_oRef264->SetVisible(0);
             }
         } else {
             m_iUnk254 = 6;
@@ -285,30 +285,30 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
                 oMatrix.SetBasisVector4(BASISVECTOR_FORWARD, vUp);
                 vPos.y += -0.02f;
                 oMatrix.GetTranslation() = vPos;
-                m_aRefs268[0]->Unk7F05BBDC(oMatrix);
-                m_aRefs268[0]->Unk7F05C5A0(0.0f);
-                m_aRefs268[0]->Unk7F05C010(1);
+                m_aRefs268[0]->SetMatrix(oMatrix);
+                m_aRefs268[0]->SetOpacity(0.0f);
+                m_aRefs268[0]->SetVisible(1);
                 if (m_iUnk278 == 1) {
-                    m_aRefs268[1]->Unk7F05BBDC(oMatrix);
-                    m_aRefs268[1]->Unk7F05C5A0(0.0f);
-                    m_aRefs268[1]->Unk7F05C010(1);
+                    m_aRefs268[1]->SetMatrix(oMatrix);
+                    m_aRefs268[1]->SetOpacity(0.0f);
+                    m_aRefs268[1]->SetVisible(1);
                 }
                 m_fUnk274 = 1.0f - fDistance * 0.33333334f;
             } else {
-                m_aRefs268[0]->Unk7F05C010(0);
-                m_aRefs268[1]->Unk7F05C010(0);
+                m_aRefs268[0]->SetVisible(0);
+                m_aRefs268[1]->SetVisible(0);
             }
         } else {
-            m_aRefs268[0]->Unk7F05C010(0);
-            m_aRefs268[1]->Unk7F05C010(0);
+            m_aRefs268[0]->SetVisible(0);
+            m_aRefs268[1]->SetVisible(0);
         }
         SetVisible(0);
         m_pUnk20->m_iUnk38 = 0;
-        m_oRef264->Unk7F05C010(0);
-        m_oRef260->Unk7F05C010(0);
+        m_oRef264->SetVisible(0);
+        m_oRef260->SetVisible(0);
         m_iUnk198 = 0;
         m_iUnk254 = 7;
-        Unk7F126EE8();
+        HitEntitiesInBlast();
         if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
             TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
             for (TINT i = 0; i < 4; i++) {
@@ -319,7 +319,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         }
         // A cast, not AsVector3: through the inline the address goes into a
         // register that GCSE then sets on the paths that skip the decal too.
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x99, *(const TVector3 *)&vPos, -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x99, *(const TVector3 *)&vPos, -1.0f);
         break;
     }
     case 7: {
@@ -336,9 +336,9 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         if (m_fUnk258 > fStart) {
             TFLOAT fTime = m_fUnk258 - fStart;
             if (m_fUnk258 < fEnd)
-                m_aRefs268[0]->Unk7F05C5A0(fTime / (fEnd - fStart) * m_fUnk274);
+                m_aRefs268[0]->SetOpacity(fTime / (fEnd - fStart) * m_fUnk274);
             else
-                m_aRefs268[0]->Unk7F05C5A0(1.0f);
+                m_aRefs268[0]->SetOpacity(1.0f);
             TFLOAT fRatio = fTime / -fStart;
             TFLOAT fScale = (1.0f - fRatio) * 2.9f + 0.1f;
             if (m_iUnk278 == 1)
@@ -346,9 +346,9 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             m_aRefs268[0]->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
             if (m_iUnk278 != 0 && m_fUnk258 < fStart2) {
                 if (m_fUnk258 < fEnd2)
-                    m_aRefs268[1]->Unk7F05C5A0(fTime / (fEnd2 - fStart) * m_fUnk274);
+                    m_aRefs268[1]->SetOpacity(fTime / (fEnd2 - fStart) * m_fUnk274);
                 else
-                    m_aRefs268[1]->Unk7F05C5A0(1.0f);
+                    m_aRefs268[1]->SetOpacity(1.0f);
                 fRatio = fTime / (fStart2 - fStart);
                 TFLOAT fScale2 = (1.0f - fRatio) * 2.9f + 0.1f;
                 if (m_iUnk278 == 1)
@@ -356,8 +356,8 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
                 m_aRefs268[1]->m_vUnk20 = TVector4(fScale2, fScale2, fScale2, 1.0f);
             }
         } else {
-            m_aRefs268[0]->Unk7F05C010(0);
-            m_aRefs268[1]->Unk7F05C010(0);
+            m_aRefs268[0]->SetVisible(0);
+            m_aRefs268[1]->SetVisible(0);
             m_iUnk254 = 8;
         }
         break;
@@ -366,10 +366,10 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         TUnk7F1277E8Base::ms_pSingleton->Unk7F127998(this);
         break;
     }
-    Unk7F126DE0();
+    UpdateFuseSpark();
 }
 
-void APropBomb::Unk7F126804()
+void APropBomb::HitEntitiesInFlight()
 {
     if (m_iUnk180 == 0)
         return;
@@ -391,7 +391,7 @@ void APropBomb::Unk7F126804()
     }
 }
 
-void APropBomb::Unk7F126998()
+void APropBomb::CreateCollision()
 {
     if (!m_pUnk20) {
         m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), TUnk80197CFC::ms_iFlags);
@@ -407,7 +407,7 @@ void APropBomb::Unk7F126998()
     m_pUnk20->m_iUnk38 = 0;
 }
 
-void APropBomb::Unk7F126BB4(TPString8 &a_rName)
+void APropBomb::CreateModel(TPString8 &a_rName)
 {
     TUnk80195678 *pTable = TUnk80195678::ms_pSingleton;
     void *pFound = pTable->Unk7F021938(&a_rName);
@@ -416,19 +416,19 @@ void APropBomb::Unk7F126BB4(TPString8 &a_rName)
     else
         m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F02149C(pFound, m_iUnk25C, 0);
     Unk7F086BE0(m_pAnimD0);
-    m_pAnimD0->GetModelRef()->Unk7F05C808();
+    m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
 }
 
 void APropBomb::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     AWorldPropAnimated::SetMatrix(a_rcTransform);
-    Unk7F126DE0();
+    UpdateFuseSpark();
 }
 
 void APropBomb::SetPosition(const TVector4 &a_rcPosition)
 {
     AWorldPropAnimated::SetPosition(a_rcPosition);
-    Unk7F126DE0();
+    UpdateFuseSpark();
 }
 
 void APropBomb::SetVisible(TINT a_iUnk)
@@ -441,17 +441,17 @@ void APropBomb::SetVisible(TINT a_iUnk)
 void APropBomb::PreRenderUpdate()
 {
     ANTWorldEntityAnimated::PreRenderUpdate();
-    m_oRef260->Unk7F05D8B4();
-    m_oRef264->Unk7F05D8B4();
+    m_oRef260->UpdateBillboard();
+    m_oRef264->UpdateBillboard();
 }
 
-void APropBomb::Unk7F126DE0()
+void APropBomb::UpdateFuseSpark()
 {
     TVector4 vPosition = GetTransform().AsBasisVector4(BASISVECTOR_UP);
     vPosition.Multiply(m_fUnk270 * -0.2f);
     vPosition = GetTranslation() + vPosition;
-    m_oRef260->Unk7F05BEC0(vPosition);
-    m_oRef264->Unk7F05BEC0(vPosition);
+    m_oRef260->SetPosition(vPosition);
+    m_oRef264->SetPosition(vPosition);
 }
 
 // A function the original linker dropped left 0.0f, -0.5f and 1.0f here.
@@ -462,7 +462,7 @@ static TSTRIPPED TFLOAT APropBomb_StrippedConstants(TFLOAT a_fValue)
     return 1.0f;
 }
 
-void APropBomb::Unk7F126EE8()
+void APropBomb::HitEntitiesInBlast()
 {
     TINT iUnk;
     TINT iType;
@@ -501,7 +501,7 @@ void APropBomb::Unk7F126EE8()
     }
 }
 
-void APropBomb::Unk7F127234(TINT a_iUnk)
+void APropBomb::SetCollisionEnabled(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags & ~0x10;
@@ -510,7 +510,7 @@ void APropBomb::Unk7F127234(TINT a_iUnk)
     }
 }
 
-TBOOL APropBomb::Unk7F127260(ANTWorldEntity *a_pEntity) const
+TBOOL APropBomb::IsExplodedBy(ANTWorldEntity *a_pEntity) const
 {
     TBOOL bResult = TFALSE;
     if (a_pEntity->IsA(&AEnemy::ms_oClass) == TTRUE || a_pEntity->IsA(&APropInteractable::ms_oClass) == TTRUE)
@@ -522,7 +522,7 @@ void APropBomb::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ANTWorldEntity *pOther = m_pUnk208;
     if (pOther && !pOther->IsA(&APlankton::ms_oClass)) {
-        if (!Unk7F127260(pOther) || Unk7F127424() == TTRUE)
+        if (!IsExplodedBy(pOther) || IsExploding() == TTRUE)
             return;
         if (a_iUnk == 0x6E) {
             m_iUnk254 = 6;
@@ -544,7 +544,7 @@ TBOOL APropBomb::Unk7F0846A4(ANTWorldEntity *)
     }
 }
 
-TBOOL APropBomb::Unk7F127424() const
+TBOOL APropBomb::IsExploding() const
 {
     switch (m_iUnk254) {
     case 6:
@@ -555,18 +555,18 @@ TBOOL APropBomb::Unk7F127424() const
     return TFALSE;
 }
 
-void APropBomb::Unk7F127444()
+void APropBomb::Hide()
 {
     m_fUnk258 = 1.0f;
     m_iUnk254 = 4;
     SetVisible(0);
-    m_oRef260->Unk7F05C010(0);
-    m_oRef264->Unk7F05C010(0);
-    m_aRefs268[0]->Unk7F05C010(0);
-    m_aRefs268[1]->Unk7F05C010(0);
+    m_oRef260->SetVisible(0);
+    m_oRef264->SetVisible(0);
+    m_aRefs268[0]->SetVisible(0);
+    m_aRefs268[1]->SetVisible(0);
 }
 
-void APropBomb::Unk7F1274CC()
+void APropBomb::StartExplosion()
 {
     m_fUnk258 = 0.0f;
     m_iUnk254 = 6;

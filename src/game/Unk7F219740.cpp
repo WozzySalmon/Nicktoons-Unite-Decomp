@@ -230,7 +230,7 @@ void TUnk7F219740::Tick(TFLOAT a_fDeltaTime)
     } else {
         SetSound(0);
         if (m_oCounter.m_iUnk50 == 1) {
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(3);
+            ASoundManager::ms_pSingleton->PlayCue(3);
             m_oCounter.m_iUnk50 = 0;
         }
     }
@@ -241,9 +241,9 @@ void TUnk7F219740::SetSound(TINT a_iOn)
 {
     if (a_iOn == 1) {
         if (m_oCounter.m_iSound == -1)
-            m_oCounter.m_iSound = ASoundManager::ms_pSingleton->Unk7F03CBE8(0xC);
+            m_oCounter.m_iSound = ASoundManager::ms_pSingleton->PlayCue(0xC);
     } else if (m_oCounter.m_iSound != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_oCounter.m_iSound);
+        ASoundManager::ms_pSingleton->StopCue(m_oCounter.m_iSound);
         m_oCounter.m_iSound = -1;
     }
 }

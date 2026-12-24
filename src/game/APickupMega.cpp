@@ -42,10 +42,10 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
         m_pUnk240 = pStrings->Unk7F02149C(pFound, 0, 0);
     }
 
-    m_pUnk240->GetModelRef()->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pUnk240->GetModelRef()->SetMatrix(TMatrix44::IDENTITY);
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
-    m_pUnk240->GetModelRef()->Unk7F05C010(1);
-    m_pUnk240->GetModelRef()->Unk7F05C808();
+    m_pUnk240->GetModelRef()->SetVisible(1);
+    m_pUnk240->GetModelRef()->SetBlendModeAlpha();
     CreateAnimations();
 
     for (TINT i = 0; i < 7; i++) {
@@ -55,7 +55,7 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
         TINT iBone;
         {
             TString8 sName(sLocator.m_pBuffer, 0);
-            iBone = pBones->m_pUnk2C->Unk7F05C1C0(sName);
+            iBone = pBones->m_pUnk2C->GetBone(sName);
         }
         m_aUnk248[i].Unk7F1475A4(a_rStr3, pBones, iBone, lbl_80197FA8 * (TFLOAT)i * (1.0f / 7.0f));
     }
@@ -89,14 +89,14 @@ void APickupMega::CreateAnimations()
 
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk244->Create(&g_strIdle, m_pUnk240->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pUnk244->Create(&g_strIdle, m_pUnk240->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk244);
 }
 
 void APickupMega::SetPosition(const TVector4 &a_rcPosition)
 {
     APickupSphere::SetPosition(a_rcPosition);
-    m_pUnk240->GetModelRef()->Unk7F05BEC0(m_vTranslation);
+    m_pUnk240->GetModelRef()->SetPosition(m_vTranslation);
     for (TINT i = 0; i < 7; i++)
         m_aUnk248[i].Unk7F147674();
 }
@@ -128,7 +128,7 @@ void APickupMega::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk158 == 0 && ((m_ucUnkB8 & 0x10) != 0 || m_iUnk130 == 2 || m_iUnk130 == 4)) {
         APickupSphere::Tick(a_fDeltaTime);
-        m_pUnk240->GetModelRef()->Unk7F05BEC0(m_vTranslation);
+        m_pUnk240->GetModelRef()->SetPosition(m_vTranslation);
         m_pUnk240->Update(a_fDeltaTime);
         m_fUnk2D4 += a_fDeltaTime;
         if (lbl_80197FA8 <= m_fUnk2D4)
@@ -141,7 +141,7 @@ void APickupMega::Tick(TFLOAT a_fDeltaTime)
 void APickupMega::PreRenderUpdate()
 {
     APickupSphere::PreRenderUpdate();
-    if (m_ucUnkB8 & 0x10) m_pUnk240->GetModelRef()->Unk7F05D8B4();
+    if (m_ucUnkB8 & 0x10) m_pUnk240->GetModelRef()->UpdateBillboard();
 }
 
 void APickupMega::SetPickupFrozen(TINT a_iUnk)

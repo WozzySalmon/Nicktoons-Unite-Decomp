@@ -35,8 +35,8 @@ public:
 // entries at g_oShieldTimmyFreeList. All of its functions are in the shield's unit.
 class TUnk7F1EF680List : public T2DList<TUnk7F1EFFE8> {
 public:
-    static void Unk7F1EFD44();
-    static void Unk7F1EFDAC();
+    static void CreatePool();
+    static void DestroyPool();
 };
 
 extern TUnk7F1EF680List g_oShieldTimmyFreeList;
@@ -53,12 +53,12 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F1ECAC4(); // slot 81
-    virtual void Unk7F1ECBF8(); // slot 82
-    virtual void Unk7F1ECD24(const TVector4 &a_rPosition,
+    virtual void Raise(); // slot 81
+    virtual void Lower(); // slot 82
+    virtual void OnShieldBroken(const TVector4 &a_rPosition,
                              const TVector4 &a_rDirection); // slot 83
 
-    void Unk7F1EF680();
+    void ClearBolts();
 
     AParticleEmitter *m_pUnk180; // 0x180: the glow effect
     TFLOAT m_fUnk184;           // 0x184: time until the next impact

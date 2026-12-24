@@ -18,8 +18,8 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F1ECAC4(); // slot 81
-    virtual void Unk7F1ECBF8(); // slot 82
+    virtual void Raise(); // slot 81
+    virtual void Lower(); // slot 82
 
     // Stand-in for a function the original linker removed: only its -1.0f
     // constant remains in .rodata, after slot 33's 1.4f constant.

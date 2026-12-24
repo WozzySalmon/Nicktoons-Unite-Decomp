@@ -20,8 +20,8 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34: fn_7F156D34
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43: fn_7F156E90
     virtual TBOOL Unk7F08469C(); // slot 48: fn_7F156E48
-    void Unk7F156F48(TFLOAT a_fDeltaTime); // fn_7F156F48
-    void Unk7F1571D0(); // fn_7F1571D0
+    void UpdateGlow(TFLOAT a_fDeltaTime); // fn_7F156F48
+    void Press(); // fn_7F1571D0
 
     // Slot 84: the countdown state. Slot 85 is tested before the model's
     // sound state is changed; the base class always returns 1.

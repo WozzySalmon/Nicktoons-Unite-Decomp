@@ -87,7 +87,7 @@ void TUnk7F00F128::Unk06(TFLOAT a_fDeltaTime)
         const TCHAR *szRegion = "_NTSC";
         TString8 strName;
         strName.Format("%s%s", s_apszMovies[m_iMovie], szRegion);
-        AMoviePlayer::ms_pSingleton->PlayMovie(strName.m_pBuffer, 0, ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+        AMoviePlayer::ms_pSingleton->PlayMovie(strName.m_pBuffer, 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
         m_iUnk08 = 2;
         break;
     }

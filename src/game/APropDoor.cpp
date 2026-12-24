@@ -83,7 +83,7 @@ void APropDoor::Tick(TFLOAT a_fDeltaTime)
 
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        oRef->Unk7F05BBDC(GetTransform());
+        oRef->SetMatrix(GetTransform());
     }
 
     if (m_iUnk170 == 0) {
@@ -109,7 +109,7 @@ void APropDoor::Tick(TFLOAT a_fDeltaTime)
 // follows the per-frame update's two in this unit's .rodata.
 TSTRIPPED TFLOAT APropDoor::UnkStripped1() { return 0.0f; }
 
-void APropDoor::Unk7F13F93C()
+void APropDoor::Open()
 {
     if (m_bUnk188 == 0) {
         if (m_iUnk170 == 1) {
@@ -117,29 +117,29 @@ void APropDoor::Unk7F13F93C()
             m_pUnk194 = (TUnk7F02496C *)m_pAnimD0->PlayAnimation(lbl_80196E50);
         } else if (m_iUnk170 == 0) {
             m_iUnk170 = 2;
-            Unk7F13FA54(lbl_80196E50);
+            PlayDoorAnimation(lbl_80196E50);
         }
     }
 }
 
-void APropDoor::Unk7F13F9B4()
+void APropDoor::Close()
 {
     if (m_iUnk170 == 3) {
         m_iUnk170 = 0;
         m_pUnk194 = (TUnk7F02496C *)m_pAnimD0->PlayAnimation(lbl_80196E74);
     } else if (m_iUnk170 == 2) {
         m_iUnk170 = 0;
-        Unk7F13FA54(lbl_80196E74);
+        PlayDoorAnimation(lbl_80196E74);
     }
 }
 
-void APropDoor::Unk7F13FA20()
+void APropDoor::CloseAtOnce()
 {
-    Unk7F13F9B4();
-    Unk7F13FB1C();
+    Close();
+    FinishDoorAnimation();
 }
 
-void APropDoor::Unk7F13FA54(const TPString8 &a_rName)
+void APropDoor::PlayDoorAnimation(const TPString8 &a_rName)
 {
     AAnimatableObject *pObject = m_pAnimD0;
     TUnk7F02496C *pAnimation = pObject->m_oUnk18.Unk7F024BC8();
@@ -161,7 +161,7 @@ void APropDoor::Unk7F13FA54(const TPString8 &a_rName)
     m_pUnk194->Unk7F024750(1.0f);
 }
 
-void APropDoor::Unk7F13FB1C()
+void APropDoor::FinishDoorAnimation()
 {
     TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.Unk7F024BC8();
     TFLOAT fTime;
@@ -190,7 +190,7 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
     {
         TRef<AModelInstance> oRef;
         oRef = m_pAnimD0->GetModelInstance();
-        iGarageDoor = TStringManager::String8CompareNoCase(*oRef->Unk7F05BBD0(), "dp_l2_garagedoor");
+        iGarageDoor = TStringManager::String8CompareNoCase(*oRef->GetModelName(), "dp_l2_garagedoor");
     }
 
     if (iGarageDoor == 0) {
@@ -200,7 +200,7 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
     }
     SetHalfSize(oDimensions);
     a_pProperties->Unk7F069CC4(m_bUnk188, "StayOpen");
-    Unk7F13FE44();
+    CreateAnimations();
 
     TModel *pModel;
     {
@@ -216,7 +216,7 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
 // Another stripped member: its -1.0f follows slot 34's constants.
 TSTRIPPED TFLOAT APropDoor::UnkStripped2() { return -1.0f; }
 
-void APropDoor::Unk7F13FE44()
+void APropDoor::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
@@ -225,8 +225,8 @@ void APropDoor::Unk7F13FE44()
 
     TUnk7F023748 oVec;
 
-    if (m_pUnk18C->Create(&lbl_80196E74, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
+    if (m_pUnk18C->Create(&lbl_80196E74, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pUnk18C);
-    if (m_pUnk190->Create(&lbl_80196E50, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
+    if (m_pUnk190->Create(&lbl_80196E50, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pUnk190);
 }

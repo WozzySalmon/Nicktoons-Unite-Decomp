@@ -21,7 +21,7 @@ public:
     // AProjectileFleabotBossBomb::SetBone).
     void SetBone(TINT a_iBone) { m_iUnk50 = 1; m_iUnk54 = a_iBone; }
     // Sets up a flare: the firing entity, the weapon's 0x10 value and the
-    // flare's effect (AWeaponFlareGun and AProjectileFlare::Unk7F1802D0 both
+    // flare's effect (AWeaponFlareGun and AProjectileFlare::SpawnFallingFlares both
     // read every argument before the first store, as an inline call does).
     void SetUp(void *a_pOwner, TINT a_iUnk84, void *a_pUnkB0)
     {

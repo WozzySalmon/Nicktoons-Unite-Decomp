@@ -44,7 +44,7 @@ void APropWaterCrater::Tick(TFLOAT a_fDeltaTime)
     if ((m_ucUnkB8 & 0x10) && IsVisible() != 0 && m_iUnk118 > 0) {
         if (m_pEffect == TNULL) {
             TMatrix44 oMatrix;
-            m_oUnkD0.m_pUnk2C->Unk7F05C25C(m_iUnk118, oMatrix);
+            m_oUnkD0.m_pUnk2C->GetBoneMatrix(m_iUnk118, oMatrix);
             m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 lbl_8019707C, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         }
@@ -78,7 +78,7 @@ void APropWaterCrater::ProcessParams(AEntityParams *a_pProperties)
     m_pUnk20->m_iUnk38 = 0;
 }
 
-void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rColour,
+void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour,
                                    const TCHAR *a_szCreator, const TVector4 &a_rUnk2,
                                    const TCHAR *a_szWaterProp, TINT a_iUnk6, TINT a_iUnk7,
                                    TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
@@ -86,7 +86,7 @@ void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rC
     m_fUnk114 = 0.15f;
     m_pUnk110 = (APropWater *)ANTEntityManager::ms_pSingleton->CreateEntity(&APropWater::ms_oClass);
 
-    m_pUnk110->Unk7F13B418(TVector4(a_rUnk1), TVector4(a_rUnk2), a_szWaterProp, a_iUnk6, a_fUnk1, a_iUnk7, a_fUnk2, a_fUnk3);
+    m_pUnk110->Create(TVector4(a_rUnk1), TVector4(a_rUnk2), a_szWaterProp, a_iUnk6, a_fUnk1, a_iUnk7, a_fUnk2, a_fUnk3);
 
     TString8 strCreator((T2Allocator *)TNULL);
     strCreator = a_szCreator;
@@ -111,7 +111,7 @@ void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rC
     }
     m_pUnk20->m_iUnk38 = lbl_80197CFC;
 
-    m_iUnk118 = m_oUnkD0.m_pUnk2C->Unk7F05C1C0(TString8("ch_nozzle"));
+    m_iUnk118 = m_oUnkD0.m_pUnk2C->GetBone(TString8("ch_nozzle"));
 }
 
 void APropWaterCrater::SetPosition(const TVector4 &a_rcPosition)

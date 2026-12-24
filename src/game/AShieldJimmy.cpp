@@ -47,19 +47,19 @@ AShieldJimmy::~AShieldJimmy()
     } while (--i);
 }
 
-void AShieldJimmy::Unk7F1ECAC4()
+void AShieldJimmy::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     TVector4 v = m_vTranslation;
     v.y += lbl_80198384;
     for (TINT i = 0; i < 3; i++)
         m_aUnk180[i].Unk7F1EE708(v);
 }
 
-void AShieldJimmy::Unk7F1ECBF8()
+void AShieldJimmy::Lower()
 {
     if (m_iUnk15C) {
-        AShield::Unk7F1ECBF8();
+        AShield::Lower();
         for (TINT i = 0; i < 3; i++)
             m_aUnk180[i].Unk7F1EE794();
     }
@@ -83,9 +83,9 @@ void AShieldJimmy::SetPosition(const TVector4 &a_rcPosition)
         m_aUnk180[i].Unk7F1EE938(v);
 }
 
-void AShieldJimmy::Unk7F1ECD24(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)
+void AShieldJimmy::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)
 {
-    AShield::Unk7F1ECD24(a_rcPosition, a_rcDirection);
+    AShield::OnShieldBroken(a_rcPosition, a_rcDirection);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197204, a_rcPosition,
                                                               a_rcDirection, TTRUE);
     if (pEffect) {

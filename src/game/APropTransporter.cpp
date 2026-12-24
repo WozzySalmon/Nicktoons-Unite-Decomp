@@ -49,10 +49,10 @@ void APropTransporter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     ATriggerUtil *pList = this;
 
     pList->SetTargetEntity(pSingleton->FindEntity(TPString8::Create(pPool, pList->GetTargetName(0))), 0);
-    Unk7F13A280(ATriggerUtil::GetFirstTarget(), &m_vDestination);
+    MoveEntityTo(ATriggerUtil::GetFirstTarget(), &m_vDestination);
 }
 
-TBOOL APropTransporter::Unk7F13A280(ANTWorldEntity *a_pEntity, TVector4 *a_pVector)
+TBOOL APropTransporter::MoveEntityTo(ANTWorldEntity *a_pEntity, TVector4 *a_pVector)
 {
     if (ACollisionManager2::ms_pSingleton->CollideAABB(*a_pVector, a_pEntity->GetHalfSize(),
                                                   a_pEntity->m_pUnk20, TNULL, 0, -0x41, 0x27) != 0)

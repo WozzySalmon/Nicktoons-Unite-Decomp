@@ -22,7 +22,7 @@ public:
     void FadeIn(TFLOAT a_fDuration, TFLOAT a_fUnk);
     void FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fUnk);
     void Update(TFLOAT a_fDeltaTime);
-    TBOOL Unk7F23CDAC() const;
+    TBOOL IsFadedOut() const;
 
     // OpenBarnyard's inline IsOver. Update's first test is made through
     // it, and the compiler then keeps the two comparisons in different

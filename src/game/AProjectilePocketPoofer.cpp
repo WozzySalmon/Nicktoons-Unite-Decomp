@@ -41,12 +41,12 @@ void AProjectilePocketPoofer::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     m_fUnk40 = 0.0f;
 }
 
-void AProjectilePocketPoofer::Unk7F186EC4(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
+void AProjectilePocketPoofer::SetUp(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
 {
     m_pUnk44 = a_pOwner;
     m_iUnk54 = a_iType;

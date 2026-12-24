@@ -19,10 +19,10 @@ public:
     // Stand-in for the stripped inline member whose "" follows bad_alloc.
     const TCHAR *UnkStripped() TSTRIPPED;
 
-    void Unk7F0551C0();
-    void Unk7F055258();
-    TINT Unk7F055480() const;
-    void Unk7F055488(TCameraObject *a_pCamera, const TMatrix44 &a_rMatrix,
+    void DestroyViewports();
+    void Render();
+    TINT GetCurrentViewport() const;
+    void SetUpCamera(TCameraObject *a_pCamera, const TMatrix44 &a_rMatrix,
                      const AFreeCamera &a_rInfo);
     virtual void Unk03();
 

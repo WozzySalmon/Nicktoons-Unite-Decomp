@@ -31,40 +31,40 @@ void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadewave", TNULL);
         m_pUnkA0 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnkA0->Unk7F05C010(0);
-    m_pUnkA0->Unk7F05C808();
-    m_pUnkA0->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pUnkA0->SetVisible(0);
+    m_pUnkA0->SetBlendModeAlpha();
+    m_pUnkA0->SetMatrix(TMatrix44::IDENTITY);
     m_fUnkA4 = 0.01f;
     m_fUnkA8 = 0.75f;
     SetModelUnk20(m_pUnkA0, m_fUnkA4);
-    m_pUnkA0->Unk7F05C5A0(0.0f);
+    m_pUnkA0->SetOpacity(0.0f);
 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenade", TNULL);
         m_pUnk90 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk90->Unk7F05C010(1);
-    m_pUnk90->Unk7F05CBEC();
-    m_pUnk90->Unk7F05BEC0(a_rUnk10);
-    m_pUnk90->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pUnk90->SetVisible(1);
+    m_pUnk90->SetBlendModeByClass();
+    m_pUnk90->SetPosition(a_rUnk10);
+    m_pUnk90->SetMatrix(TMatrix44::IDENTITY);
 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeglow", TNULL);
         m_pUnk94 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk94->Unk7F05C010(1);
-    m_pUnk94->Unk7F05CBEC();
-    m_pUnk94->Unk7F05BEC0(a_rUnk10);
-    m_pUnk94->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pUnk94->SetVisible(1);
+    m_pUnk94->SetBlendModeByClass();
+    m_pUnk94->SetPosition(a_rUnk10);
+    m_pUnk94->SetMatrix(TMatrix44::IDENTITY);
     m_pUnk94->m_uiUnk14 |= 0x10;
 
     {
@@ -72,18 +72,18 @@ void AProjectileCrockerToyBlast::Unk05(const TVector4 &a_rUnk10, const TVector4 
         TString8 oName("fx_crockerbluegrenadeexplosion", TNULL);
         m_pUnk98 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk98->Unk7F05C010(0);
-    m_pUnk98->Unk7F05C808();
-    m_pUnk98->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pUnk98->SetVisible(0);
+    m_pUnk98->SetBlendModeAlpha();
+    m_pUnk98->SetMatrix(TMatrix44::IDENTITY);
 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeexplosionglow", TNULL);
         m_pUnk9C = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk9C->Unk7F05C010(0);
-    m_pUnk9C->Unk7F05C808();
-    m_pUnk9C->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pUnk9C->SetVisible(0);
+    m_pUnk9C->SetBlendModeAlpha();
+    m_pUnk9C->SetMatrix(TMatrix44::IDENTITY);
     m_pUnk9C->m_uiUnk14 |= 0x10;
 
     m_iUnk40 = 1;
@@ -108,8 +108,8 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
             m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pUnk44->m_iUnk30, TNULL, 0,
             -0x93, lbl_80198068);
         if (m_oUnk50.IsFinished() || pRayHit != TNULL) {
-            m_pUnk90->Unk7F05C010(0);
-            m_pUnk94->Unk7F05C010(0);
+            m_pUnk90->SetVisible(0);
+            m_pUnk94->SetVisible(0);
 
             // Looks up from the impact for the ground (the distance comes
             // back shortened to the hit).
@@ -124,29 +124,29 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
                 oPosition = m_vUnk10 + oDirection * fDistance;
             oPosition.y += -0.02f;
 
-            m_pUnk98->Unk7F05BEC0(oPosition);
-            m_pUnk9C->Unk7F05BEC0(oPosition);
+            m_pUnk98->SetPosition(oPosition);
+            m_pUnk9C->SetPosition(oPosition);
             SetModelUnk20(m_pUnk98, m_fUnkA4 * 0.55f);
             SetModelUnk20(m_pUnk9C, m_fUnkA4 * 0.55f);
-            m_pUnk98->Unk7F05C010(1);
-            m_pUnk9C->Unk7F05C010(1);
-            m_pUnkA0->Unk7F05BEC0(oPosition);
-            m_pUnkA0->Unk7F05C010(1);
+            m_pUnk98->SetVisible(1);
+            m_pUnk9C->SetVisible(1);
+            m_pUnkA0->SetPosition(oPosition);
+            m_pUnkA0->SetVisible(1);
             m_iUnk40 = 2;
             return;
         }
-        m_pUnk90->Unk7F05BEC0(m_vUnk10);
-        m_pUnk94->Unk7F05BEC0(m_vUnk10);
+        m_pUnk90->SetPosition(m_vUnk10);
+        m_pUnk94->SetPosition(m_vUnk10);
         m_vUnk10 = oTarget;
         return;
     }
     case 2:
-        Unk7F171DA8(a_fDeltaTime);
-        Unk7F171E5C();
+        UpdateBlast(a_fDeltaTime);
+        HitCharactersInBlast();
         SetModelUnk20(m_pUnk98, m_fUnkA4 * 0.55f);
         SetModelUnk20(m_pUnk9C, m_fUnkA4 * 0.55f);
-        m_pUnk98->Unk7F05C5A0(m_pUnkA0->Unk7F05C5B8());
-        m_pUnk9C->Unk7F05C5A0(m_pUnkA0->Unk7F05C5B8());
+        m_pUnk98->SetOpacity(m_pUnkA0->GetOpacity());
+        m_pUnk9C->SetOpacity(m_pUnkA0->GetOpacity());
         if (m_fUnkA8 == 0.0f)
             Unk06();
         return;
@@ -156,9 +156,9 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
 void AProjectileCrockerToyBlast::Unk04()
 {
     if (m_pUnk94)
-        m_pUnk94->Unk7F05D8B4();
+        m_pUnk94->UpdateBillboard();
     if (m_pUnk9C)
-        m_pUnk9C->Unk7F05D8B4();
+        m_pUnk9C->UpdateBillboard();
 }
 
 void AProjectileCrockerToyBlast::Unk06()
@@ -197,14 +197,14 @@ void AProjectileCrockerToyBlast::Unk07()
     Unk06();
 }
 
-void AProjectileCrockerToyBlast::Unk7F171D3C(const TVector4 &a_rTarget)
+void AProjectileCrockerToyBlast::LaunchAt(const TVector4 &a_rTarget)
 {
     TVector4 oDirection(0.0f, 9.8f, 0.0f, 1.0f);
     m_oUnk50.Unk7F1ACD90(oDirection, m_vUnk10, a_rTarget,
                                             m_vUnk10.y - 2.0f);
 }
 
-void AProjectileCrockerToyBlast::Unk7F171DA8(TFLOAT a_fDeltaTime)
+void AProjectileCrockerToyBlast::UpdateBlast(TFLOAT a_fDeltaTime)
 {
     m_fUnkA4 += a_fDeltaTime * 8.0f;
     SetModelUnk20(m_pUnkA0, m_fUnkA4);
@@ -213,12 +213,12 @@ void AProjectileCrockerToyBlast::Unk7F171DA8(TFLOAT a_fDeltaTime)
         m_fUnkA8 = 0.0f;
     TFLOAT fScale = m_fUnkA8 * (4.0f / 3.0f);
     if (fScale > 0.5f)
-        m_pUnkA0->Unk7F05C5A0(1.0f);
+        m_pUnkA0->SetOpacity(1.0f);
     else
-        m_pUnkA0->Unk7F05C5A0(fScale + fScale);
+        m_pUnkA0->SetOpacity(fScale + fScale);
 }
 
-void AProjectileCrockerToyBlast::Unk7F171E5C()
+void AProjectileCrockerToyBlast::HitCharactersInBlast()
 {
     TUINT32 uiCount;
     TUINT32 i = 0;

@@ -67,35 +67,35 @@ void TUnk7F1FE5D0::Unk7F1FE8A4(const TVector4 &a_rPosition, const TPString8 &a_r
 
     if (!m_aModels[0] && a_rModel1.Length()) {
         m_aModels[0] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rModel1);
-        m_aModels[0]->Unk7F05C808();
-        m_aModels[0]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aModels[0]->SetBlendModeAlpha();
+        m_aModels[0]->SetMatrix(TMatrix44::IDENTITY);
         m_aModels[0]->m_uiUnk14 |= 0x10;
         m_aModels[0]->m_vUnk20 = TVector4(0.5f, 0.5f, 1.0f, 1.0f);
-        m_aModels[0]->Unk7F05BEC0(a_rPosition);
-        m_aModels[0]->Unk7F05C5A0(0.0f);
-        m_aModels[0]->Unk7F05C010(1);
+        m_aModels[0]->SetPosition(a_rPosition);
+        m_aModels[0]->SetOpacity(0.0f);
+        m_aModels[0]->SetVisible(1);
     }
     if (!m_aModels[1] && a_rModel2.Length()) {
         m_aModels[1] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rModel2);
-        m_aModels[1]->Unk7F05C808();
-        m_aModels[1]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aModels[1]->SetBlendModeAlpha();
+        m_aModels[1]->SetMatrix(TMatrix44::IDENTITY);
         m_aModels[1]->m_uiUnk14 |= 0x10;
-        m_aModels[1]->Unk7F05BEC0(a_rPosition);
+        m_aModels[1]->SetPosition(a_rPosition);
         m_aModels[1]->m_vUnk20 = TVector4(0.8f, 0.8f, 1.0f, 1.0f);
-        m_aModels[1]->Unk7F05BEC0(a_rPosition);
-        m_aModels[1]->Unk7F05C5A0(0.0f);
-        m_aModels[1]->Unk7F05C010(1);
+        m_aModels[1]->SetPosition(a_rPosition);
+        m_aModels[1]->SetOpacity(0.0f);
+        m_aModels[1]->SetVisible(1);
     }
     if (!m_aModels[2] && a_rModel2.Length()) {
         m_aModels[2] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(a_rModel2);
-        m_aModels[2]->Unk7F05C808();
-        m_aModels[2]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aModels[2]->SetBlendModeAlpha();
+        m_aModels[2]->SetMatrix(TMatrix44::IDENTITY);
         m_aModels[2]->m_uiUnk14 |= 0x10;
-        m_aModels[2]->Unk7F05BEC0(a_rPosition);
+        m_aModels[2]->SetPosition(a_rPosition);
         m_aModels[2]->m_vUnk20 = TVector4(0.8f, 0.8f, 1.0f, 1.0f);
-        m_aModels[2]->Unk7F05BEC0(a_rPosition);
-        m_aModels[2]->Unk7F05C5A0(0.0f);
-        m_aModels[2]->Unk7F05C010(1);
+        m_aModels[2]->SetPosition(a_rPosition);
+        m_aModels[2]->SetOpacity(0.0f);
+        m_aModels[2]->SetVisible(1);
         m_aModels[2]->m_fUnk30 = lbl_801984D0;
     }
 
@@ -132,11 +132,11 @@ void TUnk7F1FE5D0::Unk7F1FEDB0(TFLOAT a_fDeltaTime)
     if (m_pUnkB0) {
         m_vec00 = m_pUnkB0->GetCentre();
         if (m_aModels[0])
-            m_aModels[0]->Unk7F05BEC0(m_vec00);
+            m_aModels[0]->SetPosition(m_vec00);
         if (m_aModels[1])
-            m_aModels[1]->Unk7F05BEC0(m_vec00);
+            m_aModels[1]->SetPosition(m_vec00);
         if (m_aModels[2])
-            m_aModels[2]->Unk7F05BEC0(m_vec00);
+            m_aModels[2]->SetPosition(m_vec00);
     }
 
     // The two effects start when the time passes 0.165 and 0.66 seconds.
@@ -166,7 +166,7 @@ void TUnk7F1FE5D0::Unk7F1FEF84()
 {
     for (TINT i = 0; i < 3; i++) {
         if (m_aModels[i])
-            m_aModels[i]->Unk7F05D8B4();
+            m_aModels[i]->UpdateBillboard();
     }
 }
 
@@ -227,13 +227,13 @@ void TUnk7F1FE5D0::Unk7F1FF118()
         } else if (m_fUnkA0 <= 0.462f) {
             fAlpha = 1.0f - (m_fUnkA0 - 0.132f) * (1.0f / 0.33f);
         } else {
-            m_aModels[0]->Unk7F05C010(0);
+            m_aModels[0]->SetVisible(0);
             return;
         }
 
         vScale *= m_fUnkAC;
     }
-    m_aModels[0]->Unk7F05C5A0(fAlpha);
+    m_aModels[0]->SetOpacity(fAlpha);
     m_aModels[0]->m_vUnk20 = vScale;
 }
 
@@ -259,14 +259,14 @@ void TUnk7F1FE5D0::Unk7F1FF2BC()
         if (m_fUnkA0 <= 0.33f) {
             fAlpha = (m_fUnkA0 - 0.165f) * (1.0f / (0.33f - 0.165f));
         } else if (m_fUnkA0 > 0.825f) {
-            m_aModels[1]->Unk7F05C010(0);
+            m_aModels[1]->SetVisible(0);
             return;
         } else {
             fAlpha = 1.0f - (m_fUnkA0 - 0.33f) * (1.0f / (0.825f - 0.33f));
         }
         vScale *= m_fUnkAC;
     }
-    m_aModels[1]->Unk7F05C5A0(fAlpha);
+    m_aModels[1]->SetOpacity(fAlpha);
     m_aModels[1]->m_vUnk20 = vScale;
 }
 
@@ -289,7 +289,7 @@ void TUnk7F1FE5D0::Unk7F1FF488()
             TFLOAT fT = (m_fUnkA0 - 0.33f) / (0.495f - 0.33f);
             fAlpha = fT * 0.8f;
         } else if (m_fUnkA0 > 1.495f) {
-            m_aModels[2]->Unk7F05C010(0);
+            m_aModels[2]->SetVisible(0);
             Unk7F1FEFFC();
             return;
         } else {
@@ -297,7 +297,7 @@ void TUnk7F1FE5D0::Unk7F1FF488()
         }
         vScale *= m_fUnkAC;
     }
-    m_aModels[2]->Unk7F05C5A0(fAlpha);
+    m_aModels[2]->SetOpacity(fAlpha);
     m_aModels[2]->m_vUnk20 = vScale;
 }
 
@@ -349,7 +349,7 @@ void TUnk7F1FE5D0::Unk7F1FF6C8()
                 TVector4 oScale = vScale;
                 TVector4 oZero = TVector4::VEC_ZERO;
                 AProjectileDebris *pDebris = (AProjectileDebris *)pProjectile;
-                pDebris->Unk7F17AFBC(ppNames[iName], oScale, oZero);
+                pDebris->SetModel(ppNames[iName], oScale, oZero);
                 SetDebrisThrower(pDebris, TNULL);
                 do {
                     iName++;

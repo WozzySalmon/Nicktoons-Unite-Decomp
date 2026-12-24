@@ -355,9 +355,9 @@ void AGhostSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
     case 0x10:
         if (GetGhost()->IsA(&AGhostGuard::ms_oClass)) {
             TRef<AModelInstance> refModel = GetGhost()->m_pAnimD0->GetModelRef();
-            TINT iBone = refModel->Unk7F05C1C0(TString8("c_tail6"));
+            TINT iBone = refModel->GetBone(TString8("c_tail6"));
             TMatrix44 mBone;
-            refModel->Unk7F05C25C(iBone, mBone);
+            refModel->GetBoneMatrix(iBone, mBone);
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197044, mBone.GetTranslation(), TVector4::VEC_NEGY, TTRUE);
         }
         break;

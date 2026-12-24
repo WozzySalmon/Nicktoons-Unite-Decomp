@@ -30,8 +30,8 @@ AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
     }
     m_pUnk04->Unk7F05D870();
     m_pUnk04->m_uiUnk14 &= ~8;
-    m_pUnk04->Unk7F05C808();
-    m_pUnk04->Unk7F05C010(1);
+    m_pUnk04->SetBlendModeAlpha();
+    m_pUnk04->SetVisible(1);
     m_pUnk18 = new TUnk7F069724();
 }
 

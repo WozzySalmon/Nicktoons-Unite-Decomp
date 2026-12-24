@@ -90,7 +90,7 @@ void AModelViewState::OnInsertion()
         TUnk7F04616C oTerrain;
         oNames.Append(TString8("worldmodel"));
         oTerrain.m_pNameVector08 = &oNames;
-        ATerrainInterface::GetSingleton()->Unk7F046124(&oTerrain);
+        ATerrainInterface::GetSingleton()->LoadSections(&oTerrain);
         TFile::Destroy(pFile);
     }
 

@@ -72,7 +72,7 @@ TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
     m_pUnk18->m_fUnkC = 0.0f;
     switch (a_iUnk) {
     case 0x38:
-        if (!Unk7F0CCEA0()) {
+        if (!IsEnemyInMeleeRange()) {
             TVector4 oPoint;
             ((ASyndicateGruntBehaviour *)m_pUnk20)->Unk67(&oPoint, 0);
             if (!m_pUnk24->BuildPath(oPoint, TNULL, 0.01f, 0)) {
@@ -151,7 +151,7 @@ void ASyndicateGruntSchedule::OnTaskFailed(TINT a_iUnk)
     AEnemySchedule::OnTaskFailed(a_iUnk);
 }
 
-TBOOL ASyndicateGruntSchedule::Unk7F0CCEA0()
+TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
 {
     TUnk80195B7C *pData = g_pUnk80195B7C;
     TFLOAT fRadius = pData->m_pUnk10->m_fUnk8;

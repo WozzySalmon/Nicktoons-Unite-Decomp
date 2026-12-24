@@ -26,7 +26,7 @@ public:
     virtual void Unk07();
     virtual TFLOAT Unk08();
 
-    void Unk7F181800(const TVector4 &a_rUnk20);
+    void Launch(const TVector4 &a_rUnk20);
     // Stand-in for a function the original's linker removed. Its -1.0
     // constant stays in .rodata before the vtable.
     TSTRIPPED TFLOAT StrippedNegOne();

@@ -22,8 +22,8 @@ public:
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual void Unk7F150928(); // slot 85
-    virtual void Unk7F1515E0(); // slot 90
+    virtual void Bounce(); // slot 85
+    virtual void CreateAnimations(); // slot 90
 
     APropTramp *m_pUnk270;   // 0x270, the trampoline it carries
     TUnk7F022F6C *m_pUnk274; // 0x274, the named animation it adds

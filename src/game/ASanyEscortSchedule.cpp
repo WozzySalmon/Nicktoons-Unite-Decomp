@@ -68,17 +68,17 @@ TBOOL ASanyEscortSchedule::StartTask(TINT a_iUnk)
     TBOOL bFound = 0;
     switch (a_iUnk) {
     case 0x90:
-        bFound = ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5194(vec);
+        bFound = ((ASandyBehaviourEscort *)pUnk20)->GetEscortGoal(vec);
         if (bFound != 0 && ((AAINavigator *)m_pUnk24)->BuildPath(vec, 0, 0.01f, 0) == 0)
             return TTRUE;
         return TFALSE;
     case 0x91:
-        bFound = ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B53A8(vec);
+        bFound = ((ASandyBehaviourEscort *)pUnk20)->GetPointOnPath(vec);
         if (bFound != 0 && ((AAINavigator *)m_pUnk24)->BuildPath(vec, 0, 0.01f, 0) == 0)
             return TTRUE;
         return TFALSE;
     case 0x92:
-        ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5524();
+        ((ASandyBehaviourEscort *)pUnk20)->ResetPathProgress();
         return TTRUE;
     case 0x0F:
         ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
@@ -117,7 +117,7 @@ void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (m_pUnk18->m_pUnk4 != TNULL)
             id = m_pUnk18->m_iUnk8;
         if (id == 0x77) {
-            if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5534() != 0 &&
+            if (((ASandyBehaviourEscort *)pUnk20)->IsPlayerTooFar() != 0 &&
                 ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 1) {
                 StartSchedule(0x78);
                 if (pFriend != 0)

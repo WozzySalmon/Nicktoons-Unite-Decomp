@@ -44,8 +44,8 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
         m_aFists[1] = pManager->Unk7F05F25C(oName);
     }
     for (TINT i = 0; i < 2; i++) {
-        m_aFists[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
-        m_aFists[i]->Unk7F05CBEC();
+        m_aFists[i]->SetMatrix(TMatrix44::IDENTITY);
+        m_aFists[i]->SetBlendModeByClass();
         m_aFists[i]->Unk7F05CD80(1);
         m_aFists[i]->Unk7F05CEC8(0, 0);
         m_aScales[i].Set(TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_afUnk10[i], 0.0f);
@@ -55,8 +55,8 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
         TString8 oName("fx_vladfattackglow", 0);
         m_oGlow = pManager->Unk7F05F25C(oName);
     }
-    m_oGlow->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_oGlow->Unk7F05C808();
+    m_oGlow->SetMatrix(TMatrix44::IDENTITY);
+    m_oGlow->SetBlendModeAlpha();
     m_oGlow->Unk7F05CD80(1);
     m_oGlow->m_uiUnk14 |= 0x10;
     {
@@ -64,17 +64,17 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
         TString8 oName("fx_vladfattackglowadd", 0);
         m_oGlowAdd = pManager->Unk7F05F25C(oName);
     }
-    m_oGlowAdd->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_oGlowAdd->Unk7F05C808();
+    m_oGlowAdd->SetMatrix(TMatrix44::IDENTITY);
+    m_oGlowAdd->SetBlendModeAlpha();
     m_oGlowAdd->Unk7F05CD80(1);
     m_oGlowAdd->m_uiUnk14 |= 0x10;
-    m_oGlowAdd->Unk7F05D584(TVector4::VEC_NEGY);
+    m_oGlowAdd->SetBillboardUp(TVector4::VEC_NEGY);
     Unk7F1EA8EC(0);
 
     if (m_pOwner->IsA(&AVlad::ms_oClass)) {
         TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(a_pOwner)->m_pAnimD0->GetModelRef());
-        m_iRightHand = oModel->Unk7F05C1C0(TString8("c_r_hand", TNULL));
-        m_iLeftHand = oModel->Unk7F05C1C0(TString8("c_l_hand", TNULL));
+        m_iRightHand = oModel->GetBone(TString8("c_r_hand", TNULL));
+        m_iLeftHand = oModel->GetBone(TString8("c_l_hand", TNULL));
     }
 }
 
@@ -110,9 +110,9 @@ void TUnk7F1E939C::Unk7F1E9C44()
     if (m_pOwner->IsA(&AVlad::ms_oClass)) {
         TMatrix44 oHand;
         TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iRightHand, oHand);
+        oModel->GetBoneMatrix(m_iRightHand, oHand);
         vPosition = oHand.GetTranslation();
-        oModel->Unk7F05C25C(m_iLeftHand, oHand);
+        oModel->GetBoneMatrix(m_iLeftHand, oHand);
         vPosition.Add(oHand.GetTranslation());
         vPosition.Multiply(0.5f);
     } else if (m_pOwner->IsA(&ACalamitous::ms_oClass)) {
@@ -154,7 +154,7 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
 
     for (TINT i = 0; i < 2; i++) {
         m_aScales[i].Unk7F1F6ED4(a_fDeltaTime);
-        m_aFists[i]->Unk7F05CFAC((m_aScales + i)->m_fUnk0, 0, 0.0f, 0);
+        m_aFists[i]->SetFXMeshValues((m_aScales + i)->m_fUnk0, 0, 0.0f, 0);
     }
     // The glow grows and shrinks once per period.
     m_fGlowTime += a_fDeltaTime;
@@ -235,34 +235,34 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
     AProjectileVladFastAttackMissile *pMissile =
         (AProjectileVladFastAttackMissile *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x14, vPosition, vVelocity);
     if (pMissile) {
-        pMissile->Unk7F174E4C((TINT)m_pOwner, 0x26F);
+        pMissile->SetUp((TINT)m_pOwner, 0x26F);
         // A reference cast: AsVector3() keeps &vPosition in a saved register.
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x251, (const TVector3 &)vPosition, -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x251, (const TVector3 &)vPosition, -1.0f);
     }
 }
 
 void TUnk7F1E939C::Unk7F1EA844()
 {
     if (m_oGlow->m_uiUnk14 & 1) {
-        m_oGlow->Unk7F05D8B4();
-        m_oGlowAdd->Unk7F05D8B4();
+        m_oGlow->UpdateBillboard();
+        m_oGlowAdd->UpdateBillboard();
     }
 }
 
 void TUnk7F1E939C::Unk7F1EA888(const TVector4 &a_rcPosition)
 {
     for (TINT i = 0; i < 2; i++)
-        m_aFists[i]->Unk7F05BEC0(a_rcPosition);
-    m_oGlow->Unk7F05BEC0(a_rcPosition);
-    m_oGlowAdd->Unk7F05BEC0(a_rcPosition);
+        m_aFists[i]->SetPosition(a_rcPosition);
+    m_oGlow->SetPosition(a_rcPosition);
+    m_oGlowAdd->SetPosition(a_rcPosition);
 }
 
 void TUnk7F1E939C::Unk7F1EA8EC(TINT a_iVisible)
 {
     for (TINT i = 0; i < 2; i++)
-        m_aFists[i]->Unk7F05C010(a_iVisible);
-    m_oGlow->Unk7F05C010(a_iVisible);
-    m_oGlowAdd->Unk7F05C010(a_iVisible);
+        m_aFists[i]->SetVisible(a_iVisible);
+    m_oGlow->SetVisible(a_iVisible);
+    m_oGlowAdd->SetVisible(a_iVisible);
 }
 
 // The original's last constant, -1.0f before the vtable, is read by no code:

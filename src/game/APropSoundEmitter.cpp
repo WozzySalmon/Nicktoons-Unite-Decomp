@@ -49,14 +49,14 @@ void APropSoundEmitter::Tick(TFLOAT a_fDeltaTime)
     if (iStartPlaying == 1) {
         if (m_iUnkDC == 0 && m_iUnkE0 == -1) {
             TFLOAT fMaxDistanceSq = m_fMaxSoundDistance * m_fMaxSoundDistance;
-            iSound = ASoundManager::ms_pSingleton->Unk7F03CEBC(m_iSoundEffect, m_vTranslation, 1.0f, 0, 0.0f, fMaxDistanceSq);
+            iSound = ASoundManager::ms_pSingleton->PlayCue3DEx(m_iSoundEffect, m_vTranslation, 1.0f, 0, 0.0f, fMaxDistanceSq);
             m_iUnkE0 = iSound;
             m_iUnkDC = iStartPlaying;
         }
     } else if (m_iUnkDC == 1) {
         iSound = m_iUnkE0;
         if (iSound != -1) {
-            ASoundManager::ms_pSingleton->Unk7F03D078(iSound);
+            ASoundManager::ms_pSingleton->StopCue(iSound);
             m_iUnkE0 = -1;
             m_iUnkDC = 0;
         }

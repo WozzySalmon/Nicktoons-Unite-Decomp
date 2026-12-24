@@ -194,7 +194,7 @@ void AFloatHudElement::UpdateItems()
         }
 
         TVector3 vScreen = pEntry->GetPosition();
-        pViewport->Unk7F0568A8(&vScreen);
+        pViewport->ProjectToScreen(&vScreen);
         pEntry->m_fDistanceSq = fDistanceSq;
         pEntry->m_iX = (TINT16)vScreen.x;
         pEntry->m_iY = (TINT16)vScreen.y;

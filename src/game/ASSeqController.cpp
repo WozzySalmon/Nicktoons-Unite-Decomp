@@ -61,17 +61,17 @@ ASSeqController::ASSeqController()
     m_vecUnk20.Clear();
     m_vecUnk44.Clear();
     m_pFade = new ASSeqFade;
-    Unk7F23B224(s_strASSeqControllerIni);
+    LoadList(s_strASSeqControllerIni);
 }
 
 ASSeqController::~ASSeqController()
 {
-    Unk7F23A678();
+    DeleteScripts();
     delete m_pFade;
     m_pFade = TNULL;
 }
 
-void ASSeqController::Unk7F23A4AC(TFLOAT a_fDeltaTime)
+void ASSeqController::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bUnk60) {
         m_bUnk60 = TFALSE;
@@ -80,7 +80,7 @@ void ASSeqController::Unk7F23A4AC(TFLOAT a_fDeltaTime)
     }
     if (!m_vecUnk20.IsEmpty()) {
         for (TINT i = 0; i < m_iNumActors; i++) {
-            if (Unk7F23B050(i, 1))
+            if (IsActorFlagSet(i, 1))
                 m_apActors[i]->Unk4(a_fDeltaTime);
         }
         T2DynamicVector<ASSeq *>::Iterator it = m_vecUnk20.Begin();
@@ -99,7 +99,7 @@ void ASSeqController::Unk7F23A4AC(TFLOAT a_fDeltaTime)
         m_pFade->Update(a_fDeltaTime);
 }
 
-void ASSeqController::Unk7F23A678()
+void ASSeqController::DeleteScripts()
 {
     T2DynamicVector<ASSeq *>::Iterator it = m_vecUnk20.Begin();
     T2DynamicVector<ASSeq *>::Iterator itEnd = m_vecUnk20.End();
@@ -120,7 +120,7 @@ void ASSeqController::Unk7F23A678()
         delete pActor;
     }
 
-    Unk7F23AECC();
+    DestroyActors();
     m_oTree.Clear();
     m_iUnk7C = 0;
     m_iUnk70 = 0;
@@ -132,10 +132,10 @@ struct TUnk7F23A89CEntry {
     TUINT32 m_uiSize;
 };
 
-TBOOL ASSeqController::Unk7F23A89C(const TCHAR *a_szFileName)
+TBOOL ASSeqController::LoadScript(const TCHAR *a_szFileName)
 {
-    ASSeq *pScript = Unk7F23AD7C(m_vecUnk08, a_szFileName);
-    ASSeq *pPlaying = Unk7F23AD7C(m_vecUnk20, a_szFileName);
+    ASSeq *pScript = FindScriptByFile(m_vecUnk08, a_szFileName);
+    ASSeq *pPlaying = FindScriptByFile(m_vecUnk20, a_szFileName);
     if (pScript != TNULL || pPlaying != TNULL)
         return TTRUE;
 
@@ -181,13 +181,13 @@ TBOOL ASSeqController::Unk7F23A89C(const TCHAR *a_szFileName)
 
     delete[] pEntries;
     TFile::Destroy(pFile);
-    Unk7F23B5A0();
+    RemoveUnusedActors();
     return TTRUE;
 }
 
-ASSeq *ASSeqController::Unk7F23AB94(const TCHAR *a_szName)
+ASSeq *ASSeqController::StartScript(const TCHAR *a_szName)
 {
-    ASSeq *pScript = Unk7F23ACBC(m_vecUnk08, a_szName);
+    ASSeq *pScript = FindScriptByName(m_vecUnk08, a_szName);
     if (pScript != TNULL) {
         T2DynamicVector<ASSeq *>::Iterator it = m_vecUnk08.Find(pScript);
         m_vecUnk08.Erase(it);
@@ -195,21 +195,21 @@ ASSeq *ASSeqController::Unk7F23AB94(const TCHAR *a_szName)
         pScript->Start();
         return pScript;
     }
-    Unk7F23ACBC(m_vecUnk20, a_szName);
+    FindScriptByName(m_vecUnk20, a_szName);
     return TNULL;
 }
 
-TBOOL ASSeqController::Unk7F23AC40() { return m_vecUnk20.IsEmpty() ? TFALSE : TTRUE; }
+TBOOL ASSeqController::IsPlaying() { return m_vecUnk20.IsEmpty() ? TFALSE : TTRUE; }
 
-ASSeq *ASSeqController::Unk7F23AC6C(const TCHAR *a_szName)
+ASSeq *ASSeqController::FindScript(const TCHAR *a_szName)
 {
-    ASSeq *pScript = Unk7F23ACBC(m_vecUnk08, a_szName);
+    ASSeq *pScript = FindScriptByName(m_vecUnk08, a_szName);
     if (pScript == TNULL)
-        pScript = Unk7F23ACBC(m_vecUnk20, a_szName);
+        pScript = FindScriptByName(m_vecUnk20, a_szName);
     return pScript;
 }
 
-ASSeq *ASSeqController::Unk7F23ACBC(T2DynamicVector<ASSeq *> &a_rScripts, const TCHAR *a_szName)
+ASSeq *ASSeqController::FindScriptByName(T2DynamicVector<ASSeq *> &a_rScripts, const TCHAR *a_szName)
 {
     T2DynamicVector<ASSeq *>::Iterator it = a_rScripts.Begin();
     T2DynamicVector<ASSeq *>::Iterator itEnd = a_rScripts.End();
@@ -221,7 +221,7 @@ ASSeq *ASSeqController::Unk7F23ACBC(T2DynamicVector<ASSeq *> &a_rScripts, const 
     return TNULL;
 }
 
-ASSeq *ASSeqController::Unk7F23AD7C(T2DynamicVector<ASSeq *> &a_rScripts, const TCHAR *a_szFileName)
+ASSeq *ASSeqController::FindScriptByFile(T2DynamicVector<ASSeq *> &a_rScripts, const TCHAR *a_szFileName)
 {
     T2DynamicVector<ASSeq *>::Iterator it = a_rScripts.Begin();
     T2DynamicVector<ASSeq *>::Iterator itEnd = a_rScripts.End();
@@ -233,7 +233,7 @@ ASSeq *ASSeqController::Unk7F23AD7C(T2DynamicVector<ASSeq *> &a_rScripts, const 
     return TNULL;
 }
 
-void ASSeqController::Unk7F23AE38(TINT a_iCount)
+void ASSeqController::CreateActors(TINT a_iCount)
 {
     m_iNumActors = a_iCount;
     m_apActors = (TUnk7F23A0D8 **)TMalloc(a_iCount * 4);
@@ -242,7 +242,7 @@ void ASSeqController::Unk7F23AE38(TINT a_iCount)
     m_apUnk40 = (TUINT *)TMalloc(m_iNumActors * 4);
 }
 
-void ASSeqController::Unk7F23AECC()
+void ASSeqController::DestroyActors()
 {
     if (m_apActors != TNULL)
         TFree(m_apActors);
@@ -252,7 +252,7 @@ void ASSeqController::Unk7F23AECC()
     m_iNumActors = 0;
 }
 
-void ASSeqController::Unk7F23AF1C(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL a_bUpdate)
+void ASSeqController::SetActor(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL a_bUpdate)
 {
     m_apActors[a_iIndex] = a_pActor;
     if (a_bUpdate) {
@@ -272,13 +272,13 @@ void ASSeqController::Unk7F23AF1C(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL
 
 ANTWorldEntity *ASSeqController::GetActor(TINT a_iIndex) { return static_cast<ANTWorldEntity *>(m_apActors[a_iIndex]); }
 
-void ASSeqController::Unk7F23B018()
+void ASSeqController::ClearActorFlags()
 {
     for (TINT i = 0; i < m_iNumActors; i++)
         m_apUnk40[i] = 0;
 }
 
-TBOOL ASSeqController::Unk7F23B050(TINT a_iIndex, TINT a_iFlag) const
+TBOOL ASSeqController::IsActorFlagSet(TINT a_iIndex, TINT a_iFlag) const
 {
     TINT iMask = 1 << a_iFlag;
     if (m_apUnk40[a_iIndex] & iMask)
@@ -286,42 +286,42 @@ TBOOL ASSeqController::Unk7F23B050(TINT a_iIndex, TINT a_iFlag) const
     return 0;
 }
 
-void ASSeqController::Unk7F23B078(TINT a_iIndex, TINT a_iFlag)
+void ASSeqController::SetActorFlag(TINT a_iIndex, TINT a_iFlag)
 {
     m_apUnk40[a_iIndex] |= 1 << a_iFlag;
 }
 
-void ASSeqController::Unk7F23B098(TINT a_iActor, TINT a_iUnk)
+void ASSeqController::TakeActor(TINT a_iActor, TINT a_iUnk)
 {
     T2DynamicVector<TUnk7F23A0D8 *>::Iterator it = m_vecUnk44.Begin();
     T2DynamicVector<TUnk7F23A0D8 *>::Iterator itEnd = m_vecUnk44.End();
     for (; it != itEnd; ++it) {
         if (it.Value() == m_apActors[a_iActor])
-            Unk7F23B078(a_iActor, 1);
+            SetActorFlag(a_iActor, 1);
     }
 }
 
-void ASSeqController::Unk7F23B15C()
+void ASSeqController::FindActors()
 {
     for (TINT i = 0; i < m_iNumActors; i++) {
         if (i >= m_iUnk74 && i <= m_iUnk78) {
-            Unk7F23AF1C(i, static_cast<ANTWorldEntity *>(TUnk80195960::ms_pSingleton), 0);
+            SetActor(i, static_cast<ANTWorldEntity *>(TUnk80195960::ms_pSingleton), 0);
         } else if (i == 0) {
-            Unk7F23AF1C(i, TNULL, 0);
+            SetActor(i, TNULL, 0);
         } else {
             ANTWorldEntity *pFound = ANTEntityManager::ms_pSingleton->FindById(i);
             ANTWorldEntity *pActor = GetActor(i);
-            Unk7F23AF1C(i, pFound ? pFound : pActor, 0);
+            SetActor(i, pFound ? pFound : pActor, 0);
         }
     }
 }
 
-// Stripped functions' constants (2.0, then 1.0) sit before Unk7F23B224's
+// Stripped functions' constants (2.0, then 1.0) sit before LoadList's
 // strings.
 static TSTRIPPED TFLOAT ASSeqController_StrippedTwo() { return 2.0f; }
 static TSTRIPPED TFLOAT ASSeqController_StrippedOne() { return 1.0f; }
 
-void ASSeqController::Unk7F23B224(const TCHAR *a_szFileName)
+void ASSeqController::LoadList(const TCHAR *a_szFileName)
 {
     TString8 strUnused1;
     TString8 strUnused2("");
@@ -357,10 +357,10 @@ void ASSeqController::Unk7F23B224(const TCHAR *a_szFileName)
     }
 
     delete pReader;
-    Unk7F23AE38(m_oTree.Size());
+    CreateActors(m_oTree.Size());
 }
 
-void ASSeqController::Unk7F23B5A0()
+void ASSeqController::RemoveUnusedActors()
 {
     if (m_vecUnk20.Size() != 0)
         return;
@@ -389,13 +389,13 @@ void ASSeqController::Unk7F23B5A0()
             }
             if (pEntity != TNULL) {
                 pEntity->m_iUnk04 = iActor;
-                Unk7F23AF1C(iActor, pEntity, 0);
+                SetActor(iActor, pEntity, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "dutchmanShip_rig", -1) == 0) {
                 ANTWorldEntity *pShip = ANTEntityManager::ms_pSingleton->CreateEntity(&AActorFlyingDutchmanShip::ms_oClass);
                 pShip->m_iUnk04 = iActor;
-                Unk7F23AF1C(iActor, pShip, 0);
+                SetActor(iActor, pShip, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB1", -1) == 0) {
@@ -404,7 +404,7 @@ void ASSeqController::Unk7F23B5A0()
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(3);
                 pTurret->m_iUnk04 = iActor;
-                Unk7F23AF1C(iActor, pTurret, 0);
+                SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB2", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
@@ -412,7 +412,7 @@ void ASSeqController::Unk7F23B5A0()
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(0);
                 pTurret->m_iUnk04 = iActor;
-                Unk7F23AF1C(iActor, pTurret, 0);
+                SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB3", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
@@ -420,7 +420,7 @@ void ASSeqController::Unk7F23B5A0()
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(2);
                 pTurret->m_iUnk04 = iActor;
-                Unk7F23AF1C(iActor, pTurret, 0);
+                SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB4", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
@@ -428,7 +428,7 @@ void ASSeqController::Unk7F23B5A0()
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(1);
                 pTurret->m_iUnk04 = iActor;
-                Unk7F23AF1C(iActor, pTurret, 0);
+                SetActor(iActor, pTurret, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "portal", -1) == 0) {
@@ -436,28 +436,28 @@ void ASSeqController::Unk7F23B5A0()
                 pEntity->PostCreate();
                 pEntity->SetVisible(0);
                 pEntity->m_iUnk04 = iActor;
-                Unk7F23AF1C(iActor, pEntity, 0);
+                SetActor(iActor, pEntity, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->CreateEntity(&AActorHarvesterSuck::ms_oClass);
                 pEntity->SetVisible(0);
                 pEntity->m_iUnk04 = iActor;
-                Unk7F23AF1C(iActor, pEntity, 0);
+                SetActor(iActor, pEntity, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck02", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->CreateEntity(&AActorHarvesterSuck::ms_oClass);
                 pEntity->SetVisible(0);
                 pEntity->m_iUnk04 = iActor;
-                Unk7F23AF1C(iActor, pEntity, 0);
+                SetActor(iActor, pEntity, 0);
                 continue;
             }
             itActor->GetSecond();
             if (itActor->GetSecond().m_strMesh.m_iStrLen > 0) {
                 AActor *pActor = static_cast<AActor *>(ANTEntityManager::ms_pSingleton->CreateEntity(&AActor::ms_oClass));
                 if (pActor->ConnectToModel(itActor->GetSecond().m_strMesh, iActor) == TTRUE) {
-                    Unk7F23AF1C(iActor, pActor, 0);
+                    SetActor(iActor, pActor, 0);
                     pActor->Unk7F23A134(itActor->GetSecond().m_strId.m_pBuffer);
                 } else {
                     ANTEntityManager::ms_pSingleton->HideEntity(pActor);
@@ -467,7 +467,7 @@ void ASSeqController::Unk7F23B5A0()
     }
 }
 
-TUnk7F23BF28 *ASSeqController::Unk7F23BF28()
+TUnk7F23BF28 *ASSeqController::TakeSlot()
 {
     for (TINT i = 0; i < 16; i++) {
         if (m_aUnkA0[i].m_iUnk04 == 0) {
@@ -478,7 +478,7 @@ TUnk7F23BF28 *ASSeqController::Unk7F23BF28()
     return TNULL;
 }
 
-void ASSeqController::Unk7F23BF64(TUnk7F23BF28 *a_pSlot)
+void ASSeqController::FreeSlot(TUnk7F23BF28 *a_pSlot)
 {
     for (TINT i = 0; i < 16; i++) {
         if (m_aUnkA0[i].m_cUnk00 == a_pSlot->m_cUnk00) {
@@ -488,7 +488,7 @@ void ASSeqController::Unk7F23BF64(TUnk7F23BF28 *a_pSlot)
     }
 }
 
-void ASSeqController::Unk7F23BFB0(ASSeq *a_pScript)
+void ASSeqController::OnScriptEnded(ASSeq *a_pScript)
 {
     if (TStringManager::String8CompareNoCase(a_pScript->GetName(), "L1_CS1") == 0) {
         m_bUnk60 = 1;

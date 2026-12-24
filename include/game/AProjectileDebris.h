@@ -26,8 +26,8 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
-    void Unk7F17AFBC(const TString8 &a_rName, const TVector4 &a_rVec, const TVector4 &a_rDir);
-    void Unk7F17B148(TINT a_iMaterial, TVector4 a_vScale);
+    void SetModel(const TString8 &a_rName, const TVector4 &a_rVec, const TVector4 &a_rDir);
+    void SetMaterial(TINT a_iMaterial, TVector4 a_vScale);
 
     ANTWorldEntity *m_pUnk40;     // 0x40: the entity the debris was thrown by
     TRef<AModelInstance> m_pUnk44; // 0x44: its counted model instance

@@ -30,9 +30,9 @@ public:
     virtual void Unk07();
     virtual TFLOAT Unk08();
 
-    void Unk7F176360(const TVector4 &a_rUnk20);
-    void Unk7F176EFC();
-    void Unk7F177094(TINT a_iUnk1, TINT a_iUnk2);
+    void Launch(const TVector4 &a_rUnk20);
+    void CreateAnimations();
+    void SetUp(TINT a_iUnk1, TINT a_iUnk2);
 
     // Stand-in for a function the original's linker removed. Its -1.0
     // constant stays in .rodata before the vtable.

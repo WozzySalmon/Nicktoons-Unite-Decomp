@@ -124,7 +124,7 @@ void AEnemy::Reset(TINT a_iUnk)
 {
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05C68C();
+        ref->SetBlendModeOpaque();
     }
     m_fUnk3EC = 0.0f;
     m_oUnk3D4.Set(6, TFALSE);
@@ -388,9 +388,9 @@ void AEnemy::KnockBackFrom(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPositio
 
 void AEnemy::PlayHitSound(TINT a_iSound)
 {
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0x72, m_vTranslation.AsVector3(), -1.0f);
+    ASoundManager::ms_pSingleton->PlayCue3D(0x72, m_vTranslation.AsVector3(), -1.0f);
     if ((TUINT)a_iSound <= 0x292)
-        ASoundManager::ms_pSingleton->Unk7F03CE84(a_iSound, m_vTranslation.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(a_iSound, m_vTranslation.AsVector3(), -1.0f);
 }
 
 TBOOL AEnemy::TakesDamageFrom(TINT a_iKind)
@@ -460,7 +460,7 @@ void AEnemy::OnDeath()
 {
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05C808();
+        ref->SetBlendModeAlpha();
     }
     SetStunEffect(0);
     {
@@ -537,7 +537,7 @@ void AEnemy::DropPickups()
                         m_uiUnk3E0 = 0;
                 }
             }
-            APickup2 *pPickup = (APickup2 *)TUnk7F14A874::ms_pSingleton->Unk7F14AA28(m_uiUnk3E0);
+            APickup2 *pPickup = (APickup2 *)TUnk7F14A874::ms_pSingleton->TakePickup(m_uiUnk3E0);
             if (pPickup != TNULL) {
                 if (GetFirstTarget() != TNULL)
                     pPickup->AddTarget(GetFirstTarget());
@@ -547,7 +547,7 @@ void AEnemy::DropPickups()
                 pPickup->Throw((ACollisionManager2 *)static_cast<ANTWorldEntity *>(this), vOffset);
                 if (pPickup->IsA(&APickupSolid::ms_oClass)) {
                     if (!pPickup->IsA(&APickupSubquestToken::ms_oClass))
-                        ((APickupSolid *)pPickup)->Unk7F147E90();
+                        ((APickupSolid *)pPickup)->StartBlink();
                 }
             }
         }
@@ -652,7 +652,7 @@ void AEnemy::Unk7F0BECEC()
     TMatrix44 mTransform;
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05BDBC(mTransform);
+        ref->GetMatrix(mTransform);
     }
     vForward = mTransform.AsBasisVector4(BASISVECTOR_FORWARD);
     vForward.Multiply(-1.0f);
@@ -714,7 +714,7 @@ void AEnemy::PutInPoofer()
         ANTCharEntity *pChar = this;
         pChar->m_pUnk20->m_iUnk38 = 0;
         pChar->m_iUnk24 = 0x40;
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x56, m_vTranslation.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x56, m_vTranslation.AsVector3(), -1.0f);
         SetStunEffect(0);
         ResetComponents();
     }
@@ -984,7 +984,7 @@ TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
                     TVector4 vHit = pEntity->GetCentre() - vDirection * pEntity->m_fUnk80;
                     if (a_iUnk2 == 0 && pEntity->IsA(&APlayerEntity::ms_oClass) &&
                         ((APlayerEntity *)pEntity)->IsShieldUp()) {
-                        ((APlayerEntity *)pEntity)->GetShield()->Unk7F1ECBF8();
+                        ((APlayerEntity *)pEntity)->GetShield()->Lower();
                         ((APlayerEntity *)pEntity)->SetShielding(0);
                     }
                     if (pEntity->IsA(&APlayerEntity::ms_oClass)) {
@@ -993,7 +993,7 @@ TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
                                 ((APlayerEntity *)pEntity)->GetShield()->HandleMessage(static_cast<TObject *>(this),
                                                                                      a_iUnk1, &vHit);
                             } else {
-                                ((APlayerEntity *)pEntity)->GetShield()->Unk7F1ECBF8();
+                                ((APlayerEntity *)pEntity)->GetShield()->Lower();
                                 ((APlayerEntity *)pEntity)->SetShielding(0);
                                 pEntity->HandleMessage(static_cast<TObject *>(this), a_iUnk1, &vHit);
                             }
@@ -1049,7 +1049,7 @@ inline void *AEnemy::GetLifeStep() { return *(void **)&TUnk8019599C::ms_pSinglet
 inline void AEnemy::SetEnemyOpacity(TFLOAT a_fUnk)
 {
     TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-    ref->Unk7F05C5A0(a_fUnk);
+    ref->SetOpacity(a_fUnk);
 }
 
 // The sweep's filter, emitted after the inline functions of AEnemy.

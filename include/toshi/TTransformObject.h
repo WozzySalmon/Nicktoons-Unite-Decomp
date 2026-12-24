@@ -19,8 +19,8 @@ public:
     TMatrix44 *Pop();
     // The split-screen manager resets the stack and pushes a copy of a
     // matrix; its own unit defines these (fn_7F055528, fn_7F055548).
-    void Unk7F055528();
-    void Unk7F055548(const TMatrix44 &a_rMatrix);
+    void Reset();
+    void Push(const TMatrix44 &a_rMatrix);
     // Written in src/toshi/TRenderInterface.cpp (EndScene calls it).
     TBOOL IsEmpty();
 

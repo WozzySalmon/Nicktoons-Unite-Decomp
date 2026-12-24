@@ -22,16 +22,16 @@ void APropFlyThroughTrigger::ProcessParams(AEntityParams *a_pProperties)
 
 void APropFlyThroughTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnkE0 == 0) {
-        if (Unk7F153FCC(a_rObject) != 0) {
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 1 && m_iUnkE0 == 0) {
+        if (AcceptsObject(a_rObject) != 0) {
             ATriggerUtil::TriggerAllTargets(this);
-            Unk7F151A98();
+            StartFlyThrough();
             m_iUnkE0 = 1;
         }
     }
 }
 
-void APropFlyThroughTrigger::Unk7F151A98()
+void APropFlyThroughTrigger::StartFlyThrough()
 {
     TPooledString8 *pString = m_strCameraAnim.GetPtr();
     TBOOL bEmpty = (pString != TNULL) ? pString->m_oString.Length() == 0 : 1;
@@ -44,14 +44,14 @@ void APropFlyThroughTrigger::Unk7F151A98()
 
 void APropFlyThroughTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnkE0 == 0) {
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 1 && m_iUnkE0 == 0) {
         ATriggerUtil::TriggerAllTargets(this);
-        Unk7F151A98();
+        StartFlyThrough();
         m_iUnkE0 = 1;
     }
 }
 
-void APropFlyThroughTrigger::Unk7F151B80()
+void APropFlyThroughTrigger::TriggerEndTarget()
 {
     TPooledString8 *pString = m_strOnEndTarget.GetPtr();
     TBOOL bEmpty = (pString != TNULL) ? pString->m_oString.Length() == 0 : 1;
@@ -62,9 +62,9 @@ void APropFlyThroughTrigger::Unk7F151B80()
     }
 }
 
-TBOOL APropFlyThroughTrigger::Unk7F153FCC(TObject &a_rObject)
+TBOOL APropFlyThroughTrigger::AcceptsObject(TObject &a_rObject)
 {
-    TBOOL bResult = APropTrigger::Unk7F153FCC(a_rObject);
+    TBOOL bResult = APropTrigger::AcceptsObject(a_rObject);
     if (bResult) {
         TClass *pPlayerClass = &APlayerEntity::ms_oClass;
         if (a_rObject.GetClass()->IsA(pPlayerClass)) {

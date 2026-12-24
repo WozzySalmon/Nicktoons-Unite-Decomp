@@ -89,7 +89,7 @@ static TPString8Static s_strSoundImpactSG = "SoundImpact";
 TDEFINE_CLASS(ASyndicateGrunt, AEnemy, 0x10000, 16);
 
 // Other units' functions called here. Every callee keeps its address name.
-void Unk7F05C25C(TRef<AModelInstance> *a_pRef, TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
+void GetBoneMatrix(TRef<AModelInstance> *a_pRef, TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
 void ReturnToIdle(ANTWorldEntity *, TINT) __asm__("ReturnToIdle__13ANTCharEntityi");
 TObject *CollideSweptAABB(ACollisionManager2 *, TVector4 *, const TVector4 *, const TVector4 *, const TFLOAT &,
     void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("CollideSweptAABB__18ACollisionManager2RC8TVector4N21PfP8TVector4fPiPvT8iii");
@@ -118,11 +118,11 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     FindComponent<AGndMotorComponent>()->Unk19(1.0f);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBone404 = oModel->Unk7F05C1C0(TString8("ch_r_locator", TNULL));
+        m_iBone404 = oModel->GetBone(TString8("ch_r_locator", TNULL));
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05D9BC(m_iUnk400, 0.0f);
+        oModel->BlendToState(m_iUnk400, 0.0f);
     }
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
     m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
@@ -176,7 +176,7 @@ void ASyndicateGrunt::Tick(TFLOAT a_fDeltaTime)
     if (m_pUnk420 != 0) {
         m_fUnk41C += a_fDeltaTime;
         if (m_fUnk41C > 2.2f)
-            Unk7F0C9E34();
+            ClearProjectile();
     }
     TINT eState = GetState();
     switch (eState) {
@@ -184,18 +184,18 @@ void ASyndicateGrunt::Tick(TFLOAT a_fDeltaTime)
     case 0x22:
         m_fUnk410 = 0.0f;
         if (m_iUnk408 != 0)
-            Unk7F0C9760();
+            CheckShockContact();
         break;
     }
     m_pUnk3B4->Unk7F1E621C(a_fDeltaTime);
 }
 
-void ASyndicateGrunt::Unk7F0C9760()
+void ASyndicateGrunt::CheckShockContact()
 {
     static TVector4 s_vShockExtent(0.1f, 0.1f, 0.1f, 1.0f);
     // The shock: a short sweep down from the hand bone.
     TMatrix44 oMatrix;
-    GetModelRef(this)->Unk7F05C25C(m_iBone404, oMatrix);
+    GetModelRef(this)->GetBoneMatrix(m_iBone404, oMatrix);
     ANTCharEntity *pChar = this;
     TVector4 vNormal;
     TINT iOut;
@@ -222,7 +222,7 @@ void ASyndicateGrunt::Unk7F0C9760()
 
 void ASyndicateGrunt::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    Unk7F0C9E34();
+    ClearProjectile();
     AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
@@ -230,7 +230,7 @@ void ASyndicateGrunt::OnDeath()
 {
     SetStunEffect(0);
     m_iUnk40C = 0;
-    Unk7F0C9E34();
+    ClearProjectile();
     AEnemy::OnDeath();
 }
 
@@ -257,7 +257,7 @@ void ASyndicateGrunt::Unk7F0804C4()
     }
 }
 
-void ASyndicateGrunt::Unk7F0C9E34()
+void ASyndicateGrunt::ClearProjectile()
 {
     if (m_pUnk420 != TNULL) {
         m_fUnk41C = 0.0f;
@@ -342,13 +342,13 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
         TVector4 vStart;
         TVector4 vVelocity;
         TMatrix44 oBone;
-        GetModelRef(this)->Unk7F05C25C(m_iBone404, oBone);
+        GetModelRef(this)->GetBoneMatrix(m_iBone404, oBone);
         ANTCharEntity *pChar = this;
         vStart = oBone.GetTranslation();
         vVelocity = pChar->GetFacing();
         vVelocity.y = -2.0f;
         vVelocity.Multiply(3.5f);
-        Unk7F0C9E34();
+        ClearProjectile();
         m_pUnk420 = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0, vStart, vVelocity);
         if (m_pUnk420 != TNULL) {
             m_fUnk41C = 0.0f;
@@ -361,13 +361,13 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
             vVelocity = GetFacing();
             vVelocity.y = -2.0f;
             vVelocity.Multiply(3.5f);
-            ((AProjectileGruntBomb *)m_pUnk420)->Unk7F186298(vVelocity);
+            ((AProjectileGruntBomb *)m_pUnk420)->Launch(vVelocity);
             m_pUnk420 = TNULL;
         }
     } else if (pFrame->m_strName == s_strGruntShockSG.m_oString) {
         TVector4 vPosition;
         TMatrix44 oBone;
-        GetModelRef(this)->Unk7F05C25C(m_iBone404, oBone);
+        GetModelRef(this)->GetBoneMatrix(m_iBone404, oBone);
         ANTCharEntity *pChar = this;
         vPosition = oBone.GetTranslation();
         TINT iId = 0x3D;
@@ -451,7 +451,7 @@ void ASyndicateGrunt::Unk7F07E374(const TVector4 &a_rcDirection)
 
 void ASyndicateGrunt::Unk7F08048C()
 {
-    Unk7F0C9E34();
+    ClearProjectile();
     SetState(0x21, -1.0f);
 }
 
@@ -466,7 +466,7 @@ void ASyndicateGrunt::Unk7F080490(TINT /* a_iUnk */)
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
 inline TINT ASyndicateGrunt::Unk145() { return 0; }
-inline TFLOAT ASyndicateGrunt::Unk7F0CB044() { return g_pUnk80195B7C->m_pUnk4->m_fUnk0; }
+inline TFLOAT ASyndicateGrunt::GetAttackMemoryTime() { return g_pUnk80195B7C->m_pUnk4->m_fUnk0; }
 // Its 1.0f comes after the class name in .rodata: deferred inline
 // functions are compiled after the static initialiser.
 inline TFLOAT ASyndicateGrunt::Unk7F080494() { return 1.0f; }

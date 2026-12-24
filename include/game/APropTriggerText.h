@@ -26,7 +26,7 @@ public:
     TUINT8 m_aUnk10C[4]; // 0x10C
 
 private:
-    void Unk7F1552E4();
+    void ShowText();
 };
 
 inline APropTriggerText::APropTriggerText()

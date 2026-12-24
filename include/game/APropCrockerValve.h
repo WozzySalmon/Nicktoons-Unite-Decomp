@@ -21,7 +21,7 @@ public:
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void PreRenderUpdate(); // slot 22
-    void Unk7F129380(TBOOL a_bUnk); // called by ACrocker
+    void SetShielded(TBOOL a_bUnk); // called by ACrocker
     virtual void Unk7F084718(); // slot 59
 
     // GCC writes these inline virtual functions after the static

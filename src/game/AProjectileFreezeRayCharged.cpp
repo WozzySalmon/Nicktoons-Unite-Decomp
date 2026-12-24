@@ -46,13 +46,13 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
 {
     for (TINT i = 0; i < 2; i++) {
         m_aSnowflakes[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_snowflake", 0));
-        m_aSnowflakes[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
-        m_aSnowflakes[i]->Unk7F05C010(0);
-        m_aSnowflakes[i]->Unk7F05C808();
+        m_aSnowflakes[i]->SetMatrix(TMatrix44::IDENTITY);
+        m_aSnowflakes[i]->SetVisible(0);
+        m_aSnowflakes[i]->SetBlendModeAlpha();
         m_aSnowflakes[i]->m_uiUnk14 |= 0x10;
     }
 
-    m_aSnowflakes[0]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f,
+    m_aSnowflakes[0]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f,
                                            TMath::Max(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD0,
                                                       TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD4)));
 
@@ -77,10 +77,10 @@ void AProjectileFreezeRayCharged::Unk05(const TVector4 &a_rUnk10, const TVector4
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 }
 
-void AProjectileFreezeRayCharged::Unk7F183518(TUnk7F183518 *a_pUnk)
+void AProjectileFreezeRayCharged::StartCharging(TUnk7F183518 *a_pUnk)
 {
     m_pUnk48 = a_pUnk;
     m_iUnk68 = 1;
@@ -89,12 +89,12 @@ void AProjectileFreezeRayCharged::Unk7F183518(TUnk7F183518 *a_pUnk)
 void AProjectileFreezeRayCharged::Unk03(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk68 == 1)
-        Unk7F1836C0(a_fDeltaTime);
+        UpdateFlight(a_fDeltaTime);
     else
-        Unk7F18355C(a_fDeltaTime);
+        UpdateCrystal(a_fDeltaTime);
 }
 
-void AProjectileFreezeRayCharged::Unk7F18355C(TFLOAT a_fDeltaTime)
+void AProjectileFreezeRayCharged::UpdateCrystal(TFLOAT a_fDeltaTime)
 {
     m_pUnk64->Tick(a_fDeltaTime);
     m_oUnk70.Unk7F1E7084(a_fDeltaTime);
@@ -116,19 +116,19 @@ void AProjectileFreezeRayCharged::Unk07()
         m_pUnk64->Hide();
     if (m_oUnk70.GetTimeLeft() != -1.0f)
         m_oUnk70.Unk7F1E70D4();
-    m_aSnowflakes[0]->Unk7F05C010(0);
-    m_aSnowflakes[1]->Unk7F05C010(0);
+    m_aSnowflakes[0]->SetVisible(0);
+    m_aSnowflakes[1]->SetVisible(0);
     if (m_pUnkD0) {
         m_pUnkD0->StopEmitting(0, 1);
         m_pUnkD0 = TNULL;
     }
 }
 
-void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
+void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
 {
     if (lbl_8019806C == m_fUnk34) {
-        m_aSnowflakes[0]->Unk7F05C010(1);
-        m_aSnowflakes[1]->Unk7F05C010(1);
+        m_aSnowflakes[0]->SetVisible(1);
+        m_aSnowflakes[1]->SetVisible(1);
         m_pUnkD0 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_80197068, m_vUnk10, TVector4::VEC_POSY, TTRUE);
     }
@@ -140,12 +140,12 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
     if (m_pUnkD0)
         m_pUnkD0->m_vPosition = m_vUnk10;
 
-    m_aSnowflakes[0]->Unk7F05BEC0(m_vUnk10);
-    m_aSnowflakes[1]->Unk7F05BEC0(m_vUnk10);
+    m_aSnowflakes[0]->SetPosition(m_vUnk10);
+    m_aSnowflakes[1]->SetPosition(m_vUnk10);
 
     TFLOAT fSpin = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkAC * a_fDeltaTime;
-    m_aSnowflakes[0]->Unk7F05D520(fSpin);
-    m_aSnowflakes[1]->Unk7F05D520(-fSpin);
+    m_aSnowflakes[0]->AddTurn(fSpin);
+    m_aSnowflakes[1]->AddTurn(-fSpin);
     m_oUnk4C.Unk7F1E6DA4(a_fDeltaTime);
 
     TFLOAT fHalf = 0.5f;
@@ -216,7 +216,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
                     vAxis *= TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk78;
                     TUnk7F16D7CC *pShard = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x10, vShard, vAxis);
                     if (pShard)
-                        ((AProjectileFreezeRay *)pShard)->Unk7F182934((TUnk7F1820F8Obj *)m_pUnk48, 1);
+                        ((AProjectileFreezeRay *)pShard)->SetUp((TUnk7F1820F8Obj *)m_pUnk48, 1);
                 }
 
                 TVector4 vUp(TVector4::VEC_NEGY);
@@ -229,13 +229,13 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
                 else
                     oMatrix.LookAtDirection(vUp, TVector4::VEC_NEGY);
                 m_oUnk70.Unk7F1E6E70(oMatrix);
-                ASoundManager::ms_pSingleton->Unk7F03CE84(0x53, vHit.AsVector3(), -1.0f);
+                ASoundManager::ms_pSingleton->PlayCue3D(0x53, vHit.AsVector3(), -1.0f);
             } else {
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E2C, vHit, vNormal, TTRUE);
             }
 
-            m_aSnowflakes[0]->Unk7F05C010(0);
-            m_aSnowflakes[1]->Unk7F05C010(0);
+            m_aSnowflakes[0]->SetVisible(0);
+            m_aSnowflakes[1]->SetVisible(0);
             m_iUnk68 = 2;
             if (m_pUnkD0) {
                 m_pUnkD0->StopEmitting(0, 1);
@@ -248,8 +248,8 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
 void AProjectileFreezeRayCharged::Unk04()
 {
     if (m_iUnk68 == 1) {
-        m_aSnowflakes[0]->Unk7F05D8B4();
-        m_aSnowflakes[1]->Unk7F05D8B4();
+        m_aSnowflakes[0]->UpdateBillboard();
+        m_aSnowflakes[1]->UpdateBillboard();
     }
 }
 

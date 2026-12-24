@@ -102,10 +102,10 @@ TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
 
 TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
 
-// AProjectileCrockerPowerDrain::Unk7F16F818 (sets the missile's velocity).
-void Unk7F16F818(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("Unk7F16F818__28AProjectileCrockerPowerDrainRC8TVector4");
+// AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
+void SetVelocity(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
 
-void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
 
 TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 
@@ -239,12 +239,12 @@ ACalamitous::ACalamitous()
 
     SetHudElement((TUnk7F01C4FC *)new TUnk7F019BD4(static_cast<ANTCharEntity *>(this)));
     m_oComponents.m_pMotor->SetUnk10(0);
-    GetModelRef(this)->Unk7F05D948(UpdateAttachmentsCallback, this);
+    GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
     ANTCharEntity *pChar = this;
-    m_aiUnk420[0] = GetModelRef(pChar)->Unk7F05C1C0(TString8("c_boss01"));
-    m_aiUnk420[2] = GetModelRef(pChar)->Unk7F05C1C0(TString8("c_boss03"));
-    m_aiUnk420[1] = GetModelRef(pChar)->Unk7F05C1C0(TString8("c_boss02"));
-    m_aiUnk420[3] = GetModelRef(pChar)->Unk7F05C1C0(TString8("c_boss04"));
+    m_aiUnk420[0] = GetModelRef(pChar)->GetBone(TString8("c_boss01"));
+    m_aiUnk420[2] = GetModelRef(pChar)->GetBone(TString8("c_boss03"));
+    m_aiUnk420[1] = GetModelRef(pChar)->GetBone(TString8("c_boss02"));
+    m_aiUnk420[3] = GetModelRef(pChar)->GetBone(TString8("c_boss04"));
     pChar->m_fUnk80 = 5.0f;
 
     m_apTurret[0] = new ACalamitousTurret(s_strACalamitousB2.m_oString);
@@ -255,23 +255,23 @@ ACalamitous::ACalamitous()
     m_apTurret[2]->SetVisible(1);
     m_apTurret[1]->SetVisible(1);
     m_apTurret[3]->SetVisible(1);
-    m_aiUnk430[0] = GetModelRef(m_apTurret[0])->Unk7F05C1C0(TString8("ch_turret02"));
-    m_aiUnk430[2] = GetModelRef(m_apTurret[2])->Unk7F05C1C0(TString8("ch_turret03"));
-    m_aiUnk430[1] = GetModelRef(m_apTurret[1])->Unk7F05C1C0(TString8("ch_turret04"));
-    m_aiUnk430[3] = GetModelRef(m_apTurret[3])->Unk7F05C1C0(TString8("ch_turret01"));
+    m_aiUnk430[0] = GetModelRef(m_apTurret[0])->GetBone(TString8("ch_turret02"));
+    m_aiUnk430[2] = GetModelRef(m_apTurret[2])->GetBone(TString8("ch_turret03"));
+    m_aiUnk430[1] = GetModelRef(m_apTurret[1])->GetBone(TString8("ch_turret04"));
+    m_aiUnk430[3] = GetModelRef(m_apTurret[3])->GetBone(TString8("ch_turret01"));
 
     m_iUnk45C = 3;
     m_apShield[0] = new AShieldCalamitousVlad((TINT)m_apTurret[0], TVector4(0.0f, 0.75f, 0.0f, 1.0f));
-    m_apShield[0]->Unk7F1ECAC4();
+    m_apShield[0]->Raise();
     m_afUnk46C[0] = 0.0f;
     m_apShield[1] = new AShieldCalamitousPlankton(m_apTurret[1], TVector4(0.0f, 0.75f, 0.0f, 1.0f));
-    m_apShield[1]->Unk7F1ECAC4();
+    m_apShield[1]->Raise();
     m_afUnk46C[1] = 0.0f;
     m_apShield[2] = new AShieldCalamitousCrocker(m_apTurret[2], TVector4(0.0f, 0.75f, 0.0f, 1.0f));
-    m_apShield[2]->Unk7F1ECAC4();
+    m_apShield[2]->Raise();
     m_afUnk46C[2] = 0.0f;
     m_apShield[3] = new AShieldCalamitous(m_apTurret[3], TVector4(0.0f, 0.75f, 0.0f, 1.0f));
-    m_apShield[3]->Unk7F1ECAC4();
+    m_apShield[3]->Raise();
     m_afUnk46C[3] = 0.0f;
     m_oUnk560.m_pUnk2E0 = (TUINT8 *)pChar;
 
@@ -353,7 +353,7 @@ void ACalamitous::PostCreate()
     oName.Format("irisdoor");
     m_pUnk850 = (APropDoorManual *)ANTWorldEntity::FindEntity(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
-    m_pUnk850->Unk7F140A30();
+    m_pUnk850->CloseManuallyAtOnce();
 
     // The cages and switches whose models are reset when the fight starts
     // (a static of this function: the original writes it with the function).
@@ -431,7 +431,7 @@ void ACalamitous::MoveToCurrentCharacter()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk420[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk420[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(m_vecUnk440);
     SetPosition(m_vecUnk440);
@@ -444,7 +444,7 @@ void ACalamitous::UpdateAttachments()
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_aiUnk420[i], oMatrix);
+            oModel->GetBoneMatrix(m_aiUnk420[i], oMatrix);
         }
         Unk7F2932B8(oMatrix, lbl_801984C8);
         m_apTurret[i]->SetMatrix(oMatrix);
@@ -463,7 +463,7 @@ void ACalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_fUnk418 <= 0.0f && Unk7F0776EC(a_iUnk) && GetState() != 0xA1 && GetState() != 0xA2 &&
         GetState() != 0xA9 && !((TObject *)a_pUnk)->IsA(&ACalamitous::ms_oClass)) {
-        TBOOL bShieldUp = m_apShield[m_iUnk41C]->Unk7F1ED4DC();
+        TBOOL bShieldUp = m_apShield[m_iUnk41C]->IsUp();
         if (bShieldUp) {
             m_apShield[m_iUnk41C]->HandleMessage(a_pUnk, a_iUnk, a_pOut);
         } else {
@@ -619,7 +619,7 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     case 0xA6:
         m_fUnk4A0 = 0.0f;
-        m_pUnk850->Unk7F140A10();
+        m_pUnk850->OpenManually();
         break;
     case 0xA7:
         m_iUnk4AC = 0;
@@ -636,12 +636,12 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         TVector4 vOffset = rPosition - m_vecUnk4C0;
         m_fUnk4A0 = vOffset.DotProduct3(vDirection) * 3.0f / fLength;
         m_fUnk4A4 = g_pUnk80195B1C->m_pUnkC->m_fUnk12C;
-        m_pUnk850->Unk7F1409F0();
+        m_pUnk850->CloseManually();
         break;
     }
     case 0xA8:
         m_fUnk4A0 = 0.0f;
-        m_pUnk850->Unk7F1409F0();
+        m_pUnk850->CloseManually();
         m_fUnk4A4 = g_pUnk80195B1C->m_pUnkC->m_fUnk12C;
         break;
     }
@@ -705,7 +705,7 @@ void ACalamitous::UpdateFacing(TFLOAT a_fDeltaTime)
             m_fUnk234 = 0.0f;
     }
     TRef<AModelInstance> oModel(GetModelRef(this));
-    oModel->Unk7F05BD54(m_vecUnk880, GetFacing());
+    oModel->SetPositionAndDirection(m_vecUnk880, GetFacing());
 }
 
 APlayerEntity *ACalamitous::FindClosestFreePlayer()
@@ -717,7 +717,7 @@ APlayerEntity *ACalamitous::FindClosestFreePlayer()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
 
@@ -756,7 +756,7 @@ void ACalamitous::Unk7F116330()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
     vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
@@ -770,7 +770,7 @@ void ACalamitous::Unk7F116330()
         if (pShot) {
             pShot->m_iUnk54 = (TINT)pPlayer;
             pShot->m_iUnk50 = (TINT) static_cast<ANTCharEntity *>(this);
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x9E, vPosition.AsVector3(), -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(0x9E, vPosition.AsVector3(), -1.0f);
         }
     }
 }
@@ -790,19 +790,19 @@ void ACalamitous::UpdateShields(TFLOAT a_fDeltaTime)
             if (m_aiUnk47C[i] == 1) {
                 m_afUnk48C[i] -= a_fDeltaTime;
                 if (m_afUnk48C[i] < 0.0f) {
-                    if (m_apShield[i]->Unk7F1ED4DC() == TTRUE)
-                        m_apShield[i]->Unk7F1ECBF8();
+                    if (m_apShield[i]->IsUp() == TTRUE)
+                        m_apShield[i]->Lower();
                     else
-                        m_apShield[i]->Unk7F1ECAC4();
+                        m_apShield[i]->Raise();
                     m_afUnk48C[i] = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.2f);
                 }
-            } else if (m_apShield[i]->Unk7F1ED4DC() == TFALSE && GetState() != 0xA5 &&
+            } else if (m_apShield[i]->IsUp() == TFALSE && GetState() != 0xA5 &&
                        GetState() != 0xA9 && GetState() != 0xA2) {
-                m_apShield[i]->Unk7F1ECAC4();
+                m_apShield[i]->Raise();
                 m_fUnk858 = 1.0f;
             }
-        } else if (m_apShield[i]->Unk7F1ED4DC() == TTRUE) {
-            m_apShield[i]->Unk7F1ECBF8();
+        } else if (m_apShield[i]->IsUp() == TTRUE) {
+            m_apShield[i]->Lower();
         }
         m_apShield[i]->Tick(a_fDeltaTime);
     }
@@ -899,7 +899,7 @@ void ACalamitous::FireArcShot()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
     TVector4 vDirection(Unk7F312390(m_fUnk864), 0.3f, Unk7F312518(m_fUnk864), 1.0f);
@@ -917,8 +917,8 @@ void ACalamitous::FireArcShot()
     TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1D, vPosition, vDirection);
     if (pShot) {
         pShot->m_pUnk44 = static_cast<ANTCharEntity *>(this);
-        Unk7F16F818(pShot, vVelocity);
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x9E, vPosition.AsVector3(), -1.0f);
+        SetVelocity(pShot, vVelocity);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x9E, vPosition.AsVector3(), -1.0f);
     }
 }
 
@@ -934,7 +934,7 @@ APlayerEntity *ACalamitous::PickTargetPlayer(TFLOAT a_fAngle, TFLOAT a_fMinRange
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+            oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
         }
         TVector4 vToTarget;
         oMatrix.GetTranslation(vToTarget);
@@ -961,7 +961,7 @@ APlayerEntity *ACalamitous::PickTargetPlayer(TFLOAT a_fAngle, TFLOAT a_fMinRange
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+            oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
         }
         TVector4 vToTarget;
         oMatrix.GetTranslation(vToTarget);
@@ -990,7 +990,7 @@ void ACalamitous::FireStraightShot()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
     TVector4 vDirection(Unk7F312390(m_fUnk864), 0.0f, Unk7F312518(m_fUnk864), 1.0f);
@@ -999,7 +999,7 @@ void ACalamitous::FireStraightShot()
         (AProjectileVlad *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x13, vPosition, vDirection);
     if (pProjectile) {
         pProjectile->Unk7F174A54((AActor *)static_cast<ANTCharEntity *>(this));
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x268, vPosition.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x268, vPosition.AsVector3(), -1.0f);
     }
 }
 
@@ -1013,11 +1013,11 @@ void ACalamitous::Unk7F11757C(TFLOAT a_fDeltaTime)
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
     Unk7F1E2990(&m_oUnk560, vPosition);
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0x48, vPosition.AsVector3(), -1.0f);
+    ASoundManager::ms_pSingleton->PlayCue3D(0x48, vPosition.AsVector3(), -1.0f);
 }
 
 // Lobs an air-blast grenade at a player in front of the boss.
@@ -1027,7 +1027,7 @@ void ACalamitous::LobAirBlastGrenade()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
     TFLOAT fAngle = DegreesToRadians(60.0f);
@@ -1049,10 +1049,10 @@ void ACalamitous::LobAirBlastGrenade()
         (AProjectileAirBlastGrenade *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vPosition, vVelocity);
     if (pGrenade) {
         TFLOAT fTwoPi = g_fTwoPi;
-        pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
+        pGrenade->Start(static_cast<ANTCharEntity *>(this), 100, fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
         // A plain cast, not AsVector3(): the inline's this register would
         // stand in for the position's address here.
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x9C, reinterpret_cast<TVector3 &>(vPosition), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x9C, reinterpret_cast<TVector3 &>(vPosition), -1.0f);
     }
 }
 
@@ -1063,7 +1063,7 @@ void ACalamitous::Unk7F117A0C()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
     TFLOAT fAngle = DegreesToRadians(60.0f);
@@ -1078,7 +1078,7 @@ void ACalamitous::Unk7F117A0C()
     ClampDirection(vDirection, GetFacing(), fAngle);
     vVelocity = vDirection * 12.0f;
     TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x15, vPosition, vVelocity);
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0x9F, vPosition.AsVector3(), -1.0f);
+    ASoundManager::ms_pSingleton->PlayCue3D(0x9F, vPosition.AsVector3(), -1.0f);
 }
 
 // Lobs a pulse grenade at a player in front of the boss; it follows the
@@ -1089,7 +1089,7 @@ void ACalamitous::LobPulseGrenade()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
     TFLOAT fAngle = DegreesToRadians(60.0f);
@@ -1111,9 +1111,9 @@ void ACalamitous::LobPulseGrenade()
         (AProjectilePlanktonPulseGrenade *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1F, vPosition, vVelocity);
     if (pGrenade) {
         pGrenade->m_pUnk40 = (TUnk7F177094 *)static_cast<ANTCharEntity *>(this);
-        pGrenade->Unk7F177094(m_aiUnk430[m_iUnk41C], (TINT)m_apTurret[m_iUnk41C]->m_pAnimD0);
-        pGrenade->Unk7F176360(vVelocity);
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x9F, vPosition.AsVector3(), -1.0f);
+        pGrenade->SetUp(m_aiUnk430[m_iUnk41C], (TINT)m_apTurret[m_iUnk41C]->m_pAnimD0);
+        pGrenade->Launch(vVelocity);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x9F, vPosition.AsVector3(), -1.0f);
     }
 }
 
@@ -1127,7 +1127,7 @@ TMatrix44 ACalamitous::GetGunMatrix()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     return oMatrix;
 }
@@ -1136,7 +1136,7 @@ void ACalamitous::UpdateVisibility(void *a_pUnk, TINT a_iUnk)
 {
     this->AEnemyBoss::UpdateVisibility(a_pUnk, a_iUnk);
     for (TINT i = 0; i < 4; i++) {
-        if (m_apShield[i] && m_apShield[i]->Unk7F1ED4DC())
+        if (m_apShield[i] && m_apShield[i]->IsUp())
             m_apShield[i]->PreRenderUpdate();
     }
     Unk7F1EA844(&m_oUnk500);
@@ -1210,8 +1210,8 @@ void ACalamitous::OnGeneratorToggled(ANTWorldEntity *a_pGenerator, TINT a_iOn, A
         return;
 
     a_pBoss->m_aiUnk47C[iCharacter] = a_iOn;
-    if (a_iOn == 0 && a_pBoss->m_apShield[iCharacter]->Unk7F1ED4DC() == TFALSE)
-        a_pBoss->m_apShield[iCharacter]->Unk7F1ECAC4();
+    if (a_iOn == 0 && a_pBoss->m_apShield[iCharacter]->IsUp() == TFALSE)
+        a_pBoss->m_apShield[iCharacter]->Raise();
     else
         a_pBoss->m_afUnk48C[iCharacter] = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.2f);
 }
@@ -1322,7 +1322,7 @@ TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0) {
         if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
-            m_pUnk2C = ASSeqController::ms_pSingleton->Unk7F23BF28();
+            m_pUnk2C = ASSeqController::ms_pSingleton->TakeSlot();
             SetUnkB8Bit3(this, IsVisible());
             SetState(5, -1.0f);
             m_pUnk2C->m_oUnk10 = GetTransform();
@@ -1346,18 +1346,18 @@ TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
             i++;
         }
-        if (!ASSeqController::ms_pSingleton->Unk7F23B050(a_iUnk3, 0)) {
+        if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
             SetMatrix(m_pUnk2C->m_oUnk10);
             TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->Unk25(vDirection);
-            GetModelRef(this)->Unk7F05BD54(m_vecUnk880, GetFacing());
+            GetModelRef(this)->SetPositionAndDirection(m_vecUnk880, GetFacing());
         }
         GetAnim(this)->KillAllAnimations();
         SetState(2, -1.0f);
         FindComponent<AActorComponent>()->SetUnk10(0);
-        ASSeqController::ms_pSingleton->Unk7F23BF64(m_pUnk2C);
+        ASSeqController::ms_pSingleton->FreeSlot(m_pUnk2C);
         return TTRUE;
     }
     return TFALSE;
@@ -1368,7 +1368,7 @@ void ACalamitous::SetPosition(const TVector4 &a_rPosition)
     ANTCharEntity *pChar = this;
     pChar->ANTWorldEntityAnimated::SetPosition(a_rPosition);
     TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-    oModel->Unk7F05BEC0(m_vecUnk880);
+    oModel->SetPosition(m_vecUnk880);
 }
 
 void ACalamitous::UpdateAimBlend(TFLOAT a_fDeltaTime)
@@ -1388,7 +1388,7 @@ void ACalamitous::AimAtPlayer(TFLOAT a_fMinRange, TFLOAT a_fMaxRange)
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_apTurret[m_iUnk41C]->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk430[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
     APlayerEntity *pTarget = PickTargetPlayer(DegreesToRadians(60.0f), 0.0f, 100.0f);
@@ -1442,8 +1442,8 @@ void ACalamitous::DropAirBlastGrenade()
         (AProjectileAirBlastGrenade *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vPosition, vDirection);
     if (pGrenade) {
         TFLOAT fTwoPi = g_fTwoPi;
-        pGrenade->Unk7F1789E8(static_cast<ANTCharEntity *>(this), 100, fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x9C, vPosition.AsVector3(), -1.0f);
+        pGrenade->Start(static_cast<ANTCharEntity *>(this), 100, fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
+        ASoundManager::ms_pSingleton->PlayCue3D(0x9C, vPosition.AsVector3(), -1.0f);
     }
 }
 
@@ -1470,13 +1470,13 @@ void ACalamitous::MoveShrinkRay(TVector4 &a_rPosition)
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_aiUnk420[m_iUnk41C], oMatrix);
+        oModel->GetBoneMatrix(m_aiUnk420[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vOffset);
     TVector4 vModelPosition;
     {
         TRef<AModelInstance> oModel(GetModelRef(this));
-        Unk7F05BF24(oModel, vModelPosition);
+        GetModelPosition(oModel, vModelPosition);
     }
     vOffset.Substract(vModelPosition);
     SetPosition(m_vecUnk880 + vOffset);
@@ -1534,9 +1534,9 @@ void ACalamitous::PlayCharacterSound(TINT a_iUnk, const TVector3 *a_pPosition)
     }
     if (iSound != -1) {
         if (a_pPosition)
-            ASoundManager::ms_pSingleton->Unk7F03CE84(iSound, *a_pPosition, -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(iSound, *a_pPosition, -1.0f);
         else
-            ASoundManager::ms_pSingleton->Unk7F03CE84(iSound, m_vTranslation.AsVector3(), -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(iSound, m_vTranslation.AsVector3(), -1.0f);
     }
 }
 

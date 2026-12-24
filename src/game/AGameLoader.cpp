@@ -70,7 +70,7 @@ void AGameLoader::CreateLevelPools()
     ADeathZone::CreateVictims();
     Unk7F13F0E4();
     Unk7F1EF144();
-    TUnk7F1EF680List::Unk7F1EFD44();
+    TUnk7F1EF680List::CreatePool();
     Unk7F025878();
     Unk7F1ABE3C();
 }
@@ -81,7 +81,7 @@ void AGameLoader::DestroyLevelPools()
     TUnk80195CD4::ms_pSingleton->Unk7F062B1C();
     AAIWaypoint::sm_FreeList.DeleteAll();
     DestroyNodePool();
-    TUnk7F1EF680List::Unk7F1EFDAC();
+    TUnk7F1EF680List::DestroyPool();
     Unk7F1EF1AC();
     TUnk7F2B38EC::Unk7F2B3964();
     Unk7F0258CC();

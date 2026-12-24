@@ -48,15 +48,15 @@ TUnk7F089CDC::~TUnk7F089CDC()
 void TUnk7F089CDC::Unk7F089DC8()
 {
     m_pUnk30 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(*s_strPropShrink.m_oString);
-    m_pUnk30->Unk7F05C808();
+    m_pUnk30->SetBlendModeAlpha();
     m_pUnk30->m_uiUnk14 |= 0x10;
     m_pUnk30->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     m_pUnk34 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(*s_strPropShrink.m_oString);
-    m_pUnk34->Unk7F05C808();
+    m_pUnk34->SetBlendModeAlpha();
     m_pUnk34->m_uiUnk14 |= 0x10;
     m_pUnk34->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     m_pUnk38 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(*s_strPropShrink.m_oString);
-    m_pUnk38->Unk7F05C808();
+    m_pUnk38->SetBlendModeAlpha();
     m_pUnk38->m_uiUnk14 |= 0x10;
     m_pUnk38->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
 }
@@ -117,13 +117,13 @@ void TUnk7F089CDC::Unk8()
     TVector4 vPos;
 
     if (m_iUnk4C == 1) {
-        m_pUnk30->Unk7F05C010(1);
-        m_pUnk34->Unk7F05C010(1);
-        m_pUnk38->Unk7F05C010(1);
+        m_pUnk30->SetVisible(1);
+        m_pUnk34->SetVisible(1);
+        m_pUnk38->SetVisible(1);
         m_iUnk4C = 0;
     }
 
-    TINT iResult = ARenderer::ms_pSingleton->Unk7F056B20(&m_vPos, (TVector4 *)&vScreen, 40.0f, 40.0f, 40.0f, 40.0f);
+    TINT iResult = ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(&m_vPos, (TVector4 *)&vScreen, 40.0f, 40.0f, 40.0f, 40.0f);
     if (iResult == 0) {
         vPos = m_vPos;
     } else if (iResult != 9) {
@@ -133,7 +133,7 @@ void TUnk7F089CDC::Unk8()
         TVector3 vOrigin;
         TVector3 vDirection;
         GetRotation(qCamera, pCamera->GetMatrix());
-        ARenderer::ms_pSingleton->Unk7F0570F4(&vCamera.AsVector3(), &qCamera, &vScreen, &vOrigin, &vDirection);
+        ARenderer::ms_pSingleton->GetScreenRay(&vCamera.AsVector3(), &qCamera, &vScreen, &vOrigin, &vDirection);
 
         TVector4 vRayStart;
         vRayStart.Set(vOrigin);
@@ -157,35 +157,35 @@ void TUnk7F089CDC::Unk8()
     }
 
     if (m_iUnk4C == 1) {
-        m_pUnk30->Unk7F05C010(0);
-        m_pUnk34->Unk7F05C010(0);
-        m_pUnk38->Unk7F05C010(0);
+        m_pUnk30->SetVisible(0);
+        m_pUnk34->SetVisible(0);
+        m_pUnk38->SetVisible(0);
     } else {
         TFLOAT fScale = Unk7F0883A8();
-        m_pUnk30->Unk7F05BEC0(vPos);
+        m_pUnk30->SetPosition(vPos);
         m_pUnk30->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
-        m_pUnk30->Unk7F05C5A0(m_fUnk10 * m_fUnk3C);
-        m_pUnk30->Unk7F05D8B4();
+        m_pUnk30->SetOpacity(m_fUnk10 * m_fUnk3C);
+        m_pUnk30->UpdateBillboard();
 
         TFLOAT fScale34 = fScale * 0.8f;
         m_pUnk34->SetUnk20(TVector4(fScale34, fScale34, fScale34, 1.0f));
-        m_pUnk34->Unk7F05BEC0(vPos + TVector4(0.0f, 0.076f, 0.0f, 1.0f));
-        m_pUnk34->Unk7F05C5A0(m_fUnk10 * m_fUnk40);
-        m_pUnk34->Unk7F05D8B4();
+        m_pUnk34->SetPosition(vPos + TVector4(0.0f, 0.076f, 0.0f, 1.0f));
+        m_pUnk34->SetOpacity(m_fUnk10 * m_fUnk40);
+        m_pUnk34->UpdateBillboard();
 
         TFLOAT fScale38 = fScale * 0.6f;
         m_pUnk38->SetUnk20(TVector4(fScale38, fScale38, fScale38, 1.0f));
-        m_pUnk38->Unk7F05BEC0(vPos + TVector4(0.0f, 0.152f, 0.0f, 1.0f));
-        m_pUnk38->Unk7F05C5A0(m_fUnk10 * m_fUnk44);
-        m_pUnk38->Unk7F05D8B4();
+        m_pUnk38->SetPosition(vPos + TVector4(0.0f, 0.152f, 0.0f, 1.0f));
+        m_pUnk38->SetOpacity(m_fUnk10 * m_fUnk44);
+        m_pUnk38->UpdateBillboard();
     }
 }
 
 void TUnk7F089CDC::SetUnk18(TINT a_iUnk)
 {
-    m_pUnk30->Unk7F05C010(a_iUnk);
-    m_pUnk34->Unk7F05C010(a_iUnk);
-    m_pUnk38->Unk7F05C010(a_iUnk);
+    m_pUnk30->SetVisible(a_iUnk);
+    m_pUnk34->SetVisible(a_iUnk);
+    m_pUnk38->SetVisible(a_iUnk);
     m_iUnk18 = a_iUnk;
 }
 

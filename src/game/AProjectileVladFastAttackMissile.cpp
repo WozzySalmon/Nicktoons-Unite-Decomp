@@ -66,7 +66,7 @@ void AProjectileVladFastAttackMissile::Unk05(const TVector4 &a_rUnk10, const TVe
         lbl_801972A4, m_vUnk10, TVector4::VEC_POSY, TTRUE);
 }
 
-void AProjectileVladFastAttackMissile::Unk7F174E4C(TINT a_iUnk44, TINT a_iUnk144)
+void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
 {
     m_iUnk144 = a_iUnk144;
     if (!m_pUnk48) {
@@ -82,12 +82,12 @@ void AProjectileVladFastAttackMissile::Unk03(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
     if (m_iUnk40)
-        Unk7F174EEC(a_fDeltaTime);
+        UpdateExplosion(a_fDeltaTime);
     else
-        Unk7F175024(a_fDeltaTime);
+        UpdateFlight(a_fDeltaTime);
 }
 
-void AProjectileVladFastAttackMissile::Unk7F174EEC(TFLOAT a_fDeltaTime)
+void AProjectileVladFastAttackMissile::UpdateExplosion(TFLOAT a_fDeltaTime)
 {
     TUnk7F1E6BEC *pHelper80 = &m_oHelper80;
     pHelper80->Unk7F1E6BA4(a_fDeltaTime);
@@ -101,7 +101,7 @@ void AProjectileVladFastAttackMissile::Unk7F174EEC(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileVladFastAttackMissile::Unk7F174F58()
+void AProjectileVladFastAttackMissile::StopEffects()
 {
     if (m_pUnk48) {
         m_pUnk48->Reset();
@@ -121,15 +121,15 @@ void AProjectileVladFastAttackMissile::Unk7F174F58()
 
 void AProjectileVladFastAttackMissile::Unk07()
 {
-    Unk7F174F58();
+    StopEffects();
     Unk06();
 }
 
-void AProjectileVladFastAttackMissile::Unk7F175024(TFLOAT a_fDeltaTime)
+void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
 {
     m_fUnk140 -= a_fDeltaTime;
     if (m_fUnk140 <= 0.0f) {
-        Unk7F174F58();
+        StopEffects();
         Unk06();
         return;
     }
@@ -150,9 +150,9 @@ void AProjectileVladFastAttackMissile::Unk7F175024(TFLOAT a_fDeltaTime)
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F74, vHit, TVector4::VEC_NEGY, TTRUE);
         m_oHelper80.Unk7F1E6A38(vHit, 0, 1.0f);
         if (m_iUnk144 != -1)
-            ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk144, vHit.AsVector3(), -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk144, vHit.AsVector3(), -1.0f);
         m_iUnk40 = 1;
-        Unk7F174F58();
+        StopEffects();
         return;
     }
 

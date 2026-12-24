@@ -42,11 +42,11 @@ public:
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145: returns 0
     virtual void Reset(TINT a_iUnk); // slot 147
-    virtual TFLOAT Unk7F0CB044(); // slot 179
+    virtual TFLOAT GetAttackMemoryTime(); // slot 179
 
     // Clears the grunt's active projectile (fn_7F0C9E34).
-    void Unk7F0C9E34();
-    void Unk7F0C9760();
+    void ClearProjectile();
+    void CheckShockContact();
 
     TINT m_iUnk400;          // 0x400: the schedule's slot 16/19 reads this word
     TINT m_iBone404;         // 0x404: the named bone id

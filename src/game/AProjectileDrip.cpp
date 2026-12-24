@@ -47,7 +47,7 @@ void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
     TUnk7F063540Hits oHits;
 
     if (ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, (void *)m_iUnk40, TNULL, 0, -0xB1, 0x27)) {
-        ASoundManager::ms_pSingleton->Unk7F03CE84(100, m_vUnk10.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(100, m_vUnk10.AsVector3(), -1.0f);
 
         TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
         oIt = oHits.Begin();
@@ -72,10 +72,10 @@ void AProjectileDrip::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 }
 
-void AProjectileDrip::Unk7F17F828(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
+void AProjectileDrip::SetUp(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 {
     m_iUnk40 = a_iUnk;
     m_fUnk48 = a_fUnk1;

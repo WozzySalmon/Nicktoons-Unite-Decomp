@@ -175,9 +175,9 @@ void TUnk7F1CBB30::Unk01()
         ->SetAttachment(3, 3);
 
     m_pUnk124->Unk7F214EC4(
-        ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+        ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
     m_pUnk128->Unk7F214EC4(
-        ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music")));
+        ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music")));
     m_fUnk13C = m_pUnk124->m_fValue;
     m_fUnk138 = m_pUnk128->m_fValue;
 
@@ -242,26 +242,26 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
         TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
         if (m_pUnk128 == m_pMenu->m_pUnkC->m_pUnkB8) {
             if (m_iUnk140 == 1) {
-                ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);
+                ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);
                 m_iUnk140 = 0;
                 pMusic->m_iUnk44 = 1;
             }
         } else if (m_iUnk140 == 0) {
             pMusic->m_iUnk44 = 0;
-            ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 1);
+            ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 1);
             m_iUnk140 = 1;
         }
     }
 
     switch (m_iUnk08) {
     case 2:
-        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
+        ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
                                                   Unk7F1CCFEC(), 0.0f);
-        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
+        ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
                                                   Unk7F1CCFEC(), 0.0f);
-        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
+        ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
                                                   Unk7F1CCFEC(), 0.0f);
-        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
+        ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
                                                   Unk7F1CCFF8(), 0.0f);
         g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408E0(Unk7F1CCFEC());
         g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408E8(Unk7F1CCFF8());
@@ -288,13 +288,13 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
             Unk7F1CD1EC(m_iUnk14C, 0, 1);
             Unk7F1CD3A8();
         }
-        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
+        ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
                                                   Unk7F1CCFEC(), 0.0f);
-        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
+        ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
                                                   Unk7F1CCFEC(), 0.0f);
-        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
+        ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
                                                   Unk7F1CCFEC(), 0.0f);
-        ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
+        ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
                                                   Unk7F1CCFF8(), 0.0f);
         if (m_iUnk144 == 1) {
             TUnk7F1CDE44 *pScreen = new TUnk7F1CDE44(m_pState);
@@ -325,17 +325,17 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
         m_fUnk134 = 0.0f;
         TFLOAT fSound = Unk7F1CCFEC();
         TFLOAT fMusic = Unk7F1CCFF8();
-        if (fSound != ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")))
-            ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
+        if (fSound != ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")))
+            ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"),
                                                       fSound, 0.0f);
-        if (fSound != ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI")))
-            ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
+        if (fSound != ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI")))
+            ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI"),
                                                       fSound, 0.0f);
-        if (fSound != ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO")))
-            ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
+        if (fSound != ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO")))
+            ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO"),
                                                       fSound, 0.0f);
-        if (fMusic != ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music")))
-            ASoundManager::ms_pSingleton->Unk7F03D4A4(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
+        if (fMusic != ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music")))
+            ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
                                                       fMusic, 0.0f);
     }
 }
@@ -367,7 +367,7 @@ void TUnk7F1CBB30::Unk7F1CD004()
 {
     TUnk7F213EE8 *pSelected = (TUnk7F213EE8 *)m_pMenu->m_pUnkC->m_pUnkB8;
     if (pSelected == m_pUnk124) {
-        ASoundManager::ms_pSingleton->Unk7F03CCBC(7, pSelected->m_fValue, 0, 0.0f, -1, -2, -1);
+        ASoundManager::ms_pSingleton->PlayCueEx(7, pSelected->m_fValue, 0, 0.0f, -1, -2, -1);
     }
 }
 
@@ -375,10 +375,10 @@ void TUnk7F1CBB30::Unk7F1CD060(TINT a_iMode)
 {
     if (a_iMode == 0) {
         if (ASoundManager::ms_pSingleton->GetMusicMode() != 4)
-            ASoundManager::ms_pSingleton->Unk7F03FD24(4);
+            ASoundManager::ms_pSingleton->SetSpeakerMode(4);
     } else if (a_iMode == 1) {
         if (ASoundManager::ms_pSingleton->GetMusicMode() != 2)
-            ASoundManager::ms_pSingleton->Unk7F03FD24(2);
+            ASoundManager::ms_pSingleton->SetSpeakerMode(2);
     }
 }
 

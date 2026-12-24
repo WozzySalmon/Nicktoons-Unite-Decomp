@@ -110,7 +110,7 @@ void TUnk7F059C10::Unk7F059C54(TINT a_iBone, TMatrix44 &a_rOut)
 
 void TUnk7F059C10::Unk7F059D54(TFLOAT a_fValue)
 {
-    m_pUnk2C->Unk7F05D414();
+    m_pUnk2C->SetUpOpacity();
     m_fUnk28 = a_fValue;
 }
 
@@ -187,13 +187,13 @@ void TUnk80195870::Unk7F05A07C()
                 TMatrix44 mTransform;
                 mTransform.SetFromQuaternion(*(TQuaternion *)pMesh->m_pUnk4);
                 mTransform.GetTranslation() = pMesh->m_pUnk8->m_vUnk00;
-                pMesh->m_pUnk2C->Unk7F05BBDC(mTransform);
-                pMesh->m_pUnk2C->Unk7F05C010(1);
+                pMesh->m_pUnk2C->SetMatrix(mTransform);
+                pMesh->m_pUnk2C->SetVisible(1);
                 pMesh->m_pUnk2C->SetUnk20(pMesh->m_vUnk10);
-                pMesh->m_pUnk2C->Unk7F05C5A0(pMesh->m_fUnk28);
-                pMesh->m_pUnk2C->Unk7F05D8B4();
+                pMesh->m_pUnk2C->SetOpacity(pMesh->m_fUnk28);
+                pMesh->m_pUnk2C->UpdateBillboard();
                 ((TUnk7F2A40E0 *)pMesh->m_pUnk2C->m_pUnk04)->RenderIfVisible();
-                pMesh->m_pUnk2C->Unk7F05C010(0);
+                pMesh->m_pUnk2C->SetVisible(0);
             }
         }
     }
@@ -202,12 +202,12 @@ void TUnk80195870::Unk7F05A07C()
         T2SList<TUnk80195870Item>::Iterator itEnd = m_oList328.End();
         for (; it != itEnd; it++) {
             TUnk80195870Item *pItem = (TUnk80195870Item *)it.m_pNode;
-            ((AModelInstance *)pItem->m_iKey)->Unk7F05BBDC(pItem->m_oMatrix);
-            ((AModelInstance *)pItem->m_iKey)->Unk7F05C010(1);
-            ((AModelInstance *)pItem->m_iKey)->Unk7F05C5A0(1.0f);
-            ((AModelInstance *)pItem->m_iKey)->Unk7F05D8B4();
+            ((AModelInstance *)pItem->m_iKey)->SetMatrix(pItem->m_oMatrix);
+            ((AModelInstance *)pItem->m_iKey)->SetVisible(1);
+            ((AModelInstance *)pItem->m_iKey)->SetOpacity(1.0f);
+            ((AModelInstance *)pItem->m_iKey)->UpdateBillboard();
             ((TUnk7F2A40E0 *)((AModelInstance *)pItem->m_iKey)->m_pUnk04)->RenderIfVisible();
-            ((AModelInstance *)pItem->m_iKey)->Unk7F05C010(0);
+            ((AModelInstance *)pItem->m_iKey)->SetVisible(0);
         }
     }
 }
@@ -226,7 +226,7 @@ TUnk80195870Entry *TUnk80195870::Unk7F05A23C(const TString8 &a_rName)
     TINT iFree = -1;
     for (TINT i = 0; i < 100; i++) {
         if (m_aEntries[i].m_iKey != 0) {
-            if (((AModelInstance *)m_aEntries[i].m_iKey)->Unk7F05BBD0()->CompareNoCase(a_rName, -1) == 0)
+            if (((AModelInstance *)m_aEntries[i].m_iKey)->GetModelName()->CompareNoCase(a_rName, -1) == 0)
                 return &m_aEntries[i];
         } else if (iFree == -1) {
             iFree = i;

@@ -59,22 +59,22 @@ void AFxTorch::ProcessParams(AEntityParams *a_pProperties)
     AModelInstance *pModel = pManager->Unk7F05F25C(*pName);
     if (m_pModel.Get() != pModel)
         m_pModel = pModel;
-    m_pModel->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_pModel->Unk7F05C010(0);
-    m_pModel->Unk7F05C808();
+    m_pModel->SetMatrix(TMatrix44::IDENTITY);
+    m_pModel->SetVisible(0);
+    m_pModel->SetBlendModeAlpha();
     m_pModel->m_uiUnk14 |= 0x10;
     AModelInstance *pGlowModel = m_pModel;
     TFLOAT fGlowW = fGlowSize * 0.5f + fGlowOffset;
     TVector4 oGlowVec(0.0f, 0.0f, 0.0f, fGlowW);
-    pGlowModel->Unk7F05D2F0(oGlowVec);
+    pGlowModel->SetBoundingSphere(oGlowVec);
     oGlowVec.Set(fGlowSize, fGlowOffset, fGlowSize, 1.0f);
     m_pModel->SetUnk20(oGlowVec);
-    m_pModel->Unk7F05C010(m_iStartOn);
+    m_pModel->SetVisible(m_iStartOn);
 }
 
 void AFxTorch::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    m_pModel->Unk7F05BEC0(a_rcTransform.GetTranslation());
+    m_pModel->SetPosition(a_rcTransform.GetTranslation());
     TMatrix44 oMatrix = a_rcTransform;
     oMatrix.GetTranslation().y += GetHalfSize()->y;
     ANTWorldEntity::SetMatrix(oMatrix);
@@ -82,7 +82,7 @@ void AFxTorch::SetMatrix(const TMatrix44 &a_rcTransform)
 
 void AFxTorch::SetPosition(const TVector4 &a_rcPosition)
 {
-    m_pModel->Unk7F05BEC0(a_rcPosition);
+    m_pModel->SetPosition(a_rcPosition);
     TVector4 oPosition = a_rcPosition;
     oPosition.y = oPosition.y + GetHalfSize()->y;
     ANTWorldEntity::SetPosition(oPosition);
@@ -129,7 +129,7 @@ void AFxTorch::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 void AFxTorch::PreRenderUpdate()
 {
     ANTWorldEntity::PreRenderUpdate();
-    m_pModel->Unk7F05D8B4();
+    m_pModel->UpdateBillboard();
 }
 
 TINT AFxTorch::IsVisible()
@@ -141,9 +141,9 @@ void AFxTorch::SetFireSound(TINT a_iOn)
 {
     if (a_iOn == 1) {
         if (m_iSound == -1)
-            m_iSound = ASoundManager::ms_pSingleton->Unk7F03CE84(0xA4, *(const TVector3 *)&m_vTranslation, -1.0f);
+            m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(0xA4, *(const TVector3 *)&m_vTranslation, -1.0f);
     } else if (m_iSound != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iSound);
+        ASoundManager::ms_pSingleton->StopCue(m_iSound);
         m_iSound = -1;
     }
 }

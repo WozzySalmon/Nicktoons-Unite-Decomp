@@ -21,7 +21,7 @@ public:
     // shared declaration does not have; its body is kept under its address.
     void Unk7F0CCB68(TINT a_iUnk, TFLOAT a_fUnk);
     virtual TFLOAT Unk7F0C7600(); // slot 19
-    virtual TBOOL Unk7F0CCEA0(); // slot 27
+    virtual TBOOL IsEnemyInMeleeRange(); // slot 27
 
     // The unused -1.0f between the slot-19 constant and the vtable.
     static TSTRIPPED TFLOAT StrippedNegOne();

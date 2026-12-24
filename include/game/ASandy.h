@@ -37,7 +37,7 @@ public:
     virtual void Unk7F0A9800(); // slot 151
     virtual const TCHAR *GetFaceName(); // slot 152
 
-    TBOOL Unk7F0A95A0();
+    TBOOL IsPlayingFollowMe();
 
     // Stand-in for a removed inline member: an empty string that is in
     // .rodata before "Sandy" in every unit that includes this header

@@ -35,11 +35,11 @@ public:
     virtual TBOOL Unk90(); // slot 90: APropBomb's override returns 1
     virtual void Unk91(); // slot 91
 
-    void Unk7F169CE0(TObject &a_rObject);
-    void Unk7F169F20(TObject &a_rObject);
-    void Unk7F169F7C();
-    ANTWorldEntity *Unk7F169D44();
-    TBOOL Unk7F169EA4(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_pC);
+    void SetHolder(TObject &a_rObject);
+    void PickUpBy(TObject &a_rObject);
+    void NotifyNearby();
+    ANTWorldEntity *FindSnapTo();
+    TBOOL IsInsideBox(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_pC);
 
     TVector4 m_vUnk170; // 0x170: zero in the parent's constructor
     TINT m_iUnk180;     // 0x180: APropBomb's helper searches only when it is set

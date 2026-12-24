@@ -29,9 +29,9 @@ public:
     // Slot 11 (fn_7F174A54): AActor passes itself when it fires one.
     virtual void Unk7F174A54(AActor *a_pActor);
 
-    void Unk7F1739E0(const TVector4 &a_rPosition);
-    void Unk7F174750(TFLOAT a_fDeltaTime, TINT a_iIndex);
-    void Unk7F174824();
+    void StartImpactEffects(const TVector4 &a_rPosition);
+    void UpdateImpactRing(TFLOAT a_fDeltaTime, TINT a_iIndex);
+    void CreateAnimations();
 
     AActor *m_pActor;                 // 0x40: the actor that fired it (slot 11)
     TINT m_iUnk44;                    // 0x44: 1 after Unk05, 2 after a hit

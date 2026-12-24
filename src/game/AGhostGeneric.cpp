@@ -23,7 +23,7 @@ AGhostGeneric::AGhostGeneric()
     CreateComponents();
     ResetGhost();
 
-    m_iUnk404 = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
+    m_iUnk404 = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     m_pUnk400 = new AWeaponGhostMace();
@@ -35,7 +35,7 @@ AGhostGeneric::AGhostGeneric()
     AModelInstance *pModel = m_pUnk400->Unk7F18B468();
     {
         TString8 sSecondLocator("locator_01");
-        m_iUnk41C = pModel->Unk7F05C1C0(sSecondLocator);
+        m_iUnk41C = pModel->GetBone(sSecondLocator);
     }
 
     m_uiUnk420 = 0x30E62EFF;
@@ -43,7 +43,7 @@ AGhostGeneric::AGhostGeneric()
     m_iUnk414 = 1;
     m_iUnk410 = 0;
 
-    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostGeneric::UpdateAttachmentsCallback, this);
+    pChar->m_pAnimD0->GetModelRef()->SetCallback(&AGhostGeneric::UpdateAttachmentsCallback, this);
 }
 
 AGhostGeneric::~AGhostGeneric()
@@ -64,12 +64,12 @@ void AGhostGeneric::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->Unk7F05C214(m_iUnk404, mBone);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iUnk404, mBone);
     static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->m_pUnk04->GetLocalMatrixImp(mLocal);
 
     mOut = Multiply(mLocal, mBone);
 
-    m_pUnk400->Unk7F18B468()->Unk7F05BBDC(mOut);
+    m_pUnk400->Unk7F18B468()->SetMatrix(mOut);
 }
 
 // The model's callback (registered in the constructor): a_pArg is the ghost.

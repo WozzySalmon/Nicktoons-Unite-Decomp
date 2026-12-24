@@ -35,7 +35,7 @@ void APropDoorTrigger::Tick(TFLOAT a_fDeltaTime)
             if (m_iUnk1A8 == 0) {
                 m_fUnk1A4 -= a_fDeltaTime;
                 if (m_fUnk1A4 <= 0.0f)
-                    APropDoor::Unk7F13F93C();
+                    APropDoor::Open();
             }
             break;
         case 2:
@@ -48,7 +48,7 @@ void APropDoorTrigger::Tick(TFLOAT a_fDeltaTime)
 void APropDoorTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk174 == 1) {
-        APropDoor::Unk7F13F9B4();
+        APropDoor::Close();
         if (a_pUnk) {
             const TString8 &oThis = m_strUnk1AC.GetString8();
             TINT iResult;

@@ -93,7 +93,7 @@ public:
     virtual void EndMeshGeneration();
 
     void RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ);
-    ASpriteMesh *Unk7F04BBB0();
+    ASpriteMesh *GetCurrentMesh();
 
     TUINT32 m_uiFlags;                  // 0x10
     TUINT32 m_uiUnk14;                  // 0x14

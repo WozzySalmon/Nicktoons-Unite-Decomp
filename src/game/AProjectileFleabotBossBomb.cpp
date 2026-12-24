@@ -72,7 +72,7 @@ void AProjectileFleabotBossBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     m_fUnk58 = 0.0f;
     m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
@@ -98,7 +98,7 @@ void AProjectileFleabotBossBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 
     m_oUnk60.Unk7F1E1740();
 }
 
-void AProjectileFleabotBossBomb::Unk7F17247C(const TVector4 &a_rUnk20)
+void AProjectileFleabotBossBomb::Launch(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
     m_iUnk50 = 0;
@@ -165,7 +165,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
             m_fUnk58 = fMax;
 
         TMatrix44 oMatrix;
-        m_pUnk40->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk54, oMatrix);
+        m_pUnk40->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk54, oMatrix);
         m_vUnk10 = oMatrix.GetTranslation();
         for (TINT i = 0; i <= 1; i++) {
             if (m_pUnk48[i]) {
@@ -173,7 +173,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
                 m_pUnk48[i]->m_fUnk5C = m_fUnk58;
             }
         }
-        Unk7F16C540();
+        ResetLifeTime();
     } else {
         m_vUnk20.y += a_fDeltaTime * 13.0f;
         TVector4 vStart = m_vUnk10;
@@ -198,7 +198,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, *(const TVector3 *)&vSound, -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
             if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
                 TObject &rObject = *pResult->m_pUnk34;

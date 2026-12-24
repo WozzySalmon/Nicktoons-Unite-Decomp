@@ -41,7 +41,7 @@ APropCrockerValve::APropCrockerValve()
     m_iUnk17C = 0;
     m_iUnk180 = 0;
     m_pUnk170 = new AShieldCalamitousCrocker(this, TVector4(0.0f, -2.0f, 0.0f, 1.0f));
-    m_pUnk170->Unk7F1ECAC4();
+    m_pUnk170->Raise();
     SetVisible(1);
 }
 
@@ -109,13 +109,13 @@ void APropCrockerValve::PreRenderUpdate()
         m_pUnk170->PreRenderUpdate();
 }
 
-void APropCrockerValve::Unk7F129380(TBOOL a_bUnk)
+void APropCrockerValve::SetShielded(TBOOL a_bUnk)
 {
     TINT iUnk178 = m_iUnk178;
     if (iUnk178 == 0) {
         if (a_bUnk != 0) {
-            if (m_pUnk170->Unk7F1ED4DC() == 0)
-                m_pUnk170->Unk7F1ECAC4();
+            if (m_pUnk170->IsUp() == 0)
+                m_pUnk170->Raise();
             m_iUnk17C = iUnk178;
             if (m_iUnk180 == 1 && m_pUnk38 != TNULL) {
                 TBOOL bValid = (m_pUnk38->m_iUnk230 != -1);
@@ -124,8 +124,8 @@ void APropCrockerValve::Unk7F129380(TBOOL a_bUnk)
             }
             m_pUnk38 = TNULL;
         } else {
-            if (m_pUnk170->Unk7F1ED4DC() != 0)
-                m_pUnk170->Unk7F1ECBF8();
+            if (m_pUnk170->IsUp() != 0)
+                m_pUnk170->Lower();
             m_iUnk17C = 1;
         }
     }
@@ -133,7 +133,7 @@ void APropCrockerValve::Unk7F129380(TBOOL a_bUnk)
 
 void APropCrockerValve::Unk7F084718()
 {
-    if (m_pUnk170->Unk7F1ED4DC() == 1 || m_iUnk178 == 1) {
+    if (m_pUnk170->IsUp() == 1 || m_iUnk178 == 1) {
         m_pUnk38 = TNULL;
         return;
     }

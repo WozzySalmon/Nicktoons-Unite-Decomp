@@ -79,16 +79,16 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
+    m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
 
     if (m_iUnk174 == 0) {
-        Unk7F1392E8(a_fDeltaTime);
-        Unk7F139444();
+        UpdateCycle(a_fDeltaTime);
+        UpdateStampBox();
     }
     else if (m_iUnk170 != 0) {
         if (m_iUnk170 == 1) {
-            Unk7F1392E8(a_fDeltaTime);
-            Unk7F139444();
+            UpdateCycle(a_fDeltaTime);
+            UpdateStampBox();
         }
     }
 
@@ -96,7 +96,7 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
         if (m_oUnk1B8.At(i).m_fUnk20 > 0.0f) {
             m_oUnk1B8.At(i).m_fUnk20 -= a_fDeltaTime;
         }
-        else if (APropTransporter::Unk7F13A280(m_oUnk1B8.At(i).m_pUnk0, &m_oUnk1B8.At(i).m_vUnk10) == 1) {
+        else if (APropTransporter::MoveEntityTo(m_oUnk1B8.At(i).m_pUnk0, &m_oUnk1B8.At(i).m_vUnk10) == 1) {
             if (m_oUnk1B8.At(i).m_pUnk0->IsA(&APlayerEntity::ms_oClass)) {
                 static_cast<APlayerEntity *>(m_oUnk1B8.At(i).m_pUnk0)->SetAIControlled(0);
             }
@@ -114,7 +114,7 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 oStr;
     a_pProperties->Unk7F069F8C(oStr, "StamperType");
-    m_iUnk174 = Unk7F139284(oStr.GetString());
+    m_iUnk174 = GetStamperType(oStr.GetString());
 
     a_pProperties->Unk7F069C10(m_fUnk178, "StampDelay");
 
@@ -124,7 +124,7 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
 
     a_pProperties->Unk7F069C10(m_fUnk22C, "StampSoundDelay");
 
-    Unk7F138FF8();
+    CreateAnimations();
 
     TVector4 vAABB;
     a_pProperties->Unk7F069EB8(vAABB, "AABBDimensions");
@@ -132,7 +132,7 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
 
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        m_iUnk200 = oRef->Unk7F05C1C0(TString8("stamper_bone", TNULL));
+        m_iUnk200 = oRef->GetBone(TString8("stamper_bone", TNULL));
     }
 
     a_pProperties->Unk7F069EB8(m_vUnk210, "RespawnPoint");
@@ -140,7 +140,7 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->Unk7F069C10(m_fUnk224, "StampAnimSpeed");
 }
 
-void APropStamper::Unk7F138FF8()
+void APropStamper::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
@@ -149,12 +149,12 @@ void APropStamper::Unk7F138FF8()
 
     TUnk7F023748 oUnk;
 
-    TBOOL bUnk = m_pUnk180->Create(&lbl_80196E58, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oUnk);
+    TBOOL bUnk = m_pUnk180->Create(&lbl_80196E58, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
     if (bUnk == 1) {
         pSet->AddAnimation(m_pUnk180);
     }
 
-    TBOOL bUnk2 = m_pUnk184->Create(&lbl_80196E7C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oUnk);
+    TBOOL bUnk2 = m_pUnk184->Create(&lbl_80196E7C, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
     if (bUnk2 == 1) {
         pSet->AddAnimation(m_pUnk184);
     }
@@ -162,7 +162,7 @@ void APropStamper::Unk7F138FF8()
 
 const char *g_aStamperTypeNames[2] = { "constant_stamping", "trigger_stamping" };
 
-TINT APropStamper::Unk7F139284(const char *a_pName)
+TINT APropStamper::GetStamperType(const char *a_pName)
 {
     for (TINT i = 0; i < 2; i++) {
         if (TStringManager::String8CompareNoCase(g_aStamperTypeNames[i], a_pName, -1) == 0) {
@@ -172,7 +172,7 @@ TINT APropStamper::Unk7F139284(const char *a_pName)
     return 3;
 }
 
-void APropStamper::Unk7F1392E8(TFLOAT a_fDeltaTime)
+void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
 {
     if (m_iUnkCC != 0 && m_fUnk230 < 1.0f) {
         m_fUnk230 += a_fDeltaTime;
@@ -210,10 +210,10 @@ void APropStamper::Unk7F1392E8(TFLOAT a_fDeltaTime)
 
 void APropStamper::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pUnk)
 {
-    Unk7F139414();
+    ToggleState();
 }
 
-void APropStamper::Unk7F139414()
+void APropStamper::ToggleState()
 {
     switch (m_iUnk170) {
     case 0:
@@ -225,13 +225,13 @@ void APropStamper::Unk7F139414()
     }
 }
 
-void APropStamper::Unk7F139444()
+void APropStamper::UpdateStampBox()
 {
     TMatrix44 oBone;
     TMatrix44 oLocal;
     TMatrix44 oWorld;
     TVector4 vPosition;
-    m_pAnimD0->GetModelRef()->Unk7F05C214(m_iUnk200, oBone);
+    m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iUnk200, oBone);
     m_pAnimD0->GetModelRef()->m_pUnk04->GetLocalMatrixImp(oLocal);
     oWorld = oLocal * oBone;
     // The getter and the setter: the copy into vPosition stores through r1
@@ -281,5 +281,5 @@ void APropStamper::SetHalfSize(const TVector4 &a_rcColour)
     m_fUnk80 = a_rcColour.Magnitude();
 }
 
-// A stripped function's constant (-1.0) after Unk7F139444's.
+// A stripped function's constant (-1.0) after UpdateStampBox's.
 static TSTRIPPED TFLOAT APropStamper_StrippedMinusOne() { return -1.0f; }

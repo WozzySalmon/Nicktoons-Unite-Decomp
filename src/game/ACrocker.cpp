@@ -209,8 +209,8 @@ TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 
 TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
 
-// AProjectileCrockerPowerDrain::Unk7F16F818 (sets the missile's velocity).
-void Unk7F16F818(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("Unk7F16F818__28AProjectileCrockerPowerDrainRC8TVector4");
+// AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
+void SetVelocity(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
 
 TClass *ACrocker::GetClass() const { return &ms_oClass; }
 
@@ -253,24 +253,24 @@ ACrocker::ACrocker()
     pChar->ResetComponents();
     pChar->SetPlayerControlled(0);
     pChar->ANTCharEntity::SetHalfSize(TVector4(1.0f, 2.5f, 0.5f, 1.0f));
-    m_iUnk418 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locatorlhand"));
-    m_iUnk41C = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locatorrhand"));
-    m_iUnk420 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locator_wandl"));
-    m_iUnk424 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locator_wandr"));
-    m_iUnk56C = GetModelRef(this)->Unk7F05C1C0(TString8("c_pelvis"));
+    m_iUnk418 = GetModelRef(this)->GetBone(TString8("ch_locatorlhand"));
+    m_iUnk41C = GetModelRef(this)->GetBone(TString8("ch_locatorrhand"));
+    m_iUnk420 = GetModelRef(this)->GetBone(TString8("ch_locator_wandl"));
+    m_iUnk424 = GetModelRef(this)->GetBone(TString8("ch_locator_wandr"));
+    m_iUnk56C = GetModelRef(this)->GetBone(TString8("c_pelvis"));
 
     m_oWand55C = (AModelInstance *)lbl_801958A0->Unk7F05F25C(TString8("crocker_wand"));
     m_oWand560 = (AModelInstance *)lbl_801958A0->Unk7F05F25C(TString8("crocker_wand"));
-    m_oWand55C->Unk7F05C010(1);
-    m_oWand560->Unk7F05C010(1);
+    m_oWand55C->SetVisible(1);
+    m_oWand560->SetVisible(1);
     m_oRecharge564 = (AModelInstance *)lbl_801958A0->Unk7F05F25C(TString8("fx_crockerrecharge"));
-    m_oRecharge564->Unk7F05C010(0);
-    m_oRecharge564->Unk7F05C808();
+    m_oRecharge564->SetVisible(0);
+    m_oRecharge564->SetBlendModeAlpha();
     m_oRecharge564->m_uiUnk14 |= 0x10;
-    m_oRecharge564->Unk7F05C5A0(0.0f);
-    m_oRecharge564->Unk7F05D584(TVector4::VEC_NEGY);
+    m_oRecharge564->SetOpacity(0.0f);
+    m_oRecharge564->SetBillboardUp(TVector4::VEC_NEGY);
     m_oRecharge564->Unk7F05CEC8(0, 0);
-    m_iUnk428 = m_oWand55C->Unk7F05C1C0(TString8("ch_locator_missile"));
+    m_iUnk428 = m_oWand55C->GetBone(TString8("ch_locator_missile"));
 
     TINT iHealth = g_pUnk80195B1C->m_piUnk0[5];
     pChar->m_iUnk17C = iHealth;
@@ -280,13 +280,13 @@ ACrocker::ACrocker()
     AEnemyBoss::Reset(1);
     GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
     m_pUnk404->Unk7F0181B0(0);
-    m_iUnk584 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locatorrfoot"));
-    m_iUnk588 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locatorlfoot"));
+    m_iUnk584 = GetModelRef(this)->GetBone(TString8("ch_locatorrfoot"));
+    m_iUnk588 = GetModelRef(this)->GetBone(TString8("ch_locatorlfoot"));
     m_pUnk58C = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     m_pUnk590 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     UpdateShieldEffects();
     m_oComponents.m_pMotor->SetUnk10(0);
-    GetModelRef(this)->Unk7F05D948(UpdateAttachmentsCallback, this);
+    GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
     m_oUnk5B0.Unk7F1E2310();
     Unk7F0C37D0();
     Unk7F0C3BF4(0x25B);
@@ -429,7 +429,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
         vOffset.x *= 5.0f;
         TMatrix44 oMatrix = GetTransform();
         TMatrix44::RotateVector(vOffset, oMatrix, vOffset);
-        GetModelRef(this)->Unk7F05C25C(m_iUnk584, oMatrix);
+        GetModelRef(this)->GetBoneMatrix(m_iUnk584, oMatrix);
         TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         m_vUnk600.Add(vUp * a_fDeltaTime * 30.0f);
         m_vUnk600.ClampLength(10.0f);
@@ -561,12 +561,12 @@ void ACrocker::UpdateFacing(TFLOAT a_fDeltaTime)
 void ACrocker::UpdateAttachments()
 {
     TMatrix44 oMatrix;
-    m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk420, oMatrix);
+    m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk420, oMatrix);
     oMatrix.Unk7F293218(DegreesToRadians(180.0f));
-    m_oWand55C->Unk7F05BBDC(oMatrix);
-    GetModelRef(this)->Unk7F05C25C(m_iUnk424, oMatrix);
+    m_oWand55C->SetMatrix(oMatrix);
+    GetModelRef(this)->GetBoneMatrix(m_iUnk424, oMatrix);
     oMatrix.Unk7F293218(DegreesToRadians(180.0f));
-    m_oWand560->Unk7F05BBDC(oMatrix);
+    m_oWand560->SetMatrix(oMatrix);
     MoveAttachments();
 }
 
@@ -579,7 +579,7 @@ void ACrocker::PreRenderUpdate()
 {
     ANTCharEntity::PreRenderUpdate();
     if (m_oRecharge564 != TNULL)
-        m_oRecharge564->Unk7F05D8B4();
+        m_oRecharge564->UpdateBillboard();
 }
 
 void ACrocker::OnVisibilityChanged(TBOOL a_bOn)
@@ -666,7 +666,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TVector4 vPosition;
             TVector4 vDirection;
             TMatrix44 oMatrix;
-            GetModelRef(this)->Unk7F05C25C(m_iUnk41C, oMatrix);
+            GetModelRef(this)->GetBoneMatrix(m_iUnk41C, oMatrix);
             vPosition = oMatrix.GetTranslation();
             vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
             vDirection.Negate3();
@@ -696,7 +696,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
         if (pFrame->m_strName == s_strCrockerSpawngruntfire.m_oString) {
             TVector4 vPosition;
             TMatrix44 oMatrix;
-            GetModelRef(this)->Unk7F05C25C(m_iUnk418, oMatrix);
+            GetModelRef(this)->GetBoneMatrix(m_iUnk418, oMatrix);
             vPosition = oMatrix.GetTranslation();
             TUnk80070460 oAnyPoint;
             TUnk7F110C64 oPastLine(vPosition, TVector4(0.0f, -42.0f, 0.0f, 1.0f), TVector4(3.5f, 6.5f, 2.0f, 1.0f));
@@ -713,7 +713,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             if (PickRandomPoint(m_pUnk67C, vTarget)) {
                 TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1B, vPosition, TVector4::VEC_ZERO);
                 if (pShot) {
-                    ((AProjectileCrockerSpawnGrunt *)pShot)->Unk7F170C28(vTarget);
+                    ((AProjectileCrockerSpawnGrunt *)pShot)->LaunchAt(vTarget);
                     pShot->m_pUnk40 = this;
                     StartWandEffect(3);
                     Unk7F0C3BC8(0x25D, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk10);
@@ -726,11 +726,11 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
         if (pFrame->m_strName == s_strCrockerToyblastfire.m_oString) {
             TVector4 vPosition;
             TMatrix44 oMatrix;
-            GetModelRef(this)->Unk7F05C25C(m_iUnk418, oMatrix);
+            GetModelRef(this)->GetBoneMatrix(m_iUnk418, oMatrix);
             vPosition = oMatrix.GetTranslation();
             TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1C, vPosition, TVector4::VEC_ZERO);
             if (pShot) {
-                ((AProjectileCrockerToyBlast *)pShot)->Unk7F171D3C(
+                ((AProjectileCrockerToyBlast *)pShot)->LaunchAt(
                     TUnk80195D14::ms_pSingleton->Unk7F1C6644(m_vTranslation, 0)->m_vTranslation);
                 pShot->m_pUnk44 = this;
                 StartWandEffect(2);
@@ -948,7 +948,7 @@ void ACrocker::PlayStateAnimation(TINT a_iState)
         if (!GetAnim(this)->IsPlayingAnimation(s_strCrockerRecharge.m_oString)) {
             GetAnim(this)->PlayAnimation(s_strCrockerRecharge.m_oString);
             if (m_oRecharge564) {
-                m_oRecharge564->Unk7F05C010(1);
+                m_oRecharge564->SetVisible(1);
                 m_fUnk568 = 0.0f;
                 UpdateRechargeEffect(m_fUnk568);
             }
@@ -1094,7 +1094,7 @@ void ACrocker::UpdateWandEffect()
     }
     TVector4 vPosition;
     TMatrix44 oMatrix;
-    GetModelRef(this)->Unk7F05C25C(iBone, oMatrix);
+    GetModelRef(this)->GetBoneMatrix(iBone, oMatrix);
     vPosition = oMatrix.GetTranslation();
     m_pUnk554->m_vPosition = vPosition;
 }
@@ -1132,7 +1132,7 @@ void ACrocker::SetStageValves(TINT a_iUnk)
     TINT iCount;
     FindStageValves(&iCount, apValves);
     for (TINT i = 0; i < iCount; i++)
-        ((APropCrockerValve *)apValves[i])->Unk7F129380(a_iUnk);
+        ((APropCrockerValve *)apValves[i])->SetShielded(a_iUnk);
 }
 
 TBOOL ACrocker::HasReachedHeight() const { return m_vUnk610.y <= m_fUnk63C; }
@@ -1215,10 +1215,10 @@ void ACrocker::FireMissile(TINT a_iHand)
     TMatrix44 oMatrix;
     switch (a_iHand) {
     case 0:
-        m_oWand560->Unk7F05C25C(m_iUnk428, oMatrix);
+        m_oWand560->GetBoneMatrix(m_iUnk428, oMatrix);
         break;
     case 1:
-        m_oWand55C->Unk7F05C25C(m_iUnk428, oMatrix);
+        m_oWand55C->GetBoneMatrix(m_iUnk428, oMatrix);
         break;
     }
     vPosition = oMatrix.GetTranslation();
@@ -1241,7 +1241,7 @@ void ACrocker::FireMissile(TINT a_iHand)
         vVelocity.Multiply(3.0f);
         vVelocity.Add(m_vUnk650 * 13.0f * 0.3f);
         pShot->m_pUnk44 = (ANTWorldEntity *)this;
-        Unk7F16F818(pShot, vVelocity);
+        SetVelocity(pShot, vVelocity);
     }
 }
 
@@ -1316,7 +1316,7 @@ TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0) {
         if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
-            m_pUnk2C = ASSeqController::ms_pSingleton->Unk7F23BF28();
+            m_pUnk2C = ASSeqController::ms_pSingleton->TakeSlot();
             SetUnkB8Bit3(this, IsVisible());
             SetState(5, -1.0f);
             m_pUnk2C->m_oUnk10 = GetTransform();
@@ -1340,18 +1340,18 @@ TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
             i++;
         }
-        if (!ASSeqController::ms_pSingleton->Unk7F23B050(a_iUnk3, 0)) {
+        if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
             SetMatrix(m_pUnk2C->m_oUnk10);
             TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->Unk25(vDirection);
-            GetAnim(this)->GetModelRef()->Unk7F05BD54(m_vTranslation, GetFacing());
+            GetAnim(this)->GetModelRef()->SetPositionAndDirection(m_vTranslation, GetFacing());
         }
         GetAnim(this)->KillAllAnimations();
         SetState(2, -1.0f);
         FindComponent<AActorComponent>()->SetUnk10(0);
-        ASSeqController::ms_pSingleton->Unk7F23BF64(m_pUnk2C);
+        ASSeqController::ms_pSingleton->FreeSlot(m_pUnk2C);
         return TTRUE;
     }
     return TFALSE;
@@ -1374,7 +1374,7 @@ void ACrocker::UpdateRechargeEffect(TFLOAT a_fDeltaTime)
         // member's address in a register, as the original does.
         TUnk7F1F6E64 &rFade = m_oUnk570;
         rFade.TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
-        m_oRecharge564->Unk7F05CFAC(rFade.m_fUnk0, 0, rFade.m_fUnk4, 0);
+        m_oRecharge564->SetFXMeshValues(rFade.m_fUnk0, 0, rFade.m_fUnk4, 0);
         m_fUnk568 += a_fDeltaTime;
         TFLOAT fAlpha = 0.0f;
         if (m_fUnk568 <= 1.0f)
@@ -1384,11 +1384,11 @@ void ACrocker::UpdateRechargeEffect(TFLOAT a_fDeltaTime)
         else if (m_fUnk568 <= 3.66f)
             fAlpha = 1.0f - (m_fUnk568 - 3.0f) * 1.5151513f;
         else
-            m_oRecharge564->Unk7F05C010(0);
-        m_oRecharge564->Unk7F05C5A0(fAlpha);
+            m_oRecharge564->SetVisible(0);
+        m_oRecharge564->SetOpacity(fAlpha);
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
-        GetModelRef(this)->Unk7F05C25C(m_iUnk56C, oMatrix);
-        m_oRecharge564->Unk7F05BEC0(oMatrix.GetTranslation());
+        GetModelRef(this)->GetBoneMatrix(m_iUnk56C, oMatrix);
+        m_oRecharge564->SetPosition(oMatrix.GetTranslation());
     }
 }
 
@@ -1399,7 +1399,7 @@ void ACrocker::UpdateShieldEffects()
     if (m_pUnk58C) {
         TVector4 vDown;
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk584, oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk584, oMatrix);
         m_pUnk58C->m_vPosition = oMatrix.GetTranslation();
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
@@ -1409,7 +1409,7 @@ void ACrocker::UpdateShieldEffects()
     if (m_pUnk590) {
         TVector4 vDown;
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk588, oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk588, oMatrix);
         m_pUnk590->m_vPosition = oMatrix.GetTranslation();
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
@@ -1454,9 +1454,9 @@ void ACrocker::SetHoverSound(TBOOL a_bOn)
 {
     if (a_bOn == 1) {
         if (m_iUnk680 == -1)
-            m_iUnk680 = ASoundManager::ms_pSingleton->Unk7F03CE84(0xA1, *(const TVector3 *)&static_cast<ANTWorldEntity &>(*this).m_vTranslation, -1.0f);
+            m_iUnk680 = ASoundManager::ms_pSingleton->PlayCue3D(0xA1, *(const TVector3 *)&static_cast<ANTWorldEntity &>(*this).m_vTranslation, -1.0f);
     } else if (m_iUnk680 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk680);
+        ASoundManager::ms_pSingleton->StopCue(m_iUnk680);
         m_iUnk680 = -1;
     }
 }

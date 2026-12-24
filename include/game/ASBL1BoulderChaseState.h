@@ -27,8 +27,8 @@ public:
     virtual void OnRemoval();
     virtual TBOOL Unk27(TFLOAT a_fDeltaTime);
 
-    void Unk7F200D44(const TCHAR *a_szName, T2DynamicVector<TUnk7F2015DC> *a_pCurves);
-    TBOOL Unk7F201378(TFLOAT a_fDeltaTime);
+    void CreateCurves(const TCHAR *a_szName, T2DynamicVector<TUnk7F2015DC> *a_pCurves);
+    TBOOL UpdateCameraCurve(TFLOAT a_fDeltaTime);
 
     T2DynamicVector<TUnk7F2015DC> m_vecCameras; // 0x5C
     T2DynamicVector<TUnk7F2015DC> m_vecTargets; // 0x74

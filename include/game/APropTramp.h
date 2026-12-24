@@ -30,7 +30,7 @@ public:
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
-    virtual void Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
+    virtual void Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
                              const TCHAR *a_szName); // slot 81
     virtual void Unk7F07DB8C(); // slot 84
 

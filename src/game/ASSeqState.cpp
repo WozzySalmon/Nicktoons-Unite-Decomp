@@ -50,7 +50,7 @@ ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iUnk)
 
 ASSeqState::~ASSeqState()
 {
-    Unk7F23EE44(0);
+    SetVibrationDisabled(0);
     if (m_pUnk38C) {
         m_pUnk38C->RemoveFromParent();
         if (m_pUnk38C)
@@ -73,7 +73,7 @@ TBOOL ASSeqState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
     return AGameState::ProcessInput(a_pInputEvent);
 }
 
-void ASSeqState::Unk7F23D43C()
+void ASSeqState::ClearTextSlots()
 {
     if (m_iUnk394) {
         m_iUnk394 = 0;
@@ -100,7 +100,7 @@ TBOOL ASSeqState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEv
 {
     if ((a_iCommand == 7 || a_iCommand == 0xA) && m_fUnk39C <= 0.0f) {
         if (m_iUnk12C == 1)
-            Unk7F23D43C();
+            ClearTextSlots();
         m_fUnk39C = 0.75f;
         return TTRUE;
     }
@@ -109,7 +109,7 @@ TBOOL ASSeqState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEv
 
 void ASSeqState::OnInsertion()
 {
-    Unk7F23EE44(1);
+    SetVibrationDisabled(1);
     TUnk80195958::ms_pSingleton->HideMessage();
     m_iUnk3A0 = m_HUDParams.m_uiFlags;
     TFLOAT fWidth, fHeight;
@@ -123,7 +123,7 @@ void ASSeqState::OnInsertion()
     pRoot->AddChildTail(&m_oUnkD0);
 
     TUnk80195F00 *pController = TUnk80195F00::ms_pSingleton;
-    m_pUnkC4 = pController->Unk7F23AB94(m_oUnk5C.m_pBuffer);
+    m_pUnkC4 = pController->StartScript(m_oUnk5C.m_pBuffer);
     if (m_pUnkC4 && m_iUnk388)
         m_pUnkC4->m_bUnk48 = m_iUnk388;
 
@@ -188,7 +188,7 @@ void ASSeqState::OnRemoval()
     TUnk80195960::ms_pSingleton->m_pUnk164->m_fUnk98 = m_fUnkC8;
     TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(&m_oLetterBox);
     TUnk80195710::ms_pSingleton->Unk7F03A324(0, 1.0f);
-    Unk7F23EE44(0);
+    SetVibrationDisabled(0);
     AGameState::OnRemoval();
 }
 
@@ -197,12 +197,12 @@ void ASSeqState::OnActivate()
     AGameState::OnActivate();
     m_HUDParams.SetFlags(0x20);
     TUnk801956D8::ms_pSingleton->m_iUnkD0 = 8;
-    Unk7F23EE44(1);
+    SetVibrationDisabled(1);
 }
 
 void ASSeqState::OnDeactivate()
 {
-    Unk7F23EE44(0);
+    SetVibrationDisabled(0);
     AGameState::OnDeactivate();
 }
 
@@ -268,7 +268,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
     TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
     TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
-    TUnk80195F00::ms_pSingleton->Unk7F23A4AC(a_fDeltaTime);
+    TUnk80195F00::ms_pSingleton->Update(a_fDeltaTime);
     TUnk80195960::ms_pSingleton->Tick(a_fDeltaTime);
     TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk80195670::ms_pSingleton->GetUnk4());
 
@@ -276,7 +276,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         RemoveSelf();
         return TTRUE;
     }
-    if (TUnk80195F00::ms_pSingleton->m_pFade->Unk7F23CDAC() && !IsMessageShown())
+    if (TUnk80195F00::ms_pSingleton->m_pFade->IsFadedOut() && !IsMessageShown())
         m_fUnk3A8 += a_fDeltaTime;
     else
         m_fUnk3A8 = 0.0f;
@@ -346,7 +346,7 @@ void ASSeqState::Unk7F23E46C(TINT a_iMode)
     m_iUnk12C = a_iMode;
 }
 
-void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
+void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
 {
     const TFLOAT fIconOffset = 25.0f;
     T2GUIRectangle *pIcon = TNULL;
@@ -358,11 +358,11 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
             break;
         }
     }
-    if (Unk7F23EC34(a_iCharacter)) {
-        m_aiUnk138[iSlot] = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(Unk7F23EC34(a_iCharacter));
+    if (GetPortraitFile(a_iCharacter)) {
+        m_aiUnk138[iSlot] = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(GetPortraitFile(a_iCharacter));
         Unk7F2AEFB4();
     }
-    T2GUITextureSection *pEntry = Unk7F23E918(a_iCharacter);
+    T2GUITextureSection *pEntry = GetPortrait(a_iCharacter);
     pIcon->Create((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                 (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     // As in TUnk7F1CE810::Unk7F1CE928: the material is read first and each
@@ -439,7 +439,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
     }
 }
 
-T2GUITextureSection *ASSeqState::Unk7F23E918(TINT a_iCharacter)
+T2GUITextureSection *ASSeqState::GetPortrait(TINT a_iCharacter)
 {
     switch (a_iCharacter) {
     case 1: return Unk7F2AECAC("BobHappy");
@@ -478,7 +478,7 @@ T2GUITextureSection *ASSeqState::Unk7F23E918(TINT a_iCharacter)
     }
 }
 
-const TCHAR *ASSeqState::Unk7F23EC34(TINT a_iCharacter)
+const TCHAR *ASSeqState::GetPortraitFile(TINT a_iCharacter)
 {
     switch (a_iCharacter) {
     case 1: return "data/matlibs/gui_BobHappySS.ttl";
@@ -508,7 +508,7 @@ const TCHAR *ASSeqState::Unk7F23EC34(TINT a_iCharacter)
     }
 }
 
-void ASSeqState::Unk7F23EE44(TINT a_iValue)
+void ASSeqState::SetVibrationDisabled(TINT a_iValue)
 {
     if (AVibrationManager::IsSingletonCreated() == TTRUE)
         AVibrationManager::ms_pSingleton->m_iUnk408 = a_iValue;

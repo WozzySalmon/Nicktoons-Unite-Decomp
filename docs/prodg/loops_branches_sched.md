@@ -7,7 +7,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L377-L383 -->
 - **`const` on an extern float moves its load:** the scheduler places a load
   of an `extern const TFLOAT` differently from the same load of a non-const
-  `extern TFLOAT`. In AShieldVlad::Unk7F1ECAC4 the non-const declaration
+  `extern TFLOAT`. In AShieldVlad::Raise the non-const declaration
   hoisted the `lfs` above an unrelated store; `const` put it after the store,
   as in the original. When an sdata2 float load is one slot off, try the
   other qualifier.
@@ -514,7 +514,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1420-L1423 -->
 - **A reference to a member vector** (`const TVector4 &rcPosition =
   m_vTranslation;`) lets the scheduler hoist the member's y/z loads above
-  stores to stack locals (APlankton Unk180, Unk7F108260, ACrocker
+  stores to stack locals (APlankton Unk180, MoveToDestination, ACrocker
   Tick). It also fixed APropSwitchSlamRepeating's distance test.
 
 <!-- archive: L1433-L1434 -->
@@ -564,7 +564,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `if (...) break;` and everything before it ends up in TEST. A block such
   as `{ i = -1; break; }` is not a conditional jump to the end, so the
   rotation runs on to a later `break` and the layout changes. The voice
-  search `Unk7F03F2BC` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
+  search `GetFreeCue` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
   break;` with the found case as `goto found;` past the `i = -1`.
   The scan stops at insn 30 from the loop's top once an exit is found, so a
   `{ bFound = TTRUE; break; }` in the body is part of the rotated code too
@@ -621,7 +621,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   enters the loop at the increment, so loop.c logs "ignored due to
   multiple entry points" and does no strength reduction. With `return`
   instead of `break` the loop is strength-reduced (`bdnz`, 13
-  instructions). ASSeqController `Unk7F23BF64` (with the 16-aligned
+  instructions). ASSeqController `FreeSlot` (with the 16-aligned
   element, see regs_loads_stores.md).
 
 <!-- archive: L1896-L1902 -->
@@ -633,7 +633,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   instead computes the pointer with `add rP, rThis, rOffset` in each pass.
   (`TUnk7F0958F0::Unk7F095A74` in game/AJimmy.cpp.)
 
-- **`addi rS, rThis, 0x10` in a loop's preheader and `lfs f, 4(rS)` in the body (one field of a member vector):** a reference local declared inside the loop (`const TVector4 &rcPos = m_vUnk10;`); loop.c hoists its init. Where it is declared moves the `addi` within the preheader: in AProjectileDoodleBob::Unk7F17D104 it had to sit in a nested `if` after the other tests (declared at the top of the body, the `addi` came before the class address `lis`).
+- **`addi rS, rThis, 0x10` in a loop's preheader and `lfs f, 4(rS)` in the body (one field of a member vector):** a reference local declared inside the loop (`const TVector4 &rcPos = m_vUnk10;`); loop.c hoists its init. Where it is declared moves the `addi` within the preheader: in AProjectileDoodleBob::FindSwitchBelow it had to sit in a nested `if` after the other tests (declared at the top of the body, the `addi` came before the class address `lis`).
 - **A loop's test load that keeps the field offset (`lfs f0,0x14(r4)`
   with two pointer registers stepped alike): the field is read through an
   inline getter.** For `if (m_aRings[r][i].m_fTimer <= 0.0f) return
@@ -724,7 +724,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   i++) iFirst += a[i];`), CSE puts that variable's register in the copied
   entry test `0 < n` (the counter is the compare's first operand, where a
   constant can't go). Writing the bound first, `n > i`, puts the counter
-  second and the 0 folds into `cmpwi` (ASoundManager::Unk7F03F370, both
+  second and the 0 folds into `cmpwi` (ASoundManager::EventHandler_PlayAudio, both
   loops). The same substitution hits the first element read of a search
   loop after a flag set to 0 (`lwzx r9,rBase,rFlag` here, `lwz r9,0x184(r29)`
   in the original): reading the array through a local pointer
@@ -1145,7 +1145,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   (IsA(&APropInteractable::ms_oClass)) { X }`, here written as one `||`
   test): cross-jumping merges the copies after allocation, so the final code
   is the same, but the longer loop (lengths 364 and 362) gives both 82 and
-  the lower pseudo number wins (AProjectileAirBlastGrenade `Unk7F179210`). The live lengths are the
+  the lower pseudo number wins (AProjectileAirBlastGrenade `UpdateExplosion`). The live lengths are the
   "Register N used R times across L insns" lines of `-dl`; a permuter result
   that adds a dead statement (a self-assignment) is a sign of this. The
   same goes for two flags swapped outside any loop: APlayerEntity
@@ -1188,7 +1188,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   (anti dependences even for distinct stack offsets). The extra dependents
   win `rank_for_schedule`'s key 4 when priorities tie, so the flushing
   store is issued before an equally urgent load
-  (APropGeneratorMain::Unk7F12E6C4: the row copy's `stw r11,32(r1)`, uid
+  (APropGeneratorMain::AimBeam: the row copy's `stw r11,32(r1)`, uid
   1903, 6 dependents, beats `lfs f0,24(r1)`, 4; the original has the load
   first, so its flush fell on another store). `tools/schedrank.py` shows
   the counts; a flush point is a store whose later stores to other offsets

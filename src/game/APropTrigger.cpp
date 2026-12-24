@@ -93,17 +93,17 @@ void APropTrigger::Tick(TFLOAT a_fDeltaTime)
 
 void APropTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == TTRUE)
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() == TTRUE)
         return;
     if (m_bTriggerOnce == TFALSE || (m_bTriggerOnce == TTRUE && m_iUnkE0 == 0)) {
-        if (Unk7F153FCC(a_rObject)) {
+        if (AcceptsObject(a_rObject)) {
             ATriggerUtil::TriggerAllTargets(this);
             m_iUnkE0 = 1;
         }
     }
 }
 
-TBOOL APropTrigger::Unk7F153FCC(TObject &a_rObject)
+TBOOL APropTrigger::AcceptsObject(TObject &a_rObject)
 {
     TBOOL bFound = TFALSE;
 

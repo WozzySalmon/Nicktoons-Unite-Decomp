@@ -35,8 +35,8 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual TBOOL Unk7F08469C(); // slot 48, inline after the class
 
-    void Unk7F13AA34();
-    void Unk7F13AD58();
+    void UpdateGlow();
+    void ShowHint();
 
     static TFLOAT UnkStripped() TSTRIPPED;
 

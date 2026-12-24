@@ -105,10 +105,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   of a player with flag 0x80; `GetClosestNodes2` is called before the two
   iterators are declared, and the player pointer is a local),
   `Unk7F1C7568` (each player's `FindComponent<APlayerInputComponent>()->
-  Unk7F0BC4B0()`), `Unk7F1C653C` (the event source is loaded once before
+  ReleaseAllButtons()`), `Unk7F1C653C` (the event source is loaded once before
   the loop and is the left operand of `==`; the parameter is
   `const InputEvent *` like `ProcessCommand`'s, cast for
-  `APlayerInputComponent::Unk7F0BBD40`). `ANickToonsWorldState` now calls
+  `APlayerInputComponent::HandleDoodad`). `ANickToonsWorldState` now calls
   `Unk7F1C7568` as a member.
 
 <!-- archive: L16869-L16879 -->

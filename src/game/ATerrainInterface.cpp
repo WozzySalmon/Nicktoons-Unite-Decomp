@@ -20,7 +20,7 @@ static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
 extern const TFLOAT lbl_801984CC;
 void Unk7F064D1C();
 void Unk7F064D54() __asm__("Unk7F064D54__Fv");
-static void Unk7F05B9B0() __asm__("fn_7F05B9B0");
+static void RenderModelCallback() __asm__("fn_7F05B9B0");
 
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 
@@ -42,7 +42,7 @@ TDEFINE_CLASS(ATerrainSection, TObject, 0x10000, 16);
 // The pre-render callback of the terrain models: it updates the skeleton,
 // makes it the current render context's skeleton and destroys the meshes of
 // the instance's current LOD.
-void Unk7F045D98(TModelInstance *a_pInstance)
+void PreRenderCallback(TModelInstance *a_pInstance)
 {
     TModel *pModel = a_pInstance->m_pModel;
     TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
@@ -56,7 +56,7 @@ void Unk7F045D98(TModelInstance *a_pInstance)
 }
 
 // Stand-ins for inline members the original linker removed: their strings
-// follow Unk7F045D98's constant.
+// follow PreRenderCallback's constant.
 const TCHAR *ATerrainInterface::UnkStripped1() { return "Database"; }
 const TCHAR *ATerrainInterface::UnkStripped2() { return "POOL_ATerrainInterface"; }
 
@@ -73,7 +73,7 @@ ATerrainInterface::~ATerrainInterface()
     ::Unk7F064D54();
 }
 
-ATerrainSection *ATerrainInterface::Unk7F045F84(const TCHAR *a_szName)
+ATerrainSection *ATerrainInterface::AddModel(const TCHAR *a_szName)
 {
     TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_pUnk800E86D0[0], 0, -1);
     pNode->m_pNext = pNode;
@@ -88,19 +88,19 @@ ATerrainSection *ATerrainInterface::Unk7F045F84(const TCHAR *a_szName)
     TUnk7F2A2D4C *pB = pEntity->m_pSkeleton04;
     if (pB->m_pUnk00->m_iUnk8 > 0 && pB->m_pUnk00->m_iUnk30 > 0) {
         pB->m_pUnk10 = TNULL;
-        pB->m_pfnUnk0C = Unk7F05B9B0;
+        pB->m_pfnUnk0C = RenderModelCallback;
     } else {
         TUnk7F2A2D4C *pOther = pEntity->m_pSkeleton04;
         pOther->m_pfnUnk0C = TNULL;
         pOther->m_pUnk10 = TNULL;
         pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
     }
-    ATerrainSection *pSection = Unk7F046684(pEntity, 0);
+    ATerrainSection *pSection = CreateSection(pEntity, 0);
     pSection->m_pNode2950 = pNode;
     return pSection;
 }
 
-void ATerrainInterface::Unk7F046080(T2GenericSList::Node *a_pNode)
+void ATerrainInterface::RemoveSection(T2GenericSList::Node *a_pNode)
 {
     T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
     T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
@@ -117,7 +117,7 @@ void ATerrainInterface::Unk7F046080(T2GenericSList::Node *a_pNode)
     }
 }
 
-void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
+void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     m_fUnk48 = 10000.0f;
@@ -151,7 +151,7 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
         TUnk7F0674F8 *pEntity = pNode->m_pModel->m_pEntity;
         TUnk7F2A2D4C *pSkeleton = pEntity->m_pSkeleton04;
         if (pSkeleton->m_pUnk00->m_iUnk8 > 0 && pSkeleton->m_pUnk00->m_iUnk30 > 0) {
-            pSkeleton->m_pfnUnk0C = Unk7F05B9B0;
+            pSkeleton->m_pfnUnk0C = RenderModelCallback;
             pSkeleton->m_pUnk10 = TNULL;
         } else {
             TUnk7F2A2D4C *pSkeleton2 = pEntity->m_pSkeleton04;
@@ -159,7 +159,7 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
             pSkeleton2->m_pUnk10 = TNULL;
             pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
         }
-        ATerrainSection *pSection = Unk7F046684(pEntity, sName);
+        ATerrainSection *pSection = CreateSection(pEntity, sName);
         pSection->m_pNode2950 = pNode;
         TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
         TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
@@ -208,7 +208,7 @@ void ATerrainInterface::DestroyResource()
     TResource::DestroyResource();
 }
 
-void ATerrainInterface::Unk7F0465F0(T2GenericSList::Node *a_pNode)
+void ATerrainInterface::RemoveModel(T2GenericSList::Node *a_pNode)
 {
     T2SList<TUnk7F045FB4>::Iterator it(m_llModels50.Begin());
     T2SList<TUnk7F045FB4>::Iterator end(m_llModels50.End());
@@ -225,7 +225,7 @@ void ATerrainInterface::Unk7F0465F0(T2GenericSList::Node *a_pNode)
     }
 }
 
-ATerrainSection *ATerrainInterface::Unk7F046684(TUnk7F0674F8 *a_pEntity, const TCHAR *a_szName2)
+ATerrainSection *ATerrainInterface::CreateSection(TUnk7F0674F8 *a_pEntity, const TCHAR *a_szName2)
 {
     ATerrainSection *pSection = new (g_pUnk800E86D0[0]) ATerrainSection(a_pEntity, 0x40);
     TTransformObject *pTransform = &a_pEntity->m_oTransform;
@@ -236,7 +236,7 @@ ATerrainSection *ATerrainInterface::Unk7F046684(TUnk7F0674F8 *a_pEntity, const T
     if (pSkeleton->m_pUnk00->m_iUnk8 > 0 && pSkeleton->m_pUnk00->m_iUnk30 > 0) {
         a_pEntity->GetFadeDistances().y = 1.0f;
         a_pEntity->m_iFlags70 |= 5;
-        pSkeleton->m_pfnUnk08 = Unk7F045D98;
+        pSkeleton->m_pfnUnk08 = PreRenderCallback;
     } else {
         TUnk7F2A2D4C *pSkeleton2 = a_pEntity->m_pSkeleton04;
         pSkeleton2->m_pfnUnk0C = TNULL;
@@ -251,7 +251,7 @@ ATerrainSection *ATerrainInterface::Unk7F046684(TUnk7F0674F8 *a_pEntity, const T
     return pSection;
 }
 
-void ATerrainInterface::Unk7F046804()
+void ATerrainInterface::UpdateSections()
 {
     TRenderInterface::GetSingleton()->GetCurrentContext();
     if (m_bUnk58 == 1)
@@ -265,7 +265,7 @@ void ATerrainInterface::Unk7F046804()
 }
 
 // Stand-ins for functions the original linker removed: their constants sit
-// between Unk7F046684's and Unk7F046890's, and after the last function's.
+// between CreateSection's and Unk7F046890's, and after the last function's.
 static TSTRIPPED TFLOAT ATerrainInterface_StrippedA(TBOOL a_bFlag) { return a_bFlag ? -100.0f : 0.0f; }
 static TSTRIPPED TFLOAT ATerrainInterface_StrippedB() { return 0.0f; }
 static TSTRIPPED TFLOAT ATerrainInterface_StrippedC(TBOOL a_bFlag) { return a_bFlag ? 0.0f : -1.0f; }
@@ -284,7 +284,7 @@ void ATerrainSection::Unk7F046890()
 
 ATerrainSection::~ATerrainSection()
 {
-    ATerrainInterface::GetSingleton()->Unk7F0465F0(m_pNode2950);
+    ATerrainInterface::GetSingleton()->RemoveModel(m_pNode2950);
 }
 
 // TNodeTree<TResource>::Remove with the "move children to the parent" flag

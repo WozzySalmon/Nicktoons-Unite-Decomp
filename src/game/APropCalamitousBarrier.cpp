@@ -46,10 +46,10 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
-    m_pAnimD0->GetModelRef()->Unk7F05C808();
-    m_pAnimD0->GetModelRef()->Unk7F05C010(1);
+    m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
+    m_pAnimD0->GetModelRef()->SetVisible(1);
     m_pAnimD0->GetModelRef()->Unk7F05CD80(1);
-    if (m_pAnimD0->GetModelRef()->Unk7F05C5C4() == 1)
+    if (m_pAnimD0->GetModelRef()->HasFXMaterial() == 1)
         m_pAnimD0->GetModelRef()->Unk7F05CEC8(0, 0);
 
     m_fUnk178 = 1.0f;
@@ -72,11 +72,11 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
         if (a_pProperties->Unk7F069F8C(oName, oFormat) && oName.GetString8().Length() > 0 &&
             m_aModels19C[i] == TNULL) {
             m_aModels19C[i] = lbl_801958A0->Unk7F05F25C(oName.GetString8());
-            m_aModels19C[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
-            m_aModels19C[i]->Unk7F05C808();
-            m_aModels19C[i]->Unk7F05C010(1);
+            m_aModels19C[i]->SetMatrix(TMatrix44::IDENTITY);
+            m_aModels19C[i]->SetBlendModeAlpha();
+            m_aModels19C[i]->SetVisible(1);
             m_aModels19C[i]->Unk7F05CD80(1);
-            if (m_aModels19C[i]->Unk7F05C5C4() == 1)
+            if (m_aModels19C[i]->HasFXMaterial() == 1)
                 m_aModels19C[i]->Unk7F05CEC8(0, 0);
         }
         fU = 0.0f;
@@ -93,10 +93,10 @@ void APropCalamitousBarrier::PostCreate()
 {
     ANTWorldEntityAnimated::PostCreate();
 
-    m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
+    m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
     for (TINT i = 0; i < 3; i++) {
         if (m_aModels19C[i])
-            m_aModels19C[i]->Unk7F05BBDC(GetTransform());
+            m_aModels19C[i]->SetMatrix(GetTransform());
     }
 }
 
@@ -117,7 +117,7 @@ void APropCalamitousBarrier::Tick(TFLOAT a_fDeltaTime)
         if (m_fUnk174 > 2.0f) {
             for (TINT i = 0; i < 3; i++) {
                 if (m_aModels19C[i])
-                    m_aModels19C[i]->Unk7F05C010(0);
+                    m_aModels19C[i]->SetVisible(0);
             }
             m_iUnk170 = 2;
             SetVisible(0);
@@ -143,18 +143,18 @@ void APropCalamitousBarrier::Tick(TFLOAT a_fDeltaTime)
         if (fAlpha > fMaxAlpha)
             fAlpha = fMaxAlpha;
 
-        m_pAnimD0->GetModelRef()->Unk7F05C808();
-        m_pAnimD0->GetModelRef()->Unk7F05C5A0(fAlpha);
-        if (m_pAnimD0->GetModelRef()->Unk7F05C5C4() == 1) {
+        m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
+        m_pAnimD0->GetModelRef()->SetOpacity(fAlpha);
+        if (m_pAnimD0->GetModelRef()->HasFXMaterial() == 1) {
             m_oUnk188.Unk7F1F6ED4(a_fDeltaTime);
-            m_pAnimD0->GetModelRef()->Unk7F05CFAC(m_oUnk188.m_fUnk0, 0, m_oUnk188.GetUnk4(), 0);
+            m_pAnimD0->GetModelRef()->SetFXMeshValues(m_oUnk188.m_fUnk0, 0, m_oUnk188.GetUnk4(), 0);
         }
         for (TINT i = 0; i < 3; i++) {
             if (m_aModels19C[i]) {
-                m_aModels19C[i]->Unk7F05C5A0(fAlpha);
-                if (m_aModels19C[i]->Unk7F05C5C4() == 1) {
+                m_aModels19C[i]->SetOpacity(fAlpha);
+                if (m_aModels19C[i]->HasFXMaterial() == 1) {
                     m_aUnk1A8[i].Unk7F1F6ED4(a_fDeltaTime);
-                    m_aModels19C[i]->Unk7F05CFAC(m_aUnk1A8[i].m_fUnk0, 0, m_aUnk1A8[i].GetUnk4(), 0);
+                    m_aModels19C[i]->SetFXMeshValues(m_aUnk1A8[i].m_fUnk0, 0, m_aUnk1A8[i].GetUnk4(), 0);
                 }
             }
         }

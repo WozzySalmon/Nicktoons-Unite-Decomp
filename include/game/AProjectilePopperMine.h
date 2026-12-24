@@ -27,11 +27,11 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual TFLOAT Unk08();
-    virtual void Unk7F189168(ANTWorldEntity *a_pOwner); // slot 11
+    virtual void SetMineOwner(ANTWorldEntity *a_pOwner); // slot 11
 
-    void Unk7F18870C();
-    void Unk7F1888E0();
-    void Unk7F188B00();
+    void CheckTargetsNear();
+    void HitCharactersNearby();
+    void StartFalling();
 
     TFLOAT UnkStripped1() TSTRIPPED;
 

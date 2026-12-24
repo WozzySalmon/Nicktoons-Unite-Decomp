@@ -54,8 +54,8 @@ extern TPString8 lbl_80196F54;
 extern T2GlobalAllocator lbl_80197624;
 
 // Helpers in other units (names from their addresses).
-TINT Unk7F16C240(TINT a_iType) __asm__("fn_7F16C240");
-TINT Unk7F16C368(const TCHAR *a_szName) __asm__("fn_7F16C368");
+TINT PickRandomPickup(TINT a_iType) __asm__("fn_7F16C240");
+TINT GetPickupKind(const TCHAR *a_szName) __asm__("fn_7F16C368");
 TINT Unk7F076FD0(TINT a_iValue) __asm__("fn_7F076FD0");
 TBOOL Unk7F0776EC(TINT a_iValue) __asm__("fn_7F0776EC");
 TINT Unk7F0C877C(const TClass *a_pClass);
@@ -96,7 +96,7 @@ APropShakable::~APropShakable()
 void APropShakable::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
-    Unk7F16AE70();
+    CreateAnimations();
 
     a_pProperties->Unk7F069F8C(m_strUnk174, "Type");
     a_pProperties->Unk7F069AA8(m_iUnk178, "NoOfPickups");
@@ -110,11 +110,11 @@ void APropShakable::ProcessParams(AEntityParams *a_pProperties)
         pString = &TPString8::ms_sEmpty;
     else
         pString = &strPickup.GetPtr()->m_oString;
-    m_iUnk1C0 = Unk7F16C240(Unk7F16C368(pString->m_pBuffer));
-    Unk7F16A690(a_pProperties);
+    m_iUnk1C0 = PickRandomPickup(GetPickupKind(pString->m_pBuffer));
+    LoadTargets(a_pProperties);
 }
 
-void APropShakable::Unk7F16A690(AEntityParams *a_pProperties)
+void APropShakable::LoadTargets(AEntityParams *a_pProperties)
 {
     TUnk7F069A64List *pTargets = a_pProperties->Unk7F069A64();
     if (!pTargets)
@@ -175,12 +175,12 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         TVector4 vecDir = pPlayer->GetTranslation() - GetTranslation();
         vecDir.Normalise();
         for (TINT i = 0; i < m_iUnk178; i++) {
-            TINT iType = Unk7F16C240(Unk7F16C368(m_strUnk174.GetString8().m_pBuffer));
+            TINT iType = PickRandomPickup(GetPickupKind(m_strUnk174.GetString8().m_pBuffer));
             TVector4 vecTo;
             TVector4 vecFrom = vecDir;
             Unk7F1AA84C(vecTo, &vecFrom, 2, 4, 4.0f, 10.0f);
             // The asm calls slot 74 on the pickup with this and the offset.
-            APickup2 *pSpawned = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->Unk7F14AA28(iType));
+            APickup2 *pSpawned = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->TakePickup(iType));
             if (pSpawned) {
                 pSpawned->SetPosition(m_vTranslation);
                 pSpawned->SetMatrix(GetTransform());
@@ -222,19 +222,19 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         // The prop holds a ghost (its vtable is at +0x24, as in every AEnemy)
         // and passes the event on to it, then clears its target.
         reinterpret_cast<AGhost *>(m_pUnk180)->OnShieldHit((TINT)a_pUnk, a_iUnk, a_pOut);
-        Unk7F16B02C(TNULL);
+        ClaimBy(TNULL);
     }
     m_iUnk1B8 = 1;
 }
 
-void APropShakable::Unk7F16AE70()
+void APropShakable::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk170 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    if (m_pUnk170->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
+    if (m_pUnk170->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk170);
     } else {
         delete m_pUnk170;
@@ -242,7 +242,7 @@ void APropShakable::Unk7F16AE70()
     }
 }
 
-TBOOL APropShakable::Unk7F16B02C(ANTWorldEntity *a_pTarget)
+TBOOL APropShakable::ClaimBy(ANTWorldEntity *a_pTarget)
 {
     if (m_pUnk180)
         return TFALSE;

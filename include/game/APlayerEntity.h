@@ -90,7 +90,7 @@ public:
     // The steps of using the ability pod at 0x410 (slot 11 calls it).
     void UpdatePodUse();
     TBOOL SetInfiniteEnergy(TINT a_iOn);
-    TBOOL Unk7F0A0374(TINT a_iOn);
+    TBOOL SetDamageBoost(TINT a_iOn);
     void ClearCarried();
     void Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
     static void VoiceEndedCallback(void *a_pUnk, TINT a_iSound, void *a_pPlayer);

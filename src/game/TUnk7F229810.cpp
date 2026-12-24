@@ -40,7 +40,7 @@ void TUnk7F229810::SetBone(AModelInstance *a_pModel, TINT a_iBone)
 TBOOL TUnk7F229810::Unk14(TFLOAT a_fDeltaTime)
 {
     TMatrix44 oMatrix;
-    m_pModel->Unk7F05C25C(m_iBone, oMatrix);
+    m_pModel->GetBoneMatrix(m_iBone, oMatrix);
     m_vUnk10 = *(TVector4 *)&oMatrix.m_f41;
     m_vDirection = *(TVector4 *)&oMatrix.m_f31;
     return TUnk7F229A0C::Unk14(a_fDeltaTime);

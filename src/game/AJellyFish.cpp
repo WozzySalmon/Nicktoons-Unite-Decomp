@@ -144,7 +144,7 @@ void AJellyFish::Tick(TFLOAT a_fDeltaTime)
     switch (GetState()) {
     case 0x31:
         if ((TVector4::VEC_ZERO == m_oUnk1C0) != TTRUE) {
-            Unk7F14F90C(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
+            MoveTowards(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
         }
         break;
     case 0x2D:
@@ -249,12 +249,12 @@ void AJellyFish::UpdateFacing(TFLOAT a_fDeltaTime)
     TFLOAT fOut = 0.5f;
     this->TurnToDirection(vDir, a_fDeltaTime, fOut, 0.05f, lbl_801984C8, 0.1f, 1.0f, 18.0f);
 
-    m_pAnimD0->GetModelRef()->Unk7F05BD54(m_vTranslation, GetFacing());
+    m_pAnimD0->GetModelRef()->SetPositionAndDirection(m_vTranslation, GetFacing());
 }
 
 void AJellyFish::StartMove(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVector4 &a_rOut)
 {
-    APropPlatform::Unk7F14FEEC(a_rFrom, a_rTo, &a_rOut, m_fUnk190);
+    APropPlatform::GetStep(a_rFrom, a_rTo, &a_rOut, m_fUnk190);
 
     m_oUnk1B0 = a_rFrom;
     m_oUnk1C0 = a_rTo;
@@ -342,7 +342,7 @@ void AJellyFish::EndMove(TINT a_iUnk)
                 m_iUnk194 = 0;
         }
     }
-    Unk7F150388();
+    ResetArrival();
     m_iUnk268 = -1;
     m_iUnk1F0 = 0;
     m_vUnk1E0 = TVector4::VEC_ZERO;

@@ -41,15 +41,15 @@ AShieldCalamitousCrocker::~AShieldCalamitousCrocker()
     } while (--i);
 }
 
-void AShieldCalamitousCrocker::Unk7F1ECAC4()
+void AShieldCalamitousCrocker::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     m_pUnk20->m_iUnk38 = 0x80;
 }
 
-void AShieldCalamitousCrocker::Unk7F1ECBF8()
+void AShieldCalamitousCrocker::Lower()
 {
-    AShield::Unk7F1ECBF8();
+    AShield::Lower();
 }
 
 void AShieldCalamitousCrocker::Tick(TFLOAT a_fDeltaTime)
@@ -71,8 +71,8 @@ void AShieldCalamitousCrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4
     TObject *pObject = (TObject *)a_pUnk;
     if (m_iUnk15C != 0) {
         TClass *pClass = &ACalamitous::ms_oClass;
-        if (!pObject->GetClass()->IsA(pClass) && !Unk7F1ED224(pObject)) {
-            TUnk7F1ED53C *p = Unk7F1ED1F8();
+        if (!pObject->GetClass()->IsA(pClass) && !HasEffectFor(pObject)) {
+            TUnk7F1ED53C *p = FindFreeEffect();
             if (p) {
                 TVector4 v = m_vTranslation;
                 v.y += m_fUnk174 * lbl_80198384;

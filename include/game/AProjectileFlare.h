@@ -29,10 +29,10 @@ public:
     virtual void Unk07();
     virtual TFLOAT Unk08();
 
-    void Unk7F1802D0();
-    void Unk7F180450();
-    void Unk7F1804E8();
-    void Unk7F180558(TFLOAT a_fUnk);
+    void SpawnFallingFlares();
+    void StopEffects();
+    void SpawnExplosion();
+    void IgniteNearby(TFLOAT a_fUnk);
 
     TUnk7F0649ListData *m_pUnk40;    // 0x40
     AParticle *m_pUnk44;             // 0x44: the flame's particle

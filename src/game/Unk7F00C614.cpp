@@ -195,7 +195,7 @@ TBOOL TUnk7F00C614::Unk7F00CCF0()
         bOnPage = TTRUE;
     } else if (iLevel == 13 || iLevel > pSave->GetLevel()) {
         bOnPage = TFALSE;
-        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+        ASoundManager::ms_pSingleton->PlayCue(1);
     } else {
         Unk7F00CDE4(iLevel - m_iNumShown + 1, TFALSE);
         bOnPage = TFALSE;
@@ -214,7 +214,7 @@ void TUnk7F00C614::Unk7F00CDE4(TINT a_iFirst, TBOOL a_bAtTop)
     m_iNumShown = 0;
 
     Unk7F00D33C();
-    ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+    ASoundManager::ms_pSingleton->PlayCue(7);
     Unk7F00B460(4);
     Unk7F00CB30();
 }
@@ -231,7 +231,7 @@ TBOOL TUnk7F00C614::Unk7F00CE64()
         bOnPage = TTRUE;
     } else if (iLevel == -1) {
         bOnPage = TFALSE;
-        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+        ASoundManager::ms_pSingleton->PlayCue(1);
     } else {
         Unk7F00CDE4(iLevel, TTRUE);
         bOnPage = TFALSE;

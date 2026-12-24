@@ -12,7 +12,7 @@ TDEFINE_CLASS(ASyndicateGruntBomber, ASyndicateGrunt, 0x10000, 16);
 
 inline TINT ASyndicateGruntBomber::Unk145() { return 2; }
 
-inline TFLOAT ASyndicateGruntBomber::Unk7F0CB044() { return g_pUnk80195B7C->m_pUnk4->m_fUnk8; }
+inline TFLOAT ASyndicateGruntBomber::GetAttackMemoryTime() { return g_pUnk80195B7C->m_pUnk4->m_fUnk8; }
 
 ASyndicateGruntBomber::ASyndicateGruntBomber()
     : ASyndicateGrunt(0, 1)

@@ -33,27 +33,27 @@ void AProjectileCrockerSpawnGrunt::Unk05(const TVector4 &a_rUnk10, const TVector
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 sName("fx_crockerspawngrenade");
         m_pUnk90 = pManager->Unk7F05F25C(sName);
     }
-    m_pUnk90->Unk7F05C010(1);
-    m_pUnk90->Unk7F05CBEC();
-    m_pUnk90->Unk7F05BEC0(a_rUnk10);
-    m_pUnk90->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pUnk90->SetVisible(1);
+    m_pUnk90->SetBlendModeByClass();
+    m_pUnk90->SetPosition(a_rUnk10);
+    m_pUnk90->SetMatrix(TMatrix44::IDENTITY);
 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 sName("fx_crockerspawngrenadeglow");
         m_pUnk94 = pManager->Unk7F05F25C(sName);
     }
-    m_pUnk94->Unk7F05C010(1);
-    m_pUnk94->Unk7F05C808();
-    m_pUnk94->Unk7F05BEC0(a_rUnk10);
-    m_pUnk94->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pUnk94->SetVisible(1);
+    m_pUnk94->SetBlendModeAlpha();
+    m_pUnk94->SetPosition(a_rUnk10);
+    m_pUnk94->SetMatrix(TMatrix44::IDENTITY);
     m_pUnk94->m_uiUnk14 |= 0x10;
 }
 
@@ -96,8 +96,8 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
             vNormal.Negate3();
             Unk06();
         } else {
-            m_pUnk90->Unk7F05BEC0(m_vUnk10);
-            m_pUnk94->Unk7F05BEC0(m_vUnk10);
+            m_pUnk90->SetPosition(m_vUnk10);
+            m_pUnk94->SetPosition(m_vUnk10);
             m_vUnk10 = vPredict;
         }
     }
@@ -106,7 +106,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
 void AProjectileCrockerSpawnGrunt::Unk04()
 {
     if (m_pUnk94)
-        m_pUnk94->Unk7F05D8B4();
+        m_pUnk94->UpdateBillboard();
 }
 
 void AProjectileCrockerSpawnGrunt::Unk06()
@@ -129,7 +129,7 @@ void AProjectileCrockerSpawnGrunt::Unk07()
     Unk06();
 }
 
-void AProjectileCrockerSpawnGrunt::Unk7F170C28(const TVector4 &a_rUnk)
+void AProjectileCrockerSpawnGrunt::LaunchAt(const TVector4 &a_rUnk)
 {
     TVector4 vParams(0.0f, 9.8f, 0.0f, 1.0f);
     m_oUnk50.Unk7F1ACD90(vParams, m_vUnk10, a_rUnk, m_vUnk10.y - 1.0f);

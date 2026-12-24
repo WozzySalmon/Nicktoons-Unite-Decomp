@@ -24,9 +24,9 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual TBOOL Unk7F153FCC(TObject &a_rObject); // slot 72
+    virtual TBOOL AcceptsObject(TObject &a_rObject); // slot 72
 
-    void Unk7F154D98();
+    void StartSequence();
 
     TINT m_iUnk100;          // 0x100: the EndLevel property
     TINT m_iUnk104;          // 0x104: set once the sequence has been started

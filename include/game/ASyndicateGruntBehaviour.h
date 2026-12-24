@@ -34,12 +34,12 @@ public:
     virtual TBOOL Unk67(TVector4 *a_pOut, TINT a_iUnk); // slot 67
 
     // The helpers below keep their addresses: no Toshi decomp has them.
-    void Unk7F0CB4E8();
-    void Unk7F0CBCD8(ANTCharEntity *a_pTarget, TINT a_iState);
-    TINT Unk7F0CBE38(TFLOAT a_fDistance);
-    void Unk7F0CBF30();
-    TINT Unk7F0CBC88(ANTCharEntity *a_pTarget);
-    TINT Unk7F0CBCB0(ANTCharEntity *a_pTarget);
+    void ChooseRetreat();
+    void SetAttackState(ANTCharEntity *a_pTarget, TINT a_iState);
+    TINT GetRangeZone(TFLOAT a_fDistance);
+    void GetUnstuck();
+    TINT CountAttackers(ANTCharEntity *a_pTarget);
+    TINT RegisterAttacker(ANTCharEntity *a_pTarget);
 
     // Stand-ins for functions the original linker removed: their constants
     // are in this unit's .rodata.

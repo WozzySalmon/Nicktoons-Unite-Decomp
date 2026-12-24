@@ -77,7 +77,7 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
     m_iUnk24 = lbl_80197CFC | 0xC1;
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05D9BC(0, 0.0f);
+        ref->BlendToState(0, 0.0f);
     }
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
     for (TINT i = 3; i >= 0; i--)
@@ -145,7 +145,7 @@ void AZombieBase::Unk7F1A4A48(AEntityParams *a_pProperties)
         const TCHAR *szPickupType = 0;
         pDesc->Unk7F069ED8(szPickupType, "PickupType");
         if (szPickupType != TNULL) {
-            m_oSpawn.m_cPickupType = Unk7F16C240(Unk7F16C368(szPickupType));
+            m_oSpawn.m_cPickupType = PickRandomPickup(GetPickupKind(szPickupType));
         }
     }
     if (IsPossessed() == TTRUE)
@@ -261,7 +261,7 @@ void AZombieBase::Unk7F1A54C0(ANTCharEntity *a_pGhost)
         m_pAnimD0->StopAnimation(s_strUnk8012C528.m_oString);
         {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-            ref->Unk7F05D9BC(0, 0.0f);
+            ref->BlendToState(0, 0.0f);
         }
         FindComponent<AZombieSchedule>()->StartSchedule(0x7F);
         TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, Unk7F07FA60());
@@ -270,7 +270,7 @@ void AZombieBase::Unk7F1A54C0(ANTCharEntity *a_pGhost)
     m_fUnk15C = TUnk80195B88::ms_pSingleton->m_fUnk08;
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05D9BC(1, 0.0f);
+        ref->BlendToState(1, 0.0f);
     }
     TUnk80195D88::ms_pSingleton->Unk7F1F8718(this);
 }

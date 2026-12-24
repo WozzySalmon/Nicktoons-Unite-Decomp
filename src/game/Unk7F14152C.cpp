@@ -46,10 +46,10 @@ void TUnk7F1415D0::Unk7F141738(TINT a_iIndex)
         m_oModel = pModel;
     }
 
-    m_oModel->Unk7F05C808();
+    m_oModel->SetBlendModeAlpha();
     m_oModel->m_uiUnk14 |= 0x10;
     m_oModel->Unk7F05CEC8(0, 0);
-    m_oModel->Unk7F05C010(1);
+    m_oModel->SetVisible(1);
     TUnk7F1F6C94 *pState = &m_oState;
     pState->SetIndex(a_iIndex);
     pState->SetElapsed((TFLOAT)a_iIndex * 0.0222222246f);
@@ -57,22 +57,22 @@ void TUnk7F1415D0::Unk7F141738(TINT a_iIndex)
 
 void TUnk7F1415D0::Unk7F141884(TMatrix44 &a_rMatrix)
 {
-    m_oModel->Unk7F05BBDC(a_rMatrix);
+    m_oModel->SetMatrix(a_rMatrix);
 
     TFLOAT fZero = 1.0f;
     TVector4 oVec = a_rMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     oVec.w = fZero;
-    m_oModel->Unk7F05D584(oVec);
+    m_oModel->SetBillboardUp(oVec);
 }
 
 void TUnk7F1415D0::Unk7F1418F4(TVector4 &a_rOut)
 {
-    m_oModel->Unk7F05BEC0(a_rOut);
+    m_oModel->SetPosition(a_rOut);
 }
 
 void TUnk7F1415D0::Unk7F141918(TVector4 &a_rVector)
 {
-    m_oModel->Unk7F05BF24();
+    m_oModel->GetModelPosition();
 }
 
 void TUnk7F1415D0::Unk7F14193C(TFLOAT a_fUnk)
@@ -81,7 +81,7 @@ void TUnk7F1415D0::Unk7F14193C(TFLOAT a_fUnk)
         TUnk7F1F6C94 *pState = &m_oState;
         TINT iOldIndex = pState->m_iIndex;
         pState->TUnk7F1F6C94::Unk7F1F6ED4(a_fUnk);
-        m_oModel->Unk7F05CFAC(pState->m_fUnk0, 0, pState->m_fUnk4, 0);
+        m_oModel->SetFXMeshValues(pState->m_fUnk0, 0, pState->m_fUnk4, 0);
 
         if (iOldIndex != pState->m_iIndex && ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0) {
             TVector4 oVec = m_oModel->m_vUnk40;
@@ -89,17 +89,17 @@ void TUnk7F1415D0::Unk7F14193C(TFLOAT a_fUnk)
             v.x = -v.x;
             v.y = -v.y;
             v.z = -v.z;
-            m_oModel->Unk7F05D584(oVec);
+            m_oModel->SetBillboardUp(oVec);
         }
     }
 }
 
 void TUnk7F1415D0::Unk7F141A18()
 {
-    m_oModel->Unk7F05D8B4();
+    m_oModel->UpdateBillboard();
 }
 
 void TUnk7F1415D0::Unk7F141A3C()
 {
-    m_oModel->Unk7F05C010(0);
+    m_oModel->SetVisible(0);
 }

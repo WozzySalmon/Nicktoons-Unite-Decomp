@@ -23,7 +23,7 @@ APickupSmall::APickupSmall(TINT a_iUnk, const TString8 &a_rName, const TString8 
 {
     m_fUnk240 = 0.0f;
     TVector4 oVec(0.0f, 0.0f, 0.0f, 1.0f);
-    m_oUnkD0.m_pUnk2C->Unk7F05D2F0(oVec);
+    m_oUnkD0.m_pUnk2C->SetBoundingSphere(oVec);
 }
 
 void APickupSmall::Tick(TFLOAT a_fUnk)
@@ -42,7 +42,7 @@ void APickupSmall::Tick(TFLOAT a_fUnk)
         } while (m_fUnk240 >= 2.0f);
     }
 
-    m_aUnk180[0]->Unk7F05C5A0(GetPulseScale(0, m_fUnk240));
+    m_aUnk180[0]->SetOpacity(GetPulseScale(0, m_fUnk240));
 
     TFLOAT fValue = m_fUnk240 + 0.5f;
     if (fValue >= 2.0f) {
@@ -50,7 +50,7 @@ void APickupSmall::Tick(TFLOAT a_fUnk)
             fValue -= 2.0f;
         } while (fValue >= 2.0f);
     }
-    m_aUnk180[1]->Unk7F05C5A0(GetPulseScale(1, fValue));
+    m_aUnk180[1]->SetOpacity(GetPulseScale(1, fValue));
 }
 
 TFLOAT APickupSmall::GetPulseScale(TINT a_iIndex, TFLOAT a_fValue)

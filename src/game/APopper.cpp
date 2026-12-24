@@ -109,7 +109,7 @@ APopper::APopper()
     ANTCharEntity *pSelf = this;
     m_pUnk3B4 = new TUnk7F1E5D34(pSelf, -0.5f);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pSelf, 2.5f);
-    Unk7F103634();
+    FindGunBones();
 }
 
 APopper::~APopper()
@@ -117,24 +117,24 @@ APopper::~APopper()
     if (m_pUnk3B4 != TNULL)
         delete m_pUnk3B4;
     if (m_pUnk41C != TNULL) {
-        if (m_pUnk41C->Unk7F1ED4DC() != 0)
-            m_pUnk41C->Unk7F1ECBF8();
+        if (m_pUnk41C->IsUp() != 0)
+            m_pUnk41C->Lower();
         delete m_pUnk41C;
     }
 }
 
-void APopper::Unk7F103634()
+void APopper::FindGunBones()
 {
     // Looks up the four gun bones and the gun centre.
     TString8 str((T2Allocator *)TNULL);
     for (TINT i = 0; i < 4; i++) {
         str.Format("ch_gun%d", i + 1);
         TRef<AModelInstance> oModel(GetModelRef(this));
-        m_aUnk408[i] = oModel->Unk7F05C1C0(str);
+        m_aUnk408[i] = oModel->GetBone(str);
     }
     {
         TRef<AModelInstance> oModel(GetModelRef(this));
-        m_iUnk418 = oModel->Unk7F05C1C0(TString8("ch_guncentre"));
+        m_iUnk418 = oModel->GetBone(TString8("ch_guncentre"));
     }
 }
 
@@ -142,7 +142,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
 {
     AEnemy::Tick(a_fDeltaTime);
     ANTCharEntity *pChar = this;
-    Unk7F103D30();
+    UpdateTurnAnimation();
     // Turning on the spot towards the motor's goal: turn left or right
     // (states 0x6B / 0x6A) beyond half a radian, else walk (state 1) or
     // stand (state 2 from state 1).
@@ -167,22 +167,22 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
     // The shield follows the gun centre while the popper is free to act.
     if (m_pUnk41C != TNULL && IsDead() == 0 && GetUnk2B4() == 0 && IsResized() == 0
         && IsResizing() == 0 && IsKnockedDown() == 0 && m_pUnk3B8 == TNULL) {
-        if (m_pUnk41C->Unk7F1ED4DC()) {
+        if (m_pUnk41C->IsUp()) {
             m_pUnk41C->Tick(a_fDeltaTime);
             TMatrix44 mGun;
             {
                 ANTWorldEntityAnimated *pAnimated = this;
                 TRef<AModelInstance> oModel(pAnimated->m_pAnimD0->GetModelRef());
-                oModel->Unk7F05C25C(m_iUnk418, mGun);
+                oModel->GetBoneMatrix(m_iUnk418, mGun);
             }
             TVector4 vPos = mGun.GetTranslation();
             vPos.y += GetHalfSize()->y * 0.85f;
             m_pUnk41C->SetPosition(vPos);
         }
-        if (!m_pUnk41C->Unk7F1ED4DC())
-            m_pUnk41C->Unk7F1ECAC4();
-    } else if (m_pUnk41C != TNULL && m_pUnk41C->Unk7F1ED4DC()) {
-        m_pUnk41C->Unk7F1ECBF8();
+        if (!m_pUnk41C->IsUp())
+            m_pUnk41C->Raise();
+    } else if (m_pUnk41C != TNULL && m_pUnk41C->IsUp()) {
+        m_pUnk41C->Lower();
     }
     if (m_pUnk3B8 != TNULL)
         SetStunEffect(0);
@@ -190,7 +190,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
         m_fUnk404 -= a_fDeltaTime;
 }
 
-void APopper::Unk7F103D30()
+void APopper::UpdateTurnAnimation()
 {
     // Aims the gun animation at the behaviour's target: the angle between
     // the facing and the direction from a point ahead of the popper to the
@@ -263,7 +263,7 @@ void APopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             return;
         m_fUnk404 = 3.0f;
     }
-    if (m_pUnk41C != TNULL && m_pUnk41C->Unk7F1ED4DC() != 0) {
+    if (m_pUnk41C != TNULL && m_pUnk41C->IsUp() != 0) {
         m_pUnk41C->HandleMessage(a_pUnk, a_iUnk, a_pOut);
         return;
     }
@@ -282,7 +282,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
 
     if (GetState() == 0x67) {
         TMatrix44 mGun;
-        GetAnimatable()->GetModelRef()->Unk7F05C25C(m_aUnk408[0], mGun);
+        GetAnimatable()->GetModelRef()->GetBoneMatrix(m_aUnk408[0], mGun);
         TVector4 vStart = mGun.GetTranslation();
         TVector4 vVelocity;
         TFLOAT fDistance;
@@ -312,7 +312,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         AProjectilePopperMine *pMine =
             (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);
         if (pMine != TNULL) {
-            pMine->Unk7F189168(this);
+            pMine->SetMineOwner(this);
             pMine->m_iUnk58 = 1;
         }
     } else if (GetState() == 0x68) {
@@ -321,7 +321,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             TVector4 vVelocity;
             TVector4 vTarget;
             TVector4 vStart;
-            GetAnimatable()->GetModelRef()->Unk7F05C25C(m_aUnk408[i], mGun);
+            GetAnimatable()->GetModelRef()->GetBoneMatrix(m_aUnk408[i], mGun);
             mGun.GetTranslation(vStart);
             vVelocity = vStart - GetTranslation();
             vVelocity.NormaliseXZ();
@@ -333,7 +333,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             AProjectilePopperMine *pMine =
                 (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);
             if (pMine != TNULL) {
-                pMine->Unk7F189168(this);
+                pMine->SetMineOwner(this);
                 pMine->m_iUnk58 = 0;
             }
         }
@@ -480,12 +480,12 @@ void APopper::Reset(TINT a_iUnk)
     pSchedule->StartSchedule(1);
     if (a_iUnk != 0) {
         m_pUnk41C = new AShieldPopper((ANTWorldEntity *)this);
-        m_pUnk41C->Unk7F1ECAC4();
+        m_pUnk41C->Raise();
         return;
     }
     if (m_pUnk41C != TNULL) {
-        if (m_pUnk41C->Unk7F1ED4DC() != 0)
-            m_pUnk41C->Unk7F1ECBF8();
+        if (m_pUnk41C->IsUp() != 0)
+            m_pUnk41C->Lower();
         delete m_pUnk41C;
         m_pUnk41C = TNULL;
     }
@@ -522,7 +522,7 @@ void APopper::Unk7F080490(TINT a_iUnk)
 void APopper::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
     AEnemy::UpdateVisibility(a_pUnk, a_iCount);
-    if (m_pUnk41C != TNULL && m_pUnk41C->Unk7F1ED4DC() != 0)
+    if (m_pUnk41C != TNULL && m_pUnk41C->IsUp() != 0)
         m_pUnk41C->PreRenderUpdate();
 }
 

@@ -34,12 +34,12 @@ AShieldTimmy::~AShieldTimmy()
         if (p)
             delete p;
     } while (--i);
-    Unk7F1EF680();
+    ClearBolts();
 }
 
-void AShieldTimmy::Unk7F1ECAC4()
+void AShieldTimmy::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     TFLOAT fMin = 0.25f;
     TFLOAT fMax = 0.45f;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
@@ -50,7 +50,7 @@ void AShieldTimmy::Unk7F1ECAC4()
         m_pUnk180 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197258);
 }
 
-void AShieldTimmy::Unk7F1EF680()
+void AShieldTimmy::ClearBolts()
 {
     while (!m_oList.IsEmpty()) {
         TUnk7F1EF680List::Iterator it = m_oList.Begin();
@@ -61,11 +61,11 @@ void AShieldTimmy::Unk7F1EF680()
     }
 }
 
-void AShieldTimmy::Unk7F1ECBF8()
+void AShieldTimmy::Lower()
 {
     if (m_iUnk15C != 0) {
-        AShield::Unk7F1ECBF8();
-        Unk7F1EF680();
+        AShield::Lower();
+        ClearBolts();
         if (m_pUnk180 != TNULL) {
             m_pUnk180->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
             m_pUnk180 = TNULL;
@@ -133,16 +133,16 @@ void AShieldTimmy::SetPosition(const TVector4 &a_rcPosition)
     }
 }
 
-void AShieldTimmy::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
+void AShieldTimmy::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
-    AShield::Unk7F1ECD24(a_rPosition, a_rDirection);
+    AShield::OnShieldBroken(a_rPosition, a_rDirection);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80197208, a_rPosition, a_rDirection, 1);
     AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197208);
     pObj->EmitCount(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
 }
 
-void TUnk7F1EF680List::Unk7F1EFD44()
+void TUnk7F1EF680List::CreatePool()
 {
     for (TINT i = 4; i != 0; i--) {
         TUnk7F1EFFE8 *p = new TUnk7F1EFFE8;
@@ -150,7 +150,7 @@ void TUnk7F1EF680List::Unk7F1EFD44()
     }
 }
 
-void TUnk7F1EF680List::Unk7F1EFDAC()
+void TUnk7F1EF680List::DestroyPool()
 {
     g_oShieldTimmyFreeList.DeleteAll();
 }

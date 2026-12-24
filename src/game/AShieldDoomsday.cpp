@@ -23,7 +23,7 @@ AShieldDoomsday::AShieldDoomsday(void *a_pUnk)
 
 AShieldDoomsday::~AShieldDoomsday()
 {
-    AShieldDoomsday::Unk7F1ECBF8();
+    AShieldDoomsday::Lower();
 
     TUnk7F1ED53C **pp = m_apUnk150;
     TINT i = 3;
@@ -34,29 +34,29 @@ AShieldDoomsday::~AShieldDoomsday()
     } while (--i);
 }
 
-void AShieldDoomsday::Unk7F1ECAC4()
+void AShieldDoomsday::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     m_iUnk15C = 1;
     SetVisible(1);
     m_pUnk20->m_iUnk38 = 0;
 
     {
         TRef<AModelInstance> refModel(m_pAnimD0->GetModelRef());
-        refModel->Unk7F05C5A0(lbl_80198398);
+        refModel->SetOpacity(lbl_80198398);
     }
 
     TVector4 vec;
     ((APlayerEntity *)m_pUnk160)->GetPosition(vec);
     SetPosition(vec);
-    m_pModel168->Unk7F05C010(1);
+    m_pModel168->SetVisible(1);
     SetInHash(1);
 }
 
-void AShieldDoomsday::Unk7F1ECBF8()
+void AShieldDoomsday::Lower()
 {
     if (m_iUnk15C)
-        AShield::Unk7F1ECBF8();
+        AShield::Lower();
 }
 
 void AShieldDoomsday::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2)
@@ -71,14 +71,14 @@ void AShieldDoomsday::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2
     case 12:
     case 13:
     case 0x6F:
-        Unk7F1ECBF8();
+        Lower();
         return;
     default:
         break;
     }
-    if (Unk7F1ED224(a_pUnk))
+    if (HasEffectFor(a_pUnk))
         return;
-    TUnk7F1ED53C *pEffect = Unk7F1ED1F8();
+    TUnk7F1ED53C *pEffect = FindFreeEffect();
     if (!pEffect)
         return;
     TVector4 vec = m_vTranslation;

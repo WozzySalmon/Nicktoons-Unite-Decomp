@@ -20,28 +20,28 @@ void APropTriggerSS::ProcessParams(AEntityParams *a_pProperties)
 
 void APropTriggerSS::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (Unk7F153FCC(a_rObject))
-        Unk7F154D98();
+    if (AcceptsObject(a_rObject))
+        StartSequence();
 }
 
 void APropTriggerSS::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    Unk7F154D98();
+    StartSequence();
 }
 
-void APropTriggerSS::Unk7F154D98()
+void APropTriggerSS::StartSequence()
 {
     TBOOL bNoName = m_strSequence.GetPtr()
                     ? !m_strSequence.GetPtr()->m_oString.Length() : 1;
     if (!bNoName && m_iUnk104 == 0
-        && !ASSeqController::ms_pSingleton->Unk7F23AC40()) {
+        && !ASSeqController::ms_pSingleton->IsPlaying()) {
         m_iUnk104 = 1;
         ATriggerUtil::TriggerAllTargets(this);
 
-        if (!ASSeqController::ms_pSingleton->Unk7F23AC40()) {
-            if (ASSeqController::ms_pSingleton->Unk7F23AC6C(
+        if (!ASSeqController::ms_pSingleton->IsPlaying()) {
+            if (ASSeqController::ms_pSingleton->FindScript(
                     ((const TString8 *)m_strSequence)->m_pBuffer) == TNULL
-                || ASSeqController::ms_pSingleton->Unk7F23AC6C(
+                || ASSeqController::ms_pSingleton->FindScript(
                     ((const TString8 *)m_strSequence)->m_pBuffer)->m_bUnk3C != 1) {
                 AGameStateController::ms_pSingleton->Unk7F011918(
                     new ASSeqState(*(const TString8 *)m_strSequence, m_iUnk100));
@@ -50,9 +50,9 @@ void APropTriggerSS::Unk7F154D98()
     }
 }
 
-TBOOL APropTriggerSS::Unk7F153FCC(TObject &a_rObject)
+TBOOL APropTriggerSS::AcceptsObject(TObject &a_rObject)
 {
-    TBOOL bResult = APropTrigger::Unk7F153FCC(a_rObject);
+    TBOOL bResult = APropTrigger::AcceptsObject(a_rObject);
     if (bResult) {
         TClass *pClass = &APlayerEntity::ms_oClass;
         if (a_rObject.GetClass()->IsA(pClass)) {

@@ -26,21 +26,21 @@ AWalkerShield::AWalkerShield()
     : ANTWorldEntityAnimated(lbl_80197034), m_iUnk150(0), m_oModel15C(TNULL),
       m_oValue160(0.33f, 0.0f), m_oModel178(TNULL), m_iSound1B0(-1)
 {
-    m_pAnimD0->GetModelRef()->Unk7F05C808();
+    m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
     BuildAnimation();
     m_pAnimD0->PlayAnimation(lbl_80196E60)->Unk7F0246C8(2.0f);
 
     m_oModel15C = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershieldadd", TNULL));
-    m_oModel15C->Unk7F05CBEC();
+    m_oModel15C->SetBlendModeByClass();
     m_oModel15C->Unk7F05CEC8(0, 0);
 
     m_oModel178 = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershieldglow", TNULL));
-    m_oModel178->Unk7F05C808();
+    m_oModel178->SetBlendModeAlpha();
 
     for (TINT i = 0; i < 3; i++) {
         TString8 oName;
         oName.Format("dummy0%d", i + 1);
-        m_aiIndices1A0[i] = m_pAnimD0->GetModelRef()->Unk7F05C1C0(oName.m_pBuffer);
+        m_aiIndices1A0[i] = m_pAnimD0->GetModelRef()->GetBone(oName.m_pBuffer);
         m_aObjects17C[i].Set(i, lbl_80198450 * (TFLOAT)i * (1.0f / 3.0f));
     }
     SetVisible(0);
@@ -72,15 +72,15 @@ void AWalkerShield::BuildAnimation()
     m_pAnimation154 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnimation154->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pAnimation154->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation154);
 }
 
 void AWalkerShield::SetVisible(TINT a_iUnk)
 {
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
-    m_oModel15C->Unk7F05C010(a_iUnk);
-    m_oModel178->Unk7F05C010(a_iUnk);
+    m_oModel15C->SetVisible(a_iUnk);
+    m_oModel178->SetVisible(a_iUnk);
     for (TINT i = 0; i < 3; i++)
         m_aObjects17C[i].Unk7F1F8244(a_iUnk);
 }
@@ -88,11 +88,11 @@ void AWalkerShield::SetVisible(TINT a_iUnk)
 void AWalkerShield::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     ANTWorldEntityAnimated::SetMatrix(a_rcTransform);
-    m_oModel15C->Unk7F05BBDC(a_rcTransform);
-    m_oModel178->Unk7F05BBDC(a_rcTransform);
+    m_oModel15C->SetMatrix(a_rcTransform);
+    m_oModel178->SetMatrix(a_rcTransform);
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aiIndices1A0[i], oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiIndices1A0[i], oMatrix);
         m_aObjects17C[i].Unk7F1F8268(oMatrix);
     }
 }
@@ -100,11 +100,11 @@ void AWalkerShield::SetMatrix(const TMatrix44 &a_rcTransform)
 void AWalkerShield::SetPosition(const TVector4 &a_rcPosition)
 {
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
-    m_oModel15C->Unk7F05BEC0(a_rcPosition);
-    m_oModel178->Unk7F05BEC0(a_rcPosition);
+    m_oModel15C->SetPosition(a_rcPosition);
+    m_oModel178->SetPosition(a_rcPosition);
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aiIndices1A0[i], oMatrix);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiIndices1A0[i], oMatrix);
         m_aObjects17C[i].Unk7F1F828C(oMatrix.GetTranslation());
     }
 }
@@ -117,14 +117,14 @@ void AWalkerShield::Unk7F1F7B64()
         m_fUnk174 = 0.0f;
         m_fUnk1AC = 0.0f;
         m_oValue160.Unk7F1F69DC();
-        m_iSound1B0 = ASoundManager::ms_pSingleton->Unk7F03CE84(0x33, m_vTranslation.AsVector3(), -1.0f);
+        m_iSound1B0 = ASoundManager::ms_pSingleton->PlayCue3D(0x33, m_vTranslation.AsVector3(), -1.0f);
     }
 }
 
 void AWalkerShield::Unk7F1F7BE0()
 {
     if (((TUINT)(m_iUnk150 - 1) <= 1U) && m_iSound1B0 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iSound1B0);
+        ASoundManager::ms_pSingleton->StopCue(m_iSound1B0);
         m_iSound1B0 = -1;
     }
     if (m_iUnk150 == 2) {
@@ -164,8 +164,8 @@ void AWalkerShield::Tick(TFLOAT a_fDelta)
         fStrength = fTime * 3.030303f;
     }
 
-    m_pAnimD0->GetModelRef()->Unk7F05C5A0(fStrength);
-    m_oModel178->Unk7F05C5A0(fStrength);
+    m_pAnimD0->GetModelRef()->SetOpacity(fStrength);
+    m_oModel178->SetOpacity(fStrength);
 
     m_fUnk1AC += a_fDelta;
     if (lbl_80198450 <= m_fUnk1AC) {
@@ -194,7 +194,7 @@ void AWalkerShield::Tick(TFLOAT a_fDelta)
     else
         fScale = (1.0f - (m_fUnk174 / fHalf - 1.0f)) * fHalf + fHalf;
 
-    m_oModel15C->Unk7F05C5A0(fStrength * fScale);
+    m_oModel15C->SetOpacity(fStrength * fScale);
     m_oValue160.Unk7F1F6ED4(a_fDelta);
-    m_oModel15C->Unk7F05CFAC(m_oValue160.m_fUnk0, 0, m_oValue160.GetUnk4(), 0);
+    m_oModel15C->SetFXMeshValues(m_oValue160.m_fUnk0, 0, m_oValue160.GetUnk4(), 0);
 }

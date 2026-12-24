@@ -26,18 +26,18 @@ public:
     virtual void Unk07();
     virtual void Unk11(void *a_pThrower);
 
-    void Unk7F17BCF0();
-    void Unk7F17C86C();
-    void Unk7F17CC1C(TVector4 &a_rVelocity, const TVector4 &a_rcDirection, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime);
-    void Unk7F17CCCC(TVector4 &a_rVelocity, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime);
-    void Unk7F17CF94(TVector4 &a_rVelocity, TFLOAT a_fAcceleration, TFLOAT a_fDeltaTime);
-    void Unk7F17CFA4();
-    void Unk7F17D00C(TVector4 &a_rVelocity, const TVector4 &a_rcTarget);
-    TBOOL Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk);
-    ANTWorldEntity *Unk7F17D584(T2DynamicVector<ANTWorldEntity *> *a_pVector);
-    void Unk7F17D768();
+    void CreateAnimations();
+    void HideModel();
+    void AddForwardVelocity(TVector4 &a_rVelocity, const TVector4 &a_rcDirection, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime);
+    void AddRandomVelocity(TVector4 &a_rVelocity, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime);
+    void AddGravity(TVector4 &a_rVelocity, TFLOAT a_fAcceleration, TFLOAT a_fDeltaTime);
+    void SpawnDoodle();
+    void AimVelocityAt(TVector4 &a_rVelocity, const TVector4 &a_rcTarget);
+    TBOOL FindSwitchBelow(TVector4 &a_rOut, TFLOAT a_fUnk);
+    ANTWorldEntity *PickMostInLine(T2DynamicVector<ANTWorldEntity *> *a_pVector);
+    void StartUnfold();
     void Unk7F17D9FC();
-    void Unk7F17DA14(TFLOAT a_fDeltaTime);
+    void ApplyGravity(TFLOAT a_fDeltaTime);
 
     AAnimatableObject *m_pAnim40; // 0x40
     TUnk7F022F6C *m_pAnim44; // 0x44

@@ -15,7 +15,7 @@ extern const TFLOAT lbl_80198384;
 extern const TFLOAT lbl_801984C8;
 // The shield's pooled name, passed to AShield's constructor.
 extern TPString8 lbl_80197008 __asm__("lbl_80197008");
-// The pooled name of the effect Unk7F1ECD24 starts.
+// The pooled name of the effect OnShieldBroken starts.
 extern TPString8 lbl_80197200 __asm__("lbl_80197200");
 
 TDEFINE_CLASS_NORUNTIME(AShieldDanny, AShield, 0x10000, 1);
@@ -58,19 +58,19 @@ AShieldDanny::~AShieldDanny()
     } while (--i);
 }
 
-void AShieldDanny::Unk7F1ECAC4()
+void AShieldDanny::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     TVector4 oVec = m_vTranslation;
     oVec.y += lbl_80198384;
     for (TINT i = 0; i < 3; i++)
         m_aGhost[i].Unk7F1F0B4C(oVec);
 }
 
-void AShieldDanny::Unk7F1ECBF8()
+void AShieldDanny::Lower()
 {
     if (m_iUnk15C != 0) {
-        AShield::Unk7F1ECBF8();
+        AShield::Lower();
         for (TINT i = 0; i < 3; i++)
             m_aGhost[i].Unk7F1F0B9C();
     }
@@ -94,9 +94,9 @@ void AShieldDanny::SetPosition(const TVector4 &a_rcPosition)
         m_aGhost[i].Unk7F1F0C98(oVec);
 }
 
-void AShieldDanny::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
+void AShieldDanny::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
-    AShield::Unk7F1ECD24(a_rPosition, a_rDirection);
+    AShield::OnShieldBroken(a_rPosition, a_rDirection);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197200, a_rPosition,
                                                               a_rDirection, TTRUE);
     if (pEffect) {

@@ -89,14 +89,14 @@ TINT AWeaponPhaseShift::Unk7F197134(TINT a_iMode)
         Unk7F1972AC(1);
         m_fUnk18 = 0.0f;
         m_fUnk28 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk08;
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x74, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x74, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
     } else {
         Unk7F19725C(0);
         Unk7F1972AC(0);
         Unk7F197320(0);
         m_fUnk18 = 0.0f;
         if (((APlayerEntity *)m_pEntity)->Unk7F0A772C() == 1)
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x7B, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(0x7B, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
     }
     return 1;
 }

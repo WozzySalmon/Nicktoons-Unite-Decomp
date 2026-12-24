@@ -12,7 +12,7 @@ TDEFINE_CLASS(APropTriggerTogether, APropTrigger, 0x10000, 16);
 
 APropTriggerTogether::APropTriggerTogether()
 {
-    Unk7F15573C();
+    ClearEntities();
 }
 
 void APropTriggerTogether::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -47,10 +47,10 @@ void APropTriggerTogether::Tick(TFLOAT a_fDeltaTime)
         if (GetFirstTarget() != TNULL)
             GetFirstTarget()->OnTriggered(this, TNULL);
     }
-    Unk7F15573C();
+    ClearEntities();
 }
 
-void APropTriggerTogether::Unk7F15573C()
+void APropTriggerTogether::ClearEntities()
 {
     for (TINT i = 3; i >= 0; --i)
         m_aEntities[i] = TNULL;

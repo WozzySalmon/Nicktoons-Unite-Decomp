@@ -27,18 +27,18 @@ void APropTriggerText::ProcessParams(AEntityParams *a_pProperties)
 
 void APropTriggerText::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (Unk7F153FCC(a_rObject) && m_iUnk104 != 0 && m_iUnk108 == 0) {
+    if (AcceptsObject(a_rObject) && m_iUnk104 != 0 && m_iUnk108 == 0) {
         m_iUnk108 = 1;
-        Unk7F1552E4();
+        ShowText();
     }
 }
 
 void APropTriggerText::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    Unk7F1552E4();
+    ShowText();
 }
 
-void APropTriggerText::Unk7F1552E4()
+void APropTriggerText::ShowText()
 {
     TriggerAllTargets(this);
 

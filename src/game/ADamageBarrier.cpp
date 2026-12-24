@@ -64,8 +64,8 @@ void ADamageBarrier::PostCreate()
 {
     AModelInstance *pModel = m_pModel.Get();
     TMatrix44 oMatrix = GetTransform();
-    pModel->Unk7F05BBDC(oMatrix);
-    m_pModel.Get()->Unk7F05BEC0(m_vTranslation);
+    pModel->SetMatrix(oMatrix);
+    m_pModel.Get()->SetPosition(m_vTranslation);
     m_pUnk20->m_iUnk38 = 0;
 }
 

@@ -117,7 +117,7 @@ void TUnk7F21B410::Unk7F21B964()
     TVector2 vScreen;
     TVector4 vPos = m_pOwner->GetEyePosition();
     vPos.y -= 0.5f;
-    TINT iRegion = ARenderer::ms_pSingleton->Unk7F056B20(&vPos, (TVector4 *)&vScreen, m_fUnk60 * 0.5f,
+    TINT iRegion = ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(&vPos, (TVector4 *)&vScreen, m_fUnk60 * 0.5f,
                                                            m_fUnk60 * 0.5f, m_fUnk60 * 0.5f, m_fUnk60 * 0.5f);
     static TFLOAT s_fUnk = lbl_801984CC * 0.5f;
     switch (iRegion) {

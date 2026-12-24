@@ -13,4 +13,4 @@ APropDoorTriggerOnce::APropDoorTriggerOnce() {}
 
 APropDoorTriggerOnce::~APropDoorTriggerOnce() {}
 
-void APropDoorTriggerOnce::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2) { APropDoor::Unk7F13F9B4(); }
+void APropDoorTriggerOnce::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2) { APropDoor::Close(); }

@@ -42,23 +42,23 @@ void APropPausedPlatform::Tick(TFLOAT a_fDeltaTime)
             if (m_iUnk194 < m_oEntries.Size() - 1) {
                 m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
                 m_oUnk1C0 = m_oEntries.Data()[++m_iUnk194].m_oUnk10.m_oPos;
-                Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+                GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                             m_oEntries.Data()[m_iUnk194 - 1].m_af20[0]);
             }
         } else if (m_iUnk260 == 1) {
             if (m_iUnk194 > 0) {
                 m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
                 m_oUnk1C0 = m_oEntries.Data()[--m_iUnk194].m_oUnk10.m_oPos;
-                Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+                GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                             m_oEntries.Data()[m_iUnk194 + 1].m_af20[0]);
             }
         }
     }
 
-    Unk7F14F90C(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
-    Unk7F14FDE4(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
+    MoveTowards(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
+    UpdateDelay(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
     if (m_iUnk224 == 0)
-        Unk7F14FC98(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
+        UpdateRotation(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
 
     if (m_iUnk198 == 0 && ATriggerUtil::GetFirstTarget() != TNULL) {
         ATriggerUtil::GetFirstTarget()->OnTriggered(this, TNULL);

@@ -14,8 +14,8 @@ struct TUnk80195B7CA {
 
 struct TUnk80195B7CB {
     TFLOAT m_fUnk0; // read by ASyndicateGruntBehaviour's slot 60/41
-    TFLOAT m_fUnk4; // read by ASyndicateGruntMelee::Unk7F0CB044
-    TFLOAT m_fUnk8; // read by ASyndicateGruntBomber::Unk7F0CB044
+    TFLOAT m_fUnk4; // read by ASyndicateGruntMelee::GetAttackMemoryTime
+    TFLOAT m_fUnk8; // read by ASyndicateGruntBomber::GetAttackMemoryTime
     TUINT8 m_aUnkC[4];      // 0xC
     TFLOAT m_fUnk10;        // 0x10
     TFLOAT m_fUnk14;        // 0x14
@@ -47,7 +47,7 @@ struct TUnk80195B7C {
     TUnk80195B7CB *m_pUnk4;
     TUnk7F0CCF44Data *m_pUnk8; // ASyndicateGruntSchedule::Unk7F0C7600
     TUnk80195B7CB *m_pUnkC; // ASyndicateGruntSchedule::UpdateTask
-    TUnk7F0CCF44Data *m_pUnk10; // ASyndicateGruntSchedule::Unk7F0CCEA0
+    TUnk7F0CCF44Data *m_pUnk10; // ASyndicateGruntSchedule::IsEnemyInMeleeRange
 };
 
 extern TUnk80195B7C *g_pUnk80195B7C __asm__("lbl_80195B7C");

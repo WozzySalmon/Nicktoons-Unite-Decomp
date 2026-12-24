@@ -18,14 +18,14 @@ TUnk7F1ED53C::TUnk7F1ED53C(const TString8 &a_rName, TFLOAT a_fUnk)
     : m_fUnk4(0.0f), m_iUnk8(0), m_iUnkC(-1), m_iUnk14(0), m_fUnk30(a_fUnk)
 {
     m_refModel0 = lbl_801958A0->Unk7F05F25C(a_rName);
-    m_refModel0->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_refModel0->Unk7F05C010(0);
-    m_refModel0->Unk7F05C808();
+    m_refModel0->SetMatrix(TMatrix44::IDENTITY);
+    m_refModel0->SetVisible(0);
+    m_refModel0->SetBlendModeAlpha();
     m_refModel0->m_vUnk20 = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
     m_refModel10 = lbl_801958A0->Unk7F05F25C(TString8("fx_shieldflash", 0));
-    m_refModel10->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_refModel10->Unk7F05C010(0);
-    m_refModel10->Unk7F05C808();
+    m_refModel10->SetMatrix(TMatrix44::IDENTITY);
+    m_refModel10->SetVisible(0);
+    m_refModel10->SetBlendModeAlpha();
 }
 
 TUnk7F1ED53C::~TUnk7F1ED53C()
@@ -44,8 +44,8 @@ TUnk7F1ED53C::~TUnk7F1ED53C()
 
 void TUnk7F1ED53C::Unk7F1ED944(const TVector4 &a_rcPosition)
 {
-    m_refModel0->Unk7F05BEC0(a_rcPosition);
-    m_refModel10->Unk7F05BEC0(a_rcPosition + m_vec20);
+    m_refModel0->SetPosition(a_rcPosition);
+    m_refModel10->SetPosition(a_rcPosition + m_vec20);
 }
 
 void TUnk7F1ED53C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
@@ -60,27 +60,27 @@ void TUnk7F1ED53C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, v
         mTransform.LookAtDirection(vDir, TVector4::VEC_POSZ);
     else
         mTransform.LookAtDirection(vDir, TVector4::VEC_NEGY);
-    m_refModel0->Unk7F05BBDC(mTransform);
-    m_refModel0->Unk7F05C010(1);
-    m_refModel0->Unk7F05C5A0(0.0f);
+    m_refModel0->SetMatrix(mTransform);
+    m_refModel0->SetVisible(1);
+    m_refModel0->SetOpacity(0.0f);
     m_vec20 = (vDir * m_fUnk30) * 0.775f;
     mTransform.SetTranslation(a_rcPosition + m_vec20);
-    m_refModel10->Unk7F05BBDC(mTransform);
-    m_refModel10->Unk7F05C010(1);
-    m_refModel10->Unk7F05C5A0(0.0f);
+    m_refModel10->SetMatrix(mTransform);
+    m_refModel10->SetVisible(1);
+    m_refModel10->SetOpacity(0.0f);
     m_iUnk8 = 1;
     m_iUnk14 = (TINT)a_pUnk2;
     m_fUnk4 = 0.75f;
     if (m_iUnkC != -1)
-        ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnkC, a_pUnk->AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(m_iUnkC, a_pUnk->AsVector3(), -1.0f);
 }
 
 void TUnk7F1ED53C::Unk7F1EDC80()
 {
     m_iUnk8 = 0;
     m_iUnk14 = 0;
-    m_refModel0->Unk7F05C010(0);
-    m_refModel10->Unk7F05C010(0);
+    m_refModel0->SetVisible(0);
+    m_refModel10->SetVisible(0);
     m_fUnk4 = 0.0f;
 }
 
@@ -99,8 +99,8 @@ void TUnk7F1ED53C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
             fAlpha = 1.0f;
         else
             fAlpha = m_fUnk4 * 1.9900497f;
-        m_refModel0->Unk7F05C5A0(fAlpha);
-        m_refModel10->Unk7F05C5A0(fAlpha);
+        m_refModel0->SetOpacity(fAlpha);
+        m_refModel10->SetOpacity(fAlpha);
         TFLOAT fScale;
         if (m_fUnk4 >= 0.5025f)
             fScale = (1.0f - (m_fUnk4 - 0.5025f) * 4.040404f) * 1.5f + 1.0f;
@@ -109,10 +109,10 @@ void TUnk7F1ED53C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
         fScale *= m_fUnk30;
         m_refModel10->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
         TMatrix44 mTransform;
-        m_refModel10->Unk7F05BDBC(mTransform);
+        m_refModel10->GetMatrix(mTransform);
         TFLOAT fTurn = a_fDeltaTime * 0.25f;
         mTransform.Unk7F293358(lbl_801984C8 * fTurn);
-        m_refModel10->Unk7F05BBDC(mTransform);
+        m_refModel10->SetMatrix(mTransform);
     }
 }
 

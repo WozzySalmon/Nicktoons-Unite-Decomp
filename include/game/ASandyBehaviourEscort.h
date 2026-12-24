@@ -23,10 +23,10 @@ public:
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
 
-    TBOOL Unk7F0B5194(TVector4 &a_rOut);
-    TBOOL Unk7F0B53A8(TVector4 &a_rOut);
-    void Unk7F0B5524();
-    TBOOL Unk7F0B5534();
+    TBOOL GetEscortGoal(TVector4 &a_rOut);
+    TBOOL GetPointOnPath(TVector4 &a_rOut);
+    void ResetPathProgress();
+    TBOOL IsPlayerTooFar();
     TBOOL Unk7F0B558C();
     void *Unk7F0B5594();
     void Unk7F0B559C();

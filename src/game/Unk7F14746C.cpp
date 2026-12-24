@@ -24,8 +24,8 @@ void TUnk7F14746C::Unk7F1475A4(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TI
     m_iUnk08 = a_iBone;
     m_fUnk0C = a_fUnk;
     m_refModel = lbl_801958A0->Unk7F05F25C(a_rName);
-    m_refModel->Unk7F05C010(1);
-    m_refModel->Unk7F05C808();
+    m_refModel->SetVisible(1);
+    m_refModel->SetBlendModeAlpha();
     m_refModel->Unk7F05CD80(1);
     Unk7F147674();
 }
@@ -34,12 +34,12 @@ void TUnk7F14746C::Unk7F147674()
 {
     TMatrix44 oMatrix;
     m_pUnk04->Unk7F059C54(m_iUnk08, oMatrix);
-    m_refModel->Unk7F05BBDC(oMatrix);
+    m_refModel->SetMatrix(oMatrix);
 }
 
 void TUnk7F14746C::Unk7F1476B8(TINT a_iShow)
 {
-    m_refModel->Unk7F05C010(a_iShow);
+    m_refModel->SetVisible(a_iShow);
 }
 
 void TUnk7F14746C::Unk7F1476DC(TFLOAT a_fUnk)
@@ -53,5 +53,5 @@ void TUnk7F14746C::Unk7F1476DC(TFLOAT a_fUnk)
         fScale = (1.0f - fValue) * 0.85f + 0.15f;
     else
         fScale = (fValue - 1.0f) * 0.85f + 0.15f;
-    m_refModel->Unk7F05C5A0(fScale);
+    m_refModel->SetOpacity(fScale);
 }

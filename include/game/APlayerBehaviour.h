@@ -40,26 +40,26 @@ public:
     virtual TFLOAT Unk7F1B9C50(); // slot 45
     // Slot 47: APlayerEntity's fn_7F0A31BC passes itself (unread). Returns
     // the schedule's slot-12 result, or TFALSE.
-    virtual TBOOL Unk7F0B0E4C(ANTWorldEntity *a_pCaller); // slot 47
+    virtual TBOOL OnFollowCommand(ANTWorldEntity *a_pCaller); // slot 47
     // Slot 48: offers a_pSeesaw to the behaviour (fn_7F0B0F9C reads both; the
     // player's fn_7F0A3124 stops at the first that returns TTRUE).
-    virtual TBOOL Unk7F0B0F9C(ANTWorldEntity *a_pEntity, APropSeesaw *a_pSeesaw); // slot 48
-    virtual TBOOL Unk7F0B10DC(TINT a_iUnk, void *a_pEntity); // slot 49
+    virtual TBOOL OnSeesawCommand(ANTWorldEntity *a_pEntity, APropSeesaw *a_pSeesaw); // slot 48
+    virtual TBOOL OnAttackCommand(TINT a_iUnk, void *a_pEntity); // slot 49
 
     // Non-virtual functions, in the order of the original unit, named after
     // their addresses.
-    TINT Unk7F0B05B4();
-    TBOOL Unk7F0B067C();
+    TINT GetHealChance();
+    TBOOL ShouldSeekHealth();
     TINT Unk7F0AFDF0();
-    TINT Unk7F0B10E8(TBOOL a_bUnk);
-    TBOOL Unk7F0B121C();
-    void Unk7F0B1334();
-    TBOOL Unk7F0B192C();
+    TINT ShouldFollow(TBOOL a_bUnk);
+    TBOOL IsStandingOnProp();
+    void ChooseSchedule();
+    TBOOL IsFarFromPlayers();
     TINT Unk7F0B19B0();
-    void Unk7F0B1B84(const TVector4 &a_rStart, const TVector4 &a_rTarget);
-    void Unk7F0B1C28();
+    void StartScriptedMove(const TVector4 &a_rStart, const TVector4 &a_rTarget);
+    void EndScriptedMove();
     void Unk7F0B1A94();
-    void Unk7F0B1AA0();
+    void StartUsePodSchedule();
     TINT Unk7F0B1CB0();
 
     TFLOAT m_afUnkE0[4]; // 0xE0

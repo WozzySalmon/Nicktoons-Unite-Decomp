@@ -27,8 +27,8 @@ public:
     virtual void PostCreate();                        // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    void Unk7F1347CC(TINT a_iUnk);
-    void Unk7F134740();
+    void SetHumSound(TINT a_iUnk);
+    void Activate();
 
     TRef<AModelInstance> m_arefUnk110[11]; // 0x110
     TRef<AModelInstance> m_refUnk13C;      // 0x13C

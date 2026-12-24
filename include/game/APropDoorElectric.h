@@ -23,7 +23,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    void Unk7F141C54();
+    void SwitchOff();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     static const TFLOAT ms_afBeamOffsets[3]; // the beams' heights

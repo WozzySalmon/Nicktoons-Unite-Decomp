@@ -62,36 +62,36 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
     }
 
     if (m_aModels[0] && m_aModels[1] && m_aModels[2] && m_aModels[3]) {
-        m_aModels[0]->Unk7F05C010(0);
-        m_aModels[0]->Unk7F05CBEC();
-        m_aModels[0]->Unk7F05C5A0(0.0f);
-        m_aModels[0]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
+        m_aModels[0]->SetVisible(0);
+        m_aModels[0]->SetBlendModeByClass();
+        m_aModels[0]->SetOpacity(0.0f);
+        m_aModels[0]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
         switch (m_iUnk30) {
         case 0:
-            m_aModels[1]->Unk7F05C010(1);
+            m_aModels[1]->SetVisible(1);
             break;
         case 1:
-            m_aModels[1]->Unk7F05C010(0);
+            m_aModels[1]->SetVisible(0);
             break;
         }
 
-        m_aModels[1]->Unk7F05C808();
-        m_aModels[1]->Unk7F05C5A0(0.0f);
+        m_aModels[1]->SetBlendModeAlpha();
+        m_aModels[1]->SetOpacity(0.0f);
         m_aModels[1]->Unk7F05CD80(0);
         m_aModels[1]->Unk7F05CEC8(0, 0);
-        m_aModels[1]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
+        m_aModels[1]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
-        m_aModels[2]->Unk7F05C010(1);
-        m_aModels[2]->Unk7F05CBEC();
-        m_aModels[2]->Unk7F05C5A0(0.0f);
+        m_aModels[2]->SetVisible(1);
+        m_aModels[2]->SetBlendModeByClass();
+        m_aModels[2]->SetOpacity(0.0f);
         m_aModels[2]->Unk7F05CEC8(0, 0);
-        m_aModels[2]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
+        m_aModels[2]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
-        m_aModels[3]->Unk7F05C010(1);
-        m_aModels[3]->Unk7F05CBEC();
-        m_aModels[3]->Unk7F05C5A0(0.0f);
-        m_aModels[3]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
+        m_aModels[3]->SetVisible(1);
+        m_aModels[3]->SetBlendModeByClass();
+        m_aModels[3]->SetOpacity(0.0f);
+        m_aModels[3]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
         TVector4 vHit;
         TVector4 vNormal;
@@ -108,7 +108,7 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
                 oMatrix.SetTranslation(vPosition);
                 vHit.y += -0.02f;
                 oMatrix.GetTranslation() = vHit;
-                m_aModels[1]->Unk7F05BBDC(oMatrix);
+                m_aModels[1]->SetMatrix(oMatrix);
 
                 TVector4 vForward;
                 TVector4 vUp;
@@ -118,20 +118,20 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
                 oMatrix.SetBasisVector4(BASISVECTOR_UP, vUp);
                 oMatrix.SetBasisVector4(BASISVECTOR_FORWARD, vForward);
 
-                m_aModels[0]->Unk7F05BBDC(oMatrix);
-                m_aModels[2]->Unk7F05BBDC(oMatrix);
-                m_aModels[3]->Unk7F05BBDC(oMatrix);
+                m_aModels[0]->SetMatrix(oMatrix);
+                m_aModels[2]->SetMatrix(oMatrix);
+                m_aModels[3]->SetMatrix(oMatrix);
             } else {
-                m_aModels[0]->Unk7F05C010(0);
-                m_aModels[1]->Unk7F05C010(0);
-                m_aModels[2]->Unk7F05C010(0);
-                m_aModels[3]->Unk7F05C010(0);
+                m_aModels[0]->SetVisible(0);
+                m_aModels[1]->SetVisible(0);
+                m_aModels[2]->SetVisible(0);
+                m_aModels[3]->SetVisible(0);
             }
         } else {
-            m_aModels[0]->Unk7F05C010(0);
-            m_aModels[1]->Unk7F05C010(0);
-            m_aModels[2]->Unk7F05C010(0);
-            m_aModels[3]->Unk7F05C010(0);
+            m_aModels[0]->SetVisible(0);
+            m_aModels[1]->SetVisible(0);
+            m_aModels[2]->SetVisible(0);
+            m_aModels[3]->SetVisible(0);
         }
     }
 
@@ -177,10 +177,10 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 1)
         fAlpha *= 0.25f;
 
-    m_aModels[0]->Unk7F05C5A0(fAlpha);
-    m_aModels[1]->Unk7F05C5A0(fAlpha);
-    m_aModels[2]->Unk7F05C5A0(fAlpha);
-    m_aModels[3]->Unk7F05C5A0(fAlpha);
+    m_aModels[0]->SetOpacity(fAlpha);
+    m_aModels[1]->SetOpacity(fAlpha);
+    m_aModels[2]->SetOpacity(fAlpha);
+    m_aModels[3]->SetOpacity(fAlpha);
 
     m_fUnk18 = m_fUnk14 * a_fDeltaTime + m_fUnk18;
     SetModelUnk20(m_aModels[0], m_fUnk18);
@@ -197,9 +197,9 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
             fValue = 0.0f;
         m_oUnk1C.Set(fValue, 0.0f);
         m_oUnk1C.Unk7F1F6ED4(a_fDeltaTime);
-        m_aModels[1]->Unk7F05CFAC(m_oUnk1C.GetUnk0(), 0, m_oUnk1C.GetUnk4(), 0);
+        m_aModels[1]->SetFXMeshValues(m_oUnk1C.GetUnk0(), 0, m_oUnk1C.GetUnk4(), 0);
     }
-    m_aModels[2]->Unk7F05CFAC(s_oUnk7F1E3E68.m_fUnk0, 0, s_oUnk7F1E3E68.m_fUnk4, 0);
+    m_aModels[2]->SetFXMeshValues(s_oUnk7F1E3E68.m_fUnk0, 0, s_oUnk7F1E3E68.m_fUnk4, 0);
 
     TFLOAT fRadius = g_pUnk80195B1C->m_pUnk10->m_fUnk5C * 1.65f;
         TFLOAT fMax = m_fUnk18 * fRadius;
@@ -219,7 +219,7 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
             continue;
 
         AShield *pShield = pPlayer->GetShield();
-        if (pShield->Unk7F1ED4DC()) {
+        if (pShield->IsUp()) {
             if (pShield->Unk7F1ED4D4() == 0) {
                 TVector4 vShield = pShield->m_vTranslation;
                 TVector4 vDirection = m_vUnk40;

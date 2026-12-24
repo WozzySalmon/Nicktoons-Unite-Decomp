@@ -29,14 +29,14 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
-    void Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2);
+    void SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2);
     void Unk7F184C44(TINT a_iUnk);
-    void Unk7F184C4C(TFLOAT a_fValue);
-    void Unk7F184C70(const TVector4 &a_rVec);
-    void Unk7F184CD4(TFLOAT a_fValue1, TFLOAT a_fValue2);
+    void RollMatrix(TFLOAT a_fValue);
+    void SetOffset(const TVector4 &a_rVec);
+    void SetSpiral(TFLOAT a_fValue1, TFLOAT a_fValue2);
     void Unk7F184CE4(TFLOAT a_fValue);
 
-    TFLOAT m_fUnk40;              // 0x40: -1.0 at construction, 1.0 at Unk7F1842F0
+    TFLOAT m_fUnk40;              // 0x40: -1.0 at construction, 1.0 at SetUp
     void *m_pUnk44;               // 0x44: the entity being hit
     TINT m_iUnk48;                // 0x48
     TINT m_iUnk4C;                // 0x4C: the flag selecting the speed and effect name

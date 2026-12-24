@@ -158,7 +158,7 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
         switch (a_iCommand) {
         case 0x10:
         case 0x22: {
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+            ASoundManager::ms_pSingleton->PlayCue(7);
             for (TINT i = 0; i < 1; i++)
                 ASoundManager::ms_pSingleton->Update(fDt);
             m_iUnk60--;
@@ -168,7 +168,7 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
         }
         case 0x11:
         case 0x23: {
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+            ASoundManager::ms_pSingleton->PlayCue(7);
             for (TINT i = 0; i < 1; i++)
                 ASoundManager::ms_pSingleton->Update(fDt);
             m_iUnk60++;
@@ -177,7 +177,7 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
             return TTRUE;
         }
         case 0xA: {
-            ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
+            ASoundManager::ms_pSingleton->PlayCue(5);
             m_iUnk64 = Unk14(m_iUnk60);
             for (TINT i = 0; i < 1; i++)
                 ASoundManager::ms_pSingleton->Update(fDt);

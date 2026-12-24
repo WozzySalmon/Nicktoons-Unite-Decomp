@@ -51,23 +51,23 @@ AWeaponAirBlaster::AWeaponAirBlaster()
         TString8 oName("jimmy_airgun", 0);
         m_pUnk04 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk04->Unk7F05C010(0);
+    m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
-    m_iNozzle = m_pUnk04->Unk7F05C1C0(TString8("nozzle", 0));
+    m_iNozzle = m_pUnk04->GetBone(TString8("nozzle", 0));
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("jimmy_wpnsphere", 0);
         m_pUnk10 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk10->Unk7F05C010(0);
-    m_pUnk10->Unk7F05C808();
+    m_pUnk10->SetVisible(0);
+    m_pUnk10->SetBlendModeAlpha();
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("jimmy_weaponglow", 0);
         m_pUnk14 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk14->Unk7F05C010(0);
-    m_pUnk14->Unk7F05C808();
+    m_pUnk14->SetVisible(0);
+    m_pUnk14->SetBlendModeAlpha();
     m_pUnk14->m_uiUnk14 |= 0x10;
     for (TINT i = 0; i < 3; i++) {
         TFLOAT fAngle = s_aAirBlasterSphereAngles[i];
@@ -106,8 +106,8 @@ void AWeaponAirBlaster::Unk7F18C154()
         TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
         m_fAngle = fTwoPi * pRandom->GetFloat();
     }
-    m_pUnk10->Unk7F05C010(1);
-    m_pUnk14->Unk7F05C010(1);
+    m_pUnk10->SetVisible(1);
+    m_pUnk14->SetVisible(1);
     m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196E20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pEffect) {
@@ -123,20 +123,20 @@ void AWeaponAirBlaster::Unk7F18C154()
     }
     if (m_iSound == -1) {
         TMatrix44 oMatrix;
-        m_pUnk04->Unk7F05C25C(m_iNozzle, oMatrix);
+        m_pUnk04->GetBoneMatrix(m_iNozzle, oMatrix);
         ASoundManager *pSoundManager = ASoundManager::ms_pSingleton;
         TVector4 vPos = oMatrix.GetTranslation();
-        m_iSound = pSoundManager->Unk7F03CE84(0x55, vPos.AsVector3(), -1.0f);
+        m_iSound = pSoundManager->PlayCue3D(0x55, vPos.AsVector3(), -1.0f);
         m_bSound = TTRUE;
-        pSoundManager->Unk7F03D768(m_iSound, 1.0f);
-        m_fSoundValue = pSoundManager->Unk7F03D8EC(m_iSound);
+        pSoundManager->SetCuePitch(m_iSound, 1.0f);
+        m_fSoundValue = pSoundManager->GetCuePitch(m_iSound);
     }
 }
 
 void AWeaponAirBlaster::Unk7F18BA1C()
 {
     if (m_iSound != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iSound);
+        ASoundManager::ms_pSingleton->StopCue(m_iSound);
         m_iSound = -1;
         m_bSound = TFALSE;
     }
@@ -144,15 +144,15 @@ void AWeaponAirBlaster::Unk7F18BA1C()
         return;
     if (m_iState == 2) {
         TMatrix44 oMatrix;
-        m_pUnk04->Unk7F05C25C(m_iNozzle, oMatrix);
+        m_pUnk04->GetBoneMatrix(m_iNozzle, oMatrix);
         TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         TVector4 vPos = oMatrix.GetTranslation();
         vPos.Add(vForward * 0.2f);
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E24, vPos, vForward, 1);
     }
     m_iState = 0;
-    m_pUnk10->Unk7F05C010(0);
-    m_pUnk14->Unk7F05C010(0);
+    m_pUnk10->SetVisible(0);
+    m_pUnk14->SetVisible(0);
     TUnk7F1E8F14 *pEffect = m_aEffects;
     TINT iCount = 3;
     do {
@@ -172,7 +172,7 @@ void AWeaponAirBlaster::Unk7F18BA1C()
 void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
 {
     if (m_iSound != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iSound);
+        ASoundManager::ms_pSingleton->StopCue(m_iSound);
         m_iSound = -1;
     }
     if (m_iState != 0) {
@@ -191,10 +191,10 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
             m_pEffect = TNULL;
         }
     }
-    m_pUnk10->Unk7F05C010(0);
-    m_pUnk14->Unk7F05C010(0);
+    m_pUnk10->SetVisible(0);
+    m_pUnk14->SetVisible(0);
     TMatrix44 oMatrix;
-    m_pUnk04->Unk7F05C25C(m_iNozzle, oMatrix);
+    m_pUnk04->GetBoneMatrix(m_iNozzle, oMatrix);
     if (a_pVec) {
         TVector4 vNeg = *a_pVec;
         vNeg.Negate3(vNeg);
@@ -224,7 +224,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         AProjectileAirBlastGrenade *pProjectile = (AProjectileAirBlastGrenade *)
             TUnk80195C20::ms_pSingleton->Unk7F16D5C4(9, vPosition, vVelocity);
         if (pProjectile)
-            pProjectile->Unk7F1789E8(pEntity, 3, m_fAngle);
+            pProjectile->Start(pEntity, 3, m_fAngle);
     } else {
         TBOOL bUnk;
         if (m_iState == 2 || bGrenade == TTRUE)
@@ -235,7 +235,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
             TUnk80195C20::ms_pSingleton->Unk7F16D5C4(8, vPosition, TVector4::VEC_ZERO);
         if (pProjectile) {
             static_cast<ANTWorldEntity *>(m_pEntity)->m_oComponents.m_pMotor->Unk11();
-            pProjectile->Unk7F1776BC(static_cast<ANTWorldEntity *>(m_pEntity), bUnk, oMatrix);
+            pProjectile->Start(static_cast<ANTWorldEntity *>(m_pEntity), bUnk, oMatrix);
         }
         static TFLOAT s_fUnk = Unk7F312390(
             TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk50 * 0.017453294f);
@@ -256,7 +256,7 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     if (m_iState == 0)
         return;
     TMatrix44 oMatrix;
-    m_pUnk04->Unk7F05C25C(m_iNozzle, oMatrix);
+    m_pUnk04->GetBoneMatrix(m_iNozzle, oMatrix);
     if (m_iState == 1) {
         TFLOAT fValue = m_fCharge + a_fDeltaTime;
         m_fCharge = fValue;
@@ -275,7 +275,7 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             if (fValue2 < 3.0f) {
                 TFLOAT fNew = (1.0f / (3.0f - fValue2)) * a_fDeltaTime * 2.5f + fValue2;
                 m_fSoundValue = fNew;
-                ASoundManager::ms_pSingleton->Unk7F03D768(m_iSound, fNew);
+                ASoundManager::ms_pSingleton->SetCuePitch(m_iSound, fNew);
             }
             else {
                 m_bSound = TFALSE;
@@ -305,14 +305,14 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     if (lbl_801984D0 <= m_fAngle)
         m_fAngle -= lbl_801984D0;
     oMatrix.Unk7F293358(m_fAngle);
-    m_pUnk10->Unk7F05BBDC(oMatrix);
-    m_pUnk14->Unk7F05BEC0(oMatrix.GetTranslation());
+    m_pUnk10->SetMatrix(oMatrix);
+    m_pUnk14->SetPosition(oMatrix.GetTranslation());
 }
 
 void AWeaponAirBlaster::Unk7F18CCB4()
 {
     if ((m_pUnk14->m_uiUnk14 & 1) != 0)
-        m_pUnk14->Unk7F05D8B4();
+        m_pUnk14->UpdateBillboard();
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

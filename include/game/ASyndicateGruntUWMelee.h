@@ -19,14 +19,14 @@ public:
     ASyndicateGruntUWMelee();
     virtual ~ASyndicateGruntUWMelee();
     virtual TINT Unk145();
-    virtual TFLOAT Unk7F0CB044();
+    virtual TFLOAT GetAttackMemoryTime();
 };
 
 inline ASyndicateGruntUWMelee::~ASyndicateGruntUWMelee() {}
 
 inline TINT ASyndicateGruntUWMelee::Unk145() { return 4; }
 
-inline TFLOAT ASyndicateGruntUWMelee::Unk7F0CB044()
+inline TFLOAT ASyndicateGruntUWMelee::GetAttackMemoryTime()
 {
     return g_pUnk80195B7C->m_pUnk4->m_fUnk4;
 }

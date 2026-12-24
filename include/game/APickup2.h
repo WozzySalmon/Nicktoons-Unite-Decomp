@@ -35,7 +35,7 @@ public:
     virtual void OnCollected(); // slot 72
     virtual TINT Unk73() = 0; // slot 73: pure; APickupHealth returns 10
         virtual void Throw(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74: reads r4/r5
-    virtual void Unk7F142F50(); // slot 75
+    virtual void EndTrail(); // slot 75
     virtual void Unk7F142F54(TFLOAT a_fValue); // slot 76: writes f1
     virtual void Activate(); // slot 77
     virtual void Deactivate(); // slot 78
@@ -69,7 +69,7 @@ public:
 };
 
 inline APickup2::APickup2() {}
-inline void APickup2::Unk7F142F50() {}
+inline void APickup2::EndTrail() {}
 inline void APickup2::Unk7F142F54(TFLOAT a_fValue) { m_fUnk154 = a_fValue; }
 
 #endif

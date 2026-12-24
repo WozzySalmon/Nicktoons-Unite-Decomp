@@ -86,12 +86,12 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
         m_pUnk8C = pModelManager->Unk7F05F25C(oName);
     }
 
-    m_pUnk8C->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_pUnk8C->Unk7F05C010(0);
-    m_pUnk8C->Unk7F05C808();
+    m_pUnk8C->SetMatrix(TMatrix44::IDENTITY);
+    m_pUnk8C->SetVisible(0);
+    m_pUnk8C->SetBlendModeAlpha();
     m_pUnk8C->m_uiUnk14 |= 0x10;
 
-    m_pUnk8C->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+    m_pUnk8C->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 
     m_pUnk8C->SetUnk20(TVector4(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118,
                                   TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk11C,
@@ -141,7 +141,7 @@ void AWeaponRemedy::Unk7F199354()
 
 void AWeaponRemedy::Unk7F18BA14(void *a_pEntity)
 {
-    m_iUnkBC = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator", 0));
+    m_iUnkBC = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
     m_pEntity = a_pEntity;
 }
 
@@ -152,12 +152,12 @@ void AWeaponRemedy::Unk7F199490(TINT a_iUnk)
 
 void AWeaponRemedy::Unk7F199498()
 {
-    m_iUnkBC = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator", 0));
+    m_iUnkBC = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
 }
 
 void AWeaponRemedy::Unk7F199594()
 {
-    m_pUnk8C->Unk7F05D8B4();
+    m_pUnk8C->UpdateBillboard();
 }
 
 void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
@@ -166,7 +166,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         TMatrix44 oMat;
         {
             TRef<AModelInstance> oModel(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iUnkBC, oMat);
+            oModel->GetBoneMatrix(m_iUnkBC, oMat);
         }
 
         oMat.Unk7F293358(lbl_801984C8);
@@ -174,7 +174,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 
         {
             TRef<AModelInstance> oModel(m_pUnkA8->GetModelRef());
-            oModel->Unk7F05BBDC(oMat);
+            oModel->SetMatrix(oMat);
         }
 
         if (m_oUnk10.HasParticle())
@@ -195,7 +195,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             m_pUnk8C->SetUnk20(vScale);
         }
 
-        m_pUnk8C->Unk7F05BEC0(oMat.GetTranslation());
+        m_pUnk8C->SetPosition(oMat.GetTranslation());
 
         switch (m_iUnkB8) {
         case 0:
@@ -313,7 +313,7 @@ void AWeaponRemedy::Unk7F19A038(TINT a_iUnk)
         }
         m_pUnk80->Kill();
         m_pUnk80 = TNULL;
-        m_pUnk8C->Unk7F05C010(0);
+        m_pUnk8C->SetVisible(0);
         if (m_pUnk88 != TNULL) {
             m_pUnk88->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
             m_pUnk88 = TNULL;
@@ -337,7 +337,7 @@ void AWeaponRemedy::Unk7F19A128()
             m_oUnk10.Unk7F1E8F50(pParticle);
         }
     }
-    m_pUnk8C->Unk7F05C010(1);
+    m_pUnk8C->SetVisible(1);
 }
 
 void AWeaponRemedy::Unk7F19A1C8(TINT a_iUnk)
@@ -356,17 +356,17 @@ void AWeaponRemedy::Unk7F19A214()
     m_pUnkB4 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oUnk;
     oUnk.m_iUnk10 = 0;
-    m_pUnkB4->Create(&lbl_80196E58, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
+    m_pUnkB4->Create(&lbl_80196E58, m_pUnkA8->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pUnkB4);
 
     m_pUnkB0 = new TUnk7F022F6C(&lbl_80197624);
     oUnk.m_iUnk10 = 0;
-    m_pUnkB0->Create(&lbl_80196E60, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
+    m_pUnkB0->Create(&lbl_80196E60, m_pUnkA8->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pUnkB0);
 
     m_pUnkAC = new TUnk7F022F6C(&lbl_80197624);
     oUnk.m_iUnk10 = 0;
-    m_pUnkAC->Create(&lbl_80196E74, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
+    m_pUnkAC->Create(&lbl_80196E74, m_pUnkA8->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pUnkAC);
 }
 

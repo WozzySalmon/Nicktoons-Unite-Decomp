@@ -50,7 +50,7 @@ TUnk7F14A874::~TUnk7F14A874()
 {
 }
 
-void TUnk7F14A874::Unk7F14A8BC()
+void TUnk7F14A874::CreatePickups()
 {
     m_iCount = 0;
     for (TINT i = 0; i < 9; i++)
@@ -70,14 +70,14 @@ void TUnk7F14A874::Unk7F14A8BC()
     }
 }
 
-void TUnk7F14A874::Unk7F14A9E8()
+void TUnk7F14A874::DestroyPickups()
 {
     if (this->m_apPickups != TNULL)
         TFree(this->m_apPickups);
     this->m_apPickups = TNULL;
 }
 
-ANTWorldEntity *TUnk7F14A874::Unk7F14AA28(TINT a_iIndex)
+ANTWorldEntity *TUnk7F14A874::TakePickup(TINT a_iIndex)
 {
     if (a_iIndex == 10)
         return TNULL;
@@ -109,7 +109,7 @@ APickupUnlimitedPower::APickupUnlimitedPower()
     for (TINT i = 0; i < 3; i++) {
         TString8 strName;
         strName.Format("dummyp0%d", i + 1);
-        m_aiBones[i] = m_pUnk240->GetModelRef()->Unk7F05C1C0(strName.m_pBuffer);
+        m_aiBones[i] = m_pUnk240->GetModelRef()->GetBone(strName.m_pBuffer);
         m_aHelpers[i].Unk7F1496F0(TString8("powerupsmallrays"), TString8("powerupsmallrays"),
                                   g_fTwoPi * 0.1f, g_fTwoPi * -0.12f);
     }
@@ -122,7 +122,7 @@ void APickupUnlimitedPower::Tick(TFLOAT a_fDeltaTime)
         APickupMega::Tick(a_fDeltaTime);
         for (TINT i = 0; i < 3; i++) {
             TMatrix44 oMatrix;
-            m_pUnk240->GetModelRef()->Unk7F05C25C(m_aiBones[i], oMatrix);
+            m_pUnk240->GetModelRef()->GetBoneMatrix(m_aiBones[i], oMatrix);
             TMatrix44 oMatrixCopy = oMatrix;
             m_aHelpers[i].Unk7F149954(oMatrixCopy, a_fDeltaTime);
         }
@@ -143,7 +143,7 @@ void APickupUnlimitedPower::SetPosition(const TVector4 &a_rcPosition)
     APickupMega::SetPosition(a_rcPosition);
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix;
-        m_pUnk240->GetModelRef()->Unk7F05C25C(m_aiBones[i], oMatrix);
+        m_pUnk240->GetModelRef()->GetBoneMatrix(m_aiBones[i], oMatrix);
         TMatrix44 oMatrixCopy = oMatrix;
         m_aHelpers[i].Unk7F149A38(oMatrixCopy);
     }

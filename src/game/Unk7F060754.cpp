@@ -61,7 +61,7 @@ void AModelLoader::Unk7F060754(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
         TUnkFXMeshData *pData = static_cast<TUnkFXMeshData *>(a_pTRB->GetSymbolAddress(szName));
         AFXMesh *pMesh = pShader->CreateMesh(0);
         static_cast<AFXMeshHAL *>(pMesh)->Unk7F050EBC(pData);
-        pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
+        pMaterial = GetMaterialWithVariants(pShader, pData->m_szMaterial, apVariants);
         if (pMaterial == TNULL) {
             pMaterial = pShader->CreateMaterial(0);
             static_cast<AFXMaterial *>(pMaterial)->Create(0);

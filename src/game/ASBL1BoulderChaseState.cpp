@@ -30,7 +30,7 @@ ASBL1BoulderChaseState::~ASBL1BoulderChaseState()
 {
 }
 
-void ASBL1BoulderChaseState::Unk7F200D44(const TCHAR *a_szName, T2DynamicVector<TUnk7F2015DC> *a_pCurves)
+void ASBL1BoulderChaseState::CreateCurves(const TCHAR *a_szName, T2DynamicVector<TUnk7F2015DC> *a_pCurves)
 {
     TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName);
     AWaypointEntity *pEntity = (AWaypointEntity *)ANTWorldEntity::FindEntity(oName);
@@ -75,8 +75,8 @@ void ASBL1BoulderChaseState::Unk7F200D44(const TCHAR *a_szName, T2DynamicVector<
 
 void ASBL1BoulderChaseState::OnInsertion()
 {
-    Unk7F200D44("BoulderCam0", &m_vecCameras);
-    Unk7F200D44("BoulderCamTarget0", &m_vecTargets);
+    CreateCurves("BoulderCam0", &m_vecCameras);
+    CreateCurves("BoulderCamTarget0", &m_vecTargets);
     TUnk80195960::ms_pSingleton->Unk7F070FF4(5);
 
     // Each player's start and end entities are "Bstart<N>" and "Bend<N>".
@@ -99,7 +99,7 @@ void ASBL1BoulderChaseState::OnInsertion()
 
         if (pStart != TNULL && pTarget != TNULL) {
             if (!pPlayer->IsPlayerControlled()) {
-                pPlayer->m_oComponents.m_pBehaviour->Unk7F0B1B84(pStart->m_vTranslation, pTarget->m_vTranslation);
+                pPlayer->m_oComponents.m_pBehaviour->StartScriptedMove(pStart->m_vTranslation, pTarget->m_vTranslation);
             } else {
                 pPlayer->SetPosition(pStart->m_vTranslation);
                 pPlayer->ResetPlayerState();
@@ -118,20 +118,20 @@ void ASBL1BoulderChaseState::OnRemoval()
     for (TUINT iCount = 4; iCount != 0; iCount--) {
         APlayerEntity *pPlayer = *ppPlayer++;
         if (pPlayer != TNULL)
-            pPlayer->m_oComponents.m_pBehaviour->Unk7F0B1C28();
+            pPlayer->m_oComponents.m_pBehaviour->EndScriptedMove();
     }
 }
 
 TBOOL ASBL1BoulderChaseState::Unk27(TFLOAT a_fDeltaTime)
 {
-    if (!Unk7F201378(a_fDeltaTime)) {
+    if (!UpdateCameraCurve(a_fDeltaTime)) {
         m_pOwnerState->RemoveChildState(this);
         return TFALSE;
     }
     return AMiniGameState::OnUpdate(a_fDeltaTime);
 }
 
-TBOOL ASBL1BoulderChaseState::Unk7F201378(TFLOAT a_fDeltaTime)
+TBOOL ASBL1BoulderChaseState::UpdateCameraCurve(TFLOAT a_fDeltaTime)
 {
     static TFLOAT s_fUnkLimit = 2.5f;
     static TFLOAT s_fUnkSpeed = 0.005f;

@@ -16,8 +16,8 @@ public:
     AShieldCalamitousVlad(TINT a_iUnk, const TVector4 &a_rcVec);
     virtual ~AShieldCalamitousVlad(); // slot 1: fn_7F1F4348 (renamed _._21AShieldCalamitousVlad)
 
-    virtual void Unk7F1ECAC4(); // slot 81
-    virtual void Unk7F1ECBF8(); // slot 82
+    virtual void Raise(); // slot 81
+    virtual void Lower(); // slot 82
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcVec); // slot 14
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33

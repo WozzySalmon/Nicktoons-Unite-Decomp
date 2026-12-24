@@ -38,7 +38,7 @@ TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 // AModelInstance's fn_7F05BF24 with its output: the translation of the
 // model's world transform (AModelInstance.h declares it with no argument for
 // AProjectileAirBlastVortex, and both can't share the label in the class).
-void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
 
 TDEFINE_CLASS(AProjectileCrockerPowerDrain, AProjectile, 0x10000, 16);
 
@@ -62,7 +62,7 @@ void AProjectileCrockerPowerDrain::Unk05(const TVector4 &a_rUnk10, const TVector
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
     m_vUnk130 = m_vUnk20;
 
     TVector4 oDirection(a_rUnk20);
@@ -88,17 +88,17 @@ void AProjectileCrockerPowerDrain::Unk05(const TVector4 &a_rUnk10, const TVector
         oMatrix.LookAtDirection(rDirection, rDown);
 
     m_oModel = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("crocker_missile", 0));
-    m_oModel->Unk7F05C010(0);
-    m_oModel->Unk7F05BEC0(a_rUnk10);
-    m_oModel->Unk7F05BBDC(oMatrix);
-    m_iStarBone = m_oModel->Unk7F05C1C0(TString8("ch_locator_star", 0));
+    m_oModel->SetVisible(0);
+    m_oModel->SetPosition(a_rUnk10);
+    m_oModel->SetMatrix(oMatrix);
+    m_iStarBone = m_oModel->GetBone(TString8("ch_locator_star", 0));
     m_fTime = 0.0f;
     m_iState = 1;
     for (TINT i = 0; i < 2; i++) {
         m_aRings[i] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_spawnring", 0));
-        m_aRings[i]->Unk7F05C010(0);
-        m_aRings[i]->Unk7F05CBEC();
-        m_aRings[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aRings[i]->SetVisible(0);
+        m_aRings[i]->SetBlendModeByClass();
+        m_aRings[i]->SetMatrix(TMatrix44::IDENTITY);
         m_afRingScales[i] = 2.0f;
         m_afRingTimes[i] = 1.5f;
         // (The original reads the first ring's scale for both.)
@@ -113,9 +113,9 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
     case 0:
         break;
     case 1: {
-        m_oModel->Unk7F05C010(1);
+        m_oModel->SetVisible(1);
         TMatrix44 oStar = TMatrix44::IDENTITY;
-        m_oModel->Unk7F05C25C(m_iStarBone, oStar);
+        m_oModel->GetBoneMatrix(m_iStarBone, oStar);
         if (m_pUnk50)
             m_pUnk50->m_vPosition = oStar.GetTranslation();
         if (m_pUnk54) {
@@ -126,7 +126,7 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
         TVector4 oPrevious(m_vUnk10);
         TVector4 oDirection(m_vUnk20);
         oDirection.Normalise();
-        Unk7F16F560(a_fDeltaTime);
+        SteerVelocity(a_fDeltaTime);
         AProjectile::Unk03(a_fDeltaTime);
 
         TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
@@ -140,8 +140,8 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
                 m_pHitPlayer = &static_cast<APlayerEntity &>(rObject);
             }
             m_fTime = 0.0f;
-            Unk7F16F2D0();
-            m_oModel->Unk7F05C010(0);
+            StopEffects();
+            m_oModel->SetVisible(0);
 
             TVector4 oPosition = TVector4::VEC_ZERO;
             if (m_pHitPlayer) {
@@ -157,8 +157,8 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
             oPosition.y += -0.02f;
 
             for (TINT i = 0; i < 2; i++) {
-                m_aRings[i]->Unk7F05BEC0(oPosition);
-                m_aRings[i]->Unk7F05C010(1);
+                m_aRings[i]->SetPosition(oPosition);
+                m_aRings[i]->SetVisible(1);
             }
 
             m_pUnk4C = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE0, oPosition, TVector4::VEC_NEGY, TTRUE);
@@ -182,29 +182,29 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
             oBurst.RotateX(lbl_801984C8 * 0.5f);
             oBurst.SetTranslation(oPosition);
             m_oBurst.Unk7F1E6E70(oBurst);
-            Unk7F16F424();
+            HitPlayersNearby();
             m_iState = 2;
         }
         if (m_oModel)
-            m_oModel->Unk7F05BEC0(m_vUnk10);
+            m_oModel->SetPosition(m_vUnk10);
         break;
     }
     case 2:
-        Unk7F16F350(a_fDeltaTime, 0);
+        UpdateRing(a_fDeltaTime, 0);
         if (m_fTime > 0.5f) {
             m_iState = 3;
             TVector4 oPosition;
-            Unk7F05BF24(m_aRings[0], oPosition);
+            GetModelPosition(m_aRings[0], oPosition);
             oPosition.y += -0.25f;
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
-            Unk7F16F350(a_fDeltaTime, 1);
+            UpdateRing(a_fDeltaTime, 1);
         }
         m_oBurst.Unk7F1E7084(a_fDeltaTime);
         break;
     case 3: {
         TUnk7F1E6E18 *pBurst = &m_oBurst;
-        Unk7F16F350(a_fDeltaTime, 0);
-        Unk7F16F350(a_fDeltaTime, 1);
+        UpdateRing(a_fDeltaTime, 0);
+        UpdateRing(a_fDeltaTime, 1);
         pBurst->Unk7F1E7084(a_fDeltaTime);
         if (pBurst->m_fUnkC == -1.0f && m_afRingTimes[0] == 0.0f && m_afRingTimes[1] == 0.0f)
             Unk06();
@@ -227,7 +227,7 @@ void AProjectileCrockerPowerDrain::Unk06()
             TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pRing);
         }
     }
-    Unk7F16F2D0();
+    StopEffects();
     m_pHitPlayer = TNULL;
     m_iState = 0;
     AProjectile::Unk06();
@@ -239,7 +239,7 @@ void AProjectileCrockerPowerDrain::Unk07()
     Unk06();
 }
 
-void AProjectileCrockerPowerDrain::Unk7F16F2D0()
+void AProjectileCrockerPowerDrain::StopEffects()
 {
     if (m_pUnk50) {
         m_pUnk50->StopEmitting(0, 1);
@@ -256,7 +256,7 @@ void AProjectileCrockerPowerDrain::Unk7F16F2D0()
     }
 }
 
-void AProjectileCrockerPowerDrain::Unk7F16F350(TFLOAT a_fDeltaTime, TINT a_iIndex)
+void AProjectileCrockerPowerDrain::UpdateRing(TFLOAT a_fDeltaTime, TINT a_iIndex)
 {
     m_afRingScales[a_iIndex] += a_fDeltaTime * 1.5f;
     SetModelUnk20(m_aRings[a_iIndex], m_afRingScales[a_iIndex]);
@@ -265,12 +265,12 @@ void AProjectileCrockerPowerDrain::Unk7F16F350(TFLOAT a_fDeltaTime, TINT a_iInde
         m_afRingTimes[a_iIndex] = 0.0f;
     TFLOAT fAlpha = m_afRingTimes[a_iIndex] * (1.0f / 1.5f);
     if (fAlpha > 0.66f)
-        m_aRings[a_iIndex]->Unk7F05C5A0(1.0f);
+        m_aRings[a_iIndex]->SetOpacity(1.0f);
     else
-        m_aRings[a_iIndex]->Unk7F05C5A0(fAlpha * (1.0f / 0.66f));
+        m_aRings[a_iIndex]->SetOpacity(fAlpha * (1.0f / 0.66f));
 }
 
-void AProjectileCrockerPowerDrain::Unk7F16F424()
+void AProjectileCrockerPowerDrain::HitPlayersNearby()
 {
     TUINT32 uiCount;
     AEntityHashResult *apFound =
@@ -285,10 +285,10 @@ void AProjectileCrockerPowerDrain::Unk7F16F424()
     }
 }
 
-void AProjectileCrockerPowerDrain::Unk7F16F560(TFLOAT a_fDeltaTime)
+void AProjectileCrockerPowerDrain::SteerVelocity(TFLOAT a_fDeltaTime)
 {
     TMatrix44 oMatrix;
-    m_oModel->Unk7F05BDBC(oMatrix);
+    m_oModel->GetMatrix(oMatrix);
     TVector4 &rRight = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     TVector4 &rUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
     TVector4 &rForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -318,7 +318,7 @@ void AProjectileCrockerPowerDrain::Unk7F16F560(TFLOAT a_fDeltaTime)
     m_vUnk20 = rForward * fForward + rRight * fRight + rUp * fUp;
 }
 
-void AProjectileCrockerPowerDrain::Unk7F16F818(const TVector4 &a_rVelocity)
+void AProjectileCrockerPowerDrain::SetVelocity(const TVector4 &a_rVelocity)
 {
     m_vUnk20 = a_rVelocity;
     m_vUnk130 = a_rVelocity;

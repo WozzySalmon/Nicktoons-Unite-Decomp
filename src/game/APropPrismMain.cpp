@@ -30,8 +30,8 @@ APropPrismMain::APropPrismMain()
         TString8 *pName = &oName;
         m_pModel110 = pManager->Unk7F05F25C(*pName);
     }
-    m_pModel110->Unk7F05C010(0);
-    m_pModel110->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pModel110->SetVisible(0);
+    m_pModel110->SetMatrix(TMatrix44::IDENTITY);
     m_pModel110->Unk7F05CEC8(0, 0);
     m_pModel110->Unk7F05CD80(1);
 
@@ -41,15 +41,15 @@ APropPrismMain::APropPrismMain()
         TString8 *pName = &oName;
         m_pModel114 = pManager->Unk7F05F25C(*pName);
     }
-    m_pModel114->Unk7F05C010(0);
-    m_pModel114->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pModel114->SetVisible(0);
+    m_pModel114->SetMatrix(TMatrix44::IDENTITY);
     m_pModel114->Unk7F05CD80(0);
-    m_pModel114->Unk7F05C808();
+    m_pModel114->SetBlendModeAlpha();
 }
 
 APropPrismMain::~APropPrismMain()
 {
-    Unk7F1351BC(TFALSE);
+    SetHumSound(TFALSE);
 
     if (m_pModel110) {
         AModelInstance *pModel = m_pModel110.Get();
@@ -76,7 +76,7 @@ void APropPrismMain::ProcessParams(AEntityParams *a_pProperties)
         m_pUnk20->m_vUnk20 = vUnk;
 
     TUnk7F059C10 *pUnk = &m_oUnkD0;
-    pUnk->m_pUnk2C->Unk7F05C808();
+    pUnk->m_pUnk2C->SetBlendModeAlpha();
     pUnk->m_pUnk2C->Unk7F05CEC8(0, 0);
     pUnk->m_pUnk2C->Unk7F05CD80(0);
 }
@@ -86,30 +86,30 @@ void APropPrismMain::PostCreate()
     if (m_pModel110) {
         AModelInstance *pModel = m_pModel110;
         TMatrix44 mTransform = GetTransform();
-        pModel->Unk7F05BBDC(mTransform);
-        m_pModel110->Unk7F05C010(1);
+        pModel->SetMatrix(mTransform);
+        m_pModel110->SetVisible(1);
     }
     if (m_pModel114) {
         AModelInstance *pModel = m_pModel114;
         TMatrix44 mTransform = GetTransform();
-        pModel->Unk7F05BBDC(mTransform);
-        m_pModel114->Unk7F05C010(1);
+        pModel->SetMatrix(mTransform);
+        m_pModel114->SetVisible(1);
     }
 }
 
 void APropPrismMain::Tick(TFLOAT a_fDelta)
 {
     if (TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
-        Unk7F1351BC(TFALSE);
+        SetHumSound(TFALSE);
     else
-        Unk7F1351BC(TTRUE);
+        SetHumSound(TTRUE);
 
     AWorldPropStatic::Tick(a_fDelta);
     TUnk7F1F6E64 *pUnk130 = &m_oUnk130;
     pUnk130->TUnk7F1F6E64::Unk7F1F6ED4(a_fDelta);
 
     TUnk7F059C10 *pUnk = &m_oUnkD0;
-    pUnk->m_pUnk2C->Unk7F05CFAC(pUnk130->m_fUnk0, 0, pUnk130->m_fUnk4, 0);
+    pUnk->m_pUnk2C->SetFXMeshValues(pUnk130->m_fUnk0, 0, pUnk130->m_fUnk4, 0);
     m_fUnk118 += a_fDelta;
     TFLOAT fT = m_fUnk118 * 0.066666f;
         TFLOAT fAngle = g_fTwoPi * fT;
@@ -121,20 +121,20 @@ void APropPrismMain::Tick(TFLOAT a_fDelta)
     pUnk11C->TUnk7F1F6E64::Unk7F1F6ED4(a_fDelta);
 
     if (m_pModel110) {
-        m_pModel110->Unk7F05BBDC(mTransform);
-        m_pModel110->Unk7F05CFAC(pUnk11C->m_fUnk0, 0, pUnk11C->m_fUnk4, 0);
+        m_pModel110->SetMatrix(mTransform);
+        m_pModel110->SetFXMeshValues(pUnk11C->m_fUnk0, 0, pUnk11C->m_fUnk4, 0);
     }
     if (m_pModel114)
-        m_pModel114->Unk7F05BBDC(mTransform);
+        m_pModel114->SetMatrix(mTransform);
 }
 
-void APropPrismMain::Unk7F1351BC(TBOOL a_bEnable)
+void APropPrismMain::SetHumSound(TBOOL a_bEnable)
 {
     if (a_bEnable == TTRUE) {
         if (m_iSound144 == -1)
-            m_iSound144 = ASoundManager::ms_pSingleton->Unk7F03CE84(0x273, *(const TVector3 *)&m_vTranslation, -1.0f);
+            m_iSound144 = ASoundManager::ms_pSingleton->PlayCue3D(0x273, *(const TVector3 *)&m_vTranslation, -1.0f);
     } else if (m_iSound144 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iSound144);
+        ASoundManager::ms_pSingleton->StopCue(m_iSound144);
         m_iSound144 = -1;
     }
 }

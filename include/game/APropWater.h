@@ -45,15 +45,15 @@ public:
 
     // r4 goes to slot 14 (the position) and r5 to slot 66 (lha 0x70 and
     // 0x210 in the original), then r5 is copied to the 0x20 object.
-    void Unk7F13B418(const TVector4 &a_rcPosition, const TVector4 &a_rcColour, const TCHAR *a_szName, TINT a_iLevel, TFLOAT a_f1, TINT a_iInfinite, TFLOAT a_f2, TFLOAT a_f3);
-    TBOOL Unk7F13BE50();
-    void Unk7F13BE88(TINT a_iLevel);
-    void Unk7F13BECC();
-    void Unk7F13BF70();
-    static TINT Unk7F13C00C(const TCHAR *a_szName);
+    void Create(const TVector4 &a_rcPosition, const TVector4 &a_rcColour, const TCHAR *a_szName, TINT a_iLevel, TFLOAT a_f1, TINT a_iInfinite, TFLOAT a_f2, TFLOAT a_f3);
+    TBOOL IsDrying();
+    void SetLevel(TINT a_iLevel);
+    void LowerLevel();
+    void RaiseLevel();
+    static TINT GetLevelByName(const TCHAR *a_szName);
 
     // Returns the WATER_LEVEL_* names: the data of a removed inline member.
-    // Its strings are the ones Unk7F13C00C's table points to.
+    // Its strings are the ones GetLevelByName's table points to.
     static const TCHAR *UnkStripped(TINT a_iLevel) TSTRIPPED;
 
     TFLOAT m_fUnk110;                  // 0x110

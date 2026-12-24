@@ -89,8 +89,8 @@ void AWeaponUpgradeState::OnInsertion()
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(0);
 
     TUnk80195710::ms_pSingleton->m_iUnk44 = 0;
-    ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 1);
-    ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 1);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 1);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 1);
 
     if (TUnk80195678::IsSingletonCreated())
         TUnk80195678::ms_pSingleton->m_iUnk14 = 1;
@@ -124,8 +124,8 @@ void AWeaponUpgradeState::OnRemoval()
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(m_iUnk74);
 
     TUnk80195710::ms_pSingleton->m_iUnk44 = 1;
-    ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 0);
-    ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 0);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);
 
     if (TUnk80195678::IsSingletonCreated())
         TUnk80195678::ms_pSingleton->m_iUnk14 = 0;

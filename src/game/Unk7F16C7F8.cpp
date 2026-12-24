@@ -216,7 +216,7 @@ void TUnk80195C20::Unk7F16D41C(TFLOAT a_fDeltaTime)
     for (; it != itEnd; ++it) {
         if (it->m_iUnk30) {
             it->Unk03(a_fDeltaTime);
-            it->Unk7F16C5DC(a_fDeltaTime);
+            it->UpdateLifeTime(a_fDeltaTime);
         }
     }
 }

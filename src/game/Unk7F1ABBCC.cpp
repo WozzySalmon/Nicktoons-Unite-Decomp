@@ -80,7 +80,7 @@ void TUnk80195C50::Unk7F1ABD64()
     T2SList<TUnk7F1ABBCCLoaded>::Iterator it(m_oLoaded.Begin());
     T2SList<TUnk7F1ABBCCLoaded>::Iterator end(m_oLoaded.End());
     for (; it != end; it++) {
-        ATerrainInterface::ms_pSingleton->Unk7F046080(it->m_pSection);
+        ATerrainInterface::ms_pSingleton->RemoveSection(it->m_pSection);
         TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(it->m_oName);
     }
 }
@@ -125,7 +125,7 @@ TBOOL TUnk80195C50::Unk7F1ABFCC()
             s_oFreeLoading.PushBack(oCur);
             TUnk7F1ABBCCLoaded *pLoaded = static_cast<TUnk7F1ABBCCLoaded *>(s_oFreeLoaded.PopBack());
             m_oLoaded.PushBack(pLoaded);
-            pLoaded->m_pSection = ATerrainInterface::ms_pSingleton->Unk7F045F84(oCur->m_oName);
+            pLoaded->m_pSection = ATerrainInterface::ms_pSingleton->AddModel(oCur->m_oName);
             pLoaded->m_oName = oCur->m_oName;
             pLoaded->m_iMatLib = (TINT)oCur->m_oJob.m_pMatLib;
             oCur->m_pTRB = TNULL;
@@ -180,7 +180,7 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
             if (!bFound) {
                 TUnk7F1ABBCCLoaded *pLoaded = oCur;
                 Unk7F2BA138(TRenderInterface::ms_pSingleton);
-                ATerrainInterface::ms_pSingleton->Unk7F046080(pLoaded->m_pSection);
+                ATerrainInterface::ms_pSingleton->RemoveSection(pLoaded->m_pSection);
                 TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(pLoaded->m_oName);
                 TUnk7F05A498::ms_pSingleton->Unk7F05A778(pLoaded->m_iMatLib);
                 m_oLoaded.Erase(oCur);
@@ -256,7 +256,7 @@ void TUnk80195C50::Unk7F1AC5BC(const TCHAR *a_szName)
     oTtl += ".ttl";
     pNode->m_iMatLib = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(oTtl);
     TUnk7F05EF50::ms_pSingleton->Unk7F05F858(oTrb, TString8(a_szName, TNULL));
-    pNode->m_pSection = ATerrainInterface::ms_pSingleton->Unk7F045F84(a_szName);
+    pNode->m_pSection = ATerrainInterface::ms_pSingleton->AddModel(a_szName);
     pNode->m_oName = a_szName;
 }
 

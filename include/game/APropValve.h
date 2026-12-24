@@ -19,7 +19,7 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
 
-    void Unk7F159944();
+    void CreateAnimations();
 
     TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
     TFLOAT m_fUnk194;        // 0x194

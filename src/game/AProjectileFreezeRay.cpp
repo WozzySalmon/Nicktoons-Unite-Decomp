@@ -71,7 +71,7 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
         vSpread *= ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(
             -TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkA8, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkA8);
         TVector4 vTarget = vOldPosition + vSpread;
-        if (Unk7F182A04(vTarget, vHitPosition, vNormal) == 1) {
+        if (FindGround(vTarget, vHitPosition, vNormal) == 1) {
             TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBC1C(vHitPosition, vNormal);
             if (m_iUnk6C && m_pUnk68) {
                 AParticle *pParticle = m_pUnk68->EmitOne();
@@ -97,7 +97,7 @@ void AProjectileFreezeRay::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     TUnk8019599CInner *pCfg = TUnk8019599C::ms_pSingleton->m_pUnk34;
     TFLOAT fMin = pCfg->m_fUnkA0;
@@ -116,7 +116,7 @@ void AProjectileFreezeRay::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_iUnk470 = 0;
 }
 
-void AProjectileFreezeRay::Unk7F182934(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474)
+void AProjectileFreezeRay::SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474)
 {
     m_pUnk40 = a_pUnk40;
     m_iUnk474 = a_bUnk474;
@@ -146,7 +146,7 @@ void AProjectileFreezeRay::Unk07()
     Unk06();
 }
 
-TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal)
+TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal)
 {
     {
         TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk9C;
@@ -183,7 +183,7 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
     return 0;
 }
 
-// The original's .rodata has one more -1.0f after Unk7F182A04's constants:
+// The original's .rodata has one more -1.0f after FindGround's constants:
 // the constant of a function the linker removed.
 static TSTRIPPED TFLOAT AProjectileFreezeRay_StrippedNegOne() { return -1.0f; }
 

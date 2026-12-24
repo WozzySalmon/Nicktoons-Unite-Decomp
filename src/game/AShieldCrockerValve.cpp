@@ -18,14 +18,14 @@ AShieldCrockerValve::~AShieldCrockerValve()
     } while (--i);
 }
 
-void AShieldCrockerValve::Unk7F1ECAC4()
+void AShieldCrockerValve::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
 }
 
-void AShieldCrockerValve::Unk7F1ECBF8()
+void AShieldCrockerValve::Lower()
 {
-    AShield::Unk7F1ECBF8();
+    AShield::Lower();
 }
 
 void AShieldCrockerValve::Tick(TFLOAT a_fDeltaTime)

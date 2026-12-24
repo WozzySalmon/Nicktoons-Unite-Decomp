@@ -39,7 +39,7 @@ public:
     // A member the original linker stripped (see the .cpp).
     TFLOAT UnkStripped1() TSTRIPPED;
 
-    TINT m_iUnk10;    // 0x10: the "nozzle" bone index returned by Unk7F05C16C
+    TINT m_iUnk10;    // 0x10: the "nozzle" bone index returned by FindBone
     TINT m_iUnk14;    // 0x14: the effect's state
     AParticleSystemGeneric *m_pUnk18; // 0x18: an effect object
     APropBomb *m_pUnk1C; // 0x1C: the bomb entity holding the effect

@@ -70,21 +70,21 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
     if (m_iUnk270 == 0) {
         TBOOL bHasCurve = !(m_vUnk260 == TVector4::VEC_ZERO);
         if (bHasCurve) {
-            Unk7F14FEEC(vClosest, m_vUnk260, &m_vUnk1E0, m_fUnk190);
+            GetStep(vClosest, m_vUnk260, &m_vUnk1E0, m_fUnk190);
             TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
             TVector4 vStart = TVector4::VEC_ZERO;
             vStart.x = m_vUnk260.x - fStep * m_vUnk1E0.x;
             vStart.y = m_vUnk260.y - fStep * m_vUnk1E0.y;
             vStart.z = m_vUnk260.z - fStep * m_vUnk1E0.z;
-            TBOOL bDone = Unk7F15000C(vClosest, vStart, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
+            TBOOL bDone = StepTowards(vClosest, vStart, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
             SetPosition(vPos);
             if (bDone) {
                 m_iUnk1F0 = 0;
                 m_iUnk270 = 1;
             }
         } else {
-            Unk7F14FEEC(vClosest, m_oUnk1C0, &m_vUnk1E0, m_fUnk190);
-            TBOOL bDone = Unk7F15000C(vClosest, m_oUnk1C0, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
+            GetStep(vClosest, m_oUnk1C0, &m_vUnk1E0, m_fUnk190);
+            TBOOL bDone = StepTowards(vClosest, m_oUnk1C0, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
             SetPosition(vPos);
             if (bDone)
                 m_iUnk198 = 0;
@@ -101,7 +101,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         if (bMoved) {
             vStart = vPos;
         } else {
-            Unk7F14FEEC(a_vPos1, m_vUnk260, &m_vUnk1E0, m_fUnk190);
+            GetStep(a_vPos1, m_vUnk260, &m_vUnk1E0, m_fUnk190);
             m_iUnk1F0 = bMoved;
             TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
             vStart = TVector4::VEC_ZERO;
@@ -110,7 +110,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
             vStart.z = m_vUnk260.z - fStep * m_vUnk1E0.z;
         }
 
-        Unk7F14FEEC(m_vUnk260, m_oUnk1C0, &m_vUnk1E0, m_fUnk190);
+        GetStep(m_vUnk260, m_oUnk1C0, &m_vUnk1E0, m_fUnk190);
         m_iUnk1F0 = 0;
         TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
         TVector4 vEnd = TVector4::VEC_ZERO;
@@ -178,7 +178,7 @@ TBOOL APropCurvePlatform::Unk91(TVector4 a_vPos0, TVector4 a_vPos1, TVector4 a_v
     }
 
     if (m_iUnk1D4 == 1 && m_iUnk1D8 == 1 && m_iUnk1DC == 1) {
-        Unk7F150388();
+        ResetArrival();
         m_iUnk1F0 = 0;
         return 1;
     }

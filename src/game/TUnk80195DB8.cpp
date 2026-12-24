@@ -52,7 +52,7 @@ TUnk7F1FE5D0 *TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8
 
     pFree->Unk7F1FE8A4(a_rUnk1, a_rUnk2, a_rUnk3, a_rUnk4, a_rUnk5, a_iUnk6, a_rUnk7, a_fUnk9);
     if (a_iUnk8 == 1)
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x11D, a_rUnk1.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x11D, a_rUnk1.AsVector3(), -1.0f);
     return pFree;
 }
 

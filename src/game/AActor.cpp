@@ -58,7 +58,7 @@ TBOOL AActor::ConnectToModel(const TString8 &a_rString, TINT a_iId)
 
     m_iUnk04 = a_iId;
     SetVisible(0);
-    m_pAnimD0->GetModelRef()->Unk7F05D948(ANTWorldEntity::UpdateAttachmentsCallback, this);
+    m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
     return TTRUE;
 }
@@ -92,8 +92,8 @@ void AActor::OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint
         a_pBreakpoint->m_strName.GetPtr() != g_strUnk80197220.GetPtr())
         return;
 
-    TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_r_hand"));
-    m_pAnimD0->GetModelRef()->Unk7F05C25C(iBone, oMatrix);
+    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(TString8("c_r_hand"));
+    m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, oMatrix);
 
     vPosition = oMatrix.GetTranslation();
     vDirection.Set(oMatrix.AsBasisVector3(BASISVECTOR_UP));
@@ -108,7 +108,7 @@ void AActor::OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint
 void AActor::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk164 != -1)
-        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk164, m_vTranslation, 0.0f);
+        ASoundManager::ms_pSingleton->SetCuePosition(m_iUnk164, m_vTranslation, 0.0f);
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
 }
 
@@ -116,10 +116,10 @@ void AActor::SetSoundPlaying(TINT a_iEnable, TINT a_iSound)
 {
     if (a_iEnable == 1) {
         if (m_iUnk164 == -1)
-            m_iUnk164 = ASoundManager::ms_pSingleton->Unk7F03CE84(
+            m_iUnk164 = ASoundManager::ms_pSingleton->PlayCue3D(
                 a_iSound, m_vTranslation.AsVector3(), -1.0f);
     } else if (m_iUnk164 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk164);
+        ASoundManager::ms_pSingleton->StopCue(m_iUnk164);
         m_iUnk164 = -1;
     }
 }

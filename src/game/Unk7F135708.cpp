@@ -120,44 +120,44 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
 
     if (!m_pUnk178) {
         m_pUnk178 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strFx);
-        m_pUnk178->Unk7F05C808();
-        m_pUnk178->Unk7F05C010(1);
-        m_pUnk178->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pUnk178->SetBlendModeAlpha();
+        m_pUnk178->SetVisible(1);
+        m_pUnk178->SetMatrix(TMatrix44::IDENTITY);
         m_pUnk178->Unk7F05CEC8(0, 0);
     }
     if (!m_pUnk17C) {
         m_pUnk17C = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strAdd);
-        m_pUnk17C->Unk7F05C808();
-        m_pUnk17C->Unk7F05C010(1);
-        m_pUnk17C->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pUnk17C->SetBlendModeAlpha();
+        m_pUnk17C->SetVisible(1);
+        m_pUnk17C->SetMatrix(TMatrix44::IDENTITY);
         m_pUnk17C->Unk7F05CEC8(0, 0);
     }
     if (!m_pUnk180) {
         m_pUnk180 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strGlow);
-        m_pUnk180->Unk7F05C808();
-        m_pUnk180->Unk7F05C010(1);
-        m_pUnk180->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pUnk180->SetBlendModeAlpha();
+        m_pUnk180->SetVisible(1);
+        m_pUnk180->SetMatrix(TMatrix44::IDENTITY);
         m_pUnk180->m_uiUnk14 |= 0x10;
-        m_pUnk180->Unk7F05D584(TVector4::VEC_NEGY);
+        m_pUnk180->SetBillboardUp(TVector4::VEC_NEGY);
     }
     if (!m_pUnk184) {
         m_pUnk184 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strPulse);
-        m_pUnk184->Unk7F05C808();
-        m_pUnk184->Unk7F05C010(1);
-        m_pUnk184->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pUnk184->SetBlendModeAlpha();
+        m_pUnk184->SetVisible(1);
+        m_pUnk184->SetMatrix(TMatrix44::IDENTITY);
     }
     for (TINT i = 0; i < 2; i++) {
         if (!m_apUnk188[i]) {
             m_apUnk188[i] = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strPulseAdd);
-            m_apUnk188[i]->Unk7F05C808();
-            m_apUnk188[i]->Unk7F05C010(1);
-            m_apUnk188[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+            m_apUnk188[i]->SetBlendModeAlpha();
+            m_apUnk188[i]->SetVisible(1);
+            m_apUnk188[i]->SetMatrix(TMatrix44::IDENTITY);
         }
     }
 
     TMatrix44 mBone = TMatrix44::IDENTITY;
-    TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("dummy02"));
-    m_pAnimD0->GetModelRef()->Unk7F05C214(iBone, mBone);
+    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(TString8("dummy02"));
+    m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(iBone, mBone);
 
     TVector4 vShieldPosition = mBone.GetTranslation();
     TFLOAT fY = vShieldPosition.y;
@@ -185,11 +185,11 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
     case 3:
         if (m_pUnk178) {
             m_pUnk178->m_uiUnk14 |= 0x10;
-            m_pUnk178->Unk7F05D584(TVector4::VEC_NEGY);
+            m_pUnk178->SetBillboardUp(TVector4::VEC_NEGY);
         }
         if (m_pUnk17C) {
             m_pUnk17C->m_uiUnk14 |= 0x10;
-            m_pUnk17C->Unk7F05D584(TVector4::VEC_NEGY);
+            m_pUnk17C->SetBillboardUp(TVector4::VEC_NEGY);
         }
         m_oUnk190.Set(-0.5f, 0.0f);
         m_oUnk1A4.Set(-1.0f, 0.0f);
@@ -199,7 +199,7 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
 
     SetVisible(1);
     if (m_pUnk1C8)
-        m_pUnk1C8->Unk7F1ECAC4();
+        m_pUnk1C8->Raise();
 
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
@@ -215,19 +215,19 @@ void APropShieldGenerator::SetPosition(const TVector4 &a_rcPosition)
     AWorldPropAnimated::SetPosition(a_rcPosition);
 
     if (m_pUnk178)
-        m_pUnk178->Unk7F05BEC0(a_rcPosition);
+        m_pUnk178->SetPosition(a_rcPosition);
     if (m_pUnk17C)
-        m_pUnk17C->Unk7F05BEC0(a_rcPosition);
+        m_pUnk17C->SetPosition(a_rcPosition);
     if (m_pUnk180)
-        m_pUnk180->Unk7F05BEC0(a_rcPosition);
+        m_pUnk180->SetPosition(a_rcPosition);
     if (m_pUnk184)
-        m_pUnk184->Unk7F05BEC0(a_rcPosition);
+        m_pUnk184->SetPosition(a_rcPosition);
     if (m_apUnk188[0])
-        m_apUnk188[0]->Unk7F05BEC0(a_rcPosition);
+        m_apUnk188[0]->SetPosition(a_rcPosition);
     if (m_apUnk188[1]) {
         TVector4 vPosition = a_rcPosition;
         vPosition.y += -3.0f;
-        m_apUnk188[1]->Unk7F05BEC0(vPosition);
+        m_apUnk188[1]->SetPosition(vPosition);
     }
 }
 
@@ -243,7 +243,7 @@ void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
         case 0: {
             TFLOAT fPulse = sinf(m_fUnk1C0 * ms_fTwoPi);
             if (m_pUnk180)
-                m_pUnk180->Unk7F05C5A0(fPulse * 0.125f + 0.875f);
+                m_pUnk180->SetOpacity(fPulse * 0.125f + 0.875f);
             TFLOAT fGlow = sinf(m_fUnk1C0 * 1.5f * ms_fTwoPi) * 0.10000000149011612f + 1.100000023841858f;
             if (m_pUnk184)
                 SetModelUnk20(m_pUnk184, fGlow);
@@ -256,9 +256,9 @@ void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
             m_oUnk190.Unk7F1F6ED4(a_fDeltaTime);
             m_oUnk1A4.Unk7F1F6ED4(a_fDeltaTime);
             if (m_pUnk178)
-                m_pUnk178->Unk7F05CFAC(m_oUnk190.GetUnk0(), 0, m_oUnk190.GetUnk4(), 0);
+                m_pUnk178->SetFXMeshValues(m_oUnk190.GetUnk0(), 0, m_oUnk190.GetUnk4(), 0);
             if (m_pUnk17C)
-                m_pUnk17C->Unk7F05CFAC(m_oUnk1A4.GetUnk0(), 0, m_oUnk1A4.GetUnk4(), 0);
+                m_pUnk17C->SetFXMeshValues(m_oUnk1A4.GetUnk0(), 0, m_oUnk1A4.GetUnk4(), 0);
             break;
         }
         case 2:
@@ -278,12 +278,12 @@ void APropShieldGenerator::PreRenderUpdate()
     AWorldPropAnimated::PreRenderUpdate();
 
     if (m_pUnk180)
-        m_pUnk180->Unk7F05D8B4();
+        m_pUnk180->UpdateBillboard();
     if (m_iUnk174 == 3) {
         if (m_pUnk178)
-            m_pUnk178->Unk7F05D8B4();
+            m_pUnk178->UpdateBillboard();
         if (m_pUnk17C)
-            m_pUnk17C->Unk7F05D8B4();
+            m_pUnk17C->UpdateBillboard();
     }
     if (m_pUnk1C8)
         m_pUnk1C8->PreRenderUpdate();
@@ -332,20 +332,20 @@ void APropShieldGenerator::Unk7F136F08(const TString8 &a_rName)
 
 void APropShieldGenerator::Unk7F136FC8()
 {
-    if (m_pUnk1C8 && m_pUnk1C8->Unk7F1ED4DC() == 0)
-        m_pUnk1C8->Unk7F1ECAC4();
+    if (m_pUnk1C8 && m_pUnk1C8->IsUp() == 0)
+        m_pUnk1C8->Raise();
 
     if (m_pUnk178)
-        m_pUnk178->Unk7F05C010(1);
+        m_pUnk178->SetVisible(1);
     if (m_pUnk17C)
-        m_pUnk17C->Unk7F05C010(1);
+        m_pUnk17C->SetVisible(1);
     if (m_pUnk180)
-        m_pUnk180->Unk7F05C010(1);
+        m_pUnk180->SetVisible(1);
     if (m_pUnk184)
-        m_pUnk184->Unk7F05C010(1);
+        m_pUnk184->SetVisible(1);
     for (TINT i = 0; i < 2; i++) {
         if (m_apUnk188[i])
-            m_apUnk188[i]->Unk7F05C010(1);
+            m_apUnk188[i]->SetVisible(1);
     }
 
     Unk7F137270();
@@ -363,20 +363,20 @@ void APropShieldGenerator::Unk7F136FC8()
 void APropShieldGenerator::Unk7F137120()
 {
     if (m_pUnk178)
-        m_pUnk178->Unk7F05C010(0);
+        m_pUnk178->SetVisible(0);
     if (m_pUnk17C)
-        m_pUnk17C->Unk7F05C010(0);
+        m_pUnk17C->SetVisible(0);
     if (m_pUnk180)
-        m_pUnk180->Unk7F05C010(0);
+        m_pUnk180->SetVisible(0);
     if (m_pUnk184)
-        m_pUnk184->Unk7F05C010(0);
+        m_pUnk184->SetVisible(0);
     for (TINT i = 0; i < 2; i++) {
         if (m_apUnk188[i])
-            m_apUnk188[i]->Unk7F05C010(0);
+            m_apUnk188[i]->SetVisible(0);
     }
 
-    if (m_pUnk1C8 && m_pUnk1C8->Unk7F1ED4DC() == 1)
-        m_pUnk1C8->Unk7F1ECBF8();
+    if (m_pUnk1C8 && m_pUnk1C8->IsUp() == 1)
+        m_pUnk1C8->Lower();
 
     typedef T2SList<ATriggerUtilNode>::Iterator Iterator;
     Iterator it = m_oList.Begin();

@@ -85,11 +85,11 @@ void APropDoorHold::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     switch (m_iUnk170) {
     case 3:
         if (bAllHeld == TTRUE)
-            Unk7F13F9B4();
+            Close();
         break;
     case 2:
         if (bAllHeld == TTRUE)
-            Unk7F13FA54(g_strUnk80196E74);
+            PlayDoorAnimation(g_strUnk80196E74);
         break;
     }
 }
@@ -119,5 +119,5 @@ void APropDoorHold::Tick(TFLOAT a_fDeltaTime)
         }
     }
     if (!bAllExpired)
-        Unk7F13F93C();
+        Open();
 }

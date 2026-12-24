@@ -23,7 +23,7 @@ public:    AProjectileCrockerSpawnGrunt(); // fn_7F1703B4
     virtual void Unk06();
     virtual void Unk07();
 
-    void Unk7F170C28(const TVector4 &a_rUnk);
+    void LaunchAt(const TVector4 &a_rUnk);
 
     TUnk7F170758 *m_pUnk40;       // 0x40
     TUINT8 m_aUnk44[0xC];         // 0x44..0x4F

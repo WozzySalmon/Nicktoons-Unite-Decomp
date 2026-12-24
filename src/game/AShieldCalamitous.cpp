@@ -28,9 +28,9 @@ AShieldCalamitous::~AShieldCalamitous()
 {
 }
 
-void AShieldCalamitous::Unk7F1ECAC4()
+void AShieldCalamitous::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     m_pUnk20->m_iUnk38 = 0x80;
     TVector4 v = m_vTranslation;
     v.Add(m_vUnk1B0);
@@ -42,9 +42,9 @@ void AShieldCalamitous::Unk7F1ECAC4()
     } while (--i);
 }
 
-void AShieldCalamitous::Unk7F1ECBF8()
+void AShieldCalamitous::Lower()
 {
-    AShieldJimmy::Unk7F1ECBF8();
+    AShieldJimmy::Lower();
 }
 
 void AShieldCalamitous::Tick(TFLOAT a_fDeltaTime)
@@ -74,9 +74,9 @@ void AShieldCalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
     TObject *pObject = (TObject *)a_pUnk;
     if (pObject->GetClass()->IsA(pBossClass))
         return;
-    if (Unk7F1ED224((TObject *)a_pUnk))
+    if (HasEffectFor((TObject *)a_pUnk))
         return;
-    TUnk7F1ED53C *pEffect = Unk7F1ED1F8();
+    TUnk7F1ED53C *pEffect = FindFreeEffect();
     if (!pEffect)
         return;
     TVector4 v = m_vTranslation;

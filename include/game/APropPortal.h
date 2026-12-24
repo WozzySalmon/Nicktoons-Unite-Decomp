@@ -27,9 +27,9 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 2 of ATriggerUtil's table
     virtual void PostCreate(); // slot 35
 
-    void Unk7F1336C4(TFLOAT a_fScale);
-    void Unk7F133878();
-    void Unk7F1338C4();
+    void SetPortalScale(TFLOAT a_fScale);
+    void Open();
+    void Close();
     // Stand-in for a stripped inline whose -1.0f stays at the end of the
     // unit's float constants.
     static TFLOAT UnkStripped() TSTRIPPED;

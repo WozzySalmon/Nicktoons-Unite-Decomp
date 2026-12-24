@@ -225,10 +225,10 @@ void APlayerBehaviour::SelectSchedule()
     if (m_iUnkF0 == 0)
         ;
     else if (m_iUnkF0 == 1) {
-        Unk7F0B1AA0();
+        StartUsePodSchedule();
         return;
     }
-    Unk7F0B1334();
+    ChooseSchedule();
 }
 
 void APlayerBehaviour::Unk9(TFLOAT a_fDeltaTime)
@@ -311,7 +311,7 @@ TBOOL APlayerBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     return TFALSE;
 }
 
-TINT APlayerBehaviour::Unk7F0B05B4()
+TINT APlayerBehaviour::GetHealChance()
 {
     TINT iValue = ((ANTCharEntity *)m_pUnk0C)->m_iUnk180;
     if (iValue > 0x59)
@@ -335,9 +335,9 @@ TINT APlayerBehaviour::Unk7F0B05B4()
     return lbl_80195A54[9];
 }
 
-TBOOL APlayerBehaviour::Unk7F0B067C()
+TBOOL APlayerBehaviour::ShouldSeekHealth()
 {
-    TINT iThreshold = Unk7F0B05B4();
+    TINT iThreshold = GetHealChance();
     return ARandom::GetSingleton()->m_oRandom.GetInt(100) < iThreshold;
 }
 
@@ -351,7 +351,7 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVect
         return;
     if (Unk7F077700(a_iId) == 1 && a_pSender->IsA(&ANTCharEntity::ms_oClass))
         MarkAttacked(5.0f);
-    TBOOL bAvoid = Unk7F0B067C();
+    TBOOL bAvoid = ShouldSeekHealth();
     if (a_iId == 0x4A || a_iId == 0x42 || a_iId == 0x52)
         bAvoid = TFALSE;
     if (bAvoid && ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->CanScheduleInterrupt(0x73)) {
@@ -434,7 +434,7 @@ TFLOAT APlayerBehaviour::Unk7F1B9C44()
     return 2.5f;
 }
 
-TBOOL APlayerBehaviour::Unk7F0B0E4C(ANTWorldEntity *a_pCaller)
+TBOOL APlayerBehaviour::OnFollowCommand(ANTWorldEntity *a_pCaller)
 {
     if (m_iUnkF0 != 0)
         return TFALSE;
@@ -455,13 +455,13 @@ TFLOAT APlayerBehaviour::Unk7F1B9C14()
 }
 
 // Slot 48: sends the owner's schedule to the end of a_pSeesaw farther from a_pEntity.
-TBOOL APlayerBehaviour::Unk7F0B0F9C(ANTWorldEntity *a_pEntity, APropSeesaw *a_pSeesaw)
+TBOOL APlayerBehaviour::OnSeesawCommand(ANTWorldEntity *a_pEntity, APropSeesaw *a_pSeesaw)
 {
     if (m_iUnkF0 != 0)
         return TFALSE;
     AAINode *pA;
     AAINode *pB;
-    a_pSeesaw->Unk7F15BEA0(&pA, &pB);
+    a_pSeesaw->GetEndNodes(&pA, &pB);
     const TVector4 &rPosition = a_pEntity->m_vTranslation;
     TFLOAT fDistA = TVector4::DistanceSq(rPosition, pA->m_vPosition);
     AAINode *pNode;
@@ -469,16 +469,16 @@ TBOOL APlayerBehaviour::Unk7F0B0F9C(ANTWorldEntity *a_pEntity, APropSeesaw *a_pS
         pNode = pA;
     else
         pNode = pB;
-    return ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APlayerSchedule>()->Unk7F0B4634(pNode);
+    return ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APlayerSchedule>()->StartMoveToNode(pNode);
 }
 
-TBOOL APlayerBehaviour::Unk7F0B10DC(TINT a_iUnk, void *a_pEntity)
+TBOOL APlayerBehaviour::OnAttackCommand(TINT a_iUnk, void *a_pEntity)
 {
     m_pUnk12C = a_pEntity;
     return TTRUE;
 }
 
-TINT APlayerBehaviour::Unk7F0B10E8(TBOOL a_bUnk)
+TINT APlayerBehaviour::ShouldFollow(TBOOL a_bUnk)
 {
     if (a_bUnk != 0)
         UpdateEnvironment();
@@ -488,14 +488,14 @@ TINT APlayerBehaviour::Unk7F0B10E8(TBOOL a_bUnk)
     if (!m_oFlags1C.IsSet(0) && (!m_oFlags1C.IsSet(5) || !m_oFlags1C.IsSet(3)))
         bFree = TTRUE;
     TBOOL bResult = TFALSE;
-    if (bFree || m_oFlags1C.IsSet(1) || Unk7F0B192C() == 0) {
+    if (bFree || m_oFlags1C.IsSet(1) || IsFarFromPlayers() == 0) {
         if (TUnk80195D14::ms_pSingleton->Unk7F1C6644(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1) != 0)
             bResult = TTRUE;
     }
     return bResult;
 }
 
-TBOOL APlayerBehaviour::Unk7F0B121C()
+TBOOL APlayerBehaviour::IsStandingOnProp()
 {
     AGndMotorComponent *pMotor = (AGndMotorComponent *)((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor;
     if (pMotor != TNULL && pMotor->IsExactly(&AGndMotorComponent::ms_oClass) && pMotor->m_pUnk8C != TNULL &&
@@ -505,7 +505,7 @@ TBOOL APlayerBehaviour::Unk7F0B121C()
     return TFALSE;
 }
 
-void APlayerBehaviour::Unk7F0B1334()
+void APlayerBehaviour::ChooseSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
@@ -520,7 +520,7 @@ void APlayerBehaviour::Unk7F0B1334()
     }
     TUnk7F0B2034 *pSearch = &m_oUnk130;
     if (pSearch->m_bUnkFB8) {
-        if (pSearch->Unk7F0B21B0()) {
+        if (pSearch->UpdateSearch()) {
             ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(1);
             return;
         }
@@ -547,9 +547,9 @@ void APlayerBehaviour::Unk7F0B1334()
     if (m_oFlags20.IsSet(0) == TTRUE && !m_oFlags1C.IsSet(1) && GetSelectedEnemy() && bReady) {
         m_oFlags20.SetBit(2, TFALSE);
         iSchedule = 0x70;
-    } else if (Unk7F0B121C()) {
+    } else if (IsStandingOnProp()) {
         iSchedule = 0;
-    } else if (Unk7F0B10E8(0)) {
+    } else if (ShouldFollow(0)) {
         iSchedule = 2;
     } else if (TUnk80195D14::ms_pSingleton->Unk7F1C6A0C()) {
         iSchedule = Unk7F0B19B0();
@@ -559,7 +559,7 @@ void APlayerBehaviour::Unk7F0B1334()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(iSchedule);
 }
 
-TBOOL APlayerBehaviour::Unk7F0B192C()
+TBOOL APlayerBehaviour::IsFarFromPlayers()
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     for (TINT i = 0; i < 4; i++) {
@@ -582,7 +582,7 @@ TINT APlayerBehaviour::Unk7F0B19B0()
         m_iUnk124 = 0;
         return 2;
     }
-    if (Unk7F0B192C() == 0) {
+    if (IsFarFromPlayers() == 0) {
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
         for (TINT i = 0; i < 4; i++) {
             APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
@@ -597,12 +597,12 @@ TINT APlayerBehaviour::Unk7F0B19B0()
 
 void APlayerBehaviour::Unk7F0B1A94() { m_iUnk124 = 1; }
 
-void APlayerBehaviour::Unk7F0B1AA0()
+void APlayerBehaviour::StartUsePodSchedule()
 {
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(0x72);
 }
 
-void APlayerBehaviour::Unk7F0B1B84(const TVector4 &a_rStart, const TVector4 &a_rTarget)
+void APlayerBehaviour::StartScriptedMove(const TVector4 &a_rStart, const TVector4 &a_rTarget)
 {
     APlayerEntity *pPlayer = (APlayerEntity *)m_pUnk0C;
     pPlayer->SetPosition(a_rStart);
@@ -612,7 +612,7 @@ void APlayerBehaviour::Unk7F0B1B84(const TVector4 &a_rStart, const TVector4 &a_r
     m_vUnk110 = a_rTarget;
 }
 
-void APlayerBehaviour::Unk7F0B1C28()
+void APlayerBehaviour::EndScriptedMove()
 {
     ((APlayerEntity *)m_pUnk0C)->ResetPlayerState();
     m_iUnkF0 = 0;
@@ -634,7 +634,7 @@ TINT APlayerBehaviour::Unk7F0B1CB0()
         TUnk7F0B2034 *pSearch = &m_oUnk130;
         const TVector4 *pPosition = TUnk80195960::ms_pSingleton->Unk7F0729A4();
         TFLOAT fRange = TUnk80195960::ms_pSingleton->Unk7F07293C();
-        pSearch->Unk7F0B2070(pPosition, lbl_80195A70, pTarget, fRange, m_pUnk0C);
+        pSearch->StartSearch(pPosition, lbl_80195A70, pTarget, fRange, m_pUnk0C);
     }
     return 0;
 }
@@ -682,7 +682,7 @@ void APlayerBehaviour::Unk8()
     }
     TUnk7F0B2034 *pUnk = &m_oUnk130;
     if (pUnk->m_bUnkFB8 != 0)
-        pUnk->Unk7F0B2194();
+        pUnk->EndSearch();
     AAIBehaviour::Unk8();
 }
 
@@ -707,7 +707,7 @@ TUnk7F0B2034::~TUnk7F0B2034()
         lbl_80195A7C = TNULL;
 }
 
-void TUnk7F0B2034::Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour)
+void TUnk7F0B2034::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, TFLOAT a_fRange, void *a_pBehaviour)
 {
     m_oNodes.Clear();
     AAINetwork::GetSingleton()->GetClosestNodes(*a_pPosition, m_oNodes, a_iMaxNodes, a_fRange, 0x80);
@@ -727,13 +727,13 @@ void TUnk7F0B2034::Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, AN
     m_itCandidate = m_oNodes.Begin();
 }
 
-void TUnk7F0B2034::Unk7F0B2194()
+void TUnk7F0B2034::EndSearch()
 {
     m_bUnkFB8 = 0;
     if (lbl_80195A7C == this)
         lbl_80195A7C = TNULL;
 }
-TBOOL TUnk7F0B2034::Unk7F0B21B0()
+TBOOL TUnk7F0B2034::UpdateSearch()
 {
     if (lbl_80195A7C == TNULL)
         lbl_80195A7C = this;
@@ -741,7 +741,7 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
         return TFALSE;
     if (m_pUnkFAC == TNULL) {
         m_bUnkFBC = 0;
-        Unk7F0B2194();
+        EndSearch();
         return TFALSE;
     }
     AAINetwork::ClosestNodes::Iterator itEnd = m_oNodes.End();
@@ -789,7 +789,7 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
         m_vUnkFC0 = m_pUnkFD0->m_vPosition;
         m_bUnkFBC = 1;
     }
-    Unk7F0B2194();
+    EndSearch();
     return TFALSE;
 }
 

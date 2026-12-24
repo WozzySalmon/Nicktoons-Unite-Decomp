@@ -17,9 +17,9 @@ class TUnk7F14A874 : public TUnkSingletonBaseD<TUnk7F14A874> {
 public:
     TUnk7F14A874();
     ~TUnk7F14A874();
-    void Unk7F14A8BC();
-    void Unk7F14A9E8();
-    ANTWorldEntity *Unk7F14AA28(TINT a_iUnk);
+    void CreatePickups();
+    void DestroyPickups();
+    ANTWorldEntity *TakePickup(TINT a_iUnk);
     ANTWorldEntity **m_apPickups; // 0x4
     TINT m_iCount;                // 0x8
 

@@ -29,10 +29,10 @@ public:
     virtual void Unk07();
     virtual TFLOAT Unk08();
 
-    void Unk7F174E4C(TINT a_iUnk44, TINT a_iUnk144);
-    void Unk7F174EEC(TFLOAT a_fDeltaTime);
-    void Unk7F174F58();
-    void Unk7F175024(TFLOAT a_fDeltaTime);
+    void SetUp(TINT a_iUnk44, TINT a_iUnk144);
+    void UpdateExplosion(TFLOAT a_fDeltaTime);
+    void StopEffects();
+    void UpdateFlight(TFLOAT a_fDeltaTime);
 
     // Stand-in for the four zero bytes after "bad_alloc" in this unit's
     // .rodata, left by an inline function the original linker removed.

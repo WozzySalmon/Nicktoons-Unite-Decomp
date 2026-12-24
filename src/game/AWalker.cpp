@@ -73,7 +73,7 @@ TDEFINE_CLASS(AWalker, AEnemyBoss, 0x10000, 16);
 static inline TINT GetBoneIndex(AModelInstance *a_pModel, const TCHAR *a_szName)
 {
     TString8 sName(a_szName);
-    return a_pModel->Unk7F05C1C0(sName);
+    return a_pModel->GetBone(sName);
 }
 
 // Adds the reference while the model is used, as TRef does.
@@ -108,23 +108,23 @@ AWalker::AWalker()
     m_oUnk84.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBoneA58 = oModel->Unk7F05C1C0(TString8("c_r_foot", TNULL));
+        m_iBoneA58 = oModel->GetBone(TString8("c_r_foot", TNULL));
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBoneA5C = oModel->Unk7F05C1C0(TString8("c_l_finger0", TNULL));
+        m_iBoneA5C = oModel->GetBone(TString8("c_l_finger0", TNULL));
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBoneA60 = oModel->Unk7F05C1C0(TString8("c_r_finger0", TNULL));
+        m_iBoneA60 = oModel->GetBone(TString8("c_r_finger0", TNULL));
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBoneA64 = oModel->Unk7F05C1C0(TString8("c_l_hand", TNULL));
+        m_iBoneA64 = oModel->GetBone(TString8("c_l_hand", TNULL));
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iBoneA68 = oModel->Unk7F05C1C0(TString8("c_head", TNULL));
+        m_iBoneA68 = oModel->GetBone(TString8("c_head", TNULL));
     }
     Unk7F0F5684();
     m_iStateAC8 = 0;
@@ -135,7 +135,7 @@ AWalker::AWalker()
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05D948(Unk7F5A44, this);
+        oModel->SetCallback(Unk7F5A44, this);
     }
     pChar->m_pUnk20->m_iUnk38 = 3;
     pChar->m_iUnk24 = lbl_80197CFC | 2;
@@ -148,7 +148,7 @@ AWalker::~AWalker()
 
 void AWalker::Tick(TFLOAT a_fDeltaTime)
 {
-    if (ASSeqController::ms_pSingleton->Unk7F23AC40() == TTRUE)
+    if (ASSeqController::ms_pSingleton->IsPlaying() == TTRUE)
         return;
 
     for (TINT i = 0; i < 2; i++)
@@ -166,11 +166,11 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         TMatrix44 mSecond;
         {
             TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
-            oModel->Unk7F05C25C(m_iBoneA5C, mFirst);
+            oModel->GetBoneMatrix(m_iBoneA5C, mFirst);
         }
         {
             TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
-            oModel->Unk7F05C25C(m_iBoneA60, mSecond);
+            oModel->GetBoneMatrix(m_iBoneA60, mSecond);
         }
         mFirst.GetTranslation(vFirst);
         mSecond.GetTranslation(vSecond);
@@ -304,7 +304,7 @@ void AWalker::Unk7F0F3AF4()
     TVector4 vTo;
     TVector4 vFace;
     TMatrix44 mHand;
-    GetModel(this)->Unk7F05C25C(m_iBoneA60, mHand);
+    GetModel(this)->GetBoneMatrix(m_iBoneA60, mHand);
     TUnk7F076068 oCallback(this);
     TUINT32 uiCount;
     AEntityHashResult *pResults;
@@ -328,7 +328,7 @@ void AWalker::Unk7F0F3AF4()
             if (vFace.GetAngleBetweenVector(vDir) < DegreesToRadians(50.0f) && fHeight < 0.2f) {
                 TVector4 vPush = mHand.GetTranslation();
                 if (rObject.IsA(&APlayerEntity::ms_oClass)) {
-                    if (static_cast<APlayerEntity *>(pFound)->GetShield()->Unk7F1ED4DC())
+                    if (static_cast<APlayerEntity *>(pFound)->GetShield()->IsUp())
                         static_cast<APlayerEntity *>(pFound)->GetShield()->HandleMessage(static_cast<TObject *>(this), 0x4A, &vPush);
                     pFound->HandleMessage(static_cast<TObject *>(this), 0x4A, &vPush);
                 }
@@ -412,8 +412,8 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         TVector4 vUnused;
         TMatrix44 mFirst;
         TMatrix44 mSecond;
-        GetModel(this)->Unk7F05C25C(m_iBoneA5C, mFirst);
-        GetModel(this)->Unk7F05C25C(m_iBoneA60, mSecond);
+        GetModel(this)->GetBoneMatrix(m_iBoneA5C, mFirst);
+        GetModel(this)->GetBoneMatrix(m_iBoneA60, mSecond);
         mFirst.GetTranslation(vFirst);
         mSecond.GetTranslation(vSecond);
         vFirst.y += 0.5f;
@@ -423,7 +423,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         // A shockwave from the foot, in the first free one.
         TVector4 vFoot;
         TMatrix44 mFoot;
-        GetModel(this)->Unk7F05C25C(m_iBoneA58, mFoot);
+        GetModel(this)->GetBoneMatrix(m_iBoneA58, mFoot);
         vFoot = mFoot.GetTranslation();
         for (TINT i = 0; i < 2; i++) {
             if (IsFree(m_aShockwaves[i])) {
@@ -478,7 +478,7 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
 
 void AWalker::PlayStateAnimation(TINT a_iState)
 {
-    if (ASSeqController::ms_pSingleton->Unk7F23AC40() == TTRUE)
+    if (ASSeqController::ms_pSingleton->IsPlaying() == TTRUE)
         return;
 
     switch (a_iState) {
@@ -585,7 +585,7 @@ void AWalker::Unk7F0F4DA8()
 
 void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
-    if (ASSeqController::ms_pSingleton->Unk7F23AC40() == TTRUE)
+    if (ASSeqController::ms_pSingleton->IsPlaying() == TTRUE)
         return;
 
     if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 0)
@@ -742,7 +742,7 @@ void AWalker::UpdateAttachments()
         return;
 
     TMatrix44 mTransform;
-    GetModel(static_cast<ANTCharEntity *>(this))->Unk7F05C25C(m_iBoneA64, mTransform);
+    GetModel(static_cast<ANTCharEntity *>(this))->GetBoneMatrix(m_iBoneA64, mTransform);
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     TVector4 vOffset = pChar->GetFacing() * 0.4f;
     vOffset.y -= 0.5f;

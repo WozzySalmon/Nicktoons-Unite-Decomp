@@ -39,7 +39,7 @@ APropTutorial::APropTutorial()
     m_pUnk224 = 0;
     m_pUnk228 = 0;
 
-    m_pAnimD0->GetModelRef()->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.25f, 0.75f));
+    m_pAnimD0->GetModelRef()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.25f, 0.75f));
 
     SetVisible(1);
 
@@ -128,7 +128,7 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
         m_fUnk220 = 0.0f;
     }
 
-    Unk7F13AA34();
+    UpdateGlow();
 }
 
 // Squared distance on the XZ plane.
@@ -139,7 +139,7 @@ static inline TFLOAT DistanceSqXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
     return fDX * fDX + fDZ * fDZ;
 }
 
-void APropTutorial::Unk7F13AA34()
+void APropTutorial::UpdateGlow()
 {
     TFLOAT fMinDistSq = 25.0f;
 
@@ -156,11 +156,11 @@ void APropTutorial::Unk7F13AA34()
         TFLOAT fGlow = 1.0f - fMinDistSq * 0.04f;
         if (m_pUnk228)
             m_pUnk228->Unk7F1F84D8(fGlow * 0.15f);
-        m_pAnimD0->GetModelRef()->Unk7F05C5A0(fGlow * 0.8f + 0.2f);
+        m_pAnimD0->GetModelRef()->SetOpacity(fGlow * 0.8f + 0.2f);
     } else {
         if (m_pUnk228)
             m_pUnk228->Unk7F1F84D8(0.0f);
-        m_pAnimD0->GetModelRef()->Unk7F05C5A0(0.2f);
+        m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
     }
 }
 
@@ -181,19 +181,19 @@ void APropTutorial::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         TClass *pEntityClass = &ANTWorldEntity::ms_oClass;
         TClass *pClass = pObject->GetClass();
         if (pClass->IsA(pEntityClass)) {
-            Unk7F13AD58();
+            ShowHint();
             m_pUnk224 = AsWorldEntity(*pObject);
         }
     }
 }
 
-void APropTutorial::Unk7F13AD58()
+void APropTutorial::ShowHint()
 {
     TUnk80195958::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(m_iUnk174),
         TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk64, 0);
 
-    TUnk80195730::ms_pSingleton->Unk7F03CBE8(5);
+    TUnk80195730::ms_pSingleton->PlayCue(5);
     m_fUnk220 = TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk64;
 }
 
@@ -207,7 +207,7 @@ void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
 
     m_pUnk20->m_iUnk38 = 0;
 
-    m_pAnimD0->GetModelRef()->Unk7F05CBEC();
+    m_pAnimD0->GetModelRef()->SetBlendModeByClass();
 }
 
 inline TBOOL APropTutorial::Unk7F08469C()

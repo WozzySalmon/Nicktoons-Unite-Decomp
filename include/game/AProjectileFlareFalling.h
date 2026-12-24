@@ -30,7 +30,7 @@ public:
     virtual TFLOAT Unk09();
 
     // The search after a collision, in Unk03. Its argument is unused there.
-    void Unk7F18105C(TFLOAT a_fUnk);
+    void IgniteNearby(TFLOAT a_fUnk);
     // Stand-in for a stripped inline whose -1.0f follows Unk09's constants.
     static TFLOAT UnkStripped() TSTRIPPED;
 

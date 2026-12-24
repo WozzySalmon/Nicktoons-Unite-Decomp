@@ -17,7 +17,7 @@ extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 TDEFINE_CLASS(AProjectileGhostFist, AProjectile, 0x10000, 16);
 
 // Stand-in for a stripped function that used "ribbon_particles" first (GCC
-// shares the literal with Unk7F1842F0's, so the text sits before the
+// shares the literal with SetUp's, so the text sits before the
 // constructor's constants).
 static TSTRIPPED const TCHAR *AProjectileGhostFist_StrippedRibbon() { return "ribbon_particles"; }
 
@@ -45,7 +45,7 @@ static inline void SetDuration(TUnk800A6170Effect *a_pEffect, TFLOAT a_fDuration
     a_pEffect->m_fUnk60 = 1.0f / a_fDuration;
 }
 
-void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
+void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
 {
     m_pUnk44 = a_pEntity;
     m_iUnk48 = a_iUnk1;
@@ -205,19 +205,19 @@ void AProjectileGhostFist::Unk7F184C44(TINT a_iUnk)
     m_iUnkD8 = a_iUnk;
 }
 
-void AProjectileGhostFist::Unk7F184C4C(TFLOAT a_fValue)
+void AProjectileGhostFist::RollMatrix(TFLOAT a_fValue)
 {
     m_mtx60.Unk7F293358(a_fValue);
 }
 
-void AProjectileGhostFist::Unk7F184C70(const TVector4 &a_rVec)
+void AProjectileGhostFist::SetOffset(const TVector4 &a_rVec)
 {
     m_vUnkB0 = a_rVec;
     m_vUnkB0.z = -m_vUnkB0.z;
     TMatrix44::TransformVector(m_vUnkB0, m_mtx60, m_vUnkB0);
 }
 
-void AProjectileGhostFist::Unk7F184CD4(TFLOAT a_fValue1, TFLOAT a_fValue2)
+void AProjectileGhostFist::SetSpiral(TFLOAT a_fValue1, TFLOAT a_fValue2)
 {
     m_fUnkDC = a_fValue1;
     m_fUnkE0 = a_fValue2;

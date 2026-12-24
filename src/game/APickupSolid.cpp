@@ -67,32 +67,32 @@ void APickupSolid::Tick(TFLOAT a_fDeltaTime)
                 m_iUnk130 = 3;
                 break;
             case 3:
-                Unk7F147EC4(a_fDeltaTime);
+                UpdateBlink(a_fDeltaTime);
                 break;
             }
         }
     }
-    Unk7F148004();
+    UpdateTrail();
 }
 
 void APickupSolid::Throw(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
 {
     APickup2::Throw(a_pUnk, a_rOffset);
-    Unk7F148100();
+    CreateTrail();
 }
 
 void APickupSolid::OnCollected()
 {
     APickup2::OnCollected();
-    Unk7F148220();
+    DestroyTrail();
 }
 
-void APickupSolid::Unk7F142F50()
+void APickupSolid::EndTrail()
 {
-    Unk7F148220();
+    DestroyTrail();
 }
 
-void APickupSolid::Unk7F147E90()
+void APickupSolid::StartBlink()
 {
     TUnk8019599CEntry *pUnk2C = TUnk8019599C::ms_pSingleton->m_pUnk2C;
     TINT iUnk184 = 1;
@@ -104,7 +104,7 @@ void APickupSolid::Unk7F147E90()
     m_fUnk194 = 0.1f;
 }
 
-void APickupSolid::Unk7F147EC4(TFLOAT a_fDeltaTime)
+void APickupSolid::UpdateBlink(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk198 > 0) {
         m_fUnk194 -= a_fDeltaTime;
@@ -131,7 +131,7 @@ void APickupSolid::Unk7F147EC4(TFLOAT a_fDeltaTime)
     }
 }
 
-void APickupSolid::Unk7F148004()
+void APickupSolid::UpdateTrail()
 {
     if (m_pUnk180 == TNULL)
         return;
@@ -145,7 +145,7 @@ void APickupSolid::Unk7F148004()
     m_pUnk180->m_vUnk90 = oTransform.AsBasisVector4(BASISVECTOR_RIGHT);
 }
 
-void APickupSolid::Unk7F148100()
+void APickupSolid::CreateTrail()
 {
     TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D3C0("interp_ribbon_particles", TFALSE);
     if (pEffect == TNULL)
@@ -164,10 +164,10 @@ void APickupSolid::Unk7F148100()
     pEffect->m_uUnk76 = 5;
     pEffect->m_uUnk7C = 0xF4E92BFF;
     m_pUnk180 = pEffect;
-    Unk7F148004();
+    UpdateTrail();
 }
 
-void APickupSolid::Unk7F148220()
+void APickupSolid::DestroyTrail()
 {
     if (m_pUnk180 != TNULL) {
         m_pUnk180->Unk7F229B44();

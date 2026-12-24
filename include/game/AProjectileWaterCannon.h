@@ -26,8 +26,8 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
-    void Unk7F189BE0(const TVector4 &a_rPosition);
-    void Unk7F18A24C(TFLOAT a_fDeltaTime);
+    void HitPlayersNearby(const TVector4 &a_rPosition);
+    void UpdateSplash(TFLOAT a_fDeltaTime);
 
     TINT m_iUnk40;          // 0x40: stored as an integer zero
     AParticleSystemGeneric *m_pUnk44; // 0x44: the particle effect

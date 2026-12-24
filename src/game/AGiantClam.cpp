@@ -226,7 +226,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
                     pPlayer->ReleaseBomb(0);
                     pBomb->HandleMessage(static_cast<TObject *>(this), 0x52, &m_vTranslation);
                     if (pBomb->IsA(&APropBomb::ms_oClass))
-                        pBomb->Unk7F1274CC();
+                        pBomb->StartExplosion();
                 }
                 m_pUnk430->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
             }
@@ -236,7 +236,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
         }
         if (m_pUnk430->IsA(&APlayerEntity::ms_oClass) && static_cast<APlayerEntity *>(m_pUnk430)->IsShieldUp()) {
             APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pUnk430);
-            pPlayer->GetShield()->Unk7F1ECBF8();
+            pPlayer->GetShield()->Lower();
             pPlayer->SetShielding(0);
             pPlayer->SetState(2, s_fNegOne);
         }

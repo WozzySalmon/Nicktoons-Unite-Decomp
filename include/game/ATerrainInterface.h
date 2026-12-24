@@ -17,7 +17,7 @@ public:
     TUnk7F05F25C *m_pModel; // 0x4
 };
 
-// The default skin colour is a function-local static in Unk7F045D98.
+// The default skin colour is a function-local static in PreRenderCallback.
 
 // The descriptor passed to fn_7F046124: either an array of names, or a
 // T2DynamicVector<TString8> of names.
@@ -76,12 +76,12 @@ public:
     static TSTRIPPED const TCHAR *UnkStripped1();
     static TSTRIPPED const TCHAR *UnkStripped2();
 
-    ATerrainSection *Unk7F045F84(const TCHAR *a_szName);
-    void Unk7F046080(T2GenericSList::Node *a_pNode);
-    void Unk7F046124(TUnk7F04616C *a_pArg);
-    void Unk7F0465F0(T2GenericSList::Node *a_pNode);
-    ATerrainSection *Unk7F046684(TUnk7F0674F8 *a_pEntity, const TCHAR *a_szName);
-    void Unk7F046804();
+    ATerrainSection *AddModel(const TCHAR *a_szName);
+    void RemoveSection(T2GenericSList::Node *a_pNode);
+    void LoadSections(TUnk7F04616C *a_pArg);
+    void RemoveModel(T2GenericSList::Node *a_pNode);
+    ATerrainSection *CreateSection(TUnk7F0674F8 *a_pEntity, const TCHAR *a_szName);
+    void UpdateSections();
 
     TBOOL m_bUnk30;                // 0x30
     TUnk800AEA30 m_oAllocator34;   // 0x34: vtable at 0x34, memory block at 0x38

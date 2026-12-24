@@ -57,16 +57,16 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     m_pChin = Unk7F18AF44(&lbl_80197284);
     m_pChin->GetModelRef()->Unk7F05D0AC();
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
-    m_iFingerBone = oChin->Unk7F05C1C0(TString8("c_chin_finger02", 0));
+    m_iFingerBone = oChin->GetBone(TString8("c_chin_finger02", 0));
     m_pUnk44 = new TUnk7F069724();
     m_pShot = new TUnk7F1E6BEC(TNULL, 0x15, &lbl_80197100, &lbl_80196F48, -0xB1, 1.0f);
     for (TINT i = 0; i < 4; i++) {
         m_aTrails[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_ttchintrail", 0));
         if (m_aTrails[i]) {
-            m_aTrails[i]->Unk7F05C808();
+            m_aTrails[i]->SetBlendModeAlpha();
             m_aTrails[i]->Unk7F05CD80(0);
-            m_aTrails[i]->Unk7F05C5A0(1.0f);
-            m_aTrails[i]->Unk7F05C010(0);
+            m_aTrails[i]->SetOpacity(1.0f);
+            m_aTrails[i]->SetVisible(0);
         }
         m_afTrailTimes[i] = 0.0f;
     }
@@ -75,7 +75,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
 void AWeaponCleftBoyWonder::Unk64(void *a_pUnk)
 {
     m_pShot->Unk7F1E6A30((TINT)a_pUnk);
-    m_pChin->GetModelRef()->Unk7F05D948(ANTWorldEntity::UpdateAttachmentsCallback, a_pUnk);
+    m_pChin->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, a_pUnk);
     m_pEntity = a_pUnk;
 }
 
@@ -139,7 +139,7 @@ void AWeaponCleftBoyWonder::Unk68(TINT a_iUnk)
     if (a_iUnk == 0) {
         for (TINT i = 0; i < 4; i++) {
             if (m_aTrails[i])
-                m_aTrails[i]->Unk7F05C010(0);
+                m_aTrails[i]->SetVisible(0);
             m_afTrailTimes[i] = 0.0f;
         }
     }
@@ -167,8 +167,8 @@ void AWeaponCleftBoyWonder::Unk7F18E018(TINT a_iIndex)
     }
     m_afTrailTimes[a_iIndex] = fTime + 0.4f;
     if (m_aTrails[a_iIndex]) {
-        m_aTrails[a_iIndex]->Unk7F05C010(0);
-        m_aTrails[a_iIndex]->Unk7F05C5A0(1.0f);
+        m_aTrails[a_iIndex]->SetVisible(0);
+        m_aTrails[a_iIndex]->SetOpacity(1.0f);
         Unk7F18E2FC(a_iIndex);
     }
 }
@@ -181,10 +181,10 @@ void AWeaponCleftBoyWonder::Unk7F18E0E4(TFLOAT a_fDeltaTime)
             TFLOAT fTime = m_afTrailTimes[i] - a_fDeltaTime;
             m_afTrailTimes[i] = fTime;
             if (fTime <= 0.0f) {
-                m_aTrails[i]->Unk7F05C010(0);
+                m_aTrails[i]->SetVisible(0);
                 m_afTrailTimes[i] = 0.0f;
             } else if (fTime <= 0.4f) {
-                m_aTrails[i]->Unk7F05C5A0(fTime * 2.5f);
+                m_aTrails[i]->SetOpacity(fTime * 2.5f);
                 TVector4 vPos = vCentre;
                 switch (i) {
                 case 1:
@@ -205,10 +205,10 @@ void AWeaponCleftBoyWonder::Unk7F18E0E4(TFLOAT a_fDeltaTime)
                     break;
                 }
                 }
-                m_aTrails[i]->Unk7F05BEC0(vPos);
-                m_aTrails[i]->Unk7F05C010(1);
+                m_aTrails[i]->SetPosition(vPos);
+                m_aTrails[i]->SetVisible(1);
             } else {
-                m_aTrails[i]->Unk7F05C010(0);
+                m_aTrails[i]->SetVisible(0);
             }
         }
     }
@@ -245,7 +245,7 @@ void AWeaponCleftBoyWonder::Unk7F18E2FC(TINT a_iIndex)
         }
         }
         oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) = vPos;
-        m_aTrails[a_iIndex]->Unk7F05BBDC(oMatrix);
+        m_aTrails[a_iIndex]->SetMatrix(oMatrix);
     }
 }
 
@@ -253,7 +253,7 @@ void AWeaponCleftBoyWonder::Unk7F18E538()
 {
     TMatrix44 oBone;
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
-    oChin->Unk7F05C25C(m_iFingerBone, oBone);
+    oChin->GetBoneMatrix(m_iFingerBone, oBone);
     TVector4 vStart = oBone.GetTranslation();
     TVector4 vDirection = static_cast<ANTWorldEntity *>(m_pEntity)->GetFacing();
     ANTWorldEntity *pTarget = static_cast<ANTCharEntity *>(m_pEntity)->m_pUnk16C;
@@ -278,7 +278,7 @@ void AWeaponCleftBoyWonder::Unk7F18E538()
             fRange = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk14;
         else
             fRange = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk18;
-        ((AProjectileCleft *)pShot)->Unk7F17AD10(fRange / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE8, m_pEntity);
+        ((AProjectileCleft *)pShot)->SetUp(fRange / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE8, m_pEntity);
         Unk7F18E018(3);
         Unk7F18B8E0(1, 2, 4);
     }

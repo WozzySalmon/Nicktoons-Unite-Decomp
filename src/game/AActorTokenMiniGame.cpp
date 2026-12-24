@@ -106,7 +106,7 @@ void AActorTokenMiniGame::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == 1) {
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() == 1) {
         if (m_iUnk30 != 3)
             PlayIdleAnimation();
     } else {

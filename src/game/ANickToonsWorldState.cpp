@@ -54,7 +54,7 @@ extern TINT lbl_80195DE4;
 void *Unk7F01A1A0(void) __asm__("__12TUnk801959B8");
 // TUnk7F01CC28's constructor (game/ACamera.cpp).
 void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
-void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("Unk7F03E060__13ASoundManagerRC9TPString8i");
+void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("PauseCategory__13ASoundManagerRC9TPString8i");
 // The message box's Unk7F218080 (game/TUnk7F215A70.cpp). Its header can't be
 // included here: game/ACamera.h still has a stand-in of TUnk7F038C88.
 void Unk7F218080(TUnk7F215A70 *a_pMessageBox, T2GUIElement *a_pElement)
@@ -124,7 +124,7 @@ void ANickToonsWorldState::OnDeactivate()
             bLeaving = TFALSE;
         if (bLeaving) {
             TUnk80195710::ms_pSingleton->m_iUnk44 = 0;
-            ASoundManager::ms_pSingleton->Unk7F03E060(
+            ASoundManager::ms_pSingleton->PauseCategory(
                 TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", TNULL), 1);
         } else if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
             for (TUINT i = 0; i <= 3; i++) {
@@ -157,7 +157,7 @@ void ANickToonsWorldState::OnInsertion()
 {
     g_oTheApp.SetUnk74(1);
     m_pUnk64 = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pUnk58);
-    TUnk80195F00::ms_pSingleton->Unk7F23B15C();
+    TUnk80195F00::ms_pSingleton->FindActors();
     Unk7F0710C4(m_pUnk64, TUnk80195D14::ms_pSingleton->GetPlayer(0));
     Unk7F070F60(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
     Unk7F06EFF8();
@@ -209,7 +209,7 @@ void ANickToonsWorldState::OnRemoval()
 
 void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
 {
-    ASoundManager::ms_pSingleton->Unk7F03E060(
+    ASoundManager::ms_pSingleton->PauseCategory(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", TNULL), 0);
     TUnk80195710::ms_pSingleton->m_iUnk44 = 1;
     AGameState::OnResume(a_pPreviousState);

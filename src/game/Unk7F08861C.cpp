@@ -54,7 +54,7 @@ void TUnk7F08861C::Unk7F0887D8()
     typedef T2DynamicVector<TUnk7F08861CEntry> Vector;
     TVector4 vPosition = GetOwner()->m_vTranslation;
     TINT iMode;
-    if (((ANTCharEntity *)GetOwner())->IsPlayerControlled() && !ASSeqController::ms_pSingleton->Unk7F23AC40())
+    if (((ANTCharEntity *)GetOwner())->IsPlayerControlled() && !ASSeqController::ms_pSingleton->IsPlaying())
         iMode = Unk5();
     else
         iMode = 0;

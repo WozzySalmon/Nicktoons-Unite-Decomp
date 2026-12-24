@@ -189,21 +189,21 @@ void AAbilityPod::Unk7F11EE58()
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
     }
-    m_pModel1C8->Unk7F05C010(1);
-    m_pModel1C8->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pModel1C8->SetVisible(1);
+    m_pModel1C8->SetMatrix(TMatrix44::IDENTITY);
     m_pModel1C8->m_uiUnk14 |= 0x10;
-    m_pModel1C8->Unk7F05C808();
-    m_pModel1C4->Unk7F05C808();
-    m_pModel1C4->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_pModel1C4->Unk7F05C010(1);
+    m_pModel1C8->SetBlendModeAlpha();
+    m_pModel1C4->SetBlendModeAlpha();
+    m_pModel1C4->SetMatrix(TMatrix44::IDENTITY);
+    m_pModel1C4->SetVisible(1);
     m_pModel1C4->Unk7F05CEC8(0, 0);
-    m_pModel1C0->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_pModel1C0->Unk7F05C808();
-    m_pModel1C0->Unk7F05C010(0);
-    m_pAnim1BC->GetModelRef()->Unk7F05C808();
-    m_pAnim1BC->GetModelRef()->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pModel1C0->SetMatrix(TMatrix44::IDENTITY);
+    m_pModel1C0->SetBlendModeAlpha();
+    m_pModel1C0->SetVisible(0);
+    m_pAnim1BC->GetModelRef()->SetBlendModeAlpha();
+    m_pAnim1BC->GetModelRef()->SetMatrix(TMatrix44::IDENTITY);
     m_pAnim1BC->GetModelRef()->Unk7F05CD80(1);
-    m_pAnim1BC->GetModelRef()->Unk7F05CBEC();
+    m_pAnim1BC->GetModelRef()->SetBlendModeByClass();
     Unk7F11FAC4(&s_strAnimLoop.m_oString, m_pAnim1BC, 1);
     TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
     m_oUnk1D0.Unk7F1E1F4C((TINT)(vColour.x * 255.0f) << 24 | (TINT)(vColour.y * 255.0f) << 16 |
@@ -220,7 +220,7 @@ void AAbilityPod::Unk7F11FAC4(TPString8 *a_pName, AAnimatableObject *a_pAnim, TI
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = a_iUnk;
 
-    pAnimation->Create(a_pName, a_pAnim->GetModelRef()->Unk7F05BBAC(), oVec);
+    pAnimation->Create(a_pName, a_pAnim->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(pAnimation);
 }
 
@@ -250,7 +250,7 @@ void AAbilityPod::Unk7F11FD24(TINT a_iState)
             if (iOld == 0) {
                 m_pAnimD0->PlayAnimation(s_strAnimOpen.m_oString);
                 m_oUnk1D0.Unk7F1E1FB8();
-                m_pModel1C8->Unk7F05C010(0);
+                m_pModel1C8->SetVisible(0);
                 m_iUnk1B0 = iOld;
             } else {
                 m_pAnim1BC->SetVisible(0);
@@ -352,24 +352,24 @@ void AAbilityPod::PostCreate()
     v.y -= 0.006f;
     m_oUnk1D0.Unk7F1E1F70(v);
     v.y -= 0.13f;
-    m_pAnim1BC->GetModelRef()->Unk7F05BEC0(v);
-    m_pModel1C0->Unk7F05BEC0(v);
-    TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(*s_strAbilityTop.m_oString);
+    m_pAnim1BC->GetModelRef()->SetPosition(v);
+    m_pModel1C0->SetPosition(v);
+    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
     TMatrix44 m;
-    m_pAnimD0->GetModelRef()->Unk7F05C25C(iBone, m);
+    m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, m);
     m.RotateX(-lbl_801984CC);
-    m_pModel1C4->Unk7F05BBDC(m);
-    m_pModel1C8->Unk7F05BBDC(m);
+    m_pModel1C4->SetMatrix(m);
+    m_pModel1C8->SetMatrix(m);
     AWorldPropAnimated::PostCreate();
 }
 
 void AAbilityPod::PreRenderUpdate()
 {
-    m_pModel1C8->Unk7F05D8B4();
+    m_pModel1C8->UpdateBillboard();
     TMatrix44 m;
-    m_pModel1C8->Unk7F05BDBC(m);
+    m_pModel1C8->GetMatrix(m);
     m.RotateY(-lbl_801984CC);
-    m_pModel1C8->Unk7F05BBDC(m);
+    m_pModel1C8->SetMatrix(m);
     AWorldPropAnimated::PreRenderUpdate();
 }
 
@@ -382,30 +382,30 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
         m_fUnk18C += a_fDeltaTime;
         m_fUnk198 += a_fDeltaTime;
 
-        TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(*s_strAbilityTop.m_oString);
+        TINT iBone = m_pAnimD0->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
         TMatrix44 mBone;
-        m_pAnimD0->GetModelRef()->Unk7F05C25C(iBone, mBone);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, mBone);
         mBone.RotateX(-lbl_801984CC);
-        m_pModel1C4->Unk7F05BBDC(mBone);
+        m_pModel1C4->SetMatrix(mBone);
 
         TVector4 vDiff = mBone.GetTranslation();
         vDiff -= m_vUnk1A0;
 
         if (m_pModel1C8->m_uiUnk14 & 1) {
             mBone.Translate(0.0f, -((sinf(m_fUnk198) + 1.0f) * 0.1875f + -0.1f), 0.0f);
-            m_pModel1C8->Unk7F05BBDC(mBone);
-            m_pModel1C8->Unk7F05C5A0((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f + 0.5f);
+            m_pModel1C8->SetMatrix(mBone);
+            m_pModel1C8->SetOpacity((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f + 0.5f);
         }
 
-        m_pModel1C4->Unk7F05CFAC(m_oUnk268.GetUnk0(), 0, m_oUnk268.GetUnk4(), 0);
+        m_pModel1C4->SetFXMeshValues(m_oUnk268.GetUnk0(), 0, m_oUnk268.GetUnk4(), 0);
 
         switch (m_iUnk170) {
         case 1:
             if (vDiff.y > -1.9896696f && vDiff.y < -0.13831878f && m_iUnk188 == 0) {
-                m_pModel1C0->Unk7F05C010(1);
+                m_pModel1C0->SetVisible(1);
                 TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
                 m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
-                m_pModel1C4->Unk7F05C5A0(1.0f - fScale);
+                m_pModel1C4->SetOpacity(1.0f - fScale);
                 TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
                 m_oUnk1D0.Unk7F1E1F4C(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
             }
@@ -423,7 +423,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
             else if (m_iUnk188 == 1 && !Unk7F121040())
                 Unk7F11FD24(0);
 
-            m_pModel1C0->Unk7F05CFAC(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
+            m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
             break;
         case 2:
             if (!m_pPlayer194->IsPlayerControlled()) {
@@ -442,7 +442,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 TUnk80195C40::ms_pSingleton->Unk7F194F78(m_iUnk174, m_iUnk190, 1);
                 Unk7F11FD24(1);
             }
-            m_pModel1C0->Unk7F05CFAC(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
+            m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
             break;
         case 0:
             if (vDiff.y < -0.13831878f && vDiff.y >= -1.9896696f) {
@@ -450,12 +450,12 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
                 TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
                 m_oUnk1D0.Unk7F1E1F4C(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
-                m_pModel1C0->Unk7F05CFAC(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
+                m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
                 if (m_iUnk188 == 0)
-                    m_pModel1C4->Unk7F05C5A0(1.0f - fScale);
+                    m_pModel1C4->SetOpacity(1.0f - fScale);
             } else {
-                m_pModel1C8->Unk7F05C010(m_iUnk188 ^ 1);
-                m_pModel1C0->Unk7F05C010(0);
+                m_pModel1C8->SetVisible(m_iUnk188 ^ 1);
+                m_pModel1C0->SetVisible(0);
                 m_oUnk1D0.Unk7F1E201C();
             }
 

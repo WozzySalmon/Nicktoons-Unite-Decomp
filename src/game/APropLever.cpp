@@ -68,17 +68,17 @@ void APropLever::ProcessParams(AEntityParams *a_pProperties)
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
         oRef->Unk7F05CB24();
     }
-    Unk7F15686C();
+    CreateAnimations();
 }
 
-void APropLever::Unk7F15686C()
+void APropLever::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    if (m_pUnk190->Create(&s_strPulled.m_oString, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
+    if (m_pUnk190->Create(&s_strPulled.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk190);
     } else {
         if (m_pUnk190)

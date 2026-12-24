@@ -167,7 +167,7 @@ public:
     void ResetTracks();
     void DeactivateActors();
     TBOOL ActivateActors();
-    TINT Unk7F2391D0(TINT a_iActor);
+    TINT TakeActor(TINT a_iActor);
     void Unk7F239244(TINT a_iUnk);
     const TCHAR *GetName() const;
     void OnFinished();
@@ -183,25 +183,25 @@ public:
     void Unk7F239364(TINT a_iTrack);
     void Unk7F2393D0(TINT a_iTrack);
     void StartVoice(TINT a_iTrack);
-    void Unk7F239590(TINT a_iTrack);
+    void ShowMessage(TINT a_iTrack);
     void StartFade(TINT a_iTrack);
     void StartActorFlag(TINT a_iTrack);
     void Unk7F2396B8(TINT a_iUnk);
     void StartCommand(TINT a_iTrack);
     void StartEnd(TINT a_iUnk);
-    void Unk7F2399A0(TINT a_iTrack);
+    void ShowSubtitle(TINT a_iTrack);
     TBOOL Unk7F239AB4(TINT a_iTrack, TFLOAT a_fDeltaTime);
     TBOOL UpdateReturnTrue(TINT a_iUnk, TFLOAT a_fDeltaTime);
-    TBOOL Unk7F239B40(TINT a_iUnk, TFLOAT a_fDeltaTime);
+    TBOOL IsMessageDone(TINT a_iUnk, TFLOAT a_fDeltaTime);
     TBOOL Unk7F239B8C(TINT a_iTrack, TFLOAT a_fDeltaTime);
     TBOOL Unk7F239C10(TINT a_iTrack, TFLOAT a_fDeltaTime);
     TBOOL UpdateWait(TINT a_iTrack, TFLOAT a_fDeltaTime);
-    TBOOL Unk7F239D1C(TINT a_iUnk, TFLOAT a_fDeltaTime);
+    TBOOL IsFadeDone(TINT a_iUnk, TFLOAT a_fDeltaTime);
     TBOOL UpdateVoice(TINT a_iTrack, TFLOAT a_fDeltaTime);
-    TBOOL Unk7F239DE0(TINT a_iTrack, TFLOAT a_fDeltaTime);
-    TBOOL Unk7F239E34(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL SetFlag(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL UpdateMiniGame(TINT a_iTrack, TFLOAT a_fDeltaTime);
     TBOOL UpdateReturnFalse(TINT a_iUnk, TFLOAT a_fDeltaTime);
-    TBOOL Unk7F239F24(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL UpdateSubtitle(TINT a_iTrack, TFLOAT a_fDeltaTime);
 
     TCHAR *m_szFileName;              // 0x04, TMalloc'd
     TUINT8 *m_pData;                  // 0x08, TMalloc'd

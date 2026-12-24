@@ -36,13 +36,13 @@ APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
 {
     SetMatrix(TMatrix44::IDENTITY);
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-    oModel->Unk7F05CBEC();
+    oModel->SetBlendModeByClass();
     oModel->Unk7F05CD80(1);
     CreateAnimations();
     m_refUnk15C = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_phasesoldierchargeglow", TNULL));
-    m_refUnk15C->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_refUnk15C->SetMatrix(TMatrix44::IDENTITY);
     m_refUnk15C->m_uiUnk14 |= 0x10;
-    m_refUnk15C->Unk7F05C808();
+    m_refUnk15C->SetBlendModeAlpha();
     m_refUnk15C->Unk7F05CD80(1);
     SetVisible(0);
     SetInHash(0);
@@ -69,7 +69,7 @@ void APhaseSoldierSummon::CreateAnimations()
     m_pUnk160 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk160->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pUnk160->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk160);
 }
 
@@ -156,7 +156,7 @@ void APhaseSoldierSummon::Tick(TFLOAT a_fDeltaTime)
 void APhaseSoldierSummon::SetPosition(const TVector4 &a_rcPosition)
 {
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
-    m_refUnk15C->Unk7F05BEC0(a_rcPosition);
+    m_refUnk15C->SetPosition(a_rcPosition);
     if (m_pUnk1E4)
         ((AParticle *)m_pUnk1E4)->m_vUnk20 = a_rcPosition;
     if (m_pUnk1E8)
@@ -167,22 +167,22 @@ void APhaseSoldierSummon::SetPosition(const TVector4 &a_rcPosition)
 void APhaseSoldierSummon::PreRenderUpdate()
 {
     ANTWorldEntityAnimated::PreRenderUpdate();
-    m_refUnk15C->Unk7F05D8B4();
+    m_refUnk15C->UpdateBillboard();
 }
 
 void APhaseSoldierSummon::SetVisible(TINT a_iUnk)
 {
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
-    m_refUnk15C->Unk7F05C010(a_iUnk);
+    m_refUnk15C->SetVisible(a_iUnk);
 }
 
 void APhaseSoldierSummon::SetEffectOpacity(TFLOAT a_fUnk)
 {
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C5A0(a_fUnk);
+        oModel->SetOpacity(a_fUnk);
     }
-    m_refUnk15C->Unk7F05C5A0(a_fUnk);
+    m_refUnk15C->SetOpacity(a_fUnk);
     m_oUnk170.Unk7F1E9388(a_fUnk);
 }
 

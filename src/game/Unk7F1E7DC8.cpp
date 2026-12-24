@@ -50,15 +50,15 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
         m_aoRefs[1] = pManager->Unk7F05F25C(oName);
     }
     if (m_aoRefs[0] && m_aoRefs[1]) {
-        m_aoRefs[0]->Unk7F05C010(1);
-        m_aoRefs[0]->Unk7F05CBEC();
-        m_aoRefs[0]->Unk7F05C5A0(0.0f);
+        m_aoRefs[0]->SetVisible(1);
+        m_aoRefs[0]->SetBlendModeByClass();
+        m_aoRefs[0]->SetOpacity(0.0f);
         m_aoRefs[0]->Unk7F05CEC8(0, 0);
-        m_aoRefs[0]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
-        m_aoRefs[1]->Unk7F05C010(1);
-        m_aoRefs[1]->Unk7F05CBEC();
-        m_aoRefs[1]->Unk7F05C5A0(0.0f);
-        m_aoRefs[1]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
+        m_aoRefs[0]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
+        m_aoRefs[1]->SetVisible(1);
+        m_aoRefs[1]->SetBlendModeByClass();
+        m_aoRefs[1]->SetOpacity(0.0f);
+        m_aoRefs[1]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
         TFLOAT fDistance = 5.0f;
         TVector4 vHit;
@@ -78,15 +78,15 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
                 mtx.GetBasisVector4(BASISVECTOR_UP, vOld);
                 mtx.SetBasisVector4(BASISVECTOR_UP, vNeg);
                 mtx.SetBasisVector4(BASISVECTOR_FORWARD, vOld);
-                m_aoRefs[0]->Unk7F05BBDC(mtx);
-                m_aoRefs[1]->Unk7F05BBDC(mtx);
+                m_aoRefs[0]->SetMatrix(mtx);
+                m_aoRefs[1]->SetMatrix(mtx);
             } else {
-                m_aoRefs[0]->Unk7F05C010(0);
-                m_aoRefs[1]->Unk7F05C010(0);
+                m_aoRefs[0]->SetVisible(0);
+                m_aoRefs[1]->SetVisible(0);
             }
         } else {
-            m_aoRefs[0]->Unk7F05C010(0);
-            m_aoRefs[1]->Unk7F05C010(0);
+            m_aoRefs[0]->SetVisible(0);
+            m_aoRefs[1]->SetVisible(0);
         }
     }
     m_fUnk08 = 0.0f;
@@ -112,8 +112,8 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
         fAlpha = fTime + fTime;
     else
         fAlpha = 1.0f - (fTime - 0.5f) * 0.6666667f;
-    m_aoRefs[0]->Unk7F05C5A0(fAlpha);
-    m_aoRefs[1]->Unk7F05C5A0(fAlpha);
+    m_aoRefs[0]->SetOpacity(fAlpha);
+    m_aoRefs[1]->SetOpacity(fAlpha);
     m_fUnk10 = m_fUnk0C * a_fDeltaTime + m_fUnk10;
     SetModelUnk20(m_aoRefs[0], m_fUnk10);
     SetModelUnk20(m_aoRefs[1], m_fUnk10);
@@ -122,7 +122,7 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
         fValue = 0.0f;
     m_oUnk14.Set(fValue, 0.0f);
     m_oUnk14.Unk7F1F6ED4(a_fDeltaTime);
-    m_aoRefs[0]->Unk7F05CFAC(s_oUnk7F1E8978.m_fUnk0, 0, s_oUnk7F1E8978.m_fUnk4, 0);
+    m_aoRefs[0]->SetFXMeshValues(s_oUnk7F1E8978.m_fUnk0, 0, s_oUnk7F1E8978.m_fUnk4, 0);
 
     TFLOAT fRadius = m_fUnk10 * 2.4974401f;
     TFLOAT fMin;
@@ -139,7 +139,7 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
         if (fRadius < fDist || fMin > fDist)
             continue;
         AShield *pShield = pPlayer->GetShield();
-        if (pShield->Unk7F1ED4DC()) {
+        if (pShield->IsUp()) {
             if (pShield->Unk7F1ED4D4() == 0) {
                 TVector4 vShield = pShield->m_vTranslation;
                 TVector4 vDir = m_vUnk30;

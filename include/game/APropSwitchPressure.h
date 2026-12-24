@@ -18,7 +18,7 @@ public:
     APropSwitchPressure();
     virtual ~APropSwitchPressure();
 
-    void Unk7F1577D8(const TPString8 &a_rName);
+    void PlayAnimationFromSamePoint(const TPString8 &a_rName);
 
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11

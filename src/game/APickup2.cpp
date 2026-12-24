@@ -47,8 +47,8 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     TUnk80195870::ms_pSingleton->Unk7F059F60(&a_rName, pUnk);
 
     if (a_iUnk != 0)
-        pUnk->m_pUnk2C->Unk7F05C808();
-    if (pUnk->m_pUnk2C->Unk7F05C5C4() != TFALSE)
+        pUnk->m_pUnk2C->SetBlendModeAlpha();
+    if (pUnk->m_pUnk2C->HasFXMaterial() != TFALSE)
         pUnk->m_pUnk2C->Unk7F05CD80(1);
 
     AWorldPropStatic::SetMatrix(TMatrix44::IDENTITY);
@@ -183,7 +183,7 @@ void APickup2::OnCollected()
     if (m_uiUnk15C == 0xFFFFFFFF)
         Unk7F142E34(1);
     else
-        TUnk80195730::ms_pSingleton->Unk7F03CBE8(m_uiUnk15C);
+        TUnk80195730::ms_pSingleton->PlayCue(m_uiUnk15C);
 
     pBase = static_cast<ATriggerUtil *>(this);
     if (pBase->GetFirstTarget() != TNULL) {
@@ -232,7 +232,7 @@ void APickup2::UpdateFall(TFLOAT a_fDeltaTime)
     if (pHit != TNULL) {
         if (m_vUnk120.Magnitude() <= 1.5f) {
             m_vUnk120 = TVector4::VEC_ZERO;
-            Unk7F142F50();
+            EndTrail();
             m_iUnk130 = 0;
         } else {
             TFLOAT fDot = m_vUnk120.DotProduct3(vResult);

@@ -122,7 +122,7 @@ TBOOL TRenderInterface::Update(TFLOAT a_fDeltaTime)
 TBOOL TRenderInterface::BeginScene()
 {
     m_uiFrameCount += 1;
-    m_oMatrixStack.Unk7F055528();
+    m_oMatrixStack.Reset();
     m_oMatrixStack.Top().Identity();
     return TTRUE;
 }

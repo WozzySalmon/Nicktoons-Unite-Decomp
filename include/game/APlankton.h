@@ -29,7 +29,7 @@ public:
 
     // In this class's unit; ignores its receiver and reads a float from
     // lbl_80195B1C's object (APlanktonSchedule calls it on the boss).
-    TFLOAT Unk7F1074C4() const;
+    TFLOAT GetMinionTime() const;
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
@@ -56,21 +56,21 @@ public:
     virtual TFLOAT Unk7F0C3D00(); // slot 179
     virtual TINT Unk180(TObject &a_rObject, TVector4 *a_pPosition); // slot 180
 
-    void Unk7F106ED4();
-    TINT Unk7F1072A0();
-    TINT Unk7F107A98();
+    void StopBeams();
+    TINT ChooseDestination();
+    TINT UpdateMoveState();
     void Unk7F1080C8();
-    TINT Unk7F108260(TFLOAT a_fDeltaTime);
-    TINT Unk7F108378();
-    void Unk7F10886C();
-    void Unk7F1088F8();
-    void Unk7F108B70();
-    void Unk7F108DEC(TFLOAT a_fDeltaTime);
-    void Unk7F1090B8();
-    void Unk7F1090DC();
-    void Unk7F109158(TFLOAT a_fDeltaTime);
-    void Unk7F109378();
-    TINT Unk7F109538();
+    TINT MoveToDestination(TFLOAT a_fDeltaTime);
+    TINT HasArrived();
+    void OnSlamLanded();
+    void StartEyeBeams();
+    void FirePulseGrenades();
+    void UpdateGrenadeThrow(TFLOAT a_fDeltaTime);
+    void ResetGrenadeThrow();
+    void StartMinions();
+    void UpdateMinionSpawning(TFLOAT a_fDeltaTime);
+    void FireBeam();
+    TINT GetNumMinions();
 
     TINT m_iUnk410;                 // 0x410: "ch_l_locator"
     TINT m_iUnk414;                 // 0x414: "ch_r_locator"

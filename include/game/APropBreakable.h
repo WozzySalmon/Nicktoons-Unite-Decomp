@@ -62,8 +62,8 @@ public:
     virtual void Unk95(); // slot 95
     virtual void Unk96(); // slot 96
 
-    void Unk7F161004();
-    void Unk7F160F98(ANTWorldEntity *a_pEntity, TINT a_iUnk);
+    void DropPickup();
+    void HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk);
 
     // The "" after "bad_alloc" and the trailing zero float come from inline
     // members the original linker removed.

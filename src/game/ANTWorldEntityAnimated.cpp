@@ -26,7 +26,7 @@
 
 // The model instance's world position (fn_7F05BF24; AModelInstance.h
 // declares it without the output vector).
-extern void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
 
 // The default parameters of a named animation (game/TUnk7F022F6C.h).
 extern TUnk7F023748 lbl_800E8B40;
@@ -140,21 +140,21 @@ void ANTWorldEntityAnimated::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     ANTWorldEntity::SetMatrix(a_rcTransform);
     if (m_pAnimD0)
-        m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
+        m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
 }
 
 void ANTWorldEntityAnimated::SetPosition(const TVector4 &a_rcPosition)
 {
     ANTWorldEntity::SetPosition(a_rcPosition);
     if (m_pAnimD0)
-        m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
+        m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
 }
 
 void ANTWorldEntityAnimated::SetFacingDirection(const TVector4 &a_rcDirection)
 {
     ANTWorldEntity::SetFacing(a_rcDirection, TVector4::VEC_NEGY);
     if (m_pAnimD0)
-        m_pAnimD0->GetModelRef()->Unk7F05BF78(a_rcDirection);
+        m_pAnimD0->GetModelRef()->SetDirection(a_rcDirection);
 }
 
 void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
@@ -184,7 +184,7 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
         a_pProperties->Unk7F069C10(oParams.m_oVec.w, "Speed");
         if (oParams.m_oVec.w < 0.0f)
             oParams.m_oVec.w = 1.0f;
-        if (m_pUnkE8->Create(&m_strUnkEC, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oParams)) {
+        if (m_pUnkE8->Create(&m_strUnkEC, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams)) {
             pSet->AddAnimation(m_pUnkE8);
             TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
             m_pAnimD0->PlayAnimation(m_strUnkEC);
@@ -207,7 +207,7 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     }
     TVector4 vCentre;
     AModelInstance *pModel = m_pAnimD0->GetModelRef();
-    Unk7F05BF24(pModel, vCentre);
+    GetModelPosition(pModel, vCentre);
     TBOOL bVisible = TTRUE;
     TUnk7F2A7624 *pTransform = pModel->m_pUnk04;
     // The model's bounding sphere, turned from the file's z-up axes.
@@ -234,7 +234,7 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     else
         SetUnkCC(2);
 
-    pModel->Unk7F05C0D0(bVisible);
+    pModel->SetCulled(bVisible);
     TUINT32 uiShown = 0;
     if (pModel->m_uiUnk14 & 1)
         uiShown = (pModel->m_uiUnk14 >> 1) & 1;
@@ -285,7 +285,7 @@ TBOOL ANTWorldEntityAnimated::Unk5(TINT a_iEvent, void *a_pEvent)
         }
         if (!bFound) {
             pSet->RemoveAnimation(m_pUnkF8);
-            m_pUnkF8->Create(&strName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), lbl_800E8B40);
+            m_pUnkF8->Create(&strName, m_pAnimD0->GetModelRef()->GetSkeleton(), lbl_800E8B40);
             m_pUnkF8->m_iUnk14 = pAnim->m_iLoops == -1;
             pSet->AddAnimation(m_pUnkF8);
         }
@@ -365,7 +365,7 @@ TBOOL ANTWorldEntityAnimated::UpdateSequenceAnimation(void *a_pEvent)
 
 TBOOL ANTWorldEntityAnimated::AttachEntity(const TCHAR *a_szBone, ANTWorldEntity *a_pEntity)
 {
-    TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8(a_szBone));
+    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(TString8(a_szBone));
     if (m_iNumAttachments > 1 || iBone == -1 || a_pEntity == TNULL)
         return TFALSE;
     for (TINT i = 0; i < 2; i++) {
@@ -397,7 +397,7 @@ void ANTWorldEntityAnimated::MoveAttachments()
         for (TINT i = 0; i < 2; i++) {
             if (m_aAttachments[i].m_pEntity) {
                 TMatrix44 mBone;
-                m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aAttachments[i].m_iBone, mBone);
+                m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aAttachments[i].m_iBone, mBone);
                 mBone.Unk7F293218(-g_fHalfPi);
                 mBone.Unk7F2932B8(g_fPi);
                 m_aAttachments[i].m_pEntity->SetMatrix(mBone);
@@ -408,7 +408,7 @@ void ANTWorldEntityAnimated::MoveAttachments()
         for (TINT j = 0; j < 5; j++) {
             if (m_aParticles[j].m_pSystem) {
                 TMatrix44 mBone;
-                m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aParticles[j].m_iBone, mBone);
+                m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aParticles[j].m_iBone, mBone);
                 TVector4 vPosition = mBone.GetTranslation();
                 TVector4 vDirection = mBone.AsBasisVector4(BASISVECTOR_UP);
                 m_aParticles[j].m_pSystem->SetPosition(vPosition);
@@ -428,7 +428,7 @@ TBOOL ANTWorldEntityAnimated::StartParticleEffect(const TCHAR *a_szName, const T
     if (m_iNumParticles > 4)
         return TFALSE;
     AModelInstance *pModel = m_pAnimD0->GetModelRef();
-    TINT iBone = pModel->Unk7F05BBC0()->GetBoneID(a_szBone);
+    TINT iBone = pModel->GetSkeletonInstance()->GetBoneID(a_szBone);
     TVector4 vPosition;
     TVector4 vDirection;
     if (iBone == -1) {
@@ -437,7 +437,7 @@ TBOOL ANTWorldEntityAnimated::StartParticleEffect(const TCHAR *a_szName, const T
         vDirection = mTransform.AsBasisVector3(BASISVECTOR_UP);
     } else {
         TMatrix44 mBone;
-        pModel->Unk7F05C25C(iBone, mBone);
+        pModel->GetBoneMatrix(iBone, mBone);
         mBone.GetTranslation(vPosition);
         mBone.GetBasisVector4(BASISVECTOR_UP, vDirection);
     }
@@ -476,14 +476,14 @@ void ANTWorldEntityAnimated::StopParticleEffect(const TCHAR *a_szName)
 void ANTWorldEntityAnimated::SetOpacity(TFLOAT a_fUnk)
 {
     if (m_pAnimD0)
-        m_pAnimD0->GetModelRef()->Unk7F05C5A0(a_fUnk);
+        m_pAnimD0->GetModelRef()->SetOpacity(a_fUnk);
 }
 
 void ANTWorldEntityAnimated::PreRenderUpdate()
 {
     ANTWorldEntity::PreRenderUpdate();
     if (m_pAnimD0)
-        m_pAnimD0->GetModelRef()->Unk7F05D8B4();
+        m_pAnimD0->GetModelRef()->UpdateBillboard();
 }
 
 void ANTWorldEntityAnimated::ConnectModelEvents()

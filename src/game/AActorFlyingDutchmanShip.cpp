@@ -33,12 +33,12 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
 {
     m_strUnk8 = "dutchman_ship";
 
-    m_iUnk150 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_ship"));
-    m_iUnk154 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("locator_anchor"));
-    m_iUnk158 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("locator01"));
-    m_iUnk15C = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("locator02"));
-    m_iUnk160 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("locator03"));
-    m_iUnk164 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("locator04"));
+    m_iUnk150 = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_ship"));
+    m_iUnk154 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator_anchor"));
+    m_iUnk158 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator01"));
+    m_iUnk15C = m_pAnimD0->GetModelRef()->GetBone(TString8("locator02"));
+    m_iUnk160 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator03"));
+    m_iUnk164 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator04"));
 
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
     void *pFound = pManager->Unk7F021938(&s_strDMAnchor.m_oString);
@@ -57,13 +57,13 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
         m_pUnk170 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, (TINT)this, 0);
 
     pSet->RemoveAnimation(m_pUnk178);
-    m_pUnk178->Create(&s_strL6CS2.m_oString, m_pUnk16C->GetModelRef()->Unk7F05BBAC(), lbl_800E8B40);
+    m_pUnk178->Create(&s_strL6CS2.m_oString, m_pUnk16C->GetModelRef()->GetSkeleton(), lbl_800E8B40);
     pSet->AddAnimation(m_pUnk178);
 
     m_pUnk16C->SetVisible(0);
     m_pUnk170->SetVisible(0);
 
-    m_pAnimD0->GetModelRef()->Unk7F05D948(&ANTWorldEntity::UpdateAttachmentsCallback, this);
+    m_pAnimD0->GetModelRef()->SetCallback(&ANTWorldEntity::UpdateAttachmentsCallback, this);
 
     m_pUnk168 = ANTWorldEntity::FindEntity(s_strFDutchman.m_oString);
     m_pUnk174 = ANTWorldEntity::FindEntity(s_strDutchmansShip.m_oString);
@@ -97,19 +97,19 @@ void AActorFlyingDutchmanShip::UpdateAttachments()
 
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iUnk150, mTransform);
+        oModel->GetBoneMatrix(m_iUnk150, mTransform);
     }
     mTransform.Unk7F2932B8(lbl_801984C8);
     m_pUnk174->SetMatrix(mTransform);
 
     {
         TRef<AModelInstance> oModel(m_pUnk170->GetModelRef());
-        oModel->Unk7F05BBDC(mTransform);
+        oModel->SetMatrix(mTransform);
     }
 
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iUnk158, mTransform);
+        oModel->GetBoneMatrix(m_iUnk158, mTransform);
     }
     mTransform.Unk7F293218(-lbl_801984CC);
     mTransform.Unk7F2932B8(lbl_801984C8);
@@ -117,14 +117,14 @@ void AActorFlyingDutchmanShip::UpdateAttachments()
 
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C25C(m_iUnk154, mTransform);
+        oModel->GetBoneMatrix(m_iUnk154, mTransform);
     }
     mTransform.Unk7F293218(-lbl_801984CC);
     mTransform.Unk7F2932B8(lbl_801984C8);
 
     {
         TRef<AModelInstance> oModel(m_pUnk16C->GetModelRef());
-        oModel->Unk7F05BBDC(mTransform);
+        oModel->SetMatrix(mTransform);
     }
 }
 
@@ -135,7 +135,7 @@ void AActorFlyingDutchmanShip::Tick(TFLOAT a_fDeltaTime)
     m_pUnk170->Update(a_fDeltaTime);
 
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-    oModel->Unk7F05BBC0()->UpdateState();
+    oModel->GetSkeletonInstance()->UpdateState();
 }
 
 TBOOL AActorFlyingDutchmanShip::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)

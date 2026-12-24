@@ -5,7 +5,7 @@
 class TVector4;
 
 // Collision test in game/Unk7F055EAC.cpp.
-TBOOL Unk7F056B20(TINT a_i0, const TVector4 *a_p0, const TVector4 *a_p1,
+TBOOL ConvertWorldToScreenClipped(TINT a_i0, const TVector4 *a_p0, const TVector4 *a_p1,
                   TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_7F056B20");
 
 #endif

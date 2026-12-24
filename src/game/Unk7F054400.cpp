@@ -73,7 +73,7 @@ void Unk7F054400(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
     TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
     if (g_oTheApp.m_unk78 == 0)
         pSkeleton->UpdateState();
-    a_pData->m_pModel->Unk7F05D988();
+    a_pData->m_pModel->RunCallback();
     TRenderInterface::GetSingleton()->GetCurrentContext()->m_pCurrentSkeletonInstance = pSkeleton;
 
     TModelLOD &rLOD = pModel->m_LODs[a_pInstance->m_iCurrentLOD];
@@ -140,7 +140,7 @@ void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
     TSkeletonInstance *pSkeleton = a_pInstance->m_pSkeletonInstance;
     if (g_oTheApp.m_unk78 == 0)
         pSkeleton->UpdateState();
-    a_pData->m_pModel->Unk7F05D988();
+    a_pData->m_pModel->RunCallback();
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TRenderContext *pContext = pRenderer->GetCurrentContext();
     pContext->m_pCurrentSkeletonInstance = pSkeleton;

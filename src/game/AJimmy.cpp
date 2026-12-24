@@ -152,15 +152,15 @@ AJimmy::AJimmy()
     m_pUnk54C->Unk7F18BA14(this);
     m_pUnk554 = new AWeaponQuarterBackGear;
     m_pUnk554->Unk7F18BA14(this);
-    m_iUnk540 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
-    m_iUnk544 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_head"));
+    m_iUnk540 = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iUnk544 = m_pAnimD0->GetModelRef()->GetBone(TString8("c_head"));
     m_pUnk3B0 = new TUnk7F1E6BEC(this, 0x28, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
     m_pUnk3B4 = new TUnk7F1E5D34(this, -0.6f);
     m_pUnk3A8 = new AShieldJimmy(this, 1.0f);
     AJimmy::SetWeapon(0);
     TUnk80195C40::ms_pSingleton->Unk7F19526C(0);
     AJimmy::SetVisible(1);
-    m_pAnimD0->GetModelRef()->Unk7F05D948(ANTWorldEntity::UpdateAttachmentsCallback, this);
+    m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "jimmy";
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
     m_iUnk3BC = -1;
@@ -281,23 +281,23 @@ void AJimmy::UpdateWeaponAttachments()
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05C214(m_iUnk540, oHand);
+        oModel->GetBoneLocalMatrix(m_iUnk540, oHand);
     }
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->m_pUnk04->GetLocalMatrixImp(oLocal);
     }
     oMatrix = Multiply(oLocal, oHand);
-    m_pUnk444->Unk7F18B468()->Unk7F05BBDC(oMatrix);
+    m_pUnk444->Unk7F18B468()->SetMatrix(oMatrix);
     if (m_iUnk174 == 3) {
         AModelInstance *pGoggles = m_pUnk54C->m_pUnk18;
         TMatrix44 oHead;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C214(m_iUnk544, oHead);
+            oModel->GetBoneLocalMatrix(m_iUnk544, oHead);
         }
         oMatrix = Multiply(oLocal, oHead);
-        pGoggles->Unk7F05BBDC(oMatrix);
+        pGoggles->SetMatrix(oMatrix);
     }
 }
 
@@ -385,7 +385,7 @@ void AJimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
                 TVector4 vPos;
                 {
                     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                    oModel->Unk7F05C25C(m_iUnk540, oMatrix);
+                    oModel->GetBoneMatrix(m_iUnk540, oMatrix);
                 }
                 oMatrix.GetTranslation(vPos);
                 TVector4 vDirection = GetAimDirection(this, vPos);
@@ -396,8 +396,8 @@ void AJimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             if (m_pUnk54C == m_pUnk444) {
                 TVector4 vPos;
                 TMatrix44 oMatrix;
-                TINT iNozzle = m_pUnk54C->Unk7F18B468()->Unk7F05C1C0(TString8("nozzle"));
-                m_pUnk444->Unk7F18B468()->Unk7F05C25C(iNozzle, oMatrix);
+                TINT iNozzle = m_pUnk54C->Unk7F18B468()->GetBone(TString8("nozzle"));
+                m_pUnk444->Unk7F18B468()->GetBoneMatrix(iNozzle, oMatrix);
                 oMatrix.GetTranslation(vPos);
                 TVector4 vDirection = GetAimDirection(this, vPos);
                 if (m_pUnk16C == TNULL) {
@@ -869,7 +869,7 @@ void AJimmy::StartGear()
 
 void AJimmy::PlayWeaponAnimation(TINT a_iState, TFLOAT a_fTime)
 {
-    if (ASSeqController::ms_pSingleton->Unk7F23AC40() == 1)
+    if (ASSeqController::ms_pSingleton->IsPlaying() == 1)
         return;
     switch (m_iUnk174) {
     case 0:
@@ -1199,7 +1199,7 @@ void AJimmy::UpdateScale(TFLOAT a_fDeltaTime)
 
 void AJimmy::Unk7F0A7654()
 {
-    ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iUnk3C8);
+    ASoundManager::ms_pSingleton->IsCueActive(m_iUnk3C8);
 }
 
 TFLOAT AJimmy::Unk158()
@@ -1423,7 +1423,7 @@ TBOOL AJimmy::Unk7F0A56A8()
 
 void AJimmy::PlaySpecialSound()
 {
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0xAE, m_vTranslation.AsVector3(), -1.0f);
+    ASoundManager::ms_pSingleton->PlayCue3D(0xAE, m_vTranslation.AsVector3(), -1.0f);
 }
 
 // Stand-in: the -1.0f and 0.0f in the original's .rodata, after slot 188's

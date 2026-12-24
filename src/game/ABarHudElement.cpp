@@ -216,7 +216,7 @@ TFLOAT ABarHudElement::GetScreenX()
     TVector4 vPos = m_pUnkAC->GetTranslation();
     TVector4 vDir = TVector4::VEC_NEGY * (m_pUnkAC->GetHalfSize()->y * 2.2f);
     TVector4 vOut;
-    if (ARenderer::ms_pSingleton->Unk7F056984(TUnk80195670::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
+    if (ARenderer::ms_pSingleton->ProjectToScreen(TUnk80195670::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
         return vOut.x;
     return 0.0f;
 }
@@ -226,7 +226,7 @@ TFLOAT ABarHudElement::GetScreenY()
     TVector4 vPos = m_pUnkAC->GetTranslation();
     TVector4 vDir = TVector4::VEC_NEGY * (m_pUnkAC->GetHalfSize()->y * 2.2f);
     TVector4 vOut;
-    if (ARenderer::ms_pSingleton->Unk7F056984(TUnk80195670::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
+    if (ARenderer::ms_pSingleton->ProjectToScreen(TUnk80195670::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
         return vOut.y;
     return 0.0f;
 }

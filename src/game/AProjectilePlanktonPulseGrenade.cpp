@@ -56,7 +56,7 @@ void AProjectilePlanktonPulseGrenade::Unk05(const TVector4 &a_rUnk10, const TVec
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
     TUnk80195678 *pTable = lbl_80195678;
     void *pFound = pTable->Unk7F021938(&lbl_80197018);
     if (pFound == TNULL)
@@ -65,11 +65,11 @@ void AProjectilePlanktonPulseGrenade::Unk05(const TVector4 &a_rUnk10, const TVec
         m_pUnk44 = (TUnk7F021524 *)pTable->Unk7F02149C(pFound, 0, 0);
 
     if (m_pUnk44) {
-        Unk7F176EFC();
+        CreateAnimations();
         ((AAnimatableObject *)m_pUnk44)->PlayAnimation(lbl_80196E60);
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-            oRef->Unk7F05C990();
+            oRef->SetFXBlendMode2();
         }
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
@@ -81,7 +81,7 @@ void AProjectilePlanktonPulseGrenade::Unk05(const TVector4 &a_rUnk10, const TVec
         }
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-            oRef->Unk7F05BEC0(a_rUnk10);
+            oRef->SetPosition(a_rUnk10);
         }
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
@@ -100,7 +100,7 @@ void AProjectilePlanktonPulseGrenade::Unk05(const TVector4 &a_rUnk10, const TVec
     m_oUnk60.Unk7F1E1740();
 }
 
-void AProjectilePlanktonPulseGrenade::Unk7F176360(const TVector4 &a_rUnk20)
+void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
     m_iUnk50 = 0;
@@ -174,9 +174,9 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
             SetScale(((AAnimatableObject *)m_pUnk44)->GetModelRef()->m_vUnk20, m_fUnk58);
 
         TMatrix44 oMatrix;
-        m_pUnk48->GetModelRef()->Unk7F05C25C(m_iUnk54, oMatrix);
+        m_pUnk48->GetModelRef()->GetBoneMatrix(m_iUnk54, oMatrix);
         m_vUnk10 = oMatrix.GetTranslation();
-        Unk7F16C540();
+        ResetLifeTime();
     } else {
         m_fUnk70 += a_fDeltaTime;
         if (m_pUnk44) {
@@ -201,7 +201,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, *(const TVector3 *)&vSound, -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
             if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
                 TObject &rObject = *pResult->m_pUnk34;
@@ -237,7 +237,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
     }
 
     if (m_pUnk44)
-        ((AAnimatableObject *)m_pUnk44)->GetModelRef()->Unk7F05BEC0(m_vUnk10);
+        ((AAnimatableObject *)m_pUnk44)->GetModelRef()->SetPosition(m_vUnk10);
     if (HasParticle(m_oUnk60) == TTRUE)
         m_oUnk60.Unk7F1E18F0();
 }
@@ -246,21 +246,21 @@ void AProjectilePlanktonPulseGrenade::Unk04()
 {
     if (m_pUnk44) {
         TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-        oRef->Unk7F05D8B4();
+        oRef->UpdateBillboard();
     }
 }
 
-void AProjectilePlanktonPulseGrenade::Unk7F176EFC()
+void AProjectilePlanktonPulseGrenade::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pUnk44->GetNamedRef();
     m_pUnk4C = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk4C->Create(&lbl_80196E60, ((AAnimatableObject *)m_pUnk44)->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pUnk4C->Create(&lbl_80196E60, ((AAnimatableObject *)m_pUnk44)->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk4C);
 }
 
-void AProjectilePlanktonPulseGrenade::Unk7F177094(TINT a_iUnk1, TINT a_iUnk2)
+void AProjectilePlanktonPulseGrenade::SetUp(TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnk54 = a_iUnk1;
     m_iUnk50 = 1;

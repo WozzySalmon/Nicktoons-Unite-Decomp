@@ -37,7 +37,7 @@ class ASoundManager {
 public:
     // Looks a_rName up in a tree and returns a float of that entry (the
     // volume of a group of sounds?).
-    TFLOAT Unk7F03D688(const TPString8 &a_rName) __asm__("Unk7F03D688__13ASoundManagerRC9TPString8");
+    TFLOAT GetCategoryVolume(const TPString8 &a_rName) __asm__("GetCategoryVolume__13ASoundManagerRC9TPString8");
 
     static ASoundManager *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 };
@@ -127,7 +127,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iStep = 1;
         m_pPicture->m_uiFlags &= ~1;
         ARenderer::ms_pSingleton->m_bUnk50 = TFALSE;
-        AMoviePlayer::ms_pSingleton->PlayMovie(s_apszNames[1], 0, ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+        AMoviePlayer::ms_pSingleton->PlayMovie(s_apszNames[1], 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
         break;
     case 1:
         if (!m_bSkip && AMoviePlayer::ms_pSingleton->IsMoviePlaying())
@@ -138,7 +138,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
 
         m_iStep = 2;
         m_bSkip = TFALSE;
-        AMoviePlayer::ms_pSingleton->PlayMovie(s_apszNames[2], 0, ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+        AMoviePlayer::ms_pSingleton->PlayMovie(s_apszNames[2], 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
         break;
     case 2:
         if (!m_bSkip && AMoviePlayer::ms_pSingleton->IsMoviePlaying())

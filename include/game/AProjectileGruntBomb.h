@@ -28,9 +28,9 @@ public:
     virtual void Unk07();
     virtual TFLOAT Unk08() { return m_fUnk58; }
 
-    void Unk7F186298(const TVector4 &a_rUnk20);
-    void Unk7F186ADC(TBOOL a_bStart);
-    void Unk7F186B90(TFLOAT a_fDeltaTime);
+    void Launch(const TVector4 &a_rUnk20);
+    void SetFuseSound(TBOOL a_bStart);
+    void UpdateFusePitch(TFLOAT a_fDeltaTime);
 
     // Stand-ins for functions the original's linker removed. The constant
     // of the second one stays in .rodata before the vtable.

@@ -40,7 +40,7 @@ void AProjectileCrockerSeekerMissile::Unk05(const TVector4 &a_rUnk10, const TVec
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     TVector4 oDirection(m_vUnk20);
     oDirection.Normalise();
@@ -72,9 +72,9 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
 
     m_fUnk5C += a_fDeltaTime;
     if (m_fUnk5C > 0.25f)
-        Unk7F1700C8(oVector);
+        StartHoming(oVector);
     TFLOAT fAngle = 450.0f;
-    Unk7F170134(a_fDeltaTime, fAngle * 0.0174532942f, 10.0f, oVector, 8.0f);
+    UpdateHoming(a_fDeltaTime, fAngle * 0.0174532942f, 10.0f, oVector, 8.0f);
 
     TVector4 oPrevious(m_vUnk10);
     AProjectile::Unk03(a_fDeltaTime);
@@ -144,27 +144,27 @@ TUnk7F1700B4::TUnk7F1700B4()
     m_iUnk08 = 0;
 }
 
-AProjectileCrockerSeekerMissile *TUnk7F1700B4::Unk7F1700C0()
+AProjectileCrockerSeekerMissile *TUnk7F1700B4::GetMissile()
 {
     return static_cast<AProjectileCrockerSeekerMissile *>(this);
 }
 
-void TUnk7F1700B4::Unk7F1700C8(const TVector4 &a_rVector)
+void TUnk7F1700B4::StartHoming(const TVector4 &a_rVector)
 {
     if (m_iUnk08 == 0) {
-        Unk7F16D8D4(&m_fUnk00, &m_fUnk04, Unk7F1700C0()->m_vUnk20, a_rVector,
-                    Unk7F1700C0()->m_vUnk10);
+        Unk7F16D8D4(&m_fUnk00, &m_fUnk04, GetMissile()->m_vUnk20, a_rVector,
+                    GetMissile()->m_vUnk10);
         m_iUnk08 = 1;
     }
 }
 
-void TUnk7F1700B4::Unk7F170134(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVector4 &a_rVector, TFLOAT a_f4)
+void TUnk7F1700B4::UpdateHoming(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVector4 &a_rVector, TFLOAT a_f4)
 {
     if (m_iUnk08 != 0) {
-        TVector4 oVector(Unk7F1700C0()->m_vUnk20);
+        TVector4 oVector(GetMissile()->m_vUnk20);
         Unk7F16DA10(&m_fUnk00, &m_fUnk04, oVector, a_f1, a_f2, a_rVector,
-                    Unk7F1700C0()->m_vUnk10, a_f3, a_f4);
-        Unk7F1700C0()->m_vUnk20 = oVector;
+                    GetMissile()->m_vUnk10, a_f3, a_f4);
+        GetMissile()->m_vUnk20 = oVector;
     }
 }
 

@@ -77,7 +77,7 @@ void APropAnemone::Unk7F08465C(TFLOAT a_fDeltaTime)
 void APropAnemone::Unk7F084660()
 {
     APropAnemone::Unk03();
-    Unk7F15A3D4(m_iUnk1AC);
+    SetLinksOpen(m_iUnk1AC);
 }
 
 void APropAnemone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -92,7 +92,7 @@ void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         const TClass *pWaterSprayClass = &AProjectileWaterSpray::ms_oClass;
         const TClass *pClass = ((const TObject *)a_pUnk)->GetClass();
         if (pClass->IsA(pWaterSprayClass)) {
-            Unk7F15A3D4(1);
+            SetLinksOpen(1);
             m_iUnk1AC = 1;
 
             TUnk7F02496C *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
@@ -100,7 +100,7 @@ void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 pAnimation->Unk7F0246C8(0.5f);
 
             TFLOAT fLength = m_pAnimD0->GetAnimationDuration(lbl_80196E80);
-            m_pAnimD0->GetModelRef()->Unk7F05D9BC(0, fLength);
+            m_pAnimD0->GetModelRef()->BlendToState(0, fLength);
         }
     }
 }
@@ -112,19 +112,19 @@ void APropAnemone::ProcessParams(AEntityParams *a_pProperties)
     APropAnemone::Unk03();
 
     if (m_iUnk1AC != 0)
-        m_pAnimD0->GetModelRef()->Unk7F05D9BC(0, 0.0f);
+        m_pAnimD0->GetModelRef()->BlendToState(0, 0.0f);
     else
-        m_pAnimD0->GetModelRef()->Unk7F05D9BC(1, 0.0f);
+        m_pAnimD0->GetModelRef()->BlendToState(1, 0.0f);
     m_pAnimD0->GetModelRef()->Unk7F05CA5C();
 }
 
 void APropAnemone::Unk03()
 {
     m_pFound = AAINetwork::GetSingleton()->GetClosestNode(GetTranslation() + *(const TVector4 *)ms_afDown, 0.2f, TNULL, 0);
-    Unk7F15A3D4(m_iUnk1AC);
+    SetLinksOpen(m_iUnk1AC);
 }
 
-void APropAnemone::Unk7F15A3D4(TINT a_iState)
+void APropAnemone::SetLinksOpen(TINT a_iState)
 {
     AAINode *pFound = m_pFound;
     if (pFound == TNULL)
@@ -163,14 +163,14 @@ void APropAnemone::Unk7F07DB8C()
     m_pAnimation2 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
 
-    if (m_pAnimation1->Create(&lbl_80196E80, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec)) {
+    if (m_pAnimation1->Create(&lbl_80196E80, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec)) {
         pSet->AddAnimation(m_pAnimation1);
     } else {
         delete m_pAnimation1;
         m_pAnimation1 = TNULL;
     }
 
-    if (m_pAnimation2->Create(&lbl_8019709C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec)) {
+    if (m_pAnimation2->Create(&lbl_8019709C, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec)) {
         pSet->AddAnimation(m_pAnimation2);
     } else {
         delete m_pAnimation2;

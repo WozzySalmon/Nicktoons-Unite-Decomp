@@ -30,7 +30,7 @@ APropSprinkler::APropSprinkler()
 
     SetVisible(1);
     ResetComponents();
-    m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F13839C, 0);
+    m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
     m_pWeapon = new AWeaponWaterSpray();
     m_pWeapon->Unk7F19C988(m_pAnimD0->GetModelRef(), -1);
 }
@@ -85,22 +85,22 @@ void APropSprinkler::ProcessParams(AEntityParams *a_pProperties)
     SetHalfSize(*pVec);
 }
 
-TBOOL Unk7F13839C(void *a_pCaller, void *a_pOwner, void *a_pData)
+TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return static_cast<APropSprinkler *>(a_pCaller)->Unk7F1383BC(a_pOwner, static_cast<TUnk7F19D954Data *>(a_pData));
+    return static_cast<APropSprinkler *>(a_pCaller)->HandleAnimationEvents(a_pOwner, static_cast<TUnk7F19D954Data *>(a_pData));
 }
 
-TINT APropSprinkler::Unk7F1383BC(void *a_pUnk, TUnk7F19D954Data *a_pData)
+TINT APropSprinkler::HandleAnimationEvents(void *a_pUnk, TUnk7F19D954Data *a_pData)
 {
     TINT iCount = a_pData->GetCount();
     for (TINT i = 0; i < iCount; i++) {
         if (a_pData->m_aEntries[i].m_iType == 2)
-            Unk7F138434(a_pUnk, a_pData->m_aEntries[i].m_pBreakpoint);
+            OnFireBreakpoint(a_pUnk, a_pData->m_aEntries[i].m_pBreakpoint);
     }
     return 1;
 }
 
-void APropSprinkler::Unk7F138434(void *a_pUnk, AAnimationBreakpointFrame *a_pFrame)
+void APropSprinkler::OnFireBreakpoint(void *a_pUnk, AAnimationBreakpointFrame *a_pFrame)
 {
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (a_pFrame->GetClass() == pClass) {
@@ -114,9 +114,9 @@ void APropSprinkler::Unk7F138434(void *a_pUnk, AAnimationBreakpointFrame *a_pFra
 void APropSprinkler::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk188)
-        Unk7F138650();
+        Stop();
     else if (m_ucUnkB8 & 0x10)
-        Unk7F138628();
+        Start();
     m_iUnk188 ^= 1;
 }
 
@@ -136,10 +136,10 @@ TSTRIPPED TFLOAT APropSprinkler::UnkStripped()
 void APropSprinkler::Unk7F084714(TINT a_iUnk)
 {
     if (a_iUnk) {
-        Unk7F138650();
+        Stop();
         m_iUnk188 = 0;
     } else {
-        Unk7F138628();
+        Start();
         m_iUnk188 = 1;
     }
 }
@@ -150,18 +150,18 @@ void APropSprinkler::OnVisibilityChanged(TBOOL a_bOn)
 
     if (m_iUnk188) {
         if (a_bOn)
-            Unk7F138628();
+            Start();
         else
-            Unk7F138650();
+            Stop();
     }
 }
 
-void APropSprinkler::Unk7F138628()
+void APropSprinkler::Start()
 {
     m_pAnimD0->PlayAnimation(g_strAnimMove);
 }
 
-void APropSprinkler::Unk7F138650()
+void APropSprinkler::Stop()
 {
     m_pWeapon->Unk7F19CB40();
     m_pAnimD0->KillAllAnimations();

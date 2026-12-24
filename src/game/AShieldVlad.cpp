@@ -61,9 +61,9 @@ AShieldVlad::~AShieldVlad()
     } while (--i);
 }
 
-void AShieldVlad::Unk7F1ECAC4()
+void AShieldVlad::Raise()
 {
-    AShield::Unk7F1ECAC4();
+    AShield::Raise();
     m_pUnk20->m_iUnk38 = 0x80;
     TVector4 v = m_vTranslation;
     v.y += m_fUnk174 * lbl_80198384;
@@ -71,10 +71,10 @@ void AShieldVlad::Unk7F1ECAC4()
         m_aUnk180[3 - i].Unk7F1F0B4C(v);
 }
 
-void AShieldVlad::Unk7F1ECBF8()
+void AShieldVlad::Lower()
 {
     if (m_iUnk15C != 0) {
-        AShield::Unk7F1ECBF8();
+        AShield::Lower();
         for (TINT i = 3; i; i--)
             m_aUnk180[3 - i].Unk7F1F0B9C();
     }
@@ -82,8 +82,8 @@ void AShieldVlad::Unk7F1ECBF8()
 
 void AShieldVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iUnk15C != 0 && !Unk7F1ED224(a_pUnk)) {
-        TUnk7F1ED53C *pEffect = Unk7F1ED1F8();
+    if (m_iUnk15C != 0 && !HasEffectFor(a_pUnk)) {
+        TUnk7F1ED53C *pEffect = FindFreeEffect();
         if (pEffect != TNULL) {
             TVector4 v = m_vTranslation;
             v.y += m_fUnk174 * lbl_80198384;
@@ -111,7 +111,7 @@ void AShieldVlad::SetPosition(const TVector4 &a_rcPosition)
         m_aUnk180[3 - i].Unk7F1F0C98(v);
 }
 
-void AShieldVlad::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
+void AShieldVlad::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
 }
 

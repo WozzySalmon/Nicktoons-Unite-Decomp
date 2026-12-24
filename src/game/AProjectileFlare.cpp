@@ -44,7 +44,7 @@ void AProjectileFlare::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = iActive;
-    Unk7F16C540();
+    ResetLifeTime();
 
     m_iUnk7C = iActive;
     m_vUnk60 = a_rUnk10;
@@ -124,7 +124,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         m_oUnk88.Unk7F1E18F0();
         if (m_vUnk20.y >= 1.0f || (m_iUnkB4 != 0 &&
             TVector4::DistanceSqXZ(m_vUnkC0, m_vUnk10) <= 1.0f)) {
-            Unk7F1802D0();
+            SpawnFallingFlares();
             return;
         }
 
@@ -139,21 +139,21 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         if (ACollisionManager2::ms_pSingleton->CollideRay(
                 vStart, vDirection, fDistance, &oHits, (void *)m_pUnk40->m_iUnk20,
                 &oCallback, 0x20, 0xC1, lbl_80198068) != 0) {
-            Unk7F1802D0();
+            SpawnFallingFlares();
         }
         return;
     }
 
     m_oUnk70.Update(a_fDeltaTime);
     if (m_oUnk70.IsActive() == 0) {
-        Unk7F1804E8();
+        SpawnExplosion();
         Unk06();
         return;
     }
     m_oUnk88.Unk7F1E18F0();
 }
 
-void AProjectileFlare::Unk7F1802D0()
+void AProjectileFlare::SpawnFallingFlares()
 {
     if (m_iUnkB0 == 2 && m_iUnk84 != 0) {
         TVector4 aDirs[3];
@@ -171,14 +171,14 @@ void AProjectileFlare::Unk7F1802D0()
     }
 
     m_iUnk7C = 2;
-    Unk7F180450();
+    StopEffects();
     m_oUnk70.Start(m_vUnk10);
-    Unk7F180558(5.0f);
+    IgniteNearby(5.0f);
     if (ASoundManager::IsSingletonCreated() == TTRUE)
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0x70, m_vUnk10.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x70, m_vUnk10.AsVector3(), -1.0f);
 }
 
-void AProjectileFlare::Unk7F180450()
+void AProjectileFlare::StopEffects()
 {
     if (m_pUnk44) {
         m_pUnk44->Reset();
@@ -198,7 +198,7 @@ void AProjectileFlare::Unk7F180450()
     }
 }
 
-void AProjectileFlare::Unk7F1804E8()
+void AProjectileFlare::SpawnExplosion()
 {
     if ((m_iUnkB0 == 1 && m_iUnk84 != 0) || m_iUnkB0 == 2) {
         TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(
@@ -208,7 +208,7 @@ void AProjectileFlare::Unk7F1804E8()
     }
 }
 
-void AProjectileFlare::Unk7F180558(TFLOAT a_fUnk)
+void AProjectileFlare::IgniteNearby(TFLOAT a_fUnk)
 {
     TVector4 vPosition(m_vUnk10);
     TUINT32 uiCount;
@@ -245,7 +245,7 @@ void AProjectileFlare::Unk06()
 
 void AProjectileFlare::Unk07()
 {
-    Unk7F180450();
+    StopEffects();
     if (m_oUnk70.IsActive() != 0)
         m_oUnk70.Stop();
     Unk06();

@@ -21,18 +21,18 @@ AWeaponFlareGun::AWeaponFlareGun()
         TString8 oName("jimmy_flaregun", 0);
         m_pUnk04 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk04->Unk7F05C010(0);
+    m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
     TUnk7F05EF50 *pManager2 = lbl_801958A0;
     {
         TString8 oName("jimmy_flaregoggles", 0);
         m_pUnk18 = pManager2->Unk7F05F25C(oName);
     }
-    m_pUnk18->Unk7F05C010(0);
+    m_pUnk18->SetVisible(0);
     {
         AModelInstance *pGun = m_pUnk04;
         TString8 oName("nozzle", 0);
-        m_iUnk14 = pGun->Unk7F05C1C0(oName);
+        m_iUnk14 = pGun->GetBone(oName);
     }
 }
 
@@ -56,7 +56,7 @@ void AWeaponFlareGun::Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *
 {
     TVector4 vPosition;
     TMatrix44 oMatrix;
-    m_pUnk04->Unk7F05C25C(m_iUnk14, oMatrix);
+    m_pUnk04->GetBoneMatrix(m_iUnk14, oMatrix);
     vPosition = oMatrix.GetTranslation();
     TVector4 vDirection(a_rDirection);
     vDirection.NormaliseXZ();
@@ -82,6 +82,6 @@ void AWeaponFlareGun::Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *
 
 void AWeaponFlareGun::Unk7F18B490(TBOOL a_bUnk)
 {
-    m_pUnk18->Unk7F05C010(a_bUnk);
+    m_pUnk18->SetVisible(a_bUnk);
     AWeapon::Unk7F18B490(a_bUnk);
 }

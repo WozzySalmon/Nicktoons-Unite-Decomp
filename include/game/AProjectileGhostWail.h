@@ -26,7 +26,7 @@ public:
     virtual void Unk07();
 
     // f1 is passed by the callers but this function never reads it.
-    void Unk7F185CA8(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFLOAT a_f94,
+    void SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFLOAT a_f94,
                      TMatrix44 &a_rMatrix, TFLOAT a_f90, TFLOAT a_fUnk1, TFLOAT a_fTime1,
                      TFLOAT a_fUnk2, TFLOAT a_fTime2, TFLOAT a_f98, TINT a_iUnk9C);
 

@@ -31,7 +31,7 @@ AWeaponDoodleBob::AWeaponDoodleBob()
         TString8 oName("bob_paperplane", TNULL);
         m_pUnk04 = pManager->Unk7F05F25C(oName);
     }
-    m_pUnk04->Unk7F05C010(0);
+    m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
     new TUnk7F12AB84();
 }
@@ -48,7 +48,7 @@ AWeaponDoodleBob::~AWeaponDoodleBob()
 void AWeaponDoodleBob::Unk7F18BA14(void *a_pEntity)
 {
     m_pEntity = a_pEntity;
-    m_iUnk18 = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator", TNULL));
+    m_iUnk18 = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", TNULL));
 }
 
 void AWeaponDoodleBob::Unk7F18BA0C(TFLOAT a_fDeltaTime)
@@ -65,7 +65,7 @@ void AWeaponDoodleBob::Unk7F18BA10(const TVector4 &a_rDirection, TBOOL a_bUnk)
 {
     if (m_pEntity) {
         TMatrix44 vPosition;
-        ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk18, vPosition);
+        ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk18, vPosition);
         TVector4 vStart = vPosition.GetTranslation();
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.Set(a_rDirection.AsVector3());

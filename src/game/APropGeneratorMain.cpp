@@ -141,7 +141,7 @@ void APropGeneratorMain::ProcessParams(AEntityParams *a_pProperties)
 {
     TINT iLen;
     AWorldPropAnimated::ProcessParams(a_pProperties);
-    Unk7F12DC20();
+    CreateBeamModels();
 
     m_fUnk23C = 3.0f;
     a_pProperties->Unk7F069C10(m_fUnk23C, "MaxChargeTime");
@@ -188,10 +188,10 @@ void APropGeneratorMain::ProcessParams(AEntityParams *a_pProperties)
 
 void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    Unk7F12F3F4(0);
+    StopBeam(0);
     m_pAnimD0->KillAllAnimations();
     m_iState1E0 = 0;
-    Unk7F12E540();
+    TriggerGeneratorTargets();
     SetVisible(0);
     SetInHash(TFALSE);
     m_pUnk38->Explode();
@@ -255,30 +255,30 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     }
     m_oValue224.Unk7F1F6ED4(a_fDeltaTime);
     if (m_pModel1C4)
-        m_pModel1C4->Unk7F05CFAC(m_oValue224.m_fUnk0, 0, m_oValue224.GetUnk4(), 0);
+        m_pModel1C4->SetFXMeshValues(m_oValue224.m_fUnk0, 0, m_oValue224.GetUnk4(), 0);
     if (m_fTimer1F4 > 0.0f) {
         m_fTimer1F4 -= a_fDeltaTime;
         if (m_fTimer1F4 <= 0.0f) {
             if (m_pModel1CC)
-                m_pModel1CC->Unk7F05C010(0);
+                m_pModel1CC->SetVisible(0);
             m_fTimer1F4 = 0.0f;
         } else if (m_pModel1CC) {
-            m_pModel1CC->Unk7F05C5A0(2.0f * m_fTimer1F4);
+            m_pModel1CC->SetOpacity(2.0f * m_fTimer1F4);
         }
     }
     if (m_iState1E0 == 1) {
         m_fTimer1E4 += a_fDeltaTime;
-        Unk7F12F144(a_fDeltaTime);
+        UpdateBeam(a_fDeltaTime);
         if (m_fTimer1E4 > m_fUnk23C) {
             m_iState1E0 = 2;
             m_fTimer1E8 = 0.0f;
-            Unk7F12F3F4(1);
+            StopBeam(1);
             if (m_iSaved258 == 1 && m_iIndex1F8 == 0)
-                Unk7F12D9A8(0);
+                SetFastCycle(0);
         }
     }
     if (m_iState1E0 == 2) {
-        TINT iCount = Unk7F12F624();
+        TINT iCount = GetNumVisibleTargets();
         m_fTimer1E8 += a_fDeltaTime;
         if ((iCount > 1 && m_fTimer1E8 > m_fUnk240) || (iCount == 1 && m_fTimer1E8 > m_fUnk244)) {
             m_iState1E0 = 1;
@@ -286,8 +286,8 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
             m_iIndex1F8++;
             if (m_iIndex1F8 >= iCount)
                 m_iIndex1F8 = 0;
-            Unk7F12E6C4();
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x7F, m_vTranslation.AsVector3(), -1.0f);
+            AimBeam();
+            ASoundManager::ms_pSingleton->PlayCue3D(0x7F, m_vTranslation.AsVector3(), -1.0f);
         }
     }
 }
@@ -296,23 +296,23 @@ void APropGeneratorMain::Unk7F084714(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         m_iState1E0 = 3;
-        Unk7F12F3F4(0);
+        StopBeam(0);
         m_pAnimD0->KillAllAnimations();
         m_apTargets170[m_iIndex1F8]->Unk91(TUnk7F16810C_0);
-        Unk7F12D944(0);
+        SetTargetsShielded(0);
         if (m_apBarriers190[m_iIndex1F8])
             m_apBarriers190[m_iIndex1F8]->SetEnabled(0);
     } else {
-        Unk7F12D944(1);
+        SetTargetsShielded(1);
         if (m_iState1E0 != 0) {
             m_iState1E0 = 2;
             m_pAnimD0->PlayAnimation(m_strUnkEC);
-            Unk7F12D9A8(1);
+            SetFastCycle(1);
         }
     }
 }
 
-void APropGeneratorMain::Unk7F12D944(TINT a_iUnk)
+void APropGeneratorMain::SetTargetsShielded(TINT a_iUnk)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_apTargets170[i])
@@ -320,7 +320,7 @@ void APropGeneratorMain::Unk7F12D944(TINT a_iUnk)
     }
 }
 
-void APropGeneratorMain::Unk7F12D9A8(TINT a_iUnk)
+void APropGeneratorMain::SetFastCycle(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         m_iSaved258 = a_iUnk;
@@ -344,7 +344,7 @@ void APropGeneratorMain::Unk7F12D9A8(TINT a_iUnk)
 void APropGeneratorMain::PreRenderUpdate()
 {
     if (m_pModel1B8)
-        m_pModel1B8->Unk7F05D8B4();
+        m_pModel1B8->UpdateBillboard();
 }
 
 void APropGeneratorMain::PostCreate()
@@ -353,8 +353,8 @@ void APropGeneratorMain::PostCreate()
     TString8 strTarget;
     TString8 strBarrier;
     for (TINT i = 0; i < 4; i++) {
-        strTarget = Unk7F12E568(i);
-        strBarrier = Unk7F12E5C0(i);
+        strTarget = GetTargetNameAt(i);
+        strBarrier = GetBarrierNameAt(i);
         if (strTarget.Length() == 0)
             break;
         APropInteractable *pTarget = static_cast<APropInteractable *>(ANTWorldEntity::FindEntity(
@@ -363,14 +363,14 @@ void APropGeneratorMain::PostCreate()
             TPString8::Create(TUnk80196050::GetTPString8Pool(), strBarrier));
         if (pTarget) {
             pTarget->Unk92(TUnk7F16810C_1);
-            Unk7F12E618(pTarget, i);
+            SetTargetAt(pTarget, i);
             if (pBarrier)
-                Unk7F12E628(pBarrier, i);
+                SetBarrierAt(pBarrier, i);
         }
     }
 }
 
-void APropGeneratorMain::Unk7F12DC20()
+void APropGeneratorMain::CreateBeamModels()
 {
     if (!m_pModel1B0) {
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
@@ -378,9 +378,9 @@ void APropGeneratorMain::Unk7F12DC20()
             TString8 str("fx_generatordischarge");
             m_pModel1B0 = pManager->Unk7F05F25C(str);
         }
-        m_pModel1B0->Unk7F05C010(0);
-        m_pModel1B0->Unk7F05C808();
-        m_pModel1B0->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pModel1B0->SetVisible(0);
+        m_pModel1B0->SetBlendModeAlpha();
+        m_pModel1B0->SetMatrix(TMatrix44::IDENTITY);
         m_pModel1B0->Unk7F05CEC8(0, 0);
         m_pModel1B0->Unk7F05CD80(0);
     }
@@ -390,9 +390,9 @@ void APropGeneratorMain::Unk7F12DC20()
             TString8 str("fx_generatordischargeadd");
             m_pModel1B4 = pManager->Unk7F05F25C(str);
         }
-        m_pModel1B4->Unk7F05C010(0);
-        m_pModel1B4->Unk7F05C808();
-        m_pModel1B4->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pModel1B4->SetVisible(0);
+        m_pModel1B4->SetBlendModeAlpha();
+        m_pModel1B4->SetMatrix(TMatrix44::IDENTITY);
         m_pModel1B4->Unk7F05CEC8(0, 0);
         m_pModel1B0->Unk7F05CD80(0);
     }
@@ -402,9 +402,9 @@ void APropGeneratorMain::Unk7F12DC20()
             TString8 str("fx_generatorglow");
             m_pModel1B8 = pManager->Unk7F05F25C(str);
         }
-        m_pModel1B8->Unk7F05C010(0);
-        m_pModel1B8->Unk7F05C808();
-        m_pModel1B8->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pModel1B8->SetVisible(0);
+        m_pModel1B8->SetBlendModeAlpha();
+        m_pModel1B8->SetMatrix(TMatrix44::IDENTITY);
         m_pModel1B8->m_uiUnk14 |= 0x10;
     }
     if (!m_pModel1BC) {
@@ -413,12 +413,12 @@ void APropGeneratorMain::Unk7F12DC20()
             TString8 str("fx_generatorlightspot");
             m_pModel1BC = pManager->Unk7F05F25C(str);
         }
-        m_pModel1BC->Unk7F05C010(0);
-        m_pModel1BC->Unk7F05C808();
-        m_pModel1BC->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pModel1BC->SetVisible(0);
+        m_pModel1BC->SetBlendModeAlpha();
+        m_pModel1BC->SetMatrix(TMatrix44::IDENTITY);
         AModelInstance *pModel = m_pModel1BC;
         TVector4 oVec(0.0f, 0.0f, 0.0f, 5.0f);
-        pModel->Unk7F05D2F0(oVec);
+        pModel->SetBoundingSphere(oVec);
     }
     if (!m_pModel1C0) {
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
@@ -426,11 +426,11 @@ void APropGeneratorMain::Unk7F12DC20()
             TString8 str("fx_generatorlightspotsmall");
             m_pModel1C0 = pManager->Unk7F05F25C(str);
         }
-        m_pModel1C0->Unk7F05C010(0);
-        m_pModel1C0->Unk7F05C808();
-        m_pModel1C0->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pModel1C0->SetVisible(0);
+        m_pModel1C0->SetBlendModeAlpha();
+        m_pModel1C0->SetMatrix(TMatrix44::IDENTITY);
         TVector4 oVec(0.0f, 0.0f, 0.0f, 5.0f);
-        m_pModel1C0->Unk7F05D2F0(oVec);
+        m_pModel1C0->SetBoundingSphere(oVec);
     }
     if (!m_pModel1C4) {
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
@@ -438,9 +438,9 @@ void APropGeneratorMain::Unk7F12DC20()
             TString8 str("fx_generatorpillarcharge");
             m_pModel1C4 = pManager->Unk7F05F25C(str);
         }
-        m_pModel1C4->Unk7F05C010(0);
-        m_pModel1C4->Unk7F05C808();
-        m_pModel1C4->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pModel1C4->SetVisible(0);
+        m_pModel1C4->SetBlendModeAlpha();
+        m_pModel1C4->SetMatrix(TMatrix44::IDENTITY);
         m_pModel1C4->Unk7F05CEC8(0, 0);
     }
     if (!m_pModel1C8) {
@@ -449,9 +449,9 @@ void APropGeneratorMain::Unk7F12DC20()
             TString8 str("fx_generatorspherecharge");
             m_pModel1C8 = pManager->Unk7F05F25C(str);
         }
-        m_pModel1C8->Unk7F05C010(0);
-        m_pModel1C8->Unk7F05C808();
-        m_pModel1C8->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pModel1C8->SetVisible(0);
+        m_pModel1C8->SetBlendModeAlpha();
+        m_pModel1C8->SetMatrix(TMatrix44::IDENTITY);
         m_pModel1C8->Unk7F05CEC8(0, 0);
     }
     if (!m_pModel1CC) {
@@ -460,9 +460,9 @@ void APropGeneratorMain::Unk7F12DC20()
             TString8 str("fx_generatorspherecharge");
             m_pModel1CC = pManager->Unk7F05F25C(str);
         }
-        m_pModel1CC->Unk7F05C010(0);
-        m_pModel1CC->Unk7F05C808();
-        m_pModel1CC->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pModel1CC->SetVisible(0);
+        m_pModel1CC->SetBlendModeAlpha();
+        m_pModel1CC->SetMatrix(TMatrix44::IDENTITY);
         m_pModel1CC->Unk7F05CEC8(0, 0);
     }
     if (!m_pModel1D0) {
@@ -471,9 +471,9 @@ void APropGeneratorMain::Unk7F12DC20()
             TString8 str("fx_generatorimpact");
             m_pModel1D0 = pManager->Unk7F05F25C(str);
         }
-        m_pModel1D0->Unk7F05C010(0);
-        m_pModel1D0->Unk7F05C808();
-        m_pModel1D0->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pModel1D0->SetVisible(0);
+        m_pModel1D0->SetBlendModeAlpha();
+        m_pModel1D0->SetMatrix(TMatrix44::IDENTITY);
     }
     if (!m_pModel1D4) {
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
@@ -481,39 +481,39 @@ void APropGeneratorMain::Unk7F12DC20()
             TString8 str("fx_generatorimpactsmall");
             m_pModel1D4 = pManager->Unk7F05F25C(str);
         }
-        m_pModel1D4->Unk7F05C010(0);
-        m_pModel1D4->Unk7F05C808();
-        m_pModel1D4->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_pModel1D4->SetVisible(0);
+        m_pModel1D4->SetBlendModeAlpha();
+        m_pModel1D4->SetMatrix(TMatrix44::IDENTITY);
     }
 }
 
-void APropGeneratorMain::Unk7F12E540() { TriggerAllTargets(this); }
+void APropGeneratorMain::TriggerGeneratorTargets() { TriggerAllTargets(this); }
 
-TString8 APropGeneratorMain::Unk7F12E568(TINT a_iIndex) const
+TString8 APropGeneratorMain::GetTargetNameAt(TINT a_iIndex) const
 {
     if (!m_apszTargets180[a_iIndex])
         return TString8();
     return TString8(m_apszTargets180[a_iIndex]);
 }
 
-TString8 APropGeneratorMain::Unk7F12E5C0(TINT a_iIndex) const
+TString8 APropGeneratorMain::GetBarrierNameAt(TINT a_iIndex) const
 {
     if (!m_apszBarriers1A0[a_iIndex])
         return TString8();
     return TString8(m_apszBarriers1A0[a_iIndex]);
 }
 
-void APropGeneratorMain::Unk7F12E618(ANTWorldEntity *a_pEntity, TINT a_iIndex)
+void APropGeneratorMain::SetTargetAt(ANTWorldEntity *a_pEntity, TINT a_iIndex)
 {
     m_apTargets170[a_iIndex] = (APropInteractable *)a_pEntity;
 }
 
-void APropGeneratorMain::Unk7F12E628(ANTWorldEntity *a_pEntity, TINT a_iIndex)
+void APropGeneratorMain::SetBarrierAt(ANTWorldEntity *a_pEntity, TINT a_iIndex)
 {
     m_apBarriers190[a_iIndex] = (ADamageBarrier *)a_pEntity;
 }
 
-TINT APropGeneratorMain::Unk7F12E638()
+TINT APropGeneratorMain::GetCurrentTarget()
 {
     TINT iCount = 0;
     for (TINT i = 0; i < 4; i++) {
@@ -531,13 +531,13 @@ TINT APropGeneratorMain::Unk7F12E638()
 // generator to the target (its up and forward rows swapped) at the bones
 // locator_02 (generator), locator_01 (target) and dummy01 (beam ends), and
 // starts the two beam effects.
-void APropGeneratorMain::Unk7F12E6C4()
+void APropGeneratorMain::AimBeam()
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_apBarriers190[i])
             m_apBarriers190[i]->SetEnabled(0);
     }
-    TINT iIndex = Unk7F12E638();
+    TINT iIndex = GetCurrentTarget();
     APropInteractable *pTarget = m_apTargets170[iIndex];
     pTarget->Unk91(TUnk7F16810C_1);
     if (m_apBarriers190[iIndex])
@@ -556,12 +556,12 @@ void APropGeneratorMain::Unk7F12E6C4()
     }
 
     if (m_pModel1C4) {
-        m_pModel1C4->Unk7F05BEC0(m_vTranslation);
-        m_pModel1C4->Unk7F05C010(1);
+        m_pModel1C4->SetPosition(m_vTranslation);
+        m_pModel1C4->SetVisible(1);
     }
     if (m_pModel1BC) {
-        m_pModel1BC->Unk7F05BEC0(m_vTranslation);
-        m_pModel1BC->Unk7F05C010(1);
+        m_pModel1BC->SetPosition(m_vTranslation);
+        m_pModel1BC->SetVisible(1);
     }
     TVector4 vDir = pTarget->m_vTranslation - m_vTranslation;
     vDir.Normalise();
@@ -573,28 +573,28 @@ void APropGeneratorMain::Unk7F12E6C4()
     mFrame.SetBasisVector4(BASISVECTOR_FORWARD, vRow);
     mFrame.GetTranslation() = m_vTranslation;
     if (m_pModel1B0) {
-        m_pModel1B0->Unk7F05BBDC(mFrame);
-        m_pModel1B0->Unk7F05C010(1);
+        m_pModel1B0->SetMatrix(mFrame);
+        m_pModel1B0->SetVisible(1);
     }
     if (m_pModel1B4) {
-        m_pModel1B4->Unk7F05BBDC(mFrame);
-        m_pModel1B4->Unk7F05C010(1);
+        m_pModel1B4->SetMatrix(mFrame);
+        m_pModel1B4->SetVisible(1);
     }
 
-    TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("locator_02"));
+    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(TString8("locator_02"));
     TMatrix44 mBone = TMatrix44::IDENTITY;
-    m_pAnimD0->GetModelRef()->Unk7F05C25C(iBone, mBone);
+    m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, mBone);
     mFrame.GetTranslation() = mBone.GetTranslation();
     if (m_pModel1B8) {
-        m_pModel1B8->Unk7F05BEC0(mFrame.GetTranslation());
-        m_pModel1B8->Unk7F05C010(1);
+        m_pModel1B8->SetPosition(mFrame.GetTranslation());
+        m_pModel1B8->SetVisible(1);
     }
     if (m_pModel1D0) {
-        m_pModel1D0->Unk7F05BBDC(mFrame);
-        m_pModel1D0->Unk7F05C010(1);
-        TINT iEnd = m_pModel1D0->Unk7F05C1C0(TString8("dummy01"));
+        m_pModel1D0->SetMatrix(mFrame);
+        m_pModel1D0->SetVisible(1);
+        TINT iEnd = m_pModel1D0->GetBone(TString8("dummy01"));
         TMatrix44 mEnd = TMatrix44::IDENTITY;
-        m_pModel1D0->Unk7F05C25C(iEnd, mEnd);
+        m_pModel1D0->GetBoneMatrix(iEnd, mEnd);
         TVector4 vPos = mEnd.GetTranslation();
         vPos.w = 1.0f;
         TVector4 vForward = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -610,22 +610,22 @@ void APropGeneratorMain::Unk7F12E6C4()
     mFrame.SetBasisVector4(BASISVECTOR_FORWARD, vRow);
     mFrame.GetTranslation() = pTarget->m_vTranslation;
     if (m_pModel1C0) {
-        m_pModel1C0->Unk7F05BBDC(mFrame);
-        m_pModel1C0->Unk7F05C010(1);
+        m_pModel1C0->SetMatrix(mFrame);
+        m_pModel1C0->SetVisible(1);
     }
-    iBone = pTarget->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("locator_01"));
-    pTarget->m_pAnimD0->GetModelRef()->Unk7F05C25C(iBone, mBone);
+    iBone = pTarget->m_pAnimD0->GetModelRef()->GetBone(TString8("locator_01"));
+    pTarget->m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, mBone);
     mFrame.GetTranslation() = mBone.GetTranslation();
     if (m_pModel1C8) {
-        m_pModel1C8->Unk7F05BBDC(mFrame);
-        m_pModel1C8->Unk7F05C010(1);
+        m_pModel1C8->SetMatrix(mFrame);
+        m_pModel1C8->SetVisible(1);
     }
     if (m_pModel1D4) {
-        m_pModel1D4->Unk7F05BBDC(mFrame);
-        m_pModel1D4->Unk7F05C010(1);
-        TINT iEnd = m_pModel1D4->Unk7F05C1C0(TString8("dummy01"));
+        m_pModel1D4->SetMatrix(mFrame);
+        m_pModel1D4->SetVisible(1);
+        TINT iEnd = m_pModel1D4->GetBone(TString8("dummy01"));
         TMatrix44 mEnd = TMatrix44::IDENTITY;
-        m_pModel1D4->Unk7F05C25C(iEnd, mEnd);
+        m_pModel1D4->GetBoneMatrix(iEnd, mEnd);
         TVector4 vPos = mEnd.GetTranslation();
         vPos.w = 1.0f;
         TVector4 vForward = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -636,14 +636,14 @@ void APropGeneratorMain::Unk7F12E6C4()
     m_fTimer1F0 = 0.0f;
 }
 
-void APropGeneratorMain::Unk7F12F144(TFLOAT a_fDeltaTime)
+void APropGeneratorMain::UpdateBeam(TFLOAT a_fDeltaTime)
 {
     m_oValue1FC.Unk7F1F6ED4(a_fDeltaTime);
     m_oValue210.Unk7F1F6ED4(a_fDeltaTime);
     if (m_pModel1B0)
-        m_pModel1B0->Unk7F05CFAC(m_oValue1FC.GetUnk0(), 0, m_oValue1FC.GetUnk4(), 0);
+        m_pModel1B0->SetFXMeshValues(m_oValue1FC.GetUnk0(), 0, m_oValue1FC.GetUnk4(), 0);
     if (m_pModel1B4)
-        m_pModel1B4->Unk7F05CFAC(m_oValue210.GetUnk0(), 0, m_oValue210.GetUnk4(), 0);
+        m_pModel1B4->SetFXMeshValues(m_oValue210.GetUnk0(), 0, m_oValue210.GetUnk4(), 0);
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
     if (m_pModel1BC && m_pModel1C0) {
         m_fTimer1EC += a_fDeltaTime;
@@ -651,9 +651,9 @@ void APropGeneratorMain::Unk7F12F144(TFLOAT a_fDeltaTime)
             TFLOAT fRand = pRandom->GetFloatRange(0.0f, 1.0f);
             TFLOAT f1 = fRand * 0.25f + 0.75f;
             TFLOAT f2 = (1.05f - 1.0f) * fRand + 1.0f;
-            m_pModel1BC->Unk7F05C5A0(f1);
+            m_pModel1BC->SetOpacity(f1);
             m_pModel1BC->m_vUnk20.Set(f2, f2, f2, 1.0f);
-            m_pModel1C0->Unk7F05C5A0(f1);
+            m_pModel1C0->SetOpacity(f1);
             m_pModel1C0->m_vUnk20.Set(f2, f2, f2, 1.0f);
             m_fTimer1EC = 0.0f;
         }
@@ -662,27 +662,27 @@ void APropGeneratorMain::Unk7F12F144(TFLOAT a_fDeltaTime)
         m_fTimer1F0 += a_fDeltaTime;
         if (m_fTimer1F0 > 0.05f) {
             TFLOAT f = pRandom->GetFloatMinMax(0.8f, 1.0f);
-            m_pModel1D0->Unk7F05C5A0(f);
-            m_pModel1D4->Unk7F05C5A0(f);
+            m_pModel1D0->SetOpacity(f);
+            m_pModel1D4->SetOpacity(f);
             m_fTimer1F0 = 0.0f;
         }
     }
 }
 
-void APropGeneratorMain::Unk7F12F3F4(TINT a_iUnk)
+void APropGeneratorMain::StopBeam(TINT a_iUnk)
 {
-    TINT iIndex = Unk7F12E638();
+    TINT iIndex = GetCurrentTarget();
     m_apTargets170[iIndex]->Unk91(TUnk7F16810C_0);
     if (m_apBarriers190[iIndex])
         m_apBarriers190[iIndex]->SetEnabled(0);
-    if (m_pModel1C4) m_pModel1C4->Unk7F05C010(0);
-    if (m_pModel1BC) m_pModel1BC->Unk7F05C010(0);
-    if (m_pModel1B0) m_pModel1B0->Unk7F05C010(0);
-    if (m_pModel1B4) m_pModel1B4->Unk7F05C010(0);
-    if (m_pModel1B8) m_pModel1B8->Unk7F05C010(0);
-    if (m_pModel1D0) m_pModel1D0->Unk7F05C010(0);
-    if (m_pModel1C0) m_pModel1C0->Unk7F05C010(0);
-    if (m_pModel1D4) m_pModel1D4->Unk7F05C010(0);
+    if (m_pModel1C4) m_pModel1C4->SetVisible(0);
+    if (m_pModel1BC) m_pModel1BC->SetVisible(0);
+    if (m_pModel1B0) m_pModel1B0->SetVisible(0);
+    if (m_pModel1B4) m_pModel1B4->SetVisible(0);
+    if (m_pModel1B8) m_pModel1B8->SetVisible(0);
+    if (m_pModel1D0) m_pModel1D0->SetVisible(0);
+    if (m_pModel1C0) m_pModel1C0->SetVisible(0);
+    if (m_pModel1D4) m_pModel1D4->SetVisible(0);
     if (m_pEffect1D8) {
         m_pEffect1D8->StopEmitting(0, 1);
         m_pEffect1D8 = TNULL;
@@ -693,20 +693,20 @@ void APropGeneratorMain::Unk7F12F3F4(TINT a_iUnk)
     }
     if (m_pModel1C8 != TNULL) {
         TMatrix44 mat = TMatrix44::IDENTITY;
-        m_pModel1C8->Unk7F05BDBC(mat);
-        m_pModel1CC->Unk7F05BBDC(mat);
-        m_pModel1C8->Unk7F05C010(0);
+        m_pModel1C8->GetMatrix(mat);
+        m_pModel1CC->SetMatrix(mat);
+        m_pModel1C8->SetVisible(0);
         if (a_iUnk == 1) {
-            m_pModel1CC->Unk7F05C010(1);
+            m_pModel1CC->SetVisible(1);
             m_fTimer1F4 = 0.5f;
         } else {
-            m_pModel1CC->Unk7F05C010(0);
+            m_pModel1CC->SetVisible(0);
             m_fTimer1F4 = 0.0f;
         }
     }
 }
 
-TINT APropGeneratorMain::Unk7F12F624()
+TINT APropGeneratorMain::GetNumVisibleTargets()
 {
     TINT iCount = 0;
     for (TINT i = 0; i < 4; i++) {

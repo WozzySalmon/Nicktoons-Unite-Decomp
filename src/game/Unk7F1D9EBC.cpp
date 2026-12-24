@@ -72,11 +72,11 @@ TUnk7F1D9EBC::TUnk7F1D9EBC()
         m_apModels[1] = pManager->Unk7F05F25C(oName);
     }
     for (TINT i = 0; i < 2; i++) {
-        m_apModels[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_apModels[i]->SetMatrix(TMatrix44::IDENTITY);
         m_apModels[i]->m_uiUnk14 |= 0x10;
-        m_apModels[i]->Unk7F05C808();
+        m_apModels[i]->SetBlendModeAlpha();
         m_apModels[i]->Unk7F05CD80(1);
-        m_apModels[i]->Unk7F05C010(0);
+        m_apModels[i]->SetVisible(0);
         Unk7F05D374(m_apModels[i]);
     }
     m_oUnk08.Unk7F1E4F90(30.3f, 2.5f);
@@ -112,16 +112,16 @@ void TUnk7F1D9EBC::Unk7F1DA1A4(TINT a_iKey)
     m_oUnkD4.Unk7F1E5038();
     TVector4 vColour;
     Unk7F07F95C(a_iKey, &vColour);
-    m_apModels[0]->Unk7F05BEC0(vColour);
-    m_apModels[0]->Unk7F05C5A0(1.0f);
+    m_apModels[0]->SetPosition(vColour);
+    m_apModels[0]->SetOpacity(1.0f);
     TFLOAT fFirst = pFirst->m_fUnk38;
     TMath::Clip(fFirst, 0.001f, 3.0f);
     TFLOAT fSecond = pSecond->m_fUnk38;
     TMath::Clip(fSecond, 0.001f, 3.0f);
     TVector4 vScale(fFirst, 1.0f, fSecond, 1.0f);
     m_apModels[0]->SetUnk20(vScale);
-    m_apModels[0]->Unk7F05C010(1);
-    m_apModels[1]->Unk7F05C010(0);
+    m_apModels[0]->SetVisible(1);
+    m_apModels[1]->SetVisible(0);
 }
 
 void TUnk7F1D9EBC::Unk7F1DA2C8()
@@ -131,7 +131,7 @@ void TUnk7F1D9EBC::Unk7F1DA2C8()
     m_oUnk4C.Unk7F1E5038();
     m_oUnk90.Unk7F1E5038();
     m_oUnkD4.Unk7F1E5038();
-    m_apModels[1]->Unk7F05C010(0);
+    m_apModels[1]->SetVisible(0);
 }
 
 // Runs the glow down by a_fDeltaTime: the first model follows the first two
@@ -146,8 +146,8 @@ TBOOL TUnk7F1D9EBC::Unk7F1DA328(TFLOAT a_fDeltaTime)
     }
     m_fTimer = fOld - a_fDeltaTime;
     if (m_fTimer <= 0.0f) {
-        m_apModels[0]->Unk7F05C010(0);
-        m_apModels[1]->Unk7F05C010(0);
+        m_apModels[0]->SetVisible(0);
+        m_apModels[1]->SetVisible(0);
         return TFALSE;
     }
     TUnk7F1E4F50 *pFirst = &m_oUnk08;
@@ -165,10 +165,10 @@ TBOOL TUnk7F1D9EBC::Unk7F1DA328(TFLOAT a_fDeltaTime)
     if (m_fTimer < 0.225f) {
         fAlpha = m_fTimer * (1.0f / 0.225f);
     }
-    m_apModels[0]->Unk7F05C5A0(fAlpha);
+    m_apModels[0]->SetOpacity(fAlpha);
     if (m_fTimer <= 0.5f - 0.066f) {
         if (fOld > 0.5f - 0.066f) {
-            m_apModels[1]->Unk7F05C010(1);
+            m_apModels[1]->SetVisible(1);
         }
         TUnk7F1E4F50 *pThird = &m_oUnk90;
         TUnk7F1E4F50 *pFourth = &m_oUnkD4;
@@ -180,7 +180,7 @@ TBOOL TUnk7F1D9EBC::Unk7F1DA328(TFLOAT a_fDeltaTime)
         pFourth->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fFourth = pFourth->m_fUnk38;
         TMath::Clip(fFourth, 0.0f, 1.0f);
-        m_apModels[1]->Unk7F05C5A0(fFourth);
+        m_apModels[1]->SetOpacity(fFourth);
     }
     return TTRUE;
 }
@@ -191,8 +191,8 @@ void TUnk7F1D9EBC::Unk7F1DA56C()
         TVector4 vColour;
         Unk7F07F95C(m_iKey, &vColour);
         for (TINT i = 0; i < 2; i++) {
-            m_apModels[i]->Unk7F05BEC0(vColour);
-            m_apModels[i]->Unk7F05D8B4();
+            m_apModels[i]->SetPosition(vColour);
+            m_apModels[i]->UpdateBillboard();
         }
     }
 }

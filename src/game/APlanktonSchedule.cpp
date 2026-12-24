@@ -88,7 +88,7 @@ TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
 
 void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == 1)
+    if (TUnk80195F00::ms_pSingleton->IsPlaying() == 1)
         return;
     // m_pUnk0C is the boss's ANTCharEntity part, 0x10 into the APlankton.
     switch (a_iUnk) {
@@ -109,7 +109,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fLimit = m_pUnk18->m_fUnkC;
         ANTCharEntity &rOwner = *(ANTCharEntity *)m_pUnk0C;
         APlankton &rBoss = static_cast<APlankton &>(rOwner);
-        if (fLimit <= rBoss.Unk7F1074C4())
+        if (fLimit <= rBoss.GetMinionTime())
             return;
         if (((ANTCharEntity *)m_pUnk0C)->m_pAnimD0->IsPlayingAnimation(s_strStunned.m_oString))
             return;

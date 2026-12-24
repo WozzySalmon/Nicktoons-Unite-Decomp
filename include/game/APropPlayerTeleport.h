@@ -33,10 +33,10 @@ public:
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
 
-    TVector4 Unk7F13226C(TINT a_iIndex) const;
-    void Unk7F132398();
-    void Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg);
-    void Unk7F1326CC();
+    TVector4 GetPlayerSpot(TINT a_iIndex) const;
+    void AddPlayers();
+    void UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg);
+    void TeleportAll();
 
     // Sets m_vUnkD0 (APlayerEntity's slot 11 copies the controller's
     // respawn position in). Taken by value: the copy goes through a

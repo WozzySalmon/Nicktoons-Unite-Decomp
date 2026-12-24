@@ -72,8 +72,8 @@ AMultiViewportManager::AMultiViewportManager()
 
 // Stand-ins for functions the original linker removed; their constants are
 // still in this file's .rodata (two int-to-float conversions with 0.5f, and
-// -5.0f and 1.0f, before Unk7F055258's 0.0f, and a -1.0f after
-// Unk7F055488's 160.0f).
+// -5.0f and 1.0f, before Render's 0.0f, and a -1.0f after
+// SetUpCamera's 160.0f).
 static TFLOAT UnkStripped0(TINT a_iValue) TSTRIPPED;
 static TFLOAT UnkStripped0(TINT a_iValue)
 {
@@ -86,7 +86,7 @@ static TFLOAT UnkStripped1(TINT a_iValue)
     return a_iValue * -5.0f + 1.0f;
 }
 
-void AMultiViewportManager::Unk7F0551C0()
+void AMultiViewportManager::DestroyViewports()
 {
     for (TINT i = 0; i < m_iUnk68; i++) {
         delete m_apViewports[i];
@@ -96,7 +96,7 @@ void AMultiViewportManager::Unk7F0551C0()
     m_iUnk70 = 0;
 }
 
-void AMultiViewportManager::Unk7F055258()
+void AMultiViewportManager::Render()
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     for (TINT i = 0; i < m_iUnk68; i++) {
@@ -107,19 +107,19 @@ void AMultiViewportManager::Unk7F055258()
         TMatrix44 oMatrix = pFreeCamera->GetMatrix();
         pViewport->m_pRenderCtx->m_pCamera = m_apCameras[i];
         oMatrix.SetTranslation(pFreeCamera->GetMatrix().GetTranslation());
-        Unk7F055488(pCamera, oMatrix, *pFreeCamera);
+        SetUpCamera(pCamera, oMatrix, *pFreeCamera);
         TRenderContext *pOldContext = pRenderer->GetCurrentContext();
         pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
-        pRenderer->m_oMatrixStack.Unk7F055528();
+        pRenderer->m_oMatrixStack.Reset();
         pRenderer->m_oMatrixStack.Top().Identity();
         pViewport->m_pRenderCtx->m_AmbientColor.Set(s_oAMultiViewportManagerColour.x, s_oAMultiViewportManagerColour.y,
                                                     s_oAMultiViewportManagerColour.z, 0.0f);
         pViewport->Begin();
         pCamera->Render();
-        pRenderer->m_oMatrixStack.Unk7F055548(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
+        pRenderer->m_oMatrixStack.Push(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
         pViewport->m_pRenderCtx->m_pCamera = pCamera;
         lbl_801958A0->Unk7F05FE2C();
-        ATerrainInterface::GetSingleton()->Unk7F046804();
+        ATerrainInterface::GetSingleton()->UpdateSections();
         pRenderer->GetCurrentContext()->SetModelViewMatrix(pRenderer->GetCurrentContext()->m_oWorldViewMatrix);
         lbl_80195DF0->Unk7F21F6E0();
         pRenderer->m_oMatrixStack.Pop();
@@ -127,9 +127,9 @@ void AMultiViewportManager::Unk7F055258()
     }
 }
 
-TINT AMultiViewportManager::Unk7F055480() const { return m_iUnk70; }
+TINT AMultiViewportManager::GetCurrentViewport() const { return m_iUnk70; }
 
-void AMultiViewportManager::Unk7F055488(TCameraObject *a_pCamera, const TMatrix44 &a_rMatrix,
+void AMultiViewportManager::SetUpCamera(TCameraObject *a_pCamera, const TMatrix44 &a_rMatrix,
                                         const AFreeCamera &a_rInfo)
 {
     a_pCamera->SetProjectionCentreX(a_rInfo.m_oMatrix.m_fProjectionCentreX);
@@ -146,13 +146,13 @@ static TFLOAT UnkStripped2()
     return -1.0f;
 }
 
-// Out of line: the original has it after Unk7F055488.
+// Out of line: the original has it after SetUpCamera.
 void AMultiViewportManager::Unk03()
 {
-    Unk7F0551C0();
+    DestroyViewports();
 }
 
-void TMatrixStack::Unk7F055528()
+void TMatrixStack::Reset()
 {
     m_iTop = 0;
 }
@@ -162,7 +162,7 @@ TMatrix44 &TMatrixStack::Top()
     return m_aMatrices[m_iTop];
 }
 
-void TMatrixStack::Unk7F055548(const TMatrix44 &a_rMatrix)
+void TMatrixStack::Push(const TMatrix44 &a_rMatrix)
 {
     m_iTop++;
     if (m_iTop <= 0x13)

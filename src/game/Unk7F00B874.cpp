@@ -66,7 +66,7 @@ void Unk7F00BC34(void *a_pData);
 
 void TUnk7F00B874::Unk01()
 {
-    ASoundManager::ms_pSingleton->Unk7F03DCB8(TFALSE);
+    ASoundManager::ms_pSingleton->SetMuted(TFALSE);
 
     m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x119), Unk7F00BC14, &m_pSelf, 0, -1.0f, -1.0f)
         ->SetEnabled(TTRUE);

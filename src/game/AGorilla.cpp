@@ -60,11 +60,11 @@ AGorilla::AGorilla()
     m_oUnk84.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_iUnk2F4 = oModel->Unk7F05C1C0(TString8("c_l_hand"));
+        m_iUnk2F4 = oModel->GetBone(TString8("c_l_hand"));
     }
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_iUnk2F8 = oModel->Unk7F05C1C0(TString8("c_r_hand"));
+        m_iUnk2F8 = oModel->GetBone(TString8("c_r_hand"));
     }
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 1.0f);
 }
@@ -219,11 +219,11 @@ void AGorilla::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TMatrix44 oRight;
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                oModel->Unk7F05C25C(m_iUnk2F4, oLeft);
+                oModel->GetBoneMatrix(m_iUnk2F4, oLeft);
             }
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                oModel->Unk7F05C25C(m_iUnk2F8, oRight);
+                oModel->GetBoneMatrix(m_iUnk2F8, oRight);
             }
             TVector4 avHands[2];
             avHands[0] = oLeft.GetTranslation();

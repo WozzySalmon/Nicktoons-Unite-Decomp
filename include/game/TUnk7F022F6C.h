@@ -12,7 +12,7 @@ class PProperties;
 class TSkeleton;
 class TString8;
 
-// The model's skeleton as AModelInstance::Unk7F05BBAC hands it out (a
+// The model's skeleton as AModelInstance::GetSkeleton hands it out (a
 // TSkeleton; the named animations only pass it on).
 class TUnk7F05BBAC {
 public:

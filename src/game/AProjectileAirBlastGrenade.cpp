@@ -35,7 +35,7 @@ extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
 // The vortex's model matrix, returned by value (the other unit declares the
 // same function with no result, but the caller here supplies r4).
-void Unk7F17A1E0(AProjectileAirBlastVortex *a_pObject, TVector4 &a_rOut);
+void GetVortexPosition(AProjectileAirBlastVortex *a_pObject, TVector4 &a_rOut);
 
 extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
 
@@ -50,13 +50,13 @@ AProjectileAirBlastGrenade::AProjectileAirBlastGrenade()
     m_fUnkCC = lbl_8019599C->m_pUnk34->m_fUnk50;
 
     m_oRef40 = lbl_801958A0->Unk7F05F25C(TString8("jimmy_wpnsphere", 0));
-    m_oRef40->Unk7F05C010(0);
-    m_oRef40->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_oRef40->Unk7F05C808();
+    m_oRef40->SetVisible(0);
+    m_oRef40->SetMatrix(TMatrix44::IDENTITY);
+    m_oRef40->SetBlendModeAlpha();
 
     m_oRef44 = lbl_801958A0->Unk7F05F25C(TString8("jimmy_weaponglow", 0));
-    m_oRef44->Unk7F05C010(0);
-    m_oRef44->Unk7F05C808();
+    m_oRef44->SetVisible(0);
+    m_oRef44->SetBlendModeAlpha();
     m_oRef44->m_uiUnk14 |= 0x10;
 }
 
@@ -79,20 +79,20 @@ void AProjectileAirBlastGrenade::Unk05(const TVector4 &a_rUnk10, const TVector4 
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     m_pUnkC4 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196E3C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
-void AProjectileAirBlastGrenade::Unk7F1789E8(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50)
+void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50)
 {
     m_fUnk50 = a_fUnk50;
     m_iUnk54 = 1;
     m_iUnkC8 = a_iUnkC8;
     m_pUnk48 = a_pUnk48;
-    m_oRef40->Unk7F05C5A0(1.0f);
-    m_oRef44->Unk7F05C5A0(1.0f);
+    m_oRef40->SetOpacity(1.0f);
+    m_oRef44->SetOpacity(1.0f);
     TVector4 &vSphere = m_oRef40->m_vUnk20;
     vSphere.x = 1.0f;
     vSphere.y = 1.0f;
@@ -111,17 +111,17 @@ void AProjectileAirBlastGrenade::Unk7F1789E8(ANTWorldEntity *a_pUnk48, TINT a_iU
 void AProjectileAirBlastGrenade::Unk03(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk54 == 1) {
-        Unk7F178AD0(a_fDeltaTime);
+        UpdateFlight(a_fDeltaTime);
         return;
     }
-    Unk7F179210(a_fDeltaTime);
+    UpdateExplosion(a_fDeltaTime);
 }
 
-void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
+void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
 {
     if (lbl_8019806C == m_fUnk34) {
-        m_oRef40->Unk7F05C010(1);
-        m_oRef44->Unk7F05C010(1);
+        m_oRef40->SetVisible(1);
+        m_oRef44->SetVisible(1);
     }
     m_vUnk20.y += lbl_8019599C->m_pUnk34->m_fUnk40 * a_fDeltaTime;
     TVector4 vPrev(m_vUnk10);
@@ -139,17 +139,17 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
     if (lbl_801984D0 <= m_fUnk50)
         m_fUnk50 -= lbl_801984D0;
     oDirection.Unk7F293358(m_fUnk50);
-    m_oRef40->Unk7F05BBDC(oDirection);
-    m_oRef44->Unk7F05BEC0(m_vUnk10);
+    m_oRef40->SetMatrix(oDirection);
+    m_oRef44->SetPosition(m_vUnk10);
 
     if (m_pUnkC4)
         ((AParticleSystemGeneric *)m_pUnkC4)->m_vPosition = m_vUnk10;
 
-    TFLOAT fScale = m_oRef40->Unk7F05C5B8();
+    TFLOAT fScale = m_oRef40->GetOpacity();
     if (fScale > 0.0f) {
         fScale -= a_fDeltaTime * (1.0f / lbl_8019599C->m_pUnk34->m_fUnk3C);
-        m_oRef40->Unk7F05C5A0(fScale);
-        m_oRef44->Unk7F05C5A0(fScale);
+        m_oRef40->SetOpacity(fScale);
+        m_oRef44->SetOpacity(fScale);
     }
 
     TINT iFlags = m_iUnkC8 == 100 ? 0x42 : 0xC1;
@@ -181,8 +181,8 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
                 oDirection.LookAtDirection(vNormal, TVector4::VEC_POSX);
                 oDirection.Unk7F293358(m_fUnk50);
                 oDirection.SetTranslation(vHit);
-                m_oRef40->Unk7F05BBDC(oDirection);
-                m_oRef44->Unk7F05BEC0(vHit);
+                m_oRef40->SetMatrix(oDirection);
+                m_oRef44->SetPosition(vHit);
                 m_iUnk54 = 2;
                 m_fUnk4C = lbl_8019599C->m_pUnk34->m_fUnk4C;
                 TVector4 vBurst(vHit);
@@ -206,7 +206,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
     }
 }
 
-void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
+void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
 {
     m_fUnk4C -= a_fDeltaTime;
     if (m_fUnk4C <= 0.0f) {
@@ -214,11 +214,11 @@ void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TFLOAT fScale = m_oRef40->Unk7F05C5B8();
+    TFLOAT fScale = m_oRef40->GetOpacity();
     if (fScale > 0.0f) {
         fScale -= a_fDeltaTime * (1.0f / lbl_8019599C->m_pUnk34->m_fUnk3C);
-        m_oRef40->Unk7F05C5A0(fScale);
-        m_oRef44->Unk7F05C5A0(fScale);
+        m_oRef40->SetOpacity(fScale);
+        m_oRef44->SetOpacity(fScale);
     }
 
     TFLOAT fSize = m_fUnk4C / lbl_8019599C->m_pUnk34->m_fUnk4C;
@@ -226,15 +226,15 @@ void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
     m_oRef40->m_vUnk20.Set(fSize, fSize, fSize, 1.0f);
     m_oRef44->m_vUnk20.Set(fSize, fSize, fSize, 1.0f);
     TMatrix44 oMatrix;
-    m_oRef40->Unk7F05BDBC(oMatrix);
+    m_oRef40->GetMatrix(oMatrix);
     oMatrix.Unk7F293358(-lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime);
     if (m_pUnkC0) {
         TVector4 vPosition;
-        Unk7F17A1E0(m_pUnkC0, vPosition);
+        GetVortexPosition(m_pUnkC0, vPosition);
         oMatrix.SetTranslation(vPosition);
-        m_oRef44->Unk7F05BEC0(vPosition);
+        m_oRef44->SetPosition(vPosition);
     }
-    m_oRef40->Unk7F05BBDC(oMatrix);
+    m_oRef40->SetMatrix(oMatrix);
     m_oEffect.Unk7F1E7084(a_fDeltaTime);
 
     TUINT32 uiCount;
@@ -265,8 +265,8 @@ void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
 void AProjectileAirBlastGrenade::Unk06()
 {
     AProjectile::Unk06();
-    m_oRef40->Unk7F05C010(0);
-    m_oRef44->Unk7F05C010(0);
+    m_oRef40->SetVisible(0);
+    m_oRef44->SetVisible(0);
     m_pUnk48 = TNULL;
     m_fUnk4C = -1.0f;
     m_iUnk54 = 0;
@@ -286,7 +286,7 @@ void AProjectileAirBlastGrenade::Unk07()
 void AProjectileAirBlastGrenade::Unk04()
 {
     if (m_oRef44->m_uiUnk14 & 1)
-        m_oRef44->Unk7F05D8B4();
+        m_oRef44->UpdateBillboard();
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

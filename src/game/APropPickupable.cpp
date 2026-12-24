@@ -136,7 +136,7 @@ void APropPickupable::Unk88(TVector4 *a_pVectors, TVector4 *a_pVector,
 {
     TMatrix44 oMatrix = *reinterpret_cast<const TMatrix44 *>(a_pVectors);
     TVector4 oVec = *a_pVector;
-    AWorldPropAnimated::Unk7F13D4A4(&oMatrix, &oVec, a_szName);
+    AWorldPropAnimated::Create(&oMatrix, &oVec, a_szName);
     m_iUnk18C = a_iUnk18C;
     m_iUnk1FC = a_iUnk1FC;
     PostCreate();
@@ -233,19 +233,19 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
             }
         }
     } else {
-        // Unk7F169F20 takes the collision object as a TObject.
+        // PickUpBy takes the collision object as a TObject.
         if (m_iUnk180 == 1) {
             if (m_iUnk18C == 1) {
-                Unk7F169F20(*reinterpret_cast<TObject *>(pHit));
+                PickUpBy(*reinterpret_cast<TObject *>(pHit));
                 m_iUnk248 = 1;
             }
             if (m_iUnk188 == 1)
-                Unk7F169F7C();
+                NotifyNearby();
         } else if (Unk90() == 1) {
-            Unk7F169F20(*reinterpret_cast<TObject *>(pHit));
+            PickUpBy(*reinterpret_cast<TObject *>(pHit));
             m_iUnk248 = 1;
             if (m_iUnk188 == 1)
-                Unk7F169F7C();
+                NotifyNearby();
         }
 
         if (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
@@ -293,7 +293,7 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
         // Thrown: at the target in front of the holder if there is one,
         // otherwise forwards.
         TVector4 oDir;
-        ANTWorldEntity *pEntity = Unk7F169D44();
+        ANTWorldEntity *pEntity = FindSnapTo();
         if (pEntity != TNULL) {
             TBOOL bFound = TFALSE;
             oDir = pEntity->m_vTranslation - GetTranslation();
@@ -375,7 +375,7 @@ void APropPickupable::Unk84(TINT a_iUnk)
         TBOOL bPlain;
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-            bPlain = oModel->Unk7F05C628() ^ 1;
+            bPlain = oModel->HasSkinMaterial() ^ 1;
         }
         if (bPlain)
             iFlag = 0;
@@ -401,7 +401,7 @@ void APropPickupable::PostCreate()
 {
     if (Unk7F0846A4(TNULL)) {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05C628();
+        oModel->HasSkinMaterial();
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -415,14 +415,14 @@ void APropPickupable::PostCreate()
     AWorldPropAnimated::PostCreate();
 }
 
-void APropPickupable::Unk7F169CE0(TObject &a_rObject)
+void APropPickupable::SetHolder(TObject &a_rObject)
 {
     TClass *pClass = &ANTWorldEntity::ms_oClass;
     if (a_rObject.GetClass()->IsA(pClass) == 1)
         m_pUnk208 = &static_cast<ANTWorldEntity &>(a_rObject);
 }
 
-ANTWorldEntity *APropPickupable::Unk7F169D44()
+ANTWorldEntity *APropPickupable::FindSnapTo()
 {
     TUnk7F0A7C68 oFilter;
     TUINT32 uiCount;
@@ -437,13 +437,13 @@ ANTWorldEntity *APropPickupable::Unk7F169D44()
             continue;
         TVector4 vA = m_pUnk194->GetCentre();
         TVector4 vB = pResults[i].m_pEntity->GetCentre();
-        if (Unk7F169EA4(&vA, &vB, pResults[i].m_pEntity->GetHalfSize()))
+        if (IsInsideBox(&vA, &vB, pResults[i].m_pEntity->GetHalfSize()))
             pFound = pResults[i].m_pEntity;
     }
     return pFound;
 }
 
-TBOOL APropPickupable::Unk7F169EA4(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_pC)
+TBOOL APropPickupable::IsInsideBox(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_pC)
 {
     TBOOL bResult = TFALSE;
     if (!(a_pA->x < a_pB->x - a_pC->x || a_pA->x > a_pB->x + a_pC->x ||
@@ -453,14 +453,14 @@ TBOOL APropPickupable::Unk7F169EA4(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_p
     return bResult;
 }
 
-void APropPickupable::Unk7F169F20(TObject &a_rObject)
+void APropPickupable::PickUpBy(TObject &a_rObject)
 {
-    Unk7F169CE0(*((ACollisionObject *)&a_rObject)->m_pUnk34);
+    SetHolder(*((ACollisionObject *)&a_rObject)->m_pUnk34);
     HandleMessage(static_cast<TObject *>(this), 0x6E, TNULL);
     m_pUnk208 = TNULL;
 }
 
-void APropPickupable::Unk7F169F7C()
+void APropPickupable::NotifyNearby()
 {
     TUINT32 uiCount = 0;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, 1.0f, &uiCount,
@@ -516,6 +516,6 @@ inline void APropPickupable::Unk87()
     Unk91();
 }
 
-// Stand-in for a stripped function: its -1.0f sits after Unk7F169F7C's
+// Stand-in for a stripped function: its -1.0f sits after NotifyNearby's
 // constants, before the vtables.
 static TSTRIPPED void APropPickupable_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }

@@ -5,7 +5,7 @@
 #include "toshi/Defines.h"
 
 // The entity type a plankton pulse grenade can be aimed at: the grenade's
-// Unk7F177094 reads its word at 0xD0 (just past ANTWorldEntity), and Unk03
+// SetUp reads its word at 0xD0 (just past ANTWorldEntity), and Unk03
 // passes its TObject at +0x18 as the owner of the hit notification.
 class TUnk7F177094 : public ANTWorldEntity {
 public:

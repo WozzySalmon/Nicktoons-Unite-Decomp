@@ -67,7 +67,7 @@ APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
 
 APropPlatform::~APropPlatform()
 {
-    Unk7F1505C4();
+    StopMoveSound();
 }
 
 extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
@@ -119,7 +119,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->Unk7F069CC4(m_iUnk178, "Snap");
     const char *pMode;
     a_pProperties->Unk7F069ED8(pMode, "TriggerBy");
-    m_iUnk1D0 = Unk7F14F178(pMode);
+    m_iUnk1D0 = GetMoveType(pMode);
     if (m_iUnk1D0 == 0)
         m_iUnk170 = 1;
     a_pProperties->Unk7F069CC4(m_iUnk208, "TriggerOnce");
@@ -130,10 +130,10 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->Unk7F069C10(m_fUnk250, "MaxSoundDistance");
 
     if (TestUnkB8(2))
-        m_pAnimD0->GetModelRef()->Unk7F05C808();
+        m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
 }
 
-TINT APropPlatform::Unk7F14F178(const char *a_pName)
+TINT APropPlatform::GetMoveType(const char *a_pName)
 {
     static const char *s_apNames[] = { "alwaysMove", "trigger", "touch" };
     for (TINT i = 0; i < 3; i++) {
@@ -156,7 +156,7 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
                 if (m_iUnk194 < m_oEntries.Size() - 1) {
                     m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
                     m_oUnk1C0 = m_oEntries.Data()[++m_iUnk194].m_oUnk10.m_oPos;
-                    Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+                    GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                                 m_oEntries.Data()[m_iUnk194 - 1].m_af20[0]);
                 } else {
                     m_iUnk20C = 0;
@@ -167,12 +167,12 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
                             m_iUnk194 = 0;
                             m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
                             m_oUnk1C0 = m_oEntries.Data()[++m_iUnk194].m_oUnk10.m_oPos;
-                            Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+                            GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                                         m_oEntries.Data()[m_iUnk194 - 1].m_af20[0]);
                         } else {
                             m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
                             m_oUnk1C0 = m_vUnk1A0;
-                            Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+                            GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                                         m_oEntries.Data()[m_iUnk194].m_af20[0]);
                         }
                     }
@@ -182,49 +182,49 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
             if (m_iUnk198 == 2) {
                 m_oUnk1B0 = m_vTranslation;
                 m_oUnk1C0 = m_oEntries.Data()[--m_iUnk194].m_oUnk10.m_oPos;
-                Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+                GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                             m_oEntries.Data()[m_iUnk194].m_af20[0]);
-                Unk7F14FE8C();
+                ReverseRotations();
             }
             if (m_iUnk198 == 0) {
                 if (m_iUnk194 > 0) {
                     m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
                     m_oUnk1C0 = m_oEntries.Data()[--m_iUnk194].m_oUnk10.m_oPos;
-                    Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+                    GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                                 m_oEntries.Data()[m_iUnk194 + 1].m_af20[0]);
                 } else {
                     m_iUnk170 = m_iUnk198;
                     m_iUnk1F8 = m_iUnk198;
-                    Unk7F14FE8C();
-                    Unk7F1505C4();
+                    ReverseRotations();
+                    StopMoveSound();
                 }
             }
         }
 
-        Unk7F14F90C(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
-        Unk7F14FDE4(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
+        MoveTowards(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
+        UpdateDelay(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
         if (m_iUnk224 == 0)
-            Unk7F14FC98(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
+            UpdateRotation(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
     }
 
     if (m_iSound != -1)
-        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iSound, m_vTranslation, 0.0f);
+        ASoundManager::ms_pSingleton->SetCuePosition(m_iSound, m_vTranslation, 0.0f);
 }
 
-void APropPlatform::Unk7F14F90C(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDeltaTime)
+void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDeltaTime)
 {
     if (a_vFrom.IsEqual(a_vTo) || m_vTranslation.IsEqual(a_vTo)) {
-        Unk7F1505C4();
+        StopMoveSound();
         return;
     }
-    if (Unk7F150660() == 1)
-        Unk7F150608();
+    if (IsCameraClose() == 1)
+        StartMoveSound();
     else
-        Unk7F1505C4();
+        StopMoveSound();
 
     m_iUnk198 = 1;
     TVector4 vPos = m_vTranslation;
-    TBOOL bArrived = Unk7F15000C(a_vFrom, a_vTo, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
+    TBOOL bArrived = StepTowards(a_vFrom, a_vTo, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
 
     TVector4 vDirection = m_vUnk1E0;
     TFLOAT fDistance = m_vUnk1E0.Magnitude();
@@ -264,7 +264,7 @@ void APropPlatform::Unk7F14F90C(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
     }
 }
 
-void APropPlatform::Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
+void APropPlatform::UpdateRotation(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
 {
     TFLOAT fUnk = fabs(m_fUnk218);
     m_iUnk224 = 0;
@@ -296,7 +296,7 @@ void APropPlatform::Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
     SetMatrix(oMatrix);
 }
 
-void APropPlatform::Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
+void APropPlatform::UpdateDelay(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk198 == 3) {
         TFLOAT fDelay = a_oEntry.m_af20[1];
@@ -325,7 +325,7 @@ void APropPlatform::Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
     }
 }
 
-void APropPlatform::Unk7F14FE8C()
+void APropPlatform::ReverseRotations()
 {
     T2DynamicVector<TUnk7F14E150> *pVector = &m_oEntries;
     for (TINT i = 0; i < pVector->Size(); i++) {
@@ -334,7 +334,7 @@ void APropPlatform::Unk7F14FE8C()
     }
 }
 
-void APropPlatform::Unk7F14FEEC(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
+void APropPlatform::GetStep(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
                                 TVector4 *a_pOut, TFLOAT a_fStep)
 {
     if (m_iUnk1F0 != 1) {
@@ -361,7 +361,7 @@ void APropPlatform::Unk7F14FEEC(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
 
 // Each step component between -0.001 and 0.001 (but not 0) is pushed out to
 // -0.001 or 0.001 first.
-TBOOL APropPlatform::Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vStep,
+TBOOL APropPlatform::StepTowards(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vStep,
                                  TVector4 &a_rPos, TVector4 &a_rOffset)
 {
     if (a_vStep.x > -0.001f && a_vStep.x < 0.0f)
@@ -422,7 +422,7 @@ TBOOL APropPlatform::Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vS
     }
 
     if (m_iUnk1D4 == 1 && m_iUnk1D8 == 1 && m_iUnk1DC == 1) {
-        Unk7F150388();
+        ResetArrival();
         m_iUnk1F0 = 0;
         m_vUnk1E0 = TVector4::VEC_ZERO;
         return TTRUE;
@@ -430,7 +430,7 @@ TBOOL APropPlatform::Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vS
     return TFALSE;
 }
 
-void APropPlatform::Unk7F150388()
+void APropPlatform::ResetArrival()
 {
     m_iUnk1D4 = 0;
     m_iUnk1D8 = 0;
@@ -509,21 +509,21 @@ void APropPlatform::Unk7F1505B0()
         m_iUnk170 = 0;
 }
 
-void APropPlatform::Unk7F1505C4()
+void APropPlatform::StopMoveSound()
 {
     if (m_iSound != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iSound);
+        ASoundManager::ms_pSingleton->StopCue(m_iSound);
         m_iSound = -1;
     }
 }
 
-void APropPlatform::Unk7F150608()
+void APropPlatform::StartMoveSound()
 {
     if (m_iUnk24C != -1 && m_iSound == -1)
-        m_iSound = ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk24C, m_vTranslation.AsVector3(), -1.0f);
+        m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk24C, m_vTranslation.AsVector3(), -1.0f);
 }
 
-TBOOL APropPlatform::Unk7F150660()
+TBOOL APropPlatform::IsCameraClose()
 {
     TBOOL bHasSingleton = (TUnk80195670::ms_pSingleton != TNULL);
     if (bHasSingleton == 1) {
@@ -531,7 +531,7 @@ TBOOL APropPlatform::Unk7F150660()
         TVector4 vDistance = pObject->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) - GetTranslation();
         TFLOAT fDistance = fabs(vDistance.Magnitude());
         if (fDistance > m_fUnk254) {
-            Unk7F150758(fDistance);
+            UpdateSoundVolume(fDistance);
             return TTRUE;
         }
         return (bool)(fDistance <= m_fUnk250);
@@ -539,11 +539,11 @@ TBOOL APropPlatform::Unk7F150660()
     return TFALSE;
 }
 
-void APropPlatform::Unk7F150758(TFLOAT a_fDistance)
+void APropPlatform::UpdateSoundVolume(TFLOAT a_fDistance)
 {
     if (a_fDistance > m_fUnk254) {
         TFLOAT fOne = 1.0f;
-        ASoundManager::ms_pSingleton->Unk7F03D2F4(m_iSound,
+        ASoundManager::ms_pSingleton->SetCueVolume(m_iSound,
             fOne - (a_fDistance - m_fUnk254) / (m_fUnk250 - m_fUnk254));
     }
 }

@@ -89,26 +89,26 @@ AJackFenton::AJackFenton()
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pEntity, 1.5f);
 
     m_aGloves[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_jackfentongloveleft", TNULL));
-    m_aGloves[0]->Unk7F05C010(0);
-    m_aGloves[0]->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_aGloves[0]->Unk7F05C808();
+    m_aGloves[0]->SetVisible(0);
+    m_aGloves[0]->SetMatrix(TMatrix44::IDENTITY);
+    m_aGloves[0]->SetBlendModeAlpha();
     m_aGloves[0]->Unk7F05CEC8(0, 0);
     m_aGloves[0]->Unk7F05CD80(1);
     m_afGloveTimes[0] = 0.0f;
     {
         TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
-        m_iUnk414 = ref->Unk7F05C1C0(TString8("c_l_hand", TNULL));
+        m_iUnk414 = ref->GetBone(TString8("c_l_hand", TNULL));
     }
     m_aGloves[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_jackfentongloveright", TNULL));
-    m_aGloves[1]->Unk7F05C010(0);
-    m_aGloves[1]->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_aGloves[1]->Unk7F05C808();
+    m_aGloves[1]->SetVisible(0);
+    m_aGloves[1]->SetMatrix(TMatrix44::IDENTITY);
+    m_aGloves[1]->SetBlendModeAlpha();
     m_aGloves[1]->Unk7F05CEC8(0, 0);
     m_aGloves[1]->Unk7F05CD80(1);
     m_afGloveTimes[1] = 0.0f;
     {
         TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
-        m_iUnk418 = ref->Unk7F05C1C0(TString8("c_r_hand", TNULL));
+        m_iUnk418 = ref->GetBone(TString8("c_r_hand", TNULL));
     }
     SetVisible(1);
 }
@@ -179,12 +179,12 @@ void AJackFenton::Tick(TFLOAT a_fDeltaTime)
                 m_afGloveTimes[i] = 0.0f;
             }
         }
-        m_aGloves[i]->Unk7F05C5A0(fScale);
+        m_aGloves[i]->SetOpacity(fScale);
     }
     m_oUnk41C.Unk7F1F6ED4(a_fDeltaTime);
-    m_aGloves[0]->Unk7F05CFAC(m_oUnk41C.GetUnk0(), 0, m_oUnk41C.GetUnk4(), 0);
+    m_aGloves[0]->SetFXMeshValues(m_oUnk41C.GetUnk0(), 0, m_oUnk41C.GetUnk4(), 0);
     m_oUnk430.Unk7F1F6ED4(a_fDeltaTime);
-    m_aGloves[1]->Unk7F05CFAC(m_oUnk430.GetUnk0(), 0, m_oUnk430.GetUnk4(), 0);
+    m_aGloves[1]->SetFXMeshValues(m_oUnk430.GetUnk0(), 0, m_oUnk430.GetUnk4(), 0);
 
     if (IsAttacking() != 0) {
         TUnk7F076068 oCallback(this);
@@ -210,10 +210,10 @@ void AJackFenton::PreRenderUpdate()
     ANTCharEntity::PreRenderUpdate();
     TMatrix44 m;
     ANTCharEntity *pChar = this;
-    pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk414, m);
-    m_aGloves[0]->Unk7F05BBDC(m);
-    m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk418, m);
-    m_aGloves[1]->Unk7F05BBDC(m);
+    pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk414, m);
+    m_aGloves[0]->SetMatrix(m);
+    m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk418, m);
+    m_aGloves[1]->SetMatrix(m);
 }
 
 void AJackFenton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
@@ -351,7 +351,7 @@ void AJackFenton::SetVisible(TINT a_iUnk)
 {
     AEnemy::SetVisible(a_iUnk);
     for (TINT i = 0; i < 2; i++)
-        m_aGloves[i]->Unk7F05C010(a_iUnk);
+        m_aGloves[i]->SetVisible(a_iUnk);
 }
 
 void AJackFenton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)

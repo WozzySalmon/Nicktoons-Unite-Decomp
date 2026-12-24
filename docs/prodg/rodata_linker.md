@@ -493,7 +493,7 @@ const` array is likewise written among that function's constants, while a
 file-level one is written at the end. This holds for a `static inline`
 helper in the `.cpp` that nothing calls: its strings still land where it
 is defined (an unused `GetCalamitousBoss()` put `"CalamitousBoss"` ahead
-of `Unk7F23B5A0`'s other strings in ASSeqController).
+of `RemoveUnusedActors`'s other strings in ASSeqController).
 
 Float literals behave differently: an inline function that is never
 emitted still puts its float constants into `.rodata`, but at the **end**

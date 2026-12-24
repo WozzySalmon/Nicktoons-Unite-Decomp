@@ -39,21 +39,21 @@ AWeaponFoamGloves::AWeaponFoamGloves()
         new (&((TMatrix44 *)pBuffer)[i]) TMatrix44();
     m_pUnk70 = pBuffer;
     m_pUnk2C = lbl_801958A0->Unk7F05F25C(TString8("bob_glove_R", 0));
-    m_pUnk2C->Unk7F05C010(0);
+    m_pUnk2C->SetVisible(0);
     m_pUnk2C->Unk7F05D0AC();
     m_pUnk28 = lbl_801958A0->Unk7F05F25C(TString8("bob_glove_L", 0));
-    m_pUnk28->Unk7F05C010(0);
+    m_pUnk28->SetVisible(0);
     m_pUnk28->Unk7F05D0AC();
     TFLOAT *pTimers = m_afUnk60;
-    m_iUnk30 = m_pUnk2C->Unk7F05C1C0(TString8("trail", 0));
-    m_iUnk34 = m_pUnk28->Unk7F05C1C0(TString8("trail", 0));
+    m_iUnk30 = m_pUnk2C->GetBone(TString8("trail", 0));
+    m_iUnk34 = m_pUnk28->GetBone(TString8("trail", 0));
     for (TINT i = 0; i < 2; i++) {
         m_apUnk58[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_sbtrail", 0));
         if (m_apUnk58[i] != TNULL) {
-            m_apUnk58[i]->Unk7F05C808();
+            m_apUnk58[i]->SetBlendModeAlpha();
             m_apUnk58[i]->Unk7F05CD80(0);
-            m_apUnk58[i]->Unk7F05C5A0(0.0f);
-            m_apUnk58[i]->Unk7F05C010(0);
+            m_apUnk58[i]->SetOpacity(0.0f);
+            m_apUnk58[i]->SetVisible(0);
         }
         pTimers[i] = 0.0f;
     }
@@ -98,18 +98,18 @@ void AWeaponFoamGloves::Unk7F18BA14(void *a_pEntity)
     ANTWorldEntityAnimated *pEntity = static_cast<ANTWorldEntityAnimated *>(a_pEntity);
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        m_iUnk18 = oRef.Get()->Unk7F05C1C0(TString8("c_r_hand", 0));
+        m_iUnk18 = oRef.Get()->GetBone(TString8("c_r_hand", 0));
     }
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        m_iUnk1C = oRef.Get()->Unk7F05C1C0(TString8("ch_l_locator", 0));
+        m_iUnk1C = oRef.Get()->GetBone(TString8("ch_l_locator", 0));
     }
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        m_iUnk54 = oRef.Get()->Unk7F05C1C0(TString8("ch_main_locator", 0));
+        m_iUnk54 = oRef.Get()->GetBone(TString8("ch_main_locator", 0));
     }
-    m_iUnk10 = m_pUnk2C->Unk7F05C1C0(TString8("karateglove_r_locator", 0));
-    m_iUnk14 = m_pUnk28->Unk7F05C1C0(TString8("karateglove_l_locator", 0));
+    m_iUnk10 = m_pUnk2C->GetBone(TString8("karateglove_r_locator", 0));
+    m_iUnk14 = m_pUnk28->GetBone(TString8("karateglove_l_locator", 0));
     m_pUnk40 = new TUnk7F1E6BEC(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
     m_pUnk44 = new TUnk7F1E6BEC(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
     m_pEntity = a_pEntity;
@@ -118,9 +118,9 @@ void AWeaponFoamGloves::Unk7F18BA14(void *a_pEntity)
 void AWeaponFoamGloves::Unk7F18B490(TBOOL a_bUnk)
 {
     if (m_pUnk28)
-        m_pUnk28->Unk7F05C010(a_bUnk);
+        m_pUnk28->SetVisible(a_bUnk);
     if (m_pUnk2C)
-        m_pUnk2C->Unk7F05C010(a_bUnk);
+        m_pUnk2C->SetVisible(a_bUnk);
 }
 
 void AWeaponFoamGloves::Unk7F190778(TFLOAT a_fScale)
@@ -225,7 +225,7 @@ void AWeaponFoamGloves::Unk7F190DB8()
     TMatrix44 oBase = TMatrix44::IDENTITY;
     {
         TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
-        oRef.Get()->Unk7F05C214(m_iUnk18, oBone);
+        oRef.Get()->GetBoneLocalMatrix(m_iUnk18, oBone);
     }
     {
         oBase.Translate(0.026f, 0.048f, 0.002f);
@@ -236,17 +236,17 @@ void AWeaponFoamGloves::Unk7F190DB8()
         oRef.Get()->m_pUnk04->GetLocalMatrixImp(oLocal);
     }
     oOut = oLocal * oBone * oBase;
-    m_pUnk2C->Unk7F05BBDC(oOut);
+    m_pUnk2C->SetMatrix(oOut);
     {
         TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
-        oRef.Get()->Unk7F05C214(m_iUnk1C, oBone);
+        oRef.Get()->GetBoneLocalMatrix(m_iUnk1C, oBone);
     }
     {
         TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
         oRef.Get()->m_pUnk04->GetLocalMatrixImp(oLocal);
     }
     oOut = oLocal * oBone;
-    m_pUnk28->Unk7F05BBDC(oOut);
+    m_pUnk28->SetMatrix(oOut);
 }
 
 void AWeaponFoamGloves::Unk7F1913E0(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fUnk)
@@ -264,8 +264,8 @@ void AWeaponFoamGloves::Unk7F19144C(TINT a_iIndex)
 {
     m_afUnk60[a_iIndex] = 0.33f;
     if (m_apUnk58[a_iIndex]) {
-        m_apUnk58[a_iIndex]->Unk7F05C010(1);
-        m_apUnk58[a_iIndex]->Unk7F05C5A0(0.0f);
+        m_apUnk58[a_iIndex]->SetVisible(1);
+        m_apUnk58[a_iIndex]->SetOpacity(0.0f);
     }
 }
 
@@ -275,29 +275,29 @@ void AWeaponFoamGloves::Unk7F1914BC(TFLOAT a_fDeltaTime)
     TMatrix44 oBone;
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        oRef.Get()->Unk7F05C25C(m_iUnk54, oBone);
+        oRef.Get()->GetBoneMatrix(m_iUnk54, oBone);
     }
     for (TINT i = 0; i <= 1; i++) {
         if (m_afUnk60[i] > 0.0f) {
             TFLOAT fTimer = m_afUnk60[i] -= a_fDeltaTime;
             if (fTimer <= 0.0f) {
-                m_apUnk58[i]->Unk7F05C010(0);
+                m_apUnk58[i]->SetVisible(0);
                 m_afUnk60[i] = 0.0f;
             } else {
                 TFLOAT fValue = 0.33f - fTimer;
                 if (fValue <= 0.1f)
-                    m_apUnk58[i]->Unk7F05C5A0(fValue * 10.0f);
+                    m_apUnk58[i]->SetOpacity(fValue * 10.0f);
                 else if (fValue >= 0.18f)
-                    m_apUnk58[i]->Unk7F05C5A0(fTimer * 6.6666665f);
+                    m_apUnk58[i]->SetOpacity(fTimer * 6.6666665f);
                 else
-                    m_apUnk58[i]->Unk7F05C5A0(1.0f);
+                    m_apUnk58[i]->SetOpacity(1.0f);
                 if (m_iUnk68 == 1 && m_apUnk58[i]) {
                     if (i == 1) {
                         TMatrix44 oMatrix = TMatrix44::IDENTITY;
                         Unk7F191A30(oBone, oMatrix);
-                        m_apUnk58[i]->Unk7F05BBDC(oMatrix);
+                        m_apUnk58[i]->SetMatrix(oMatrix);
                     } else {
-                        m_apUnk58[i]->Unk7F05BBDC(oBone);
+                        m_apUnk58[i]->SetMatrix(oBone);
                     }
                 }
             }
@@ -332,7 +332,7 @@ void AWeaponFoamGloves::Unk7F191768()
     TVector4 vLeft;
     TVector4 vRight;
     TMatrix44 oMatrix;
-    m_pUnk2C->Unk7F05C25C(m_iUnk30, oMatrix);
+    m_pUnk2C->GetBoneMatrix(m_iUnk30, oMatrix);
     oMatrix.GetTranslation(vLeft);
     vLeft.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
     m_pUnk44->Unk7F1E6AEC(vLeft, fSpeed, iType, 0);
@@ -340,7 +340,7 @@ void AWeaponFoamGloves::Unk7F191768()
         m_pUnk48->m_pUnkC->m_pUnk0->m_vPosition = vLeft;
         m_pUnk48->EmitCount(0x10);
     }
-    m_pUnk28->Unk7F05C25C(m_iUnk34, oMatrix);
+    m_pUnk28->GetBoneMatrix(m_iUnk34, oMatrix);
     oMatrix.GetTranslation(vRight);
     vRight.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
     m_pUnk40->Unk7F1E6AEC(vRight, fSpeed, iType, 0);

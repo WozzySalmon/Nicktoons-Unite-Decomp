@@ -20,7 +20,7 @@ public:
     virtual TINT Unk7F1572C4() { return 0; } // slot 85: fn_7F156AE8, inline
 
     // Builds the named animation from the model's set (fn_7F15686C).
-    void Unk7F15686C();
+    void CreateAnimations();
 
     TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
     TFLOAT m_fUnk194;        // 0x194

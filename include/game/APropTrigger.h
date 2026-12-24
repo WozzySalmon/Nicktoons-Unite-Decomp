@@ -34,7 +34,7 @@ public:
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     // fn_7F153FCC returns 0/1; APropTriggerEndLevel's slot 32 tests it.
     // a_rObject is the object that touched the trigger.
-    virtual TBOOL Unk7F153FCC(TObject &a_rObject); // slot 72
+    virtual TBOOL AcceptsObject(TObject &a_rObject); // slot 72
 
     // Stand-in for an inline member removed by the linker: its -1.0f stays
     // in the original's .rodata (the function itself is TSTRIPPED).

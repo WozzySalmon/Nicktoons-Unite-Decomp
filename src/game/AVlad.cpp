@@ -103,8 +103,8 @@ AVlad::AVlad()
     }
     ANTCharEntity::Unk7F07F678(0);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(static_cast<ANTCharEntity *>(this), 1.5f);
-    m_iUnk420 = GetModel(this)->Unk7F05C1C0(TString8("c_r_hand"));
-    m_iUnk424 = GetModel(this)->Unk7F05C1C0(TString8("c_l_hand"));
+    m_iUnk420 = GetModel(this)->GetBone(TString8("c_r_hand"));
+    m_iUnk424 = GetModel(this)->GetBone(TString8("c_l_hand"));
     m_pUnk4AC = new TUnk7F1E5D34(this, -1.2f);
     SetHudElement((TUnk7F01C4FC *)new TUnk7F01F00C(static_cast<ANTCharEntity *>(this)));
     Unk7F0EEAF0();
@@ -118,8 +118,8 @@ AVlad::AVlad()
 
 AVlad::~AVlad()
 {
-    if (m_pShield410->Unk7F1ED4DC() != 0)
-        m_pShield410->Unk7F1ECBF8();
+    if (m_pShield410->IsUp() != 0)
+        m_pShield410->Lower();
     if (m_pShield410)
         delete m_pShield410;
     if (m_pUnk4AC)
@@ -223,13 +223,13 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
 
 void AVlad::Unk7F0EF1FC()
 {
-    if (GetState() == 0x83 && m_pShield410->Unk7F1ED4DC() != 0) {
-        m_pShield410->Unk7F1ECBF8();
+    if (GetState() == 0x83 && m_pShield410->IsUp() != 0) {
+        m_pShield410->Lower();
     } else if (m_iUnk498 == 0) {
         m_vUnk450 = m_vTranslation;
         Unk7F0EF4A4(2);
-        if (m_pShield410->Unk7F1ED4DC() == 0)
-            m_pShield410->Unk7F1ECAC4();
+        if (m_pShield410->IsUp() == 0)
+            m_pShield410->Raise();
     } else if (m_iUnk414 != 1 && m_fUnk434 < 0.0f) {
         switch (m_iUnk498) {
         case 2:
@@ -261,8 +261,8 @@ void AVlad::Unk7F0EF4A4(TINT a_iState)
     case 2: {
         TUnk7F0F5E48Object *pValues = g_pUnk80195B1C->m_pUnkC;
         m_fUnk434 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pValues->m_fUnkB0, pValues->m_fUnkB4);
-        if (m_pShield410->Unk7F1ED4DC() == 0)
-            m_pShield410->Unk7F1ECAC4();
+        if (m_pShield410->IsUp() == 0)
+            m_pShield410->Raise();
         if (m_iUnk42C >= g_pUnk80195B1C->m_pUnkC->m_iUnkCC)
             m_iUnk42C = 0;
         break;
@@ -281,8 +281,8 @@ void AVlad::Unk7F0EF4A4(TINT a_iState)
         break;
     case 8:
         m_fUnk434 = g_pUnk80195B1C->m_pUnkC->m_fUnkC8;
-        if (m_pShield410->Unk7F1ED4DC() != 0)
-            m_pShield410->Unk7F1ECBF8();
+        if (m_pShield410->IsUp() != 0)
+            m_pShield410->Lower();
         if (m_pUnk4AC->m_iUnk18 == 0)
             m_pUnk4AC->Unk7F1E5FF8();
         break;
@@ -313,7 +313,7 @@ void AVlad::Unk7F0EF8E8(TFLOAT a_fDeltaTime)
         TVector4 vHand;
         {
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iUnk420, oHand);
+            oModel->GetBoneMatrix(m_iUnk420, oHand);
         }
         oHand.GetTranslation(vHand);
         m_oUnk49C.Unk7F1E5410(vHand);
@@ -332,7 +332,7 @@ void AVlad::Unk7F0EFA14()
     TVector4 vTarget;
     TMatrix44 oHand;
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk420, oHand);
+    pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk420, oHand);
     vHand = oHand.GetTranslation();
     if (m_iUnk428 > 5)
         m_iUnk428 = 1;
@@ -419,7 +419,7 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         return;
     }
 
-    if (Unk7F0776EC(a_iUnk) && a_iUnk != 4 && a_iUnk != 5 && m_pShield410->Unk7F1ED4DC() == 0) {
+    if (Unk7F0776EC(a_iUnk) && a_iUnk != 4 && a_iUnk != 5 && m_pShield410->IsUp() == 0) {
         if (Unk7F0803B8()) {
             m_iUnk414 = 1;
             if (m_iUnk498 != 1)
@@ -488,8 +488,8 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             else if (m_iUnk498 == 3)
                 Unk7F0EF4A4(4);
         } else if (GetState() == 0x51) {
-            if (m_pShield410->Unk7F1ED4DC() != 0)
-                m_pShield410->Unk7F1ECBF8();
+            if (m_pShield410->IsUp() != 0)
+                m_pShield410->Lower();
         } else if (GetState() == 0x4E) {
             Unk7F0F0EF8();
         } else if (GetState() == 0x53) {
@@ -541,7 +541,7 @@ void AVlad::PlayStateAnimation(TINT a_iState)
         TVector4 vHand;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iUnk420, oHand);
+            oModel->GetBoneMatrix(m_iUnk420, oHand);
         }
         oHand.GetTranslation(vHand);
         m_oUnk49C.Unk7F1E5320(vHand);
@@ -610,8 +610,8 @@ void AVlad::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 
 void AVlad::OnDeath()
 {
-    if (m_pShield410->Unk7F1ED4DC() != 0)
-        m_pShield410->Unk7F1ECBF8();
+    if (m_pShield410->IsUp() != 0)
+        m_pShield410->Lower();
 }
 
 void AVlad::Reset(TINT a_iUnk)
@@ -684,7 +684,7 @@ void AVlad::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
     AEnemyBoss::UpdateVisibility(a_pUnk, a_iCount);
     if (m_pShield410 != TNULL) {
-        if (m_pShield410->Unk7F1ED4DC() != 0)
+        if (m_pShield410->IsUp() != 0)
             m_pShield410->PreRenderUpdate();
     }
     m_oUnk4B0.Unk7F1EA844();
@@ -713,10 +713,10 @@ TFLOAT AVlad::Unk7F0F12F0()
 TBOOL AVlad::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0) {
-        if (m_pShield410->Unk7F1ED4DC() != 0)
-            m_pShield410->Unk7F1ECBF8();
-    } else if (m_pShield410->Unk7F1ED4DC() == 0) {
-        m_pShield410->Unk7F1ECAC4();
+        if (m_pShield410->IsUp() != 0)
+            m_pShield410->Lower();
+    } else if (m_pShield410->IsUp() == 0) {
+        m_pShield410->Raise();
     }
     return ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
@@ -724,8 +724,8 @@ TBOOL AVlad::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 void AVlad::SetFrozen(TINT a_iUnk)
 {
     static_cast<ANTWorldEntity *>(this)->SetVisible(a_iUnk ^ 1);
-    if (m_pShield410->Unk7F1ED4DC() != 0)
-        m_pShield410->Unk7F1ECBF8();
+    if (m_pShield410->IsUp() != 0)
+        m_pShield410->Lower();
     TUnk7F1E5D34 *pEffect = m_pUnk4AC;
     if (pEffect->m_iUnk18 != 0)
         pEffect->Unk7F1E6144();

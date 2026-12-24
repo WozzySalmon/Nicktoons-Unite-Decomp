@@ -27,7 +27,7 @@ APropFleabossGenerator::APropFleabossGenerator()
     for (TINT i = 0; i < 4; i++) {
         strName.Format("dummy0%d", i + 1);
         TUnk7F059C10 *pD0 = &m_oUnkD0;
-        m_aiUnk178[i] = pD0->m_pUnk2C->Unk7F05C1C0(strName);
+        m_aiUnk178[i] = pD0->m_pUnk2C->GetBone(strName);
     }
 
     for (TINT i = 3; i > 0; i--)
@@ -77,43 +77,43 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
     for (TINT i = 0; i < 3; i++) {
         if (!m_aUnk118[i]) {
             m_aUnk118[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgenimpact"));
-            m_aUnk118[i]->Unk7F05C010(1);
-            m_aUnk118[i]->Unk7F05C808();
-            m_aUnk118[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+            m_aUnk118[i]->SetVisible(1);
+            m_aUnk118[i]->SetBlendModeAlpha();
+            m_aUnk118[i]->SetMatrix(TMatrix44::IDENTITY);
         }
     }
 
     if (m_aUnk118[0])
-        m_iUnk138 = m_aUnk118[0]->Unk7F05C1C0(TString8("dummy05"));
+        m_iUnk138 = m_aUnk118[0]->GetBone(TString8("dummy05"));
 
     if (!m_oUnk110) {
         m_oUnk110 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgencharge"));
-        m_oUnk110->Unk7F05C010(1);
-        m_oUnk110->Unk7F05BBDC(TMatrix44::IDENTITY);
-        m_oUnk110->Unk7F05C808();
+        m_oUnk110->SetVisible(1);
+        m_oUnk110->SetMatrix(TMatrix44::IDENTITY);
+        m_oUnk110->SetBlendModeAlpha();
         m_oUnk110->Unk7F05CEC8(0, 0);
         m_oUnk110->Unk7F05CD80(0);
     }
     if (!m_oUnk114) {
         m_oUnk114 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgenchargeadd"));
-        m_oUnk114->Unk7F05C010(1);
-        m_oUnk114->Unk7F05BBDC(TMatrix44::IDENTITY);
-        m_oUnk114->Unk7F05C808();
+        m_oUnk114->SetVisible(1);
+        m_oUnk114->SetMatrix(TMatrix44::IDENTITY);
+        m_oUnk114->SetBlendModeAlpha();
         m_oUnk114->Unk7F05CEC8(0, 0);
         m_oUnk114->Unk7F05CD80(0);
     }
     if (!m_oUnk124) {
         m_oUnk124 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgenglow"));
-        m_oUnk124->Unk7F05C010(1);
-        m_oUnk124->Unk7F05C808();
-        m_oUnk124->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_oUnk124->SetVisible(1);
+        m_oUnk124->SetBlendModeAlpha();
+        m_oUnk124->SetMatrix(TMatrix44::IDENTITY);
         m_oUnk124->m_uiUnk14 |= 0x10;
     }
     if (!m_oUnk128) {
         m_oUnk128 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgensphere"));
-        m_oUnk128->Unk7F05C010(1);
-        m_oUnk128->Unk7F05C808();
-        m_oUnk128->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_oUnk128->SetVisible(1);
+        m_oUnk128->SetBlendModeAlpha();
+        m_oUnk128->SetMatrix(TMatrix44::IDENTITY);
     }
 
     SetHalfSize(TVector4(1.7f, 2.8f, 1.7f));
@@ -126,7 +126,7 @@ void APropFleabossGenerator::PostCreate()
     {
         AModelInstance *pOwnerModel = m_oUnkD0.m_pUnk2C;
         TMatrix44 oTransform = GetTransform();
-        pOwnerModel->Unk7F05BBDC(oTransform);
+        pOwnerModel->SetMatrix(oTransform);
     }
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     i = 0;
@@ -134,22 +134,22 @@ void APropFleabossGenerator::PostCreate()
 
     for (; i < 3; i++) {
         if (m_aUnk118[i]) {
-            pD0->m_pUnk2C->Unk7F05C25C(m_aiUnk178[i + 1], oMatrix);
-            m_aUnk118[i]->Unk7F05BBDC(oMatrix);
+            pD0->m_pUnk2C->GetBoneMatrix(m_aiUnk178[i + 1], oMatrix);
+            m_aUnk118[i]->SetMatrix(oMatrix);
         }
     }
     oMatrix.Identity();
-    pD0->m_pUnk2C->Unk7F05C25C(m_aiUnk178[0], oMatrix);
+    pD0->m_pUnk2C->GetBoneMatrix(m_aiUnk178[0], oMatrix);
 
     if (m_oUnk110)
-        m_oUnk110->Unk7F05BBDC(GetTransform());
+        m_oUnk110->SetMatrix(GetTransform());
     if (m_oUnk114)
-        m_oUnk114->Unk7F05BBDC(GetTransform());
+        m_oUnk114->SetMatrix(GetTransform());
     if (m_oUnk124)
-        m_oUnk124->Unk7F05BEC0(oMatrix.GetTranslation());
+        m_oUnk124->SetPosition(oMatrix.GetTranslation());
     if (m_oUnk128) {
-        m_oUnk128->Unk7F05BBDC(GetTransform());
-        m_oUnk128->Unk7F05BEC0(oMatrix.GetTranslation());
+        m_oUnk128->SetMatrix(GetTransform());
+        m_oUnk128->SetPosition(oMatrix.GetTranslation());
     }
 }
 
@@ -163,7 +163,7 @@ void APropFleabossGenerator::Tick(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < 3; i++) {
             if (m_aUnk118[i]) {
                 TFLOAT fValue = pRandom->GetFloatMinMax(0.75f, 1.0f);
-                m_aUnk118[i]->Unk7F05C5A0(fValue);
+                m_aUnk118[i]->SetOpacity(fValue);
             }
         }
         m_fUnk188 = 0.0f;
@@ -173,19 +173,19 @@ void APropFleabossGenerator::Tick(TFLOAT a_fDeltaTime)
         TUnk7F1F6E64 *pUnk = &m_oUnk13C;
         pUnk->TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk110;
-        pModel->Unk7F05CFAC(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
+        pModel->SetFXMeshValues(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
     }
     if (m_oUnk114) {
         TUnk7F1F6E64 *pUnk = &m_oUnk150;
         pUnk->TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk114;
-        pModel->Unk7F05CFAC(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
+        pModel->SetFXMeshValues(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
     }
     if (m_oUnk128) {
         TUnk7F1F6E64 *pUnk = &m_oUnk164;
         pUnk->TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk128;
-        pModel->Unk7F05CFAC(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
+        pModel->SetFXMeshValues(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
     }
 }
 
@@ -193,7 +193,7 @@ void APropFleabossGenerator::PreRenderUpdate()
 {
     AWorldPropStatic::PreRenderUpdate();
     if (m_oUnk124)
-        m_oUnk124->Unk7F05D8B4();
+        m_oUnk124->UpdateBillboard();
 }
 
 void APropFleabossGenerator::OnVisibilityChanged(TBOOL a_bOn)
@@ -202,7 +202,7 @@ void APropFleabossGenerator::OnVisibilityChanged(TBOOL a_bOn)
         for (TINT i = 0; i < 3; i++) {
             if (m_aUnk118[i] && !m_apUnk12C[i]) {
                 TMatrix44 oMatrix;
-                m_aUnk118[i]->Unk7F05C25C(m_iUnk138, oMatrix);
+                m_aUnk118[i]->GetBoneMatrix(m_iUnk138, oMatrix);
                 TVector4 vUnk = oMatrix.GetTranslation();
                 vUnk.w = 1.0f;
                 TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_UP);

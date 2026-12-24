@@ -171,16 +171,16 @@ ADanny::ADanny()
     m_pUnk584 = new TUnk7F1E6BEC(this, 0x18, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
     m_pUnk3B4 = new TUnk7F1E5D34(this, -0.4f);
     m_pUnk3A8 = new AShieldDanny(this);
-    m_iUnk544 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
-    m_iUnk548 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_l_locator"));
-    m_iUnk54C = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator01"));
-    m_iUnk550 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_head"));
+    m_iUnk544 = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iUnk548 = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_l_locator"));
+    m_iUnk54C = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator01"));
+    m_iUnk550 = m_pAnimD0->GetModelRef()->GetBone(TString8("c_head"));
     m_iUnk588 = 0;
     ADanny::SetWeapon(0);
     m_iUnk588 = 1;
     TUnk80195C40::ms_pSingleton->Unk7F19526C(3);
     APlayerEntity::SetVisible(1);
-    m_pAnimD0->GetModelRef()->Unk7F05D948(ANTWorldEntity::UpdateAttachmentsCallback, this);
+    m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "danny";
     m_pAnimD0->GetModelRef()->Unk7F05D82C();
     m_pAnimD0->GetModelRef()->m_uiUnk14 &= ~8;
@@ -247,12 +247,12 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
         TVector4 vLeft;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iUnk544, oMatrix);
+            oModel->GetBoneMatrix(m_iUnk544, oMatrix);
         }
         oMatrix.GetTranslation(vRight);
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iUnk548, oMatrix);
+            oModel->GetBoneMatrix(m_iUnk548, oMatrix);
         }
         oMatrix.GetTranslation(vLeft);
         m_pUnk554->Unk7F19358C(vRight, vLeft);
@@ -282,7 +282,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
         if (m_iUnk580 == 1) {
             if (m_fUnk57C > 3.0f || m_pUnk578->IsDead() == 1) {
                 m_pUnk578 = TNULL;
-                m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
+                m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
                 SetState(2, -1.0f);
                 FindComponent<APlayerInputComponent>()->SetUnk10(1);
             } else if (!(TVector4::DistanceXZ(m_vTranslation, m_pUnk578->m_vTranslation) >=
@@ -290,7 +290,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
                 FindComponent<APlayerInputComponent>()->SetUnk10(1);
                 TINT iResult = TryPossess(m_pUnk578);
                 m_pUnk578 = TNULL;
-                m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
+                m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
                 if (iResult == 0)
                     SetState(2, -1.0f);
             } else {
@@ -300,7 +300,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
                 m_oComponents.m_pMotor->Unk7F0BB14C(TVector2(vDirection.x, vDirection.z) * 40.0f, a_fDeltaTime);
                 TFLOAT fScale = fDistance * 0.5f / (m_fUnk80 + m_pUnk578->m_fUnk80);
                 TMath::Clip(fScale, 0.0f, 1.0f);
-                m_pAnimD0->GetModelRef()->Unk7F05C5A0(fScale);
+                m_pAnimD0->GetModelRef()->SetOpacity(fScale);
             }
         }
     }
@@ -339,19 +339,19 @@ void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             TVector4 vFist;
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                oModel->Unk7F05C25C(m_iUnk54C, oMatrix);
+                oModel->GetBoneMatrix(m_iUnk54C, oMatrix);
             }
             oMatrix.GetTranslation(vFist);
             TVector4 vRight;
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                oModel->Unk7F05C25C(m_iUnk544, oMatrix);
+                oModel->GetBoneMatrix(m_iUnk544, oMatrix);
             }
             oMatrix.GetTranslation(vRight);
             TVector4 vLeft;
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                oModel->Unk7F05C25C(m_iUnk548, oMatrix);
+                oModel->GetBoneMatrix(m_iUnk548, oMatrix);
             }
             oMatrix.GetTranslation(vLeft);
             m_pUnk554->Unk7F1935F0(vFist, vRight, vLeft);
@@ -564,12 +564,12 @@ void ADanny::PlayChargeAnimation()
         TVector4 vLeft;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iUnk544, oMatrix);
+            oModel->GetBoneMatrix(m_iUnk544, oMatrix);
         }
         oMatrix.GetTranslation(vRight);
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_iUnk548, oMatrix);
+            oModel->GetBoneMatrix(m_iUnk548, oMatrix);
         }
         oMatrix.GetTranslation(vLeft);
         m_pUnk554->Unk7F1934CC(vRight, vLeft);
@@ -1190,7 +1190,7 @@ TBOOL ADanny::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 
     if (m_pUnk578 != TNULL) {
         m_pUnk578 = TNULL;
-        m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
+        m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
         FindComponent<APlayerInputComponent>()->SetUnk10(1);
     }
     if (m_pUnk554 != TNULL)
@@ -1260,7 +1260,7 @@ void ADanny::SetHumanControlled(TINT a_iUnk)
 
 void ADanny::PlaySpecialSound()
 {
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0xAF, *(TVector3 *)&m_vTranslation, -1.0f);
+    ASoundManager::ms_pSingleton->PlayCue3D(0xAF, *(TVector3 *)&m_vTranslation, -1.0f);
 }
 
 // Stand-in for a function the linker removed after PlaySpecialSound: its only

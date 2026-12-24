@@ -129,7 +129,7 @@ AModelLoader::~AModelLoader()
     AModelLoader::ms_pSingleton = TNULL;
 }
 
-TMaterial *AModelLoader::Unk7F05DEEC(TShader *a_pShader, const TCHAR *a_szName, TMaterial **a_ppOut)
+TMaterial *AModelLoader::GetMaterialWithVariants(TShader *a_pShader, const TCHAR *a_szName, TMaterial **a_ppOut)
 {
     if (TStringManager::String8Length(a_szName) == 0)
         return TNULL;

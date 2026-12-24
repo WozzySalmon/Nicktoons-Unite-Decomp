@@ -55,11 +55,11 @@ void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a
     TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
     if (lbl_80197128 == *pName) {
         m_pUnk270->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
-        Unk7F150928();
+        Bounce();
     }
 }
 
-void APropTrampPlatform::Unk7F150928()
+void APropTrampPlatform::Bounce()
 {
     m_pAnimD0->PlayAnimation(lbl_80196E4C);
     TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.Unk7F024BC8();
@@ -72,9 +72,9 @@ void APropTrampPlatform::ProcessParams(AEntityParams *a_pProperties)
     APropLift::ProcessParams(a_pProperties);
 
     m_pUnk270 = new APropTramp(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->Unk7F05BBD0(), TNULL), this);
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
 
-    Unk7F1515E0();
+    CreateAnimations();
 
     a_pProperties->Unk7F069CC4(m_iUnk27C, "LiftPattern");
     a_pProperties->Unk7F069F8C(m_strUnk280, "Stopper");
@@ -112,13 +112,13 @@ void APropTrampPlatform::SetPosition(const TVector4 &a_rcPosition)
     m_pUnk270->SetPosition(a_rcPosition);
 }
 
-void APropTrampPlatform::Unk7F1515E0()
+void APropTrampPlatform::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk274 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    if (m_pUnk274->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
+    if (m_pUnk274->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pUnk274);
 }

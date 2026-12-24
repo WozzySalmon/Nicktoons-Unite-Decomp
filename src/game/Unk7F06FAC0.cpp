@@ -219,7 +219,7 @@ TUnk80195960::TUnk80195960(TUnk7F06BDA4World *a_pWorld)
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        m_iUnk174 = oModel->Unk7F05C1C0(TString8("ss_cam", TNULL));
+        m_iUnk174 = oModel->GetBone(TString8("ss_cam", TNULL));
     }
 
     pFound = pTable->Unk7F021938(&s_strUnk80126A80.m_oString);
@@ -231,18 +231,18 @@ TUnk80195960::TUnk80195960(TUnk7F06BDA4World *a_pWorld)
     }
     {
         TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
-        m_iUnk518 = oModel->Unk7F05C1C0(TString8("ss_cam", TNULL));
+        m_iUnk518 = oModel->GetBone(TString8("ss_cam", TNULL));
     }
     m_pUnk51C->SetVisible(0);
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
-        oModel->Unk7F05BDBC(oMatrix);
+        oModel->GetMatrix(oMatrix);
     }
     oMatrix.Unk7F293218(-lbl_801984CC);
     {
         TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
-        oModel->Unk7F05BBDC(oMatrix);
+        oModel->SetMatrix(oMatrix);
     }
     m_pUnk520 = new TUnk7F022F6C(&lbl_80197624);
     m_fUnk524 = 0.0f;
@@ -402,13 +402,13 @@ void TUnk80195960::Unk7F070BCC(TFLOAT a_fDeltaTime)
 void TUnk80195960::Unk7F070DB4(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
-    m_pAnimD0->GetModelRef()->Unk7F05BBC0()->UpdateState();
+    m_pAnimD0->GetModelRef()->GetSkeletonInstance()->UpdateState();
     TBOOL bAnimating = m_pAnimD0->m_oUnk18.Unk7F024BC8() != TNULL ? 1 : 0;
     if (bAnimating) {
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-            oModel->Unk7F05C25C(m_iUnk174, oMatrix);
+            oModel->GetBoneMatrix(m_iUnk174, oMatrix);
         }
         ((ACamera *)m_pUnk164)->SetMatrix(oMatrix);
     }
@@ -953,13 +953,13 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
         TINT16 iNames;
         {
             TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
-            iNames = ((TUnk7F05BBACNames *)oModel->Unk7F05BBAC())->m_iCount;
+            iNames = ((TUnk7F05BBACNames *)oModel->GetSkeleton())->m_iCount;
         }
         for (TINT i = 0; i < iNames; i++) {
             TBOOL bMatch;
             {
                 TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
-                const TUINT8 *pEntry = ((TUnk7F05BBACNames *)oModel->Unk7F05BBAC())->m_ppNames[i];
+                const TUINT8 *pEntry = ((TUnk7F05BBACNames *)oModel->GetSkeleton())->m_ppNames[i];
                 const TString8 *pString = a_rName.GetPtr() ? &a_rName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
                 const TCHAR *szName = pString->m_pBuffer;
                 if (pEntry[0] == (TUINT8)TStringManager::String8Length(szName))
@@ -976,7 +976,7 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
         TUnk7F022F6C *pAnimation = m_pUnk520;
         {
             TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
-            pAnimation->Create((TPString8 *)&a_rName, oModel->Unk7F05BBAC(), *(const TUnk7F023748 *)&lbl_800E8B40);
+            pAnimation->Create((TPString8 *)&a_rName, oModel->GetSkeleton(), *(const TUnk7F023748 *)&lbl_800E8B40);
         }
         pSet->AddAnimation(m_pUnk520);
     }
@@ -1001,11 +1001,11 @@ void TUnk80195960::Unk7F073538(TFLOAT a_fDeltaTime)
 {
     m_fUnk524 = m_fUnk524 + a_fDeltaTime;
     m_pUnk51C->Update(a_fDeltaTime);
-    m_pUnk51C->GetModelRef()->Unk7F05BBC0()->UpdateState();
+    m_pUnk51C->GetModelRef()->GetSkeletonInstance()->UpdateState();
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
-        oModel->Unk7F05C25C(m_iUnk518, oMatrix);
+        oModel->GetBoneMatrix(m_iUnk518, oMatrix);
     }
     ((ACamera *)m_pUnk164)->SetMatrix(oMatrix);
 }

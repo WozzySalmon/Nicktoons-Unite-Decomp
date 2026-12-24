@@ -22,10 +22,10 @@ public:
     virtual void Unk9(TFLOAT a_fDeltaTime);
     virtual void Unk10(void *a_pUnk);
 
-    void Unk7F0BBC78();
+    void ResetAxes();
     void Unk7F0BBC9C();
-    TINT Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent);
-    void Unk7F0BC4B0();
+    TINT HandleDoodad(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent);
+    void ReleaseAllButtons();
 
     class AMotorComponent *m_pUnk18; // 0x18
     TVector2 m_vUnk1C;               // 0x1C: movement, in the entity's ground plane
@@ -67,6 +67,6 @@ inline void APlayerInputComponent::SetUnk64(TINT a_iValue)
 }
 
 // A free function in this unit (it has no `this` argument).
-TVector2 Unk7F0BBCA8(TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad);
+TVector2 GetStickAxes(TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad);
 
 #endif

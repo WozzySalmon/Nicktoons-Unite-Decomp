@@ -267,7 +267,7 @@ void TUnk80195710::Update(TFLOAT a_fDeltaTime)
     }
     switch (m_iUnk18) {
     case 1: {
-        TINT iPlaying = ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iUnk4);
+        TINT iPlaying = ASoundManager::ms_pSingleton->IsCueActive(m_iUnk4);
         if (iPlaying == 0 && m_iUnk44 == 1) {
             TFLOAT fGap = m_fUnk14;
             if (fGap >= 0.0f) {
@@ -356,7 +356,7 @@ void TUnk80195710::Unk7F03A324(TINT a_iUnk, TFLOAT a_fUnk)
 TINT TUnk80195710::Unk7F03A3F4()
 {
     TINT iResult = 0;
-    if (m_iUnk18 == 3 || ASoundManager::ms_pSingleton->Unk7F03E370(m_iUnk4) != 0)
+    if (m_iUnk18 == 3 || ASoundManager::ms_pSingleton->IsCuePaused(m_iUnk4) != 0)
         iResult = 1;
     return iResult;
 }
@@ -364,7 +364,7 @@ TINT TUnk80195710::Unk7F03A3F4()
 void TUnk80195710::Unk7F03A444()
 {
     if (m_iUnk4 != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk4);
+        ASoundManager::ms_pSingleton->StopCue(m_iUnk4);
         m_iUnk4 = -1;
         m_iUnk18 = 0;
     }
@@ -372,7 +372,7 @@ void TUnk80195710::Unk7F03A444()
 
 void TUnk80195710::Unk7F03A490(TINT a_iTrack)
 {
-    m_iUnk4 = ASoundManager::ms_pSingleton->Unk7F040F30(a_iTrack);
+    m_iUnk4 = ASoundManager::ms_pSingleton->PlayMusic(a_iTrack);
     if (m_iUnk4 != -1)
         m_iUnk18 = 1;
     else
@@ -382,14 +382,14 @@ void TUnk80195710::Unk7F03A490(TINT a_iTrack)
 TFLOAT TUnk80195710::Unk7F03A4D8()
 {
     ASoundManager *pSound = ASoundManager::ms_pSingleton;
-    return pSound->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"));
+    return pSound->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"));
 }
 
 void TUnk80195710::Unk7F03A568(TFLOAT a_fVolume)
 {
     if (IsPlaying() != 0) {
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
-        pSound->Unk7F03D2F4(m_iUnk4, a_fVolume * Unk7F03A4D8());
+        pSound->SetCueVolume(m_iUnk4, a_fVolume * Unk7F03A4D8());
     }
 }
 
@@ -407,7 +407,7 @@ TBOOL TUnk80195710::IsPlaying()
 void TUnk80195710::SetPaused(TINT a_iPause)
 {
     if (IsPlaying()) {
-        ASoundManager::ms_pSingleton->Unk7F03DD14(m_iUnk4, a_iPause);
+        ASoundManager::ms_pSingleton->PauseCue(m_iUnk4, a_iPause);
         m_iUnk18 = a_iPause ? 3 : 1;
     }
 }

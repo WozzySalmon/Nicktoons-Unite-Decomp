@@ -59,7 +59,7 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
-    Unk7F16C540();
+    ResetLifeTime();
 
     m_vUnkB0 = a_rUnk10;
 
@@ -68,8 +68,8 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
         TString8 sName("fx_ddaytroopermissileadd");
         m_pUnk40 = pMgr->Unk7F05F25C(sName);
     }
-    m_pUnk40->Unk7F05C010(1);
-    m_pUnk40->Unk7F05C808();
+    m_pUnk40->SetVisible(1);
+    m_pUnk40->SetBlendModeAlpha();
     m_pUnk40->m_uiUnk14 |= 0x10;
 
     {
@@ -83,9 +83,9 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
         }
     }
 
-    Unk7F17EFEC();
+    CreateAnimations();
 
-    m_pUnk44->GetModelRef()->Unk7F05CBEC();
+    m_pUnk44->GetModelRef()->SetBlendModeByClass();
     m_pUnk44->GetModelRef()->m_uiUnk14 |= 0x10;
 
     m_pUnk44->PlayAnimation(lbl_80196E60);
@@ -159,11 +159,11 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
         AProjectile::Unk03(a_fDeltaTime);
 
         if (m_pUnk40) {
-            m_pUnk40->Unk7F05BEC0(m_vUnk10);
+            m_pUnk40->SetPosition(m_vUnk10);
         }
 
         if (m_pUnk44) {
-            m_pUnk44->GetModelRef()->Unk7F05BEC0(m_vUnk10);
+            m_pUnk44->GetModelRef()->SetPosition(m_vUnk10);
         }
 
         m_oUnkCC.Unk7F1E18F0();
@@ -205,10 +205,10 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
 
             ACollisionObject *pHit;
             if (m_iUnkC0 == 0) {
-                pHit = Unk7F17ECD4(iType);
+                pHit = CheckHit(iType);
             }
             else {
-                pHit = Unk7F17ECD4(-1);
+                pHit = CheckHit(-1);
             }
             if (pHit) {
                 if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
@@ -237,20 +237,20 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
         }
 
         if (m_pUnk40) {
-            m_pUnk40->Unk7F05BEC0(m_vUnk10);
-            m_pUnk40->Unk7F05C5A0(fAlpha);
+            m_pUnk40->SetPosition(m_vUnk10);
+            m_pUnk40->SetOpacity(fAlpha);
             m_pUnk40->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
         }
 
         if (m_pUnk44) {
-            m_pUnk44->GetModelRef()->Unk7F05BEC0(m_vUnk10);
-            m_pUnk44->GetModelRef()->Unk7F05C5A0(fAlpha);
+            m_pUnk44->GetModelRef()->SetPosition(m_vUnk10);
+            m_pUnk44->GetModelRef()->SetOpacity(fAlpha);
             m_pUnk44->GetModelRef()->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
         }
     }
 }
 
-ACollisionObject *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
+ACollisionObject *AProjectileDoomsdayLaser::CheckHit(TINT a_iUnk)
 {
     // The sphere's radius goes in w; declared first, as its constant comes
     // before 0.5f in the original's pool.
@@ -274,11 +274,11 @@ ACollisionObject *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
 void AProjectileDoomsdayLaser::Unk04()
 {
     if (Unk7F0D11F4(0, &m_pUnk40) != 0) {
-        m_pUnk40->Unk7F05D8B4();
+        m_pUnk40->UpdateBillboard();
     }
 
     if (m_pUnk44)
-        m_pUnk44->GetModelRef()->Unk7F05D8B4();
+        m_pUnk44->GetModelRef()->UpdateBillboard();
 }
 
 void AProjectileDoomsdayLaser::Unk06()
@@ -306,12 +306,12 @@ void AProjectileDoomsdayLaser::Unk06()
     AProjectile::Unk06();
 }
 
-void AProjectileDoomsdayLaser::Unk7F17EFEC()
+void AProjectileDoomsdayLaser::CreateAnimations()
 {
     m_pUnk48 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk48->Create(&lbl_80196E60, m_pUnk44->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pUnk48->Create(&lbl_80196E60, m_pUnk44->GetModelRef()->GetSkeleton(), oVec);
     m_pUnk44->m_oUnk18.GetNamedAnimationSet()->AddAnimation(m_pUnk48);
 }
 
