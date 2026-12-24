@@ -306,6 +306,8 @@ void TSkeleton::Unk7F2A247C(TBOOL a_bDecompress)
                     fn_7F2A1A50(&pLibraryInstance->m_pQuaternions[pKey->m_uiQuaternion], &oQuat);
                     if (pBone->m_eFlags & 1)
                         fn_7F2A1B0C(&pLibraryInstance->m_pTranslations[pKey->m_uiTranslation], pTranslation);
+                    else
+                        pTranslation = TNULL; // DEADSTORE: nothing reads it. A guess: only the match shows it.
                 }
             }
         }

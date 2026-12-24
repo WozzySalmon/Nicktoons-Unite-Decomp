@@ -259,6 +259,14 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
   one. Anything else that matches only with a dummy (a dead read, a pointer to
   a local, `x++; x--;`, an empty loop) is not written: `// DUMMYLOCAL:` at the
   spot, saying what matched.
+- **Stored values nothing reads only as marked `DEADSTORE`s:** a variable's
+  value that no line reads (mostly a starting 0, 1 or `TNULL`), or a pointer
+  written back unchanged, is allowed (owner's decision, 2026-12-24) only when
+  the whole function is `VERIFIED` with it, with a `// DEADSTORE:` comment that
+  says it is a guess, what shows it besides the match (or that nothing does)
+  and which other places match as well. Not for a made-up value stored in a
+  global (`fn_7F21F6BC` stays open). List: `rg DEADSTORE src/`. Check the
+  constants' order too (`tools/poolmap.py UNIT`): fncmp can't see it.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in the matching topic file
   under `docs/prodg/` (and add a 1-line pointer in `docs/prodg/INDEX.md`,

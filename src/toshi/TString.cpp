@@ -4,8 +4,6 @@
 // - 0x7F29FF84: TString8
 // - 0x7F2A0F9C: TSemaphore, TMutex, TGenericFifo, TThread and TThreadManager
 //   on the OS's semaphores, mutexes, threads and alarms
-// Three functions don't match yet: TString8::MakeUpper, MakeLower and
-// operator[] (the original copies a register once more).
 
 #include "toshi/TPString8Static.h"
 #include "toshi/TFifo.h"
@@ -723,10 +721,22 @@ TINT TString8::FindReverse(TCHAR a_cFind, TINT a_iPos) const
     return -1;
 }
 
+// The buffer, to change its characters. The name is a guess; Volcano Island's
+// TString8 has the same helper.
+static inline TCHAR *GetWritableBuffer(TString8 &a_rString)
+{
+    // DEADSTORE: writing the pointer back changes nothing. A guess: the three
+    // functions that let the text be changed match only with it, here and (two of
+    // them) in Volcano Island; the const operator[] matches without it.
+    TCHAR *pBuffer = a_rString.m_pBuffer;
+    a_rString.m_pBuffer = pBuffer;
+    return pBuffer;
+}
+
 TString8 &TString8::MakeUpper()
 {
     if (m_pBuffer) {
-        strupr(m_pBuffer);
+        strupr(GetWritableBuffer(*this));
     }
     return *this;
 }
@@ -734,7 +744,7 @@ TString8 &TString8::MakeUpper()
 TString8 &TString8::MakeLower()
 {
     if (m_pBuffer) {
-        strlwr(m_pBuffer);
+        strlwr(GetWritableBuffer(*this));
     }
     return *this;
 }
@@ -771,7 +781,7 @@ const TCHAR &TString8::operator[](TINT a_iIndex) const
 
 TCHAR &TString8::operator[](TINT a_iIndex)
 {
-    return m_pBuffer[a_iIndex];
+    return GetWritableBuffer(*this)[a_iIndex];
 }
 
 TString8 &TString8::operator=(const TString8 &a_rSrc)

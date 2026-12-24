@@ -1371,10 +1371,10 @@ later. Three signs that the original had one:
   once. TSkeleton fn_7F2A247C.
 - **An unused 8-byte gap in the frame and 0.0f's `lis` hoisted into a saved
   register**, in a function with a float set to 0.0f before its loop:
-  Unk7F2247B0's Unk14 (any of five floats).
+  Unk7F2247B0's Unk14 (any of three floats).
 
-It is a value nothing uses, so CLAUDE.md's `DEADCODE` rule applies: often
-several variables give the same match, and then none may be picked.
+It is a value nothing uses, so it is written only as a marked `DEADSTORE`
+(CLAUDE.md): the comment names the other variables that match as well.
 `tools/mutate.py` (`twice`, `zero`) tries it.
 
 ## `if (A || B) X` or two `if`s with the same X

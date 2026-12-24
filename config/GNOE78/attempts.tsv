@@ -3874,3 +3874,10 @@ DrawTexturePie__18AGUIDisplayContextPC18TGUITextureSectionRC10TGUIColouriiff	gam
 MakeUpper__8TString8	toshi/TString	7F2A0BB4	claude	2026-12-24	nochange	the file links with the pending patch (tested, taken back out): only the owner's decision is left
 fn_7F2A247C	toshi/TSkeleton	7F2A247C	claude	2026-12-24	nochange	the file links with the pending patch (tested, taken back out): only the owner's decision is left
 fn_7F21F6BC	game/Unk7F21C73C	7F21F6BC	claude	2026-12-24	nochange	the rest of the file links (6 bytes left, all here)
+DrawTexturePie__18AGUIDisplayContextPC18TGUITextureSectionRC10TGUIColouriiff	game/AGUIDisplayContext	7F030B6C	claude	2026-12-24	matched	DEADSTORE (owner's yes): fU2 = 0.0f, fV2 = 1.0f before fCentreU; unit linked
+_._17AAnimatableObject	game/AAnimatableObject	7F020568	claude	2026-12-24	matched	DEADSTORE (owner's yes): a pointer object that starts as TNULL; unit linked
+fn_7F2A247C	toshi/TSkeleton	7F2A247C	claude	2026-12-24	matched	DEADSTORE (owner's yes): else pTranslation = TNULL; unit linked
+Unk14__12TUnk7F2247B0f	game/Unk7F2247B0	7F225DB4	claude	2026-12-24	matched	DEADSTORE (owner's yes): fAge starts at 0.0f (fFrame or fRise match as well)
+MakeUpper__8TString8	toshi/TString	7F2A0BB4	claude	2026-12-24	matched	DEADSTORE (owner's yes): GetWritableBuffer writes the pointer back; unit linked
+MakeLower__8TString8	toshi/TString	7F2A0BF4	claude	2026-12-24	matched	DEADSTORE (owner's yes): GetWritableBuffer writes the pointer back; unit linked
+__vc__8TString8i	toshi/TString	7F2A0CFC	claude	2026-12-24	matched	DEADSTORE (owner's yes): GetWritableBuffer writes the pointer back; unit linked

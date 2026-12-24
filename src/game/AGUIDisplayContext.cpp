@@ -296,15 +296,6 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
     TUINT16 uiX, uiY, uiWidth, uiHeight;
     a_pTextureSection->GetBBox(uiX, uiY, uiWidth, uiHeight, m_fTime);
 
-    // DUMMYLOCAL: the whole function matches (944 instructions) when fU2 starts
-    // at 0.0f and fV2 at 1.0f, values no line reads, anywhere between fWidth
-    // and fCentreU below. The original does load both constants just before
-    // SetColour, into the registers that hold fU2 and fV2 in every triangle
-    // (f28 and f26), and its constants say the same: 1.0f comes after fWidth's
-    // conversion and before fCentreU's 0.5f, so a line there used it. The other
-    // way round (1.0f and 0.0f) doesn't match.
-    TFLOAT fU0, fV0, fU1, fV1, fU2, fV2;
-
     // The original converts the size as unsigned 32-bit values (and the
     // position as signed ones).
     TFLOAT fWidth = (TFLOAT)(TUINT32)uiWidth;
@@ -312,6 +303,14 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
     TFLOAT fTexWidth = (TFLOAT)pTexture->m_iWidth;
     TFLOAT fTexHeight = (TFLOAT)pTexture->m_iHeight;
     TFLOAT fDepth = (TFLOAT)m_iDepth;
+
+    // DEADSTORE: nothing reads fU2's 0.0f and fV2's 1.0f. The original loads both
+    // just before SetColour, into the registers that hold fU2 and fV2 in every
+    // triangle below (f28 and f26), and its constants show a line with 1.0f
+    // between fWidth's conversion and fCentreU's 0.5f. That it was these two
+    // starting values is a guess; the other way round doesn't match.
+    TFLOAT fU0, fV0, fU1, fV1, fU2 = 0.0f, fV2 = 1.0f;
+
     TFLOAT fCentreU = (TFLOAT)(TINT)uiX + fWidth * 0.5f;
     TFLOAT fCentreV = (TFLOAT)(TINT)uiY + fHeight * 0.5f;
 

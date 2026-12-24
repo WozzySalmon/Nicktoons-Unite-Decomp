@@ -113,11 +113,10 @@ void TUnk7F2247B0::Unk15()
 // their sprite frames. Always TTRUE.
 TBOOL TUnk7F2247B0::Unk14(TFLOAT a_fDeltaTime)
 {
-    // FRAMEGAP: the original's frame has 8 unused bytes at 0x8 (the
-    // conversions use 0x10) that no instruction touches; an unused 8-byte
-    // local gives that (102 -> 88 off) but is not written. See
-    // docs/prodg_notes.md "Frame gaps".
-    TFLOAT fAge = a_fDeltaTime * m_fUnk60;
+    // DEADSTORE: nothing reads this 0.0f. A guess: only the match shows it, and
+    // fFrame or fRise starting at 0.0f instead matches as well.
+    TFLOAT fAge = 0.0f;
+    fAge = a_fDeltaTime * m_fUnk60;
     TFLOAT fFrame = a_fDeltaTime * m_fFrameRate;
     TFLOAT fRise = a_fDeltaTime * 6.0f;
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
