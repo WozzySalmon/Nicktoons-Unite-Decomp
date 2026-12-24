@@ -78,10 +78,10 @@ void TUnk7F2107E0::Unk7F2109F4(const TUnk7F20F818 &a_rEntry)
         oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
         oText.m_fUnk0C = a_rEntry.m_fUnk18;
         oText.m_fUnk10 = a_rEntry.m_fUnk1C;
-        oText.m_oUnk20 = uiColour20;
-        oText.m_oUnk14 = uiColour14;
-        oText.m_oUnk18 = uiColour18;
-        oText.m_oUnk1C = uiColour1C;
+        oText.m_uiUnk20 = uiColour20;
+        oText.m_uiUnk14 = uiColour14;
+        oText.m_uiUnk18 = uiColour18;
+        oText.m_uiUnk1C = uiColour1C;
         m_pUnk70->Unk7F211828(&oText);
     }
     m_pUnk70->SetAttachment(3, 3);
@@ -94,10 +94,10 @@ void TUnk7F2107E0::Unk7F2109F4(const TUnk7F20F818 &a_rEntry)
         oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
         oText.m_fUnk0C = a_rEntry.m_fUnk18;
         oText.m_fUnk10 = a_rEntry.m_fUnk1C;
-        oText.m_oUnk20 = uiColour20;
-        oText.m_oUnk14 = uiColour14;
-        oText.m_oUnk18 = uiColour18;
-        oText.m_oUnk1C = uiColour1C;
+        oText.m_uiUnk20 = uiColour20;
+        oText.m_uiUnk14 = uiColour14;
+        oText.m_uiUnk18 = uiColour18;
+        oText.m_uiUnk1C = uiColour1C;
         m_pUnk74->Unk7F211828(&oText);
     }
     m_pUnk74->SetAttachment(5, 5);
@@ -115,10 +115,10 @@ void TUnk7F2107E0::Unk7F2109F4(const TUnk7F20F818 &a_rEntry)
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszTitle;
         oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
-        oText.m_oUnk20 = uiColour20;
-        oText.m_oUnk14 = uiColour14;
-        oText.m_oUnk18 = uiColour18;
-        oText.m_oUnk1C = uiColour1C;
+        oText.m_uiUnk20 = uiColour20;
+        oText.m_uiUnk14 = uiColour14;
+        oText.m_uiUnk18 = uiColour18;
+        oText.m_uiUnk1C = uiColour1C;
         oText.m_fUnk0C = a_rEntry.m_fUnk18;
         oText.m_fUnk10 = a_rEntry.m_fUnk1C;
         m_pUnk6C->Unk7F211828(&oText);

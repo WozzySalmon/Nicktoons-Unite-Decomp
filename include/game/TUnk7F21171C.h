@@ -7,13 +7,20 @@
 
 class TUnk801956C0;
 
-// What fn_7F211828 sets a text entry up from (0x28 bytes). The colours are
-// TColors (their stores go through the members' own addresses).
+// What fn_7F211828 sets a text entry up from (0x28 bytes).
 struct TUnk7F21171CRecord {
     TUnk7F21171CRecord()
-        : m_pFont(TNULL), m_wszText(TNULL), m_fUnk08(0.0f), m_fUnk0C(1.0f), m_fUnk10(1.25f), m_oUnk14(0xFF00FF),
-          m_oUnk18(0xFFFF), m_oUnk1C(0x7F1900FF), m_oUnk20(0xFFFFFFFF), m_fUnk24(0.0f)
     {
+        m_pFont = TNULL;
+        m_wszText = TNULL;
+        m_fUnk08 = 0.0f;
+        m_fUnk0C = 1.0f;
+        m_fUnk10 = 1.25f;
+        m_uiUnk14 = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
+        m_uiUnk18 = Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f);
+        m_uiUnk1C = Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f);
+        m_uiUnk20 = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
+        m_fUnk24 = 0.0f;
     }
 
     TUnk801956C0 *m_pFont; // 0x00
@@ -21,10 +28,10 @@ struct TUnk7F21171CRecord {
     TFLOAT m_fUnk08;      // 0x08
     TFLOAT m_fUnk0C;      // 0x0C: the text's scale
     TFLOAT m_fUnk10;      // 0x10: its scale when selected
-    TColor m_oUnk14;      // 0x14: colours
-    TColor m_oUnk18;      // 0x18
-    TColor m_oUnk1C;      // 0x1C
-    TColor m_oUnk20;      // 0x20
+    TUINT32 m_uiUnk14;   // 0x14: colours
+    TUINT32 m_uiUnk18;   // 0x18
+    TUINT32 m_uiUnk1C;   // 0x1C
+    TUINT32 m_uiUnk20;   // 0x20
     TFLOAT m_fUnk24;      // 0x24: the width
 };
 
@@ -32,8 +39,10 @@ struct TUnk7F21171CRecord {
 // its own copy of the text.
 struct TUnk7F21171CStyle {
     TUnk7F21171CStyle()
-        : m_pFont(TNULL), m_wszText(TNULL), m_fUnk08(0.0f), m_fUnk0C(1.0f), m_fUnk10(1.25f), m_uiUnk14(0xFF00FF),
-          m_uiUnk18(0xFFFF), m_uiUnk1C(0x7F1900FF), m_uiUnk20(0xFFFFFFFF), m_fUnk24(0.0f)
+        : m_pFont(TNULL), m_wszText(TNULL), m_fUnk08(0.0f), m_fUnk0C(1.0f), m_fUnk10(1.25f),
+          m_uiUnk14(Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f)), m_uiUnk18(Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f)),
+          m_uiUnk1C(Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f)), m_uiUnk20(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f)),
+          m_fUnk24(0.0f)
     {
     }
     // Copies a record and its text; returns a copy (defined in

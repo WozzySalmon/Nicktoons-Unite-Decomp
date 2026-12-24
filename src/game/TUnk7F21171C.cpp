@@ -79,10 +79,10 @@ TUnk7F21171CStyle TUnk7F21171CStyle::operator=(const TUnk7F21171CRecord &a_rReco
     m_fUnk08 = a_rRecord.m_fUnk08;
     m_fUnk0C = a_rRecord.m_fUnk0C;
     m_fUnk10 = a_rRecord.m_fUnk10;
-    m_uiUnk14 = a_rRecord.m_oUnk14.m_uiValue;
-    m_uiUnk18 = a_rRecord.m_oUnk18.m_uiValue;
-    m_uiUnk1C = a_rRecord.m_oUnk1C.m_uiValue;
-    m_uiUnk20 = a_rRecord.m_oUnk20.m_uiValue;
+    m_uiUnk14 = a_rRecord.m_uiUnk14;
+    m_uiUnk18 = a_rRecord.m_uiUnk18;
+    m_uiUnk1C = a_rRecord.m_uiUnk1C;
+    m_uiUnk20 = a_rRecord.m_uiUnk20;
     m_fUnk24 = a_rRecord.m_fUnk24;
     return *this;
 }
@@ -94,7 +94,7 @@ void TUnk7F21171C::Unk7F211828(const TUnk7F21171CRecord *a_pRecord)
     m_oStyle.m_fUnk24 = a_pRecord->m_fUnk24;
     pText->SetFont(m_oStyle.m_pFont, m_oStyle.m_fUnk24);
     pText->SetText(a_pRecord->m_wszText);
-    pText->SetColour(a_pRecord->m_oUnk14.m_uiValue);
+    pText->SetColour(a_pRecord->m_uiUnk14);
     pText->SetScale(a_pRecord->m_fUnk0C);
 }
 

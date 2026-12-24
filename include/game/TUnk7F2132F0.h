@@ -78,9 +78,12 @@ public:
 // records loads 255.0f there (see docs/unit_notes.md).
 struct TUnk7F2132F0Record {
     TUnk7F2132F0Record()
-        : m_pSection(TNULL), m_uiUnk0C(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f)), m_fUnk20(0.0f), m_fScale(0.9f),
-          m_fScaleSelected(1.0f)
     {
+        m_pSection = TNULL;
+        m_uiUnk0C = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+        m_fScale = 0.9f;
+        m_fScaleSelected = 1.0f;
+        m_fUnk20 = 0.0f;
     }
 
     const TUnk7F2AECAC *m_pSection; // 0x00: a picture beside the texts (or none)
