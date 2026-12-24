@@ -10318,7 +10318,7 @@ LookAheadOptimiseRecursive__7AAIPathP11AAIWaypointRC8TVector4RCQ27AAIPath14Optim
 CanShortcut__C7AAIPathRC8TVector4 = .vmtext:0x7F1BE25C; // type:function size:0x68
 Unk7F1BE2C4__C7AAIPathP11AAIWaypoint = .vmtext:0x7F1BE2C4; // type:function size:0x1C
 OptimisePath__7AAIPathP11AAIWaypoint = .vmtext:0x7F1BE2E0; // type:function size:0xC0
-InsertAfter__t7T2DList1Z11AAIWaypointGQ2t7T2DList1Z11AAIWaypoint8IteratorP11AAIWaypoint = .vmtext:0x7F1BE3A0; // type:function size:0x40
+InsertAfter__t7T2DList1Z11AAIWaypointRCQ2t7T2DList1Z11AAIWaypoint8IteratorP11AAIWaypoint = .vmtext:0x7F1BE3A0; // type:function size:0x40
 __static_initialization_and_destruction_0 = .vmtext:0x7F1BE3E0; // type:function size:0x98 scope:local
 _GLOBAL_.I.GetClass__C7AAIPath = .vmtext:0x7F1BE478; // type:function size:0x2C scope:local
 _GLOBAL_.D.GetClass__C7AAIPath = .vmtext:0x7F1BE4A4; // type:function size:0x2C scope:local

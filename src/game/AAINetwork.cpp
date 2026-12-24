@@ -134,8 +134,8 @@ AAINode *AAINetwork::GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRang
 
     // DEADCODE: nothing uses this zero, the loop sets the counter again. The
     // original starts it as a copy of pClosest's zero (`mr r6,r29`), which
-    // needs the counter set twice, as in AAIPathFinder::PathFindLocal_Imp
-    // (AAIWaypointFillFlags).
+    // needs the counter set twice; Volcano Island's copy of the function has
+    // the same instruction.
     TUINT i = 0;
     for (i = 0; i < uiNumNodes; i++) {
         TBOOL bIgnored = TFALSE;

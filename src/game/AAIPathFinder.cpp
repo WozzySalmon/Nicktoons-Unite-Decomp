@@ -104,7 +104,7 @@ static inline void InitWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 &a_rvPo
     a_pWaypoint->m_vPosition = a_rvPosition;
     a_pWaypoint->m_fRadius = a_fRadius;
     a_pWaypoint->m_pNode = TNULL;
-    AAIWaypointFillFlags(a_pWaypoint, 0);
+    AAIWaypointClearFlags(a_pWaypoint->m_auiFlags);
 }
 
 TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
@@ -246,7 +246,7 @@ TINT AAIPathFinder::PathFindNetwork(AAINode *a_pStartNode, AAINode *a_pEndNode, 
             pWaypoint->m_vPosition = pNode->m_vPosition;
             pWaypoint->m_fRadius = 0.01f;
             pWaypoint->m_pNode = pNode;
-            AAIWaypointFillFlags(pWaypoint, 0);
+            AAIWaypointClearFlags(pWaypoint->m_auiFlags);
             static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
             // Network links always exist between consecutive path nodes.
             if (pPrevious != TNULL && pPrevious->m_pNode->GetLinkTo(pNode)->m_iMoveType == 1) {
@@ -274,7 +274,7 @@ TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a
             pWaypoint->m_vPosition = a_rvGoal;
             pWaypoint->m_fRadius = 0.01f;
             pWaypoint->m_pNode = TNULL;
-            AAIWaypointFillFlags(pWaypoint, 0);
+            AAIWaypointClearFlags(pWaypoint->m_auiFlags);
             static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
             // The start node's move kind marks the last waypoint and the end node's
             // the first (the other way round from what the names suggest).

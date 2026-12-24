@@ -104,7 +104,7 @@ public:
     void DeleteAll(T2Allocator *a_pAllocator);
     void PushBack(T *a_pItem);
     // The original has out-of-line copies of these in the AAINavigator unit.
-    Iterator InsertAfter(Iterator a_itWhere, T *a_pItem);
+    Iterator InsertAfter(const Iterator &a_itWhere, T *a_pItem);
     Iterator InsertBefore(const Iterator &a_itWhere, T *a_pItem);
     // An iterator at a_pItem, returned by value (its callers have the
     // by-value call's crclr). The AAINavigator unit has the only copy
@@ -200,7 +200,7 @@ typename T2DList<T>::Iterator T2DList<T>::End() const
 }
 
 template <class T>
-typename T2DList<T>::Iterator T2DList<T>::InsertAfter(Iterator a_itWhere, T *a_pItem)
+typename T2DList<T>::Iterator T2DList<T>::InsertAfter(const Iterator &a_itWhere, T *a_pItem)
 {
     a_pItem->InsertAfter(a_itWhere.m_pNode);
     return Iterator(a_pItem);

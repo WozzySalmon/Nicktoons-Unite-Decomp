@@ -9,8 +9,7 @@ AAIWaypoint::AAIWaypoint()
 {
     m_fRadius = 0.0f;
     m_pNode = TNULL;
-    for (TINT i = 0; i < 1; i++)
-        (&m_uiFlags)[i] = 0;
+    AAIWaypointClearFlags(m_auiFlags);
 }
 
 AAIWaypoint::~AAIWaypoint()

@@ -118,7 +118,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
             pWaypoint->m_vPosition = oGoal.GetGoal();
             pWaypoint->m_fRadius = 0.01f;
             pWaypoint->m_pNode = TNULL;
-            AAIWaypointFillFlags(pWaypoint, 0);
+            AAIWaypointClearFlags(pWaypoint->m_auiFlags);
             AAIWaypointSetFlag(pWaypoint->m_auiFlags, 0);
             AAIWaypointSetFlag(pWaypoint->m_auiFlags, 3);
 

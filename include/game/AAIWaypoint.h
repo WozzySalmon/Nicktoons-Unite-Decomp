@@ -32,7 +32,7 @@ public:
     TFLOAT m_fRadius;               // 0x20: 0.01f
     AAINode *m_pNode;          // 0x24
     union {
-        TUINT8 m_uiFlags;           // 0x28: 2 = jump (the constructor clears it in a loop of one)
+        TUINT8 m_uiFlags;           // 0x28: 2 = jump
         TUINT8 m_auiFlags[1];       // 0x28: the same byte as a bit set (AAIWaypointSetFlag)
     };
     TUINT8 m_aUnk29[3];             // 0x29
@@ -65,18 +65,12 @@ inline void AAIWaypointSetFlag(TUINT8 (&a_rauiFlags)[1], TUINT8 a_uiBit)
     a_rauiFlags[a_uiBit / 8] |= TUINT8(1 << (a_uiBit % 8));
 }
 
-// Gives every byte of the flags one value (the names are guesses).
-inline void AAIWaypointFillFlags(AAIWaypoint *a_pWaypoint, TUINT8 a_uiValue)
+// Clears every byte of the flags, as TBitField's Clear does (the names are
+// guesses).
+inline void AAIWaypointClearFlags(TUINT8 (&a_rauiFlags)[1])
 {
-    // DEADCODE: the loop sets the counter again, so nothing uses this zero.
-    // Two functions show it: where a register is known to hold 0, the original
-    // starts the counter as a copy of it (`mr r6,r24` in
-    // AAIPathFinder::PathFindLocal_Imp, `mr r6,r29` in
-    // AAINetwork::GetClosestNode), which the compiler does only for a counter
-    // set to 0 twice; set once it is `li r6,0`.
-    TINT i = 0;
-    for (i = 0; i >= 0; i--)
-        (&a_pWaypoint->m_uiFlags)[i] = a_uiValue;
+    for (TINT i = 0; i < (TINT)(sizeof(a_rauiFlags) / sizeof(*a_rauiFlags)); i++)
+        a_rauiFlags[i] = 0;
 }
 
 // The test is written with `== 0` and two returns: it gives the original's
