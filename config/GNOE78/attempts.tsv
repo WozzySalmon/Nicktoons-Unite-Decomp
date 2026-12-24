@@ -3814,3 +3814,4 @@ fn_7F2121AC	game/TUnk7F211DF8	7F2121AC	claude	2026-12-24	matched	the text record
 fn_7F2134AC	game/TUnk7F211DF8	7F2134AC	claude	2026-12-24	matched	the text record's colours are plain TUINT32 (not TColor) set with the colour function
 Unk01__12TUnk7F1CBB30	game/TUnk7F1CBB30	7F1CBC00	claude	2026-12-24	matched	the slider record's five default colours come from the colour function and its colour fields are TUINT32: with their weight CSE starts again before the second slider's defaults
 Unk7F1952B4__12TUnk80195C40	game/TUnk80195C40	7F1952B4	claude	2026-12-24	matched	the groups are a TKeyedArray<TINT, slot *> (the HUD's keyed table) filled with Add
+Unk7F01BE10__16AFloatHudElement	game/AFloatHudElement	7F01BE10	claude	2026-12-24	matched	a 4-word object zeroed first and never used (visible stores at 0x10), an unused 8-byte local before it (DEADLOCAL), and the frame time read before the pause test replaces it with 0

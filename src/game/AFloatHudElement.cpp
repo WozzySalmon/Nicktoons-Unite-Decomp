@@ -134,15 +134,28 @@ TBOOL AFloatHudElement::Unk7F01BC98(void *a_pOwner, void *a_pData)
     return TTRUE;
 }
 
+// Four words that Unk7F01BE10 sets to 0 first and never reads (its only trace
+// is this constructor's stores; what it is isn't known).
+struct TUnk7F01BE10 {
+    TUnk7F01BE10() : m_iUnk0(0), m_iUnk4(0), m_iUnk8(0), m_iUnkC(0) {}
+
+    TINT m_iUnk0; // 0x0
+    TINT m_iUnk4; // 0x4
+    TINT m_iUnk8; // 0x8
+    TINT m_iUnkC; // 0xC
+};
+
 // Moves the shown numbers up and counts their time down (freeing the ones
 // whose time is up), then sorts the ones in front of the camera and within
 // the fog distance into m_oVector650, nearest first, keeping at most 64.
 void AFloatHudElement::Unk7F01BE10()
 {
-    TFLOAT fDeltaTime;
-    if (g_oTheApp.m_unk78 != 1)
-        fDeltaTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_DeltaTime;
-    else
+    // DEADLOCAL: nothing touches 0x8-0xF of the original's frame; the type and
+    // name are guesses.
+    TVector2 vUnused;
+    TUnk7F01BE10 oUnused;
+    TFLOAT fDeltaTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_DeltaTime;
+    if (g_oTheApp.m_unk78 == 1)
         fDeltaTime = 0.0f;
 
     TUnk7F055728 *pViewport = TUnk7F055728::ms_pSingleton;

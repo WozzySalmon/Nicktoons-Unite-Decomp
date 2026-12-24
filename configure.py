@@ -1089,7 +1089,7 @@ config.libs = [
             Object(Matching, "game/TUnk801959B8.cpp"),
             Object(Matching, "game/TUnk7F01B184.cpp"),
             Object(Matching, "game/TUnk7F01B398.cpp"),
-            Object(NonMatching, "game/AFloatHudElement.cpp"),
+            Object(Matching, "game/AFloatHudElement.cpp"),
             Object(Matching, "game/TUnk7F053798.cpp"),
             Object(NonMatching, "game/Unk7F054400.cpp"),
             Object(Matching, "game/AMultiViewportManager.cpp"),
