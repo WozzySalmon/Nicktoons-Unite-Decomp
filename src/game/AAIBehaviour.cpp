@@ -252,7 +252,8 @@ void AAIBehaviour::Unk7F1B8028()
     TFLOAT fRangeSq = Unk7F1B9C14();
     fRangeSq *= fRangeSq;
     for (TUINT32 i = 0; i < uiCount; i++) {
-        if (TVector4::DistanceSqXZ(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, pResults[i].m_pEntity->m_vTranslation) > fRangeSq)
+        const TVector4 &rOwnPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+        if (TVector4::DistanceSqXZ(pResults[i].m_pEntity->m_vTranslation, rOwnPosition) > fRangeSq)
             continue;
         if (pResults[i].m_pEntity->IsA(&AEnemyBoss::ms_oClass) &&
             pResults[i].m_pEntity->Unk7F084688() == 0) {
