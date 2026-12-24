@@ -419,3 +419,11 @@ purpose isn't clear. The middleware units aren't counted.
 - **Data tables:** the pointers in `AGameplayData` and `ABossData` each point to
   their own table (`AEffectTuning`, `AWaterTuning`, `ABossTuning`, ...). When one
   class serves several pointers, its names are wrong for all but one: split it.
+- **Globals:** a shared string is `g_str` and its text (`g_strFlame` holds
+  `"flame"`), from the table in `game/APooledStrings.cpp`; `g_strPooled...` when
+  a file already has that name. An enemy's data is `g_pPopperData`, after its
+  file `PopperData.trb`. 551 `lbl_` labels are left in the source, most of them
+  used once or twice.
+- Two files may declare one label with different types; under a real name that
+  becomes an error. Give the odd one its own C++ name and keep the label:
+  `extern void *g_pvGruntData __asm__("g_pGruntData");`.
